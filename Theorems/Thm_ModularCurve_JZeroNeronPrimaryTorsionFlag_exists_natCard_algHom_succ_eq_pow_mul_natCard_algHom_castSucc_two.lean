@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_natCard_algHom_succ_eq_pow_mul_natCard_algHom_castSucc_two
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_natCard_algHom_succ_eq_pow_mul_natCard_algHom_castSucc_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring CategoryTheory
 theorem ModularCurve.JZeroNeronPrimaryTorsionFlag.exists_natCard_algHom_succ_eq_pow_mul_natCard_algHom_castSucc_two
     (p : ℕ) [Fact p.Prime]

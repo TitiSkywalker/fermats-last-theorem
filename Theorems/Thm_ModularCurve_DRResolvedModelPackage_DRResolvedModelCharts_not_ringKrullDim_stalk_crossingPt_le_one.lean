@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_ModularCurve_DRResolvedModelCharts
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
-import P2M.Sol.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_not_ringKrullDim_stalk_crossingPt_le_one
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_ModularCurve_DRResolvedModelCharts
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_not_ringKrullDim_stalk_crossingPt_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

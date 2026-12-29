@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_lintegral_semiLocalHaar_eq_mul_lintegral_lintegral_torus_mul_unipotentChart
-import Theorems.Thm_MeasureTheory_lintegral_enorm_mul_eq_and_integral_mul_eq_of_forall_lintegral_comp_smul_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+public import Theorems.Thm_AutomorphicForm_lintegral_semiLocalHaar_eq_mul_lintegral_lintegral_torus_mul_unipotentChart
+public import Theorems.Thm_MeasureTheory_lintegral_enorm_mul_eq_and_integral_mul_eq_of_forall_lintegral_comp_smul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_lintegral_enorm_twistedConj_mul_semiLocalHaar_eq_mul_lintegral_lintegral_torus_unipotentChart_of_isTwistedSectionFnOn_of_diagonal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -213,7 +217,7 @@ theorem measure_submodule_eq_zero (W : Submodule F E) (hW : W ≠ ⊤) : ν W = 
     haveI : T2Space (E ⧸ W) := IsModuleTopology.t2Space F
     have hc : Continuous (W.mkQ : E → E ⧸ W) := IsModuleTopology.continuous_of_linearMap W.mkQ
     have : (W : Set E) = W.mkQ ⁻¹' {0} := by
-      ext x; simp [Submodule.Quotient.mk_eq_zero]
+      ext x; simp
     rw [this]
     exact isClosed_singleton.preimage hc
   haveI : ν.Regular := inferInstance
@@ -337,7 +341,7 @@ theorem coe_sigmaGL (g : G) :
 
 theorem continuous_sigmaGL : Continuous (AutomorphicForm.sigmaGL K L F σ : G → G) := by
   refine continuous_GL_of (fun i j => ?_) (fun i j => ?_)
-  · simp only [coe_sigmaGL, Matrix.map_apply]
+  · simp only [coe_sigmaGL]
     exact (continuous_sigmaTensor σ).comp (Units.continuous_val.matrix_elem i j)
   · have : ∀ x : G, (((AutomorphicForm.sigmaGL K L F σ x)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j =
         AutomorphicForm.sigmaTensor K L F σ (((x⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j) := by
@@ -352,7 +356,7 @@ theorem measurable_sigmaGL : Measurable (AutomorphicForm.sigmaGL K L F σ : G �
 def emb (c : F) : E := (1 : L) ⊗ₜ[K] c
 
 theorem emb_mul (c d : F) : emb (K := K) (L := L) (v := v) (c * d) = emb c * emb d := by
-  simp [emb, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [emb]
 
 theorem emb_one : emb (K := K) (L := L) (v := v) (1 : F) = 1 := rfl
 
@@ -395,7 +399,7 @@ open scoped Classical
 def tm (p : Q) : Matrix (Fin 2) (Fin 2) E := !![p.1, 0; 0, p.2]
 
 theorem det_tm (p : Q) : (tm p).det = p.1 * p.2 := by
-  simp [tm, Matrix.det_fin_two_of]
+  simp [tm]
 
 theorem continuous_tm : Continuous (tm : Q → Matrix (Fin 2) (Fin 2) E) := by
   refine continuous_matrix fun i j => ?_
@@ -488,13 +492,13 @@ def sm (q : Q) : Matrix (Fin 2) (Fin 2) E := !![1 + q.1 * q.2, q.1; q.2, 1]
 def smi (q : Q) : Matrix (Fin 2) (Fin 2) E := !![1, -q.1; -q.2, 1 + q.1 * q.2]
 
 theorem det_sm (q : Q) : (sm q).det = 1 := by
-  simp [sm, Matrix.det_fin_two_of]
+  simp [sm]
 
 theorem sm_mul_smi (q : Q) : sm q * smi q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [sm, smi, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem smi_mul_sm (q : Q) : smi q * sm q = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [sm, smi, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [sm, smi, Matrix.mul_apply] <;> ring
 
 def sGL (q : Q) : G := ⟨sm q, smi q, sm_mul_smi q, smi_mul_sm q⟩
 
@@ -544,7 +548,7 @@ theorem mul_comm_of_mem (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) =
   change ((s : GF) : Matrix (Fin 2) (Fin 2) F) * ((t : GF) : Matrix (Fin 2) (Fin 2) F) =
     ((t : GF) : Matrix (Fin 2) (Fin 2) F) * ((s : GF) : Matrix (Fin 2) (Fin 2) F)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hs01, hs10, ht01, ht10] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hs01, hs10, ht01, ht10] <;> ring
 
 def c1 (t : GF) : E := emb ((t : Matrix (Fin 2) (Fin 2) F) 0 0)
 def c2 (t : GF) : E := emb ((t : Matrix (Fin 2) (Fin 2) F) 1 1)
@@ -586,7 +590,7 @@ theorem coe_toTensorGL_of_mem (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2
   obtain ⟨h01, h10⟩ := entries_eq_zero_of_mem hab hγ ht
   rw [coe_toTensorGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply, c1, c2, h01, h10, emb_zero]
+  fin_cases i <;> fin_cases j <;> simp [c1, c2, h01, h10, emb_zero]
 
 theorem toTensorGL_mul_uGL (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
     (t : AutomorphicForm.localCentralizer K v γ) {p : Q} (hp : p ∈ goodT) :
@@ -597,7 +601,7 @@ theorem toTensorGL_mul_uGL (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F
   apply Units.ext
   rw [Units.val_mul, coe_uGL_of_mem hp, coe_uGL_of_mem hp', coe_toTensorGL_of_mem hab hγ t.2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, act, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [tm, act, Matrix.mul_apply]
 
 theorem act_mem_goodT_iff (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
     (t : AutomorphicForm.localCentralizer K v γ) (p : Q) :
@@ -851,7 +855,7 @@ theorem measurePreserving_act (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2
   rw [Measure.map_apply hm hs, ← lintegral_indicator_one (hm hs), ← lintegral_indicator_one hs]
   have h1 : (fun p : Q => (act (K := K) (L := L) (t : GF) ⁻¹' s).indicator (1 : Q → ℝ≥0∞) p) =
       fun p : Q => s.indicator (1 : Q → ℝ≥0∞) (act (K := K) (L := L) (t : GF) p) := by
-    funext p; simp [Set.indicator, Set.mem_preimage]
+    funext p; simp [Set.indicator]
   rw [h1]
   exact lintegral_comp_act ν hab hγ t (measurable_one.indicator hs)
 

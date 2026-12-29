@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsNoetherianRing_exists_completeOrthogonalIdempotents_forall_connectedSpace_primeSpectrum
 
 universe u
@@ -65,8 +71,7 @@ theorem solution (R : Type u) [CommRing R] [IsNoetherianRing R] :
       e c ∉ p.asIdeal ↔ ConnectedComponents.mk p = c := by
     intro c p
     have := congrArg (p ∈ ·) (hbasic c)
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, SetLike.mem_coe,
-      PrimeSpectrum.mem_basicOpen, eq_iff_iff] at this
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, PrimeSpectrum.mem_basicOpen, eq_iff_iff] at this
     exact this.symm
 
   have hortho : ∀ c d, c ≠ d → e c * e d = 0 := by
@@ -91,7 +96,7 @@ theorem solution (R : Type u) [CommRing R] [IsNoetherianRing R] :
     apply PrimeSpectrum.basicOpen_injOn_isIdempotentElem hs IsIdempotentElem.one
     rw [PrimeSpectrum.basicOpen_one]
     ext p
-    simp only [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen, Opens.coe_top, Set.mem_univ, iff_true]
+    simp only [PrimeSpectrum.mem_basicOpen, Opens.coe_top, Set.mem_univ, iff_true]
     intro hsum
     set c₀ := ConnectedComponents.mk p
     have h0 : e c₀ ∉ p.asIdeal := (hmem c₀ p).mpr rfl

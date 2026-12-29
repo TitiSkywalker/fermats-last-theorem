@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_finrank_connectedComponent_succ_eq_mul_of_ker_eq_span_one_sub
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_finrank_connectedComponent_succ_eq_mul_of_ker_eq_span_one_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
 
 universe u v w w'

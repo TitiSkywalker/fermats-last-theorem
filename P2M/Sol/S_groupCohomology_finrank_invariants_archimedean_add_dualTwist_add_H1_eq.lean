@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
-import Theorems.Thm_ExtCitation_cycloChar_complexConjugation_eq_neg_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Theorems.Thm_ExtCitation_cycloChar_complexConjugation_eq_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_invariants_archimedean_add_dualTwist_add_H1_eq
 
 set_option autoImplicit false
@@ -59,10 +63,10 @@ theorem exists_level_not_fixed :
     have := congrArg Complex.im hz.symm
     simp only [Complex.conj_im] at this
     linarith
-  have hre : (z * z).re = z.re * z.re := by simp [Complex.mul_re, him]
+  have hre : (z * z).re = z.re * z.re := by simp [him]
   rw [hz2] at hre
   simp only [Complex.neg_re, Complex.one_re] at hre
-  nlinarith [mul_self_nonneg z.re]
+  linarith [mul_self_nonneg z.re]
 
 theorem gen_ne_one : (archimedeanGen : Gc) ≠ 1 := by
   intro h
@@ -266,7 +270,7 @@ theorem mem_levelCocycles₂_of (m : M) (hm : Nm M m = 0) :
   intro g h j
   rcases eq_one_or_eq_gen g with rfl | rfl <;> rcases eq_one_or_eq_gen h with rfl | rfl <;>
     rcases eq_one_or_eq_gen j with rfl | rfl
-  all_goals simp [res_ρ_one, res_ρ_gen, gen_ne_one, gen_mul_gen, hρm]
+  all_goals simp [res_ρ_gen, gen_ne_one, gen_mul_gen, hρm]
 
 theorem mem_levelCoboundaries₂_of (f : Gc × Gc → M) (hf : f ∈ cocycles₂ (Rep.res archimedeanLoc M))
     (y : M) (hy : ev₂ M f = Np M y) : f ∈ levelCoboundaries₂ archimedeanLoc (Rep.res archimedeanLoc M) := by

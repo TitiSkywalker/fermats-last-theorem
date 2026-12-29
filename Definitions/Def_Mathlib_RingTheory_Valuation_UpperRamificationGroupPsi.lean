@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -33,7 +39,7 @@ theorem herbrandPhi_segment (m : ℕ) {u : ℚ} (h1 : (m : ℚ) ≤ u) (h2 : u �
         have hm1 : (1 : ℚ) ≤ (m : ℚ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hm
         linarith
       subst hm0
-      have hu0 : u = 0 := le_antisymm hu (by simpa using h1)
+      have hu0 : u = 0 := le_antisymm hu (h1)
       subst hu0
       simp
     ·

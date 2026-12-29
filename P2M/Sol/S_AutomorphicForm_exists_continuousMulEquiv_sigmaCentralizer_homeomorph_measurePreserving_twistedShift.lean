@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Theorems.Thm_MeasureTheory_exists_measurableEquiv_measurePreserving_pi_apply_succ_eq_inv_mul_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Theorems.Thm_MeasureTheory_exists_measurableEquiv_measurePreserving_pi_apply_succ_eq_inv_mul_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuousMulEquiv_sigmaCentralizer_homeomorph_measurePreserving_twistedShift
 
 set_option autoImplicit false
@@ -29,11 +34,11 @@ def rho (θ : G →* G) (m : ℕ) : (Fin (m + 1) → G) →* (Fin (m + 1) → G)
 variable (θ : G →* G) {m : ℕ}
 
 @[scoped simp] theorem rho_apply_last (x : Fin (m + 1) → G) : rho θ m x (Fin.last m) = θ (x 0) := by
-  simp [rho, MonoidHom.pi_apply, Fin.lastCases_last]
+  simp [rho, Fin.lastCases_last]
 
 @[scoped simp] theorem rho_apply_castSucc (x : Fin (m + 1) → G) (k : Fin m) :
     rho θ m x k.castSucc = x k.succ := by
-  simp [rho, MonoidHom.pi_apply, Fin.lastCases_castSucc]
+  simp [rho, Fin.lastCases_castSucc]
 
 def listProd {n : ℕ} (g : Fin n → G) : G := (List.ofFn g).prod
 
@@ -386,6 +391,6 @@ theorem solution
           X (((e t : AutomorphicForm.sigmaCentralizer θ (List.ofFn δ).prod) : G) * p.1, p.2)) :=
   by
   have h := P2mTwistedShiftDescent.exists_straighten θ δ μ
-  dsimp only [P2mTwistedShiftDescent.rho, P2mTwistedShiftDescent.listProd,
+  dsimp only [P2mTwistedShiftDescent.listProd,
     P2mTwistedShiftDescent.string] at h
   exact h

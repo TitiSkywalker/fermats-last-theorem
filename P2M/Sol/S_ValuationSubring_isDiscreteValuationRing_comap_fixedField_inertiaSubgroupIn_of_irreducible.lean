@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois
-import Theorems.Thm_ValuationSubring_exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois
+public import Theorems.Thm_ValuationSubring_exists_valuation_mul_zpow_eq_one_of_forall_inertia_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn_of_irreducible
 
 set_option autoImplicit false
@@ -74,7 +79,7 @@ theorem key (hP : P.LiesOverPrime q) (ϖ : F) (hϖP : algebraMap F (AlgebraicClo
           ≤ 1 * P.valuation (algebraMap F (AlgebraicClosure ℚ) ϖ) ^ n.toNat := by gcongr
         _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hϖ1 hk0
     exact absurd hn hlt.ne
-  refine ⟨(-n).toNat, y * algebraMap F (AlgebraicClosure ℚ) ϖ ^ n, by simpa using hn, ?_, ?_⟩
+  refine ⟨(-n).toNat, y * algebraMap F (AlgebraicClosure ℚ) ϖ ^ n, hn, ?_, ?_⟩
   · intro σ hσ
     rw [map_mul, map_zpow₀, hfix σ hσ, AlgEquiv.commutes]
   · rw [mul_assoc, ← zpow_natCast, ← zpow_add₀ hϖ0]

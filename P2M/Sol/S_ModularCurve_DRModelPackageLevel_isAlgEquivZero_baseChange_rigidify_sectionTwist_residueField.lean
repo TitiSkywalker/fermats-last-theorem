@@ -1,36 +1,20 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_pullbackCurve_comp0_sectionTwist_iso
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_rigidify_pullbackCurve_comp1_sectionTwist_iso
-import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_foldr_ofPoint_of_sum_filter_eq_zero
-import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_of_isAlgEquivZero_pullback_curveChange_of_twoGluedSmoothCurves
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_ofInvertible_L_iso_of_field
-import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
-import Theorems.Thm_ModularCurve_ssPlaces_nonempty
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_isInvertible_sectionTwist
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_pullbackCurve_comp0_sectionTwist_iso
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_nonempty_rigidify_pullbackCurve_comp1_sectionTwist_iso
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_foldr_ofPoint_of_sum_filter_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_of_isAlgEquivZero_pullback_curveChange_of_twoGluedSmoothCurves
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_ofInvertible_L_iso_of_field
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_finite_crossings
+public import Theorems.Thm_ModularCurve_ssPlaces_nonempty
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isInvertible_sectionTwist
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isAlgEquivZero_baseChange_rigidify_sectionTwist_residueField
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular SheafOfModules.isIso_ihomModelToIhom AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra
@@ -66,17 +50,17 @@ theorem RingHom.eq_of_isLocalRing_of_comp_eq_id
     {A K : Type*} [CommRing A] [IsLocalRing A] [Field K]
     (φ ψ : A →+* K) (ι : K →+* A)
     (hφ : φ.comp ι = RingHom.id K) (hψ : ψ.comp ι = RingHom.id K) : φ = ψ := by
-  have hφs : Function.Surjective φ := fun k => ⟨ι k, by simpa using RingHom.congr_fun hφ k⟩
-  have hψs : Function.Surjective ψ := fun k => ⟨ι k, by simpa using RingHom.congr_fun hψ k⟩
+  have hφs : Function.Surjective φ := fun k => ⟨ι k, RingHom.congr_fun hφ k⟩
+  have hψs : Function.Surjective ψ := fun k => ⟨ι k, RingHom.congr_fun hψ k⟩
   have hker : RingHom.ker φ = RingHom.ker ψ := by
     rw [IsLocalRing.ker_eq_maximalIdeal φ hφs, IsLocalRing.ker_eq_maximalIdeal ψ hψs]
   ext a
   have h1 : a - ι (φ a) ∈ RingHom.ker φ := by
     rw [RingHom.mem_ker, map_sub, sub_eq_zero]
-    simpa using (RingHom.congr_fun hφ (φ a)).symm
+    exact (RingHom.congr_fun hφ (φ a)).symm
   rw [hker, RingHom.mem_ker, map_sub, sub_eq_zero] at h1
   rw [h1]
-  simpa using (RingHom.congr_fun hψ (φ a)).symm
+  exact (RingHom.congr_fun hψ (φ a)).symm
 
 namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.pullback Hom Hom.stalkMap_congr_point_assoc Hom.stalkMap_congr_hom Hom.stalkMap_comp stalkClosedPointTo Modules Opens residue Hom.stalkMap_id Pullback.exists_preimage_pullback Hom.comp_apply Modules.IsInvertible Modules.isInvertible_unit Modules.rigidify" end Scheme
 p2m_open_scoped "AlgebraicGeometry.Scheme" in
@@ -299,7 +283,7 @@ theorem solution
     have hwcl : w ∈ closedPoints (fibre0 (N₀ := N₀) (algebraMap (R p) (ResidueField ↥A))) := by
       rw [mem_closedPoints_iff] at hycl ⊢
       have hpre : (𝔓.comp (ResidueField ↥A) (algebraMap (R p) (ResidueField ↥A)) (c i)).base ⁻¹' {(y i).base (IsLocalRing.closedPoint _)} = {w} := by
-        ext v; simp only [Set.mem_preimage, Set.mem_singleton_iff]
+        ext v; simp only [Set.mem_preimage]
         constructor
         · intro hv; exact (𝔓.comp (ResidueField ↥A) (algebraMap (R p) (ResidueField ↥A)) (c i)).isClosedEmbedding.injective (hv.trans hw.symm)
         · rintro rfl; exact hw

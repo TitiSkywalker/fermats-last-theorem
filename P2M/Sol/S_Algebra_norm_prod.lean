@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.Norm.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Norm.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_norm_prod
 
 theorem solution {R A B : Type*} [CommRing R] [Ring A] [Ring B] [Algebra R A] [Algebra R B] [Module.Free R A] [Module.Finite R A] [Module.Free R B] [Module.Finite R B] (x : A × B) : Algebra.norm R x = Algebra.norm R x.1 * Algebra.norm R x.2 := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_span_eq_top_forall_exists_bijective_and_apply_eq_of_comp_eq_smul_comp
 
 set_option autoImplicit false
@@ -254,7 +260,7 @@ theorem exists_locGen_of_free (r : R)
       rw [Fintype.sum_eq_single i₀ (fun j hj => absurd (hi₀ j) hj)]
     have hinj : ∀ a : L, a • bL i₀ = 0 → a = 0 := fun a ha => by
       have := congrArg (fun x => bL.repr x i₀) ha
-      simpa [bL.repr_self, Finsupp.single_eq_same] using this
+      simpa [Finsupp.single_eq_same] using this
 
     obtain ⟨w₀, s₀, hws⟩ : ∃ (w₀ : P) (s₀ : S), LocalizedModule.mk w₀ s₀ = bL i₀ :=
       LocalizedModule.induction_on (β := fun x => ∃ (w₀ : P) (s₀ : S), LocalizedModule.mk w₀ s₀ = x)
@@ -272,7 +278,7 @@ theorem exists_locGen_of_free (r : R)
       refine ⟨r ^ l * a, l + (i + j), ?_⟩
       have hu' : (r ^ l * (r ^ i * r ^ j)) • m = (r ^ l * a) • w₀ := by
         have h2 := hu
-        simp only [Submonoid.smul_def, Submonoid.coe_mul, OneMemClass.coe_one, one_smul, smul_smul] at h2
+        simp only [Submonoid.smul_def, OneMemClass.coe_one, one_smul, smul_smul] at h2
         rw [hl, hi, hj]
         exact h2
       rw [pow_add, pow_add]
@@ -368,7 +374,7 @@ theorem bijective_sum_smul_of_locGen (r : R) (v : H → M)
     rw [Algebra.smul_def, ← hi, ← hi', ← mul_assoc, ← mul_assoc] at hk'
     have hU : IsUnit (algebraMap R Rj (r ^ k) * algebraMap R Rj (r ^ i) * algebraMap R Rj (r ^ i')) :=
       ((hunit k).mul (hunit i)).mul (hunit i')
-    simpa [Pi.zero_apply] using (hU.mul_right_eq_zero).mp hk'
+    simpa using (hU.mul_right_eq_zero).mp hk'
   ·
     obtain ⟨⟨m, s⟩, hms⟩ := IsLocalizedModule.surj (Submonoid.powers r) ℓ y
     obtain ⟨a, k, hk⟩ := hgen m

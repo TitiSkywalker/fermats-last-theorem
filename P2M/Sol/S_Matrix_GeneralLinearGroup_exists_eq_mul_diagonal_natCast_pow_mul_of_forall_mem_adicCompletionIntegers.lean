@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_eq_mul_diagonal_natCast_pow_mul_of_forall_mem_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem scalar_mul_apply (r : K) (A : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) :
 
 theorem isInt_diagonal {x y : K} (hx : x ∈ O) (hy : y ∈ O) : IsInt O (Matrix.diagonal ![x, y]) := by
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hx, hy, O.zero_mem]
+  fin_cases i <;> fin_cases j <;> simp [hx, hy, O.zero_mem]
 
 end Generic
 
@@ -201,8 +206,8 @@ theorem solution
     congr 1
     funext i
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, Pi.one_apply]; exact huu
-    · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, Pi.one_apply]
+    · simp only [Fin.zero_eta, Matrix.cons_val_zero, Pi.one_apply]; exact huu
+    · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, Pi.one_apply]
       calc uK * u'K * (uiK * u'iK) = (uK * uiK) * (u'K * u'iK) := by ring
         _ = 1 := by rw [huu, hu'u', one_mul]
   have hU'U : U' * U = 1 := mul_eq_one_comm.mp hUU'
@@ -221,9 +226,9 @@ theorem solution
     congr 1
     funext i
     fin_cases i
-    · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, mul_one]
+    · simp only [Fin.zero_eta, Matrix.cons_val_zero, mul_one]
       exact hsu
-    · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+    · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       rw [hsu, htu, he₂, pow_add]
       ring
 
@@ -279,8 +284,8 @@ theorem solution
             ![((ℓ : ℕ) : v.adicCompletion ℚ) ^ e₁, ((ℓ : ℕ) : v.adicCompletion ℚ) ^ e₂] i) =
             ![((ℓ : ℕ) : v.adicCompletion ℚ) ^ (e₁ - 1), ((ℓ : ℕ) : v.adicCompletion ℚ) ^ (e₂ - 1)] := by
           funext i; fin_cases i
-          · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]; exact h1
-          · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]; exact h2
+          · simp only [Fin.zero_eta, Matrix.cons_val_zero]; exact h1
+          · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]; exact h2
         rw [this]
         exact isInt_diagonal _ (pow_mem hℓO _) (pow_mem hℓO _)
       have heq : (((ℓ : ℕ) : v.adicCompletion ℚ))⁻¹ • (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) =

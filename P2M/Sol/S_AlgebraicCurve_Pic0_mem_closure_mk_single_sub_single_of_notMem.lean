@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single_of_notMem
 
 set_option autoImplicit false
@@ -61,7 +65,7 @@ theorem solution
         ∑ v ∈ D.support, D v • (⟨Finsupp.single v (1 : ℤ) - Finsupp.single V₀ 1, hgen_mem v⟩ : Divisor.degZero (K := K) (F := F)) := by
       apply Subtype.ext
       rw [AddSubgroup.val_finset_sum]
-      simp only [AddSubgroupClass.coe_zsmul]
+      simp only
       exact hDiv.symm
     rw [hDeq]
     show QuotientAddGroup.mk _ ∈ _
@@ -94,8 +98,8 @@ theorem solution
     rw [Finsupp.sub_apply, Finsupp.sub_apply, hPf w, hford w hw]
     by_cases hwV : w = V
     · subst hwV
-      simp [Finsupp.single_apply, hwV₀, hwV₀.symm]
-    · simp [Finsupp.single_apply, hwV, Ne.symm hwV, hwV₀, hwV₀.symm]
+      simp [Finsupp.single_apply, hwV₀]
+    · simp [Finsupp.single_apply, hwV, hwV₀, hwV₀.symm]
   have hsplit : (⟨Finsupp.single V (1 : ℤ) - Finsupp.single V₀ 1, hVdeg⟩ : Divisor.degZero (K := K) (F := F)) =
       ⟨Finsupp.single V (1 : ℤ) - Finsupp.single V₀ 1 - Pf, hD'mem⟩ + ⟨Pf, hPfmem⟩ := by
     apply Subtype.ext

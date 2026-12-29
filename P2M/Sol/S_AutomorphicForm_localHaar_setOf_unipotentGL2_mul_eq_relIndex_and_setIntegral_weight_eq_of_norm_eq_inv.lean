@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_localHaar_setOf_unipotentGL2_mul_eq_relIndex_and_setIntegral_weight_eq_of_norm_eq_inv
 
 set_option autoImplicit false
@@ -147,9 +153,9 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖A‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖D‖ ≤ 1 := by simpa using h1 1 1
-    have hy : ‖B‖ ≤ 1 := by simpa using h1 0 1
+    have ha : ‖A‖ ≤ 1 := h1 0 0
+    have hb : ‖D‖ ≤ 1 := h1 1 1
+    have hy : ‖B‖ ≤ 1 := h1 0 1
     have ha1 : ‖A‖ = 1 := by
       by_contra hne
       exact (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (lt_of_le_of_ne ha hne) hb).ne h2
@@ -157,10 +163,10 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
   · rintro ⟨ha, hb, hy⟩
     refine ⟨fun i j => ?_, by rw [ha, hb, one_mul]⟩
     fin_cases i <;> fin_cases j
-    · simpa using ha.le
-    · simpa using hy
+    · exact ha.le
+    · exact hy
     · simp
-    · simpa using hb.le
+    · exact hb.le
 
 theorem unipotentGL2_mem_iff (y : Kv) : unipotentGL2 y ∈ localIntegralSet K v ↔ ‖y‖ ≤ 1 := by
   rw [upper_mem_iff K v (A := 1) (B := y) (D := 1) (unipotentGL2_coe y)]
@@ -342,7 +348,7 @@ theorem isOpen_V (s : ℕ) : IsOpen (V K v Λ π s) := by
   have hV : V K v Λ π s = ⋃ y ∈ {y : Kv | y ∈ Λ ∧ π ^ s * y ∈ v.adicCompletionIntegers K},
       (fun k => unipotentGL2 y * k) '' localIntegralSet K v := by
     ext x
-    simp only [V, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, exists_prop]
+    simp only [V, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
     constructor
     · rintro ⟨y, k, hy, hk, rfl⟩; exact ⟨y, hy, k, hk, rfl⟩
     · rintro ⟨y, hy, k, hk, rfl⟩; exact ⟨y, k, hy, hk, rfl⟩

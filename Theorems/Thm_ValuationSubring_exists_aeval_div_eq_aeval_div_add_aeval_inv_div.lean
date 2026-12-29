@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_aeval_div_eq_aeval_div_add_aeval_inv_div
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_aeval_div_eq_aeval_div_add_aeval_inv_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 

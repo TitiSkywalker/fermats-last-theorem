@@ -1,12 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_MumfordTruncation
-import Theorems.Thm_TwoChartCech_Mumford_finite_K0
-import Theorems.Thm_TwoChartCech_Mumford_flat_K0
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.EquationalCriterion
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.Algebra.Module.FinitePresentation
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_MumfordTruncation
+public import Theorems.Thm_TwoChartCech_Mumford_finite_K0
+public import Theorems.Thm_TwoChartCech_Mumford_flat_K0
+public import Mathlib.RingTheory.Flat.EquationalCriterion
+public import Mathlib.Algebra.Module.FinitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_Mumford_projective_K0
 
 set_option autoImplicit false

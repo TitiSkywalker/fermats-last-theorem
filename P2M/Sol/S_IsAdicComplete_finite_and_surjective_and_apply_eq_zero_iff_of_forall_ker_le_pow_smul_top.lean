@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAdicComplete_finite_and_surjective_and_apply_eq_zero_iff_of_forall_ker_le_pow_smul_top
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem eq_of_eq_of_le {x x' : ∀ k, M k} (hx : ∀ k, t k (x (k + 1)) = x k)
   suffices H : ∀ d k, k + d = m → x k = x' k from H (m - k) k (by omega)
   intro d
   induction d with
-  | zero => intro k hk; subst hk; simpa using h
+  | zero => intro k hk; subst hk; exact h
   | succ d ih =>
     intro k hk
     rw [← hx k, ← hx' k, ih (k + 1) (by omega)]
@@ -130,7 +136,7 @@ theorem apply_mem_of_mem_smul_top {ι : Type*} (J : Ideal R) {e : ι → R}
     (he : e ∈ J • (⊤ : Submodule R (ι → R))) (i : ι) : e i ∈ J := by
   refine Submodule.smul_induction_on (p := fun e : ι → R => e i ∈ J) he ?_ ?_
   · intro r hr x _
-    simpa using J.mul_mem_right (x i) hr
+    exact J.mul_mem_right (x i) hr
   · intro x y hx hy
     simpa using J.add_mem hx hy
 
@@ -138,7 +144,7 @@ theorem mem_smul_top_of_forall_apply_mem {ι : Type*} [Fintype ι] [DecidableEq 
     {e : ι → R} (he : ∀ i, e i ∈ J) : e ∈ J • (⊤ : Submodule R (ι → R)) := by
   have : e = ∑ i, e i • (Pi.single i (1 : R) : ι → R) := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   rw [this]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (he i) Submodule.mem_top
 
@@ -156,7 +162,7 @@ variable [IsAdicComplete I R]
 
 include hg in
 theorem t_Ψ (k : ℕ) (c : ι → R) : t k (Ψ R g (k + 1) c) = Ψ R g k c := by
-  simp [Fintype.linearCombination_apply, map_sum, map_smul, hg]
+  simp [Fintype.linearCombination_apply, map_smul, hg]
 
 include hspan in
 theorem Ψ_surjective (k : ℕ) : Surjective (Ψ R g k) :=
@@ -170,7 +176,7 @@ theorem Ψ_eq_zero_of_forall_mem [DecidableEq ι] (k : ℕ) {e : ι → R}
     Submodule.mem_map_of_mem (mem_smul_top_of_forall_apply_mem _ he)
   rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr (Ψ_surjective g hspan k),
     hI k] at hmem
-  simpa using hmem
+  exact hmem
 
 include hker hg hspan in
 omit [IsAdicComplete I R] in
@@ -241,11 +247,11 @@ theorem exists_forall_Ψ_eq [DecidableEq ι] (x : ∀ k, M k) (hx : ∀ k, t k (
     have hsplit : L = (C j).1 + (L - (C j).1) := by abel
     rw [hsplit, map_add, (C j).2, Ψ_eq_zero_of_forall_mem I hI g hspan (n + j) (fun i => ?_),
       add_zero]
-    simpa using hL i j
+    exact hL i j
 
   rcases le_or_gt k n with hk | hk
   · exact eq_of_eq_of_le t (x := fun k => Ψ R g k L) (x' := x) (fun k => t_Ψ t g hg k L) hx
-      (m := n) (by simpa using hhigh 0) hk
+      (m := n) (hhigh 0) hk
   · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hk.le
     exact hhigh j
 
@@ -279,7 +285,7 @@ theorem solution
   let Φ : (Fin r → R) →ₗ[R] (∀ n, M n) := Fintype.linearCombination R g
   have hΦ : ∀ (c : Fin r → R) (k : ℕ), Φ c k = Ψ R g k c := by
     intro c k
-    simp [Φ, Fintype.linearCombination_apply, Finset.sum_apply, Pi.smul_apply]
+    simp [Φ, Fintype.linearCombination_apply, Pi.smul_apply]
   have hgL : ∀ i, g i ∈ L := fun i => (hL _).mpr (hg i)
   have hrange_le : LinearMap.range Φ ≤ L := by
     rw [Fintype.range_linearCombination, Submodule.span_le]
@@ -314,4 +320,4 @@ theorem solution
     rw [Submodule.map_smul''] at this
     have hle : I ^ (n + 1) • L.map (LinearMap.proj n : (∀ k, M k) →ₗ[R] M n) ≤ ⊥ := by
       rw [← hI n]; exact smul_mono_right _ le_top
-    simpa using hle this
+    exact hle this

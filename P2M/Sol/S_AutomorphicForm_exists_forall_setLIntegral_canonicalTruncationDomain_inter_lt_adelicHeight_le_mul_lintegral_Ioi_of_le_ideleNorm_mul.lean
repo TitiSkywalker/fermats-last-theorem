@@ -1,17 +1,20 @@
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_FnTwist
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_canonicalTruncationDomain_inter_lt_adelicHeight_le_mul_setLIntegral_iwasawa_indicator
-import Theorems.Thm_NumberField_Idele_exists_setLIntegral_comp_ideleNorm_eq_mul_lintegral_Ioi
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_canonicalTruncationDomain_inter_lt_adelicHeight_le_mul_setLIntegral_iwasawa_indicator
+public import Theorems.Thm_NumberField_Idele_exists_setLIntegral_comp_ideleNorm_eq_mul_lintegral_Ioi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_setLIntegral_canonicalTruncationDomain_inter_lt_adelicHeight_le_mul_lintegral_Ioi_of_le_ideleNorm_mul
 attribute [-instance] M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv
@@ -137,7 +140,7 @@ theorem solution
     intro z t k
     have hdO : Matrix.GeneralLinearGroup.det (diagOne t : AdelicGL2 (𝓞 K) K) = t := by
       ext
-      simp [Matrix.GeneralLinearGroup.val_det_apply, diagOne, Matrix.det_fin_two]
+      simp [diagOne, Matrix.det_fin_two]
     rw [map_mul, map_mul, AutomorphicForm.det_centralScalar K z, hdO, NumberField.TateGlobal.ideleNorm_mul,
       NumberField.TateGlobal.ideleNorm_mul, pow_two, NumberField.TateGlobal.ideleNorm_mul, hcK]
     ring
@@ -192,8 +195,7 @@ theorem solution
           (∫⁻ k, φ r y k ∂(maximalCompactHaar K)) * ENNReal.ofReal y⁻¹) * ENNReal.ofReal r⁻¹) := by
     calc _ ≤ ∫⁻ z in D, ∫⁻ t in D, ∫⁻ k, φ (NumberField.TateGlobal.ideleNorm K z)
             (NumberField.TateGlobal.ideleNorm K t) k
-          ∂(maximalCompactHaar K) ∂(NumberField.Idele.idelicHaar K) ∂(NumberField.Idele.idelicHaar K) := by
-          exact lintegral_mono (fun z => lintegral_mono (fun t => lintegral_mono (fun k => hA z t k)))
+          ∂(maximalCompactHaar K) ∂(NumberField.Idele.idelicHaar K) ∂(NumberField.Idele.idelicHaar K) := lintegral_mono (fun z => lintegral_mono (fun t => lintegral_mono (fun k => hA z t k)))
       _ = ∫⁻ z in D, (V * ∫⁻ y in Set.Ioi (0:ℝ), (∫⁻ k, φ (NumberField.TateGlobal.ideleNorm K z) y k
             ∂(maximalCompactHaar K)) * ENNReal.ofReal y⁻¹) ∂(NumberField.Idele.idelicHaar K) := by
           refine lintegral_congr (fun z => ?_)

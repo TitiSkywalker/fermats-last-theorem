@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_algHom_comp_hopfKer_val_eq_iff
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_algHom_comp_hopfKer_val_eq_iff
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
 set_option autoImplicit false
 

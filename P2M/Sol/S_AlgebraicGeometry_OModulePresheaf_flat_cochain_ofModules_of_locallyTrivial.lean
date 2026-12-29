@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_flat_sections_of_flat
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_flat_cochain_ofModules_of_locallyTrivial
 
 universe u
@@ -36,7 +41,7 @@ theorem isAffineOpen_inter {V : Scheme.{u}} [V.IsSeparated] (K : V.OrderedAffine
         · exact inf_le_right.trans (by
             have := K.inter_le (K.face s 0) k
             rw [K.face_val] at this
-            simpa [Fin.succAbove_zero] using this)
+            simpa using this)
     rw [this]
     exact (K.isAffineOpen _).inf (ih _)
 

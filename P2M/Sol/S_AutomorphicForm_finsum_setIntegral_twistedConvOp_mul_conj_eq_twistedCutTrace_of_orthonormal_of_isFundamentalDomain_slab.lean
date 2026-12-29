@@ -1,8 +1,11 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_twistedConvOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_of_isBiInvariantUnder_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_setIntegral_twistedConvOp_mul_conj_eq_zero_of_exists_apply_act_ne_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_twistedConvOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_of_isBiInvariantUnder_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_setIntegral_twistedConvOp_mul_conj_eq_zero_of_exists_apply_act_ne_of_isFundamentalDomain_slab
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finsum_setIntegral_twistedConvOp_mul_conj_eq_twistedCutTrace_of_orthonormal_of_isFundamentalDomain_slab
 attribute [-instance] FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing
 attribute [-instance] M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
@@ -109,7 +112,7 @@ theorem isLsXiFunction_and_memLp_of_mem {u : AdelicGL2 (𝓞 L) L → ℂ}
   · rintro c u - ⟨⟨hul, huc⟩, hu2⟩
     refine ⟨⟨fun γ g => ?_, fun z g => ?_⟩, hu2.const_smul c⟩
     · simp only [Pi.smul_apply, hul]
-    · simp only [Pi.smul_apply, huc, smul_eq_mul]
+    · simp only [Pi.smul_apply, huc]
       ring
 
 theorem isLsXiFunction_of_mem {u : AdelicGL2 (𝓞 L) L → ℂ}
@@ -373,12 +376,11 @@ theorem solution
       intro g hg i
       have hg' : ∑ j, g j • b (j : ι) = 0 := by
         have := congrArg (Subtype.val : W → AdelicGL2 (𝓞 L) L → ℂ) hg
-        simpa [e, Submodule.coe_sum, Submodule.coe_smul] using this
+        simpa [Submodule.coe_sum, Submodule.coe_smul] using this
       have h := congrArg (fun u => ip ΦL u (b i)) hg'
       rw [ip_sum_smul_left Finset.univ g (fun j : {i // cls i = Ψ} => b (j : ι)) (b i)
         (fun j _ => hb2 j) (hb2 i), ip_zero_left] at h
-      simp only [hip_e i, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true] at h
+      simp only [hip_e i, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ] at h
       exact h
     have hsp : ⊤ ≤ Submodule.span ℂ (Set.range e) := by
       rintro w -
@@ -386,7 +388,7 @@ theorem solution
         rw [hspan]; exact w.2
       have hrange : W.subtype '' Set.range e = b '' {i | cls i = Ψ} := by
         ext u
-        simp only [Set.mem_image, Set.mem_range, Set.mem_setOf_eq, Submodule.coe_subtype]
+        simp only [Set.mem_range, Set.mem_setOf_eq, Submodule.coe_subtype]
         constructor
         · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
           exact ⟨i, i.2, rfl⟩
@@ -405,7 +407,7 @@ theorem solution
             simp only [Submodule.coe_add]
             exact ip_add_left (hL2 _ w.2) (hL2 _ w'.2) (hb2 i)
           map_smul' := fun c w => by
-            simp only [Submodule.coe_smul, RingHom.id_apply]
+            simp only [RingHom.id_apply]
             exact ip_smul_left c _ _ }
       have key : B.coord i = f := by
         refine B.ext fun j => ?_
@@ -415,7 +417,7 @@ theorem solution
         exact (hip_e i j).symm
       intro w
       have := congrArg (fun g : W →ₗ[ℂ] ℂ => g w) key
-      simp [Module.Basis.coord_apply] at this
+      simp at this
       exact this
     rw [LinearMap.trace_eq_matrix_trace ℂ B, Matrix.trace]
     refine Finset.sum_congr rfl fun i _ => ?_

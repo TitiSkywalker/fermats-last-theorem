@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Omega_sum_add_eq_zero_of_isUnit_of_forall_v_apply_eq_mul_zpow
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Omega_sum_add_eq_zero_of_isUnit_of_forall_v_apply_eq_mul_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

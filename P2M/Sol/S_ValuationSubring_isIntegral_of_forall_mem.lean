@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isIntegral_of_forall_mem
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem isIntegral_of_forall_valuationSubring {K F : Type*} [Field K] [Field F] 
     apply hfC
     have hc' : (c : F) * g = 1 := by
       have := congrArg (fun x : S => (x : F)) hc
-      simpa using this
+      exact this
     have : f = (c : F) := by
       rw [eq_inv_of_mul_eq_one_left hc', hg, inv_inv]
     rw [this]; exact c.2
@@ -143,7 +149,7 @@ theorem isIntegral_of_forall_valuationSubring {K F : Type*} [Field K] [Field F] 
         obtain ⟨w, hw⟩ := hu.exists_right_inv
         have h2 : ((w : V) : K) = x := by
           have := congrArg (fun z : V => (z : K)) hw
-          simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
+          simp only [OneMemClass.coe_one] at this
           have h3 := eq_inv_of_mul_eq_one_right this
           rwa [inv_inv] at h3
         rw [← h2]; exact w.2

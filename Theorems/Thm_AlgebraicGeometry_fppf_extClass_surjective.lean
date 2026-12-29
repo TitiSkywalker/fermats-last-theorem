@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_fppf_extClass_surjective
+module
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_fppf_extClass_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open CategoryTheory Abelian Limits AlgebraicGeometry
 theorem AlgebraicGeometry.fppf_extClass_surjective
     (F : CategoryTheory.Sheaf Scheme.fppfTopology.{0} AddCommGrpCat.{1})

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
-import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_exists_forall_affineOpens_thread_smul_of_forall_exists_forall_le_of_isProper
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_exists_forall_affineOpens_thread_smul_of_forall_exists_forall_le_of_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

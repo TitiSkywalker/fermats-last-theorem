@@ -1,20 +1,25 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_ModularForm_HeckeOperator
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_ModularForm_HeckeOperator
 
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeU
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_ModularForm_mdifferentiable_heckeT
-import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
-import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
-import P2M.Util
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeU
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeT
+public import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
+public import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_eq_qCoeff_smul
 
 set_option autoImplicit false
@@ -57,8 +62,7 @@ theorem qCoeff_sub {f g : ℍ → ℂ} (hfper : Periodic (f ∘ ofComplex) 1) (h
   simp
 
 theorem periodic_const_smul {f : ℍ → ℂ} (hper : Periodic (f ∘ ofComplex) 1) (c : ℂ) :
-    Periodic ((c • f) ∘ ofComplex) 1 := fun z ↦ by
-  simpa using congrArg (c * ·) (hper z)
+    Periodic ((c • f) ∘ ofComplex) 1 := fun z ↦ congrArg (c * ·) (hper z)
 
 theorem periodic_add {f g : ℍ → ℂ} (hf : Periodic (f ∘ ofComplex) 1) (hg : Periodic (g ∘ ofComplex) 1) :
     Periodic ((f + g) ∘ ofComplex) 1 := fun z ↦ by

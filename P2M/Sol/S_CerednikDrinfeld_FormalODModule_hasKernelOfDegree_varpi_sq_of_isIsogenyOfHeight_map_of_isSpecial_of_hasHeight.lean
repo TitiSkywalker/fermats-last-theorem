@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasHeight_four_of_isIsogenyOfHeight
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_finite_and_projective_kerAlgebra_of_X_pow_mem
-import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
-import Theorems.Thm_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_map_of_surjective_of_isNilpotent_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasHeight_four_of_isIsogenyOfHeight
+public import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_map_of_surjective_of_isNilpotent_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_varpi_sq_of_isIsogenyOfHeight_map_of_isSpecial_of_hasHeight
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -132,7 +134,7 @@ theorem hasKernelOfDegree_varpi_of_hasHeight_four {B : Type} [CommRing B] [IsNoe
   have h4 : Module.finrank κ (MvPowerSeries (Fin 2) κ ⧸ Ideal.span (Set.range (Yκ.act (p : Zp2 p)))) = p ^ 4 := by
     have := hYκ.2.2 κ (RingHom.id κ)
     rwa [show (Yκ.act (p : Zp2 p)).map (RingHom.id κ) = Yκ.act (p : Zp2 p) from
-      funext fun i => by simp [Series.map, MvPowerSeries.map_id]] at this
+      funext fun i => by simp [MvPowerSeries.map_id]] at this
   rw [h4, show p ^ 4 = p ^ 2 * p ^ 2 by ring] at hmul
   have ha : Module.finrank κ (MvPowerSeries (Fin 2) κ ⧸ Ideal.span (Set.range Yκ.varpi)) = p ^ 2 :=
     Nat.mul_self_inj.1 hmul.symm

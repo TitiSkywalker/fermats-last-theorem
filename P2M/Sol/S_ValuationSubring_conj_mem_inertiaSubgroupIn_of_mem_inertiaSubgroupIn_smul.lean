@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
 
 open scoped Pointwise

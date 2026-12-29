@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -61,7 +66,7 @@ private theorem isClopen_sphere_valued {y : v.adicCompletion K} (hy : y ≠ 0) :
   have hset : {x : v.adicCompletion K | Valued.v x = Valued.v y}
       = {x | Valued.v.restrict x = Valued.v.restrict y} := by
     ext x
-    simp only [Set.mem_setOf_eq, le_antisymm_iff, Valuation.restrict_le_iff]
+    simp only [le_antisymm_iff, Valuation.restrict_le_iff]
   rw [hset]
   exact Valued.isClopen_sphere _ hr
 
@@ -558,7 +563,7 @@ private theorem ball_diff_zero_eq_iUnion (N : ℤ) :
     {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp N} \ {0}
       = ⋃ j : ℕ, shellZ K v (-N + j) := by
   ext x
-  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff, Set.mem_iUnion, mem_shellZ]
+  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_iUnion, mem_shellZ]
   constructor
   · rintro ⟨hle, hne⟩
     have hv0 : Valued.v x ≠ 0 := (Valuation.ne_zero_iff _).mpr hne
@@ -787,7 +792,7 @@ private theorem image_higherUnitsAt_eq {c : ℕ} (hc : 1 ≤ c) :
     ((↑) : (v.adicCompletion K)ˣ → v.adicCompletion K) '' higherUnitsAt K v c
       = {x : v.adicCompletion K | Valued.v (x - 1) ≤ WithZero.exp (-(c : ℤ))} := by
   ext x
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨u, hu, rfl⟩
     rcases hu.2 with h0 | h
@@ -1167,7 +1172,7 @@ private theorem stdEpsilonAt_eq_of_unram (hA : ∀ x : v.adicCompletion K, modul
   have hOa : O = {x : v.adicCompletion K | Valued.v (x - 0) ≤ WithZero.exp (-(0 : ℤ))} := by
     rw [hO0]
     ext x
-    simp only [Set.mem_setOf_eq, sub_zero, neg_zero]
+    simp only [sub_zero, neg_zero]
   have hμO : μ₀.real O = 1 := by
     rw [measureReal_def, show O = (integersPositiveCompacts K v : Set (v.adicCompletion K)) from rfl,
       Measure.addHaarMeasure_self, ENNReal.toReal_one]

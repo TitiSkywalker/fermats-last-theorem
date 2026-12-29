@@ -1,9 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Theorems.Thm_ModularForm_sturm_bound_of_isArithmetic
-import Theorems.Thm_ModularForm_finiteDimensional_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Theorems.Thm_ModularForm_sturm_bound_of_isArithmetic
+public import Theorems.Thm_ModularForm_finiteDimensional_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic
 
 p2m_open "UpperHalfPlane ModularForm P2MW.S_ModularForm_finiteDimensional_and_finrank_le_of_isArithmetic.ModularForm SlashInvariantForm Matrix.SpecialLinearGroup ConjAct"

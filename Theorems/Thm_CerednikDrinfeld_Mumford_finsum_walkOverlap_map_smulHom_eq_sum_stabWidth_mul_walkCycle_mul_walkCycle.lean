@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_WalkOverlap
-import Mathlib.Algebra.BigOperators.Finprod
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_finsum_walkOverlap_map_smulHom_eq_sum_stabWidth_mul_walkCycle_mul_walkCycle
+module
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_WalkOverlap
+public import Mathlib.Algebra.BigOperators.Finprod
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_finsum_walkOverlap_map_smulHom_eq_sum_stabWidth_mul_walkCycle_mul_walkCycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

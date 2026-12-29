@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem archRealGLAt_eq_archRealLiftAt (M : GL (Fin 2) ℝ) :
   rw [archRealLiftAt_of_det_ne_zero hw hdet]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 def chart (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) : (Fin 2 → Fin 2 → ℝ) → ℂ :=
   fun e => φ (g * archRealLiftAt hw e)
@@ -145,15 +151,15 @@ theorem archDerivAt_comm {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmooth
 
 omit hw in
 theorem bracket_H_E : archDirMatrix .H * archDirMatrix .E - archDirMatrix .E * archDirMatrix .H = (2 : ℝ) • archDirMatrix .E := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
+  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Fin.sum_univ_two] <;> norm_num
 
 omit hw in
 theorem bracket_H_Fm : archDirMatrix .H * archDirMatrix .Fm - archDirMatrix .Fm * archDirMatrix .H = (-2 : ℝ) • archDirMatrix .Fm := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Matrix.mul_apply, Fin.sum_univ_two] <;> norm_num
+  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Matrix.mul_apply] <;> norm_num
 
 omit hw in
 theorem bracket_E_Fm : archDirMatrix .E * archDirMatrix .Fm - archDirMatrix .Fm * archDirMatrix .E = (1 : ℝ) • archDirMatrix .H := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [archDirMatrix, Fin.sum_univ_two]
 
 theorem rel_E_H {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) (g : AdelicGL2 (𝓞 F) F) :
     archDerivAt hw .E (archDerivAt hw .H φ) g = archDerivAt hw .H (archDerivAt hw .E φ) g - 2 * archDerivAt hw .E φ g := by

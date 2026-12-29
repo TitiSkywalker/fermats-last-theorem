@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_SemilocalAdicCompletion
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRestrictScalars
-import Definitions.Def_AdicCompletionLocalRing
-import Definitions.Def_AdicCompletionTensorRing
+module
+public import Mathlib
+public import Definitions.Def_SemilocalAdicCompletion
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionRestrictScalars
+public import Definitions.Def_AdicCompletionLocalRing
+public import Definitions.Def_AdicCompletionTensorRing
 
-import Theorems.Thm_AdicCompletion_map_algebraLinearMap_injective_and_mem_range_iff_of_isInvariant
-import Theorems.Thm_AdicCompletion_semilocalComponent_smul_and_injOn_and_surjOn_fixedPoints
-import P2M.Util
+public import Theorems.Thm_AdicCompletion_map_algebraLinearMap_injective_and_mem_range_iff_of_isInvariant
+public import Theorems.Thm_AdicCompletion_semilocalComponent_smul_and_injOn_and_surjOn_fixedPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
 
 set_option autoImplicit false
@@ -141,8 +146,7 @@ theorem atom_inertia [IsNoetherianRing C] (𝔫 : Ideal C) [𝔫.IsMaximal] :
     intro y
     rw [← RingHom.mem_ker, AdicCompletion.ker_evalₐ_eq_map_pow 𝔫 hfg 1, pow_one]
   ext d
-  simp only [Subgroup.mem_subgroupOf, Ideal.inertia, AddSubgroup.mem_inertia,
-    Submodule.mem_toAddSubgroup]
+  simp only [Subgroup.mem_subgroupOf, Ideal.inertia, Submodule.mem_toAddSubgroup]
   constructor
   · intro h c
     have h2 : evalₐ 𝔫 1 (d • of 𝔫 C c - of 𝔫 C c) = 0 := (hker _).1 (h (of 𝔫 C c))

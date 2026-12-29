@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

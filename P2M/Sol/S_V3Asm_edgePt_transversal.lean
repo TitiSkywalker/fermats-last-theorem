@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSite
-import Theorems.Thm_ModularCurve_DRModelPackage_exists_eq_baseChangeMap_crossing_of_mem_closure_of_mem_closure
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_specializes_crossing
-import Theorems.Thm_ModularCurve_DRModelPackage_eq_baseChangeMap_genericPoint_of_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSite
+public import Theorems.Thm_ModularCurve_DRModelPackage_exists_eq_baseChangeMap_crossing_of_mem_closure_of_mem_closure
+public import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_specializes_crossing
+public import Theorems.Thm_ModularCurve_DRModelPackage_eq_baseChangeMap_genericPoint_of_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3Asm_edgePt_transversal
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
@@ -145,7 +150,7 @@ theorem eq_lineGen_zero_of_toCrossing_eq_branchVPt (he : 1 ≤ e) (z : Resolutio
     have : algebraMap W (CrossingQuotient W (t ^ e)) w ∈ P.asIdeal.comap (resolutionChart t e i).toRingHom := by
       rw [hcomap]; exact algebraMap_mem_lineVIdeal _ _ _ hw
     rw [Ideal.mem_comap] at this
-    simpa [AlgHom.commutes] using this
+    simpa using this
 
   have hUi : algebraMap W _ (t ^ (i : ℕ)) * U t ∉ P.asIdeal := by
     intro h
@@ -195,7 +200,7 @@ theorem eq_lineUGen_last_of_toCrossing_eq_branchUPt (he : 1 ≤ e) (z : Resoluti
     have : algebraMap W (CrossingQuotient W (t ^ e)) w ∈ P.asIdeal.comap (resolutionChart t e i).toRingHom := by
       rw [hcomap]; exact algebraMap_mem_lineUIdeal _ _ _ hw
     rw [Ideal.mem_comap] at this
-    simpa [AlgHom.commutes] using this
+    simpa using this
   have hVi : algebraMap W _ (t ^ (e - 1 - (i : ℕ))) * V t ∉ P.asIdeal := by
     intro h
     have : V (t ^ e) ∈ P.asIdeal.comap (resolutionChart t e i).toRingHom := by
@@ -308,7 +313,7 @@ theorem f_ξ_zero_eq_branchVPt (n : V3Glue.Site.Node p 𝔛 κ) (hU : V3Asm.ξ p
 
   have hover : ((V3Asm.C p 𝔛 O κ toκ hϖ H).σ n).base (((V3Asm.C p 𝔛 O κ toκ hϖ H).f n).base y) = (V3Asm.πX p O).base (((V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι.base y) := by
     have h := congr($((V3Asm.C p 𝔛 O κ toκ hϖ H).f_over n).base y)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [TopCat.comp_app] at h
     exact h
   have hσ : PrimeSpectrum.comap (algebraMap O (CrossingQuotient O (((p : ℕ) : O) ^ (V3Asm.C p 𝔛 O κ toκ hϖ H).thick n))) (((V3Asm.C p 𝔛 O κ toκ hϖ H).f n).base y) = ((V3Asm.C p 𝔛 O κ toκ hϖ H).σ n).base (((V3Asm.C p 𝔛 O κ toκ hϖ H).f n).base y) := rfl
   have hnotin : (((V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι.base y) ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
@@ -372,7 +377,7 @@ theorem f_ξ_one_eq_branchUPt (n : V3Glue.Site.Node p 𝔛 κ) (hU : V3Asm.ξ p 
 
   have hover : ((V3Asm.C p 𝔛 O κ toκ hϖ H).σ n).base (((V3Asm.C p 𝔛 O κ toκ hϖ H).f n).base y) = (V3Asm.πX p O).base (((V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι.base y) := by
     have h := congr($((V3Asm.C p 𝔛 O κ toκ hϖ H).f_over n).base y)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [TopCat.comp_app] at h
     exact h
   have hσ : PrimeSpectrum.comap (algebraMap O (CrossingQuotient O (((p : ℕ) : O) ^ (V3Asm.C p 𝔛 O κ toκ hϖ H).thick n))) (((V3Asm.C p 𝔛 O κ toκ hϖ H).f n).base y) = ((V3Asm.C p 𝔛 O κ toκ hϖ H).σ n).base (((V3Asm.C p 𝔛 O κ toκ hϖ H).f n).base y) := rfl
   have hnotin : (((V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι.base y) ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
@@ -659,7 +664,7 @@ theorem strictWitness_one (n : V3Glue.Site.Node p 𝔛 κ) (d : Fin ((V3Asm.widt
   have hU := V3Asm.ξ_mem_U p 𝔛 O hϖ κ toκ H n 1
   have hxcl := V3Asm.xU_mem_closure_ξ p 𝔛 O hϖ κ toκ H n 1
   have hwt : V3Asm.width p 𝔛 O κ toκ hϖ H n = e := rfl
-  have hd' : (⟨e - 1, by omega⟩ : Fin e) = d := Fin.ext (by simp only [Fin.val_mk]; omega)
+  have hd' : (⟨e - 1, by omega⟩ : Fin e) = d := Fin.ext (by simp only; omega)
   let a : C.Y n := C.ξY (V3Asm.ξ p 𝔛 O κ toκ) hξ n 1 hU
   have hga : (C.ρ n) (C.g n a) = Resolution.branchUPt t e (IsLocalRing.maximalIdeal O) ht he := by
     rw [← Scheme.Hom.comp_apply, ← C.q_f, Scheme.Hom.comp_apply]

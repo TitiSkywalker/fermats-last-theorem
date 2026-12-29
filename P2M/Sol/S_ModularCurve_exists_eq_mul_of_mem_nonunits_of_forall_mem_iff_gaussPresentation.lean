@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_eq_mul_of_mem_nonunits_of_forall_mem_iff_gaussPresentation
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem solution
   have hϖK : (algebraMap A ↥K ϖ : ↥K) ≠ 0 := by
     intro h
     have := congrArg (fun z : ↥K => (z : LaurentSeries L)) h
-    simp only [hAK, ZeroMemClass.coe_zero] at this
+    simp only [hAK] at this
     exact HahnSeries.C_ne_zero ((map_ne_zero_iff ι hιinj).mpr hϖ0) this
 
   by_cases hf0 : f = 0

@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_valued_eq_exp_of_coe_eq_diagonal_of_not_valued_lt
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_valued_eq_exp_of_coe_eq_diagonal_of_not_valued_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

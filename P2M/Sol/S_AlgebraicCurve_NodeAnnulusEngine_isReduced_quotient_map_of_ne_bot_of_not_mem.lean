@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_finiteDimensional_fractionRing_quotient_of_not_mem
-import Theorems.Thm_IsLocalRing_isReduced_quotient_map_of_flat_of_locallyPrincipalOverring
-import Theorems.Thm_IsDiscreteValuationRing_exists_finite_locallyPrincipalOverring
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_finiteDimensional_fractionRing_quotient_of_not_mem
+public import Theorems.Thm_IsLocalRing_isReduced_quotient_map_of_flat_of_locallyPrincipalOverring
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finite_locallyPrincipalOverring
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_isReduced_quotient_map_of_ne_bot_of_not_mem
 
 set_option autoImplicit false
@@ -41,7 +45,7 @@ theorem exists_sub_of_mem_map (x : AdicCompletion I A) :
     · have h1 : a n - a 1 ∈ I := by
         have := (AdicCompletion.AdicCauchySequence.mk_eq_mk (I := I) hn a)
         rw [Submodule.Quotient.eq] at this
-        simpa [pow_one] using this
+        simpa using this
       have : Submodule.mkQ (I : Submodule A A) (a n - a 1) = 0 := by
         rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
         exact h1

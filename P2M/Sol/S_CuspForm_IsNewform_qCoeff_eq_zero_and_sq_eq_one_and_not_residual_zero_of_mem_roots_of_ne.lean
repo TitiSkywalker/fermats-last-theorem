@@ -1,17 +1,20 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_Newforms
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib
-import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
-import Theorems.Thm_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
-import Theorems.Thm_CuspForm_qCoeff_sq_eq_one_of_traceLin_atkinLehnerLin_eq_zero
-import Theorems.Thm_IsLocalRing_not_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_mul_eq_algebraMap_of_isUnit
-import Theorems.Thm_CuspForm_fg_toSubmodule_heckeAlgebra
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_Newforms
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
+public import Theorems.Thm_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
+public import Theorems.Thm_CuspForm_qCoeff_sq_eq_one_of_traceLin_atkinLehnerLin_eq_zero
+public import Theorems.Thm_IsLocalRing_not_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_mul_eq_algebraMap_of_isUnit
+public import Theorems.Thm_CuspForm_fg_toSubmodule_heckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_qCoeff_eq_zero_and_sq_eq_one_and_not_residual_zero_of_mem_roots_of_ne
 attribute [-simp] CuspForm.coe_heckeULowerLin_apply PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
@@ -72,10 +75,10 @@ theorem solution
     have hP0 : (X ^ 2 - C A * X + C ((q : ℕ) : AlgebraicClosure (FractionRing 𝒪))) ≠ 0 := by
       intro h0
       have := congrArg (fun P : Polynomial (AlgebraicClosure (FractionRing 𝒪)) => P.coeff 2) h0
-      simp [coeff_X, coeff_C] at this
+      simp [coeff_X] at this
     have hroot : x ^ 2 - A * x + (q : AlgebraicClosure (FractionRing 𝒪)) = 0 := by
       have h := (Polynomial.mem_roots hP0).mp hx
-      simpa [Polynomial.IsRoot, eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C] using h
+      simpa [Polynomial.IsRoot, eval_sub, eval_mul, eval_pow, eval_X, eval_C] using h
 
     have hAint : IsIntegral 𝒪 A := by
       haveI : Module.Finite ℤ (CuspForm.heckeAlgebra Mg 2 (∅ : Set ℕ)) :=

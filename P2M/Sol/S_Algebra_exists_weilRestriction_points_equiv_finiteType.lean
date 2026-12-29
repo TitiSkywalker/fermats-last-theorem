@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_weilRestriction_points_equiv_finiteType
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem solution
       rw [hS h]
       refine Subalgebra.sum_mem _ fun q hq => ?_
       have hq2 : q.2 ∈ W₀ := Algebra.subset_adjoin (by
-        simp only [G, Finset.coe_biUnion, Finset.mem_coe, Set.mem_iUnion, Finset.coe_image, Set.mem_image, exists_prop]
+        simp only [G, Finset.coe_biUnion, Finset.mem_coe, Set.mem_iUnion, Finset.coe_image, exists_prop]
         exact ⟨h, hh, q, hq, rfl⟩)
       exact ⟨q.1 ⊗ₜ ⟨q.2, hq2⟩, by simp [ι]⟩
     intro h

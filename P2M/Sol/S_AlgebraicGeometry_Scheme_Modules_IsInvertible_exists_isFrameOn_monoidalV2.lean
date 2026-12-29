@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_monoidalV2
 
 universe u
@@ -66,7 +71,7 @@ noncomputable def restrictFunctor' : X.Modules ⥤ (U : Scheme.{u}).Modules :=
   SheafOfModules.pushforward (restrictRingCatSheafHom U)
 
 lemma restrictFunctor'_eq : restrictFunctor' U = Modules.restrictFunctor U.ι := by
-  dsimp only [restrictFunctor', Modules.restrictFunctor, restrictRingCatSheafHom]
+  dsimp only [restrictFunctor', restrictRingCatSheafHom]
   congr 2
   ext V : 2
   change 𝟙 _ = (forget₂ CommRingCat RingCat).map (U.ι.appIso V.unop).inv

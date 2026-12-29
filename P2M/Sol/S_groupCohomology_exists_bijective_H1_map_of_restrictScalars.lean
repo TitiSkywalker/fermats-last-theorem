@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_bijective_H1_map_of_restrictScalars
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem mem_cocycles₁_iff_of_restrict (f : G → V) :
 
 theorem mem_coboundaries₁_iff_of_restrict (f : G → V) :
     f ∈ coboundaries₁ (Rep.of ρ₀) ↔ f ∈ coboundaries₁ (Rep.of ρ) := by
-  simp only [coboundaries₁, LinearMap.mem_range]
+  simp only [coboundaries₁]
   constructor
   · rintro ⟨m, hm⟩
     refine ⟨m, ?_⟩

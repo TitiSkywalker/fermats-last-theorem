@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div_of_injective
 set_option autoImplicit false
 
@@ -47,14 +53,14 @@ theorem main [IsDomain R] [IsPrincipalIdealRing R] {K : Type*} [Field K] (φ : R
     rw [map_zero, Polynomial.hom_eval₂, hψz]
     have hcomp : ψ.comp (algebraMap (LaurentSeries R) F) = Φ := by
       ext x
-      simp [ψ, IsFractionRing.lift_algebraMap]
+      simp [ψ]
     rw [hcomp]
     exact hp
   obtain ⟨c, hc⟩ := IsIntegrallyClosed.isIntegral_iff.mp hzint
   refine ⟨c, ?_⟩
   have := congrArg ψ hc
   rw [hψz] at this
-  simpa [ψ, IsFractionRing.lift_algebraMap] using this
+  simpa [ψ] using this
 
 end GaussQExp
 

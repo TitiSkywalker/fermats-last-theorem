@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finite_etale_isAdicComplete_units_monoidHom_residue_eq
 
 set_option autoImplicit false
@@ -239,10 +244,10 @@ theorem solution
   haveI : HenselianLocalRing (AdjoinRoot P) := HenselianLocalRing.of_isAdicComplete_maximalIdeal _
 
   have hsplit : (X ^ p ^ r - X : k'[X]).Splits := by
-    simpa [hf, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X] using SplittingField.splits f
+    simpa [hf, Polynomial.map_pow, Polynomial.map_X] using SplittingField.splits f
   haveI : Algebra (ZMod p) k' := ZMod.algebra k' p
   have hsplit' : ((X ^ Fintype.card F - X : (ZMod p)[X]).map (algebraMap (ZMod p) k')).Splits := by
-    simpa [hF, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X] using hsplit
+    simpa [hF, Polynomial.map_pow, Polynomial.map_X] using hsplit
   let ιk : F →+* k' := (IsSplittingField.lift F (X ^ Fintype.card F - X : (ZMod p)[X]) hsplit').toRingHom
   let eres : ResidueField (AdjoinRoot P) ≃+* AdjoinRoot (P.map (residue R)) := residueEquiv hP hirr
   let ι : F →+* ResidueField (AdjoinRoot P) := (eres.symm.toRingHom.comp ePQ.symm.toRingHom).comp ιk

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ variable {X : Scheme.{u}} (M : X.Modules) (σ : Γ(M, ⊤))
 noncomputable abbrev res (W : X.Opens) : Γ(M, W) := M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op σ
 
 theorem res_map {W W' : X.Opens} (i : W' ⟶ W) : M.presheaf.map i.op (res M σ W) = res M σ W' := by
-  simp only [res, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [res, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 theorem smul_res {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) :

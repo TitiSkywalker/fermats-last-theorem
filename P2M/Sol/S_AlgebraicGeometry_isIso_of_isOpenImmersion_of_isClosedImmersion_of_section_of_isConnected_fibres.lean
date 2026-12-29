@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isOpenImmersion_of_isClosedImmersion_of_section_of_isConnected_fibres
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem eq_univ_of_isClopen_of_section {X S : Scheme.{u}} (g : X ⟶ S) (Z : Set
     refine (hconn (g.base x)).subset_isClopen hZ ⟨σ.base (g.base x), ?_, hσZ _⟩
     show g.base (σ.base (g.base x)) = g.base x
     have := congrArg (fun φ => φ.base (g.base x)) hσ
-    simpa using this
+    exact this
   exact hfib (Set.mem_preimage.2 rfl)
 
 end Ws23G2
@@ -36,6 +42,6 @@ theorem solution
       (fun y => (hconn y).isPreconnected) e he (fun y => ?_)
     refine ⟨e₀.base y, ?_⟩
     have := congrArg (fun φ => φ.base y) he₀
-    simpa using this
+    exact this
   haveI : Surjective ι := ⟨Set.range_eq_univ.1 hrange⟩
   exact (isIso_iff_isOpenImmersion_and_surjective ι).mpr ⟨inferInstance, inferInstance⟩

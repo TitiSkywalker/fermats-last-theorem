@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_ramificationIdx_fiberCenter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_ramificationIdx_fiberCenter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_neg_le_ord_trace_of_forall_le_ord_sub_pred
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X
@@ -145,7 +150,7 @@ theorem eq_ord_of_addHom_of_nonneg_iff (φ : F → ℤ)
 
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hπcancel := hcancel (π : F) hπ0
   rw [w.ord_coe_irreducible hπ] at hπcancel
 
@@ -213,8 +218,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -252,7 +256,7 @@ theorem sub_one_le_ord_of_mem_differentIdeal {w : Place K F'} (hw : w.restrict F
   have hpos : 0 < w.ramificationIndex F := w.ramificationIndex_pos
   rw [← hE] at h1
   rw [Nat.cast_sub (by omega)] at h1
-  simpa using h1
+  exact h1
 
 theorem exists_integralClosureAt_eq_of_forall_mem (v : Place K F) {f : F'}
     (hf : ∀ w : Place K F', w.restrict F = v → f ∈ w.toValuationSubring) :
@@ -280,8 +284,7 @@ theorem trace_mem_of_forall_neg_sub_one_le_ord (v : Place K F) (h : F')
     · exact ⟨0, by simp⟩
     apply exists_integralClosureAt_eq_of_forall_mem v
     intro w hw
-    have hdF : algebraMap (integralClosureAt F' v) F' d ≠ 0 := by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hd0
+    have hdF : algebraMap (integralClosureAt F' v) F' d ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hd0
     apply (w.mem_iff_ord_nonneg (mul_ne_zero hh0 hdF)).mpr
     rw [w.ord_mul hh0 hdF]
     have h1 := hh w hw

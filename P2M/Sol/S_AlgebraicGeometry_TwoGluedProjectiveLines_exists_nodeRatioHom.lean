@@ -1,27 +1,31 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_unit_app_comp_pullbackComp_inv
 
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_eq_appTop_of_isUnit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_closedCover_of_forall_pullbackSection_eq
-import P2M.Util
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_eq_appTop_of_isUnit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_closedCover_of_forall_pullbackSection_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_nodeRatioHom
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul
@@ -158,7 +162,7 @@ theorem app_top_toUnitSection' {X : Scheme.{u}} (φ : (𝟙_ X.Modules) ⟶ 𝟙
   rw [← Scheme.Modules.Hom.app_smul]
   congr 1
   apply Scheme.Modules.ofUnitSection_injective
-  simp only [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_toUnitSection, smul_eq_mul, mul_one]
+  simp only [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_toUnitSection, mul_one]
 
 noncomputable def endFun {X : Scheme.{u}} (φ : (𝟙_ X.Modules) ⟶ 𝟙_ X.Modules) : Γ(X, ⊤) :=
   Scheme.Modules.ofUnitSection ⊤ (φ.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1))
@@ -196,7 +200,7 @@ theorem app_top_toUnitSection (φ : (𝟙_ (Spec (CommRingCat.of k)).Modules) �
   rw [← Scheme.Modules.Hom.app_smul]
   congr 1
   apply Scheme.Modules.ofUnitSection_injective
-  simp only [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_toUnitSection, smul_eq_mul, mul_one]
+  simp only [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_toUnitSection, mul_one]
 
 theorem scalarOfEnd_id : scalarOfEnd k (𝟙 _) = 1 := by
   show (Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom
@@ -272,7 +276,7 @@ theorem ratio_trivAt_trivAt (L : X.Modules) (i : Y ⟶ X) (n : Spec (CommRingCat
   subst hq
   rw [ratio_val]
   simp only [trivAt, unitAt, scalarAt, Iso.trans_inv, Iso.trans_hom, Iso.symm_inv, Iso.symm_hom, Functor.mapIso_inv,
-    Functor.mapIso_hom, Iso.app_hom, Iso.app_inv, Category.assoc, Iso.inv_hom_id_app_assoc, Functor.map_comp]
+    Iso.app_hom, Iso.app_inv, Category.assoc, Iso.inv_hom_id_app_assoc, Functor.map_comp]
   congr 1
   simp only [← Category.assoc]
   congr 3
@@ -434,7 +438,7 @@ theorem trivAt_inv_eq {k : Type u} [Field k] (L : X.Modules) (i : Y ⟶ X) (n : 
         ((Scheme.Modules.pullbackCongr hq).app L).hom := by
   subst hq
   simp only [trivAt, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Iso.app_hom, Iso.app_inv,
-    Scheme.Modules.pullbackSection_def, Functor.map_comp, Category.assoc]
+    Scheme.Modules.pullbackSection_def, Functor.map_comp]
   simp [Scheme.Modules.pullbackCongr]
 
 theorem nodeVector_eq_of_ratio_eq_one {k : Type u} [Field k] (L : X.Modules) {Y₁ Y₂ : Scheme.{u}} (i₁ : Y₁ ⟶ X) (i₂ : Y₂ ⟶ X)
@@ -463,9 +467,9 @@ open AlgebraicGeometry.Scheme.Modules.GlueSect
 noncomputable def constFun (d : k) : Γ(Y, ⊤) := y.appTop ((Scheme.ΓSpecIso (CommRingCat.of k)).inv d)
 
 @[scoped simp] theorem constFun_mul (d e : k) : constFun y (d * e) = constFun y d * constFun y e := by
-  simp [constFun, map_mul]
+  simp [constFun]
 
-@[scoped simp] theorem constFun_one : constFun y 1 = 1 := by simp [constFun, map_one]
+@[scoped simp] theorem constFun_one : constFun y 1 = 1 := by simp [constFun]
 
 noncomputable def constEnd (d : k) : 𝟙_ Y.Modules ⟶ 𝟙_ Y.Modules :=
   homOfGsec (Scheme.Modules.toUnitSection ⊤ (constFun y d))
@@ -481,7 +485,7 @@ theorem constEnd_comp (d e : k) : constEnd y d ≫ constEnd y e = constEnd y (d 
   apply hom_ext_of_gsec_eq
   rw [gsec_comp, gsec_constEnd, gsec_constEnd, app_top_toUnitSection', ← gsec_def, gsec_constEnd]
   apply Scheme.Modules.ofUnitSection_injective
-  simp only [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_toUnitSection, constFun_mul, smul_eq_mul]
+  simp only [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_toUnitSection, constFun_mul]
 
 theorem constEnd_one : constEnd y 1 = 𝟙 _ := by
   apply hom_ext_of_gsec_eq
@@ -787,7 +791,7 @@ theorem appLE_eq_ratio_mul_appLE (L : X.Modules) {Y₁ Y₂ : Scheme.{u}} (i₁ 
   have H' := hfr.1 H
 
   have H'' := congrArg ((Spec (CommRingCat.of k)).presheaf.map (homOfLE hU).op) H'
-  simp only [map_mul, ← CategoryTheory.comp_apply, Scheme.Hom.appLE_map] at H''
+  simp only [map_mul, ← CategoryTheory.comp_apply] at H''
   have hcomp : (Spec (CommRingCat.of k)).presheaf.map (homOfLE (le_top : (q₂ ≫ i₂) ⁻¹ᵁ U ≤ ⊤)).op ≫
       (Spec (CommRingCat.of k)).presheaf.map (homOfLE hU).op = 𝟙 _ := by
     rw [← Functor.map_comp, ← op_comp, Subsingleton.elim (homOfLE hU ≫ homOfLE _) (𝟙 _), CategoryTheory.op_id,
@@ -822,7 +826,7 @@ noncomputable def tensorTriv :
 theorem genSec_tensorTriv : genSec (L ⊗ L') i (tensorTriv L L' i τ τ') = tensorGen L L' i τ τ' := by
   rw [genSec_eq]
   haveI := isIso_homOfGsec_tensorGen L L' i τ τ'
-  simp only [tensorTriv, Iso.trans_inv, Iso.symm_inv, asIso_hom]
+  simp only [tensorTriv, Iso.symm_inv, asIso_hom]
   change (homOfGsec (tensorGen L L' i τ τ')).app (i ⁻¹ᵁ ⊤)
       ((Scheme.Modules.pullbackUnitIso i).hom.app (i ⁻¹ᵁ ⊤)
         (pullbackLocalSection i (toUnitSection ⊤ (1 : Γ(X, ⊤))))) = _
@@ -1025,7 +1029,7 @@ theorem map_pullbackComp_hom_app_comp (p : S ⟶ T) (f : T ⟶ X) {W : Scheme.{u
       (Scheme.Modules.pullbackComp p f).hom.app ((Scheme.Modules.pullback i).obj M) ≫
         (Scheme.Modules.pullbackComp (p ≫ f) i).hom.app M := by
   have A := NatTrans.congr_app (Scheme.Modules.pseudofunctor_associativity p f i) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app] at A
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app] at A
   erw [Category.id_comp] at A
   rw [eqToHom_app] at A
   rw [← Iso.app_inv, ← Iso.app_inv, ← Functor.mapIso_inv, Iso.inv_comp_eq, Iso.inv_comp_eq] at A

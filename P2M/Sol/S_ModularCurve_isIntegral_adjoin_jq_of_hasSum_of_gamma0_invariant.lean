@@ -1,31 +1,36 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_PhiGen_exists_galoisPerm
-import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_of_forall_coeffMap_eq
-import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_qExpand_of_mem_inter
-import Theorems.Thm_ModularCurve_PhiGen_conj_injective
-import Theorems.Thm_ModularCurve_mem_range_qExpand_of_qTwist_eq
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
-import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
-import Theorems.Thm_ModularCurve_exists_perm_gamma0_cosetReps
-import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_PhiGen_exists_galoisPerm
+public import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_of_forall_coeffMap_eq
+public import Theorems.Thm_ModularCurve_PhiGen_mem_range_coeffEmb_qExpand_of_mem_inter
+public import Theorems.Thm_ModularCurve_PhiGen_conj_injective
+public import Theorems.Thm_ModularCurve_mem_range_qExpand_of_qTwist_eq
+public import Theorems.Thm_ModularCurve_hasSum_jq_qParam
+public import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
+public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeMatrix_smul
+public import Theorems.Thm_ModularCurve_hasSum_qParam_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_mem_adjoin_jq_of_hasSum_of_slash_invariant
+public import Theorems.Thm_ModularCurve_exists_perm_gamma0_cosetReps
+public import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_adjoin_jq_of_hasSum_of_gamma0_invariant
 
 set_option autoImplicit false
@@ -181,7 +186,7 @@ namespace RealL
 variable {h : ℝ} {A B : LaurentSeries ℂ} {F G : ℍ → ℂ}
 
 lemma neg (hA : RealL h A F) : RealL h (-A) (-F) := fun τ => by
-  simpa [neg_mul] using (hA τ).neg
+  simpa using (hA τ).neg
 
 lemma sub (hA : RealL h A F) (hB : RealL h B G) : RealL h (A - B) (F - G) := fun τ => by
   simpa [sub_mul] using (hA τ).sub (hB τ)
@@ -194,7 +199,7 @@ lemma single (h : ℝ) (a : ℂ) (n : ℤ) :
   refine (hasSum_ite_eq n (a * 𝕢 h (τ : ℂ) ^ n)).congr_fun fun m => ?_
   by_cases hm : m = n
   · subst hm; simp
-  · simp [HahnSeries.coeff_single_of_ne hm, hm]
+  · simp [hm]
 
 lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
   simpa using single h a 0
@@ -202,7 +207,7 @@ lemma C (h : ℝ) (a : ℂ) : RealL h (HahnSeries.C a) (fun _ => a) := by
 lemma one (h : ℝ) : RealL h 1 1 := by
   simpa [Pi.one_def] using C h 1
 
-lemma zero (h : ℝ) : RealL h 0 0 := fun τ => by simp [hasSum_zero]
+lemma zero (h : ℝ) : RealL h 0 0 := fun τ => by simp
 
 lemma congr {A' : LaurentSeries ℂ} {F' : ℍ → ℂ} (hA : RealL h A F) (h1 : A = A') (h2 : ∀ τ, F τ = F' τ) :
     RealL h A' F' := fun τ => by rw [← h1, ← h2]; exact hA τ
@@ -263,7 +268,7 @@ lemma realL_one_of_realL_qExpand (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     congr 1
     rw [zpow_mul, zpow_natCast]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+    simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
     rw [← Complex.exp_nat_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]
@@ -281,7 +286,7 @@ lemma realL_qExpand_of_realL_one (x : LaurentSeries ℂ) (F : ℍ → ℂ) (hx :
     congr 1
     rw [zpow_mul, zpow_natCast]
     congr 1
-    simp only [Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+    simp only [Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
     rw [← Complex.exp_nat_mul]
     congr 1
     field_simp [(Nat.cast_ne_zero.mpr hℓ.out.ne_zero : (ℓ : ℂ) ≠ 0)]

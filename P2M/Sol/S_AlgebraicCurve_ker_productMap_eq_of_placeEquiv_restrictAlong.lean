@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_map_eq_of_comap_eq
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_not_mem_toValuationSubring_or_evalAt_mem
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_CurveModel_nonempty_of_perfectField
-import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_map_eq_of_comap_eq
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_not_mem_toValuationSubring_or_evalAt_mem
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_AlgebraicCurve_CurveModel_nonempty_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ker_productMap_eq_of_placeEquiv_restrictAlong
 attribute [-instance] AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -54,7 +59,7 @@ theorem evalAt_restrictAlong {E F : Type*} [Field E] [Field F] [Algebra K E] [Al
     R.evalAt (φ x) = (R.restrictAlong φ hφ).evalAt x := by
   have h := AlgebraicCurve.Place.evalAt_map_eq_of_comap_eq (RingHom.id K) φ.toRingHom
     (fun c => by simp) (R.restrictAlong φ hφ) R rfl hR hx
-  simpa using h
+  exact h
 
 theorem mem_restrictAlong_iff {E F : Type*} [Field E] [Field F] [Algebra K E] [Algebra K F]
     (φ : E →ₐ[K] F) (hφ : φ.toRingHom.IsIntegral) (R : Place K F) (x : E) :
@@ -171,6 +176,6 @@ theorem solution
   have hθ₁' : ∀ R' : Place K F', (θ.symm R').restrictAlong φ₁ hφ₁ = R'.restrictAlong ψ₁ hψ₁ := fun R' => by
     rw [← hθ₁ (θ.symm R'), Equiv.apply_symm_apply]
   ext t
-  simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+  simp only [RingHom.mem_ker, AlgHom.coe_toRingHom]
   exact ⟨fun h => ZeroLocusKerGC3.productMap_eq_zero_of_productMap_eq_zero ψ₀ ψ₁ hψ₀ hψ₁ φ₀ φ₁ hφ₀ hφ₁ θ.symm hθ₀' hθ₁' t h,
     fun h => ZeroLocusKerGC3.productMap_eq_zero_of_productMap_eq_zero φ₀ φ₁ hφ₀ hφ₁ ψ₀ ψ₁ hψ₀ hψ₁ θ hθ₀ hθ₁ t h⟩

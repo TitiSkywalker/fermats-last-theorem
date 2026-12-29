@@ -1,24 +1,24 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_CohCarrier_CharInvolution
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_XHOperators
-import Theorems.Thm_ModularCurve_exists_heckeEquivariant_parabolicHoms_to_dual_tateModule_jH_charInvolution
-import Theorems.Thm_ModularCurve_frobeniusQuadratic_tateModule_jH
-import Theorems.Thm_ModularCurve_galois_smul_genOpH_comm
-import Theorems.Thm_ModularCurve_JH_exists_finiteDimensional_smul_eq_self_of_torsion
-import Theorems.Thm_ModularCurve_moduleFinite_and_free_padicInt_tateModule_jH
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_CohCarrier_CharInvolution
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_ModularCurve_XHOperators
+public import Theorems.Thm_ModularCurve_exists_heckeEquivariant_parabolicHoms_to_dual_tateModule_jH_charInvolution
+public import Theorems.Thm_ModularCurve_frobeniusQuadratic_tateModule_jH
+public import Theorems.Thm_ModularCurve_JH_exists_finiteDimensional_smul_eq_self_of_torsion
+public import Theorems.Thm_ModularCurve_moduleFinite_and_free_padicInt_tateModule_jH
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+public import Theorems.Thm_CohCarrier_heckeT_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_exists_gamma0_lift_dvd
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_galoisModule_parabolicHoms_to_dual_charInvolution_frobenius
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree CuspForm.GammaH_finiteIndex AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg
@@ -180,7 +180,7 @@ theorem diamondRaw_mul {A : Type*} [AddCommGroup A] (σ τ : Gamma0 M) (φ : H1 
   simp only [diamondRaw_apply', toMul_ofMul]
   congr 2
   apply Subtype.ext
-  simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, _root_.mul_inv_rev]
+  simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul]
   group
 
 theorem diamondRaw_one {A : Type*} [AddCommGroup A] (φ : H1 M H A) : diamondRaw M H A 1 φ = φ := by
@@ -198,7 +198,7 @@ theorem neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 M := by
 
 theorem gamma0Units_neg_one : gamma0Units M ⟨-1, neg_one_mem_Gamma0 M⟩ = -1 := by
   apply Units.ext
-  simp [gamma0Units, Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
+  simp [Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
 
 theorem diamondRaw_neg_one {A : Type*} [AddCommGroup A] (φ : H1 M H A) :
     diamondRaw M H A ⟨-1, neg_one_mem_Gamma0 M⟩ φ = φ := by
@@ -286,7 +286,7 @@ theorem isCongruenceSubgroup_GammaH : IsCongruenceSubgroup (GammaH M H) := by
   refine mem_GammaH_iff.mpr ⟨h0, ?_⟩
   have : gamma0Units M ⟨A, h0⟩ = 1 := by
     apply Units.ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]; exact one_mem H
 
@@ -719,7 +719,7 @@ theorem transport (b : Module.Basis (Fin n) ℤ (par M H ℤ))
         ∑ i, (m j i : 𝒪) • b𝒪 i := by
       apply Subtype.ext
       rw [Submodule.coe_sum]
-      simp only [Submodule.coe_smul]
+      simp only
       exact h𝒪 j
     rw [heq, Φpar_sum_smul]
     refine Finset.sum_congr rfl fun i _ => ?_

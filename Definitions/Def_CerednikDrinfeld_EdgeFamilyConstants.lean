@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -57,15 +63,14 @@ theorem edgeConstants_zero_zero_mul_zero_one_eq_natCast {R : Type*} [CommRing R]
 theorem wittDigit_map {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (x : R) (j : ℕ) :
     f (wittDigit p x j) = wittDigit p (f x) j := by
   have h1 : WittVector.map f (WittVector.frobenius (WittVector.teichmuller p x)) =
-      WittVector.frobenius (WittVector.map f (WittVector.teichmuller p x)) := by
-    exact (WittVector.frobenius_isPoly p).map f _
+      WittVector.frobenius (WittVector.map f (WittVector.teichmuller p x)) := (WittVector.frobenius_isPoly p).map f _
   simp only [wittDigit]
   rw [← WittVector.map_coeff, map_sub, h1, WittVector.map_teichmuller]
 
 theorem branchConstants_map {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (x : R) (m : ℕ) :
     f (branchConstants p x m) = branchConstants p (f x) m := by
   simp only [branchConstants]
-  split_ifs <;> simp [map_sub, map_pow, wittDigit_map]
+  split_ifs <;> simp [map_pow, wittDigit_map]
 
 theorem edgeConstants_map {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (ξ η : R) (m : ℕ) (i : Fin 2) :
     f (edgeConstants p ξ η m i) = edgeConstants p (f ξ) (f η) m i := by

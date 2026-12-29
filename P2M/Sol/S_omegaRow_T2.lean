@@ -1,25 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_OmegaOf
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_Differentials
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
-import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
-import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
-import Theorems.Thm_ModularCurve_theta_mul
-import Theorems.Thm_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_thetaL_coeffMap_eq_coeffMap_single_mul_derivative
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_OmegaOf
+public import Definitions.Def_ModularCurve_EigenformIdeal
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+public import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
+public import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
+public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
+public import Theorems.Thm_ModularCurve_theta_mul
+public import Theorems.Thm_ModularCurve_thetaL_coeffMap_eq_coeffMap_single_mul_derivative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_omegaRow_T2
 
 p2m_open "UpperHalfPlane ModularCurve~coeffEmb_jq AlgebraicCurve"
@@ -37,7 +36,7 @@ def Nice (f : ℍ → ℂ) : Prop :=
   Function.Periodic (f ∘ ofComplex) 1 ∧ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f ∧ IsBoundedAtImInfty f
 
 theorem Nice.mul {f g : ℍ → ℂ} (hf : Nice f) (hg : Nice g) : Nice (f * g) :=
-  ⟨by simpa [Function.comp_def] using hf.1.mul hg.1, hf.2.1.mul hg.2.1, hf.2.2.mul hg.2.2⟩
+  ⟨by simpa using hf.1.mul hg.1, hf.2.1.mul hg.2.1, hf.2.2.mul hg.2.2⟩
 
 theorem Nice.add {f g : ℍ → ℂ} (hf : Nice f) (hg : Nice g) : Nice (f + g) :=
   ⟨by simpa [Function.comp_def] using hf.1.add hg.1, hf.2.1.add hg.2.1, hf.2.2.add hg.2.2⟩
@@ -97,7 +96,7 @@ theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : �
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : Nice (f : ℍ → ℂ) := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Subgroup.isCusp_of_mem_strictPeriods one_pos h1⟩
   refine ⟨?_, ModularFormClass.holo f, ModularFormClass.bdd_at_infty f⟩
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
+  exact SlashInvariantFormClass.periodic_comp_ofComplex (h := 1) f h1
 
 def ofMF {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : 𝒩 :=
@@ -265,7 +264,7 @@ theorem rankinCohen_E4_E6 :
       PowerSeries.coeff 1 p := by
     intro p; rw [PowerSeries.coeff_mk]; simp
   have h0 : ModularFormClass.qCoeff (Z : ℍ → ℂ) 0 = 0 := by
-    simp only [ModularFormClass.qCoeff, hZq, map_sub, coeff_zero_mul', hmk0, PowerSeries.coeff_zero_C]
+    simp only [ModularFormClass.qCoeff, hZq, map_sub, coeff_zero_mul', hmk0]
     ring
   have h1 : ModularFormClass.qCoeff (Z : ℍ → ℂ) 1 = -3456 := by
     simp only [ModularFormClass.qCoeff, hZq, map_sub, coeff_one_mul, coeff_zero_mul', hmk0, hmk1,

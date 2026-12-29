@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsLocal_fe32_of_mul_eq_middle_of_eq_rational
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem countable_eval_cpow_eq_zero (N : ℕ) (hN : 1 < N) (q : Polynomial ℂ) 
   refine Set.Countable.preimage ?_ ?_
   · rw [Complex.countable_preimage_exp]
     exact (q.roots.toFinset.finite_toSet).countable.mono fun z hz => by
-      simpa [Multiset.mem_toFinset, Polynomial.mem_roots hq] using hz
+      simpa [Polynomial.mem_roots hq] using hz
   · intro a b hab
     exact hℓ (mul_left_cancel₀ hlog hab)
 
@@ -148,7 +154,7 @@ theorem solution
     intro s
     have e1 := hI s
     have e2 := hII s
-    simp only [L, R]
+    simp only [R]
     linear_combination q.eval ((N : ℂ) ^ (-s)) * e2 - (qd.eval ((N : ℂ) ^ (-(1 - s))) * ε ^ 2) * e1
 
   set S : Set ℂ := {s : ℂ | m₂.eval ((N : ℂ) ^ (-s)) = 0} with hS
@@ -160,7 +166,7 @@ theorem solution
       simpa only [hS, Set.mem_compl_iff, Set.mem_setOf_eq] using hs
     exact (mul_eq_zero.1 (hGF s)).resolve_left hs'
   have hcont : Continuous fun s => L s - R s := by
-    simp only [L, R]
+    simp only [L]
     have c1 := d1.continuous
     have c2 := d2.continuous
     have c3 := d3.continuous

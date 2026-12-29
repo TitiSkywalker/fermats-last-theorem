@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_inv_of_iso
 
 set_option autoImplicit false
@@ -43,7 +48,7 @@ theorem IsPtHom.inv {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} {f' 
     (h : IsPtHom L L' e.hom he) (hei : e.inv ≫ f = f') : IsPtHom L' L e.inv hei := by
   intro T t x y
   have h1 := h T t (mapPt e.inv hei x) (mapPt e.inv hei y)
-  have ex : mapPt e.hom he (mapPt e.inv hei x) = x := Subtype.ext (by simp [mapPt_coe])
+  have ex : mapPt e.hom he (mapPt e.inv hei x) = x := Subtype.ext (by simp)
   have ey : mapPt e.hom he (mapPt e.inv hei y) = y := Subtype.ext (by simp [mapPt_coe])
   rw [ex, ey] at h1
   rw [← cancel_mono e.hom, Category.assoc, Iso.inv_hom_id, Category.comp_id]
@@ -89,7 +94,7 @@ theorem nonempty_mumfordBundle_iso_pullback
       hmul' _ (pullback.fst f' f' ≫ f') P₁' P₂'
     have rhs : GG ≫ addMor f L = (L.mul _ (schemeHomOverComp GG hGGt P₁) (schemeHomOverComp GG hGGt P₂)).1 := by
       have := congrArg Subtype.val (L.mul_natural (pullback.fst f f ≫ f) (pullback.fst f' f' ≫ f') GG hGGt P₁ P₂)
-      simp [schemeHomOverComp] at this
+      simp at this
       exact this
     rw [lhs, rhs, e₁, e₂]
   obtain ⟨ed⟩ := AlgebraicGeometry.Scheme.Modules.IsInvertible.pullback_dual_monoidalV2 e.inv hinv

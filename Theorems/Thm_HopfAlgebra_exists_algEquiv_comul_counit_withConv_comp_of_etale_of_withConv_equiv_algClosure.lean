@@ -1,8 +1,14 @@
-import Mathlib
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Bialgebra.Convolution
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_counit_withConv_comp_of_etale_of_withConv_equiv_algClosure
+module
+public import Mathlib
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_counit_withConv_comp_of_etale_of_withConv_equiv_algClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_algEquiv_comul_counit_withConv_comp_of_etale_of_withConv_equiv_algClosure
     (K : Type*) [Field K] (Ω : Type*) [Field Ω] [Algebra K Ω]

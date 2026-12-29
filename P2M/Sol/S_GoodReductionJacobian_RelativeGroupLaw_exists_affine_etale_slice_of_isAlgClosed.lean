@@ -1,12 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_affine_formallyUnramified_stalkMap_action_one
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_etale_opensInclusion_comp_of_formallyUnramified_stalkMap_of_smoothOfRelativeDimension
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_affine_formallyUnramified_stalkMap_action_one
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_opens_etale_preimage_snd_action_of_etale_nhds
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_affine_etale_slice_of_isAlgClosed
 
 set_option autoImplicit false
@@ -90,11 +91,11 @@ theorem solution
       congr 1
       apply pullback.hom_ext
       · erw [pullback.lift_fst]
-        simp only [m, Category.assoc]
+        simp only [Category.assoc]
         erw [pullback.lift_fst, pullback.lift_fst_assoc]
         simp only [Category.comp_id]
       · erw [pullback.lift_snd]
-        simp only [m, Category.assoc]
+        simp only [Category.assoc]
         erw [pullback.lift_snd, pullback.lift_snd_assoc]
         simp only [Category.assoc]
     rw [heq]

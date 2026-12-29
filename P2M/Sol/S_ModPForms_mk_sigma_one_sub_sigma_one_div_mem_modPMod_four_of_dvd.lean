@@ -1,10 +1,14 @@
-import Definitions.Def_CuspForm_ModPForms
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.FieldTheory.Finite.Basic
-import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.FieldTheory.Finite.Basic
+public import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_mk_sigma_one_sub_sigma_one_div_mem_modPMod_four_of_dvd
 set_option autoImplicit false
 
@@ -72,7 +76,7 @@ private theorem coef_eq {d n : ℕ} (hd : d ≠ 0) :
       (if d ∣ n then ((ArithmeticFunction.sigma 3 (n / d) : ℕ) : ℤ) else 0) : ℤ) : ℤ) : ℂ) := by
   unfold c4
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [a4_eq]
+  · simp
   · have hn0 : n ≠ 0 := hn.ne'
     by_cases hdn : d ∣ n
     · have hq : n / d ≠ 0 := (Nat.div_pos (Nat.le_of_dvd hn hdn) (Nat.pos_of_ne_zero hd)).ne'

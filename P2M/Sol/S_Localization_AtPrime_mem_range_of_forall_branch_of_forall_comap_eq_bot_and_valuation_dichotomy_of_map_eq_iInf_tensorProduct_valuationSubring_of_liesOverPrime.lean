@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Localization_AtPrime_mem_range_of_forall_branch_of_forall_comap_eq_bot_and_valuation_dichotomy_of_map_eq_iInf_tensorProduct_valuationSubring_of_liesOverPrime
 
 set_option autoImplicit false
@@ -49,7 +53,7 @@ theorem tmul_one_mem_nonZeroDivisors {R A B : Type*} [CommRing R] [CommRing A] [
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul x y => simp [LinearMap.rTensor_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+    | tmul x y => simp [LinearMap.rTensor_tmul]
     | add x y hx hy => simp [mul_add, hx, hy]
   rw [mem_nonZeroDivisors_iff]
   refine ⟨fun z hz => ?_, fun z hz => ?_⟩
@@ -226,7 +230,7 @@ theorem comap_localRingHom_map_maximalIdeal_eq_span_noprime
     | add w₁ w₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, map_add]
     | tmul a b =>
       show jm (πA (a ⊗ₜ b)) = πP ((Algebra.TensorProduct.map (IsScalarTower.toAlgHom R A P) (AlgHom.id R B)) (a ⊗ₜ b))
-      simp only [πA, πP, jm, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, IsScalarTower.toAlgHom_apply]
+      simp only [πA, πP, jm, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
       congr 1
   have hπP : Function.Surjective πP := Algebra.TensorProduct.map_surjective resP (AlgHom.id R B) hresP Function.surjective_id
   have hπA : Function.Surjective πA := Algebra.TensorProduct.map_surjective resA (AlgHom.id R B) hresA Function.surjective_id
@@ -802,7 +806,7 @@ theorem node_mem_range_of_forall_comap_eq_bot
     rw [halgp, hφ, Localization.localRingHom_to_map, htoS, hιapp, hιp]
   have hXYZ : ∀ i, X * Y i = algebraMap A (Localization.AtPrime (𝔔.comap ι)) (p : A) ^ N * Z i := by
     intro i
-    simp only [Y, Z]
+    simp only [Y]
     rw [hXdef, ← IsLocalization.mk'_mul, hpSA, IsLocalization.mul_mk'_eq_mk'_of_mul,
       IsLocalization.mk'_eq_iff_eq, IsLocalization.eq_iff_exists (𝔔.comap ι).primeCompl]
     refine ⟨⟨t₀ i, hmemc (ht₀ i)⟩, ?_⟩

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
 
 open scoped TensorProduct

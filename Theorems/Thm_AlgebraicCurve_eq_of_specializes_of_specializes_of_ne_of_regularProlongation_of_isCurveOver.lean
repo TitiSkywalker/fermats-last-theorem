@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_eq_of_specializes_of_specializes_of_ne_of_regularProlongation_of_isCurveOver
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_eq_of_specializes_of_specializes_of_ne_of_regularProlongation_of_isCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

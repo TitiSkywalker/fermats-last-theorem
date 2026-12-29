@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_norm_a_le_absNorm_rpow_and_norm_b_le_of_smoothCuspRealizationAt_of_peterssonPairing
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ private theorem norm_mul_self_le (P : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ) (W : S
     rw [← hherm x hx y hy]
     exact RCLike.norm_conj _
   rw [e] at h
-  simpa using h
+  exact h
 
 variable {A : Type*} [CommRing A]
 
@@ -195,7 +201,7 @@ private theorem bounds_of_not_mem_exceptionalSet
     exact heig z
   have hPsum : Φ.a v * P R'.toFun R'.toFun = ∑ i, P (fun z => R'.toFun (z * reps i)) R'.toFun := by
     have h := congrArg (fun x => P x R'.toFun) hsum
-    simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul] at h
+    simp only [map_sum, map_smul, LinearMap.sum_apply, smul_eq_mul] at h
     exact h.symm
 
   have hterm : ∀ i, ‖P (fun z => R'.toFun (z * reps i)) R'.toFun‖ ≤ N ^ (-s / 2) * (P R'.toFun R'.toFun).re := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_setIntegral_mul_cuspKernel_sub_cuspTruncation_centralScalar_mul_eq_of_sigmaInvariant
 
 set_option autoImplicit false
@@ -97,8 +102,7 @@ theorem trace_det_of_charpoly_eq {M : Matrix (Fin 2) (Fin 2) K} {a : K} (h : M.c
   rw [Matrix.charpoly_fin_two, X_sub_C_sq] at h
   have h1 := congrArg (fun p : K[X] => p.coeff 1) h
   have h0 := congrArg (fun p : K[X] => p.coeff 0) h
-  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C, if_true,
-    mul_one] at h1 h0
+  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C, if_true] at h1 h0
   norm_num at h1 h0
   exact ⟨h1, h0⟩
 
@@ -245,7 +249,7 @@ theorem mul_scalar_mem_normUnipotentSet {σ : L ≃ₐ[K] L} (hgen : ∀ τ : L 
 theorem scalar_apply_one_zero (s : Lˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) s : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := by
   show Matrix.scalar (Fin 2) (s : L) 1 0 = 0
-  simp [Matrix.scalar_apply]
+  simp
 
 theorem scalar_mem_borelSubgroup (s : Lˣ) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) s ∈ borelSubgroup L :=
@@ -349,9 +353,9 @@ theorem inv_mem_borelNormOneSet {g : GL (Fin 2) L} (hg : g ∈ borelNormOneSet K
 theorem scalar_mem_borelNormOneSet (s : Lˣ) : Matrix.GeneralLinearGroup.scalar (Fin 2) s ∈ borelNormOneSet K L := by
   refine ⟨?_, ?_⟩
   · show Matrix.scalar (Fin 2) (s : L) 1 0 = 0
-    simp [Matrix.scalar_apply]
+    simp
   · show Algebra.norm K (Matrix.scalar (Fin 2) (s : L) 0 0 / Matrix.scalar (Fin 2) (s : L) 1 1) = 1
-    simp [Matrix.scalar_apply]
+    simp
 
 theorem bijOn_mul_borelNormOneSet {b : GL (Fin 2) L} (hb : b ∈ borelNormOneSet K L) :
     Set.BijOn (fun δ : GL (Fin 2) L => δ * b) (borelNormOneSet K L) (borelNormOneSet K L) := by
@@ -445,7 +449,7 @@ theorem cuspKernel_centralScalar_mul (φ : AdelicGL2 (𝓞 L) L → ℂ) (z a : 
   unfold cuspKernel
   refine finsum_mem_congr rfl fun δ _ => ?_
   rw [inv_cs_mul_conj]
-  simp only [map_mul, map_inv, mul_assoc]
+  simp only [map_mul, mul_assoc]
 
 theorem cuspKernel_principal_mul (φ : AdelicGL2 (𝓞 L) L → ℂ) (q : Lˣ) (z : (AdeleRing (𝓞 L) L)ˣ)
     (g : AdelicGL2 (𝓞 L) L) :
@@ -492,7 +496,7 @@ theorem cuspTruncation_centralScalar_mul (R : ℝ) (φ : AdelicGL2 (𝓞 L) L �
         sigmaAdelicAct K L D σ (unipotentGL2 n * (centralScalar (𝓞 L) L (z * (a * (D.unitsAct σ⁻¹ a)⁻¹)) * g)))
     refine finsum_mem_congr rfl fun δ _ => ?_
     rw [← mul_assoc (unipotentGL2 n), inv_cs_mul_conj]
-    simp only [map_mul, map_inv, mul_assoc]
+    simp only [map_mul, mul_assoc]
   · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem (fun h' => hx (hmem.mpr h'))]
 
 theorem cuspTruncation_principal_mul (R : ℝ) (φ : AdelicGL2 (𝓞 L) L → ℂ) (q : Lˣ) (z : (AdeleRing (𝓞 L) L)ˣ)

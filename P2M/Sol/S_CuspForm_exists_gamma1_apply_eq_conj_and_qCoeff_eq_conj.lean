@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_apply_eq_conj_and_qCoeff_eq_conj
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem J_mul_coe_mul_J (γ : SL(2, ℤ)) :
     J * (γ : GL (Fin 2) ℝ) * J = ((conjNeg γ : SL(2, ℤ)) : GL (Fin 2) ℝ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [J, Matrix.mul_apply, Fin.sum_univ_two, conjNeg, Matrix.vecMul, dotProduct,
+    simp [J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct,
       Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
 
 open ConjAct Pointwise

@@ -1,18 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_kirillov_pairing_translate_eq_centralChar_det_mul_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_zero_of_forall_integral_kirillov_pairing_eq_zero
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_setIntegral_translate_kirillov_pairing_eq_mul_of_invariant_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_subgroup_isOpen_isCompact_forall_apply_mul_eq_and_det_eq_one_and_transposeInv_mem
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_kirillov_pairing_translate_eq_centralChar_det_mul_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_eq_zero_of_forall_integral_kirillov_pairing_eq_zero
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_setIntegral_translate_kirillov_pairing_eq_mul_of_invariant_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_subgroup_isOpen_isCompact_forall_apply_mul_eq_and_det_eq_one_and_transposeInv_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_forall_setIntegral_translate_eq_kirillov_pairing_of_cuspidal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -47,7 +46,7 @@ theorem smooth_of_mem_cyc (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpen
     · rw [Subgroup.coe_comap]
       refine hK₀.preimage ?_
       show Continuous fun k : G => (MulAut.conj h⁻¹) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       fun_prop
     · intro k hk g
       rw [Subgroup.mem_comap] at hk
@@ -106,14 +105,14 @@ theorem isLocallyConstant_of_rightSmooth {X : Type*} (A : G₂ → X)
 
 theorem coe_scal (z : Fˣ) : ((scal z : G) : Mat) = Matrix.diagonal fun _ => (z : F) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.scalar]
+  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
 
 theorem scal_mul_comm (z : Fˣ) (g : G) : scal z * g = g * scal z := by
   refine Units.ext ?_
   change ((scal z : G) : Mat) * (g : Mat) = (g : Mat) * ((scal z : G) : Mat)
   rw [coe_scal]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem continuous_scal : Continuous fun z : Fˣ => (scal z : G) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -122,7 +121,7 @@ theorem continuous_scal : Continuous fun z : Fˣ => (scal z : G) := by
     show Continuous fun z : Fˣ => ((scal z : G) : Mat)
     rw [h]
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · have h : (fun z : Fˣ => (((scal z : G)⁻¹ : G) : Mat)) = fun z : Fˣ => Matrix.diagonal fun _ : Fin 2 => ((z⁻¹ : Fˣ) : F) :=
       funext fun z => by rw [← map_inv, coe_scal]
@@ -243,7 +242,7 @@ theorem solution
       have h2 : ((θ₀ z : ℂˣ) : ℂ) = 1 := by
         have := mul_right_cancel₀ hg₁ (h1.trans (one_mul _).symm)
         exact this
-      exact Units.ext (by simpa using h2)
+      exact Units.ext (h2)
     refine KRepKit.isLocallyConstant_of_forall_mul p _ S hSo hS1 fun y u hu => ?_
     rw [map_mul, hθS u hu, mul_one]
   obtain ⟨Ω', hΩ'o, hΩ'c, -, hΩ'det, -⟩ :=
@@ -327,7 +326,7 @@ theorem solution
     intro c u u'
     rw [hBfapp, hBfapp, ← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     ring
   have hBsmul2 : ∀ (c : ℂ) (u u' : GL (Fin 2) (p.adicCompletion ℚ) → ℂ), Bf u (c • u') = c * Bf u u' := by
     intro c u u'
@@ -392,7 +391,7 @@ theorem solution
         exact integral_add (hIntΩ _ a.2.1 g₀) (hIntΩ _ b.2.1 g₀)
       map_smul' := fun c a => by
         show ∫ ω in (Ω : Set (GL (Fin 2) (p.adicCompletion ℚ))), (c • (a : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)) (g₀ * ω) ∂μ₂ = _
-        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        simp only [Pi.smul_apply, smul_eq_mul]
         exact integral_const_mul _ _ }
   have hℓ₀app : ∀ u : KRepKit.fixedSub V K,
       ℓ₀ u = ∫ ω in (Ω : Set (GL (Fin 2) (p.adicCompletion ℚ))), (u : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (g₀ * ω) ∂μ₂ :=

@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_norm_fourierIntegral_cpow_radC_mul_le_polyDecay
 
 set_option autoImplicit false
@@ -50,9 +56,9 @@ theorem botNormSqC_pos (hg : g.det ≠ 0) : 0 < botNormSqC g := by
   · exact h
   · exfalso
     have hc : Complex.normSq (g 1 0) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     have hd : Complex.normSq (g 1 1) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     apply hg
     rw [Matrix.det_fin_two, Complex.normSq_eq_zero.1 hc, Complex.normSq_eq_zero.1 hd,
       mul_zero, mul_zero, sub_zero]
@@ -82,9 +88,9 @@ theorem radC_pos (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
   · exact h
   · exfalso
     have hP : Complex.normSq (botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hQ : Complex.normSq (botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [botP] at hP0
@@ -122,7 +128,7 @@ theorem kC_mul_conjTranspose (hg : g.det ≠ 0) (z : ℂ) :
   rw [kC, Matrix.one_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg,
+    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, map_div₀, map_neg,
       Complex.conj_ofReal] <;>
     (try field_simp) <;>
     first
@@ -141,7 +147,7 @@ theorem conjTranspose_mul_kC (hg : g.det ≠ 0) (z : ℂ) :
   rw [kC, Matrix.one_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, map_div₀, map_neg,
       Complex.conj_ofReal] <;>
     (try field_simp) <;>
     first
@@ -174,7 +180,7 @@ theorem contDiff_radC (hg : g.det ≠ 0) : ContDiff ℝ ∞ (radC g) := by
     rw [← radC_sq g z]
     exact (pow_pos (radC_pos hg z) 2).ne'
   have h := (Real.contDiffAt_sqrt hpos).comp z hinner.contDiffAt
-  simp [radC, Function.comp_def] at h
+  simp [Function.comp_def] at h
   exact h
 
 def kCGL (hg : g.det ≠ 0) (z : ℂ) : GL (Fin 2) ℂ :=
@@ -214,7 +220,7 @@ theorem iteratedDerivWithin_rpow_const {c : ℝ} (hc : 0 < c) (r : ℝ) (k : ℕ
   induction k with
   | zero =>
     intro v hv
-    simp [iteratedDerivWithin_zero]
+    simp
   | succ k ih =>
     intro v hv
     have hvpos : 0 < v := hc.trans hv
@@ -290,13 +296,13 @@ theorem hasFDerivAt_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (w : ℂ) :
     have h1 : HasFDerivAt (fun v : ℂ => v.re - (centerC g).re)
         (Complex.reCLM : ℂ →L[ℝ] ℝ) w :=
       (Complex.reCLM.hasFDerivAt).sub_const _
-    simpa [pow_one, mul_comm, mul_assoc, smul_smul] using h1.pow 2
+    simpa [pow_one, mul_comm, smul_smul] using h1.pow 2
   have him : HasFDerivAt (fun v : ℂ => (v.im - (centerC g).im) ^ 2)
       ((2 * (w.im - (centerC g).im)) • (Complex.imCLM : ℂ →L[ℝ] ℝ)) w := by
     have h1 : HasFDerivAt (fun v : ℂ => v.im - (centerC g).im)
         (Complex.imCLM : ℂ →L[ℝ] ℝ) w :=
       (Complex.imCLM.hasFDerivAt).sub_const _
-    simpa [pow_one, mul_comm, mul_assoc, smul_smul] using h1.pow 2
+    simpa [pow_one, mul_assoc, smul_smul] using h1.pow 2
   have hsum := ((hre.add him).const_mul (botNormSqC g)).add_const
     (Complex.normSq g.det / botNormSqC g)
   have huq : HasFDerivAt (uQuad g)
@@ -309,7 +315,7 @@ theorem hasFDerivAt_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (w : ℂ) :
   convert huq using 1
   ext v
   simp [ContinuousLinearMap.smul_apply, Complex.reCLM_apply, Complex.imCLM_apply,
-    Complex.sub_re, Complex.sub_im]
+    Complex.sub_im]
   ring
 
 def lamQuad (g : Matrix (Fin 2) (Fin 2) ℂ) : ℂ →L[ℝ] ℂ →L[ℝ] ℝ :=
@@ -318,7 +324,7 @@ def lamQuad (g : Matrix (Fin 2) (Fin 2) ℂ) : ℂ →L[ℝ] ℂ →L[ℝ] ℝ :
 
 @[scoped simp] theorem lamQuad_apply_apply (g : Matrix (Fin 2) (Fin 2) ℂ) (v w : ℂ) :
     lamQuad g v w = 2 * botNormSqC g * v.re * w.re + 2 * botNormSqC g * v.im * w.im := by
-  simp [lamQuad, ContinuousLinearMap.smulRight_apply]
+  simp [lamQuad]
   ring
 
 theorem norm_lamQuad_apply_le (g : Matrix (Fin 2) (Fin 2) ℂ) (v : ℂ) :
@@ -355,7 +361,7 @@ theorem fderiv_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) :
   rw [(hasFDerivAt_uQuad g z).fderiv]
   ext w
   simp [ContinuousLinearMap.smul_apply, Complex.reCLM_apply, Complex.imCLM_apply,
-    Complex.sub_re, Complex.sub_im]
+    Complex.sub_re]
   ring
 
 theorem hasFDerivAt_fderiv_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) :
@@ -909,7 +915,7 @@ theorem exists_bound_iteratedFDeriv_cpow_neg_radC (hg : g.det ≠ 0) (u : ℂ) (
     have hW0 : (0:ℝ) < 1 + ‖z - centerC g‖ := by linarith
     have h1 : (1:ℝ) ≤ (1 + ‖z - centerC g‖) ^ k := one_le_pow₀ hW1
     rw [pow_succ, div_le_iff₀ (by positivity)]
-    nlinarith [mul_le_mul_of_nonneg_left h1 (mul_nonneg hC.le hW0.le)]
+    linarith [mul_le_mul_of_nonneg_left h1 (mul_nonneg hC.le hW0.le)]
   choose CR hCR using htow
   have hfac : (0:ℝ) < (n.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos n
   have hP : (0:ℝ) < (‖u‖ + n + 1) ^ n := pow_pos (by positivity) n
@@ -925,12 +931,12 @@ theorem exists_bound_iteratedFDeriv_cpow_neg_radC (hg : g.det ≠ 0) (u : ℂ) (
     fun z => ?_⟩
   have hrad := radC_pos' hg z
   have hradm := norm_det_div_sqrt_le_radC' hg z
-  have hm2 : ‖g.det‖ / Real.sqrt (botNormSqC g) / 2 < radC g z := by nlinarith
+  have hm2 : ‖g.det‖ / Real.sqrt (botNormSqC g) / 2 < radC g z := by linarith
   have hrange : Set.range (radC g)
       ⊆ Set.Ioi (‖g.det‖ / Real.sqrt (botNormSqC g) / 2) := by
     rintro y ⟨w, rfl⟩
     have h1 := norm_det_div_sqrt_le_radC' hg w
-    exact Set.mem_Ioi.2 (by nlinarith [radC_pos' hg w])
+    exact Set.mem_Ioi.2 (by linarith [radC_pos' hg w])
   have hgOn : ContDiffOn ℝ ∞ (fun y : ℝ => ((y : ℂ)) ^ (-u))
       (Set.Ioi (‖g.det‖ / Real.sqrt (botNormSqC g) / 2)) :=
     contDiffOn_ofReal_cpow_neg (by linarith) u
@@ -1040,7 +1046,7 @@ theorem contDiff_cpow_neg_radC (hg : g.det ≠ 0) (u : ℂ) :
     div_pos (norm_pos_iff.2 hg) (Real.sqrt_pos.2 (botNormSqC_pos hg))
   have hrange : ∀ w : ℂ, radC g w ∈ Set.Ioi (‖g.det‖ / Real.sqrt (botNormSqC g) / 2) := by
     intro w
-    exact Set.mem_Ioi.2 (by nlinarith [norm_det_div_sqrt_le_radC' hg w, radC_pos' hg w])
+    exact Set.mem_Ioi.2 (by linarith [norm_det_div_sqrt_le_radC' hg w, radC_pos' hg w])
   have hfun : (fun w => ((radC g w : ℂ)) ^ (-u))
       = (fun y : ℝ => ((y : ℂ)) ^ (-u)) ∘ radC g := rfl
   rw [hfun]
@@ -1164,7 +1170,7 @@ theorem norm_fourierIntegral_cpow_radC_mul_le_polyDecay
         (pow_nonneg (div_nonneg (by norm_num : (0:ℝ) ≤ 2) hc.le) N)
       exact Real.rpow_le_rpow_of_nonpos h1ξ h2 (neg_nonpos_of_nonneg (Nat.cast_nonneg N))
     have hstep4 : (MN * (2 / c) ^ N : ℝ) ≤ M0 * 2 ^ N + MN * (2 / c) ^ N + 1 := by
-      nlinarith [mul_nonneg hM00 (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) N)]
+      linarith [mul_nonneg hM00 (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) N)]
     calc ‖VectorFourier.fourierIntegral 𝐞 volume L.toLinearMap₁₂ f ξ‖
         ≤ MN * (c * ‖ξ‖) ^ (-(N:ℝ)) := hdiv
       _ ≤ MN * ((2 / c) ^ N * (1 + ‖ξ‖) ^ (-(N:ℝ))) :=

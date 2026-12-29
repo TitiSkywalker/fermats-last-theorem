@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_retraction_chartInf_comp_zero_eq_of_dvd
-import Theorems.Thm_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffMap_of_mfib
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_retraction_chartInf_comp_zero_eq_of_dvd
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffMap_of_mfib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_subsingleton_minimalPrimes_le_ker_cusp
 attribute [-simp] ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
 
@@ -98,7 +102,7 @@ theorem chartInf_baseChange :
     rw [e1, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs1, Set.image_univ,
       Scheme.Pullback.range_snd]
     ext x
-    simp only [Set.mem_preimage, Set.mem_range]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨y, hy⟩; exact ⟨y, trivial, hy⟩
     · rintro ⟨y, -, hy⟩; exact ⟨y, hy⟩
@@ -216,7 +220,7 @@ theorem base_spec_map_mem_range_sectionFibre_εinf
       Set.range (sectionFibre 𝔓.εinf (algebraMap (R p) κ)).base := by
   refine ⟨x, ?_⟩
   have := congrArg (fun f => f.base x) (spec_map_comp_eq_sectionFibre_εinf 𝔓 κ c' hc'fst hc'snd ev hev)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+  simp only [TopCat.comp_app] at this
   exact this.symm
 
 end Bundle
@@ -454,7 +458,7 @@ variable {p M : ℕ} [Fact p.Prime] [NeZero M] {H : Subgroup (ZMod M)ˣ} {hpM : 
 theorem jqModC_rat_ne_zero : jqModC ℚ ≠ 0 := by
   intro h
   have := congrArg (fun s : LaurentSeries ℚ => s.coeff (-1)) h
-  simp only [coeff_jqModC_neg_one, HahnSeries.coeff_zero] at this
+  simp only [coeff_jqModC_neg_one] at this
   exact one_ne_zero this
 
 theorem coeff_zero_inv_jqModC : ((jqModC ℚ)⁻¹).coeff 0 = 0 := by
@@ -482,7 +486,7 @@ theorem iotaInf_jInvChartInf :
       TwoChartIntegralModel.jInvChartInf (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj) := by
   apply Subtype.ext; apply Subtype.ext
   rw [𝔓.iotaInf_spec, TwoChartIntegralModel.coe_jInvChartInf, TwoChartIntegralModel.coe_jInvChartInf]
-  simp [jAt]
+  simp
 
 theorem rhoInf_jInvChartInf :
     𝔓.rhoInf (TwoChartIntegralModel.jInvChartInf (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj)) = 0 := by

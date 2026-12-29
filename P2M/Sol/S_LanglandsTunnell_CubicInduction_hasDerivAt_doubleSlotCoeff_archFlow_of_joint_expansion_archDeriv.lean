@@ -1,15 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_apply_mul_archRealLift3_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_continuousOn_archRealLift3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_forall_norm_le_rpow
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_archRealLift3_one_and_ideleNorm_det_archRealLift3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_apply_mul_archRealLift3_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_continuousOn_archRealLift3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_forall_norm_le_rpow
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_archRealLift3_one_and_ideleNorm_det_archRealLift3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasDerivAt_doubleSlotCoeff_archFlow_of_joint_expansion_archDeriv
 attribute [-instance] WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_b
@@ -28,8 +32,8 @@ theorem continuous_fl (c d : Fin 3) : Continuous (fl c d) :=
   continuous_pi fun a => continuous_pi fun b => by
     unfold fl
     by_cases h : a = c ∧ b = d
-    · simp only [h, and_self, if_true]; exact continuous_const.add continuous_id
-    · simp only [h, if_false, add_zero]; exact continuous_const
+    · simp only [h, if_true]; exact continuous_const.add continuous_id
+    · simp only [h, if_false]; exact continuous_const
 
 theorem det_fl (c d : Fin 3) (s : ℝ) : (Matrix.of (fl c d s)).det = 1 + if c = d then s else 0 := by
   unfold fl
@@ -304,7 +308,7 @@ theorem solution
       congr 1; funext σ
       simp only [D, mul_sub, Finset.mul_sum, mul_assoc]
     have hid : (∑ ij : Fin n × Fin J, A ij ⟨y₂, hy₂⟩ * φ ij) = -E s + E 0 + ∫ σ in 0..s, wt c d σ * D σ := by
-      simp only [A, E, sub_mul, Finset.sum_sub_distrib]
+      simp only [A, sub_mul, Finset.sum_sub_distrib]
       rw [hswap, hD_int, ← hI1]
       ring
 
@@ -390,7 +394,7 @@ theorem solution
       congr 1; funext σ
       simp only [D, mul_sub, Finset.mul_sum, mul_assoc]
     have hid : (∑ ij : Fin n × Fin J, B ij () * ψ ij) = -E s + E 0 + ∫ σ in 0..s, wt c d σ * D σ := by
-      simp only [B, E, sub_mul, Finset.sum_sub_distrib]
+      simp only [B, sub_mul, Finset.sum_sub_distrib]
       rw [hswap, hD_int]
       linear_combination hlevel1
     have hnorm_int : ‖∫ σ in 0..s, wt c d σ * D σ‖ ≤ |C₄| * y₂ ^ (ρ + δ) := by

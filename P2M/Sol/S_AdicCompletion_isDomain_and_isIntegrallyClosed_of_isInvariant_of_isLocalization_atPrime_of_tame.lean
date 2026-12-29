@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_InvariantBaseChange
-import Definitions.Def_AdicCompletionGaloisAction
-import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
-import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
-import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
-import Theorems.Thm_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
-import Theorems.Thm_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver
-import Theorems.Thm_AdicCompletion_isReduced_and_isSeparable_genericFibre_of_isInvariant
-import Theorems.Thm_AdicCompletion_isRegularLocalRing_localization_atPrime_of_not_isMaximal_of_tame
-import Theorems.Thm_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
-import Theorems.Thm_AdicCompletion_isDomain_and_isIntegrallyClosed_adicCompletion_maximalIdeal_of_isLocalization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_InvariantBaseChange
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
+public import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
+public import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_ringKrullDim_eq_two
+public import Theorems.Thm_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
+public import Theorems.Thm_AdicCompletion_isLocalRing_and_ringKrullDim_le_two_of_liesOver
+public import Theorems.Thm_AdicCompletion_isReduced_and_isSeparable_genericFibre_of_isInvariant
+public import Theorems.Thm_AdicCompletion_isRegularLocalRing_localization_atPrime_of_not_isMaximal_of_tame
+public import Theorems.Thm_AdicCompletion_exists_isRegular_pair_of_isIntegrallyClosed_of_ringKrullDim_eq_two
+public import Theorems.Thm_AdicCompletion_isDomain_and_isIntegrallyClosed_adicCompletion_maximalIdeal_of_isLocalization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_isDomain_and_isIntegrallyClosed_of_isInvariant_of_isLocalization_atPrime_of_tame
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
@@ -230,7 +235,7 @@ theorem solution
         IsLocalization.isLocalization_isLocalization_atPrime_isLocalization y.primeCompl (Localization.AtPrime (⊥ : Ideal S)) ⊥
       have hle : 𝔔'.primeCompl ≤ ((⊥ : Ideal S).comap (algebraMap A₁ S)).primeCompl := by
         intro a ha hmem
-        have hmem' : algebraMap A₁ S a = 0 := by simpa [Ideal.mem_comap] using hmem
+        have hmem' : algebraMap A₁ S a = 0 := by simpa using hmem
         apply ha
         have : algebraMap A₁ S a = algebraMap A₁ S 0 := by rw [hmem', map_zero]
         have hinj : Function.Injective (algebraMap A₁ S) := IsLocalization.injective S (Ideal.primeCompl_le_nonZeroDivisors y)

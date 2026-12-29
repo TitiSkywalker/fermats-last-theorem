@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_isTangentVector_specMap_fromSpec_iff_pointDerivations
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem solution
   have happ : (e₁ ≫ U.ι).appLE U ⊤ hι = U.topIso.inv ≫ e₁.appTop := by
     rw [← Scheme.Hom.appLE_comp_appLE e₁ U.ι U ⊤ ⊤ (by rw [Scheme.Opens.ι_preimage_self]) le_top]
     congr 1
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    simp only [Scheme.Opens.ι_appLE]
     rfl
   have hev_hom : CommRingCat.ofHom ev = (e₁ ≫ U.ι).appLE U ⊤ hι ≫ (Scheme.ΓSpecIso (CommRingCat.of κ)).hom := by
     rw [happ, Category.assoc, hevdef]; rfl

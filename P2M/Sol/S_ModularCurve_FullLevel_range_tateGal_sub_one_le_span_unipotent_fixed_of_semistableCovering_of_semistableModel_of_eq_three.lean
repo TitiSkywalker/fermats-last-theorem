@@ -1,21 +1,22 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicCurve_exists_vanishingCycles_smul_sub_mem_span_of_semistableCovering_of_discFibres_of_rankOne_of_lifts_of_src_ne_tgt_of_charZero_of_semistableModel_of_forall_pow_eq_self_of_algEquiv
-import Theorems.Thm_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Theorems.Thm_ModularCurve_FullLevel_SemistableCovering_telescope_laws
-import Theorems.Thm_ModularCurve_FullLevel_telescope_frame_of_semistableCovering_of_eq_three
-import Theorems.Thm_ModularCurve_FullLevel_SemistableCovering_exists_semistableModel_telescope
-import Theorems.Thm_ModularCurve_FullLevel_exists_mem_gamma0_redQ_inv_smul_eq
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
-import Theorems.Thm_ValuationSubring_tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_JH_finite_and_free_and_finrank_tateModule_eq_two_mul_genusFF
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicCurve_exists_vanishingCycles_smul_sub_mem_span_of_semistableCovering_of_discFibres_of_rankOne_of_lifts_of_src_ne_tgt_of_charZero_of_semistableModel_of_forall_pow_eq_self_of_algEquiv
+public import Theorems.Thm_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_FullLevel_SemistableCovering_telescope_laws
+public import Theorems.Thm_ModularCurve_FullLevel_telescope_frame_of_semistableCovering_of_eq_three
+public import Theorems.Thm_ModularCurve_FullLevel_SemistableCovering_exists_semistableModel_telescope
+public import Theorems.Thm_ModularCurve_FullLevel_exists_mem_gamma0_redQ_inv_smul_eq
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_range_tateGal_sub_one_le_span_unipotent_fixed_of_semistableCovering_of_semistableModel_of_eq_three
 attribute [-instance] AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase
 attribute [-instance] AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW
@@ -114,7 +115,7 @@ theorem pT_apply (ζ : Idx q) (x : TateModule lam (Jac q M')) (n : ℕ) :
 theorem sum_ιT_pT (x : TateModule lam (Jac q M')) : ∑ ζ : Idx q, ιT q M' lam ζ (pT q M' lam ζ x) = x := by
   refine Subtype.ext (funext fun n => Jac.ext fun ζ' => ?_)
   rw [TateModule.coe_sum]
-  simp only [Finset.sum_apply, Jac.eval_sum, ιT_apply_eval, pT_apply, Finset.sum_ite_eq, Finset.mem_univ,
+  simp only [Jac.eval_sum, ιT_apply_eval, pT_apply, Finset.sum_ite_eq, Finset.mem_univ,
     if_true]
 
 abbrev ιQ (ζ : Idx q) : V₁ q M' lam →ₗ[ℚ_[lam]] V q M' lam := (ιT q M' lam ζ).baseChange ℚ_[lam]
@@ -124,7 +125,7 @@ theorem sum_ιQ_pQ (x : V q M' lam) : ∑ ζ : Idx q, ιQ q M' lam ζ (pQ q M' l
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul a t =>
-    simp only [ιQ, pQ, LinearMap.baseChange_tmul, ← TensorProduct.tmul_sum, sum_ιT_pT]
+    simp only [ιQ, LinearMap.baseChange_tmul, ← TensorProduct.tmul_sum, sum_ιT_pT]
   | add x y hx hy =>
     conv_rhs => rw [← hx, ← hy]
     rw [← Finset.sum_add_distrib]
@@ -247,13 +248,13 @@ theorem exists_pow_eq (ζ₀ ζ : Idx q) : ∃ d : (ZMod q)ˣ, ζ₀.pow d = ζ 
 
 theorem exists_redQ_eq_unipotent (M' : ℕ) (t : ZMod q) :
     ∃ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma0 M' ∧ redQ q γ = CuspidalType.unipotent q t := by
-  refine ⟨⟨!![1, (t.val : ℤ); 0, 1], by simp [Matrix.det_fin_two_of]⟩, ?_, ?_⟩
+  refine ⟨⟨!![1, (t.val : ℤ); 0, 1], by simp⟩, ?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma0_mem]
     simp
   · refine Units.ext ?_
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [redQ, CuspidalType.unipotent, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map]
+      simp [redQ, CuspidalType.unipotent, Matrix.SpecialLinearGroup.map]
 
 theorem unipotent_smul_lineInfty (t : ZMod q) : CuspidalType.unipotent q t • lineInfty q = lineInfty q := by
   rw [lineInfty, Projectivization.smul_mk]

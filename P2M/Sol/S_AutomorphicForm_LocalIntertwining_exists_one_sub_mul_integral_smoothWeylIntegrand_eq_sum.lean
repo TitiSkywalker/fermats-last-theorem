@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_smoothWeylIntegrand_adicCompletion
-import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_smoothWeylIntegrand_adicCompletion
+public import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_exists_one_sub_mul_integral_smoothWeylIntegrand_eq_sum
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -31,7 +36,7 @@ private theorem measurableSet_valued_eq_one [MeasurableSpace (v.adicCompletion F
         \ {0} := by
     ext u
     simp only [Set.mem_setOf_eq, Set.mem_diff, Set.mem_inter_iff, Set.mem_preimage, SetLike.mem_coe,
-      IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, Set.mem_singleton_iff]
+      IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀]
     constructor
     · intro h
       have hu : u ≠ 0 := by
@@ -99,7 +104,7 @@ private theorem setIntegral_charExt_inv_eq_zero [MeasurableSpace (v.adicCompleti
         LanglandsTunnell.TateLocal.charExt_coe_units, map_mul, Units.val_mul]
     · rw [hG, Set.indicator_of_notMem (fun h => hxS ((hmem x).mp h)), Set.indicator_of_notMem hxS, mul_zero]
   have hemb : MeasurableEmbedding (fun x : v.adicCompletion F => (u₀ : v.adicCompletion F) * x) := by
-    simpa [Homeomorph.coe_mulLeft₀] using
+    simpa using
       (Homeomorph.mulLeft₀ (u₀ : v.adicCompletion F) u₀.ne_zero).measurableEmbedding
   have hcomp : ∫ x, G ((u₀ : v.adicCompletion F) * x) ∂μ = ∫ x, G x ∂μ :=
     (measurePreserving_mul_unit μ u₀ hu₀).integral_comp hemb G
@@ -252,5 +257,5 @@ theorem solution
     beta_reduce
     rw [if_neg h0, ← LocalIntertwiningPolynomial.eval_eq_fin_sum p hpdeg, hval s hs, hU0, hp]
     simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_one,
-      Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_pow]
+      Polynomial.eval_C, Polynomial.eval_X]
     ring

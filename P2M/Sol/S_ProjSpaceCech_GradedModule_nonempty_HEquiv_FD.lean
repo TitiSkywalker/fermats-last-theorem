@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Theorems.Thm_ProjSpaceCech_Twist_d_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import Theorems.Thm_ProjSpaceCech_Twist_d_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem GradedModule.twistToGradSec_single (I : Finset (Fin (n + 1)))
     (b : Twist.Mon n d₀ I) (r : R) :
     GradedModule.twistToGradSec d₀ I (Finsupp.single b r)
       = r • GradedModule.sec.mk _ I (GradedModule.twistFrac d₀ b) := by
-  simp [GradedModule.twistToGradSec, Finsupp.linearCombination_single]
+  simp [GradedModule.twistToGradSec]
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
@@ -97,8 +102,7 @@ p2m_open_scoped "ProjSpaceCech.GradedModule" in
 theorem GradedModule.FD_monMul_apply (c : Fin (n + 1) → ℕ)
     (p : MvPolynomial (Fin (n + 1)) R) :
     GradedModule.monMul (GradedModule.FD R n d₀) c p
-      = (∏ j, X j ^ c j) * p := by
-  exact GradedModule.free_monMul_apply c p
+      = (∏ j, X j ^ c j) * p := GradedModule.free_monMul_apply c p
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
@@ -135,7 +139,7 @@ theorem GradedModule.sec_mk_Xprod_eq_twistFrac (I : Finset (Fin (n + 1)))
       = (GradedModule.Xprod (R := R) a) * GradedModule.Xprod (fun j => (b.1 j).toNat) := by
     rw [GradedModule.Xprod_mul, GradedModule.Xprod_mul]
     congr 1; ext j; simp only [Pi.add_apply, hb]; omega
-  simp only [zero_add, GradedModule.FD_monMul_apply, GradedModule.twistFrac]
+  simp only [zero_add, GradedModule.FD_monMul_apply]
   exact key
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
@@ -146,7 +150,7 @@ theorem GradedModule.secMkAt_FD_injective (I : Finset (Fin (n + 1)))
   rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
   rintro ⟨p, hp⟩ hker
   refine Subtype.ext ?_
-  simp only [GradedModule.secMkAt, LinearMap.mem_ker, LinearMap.coe_mk, AddHom.coe_mk] at hker
+  simp only [LinearMap.mem_ker, LinearMap.coe_mk, AddHom.coe_mk] at hker
   have hrel := (GradedModule.sec_mk_eq _ I).mp hker
   obtain ⟨c, _hc, heq⟩ := hrel
   simp only [map_zero] at heq
@@ -206,7 +210,7 @@ theorem GradedModule.twistToGradSec_injective (I : Finset (Fin (n + 1))) :
   have hpz := GradedModule.secMkAt_FD_injective d₀ I a₀ ha₀I
     (hf'.trans (map_zero _).symm)
   rw [Subtype.ext_iff] at hpz
-  simp only [Submodule.coe_sum, SetLike.val_smul, Submodule.coe_zero] at hpz
+  simp only [Submodule.coe_sum, Submodule.coe_zero] at hpz
 
   change (∑ x ∈ f.support.attach, f x.1 •
     GradedModule.Xprod (R := R) (fun j => ((a₀ j : ℤ) + x.1.1 j).toNat))
@@ -273,7 +277,7 @@ theorem GradedModule.twistToGradSec_surjective (I : Finset (Fin (n + 1))) :
         = ∑ e ∈ m.support.attach,
             m.coeff e.1 • ⟨GradedModule.Xprod (fun j => e.1 j), hXpm e.1 e.2⟩ := by
       refine Subtype.ext ?_
-      simp only [Submodule.coe_sum, SetLike.val_smul, GradedModule.Xprod]
+      simp only [Submodule.coe_sum, SetLike.val_smul]
       conv_lhs => rw [m.as_sum]
       rw [← Finset.sum_attach]
       refine Finset.sum_congr rfl fun e _ => ?_
@@ -334,7 +338,7 @@ theorem GradedModule.cochainTwistEquiv_comm (i : ℕ) :
   rw [← Int.cast_smul_eq_zsmul R ((-1 : ℤ) ^ (j : ℕ)),
     show (((-1 : ℤ) ^ (j : ℕ) : ℤ) : R) = (-1 : R) ^ (j : ℕ) from by push_cast; ring]
   refine congrArg (((-1 : R) ^ (j : ℕ)) • ·) ?_
-  simp only [GradedModule.faceRes, Twist.faceRes, GradedModule.secTwistEquiv,
+  simp only [Twist.faceRes, GradedModule.secTwistEquiv,
     LinearEquiv.ofBijective_apply]
   exact LinearMap.congr_fun
     (GradedModule.twistToGradSec_incl d₀ (Idx.img_face_subset n s j))

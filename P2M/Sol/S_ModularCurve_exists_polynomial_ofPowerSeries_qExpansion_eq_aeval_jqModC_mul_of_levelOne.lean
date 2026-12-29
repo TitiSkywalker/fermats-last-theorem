@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_polynomial_ofPowerSeries_qExpansion_eq_aeval_jqModC_mul_of_levelOne
 
 set_option autoImplicit false
@@ -114,7 +119,7 @@ theorem isIntegralQExp_E4 : IsIntegralQExp (E₄ : ℍ → ℂ) eisenstein4 := b
 theorem intSeriesC_pow (K : Type) [Field K] (q : PowerSeries ℤ) (n : ℕ) :
     intSeriesC K (q ^ n) = intSeriesC K q ^ n := by
   induction n with
-  | zero => simp [intSeriesC]
+  | zero => simp
   | succ n ih => rw [pow_succ, intSeriesC_mul, ih, pow_succ]
 
 theorem intSeriesC_X (K : Type) [Field K] : intSeriesC K PowerSeries.X = HahnSeries.single 1 1 := by

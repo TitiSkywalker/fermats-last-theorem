@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_GaloisSUnits
-import Definitions.Def_NumberField_SUnitsMax
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_GaloisSUnits
+public import Definitions.Def_NumberField_SUnitsMax
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_mem_levelCoboundaries2_sUnitsMaxRep_of_zsmul_mem_of_val_mem
 
 set_option autoImplicit false
@@ -453,7 +458,7 @@ theorem main (X : ↥D × ↥D → sUnitsMaxRep S F)
   have hX'c : X' ∈ cocycles₂ (ResE S D F hD) := Submodule.sub_mem _ hXc hdY₁c
   have hX'l : IsLevelConstant₂ D.subtype X' := by
     have := hXl.add (hdY₁l.comp (fun v => -v))
-    simp only [X', sub_eq_add_neg]
+    simp only [X']
     exact this
   have hX'p : ∀ g, (p : ℤ) • X' g = 0 := by
     intro g

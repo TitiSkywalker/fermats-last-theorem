@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_range_sup_eq_top_of_isArtinian_of_isNoetherian
 
 set_option autoImplicit false
@@ -116,7 +122,7 @@ theorem range_sup_eq_top [IsArtinian S D] [IsNoetherian S D]
 
   have hR1 : VD.map F = ℓD := by
     ext x
-    simp only [Submodule.mem_map, LinearMap.mem_range, hVD, hℓD, mℓ_apply]
+    simp only [Submodule.mem_map, LinearMap.mem_range, hℓD, mℓ_apply]
     constructor
     · rintro ⟨_, ⟨z, rfl⟩, rfl⟩; exact ⟨z, (hFV z).symm⟩
     · rintro ⟨z, rfl⟩; exact ⟨V z, ⟨z, rfl⟩, hFV z⟩
@@ -168,7 +174,7 @@ theorem range_sup_eq_top [IsArtinian S D] [IsNoetherian S D]
     have hrange : LinearMap.range (F.domRestrict VD) = ℓD := by
       rw [← hR1]
       ext x
-      simp only [LinearMap.mem_range, LinearMap.domRestrict_apply, Submodule.mem_map]
+      simp only [LinearMap.domRestrict_apply, Submodule.mem_map]
       constructor
       · rintro ⟨⟨y, hy⟩, rfl⟩; exact ⟨y, hy, rfl⟩
       · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y, hy⟩, rfl⟩

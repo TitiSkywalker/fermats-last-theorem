@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
 
 theorem solution {A B K : Type*} [CommRing A] [CommRing B] [Algebra A B] [Algebra.IsIntegral A B] [Field K] [IsAlgClosed K] (χ : A →+* K) (hker : RingHom.ker (algebraMap A B) ≤ RingHom.ker χ) : ∃ ψ : B →+* K, ψ.comp (algebraMap A B) = χ := by

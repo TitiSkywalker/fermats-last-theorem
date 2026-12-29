@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffEmb_of_linearIndependent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_coeffMap_eq_of_arithmeticGalois_comm
 
 set_option autoImplicit false
@@ -21,12 +26,12 @@ variable {R S : Type*} [Field R] [Field S]
 theorem coeffMap_injective (f : R →+* S) : Function.Injective (coeffMap f) := fun x y h => by
   ext k
   have := congrArg (fun z => HahnSeries.coeff z k) h
-  simpa [coeffMap_coeff] using f.injective this
+  simpa using f.injective this
 
 theorem coeffMap_smul (f : R →+* S) (c : R) (x : LaurentSeries R) :
     coeffMap f (c • x) = f c • coeffMap f x := by
   ext k
-  simp [coeffMap_coeff, HahnSeries.coeff_smul, smul_eq_mul, map_mul]
+  simp [HahnSeries.coeff_smul, smul_eq_mul, map_mul]
 
 theorem coeffMap_algebraMap' (f : R →+* S) (c : R) :
     coeffMap f (algebraMap R (LaurentSeries R) c) = algebraMap S (LaurentSeries S) (f c) := by

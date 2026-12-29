@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolution
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolution
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_minimalPrimes_span_algebraMap_eq_pair
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Definitions.Def_GroupCohomology_TransferHecke
-import P2M.Util
+module
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_heckeH1_eq_of_section
 
 set_option autoImplicit false
@@ -71,7 +77,7 @@ theorem sigma_decomp (σ : Quotient (QuotientGroup.rightRel S₂) → Γ → S�
   apply Subtype.ext
   rw [hσ q γ, hcls, Subgroup.coe_mul, Subgroup.coe_mul, InvMemClass.coe_inv, sElt_coe, sElt_coe,
     slip_coe]
-  simp [mul_assoc, mul_inv_rev, inv_inv, inv_mul_cancel_left]
+  simp [mul_assoc, mul_inv_rev, inv_inv]
 
 theorem cls_r_eq_of_slip (σ : Quotient (QuotientGroup.rightRel S₂) → Γ → S₂)
     (hσ : ∀ q γ, (σ q γ : Γ) = r q * γ * (r (cls S₂ (r q * γ)))⁻¹)
@@ -123,7 +129,7 @@ theorem solution {k Γ : Type} [CommRing k] [Group Γ]
           (((sElt S₂ r hr (cls S₂ (rep S₂ q * γ)) : S₂) : Γ))⁻¹)) =
         γ * (r (cls S₂ (rep S₂ q * γ)))⁻¹ := by
       rw [sElt_coe, sElt_coe, slip_coe, mul_inv_rev, inv_inv]
-      simp [mul_assoc, inv_mul_cancel_left]
+      simp [mul_assoc]
     rw [hT1, add_assoc]
   have hre : ∀ γ : Γ, (∑ q : Quotient (QuotientGroup.rightRel S₂),
       A.ρ γ (A.ρ (r (cls S₂ (rep S₂ q * γ)))⁻¹

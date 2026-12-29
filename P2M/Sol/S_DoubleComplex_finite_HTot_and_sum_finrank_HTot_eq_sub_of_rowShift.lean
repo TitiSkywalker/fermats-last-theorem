@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Theorems.Thm_LinearMap_finite_and_sum_finrank_eq_of_exact_of_exact_of_exact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Theorems.Thm_LinearMap_finite_and_sum_finrank_eq_of_exact_of_exact_of_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_finite_HTot_and_sum_finrank_HTot_eq_sub_of_rowShift
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem iota_apply_zero {n p : ℕ} (h : p + 0 = n + 1) (c : Tot (up D) n) :
 
 theorem iota_apply_succ {n p q' : ℕ} (h : p + (q' + 1) = n + 1) (c : Tot (up D) n) :
     iota D n c ⟨(p, q' + 1), h⟩ = c ⟨(p, q'), by omega⟩ := by
-  simp only [iota, LinearMap.pi_apply, iotaComp]; rfl
+  simp only [iota, LinearMap.pi_apply]; rfl
 
 def proj0 (n : ℕ) : Tot D n →ₗ[k] D.C n 0 :=
   LinearMap.proj (R := k) (φ := fun j : Diag n => D.C j.1.1 j.1.2) ⟨(n, 0), by omega⟩

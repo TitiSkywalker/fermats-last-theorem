@@ -1,13 +1,18 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.Invariant.Basic
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Ideal.Pointwise
-import Theorems.Thm_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
-import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
-import P2M.Util
-import Mathlib.RingTheory.Invariant.Galois
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.RingTheory.Invariant.Basic
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Ideal.Pointwise
+public import Theorems.Thm_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
+public import Theorems.Thm_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
+public import Mathlib.RingTheory.Invariant.Galois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_algEquiv_forall_mem_iff_of_isGalois
 
 set_option autoImplicit false

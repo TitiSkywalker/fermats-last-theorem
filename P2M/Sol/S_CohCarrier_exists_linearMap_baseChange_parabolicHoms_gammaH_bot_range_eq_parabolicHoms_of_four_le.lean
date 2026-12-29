@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
-import Theorems.Thm_CohCarrier_mem_span_int_of_forall_isOfFinOrder_apply_eq_zero
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
-import Theorems.Thm_Matrix_SpecialLinearGroup_trace_sq_le_four_of_isOfFinOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
+public import Theorems.Thm_CohCarrier_mem_span_int_of_forall_isOfFinOrder_apply_eq_zero
+public import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
+public import Theorems.Thm_Matrix_SpecialLinearGroup_trace_sq_le_four_of_isOfFinOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_linearMap_baseChange_parabolicHoms_gammaH_bot_range_eq_parabolicHoms_of_four_le
 attribute [-instance] ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper
 attribute [-simp] HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -29,7 +34,7 @@ theorem sq_eq_trace_smul_sub_one (γ : SL(2, ℤ)) :
   ext i j
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, Matrix.trace_fin_two,
     smul_eq_mul]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply] <;> nlinarith [hdet]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply] <;> linarith [hdet]
 
 end Ws23.LiftLatticeBot
 
@@ -190,8 +195,7 @@ theorem eq_one_of_isOfFinOrder_gammaH_bot (γ : Γ) (hγ : IsOfFinOrder γ) : γ
     have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) h1
     rw [CohCarrier.val_gamma0Units, Units.val_one] at this
     exact this
-  have hc : (((γ : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := by
-    exact CongruenceSubgroup.Gamma0_mem.mp h0
+  have hc : (((γ : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := CongruenceSubgroup.Gamma0_mem.mp h0
   have hdet := Matrix.SpecialLinearGroup.det_coe (γ : SL(2, ℤ))
   rw [Matrix.det_fin_two] at hdet
   have ha : (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = 1 := by

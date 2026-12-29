@@ -1,22 +1,25 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Mathlib.NumberTheory.ModularForms.Identities
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Theorems.Thm_CuspForm_linearIndependent_complex_of_linearIndependent_int_of_periodPackage
-import Theorems.Thm_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent
-import Theorems.Thm_HeckeEis_exists_coeffH1par_map_ringHom
-import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
-import Theorems.Thm_HeckeEis_span_range_coeffH1par_map_int_complex_eq_top
-import Theorems.Thm_HeckeEis_exists_coeffH1par_linearMap_coeffHeckeFun
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_coeffH1par_map_heckeT_comm
-import Theorems.Thm_HeckeEis_exists_eichlerShimura_coeffH1par_binaryFormRepSL_forall_prime
-import Theorems.Thm_CuspForm_conjForm_heckeTLin_heckeULin_comm
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Mathlib.NumberTheory.ModularForms.Identities
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_CuspForm_linearIndependent_complex_of_linearIndependent_int_of_periodPackage
+public import Theorems.Thm_CuspForm_hasIntegralStructure_of_moduleFinite_of_linearIndependent
+public import Theorems.Thm_HeckeEis_exists_coeffH1par_map_ringHom
+public import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
+public import Theorems.Thm_HeckeEis_span_range_coeffH1par_map_int_complex_eq_top
+public import Theorems.Thm_HeckeEis_exists_coeffH1par_linearMap_coeffHeckeFun
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_coeffH1par_map_heckeT_comm
+public import Theorems.Thm_HeckeEis_exists_eichlerShimura_coeffH1par_binaryFormRepSL_forall_prime
+public import Theorems.Thm_CuspForm_conjForm_heckeTLin_heckeULin_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_hasIntegralStructure_of_two_le
 attribute [-instance] FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct
 attribute [-instance] AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.numberField_of_finiteDimensional AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
@@ -45,7 +48,7 @@ private theorem val_J_mul_mul_J (g : GL (Fin 2) ℝ) :
         -(g : Matrix (Fin 2) (Fin 2) ℝ) 1 0, (g : Matrix (Fin 2) (Fin 2) ℝ) 1 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
 
 private theorem J_mul_J : (J : GL (Fin 2) ℝ) * J = 1 := by
   rw [← sq, J_sq]
@@ -73,7 +76,7 @@ private theorem mapGL_flip (γ : SL(2, ℤ)) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [val_J_mul_mul_J]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, flip]
+    simp [flip]
 
 private theorem J_mul_mul_J_mem {N : ℕ} {x : GL (Fin 2) ℝ}
     (hx : x ∈ (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ))) :
@@ -205,7 +208,7 @@ private theorem exists_rat_equivFun {H : Type} [AddCommGroup H] [Module ℤ H] {
     rw [map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hc]
-    simpa using map_intCast_smul Φ ℤ ℂ (b.repr y i) (b i)
+    exact map_intCast_smul Φ ℤ ℂ (b.repr y i) (b i)
   rw [hy, LinearEquiv.apply_symm_apply]
   simp
 
@@ -297,7 +300,7 @@ private theorem linearIndependent_complex_of_linearIndependent_int_of_successor 
           HeckeEis.coeffH1par ((HeckeEis.binaryFormRepSL ℂ n).comp (Gamma0 N).subtype),
         (∀ f, ES (s f) = A (ES f)) ∧ (∀ v, A (σ v) = σ (A v)) ∧ (∀ v ∈ Φ.range, A v ∈ Φ.range) := by
     intro s hs
-    simp only [CuspForm.heckeGenerators, Set.mem_union, Set.mem_setOf_eq] at hs
+    simp only [CuspForm.heckeGenerators, Set.mem_setOf_eq] at hs
     rcases hs with ⟨ℓ, hℓ, hℓN, -, rfl⟩ | ⟨q, hqN, hq, -, rfl⟩
     · obtain ⟨A, hA, hAL⟩ := hops ℓ hℓ
       obtain ⟨hAE, hAF⟩ := hequivT ℓ hℓ hℓN A hA
@@ -328,7 +331,7 @@ private theorem exists_int_equivFun {V : Type} [AddCommGroup V] [Module ℂ V]
     rw [map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hc]
-    simpa using map_intCast_smul Φ ℤ ℂ (b.repr y i) (b i)
+    exact map_intCast_smul Φ ℤ ℂ (b.repr y i) (b i)
   rw [hy, LinearEquiv.apply_symm_apply]
 
 private theorem End_ext_of_isCompl {S V : Type} [AddCommGroup S] [Module ℂ S] [AddCommGroup V] [Module ℂ V]
@@ -415,7 +418,7 @@ private theorem moduleFinite_of_transport {S V H : Type} [AddCommGroup S] [Modul
     exact (hM i j).symm
   haveI : IsNoetherian ℤ (LinearMap.range (intMatrixCast t)) := inferInstance
   exact Module.Finite.of_injective (θ.codRestrict (LinearMap.range (intMatrixCast t)) hint)
-    (fun x y h => hθ (by simpa using congrArg Subtype.val h))
+    (fun x y h => hθ (congrArg Subtype.val h))
 
 open PeriodPackagePlumbing in
 
@@ -437,7 +440,7 @@ private theorem moduleFinite_heckeAlgebra_of_successor (N : ℕ) [NeZero N] (n :
         (∀ v ∈ Set.range Φ, A v ∈ Set.range Φ)) ?_ ?_ ?_ ?_ hs
     ·
       intro g hg
-      simp only [CuspForm.heckeGenerators, Set.mem_union, Set.mem_setOf_eq] at hg
+      simp only [CuspForm.heckeGenerators, Set.mem_setOf_eq] at hg
       have hop : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime),
           haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
           ∃ A : HeckeEis.coeffH1par ((HeckeEis.binaryFormRepSL ℂ n).comp (Gamma0 N).subtype) →ₗ[ℂ]
@@ -472,9 +475,9 @@ private theorem moduleFinite_heckeAlgebra_of_successor (N : ℕ) [NeZero N] (n :
       intro r
       refine ⟨(r : Module.End ℂ _), ?_, ?_, ?_⟩
       · intro f
-        simp only [algebraMap_int_eq, eq_intCast, Module.End.intCast_apply, map_zsmul]
+        simp only [eq_intCast, Module.End.intCast_apply, map_zsmul]
       · intro f
-        simp only [algebraMap_int_eq, eq_intCast, Module.End.intCast_apply, map_zsmul]
+        simp only [eq_intCast, Module.End.intCast_apply, map_zsmul]
       · rintro v ⟨y, rfl⟩
         exact ⟨r • y, by rw [Module.End.intCast_apply, map_zsmul]⟩
     ·

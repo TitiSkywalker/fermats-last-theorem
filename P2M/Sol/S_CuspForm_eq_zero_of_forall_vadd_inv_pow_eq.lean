@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_zero_of_forall_vadd_inv_pow_eq
 
 open CongruenceSubgroup ModularForm UpperHalfPlane
@@ -48,7 +54,7 @@ theorem solution
         rw [hζdef, ← Complex.exp_nat_mul, Ne, Complex.exp_eq_one_iff]
         rintro ⟨n, hn⟩
         have h2pi : (2 * (π : ℂ) * Complex.I) ≠ 0 := by
-          simp [Real.pi_ne_zero, Complex.I_ne_zero]
+          simp [Real.pi_ne_zero]
         have hreal : ((m : ℝ) * δ : ℝ) = (n : ℝ) := by
           have : ((m : ℂ)) * (δ : ℂ) * (2 * π * Complex.I) = (n : ℂ) * (2 * π * Complex.I) := by
             rw [← hn]; ring
@@ -73,4 +79,4 @@ theorem solution
   have hq0 : qExpansion 1 (⇑y : ℍ → ℂ) = 0 := by
     ext m; rw [hcoeff m, map_zero]
   have hf : (⇑y : ℍ → ℂ) = 0 := (qExpansion_eq_zero_iff one_pos hper hmd hbd).1 hq0
-  exact DFunLike.ext y 0 (fun τ => by simpa using congrFun hf τ)
+  exact DFunLike.ext y 0 (fun τ => congrFun hf τ)

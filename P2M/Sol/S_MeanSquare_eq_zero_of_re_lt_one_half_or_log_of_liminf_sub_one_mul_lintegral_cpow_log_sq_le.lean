@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeanSquare_eq_zero_of_re_lt_one_half_or_log_of_liminf_sub_one_mul_lintegral_cpow_log_sq_le
 
 open MeasureTheory Set Filter Topology
@@ -27,7 +33,7 @@ lemma hasDerivAt_pow_mul_exp (s : ℂ) (N : ℕ) (u : ℝ) :
   have hp : HasDerivAt (fun x : ℝ => (x : ℂ) ^ (N + 1)) (((N + 1 : ℕ) : ℂ) * (u : ℂ) ^ N) u := by
     have h1 : HasDerivAt (fun z : ℂ => z ^ (N + 1)) (((N + 1 : ℕ) : ℂ) * (u : ℂ) ^ (N + 1 - 1)) (u : ℂ) :=
       hasDerivAt_pow (N + 1) (u : ℂ)
-    simpa using h1.comp_ofReal
+    exact h1.comp_ofReal
   exact hp.mul (hasDerivAt_exp_neg_mul s u)
 
 lemma hasDerivAt_antider (s : ℂ) (hs : s ≠ 0) :
@@ -559,7 +565,7 @@ lemma Ssum_re_lower (e : Fin n → ℂ) (he : Function.Injective e) (d : Fin n �
   have hK : Ktot / δ ^ (2 * jstar) ≤ (A / 2) / δ ^ (2 * jstar + 1) := by
     rw [div_le_div_iff₀ hpow' hpow, pow_succ]
     have h1 : Ktot * δ ≤ A / 2 := by
-      have : Ktot * δ ≤ (Ktot + 1) * δ := by nlinarith
+      have : Ktot * δ ≤ (Ktot + 1) * δ := by linarith
       have h3 : (Ktot + 1) * δ ≤ (Ktot + 1) * (A / (2 * (Ktot + 1))) :=
         mul_le_mul_of_nonneg_left hδ2 (by positivity)
       have h4 : (Ktot + 1) * (A / (2 * (Ktot + 1))) = A / 2 := by

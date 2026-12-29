@@ -1,19 +1,21 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_Algebra_PatchingDatum
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FLTPrelim_ModularRep
-import Theorems.Thm_CuspForm_HeckeGaloisRepDatum_surjective_of_isEquiv_baseChangeAlong
-import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
-import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
-import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_isEquiv
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_Ideal_exists_ringHom_integralClosure_ker_eq
-import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import Theorems.Thm_CuspForm_HasIntegralStructure_exists_isNormalizedEigenform_qCoeff_eq
-import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_Algebra_PatchingDatum
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Theorems.Thm_CuspForm_HeckeGaloisRepDatum_surjective_of_isEquiv_baseChangeAlong
+public import Theorems.Thm_Algebra_PatchingDatum_nonempty_patchingLevel_bot
+public import Theorems.Thm_Algebra_PatchingLevel_free_and_ker_eq_span
+public import Theorems.Thm_Ideal_exists_ringHom_integralClosure_ker_eq
+public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
+public import Theorems.Thm_CuspForm_HasIntegralStructure_exists_isNormalizedEigenform_qCoeff_eq
+public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_isModularModelOfLevel_of_patchingDatum
 
 open Polynomial
@@ -100,7 +102,7 @@ theorem solution
     simp only [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
       map_X, map_C, coeff_sub, coeff_add, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C,
       mul_one, if_neg (show (1 : ℕ) ≠ 2 by decide),
-      if_neg (show (1 : ℕ) ≠ 0 by decide), zero_sub, add_zero, RingHom.coe_coe] at h8
+      if_neg (show (1 : ℕ) ≠ 0 by decide), zero_sub, add_zero] at h8
     exact neg_injective h8
 
   let χ : CuspForm.heckeAlgebra N 2 (S : Set ℕ) →+* 𝒪 := (ψW : T →+* 𝒪).comp H.π

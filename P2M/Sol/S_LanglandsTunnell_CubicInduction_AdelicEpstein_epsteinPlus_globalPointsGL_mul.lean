@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_epsteinPlus_globalPointsGL_mul
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ private theorem vecMul_ne_zero {ξ : Fin 3 → ℚ} (hξ : ξ ≠ 0) (γ : Matri
   apply hξ
   have h' :=
     congrArg (fun v => Matrix.vecMul v ((γ⁻¹ : Matrix.GeneralLinearGroup (Fin 3) ℚ) : Matrix (Fin 3) (Fin 3) ℚ)) h
-  simpa [Matrix.vecMul_vecMul, Matrix.zero_vecMul, Matrix.vecMul_one] using h'
+  simpa [Matrix.vecMul_vecMul, Matrix.zero_vecMul] using h'
 
 private def vecMulEquiv (γ : Matrix.GeneralLinearGroup (Fin 3) ℚ) :
     {ξ : Fin 3 → ℚ // ξ ≠ 0} ≃ {ξ : Fin 3 → ℚ // ξ ≠ 0} where

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_WalkOverlap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_WalkOverlap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_finsum_walkOverlap_map_smulHom_eq_sum_stabWidth_mul_walkCycle_mul_walkCycle
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ theorem sum_dartIndex_mul_dartIndex (hadj : ∀ u v : W, 𝒯.Adj u v → τ u �
       (if a = (eE e).1 then (if b = (eE e).1 then 1 else 0) - (if b' = (eE e).1 then 1 else 0) else 0) -
       (if a' = (eE e).1 then (if b = (eE e).1 then 1 else 0) - (if b' = (eE e).1 then 1 else 0) else 0) := by
     intro e
-    simp only [dartIndex, ← ha, ← ha', ← hb, ← hb']
+    simp only [dartIndex, ← ha, ← hb, ← hb']
     split_ifs <;> simp
   simp_rw [expand]
   rw [Finset.sum_sub_distrib]
@@ -122,8 +128,8 @@ theorem sum_dartIndex_mul_dartIndex (hadj : ∀ u v : W, 𝒯.Adj u v → τ u �
   by_cases h1 : a = b
   · have h2 : ¬ a' = b := fun h2 => not_both ⟨h1, h2⟩
     by_cases hc : orbitColour 𝒯 τ hτ a = 0
-    · rw [h1] at hc; simp [h1, h2, hc]
-    · rw [h1] at hc; simp [h1, h2, hc]
+    · rw [h1] at hc; simp [h1, hc]
+    · rw [h1] at hc; simp [h1, hc]
   · by_cases h2 : a' = b <;> by_cases hc : orbitColour 𝒯 τ hτ a = 0 <;> simp [h1, h2, hc]
 
 section Weights
@@ -192,7 +198,7 @@ theorem finite_setOf_smul_eq (d d' : 𝒯.Dart) : ({γ : G | γ • d' = d} : Se
     exact (Set.finite_univ.image _).subset hsub
   · have : ({γ : G | γ • d' = d} : Set G) = ∅ := by
       ext γ
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_empty_iff_false, iff_false]
       exact fun hγ => h ⟨γ, hγ⟩
     rw [this]; exact Set.finite_empty
 

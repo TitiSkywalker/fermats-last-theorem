@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingHom_QuasiFinite_codescendsAlong_faithfullyFlat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact
 
 set_option autoImplicit false

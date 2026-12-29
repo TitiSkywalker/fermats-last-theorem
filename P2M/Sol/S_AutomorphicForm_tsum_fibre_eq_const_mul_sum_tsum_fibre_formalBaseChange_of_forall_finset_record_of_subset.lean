@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_tsum_fibre_eq_const_mul_sum_tsum_fibre_formalBaseChange_of_forall_finset_record_of_subset
 
 set_option autoImplicit false

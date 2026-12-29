@@ -1,10 +1,15 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import P2M.Util
-import P2M.Sol.S_ModularCurve_frobenius_comp_verschiebung_eq_unit_counit_of_model_jZero_torsion
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import P2M.Sol.S_ModularCurve_frobenius_comp_verschiebung_eq_unit_counit_of_model_jZero_torsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.frobenius_comp_verschiebung_eq_unit_counit_of_model_jZero_torsion
     (M : ℕ) [NeZero M] (p : ℕ) [hp : Fact p.Prime]

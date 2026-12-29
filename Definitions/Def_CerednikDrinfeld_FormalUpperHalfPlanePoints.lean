@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_OmegaTubes
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -82,7 +88,7 @@ theorem coordToTensor_add (n : ℕ) (w w' : Fin 2 → R) :
 theorem coordToTensor_smul (n : ℕ) (r : R) (w : Fin 2 → R) :
     coordToTensor K π R n (r • w) =
       Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (n + 1)}) r • coordToTensor K π R n w := by
-  simp only [coordToTensor, Pi.smul_apply, smul_eq_mul, map_mul, Finset.smul_sum, smul_tmul', smul_eq_mul]
+  simp only [coordToTensor, Pi.smul_apply, map_mul, Finset.smul_sum, smul_tmul', smul_eq_mul]
 
 theorem coordToTensor_zero (n : ℕ) : coordToTensor K π R n 0 = 0 := by
   simp only [coordToTensor, Pi.zero_apply, map_zero, zero_tmul, Finset.sum_const_zero]

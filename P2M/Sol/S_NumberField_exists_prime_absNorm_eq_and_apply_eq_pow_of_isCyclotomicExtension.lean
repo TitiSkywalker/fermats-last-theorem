@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Definitions.Def_NumberField_PrimeNormSums
-import Theorems.Thm_NumberField_exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension
-import Theorems.Thm_FrobeniusDensity_tailSum_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FrobeniusDensity_PrimeSums
+public import Definitions.Def_NumberField_PrimeNormSums
+public import Theorems.Thm_NumberField_exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_prime_absNorm_eq_and_apply_eq_pow_of_isCyclotomicExtension
 attribute [-instance] Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 
@@ -34,7 +38,7 @@ theorem finite_absNorm_mem (S : Finset ℕ) : {v : HeightOneSpectrum (𝓞 K) | 
   refine (Set.Finite.biUnion S.finite_toSet fun n _ => Ideal.finite_setOf_absNorm_eq (S := 𝓞 K) n).subset ?_
   rintro _ ⟨v, hv, rfl⟩
   simp only [Set.mem_setOf_eq] at hv
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion]
   exact ⟨_, hv, rfl⟩
 
 theorem tail_le {s : ℝ} (hs : 1 ≤ s) :

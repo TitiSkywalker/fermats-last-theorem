@@ -1,10 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_apply_mul_archRealLift3_of_isArchSmooth3
 
 set_option autoImplicit false

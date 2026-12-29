@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_NumberField_NormPowChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_NumberField_NormPowChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_etaFst_etaSnd_mul_normPowChar_eq_shift
 
 set_option autoImplicit false

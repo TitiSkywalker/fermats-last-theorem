@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_rightConv_rightTranslate_eq_rightTranslate_rightConv_conj
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Mathlib.MeasureTheory.Integral.Prod
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_rightConv_rightTranslate_eq_rightTranslate_rightConv_conj
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Mathlib.MeasureTheory.Integral.Prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_integral_rightConv_rightTranslate_eq_rightConv_doubleAvg
 
 set_option autoImplicit false
@@ -133,7 +138,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
   have hrow : ∀ x y : K,
       ‖x * m 0 0 + y * m 1 0‖ ^ 2 + ‖x * m 0 1 + y * m 1 1‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
     have h := hm.2.2
-    simp only [Set.mem_iInter, Set.mem_setOf_eq] at h
+    simp only [Set.mem_iInter] at h
     exact h
   have hr0 : ‖m 0 0‖ ^ 2 + ‖m 0 1‖ ^ 2 = 1 := by
     have h := hrow 1 0
@@ -143,7 +148,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
     simpa using h
   have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ^ 2 + b ^ 2 = 1 → a ≤ 1 := by
     intro a b ha hb h
-    nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+    linarith [sq_nonneg b, sq_nonneg (a - 1)]
   fin_cases i <;> fin_cases j
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) hr0
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) (by rw [add_comm]; exact hr0)
@@ -665,7 +670,7 @@ private theorem conv_main
   haveI : SFinite μ := inferInstance
   have step5 : ∫ p : R5bK.Kprod F × R5bK.Kprod F, g p.1 ∂(μ.prod μ) = ∫ k, g k ∂μ := by
     rw [integral_fun_fst g]
-    simp [Measure.real]
+    simp
   rw [step1, step2, step4, step5]
 
 private theorem conv_main_v4

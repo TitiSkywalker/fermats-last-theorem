@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_exists_gamma0_heckeT_iDeg_interchange_diamondRaw
-import Theorems.Thm_CohCarrier_exists_gamma0_heckeTlower_eq_heckeT_diamondRaw
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
-import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_exists_gamma0_heckeT_iDeg_interchange_diamondRaw
+public import Theorems.Thm_CohCarrier_exists_gamma0_heckeTlower_eq_heckeT_diamondRaw
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
+public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_atkinLehnerOp_iDegL_jDegL_five_identities_of_prime
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -36,8 +41,7 @@ theorem transfer_eq_prod_section [H.FiniteIndex] (χ : H →* C) (f : G ⧸ H �
   rw [MonoidHom.transfer_def χ T g]
   unfold Subgroup.leftTransversals.diff
   refine Finset.prod_congr rfl (fun q _ => congrArg χ (Subtype.ext ?_))
-  simp only [Subgroup.smul_apply_eq_smul_apply_inv_smul, smul_eq_mul, T,
-    Subgroup.IsComplement.leftQuotientEquiv_apply hf]
+  simp only [Subgroup.smul_apply_eq_smul_apply_inv_smul, smul_eq_mul, Subgroup.IsComplement.leftQuotientEquiv_apply hf]
 
 end SectionFormula
 
@@ -268,7 +272,7 @@ theorem toGLQ_injective : Function.Injective toGLQ := Matrix.SpecialLinearGroup.
 
 @[scoped simp] theorem toGLQ_apply (A : SL(2, ℤ)) (i j : Fin 2) :
     ((toGLQ A : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) i j = ((A i j : ℤ) : ℚ) := by
-  simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix]
+  simp
 
 def dMat (q : ℕ) [NeZero q] : GL (Fin 2) ℚ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(q : ℚ), 0; 0, 1]
@@ -602,13 +606,13 @@ theorem unitsMap_gamma0Units (x : Gamma0 (M * q)) :
     ZMod.unitsMap (dvd_mul_right M q) (gamma0Units (M * q) x) =
       gamma0Units M ⟨(x : SL(2, ℤ)), mem_Gamma0_of_mul x.2⟩ := by
   apply Units.ext
-  simp [ZMod.unitsMap, gamma0Units, Gamma0Map]
+  simp [ZMod.unitsMap, Gamma0Map]
 
 theorem val_unitsMap_gamma0Units (x : Gamma0 (M * q)) :
     ((ZMod.unitsMap (dvd_mul_right M q) (gamma0Units (M * q) x) : (ZMod M)ˣ) : ZMod M) =
       (((x : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) := by
   rw [unitsMap_gamma0Units]
-  simp [gamma0Units, Gamma0Map]
+  simp [Gamma0Map]
 
 section Ranges
 
@@ -652,7 +656,7 @@ theorem mem_range_q_iff (hq' : LevelLE M (M * q) H H' q) (x : ↥(GammaH M H)) :
       rw [unitsMap_gamma0Units]
       have he : gamma0Units M ⟨conjUpperMat q (x : SL(2, ℤ)) hdiv, mem_Gamma0_of_mul h0⟩ =
           gamma0Units M ⟨(x : SL(2, ℤ)), hx0⟩ :=
-        Units.ext (by simp [gamma0Units, Gamma0Map])
+        Units.ext (by simp [Gamma0Map])
       rw [he]
       exact hxH
     refine ⟨⟨conjUpperMat q (x : SL(2, ℤ)) hdiv, hmem⟩, Subtype.ext ?_⟩
@@ -989,12 +993,12 @@ theorem char_eq (ψ : H1 (M * q) H' 𝒪) :
         (restrictEquiv (MonoidHom.ofInjective (iotaDeg_injective M (M * q) H H' 1 h1))
           (GammaHUpper (M * q) H' q) (Kt h1 ht) (mem_upper_iff_Kt hH' h1 hcop ht)) := by
   ext k
-  simp only [MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply, conjChar_apply]
+  simp only [MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply]
   apply congrArg Multiplicative.ofAdd
   show ψ (Additive.ofMul (alHom hH' h1 hcop ht (conjL (M * q) H' q k))) =
     ψ (Additive.ofMul ((MonoidHom.ofInjective (iotaDeg_injective M (M * q) H H' 1 h1)).symm _))
   rw [alHom_conjL hH' h1 hcop ht k _ ?_]
-  simp only [inv_inv, coe_restrictEquiv, MonoidHom.ofInjective_apply]
+  simp only [inv_inv, MonoidHom.ofInjective_apply]
   rfl
 
 theorem iDeg_jDeg (hq : q.Prime) (ψ : H1 (M * q) H' 𝒪) :
@@ -1077,7 +1081,7 @@ theorem wOp_heckeT (ψ : H1 (M * q) H' 𝒪) :
   have hchar : χ₂.comp (restrictEquiv e _ _ hHℓ) =
       (AddMonoidHom.toMultiplicativeRight (wOp hH' h1 hcop ht 𝒪 ψ)).comp (conjL (M * q) H' ℓ) := by
     ext k
-    simp only [χ₂, MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply]
+    simp only [χ₂, AddMonoidHom.toMultiplicativeRight_apply_apply]
     apply congrArg Multiplicative.ofAdd
     show ψ (Additive.ofMul (conjL (M * q) H' ℓ (restrictEquiv e _ _ hHℓ k))) =
       ψ (Additive.ofMul (alHom hH' h1 hcop ht (conjL (M * q) H' ℓ k)))
@@ -1138,7 +1142,7 @@ theorem diamondRaw_mul {N : ℕ} {K : Subgroup (ZMod N)ˣ} (σ τ : ↥(Gamma0 N
     φ (Additive.ofMul (conjHom N K σ (conjHom N K τ (Additive.toMul a))))
   have : conjHom N K (σ * τ) (Additive.toMul a) = conjHom N K σ (conjHom N K τ (Additive.toMul a)) := by
     apply Subtype.ext
-    simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, mul_inv_rev]
+    simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul]
     group
   rw [this]
 

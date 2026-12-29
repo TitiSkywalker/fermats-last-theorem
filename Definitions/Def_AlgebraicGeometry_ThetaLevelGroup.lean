@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -118,7 +124,7 @@ def eta (k : HH δ) : Heis δ d := ⟨0, 0, k⟩
 @[simp] theorem eta_k (k : HH δ) : (eta k : Heis δ d).k = k := rfl
 
 theorem cen_mul_theta_mul_eta (z : Heis δ d) : cen z.a * theta z.h * eta z.k = z := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, theta, eta, pair_zero_left, pair_zero_right]
+  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, eta, pair_zero_left, pair_zero_right]
 
 variable (δ d) in
 

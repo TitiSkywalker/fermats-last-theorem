@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_prime_isArithFrobAt_of_isCyclotomicExtension
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_prime_isArithFrobAt_of_isCyclotomicExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_prime_isArithFrobAt_of_isGalois
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec

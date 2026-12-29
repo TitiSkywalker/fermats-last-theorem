@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_CartanDecomposition
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_HeckePair
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -60,7 +66,7 @@ theorem transposeGL_map_algebraMap (y : GL (Fin 2) R) :
   show ((Matrix.GeneralLinearGroup.map (algebraMap R K) y :
       Matrix (Fin 2) (Fin 2) K))ᵀ = _
   ext i j
-  simp [Matrix.transpose_apply]
+  simp
 
 theorem transposeGL_mem_integralSubgroup {x : GL (Fin 2) K} (hx : x ∈ integralSubgroup R K) :
     transposeGL x ∈ integralSubgroup R K := by

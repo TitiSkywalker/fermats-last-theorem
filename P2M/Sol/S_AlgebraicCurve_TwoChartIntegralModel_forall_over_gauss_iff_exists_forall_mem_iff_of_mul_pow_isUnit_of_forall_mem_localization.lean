@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_jInvChartInf_not_mem_of_mem_minimalPrimes_span
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_aeval_mem_and_inv_mem_of_mul_pow_mul_eq_of_le_of_isMaximal
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_not_forall_aeval_mem_and_inv_mem_of_forall_lt_of_forall_jInvChartInf_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_jInvChartInf_not_mem_of_mem_minimalPrimes_span
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_aeval_mem_and_inv_mem_of_mul_pow_mul_eq_of_le_of_isMaximal
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_not_forall_aeval_mem_and_inv_mem_of_forall_lt_of_forall_jInvChartInf_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_forall_over_gauss_iff_exists_forall_mem_iff_of_mul_pow_isUnit_of_forall_mem_localization
 
 set_option autoImplicit false
@@ -450,7 +452,7 @@ theorem main
         have hA'O : ∀ x : ↥(chartAlgInf R F f), (x : F) ∈ O := CompSupport.chartAlgFin_le R F f⁻¹ O hRO hfinvO
         obtain ⟨𝔭, h𝔭p, hϖ𝔭, hcen, -⟩ := CompSupport.exists_centre R F ϖ (chartAlgInf R F f) O hA'O hϖO
         haveI := h𝔭p
-        have hjmem : jInvChartInf R F f ∈ 𝔭 := (hcen _).2 (by simpa using hfinvnu)
+        have hjmem : jInvChartInf R F f ∈ 𝔭 := (hcen _).2 (hfinvnu)
         have hmax : 𝔭.IsMaximal := by
           rcases mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin R ϖ hϖ K₀ F f⁻¹ htf' hFD' hsep' 𝔭 hϖ𝔭 with hmin | hmax
           · exact absurd hjmem (jInvChartInf_not_mem_of_mem_minimalPrimes_span R K₀ F f htf hFD hsep ϖ hϖprime 𝔭 hmin)

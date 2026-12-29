@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_exists_mem_Gamma_mem_Gamma0_intCast_apply_eq_of_coprime_of_dvd
 
 set_option autoImplicit false
@@ -11,12 +16,12 @@ namespace P2MtkDiamondLift
 
 theorem crt_fst {m n : ℕ} (h : m.Coprime n) (x : ZMod (m * n)) :
     (ZMod.chineseRemainder h x).1 = ZMod.castHom (dvd_mul_right m n) (ZMod m) x := by
-  show (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n) x).1 = _
+  show (ZMod.castHom (show m.lcm n ∣ m * n by simp) (ZMod m × ZMod n) x).1 = _
   rw [ZMod.castHom_apply, ZMod.castHom_apply, Prod.fst_zmod_cast]
 
 theorem crt_snd {m n : ℕ} (h : m.Coprime n) (x : ZMod (m * n)) :
     (ZMod.chineseRemainder h x).2 = ZMod.castHom (dvd_mul_left n m) (ZMod n) x := by
-  show (ZMod.castHom (show m.lcm n ∣ m * n by simp [Nat.lcm_dvd_iff]) (ZMod m × ZMod n) x).2 = _
+  show (ZMod.castHom (show m.lcm n ∣ m * n by simp) (ZMod m × ZMod n) x).2 = _
   rw [ZMod.castHom_apply, ZMod.castHom_apply, Prod.snd_zmod_cast]
 
 end P2MtkDiamondLift
@@ -43,7 +48,7 @@ theorem solution
   have hent : ∀ i j : Fin 2, ((γ i j : ℤ) : ZMod (q * M')) = X i j := by
     intro i j
     have := congrArg (fun Y : SL(2, ZMod (q * M')) => Y i j) hγ
-    simpa using this
+    exact this
   have e00 : ((γ 0 0 : ℤ) : ZMod (q * M')) = w' := hent 0 0
   have e01 : ((γ 0 1 : ℤ) : ZMod (q * M')) = 0 := hent 0 1
   have e10 : ((γ 1 0 : ℤ) : ZMod (q * M')) = 0 := hent 1 0

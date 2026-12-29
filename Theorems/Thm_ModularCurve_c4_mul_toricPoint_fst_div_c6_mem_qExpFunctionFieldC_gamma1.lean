@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
-import P2M.Sol.S_ModularCurve_c4_mul_toricPoint_fst_div_c6_mem_qExpFunctionFieldC_gamma1
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_c4_mul_toricPoint_fst_div_c6_mem_qExpFunctionFieldC_gamma1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve WeierstrassCurve
 

@@ -1,14 +1,18 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_flatEisenstein_mul_le_mul_archHeight_rpow_of_mem_centreCutSiegelSet
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -58,7 +62,7 @@ theorem norm_sub_mul_sq_le (a b c d : K) :
       _ = ‖a‖ * ‖b‖ + ‖c‖ * ‖d‖ := by rw [norm_mul, norm_mul]
   have h2 : ‖a * b - c * d‖ ^ 2 ≤ (‖a‖ * ‖b‖ + ‖c‖ * ‖d‖) ^ 2 :=
     pow_le_pow_left₀ (norm_nonneg _) h1 2
-  nlinarith [sq_nonneg (‖a‖ * ‖d‖ - ‖c‖ * ‖b‖), norm_nonneg a, norm_nonneg b, norm_nonneg c, norm_nonneg d]
+  linarith [sq_nonneg (‖a‖ * ‖d‖ - ‖c‖ * ‖b‖), norm_nonneg a, norm_nonneg b, norm_nonneg c, norm_nonneg d]
 
 theorem det_sq_mul_rowNormSq_le (A B : Matrix (Fin 2) (Fin 2) K) :
     ‖B.det‖ ^ 2 * rowNormSq A ≤ rowNormSq (A * B) * frobSq B := by
@@ -119,7 +123,7 @@ theorem distort_le_mul_localHeight {c u : ℝ} (hc : 0 < c) (g : GL (Fin 2) K)
   have h1 : (u ^ 2 + 1) ≤ (u ^ 2 + 1) / c ^ 2 * H * H := by
     rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ hc2]
     nlinarith
-  nlinarith [hx, h1]
+  linarith [hx, h1]
 
 end Local
 
@@ -358,7 +362,7 @@ theorem solution
       continuous_const fun g => Complex.ofReal_mem_slitPlane.mpr (adelicHeight_pos g)
   have hre : (1 : ℝ) / 2 < ((σ : ℂ) + 1 / 2).re - 1 / 2 + 1 / 2 := by simp; linarith
   have hsum0 := AutomorphicForm.bruhatTransversal_summand_norm_summable_of_re_gt_half F hα 1 1 hunit hunit
-    (σ : ℂ) (by simpa using hσ) φ (hsec hα σ) hφc 1
+    (σ : ℂ) (hσ) φ (hsec hα σ) hφc 1
   set base : F → ℝ := fun ξ => adelicHeight F (adelicWeyl (𝓞 F) F
       * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ)) ^ p with hbase
   have hnorm : ∀ g : AdelicGL2 (𝓞 F) F, ‖φ g‖ = adelicHeight F g ^ p := by

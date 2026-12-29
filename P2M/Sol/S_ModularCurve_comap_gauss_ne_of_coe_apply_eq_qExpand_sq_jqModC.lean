@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_comap_gauss_ne_of_coe_apply_eq_qExpand_sq_jqModC
 
 set_option autoImplicit false
@@ -295,7 +301,7 @@ theorem solution
   have hex : ∃ n, coeff n V ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    exact hyw (PowerSeries.ext (by simpa using hcon))
+    exact hyw (PowerSeries.ext (hcon))
   let k₀ := Nat.find hex
   have hk₀ : coeff k₀ V ≠ 0 := Nat.find_spec hex
   have hmin : ∀ i < k₀, coeff i V = 0 := fun i hi => by
@@ -313,7 +319,7 @@ theorem solution
     · rw [hP0, one_mul, hVpow, if_pos (dvd_mul_right _ _), Nat.mul_div_cancel_left _ (by positivity)]
       exact pow_ne_zero _ hk₀
     · rintro ⟨i, j'⟩ hij hne
-      have hij' : i + j' = q ^ 2 * k₀ := by simpa [Finset.HasAntidiagonal.mem_antidiagonal] using hij
+      have hij' : i + j' = q ^ 2 * k₀ := by simpa using hij
       have hj' : j' < q ^ 2 * k₀ := by
         rcases Nat.eq_zero_or_pos i with hi | hi
         · exfalso; apply hne; subst hi; simp at hij'; rw [hij']

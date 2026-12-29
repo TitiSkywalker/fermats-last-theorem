@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_isClosedEmbedding_toTensorGL_and_exists_nhds_one_twistedCentralizer_iff_and_forall_isCompact_conjAe
-import Theorems.Thm_MeasureTheory_exists_continuous_hasCompactSupport_forall_integral_comp_mul_eq_one
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_isClosedEmbedding_toTensorGL_and_exists_nhds_one_twistedCentralizer_iff_and_forall_isCompact_conjAe
+public import Theorems.Thm_MeasureTheory_exists_continuous_hasCompactSupport_forall_integral_comp_mul_eq_one
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_conjAe_toTensorGL_scalar_and_continuous
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ abbrev ιGL : GL (Fin 2) ℝ →* GLCR := toTensorGL ℝ ℂ ℝ
 
 theorem smul_tmul_eq (r : ℝ) (z : ℂ) (a : ℝ) : r • (z ⊗ₜ[ℝ] a) = z ⊗ₜ[ℝ] (r * a) := by
   rw [TensorProduct.RightActions.smul_def]
-  simp [TensorProduct.smul_tmul', smul_eq_mul]
+  simp [TensorProduct.smul_tmul']
 
 theorem smul_add_CR (r : ℝ) (x y : ℂ ⊗[ℝ] ℝ) : r • (x + y) = r • x + r • y := by
   rw [TensorProduct.RightActions.smul_def, TensorProduct.RightActions.smul_def,

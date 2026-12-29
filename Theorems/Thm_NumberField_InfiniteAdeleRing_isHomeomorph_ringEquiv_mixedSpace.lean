@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
-import P2M.Util
-import P2M.Sol.S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+module
+public import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+public import P2M.Util
+public import P2M.Sol.S_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

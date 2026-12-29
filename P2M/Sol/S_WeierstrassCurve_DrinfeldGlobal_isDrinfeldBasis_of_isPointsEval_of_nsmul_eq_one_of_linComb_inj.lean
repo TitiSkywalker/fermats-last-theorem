@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_WeierstrassProjModel_schemeNsmul_flat_of_isPointsEval_of_isElliptic
-import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isReduced_schemeKer_of_flat_schemeNsmul_of_isUnit
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import Theorems.Thm_WeierstrassCurve_Affine_Point_card_le_sq_of_forall_nsmul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_WeierstrassProjModel_schemeNsmul_flat_of_isPointsEval_of_isElliptic
+public import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isReduced_schemeKer_of_flat_schemeNsmul_of_isUnit
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_card_le_sq_of_forall_nsmul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_isDrinfeldBasis_of_isPointsEval_of_nsmul_eq_one_of_linComb_inj
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one
@@ -84,7 +88,7 @@ theorem prod_eq_iInf_of_pairwise {X : Scheme.{u}} {ι : Type*} [Fintype ι]
   funext U
   have hprod : (∏ i, I i).ideal U = ∏ i, (I i).ideal U := by
     induction (Finset.univ : Finset ι) using Finset.cons_induction with
-    | empty => simp [Ideal.one_eq_top]
+    | empty => simp
     | cons i s hi ih => rw [Finset.prod_cons, Finset.prod_cons, ← ih]; rfl
   rw [hprod, Scheme.IdealSheafData.ideal_iInf, iInf_apply,
     Ideal.prod_eq_iInf_of_pairwise_isCoprime]
@@ -92,7 +96,7 @@ theorem prod_eq_iInf_of_pairwise {X : Scheme.{u}} {ι : Type*} [Fintype ι]
   · intro i _ j _ hij
     rw [Function.onFun, Ideal.isCoprime_iff_sup_eq]
     have := congrArg (fun J : X.IdealSheafData => J.ideal U) (h hij)
-    simpa using this
+    exact this
 
 section GroupLaw
 
@@ -342,7 +346,7 @@ theorem solution
       (Finset.range q ×ˢ Finset.range q).image pt with hS₀
     have hinjOn : Set.InjOn pt ↑(Finset.range q ×ˢ Finset.range q) := by
       rintro ⟨a₁, b₁⟩ h₁ ⟨a₂, b₂⟩ h₂ h12
-      simp only [Finset.coe_product, Finset.coe_range, Set.mem_prod, Set.mem_Iio] at h₁ h₂
+      simp only [Finset.coe_product, Finset.coe_range, Set.mem_prod] at h₁ h₂
       have h' : linComb G P Q a₁ b₁ = linComb G P Q a₂ b₂ := hbc_inj ((ev κ).injective h12)
       obtain ⟨rfl, rfl⟩ := hinj _ _ _ _ h₁.1 h₁.2 h₂.1 h₂.2 h'
       rfl

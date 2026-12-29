@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
-import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import P2M.Util
-import P2M.Sol.S_ExtCitation_finrank_le_of_levelBound_of_forall_iff_exists_rightInvariantRep
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
+public import Definitions.Def_GroupCohomology_LocallyConstantClasses
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_finrank_le_of_levelBound_of_forall_iff_exists_rightInvariantRep
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory groupCohomology ExtCitation
 theorem ExtCitation.finrank_le_of_levelBound_of_forall_iff_exists_rightInvariantRep (p : ℕ) [Fact p.Prime] (q : Nat.Primes) (M : Rep (ZMod p) (primeLocalGaloisGroup q)) [FiniteDimensional (ZMod p) M]

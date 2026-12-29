@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_Manifold_exists_ne_zero_and_sum_mul_eventuallyEq_zero_of_degree_lt_card
-import Theorems.Thm_AlgebraicCurve_exists_ell_nsmul_eq_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_ell_sub_ell_le_degree_sub_degree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_Manifold_exists_ne_zero_and_sum_mul_eventuallyEq_zero_of_degree_lt_card
+public import Theorems.Thm_AlgebraicCurve_exists_ell_nsmul_eq_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_ell_sub_ell_le_degree_sub_degree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_eventuallyEq_evalAt_of_meromorphicAt
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def
@@ -58,12 +63,12 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
         have := congrArg (fun a : v.toValuationSubring => (a : F)) (u.inv_mul)
         simpa [hu] using this
       have := congrArg (· * f) h1
-      simpa [inv_mul_cancel_right₀ hf0, mul_assoc, inv_mul_cancel₀ hf0] using this
+      simpa [inv_mul_cancel_right₀ hf0, mul_assoc] using this
     rw [← this]
     exact SetLike.coe_mem _
   have ha : (⟨f⁻¹, hinv⟩ : v.toValuationSubring) ≠ 0 := by
     intro h
-    exact inv_ne_zero hf0 (by simpa using congrArg Subtype.val h)
+    exact inv_ne_zero hf0 (congrArg Subtype.val h)
   have := ord_pos_of_not_isUnit v ha hu
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
@@ -79,7 +84,7 @@ theorem finite_setOf_not_mem [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) 
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h := ord_neg_of_not_mem w hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h.ne
+  simpa using h.ne
 
 theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) :
     {w : Place K F | w.ord f ≠ 0}.Finite := by
@@ -87,7 +92,7 @@ theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h : w.ord f ≠ 0 := hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h
+  simpa using h
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
@@ -258,7 +263,7 @@ theorem read_inv (w : Place ℂ F) {f : F} (hf : f ≠ 0) : read w f⁻¹ =ᶠ[p
   have h := read_mul w f⁻¹ f
   rw [inv_mul_cancel₀ hf] at h
   filter_upwards [h] with z hz
-  simp only [read, Place.evalAt_one, Pi.mul_apply] at hz
+  simp only [read, Place.evalAt_one] at hz
   rw [Pi.inv_apply]
   exact eq_inv_of_mul_eq_one_left hz.symm
 
@@ -543,12 +548,12 @@ theorem main
       rw [mem_riemannRochSpace_iff]
       intro v
       right
-      simpa using hpole v
+      exact hpole v
     have h1L : (1 : F) ∈ LSpace (0 : Divisor ℂ F) := by
       rw [mem_riemannRochSpace_iff]
       intro v
       right
-      simp [v.ord_one]
+      simp
     haveI : Module.Finite ℂ ↥(LSpace (0 : Divisor ℂ F)) :=
       Module.finite_of_finrank_pos (by rw [show Module.finrank ℂ _ = ell (0 : Divisor ℂ F) from rfl, hℓ0]; exact one_pos)
 
@@ -603,7 +608,7 @@ theorem main
   have hh_ord : ∀ v, -((N₁ : ℤ) * B v - E v) ≤ v.ord h := by
     intro v
     have := ((mem_riemannRochSpace_iff.1 hhL) v).resolve_left hh0
-    simpa [Finsupp.smul_apply, nsmul_eq_mul] using this
+    simpa [Finsupp.smul_apply] using this
 
   obtain ⟨N₂, hN₂⟩ : ∃ N₂ : ℕ, N₂ = Mℓ + 2 * γ := ⟨_, rfl⟩
   obtain ⟨N, hN⟩ : ∃ N : ℕ, N = N₁ + N₂ := ⟨_, rfl⟩
@@ -661,7 +666,7 @@ theorem main
         exact le_top
       · rw [meromorphicOrderAt_read hF v h0, WithTop.coe_le_coe, hDN]
         have := ((mem_riemannRochSpace_iff.1 (bf i).2) v).resolve_left h0
-        simpa [Finsupp.smul_apply, nsmul_eq_mul] using this
+        simpa [Finsupp.smul_apply] using this
     · show ((-(DN v : ℤ) : ℤ) : WithTop ℤ) ≤
         meromorphicOrderAt (rd g v * read v h * read v (be j : F)) (ctr v)
       have htop0 : meromorphicOrderAt (0 : ℂ → ℂ) (ctr v) = ⊤ :=
@@ -703,7 +708,7 @@ theorem main
     rw [← hz]
     congr 1
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [ψ, rd, read, Sum.elim_inr]
+    simp only [ψ, read, Sum.elim_inr]
     ring
   by_cases huF : uF = 0
   ·

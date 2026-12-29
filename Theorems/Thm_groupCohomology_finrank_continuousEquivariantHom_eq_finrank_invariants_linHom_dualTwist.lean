@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Selmer
-import P2M.Util
-import P2M.Sol.S_groupCohomology_finrank_continuousEquivariantHom_eq_finrank_invariants_linHom_dualTwist
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Selmer
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_finrank_continuousEquivariantHom_eq_finrank_invariants_linHom_dualTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity
 

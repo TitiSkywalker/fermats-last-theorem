@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
-import Theorems.Thm_TwoChartCech_Cover_squareZeroUnit_cohomologous_iff_and_exists
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_sectionsOf_equiv_lineBundle_one_add_of_pullback_quotient_isNilpotent
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_iff_exists_units_of_sectionsOf_equiv_lineBundle
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_pullback_stageHom_equiv_lineBundle_appLE
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isInvertible_sectionsOf_equiv_of_projective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
+public import Theorems.Thm_TwoChartCech_Cover_squareZeroUnit_cohomologous_iff_and_exists
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_sectionsOf_equiv_lineBundle_one_add_of_pullback_quotient_isNilpotent
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_nonempty_iso_iff_exists_units_of_sectionsOf_equiv_lineBundle
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_pullback_stageHom_equiv_lineBundle_appLE
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isInvertible_sectionsOf_equiv_of_projective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_trivialModDeformations_map_H1_tensor_natural
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.RelPicard.RepresentsRelSubPic.mk.injEq AlgebraicGeometry.RelPicard.SubPicCondition.mk.injEq AlgebraicGeometry.RelPicard.SubPicCondition.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RepresentsRelSubPic.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq GoodReductionJacobian.schemeHomOverComp_coe NeronModelInfra.schemeHomOverEquivOverHom_apply GoodReductionJacobian.RelativeGroupLaw.mk.sizeOf_spec NeronModelInfra.schemeHomOverEquivOverHom_symm_apply NeronModelInfra.overHomToSchemeHomOver_coe GoodReductionJacobian.RelativeGroupLaw.mk.injEq NeronModelInfra.overHomToSchemeHomOver_schemeHomOverToOverHom NeronModelInfra.schemeHomOverToOverHom_left NeronModelInfra.schemeHomOverToOverHom_overHomToSchemeHomOver AlgebraicGeometry.RelPicard.SubPicCondition.onClasses_mk AlgebraicGeometry.RelPicard.relSubPicPresheaf_map_coe AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
@@ -220,7 +224,7 @@ theorem E01_map_ρ0 (x : A ⊗[K] (𝒱.cover c).A0) :
       map_mul, map_mul, map_mul, E01_tmul_one, E0_tmul_one, AlgHom.commutes, E01_tmul, E0_tmul]
     congr 1
     have := congrArg (fun φ => φ.hom s) ((p[A]).naturality (homOfLE (inf_le_left : 𝒱.U0 ⊓ 𝒱.U1 ≤ 𝒱.U0)).op)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+    simp only [CommRingCat.hom_comp] at this
     exact this
 
 theorem E01_map_ρ1 (x : A ⊗[K] (𝒱.cover c).A1) :
@@ -233,7 +237,7 @@ theorem E01_map_ρ1 (x : A ⊗[K] (𝒱.cover c).A1) :
       map_mul, map_mul, map_mul, E01_tmul_one, E1_tmul_one, AlgHom.commutes, E01_tmul, E1_tmul]
     congr 1
     have := congrArg (fun φ => φ.hom s) ((p[A]).naturality (homOfLE (inf_le_right : 𝒱.U0 ⊓ 𝒱.U1 ≤ 𝒱.U1)).op)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+    simp only [CommRingCat.hom_comp] at this
     exact this
 
 variable (A' : Type u) [CommRing A'] [Algebra K A'] [Algebra A A'] [IsScalarTower K A A']
@@ -291,7 +295,7 @@ theorem stage_appLE_algebraMap (a : A) :
     congr 1
   have key := lhs.trans rhs.symm
   have := congrArg (fun φ => φ.hom a) key
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
   exact this
 
 local notation "σ♯[" A "," A' "]" =>
@@ -415,7 +419,7 @@ theorem βmod_eq_of_mem {L : (pullback c (Scheme.TwoAffineOpenCover.specMap K �
 theorem Nset_iso {L L' : (pullback c (Scheme.TwoAffineOpenCover.specMap K 𝔸[V])).Modules} (φ : L ≅ L') :
     Nset 𝒱 c V L = Nset 𝒱 c V L' := by
   ext τ
-  simp only [Nset, Set.mem_setOf_eq, gluedBy_iff_of_iso (𝒱[𝔸[V]]) (q[𝔸[V]]) φ]
+  simp only [Nset, gluedBy_iff_of_iso (𝒱[𝔸[V]]) (q[𝔸[V]]) φ]
 
 theorem isNilpotent_kerIdeal : IsNilpotent (TrivSqZeroExt.kerIdeal K V) :=
   ⟨2, TrivSqZeroExt.kerIdeal_sq K V⟩
@@ -535,7 +539,7 @@ theorem lid_map_fst (x : 𝔸[V] ⊗[K] (𝒱.cover c).A01) :
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a s =>
     simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Algebra.TensorProduct.lid_tmul,
-      Algebra.TensorProduct.lift_tmul, IsScalarTower.toAlgHom_apply, AlgHom.comp_apply, Algebra.ofId_apply,
+      Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, Algebra.ofId_apply,
       Algebra.smul_def]
     rfl
 
@@ -634,7 +638,7 @@ theorem vp_map (φ : V →ₗ[K] W) (x : 𝔸[V] ⊗[K] (𝒱.cover c).A01) :
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a s =>
     simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, IsScalarTower.toAlgHom_apply, TensorProduct.map_tmul,
-      LinearMap.id_apply, LinearEquiv.coe_coe, TensorProduct.comm_tmul, LinearMap.lTensor_tmul]
+      LinearEquiv.coe_coe, TensorProduct.comm_tmul, LinearMap.lTensor_tmul]
     congr 1
     change (TrivSqZeroExt.map φ a).snd = φ a.snd
     rw [TrivSqZeroExt.snd_map]

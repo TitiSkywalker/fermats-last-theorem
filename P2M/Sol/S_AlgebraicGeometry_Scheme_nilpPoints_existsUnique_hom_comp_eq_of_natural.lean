@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_nilpPoints_existsUnique_hom_comp_eq_of_natural
 
 set_option autoImplicit false

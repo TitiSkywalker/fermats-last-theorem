@@ -1,14 +1,18 @@
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
-import P2M.Util
+module
+public import Definitions.Def_RepTheory_SmoothVectors
+public import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1_of_add_le
 
 set_option autoImplicit false
@@ -53,7 +57,7 @@ lemma lowerUnipotentInt_mem (r : R) : lowerUnipotentInt K r ∈ integralSubgroup
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentR, lowerUnipotentInt, Matrix.GeneralLinearGroup.map]
+    simp [lowerUnipotentR, lowerUnipotentInt]
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 
@@ -112,7 +116,7 @@ theorem exists_iwasawa (g : GL (Fin 2) K) :
           = g.val * !![0, 1; 1, 0] := by
         rw [Units.val_mul, coe_weylInt]
       rw [hcoe]
-      simpa [Matrix.mul_apply, Fin.sum_univ_two] using hr
+      simpa [Matrix.mul_apply] using hr
     obtain ⟨b, k, hk, hb, hbk⟩ := exists_iwasawa_of_ratio (g * weylInt R K) r hswap
     refine ⟨b, k * (weylInt R K)⁻¹, mul_mem hk (inv_mem (weylInt_mem)), hb, ?_⟩
     rw [← mul_assoc, ← hbk, mul_inv_cancel_right]
@@ -661,7 +665,7 @@ theorem integralBorelLaw_restrict_of_mem_principalSeries {μ₁ μ₂ : ℚ_[p]�
       fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => f (k : GL (Fin 2) ℚ_[p]) := by
   intro u₁ u₂ x hu k
   have h := apply_borelElem_mul_of_mem_integral p hf hu (k : GL (Fin 2) ℚ_[p])
-  simpa using h
+  exact h
 
 def extendIntegral (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
     (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ) (g : GL (Fin 2) ℚ_[p]) : ℂ :=
@@ -866,7 +870,7 @@ theorem restrictIntegralLinear_injective (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
   apply Subtype.ext
   refine eq_of_forall_integral_eq p f₁.2 f₂.2 fun k hk => ?_
   have h' := congrFun (congrArg (Subtype.val) h) ⟨k, hk⟩
-  simpa using h'
+  exact h'
 
 theorem restrictIntegralLinear_surjective (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
     Function.Surjective (restrictIntegralLinear p μ₁ μ₂) := by
@@ -1146,7 +1150,7 @@ theorem coe_inv_eq (k : GL (Fin 2) ℤ_[p]) :
   generalize (((Matrix.GeneralLinearGroup.det k)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) = D at hdet ⊢
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [Matrix.mul_apply] <;>
     first | linear_combination hdet | ring
 
 theorem conj_borelInt_apply_one_zero (k : GL (Fin 2) ℤ_[p]) (u₁ u₂ : ℤ_[p]ˣ) (x : ℤ_[p]) :
@@ -1155,7 +1159,7 @@ theorem conj_borelInt_apply_one_zero (k : GL (Fin 2) ℤ_[p]) (u₁ u₂ : ℤ_[
           * (↑ₘk 1 0 * (↑ₘk 0 0 * ((u₂ : ℤ_[p]) - u₁) - x * ↑ₘk 1 0)) := by
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, coe_inv_eq, coe_borelInt]
   generalize (((Matrix.GeneralLinearGroup.det k)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) = D
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 theorem conj_borelInt_apply_one_one (k : GL (Fin 2) ℤ_[p]) (u₁ u₂ : ℤ_[p]ˣ) (x : ℤ_[p]) :
@@ -1284,12 +1288,12 @@ theorem apply_map_eq_zero_of_cases {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ} {n₁ n�
 theorem mul_apply_one_zero (k y : GL (Fin 2) ℤ_[p]) :
     ↑ₘ(k * y) 1 0 = ↑ₘk 1 0 * ↑ₘy 0 0 + ↑ₘk 1 1 * ↑ₘy 1 0 := by
   rw [Matrix.GeneralLinearGroup.coe_mul]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem mul_apply_one_one (k y : GL (Fin 2) ℤ_[p]) :
     ↑ₘ(k * y) 1 1 = ↑ₘk 1 0 * ↑ₘy 0 1 + ↑ₘk 1 1 * ↑ₘy 1 1 := by
   rw [Matrix.GeneralLinearGroup.coe_mul]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem coe_det_eq (k : GL (Fin 2) ℤ_[p]) :
     ((Matrix.GeneralLinearGroup.det k : ℤ_[p]ˣ) : ℤ_[p]) = ↑ₘk 0 0 * ↑ₘk 1 1 - ↑ₘk 0 1 * ↑ₘk 1 0 := by
@@ -1363,7 +1367,7 @@ theorem mu2Factor_eq_one_of_forall (h : ∀ w : ℤ_[p]ˣ, μ₂ (unitLift p w) 
 theorem mu2Factor_unit_mul_of_isUnit (u : ℤ_[p]ˣ) {d : ℤ_[p]} (hd : IsUnit d) :
     mu2Factor p μ₂ ((u : ℤ_[p]) * d) = (μ₂ (unitLift p u) : ℂ) * mu2Factor p μ₂ d := by
   have hud : IsUnit ((u : ℤ_[p]) * d) := (Units.isUnit_units_mul u d).mpr hd
-  have hunit : hud.unit = u * hd.unit := Units.ext (by simp [IsUnit.unit_spec])
+  have hunit : hud.unit = u * hd.unit := Units.ext (by simp)
   rw [mu2Factor_of_isUnit p μ₂ hud, mu2Factor_of_isUnit p μ₂ hd, hunit, map_mul, map_mul, Units.val_mul]
 
 theorem mu2Factor_eq_of_sub_mem {i : ℕ} (hμ₂ : ∀ w : ℤ_[p]ˣ, (w : ℤ_[p]) - 1 ∈ pIdeal p i → μ₂ (unitLift p w) = 1)
@@ -1526,7 +1530,7 @@ theorem cellFn_lowerUnipotentR (i : ℕ) :
       ∧ ↑ₘ(LocalGL2.lowerUnipotentR ((p : ℤ_[p]) ^ i)) 1 0 ∉ pIdeal p (i + 1) := by
     rw [coe_lowerUnipotentR]
     refine ⟨Ideal.mem_span_singleton_self _, fun h => ?_⟩
-    have := (mem_pIdeal_iff_le_valuation p (x := (p : ℤ_[p]) ^ i) hpi).mp (by simpa using h)
+    have := (mem_pIdeal_iff_le_valuation p (x := (p : ℤ_[p]) ^ i) hpi).mp (h)
     omega
   rw [cellFn_of_cell p μ₁ μ₂ hc]
   have hdet : Matrix.GeneralLinearGroup.det (LocalGL2.lowerUnipotentR ((p : ℤ_[p]) ^ i)) = 1 :=
@@ -1636,7 +1640,7 @@ theorem map_integral_injective :
   intro x y h
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   have hij := congrArg (fun g : GL (Fin 2) ℚ_[p] => (g : Matrix (Fin 2) (Fin 2) ℚ_[p]) i j) h
-  simp only [Matrix.GeneralLinearGroup.map_apply, PadicInt.algebraMap_apply] at hij
+  simp only [Matrix.GeneralLinearGroup.map_apply] at hij
   exact Subtype.ext hij
 
 def intPre (k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p])) : GL (Fin 2) ℤ_[p] :=
@@ -1684,7 +1688,7 @@ theorem eq_decomp_mid {i : ℕ} (k : GL (Fin 2) ℤ_[p]) (hc0 : ↑ₘk 1 0 ≠ 
       = D * (((PadicInt.unitCoeff hc0)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) := by rw [Units.val_mul, hD]
   rw [hD']
   fin_cases i' <;> fin_cases j' <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, -Matrix.GeneralLinearGroup.val_det_apply]
+    simp [Matrix.mul_apply, -Matrix.GeneralLinearGroup.val_det_apply]
   · linear_combination (-(D * ((hd.unit⁻¹ : ℤ_[p]ˣ) : ℤ_[p]))) * huc
       + (-(↑ₘk 0 1 * ((hd.unit⁻¹ : ℤ_[p]ˣ) : ℤ_[p]))) * hcu
       + (-((hd.unit⁻¹ : ℤ_[p]ˣ) : ℤ_[p])) * hdet + (-(↑ₘk 0 0)) * hdinv
@@ -1705,7 +1709,7 @@ theorem eq_decomp_bot (k : GL (Fin 2) ℤ_[p]) (hc : IsUnit (↑ₘk 1 0)) :
       = D * ((hc.unit⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) := by rw [Units.val_mul, hD]
   rw [hD']
   fin_cases i' <;> fin_cases j' <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, -Matrix.GeneralLinearGroup.val_det_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination (-(↑ₘk 0 0)) * hcinv
   · linear_combination (-(↑ₘk 0 1)) * hcinv + ((hc.unit⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * hdet
 
@@ -1724,14 +1728,14 @@ theorem decomp_top {m : ℕ} (k : GL (Fin 2) ℤ_[p]) (hc : ↑ₘk 1 0 ∈ pIde
           * ↑ₘk 1 0 := by
     rw [Matrix.GeneralLinearGroup.coe_mul, coe_inv_eq, hdetB, coe_borelInt]
     generalize (((Matrix.GeneralLinearGroup.det k)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) = E
-    simp [Matrix.mul_apply, Fin.sum_univ_two, -Matrix.GeneralLinearGroup.val_det_apply]
+    simp [Matrix.mul_apply, -Matrix.GeneralLinearGroup.val_det_apply]
   have h11 : ↑ₘ((borelInt p (Matrix.GeneralLinearGroup.det k * hd.unit⁻¹) hd.unit 0)⁻¹ * k) 1 1
       = (((Matrix.GeneralLinearGroup.det k)⁻¹ : ℤ_[p]ˣ) : ℤ_[p])
           * (((Matrix.GeneralLinearGroup.det k : ℤ_[p]ˣ) : ℤ_[p]) * ((hd.unit⁻¹ : ℤ_[p]ˣ) : ℤ_[p]))
           * ↑ₘk 1 1 := by
     rw [Matrix.GeneralLinearGroup.coe_mul, coe_inv_eq, hdetB, coe_borelInt]
     generalize (((Matrix.GeneralLinearGroup.det k)⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) = E
-    simp [Matrix.mul_apply, Fin.sum_univ_two, -Matrix.GeneralLinearGroup.val_det_apply]
+    simp [Matrix.mul_apply, -Matrix.GeneralLinearGroup.val_det_apply]
   refine ⟨?_, ?_⟩
   · rw [h10]
     exact Ideal.mul_mem_left _ _ hc
@@ -1860,7 +1864,7 @@ theorem cellFn_lowerUnipotentR_pow (i j : ℕ) :
   · subst h; exact cellFn_lowerUnipotentR p μ₁ μ₂ _
   · apply cellFn_of_not
     rw [coe_lowerUnipotentR]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, pow_mem_pIdeal_iff]
     omega
 
@@ -1873,7 +1877,7 @@ theorem cellFnTop_lowerUnipotentR_pow {m j : ℕ} (hj : j < m) :
     cellFnTop p μ₁ μ₂ m (LocalGL2.lowerUnipotentR ((p : ℤ_[p]) ^ j)) = 0 := by
   apply cellFnTop_of_not_mem
   rw [coe_lowerUnipotentR]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, pow_mem_pIdeal_iff]
   omega
 
@@ -1935,7 +1939,7 @@ theorem le_finrank_principalSeries_inf_rightInvariant_padicK1 {μ₁ μ₂ : ℚ
         (w : GL (Fin 2) ℚ_[p] → ℂ) (Matrix.GeneralLinearGroup.map (algebraMap ℤ_[p] ℚ_[p]) (levelPoint p m j)))
       hsum
     simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-      Submodule.coe_zero, Pi.zero_apply] at heval
+      Submodule.coe_zero] at heval
     rw [Finset.sum_eq_single j (fun i hi hij => ?_) (fun hjs => absurd hj hjs)] at heval
     · rw [hfval, levelFn_levelPoint p μ₁ μ₂ (by have := (Finset.mem_Icc.mp j.2).2; omega)
         (by have := (Finset.mem_Icc.mp j.2).2; omega), if_pos rfl, mul_one] at heval

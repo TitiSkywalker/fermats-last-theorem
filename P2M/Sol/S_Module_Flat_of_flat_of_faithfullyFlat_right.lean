@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import P2M.Util
+module
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_of_flat_of_faithfullyFlat_right
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem Module.Flat.of_flat_of_faithfullyFlat_right_aux (R S T : Type*) [CommRin
       induction y using TensorProduct.induction_on with
       | zero => simp
       | add a b ha hb => simp only [tmul_add, map_add, ha, hb]
-      | tmul s n => simp [LinearMap.lTensor_tmul, LinearMap.baseChange_tmul]
+      | tmul s n => simp [LinearMap.baseChange_tmul]
   have hT : Function.Injective (f.lTensor T) := Module.Flat.lTensor_preserves_injective_linearMap f hf
   have : Function.Injective (TensorProduct.AlgebraTensorModule.cancelBaseChange R S T T P ∘
       ((f.baseChange S).lTensor T)) := by

@@ -1,22 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_self_collapse_unconditional
-import Theorems.Thm_ModularCurve_exists_hasValue_frobNodePair_of_mem_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_NodeDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_SupersingularNodes
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_self_collapse_unconditional
+public import Theorems.Thm_ModularCurve_exists_hasValue_frobNodePair_of_mem_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+public import Definitions.Def_ModularCurve_NodeDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_eval2_branch_eq_zero_of_modularEval_eq_zero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -326,7 +329,7 @@ theorem frickeInvolutionBar_modularEvalF (A : Subring Qb) (p : MvPolynomial (Fin
     refine MvPolynomial.ringHom_ext (fun c => ?_) (fun i => ?_)
     · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, MvPolynomial.rename_C]
       rw [modularEvalF_C, AlgEquiv.commutes]
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, MvPolynomial.rename_X]
+    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, MvPolynomial.rename_X]
       fin_cases i
       · show frickeInvolutionBar (1 * q) (modularEvalF q A (MvPolynomial.X 0)) = modularEvalF q A (MvPolynomial.X (Equiv.swap 0 1 0))
         rw [Equiv.swap_apply_left, modularEvalF_X0, modularEvalF_X1]; exact (frickeInvolutionBar_genJ q).1
@@ -370,7 +373,7 @@ theorem _root_.P2MW.S_ModularCurve_NodeLocalized_eval2_branch_eq_zero_of_modular
       have h0 : modularEvalF q (NodeLocalized.coeffSubring A K) s = 0 := Subtype.ext hs
       rw [h0, map_zero] at h
       have := congrArg (fun x : modularFunctionFieldBar (1 * q) => (x : LaurentSeries (AlgebraicClosure ℚ))) h
-      simpa using this.symm
+      exact this.symm
     have h := nodePoly_eq_zero_of_modularEval_eq_zero _ (NodeLocalized.redRestrict red K) _ hsw
     rw [NodeLocalized.nodePoly, MvPolynomial.eval₂Hom_rename] at h
     have hfun : (![Polynomial.X ^ q, Polynomial.X] : Fin 2 → Polynomial k)

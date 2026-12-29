@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRModelAtP_mem_smoothLocus_of_mem_range_fst_geomGeneric
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import P2M.Sol.S_ModularCurve_XHDRModelAtP_mem_smoothLocus_of_mem_range_fst_geomGeneric
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

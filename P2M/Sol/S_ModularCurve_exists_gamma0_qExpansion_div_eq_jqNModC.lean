@@ -1,10 +1,14 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_gamma0_qExpansion_div_eq_jqNModC
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
@@ -15,7 +19,7 @@ namespace SolJJLAux
 
 private theorem gamma0_one_eq_top : CongruenceSubgroup.Gamma0 1 = ⊤ := by
   ext A
-  simp [CongruenceSubgroup.Gamma0_mem, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 private theorem gamma0_one_coe :
     ((CongruenceSubgroup.Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by

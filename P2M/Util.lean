@@ -1,4 +1,8 @@
-import Lean
+module
+public meta import Lean
+set_option backward.proofsInPublic true
+set_option Elab.async true
+public meta section
 
 open Lean Elab Tactic Meta in
 elab "p2m_exact_reverting " e:term : tactic => do

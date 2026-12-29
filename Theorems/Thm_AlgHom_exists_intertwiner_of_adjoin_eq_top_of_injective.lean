@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Algebra.Algebra.Tower
-import P2M.Util
-import P2M.Sol.S_AlgHom_exists_intertwiner_of_adjoin_eq_top_of_injective
+module
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Mathlib.Algebra.Algebra.Tower
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_exists_intertwiner_of_adjoin_eq_top_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

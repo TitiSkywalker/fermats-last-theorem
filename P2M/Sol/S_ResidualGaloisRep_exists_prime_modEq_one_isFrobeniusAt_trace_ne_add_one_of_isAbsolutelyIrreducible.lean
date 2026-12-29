@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_prime_modEq_one_isFrobeniusAt_trace_ne_add_one_of_isAbsolutelyIrreducible
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -33,13 +38,13 @@ lemma matrix_rel_of_fixed (b : Basis (Fin 2) K V) (f : V →ₗ[K] V) {v : V} (h
     refine ⟨b.repr v, ?_, ?_⟩
     · intro h0
       apply hv
-      have : b.repr v = 0 := Finsupp.ext fun i => by simpa using congrFun h0 i
+      have : b.repr v = 0 := Finsupp.ext fun i => congrFun h0 i
       simpa using this
     · rw [LinearMap.toMatrix_mulVec_repr]
       ext i
       simp [hfv]
   rw [map_sub, LinearMap.toMatrix_one, Matrix.det_fin_two] at hd
-  simpa [Matrix.sub_apply, Matrix.one_apply] using hd
+  simpa [Matrix.sub_apply] using hd
 
 open Matrix in
 
@@ -50,7 +55,7 @@ lemma exists_fixed_of_matrix_rel (b : Basis (Fin 2) K V) (f : V →ₗ[K] V)
   classical
   have hd : (LinearMap.toMatrix b b (f - 1)).det = 0 := by
     rw [map_sub, LinearMap.toMatrix_one, Matrix.det_fin_two]
-    simpa [Matrix.sub_apply, Matrix.one_apply] using h
+    simpa [Matrix.sub_apply] using h
   obtain ⟨w, hw0, hw⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hd
   refine ⟨(b.repr.symm (Finsupp.equivFunOnFinite.symm w)), ?_, ?_⟩
   · intro h0
@@ -60,7 +65,7 @@ lemma exists_fixed_of_matrix_rel (b : Basis (Fin 2) K V) (f : V →ₗ[K] V)
       simpa using this
     ext i
     have := congrArg (fun v => v i) this
-    simpa using this
+    exact this
   · set v := b.repr.symm (Finsupp.equivFunOnFinite.symm w) with hvdef
     have hrepr : ⇑(b.repr v) = w := by
       ext i; simp [hvdef]
@@ -69,7 +74,7 @@ lemma exists_fixed_of_matrix_rel (b : Basis (Fin 2) K V) (f : V →ₗ[K] V)
     have h2 : b.repr ((f - 1) v) = 0 := by
       ext i
       have := congrFun h1 i
-      simpa using this
+      exact this
     have h3 : (f - 1) v = 0 := by
       have := congrArg b.repr.symm h2
       rwa [LinearEquiv.symm_apply_apply, map_zero] at this
@@ -178,13 +183,13 @@ theorem stable_line_or_commute (h2 : finrank K V = 2) {G : Type*} [Group G]
       have e4 := Adet (g₀ * g)
       rw [hg₀g] at e4
       have p00 : Am (g₀ * g) 0 0 = Am g 0 0 + Am g₀ 0 1 * Am g 1 0 := by
-        rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h00]
+        rw [Amul]; simp [Matrix.mul_apply, h00]
       have p11 : Am (g₀ * g) 1 1 = Am g 1 1 := by
-        rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h11]
+        rw [Amul]; simp [Matrix.mul_apply, h10, h11]
       have p01 : Am (g₀ * g) 0 1 = Am g 0 1 + Am g₀ 0 1 * Am g 1 1 := by
-        rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h00]
+        rw [Amul]; simp [Matrix.mul_apply, h00]
       have p10 : Am (g₀ * g) 1 0 = Am g 1 0 := by
-        rw [Amul]; simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h11]
+        rw [Amul]; simp [Matrix.mul_apply, h10, h11]
       rw [p00, p11, p01, p10] at e3 e4
       have htr1 : Am g 0 0 + Am g 1 1 = 2 := by linear_combination e2 - e1
       have htr2 : Am g 0 0 + Am g₀ 0 1 * Am g 1 0 + Am g 1 1 = 2 := by
@@ -215,7 +220,7 @@ theorem stable_line_or_commute (h2 : finrank K V = 2) {G : Type*} [Group G]
         group
       have := congrFun (congrFun hprod 1) 1
       simp only [Matrix.mul_apply, Fin.sum_univ_two, k10, k11, h11, zero_mul, one_mul,
-        zero_add, mul_one] at this
+        zero_add] at this
       have h0 : Am g 1 0 * Am g₀ 0 1 = 0 := by linear_combination -this
       rcases mul_eq_zero.mp h0 with h | h
       · exact h
@@ -463,7 +468,7 @@ theorem main {k : Type} [Field k] (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) [Char
     obtain ⟨ℓ, A, τ, g, hℓ, hℓS, hA, hτ, hmem⟩ :=
       FrobeniusDensity.exists_isFrobeniusAt_conj_mem_of_le_ker F (le_refl _)
         (S ∪ (N * p).primeFactors ∪ {p}) σ
-    simp only [Finset.mem_union, Finset.mem_singleton, not_or] at hℓS
+    simp only [Finset.mem_union, not_or] at hℓS
     obtain ⟨⟨hℓS, hℓNp⟩, hℓp⟩ := hℓS
     have hℓNp' : ¬ ℓ ∣ N * p := fun h => hℓNp (Nat.mem_primeFactors.mpr ⟨hℓ, h, NeZero.ne _⟩)
     have hℓN : ¬ ℓ ∣ N := fun h => hℓNp' (h.mul_right p)

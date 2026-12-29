@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_connectedSpace_pullback_of_comp_eq_one_iff
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_connectedSpace_pullback_of_comp_eq_one_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

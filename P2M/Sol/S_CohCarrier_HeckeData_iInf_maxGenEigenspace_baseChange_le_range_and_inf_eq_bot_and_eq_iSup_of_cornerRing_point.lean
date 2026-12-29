@@ -1,23 +1,29 @@
-import Definitions.Def_CohCarrier_HeckeData
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+public import Definitions.Def_CohCarrier_HeckeData
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.MvPolynomial.Tower
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.Finiteness.Nilpotent
-import P2M.Util
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.LinearAlgebra.Eigenspace.Pi
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.Nilpotent.Lemmas
+public import Mathlib.RingTheory.Finiteness.Nilpotent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_iInf_maxGenEigenspace_baseChange_le_range_and_inf_eq_bot_and_eq_iSup_of_cornerRing_point
 
 set_option autoImplicit false
@@ -583,7 +589,7 @@ theorem aeval_ne_zero_of_forall_residualTest {σ : Type} (c : σ → ResidueFiel
     rw [RingHom.mem_ker] at hx
     have hx' : algebraMap 𝒪 F x = 0 := by
       have := congrArg (Subtype.val : A → F) hx
-      simpa using this
+      exact this
     have hx0 : x = 0 := hinj (by rw [hx', map_zero])
     rw [hx0]
     exact zero_mem _
@@ -608,7 +614,7 @@ theorem aeval_ne_zero_of_forall_residualTest {σ : Type} (c : σ → ResidueFiel
       apply Subtype.ext
       rw [show ((Polynomial.aeval (a' s) R : A) : F) = Polynomial.aeval (a s) R from
         Polynomial.aeval_subalgebra_coe R A (a' s)]
-      simpa using hRa
+      exact hRa
     have h2 : π (Polynomial.aeval (a' s) R) = 0 := by rw [h1, map_zero]
     rw [Polynomial.aeval_def, Polynomial.hom_eval₂, hι, ← Polynomial.eval₂_map, hRres,
       Polynomial.eval₂_pow, Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C] at h2
@@ -619,7 +625,7 @@ theorem aeval_ne_zero_of_forall_residualTest {σ : Type} (c : σ → ResidueFiel
     have h := congrArg (fun φ : MvPolynomial σ 𝒪 →ₐ[𝒪] F => φ Q) (MvPolynomial.comp_aeval (R := 𝒪) a' A.val)
     change ((MvPolynomial.aeval a' Q : A) : F) = MvPolynomial.aeval a Q at h
     rw [h]
-    simpa using hQ0
+    exact hQ0
   have h3 : π (MvPolynomial.aeval a' Q) = 0 := by rw [hQA, map_zero]
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_comp_left, hι,
     show (π : A → A ⧸ 𝔫) ∘ a' = ι ∘ c from funext hroot, ← MvPolynomial.eval₂_comp_left] at h3
@@ -948,7 +954,7 @@ theorem iInf_maxGenEigenspace_le_range_of_forall_pass [Module.Finite 𝒪 H] [Mo
   rw [mem_range_cornerSubtype_baseChange_iff]
   have := congrArg (fun φ => ((φ ⟨x, hx⟩ :
     ↥(⨅ g : D.Gen, Module.End.maxGenEigenspace ((D.op g).baseChange F) (a g))) : F ⊗[𝒪] H)) h1
-  simpa using this
+  exact this
 
 end Clause1Main
 p2m_reactivate "P2MW.S_CohCarrier_HeckeData_iInf_maxGenEigenspace_baseChange_le_range_and_inf_eq_bot_and_eq_iSup_of_cornerRing_point.CDecompAux"

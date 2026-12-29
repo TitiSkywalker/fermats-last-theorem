@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_of_finite_maximalSpectrum
 
 set_option autoImplicit false
@@ -58,13 +64,13 @@ theorem N_mul_T01 (c : A) : Dg (-1) 1 * T01 c = T01 (-c) * Dg (-1) 1 := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, T01, Dg, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem W_mul_Dg (a b : Aˣ) : W * Dg a b = Dg b a * W := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, W, Dg, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem Dg_mul_Dg_comm (a b : Aˣ) (g : GL (Fin 2) A) :
     g * (Dg a b * Dg b a) = Dg a b * Dg b a * g := by
@@ -73,7 +79,7 @@ theorem Dg_mul_Dg_comm (a b : Aˣ) (g : GL (Fin 2) A) :
       ((a : A) * b) • (1 : Matrix (Fin 2) (Fin 2) A) := by
     simp only [Dg, coe_glOf]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
   apply Units.ext
   simp only [Units.val_mul]
   rw [hval, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul]
@@ -91,7 +97,7 @@ theorem T01_mul_eq (g : GL (Fin 2) A) (t : A) (u : Aˣ)
     Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.zero_eta, Fin.mk_one, Fin.isValue,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', one_mul, zero_mul, mul_one, mul_zero,
       add_zero, zero_add]
   · exact hu.symm
@@ -208,7 +214,7 @@ theorem W_mul_T01 (c : A) : (W : GL (Fin 2) A) * T01 c = T10 c * W := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, W, T01, T10, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem mc_T10 (c : A) : mc (T10 c) = 1 := by
   rw [← mc_eq_of_mul_eq_mul (W_mul_T01 c)]; exact mc_T01 c

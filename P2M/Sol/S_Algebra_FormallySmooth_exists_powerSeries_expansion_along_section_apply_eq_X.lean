@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_exists_powerSeries_expansion_along_section_apply_eq_X
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem X_dvd_of_X_pow_succ_dvd_X_pow_mul {n : ℕ} {r : PowerSeries R}
   rw [X_dvd_iff]
   rw [X_pow_dvd_iff] at h
   have := h n (Nat.lt_succ_self n)
-  simpa [coeff_X_pow_mul', coeff_zero_eq_constantCoeff] using this
+  simpa [coeff_X_pow_mul'] using this
 
 section subst
 
@@ -89,7 +94,7 @@ theorem φ_injective : Function.Injective (φ h0) := by
   ext m
   have := X_pow_dvd_of_X_pow_dvd_φ h0 h1 (m + 1) p (by rw [hp]; exact dvd_zero _)
   rw [X_pow_dvd_iff] at this
-  simpa using this m (Nat.lt_succ_self m)
+  exact this m (Nat.lt_succ_self m)
 
 noncomputable def approx (c' : R) (q : PowerSeries R) : ℕ → PowerSeries R
   | 0 => 0
@@ -180,7 +185,7 @@ theorem solution
   obtain ⟨θ, hC, hker, hsurj⟩ :=
     Algebra.FormallySmooth.exists_powerSeries_expansion_along_section e he
 
-  have ht₀I : t₀ ∈ RingHom.ker e.toRingHom ^ 1 := by simpa [RingHom.mem_ker] using ht₀
+  have ht₀I : t₀ ∈ RingHom.ker e.toRingHom ^ 1 := by simpa using ht₀
   have h0 : constantCoeff (θ t₀) = 0 := by
     have := ((hker 1 t₀).mpr ht₀I) 0 Nat.one_pos
     rwa [coeff_zero_eq_constantCoeff_apply] at this

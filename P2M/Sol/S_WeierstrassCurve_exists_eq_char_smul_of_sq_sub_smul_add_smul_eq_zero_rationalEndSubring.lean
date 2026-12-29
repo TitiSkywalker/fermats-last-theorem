@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_eq_char_smul_of_sq_sub_smul_add_smul_eq_zero_rationalEndSubring
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -39,7 +42,7 @@ theorem isRationallyRepresented_neg (W₁ W₂ : WeierstrassCurve F)
   intro x y hxy hxB
   obtain ⟨hdX, hdY, h', heq⟩ := h x y hxy hxB
   refine ⟨hdX, ?_, ?_⟩
-  · simpa [evalEvalBC, Polynomial.map_mul, evalEval_mul] using mul_ne_zero hdY hdX
+  · simpa [evalEvalBC, evalEval_mul] using mul_ne_zero hdY hdX
   · rw [AddMonoidHom.neg_apply, heq, Affine.Point.neg_some]
     apply some_congr_y
     simp only [Affine.negY, evalEvalBC, Polynomial.map_sub, Polynomial.map_neg,
@@ -126,5 +129,5 @@ theorem solution
   have h3 : (φ : AddMonoid.End (X.baseChange k).toAffine.Point) P - (0 : ℤ) • P = (p : ℤ) • γ P :=
     DFunLike.congr_fun hγeq P
   rw [zero_zsmul, sub_zero] at h3
-  simp only [zsmul_eq_mul, Subring.coe_mul, Subring.coe_intCast, e_mul, e_int]
+  simp only [zsmul_eq_mul, Subring.coe_mul, Subring.coe_intCast, e_int]
   exact h3

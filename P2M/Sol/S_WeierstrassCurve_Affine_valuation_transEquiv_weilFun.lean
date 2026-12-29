@@ -1,16 +1,20 @@
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_weilNum
-import Theorems.Thm_WeierstrassCurve_Affine_weilNum_ne_zero
-import Theorems.Thm_WeierstrassCurve_Affine_fibSet_finite
-import Theorems.Thm_WeierstrassCurve_Affine_ncard_fibSet
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_valuation_eq_exp_neg_count
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_natDegree_norm_eq_finsum_count
-import Theorems.Thm_Valuation_eq_comap_of_valuationSubring_le_comap
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_placeOf_neg_transEquiv_algebraMap
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_transEquiv_le
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_transEquiv_le_self
-import Mathlib.Data.Set.Card.Arithmetic
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Theorems.Thm_WeierstrassCurve_Affine_valuation_weilNum
+public import Theorems.Thm_WeierstrassCurve_Affine_weilNum_ne_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_ncard_fibSet
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_valuation_eq_exp_neg_count
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_natDegree_norm_eq_finsum_count
+public import Theorems.Thm_Valuation_eq_comap_of_valuationSubring_le_comap
+public import Theorems.Thm_WeierstrassCurve_Affine_valuation_placeOf_neg_transEquiv_algebraMap
+public import Theorems.Thm_WeierstrassCurve_Affine_valuation_transEquiv_le
+public import Theorems.Thm_WeierstrassCurve_Affine_valuation_transEquiv_le_self
+public import Mathlib.Data.Set.Card.Arithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_valuation_transEquiv_weilFun
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -44,10 +48,9 @@ theorem valuation_transEquiv_eq {P S : (W⁄K).Point} (hP : P ≠ 0) (hPS : P + 
       (placeOf W K (P + S) hPS).valuation (W⁄K).FunctionField f ≤ 1 →
         (placeOf W K P hP).valuation (W⁄K).FunctionField (transEquiv W K S f) ≤ 1 := by
     intro f hf
-    have hf' : (placeOf W K (P + S) hPS).valuation (W⁄K).FunctionField f ≤ exp (-((0 : ℕ) : ℤ)) := by
-      simpa using hf
+    have hf' : (placeOf W K (P + S) hPS).valuation (W⁄K).FunctionField f ≤ exp (-((0 : ℕ) : ℤ)) := hf
     by_cases hx : P.xc ≠ S.xc
-    · simpa using valuation_transEquiv_le W K hP hS hx hPS f 0 hf'
+    · exact valuation_transEquiv_le W K hP hS hx hPS f 0 hf'
     · rw [not_ne_iff] at hx
       have hPS' : P = S := by
         rcases P with _ | ⟨a, b, hab⟩
@@ -60,7 +63,7 @@ theorem valuation_transEquiv_eq {P S : (W⁄K).Point} (hP : P ≠ 0) (hPS : P + 
         · subst hy; rfl
         · exact absurd (Point.add_of_Y_eq rfl hy) hPS
       subst hPS'
-      simpa using valuation_transEquiv_le_self W K hP hPS f 0 hf'
+      exact valuation_transEquiv_le_self W K hP hPS f 0 hf'
   have key := Valuation.eq_comap_of_valuationSubring_le_comap
     (v := (placeOf W K P hP).valuation (W⁄K).FunctionField)
     (w := (placeOf W K (P + S) hPS).valuation (W⁄K).FunctionField)

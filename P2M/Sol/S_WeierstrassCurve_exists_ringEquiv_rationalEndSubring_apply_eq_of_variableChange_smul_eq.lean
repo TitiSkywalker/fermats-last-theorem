@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq
 
 set_option autoImplicit false
@@ -287,7 +293,7 @@ theorem conj_mem_rationalHomSet (C : VariableChange k) (X : WeierstrassCurve k)
     · have h' : X.toAffine.Nonsingular (vcX C (vcXInv C x)) (vcY C (vcXInv C x) (vcYInv C x y)) := by
         rw [vcX_vcXInv, vcY_vcYInv]; exact h
       have h'' := (nonsingular_variableChange_iff (C := C) (W := X) _ _).mpr h'
-      convert h'' using 1 <;> first | rfl | ring1 | (simp only [vcXInv, vcYInv, Units.val_inv_eq_inv_val]; ring1) | (simp only [vcXInv, vcYInv]; ring1)
+      convert h'' using 1 <;> first | rfl | ring1 | (simp only [vcXInv, vcYInv]; ring1) | (simp only [vcXInv, vcYInv]; ring1)
 where
   some_eq_some'' {W' : WeierstrassCurve.Affine k} {x₁ y₁ x₂ y₂ : k} {h₁ : W'.Nonsingular x₁ y₁} {h₂ : W'.Nonsingular x₂ y₂}
       (hx : x₁ = x₂) (hy : y₁ = y₂) : Point.some x₁ y₁ h₁ = Point.some x₂ y₂ h₂ := by subst hx hy; rfl
@@ -312,7 +318,7 @@ theorem conj_symm_mem_rationalHomSet (C : VariableChange k) (X : WeierstrassCurv
     · have h' : X.toAffine.Nonsingular (vcX C (vcXInv C x)) (vcY C (vcXInv C x) (vcYInv C x y)) := by
         rw [vcX_vcXInv, vcY_vcYInv]; exact h
       have h'' := (nonsingular_variableChange_iff (C := C) (W := X) _ _).mpr h'
-      convert h'' using 1 <;> first | rfl | ring1 | (simp only [vcXInv, vcYInv, Units.val_inv_eq_inv_val]; ring1) | (simp only [vcXInv, vcYInv]; ring1)
+      convert h'' using 1 <;> first | rfl | ring1 | (simp only [vcXInv, vcYInv]; ring1) | (simp only [vcXInv, vcYInv]; ring1)
   · intro x y h
     exact ⟨(nonsingular_variableChange_iff x y).mp h, rfl⟩
 

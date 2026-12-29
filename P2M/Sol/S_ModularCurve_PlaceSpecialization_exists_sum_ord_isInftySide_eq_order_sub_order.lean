@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_CuspidalClass
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
-import Theorems.Thm_ModularCurve_exists_place_of_ringHom_laurentSeries
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar
-import Theorems.Thm_ModularCurve_eq_cuspInftyBar_or_eq_cuspZeroBar_of_ord_jFun_neg
-import Theorems.Thm_ModularCurve_not_isInftySide_cuspZeroBar
-import Theorems.Thm_PowerSeries_exists_finset_sum_order_taylorShift_eq_order_map_residue
-import Theorems.Thm_ModularCurve_PlaceSpecialization_eq_of_isInftySide_of_hasValue_jFun
-import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
+public import Theorems.Thm_ModularCurve_exists_place_of_ringHom_laurentSeries
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_ModularCurve_ord_cuspInftyBar
+public import Theorems.Thm_ModularCurve_eq_cuspInftyBar_or_eq_cuspZeroBar_of_ord_jFun_neg
+public import Theorems.Thm_ModularCurve_not_isInftySide_cuspZeroBar
+public import Theorems.Thm_PowerSeries_exists_finset_sum_order_taylorShift_eq_order_map_residue
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_eq_of_isInftySide_of_hasValue_jFun
+public import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -48,7 +52,7 @@ theorem coeff_ofPowerSeries_int (P : R⟦X⟧) (k : ℤ) :
     (ofPowerSeries ℤ R P).coeff k = if 0 ≤ k then coeff k.toNat P else 0 := by
   split_ifs with h
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le h
-    simp [HahnSeries.ofPowerSeries_apply_coeff]
+    simp
   · exact ModularCurve.ofPowerSeries_coeff_of_neg P (lt_of_not_ge h)
 
 theorem qExpand_ofPowerSeries (d : ℕ) [NeZero d] (P : R⟦X⟧) :
@@ -112,7 +116,7 @@ def genPS (S : Type*) [CommRing S] (N : ℕ) (i : GenIdx N) : S⟦X⟧ := (genZ 
 
 theorem map_map_intCast {S T : Type*} [CommRing S] [CommRing T] (f : S →+* T) (P : ℤ⟦X⟧) :
     (P.map (Int.castRingHom S)).map f = P.map (Int.castRingHom T) := by
-  ext n; simp [coeff_map]
+  ext n; simp
 
 theorem genPS_map {S T : Type*} [CommRing S] [CommRing T] (f : S →+* T) (N : ℕ) (i : GenIdx N) :
     (genPS S N i).map f = genPS T N i := by
@@ -256,8 +260,8 @@ abbrev evPS (S : Type*) [CommRing S] (p : MvPolynomial (GenIdx N) S) : S⟦X⟧ 
 theorem evPS_map {S T : Type*} [CommRing S] [CommRing T] (φ : S →+* T) (p : MvPolynomial (GenIdx N) S) :
     (evPS N S p).map φ = evPS N T (MvPolynomial.map φ p) := by
   induction p using MvPolynomial.induction_on with
-  | C c => simp [evPS, MvPolynomial.aeval_C, PowerSeries.map_C]
-  | add p q hp hq => simp only [evPS, map_add] at *; rw [hp, hq]
+  | C c => simp [evPS, PowerSeries.map_C]
+  | add p q hp hq => simp only [map_add] at *; rw [hp, hq]
   | mul_X p i hp => simp only [evPS, map_mul, MvPolynomial.aeval_X, MvPolynomial.map_X] at *; rw [hp, genPS_map]
 
 theorem aeval_genL_eq (L : Type*) [Field L] [Algebra ℚ L] (p : MvPolynomial (GenIdx N) L) :
@@ -361,7 +365,7 @@ theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧)
     rw [hasseDeriv_coeff, Polynomial.coeff_coe, Nat.add_comm k n]
     ring
   · intro k hk
-    simp only [Finset.mem_range, not_lt] at hk
+    simp only [Finset.mem_range] at hk
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
     simp
 
@@ -373,8 +377,7 @@ theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   have := T_coe (r := r) (Polynomial.C a : L[X])
   simpa [taylor_C] using this
 
-@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := by
-  simpa using T_C (r := r) (1 : L)
+@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := T_C (r := r) (1 : L)
 
 theorem constantCoeff_T (P : L⟦X⟧) : constantCoeff (T r P) = ∑' k : ℕ, coeff k P * r ^ k := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_T, tcoeff]
@@ -739,7 +742,7 @@ theorem exists_heightOneSpectrum_eq_valuationSubring (B : ValuationSubring K) (h
     apply hB
     refine eq_top_iff.mpr fun x _ => ?_
     obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 K) x
-    have hbP : b ∉ P := by rw [hP0]; simpa using nonZeroDivisors.ne_zero hb
+    have hbP : b ∉ P := by rw [hP0]; exact nonZeroDivisors.ne_zero hb
     rw [div_eq_mul_inv]
     exact mul_mem (hint a) (hinv b hbP)
   let v : HeightOneSpectrum (𝓞 K) := ⟨P, hP, hP0⟩
@@ -947,7 +950,7 @@ theorem exists_primitive_scaling (P : PowerSeries K) (hP : P ≠ 0) (b : ℤ)
   have hbdd : ∃ b', ∀ z, Pz z → z ≤ b' := ⟨b, fun z ⟨n, hn, hz⟩ => hz ▸ hb n hn⟩
   have hinh : ∃ z, Pz z := by
     obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n P ≠ 0 :=
-      not_forall.mp fun h => hP (PowerSeries.ext fun n => by simpa using h n)
+      not_forall.mp fun h => hP (PowerSeries.ext fun n => h n)
     exact ⟨_, n, hn, rfl⟩
   obtain ⟨z₀, ⟨n₀, hn₀, hz₀⟩, hmax⟩ := Int.exists_greatest_of_bdd hbdd hinh
   have hv0 : v.valuation K (PowerSeries.coeff n₀ P) ≠ 0 := by simpa using hn₀
@@ -1132,7 +1135,7 @@ omit [Algebra K₀ F] in
 theorem valuation_le_one_iff_order (x : LaurentSeries L) : Valued.v x ≤ (1 : WithZero (Multiplicative ℤ)) ↔ 0 ≤ x.order := by
   rw [← forall_coeff_neg_eq_zero_iff]
   have h := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero L (f := x) (D := 0)
-  simp only [neg_zero, ofAdd_zero, WithZero.coe_one] at h
+  simp only [neg_zero, WithZero.coe_one] at h
   exact h
 
 variable (θ : F →+* LaurentSeries L)
@@ -1419,7 +1422,7 @@ theorem finset_eq_singleton_of_sum_eq_one {ι : Type*} [DecidableEq ι] (S : Fin
     ∃ i, S = {i} ∧ f i = 1 := by
   have hone : ∀ i ∈ S, (1 : ℕ∞) ≤ f i := fun i hi => by
     have := Order.add_one_le_of_lt (hpos i hi)
-    simpa using this
+    exact this
   have hcard : (S.card : ℕ∞) ≤ 1 := by
     have h := Finset.card_nsmul_le_sum S f 1 hone
     rw [hsum, nsmul_one] at h
@@ -1474,10 +1477,10 @@ theorem constantCoeff_genPS_some {S : Type*} [CommRing S] (d : {d : ℕ // d ∈
   rw [genPS, ← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map]
   simp only [genZ, PowerSeries.coeff_zero_eq_constantCoeff, map_mul, map_pow]
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_expandPS]
-  simp only [dvd_zero, ↓reduceIte, Nat.zero_div, PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_jNum]
+  simp only [dvd_zero, ↓reduceIte, Nat.zero_div, constantCoeff_jNum]
   have h := congrArg PowerSeries.constantCoeff jNum_mul_jDen
   rw [map_mul, constantCoeff_jNum, one_mul, map_one] at h
-  simp [h]
+  simp
 
 section HV
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {v : Place K F}
@@ -1512,7 +1515,7 @@ theorem HasValue.eval₂_int' {g : F} {a : K} (h : v.HasValue g a) (c : Polynomi
   | monomial n z =>
     rw [Polynomial.eval₂_monomial, Polynomial.eval₂_monomial]
     have hz : v.HasValue ((z : ℤ) : F) ((z : ℤ) : K) := by simpa using v.hasValue_algebraMap (z : K)
-    simpa using hz.mul (HasValue.pow' h n)
+    exact hz.mul (HasValue.pow' h n)
 
 theorem HasValue.eval₂_bivariate' {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a')
     (Φ : Polynomial (Polynomial ℤ)) :
@@ -1680,7 +1683,7 @@ theorem exists_wroot (w₀ : Ov K v) (hw₀ : ‖(w₀ : Kv K v)‖ < 1) :
     rw [hGres]
     intro h
     have h1 := congrArg (PowerSeries.coeff 1) h
-    simp only [genPS, genZ, map_mul, PowerSeries.map_X, map_zero, PowerSeries.coeff_zero_eq_constantCoeff] at h1
+    simp only [genPS, genZ, map_mul, PowerSeries.map_X, map_zero] at h1
     rw [PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_zero_eq_constantCoeff] at h1
     rw [constantCoeff_jDen_map] at h1
     exact one_ne_zero h1
@@ -2066,7 +2069,7 @@ theorem tube_count (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
   have hybar : coeffMap (IsLocalRing.residue A) y ≠ 0 := by
     intro h
     have h1 := congrArg (fun z => HahnSeries.coeff z (n₀ : ℤ)) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero, hy, HahnSeries.ofPowerSeries_apply_coeff] at h1
+    simp only [coeffMap_coeff, hy, HahnSeries.ofPowerSeries_apply_coeff] at h1
     exact (hres_ne_iff n₀).mpr (by rw [hP₀coeff]; exact hn₀) h1
   set m : ℕ := P₀.order.toNat with hm
   obtain ⟨G₀, hG₀⟩ : (PowerSeries.X : PowerSeries K) ^ m ∣ P₀ := by rw [hm]; exact PowerSeries.X_pow_order_dvd

@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Data.Finsupp.Order
-import P2M.Util
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.Data.Finsupp.Order
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_mem_span_C_sup_ofList_take_iff
 
 open MvPowerSeries

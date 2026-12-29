@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
-import Theorems.Thm_ModularForm_S2_Gamma0_one_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Theorems.Thm_CuspForm_atkinLehnerLin_atkinLehnerLin
+public import Theorems.Thm_ModularForm_S2_Gamma0_one_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeULin_eq_neg_atkinLehnerLin_of_prime_level
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem solution {ℓ : ℕ} [NeZero ℓ] (hℓ : ℓ.Prime)
     have := congrArg (fun g : CuspForm (CongruenceSubgroup.Gamma0 ℓ) 2 => (⇑g : UpperHalfPlane → ℂ))
       (CuspForm.atkinLehnerLin_atkinLehnerLin A f)
     simpa only [CuspForm.coe_atkinLehnerLin_apply] using this
-  simp only [CuspForm.coe_traceLin_apply, CuspForm.coe_atkinLehnerLin_apply, CuspForm.coe_zero, hww] at h
+  simp only [CuspForm.coe_traceLin_apply, CuspForm.coe_atkinLehnerLin_apply, hww] at h
   show heckeU 2 ℓ ⇑f = ⇑(-CuspForm.atkinLehnerLin A 2 f)
   rw [CuspForm.coe_neg, CuspForm.coe_atkinLehnerLin_apply]
   exact eq_neg_of_add_eq_zero_right h

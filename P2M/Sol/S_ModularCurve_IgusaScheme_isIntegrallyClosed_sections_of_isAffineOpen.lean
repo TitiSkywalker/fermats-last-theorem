@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isIntegrallyClosed_sections_of_isAffineOpen
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_of_lt
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ p2m_open "MvPolynomial P2MW.S_MvPolynomial_IsHomogeneous_iterate_pderiv_eq_zero_
 theorem isHomogeneous_iterate_pderiv {σ R : Type*} [CommSemiring R] {φ : MvPolynomial σ R} {n : ℕ} (k : σ)
     (hφ : φ.IsHomogeneous n) (j : ℕ) : ((pderiv k)^[j] φ).IsHomogeneous (n - j) := by
   induction j with
-  | zero => simpa using hφ
+  | zero => exact hφ
   | succ j ih =>
     rw [Function.iterate_succ_apply']
     simpa [Nat.sub_sub] using ih.pderiv

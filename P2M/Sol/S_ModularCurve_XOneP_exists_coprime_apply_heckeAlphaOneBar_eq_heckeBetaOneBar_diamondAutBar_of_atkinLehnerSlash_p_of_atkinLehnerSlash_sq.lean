@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_exists_isDiamondAut
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_exists_isDiamondAut
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+public import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_coprime_apply_heckeAlphaOneBar_eq_heckeBetaOneBar_diamondAutBar_of_atkinLehnerSlash_p_of_atkinLehnerSlash_sq
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ abbrev Γb (M : ℕ) : Subgroup (GL (Fin 2) ℝ) :=
 
 theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
   rw [Gamma1_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem T_mem_top : ModularGroup.T ∈ ΓtSL M ℓ := by
   refine Subgroup.mem_inf.mpr ⟨T_mem_Gamma1, ?_⟩
@@ -69,13 +74,13 @@ theorem det_conjMat (δ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ δ 1 0) : (conjMat �
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (ℓ : ℤ) 0 with h0 | h0
-  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (ℓ : ℤ) * c / ℓ = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
     simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
+      Matrix.cons_val_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
 def conjSL (δ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ δ 1 0) : SL(2, ℤ) := ⟨conjMat ℓ δ, det_conjMat δ h⟩
@@ -123,7 +128,7 @@ theorem conj_mem_Gamma1 {γ z : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hz : z ∈ 
   have hN : (Gamma1' M).Normal := by unfold Gamma1'; infer_instance
   have hc : (⟨γ, hγ⟩ * ⟨z, hz0⟩ * ⟨γ, hγ⟩⁻¹ : Gamma0 M) ∈ Gamma1' M := hN.conj_mem _ hz' ⟨γ, hγ⟩
   rw [Gamma1_to_Gamma0_mem] at hc
-  exact (Gamma1_mem M _).mpr (by simpa using hc)
+  exact (Gamma1_mem M _).mpr (hc)
 
 theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ δ 1 0) (hℓ : ℓ ≠ 0) :
     ModularForm.heckeDiagMatrix ℓ * Matrix.SpecialLinearGroup.mapGL ℝ δ *
@@ -138,7 +143,7 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ δ 1 0) (h�
     rw [hc]; exact Int.mul_ediv_cancel_left _ hℓ'
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hℓ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
+    simp [Matrix.mul_apply, h10, hc] <;> ring
 
 end Group
 
@@ -233,7 +238,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
@@ -438,7 +443,7 @@ open ModularCurve
 theorem coeffMap_coeffEmb_eq_ιC (ι : AlgebraicClosure ℚ →+* ℂ) (x : LaurentSeries ℚ) :
     coeffMap ι (coeffEmb (AlgebraicClosure ℚ) x) = ιC x := by
   rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (RingHom.ext fun q => by simp [eq_ratCast]) x
+  exact coeffMap_congr (RingHom.ext fun q => by simp) x
 
 theorem comp_heckeDiag_ne_zero {n : ℕ} (hn : n ≠ 0) {F : UpperHalfPlane → ℂ} (hF : F ≠ 0) :
     (fun w : UpperHalfPlane => F (ModularForm.heckeDiagMatrix n • w)) ≠ 0 := by
@@ -528,7 +533,7 @@ theorem matId₁ :
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hp, ModularForm.val_heckeDiagMatrix hp2,
     ModularForm.val_heckeMatrix hp]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, S₁, e00, e01, e10, e11, d00, d01, d10, d11] <;>
+    simp [Matrix.mul_apply, S₁, e00, e01, e10, e11, d00, d01, d10, d11] <;>
     (try push_cast) <;>
     (first
       | ring1
@@ -636,7 +641,7 @@ theorem AL₁ (k : ℤ) (f : ℍ → ℂ) (z : ℍ) :
       ((δ : SL(2, ℤ)) : GL (Fin 2) ℝ))),
     ← SlashAction.slash_mul, matId₁ y w₀ y₂ w₂ hrel hrel₂ γ' δ hγ' hδ, SlashAction.slash_mul, slash_diag_diag,
     Pi.smul_apply, SlashAction.slash_mul, ModularForm.slash_heckeDiagMatrix_apply k hp, ← ModularForm.SL_slash]
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [smul_eq_mul]
   push_cast
   rw [← zpow_book₁ (p : ℂ) hpC k]
   ring
@@ -719,7 +724,7 @@ theorem ratio_law_of_presentations {k k'' : ℤ}
 
   have hfun : ((D₂ : ℂ) • (⇑F * ⇑ψ₂) : ℍ → ℂ) = (E₂ : ℂ) • (⇑G * ⇑φ₂) := by
     funext z
-    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply, Pi.mul_apply]
     exact hpt z
   have hq : HahnSeries.C (D₂ : ℂ) * (qC (⇑F) * qC (⇑ψ₂)) = HahnSeries.C (E₂ : ℂ) * (qC (⇑G) * qC (⇑φ₂)) := by
     have := congrArg qC hfun

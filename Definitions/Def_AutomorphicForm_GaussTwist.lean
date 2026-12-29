@@ -1,6 +1,12 @@
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ConstantTerm
+module
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

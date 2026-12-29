@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordUniformization
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import Theorems.Thm_ValuationSubring_exists_valuation_eq_zpow_and_exists_pow_eq_of_forall_inertia_smul_completion_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordUniformization
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+public import Theorems.Thm_ValuationSubring_exists_valuation_eq_zpow_and_exists_pow_eq_of_forall_inertia_smul_completion_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_periodField_completion
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -69,7 +74,7 @@ theorem inertia_K (σ : ↥(A.decompositionSubgroup ℚ))
     (hσ : (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) ∈ A.inertiaSubgroupIn ℚ)
     (s : C ≃ₐ[ℚ] C) (hs : ∀ c, s c = σ • c) (k : ↥(K A)) : s (k : C) = (k : C) := by
   obtain ⟨τ, hτ, hτσ⟩ := Subgroup.mem_map.1 hσ
-  have : τ = σ := Subtype.ext (by simpa using hτσ)
+  have : τ = σ := Subtype.ext (hτσ)
   rw [hs]
   exact smul_coe_K k σ (this ▸ hτ)
 
@@ -143,7 +148,7 @@ theorem hensel_K (n : ℕ) (hn : 0 < n) (hrn : ¬ r ∣ n) (k : (↥(K A))ˣ) (h
   have hρ0 : (⟨ρ, hρK⟩ : ↥(K A)) ≠ 0 := by
     intro h0
     apply coe_unit_ne_zero k
-    have : ρ = 0 := by simpa using congrArg (fun x : ↥(K A) => (x : C)) h0
+    have : ρ = 0 := congrArg (fun x : ↥(K A) => (x : C)) h0
     rw [← hρn, this, zero_pow (Nat.pos_iff_ne_zero.1 hn)]
   refine ⟨Units.mk0 ⟨ρ, hρK⟩ hρ0, ?_⟩
   ext

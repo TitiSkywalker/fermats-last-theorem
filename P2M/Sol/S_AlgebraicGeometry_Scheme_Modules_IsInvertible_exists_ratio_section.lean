@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_ratio_section
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ lemma app_map {M N : X.Modules} (φ : M ⟶ N) {W' W : X.Opens} (i : W' ⟶ W) (
     φ.app W' (M.presheaf.map i.op m) = N.presheaf.map i.op (φ.app W m) := by
   have hnat := φ.mapPresheaf.naturality i.op
   have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
+  simp only [Scheme.Modules.mapPresheaf_app] at hx
   exact hx
 
 variable {M : X.Modules}

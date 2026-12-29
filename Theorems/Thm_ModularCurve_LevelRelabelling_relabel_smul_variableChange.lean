@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import P2M.Util
-import P2M.Sol.S_ModularCurve_LevelRelabelling_relabel_smul_variableChange
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_LevelRelabelling_relabel_smul_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
 
 set_option autoImplicit false

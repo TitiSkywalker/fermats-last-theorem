@@ -1,15 +1,20 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_AutomorphicForm_WeylSelectors
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_NumberField_AdelicHaar
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Definitions.Def_AutomorphicForm_WeylSelectors
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_bruhatEisenstein_differentiableOn_re_gt_half_of_entire_family
 attribute [-instance] instCountableOfNumberField_definitions
 set_option autoImplicit false
@@ -112,7 +117,7 @@ private theorem borelDiagSnd_bFactor (h : SelRel ε y z x) : borelDiagSnd ⟨bFa
 private theorem mMat_mul_mInvMat (h : SelRel ε y z x) : mMat ε z x * mInvMat ε z x = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mMat, mInvMat, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [mMat, mInvMat, Matrix.mul_apply]
   · linear_combination (4 - (2 * ε - 1) * x + (2 * ε - 1) * z) * h.idem
   · ring
   · ring
@@ -195,7 +200,7 @@ private def unitBox (C : Set A) : Set (GL (Fin 2) A) := {k | (k : Matrix (Fin 2)
 private theorem unitBox_eq_preimage (C : Set A) :
     unitBox C = Units.embedProduct (Matrix (Fin 2) (Fin 2) A) ⁻¹' (matBox C ×ˢ (MulOpposite.op '' matBox C)) := by
   ext k
-  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_image]
   constructor
   · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩
   · rintro ⟨h1, M, hM, hMk⟩
@@ -526,7 +531,7 @@ private theorem summable_alpha_rpow_j1 (α : (𝔸)ˣ →* ℝˣ) (hα : ∀ x, 
   have hψc : Continuous ψ :=
     (Complex.continuous_ofReal.comp (continuous_adelicHeight F)).cpow continuous_const
       (fun k => Complex.ofReal_mem_slitPlane.2 (adelicHeight_pos k))
-  have hsum := hsumm (σ : ℂ) (by simpa using hσ) ψ (hflat (σ : ℂ)) hψc g
+  have hsum := hsumm (σ : ℂ) (hσ) ψ (hflat (σ : ℂ)) hψc g
   have hKc : IsCompact (unitBox (entrySet F)) := isCompact_unitBox (isCompact_entrySet F)
   have hne : (unitBox (entrySet F)).Nonempty := ⟨_, mFactor_mem_unitBox F 0 0⟩
   have hcont : ContinuousOn (fun k : AdelicGL2 (𝓞 F) F => ‖ψ (k * g)‖) (unitBox (entrySet F)) :=
@@ -602,7 +607,7 @@ theorem solution
       hM (fun ξ => (hhol _).differentiableOn) Metric.isOpen_ball (fun ξ s hs => ?_)
     have hwin : |s.re - s₀.re| < r := by
       have h1 : ‖s - s₀‖ < r := by simpa [Complex.dist_eq] using hs
-      exact lt_of_le_of_lt (by simpa using Complex.abs_re_le_norm (s - s₀)) h1
+      exact lt_of_le_of_lt (Complex.abs_re_le_norm (s - s₀)) h1
     obtain ⟨hw₁, hw₂⟩ := abs_lt.1 hwin
     have hs' : s ∈ Metric.closedBall s₀ r := Metric.ball_subset_closedBall hs
     show ‖φ s (adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) * g)‖ ≤

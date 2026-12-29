@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeU_add_slash_fricke_eq_zero
 
 set_option autoImplicit false
@@ -18,21 +24,21 @@ def R (j : ℤ) : SL(2, ℤ) := ⟨!![0, -1; 1, j], by simp [Matrix.det_fin_two_
 theorem R_apply_10 (j : ℤ) : (R j : SL(2, ℤ)) 1 0 = 1 := rfl
 
 theorem R_inv_apply_10 (j : ℤ) : ((R j)⁻¹ : SL(2, ℤ)) 1 0 = -1 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.SpecialLinearGroup.coe_inv]
 
 theorem R_mul_R_inv_apply_10 (i j : ℤ) : ((R i) * (R j)⁻¹ : SL(2, ℤ)) 1 0 = j - i := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply,
+  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.mul_apply,
     Fin.sum_univ_two]
   ring
 
 theorem R_mul_apply_10 (j : ℤ) (g : SL(2, ℤ)) : ((R j) * g : SL(2, ℤ)) 1 0 = g 0 0 + j * g 1 0 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem slash_two_scalar (f : ℍ → ℂ) (u : ℝˣ) :
     f ∣[(2 : ℤ)] (Matrix.GeneralLinearGroup.scalar (Fin 2) u) = f := by
   ext τ
   have hdet : (((Matrix.GeneralLinearGroup.scalar (Fin 2) u).det : ℝˣ) : ℝ) = u * u := by
-    simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.GeneralLinearGroup.scalar, sq]
+    simp [Matrix.GeneralLinearGroup.val_det_apply, sq]
   have hpos : 0 < (((Matrix.GeneralLinearGroup.scalar (Fin 2) u).det : ℝˣ) : ℝ) := by
     rw [hdet]; exact mul_self_pos.mpr u.ne_zero
   rw [ModularForm.slash_apply, glScalar_smul, denom_scalar, hdet]
@@ -122,7 +128,7 @@ theorem fricke_mul_heckeMatrix (p : ℕ) (hp : p ≠ 0) (W : GL (Fin 2) ℝ)
   rw [Units.val_mul, Units.val_mul, hW, ModularForm.val_heckeMatrix hp,
     Matrix.SpecialLinearGroup.mapGL_coe_matrix]
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.scalar, R, Matrix.natCast_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, R, Matrix.natCast_apply]
 
 theorem heckeU_slash_fricke_eq (p : ℕ) (hp : p ≠ 0) (f : ℍ → ℂ) (W : GL (Fin 2) ℝ)
     (hW : ((W : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![0, -1; (p : ℝ), 0]) :
@@ -173,7 +179,7 @@ theorem fricke_mul_mapGL (p : ℕ) (W : GL (Fin 2) ℝ)
   rw [Units.val_mul, Units.val_mul, hW, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
     Matrix.SpecialLinearGroup.mapGL_coe_matrix]
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, frickeConj] <;> linarith [hc]
+    simp [Matrix.mul_apply, frickeConj] <;> linarith [hc]
 
 open ConjAct Pointwise in
 theorem le_conj (p : ℕ) (W : GL (Fin 2) ℝ)
@@ -208,7 +214,7 @@ theorem fricke_mul_self (p : ℕ) (hp : p ≠ 0) (W : GL (Fin 2) ℝ)
   ext i k
   rw [Units.val_mul, hW]
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.scalar]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem main' (p : ℕ) [hp : Fact p.Prime] (f : ModularForm (CongruenceSubgroup.Gamma0 p) 2)
     (W : GL (Fin 2) ℝ)

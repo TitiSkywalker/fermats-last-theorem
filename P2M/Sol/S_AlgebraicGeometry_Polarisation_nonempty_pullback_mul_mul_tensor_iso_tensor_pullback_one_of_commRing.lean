@@ -1,14 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_unit_of_locIsoOnBase_unit_faces
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_unit_of_locIsoOnBase_unit_faces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_nonempty_pullback_mul_mul_tensor_iso_tensor_pullback_one_of_commRing
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype
@@ -322,7 +323,7 @@ theorem pcls_σ₁ : letI := G.grpObjOverMk
   letI := G.grpObjOverMk
   rw [pcls_M₁ f 𝓛 (σ₁ f G) 1 (fst _ _) (snd _ _) (σ₁_p₁ f G) (σ₁_p₂ f G) (σ₁_p₃ f G),
     pcls_M₂ f 𝓛 (eG f G) (σ₁ f G) 1 (fst _ _) (snd _ _) (σ₁_p₁ f G) (σ₁_p₂ f G) (σ₁_p₃ f G)]
-  simp only [one_mul, mul_one, Λ_one]
+  simp only [one_mul, Λ_one]
   all_goals ac_rfl
 
 theorem pcls_σ₂ : letI := G.grpObjOverMk
@@ -345,7 +346,7 @@ theorem pcls_σ₀ : letI := G.grpObjOverMk
   letI := G.grpObjOverMk
   rw [pcls_M₁ f 𝓛 (σ₀ f G) 1 1 (𝟙 _) (σ₀_p₁ f G) (σ₀_p₂ f G) (σ₀_p₃ f G),
     pcls_M₂ f 𝓛 (eG f G) (σ₀ f G) 1 1 (𝟙 _) (σ₀_p₁ f G) (σ₀_p₂ f G) (σ₀_p₃ f G)]
-  simp only [one_mul, mul_one, Λ_one]
+  simp only [one_mul, Λ_one]
   all_goals ac_rfl
 
 theorem locIsoOnBase_of_nonempty {S' : Type} [CommRing S'] {Z : Scheme.{0}} (g : Z ⟶ Spec (CommRingCat.of S'))

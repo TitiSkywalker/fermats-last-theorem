@@ -1,10 +1,14 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
 
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
-import P2M.Util
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_realization_range_eq_span_range_padic_smul_self
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite LocalNewvector.PSCarrier.instModuleComplex LocalNewvector.PSCarrier.instAddCommGroup LocalNewvector.PSCarrier.instSMulCommClassGeneralLinearGroupFinOfNatNatPadicComplex LocalNewvector.PSCarrier.instDistribMulActionGeneralLinearGroupFinOfNatNatPadic
 attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq LocalNewvector.coe_borelElem LocalNewvector.halfModulus_one LocalNewvector.borelElem_one LocalNewvector.PSCarrier.toFn_csmul LocalNewvector.PSCarrier.toFn_smul LocalNewvector.coe_borelElem_inv
@@ -67,7 +71,7 @@ theorem solution
   have hι : Function.Injective ι := by
     intro v w h
     have h' := congrArg Subtype.val h
-    simp only [ι, LinearMap.codRestrict_apply, LinearMap.coe_comp, Function.comp_apply,
+    simp only [ι, LinearMap.codRestrict_apply, Function.comp_apply,
       Submodule.coe_subtype] at h'
     exact Subtype.ext (Subtype.ext h')
   haveI : FiniteDimensional ℂ ↥(LocalNewvector.fixedSubmodule (FLT.SmoothVectors.gl2CongruenceSubgroup q 1) ↥S) :=

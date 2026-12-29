@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_localZeta31_fe_one_of_forall_exists_mul_eval_eq_of_eval_mul_eq
 
 set_option autoImplicit false
@@ -297,4 +303,4 @@ theorem solution
         W 1 t g)
       E Ed ε ℓ R₁ R₂ m hR₂ hE hEd hB Q₁ Q₂ n σ₀' σ₁' hQ₂ ha hb
   exact ⟨P, σ₀, σ₁, hc1, IsLocalZeta30ConvergentAbove.of_le v hc30 h₀, hc2,
-    by exact IsLocalZeta31ConvergentAbove.of_le v hc31 h₁, hc3⟩
+    IsLocalZeta31ConvergentAbove.of_le v hc31 h₁, hc3⟩

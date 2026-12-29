@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_OmegaNr_exists_equiv_of_ringEquiv_frame
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_OmegaNr_exists_equiv_of_ringEquiv_frame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

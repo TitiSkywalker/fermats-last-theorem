@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_GaussTwist
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GaussTwist
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_exists_admitsModulus_gaussSumFn_ne_zero
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -14,6 +19,7 @@ attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct
 attribute [-simp] Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open NumberField
@@ -642,8 +648,7 @@ private theorem leg_L1b_admits (F : Type) [Field F] [NumberField F]
     (𝔣₀ : Ideal (𝓞 F))
     (hle : ∀ 𝔭 ∈ AutomorphicForm.GaussTwist.modulusPrimes F 𝔣',
         cexp 𝔭 ≤ HeckeCharacter.idealMultiplicity F 𝔭 𝔣₀) :
-    HeckeCharacter.AdmitsModulus F η 𝔣₀ := by
-  exact l1_leg_admits F η 𝔣' h𝔣' hmod cexp htriv 𝔣₀ hle
+    HeckeCharacter.AdmitsModulus F η 𝔣₀ := l1_leg_admits F η 𝔣' h𝔣' hmod cexp htriv 𝔣₀ hle
 
 private theorem leg_L1b_arith (F : Type) [Field F] [NumberField F]
     (S₀ : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 F)))
@@ -809,7 +814,7 @@ private theorem l2_lower_mul_lower (F : Type) [Field F] [NumberField F]
     (!![1, 0; x, 1] : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) * !![1, 0; y, 1]
       = !![1, 0; x + y, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 private noncomputable def l2_lowerUnip (F : Type) [Field F] [NumberField F]
     (x : FiniteAdeleRing (𝓞 F) F) : Matrix.GeneralLinearGroup (Fin 2) (FiniteAdeleRing (𝓞 F) F) where
@@ -1369,7 +1374,7 @@ private theorem l4_single_integral (F : Type) [Field F] [NumberField F]
     (𝔭 : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) (y : 𝔭.adicCompletion F) (hy : Valued.v y ≤ 1) :
     NumberField.StandardAddChar.finAdeleSingleAt F 𝔭 y
       ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 F) F := by
-  simp only [NumberField.AdelicLevel.integralFiniteAdeles, Set.mem_setOf_eq]
+  simp only [NumberField.AdelicLevel.integralFiniteAdeles]
   intro w
   by_cases hw : w = 𝔭
   · subst hw
@@ -2508,7 +2513,7 @@ private theorem leg_L7_local (F : Type) [Field F] [NumberField F]
       ((NumberField.StandardAddChar.psiLocal F 𝔭.1).compAddMonoidHom
         (AddMonoidHom.mulLeft (algebraMap F (𝔭.1.adicCompletion F) α * tf 𝔭.1))) y = 1 := by
     intro y hy
-    simp only [AddChar.compAddMonoidHom_apply, AddMonoidHom.coe_mulLeft]
+    simp only [AddChar.compAddMonoidHom_apply]
     exact hlev.1 y hy
   have hθ' : ∃ y : 𝔭.1.adicCompletion F, Valued.v y ≤ WithZero.exp ((d : ℤ) + 1) ∧
       ((NumberField.StandardAddChar.psiLocal F 𝔭.1).compAddMonoidHom

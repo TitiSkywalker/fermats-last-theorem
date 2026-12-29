@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Theorems.Thm_AutomorphicForm_formalBaseChange_formalBaseChange
-import Theorems.Thm_NumberField_exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Theorems.Thm_AutomorphicForm_formalBaseChange_formalBaseChange
+public import Theorems.Thm_NumberField_exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_formalBaseChange_quatH_a_eq_of_orderOf_eq_eight
 
 set_option autoImplicit false
@@ -21,11 +26,11 @@ def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 theorem map_red_eq_map_redc (M : Mat) : M.map red = M.map redc := by
   ext i j
-  simp [Matrix.map_apply, red_eq_redc]
+  simp [red_eq_redc]
 
 theorem P16_redc_pow_four : ∀ M ∈ P16, (M.map redc).det = 1 → (M.map redc) ^ 4 = 1 := by
   decide
@@ -78,7 +83,7 @@ theorem ncard_orbit_zpowers_eq_two_iff {G α : Type*} [Group G] [MulAction G α]
   rw [Set.ncard_eq_toFinset_card', Set.toFinset_card, ← MulAction.minimalPeriod_eq_card,
     Function.minimalPeriod_eq_prime_iff]
   simp only [Function.IsPeriodicPt, Function.IsFixedPt, Function.iterate_succ, Function.iterate_zero,
-    Function.comp_apply, id_eq]
+    Function.comp_apply]
   exact and_comm
 
 theorem natCard_orbit_eq_two (e : (L ≃ₐ[ℚ] L) ≃* Matrix.GeneralLinearGroup (Fin 2) (ZMod 3))

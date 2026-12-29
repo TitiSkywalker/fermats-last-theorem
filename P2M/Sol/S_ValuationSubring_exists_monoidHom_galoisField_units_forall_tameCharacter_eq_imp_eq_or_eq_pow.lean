@@ -1,15 +1,18 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.RingTheory.RootsOfUnity.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Theorems.Thm_ValuationSubring_exists_eq_tameCharacter_pow_of_pow_eq_one
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
-import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
-import Theorems.Thm_ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.RingTheory.RootsOfUnity.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Theorems.Thm_ValuationSubring_exists_eq_tameCharacter_pow_of_pow_eq_one
+public import Theorems.Thm_ValuationSubring_tameCharacter_eq_of_div_mem_of_div_mem
+public import Theorems.Thm_ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_monoidHom_galoisField_units_forall_tameCharacter_eq_imp_eq_or_eq_pow
 attribute [-instance] ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ExtCitation.LocalLevel.coe_smul_OO GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
@@ -189,7 +192,7 @@ private theorem ssX1_engine (q : ℕ) [Fact q.Prime] (P : ValuationSubring (Alge
   obtain ⟨ζ, hζ⟩ := IsCyclic.exists_monoid_generator (α := rootsOfUnity (q ^ 2 - 1) O'')
   have hζpow : ζ ^ (q ^ 2 - 1) = 1 := by
     refine Subtype.ext ?_
-    simpa using (mem_rootsOfUnity _ _).mp ζ.2
+    exact (mem_rootsOfUnity _ _).mp ζ.2
   have hd : orderOf ζ ∣ q ^ 2 - 1 := orderOf_dvd_of_pow_eq_one hζpow
 
   obtain ⟨σ₁, -, hprim⟩ :=
@@ -339,7 +342,7 @@ private theorem ssX1_riders (q : ℕ) [Fact q.Prime] (P : ValuationSubring (Alge
       apply hne
       rw [hα, ← hkey]
       have := congrArg (fun f : (GaloisField q 2)ˣ →* O''ˣ => f α) heq
-      simpa using this
+      exact this
     · intro hne
       by_contra hall
       push Not at hall
@@ -347,7 +350,7 @@ private theorem ssX1_riders (q : ℕ) [Fact q.Prime] (P : ValuationSubring (Alge
       refine MonoidHom.ext fun α => ?_
       obtain ⟨σ, hσ, hσα⟩ := h₂ α
       have h1 : θ α ^ (q - 1) = 1 := by rw [hσα]; exact hall σ hσ
-      simpa using (hkey (θ α)).mpr h1
+      exact (hkey (θ α)).mpr h1
   · constructor
     · intro hall
       refine MonoidHom.ext fun α => ?_

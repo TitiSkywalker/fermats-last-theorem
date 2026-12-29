@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_forall_mem_integers_and_coe_residue_eq_of_tmul_of_forall_coe_eq_coeffMap
 
 set_option autoImplicit false
@@ -42,9 +46,9 @@ theorem smul_coeffEmb_coeffMap_eq (p : ℕ) (Pl : ValuationSubring (AlgebraicClo
     (α : AlgebraicClosure ℚ) • coeffEmb (AlgebraicClosure ℚ) (coeffMap (algebraMap (R p) ℚ) y) =
       coeffMap Pl.subtype (HahnSeries.C α * coeffMap ρ y) := by
   have hρ' : ∀ z : R p, ((ρ z : ↥Pl) : AlgebraicClosure ℚ) = algebraMap (R p) (AlgebraicClosure ℚ) z :=
-    fun z => by simpa using congrArg (fun φ => φ z) hρ
+    fun z => congrArg (fun φ => φ z) hρ
   ext k
-  simp only [HahnSeries.coeff_smul, coeffEmb_coeff, coeffMap_coeff, HahnSeries.C_mul_eq_smul, map_mul,
+  simp only [HahnSeries.coeff_smul, coeffMap_coeff, HahnSeries.C_mul_eq_smul, map_mul,
     smul_eq_mul, hρ', ValuationSubring.coe_subtype]
   rfl
 

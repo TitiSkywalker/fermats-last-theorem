@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_cechDiff_baseChange_eq_one_of_geometricallyReduced_of_connected
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_cechDiff_baseChange_eq_one_of_geometricallyReduced_of_connected
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

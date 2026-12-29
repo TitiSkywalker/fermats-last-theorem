@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicVolume
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -59,5 +63,5 @@ theorem solution
   rw [h2]
   have h3 := congrArg (fun u : (w.Completion)ˣ => ‖(u : w.Completion)‖)
     (det_diagOne (Units.map (archEval K w).toMonoidHom (Units.map (adeleArch (𝓞 K) K).toMonoidHom a)))
-  simp only [Matrix.GeneralLinearGroup.val_det_apply, Units.coe_map, MonoidHom.coe_coe] at h3
+  simp only [Matrix.GeneralLinearGroup.val_det_apply, MonoidHom.coe_coe] at h3
   exact h3

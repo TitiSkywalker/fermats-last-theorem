@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_chain_clauses_of_ballEdges
 
 set_option autoImplicit false
@@ -185,7 +191,7 @@ theorem solution
       · intro a; rw [e]; exact hz2 a
     · refine ⟨i, hij, fun z hz1 hz2 => ?_⟩
       rw [hP i]
-      simp only [Set.mem_union, Set.mem_setOf_eq]
+      simp only [Set.mem_union]
       refine Or.inr ⟨?_, ?_⟩
       · rw [hli]
         exact (tri z _ (algebraMap K₀ C (cen j))).trans (max_le hz1 hci)
@@ -196,7 +202,7 @@ theorem solution
     have hle : lev i ≤ lev j := hmono i j (le_of_lt hij)
     have hne : i ≠ j := ne_of_lt hij
     rw [hP i] at hz
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hz
+    simp only [Set.mem_union] at hz
     rcases hz with (⟨hz1, hz2⟩ | ⟨hz1, hz2⟩) | ⟨hz1, hz2⟩
     ·
       exact (anti (by omega)).trans (hz2 (cen j))
@@ -226,7 +232,7 @@ theorem solution
     intro j hj z hz
     obtain ⟨i, hij, hPi⟩ := hparent j hj
     rw [hP j] at hz
-    simp only [Set.mem_union, Set.mem_setOf_eq] at hz
+    simp only [Set.mem_union] at hz
     rcases hz with (⟨hz1, hz2⟩ | ⟨hz1, hz2⟩) | ⟨hz1, hz2⟩
     · exact Or.inl ⟨i, hij, hPi z hz1 hz2⟩
     · exact Or.inr hz2
@@ -291,5 +297,5 @@ theorem solution
     obtain ⟨i, hij, hPi⟩ := hparent j hj
     refine ⟨?_, i, hij, hPi z hz1 hz2⟩
     rw [hP j]
-    simp only [Set.mem_union, Set.mem_setOf_eq]
+    simp only [Set.mem_union]
     exact Or.inl (Or.inl ⟨hz1, hz2⟩)

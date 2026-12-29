@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-import Mathlib.Algebra.Algebra.Hom
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
+module
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
+public import Mathlib.Algebra.Algebra.Hom
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.RingTheory.TensorProduct.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -75,7 +80,7 @@ variable {R : Type u} [CommRing R] {𝒰 : Cover.{u, v} R} (S : Sections.{u, v, 
 def cechDiff : S.M0 × S.M1 →ₗ[R] S.M01 := (-S.r0).coprod S.r1
 
 theorem cechDiff_apply (s : S.M0 × S.M1) : S.cechDiff s = S.r1 s.2 - S.r0 s.1 := by
-  simp [cechDiff, LinearMap.coprod_apply, sub_eq_neg_add]
+  simp [cechDiff, sub_eq_neg_add]
 
 abbrev H0 : Submodule R (S.M0 × S.M1) := LinearMap.ker S.cechDiff
 

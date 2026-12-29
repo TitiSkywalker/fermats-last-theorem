@@ -1,18 +1,16 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_exists_genus_riemannIndex_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_constantsAreBase_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_hasCanonicalDivisor_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_exists_genus_riemannIndex_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_chordVec_ne_zero_of_ne
 attribute [-instance] AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
@@ -21,6 +19,7 @@ attribute [-simp] ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ Mod
 attribute [-simp] FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -63,7 +62,7 @@ private theorem evalAt_finsetSum (v : Place K F) (hv : v.IsRational) {ι : Type*
     (t : Finset ι) (f : ι → F) (h : ∀ i ∈ t, f i ∈ v.toValuationSubring) :
     v.evalAt (∑ i ∈ t, f i) = ∑ i ∈ t, v.evalAt (f i) := by
   induction t using Finset.cons_induction with
-  | empty => simpa using evalAt_zero v
+  | empty => exact evalAt_zero v
   | cons a t ha ih =>
       rw [Finset.sum_cons, Finset.sum_cons,
         evalAt_add v hv (h a (Finset.mem_cons_self a t))
@@ -93,7 +92,7 @@ private theorem ord_algebraMap_eq_zero (v : Place K F) {c : K} (hc : c ≠ 0) :
       exact v.adicValuation_algebraMap_le_one d
     rcases (v.adicValuation_le_exp_iff).mp hle with h0 | h0
     · exact absurd h0 hd
-    · simpa using h0
+    · exact h0
   have h1 : 0 ≤ v.ord (algebraMap K F c) := hof c hmapne
   have h2 : 0 ≤ v.ord (algebraMap K F c⁻¹) := hof c⁻¹ (by
     rw [map_inv₀]; exact inv_ne_zero hmapne)
@@ -114,7 +113,7 @@ private theorem degree_nonneg {D : Divisor K F} (hD : 0 ≤ D) : 0 ≤ Divisor.d
   rw [hrw]
   unfold Finsupp.sum
   refine Finset.sum_nonneg fun x _ => mul_nonneg ?_ (by positivity)
-  simpa using Finsupp.le_def.mp hD x
+  exact Finsupp.le_def.mp hD x
 
 private theorem lSpace_eq_bot_of_degree_neg [HasPrincipalDivisors K F] {D : Divisor K F}
     (hD : Divisor.degree D < 0) : riemannRochSpace D = ⊥ := by
@@ -484,7 +483,7 @@ theorem solution (N : ℕ) [NeZero N] {r : ℕ}
     rw [← hEdef]
     unfold embDivisor
     rw [Finsupp.smul_apply, Finsupp.single_apply]
-    simp only [Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul]
+    simp only [Finsupp.coe_zero, Pi.zero_apply]
     split <;> simp
   have hs2E : Submodule.span (AlgebraicClosure ℚ) (Set.range s) = riemannRochSpace E := by
     rw [← hEdef]

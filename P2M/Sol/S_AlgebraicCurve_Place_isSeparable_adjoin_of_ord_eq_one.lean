@@ -1,13 +1,16 @@
-import Definitions.Def_AlgebraicCurve_Differentials
-import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.Perfect
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.FieldTheory.Relrank
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.Unramified.Field
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.RingTheory.Unramified.Field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_eq_one
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
@@ -188,7 +191,7 @@ private theorem genT_not_pow (t : M) (htr : Transcendental K t) (a : ↥K⟮t⟯
 
   have ha' : t = (↑a : M) ^ p := by
     have := congrArg (fun z : ↥K⟮t⟯ ↦ (z : M)) ha
-    push_cast at this; simpa using this.symm
+    push_cast at this; exact this.symm
   obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp a.2
 
   have hkey : aeval t (X * s ^ p - r ^ p) = 0 := by
@@ -247,7 +250,7 @@ private theorem adjoin_genT_over_frobeniusSubfield [PerfectField K] (t : M) :
     intro c
     obtain ⟨c', hc'⟩ := (frobeniusEquiv K p).surjective c
     exact ⟨algebraMap K _ c', by
-      rw [← hc']; simp only [frobenius_def, map_pow, frobeniusEquiv_apply, frobenius_def]⟩
+      rw [← hc']; simp only [map_pow, frobeniusEquiv_apply, frobenius_def]⟩
   have haeval : ∀ q : K[X], aeval (genT t) q ∈
       (IntermediateField.adjoin (↥(frobeniusSubfield (↥K⟮t⟯) p)) {genT t} :
         IntermediateField _ (↥K⟮t⟯)) := by
@@ -450,6 +453,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [PerfectField K
     have h1 : ((a ^ q : ↥(↥K⟮t⟯)⟮y⟯) : F) =
         ((algebraMap (↥K⟮t⟯) _ ⟨t, mem_adjoin_simple_self K t⟩ : ↥(↥K⟮t⟯)⟮y⟯) : F) :=
       congrArg _ ha
-    simpa using h1
+    exact h1
 
 end

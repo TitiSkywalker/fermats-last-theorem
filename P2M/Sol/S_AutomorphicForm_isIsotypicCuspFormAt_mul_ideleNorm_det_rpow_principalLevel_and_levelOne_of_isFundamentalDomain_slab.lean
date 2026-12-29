@@ -1,14 +1,19 @@
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_FnTwist
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isIsotypicCuspFormAt_mul_ideleNorm_det_rpow_principalLevel_and_levelOne_of_isFundamentalDomain_slab
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 
@@ -285,7 +290,7 @@ theorem loc_mem_integralSubgroup {M : Ideal (𝓞 L)} {u : AdelicGL2 (𝓞 L) L}
   have hrange : Set.range (algebraMap (w.adicCompletionIntegers L) (w.adicCompletion L)) =
       (w.adicCompletionIntegers L : Set (w.adicCompletion L)) := Subtype.range_val
   rw [FLT.SpectralSide.mem_integralSubgroup_iff_entries_mem hinj]
-  simp only [hrange, SetLike.mem_coe]
+  simp only [hrange]
   have h1 := mem_levelOne_iff.mp hu
   refine ⟨fun i j => h1.1.integral i j w, fun i j => ?_⟩
   have h2 : (loc L w u)⁻¹ = finComponent (𝓞 L) L w (glFin (𝓞 L) L u)⁻¹ := by
@@ -349,7 +354,7 @@ theorem weylInt_mul_self {R : Type*} [CommRing R] {K : Type*} [Field K] [Algebra
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   rw [Units.val_mul, coe_weylInt]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem weyl_mul_emb (k : GL (Fin 2) (w.adicCompletion L)) :
     weyl (𝓞 L) L * emb L w k =
@@ -645,7 +650,7 @@ theorem isKfSmooth_normPow (c : ℝ) :
     Subgroup.mem_inf.mpr ⟨hk, k.2⟩
   rw [MulAction.mem_stabilizer_iff]
   refine FLT.SmoothVectors.RightTranslationFn.ext fun x => ?_
-  simp only [Subgroup.smul_def, FLT.SmoothVectors.RightTranslationFn.toFun_smul,
+  simp only [FLT.SmoothVectors.RightTranslationFn.toFun_smul,
     FLT.SmoothVectors.RightTranslationFn.toFun_mk]
   show ((((ideleNorm L (Matrix.GeneralLinearGroup.det (x * (k : AdelicGL2 (𝓞 L) L)))) ^ c : ℝ) : ℂ)) =
     (((ideleNorm L (Matrix.GeneralLinearGroup.det x)) ^ c : ℝ) : ℂ)

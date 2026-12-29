@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
-import P2M.Sol.S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+public import P2M.Sol.S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 set_option autoImplicit false

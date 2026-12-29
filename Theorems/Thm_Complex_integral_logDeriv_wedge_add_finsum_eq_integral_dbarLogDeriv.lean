@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Complex MeasureTheory
 open scoped Real Topology

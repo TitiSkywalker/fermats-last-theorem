@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_schemeNsmul_mul_and_translation_comp_schemeNsmul
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_schemeNsmul_mul_and_translation_comp_schemeNsmul
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_mul_of_isLevelPairingValue_nsmul
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem assoc_app (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T') (M : T'.Modules)
         (Scheme.Modules.pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj M) ≫
           (Scheme.Modules.pullbackComp (f ≫ g) h).hom.app M = eqToHom p := by
   have := NatTrans.congr_app (Scheme.Modules.pseudofunctor_associativity f g h) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.associator_hom_app, Category.id_comp, eqToHom_app] at this
   exact this
 
@@ -104,7 +109,7 @@ theorem heart (T T₁ Mm N W : A ⟶ A) (hW : W = Mm ≫ N) (hT : T ≫ Mm = Mm 
   simp only [iota, kappa, transportIso, Scheme.Modules.pullbackCongr, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom,
     Iso.symm_inv, Iso.app_hom, Iso.app_inv, eqToIso.hom, eqToIso.inv, eqToIso_refl, Iso.refl_hom, Iso.refl_inv,
     NatTrans.comp_app, NatTrans.id_app, eqToHom_app, eqToHom_map, Functor.map_comp,
-    Category.id_comp, Category.comp_id, Category.assoc]
+    Category.id_comp, Category.assoc]
   rw [assoc_app₁_assoc T Mm N M (by simp only [Category.assoc])]
   rw [congr_left_inv_assoc hT N M (by rw [hT])]
   rw [assoc_app₂ Mm T₁ N M (by simp only [Category.assoc])]
@@ -131,7 +136,7 @@ theorem heart'' (T T₁ Mm N W : A ⟶ A) (hW : W = Mm ≫ N) (hT : T ≫ Mm = M
   have e : Φ ≪≫ (kappa T T₁ Mm hT).app ((Scheme.Modules.pullback N).obj M) =
       (Scheme.Modules.pullback Mm).mapIso (transportIso hx₁ M).symm := by
     apply Iso.ext
-    simp only [Φ, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Category.assoc]
+    simp only [Φ, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Category.assoc]
     exact heart T T₁ Mm N W hW hT hx₁ hx M
   have := congrArg Iso.inv e
   simp only [Φ, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Iso.app_inv, Category.assoc] at this
@@ -206,5 +211,4 @@ theorem solution
     (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
     (n m : ℕ) (hnm : ((n * m : ℕ) : k) ≠ 0) (P Q : L.AlgPoints hc k) (hP : (n * m) • P = 0) (hQ : n • Q = 0) (c : k)
     (h₁ : IsLevelPairingValue f L 𝓛 n (RelativeGroupLaw.AlgPoints.toPoint (m • P)) (RelativeGroupLaw.AlgPoints.toPoint Q) c) :
-    IsLevelPairingValue f L 𝓛 (n * m) (RelativeGroupLaw.AlgPoints.toPoint P) (RelativeGroupLaw.AlgPoints.toPoint Q) c := by
-  exact RFCompatE165.compat f L hc 𝓛 n m P Q c h₁
+    IsLevelPairingValue f L 𝓛 (n * m) (RelativeGroupLaw.AlgPoints.toPoint P) (RelativeGroupLaw.AlgPoints.toPoint Q) c := RFCompatE165.compat f L hc 𝓛 n m P Q c h₁

@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ConductorDatum
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsAdelicLiftOf_exists_mem_span_fixed_padicK1_of_fixedSubmodule_padicK1_ne_bot
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsAdelicLiftOf_exists_mem_span_fixed_padicK1_of_fixedSubmodule_padicK1_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] LocalNewvector.PSCarrier.instModuleComplex LocalNewvector.PSCarrier.instAddCommGroup LocalNewvector.PSCarrier.instSMulCommClassGeneralLinearGroupFinOfNatNatPadicComplex LocalNewvector.PSCarrier.instDistribMulActionGeneralLinearGroupFinOfNatNatPadic FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalNewvector.coe_borelElem LocalNewvector.halfModulus_one LocalNewvector.borelElem_one LocalNewvector.PSCarrier.toFn_csmul LocalNewvector.PSCarrier.toFn_smul LocalNewvector.coe_borelElem_inv
 

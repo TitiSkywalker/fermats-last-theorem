@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_RingHom_finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem RingHom.finiteDimensional_adjoin_range_of_finite_of_forall_mem_range
     {R S E K : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S]

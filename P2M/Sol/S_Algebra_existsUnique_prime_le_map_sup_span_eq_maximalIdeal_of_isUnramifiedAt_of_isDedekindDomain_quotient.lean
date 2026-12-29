@@ -1,9 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_existsUnique_prime_le_map_sup_span_eq_maximalIdeal_of_isUnramifiedAt_of_isDedekindDomain_quotient_of_isLocalRing
-import Theorems.Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_existsUnique_prime_le_map_sup_span_eq_maximalIdeal_of_isUnramifiedAt_of_isDedekindDomain_quotient_of_isLocalRing
+public import Theorems.Thm_Module_free_of_isIntegrallyClosed_of_finite_of_isRegularLocalRing_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_existsUnique_prime_le_map_sup_span_eq_maximalIdeal_of_isUnramifiedAt_of_isDedekindDomain_quotient
 
 set_option autoImplicit false
@@ -37,8 +40,7 @@ theorem L3_localization
     apply IsLocalization.ringHom_ext y'.primeCompl
     simp only [IsLocalization.map_comp, ← IsScalarTower.algebraMap_eq]
   rw [this]
-  haveI : IsLocalization (y'.primeCompl.map (algebraMap A' B)) (Localization (algebraMapSubmonoid B y'.primeCompl)) := by
-    exact (Localization.isLocalization : IsLocalization (algebraMapSubmonoid B y'.primeCompl) (Localization (algebraMapSubmonoid B y'.primeCompl)))
+  haveI : IsLocalization (y'.primeCompl.map (algebraMap A' B)) (Localization (algebraMapSubmonoid B y'.primeCompl)) := (Localization.isLocalization : IsLocalization (algebraMapSubmonoid B y'.primeCompl) (Localization (algebraMapSubmonoid B y'.primeCompl)))
   exact IsLocalization.map_injective_of_injective (M := y'.primeCompl) (S := Localization.AtPrime y')
     (Q := Localization (algebraMapSubmonoid B y'.primeCompl)) (g := algebraMap A' B) hinj
 
@@ -86,7 +88,7 @@ theorem isDomain_and_isDVR_quotient_of_span_pair
     intro p hp
     rw [IsDomain.minimalPrimes_eq_singleton_bot, Set.mem_singleton_iff] at hp
     subst hp
-    simpa using ha0
+    exact ha0
 
   have hne : Ideal.span ({a} : Set R) ≠ ⊤ := by
     intro h

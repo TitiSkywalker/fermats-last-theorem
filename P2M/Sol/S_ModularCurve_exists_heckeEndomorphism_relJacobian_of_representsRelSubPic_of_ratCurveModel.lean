@@ -1,75 +1,59 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_hom_of_algHom
-import Theorems.Thm_ModularCurve_heckeAlphaBarIntegral_of_prime
-import Theorems.Thm_ModularCurve_heckeBetaBarIntegral_of_prime
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jFull_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_hom_of_algHom
+public import Theorems.Thm_ModularCurve_heckeAlphaBarIntegral_of_prime
+public import Theorems.Thm_ModularCurve_heckeBetaBarIntegral_of_prime
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jFull_modularFunctionFieldFull
 
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_pullbackMap_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_normModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_normModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_normModule_unit_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_normModule_tensor_iso
-import Theorems.Thm_AlgebraicGeometry_RelPicard_FibrewiseAlgEquivZero_ofInvertible_normModule_curveChange
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_representsRelSubPic_baseChange
-import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_of_abelianSchemePropertyBundle
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_pic0_equiv_points_of_representsRelSubPic_of_abelJacobi
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_existsUnique_hom_of_transform
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_comp_mul_eq_mul_comp_of_transform
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_AlgebraicGeometry_RelPicard_schemeHomOverComp_relativeGroupLaw_mul_endExtensionEquiv_symm
-import Definitions.Def_JacJ1_ChartAlgebra
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_rat_tensor_chartAlg_chartRing
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlg_chartRing
-import Theorems.Thm_ModularCurve_pointEquivPlace_comp_eq_restrictAlong_of_baseChange
-import Theorems.Thm_ModularCurve_exists_ofGenerator_baseChangeIso_chartPin_and_placeCompat
-import Theorems.Thm_ModularCurve_heckeOperatorBar_points_eq_comp_of_transform
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_isCurveOver_iff_exists_transcendental_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import P2M.Util
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_pullbackMap_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_normModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_normModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_normModule_unit_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_normModule_tensor_iso
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_FibrewiseAlgEquivZero_ofInvertible_normModule_curveChange
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_representsRelSubPic_baseChange
+public import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_of_abelianSchemePropertyBundle
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_pic0_equiv_points_of_representsRelSubPic_of_abelJacobi
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_existsUnique_hom_of_transform
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_comp_mul_eq_mul_comp_of_transform
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_schemeHomOverComp_relativeGroupLaw_mul_endExtensionEquiv_symm
+public import Definitions.Def_ModularCurve_FibreModel
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_rat_tensor_chartAlg_chartRing
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlg_chartRing
+public import Theorems.Thm_ModularCurve_pointEquivPlace_comp_eq_restrictAlong_of_baseChange
+public import Theorems.Thm_ModularCurve_exists_ofGenerator_baseChangeIso_chartPin_and_placeCompat
+public import Theorems.Thm_ModularCurve_heckeOperatorBar_points_eq_comp_of_transform
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_heckeEndomorphism_relJacobian_of_representsRelSubPic_of_ratCurveModel
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free SheafOfModules.isIso_ihomModelToIhom instTopologicallyFGOfFiniteType AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd
 attribute [-instance] AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder
@@ -148,7 +132,7 @@ theorem laurentBaseChange_rat (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
     laurentBaseChange ℚ F₀ = F₀ := by
   have himg : ⇑(coeffEmb ℚ) '' (F₀ : Set (LaurentSeries ℚ)) = F₀ := by
     ext x
-    simp only [Set.mem_image, coeffEmb_rat_apply, exists_eq_right, SetLike.mem_coe]
+    simp only [Set.mem_image, coeffEmb_rat_apply, exists_eq_right]
   rw [laurentBaseChange, himg]
   exact IntermediateField.adjoin_self ℚ F₀
 
@@ -275,8 +259,7 @@ section Inputs
 variable (N : ℕ) [NeZero N]
 
 theorem transcendental_jFull : Transcendental ℚ (jFull N) := fun halg =>
-  transcendental_jq (by
-    simpa using halg.algHom (SubringClass.subtype (modularFunctionFieldFull N)).toRatAlgHom)
+  transcendental_jq (halg.algHom (SubringClass.subtype (modularFunctionFieldFull N)).toRatAlgHom)
 
 scoped instance finiteDimensional_adjoin_jFull :
     FiniteDimensional ↥(IntermediateField.adjoin ℚ ({jFull N} : Set ↥(modularFunctionFieldFull N)))
@@ -673,7 +656,7 @@ theorem exists_algEquiv_tensor_of_pins
         rw [TensorProduct.tmul_add, map_add, map_add, Subalgebra.coe_add, hx, hy, map_add,
           Subalgebra.coe_add, map_add]
   have hc : c (1 ⊗ₜ b) = e₂ (Algebra.TensorProduct.cancelBaseChange R ℚ T T ↥A ((1 : T) ⊗ₜ e₁.symm b)) := by
-    simp only [c, AlgEquiv.trans_apply, Algebra.TensorProduct.congr_apply, AlgEquiv.refl_toAlgHom,
+    simp only [c, AlgEquiv.trans_apply, AlgEquiv.refl_toAlgHom,
       Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
     try rfl
   rw [hc, key, AlgEquiv.apply_symm_apply]
@@ -938,7 +921,7 @@ theorem solution
         (heckeAlphaBar (AlgebraicClosure ℚ) p (q : ℕ)) hαI
         (ModularCurve.HeckeGenQStepB.alpha0_baseChange (AlgebraicClosure ℚ) p (q : ℕ))
         M₀ (CurveModel.ofGenerator ℚ (IgusaScheme.jFull (p * (q : ℕ))) htrans₀) πα₀ hα₀ hgenα₀ Mη eηℚ heηℚ hcompatℚ (CurveModel.ofGenerator (AlgebraicClosure ℚ) (jBar (p * (q : ℕ))) htrans') eη' heη' hcompat' y x
-        (bridge πα₀ hα₀ y x (by simpa only [hπα] using hyx))
+        (bridge πα₀ hα₀ y x (by simpa only using hyx))
     have hplaceβ : ∀ (y : {pt : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ (CurveModel.ofGenerator (AlgebraicClosure ℚ) (jBar (p * (q : ℕ))) htrans').C // pt ≫ (CurveModel.ofGenerator (AlgebraicClosure ℚ) (jBar (p * (q : ℕ))) htrans').toBase = 𝟙 _})
         (x : {pt : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Mη.C // pt ≫ Mη.toBase = 𝟙 _}),
         y.1 ≫ eη' ≫ pullback.fst cY _ ≫ πβ ≫ pullback.fst c _ = x.1 ≫ eη ≫ pullback.fst c _ →

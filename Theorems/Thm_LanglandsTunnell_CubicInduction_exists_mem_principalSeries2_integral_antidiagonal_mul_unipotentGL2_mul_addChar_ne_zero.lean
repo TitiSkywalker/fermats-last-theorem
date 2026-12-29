@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_integral_antidiagonal_mul_unipotentGL2_mul_addChar_ne_zero
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_integral_antidiagonal_mul_unipotentGL2_mul_addChar_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

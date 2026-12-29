@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_P2_Artin_resHom_artinFrob_eq_artinFrob_pow_inertiaDeg
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_P2_Artin_resHom_artinFrob_eq_artinFrob_pow_inertiaDeg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

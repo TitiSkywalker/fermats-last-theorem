@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isLocalRing_cartierDual_of_surjective
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem isLocalRing_of_surjective (π : A →ₐc[k] B) (hπ : Function.Surjecti
     intro b
     obtain ⟨a, rfl⟩ := hπ b
     have := congrArg (fun χ : CartierDual k A => χ a) h
-    simpa [ι, CartierDual.mapAlgHom_apply] using this
+    simpa [ι] using this
 
   have key : ∀ φ : CartierDual k B,
       ¬ IsUnit φ ↔ ι φ ∈ IsLocalRing.maximalIdeal (CartierDual k A) := by

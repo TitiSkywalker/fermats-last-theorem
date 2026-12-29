@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_NumberField_AdelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_NumberField_AdelicHeight
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_le_adelicHeight_mul_of_mem_centreCutSiegelSet_of_isCompact
 
 set_option autoImplicit false
@@ -22,11 +28,11 @@ theorem entrySq_pos (g : GL (Fin 2) K) : 0 < entrySq (g : Matrix (Fin 2) (Fin 2)
   have h := rowNormSq_pos g
   unfold rowNormSq at h
   unfold entrySq
-  nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖, sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖]
+  linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖, sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖]
 
 private theorem cs_two (a b c d : ℝ) :
     (a * b + c * d) ^ 2 ≤ (a ^ 2 + c ^ 2) * (b ^ 2 + d ^ 2) := by
-  nlinarith [sq_nonneg (a * d - c * b)]
+  linarith [sq_nonneg (a * d - c * b)]
 
 private theorem norm_add_mul_sq_le (p q r s : K) :
     ‖p * q + r * s‖ ^ 2 ≤ (‖p‖ ^ 2 + ‖r‖ ^ 2) * (‖q‖ ^ 2 + ‖s‖ ^ 2) := by
@@ -40,9 +46,9 @@ private theorem norm_add_mul_sq_le (p q r s : K) :
 theorem rowNormSq_mul_le (g y : Matrix (Fin 2) (Fin 2) K) :
     rowNormSq (g * y) ≤ rowNormSq g * entrySq y := by
   have e0 : (g * y) 1 0 = g 1 0 * y 0 0 + g 1 1 * y 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have e1 : (g * y) 1 1 = g 1 0 * y 0 1 + g 1 1 * y 1 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   unfold rowNormSq entrySq
   rw [e0, e1]
   have h0 := norm_add_mul_sq_le (g 1 0) (y 0 0) (g 1 1) (y 1 0)
@@ -201,7 +207,7 @@ theorem entryMax_mul_le (a b : Matrix (Fin 2) (Fin 2) K) : entryMax (a * b) ≤ 
   have key : ∀ i j : Fin 2, ‖(a * b) i j‖ ≤ entryMax a * entryMax b := by
     intro i j
     have e : (a * b) i j = a i 0 * b 0 j + a i 1 * b 1 j := by
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
     rw [e]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [norm_mul]

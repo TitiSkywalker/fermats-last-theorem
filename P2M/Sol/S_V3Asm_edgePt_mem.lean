@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSite
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_specializes_crossing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSite
+public import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_specializes_crossing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3Asm_edgePt_mem
 
 set_option autoImplicit false
@@ -301,7 +306,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (𝔛 : ModularCurve.DRModelPackage p)
       rw [hpos]; exact inl0_mem hd
     · have hpos : DRResolvedModelPackage.chainPos (V3Asm.width p 𝔛 O κ toκ hϖ H) n d =
           Sum.inr ⟨n, ⟨(d : ℕ) - 1, by omega⟩⟩ := by
-        simp [ModularCurve.DRResolvedModelPackage.chainPos, hd, d.2]
+        simp [ModularCurve.DRResolvedModelPackage.chainPos, hd]
       rw [hpos]; exact inr_mem ⟨(d : ℕ) - 1, by omega⟩ (Or.inr (by simp only; omega))
   · by_cases hd : (d : ℕ) + 1 < V3Asm.width p 𝔛 O κ toκ hϖ H n
     · have hpos : DRResolvedModelPackage.chainPos (V3Asm.width p 𝔛 O κ toκ hϖ H) n ((d : ℕ) + 1) =

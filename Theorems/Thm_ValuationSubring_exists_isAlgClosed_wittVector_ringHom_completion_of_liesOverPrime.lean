@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_isAlgClosed_wittVector_ringHom_completion_of_liesOverPrime
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_isAlgClosed_wittVector_ringHom_completion_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ValuationSubring.mulSemiringActionWithVal ValuationSubring.mulSemiringActionCompletion ValuationSubring.uniformContinuousConstSMul_withVal ValuationSubring.charZero_completion
 attribute [-simp] ValuationSubring.ratCast_mem_ratClosure ValuationSubring.intCast_mem_ratClosure ValuationSubring.natCast_mem_ratClosure
 

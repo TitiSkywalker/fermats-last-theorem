@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Fricke
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodTransfer
-import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
-import Theorems.Thm_ModularCurve_CupPairing_pair_comp_eq_of_conjRel
-import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Fricke
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodTransfer
+public import Definitions.Def_ModularCurve_CupPairing
+public import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
+public import Theorems.Thm_ModularCurve_CupPairing_pair_comp_eq_of_conjRel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_pair_heckeT_eq_pair_heckeTlower_and_pair_diamondRaw_and_pair_frickeH1
 
 set_option autoImplicit false
@@ -78,7 +81,7 @@ theorem isCongruenceSubgroup_GammaH : IsCongruenceSubgroup (GammaH N H) := by
   refine mem_GammaH_iff.mpr ⟨h0, ?_⟩
   have : gamma0Units N ⟨A, h0⟩ = 1 := by
     apply Units.ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]; exact one_mem H
 
@@ -168,7 +171,7 @@ theorem conjUpperMat_conjLowerMat (d : ℕ) [NeZero d] (A : SL(2, ℤ)) (hc : (d
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjLowerMat, conjUpperMat, Int.ediv_mul_cancel hc, Int.mul_ediv_cancel _ hd]
+    simp [conjLowerMat, Int.ediv_mul_cancel hc, Int.mul_ediv_cancel _ hd]
 
 theorem conjL_mem_GL (k : GammaHUpper N H q) :
     ((conjL N H q k : GammaH N H) : SL(2, ℤ)) ∈ GL' N H q := by
@@ -258,7 +261,7 @@ theorem conjRel_congE (A : GU N H q) :
   show !![(1 : ℝ), 0; 0, (q : ℝ)] * _ = _ * !![(1 : ℝ), 0; 0, (q : ℝ)]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, conjUpperMat, hbq, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hbq, mul_comm]
 
 theorem neg_one_mem_GU_iff : (-1 : SL(2, ℤ)) ∈ GU N H q ↔ (-1 : SL(2, ℤ)) ∈ GammaH N H := by
   refine ⟨fun h => Subgroup.map_subtype_le _ h, fun h => mem_GU_iff.mpr ⟨h, ?_⟩⟩
@@ -353,7 +356,7 @@ theorem conjRel_frickeEquiv [NeZero N] (γ : GammaH N H) :
   show !![(0 : ℝ), -1; (N : ℝ), 0] * _ = _ * !![(0 : ℝ), -1; (N : ℝ), 0]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, frickeMat, hcN, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hcN, mul_comm]
 
 theorem frickeH1_eq_comp [NeZero N] (φ : H1 N H ℚ) :
     frickeH1 N H ℚ φ = φ.comp (MonoidHom.toAdditive (frickeEquiv N H).toMonoidHom) :=

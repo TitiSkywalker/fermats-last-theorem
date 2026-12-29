@@ -1,35 +1,27 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_whittaker_mul_principalSeries2_antidiagonal2_mul_row_mul_cpow_of_admissible_of_chamber
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_prod_enorm_row_mul_row_mul_cpow_mul_whittaker_diagOne_eq_lintegral_shear_and_integrable_of_lt_top
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_normPowChar_godementSection_abs_mem_principalSeries2_of_lt
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_whittaker_mul_principalSeries2_antidiagonal2_mul_row_mul_cpow_of_admissible_of_chamber
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_prod_enorm_row_mul_row_mul_cpow_mul_whittaker_diagOne_eq_lintegral_shear_and_integrable_of_lt_top
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_normPowChar_godementSection_abs_mem_principalSeries2_of_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_prod_row_mul_row_mul_cpow_mul_whittaker_diagOne_mul_cpow_of_chamber
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -94,7 +86,7 @@ theorem law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a
       rw [mul_assoc, hf]
   | zero => intro g; simp
   | add W₁ W₂ _ _ h₁ h₂ => intro g; simp only [Pi.add_apply, h₁ g, h₂ g]; ring
-  | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, smul_eq_mul, h₁ g]; ring
+  | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, h₁ g]; ring
 
 variable [TopologicalSpace G] [ContinuousMul G]
 
@@ -152,7 +144,7 @@ theorem coe_modulus_eq_norm (x : F) : ((modulus x : NNReal) : ℝ) = ‖x‖ := 
 theorem row_one_antidiagonal2_mul (h : G2) :
     ((antidiagonal2 p * h : G2) : Matrix (Fin 2) (Fin 2) F) 1 = (h : Matrix (Fin 2) (Fin 2) F) 0 := by
   funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, antidiagonal2_coe]
+  simp [Units.val_mul, Matrix.mul_apply, antidiagonal2_coe]
 
 theorem norm_det_antidiagonal2_mul (h : G2) :
     ‖((Matrix.GeneralLinearGroup.det (antidiagonal2 p * h) : Fˣ) : F)‖ =
@@ -168,7 +160,7 @@ theorem enorm_integral_ofReal_eq {α : Type*} [MeasurableSpace α] (μ : Measure
     ‖∫ x, ((G x : ℝ) : ℂ) ∂μ‖ₑ = ∫⁻ x, ENNReal.ofReal (G x) ∂μ := by
   have hGr : Integrable G μ := by
     have := hGi.re
-    simpa using this
+    exact this
   have h1 : ∫ x, ((G x : ℝ) : ℂ) ∂μ = ((∫ x, G x ∂μ : ℝ) : ℂ) := integral_ofReal
   rw [h1, ← ofReal_norm, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (integral_nonneg hG)]
   exact ofReal_integral_eq_lintegral_ofReal hGr (Filter.Eventually.of_forall hG)

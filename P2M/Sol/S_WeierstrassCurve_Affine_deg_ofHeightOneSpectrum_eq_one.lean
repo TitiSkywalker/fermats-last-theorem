@@ -1,10 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_EllipticCurve_FunctionFieldPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_EllipticCurve_FunctionFieldPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_deg_ofHeightOneSpectrum_eq_one
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 

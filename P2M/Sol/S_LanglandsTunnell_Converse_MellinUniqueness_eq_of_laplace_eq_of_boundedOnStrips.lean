@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_HonestLDatum
+public import Mathlib.Analysis.Fourier.Inversion
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_of_laplace_eq_of_boundedOnStrips
 
 set_option autoImplicit false
@@ -193,7 +199,7 @@ private theorem luqLine {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hsupp : 
   rw [hφc.fourier_fourierInv_eq hφi hint1] at key'
   have hR : (fun x : ℝ => G x * φ x) = fun x : ℝ => ((ψ x : ℝ) : ℂ) * g x := by
     funext x
-    simp only [hGdef, hφdef]
+    simp only [hφdef]
     have : cexp ((σ : ℂ) * (x : ℂ)) * cexp (-((σ : ℂ) * (x : ℂ))) = 1 := by
       rw [← Complex.exp_add, add_neg_cancel, Complex.exp_zero]
     calc g x * cexp ((σ : ℂ) * (x : ℂ)) * (cexp (-((σ : ℂ) * (x : ℂ))) * ((ψ x : ℝ) : ℂ))
@@ -205,7 +211,7 @@ private theorem luqLine {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hsupp : 
     rw [Real.fourier_real_eq_integral_exp_smul, ← (h (σ - 2 * π * ξ * I) (by simp)).2]
     congr 1
     ext v
-    simp only [hGdef, smul_eq_mul]
+    simp only [smul_eq_mul]
     rw [mul_left_comm, ← Complex.exp_add]
     congr 2
     push_cast
@@ -263,7 +269,7 @@ private theorem luqShift (H : ℂ → ℂ) (hH : Differentiable ℂ H) (σ₁ σ
     intro Y
     have h := Complex.integral_boundary_rect_eq_zero_of_differentiableOn H ⟨σ₂, -Y⟩ ⟨σ₁, Y⟩
       hH.differentiableOn
-    simp only [smul_eq_mul] at h
+    simp only at h
     push_cast at h ⊢
     linear_combination h
   have hlhs : Tendsto (fun Y : ℝ => I * (∫ y : ℝ in -Y..Y, H (σ₁ + y * I)) -

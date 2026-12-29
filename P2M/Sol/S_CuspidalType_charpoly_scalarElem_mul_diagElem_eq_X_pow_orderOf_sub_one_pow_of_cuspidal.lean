@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_charpoly_scalarElem_mul_diagElem_eq_X_pow_orderOf_sub_one_pow_of_cuspidal
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem charmatrix_blockDiagonal {R : Type*} [CommRing R] {m o : Type*} [Fintype
   · subst hk
     by_cases hij : i = j
     · subst hij; simp
-    · simp [hij]
+    · simp
   · simp [hk]
 
 theorem charpoly_blockDiagonal {R : Type*} [CommRing R] {m o : Type*} [Fintype m] [DecidableEq m]
@@ -83,13 +89,13 @@ theorem charpoly_permMat (g : G) (hg : orderOf g = Fintype.card G) :
     have h := congrFun (congrFun hr0 (g ^ i)) 1
     rw [aeval_eq_sum_range' hdeg, Matrix.sum_apply, Matrix.zero_apply,
       Finset.sum_eq_single i] at h
-    · simpa [Matrix.smul_apply, hP, permMat_pow, permMat_apply] using h
+    · simpa [hP, permMat_pow, permMat_apply] using h
     · intro k hk hki
       rw [Finset.mem_range] at hk
       have hne : g ^ i ≠ g ^ k := by
         intro hgk
         exact hki ((pow_injOn_Iio_orderOf (hg ▸ hk) (hg ▸ hi)) hgk.symm)
-      simp [Matrix.smul_apply, hP, permMat_pow, permMat_apply, hne]
+      simp [hP, permMat_pow, permMat_apply, hne]
     · intro h; exact absurd (Finset.mem_range.mpr hi) h
   have hrz : r = 0 := by
     ext i

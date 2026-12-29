@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_TameCharacter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_inertia_eigenvector_tameCharacter_pow_map_of_forall_eq_pow
 
 set_option autoImplicit false
@@ -74,7 +79,7 @@ theorem solution
         ((ρ σ).val.map φ).mulVec (φ ∘ v) = φ ∘ ((ρ σ).val.mulVec v) := by
       intro σ; funext i; exact (RingHom.map_mulVec φ (ρ σ).val v i).symm
     have hsm : ∀ c : IsLocalRing.ResidueField P, φ ∘ (c • v) = φ c • (φ ∘ v) := by
-      intro c; funext i; simp [Pi.smul_apply, smul_eq_mul, map_mul]
+      intro c; funext i; simp [Pi.smul_apply, map_mul]
     have hω : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
         P.tameCharacter π σ ^ p ^ 2 = P.tameCharacter π σ := tameCharacter_pow_sq p P π hπ
     rcases pow_prime_pow_dichotomy (R := IsLocalRing.ResidueField P) p j with hj | hj

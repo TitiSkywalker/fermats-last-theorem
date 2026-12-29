@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_ModularCurve_JLinePlacesBar
-import Definitions.Def_HahnSeries_RamificationBound
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_AlgebraicCurve_Place_ord_dvd_of_forall_hahnSeries_embedding_hasRamBound
-import Theorems.Thm_ModularCurve_ModularPolynomialData_hasRamBound_two_of_isRoot_at_1728_of_odd
-import Theorems.Thm_ModularCurve_ModularPolynomialData_hasRamBound_three_of_isRoot_at_zero_of_odd
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_HahnSeries_mem_puiseuxRamSubfield_iff
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_ModularCurve_JLinePlacesBar
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Theorems.Thm_AlgebraicCurve_Place_ord_dvd_of_forall_hahnSeries_embedding_hasRamBound
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_hasRamBound_two_of_isRoot_at_1728_of_odd
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_hasRamBound_three_of_isRoot_at_zero_of_odd
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_jBar_dvd_three_of_odd
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec
@@ -139,7 +141,7 @@ theorem hasRamBound_of_one' {e : ℕ} (he : 0 < e) {y : HahnSeries ℚ (Algebrai
   intro g hg
   obtain ⟨k, hk⟩ := hy hg
   refine ⟨k * e, ?_⟩
-  simp only [Nat.cast_one, div_one] at hk
+  simp only [Nat.cast_one] at hk
   have he' : (e : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr he.ne'
   rw [← hk]; push_cast; field_simp
 
@@ -176,7 +178,7 @@ theorem forall_hasRamBound_of_roots (data : ModularPolynomialData N) (c : Algebr
     have h := (Polynomial.hom_eval₂ data.Φ
       (Polynomial.eval₂RingHom (Int.castRingHom ↥(modularFunctionFieldBar N)) (jb N)) ψ.toRingHom (jNb N)).symm
     rw [eval₂_Phi_jb_jNb N data, map_zero] at h
-    simpa using h
+    exact h
   have htop := ModularCurve.adjoin_jBar_jNBar_eq_top (AlgebraicClosure ℚ) N
   have hle : (⊤ : IntermediateField (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) ≤ T := by
     rw [← htop, IntermediateField.adjoin_le_iff]
@@ -224,5 +226,4 @@ end
 theorem solution (N : ℕ) [NeZero N] (hN : Odd N)
     (v : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N))
     (hpos : 0 < v.ord (ModularCurve.jBar N)) :
-    v.ord (ModularCurve.jBar N) ∣ 3 := by
-  exact S12U.ord_jb_dvd_three N hN v hpos
+    v.ord (ModularCurve.jBar N) ∣ 3 := S12U.ord_jb_dvd_three N hN v hpos

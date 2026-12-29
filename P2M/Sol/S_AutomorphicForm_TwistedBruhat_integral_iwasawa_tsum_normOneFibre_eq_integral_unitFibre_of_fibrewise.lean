@@ -1,24 +1,24 @@
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_finsum_fibre_eq_unitFibre_diagOne_inv_mul_and_unitFibre_unipotent_mul_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_finsum_fibre_eq_unitFibre_diagOne_inv_mul_and_unitFibre_unipotent_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_integral_iwasawa_tsum_normOneFibre_eq_integral_unitFibre_of_fibrewise
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -230,7 +230,7 @@ theorem diagOne_inv_mul_unipotentGL2 {A : Type*} [CommRing A] (u : Aˣ) (q : A) 
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Matrix.mul_apply,
     Fin.sum_univ_two, Fin.sum_univ_two, diagOne_coe_apply, diagOne_coe_apply, diagOne_coe_apply, diagOne_coe_apply,
     unipotentGL2_coe, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [mul_comm]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_mul_word (l : L) (x : AdeleRing (𝓞 L) L) (t : (AdeleRing (𝓞 L) L)ˣ) (k : adelicMaximalCompact L) :
     globalPoints (𝓞 L) L (unipotentGL2 l) * (unipotentGL2 x * diagOne t * (k : AdelicGL2 (𝓞 L) L)) =
@@ -492,7 +492,7 @@ theorem isAddFundamentalDomain_smul (e : Lˣ) {X : Set (AdeleRing (𝓞 L) L)}
   rw [← hfimg]
   refine hX.image_of_equiv f ?_ (prinMul L e) fun g x => ?_
   · have hsymm : (f.symm : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = fun q => (pE L e) • q := by
-      funext q; simp [hf, MulAction.toPerm_symm_apply, inv_inv]
+      funext q; simp [hf, MulAction.toPerm_symm_apply]
     rw [hsymm]
     exact (measurePreserving_smul_of_distribHaarChar_eq_one (distribHaarChar_pE L e)).quasiMeasurePreserving
   · show (((pE L e)⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) * (algebraMap L _ (e : L) * (g : AdeleRing (𝓞 L) L) + x) =
@@ -578,7 +578,7 @@ theorem existsUnique_coset (γ : ΓL L) :
         (AdeleRing (𝓞 L) L)ˣ) = pE L ((eOf K L σ hgen a)⁻¹ * ℓ) := by
     intro a
     show (Eid K L σ hgen a)⁻¹ * pE L ℓ = pE L ((eOf K L σ hgen a)⁻¹ * ℓ)
-    simp only [Eid, pE, map_mul, map_inv]
+    simp only [Eid, map_mul, map_inv]
   have hiff : ∀ a : N1 K L, pE L ((eOf K L σ hgen a)⁻¹ * ℓ) ∈ ΓK K L ↔
       ∃ κ : Kˣ, (eOf K L σ hgen a)⁻¹ * ℓ = Units.map (algebraMap K L : K →* L) κ := by
     intro a

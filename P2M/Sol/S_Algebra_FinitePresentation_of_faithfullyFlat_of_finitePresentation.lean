@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 
 set_option autoImplicit false
@@ -96,7 +100,7 @@ lemma ker_includeRight_le_map (h : Function.Surjective (algebraMap A' A)) :
   | tmul q b' =>
     rw [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, Submodule.subtype_apply, Algebra.smul_def]
     refine Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_)
-    simpa [g, RingHom.mem_ker] using q.2
+    simpa [g] using q.2
   | add x y hx hy => rw [map_add, map_add]; exact Ideal.add_mem _ hx hy
 
 lemma exists_fg_le_of_le_map {S : Type*} [CommRing S] (φ : A' →+* S) (I : Ideal A') (N : Ideal S)
@@ -159,7 +163,7 @@ lemma θ_injective (h : Function.Surjective (algebraMap A' A)) (J : Ideal A')
     change (1 : A' ⧸ J) ⊗ₜ[A'] (algebraMap A' B' a) = 0
     rw [Algebra.algebraMap_eq_smul_one, ← TensorProduct.smul_tmul, Algebra.smul_def, mul_one,
       Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.mpr ha, TensorProduct.zero_tmul]
-  simpa [RingHom.mem_ker] using this hb
+  simpa using this hb
 
 lemma θ_smul_eq_zero (J : Ideal A') (hJ : J ≤ RingHom.ker (algebraMap A' A)) (a : A')
     (ha : algebraMap A' A a = 0) (x : (A' ⧸ J) ⊗[A'] B') :
@@ -195,7 +199,7 @@ theorem ker_fg_of_faithfullyFlat_baseChange (h : Function.Surjective (algebraMap
     congr 1
     ext b
     simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.algebraMap_apply,
-      Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
+      TensorProduct.smul_tmul]
   have h𝔞A : 𝔞.map (algebraMap A' A) = ⊤ := by
     by_contra hne
     obtain ⟨𝔪, h𝔪, hle⟩ := Ideal.exists_le_maximal _ hne
@@ -209,7 +213,7 @@ theorem ker_fg_of_faithfullyFlat_baseChange (h : Function.Surjective (algebraMap
 
   set J : Ideal A' := J₁ ⊔ Ideal.span {y} with hJdef
   have hJQ : J ≤ Q := sup_le hJ₁Q ((Ideal.span_singleton_le_iff_mem _).mpr hyQ)
-  have hJfg : J.FG := Submodule.FG.sup hJ₁fg ⟨{y}, by simp [J]⟩
+  have hJfg : J.FG := Submodule.FG.sup hJ₁fg ⟨{y}, by simp⟩
   haveI : Module.FaithfullyFlat (A' ⧸ J) ((A' ⧸ J) ⊗[A'] B') := by
     refine faithfullyFlat_baseChange_of_map_eq_top 𝔞 (fun p hp ↦ (h𝔞 p).mpr hp) (A' ⧸ J) ?_
     rw [Ideal.eq_top_iff_one]
@@ -257,7 +261,7 @@ theorem ker_fg_of_faithfullyFlat_baseChange (h : Function.Surjective (algebraMap
     have hmem : Ideal.Quotient.mk J q ∈ QJ := by
       rw [RingHom.mem_ker]
       rw [hQdef, RingHom.mem_ker] at hq
-      simpa [πJ, RingHom.mem_ker] using hq
+      simpa [πJ] using hq
     have := hQJ0.elim ⟨_, hmem⟩ ⟨0, QJ.zero_mem⟩
     exact congrArg Subtype.val this
   rw [le_antisymm hQJ hJQ] at *
@@ -289,7 +293,7 @@ theorem coeff_mem_of_coeffSet_subset (E : Subalgebra R A) (g : MvPolynomial σ A
   classical
   by_cases hm : m ∈ g.support
   · apply h
-    simp only [coeffSet, Finset.coe_image, Set.mem_image, Finset.mem_coe]
+    simp only [coeffSet, Finset.coe_image, Finset.mem_coe]
     exact ⟨m, hm, rfl⟩
   · rw [MvPolynomial.notMem_support_iff.mp hm]
     exact zero_mem E
@@ -310,7 +314,7 @@ theorem algebraTensorAlgEquiv_comp_includeRight :
       = MvPolynomial.map (algebraMap R₀ A) := by
   apply RingHom.ext
   intro p
-  simp [Algebra.TensorProduct.includeRight_apply]
+  simp
 
 theorem ker_eq_map_map (hJ : J₀.map (MvPolynomial.map (algebraMap R₀ A)) = RingHom.ker f) :
     RingHom.ker f = (J₀.map (Algebra.TensorProduct.includeRight (R := R₀) (A := A))).map
@@ -343,7 +347,7 @@ theorem map_span_range_lift {n : ℕ} (tk : Finset (MvPolynomial (Fin n) A))
   rw [Ideal.map_span, ← Set.range_comp]
   congr 1
   ext g
-  simp only [Set.mem_range, Function.comp_apply, Finset.mem_coe]
+  simp only [Set.mem_range, Function.comp_apply]
   constructor
   · rintro ⟨g', rfl⟩
     rw [hg₀]
@@ -497,8 +501,7 @@ theorem ker_fg_of_surjective (P : Type*) (A : Type*) (B : Type*) [CommRing P] [C
   haveI : IsNoetherianRing R₀ := Algebra.FiniteType.isNoetherianRing ℤ R₀
   have hcoef : ∀ g : tk, ∀ m, (gl g).coeff m ∈ R₀ := fun g ↦
     coeff_mem_of_coeffSet_subset R₀ (gl g) fun a ha ↦ Algebra.subset_adjoin (by
-      simp only [c, Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.mem_iUnion,
-        Finset.mem_coe]
+      simp only [c, Finset.coe_biUnion, Finset.coe_univ, Set.mem_univ, Set.iUnion_true, Set.mem_iUnion]
       exact ⟨g, ha⟩)
   choose g₀ hg₀ using fun g : tk ↦ exists_map_eq_of_coeff_mem R₀ (gl g) (hcoef g)
   have hg₀A : ∀ g : tk, MvPolynomial.map (algebraMap R₀ A) (g₀ g) = g := fun g ↦ by

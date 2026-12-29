@@ -1,24 +1,23 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_exists_pointHom_comp_eq_of_ker_le_of_isCentred
-import Theorems.Thm_WeierstrassCurve_exists_veluFunctionFieldHom_pointMapOfPushforward_ker_eq_zmultiples
-import Theorems.Thm_WeierstrassCurve_Affine_natCard_ker_pointMapOfPushforward_eq_finrankAlong
-import Theorems.Thm_WeierstrassCurve_Affine_pointMapOfPushforward_surjective
-import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_IsogenyEndDatum_exists_pointEnd_eq_of_mem_isogenyEndSubring
-import Theorems.Thm_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange
-import Theorems.Thm_WeierstrassCurve_Affine_exists_genusOnePlaceGate_isCentred_and_abelTheorem
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
-import Theorems.Thm_AlgebraicCurve_finiteAlong_comp
-import Theorems.Thm_AlgebraicCurve_finiteAlong_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_exists_pointHom_comp_eq_of_ker_le_of_isCentred
+public import Theorems.Thm_WeierstrassCurve_exists_veluFunctionFieldHom_pointMapOfPushforward_ker_eq_zmultiples
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_IsogenyEndDatum_exists_pointEnd_eq_of_mem_isogenyEndSubring
+public import Theorems.Thm_WeierstrassCurve_nonempty_functionField_algEquiv_of_variableChange
+public import Theorems.Thm_WeierstrassCurve_Affine_exists_genusOnePlaceGate_isCentred_and_abelTheorem
+public import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
+public import Theorems.Thm_AlgebraicCurve_finiteAlong_comp
+public import Theorems.Thm_AlgebraicCurve_finiteAlong_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_zmultiples_eq_of_veluQuotient_j_eq_of_forall_pointEnd_eq_zsmul
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply
@@ -146,7 +145,7 @@ theorem charZero_addMonoidEnd_point : CharZero (AddMonoid.End W.Point) := by
   have h1 := hcard n dvd_rfl hn0
   have h2 := hcard (2 * n) (dvd_mul_left n 2) (by omega)
   have h3 : n ^ 2 = (2 * n) ^ 2 := h1.symm.trans h2
-  have h4 : 3 * n ^ 2 = 0 := by nlinarith
+  have h4 : 3 * n ^ 2 = 0 := by linarith
   have h5 : n = 0 := by
     have : n ^ 2 = 0 := by omega
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp this
@@ -182,7 +181,7 @@ theorem kw_point_infinite : Infinite W.Point := by
   have h1 := hcard N dvd_rfl hNpos.ne'
   have h2 := hcard (2 * N) (dvd_mul_left N 2) (by omega)
   have h3 : N ^ 2 = (2 * N) ^ 2 := h1.symm.trans h2
-  have h4 : N ^ 2 = 0 := by nlinarith
+  have h4 : N ^ 2 = 0 := by linarith
   exact hNpos.ne' (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h4)
 
 variable {W} in

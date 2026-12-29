@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 
@@ -148,7 +154,7 @@ theorem exists_ringKrullDim_eq_natCast [IsNoetherianRing R] [IsLocalRing R] :
   | bot => exact absurd hd h2
   | coe d =>
     cases d with
-    | top => exact absurd hd (by simpa using h1)
+    | top => exact absurd hd (h1)
     | coe d => exact ⟨d, rfl⟩
 
 theorem isRegularLocalRing_quotient_and_ringKrullDim_succ_eq [IsRegularLocalRing R]

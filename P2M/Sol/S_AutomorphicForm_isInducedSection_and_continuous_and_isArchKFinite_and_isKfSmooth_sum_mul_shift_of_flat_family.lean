@@ -1,29 +1,26 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_AutomorphicForm_etaFst_etaSnd_mul_normPowChar_eq_shift
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_AutomorphicForm_etaFst_etaSnd_mul_normPowChar_eq_shift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInducedSection_and_continuous_and_isArchKFinite_and_isKfSmooth_sum_mul_shift_of_flat_family
 
 set_option autoImplicit false
@@ -132,7 +129,7 @@ theorem solution
       intro j x
       have h2 := MulAction.mem_stabilizer_iff.mp (hk j)
       have h3 := congrArg (fun F : RightTranslationFn (AdelicGL2 (𝓞 K) K) ℂ => F.toFun x) h2
-      simp only [Subgroup.smul_def, RightTranslationFn.toFun_smul] at h3
+      simp only [Subgroup.smul_def] at h3
       exact h3
     rw [MulAction.mem_stabilizer_iff]
     refine RightTranslationFn.ext fun x => ?_

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_kaehlerRankOne_of_transcendental
 
 set_option autoImplicit false
@@ -69,5 +75,4 @@ theorem solution
     {K F : Type*} [Field K] [Field F] [Algebra K F]
     {x : F} (htr : Transcendental K x)
     (hsep : Algebra.IsSeparable (IntermediateField.adjoin K ({x} : Set F)) F) :
-    Module.Free F Ω[F⁄K] ∧ Module.finrank F Ω[F⁄K] = 1 := by
-  exact S12Kaehler.kaehlerRankOne_of_transcendental htr hsep
+    Module.Free F Ω[F⁄K] ∧ Module.finrank F Ω[F⁄K] = 1 := S12Kaehler.kaehlerRankOne_of_transcendental htr hsep

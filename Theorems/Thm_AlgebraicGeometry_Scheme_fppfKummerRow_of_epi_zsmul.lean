@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_fppfKummerRow_of_epi_zsmul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_fppfKummerRow_of_epi_zsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
 

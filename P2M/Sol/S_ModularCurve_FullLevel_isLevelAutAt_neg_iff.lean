@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_isLevelAutAt_neg_iff
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem slash_neg_of_odd {k : ℤ} (hk : Odd k) (F : ℍ → ℂ) (A : GL (Fin 2
     UpperHalfPlane.σ_neg, UpperHalfPlane.denom_neg, hk.neg.neg_zpow]
   have hdet : (-A).det = A.det := by
     ext
-    simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_neg]
+    simp [Matrix.det_neg]
   rw [hdet]
   ring
 
@@ -39,7 +45,7 @@ theorem conjElemN_neg (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) :
   intro i j
   simp only [ModularCurve.FullLevel.conjElemN, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Units.val_neg,
     Matrix.neg_apply, Matrix.SpecialLinearGroup.coe_neg, Int.cast_neg]
-  fin_cases i <;> fin_cases j <;> simp [neg_div, mul_neg]
+  fin_cases i <;> fin_cases j <;> simp [neg_div]
 
 theorem one_mem_strictPeriods (N₀ : ℕ) (H : Subgroup (ZMod N₀)ˣ) :
     (1 : ℝ) ∈ ((CohCarrier.GammaH N₀ H : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by

@@ -1,16 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_natCard_setOf_exists_quotientMk_stabilizer_localBox_eq_eq_succ
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_natCard_setOf_exists_quotientMk_stabilizer_localBox_eq_eq_succ
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_natCard_setOf_exists_mem_primeHeckeSet_quotientMk_eq_eq_succ_of_prime
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -178,7 +177,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -447,7 +446,7 @@ theorem natCard_eq_natCard_local {R : Submodule ℤ ℍ[ℚ, a, b]} (hRo : Quate
         (QuotientGroup.mk g : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ ⧸
           MulAction.stabilizer (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ ((Submodule.localBox R v : AddSubgroup (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)) : Set (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ))) = c} := by
     ext c
-    simp only [locT, Set.mem_setOf_eq, Set.mem_image, and_assoc]
+    simp only [locT, Set.mem_setOf_eq, Set.mem_image]
   rw [h2] at e2
   exact e1.symm.trans ((ncard_eq_ncard_local hRo hq hqv).trans e2)
 

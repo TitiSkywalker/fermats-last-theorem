@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -63,8 +69,7 @@ lemma pullbackLocalSection_app {L' : Y.Modules} (θ : L ⟶ L') (s : Γ(L, U)) :
     pullbackLocalSection φ (θ.app U s) = ((Modules.pullback φ).map θ).app (φ ⁻¹ᵁ U) (pullbackLocalSection φ s) := by
   have h := congrArg (fun k => Scheme.Modules.Hom.app k U s)
     ((Modules.pullbackPushforwardAdjunction φ).unit.naturality θ)
-  simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app,
-    CategoryTheory.comp_apply] at h
+  simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app] at h
   exact h
 
 lemma app_pullbackLocalSection {N : X.Modules} (g : (Modules.pullback φ).obj L ⟶ N) (s : Γ(L, U)) :
@@ -86,7 +91,7 @@ lemma counit_app_pullbackLocalSection {N : X.Modules} {U : Y.Opens} (n : Γ((Mod
       (n : Γ(N, φ ⁻¹ᵁ U)) := by
   have h := congrArg (fun k => Scheme.Modules.Hom.app k U n)
     ((Modules.pullbackPushforwardAdjunction φ).right_triangle_components N)
-  simp only [Functor.id_obj, Functor.comp_obj, Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app,
+  simp only [Functor.id_obj, Functor.comp_obj, Scheme.Modules.Hom.id_app,
     CategoryTheory.comp_apply, CategoryTheory.id_apply] at h
   exact h
 

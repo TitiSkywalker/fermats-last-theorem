@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_traceIntegralAlong_of_separableAlong
 
 set_option autoImplicit false

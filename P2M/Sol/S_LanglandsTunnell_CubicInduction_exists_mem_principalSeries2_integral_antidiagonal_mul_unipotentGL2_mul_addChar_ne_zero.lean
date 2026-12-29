@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_integral_antidiagonal_mul_unipotentGL2_mul_addChar_ne_zero
 
@@ -108,7 +112,7 @@ theorem weyl_upper_mul_diagonal2 (y : F) (t : Fˣ) :
   rw [Units.val_mul, coe_weyl_upper, Units.val_mul, coe_weyl_upper, diagonal2_coe', diagonal2_coe',
     Matrix.mul_fin_two, Matrix.mul_fin_two]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [mul_comm]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem isLocallyConstant_char (η : Fˣ →* ℂˣ) {c : ℕ} (hη : ∀ u ∈ higherUnitsAt ℚ p c, η u = 1) :
     IsLocallyConstant η := by
@@ -166,10 +170,8 @@ theorem cellSection2_weyl_upper (y : F) :
       true_and]
   by_cases hy : Valued.v y ≤ 1
   · rw [if_pos hy, cellSection2, Set.indicator_of_mem (hmem.mpr hy)]
-    have h0 : charExt (χ 0) (-1 : F) = ((χ 0 (-1) : ℂˣ) : ℂ) := by
-      simpa using charExt_coe_units (χ 0) (-1)
-    have h1 : charExt (χ 1) (1 : F) = ((χ 1 1 : ℂˣ) : ℂ) := by
-      simpa using charExt_coe_units (χ 1) 1
+    have h0 : charExt (χ 0) (-1 : F) = ((χ 0 (-1) : ℂˣ) : ℂ) := charExt_coe_units (χ 0) (-1)
+    have h1 : charExt (χ 1) (1 : F) = ((χ 1 1 : ℂˣ) : ℂ) := charExt_coe_units (χ 1) 1
     simp only [cellValue2, hdet, hcorner, div_one, h0, h1, map_one, Units.val_one, norm_neg, norm_one,
       Real.sqrt_one, Complex.ofReal_one, mul_one]
   · rw [if_neg hy, cellSection2, Set.indicator_of_notMem (fun h => hy (hmem.mp h))]

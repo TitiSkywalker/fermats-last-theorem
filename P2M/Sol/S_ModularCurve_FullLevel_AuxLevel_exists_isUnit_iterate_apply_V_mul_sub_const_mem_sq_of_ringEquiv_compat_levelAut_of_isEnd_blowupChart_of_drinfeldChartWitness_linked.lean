@@ -1,22 +1,27 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_isUnit_iterate_apply_V_mul_sub_const_mem_sq_of_ringEquiv_compat_levelAut_of_isEnd_blowupChart_of_drinfeldChartWitness_linked
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -553,7 +558,7 @@ theorem solution
       obtain ⟨w, hw⟩ := hu.exists_right_inv
       have hw' : x * (w : ↥K) = 1 := by
         have := congrArg (fun z : ↥V => (z : ↥K)) hw
-        simpa using this
+        exact this
       have hx0 : x ≠ 0 := fun h0 => by rw [h0, zero_mul] at hw'; exact zero_ne_one hw'
       refine ⟨hx0, ?_⟩
       have : (w : ↥K) = x⁻¹ := eq_inv_of_mul_eq_one_right hw'
@@ -572,7 +577,7 @@ theorem solution
     · rw [← map_inv₀]; exact hτkW k _
   have hpresk : ∀ k : ℕ, ∀ a : ↥K, a ∈ (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) → (τ₀ ^ k) a ∈ (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) := by
     intro k; induction k with
-    | zero => intro a ha; simpa using ha
+    | zero => intro a ha; exact ha
     | succ k ih => intro a ha; rw [pow_succ', AlgEquiv.mul_apply]; exact hEQfin γ₀ hγ₀M τ₀ hτ₀ _ (ih a ha)
 
   have hfixk : ∀ (k : ℕ) (a : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j)),
@@ -697,10 +702,10 @@ theorem solution
     have h := CongruenceSubgroup.Gamma_mem.mp hγ
     obtain ⟨h00, h01, h10, h11⟩ := h
     fin_cases ii <;> fin_cases jj
-    · simpa using hdvd1 _ h00
+    · exact hdvd1 _ h00
     · simpa using hdvd0 _ h01
     · simpa using hdvd0 _ h10
-    · simpa using hdvd1 _ h11
+    · exact hdvd1 _ h11
 
   have hXmem : ∀ ii : Fin 2, mkS (MvPowerSeries.X ii) ∈ (Ideal.span {mkS (MvPowerSeries.C (σ₁ ϖ)), mkS (MvPowerSeries.X 0), mkS (MvPowerSeries.X 1)}) := by
     intro ii; fin_cases ii

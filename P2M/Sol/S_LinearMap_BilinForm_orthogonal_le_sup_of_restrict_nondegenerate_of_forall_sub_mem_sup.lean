@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_BilinForm_orthogonal_le_sup_of_restrict_nondegenerate_of_forall_sub_mem_sup
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
 
   have hρinv : ∀ (γ : Γ) (v : V), ρ γ (ρ γ⁻¹ v) = v := fun γ v => by
     have h : ρ γ * ρ γ⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
-    simpa using LinearMap.congr_fun h v
+    exact LinearMap.congr_fun h v
 
   have hWI : ∀ τ ∈ I, ∀ w ∈ Vt ⊔ Vo, ρ τ w ∈ Vt ⊔ Vo := by
     intro τ hτ w hw
@@ -79,9 +85,9 @@ theorem solution
 
   have hOLD' : (e.restrict Vo).Nondegenerate := by
     refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-    · exact Submodule.coe_eq_zero.mp (hOLD y y.2 fun y' hy' => by simpa using hy ⟨y', hy'⟩)
+    · exact Submodule.coe_eq_zero.mp (hOLD y y.2 fun y' hy' => hy ⟨y', hy'⟩)
     · exact Submodule.coe_eq_zero.mp
-        (hOLD y y.2 fun y' hy' => hrefl _ _ (by simpa using hy ⟨y', hy'⟩))
+        (hOLD y y.2 fun y' hy' => hrefl _ _ (hy ⟨y', hy'⟩))
   have hcompl : IsCompl Vo (e.orthogonal Vo) :=
     LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate hRf hOLD'
 

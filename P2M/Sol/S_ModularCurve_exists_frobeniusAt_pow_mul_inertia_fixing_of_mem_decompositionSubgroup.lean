@@ -1,14 +1,19 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.FieldTheory.Galois.Basic
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 attribute [local instance] Ideal.Quotient.field
@@ -38,10 +43,10 @@ theorem frobAuxRestrictNormalDecompStep
   have hqZ : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
   haveI hspanprime : (Ideal.span {(q : ℤ)}).IsPrime := (Ideal.span_singleton_prime hq0).mpr hqZ
   have hspanmax : (Ideal.span {(q : ℤ)}).IsMaximal :=
-    IsPrime.to_maximal_ideal (by simpa [Ideal.span_singleton_eq_bot] using hq0)
+    IsPrime.to_maximal_ideal (by simpa using hq0)
   have hspanle : Ideal.span {(q : ℤ)} ≤ Ideal.under ℤ Q := by
     rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap]
-    simpa using hqQ
+    exact hqQ
   have hunder : Ideal.under ℤ Q = Ideal.span {(q : ℤ)} :=
     (hspanmax.eq_of_le (Ideal.comap_ne_top _ hQmax.ne_top) hspanle).symm
   haveI hpmax : (Ideal.under ℤ Q).IsMaximal := hunder ▸ hspanmax
@@ -164,7 +169,7 @@ theorem frobAuxRestrictNormalDecompStep
     (⟨x, hL₀M hx⟩ : ↥M)
   have hEQ' : ((φ ^ (n : ℕ) * τ)⁻¹ * σ).restrictNormal (↥M) = 1 := hEQ
   rw [hEQ'] at h1
-  simpa using h1.symm
+  exact h1.symm
 
 theorem solution (q : ℕ) (hq : q.Prime)
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)

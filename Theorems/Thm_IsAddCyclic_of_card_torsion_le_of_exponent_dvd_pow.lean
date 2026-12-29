@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsAddCyclic.of_card_torsion_le_of_exponent_dvd_pow
     {G : Type*} [AddCommGroup G] [Finite G] {p : ℕ} (hp : p.Prime) (m : ℕ)

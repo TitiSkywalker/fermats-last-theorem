@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicTraceFin
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_diagOne_eq_diagOne_mul_archRealLiftAt_mul_centralScalar
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ theorem solution
         simp
         apply (ringEquivRealOfIsReal hw).injective
         rw [haw]
-        simp only [map_mul, map_inv₀, RingEquiv.apply_symm_apply]
+        simp only [map_mul, RingEquiv.apply_symm_apply]
         rw [show (ringEquivRealOfIsReal hw) ((archEval K w') ((adeleArch (𝓞 K) K) ↑z)) = Real.sqrt u from hzw,
           mul_assoc, Real.mul_self_sqrt hu.le]
       · show (0 : w'.Completion) = _

@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
-import P2M.Sol.S_CohCarrier_jDeg_comp_iDegP_self
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_jDeg_comp_iDegP_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

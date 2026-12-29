@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PadicComplex_TateTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PadicComplex_TateTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_isTateTrace_of_norm_sum_pow_apply_le
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ include hcyc in
 lemma isGen_pow (n : ℕ) (σ : Γ) (hσ : IsGen p Km n σ) (k : ℕ) :
     IsGen p Km (n + k) (σ ^ (p ^ k)) := by
   induction k with
-  | zero => simpa using hσ
+  | zero => exact hσ
   | succ k ih =>
       have h := hcyc (n + k) _ ih.1 ih.2
       refine ⟨?_, ?_⟩
@@ -213,7 +219,7 @@ lemma exists_forall_apply_eq_pow_apply (m : ℕ) (σ : Γ) (hσ : IsGen p Km m �
   | zero =>
       refine ⟨0, fun y hy => ?_⟩
       rw [pow_zero, AlgEquiv.one_apply]
-      exact apply_eq_of_mem_fixingSubgroup p (by simpa using hτ) hy
+      exact apply_eq_of_mem_fixingSubgroup p (hτ) hy
   | succ k ih =>
       obtain ⟨j, hj⟩ := ih
       set ρ : Γ := (σ ^ j)⁻¹ * τ with hρ
@@ -522,7 +528,7 @@ lemma norm_sub_Top_le (m : ℕ) (σ : Γ) (hσ : IsGen p Km m σ) (σ' : Γ) (h�
   induction k with
   | zero =>
       intro y hy
-      rw [Top_eq_self p m σ hσ 0 y (by simpa using hy), sub_self, norm_zero]
+      rw [Top_eq_self p m σ hσ 0 y (hy), sub_self, norm_zero]
       exact mul_nonneg (D_nonneg p c hc m 0) (norm_nonneg _)
   | succ k ih =>
       intro y hy
@@ -609,7 +615,7 @@ variable (H : Hyp p Km c C)
 def dconst (C : ℝ) : ℝ := ‖(p : ℚ_[p])‖⁻¹ * C
 
 include H in
-lemma one_le_C : 1 ≤ C := by simpa using H.prod_le 0
+lemma one_le_C : 1 ≤ C := H.prod_le 0
 
 include H in
 lemma dconst_pos : 0 < dconst p C := by
@@ -872,7 +878,7 @@ lemma isClosed_range_coe (m : ℕ) :
     ((Algebra.linearMap Ω ℂ_[p]).restrictScalars ℚ_[p]).comp (Km m).val.toLinearMap
   have hrange : (Set.range fun k : Km m => ((k : Ω) : ℂ_[p])) = (LinearMap.range L : Set ℂ_[p]) := by
     ext z
-    simp only [Set.mem_range, SetLike.mem_coe, LinearMap.mem_range]
+    simp only [Set.mem_range, LinearMap.mem_range]
     constructor
     · rintro ⟨k, rfl⟩; exact ⟨k, rfl⟩
     · rintro ⟨k, rfl⟩; exact ⟨k, rfl⟩

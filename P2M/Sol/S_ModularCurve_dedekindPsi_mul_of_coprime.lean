@@ -1,10 +1,16 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_dedekindPsi_mul_of_coprime
 
 set_option autoImplicit false
@@ -150,7 +156,7 @@ private theorem map_resLiftOuter (Φ' : Polynomial (Polynomial ℤ)) (a : K) :
         (Polynomial.mapRingHom (Int.castRingHom (Polynomial (Polynomial ℤ))))
       = Polynomial.mapRingHom (Int.castRingHom (Polynomial K)) := by
     refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-    simp [specializeAt]
+    simp
   have hX : (Polynomial.mapRingHom (specializeAt (K := K) a))
         (Polynomial.C (Polynomial.X : Polynomial (Polynomial ℤ)))
       = Polynomial.C (Polynomial.X : Polynomial K) := by
@@ -274,7 +280,7 @@ private theorem coeff_biResultant_natDegree_mul_natDegree
     (biResultant Φ Φ').coeff (Φ.natDegree * Φ'.natDegree) = 1 := by
   have h := intPoly_eq_C_of_forall_algebraicClosure_eval
     ((biResultant Φ Φ').coeff (Φ.natDegree * Φ'.natDegree)) 1 ?_
-  · simpa using h
+  · exact h
   intro a
   rw [eval₂_coeff_biResultant_eq_coeff_compositeFibrePoly hΦ a, Int.cast_one,
     ← natDegree_compositeFibrePoly hΦ hΦ' a]

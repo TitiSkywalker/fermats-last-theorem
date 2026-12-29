@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Discriminant
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.Data.Complex.Basic
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.Data.Complex.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -36,7 +42,7 @@ theorem exists_discr_eq_sq_mul_discQ (b : Module.Basis ι ℚ K) :
   have hb : (⇑b : ι → K) = Matrix.vecMul ⇑e ((e.toMatrix ⇑b).map ⇑(algebraMap ℚ K)) := by
     funext j
     rw [← e.sum_toMatrix_smul_self ⇑b j]
-    simp only [Matrix.vecMul, dotProduct, Matrix.map_apply, Algebra.smul_def]
+    simp only [Matrix.vecMul, Matrix.map_apply, Algebra.smul_def]
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   have hd : Algebra.discr ℚ ⇑b = (e.toMatrix ⇑b).det ^ 2 * discQ K := by
     conv_lhs => rw [hb]

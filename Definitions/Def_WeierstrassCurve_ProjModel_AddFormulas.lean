@@ -1,9 +1,16 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.RingTheory.Ideal.Span
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.RingTheory.Ideal.Span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_KwLRChordAddFormulas_lean
 set_option autoImplicit false
@@ -145,7 +152,7 @@ theorem kw_lrAdd_chordCubic :
   simp only [kw_lrAdd_WP₁, kw_lrAdd_WP₂, kw_lrAdd_c₂₁, kw_lrAdd_c₁₂,
     WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
     map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, rename_X, rename_C,
-    aeval_X, aeval_C, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    aeval_X, aeval_C, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, MvPolynomial.algebraMap_eq]
   ring
 
@@ -153,8 +160,7 @@ theorem kw_lrAdd_negInvariant {S : Type u} [CommRing S] [Algebra R S] (x y z : S
     aeval ![x, -y - algebraMap R S W.a₁ * x - algebraMap R S W.a₃ * z, z]
         W.toProjective.polynomial
       = aeval ![x, y, z] W.toProjective.polynomial := by
-  simp only [WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
-    map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C,
+  simp only [WeierstrassCurve.Projective.polynomial, map_add, map_sub, map_mul, map_pow, aeval_X, aeval_C,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons]
   ring
@@ -172,8 +178,7 @@ theorem kw_lrAdd_star_onCurve :
     fin_cases i <;>
       simp only [AlgHom.comp_apply, map_add, map_mul, aeval_X, Fin.isValue,
         kw_lrAdd_spec_rename, kw_lrAdd_spec_s, kw_lrAdd_spec_t,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        Matrix.head_cons, Matrix.tail_cons,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons,
         kw_lrAdd_starX, kw_lrAdd_starY, kw_lrAdd_starZ, neg_mul, ← sub_eq_add_neg] <;>
       rfl
   rw [show (aeval ![kw_lrAdd_starX W, kw_lrAdd_starY W, kw_lrAdd_starZ W]
@@ -193,7 +198,7 @@ theorem kw_lrAdd_onCurve :
           W.toProjective.polynomial := by
     have := kw_lrAdd_negInvariant W (S := P₆)
       (kw_lrAdd_starX W) (kw_lrAdd_starY W) (kw_lrAdd_starZ W)
-    simp only [kw_lrAdd_X, kw_lrAdd_Y, kw_lrAdd_Z, algebraMap_eq] at this ⊢
+    simp only [kw_lrAdd_X, kw_lrAdd_Y, algebraMap_eq] at this ⊢
     exact this
   rw [hneg, kw_lrAdd_star_onCurve]
 
@@ -490,7 +495,7 @@ def kw_lrSym_qYZ : P₆ :=
 theorem kw_lrSym_minor_XZ :
     kw_lrSym_X W * kw_lrAdd_Z W - kw_lrSym_Z W * kw_lrAdd_X W
       = kw_lrSym_pXZ W * WP₁ + kw_lrSym_qXZ W * WP₂ := by
-  simp only [kw_lrSym_X, kw_lrSym_Z, kw_lrAdd_X, kw_lrAdd_Y, kw_lrAdd_Z,
+  simp only [kw_lrSym_X, kw_lrSym_Z, kw_lrAdd_X, kw_lrAdd_Z,
     kw_lrAdd_starX, kw_lrAdd_starY, kw_lrAdd_starZ, kw_lrAdd_c₂₁, kw_lrAdd_c₁₂,
     kw_lrSym_pXZ, kw_lrSym_qXZ, kw_lrAdd_WP₁, kw_lrAdd_WP₂,
     WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
@@ -508,7 +513,7 @@ theorem kw_lrSym_minor_XZ_mem_span :
 theorem kw_lrSym_minor_YZ :
     kw_lrSym_Y W * kw_lrAdd_Z W - kw_lrSym_Z W * kw_lrAdd_Y W
       = kw_lrSym_pYZ W * WP₁ + kw_lrSym_qYZ W * WP₂ := by
-  simp only [kw_lrSym_Y, kw_lrSym_Z, kw_lrAdd_X, kw_lrAdd_Y, kw_lrAdd_Z,
+  simp only [kw_lrSym_Y, kw_lrSym_Z, kw_lrAdd_Y, kw_lrAdd_Z,
     kw_lrAdd_starX, kw_lrAdd_starY, kw_lrAdd_starZ, kw_lrAdd_c₂₁, kw_lrAdd_c₁₂,
     kw_lrSym_pYZ, kw_lrSym_qYZ, kw_lrAdd_WP₁, kw_lrAdd_WP₂,
     WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,

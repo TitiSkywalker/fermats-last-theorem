@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_exists_G_bijective_isActBy_iff_isTwistedAct_of_ringEquiv_frame_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -220,11 +226,11 @@ theorem isSpecial_map_ringEquiv {B B' : Type u} [CommRing B] [CommRing B'] (f : 
       funext i
       apply f.injective
       have := congrFun H' i
-      simpa [Pi.smul_apply, smul_eq_mul, map_mul] using this
+      simpa [Pi.smul_apply, map_mul] using this
     · intro H a
       rw [hv, hθ, lieAct_map_apply, H a]
       funext i
-      simp [Pi.smul_apply, smul_eq_mul, map_mul]
+      simp [Pi.smul_apply, map_mul]
   have key1 : (X.map (f : B →+* B')).lieOne ((f : B →+* B').comp j) = (X.lieOne j).map θ.toLinearMap := by
     ext v
     rw [Submodule.mem_map_equiv, mem_lieOne_iff, mem_lieOne_iff]
@@ -236,11 +242,11 @@ theorem isSpecial_map_ringEquiv {B B' : Type u} [CommRing B] [CommRing B'] (f : 
       funext i
       apply f.injective
       have := congrFun H' i
-      simpa [Pi.smul_apply, smul_eq_mul, map_mul] using this
+      simpa [Pi.smul_apply, map_mul] using this
     · intro H a
       rw [hv, hθ, lieAct_map_apply, H a]
       funext i
-      simp [Pi.smul_apply, smul_eq_mul, map_mul]
+      simp [smul_eq_mul, map_mul]
   refine ⟨?_, ?_, ?_⟩
   · rw [key0, key1]
     exact (Submodule.orderIsoMapComap θ).isCompl hc
@@ -541,7 +547,7 @@ theorem eO_Fr_pow (n : ℕ) (y : Onr) : eO ((Fr ^ n) y) = (Fr' ^ n) (eO y) := by
 include hFr in
 theorem eO_Fr_zpow (n : ℤ) (y : Onr) : eO ((Fr ^ n) y) = (Fr' ^ n) (eO y) := by
   cases n with
-  | ofNat n => simpa using eO_Fr_pow eO Fr Fr' hFr n y
+  | ofNat n => exact eO_Fr_pow eO Fr Fr' hFr n y
   | negSucc n =>
     rw [zpow_negSucc, zpow_negSucc, AlgEquiv.aut_inv, AlgEquiv.aut_inv, eq_comm, AlgEquiv.symm_apply_eq,
       ← eO_Fr_pow eO Fr Fr' hFr, AlgEquiv.apply_symm_apply]
@@ -558,7 +564,7 @@ theorem frobTwist_iff (n : ℤ) (ψ₁ ψ₂ : Onr' →ₐ[𝒪'] B) :
     apply AlgHom.ext; intro y'
     obtain ⟨y, rfl⟩ := eO.surjective y'
     have := AlgHom.congr_fun h y
-    simp only [toSrcψ_apply, frobTwist, AlgHom.comp_apply, AlgEquiv.coe_algHom] at this
+    simp only [toSrcψ_apply, AlgHom.comp_apply, AlgEquiv.coe_algHom] at this
     simp only [frobTwist, AlgHom.comp_apply, AlgEquiv.coe_algHom]
     rw [← eO_Fr_zpow eO Fr Fr' hFr]
     exact this

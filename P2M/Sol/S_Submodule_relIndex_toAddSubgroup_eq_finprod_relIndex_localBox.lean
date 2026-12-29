@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_rat_quotient_span_natCast_eq_prime_pow_factorization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_rat_quotient_span_natCast_eq_prime_pow_factorization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 
@@ -99,7 +102,7 @@ theorem coord_single (b : Basis ι ℚ D) (v : HeightOneSpectrum (𝓞 ℚ)) (i 
   simp only [coord, LinearEquiv.trans_apply]
   have h1 : (Finsupp.linearEquivFunOnFinite ℚ (v.adicCompletion ℚ) ι).symm (Pi.single i c) = Finsupp.single i c := by
     ext j
-    simp [Finsupp.linearEquivFunOnFinite, Finsupp.single_apply]
+    simp [Finsupp.single_apply]
   rw [h1, TensorProduct.finsuppScalarLeft_symm_apply_single, LinearEquiv.rTensor_tmul, Basis.repr_symm_single_one]
 
 theorem coord_apply (b : Basis ι ℚ D) (v : HeightOneSpectrum (𝓞 ℚ)) (f : ι → v.adicCompletion ℚ) :
@@ -121,8 +124,7 @@ theorem mem_intBox_iff (v : HeightOneSpectrum (𝓞 ℚ)) (f : ι → v.adicComp
 
 theorem mem_scaledBox_iff (v : HeightOneSpectrum (𝓞 ℚ)) (a : ι → ℤ) (f : ι → v.adicCompletion ℚ) :
     f ∈ scaledBox v a ↔ ∀ i, ∃ c ∈ v.adicCompletionIntegers ℚ, f i = (a i : v.adicCompletion ℚ) * c := by
-  simp only [scaledBox, AddSubgroup.mem_pi, Set.mem_univ, true_implies, AddSubgroup.mem_map,
-    AddMonoidHom.coe_mulLeft]
+  simp only [scaledBox, AddSubgroup.mem_pi, Set.mem_univ, true_implies, AddMonoidHom.coe_mulLeft]
   refine forall_congr' fun i => ⟨?_, ?_⟩
   · rintro ⟨c, hc, h⟩; exact ⟨c, hc, h.symm⟩
   · rintro ⟨c, hc, h⟩; exact ⟨c, hc, h.symm⟩

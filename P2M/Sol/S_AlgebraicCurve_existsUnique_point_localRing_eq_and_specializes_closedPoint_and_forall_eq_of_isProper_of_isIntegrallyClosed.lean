@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
-import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
-import Theorems.Thm_AlgebraicCurve_exists_place_toSubring_eq_of_isIntegrallyClosedIn_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
+public import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
+public import Theorems.Thm_AlgebraicCurve_exists_place_toSubring_eq_of_isIntegrallyClosedIn_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fromSpecStalk_specializes_and_mem_iff_residue_eq_zero_and_eq_genericPoint_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_existsUnique_point_localRing_eq_and_specializes_closedPoint_and_forall_eq_of_isProper_of_isIntegrallyClosed
 
 set_option autoImplicit false
@@ -369,7 +374,7 @@ theorem eq_top_or_eq_of_le {L : Type} [Field L] (A : ValuationSubring L)
 
       have hcL : (w⁻¹) ^ n = l⁻¹ * (c : L) := by
         have := congrArg (fun z : ↥A => (z : L)) hc
-        simpa using this
+        exact this
       have hl : l = (c : L) * w ^ n := by
         have hwn : w ^ n ≠ 0 := pow_ne_zero _ hw0
         have h1 : l * (w⁻¹) ^ n = (c : L) := by rw [hcL, ← mul_assoc, mul_inv_cancel₀ hl0, one_mul]
@@ -397,7 +402,7 @@ theorem isUnit_germ_appTop_iff {R : Type} [CommRing R] {X : Scheme.{0}}
         ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
     have h := Scheme.Hom.germ_stalkMap f ⊤ y trivial
     have h' := congrArg (fun g => g.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) h
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h'
+    simp only [CommRingCat.hom_comp] at h'
     exact h'.symm
   have h2 : ((Spec (CommRingCat.of R)).presheaf.germ ⊤ (f.base y) trivial).hom
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) = (StructureSheaf.toStalk R (f.base y)).hom a := by

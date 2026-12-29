@@ -1,16 +1,21 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Tactic.LinearCombination
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.Valuation.RamificationGroup
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Tactic.LinearCombination
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
 
 namespace TFDisp
@@ -508,11 +513,11 @@ theorem solution
       (by rw [map_Δ, eq_intCast]; exact hΔ0)
       (by rw [map_Δ, eq_intCast]; exact hvΔ)
       (by rw [map_c₄, eq_intCast]; exact hc₄)
-  simp only [map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, map_b₂, eq_intCast] at hFy hFx hnode hbad hfix
+  simp only [map_a₂, map_a₃, map_a₄, map_a₆, map_b₂, eq_intCast] at hFy hFx hnode hbad hfix
   refine ⟨x₀, y₀, hx₀, hy₀, hFy, hFx, hnode, hbad, ?_⟩
   intro σ hσ
   have hstab := smul_eq_of_mem_inertiaSubgroupIn A hσ
   have h := hfix σ.toRingEquiv (fun z => valuation_apply_eq A hstab z)
     (fun a ha => (A.mem_nonunits_iff).mp (sub_mem_nonunits_of_mem_inertiaSubgroupIn A hσ ha))
     (by simp) (by simp) (by simp) (by simp) (by simp)
-  simpa using h
+  exact h

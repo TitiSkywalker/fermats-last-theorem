@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_PDivisibleGroup_Basic
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_Basic
 
-import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
-import P2M.Util
+public import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_algHom_apply_eq_algebraMap_apply_one_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem solution
       PDivisibleGroup.Hopf.nsmulAlgHom (ZMod p) E (p ^ k) a := by
     intro k
     induction k with
-    | zero => intro a; simp [PDivisibleGroup.Hopf.nsmulAlgHom_one]
+    | zero => intro a; simp
     | succ k ih =>
       intro a
       rw [Function.iterate_succ_apply, pow_succ, pow_mul, hV2, map_pow, ih, ← Ws50R2.nsmulAlgHom_mul_apply]

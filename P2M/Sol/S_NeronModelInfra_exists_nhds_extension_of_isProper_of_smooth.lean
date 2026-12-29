@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+public import Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_nhds_extension_of_isProper_of_smooth
 
 set_option autoImplicit false
@@ -239,5 +243,5 @@ theorem solution
     rw [← cancel_mono (pullback.fst t (specGenericFibreInclusion R K)), Category.assoc,
       IsOpenImmersion.lift_fac, hθ]
     simp only [pullback.map, pullback.lift_fst]
-  · simp only [Category.assoc, genericFibreRestrict_coe_comp_snd, pullback.map]
+  · simp only [Category.assoc, genericFibreRestrict_coe_comp_snd]
     rw [uK.2, pullback.lift_snd, Category.comp_id]

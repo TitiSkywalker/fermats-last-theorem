@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
 
 open scoped Topology
@@ -125,7 +131,7 @@ theorem hasDerivAt_zprod {z : ℂ} (hz : z ∉ T) :
   unfold zprod polarPart
   induction T using Finset.induction_on with
   | empty =>
-    simp only [Finset.prod_empty, Finset.sum_empty, mul_zero]
+    simp only [Finset.sum_empty, mul_zero]
     exact hasDerivAt_const z (1 : ℂ)
   | @insert a T haT ih =>
     have hza : z ≠ a := by rintro rfl; exact hz (Finset.mem_insert_self _ _)
@@ -152,7 +158,7 @@ variable {T n}
 theorem meromorphicOrderAt_zprod [DecidableEq ℂ] (z : ℂ) :
     meromorphicOrderAt (zprod T n) z = ((if z ∈ T then n z else 0 : ℤ) : WithTop ℤ) := by
   have hzp : zprod T n = ∏ s ∈ T, fun w : ℂ => (w - s) ^ (n s) := by
-    funext w; simp [zprod, Finset.prod_apply]
+    funext w; simp [zprod]
   rw [hzp, meromorphicOrderAt_prod (fun s _ => by fun_prop)]
   have hterm : ∀ s ∈ T, meromorphicOrderAt (fun w : ℂ => (w - s) ^ (n s)) z =
       ((if z = s then n s else 0 : ℤ) : WithTop ℤ) := by
@@ -271,7 +277,7 @@ theorem exists_mem_ball {z : ℂ} (hz : 0 < z.im) : ∃ n : ℕ, z ∈ ball (ctr
   refine ⟨n, ?_⟩
   have hn' : ‖z‖ ^ 2 + 3 < 2 * z.im * ((n : ℝ) + 1) := by
     rw [div_lt_iff₀ (by positivity)] at hn
-    nlinarith
+    linarith
   rw [mem_ball, dist_eq_norm]
   have hr : 0 ≤ rad n := (rad_pos n).le
   rw [← sq_lt_sq₀ (norm_nonneg _) hr, Complex.sq_norm, Complex.normSq_apply]
@@ -286,7 +292,7 @@ theorem exists_mem_ball {z : ℂ} (hz : 0 < z.im) : ∃ n : ℕ, z ∈ ball (ctr
   have hε2 : ε ^ 2 ≤ 1 := pow_le_one₀ hε.le hε1
   rw [hcht]
   unfold rad
-  nlinarith [sq_nonneg ε, hz, mul_pos hz hε, hεn, hε2, hn']
+  linarith [sq_nonneg ε, hz, mul_pos hz hε, hεn, hε2, hn']
 
 section OneDisc
 

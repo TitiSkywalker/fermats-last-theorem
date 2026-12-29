@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_qExpansion_coeff_sum_vAdd_eq_mul_coeff
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem vadd_eq_ofComplex (x : ℝ) (τ : ℍ) : x +ᵥ τ = ofComplex ((τ : �
   have him : 0 < ((τ : ℂ) + x).im := by simpa using τ.im_pos
   rw [ofComplex_apply_of_im_pos him]
   ext
-  simp [coe_vadd, add_comm]
+  simp [add_comm]
 
 theorem translate_comp_ofComplex (x : ℝ) {z : ℂ} (hz : 0 < z.im) :
     f (x +ᵥ ofComplex z) = (f ∘ ofComplex) (z + x) := by
@@ -58,7 +64,7 @@ theorem periodic_trSum (hper : Periodic (f ∘ ofComplex) (h₀ : ℝ)) :
     simp only [e1]
     refine key (fun j => (f ∘ ofComplex) (w + (((j : ℕ) : ℝ) : ℂ))) ?_
     have := hper w
-    simpa [add_comm, add_left_comm] using this
+    simpa [add_left_comm] using this
   · push Not at hw
     have hw1 : im (w + (1 : ℝ)) ≤ 0 := by simpa using hw
     simp only [comp_apply, ofComplex_apply_eq_of_im_nonpos hw1 hw]
@@ -79,7 +85,7 @@ theorem isBoundedAtImInfty_trSum (hbdd : IsBoundedAtImInfty f) : IsBoundedAtImIn
     intro x
     simp only [atImInfty, tendsto_comap_iff]
     have : (UpperHalfPlane.im ∘ fun τ : ℍ => x +ᵥ τ) = UpperHalfPlane.im := by
-      funext τ; simp [vadd_im]
+      funext τ; simp
     rw [this]
     exact tendsto_comap
   have h1 : ∀ j ∈ Finset.range h₀,
@@ -159,7 +165,7 @@ theorem main (hh₀ : 0 < h₀) (hper : Periodic (f ∘ ofComplex) (h₀ : ℝ))
       fun j _ => hasSum_qExpansion hh₀r hper hhol hbdd _
     have := hasSum_sum hj
     refine this.congr_fun fun n => ?_
-    simp only [qParam_vadd, mul_pow, smul_eq_mul]
+    simp only [qParam_vadd, smul_eq_mul]
     rw [← sum_exp_eq hh₀ n, Finset.sum_mul, Finset.sum_mul]
     exact Finset.sum_congr rfl fun j _ => by ring
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
-import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
+public import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_weilDualityAdelic_of_functionFieldRiemannRoch_of_stichtenothGenusExists
 
 set_option maxHeartbeats 6400000

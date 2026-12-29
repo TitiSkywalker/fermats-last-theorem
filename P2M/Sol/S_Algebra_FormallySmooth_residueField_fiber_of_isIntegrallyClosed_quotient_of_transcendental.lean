@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
-import Theorems.Thm_Algebra_Smooth_of_isIntegrallyClosed_of_krullDimLE_one_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
+public import Theorems.Thm_Algebra_Smooth_of_isIntegrallyClosed_of_krullDimLE_one_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_residueField_fiber_of_isIntegrallyClosed_quotient_of_transcendental
 
 set_option autoImplicit false

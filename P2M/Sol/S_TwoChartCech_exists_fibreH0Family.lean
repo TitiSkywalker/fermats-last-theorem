@@ -1,15 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
-import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
-import Theorems.Thm_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
-import Theorems.Thm_TwoChartCech_nonempty_kerBaseChangeTowerEquiv
-import Mathlib.AlgebraicGeometry.AffineScheme
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
+public import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
+public import Theorems.Thm_TwoChartCech_finrank_ker_baseChange_eq_of_field_extension
+public import Theorems.Thm_TwoChartCech_nonempty_kerBaseChangeTowerEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_exists_fibreH0Family
 
 set_option autoImplicit false

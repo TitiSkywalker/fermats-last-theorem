@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_addMonoidHom_i_tau_vcInvFun_of_char_three
 
 set_option autoImplicit false
@@ -87,7 +92,7 @@ section CharThree
 
 variable [CharP K 3]
 
-theorem three_eq_zero : (3 : K) = 0 := by simpa using CharP.cast_eq_zero K 3
+theorem three_eq_zero : (3 : K) = 0 := CharP.cast_eq_zero K 3
 
 theorem two_eq_neg_one : (2 : K) = -1 := by
   have h3 : (3 : K) = 0 := three_eq_zero
@@ -122,7 +127,7 @@ theorem stab_iff (γ : VariableChange K) :
       rcases mul_eq_zero.mp this with h | h
       · exact absurd h (pow_ne_zero _ hui0)
       · exact (mul_eq_zero.mp h).resolve_left h2
-    simp only [hs, ht, mul_zero, zero_mul, sub_zero, add_zero, zero_add] at h4 h6
+    simp only [hs, ht, mul_zero, zero_mul, add_zero, zero_add] at h4 h6
     refine ⟨hs, ht, ?_, ?_⟩
     ·
       have h4' : ((γ.u⁻¹ : Kˣ) : K) ^ 4 * (-1 + 3 * γ.r ^ 2) = -1 := by
@@ -146,7 +151,7 @@ theorem stab_iff (γ : VariableChange K) :
     · simp [variableChange_a₁, hs]
     · simp [variableChange_a₂, hs, h3]
     · simp [variableChange_a₃, hs, ht]
-    · simp only [variableChange_a₄, hs, ht]
+    · simp only [variableChange_a₄, ht]
       ring_nf
       rw [hui4]; linear_combination (-(3 : K) * γ.r ^ 2 + 3 * γ.r ^ 2) * hui4 + γ.r ^ 2 * h3
     · simp only [variableChange_a₆, hs, ht]
@@ -167,7 +172,7 @@ theorem heq_pos {v : Kˣ} {ρ : K} {m : (E0 K).toAffine.Point →+ (E0 K).toAffi
   rw [hm T]
   rcases T with _ | ⟨x, y, h⟩
   · rfl
-  · simp [xy, vcXInv, vcYInv]
+  · simp [vcXInv, vcYInv]
 
 theorem heq_neg {v : Kˣ} {ρ : K} {m : (E0 K).toAffine.Point →+ (E0 K).toAffine.Point}
     (hm : SixForm v ρ m) (hst : (⟨-v, ρ, 0, 0⟩ : VariableChange K) • E0 K = E0 K) (T : (E0 K).toAffine.Point) :
@@ -312,7 +317,7 @@ theorem sixForm_β : SixForm (K := K) 1 1 βH := by
   rw [xy_β]
   rcases xy P with _ | ⟨x, y⟩
   · rfl
-  · simp only [Option.map_some, inv_one, Units.val_one, one_pow, one_mul]
+  · simp only [inv_one, Units.val_one, one_pow, one_mul]
 
 theorem sixForm_ββ : SixForm (K := K) 1 (-1) (βH.comp βH) := by
   intro P

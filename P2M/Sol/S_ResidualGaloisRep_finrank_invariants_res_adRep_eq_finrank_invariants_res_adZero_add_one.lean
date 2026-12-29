@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_finrank_invariants_res_adRep_eq_finrank_invariants_res_adZero_add_one
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ noncomputable def proj (ρbar : ResidualGaloisRep k) : Module.End k ρbar.V →�
 
 theorem proj_apply (ρbar : ResidualGaloisRep k) (f : Module.End k ρbar.V) :
     proj ρbar f = f - (LinearMap.trace k ρbar.V f * (2 : k)⁻¹) • (1 : Module.End k ρbar.V) := by
-  simp [proj, LinearMap.smulRight_apply, smul_smul]
+  simp [proj, smul_smul]
 
 theorem trace_proj (ρbar : ResidualGaloisRep k) (h2 : (2 : k) ≠ 0) (f : Module.End k ρbar.V) :
     LinearMap.trace k ρbar.V (proj ρbar f) = 0 := by

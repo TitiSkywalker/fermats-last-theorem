@@ -1,6 +1,12 @@
-import Definitions.Def_GroupCohomology_TransferHecke
-import P2M.Util
-import P2M.Sol.S_HeckeCohomology_heckeH1_eq_of_section
+module
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import P2M.Util
+public import P2M.Sol.S_HeckeCohomology_heckeH1_eq_of_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex in

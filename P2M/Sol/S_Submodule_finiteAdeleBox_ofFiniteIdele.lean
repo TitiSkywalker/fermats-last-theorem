@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_finiteAdeleBox_ofFiniteIdele
 
 p2m_open "IsDedekindDomain P2MW.S_Submodule_finiteAdeleBox_ofFiniteIdele.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum P2MW.S_Submodule_finiteAdeleBox_ofFiniteIdele.IsDedekindDomain.HeightOneSpectrum"
@@ -62,7 +68,7 @@ lemma s2_emultiplicity_eq_of_valuation_eq_ofAdd {a : A} {k : ℕ}
   have hnz : a ≠ 0 := s2_ne_zero_of_some_le_intValuation _ (le_of_eq hv.symm)
   have hnb : Ideal.span {a} ≠ ⊥ := by
     rwa [ne_eq, Ideal.span_singleton_eq_bot]
-  simp only [intValuation_if_neg _ hnz, WithZero.exp, ofAdd_neg, WithZero.coe_inv, inv_inj,
+  simp only [intValuation_if_neg _ hnz, WithZero.exp, ofAdd_neg, inv_inj,
     WithZero.coe_inj, EmbeddingLike.apply_eq_iff_eq, Nat.cast_inj] at hv
   rw [← hv, UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors v.irreducible hnb,
     Ideal.count_associates_factors_eq hnb v.isPrime v.ne_bot, normalize_eq]
@@ -119,7 +125,7 @@ lemma s2_exists_adicValued_sub_lt_of_adicValued_le_one {x : (WithVal (v.valuatio
             (valuation K v) ((algebraMap A (WithVal (v.valuation K))) d).ofVal :=
                 mul_le_of_le_one_left' hx
         _ = Valued.v ((algebraMap A (WithVal (v.valuation K))) n) := hnd'
-  simp only [ge_iff_le, WithVal.algebraMap_right_apply, WithVal.valued_toVal] at hge
+  simp only [WithVal.algebraMap_right_apply, WithVal.valued_toVal] at hge
   simp only [valuation_of_algebraMap] at hge
   have hdz : (algebraMap A (WithVal (v.valuation K)) d) ≠ 0 :=
     IsLocalization.to_map_ne_zero_of_mem_nonZeroDivisors _ (fun _ ↦ id) hd
@@ -190,7 +196,7 @@ theorem s2_closureAlgebraMapIntegers_eq_integers :
     · use a
       rfl
     · apply hγ
-      simp only [sub_zero, WithVal.equiv_symm_apply, Set.mem_setOf_eq]
+      simp only [sub_zero, Set.mem_setOf_eq]
       rwa [← (valueGroup₀_equiv_withZeroMulInt_strictMono _).lt_iff_lt,
         valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
         (valuedAdicCompletion_surjective K v)]
@@ -279,7 +285,7 @@ theorem s2_exists_sub_algebraMap_mem_adicCompletionIntegers (a : FiniteAdeleRing
 
   have hsupp : {v : HeightOneSpectrum A | v.intValuation d < 1}.Finite := by
     have h := Ideal.finite_factors (I := Ideal.span {d})
-      (by simpa [Ideal.span_singleton_eq_bot] using hd0)
+      (by simpa using hd0)
     refine h.subset fun v hv ↦ ?_
     rw [Set.mem_setOf_eq, intValuation_lt_one_iff_mem] at hv
     exact (Ideal.dvd_span_singleton).mpr hv
@@ -302,7 +308,7 @@ theorem s2_exists_sub_algebraMap_mem_adicCompletionIntegers (a : FiniteAdeleRing
     by_cases hv : v.intValuation d < 1
     ·
       have h := hc v (hsupp.mem_toFinset.mpr hv)
-      simp only [id_eq, Units.val_mk0] at h
+      simp only [id_eq] at h
       rw [valuedAdicCompletion_eq_valuation, valuation_of_algebraMap]
       calc Valued.v ((d : v.adicCompletion K) * a v - ((c : A) : v.adicCompletion K))
           = Valued.v (((c : A) : v.adicCompletion K) - (d : v.adicCompletion K) * a v) := by
@@ -532,8 +538,7 @@ theorem s1_exists_basis_of_isLattice (M : Submodule ℤ K) [Submodule.IsLattice 
   refine ⟨n, bZ.extendOfIsLattice ℚ, ?_⟩
   have hrange : Set.range (bZ.extendOfIsLattice ℚ) = M.subtype '' Set.range bZ := by
     ext x
-    simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply, Set.mem_image,
-      Submodule.coe_subtype]
+    simp only [Set.mem_range, Module.Basis.extendOfIsLattice_apply, Submodule.coe_subtype]
     exact ⟨fun ⟨k, hk⟩ => ⟨bZ k, ⟨k, rfl⟩, hk⟩, fun ⟨y, ⟨k, hk⟩, hy⟩ => ⟨k, by rw [hk]; exact hy⟩⟩
   rw [hrange, ← Submodule.map_span, bZ.span_eq, Submodule.map_top, Submodule.range_subtype]
 

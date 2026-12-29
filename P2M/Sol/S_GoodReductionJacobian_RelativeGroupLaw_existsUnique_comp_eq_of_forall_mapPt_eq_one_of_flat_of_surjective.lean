@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import Theorems.Thm_AlgebraicGeometry_exists_isMonHom_comp_eq_of_forall_comp_eq_one_of_flat_of_surjective
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import Theorems.Thm_AlgebraicGeometry_exists_isMonHom_comp_eq_of_forall_comp_eq_one_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_comp_eq_of_forall_mapPt_eq_one_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ theorem equiv_comp {D E : Scheme.{u}} {gD : D ⟶ Spec (CommRingCat.of R)} {gE :
     (ψ : D ⟶ E) (hψ : ψ ≫ gE = gD) (T : Over (Spec (CommRingCat.of R))) (a : T ⟶ Over.mk gD) :
     overHomEquivSchemeHomOver T gE (a ≫ Over.homMk ψ hψ) = mapPt ψ hψ (overHomEquivSchemeHomOver T gD a) := by
   apply Subtype.ext
-  simp [overHomEquivSchemeHomOver, mapPt]
+  simp [mapPt]
 
 theorem isMonHom_homMk {D E : Scheme.{u}} {gD : D ⟶ Spec (CommRingCat.of R)} {gE : E ⟶ Spec (CommRingCat.of R)}
     (LD : RelativeGroupLaw R gD) (LE : RelativeGroupLaw R gE) (ψ : D ⟶ E) (hψ : ψ ≫ gE = gD)
@@ -86,13 +91,13 @@ theorem solution
   obtain ⟨h, hmon, hfh, huniq⟩ :=
     AlgebraicGeometry.exists_isMonHom_comp_eq_of_forall_comp_eq_one_of_flat_of_surjective f g hker'
   haveI := hmon
-  refine ⟨⟨h.left, by simpa using Over.w h⟩, ?_, ?_, ?_⟩
+  refine ⟨⟨h.left, Over.w h⟩, ?_, ?_, ?_⟩
   · have := congrArg CommaMorphism.left hfh
     simpa [f, g] using this
   · intro T t v w
     obtain ⟨a, rfl⟩ := (overHomEquivSchemeHomOver (Over.mk t) gE).surjective v
     obtain ⟨b, rfl⟩ := (overHomEquivSchemeHomOver (Over.mk t) gE).surjective w
-    have e1 : ∀ c : Over.mk t ⟶ Over.mk gE, mapPt h.left (by simpa using Over.w h) (overHomEquivSchemeHomOver (Over.mk t) gE c) =
+    have e1 : ∀ c : Over.mk t ⟶ Over.mk gE, mapPt h.left (Over.w h) (overHomEquivSchemeHomOver (Over.mk t) gE c) =
         overHomEquivSchemeHomOver (Over.mk t) gX (c ≫ h) := by
       intro c; apply Subtype.ext; show c.left ≫ h.left = (c ≫ h).left; simp
     show mapPt h.left _ (LE.mul (Over.mk t).hom (overHomEquivSchemeHomOver (Over.mk t) gE a) (overHomEquivSchemeHomOver (Over.mk t) gE b)) =

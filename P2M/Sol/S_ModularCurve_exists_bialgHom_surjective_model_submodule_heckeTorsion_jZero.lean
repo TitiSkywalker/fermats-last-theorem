@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Flat
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_Flat
 
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_pointClosure_of_isGaloisInvariant_rat_algebraicClosure
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_bialgHom_surjective_model_submodule_heckeTorsion_jZero
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem solution
   have hev_inj : Function.Injective ev := by
     intro f₁ f₂ h
     have h1 := congrArg (fun v : ↥V => WithConv.ofConv (e.symm (v : ↥(heckeTorsion (JZero N) 𝔪)))) h
-    simp only [ev, Equiv.symm_apply_apply, WithConv.ofConv_toConv] at h1
+    simp only [ev, Equiv.symm_apply_apply] at h1
     have h2 := (AlgHom.cancel_right hπ).mp h1
     exact WithConv.ofConv_injective h2
   have hev_surj : Function.Surjective ev := by
@@ -142,7 +147,7 @@ theorem solution
     show π (φ t x) = 0
     have : φ t x ∈ RingHom.ker π := by
       rw [hker]
-      simp only [Submodule.mem_iInf, Ideal.mem_iInf, RingHom.mem_ker] at hx' ⊢
+      simp only [Ideal.mem_iInf, RingHom.mem_ker] at hx' ⊢
       intro ν hν
       let g := WithConv.toConv ((WithConv.ofConv ν).comp (φ t))
       have hcoe : ((e g : ↥(heckeTorsion (JZero N) 𝔪)) : JZero N) = t • ((e ν : ↥(heckeTorsion (JZero N) 𝔪)) : JZero N) :=

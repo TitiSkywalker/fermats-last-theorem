@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
 
 set_option autoImplicit false
@@ -259,7 +265,7 @@ theorem setLIntegral_eq_lintegral_sPartMeasure_mul_prod (S : Finset (HeightOneSp
       · exact hvL' h
     have hset : (↑S ∪ {w | w ∈ v :: L'} : Set (HeightOneSpectrum (𝓞 F))) = insert v (↑S ∪ {w | w ∈ L'}) := by
       ext w
-      simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff]
+      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff]
       tauto
     rw [hset, ← iUnion_image_uniformizerIdele_zpow_mul F _ hv']
     have hme : ∀ n : ℤ, MeasurableEmbedding
@@ -325,7 +331,7 @@ theorem setLIntegral_eq_lintegral_sPartMeasure_empty_mul_prod (S : Finset (Heigh
   have hT : (↑(∅ : Finset (HeightOneSpectrum (𝓞 F))) ∪ {v | v ∈ S.toList} : Set (HeightOneSpectrum (𝓞 F))) =
       ↑S := by
     ext w
-    simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, Finset.mem_toList]
+    simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq]
     simp
   have h2 : ∀ a : (AdeleRing (𝓞 F) F)ˣ, f (partAt F ∅ a) = f a := fun a => hf1 _ _ (partAt_fst F ∅ a)
   rw [hT] at key

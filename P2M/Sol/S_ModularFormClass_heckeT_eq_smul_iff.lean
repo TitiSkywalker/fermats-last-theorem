@@ -1,11 +1,16 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
-import Theorems.Thm_ModularForm_mdifferentiable_heckeT
-import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
-import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeT
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeT
+public import Theorems.Thm_ModularForm_isBoundedAtImInfty_heckeT
+public import Theorems.Thm_ModularForm_periodic_heckeT_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularFormClass_heckeT_eq_smul_iff
 
 set_option autoImplicit false
@@ -34,8 +39,7 @@ theorem qCoeff_const_smul {f : ℍ → ℂ} (hper : Periodic (f ∘ ofComplex) 1
   simp
 
 theorem periodic_const_smul {f : ℍ → ℂ} (hper : Periodic (f ∘ ofComplex) 1) (c : ℂ) :
-    Periodic ((c • f) ∘ ofComplex) 1 := fun z ↦ by
-  simpa using congrArg (c * ·) (hper z)
+    Periodic ((c • f) ∘ ofComplex) 1 := fun z ↦ congrArg (c * ·) (hper z)
 
 section Class
 

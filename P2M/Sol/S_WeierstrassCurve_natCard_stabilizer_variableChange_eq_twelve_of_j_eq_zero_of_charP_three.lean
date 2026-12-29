@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_stabilizer_variableChange_eq_twelve_of_j_eq_zero_of_charP_three
 
 set_option autoImplicit false
@@ -14,8 +20,7 @@ section CharThree
 
 variable {F : Type*} [Field F]
 
-private lemma three_eq_zero_of_charP_three [CharP F 3] : (3 : F) = 0 := by
-  simpa using CharP.cast_eq_zero F 3
+private lemma three_eq_zero_of_charP_three [CharP F 3] : (3 : F) = 0 := CharP.cast_eq_zero F 3
 
 private lemma two_ne_zero_of_charP_three [CharP F 3] : (2 : F) ≠ 0 := by
   intro h
@@ -40,8 +45,7 @@ private theorem _root_.WeierstrassCurve.mem_stabilizer_variableChange_iff_of_isS
       exact (h.resolve_left hw0).resolve_left h2
     have ht : C.t = 0 := by
       have h := congrArg WeierstrassCurve.a₃ hC
-      simp only [variableChange_a₃, W.a₁_of_isShortNF, W.a₃_of_isShortNF, mul_zero, add_zero,
-        zero_add] at h
+      simp only [variableChange_a₃, W.a₁_of_isShortNF, W.a₃_of_isShortNF, mul_zero, zero_add] at h
       rw [mul_eq_zero, mul_eq_zero] at h
       exact (h.resolve_left (pow_ne_zero 3 hw0)).resolve_left h2
     have hw4 : ((C.u⁻¹ : Fˣ) : F) ^ 4 = 1 := by

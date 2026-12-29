@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_isFactorizableTestFn_flat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_isFactorizableTestFn_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isLevelSphericalOfType_ofChar_flat
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
@@ -247,5 +252,5 @@ theorem solution
     rw [Set.indicator_of_mem hg, Set.indicator_of_mem hg', mul_one, mul_one,
       ideleNorm_det_eq_of_glFin_mem_finiteLevelOne N g (hIlevel g hg)]
     rfl
-  · have hg' : (glFin (𝓞 F) F g)⁻¹ ∉ I := fun h => hg (by simpa using hIinv _ h)
+  · have hg' : (glFin (𝓞 F) F g)⁻¹ ∉ I := fun h => hg (hIinv _ h)
     rw [Set.indicator_of_notMem hg, Set.indicator_of_notMem hg', mul_zero, mul_zero, map_zero, zero_mul]

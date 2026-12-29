@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_eq_cuspInftyBar_or_eq_cuspZeroBar_of_ord_jFun_neg
-import Theorems.Thm_ModularCurve_isInftySide_or_isZeroSide_of_isCuspidal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_eq_cuspInftyBar_or_eq_cuspZeroBar_of_ord_jFun_neg
+public import Theorems.Thm_ModularCurve_isInftySide_or_isZeroSide_of_isCuspidal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_ord_jFun_sub_pos_of_ord_jFun_add_mul_jqFun_sub_pos
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -153,7 +158,7 @@ theorem exists_algebraMap_eq_of_unit_trinomial
     have hc : (algebraMap A L c) = (c : L) := rfl
     rw [this, hb, hc]
     have := congrArg (fun t => (ν : L) * t) hrel
-    simp only [mul_add, mul_zero] at this
+    simp only [mul_add] at this
     rw [← mul_assoc, hνu, one_mul] at this
     linear_combination this
   have hzint : IsIntegral A z₀ := ⟨P₀, hP₀m, hP₀⟩

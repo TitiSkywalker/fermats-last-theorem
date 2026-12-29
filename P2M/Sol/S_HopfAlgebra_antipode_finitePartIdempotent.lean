@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_antipode_finitePartIdempotent
 set_option maxHeartbeats 1600000
 
@@ -241,7 +247,7 @@ theorem FinitePart.antipode_antipode (a : H) :
           rw [h1, one_mul]
       _ = WithConv.toConv (AlgHom.id R H) := by rw [mul_assoc, h2, mul_one]
   have h4 := congrArg (fun ψ : WithConv (H →ₐ[R] H) => ψ.ofConv a) h3
-  simpa using h4
+  exact h4
 
 theorem FinitePart.antipode_surjective : Function.Surjective (HopfAlgebraStruct.antipode R (A := H)) :=
   fun a => ⟨HopfAlgebraStruct.antipode R a, FinitePart.antipode_antipode a⟩

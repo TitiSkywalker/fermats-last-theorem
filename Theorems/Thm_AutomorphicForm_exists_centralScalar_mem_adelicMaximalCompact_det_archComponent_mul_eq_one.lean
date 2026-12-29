@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_centralScalar_mem_adelicMaximalCompact_det_archComponent_mul_eq_one
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_centralScalar_mem_adelicMaximalCompact_det_archComponent_mul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center
 
 set_option autoImplicit false

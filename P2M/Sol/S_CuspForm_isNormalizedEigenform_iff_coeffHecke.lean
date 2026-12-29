@@ -1,9 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_qCoeff_zero
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_qCoeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_isNormalizedEigenform_iff_coeffHecke
 
 set_option autoImplicit false

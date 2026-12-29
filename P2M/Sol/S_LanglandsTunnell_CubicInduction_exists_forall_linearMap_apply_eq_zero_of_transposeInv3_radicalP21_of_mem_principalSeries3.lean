@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_radicalP21_of_mem_principalSeries3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_radicalP21_of_mem_principalSeries3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_transposeInv3_radicalP21_of_mem_principalSeries3
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -78,7 +83,7 @@ theorem torusChar3_revInv (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ))
     torusChar3 v χ (fun i => (a (Fin.rev i))⁻¹) = torusChar3 v (revInv χ) a := by
   simp only [torusChar3, Fin.prod_univ_three, revInv_apply, map_inv]
   simp only [Fin.rev, Units.val_inv_eq_inv_val]
-  simp only [show ((3 : ℕ) - (↑(0 : Fin 3) + 1) : ℕ) = 2 from rfl, show ((3 : ℕ) - (↑(2 : Fin 3) + 1) : ℕ) = 0 from rfl,
+  simp only [show ((3 : ℕ) - (↑(2 : Fin 3) + 1) : ℕ) = 0 from rfl,
     show ((3 : ℕ) - (↑(1 : Fin 3) + 1) : ℕ) = 1 from rfl]
   change ((χ 0 (a 2) : ℂˣ) : ℂ)⁻¹ * ((χ 1 (a 1) : ℂˣ) : ℂ)⁻¹ * ((χ 2 (a 0) : ℂˣ) : ℂ)⁻¹ =
     ((χ 2 (a 0) : ℂˣ) : ℂ)⁻¹ * ((χ 1 (a 1) : ℂˣ) : ℂ)⁻¹ * ((χ 0 (a 2) : ℂˣ) : ℂ)⁻¹
@@ -91,7 +96,7 @@ theorem halfModulus3_revInv (a : Fin 3 → (v.adicCompletion ℚ)ˣ) :
   simp only [halfModulus3]
   congr 1
   simp only [Fin.rev, Units.val_inv_eq_inv_val, norm_inv]
-  simp only [show ((3 : ℕ) - (↑(0 : Fin 3) + 1) : ℕ) = 2 from rfl, show ((3 : ℕ) - (↑(2 : Fin 3) + 1) : ℕ) = 0 from rfl]
+  simp only [show ((3 : ℕ) - (↑(2 : Fin 3) + 1) : ℕ) = 0 from rfl]
   change ‖((a 2 : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)‖⁻¹ / ‖((a 0 : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)‖⁻¹ = _
   field_simp
 

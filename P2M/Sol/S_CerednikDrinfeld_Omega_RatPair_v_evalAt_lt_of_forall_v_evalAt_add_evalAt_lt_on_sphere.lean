@@ -1,7 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_RatPair_v_evalAt_lt_of_forall_v_evalAt_add_evalAt_lt_on_sphere
 
 set_option autoImplicit false
@@ -207,7 +211,7 @@ theorem scl_ne_zero (c : K) {R : K} (hR : R ≠ 0) {P : K[X]} (hP : P ≠ 0) : s
   rcases h with h | ⟨-, h⟩
   · exact hP h
   · have := congrArg (fun q : K[X] => q.coeff 1) h
-    simp only [coeff_add, coeff_C_mul, coeff_X_one, mul_one, coeff_C, if_neg (one_ne_zero)] at this
+    simp only [coeff_add, coeff_C_mul, coeff_X_one, mul_one, coeff_C] at this
     exact hR (by simpa using this)
 
 theorem natDegree_scl (c : K) {R : K} (hR : R ≠ 0) (P : K[X]) : (scl c R P).natDegree = P.natDegree := by

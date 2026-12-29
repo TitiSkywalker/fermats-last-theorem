@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_ringHom_apply_eq_algebraMap_of_frobenius_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem main {R : Type u} [CommRing R] (hpn : IsNilpotent (p : R)) {A : Type v} 
   have hpA : (p : A) ^ N = 0 := by
     rw [← map_natCast (algebraMap R A), ← map_pow, hN, map_zero]
   rw [haeq]
-  simp only [map_add, map_mul, map_pow, map_natCast, hpA, zero_mul, add_zero]
+  simp only [map_add, map_mul, map_pow, map_natCast, hpA, zero_mul]
 
 end X2aSol
 

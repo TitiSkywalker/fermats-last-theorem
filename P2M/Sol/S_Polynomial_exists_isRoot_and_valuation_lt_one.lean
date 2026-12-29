@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_isRoot_and_valuation_lt_one
 
 open Polynomial
@@ -16,7 +22,7 @@ theorem valuation_coeff_prod_X_sub_C_le {K : Type*} [Field K] (A : ValuationSubr
     refine ⟨by simp, fun m => ?_⟩
     rcases m with _ | m
     · simp
-    · simp only [Multiset.map_zero, Multiset.prod_zero, coeff_one, Nat.succ_ne_zero, if_false,
+    · simp only [Multiset.map_zero, Multiset.prod_zero, coeff_one, if_false,
         map_zero]
       exact zero_le'
   | cons a s ih =>

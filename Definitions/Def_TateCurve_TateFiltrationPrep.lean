@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_TateCurve_PointSeries
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_PointSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +18,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 theorem map_tsum_of_summable {ι : Type*} (σ : K →+* K) (hσ : Isometry ⇑σ) {f : ι → K}
     (hf : Summable f) : σ (∑' i, f i) = ∑' i, σ (f i) := by
   have h := hf.hasSum.map σ hσ.continuous
-  simpa [Function.comp] using h.tsum_eq.symm
+  simpa using h.tsum_eq.symm
 
 theorem map_xfun (σ : K →+* K) (w : K) : σ (xfun w) = xfun (σ w) := by
   simp only [xfun, map_div₀, map_pow, map_sub, map_one]

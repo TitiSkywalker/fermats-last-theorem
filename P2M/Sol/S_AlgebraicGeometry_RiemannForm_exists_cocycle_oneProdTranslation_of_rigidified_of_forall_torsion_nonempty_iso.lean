@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
 
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_bijective_algebraMap_sections_pullback
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullback_mapIso_eq_of_pullback_mapIso_eq
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_zero_and_translation_add
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import P2M.Util
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_bijective_algebraMap_sections_pullback
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_iso_eq_of_map_pullback_rigSection_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_iso_map_pullback_rigSection_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullback_mapIso_eq_of_pullback_mapIso_eq
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_zero_and_translation_add
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_exists_cocycle_oneProdTranslation_of_rigidified_of_forall_torsion_nonempty_iso
 attribute [-instance] AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AlgebraicGeometry.SubalgebraStages.specCone_π_app AlgebraicGeometry.SubalgebraStages.specLeg_specHom AlgebraicGeometry.SubalgebraStages.specLeg_specTrans AlgebraicGeometry.SubalgebraStages.cone_pt AlgebraicGeometry.SubalgebraStages.trans_fst AlgebraicGeometry.SubalgebraStages.diagram_obj AlgebraicGeometry.SubalgebraStages.leg_snd AlgebraicGeometry.SubalgebraStages.diagram_map AlgebraicGeometry.SubalgebraStages.specTrans_refl AlgebraicGeometry.SubalgebraStages.trans_snd AlgebraicGeometry.SubalgebraStages.specTrans_specHom AlgebraicGeometry.SubalgebraStages.specCone_pt AlgebraicGeometry.SubalgebraStages.cone_π_app AlgebraicGeometry.SubalgebraStages.specDiagram_map AlgebraicGeometry.SubalgebraStages.specDiagram_obj AlgebraicGeometry.SubalgebraStages.leg_fst AlgebraicGeometry.SubalgebraStages.leg_trans IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc
@@ -54,7 +59,7 @@ lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N 
     (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) := by
   have := NatTrans.congr_app (pseudofunctor_associativity f g h) N
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
-    Category.id_comp, eqToHom_app] at this
+    eqToHom_app] at this
   try erw [Category.id_comp] at this
   exact (Iso.inv_comp_eq ((pullbackComp f (g ≫ h)).app N)).1 this
 
@@ -238,7 +243,7 @@ theorem mapIso_pullbackComp_app_trans_τ (σ₁ σ₂ : X ⟶ X) (u₁ u₂ : B 
         (Y := (Scheme.Modules.pullback (σ₁ ≫ σ₂)).obj 𝓠) ((pullbackComp σ₁ σ₂).app 𝓠) ≪≫
         τ rig 𝓠 α₀ (σ₁ ≫ σ₂) (u₁ ≫ u₂) h₁₂ =
       triv rig rig σ₁ u₁ h₁ ((Scheme.Modules.pullback σ₂).obj 𝓠) (τ rig 𝓠 α₀ σ₂ u₂ h₂) := by
-  simp only [τ, triv, Functor.comp_obj, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
+  simp only [τ, triv, Functor.comp_obj, Functor.mapIso_trans, Functor.mapIso_symm, Iso.symm_symm_eq,
     Iso.trans_assoc, mapIso_pullbackComp_app, congr_app_comp h₁, mapIso_congr_app u₁ h₂, congr_app_eqToIso h₁₂,
     mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,
     Iso.self_symm_id_assoc, Iso.refl_trans, Iso.trans_refl]
@@ -263,8 +268,7 @@ theorem map_pullbackId_hom_app {Y Z : Scheme.{u}} (f : Y ⟶ Z) (M : Z.Modules) 
     (Scheme.Modules.pullback f).map ((pullbackId Z).hom.app M) =
       (pullbackComp f (𝟙 Z)).hom.app M ≫ eqToHom (by rw [Category.comp_id]; rfl) := by
   have h := NatTrans.congr_app (Scheme.Modules.pseudofunctor_left_unitality f) M
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, eqToHom_app,
-    Category.comp_id] at h
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, Category.comp_id] at h
   have h' := congrArg (fun t => (pullbackComp f (𝟙 Z)).hom.app M ≫ t) h
   simp only [Iso.hom_inv_id_app_assoc] at h'
   erw [Category.comp_id] at h'

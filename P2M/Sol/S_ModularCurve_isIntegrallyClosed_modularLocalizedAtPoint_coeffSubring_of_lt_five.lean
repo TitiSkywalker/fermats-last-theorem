@@ -1,28 +1,29 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_ClassicalModularPolynomials
-import Theorems.Thm_ModularCurve_pointEval_kroneckerRemainder
-import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_NodeLocalized_isPrime_span_uniformizer_branches_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_phiTwo_eq_mul_add_pow_twelve_mul
-import Theorems.Thm_ModularCurve_phiThree_eq_mul_add_pow_six_mul
-import Theorems.Thm_ModularCurve_ModularPolynomialData_phi_eq_phiTwo
-import Theorems.Thm_ModularCurve_ModularPolynomialData_phi_eq_phiThree
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_maximalIdeal_eq_span_of_mul_eq_pow_mul_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_SupersingularNodes
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_ModularCurve_ClassicalModularPolynomials
+public import Theorems.Thm_ModularCurve_pointEval_kroneckerRemainder
+public import Theorems.Thm_ModularCurve_NodeLocalized_pointEval_eq_zero_of_modularEval_eq_zero
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
+public import Theorems.Thm_ModularCurve_phiTwo_eq_mul_add_pow_twelve_mul
+public import Theorems.Thm_ModularCurve_phiThree_eq_mul_add_pow_six_mul
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_phi_eq_phiTwo
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_phi_eq_phiThree
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
+public import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_maximalIdeal_eq_span_of_mul_eq_pow_mul_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegrallyClosed_modularLocalizedAtPoint_coeffSubring_of_lt_five
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint
 attribute [-simp] ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom
@@ -107,7 +108,7 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
     have hmul : (((u⁻¹ : Aˣ) : A) : Qb) * (c : Qb) = 1 := by
       have h := congrArg (fun z : A => (z : Qb)) u.inv_mul
       rw [hu] at h
-      simpa using h
+      exact h
     have hinv : (c : Qb)⁻¹ = (((u⁻¹ : Aˣ) : A) : Qb) := inv_eq_of_mul_eq_one_left hmul
     have hinvmem : (c : Qb)⁻¹ ∈ coeffSubring A K :=
       (mem_coeffSubring_iff' (A := A) K).mpr ⟨hinv ▸ ((u⁻¹ : Aˣ) : A).2, K.inv_mem hcK⟩

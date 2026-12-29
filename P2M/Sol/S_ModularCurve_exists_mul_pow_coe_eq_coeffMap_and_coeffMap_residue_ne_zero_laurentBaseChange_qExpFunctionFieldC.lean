@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mul_pow_coe_eq_coeffMap_and_coeffMap_residue_ne_zero_laurentBaseChange_qExpFunctionFieldC
 
 set_option autoImplicit false
@@ -162,7 +165,7 @@ theorem exists_eq_C_mul_coeffMap_of_isZBounded {x : LaurentSeries L} (hx : IsZBo
     ext k
     have hk : x.coeff k ∈ N' := Submodule.subset_span ⟨k, rfl⟩
     rw [hbot, Submodule.mem_bot] at hk
-    simpa using hk
+    exact hk
 
   obtain ⟨c, hcs, hcmax⟩ := Finset.exists_max_image (s.filter (· ≠ 0)) (fun z => A.valuation z) hs0
   have hc0 : c ≠ 0 := (Finset.mem_filter.mp hcs).2

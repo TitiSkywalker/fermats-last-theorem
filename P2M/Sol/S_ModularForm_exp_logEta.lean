@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exp_logEta
 
 set_option autoImplicit false

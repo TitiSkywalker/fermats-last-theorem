@@ -1,18 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_rational_rsLocalIntegral_of_shellGauge_of_rationalTorusShell_of_shellRecurrence_of_central
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_rational_rsLocalIntegral_of_shellGauge_of_rationalTorusShell_of_shellRecurrence_of_central
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit'
 attribute [-instance] RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
@@ -177,7 +175,7 @@ theorem lastRowSup_iotaGL (g : GL (Fin 2) L) : lastRowSup (iotaGL g) = 1 := by
 
 theorem minorSup_iotaGL (g : GL (Fin 2) L) :
     minorSup (iotaGL g) = max ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ := by
-  simp [minorSup, bottomMinor, coe_iotaGL, embedMat2]
+  simp [minorSup, bottomMinor, embedMat2]
 
 theorem detSize_iotaGL (g : GL (Fin 2) L) : detSize (iotaGL g) = ‖(g : Matrix (Fin 2) (Fin 2) L).det‖ := by
   rw [detSize, coe_iotaGL]
@@ -245,13 +243,13 @@ theorem scalarPi_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) :
     scalarPi (algebraMap (O) (F) ϖ) hπ = diagU v (piUnit hπ) (piUnit hπ) := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [scalarPi, piUnit]
+  simp [scalarPi]
 
 theorem diagZ_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (d : ℤ) :
     diagZ (algebraMap (O) (F) ϖ) hπ d = diagU v (piUnit hπ ^ d) 1 := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
+  simp [diagZ, Units.val_zpow_eq_zpow_val]
 
 theorem shellRep_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
     scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
@@ -454,10 +452,10 @@ theorem mem_localLevelOne_pow_of_cong (b : ℕ) (k : G₂) (hk : k ∈ AdelicDoc
     refine ⟨hm, ?_, ?_⟩
     · rw [idealBound_pow]
       have := hmc 1 0
-      simpa [Matrix.sub_apply, Matrix.one_apply] using this
+      simpa [Matrix.one_apply] using this
     · rw [idealBound_pow]
       have := hmc 1 1
-      simpa [Matrix.sub_apply, Matrix.one_apply] using this
+      simpa [Matrix.one_apply] using this
   exact ⟨key _ hk1.integral hc, key _ hk2.integral hc'⟩
 
 theorem continuous_iotaGL : Continuous (iotaGL : G₂ → G₃) := by
@@ -465,7 +463,7 @@ theorem continuous_iotaGL : Continuous (iotaGL : G₂ → G₃) := by
     intro f hf
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [embedMat2] <;> first
+      simp <;> first
         | exact hf.matrix_elem _ _
         | exact continuous_const
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -498,7 +496,7 @@ theorem smooth_A {W₃ : G₃ → ℂ}
 theorem iotaGL_unipotent (x : F) : iotaGL (unipotent x : G₂) = (upperUnipotent3 x 0 0 : G₃) := by
   have : (unipotent x : G₂) = AutomorphicForm.unipotentGL2 x := by
     refine Units.ext ?_
-    simp [unipotent, unipotentGL2_coe]
+    simp [unipotent]
   rw [this, iotaGL_unipotentGL2]
 
 theorem prod_unipotent {θ : AddChar F ℂ} {W₃ : G₃ → ℂ} (hW₃law : IsGL3PsiWhittakerFn θ⁻¹ W₃) (g₃ : G₃)

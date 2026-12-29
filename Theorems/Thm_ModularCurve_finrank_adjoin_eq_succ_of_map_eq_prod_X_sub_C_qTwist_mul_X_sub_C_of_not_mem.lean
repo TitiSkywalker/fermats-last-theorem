@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
-import P2M.Sol.S_ModularCurve_finrank_adjoin_eq_succ_of_map_eq_prod_X_sub_C_qTwist_mul_X_sub_C_of_not_mem
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_finrank_adjoin_eq_succ_of_map_eq_prod_X_sub_C_qTwist_mul_X_sub_C_of_not_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

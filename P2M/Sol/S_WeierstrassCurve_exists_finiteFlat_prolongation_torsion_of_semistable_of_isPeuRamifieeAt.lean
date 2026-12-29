@@ -1,11 +1,13 @@
-import Theorems.Thm_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_multiplicativeReduction_of_peuRamifiee
-import Theorems.Thm_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_integralModel_isUnit_discr
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_WeierstrassCurve_PeuRamifiee
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_multiplicativeReduction_of_peuRamifiee
+public import Theorems.Thm_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_integralModel_isUnit_discr
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_finiteFlat_prolongation_torsion_of_semistable_of_isPeuRamifieeAt
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -99,8 +101,8 @@ theorem irreducible_natCast_ratLocalizedAt' (p : ℕ) (hp : p.Prime) :
     have ha := val_nonneg_of_mem a.2 ha0
     have hb := val_nonneg_of_mem b.2 hb0
     rcases (show padicValRat p a.1 = 0 ∨ padicValRat p b.1 = 0 by omega) with h | h
-    · left; have := isUnit_of_val_eq_zero a.2 ha0 h; simpa using this
-    · right; have := isUnit_of_val_eq_zero b.2 hb0 h; simpa using this
+    · left; have := isUnit_of_val_eq_zero a.2 ha0 h; exact this
+    · right; have := isUnit_of_val_eq_zero b.2 hb0 h; exact this
 
 end IrrZp
 

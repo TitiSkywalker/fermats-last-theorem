@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.MellinInversion
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.MellinInversion
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_eq_mul_cpow_mul_exp_of_mellin_eq_archFactor_discrete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Theorems.Thm_AlgebraicGeometry_map_appTop_mem_nonZeroDivisors_of_flat
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_mem_nonZeroDivisors_of_isIntegral_basicOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Theorems.Thm_AlgebraicGeometry_map_appTop_mem_nonZeroDivisors_of_flat
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_mem_nonZeroDivisors_of_isIntegral_basicOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isIntegral_xO
 
 set_option autoImplicit false

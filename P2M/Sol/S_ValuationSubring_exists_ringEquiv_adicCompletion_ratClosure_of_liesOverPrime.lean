@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
 
 set_option autoImplicit false
@@ -239,7 +244,7 @@ theorem v_le_one_iff_ehat (z : (wQ A).Completion) : Valued.v z ≤ 1 ↔ Valued.
   have key : {z : (wQ A).Completion | Valued.v z ≤ 1} = {z | Valued.v (ehat A hr hA z) ≤ 1} := by
     refine eq_of_isClopen_of_dense ?_ ?_ UniformSpace.Completion.denseRange_coe ?_
     · have : {z : (wQ A).Completion | Valued.v z ≤ 1} = {z | Valued.v.restrict z ≤ 1} := by
-        ext z; simp only [Set.mem_setOf_eq, Valuation.restrict_le_one_iff]
+        ext z; simp only [Valuation.restrict_le_one_iff]
       rw [this]; exact Valued.isClopen_closedBall _ (r := 1) one_ne_zero
     · have : {z : (wQ A).Completion | Valued.v (ehat A hr hA z) ≤ 1} =
           (ehat A hr hA) ⁻¹' {w : A.valuation.Completion | Valued.v.restrict w ≤ 1} := by

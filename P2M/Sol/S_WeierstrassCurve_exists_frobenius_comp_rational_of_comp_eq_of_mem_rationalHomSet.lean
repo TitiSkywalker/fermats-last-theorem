@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_frobenius_comp_rational_of_comp_eq_of_mem_rationalHomSet
 
 open Polynomial
@@ -98,11 +103,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem finite_fibre (c : k) :
@@ -116,7 +121,7 @@ theorem finite_fibre (c : k) :
     rfl
   refine hfin.subset ?_
   rintro P ⟨y, h, rfl⟩
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion]
   exact ⟨y, h.left, h, rfl⟩
 
 theorem exists_nonsingular [IsAlgClosed k] [W.IsElliptic] (x : k) :
@@ -583,7 +588,7 @@ theorem main {ρ : Pt k W₁ →+ Pt k W₂} {ψ : Pt k W₁ →+ Pt k W₃}
         vb ^ q ^ (t₁ + t₂) * algebraMap F k W₃.a₁ ^ q ^ (t₁ + t₂) * xμ ^ q ^ (t₁ + t₂) +
         vb ^ q ^ (t₁ + t₂) * algebraMap F k W₃.a₃ ^ q ^ (t₁ + t₂) := by
     have e2 := congrArg (fun z => z ^ q ^ (t₁ + t₂)) hlin
-    simp only [mul_pow, add_pow_expChar_pow, mul_add] at e2
+    simp only [mul_pow, add_pow_expChar_pow] at e2
     linear_combination e2
   rw [hnY, hdY]
   refine ⟨by simp only [bc_C, map_pow]; exact pow_ne_zero _ hD₁,

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_sq_eq_natCast_and_setOf_norm_nrd_le_one_eq_of_forall_isUnit_padic
 
 set_option autoImplicit false
@@ -162,15 +168,15 @@ def ellBar (c d : K) : ℍ[K, A, B] := ((c : K) : ℍ[K, A, B]) + ((d : K) : ℍ
 
 theorem ell_mul_theta (c d : K) : ell θ c d * θ = θ * ell θ c d := by
   obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
-  ext <;> simp [ell, coe_eq_mk] <;> ring
+  ext <;> simp [ell] <;> ring
 
 theorem ellBar_mul_theta (c d : K) : ellBar t θ c d * θ = θ * ellBar t θ c d := by
   obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
-  ext <;> simp [ellBar, coe_eq_mk] <;> ring
+  ext <;> simp [ellBar] <;> ring
 
 theorem ell_mul_ellBar_comm (c d c' d' : K) : ell θ c d * ellBar t θ c' d' = ellBar t θ c' d' * ell θ c d := by
   obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
-  ext <;> simp [ell, ellBar, coe_eq_mk] <;> ring
+  ext <;> simp [ell, ellBar] <;> ring
 
 theorem ell_mul_ellBar (hsq : θ * θ = ((t : K) : ℍ[K, A, B]) * θ - ((n : K) : ℍ[K, A, B])) (c d : K) :
     ell θ c d * ellBar t θ c d = (((c ^ 2 + t * c * d + n * d ^ 2 : K)) : ℍ[K, A, B]) := by
@@ -179,7 +185,7 @@ theorem ell_mul_ellBar (hsq : θ * θ = ((t : K) : ℍ[K, A, B]) * θ - ((n : K)
   have hI := congrArg QuaternionAlgebra.imI hsq
   have hJ := congrArg QuaternionAlgebra.imJ hsq
   have hK' := congrArg QuaternionAlgebra.imK hsq
-  simp [coe_eq_mk] at hre hI hJ hK'
+  simp at hre hI hJ hK'
   ext <;> simp [ell, ellBar, coe_eq_mk]
   · linear_combination (-(d * d)) * hre
   · linear_combination (-(d * d)) * hI
@@ -671,7 +677,7 @@ theorem norm_normForm (t n : ℤ) (hirr : ∀ x : ZMod p, x ^ 2 - (t : ZMod p) *
     have hS0 : PadicInt.toZMod S = 0 := toZMod_eq_zero_of_norm_lt_one (by rw [hS]; exact hs1)
     have hV : ‖(S ^ 2 + (t : ℤ_[p]) * S + (n : ℤ_[p]) : ℤ_[p])‖ = 1 := by
       apply norm_eq_one_of_toZMod_ne_zero
-      simp only [map_add, map_mul, map_intCast, map_pow, hS0]
+      simp only [map_add, map_mul, map_pow, hS0]
       simpa using hn0
     have hV' : ‖(s ^ 2 + (t : ℚ_[p]) * s + (n : ℚ_[p]) : ℚ_[p])‖ = 1 := by
       have : ((S ^ 2 + (t : ℤ_[p]) * S + (n : ℤ_[p]) : ℤ_[p]) : ℚ_[p]) = s ^ 2 + (t : ℚ_[p]) * s + (n : ℚ_[p]) := by
@@ -728,7 +734,7 @@ theorem ell_mul_ell (c₀ c₁ c₂ c₃ : ℚ_[p]) :
   have hI := congrArg QuaternionAlgebra.imI hsq
   have hJ := congrArg QuaternionAlgebra.imJ hsq
   have hK' := congrArg QuaternionAlgebra.imK hsq
-  simp [coe_eq_mk] at hre hI hJ hK'
+  simp at hre hI hJ hK'
   ext <;> simp [ell, coe_eq_mk]
   · linear_combination (c₁ * c₃) * hre
   · linear_combination (c₁ * c₃) * hI

@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_baseChange
-import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_tensorPow
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensorPow_iso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_baseChange
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_IsAlgEquivZero_tensorPow
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensorPow_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_fibrewiseAlgEquivZero_of_isAlgEquivZero_pullback_closedFibre_of_pullbackAlong_iso_tensorPow_poincare
 
 set_option autoImplicit false
@@ -54,7 +58,7 @@ theorem exists_comp_eq_of_ker_le {O k k' : Type*} [CommRing O] [CommRing k] [Com
   simp only [RingHom.coe_comp, Function.comp_apply]
   have : (RingHom.quotientKerEquivOfSurjective hπ).symm (π a) = Ideal.Quotient.mk (RingHom.ker π) a := by
     apply (RingHom.quotientKerEquivOfSurjective hπ).injective
-    simp [RingHom.quotientKerEquivOfSurjective_apply_mk]
+    simp
   rw [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this, Ideal.Quotient.lift_mk]
 
 end GlueKit

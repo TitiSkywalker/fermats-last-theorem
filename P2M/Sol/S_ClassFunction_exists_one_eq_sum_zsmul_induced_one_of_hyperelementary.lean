@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ClassFunction_Induced
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ClassFunction_Induced
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ClassFunction_exists_one_eq_sum_zsmul_induced_one_of_hyperelementary
 
 set_option autoImplicit false
@@ -35,9 +41,9 @@ theorem IsHyper.of_le_conj {K : Subgroup G} (hK : IsHyper K) (a : G) (S : Subgro
     intro y
     constructor
     · rintro ⟨c, hc, rfl⟩
-      simpa [MulAut.conj_apply, mul_assoc] using hc
+      simpa [mul_assoc] using hc
     · intro hy
-      exact ⟨a⁻¹ * y * a, hy, by simp [MulAut.conj_apply, mul_assoc]⟩
+      exact ⟨a⁻¹ * y * a, hy, by simp [mul_assoc]⟩
   refine ⟨q, hq, aC ⊓ S, inf_le_right, ?_, ?_, ?_, ?_⟩
   ·
     haveI : IsCyclic aC :=
@@ -259,7 +265,7 @@ theorem mem_of_orderOf_coprime {H C : Subgroup G} (hpow : ∀ h ∈ H, ∃ n : �
     rw [← zpow_natCast, ← zpow_mul]
     have e : ((q ^ n : ℕ) : ℤ) * u = 1 - v * orderOf y := by push_cast at huv ⊢; linarith
     rw [e, zpow_sub, zpow_one, zpow_mul, zpow_natCast]
-    simp [pow_orderOf_eq_one]
+    simp
   rw [this]
   exact C.zpow_mem hn u
 
@@ -345,12 +351,12 @@ theorem exists_isHyper_not_dvd (x : G) : ∃ H : Subgroup G, IsHyper H ∧ ¬ (q
     refine ⟨n, ?_⟩
     have hun : u ^ q ^ n = 1 := by
       have := congrArg Subtype.val hn
-      simpa using this
+      exact this
     have hq1 : ((⟨h, hN'⟩ : N) : N ⧸ CN) ^ q ^ n = 1 := by
       rw [← hcu, QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff c).2 hc, one_mul,
         ← QuotientGroup.mk_pow, hun, QuotientGroup.mk_one]
     rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff, hCN', Subgroup.mem_subgroupOf] at hq1
-    simpa using hq1
+    exact hq1
   have hHyper : IsHyper H := ⟨q, hq', C, hCH, inferInstance, hCcop, hHnorm, hHpow⟩
   refine ⟨H, hHyper, ?_⟩
 
@@ -364,7 +370,7 @@ theorem exists_isHyper_not_dvd (x : G) : ∃ H : Subgroup G, IsHyper H ∧ ¬ (q
       have e1 : C.map (MulAut.conj y⁻¹).toMonoidHom = Subgroup.zpowers (y⁻¹ * xr * y) := by
         rw [hC, MonoidHom.map_zpowers]
         congr 1
-        simp [MulAut.conj_apply]
+        simp
       rw [e1]
       apply Subgroup.eq_of_le_of_card_ge
       · exact (Subgroup.zpowers_le).2 hwC
@@ -382,10 +388,10 @@ theorem exists_isHyper_not_dvd (x : G) : ∃ H : Subgroup G, IsHyper H ∧ ¬ (q
         have : (MulAut.conj y⁻¹).toMonoidHom h ∈ C.map (MulAut.conj y⁻¹).toMonoidHom :=
           Subgroup.mem_map_of_mem _ hh
         rw [hmap] at this
-        simpa [MulAut.conj_apply] using this
+        simpa using this
       · intro hh
         have hh' : (MulAut.conj y⁻¹).toMonoidHom h ∈ C.map (MulAut.conj y⁻¹).toMonoidHom := by
-          rw [hmap]; simpa [MulAut.conj_apply] using hh
+          rw [hmap]; simpa using hh
         exact (Subgroup.mem_map_iff_mem (MulAut.conj y⁻¹).injective).1 hh'
     simpa using N.inv_mem hy'
 
@@ -440,7 +446,7 @@ theorem exists_isHyper_not_dvd (x : G) : ∃ H : Subgroup G, IsHyper H ∧ ¬ (q
       rw [hCN', Subgroup.mem_subgroupOf]
       have hy := (hmemN y).1 y.2
       have e : (((⟨c, hCN hc⟩ * y)⁻¹ * y : N) : G) = (y : G)⁻¹ * c⁻¹ * y := by
-        simp [mul_assoc]
+        simp
       rw [e]
       apply (hy _).2
       rw [show (y : G) * ((y : G)⁻¹ * c⁻¹ * y) * (y : G)⁻¹ = c⁻¹ by group]
@@ -566,7 +572,7 @@ theorem one_mem_I : (1 : G → ℤ) ∈ (I : Submodule ℤ (G → ℤ)) := by
     have : (1 : G → ℤ) = ∑ x : G, e x := by
       funext y
       rw [Finset.sum_apply]
-      simp [he, Pi.single_apply]
+      simp [he]
     rw [this]
     exact Ideal.sum_mem _ fun x _ => hall x
   have hp𝔐 : (algebraMap ℤ (G → ℤ) p) ∈ 𝔐 := by
@@ -596,8 +602,8 @@ theorem one_mem_I : (1 : G → ℤ) ∈ (I : Submodule ℤ (G → ℤ)) := by
     have hfe : f * e x₀ = algebraMap ℤ (G → ℤ) (f x₀) * e x₀ := by
       funext y
       by_cases hy : y = x₀
-      · subst hy; simp [he]
-      · simp [he, Pi.single_apply, hy]
+      · subst hy; simp
+      · simp [he, hy]
     have h1e : 1 - e x₀ ∈ 𝔐 := by
       have hz : (1 - e x₀) * e x₀ = 0 := by
         funext y
@@ -639,7 +645,7 @@ theorem main : ∃ (k : ℕ) (H : Fin k → Subgroup G) (a : Fin k → ℤ),
   let ε : T ≃ Fin k := Fintype.equivFin T
   refine ⟨k, fun i => (ε.symm i).1, fun i => c (ε.symm i), fun i => (ε.symm i).2, fun g => ?_⟩
   have hg := congrFun hc g
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.one_apply] at hg
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hg
   simp_rw [induced_one_eq_pc]
   rw [Fintype.sum_equiv ε.symm (fun i => (c (ε.symm i) : ℚ) * (pc (ε.symm i).1 g : ℚ))
     (fun t => (c t : ℚ) * (pc t.1 g : ℚ)) (fun _ => rfl)]

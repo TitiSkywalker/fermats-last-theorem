@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_sections_of_isAffineOpen
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem solution
   ·
     have hbot : U = ⊥ := by
       ext x
-      simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false, SetLike.mem_coe]
+      simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
       exact fun hx => hne ⟨⟨x, hx⟩⟩
     subst hbot
     haveI : Subsingleton ↑Γ(AlgebraicCurve.TwoChartIntegralModel R F j, ⊥) :=

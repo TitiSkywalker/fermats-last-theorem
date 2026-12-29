@@ -1,17 +1,20 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.LinearAlgebra.UnitaryGroup
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.LinearAlgebra.UnitaryGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_norm_zetaEntire_le_mul_pow_mul_exp_and_continuousOn
 
 set_option autoImplicit false
@@ -23,7 +26,7 @@ namespace ArchZetaUniform
 open Complex Set MeasureTheory
 
 private theorem mul_sub_sq_le (E d : ℝ) : E * d - d ^ 2 ≤ E ^ 2 / 4 := by
-  nlinarith [sq_nonneg (d - E / 2)]
+  linarith [sq_nonneg (d - E / 2)]
 
 private theorem re_sub_sq (z s : ℂ) : ((z - s) ^ 2).re = (z.re - s.re) ^ 2 - (z.im - s.im) ^ 2 := by
   rw [sq, Complex.mul_re, Complex.sub_re, Complex.sub_im]
@@ -119,7 +122,7 @@ private theorem norm_le_of_norm_le_on_lines {F : ℂ → ℂ} (hF : Differentiab
             field_simp
         _ ≤ B + δ := le_add_of_nonneg_left hB0
     · have hzre' : z.re = σL ∨ z.re = σR := by
-        simpa [mem_insert_iff, mem_singleton_iff] using hzre
+        simpa [mem_singleton_iff] using hzre
       have h1 : σL ≤ z.re := by
         rcases hzre' with h | h
         · rw [h]
@@ -406,7 +409,7 @@ private theorem kmat_isK {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 0) : A
   rw [ArchR.IsK, Matrix.mem_orthogonalGroup_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kmat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;>
+    simp [kmat, Matrix.mul_apply, Matrix.transpose_apply] <;>
     (try field_simp) <;> first | ring1 | linarith [hρ2]
 
 private theorem diagOne_mul_eq {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 0) (y : ℝ) :
@@ -419,7 +422,7 @@ private theorem diagOne_mul_eq {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [ArchR.diagOne, ArchR.unip, kmat, Yc, Xc, rho_sq, Matrix.det_fin_two, Matrix.mul_apply,
-      Fin.sum_univ_two, Matrix.smul_apply] <;>
+      Matrix.smul_apply] <;>
     (try field_simp) <;> ring1
 
 private theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
@@ -602,10 +605,10 @@ private theorem norm_zetaIntegral_le {p K₀ : ℝ}
   exact norm_W_mul_rpow_le D hK hg hy
 
 private theorem abs_le_rho_left (g : Matrix (Fin 2) (Fin 2) ℝ) : |g 1 0| ≤ rho g :=
-  Real.abs_le_sqrt (by nlinarith [sq_nonneg (g 1 1)])
+  Real.abs_le_sqrt (by linarith [sq_nonneg (g 1 1)])
 
 private theorem abs_le_rho_right (g : Matrix (Fin 2) (Fin 2) ℝ) : |g 1 1| ≤ rho g :=
-  Real.abs_le_sqrt (by nlinarith [sq_nonneg (g 1 0)])
+  Real.abs_le_sqrt (by linarith [sq_nonneg (g 1 0)])
 
 private theorem rho_le_wt (g : Matrix (Fin 2) (Fin 2) ℝ) : rho g ≤ wt g := by
   have h : rho g ≤ |g 1 0| + |g 1 1| := by
@@ -783,7 +786,7 @@ private theorem exists_line_bound (u : ℂ) (a : ZMod 2) :
 private theorem wt_weyl_mul (g : Matrix (Fin 2) (Fin 2) ℝ) : wt (ArchR.weyl * g) = wt g := by
   have hdet : (ArchR.weyl * g).det = g.det := by
     rw [Matrix.det_mul]
-    simp [ArchR.weyl, Matrix.det_fin_two_of]
+    simp [ArchR.weyl]
   have h00 : (ArchR.weyl * g) 0 0 = g 1 0 := by simp [ArchR.weyl, Matrix.mul_apply, Fin.sum_univ_two]
   have h01 : (ArchR.weyl * g) 0 1 = g 1 1 := by simp [ArchR.weyl, Matrix.mul_apply, Fin.sum_univ_two]
   have h10 : (ArchR.weyl * g) 1 0 = -g 0 0 := by simp [ArchR.weyl, Matrix.mul_apply, Fin.sum_univ_two]
@@ -876,7 +879,7 @@ private theorem continuousAt_W {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 
   have h1 : ContinuousOn (ArchR.asPi D.W) ArchR.glSet := D.smooth.continuousOn
   have hmem : Matrix.of.symm g ∈ ArchR.glSet := by
     show (Matrix.of (Matrix.of.symm g)).det ≠ 0
-    simpa using hg
+    exact hg
   have h2 : ContinuousAt (ArchR.asPi D.W) (Matrix.of.symm g) := h1.continuousAt (isOpen_glSet.mem_nhds hmem)
   have hW : D.W = fun h => ArchR.asPi D.W (Matrix.of.symm h) := by
     funext h

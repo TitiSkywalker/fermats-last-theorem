@@ -1,6 +1,11 @@
-import Definitions.Def_ExtCitation_AdmissibleExtension_v2
-import Theorems.Thm_AlgebraicClosure_stabilizer_primitiveRoot_three_le_of_isOpen_of_forall_inertia_inf_le
-import P2M.Util
+module
+public import Definitions.Def_ExtCitation_AdmissibleExtension_v2
+public import Theorems.Thm_AlgebraicClosure_stabilizer_primitiveRoot_three_le_of_isOpen_of_forall_inertia_inf_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_extVanishingCts_three
 
 set_option autoImplicit false

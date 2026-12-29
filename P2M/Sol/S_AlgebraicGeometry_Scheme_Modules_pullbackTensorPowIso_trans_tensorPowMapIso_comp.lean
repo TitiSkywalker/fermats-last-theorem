@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_eq_pullbackUnitIso
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_eq_pullbackUnitIso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorPowIso_trans_tensorPowMapIso_comp
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection
 
@@ -46,7 +51,7 @@ theorem solution
     simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_inv] at ihh
 
     have hP := congrArg Iso.inv (AlgebraicGeometry.Scheme.Modules.pullbackComp_app_tensorObj d c M L)
-    simp only [Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, tensorIso_inv, Iso.app_inv, Category.assoc] at hP
+    simp only [Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, tensorIso_inv, Iso.app_inv] at hP
     apply Iso.ext
     simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.app_inv, tensorIso_hom, whiskerRightIso_hom,
       Category.assoc]
@@ -63,8 +68,8 @@ theorem solution
     dsimp only [Scheme.Modules.tensorPow_zero]
     simp only [AlgebraicGeometry.Scheme.Modules.pullbackTensorUnitObjIso_eq_pullbackUnitIso, Iso.trans_refl]
     apply Iso.ext
-    simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
+    simp only [Iso.trans_hom, Iso.symm_hom]
     exact (Iso.eq_inv_comp _).mpr (AlgebraicGeometry.Scheme.Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom d c)
   | succ n ih =>
-    simp only [Scheme.Modules.pullbackTensorPowIso, Scheme.Modules.tensorPowMapIso]
+    simp only [Scheme.Modules.pullbackTensorPowIso]
     exact step (L.tensorPow n) _ _ _ _ _ _ _ _ _ _ _ ih

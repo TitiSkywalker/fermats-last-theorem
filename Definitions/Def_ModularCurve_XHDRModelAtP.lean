@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

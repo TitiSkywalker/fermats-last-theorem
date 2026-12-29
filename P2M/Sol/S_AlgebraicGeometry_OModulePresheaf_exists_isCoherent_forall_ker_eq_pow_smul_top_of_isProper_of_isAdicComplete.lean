@@ -1,26 +1,27 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
-import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_forall_smul_mem_range_of_cechPushforward_of_isIso_pullback_snd_of_isProper
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_kernel_cokernel_adicSystem_of_affHom_of_forall_ker_eq_pow_smul_top
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_affHom_cechPushforward_comp_eq_of_forall_ker_eq_pow_smul_top_of_isProper
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_forall_ker_eq_idealPowSub_one_of_forall_ker_eq_pow_smul_top
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_range_eq_ker_of_isProper_of_isAdicComplete
-import Theorems.Thm_AlgebraicGeometry_ChowDatumProj_nonempty_of
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_forall_exists_linearEquiv_tensorProduct_of_hom
-import Theorems.Thm_AlgebraicGeometry_ChowDatum_nonempty
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_surjective_of_range_eq_ker_of_isProper_of_isAdicComplete
-import Theorems.Thm_AlgebraicGeometry_exists_closeds_lt_forall_notMem_imp_mem_of_isClosedImmersion_of_nonempty
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_affHom_cechPushforward_apply_eq_of_forall_res_eq
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_smul_eq_zero_of_range_eq_idealPowSub_of_forall_ker_le_pow_smul_top
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_smul_eq_zero_of_comp_eq_zero_of_forall_smul_mem_pow_smul_top
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_coimage_adicSystem_of_forall_ker_le_range_sup_pow_smul_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_ideal_pow_le_of_forall_le_radical
-import Theorems.Thm_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_compactSpace_univ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_forall_smul_mem_range_of_cechPushforward_of_isIso_pullback_snd_of_isProper
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_affHom_cechPushforward_comp_eq_of_forall_ker_eq_pow_smul_top_of_isProper
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_forall_ker_eq_idealPowSub_one_of_forall_ker_eq_pow_smul_top
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_range_eq_ker_of_isProper_of_isAdicComplete
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_isClosedImmersion_proj_of_isAdicComplete
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_forall_exists_linearEquiv_tensorProduct_of_hom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_surjective_of_range_eq_ker_of_isProper_of_isAdicComplete
+public import Theorems.Thm_AlgebraicGeometry_exists_closeds_lt_forall_notMem_imp_mem_of_isClosedImmersion_of_nonempty
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_affHom_cechPushforward_apply_eq_of_forall_res_eq
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_smul_eq_zero_of_range_eq_idealPowSub_of_forall_ker_le_pow_smul_top
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_forall_smul_eq_zero_of_comp_eq_zero_of_forall_smul_mem_pow_smul_top
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_coimage_adicSystem_of_forall_ker_le_range_sup_pow_smul_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_forall_ideal_pow_le_of_forall_le_radical
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_ker_eq_pow_smul_top_of_isProper_of_isAdicComplete
 attribute [-instance] DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.OModulePresheaf.moduleSectionsHomSub AlgebraicGeometry.OModulePresheaf.smulSections AlgebraicGeometry.ProjSpace.twistObj.addCommGroup AlgebraicGeometry.ProjSpace.twistFam.module AlgebraicGeometry.ProjSpace.twistObj.module AlgebraicGeometry.ProjSpace.twistObj.moduleSections AlgebraicGeometry.ProjSpace.twistFam.addCommGroup AlgebraicGeometry.OModulePresheaf.familyFramesGradedModule.moduleBase AlgebraicGeometry.OModulePresheaf.FamilyFrames.module AlgebraicGeometry.OModulePresheaf.FamilyFrames.addCommGroup
 attribute [-simp] DoubleComplex.Bounded.mk.injEq DoubleComplex.Bounded.mk.sizeOf_spec DoubleComplex.Convergence.mk.injEq DoubleComplex.Convergence.mk.sizeOf_spec DoubleComplex.SubQuot.mk.sizeOf_spec DoubleComplex.SubQuot.mk.injEq ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.internalHom.ofAffHom_apply AlgebraicGeometry.OModulePresheaf.internalHom.toAffHom_app AlgebraicGeometry.ProjSpace.twistObj.mk.injEq AlgebraicGeometry.ProjSpace.twistObj.zero_val AlgebraicGeometry.ProjSpace.twistObj.add_val AlgebraicGeometry.ProjSpace.twist_res_val AlgebraicGeometry.ProjSpace.twist_smul_val AlgebraicGeometry.ProjSpace.twistGradeToObj_val AlgebraicGeometry.ProjSpace.twistObj.smul_val AlgebraicGeometry.ProjSpace.twistGradeEquiv_apply_val AlgebraicGeometry.ProjSpace.twistObj.mk.sizeOf_spec
@@ -55,7 +56,7 @@ theorem isReduced_subscheme_vanishingIdeal {X : Scheme.{u}} (T : Closeds X) :
   have hrad : (I.ideal U).IsRadical := by
     rw [← Ideal.radical_eq_iff]
     have := congrArg (fun J : X.IdealSheafData => J.ideal U) (radical_vanishingIdeal T)
-    simp [Scheme.IdealSheafData.radical_ideal] at this
+    simp at this
     exact this
   haveI : _root_.IsReduced (Γ(X, U.1) ⧸ I.ideal U) := (Ideal.isRadical_iff_quotient_reduced _).1 hrad
   change IsReduced (Spec (CommRingCat.of (Γ(X, U.1) ⧸ I.ideal U)))
@@ -109,7 +110,7 @@ private theorem _root_.GEDriver.nonempty_orderedAffineCover_of_compactSpace_univ
   refine ⟨{ ι := ↥t, U := fun i => i.1.1, isAffineOpen := fun i => i.1.2, iSup_eq_top := ?_ }⟩
   refine eq_top_iff.2 fun x _ => ?_
   have hx := ht (Set.mem_univ x)
-  simp only [Set.mem_iUnion, exists_prop] at hx
+  simp only [Set.mem_iUnion] at hx
   obtain ⟨U, hUt, hxU⟩ := hx
   exact Opens.mem_iSup.2 ⟨⟨U, hUt⟩, hxU⟩
 
@@ -214,7 +215,7 @@ theorem algebraised_of_quot_of_ker (S : AdicSys I q) (𝓙 : P.IdealSheafData)
         refine ⟨c, fun k => ?_⟩
         intro x hx
         have hx' : (ψK (k + c)).app U x ∈ LinearMap.ker ((j (k + c)).app U) := by
-          simpa [LinearMap.mem_ker] using hx
+          simpa using hx
         have h1 : (ψK (k + c)).app U x ∈ I ^ (k + 1) • (⊤ : Submodule A ((Ks (k + c)).obj U.1)) :=
           (hc k).2 hx'
 
@@ -260,7 +261,7 @@ theorem AdicSys.algebraised_of_killedBy_coe_eq_empty (S : AdicSys I q) (T : Clos
     (h : S.KilledBy (idealOf T) 1) : S.Algebraised :=
   S.algebraised_of_forall_eq_zero (fun k U x => by
     have h1 : (1 : Γ(P, U.1)) ∈ (idealOf T).ideal U ^ 1 := by
-      have hT' : T = ⊥ := Closeds.ext (by simpa using hT)
+      have hT' : T = ⊥ := Closeds.ext (hT)
       subst hT'
       rw [pow_one, show idealOf (⊥ : Closeds P) = ⊤ from Scheme.IdealSheafData.vanishingIdeal_bot,
         Scheme.IdealSheafData.ideal_top, Pi.top_apply]
@@ -398,7 +399,7 @@ theorem stepC
         refine ⟨c, fun k => ?_⟩
         intro x hx
         have hx' : (ψK (k + c)).app U x ∈ LinearMap.ker ((j (k + c)).app U) := by
-          simpa [LinearMap.mem_ker] using hx
+          simpa using hx
         have h1 := (hc k).2 hx'
         have hmap : Submodule.map ((ψK (k + c)).app U) (I ^ (k + 1) • (⊤ : Submodule A (GK.obj U.1)))
             = I ^ (k + 1) • (⊤ : Submodule A ((Ks (k + c)).obj U.1)) := by
@@ -426,8 +427,7 @@ theorem algebraised_of_killedBy
       by_cases hT : (T : Set P) = ∅
       · exact AdicSys.algebraised_of_killedBy_coe_eq_empty S T hT hS1
       ·
-        obtain ⟨T₁, T₂, hT₁, hT₂, hT12⟩ : ∃ T₁ T₂ : Closeds P, T₁ < T ∧ T₂ < T ∧ T = T₁ ⊔ T₂ := by
-          exact exists_closeds_lt_sup_eq T (Set.nonempty_iff_ne_empty.2 hT) hirr
+        obtain ⟨T₁, T₂, hT₁, hT₂, hT12⟩ : ∃ T₁ T₂ : Closeds P, T₁ < T ∧ T₂ < T ∧ T = T₁ ⊔ T₂ := exists_closeds_lt_sup_eq T (Set.nonempty_iff_ne_empty.2 hT) hirr
         refine algebraised_of_quot_of_ker S (idealOf T₁)
           (fun Q hQ => ih T₁ hT₁ 1 Q ((Q.killedBy_one_iff _).2 hQ)) ?_
         intro K j hjc hjr hji

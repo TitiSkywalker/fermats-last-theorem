@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularGroup_exists_bounds_smul_of_mem_fd_of_im_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularGroup_exists_bounds_smul_of_mem_fd_of_im_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularGroup_exists_finset_box_or_cusp
 
 open scoped UpperHalfPlane MatrixGroups

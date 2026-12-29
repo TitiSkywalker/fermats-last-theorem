@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModuliPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModuliPoint
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg.WeierstrassCurve WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_Point_vcInvFun_neg_heq_neg.WeierstrassCurve.Affine"

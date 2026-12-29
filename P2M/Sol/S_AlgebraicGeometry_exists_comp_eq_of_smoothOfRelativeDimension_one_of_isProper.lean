@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_hom_comp_eq_and_comp_eq_of_isProper_of_isDiscreteValuationRing_stalk
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import Theorems.Thm_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
-import Theorems.Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_hom_comp_eq_and_comp_eq_of_isProper_of_isDiscreteValuationRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+public import Theorems.Thm_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
+public import Theorems.Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_of_smoothOfRelativeDimension_one_of_isProper
 
 set_option autoImplicit false
@@ -24,8 +29,7 @@ theorem solution
   haveI : LocallyOfFiniteType c := inferInstance
   haveI : IsLocallyNoetherian C := LocallyOfFiniteType.isLocallyNoetherian c
 
-  have hdim : topologicalKrullDim ↥C ≤ 1 := by
-    simpa using SmoothOfRelativeDimension.topologicalKrullDim_le c 1
+  have hdim : topologicalKrullDim ↥C ≤ 1 := SmoothOfRelativeDimension.topologicalKrullDim_le c 1
   haveI : JacobsonSpace ↥C := jacobsonSpace_of_locallyOfFiniteType c
   have hclosed : ∀ x : ↥C, x ∉ U → IsClosed ({x} : Set ↥C) := by
     intro x hxU

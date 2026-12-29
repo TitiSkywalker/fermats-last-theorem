@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

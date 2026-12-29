@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_taylorRem_mem_toValuationSubring
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem sub_evalAt_mul_inv_mem' (v : Place K F) (hv : v.IsRational) {t : F} (ht 
   have hx : g - algebraMap K F (v.evalAt g) ∈ v.toValuationSubring := sub_mem hg hc
   by_cases hx0 : g - algebraMap K F (v.evalAt g) = 0
   · rw [hx0, zero_mul]; exact zero_mem _
-  have ht0 : t ≠ 0 := by rintro rfl; simp [Place.ord_zero] at ht
+  have ht0 : t ≠ 0 := by rintro rfl; simp at ht
   have hval : v.evalAt (g - algebraMap K F (v.evalAt g)) = 0 := by
     rw [P2MJetT1.evalAt_sub_of_mem' v hv hg hc, v.evalAt_algebraMap_eq, sub_self]
   have hord0 : v.ord (g - algebraMap K F (v.evalAt g)) ≠ 0 := fun h0 =>
@@ -50,7 +56,7 @@ theorem solution
     (hf : f ∈ v.toValuationSubring) (r : ℕ) :
     taylorRem v t f r ∈ v.toValuationSubring := by
   induction r with
-  | zero => simpa using hf
+  | zero => exact hf
   | succ r ih =>
     rw [taylorRem_succ]
     exact P2MJetT1.sub_evalAt_mul_inv_mem' v hv ht ih

@@ -1,54 +1,46 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_ModularCurve_DRResolvedModelCharts
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_MvPolynomial_CrossingQuotient
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isIso_toCrossing_morphismRestrict_basicOpen_U_sup_basicOpen_V
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
-import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
-import Theorems.Thm_AlgebraicGeometry_exists_etale_nhd_of_flat_stalkMap_of_map_maximalIdeal_eq_of_isIso_residueFieldMap
-import Theorems.Thm_ModularCurve_DRModelPackage_forall_exists_orientedCrossingChart
-import Theorems.Thm_MvPolynomial_CrossingQuotient_isRegularRing_of_irreducible
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isRegularLocalRing_stalk_of_isRegularRing
-import Theorems.Thm_ModularCurve_DRModelPackage_injective_baseChangeMap_compInf_of_exists_section
-import Theorems.Thm_ModularCurve_DRModel_isClosed_singleton_baseChangeMap_residue_apply
-import Theorems.Thm_ModularCurve_DRModel_baseChangeMap_apply_notMem_preimage_basicOpen
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_mem_preimage_smoothLocus
-import Theorems.Thm_ModularCurve_DRModel_isIntegral_pullback_toBase
-import Theorems.Thm_ModularCurve_DRModelPackage_locallyOfFinitePresentation_toBase
-import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-import Theorems.Thm_ModularCurve_ssJSet_nonempty
-import Theorems.Thm_ModularCurve_ssJSet_finite
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_prod_vanishingIdeal_eq_of_pairwise_disjoint_of_support_eq_iSup
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
-import Theorems.Thm_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_idealSheafData_chartTable
-import Theorems.Thm_ModularCurve_DRModelPackage_isRegularLocalRing_stalk_of_forall_ne_baseChangeMap_crossing
-import Theorems.Thm_ModularCurve_DRModelPackage_ringKrullDim_stalk_pullback_toBase_le_two
-import Definitions.Def_ModularCurve_ResolvedModelSite
-import Theorems.Thm_V3Glue_ChartInput_isReduced_Y
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_V3Asm_comp_isInvertible
-import Theorems.Thm_V3Asm_comp_prod
-import Theorems.Thm_V3Asm_eta_stalk
-import Theorems.Thm_V3Asm_codim
-import Theorems.Thm_V3Asm_strict_iso_inf
-import Theorems.Thm_V3Asm_strict_iso_zero
-import Theorems.Thm_V3Asm_edgePt_mem
-import Theorems.Thm_V3Asm_edgePt_exhaust
-import Theorems.Thm_V3Asm_edgePt_transversal
-import Theorems.Thm_V3Asm_exc_rational
-import Theorems.Thm_V3Asm_exists_smoothOffEdges
-import Theorems.Thm_V3Asm_label
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_ModularCurve_DRResolvedModelCharts
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isIso_toCrossing_morphismRestrict_basicOpen_U_sup_basicOpen_V
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isProper_toCrossing
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
+public import Theorems.Thm_AlgebraicGeometry_exists_etale_nhd_of_flat_stalkMap_of_map_maximalIdeal_eq_of_isIso_residueFieldMap
+public import Theorems.Thm_ModularCurve_DRModelPackage_forall_exists_orientedCrossingChart
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_isRegularRing_of_irreducible
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_isRegularLocalRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isRegularLocalRing_stalk_of_isRegularRing
+public import Theorems.Thm_ModularCurve_DRModelPackage_injective_baseChangeMap_compInf_of_exists_section
+public import Theorems.Thm_ModularCurve_DRModel_isClosed_singleton_baseChangeMap_residue_apply
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_prod_vanishingIdeal_eq_of_pairwise_disjoint_of_support_eq_iSup
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_idealSheafData_chartTable
+public import Theorems.Thm_ModularCurve_DRModelPackage_isRegularLocalRing_stalk_of_forall_ne_baseChangeMap_crossing
+public import Theorems.Thm_ModularCurve_DRModelPackage_ringKrullDim_stalk_pullback_toBase_le_two
+public import Definitions.Def_ModularCurve_ResolvedModelSite
+public import Theorems.Thm_V3Glue_ChartInput_isReduced_Y
+public import Theorems.Thm_V3Asm_comp_isInvertible
+public import Theorems.Thm_V3Asm_comp_prod
+public import Theorems.Thm_V3Asm_eta_stalk
+public import Theorems.Thm_V3Asm_codim
+public import Theorems.Thm_V3Asm_strict_iso_inf
+public import Theorems.Thm_V3Asm_strict_iso_zero
+public import Theorems.Thm_V3Asm_edgePt_mem
+public import Theorems.Thm_V3Asm_edgePt_exhaust
+public import Theorems.Thm_V3Asm_edgePt_transversal
+public import Theorems.Thm_V3Asm_exc_rational
+public import Theorems.Thm_V3Asm_exists_smoothOffEdges
+public import Theorems.Thm_V3Asm_label
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts
 attribute [-instance] AlgebraicGeometry.Scheme.branchIdeal_isPrime WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin
 attribute [-instance] AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK
@@ -261,7 +253,7 @@ private theorem _root_.V3Glue.ChartInput.comap_ιX0_compG_inr (hx : ∀ n, IsClo
     (C.compG hRF gRes hgRes ξ hξ (Sum.inr ⟨n, k⟩)).comap C.toGlueInput.ιX0 = ⊤ := by
   rw [← support_eq_bot_iff, support_comap]
   ext y0
-  simp only [Closeds.coe_preimage, Set.mem_preimage, Closeds.coe_bot, Set.mem_empty_iff_false, iff_false]
+  simp only [Closeds.coe_preimage, Closeds.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hy
   have h1 := C.exc_image' hRF gRes hgRes ξ hξ hx n k _ hy
   have h2 : C.toGlueInput.toDR (C.toGlueInput.ιX0 y0) = y0.1 := by
@@ -426,7 +418,7 @@ private theorem _root_.V3Glue.ChartInput.eq_j_of_q_mem_X0 (y : C.Y n) (hy : ((C.
     rw [h]
     exact Subtype.ext (by
       have h2 := congrArg (fun φ => φ.base w) (X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n))
-      simpa using h2)
+      exact h2)
   subst hw
   congr 1
   exact Subtype.ext (congrArg Subtype.val hqw).symm
@@ -495,7 +487,7 @@ theorem Algebra.FormallyUnramified.isReduced_of_isDomain_of_flat (A B : Type*) [
       Module.Flat.rTensor_preserves_injective_linearMap _ (IsFractionRing.injective A K)
     have hφ' : ⇑φ = ((Algebra.linearMap A K).rTensor B) ∘ (TensorProduct.lid A B).symm := by
       ext b
-      simp [φ, Algebra.TensorProduct.includeRight_apply, LinearMap.rTensor_tmul]
+      simp [φ, LinearMap.rTensor_tmul]
     rw [hφ']
     exact h1.comp (TensorProduct.lid A B).symm.injective
   exact isReduced_of_injective φ hφ
@@ -713,7 +705,7 @@ private theorem _root_.V3Glue.ChartInput.isRegularLocalRing_stalk_glued_and_ring
       have h := congr($(C.toGlueInput.ιX0_toDR).base x0)
       simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
       rw [h] at hy
-      simpa using hy
+      exact hy
     obtain ⟨h1, h2⟩ := hX0 x0 hP
     exact ⟨(IsOpenImmersion.isRegularLocalRing_stalk_iff C.toGlueInput.ιX0 x0).mpr h1,
       (IsOpenImmersion.ringKrullDim_stalk_eq C.toGlueInput.ιX0 x0) ▸ h2⟩
@@ -915,7 +907,7 @@ theorem hrat' : ∀ x : ↥(pullback (𝔛.compInf κ) (𝔛.compZero κ)),
     exact (show s ≫ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ (IsLocalRing.ResidueField O)))) ≫
         Spec.map (CommRingCat.ofHom (IsLocalRing.residue O))) = Spec.map (CommRingCat.ofHom (IsLocalRing.residue O)) by
       rw [← Category.assoc, hs, Category.id_comp])
-  · simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hx ⊢
+  · simp only [TopCat.coe_comp, Function.comp_apply] at hx ⊢
     exact hx.symm
 
 theorem SH : V3Asm.SiteHyps p 𝔛 O κ toκ where
@@ -1164,7 +1156,7 @@ theorem exists_toDR_η_eq_bc (v : X0MqComponents 𝕎) :
   rcases v with j | ⟨n, k⟩
   · have h0 : ∀ z : (C p hp 𝔛 O hϖ κ toκ hrat).X0, (toDR p hp 𝔛 O hϖ κ toκ hrat).base ((D p hp 𝔛 O hϖ κ toκ hrat).ιX0.base z) = z.1 := fun z => by
       have := congr($((D p hp 𝔛 O hϖ κ toκ hrat).ιX0_toDR).base z)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+      simp only [TopCat.comp_app] at this
       exact this.trans (by simp)
     show ∃ w, (toDR p hp 𝔛 O hϖ κ toκ hrat).base ((D p hp 𝔛 O hϖ κ toκ hrat).ιX0.base ⟨V3Asm.ξ p 𝔛 O κ toκ j, hξ p hp 𝔛 O hϖ κ toκ hrat j⟩) = _
     rw [h0]

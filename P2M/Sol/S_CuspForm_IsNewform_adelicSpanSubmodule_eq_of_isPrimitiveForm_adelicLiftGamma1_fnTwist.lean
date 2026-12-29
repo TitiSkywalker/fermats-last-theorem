@@ -1,32 +1,34 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Theorems.Thm_CuspForm_IsEigenformWith_isIsotypicCuspFormAt_of_isAdelicLiftOfGamma1
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_isIsotypicCuspFormAt_one_of_isAdelicLiftOf
-import Theorems.Thm_CuspForm_HasNebentypus_exists_isFiniteOrderHeckeChar_centralScalar_mul_of_isAdelicLiftOfGamma1
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_hasArchType0_archWeightCharFamily_two
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_hasArchType0_archWeightCharFamily_two
-import Theorems.Thm_AutomorphicForm_hasArchType0_fnTwist
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_cuspConstituentMeets_span_image_fnTwist_of_isIsotypicCuspFormAt_of_isBoundedGenuineFn_of_forall_not_dvd
-import Theorems.Thm_AutomorphicForm_IsIsotypicCuspFormAt_of_le_of_subset
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_mem_span_rightTranslate_finiteAdelic_of_isCuspConstituent_of_finiteDimensional_of_mem_levelInvariantSubmodule_of_mem_archCutSubmodule_ofChar_of_pos
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_isBoundedGenuineFn_productionPinsGeneral_stdAddChar
-import Theorems.Thm_AutomorphicForm_eq_of_isCuspConstituent_of_cuspConstituentMeets_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_inf_archCutSubmodule_le_iSup_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
-import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_ne_zero
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Theorems.Thm_CuspForm_IsEigenformWith_isIsotypicCuspFormAt_of_isAdelicLiftOfGamma1
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_isIsotypicCuspFormAt_one_of_isAdelicLiftOf
+public import Theorems.Thm_CuspForm_HasNebentypus_exists_isFiniteOrderHeckeChar_centralScalar_mul_of_isAdelicLiftOfGamma1
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_hasArchType0_archWeightCharFamily_two
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_hasArchType0_archWeightCharFamily_two
+public import Theorems.Thm_AutomorphicForm_hasArchType0_fnTwist
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_cuspConstituentMeets_span_image_fnTwist_of_isIsotypicCuspFormAt_of_isBoundedGenuineFn_of_forall_not_dvd
+public import Theorems.Thm_AutomorphicForm_IsIsotypicCuspFormAt_of_le_of_subset
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_mem_span_rightTranslate_finiteAdelic_of_isCuspConstituent_of_finiteDimensional_of_mem_levelInvariantSubmodule_of_mem_archCutSubmodule_ofChar_of_pos
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_isBoundedGenuineFn_productionPinsGeneral_stdAddChar
+public import Theorems.Thm_AutomorphicForm_eq_of_isCuspConstituent_of_cuspConstituentMeets_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_inf_archCutSubmodule_le_iSup_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_adelicSpanSubmodule_eq_of_isPrimitiveForm_adelicLiftGamma1_fnTwist
 attribute [-instance] instCountableOfNumberField_definitions AutomorphicForm.GaussTwist.instFiniteLocalGaussFactorValHeightOneSpectrumRingOfIntegersMemFinsetModulusPrimes AutomorphicForm.GaussTwist.instFintypeGaussIndex AutomorphicForm.GaussTwist.instCommGroupGaussIndex RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar
 attribute [-instance] AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension
@@ -105,7 +107,7 @@ private theorem dense_ratPoints :
     Rat.denseRange_cast.prod Rat.denseRange_cast
   have h2 : {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} =
       Complex.equivRealProdCLM ⁻¹' (Set.range ((↑) : ℚ → ℝ) ×ˢ Set.range ((↑) : ℚ → ℝ)) := by
-    ext w; simp [Set.mem_prod]
+    ext w; simp
   have hS : Dense {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} := by
     rw [h2]; exact h1.preimage Complex.equivRealProdCLM.toHomeomorph.isOpenMap
   exact hS.preimage UpperHalfPlane.isOpenEmbedding_coe.isOpenMap
@@ -162,8 +164,7 @@ theorem liftGamma1_ne_zero {M : ℕ} {g : CuspForm (CongruenceSubgroup.Gamma1 M)
       rw [UpperHalfPlane.coe_im] at hy
       apply UpperHalfPlane.ext
       rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
-      simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
+      simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
         Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
       apply Complex.ext <;> simp [← hx, ← hy]
     rw [hpt] at hg1
@@ -383,7 +384,7 @@ theorem solution
       intro v
       apply Units.ext
       rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
-      simp [heckeGen, heckeGenAt, diagOne_coe_apply, uniformizerIdele, Matrix.diagonal]
+      simp [heckeGen, heckeGenAt, diagOne_coe_apply, uniformizerIdele]
 
     have hab : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ Sstar → Ψ'.a v = Ψh.a v ∧ Ψ'.b v = Ψh.b v := by
       intro v hv
@@ -449,7 +450,7 @@ theorem solution
     rw [hΦ'def, fnTwist_apply, Pi.zero_apply, mul_eq_zero] at hx
     rcases hx with hx | hx
     · exact absurd hx (by simp [chiDet])
-    · simpa using hx
+    · exact hx
 
   have A : Φ' ∈ Submodule.span ℂ ((fun x => rightTranslate ℚ x Φh) '' (finiteAdelicGL2Subgroup ℚ : Set (AdelicGL2 (𝓞 ℚ) ℚ))) :=
     AutomorphicForm.CuspidalConstituent.mem_span_rightTranslate_finiteAdelic_of_isCuspConstituent_of_finiteDimensional_of_mem_levelInvariantSubmodule_of_mem_archCutSubmodule_ofChar_of_pos
@@ -465,7 +466,7 @@ theorem solution
     · rintro _ ⟨Θ, hΘ, rfl⟩; exact ⟨Θ, hΘ, rfl⟩
     · exact ⟨0, Vg.zero_mem, by funext x; simp [fnTwist_apply]⟩
     · rintro a b - - ⟨Θa, ha, rfl⟩ ⟨Θb, hb, rfl⟩
-      exact ⟨Θa + Θb, Vg.add_mem ha hb, by funext x; simp [fnTwist_apply, mul_add]⟩
+      exact ⟨Θa + Θb, Vg.add_mem ha hb, by funext x; simp [mul_add]⟩
     · rintro r a - ⟨Θa, ha, rfl⟩
       exact ⟨r • Θa, Vg.smul_mem r ha, by funext x; simp [fnTwist_apply]; ring⟩
   have hΘeq : Θ = fnTwist ℚ η⁻¹ Φh := by
@@ -495,14 +496,14 @@ theorem solution
       have hc : chiDet (𝓞 ℚ) ℚ η x ≠ 0 := by unfold chiDet; exact Units.ne_zero _
       have hrel : rightTranslate ℚ x Φ' = chiDet (𝓞 ℚ) ℚ η x • fnTwist ℚ η (rightTranslate ℚ x Φ) := by
         funext y
-        simp only [hΦ'def, rightTranslate_apply, fnTwist_apply, Pi.smul_apply, smul_eq_mul, chiDet, map_mul,
+        simp only [hΦ'def, rightTranslate_apply, fnTwist_apply, Pi.smul_apply, chiDet, map_mul,
           Units.val_mul]
         ring
       have hrel' : fnTwist ℚ η (rightTranslate ℚ x Φ) = (chiDet (𝓞 ℚ) ℚ η x)⁻¹ • rightTranslate ℚ x Φ' := by
         rw [hrel, smul_smul, inv_mul_cancel₀ hc, one_smul]
       rw [hrel']
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, hx, rfl⟩)
-    · have h0 : fnTwist ℚ η (0 : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) = 0 := by funext x; simp [fnTwist_apply]
+    · have h0 : fnTwist ℚ η (0 : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) = 0 := by funext x; simp
       show fnTwist ℚ η 0 ∈ _
       rw [h0]; exact Submodule.zero_mem _
     · intro a c _ _ ha hc

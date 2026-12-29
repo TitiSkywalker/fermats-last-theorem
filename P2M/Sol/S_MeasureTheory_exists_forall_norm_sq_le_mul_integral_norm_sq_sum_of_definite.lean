@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_norm_sq_le_mul_integral_norm_sq_sum_of_definite
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem q_smul (c : ℂ) (a : Fin n → ℂ) : q μ b (c • a) = ‖c‖ ^ 2 * 
   rw [← integral_const_mul]
   congr 1; funext x
   have : ∑ j, (c • a) j * b j x = c * ∑ j, a j * b j x := by
-    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_; simp [Pi.smul_apply, mul_assoc]
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_; simp [mul_assoc]
   rw [this, norm_mul, mul_pow]
 
 theorem norm_sq_eq_re_mul_conj (z : ℂ) : (‖z‖ ^ 2 : ℝ) = (z * conj z).re := by

@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_commute_archDeriv_and_sum_reversed_cubic_eq
 
 set_option autoImplicit false
@@ -66,9 +72,8 @@ theorem lie_K2 (a b : Fin 3) : ⁅D a b, ∑ i : Fin 3, ∑ j : Fin 3, D i j * D
   abel
 
 theorem lie_K3 (a b : Fin 3) : ⁅D a b, ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, D i j * D j k * D k i⁆ = 0 := by
-  simp only [lie_sum', mul_assoc]
-  simp only [lie_mul₂, hD, sub_mul, mul_sub, add_mul, mul_add, ite_mul, mul_ite, zero_mul, mul_zero, mul_assoc,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
+  simp only [lie_sum']
+  simp only [lie_mul₂, hD, sub_mul, mul_sub, add_mul, mul_add, ite_mul, mul_ite, zero_mul, mul_zero, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
     if_true, sum_sum_ite_eq_outer, sum_sum_ite_eq_outer', sum_sum_sum_ite_eq_outer, sum_sum_sum_ite_eq_outer']
   abel
 

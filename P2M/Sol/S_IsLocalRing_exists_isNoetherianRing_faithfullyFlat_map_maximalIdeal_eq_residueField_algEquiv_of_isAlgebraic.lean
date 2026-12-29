@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AdjoinRoot_exists_isLocalRing_faithfullyFlat_residueField_algEquiv_of_irreducible_map
-import Theorems.Thm_Subring_exists_isLocalRing_isNoetherianRing_faithfullyFlat_of_directed_of_flat_of_map_maximalIdeal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdjoinRoot_exists_isLocalRing_faithfullyFlat_residueField_algEquiv_of_irreducible_map
+public import Theorems.Thm_Subring_exists_isLocalRing_isNoetherianRing_faithfullyFlat_of_directed_of_flat_of_map_maximalIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_isNoetherianRing_faithfullyFlat_map_maximalIdeal_eq_residueField_algEquiv_of_isAlgebraic
 
 set_option autoImplicit false
@@ -92,7 +97,7 @@ theorem comap_map_ρ {y x : WithTop K} (h : y ≤ x) (I : Ideal (P T y)) :
   have hle : I.map (ρ T h) ≤ I.comap (MvPolynomial.killCompl (incl_injective h)) := by
     rw [Ideal.map_le_iff_le_comap]
     intro q hq
-    simpa [Ideal.mem_comap, ρ] using hq
+    simpa [ρ] using hq
   have h2 := hle hp
   simpa [Ideal.mem_comap, ρ] using h2
 

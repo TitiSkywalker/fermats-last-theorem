@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_summable_integral_rpow_neg_and_summable_rpow_neg_of_ncard_spread_le
 
 set_option autoImplicit false
@@ -71,7 +77,7 @@ theorem summable_indicator_rpow_neg_of_ncard_le {ι : Type} (P : ι → Prop) [D
           obtain ⟨hfinR, hR⟩ := hcount ((n : ℝ) + 1) (by positivity)
           have hsub : (((u.filter P).filter (fun e => ⌊s e⌋₊ = n)) : Set ι) ⊆ {e : ι | P e ∧ s e ≤ (n : ℝ) + 1} := by
             intro e he
-            simp only [Finset.coe_filter, Finset.mem_filter, Set.mem_setOf_eq] at he
+            simp only [Finset.coe_filter, Finset.mem_filter] at he
             refine ⟨he.1.2, ?_⟩
             have := Nat.lt_floor_add_one (s e)
             rw [he.2] at this
@@ -190,7 +196,7 @@ theorem solution
             Finset.sum_le_sum fun v _ => le_add_of_nonneg_right (abs_nonneg _)
           have h4 : sp e / (4 * N) ≤ (∑ v : V, |t + τ e v|) / 2 := by
             rw [div_le_iff₀ h4N]
-            nlinarith [h2, hN1]
+            linarith [h2, hN1]
           have h5 : a + |t + τ e v₀| / 2 ≤ 1 + ∑ v : V, (|t + τ e v| + |t - τ' e v|) := by rw [ha]; linarith
           exact Real.rpow_le_rpow_of_nonpos (by positivity) h5 (by simp)
         have hint := integrable_profile a ha0 (τ e v₀) (B : ℝ) hBr
@@ -204,7 +210,7 @@ theorem solution
 
               have hq : (1 + sp e) / (4 * N) ≤ a := by
                 rw [ha, div_le_iff₀ h4N, add_mul, div_mul_cancel₀ _ h4N.ne']
-                nlinarith [hN1, hsp0 e]
+                linarith [hN1, hsp0 e]
               have hneg : (1 : ℝ) - B ≤ 0 := by linarith
               calc a ^ (1 - (B : ℝ)) ≤ ((1 + sp e) / (4 * N)) ^ (1 - (B : ℝ)) :=
                     Real.rpow_le_rpow_of_nonpos (by positivity) hq hneg

@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField NumberField.AdelicFourier AutomorphicForm
 theorem NumberField.AdelicFourier.fourierIntegral_mem_schwartzBruhat (F : Type) [Field F] [NumberField F]

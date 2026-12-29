@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_frobTwo_frobTwo_and_exists_generator
 
 set_option autoImplicit false
@@ -128,7 +134,7 @@ theorem F3a_core
   have hIπ : ∀ a ∈ Ideal.span {π}, (Ideal.Quotient.mk I).comp (algebraMap 𝒪 Onr) a = 0 := by
     intro a ha
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 ha
-    simp only [RingHom.comp_apply, map_mul]
+    simp only [map_mul]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_left _ _ (Ideal.subset_span rfl))
   let φ : 𝒪 ⧸ Ideal.span {π} →+* Onr ⧸ I := Ideal.Quotient.lift _ ((Ideal.Quotient.mk I).comp (algebraMap 𝒪 Onr)) hIπ
   have hφ : ∀ a : 𝒪, φ (Ideal.Quotient.mk _ a) = Ideal.Quotient.mk I (algebraMap 𝒪 Onr a) := fun a => rfl
@@ -190,8 +196,8 @@ theorem F3a_core
         · show Fr v' = v'
           apply hdivFr Fr
           rw [mul_comm, hv', map_sub, show Fr v = v from hv, Fr.commutes]
-        · simp [Fin.sum_univ_one, ← hπ']; rw [mul_comm, hv']; ring) x hx
-      exact ⟨a 0, by simpa [Fin.sum_univ_one] using ha⟩
+        · simp [Fin.sum_univ_one]; rw [mul_comm, hv']; ring) x hx
+      exact ⟨a 0, by simpa using ha⟩
     · rintro ⟨a, rfl⟩; exact Fr.commutes a
 
   set O2 := (AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) with hO2
@@ -213,7 +219,7 @@ theorem F3a_core
     have hr : ((r : ℕ) : 𝒪) ∈ Ideal.span {π} := hunr ▸ Ideal.subset_span rfl
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hr
     rw [← map_natCast ((Ideal.Quotient.mk I).comp (algebraMap 𝒪 Onr)), ← hc]
-    simp only [RingHom.comp_apply, map_mul]
+    simp only [map_mul]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_left _ _ (Ideal.subset_span rfl))
 
   haveI hAC : IsAlgClosed (Onr ⧸ I) := by
@@ -367,9 +373,9 @@ theorem F3a_core
     refine ⟨![a, b], v', ?_, ?_⟩
     · show v' ∈ O2
       rw [memO2] at hmem ⊢
-      have := hdivFr (Fr.trans Fr) v' (by simpa [AlgEquiv.trans_apply] using hmem)
-      simpa [AlgEquiv.trans_apply] using this
-    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, ← hπ', mul_one]
+      have := hdivFr (Fr.trans Fr) v' (by simpa using hmem)
+      simpa using this
+    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, ← hπ']
       linear_combination (-1 : Onr) * hv''
   have hspan : ∀ v : Onr, v ∈ O2 → ∃ a b : 𝒪, v = algebraMap 𝒪 Onr a + algebraMap 𝒪 Onr b * ζ := by
     intro v hv
@@ -500,7 +506,7 @@ theorem solution
       refine eq_top_iff.2 fun z _ => ?_
       obtain ⟨v, rfl⟩ := Ideal.Quotient.mk_surjective z
       obtain ⟨a, b, hv⟩ := hspan v.1 v.2
-      have hv' : v = algebraMap 𝒪 _ a + algebraMap 𝒪 _ b * ζE := Subtype.ext (by simpa using hv)
+      have hv' : v = algebraMap 𝒪 _ a + algebraMap 𝒪 _ b * ζE := Subtype.ext (hv)
       rw [hv', map_add, map_mul]
       refine Subalgebra.add_mem _ ?_ (Subalgebra.mul_mem _ ?_ (Algebra.self_mem_adjoin_singleton 𝒪 _))
       · exact Subalgebra.algebraMap_mem _ a
@@ -512,7 +518,7 @@ theorem solution
       refine ⟨s, -p, ?_⟩
       have key : ζ ^ 2 = algebraMap 𝒪 Onr s * ζ + algebraMap 𝒪 Onr (-p) := by
         rw [map_neg, ← hs, ← hp]; ring
-      have keyE : ζE ^ 2 = algebraMap 𝒪 _ s * ζE + algebraMap 𝒪 _ (-p) := Subtype.ext (by simpa using key)
+      have keyE : ζE ^ 2 = algebraMap 𝒪 _ s * ζE + algebraMap 𝒪 _ (-p) := Subtype.ext (key)
       have := congrArg (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)})) keyE
       rw [map_pow, map_add, map_mul] at this
       exact this

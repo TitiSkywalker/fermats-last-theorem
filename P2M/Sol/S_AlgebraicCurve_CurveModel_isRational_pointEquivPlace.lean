@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_range_stalk_section_eq
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_range_stalk_section_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
-import P2M.Sol.S_ModularForm_heckeT_trace_alSlash_of_eigen
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import P2M.Sol.S_ModularForm_heckeT_trace_alSlash_of_eigen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem ModularForm.heckeT_trace_alSlash_of_eigen (q : ℕ) {M : ℕ} [NeZero M]

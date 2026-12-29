@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_faithfullyFlat_of_directed_of_forall_faithfullyFlat
 
 set_option autoImplicit false
@@ -71,7 +77,7 @@ theorem solution
 
     have hrel : ∑ s, ((g s : ↥K) : H) * h s = 0 := by
       rw [map_sum] at hz
-      simp [TensorProduct.lift.tmul] at hz
+      simp at hz
       exact hz
 
     let g' : ↥S → ↥(F i) := fun s => ⟨(g s : H), hi s⟩

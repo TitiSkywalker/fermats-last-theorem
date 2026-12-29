@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_existsUnique_algHom_chartERing_line_eq_and_natural_of_inEdgeChart
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -73,7 +77,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -92,7 +96,7 @@ theorem eq_of_span_xi_eq (b b' : B)
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem
   have h1 := congrArg (coord (K := K) B 1) hc
   have h0 := congrArg (coord (K := K) B 0) hc
-  simp only [map_smul, map_add, coord_tmul_stdBasisVec, smul_eq_mul] at h1 h0
+  simp only [map_smul, map_add, coord_tmul_stdBasisVec] at h1 h0
   simp at h1 h0
   rw [← h0, h1, one_mul]
 
@@ -105,7 +109,7 @@ theorem eq_of_span_eta_eq (b b' : B)
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem
   have h0 := congrArg (coord (K := K) B 0) hc
   have h1 := congrArg (coord (K := K) B 1) hc
-  simp only [map_smul, map_add, coord_tmul_stdBasisVec, smul_eq_mul] at h1 h0
+  simp only [map_smul, map_add, coord_tmul_stdBasisVec] at h1 h0
   simp at h1 h0
   rw [← h1, h0, one_mul]
 

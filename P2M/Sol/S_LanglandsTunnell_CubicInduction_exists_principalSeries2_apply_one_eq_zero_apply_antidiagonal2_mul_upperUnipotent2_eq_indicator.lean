@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_principalSeries2_apply_one_eq_zero_apply_antidiagonal2_mul_upperUnipotent2_eq_indicator
 
@@ -41,9 +46,9 @@ theorem antidiagonal2_upperUnipotent2_diagonal2 (x : F) (a : Fin 2 → Fˣ) :
     antidiagonal2 p * upperUnipotent2 p x * diagonal2 p a =
       diagonal2 p ![a 1, a 0] * (antidiagonal2 p * upperUnipotent2 p (((a 0)⁻¹ : Fˣ) * a 1 * x)) := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal2_coe, upperUnipotent2_coe, diagonal2_coe]
+  simp only [Units.val_mul, antidiagonal2_coe, diagonal2_coe]
   ext i j : 1
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
   rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (a 0).ne_zero, one_mul, mul_comm]
 
 theorem prof_rep_upperUnipotent2 (f : PS) (s x : F) : prof θ (ρ (upperUnipotent2 p s) f) x = prof θ f (x + s) := by
@@ -141,7 +146,7 @@ theorem gl2Entry_w0n (x : F) : gl2Entry p (antidiagonal2 p * upperUnipotent2 p x
   simp [gl2Entry, antidiagonal2_coe, upperUnipotent2_coe, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem gl2Det_w0n (x : F) : gl2Det p (antidiagonal2 p * upperUnipotent2 p x) = gl2Det p (antidiagonal2 p) := by
-  simp [gl2Det, antidiagonal2_coe, upperUnipotent2_coe, Matrix.det_fin_two_of, Matrix.mul_apply, Fin.sum_univ_two,
+  simp [gl2Det, upperUnipotent2_coe, Matrix.det_fin_two_of, Matrix.mul_apply, Fin.sum_univ_two,
     Matrix.det_fin_two]
 
 theorem cellValue2_w0n (x : F) :

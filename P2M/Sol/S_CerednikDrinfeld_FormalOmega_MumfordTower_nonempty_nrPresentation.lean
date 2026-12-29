@@ -1,17 +1,20 @@
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_quotient_baseChange
-import Theorems.Thm_AlgebraicGeometry_exists_tower_baseChange_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_baseChange
-import Theorems.Thm_CerednikDrinfeld_UnramQuad_bijective_lift_prod_equalizer_frobenius_sq_tensor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_UnramQuad_free_finrank_two_equalizer_frobenius_sq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_MumfordNrPresentation
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_quotient_baseChange
+public import Theorems.Thm_AlgebraicGeometry_exists_tower_baseChange_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_baseChange
+public import Theorems.Thm_CerednikDrinfeld_UnramQuad_bijective_lift_prod_equalizer_frobenius_sq_tensor
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_nonempty_nrPresentation
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -184,12 +187,12 @@ theorem chartData
   have he𝒪 : e ≫ Spec.map (CommRingCat.ofHom (Ideal.quotientMap (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)}) (algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)))
             (by rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, map_pow]; exact Ideal.subset_span rfl))) ≫ Spec.map (CommRingCat.ofHom (algebraMap 𝒪 (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))) =
       Spec.map (CommRingCat.ofHom (algebraMap 𝒪 ((chartERing Onr (algebraMap 𝒪 Onr π) r) ⧸ Ideal.span {(algebraMap Onr (chartERing Onr (algebraMap 𝒪 Onr π) r) (algebraMap 𝒪 Onr π)) ^ (n + 1)}))) := by
-    simp only [e, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    simp only [e, ← Spec.map_comp]
     congr 2
   have hs𝒪 : s ≫ Spec.map (CommRingCat.ofHom (Ideal.quotientMap (Ideal.span {(algebraMap 𝒪 Onr π) ^ (n + 1)}) (algebraMap 𝒪 Onr)
         (by rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, map_pow]; exact Ideal.subset_span rfl))) ≫ Spec.map (CommRingCat.ofHom (algebraMap 𝒪 (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))) =
       Spec.map (CommRingCat.ofHom (algebraMap 𝒪 ((chartERing Onr (algebraMap 𝒪 Onr π) r) ⧸ Ideal.span {(algebraMap Onr (chartERing Onr (algebraMap 𝒪 Onr π) r) (algebraMap 𝒪 Onr π)) ^ (n + 1)}))) := by
-    simp only [s, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    simp only [s, ← Spec.map_comp]
     congr 2
   have wz : z ≫ DM.zb n = e ≫ Spec.map (CommRingCat.ofHom (Ideal.quotientMap (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)}) (algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)))
             (by rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, map_pow]; exact Ideal.subset_span rfl))) := by
@@ -430,7 +433,7 @@ theorem chart_openImmersion_range
   have hrange_j : Set.range (hW.lift _ _ wj).base = w₁.base ⁻¹' Set.range (DM.q n ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) hA P𝒪).base := by
     rw [show hW.lift _ _ wj = hsq.isoPullback.hom ≫ Limits.pullback.snd _ _ from hsq.isoPullback_hom_snd.symm]
     ext y
-    simp only [Set.mem_range, Scheme.Hom.comp_apply, Set.mem_preimage]
+    simp only [Scheme.Hom.comp_apply, Set.mem_preimage]
     constructor
     · rintro ⟨x, rfl⟩
       have : (Limits.pullback.snd (DM.q n ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) hA P𝒪) w₁).base (hsq.isoPullback.hom.base x) ∈
@@ -446,7 +449,7 @@ theorem chart_openImmersion_range
   refine ⟨by rw [hκ]; infer_instance, ?_⟩
   rw [hκ]
   ext y
-  simp only [Set.mem_range, Scheme.Hom.comp_apply, Set.mem_image]
+  simp only [Set.mem_range, Scheme.Hom.comp_apply]
   constructor
   · rintro ⟨x, rfl⟩
     exact ⟨_, hrange_j ▸ ⟨x, rfl⟩, rfl⟩
@@ -466,7 +469,7 @@ theorem range_eq_preimage_of_isPullback {P X Y Z : Scheme.{0}} {fst : P ⟶ X} {
   · rintro ⟨p, rfl⟩
     refine ⟨snd.base p, ?_⟩
     have e := congrArg (fun k => k.base p) h.w
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e
+    simp only [TopCat.comp_app] at e
     exact e.symm
   · rintro ⟨y, hy⟩
     obtain ⟨p, hp, -⟩ := Scheme.exists_preimage_of_isPullback h x y hy.symm
@@ -560,7 +563,7 @@ theorem twoSheets {B C D P Z W Xn X' : Scheme.{0}}
       refine ⟨w₂.base w, ?_⟩
       have e1 : ι ≫ g ≫ u = w₂ ≫ s' := by rw [hgu, ← Category.assoc, hιu, Category.assoc, hsτ]
       have e2 := congrArg (fun k => k.base w) e1
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e2
+      simp only [TopCat.comp_app] at e2
       exact e2.symm
     exact ⟨move sp sp ιp ιp hsp hsp hιp₂ hrp, move sp sm ιp ιm hsp hsm hιp₂ hrm, move sm sp ιm ιp hsm hsp hιm₂ hrp⟩
 
@@ -753,7 +756,7 @@ theorem frobParity (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (Onr : Type) [CommR
     ext y
     have e1 : Fr₂n.toRingEquiv.toRingHom (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)}) y) =
         Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)}) (⟨Fr (y : Onr), hmem y⟩ : ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))) := hF1 y
-    simp only [RingHom.comp_apply, e1, Ideal.quotientMap_mk]
+    simp only [RingHom.comp_apply, e1]
     rfl
   · intro hv
     rw [hpow, if_neg hv]
@@ -761,7 +764,7 @@ theorem frobParity (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (Onr : Type) [CommR
     ext y
     have e1 : Fr₂n.toRingEquiv.toRingHom (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)}) y) =
         Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) π) ^ (n + 1)}) (⟨Fr (y : Onr), hmem y⟩ : ↥(AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))) := hF1 y
-    simp only [RingHom.comp_apply, e1, Ideal.quotientMap_mk]
+    simp only [RingHom.comp_apply, e1]
     show Ideal.Quotient.mk _ (Fr (Fr (y : Onr))) = Ideal.Quotient.mk _ (y : Onr)
     rw [hsq]
 

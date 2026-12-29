@@ -1,28 +1,31 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_NodalPic0
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-import Theorems.Thm_AlgebraicCurve_Annulus_exists_isUnit_residue_mul_evalAt_eq_evalAt_of_isAttached_of_isAttached
-import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_forall_residue_eq_of_forall_evalAt_eq_of_discFibres_of_rankOne
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_AlgebraicCurve_nonempty_place_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_exists_cartierData_eq_ord_and_pt_mem_iff_of_forall_mapDomain_placeMap_eq_zero_of_prod_evalAt_param_zpow_eq_one_add_of_semistableModel
-import Theorems.Thm_AlgebraicCurve_exists_cartierData_kummer_finiteLevel_of_cartierData_of_divisor_of_semistableModel_of_descent
-import Theorems.Thm_AlgebraicCurve_exists_forall_smul_div_pow_mem_integers_of_cartierData_of_divisor_of_semistableModel
-import Theorems.Thm_ValuationSubring_exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing
-import Theorems.Thm_AlgebraicCurve_SemistableModel_Descent_exists_isIntegral_pullback_isIntegrallyClosed_stalk_and_subfield_equiv_functionField_of_range_eq_inter
-import Theorems.Thm_AlgebraicCurve_SemistableModel_Descent_exists_finset_mem_subfieldClosure_union_image_algebraMap
-import Theorems.Thm_AlgebraicGeometry_isFinite_and_etale_and_exists_section_fromNormalization_kummer_of_henselianLocalRing
-import Theorems.Thm_AlgebraicGeometry_exists_section_of_isFinite_of_etale_of_isProper_of_henselianLocalRing_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_NodalPic0
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
+public import Theorems.Thm_AlgebraicCurve_Annulus_exists_isUnit_residue_mul_evalAt_eq_evalAt_of_isAttached_of_isAttached
+public import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_forall_residue_eq_of_forall_evalAt_eq_of_discFibres_of_rankOne
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_AlgebraicCurve_nonempty_place_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_exists_cartierData_eq_ord_and_pt_mem_iff_of_forall_mapDomain_placeMap_eq_zero_of_prod_evalAt_param_zpow_eq_one_add_of_semistableModel
+public import Theorems.Thm_AlgebraicCurve_exists_cartierData_kummer_finiteLevel_of_cartierData_of_divisor_of_semistableModel_of_descent
+public import Theorems.Thm_AlgebraicCurve_exists_forall_smul_div_pow_mem_integers_of_cartierData_of_divisor_of_semistableModel
+public import Theorems.Thm_ValuationSubring_exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_Descent_exists_isIntegral_pullback_isIntegrallyClosed_stalk_and_subfield_equiv_functionField_of_range_eq_inter
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_Descent_exists_finset_mem_subfieldClosure_union_image_algebraMap
+public import Theorems.Thm_AlgebraicGeometry_isFinite_and_etale_and_exists_section_fromNormalization_kummer_of_henselianLocalRing
+public import Theorems.Thm_AlgebraicGeometry_exists_section_of_isFinite_of_etale_of_isProper_of_henselianLocalRing_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_exists_pow_eq_of_section_fromNormalization_kummer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_sum_mem_principal_of_zsmul_mem_principal_of_isNodalPrincipal_mapDomain_placeMap_of_semistableModel_of_descent
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ
@@ -232,13 +235,13 @@ theorem wide_of_isAlgClosed [IsAlgClosed L] (An : Annulus A F) (hmod0 : (An.modu
 
   obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (μ : L) (n := 2) two_pos
   have hrA : r ∈ A := mem_of_pow_mem two_pos (hr ▸ μ.2)
-  have hr' : (⟨r, hrA⟩ : A) ^ 2 = μ := Subtype.ext (by simpa using hr)
+  have hr' : (⟨r, hrA⟩ : A) ^ 2 = μ := Subtype.ext (hr)
   have hrm : (⟨r, hrA⟩ : A) ∈ maximalIdeal A := mem_maximalIdeal_of_pow hμm hr'
   have hr0 : r ≠ 0 := by rintro rfl; apply hmod0; rw [← hr]; simp
 
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (μ : L) (n := 3) three_pos
   have hsA : s ∈ A := mem_of_pow_mem three_pos (hs ▸ μ.2)
-  have hs' : (⟨s, hsA⟩ : A) ^ 3 = μ := Subtype.ext (by simpa using hs)
+  have hs' : (⟨s, hsA⟩ : A) ^ 3 = μ := Subtype.ext (hs)
   have hsm : (⟨s, hsA⟩ : A) ∈ maximalIdeal A := mem_maximalIdeal_of_pow hμm hs'
   have hs0 : s ≠ 0 := by rintro rfl; apply hmod0; rw [← hs]; simp
   have htm : (⟨s, hsA⟩ : A) ^ 2 ∈ maximalIdeal A :=
@@ -673,7 +676,7 @@ theorem RIPrelude.exists_lift
     show 0 ≤ absD i P + (dd i • Finsupp.single (P0 i) (1 : ℤ)) P
     rw [Finsupp.smul_apply, smul_eq_mul, Finsupp.single_apply]
     have := habsD_nonneg i P; have := hdd i
-    split_ifs <;> nlinarith
+    split_ifs <;> linarith
   let Ds : Divisor L F := ∑ i, Dpart i
   have hDs : ∀ P ∈ Ds.support, ∃ i, P ∈ (C i).dom := by
     intro P hP
@@ -1064,7 +1067,7 @@ theorem solution
   have hhF₁ : ∀ a, h a ∈ F₁ := fun a =>
     hS'F₁ (h a) (Finset.mem_insert_of_mem (Finset.mem_image_of_mem h (Finset.mem_univ a)))
   have hcK₁ : ∀ i, c i ∈ K₁ := fun i => hΛK (by
-    simp only [Λ, Finset.coe_union, Set.mem_union, Finset.coe_image]
+    simp only [Λ, Finset.coe_union, Finset.coe_image]
     exact Or.inr ⟨i, Finset.mem_univ i, rfl⟩)
 
   obtain ⟨c₀, hc₀F₁, g₁, r₁, U₁, h₁, hc₀, hg₁def, hg₁0, halgcl, hk₁, hU₁, hh₁, hdiv₁, hcoc₁, hconn₁⟩ :=
@@ -1090,7 +1093,7 @@ theorem solution
     have h1 : φ₁.symm (f₀ ^ k) = φ₁.symm g₁ := by rw [hf₀]
     rw [map_pow, hg₁def, RingEquiv.symm_apply_apply] at h1
     have h2 := congrArg (fun x : F₁ => (x : F)) h1
-    simpa using h2
+    exact h2
 
   obtain ⟨d, hd⟩ := IsAlgClosed.exists_pow_nat_eq c₀ hkpos
   have hd0 : d ≠ 0 := by

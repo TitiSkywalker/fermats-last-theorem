@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Definitions.Def_Deformations_ClosedSubalgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Definitions.Def_Deformations_ClosedSubalgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_cond_lift_traceAlgebra
 
 open CategoryTheory Function IsLocalRing

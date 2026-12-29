@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_forall_mem_of_forall_X_pow_mul_mem_hilbertFunctionOf_field
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_forall_mem_of_forall_X_pow_mul_mem_hilbertFunctionOf_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_forall_mem_of_forall_X_pow_mul_mem_hilbertFunctionOf
 
 set_option autoImplicit false
@@ -42,7 +45,7 @@ theorem mk_eq_zero_iff (I : Ideal (MvPolynomial (Fin (n + 1)) A)) (d : ℕ)
     (G : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
     (Submodule.Quotient.mk G : piece I d) = 0 ↔ (G : MvPolynomial (Fin (n + 1)) A) ∈ I := by
   rw [Submodule.Quotient.mk_eq_zero]
-  simp [Submodule.mem_comap]
+  simp
 
 theorem eq_zero_of_forall_field {M M' : Type} [AddCommGroup M] [Module A M] [AddCommGroup M'] [Module A M']
     [Module.Finite A M] [Module.Projective A M] [Module.Finite A M'] [Module.Flat A M']
@@ -146,7 +149,7 @@ theorem solution
       intro i w
       induction w using TensorProduct.induction_on with
       | zero => simp
-      | add u v hu hv => simp [map_add, hu, hv]
+      | add u v hu hv => simp [hu, hv]
       | tmul b y =>
         obtain ⟨G', rfl⟩ := Submodule.Quotient.mk_surjective _ y
         have hG' := (mem_homogeneousSubmodule d (G' : MvPolynomial (Fin (n + 1)) A)).mp G'.2
@@ -168,7 +171,7 @@ theorem solution
             Submodule.Quotient.mk ⟨(G' : MvPolynomial (Fin (n + 1)) A), (mem_homogeneousSubmodule d _).mpr hG'⟩ from rfl, h3, phi_mk]
         apply congrArg
         apply Subtype.ext
-        simp [mulX_apply_coe, map_mul, map_pow, MvPolynomial.map_X]
+        simp [mulX_apply_coe, map_mul, map_pow]
 
     have hinj : Function.Injective e := e.injective
     apply hinj

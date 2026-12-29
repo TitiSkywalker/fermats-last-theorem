@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Theorems.Thm_AddSubgroup_exists_forall_sum_prod_inv_one_add_abs_sq_le_of_discreteTopology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Theorems.Thm_AddSubgroup_exists_forall_sum_prod_inv_one_add_abs_sq_le_of_discreteTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem C_nonneg (i : ℕ) : 0 ≤ 𝒟.C i := by
 def Gamma : AddSubgroup (Fin r → ℝ) := 𝒟.Λ.comap (AddMonoidHom.inl (Fin r → ℝ) (Fin d → ℤ))
 
 theorem mem_Gamma_iff (x : Fin r → ℝ) : x ∈ Gamma 𝒟 ↔ (x, (0 : Fin d → ℤ)) ∈ 𝒟.Λ := by
-  simp [Gamma, AddSubgroup.mem_comap]
+  simp [Gamma]
 
 scoped instance discreteTopology_Gamma : DiscreteTopology (Gamma 𝒟) := by
   haveI := 𝒟.hΛ
@@ -64,7 +69,7 @@ theorem sum_norm_fibreTerm_le {K : ℝ}
     (i : ℕ) (n : Fin d → ℤ) (Fs : Finset (𝒟.sub i)) :
     ∑ γ ∈ Fs, ‖𝒟.fibreTerm i n γ‖ ≤ K * 𝒟.C i := by
   classical
-  have hK0 : 0 ≤ K := by simpa using hK (0 : Fin r → ℝ) (∅ : Finset (Fin r → ℝ)) (by simp)
+  have hK0 : 0 ≤ K := hK (0 : Fin r → ℝ) (∅ : Finset (Fin r → ℝ)) (by simp)
 
   set Ff : Finset (𝒟.sub i) :=
     Fs.filter (fun γ : 𝒟.sub i => ((γ : (Fin r → ℝ) × (Fin d → ℤ)).2 + 𝒟.n₀ i = n)) with hFf
@@ -123,7 +128,7 @@ theorem main :
       ∀ n : Fin d → ℤ, Summable fun i : ℕ => ‖𝒟.lam i * 𝒟.fibreCoeff i n‖ := by
   obtain ⟨K, hK⟩ :=
     AddSubgroup.exists_forall_sum_prod_inv_one_add_abs_sq_le_of_discreteTopology (Gamma 𝒟)
-  have hK0 : 0 ≤ K := by simpa using hK (0 : Fin r → ℝ) (∅ : Finset (Fin r → ℝ)) (by simp)
+  have hK0 : 0 ≤ K := hK (0 : Fin r → ℝ) (∅ : Finset (Fin r → ℝ)) (by simp)
   have hfin : ∀ (i : ℕ) (n : Fin d → ℤ),
       Summable (fun γ : 𝒟.sub i => ‖𝒟.fibreTerm i n γ‖) ∧
       ∑' γ : 𝒟.sub i, ‖𝒟.fibreTerm i n γ‖ ≤ K * 𝒟.C i ∧

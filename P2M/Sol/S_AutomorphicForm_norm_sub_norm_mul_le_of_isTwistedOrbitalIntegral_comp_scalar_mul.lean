@@ -1,7 +1,10 @@
-import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegral_scalar_mul_of_isTwistedOrbitalIntegral_comp_scalar_mul
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegral_scalar_mul_of_isTwistedOrbitalIntegral_comp_scalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_norm_sub_norm_mul_le_of_isTwistedOrbitalIntegral_comp_scalar_mul
 
 set_option autoImplicit false

@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_natCard_decomp_eq_mul_and_natCard_inf_decomp_dvd_of_dvd
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

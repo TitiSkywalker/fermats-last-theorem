@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFactorizableTestFn_rightConv_ne_zero_of_principalLevel_invariant
 
 open NumberField NumberField.AdelicLevel
@@ -516,7 +521,7 @@ private theorem rightConv_ne_zero_of_bound (φ : AdelicGL2 (𝓞 F) F → ℂ) (
   rw [hint, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg hIpos.le,
     integral_const_mul] at hle
   have hc : 0 < ‖φ g₀‖ := norm_pos_iff.2 hg₀
-  nlinarith [mul_pos hc hIpos]
+  linarith [mul_pos hc hIpos]
 
 end TestFnNearIdentity
 

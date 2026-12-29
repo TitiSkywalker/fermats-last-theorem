@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_continuousOn_archRealLift3
 
 set_option autoImplicit false
@@ -75,7 +81,7 @@ theorem contDiff_adjugate_of (k l : Fin 3) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).adjugate k l := by
   fin_cases k <;> fin_cases l <;>
     simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Fin.zero_eta, Fin.reduceFinMk] <;>
     fun_prop
 
 theorem contDiffOn_inv_entry (k l : Fin 3) :

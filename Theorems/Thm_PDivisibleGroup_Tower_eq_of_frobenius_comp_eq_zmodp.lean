@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_Tower_eq_of_frobenius_comp_eq_zmodp
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_Tower_eq_of_frobenius_comp_eq_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply
 

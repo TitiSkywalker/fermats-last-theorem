@@ -1,23 +1,27 @@
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.FieldTheory.Normal.Defs
-import Mathlib.Algebra.Algebra.Hom.Rat
-import Definitions.Def_GaloisRep_Residual
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.GroupTheory.Index
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Module
-import Mathlib.Algebra.CharP.LinearMaps
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.FieldTheory.Normal.Defs
+public import Mathlib.Algebra.Algebra.Hom.Rat
+public import Definitions.Def_GaloisRep_Residual
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.GroupTheory.Index
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.Module
+public import Mathlib.Algebra.CharP.LinearMaps
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_restrict_index_two_of_isIrreducible_of_isOdd
 
 set_option autoImplicit false
@@ -228,7 +232,7 @@ theorem exists_complexConjugation :
     have him : (algebraMap (AlgebraicClosure ℚ) ℂ i).im = 0 := Complex.conj_eq_iff_im.mp hreal
     have hre := congrArg Complex.re hz
     rw [Complex.mul_re, him, mul_zero, sub_zero, Complex.neg_re, Complex.one_re] at hre
-    nlinarith [mul_self_nonneg (algebraMap (AlgebraicClosure ℚ) ℂ i).re]
+    linarith [mul_self_nonneg (algebraMap (AlgebraicClosure ℚ) ℂ i).re]
 
 end AlgebraicClosure
 p2m_reactivate "P2MW.S_ResidualGaloisRep_restrict_index_two_of_isIrreducible_of_isOdd.AlgebraicClosure"
@@ -421,7 +425,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
     have hτ' : τ⁻¹ ∉ H := fun h => hτ (by simpa using H.inv_mem h)
     have hτa : τ⁻¹ * a ∈ H := ((ha τ⁻¹).or.resolve_right hτ')
     have : σ * a * (τ⁻¹ * a)⁻¹ ∈ H := H.mul_mem hσa (H.inv_mem hτa)
-    simpa [mul_assoc] using this
+    simpa using this
   obtain ⟨g₀, hg₀⟩ : ∃ g₀ : Γ, g₀ ∉ H := by
     by_contra h
     push Not at h
@@ -517,7 +521,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
 
     have hconjH : g₀⁻¹ * σ * g₀ ∈ H := by
       have := hHn.conj_mem σ hσ g₀⁻¹
-      simpa using this
+      exact this
     have h1 : ρK.ρ (g₀⁻¹ * σ * g₀) e₁ ∈ ℓ :=
       forall_mem_of_mem_lineStabilizer ρK ℓ hconjH e₁ he₁ℓ
     rw [he₁span, Submodule.mem_span_singleton] at h1
@@ -619,7 +623,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
     have hK1 : ρK.ρ σ = 1 := by
       have := hMσ
       rw [hMdef] at this
-      simpa using (LinearMap.toMatrix B B).injective (this.trans (LinearMap.toMatrix_one B).symm)
+      exact (LinearMap.toMatrix B B).injective (this.trans (LinearMap.toMatrix_one B).symm)
     haveI : Module.Finite (ZMod p) ρ.V := ρ.instModuleFinite
     apply baseChange_injective (ZMod p) K
     show (ρ.ρ σ).baseChange K = (1 : Module.End (ZMod p) ρ.V).baseChange K
@@ -643,8 +647,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
     have h10 := (hHiff h).mp hh
     have h01 := hH01 h hh
     have e10 := congrFun (congrFun hcommK 1) 0
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h10, mul_zero, zero_mul, add_zero,
-      zero_add] at e10
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h10, mul_zero, zero_mul, add_zero] at e10
 
     rw [hHiff]
     by_contra hne0
@@ -674,8 +677,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
         field_simp
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [hα, heq.symm, h10, h01, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-          Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)]
+        simp [hα, heq.symm, h10, h01, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1)]
     have hKh : ρK.ρ h = algebraMap (ZMod p) K (t / 2) • (1 : Module.End K ρK.V) := by
       apply (LinearMap.toMatrix B B).injective
       rw [map_smul, LinearMap.toMatrix_one]
@@ -761,7 +763,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
         · ext v
           have := hL σ hσ v
           rw [hLb, Submodule.mem_bot, sub_eq_zero] at this
-          simpa using this
+          exact this
 
         have hL1 : Module.finrank (ZMod p) L = 1 := finrank_eq_one_of_ne_bot_of_ne_top_rep ρ L hLb hLtop
         obtain ⟨u, huL, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hLb
@@ -836,7 +838,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
         rw [map_add, LinearMap.toMatrix_mul, LinearMap.toMatrix_one, map_add, ← hT]
         ext i j
         fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two, hT00, hT10, hT11]
+          simp [Matrix.mul_apply, hT00, hT10, hT11]
 
       have hinj : ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p →
           ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ τ ∈ A.inertiaSubgroupIn ℚ,
@@ -871,7 +873,7 @@ theorem isIrreducible_restrict_index_two (hp2 : p ≠ 2) (ρ : ResidualGaloisRep
         apply Nat.card_le_card_of_injective f
         rintro ⟨x, σ, hσ, rfl⟩ ⟨y, τ, hτ, rfl⟩ hxy
         have : LinearMap.det (ρ.ρ σ) = LinearMap.det (ρ.ρ τ) := by
-          simpa [f, Units.ext_iff] using hxy
+          simpa [f] using hxy
         exact Subtype.ext (hinj A hA σ hσ τ hτ this)
 
       intro A hA σ hσA

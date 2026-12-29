@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_le_etaleCoordinates_cons_algebraMap_of_point
-import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_pi_of_smooth_of_kaehlerDifferential
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_appLE_of_forall_section
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
-import Theorems.Thm_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_le_etaleCoordinates_cons_algebraMap_of_point
+public import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_pi_of_smooth_of_kaehlerDifferential
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_appLE_of_forall_section
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
+public import Theorems.Thm_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_relChart_differentiableOn_appLE_of_analyticChart
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -51,7 +56,7 @@ theorem eval_algebraMap {k : Type} [CommRing k] {X : Scheme.{0}} (π : X ⟶ Spe
       (Scheme.ΓSpecIso (CommRingCat.of k)).hom = 𝟙 _ := by
     rw [h1]; simp
   have := congrArg (fun φ => φ.hom z) h3
-  simpa using this
+  exact this
 
 theorem eval_comp_algebraMap {k A : Type} [CommRing k] [CommRing A] {X : Scheme.{0}}
     (π : X ⟶ Spec (CommRingCat.of A)) (σ : A →+* k)
@@ -70,7 +75,7 @@ theorem eval_comp_algebraMap {k A : Type} [CommRing k] [CommRing A] {X : Scheme.
     rw [h1, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
   have := congrArg (fun φ => φ.hom a) h2
-  simpa using this
+  exact this
 
 theorem appLE_top_apply_eq_algebraMap {A : Type} [CommRing A] {X : Scheme.{0}}
     (π : X ⟶ Spec (CommRingCat.of A)) (U : X.Opens) (a' : Γ(Spec (CommRingCat.of A), ⊤)) :
@@ -120,9 +125,9 @@ theorem differentiableOn_comp_finCons {n : ℕ} {F : (Fin (n + 1) → ℂ) → �
   have hcons : Differentiable ℂ (fun p : ℂ × (Fin n → ℂ) => (Fin.cons p.1 p.2 : Fin (n + 1) → ℂ)) := by
     refine differentiable_pi.mpr ?_
     refine Fin.cases ?_ ?_
-    · simpa using differentiable_fst
+    · exact differentiable_fst
     · intro i
-      simpa using (differentiable_pi.mp differentiable_snd i)
+      exact (differentiable_pi.mp differentiable_snd i)
   refine hF.comp hcons.differentiableOn ?_
   intro p hp
   rw [Metric.mem_ball, dist_finCons_lt_iff _ _ _ _ (hρ0.trans_le hρ)]
@@ -256,7 +261,7 @@ theorem solution
       v ∈ Metric.ball v₀ ρ → Φ (Fin.cons (σ t) v) (φ t) = σ t := by
     intro σ v hz hv
     have := congrFun (hcoΦ _ (hρsub (hmemρ σ v hz hv))) 0
-    simp [hco, htt] at this
+    simp [htt] at this
     exact this
   have hcoord : ∀ (σ : Sc →ₐ[ℂ] ℂ) (v : Fin g → ℂ), σ t ∈ Metric.ball (σ₁ t) ρ →
       v ∈ Metric.ball v₀ ρ → ∀ i : Fin g, Φ (Fin.cons (σ t) v) (s i) = v i := by
@@ -280,7 +285,7 @@ theorem solution
       (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (((pt χ).appLE U ⊤ (hptU χ)) b) = χ b := by
     intro χ b
     have := congrArg (fun ν : Γ(G, U) →+* ℂ => ν b) (hpteval χ)
-    simpa using this
+    exact this
 
   have hpt_unique : ∀ (q : Spec (CommRingCat.of ℂ) ⟶ G) (hq1 : q ≫ (f ≫ Spec.map (CommRingCat.ofHom (algebraMap ℂ Sc))) = 𝟙 _) (hqU : ⊤ ≤ q ⁻¹ᵁ U)
       (χ : Γ(G, U) →ₐ[ℂ] ℂ),
@@ -305,7 +310,7 @@ theorem solution
     have h2 := hbij.mapsTo h1
     have h3 : (Φ (Fin.cons z v₀)).comp φ t = z := by
       have := congrFun (hcoΦ _ (hρsub hm)) 0
-      simp [hco, htt] at this
+      simp [htt] at this
       exact this
     simpa [h3] using h2
 

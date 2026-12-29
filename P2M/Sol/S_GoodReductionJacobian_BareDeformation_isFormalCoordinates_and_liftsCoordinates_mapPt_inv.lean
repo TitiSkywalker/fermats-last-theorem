@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_isFormalCoordinates_and_liftsCoordinates_mapPt_inv
 
 set_option autoImplicit false

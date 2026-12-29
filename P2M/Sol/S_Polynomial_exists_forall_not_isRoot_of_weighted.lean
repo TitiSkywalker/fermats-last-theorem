@@ -1,16 +1,18 @@
-import Theorems.Thm_Polynomial_exists_approximants_at_infty
-import Theorems.Thm_Polynomial_exists_branch_near_root
-import Theorems.Thm_exists_polynomial_eq_on_arithProg
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Order.Floor.Defs
-import P2M.Util
+module
+public import Theorems.Thm_Polynomial_exists_approximants_at_infty
+public import Theorems.Thm_Polynomial_exists_branch_near_root
+public import Theorems.Thm_exists_polynomial_eq_on_arithProg
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Algebra.Order.Floor.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_forall_not_isRoot_of_weighted
 
 set_option autoImplicit false
@@ -103,7 +105,7 @@ theorem exists_uniform_den (F : ℚ[X][X]) {n w : ℕ} (hF : F.natDegree ≤ n)
     · simp
     · have h0 := hz k
       rw [coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hF (by lia)), eval_zero, mul_zero] at h0
-      simp only [eq_intCast, Int.cast_zero]
+      simp only [eq_intCast]
       exact_mod_cast h0
   have hGn : G.coeff n = zc := by
     rw [hGcoeff, if_pos (Nat.lt_succ_self n)]
@@ -128,7 +130,7 @@ theorem exists_uniform_den (F : ℚ[X][X]) {n w : ℕ} (hF : F.natDegree ≤ n)
   have hx' : x * ((IsFractionRing.den ℤ x : ℤ) : ℚ) = (IsFractionRing.num ℤ x : ℚ) := by
     have := IsLocalization.mk'_spec ℚ (IsFractionRing.num ℤ x) (IsFractionRing.den ℤ x)
     rw [IsFractionRing.mk'_num_den] at this
-    simpa using this
+    exact this
   have key : (zc : ℚ) * x = ((u * IsFractionRing.num ℤ x : ℤ) : ℚ) := by
     rw [hu]; push_cast
     rw [← hx']; ring
@@ -242,7 +244,7 @@ theorem exists_forall_not_isRoot_of_weighted (n w : ℕ) (F : ℚ[X][X]) (hF : F
     have h2 : C₀ / (ε * M) < m := lt_of_lt_of_le (lt_of_le_of_lt (Nat.le_ceil _) (lt_add_one _)) h1
     have hmpos : (0 : ℝ) < m := lt_of_le_of_lt (by positivity) h2
     rw [div_lt_iff₀ (by positivity)] at h2 ⊢
-    nlinarith
+    linarith
 
   choose xs hxs using hcon
   set x : ℕ → ℚ := fun m => if h : m₀ ≤ m then xs m h else 0 with hxdef

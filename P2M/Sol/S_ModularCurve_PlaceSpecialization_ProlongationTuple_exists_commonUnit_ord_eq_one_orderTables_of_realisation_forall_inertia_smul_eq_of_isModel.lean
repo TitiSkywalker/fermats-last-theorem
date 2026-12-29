@@ -1,15 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_commonUnit_ord_eq_one_orderTables_of_realisation_forall_inertia_smul_eq_of_isModel
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -730,7 +730,7 @@ private theorem residue_inv_eq_zero_of_not_mem {A : ValuationSubring (AlgebraicC
   have hc0 : c ≠ 0 := fun h0 => hc (h0 ▸ A.zero_mem)
   have h1 : c⁻¹ * (w : AlgebraicClosure ℚ) = 1 := by
     have := congrArg Subtype.val hw
-    simpa using this
+    exact this
   have : (w : AlgebraicClosure ℚ) = c := by
     calc (w : AlgebraicClosure ℚ) = c * (c⁻¹ * w) := by rw [← mul_assoc, mul_inv_cancel₀ hc0, one_mul]
       _ = c := by rw [h1, mul_one]

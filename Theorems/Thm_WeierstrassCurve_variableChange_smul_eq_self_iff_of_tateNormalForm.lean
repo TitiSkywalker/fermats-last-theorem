@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_variableChange_smul_eq_self_iff_of_tateNormalForm
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_variableChange_smul_eq_self_iff_of_tateNormalForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve in
 theorem WeierstrassCurve.variableChange_smul_eq_self_iff_of_tateNormalForm

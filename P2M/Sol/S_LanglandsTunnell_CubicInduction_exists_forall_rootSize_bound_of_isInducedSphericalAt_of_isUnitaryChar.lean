@@ -1,9 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finsum_primeFibre_inertiaDeg_eq_three_of_not_isRamifiedIn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finsum_primeFibre_inertiaDeg_eq_three_of_not_isRamifiedIn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_rootSize_bound_of_isInducedSphericalAt_of_isUnitaryChar
 
@@ -457,7 +462,7 @@ private theorem exists_congruenceGL_le_comap_conj (U : Subgroup (GL n (v.adicCom
     (continuous_const.mul continuous_id).mul continuous_const
   obtain ⟨m, hm⟩ := exists_congruenceGL_le_of_isOpen v (U.comap (MulAut.conj g⁻¹).toMonoidHom) (by
     have h__af := hU.preimage hc
-    simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] at h__af ⊢
+    simp only [Subgroup.coe_comap, MulEquiv.coe_toMonoidHom, inv_inv] at h__af ⊢
     exact h__af)
   refine ⟨m, fun k hk => ?_⟩
   simpa only [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] using hm hk
@@ -566,10 +571,10 @@ private theorem forall_le_of_mixedPattern {M P : ℕ} (hMP : M ≤ P) {A : Matri
   obtain ⟨a00, a01, a10, a11⟩ := h
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using a00
+  · exact a00
   · simpa using a01.trans hPM
   · simpa using a10.trans hPM
-  · simpa using a11.trans hPM
+  · exact a11.trans hPM
 
 private theorem congruenceGL_le_mixedCongruence {M P : ℕ} (hMP : M ≤ P) :
     congruenceGL v (Fin 2) P ≤ mixedCongruence v M P hMP := by
@@ -755,8 +760,8 @@ private theorem exists_upperUnipotent3_inv_mul_mem_lowerCongruence {n : ℕ} (hn
   have h02 : Valued.v (K 0 2) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 0 2
   have h12 : Valued.v (K 1 2) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 1 2
   have h21 : Valued.v (K 2 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 2 1
-  have h11 : Valued.v (K 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 1 1
-  have h22 : Valued.v (K 2 2 - 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hk₁ 2 2
+  have h11 : Valued.v (K 1 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := hk₁ 1 1
+  have h22 : Valued.v (K 2 2 - 1) ≤ WithZero.exp (-(n : ℤ)) := hk₁ 2 2
   have h22ne : K 2 2 ≠ 0 := ne_zero_of_valued_sub_one_le hn h22
   have h22v : Valued.v (K 2 2) = 1 := valued_eq_one_of_sub_one_le hn h22
   have hm : Valued.v (K 1 1 * K 2 2 - K 1 2 * K 2 1 - 1) ≤ WithZero.exp (-(n : ℤ)) := by
@@ -871,7 +876,7 @@ private theorem dominantDiag_mul_upperUnipotent3 (a b : ℕ) (x y z : v.adicComp
   rw [Units.val_mul, Units.val_mul, coe_dominantDiag, upperUnipotent3_coe, upperUnipotent3_coe]
   ext i j
   rw [Matrix.diagonal_mul, Matrix.mul_diagonal]
-  (fin_cases i <;> fin_cases j <;> simp [pow_add]); ring
+  (fin_cases i <;> fin_cases j <;> simp); ring
 
 private theorem coe_dominantDiag_inv_mul_mul_dominantDiag (a b : ℕ) (L : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) :
     (((dominantDiag v a b)⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) * L *
@@ -926,15 +931,15 @@ private theorem entries_dominantDiag_inv_mul_mul_dominantDiag_le {n : ℕ} (a b 
   have e21 : Valued.v (L 2 1) ≤ WithZero.exp (-(n : ℤ)) := by simpa using hLn 2 1
   rw [coe_dominantDiag_inv_mul_mul_dominantDiag]
   fin_cases i <;> fin_cases j
-  · simpa using hLn 0 0
+  · exact hLn 0 0
   · simp [h01]
   · simp [h02]
   · simpa using valued_varpi_pow_mul_le e10 a
-  · simpa using hLn 1 1
+  · exact hLn 1 1
   · simp [h12]
   · simpa using valued_varpi_pow_mul_le e20 (a + b)
   · simpa using valued_varpi_pow_mul_le e21 b
-  · simpa using hLn 2 2
+  · exact hLn 2 2
 
 private theorem dominantDiag_inv_mul_mul_dominantDiag_mem {n : ℕ} (a b : ℕ) {l : LocalGL3 v}
     (hl : l ∈ lowerCongruence v n) :
@@ -973,26 +978,26 @@ private theorem entries_conj_dominantDiag_le {N : ℕ} (a b : ℕ) {A : Matrix (
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_dominantDiag_inv_mul_mul_dominantDiag]
     fin_cases i <;> fin_cases j
-    · simpa using hdiag 0
+    · exact hdiag 0
     · simpa using valued_inv_varpi_pow_mul_le a (hoffa 0 1 (by decide))
     · simpa using valued_inv_varpi_pow_mul_le (a + b) (hoffab 0 2 (by decide))
     · simpa using valued_varpi_pow_mul_le (hoff 1 0 (by decide)) a
-    · simpa using hdiag 1
+    · exact hdiag 1
     · simpa using valued_inv_varpi_pow_mul_le b (hoffb 1 2 (by decide))
     · simpa using valued_varpi_pow_mul_le (hoff 2 0 (by decide)) (a + b)
     · simpa using valued_varpi_pow_mul_le (hoff 2 1 (by decide)) b
-    · simpa using hdiag 2
+    · exact hdiag 2
   · rw [coe_dominantDiag_mul_mul_dominantDiag_inv]
     fin_cases i <;> fin_cases j
-    · simpa using hdiag 0
+    · exact hdiag 0
     · simpa using valued_varpi_pow_mul_le (hoff 0 1 (by decide)) a
     · simpa using valued_varpi_pow_mul_le (hoff 0 2 (by decide)) (a + b)
     · simpa using valued_inv_varpi_pow_mul_le a (hoffa 1 0 (by decide))
-    · simpa using hdiag 1
+    · exact hdiag 1
     · simpa using valued_varpi_pow_mul_le (hoff 1 2 (by decide)) b
     · simpa using valued_inv_varpi_pow_mul_le (a + b) (hoffab 2 0 (by decide))
     · simpa using valued_inv_varpi_pow_mul_le b (hoffb 2 1 (by decide))
-    · simpa using hdiag 2
+    · exact hdiag 2
 
 private theorem dominantDiag_inv_mul_mul_dominantDiag_mem_of_mem {N : ℕ} (a b : ℕ) {k : LocalGL3 v}
     (hk : k ∈ congruenceGL v (Fin 3) (N + (a + b))) :
@@ -1719,7 +1724,7 @@ private theorem mul_upperUnipotent3_first_of_coe_eq_diagonal
   have h1 : d 1 ≠ 0 := diagonal_entry_ne_zero ht 1
   ext i j
   rw [Units.val_mul, Units.val_mul, ht, upperUnipotent3_coe, upperUnipotent3_coe]
-  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul, mul_diagonal]); field_simp
+  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul]); field_simp
 
 private theorem mul_upperUnipotent3_second_of_coe_eq_diagonal
     (ht : (t : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) = diagonal d) (y : v.adicCompletion ℚ) :
@@ -1727,7 +1732,7 @@ private theorem mul_upperUnipotent3_second_of_coe_eq_diagonal
   have h2 : d 2 ≠ 0 := diagonal_entry_ne_zero ht 2
   ext i j
   rw [Units.val_mul, Units.val_mul, ht, upperUnipotent3_coe, upperUnipotent3_coe]
-  (fin_cases i <;> fin_cases j <;> simp [diagonal_mul, mul_diagonal]); field_simp
+  (fin_cases i <;> fin_cases j <;> simp [mul_diagonal]); field_simp
 
 end RootConjugation
 
@@ -2158,14 +2163,14 @@ private theorem norm_sphericalTorusValue_le {e₁ e₂ e₃ : ℂ} {M : ℝ} (hM
     (h₃ : ‖e₃‖ ≤ 1) : ∀ n : ℕ, ‖sphericalTorusValue e₁ e₂ e₃ n‖ ≤ (M + 1) ^ n
   | 0 => by simp only [sphericalTorusValue, norm_one, pow_zero, le_refl]
   | 1 => by
-      simp only [sphericalTorusValue, pow_one]
+      simp only [pow_one]
       exact h₁.trans (le_add_of_nonneg_right zero_le_one)
   | 2 => by
       simp only [sphericalTorusValue]
       calc ‖e₁ ^ 2 - e₂‖ ≤ ‖e₁ ^ 2‖ + ‖e₂‖ := norm_sub_le _ _
         _ = ‖e₁‖ ^ 2 + ‖e₂‖ := by rw [norm_pow]
         _ ≤ M ^ 2 + M := add_le_add (pow_le_pow_left₀ (norm_nonneg _) h₁ 2) h₂
-        _ ≤ (M + 1) ^ 2 := by nlinarith
+        _ ≤ (M + 1) ^ 2 := by linarith
   | n + 3 => by
       have h0 := norm_sphericalTorusValue_le hM h₁ h₂ h₃ n
       have hn1 := norm_sphericalTorusValue_le hM h₁ h₂ h₃ (n + 1)
@@ -2185,7 +2190,7 @@ private theorem norm_sphericalTorusValue_le {e₁ e₂ e₃ : ℂ} {M : ℝ} (hM
         _ = (M + 1) ^ n * (M * (M + 1) ^ 2 + M * (M + 1) + 1) := by ring
         _ ≤ (M + 1) ^ n * (M + 1) ^ 3 := by
           refine mul_le_mul_of_nonneg_left ?_ hP
-          nlinarith
+          linarith
         _ = (M + 1) ^ (n + 3) := by rw [pow_add]
 
 private theorem norm_twoRow_combination_le {e₁ e₂ e₃ : ℂ} {M : ℝ} (hM : 0 ≤ M) (h₁ : ‖e₁‖ ≤ M) (h₂ : ‖e₂‖ ≤ M)

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DualIsogenyAPI
+module
+public import Mathlib
+public import Definitions.Def_DualIsogenyAPI
 
-import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -60,7 +66,7 @@ variable {A : Type*} [AddCommGroup A]
 open AddMonoid.End
 
 private theorem norm_nonneg_of_disc_neg {t n : ℤ} (hdisc : t ^ 2 < 4 * n) : 0 ≤ n := by
-  nlinarith [sq_nonneg t]
+  linarith [sq_nonneg t]
 
 private theorem intCast_sub_mem {S : Subring (AddMonoid.End A)} {φ : AddMonoid.End A}
     (hφ : φ ∈ S) (t : ℤ) : (t : AddMonoid.End A) - φ ∈ S :=

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Equiv_Perm_exists_comp_succAbove_eq_succAbove_comp_and_sign_eq
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem solution
         = ((-1) ^ ((σ j : Fin (n + 1)) : ℕ) * (-1) ^ ((σ j : Fin (n + 1)) : ℕ)) * Equiv.Perm.sign σ * ((-1) ^ (j : ℕ) * (-1) ^ (j : ℕ)) := by
           rw [hu, hu, one_mul, mul_one]
       _ = (-1) ^ (j : ℕ) * (-1) ^ ((σ j : Fin (n + 1)) : ℕ) * ((-1) ^ ((σ j : Fin (n + 1)) : ℕ) * Equiv.Perm.sign σ * (-1) ^ (j : ℕ)) := by
-          simp only [mul_comm, mul_assoc, mul_left_comm]
+          simp only [mul_assoc, mul_left_comm]
       _ = (-1) ^ ((j : ℕ) + ((σ j : Fin (n + 1)) : ℕ)) * Equiv.Perm.sign d.2 := by
           rw [hs]
           congr 1

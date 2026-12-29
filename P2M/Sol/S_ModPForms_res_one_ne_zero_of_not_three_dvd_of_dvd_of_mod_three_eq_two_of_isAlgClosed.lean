@@ -1,42 +1,32 @@
-import Definitions.Def_ModularCurve_SSCarrier3
-import Definitions.Def_CuspForm_ModPForms
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModPForms_exists_isModPFormFn_qexpOfWeight_eq_of_mem_modPMod
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_isIntegral_adjoin_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
-import Theorems.Thm_ModularCurve_relfinrank_modularFunctionFieldFullC_mul_dedekindPsi
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_ModularCurve_heckeAlphaCIntegral_unconditional
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaC
-import Theorems.Thm_ModularCurve_separableAlong_heckeAlphaC_heckeBetaC
-import Theorems.Thm_ModularCurve_ord_jGeomGen_eq_three_or_eq_six_of_exists_prime_dvd_mod_three_eq_two_of_isAlgClosed
-import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.RingTheory.PowerSeries.Trunc
-import Mathlib.Tactic.LinearCombination
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModPForms_mem_modPMod_of_coe_mul_thetaJ_pow_eq_of_forall_ord_pos_of_exists_prime_dvd_mod_three_eq_two
-import Theorems.Thm_ModPForms_finiteDimensional_modPMod
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModPForms_finrank_modPMod_two_le_genusFormula_add_cuspCount_sub_one
-import Theorems.Thm_ModPForms_one_mem_modPMod_two_of_exists_prime_dvd_mod_three_eq_two
-import Theorems.Thm_ModularCurve_sum_ord_jGeomGen_sub_eq_dedekindPsi
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModPForms_mk_sigma_one_sub_sigma_one_div_mem_modPMod_four_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SSCarrier3
+public import Definitions.Def_CuspForm_ModPForms
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModPForms_exists_isModPFormFn_qexpOfWeight_eq_of_mem_modPMod
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_isIntegral_adjoin_of_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
+public import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
+public import Theorems.Thm_ModularCurve_relfinrank_modularFunctionFieldFullC_mul_dedekindPsi
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_heckeAlphaCIntegral_unconditional
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaC
+public import Theorems.Thm_ModularCurve_separableAlong_heckeAlphaC_heckeBetaC
+public import Theorems.Thm_ModularCurve_ord_jGeomGen_eq_three_or_eq_six_of_exists_prime_dvd_mod_three_eq_two_of_isAlgClosed
+public import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.RingTheory.PowerSeries.Trunc
+public import Theorems.Thm_ModPForms_mem_modPMod_of_coe_mul_thetaJ_pow_eq_of_forall_ord_pos_of_exists_prime_dvd_mod_three_eq_two
+public import Theorems.Thm_ModPForms_finrank_modPMod_two_le_genusFormula_add_cuspCount_sub_one
+public import Theorems.Thm_ModPForms_one_mem_modPMod_two_of_exists_prime_dvd_mod_three_eq_two
+public import Theorems.Thm_ModPForms_mk_sigma_one_sub_sigma_one_div_mem_modPMod_four_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_res_one_ne_zero_of_not_three_dvd_of_dvd_of_mod_three_eq_two_of_isAlgClosed
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.instIsElliptic_tateLaurent ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -160,7 +150,7 @@ private theorem k1le_ord_bound (N' : ℕ) [NeZero N'] (F : Type) [Field F] [Char
     intro h
     apply hjne
     have h' := congrArg (fun y : ↥(ModularCurve.modularFunctionFieldC F N') => (y : LaurentSeries F)) h
-    simpa using h'
+    exact h'
   have h1728 : algebraMap F (LaurentSeries F) (1728 : F) = 0 := by rw [k1le_char F, map_zero]
   unfold ModularCurve.IsModPFormFn at hfn
   obtain ⟨h1, -⟩ := hfn
@@ -478,7 +468,7 @@ private theorem e4_leg (N q : ℕ) [NeZero N] [NeZero q] [Fact q.Prime] (h3 : ¬
   have hGG' : G' = 0 → G = 0 := by
     intro h0
     have h := congrArg (fun y : ↥(ModularCurve.modularFunctionFieldC F (N * q)) => (y : LaurentSeries F)) h0
-    simp only [hG'def, e4_coe_push, ZeroMemClass.coe_zero] at h
+    simp only [hG'def, e4_coe_push] at h
     exact Subtype.ext (by rw [ZeroMemClass.coe_zero]; exact h)
   have hjq : e4_toNq N q h3 F ((ModularCurve.heckeAlphaC F N q) (ModularCurve.jGeomGen F N)) =
       ModularCurve.jGeomGen F (N * q) :=
@@ -760,7 +750,7 @@ private theorem e1_ord_bound (N' : ℕ) [NeZero N'] (F : Type) [Field F] [CharP 
     intro h
     apply hjne
     have h' := congrArg (fun y : ↥(ModularCurve.modularFunctionFieldC F N') => (y : LaurentSeries F)) h
-    simpa using h'
+    exact h'
   have h1728 : algebraMap F (LaurentSeries F) (1728 : F) = 0 := by rw [e1_char F, map_zero]
   unfold ModularCurve.IsModPFormFn at hfn
   obtain ⟨h1, -⟩ := hfn
@@ -790,7 +780,7 @@ private theorem e1_jne (F : Type) [Field F] [CharP F 3] (N' : ℕ) [NeZero N'] :
   intro h
   apply ModularCurve.jqModC_ne_zero_def F
   have h' := congrArg (fun y : ↥(ModularCurve.modularFunctionFieldC F N') => (y : LaurentSeries F)) h
-  simpa using h'
+  exact h'
 
 private theorem e1_theta (F : Type) [Field F] [CharP F 3] (N' : ℕ) [NeZero N'] :
     ModularCurve.thetaJ F
@@ -1078,10 +1068,10 @@ private theorem e1_forall_res_one_bSer_two_ne_zero
     rw [LinearIndependent.pair_iff]
     intro s t hst
     have h := congrArg (fun w : ↥(modPMod 2 2 F) => (w : PowerSeries F)) hst
-    simp only [Submodule.coe_add, Submodule.coe_smul, Submodule.coe_zero] at h
+    simp only [Submodule.coe_add, Submodule.coe_smul] at h
     have h0 := congrArg (PowerSeries.coeff 0) h
     have h1 := congrArg (PowerSeries.coeff 1) h
-    simp only [map_add, map_smul, map_zero, smul_eq_mul, e1_coeff_zero_bSer_two, e1_coeff_one_bSer_two,
+    simp only [map_add, map_smul, smul_eq_mul, e1_coeff_zero_bSer_two, e1_coeff_one_bSer_two,
       PowerSeries.coeff_one, if_true, mul_one, mul_zero, add_zero] at h0 h1
     simp only [one_ne_zero, if_false, mul_zero, zero_add] at h1
     exact ⟨h0, h1⟩
@@ -1112,7 +1102,7 @@ private theorem k1le_thetaJ3_coeff_pow_three (K : Type) [Field K] [CharP K 3] (g
       = Polynomial.map (frobenius K 3) (Polynomial.expand K 3 (PowerSeries.trunc (n + 1) g)) :=
     (Polynomial.map_frobenius_expand (p := 3) (PowerSeries.trunc (n + 1) g)).symm
   rw [h1, ← PowerSeries.trunc_trunc_pow, ← Polynomial.coe_pow, h2]
-  simp [PowerSeries.coeff_trunc, Polynomial.coeff_coe, Polynomial.coeff_expand, hn]
+  simp [PowerSeries.coeff_trunc, Polynomial.coeff_expand, hn]
 
 private theorem k1le_thetaJ3_jNum_eq_pow_three :
     ModularCurve.jNum
@@ -1141,7 +1131,7 @@ private theorem k1le_thetaJ3_coeff_thetaL (K : Type) [Field K] (f : LaurentSerie
     (ModularCurve.thetaL K f).coeff n = (n : K) * f.coeff n := by
   rw [ModularCurve.thetaL_apply, HahnSeries.coeff_single_mul, one_mul, LaurentSeries.derivative_apply,
     LaurentSeries.hasseDeriv_coeff]
-  simp [zsmul_eq_mul]
+  simp
 
 private theorem k1le_thetaL_jqModC_eq_neg (K : Type) [Field K] [CharP K 3] :
     ModularCurve.thetaL K (ModularCurve.jqModC K) = -ModularCurve.jqModC K := by
@@ -1209,7 +1199,7 @@ private theorem k1le_ord_bound (N' : ℕ) [NeZero N'] (F : Type) [Field F] [Char
     intro h
     apply hjne
     have h' := congrArg (fun y : ↥(ModularCurve.modularFunctionFieldC F N') => (y : LaurentSeries F)) h
-    simpa using h'
+    exact h'
   have h1728 : algebraMap F (LaurentSeries F) (1728 : F) = 0 := by rw [k1le_char F, map_zero]
   unfold ModularCurve.IsModPFormFn at hfn
   obtain ⟨h1, -⟩ := hfn

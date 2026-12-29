@@ -1,8 +1,13 @@
-import Definitions.Def_IharaAmalgamMap
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.RingTheory.Coprime.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_IharaAmalgamMap
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_amalgamToGamma0Away_injective
 
 namespace Ihara
@@ -40,7 +45,7 @@ p2m_open "Monoid.PushoutI.NormalWord"
 theorem toWord_eq_empty_of_fstIdx_eq_none {d : Transversal φ} {w : NormalWord d}
     (hw : w.fstIdx = none) : w.toWord = CoprodI.Word.empty := by
   have hnil : w.toWord.toList = [] := by
-    simpa [CoprodI.Word.fstIdx, List.head?_eq_none_iff] using hw
+    simpa [CoprodI.Word.fstIdx] using hw
   exact CoprodI.Word.ext hnil
 
 theorem prod_eq_one_of_fstIdx_eq_none {d : Transversal φ} {w : NormalWord d}
@@ -50,7 +55,7 @@ theorem prod_eq_one_of_fstIdx_eq_none {d : Transversal φ} {w : NormalWord d}
 theorem fstIdx_cons {d : Transversal φ} {i : ι} (g : G i) (w : NormalWord d)
     (hmw : w.fstIdx ≠ some i) (hgr : g ∉ (φ i).range) :
     (cons g w hmw hgr).fstIdx = some i := by
-  simp [NormalWord.cons, CoprodI.Word.fstIdx, CoprodI.Word.cons]
+  simp [CoprodI.Word.fstIdx, CoprodI.Word.cons]
 
 variable (hf) in
 
@@ -156,7 +161,7 @@ theorem smul_row_ne_zero {q : ℕ} [Fact q.Prime] {c : ZMod q} {v : Fin 2 → ZM
   apply hv
   funext j
   have hj := congrFun h j
-  simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hj
+  simp only [Pi.smul_apply, Pi.zero_apply] at hj
   exact (mul_eq_zero.mp hj).resolve_left hc
 
 theorem row_zero_ne_zero_of_ne_zero {R : Type*} [Zero R] {B : Matrix (Fin 2) (Fin 2) R}
@@ -174,7 +179,7 @@ theorem red_one_one_ne_zero {q : ℕ} [Fact q.Prime] (γ : SL(2, ℤ))
   intro h11
   have hdet := congrArg (Int.castRingHom (ZMod q)) γ.det_coe
   rw [Matrix.det_fin_two, map_sub, map_mul, map_mul, map_one] at hdet
-  simp only [red, map_apply] at h10 h11
+  simp only [map_apply] at h10 h11
   rw [h10, h11, mul_zero, mul_zero, sub_zero] at hdet
   exact zero_ne_one hdet
 
@@ -257,7 +262,7 @@ theorem red_eq_zero_of_integral (hq : q ≠ 0) {n : ℕ} (hn : 1 ≤ n) (G : SL(
   have hB' : B = ((q : ℤ) ^ n) • (G : Matrix (Fin 2) (Fin 2) ℤ) := (toAway_injective hq hB).symm
   rw [hB']
   ext i j
-  simp only [red, Matrix.map_apply, Matrix.smul_apply, Matrix.zero_apply]
+  simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.zero_apply]
   simp only [smul_eq_mul, Int.coe_castRingHom, Int.cast_mul, Int.cast_pow,
     Int.cast_natCast, ZMod.natCast_self, zero_pow (Nat.one_le_iff_ne_zero.mp hn), zero_mul]
 
@@ -333,7 +338,7 @@ theorem exists_of_coe_eq_baseEdge {g : SL(2, ZAway q)} (hg : (g : EdgeSpace N q)
 
 theorem red_gamma0_mul_one_zero (γ : Gamma0 (N * q)) :
     red q (((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) 1 0 = 0 := by
-  simp only [red, map_apply, Int.coe_castRingHom]
+  simp only [map_apply, Int.coe_castRingHom]
   rw [CharP.intCast_eq_zero_iff (ZMod q) q]
   exact q_dvd_entry N q γ
 
@@ -387,7 +392,7 @@ theorem red_zero_one_ne_zero_of_not_mem_range (hq : q ≠ 0) {b : Gamma0 N}
   intro h
   apply hb
   rw [mem_range_iota1_iff N hq]
-  simp only [red, map_apply, Int.coe_castRingHom] at h
+  simp only [red, map_apply] at h
   exact (CharP.intCast_eq_zero_iff (ZMod q) q _).mp h
 
 section Conditions

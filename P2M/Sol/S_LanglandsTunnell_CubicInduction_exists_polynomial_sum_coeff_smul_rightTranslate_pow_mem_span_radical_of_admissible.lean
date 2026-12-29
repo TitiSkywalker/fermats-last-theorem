@@ -1,19 +1,20 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
 
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import P2M.Util
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
 
@@ -84,14 +85,14 @@ theorem isOpen_gl3RightStabilizer_translate {W : LocalGL3 v → ℂ}
         Set (LocalGL3 v)) = (Homeomorph.mulLeft a).trans (Homeomorph.mulRight a⁻¹) ''
           ((gl3RightStabilizer v W : Subgroup (LocalGL3 v)) : Set (LocalGL3 v)) := by
       ext x
-      simp only [Subgroup.coe_map, Set.mem_image, SetLike.mem_coe, Homeomorph.trans_apply,
+      simp only [Subgroup.coe_map, SetLike.mem_coe, Homeomorph.trans_apply,
         Homeomorph.coe_mulLeft, Homeomorph.coe_mulRight, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
     rw [this]
     exact (Homeomorph.isOpenMap _) _ hW
   refine Subgroup.isOpen_mono ?_ hconj
   rintro _ ⟨s, hs, rfl⟩
   refine (mem_gl3RightStabilizer_iff v).2 fun h => ?_
-  simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, gl3AmbientRightTranslate_apply]
+  simp only [MulAut.conj_apply, gl3AmbientRightTranslate_apply]
   have hs' := (mem_gl3RightStabilizer_iff v).1 hs (h * a)
   calc W (h * (a * s * a⁻¹) * a) = W (h * a * s) := by group
     _ = W (h * a) := hs'
@@ -191,7 +192,7 @@ abbrev mat (g : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (Fv v) := (g : Matrix (Fin 
 
 theorem mat_mul (g k : LocalGL3 v) (i j : Fin 3) :
     mat v (g * k) i j = mat v g i 0 * mat v k 0 j + mat v g i 1 * mat v k 1 j + mat v g i 2 * mat v k 2 j := by
-  simp [mat, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
 
 def CongOne (e : WithZero (Multiplicative ℤ)) (M : Matrix (Fin 3) (Fin 3) (Fv v)) : Prop :=
   ∀ i j, Valued.v (M i j - (1 : Matrix (Fin 3) (Fin 3) (Fv v)) i j) ≤ e
@@ -274,7 +275,7 @@ theorem coe_Kc (e : WithZero (Multiplicative ℤ)) (he : e ≤ 1) :
       ⋂ i : Fin 3, ⋂ j : Fin 3, ({k : LocalGL3 v | Valued.v (mat v k i j - (1 : Matrix (Fin 3) (Fin 3) (Fv v)) i j) ≤ e} ∩
         {k : LocalGL3 v | Valued.v (mat v k⁻¹ i j - (1 : Matrix (Fin 3) (Fin 3) (Fv v)) i j) ≤ e}) := by
   ext k
-  simp only [SetLike.mem_coe, mem_Kc_iff, CongOne, Set.mem_iInter, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, mem_Kc_iff, Set.mem_iInter, Set.mem_inter_iff, Set.mem_setOf_eq]
   exact ⟨fun h i j => ⟨h.1 i j, h.2 i j⟩, fun h => ⟨fun i j => (h i j).1, fun i j => (h i j).2⟩⟩
 
 theorem isOpen_Kc {y : Fv v} (hy : y ≠ 0) (he : Valued.v y ≤ 1) :
@@ -352,7 +353,7 @@ theorem exists_Kc_le {S : Subgroup (LocalGL3 v)} (hS : IsOpen (S : Set (LocalGL3
   choose k hk using h'
   have ht : Tendsto k atTop (𝓝 (1 : LocalGL3 v)) := by
     rw [Units.isEmbedding_embedProduct.tendsto_nhds_iff]
-    simp only [Function.comp_def, Units.embedProduct_apply, Units.val_one, inv_one]
+    simp only [Function.comp_def, Units.embedProduct_apply, Units.val_one]
     refine Filter.Tendsto.prodMk_nhds ?_ ?_
     · refine tendsto_pi_nhds.2 fun i => tendsto_pi_nhds.2 fun j => ?_
       exact tendsto_of_valued_sub_le v hπv fun n => (hk n).1.1 i j
@@ -382,7 +383,7 @@ theorem dU_mul (α β γ δ : (Fv v)ˣ) : dU v α β * dU v γ δ = dU v (α * �
   apply Units.ext
   rw [Units.val_mul, coe_dU, coe_dU, coe_dU]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def sHom : (Fv v)ˣ →* GL (Fin 2) (Fv v) where
   toFun α := dU v α α
@@ -431,7 +432,7 @@ theorem mat_conj12 (α : (Fv v)ˣ) (p : LocalGL3 v) :
          (α : Fv v) * mat v p 2 0, mat v p 2 1, mat v p 2 2] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mat_mul, coe_iotaGL, coe_dU, embedMat2]
+    simp [mat_mul, coe_dU, embedMat2]
   all_goals first | exact mul_comm _ _ | (rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ (Units.ne_zero α), one_mul])
 
 theorem mat_conj21 (α : (Fv v)ˣ) (p : LocalGL3 v) :
@@ -441,7 +442,7 @@ theorem mat_conj21 (α : (Fv v)ˣ) (p : LocalGL3 v) :
          (α : Fv v) * mat v p 2 0, (α : Fv v) * mat v p 2 1, mat v p 2 2] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mat_mul, coe_iotaGL, coe_dU, embedMat2]
+    simp [mat_mul, coe_dU, embedMat2]
   all_goals first | exact mul_comm _ _ | (rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ (Units.ne_zero α), one_mul]) | trace_state
 
 theorem v_diag_sub_one_le' {e : WithZero (Multiplicative ℤ)} {k : LocalGL3 v} (hk : CongOne v e (mat v k))
@@ -463,18 +464,18 @@ theorem congOne_conj12 {e : WithZero (Multiplicative ℤ)} {p : LocalGL3 v} (hp 
     rw [map_mul]; exact (mul_le_mul' hα hx).trans_eq (one_mul e)
   intro i j
   rw [mat_conj12]
-  fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.head_fin_const, h01, h02, mul_zero]
-  · simpa using hd 0
+  · exact hd 0
   · simp
   · simp
   · simpa using hm _ (ho 1 0 (by decide))
-  · simpa using hd 1
+  · exact hd 1
   · simpa using ho 1 2 (by decide)
   · simpa using hm _ (ho 2 0 (by decide))
   · simpa using ho 2 1 (by decide)
-  · simpa using hd 2
+  · exact hd 2
 
 theorem congOne_conj21 {e : WithZero (Multiplicative ℤ)} {p : LocalGL3 v} (hp : CongOne v e (mat v p))
     (h02 : mat v p 0 2 = 0) (h12 : mat v p 1 2 = 0) {α : (Fv v)ˣ} (hα : Valued.v (α : Fv v) ≤ 1) :
@@ -486,17 +487,16 @@ theorem congOne_conj21 {e : WithZero (Multiplicative ℤ)} {p : LocalGL3 v} (hp 
   intro i j
   rw [mat_conj21]
   fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val',
-    Matrix.cons_val_fin_one, Matrix.head_fin_const, h02, h12, mul_zero]
-  · simpa using hd 0
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.cons_val_fin_one, Matrix.head_fin_const, h02, h12, mul_zero]
+  · exact hd 0
   · simpa using ho 0 1 (by decide)
   · simp
   · simpa using ho 1 0 (by decide)
-  · simpa using hd 1
+  · exact hd 1
   · simp
   · simpa using hm _ (ho 2 0 (by decide))
   · simpa using hm _ (ho 2 1 (by decide))
-  · simpa using hd 2
+  · exact hd 2
 
 theorem v_entry_le {e : WithZero (Multiplicative ℤ)} (he : e ≤ 1) {k : LocalGL3 v} (hk : CongOne v e (mat v k))
     (i j : Fin 3) : Valued.v (mat v k i j) ≤ 1 := valued_le_one_of_congOne v he hk i j
@@ -556,25 +556,25 @@ theorem factor12 {e : WithZero (Multiplicative ℤ)} (he : e ≤ 1) (he1 : e < 1
   have hu : radicalP12 ![x, z] ∈ Kc v e he := by
     have e0 : Valued.v (0 : Fv v) ≤ e := by rw [map_zero]; exact zero_le'
     refine ⟨fun i j => ?_, fun i j => ?_⟩
-    · simp only [mat, radicalP12_coe]
-      fin_cases i <;> fin_cases j <;> simp [e0, hxv, hzv]
+    · simp only [radicalP12_coe]
+      fin_cases i <;> fin_cases j <;> simp [hxv, hzv]
     · have : mat v (radicalP12 ![x, z])⁻¹ = !![1, -x, x * 0 - z; 0, 1, -0; 0, 0, 1] := rfl
       rw [this]
-      fin_cases i <;> fin_cases j <;> simp [e0, hxv, hzv, Valuation.map_neg]
+      fin_cases i <;> fin_cases j <;> simp [hxv, hzv, Valuation.map_neg]
   set p : LocalGL3 v := (radicalP12 ![x, z])⁻¹ * k with hp
   have hpK : p ∈ Kc v e he := (Kc v e he).mul_mem ((Kc v e he).inv_mem hu) ⟨hk1, hk2⟩
   have hkp : k = radicalP12 ![x, z] * p := by rw [hp, mul_inv_cancel_left]
   have hpinv : mat v (radicalP12 ![x, z])⁻¹ = !![1, -x, x * 0 - z; 0, 1, -0; 0, 0, 1] := rfl
   have hp01 : mat v p 0 1 = 0 := by
     rw [hp, mat_mul, hpinv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one]
     rw [hx, hz]
     field_simp
     rw [hD]; ring
   have hp02 : mat v p 0 2 = 0 := by
     rw [hp, mat_mul, hpinv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one]
     rw [hx, hz]
     field_simp
@@ -602,25 +602,25 @@ theorem factor21 {e : WithZero (Multiplicative ℤ)} (he : e ≤ 1) (he1 : e < 1
   have hu : radicalP21 ![a, b] ∈ Kc v e he := by
     have e0 : Valued.v (0 : Fv v) ≤ e := by rw [map_zero]; exact zero_le'
     refine ⟨fun i j => ?_, fun i j => ?_⟩
-    · simp only [mat, radicalP21_coe]
-      fin_cases i <;> fin_cases j <;> simp [e0, hav, hbv]
+    · simp only [radicalP21_coe]
+      fin_cases i <;> fin_cases j <;> simp [hav, hbv]
     · have : mat v (radicalP21 ![a, b])⁻¹ = !![1, -0, 0 * b - a; 0, 1, -b; 0, 0, 1] := rfl
       rw [this]
-      fin_cases i <;> fin_cases j <;> simp [e0, hav, hbv, Valuation.map_neg]
+      fin_cases i <;> fin_cases j <;> simp [e0, hav, hbv]
   set p : LocalGL3 v := (radicalP21 ![a, b])⁻¹ * k with hp
   have hpK : p ∈ Kc v e he := (Kc v e he).mul_mem ((Kc v e he).inv_mem hu) ⟨hk1, hk2⟩
   have hkp : k = radicalP21 ![a, b] * p := by rw [hp, mul_inv_cancel_left]
   have hpinv : mat v (radicalP21 ![a, b])⁻¹ = !![1, -0, 0 * b - a; 0, 1, -b; 0, 0, 1] := rfl
   have hp02 : mat v p 0 2 = 0 := by
     rw [hp, mat_mul, hpinv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one]
     rw [ha]
     field_simp
     ring
   have hp12 : mat v p 1 2 = 0 := by
     rw [hp, mat_mul, hpinv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val', Matrix.cons_val_fin_one]
     rw [hb]
     field_simp

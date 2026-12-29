@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_lamSqArch_eq_neg_one_pow_nrComplexPlaces
 
 set_option autoImplicit false

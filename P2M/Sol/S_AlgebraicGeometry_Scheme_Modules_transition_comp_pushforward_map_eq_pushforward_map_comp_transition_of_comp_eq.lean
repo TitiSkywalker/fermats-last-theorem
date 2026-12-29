@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_transition_comp_pushforward_map_eq_pushforward_map_comp_transition_of_comp_eq
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem key {CZ : Type u₁} {CZ' : Type u₂} {CX : Type u₃} [Category.{v₁}
   simp only [Functor.comp_map]
   erw [← Pι'.map_comp_assoc, ← show φ' ≫ η.app M₁' = η.app M₁ ≫ Pt.map (Pbt.map φ') from by
     have e := η.naturality φ'
-    simp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map] at e
+    simp only [Functor.id_obj, Functor.comp_obj, Functor.comp_map] at e
     exact e]
   erw [Pι'.map_comp_assoc]
 

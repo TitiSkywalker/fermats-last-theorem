@@ -1,24 +1,24 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_KernelIdeal
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Theorems.Thm_WeierstrassCurve_exists_image_kernelIdealSet_eq_star_smul_ofFiniteIdele_and_range_eq_conjByFiniteIdele
-import Theorems.Thm_CerednikDrinfeld_classSet_mk_eq_iff_nonempty_variableChange_of_kernelIdealSet
-import Theorems.Thm_CerednikDrinfeld_exists_kernelIdealSet_eq_star_smul_ofFiniteIdele
-import Theorems.Thm_ModularCurve_ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair
-import Theorems.Thm_QuaternionAlgebra_IsOrder_heckeKernel_primeHeckeSet_mk_mk_eq_natCard
-import Theorems.Thm_CerednikDrinfeld_natCard_subideal_primeHeckeSet_eq_natCard_subgroup_dualPair_of_kernelIdealSet
-import Theorems.Thm_WeierstrassCurve_exists_ne_zero_mem_rationalHomSet_of_forall_nsmul_char_eq_zero
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
-import Theorems.Thm_ModularCurve_mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
-import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
-import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_KernelIdeal
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Theorems.Thm_WeierstrassCurve_exists_image_kernelIdealSet_eq_star_smul_ofFiniteIdele_and_range_eq_conjByFiniteIdele
+public import Theorems.Thm_CerednikDrinfeld_classSet_mk_eq_iff_nonempty_variableChange_of_kernelIdealSet
+public import Theorems.Thm_CerednikDrinfeld_exists_kernelIdealSet_eq_star_smul_ofFiniteIdele
+public import Theorems.Thm_ModularCurve_ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_heckeKernel_primeHeckeSet_mk_mk_eq_natCard
+public import Theorems.Thm_CerednikDrinfeld_natCard_subideal_primeHeckeSet_eq_natCard_subgroup_dualPair_of_kernelIdealSet
+public import Theorems.Thm_WeierstrassCurve_exists_ne_zero_mem_rationalHomSet_of_forall_nsmul_char_eq_zero
+public import Theorems.Thm_ModularCurve_mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq
+public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions ModularCurve.ModuliTestDatum.isElliptic_reduced ModularCurve.ModuliTestDatum.isElliptic_curve ModularCurve.ModuliTestDatum.isElliptic_generic ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 CyclotomicUniv.instCharZeroR₀ CyclotomicUniv.instIsDomain CyclotomicUniv.instIsDomainR₀ CyclotomicUniv.instCharZero
 attribute [-instance] ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
@@ -76,11 +76,11 @@ theorem finite_not_good (W : WeierstrassCurve F) {B : Set k} (hB : B.Finite) :
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem finite_ker {W₁ W₂ : WeierstrassCurve F}
@@ -122,7 +122,7 @@ theorem noTorsion_of_hom [IsAlgClosed k] {W₁ W₂ : WeierstrassCurve F} [W₁.
     exact hKfin.preimage (hinj.mono (Set.subset_univ _))
   have hKeq : K = S := Set.eq_of_subset_of_ncard_le hKS hle hSfin
   have hQS : Q ∈ S := by
-    simp only [hS, Set.mem_setOf_eq, map_nsmul]
+    simp only [hS, map_nsmul]
     exact hP
   rw [← hKeq] at hQS
   exact hQS

@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
 
 open NumberField FLT.SmoothVectors AutomorphicForm
@@ -25,7 +30,7 @@ theorem IsSmoothVector.finite_smul_image_of_isCompact {G : Type*} [Group G] [Top
   simp only [Set.mem_image] at hw ⊢
   obtain ⟨k, hkK, rfl⟩ := hw
   have hk := htcov hkK
-  simp only [Set.mem_iUnion, Set.mem_image] at hk
+  simp only [Set.mem_iUnion] at hk
   obtain ⟨j, hjT, u, huU, hju⟩ := hk
   exact ⟨j, hjT, by rw [← hju, mul_smul, MulAction.mem_stabilizer_iff.mp huU]⟩
 

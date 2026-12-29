@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_pullbackAlong_ofPoint
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_nonempty_pullback_sectionIdeal_pow_module_iso_of_smoothLocus
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 theorem comap_pow {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
     (I ^ n).comap f = (I.comap f) ^ n := by
   induction n with
-  | zero => simp [Scheme.IdealSheafData.comap_top]
+  | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, Scheme.IdealSheafData.comap_mul, ih]
 
 variable {R : Type u} [CommRing R] {C : Scheme.{u}}

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_mem_riemannRochSpace_add_single_ord_eq_neg_one_and_ord_residue_pair_of_jointLaw
 
 set_option autoImplicit false

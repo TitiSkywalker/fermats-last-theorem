@@ -1,30 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_subgroup_isOpen_isCompact_forall_apply_mul_eq_and_det_eq_one_and_transposeInv_mem
 
 set_option autoImplicit false
@@ -82,8 +77,8 @@ theorem norm_le_zpow_iff (x : F) (k : ℤ) : ‖x‖ ≤ qv p ^ k ↔ Valued.v x
 
 theorem mem_integers_of_norm_le_one {x : F} (hx : ‖x‖ ≤ 1) : x ∈ p.adicCompletionIntegers ℚ := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-  have h := (norm_le_zpow_iff p x 0).1 (by simpa using hx)
-  simpa using h
+  have h := (norm_le_zpow_iff p x 0).1 (hx)
+  exact h
 
 theorem norm_one_apply_le (i j : Fin 2) : ‖(1 : M2) i j‖ ≤ 1 := by
   by_cases h : i = j
@@ -118,7 +113,7 @@ theorem sub_one_mul (A B : M2) (c : ℝ) (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
 
 theorem norm_apply_le_one_of_sub_one (A : M2) (c : ℝ) (hc1 : c ≤ 1)
     (hA : ∀ i j, ‖(A - 1) i j‖ ≤ c) (i j : Fin 2) : ‖A i j‖ ≤ 1 := by
-  have h : A i j = (A - 1) i j + (1 : M2) i j := by simp [Matrix.sub_apply]
+  have h : A i j = (A - 1) i j + (1 : M2) i j := by simp
   rw [h]
   exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ((hA i j).trans hc1) (norm_one_apply_le p i j))
 
@@ -210,11 +205,11 @@ theorem small_transposeInv {c : ℝ} {g : G2} (hg : Small p c g) : Small p c (tr
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_transposeInvN]
     have : (((g⁻¹ : G2) : M2)ᵀ - 1) i j = (((g⁻¹ : G2) : M2) - 1) j i := by
-      simp [Matrix.transpose_apply, Matrix.sub_apply, Matrix.one_apply, eq_comm]
+      simp [Matrix.sub_apply, Matrix.one_apply, eq_comm]
     rw [this]; exact hg.2 j i
   · rw [coe_inv_transposeInvN]
     have : (((g : G2) : M2)ᵀ - 1) i j = (((g : G2) : M2) - 1) j i := by
-      simp [Matrix.transpose_apply, Matrix.sub_apply, Matrix.one_apply, eq_comm]
+      simp [Matrix.transpose_apply, Matrix.one_apply, eq_comm]
     rw [this]; exact hg.1 j i
 
 theorem exists_uniform (φ₁ : M2 → ℂ) (hφ₁ : IsLocallyConstant φ₁ ∧ HasCompactSupport φ₁) :
@@ -296,7 +291,7 @@ theorem main
     have h1 : c ≤ δ / (R + 1) := (min_le_right _ _).trans (min_le_left _ _)
     have h2 : δ / (R + 1) * R < δ := by
       rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
-      nlinarith
+      linarith
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right h1 hR0) h2
   have hcε : c < ε := lt_of_le_of_lt ((min_le_right _ _).trans (min_le_right _ _)) (by linarith)
   refine ⟨Omega p c hc0.le hc1, isOpen_small p c hc0.ne', isCompact_small p c hc1, ?_, ?_, ?_⟩

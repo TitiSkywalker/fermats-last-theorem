@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Twisted_twistedTransforms_monomialInput_eq_fibreSides
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_GL2TwistedMonomialFibres
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Twisted_twistedTransforms_monomialInput_eq_fibreSides
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
-import Theorems.Thm_Nat_exists_polynomial_forall_eval_eq_of_forall_eq_macaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
+public import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
+public import Theorems.Thm_Nat_exists_polynomial_forall_eval_eq_of_forall_eq_macaulayPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_mem_iff_app_awayToSection_eq_zero_and_polynomial
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ def frac (i : Fin (n + 1)) (d : ℕ) (F : ↥(homogeneousSubmodule (Fin (n + 1))
 
 theorem frac_zero (i : Fin (n + 1)) (d : ℕ) : frac (k := k) i d 0 = 0 := by
   apply HomogeneousLocalization.val_injective
-  simp only [frac, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_zero, Submodule.coe_zero]
+  simp only [HomogeneousLocalization.val_mk, HomogeneousLocalization.val_zero, Submodule.coe_zero]
   exact Localization.mk_zero _
 
 theorem frac_add (i : Fin (n + 1)) (d : ℕ) (F G : ↥(homogeneousSubmodule (Fin (n + 1)) k d)) :

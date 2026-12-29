@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_forall_act_pow_mem_span_of_isNilpotent_of_X_pow_mem
 
 set_option autoImplicit false
@@ -60,7 +64,7 @@ variable {C : Type} [CommRing C] [Algebra B C]
 noncomputable abbrev bnd (σ : Type) [Fintype σ] [DecidableEq σ] (n : ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => n
 
 theorem le_bnd_iff (n : ℕ) (m : σ →₀ ℕ) : m ≤ bnd σ n ↔ ∀ i, m i ≤ n := by
-  simp [bnd, Finsupp.le_def]
+  simp [Finsupp.le_def]
 
 theorem prod_pow_eq_zero (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (m : σ →₀ ℕ) (hm : ¬ m ≤ bnd σ n) : (m.prod fun i k => a i ^ k) = 0 := by
@@ -93,7 +97,7 @@ theorem nilEval_add (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
   rw [nilEval_def, nilEval_def, nilEval_def, ← map_add]
   congr 1
   ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_add, map_add]
+  simp only [coeff_trunc', map_add]
 
 theorem nilEval_mul (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (φ ψ : MvPowerSeries σ B) :
@@ -161,7 +165,7 @@ theorem adicEval_bot_eq_nilEval (J : Ideal C) (m : ℕ) (hJ : J ^ (m + 1) = ⊥)
     haveI : IsHausdorff J₀ C := ⟨fun x hx => by
       have := hx (m + 1)
       rw [hJ₀] at this
-      simpa [SModEq.zero] using this⟩
+      simpa using this⟩
     haveI : IsPrecomplete J₀ C := ⟨fun {f} hf => ⟨f (m + 1), fun k => by
       by_cases hk : k ≤ m + 1
       · exact hf hk

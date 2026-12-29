@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
-import P2M.Sol.S_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import P2M.Util
+public import P2M.Sol.S_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

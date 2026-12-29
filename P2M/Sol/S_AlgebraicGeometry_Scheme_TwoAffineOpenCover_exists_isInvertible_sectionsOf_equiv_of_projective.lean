@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_hom_app_top_unit_toOpen
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_forall_exists_opens
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_of_bijective_app_of_le_opensRange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_one_iff_isInvertible
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
+public import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_hom_app_top_unit_toOpen
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_forall_exists_opens
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_fibreProduct_sections_bijective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_of_bijective_app_of_le_opensRange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isInvertible_sectionsOf_equiv_of_projective
 
 set_option autoImplicit false
@@ -136,7 +141,7 @@ theorem preimage_le_opensRange_of_comp {Y Z : Scheme.{u}} (g : Z ⟶ Y) (f : Y �
   obtain ⟨z, hz⟩ := hW hy
   refine ⟨z, f.isOpenEmbedding.injective ?_⟩
   rw [← hgf] at hz
-  simpa using hz
+  exact hz
 
 include hU01 in
 theorem preimage_f1_le_opensRange_g1 [IsOpenImmersion (g1 U0 U1)] {W : X.Opens} (hW : W ≤ U0) :
@@ -198,7 +203,7 @@ theorem a_app (W : X.Opens) :
     (a U0 U1 hU0 P0).app W =
       ((pullbackPushforwardAdjunction (g0 U0 U1)).unit.app (M0 U0 P0)).app (hU0.fromSpec ⁻¹ᵁ W) ≫
         (β0 U0 U1 P0).hom.app ((g0 U0 U1) ⁻¹ᵁ (hU0.fromSpec ⁻¹ᵁ W)) := by
-  simp only [a, a0, Scheme.Modules.Hom.comp_app, pushforward_map_app, pushforwardComp_hom_app_app]
+  simp only [a, a0, pushforward_map_app, pushforwardComp_hom_app_app]
   rfl
 
 theorem a_app_apply (W : X.Opens) (s : Γ(N0 U0 hU0 P0, W)) :
@@ -257,7 +262,7 @@ theorem b_app (W : X.Opens) :
         (β1 U0 U1 P0 P1 σ).app ((g1 U0 U1) ⁻¹ᵁ (hU1.fromSpec ⁻¹ᵁ W)) ≫
         (T0 U0 U1 P0).presheaf.map (eqToHom (congrArg (fun f => f ⁻¹ᵁ W)
           (g1_f1_eq_g0_f0 U0 U1 hU0 hU1 hU01).symm)).op := by
-  simp only [b, b0, Scheme.Modules.Hom.comp_app, pushforward_map_app, pushforwardCongr_hom_app_app]
+  simp only [b, b0, pushforward_map_app, pushforwardCongr_hom_app_app]
   rfl
 
 theorem b_app_apply (W : X.Opens) (s : Γ(N1 U1 hU1 P1, W)) :

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_forall_apply_mul_archRealGLAt_eq_of_isCuspConstituent_of_exists
 
 set_option autoImplicit false
@@ -50,13 +56,13 @@ theorem symm_apply_proj (y : AdelicGL2 (𝓞 F) F) :
 theorem archRealGLAt_mul (h : GL (Fin 2) ℝ) (y : AdelicGL2 (𝓞 F) F) :
     archRealGLAt hw h * y = y * archRealGLAt hw ((archRealProjAt hw y)⁻¹ * h * archRealProjAt hw y) := by
   refine eq_of_glArch_eq_of_glFin_eq (glArch_ext fun v => ?_) ?_
-  · simp only [map_mul, map_inv]
+  · simp only [map_mul]
     by_cases hv : v = w
     · subst hv
       simp only [archComponent_archRealGLAt_self, map_mul, map_inv, symm_apply_proj]
       rw [mul_assoc, mul_inv_cancel_left]
     · simp only [archComponent_archRealGLAt_of_ne hw hv, inv_one, one_mul, mul_one]
-  · simp only [map_mul, map_inv, glFin_archRealGLAt, inv_one, one_mul, mul_one]
+  · simp only [map_mul, glFin_archRealGLAt, inv_one, one_mul, mul_one]
 
 theorem det_conj (h a : GL (Fin 2) ℝ) (hh : Matrix.GeneralLinearGroup.det h = 1) :
     Matrix.GeneralLinearGroup.det (a⁻¹ * h * a) = 1 := by
@@ -140,5 +146,4 @@ theorem solution
       x₀ (g * archRealGLAt hw h) = x₀ g)
     (x : AdelicGL2 (𝓞 F) F → ℂ) (hx : x ∈ V)
     (g : AdelicGL2 (𝓞 F) F) (h : GL (Fin 2) ℝ) (hh : Matrix.GeneralLinearGroup.det h = 1) :
-    x (g * archRealGLAt hw h) = x g := by
-  exact InvSub22.main hw pins ξ V hV x₀ hx₀ hne hinv x hx g h hh
+    x (g * archRealGLAt hw h) = x g := InvSub22.main hw pins ξ V hV x₀ hx₀ hne hinv x hx g h hh

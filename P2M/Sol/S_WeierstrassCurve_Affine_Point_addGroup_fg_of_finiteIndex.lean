@@ -1,14 +1,20 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.Height.Northcott
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Algebra.Polynomial.Degree.SmallDegree
-import Mathlib.Algebra.Polynomial.Homogenize
-import Mathlib.GroupTheory.Descent
-import Mathlib.NumberTheory.Height.MvPolynomial
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Northcott
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Algebra.Polynomial.Degree.SmallDegree
+public import Mathlib.Algebra.Polynomial.Homogenize
+public import Mathlib.GroupTheory.Descent
+public import Mathlib.NumberTheory.Height.MvPolynomial
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_addGroup_fg_of_finiteIndex
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem finite_setOf_mulHeight₁_le (b : ℝ) : {q : ℚ | mulHeight₁ q ≤ b
     · simp only [Set.mem_Icc]
       omega
     · exact ⟨Nat.zero_le _, hden⟩
-    · simpa using Rat.num_div_den q
+    · exact Rat.num_div_den q
   exact Set.Finite.subset (Set.Finite.image _ ((Set.finite_Icc _ _).prod (Set.finite_Icc _ _))) key
 
 theorem finite_setOf_logHeight₁_le (b : ℝ) : {q : ℚ | logHeight₁ q ≤ b}.Finite := by
@@ -638,7 +644,7 @@ theorem Point.finite_setOf_add_self_eq_zero [CharZero F] :
       by_contra hy
       exact some_ne_zero (nonsingular_add h h fun hxy => hy hxy.right)
         (by simpa only [Set.mem_setOf_eq, add_self_of_Y_ne hy] using hP)
-    simp only [Set.mem_setOf_eq, IsRoot.def, eval_add, eval_mul, eval_pow, eval_C, eval_X]
+    simp only [IsRoot.def, eval_add, eval_mul, eval_pow, eval_C, eval_X]
     exact (sub_negY_eq_zero_iff h.left).mp hy
 
 end TwoTorsion

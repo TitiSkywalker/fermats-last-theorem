@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_kw_cart_C_eq_of_cartierLaws
+module
+public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_kw_cart_C_eq_of_cartierLaws
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicCurve.KwCfx.kw_cfx_tau_coe AlgebraicCurve.kw_hwcd_dlog_zero AlgebraicCurve.kw_hwcd_mem_regularDifferentials_iff AlgebraicCurve.kw_hwcd_dlog_one
 
 set_option autoImplicit false

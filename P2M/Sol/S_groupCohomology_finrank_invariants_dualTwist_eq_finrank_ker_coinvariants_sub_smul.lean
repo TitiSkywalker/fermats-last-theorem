@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Selmer
-import Theorems.Thm_LinearMap_finrank_ker_dualMap_eq_finrank_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Selmer
+public import Theorems.Thm_LinearMap_finrank_ker_dualMap_eq_finrank_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_invariants_dualTwist_eq_finrank_ker_coinvariants_sub_smul
 
 set_option autoImplicit false

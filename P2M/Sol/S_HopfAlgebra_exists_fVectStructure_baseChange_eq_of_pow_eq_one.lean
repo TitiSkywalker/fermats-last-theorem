@@ -1,6 +1,11 @@
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_baseChange_eq_of_pow_eq_one
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_baseChange_eq_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_fVectStructure_baseChange_eq_of_pow_eq_one
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions
 attribute [-simp] HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply mem_flatClosure_iff
@@ -54,10 +59,10 @@ theorem baseChange_convMul (f g : B →ₐ[R] B) (fK gK : K ⊗[R] B →ₐ[K] K
   intro a b
   have hfK : ∀ (c : K) (x : B), fK (c ⊗ₜ[R] x) = c ⊗ₜ[R] f x := fun c x => by
     have := congrArg (fun L : K ⊗[R] B →ₗ[K] K ⊗[R] B => L (c ⊗ₜ[R] x)) hf
-    simpa [LinearMap.baseChange_tmul] using this.symm
+    simpa using this.symm
   have hgK : ∀ (c : K) (x : B), gK (c ⊗ₜ[R] x) = c ⊗ₜ[R] g x := fun c x => by
     have := congrArg (fun L : K ⊗[R] B →ₗ[K] K ⊗[R] B => L (c ⊗ₜ[R] x)) hg
-    simpa [LinearMap.baseChange_tmul] using this.symm
+    simpa using this.symm
   rw [LinearMap.baseChange_tmul]
   change a ⊗ₜ[R] ((WithConv.toConv f * WithConv.toConv g) b) = (WithConv.toConv fK * WithConv.toConv gK) (a ⊗ₜ[R] b)
 

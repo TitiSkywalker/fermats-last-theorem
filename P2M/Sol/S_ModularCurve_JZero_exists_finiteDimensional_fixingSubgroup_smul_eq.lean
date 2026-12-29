@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.KrullTopology
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Mathlib.Algebra.Ring.Action.Submonoid
+public import Mathlib.FieldTheory.KrullTopology
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_finiteDimensional_fixingSubgroup_smul_eq
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -98,7 +102,7 @@ private theorem mwfl_place_eq_of_le {Kf F : Type*} [Field Kf] [Field F] [Algebra
     {v w : Place Kf F} (hle : v.toValuationSubring ≤ w.toValuationSubring) : v = w := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hπv : v.ord (π : F) = 1 := v.ord_coe_irreducible hπ
   have hm0 : 0 ≤ w.ord (π : F) := (w.mem_iff_ord_nonneg hπ0).mp (hle π.2)
   have key : ∀ f : F, f ≠ 0 → w.ord f = v.ord f * w.ord (π : F) := by

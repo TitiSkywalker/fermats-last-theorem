@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_flat_of_comap_pullback_fst_eq
 
 set_option autoImplicit false

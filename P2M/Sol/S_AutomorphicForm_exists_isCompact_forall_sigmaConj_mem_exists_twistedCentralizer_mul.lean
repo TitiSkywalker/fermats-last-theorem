@@ -1,19 +1,19 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_exists_monoidHom_localCentralizer_isCompact_ker_of_isRegularSemisimple
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Algebra.Group.Pointwise
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_exists_monoidHom_localCentralizer_isCompact_ker_of_isRegularSemisimple
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.Algebra.Group.Pointwise
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
 
 set_option autoImplicit false
@@ -779,7 +779,7 @@ private theorem chiLemma_exists_isCompact (Z T : Subgroup G) (hTZ : T ≤ Z) (hZ
     refine (tset.finite_toSet.image χ).subset ?_
     rintro _ ⟨g, hg, rfl⟩
     have hg' := hcover hg
-    simp only [Set.mem_iUnion, Set.mem_preimage, exists_prop] at hg'
+    simp only [Set.mem_iUnion, Set.mem_preimage] at hg'
     obtain ⟨z, hzt, hzO⟩ := hg'
     have hzZ : z ∈ Z := (htset z hzt).2
     have hkZ : z⁻¹ * g ∈ Z := Z.mul_mem (Z.inv_mem hzZ) hg.2
@@ -856,7 +856,7 @@ private theorem coe_centralizer_eq_preimage (γ : GL (Fin 2) (L ⊗[K] v.adicCom
         (Subgroup.centralizer ({glPi K L v γ w} : Set (GL (Fin 2) (w.1.adicCompletion L))) :
           Set (GL (Fin 2) (w.1.adicCompletion L)))) := by
   ext x
-  simp only [SetLike.mem_coe, Set.mem_preimage, Set.mem_univ_pi]
+  simp only [Set.mem_preimage, Set.mem_univ_pi]
   exact mem_centralizer_iff_glPi K L v γ x
 
 private theorem isClosed_centralizer_coe (γ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
@@ -901,12 +901,12 @@ private theorem exists_chi_of_places (γ : GL (Fin 2) (L ⊗[K] v.adicCompletion
       funext i
       have := congrFun h (w, i)
       simp only [χ, dif_pos hg, Pi.zero_apply] at this
-      simpa using this
+      exact this
     · intro h
       funext p
       have hw := h p.1
       rw [MonoidHom.mem_ker] at hw
-      simp only [χ, dif_pos hg, hw, Pi.zero_apply]
+      simp only [χ, dif_pos hg, hw]
       simp
   refine ⟨χ, ?_, ?_, ?_⟩
   ·
@@ -923,7 +923,7 @@ private theorem exists_chi_of_places (γ : GL (Fin 2) (L ⊗[K] v.adicCompletion
     have heq : {g | g ∈ Z ∧ χ g = 0} =
         glPi K L v ⁻¹' (Set.pi Set.univ fun w => Subtype.val '' (SetLike.coe (χw w).ker)) := by
       ext g
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_univ_pi]
+      simp only [Set.mem_preimage, Set.mem_univ_pi]
       constructor
       · rintro ⟨hg, h⟩ w
         exact ⟨zw g hg w, (hχ0 g hg).1 h w, rfl⟩
@@ -954,7 +954,7 @@ private theorem exists_chi_of_places (γ : GL (Fin 2) (L ⊗[K] v.adicCompletion
     refine ⟨glPi K L v ⁻¹' Set.pi Set.univ U,
       (isOpen_set_pi Set.finite_univ fun w _ => hUo w).preimage (continuous_glPi K L v), ?_⟩
     ext g
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, SetLike.mem_coe, Set.mem_preimage, Set.mem_univ_pi]
+    simp only [Set.mem_inter_iff, SetLike.mem_coe, Set.mem_preimage, Set.mem_univ_pi]
     constructor
     · rintro ⟨hg, h⟩
       refine ⟨hg, fun w => ?_⟩
@@ -1046,7 +1046,7 @@ theorem solution
   let α : GL (Fin 2) (L ⊗[K] v.adicCompletion K) →* GL (Fin 2) (L ⊗[K] v.adicCompletion K) :=
     { toFun := fun z => δ * AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ z * δ⁻¹
       map_one' := by simp
-      map_mul' := fun a b => by simp [map_mul, mul_assoc] }
+      map_mul' := fun a b => by simp [mul_assoc] }
   have hαapp : ∀ z, α z = δ * AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ z * δ⁻¹ := fun _ => rfl
   have hα : Continuous α := by
     show Continuous fun z => δ * AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ z * δ⁻¹

@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_smul_vecMul_le_and_continuous_tsum_of_mem_schwartzBruhat2
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -234,7 +239,7 @@ theorem arch_majorant (g : SchwartzMap (Fin 2 → mixedSpace F) ℂ) {K : Set (A
   set y := Matrix.vecMul u (archMat (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))) with hy
   have hu : ‖u‖ ≤ β * ‖y‖ :=
     (norm_le_entryBound_mul m u).trans (mul_le_mul_of_nonneg_right (hβ m hm) (norm_nonneg _))
-  have h1 : 1 + ‖u‖ ≤ (1 + β) * (1 + ‖y‖) := by nlinarith [norm_nonneg y, norm_nonneg u]
+  have h1 : 1 + ‖u‖ ≤ (1 + β) * (1 + ‖y‖) := by linarith [norm_nonneg y, norm_nonneg u]
   have h2 : (1 + ‖u‖) ^ k ≤ (1 + β) ^ k * (1 + ‖y‖) ^ k := by
     rw [← mul_pow]
     exact pow_le_pow_left₀ (by positivity) h1 _
@@ -557,7 +562,7 @@ theorem sum_inv_pow_le_of_separated (S : Finset E) {δ : ℝ} (hδ : 0 < δ) (h�
         (R := (k : ℝ) + 1) (by positivity) (fun p hp => (hnorm p hp).2.le)
       refine h.trans (pow_le_pow_left₀ (by positivity) ?_ _)
       rw [le_div_iff₀ hδ, add_mul, one_mul, div_mul_cancel₀ _ hδ.ne']
-      nlinarith
+      linarith
     calc ∑ p ∈ Sk, ((1 + ‖p‖) ^ (d + 2))⁻¹
         ≤ ∑ p ∈ Sk, (((k : ℝ) + 1) ^ (d + 2))⁻¹ := Finset.sum_le_sum hterm
       _ = Sk.card * (((k : ℝ) + 1) ^ (d + 2))⁻¹ := by rw [Finset.sum_const, nsmul_eq_mul]
@@ -565,7 +570,7 @@ theorem sum_inv_pow_le_of_separated (S : Finset E) {δ : ℝ} (hδ : 0 < δ) (h�
           mul_le_mul_of_nonneg_right hcard (by positivity)
       _ ≤ (3 * (2 * ((k : ℝ) + 1)) / δ) ^ d * (((k : ℝ) + 1) ^ (d + 2))⁻¹ := by
           refine mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) ?_ _) (by positivity)
-          exact div_le_div_of_nonneg_right (by nlinarith) hδ.le
+          exact div_le_div_of_nonneg_right (by linarith) hδ.le
       _ = 6 ^ d * δ⁻¹ ^ d * (((k : ℝ) + 1) ^ d * (((k : ℝ) + 1) ^ d)⁻¹) * (((k : ℝ) + 1) ^ 2)⁻¹ := by
           rw [show 3 * (2 * ((k : ℝ) + 1)) / δ = 6 * ((k : ℝ) + 1) * δ⁻¹ by ring, mul_pow, mul_pow,
             pow_add, mul_inv]

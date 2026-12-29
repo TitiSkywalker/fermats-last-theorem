@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_PartialAction_closure_image_preimage_closure_eq_closure_singleton
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
       closure ({a.hom.base ⟨ζ, hζ⟩} : Set ↥P) := by
 
   have himg : (a.dom.ι : ↥(a.dom : Scheme.{u}) → ↥(pullback f p)) '' {⟨ζ, hζ⟩} = {ζ} := by
-    ext z; simp [Scheme.Opens.ι_apply]
+    ext z; simp
   have hpre : (a.dom.ι ≫ pullback.snd f p).base ⁻¹' closure Z =
       closure ({⟨ζ, hζ⟩} : Set ↥(a.dom : Scheme.{u})) := by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp, ← hζcl,

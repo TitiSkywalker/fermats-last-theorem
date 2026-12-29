@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BigWittLaw
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +23,7 @@ def genSeries : PowerSeries (MvPolynomial ℕ ℤ) :=
   PowerSeries.mk fun n => Nat.casesOn n 1 fun m => X m
 
 @[simp] theorem coeff_genSeries_zero : PowerSeries.coeff 0 genSeries = 1 := by
-  simp [genSeries, PowerSeries.coeff_mk]
+  simp [genSeries]
 
 @[simp] theorem coeff_genSeries_succ (m : ℕ) : PowerSeries.coeff (m + 1) genSeries = X m := by
   simp [genSeries, PowerSeries.coeff_mk]
@@ -302,7 +308,7 @@ theorem evalOmegaInv_C_mul_X_pow (c : MvPolynomial ℕ ℤ) (e : ℕ) :
     evalOmegaInv t (PowerSeries.C c * PowerSeries.X ^ e) =
       PowerSeries.C (MvPolynomial.aeval (fun m : ℕ => t ^ (m + 1)) c) * PowerSeries.X ^ e := by
   rw [evalOmegaInv, map_mul, map_pow]
-  simp [PowerSeries.map_C, PowerSeries.map_X]
+  simp [PowerSeries.map_X]
 
 theorem evalOmegaInv_killProd_succ (k : ℕ) : evalOmegaInv t (killProd (k + 1)) = 1 := by
   induction k with

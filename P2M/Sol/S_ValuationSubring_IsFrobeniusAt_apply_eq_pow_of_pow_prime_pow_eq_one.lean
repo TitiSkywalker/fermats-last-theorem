@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_IsFrobeniusAt_apply_eq_pow_of_pow_prime_pow_eq_one
 
 private theorem apply_eq_pow_of_pow_eq_one_of_not_dvd

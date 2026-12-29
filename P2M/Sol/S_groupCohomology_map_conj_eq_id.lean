@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_map_conj_eq_id
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ theorem diagonalSuccIsoFree_inv_hom_single_single (n : ℕ) (f : Fin n → G) (g
       (single f (.single g r)) = .single g 1 ⊗ₜ[k] .single f r :=
     Representation.leftRegularTensorTrivialIsoFree_symm_apply_single_single f g r
   rw [step1]
-  simp only [Rep.mkIso_inv, Representation.linearizeOfMulActionIso, Representation.Equiv.mk_symm,
+  simp only [Representation.linearizeOfMulActionIso, Representation.Equiv.mk_symm,
     LinearEquiv.refl_symm, ConcreteCategory.hom_ofHom, Action.tensorObj_V, Action.trivial_V,
     Functor.mapIso_inv, Rep.tensor_V, Rep.tensor_ρ, Iso.symm_inv, Functor.Monoidal.μIso_hom, Rep.μ_hom,
     MonoidalCategory.tensorIso_inv, Representation.linearizeTrivialIso, Rep.hom_tensorHom,
@@ -185,7 +191,7 @@ theorem barResolution_π_f_zero_hom_single_single (x : Fin 0 → G) (h : G) (r :
   dsimp only
   rw [HomologicalComplex.comp_f]
   erw [Rep.hom_comp, Representation.IntertwiningMap.comp_apply]
-  simp only [Rep.barComplex.isoStandardComplex, HomologicalComplex.Hom.isoOfComponents_hom_f, Iso.symm_hom]
+  simp only [HomologicalComplex.Hom.isoOfComponents_hom_f, Iso.symm_hom]
   erw [diagonalSuccIsoFree_zero_inv_hom_single_single]
   rw [Rep.standardComplex.εToSingle₀]
   erw [ChainComplex.toSingle₀Equiv_symm_apply_f_zero]

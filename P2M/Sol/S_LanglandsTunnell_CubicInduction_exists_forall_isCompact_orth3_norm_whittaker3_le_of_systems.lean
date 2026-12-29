@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_RegularSingular_exists_const_norm_apply_le_rpow_mul_rpow_of_two_systems
-import Theorems.Thm_RegularSingular_exists_norm_apply_le_const_mul_one_add_pow_mul_rpow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_RegularSingular_exists_const_norm_apply_le_rpow_mul_rpow_of_two_systems
+public import Theorems.Thm_RegularSingular_exists_norm_apply_le_const_mul_one_add_pow_mul_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_isCompact_orth3_norm_whittaker3_le_of_systems
 
 set_option autoImplicit false
@@ -124,7 +128,7 @@ private theorem norm_sum_pow_smul_le_of_one_le {d₂ : ℕ} (v : Fin (d₂ + 1) 
 
 private theorem one_add_mul_pow_le (c : ℝ) {z : ℝ} (hz1 : 1 ≤ z) (d₂ : ℕ) : 1 + c * z ^ d₂ ≤ (1 + c) * z ^ d₂ := by
   have h1 : 1 ≤ z ^ d₂ := one_le_pow₀ hz1
-  nlinarith [h1]
+  linarith [h1]
 
 private theorem mixed_bound (φ : ℝ → ℝ → ℝ) (θ : ℝ) (N d₂ e : ℕ) {κ₀ L₀ B₀ : ℝ} (hκ₀ : 0 ≤ κ₀) (hL₀ : 0 ≤ L₀)
     (hB₀ : 0 ≤ B₀)

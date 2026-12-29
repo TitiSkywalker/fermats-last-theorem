@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_integral_abs_det_div_sq_mul_comp_moebius_real
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_tendsto_integral_sq_rpow_sub_one_mul_realAtom_nhdsGT_one_half
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_integral_abs_det_div_sq_mul_comp_moebius_real
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_tendsto_integral_sq_rpow_sub_one_mul_realAtom_nhdsGT_one_half
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_bounded_and_tendsto_integral_moebiusShift_sub_integral_realAtom
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem norm_atom (k : ℤ) (σ x : ℝ) : ‖atom k σ x‖ = (1 + x ^ 2) ^ (-(
 
 theorem norm_atom_le (k : ℤ) {σ : ℝ} (hσ : 1 / 2 ≤ σ) (x : ℝ) : ‖atom k σ x‖ ≤ (1 + x ^ 2)⁻¹ := by
   rw [norm_atom, ← Real.rpow_neg_one]
-  exact Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg x]) (by linarith)
+  exact Real.rpow_le_rpow_of_exponent_le (by linarith [sq_nonneg x]) (by linarith)
 
 theorem continuous_phase : Continuous fun x : ℝ => (((x : ℝ) : ℂ) - Complex.I) / ((Real.sqrt (1 + x ^ 2) : ℝ) : ℂ) := by
   refine Continuous.div (by fun_prop) (by fun_prop) fun x => ?_
@@ -52,7 +57,7 @@ theorem integrable_atom (k : ℤ) {σ : ℝ} (hσ : 1 / 2 ≤ σ) : Integrable (
     (ae_of_all _ (norm_atom_le k hσ))
 
 theorem sq_le (c' d' x : ℝ) : (c' * x + d') ^ 2 ≤ (c' ^ 2 + d' ^ 2) * (1 + x ^ 2) := by
-  nlinarith [sq_nonneg (c' - d' * x)]
+  linarith [sq_nonneg (c' - d' * x)]
 
 theorem integrable_weighted (c' d' : ℝ) (k : ℤ) {σ : ℝ} (hσ : 1 / 2 < σ) :
     Integrable fun x : ℝ => ((((c' * x + d') ^ 2) ^ (σ - 1 / 2) : ℝ) : ℂ) * atom k σ x := by
@@ -171,5 +176,4 @@ theorem solution
         (∫ x : ℝ, (((|a * d - b * c| : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) * ((|a + x * c| : ℝ) : ℂ) ^ (-(2 * (σ : ℂ) + 1)))
             * atom σ ((b + x * d) / (a + x * c)))
           - ∫ x : ℝ, atom σ x)
-      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := by
-  exact ARCHW3R.main a b c d _hdet k
+      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := ARCHW3R.main a b c d _hdet k

@@ -1,8 +1,14 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
+module
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_integral_normSq_det_div_mul_comp_moebius_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

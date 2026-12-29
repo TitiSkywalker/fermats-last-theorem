@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ideal_eq_bot_iff_eq_and_map_and_fg_of_locallyOfFiniteType
 
 set_option autoImplicit false
@@ -159,7 +165,7 @@ theorem eqIdeal_le_ker_iff {R : Type u} [CommRing R] (σ τ : Spec (CommRingCat.
 theorem eqIdeal_eq_bot_iff {R : Type u} [CommRing R] (σ τ : Spec (CommRingCat.of R) ⟶ Y) (h : σ ≫ p = τ ≫ p) :
     eqIdeal p R σ τ h = ⊥ ↔ σ = τ := by
   have hk : RingHom.ker (RingHom.id R) = ⊥ := by
-    ext x; simp [RingHom.mem_ker]
+    ext x; simp
   have := eqIdeal_le_ker_iff p σ τ h R (RingHom.id R)
   rw [hk, le_bot_iff, CommRingCat.ofHom_id] at this
   erw [Spec.map_id, Category.id_comp, Category.id_comp] at this
@@ -176,7 +182,7 @@ theorem eqIdeal_baseChange {R R' : Type u} [CommRing R] [CommRing R'] (ψ : R �
         (eqIdeal p R σ τ h).map ψ ≤ RingHom.ker χ := by
     intro R'' _ χ
     have hck : Ideal.comap ψ (RingHom.ker χ) = RingHom.ker (χ.comp ψ) := by
-      ext x; simp [RingHom.mem_ker]
+      ext x; simp
     rw [eqIdeal_le_ker_iff, Ideal.map_le_iff_le_comap, hck, eqIdeal_le_ker_iff,
       CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, Category.assoc]
   apply le_antisymm

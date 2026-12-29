@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_integral_heckeWord_twistedConj_mul_weight_eq_two_mul_log_mul_twistedShellValue
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_integral_heckeWord_twistedConj_mul_weight_eq_two_mul_log_mul_twistedShellValue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

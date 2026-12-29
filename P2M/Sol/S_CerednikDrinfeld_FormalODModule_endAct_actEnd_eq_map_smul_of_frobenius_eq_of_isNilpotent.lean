@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 
-import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
-import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
-import P2M.Util
+public import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
+public import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_endAct_actEnd_eq_map_smul_of_frobenius_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -86,16 +91,16 @@ theorem eq_teichmuller_add_verschiebung_shift (w : WittVector p R) :
   have h := WittVector.init_add_tail w 1
   have hi : WittVector.init 1 w = WittVector.teichmuller p (w.coeff 0) := by
     ext n
-    simp only [WittVector.init, WittVector.select, WittVector.coeff_mk]
+    simp only [WittVector.init, WittVector.select]
     cases n with
-    | zero => simp [WittVector.teichmuller_coeff_zero]
+    | zero => simp
     | succ n => simp [WittVector.teichmuller_coeff_pos p (w.coeff 0) (n + 1) (Nat.succ_pos n)]
   have ht : WittVector.tail 1 w = WittVector.verschiebung (w.shift 1) := by
     ext n
     simp only [WittVector.tail, WittVector.select, WittVector.coeff_mk]
     cases n with
-    | zero => simp [WittVector.verschiebung_coeff_zero]
-    | succ n => simp [WittVector.verschiebung_coeff_succ, WittVector.shift_coeff, Nat.add_comm]
+    | zero => simp
+    | succ n => simp [WittVector.shift_coeff, Nat.add_comm]
   rw [hi, ht] at h
   exact h.symm
 
@@ -154,7 +159,7 @@ theorem exists_nat_add_pow_mul_of_frobenius_eq (a : Zp2 p) (ha : WittVector.frob
     intro n
     apply exists_algebraMap_eq_of_pow_eq
     have := congrArg (fun w : Zp2 p => w.coeff n) ha
-    simpa [WittVector.coeff_frobenius_charP] using this
+    simpa using this
   choose c hc using hcoeff
   set a' : WittVector p (ZMod p) := WittVector.mk p c with ha'
   have hmap : WittVector.map (algebraMap (ZMod p) (GaloisField p 2)) a' = a := by
@@ -197,10 +202,10 @@ theorem eq_zero_of_forall_exists_iterate (x : CartierModule p Φ)
     x = 0 := by
   obtain ⟨s, hs, huniq⟩ :=
     MvFormalGroup.CartierModule.existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add p Φ (fun _ => 0)
-  have h0 : (0 : CartierModule p Φ) = s := huniq 0 (fun N => ⟨0, by simp [iterate_map_zero]⟩)
+  have h0 : (0 : CartierModule p Φ) = s := huniq 0 (fun N => ⟨0, by simp⟩)
   have h1 : x = s := huniq x (fun N => by
     obtain ⟨t, ht⟩ := hx N
-    exact ⟨t, by simpa [iterate_map_zero] using ht⟩)
+    exact ⟨t, by simpa using ht⟩)
   rw [h1, ← h0]
 
 theorem pow_smul_eq_iterV (e : ℕ) (he : (p : B) ^ e = 0) :
@@ -283,5 +288,4 @@ theorem solution
       WittVector.ghostComponent n (θ a) = (⇑(WittVector.frobenius (p := p) (R := GaloisField p 2)))^[n] a)
     (a : CerednikDrinfeld.Zp2 p) (ha : WittVector.frobenius a = a)
     (f : MvFormalGroup.CartierModule p X.F) :
-    MvFormalGroup.CartierModule.endAct (X.actEnd a) f = WittVector.map j (θ a) • f := by
-  exact N1.main p j hB X θ hθ a ha f
+    MvFormalGroup.CartierModule.endAct (X.actEnd a) f = WittVector.map j (θ a) • f := N1.main p j hB X θ hθ a ha f

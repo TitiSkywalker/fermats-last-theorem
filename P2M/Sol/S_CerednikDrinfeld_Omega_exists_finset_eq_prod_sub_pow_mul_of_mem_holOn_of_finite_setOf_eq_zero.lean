@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_sub_pow_mul_and_apply_ne_zero_of_mem_holOn_of_finite_setOf_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_sub_pow_mul_and_apply_ne_zero_of_mem_holOn_of_finite_setOf_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_finset_eq_prod_sub_pow_mul_of_mem_holOn_of_finite_setOf_eq_zero
 
 set_option autoImplicit false

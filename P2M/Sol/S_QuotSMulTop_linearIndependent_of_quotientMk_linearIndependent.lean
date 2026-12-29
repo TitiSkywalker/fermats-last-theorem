@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.RingTheory.Regular.IsSMulRegular
-import Mathlib.RingTheory.Regular.RegularSequence
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuotSMulTop_linearIndependent_of_quotientMk_linearIndependent
 
 open scoped Pointwise

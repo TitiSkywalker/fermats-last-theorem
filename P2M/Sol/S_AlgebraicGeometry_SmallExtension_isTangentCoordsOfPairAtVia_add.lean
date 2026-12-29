@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
-import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
-import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
+public import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
+public import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAtVia_add
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem jSpec_thickeningFst (f : (V × V) →ₗ[ResidueField T'] V) :
     apply RingHom.ext
     intro c
     change jmap T' V C f (Algebra.TensorProduct.includeLeftRingHom c) = Algebra.TensorProduct.includeLeftRingHom c
-    simp [Algebra.TensorProduct.includeLeftRingHom_apply, jmap, Algebra.TensorProduct.map_tmul]
+    simp [jmap, Algebra.TensorProduct.map_tmul]
 
 theorem jSpec_thickeningSnd (f : (V × V) →ₗ[ResidueField T'] V) :
     jSpec T' V C f ≫ thickeningSnd T' (V × V) C = thickeningSnd T' V C ≫ SquareZero.specMap (ResidueField T') f := by
@@ -85,7 +90,7 @@ theorem chartRingHom_jSpec_comp {Ak : Scheme.{u}} (Ue : Ak.Opens) (f : (V × V) 
     chartRingHom V C Ue (jSpec T' V C f ≫ w) = (jmap T' V C f).toRingHom.comp (chartRingHom (V × V) C Ue w) := by
   simp only [chartRingHom, jSpec, Scheme.Hom.comp_appTop, Category.assoc]
   rw [Scheme.ΓSpecIso_naturality]
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
+  simp only [CommRingCat.hom_comp]
   rfl
 
 end AlgebraicGeometry.SmallExtension.CoordsAddViaAux

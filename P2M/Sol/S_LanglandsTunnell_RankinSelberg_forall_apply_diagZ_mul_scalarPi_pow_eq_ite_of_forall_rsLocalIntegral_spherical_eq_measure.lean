@@ -1,21 +1,21 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_apply_diagZ_mul_scalarPi_pow_eq_ite_of_forall_rsLocalIntegral_spherical_eq_measure
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -46,7 +46,7 @@ theorem hasSum_coeff_mk_mul_coe_mul_pow (c : ℕ → ℂ) (Q : Polynomial ℂ) (
       have h0 := hs.hasSum.mul_left (Q.coeff j * z ^ j)
       refine h0.congr_fun ?_
       intro n
-      simp only [hu, Nat.le_add_left, if_true, Nat.add_sub_cancel, pow_add]
+      simp only [hu, Nat.le_add_left, if_true, Nat.add_sub_cancel]
       ring
     have hzero : ∑ i ∈ Finset.range j, u j i = 0 := by
       refine Finset.sum_eq_zero fun i hi => ?_
@@ -74,7 +74,7 @@ theorem hasSum_coeff_mk_mul_coe_mul_pow (c : ℕ → ℂ) (Q : Polynomial ℂ) (
     symm
     refine Finset.sum_subset (f := fun k => c (n - k) * Q.coeff k * z ^ n) ?_ ?_
     · intro k hk
-      simp only [Finset.mem_filter, Finset.mem_range] at hk
+      simp only [Finset.mem_filter] at hk
       exact Finset.mem_range.mpr (Nat.lt_succ_of_le hk.2)
     · intro k hk hk'
       simp only [Finset.mem_filter, Finset.mem_range, not_and] at hk hk'
@@ -181,7 +181,7 @@ theorem coeff_zero_mul_eval_zero_eq_eval_zero_of_forall_ne_zero (F : ℕ → ℂ
       simp only [norm_zero, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr2] at ht'
       have h__ := ht'
       try simp [FormalMultilinearSeries.ofScalars_norm] at h__
-      try simp [FormalMultilinearSeries.ofScalars_norm]
+      try simp
       exact h__
 
   have hfp : HasFPowerSeriesAt (FormalMultilinearSeries.ofScalars ℂ F).sum
@@ -263,7 +263,7 @@ theorem pairValues_heckeRecursionSeq_one_eq_sum (a₁ a₂ : ℂ) (r : ℕ) :
   | zero => simp [UnramifiedWhittaker.heckeRecursionSeq]
   | one =>
     simp only [UnramifiedWhittaker.heckeRecursionSeq, div_one, Finset.sum_range_succ, Finset.sum_range_zero,
-      pow_zero, pow_one, Nat.sub_zero, Nat.sub_self, one_mul, mul_one]
+      pow_zero, pow_one, Nat.sub_zero, Nat.sub_self, one_mul]
     ring
   | more n ih1 ih2 =>
     rw [UnramifiedWhittaker.heckeRecursionSeq, div_one, ih2, ih1]
@@ -369,7 +369,7 @@ theorem hasSum_coeff_mul_pow_eval (R : Polynomial ℂ) (z : ℂ) :
   rw [Polynomial.eval_eq_sum_range]
   refine hasSum_sum_of_ne_finset_zero fun n hn => ?_
   have hdeg : R.natDegree < n := by
-    simp only [Finset.mem_range, not_lt] at hn
+    simp only [Finset.mem_range] at hn
     omega
   rw [Polynomial.coeff_eq_zero_of_natDegree_lt hdeg, zero_mul]
 
@@ -493,7 +493,7 @@ open scoped Pointwise in
 theorem cosetCell_eq_mul (H K : Subgroup G) :
     {g : G | ∃ n ∈ H, ∃ k ∈ K, g = n * k} = (H : Set G) * (K : Set G) := by
   ext g
-  simp only [Set.mem_setOf_eq, Set.mem_mul, SetLike.mem_coe]
+  simp only [Set.mem_setOf_eq, Set.mem_mul]
   constructor
   · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
   · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
@@ -641,13 +641,13 @@ theorem scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (n : ℤ) :
     rw [Matrix.coe_units_inv, hs]
     refine Matrix.inv_eq_left_inv ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hπ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hπ]
   induction n using Int.induction_on with
   | zero => simp [Matrix.one_fin_two]
   | succ k ih =>
     rw [zpow_add_one, Units.val_mul, ih, hs]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, zpow_add_one₀ hπ]
   | pred k ih =>
     rw [zpow_sub_one, Units.val_mul, ih, hsi]
     ext i j
@@ -660,7 +660,7 @@ theorem diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m n : ℤ) :
     rfl
   rw [Units.val_mul, hd, scalarPi_zpow_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 end TorusPoints
 
@@ -736,7 +736,7 @@ theorem coe_range_unipotentGL2Hom :
       {g : GL (Fin 2) R | (g : Matrix (Fin 2) (Fin 2) R) 0 0 = 1 ∧
         (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 ∧ (g : Matrix (Fin 2) (Fin 2) R) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [AutomorphicForm.unipotentGL2Hom]

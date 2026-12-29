@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
 
 set_option autoImplicit false
@@ -169,11 +175,11 @@ theorem concl (H : GL (Fin 2) K) : Concl O (H : Matrix (Fin 2) (Fin 2) K) := by
     · refine base O _ _ _ _ h0 (hdiv 0 0) (hdiv 1 1) (hdiv 1 0) ?_
       intro h; apply hdet; linear_combination -h
   ·
-    simp only [Fin.mk_one, Fin.zero_eta, Fin.isValue] at h0 hdiv
+    simp only [Fin.mk_one, Fin.isValue] at h0 hdiv
     refine of_conj O (P := swap) (Q := 1) (isInt_swap O) (isInt_one O) (A := !![A 1 0, A 1 1; A 0 0, A 0 1]) ?_ ?_
     · rw [hA]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
     · refine base O _ _ _ _ h0 (hdiv 1 1) (hdiv 0 0) (hdiv 0 1) ?_
       intro h; apply hdet; linear_combination -h
   ·
@@ -181,7 +187,7 @@ theorem concl (H : GL (Fin 2) K) : Concl O (H : Matrix (Fin 2) (Fin 2) K) := by
     refine of_conj O (P := swap) (Q := swap) (isInt_swap O) (isInt_swap O) (A := !![A 1 1, A 1 0; A 0 1, A 0 0]) ?_ ?_
     · rw [hA]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     · refine base O _ _ _ _ h0 (hdiv 1 0) (hdiv 0 1) (hdiv 0 0) ?_
       intro h; apply hdet; linear_combination h
 

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_closedFibre_testCurves_of_integralPoints_through
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_closedFibre_testCurves_of_integralPoints_through
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 theorem AlgebraicGeometry.exists_closedFibre_testCurves_of_integralPoints_through

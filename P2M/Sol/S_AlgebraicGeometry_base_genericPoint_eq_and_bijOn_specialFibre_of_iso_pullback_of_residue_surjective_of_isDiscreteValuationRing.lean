@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specializes_isLocalization_atPrime_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_base_genericPoint_eq_and_bijOn_specialFibre_of_iso_pullback_of_residue_surjective_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -192,7 +197,7 @@ theorem specializes_of_base_specializes
   have hJleft : J.comap (Algebra.TensorProduct.includeLeft (R := A₀) (S := A₀)
       (A := ↑(X₀.presheaf.stalk (pr.base y))) (B := ↥A)).toRingHom = P := by
     ext r
-    simp only [Ideal.mem_comap, J, RingHom.mem_ker]
+    simp only [J, RingHom.mem_ker]
     change Φ (r ⊗ₜ[A₀] 1) = 0 ↔ r ∈ P
     rw [hΦ, map_one, mul_one, Ideal.Quotient.eq_zero_iff_mem]
 
@@ -289,7 +294,7 @@ theorem specializes_of_base_specializes
       (PrimeSpectrum.comap (X₀.presheaf.stalkSpecializes h).hom (closedPoint ↑(X₀.presheaf.stalk (pr.base x)))) := by
     have e1 := congrArg (fun F => F.base (closedPoint ↑(X₀.presheaf.stalk (pr.base x))))
       (Scheme.SpecMap_stalkSpecializes_fromSpecStalk h)
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e1
+    simp only [TopCat.comp_app] at e1
     rw [Scheme.fromSpecStalk_closedPoint] at e1
     exact e1.symm
   have hcomapQ' : Q'.comap (pr.stalkMap y).hom = P := by

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Opens_morphismProperties_inclusion_comp_of_isClosed
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Opens_morphismProperties_inclusion_comp_of_isClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import P2M.Util
-import P2M.Sol.S_Representation_cayleyHamilton_of_frobeniusPowerDense
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import P2M.Util
+public import P2M.Sol.S_Representation_cayleyHamilton_of_frobeniusPowerDense
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Representation.cayleyHamilton_of_frobeniusPowerDense {k : Type*} [CommRing k] {V : Type*} [AddCommGroup V] [Module k V]
     (ρV : Representation k (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) V)

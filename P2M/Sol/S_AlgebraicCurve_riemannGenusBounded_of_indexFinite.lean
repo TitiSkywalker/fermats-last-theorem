@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_PoleDivisorPackage
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_PoleDivisorPackage
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_riemannGenusBounded_of_indexFinite
 
 set_option autoImplicit false
@@ -583,7 +589,7 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
   classical
   ext z
   obtain ⟨α, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-  simp only [LinearMap.mem_range, Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype,
+  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype,
     Submodule.mkQ_apply]
   constructor
   · rintro ⟨x, hx⟩
@@ -598,7 +604,7 @@ theorem range_lSpaceQuotientToAdeleBddQuotient {D₁ D₂ : Divisor K F} (hD : D
     have hdiag2 : (diagonalHom K F (f : F)) ∈ adeleBdd D₂ := diagonal_mem_adeleBdd_iff.mpr f.2
     have hsub : (α : Place K F → F) - diagonalHom K F (f : F) ∈ adeleBdd D₁ := by
       have hq := (Submodule.Quotient.eq _).mp hxeq.symm
-      simpa using hq
+      exact hq
     refine Submodule.mem_sup.mpr ⟨(α : Place K F → F) - diagonalHom K F (f : F), hsub,
       diagonalHom K F (f : F), diagonal_mem_globalSub _, ?_⟩
     abel
@@ -919,7 +925,7 @@ private theorem _root_.AlgebraicCurve.PoleDivisorPackage.pow_mul_u_mem_lSpace_of
   intro v
   have hBv : (0 : ℤ) ≤ P.B v := P.hB_eff v
   show ((j + P.c) • P.B) v ≤ (m • P.B) v
-  simp only [Finsupp.smul_apply, nsmul_eq_mul]
+  simp only [Finsupp.smul_apply]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hjm) hBv
 
 p2m_export "AlgebraicCurve.PoleDivisorPackage" "pow_mul_u_mem_lSpace_of_le"

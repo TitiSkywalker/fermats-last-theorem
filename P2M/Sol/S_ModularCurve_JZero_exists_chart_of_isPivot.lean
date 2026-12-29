@@ -1,47 +1,42 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_ModularCurve_JZero_exists_forall_exists_ord_sub_evalAt_eq_one_and_derivative_evalEval_ne_zero
-import Theorems.Thm_Polynomial_eq_of_abv_sub_lt_abv_derivative_eval
-import Theorems.Thm_Polynomial_existsUnique_constantCoeff_eq_and_evalEval_C_add_X_eq_zero
-import Theorems.Thm_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
-import Theorems.Thm_IsNonarchimedean_iSup_abv_mul_sub_mul_eq_iSup_abv_sub
-import Theorems.Thm_IsNonarchimedean_abv_apply_eq_one_of_iSup_abv_mul_sub_mul_lt_one
-import Theorems.Thm_AlgebraicCurve_prox_smul_smul
-import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
-import Theorems.Thm_ModularCurve_JZero_chordVec_ne_zero_of_ne
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_Place_ord_sub_algebraMap_evalAt_eq_one_of_derivative_evalEval_ne_zero_of_ord_sub_algebraMap_evalAt_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one_of_ord_sum_eq_one
-import Theorems.Thm_ModularCurve_JZero_exists_ord_div_sub_evalAt_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_smul
-import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_eq_map_mk_taylorCoeff_of_evalEval_C_add_X_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_evalEval
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_exists_log_absValue_evalAt_ge_of_forall_prox_le
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_IsNonarchimedean_apply_le_one_of_isIntegral_int
-import Theorems.Thm_exists_abs_log_abv_le_mul_neg_log_of_isAlgebraic
-import Theorems.Thm_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
-import Theorems.Thm_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
-import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
-import Theorems.Thm_PowerSeries_coeff_zero_taylorShift
-import Theorems.Thm_PowerSeries_norm_coeff_taylorShift_mul_pow_le
-import Theorems.Thm_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
-import Theorems.Thm_PowerSeries_taylorShift_add
-import Theorems.Thm_PowerSeries_taylorShift_mul
-import Theorems.Thm_PowerSeries_taylorShift_X_sub_C
-import Theorems.Thm_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero
-import Theorems.Thm_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
-import Theorems.Thm_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
-import Theorems.Thm_PowerSeries_norm_coeff_mul_pow_le_mul_prod_of_forall_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_JZero_exists_forall_exists_ord_sub_evalAt_eq_one_and_derivative_evalEval_ne_zero
+public import Theorems.Thm_Polynomial_eq_of_abv_sub_lt_abv_derivative_eval
+public import Theorems.Thm_Polynomial_existsUnique_constantCoeff_eq_and_evalEval_C_add_X_eq_zero
+public import Theorems.Thm_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
+public import Theorems.Thm_IsNonarchimedean_iSup_abv_mul_sub_mul_eq_iSup_abv_sub
+public import Theorems.Thm_IsNonarchimedean_abv_apply_eq_one_of_iSup_abv_mul_sub_mul_lt_one
+public import Theorems.Thm_AlgebraicCurve_prox_smul_smul
+public import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
+public import Theorems.Thm_AlgebraicCurve_Place_ord_sub_algebraMap_evalAt_eq_one_of_derivative_evalEval_ne_zero_of_ord_sub_algebraMap_evalAt_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one_of_ord_sum_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
+public import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_smul
+public import Theorems.Thm_AlgebraicCurve_Place_evalEval_C_add_X_mk_taylorCoeff_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Place_eq_map_mk_taylorCoeff_of_evalEval_C_add_X_eq_zero
+public import Theorems.Thm_ModularCurve_exists_log_absValue_evalAt_ge_of_forall_prox_le
+public import Theorems.Thm_IsNonarchimedean_apply_le_one_of_isIntegral_int
+public import Theorems.Thm_PowerSeries_summable_and_norm_tsum_coeff_mul_pow_le
+public import Theorems.Thm_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
+public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
+public import Theorems.Thm_PowerSeries_coeff_zero_taylorShift
+public import Theorems.Thm_PowerSeries_norm_coeff_taylorShift_mul_pow_le
+public import Theorems.Thm_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
+public import Theorems.Thm_PowerSeries_taylorShift_add
+public import Theorems.Thm_PowerSeries_taylorShift_mul
+public import Theorems.Thm_PowerSeries_taylorShift_X_sub_C
+public import Theorems.Thm_PowerSeries_exists_eq_X_sub_C_mul_of_tsum_eq_zero
+public import Theorems.Thm_PowerSeries_norm_tsum_coeff_mul_pow_le_mul_prod
+public import Theorems.Thm_PowerSeries_norm_coeff_mul_pow_le_mul_prod_of_forall_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_chart_of_isPivot
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -421,8 +416,7 @@ theorem sum_smul_mem
     (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
     (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (i : Fin r)
     (hi : ∀ l, w.ord (s i) ≤ w.ord (s l)) (c : Fin r → ℤ) :
-    (∑ m, (c m : AlgebraicClosure ℚ) • (s m * (s i)⁻¹)) ∈ w.toValuationSubring := by
-  exact w.c1_sum_smul_mem Finset.univ _ _ fun m _ => w.c1_mul_inv_mem_of_forall_ord_le s i (hs.1.ne_zero i) hi m
+    (∑ m, (c m : AlgebraicClosure ℚ) • (s m * (s i)⁻¹)) ∈ w.toValuationSubring := w.c1_sum_smul_mem Finset.univ _ _ fun m _ => w.c1_mul_inv_mem_of_forall_ord_le s i (hs.1.ne_zero i) hi m
 
 theorem abv_evalAt_sum_smul_le_one
     (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
@@ -903,7 +897,7 @@ p2m_alias "P2MW.S_ModularCurve_JZero_exists_chart_of_isPivot.AlgebraicCurve.Plac
 private theorem _root_.AlgebraicCurve.Place.c1b_ord_nonneg_of_mem (v : Place K F) {f : F}
     (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
   rcases (v.c1b_adicValuation_le_exp_neg_iff f 0).mp
-      (by simpa using v.adicValuation_le_one_of_mem hf) with h | h
+      (v.adicValuation_le_one_of_mem hf) with h | h
   · rw [h, Place.ord_zero]
   · exact h
 
@@ -1343,7 +1337,7 @@ theorem c1c_bdd_pow [CompleteSpace L] [IsUltrametricDist L] (F : PowerSeries L) 
     (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M) (i n : ℕ) :
     ‖PowerSeries.coeff n (F ^ i)‖ * ρ ^ n ≤ M ^ i := by
   induction i generalizing n with
-  | zero => simpa using c1c_bdd_one (L := L) ρ n
+  | zero => exact c1c_bdd_one (L := L) ρ n
   | succ i ih =>
     rw [pow_succ, pow_succ]
     exact PowerSeries.norm_coeff_mul_mul_pow_le _ _ hρ ih hF n
@@ -1524,7 +1518,7 @@ theorem tsum_taylorCoeff_mul_pow_eq_evalAt
       = ι (R.evalAt u) + (ι (w.evalAt z - R.evalAt z)) * (∑' n, PowerSeries.coeff n (PowerSeries.mk fun n => ι (R.taylorCoeff (z - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (R.evalAt z)) (n + 1) u)) * (ι (w.evalAt z - R.evalAt z)) ^ n) := by
     rw [hsumβ.tsum_eq_zero_add]
     simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, AlgebraicCurve.Place.taylorCoeff_zero, pow_zero,
-      mul_one, pow_succ]
+      mul_one]
     congr 1
     rw [← tsum_mul_left]
     refine tsum_congr fun n => ?_
@@ -1690,7 +1684,7 @@ theorem c1c_taylorCoeff_sum_smul (v : Place K F) (hv : v.IsRational) {t : F} (ht
     v.taylorCoeff t j (∑ k ∈ S, c k • u k) = ∑ k ∈ S, c k * v.taylorCoeff t j (u k) := by
   classical
   induction S using Finset.induction_on with
-  | empty => simpa using c1c_taylorCoeff_zero_right v hv ht j
+  | empty => exact c1c_taylorCoeff_zero_right v hv ht j
   | insert a S ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha,
       AlgebraicCurve.Place.taylorCoeff_add v hv ht (c1c_smul_mem v (c a) (hu a))
@@ -2171,7 +2165,7 @@ theorem solution
     intro l n
     simp only [Y, tR]
     rw [hz]
-    simpa only [hρ] using hA_Y l n
+    simpa only using hA_Y l n
   ·
     intro w w' hw hw' hne
     change Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) at w w'

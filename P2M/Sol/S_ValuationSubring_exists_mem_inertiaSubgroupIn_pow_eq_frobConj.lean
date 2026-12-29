@@ -1,44 +1,41 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Topology.Algebra.ClopenNhdofOne
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Int.GCD
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_of_forall_apply_eq
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Topology.Algebra.ClopenNhdofOne
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Polynomial.Content
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Int.GCD
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_of_forall_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
 
 set_option autoImplicit false
@@ -65,8 +62,7 @@ theorem eq_of_pow_eq_one_of_sub_mem {R : Type} [CommRing R] [IsLocalRing R] {m :
       simp only [map_mul, map_pow, hres]
       exact geom_sum₂_self _ _
     rw [hr]
-    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := by
-      simpa using hmu.map (IsLocalRing.residue R)
+    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := hmu.map (IsLocalRing.residue R)
     exact (h1.mul ((hyu.map (IsLocalRing.residue R)).pow (m - 1))).ne_zero
   exact sub_eq_zero.mp ((hS.mul_right_eq_zero).mp htel)
 
@@ -124,7 +120,7 @@ theorem inertia_fixes_root_of_unity (A : ValuationSubring L) {q : ℕ} (hq : A.L
     have hτker : MulSemiringAction.toRingAut (A.decompositionSubgroup K)
         (IsLocalRing.ResidueField A) τ = 1 := hτI
     have := DFunLike.congr_fun (congrArg RingEquiv.toEquiv hτker) (IsLocalRing.residue A y)
-    simpa using this
+    exact this
   have hxy : x - y ∈ IsLocalRing.maximalIdeal A := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, hres, sub_self]
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) x y hx hy hxy
@@ -152,7 +148,7 @@ theorem apply_eq_pow_of_isFrobeniusAt (A : ValuationSubring L) (σ : L ≃ₐ[K]
     exact h1
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) _ _ hx hy hxy
   have := congrArg Subtype.val key
-  simpa using this
+  exact this
 
 theorem kummer_cocycle_eq (τ : L ≃ₐ[K] L) {m : ℕ}
     (hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ) (c : L)

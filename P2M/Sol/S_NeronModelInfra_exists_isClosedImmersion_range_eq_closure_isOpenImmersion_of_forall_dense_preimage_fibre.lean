@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
-import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
-import Theorems.Thm_NeronModelInfra_eq_of_comp_eq_of_range_subset_closure_range_lift_of_forall_dense_preimage_fibre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDomain_and_isIntegrallyClosed_stalk_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
+public import Theorems.Thm_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
+public import Theorems.Thm_NeronModelInfra_eq_of_comp_eq_of_range_subset_closure_range_lift_of_forall_dense_preimage_fibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_isClosedImmersion_range_eq_closure_isOpenImmersion_of_forall_dense_preimage_fibre
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem dense_fibre_image_of_homeomorph {X Z : Type*} [TopologicalSpace X] (e : 
   have hS : (Subtype.val : {q : X // p q = x} → X) ⁻¹' (e '' S) =
       e'.symm ⁻¹' ((Subtype.val : {q : X // p' q = x} → X) ⁻¹' S) := by
     ext ⟨q, hq⟩
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨q₀, hq₀, rfl⟩
       have : (e'.symm ⟨e q₀, hq⟩).1 = q₀ := by
@@ -197,13 +202,13 @@ theorem injective_γc_comp (q : Y3 y ⟶ pullback y y)
     rintro _ ⟨t, rfl⟩
     exact ⟨r.base t, (Scheme.Hom.comp_apply r _ t).symm⟩
   have key := hq (P.residueField w) ((k ≫ pullback.fst _ _) ≫ γc y U m) ((k ≫ pullback.snd _ _) ≫ γc y U m)
-    (hsub _) (hsub _) (by simp only [Category.assoc, k, P]; rw [pullback.condition])
+    (hsub _) (hsub _) (by simp only [Category.assoc, k]; rw [pullback.condition])
   replace key : k ≫ pullback.fst (γc y U m ≫ q) (γc y U m ≫ q) = k ≫ pullback.snd (γc y U m ≫ q) (γc y U m ≫ q) :=
-    (cancel_mono (γc y U m)).mp (by simpa only [Category.assoc] using key)
+    (cancel_mono (γc y U m)).mp (by simpa only using key)
   have hpt : (k ≫ pullback.fst (γc y U m ≫ q) (γc y U m ≫ q)).base (IsLocalRing.closedPoint _) =
       (k ≫ pullback.snd (γc y U m ≫ q) (γc y U m ≫ q)).base (IsLocalRing.closedPoint _) := by rw [key]
   rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply] at hpt
-  simp only [k, P, Scheme.fromSpecResidueField_apply] at hpt
+  simp only [k, Scheme.fromSpecResidueField_apply] at hpt
   rw [← hw₁, ← hw₂]
   exact hpt
 

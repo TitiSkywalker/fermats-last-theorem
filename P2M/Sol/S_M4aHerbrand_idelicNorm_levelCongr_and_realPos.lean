@@ -1,12 +1,16 @@
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
-import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Mathlib.NumberTheory.NumberField.Completion.Ramification
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
+public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
+public import Definitions.Def_M4aHerbrand_ArchSemilocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Mathlib.NumberTheory.NumberField.Completion.Ramification
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_idelicNorm_levelCongr_and_realPos
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -254,7 +258,7 @@ private theorem integralNorm_sub_one_mem (I : Ideal Ov) (y₀ : Ow)
       rw [← map_one (Algebra.leftMulMatrix b), ← map_add]; ring_nf
     rw [h1, map_add, map_one, add_eq_right]
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.zero_apply]
+    simp only [Matrix.map_apply, Matrix.zero_apply]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hentries i j)
   rw [Algebra.norm_eq_matrix_det b, ← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one,
     RingHom.map_det, hmap, Matrix.det_one, sub_self]
@@ -619,9 +623,9 @@ private theorem archPlace_isReal (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) (w 
   rw [hzre] at hsq
   have hre : ((archTheta K L B w Complex.I).re ^ 2 : ℝ) = -1 := by
     have h2 := congrArg Complex.re hsq
-    simp only [← Complex.ofReal_pow, Complex.ofReal_re, Complex.neg_re, Complex.one_re] at h2
+    simp only [← Complex.ofReal_pow, Complex.ofReal_re, Complex.neg_re] at h2
     exact h2
-  nlinarith [sq_nonneg (archTheta K L B w Complex.I).re]
+  linarith [sq_nonneg (archTheta K L B w Complex.I).re]
 
 private theorem archTheta_ofReal_of_isReal (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L)
     (w : InfinitePlace L) (hw : w.IsReal) (r : ℝ) :
@@ -665,12 +669,10 @@ private theorem archPlace_eq_comap_of_isReal (B : AdeleBaseChange (𝓞 K) K (�
       (archPlace K L B w).embedding k := by
     rw [← InfinitePlace.embedding_of_isReal_apply hvr]
     exact archTheta_ofReal_of_isReal K L B w hw (InfinitePlace.embedding_of_isReal hvr k)
-  simp only [show algebraMap L w.Completion (algebraMap K L k) =
-        ((algebraMap K L k : WithAbs w.1) : w.Completion) from rfl,
-    show algebraMap K (archPlace K L B w).Completion k =
+  simp only [show algebraMap K (archPlace K L B w).Completion k =
         ((k : WithAbs (archPlace K L B w).1) : (archPlace K L B w).Completion) from rfl,
     Completion.extensionEmbedding_coe] at hk
-  simp only [WithAbs.equiv_apply, hθ, RingHom.comp_apply] at hk ⊢
+  simp only [WithAbs.equiv_apply, hθ] at hk ⊢
   exact hk.symm
 
 private theorem beta_fst_eq_genuine_of_isReal (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L)

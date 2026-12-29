@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.RatFunc.Ostrowski
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib.NumberTheory.RatFunc.Ostrowski
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero
 
 set_option autoImplicit false
@@ -139,9 +145,9 @@ private theorem eq_ofHeightOneSpectrum_or_eq_placeInfty' [DecidableEq (RatFunc K
 private theorem finite_setOf_valuation_ne_one' {f : RatFunc K} (hf : f ≠ 0) :
     {w : HeightOneSpectrum K[X] | w.valuation (RatFunc K) f ≠ 1}.Finite := by
   have hnum : (Ideal.span {f.num} : Ideal K[X]) ≠ 0 := by
-    simpa [Ideal.span_singleton_eq_bot] using RatFunc.num_ne_zero hf
+    simpa using RatFunc.num_ne_zero hf
   have hden : (Ideal.span {f.denom} : Ideal K[X]) ≠ 0 := by
-    simpa [Ideal.span_singleton_eq_bot] using f.denom_ne_zero
+    simpa using f.denom_ne_zero
   refine Set.Finite.subset ((Ideal.finite_factors hnum).union (Ideal.finite_factors hden))
     fun w hw => ?_
   by_contra hcon
@@ -175,7 +181,7 @@ theorem rowMain {f : RatFunc K} (hf : f ≠ 0) :
       (Set.Subsingleton.finite subsingleton_setOf_forall_ne_ofHeightOneSpectrum'))
     fun v hv => ?_
   simp only [Set.mem_setOf_eq] at hv
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_setOf_eq]
   by_cases hcase : ∃ w : HeightOneSpectrum K[X], v = Place.ofHeightOneSpectrum w
   · obtain ⟨w, rfl⟩ := hcase
     refine Or.inl ⟨w, fun hone => hv ?_, rfl⟩

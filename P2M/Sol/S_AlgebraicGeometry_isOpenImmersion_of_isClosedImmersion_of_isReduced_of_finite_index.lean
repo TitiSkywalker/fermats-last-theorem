@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isOpenImmersion_of_isClosedImmersion_of_isReduced_of_finite_index
 
 set_option autoImplicit false
@@ -163,7 +169,7 @@ theorem solution
 
   have hcompl : Cᶜ = ⋃ s ∈ S.filter (fun s => ¬ InH s), Cs s := by
     ext y
-    simp only [Set.mem_compl_iff, Set.mem_iUnion, Finset.mem_filter, exists_prop]
+    simp only [Set.mem_compl_iff, Set.mem_iUnion, Finset.mem_filter]
     constructor
     · intro hy
       obtain ⟨s, hs, hys⟩ := Set.mem_iUnion₂.mp (cover (Set.mem_univ y))

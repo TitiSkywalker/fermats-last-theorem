@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_nonempty_of_isNilpotent_of_isAlgClosed
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem hasDetIndex_Lodd : HasDetIndex (p : ℤ_[p]) (Lodd p).1 (-1) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, Units.val_one, map_one, one_mul, zpow_neg_one, ← coe_pu,
     ← Units.val_inv_eq_inv_val]
   show (Matrix.diagonal ![(1 : ℚ_[p]), (((pu p)⁻¹ : ℚ_[p]ˣ) : ℚ_[p])]).det = _
-  rw [Matrix.det_diagonal]; simp [Fin.prod_univ_two]
+  rw [Matrix.det_diagonal]; simp
 
 noncomputable def ω : ↥(Lodd p).1 ≃ₗ[ℤ_[p]] ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1 :=
   (latticeMapEquiv (diagSnd (pu p)⁻¹) (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1).symm
@@ -233,7 +239,7 @@ theorem exists_pow_ne (k : Type) [Field k] [IsAlgClosed k] : ∃ l : k, l ^ p �
   apply FiniteField.X_pow_card_sub_X_ne_zero k (Fact.out : p.Prime).one_lt
   apply Polynomial.eq_zero_of_infinite_isRoot
   have : {x : k | Polynomial.IsRoot (Polynomial.X ^ p - Polynomial.X) x} = Set.univ := by
-    ext l; simp [Polynomial.IsRoot, sub_eq_zero, hall l]
+    ext l; simp [sub_eq_zero, hall l]
   rw [this]; exact Set.infinite_univ
 
 theorem isUnit_teichmuller_pow_sub (k : Type) [Field k] [CharP k p] (l : k) (hl : l ^ p ≠ l) :

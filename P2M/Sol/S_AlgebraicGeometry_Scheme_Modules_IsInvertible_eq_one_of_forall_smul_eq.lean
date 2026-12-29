@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_one_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem solution
     have hr1 : r = 1 := by
       have := congrArg (Scheme.Modules.ofUnitSection ⊤) h2
       rw [Scheme.Modules.ofUnitSection_smul] at this
-      simpa [one', Scheme.Modules.ofUnitSection_toUnitSection] using this
+      simpa [one'] using this
 
     have hv' : v' = 1 := by rw [← hr, hr1, map_one]
     have hWU : W = U.1 := U.1.ι_image_top

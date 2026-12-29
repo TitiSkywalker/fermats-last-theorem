@@ -1,11 +1,15 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_CuspForm_traceLin_rescaleLin
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_CuspForm_traceLin_rescaleLin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_sum_range_slash_heckeDiagMatrix_heckeDiagMatrix_conj_eq
 
 set_option autoImplicit false
@@ -288,7 +292,7 @@ theorem diag_mul_β {q R M : ℕ} (hq : q ≠ 0) (h : q * R = M) (j : ℕ) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hq, β_val, β_val]
   have hM : (M : ℝ) = (q : ℝ) * R := by exact_mod_cast h.symm
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hM] <;> ring
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, hM] <;> ring
 
 theorem heckeDiagMatrix_one : heckeDiagMatrix 1 = 1 := by
   apply Units.ext
@@ -354,7 +358,7 @@ theorem alGL_mul_heckeMatrix [NeZero m] (hp : p ≠ 0) (j : ℕ) :
   unfold Sc
   rw [val_upperTriangularGL]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> push_cast <;> ring
+    simp [Matrix.mul_apply, Matrix.map_apply] <;> push_cast <;> ring
 
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedTactic false in
@@ -438,7 +442,7 @@ theorem exists_ε (hp : p.Prime) {j : ℕ} (hj : j ∈ Finset.Ico 1 p) :
     show ((δSL W j' : Matrix (Fin 2) (Fin 2) ℤ) * (lowSL (-((W.R : ℤ) * j)) : Matrix (Fin 2) (Fin 2) ℤ)) 1 0
       = _
     rw [δSL_coe, lowSL_coe, Matrix.mul_fin_two]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     ring
   rw [hentry, ZMod.intCast_zmod_eq_zero_iff_dvd]

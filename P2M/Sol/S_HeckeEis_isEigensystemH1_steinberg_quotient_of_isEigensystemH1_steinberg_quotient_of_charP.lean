@@ -1,15 +1,20 @@
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_ModularCurve_HeckeAlgebraHom
-import Theorems.Thm_CuspidalType_exists_semilinearMap_steinberg_quotient_forall_apply_eq_and_exists_basis_eq_of_steinberg_quotient_zmod
-import Theorems.Thm_CuspidalType_exists_linearMap_steinberg_toSubmodule_surjective_and_eq_zero_iff_smul_constFun
-import Theorems.Thm_HeckeEis_exists_addMonoidHom_coeffH1_of_equivariant_addMonoidHom
-import Theorems.Thm_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_isBaseChange
-import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_ModularCurve_HeckeAlgebraHom
+public import Theorems.Thm_CuspidalType_exists_semilinearMap_steinberg_quotient_forall_apply_eq_and_exists_basis_eq_of_steinberg_quotient_zmod
+public import Theorems.Thm_CuspidalType_exists_linearMap_steinberg_toSubmodule_surjective_and_eq_zero_iff_smul_constFun
+public import Theorems.Thm_HeckeEis_exists_addMonoidHom_coeffH1_of_equivariant_addMonoidHom
+public import Theorems.Thm_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_isBaseChange
+public import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_steinberg_quotient_of_isEigensystemH1_steinberg_quotient_of_charP
 
 set_option autoImplicit false
@@ -176,7 +181,7 @@ private theorem mulVec_repr_desc {K : Type} [Field K] {H : Type} [AddCommGroup H
   funext i
   have hi := congrArg (fun φ : Fin t →₀ K => φ i) hrepr
   simp only [Module.Basis.repr_sum_self, Finsupp.smul_apply, smul_eq_mul] at hi
-  simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [dotProduct, Matrix.map_apply, Pi.smul_apply, smul_eq_mul]
   exact hi
 
 private theorem map_sum_smul_eq_desc {K : Type} [Field K] {H : Type} [AddCommGroup H] [Module K H] {t : ℕ}

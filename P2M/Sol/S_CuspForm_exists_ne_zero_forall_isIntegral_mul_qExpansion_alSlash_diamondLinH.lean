@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_alSlash
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_alSlash
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_ModularCurve_exists_slash_fricke_eq_sum_smul_of_ratCast_qExpansion
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_ne_zero_forall_isIntegral_mul_qExpansion_alSlash_diamondLinH
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -35,7 +39,7 @@ theorem exists_gamma0_fricke_mul_eq_mat_mul_mat {M p Q : ℕ} [NeZero M] (hM : M
     have hMz : (M : ℤ) = (p : ℤ) * (Q : ℤ) := by exact_mod_cast hM
     rw [AtkinLehnerDatum.mat, AtkinLehnerDatum.mat, hRp, hRq]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [g, Matrix.mul_apply, Fin.sum_univ_two, hMz] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [g, Matrix.mul_apply, hMz] <;> ring
   have hdet : g.det = 1 := by
     have h1 : (!![(0 : ℤ), -1; (M : ℤ), 0] * g).det = (Wp.mat * Wq.mat).det := by rw [hprod]
     rw [Matrix.det_mul, Matrix.det_mul, Wp.det_mat, Wq.det_mat, Matrix.det_fin_two_of] at h1
@@ -81,14 +85,14 @@ theorem scalarGL_mul_sqUnit_mul_alGL_eq {M p Q : ℕ} [NeZero M] (hM : M = p * Q
       Matrix.map_smul', Matrix.smul_mul, Matrix.one_mul]
     · congr 1
       ext i j
-      simp [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, AtkinLehnerDatum.sqUnitSL]
+      simp [Matrix.SpecialLinearGroup.coe_GL_coe_matrix, AtkinLehnerDatum.sqUnitSL]
     all_goals intros; simp
   have hR : ((Wp.alGL * frickeGL M * Matrix.SpecialLinearGroup.mapGL ℝ γ₀ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       (Wp.mat * (!![(0 : ℤ), -1; (M : ℤ), 0] * (γ₀ : Matrix (Fin 2) (Fin 2) ℤ))).map (Int.castRingHom ℝ) := by
     rw [Units.val_mul, Units.val_mul, AtkinLehnerDatum.alGL_coe, frickeGL_coe, Matrix.map_mul, Matrix.map_mul, Matrix.mul_assoc]
     · congr 2
       all_goals
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
+        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.coe_GL_coe_matrix]
     all_goals intros; simp
   rw [hL, hR, hprod, Matrix.mul_assoc]
 
@@ -103,15 +107,15 @@ theorem slash_scalarGL {c : ℝ} (hc : 0 < c) (k : ℤ) (f : ℍ → ℂ) :
     intro τ
     apply UpperHalfPlane.ext
     rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
-    simp [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL, Matrix.GeneralLinearGroup.mkOfDetNeZero,
+    simp [UpperHalfPlane.num, UpperHalfPlane.denom, Matrix.GeneralLinearGroup.mkOfDetNeZero,
       Matrix.smul_apply, hc.ne']
   ext τ
   rw [ModularForm.slash_apply, hsmul, Pi.smul_apply, smul_eq_mul]
   have hσ : UpperHalfPlane.σ (scalarGL c hc.ne') (f τ) = f τ := by
     rw [UpperHalfPlane.σ, if_pos hdetpos]; rfl
   rw [hσ, hdet, UpperHalfPlane.denom]
-  have h10 : ((scalarGL c hc.ne' : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 1 0 = 0 := by simp [scalarGL_coe]
-  have h11 : ((scalarGL c hc.ne' : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 1 1 = c := by simp [scalarGL_coe]
+  have h10 : ((scalarGL c hc.ne' : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 1 0 = 0 := by simp
+  have h11 : ((scalarGL c hc.ne' : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 1 1 = c := by simp
   rw [h10, h11, abs_of_pos (pow_pos hc 2)]
   have hc0 : (c : ℂ) ≠ 0 := by exact_mod_cast hc.ne'
   push_cast
@@ -320,7 +324,7 @@ theorem solution
         (Matrix.SpecialLinearGroup.mapGL ℝ γ₀ : GL (Fin 2) ℝ) = ∑ i ∈ s, ιb (c i) • ((⇑(g i) : UpperHalfPlane → ℂ) ∣[(2 : ℤ)] γ₀) := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simp [SlashAction.zero_slash]
+      | empty => simp
       | insert i s hi ih =>
         rw [Finset.sum_insert hi, Finset.sum_insert hi, SlashAction.add_slash, ih, ModularForm.smul_slash,
           σ_apply_of_det_pos (det_mapGL_pos γ₀)]

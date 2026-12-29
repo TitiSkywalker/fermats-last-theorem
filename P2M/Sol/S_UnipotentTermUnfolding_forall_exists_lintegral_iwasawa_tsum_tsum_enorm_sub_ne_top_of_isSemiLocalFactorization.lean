@@ -1,34 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top
-import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_tsum_borelSubgroup_cosets_eq_mul_lintegral_iwasawa
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_UnipotentTermCuspBound_exists_forall_setLIntegral_tsum_setLIntegral_enorm_mul_tsum_tsum_enorm_sub_ne_top
+public import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_tsum_borelSubgroup_cosets_eq_mul_lintegral_iwasawa
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnipotentTermUnfolding_forall_exists_lintegral_iwasawa_tsum_tsum_enorm_sub_ne_top_of_isSemiLocalFactorization
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] AutomorphicForm.JPSSCubicLiftPackage.mk.sizeOf_spec AutomorphicForm.formalBaseChange_a AutomorphicForm.JPSSCubicLiftPackage.mk.injEq AutomorphicForm.formalBaseChange_b NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero LanglandsTunnell.signShift_zero LanglandsTunnell.RealArchParam.twist_zero LanglandsTunnell.RealArchParam.discrete.sizeOf_spec LanglandsTunnell.RealArchParam.principal.injEq LanglandsTunnell.ComplexArchParam.dual_dual LanglandsTunnell.ComplexArchParam.mk.sizeOf_spec LanglandsTunnell.RealArchParam.dual_dual LanglandsTunnell.RealArchParam.discrete.injEq LanglandsTunnell.ComplexArchParam.twist_zero LanglandsTunnell.RealArchParam.principal.sizeOf_spec LanglandsTunnell.signShift_one LanglandsTunnell.ComplexArchParam.mk.injEq LanglandsTunnell.LDatum.mk.sizeOf_spec LanglandsTunnell.LDatum.badFactor_zero LanglandsTunnell.LDatum.mk.injEq LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt
@@ -299,7 +285,7 @@ theorem unipotentGL2_mul_globalPoints {h : GL (Fin 2) L} (hh : (h : Matrix (Fin 
       algebraMap L (AdeleRing (𝓞 L) L) ((h : Matrix (Fin 2) (Fin 2) L) 1 1) := by
     rw [← map_mul, mul_div_cancel₀ _ h00]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hg, hh, unipotentGL2_coe]
+    simp [Matrix.mul_apply, hg, hh, unipotentGL2_coe]
   · rw [← mul_assoc, e]
     ring
 
@@ -412,11 +398,11 @@ theorem Bf_fib_unipotent_mul (p q : L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (x y 
   have hm : Matrix.GeneralLinearGroup.map (σ : L →+* L) (unipotentGL2 l) = unipotentGL2 ((σ : L →+* L) l) :=
     map_unipotentGL2 _ l
   have hm0 : ((unipotentGL2 ((σ : L →+* L) l) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := by
-    simp [unipotentGL2_coe]
+    simp
   have hm1 : ((unipotentGL2 ((σ : L →+* L) l) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 = 1 := by
     simp [unipotentGL2_coe]
   have hm2 : ((unipotentGL2 ((σ : L →+* L) l) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 = 1 := by
-    simp [unipotentGL2_coe]
+    simp
   refine finsum_mem_eq_of_bijOn _ (bijOn_mul_fib_of_unipotent p q hm0 hm1 hm2) fun δ _ => ?_
   rw [map_mul (sigmaAdelicAct K L D σ), sigmaAdelicAct_globalPoints', hm, map_mul (globalPoints (𝓞 L) L)]
   simp only [mul_assoc]

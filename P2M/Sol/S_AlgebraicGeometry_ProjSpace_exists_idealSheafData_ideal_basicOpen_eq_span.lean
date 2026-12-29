@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_idealSheafData_ideal_basicOpen_eq_span
 
 set_option autoImplicit false
@@ -67,7 +72,7 @@ theorem awayMap_gen (f g x : S) (hf : f ∈ 𝒜 1) (hg : g ∈ 𝒜 1) (hx : x 
     overlapUnit, HomogeneousLocalization.val_mk, Localization.mk_pow, Localization.mk_mul,
     Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
+  simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
   subst hx
   ring
 

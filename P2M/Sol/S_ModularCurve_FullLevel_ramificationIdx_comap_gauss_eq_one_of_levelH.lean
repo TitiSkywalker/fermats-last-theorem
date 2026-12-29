@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_ramificationIdx_comap_gauss_eq_one_of_levelH
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ noncomputable def hat (x : PowerSeries A) : LaurentSeries L :=
   HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap A L))
 
 theorem hat_mul (x y : PowerSeries A) : hat (L := L) (x * y) = hat x * hat y := by
-  simp [hat, map_mul]
+  simp [hat]
 
 theorem hat_injective : Function.Injective (hat (A := A) (L := L)) := by
   intro x y h
@@ -82,7 +88,7 @@ theorem exists_eq_C_mul_of_G_of_not_G_inv (ϖ : A) (hϖ : maximalIdeal A = Ideal
     intro n
     have h1 : IsLocalRing.residue A (PowerSeries.coeff n x) = 0 := by
       have := congrArg (PowerSeries.coeff n) hx0
-      simpa [PowerSeries.coeff_map] using this
+      simpa using this
     have h2 : PowerSeries.coeff n x ∈ maximalIdeal A := (IsLocalRing.residue_eq_zero_iff _).mp h1
     rw [hϖ, Ideal.mem_span_singleton'] at h2
     obtain ⟨c, hc⟩ := h2
@@ -174,7 +180,7 @@ theorem solution
     obtain ⟨c, hc⟩ := hu.exists_right_inv
     have h3 : (x : ↥K) * (c : ↥K) = 1 := by
       have := congrArg (fun z : ↥B => (z : ↥K)) hc
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_right h3]
     exact c.2
   have unitO : ∀ (x : ↥K₀) (hx : x ∈ O₀), IsUnit (⟨x, hx⟩ : ↥O₀) → x⁻¹ ∈ O₀ := by
@@ -182,7 +188,7 @@ theorem solution
     obtain ⟨c, hc⟩ := hu.exists_right_inv
     have h3 : (x : ↥K₀) * (c : ↥K₀) = 1 := by
       have := congrArg (fun z : ↥O₀ => (z : ↥K₀)) hc
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_right h3]
     exact c.2
   have unit_of_inv : ∀ (x : ↥K) (hx : x ∈ B) (hxi : x⁻¹ ∈ B), x ≠ 0 → IsUnit (⟨x, hx⟩ : ↥B) := by

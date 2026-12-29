@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import P2M.Util
-import P2M.Sol.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
-import Theorems.Thm_Deformation_DieudonneModule_eq_zero_of_mem_fontaineHodge_of_verschiebung_eq_zero
-import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_frobenius_eq_smul
-import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_verschiebung_eq_of_frobenius_eq_zero
-import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_add_eq_of_smul_eq_zero
-import Theorems.Thm_Deformation_HondaSystem_range_sup_eq_top_of_isArtinian_of_isNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
+public import Theorems.Thm_Deformation_DieudonneModule_eq_zero_of_mem_fontaineHodge_of_verschiebung_eq_zero
+public import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_frobenius_eq_smul
+public import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_verschiebung_eq_of_frobenius_eq_zero
+public import Theorems.Thm_Deformation_DieudonneModule_exists_mem_fontaineHodge_add_eq_of_smul_eq_zero
+public import Theorems.Thm_Deformation_HondaSystem_range_sup_eq_top_of_isArtinian_of_isNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_exists_hondaSystem_L_eq_fontaineHodge
 
 set_option autoImplicit false
@@ -324,7 +329,7 @@ theorem natCast_smul_eq {N : ℕ} (n : ℕ) (y : wittHomSub p k A N) :
 theorem FN_VN {N : ℕ} (y : wittHomSub p k A N) : FN p k A N (VN p k A N y) = (p : WittVector p k) • y := by
   rw [natCast_smul_eq]
   apply Subtype.ext
-  simp only [coe_FN, coe_VN, Submodule.coe_smul_of_tower]
+  simp only [coe_FN, coe_VN]
   exact TruncWitt.frobeniusFun_verschiebung_eq_smul (natCast_eq_zero_of_algebra k p A) _
 
 end HomModule

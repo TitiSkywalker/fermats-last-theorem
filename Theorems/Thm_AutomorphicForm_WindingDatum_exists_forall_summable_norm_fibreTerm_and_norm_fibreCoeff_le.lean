@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WindingDatum
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AutomorphicForm.WindingDatum.exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
     {r d c : ℕ} (𝒟 : AutomorphicForm.WindingDatum r d c) :

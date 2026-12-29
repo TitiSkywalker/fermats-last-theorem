@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import Mathlib.RingTheory.Trace.Basic
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Mathlib.RingTheory.Trace.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
 
 set_option autoImplicit false
@@ -136,11 +142,11 @@ private theorem det_add_eq (P Q : A) : (P + Q).det = P.det + Q.det + polar P Q :
   simp only [polar]; ring
 
 private theorem det_smul_two (a : L) (P : A) : (a • P).det = a ^ 2 * P.det := by
-  simp only [Matrix.det_fin_two, Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.det_fin_two, Matrix.smul_apply]
   ring
 
 private theorem polar_smul_left (a : L) (P Q : A) : polar (a • P) Q = a * polar P Q := by
-  simp only [polar_eq, Matrix.smul_apply, smul_eq_mul]
+  simp only [polar_eq, Matrix.smul_apply]
   ring
 
 private theorem polar_add_right (P Q R : A) : polar P (Q + R) = polar P Q + polar P R := by
@@ -206,7 +212,7 @@ private theorem theta_add (σ : L →+* L) (δ c : GL₂) (m m' : A) :
   simp only [theta, tauM, hadd, mul_add, add_mul]
 
 private theorem map_smul_eq (σ : L →+* L) (a : L) (m : A) : (a • m).map σ = σ a • m.map σ := by
-  ext i j; simp [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul]
+  ext i j; simp [Matrix.map_apply, Matrix.smul_apply]
 
 private theorem theta_smul (σ : L →+* L) (δ c : GL₂) (a : L) (m : A) :
     theta σ δ c (a • m) = σ a • theta σ δ c m := by
@@ -264,7 +270,7 @@ private theorem tauM_comm {σ : L →+* L} {δ N : GL₂} (hδN : Matrix.General
   have hNconj : (N : A) = (δ : A) * (N : A).map σ * ((δ⁻¹ : GL₂) : A) := by
     have hu : δ * Matrix.GeneralLinearGroup.map σ N * δ⁻¹ = N := by rw [hδN]; group
     have h := congrArg (fun u : GL₂ => (u : A)) hu
-    simp only [Units.val_mul, coe_generalLinearGroup_map] at h
+    simp only [Units.val_mul] at h
     exact h.symm
   have hmul : (m.map σ) * (N : A).map σ = (N : A).map σ * m.map σ := by
     rw [← Matrix.map_mul, ← Matrix.map_mul, hm]
@@ -316,7 +322,7 @@ private theorem theta_dvec {σ : L →+* L} {δ c : GL₂} {n : ℕ} (hσn : ∀
     have := h1.symm.trans h2
     rw [hend] at this
     exact add_right_cancel this
-  simpa only [hg] using this
+  simpa only using this
 
 private theorem dvec_comm {σ : L →+* L} {δ c N : GL₂} {n : ℕ} (hδN : Matrix.GeneralLinearGroup.map σ N = δ⁻¹ * N * δ)
     (hcN : c * N = N * c) {θ : L} {m : A} (hm : m * (N : A) = (N : A) * m) :
@@ -324,7 +330,7 @@ private theorem dvec_comm {σ : L →+* L} {δ c N : GL₂} {n : ℕ} (hδN : Ma
   have hk : ∀ k : ℕ, (theta σ δ c)^[k] m * (N : A) = (N : A) * (theta σ δ c)^[k] m := by
     intro k
     induction k with
-    | zero => simpa using hm
+    | zero => exact hm
     | succ k ih => rw [Function.iterate_succ_apply']; exact theta_comm hδN hcN ih
   unfold dvec
   rw [Finset.sum_mul, Finset.mul_sum]
@@ -441,7 +447,7 @@ private theorem sum_traceDual_mul_apply_eq_core {ι : Type*} [Fintype ι] [Decid
   let B : Matrix ι ι L := Matrix.of fun j k => e j (θ.traceDual k)
   have hAB : A * B = 1 := by
     ext i k
-    simp only [A, B, Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply]
+    simp only [A, Matrix.mul_apply, Matrix.of_apply, Matrix.one_apply]
     rw [← hcol i k]
     exact e.sum_comp fun τ => τ (θ i) * τ (θ.traceDual k)
   have hBA : B * A = 1 := mul_eq_one_comm.mp hAB

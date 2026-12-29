@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_flat_subschemeIota_mul_comp_of_isInvertible
 
 universe u
@@ -52,13 +58,13 @@ theorem flat_quotient_span_singleton_mul {A S : Type*} [CommRing A] [CommRing S]
 
   have hle : J ≤ Submodule.comap (LinearMap.mulLeft S g) (Ideal.span ({g} : Set S) * J) := by
     intro j hj
-    simp only [Submodule.mem_comap, LinearMap.mulLeft_apply]
+    simp only [Submodule.mem_comap]
     exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self g) hj
   let f : (S ⧸ J) →ₗ[A] (S ⧸ (Ideal.span ({g} : Set S) * J)) :=
     (Submodule.mapQ J (Ideal.span ({g} : Set S) * J) (LinearMap.mulLeft S g) hle).restrictScalars A
   have hle' : Ideal.span ({g} : Set S) * J ≤ Submodule.comap (LinearMap.id : S →ₗ[S] S) (Ideal.span ({g} : Set S)) := by
     intro x hx
-    simpa using Ideal.mul_le_left hx
+    exact Ideal.mul_le_left hx
   let q : (S ⧸ (Ideal.span ({g} : Set S) * J)) →ₗ[A] (S ⧸ Ideal.span ({g} : Set S)) :=
     (Submodule.mapQ _ _ LinearMap.id hle').restrictScalars A
   have hf : ∀ s : S, f (Submodule.Quotient.mk s) = Submodule.Quotient.mk (g * s) := fun s => rfl

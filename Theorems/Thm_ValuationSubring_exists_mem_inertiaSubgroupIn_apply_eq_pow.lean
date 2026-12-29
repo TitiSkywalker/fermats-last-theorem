@@ -1,7 +1,13 @@
-import Mathlib.Data.ZMod.Basic
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+module
+public import Mathlib.Data.ZMod.Basic
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_mem_inertiaSubgroupIn_apply_eq_pow (A : ValuationSubring (AlgebraicClosure ℚ)) {p : ℕ} (hp : p.Prime)
     (hA : A.LiesOverPrime p) (a : (ZMod p)ˣ) :

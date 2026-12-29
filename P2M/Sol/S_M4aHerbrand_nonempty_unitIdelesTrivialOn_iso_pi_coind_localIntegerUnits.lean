@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_FiniteSIdeleModule
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localIntegerUnits
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_NumberField_PlaceTransport_under_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_FiniteSIdeleModule
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localIntegerUnits
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_nonempty_unitIdelesTrivialOn_iso_pi_coind_localIntegerUnits
 
 set_option autoImplicit false
@@ -105,7 +109,7 @@ theorem finAdeleOf_mul (u u' : P (F := F) E T) : finAdeleOf T (u * u') = finAdel
   refine FiniteAdeleRing.ext _ fun w => ?_
   change finAdeleOf T (u * u') w = finAdeleOf T u w * finAdeleOf T u' w
   by_cases h : OffT (E := E) T (w.under (𝓞 E))
-  · simp only [finAdeleOf_apply_of_offT T _ w h, Pi.mul_apply, Units.val_mul]
+  · simp only [finAdeleOf_apply_of_offT T _ w h, Units.val_mul]
     rfl
   · simp only [finAdeleOf_apply_of_not_offT T _ w h, mul_one]
 

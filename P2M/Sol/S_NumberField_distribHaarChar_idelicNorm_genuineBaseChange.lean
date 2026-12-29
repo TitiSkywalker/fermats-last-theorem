@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_HaarMeasure_HaarChar_Ring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_HaarMeasure_HaarChar_Ring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ noncomputable abbrev conj (τ : L ≃ₐ[K] L) : (A ⊗[K] L) ≃ₐ[A] (A ⊗[K
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem conj_tmul (τ : L ≃ₐ[K] L) (a : A) (l : L) : conj A τ (a ⊗ₜ[K] l) = a ⊗ₜ[K] τ l := by
-  simp [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+  simp [Algebra.TensorProduct.congr_apply]
 
 theorem norm_eq_prod_conj (z : A ⊗[K] L) :
     algebraMap A (A ⊗[K] L) (Algebra.norm A z) = ∏ τ : L ≃ₐ[K] L, conj A τ z := by

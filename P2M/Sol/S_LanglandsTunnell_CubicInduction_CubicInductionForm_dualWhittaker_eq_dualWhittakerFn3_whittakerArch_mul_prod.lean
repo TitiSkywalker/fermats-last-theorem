@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_CubicInductionForm_dualWhittaker_eq_dualWhittakerFn3_whittakerArch_mul_prod
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ private theorem componentAt3_transposeInv3 (g : AdelicGL 3 R K) :
   apply Units.ext
   change (((transposeInv3 g : AdelicGL 3 R K) : Matrix (Fin 3) (Fin 3) (AdeleRing R K)).map _) = _
   rw [transposeInv3, transposeInv3]
-  simp only [componentAt3, componentAtN, Matrix.GeneralLinearGroup.map, ← map_inv]
+  simp only [componentAt3, componentAtN, Matrix.GeneralLinearGroup.map]
   ext i j
   simp [Matrix.transpose_apply, Matrix.map_apply]
 
@@ -26,14 +32,14 @@ private theorem componentAt3_longWeyl3 : componentAt3 R K v longWeyl3 = longWeyl
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [componentAt3, componentAtN, Matrix.GeneralLinearGroup.map, longWeyl3_coe, Matrix.map_apply]
+    simp [componentAt3, componentAtN, Matrix.GeneralLinearGroup.map, Matrix.map_apply]
 
 private theorem archComponent3_transposeInv3 (g : AdelicGL 3 R K) :
     archComponent3 R K (transposeInv3 g) = transposeInv3 (archComponent3 R K g) := by
   apply Units.ext
   change (((transposeInv3 g : AdelicGL 3 R K) : Matrix (Fin 3) (Fin 3) (AdeleRing R K)).map _) = _
   rw [transposeInv3, transposeInv3]
-  simp only [archComponent3, archComponentN, Matrix.GeneralLinearGroup.map, ← map_inv]
+  simp only [archComponent3, archComponentN, Matrix.GeneralLinearGroup.map]
   ext i j
   simp [Matrix.transpose_apply, Matrix.map_apply]
 
@@ -41,7 +47,7 @@ private theorem archComponent3_longWeyl3 : archComponent3 R K longWeyl3 = longWe
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [archComponent3, archComponentN, Matrix.GeneralLinearGroup.map, longWeyl3_coe, Matrix.map_apply]
+    simp [archComponent3, archComponentN, longWeyl3_coe, Matrix.map_apply]
 
 private theorem transposeInv3_mem_localMaximalCompact3 {k : GL (Fin 3) (v.adicCompletion K)}
     (hk : k ∈ localMaximalCompact3 R K v) : transposeInv3 k ∈ localMaximalCompact3 R K v := by

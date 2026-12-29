@@ -1,53 +1,45 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
-import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.Floor.Defs
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Data.Fin.Rev
-import Theorems.Thm_RegularSingular_hasDerivAt_coeff_inv_smul_fold_of_system_of_norm_sub_expansion_le
-import Theorems.Thm_RegularSingular_exists_expansion_coeff_of_folded_system
-import Theorems.Thm_Polynomial_aeval_eq_zero_of_forall_pos_aeval_sum_pow_smul_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_exponents_whittaker3_diag_joint_expansion_of_casimir_relations
-import Theorems.Thm_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
-import Theorems.Thm_RegularSingular_expLogSum_coeff_eq_of_norm_sub_sum_le_of_norm_sub_sum_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_apply_mul_archRealLift3_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_and_sum_smul_iterate_casimir_eq_zero_of_mem_span_foldr_archDeriv_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
+public import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Data.Fin.Rev
+public import Theorems.Thm_RegularSingular_hasDerivAt_coeff_inv_smul_fold_of_system_of_norm_sub_expansion_le
+public import Theorems.Thm_RegularSingular_exists_expansion_coeff_of_folded_system
+public import Theorems.Thm_Polynomial_aeval_eq_zero_of_forall_pos_aeval_sum_pow_smul_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_exponents_whittaker3_diag_joint_expansion_of_casimir_relations
+public import Theorems.Thm_RegularSingular_expLogSum_coeff_eq_of_norm_sub_sum_le_of_norm_sub_sum_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_apply_mul_archRealLift3_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_and_sum_smul_iterate_casimir_eq_zero_of_mem_span_foldr_archDeriv_mul_right
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_foldr_archDeriv_mul_right_eq_sum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_threshold_secondRatioCoeff_flat_regularSingular_system_of_leading_of_casimir_relations
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply
@@ -400,7 +392,7 @@ theorem contDiffOn_inv_entry (k l : Fin 3) :
 theorem continuous_archRealMat3 : Continuous WhittakerBlock.archRealMat3 := by
   refine continuous_matrix fun i j => ?_
   unfold WhittakerBlock.archRealMat3
-  simp only [AutomorphicForm.archMatrixInclN, Matrix.of_apply]
+  simp only [AutomorphicForm.archMatrixInclN]
   exact (AutomorphicForm.StandardKernel.continuous_ofReal.comp
     ((continuous_apply j).comp (continuous_apply i))).prodMk continuous_const
 
@@ -435,7 +427,7 @@ theorem continuousOn_archRealLift3_detSet :
       intro e
       rw [archRealLift3_inv_of_det_ne_zero e.2]
       exact coe_archRealLift3_of_det_ne_zero (det_of_inv_ne_zero e.2)
-    simp only [Set.restrict, Set.domRestrict_apply, h]
+    simp only [Set.domRestrict_apply, h]
     refine continuous_archRealMat3.comp ?_
     refine continuous_pi fun k => continuous_pi fun l => ?_
     exact (contDiffOn_inv_entry k l).continuousOn.comp_continuous continuous_subtype_val fun e => e.2
@@ -502,10 +494,10 @@ theorem continuousOn_whittaker3_diag_mul {f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ}
       ext i j
       simp [Matrix.diagonal_apply]
     rw [hdiag, Matrix.det_diagonal]
-    simp only [Fin.prod_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
+    simp only [Fin.prod_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one]
     have h12 : w.1 * w.2.1 * w.2.1 * 1 ≠ 0 :=
       mul_ne_zero (mul_ne_zero (mul_ne_zero h1.ne' h2.ne') h2.ne') one_ne_zero
-    simpa using h12
+    exact h12
   have hlift : ContinuousOn (fun w : ℝ × ℝ × AdelicGL 3 (𝓞 ℚ) ℚ =>
       WhittakerBlock.archRealLift3 (fun i j => if i = j then ![w.1 * w.2.1, w.2.1, 1] i else 0))
       (Set.Ioi 0 ×ˢ Set.Ioi 0 ×ˢ Set.univ) :=
@@ -985,7 +977,7 @@ theorem kfinite_archDeriv {u : G3 → ℂ} (h4 : WhittakerBlock.IsArchSmooth3 u)
   obtain ⟨n, c, ws, hlen, hsum⟩ := foldr_archDeriv_mul_right_eq_sum [(i, j)] k
   have hmem : (fun g => u (g * k)) ∈ V := Submodule.subset_span ⟨k, ⟨hk, hk'⟩, rfl⟩
 
-  have hws : ∀ m, ∃ pq, ws m = [pq] := fun m => List.length_eq_one_iff.1 (by simpa using hlen m)
+  have hws : ∀ m, ∃ pq, ws m = [pq] := fun m => List.length_eq_one_iff.1 (hlen m)
   choose pq hpq using hws
   have hfun : (fun g => WhittakerBlock.archDeriv i j u (g * k)) =
       ∑ m, c m • L (pq m) ⟨fun g => u (g * k), hmem⟩ := by
@@ -995,7 +987,7 @@ theorem kfinite_archDeriv {u : G3 → ℂ} (h4 : WhittakerBlock.IsArchSmooth3 u)
     rw [this, Finset.sum_apply]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [hpq m]
-    simp only [Pi.smul_apply, smul_eq_mul, List.foldr_cons, List.foldr_nil]
+    simp only [Pi.smul_apply, smul_eq_mul, List.foldr_nil]
     rfl
   rw [hfun]
   refine Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ ?_
@@ -1165,7 +1157,7 @@ theorem continuous_unip (p q : Fin 3) : Continuous (unip p q) := by
 
 theorem continuous_one_add_ite (p q : Fin 3) : Continuous fun r : ℝ => 1 + (if p = q then r else 0) := by
   by_cases h : p = q
-  · simp only [h, if_true]; exact continuous_const.add continuous_id
+  · simp only [h]; exact continuous_const.add continuous_id
   · simp only [h, if_false]; exact continuous_const
 
 theorem continuousOn_Acur (p q : Fin 3) : ContinuousOn (Acur p q) (Set.Ioi (-1)) := by
@@ -1523,7 +1515,7 @@ theorem claim_base {ρ δ δ9 : ℝ} (hδ : 0 < δ) (hδ9 : 0 < δ9) {n J n9 J9 
       (fun i' => by have := hre9 i'; rw [lt_min_iff]; constructor <;> linarith) (fun y => c9 i9 j9 y k) ?_
       ⟨C₂, fun y hy hy1 => hC₂ k rfl i9 j9 y hy hy1⟩ i' j'
     by_cases hJ : (j9 : ℕ) < J
-    · obtain ⟨C, hC'⟩ := hflat ⟨j9, hJ⟩ (Fin.le_def.2 (by simpa using hj9)) {k} isCompact_singleton
+    · obtain ⟨C, hC'⟩ := hflat ⟨j9, hJ⟩ (Fin.le_def.2 (hj9)) {k} isCompact_singleton
       refine ⟨C, fun y hy hy1 => ?_⟩
       show ‖c9 i9 j9 y k‖ ≤ _
       rw [← (ident y hy k).1 i ⟨j9, hJ⟩ i9 j9 hi9.symm rfl]
@@ -1671,7 +1663,7 @@ theorem solution
         ∑ i : Fin nS, ∑ j : Fin D, ((y : ℂ) ^ eS i * ((Real.log y : ℝ) : ℂ) ^ (j : ℕ)) • Cv i j z g₀) l
       refine le_trans (le_of_eq ?_) hcoord
       congr 1
-      simp only [Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_assoc]
+      simp only [Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, mul_assoc]
       congr 1
       refine Finset.sum_congr rfl fun iS _ => Finset.sum_congr rfl fun jD _ => ?_
       ring
@@ -1830,7 +1822,7 @@ theorem solution
       rw [Finset.sum_eq_single_of_mem (0 : Fin (d₂ + 1)) (Finset.mem_univ _)]
       · simp only [Fin.val_zero, Nat.cast_zero, add_zero, heS.eq_iff]
         rw [Finset.sum_ite_eq' Finset.univ i₀]
-        simp only [Finset.mem_univ, if_true]
+        simp only [Finset.mem_univ]
         rfl
       · intro a _ ha
         refine Finset.sum_eq_zero fun i' _ => ?_

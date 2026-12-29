@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_eq_of_nsmulPt_eq_one_of_comp_eq_of_isNilpotent_ker
 
 set_option autoImplicit false

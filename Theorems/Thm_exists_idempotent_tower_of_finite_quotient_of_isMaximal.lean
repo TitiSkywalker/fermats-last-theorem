@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_exists_idempotent_tower_of_finite_quotient_of_isMaximal
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_exists_idempotent_tower_of_finite_quotient_of_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem exists_idempotent_tower_of_finite_quotient_of_isMaximal
     {L : Type} [CommRing L] (ℓ : L) (hfin : Finite (L ⧸ Ideal.span {ℓ}))

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HpoolLevelRing
-import P2M.Util
-import P2M.Sol.S_ModularCurve_HpoolLevelRing_etale_fiber_levelRing_and_finrank_eq_of_tensorProduct_quotient
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HpoolLevelRing
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_HpoolLevelRing_etale_fiber_levelRing_and_finrank_eq_of_tensorProduct_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000

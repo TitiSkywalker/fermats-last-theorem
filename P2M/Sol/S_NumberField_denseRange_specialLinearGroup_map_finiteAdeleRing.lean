@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
-import Mathlib.Topology.Algebra.Group.Matrix
-import Definitions.Def_NumberField_IntegralAdelicTrace
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+public import Mathlib.Topology.Algebra.Group.Matrix
+public import Definitions.Def_NumberField_IntegralAdelicTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_denseRange_specialLinearGroup_map_finiteAdeleRing
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem denseRange_algebraMap_finiteAdeleRing :
     (algebraMap F (FiniteAdeleRing (𝓞 F) F)).toAddMonoidHom.range.topologicalClosure
   have hA : (A : Set (FiniteAdeleRing (𝓞 F) F))
       = closure (Set.range (algebraMap F (FiniteAdeleRing (𝓞 F) F))) := by
-    simp only [A, AddSubgroup.topologicalClosure_coe, AddMonoidHom.coe_range]
+    simp only [A, AddSubgroup.topologicalClosure_coe]
     rfl
 
   have hint : integralFiniteAdeles (𝓞 F) F ⊆ (A : Set (FiniteAdeleRing (𝓞 F) F)) := by
@@ -88,11 +94,11 @@ def lowerL (x : A) : SL(2, A) :=
 
 theorem upperU_map {B : Type*} [CommRing B] (f : A →+* B) (x : A) :
     Matrix.SpecialLinearGroup.map f (upperU x) = upperU (f x) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [upperU]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem lowerL_map {B : Type*} [CommRing B] (f : A →+* B) (x : A) :
     Matrix.SpecialLinearGroup.map f (lowerL x) = lowerL (f x) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [lowerL]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem eq_upperU_mul_lowerL_mul_upperU (g : SL(2, A)) (ci : A)
     (hc : (g : Matrix (Fin 2) (Fin 2) A) 1 0 * ci = 1) :
@@ -110,7 +116,7 @@ theorem eq_upperU_mul_lowerL_mul_upperU (g : SL(2, A)) (ci : A)
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, upperU_coe, lowerL_coe, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue,
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue,
       Fin.zero_eta, Fin.mk_one]
   · linear_combination (1 - a) * hc
   · linear_combination (-b - (a - 1) * (d - 1) * ci) * hc - ci * hdet
@@ -118,11 +124,11 @@ theorem eq_upperU_mul_lowerL_mul_upperU (g : SL(2, A)) (ci : A)
   · linear_combination (1 - d) * hc
 
 theorem lowerL_zero : (lowerL (0 : A)) = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [lowerL]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem lowerL_add (x y : A) : lowerL (x + y) = lowerL x * lowerL y := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [lowerL, Matrix.mul_apply, Fin.sum_univ_two]; try ring
+    simp [lowerL, Matrix.mul_apply]; try ring
 
 theorem lowerL_neg_mul_lowerL (x : A) : lowerL (-x) * lowerL x = 1 := by
   rw [← lowerL_add, neg_add_cancel, lowerL_zero]
@@ -135,19 +141,19 @@ theorem lowerL_mul_apply (t : A) (g : SL(2, A)) :
     ∧ ((lowerL t * g : SL(2, A)) : Matrix (Fin 2) (Fin 2) A) 1 1
         = (g : Matrix (Fin 2) (Fin 2) A) 1 1 + t * (g : Matrix (Fin 2) (Fin 2) A) 0 1 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp [Matrix.SpecialLinearGroup.coe_mul, lowerL, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [lowerL, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 variable [TopologicalSpace A]
 
 theorem continuous_upperU : Continuous (upperU : A → SL(2, A)) := by
   refine continuous_induced_rng.2 ?_
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [upperU] <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 theorem continuous_lowerL : Continuous (lowerL : A → SL(2, A)) := by
   refine continuous_induced_rng.2 ?_
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [lowerL] <;> fun_prop
+  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 end Elementary
 

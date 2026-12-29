@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_nrd_mul
 open scoped Quaternion
 open QuaternionAlgebra

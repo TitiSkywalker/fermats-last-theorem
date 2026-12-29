@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isCompact_and_exists_isOpen_conj_integralOrder_twistedCommutant_of_map_conj_eq_smul_map_toTensorGL_localHaar
 
 set_option autoImplicit false
@@ -146,7 +152,7 @@ theorem isClosed_range_toTensorGL : IsClosed (Set.range (AutomorphicForm.toTenso
       (⋂ i, ⋂ j, (fun x : G => ((x⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j) ⁻¹' Set.range (incl K L v)) := by
     ext x
     rw [mem_range_toTensorGL_iff]
-    simp [Set.mem_iInter]
+    simp
   rw [hset]
   exact (isClosed_iInter fun i => isClosed_iInter fun j => (isClosed_range_incl K L v).preimage (hcont i j)).inter
     (isClosed_iInter fun i => isClosed_iInter fun j => (isClosed_range_incl K L v).preimage (hcont' i j))
@@ -342,7 +348,7 @@ theorem solution
       have : {m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K) | ∀ i j, m i j ∈ v.adicCompletionIntegers K} =
           Set.univ.pi fun _ => Set.univ.pi fun _ => (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
         ext m
-        simp only [Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ, SetLike.mem_coe]
+        simp only [Set.mem_setOf_eq, Set.mem_pi, SetLike.mem_coe]
         exact ⟨fun h i _ j _ => h i j, fun h i j => h i trivial j trivial⟩
       rw [this]
       exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ =>
@@ -350,7 +356,7 @@ theorem solution
     have hKeq : Kint = (fun z : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K) => ((y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) * z * ((y⁻¹ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) ''
         ((fun m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K) => m.map (incl K L v)) '' {m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K) | ∀ i j, m i j ∈ v.adicCompletionIntegers K}) := by
       ext x
-      simp only [hKint, Set.mem_setOf_eq, Set.mem_image, exists_exists_and_eq_and]
+      simp only [Set.mem_setOf_eq, Set.mem_image, exists_exists_and_eq_and]
       constructor
       · rintro ⟨m, hm, hmx⟩
         refine ⟨m, hm, ?_⟩
@@ -372,14 +378,14 @@ theorem solution
     · have : {x : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K) | ∀ i j, retr K L v ((((y⁻¹ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) * x * ((y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) i j) ∈
           (v.adicCompletionIntegers K : Set (v.adicCompletion K))} = ⋂ i, ⋂ j, (fun x : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K) =>
             retr K L v ((((y⁻¹ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) * x * ((y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) i j)) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
-        ext x; simp [Set.mem_iInter]
+        ext x; simp
       rw [this]
       refine isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j => ?_
       exact (Valued.isOpen_integer (v.adicCompletion K)).preimage ((continuous_retr K L v).comp
         (((continuous_const.mul continuous_id).mul continuous_const).matrix_elem i j))
     · rw [hΛ']
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_inter_iff]
       constructor
       · rintro ⟨hxD, m, hm, hmx⟩
         refine ⟨fun i j => ?_, hxD⟩

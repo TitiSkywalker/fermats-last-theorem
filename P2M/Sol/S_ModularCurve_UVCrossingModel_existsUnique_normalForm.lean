@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_existsUnique_normalForm
 
 set_option autoImplicit false
@@ -82,8 +88,8 @@ variable {W : Type*} [CommRing W]
 
 noncomputable abbrev ij (i j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 j
 
-theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp [ij]
-theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp [ij]
+theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp
+theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp
 
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext k
@@ -110,13 +116,13 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   rw [hXX, MvPowerSeries.coeff_monomial_mul]
   have hle : ij 1 1 ≤ d ↔ 1 ≤ d 0 ∧ 1 ≤ d 1 := by
     constructor
-    · intro h; exact ⟨by simpa [ij] using h 0, by simpa [ij] using h 1⟩
+    · intro h; exact ⟨by simpa using h 0, by simpa using h 1⟩
     · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [ij, h0, h1]
   by_cases h : 1 ≤ d 0 ∧ 1 ≤ d 1
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -202,7 +208,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       (fun k => by
         have := hoff (i + k) (j + k)
         simpa [Nat.add_assoc] using this) 0
-    simpa using this
+    exact this
   have hGzero : G = 0 := by
     ext d; rw [eq_ij d, hG0, map_zero]
   rw [hGzero, mul_zero] at hG
@@ -213,7 +219,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
   · ext i
     rcases Nat.eq_zero_or_pos i with rfl | hi
     · have h00 := hz (ij 0 0)
-      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true] at h00
+      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one] at h00
       have hb0 : PowerSeries.coeff 0 b = 0 := by simpa using hb
       have hb0' : PowerSeries.coeff 0 b' = 0 := by simpa using hb'
       rw [hb0, hb0'] at h00
@@ -228,8 +234,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       have hb0' : PowerSeries.coeff 0 b' = 0 := by simpa using hb'
       rw [hb0, hb0']
     · have h := hz (ij 0 j)
-      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true,
-        if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
+      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
       exact sub_eq_zero.mp h
 
 theorem existsUnique_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)

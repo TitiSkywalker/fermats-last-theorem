@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diamondAutHBar_apply_coeffEmb_eq_coeffEmb_ringAut_apply
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -41,7 +46,7 @@ theorem mul_inv_mem_Gamma1 (γ γ' : Gamma0 M)
   rw [Gamma1_mem, hmul]
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_fin_one]
   push_cast
   rw [h10, h10']
   refine ⟨?_, ?_, by ring⟩
@@ -62,7 +67,7 @@ theorem Gamma1_le_GammaH : Gamma1 M ≤ CohCarrier.GammaH M H := by
   exact one_mem H
 
 theorem T_mem_GammaH : ModularGroup.T ∈ CohCarrier.GammaH M H :=
-  Gamma1_le_GammaH (by rw [Gamma1_mem]; simp [ModularGroup.T])
+  Gamma1_le_GammaH (by rw [Gamma1_mem]; simp)
 
 theorem one_mem_strictPeriods {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) :
     (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by

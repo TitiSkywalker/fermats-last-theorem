@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_integral_eq_fibreIntegral_of_isNormConjugator_one_of_mulEquiv_prod
 
 set_option autoImplicit false
@@ -63,7 +69,7 @@ private theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : IsRegular
     fin_cases i <;> fin_cases j <;>
       simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue,
         Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-        Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, mul_zero, zero_add]
+        Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, mul_zero]
     · linear_combination (-(X 0 0 - X 1 1)) * hr + (-(4 * (↑u⁻¹ : A) * (γ : Matrix (Fin 2) (Fin 2) A) 1 0)) * e01
     · linear_combination (-(X 0 1)) * hr +
         ((↑u⁻¹ : A) * ((γ : Matrix (Fin 2) (Fin 2) A) 0 0 - (γ : Matrix (Fin 2) (Fin 2) A) 1 1)) * e01
@@ -94,7 +100,7 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 include hdeg in
 private theorem normString_two (δ : GL (Fin 2) (L ⊗[K] A)) :
     normString K L A σ δ = δ * sigmaGL K L A σ δ := by
-  simp [normString, hdeg, List.range_succ]
+  simp [normString, hdeg]
 
 variable (Ψ : GL (Fin 2) A × GL (Fin 2) A ≃* GL (Fin 2) (L ⊗[K] A))
   (hΨ₁ : ∀ g : GL (Fin 2) A, Ψ (g, g) = toTensorGL K L A g)
@@ -350,7 +356,7 @@ theorem solution
       Continuous fun p : GL (Fin 2) A × GL (Fin 2) A => φ (Ψ p) := fun φ hφ => hφ.comp hΨc
   have hkc : ∀ φ : GL (Fin 2) (L ⊗[K] A) → ℂ, HasCompactSupport φ →
       HasCompactSupport fun p : GL (Fin 2) A × GL (Fin 2) A => φ (Ψ p) := fun φ hφc => by
-    simpa [Function.comp_def, SplitPlaceTransfer.homeo_apply] using
+    simpa [Function.comp_def] using
       hφc.comp_homeomorph (SplitPlaceTransfer.homeo Ψ hΨc hΨc')
   refine ⟨fun φ hφ hφc =>
     ⟨SplitPlaceTransfer.continuous_fibre μA (k := fun p => φ (Ψ p)) (hk φ hφ) (hkc φ hφc),
@@ -392,7 +398,7 @@ theorem solution
     · rw [image_eq_zero_of_notMem_tsupport hp, zero_mul]
     · rw [image_eq_zero_of_notMem_tsupport hp, mul_zero]
   have hw's : HasCompactSupport fun y : GL (Fin 2) (L ⊗[K] A) => w (Ψ.symm y).1 * ρ (Ψ.symm y).2 := by
-    simpa [Function.comp_def, SplitPlaceTransfer.homeo_symm_apply] using
+    simpa [Function.comp_def] using
       hg.comp_homeomorph (SplitPlaceTransfer.homeo Ψ hΨc hΨc').symm
   refine ⟨fun y => w (Ψ.symm y).1 * ρ (Ψ.symm y).2, hw'c, hw's, fun y => mul_nonneg (hw0 _) (hρ0 _), ?_⟩
   intro φ hφ hφC

@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_of_isShortNF_of_sq
 
 open WeierstrassCurve

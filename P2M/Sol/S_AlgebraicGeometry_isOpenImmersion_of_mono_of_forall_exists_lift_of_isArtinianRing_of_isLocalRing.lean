@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_flat_of_maximalIdeal_rTensor_injective_of_isLocalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing
 
 set_option autoImplicit false
@@ -209,7 +214,7 @@ theorem iInf_maximalIdeal_pow_smul_eq_bot_of_isLocalHom (P : Type*) [AddCommGrou
     exact (Submodule.restrictScalars_mem A ((maximalIdeal B) ^ k • ⊤ : Submodule B P) x).mp
       (maximalIdeal_pow_smul_top_le_restrictScalars P k (hx k))
   rw [hB] at hx'
-  simpa using hx'
+  exact hx'
 
 end separated
 p2m_reactivate "P2MW.S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing.E3bGlue"

@@ -1,21 +1,23 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_FiniteConorm
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import Theorems.Thm_NumberField_PlaceTransport_transport_adicCompletionSemialgHom
-import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_M4aHerbrand_GenuineBeta
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
+public import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
+public import Theorems.Thm_groupCohomology_exists_corestriction_map_map_res_eq_map_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_zsmul_map_eq_zsmul_index_smul_of_zsmul_res_eq_zsmul_map_of_comap_decomp
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -96,7 +98,7 @@ lemma along_injective (X : Rep k H) (n : ℕ) : Function.Injective (along S e X 
   have key : ∀ x, (groupCohomology.map e.symm.toMonoidHom (back S e X) n).hom ((along S e X n).hom x) = x :=
     fun x => by
       have hx := congrArg (fun f => (ModuleCat.Hom.hom f) x) hc
-      simp [ModuleCat.hom_comp] at hx
+      simp at hx
       exact hx
   exact (key a).symm.trans (this.trans (key b))
 
@@ -151,15 +153,14 @@ theorem core {H D : Type} [Group H] [Group D] (S : Subgroup H) [S.FiniteIndex] [
     rw [h3, ← h2, ← h1]
     exact hy
 
-  have hproj := hcor R (liftHom S e φ) Nφ (fun x => by have h__af := hN x; simp only [liftHom_hom_apply] at h__af; exact h__af) z
+  have hproj := hcor R (liftHom S e φ) Nφ (fun x => by have h__af := hN x; simp only at h__af; exact h__af) z
   have hidx : ∀ x : C, ((Fintype.card (H ⧸ S) : ℕ) • (𝟙 C : C ⟶ C)).hom x =
       ∑ g : H ⧸ S, C.ρ g.out ((𝟙 (Rep.res S.subtype C) : _ ⟶ _).hom (C.ρ g.out⁻¹ x)) := fun x => by
     rw [nsmul_hom_apply]
     simp [Representation.self_inv_apply, Finset.sum_const, Finset.card_univ]
   have hres := hcor C (𝟙 _) ((Fintype.card (H ⧸ S) : ℕ) • 𝟙 C) hidx y
   rw [groupCohomology.map_id, map_id_nsmul, groupCohomology.map_id] at hres
-  have hres' : cor ((groupCohomology.map S.subtype (𝟙 (Rep.res S.subtype C)) n).hom y) = Fintype.card (H ⧸ S) • y := by
-    simpa using hres
+  have hres' : cor ((groupCohomology.map S.subtype (𝟙 (Rep.res S.subtype C)) n).hom y) = Fintype.card (H ⧸ S) • y := hres
 
   have e1 := congrArg cor hy'
   rw [map_zsmul, map_zsmul, hres', hproj] at e1

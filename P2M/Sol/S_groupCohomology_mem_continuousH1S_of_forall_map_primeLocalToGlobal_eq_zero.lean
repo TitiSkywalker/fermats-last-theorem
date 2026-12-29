@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Theorems.Thm_groupCohomology_eq_continuousH1S_of_forall_mem_iff
-import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_groupCohomology_eq_continuousH1S_of_forall_mem_iff
+public import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+public import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_mem_continuousH1S_of_forall_map_primeLocalToGlobal_eq_zero
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ lemma exists_inertia_coboundary
       c (primeLocalToGlobal q h) = M.ρ (primeLocalToGlobal q h) m - m := by
     intro h
     have := congr_fun hm h
-    simp [coe_mapCocycles₁ (x := c)] at this
+    simp at this
     exact this.symm
 
   set P : ValuationSubring (AlgebraicClosure ℚ) := primeLocalPlace q with hP

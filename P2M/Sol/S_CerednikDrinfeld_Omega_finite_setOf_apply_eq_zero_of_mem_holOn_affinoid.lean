@@ -1,9 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_openDisc_sdiff_of_mem_holOn
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_v_apply_eq_on_circle_of_mem_holOn
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_openDisc_sdiff_of_mem_holOn
+public import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_mem_holOn_affinoid
 
 set_option autoImplicit false
@@ -330,7 +333,7 @@ theorem finite_rim (hrk : ∀ x y : K, Valued.v x < 1 → y ≠ 0 → ∃ n : �
     exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hzζ hz₁ζ)
   refine (Z.finite_toSet.biUnion fun ζ _ => hAfin ζ).subset ?_
   rintro z ⟨hzt, hzT, hz0⟩
-  simp only [Set.mem_iUnion, Finset.mem_coe]
+  simp only [Set.mem_iUnion]
   by_contra hno
   push Not at hno
   have hZ' : ∀ ζ ∈ Z, v e ≤ v ((z : K) - ζ) := fun ζ hζ => by

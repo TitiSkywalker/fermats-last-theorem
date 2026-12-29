@@ -1,19 +1,24 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_exists_digits_eq_of_varpi_eq_verschiebung_level_two
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecialCartierModule_toGradedCartierModuleData
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_exists_digits_eq_of_varpi_eq_verschiebung_level_two
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecialCartierModule_toGradedCartierModuleData
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_digits_tangent_eq_and_fst_snd_eq_of_varpiEnd_eq_verschiebungInt_of_hasStructureConstants_dualNumber
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec
@@ -66,13 +71,13 @@ theorem fpr_algebra (p : ℕ) [Fact p.Prime] {κ : Type} [Field κ] [CharP κ p]
     TrivSqZeroExt.fst_smul, TrivSqZeroExt.snd_smul, DualNumber.fst_eps, DualNumber.snd_eps,
     TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_inl, TrivSqZeroExt.snd_inl, smul_eq_mul,
     MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, mul_zero, add_zero, zero_add,
-    mul_one, smul_zero] at e1 e2 e3 e4
+    mul_one] at e1 e2 e3 e4
   have hf : A01 ^ p * TrivSqZeroExt.fst δ₁ ^ p =
       TrivSqZeroExt.fst δ₀ ^ p - A10 ^ p * TrivSqZeroExt.fst δ₀ ^ (p ^ 2) := by
     have : A01 * TrivSqZeroExt.fst δ₁ = TrivSqZeroExt.fst δ₀ - A10 * TrivSqZeroExt.fst δ₀ ^ p := by
       linear_combination e1
     have h := congrArg (· ^ p) this
-    simp only [mul_pow, sub_pow_char, ← pow_mul, ← sq] at h
+    simp only [sub_pow_char, ← pow_mul, ← sq] at h
     linear_combination h
   constructor
   · linear_combination (-(A01 ^ p)) * e1 + (-(A01 ^ (p + 1))) * e2 + (A01 * A11) * hf
@@ -125,7 +130,7 @@ theorem teichmuller_smul_add_verschiebung_inj (D : GradedCartierModuleData p S j
       (∑ i : Fin 2, teichmuller p (Function.update (fun _ : Fin 2 => (0 : S)) l c₀ i) • γ i) + D.verschiebung y₀ := by
     intro c₀ y₀
     rw [sum_univ_fin2 l, Function.update_self, Function.update_of_ne (fin2_add_one_ne l)]
-    simp [map_zero]
+    simp
   have h1 := huniq (Function.update (fun _ : Fin 2 => (0 : S)) l c, y) (e c y)
   have h2 := huniq (Function.update (fun _ : Fin 2 => (0 : S)) l c', y') (h.trans (e c' y'))
   have h12 := h1.trans h2.symm
@@ -229,7 +234,7 @@ theorem solution
   have hnext : endAct X.varpiEnd (γ (i₀ + 1)) = WittVector.teichmuller p (A 0 i₁) • γ i₀ + verschiebungInt xnext := by
     rw [hi1, hh2, Fin.sum_univ_two, hxnext]
     simp only [Fin.val_zero, Fin.val_one, Function.iterate_zero, Function.iterate_one,
-      Function.iterate_succ, Function.comp_apply, id_eq, map_add]
+      Function.comp_apply, id_eq, map_add]
     rw [hp0i', hp1i', ← teichmuller_smul, ← teichmuller_smul]
     abel
   have hcritD : (X.toGradedCartierModuleData j hc).varpi (γ i₀) = (X.toGradedCartierModuleData j hc).verschiebung xi := hcrit

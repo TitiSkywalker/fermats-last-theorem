@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField IsDedekindDomain Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion

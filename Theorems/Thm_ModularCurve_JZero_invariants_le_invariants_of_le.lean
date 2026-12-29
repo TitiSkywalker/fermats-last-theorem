@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.KrullTopology
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZero_invariants_le_invariants_of_le
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Mathlib.Algebra.Ring.Action.Submonoid
+public import Mathlib.FieldTheory.KrullTopology
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZero_invariants_le_invariants_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.JZero.invariants_le_invariants_of_le (N : ℕ) [NeZero N]

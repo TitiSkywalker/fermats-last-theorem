@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
-import Theorems.Thm_IsLocalRing_forall_mem_upperRamificationGroup_iff_finsum_indicator_lt
-import Theorems.Thm_IsDiscreteValuationRing_exists_finsum_lowerRamificationGroup_indicator_eq_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
+public import Theorems.Thm_IsLocalRing_forall_mem_upperRamificationGroup_iff_finsum_indicator_lt
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finsum_lowerRamificationGroup_indicator_eq_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf
 
@@ -68,7 +73,7 @@ theorem maximalIdeal_eq_span {π : VA K v} (hπ : v.valuation K (π : K) = WithZ
     rw [Ideal.mem_span_singleton']
     have hx' : v.valuation K (x : K) ≤ WithZero.exp (-1 : ℤ) := by
       have := (lt_exp_iff_le_exp_sub_one (v.valuation K (x : K)) 0).1 (by rwa [WithZero.exp_zero])
-      simpa using this
+      exact this
     refine ⟨⟨(x : K) / π, (coe_mem_iff K v _).2 ?_⟩, ?_⟩
     · rw [map_div₀, hπ, div_le_one₀ (by rw [← hπ]; exact (Valuation.pos_iff _).2 (uniformizer_ne_zero hπ))]
       exact hx'
@@ -439,5 +444,4 @@ theorem solution
     (K : Type u) (M : Type v) [Field K] [NumberField K] [Field M] [NumberField M] [Algebra K M]
     [IsGalois K M] (ψ : (M ≃ₐ[K] M) →* ℂˣ) (v : HeightOneSpectrum (𝓞 K))
     (hram : ¬ ArtinL.Abelian.IsUnramifiedAt ψ v) :
-    (⌈ArtinL.Abelian.swanConductor ψ v⌉₊ : ℚ) = ArtinL.Abelian.swanConductor ψ v := by
-  exact ArtinL.Abelian.XB1.natCeil_swanConductor_eq' K M v ψ
+    (⌈ArtinL.Abelian.swanConductor ψ v⌉₊ : ℚ) = ArtinL.Abelian.swanConductor ψ v := ArtinL.Abelian.XB1.natCeil_swanConductor_eq' K M v ψ

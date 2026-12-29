@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_projMap_comp_projModelStrCR_of_isCoefficientHom
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X
@@ -21,5 +26,4 @@ theorem solution
     (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (W.map f)) ≤
       (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ)
     (hφc : IsCoefficientHom W f φ) :
-    Proj.map φ hφ ≫ projModelStrCR W = projModelStrCR (W.map f) ≫ Spec.map (CommRingCat.ofHom f) := by
-  exact (WeierstrassCurve.DrinfeldGlobal.isPullback_projMap_of_isCoefficientHom W f φ hφ hφc).w
+    Proj.map φ hφ ≫ projModelStrCR W = projModelStrCR (W.map f) ≫ Spec.map (CommRingCat.ofHom f) := (WeierstrassCurve.DrinfeldGlobal.isPullback_projMap_of_isCoefficientHom W f φ hφ hφc).w

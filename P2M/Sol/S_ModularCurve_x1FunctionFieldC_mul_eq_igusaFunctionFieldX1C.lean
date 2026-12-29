@@ -1,17 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_XOneP_gaussReduction_mem_igusaFunctionFieldX1C_and_surjective_x1_mul
-import Theorems.Thm_ModularCurve_adjoin_image_coeffMap_igusaFunctionFieldX1C_eq
-import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_x1FunctionField
-import Theorems.Thm_ValuationSubring_exists_ringHom_laurentSeries_residueField_of_forall_mem_iff_exists_powerSeries
-import Theorems.Thm_ModularCurve_mem_qExpFunctionFieldC_rat_iff_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_mem_laurentBaseChange_iff_exists_eq_sum_smul_coeffEmb
-import Theorems.Thm_ModularCurve_coeffEmb_jq_mem_laurentBaseChange_x1FunctionField
-import Theorems.Thm_ModularCurve_coeffEmb_jq_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Theorems.Thm_ModularCurve_XOneP_gaussReduction_mem_igusaFunctionFieldX1C_and_surjective_x1_mul
+public import Theorems.Thm_ModularCurve_adjoin_image_coeffMap_igusaFunctionFieldX1C_eq
+public import Theorems.Thm_ModularCurve_coeffEmb_jq_mem_laurentBaseChange_x1FunctionField
+public import Theorems.Thm_ModularCurve_coeffEmb_jq_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_x1FunctionFieldC_mul_eq_igusaFunctionFieldX1C
 attribute [-instance] AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin WeierstrassCurve.Affine.Point.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK
 attribute [-instance] AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub
@@ -59,7 +58,7 @@ theorem exists_eq_C_pow_mul_not_dvd (P : PowerSeries ℤ) (hP : P ≠ 0) :
   obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n P ≠ 0 := by
     by_contra h
     push Not at h
-    exact hP (PowerSeries.ext fun n => by simpa using h n)
+    exact hP (PowerSeries.ext fun n => h n)
   suffices H : ∀ (N : ℕ) (Q : PowerSeries ℤ), PowerSeries.coeff n Q ≠ 0 → (PowerSeries.coeff n Q).natAbs ≤ N →
       ∃ (a : ℕ) (Q₁ : PowerSeries ℤ), Q = PowerSeries.C ((p : ℤ) ^ a) * Q₁ ∧ ∃ m, ¬ (p : ℤ) ∣ PowerSeries.coeff m Q₁ from
     H _ P hn le_rfl
@@ -141,7 +140,7 @@ theorem exists_unit_natCast_eq_mul_pow (p : ℕ) [hp : Fact p.Prime] (z : A) (hz
   have hsplit : ∑ k ∈ Finset.Ico 0 (p + 1), π ^ k * (p.choose k : A) = 1 + ((p : A) * π + (p : A) * π * m + π ^ p) := by
     rw [Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < p + 1), Finset.sum_Ico_succ_top (by omega : 1 ≤ p),
       Finset.sum_eq_sum_Ico_succ_bot (by omega : 1 < p), hmid]
-    simp [Nat.choose_zero_right, Nat.choose_one_right, Nat.choose_self]
+    simp [Nat.choose_one_right, Nat.choose_self]
     ring
   have hkey : π * ((p : A) * (1 + m) + π ^ (p - 1)) = 0 := by
     have e : (p : A) * π + (p : A) * π * m + π ^ p = 0 := by linear_combination hsum - hsplit
@@ -434,7 +433,7 @@ theorem descent_Mp
       have hsplit : (p : L) ^ B = (p : L) ^ (B - bq i) * (p : L) ^ (bq i) := by
         rw [← pow_add, Nat.sub_add_cancel (hbB i)]
       rw [hsplit]
-      simp only [e, n, pow_add, pow_mul, mul_pow]
+      simp only [n, pow_add, pow_mul, mul_pow]
       rw [hpL]
       ring
     have hscalC := congrArg (HahnSeries.C (Γ := ℤ) (R := L)) hscal
@@ -665,13 +664,13 @@ theorem surj_Mp
     set x : PowerSeries A := pf.map (Int.castRingHom A) with hxdef
     set y : PowerSeries A := pg.map (Int.castRingHom A) with hydef
     have hxr : x.map (IsLocalRing.residue A) = pf.map (Int.castRingHom κ) := by
-      ext n; simp [hxdef, PowerSeries.coeff_map]
+      ext n; simp [hxdef]
     have hyr : y.map (IsLocalRing.residue A) = pg.map (Int.castRingHom κ) := by
-      ext n; simp [hydef, PowerSeries.coeff_map]
+      ext n; simp [hydef]
     have hxu : x.map (algebraMap A L) = pf.map (Int.castRingHom L) := by
-      ext n; simp [hxdef, PowerSeries.coeff_map]
+      ext n; simp [hxdef]
     have hyu : y.map (algebraMap A L) = pg.map (Int.castRingHom L) := by
-      ext n; simp [hydef, PowerSeries.coeff_map]
+      ext n; simp [hydef]
     have hredx : redA x = ModularCurve.intSeriesC κ pf := by rw [hred, hxr]; rfl
     have hredy : redA y = ModularCurve.intSeriesC κ pg := by rw [hred, hyr]; rfl
     have hy : y.map (IsLocalRing.residue A) ≠ 0 := by

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div_of_injective
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPReduction_exists_coeffMap_eq_of_mem_modularLocalized_of_monic
 set_option autoImplicit false
 
@@ -290,8 +295,7 @@ theorem solution
       (((P.coeff i).coeff n : A) : AlgebraicClosure ℚ))
   have hTP : (↑TP : Set (AlgebraicClosure ℚ)) ⊆ A := by
     intro c hc
-    simp only [TP, Finset.coe_biUnion, Finset.coe_image, Set.mem_iUnion, Set.mem_image,
-      Finset.mem_coe] at hc
+    simp only [TP, Finset.coe_biUnion, Finset.coe_image, Set.mem_iUnion, Finset.mem_coe] at hc
     obtain ⟨i, -, n, -, rfl⟩ := hc
     exact ((P.coeff i).coeff n).2
   have hTA : (↑(Tr ∪ Ts ∪ TP) : Set (AlgebraicClosure ℚ)) ⊆ A := by
@@ -339,8 +343,7 @@ theorem solution
     by_cases hn : n ∈ P.support
     · refine hsub Finset.subset_union_right (J3C1.eval₂_mem_genRing_j3 A N (P.coeff n) ?_)
       intro m hm
-      simp only [TP, Finset.coe_biUnion, Finset.coe_image, Set.mem_iUnion, Set.mem_image,
-        Finset.mem_coe]
+      simp only [TP, Finset.coe_biUnion, Finset.coe_image, Set.mem_iUnion, Finset.mem_coe]
       exact ⟨n, hn, m, hm, rfl⟩
     · rw [Polynomial.notMem_support_iff.mp hn, map_zero]
       exact ⟨0, map_zero _⟩

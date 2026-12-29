@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_injective_dual_continuousH2_archimedean
 
 set_option autoImplicit false
@@ -49,10 +53,10 @@ theorem exists_level_not_fixed :
     have := congrArg Complex.im hz.symm
     simp only [Complex.conj_im] at this
     linarith
-  have hre : (z * z).re = z.re * z.re := by simp [Complex.mul_re, him]
+  have hre : (z * z).re = z.re * z.re := by simp [him]
   rw [hz2] at hre
   simp only [Complex.neg_re, Complex.one_re] at hre
-  nlinarith [mul_self_nonneg z.re]
+  linarith [mul_self_nonneg z.re]
 
 theorem gen_ne_one : (archimedeanGen : Gc) ≠ 1 := by
   intro h
@@ -116,7 +120,7 @@ theorem groupCohomology.exists_injective_dual_continuousH2_archimedean_core (p :
         map_add' := fun f g => by
           simp only [ev, Submodule.coe_add, Pi.add_apply]; ring
         map_smul' := fun a f => by
-          simp only [ev, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring }
+          simp only [ev, Submodule.coe_smul, Pi.smul_apply, RingHom.id_apply]; ring }
     have hL : ∀ f : ↥(levelCocycles₂ archimedeanLoc (Mc p)),
         L f = (f : Gc × Gc → Mc p) (archimedeanGen, archimedeanGen) + (f : Gc × Gc → Mc p) (1, 1) := fun f => rfl
     have hLker : ∀ f : ↥(levelCocycles₂ archimedeanLoc (Mc p)),

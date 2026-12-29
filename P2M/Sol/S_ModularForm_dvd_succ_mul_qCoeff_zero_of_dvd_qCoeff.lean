@@ -1,19 +1,25 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
-import Theorems.Thm_ModularForm_levelOne_weight_fourteen_qCoeff_eq_zero
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_qCoeff_discriminant_prime_sq_eq_sq_sub_pow_eleven
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+public import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularForm_levelOne_weight_fourteen_qCoeff_eq_zero
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_qCoeff_discriminant_prime_sq_eq_sq_sub_pow_eleven
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_dvd_succ_mul_qCoeff_zero_of_dvd_qCoeff
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped ModularForm MatrixGroups
 
@@ -165,7 +171,7 @@ private lemma WF_mul_WF (p : ℕ) [Fact p.Prime] :
         Matrix.GeneralLinearGroup (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = Matrix.scalar (Fin 2) (-(p : ℝ)) from rfl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private lemma slash_scalar_two (c : ℝˣ) (g : UpperHalfPlane → ℂ) :
     g ∣[(2 : ℤ)] (Matrix.GeneralLinearGroup.scalar (Fin 2) c) = g := by
@@ -235,7 +241,7 @@ private lemma heckeDiag_mul_WF (p : ℕ) [Fact p.Prime] :
       = Matrix.scalar (Fin 2) (p : ℝ) from rfl,
     mapGL_S_coe, Matrix.scalar_apply, ← Matrix.smul_eq_diagonal_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, smul_eq_mul]
 
 private def alp (p : ℕ) : ModularForm.AtkinLehnerDatum p p :=
   ⟨1, (mul_one p).symm, 0, -1, by simp⟩
@@ -261,14 +267,14 @@ private lemma Tinv_mapGL_coe :
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
     RingHom.mapMatrix_apply, Tinv_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private lemma alGL_mul_Tinv (p : ℕ) [Fact p.Prime] :
     (alp p).alGL * Matrix.SpecialLinearGroup.mapGL ℝ Tinv = WF p := by
   apply Units.ext
   rw [Units.val_mul, alp_alGL_coe, Tinv_mapGL_coe, WF_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 section PrimeLevel
 
@@ -414,7 +420,7 @@ private lemma coe_mul_slash (F : ModularForm (CongruenceSubgroup.Gamma0 p) 2)
   refine (ModularForm.mul_slash 2 12 (WF p) ⇑F ⇑D).trans ?_
   rw [← coe_fricke 2 F, ← coe_fricke 12 D, det_WF, Nat.abs_cast]
   funext τ
-  simp only [Pi.smul_apply, Pi.mul_apply, Complex.real_smul, smul_eq_mul, Complex.ofReal_natCast]
+  simp only [Pi.smul_apply, Complex.real_smul, smul_eq_mul, Complex.ofReal_natCast]
 
 private lemma exists_Xw (F : ModularForm (CongruenceSubgroup.Gamma0 p) 2)
     (D : ModularForm (CongruenceSubgroup.Gamma0 p) 12) :

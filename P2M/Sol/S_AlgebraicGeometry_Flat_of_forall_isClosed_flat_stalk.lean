@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Flat_of_forall_isClosed_flat_stalk
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
       show (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x' trivial).hom) r =
         (X.presheaf.stalkSpecializes hsp).hom
           ((((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom) r)
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+      simp only [RingHom.comp_apply]
       exact (TopCat.Presheaf.germ_stalkSpecializes_apply X.presheaf (U := ⊤) (show x ∈ (⊤ : X.Opens) from trivial) hsp _).symm
     exact Module.Flat.trans R ↑(X.presheaf.stalk x) ↑(X.presheaf.stalk x')
 
@@ -67,7 +73,7 @@ theorem solution
     refine IsScalarTower.of_algebraMap_eq (fun r => ?_)
     show (((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x' trivial).hom) r =
       (f.stalkMap x').hom ((AlgebraicGeometry.StructureSheaf.toStalk R (f.base x')).hom r)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, AlgebraicGeometry.StructureSheaf.toStalk,
+    simp only [RingHom.comp_apply, AlgebraicGeometry.StructureSheaf.toStalk,
       Scheme.ΓSpecIso_inv]
     exact (Scheme.Hom.germ_stalkMap_apply f ⊤ x' trivial _).symm
   have hst : Module.Flat ↑((Spec (CommRingCat.of R)).presheaf.stalk (f.base x')) ↑(X.presheaf.stalk x') :=

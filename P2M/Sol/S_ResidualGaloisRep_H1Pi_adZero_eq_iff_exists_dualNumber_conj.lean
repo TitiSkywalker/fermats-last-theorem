@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Theorems.Thm_groupCohomology_dualLiftToCochain_sub_mem_oneCoboundaries_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Theorems.Thm_groupCohomology_dualLiftToCochain_sub_mem_oneCoboundaries_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_H1Pi_adZero_eq_iff_exists_dualNumber_conj
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem solution
     intro σ m
     rw [adjointRep_ρ_apply, ← map_inv]
     rfl
-  simp only [coboundaries₁, LinearMap.mem_range]
+  simp only [coboundaries₁]
   constructor
   · rintro ⟨m₀, hm₀⟩
     refine ⟨(m₀ : Module.End k ρbar.V), funext fun σ => ?_⟩

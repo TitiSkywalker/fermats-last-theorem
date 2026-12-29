@@ -1,5 +1,12 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset
 
 open scoped TensorProduct
@@ -42,7 +49,7 @@ lemma bijective_of_surjective_of_rankAtStalk (B P : Type) [CommRing B] [AddCommG
     rw [eq_bot_iff]
     intro x hx
     have := Subsingleton.elim (⟨x, hx⟩ : LinearMap.ker g) 0
-    simpa using congrArg Subtype.val this
+    exact congrArg Subtype.val this
   exact LinearMap.ker_eq_bot.mp hbot
 
 lemma subsingleton_tensor (R S T : Type) [CommRing R] [AddCommGroup S] [Module R S] [AddCommGroup T]
@@ -72,7 +79,7 @@ def U : Set (PrimeSpectrum A) :=
 lemma isOpen_U : IsOpen (U R x N) := (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl
 
 lemma mem_U {p : PrimeSpectrum A} : p ∈ U R x N ↔ ¬ Module.annihilator A (K R x N) ≤ p.asIdeal := by
-  simp [U, PrimeSpectrum.mem_zeroLocus]
+  simp [U]
 
 section baseChange
 
@@ -90,7 +97,7 @@ lemma span_tmul_eq_top_iff :
     have h1 : LinearMap.range (LinearMap.lTensor B (W R x N).subtype) =
         ((W R x N).baseChange B).restrictScalars A := by
       ext z
-      simp only [Submodule.baseChange, LinearMap.mem_range, Submodule.restrictScalars_mem]
+      simp only [Submodule.baseChange, Submodule.restrictScalars_mem]
       constructor
       · rintro ⟨y, rfl⟩; exact ⟨y, by rw [LinearMap.baseChange_eq_ltensor]⟩
       · rintro ⟨y, rfl⟩; exact ⟨y, by rw [LinearMap.baseChange_eq_ltensor]⟩

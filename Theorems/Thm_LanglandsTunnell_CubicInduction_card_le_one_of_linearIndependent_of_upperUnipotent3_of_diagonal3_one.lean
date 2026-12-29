@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_card_le_one_of_linearIndependent_of_upperUnipotent3_of_diagonal3_one
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_card_le_one_of_linearIndependent_of_upperUnipotent3_of_diagonal3_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
 set_option autoImplicit false

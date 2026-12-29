@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_Algebra_PointDerivations
-import Theorems.Thm_CerednikDrinfeld_QM_isTangentVector_specMap_fromSpec_iff_pointDerivations
-import Theorems.Thm_CerednikDrinfeld_QM_mul_eq_specMap_fromSpec_of_pointDerivations_add
-import Theorems.Thm_Algebra_PointDerivations_exists_linearEquiv_tensor_forall_map_eq_of_finiteType
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_Algebra_PointDerivations
+public import Theorems.Thm_CerednikDrinfeld_QM_isTangentVector_specMap_fromSpec_iff_pointDerivations
+public import Theorems.Thm_CerednikDrinfeld_QM_mul_eq_specMap_fromSpec_of_pointDerivations_add
+public import Theorems.Thm_Algebra_PointDerivations_exists_linearEquiv_tensor_forall_map_eq_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_pointDerivations_linearEquiv_tensor_of_isTangentVector
 attribute [-instance] AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited
 attribute [-simp] AlgebraicGeometry.TangentPoints.map_coe AlgebraicGeometry.SquareZero.basePoint_toBase_assoc AlgebraicGeometry.SquareZero.basePoint_toBase AlgebraicGeometry.SquareZero.basePoint_specMap AlgebraicGeometry.SquareZero.basePointOver_coe AlgebraicGeometry.SquareZero.specMap_toBase_assoc AlgebraicGeometry.SquareZero.specMapOver_coe AlgebraicGeometry.RelPicard.TrivialModDeformations.map_coe AlgebraicGeometry.SquareZero.specMap_toBase AlgebraicGeometry.SquareZero.basePoint_specMap_assoc AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.sizeOf_spec AlgebraicGeometry.RelPicard.RigidifiedLineBundle.mk.injEq
@@ -108,7 +113,7 @@ theorem solution
     have h2 := Spec.map_injective h1
     intro c
     have := congrArg (fun f : CommRingCat.of κ ⟶ CommRingCat.of κ => f.hom c) h2
-    simpa using this
+    exact this
   have hev : ev.comp (algebraMap κ Γ(X, U)) = RingHom.id κ := RingHom.ext hev'
 
   haveI hFT : Algebra.FiniteType κ Γ(X, U) := by
@@ -173,7 +178,7 @@ theorem solution
     intro M M' _ _ _ _ g y
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul a m => simp [TensorProduct.congr_tmul]
+    | tmul a m => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   refine ⟨fun M _ _ => (Ψ M).trans (TensorProduct.congr θE (LinearEquiv.refl κ M)), ?_, ?_⟩
   · intro M M' _ _ _ _ g δ

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_intervalIntegral_slash_vadd_eq_zero
 
 set_option autoImplicit false
@@ -21,8 +27,7 @@ theorem slash_vadd_natCast {n : ℕ} {k : ℤ} (f : ℍ → ℂ)
     (hf : ∀ ε : SL(2, ℤ), ε ∈ CongruenceSubgroup.Gamma1 n → f ∣[k] (ε : GL (Fin 2) ℝ) = f)
     (ρ : SL(2, ℤ)) (w : ℍ) :
     (f ∣[k] (ρ : GL (Fin 2) ℝ)) ((n : ℝ) +ᵥ w) = (f ∣[k] (ρ : GL (Fin 2) ℝ)) w := by
-  have hT : ModularGroup.T ^ (n : ℤ) ∈ CongruenceSubgroup.Gamma n := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (n : ℤ) (n : ℤ) dvd_rfl
+  have hT : ModularGroup.T ^ (n : ℤ) ∈ CongruenceSubgroup.Gamma n := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (n : ℤ) (n : ℤ) dvd_rfl
   have hκ : ρ * ModularGroup.T ^ (n : ℤ) * ρ⁻¹ ∈ CongruenceSubgroup.Gamma1 n :=
     gamma_le_gamma1_of_level n ((CongruenceSubgroup.Gamma_normal n).conj_mem _ hT ρ)
   have hfκ : f ∣[k] (ρ * ModularGroup.T ^ (n : ℤ) * ρ⁻¹) = f := hf _ hκ

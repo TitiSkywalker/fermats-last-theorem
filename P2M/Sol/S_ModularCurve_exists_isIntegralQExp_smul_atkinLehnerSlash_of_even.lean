@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0_of_dvd
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isIntegralQExp_smul_atkinLehnerSlash_of_even
 
 set_option autoImplicit false
@@ -71,9 +76,9 @@ abbrev ΓSL (M ℓ : ℕ) : Subgroup SL(2, ℤ) := Gamma1 M ⊓ Gamma0 (M * ℓ)
 abbrev Γ' (M ℓ : ℕ) : Subgroup (GL (Fin 2) ℝ) := ((ΓSL M ℓ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
 theorem T_mem : ModularGroup.T ∈ ΓSL M ℓ := by
-  refine Subgroup.mem_inf.mpr ⟨by simp [Gamma1_mem, ModularGroup.T], ?_⟩
+  refine Subgroup.mem_inf.mpr ⟨by simp [ModularGroup.T], ?_⟩
   rw [Gamma0_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem one_mem_strictPeriods' : (1 : ℝ) ∈ (Γ' M ℓ).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem T_mem]
@@ -92,12 +97,12 @@ theorem det_conjMat (δ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ δ 1 0) : (conjMat �
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (ℓ : ℤ) 0 with h0 | h0
-  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (ℓ : ℤ) * c / ℓ = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -147,13 +152,13 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ δ 1 0) (h�
     rw [hc]; exact Int.mul_ediv_cancel_left _ hℓ'
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hℓ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
+    simp [Matrix.mul_apply, h10, hc] <;> ring
 
 theorem conj_apply_10 (γ z : SL(2, ℤ)) :
     (γ * z * γ⁻¹) 1 0 = γ 1 0 * z 0 0 * γ 1 1 + γ 1 1 * z 1 0 * γ 1 1
       - γ 1 0 * z 0 1 * γ 1 0 - γ 1 1 * z 1 1 * γ 1 0 := by
   rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 theorem conj_mem_Gamma1 {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hA : A ∈ Gamma1 M) :
@@ -198,7 +203,7 @@ theorem le_conj_al (hℓ : ℓ ≠ 0) : Γ' M ℓ ≤ ConjAct.toConjAct (alGL γ
     ConjAct.toConjAct_smul]
   refine ⟨_, alConj_mem γ hγ hγℓ hδ1 hδ0 hℓ, ?_⟩
   rw [map_mul, map_mul, map_inv, ← heckeDiag_mul_mul_inv (dvd_of_mem_Gamma0_mul hδ0) hℓ]
-  simp only [alGL, _root_.mul_inv_rev, mul_assoc]
+  simp only [_root_.mul_inv_rev, mul_assoc]
 
 variable [NeZero ℓ]
 
@@ -267,17 +272,17 @@ theorem conj_T_pow_mem : γ * ModularGroup.T ^ (ℓ : ℤ) * γ⁻¹ ∈ ΓSL M 
   have h00 : (γ * ModularGroup.T ^ (ℓ : ℤ) * γ⁻¹) 0 0 = 1 - γ 0 0 * γ 1 0 * ℓ := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     linear_combination hdet
   have h11 : (γ * ModularGroup.T ^ (ℓ : ℤ) * γ⁻¹) 1 1 = 1 + γ 0 0 * γ 1 0 * ℓ := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     linear_combination hdet
   have h10 : (γ * ModularGroup.T ^ (ℓ : ℤ) * γ⁻¹) 1 0 = -(γ 1 0 * γ 1 0 * ℓ) := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
     simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
     ring
   refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
   · rw [Gamma1_mem, h00, h11, h10, hr]
@@ -300,7 +305,7 @@ theorem natCast_mem_strictPeriods_conj :
     ext i j
     rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
       ModularGroup.coe_T_zpow]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply]
+    fin_cases i <;> fin_cases j <;> simp
   rw [map_mul, map_mul, map_inv, hT]
 
 omit [NeZero ℓ] in
@@ -390,7 +395,7 @@ theorem isRat_slash_mul (f : ModularForm (Γ' M ℓ) k) (m : ℕ) {kE : ℤ} (E 
       exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hg)
     rw [h2] at h1
     have h3 : G τ * Δ τ ^ m = f τ * E τ := by
-      have := congrFun hGΔ τ; (simp only [Pi.mul_apply, Pi.pow_apply] at this; exact this)
+      have := congrFun hGΔ τ; (simp only [Pi.mul_apply] at this; exact this)
     exact mul_right_cancel₀ (hΔ τ) (h1.trans h3.symm)
 
   have hbd : ∀ α : SL(2, ℤ), IsBoundedAtImInfty ((fun τ => G (α • τ)) * Δ ^ m) := by
@@ -461,14 +466,14 @@ theorem exists_weights (hk : Even k) : ∃ (m a b : ℕ), k + (a * 4 + b * 6 : �
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 3 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 0, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
   · set q : ℤ := j / 2 with hq
     have hjq : j = 2 * q + 1 := by omega
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 1 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 1, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
 
 end Weight
@@ -485,7 +490,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 theorem qParam_heckeDiag_smul (τ : ℍ) :
@@ -502,7 +507,7 @@ theorem qExpansion_coeff_comp_heckeDiag {Φ Ψ : ℍ → ℂ} (hper : Periodic (
     (hΨ : ∀ τ, Ψ τ = Φ (ModularForm.heckeDiagMatrix ℓ • τ)) (hΨan : AnalyticAt ℂ (cuspFunction 1 Ψ) 0)
     (n : ℕ) : (qExpansion 1 Ψ).coeff n = (qExpansion ℓ Φ).coeff n := by
   have hℓpos : (0 : ℝ) < ℓ := Nat.cast_pos.mpr (NeZero.pos ℓ)
-  have hper' : Periodic (Φ ∘ ofComplex) ((ℓ : ℝ) : ℂ) := by simpa using hper
+  have hper' : Periodic (Φ ∘ ofComplex) ((ℓ : ℝ) : ℂ) := hper
   have hsum : ∀ τ : ℍ, HasSum (fun m => (qExpansion ℓ Φ).coeff m • Periodic.qParam 1 τ ^ m) (Ψ τ) := by
     intro τ
     have := hasSum_qExpansion hℓpos hper' hhol hbd (ModularForm.heckeDiagMatrix ℓ • τ)

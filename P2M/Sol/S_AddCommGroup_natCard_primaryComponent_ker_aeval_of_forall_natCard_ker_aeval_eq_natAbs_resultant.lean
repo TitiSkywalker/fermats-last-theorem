@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_natCard_primaryComponent_ker_aeval_of_forall_natCard_ker_aeval_eq_natAbs_resultant
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem natCard_primaryComponent_eq_pow :
       have h1 : addOrderOf x ∣ ℓ ^ m := by
         rw [addOrderOf_dvd_iff_nsmul_eq_zero]
         apply Subtype.ext
-        simpa using hm
+        exact hm
       rw [hx] at h1
       have := (Nat.prime_dvd_prime_iff_eq hrp hℓ.out).mp (hrp.dvd_of_dvd_pow h1)
       exact hr this.symm
@@ -86,7 +92,7 @@ theorem pow_factorization_smul_eq_zero (x : H) (hx : x ∈ AddCommGroup.primaryC
   rw [natCard_primaryComponent ℓ] at h1
   have h2 := addOrderOf_dvd_iff_nsmul_eq_zero.mp h1
   have h3 := congr_arg Subtype.val h2
-  simpa using h3
+  exact h3
 
 def torsN (H : Type*) [AddCommGroup H] (N : ℕ) : AddSubgroup H where
   carrier := {x | N • x = 0}
@@ -426,7 +432,7 @@ theorem clause_one (hℓR : (ℓ : R) ≠ 0)
   · have hG1 : G = 1 := (Polynomial.Monic.natDegree_eq_zero hG).mp hG0
     subst hG1
     rw [resultant_one_left]
-    simp only [Int.natAbs_one, Nat.factorization_one, Finsupp.coe_zero, Pi.zero_apply, pow_zero]
+    simp only [Int.natAbs_one, Nat.factorization_one, Finsupp.coe_zero, pow_zero]
     haveI : Subsingleton (kerG T (1 : ℤ[X])) := by
       rw [kerG_one]; infer_instance
     exact Nat.card_unique

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isSectionBasis_of_isSectionBasisOn_pullback_id
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
       (Scheme.Modules.pushforward (𝟙 X)).map e = (Scheme.Modules.pushforwardId X).inv.app M := by
     have h0 := Scheme.Modules.conjugateEquiv_pullbackId_hom X
     have := congrArg (fun (t : 𝟭 _ ⟶ _) => t.app M) h0
-    simpa [CategoryTheory.conjugateEquiv_apply_app] using this
+    simpa using this
   have key : ∀ s : Γ(M, ⊤), (Scheme.Modules.Hom.app e ⊤).hom (Scheme.Modules.pullbackLocalSection (𝟙 X) s) = s := by
     intro s
     have h1 := congrArg (fun t => (Scheme.Modules.Hom.app t ⊤).hom s) hcomp

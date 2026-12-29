@@ -1,33 +1,19 @@
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isGradedS_and_isGradedSbar_and_isGradedPhiS_awayHom
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsHomogeneousVBasis_tangent_mem_and_existsUnique_smul_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_linearPart_varpi_mulVec_tangent_eq_smul_of_hasStructureConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_smul_rigidNum_map_node_single_eq_smul_baseChange_of_rigidNum_single_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isCanonicalLMap_toGradedCartierModuleData
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCanonicalLMap_apply_eq_nMk_of_charP
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_CritChart_isCritical_map_zero_of_lieZero_le_ker_lieVarpi
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_CritChart_isCritical_map_one_of_lieOne_le_ker_lieVarpi
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isGradedS_and_isGradedSbar_and_isGradedPhiS_awayHom
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsHomogeneousVBasis_tangent_mem_and_existsUnique_smul_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_linearPart_varpi_mulVec_tangent_eq_smul_of_hasStructureConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_smul_rigidNum_map_node_single_eq_smul_baseChange_of_rigidNum_single_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isCanonicalLMap_toGradedCartierModuleData
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCanonicalLMap_apply_eq_nMk_of_charP
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_CritChart_isCritical_map_zero_of_lieZero_le_ker_lieVarpi
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_CritChart_isCritical_map_one_of_lieOne_le_ker_lieVarpi
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_isEtaSection_zero_tangent_eq_neg_mul_map_node_of_rigidNum_single_eq
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt
@@ -193,7 +179,7 @@ theorem solution
   have hPiV : ∀ i : Fin 2, endAct (((Rigidified.mk (Φ := Φ) (X.map f₀) m (ρ₀.map (Ideal.Quotient.mk (pIdeal p (WittVector p k ⧸ pIdeal p (WittVector p k)))))).map y₀).XS (Rigidified.awayHom (1 : Ω))).varpiEnd (baseChange (Rigidified.awayHom (1 : Ω)) (baseChange y₀ (baseChange f₀ (γ i)))) = verschiebungInt (baseChange (Rigidified.awayHom (1 : Ω)) (baseChange y₀ (baseChange f₀ (γ i)))) := by
     have h := FormalODModule.endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
       p (Rigidified.jS ι (y₀.comp (Ideal.Quotient.mk (pIdeal p (WittVector p k)))) (Rigidified.awayHom (1 : Ω))) (0 : (Rigidified.Baway (1 : Ω))) 0 (mul_zero _) (((Rigidified.mk (Φ := Φ) (X.map f₀) m (ρ₀.map (Ideal.Quotient.mk (pIdeal p (WittVector p k ⧸ pIdeal p (WittVector p k)))))).map y₀).XS (Rigidified.awayHom (1 : Ω))) (fun i => baseChange (Rigidified.awayHom (1 : Ω)) (baseChange y₀ (baseChange f₀ (γ i)))) hγS hγaS
-    simp only [zero_pow hp0, map_zero, sub_self, zero_smul, zero_add] at h
+    simp only [zero_pow hp0, sub_self, zero_smul, zero_add] at h
     intro i
     fin_cases i
     · exact h.1
@@ -234,7 +220,7 @@ theorem solution
   have hred : ∀ i : Fin 2, ((Rigidified.mk (Φ := Φ) (X.map f₀) m (ρ₀.map (Ideal.Quotient.mk (pIdeal p (WittVector p k ⧸ pIdeal p (WittVector p k)))))).map y₀).redC (Rigidified.awayHom (1 : Ω)) (baseChange (Rigidified.awayHom (1 : Ω)) (baseChange y₀ (baseChange f₀ (γ i)))) = (baseChange (reduceMap (Rigidified.awayHom (1 : Ω))) (baseChange (Ideal.Quotient.mk (pIdeal p Ω)) (baseChange y₀ (baseChange f₀ (γ i))))) := by
     intro i
     refine MvFormalGroup.CartierModule.ext (funext fun j => ?_)
-    simp only [Rigidified.redC, MvFormalGroup.CartierModule.baseChange,
+    simp only [MvFormalGroup.CartierModule.baseChange,
       MvFormalGroup.CartierModule.toPowerSeries_baseChangeEq]
     rw [MvPowerSeries.map_map, MvPowerSeries.map_map]
     rfl
@@ -262,7 +248,7 @@ theorem solution
     rw [pow_zero, one_smul]
     by_cases h : i = j
     · subst h; simp
-    · simp [Pi.single_apply, h]
+    · simp [h]
 
   haveI : Nontrivial (Rigidified.Baway (1 : Ω)) := hinjA.nontrivial
   have hne : ∃ j : Fin 2, tangent (baseChange (Rigidified.awayHom (1 : Ω)) (baseChange y₀ (baseChange f₀ (γ 0)))) j ≠ 0 := by

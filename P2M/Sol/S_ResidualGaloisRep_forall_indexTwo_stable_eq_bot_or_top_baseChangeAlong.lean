@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_forall_indexTwo_stable_eq_bot_or_top_baseChangeAlong
 
 set_option autoImplicit false

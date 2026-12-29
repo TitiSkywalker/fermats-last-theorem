@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_evalFun_mul
 
 open AlgebraicCurve

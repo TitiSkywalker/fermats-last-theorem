@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_whittaker_ode_neg_weight_eq_zero_of_tendsto_zero_of_mellinConvergent
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem real_core (u u' Q : ℝ → ℝ)
   have hsq : ∀ y : ℝ, 0 < y → HasDerivAt (fun y => u y ^ 2) (2 * E y) y := by
     intro y hy
     have := (hu y hy).pow 2
-    simp [hE, pow_succ, mul_comm, mul_assoc, mul_left_comm] at this ⊢
+    simp [hE, mul_comm, mul_assoc, mul_left_comm] at this ⊢
     exact this
   by_cases hpos : ∃ y₀ : ℝ, 0 < y₀ ∧ 0 < E y₀
   ·
@@ -152,7 +158,7 @@ theorem solution
       have hmul : L (deriv (deriv f) t) = Q t * L (f t) := by
         rw [hf'' t ht]
         rcases hL with rfl | rfl
-        · simp [Complex.re_ofReal_mul]
+        · simp
         · simp [Complex.im_ofReal_mul]
       rcases hL with rfl | rfl
       · simpa [hmul] using hasDerivAt_re_comp (hd2 t ht)
@@ -174,7 +180,7 @@ theorem solution
       · exact Complex.abs_re_le_norm (f t)
       · exact Complex.abs_im_le_norm (f t)
   apply Complex.ext
-  · simpa using key Complex.re (Or.inl rfl) y hy
-  · simpa using key Complex.im (Or.inr rfl) y hy
+  · exact key Complex.re (Or.inl rfl) y hy
+  · exact key Complex.im (Or.inr rfl) y hy
 
 end

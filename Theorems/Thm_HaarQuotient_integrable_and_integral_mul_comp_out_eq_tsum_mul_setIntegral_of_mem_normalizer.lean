@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import P2M.Util
-import P2M.Sol.S_HaarQuotient_integrable_and_integral_mul_comp_out_eq_tsum_mul_setIntegral_of_mem_normalizer
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+public import P2M.Sol.S_HaarQuotient_integrable_and_integral_mul_comp_out_eq_tsum_mul_setIntegral_of_mem_normalizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

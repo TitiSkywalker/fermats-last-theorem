@@ -1,12 +1,16 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_isTwistedSectionFnOn_indicator_semiLocalIntegralSet_of_isTwistedSectionFnOn_baseChange_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_isMulRightInvariant_arch_and_place_of_isMulRightInvariant_of_integral_twistedCentralizer_eq_mul_prod
-import Theorems.Thm_AutomorphicForm_isTwistedSectionFnOn_baseChange_indicator_prod_of_forall_isTwistedSectionFnOn
-import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
-import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_isTwistedSectionFnOn_indicator_semiLocalIntegralSet_of_isTwistedSectionFnOn_baseChange_of_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_isMulRightInvariant_arch_and_place_of_isMulRightInvariant_of_integral_twistedCentralizer_eq_mul_prod
+public import Theorems.Thm_AutomorphicForm_isTwistedSectionFnOn_baseChange_indicator_prod_of_forall_isTwistedSectionFnOn
+public import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
+public import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization_of_isMulRightInvariant
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -144,7 +148,7 @@ theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
     (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
   ext x
   simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
+    semiLocalIntegers]
 
 theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
     (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
@@ -331,7 +335,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
@@ -938,7 +942,7 @@ theorem euler (I : ℂ) (hI : IsTwistedOrbitalIntegralOn K L (AdeleRing (𝓞 K)
           intro y hy
           apply hE
           rw [Set.mem_setOf_eq, φSp_of_not_mem S φS (fun h => hv₀ (hSS₀ h))] at hy
-          simpa [Set.indicator_apply_ne_zero] using hy
+          simpa using hy
         obtain ⟨wv, hwv⟩ := exists_local_sectionFn σ δ τf v (φSp S φS v) C hC hE'
         exact ⟨wv, fun _ => hwv⟩
     · exact ⟨fun _ => 0, fun h => absurd h hv⟩

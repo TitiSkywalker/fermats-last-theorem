@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_atkinLehnerOp_iDegL_jDegL_five_identities_of_prime
+module
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_atkinLehnerOp_iDegL_jDegL_five_identities_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 

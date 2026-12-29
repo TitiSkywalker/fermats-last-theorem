@@ -1,14 +1,20 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_eq_of_forall_point_toAlgHom_apply_eq
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 

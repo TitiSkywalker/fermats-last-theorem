@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_unit_hom_tensor_ne_zero
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -143,7 +148,7 @@ theorem app_eq_zero_of_le {X : Scheme} {𝓛 : X.Modules} (s : 𝟙_ X.Modules �
     obtain ⟨w, hw⟩ := hunit
     rw [← hw] at h2
     have := congrArg (fun m => (↑w⁻¹ : Γ(X, V)) • m) h2
-    simpa [← mul_smul, smul_zero] using this
+    simpa [smul_zero] using this
   have key : ∀ y : Γ(X, V), (s.app V) y = 0 := by
     intro y
     have : (s.app V) y = y • (s.app V) (1 : Γ(X, V)) := by

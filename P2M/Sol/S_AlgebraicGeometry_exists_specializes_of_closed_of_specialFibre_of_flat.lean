@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat
 
 set_option autoImplicit false
@@ -20,10 +26,10 @@ theorem eq_bot_of_lt_of_mem_minimalPrimes_span_singleton (a : R) (Q : Ideal R) [
     P = ⊥ := by
   have h1 : Q.height ≤ 1 :=
     Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes (Ideal.span {a}) Q hmin
-  have h1' : Q.height ≤ ((1 : ℕ) : ℕ∞) := by simpa using h1
+  have h1' : Q.height ≤ ((1 : ℕ) : ℕ∞) := h1
   have h2 : P.height < ((1 : ℕ) : ℕ∞) := Ideal.height_le_iff.mp h1' P ‹_› hlt
   have h3 : P.height = 0 := by
-    have : P.height < 1 := by simpa using h2
+    have : P.height < 1 := h2
     exact ENat.lt_one_iff_eq_zero.mp this
   have h4 : P ∈ minimalPrimes R := Ideal.height_eq_zero_iff.mp h3
   exact le_bot_iff.mp (h4.2 ⟨Ideal.isPrime_bot, bot_le⟩ bot_le)
@@ -61,7 +67,7 @@ theorem false_of_mem_forall_prime_of_lt_of_lt (ϖ : R) (hϖ : ϖ ≠ 0)
   have hx0 : x ≠ 0 := by
     rintro rfl
     apply hxU
-    simp only [Set.mem_iUnion, SetLike.mem_coe]
+    simp only [Set.mem_iUnion]
     exact ⟨J₀, hJ₀', Submodule.zero_mem J₀⟩
 
   obtain ⟨Q₁, hQ₁min, hQ₁Q⟩ :=
@@ -84,7 +90,7 @@ theorem false_of_mem_forall_prime_of_lt_of_lt (ϖ : R) (hϖ : ϖ ≠ 0)
     · exact h
     · exact absurd (eq_bot_of_lt_of_mem_minimalPrimes_span_singleton x Q₁ hQ₁min J hlt) hJne
   apply hxU
-  simp only [Set.mem_iUnion, SetLike.mem_coe]
+  simp only [Set.mem_iUnion]
   exact ⟨J, hfin.mem_toFinset.mpr hJmin, hJQ₁eq ▸ hxQ₁⟩
 
 end LocalAlgebra
@@ -105,7 +111,7 @@ theorem isOpen_singleton_of_forall_specializes [NoetherianSpace Z] [QuasiSober Z
     exact hCfin.isClosed_biUnion fun c hc => isClosed_of_mem_irreducibleComponents c hc.1
   have hpC : ({p} : Set Z) = Cᶜ := by
     ext z
-    simp only [Set.mem_singleton_iff, Set.mem_compl_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro rfl hz
       obtain ⟨c, ⟨-, hpc⟩, hzc⟩ := Set.mem_sUnion.mp hz
@@ -229,7 +235,7 @@ theorem solution
       intro q
       have : ι q ∈ Set.range ι := Set.mem_range_self q
       rw [Scheme.Hom.range_fiberι] at this
-      simpa using this
+      exact this
     have hp : ι (f.asFiber x₀) = x₀ := Scheme.Hom.fiberι_asFiber f x₀
     apply isOpen_singleton_of_forall_specializes
     · intro q hq
@@ -267,7 +273,7 @@ theorem solution
 
     have hx'mem : x' ∈ Set.range ι := by
       rw [Scheme.Hom.range_fiberι]
-      simpa using hx'
+      exact hx'
     obtain ⟨q, hq⟩ := hx'mem
     have hsp : f.asFiber ξ ⤳ q := by
       rw [← hιemb.specializes_iff, hp, hq]

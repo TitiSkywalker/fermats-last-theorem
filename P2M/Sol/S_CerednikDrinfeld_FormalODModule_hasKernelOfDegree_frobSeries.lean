@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_finite_and_projective_kerAlgebra_of_X_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_finite_and_projective_kerAlgebra_of_X_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -20,7 +25,7 @@ theorem finite_and_finrank_quotient_span_X_pow (k : Type) [Field k] (m : ℕ) :
   set I : Ideal (MvPowerSeries (Fin 2) k) := Ideal.span (Set.range fun i : Fin 2 => (X i : MvPowerSeries (Fin 2) k) ^ m) with hI
   have hIpair : I = Ideal.span {(X 0 : MvPowerSeries (Fin 2) k) ^ m, (X 1 : MvPowerSeries (Fin 2) k) ^ m} := by
     rw [hI]; congr 1; ext f
-    simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff, Fin.exists_fin_two]
+    simp only [Set.mem_range, Set.mem_insert_iff, Fin.exists_fin_two]
     constructor
     · rintro (h | h) <;> [exact Or.inl h.symm; exact Or.inr h.symm]
     · rintro (h | h) <;> [exact Or.inl h.symm; exact Or.inr h.symm]

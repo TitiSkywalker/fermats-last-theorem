@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isClosedImmersion_and_isProper_and_smooth_of_isPullback_specMap_of_surjective_of_isNilpotent_ker
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem surjective_specMap_of_surjective_of_isNilpotent_ker
       refine ⟨n, ?_⟩
       have : x ^ n ∈ RingHom.ker π ^ n := Ideal.pow_mem_pow hx n
       rw [hn] at this
-      simpa using this
+      exact this
   exact ⟨hhom.surjective⟩
 
 theorem gamma0 {P B' : Type} [CommRing P] [CommRing B'] (π : P →+* B')
@@ -183,7 +189,7 @@ theorem isSeparated_of_isSeparated_comp_of_surjective {X X' S : Scheme.{0}} (k :
   have hμs : Surjective μ := MorphismProperty.pullbackMap (P := @Surjective) ‹_› ‹_› rfl rfl
   have hcomm : k ≫ pullback.diagonal f = pullback.diagonal (k ≫ f) ≫ μ := by
     apply pullback.hom_ext <;>
-      simp only [μ, pullback.diagonal, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_snd,
+      simp only [μ, pullback.diagonal, Category.assoc, pullback.lift_fst, pullback.lift_snd,
         pullback.lift_fst_assoc, pullback.lift_snd_assoc, Category.comp_id, Category.id_comp]
   have hrange : Set.range (pullback.diagonal f).base = μ.base '' Set.range (pullback.diagonal (k ≫ f)).base := by
     have h1 : Set.range (pullback.diagonal f).base = Set.range (k ≫ pullback.diagonal f).base := by

@@ -1,35 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementDatum_mem_principalSeries2_and_support
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementDatum_mem_principalSeries2_and_support
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_finset_pureTensor_godementDatum
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -95,7 +89,7 @@ def boxV (n : ℕ) (X₀ : Mx) : Set (F × F) :=
 
 theorem mem_coset_iff (n : ℕ) (X₀ X : Mx) :
     X ∈ coset p n X₀ ↔ (Matrix.of fun a b => X a (Fin.castSucc b)) ∈ boxU p n X₀ ∧ (X 0 2, X 1 2) ∈ boxV p n X₀ := by
-  simp only [coset, ball, boxU, boxV, Set.mem_setOf_eq, Matrix.of_apply]
+  simp only [ball, boxU, boxV, Set.mem_setOf_eq, Matrix.of_apply]
   constructor
   · intro h
     exact ⟨fun i j => h i _, h 0 2, h 1 2⟩
@@ -299,7 +293,7 @@ theorem solution
       rw [mem_coset_iff] at hX
       push Not at hX
       by_cases hU : (Matrix.of fun a b => X a (Fin.castSucc b)) ∈ boxU p n (Xr i)
-      · simp [φ₁, φ₂, Set.indicator_of_notMem (hX hU)]
+      · simp [φ₂, Set.indicator_of_notMem (hX hU)]
       · simp [φ₁, Set.indicator_of_notMem hU]
   refine ⟨m, φ₁, φ₂, φ, ?_, ?_, ?_, ?_, ?_⟩
   · intro i

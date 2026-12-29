@@ -1,6 +1,12 @@
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
+module
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_IsFiniteOrderHeckeChar_exists_admitsModulus
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem isOpen_ker_of_continuous_of_isOfFinOrder {G : Type*} [Group G] [Topologi
     exact hz.1
   have hker : (f.ker : Set G) = (fun u : G => ((f u : ℂ))) ⁻¹' Sᶜ := by
     ext u
-    simp only [SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_preimage, Set.mem_compl_iff, hS_def,
+    simp only [SetLike.mem_coe, Set.mem_preimage, Set.mem_compl_iff, hS_def,
       Set.mem_setOf_eq, not_and, not_not]
     constructor
     · intro h _

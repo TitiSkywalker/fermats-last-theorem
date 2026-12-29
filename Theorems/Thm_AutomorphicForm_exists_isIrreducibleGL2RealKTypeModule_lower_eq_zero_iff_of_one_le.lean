@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_isIrreducibleGL2RealKTypeModule_lower_eq_zero_iff_of_one_le
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_isIrreducibleGL2RealKTypeModule_lower_eq_zero_iff_of_one_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

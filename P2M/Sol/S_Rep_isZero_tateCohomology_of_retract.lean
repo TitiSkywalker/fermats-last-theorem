@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Theorems.Thm_Rep_tateMap_id
-import Theorems.Thm_Rep_tateMap_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Theorems.Thm_Rep_tateMap_id
+public import Theorems.Thm_Rep_tateMap_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_of_retract
 
 set_option autoImplicit false

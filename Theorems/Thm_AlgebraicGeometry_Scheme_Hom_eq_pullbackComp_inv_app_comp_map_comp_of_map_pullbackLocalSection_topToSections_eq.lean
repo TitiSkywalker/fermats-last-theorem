@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_eq_pullbackComp_inv_app_comp_map_comp_of_map_pullbackLocalSection_topToSections_eq
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Hom_eq_pullbackComp_inv_app_comp_map_comp_of_map_pullbackLocalSection_topToSections_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

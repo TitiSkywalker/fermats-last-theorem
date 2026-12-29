@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_LocalWeightedOrbital_exists_isCompact_forall_halfWeighted_ne_zero_mem_and_forall_exists_nhds_halfWeighted_eq_of_isLocalTestFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -24,7 +27,7 @@ variable (K : Type) [Field K] [NumberField K] (v : IsDedekindDomain.HeightOneSpe
 theorem scalar_mul_comm (u : (v.adicCompletion K)ˣ) (g : GL (Fin 2) (v.adicCompletion K)) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) u * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
   refine Units.ext ?_
-  simp only [Matrix.GeneralLinearGroup.scalar, Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, Matrix.scalar_apply]
   exact (Matrix.scalar_commute (u : (v.adicCompletion K)) (fun _ => Commute.all _ _) _).eq
 
@@ -39,10 +42,10 @@ theorem diag_mul_unipotent (a t a' t' : (v.adicCompletion K)ˣ) (x : (v.adicComp
   have ht' : (t' : (v.adicCompletion K)) ≠ 0 := t'.ne_zero
   simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe,
     Matrix.GeneralLinearGroup.scalar, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe,
-    Units.val_inv_eq_inv_val, mul_inv, inv_inv, Units.val_one]
+    Units.val_inv_eq_inv_val, inv_inv, Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.one_apply] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Matrix.scalar_apply, Matrix.one_apply] <;> field_simp <;> ring
 
 theorem arg_eq (k : GL (Fin 2) (v.adicCompletion K)) (a t a' t' : (v.adicCompletion K)ˣ) (x : (v.adicCompletion K)) :
     AutomorphicForm.LocalWeightedOrbital.arg k a' (a' * t') x =
@@ -195,7 +198,7 @@ theorem solution
         (isClosed_le continuous_const continuous_norm).inter (isClosed_le continuous_norm continuous_const)
       exact Metric.isCompact_of_isClosed_isBounded hcl
         ((Metric.isBounded_closedBall (x := (0 : (v.adicCompletion K))) (r := R)).subset fun x hx => by
-          simpa [Metric.mem_closedBall, dist_zero_right] using hx.2)
+          simpa [dist_zero_right] using hx.2)
     refine ⟨((Units.val : (v.adicCompletion K)ˣ → (v.adicCompletion K)) ⁻¹' A₁) ×ˢ ((Units.val : (v.adicCompletion K)ˣ → (v.adicCompletion K)) ⁻¹' A₂),
       (hann _ _ (div_pos hd hB0)).prod (hann _ _ (div_pos hd (pow_pos hB0 2))), fun a t hne => ?_⟩
 
@@ -216,11 +219,11 @@ theorem solution
       show k * (k⁻¹ * (diagUnits2 a (a * t) * AutomorphicForm.unipotentGL2 x) * k) * k⁻¹ = _
       group
     have h00 : ((diagUnits2 a (a * t) * AutomorphicForm.unipotentGL2 x : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 = (a : (v.adicCompletion K)) := by
-      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply]
     have h11 : ((diagUnits2 a (a * t) * AutomorphicForm.unipotentGL2 x : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 = (a : (v.adicCompletion K)) * (t : (v.adicCompletion K)) := by
-      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
     have hdt : ((diagUnits2 a (a * t) * AutomorphicForm.unipotentGL2 x : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det = (a : (v.adicCompletion K)) * ((a : (v.adicCompletion K)) * (t : (v.adicCompletion K))) := by
-      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.det_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
     have ha_le : ‖(a : (v.adicCompletion K))‖ ≤ B := by have := hB₀' _ hM; rwa [h00] at this
     have hat_le : ‖(a : (v.adicCompletion K))‖ * ‖(t : (v.adicCompletion K))‖ ≤ B := by have := hB₁' _ hM; rwa [h11, norm_mul] at this
     have hdet_ge : d ≤ ‖(a : (v.adicCompletion K))‖ * (‖(a : (v.adicCompletion K))‖ * ‖(t : (v.adicCompletion K))‖) := by have := hdC _ hM; rwa [hdt, norm_mul, norm_mul] at this
@@ -268,7 +271,7 @@ theorem solution
       intro φ ψ hφ hψ
       refine continuous_matrix fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
           Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, Matrix.head_fin_const] <;>
         first | exact continuous_const | exact Units.continuous_val.comp hφ | exact Units.continuous_val.comp hψ
     have hinvd : ∀ x y : (v.adicCompletion K)ˣ, (diagUnits2 x y)⁻¹ = diagUnits2 x⁻¹ y⁻¹ := fun x y => Units.ext rfl
@@ -284,7 +287,7 @@ theorem solution
     have hNn : N ∈ nhds (1 : (v.adicCompletion K)ˣ) := by
       rw [hN]
       have h11 : diagUnits2 (1 : (v.adicCompletion K)ˣ) (1 : (v.adicCompletion K)ˣ) = 1 := by
-        refine Units.ext ?_; ext i j; fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+        refine Units.ext ?_; ext i j; fin_cases i <;> fin_cases j <;> simp
       refine Filter.inter_mem ?_ ?_
       · exact hscal.continuousAt.preimage_mem_nhds (hWo.mem_nhds (by rw [h11]; exact h1W))
       · exact hdiag.continuousAt.preimage_mem_nhds (hV₀o.mem_nhds (by rw [h11]; exact h1V₀'))

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_exists_twoAffineLineCover_subscheme_of_chartTable
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ noncomputable def EU : (MvPolynomial.CrossingQuotient W t ⧸ Ideal.span {U t}) 
 
 theorem EU_mk_V : EU t k₀ hq hker (Ideal.Quotient.mk _ (V t)) = Polynomial.X := by
   rw [EU, AlgEquiv.trans_apply, (exists_algEquiv_quotient_span_U_and_span_V_polynomial t).1.choose_spec]
-  simp [Polynomial.mapAlgEquiv]
+  simp
 
 noncomputable def EV : (MvPolynomial.CrossingQuotient W t ⧸ Ideal.span {V t}) ≃ₐ[W] Polynomial k₀ :=
   (exists_algEquiv_quotient_span_U_and_span_V_polynomial t).2.choose.trans
@@ -58,7 +63,7 @@ noncomputable def EV : (MvPolynomial.CrossingQuotient W t ⧸ Ideal.span {V t}) 
 
 theorem EV_mk_U : EV t k₀ hq hker (Ideal.Quotient.mk _ (U t)) = Polynomial.X := by
   rw [EV, AlgEquiv.trans_apply, (exists_algEquiv_quotient_span_U_and_span_V_polynomial t).2.choose_spec]
-  simp [Polynomial.mapAlgEquiv]
+  simp
 
 noncomputable def πU : MvPolynomial.CrossingQuotient W t →ₐ[W] Polynomial k₀ :=
   (EU t k₀ hq hker).toAlgHom.comp (Ideal.Quotient.mkₐ W (Ideal.span {U t}))
@@ -71,7 +76,7 @@ noncomputable def πV : MvPolynomial.CrossingQuotient W t →ₐ[W] Polynomial k
 @[scoped simp] theorem πU_V : πU t k₀ hq hker (V t) = Polynomial.X := by
   simp [πU, Ideal.Quotient.mkₐ_eq_mk, EU_mk_V]
 @[scoped simp] theorem πV_V : πV t k₀ hq hker (V t) = 0 := by
-  simp [πV, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton_self]
+  simp [πV, Ideal.Quotient.mkₐ_eq_mk, Ideal.mem_span_singleton_self]
 @[scoped simp] theorem πV_U : πV t k₀ hq hker (U t) = Polynomial.X := by
   simp [πV, Ideal.Quotient.mkₐ_eq_mk, EV_mk_U]
 
@@ -270,7 +275,7 @@ theorem ideal_top_ker_specMap {R S : Type u} [CommRing R] [CommRing S] (φ : R �
           (RingHom.ker φ).comap (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom := by
         rw [Ideal.map_le_iff_le_comap]
         intro y hy
-        simp only [Ideal.mem_comap]
+        simp only
         simpa using hy
       exact hsub hx
     rw [(RingHom.mem_ker).mp hx', map_zero]

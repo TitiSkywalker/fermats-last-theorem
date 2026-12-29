@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_mul_self_eq_finiteIdeleDiagonal_mul_and_mem_finiteIdeleStabilizer_meetOrder_of_conjByFiniteIdele_mul_eq
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -289,9 +292,9 @@ theorem adjugate_mem_intMat {M : M₂} (hM : M ∈ intMat q hq) : M.adjugate ∈
   intro i j
   fin_cases i <;> fin_cases j
   · simpa using hM 1 1
-  · simpa using neg_mem (hM 0 1)
+  · exact neg_mem (hM 0 1)
   · simpa using neg_mem (hM 1 0)
-  · simpa using hM 0 0
+  · exact hM 0 0
 
 theorem eq_smul_adjugate {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
     Mi = M.det⁻¹ • M.adjugate := by
@@ -331,16 +334,16 @@ def tMi : M₂ := !![1, 0; 0, ϖ⁻¹]
 def E00 : M₂ := !![1, 0; 0, 0]
 def E01 : M₂ := !![0, 1; 0, 0]
 theorem tMi_mul (Y : M₂) : tMi q hq * Y = !![Y 0 0, Y 0 1; ϖ⁻¹ * Y 1 0, ϖ⁻¹ * Y 1 1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, Matrix.mul_apply]
 
 theorem tM_mul (Y : M₂) : tM q hq * Y = !![Y 0 0, Y 0 1; ϖ * Y 1 0, ϖ * Y 1 1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, Matrix.mul_apply]
 
 theorem mul_tM (Y : M₂) : Y * tM q hq = !![Y 0 0, Y 0 1 * ϖ; Y 1 0, Y 1 1 * ϖ] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, Matrix.mul_apply]
 
 theorem mul_tMi (Y : M₂) : Y * tMi q hq = !![Y 0 0, Y 0 1 * ϖ⁻¹; Y 1 0, Y 1 1 * ϖ⁻¹] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, Matrix.mul_apply]
 
 theorem tMi_mul_mul_tM (Y : M₂) :
     tMi q hq * Y * tM q hq = !![Y 0 0, Y 0 1 * ϖ; ϖ⁻¹ * Y 1 0, Y 1 1] := by
@@ -360,20 +363,20 @@ theorem tM_mul_mul_tM (Y : M₂) :
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem mul_E00_mul (A B : M₂) : A * E00 q hq * B = Matrix.of fun i j => A i 0 * B 0 j := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [E00, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [E00, Matrix.mul_apply]
 
 theorem mul_E01_mul (A B : M₂) : A * E01 q hq * B = Matrix.of fun i j => A i 0 * B 1 j := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [E01, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [E01, Matrix.mul_apply]
 
 theorem E00_mem : E00 q hq ∈ intMat q hq ∧ tMi q hq * E00 q hq * tM q hq ∈ intMat q hq := by
   refine ⟨?_, ?_⟩
   · rw [E00, of_mem_intMat_iff]; exact ⟨one_mem _, zero_mem _, zero_mem _, zero_mem _⟩
-  · rw [tMi_mul_mul_tM, of_mem_intMat_iff]; simp [E00, one_mem, zero_mem]
+  · rw [tMi_mul_mul_tM, of_mem_intMat_iff]; simp [E00, zero_mem]
 
 theorem E01_mem : E01 q hq ∈ intMat q hq ∧ tMi q hq * E01 q hq * tM q hq ∈ intMat q hq := by
   refine ⟨?_, ?_⟩
   · rw [E01, of_mem_intMat_iff]; exact ⟨zero_mem _, one_mem _, zero_mem _, zero_mem _⟩
-  · rw [tMi_mul_mul_tM, of_mem_intMat_iff]; simp [E01, one_mem, zero_mem, q_mem_integers q hq]
+  · rw [tMi_mul_mul_tM, of_mem_intMat_iff]; simp [E01, zero_mem, q_mem_integers q hq]
 
 theorem varpi_inv_mul_apply_mem {k ki : M₂} (h1 : k * ki = 1) (hk : k ∈ intMat q hq) (hki : ki ∈ intMat q hq)
     (hN : ∀ Y : M₂, Y ∈ intMat q hq → tMi q hq * Y * tM q hq ∈ intMat q hq →
@@ -382,14 +385,14 @@ theorem varpi_inv_mul_apply_mem {k ki : M₂} (h1 : k * ki = 1) (hk : k ∈ intM
   have e1 : k 0 0 * ki 0 1 * ϖ⁻¹ ∈ 𝓞v := by
     have := hN _ (E00_mem q hq).1 (E00_mem q hq).2 0 1
     rw [tM_mul_mul_tMi, mul_E00_mul] at this
-    simpa using this
+    exact this
   have e2 : k 0 0 * ki 1 1 * ϖ⁻¹ ∈ 𝓞v := by
     have := hN _ (E01_mem q hq).1 (E01_mem q hq).2 0 1
     rw [tM_mul_mul_tMi, mul_E01_mul] at this
-    simpa using this
+    exact this
   have hone : k 1 0 * ki 0 1 + k 1 1 * ki 1 1 = 1 := by
     have := congrFun (congrFun h1 1) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
   have e : ϖ⁻¹ * k 0 0 = k 1 0 * (k 0 0 * ki 0 1 * ϖ⁻¹) + k 1 1 * (k 0 0 * ki 1 1 * ϖ⁻¹) := by
     calc ϖ⁻¹ * k 0 0 = ϖ⁻¹ * k 0 0 * (k 1 0 * ki 0 1 + k 1 1 * ki 1 1) := by rw [hone, mul_one]
       _ = _ := by ring
@@ -401,7 +404,7 @@ def gM (k : M₂) : M₂ := ϖ⁻¹ • (tM q hq * k * tM q hq)
 theorem gM_eq (k : M₂) : gM q hq k = !![ϖ⁻¹ * k 0 0, k 0 1; k 1 0, ϖ * k 1 1] := by
   have hq0 := q_ne_zero' q hq
   rw [gM, tM_mul_mul_tM]
-  ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
+  ext i j : 1; fin_cases i <;> fin_cases j <;> simp
   · rw [mul_comm, mul_assoc, mul_inv_cancel₀ hq0, mul_one]
   · rw [← mul_assoc, inv_mul_cancel₀ hq0, one_mul]
   · rw [← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hq0, one_mul, mul_comm]
@@ -426,10 +429,10 @@ theorem varpi_inv_mul_apply_one_zero_mem {k ki : M₂} (h2 : ki * k = 1) (hk : k
   rw [mul_E01_mul, tMi_mul_mul_tM, tMi_mul_mul_tM] at hN
   have e1 : ϖ⁻¹ * k 1 0 * (ϖ⁻¹ * ki 1 0) ∈ 𝓞v := by
     have := hN 1 0
-    simpa using this
+    exact this
   have e2 : ϖ⁻¹ * k 1 0 * ki 1 1 ∈ 𝓞v := by
     have := hN 1 1
-    simpa using this
+    exact this
   have hone : ki 1 0 * k 0 1 + ki 1 1 * k 1 1 = 1 := by
     have := congrFun (congrFun h2 1) 1
     simpa [Matrix.mul_apply, Fin.sum_univ_two] using this

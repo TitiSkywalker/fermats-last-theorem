@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_zero_of_isLsXiFunction_of_memLp_of_nonpos_of_coversModCentre
 
 set_option autoImplicit false
@@ -77,7 +82,7 @@ omit [NumberField F] in
 theorem mapGL_entry (v : InfinitePlace F) (γ : SL(2, ℤ)) (i j : Fin 2) :
     ((Matrix.SpecialLinearGroup.mapGL v.Completion γ : GL (Fin 2) v.Completion) :
       Matrix (Fin 2) (Fin 2) v.Completion) i j = (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : v.Completion) := by
-  simp [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.map]
+  simp [Matrix.SpecialLinearGroup.mapGL]
 
 theorem ent_gp_mul (v : InfinitePlace F) (γ : SL(2, ℤ)) (g : AdelicGL2 (𝓞 F) F) (i j : Fin 2) :
     ent v (gp γ * g) i j = ∑ l, (((γ : Matrix (Fin 2) (Fin 2) ℤ) i l : ℤ) : v.Completion) * ent v g l j := by
@@ -183,7 +188,7 @@ theorem archDetNorm_cS_mul (v₀ v : InfinitePlace F) (a : (v₀.Completion)ˣ) 
   congr 1
   have h := archComponent_centralScalar_archCentralUnit v₀ v a
   rw [Matrix.det_fin_two, h, h, h, h]
-  simp [norm_mul, centralEntry]
+  simp [centralEntry]
 
 theorem archDetNorm_cS_mul_self (v₀ : InfinitePlace F) (a : (v₀.Completion)ˣ) (g : AdelicGL2 (𝓞 F) F) :
     archDetNorm v₀ (centralScalar (𝓞 F) F (archCentralUnit F v₀ a) * g)
@@ -355,7 +360,7 @@ theorem core (hc : c ≤ 0) (hu : u ≠ 0)
     have : ∀ᵐ g ∂(μH F), g ∉ N := by
       filter_upwards [hae] with g hg hgN
       have h2 : ((‖φ g‖₊ : ℝ≥0∞) ^ 2) = 0 := hg hgN
-      have : φ g = 0 := by simpa [pow_eq_zero_iff, ENNReal.coe_eq_zero, nnnorm_eq_zero] using h2
+      have : φ g = 0 := by simpa [pow_eq_zero_iff, nnnorm_eq_zero] using h2
       exact hgN.2.2.2 this
     rw [← measure_eq_zero_iff_ae_notMem] at this
     exact hNpos.ne' this

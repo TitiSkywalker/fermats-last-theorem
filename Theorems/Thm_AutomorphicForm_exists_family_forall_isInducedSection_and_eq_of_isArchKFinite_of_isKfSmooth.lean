@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_family_forall_isInducedSection_and_eq_of_isArchKFinite_of_isKfSmooth
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_family_forall_isInducedSection_and_eq_of_isArchKFinite_of_isKfSmooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
 

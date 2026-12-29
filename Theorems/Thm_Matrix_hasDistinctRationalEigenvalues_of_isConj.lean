@@ -1,6 +1,12 @@
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
-import P2M.Sol.S_Matrix_hasDistinctRationalEigenvalues_of_isConj
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+public import P2M.Sol.S_Matrix_hasDistinctRationalEigenvalues_of_isConj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Matrix.hasDistinctRationalEigenvalues_of_isConj {R : Type*} [CommRing R]
     {M N : Matrix (Fin 2) (Fin 2) R} (h : IsConj M N)

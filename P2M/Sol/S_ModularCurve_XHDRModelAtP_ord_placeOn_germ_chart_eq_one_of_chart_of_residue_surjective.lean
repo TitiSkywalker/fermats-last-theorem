@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_algebraMap_eq_one_of_maximalIdeal_eq_span
-import Theorems.Thm_ModularCurve_XHDRModelAtP_maximalIdeal_stalk_crossing_eq_span_germ_chart_of_residue_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_algebraMap_eq_one_of_maximalIdeal_eq_span
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_maximalIdeal_stalk_crossing_eq_span_germ_chart_of_residue_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_ord_placeOn_germ_chart_eq_one_of_chart_of_residue_surjective
 
 set_option autoImplicit false
@@ -153,7 +156,7 @@ private theorem gp_eq_res
     rw [hover]
   rw [e1]
   have := congrArg (fun k => k.hom ((pullback.snd (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρO))).appTop ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ((p : ℕ) : O)))) (U.ι.app_appIso_inv ⊤)
-  simpa using this
+  exact this
 
 private theorem appTop_comp_p_eq
     (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
@@ -190,7 +193,7 @@ private theorem appTop_comp_p_eq
   have hfac : (𝔛.efib A hA ρ hρ ≫ 𝔛.comp A hA ρ hρ i ≫ bcMap (ΓM M H) hj ρO toκ htoκ) ≫ (pullback.snd (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρO))) = (𝔛.Mfib A hA ρ hρ).toBase ≫ Spec.map (CommRingCat.ofHom toκ) := by
     rw [Category.assoc, Category.assoc, bcMap_snd, ← Category.assoc (𝔛.comp A hA ρ hρ i), 𝔛.comp_over, ← Category.assoc, 𝔛.hefib]
   have e5 := congrArg (fun k => k.appTop ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ((p : ℕ) : O))) hfac
-  simp only [Scheme.Hom.comp_appTop] at e5
+  simp only at e5
   exact e5
 
 private theorem app_comp_res_p_eq_zero

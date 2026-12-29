@@ -1,9 +1,15 @@
-import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.Etale.Descent
-import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-import Mathlib.RingTheory.Localization.BaseChange
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatDescent
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.Etale.Descent
+public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
+public import Mathlib.RingTheory.Localization.BaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact
 
 set_option autoImplicit false
@@ -95,7 +101,7 @@ theorem dsrd_locally_baseChange_localizationAway (n : ℕ) {R S T : Type u} [Com
         Algebra.TensorProduct.includeRight.toRingHom =
       Algebra.TensorProduct.includeRight.toRingHom.comp (algebraMap T (Localization.Away g)) := by
     ext t
-    simp [halg, Algebra.TensorProduct.map_tmul]
+    simp [halg]
   have hloc := IsLocalization.tensorProduct_tensorProduct_right R S (Submonoid.powers g)
     (Localization.Away g) H
   rw [Submonoid.map_powers] at hloc

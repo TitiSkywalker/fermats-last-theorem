@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalization_exists_algEquiv_tensorProduct_and_injective_of_bijective_baseChange
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem solution
       rw [← IsScalarTower.algebraMap_apply R K₁ K, IsScalarTower.algebraMap_apply R S K, gK₀_S, hRF]
       rfl
     intro k
-    exact congrArg (fun φ => φ k) this |>.trans rfl |> fun h => by simpa using h
+    exact congrArg (fun φ => φ k) this |>.trans rfl |> fun h => h
 
   let gK : K →ₐ[K₁] F₀ := ⟨gK₀, gK₀_K₁⟩
   let Φ : (E ⊗[K₁] K) →ₐ[E] F₀ :=
@@ -123,7 +129,7 @@ theorem solution
     intro a s
     change Algebra.TensorProduct.lift _ _ _ (a ⊗ₜ s) = _
     rw [Algebra.TensorProduct.lift_tmul]
-    simp [Algebra.TensorProduct.tmul_mul_tmul]
+    simp
   let eT : (Rhat ⊗[R] S) ≃ₐ[Rhat] T := AlgEquiv.ofBijective _ hT
   have eT_tmul : ∀ (a : Rhat) (s : S), eT (a ⊗ₜ s) = algebraMap Rhat T a * algebraMap S T s := by
     intro a s
@@ -231,7 +237,7 @@ theorem solution
         | zero => simp
         | tmul a s =>
             rw [ψ₀_tmul, eq_comm, LinearEquiv.symm_apply_eq, hi₃]
-            simp [i₁, i₂, fSK, fRE, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul]
+            simp [i₁, i₂, fSK, fRE, LinearMap.lTensor_tmul]
         | add x y hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]
       intro x y hxy
       have : i₃.symm (i₂ (i₁ x)) = i₃.symm (i₂ (i₁ y)) := by rw [← hfac, ← hfac, hxy]

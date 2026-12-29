@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX_eq_zero_of_lt_min_and_coeff_eq_and_order_eq_min
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX_eq_zero_of_lt_min_and_coeff_eq_and_order_eq_min
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_powerSeries_map_residue_ne_zero_ofPowerSeries_eq_tateToricPoint_sub_nonToricPoint_units
 
 set_option autoImplicit false
@@ -32,8 +37,7 @@ theorem slotSubst_eq_subst_map {K : Type*} [CommRing K] (p : ℕ) (c : Kˣ) (j :
 
 theorem map_slotFamily {A B : Type*} [CommRing A] [CommRing B] (g : A →+* B) (p : ℕ) (c : Aˣ) (j : ℕ)
     (i : Fin 2) : PowerSeries.map g (slotFamily A p c j i) = slotFamily B p (Units.map (g : A →* B) c) j i := by
-  fin_cases i <;> simp [slotFamily, map_mul, map_pow, PowerSeries.map_C, PowerSeries.map_X, Units.coe_map,
-    Units.coe_map_inv]
+  fin_cases i <;> simp [slotFamily, map_mul, map_pow, PowerSeries.map_C, PowerSeries.map_X, Units.coe_map_inv]
 
 theorem map_slotSubst {A B : Type*} [CommRing A] [CommRing B] (g : A →+* B) (p : ℕ) (c : Aˣ) (j : ℕ)
     (hj : 0 < j) (hjp : j < p) (f : MvPowerSeries (Fin 2) ℤ) :

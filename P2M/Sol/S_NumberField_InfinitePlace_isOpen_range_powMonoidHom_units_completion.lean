@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfinitePlace_isOpen_range_powMonoidHom_units_completion
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ theorem mem_range_powMonoidHom_iff_of_mulEquiv {G H : Type*} [CommGroup G] [Comm
     u ∈ (powMonoidHom n : G →* G).range ↔ φ u ∈ (powMonoidHom n : H →* H).range := by
   constructor
   · rintro ⟨v, rfl⟩
-    exact ⟨φ v, by simp [map_pow]⟩
+    exact ⟨φ v, by simp⟩
   · rintro ⟨v, hv⟩
     refine ⟨φ.symm v, φ.injective ?_⟩
     simp only [powMonoidHom_apply] at hv ⊢
@@ -51,7 +57,7 @@ theorem range_powMonoidHom_real_units_eq_posSubgroup {n : ℕ} (hn : Even n) (hn
   ext u
   constructor
   · rintro ⟨v, rfl⟩
-    simp only [Units.mem_posSubgroup, powMonoidHom_apply, Units.val_pow_eq_pow_val]
+    simp only [Units.mem_posSubgroup, Units.val_pow_eq_pow_val]
     exact hn.pow_pos v.ne_zero
   · intro hu
     rw [Units.mem_posSubgroup] at hu

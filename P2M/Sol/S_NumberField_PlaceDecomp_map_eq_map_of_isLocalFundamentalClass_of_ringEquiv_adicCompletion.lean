@@ -1,15 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_NumberField_PlaceDecomp_mem_adicCompletionIntegers_iff_norm_le_one_and_natCast_mem_asIdeal_of_ringEquiv
-import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
-import Theorems.Thm_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
-import Theorems.Thm_IntermediateField_isSolvable_algEquiv_of_padic
-import Theorems.Thm_groupCohomology_map_carry_H2pi_eq_smul_carry
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_NumberField_PlaceDecomp_mem_adicCompletionIntegers_iff_norm_le_one_and_natCast_mem_asIdeal_of_ringEquiv
+public import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
+public import Theorems.Thm_IntermediateField_isSolvable_algEquiv_of_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_map_eq_map_of_isLocalFundamentalClass_of_ringEquiv_adicCompletion
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] IsLocalRing.principalUnits_zero
@@ -639,14 +639,14 @@ theorem IsLocalFundamentalClass.transport_of_isometry
     have E := (map_id_comp_map ψ γ (ι₂ ≫ B') 2).symm
     rw [← map_comp_map_id ψ ι₂ B' 2] at E
     have h := congrArg (fun T => (ModuleCat.Hom.hom T) u) E
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at h
+    simp only [ModuleCat.hom_comp] at h
     exact h
 
   have hback : ∀ y : groupCohomology (Rep.ofMulDistribMulAction H (↥M₂)ˣ) 2,
       (groupCohomology.map (MonoidHom.id H) B 2).hom ((groupCohomology.map (MonoidHom.id H) B' 2).hom y) = y := by
     intro y
     have h := congrArg (fun T => (ModuleCat.Hom.hom T) y) (groupCohomology.map_id_comp B' B 2)
-    simp only [hB'B, groupCohomology.map_id, ModuleCat.hom_comp, ModuleCat.hom_id, LinearMap.comp_apply, LinearMap.id_apply] at h
+    simp only [hB'B, groupCohomology.map_id, ModuleCat.hom_comp, LinearMap.comp_apply, LinearMap.id_apply] at h
     exact h.symm
 
   have hpi : ((Rep.quotientToInvariantsFunctor ℤ Nn).map B).hom d₁.piInv = d₂.piInv := by

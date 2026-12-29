@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueFst_div_nodeResidueFst_y_pow_of_sub_mul_V_pow_mem_of_hasValue
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -24,7 +28,7 @@ variable {W : Type u} [CommRing W] (a : W)
 
 theorem constantCoeff_crossing :
     MvPowerSeries.constantCoeff ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1 - MvPowerSeries.C a) = -a := by
-  simp [MvPowerSeries.constantCoeff_X]
+  simp
 
 theorem constantCoeff_sub_mem_span_of_mk_eq {G G' : MvPowerSeries (Fin 2) W} (h : mk a G = mk a G') :
     MvPowerSeries.constantCoeff G - MvPowerSeries.constantCoeff G' ∈ Ideal.span {a} := by
@@ -86,7 +90,7 @@ theorem apply_constantCoeff_eq_zero_of_mem_span {k : Type*} [CommRing k] (ρ : W
   obtain ⟨S, rfl⟩ := mk_surjective a s
   obtain ⟨T, rfl⟩ := mk_surjective a t
   have hrep : mk a G = mk a (R * MvPowerSeries.C π + (S * MvPowerSeries.X 0 + T * MvPowerSeries.X 1)) := by
-    rw [hG]; simp only [map_add, map_mul]; rfl
+    rw [hG]; simp only [map_add]; rfl
   have hc := constantCoeff_sub_mem_span_of_mk_eq a hrep
   obtain ⟨h, hh⟩ := Ideal.mem_span_singleton'.mp hc
   have : MvPowerSeries.constantCoeff G = h * a + MvPowerSeries.constantCoeff (R * MvPowerSeries.C π + (S * MvPowerSeries.X 0 + T * MvPowerSeries.X 1)) := by
@@ -139,7 +143,7 @@ theorem exists_const_sub_mul_pow_mem [IsLocalRing W] (π : W) (ha : a ∈ IsLoca
     have hsplit : F - const a c * (V a * β) ^ n = (F - γ * V a ^ n) - (const a c * β ^ n - γ) * V a ^ n := by ring
     rw [hsplit]
     refine Ideal.sub_mem _ ?_ ?_
-    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢; tauto) hF
+    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff] at hz ⊢; tauto) hF
     · rw [Ideal.mem_span_insert] at hB
       obtain ⟨r, y, hy, hxy⟩ := hB
       rw [Ideal.mem_span_pair] at hy
@@ -333,7 +337,7 @@ theorem hasValue_div_pow
 
   have hf : res f = res po * res py ^ n + res py ^ (n + 1) * res t := by
     have := congrArg res hrst
-    simp only [map_add, map_mul, map_sub, map_pow, hϖ, hx, mul_zero, zero_add] at this
+    simp only [map_add, map_mul, map_sub, map_pow, hϖ, hx, mul_zero] at this
 
     linear_combination -this
   have hYn : res py ^ n ≠ 0 := pow_ne_zero _ hyne
@@ -582,7 +586,7 @@ theorem solution
     have h1 := hle hmodel
     rw [hφ, ← Ideal.map_map] at h1
     obtain ⟨z, hz, hzeq⟩ := (Ideal.mem_map_iff_of_surjective ι.toRingHom ι.surjective).mp h1
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom] at hzeq
+    simp only [RingHom.coe_comp, RingEquiv.coe_toRingHom] at hzeq
     have hz' : z = algebraMap _ _ (f - R.nodeConst K w o * c.y ^ n) := ι.injective hzeq
     rw [hz'] at hz
     exact UVCrossingModel.Model.mem_of_algebraMap_mem_map_adicCompletion _ _ hz

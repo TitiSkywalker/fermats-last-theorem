@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d7_dictInfty
 
 set_option maxHeartbeats 6400000

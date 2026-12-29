@@ -1,6 +1,12 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.RingTheory.Finiteness.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_finite_cornerSubmodule
 
 set_option autoImplicit false

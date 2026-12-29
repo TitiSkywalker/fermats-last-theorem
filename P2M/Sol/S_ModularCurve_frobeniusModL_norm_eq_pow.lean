@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_finrankAlong_frobeniusModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FrobeniusModL
+public import Theorems.Thm_ModularCurve_finrankAlong_frobeniusModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobeniusModL_norm_eq_pow
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -71,7 +75,7 @@ theorem minpoly_PP_of_not_mem {f : FF K N} (hf : f ∉ PP K N ℓ) :
     apply hf
     have hb' : (b : FF K N) ^ ℓ = f ^ ℓ := by
       have h := congrArg Subtype.val hb
-      simpa using h
+      exact h
     have : (b : FF K N) = f := by
       have h := sub_pow_char (b : FF K N) f (p := ℓ)
       rw [hb', sub_self] at h

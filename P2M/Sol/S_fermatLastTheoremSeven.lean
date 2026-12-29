@@ -1,8 +1,11 @@
-import Theorems.Thm_flt_regular
-import Theorems.Thm_IsCyclotomicExtension_Rat_seven_pid
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
+module
+public import Theorems.Thm_flt_regular
+public import Theorems.Thm_IsCyclotomicExtension_Rat_seven_pid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_fermatLastTheoremSeven
 
 open NumberField

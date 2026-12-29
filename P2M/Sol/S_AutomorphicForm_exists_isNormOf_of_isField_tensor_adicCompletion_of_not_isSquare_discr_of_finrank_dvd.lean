@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_extension_algEquiv_adicCompletion_of_isField_tensor
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_algebraMap_eq_mul_sq_adicCompletion
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_unique_extension_and_algEquiv_adjoinRoot_of_not_isSquare
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_units_prod_tensor_map_iterate_eq_tmul_one_of_finrank_dvd_valuation_norm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_extension_algEquiv_adicCompletion_of_isField_tensor
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_algebraMap_eq_mul_sq_adicCompletion
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_unique_extension_and_algEquiv_adjoinRoot_of_not_isSquare
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_units_prod_tensor_map_iterate_eq_tmul_one_of_finrank_dvd_valuation_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isNormOf_of_isField_tensor_adicCompletion_of_not_isSquare_discr_of_finrank_dvd
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -112,7 +117,7 @@ noncomputable def phi (ι : E →ₐ[F] Matrix (Fin 2) (Fin 2) F) :
 theorem phi_tmul (ι : E →ₐ[F] Matrix (Fin 2) (Fin 2) F) (a : E) (m : M) :
     phi (M := M) ι (a ⊗ₜ[F] m) =
       (ι a).map (algebraMap F M) * algebraMap M (Matrix (Fin 2) (Fin 2) M) m := by
-  simp [phi, Algebra.TensorProduct.lift_tmul, AlgHom.mapMatrix_apply, Algebra.ofId_apply]
+  simp [phi, AlgHom.mapMatrix_apply, Algebra.ofId_apply]
   rfl
 
 theorem map_map_algebraMap (τ : M →ₐ[F] M) (A : Matrix (Fin 2) (Fin 2) F) :
@@ -298,11 +303,11 @@ variable {F : Type} [Field F]
 
 theorem eval₂_X_sq_sub_C {S : Type} [CommRing S] (i : F →+* S) (a : F) (y : S) :
     (X ^ 2 - C a : F[X]).eval₂ i y = y ^ 2 - i a := by
-  simp [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C]
+  simp [eval₂_sub, eval₂_X, eval₂_C]
 
 theorem eval₂_quadratic {S : Type} [CommRing S] (i : F →+* S) (t D : F) (y : S) :
     (X ^ 2 - C t * X + C D : F[X]).eval₂ i y = y ^ 2 - i t * y + i D := by
-  simp [eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C]
+  simp [eval₂_sub, eval₂_add, eval₂_pow, eval₂_X, eval₂_C]
 
 private theorem _root_.InertProof.QuadAdjoinE1.root_sq (a : F) : AdjoinRoot.root (X ^ 2 - C a) ^ 2 = AdjoinRoot.of (X ^ 2 - C a) a := by
   have h := AdjoinRoot.eval₂_root (X ^ 2 - C a : F[X])
@@ -402,7 +407,7 @@ variable {F : Type} [Field F]
 
 theorem eval₂_X_sq_sub_C {S : Type} [CommRing S] (i : F →+* S) (a : F) (y : S) :
     (X ^ 2 - C a : F[X]).eval₂ i y = y ^ 2 - i a := by
-  simp [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C]
+  simp [eval₂_sub, eval₂_X, eval₂_C]
 
 private theorem _root_.InertProof.QuadAdjoinE2.root_sq (a : F) : AdjoinRoot.root (X ^ 2 - C a) ^ 2 = AdjoinRoot.of (X ^ 2 - C a) a := by
   have h := AdjoinRoot.eval₂_root (X ^ 2 - C a : F[X])

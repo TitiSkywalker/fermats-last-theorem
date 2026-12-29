@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_group_forall_nonempty_pointsEquiv_of_isFinite_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_group_forall_nonempty_pointsEquiv_of_isFinite_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_zmod_prod_equiv_factorsThrough_of_etale_of_forall_injective
 
 set_option autoImplicit false

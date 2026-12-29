@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_discreteTopology_fuchsianGroup
 
 set_option autoImplicit false
@@ -175,14 +181,14 @@ theorem solution {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
   have hunit : ∀ v ∈ unitGroup R, (v : ℍ[ℚ, a, b]) ∈ R := by
     let U : Subgroup (ℍ[ℚ, a, b])ˣ :=
       { carrier := {v | (v : ℍ[ℚ, a, b]) ∈ R ∧ ((v⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∈ R}
-        one_mem' := ⟨by simpa using hR.one_mem, by simpa using hR.one_mem⟩
+        one_mem' := ⟨hR.one_mem, hR.one_mem⟩
         mul_mem' := by
           rintro x y ⟨hx, hx'⟩ ⟨hy, hy'⟩
           refine ⟨by push_cast; exact hR.mul_mem hx hy, ?_⟩
           rw [mul_inv_rev]; push_cast; exact hR.mul_mem hy' hx'
         inv_mem' := by
           rintro x ⟨hx, hx'⟩
-          exact ⟨hx', by simpa using hx⟩ }
+          exact ⟨hx', hx⟩ }
     have hle : unitGroup R ≤ U := by
       rw [unitGroup, Subgroup.closure_le]
       rintro v ⟨hv, w, hw, hvw, -⟩
@@ -195,7 +201,7 @@ theorem solution {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0)
     rintro ⟨γ, hγ⟩
     obtain ⟨hγmap, -⟩ := Subgroup.mem_inf.mp hγ
     obtain ⟨v, hv, rfl⟩ := Subgroup.mem_map.mp hγmap
-    simpa using hmemL v (hunit v hv)
+    exact hmemL v (hunit v hv)
   let f : ↥(fuchsianGroup R ι) → ↥(Submodule.span ℤ (Set.range ⇑B')) :=
     fun γ => ⟨((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ), hval γ⟩
   have hfc : Continuous f :=

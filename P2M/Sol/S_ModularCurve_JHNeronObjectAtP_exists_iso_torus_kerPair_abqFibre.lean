@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
 
-import Theorems.Thm_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_ext_of_forall_geometricPoint_comp_eq_of_flat
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_iso_torus_kerPair_abqFibre
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem exists_torusPt_eq (τ : SchemeHomOver (𝟙 _) (torusStr S t)) :
     exact τ.2
   refine ⟨{ ψ.hom with commutes' := fun r => ?_ }, ?_⟩
   · have := congrArg (fun g : CommRingCat.of S ⟶ CommRingCat.of S => g.hom r) hcomp
-    simpa using this
+    exact this
   · apply Subtype.ext
     show Spec.map _ = τ.1
     rw [← hψ]

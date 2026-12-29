@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_cpow_mul_godementInner3_mulShift_eq_mul_Gamma_of_blockPoly_mul_colLinear_gaussian3
 
 set_option autoImplicit false
@@ -60,13 +65,13 @@ def N23 (v : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 3) ℝ :=
               fun b => (1 : Matrix (Fin 3) (Fin 3) ℝ) 1 b + v 1 * (1 : Matrix (Fin 3) (Fin 3) ℝ) 2 b]
 
 theorem mul_N23_zero (i : Fin 2) : (E * N23 v) i 0 = E i 0 := by
-  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  simp [N23, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_N23_one (i : Fin 2) : (E * N23 v) i 1 = E i 1 := by
-  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  simp [N23, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_N23_two (i : Fin 2) : (E * N23 v) i 2 = (E.mulVec v) i := by
-  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.mulVec, dotProduct]
+  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct]
 
 theorem mul_N23_castSucc (i j : Fin 2) : (E * N23 v) i (Fin.castSucc j) = E i j := by
   fin_cases j
@@ -297,7 +302,7 @@ theorem solution
   change (∫ y in Set.Ioi (0 : ℝ), ((y : ℝ) : ℂ) ^ w *
         godementInner3 (psiInf.mulShift (AutomorphicForm.StandardKernel.ofReal y)) S E 1) = _
   rw [hI, hK, hcdef, hc₀, hc₁]
-  simp only [hρ₀, hρ₁, hEdef, Matrix.of_apply]
+  simp only [hρ₀, hEdef, Matrix.of_apply]
   push_cast
   ring
 

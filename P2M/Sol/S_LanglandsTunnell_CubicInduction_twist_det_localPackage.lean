@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_twist_det_localPackage
 
 set_option autoImplicit false
@@ -17,7 +21,7 @@ noncomputable abbrev cdet (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (x : Local
   ((χv (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ)
 
 theorem cdet_mul (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (x y : LocalGL3 v) : cdet χv (x * y) = cdet χv x * cdet χv y := by
-  simp [cdet, map_mul]
+  simp [cdet]
 
 noncomputable def twL (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) : (LocalGL3 v → ℂ) →ₗ[ℂ] (LocalGL3 v → ℂ) where
   toFun f := fun x => cdet χv x * f x

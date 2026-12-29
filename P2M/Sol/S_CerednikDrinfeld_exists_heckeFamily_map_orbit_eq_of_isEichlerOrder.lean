@@ -1,12 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
-import Theorems.Thm_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
+public import Theorems.Thm_CerednikDrinfeld_exists_finset_forall_nrd_eq_exists_mul_unit
+public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_heckeFamily_map_orbit_eq_of_isEichlerOrder
 
 set_option autoImplicit false
@@ -306,14 +309,14 @@ theorem solution
 
     let U : Subgroup (ℍ[ℚ, a, b])ˣ :=
       { carrier := {v | (v : ℍ[ℚ, a, b]) ∈ R ∧ ((v⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∈ R}
-        one_mem' := ⟨by simpa using hRo.one_mem, by simpa using hRo.one_mem⟩
+        one_mem' := ⟨hRo.one_mem, hRo.one_mem⟩
         mul_mem' := by
           rintro x y ⟨hx, hx'⟩ ⟨hy, hy'⟩
           refine ⟨by push_cast; exact hRo.mul_mem hx hy, ?_⟩
           rw [mul_inv_rev]; push_cast; exact hRo.mul_mem hy' hx'
         inv_mem' := by
           rintro x ⟨hx, hx'⟩
-          exact ⟨hx', by simpa using hx⟩ }
+          exact ⟨hx', hx⟩ }
     have hle : unitGroup R ≤ U := by
       rw [unitGroup, Subgroup.closure_le]
       rintro v ⟨hv, v', hv', hvv', -⟩
@@ -384,14 +387,14 @@ theorem solution
     refine ⟨Sfun ℓ hℓ, ?_, ?_, ?_⟩
     · intro x hx
       obtain ⟨hxR, hxn, hh⟩ := hSP ℓ hℓ x hx
-      exact ⟨hxR, hxn, by simpa [h𝒮] using hh⟩
+      exact ⟨hxR, hxn, by simpa using hh⟩
     · intro y hyR hyn hh
-      have hPy : P ℓ y := ⟨hyR, hyn, by simpa [h𝒮] using hh⟩
+      have hPy : P ℓ y := ⟨hyR, hyn, by simpa using hh⟩
       obtain ⟨x, ⟨hxS, u, hu, hnu, hux⟩, huniq⟩ := hSuniq ℓ hℓ y hPy
       refine ⟨x, ⟨hxS, u, hu, hnu, hux⟩, ?_⟩
       rintro x' ⟨hx'S, u', hu', hnu', hux'⟩
       exact huniq x' ⟨hx'S, u', hu', hnu', hux'⟩
-    · simp only [Multiset.map_id', Multiset.pure_def]
+    · simp only [Multiset.map_id']
       change Multiset.bind (Multiset.map toGL (Sfun ℓ hℓ).val)
           (fun g => ({((g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)} : Multiset (Matrix (Fin 2) (Fin 2) ℝ))) = _
       rw [Multiset.bind_singleton, Multiset.map_map]
@@ -417,8 +420,8 @@ theorem solution
     have hPmul : ∀ x, P ℓ x → P ℓ (x * u₀) := by
       rintro x ⟨hxR, hxn, h, hh, hhx⟩
       refine ⟨hRo.mul_mem hxR hu₀.1, by rw [QuaternionAlgebra.nrd_mul, hxn, hnu₀, mul_one], ?_⟩
-      obtain ⟨h', hh', hh'val⟩ := hstab Λ R hΛo hRo hRΛ N ℓ hu₀ (by simpa [h𝒮] using hh)
-      refine ⟨h', by simpa [h𝒮] using hh', ?_⟩
+      obtain ⟨h', hh', hh'val⟩ := hstab Λ R hΛo hRo hRΛ N ℓ hu₀ (by simpa using hh)
+      refine ⟨h', by simpa using hh', ?_⟩
       rw [hh'val, hhx, Algebra.TensorProduct.tmul_mul_tmul, mul_one]
 
     have hσex : ∀ x ∈ S, ∃! x', x' ∈ S ∧ LRel R x' (x * u₀) :=
@@ -435,7 +438,7 @@ theorem solution
         obtain ⟨u, hu, hnu, hux⟩ := h12
         refine ⟨u, hu, hnu, ?_⟩
         have := congrArg (· * (hdiv u₀ hu₀0).unit⁻¹.val) hux
-        simpa [mul_assoc, IsUnit.mul_val_inv] using this
+        simpa [mul_assoc] using this
       obtain ⟨x, -, huniq⟩ := hSuniq ℓ hℓ x₂ (hSP ℓ hℓ x₂ h₂)
       exact (huniq x₁ ⟨h₁, h12'⟩).trans (huniq x₂ ⟨h₂, LRel.refl hRo x₂⟩).symm
     have hσsurj : ∀ x' ∈ S, ∃ x hx, σ x hx = x' := by

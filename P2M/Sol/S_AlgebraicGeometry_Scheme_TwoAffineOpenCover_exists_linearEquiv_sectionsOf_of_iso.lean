@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem h0h1_of_equiv (g0 : S.M0 ≃ₗ[R] S'.M0) (g1 : S.M1 ≃ₗ[R] S'.M1) (g
       apply g01.injective
       rw [← hd, G.apply_symm_apply, hq, map_zero]
   · ext y
-    simp only [Submodule.mem_map, LinearMap.mem_range, LinearEquiv.coe_coe]
+    simp only [Submodule.mem_map, LinearEquiv.coe_coe]
     constructor
     · rintro ⟨_, ⟨p, rfl⟩, rfl⟩
       exact ⟨G p, hd p⟩
@@ -79,7 +85,7 @@ theorem app_res {U V : X'.Opens} (i : V ⟶ U) (m : Γ(M', U)) :
     ψ.hom.app V (M'.presheaf.map i.op m) = P.presheaf.map i.op (ψ.hom.app U m) := by
   have hnat := ψ.hom.mapPresheaf.naturality i.op
   have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
+  simp only [Scheme.Modules.mapPresheaf_app] at hx
   exact hx
 
 include ψ in

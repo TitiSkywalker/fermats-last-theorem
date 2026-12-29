@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_place_isRational_forall_mem_iff_exists_residue_eq_and_ord_eq_one_and_forall_eq_of_isNoetherianRing_range
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem place_eq_of_forall_mem (x₁ Q' : Place K Fbar)
     have htinv : (ϖ : Fbar)⁻¹ ∈ Q'.toValuationSubring := by
       have h1 : z⁻¹ = ((u : ↥x₁.toValuationSubring) : Fbar) * (ϖ : Fbar) ^ n := by
         have := congrArg Subtype.val hwun
-        simpa using this
+        exact this
       obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
       have h3 : z * (((u : ↥x₁.toValuationSubring) : Fbar) * ((ϖ : Fbar) ^ k * (ϖ : Fbar))) = 1 := by
         rw [← pow_succ, ← h1, mul_inv_cancel₀ hz0]
@@ -92,7 +98,7 @@ theorem place_eq_of_forall_mem (x₁ Q' : Place K Fbar)
     obtain ⟨m, u', hbu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hwb0 hϖ
     have hbval : b = ((u' : ↥x₁.toValuationSubring) : Fbar) * (ϖ : Fbar) ^ m := by
       have := congrArg Subtype.val hbu
-      simpa using this
+      exact this
     have hq2 : q = a / b := (eq_div_iff hb0).mpr hq
     have hu'inv : (((u'⁻¹ : (↥x₁.toValuationSubring)ˣ) : ↥x₁.toValuationSubring) : Fbar) =
         (((u' : ↥x₁.toValuationSubring) : Fbar))⁻¹ :=
@@ -276,7 +282,7 @@ theorem solution
       map_add' := fun _ _ => rfl }
   have heVD : ∀ w : ↥x₁.toValuationSubring, ((eVD w : ↥D) : Fbar) = (w : Fbar) := fun _ => rfl
   have hVunit : ∀ w : ↥x₁.toValuationSubring, IsUnit w ↔ IsUnit (eVD w) :=
-    fun w => ⟨fun h => h.map eVD, fun h => by simpa using h.map eVD.symm⟩
+    fun w => ⟨fun h => h.map eVD, fun h => h.map eVD.symm⟩
 
   let tV : ↥x₁.toValuationSubring := ⟨R.residue ⟨(y : F), h𝒩 y y.2⟩, hmemr y⟩
   have htV : eVD tV = t := Subtype.ext rfl

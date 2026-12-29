@@ -1,11 +1,16 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Theorems.Thm_dedekindSum_add_dedekindSum
-import Theorems.Thm_dedekindSum_one_left
-import Theorems.Thm_dedekindSum_natCast_sub_one
-import Theorems.Thm_dedekindSum_of_mul_modEq_one
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Theorems.Thm_dedekindSum_add_dedekindSum
+public import Theorems.Thm_dedekindSum_one_left
+public import Theorems.Thm_dedekindSum_natCast_sub_one
+public import Theorems.Thm_dedekindSum_of_mul_modEq_one
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_level_witness_mod_oneTwenty_eq_sixtyOne
 
 theorem solution (j : ℕ) : 12 * ((((45 * j + 23 : ℕ) + 8 : ℤ) : ℚ) * (1 - ((120 * j + 61 : ℕ) : ℚ)) / (12 * ((120 * j + 61 : ℕ) : ℚ)) + dedekindSum 8 1 - dedekindSum 8 (120 * j + 61)) = ((Nat.gcd ((120 * j + 61) - 1) 12 : ℕ) : ℚ) * (-(5 * (j : ℤ) + 3)) ∧ Nat.Coprime (Int.natAbs (-(5 * (j : ℤ) + 3))) (((120 * j + 61) - 1) / Nat.gcd ((120 * j + 61) - 1) 12) := by

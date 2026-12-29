@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_finset_of_twoCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_isAffineOpen_forall_mem_of_finset
 
 set_option autoImplicit false
@@ -182,7 +187,7 @@ theorem appTop_sF : (fFin R₀ F j).appTop (sF R₀ F j) =
     (Scheme.ΓSpecIso (CommRingCat.of (chartAlgMid R₀ F j))).inv (inclFin R₀ F j (jChartFin R₀ F j)) := by
   have h := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (inclFin R₀ F j).toRingHom)
   have h' := congrArg (fun φ => φ.hom (jChartFin R₀ F j)) h
-  simp only [CommRingCat.comp_apply] at h'
+  simp only at h'
   exact h'.symm
 
 omit [Fact (j ≠ 0)] in
@@ -190,7 +195,7 @@ theorem appTop_sI : (fInf R₀ F j).appTop (sI R₀ F j) =
     (Scheme.ΓSpecIso (CommRingCat.of (chartAlgMid R₀ F j))).inv (inclInf R₀ F j (jInvChartInf R₀ F j)) := by
   have h := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (inclInf R₀ F j).toRingHom)
   have h' := congrArg (fun φ => φ.hom (jInvChartInf R₀ F j)) h
-  simp only [CommRingCat.comp_apply] at h'
+  simp only at h'
   exact h'.symm
 
 theorem res_f_mul_res_g :

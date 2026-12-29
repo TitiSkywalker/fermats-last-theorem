@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaReframe
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaReframe
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isReframe_mk_of_forall_eq_sum_baseScalar_smul_pullbackLocalSection
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem pullbackLocalSection_sum {X Y : Scheme.{0}} (φ : X ⟶ Y) (L : Y.Module
     Scheme.Modules.pullbackLocalSection φ (∑ j ∈ s, x j) = ∑ j ∈ s, Scheme.Modules.pullbackLocalSection φ (x j) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Scheme.Modules.pullbackLocalSection_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Scheme.Modules.pullbackLocalSection_add, ih]
 
 scoped instance isIso_fst_id : IsIso (pullback.fst f (𝟙 (Spec (CommRingCat.of S)))) := inferInstance

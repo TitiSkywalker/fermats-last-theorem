@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_algEquiv_mulEquiv_semiLocalComponent_localEmbed_eq_of_subsingleton_extension
 
@@ -316,8 +321,7 @@ theorem continuous_Φ : Continuous (Φ K L v w hinert) := by
   haveI : ContinuousAdd (L ⊗[K] Kv) := IsModuleTopology.toContinuousAdd Kv _
   exact IsModuleTopology.continuous_of_linearMap (Φ K L v w hinert).toLinearEquiv.toLinearMap
 
-theorem continuous_Φ_symm : Continuous (Φ K L v w hinert).symm := by
-  exact IsModuleTopology.continuous_of_linearMap (Φ K L v w hinert).symm.toLinearEquiv.toLinearMap
+theorem continuous_Φ_symm : Continuous (Φ K L v w hinert).symm := IsModuleTopology.continuous_of_linearMap (Φ K L v w hinert).symm.toLinearEquiv.toLinearMap
 
 def matPhi : Matrix (Fin 2) (Fin 2) (L ⊗[K] Kv) ≃ₜ* Matrix (Fin 2) (Fin 2) Lw :=
   { (Φ K L v w hinert).toRingEquiv.mapMatrix.toMulEquiv with
@@ -583,7 +587,7 @@ theorem main
       rw [hτEdef, Measure.map_apply hme hmeas, ← hτ'1]
       congr 1
       ext t
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, heT_val]
+      simp only [Set.mem_setOf_eq, heT_val]
       exact (mem_semiLocalIntegralSet_iff K L v w hinert _).symm
 
     obtain ⟨w', ⟨hw'0, hw'm, hw'c, hw'sec⟩, rfl⟩ := hJ'

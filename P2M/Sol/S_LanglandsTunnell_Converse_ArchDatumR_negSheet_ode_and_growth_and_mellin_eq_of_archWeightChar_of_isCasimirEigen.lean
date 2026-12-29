@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_splitTorus_of_casimir_of_archWeightChar_of_unipotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_splitTorus_of_casimir_of_archWeightChar_of_unipotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_negSheet_ode_and_growth_and_mellin_eq_of_archWeightChar_of_isCasimirEigen
 
 set_option autoImplicit false
@@ -34,7 +37,7 @@ theorem coe_J_mul_splitTorus {y : ℝ} (hy : 0 < y) :
   rw [Units.val_mul]
   change (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) * !![Real.exp (Real.log y / 2), 0; 0, Real.exp (-(Real.log y / 2))] = _
   rw [h1, h2]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def FGL (D : ArchDatumR P) (g : GL (Fin 2) ℝ) : ℂ := D.W (g : Matrix (Fin 2) (Fin 2) ℝ)
 
@@ -49,7 +52,7 @@ theorem FGL_contDiffOn (D : ArchDatumR P) :
   refine h.congr ?_
   intro e he
   have he' : (Matrix.of e).det ≠ 0 := he
-  simp only [FGL, dif_pos he', ArchR.asPi]
+  simp only [FGL, dif_pos he']
   rfl
 
 theorem FGL_unip (D : ArchDatumR P) (x : ℝ) (m : GL (Fin 2) ℝ) :
@@ -70,7 +73,7 @@ theorem FGL_casimir (D : ArchDatumR P) (hDE : ArchCasimir.IsCasimirEigen D) (ν 
   have h := hDE (m : Matrix (Fin 2) (Fin 2) ℝ) (Matrix.GeneralLinearGroup.det_ne_zero m)
   rw [hν] at h
   simpa only [ArchCasimir.matrixCasimir, ArchCasimir.matrixFlowDeriv, FGL, Units.val_mul, Pi.sub_apply,
-    Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, mul_assoc] using h
+    Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul] using h
 
 theorem negSheet_ode (D : ArchDatumR P) (k₀ : ℤ)
     (hDW : ∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
@@ -107,7 +110,7 @@ theorem sqrt_smul_ray {y : ℝ} (hy : 0 < y) :
   have hs : Real.sqrt y ≠ 0 := (Real.sqrt_pos.2 hy).ne'
   rw [ArchR.diagOne]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.smul_apply, hs, Real.mul_self_sqrt hy.le]
+    simp [hs, Real.mul_self_sqrt hy.le]
 
 theorem centralChar_of_pos (t : ℝ) (ht : 0 < t) : ArchR.centralChar P t = (t : ℂ) ^ P.centralExponent := by
   rw [ArchR.centralChar, ArchR.quasiChar, abs_of_pos ht]

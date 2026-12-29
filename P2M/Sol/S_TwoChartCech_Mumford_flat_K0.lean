@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_MumfordTruncation
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_MumfordTruncation
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_Mumford_flat_K0
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem flat_prod' {M : Type v} {N : Type w} [AddCommGroup M] [Module R M] [AddC
           (TensorProduct.prodRight R R Q M N).toLinearMap := by
     apply TensorProduct.ext'
     intro a mn
-    simp [TensorProduct.prodRight_tmul]
+    simp
   intro x y hxy
   have hL : ((TensorProduct.prodRight R R P M N).toLinearMap ∘ₗ (Q.subtype.rTensor (M × N))) x
       = ((TensorProduct.prodRight R R P M N).toLinearMap ∘ₗ (Q.subtype.rTensor (M × N))) y := by

@@ -1,5 +1,11 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_submodule_forall_mem_iff_mul_mem_relIndex_eq_sq_of_mul_sub_one_eq_smul
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
     let f : ℍ[ℚ, a, b] →+ ℍ[ℚ, a, b] := AddMonoidHom.mulRight (w : ℍ[ℚ, a, b])
     have hL₀eq : L₀.toAddSubgroup = J.toAddSubgroup.comap f ⊓ Λ.toAddSubgroup := by
       ext z
-      simp only [Submodule.mem_toAddSubgroup, AddSubgroup.mem_inf, AddSubgroup.mem_comap, hmem]
+      simp only [Submodule.mem_toAddSubgroup, AddSubgroup.mem_comap, hmem]
       constructor
       · rintro ⟨h1, h2⟩; exact ⟨h2, h1⟩
       · rintro ⟨h1, h2⟩; exact ⟨h2, h1⟩

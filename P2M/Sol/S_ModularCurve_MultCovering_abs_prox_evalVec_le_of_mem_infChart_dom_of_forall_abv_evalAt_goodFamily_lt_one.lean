@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringLink
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_exists_evalVec_eq_smul_mulVec_of_eq_sum_smul
-import Theorems.Thm_AlgebraicCurve_prox_smul_smul
-import Theorems.Thm_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
-import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
-import Theorems.Thm_ModularCurve_MultCovering_linkMatrixInv_mul
-import Theorems.Thm_ModularCurve_MultCovering_linkMatrix_mul_inv
-import Theorems.Thm_ModularCurve_MultCovering_eq_sum_linkMatrix_smul_goodFamily
-import Theorems.Thm_ModularCurve_MultCovering_linkBudget_spec
-import Theorems.Thm_ModularCurve_MultCovering_goodFamily_zero_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringLink
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_AlgebraicCurve_exists_evalVec_eq_smul_mulVec_of_eq_sum_smul
+public import Theorems.Thm_AlgebraicCurve_prox_smul_smul
+public import Theorems.Thm_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
+public import Theorems.Thm_AlgebraicCurve_prox_eq_zero_of_far_of_chart
+public import Theorems.Thm_ModularCurve_MultCovering_linkMatrixInv_mul
+public import Theorems.Thm_ModularCurve_MultCovering_linkMatrix_mul_inv
+public import Theorems.Thm_ModularCurve_MultCovering_eq_sum_linkMatrix_smul_goodFamily
+public import Theorems.Thm_ModularCurve_MultCovering_linkBudget_spec
+public import Theorems.Thm_ModularCurve_MultCovering_goodFamily_zero_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_abs_prox_evalVec_le_of_mem_infChart_dom_of_forall_abv_evalAt_goodFamily_lt_one
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -119,7 +124,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p)
   have htc0 : t cP ≠ 0 := ht0 cP
   have hx0 : x ≠ 0 := by
     intro h0; have := congrFun h0 cP
-    simp only [hx, Pi.zero_apply] at this
+    simp only [hx] at this
     rw [mul_inv_cancel₀ htc0, Place.evalAt_one] at this
     exact one_ne_zero this
   have hy0 : y ≠ 0 := by

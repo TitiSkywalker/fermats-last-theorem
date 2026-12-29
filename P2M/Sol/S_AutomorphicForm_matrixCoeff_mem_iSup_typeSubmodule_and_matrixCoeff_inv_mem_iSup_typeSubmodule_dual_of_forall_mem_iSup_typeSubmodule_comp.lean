@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_matrixCoeff_mem_iSup_typeSubmodule_and_matrixCoeff_inv_mem_iSup_typeSubmodule_dual_of_forall_mem_iSup_typeSubmodule_comp
 
 set_option autoImplicit false
@@ -374,7 +380,7 @@ theorem dualCoeffFun_transRep_mem_iSup {J : Type*} {W : J → Type*} [∀ j, Add
   have hS'mem : ∀ ν : ∀ a : t, Module.Dual ℂ (W (i a)),
       ν ∈ S' ↔ ∃ l : Module.Dual ℂ E, ∀ w : Q, glue ν (w : ∀ a : t, W (i a)) = l (q w) := by
     intro ν
-    simp only [S', Submodule.mem_comap, LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [S', LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
     constructor
     · rintro ⟨l, hl⟩
       refine ⟨l, fun w => ?_⟩

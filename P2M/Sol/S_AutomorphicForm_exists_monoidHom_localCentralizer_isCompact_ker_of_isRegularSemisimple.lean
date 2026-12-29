@@ -1,10 +1,16 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_monoidHom_localCentralizer_isCompact_ker_of_isRegularSemisimple
 
 set_option autoImplicit false
@@ -163,7 +169,7 @@ private theorem isCompact_of_coords (B : Set F) (hB : IsCompact B) (m₁ m₂ : 
     fun_prop
   have hmem : ∀ (a b : F), a ∈ B → b ∈ B → ∀ i j, (a • m₁ + b • m₂) i j ∈ U := by
     intro a b ha hb i j
-    simp only [hU, Set.mem_iUnion, Set.mem_image, Set.mem_prod, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+    simp only [hU, Set.mem_iUnion, Set.mem_prod, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
     exact ⟨i, j, (a, b), ⟨ha, hb⟩, rfl⟩
   refine (AutomorphicForm.isCompact_integralUnitsSet hUc).of_isClosed_subset hW fun w hw => ?_
   obtain ⟨⟨a, ha, b, hb, hw1⟩, ⟨a', ha', b', hb', hw2⟩⟩ := hshape w hw
@@ -182,7 +188,7 @@ private theorem fin_two_mul_sub_eq_zero (g : Matrix (Fin 2) (Fin 2) F) {l₁ l�
   rw [Matrix.trace_fin_two] at hsum
   rw [Matrix.det_fin_two] at hprod
   ext i j : 1
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;>
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
     first
     | linear_combination (-g 0 0) * hsum + hprod
     | linear_combination (-g 0 1) * hsum
@@ -202,7 +208,7 @@ private theorem trace_eProj (hne : l₁ ≠ l₂) (hsum : l₁ + l₂ = Matrix.t
   have hne' : l₁ - l₂ ≠ 0 := sub_ne_zero.2 hne
   have h : Matrix.trace (eProj g l₁ l₂) = (l₁ - l₂)⁻¹ * (l₁ - l₂) := by
     simp only [eProj, Matrix.trace_smul, Matrix.trace_sub, Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat,
-      smul_eq_mul, ← hsum]
+      ← hsum]
     ring
   rw [h, inv_mul_cancel₀ hne']
 
@@ -267,9 +273,9 @@ private theorem exists_coords_of_mem_centralizer (hΔ : IsUnit (Matrix.trace gm 
   rw [hG] at hab
   refine ⟨a, b, hab, ?_, ?_⟩
   · simp only [muOf, hab, add_mul, smul_mul_assoc, one_mul, mul_eProj hsum hprod, Matrix.trace_add,
-      Matrix.trace_smul, trace_eProj hne hsum, smul_eq_mul, mul_one, smul_smul]
+      Matrix.trace_smul, trace_eProj hne hsum, smul_eq_mul, mul_one]
   · simp only [muOf, hab, add_mul, smul_mul_assoc, one_mul, mul_one_sub_eProj hne hsum hprod, Matrix.trace_add,
-      Matrix.trace_smul, trace_one_sub_eProj hne hsum, smul_eq_mul, mul_one, smul_smul]
+      Matrix.trace_smul, trace_one_sub_eProj hne hsum, smul_eq_mul, mul_one]
 
 private theorem coe_eq_mu_smul (hΔ : IsUnit (Matrix.trace gm ^ 2 - 4 * Matrix.det gm))
     (hne : l₁ ≠ l₂) (hsum : l₁ + l₂ = Matrix.trace gm) (hprod : l₁ * l₂ = Matrix.det gm)
@@ -295,7 +301,7 @@ private theorem det_eq_mu_mul (hΔ : IsUnit (Matrix.trace gm ^ 2 - 4 * Matrix.de
   rw [hab, h1, h2]
   rw [Matrix.trace_fin_two] at hsum
   rw [Matrix.det_fin_two] at hprod
-  simp only [Matrix.det_fin_two, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, if_true,
+  simp only [Matrix.det_fin_two, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, if_true,
     Fin.isValue, if_false, one_ne_zero, zero_ne_one, mul_one, mul_zero, zero_add]
   linear_combination (-(a * b)) * hsum + (-(b ^ 2)) * hprod
 
@@ -479,7 +485,7 @@ private def normForm (t d a b : F) : F := a * a + a * b * t + b * b * d
 private theorem det_smul_one_add_smul (gm : Matrix (Fin 2) (Fin 2) F) (a b : F) :
     Matrix.det (a • (1 : Matrix (Fin 2) (Fin 2) F) + b • gm) = normForm (Matrix.trace gm) (Matrix.det gm) a b := by
   simp only [Matrix.det_fin_two, Matrix.trace_fin_two, normForm, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply,
-    smul_eq_mul, Fin.isValue, if_true, zero_ne_one, one_ne_zero, if_false, mul_one, mul_zero, zero_add]
+    Fin.isValue, if_true, zero_ne_one, one_ne_zero, if_false, mul_one, mul_zero, zero_add]
   ring
 
 private theorem normForm_ne_zero {t d : F} (hirr : ∀ x : F, x * x - t * x + d ≠ 0) {a b : F} (hab : a ≠ 0 ∨ b ≠ 0) :
@@ -493,7 +499,7 @@ private theorem normForm_ne_zero {t d : F} (hirr : ∀ x : F, x * x - t * x + d 
   · have hx := hirr (-a / b)
     have hbinv : b * b⁻¹ = 1 := mul_inv_cancel₀ hb
     have hrepr : normForm t d a b = b * b * ((-a / b) * (-a / b) - t * (-a / b) + d) := by
-      simp only [normForm, div_eq_mul_inv]
+      simp only [normForm]
       linear_combination (-(a * a * (1 + b * b⁻¹) + t * a * b)) * hbinv
     rw [hrepr]
     exact mul_ne_zero (mul_ne_zero hb hb) hx

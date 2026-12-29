@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_comp_openInclusion_eq_openInclusion_comp_of_local_lift
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem solution
     have h1 : ((OX WX).ι ≫ hZ).base z = hZ.base (gZ.base v) := by
       rw [Scheme.Hom.comp_base, TopCat.comp_app, hv]
     rw [h1, ← TopCat.comp_app, ← Scheme.Hom.comp_base, hhZg]
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app]
+    simp only [Scheme.Hom.comp_base]
 
     have h2 : (X₀.homOfLE hV ≫ (h₀ ∣_ U)).base v ∈ (g ⁻¹ᵁ O WA : Set _) := by
       rw [hO]

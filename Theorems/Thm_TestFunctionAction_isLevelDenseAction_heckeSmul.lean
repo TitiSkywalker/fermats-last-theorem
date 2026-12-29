@@ -1,7 +1,13 @@
-import Definitions.Def_RepTheory_LevelDensity
-import Definitions.Def_RepTheory_TestFunctionActionHom
-import P2M.Util
-import P2M.Sol.S_TestFunctionAction_isLevelDenseAction_heckeSmul
+module
+public import Definitions.Def_RepTheory_LevelDensity
+public import Definitions.Def_RepTheory_TestFunctionActionHom
+public import P2M.Util
+public import P2M.Sol.S_TestFunctionAction_isLevelDenseAction_heckeSmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

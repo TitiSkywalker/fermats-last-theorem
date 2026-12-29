@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Theorems.Thm_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_LanglandsTunnell_CubicInduction_discreteTopology_range_globalPointsGL_three_rat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
+public import Theorems.Thm_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_discreteTopology_range_globalPointsGL_three_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_exists_isSlabDomain
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -36,12 +41,12 @@ private theorem exists_isOpen_inter_range_eq_singleton :
   obtain ⟨V, hV, hpre⟩ := isOpen_induced_iff.mp h1
   refine ⟨V, hV, ?_⟩
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_singleton_iff, SetLike.mem_coe]
+  simp only [Set.mem_singleton_iff, SetLike.mem_coe]
   constructor
   · rintro ⟨hxV, hxΓ⟩
     have hx : (⟨x, hxΓ⟩ : ↥(globalPointsGL 3 (𝓞 ℚ) ℚ).range) ∈ Subtype.val ⁻¹' V := hxV
     rw [hpre] at hx
-    simpa using congrArg Subtype.val (Set.mem_singleton_iff.mp hx)
+    exact congrArg Subtype.val (Set.mem_singleton_iff.mp hx)
   · rintro rfl
     refine ⟨?_, Subgroup.one_mem _⟩
     have h : (1 : ↥(globalPointsGL 3 (𝓞 ℚ) ℚ).range) ∈ Subtype.val ⁻¹' V := by

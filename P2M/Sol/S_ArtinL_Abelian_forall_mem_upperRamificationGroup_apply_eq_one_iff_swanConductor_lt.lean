@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
-import Theorems.Thm_IsLocalRing_forall_mem_upperRamificationGroup_iff_finsum_indicator_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
+public import Theorems.Thm_IsLocalRing_forall_mem_upperRamificationGroup_iff_finsum_indicator_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ theorem maximalIdeal_eq_span {π : VA K v} (hπ : v.valuation K (π : K) = WithZ
     rw [Ideal.mem_span_singleton']
     have hx' : v.valuation K (x : K) ≤ WithZero.exp (-1 : ℤ) := by
       have := (lt_exp_iff_le_exp_sub_one (v.valuation K (x : K)) 0).1 (by rwa [WithZero.exp_zero])
-      simpa using this
+      exact this
     refine ⟨⟨(x : K) / π, (coe_mem_iff K v _).2 ?_⟩, ?_⟩
     · rw [map_div₀, hπ, div_le_one₀ (by rw [← hπ]; exact (Valuation.pos_iff _).2 (uniformizer_ne_zero hπ))]
       exact hx'

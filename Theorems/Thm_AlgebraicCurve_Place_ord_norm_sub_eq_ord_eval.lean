@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Norm.Transitivity
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
+module
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve
 

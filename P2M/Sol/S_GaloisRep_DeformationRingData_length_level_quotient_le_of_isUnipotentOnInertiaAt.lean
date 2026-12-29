@@ -1,101 +1,94 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Injective
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Data.Nat.Lattice
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Finiteness.Prod
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Tactic.Group
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.RingTheory.OrderOfVanishing.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.KrullDimension.PID
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Algebra.Module.LinearMap.Defs
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Algebra.ClopenNhdofOne
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Int.GCD
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Theorems.Thm_Module_length_quotient_le_of_inertia_leibniz_family
-import Theorems.Thm_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt
-import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_Matrix_exists_adapted_basis_of_unipotent_family
-import Theorems.Thm_Matrix_exists_adapted_frob_shape
-import Theorems.Thm_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.Algebra.Module.Injective
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.Data.Nat.Lattice
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Tactic.Group
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.RingTheory.OrderOfVanishing.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.KrullDimension.PID
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Topology.Algebra.ClopenNhdofOne
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Polynomial.Content
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Int.GCD
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Theorems.Thm_Module_length_quotient_le_of_inertia_leibniz_family
+public import Theorems.Thm_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt
+public import Theorems.Thm_GaloisRepAdic_det_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_Matrix_exists_adapted_basis_of_unipotent_family
+public import Theorems.Thm_Matrix_exists_adapted_frob_shape
+public import Theorems.Thm_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnipotentOnInertiaAt
 
 set_option autoImplicit false
@@ -283,7 +276,7 @@ theorem Λₗ_map_mul' [Mul G] {M : Type} [CommRing M] [Algebra 𝒪 M]
       Fbar x b G ρ M g₁ * Λₗ x b G ρ φ g₂ + Λₗ x b G ρ φ g₁ * Fbar x b G ρ M g₂ := by
   ext i j
   simp only [Λₗ_apply, Matrix.add_apply, Matrix.mul_apply, Fbar_apply,
-    hρ, LinearMap.toMatrix_comp b b b, Matrix.mul_apply]
+    hρ, LinearMap.toMatrix_comp b b b]
   rw [show cotOfEntry x (∑ k, LinearMap.toMatrix b b (ρ g₁) i k * LinearMap.toMatrix b b (ρ g₂) k j)
       = ∑ k, cotOfEntry x (LinearMap.toMatrix b b (ρ g₁) i k * LinearMap.toMatrix b b (ρ g₂) k j)
     from map_sum (cotOfEntry x) _ _]
@@ -307,7 +300,7 @@ theorem trace_Λₗ_eq_of_fbar_eq_one {M : Type} [CommRing M] [Algebra 𝒪 M]
   have h01 : algebraMap 𝒪 M (x (LinearMap.toMatrix b b (ρhom τ) 0 1)) = 0 := by
     have := congrFun (congrFun hτ 0) 1; simpa [Fbar_apply, Matrix.one_apply] using this
   have h10 : algebraMap 𝒪 M (x (LinearMap.toMatrix b b (ρhom τ) 1 0)) = 0 := by
-    have := congrFun (congrFun hτ 1) 0; simpa [Fbar_apply, Matrix.one_apply] using this
+    have := congrFun (congrFun hτ 1) 0; simpa [Fbar_apply] using this
   rw [Matrix.trace_fin_two, Λₗ_apply, Λₗ_apply, Matrix.det_fin_two, map_sub,
     cotOfEntry_apply, cotOfEntry_apply, cotOfEntry_apply, cotOfEntry_apply,
     toCotangent_δ_mul, toCotangent_δ_mul, map_sub, map_add, map_add, map_smul, map_smul,
@@ -430,7 +423,7 @@ theorem adjTrace_Λₗ_eq {M : Type} [CommRing M] [Algebra 𝒪 M]
   rw [Matrix.adjugate_fin_two, Matrix.trace_fin_two, Matrix.mul_apply, Matrix.mul_apply,
     Fin.sum_univ_two, Fin.sum_univ_two]
   simp only [Fbar_apply, Λₗ_apply, cotOfEntry_apply, Matrix.of_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
 end AdjTrace
@@ -538,7 +531,7 @@ theorem trace_eq_two_and_sq_eq_zero_of_charpoly [Nontrivial R]
   have e1 : M.trace = 2 := by
     have h1 := congrArg (fun p => Polynomial.coeff p 1) hch
     simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul,
-      Polynomial.coeff_X_one, Polynomial.coeff_X_pow, Polynomial.coeff_C, mul_one] at h1
+      Polynomial.coeff_X_pow, Polynomial.coeff_C, mul_one] at h1
     simpa using h1
   have e0 : M.det = 1 := by
     have h0 := congrArg (fun p => Polynomial.coeff p 0) hch
@@ -548,7 +541,7 @@ theorem trace_eq_two_and_sq_eq_zero_of_charpoly [Nontrivial R]
   have hCH := Matrix.aeval_self_charpoly M
   rw [h] at hCH
   have hsq : (M - 1) ^ 2 = 0 := by
-    simpa [map_pow, map_sub, Polynomial.aeval_X] using hCH
+    simpa [map_pow, Polynomial.aeval_X] using hCH
   exact ⟨e1, e0, by rw [← pow_two]; exact hsq⟩
 
 theorem exists_adapted_basis [IsDomain R] [ValuationRing R]
@@ -586,7 +579,7 @@ theorem shape_map {S : Type} [CommRing S] (f : R →+* S)
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [sl2M, Matrix.map_apply]
+    simp [sl2M]
 
 end WCOTAdapt
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnipotentOnInertiaAt.WCOTTameD"
@@ -641,7 +634,7 @@ theorem trace_eq_zero_of_adjugate_trace (Fb Λ U U' : Matrix (Fin 2) (Fin 2) R)
     rw [add_mul, Matrix.one_mul, Matrix.trace_add]
     congr 1
     rw [Matrix.trace_fin_two]
-    simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [sl2M, Matrix.mul_apply]
   rw [hexp, hu, mul_zero, add_zero] at h1
 
   rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, hUU', Matrix.one_mul] at h1
@@ -764,7 +757,7 @@ theorem lengthLevelB
         = (Mof g).map (algebraMap 𝒪 (𝒪 ⧸ (IsLocalRing.maximalIdeal 𝒪) ^ (n + 1))) := by
     intro g
     ext i j
-    simp only [Fbar_apply, hMofdef, Matrix.map_apply]
+    simp only [Fbar_apply, Matrix.map_apply]
     rfl
 
   have hdet1 : ∀ τ ∈ P.inertiaSubgroupIn ℚ,
@@ -869,7 +862,7 @@ theorem lengthLevelB
         rw [h3, h1, hσinv]
         abel
       have h4 := congrArg (· * Mof σ) h2
-      simpa [Matrix.mul_assoc, hinvσ, smul_mul_assoc] using h4
+      simpa [Matrix.mul_assoc, hinvσ] using h4
     have hN₀P : (Mof τ₀ - 1) * Pad = Pad * WCOTAdapt.sl2M 0 t 0 := by
       rw [sub_mul, one_mul, hA₀P, mul_add, mul_one]
       abel

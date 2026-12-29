@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

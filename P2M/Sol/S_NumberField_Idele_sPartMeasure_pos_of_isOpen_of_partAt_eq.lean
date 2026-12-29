@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_sPartMeasure_pos_of_isOpen_of_partAt_eq
 
 set_option autoImplicit false

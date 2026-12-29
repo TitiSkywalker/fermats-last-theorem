@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeModule_IharaDataAt
-import Theorems.Thm_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeModule_IharaDataAt
+public import Theorems.Thm_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_iharaClauseAt_cornerRung_one
 
 set_option autoImplicit false
@@ -54,7 +59,7 @@ theorem solution
   let L : LegDatum (T := S.CornerRing i₀) (T' := S'.CornerRing i₀')
       (M := ↥(cornerSubmodule (M := V) (S.e i₀))) (M' := ↥(cornerSubmodule (M := V') (S'.e i₀'))) (𝒪 := 𝒪) P P' 1 :=
     ⟨![iα], ![jα], fun k m' m => by fin_cases k; exact hadj m' m, ![![Δ₀]],
-      fun k k' m => by fin_cases k; fin_cases k'; simpa using hji m⟩
+      fun k k' m => by fin_cases k; fin_cases k'; exact hji m⟩
   have hiComb : ∀ v, iComb L ![1] v = iα v := fun v => by
     simp [iComb, L]
   have hjComb : ∀ m', jComb L ![1] m' = jα m' := fun m' => by

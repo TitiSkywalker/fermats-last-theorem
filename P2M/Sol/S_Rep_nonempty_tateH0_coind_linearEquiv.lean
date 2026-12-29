@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tateH0_coind_linearEquiv
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ lemma coindV_apply_mul (f : coindV S.subtype ρ) (s : S) (x : G) : (f : G → B)
 lemma apply_eq_apply_one (f : coindV S.subtype ρ) (hf : f ∈ (Representation.coind S.subtype ρ).invariants) (x : G) :
     (f : G → B) x = (f : G → B) 1 := by
   have := congrArg (fun h : coindV S.subtype ρ => (h : G → B) 1) ((mem_invariants _ _).1 hf x)
-  simpa [coind_apply_apply] using this
+  simpa using this
 
 def const (b : ρ.invariants) : coindV S.subtype ρ :=
   ⟨fun _ => (b : B), fun s x => ((mem_invariants _ _).1 b.2 s).symm⟩

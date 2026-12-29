@@ -1,63 +1,34 @@
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsLocalIntegral_godementWhittaker_iotaGL_eq_sum_rsLocalIntegral_mul_godementZeta
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementWhittaker3_iotaGL_eq_of_pureTensor
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
-import Theorems.Thm_RSCarrier_integrable_and_rsLocalIntegral_mul_left_eq_of_forall_lintegral_conj_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualWhittakerFn3_godementWhittaker3_eq_godementWhittaker3_matFourier23_dual
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetWhittaker3_diagonal3_mul_eq_mul_godementWhittaker3_of_chamber
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_godementUnfold_of_principalSeries2_of_admissible_ed2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_psiLocal_mul_transposeInvN_eq_mul_integral_psiLocal_mul_dual
-import Theorems.Thm_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_rowFourier23_jacquet_godementIntegrand_of_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier23_leftBlock_mul_lastCol_mul_const
-import Theorems.Thm_LanglandsTunnell_CubicInduction_godementDock_diagFlip_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_setIntegral_translate_transposeTwist_eq_mul_sum_of_forall_setIntegral_translate_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualPartner_block_of_admissible
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetIntegral_principalSeries2_smooth_law_central_flip
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_rsIntegrand_godementSlot_of_integrable_unfold
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualSection_mem_principalSeries2_and_jacquetIntegral_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_subgroup_isOpen_isCompact_forall_apply_mul_eq_and_det_eq_one_and_transposeInv_mem
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_span_smooth_and_law_and_central_and_growth_and_shellRecurrence
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_measure_setOf_mem_localLevelOne_top_pos_and_lt_top
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_detTwist_jacquetWhittaker3_translate_whittaker_smooth_central_admissible_gauge
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mul_dual_eq_of_isGL3PsiWhittakerFn_inv_of_unipotent
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_integrable_godementZeta2_coefficient
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_rsLocalIntegral_godementWhittaker_iotaGL_eq_sum_rsLocalIntegral_mul_godementZeta
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementWhittaker3_iotaGL_eq_of_pureTensor
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_translate_eq_mul_sum_linearMap_of_admissible
+public import Theorems.Thm_RSCarrier_integrable_and_rsLocalIntegral_mul_left_eq_of_forall_lintegral_conj_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualWhittakerFn3_godementWhittaker3_eq_godementWhittaker3_matFourier23_dual
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetWhittaker3_diagonal3_mul_eq_mul_godementWhittaker3_of_chamber
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_godementUnfold_of_principalSeries2_of_admissible_ed2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_psiLocal_mul_transposeInvN_eq_mul_integral_psiLocal_mul_dual
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_conj_transposeInvN_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_rowFourier23_jacquet_godementIntegrand_of_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier23_leftBlock_mul_lastCol_mul_const
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_godementDock_diagFlip_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_setIntegral_translate_transposeTwist_eq_mul_sum_of_forall_setIntegral_translate_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualPartner_block_of_admissible
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetIntegral_principalSeries2_smooth_law_central_flip
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_rsIntegrand_godementSlot_of_integrable_unfold
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_dualSection_mem_principalSeries2_and_jacquetIntegral_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_subgroup_isOpen_isCompact_forall_apply_mul_eq_and_det_eq_one_and_transposeInv_mem
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_span_smooth_and_law_and_central_and_growth_and_shellRecurrence
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_measure_setOf_mem_localLevelOne_top_pos_and_lt_top
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_detTwist_jacquetWhittaker3_translate_whittaker_smooth_central_admissible_gauge
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mul_dual_eq_of_isGL3PsiWhittakerFn_inv_of_unipotent
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_integrable_godementZeta2_coefficient
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_rsLocalIntegral_jacquetWhittaker3_iotaGL_eq_sum_and_dual_eq_mul_sum_of_chamber_ed2
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.injEq LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.sizeOf_spec
 
@@ -413,8 +384,7 @@ theorem lintegral_comp_conj_diagonal2_eq (p : HeightOneSpectrum (𝓞 ℚ)) (a :
         ((x : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1) ⁻¹'
         (p.adicCompletionIntegers ℚ : Set (p.adicCompletion ℚ)) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers]
+    simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe]
     conv_lhs => rw [eq_unipotentGL2_of_mem p (x : GL (Fin 2) (p.adicCompletion ℚ)) x.2]
     exact unipotentGL2_mem_K0_iff p _
   have hKm : MeasurableSet {x : ↥(unipotentGL2Hom (R := (p.adicCompletion ℚ))).range |
@@ -489,7 +459,7 @@ theorem continuous_iotaGL : Continuous (iotaGL : G₂ → LocalGL3 p) := by
   have key : ∀ (M : G₂ → M2), Continuous M → Continuous fun k => embedMat2 (M k) := by
     intro M hM
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact (Continuous.matrix_elem hM _ _) | exact continuous_const
   rw [Units.continuous_iff]
   exact ⟨key _ Units.continuous_val, key _ Units.continuous_coe_inv⟩
@@ -662,7 +632,7 @@ theorem level_zero :
   have hk : ∃ k : ℤ, ∀ x : F, Valued.v x ≤ WithZero.exp k → psiLocal ℚ p x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p
     (psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -754,7 +724,7 @@ theorem isSchwartzBruhat_pad (φ : F × F → ℂ) (hφ : IsLocallyConstant φ �
     intro i j
     fin_cases i <;> fin_cases j
     · show Y 0 0 ∈ D 0 0
-      rw [hDdef]; simpa using h00
+      rw [hDdef]; exact h00
     · show Y 0 1 ∈ D 0 1
       rw [hDdef]; simpa using h01
     · show Y 0 2 ∈ D 0 2
@@ -762,9 +732,9 @@ theorem isSchwartzBruhat_pad (φ : F × F → ℂ) (hφ : IsLocallyConstant φ �
     · show Y 1 0 ∈ D 1 0
       rw [hDdef]; simpa using h10
     · show Y 1 1 ∈ D 1 1
-      rw [hDdef]; simpa using h11
+      rw [hDdef]; exact h11
     · show Y 1 2 ∈ D 1 2
-      rw [hDdef]; simp only [if_true, one_ne_zero, if_false]; exact ⟨_, h2, rfl⟩
+      rw [hDdef]; simp only [if_true, if_false]; exact ⟨_, h2, rfl⟩
 
 def colEmbed (v : F × F) : Mx := Matrix.of fun i k => if k = 2 then (if i = 0 then v.1 else v.2) else 0
 
@@ -1024,7 +994,7 @@ theorem solution
 
   set d₂ : GL (Fin 2) (p.adicCompletion ℚ) := diagonal2 p ![1, -1] with hd₂
   have hd₂M : ((d₂ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![1, 0; 0, -1] := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [hd₂, diagonal2_coe]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [hd₂]
 
   have hJS := fun (i : Fin n) =>
     LanglandsTunnell.CubicInduction.jacquetIntegral_principalSeries2_smooth_law_central_flip
@@ -1132,7 +1102,7 @@ theorem solution
     intro i a; fin_cases i
     · exact inv_norm _ _ (hσ 2) a
     · exact inv_norm _ _ (hσ 1) a
-  have h01D : ![-(σ 2), -(σ 1)] 1 < ![-(σ 2), -(σ 1)] 0 := by simpa using neg_lt_neg h12
+  have h01D : ![-(σ 2), -(σ 1)] 1 < ![-(σ 2), -(σ 1)] 0 := neg_lt_neg h12
   have hχD : IsLocallyConstant ((lam 0)⁻¹ : (p.adicCompletion ℚ)ˣ →* ℂˣ) := inv_lc _ (hlam 0)
 
   have hB4a := fun (i : Fin n) =>
@@ -1313,13 +1283,13 @@ theorem solution
     have ha2 : antidiagonal2 p = w₀p := by
       apply Units.ext; rw [hw₀p]; ext a b; fin_cases a <;> fin_cases b <;> simp [antidiagonal2]
     have hu2 : ∀ x : (p.adicCompletion ℚ), upperUnipotent2 p x = unipotentGL2 x := fun x => by
-      apply Units.ext; ext a b; fin_cases a <;> fin_cases b <;> simp [upperUnipotent2, unipotentGL2]
+      apply Units.ext; ext a b; fin_cases a <;> fin_cases b <;> simp [unipotentGL2]
     have hJ : ∀ k : GL (Fin 2) (p.adicCompletion ℚ),
         (∫ x : (p.adicCompletion ℚ), psiLocal ℚ p x * φPS i (antidiagonal2 p * upperUnipotent2 p x * (w₀p * transposeInvN (Fin 2) k)) ∂(selfDualHaarAt ℚ p)) =
           ∫ x : (p.adicCompletion ℚ), (psiLocal ℚ p)⁻¹ x * φPS i (w₀p * transposeInvN (Fin 2) (antidiagonal2 p * upperUnipotent2 p x * k)) ∂(selfDualHaarAt ℚ p) := by
       intro k
       have e := (h98.2 (psiLocal ℚ p) (selfDualHaarAt ℚ p) k).2
-      simp only [ha2, hu2]
+      simp only [ha2]
       simp only [mul_comm (((psiLocal ℚ p) : (p.adicCompletion ℚ) → ℂ) _) _, mul_comm ((((psiLocal ℚ p)⁻¹ : AddChar (p.adicCompletion ℚ) ℂ) : (p.adicCompletion ℚ) → ℂ) _) _]
       exact e.symm
     have h := hB2 i g' ((h4' (longWeyl3 * transposeInv3 g')).1 i)
@@ -1378,7 +1348,7 @@ theorem solution
     refine Units.continuous_iff.2 ⟨?_, ?_⟩
     · simp only [Function.comp_def, coe_transposeInvN]
       exact (Units.continuous_coe_inv (M := Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))).matrix_transpose
-    · simp only [← Matrix.coe_units_inv, coe_inv_transposeInvN]
+    · simp only [coe_inv_transposeInvN]
       exact (Units.continuous_val (M := Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))).matrix_transpose
   have hcFlc : ∀ j, IsLocallyConstant (cF j) := fun j =>
     (C3bGlueQ.isLocallyConstant_modulus_det p).comp₂ ((hclc j).comp_continuous hTcont) (· * ·)
@@ -1389,7 +1359,7 @@ theorem solution
   have hφflat_mem : ∀ i, φflat i ∈ principalSeries2 p ![(lam 2)⁻¹, (lam 1)⁻¹] := by
     intro i
     first
-      | (have h__af := rightTranslate2_mem_principalSeries2 (hφdual i) w₀p; simp [rightTranslate2_apply] at h__af; exact h__af)
+      | (have h__af := rightTranslate2_mem_principalSeries2 (hφdual i) w₀p; simp at h__af; exact h__af)
   have hJW := fun (i : Fin n) (k : GL (Fin 2) (p.adicCompletion ℚ)) =>
     LanglandsTunnell.CubicInduction.integral_psiLocal_mul_transposeInvN_eq_mul_integral_psiLocal_mul_dual
       p ![lam 1, lam 2] (φPS i) (hφPS i).1 w₀p hw₀p (d₂ * k)
@@ -1412,7 +1382,7 @@ theorem solution
       rw [hk, ← mul_assoc]
     simp only [hW₁F, hW₁]
     rw [h]
-    simp only [e, hcJW, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    simp only [e, hcJW, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
 
   obtain ⟨θF, hwFcentral⟩ := hP.2.2.2.2.1
   have hwFsm := hP.2.2.1
@@ -1502,7 +1472,7 @@ theorem solution
         have hq7 := C3bGlueQ.dual_pair_unipotent_invariant p lam hlam Φ hΦ T W₃ hW₃ w₂ hw₂law' w₀p hw₀p
           (d₂ * h * d₂⁻¹) ((hd₂N h).1 hh) (d₂ * g)
         have e1 : d₂ * h * d₂⁻¹ * (d₂ * g) = d₂ * (h * g) := by group
-        simp only [e1, hwF] at hq7 ⊢
+        simp only [e1] at hq7 ⊢
         exact hq7)
       (C3bGlueQ.measurable_rsIntegrand p _ _
         ((C3bGlueQ.isLocallyConstant_jacquetWhittaker3_iotaGL_and_dual p lam hlam Φ hΦ T W₃ hW₃).2.comp_continuous
@@ -1547,7 +1517,7 @@ theorem solution
     intro i j s
     rw [godementZeta2_apply]
     refine congrArg (fun f : GL (Fin 2) (p.adicCompletion ℚ) → ℂ => ∫ h, f h ∂μ₂) (funext fun h => ?_)
-    simp only [hcF, hφ₁D]
+    simp only [hφ₁D]
     have hx : ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ≠ 0 := by
       exact_mod_cast (modulus_pos (Units.ne_zero _)).ne'
     have hpow : ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s + 3 / 2) = ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s + 1 / 2) := by
@@ -1558,12 +1528,12 @@ theorem solution
   have hneg1 : d₂ * d₁ = Matrix.GeneralLinearGroup.scalar (Fin 2) (-1) := by
     apply Units.ext
     rw [Units.val_mul, hd₂M, hd₁M]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   have hTz : transposeInvN (Fin 2) (Matrix.GeneralLinearGroup.scalar (Fin 2) (-1 : (p.adicCompletion ℚ)ˣ)) =
       Matrix.GeneralLinearGroup.scalar (Fin 2) (-1) := by
     apply Units.ext
     rw [coe_transposeInvN, ← map_inv, inv_neg_one]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
   have hTd : ∀ g : GL (Fin 2) (p.adicCompletion ℚ), transposeInvN (Fin 2) (d₂ * (d₁ * g)) =
       Matrix.GeneralLinearGroup.scalar (Fin 2) (-1) * transposeInvN (Fin 2) g := by
     intro g
@@ -1575,7 +1545,7 @@ theorem solution
     congr 1
     apply Units.ext
     rw [Units.val_mul, Units.val_mul]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, hw₀p, Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, hw₀p, Fin.sum_univ_two]
   have hδd₂' : ∀ g : GL (Fin 2) (p.adicCompletion ℚ), (modulus ((Matrix.GeneralLinearGroup.det (d₂ * g) : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) = (modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) := hδd₂
   have hδd₁' : ∀ g : GL (Fin 2) (p.adicCompletion ℚ), (modulus ((Matrix.GeneralLinearGroup.det (d₁ * g) : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) = (modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) := hδd₁
   have hW₁Fd₁ : ∀ (i : Fin n) (g : GL (Fin 2) (p.adicCompletion ℚ)), W₁F i (d₁ * g) = cPS * W₁ i (w₀p * transposeInvN (Fin 2) g) := by

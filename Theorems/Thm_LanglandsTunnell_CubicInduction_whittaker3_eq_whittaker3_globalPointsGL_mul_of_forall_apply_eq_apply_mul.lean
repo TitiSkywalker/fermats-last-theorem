@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_whittaker3_eq_whittaker3_globalPointsGL_mul_of_forall_apply_eq_apply_mul
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_whittaker3_eq_whittaker3_globalPointsGL_mul_of_forall_apply_eq_apply_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

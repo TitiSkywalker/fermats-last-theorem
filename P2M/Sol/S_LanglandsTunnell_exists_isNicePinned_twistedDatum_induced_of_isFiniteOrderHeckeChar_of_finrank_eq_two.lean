@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
-import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import Theorems.Thm_LanglandsTunnell_HeckeTate_isNicePinned_heckeDatum
-import Theorems.Thm_LanglandsTunnell_Converse_isNicePinned_of_entire_pair
-import Theorems.Thm_LanglandsTunnell_Converse_isArchCompAt_comp_idelicNorm_genuineBaseChange
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
-import Theorems.Thm_LanglandsTunnell_exists_mem_normOneIdeles_mul_comp_idelicNorm_ne_one_of_finrank_eq_two
-import Theorems.Thm_LanglandsTunnell_wellFormed_converges_twistedDatum_and_archFactor_lFun_heckeDatum_eq_induced_of_finrank_eq_two
-import Theorems.Thm_LanglandsTunnell_exists_heckeRootNumber_eq_mul_pinnedRootNumber_and_heckeConductor_eq_induced_of_finrank_eq_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_LanglandsTunnell_HeckeTate_isNicePinned_heckeDatum
+public import Theorems.Thm_LanglandsTunnell_Converse_isArchCompAt_comp_idelicNorm_genuineBaseChange
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isArchCompAt_zero_of_isOfFinOrder
+public import Theorems.Thm_LanglandsTunnell_exists_mem_normOneIdeles_mul_comp_idelicNorm_ne_one_of_finrank_eq_two
+public import Theorems.Thm_LanglandsTunnell_wellFormed_converges_twistedDatum_and_archFactor_lFun_heckeDatum_eq_induced_of_finrank_eq_two
+public import Theorems.Thm_LanglandsTunnell_exists_heckeRootNumber_eq_mul_pinnedRootNumber_and_heckeConductor_eq_induced_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isNicePinned_twistedDatum_induced_of_isFiniteOrderHeckeChar_of_finrank_eq_two
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -201,7 +203,7 @@ theorem fibre_of_inertiaDeg_eq_two (h2 : Module.finrank F E = 2) {v : HeightOneS
     have := hpos w' (by simp)
     rw [hf] at this
     omega
-  nlinarith
+  linarith
 
 theorem finite_setOf_under_mem (T : Finset (HeightOneSpectrum (𝓞 F))) :
     {w : HeightOneSpectrum (𝓞 E) | w.under (𝓞 F) ∈ T}.Finite := by
@@ -209,7 +211,7 @@ theorem finite_setOf_under_mem (T : Finset (HeightOneSpectrum (𝓞 F))) :
       ⋃ v ∈ (T : Set (HeightOneSpectrum (𝓞 F))),
         Set.range (Subtype.val : v.Extension (𝓞 E) → HeightOneSpectrum (𝓞 E)) := by
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_range, Finset.mem_coe]
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_range]
     constructor
     · intro hw
       exact ⟨w.under (𝓞 F), hw, ⟨w, rfl⟩, rfl⟩
@@ -232,7 +234,7 @@ theorem exists_finset_ramified :
     have hsub : {w : HeightOneSpectrum (𝓞 E) | ∃ p ∈ B, p.Prime ∧ (p : 𝓞 E) ∈ w.asIdeal} ⊆
         ⋃ p ∈ (B.filter Nat.Prime), {w : HeightOneSpectrum (𝓞 E) | w.asIdeal ∣ Ideal.span {(p : 𝓞 E)}} := by
       rintro w ⟨p, hpB, hp, hpv⟩
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_filter, exists_prop]
+      simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_filter]
       exact ⟨p, ⟨hpB, hp⟩, by rw [Ideal.dvd_span_singleton]; exact hpv⟩
     refine Set.Finite.subset ?_ hsub
     refine Set.Finite.biUnion (Finset.finite_toSet _) fun p hp => ?_
@@ -644,8 +646,8 @@ theorem boundedOnStrips_one_sub (c : ℂ) (q : ℕ) (hq : 0 < q) (α β : ℝ) :
   have hq1 : (1 : ℝ) ≤ q := by exact_mod_cast hq
   have hx : α * s.re + β ≤ α * a + β ∨ α * s.re + β ≤ α * b + β := by
     rcases le_total 0 α with hα | hα
-    · exact Or.inr (by nlinarith [mul_le_mul_of_nonneg_left h2 hα])
-    · exact Or.inl (by nlinarith [mul_le_mul_of_nonpos_left h1 hα])
+    · exact Or.inr (by linarith [mul_le_mul_of_nonneg_left h2 hα])
+    · exact Or.inl (by linarith [mul_le_mul_of_nonpos_left h1 hα])
   rcases hx with h | h
   · exact (Real.rpow_le_rpow_of_exponent_le hq1 h).trans (le_add_of_nonneg_right (by positivity))
   · exact (Real.rpow_le_rpow_of_exponent_le hq1 h).trans (le_add_of_nonneg_left (by positivity))
@@ -1023,7 +1025,7 @@ theorem isNicePinned_twist
     by_cases h : (w'.comap (algebraMap E M)).IsReal
     · simp only [kC', dif_pos h, Int.natAbs_zero]
     · simp only [kC', dif_neg h]
-      split_ifs <;> simp [Int.natAbs_neg]
+      split_ifs <;> simp
 
   have hnice := LanglandsTunnell.HeckeTate.isNicePinned_heckeDatum M lam hlam_adm hlam_ne uR' aR' uC' kC'
     hRM hCM
@@ -1216,7 +1218,7 @@ theorem isNicePinned_twist
       congr 1
       ring
     rw [zpow_neg, zpow_natCast]
-    simp only [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, mul_pow, mul_inv]
+    simp only [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, mul_pow]
     rw [← hkey, mul_pow, inv_pow]
     ring
 
@@ -1284,7 +1286,7 @@ theorem isNicePinned_twist
       rw [← Complex.cpow_add _ _ hq0]
       congr 1
       ring
-    simp only [Units.val_mul, Units.val_pow_eq_pow_val, mul_pow]
+    simp only [Units.val_mul, Units.val_pow_eq_pow_val]
     rw [← hkey, mul_pow]
     ring
 

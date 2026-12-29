@@ -1,7 +1,12 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Theorems.Thm_ModularCurve_exists_blrDecomposition_heckeTorsion_of_span_eq_top_of_frobeniusQuadratic_of_dense
-import P2M.Util
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Theorems.Thm_ModularCurve_exists_blrDecomposition_heckeTorsion_of_span_eq_top_of_frobeniusQuadratic_of_dense
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_linearBlrBlock_of_span_eq_top_of_frobeniusQuadratic_of_dense
 
 set_option autoImplicit false

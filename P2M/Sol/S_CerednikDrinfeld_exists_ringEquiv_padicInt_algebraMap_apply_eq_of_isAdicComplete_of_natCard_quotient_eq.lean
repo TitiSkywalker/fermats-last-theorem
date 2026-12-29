@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_exists_ringEquiv_comp_eq_constantCoeff_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_ringEquiv_padicInt_algebraMap_apply_eq_of_isAdicComplete_of_natCard_quotient_eq
 
 set_option autoImplicit false

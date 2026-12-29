@@ -1,18 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_not_dvd_R_of_prime
-import Theorems.Thm_ModularCurve_exists_ringHom_qExpFunctionFieldC_coe_eq_coeffMap
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_CuspForm_exists_forall_weight_add_mul_qCoeff_congr_gammaH_level_div_of_alSlash_diamondLinH_p_integral
-import Theorems.Thm_ModularForm_exists_isIntegralQExp_qCoeff_congr_of_qCoeff_congr_intCast_gammaH
-import Theorems.Thm_CuspForm_exists_forall_qCoeff_alSlash_diamondLinH_p_integral_of_isIntegralQExp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_not_dvd_R_of_prime
+public import Theorems.Thm_ModularCurve_exists_ringHom_qExpFunctionFieldC_coe_eq_coeffMap
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_CuspForm_exists_forall_weight_add_mul_qCoeff_congr_gammaH_level_div_of_alSlash_diamondLinH_p_integral
+public import Theorems.Thm_ModularForm_exists_isIntegralQExp_qCoeff_congr_of_qCoeff_congr_intCast_gammaH
+public import Theorems.Thm_CuspForm_exists_forall_qCoeff_alSlash_diamondLinH_p_integral_of_isIntegralQExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpFunctionFieldC_gammaH_le_qExpFunctionFieldC_gammaH_infSubgroup
 attribute [-simp] ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -269,7 +270,7 @@ theorem solution
       have : (m : ℤ) = 0 := by
         have h := congrArg (fun z : Zbar => (z : ℂ)) hm
         simp only [eq_intCast] at h
-        exact_mod_cast (by simpa using h : ((m : ℂ)) = 0)
+        exact_mod_cast (h : ((m : ℂ)) = 0)
       rw [this]; exact zero_mem _)
   have hp𝔪 : (p : Zbar) ∈ 𝔪 := by
     have : ((p : ℤ) : Zbar) ∈ 𝔪 := (intCast_mem_iff hcomap (p : ℤ)).mpr dvd_rfl

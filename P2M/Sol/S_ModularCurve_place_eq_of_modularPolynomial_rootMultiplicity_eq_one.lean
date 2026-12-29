@@ -1,25 +1,23 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_modularFunctionFieldBar_eq_restrictScalars
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_of_prime
-import Theorems.Thm_ModularCurve_isIntegral_jqNModC_of_modularPolynomialData
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_modularFunctionFieldBar_eq_restrictScalars
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_of_prime
+public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_of_modularPolynomialData
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.RingTheory.Localization.Integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_place_eq_of_modularPolynomial_rootMultiplicity_eq_one
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen
@@ -122,7 +120,7 @@ private theorem aeval_taylor (v : Place K F) {Q S : Polynomial v.toValuationSubr
     aeval x (Q.map (algebraMap v.toValuationSubring F)) - algebraMap F F' ((Q.eval b : v.toValuationSubring) : F)
       = (x - algebraMap F F' (b : F)) * aeval x (S.map (algebraMap v.toValuationSubring F)) := by
   have h := congrArg (fun P : Polynomial v.toValuationSubring => aeval x (P.map (algebraMap v.toValuationSubring F))) hS
-  simpa [Polynomial.map_sub, Polynomial.map_mul, aeval_C, aeval_X, ← IsScalarTower.algebraMap_apply] using h
+  simpa [Polynomial.map_mul, aeval_C, aeval_X, ← IsScalarTower.algebraMap_apply] using h
 
 variable [Algebra.IsIntegral F F']
 
@@ -457,7 +455,7 @@ private theorem coe_eval_eq (j₁ j₂ : Qbar) (G : Polynomial (Polynomial ℤ))
   congr 1
   refine intPolyHom_ext ?_
   simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_mapRingHom,
-    Polynomial.map_X, RatFunc.algebraMap_X]
+    Polynomial.map_X]
   exact cf_X j₁
 
 private theorem pswap_eval (G : Polynomial (Polynomial ℤ)) (j₁ j₂ : Qbar) :
@@ -573,7 +571,7 @@ private theorem eval₂_Φ_bar (data : ModularPolynomialData p) :
   have hhom2 : (coeffEmb Qbar).comp evalAtJ =
       (Polynomial.aeval (R := ℤ) (coeffEmb Qbar jq)).toRingHom := by
     refine intPolyHom_ext ?_
-    simp [evalAtJ]
+    simp
   rw [hhom2] at h
   have hjp : (algebraMap (modularFunctionFieldBar p) Lq) (jpBar p)
       = coeffEmb Qbar (qExpand ℚ p jq) := rfl
@@ -1075,7 +1073,7 @@ private theorem aeval_ΦF_eq_zero (data : ModularPolynomialData p) :
       = (Polynomial.aeval (R := ℤ) (jBar p : F' p)).toRingHom from
       intPolyHom_ext (by
         show φ (Polynomial.aeval (R := ℤ) (RatFunc.X : RatFunc Qbar) X) = _
-        rw [aeval_X]; simpa [← RatFunc.algebraMap_X] using hφX)]
+        rw [aeval_X]; simpa using hφX)]
   exact eval₂_Φ_bar data
 
 private theorem isIntegral_jpBar (data : ModularPolynomialData p) :

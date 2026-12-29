@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_ModularForm_mdifferentiable_slash_heckeDiagMatrix
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_mdifferentiable_slash_heckeDiagMatrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
 open scoped ModularForm

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_bijective_tensorProduct_equalizer_of_faithfullyFlat_of_descentDatum
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem solution
   have hlin : ∀ (s t : S'), φ (algebraMap S' A' s ⊗ₜ[S] t) = s ⊗ₜ[S] algebraMap S' A' t := by
     intro s t
     have := AlgHom.congr_fun hφlin (s ⊗ₜ[S] t)
-    simpa [Algebra.TensorProduct.map_tmul] using this
+    simpa using this
 
   have hleft : ∀ (s : S') (y : S' ⊗[S] A'), (s ⊗ₜ[S] (1 : A')) * y = s • y := by
     intro s y
@@ -151,7 +156,7 @@ theorem solution
     apply LinearMap.ext
     intro w
     have key := AlgHom.congr_fun hφcoc w
-    simp only [AlgHom.coe_comp, Function.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at key
+    simp only [AlgHom.coe_comp, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at key
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
     rw [← agree_mapR, ← agree_assoc1, ← agree_mapL, ← agree_assoc2, ← agree_commN, ← agree_assoc2s, ← agree_mapR,
       ← agree_assoc1, ← agree_commL]
@@ -161,7 +166,7 @@ theorem solution
   have hEq : LinearMap.eqLocus ((φL : A' ⊗[S] S' →ₗ[S] S' ⊗[S] A') ∘ₗ (TensorProduct.mk S A' S').flip 1)
       (TensorProduct.mk S S' A' 1) = A.toSubmodule := by
     ext a
-    simp only [LinearMap.mem_eqLocus, LinearMap.coe_comp, Function.comp_apply, LinearMap.flip_apply,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.flip_apply,
       TensorProduct.mk_apply, Subalgebra.mem_toSubmodule]
     show φ (a ⊗ₜ[S] 1) = (1 : S') ⊗ₜ[S] a ↔ a ∈ A
     rw [AlgHom.mem_equalizer]

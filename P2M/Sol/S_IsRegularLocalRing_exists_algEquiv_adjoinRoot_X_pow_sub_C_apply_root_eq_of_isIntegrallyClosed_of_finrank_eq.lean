@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_exists_algEquiv_adjoinRoot_X_pow_sub_C_apply_root_eq_of_isIntegrallyClosed_of_finrank_eq
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

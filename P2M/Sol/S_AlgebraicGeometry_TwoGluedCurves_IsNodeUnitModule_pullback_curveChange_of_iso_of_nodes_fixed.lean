@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_pullback_curveChange_of_iso_of_nodes_fixed
 
 set_option autoImplicit false
@@ -30,10 +36,10 @@ theorem app_bijective_of_iso {Y : Scheme.{u}} {M M' : Y.Modules} (e : M ≅ M') 
     Function.Bijective (e.hom.app W) := by
   refine Function.bijective_iff_has_inverse.mpr ⟨e.inv.app W, fun m => ?_, fun m => ?_⟩
   · have := congrArg (fun φ => Scheme.Modules.Hom.app φ W m) e.hom_inv_id
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at this
+    simp only [Scheme.Modules.Hom.id_app] at this
     exact this
   · have := congrArg (fun φ => Scheme.Modules.Hom.app φ W m) e.inv_hom_id
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at this
+    simp only [Scheme.Modules.Hom.id_app] at this
     exact this
 
 theorem isNodeUnitModule_of_iso {M M' : (pullback x h).Modules} (e : M ≅ M')
@@ -46,7 +52,7 @@ theorem isNodeUnitModule_of_iso {M M' : (pullback x h).Modules} (e : M ≅ M')
   have heq : (fun m : Γ(M', W) => ((e.inv ≫ j₁).app W m, (e.inv ≫ j₂).app W m)) =
       (fun m : Γ(M, W) => (j₁.app W m, j₂.app W m)) ∘ (e.inv.app W) := by
     funext m
-    simp only [Scheme.Modules.Hom.comp_app, Function.comp_apply]
+    simp only [Function.comp_apply]
     rfl
   rw [heq]
   exact ⟨hinj.comp hb.1, by rw [Set.range_comp, hb.2.range_eq, Set.image_univ]; exact hrange⟩
@@ -92,7 +98,7 @@ theorem curveChange_square {C : Scheme.{u}} {c : C ⟶ Spec (.of κ)} (i : Schem
       curveChange i.1 i.2 h ≫ curveChange (c := x) (c' := x) ws.hom hws h := by
   apply pullback.hom_ext
   · simp only [curveChange, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, hαi]
-  · simp only [curveChange, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id]
+  · simp only [curveChange, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
 
 scoped instance isIso_curveChange_of_iso {C : Scheme.{u}} {c : C ⟶ Spec (.of κ)} (α : C ≅ C) (hα : α.hom ≫ c = c) :
     IsIso (curveChange (c := c) (c' := c) α.hom hα h) := by
@@ -134,8 +140,7 @@ theorem transportUnit_app_apply {Y C : Scheme.{u}} (I : C ⟶ Y) (W' : Y ⟶ Y) 
       ((Scheme.Modules.presheaf (X := C) (SheafOfModules.unit C.ringCatSheaf)).map
         (eqToHom (show I ⁻¹ᵁ V = (A ≫ I ≫ W') ⁻¹ᵁ V by rw [hsq])).op) (A.app ((I ≫ W') ⁻¹ᵁ V) s) := by
   simp only [transportUnit, transportUnitIso, Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, unitIsoPushforwardUnit, asIso_hom,
-    Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforwardComp_hom_app_app,
-    Scheme.Modules.pushforward_map_app, Scheme.Modules.pushforwardCongr_hom_app_app, unitToPushforwardUnit_app]
+    Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app, Scheme.Modules.pushforwardCongr_hom_app_app, unitToPushforwardUnit_app]
   rfl
 
 end L4b

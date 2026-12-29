@@ -1,26 +1,27 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
-import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
-import Theorems.Thm_AlgebraicCurve_pathIntegral_finset_sum_smul
-import Theorems.Thm_AlgebraicCurve_CellDissection_kirchhoff_and_jump_formula_of_arc_values
-import Theorems.Thm_AlgebraicCurve_CellDissection_intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_isOpen_starConvex_subset
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
+public import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
+public import Theorems.Thm_AlgebraicCurve_pathIntegral_finset_sum_smul
+public import Theorems.Thm_AlgebraicCurve_CellDissection_kirchhoff_and_jump_formula_of_arc_values
+public import Theorems.Thm_AlgebraicCurve_CellDissection_intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_isOpen_starConvex_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_exists_int_pathIntegral_eq_sum_periods_add_sum_residues
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
 
 set_option Elab.async false
+set_option Elab.async true
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "RadialRegion Cell Cell.bdry CellDissection coeffIn Cell.bdryIntegrand Place.evalAt Place Place.FiniteResidue Place.FiniteResidue.finite Place.algebraMap_mem' IsPrimitiveAlong pathIntegral pathIntegral_def regularDifferentials Place.differentialCoeff_zero IsCurveOver IsCurveOver.instNontrivialKaehler Place.evalAt_mul_of_mem Place.evalAt_algebraMap_eq dCoordGenerates_of_isCurveOver exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg coeffIn_local_calculus pathIntegral_finset_sum_smul CellDissection.kirchhoff_and_jump_formula_of_arc_values CellDissection.intervalIntegral_bdryIntegrand_neg_eq_neg_edgeInt RadialRegion.exists_isOpen_starConvex_subset"
@@ -1441,7 +1442,7 @@ theorem finiteDimensional_Theta [FiniteDimensional ℂ (regularDifferentials ℂ
   have hι : Function.Injective ι := by
     intro a b hab
     have := congrArg Subtype.val hab
-    simp only [ι, LinearMap.codRestrict_apply, LinearMap.comp_apply, Submodule.subtype_apply]
+    simp only [ι, LinearMap.codRestrict_apply, Submodule.subtype_apply]
       at this
     exact Subtype.ext (Subtype.ext this)
   haveI : Module.Finite ℂ (LinearMap.ker (resMap S)) := Module.Finite.of_injective ι hι
@@ -2227,7 +2228,7 @@ omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]
 theorem zsmul_ρ_mem_Λres (D : 𝒟.ιC) (n : ℤ) :
     (fun r => ρ 𝒟 S θ D r * (n * (2 * π * I))) ∈ Λres 𝒟 S θ := by
   have : (fun r => ρ 𝒟 S θ D r * (n * (2 * π * I))) = n • ((2 * π * I) • ρ 𝒟 S θ D) := by
-    funext r; simp only [Pi.smul_apply, smul_eq_mul, zsmul_eq_mul]; ring
+    funext r; simp only [Pi.smul_apply, smul_eq_mul]; ring
   rw [this]
   have hmem : (2 * π * I) • ρ 𝒟 S θ D ∈ Set.range (fun D : 𝒟.ιC => (2 * π * I) • ρ 𝒟 S θ D) :=
     ⟨D, rfl⟩
@@ -2387,7 +2388,7 @@ theorem hasDerivAt_Lg {q c w : ℂ} (hw : w ∈ ball c ‖c - q‖) :
     linarith
   have hf : HasDerivAt (fun w => (w - q) / (c - q)) (1 / (c - q)) w := by
     have := ((hasDerivAt_id w).sub_const q).div_const (c - q)
-    simpa using this
+    exact this
   have h := hf.clog hslit
   have heq : 1 / (c - q) / ((w - q) / (c - q)) = 1 / (w - q) := by
     have hwq : w - q ≠ 0 := by
@@ -3189,7 +3190,7 @@ theorem g2_clause {n : ℕ} (b : Module.Basis (Fin n) ℂ ↥(regularDifferentia
       ∑ r, a r * res v (θ r) := by
     intro v hv
     have h := congrArg (fun x : Theta S => resMap S x ⟨v, hv⟩) (bT.sum_repr ⟨ϑ, hϑ⟩)
-    simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+    simp only [map_sum, map_smul, Finset.sum_apply, smul_eq_mul] at h
     rw [resMap_apply] at h
     rw [← h]
     rfl

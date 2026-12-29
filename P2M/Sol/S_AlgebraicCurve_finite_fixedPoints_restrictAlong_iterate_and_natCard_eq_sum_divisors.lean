@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_natCard_setOf_comap_eq_eq_deg_of_linearDisjoint
-import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Place_natCard_setOf_comap_eq_eq_deg_of_linearDisjoint
+public import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X
@@ -108,7 +112,7 @@ theorem irreducible_mk_comap {g : F₀} (hg0 : g ≠ 0)
   · rw [isUnit_mk_comap_iff hg0 hmem, hge]
     omega
   · rintro ⟨a, ha⟩ ⟨b, hb⟩ hab
-    have hab' : g = a * b := by simpa [Subtype.ext_iff] using hab
+    have hab' : g = a * b := by simpa using hab
     have ha0 : a ≠ 0 := by
       rintro rfl
       exact hg0 (by simpa using hab')
@@ -211,7 +215,7 @@ theorem mem_nonunits_iff_of_forall_mem_iff {G : Type*} [FunLike G F₀ F] [RingH
     (g : G) (A : ValuationSubring F₀) (B : ValuationSubring F) (h : ∀ x, x ∈ A ↔ g x ∈ B)
     (x : F₀) : x ∈ A.nonunits ↔ g x ∈ B.nonunits := by
   have hg : Function.Injective g := fun a b hab =>
-    (g : F₀ →+* F).injective (by simpa using hab)
+    (g : F₀ →+* F).injective (hab)
   rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or,
     map_eq_zero_iff g hg, ← map_inv₀, h]
 
@@ -235,7 +239,7 @@ theorem exists_sub_algebraMap_mem_nonunits [IsAlgClosed K] (W : Place K F)
     exact (IsScalarTower.algebraMap_apply K W.toValuationSubring W.ResidueField a)
   rw [IsLocalRing.residue_eq_zero_iff] at hres
   have := ValuationSubring.coe_mem_nonunits_iff.mpr hres
-  simpa using this
+  exact this
 
 end Values
 
@@ -256,7 +260,7 @@ theorem pow_card_pow_sub_mem_nonunits [Finite k] (v : Place k F₀) [Module.Fini
     rw [map_sub, map_pow, pow_mul, ← hcard, FiniteField.pow_card_pow, sub_self]
   rw [IsLocalRing.residue_eq_zero_iff] at hres
   have := ValuationSubring.coe_mem_nonunits_iff.mpr hres
-  simpa using this
+  exact this
 
 theorem deg_dvd_of_forall_pow_sub_mem_nonunits [Finite k] (v : Place k F₀)
     [Module.Finite k v.ResidueField] {r : ℕ}
@@ -281,7 +285,7 @@ theorem deg_dvd_of_forall_pow_sub_mem_nonunits [Finite k] (v : Place k F₀)
     have hx := h x x.2
     rw [← sub_eq_zero, ← map_pow, ← map_sub, IsLocalRing.residue_eq_zero_iff,
       ← ValuationSubring.coe_mem_nonunits_iff]
-    simpa using hx
+    exact hx
 
   set d := v.deg with hd
   set s := r % d with hs
@@ -579,7 +583,7 @@ theorem exists_ord_pos_of_fixed (k : Type*) [Field k] [Finite k] [Algebra k F₀
       rwa [sub_sub_sub_cancel_right] at this
     rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
       ← ValuationSubring.coe_mem_nonunits_iff]
-    simpa using hdiff
+    exact hdiff
 
   let ι' : F₀ →+* W.toValuationSubring := (algebraMap F₀ F).codRestrict W.toValuationSubring hall
   let ρ : F₀ →+* W.ResidueField := (IsLocalRing.residue W.toValuationSubring).comp ι'
@@ -739,7 +743,7 @@ theorem solution
     refine Set.Finite.subset (Set.Finite.biUnion (Nat.divisors r).finite_toSet fun d _ =>
       AlgebraicCurve.Place.finite_setOf_deg_eq k F₀ d) ?_
     intro v hv
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_coe]
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
     exact ⟨v.deg, Nat.mem_divisors.mpr ⟨hv, hr.ne'⟩, rfl⟩
 
   set T : Finset (AlgebraicCurve.Place K F) :=

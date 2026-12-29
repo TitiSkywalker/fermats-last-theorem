@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_bialgHom_toAlgHom_eq_pi
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ theorem Phi_mul (g₁ g₂ : WithConv (flag.G i →ₐ[ℤ] Γ(U.left, ⊤))) :
         * Additive.toMul (C.sectionsEquiv m U (((flag.ι i).1.app (Opposite.op U)) s₂)) := by
     rw [hadd]; rfl
   rw [e12, e1, e2] at this
-  simpa using this
+  exact this
 
 theorem Phi_one :
     Phi p q A hA C m flag i U (1 : WithConv (flag.G i →ₐ[ℤ] Γ(U.left, ⊤))) = 1 := by
@@ -101,7 +107,7 @@ theorem Phi_one :
       = (1 : WithConv (C.H m →ₐ[ℤ] Γ(U.left, ⊤))) := by
     rw [hz]; rfl
   rw [e0] at this
-  simpa using this
+  exact this
 
 end PhiMonoid
 

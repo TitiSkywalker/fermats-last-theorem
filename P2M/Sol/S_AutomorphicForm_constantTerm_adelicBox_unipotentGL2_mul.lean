@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem setIntegral_adelicBox_comp_add_right {f : AdeleRing (𝓞 K) K → ℂ}
     exact hf k x
   have himg : (fun x => x + x₀) '' adelicBox K = x₀ +ᵥ adelicBox K := by
     ext y
-    simp only [Set.mem_image, Set.mem_vadd_set, vadd_eq_add]
+    simp only [Set.mem_vadd_set, vadd_eq_add]
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact ⟨x, hx, add_comm _ _⟩

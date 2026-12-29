@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ lemma hasSum_cuspFunction_punctured (hh : 0 < h)
   let τ : ℍ := ⟨Periodic.invQParam h q, h1⟩
   have h2 := Periodic.cuspFunction_eq_of_nonzero h (F ∘ ofComplex) hq1
   have h3 : cuspFunction h F q = F τ := by
-    simpa [τ, cuspFunction, UpperHalfPlane.ofComplex_apply_of_im_pos h1] using h2
+    simpa [cuspFunction, UpperHalfPlane.ofComplex_apply_of_im_pos h1] using h2
   have h4 : 𝕢 h (τ : ℂ) = q := Periodic.qParam_right_inv hh.ne' hq1
   rw [h3, ← h4]
   exact hF τ
@@ -43,7 +49,7 @@ lemma hasFPowerSeriesOnBall_update (hh : 0 < h)
     · lift r to NNReal using hr.ne_top
       letI : FiniteDimensional ℝ ℂ := basisOneI.finiteDimensional_of_finite
       apply FormalMultilinearSeries.le_radius_of_summable
-      simpa [norm_mul, mul_comm] using
+      simpa [norm_mul] using
         (hasSum_cuspFunction_punctured hh hF (q := r) (by simpa using hr)
           (mod_cast hr')).summable.norm
   · simp
@@ -90,7 +96,7 @@ theorem mdifferentiable (hh : 0 < h)
     intro z hz
     have hzq : ‖𝕢 h z‖ < 1 := by
       have := norm_qParam_lt_one_of_pos hh ⟨z, hz⟩
-      simpa using this
+      exact this
     exact (((differentiableOn_discFun hh hF).differentiableAt
       (Metric.isOpen_ball.mem_nhds (by simpa using hzq))).comp z
       ((Periodic.differentiable_qParam (h := h)) z)).differentiableWithinAt
@@ -152,8 +158,7 @@ theorem solution {F : UpperHalfPlane → ℂ} {c : ℕ → ℂ} (hF : ∀ τ : U
         rw [hslash γ]
         exact Realized.isBoundedAtImInfty one_pos hF }
   obtain ⟨κ, hκ⟩ := ModularForm.eq_const_of_weight_zero f
-  have hFκ : ∀ τ : ℍ, F τ = κ := fun τ => by
-    exact congr_fun hκ τ
+  have hFκ : ∀ τ : ℍ, F τ = κ := fun τ => congr_fun hκ τ
 
   have hF' : ∀ τ : ℍ, HasSum (fun m : ℕ => (Pi.single (M := fun _ => ℂ) 0 κ m) * 𝕢 1 (τ : ℂ) ^ m) (F τ) := by
     intro τ

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_polynomial_forall_tsum_mul_zpow_eq_of_shellRecurrent_finsum_line
 
 set_option autoImplicit false
@@ -97,7 +103,7 @@ theorem finite_fiber (N₁ : ℤ) (e₁ e₂ : ℕ) (he₁ : 0 < e₁) (he₂ : 
   refine Set.Finite.subset ((Set.finite_Icc N₁ (|t| + (e₂ : ℤ) * |N₁|)).prod
     (Set.finite_Icc N₁ (|t| + (e₁ : ℤ) * |N₁|))) ?_
   rintro ⟨n₁, n₂⟩ ⟨h1, h2, h3⟩
-  simp only [Set.mem_prod, Set.mem_Icc]
+  simp only [Set.mem_prod]
   have ht : t ≤ |t| := le_abs_self t
   have hN : -N₁ ≤ |N₁| := neg_le_abs N₁
   have k1 : (e₂ : ℤ) * N₁ ≤ (e₂ : ℤ) * n₂ := mul_le_mul_of_nonneg_left h2 (by positivity)
@@ -107,11 +113,11 @@ theorem finite_fiber (N₁ : ℤ) (e₁ e₂ : ℕ) (he₁ : 0 < e₁) (he₂ : 
   refine ⟨⟨h1, ?_⟩, ⟨h2, ?_⟩⟩
   · rcases le_or_gt 0 n₁ with hn | hn
     · have k5 : n₁ ≤ (e₁ : ℤ) * n₁ := by nlinarith
-      nlinarith
+      linarith
     · nlinarith [abs_nonneg t, abs_nonneg N₁]
   · rcases le_or_gt 0 n₂ with hn | hn
     · have k5 : n₂ ≤ (e₂ : ℤ) * n₂ := by nlinarith
-      nlinarith
+      linarith
     · nlinarith [abs_nonneg t, abs_nonneg N₁]
 
 end J3aResum

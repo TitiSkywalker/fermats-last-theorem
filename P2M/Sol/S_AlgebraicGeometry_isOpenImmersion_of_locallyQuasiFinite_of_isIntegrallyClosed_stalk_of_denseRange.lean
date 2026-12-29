@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_IsIntegral_isIntegrallyClosed_sections_of_forall_isIntegrallyClosed_stalk
-import Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_IsIntegral_isIntegrallyClosed_sections_of_forall_isIntegrallyClosed_stalk
+public import Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isOpenImmersion_of_locallyQuasiFinite_of_isIntegrallyClosed_stalk_of_denseRange
 
 set_option autoImplicit false
@@ -286,7 +291,7 @@ theorem isIso_fromNormalization_app (W : Y.Opens) (hW : IsAffineOpen W) [IsInteg
   have hDW : D ≤ W := Y.basicOpen_le a
 
   have hWirr : IsIrreducible ((W : Set Y)) :=
-    isIrreducible_iff_irreducibleSpace.mpr (by exact (inferInstance : IrreducibleSpace (W : Scheme.{u})))
+    isIrreducible_iff_irreducibleSpace.mpr ((inferInstance : IrreducibleSpace (W : Scheme.{u})))
   have hd := preimage_subset_closure f V s W D hDW ⟨y₀, hy₀a⟩ hWirr hs hsd
 
   letI := (f.app W).hom.toAlgebra

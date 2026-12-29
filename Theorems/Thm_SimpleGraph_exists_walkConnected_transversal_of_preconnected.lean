@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem SimpleGraph.exists_walkConnected_transversal_of_preconnected {V : Type*} {T : SimpleGraph V} {Γ : Type*} [Group Γ] [MulAction Γ V]

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_LinearAlgebra_exists_eigenvector_add_image_sum_sq_of_skew_of_posDef_hermitian
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_LinearAlgebra_exists_eigenvector_add_image_sum_sq_of_skew_of_posDef_hermitian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem LinearAlgebra.exists_eigenvector_add_image_sum_sq_of_skew_of_posDef_hermitian

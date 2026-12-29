@@ -1,11 +1,17 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_addX_sub_mul_addX_neg_sub_mul_sq_of_criticalCentre
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -34,12 +40,12 @@ variable (W : WeierstrassCurve ℤ)
 
 lemma frame_negY (x y : Qb) :
     ((W.map (Int.castRingHom ℚ))⁄Qb).toAffine.negY x y = -y - (W.a₁ : Qb) * x - W.a₃ := by
-  simp [negY]
+  simp
 
 lemma frame_eqn {x y : Qb} (h : ((W.map (Int.castRingHom ℚ))⁄Qb).toAffine.Nonsingular x y) :
     y ^ 2 + (W.a₁ : Qb) * x * y + W.a₃ * y = x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆ := by
   have := (equation_iff x y).mp h.left
-  simpa using this
+  exact this
 
 variable (A : ValuationSubring Qb)
 

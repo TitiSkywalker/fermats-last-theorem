@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_nsmulPt_eq_of_mapPt_relFrobenius_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_factorsThrough_mapPt_relFrobenius_eq_of_not_dvd_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_nsmulPt_eq_of_mapPt_relFrobenius_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_factorsThrough_mapPt_relFrobenius_eq_of_not_dvd_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_hasFrobeniusVerschiebung_of_relFrobenius_of_flat
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
@@ -193,7 +198,7 @@ theorem solution
 
   have hpow : ∀ (B : Type u) [CommRing B] [CharP B ℓ],
       powCharRingHom B ℓ 1 hℓ.out (CharP.cast_eq_zero B ℓ) = frobenius B ℓ := by
-    intro B _ _; ext x; simp [frobenius, powCharRingHom_apply]
+    intro B _ _; ext x; simp [frobenius]
   have F_frob : ∀ (B : Type u) [CommRing B] [CharP B ℓ] (x : Spec (CommRingCat.of B) ⟶ E.A),
       x ≫ F ≫ pr = Spec.map (CommRingCat.ofHom (frobenius B ℓ)) ≫ x := by
     intro B _ _ x

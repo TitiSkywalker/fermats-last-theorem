@@ -1,11 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_eq_of_represents_of_represents_of_constantCoeff_eq_zero
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_eq_of_pow_of_pow
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_eq_of_represents_of_represents_of_constantCoeff_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_eq_of_pow_of_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_parity_mod_two_eq_of_isRigTransport_of_isAdmissible
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -27,7 +32,7 @@ theorem constantCoeff_subst_of_constantCoeff_zero {S : Type} [CommRing S] (a : F
   · simp
   · intro d hd
     obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
-      by_contra h; push Not at h; exact hd (Finsupp.ext fun s => by simpa using h s)
+      by_contra h; push Not at h; exact hd (Finsupp.ext fun s => h s)
     rw [Finsupp.prod, map_prod]
     rw [Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hs) (by rw [map_pow, ha0, zero_pow hs]), smul_zero]
 

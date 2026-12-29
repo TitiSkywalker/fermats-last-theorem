@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_injective_and_residual_cornerSubmodule_of_isEis_of_dvd
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
@@ -88,7 +93,7 @@ theorem aeval_mem_of_forall_mem (f : Module.End k V) (W : Submodule k V)
       Module.algebraMap_end_apply]
     refine W.smul_mem a ?_
     induction n generalizing w with
-    | zero => simpa using hw
+    | zero => exact hw
     | succ n ih =>
       rw [pow_succ, Module.End.mul_apply]
       exact ih (f w) (hW w hw)

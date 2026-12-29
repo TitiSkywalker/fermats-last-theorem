@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_finite_free_algHom_tensorProduct_equiv_pi_of_algEquiv_pi
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem twist_points :
       (g : {g : H →+* T // g.comp (algebraMap B H) = (algebraMap A' T).comp (algebraMap B A')})
       (a : A') (h : H), inv T g (a ⊗ₜ h) = algebraMap A' T a * g.1 h := by
     intro T _ _ g a h
-    simp [inv, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+    simp [inv, Algebra.ofId_apply]
   refine ⟨fun T _ _ =>
     { toFun := fun f => ⟨f.toRingHom.comp
           (Algebra.TensorProduct.includeRight : H →ₐ[B] A' ⊗[B] H).toRingHom, ?_⟩
@@ -85,7 +91,7 @@ def omega : B ⊗[A] T ≃+* (Fin d → T) :=
 
 lemma omega_tmul (b : B) (t : T) :
     omega A B A' d φ T (b ⊗ₜ t) = fun i => (chi A B A' d φ i b) • t := by
-  simp [omega, chi_apply, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.piScalarRight_tmul]
+  simp [omega, chi_apply, Algebra.TensorProduct.piScalarRight_tmul]
 
 lemma omega_algebraMap (b : B) :
     omega A B A' d φ T (algebraMap B (B ⊗[A] T) b) = fun i => algebraMap A' T (chi A B A' d φ i b) := by
@@ -108,7 +114,7 @@ lemma omega_map (x : B ⊗[A] T) :
   | add x y hx hy =>
     rw [map_add, map_add, hx, hy]
     funext i
-    simp [map_add]
+    simp
 
 end omega
 

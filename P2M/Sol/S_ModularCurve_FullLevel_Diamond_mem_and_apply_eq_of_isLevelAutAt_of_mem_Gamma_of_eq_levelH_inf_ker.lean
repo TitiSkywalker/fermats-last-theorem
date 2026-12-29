@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_mem_and_apply_eq_of_isLevelAutAt_of_mem_Gamma_of_eq_levelH_inf_ker
 
 set_option autoImplicit false
@@ -42,7 +46,7 @@ theorem dnSL_coe (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 0 1) :
   obtain ⟨b, hb⟩ := h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [dnSL, dnMat, conjElemN, Matrix.GeneralLinearGroup.mkOfDetNeZero, hb,
+    simp [dnSL, dnMat, conjElemN, hb,
       Int.mul_ediv_cancel_left _ (mneZ m), mul_div_cancel_left₀ _ (mne m), Int.cast_mul, Int.cast_natCast]
 
 end Dn
@@ -81,7 +85,7 @@ theorem dnSL_mem {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma q) (hδ0 : δ ∈ Gamma0 
   rw [mem_levelH_iff]
   ext
   simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units, Gamma0Map,
-    MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one]
+    MonoidHom.coe_mk, OneHom.coe_mk]
   rw [ZMod.castHom_apply, ZMod.cast_intCast (dvd_sq_mul q M')]
   exact hd
 
@@ -111,7 +115,7 @@ abbrev ιB : LaurentSeries L →+* LaurentSeries ℂ := coeffMap ι₀
 theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
-    simpa using this))
+    exact this))
 
 theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x := by
   rw [coeffEmb, coeffMap_coeffMap]
@@ -124,7 +128,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 abbrev eq (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / m)
 

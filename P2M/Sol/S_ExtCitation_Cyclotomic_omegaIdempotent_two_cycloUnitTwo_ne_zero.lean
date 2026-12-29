@@ -1,5 +1,11 @@
-import Definitions.Def_ExtCitation_CyclotomicUnits
-import P2M.Util
+module
+public import Definitions.Def_ExtCitation_CyclotomicUnits
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_Cyclotomic_omegaIdempotent_two_cycloUnitTwo_ne_zero
 
 set_option autoImplicit false
@@ -116,8 +122,7 @@ private lemma co_of (c : ZMod p) :
     co p 0 (AdjoinRoot.of _ c) = c ∧ co p 1 (AdjoinRoot.of _ c) = 0 ∧
     co p 2 (AdjoinRoot.of _ c) = 0 := by
   rw [← AdjoinRoot.mk_C]
-  simp only [co_mk p 0 (by norm_num), co_mk p 1 (by norm_num), co_mk p 2 (by norm_num),
-    Polynomial.coeff_C]
+  simp only [co_mk p 0 (by norm_num), co_mk p 1 (by norm_num), co_mk p 2 (by norm_num)]
   simp
 
 private lemma co_of_mul (c : ZMod p) (x : S p) (k : ℕ) (hk : k < 3) :
@@ -343,7 +348,7 @@ private theorem isOmegaEigenvector_omegaIdemp (i : ℕ) (a : M) :
   congr 1
   rw [map_sum, smul_sum]
   refine Fintype.sum_bijective (d' * ·) (Group.mulLeft_bijective d') _ _ fun d => ?_
-  simp only [map_mul, Module.End.mul_apply, map_smul, smul_smul]
+  simp only [map_mul, map_smul, smul_smul]
   congr 1
   push_cast
   rw [mul_pow, mul_inv, ← mul_assoc,
@@ -457,7 +462,7 @@ include hζ in
 private lemma hζ_toInteger_pow_p : hζ.toInteger ^ p = 1 := by
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   ext
-  simpa using hζ.pow_eq_one
+  exact hζ.pow_eq_one
 
 private theorem funcF_equivariant (d : (ZMod p)ˣ)
     (a : ModP p (Additive (𝓞 (CyclotomicField p ℚ))ˣ)) :

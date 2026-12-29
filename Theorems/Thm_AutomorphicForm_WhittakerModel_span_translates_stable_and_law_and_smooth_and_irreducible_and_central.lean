@@ -1,8 +1,13 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_irreducible_and_central
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_irreducible_and_central
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

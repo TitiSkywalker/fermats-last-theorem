@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_exists_pow_smul_mem_of_forall_localBox_eq
+module
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_exists_pow_smul_mem_of_forall_localBox_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

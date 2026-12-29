@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Theorems.Thm_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import Theorems.Thm_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj
 
 set_option autoImplicit false
@@ -523,8 +528,7 @@ theorem secAux_smul (I : Finset (Fin (n + 1))) (hI : I.Nonempty) (r : A)
   unfold testAtI
   rw [← canonicalAlg_eq ι I hI r, ← map_mul, ← map_mul]
   refine congrArg _ (congrArg _ (HomogeneousLocalization.val_injective _ ?_))
-  simp only [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_mul,
-    HomogeneousLocalization.fromZeroRingHom, RingHom.coe_mk, MonoidHom.coe_mk,
+  simp only [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.fromZeroRingHom, RingHom.coe_mk, MonoidHom.coe_mk,
     OneHom.coe_mk, HomogeneousLocalization.val_mk, Localization.mk_mul,
     SetLike.val_smul, smul_eq_C_mul]
   congr 1; ext : 1; simp
@@ -734,7 +738,7 @@ theorem freeSec_ker_le (I : Finset (Fin (n + 1))) (hI : I.Nonempty) :
           HomogeneousLocalization.val_awayMap_mk, Localization.mk_mul]
         rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
         refine ⟨1, ?_⟩
-        simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, mul_pow, ← pow_add]
+        simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, mul_pow]
         ring_nf
       rw [hprod, map_mul, map_mul]
       refine mul_eq_zero_of_right _ ?_

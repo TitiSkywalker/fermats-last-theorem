@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_locallyOfFiniteType_and_quasiCompact_toCrossing
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
     exact Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ W _) (Ideal.Quotient.mkₐ_surjective W _)
   · haveI hc : CompactSpace (chartScheme t) := by
       have h := (isAffineOpen_top (chartScheme t)).isCompact
-      exact isCompact_univ_iff.mp (by simpa using h)
+      exact isCompact_univ_iff.mp (h)
     haveI : CompactSpace (Resolution t e) := by
       constructor
       have h : (Set.univ : Set (Resolution t e)) = ⋃ i : Fin e, Set.range (Resolution.ι t e i).base := by

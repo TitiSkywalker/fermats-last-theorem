@@ -1,14 +1,13 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_integral_maximalCompact_norm_sq_deriv_axis_continuation_weylIntertwiningIntegral_le_and_norm_sq_sub_le_of_flat_of_ne_bot
-import Theorems.Thm_AutomorphicForm_continuous_and_hasDerivAt_axis_continuation_weylIntertwiningIntegral_pairings_of_flat
-import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_norm_sq_lambdaT_axis_continuation_le_of_flat_of_eLpNorm_deriv_le
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Definitions.Def_NumberField_NormPowChar
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.Analysis.Calculus.MeanValue
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_integral_maximalCompact_norm_sq_deriv_axis_continuation_weylIntertwiningIntegral_le_and_norm_sq_sub_le_of_flat_of_ne_bot
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasDerivAt_axis_continuation_weylIntertwiningIntegral_pairings_of_flat
+public import Theorems.Thm_AutomorphicForm_exists_forall_setIntegral_norm_sq_lambdaT_axis_continuation_le_of_flat_of_eLpNorm_deriv_le
+public import Mathlib.Analysis.Complex.RemovableSingularity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_setIntegral_norm_sq_lambdaT_axis_continuation_le_mul_pow_of_eq_or_exists_normOneIdeles_of_isArchCompAt_of_ne_bot
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite
@@ -241,7 +240,7 @@ theorem continuous_normPowChar (τ : ℝ) :
     funext z; exact coe_normPowChar_apply τ z
   rw [this]
   refine h1.cpow continuous_const fun z => ?_
-  exact Or.inl (by simpa using ideleNorm_pos z)
+  exact Or.inl (ideleNorm_pos z)
 
 theorem continuous_mul_normPowChar {χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
     (hχ : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ => ((χ z : ℂˣ) : ℂ)) (τ : ℝ) :
@@ -550,7 +549,7 @@ theorem main
       have hUs : U s = ∫ k, φE e i ((s : ℂ) * Complex.I) (k : AdelicGL2 (𝓞 K) K) *
           conj ((fun g => cK * NE e i ((s : ℂ) * Complex.I) g) (k : AdelicGL2 (𝓞 K) K)) ∂(maximalCompactHaar K) := rfl
       rw [← hUs, ← hU0]
-      simpa [Real.norm_eq_abs] using hMV
+      simpa using hMV
 
     have hderiv : eLpNorm (fun k : adelicMaximalCompact K =>
           cK * deriv (fun s : ℂ => NE e i s (k : AdelicGL2 (𝓞 K) K)) ((t : ℂ) * Complex.I))

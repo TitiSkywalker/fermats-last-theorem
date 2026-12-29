@@ -1,12 +1,19 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_moduleEnd_tateModule_apply_eq_pointsMkAdd_comp_of_comp_transition_eq
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 theorem solution
     (p : ℕ) [Fact p.Prime] {O : Type} [CommRing O] {L : Type} [CommRing L] [Algebra O L]

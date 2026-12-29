@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_symmetryGroup_semilinearAut_invariantFieldOf
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_symmetryGroup_semilinearAut_invariantFieldOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

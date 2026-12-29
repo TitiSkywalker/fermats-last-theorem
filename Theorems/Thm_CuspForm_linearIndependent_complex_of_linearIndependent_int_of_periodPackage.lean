@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
-import P2M.Sol.S_CuspForm_linearIndependent_complex_of_linearIndependent_int_of_periodPackage
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import P2M.Sol.S_CuspForm_linearIndependent_complex_of_linearIndependent_int_of_periodPackage
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem CuspForm.linearIndependent_complex_of_linearIndependent_int_of_periodPackage (N : ℕ) [NeZero N] (k : ℤ)

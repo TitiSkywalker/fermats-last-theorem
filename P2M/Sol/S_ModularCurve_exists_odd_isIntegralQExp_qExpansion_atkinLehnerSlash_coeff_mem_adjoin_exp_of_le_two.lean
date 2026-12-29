@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
-import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
-import Theorems.Thm_ModularCurve_qExpansion_coeff_atkinLehnerSlash_mem_adjoin_exp_gamma1_mul_of_even
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp_of_le_two_three
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
+public import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
+public import Theorems.Thm_ModularCurve_qExpansion_coeff_atkinLehnerSlash_mem_adjoin_exp_gamma1_mul_of_even
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp_of_le_two_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_odd_isIntegralQExp_qExpansion_atkinLehnerSlash_coeff_mem_adjoin_exp_of_le_two
 
 set_option autoImplicit false
@@ -23,7 +27,7 @@ namespace AUXODDSMALL
 abbrev Γ1 (N : ℕ) : Subgroup (GL (Fin 2) ℝ) :=
   ((CongruenceSubgroup.Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
-theorem one_mem_strictPeriods_Γ1 {N : ℕ} : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by simp [Γ1]
+theorem one_mem_strictPeriods_Γ1 {N : ℕ} : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by simp
 
 theorem Γ1_le_of_dvd {N N' : ℕ} (h : N ∣ N') : Γ1 N' ≤ Γ1 N :=
   Subgroup.map_mono (ModularCurve.Gamma1_le_of_dvd h)
@@ -35,7 +39,7 @@ theorem coeff_mem_of_mul_eq {S : Subfield ℂ} {x a b : PowerSeries ℂ}
   have hex : ∃ r, b.coeff r ≠ 0 := by
     by_contra hno
     push Not at hno
-    exact hb0 (PowerSeries.ext fun n => by simpa using hno n)
+    exact hb0 (PowerSeries.ext fun n => hno n)
   let r := Nat.find hex
   have hr : b.coeff r ≠ 0 := Nat.find_spec hex
   have hlt : ∀ j, j < r → b.coeff j = 0 := fun j hj => by
@@ -278,7 +282,7 @@ theorem solution
     have hser : w.series = 0 := by
       have hint : (w.series).map (Int.castRingHom ℂ) = 0 := by rw [w.isIntegralQExp, hq]
       exact (PowerSeries.map_injective (Int.castRingHom ℂ) Int.cast_injective) (by rw [hint, map_zero])
-    simp [ModularCurve.intSeriesC, hser]
+    simp [hser]
   refine ⟨1, w.form, w.series, odd_one, w.isIntegralQExp, hw0, ?_⟩
 
   obtain ⟨E, hE⟩ := exists_E1

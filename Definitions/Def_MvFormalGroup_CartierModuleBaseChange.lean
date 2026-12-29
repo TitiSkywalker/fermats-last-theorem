@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -36,7 +42,7 @@ theorem isComm_map (F : MvFormalGroup d R) [F.IsComm] (f : R →+* S) : (F.map f
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) S))
         fun j => X (Sum.inl j) := by
     funext s
-    rcases s with j | j <;> simp [map_X]
+    rcases s with j | j <;> simp
   rw [hfam] at key
   exact key
 

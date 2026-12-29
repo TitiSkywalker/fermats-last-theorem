@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_comp_colwise_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier23_comp_mul_transvection_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_comp_colwise_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier23_comp_mul_transvection_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_matFourier23_comp_mul_mul_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -60,7 +64,7 @@ theorem matFourier23_cw (η : AddChar F ℂ) (A : Fin 3 → G2) (ρ : M23 → �
   have hA10 : A1 0 = A 0 := by rw [hA1, Function.update_of_ne (by decide), hA2, Function.update_of_ne (by decide)]
   have hA0eq : A0 = fun k => transposeInvN (Fin 2) (A k) := by
     funext k
-    fin_cases k <;> simp [hA0, hA1, hA2, Function.update_apply]
+    fin_cases k <;> simp [hA0, hA1, hA2]
   rw [matFourier23_eq, matFourier23_eq]
   have h2 : colFourier23 v η 2 (fun Y => ρ (cw v A Y)) = fun W => (md v (A 2))⁻¹ * colFourier23 v η 2 ρ (cw v A2 W) := by
     funext W; rw [col_cw, hA2]
@@ -210,8 +214,7 @@ theorem RT_diagonal (D : Fin 3 → F) (hD : (Matrix.diagonal D).det ≠ 0) : RT 
     congr 1
     ext i k
     rw [Matrix.mul_diagonal, cw_def, Matrix.of_apply, Fin.sum_univ_two]
-    simp only [hA, coe_scalarUnit, Matrix.scalar_apply, Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0)]
+    simp only [hA, coe_scalarUnit, Matrix.scalar_apply, Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0)]
     fin_cases i <;> simp <;> ring
   have hDinv : (Matrix.diagonal D)⁻¹ = Matrix.diagonal (fun k => (D k)⁻¹) := by
     apply Matrix.inv_eq_right_inv
@@ -223,8 +226,7 @@ theorem RT_diagonal (D : Fin 3 → F) (hD : (Matrix.diagonal D).det ≠ 0) : RT 
     ext i k
     rw [Matrix.mul_diagonal, cw_def, Matrix.of_apply, Fin.sum_univ_two]
     simp only [coe_transposeInvN, hA, coe_inv_scalarUnit, Matrix.scalar_apply, Matrix.diagonal_transpose,
-      Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0)]
+      Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1)]
     fin_cases i <;> simp <;> ring
   have hmd : ∀ k, md v (A k) = mF v (D k) * mF v (D k) := by
     intro k

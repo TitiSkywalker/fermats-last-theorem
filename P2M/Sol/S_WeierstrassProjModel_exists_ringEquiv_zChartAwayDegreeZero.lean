@@ -1,13 +1,20 @@
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -35,7 +42,7 @@ theorem dehomogenizeZ_X_two : dehomogenizeZ R (X 2) = 1 := by
 
 theorem dehomogenizeZ_C (r : R) :
     dehomogenizeZ R (C r) = Polynomial.C (Polynomial.C r) := by
-  simp [dehomogenizeZ]
+  simp
 
 end Maps
 

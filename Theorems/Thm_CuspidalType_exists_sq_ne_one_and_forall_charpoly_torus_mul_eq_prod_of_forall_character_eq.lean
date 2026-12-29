@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import P2M.Sol.S_CuspidalType_exists_sq_ne_one_and_forall_charpoly_torus_mul_eq_prod_of_forall_character_eq
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+public import P2M.Sol.S_CuspidalType_exists_sq_ne_one_and_forall_charpoly_torus_mul_eq_prod_of_forall_character_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_X0
-import Mathlib.RingTheory.PowerSeries.Expand
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.FieldTheory.Finite.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_map_intCast_pow_char_eq_qExpand
 
 noncomputable section

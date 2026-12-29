@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_ringHom_cover_modularFunctionFieldBar_of_ratCurveModel_of_neZero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_ringHom_cover_modularFunctionFieldBar_of_ratCurveModel_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp
 
 set_option autoImplicit false

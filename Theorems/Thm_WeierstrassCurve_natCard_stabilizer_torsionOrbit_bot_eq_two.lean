@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_natCard_stabilizer_torsionOrbit_bot_eq_two
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_natCard_stabilizer_torsionOrbit_bot_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.Gamma0Pair.isElliptic
 attribute [-simp] ModularCurve.gamma0PairMap_gen ModularCurve.moduliPointMapRingHom_mk ModularCurve.Gamma0Pair.mk.injEq ModularCurve.ModuliPoint.j_mk ModularCurve.Gamma0Pair.mk.sizeOf_spec ModularCurve.gamma0PairMap_toCurve WeierstrassCurve.ratPointHom_apply WeierstrassCurve.ratPointMap_zero
 

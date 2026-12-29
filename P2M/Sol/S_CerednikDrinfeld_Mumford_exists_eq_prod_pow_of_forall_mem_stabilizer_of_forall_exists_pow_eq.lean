@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Algebra.Category.Grp.Injective
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Algebra.Category.Grp.Injective
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem solution
   set x : E → ℤ := (Φ (Additive.ofMul (Abelianization.of g)) : E → ℤ)
   have hx : x = ∑ e, x e • Pi.single e (1 : ℤ) := by
     ext e'
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   conv_lhs => rw [hx]
   rw [map_sum, ofMul_prod]
   simp only [map_zsmul, ofMul_zpow, ofMul_toMul]

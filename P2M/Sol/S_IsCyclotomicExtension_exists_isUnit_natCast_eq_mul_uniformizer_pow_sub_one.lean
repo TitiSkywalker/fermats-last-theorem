@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_maximalIdeal_eq_span_one_sub_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_maximalIdeal_eq_span_one_sub_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_exists_isUnit_natCast_eq_mul_uniformizer_pow_sub_one
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem solution
   have key : ∀ n, n ≤ p - 1 → Associated (∏ k ∈ Finset.range n, (z ^ (k + 1) - 1)) ((z - 1) ^ n) := by
     intro n hn
     induction n with
-    | zero => simp only [Finset.range_zero, Finset.prod_empty, pow_zero]; exact Associated.refl 1
+    | zero => simp only [Finset.prod_empty, pow_zero]; exact Associated.refl 1
     | succ m ih =>
       rw [Finset.prod_range_succ, pow_succ (z - 1) m]
       exact (ih (by omega)).mul_mul (hfac m (Finset.mem_range.mpr (by omega)))

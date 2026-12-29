@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_smoothOfRelativeDimension_pullback_snd_toBase_of_tensor_charts
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem smooth_pullback_snd_spec {R : Type u} [CommRing R] (S k : Type u) [CommR
     SmoothOfRelativeDimension n
       (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap R S))) (Spec.map (CommRingCat.ofHom (algebraMap R k)))) := by
   have e1 : (includeLeftRingHom : k →+* k ⊗[R] S) = algebraMap k (k ⊗[R] S) := by
-    ext a; simp [Algebra.TensorProduct.algebraMap_apply]
+    ext a; simp
   have h1 : SmoothOfRelativeDimension n (Spec.map (CommRingCat.ofHom (includeLeftRingHom : k →+* k ⊗[R] S))) := by
     rw [e1]; exact h
   rw [← pullbackSpecIso_inv_fst R k S,

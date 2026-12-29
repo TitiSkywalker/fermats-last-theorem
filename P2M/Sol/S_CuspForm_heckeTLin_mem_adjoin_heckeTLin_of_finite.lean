@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Theorems.Thm_CuspForm_heckeTLin_comm
-import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Theorems.Thm_CuspForm_heckeTLin_comm
+public import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
+public import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeTLin_mem_adjoin_heckeTLin_of_finite
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
@@ -57,7 +60,7 @@ def Esp (μ : I N S → ℂ) : Submodule ℂ (CuspForm (CongruenceSubgroup.Gamma
 
 theorem mem_Esp {μ : I N S → ℂ} {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2} :
     f ∈ Esp S μ ↔ ∀ ℓ, T S ℓ f = μ ℓ • f := by
-  simp [Esp, Submodule.mem_iInf]
+  simp [Esp]
 
 theorem iSupIndep_Esp : iSupIndep (fun μ : I N S → ℂ => Esp S μ) := by
   have h := Module.End.independent_iInf_maxGenEigenspace_of_forall_mapsTo (T (N := N) S)
@@ -120,7 +123,7 @@ theorem exists_idempotent (μ : P (N := N) S) :
     rw [hsplit, Subalgebra.coe_mul, Module.End.mul_apply, hp0 ⟨μ', hμ'⟩ f hf, map_zero]
 
 theorem neZero_of_mul_dvd {R d : ℕ} (hdRN : d * R ∣ N) : NeZero R :=
-  ⟨by rintro rfl; exact NeZero.ne N (Nat.eq_zero_of_zero_dvd (by simpa using hdRN))⟩
+  ⟨by rintro rfl; exact NeZero.ne N (Nat.eq_zero_of_zero_dvd (hdRN))⟩
 
 def pk {R : ℕ} (g' : CuspForm (CongruenceSubgroup.Gamma0 R) 2) : I N S → ℂ := fun ℓ => qCoeff g' ℓ
 
@@ -156,8 +159,7 @@ theorem qCoeff_eq_of_pk_eq {R d R' d' : ℕ} (hdRN : d * R ∣ N) (hdRN' : d' * 
     (hpk : pk (N := N) S g' = pk (N := N) S g'') (n : ℕ) : qCoeff g' n = qCoeff g'' n := by
 
   let Q : ℕ := ∏ q ∈ hSfin.toFinset, max q 1
-  have hQ : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun q _ => by
-    exact Nat.pos_iff_ne_zero.mp (lt_of_lt_of_le Nat.zero_lt_one (le_max_right q 1))
+  have hQ : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun q _ => Nat.pos_iff_ne_zero.mp (lt_of_lt_of_le Nat.zero_lt_one (le_max_right q 1))
   haveI : NeZero (N * Q) := ⟨mul_ne_zero (NeZero.ne N) hQ⟩
   have hR : R ∣ N * Q := ((Dvd.intro_left d rfl).trans hdRN).trans (Dvd.intro _ rfl)
   have hR' : R' ∣ N * Q := ((Dvd.intro_left d' rfl).trans hdRN').trans (Dvd.intro _ rfl)

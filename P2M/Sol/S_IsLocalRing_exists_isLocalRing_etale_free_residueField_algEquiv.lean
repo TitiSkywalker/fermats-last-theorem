@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AdjoinRoot_exists_isLocalRing_faithfullyFlat_residueField_algEquiv_of_irreducible_map
-import Theorems.Thm_Algebra_Etale_of_formallyUnramified_residueField_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdjoinRoot_exists_isLocalRing_faithfullyFlat_residueField_algEquiv_of_irreducible_map
+public import Theorems.Thm_Algebra_Etale_of_formallyUnramified_residueField_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_isLocalRing_etale_free_residueField_algEquiv
 
 set_option autoImplicit false

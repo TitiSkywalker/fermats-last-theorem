@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem algebraMap_comm_of_Spec {A B : Type} [CommRing A] [CommRing B] [Algebra 
     ψ (algebraMap R A r) = algebraMap R B r := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp] at h
   have := congrArg CommRingCat.Hom.hom (Spec.map_injective h)
-  simp only [CommRingCat.hom_ofHom] at this
+  simp only at this
   exact RingHom.congr_fun this r
 
 def algHomOfSpec {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] (ψ : A →+* B)

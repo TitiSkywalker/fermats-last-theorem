@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_TateCurve_TorsionParametrization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TorsionParametrization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_point_mul_eq_add_of_norm_le_one
 
 set_option linter.unusedSectionVars false

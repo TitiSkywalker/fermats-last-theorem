@@ -1,11 +1,17 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_branch_near_root
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem root_bound {n : ℕ} (hn : 0 < n) {c : ℂ} (hc : c ≠ 0) (f : ℕ → 
       rw [← pow_succ', show n - 1 + 1 = n by lia]
     rw [this]
     have h1 : 0 < ‖x‖ ^ (n - 1) := by positivity
-    have h2 : (n : ℝ) * M < ‖x‖ := by nlinarith
+    have h2 : (n : ℝ) * M < ‖x‖ := by linarith
     calc (n : ℝ) * (‖c‖ * (M * ‖x‖ ^ (n - 1))) = ‖c‖ * ‖x‖ ^ (n - 1) * (n * M) := by ring
       _ < ‖c‖ * ‖x‖ ^ (n - 1) * ‖x‖ := mul_lt_mul_of_pos_left h2 (by positivity)
       _ = ‖c‖ * (‖x‖ * ‖x‖ ^ (n - 1)) := by ring
@@ -166,7 +172,7 @@ theorem exists_branch_near_root {n w : ℕ} (F : ℂ[X][X]) (hF : F.natDegree �
       single_le_sum (f := fun k => bnd (F.coeff k) (w * (n - k)) / ‖c‖)
         (fun k _ => div_nonneg (bnd_nonneg _ _) hcpos.le) (mem_range.mpr hk)
     rw [div_le_iff₀ hcpos] at this
-    nlinarith [bnd_nonneg (F.coeff k) (w * (n - k))]
+    linarith [bnd_nonneg (F.coeff k) (w * (n - k))]
 
   set pairs := (univ : Finset (Fin n × Fin n)).filter fun p => p.1 ≠ p.2 with hpairs
   have hpairs_ne : pairs.Nonempty :=

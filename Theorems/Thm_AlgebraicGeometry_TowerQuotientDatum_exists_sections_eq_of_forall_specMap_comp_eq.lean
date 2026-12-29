@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_TowerQuotientDatum_exists_sections_eq_of_forall_specMap_comp_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_TowerQuotientDatum_exists_sections_eq_of_forall_specMap_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

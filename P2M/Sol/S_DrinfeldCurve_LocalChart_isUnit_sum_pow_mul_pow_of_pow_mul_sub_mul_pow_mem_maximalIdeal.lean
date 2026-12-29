@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_isUnit_sum_pow_mul_pow_of_pow_mul_sub_mul_pow_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
   simp only [map_mul, map_pow]
   have hqk : (q : k) = 0 := by
     have := (hπmem _).mp hqW
-    simpa using this
+    exact this
   have hdir' : π a ^ q * π b = π a * π b ^ q := by
     have := (hπmem _).mp hdir
     rw [map_sub, sub_eq_zero] at this
@@ -49,7 +55,7 @@ theorem solution
     have hα0 : α = 0 := by rw [hα, hA]; exact zero_pow (by omega)
     rw [Finset.sum_eq_single_of_mem 0 (by simp) (fun j hj hj0 => by
       rw [hα0, zero_pow hj0, zero_mul])]
-    simp only [pow_zero, one_mul, Nat.sub_zero]
+    simp only [pow_zero, one_mul]
     exact pow_ne_zero _ (pow_ne_zero _ hB)
   · by_cases hB : π b = 0
     · have hβ0 : β = 0 := by rw [hβ, hB]; exact zero_pow (by omega)

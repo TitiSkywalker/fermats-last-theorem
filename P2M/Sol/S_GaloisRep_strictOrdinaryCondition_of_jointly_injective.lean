@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Theorems.Thm_GaloisRep_ordinaryCondition_of_jointly_injective
-import Theorems.Thm_GaloisRepAdic_ordinaryLine_eq_of_exists_inertia_residual_ne_one
-import Theorems.Thm_GaloisRepAdic_exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Theorems.Thm_GaloisRep_ordinaryCondition_of_jointly_injective
+public import Theorems.Thm_GaloisRepAdic_ordinaryLine_eq_of_exists_inertia_residual_ne_one
+public import Theorems.Thm_GaloisRepAdic_exists_mem_inertiaSubgroupIn_residual_ne_one_of_detIsCyclotomic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_strictOrdinaryCondition_of_jointly_injective
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem forall_sub_smul_mem_span_iff {R V : Type} [CommRing R] [AddCommGroup V] 
       · simp [h0]
       · simp [h1]
     have := LinearMap.congr_fun key v
-    simpa using this
+    exact this
 
 theorem basis_repr_baseChange_apply {A B V : Type} [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup V] [Module A V] (b : Module.Basis (Fin 2) A V) (M : Module.End A V)

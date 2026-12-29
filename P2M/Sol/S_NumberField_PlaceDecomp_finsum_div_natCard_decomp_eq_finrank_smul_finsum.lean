@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Theorems.Thm_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_NumberField_PlaceDecomp_natCard_decomp_eq_ramificationIdx_mul_inertiaDeg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_finsum_div_natCard_decomp_eq_finrank_smul_finsum
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -74,7 +78,7 @@ theorem natCard_decomp_eq_ef_mul (v' : HeightOneSpectrum (𝓞 ↥E')) :
 theorem fiber_finite (v : HeightOneSpectrum (𝓞 E)) : {v' : HeightOneSpectrum (𝓞 ↥E') | v'.under (𝓞 E) = v}.Finite := by
   have h : {v' : HeightOneSpectrum (𝓞 ↥E') | v'.under (𝓞 E) = v} = (fun v' => v'.asIdeal) ⁻¹' (v.asIdeal.primesOver (𝓞 ↥E')) := by
     ext v'
-    simp only [Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [Set.mem_setOf_eq]
     constructor
     · intro h
       exact ⟨v'.isPrime, ⟨by rw [← h]; rfl⟩⟩
@@ -132,7 +136,7 @@ theorem solution
 
   have hpt : ∀ v', h v' = ef E F E' v' • g (v'.under (𝓞 E)) := by
     intro v'
-    simp only [hh, hg]
+    simp only [hh]
     rw [← AddCircle.coe_nsmul, nsmul_eq_mul]
     congr 1
     have hD := natCard_decomp_eq_ef_mul E F E' v'

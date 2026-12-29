@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_exists_dual_hopfOrder
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem basisA_repr_coe (S : Subalgebra R A) [Module.Finite R ↥S]
     rw [this, Module.Basis.repr_self]
     by_cases h : j = i
     · subst h; simp
-    · simp [Finsupp.single_apply, h]
+    · simp [h]
   have := LinearMap.congr_fun hfg s
   simpa [f, g] using this
 
@@ -223,7 +229,7 @@ theorem tensor_repr_eq_pairing {ι : Type*} [Fintype ι] [DecidableEq ι] [Modul
   | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy, LinearMap.add_apply]
   | tmul φ ψ =>
       rw [Module.Basis.tensorProduct_repr_tmul_apply, TensorProduct.map_tmul, TensorProduct.dualDistrib_apply]
-      simp only [LinearEquiv.coe_coe, CartierDual.toDual_apply, basisD_repr, basisA_apply, smul_eq_mul]
+      simp only [CartierDual.toDual_apply, basisD_repr, basisA_apply, smul_eq_mul]
       exact mul_comm _ _
 
 include hfin hspan in

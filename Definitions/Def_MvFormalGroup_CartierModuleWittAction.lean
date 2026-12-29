@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +31,7 @@ theorem WittVector.teichmuller_mul_coeff (p : ℕ) [hp : Fact p.Prime] {A : Type
     intro S _ x
     funext n
     cases n with
-    | zero => simp [WittVector.teichmuller_coeff_zero]
+    | zero => simp
     | succ n => simp [WittVector.teichmuller_coeff_pos p _ _ (Nat.succ_pos n)]
   have hf : WittVector.IsPoly₂ p f :=
     @WittVector.IsPoly₂.comp p _ _ _ WittVector.mulIsPoly₂ hteich (WittVector.idIsPolyI' p)
@@ -69,7 +75,7 @@ theorem _root_.WittVector.map_peval {k : ℕ} {A B : Type*} [CommRing A] [CommRi
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun im => ?_)
     · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp MvPolynomial.C) (ψ₂.comp MvPolynomial.C)) r
     · rcases im with ⟨i, m⟩
-      simp [ψ₁, ψ₂, φ', Function.uncurry]
+      simp [ψ₁, ψ₂, φ']
   exact RingHom.congr_fun hψ Q
 
 theorem _root_.WittVector.peval_X {k : ℕ} (R : Type*) [CommRing R]
@@ -85,7 +91,7 @@ theorem _root_.WittVector.peval_X {k : ℕ} (R : Type*) [CommRing R]
     · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp MvPolynomial.C)
         ((MvPolynomial.map (Int.castRingHom R)).comp MvPolynomial.C)) r
     · rcases im with ⟨i, m⟩
-      simp [ψ₁, Function.uncurry]
+      simp [ψ₁]
   exact RingHom.congr_fun hψ Q
 
 namespace WittLaw
@@ -271,7 +277,7 @@ theorem isWeightedHomogeneous_peval_C_X {N : ℕ} {Q : MvPolynomial (Fin 2 × �
       simp only [smul_zero] at h
       simpa [g, weight] using h
     · have h := (MvPolynomial.isWeightedHomogeneous_X (R := R) (fun m => p ^ m) m).pow (e (1, m))
-      simpa [g, weight, smul_eq_mul, mul_comm] using h
+      simpa [g, weight, smul_eq_mul] using h
   have := (MvPolynomial.isWeightedHomogeneous_C (fun m => p ^ m)
     ((MvPolynomial.coeff e Q : ℤ) : R)).mul hprod
   rwa [zero_add] at this

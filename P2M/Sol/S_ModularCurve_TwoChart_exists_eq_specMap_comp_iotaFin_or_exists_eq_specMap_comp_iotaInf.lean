@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_TwoChart_exists_eq_specMap_comp_iotaFin_or_exists_eq_specMap_comp_iotaInf
 
 set_option autoImplicit false

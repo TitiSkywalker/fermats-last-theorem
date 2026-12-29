@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_MumfordGlueCore
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlueCore_exists_isPullback_of_zeta_comp_eq_of_isUnit_eta
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordGlueCore
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlueCore_exists_isPullback_of_zeta_comp_eq_of_isUnit_eta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
 set_option autoImplicit false

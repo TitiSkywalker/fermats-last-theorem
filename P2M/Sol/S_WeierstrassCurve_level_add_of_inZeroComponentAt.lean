@@ -1,10 +1,14 @@
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_of_valuation_sub_eq_one
-import Theorems.Thm_WeierstrassCurve_level_add_of_branch_eq
-import Theorems.Thm_WeierstrassCurve_level_add_of_branch_ne_of_level_lt
-import Theorems.Thm_WeierstrassCurve_level_add_of_antipodal_of_shallow
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_of_valuation_sub_eq_one
+public import Theorems.Thm_WeierstrassCurve_level_add_of_branch_eq
+public import Theorems.Thm_WeierstrassCurve_level_add_of_branch_ne_of_level_lt
+public import Theorems.Thm_WeierstrassCurve_level_add_of_antipodal_of_shallow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_level_add_of_inZeroComponentAt
 
 set_option autoImplicit false
@@ -223,9 +227,9 @@ theorem not_inZeroComponentAt_of_level_lt {x₀ y₀ : K} (hx₀ : x₀ ∈ A) (
     apply Subtype.ext; push_cast; rw [h2]
   rw [hFXsub] at hresFX
   rw [hFYsub] at hresFY
-  simp only [map_add, map_sub, map_mul, map_pow, map_intCast, map_ofNat] at hresFX hresFY
+  simp only [map_sub, map_mul, map_pow, map_intCast, map_ofNat] at hresFX hresFY
   rw [nonsingular_iff'] at hns
-  simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
+  simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃,
     WeierstrassCurve.map_a₄, eq_intCast] at hns
   have hpx : (⟨x', hxA'⟩ : A) = ⟨x', hxA⟩ := rfl
   have hpy : (⟨y', hyA'⟩ : A) = ⟨y', hyA⟩ := rfl

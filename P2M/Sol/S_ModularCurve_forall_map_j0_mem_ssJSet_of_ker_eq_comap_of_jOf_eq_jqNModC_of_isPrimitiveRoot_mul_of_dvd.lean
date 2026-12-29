@@ -1,24 +1,29 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
-import Theorems.Thm_ModularCurve_mem_ssJSet_of_pow_mem_ssJSet
-import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
+public import Theorems.Thm_ModularCurve_mem_ssJSet_of_pow_mem_ssJSet
+public import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_forall_map_j0_mem_ssJSet_of_ker_eq_comap_of_jOf_eq_jqNModC_of_isPrimitiveRoot_mul_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -185,7 +190,7 @@ theorem solution
   have hfac : dq.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom Ω) (φ' c₁)) =
       (Polynomial.C ((φ' c₁) ^ q) - Polynomial.X) * (Polynomial.C (φ' c₁) - Polynomial.X ^ q) := by
     rw [hcomp, ← Polynomial.map_map, hKr]
-    simp [Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_pow]
+    simp [Polynomial.map_mul, Polynomial.map_pow]
   have hb : φ' cN ∈ ModularCurve.ssJSet q Ω := by
     haveI : PerfectField Ω := inferInstance
     have h := r2

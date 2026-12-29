@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Theorems.Thm_AutomorphicForm_sigmaTensor_apply_eq_self_iff
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+public import Theorems.Thm_AutomorphicForm_sigmaTensor_apply_eq_self_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_twistedCentralizer_iff_of_diagonal_of_isUnit_norm_sub_norm
 
 set_option autoImplicit false
@@ -225,7 +230,7 @@ theorem normString_eq_toTensorGL (δ : GL (Fin 2) (L ⊗[K] A))
       inv := !![((a⁻¹ : Aˣ) : A), 0; 0, ((b⁻¹ : Aˣ) : A)]
       val_inv := by
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
       inv_val := by
         ext i j
         fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] }
@@ -315,7 +320,7 @@ theorem of_mem (δ : GL (Fin 2) (L ⊗[K] A))
     rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   have d00 := congrFun (congrFun hd 0) 0
   have d11 := congrFun (congrFun hd 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, zero_mul, add_zero, zero_add, Matrix.one_apply_eq] at d00 d11
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, zero_mul, add_zero, zero_add] at d00 d11
   obtain ⟨α, hα⟩ := IsUnit.of_mul_eq_one _ d00
   obtain ⟨β, hβ⟩ := IsUnit.of_mul_eq_one _ d11
 
@@ -325,7 +330,7 @@ theorem of_mem (δ : GL (Fin 2) (L ⊗[K] A))
   have f00 := congrFun (congrFun htδ 0) 0
   have f11 := congrFun (congrFun htδ 1) 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, sigmaGL_apply, ht01, ht10, mul_zero, zero_mul, add_zero,
-    zero_add, map_zero] at f00 f11
+    zero_add] at f00 f11
   have hfix0 : AutomorphicForm.sigmaTensor K L A σ ((t : Matrix (Fin 2) (Fin 2) E) 0 0) =
       (t : Matrix (Fin 2) (Fin 2) E) 0 0 := by
     have : (α : E) * AutomorphicForm.sigmaTensor K L A σ ((t : Matrix (Fin 2) (Fin 2) E) 0 0) =
@@ -372,16 +377,16 @@ theorem mem_of (δ : GL (Fin 2) (L ⊗[K] A))
   fin_cases i <;> fin_cases j
   · change ((t : Matrix (Fin 2) (Fin 2) E) * (δ : Matrix (Fin 2) (Fin 2) E)) 0 0 =
       ((δ : Matrix (Fin 2) (Fin 2) E) * (t : Matrix (Fin 2) (Fin 2) E)) 0 0
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_mul, add_zero, mul_comm]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_mul, mul_comm]
   · change ((t : Matrix (Fin 2) (Fin 2) E) * (δ : Matrix (Fin 2) (Fin 2) E)) 0 1 =
       ((δ : Matrix (Fin 2) (Fin 2) E) * (t : Matrix (Fin 2) (Fin 2) E)) 0 1
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_mul, add_zero]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, mul_zero, zero_mul, add_zero]
   · change ((t : Matrix (Fin 2) (Fin 2) E) * (δ : Matrix (Fin 2) (Fin 2) E)) 1 0 =
       ((δ : Matrix (Fin 2) (Fin 2) E) * (t : Matrix (Fin 2) (Fin 2) E)) 1 0
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_mul, add_zero]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_mul]
   · change ((t : Matrix (Fin 2) (Fin 2) E) * (δ : Matrix (Fin 2) (Fin 2) E)) 1 1 =
       ((δ : Matrix (Fin 2) (Fin 2) E) * (t : Matrix (Fin 2) (Fin 2) E)) 1 1
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_mul, zero_add, mul_comm]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, ht01, ht10, mul_zero, zero_add, mul_comm]
 
 include hgen in
 theorem mem_iff (δ : GL (Fin 2) (L ⊗[K] A))

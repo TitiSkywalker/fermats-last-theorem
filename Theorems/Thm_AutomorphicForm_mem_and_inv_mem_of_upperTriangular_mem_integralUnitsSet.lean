@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_mem_and_inv_mem_of_upperTriangular_mem_integralUnitsSet
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_mem_and_inv_mem_of_upperTriangular_mem_integralUnitsSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

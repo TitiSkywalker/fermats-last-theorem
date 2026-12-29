@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_rho_eq_comp_and_nthSeries_comp_eq_of_isRigTransport_of_isRigTransport_mapPt
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_rho_eq_comp_and_nthSeries_comp_eq_of_isRigTransport_of_isRigTransport_mapPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

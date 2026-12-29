@@ -1,9 +1,15 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
 
 set_option autoImplicit false
@@ -43,17 +49,17 @@ theorem main (k : Matrix (Fin 2) (Fin 2) ℂ) (hk : k ∈ Matrix.specialUnitaryG
 
   have e1 : k 0 0 * (starRingEnd ℂ) (k 0 0) + k 0 1 * (starRingEnd ℂ) (k 0 1) = 1 := by
     have h := congrFun (congrFun hU 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply] using h
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] using h
   have e2 : k 1 0 * (starRingEnd ℂ) (k 1 0) + k 1 1 * (starRingEnd ℂ) (k 1 1) = 1 := by
     have h := congrFun (congrFun hU 1) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply] using h
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] using h
   have e3 : k 0 0 * (starRingEnd ℂ) (k 1 0) + k 0 1 * (starRingEnd ℂ) (k 1 1) = 0 := by
     have h := congrFun (congrFun hU 0) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply] using h
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] using h
   have e4 : k 0 0 * k 1 1 - k 0 1 * k 1 0 = 1 := by rw [← Matrix.det_fin_two]; exact hdet
   have e3' : (starRingEnd ℂ) (k 0 0) * k 1 0 + (starRingEnd ℂ) (k 0 1) * k 1 1 = 0 := by
     have h := congrArg (starRingEnd ℂ) e3
-    simpa [map_add, map_mul, Complex.conj_conj] using h
+    simpa [map_add, map_mul] using h
 
   have hs : k 1 1 = (starRingEnd ℂ) (k 0 0) := by
     linear_combination (starRingEnd ℂ) (k 0 0) * e4 + k 0 1 * e3' - k 1 1 * e1
@@ -97,7 +103,7 @@ theorem main (k : Matrix (Fin 2) (Fin 2) ℂ) (hk : k ∈ Matrix.specialUnitaryG
       show (θ - φ) / 2 + (θ + φ) / 2 = θ by ring, mul_comm]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   · simpa using h00.symm
   · simpa using h01.symm
   · simpa using h10.symm
@@ -110,5 +116,4 @@ theorem solution
     ∃ a b c : ℝ,
       k = !![Complex.exp (a * Complex.I), 0; 0, Complex.exp (-(a * Complex.I))] *
             !![(Real.cos b : ℂ), -(Real.sin b : ℂ); (Real.sin b : ℂ), (Real.cos b : ℂ)] *
-            !![Complex.exp (c * Complex.I), 0; 0, Complex.exp (-(c * Complex.I))] := by
-  exact Matrix.SU2EulerAux.main k hk
+            !![Complex.exp (c * Complex.I), 0; 0, Complex.exp (-(c * Complex.I))] := Matrix.SU2EulerAux.main k hk

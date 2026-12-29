@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_existsUnique_forall_specMap_comp_eq_of_flat_of_forall_exists_comap_eq
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
   rw [Presieve.isSheafFor_arrows_iff] at hsheaf
   have hcompat : Presieve.Arrows.Compatible (yoneda.obj T) 𝒰.f φ' := by
     intro i j Z gi gj hg
-    simp only [yoneda_obj_map, Quiver.Hom.unop_op]
+    simp only [Quiver.Hom.unop_op]
     show gi ≫ φ' i = gj ≫ φ' j
     have e1 : gi = pullback.lift gi gj hg ≫ pullback.fst _ _ := (pullback.lift_fst _ _ _).symm
     have e2 : gj = pullback.lift gi gj hg ≫ pullback.snd _ _ := (pullback.lift_snd _ _ _).symm
@@ -53,7 +59,7 @@ theorem solution
   obtain ⟨φ, hφ, huniq⟩ := hsheaf φ' hcompat
   refine ⟨φ, fun i => ?_, fun ψ hψ => huniq ψ fun i => ?_⟩
   · have h__af := hφ i
-    simp only [yoneda_obj_map, Quiver.Hom.unop_op] at h__af
+    simp only [Quiver.Hom.unop_op] at h__af
     exact h__af
-  · simp only [yoneda_obj_map, Quiver.Hom.unop_op]
+  · simp only [Quiver.Hom.unop_op]
     exact hψ i

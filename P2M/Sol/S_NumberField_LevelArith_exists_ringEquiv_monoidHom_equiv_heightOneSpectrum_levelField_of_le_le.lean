@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_PlaceDecompositionAction
+module
+public import Mathlib
+public import Definitions.Def_NumberField_LevelArithmeticModP
 
-import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import P2M.Util
+public import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_ringEquiv_monoidHom_equiv_heightOneSpectrum_levelField_of_le_le
 
 set_option autoImplicit false

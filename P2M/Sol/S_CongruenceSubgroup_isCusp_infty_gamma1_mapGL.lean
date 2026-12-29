@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_isCusp_infty_gamma1_mapGL
 
 open Matrix Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup CongruenceSubgroup
@@ -7,7 +13,7 @@ open Matrix Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup CongruenceSubgro
 namespace IsCuspInftyGamma1
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem mapGL_T : mapGL ℝ ModularGroup.T = upperRightHom (1 : ℝ) := by
   ext i j

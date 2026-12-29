@@ -1,25 +1,29 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_smooth_rank_one_etaleCoordinate_of_point
-import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_holomorphic_latticeFrame_of_analytic_of_smooth_algebraicChart
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_differentiableOn_smul_span_eq_qmPeriodLattice_of_latticeFrame
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_injOn_periodFunction_of_latticeFrame_of_analytic
-import Theorems.Thm_Complex_isOpen_image_and_exists_differentiableOn_leftInverse_of_injOn_ball
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_levelModule
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_smul_eq_qmPeriodLattice_pair_of_forall_mulVec_mem
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_submodule_forall_mem_iff_factorsThrough_lev_of_pointEquiv
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_forall_mem_imp_mem_iff_exists_levelModule_qmPeriodLattice_eq
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_levelModule_unique
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_iff_exists_smul_latt_eq_and_smul_lattLev_eq_of_pointEquiv
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_eval_appLE_of_forall_differentiableOn
-import Theorems.Thm_QuaternionAlgebra_smul_eq_qmPeriodLattice_of_forall_mem_iff_of_smul_eq_qmPeriodMap
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_smooth_rank_one_etaleCoordinate_of_point
+public import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_holomorphic_latticeFrame_of_analytic_of_smooth_algebraicChart
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_differentiableOn_smul_span_eq_qmPeriodLattice_of_latticeFrame
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_injOn_periodFunction_of_latticeFrame_of_analytic
+public import Theorems.Thm_Complex_isOpen_image_and_exists_differentiableOn_leftInverse_of_injOn_ball
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_levelModule
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_smul_eq_qmPeriodLattice_pair_of_forall_mulVec_mem
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_submodule_forall_mem_iff_factorsThrough_lev_of_pointEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_forall_mem_imp_mem_iff_exists_levelModule_qmPeriodLattice_eq
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_levelModule_unique
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_iff_exists_smul_latt_eq_and_smul_lattLev_eq_of_pointEquiv
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_eval_appLE_of_forall_differentiableOn
+public import Theorems.Thm_QuaternionAlgebra_smul_eq_qmPeriodLattice_of_forall_mem_iff_of_smul_eq_qmPeriodMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_isOpen_injOn_periodChart_of_analytic_of_isEichlerOrder
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe
@@ -50,7 +54,7 @@ theorem smul_full {c : ℂ} (hc : c ≠ 0) {L : Submodule ℤ (Fin 2 → ℂ)}
   rw [Submodule.pointwise_smul_def, Submodule.map_span]
   congr 1
   ext x
-  simp only [Set.mem_image, Set.mem_range, Module.Basis.map_apply]
+  simp only [Set.mem_range, Module.Basis.map_apply]
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
   · rintro ⟨i, rfl⟩; exact ⟨b₀ i, ⟨i, rfl⟩, rfl⟩
@@ -314,7 +318,7 @@ theorem solution
           have htop : Submodule.span ℝ (Set.range (b₁.map eC)) = ⊤ := (b₁.map eC).span_eq
           rw [← htop, Submodule.span_le]
           rintro _ ⟨j, rfl⟩
-          simpa [Module.Basis.map_apply, eC] using hb j
+          simpa [eC] using hb j
         have hcard : Fintype.card (Fin 4) = Module.finrank ℝ (Fin 2 → ℂ) := by
           rw [Module.finrank_eq_card_basis b₁]
         exact ⟨basisOfTopLeSpanOfCardEqFinrank (fun i : Fin 4 => v i z) hle hcard, fun i => by simp⟩)
@@ -380,7 +384,7 @@ theorem solution
     have h2 := Spec.map_injective ((cancel_mono j).1 h1)
     have h3 : (σof τ₁) t = (σof τ₂) t := by
       have := congrArg (fun φ : CommRingCat.of ↑(M.presheaf.obj (op U)) ⟶ CommRingCat.of ℂ => φ.hom t) h2
-      simpa using this
+      exact this
     rw [(hσof τ₁ hτ₁).2.1, (hσof τ₂ hτ₂).2.1] at h3
     have h4 : ((τ₁ : UpperHalfPlane) : ℂ) = ((τ₂ : UpperHalfPlane) : ℂ) := by
       rw [← (hτg _ hτ₁).2, ← (hτg _ hτ₂).2, h3]
@@ -405,7 +409,7 @@ theorem solution
         {z : ℂ | 0 < z.im} ∩ (((fun z : ℂ => ((τ z : UpperHalfPlane) : ℂ)) '' Metric.ball (σc t) ε) ∩
           g ⁻¹' {w : ℂ | w ∈ Metric.ball (σc t) r ∧ ⊤ ≤ (Spec.map (CommRingCat.ofHom (σfun w)) ≫ hU.fromSpec) ⁻¹ᵁ U'}) := by
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage]
+      simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
       constructor
       · rintro ⟨hz, hzW, hzU⟩
         rw [UpperHalfPlane.ofComplex_apply_of_im_pos hz] at hzW hzU

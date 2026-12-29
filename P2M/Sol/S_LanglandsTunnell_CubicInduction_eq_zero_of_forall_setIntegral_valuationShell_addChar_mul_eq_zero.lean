@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_zero_of_forall_setIntegral_valuationShell_addChar_mul_eq_zero
 
 set_option autoImplicit false
@@ -227,7 +232,7 @@ private theorem valBall_eq_biUnion (X : Finset (v.adicCompletion ℚ)) (hX : ∀
     (huniq : ∀ x, Valued.v x ≤ 1 → ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-1 : ℤ)) :
     valBall v = ⋃ r ∈ X, (fun y => -r + y) ⁻¹' subBall v := by
   ext y
-  simp only [mem_iUnion, mem_preimage, valBall, subBall, mem_setOf_eq, neg_add_eq_sub]
+  simp only [mem_iUnion, mem_preimage, valBall, mem_setOf_eq, neg_add_eq_sub]
   constructor
   · intro hy
     obtain ⟨r, ⟨hr, hyr⟩, -⟩ := huniq y hy
@@ -417,7 +422,7 @@ private noncomputable def unitsExt {K : Type*} [GroupWithZero K] {X : Type*} [Ze
 
 private theorem unitsExt_coe {K : Type*} [GroupWithZero K] {X : Type*} [Zero X] (G : Kˣ → X) (u : Kˣ) :
     unitsExt G (u : K) = G u := by
-  simp [unitsExt, u.ne_zero]
+  simp [unitsExt]
 
 private theorem unitsExt_of_ne_zero {K : Type*} [GroupWithZero K] {X : Type*} [Zero X] (G : Kˣ → X) {x : K}
     (hx : x ≠ 0) : unitsExt G x = G (Units.mk0 x hx) := by
@@ -436,7 +441,7 @@ private theorem measurableEmbedding_units_val {K : Type*} [GroupWithZero K] [Mea
       · rintro ⟨u, hu, rfl⟩
         exact ⟨hu, u.ne_zero⟩
       · rintro ⟨hxt, hx0⟩
-        exact ⟨Units.mk0 x hx0, by simpa using hxt, rfl⟩
+        exact ⟨Units.mk0 x hx0, hxt, rfl⟩
     rw [himg]
     exact ht.inter (measurableSet_singleton (0 : K)).compl
 
@@ -545,7 +550,7 @@ private theorem ballLE_eq_biUnion {k m : ℤ} (hkm : k ≤ m) (X : Finset (v.adi
     ballLE v k = ⋃ r ∈ X, (fun y => -r + y) ⁻¹' ballLE v m := by
   have hle : WithZero.exp (-m) ≤ WithZero.exp (-k) := WithZero.exp_le_exp.mpr (by omega)
   ext y
-  simp only [mem_iUnion, mem_preimage, ballLE, mem_setOf_eq, neg_add_eq_sub, exists_prop]
+  simp only [mem_iUnion, mem_preimage, mem_setOf_eq, neg_add_eq_sub, exists_prop]
   constructor
   · intro hy
     obtain ⟨r, ⟨hr, hyr⟩, -⟩ := huniq y hy

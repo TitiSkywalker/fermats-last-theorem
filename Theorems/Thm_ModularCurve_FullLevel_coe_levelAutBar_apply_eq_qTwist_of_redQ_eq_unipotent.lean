@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

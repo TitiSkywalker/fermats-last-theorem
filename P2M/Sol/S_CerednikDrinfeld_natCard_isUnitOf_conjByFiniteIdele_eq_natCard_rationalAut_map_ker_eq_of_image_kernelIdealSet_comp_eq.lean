@@ -1,23 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_KernelIdeal
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_CerednikDrinfeld_exists_ringHom_range_eq_conjByFiniteIdele_forall_apply_eq_mul_of_image_kernelIdealSet_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import Theorems.Thm_Submodule_mem_conjByFiniteIdele_diagonal_mul_iff
-import Theorems.Thm_Submodule_exists_ne_zero_natCast_smul_mem_finiteAdeleBox
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_neg_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_mem_rationalEndSubring_iff_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_KernelIdeal
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Theorems.Thm_CerednikDrinfeld_exists_ringHom_range_eq_conjByFiniteIdele_forall_apply_eq_mul_of_image_kernelIdealSet_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_natCard_isUnitOf_conjByFiniteIdele_eq_natCard_rationalAut_map_ker_eq_of_image_kernelIdealSet_comp_eq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-simp] AddMonoid.End.DualEndData.symm_trace AddMonoid.End.dualEndData_intCast_norm AddMonoid.End.DualEndData.ofCharPoly_norm AddMonoid.End.DualEndData.mk.sizeOf_spec AddMonoid.End.DualEndData.mk.injEq AddMonoid.End.DualEndData.ofCharPoly_dual AddMonoid.End.dualEndData_intCast_dual AddMonoid.End.DualEndData.intLinComb_norm AddMonoid.End.DualEndData.ofCharPoly_trace AddMonoid.End.DualEndData.intLinComb_dual AddMonoid.End.DualEndData.symm_dual AddMonoid.End.DualEndData.intLinComb_trace AddMonoid.End.dualEndData_intCast_trace AddMonoid.End.DualEndData.symm_norm AddMonoid.End.dualEndDataOfSurjective_trace AddMonoid.End.dualEndDataOfSurjective_norm compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆
@@ -443,7 +438,7 @@ theorem Frame.stab_of_mem_range (hF : Frame Λ₁ θ₁ N m x S χ d ψ ψ' θW 
     have l2 : θ₁ e₂ = θ₁ e * θW' α₂ := hF.lawW' _ hF.rho_mem α₂ e e₂ rfl rfl
     have h12 : e₁ = e₂ := hF.inj (by rw [l1, l2, hα₂])
     have h12' := congrArg (fun z : ↥(rationalEndSubring κ X₁) => ((z : AddMonoid.End (Pt κ X₁)) : Pt κ X₁ →+ Pt κ X₁)) h12
-    simp only [he₁, he₂] at h12'
+    simp only [he₂] at h12'
     ext Q
     obtain ⟨P, rfl⟩ := WeierstrassCurve.surjective_of_mem_rationalHomSet κ hF.mem hF.ne_zero Q
     have key : hF.rho (ψ (toHom α (χ P))) = hF.rho (toHom α₂ (ψ (χ P))) := DFunLike.congr_fun h12' P

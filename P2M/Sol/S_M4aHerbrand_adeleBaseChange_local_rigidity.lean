@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_adeleBaseChange_local_rigidity
 
 set_option autoImplicit false
@@ -448,7 +454,7 @@ theorem exists_pow_valued_lt {π : v.adicCompletion K} (hπ0 : Valued.v π ≠ 0
   rw [hcast]
   have hr1 : r ≤ -1 := by omega
   have h2 : (0 : ℤ) ≤ |g| + 1 := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left hr1 h2, neg_abs_le g]
+  linarith [mul_le_mul_of_nonneg_left hr1 h2, neg_abs_le g]
 
 end OneCompletion
 

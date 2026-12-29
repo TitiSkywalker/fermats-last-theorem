@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_comp_eq_comp_of_forall_nilEval_mapPt_of_comp_act_eq_comp_act
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_nthSeries_comp_eq_comp_nthSeries_of_forall_nilEval
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_comp_eq_comp_of_forall_nilEval_mapPt_of_comp_act_eq_comp_act
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_nthSeries_comp_eq_comp_nthSeries_of_forall_nilEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_rho_eq_comp_and_nthSeries_comp_eq_of_isRigTransport_of_isRigTransport_mapPt
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem constantCoeff_subst_eq {σ τ : Type} [Fintype σ] {R : Type} [CommRing 
       obtain ⟨i, hi⟩ : ∃ i : σ, d i ≠ 0 := by
         by_contra! hc
         exact hd <| Finsupp.ext hc
-      simpa [map_finsuppProd, ha] using
+      simpa [ha] using
         Finset.prod_eq_zero (i := i) (by simp [hi]) (by simp [zero_pow hi])
     rw [this, smul_zero]
 

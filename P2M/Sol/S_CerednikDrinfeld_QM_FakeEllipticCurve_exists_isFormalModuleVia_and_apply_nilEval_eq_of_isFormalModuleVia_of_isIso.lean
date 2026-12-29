@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isFormalModuleVia_and_apply_nilEval_eq_of_isFormalModuleVia_of_isIso
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem isAdicComplete_of_pow_eq_bot (J : Ideal C) {M : ℕ} (hM : J ^ M = ⊥) 
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx M
     rw [hM] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f M, fun m => by
     by_cases hm : m ≤ M
     · exact hf hm

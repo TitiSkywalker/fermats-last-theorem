@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_ideal_comap_eq_of_base_eq_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem map_eqToHom_stalkIdeal (I : X.IdealSheafData) (U : X.affineOpens) {y x :
     Ideal.map (eqToHom (congrArg X.presheaf.stalk e) : X.presheaf.stalk y ⟶ X.presheaf.stalk x).hom
       (stalkIdeal I U y hyU) = stalkIdeal I U x (e ▸ hyU) := by
   subst e
-  simp [Ideal.map_id]
+  simp
 
 theorem comap_inv_eq_map {A B : CommRingCat.{u}} (f : A ≅ B) (J : Ideal A) :
     J.comap f.inv.hom = J.map f.hom.hom := by

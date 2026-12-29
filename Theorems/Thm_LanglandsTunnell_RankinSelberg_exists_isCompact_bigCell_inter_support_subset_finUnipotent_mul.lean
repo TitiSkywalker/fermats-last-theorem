@@ -1,12 +1,15 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_isCompact_bigCell_inter_support_subset_finUnipotent_mul
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_isCompact_bigCell_inter_support_subset_finUnipotent_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

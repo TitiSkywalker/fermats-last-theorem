@@ -1,20 +1,18 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_of_prime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_functionFieldGeneration_of_squarefree
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.FieldTheory.Extension
-import Mathlib.Data.Nat.Factorization.Induction
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
+public import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
+public import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
+public import Theorems.Thm_ModularCurve_functionFieldGeneration_of_squarefree
+public import Mathlib.FieldTheory.Extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_jqN_prime_not_mem_full
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -40,8 +38,7 @@ theorem TS_coeff_mul (e : ℕ) [NeZero e] (u : Kˣ) (n : ℤ) :
   rw [TS, qExpand_coeff_mul, qTwist_coeff, coeffEmb_coeff]
 
 theorem TS_coeff_of_not_dvd (e : ℕ) [NeZero e] (u : Kˣ) {k : ℤ} (hk : ¬ (e : ℤ) ∣ k) :
-    (TS K e u).coeff k = 0 := by
-  exact qExpand_coeff_of_not_dvd (R := K) (N := e) _ hk
+    (TS K e u).coeff k = 0 := qExpand_coeff_of_not_dvd (R := K) (N := e) _ hk
 
 theorem TS_coeff_neg (e : ℕ) [NeZero e] (u : Kˣ) : (TS K e u).coeff (-(e : ℤ)) = ((u⁻¹ : Kˣ) : K) := by
   have h := TS_coeff_mul (K := K) e u (-1)
@@ -210,7 +207,7 @@ theorem phiAtSeed_jq_eval (n : ℕ) [NeZero n] (data : ModularPolynomialData n) 
   convert h using 2 <;> try rfl
   refine Polynomial.ringHom_ext' ?_ ?_
   · exact RingHom.ext_int _ _
-  · simp [evalAtJ_X]
+  · simp
 
 theorem phiAtSeed_eval_map {R S : Type*} [CommRing R] [CommRing S] {n : ℕ} [NeZero n]
     (data : ModularPolynomialData n) (x y : R) (f : R →+* S) (h : (phiAtSeed data x).eval y = 0) :
@@ -598,7 +595,7 @@ private theorem phiAtSeed_eval_symm {n : ℕ} [NeZero n] (data : ModularPolynomi
     intro z
     refine Polynomial.ringHom_ext' ?_ ?_
     · exact RingHom.ext_int _ _
-    · simp [Polynomial.coe_eval₂RingHom]
+    · simp
   rw [phiAtSeed, phiAtSeed, Polynomial.eval_map, Polynomial.eval_map, hhom x, hhom y]
   exact hsym x y
 
@@ -1302,10 +1299,10 @@ private theorem rval_aux : ∀ (M : ℕ) [NeZero M] {K : Type*} [Field K] [Algeb
         intro b hb b' hb' hvv
         have ha0 : a ≠ 0 := by
           rintro rfl
-          exact hM0 (Nat.eq_zero_of_zero_dvd (Nat.mem_divisors.mp (by exact ha)).1)
-        have hbr := Finset.mem_range.mp (Finset.mem_filter.mp (by exact hb)).1
-        have hbr' := Finset.mem_range.mp (Finset.mem_filter.mp (by exact hb')).1
-        have haM := (Nat.mem_divisors.mp (by exact ha)).1
+          exact hM0 (Nat.eq_zero_of_zero_dvd (Nat.mem_divisors.mp (ha)).1)
+        have hbr := Finset.mem_range.mp (Finset.mem_filter.mp (hb)).1
+        have hbr' := Finset.mem_range.mp (Finset.mem_filter.mp (hb')).1
+        have haM := (Nat.mem_divisors.mp (ha)).1
         have had : M / a * a = M := Nat.div_mul_cancel haM
         have hba : b * a < M := by
           calc b * a < M / a * a :=

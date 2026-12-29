@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash_atkinLehnerDatum
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem exists_alGL_mul_eq_factor {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
   ·
     have h01 := congrArg (fun A : GL (Fin 2) ℝ => (A : Matrix (Fin 2) (Fin 2) ℝ) 0 1) hW
     simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.AtkinLehnerDatum.alGL_coe,
-      mapGL_coe_eq, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat] at h01
+      mapGL_coe_eq, Matrix.map_apply] at h01
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, eq_intCast] at h01
     have hZ : (Q : ℤ) * W.a * (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + W.b * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1
@@ -66,7 +71,7 @@ theorem exists_alGL_mul_eq_factor {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
         = ((W.b : ℤ) : ZMod Q) * ((((δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ)) : ZMod Q) := by
       have h := congrArg (fun z : ℤ => (z : ZMod Q)) hZ
       simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, zero_add,
-        mul_zero, add_zero] at h
+        mul_zero] at h
       linear_combination h
     have h2 : (((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod Q) = (((δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod Q) := by
       have := congrArg (fun z : ZMod Q => (-((W.R : ℕ) : ZMod Q)) * z) h1
@@ -83,7 +88,7 @@ theorem exists_alGL_mul_eq_factor {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
   ·
     have h11 := congrArg (fun A : GL (Fin 2) ℝ => (A : Matrix (Fin 2) (Fin 2) ℝ) 1 1) hW
     simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.AtkinLehnerDatum.alGL_coe,
-      mapGL_coe_eq, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat] at h11
+      mapGL_coe_eq, Matrix.map_apply] at h11
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, eq_intCast] at h11
     have hZ : (Q : ℤ) * (W.R : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + (Q : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1
@@ -106,8 +111,7 @@ theorem exists_alGL_mul_eq_factor {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
         = ((Q : ℕ) : ZMod W.R) * (((δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod W.R) := by
       have h := congrArg (fun z : ℤ => (z : ZMod W.R)) hZ
       rw [hs] at h
-      simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, mul_zero,
-        zero_add] at h
+      simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, mul_zero] at h
       linear_combination h
     have h2 := congrArg (fun z : ZMod W.R => ((W.a : ℤ) : ZMod W.R) * z) h1
     have e : ∀ z : ZMod W.R, ((W.a : ℤ) : ZMod W.R) * (((Q : ℕ) : ZMod W.R) * z) = z := fun z => by
@@ -167,7 +171,7 @@ theorem exists_mapGL_mul_alGL_eq {σ : SL(2, ℤ)} (hσ : σ ∈ Gamma0 M) :
     have hg : gamma0Units M ⟨γ, hγ⟩ = gamma0Units M ⟨σ, hσ⟩ := by
       rw [e2, h, e1, h', e3, hinv, mul_comm, ← mul_assoc, mul_inv_cancel, one_mul]
     have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) hg
-    simp [val_gamma0Units] at this
+    simp at this
     exact this
   refine ⟨δ, hδ, ?_, ?_, ?_⟩
   ·

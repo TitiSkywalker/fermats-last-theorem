@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Theorems.Thm_IharaLemma_exists_isCompl_orthogonal_of_isIdempotentElem_of_selfAdjoint
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Theorems.Thm_IharaLemma_exists_isCompl_orthogonal_of_isIdempotentElem_of_selfAdjoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_CornerData_exists_orthogonal_stable_complement_of_corner_le_of_selfAdjoint
 
 set_option autoImplicit false

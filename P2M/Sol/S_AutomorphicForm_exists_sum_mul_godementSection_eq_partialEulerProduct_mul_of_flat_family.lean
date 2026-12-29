@@ -1,16 +1,19 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_exists_pos_godementSection_mul_tprod_eq_mul_prod_localZeta_of_mem_adelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_exists_sum_mul_prod_localZeta_bottomRow_eq_of_isArchKFinite
-import Theorems.Thm_AutomorphicForm_exists_finset_sum_mul_prod_localZeta_bottomRow_eq_of_isKfSmooth
-import Theorems.Thm_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_exists_pos_godementSection_mul_tprod_eq_mul_prod_localZeta_of_mem_adelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_exists_sum_mul_prod_localZeta_bottomRow_eq_of_isArchKFinite
+public import Theorems.Thm_AutomorphicForm_exists_finset_sum_mul_prod_localZeta_bottomRow_eq_of_isKfSmooth
+public import Theorems.Thm_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_sum_mul_godementSection_eq_partialEulerProduct_mul_of_flat_family
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one LanglandsTunnell.TateLocal.conductorExponentAt_one NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add LocalGL2.swapUnit_val
@@ -147,7 +150,7 @@ theorem norm_diag_eq_one_of_isRowIsometry {L : Type*} [NormedField L] (k : GL (F
   have h11 : ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ = 1 := by
     have h := hrow 0 1
     rw [h10, zero_mul, zero_mul, mul_zero, zero_add, zero_add, one_mul, norm_zero, norm_one] at h
-    have h' : ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2 = 1 := by nlinarith [h]
+    have h' : ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2 = 1 := by linarith [h]
     have hn := norm_nonneg ((k : Matrix (Fin 2) (Fin 2) L) 1 1)
     nlinarith [h', hn]
   refine ⟨?_, h11⟩
@@ -263,7 +266,7 @@ theorem apply_mul_eq_of_mem_stabilizer (φ : AdelicGL2 (𝓞 F) F → ℂ)
     (x : AdelicGL2 (𝓞 F) F) : φ (x * (v : AdelicGL2 (𝓞 F) F)) = φ x := by
   have h := MulAction.mem_stabilizer_iff.mp hv
   have h' := congrArg (fun f => RightTranslationFn.toFun f x) h
-  simp only [Subgroup.smul_def, RightTranslationFn.toFun_smul] at h'
+  simp only [Subgroup.smul_def] at h'
   exact h'
 
 theorem exists_split (ψ₀ : AdelicGL2 (𝓞 F) F → ℂ) (hsm : IsKfSmooth F ψ₀) :
@@ -361,29 +364,29 @@ theorem exists_split (ψ₀ : AdelicGL2 (𝓞 F) F → ℂ) (hsm : IsKfSmooth F 
     set sa : ↥W := ⟨Sl a, hmem⟩ with hsa
     have h1 : Lft (Rw sa) = sa := by
       have := LinearMap.congr_fun hL sa
-      simpa using this
+      exact this
     have h2 : Rw sa = ∑ t : ↥T0, Sl a t • e t := by
       have : Rw sa = R (Sl a) := rfl
       rw [this]
       have hR : R (Sl a) = fun t : ↥T0 => Sl a t := by
-        funext t; simp [R, LinearMap.funLeft_apply]
+        funext t; simp [R]
       rw [hR]
       exact pi_eq_sum_univ _
     have h3 : sa = ∑ t : ↥T0, Sl a t • Lft (e t) := by
       rw [← h1, h2, map_sum]
       simp only [map_smul]
     have h4 := congrArg (fun w : ↥W => (w : ↥Kf → ℂ)) h3
-    simpa [Submodule.coe_sum, Submodule.coe_smul] using h4
+    simpa [Submodule.coe_smul] using h4
   refine ⟨↥T0, inferInstance, fun t => ((t : ↥Kf) : AdelicGL2 (𝓞 F) F), c, fun t => hKf_mem _, ?_⟩
   intro a x hx hxa
   have hxK : x ∈ Kf := hKf_of x hx hxa
   have h := congrFun (hexp a) ⟨x, hxK⟩
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+  simp only [Finset.sum_apply, Pi.smul_apply] at h
   refine h.trans (Finset.sum_congr rfl fun t _ => ?_)
   congr 1
   have := congrFun (hc t) ⟨x, hxK⟩
   rw [← this]
-  simp only [Finsupp.sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Finsupp.sum, Finset.sum_apply, smul_eq_mul]
   rfl
 
 theorem isArchKFinite_translate (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsArchKFinite F φ)
@@ -569,7 +572,7 @@ theorem main
       exact h3.tprod_eq
     have hcE' : (cE : ℂ) ≠ 0 := by exact_mod_cast hcE.ne'
     have hz : 0 < (2 * s + 1).re := by
-      simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero,
+      simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero,
         Complex.one_re]
       linarith
 

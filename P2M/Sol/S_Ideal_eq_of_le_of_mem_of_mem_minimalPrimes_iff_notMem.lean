@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_eq_of_le_of_mem_of_mem_minimalPrimes_iff_notMem
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem solution
     rw [Set.not_subset] at key
     obtain ⟨x, hxQ, hx⟩ := key
     refine ⟨x, hxQ, fun p hp hxp => hx ?_⟩
-    simp only [Set.Finite.coe_toFinset, id, Set.mem_iUnion, SetLike.mem_coe, exists_prop]
+    simp only [Set.Finite.coe_toFinset, id, Set.mem_iUnion, exists_prop]
     exact ⟨p, hp, hxp⟩
 
   obtain ⟨P₁, hP₁, hP₁Q⟩ := Ideal.exists_minimalPrimes_le (I := Ideal.span {x}) (J := Q)

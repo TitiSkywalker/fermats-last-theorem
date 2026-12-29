@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_pointHt_mul_eq_add
 
 set_option autoImplicit false
@@ -90,8 +95,8 @@ theorem absLogHeight_smul {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure 
   congr 1
   convert Height.logHeight_smul_eq_logHeight (fun i => (⟨x i, hx' i⟩ : E')) (c := ⟨c, hcE⟩) ?_ using 2
   all_goals first
-    | exact fun h0 => hc (by simpa using congrArg Subtype.val h0)
-    | (funext i; apply Subtype.ext; simp [Pi.smul_apply, smul_eq_mul])
+    | exact fun h0 => hc (congrArg Subtype.val h0)
+    | (funext i; apply Subtype.ext; simp [Pi.smul_apply])
 
 theorem absLogHeight_mul_eq_add {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
     (x : ι → AlgebraicClosure ℚ) (y : κ → AlgebraicClosure ℚ) (hx : x ≠ 0) (hy : y ≠ 0)
@@ -109,9 +114,9 @@ theorem absLogHeight_mul_eq_add {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fin
     ← mul_add]
   congr 1
   have hx' : (fun i => (⟨x i, hxE i⟩ : E')) ≠ 0 := by
-    intro h; apply hx; funext i; simpa using congrArg Subtype.val (congrFun h i)
+    intro h; apply hx; funext i; exact congrArg Subtype.val (congrFun h i)
   have hy' : (fun j => (⟨y j, hyE j⟩ : E')) ≠ 0 := by
-    intro h; apply hy; funext j; simpa using congrArg Subtype.val (congrFun h j)
+    intro h; apply hy; funext j; exact congrArg Subtype.val (congrFun h j)
   have hfun : (fun m => (⟨x (e m).1 * y (e m).2, hpE m⟩ : E'))
       = (fun q : ι × κ => (⟨x q.1, hxE q.1⟩ : E') * (⟨y q.2, hyE q.2⟩ : E')) ∘ e := by
     funext m

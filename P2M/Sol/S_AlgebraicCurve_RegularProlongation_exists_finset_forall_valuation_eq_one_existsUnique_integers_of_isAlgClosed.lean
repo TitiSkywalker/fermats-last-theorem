@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
-import Theorems.Thm_ValuationSubring_exists_regularProlongation_ratFunc
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
+public import Theorems.Thm_ValuationSubring_exists_regularProlongation_ratFunc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_existsUnique_integers_of_isAlgClosed
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ private theorem exists_bivariate_relation (f : F) (hf : Transcendental L f)
       (nonZeroDivisors.ne_zero hbM)
   have hsmul : b • m' = C b' * m' := by
     ext i
-    simp [Polynomial.coeff_C_mul, Algebra.smul_def, hb'def]
+    simp [Algebra.smul_def, hb'def]
   have hNmap : N.map (algebraMap (Polynomial L) (RatFunc L)) = C b' * m' := by rw [hb, hsmul]
   have hNdeg : N.natDegree = Module.finrank L⟮f⟯ F := by
     rw [← natDegree_map_eq_of_injective (IsFractionRing.injective (Polynomial L) (RatFunc L)) N, hNmap,
@@ -237,7 +242,7 @@ private theorem forall_eval_eqn_eq_zero_iff (T : Polynomial (Polynomial R)) (d b
   · intro h
     rw [← sub_eq_zero]
     ext c a
-    simpa using h (a, c)
+    exact h (a, c)
   · intro h k
     rw [h, sub_self, coeff_zero, coeff_zero]
 
@@ -318,7 +323,7 @@ private theorem exists_finset_forall_ofTable_mul_ofTable_ne (P : Polynomial (Pol
     have hz' : ∀ k, MvPolynomial.eval z (eqn P d β β' k) = 0 := by
       intro k
       have := hz (eqn P d β β' k) ⟨k, rfl⟩
-      simpa using this
+      exact this
     rw [forall_eval_eqn_eq_zero_iff] at hz'
     have h1 := natDegree_ofTable_le d β fun a c => z (Sum.inl (a, c))
     have h2 := natDegree_ofTable_le d β' fun a c => z (Sum.inr (a, c))
@@ -449,7 +454,7 @@ private theorem exists_bivariate_map_eq (P : Polynomial (Polynomial L)) (hP : �
     · rw [coeff_eq_zero_of_natDegree_lt hc]; exact ⟨0, by simp⟩
     · obtain ⟨p', hp'⟩ := exists_polynomial_map_eq A (P.coeff c) fun s hs => hP s
         (Finset.mem_biUnion.mpr ⟨c, Finset.mem_range.mpr (by omega), hs⟩)
-      exact ⟨p', by simpa using hp'⟩
+      exact ⟨p', hp'⟩
   obtain ⟨Q, hQ⟩ := hmem
   exact ⟨Q, hQ⟩
 
@@ -567,7 +572,7 @@ private theorem natDegree_coeff_le_natDegree_swap (p : Polynomial (Polynomial R)
   · apply le_natDegree_of_ne_zero
     intro h0
     have h1 := congrArg (fun q : Polynomial R => q.coeff c) h0
-    simp only [coeff_coeff_swap, coeff_zero] at h1
+    simp only [coeff_coeff_swap] at h1
     exact h (leadingCoeff_eq_zero.mp h1)
 
 private theorem natDegree_swap_le (p : Polynomial (Polynomial R)) (D : ℕ) (hD : ∀ c, (p.coeff c).natDegree ≤ D) :
@@ -688,7 +693,7 @@ private theorem exists_finset_forall_exists_irreducible_toRes
       exact hval
     intro hzero
     have h1 : (Qb.coeff n).coeff m = IsLocalRing.residue A ((Q.coeff n).coeff m) := by
-      simp only [hQb, redPoly, coeff_map, coe_mapRingHom]
+      simp only [hQb, coeff_map, coe_mapRingHom]
     rw [hzero, coeff_zero] at h1
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).mpr hQunit h1.symm
   have hQbdeg : Qb.natDegree = n := le_antisymm hQbdeg_le (le_natDegree_of_ne_zero hlead)

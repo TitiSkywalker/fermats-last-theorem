@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 set_option autoImplicit false

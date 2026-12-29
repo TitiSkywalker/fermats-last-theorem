@@ -1,5 +1,10 @@
-import Theorems.Thm_Algebra_PatchingDatum_bijective_and_free_of_surjective
-import P2M.Util
+module
+public import Theorems.Thm_Algebra_PatchingDatum_bijective_and_free_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PatchingDatum_bijective_and_exists_presentation_of_surjective_of_exists
 
 theorem solution

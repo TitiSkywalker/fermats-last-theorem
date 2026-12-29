@@ -1,25 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
-import Theorems.Thm_ModularCurve_kroneckerCongruence
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+public import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mul_eq_of_height_one_of_natCast_mem
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -204,7 +206,7 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
       simp only [coeffMap_coeff, hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -960,7 +962,7 @@ theorem sigma_bF (σ : FF ≃ₐ[L] FF) (hσj : σ (jF N) = jNF A N) (hσjN : σ
   have h := map_bev (cA A N) (σ : FF →+* FF) (jF N) (jNF A N) P
   rw [RingHom.coe_coe, hσj, hσjN] at h
   have hc : (σ : FF →+* FF).comp (cA A N) = cA A N := RingHom.ext fun a => by
-    simp only [RingHom.comp_apply, RingHom.coe_coe, cA_apply]
+    simp only [RingHom.comp_apply, RingHom.coe_coe]
     exact σ.commutes _
   rw [hc] at h
   exact h
@@ -1090,7 +1092,7 @@ theorem bA_map_Φ_eq_zero (data : ModularPolynomialData N) :
   convert h0 using 2 <;> first | (with_reducible_and_instances rfl) | rfl | skip
   · symm
     refine Polynomial.ringHom_ext (fun a => ?_) ?_
-    · simp [jqNModC_one, eq_intCast, map_intCast]
+    · simp [eq_intCast, map_intCast]
     · simp [jqNModC_one]
   · show qExpand A N (jqModC A) = qExpand A (1 * N) (jqModC A)
     exact (qExpand_congr (one_mul N) _).symm
@@ -1373,7 +1375,7 @@ local notation "jjN" => jqNModC (AlgebraicClosure ℚ) N
 def evalAtJBar : ℤ[X] →+* LS := eval₂RingHom (Int.castRingHom LS) jj
 
 theorem evalAtJBar_eq : (evalAtJBar : ℤ[X] →+* LS) = (coeffMap (algebraMap ℚ ℚ̄)).comp evalAtJ := by
-  refine Polynomial.ringHom_ext (fun n => by simp [evalAtJBar]) ?_
+  refine Polynomial.ringHom_ext (fun n => by simp) ?_
   simp only [evalAtJBar, coe_eval₂RingHom, eval₂_X, RingHom.comp_apply, evalAtJ_X]
   exact (coeffMap_jqModC _).symm
 
@@ -1390,7 +1392,7 @@ theorem isIntegral_jN (data : ModularPolynomialData N) :
   refine ⟨data.Φ.map φ, data.monic.map φ, ?_⟩
   rw [eval₂_map]
   have hcomp : (algebraMap (K⟮(jj : LS)⟯) LS).comp φ = evalAtJBar := by
-    refine Polynomial.ringHom_ext (fun n => by simp [φ, evalAtJBar]) ?_
+    refine Polynomial.ringHom_ext (fun n => by simp [evalAtJBar]) ?_
     simp only [RingHom.comp_apply, φ, coe_eval₂RingHom, eval₂_X, evalAtJBar]
     rfl
   rw [hcomp]
@@ -1474,7 +1476,7 @@ theorem exists_mul_mem_modularRing_of_mem_adjoin {h : LS}
     intro m
     by_cases hm : m ∈ Q.support
     · exact hdQ _ (Finset.mem_image_of_mem _ hm)
-    · rw [MvPolynomial.notMem_support_iff.mp hm]; simp [zero_mem]
+    · rw [MvPolynomial.notMem_support_iff.mp hm]; simp
   let Q₀ : MvPolynomial (Fin 2) A₀ := ∑ m ∈ Q.support, MvPolynomial.monomial m ⟨_, hcoeffs m⟩
   have hQ : algebraMap ℚ̄ LS (d : ℚ̄) * MvPolynomial.aeval ![(jj : LS), jjN] Q
       = MvPolynomial.eval₂Hom (constSeries A₀) ![(jj : LS), jjN] Q₀ := by

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_det_eq_nrd_of_injective
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem algHom_coe {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (
 
 theorem self_add_star_eq_trd {a b : ℚ} (x : ℍ[ℚ, a, b]) : x + star x = ((trd x : ℚ) : ℍ[ℚ, a, b]) := by
   obtain ⟨r, s, t, u⟩ := x
-  ext <;> simp [trd] <;> ring
+  ext <;> simp <;> ring
 
 theorem quad {a b : ℚ} (x : ℍ[ℚ, a, b]) :
     x * x - ((trd x : ℚ) : ℍ[ℚ, a, b]) * x + ((nrd x : ℚ) : ℍ[ℚ, a, b]) = 0 := by
@@ -31,14 +37,14 @@ theorem quad {a b : ℚ} (x : ℍ[ℚ, a, b]) :
 theorem cayleyHamilton (A : Matrix (Fin 2) (Fin 2) ℝ) :
     A * A - A.trace • A + A.det • (1 : Matrix (Fin 2) (Fin 2) ℝ) = 0 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem eq_coe_re_of_comm {a b : ℚ} (ha : a ≠ 0) (hb : b ≠ 0) (x : ℍ[ℚ, a, b])
     (hi : x * (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) = (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) * x)
     (hj : x * (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) = (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) * x) :
     x = ((x.re : ℚ) : ℍ[ℚ, a, b]) := by
   obtain ⟨r, s, t, u⟩ := x
-  simp [QuaternionAlgebra.ext_iff] at hi hj
+  simp at hi hj
   obtain ⟨hi1, hi2⟩ := hi
   obtain ⟨hj1, hj2⟩ := hj
   have hu : u = 0 := by

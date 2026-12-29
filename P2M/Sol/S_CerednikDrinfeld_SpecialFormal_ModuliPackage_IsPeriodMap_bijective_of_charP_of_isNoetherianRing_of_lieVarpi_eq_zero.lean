@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_scheme_locallyOfFiniteType_isSeparated_isReduced_equiv_omegaObj_of_isNoetherianRing
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_IsPeriodMap_exists_forall_le_existsUnique_subtype_act_pow_mem_span_apply_eq_of_isAffineOpen
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_forall_map_eq_and_exists_forall_map_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_IsPeriodMap_injective_of_charP_of_isNoetherianRing_of_lieVarpi_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_PeriodMapSpec
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_scheme_locallyOfFiniteType_isSeparated_isReduced_equiv_omegaObj_of_isNoetherianRing
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_IsPeriodMap_exists_forall_le_existsUnique_subtype_act_pow_mem_span_apply_eq_of_isAffineOpen
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_forall_map_eq_and_exists_forall_map_eq_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_IsPeriodMap_bijective_of_charP_of_isNoetherianRing_of_lieVarpi_eq_zero
 attribute [-instance] CerednikDrinfeld.FormalOmega.edgeQuot.instCommRing CerednikDrinfeld.FormalOmega.edgeQuot.instAlgebra AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient instTopologicallyFGOfFiniteType MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup CerednikDrinfeld.LubinTate.instIsCommMap CerednikDrinfeld.LubinTate.instFintypeGaloisFieldTwo CerednikDrinfeld.LubinTate.sigma_isComm CerednikDrinfeld.LubinTate.sigmaBar_isComm CerednikDrinfeld.BoxBasisLemma.instDecidableInBox CerednikDrinfeld.Standard.law_isComm MvFormalGroup.CartierModule.instModulePadicInt MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite
 attribute [-instance] CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
@@ -62,7 +65,7 @@ theorem exists_cover {B : Type} [CommRing B] {Y : Scheme.{0}} (y : Spec (CommRin
   rw [← PrimeSpectrum.iSup_basicOpen_eq_top_iff, eq_top_iff]
   intro z _
   obtain ⟨w, hw, hzw⟩ : ∃ w ∈ t, z ∈ (PrimeSpectrum.basicOpen (g w) : Set (PrimeSpectrum B)) := by
-    simpa [Set.mem_iUnion] using ht (Set.mem_univ z)
+    simpa using ht (Set.mem_univ z)
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨t.equivFin ⟨w, hw⟩, by simpa using hzw⟩
 
 theorem comap_mem_basicOpen {B : Type} [CommRing B] (r : B) (L : Type) [CommRing L] [Algebra B L]
@@ -298,7 +301,7 @@ M.obj B ψ hB → OmegaObj (K := ℚ_[p]) (p : ℤ_[p]) B)
     simp [map_mul, map_natCast, hp]
   letI instK0B : Algebra (K0 p k) B := (Ideal.Quotient.lift (pIdeal p (WittVector p k)) ψ hker).toAlgebra
   have hψ : ψ = ψ₀ p k B := by
-    ext a; simp [ψ₀, instK0B, RingHom.algebraMap_toAlgebra, Ideal.Quotient.lift_mk]
+    ext a; simp [ψ₀, instK0B, RingHom.algebraMap_toAlgebra]
   refine bij_transport hB (fun ψ' => θ B ψ' hB) hψ ⟨INJ B _ hB hp, ?_⟩
 
   haveI := hYlft; haveI := hYsep; haveI := hYred

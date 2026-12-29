@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_absLogHeight_root_le_coeff
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_absLogHeight_root_le_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.absLogHeight_root_le_coeff {p : Polynomial (AlgebraicClosure ℚ)}
     (hmonic : p.Monic) {z : AlgebraicClosure ℚ} (hroot : p.eval z = 0) :

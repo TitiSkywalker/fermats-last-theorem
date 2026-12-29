@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
 
 set_option autoImplicit false
@@ -91,7 +97,7 @@ theorem main {Λ ℓ : ℝ → ℂ} {a : ℝ} {c : ℂ} (hΛ : ContinuousOn Λ (
     simp only
     rw [hn]
     simp only [Complex.mul_im, Complex.intCast_re, Complex.intCast_im, Complex.mul_re,
-      Complex.re_ofNat, Complex.ofReal_re, Complex.im_ofNat, Complex.ofReal_im, mul_zero, sub_zero,
+      Complex.re_ofNat, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero,
       Complex.I_re, Complex.I_im, zero_mul, add_zero, mul_one]
     field_simp
   have hfconst : ∀ s₁ s₂ : ℝ, a < s₁ → s₁ < a + δ → a < s₂ → s₂ < a + δ → f s₁ = f s₂ := by

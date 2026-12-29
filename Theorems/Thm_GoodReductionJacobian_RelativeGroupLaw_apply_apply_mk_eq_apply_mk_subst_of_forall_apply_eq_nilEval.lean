@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_apply_apply_mk_eq_apply_mk_subst_of_forall_apply_eq_nilEval
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_apply_apply_mk_eq_apply_mk_subst_of_forall_apply_eq_nilEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

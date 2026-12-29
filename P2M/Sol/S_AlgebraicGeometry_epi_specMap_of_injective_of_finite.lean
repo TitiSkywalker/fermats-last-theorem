@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_epi_specMap_of_injective_of_finite
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem PresheafedSpace.epi_of_base_surjective_of_mono_c_app {C : Type*} [Catego
   intro Z ⟨g, gc⟩ ⟨h, hc⟩ e
   obtain rfl : g = h := ConcreteCategory.hom_ext _ _ fun y => by
     rw [← (h₁ y).choose_spec]
-    simpa using congr(($e).base.hom (h₁ y).choose)
+    exact congr(($e).base.hom (h₁ y).choose)
   suffices hgh : gc = hc by subst hgh; rfl
   refine NatTrans.ext (funext fun U => ?_)
   have key := PresheafedSpace.congr_app e U
@@ -50,12 +56,12 @@ theorem isSchemeTheoreticallyDominant_specMap_of_injective {A B : CommRingCat.{u
       rw [Scheme.ΓSpecIso_inv_naturality, Iso.hom_inv_id_assoc]
     rw [h1]
     intro x y hxy
-    simp only [CategoryTheory.comp_apply] at hxy
+    simp only at hxy
     exact (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso A).hom).1
       (hφ ((ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso B).inv).1 hxy))
   rw [(RingHom.injective_iff_ker_eq_bot _).mp happ]
   ext U : 2
-  simp [Scheme.IdealSheafData.ofIdealTop_ideal, Scheme.IdealSheafData.ideal_bot]
+  simp [Scheme.IdealSheafData.ofIdealTop_ideal]
 
 end AlgebraicGeometry
 

@@ -1,57 +1,47 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FLTPrelim_CofixedLine
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ExtCitation_AdmissibleExtension
-import Definitions.Def_ExtCitation_AdmissibleExtension_v2
-import Definitions.Def_WeierstrassCurve_TorsionIntegral
-import Definitions.Def_ValuationSubring_ReduceAt
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
-import Theorems.Thm_WeierstrassCurve_smul_eq_det_smul_of_cofixed
-import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_torsion_odd_of_not_inZeroComponentAt
-import Theorems.Thm_AddSubgroup_inZeroComponentAt_of_cyclic_stable_scalar_dichotomy
-import Theorems.Thm_WeierstrassCurve_exists_atP_filtration_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_exists_atP_filtration_of_goodReduction
-import Theorems.Thm_AddSubgroup_eq_atP_filtration_of_cyclic_stable_inertia_nontrivial
-import Theorems.Thm_AddSubgroup_exists_towerStep_of_extVanishingCts
-import Theorems.Thm_AddSubgroup_galois_trivial_quotient_of_inertia_absorbing
-import Theorems.Thm_WeierstrassCurve_isOpen_torsionBy_fixingSubgroup
-import Theorems.Thm_WeierstrassCurve_frobenius_cayleyHamilton_on_torsion
-import Theorems.Thm_WeierstrassCurve_Affine_Point_finite_of_finite_field
-import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
-import Theorems.Thm_ExtCitation_extVanishingCts_of_three_le
-import Theorems.Thm_FreyPackage_freyCurveInt_map
-import Theorems.Thm_FreyPackage_freyCurveInt_discr_ne_zero
-import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
-import Theorems.Thm_FreyPackage_not_dvd_freyCurveInt_c4
-import Theorems.Thm_FreyPackage_frey_exists_p_torsion_integral_abscissa_of_stable_line
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import Theorems.Thm_WeierstrassCurve_exists_torsion_zeroComponent_submodule_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_smul
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_smul_sub_of_mem_inertiaSubgroupIn
-import Theorems.Thm_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_ne_residueChar
-import Theorems.Thm_WeierstrassCurve_exists_torsion_ne_zero_inZeroComponentAt_of_ne_residueChar
-import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
-import Theorems.Thm_ExtCitation_map_primitiveRoot_eq_pow_cycloExp
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_sub_of_level_eq_of_branch_eq
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_level_eq_of_branch_ne
-import Theorems.Thm_WeierstrassCurve_mazurStepThree_not_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_exists_quotientDatum_of_galois_stable_primeCard
-import Theorems.Thm_WeierstrassCurve_exists_quotientDatum_of_galois_stable_primePowCard
-import Theorems.Thm_AddSubgroup_mem_of_torsion_inZeroComponentAt_of_forall_not_inZeroComponentAt_sub
-import Theorems.Thm_WeierstrassCurve_prime_dvd_card_point_of_cofixed_addSubgroup_of_goodReduction
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FLTPrelim_CofixedLine
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_ExtCitation_AdmissibleExtension
+public import Definitions.Def_ExtCitation_AdmissibleExtension_v2
+public import Definitions.Def_WeierstrassCurve_TorsionIntegral
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
+public import Theorems.Thm_WeierstrassCurve_smul_eq_det_smul_of_cofixed
+public import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_torsion_odd_of_not_inZeroComponentAt
+public import Theorems.Thm_AddSubgroup_inZeroComponentAt_of_cyclic_stable_scalar_dichotomy
+public import Theorems.Thm_WeierstrassCurve_exists_atP_filtration_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_exists_atP_filtration_of_goodReduction
+public import Theorems.Thm_AddSubgroup_eq_atP_filtration_of_cyclic_stable_inertia_nontrivial
+public import Theorems.Thm_AddSubgroup_exists_towerStep_of_extVanishingCts
+public import Theorems.Thm_AddSubgroup_galois_trivial_quotient_of_inertia_absorbing
+public import Theorems.Thm_WeierstrassCurve_frobenius_cayleyHamilton_on_torsion
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_finite_of_finite_field
+public import Theorems.Thm_ExtCitation_extVanishingCts_of_three_le
+public import Theorems.Thm_FreyPackage_freyCurveInt_map
+public import Theorems.Thm_FreyPackage_freyCurveInt_discr_ne_zero
+public import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
+public import Theorems.Thm_FreyPackage_not_dvd_freyCurveInt_c4
+public import Theorems.Thm_FreyPackage_frey_exists_p_torsion_integral_abscissa_of_stable_line
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_zeroComponent_submodule_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_not_inZeroComponentAt_of_ne_residueChar
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_ne_zero_inZeroComponentAt_of_ne_residueChar
+public import Theorems.Thm_ExtCitation_map_primitiveRoot_eq_pow_cycloExp
+public import Theorems.Thm_WeierstrassCurve_mazurStepThree_not_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_exists_quotientDatum_of_galois_stable_primeCard
+public import Theorems.Thm_WeierstrassCurve_exists_quotientDatum_of_galois_stable_primePowCard
+public import Theorems.Thm_AddSubgroup_mem_of_torsion_inZeroComponentAt_of_forall_not_inZeroComponentAt_sub
+public import Theorems.Thm_WeierstrassCurve_prime_dvd_card_point_of_cofixed_addSubgroup_of_goodReduction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_frey_no_cofixed_large
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ExtCitation.Cyclotomic.instIsCycExt JacobiSumStickelberger.instModuleZModModP AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite
@@ -130,7 +120,7 @@ private theorem tw_card_line {p : ℕ} (hp : p.Prime) {V : Type}
   obtain ⟨k, hk, hkN⟩ := (Nat.dvd_prime_pow hp).mp hdvd
   interval_cases k
   · exact absurd
-      (have := (Nat.card_eq_one_iff_unique.mp (by simpa using hkN)).1
+      (have := (Nat.card_eq_one_iff_unique.mp (hkN)).1
        Submodule.eq_bot_of_subsingleton) hLbot
   · simpa using hkN
   · exact absurd (tw_submodule_eq_top_of_card_eq (hkN.trans hcard.symm)) hLtop
@@ -310,7 +300,7 @@ private theorem tw_hM (W : WeierstrassCurve ℤ) {q : ℕ} (hq : q.Prime) (hΔ :
     refine hP0ne ?_
     have hmem := (hMiff P0).mpr hP0in
     rw [h] at hmem
-    simpa using hmem
+    exact hmem
   have hMtop : M ≠ ⊤ := by
     obtain ⟨P1, hP1out⟩ :=
       WeierstrassCurve.exists_torsion_not_inZeroComponentAt_of_ne_residueChar
@@ -536,7 +526,7 @@ private theorem m3c_pointToPair_injective {F : Type*} [Field F] (W : Affine F) :
   · rfl
   · simp [m3c_pointToPair] at h
   · simp [m3c_pointToPair] at h
-  · simp only [m3c_pointToPair, Option.some.injEq, Prod.mk.injEq] at h
+  · simp only [m3c_pointToPair, Prod.mk.injEq] at h
     obtain ⟨rfl, rfl⟩ := h
     rfl
 
@@ -544,7 +534,7 @@ private theorem m3c_card_point_le (W : WeierstrassCurve ℤ) :
     Nat.card ((W⁄(ZMod 3))).Point ≤ 10 := by
   haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have h10 : Nat.card (Option (ZMod 3 × ZMod 3)) = 10 := by
-    simp [Nat.card_eq_fintype_card, Fintype.card_option, Fintype.card_prod, ZMod.card]
+    simp [Nat.card_eq_fintype_card, Fintype.card_option, ZMod.card]
   calc Nat.card ((W⁄(ZMod 3))).Point
       ≤ Nat.card (Option (ZMod 3 × ZMod 3)) :=
         Nat.card_le_card_of_injective _ (m3c_pointToPair_injective _)
@@ -713,7 +703,7 @@ theorem solution (P : FreyPackage) (hp17 : 17 ≤ P.p) :
       z ∈ NA ↔ ∃ n₀, n₀ ∈ N ∧ (n₀ : ((P.freyCurveInt.map
         (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point) = z := by
     intro z
-    simp [hNAdef, AddSubgroup.mem_map]
+    simp [hNAdef]
   have hNAcard : Nat.card ↥NA = P.p := by
     have hinj : Function.Injective (Submodule.torsionBy ℤ
         ((P.freyCurveInt.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point

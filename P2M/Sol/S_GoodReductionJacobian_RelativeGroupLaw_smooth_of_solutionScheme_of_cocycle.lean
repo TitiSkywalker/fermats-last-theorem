@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_schemeHomOverComp_lift_self_eq_one_of_cocycle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_schemeHomOverComp_lift_self_eq_one_of_cocycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_smooth_of_solutionScheme_of_cocycle
 
 set_option autoImplicit false
@@ -185,11 +190,11 @@ theorem range_subset_and_range_subset_iff_range_subset_V {T : Scheme.{0}} (y : T
     refine ⟨fun z hz => ?_, fun z hz => ?_⟩
     · obtain ⟨z', rfl⟩ := exists_map_base_eq q (pullback.fst q gN ≫ q) y _ ht z p hz
       have := h1 ⟨z', rfl⟩
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply] at this
+      simp only [Scheme.Hom.comp_apply] at this
       exact this
     · obtain ⟨z', rfl⟩ := exists_map_base_eq (pullback.fst q q ≫ q) (pullback.fst q gN ≫ q) y _ ht z p hz
       have := h2 ⟨z', rfl⟩
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply] at this
+      simp only [Scheme.Hom.comp_apply] at this
       exact this
   · intro hV
     constructor
@@ -197,13 +202,13 @@ theorem range_subset_and_range_subset_iff_range_subset_V {T : Scheme.{0}} (y : T
       have hy := (hV ⟨(pullback.snd q ((y ≫ pullback.fst q gN) ≫ q)).base z', rfl⟩).1
       have := hy ((pullback.map q ((y ≫ pullback.fst q gN) ≫ q) q (pullback.fst q gN ≫ q) (𝟙 _) y (𝟙 _)
         (by simp) (by simp)).base z') (by rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply])
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply] at this
+      simp only [GoodReductionJacobian.schemeHomOverComp_coe] at this
       exact this
     · rintro _ ⟨z', rfl⟩
       have hy := (hV ⟨(pullback.snd (pullback.fst q q ≫ q) ((y ≫ pullback.fst q gN) ≫ q)).base z', rfl⟩).2
       have := hy ((pullback.map (pullback.fst q q ≫ q) ((y ≫ pullback.fst q gN) ≫ q) (pullback.fst q q ≫ q)
         (pullback.fst q gN ≫ q) (𝟙 _) y (𝟙 _) (by simp) (by simp)).base z') (by rw [← Scheme.Hom.comp_apply, pullback.lift_snd, Scheme.Hom.comp_apply])
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply] at this
+      simp only [GoodReductionJacobian.schemeHomOverComp_coe] at this
       exact this
 
 end OpenImage2
@@ -244,7 +249,7 @@ theorem secT_comp_pullU (x : SchemeHomOver (σ ≫ q) gP) :
 theorem lift_comp_Phi (x : SchemeHomOver (σ ≫ q) gP) :
     pullback.lift σ x.1 (by rw [x.2]) ≫ Phi gN q P gP u =
       pullback.lift σ (pullback.lift σ x.1 (by rw [x.2]) ≫ u.1) (by rw [Category.assoc, u.2, pullback.lift_fst_assoc]) := by
-  apply pullback.hom_ext <;> simp [Phi]
+  apply pullback.hom_ext <;> simp
 
 end Candidate
 end PushTrivSmooth
@@ -287,17 +292,17 @@ theorem pullU_eq_hcand (x : SchemeHomOver (σ ≫ q) gP)
 
   have eR : GoodReductionJacobian.schemeHomOverComp (mSec q σ) hm (c2Term gN L q g (σ ≫ q) (pullU gN q P gP u σ x)) =
       hcand gN L q g σ (pullback.lift σ x.1 (by rw [x.2]) ≫ u.1) (by rw [Category.assoc, u.2, pullback.lift_fst_assoc]) := by
-    simp only [c2Term, hcand, L.mul_natural]
+    simp only [c2Term, L.mul_natural]
     congr 1
     · apply Subtype.ext
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, gσ, ← Category.assoc]
+      simp only [GoodReductionJacobian.schemeHomOverComp_coe, ← Category.assoc]
       congr 1
       simp [mSec]
     · apply Subtype.ext
       simp only [GoodReductionJacobian.schemeHomOverComp_coe, nT]
       have hms : mSec q σ ≫ pullback.map (pullback.fst q q ≫ q) (σ ≫ q) q (σ ≫ q) (pullback.snd q q) (𝟙 T) (𝟙 _)
           (by simp [pullback.condition]) (by simp) = pullback.snd q (σ ≫ q) ≫ secT q σ := by
-        apply pullback.hom_ext <;> simp [mSec, secT]
+        apply pullback.hom_ext <;> simp [mSec]
       rw [reassoc_of% hms, secT_comp_pullU]
   rw [eL, eR] at h
   exact h
@@ -564,7 +569,7 @@ theorem sol_pullU
   rw [e2, e1, h3]
   refine ⟨?_, ?_, rfl⟩
   · rintro _ ⟨z, rfl⟩
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply]
+    simp only [Scheme.Hom.comp_apply]
     exact h1 ⟨_, rfl⟩
   · rintro _ ⟨z, rfl⟩
     simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply]
@@ -680,14 +685,14 @@ theorem range_Phi_subset_V
   constructor
   ·
     rintro _ ⟨z, rfl⟩
-    simp only [pullU, GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply]
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply]
     exact hsol.1 ⟨_, rfl⟩
   ·
     have e2 := c2Term_natural gN L q g gP (pullback.fst q gP ≫ q) (pullback.snd q gP) ht u
     unfold pullU
     rw [e2]
     rintro _ ⟨z, rfl⟩
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, Scheme.Hom.comp_apply]
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe]
     exact hsol.2.1 ⟨_, rfl⟩
 
 end PushTrivSmooth

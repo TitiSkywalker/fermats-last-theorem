@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_hom_comp_toBase_eq_and_iotaFin_comp_eq_of_mulSemiringAction_of_smul_eq
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem exists_hom_of_chartRingHom₃
     simp only [fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp, eF]
   have cI : fInf R F j ≫ Spec.map (CommRingCat.ofHom aI) =
       Spec.map (CommRingCat.ofHom aM) ≫ fInf R F j := by
-    simp only [fInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp, eI]
+    simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp, eI]
   refine ⟨pushout.map _ _ _ _ (Spec.map (CommRingCat.ofHom aF))
     (Spec.map (CommRingCat.ofHom aI)) (Spec.map (CommRingCat.ofHom aM)) cF cI, ?_, ?_⟩
   · exact pushout.inl_desc _ _ _
@@ -196,18 +202,18 @@ theorem main
     intro s y
     refine ⟨(Spec.map (CommRingCat.ofHom (θ s).toRingHom)).base y, ?_⟩
     have := congrArg (fun f => f.base y) (hwF s)
-    simpa using this.symm
+    exact this.symm
   have hinv : ∀ (s : Γ) (x : ↥(AlgebraicCurve.TwoChartIntegralModel R F j)),
       (w s⁻¹).base ((w s).base x) = x := by
     intro s x
     have h := hmul s s⁻¹
     rw [mul_inv_cancel, hone] at h
     have := congrArg (fun f => f.base x) h
-    simpa using this.symm
+    exact this.symm
   refine ⟨w, θ, θ', hbase, hone, hmul, fun s b => rfl, fun s b => rfl, hwF, hwI, ?_⟩
   intro s
   ext x
-  simp only [Scheme.Hom.coe_opensRange, TopologicalSpace.Opens.map_coe, Set.mem_preimage, Set.mem_range]
+  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, Set.mem_range]
   constructor
   · rintro ⟨z, hz⟩
 

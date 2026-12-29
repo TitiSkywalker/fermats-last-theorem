@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_exists_fg_subalgebra_surjective_map_of_surjective_map
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem solution
     obtain ⟨a, ha⟩ := h1c c
     refine ⟨(t ⊗ₜ[R] (1 : D)) * a, ?_⟩
     rw [map_mul, ha]
-    simp [ψ, Algebra.TensorProduct.tmul_mul_tmul]
+    simp [ψ]
   | add x y hx hy =>
     obtain ⟨a, ha⟩ := hx; obtain ⟨b, hb⟩ := hy
     exact ⟨a + b, by rw [map_add, ha, hb]⟩

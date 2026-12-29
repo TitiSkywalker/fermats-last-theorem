@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
-import P2M.Sol.S_Submodule_forall_exists_pow_smul_conj_mem_of_conjByFiniteIdele_finiteIdeleDiagonal_mul_eq_of_mem_asIdeal
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+public import P2M.Sol.S_Submodule_forall_exists_pow_smul_conj_mem_of_conjByFiniteIdele_finiteIdeleDiagonal_mul_eq_of_mem_asIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

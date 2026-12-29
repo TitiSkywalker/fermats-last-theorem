@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_weilRestriction_points_equiv
-import Theorems.Thm_Algebra_finite_and_flat_of_weilRestriction_points_equiv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_weilRestriction_points_equiv
+public import Theorems.Thm_Algebra_finite_and_flat_of_weilRestriction_points_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_weilRestriction_of_etale
 
 set_option autoImplicit false

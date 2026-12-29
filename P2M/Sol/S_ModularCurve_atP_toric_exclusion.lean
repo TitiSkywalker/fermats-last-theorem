@@ -1,6 +1,12 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_atP_toric_exclusion
 
 theorem solution {G : Type*} [Group G]

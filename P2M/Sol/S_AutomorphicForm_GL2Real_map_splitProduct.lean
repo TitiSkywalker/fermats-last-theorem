@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_map_splitProduct
 set_option autoImplicit false
 open MeasureTheory
@@ -37,7 +43,7 @@ private theorem det_fderiv_eq_det_partialTable (Φ : (Fin 2 → Fin 2 → ℝ) �
   congr 1
   ext ⟨i, j⟩ ⟨k, l⟩
   simp [Matrix.reindex_apply, Matrix.submatrix_apply, partialTable, LinearMap.toMatrix_apply, Pi.basis_apply,
-    Pi.basisFun_apply, deriv_comp_line_apply Φ p hΦ]
+    deriv_comp_line_apply Φ p hΦ]
 
 private noncomputable def splitProduct : (Fin 2 → Fin 2 → ℝ) → Fin 2 → Fin 2 → ℝ :=
   fun p : Fin 2 → Fin 2 → ℝ => Matrix.of.symm
@@ -49,8 +55,8 @@ private theorem rotation_inv (θ : ℝ) : (rotation θ)⁻¹ = rotation (-θ) :=
   refine inv_eq_of_mul_eq_one_right ?_
   exact Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [rotation, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg] <;>
-      nlinarith [Real.cos_sq_add_sin_sq θ]
+      simp [rotation, Matrix.mul_apply, Fin.sum_univ_two, Real.sin_neg] <;>
+      linarith [Real.cos_sq_add_sin_sq θ]
 
 private theorem det_coe_rotation (θ : ℝ) : ((rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
   rw [show ((rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -93,7 +99,7 @@ private theorem splitProduct_eq_entries (p : Fin 2 → Fin 2 → ℝ) (hp : p 0 
   rw [Equiv.symm_apply_eq, rotation_inv]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rotation, upperTriangular, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, splitProductEntries,
+    simp [rotation, upperTriangular, Matrix.mul_apply, Fin.sum_univ_two, splitProductEntries,
       Real.cos_neg, Real.sin_neg]
 
 private theorem splitProduct_eventuallyEq_entries (p : Fin 2 → Fin 2 → ℝ) (hp : p 0 0 * p 0 1 ≠ 0) :
@@ -287,12 +293,12 @@ private theorem exists_line_of_ne_zero (a b : ℝ) (ha : a ≠ 0) :
   have hn' : n ≠ 0 := hn.ne'
   rcases ha.lt_or_gt with hneg | hpos
   · obtain ⟨θ, h0, hπ, hc, hs⟩ := exists_angle_of_sin_pos (-(b / n)) (-(a / n))
-      (by field_simp; nlinarith [hn2]) (by have := div_neg_of_neg_of_pos hneg hn; linarith)
+      (by field_simp; linarith [hn2]) (by have := div_neg_of_neg_of_pos hneg hn; linarith)
     refine ⟨-n, θ, neg_ne_zero.2 hn', h0, hπ, ?_, ?_⟩
     · rw [hs]; field_simp
     · rw [hc]; field_simp
   · obtain ⟨θ, h0, hπ, hc, hs⟩ := exists_angle_of_sin_pos (b / n) (a / n)
-      (by field_simp; nlinarith [hn2]) (div_pos hpos hn)
+      (by field_simp; linarith [hn2]) (div_pos hpos hn)
     refine ⟨n, θ, hn', h0, hπ, ?_, ?_⟩
     · rw [hs]; field_simp
     · rw [hc]; field_simp
@@ -308,7 +314,7 @@ private theorem image_splitProduct :
     refine ⟨?_, ?_⟩
     · rw [hdet]; exact hp.1
     · rw [splitProduct_eq_entries p hp.1]
-      simp only [splitProductEntries, Matrix.cons_val_zero, Matrix.cons_val_one]
+      simp only [splitProductEntries, Matrix.cons_val_one]
       exact mul_ne_zero (right_ne_zero_of_mul hp.1) (Real.sin_pos_of_pos_of_lt_pi hp.2.1 hp.2.2).ne'
   · rintro m ⟨hdet, h10⟩
     obtain ⟨α, θ, hα, hθ0, hθπ, hs, hc⟩ := exists_line_of_ne_zero (m 1 0) (m 1 1) h10
@@ -328,7 +334,7 @@ private theorem image_splitProduct :
     rw [splitProduct_eq_entries ![![A, α], ![θ, u]] (mul_ne_zero hA hα)]
     funext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [splitProductEntries, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero,
+      simp only [splitProductEntries, Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero,
         Matrix.cons_val_one]
     exacts [e00, e01, hs, hc]
 

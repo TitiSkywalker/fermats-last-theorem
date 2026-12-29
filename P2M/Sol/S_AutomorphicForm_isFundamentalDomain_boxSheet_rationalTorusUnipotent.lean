@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isFundamentalDomain_boxSheet_rationalTorusUnipotent
 
 set_option autoImplicit false
@@ -133,7 +139,7 @@ theorem continuous_unipotentGL2 :
     Continuous (fun y : AdeleRing (𝓞 K) K => (unipotentGL2 y : AdelicGL2 (𝓞 K) K)) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [Function.comp_apply, unipotentGL2_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : AdeleRing (𝓞 K) K, (↑((unipotentGL2 y : AdelicGL2 (𝓞 K) K)⁻¹) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = !![1, -y; 0, 1] := fun y => rfl
@@ -171,7 +177,7 @@ theorem torus_apply_entry (za : Kˣ × Kˣ) (i j : Fin 2) :
         else algebraMap K (AdeleRing (𝓞 K) K) (za.1 : K)) else 0 := by
   rw [torus, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, ratCentralHom_apply_entry,
     ratCentralHom_apply_entry, diagHom_apply_entry, diagHom_apply_entry]
-  fin_cases i <;> fin_cases j <;> simp [map_mul]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem sheet_entries (za : Kˣ × Kˣ) (y : AdeleRing (𝓞 K) K) :
     (((torus K za * unipotentGL2 y : AdelicGL2 (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 =

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroTateModule
-import P2M.Util
-import P2M.Sol.S_TateModule_exists_rationalTateModule_linearEquiv_comp_rationalGaloisRep_eq_of_injective_of_card_torsionBy_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import P2M.Util
+public import P2M.Sol.S_TateModule_exists_rationalTateModule_linearEquiv_comp_rationalGaloisRep_eq_of_injective_of_card_torsionBy_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

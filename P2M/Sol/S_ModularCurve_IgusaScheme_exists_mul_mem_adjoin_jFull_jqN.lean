@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_mul_mem_adjoin_jFull_jqN
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -117,7 +121,7 @@ theorem isIntegral_ratJ_jqN : IsIntegral (ratJ) (jqN N) := by
   let ι : ℤ[X] →+* ratJ := (aeval (R := ℤ) jj).toRingHom
   have hι : (algebraMap ratJ E).comp ι = evalAtJ := by
     apply Polynomial.ringHom_ext
-    · intro a; simp [ι]
+    · intro a; simp
     · simp only [RingHom.comp_apply, ι, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_X,
         evalAtJ_X]
       rfl

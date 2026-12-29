@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
 
 open Polynomial
@@ -68,7 +74,7 @@ theorem apply_mem_smul_top {K : Ideal R} {x : ∀ i, M i}
   rw [Submodule.map_smul''] at h2
   have h3 : (LinearMap.proj (R := R) (φ := M) i) x ∈ (K • ⊤ : Submodule R (M i)) :=
     Submodule.smul_mono le_rfl le_top h2
-  simpa using h3
+  exact h3
 
 theorem mem_smul_top_pi [Finite ι] {K : Ideal R} {x : ∀ i, M i}
     (hx : ∀ i, x i ∈ (K • ⊤ : Submodule R (M i))) :
@@ -95,14 +101,14 @@ theorem isPrecomplete_pi [Finite ι] [∀ i, IsPrecomplete I (M i)] :
     have h1 := hg hab
     rw [SModEq.sub_mem] at h1 ⊢
     have h2 := apply_mem_smul_top M h1 i
-    simpa using h2
+    exact h2
   choose L hL using hcoord
   refine ⟨L, fun k => ?_⟩
   rw [SModEq.sub_mem]
   refine mem_smul_top_pi M fun i => ?_
   have h3 := hL i k
   rw [SModEq.sub_mem] at h3
-  simpa using h3
+  exact h3
 
 theorem isPrecomplete_of_module_finite (M : Type*) [AddCommGroup M] [Module R M]
     [IsPrecomplete I R] [Module.Finite R M] :
@@ -184,10 +190,10 @@ theorem S10Card4.subsingleton_maximalSpectrum_quotient {D : Type*} [CommRing D]
     rw [hee]; exact (IsArtinianRing.quotNilradicalEquivPi A).apply_symm_apply δ
   rcases S10.henselian_idem J e he with rfl | rfl
   · have := congrFun hproj m₂
-    simp only [map_zero, Pi.zero_apply, δ, if_neg hne.symm] at this
+    simp only [Pi.zero_apply, δ, if_neg hne.symm] at this
     exact zero_ne_one this
   · have := congrFun hproj m₁
-    simp only [map_one, Pi.one_apply, δ, if_pos rfl] at this
+    simp only [Pi.one_apply, δ, if_pos rfl] at this
     exact one_ne_zero this
 
 theorem S10.local_of_henselian_artinian {D : Type*} [CommRing D]

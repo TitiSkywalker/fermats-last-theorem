@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_IsTwistedWeightedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString_of_forall_twistedCentralizer_mul_eq
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_IsTwistedWeightedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString_of_forall_twistedCentralizer_mul_eq
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_pow_eq_and_continuousOn_and_eq_of_isTwistedWeightedOrbitalIntegralOn_comp_toTensorGL_scalar_mul_infiniteAdeleRing
 
 set_option autoImplicit false
@@ -396,14 +401,14 @@ theorem isOpen_good : IsOpen (good K) := by
   exact h1.inter h2
 
 theorem one_mem_good : (1 : mixedEmbedding.mixedSpace K) ∈ good K :=
-  ⟨fun _ => by simp, fun _ => by simp [Complex.slitPlane, Complex.one_re]⟩
+  ⟨fun _ => by simp, fun _ => by simp [Complex.one_re]⟩
 
 theorem mroot_pow {n : ℕ} (hn : n ≠ 0) {p : mixedEmbedding.mixedSpace K} (hp : p ∈ good K) :
     mroot K n p ^ n = p := by
   ext w
   · simp only [mroot, Prod.pow_fst, Pi.pow_apply]
     exact Real.rpow_inv_natCast_pow (hp.1 w).le hn
-  · simp only [mroot, Prod.pow_snd, Pi.pow_apply]
+  · simp only [Prod.pow_snd, Pi.pow_apply]
     exact Complex.cpow_nat_inv_pow _ hn
 
 theorem mroot_one (n : ℕ) : mroot K n 1 = 1 := by
@@ -515,7 +520,7 @@ theorem solution
   set ρ₁ : InfiniteAdeleRing K → InfiniteAdeleRing K := fun ε => ι.symm (S5C25.mrootInv K (Module.finrank K L) (ι ε)) with hρ₁
   have hρ01 : ∀ ε ∈ W₀, ρ₀ ε * ρ₁ ε = 1 := by
     intro ε hε
-    simp only [hρ₀, hρ₁]
+    simp only [hρ₀]
     rw [← map_mul, S5C25.mroot_mul_mrootInv K hε, map_one]
   set ρ : InfiniteAdeleRing K → (InfiniteAdeleRing K)ˣ := fun ε =>
     if h : ε ∈ W₀ then ⟨ρ₀ ε, ρ₁ ε, hρ01 ε h, by rw [mul_comm]; exact hρ01 ε h⟩ else 1 with hρ
@@ -525,7 +530,7 @@ theorem solution
     intro ε hε; simp only [hρ, dif_pos hε]; rfl
   have hρ1 : ((ρ 1 : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) = 1 := by
     rw [hρval 1 h1W₀]
-    simp only [hρ₀, map_one, S5C25.mroot_one, map_one]
+    simp only [hρ₀, map_one, S5C25.mroot_one]
   have hρpow : ∀ ε ∈ W₀, ((ρ ε : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) ^ Module.finrank K L = ε := by
     intro ε hε
     rw [hρval ε hε]
@@ -601,7 +606,7 @@ theorem solution
       refine ⟨hw0, hwm, hws, fun x hx => hw1 x ?_⟩
       have hmem : x⁻¹ * δ * AutomorphicForm.sigmaGL K L (InfiniteAdeleRing K) σ x ∈ C := by
         refine ⟨(ε, s ε * (x⁻¹ * δ * AutomorphicForm.sigmaGL K L (InfiniteAdeleRing K) σ x)), ⟨hε, subset_tsupport φ hx⟩, ?_⟩
-        simp only [hs, inv_mul_cancel_left]
+        simp only [inv_mul_cancel_left]
       simp only [hΦ, Set.indicator_of_mem hmem]
       exact one_ne_zero
     have hφm : Measurable fun y : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K) =>

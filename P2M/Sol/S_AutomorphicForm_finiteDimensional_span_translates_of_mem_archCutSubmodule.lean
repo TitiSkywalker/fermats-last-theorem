@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finiteDimensional_span_translates_of_mem_archCutSubmodule
 
 set_option autoImplicit false
@@ -158,7 +162,7 @@ theorem solution
     show Submodule.span ℂ _ = Submodule.span ℂ _
     congr 1
     ext v
-    simp only [Set.mem_range, Set.mem_image, Set.mem_setOf_eq, Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff,
+    simp only [Set.mem_image, Set.mem_setOf_eq, Finset.mem_univ, not_true_eq_false, IsEmpty.forall_iff,
       implies_true, true_and]
     rfl
   obtain ⟨hfd, hle⟩ := finiteDimensional_spanOn_and_le ι hι tys Finset.univ x hxt

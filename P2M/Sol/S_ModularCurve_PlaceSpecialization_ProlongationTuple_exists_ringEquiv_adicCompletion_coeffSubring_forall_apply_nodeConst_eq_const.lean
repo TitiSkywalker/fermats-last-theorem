@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
-import Theorems.Thm_PowerSeries_exists_ringEquiv_adicCompletion_quotient_span_X_sub_C
-import Theorems.Thm_ModularCurve_NodeLocalized_finite_residueField_coeffSubring
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_PowerSeries_isAdicComplete_quotient_span_X_sub_C_of_irreducible
+public import Theorems.Thm_PowerSeries_exists_ringEquiv_adicCompletion_quotient_span_X_sub_C
+public import Theorems.Thm_ModularCurve_NodeLocalized_finite_residueField_coeffSubring
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_ringEquiv_adicCompletion_coeffSubring_forall_apply_nodeConst_eq_const
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -152,7 +157,7 @@ variable {W : Type u} [CommRing W] [IsLocalRing W]
 theorem not_isUnit_crossing (π : W) (hπ : π ∈ maximalIdeal W) :
     ¬ IsUnit ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1 - MvPowerSeries.C π) := by
   rw [MvPowerSeries.isUnit_iff_constantCoeff]
-  simp only [map_sub, map_mul, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C, zero_mul, zero_sub,
+  simp only [map_sub, map_mul, MvPowerSeries.constantCoeff_X, zero_mul, zero_sub,
     IsUnit.neg_iff]
   exact (mem_maximalIdeal _).mp hπ
 

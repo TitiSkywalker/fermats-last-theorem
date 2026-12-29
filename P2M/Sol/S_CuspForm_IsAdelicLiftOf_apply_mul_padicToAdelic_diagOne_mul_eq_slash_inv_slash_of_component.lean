@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_apply_mul_padicToAdelic_diagOne_mul_eq_slash_inv_slash_of_component
 
 set_option autoImplicit false
@@ -121,16 +126,16 @@ theorem map_castHom_mapGL (γ : SL(2, ℤ)) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 theorem mapGL_mem_GLPos (γ : SL(2, ℤ)) :
     (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos]
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 theorem mapGL_rat_apply (γ : SL(2, ℤ)) (i j : Fin 2) :
     ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) i j = ((γ i j : ℤ) : ℚ) := by
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 section Local
 
@@ -140,7 +145,7 @@ def slQ (γ : SL(2, ℤ)) : GL (Fin 2) ℚ_[q] := Matrix.SpecialLinearGroup.mapG
 
 theorem slQ_apply (γ : SL(2, ℤ)) (i j : Fin 2) :
     ((slQ q γ : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) i j = ((γ i j : ℤ) : ℚ_[q]) := by
-  simp [slQ, Matrix.SpecialLinearGroup.mapGL]
+  simp [slQ]
 
 theorem slQ_inv (γ : SL(2, ℤ)) : (slQ q γ)⁻¹ = slQ q γ⁻¹ := by
   rw [slQ, slQ, map_inv]

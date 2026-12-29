@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ToricDichotomyData
-import P2M.Util
-import P2M.Sol.S_ModularCurve_mazurPrinciple_of_ne_one_of_toricDichotomy
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ToricDichotomyData
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_mazurPrinciple_of_ne_one_of_toricDichotomy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.mazurPrinciple_of_ne_one_of_toricDichotomy
     {G : Type*} [Group G] {I : Subgroup G}

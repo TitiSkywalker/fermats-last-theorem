@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_JPrimeTorsionDatum_natCard_toric_inf_W_mul_natCard_smul_mem_toric_le_of_gal_eq_hecke_of_not_mem
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
 
   have memW : ∀ t : Dm.T, t ∈ Dm.W 𝔪 ↔ ∀ x ∈ 𝔪, Dm.hecke x t = 0 := by
     intro t
-    simp [JPrimeTorsionDatum.W, AddSubgroup.mem_iInf, AddMonoidHom.mem_ker]
+    simp [JPrimeTorsionDatum.W, AddSubgroup.mem_iInf]
 
   have hcomm : ∀ (x : HeckeAlg) (t : Dm.T),
       Dm.gal φ (Dm.hecke x t) = Dm.hecke x (Dm.gal φ t) := fun x t => Dm.comm φ x t
@@ -38,7 +44,7 @@ theorem solution
       Dm.hecke v (Dm.hecke (((q' : HeckeAlg) - 1) * heckeGen ⟨q', hq'⟩) t) + Dm.hecke m t = t := by
     intro t
     have h := congrArg (fun f : Module.End ℤ Dm.T => f t) (congrArg Dm.hecke hvm)
-    simpa [map_add, map_mul, Module.End.mul_apply] using h
+    simpa [map_add, Module.End.mul_apply] using h
 
   set b : Dm.T → Dm.T := fun t => Dm.gal φ t - Dm.hecke (heckeGen ⟨q', hq'⟩) t with hbdef
   set a : Dm.T → Dm.T := fun t => Dm.gal φ t - Dm.hecke ((q' : HeckeAlg) * heckeGen ⟨q', hq'⟩) t

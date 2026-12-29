@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Mathlib.Analysis.Calculus.FDeriv.Basic
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

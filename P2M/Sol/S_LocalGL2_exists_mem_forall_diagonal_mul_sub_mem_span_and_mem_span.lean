@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
 
 set_option autoImplicit false

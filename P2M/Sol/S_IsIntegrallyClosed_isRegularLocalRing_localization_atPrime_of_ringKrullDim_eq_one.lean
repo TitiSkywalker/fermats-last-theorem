@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_of_isIntegrallyClosed_of_ringKrullDim_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_isRegularLocalRing_localization_atPrime_of_ringKrullDim_eq_one
 
 universe u

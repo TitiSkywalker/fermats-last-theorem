@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_DrinfeldCurve_LocalChart_exists_isMaximal_ringEquiv_adicCompletion_atPrime_uvCrossingModel_pow_of_mem_maximalIdeal
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_DrinfeldCurve_LocalChart_exists_isMaximal_ringEquiv_adicCompletion_atPrime_uvCrossingModel_pow_of_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instTopologicallyFGOfFiniteType
 
 set_option autoImplicit false

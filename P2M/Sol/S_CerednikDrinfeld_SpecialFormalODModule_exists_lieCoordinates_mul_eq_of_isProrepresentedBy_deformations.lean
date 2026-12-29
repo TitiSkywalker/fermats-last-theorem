@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_lieCoordinates_mul_eq_of_isProrepresentedBy_deformations
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -25,7 +30,7 @@ theorem linearPart_comp (ψ φ : Series B) (hφ : ∀ i, constantCoeff (φ i) = 
 theorem linearPart_map (f : B →+* B') (φ : Series B) :
     MvFormalGroup.linearPart (φ.map f) = (MvFormalGroup.linearPart φ).map f := by
   ext i j
-  simp [MvFormalGroup.linearPart, Series.map, MvPowerSeries.coeff_map]
+  simp [MvFormalGroup.linearPart, Series.map]
 
 theorem linearPart_id : MvFormalGroup.linearPart (Series.id B) = 1 := by
   unfold Series.id
@@ -56,7 +61,7 @@ theorem linearPart_varpi_mul_self (X : FormalODModule q B) :
   rw [linearPart_comp _ _ X.isLawHom_varpi.1, FormalODModule.act_natCast, MvFormalGroup.linearPart_nthSeries] at h
   rw [h]
   ext i i'
-  simp [Matrix.smul_apply, nsmul_eq_mul]
+  simp [nsmul_eq_mul]
 
 theorem linearPart_varpi_mul_act (X : FormalODModule q B) (a : Zp2 q) :
     MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart (X.act a) =
@@ -194,7 +199,7 @@ theorem sub_smul_one_mulVec (A : Matrix (Fin 2) (Fin 2) R) (c : R) (v : Fin 2 �
   rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
 
 theorem eq_zero_of_forall_mulVec_eq_zero (A : Matrix (Fin 2) (Fin 2) R) (h : ∀ v, A *ᵥ v = 0) : A = 0 := by
-  have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa [Matrix.toLin'_apply] using h v
+  have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa using h v
   exact (LinearEquiv.map_eq_zero_iff Matrix.toLin').mp this
 
 theorem funext_fin_two {X : Type} {f g : Fin 2 → X} (h0 : f 0 = g 0) (h1 : f 1 = g 1) : f = g := by
@@ -226,12 +231,12 @@ theorem existsUnique_coords (e₀ e₁ : Fin 2 → R) (δinv : R)
   · refine funext_fin_two ?_ ?_
     · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       linear_combination (-(m 0)) * hδ
-    · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    · simp only [Pi.add_apply, Pi.smul_apply]
       linear_combination (-(m 1)) * hδ
   · rintro ⟨c₁, c₂⟩ hc
     have h0 := congrFun hc 0
     have h1 := congrFun hc 1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h0 h1
+    simp only [Pi.add_apply, Pi.smul_apply] at h0 h1
     ext
     · simp only
       linear_combination (-c₁) * hδ - δinv * e₁ 1 * h0 + δinv * e₁ 0 * h1
@@ -423,9 +428,9 @@ theorem solution
     rw [← hker, RingHom.mem_ker, hδ, map_sub, map_mul, map_mul] at hδm
 
     have hr0 : ∀ i, resR (e₀ i) = rd * eb₀ i := fun i => by
-      have := congrFun hred₀ i; simpa using this
+      have := congrFun hred₀ i; exact this
     have hr1 : ∀ i, resR (e₁ i) = -rd * eb₁ i := fun i => by
-      have := congrFun hred₁ i; simpa using this
+      have := congrFun hred₁ i; exact this
     rw [hr0, hr0, hr1, hr1] at hδm
     have hdet : eb₀ 0 * eb₁ 1 - eb₀ 1 * eb₁ 0 = 0 := by
       have : rd * (-rd) * (eb₀ 0 * eb₁ 1 - eb₀ 1 * eb₁ 0) = 0 := by linear_combination hδm
@@ -446,7 +451,7 @@ theorem solution
 
   have hcoord : ∀ a b : R, a • e₀ + b • e₁ = 0 → a = 0 ∧ b = 0 := by
     intro a b hab
-    have h := (hbasis 0).unique (y₁ := (a, b)) (y₂ := (0, 0)) (by simpa using hab.symm) (by simp)
+    have h := (hbasis 0).unique (y₁ := (a, b)) (y₂ := (0, 0)) (hab.symm) (by simp)
     exact ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
 
   have hE : ∀ (a : Zp2 q),
@@ -493,7 +498,7 @@ theorem solution
         rw [Matrix.mulVec_add, h0, h1, add_zero] at hy
         have : y₀ = 0 := by
           have := congrArg (fun z => hdn.unit⁻¹.val • z) hy
-          simpa [smul_smul, hdn.unit_spec] using this
+          simpa [smul_smul] using this
         rw [this, zero_add]; exact hy₁
       first
       |

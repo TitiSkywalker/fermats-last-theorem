@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingQuotient
-import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
-import Theorems.Thm_LaurentPolynomial_uniqueFactorizationMonoid
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingQuotient
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_linearIndependent_monomial_and_span_eq_top
+public import Theorems.Thm_LaurentPolynomial_uniqueFactorizationMonoid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_isDomain_and_isIntegrallyClosed
 
 set_option autoImplicit false
@@ -199,8 +204,8 @@ theorem ι_toLaurent (p : W[X]) :
   congr 1
   apply Polynomial.ringHom_ext'
   · ext r
-    simp [Polynomial.toLaurent_C]
-  · simp [Polynomial.toLaurent_X]
+    simp
+  · simp
 
 theorem θ_toLaurent_comp (ht : t ≠ 0) (p : W[X]) :
     θ t ht (Polynomial.toLaurent (p.comp (Polynomial.C t * Polynomial.X))) = ι (Polynomial.toLaurent p) := by

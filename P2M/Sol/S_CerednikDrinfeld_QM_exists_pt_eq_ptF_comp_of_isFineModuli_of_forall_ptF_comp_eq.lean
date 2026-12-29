@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isPullback_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isPullback_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_pt_eq_ptF_comp_of_isFineModuli_of_forall_ptF_comp_eq
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -79,10 +84,10 @@ theorem isPullback_of_iso {S S' : Type} [CommRing S] [CommRing S'] {ψ : S →+*
   have hmul_inv : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E₂.f),
       mapPt e.inv he' (E₂.L.mul t P Q) = E.L.mul t (mapPt e.inv he' P) (mapPt e.inv he' Q) := by
     intro T t P Q
-    have hP : mapPt e.hom he (mapPt e.inv he' P) = P := Subtype.ext (by simp [mapPt])
-    have hQ : mapPt e.hom he (mapPt e.inv he' Q) = Q := Subtype.ext (by simp [mapPt])
+    have hP : mapPt e.hom he (mapPt e.inv he' P) = P := Subtype.ext (by simp)
+    have hQ : mapPt e.hom he (mapPt e.inv he' Q) = Q := Subtype.ext (by simp)
     conv_lhs => rw [← hP, ← hQ, ← hmul_e]
-    exact Subtype.ext (by simp [mapPt])
+    exact Subtype.ext (by simp)
   refine ⟨g ≫ e.inv, hsq, ?_, ?_, ?_⟩
   · intro T t' P Q
     rw [← Category.assoc, hmul]
@@ -136,7 +141,7 @@ theorem exists_fullLevel_iso (u : FakeEllipticCurve.WithFullLevel Λ N m S) (E�
   have hφψ : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (Q : SchemeHomOver t E₂.f),
       mapPt e.hom he (mapPt e.inv he' Q) = Q := fun Q => Subtype.ext (by simp [mapPt])
   have hψφ : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
-      mapPt e.inv he' (mapPt e.hom he P) = P := fun P => Subtype.ext (by simp [mapPt])
+      mapPt e.inv he' (mapPt e.hom he P) = P := fun P => Subtype.ext (by simp)
   have hinj : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P Q : SchemeHomOver t E.f),
       mapPt e.hom he P = mapPt e.hom he Q → P = Q := fun P Q h => by rw [← hψφ P, h, hψφ]
 
@@ -265,7 +270,7 @@ theorem descent_affine (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of �
     have h' : Spec.map (CommRingCat.ofHom (τ₁.comp c.φ)) = Spec.map (CommRingCat.ofHom (τ₂.comp c.φ)) := by
       rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp, hg₁, hg₂, h]
     have h'' := congrArg CommRingCat.Hom.hom (Spec.map_injective h')
-    simpa using h''
+    exact h''
 
   obtain ⟨w₁, hw₁⟩ := CerednikDrinfeld.QM.FakeEllipticCurve.WithFullLevel.exists_isPullback τ₁ c.u'
   obtain ⟨w₂, hw₂⟩ := CerednikDrinfeld.QM.FakeEllipticCurve.WithFullLevel.exists_isPullback τ₂ c.u'

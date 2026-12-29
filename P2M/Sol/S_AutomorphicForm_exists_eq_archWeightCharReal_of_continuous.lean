@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_eq_archWeightCharReal_of_continuous
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, Real.sin θ;
 theorem rotM_mul (θ η : ℝ) : rotM θ * rotM η = rotM (θ + η) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rotM, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [rotM, Matrix.mul_apply, Real.cos_add, Real.sin_add] <;> ring
 
 theorem rotM_zero : rotM 0 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [rotM]
@@ -31,13 +36,13 @@ def rotGL (θ : ℝ) : GL (Fin 2) ℝ := ⟨rotM θ, rotM (-θ), rotM_mul_neg θ
 theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine (mem_rowIsometrySubgroup₀_iff ℝ).mpr ⟨?_, ?_, ?_⟩
   · rw [rotGL_coe, rotM, Matrix.det_fin_two_of]
-    nlinarith [Real.sin_sq_add_cos_sq θ]
+    linarith [Real.sin_sq_add_cos_sq θ]
   · rw [rotGL_coe, rotM, Matrix.det_fin_two_of]
-    have : Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ = 1 := by nlinarith [Real.sin_sq_add_cos_sq θ]
+    have : Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ = 1 := by linarith [Real.sin_sq_add_cos_sq θ]
     rw [this]; simp
   · intro x y
     rw [rotGL_coe]
-    simp only [rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     nlinarith [Real.sin_sq_add_cos_sq θ]
 
@@ -73,8 +78,8 @@ theorem archWeightOne_rot (θ : ℝ) : ((archWeightOneℝ (rot θ) : ℂˣ) : �
   rw [Complex.exp_mul_I]
   show firstRowℂ (rotGL θ) = _
   apply Complex.ext
-  · simp [firstRowℂ, rotGL_coe, rotM, Complex.cos_ofReal_re]
-  · simp [firstRowℂ, rotGL_coe, rotM, Complex.sin_ofReal_re]
+  · simp [firstRowℂ, rotM, Complex.cos_ofReal_re]
+  · simp [firstRowℂ, rotM, Complex.sin_ofReal_re]
 
 theorem exists_rot_eq (k : rowIsometrySubgroup₀ ℝ) : ∃ θ : ℝ, rot θ = k := by
   obtain ⟨h10, h11, hab⟩ := entries_of_mem_rowIsometrySubgroup₀ k.2
@@ -83,7 +88,7 @@ theorem exists_rot_eq (k : rowIsometrySubgroup₀ ℝ) : ∃ θ : ℝ, rot θ = 
 
   set z : ℂ := ⟨a, b⟩ with hz
   have hnorm : ‖z‖ = 1 := by
-    have : Complex.normSq z = 1 := by rw [hz, Complex.normSq_mk]; nlinarith
+    have : Complex.normSq z = 1 := by rw [hz, Complex.normSq_mk]; linarith
     rw [Complex.norm_def, this, Real.sqrt_one]
   have hexp : Complex.exp (Complex.arg z * Complex.I) = z := by
     have := Complex.norm_mul_exp_arg_mul_I z
@@ -94,11 +99,11 @@ theorem exists_rot_eq (k : rowIsometrySubgroup₀ ℝ) : ∃ θ : ℝ, rot θ = 
   have hc : Real.cos (Complex.arg z) = a := by
     have := congrArg Complex.re hexp
     rw [Complex.exp_mul_I] at this
-    simpa [Complex.cos_ofReal_re, Complex.sin_ofReal_im] using this
+    simpa [Complex.cos_ofReal_re] using this
   have hs : Real.sin (Complex.arg z) = b := by
     have := congrArg Complex.im hexp
     rw [Complex.exp_mul_I] at this
-    simpa [Complex.cos_ofReal_im, Complex.sin_ofReal_re] using this
+    simpa [Complex.sin_ofReal_re] using this
   show rotM (Complex.arg z) = ((k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
   ext i j
   fin_cases i <;> fin_cases j

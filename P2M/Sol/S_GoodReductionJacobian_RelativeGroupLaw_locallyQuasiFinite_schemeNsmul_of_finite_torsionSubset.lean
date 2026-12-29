@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeNsmul_of_finite_torsionSubset
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -203,7 +209,7 @@ theorem main [LocallyOfFiniteType f] (L : RelativeGroupLaw k f)
     rw [← JacobsonSpace.closure_inter_closedPoints hZ]
     have : ((L.schemeNsmul n).quasiFiniteLocus : Set G)ᶜ ∩ closedPoints G = ∅ := by
       ext z
-      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_and,
+      simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and,
         not_not]
       intro hz hzc
       exact hz (hsub hzc)

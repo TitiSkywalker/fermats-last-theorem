@@ -1,6 +1,11 @@
-import Theorems.Thm_LT_TwistedNorm_exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mk_eq_mk_scalar_mul_unipotentGL2
-import Theorems.Thm_LT_TwistedNorm_apply_one_zero_eq_zero_of_sigmaConj_upper_of_normClassMap_eq_mk_of_mem_unipotentCell
-import P2M.Util
+module
+public import Theorems.Thm_LT_TwistedNorm_exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mk_eq_mk_scalar_mul_unipotentGL2
+public import Theorems.Thm_LT_TwistedNorm_apply_one_zero_eq_zero_of_sigmaConj_upper_of_normClassMap_eq_mk_of_mem_unipotentCell
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mul_eq_mul_map_and_trace_ne_zero_of_apply_one_zero_eq_zero
 
 set_option autoImplicit false
@@ -26,12 +31,12 @@ theorem coe_scalar_mul_unipotentGL2 (ζ : Lˣ) (b : L) :
         Matrix (Fin 2) (Fin 2) L) = !![(ζ : L), (ζ : L) * b; 0, (ζ : L)] := by
   rw [Matrix.GeneralLinearGroup.coe_mul, coe_scalar, AutomorphicForm.unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
 theorem mul_apply_of_upper (P Q : Matrix (Fin 2) (Fin 2) L) (hP : P 1 0 = 0) (hQ : Q 1 0 = 0) :
     (P * Q) 0 0 = P 0 0 * Q 0 0 ∧ (P * Q) 0 1 = P 0 0 * Q 0 1 + P 0 1 * Q 1 1 ∧
       (P * Q) 1 0 = 0 ∧ (P * Q) 1 1 = P 1 1 * Q 1 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hP, hQ]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, hP, hQ]
 
 theorem inv_entries_of_upper (P : GL (Fin 2) L) (hP : (P : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) :
     ((P⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧
@@ -218,7 +223,7 @@ theorem backward (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ
     rw [coe_map]
     change ηM.map (σ : L →+* L) = _
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [ηM, Matrix.diagonal, map_inv₀]
+    fin_cases i <;> fin_cases j <;> simp [ηM, map_inv₀]
   intro i j
   rw [coe_scalar_mul_unipotentGL2, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul,
     hηinv, hηmap]
@@ -227,12 +232,12 @@ theorem backward (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ
   have h00r : (δ : Matrix (Fin 2) (Fin 2) L) 0 0 = (δ : Matrix (Fin 2) (Fin 2) L) 1 1 * σ r * r⁻¹ := by
     rw [← hdiag, mul_inv_cancel_right₀ hr]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hd11c, h00r]
+  · simp [Fin.sum_univ_two, hd11c, h00r]
     field_simp
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hd11c, hb]
+  · simp [Fin.sum_univ_two, hd11c, hb]
     field_simp
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hδ]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hd11c, hδ]
+  · simp [Fin.sum_univ_two, hδ]
+  · simp [Fin.sum_univ_two, hd11c, hδ]
 
 theorem main (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ : GL (Fin 2) L)
     (hδ : (δ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) :

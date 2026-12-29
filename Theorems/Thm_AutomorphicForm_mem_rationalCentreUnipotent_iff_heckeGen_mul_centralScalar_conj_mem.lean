@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_mem_rationalCentreUnipotent_iff_heckeGen_mul_centralScalar_conj_mem
+module
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_mem_rationalCentreUnipotent_iff_heckeGen_mul_centralScalar_conj_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

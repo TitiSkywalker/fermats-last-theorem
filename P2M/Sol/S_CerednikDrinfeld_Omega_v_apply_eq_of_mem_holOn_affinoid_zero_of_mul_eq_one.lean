@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Theorems.Thm_CerednikDrinfeld_Omega_v_sub_eq_max_of_mem_affinoid_zero_of_not_mem
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_sub_eq_max_of_mem_affinoid_zero_of_not_mem
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_v_apply_eq_of_mem_holOn_affinoid_zero_of_mul_eq_one
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem solution
   classical
 
   have hfg' : ∀ w : ↥(affinoid ϖ₁ 0), f w * g w = 1 := fun w => by
-    have := congrFun hfg w; simpa using this
+    have := congrFun hfg w; exact this
   have hf0 : ∀ w : ↥(affinoid ϖ₁ 0), f w ≠ 0 := fun w h => by
     have := hfg' w; rw [h, zero_mul] at this; exact zero_ne_one this
 

@@ -1,8 +1,12 @@
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Definitions.Def_ModularCurve_SL2Elementary
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.Modular
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Mathlib.NumberTheory.Modular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_closure_elemSet_eq_top
 
 set_option autoImplicit false
@@ -15,12 +19,12 @@ theorem solution (N : ℕ) [NeZero N] :
     Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod N)) with hφ
   have hT : φ ModularGroup.T = upperElem (1 : ZMod N) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hφ, ModularGroup.coe_T]
+    fin_cases i <;> fin_cases j <;> simp [hφ]
   have hS : φ ModularGroup.S =
       upperElem (-1 : ZMod N) * lowerElem 1 * upperElem (-1) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hφ, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hφ, Matrix.mul_apply, Fin.sum_univ_two]
   have hsurj : Function.Surjective φ :=
     ModularCurve.surjective_specialLinearGroup_map_zmod N
   rw [eq_top_iff, ← Subgroup.map_top_of_surjective φ hsurj,

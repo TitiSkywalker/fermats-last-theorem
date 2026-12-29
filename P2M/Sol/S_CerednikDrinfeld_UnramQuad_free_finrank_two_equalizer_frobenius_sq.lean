@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_UnramQuad_free_finrank_two_equalizer_frobenius_sq
 
 set_option autoImplicit false
@@ -191,8 +197,8 @@ theorem solution
         · show Fr v' = v'
           apply hdivFr Fr
           rw [mul_comm, hv', map_sub, show Fr v = v from hv, Fr.commutes]
-        · simp [Fin.sum_univ_one, ← hπ']; rw [mul_comm, hv']; ring) x hx
-      exact ⟨a 0, by simpa [Fin.sum_univ_one] using ha⟩
+        · simp [Fin.sum_univ_one]; rw [mul_comm, hv']; ring) x hx
+      exact ⟨a 0, by simpa using ha⟩
     · rintro ⟨a, rfl⟩; exact Fr.commutes a
 
   set O2 := (AlgHom.equalizer ((Fr.trans Fr : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) with hO2
@@ -214,7 +220,7 @@ theorem solution
     have hr : ((r : ℕ) : 𝒪) ∈ Ideal.span {π} := hunr ▸ Ideal.subset_span rfl
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 hr
     rw [← map_natCast ((Ideal.Quotient.mk I).comp (algebraMap 𝒪 Onr)), ← hc]
-    simp only [RingHom.comp_apply, map_mul]
+    simp only [map_mul]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mul_mem_left _ _ (Ideal.subset_span rfl))
 
   haveI hAC : IsAlgClosed (Onr ⧸ I) := by
@@ -368,9 +374,9 @@ theorem solution
     refine ⟨![a, b], v', ?_, ?_⟩
     · show v' ∈ O2
       rw [memO2] at hmem ⊢
-      have := hdivFr (Fr.trans Fr) v' (by simpa [AlgEquiv.trans_apply] using hmem)
+      have := hdivFr (Fr.trans Fr) v' (by simpa using hmem)
       simpa [AlgEquiv.trans_apply] using this
-    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, ← hπ', mul_one]
+    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, mul_one]
       linear_combination (-1 : Onr) * hv''
   have hspan : ∀ v : Onr, v ∈ O2 → ∃ a b : 𝒪, v = algebraMap 𝒪 Onr a + algebraMap 𝒪 Onr b * ζ := by
     intro v hv
@@ -456,8 +462,8 @@ theorem solution
         have hcO2 : c ∈ O2 := by
           have hmem : π' * c ∈ O2 := by rw [mul_comm, hc]; exact x.2
           rw [memO2] at hmem ⊢
-          have := hdivFr (Fr.trans Fr) c (by simpa [AlgEquiv.trans_apply] using hmem)
-          simpa [AlgEquiv.trans_apply] using this
+          have := hdivFr (Fr.trans Fr) c (by simpa using hmem)
+          simpa using this
         refine Ideal.mem_span_singleton'.2 ⟨⟨c, hcO2⟩, Subtype.ext ?_⟩
         show c * (algebraMap 𝒪 (↥O2) π : ↥O2).1 = x.1
         rw [← hc]; rfl

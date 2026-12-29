@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_RepTheory_BrauerNesbitt_TraceCharZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RepTheory_BrauerNesbitt_TraceCharZero
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_conj_eq_of_charpoly_eq_of_finite_range
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem exists_conj_eq_of_linearEquiv (σ σ' : H →* GL n k)
       Matrix.toLin' (σ' h : Matrix n n k) ∘ₗ (e : (n → k) →ₗ[k] (n → k)) := by
     apply LinearMap.ext
     intro v
-    simpa using he h v
+    exact he h v
   have hmat : Pm * (σ h : Matrix n n k) = (σ' h : Matrix n n k) * Pm := by
     have := congrArg LinearMap.toMatrix' hcomp
     rwa [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_comp, LinearMap.toMatrix'_toLin',
@@ -131,7 +137,7 @@ theorem trace_eq_of_charpoly_eq {R : Type*} [CommRing R] (A B : Matrix n n R)
     (h : A.charpoly = B.charpoly) : A.trace = B.trace := by
   cases isEmpty_or_nonempty n with
   | inl hn =>
-      simp [Matrix.trace]
+      simp
   | inr hn =>
       rw [Matrix.trace_eq_neg_charpoly_coeff, Matrix.trace_eq_neg_charpoly_coeff, h]
 

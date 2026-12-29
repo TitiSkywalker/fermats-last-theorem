@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_integers_comap_eq_integers_comap_of_residue_eq_qExpFrobeniusModL
 
 set_option autoImplicit false

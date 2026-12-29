@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_exists_eq_iwahori_mul_diagonal_mul_iwahori_or_eq_atkinLehner_mul_of_mem_iwahori
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_exists_eq_iwahori_mul_diagonal_mul_iwahori_or_eq_atkinLehner_mul_of_mem_iwahori
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_iwahori_conj_diagonal_not_mem_of_exists_iwahori_conj_not_mem
 
 set_option autoImplicit false
@@ -88,7 +93,7 @@ theorem conj_eq (a b c d : K) (M : Matrix (Fin 2) (Fin 2) K) :
       !![a * M 0 0 * c, a * M 0 1 * d; b * M 1 0 * c, b * M 1 1 * d] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
       Fin.isValue, Fin.zero_eta, Fin.mk_one] <;> ring
 
@@ -97,7 +102,7 @@ theorem al_conj_eq (M : Matrix (Fin 2) (Fin 2) K) :
       !![M 1 1, M 1 0 * (p : K)⁻¹; (p : K) * M 0 1, (p : K) * M 0 0 * (p : K)⁻¹] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
       Fin.isValue, Fin.zero_eta, Fin.mk_one] <;> ring
 
@@ -150,7 +155,7 @@ variable {v}
 theorem diag_mul_diag (a b c d : K) : !![a, 0; 0, b] * !![c, 0; 0, d] = !![a * c, 0; 0, b * d] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
       Fin.isValue, Fin.zero_eta, Fin.mk_one] <;> ring
 
@@ -159,7 +164,7 @@ theorem al_mul_al' (p : K) (hp0 : p ≠ 0) : !![(0 : K), 1; p, 0] * !![(0 : K), 
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
-      Fin.isValue, Fin.zero_eta, Fin.mk_one, Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq, Fin.reduceNe]
+      Fin.isValue, Fin.zero_eta, Fin.mk_one, Matrix.one_apply_eq, Matrix.one_apply_ne, Fin.reduceNe]
     <;> simp [hp0]
 
 theorem diag_one_one : !![(1 : K), 0; 0, 1] = 1 := by
@@ -169,7 +174,7 @@ theorem entry10 (a b c d : K) : (!![a, b; c, d]) 1 0 = c := by simp
 
 theorem diagonal_eq (a b : K) : Matrix.diagonal ![a, b] = !![a, 0; 0, b] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 end TwoByTwo2
 

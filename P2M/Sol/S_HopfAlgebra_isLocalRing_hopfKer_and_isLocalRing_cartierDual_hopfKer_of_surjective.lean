@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isLocalRing_hopfKer_and_isLocalRing_cartierDual_hopfKer_of_surjective
 
 set_option autoImplicit false
@@ -53,14 +58,14 @@ theorem solution
     intro φ ψ x
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [TensorProduct.dualDistrib_apply]
+    | tmul a b => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   let t : CartierDual R H →+* CartierDual R ↥(HopfAlgebra.hopfKer π) :=
     { toFun := fun φ => CartierDual.ofDual R ↥(HopfAlgebra.hopfKer π)
         ((CartierDual.toDual R H φ) ∘ₗ (ι : ↥(HopfAlgebra.hopfKer π) →ₐc[R] H).toLinearMap)
       map_one' := by
         apply CartierDual.ext; intro a
-        simp only [CartierDual.ofDual_apply, LinearMap.comp_apply, CartierDual.toDual_apply, CartierDual.one_apply]
+        simp only [LinearMap.comp_apply, CartierDual.toDual_apply, CartierDual.one_apply]
         exact CoalgHomClass.counit_comp_apply ι a
       map_mul' := fun φ ψ => by
         apply CartierDual.ext; intro a

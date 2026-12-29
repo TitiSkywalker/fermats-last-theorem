@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_mem_span_image_subst_of_subst_mem_span_image_subst_of_projective
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem sumElim_add (f f' : α →₀ ℕ) (g g' : β →₀ ℕ) :
 
 theorem sumElim_le_iff (f f' : α →₀ ℕ) (g g' : β →₀ ℕ) :
     f.sumElim g ≤ f'.sumElim g' ↔ f ≤ f' ∧ g ≤ g' := by
-  simp only [Finsupp.le_iff, Finsupp.mem_support_iff, ne_eq]
+  simp only [Finsupp.le_iff, Finsupp.mem_support_iff]
   constructor
   · intro h
     refine ⟨fun x hx => ?_, fun y hy => ?_⟩
@@ -126,7 +131,7 @@ theorem M_row_finite {a : Fin n → MvPowerSeries (Fin m) B} (ha : HasSubst a) (
     {ν : Fin n →₀ ℕ | M a μ ν ≠ 0}.Finite := by
   have h := coeff_subst_finite ha (fun _ => (1 : B) : MvPowerSeries (Fin n) B) μ
   refine h.subset fun ν hν => ?_
-  simp only [Function.mem_support, ne_eq, Set.mem_setOf_eq, M] at hν ⊢
+  simp only [Function.mem_support, ne_eq, Set.mem_setOf_eq] at hν ⊢
   rwa [show coeff ν (fun _ => (1 : B) : MvPowerSeries (Fin n) B) = 1 from rfl, one_smul]
 
 noncomputable def S {a : Fin n → MvPowerSeries (Fin m) B} (ha : HasSubst a) (μ : Fin m →₀ ℕ) :
@@ -271,7 +276,7 @@ theorem coeff_prod_θF (a : Fin n → MvPowerSeries (Fin m) B)
     · rw [Finsupp.sumElim_inl]
       simp
     · rw [Finsupp.sumElim_inr]
-      simp only [Sum.inr.injEq, Finset.sum_ite_eq', Finsupp.mem_support_iff, ne_eq, ite_not]
+      simp only [Sum.inr.injEq, Finset.sum_ite_eq', ne_eq, ite_not]
       by_cases h : δ w = 0 <;> simp [h]
   have h2 : (ν.prod ((fun v k => θF ω a v ^ k) ∘ Sum.inl)) =
       rename (⇑(Function.Embedding.inl : Fin m ↪ Fin m ⊕ ω)) (ν.prod fun j k => a j ^ k) := by
@@ -529,7 +534,7 @@ theorem solution
     have h2 : ι x = 0 := bF.repr.map_eq_zero_iff.mp h1
     have h3 : s (ι x) = x := by
       have := congrArg (fun f => f x) hsι
-      simpa using this
+      exact this
     rw [← h3, h2, map_zero]
 
   have hcoord : ∀ j (δ : Fin d →₀ ℕ) (ν : Fin n →₀ ℕ), bF.coord j (ι (cbar δ ν)) = 0 := by

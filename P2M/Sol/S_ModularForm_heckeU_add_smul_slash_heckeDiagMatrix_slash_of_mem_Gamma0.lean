@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeU_add_smul_slash_heckeDiagMatrix_slash_of_mem_Gamma0
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem heckeMatrix_mul_of_eq (g : SL(2, ℤ)) (j j' : ℕ) (e : ℤ)
     linear_combination hdet + (g 1 0) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -55,7 +61,7 @@ theorem heckeMatrix_mul_of_eq' (g : SL(2, ℤ)) (j : ℕ) (e : ℤ)
     linear_combination hdet - (g 1 1) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -71,7 +77,7 @@ theorem heckeDiagMatrix_mul_of_eq (g : SL(2, ℤ)) (j' : ℕ) (e : ℤ)
     linear_combination hdet - (g 0 0) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -86,7 +92,7 @@ theorem heckeDiagMatrix_mul_of_eq' (g : SL(2, ℤ)) (e : ℤ) (he : g 1 0 = p * 
     linear_combination hdet + (g 0 1) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -178,7 +184,7 @@ theorem heckeRep_mul {N : ℕ} (hpN : ¬ p ∣ N) (g : SL(2, ℤ)) (hg : g ∈ C
       ((g' 1 1 : ℤ) : ZMod N) * wt N p x = ((g 1 1 : ℤ) : ZMod N) * wt N p (redMatrix p g • x) ∧
       heckeRep p x * mapGL ℝ g = mapGL ℝ g' * heckeRep p (redMatrix p g • x) := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  have hgC : ((g 1 0 : ℤ) : ZMod N) = 0 := by simpa using (CongruenceSubgroup.Gamma0_mem.mp hg)
+  have hgC : ((g 1 0 : ℤ) : ZMod N) = 0 := (CongruenceSubgroup.Gamma0_mem.mp hg)
   have hgN : (N : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hgC
   induction x using OnePoint.rec with
   | infty =>

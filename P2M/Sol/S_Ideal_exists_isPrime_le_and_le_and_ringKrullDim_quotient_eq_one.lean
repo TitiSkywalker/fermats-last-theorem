@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_isPrime_le_and_le_and_ringKrullDim_quotient_eq_one
 
 set_option autoImplicit false

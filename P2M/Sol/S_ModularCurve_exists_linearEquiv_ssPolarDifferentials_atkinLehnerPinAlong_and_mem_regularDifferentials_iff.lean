@@ -1,19 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_CuspForm_exists_not_dvd_and_coe_eq_smul_alSlash_diamond_and_mem_twoCuspIntegralSet_integralClosure
-import Theorems.Thm_CuspForm_twoCuspLattice_integralClosure_eq_span_twoCuspIntegralSet_bot
-import Theorems.Thm_ModularCurve_diffQExp_sum_smul_apply_tmul_intTwoCuspReduce_eq_ofPowerSeries_map_of_isInfReductionMap
-import Theorems.Thm_ModularCurve_diffQExp_qExpFunctionFieldC_injective
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
-import Theorems.Thm_CuspForm_exists_linearIndependent_forall_twoCuspLattice_eq_span
-import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
-import Theorems.Thm_CuspForm_map_eq_zero_of_qExpansion_smul_alSlash_diamond_of_forall_dvd_coeff_of_mem_twoCuspIntegralSet
-import Theorems.Thm_ModularCurve_bijective_of_atkinLehnerPinAlong
-import Theorems.Thm_ModularCurve_mem_regularDifferentials_iff_of_atkinLehnerPinAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_CuspForm_exists_not_dvd_and_coe_eq_smul_alSlash_diamond_and_mem_twoCuspIntegralSet_integralClosure
+public import Theorems.Thm_CuspForm_twoCuspLattice_integralClosure_eq_span_twoCuspIntegralSet_bot
+public import Theorems.Thm_ModularCurve_diffQExp_sum_smul_apply_tmul_intTwoCuspReduce_eq_ofPowerSeries_map_of_isInfReductionMap
+public import Theorems.Thm_ModularCurve_diffQExp_qExpFunctionFieldC_injective
+public import Theorems.Thm_CuspForm_map_eq_zero_of_qExpansion_smul_alSlash_diamond_of_forall_dvd_coeff_of_mem_twoCuspIntegralSet
+public import Theorems.Thm_ModularCurve_bijective_of_atkinLehnerPinAlong
+public import Theorems.Thm_ModularCurve_mem_regularDifferentials_iff_of_atkinLehnerPinAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_linearEquiv_ssPolarDifferentials_atkinLehnerPinAlong_and_mem_regularDifferentials_iff
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.GammaHLower_finiteIndex GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin
@@ -52,7 +52,7 @@ theorem one_mem_strictPeriods_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)
   refine ⟨ModularGroup.T, ModularCurve.translation_mem_GammaH M H, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.T, Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.toGL,
+    simp [ModularGroup.T, Matrix.SpecialLinearGroup.toGL,
       Matrix.GeneralLinearGroup.upperRightHom_apply]
 theorem qExpansion_coe_smul {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} {k : ℤ} (a : ℂ)
     (f : CuspForm (CohCarrier.GammaH M H) k) :
@@ -227,7 +227,7 @@ theorem exists_basis_lattice {n : ℕ} (b : Fin n → CuspForm (CohCarrier.Gamma
       rw [Submodule.map_span]
       congr 1
       ext y
-      simp only [Set.mem_image, Set.mem_range, Submodule.coe_subtype]
+      simp only [Set.mem_range, Submodule.coe_subtype]
       constructor
       · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
       · rintro ⟨i, rfl⟩; exact ⟨b' i, ⟨i, rfl⟩, rfl⟩
@@ -359,7 +359,7 @@ theorem master_pin
     have hcastD : (algebraMap ↥(integralClosure ℤ ℂ) ℂ) (D : ↥(integralClosure ℤ ℂ)) = (D : ℂ) := map_natCast _ _
     have hcastm : ∀ i, (algebraMap ↥(integralClosure ℤ ℂ) ℂ) ((m i : ↥(integralClosure ℤ ℂ)) * (Pr i : ↥(integralClosure ℤ ℂ)))
         = (m i : ℂ) * (Pr i : ℂ) := fun i => by rw [map_mul, map_intCast, map_natCast]
-    simp only [map_mul, map_sum, PowerSeries.map_C, hpfW', hpg', hcastPi, hcastD, hcastm, Finset.mul_sum]
+    simp only [map_mul, map_sum, PowerSeries.map_C, hpfW', hpg', hcastPi, hcastD, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     have hsplit : PowerSeries.C (Pi : ℂ) = PowerSeries.C (Ds i : ℂ) * PowerSeries.C (Pr i : ℂ) := by
       rw [← map_mul, hPi i, Nat.cast_mul]
@@ -426,7 +426,7 @@ theorem exists_expansion_prod_smul
   rw [hR]
   have hcastm : ∀ i, (algebraMap ↥(integralClosure ℤ ℂ) ℂ) ((m i : ↥(integralClosure ℤ ℂ)) * (Pr i : ↥(integralClosure ℤ ℂ)))
       = (m i : ℂ) * (Pr i : ℂ) := fun i => by rw [map_mul, map_intCast, map_natCast]
-  simp only [map_sum, map_mul, PowerSeries.map_C, hpg', hcastm, Finset.mul_sum]
+  simp only [map_sum, map_mul, PowerSeries.map_C, hpg', Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hsplit : PowerSeries.C (((∏ j, Ds j : ℕ) : ℂ)) = PowerSeries.C (Ds i : ℂ) * PowerSeries.C (Pr i : ℂ) := by
     rw [← map_mul, hPi i, Nat.cast_mul]
@@ -621,7 +621,7 @@ theorem exists_linearMap_pin
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [map_smul, LinearMap.map_smul_of_tower, hρb i]
       have h2 := congrArg (fun s : LaurentSeries K => s.coeff (N : ℤ)) h1
-      simp only [HahnSeries.coeff_sum, HahnSeries.coeff_smul, HahnSeries.coeff_zero, smul_eq_mul] at h2
+      simp only [HahnSeries.coeff_sum, HahnSeries.coeff_zero, smul_eq_mul] at h2
       rw [← h2]
       refine Finset.sum_congr rfl fun i _ => ?_
       congr 1
@@ -636,7 +636,7 @@ theorem exists_linearMap_pin
     intro z
     have hz : ρinf.quotKerEquivRange.symm ⟨ρinf z, LinearMap.mem_range_self ρinf z⟩ = Submodule.Quotient.mk z := by
       rw [LinearEquiv.symm_apply_eq]; exact Subtype.ext (LinearMap.quotKerEquivRange_apply_mk ρinf z).symm
-    simp only [U, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, hz, Submodule.liftQ_apply]
+    simp only [U, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, hz]
     rfl
   let eR : ↥(LinearMap.range ρinf) ≃ₗ[K] ↥(ModularCurve.ssPolarDifferentials K (CohCarrier.GammaH (M / p) (ModularCurve.infSubgroup p M H hpM)) p) := LinearEquiv.ofEq _ _ hrange
   let Wl : ↥(ModularCurve.ssPolarDifferentials K (CohCarrier.GammaH (M / p) (ModularCurve.infSubgroup p M H hpM)) p) →ₗ[K] ↥(ModularCurve.ssPolarDifferentials K (CohCarrier.GammaH (M / p) (ModularCurve.infSubgroup p M H hpM)) p) :=

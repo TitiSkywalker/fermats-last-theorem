@@ -1,6 +1,12 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import P2M.Util
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_isLocalizedModule_toCorner
 
 open IharaLemma
@@ -15,7 +21,7 @@ theorem solution {B : Type} [CommRing B] {M : Type} [AddCommGroup M] [Module B M
       intro z
       obtain ⟨z0, hz0⟩ := z.2
       rw [← hz0]
-      simp [LinearMap.smul_apply, smul_smul, he.eq]
+      simp [smul_smul, he.eq]
     have hact : ∀ z : cornerSubmodule (M := M) e,
         ((algebraMap B (Module.End B (cornerSubmodule (M := M) e)) (s : B) z : cornerSubmodule e) : M) =
           (s : B) • (z : M) := fun z => rfl
@@ -49,7 +55,7 @@ theorem solution {B : Type} [CommRing B] {M : Type} [AddCommGroup M] [Module B M
     obtain ⟨y0, hy0⟩ := y.2
     simp only [one_smul, toCorner_apply]
     rw [← hy0]
-    simp [LinearMap.smul_apply, smul_smul, he.eq]
+    simp [smul_smul, he.eq]
   exists_of_eq {x₁ x₂} h := by
     refine ⟨⟨e, hem⟩, ?_⟩
     have := congrArg (fun z : cornerSubmodule (M := M) e => (z : M)) h

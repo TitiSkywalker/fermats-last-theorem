@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_AtkinLehner
-import Theorems.Thm_ModularCurve_realize_coeffEmb_jq_eventuallyEq
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_ModularCurve_realize_coeffEmb_jq_eventuallyEq
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_coeffEmb_jq_mem_pt
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -72,8 +77,7 @@ theorem main {N : ℕ} [NeZero N] (D : ModularCurve.ComplexPlaceDictionary N) (�
       exact absurd hmer WithTop.top_ne_coe
     | coe n =>
       rw [h'] at hmer
-      have h2 : ((n : ℤ) : WithTop ℤ) = (((D.ramification τ : ℤ) * (D.pt τ).ord x : ℤ) : WithTop ℤ) := by
-        simpa using hmer
+      have h2 : ((n : ℤ) : WithTop ℤ) = (((D.ramification τ : ℤ) * (D.pt τ).ord x : ℤ) : WithTop ℤ) := hmer
       have h3 : (n : ℤ) = (D.ramification τ : ℤ) * (D.pt τ).ord x := by exact_mod_cast h2
       rw [← h3]; exact Int.natCast_nonneg n
   have he : (0 : ℤ) < D.ramification τ := by exact_mod_cast D.ramification_pos τ

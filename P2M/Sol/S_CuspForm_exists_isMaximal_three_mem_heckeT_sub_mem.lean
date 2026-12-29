@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralLattice
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Theorems.Thm_EisensteinWeightOne_three_dvd_coeff_mul_e1Chi3_sub
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralLattice
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_EisensteinWeightOne_three_dvd_coeff_mul_e1Chi3_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isMaximal_three_mem_heckeT_sub_mem
 
 open EisensteinWeightOne
@@ -73,5 +77,5 @@ theorem solution {N : ℕ} [NeZero N] {a : ℕ → ℤ}
   obtain ⟨𝔪₁, h𝔪₁, h𝔪le⟩ := Ideal.exists_le_maximal _ hne
   refine ⟨𝔪₁, h𝔪₁, ?_, fun ℓ hℓ hℓN => ?_⟩
   · have : (3 : CuspForm.heckeAlgebra N 2 {ℓ | ℓ ∣ N}) ∈ Ideal.span S := Ideal.subset_span (Set.mem_insert _ _)
-    simpa using h𝔪le this
+    exact h𝔪le this
   · exact h𝔪le (Ideal.subset_span (Set.mem_insert_iff.mpr (Or.inr ⟨ℓ, hℓ, hℓN, rfl⟩)))

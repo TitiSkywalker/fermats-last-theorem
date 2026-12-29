@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_aeval_signTwist_eq_C_mul_of_read_polynomial_signIsotypic
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ theorem exists_orth_col (u : Fin 3 → ℝ) (hu : ∑ a : Fin 3, u a ^ 2 = 1) :
   have hx : ‖x‖ = 1 := by
     rw [EuclideanSpace.norm_eq]
     simp only [Real.norm_eq_abs, sq_abs]
-    rw [show (∑ i, x i ^ 2) = 1 from by simpa [x] using hu, Real.sqrt_one]
+    rw [show (∑ i, x i ^ 2) = 1 from by simpa using hu, Real.sqrt_one]
   have hon : Orthonormal ℝ (({(0 : Fin 3)} : Set (Fin 3)).restrict (fun _ : Fin 3 => x)) := by
     rw [orthonormal_iff_ite]
     rintro ⟨i, hi⟩ ⟨j, hj⟩
@@ -115,7 +121,7 @@ theorem exists_orth_col (u : Fin 3 → ℝ) (hu : ∑ a : Fin 3, u a ^ 2 = 1) :
   · intro i j
     have h := (orthonormal_iff_ite.mp b.orthonormal) i j
     rw [PiLp.inner_apply] at h
-    simpa [RCLike.inner_apply, mul_comm] using h
+    simpa [mul_comm] using h
   · intro a
     have := hb 0 (Set.mem_singleton 0)
     show (b 0) a = u a
@@ -242,7 +248,7 @@ theorem mainP
 
     have hsign : (-1 : ℂ) ^ N = (-1 : ℂ) ^ (α * ∑ a : Fin 3, (σ a : ℕ)) * (-1 : ℂ) ^ (∑ a : Fin 3, (ε a : ℕ) * (σ a : ℕ)) := by
       have hN' : N = (ℓ + E) * (∑ a : Fin 3, (σ a : ℕ)) + ∑ a : Fin 3, (ε a : ℕ) * (σ a : ℕ) := by
-        simp only [hN, Finset.mul_sum, ← Finset.sum_add_distrib]
+        simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun a _ => ?_); ring
       rw [hN', pow_add, pow_mul, pow_mul, ← neg_one_pow_eq_pow_mod_two (n := ℓ + E)]
     show eval (cpt u) (q - C ((-1 : ℂ) ^ N) * p) = 0

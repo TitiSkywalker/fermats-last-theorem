@@ -1,23 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isClosedImmersion_glued_pullback_of_surjective
-import Theorems.Thm_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_ModularCurve_XOneP_exists_valuationSubring_pair_x1_mul
-import Theorems.Thm_ModularCurve_XOneP_exists_surjective_tensorProduct_chartAlg_to_chartRing_igusaFunctionFieldX1C_x1_mul
-import Theorems.Thm_ModularCurve_exists_coe_eq_jqModC_and_transcendental_and_finiteDimensional_and_isSeparable_igusaFunctionFieldX1C
-import Theorems.Thm_ModularCurve_XOneP_exists_algEquiv_map_j_eq_qExpand_and_chartAlgFin_iff_and_comap_ne_x1_mul
-import Theorems.Thm_ModularCurve_XOneP_exists_surjective_tensorProduct_chartAlg_to_chartRing_igusaFunctionFieldX1C_of_algEquiv_x1_mul
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
-import Theorems.Thm_ModularCurve_nonempty_integralWeightOneForm
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_isClosedImmersion_glued_pullback_of_surjective
+public import Theorems.Thm_AlgebraicCurve_CurveModel_isProper_smooth_places_affineCover_glued
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_XOneP_exists_valuationSubring_pair_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_surjective_tensorProduct_chartAlg_to_chartRing_igusaFunctionFieldX1C_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_surjective_tensorProduct_chartAlg_to_chartRing_igusaFunctionFieldX1C_of_algEquiv_x1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_isClosedImmersion_pair_specialFibre_twoChartIntegralModel_x1_mul
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver
 attribute [-instance] AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub
@@ -314,7 +312,7 @@ theorem core
   have h1 : ∀ a : A, algebraMap A ↥K a ∈ V := by
     intro a
     have := hAV (algebraMap A ↥(chartAlgFin A (↥K) j) a)
-    simpa using this
+    exact this
   have h1' : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A ↥K a ∈ V.nonunits := by
     intro a ha
     have hmem : algebraMap A ↥(chartAlgFin A (↥K) j) a ∈ 𝔭 := by
@@ -324,7 +322,7 @@ theorem core
       rw [map_mul]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
     have := (hcentre _).mp hmem
-    simpa using this
+    exact this
   have h2 : ∀ P : Polynomial A, P.map (IsLocalRing.residue A) ≠ 0 →
       Polynomial.aeval j P ∈ V ∧ (Polynomial.aeval j P)⁻¹ ∈ V := by
     intro P hP
@@ -386,7 +384,7 @@ theorem core_inf
   have h1 : ∀ a : A, algebraMap A ↥K a ∈ V := by
     intro a
     have := hAV (algebraMap A ↥(chartAlgInf A (↥K) j) a)
-    simpa using this
+    exact this
   have h1' : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A ↥K a ∈ V.nonunits := by
     intro a ha
     have hmem : algebraMap A ↥(chartAlgInf A (↥K) j) a ∈ 𝔭 := by
@@ -396,7 +394,7 @@ theorem core_inf
       rw [map_mul]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
     have := (hcentre _).mp hmem
-    simpa using this
+    exact this
 
   have hnd : ∀ P : Polynomial A, P.map (IsLocalRing.residue A) ≠ 0 → ¬ (Polynomial.C ϖ ∣ P) := by
     rintro P hP ⟨Q, rfl⟩
@@ -550,7 +548,7 @@ theorem solution
         ← Algebra.algebraMap_eq_smul_one, ha0, TensorProduct.tmul_zero]
       exact 𝔮.zero_mem
 
-    have hW₀A : ∀ a : A, algebraMap A ↥K a ∈ W₀' := by simpa using (hS1_1 0).1
+    have hW₀A : ∀ a : A, algebraMap A ↥K a ∈ W₀' := (hS1_1 0).1
     have hW₀j : (j : ↥K) ∈ W₀' := by
       have := (hS1_2 0 Polynomial.X (by simp)).1
       simpa using this
@@ -595,8 +593,8 @@ theorem solution
         ← Algebra.algebraMap_eq_smul_one, ha0, TensorProduct.tmul_zero]
       exact 𝔮.zero_mem
     haveI : Fact ((j : ↥K)⁻¹ ≠ 0) := ⟨inv_ne_zero (Fact.out : j ≠ 0)⟩
-    have hW₀A : ∀ a : A, algebraMap A ↥K a ∈ W₀' := by simpa using (hS1_1 0).1
-    have hW₁A : ∀ a : A, algebraMap A ↥K a ∈ W₁' := by simpa using (hS1_1 1).1
+    have hW₀A : ∀ a : A, algebraMap A ↥K a ∈ W₀' := (hS1_1 0).1
+    have hW₁A : ∀ a : A, algebraMap A ↥K a ∈ W₁' := (hS1_1 1).1
     have hW₀ji : (j : ↥K)⁻¹ ∈ W₀' := by
       have := (hS1_2 0 Polynomial.X (by simp)).2
       simpa using this
@@ -678,14 +676,14 @@ theorem solution
     haveI := hFD
     haveI : Algebra.IsIntegral ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := Algebra.IsIntegral.of_finite _ _
     have hsep : Algebra.IsSeparable ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := Algebra.IsSeparable.of_integral _ _
-    have hV₀A : ∀ a : A, algebraMap A ↥K a ∈ W₀' := by simpa using (hS1_1 0).1
-    have hV₀m : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A ↥K a ∈ W₀'.nonunits := by simpa using (hS1_1 0).2
+    have hV₀A : ∀ a : A, algebraMap A ↥K a ∈ W₀' := (hS1_1 0).1
+    have hV₀m : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A ↥K a ∈ W₀'.nonunits := (hS1_1 0).2
     have hV₀j : ∀ P : Polynomial A, P.map (IsLocalRing.residue A) ≠ 0 →
-        Polynomial.aeval j P ∈ W₀' ∧ (Polynomial.aeval j P)⁻¹ ∈ W₀' := by simpa using hS1_2 0
-    have hV₁A : ∀ a : A, algebraMap A ↥K a ∈ W₁' := by simpa using (hS1_1 1).1
-    have hV₁m : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A ↥K a ∈ W₁'.nonunits := by simpa using (hS1_1 1).2
+        Polynomial.aeval j P ∈ W₀' ∧ (Polynomial.aeval j P)⁻¹ ∈ W₀' := hS1_2 0
+    have hV₁A : ∀ a : A, algebraMap A ↥K a ∈ W₁' := (hS1_1 1).1
+    have hV₁m : ∀ a ∈ IsLocalRing.maximalIdeal A, algebraMap A ↥K a ∈ W₁'.nonunits := (hS1_1 1).2
     have hV₁j : ∀ P : Polynomial A, P.map (IsLocalRing.residue A) ≠ 0 →
-        Polynomial.aeval j P ∈ W₁' ∧ (Polynomial.aeval j P)⁻¹ ∈ W₁' := by simpa using hS1_2 1
+        Polynomial.aeval j P ∈ W₁' ∧ (Polynomial.aeval j P)⁻¹ ∈ W₁' := hS1_2 1
     obtain ⟨-, -, hd₀⟩ :=
       AlgebraicCurve.TwoChartIntegralModel.le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
         A L (↥K) j htj hFD hsep W₀' hV₀A hV₀m hV₀j
@@ -709,7 +707,7 @@ theorem solution
       · intro h; rw [h]; rfl
       · intro h
         apply Subtype.ext; apply Subtype.ext
-        simpa using h
+        exact h
     have hD1 : ∀ b : ↥(TwoChartIntegralModel.chartAlgFin A (↥K) j),
         θFin₁ ((1 : k) ⊗ₜ[A] b) = 0 ↔ (b : ↥K) ∈ W₁'.nonunits := by
       intro b
@@ -720,7 +718,7 @@ theorem solution
       · intro h; rw [h]; rfl
       · intro h
         apply Subtype.ext; apply Subtype.ext
-        simpa using h
+        exact h
 
     let eF := pullbackRightPullbackFstIso (TwoChartIntegralModel.toBase A (↥K) j)
           (Spec.map (CommRingCat.ofHom (algebraMap A k))) (TwoChartIntegralModel.ιFin A (↥K) j) ≪≫
@@ -754,7 +752,7 @@ theorem solution
       rw [RingHom.mem_ker] at this
       apply hb₀W₀
       rw [← hD0 b₀]
-      simpa using this
+      exact this
     · intro hsub
       have hz : (pullback.snd (TwoChartIntegralModel.ιFin A (↥K) j) _).base (eF.inv.base x₁) ∈ Set.range c₁'.base := by
         rw [himF₁, hx₁]
@@ -766,7 +764,7 @@ theorem solution
       rw [RingHom.mem_ker] at this
       apply hb₁W₁
       rw [← hD1 b₁]
-      simpa using this
+      exact this
   have cover : (∀ z : ↥(pullback (TwoChartIntegralModel.toBase A (↥K) j)
         (Spec.map (CommRingCat.ofHom (algebraMap A k)))), z ∈ Set.range c₀.base ∨ z ∈ Set.range c₁'.base) ∧
       ¬ (Set.range c₀.base ⊆ Set.range c₁'.base) ∧ ¬ (Set.range c₁'.base ⊆ Set.range c₀.base) :=

@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_finiteFlat_padicInt_model_of_isLocallyFlatCocycleAd
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -57,7 +61,7 @@ theorem gal_convMul (τ : Γ) (f g : WithConv (H →ₐ[ℤ_[p]] L)) : gal τ (f
   have hext : ∀ (F G : WithConv (H →ₐ[ℤ_[p]] L)), (∀ h : H, F h = G h) → F = G := by
     intro F G hFG
     have : WithConv.ofConv F = WithConv.ofConv G := AlgHom.ext hFG
-    simpa using congrArg WithConv.toConv this
+    exact congrArg WithConv.toConv this
   apply hext
   intro h
   let 𝓡 := Coalgebra.Repr.arbitrary ℤ_[p] h
@@ -69,7 +73,7 @@ theorem gal_convOne (τ : Γ) : gal τ (1 : WithConv (H →ₐ[ℤ_[p]] L)) = 1 
   have hext : ∀ (F G : WithConv (H →ₐ[ℤ_[p]] L)), (∀ h : H, F h = G h) → F = G := by
     intro F G hFG
     have : WithConv.ofConv F = WithConv.ofConv G := AlgHom.ext hFG
-    simpa using congrArg WithConv.toConv this
+    exact congrArg WithConv.toConv this
   apply hext
   intro h
   rw [gal_apply, AlgHom.convOne_apply]

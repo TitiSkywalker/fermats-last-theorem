@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ def smulRange {A : Type*} [CommRing A] (a : A) (M : Type*) [AddCommGroup M] [Mod
 
 theorem mem_smulRange_iff {A : Type*} [CommRing A] {a : A} {M : Type*} [AddCommGroup M] [Module A M]
     (x : M) : x ∈ smulRange a M ↔ ∃ y : M, a • y = x := by
-  simp [smulRange, DistribSMul.toLinearMap_apply]
+  simp [smulRange]
 
 theorem smul_mem_smulRange {A : Type*} [CommRing A] (a : A) {M : Type*} [AddCommGroup M] [Module A M]
     (x : M) : a • x ∈ smulRange a M :=
@@ -38,7 +44,7 @@ theorem le_of_forall_mul_le {x y c : ℕ∞} (hy : y ≠ ⊤) (hc : c ≠ ⊤)
   have h3 : ((c + 1 : ℕ) : ℕ∞) * (x : ℕ∞) ≤ ((c + 1 : ℕ) : ℕ∞) * (y : ℕ∞) + (c : ℕ∞) := h2
   have h4 : (c + 1) * x ≤ (c + 1) * y + c := by exact_mod_cast h3
   have h5 : (c + 1) * (y + 1) ≤ (c + 1) * x := Nat.mul_le_mul_left _ hxy'
-  nlinarith
+  linarith
 
 section Domain
 
@@ -508,7 +514,7 @@ theorem main {A K L : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Rin
     intro x y hxy
     apply hAL
     have := congrArg (fun b : B => (b : L)) hxy
-    simpa using this
+    exact this
 
   have htf : ∀ a : A, a ≠ 0 → ∀ b : B, a • b = 0 → b = 0 := by
     intro a ha b hb

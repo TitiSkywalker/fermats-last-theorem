@@ -1,21 +1,25 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.NumberTheory.LSeries.Deriv
-import Theorems.Thm_AutomorphicForm_exists_finset_lt_one_meromorphicOn_analyticAt_hasProd_rsEulerPoly_self_and_eval_inv_absNorm_ne_zero
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_nonneg_hasSum_mul_pow_inv_eval_rsEulerPoly_conj_self
-import Theorems.Thm_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow
-import Theorems.Thm_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
-import Theorems.Thm_LanglandsTunnell_Converse_exists_finset_sq_eq_real_mul_b_and_norm_sq_lt_of_isArithGenuineCuspRealizable
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import Mathlib.NumberTheory.LSeries.Deriv
+public import Theorems.Thm_AutomorphicForm_exists_finset_lt_one_meromorphicOn_analyticAt_hasProd_rsEulerPoly_self_and_eval_inv_absNorm_ne_zero
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_nonneg_hasSum_mul_pow_inv_eval_rsEulerPoly_conj_self
+public import Theorems.Thm_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow
+public import Theorems.Thm_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_finset_sq_eq_real_mul_b_and_norm_sq_lt_of_isArithGenuineCuspRealizable
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_summable_norm_a_sq_mul_rpow_absNorm_of_isArithGenuineCuspRealizable
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1
@@ -58,7 +62,7 @@ theorem two_le_absNorm (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.
 
 theorem rsEulerPoly_coeff_zero {R : Type*} [CommRing R] (a b e₁ e₂ e₃ : R) :
     (LanglandsTunnell.RankinSelberg.rsEulerPoly a b e₁ e₂ e₃).coeff 0 = 1 := by
-  simp [LanglandsTunnell.RankinSelberg.rsEulerPoly, coeff_one, coeff_X, coeff_C, coeff_X_pow]
+  simp [LanglandsTunnell.RankinSelberg.rsEulerPoly, coeff_one, coeff_X, coeff_C]
 
 theorem exists_forall_eval_cpow_neg_ne_zero (P : ℂ[X]) (hP : P.coeff 0 = 1) (N : ℕ) (hN : 2 ≤ N) :
     ∃ σ₀ : ℝ, ∀ s : ℂ, σ₀ < s.re → P.eval (((N : ℕ) : ℂ) ^ (-s)) ≠ 0 := by
@@ -214,10 +218,8 @@ theorem sq_bound_of_table {N : ℕ} (hN : 2 ≤ N) {x : ℝ} (hx0 : 0 ≤ x)
       _ ≤ (N : ℝ) ^ 2 * (N : ℝ) ^ 2 := by nlinarith
       _ = (N : ℝ) ^ 4 := by ring
   have h3 : 0 ≤ 2 * (x + 1 + 1) := by linarith
-  calc (2 * (x + 1 + 1)) ^ 2 < (2 * (N : ℝ) + 10) ^ 2 := by
-        exact pow_lt_pow_left₀ h1 h3 (by norm_num)
-    _ ≤ ((N : ℝ) ^ 4) ^ 2 := by
-        exact pow_le_pow_left₀ (by linarith) h2 2
+  calc (2 * (x + 1 + 1)) ^ 2 < (2 * (N : ℝ) + 10) ^ 2 := pow_lt_pow_left₀ h1 h3 (by norm_num)
+    _ ≤ ((N : ℝ) ^ 4) ^ 2 := pow_le_pow_left₀ (by linarith) h2 2
     _ = (N : ℝ) ^ 8 := by ring
 
 theorem norm_coeff_le {N : ℕ} {C e : ℝ} (hC0 : 0 ≤ C) (hC : C ^ 2 < (N : ℝ) ^ 8) (k : ℕ)
@@ -243,8 +245,7 @@ theorem radius_bound {N : ℕ} (hN : 2 ≤ N) {C : ℝ} (hC0 : 0 ≤ C) (hC : (2
   have h9pos : 0 < (N : ℝ) ^ 9 := by positivity
   calc (N : ℝ) ^ (-s.re) * C ^ 2 ≤ ((N : ℝ) ^ 9)⁻¹ * C ^ 2 := by
         rw [← h2]; exact mul_le_mul_of_nonneg_right h1 (sq_nonneg C)
-    _ ≤ ((N : ℝ) ^ 9)⁻¹ * (N : ℝ) ^ 8 := by
-        exact mul_le_mul_of_nonneg_left hC'.le (inv_nonneg.mpr h9pos.le)
+    _ ≤ ((N : ℝ) ^ 9)⁻¹ * (N : ℝ) ^ 8 := mul_le_mul_of_nonneg_left hC'.le (inv_nonneg.mpr h9pos.le)
     _ = ((N : ℝ))⁻¹ := by
         rw [show ((N : ℝ)) ^ 9 = (N : ℝ) ^ 8 * (N : ℝ) by ring, mul_inv_rev, mul_assoc,
           inv_mul_cancel₀ (by positivity), mul_one]

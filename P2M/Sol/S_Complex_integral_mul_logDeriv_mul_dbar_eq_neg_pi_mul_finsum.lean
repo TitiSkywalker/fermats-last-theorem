@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_mul_logDeriv_mul_dbar_eq_neg_pi_mul_finsum
 
 noncomputable section
@@ -82,7 +87,7 @@ theorem main (U : Set ℂ) (hU : IsOpen U) (F : ℂ → ℂ) (hF : ∀ z ∈ U, 
     exact hev
   have := Complex.integral_mul_dbar_eq_neg_pi_mul_finsum_residue U hU
     (fun z => E z * (deriv F z / F z)) c hloc h hh hsupp hU'
-  simpa only [hc, mul_assoc] using this
+  simpa only [hc] using this
 
 end Complex.LogDerivStokes
 

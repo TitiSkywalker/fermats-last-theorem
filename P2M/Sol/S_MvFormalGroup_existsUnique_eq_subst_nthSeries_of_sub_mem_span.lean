@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_existsUnique_eq_subst_nthSeries_of_sub_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -265,7 +270,7 @@ theorem isNilpotent_tbar [Module.Finite k (A ⧸ I)] (l : Fin n) : IsNilpotent (
 
 theorem hasSubst_C_tbar [Module.Finite k (A ⧸ I)] {τ : Type*} :
     HasSubst (fun l => (C (tbar I l) : MvPowerSeries τ (A ⧸ I))) :=
-  hasSubst_of_constantCoeff_nilpotent (fun l => by simpa using isNilpotent_tbar l)
+  hasSubst_of_constantCoeff_nilpotent (fun l => isNilpotent_tbar l)
 
 theorem algebraMap_quot (x : k) : algebraMap k (A ⧸ I) x = Ideal.Quotient.mk I (C x) := by
   rw [← Ideal.Quotient.mk_algebraMap, MvPowerSeries.algebraMap_apply]
@@ -431,8 +436,7 @@ theorem constantCoeff_torsorFam (i : Fin n) : constantCoeff (torsorFam F I i) = 
   show constantCoeff (substAlgHom (hasSubst_evFam I) (F.toPowerSeries i)) = _
   rw [coe_substAlgHom]
   have hC : HasSubst (fun s => (C (constantCoeff (evFam I s)) : B)) :=
-    hasSubst_of_constantCoeff_nilpotent (fun s => by
-      simpa using (hasSubst_evFam I).const_coeff s)
+    hasSubst_of_constantCoeff_nilpotent (fun s => (hasSubst_evFam I).const_coeff s)
   have h1 : constantCoeff (subst (evFam I) (F.toPowerSeries i)) =
       constantCoeff (subst (fun s => (C (constantCoeff (evFam I s)) : B)) (F.toPowerSeries i)) := by
     rw [constantCoeff_subst (hasSubst_evFam I), constantCoeff_subst hC]
@@ -523,8 +527,7 @@ def combo {r : ℕ} (Ψ : Fin r → B) : (Fin r → A) →ₗ[A] B :=
 omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
 theorem combo_apply {r : ℕ} (Ψ : Fin r → B) (c : Fin r → A) :
     combo I Ψ c = ∑ j, map (algebraMap k (A ⧸ I)) (c j) * Ψ j := by
-  simp only [combo, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smulRight_apply,
-    LinearMap.proj_apply]
+  simp only [combo, LinearMap.coe_sum, Finset.sum_apply, LinearMap.proj_apply]
   rfl
 
 theorem combo_surjective {r : ℕ} (Ψ : Fin r → B)

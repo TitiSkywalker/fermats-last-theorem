@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_nonempty_linearEquiv_self_of_natCard_eq_pow_four
 
 set_option autoImplicit false
@@ -20,19 +26,19 @@ def w (ℓ : ℕ) : Matrix (Fin 2) (Fin 2) (ZMod ℓ) := !![0, 1; 1, 0]
 theorem e_add_f : e ℓ + f ℓ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [e, f]
 theorem e_mul_e : e ℓ * e ℓ = e ℓ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, Matrix.mul_apply]
 theorem f_mul_e : f ℓ * e ℓ = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e, f, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [e, f, Matrix.mul_apply]
 theorem w_mul_w : w ℓ * w ℓ = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [w, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [w, Matrix.mul_apply]
 theorem w_mul_e : w ℓ * e ℓ = f ℓ * w ℓ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [w, e, f, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [w, e, f, Matrix.mul_apply]
 theorem e_mul_w : e ℓ * w ℓ = w ℓ * f ℓ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [w, e, f, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [w, e, f, Matrix.mul_apply]
 
 theorem decomp (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) :
     X = X 0 0 • e ℓ + X 0 1 • (e ℓ * w ℓ) + X 1 0 • (w ℓ * e ℓ) + X 1 1 • f ℓ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [w, e, f, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [w, e, f, Fin.sum_univ_two]
 
 theorem card_R [Fact ℓ.Prime] : Nat.card (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) = ℓ ^ 4 := by
   haveI : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
@@ -155,11 +161,11 @@ theorem eq_zero_of_smul_gen_eq_zero [Fact ℓ.Prime] {v₁ v₂ : V} (hv₁ : e 
   simp only [add_smul, smul_add, smul_matrix_smul, hv₁, a2, a3, a4, b1, b2, b3, b4, sc_zero, add_zero, zero_add] at h0
 
   have he := congrArg (fun t => e ℓ • t) h0
-  simp only [smul_add, smul_zero, X_sc, hv₁, hv₂, e_w_of_e V hv₁, e_w_of_e V hv₂, sc_zero, add_zero, zero_add] at he
+  simp only [smul_add, smul_zero, X_sc, hv₁, hv₂, e_w_of_e V hv₁, e_w_of_e V hv₂, sc_zero, add_zero] at he
   obtain ⟨ha, hb⟩ := hind _ _ he
 
   have hf := congrArg (fun t => w ℓ • (f ℓ • t)) h0
-  simp only [smul_add, smul_zero, X_sc, a4, f_of_e V hv₂, b4, f_w_of_e V hv₁, w_w, sc_zero, add_zero, zero_add] at hf
+  simp only [smul_add, smul_zero, X_sc, a4, f_of_e V hv₂, b4, f_w_of_e V hv₁, w_w, sc_zero, zero_add] at hf
   obtain ⟨hc, hd⟩ := hind _ _ hf
   ext i j
   fin_cases i <;> fin_cases j <;> simp [ha, hb, hc, hd]
@@ -190,5 +196,4 @@ end ASM21.M2
 theorem solution
     (ℓ : ℕ) [Fact ℓ.Prime] (V : Type) [AddCommGroup V] [Module (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) V] [Finite V]
     (hV : Nat.card V = ℓ ^ 4) :
-    Nonempty (V ≃ₗ[Matrix (Fin 2) (Fin 2) (ZMod ℓ)] Matrix (Fin 2) (Fin 2) (ZMod ℓ)) := by
-  exact ASM21.M2.nonempty_linearEquiv ℓ V hV
+    Nonempty (V ≃ₗ[Matrix (Fin 2) (Fin 2) (ZMod ℓ)] Matrix (Fin 2) (Fin 2) (ZMod ℓ)) := ASM21.M2.nonempty_linearEquiv ℓ V hV

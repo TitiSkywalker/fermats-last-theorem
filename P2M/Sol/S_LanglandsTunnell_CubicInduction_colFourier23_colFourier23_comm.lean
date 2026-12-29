@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_colFourier23_colFourier23_comm
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ theorem solution
     · subst hka; simp [hab]
     · by_cases hkb : k = b
       · subst hkb; simp [hka]
-      · simp [hka, hkb]
+      · simp [hka]
   have hfa : ∀ (u : v.adicCompletion ℚ × v.adicCompletion ℚ) (i : Fin 2), setCol23 v X a u i b = X i b := by
     intro u i; rw [setCol23_apply, if_neg (Ne.symm hab)]
   have hfb : ∀ (u : v.adicCompletion ℚ × v.adicCompletion ℚ) (i : Fin 2), setCol23 v X b u i a = X i a := by

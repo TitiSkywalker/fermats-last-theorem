@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot_of_isPrimitiveRoot
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot_of_isPrimitiveRoot
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_monic_map_eq_prod_X_sub_C_qTwist_qExpand_jqModC_mul_X_sub_C
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -54,7 +58,7 @@ theorem solution
       Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries κ))
         (ModularCurve.qExpand κ (ℓ * e) (ModularCurve.qTwist ((1 : κˣ) ^ ℓ) (ModularCurve.jqModC κ))) := by
     refine Polynomial.ringHom_ext (fun n => ?_) ?_
-    · simp [hφ]
+    · simp
     · rw [one_pow, ModularCurve.qTwist_one_apply]
       simp [hφ, hjin]
   rw [Polynomial.map_map, hcomp,

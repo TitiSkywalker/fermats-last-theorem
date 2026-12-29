@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import Definitions.Def_ModularCurve_TatePoint
-import P2M.Util
-import P2M.Sol.S_ModularCurve_B3_goodModel_generic_spec
+module
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_B3_goodModel_generic_spec
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve.TatePoint
 theorem ModularCurve.B3.goodModel_generic_spec (j₀ : Qbar) (h0 : j₀ ≠ 0) (h1728 : j₀ ≠ 1728) :

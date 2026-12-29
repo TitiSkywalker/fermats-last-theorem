@@ -1,11 +1,16 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -45,7 +50,7 @@ theorem solution {K F : Type*} [Field K] [CharZero K] [Field F] [Algebra K F] [I
       simp only [Cardinal.mk_fintype, Fintype.card_fin, Nat.cast_one, Cardinal.lift_one]
       exact (Cardinal.lift_le_one_iff).mpr htrdeg_eq.le)
   have hrange : Set.range ![x] = ({x} : Set F) := by
-    simp [Set.range_unique]
+    simp
   haveI hxalg : Algebra.IsAlgebraic (IntermediateField.adjoin K ({x} : Set F)) F :=
     hrange ▸ hxbasis.isAlgebraic_field
 

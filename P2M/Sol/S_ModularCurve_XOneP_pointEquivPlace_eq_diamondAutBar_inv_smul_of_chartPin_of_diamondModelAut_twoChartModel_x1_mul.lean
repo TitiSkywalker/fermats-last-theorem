@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_eq_smul_pointEquivPlace_of_fromSpecStalk_comp_eq_of_apply_closedPoint_eq
-import Theorems.Thm_ModularCurve_XOneP_exists_algEquiv_tensor_chartAlgFin_chartRing_and_chartAlgInf_x1FunctionFieldBar_twoChartModel_x1_mul
-import Theorems.Thm_ModularCurve_transcendental_and_finiteDimensional_adjoin_laurentBaseChange_qExpFunctionFieldC_of_coe_eq_jqModC
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_eq_smul_pointEquivPlace_of_fromSpecStalk_comp_eq_of_apply_closedPoint_eq
+public import Theorems.Thm_ModularCurve_XOneP_exists_algEquiv_tensor_chartAlgFin_chartRing_and_chartAlgInf_x1FunctionFieldBar_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_transcendental_and_finiteDimensional_adjoin_laurentBaseChange_qExpFunctionFieldC_of_coe_eq_jqModC
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_pointEquivPlace_eq_diamondAutBar_inv_smul_of_chartPin_of_diamondModelAut_twoChartModel_x1_mul
 attribute [-instance] AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase AlgebraicCurve.TwoChartIntegralModel.polynomialToChartFin_X AlgebraicCurve.TwoChartIntegralModel.coe_chartBaseChange AlgebraicCurve.TwoChartIntegralModel.polynomialToChartInf_X AlgebraicCurve.TwoChartIntegralModel.ιFin_toBase AlgebraicCurve.TwoChartIntegralModel.ιFin_toBase_assoc AlgebraicCurve.TwoChartIntegralModel.coe_jChartFin AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase_assoc AlgebraicCurve.TwoChartIntegralModel.coe_jInvChartInf GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qExpandAlgHomC_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
@@ -75,7 +77,7 @@ theorem appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply]
+  simp only
   rfl
 
 end ExportTools
@@ -326,7 +328,7 @@ theorem solution
   have hpt : x'.1 ≫ eη = x.1 ≫ eη ≫ W := by
     apply pullback.hom_ext
     · simp only [Category.assoc, hW_fst]
-      simpa only [Category.assoc] using h
+      simpa only using h
     · simp only [Category.assoc, hW_snd]
       rw [heη, x'.2, x.2]
   have hx' : x'.1 = x.1 ≫ Wt := by
@@ -350,7 +352,7 @@ theorem solution
       Transcendental Qb jb ∧
       FiniteDimensional ↥(IntermediateField.adjoin Qb ({jb} : Set ↥(ModularCurve.x1FunctionFieldBar (M * p)))) ↥(ModularCurve.x1FunctionFieldBar (M * p)) :=
     ModularCurve.transcendental_and_finiteDimensional_adjoin_laurentBaseChange_qExpFunctionFieldC_of_coe_eq_jqModC
-      Qb (CongruenceSubgroup.Gamma1 (M * p)) (by rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T]) jb hjq
+      Qb (CongruenceSubgroup.Gamma1 (M * p)) (by rw [CongruenceSubgroup.Gamma1_mem]; simp) jb hjq
   haveI hjb0 : Fact (jb ≠ 0) := ⟨fun h0 => htrans (by rw [h0]; exact isAlgebraic_zero)⟩
   haveI := hfd
   obtain ⟨⟨eFin, hFin⟩, -⟩ :=
@@ -431,7 +433,7 @@ theorem solution
       rintro v ⟨z, -, rfl⟩
       refine ⟨(Spec.map (CommRingCat.ofHom ρ.toRingHom)).base z, trivial, ?_⟩
       have := congrArg (fun f => f.base z) hwρ
-      simpa using this.symm
+      exact this.symm
     have key := e3_ffMap_germ_of_eq Wt g₂ (g₂ ≫ w) hWt_g₂.symm V hηV
       (show genericPoint Mη.C ∈ (g₂ ≫ w) ⁻¹ᵁ V from hle hηV) (sec b)
     rw [key]

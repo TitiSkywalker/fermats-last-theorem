@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_ResidualGaloisRep_finite_of_isLocallyFlatCocycleAd_zero
-import Theorems.Thm_ResidualGaloisRep_exists_finiteFlat_padicInt_model_of_isLocallyFlatCocycleAd
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_quotient_of_equivariant_surjection
-import Theorems.Thm_PadicInt_exists_etale_algebra_algHom_equiv_zmod
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale
-import Theorems.Thm_ResidualGaloisRep_exists_cocycle_smul_one_surjective_pi_dualLiftModuleActAd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Theorems.Thm_ResidualGaloisRep_finite_of_isLocallyFlatCocycleAd_zero
+public import Theorems.Thm_ResidualGaloisRep_exists_finiteFlat_padicInt_model_of_isLocallyFlatCocycleAd
+public import Theorems.Thm_PadicInt_exists_etale_algebra_algHom_equiv_zmod
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_padicInt_model_pi_algHom_of_etale
+public import Theorems.Thm_ResidualGaloisRep_exists_cocycle_smul_one_surjective_pi_dualLiftModuleActAd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_isLocallyFlatCocycleAd_smul_one
 attribute [-instance] GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule instIsScalarTowerTensorProduct_definitions ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff ExtCitation.LocalLevel.coe_smul_OO
@@ -170,7 +173,7 @@ theorem solution
     intro σ τ y
     rw [act_def, act_def, act_def, hdl, hdl, hdl, hRmul, toLoc_mul, ha_mul]
     ext
-    · simp [Module.End.mul_apply]
+    · simp
     · simp only [Module.End.mul_apply, map_add, map_smul, add_smul, smul_add]
       abel
   have h0 : ∀ σ, act σ 0 = 0 := by

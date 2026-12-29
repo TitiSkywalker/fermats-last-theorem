@@ -1,22 +1,25 @@
-import Definitions.Def_ExtCitation_AdmissibleExtension_v2
-import Definitions.Def_ExtCitation_CyclotomicUnits
-import Definitions.Def_ExtCitation_AdmissibleExtension
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import P2M.Util
+module
+public import Definitions.Def_ExtCitation_AdmissibleExtension_v2
+public import Definitions.Def_ExtCitation_CyclotomicUnits
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_extVanishingCts_of_e2ClassGroup_and_e2Units
 
 section PART_R1B_MASCHKE_aux4
@@ -2056,7 +2059,7 @@ private theorem units_tail
   refine ⟨Additive.toMul y, ?_⟩
   have hy' := congrArg Additive.toMul hy
   rw [toMul_nsmul] at hy'
-  simpa using hy'.symm
+  exact hy'.symm
 
 end ExtCitation.KumTail
 p2m_reactivate "P2MW.S_ExtCitation_extVanishingCts_of_e2ClassGroup_and_e2Units.ExtCitation P2MW.S_ExtCitation_extVanishingCts_of_e2ClassGroup_and_e2Units.ExtCitation.KumFinite"
@@ -2187,7 +2190,7 @@ private theorem he2_of_field (b : 𝓞 (CyclotomicField p ℚ)) (d : (ZMod p)ˣ)
 
   have hσ : algebraMap (𝓞 C) C (clRingAction p C d b) =
       (cycloGalEquiv p C).symm d (algebraMap (𝓞 C) C b) := by
-    simp [clRingAction, galRestrictionDatum_apply, algebraMap_galRestrict_apply]
+    simp [clRingAction, algebraMap_galRestrict_apply]
   rw [RingOfIntegers.coe_eq_algebraMap] at h
   have hc₂K : algebraMap (𝓞 C) C c₂ ≠ 0 := (map_ne_zero_iff _ hinj).mpr hc₂'
   rw [map_mul, map_mul, map_pow, map_pow, map_pow, hσ, h, div_pow, mul_assoc,

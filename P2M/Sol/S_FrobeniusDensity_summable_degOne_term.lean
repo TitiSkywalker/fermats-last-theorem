@@ -1,7 +1,11 @@
-import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
-import Theorems.Thm_FrobeniusDensity_primeSum_eq_degOneSum_add
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
+public import Theorems.Thm_FrobeniusDensity_primeSum_eq_degOneSum_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_summable_degOne_term
 
 set_option autoImplicit false
@@ -19,7 +23,7 @@ private lemma primeSum_le_idealSum (s : ℝ) : primeSum K s ≤ idealSum K s := 
   have hinj : Function.Injective
       (fun v : HeightOneSpectrum (𝓞 K) =>
         (⟨v.asIdeal, v.ne_bot⟩ : {I : Ideal (𝓞 K) // I ≠ ⊥})) :=
-    fun v w h => HeightOneSpectrum.ext (by simpa using congrArg Subtype.val h)
+    fun v w h => HeightOneSpectrum.ext (congrArg Subtype.val h)
   exact ENNReal.tsum_comp_le_tsum_of_injective hinj fun I => normRpow K s I.1
 
 private lemma degOneSum_ne_top (S₀ : Finset ℕ) {s : ℝ} (hs : 1 < s) : degOneSum K S₀ s ≠ ⊤ := by

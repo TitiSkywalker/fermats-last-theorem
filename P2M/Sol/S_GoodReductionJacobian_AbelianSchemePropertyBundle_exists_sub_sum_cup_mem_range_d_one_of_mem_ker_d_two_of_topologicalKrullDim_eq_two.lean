@@ -1,22 +1,26 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_gradedMonoid_cls_cup_unit
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_algHom_cls_eq_cls_unitPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_kunneth_injective_of_cls_unitPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cls_mul_comm_graded
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_d_eq_unitPullback_mul_sub_fst_sub_snd_of_d_one_eq_zero
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_refinement_pullback_fst_snd_of_isSeparated
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_subsingleton_HSucc_unit_of_le
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinrank_unit_zero_eq_one
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinite_unit_and_eulerChar_unit_eq_zero
-import Theorems.Thm_SetLike_GradedMonoid_exists_forall_mem_two_eq_smul_mul_of_finrank_two_add_one_eq_of_kunneth_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_gradedMonoid_cls_cup_unit
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_algHom_cls_eq_cls_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_kunneth_injective_of_cls_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cls_mul_comm_graded
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_d_eq_unitPullback_mul_sub_fst_sub_snd_of_d_one_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_refinement_pullback_fst_snd_of_isSeparated
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_subsingleton_HSucc_unit_of_le
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinrank_unit_zero_eq_one
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinite_unit_and_eulerChar_unit_eq_zero
+public import Theorems.Thm_SetLike_GradedMonoid_exists_forall_mem_two_eq_smul_mul_of_finrank_two_add_one_eq_of_kunneth_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_sub_sum_cup_mem_range_d_one_of_mem_ker_d_two_of_topologicalKrullDim_eq_two
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableOSub DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I CochainCx.Bounded.abGrp CochainCx.Bounded.modR AlgebraicGeometry.Scheme.OrderedOpenFamily.instFintype AlgebraicGeometry.Scheme.OrderedOpenFamily.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedOpenFamily.instLinearOrder AlgebraicGeometry.Scheme.OrderedOpenFamily.instFintypeIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory
 attribute [-instance] SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
@@ -80,7 +84,7 @@ theorem solution
     exact Module.finrank_zero_of_subsingleton
   have hcard : 3 ≤ Fintype.card 𝒦.ι := by
     obtain ⟨s⟩ := not_isEmpty_iff.mp hI
-    simpa using Fintype.card_le_of_injective s.1 s.2.injective
+    exact Fintype.card_le_of_injective s.1 s.2.injective
   have hsum : (OModulePresheaf.unit f).eulerChar 𝒦 =
       ((OModulePresheaf.unit f).cechFinrank 𝒦 0 : ℤ) - ((OModulePresheaf.unit f).cechFinrank 𝒦 1 : ℤ) + ((OModulePresheaf.unit f).cechFinrank 𝒦 2 : ℤ) := by
     rw [OModulePresheaf.eulerChar_def]
@@ -149,7 +153,7 @@ theorem solution
       (LinearMap.range ((OModulePresheaf.unit f).d 𝒦 n)).comap (LinearMap.ker ((OModulePresheaf.unit f).d 𝒦 (n + 1))).subtype := by
     intro n
     ext w
-    simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply]
+    simp only [LinearMap.mem_ker, Submodule.subtype_apply]
     exact hs n w
   have eA : ∀ n : ℕ, (OModulePresheaf.unit f).HSucc 𝒦 n ≃ₗ[k] ↥(𝒜 (n + 1)) := fun n =>
     (Submodule.quotEquivOfEq _ _ (hkerEq n).symm).trans
@@ -161,7 +165,7 @@ theorem solution
     haveI := GoodReductionJacobian.AbelianSchemePropertyBundle.subsingleton_HSucc_unit_of_le k f hA 2 𝒦 2 le_rfl
     have hw : (Submodule.Quotient.mk w : (OModulePresheaf.unit f).HSucc 𝒦 2) = 0 := Subsingleton.elim _ _
     rw [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap] at hw
-    simpa using (hs 2 w).2 hw
+    exact (hs 2 w).2 hw
   haveI : Module.Finite k ↥(𝒜 2) := by
     haveI := hfin.2 1
     exact Module.Finite.equiv (eA 1)

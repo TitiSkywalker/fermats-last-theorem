@@ -1,13 +1,15 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_AtkinLehner
-import Theorems.Thm_ModularCurve_order_qExpand
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin_pair
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Theorems.Thm_ModularCurve_order_qExpand
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin_pair
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_slot_ord_of_algHom_laurentBaseChange
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 

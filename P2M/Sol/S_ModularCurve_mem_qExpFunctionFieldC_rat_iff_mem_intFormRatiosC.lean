@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_qExpFunctionFieldC_rat_iff_mem_intFormRatiosC
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem intSeriesC_add (K : Type*) [Field K] (p p' : PowerSeries ℤ) :
   simp [intSeriesC]
 
 theorem intSeriesC_C (K : Type*) [Field K] (a : ℤ) : intSeriesC K (PowerSeries.C a) = HahnSeries.C (a : K) := by
-  simp [intSeriesC, PowerSeries.map_C, HahnSeries.ofPowerSeries_C]
+  simp [intSeriesC, HahnSeries.ofPowerSeries_C]
 
 include hΓ in
 

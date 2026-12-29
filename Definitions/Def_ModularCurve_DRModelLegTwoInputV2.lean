@@ -1,18 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRModelLegTwoInput
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRModelLegTwoInput
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

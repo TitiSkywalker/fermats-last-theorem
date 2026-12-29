@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_Ideal_mul_prod_sub_drinfeldForm_mem_pow_of_sub_mem_sq_of_natCast_mem
-import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
-import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_exists_natCast_eq_mul_prod_pow_sub_one_of_isAdicComplete
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_Associated_of_pow_eq_units_mul_pow
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_exists_ringEquiv_mvPowerSeries_quotient_drinfeldForm_of_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_Ideal_mul_prod_sub_drinfeldForm_mem_pow_of_sub_mem_sq_of_natCast_mem
+public import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+public import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_exists_natCast_eq_mul_prod_pow_sub_one_of_isAdicComplete
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import Theorems.Thm_Associated_of_pow_eq_units_mul_pow
+public import Theorems.Thm_IsRegularLocalRing_exists_ringEquiv_mvPowerSeries_quotient_drinfeldForm_of_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_exists_ringEquiv_mvPowerSeries_quotient_drinfeldForm_of_isRegularLocalRing_of_prime
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv MvFormalGroup.instIsCommOfFormalGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.mk.injEq MvFormalGroup.nthSeries_zero MvFormalGroup.Hom.mk.sizeOf_spec MvFormalGroup.Hom.mk.injEq MvFormalGroup.mk.sizeOf_spec MvFormalGroup.e3_one MvFormalGroup.e3_zero MvFormalGroup.e3_two MvFormalGroup.e2_one MvFormalGroup.e2_zero FormalGroup.LawHom.ofMvHom_series MvFormalGroup.e1_apply FormalGroup.LawHom.toMvHom_toPowerSeries
@@ -84,7 +88,7 @@ theorem chart
     have hq1 : q - 1 ≠ 0 := by
       have := (Fact.out : q.Prime).two_le
       omega
-    exact Associated.of_pow_eq_units_mul_pow (ι ϖ) Fd (q - 1) hq1 hunit.unit (by simpa using hpow)
+    exact Associated.of_pow_eq_units_mul_pow (ι ϖ) Fd (q - 1) hq1 hunit.unit (hpow)
 
   have hπF : g (σ ϖ) = ((w⁻¹ : Rˣ) : R) * Fd := by
     have : ι ϖ = g (σ ϖ) := by rw [← RingHom.comp_apply, hgσ]
@@ -103,7 +107,7 @@ theorem chart
       simpa [Finset.prod_const, ZMod.card] using this
     have : x₀ * ∏ c : ZMod q, P c ∈ maximalIdeal R ^ (1 + q) := by
       rw [pow_add]; exact Ideal.mul_mem_mul (by simpa using hx₀) h1
-    simpa [hFd, add_comm] using this
+    simpa [add_comm] using this
   have hqmem : ((q : ℕ) : R) ∈ maximalIdeal R := by
     have hq1 : q - 1 ≠ 0 := by
       have := (Fact.out : q.Prime).two_le

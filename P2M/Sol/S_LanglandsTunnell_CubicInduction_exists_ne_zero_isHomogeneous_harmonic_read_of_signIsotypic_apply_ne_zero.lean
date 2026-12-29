@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_det_pow_mul_columnRealisation_mem_of_finiteDimensional_of_orthogonalRightStable
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_det_pow_mul_columnRealisation_mem_of_finiteDimensional_of_orthogonalRightStable
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_ne_zero_isHomogeneous_harmonic_read_of_signIsotypic_apply_ne_zero
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem colOrth_iff (o : Matrix (Fin 3) (Fin 3) ℝ) : ColOrth o ↔ o.transpose
   · intro h
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa [Matrix.transpose_apply] using h i j
+    simpa using h i j
   · intro h i j
     have := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M i j) h
     simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
@@ -343,7 +348,7 @@ theorem rotD_mem_W {G₀ : Fn} [FiniteDimensional ℂ (W G₀)] {G : Fn} (hG : G
     have : F t = (((t - 0)⁻¹ : ℝ) : ℂ) • ((fun g => G (g * WhittakerBlock.archRealLift3 (Matrix.of (rotArr c₁ c₂ t)))) -
         fun g => G (g * WhittakerBlock.archRealLift3 (Matrix.of (rotArr c₁ c₂ 0)))) := by
       funext g
-      simp only [F, Pi.smul_apply, Pi.sub_apply, Complex.real_smul, smul_eq_mul]
+      simp only [F, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
       rfl
     rw [this]
     exact h3

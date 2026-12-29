@@ -1,12 +1,15 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_EisensteinGeneral_Unfolding_whittakerCoefficient_bruhatSeries_eq_of_isInducedSection
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+public import P2M.Sol.S_EisensteinGeneral_Unfolding_whittakerCoefficient_bruhatSeries_eq_of_isInducedSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_finset_forall_norm_appLE_sub_lt_imp_false_of_ne_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

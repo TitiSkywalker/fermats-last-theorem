@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Subalgebra_eq_integralClosure_of_etale_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

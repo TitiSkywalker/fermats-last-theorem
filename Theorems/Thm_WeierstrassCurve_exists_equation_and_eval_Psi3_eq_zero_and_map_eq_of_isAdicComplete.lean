@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_equation_and_eval_Psi3_eq_zero_and_map_eq_of_isAdicComplete
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_equation_and_eval_Psi3_eq_zero_and_map_eq_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.exists_equation_and_eval_Psi3_eq_zero_and_map_eq_of_isAdicComplete
     {R S : Type*} [CommRing R] [CommRing S] (ρ : R →+* S) (hρ : Function.Surjective ρ)

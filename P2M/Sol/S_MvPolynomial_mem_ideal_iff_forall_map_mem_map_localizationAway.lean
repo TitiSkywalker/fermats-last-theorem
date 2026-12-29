@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_mem_ideal_iff_forall_map_mem_map_localizationAway
 
 set_option autoImplicit false
@@ -48,4 +54,4 @@ theorem solution
     apply Submodule.mem_of_span_eq_top_of_smul_pow_mem I _ hs f
     rintro ⟨_, ⟨_, ⟨i, rfl⟩, rfl⟩⟩
     obtain ⟨n, hn⟩ := P3LocalMem.exists_pow_C_mul_mem (r i) I f (H i)
-    exact ⟨n, by simpa [smul_eq_mul] using hn⟩
+    exact ⟨n, by simpa using hn⟩

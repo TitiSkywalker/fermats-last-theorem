@@ -1,9 +1,14 @@
-import Definitions.Def_MvPolynomial_LogMahlerMeasure
-import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
-import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
-import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
-import Theorems.Thm_MvPolynomial_logMahlerMeasure_eq_mul_integral_logMahlerMeasure_map_finSuccEquiv
-import P2M.Util
+module
+public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
+public import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
+public import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
+public import Theorems.Thm_MvPolynomial_logMahlerMeasure_eq_mul_integral_logMahlerMeasure_map_finSuccEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_log_norm_coeff_le_logMahlerMeasure_add
 
 open MeasureTheory Real
@@ -31,7 +36,7 @@ theorem torusMeasure_univ : torusMeasure n Set.univ = ENNReal.ofReal (2 * π) ^ 
   simp
 
 theorem torusMeasure_real_univ : (torusMeasure n).real Set.univ = (2 * π) ^ n := by
-  simp [Measure.real, torusMeasure_univ, ENNReal.toReal_pow, ENNReal.toReal_ofReal Real.pi_pos.le]
+  simp [Measure.real, torusMeasure_univ, ENNReal.toReal_ofReal Real.pi_pos.le]
 
 theorem logMahlerMeasure_eq_mul_integral_torusMeasure (P : MvPolynomial (Fin n) ℂ) :
     P.logMahlerMeasure =
@@ -53,7 +58,7 @@ theorem eval_circleMap_cons (P : MvPolynomial (Fin (n + 1)) ℂ) (x : ℝ) (θ' 
 
 theorem coeff_torusFiber (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) (k : ℕ) :
     (torusFiber P θ').coeff k = eval (fun i ↦ circleMap 0 1 (θ' i)) ((finSuccEquiv ℂ n P).coeff k) := by
-  simp [torusFiber, Polynomial.coeff_map]
+  simp [torusFiber]
 
 theorem natDegree_torusFiber_le (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) :
     (torusFiber P θ').natDegree ≤ P.degreeOf 0 :=

@@ -1,8 +1,14 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0UnitsChar
-import Definitions.Def_IharaIota
-import P2M.Util
-import P2M.Sol.S_HeckeEis_heckeOperatorHom_eq_of_kernelPair
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0UnitsChar
+public import Definitions.Def_IharaIota
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_heckeOperatorHom_eq_of_kernelPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem HeckeEis.heckeOperatorHom_eq_of_kernelPair

@@ -1,18 +1,24 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Localization.Free
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Finiteness.Descent
-import Mathlib.RingTheory.Localization.Algebra
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.IsTensorProduct
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Localization.Free
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Finiteness.Descent
+public import Mathlib.RingTheory.Localization.Algebra
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.Algebra.Category.Ring.Constructions
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+public import Mathlib.RingTheory.IsTensorProduct
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isInvertible_of_isInvertible_comap
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem Ideal.eq_bot_or_exists_span_singleton_nonZeroDivisor_of_free (I : Ideal 
     have : Subsingleton I := b.repr.toEquiv.subsingleton
     rw [Submodule.eq_bot_iff]
     intro x hx
-    simpa using congr_arg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : I) 0)
+    exact congr_arg Subtype.val (Subsingleton.elim (⟨x, hx⟩ : I) 0)
   · right
 
     have key : ∀ i', i' = i := by
@@ -59,11 +65,11 @@ theorem Ideal.eq_bot_or_exists_span_singleton_nonZeroDivisor_of_free (I : Ideal 
         simp [mul_comm]
       have := congr_arg (fun v ↦ b.repr v i) h0
       simp [h] at this
-      exact b.ne_zero i' (by simpa using this)
+      exact b.ne_zero i' (this)
     refine ⟨(b i : R), ?_, ?_⟩
     · rw [mem_nonZeroDivisors_iff_right]
       intro z hz
-      have h0 : z • (b i) = (0 : I) := Subtype.ext (by simpa using hz)
+      have h0 : z • (b i) = (0 : I) := Subtype.ext (hz)
       simpa using congr_arg (fun v ↦ b.repr v i) h0
     · apply le_antisymm
       · intro x hx
@@ -80,7 +86,7 @@ theorem Ideal.eq_bot_or_exists_span_singleton_nonZeroDivisor_of_free (I : Ideal 
         rw [hrange, Submodule.mem_span_singleton] at hmem
         obtain ⟨c, hc⟩ := hmem
         rw [Ideal.mem_span_singleton']
-        exact ⟨c, by simpa using congr_arg Subtype.val hc⟩
+        exact ⟨c, congr_arg Subtype.val hc⟩
       · rw [Ideal.span_singleton_le_iff_mem]
         exact (b i).2
 
@@ -224,8 +230,7 @@ theorem Ideal.free_map_of_free_localizedModule (J : Ideal A) (r : A)
   obtain ⟨c, t, rfl⟩ := IsLocalization.exists_mk'_eq (.powers r) c
   apply ((Module.End.isUnit_iff _).mp
     (IsLocalizedModule.map_units (Algebra.idealMap Aᵣ J) t)).1
-  simp only [e, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
-    Module.algebraMap_end_apply, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_coe,
+  simp only [e, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, Module.algebraMap_end_apply, AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_coe,
     IsLocalization.algEquiv_apply, IsLocalization.map_id_mk']
   simp only [← map_smul, ← smul_assoc, IsLocalization.smul_mk'_self, algebraMap_smul]
 
@@ -395,7 +400,7 @@ theorem ker_algebraMap_eq_map_ker
   have h1 : algebraMap B P = e.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := C)).toRingHom := by
     ext b
-    simp [e]
+    simp
   rw [h1, RingHom.ker_comp_of_injective _ e.toRingEquiv.injective]
 
   let g : R →ₐ[R] C := Algebra.ofId R C
@@ -403,7 +408,7 @@ theorem ker_algebraMap_eq_map_ker
       (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom.comp
         (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := R)).toRingHom := by
     ext b
-    simp [g]
+    simp
   have h3 : RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom =
       (RingHom.ker (algebraMap R C)).map
         (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := R)).toRingHom := by
@@ -484,14 +489,14 @@ theorem ideal_comap_of_le (I : X.IdealSheafData) (f : Y ⟶ X) (U : X.affineOpen
   rw [← comap_comp, Scheme.Hom.resLE_comp_ι, comap_comp,
     ideal_comap_of_isOpenImmersion (I.comap f) (V : Y.Opens).ι,
     ideal_comap_of_isOpenImmersion I (U : X.Opens).ι] at h
-  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv, Scheme.Hom.appTop,
+  simp only [Scheme.Opens.ι_appIso, Scheme.Hom.appTop,
     Scheme.Hom.resLE_app_top] at h
   erw [CommRingCat.hom_id, Ideal.comap_id] at h
   erw [CommRingCat.hom_id, Ideal.comap_id] at h
   convert h using 2
   all_goals try rfl
   congr 1
-  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, eqToHom_op, Scheme.Hom.appLE_map,
+  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, Scheme.Hom.appLE_map,
     Scheme.Hom.map_appLE]
 
 private theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isAffineHom (I : X.IdealSheafData) (f : Y ⟶ X) [IsAffineHom f]

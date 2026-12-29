@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_cupCochain_mem_levelCocyclesS2_and_theta1_eq_localInv_locRes2S
 
 set_option autoImplicit false
@@ -119,7 +123,7 @@ lemma isLevelConstant₁_pull {S : Finset Nat.Primes} (f : cocycles₁ A) (hf : 
 
 lemma map_H1π (f : cocycles₁ A) :
     (map r (𝟙 (Rep.res r A)) 1).hom ((H1π A).hom f) = (H1π (Rep.res r A)).hom (pull r A f) := by
-  simp [pull]
+  simp
 
 end Loc
 
@@ -185,7 +189,7 @@ theorem locRes₂S_cup_eq_zero
   funext ⟨s, t⟩
   have hfs : f (r s) = M.ρ (r s) m - m := by
     have := congr_fun hm s
-    simpa [d₀₁_hom_apply] using this.symm
+    simpa using this.symm
   have hev : ev M (M.ρ (r s) m) ((M.dualTwist (cycloChar p)).ρ (r s) (g (r t)))
       = (ofChar (k := ZMod p) (cycloChar p)).ρ (r s) (ev M m (g (r t))) :=
     isEquivariantBilinear_eval M (r s) m (g (r t))

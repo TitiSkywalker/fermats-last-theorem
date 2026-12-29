@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_isAdmissibleTwist_mul_comp_idelicNorm_of_isFiniteOrderHeckeChar
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ theorem norm_apply_eq_one_of_isOfFinOrder' {G : Type} [Group G] (χ : G →* ℂ
   obtain ⟨n, hn, hχn⟩ := hχ.exists_pow_eq_one
   have h1 : ((χ x : ℂˣ) : ℂ) ^ n = 1 := by
     have := congrArg (fun f : G →* ℂˣ => ((f x : ℂˣ) : ℂ)) hχn
-    simpa using this
+    exact this
   have h2 : ‖((χ x : ℂˣ) : ℂ)‖ ^ n = 1 := by rw [← norm_pow, h1, norm_one]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn.ne').mp h2
 

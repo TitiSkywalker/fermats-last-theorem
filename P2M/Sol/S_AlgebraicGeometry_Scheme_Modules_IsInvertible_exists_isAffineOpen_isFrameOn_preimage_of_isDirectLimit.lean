@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isAffineOpen_isFrameOn_preimage_of_isDirectLimit
 
 set_option autoImplicit false

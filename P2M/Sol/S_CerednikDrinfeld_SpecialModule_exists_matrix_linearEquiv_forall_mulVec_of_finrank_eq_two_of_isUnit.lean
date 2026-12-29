@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
 
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_linearMap_matrix_span_eq_top_forall_exists_algHom_of_isAlgClosed
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_trace_eq_intCast_of_add_star_eq_of_finrank_eq_two
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_trace_eq_intCast_of_add_star_eq_of_finrank_eq_two_of_charZero
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_Module_End_exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_linearMap_matrix_span_eq_top_forall_exists_algHom_of_isAlgClosed
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_trace_eq_intCast_of_add_star_eq_of_finrank_eq_two
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_trace_eq_intCast_of_add_star_eq_of_finrank_eq_two_of_charZero
+public import Theorems.Thm_Module_End_exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialModule_exists_matrix_linearEquiv_forall_mulVec_of_finrank_eq_two_of_isUnit
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -107,7 +110,7 @@ theorem solution
     rw [hi, hj, hk'] at hR
     have hpos : (0 : ℚ) < (q : ℚ) * (q' : ℚ) := by
       have := (Fact.out : q.Prime).pos; have := (Fact.out : q'.Prime).pos; positivity
-    nlinarith [sq_nonneg ((μ : ℍ[ℚ, a, b]).re)]
+    linarith [sq_nonneg ((μ : ℍ[ℚ, a, b]).re)]
   have hμsum : (μ : ℍ[ℚ, a, b]) + Star.star (μ : ℍ[ℚ, a, b]) = (((0 : ℤ) : ℚ) : ℍ[ℚ, a, b]) := by
     rw [QuaternionAlgebra.add_star_eq_coe_trd, QuaternionAlgebra.trd, hre]; simp
   have htrμ : (φ μ).trace = 0 := by have h := htr μ 0 hμsum; simpa using h
@@ -125,7 +128,7 @@ theorem solution
   have hMM : φ μ * φ μ = (((-(q * q' : ℤ)) : ℤ) : k) • (1 : Matrix (Fin 2) (Fin 2) k) := by
     rw [← hφmul μ μ hμμ, ← hφz, hel]
   have h00 := congrFun (congrFun hMM 0) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at h00
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.one_apply_eq, mul_one] at h00
   have htr2 := htrμ
   rw [Matrix.trace_fin_two] at htr2
   have hdet : (φ μ).det = ((q * q' : ℕ) : k) := by
@@ -147,7 +150,7 @@ theorem solution
       have hel : (⟨Star.star (x : ℍ[ℚ, a, b]), hbar_mem⟩ : ↥Λ) = t • ⟨1, hO.one_mem⟩ - x := Subtype.ext hbar
       rw [hel, map_sub, hφz, Matrix.adjugate_fin_two]
       rw [Matrix.trace_fin_two] at htrx
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply] <;> linear_combination (-1 : k) * htrx
+      ext i j; fin_cases i <;> fin_cases j <;> simp <;> linear_combination (-1 : k) * htrx
     have h1 : φ μ * φ (star x) = (φ x).adjugate * φ μ := by
       rw [← hφxb, ← hφmul μ (star x) (hO.mul_mem μ.2 (star x).2), ← hφmul _ μ (hO.mul_mem hbar_mem μ.2)]
       congr 1; exact Subtype.ext (hstar x)

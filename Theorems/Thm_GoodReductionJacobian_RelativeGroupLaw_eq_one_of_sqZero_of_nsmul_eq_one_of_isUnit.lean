@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_sqZero_of_nsmul_eq_one_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

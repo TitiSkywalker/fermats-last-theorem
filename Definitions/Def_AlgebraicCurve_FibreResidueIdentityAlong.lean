@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_transitionStable_family_read_of_actStable_signIsotypic
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_exists_transitionStable_family_read_of_actStable_signIsotypic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

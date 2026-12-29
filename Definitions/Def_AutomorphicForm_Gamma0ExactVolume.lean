@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FundamentalDomainExactVolume
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FundamentalDomainExactVolume
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set ModularGroup UpperHalfPlane CongruenceSubgroup
 open scoped MatrixGroups Pointwise ENNReal Modular
@@ -19,7 +25,7 @@ theorem volume_re_eq_zero (c : ℝ) : volume {z : ℂ | z.re = c} = 0 := by
   have hset : {z : ℂ | z.re = c} =
       Complex.measurableEquivRealProd ⁻¹' ({c} ×ˢ (Set.univ : Set ℝ)) := by
     ext z
-    simp [Set.mem_prod]
+    simp
   rw [hset, Complex.volume_preserving_equiv_real_prod.measure_preimage
     (((measurableSet_singleton c).prod MeasurableSet.univ).nullMeasurableSet)]
   rw [show (volume : Measure (ℝ × ℝ)) = (volume : Measure ℝ).prod volume from rfl,
@@ -44,8 +50,8 @@ theorem volume_fd_diff_fdo : volume (𝒟 \ 𝒟ᵒ) = 0 := by
     · right
       have : |z.re| = 1 / 2 := le_antisymm hr hz
       rcases abs_eq (by norm_num : (0 : ℝ) ≤ 1 / 2) |>.mp this with h | h
-      · exact Or.inl (by simp only [Set.mem_setOf_eq, UpperHalfPlane.coe_re]; exact h)
-      · exact Or.inr (by simp only [Set.mem_setOf_eq, UpperHalfPlane.coe_re]; exact h)
+      · exact Or.inl (by simp only [Set.mem_setOf_eq]; exact h)
+      · exact Or.inr (by simp only [Set.mem_setOf_eq]; exact h)
   · refine measure_union_null volume_normSq_eq_one (measure_union_null ?_ ?_) <;>
       exact volume_re_eq_zero _
 

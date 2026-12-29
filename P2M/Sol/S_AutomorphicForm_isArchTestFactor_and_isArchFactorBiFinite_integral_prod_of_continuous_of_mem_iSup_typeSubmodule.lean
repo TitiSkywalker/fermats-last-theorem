@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_AutomorphicForm_exists_isRightEquivariant_comp_subtype_eq_of_injective
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_AutomorphicForm_exists_isRightEquivariant_comp_subtype_eq_of_injective
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchTestFactor_and_isArchFactorBiFinite_integral_prod_of_continuous_of_mem_iSup_typeSubmodule
 
 set_option autoImplicit false
@@ -132,7 +136,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
   have hrow : ∀ x y : K,
       ‖x * m 0 0 + y * m 1 0‖ ^ 2 + ‖x * m 0 1 + y * m 1 1‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
     have h := hm.2.2
-    simp only [Set.mem_iInter, Set.mem_setOf_eq] at h
+    simp only [Set.mem_iInter] at h
     exact h
   have hr0 : ‖m 0 0‖ ^ 2 + ‖m 0 1‖ ^ 2 = 1 := by
     have h := hrow 1 0
@@ -142,7 +146,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
     simpa using h
   have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ^ 2 + b ^ 2 = 1 → a ≤ 1 := by
     intro a b ha hb h
-    nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+    linarith [sq_nonneg b, sq_nonneg (a - 1)]
   fin_cases i <;> fin_cases j
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) hr0
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) (by rw [add_comm]; exact hr0)

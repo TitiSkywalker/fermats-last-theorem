@@ -1,49 +1,48 @@
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import Mathlib.RingTheory.Multiplicity
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.Tactic.LinearCombination
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.Algebra.Prime.Lemmas
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_LevelBaseRing
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_exists_ord_sub_pos_of_integral_affineBaseFin
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.Multiplicity
+public import Mathlib.RingTheory.Ideal.Span
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Mathlib.Algebra.Prime.Lemmas
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_LevelBaseRing
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_dedekindPsi_pos
+public import Theorems.Thm_ModularCurve_mem_integralCoeffs_of_integral_affineBaseFin
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_exists_ord_sub_pos_of_integral_affineBaseFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_twoComponentExhaustion_valuation_mul_lt_one_of_ord_sub_pos
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue
@@ -1396,7 +1395,7 @@ private theorem modular_equation (d p : ℕ) [NeZero d] [NeZero p] (hdp : d * p 
   simp only [map_zero] at h0
   rw [Polynomial.hom_eval₂, Polynomial.hom_eval₂] at h0
   rw [coe_gE, coe_gE, ← qExpand_qExpand, ringHom_int_eq ((coeffEmb E).comp ((qExpand ℚ d).comp evalAtJ))] at *
-  convert h0 using 2 <;> first | rfl | (congr 1; simp [evalAtJ])
+  convert h0 using 2 <;> first | rfl | (congr 1; simp)
 
 private theorem isIntegral_gE_mul {d p : ℕ} [NeZero d] [Fact p.Prime] (hdp : d * p ∣ M)
     (hd : IsIntegral (Rj ι A M) (gE M E d (dvd_of_mul_right_dvd hdp))) :

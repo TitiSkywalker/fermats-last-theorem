@@ -1,20 +1,17 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_FLT_SmoothVectors_isCompact_coe_gl2CongruenceSubgroup
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.Topology.Algebra.OpenSubgroup
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Theorems.Thm_FLT_SmoothVectors_isCompact_coe_gl2CongruenceSubgroup
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.Topology.Algebra.OpenSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_mem_span_fixed_gl2CongruenceSubgroup_of_fixedSubmodule_gl2CongruenceSubgroup_ne_bot
 
 set_option autoImplicit false
@@ -115,7 +112,7 @@ private theorem isOpen_padicK1 (p : ℕ) [Fact p.Prime] (n : ℕ) :
       ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j; rfl
   have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+    exact Subtype.ext (by simpa using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[p] ℚ_[p]) =
@@ -177,8 +174,7 @@ private theorem gl2Congr_le_padicK1 (p : ℕ) [Fact p.Prime] (n : ℕ) :
   have hBmap : B.map (algebraMap ℤ_[p] ℚ_[p]) =
       ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j; rfl
-  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[p] ℚ_[p]) =
@@ -328,7 +324,7 @@ private theorem aux_generator_smooth {M : ℕ} [NeZero M] {g : CuspForm (Congrue
     have hfun : ⇑(MulAut.conj g₀).toMonoidHom =
         ⇑((Homeomorph.mulRight g₀⁻¹).trans (Homeomorph.mulLeft g₀)) := by
       funext u
-      simp [MulAut.conj_apply, mul_assoc]
+      simp [mul_assoc]
     rw [hfun]
     exact ((Homeomorph.mulRight g₀⁻¹).trans (Homeomorph.mulLeft g₀)).isOpenMap _
       (isOpen_padicK1 q (M.factorization q))
@@ -380,7 +376,7 @@ private theorem coe_borelElem_self_zero (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ)
     (LocalNewvector.borelElem q u u 0 : Matrix (Fin 2) (Fin 2) ℚ_[q]) = Matrix.scalar (Fin 2) (u : ℚ_[q]) := by
   rw [LocalNewvector.coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem centralGL_eq_borelElem (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ) :
     LocalNewvector.centralGL q u = LocalNewvector.borelElem q u u 0 := by

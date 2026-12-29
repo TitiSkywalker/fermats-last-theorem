@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_exists_sq_eq_natCast_and_setOf_norm_nrd_le_one_eq_of_forall_isUnit_padic
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_exists_sq_eq_natCast_and_setOf_norm_nrd_le_one_eq_of_forall_isUnit_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

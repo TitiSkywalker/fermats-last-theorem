@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_exists_basis_gamma1_qCoeff_mem_range_ratCast
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularForm_exists_basis_gamma1_qCoeff_mem_range_ratCast
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_sum_smul_eq_of_isIntegralQExp_gamma1
 
 set_option autoImplicit false

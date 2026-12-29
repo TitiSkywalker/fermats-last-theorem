@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_LevelThreeModulus
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_LevelThreeModulus
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_of_levelThreeModulus_eq
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem vcY_negY {C : VariableChange F} {W V : WeierstrassCurve F} (h : C • W 
     vcY C x (V.toAffine.negY x y) = W.toAffine.negY (vcX C x) (vcY C x y) := by
   subst h
   have hu : (C.u : F) ≠ 0 := C.u.ne_zero
-  simp only [vcX, vcY, Affine.negY]
+  simp only [vcX, vcY]
   change (C.u : F) ^ 3 * (-y - (C • W).a₁ * x - (C • W).a₃) + (C.u : F) ^ 2 * C.s * x + C.t = _
   rw [variableChange_a₁, variableChange_a₃, Units.val_inv_eq_inv_val]
   change _ = -((C.u : F) ^ 3 * y + (C.u : F) ^ 2 * C.s * x + C.t) - W.a₁ * ((C.u : F) ^ 2 * x + C.r) - W.a₃

@@ -1,31 +1,32 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_DualIsogenyAPI
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_Polynomial_DeuringPolynomial
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_Polynomial_eval_zero_deuringPolynomial_map
-import Theorems.Thm_Polynomial_eval_one_deuringPolynomial_map
-import Theorems.Thm_Polynomial_natDegree_deuringPolynomial_map
-import Theorems.Thm_WeierstrassCurve_forall_nsmul_eq_zero_iff_hasseInvariant_eq_zero
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import Theorems.Thm_WeierstrassCurve_exists_isDefiniteRamifiedExactlyAt_isMaximalOrder_range_eq_rationalEndSubring
-import Theorems.Thm_QuaternionAlgebra_exists_isQuadraticDatum_of_sq_lt_four_mul_of_not_isSquare_padic
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_self_add_smul_eq_smul_of_natCast_mul
-import Theorems.Thm_AddMonoidHom_exists_isAddCyclic_natCard_eq_forall_apply_mem_of_apply_apply_eq_smul
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_isAddCyclic_ker_and_card_ker_eq_of_comp_self_add_smul_eq_smul
-import Theorems.Thm_WeierstrassCurve_j_mem_ssJSet_of_forall_smul_eq_zero
-import Theorems.Thm_ModularCurve_mem_ssJSet_map_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_neg_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_DualIsogenyAPI
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Theorems.Thm_Polynomial_eval_zero_deuringPolynomial_map
+public import Theorems.Thm_Polynomial_eval_one_deuringPolynomial_map
+public import Theorems.Thm_Polynomial_natDegree_deuringPolynomial_map
+public import Theorems.Thm_WeierstrassCurve_forall_nsmul_eq_zero_iff_hasseInvariant_eq_zero
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
+public import Theorems.Thm_WeierstrassCurve_exists_isDefiniteRamifiedExactlyAt_isMaximalOrder_range_eq_rationalEndSubring
+public import Theorems.Thm_QuaternionAlgebra_exists_isQuadraticDatum_of_sq_lt_four_mul_of_not_isSquare_padic
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_self_add_smul_eq_smul_of_natCast_mul
+public import Theorems.Thm_AddMonoidHom_exists_isAddCyclic_natCard_eq_forall_apply_mem_of_apply_apply_eq_smul
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply
+public import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_isAddCyclic_ker_and_card_ker_eq_of_comp_self_add_smul_eq_smul
+public import Theorems.Thm_WeierstrassCurve_j_mem_ssJSet_of_forall_smul_eq_zero
+public import Theorems.Thm_ModularCurve_mem_ssJSet_map_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_neg_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_supersingular_endomorphism_natCard_ker_eq_odd_pow_stabilizing_cyclic
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.Point.instFinite WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion
 attribute [-instance] AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
@@ -298,7 +299,7 @@ theorem twoTorsionPolynomial_legendreCurve {R : Type*} [CommRing R] (t : R) :
   have e2 : (2 * (2 * t + 0 * 0) : R) = 4 * t := by ring
   have e3 : (0 ^ 2 + 4 * 0 : R) = 0 := by ring
   rw [e1, e2, e3]
-  simp only [map_neg, map_mul, map_add, map_ofNat, map_zero]
+  simp only [map_neg, map_mul, map_add, map_zero]
   ring
 
 theorem hasseInvariant_legendreCurve' {R : Type*} [CommRing R] {q : ℕ} (hq : Odd q) (t : R) :
@@ -405,8 +406,7 @@ theorem div_step (p : ℕ) [Fact p.Prime] [CharP k p] (E : WeierstrassCurve k) [
     hss Y (by rw [← natCast_zsmul]; exact hY)
   ext P
   have hP := congrArg (fun f : E.toAffine.Point →+ E.toAffine.Point => f P) hchar
-  simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply,
-    AddMonoidHom.id_apply] at hP ⊢
+  simp only [AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply] at hP ⊢
   rw [hpt P, map_zsmul, hpt (γ' P), smul_smul] at hP
   have hP' : ((p : ℤ) * p) • (γ' (γ' P) + ((N : ℤ) ^ 2 * q) • P - ((N : ℤ) * t) • γ' P) = 0 := by
     rw [← sub_eq_zero.mpr hP]
@@ -728,7 +728,7 @@ theorem final
   have hcharα : αK.comp αK + ((s ^ n : ℕ) : ℤ) • AddMonoidHom.id _ = t • αK := by
     ext P
     simp only [hαK, AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply,
-      AddMonoidHom.id_apply, map_add, map_zsmul, hrelKP, hsn, ht]
+      AddMonoidHom.id_apply, map_add, map_zsmul, hrelKP, hsn]
     module
   have hcharαP : ∀ P : E.toAffine.Point, αK (αK P) = t • αK P - ((s ^ n : ℕ) : ℤ) • P := fun P => by
     have := congrArg (fun f : E.toAffine.Point →+ E.toAffine.Point => f P) hcharα
@@ -738,13 +738,13 @@ theorem final
   have hdual1 : α'K.comp αK = s ^ n • AddMonoidHom.id _ := by
     ext P
     simp only [hα'K, AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply,
-      AddMonoidHom.id_apply, hcharαP, neg_smul, one_smul, AddMonoidHom.neg_apply]
+      AddMonoidHom.id_apply, hcharαP, one_smul, AddMonoidHom.neg_apply]
     rw [← natCast_zsmul]
     abel
   have hdual2 : αK.comp α'K = s ^ n • AddMonoidHom.id _ := by
     ext P
     simp only [hα'K, AddMonoidHom.add_apply, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.smul_apply,
-      AddMonoidHom.id_apply, map_add, map_zsmul, map_neg, hcharαP, neg_smul, one_smul, AddMonoidHom.neg_apply]
+      AddMonoidHom.id_apply, map_add, map_zsmul, map_neg, hcharαP, one_smul, AddMonoidHom.neg_apply]
     rw [← natCast_zsmul]
     abel
 
@@ -753,7 +753,7 @@ theorem final
     refine (isAddCyclic_ker_and_card_ker_eq_of_comp_self_add_smul_eq_smul E hαKmem t (s ^ n) hcharα
       (by push_cast; exact pow_ne_zero _ hsK) ?_ ?_).2
     · intro x hx
-      nlinarith [sq_nonneg (2 * x - t), hlt, hx]
+      linarith [sq_nonneg (2 * x - t), hlt, hx]
     · intro ℓ hℓ hℓt hℓ2
       have h1 : (ℓ : ℤ) ∣ (s : ℤ) ^ n := (dvd_pow_self (ℓ : ℤ) two_ne_zero).trans (by push_cast at hℓ2; exact hℓ2)
       have h2 : ℓ ∣ s ^ n := by exact_mod_cast h1

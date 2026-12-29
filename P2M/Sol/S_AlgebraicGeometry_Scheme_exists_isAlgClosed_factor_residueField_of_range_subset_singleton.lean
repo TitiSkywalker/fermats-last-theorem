@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isAlgClosed_factor_residueField_of_range_subset_singleton
 
 set_option autoImplicit false
@@ -26,10 +32,10 @@ theorem solution
   simp only [Scheme.SpecToEquivOfField, Equiv.coe_fn_symm_mk] at hs₁ hs₂ ⊢
   obtain rfl : x₁ = x := by
     have := hs₁ ⟨IsLocalRing.closedPoint k₁, rfl⟩
-    simpa [Scheme.fromSpecResidueField_apply] using this
+    simpa using this
   obtain rfl : x₂ = x₁ := by
     have := hs₂ ⟨IsLocalRing.closedPoint k₂, rfl⟩
-    simpa [Scheme.fromSpecResidueField_apply] using this
+    simpa using this
 
   letI : Algebra (T.residueField x₂) k₁ := ι₁.hom.toAlgebra
   letI : Algebra (T.residueField x₂) k₂ := ι₂.hom.toAlgebra

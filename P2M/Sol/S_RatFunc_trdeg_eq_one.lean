@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RatFunc_trdeg_eq_one
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem isAlgebraic_adjoin_X :
   refine ⟨Polynomial.C d * Polynomial.X - Polynomial.C n, ?_, ?_⟩
   · intro h
     have := congrArg (fun P => P.coeff 1) h
-    simp [Polynomial.coeff_C, hd'] at this
+    simp [hd'] at this
   · rw [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X, Polynomial.aeval_C]
     change (d : RatFunc K) * f - (n : RatFunc K) = 0
     rw [sub_eq_zero, mul_comm]

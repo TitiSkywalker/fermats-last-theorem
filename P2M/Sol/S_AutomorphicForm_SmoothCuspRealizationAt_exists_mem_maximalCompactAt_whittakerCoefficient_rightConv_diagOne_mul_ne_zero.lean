@@ -1,27 +1,24 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
 
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_unramified_package_rightConv_sum_translate
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient_one_diagOne_principalIdeles_mul
-import Theorems.Thm_UnramifiedWhittaker_exists_apply_diagOne_mul_ne_zero_of_apply_ne_zero
-import Theorems.Thm_AutomorphicForm_exists_mem_maximalCompactAt_apply_diagOne_mul_ne_zero_of_apply_ne_zero
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_unramified_package_rightConv_sum_translate
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient_one_diagOne_principalIdeles_mul
+public import Theorems.Thm_UnramifiedWhittaker_exists_apply_diagOne_mul_ne_zero_of_apply_ne_zero
+public import Theorems.Thm_AutomorphicForm_exists_mem_maximalCompactAt_apply_diagOne_mul_ne_zero_of_apply_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_mem_maximalCompactAt_whittakerCoefficient_rightConv_diagOne_mul_ne_zero
@@ -141,7 +138,7 @@ theorem unipotentGL2_algebraMap_eq_globalPoints (K : Type) [Field K] [NumberFiel
     unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) = globalPoints (𝓞 K) K (unipotentGL2 β) := by
   refine Units.ext ?_
   ext i j
-  simp only [unipotentGL2_coe, globalPoints, Matrix.GeneralLinearGroup.map_apply, RingHom.mapMatrix_apply,
+  simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply, RingHom.mapMatrix_apply,
     Matrix.map_apply]
   fin_cases i <;> fin_cases j <;> simp
 
@@ -175,7 +172,7 @@ theorem snd_apply_diagOne_of_snd_eq_one (a : (AdeleRing (𝓞 K) K)ˣ) (v : Heig
       ((1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).2 v := by
   rw [evalAt_eq] at ha
   rw [diagOne_coe_apply, evalAt_eq, evalAt_eq, snd_one_apply]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ha]
+  fin_cases i <;> fin_cases j <;> simp [ha]
 
 theorem snd_apply_mul_of_trivial (g g' : AdelicGL2 (𝓞 K) K) (v : HeightOneSpectrum (𝓞 K))
     (hg : ∀ i j : Fin 2, ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).2 v =
@@ -238,7 +235,7 @@ theorem mem_levelOne_of_trivial_at (N : Ideal (𝓞 K)) (hN : N ≠ ⊥) (S : Fi
       (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (hm.integral i j v)
     refine ⟨⟨hm.integral, hball _ (hint 1 0) fun v hv => ?_⟩, hball _ ?_ fun v hv => ?_⟩
     · have := hmS v hv 1 0
-      rw [glFin_apply, evalAt_eq]; simpa [Matrix.one_apply] using this
+      rw [glFin_apply, evalAt_eq]; simpa using this
     · intro v
       have e2 : ((glFin (𝓞 K) K m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) 1 1 - 1) v =
           ((glFin (𝓞 K) K m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) 1 1) v - 1 := by

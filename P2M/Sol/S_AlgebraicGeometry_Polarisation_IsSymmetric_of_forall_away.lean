@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_IsSymmetric_of_forall_away
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem locIsoOnBase_of_forall_away
   have hinj : Function.Injective ιi.base := ιi.isOpenEmbedding.injective
   have hgw : ∀ z, f.base ((g i).base z) = ιi.base ((f' i).base z) := fun z => by
     have := congrArg (fun φ => φ.base z) (hg i).w
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+    simp only [TopCat.comp_app] at this
     exact this
   have hrange : Set.range (((f' i) ⁻¹ᵁ U').ι ≫ g i).base = Set.range (f ⁻¹ᵁ U).ι.base := by
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι, Scheme.Opens.range_ι]

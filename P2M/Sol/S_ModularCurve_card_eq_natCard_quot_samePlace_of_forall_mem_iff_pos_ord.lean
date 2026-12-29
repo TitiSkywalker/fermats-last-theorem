@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_HahnSeries_RamificationBound
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
-import Theorems.Thm_HahnSeries_hasRamBound_natDegree_factorial_of_isRoot
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_HahnSeries_mem_puiseuxRamSubfield_iff
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_natCard_normalized_algHom_jBar_eq_toNat_ord
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
+public import Theorems.Thm_HahnSeries_hasRamBound_natDegree_factorial_of_isRoot
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_natCard_normalized_algHom_jBar_eq_toNat_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_card_eq_natCard_quot_samePlace_of_forall_mem_iff_pos_ord
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one
@@ -63,7 +65,7 @@ theorem hasRamBound_of_one (he : 0 < e) {y : HahnSeries ℚ (AlgebraicClosure �
   intro g hg
   obtain ⟨k, hk⟩ := hy hg
   refine ⟨k * e, ?_⟩
-  simp only [Nat.cast_one, div_one] at hk
+  simp only [Nat.cast_one] at hk
   have he' : (e : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr he.ne'
   rw [← hk]; push_cast; field_simp
 
@@ -128,7 +130,7 @@ theorem exists_forall_hasRamBound (j₀ : AlgebraicClosure ℚ)
     have h := (Polynomial.hom_eval₂ data.Φ
       (Polynomial.eval₂RingHom (Int.castRingHom ↥(modularFunctionFieldBar N)) (jb N)) ψ.toRingHom (jNb N)).symm
     rw [eval₂_Phi_jb_jNb N data, map_zero] at h
-    simpa using h
+    exact h
   have hbN := HahnSeries.hasRamBound_natDegree_factorial_of_isRoot hP0 hcoeff hroot
   set e := P.natDegree.factorial with hedef
   have he : 0 < e := Nat.factorial_pos _
@@ -185,7 +187,7 @@ theorem induces_unique
   apply Place.ext
   ext x
   rcases eq_or_ne x 0 with rfl | hx
-  · simp [zero_mem]
+  · simp
   · rw [mem_iff_ord_nonneg N w hx, mem_iff_ord_nonneg N w' hx, key]
 
 theorem pos_ord_of_induces (j₀ : AlgebraicClosure ℚ) (ψ : Emb N j₀)
@@ -278,5 +280,4 @@ theorem solution (N : ℕ) [NeZero N]
     (j₀ : AlgebraicClosure ℚ)
     (S : Finset (AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N)))
     (hS : ∀ v, v ∈ S ↔ 0 < v.ord (ModularCurve.jBar N - algebraMap (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N) j₀)) :
-    S.card = Nat.card (Quot (fun ψ ψ' : ModularCurve.Emb N j₀ => ModularCurve.SamePlace ψ.1 ψ'.1)) := by
-  exact S12P.card_eq_natCard_quot N j₀ S hS
+    S.card = Nat.card (Quot (fun ψ ψ' : ModularCurve.Emb N j₀ => ModularCurve.SamePlace ψ.1 ψ'.1)) := S12P.card_eq_natCard_quot N j₀ S hS

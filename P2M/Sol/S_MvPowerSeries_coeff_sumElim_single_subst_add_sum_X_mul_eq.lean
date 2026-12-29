@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_coeff_sumElim_single_subst_add_sum_X_mul_eq
 
 set_option autoImplicit false
@@ -206,7 +212,7 @@ theorem coeff_prod_ak (k : κ) (m : τ →₀ ℕ) (n : τ ⊕ κ →₀ ℕ) :
   have hk1 : (Finsupp.single k 1 : κ →₀ ℕ) ≠ 0 := by simp
   clear_value nτ nκ
   clear hY hn hnτ hnκ hsplit
-  split_ifs <;> simp_all [coeff_monomial, coeff_mul_C, eq_comm (a := (0 : κ →₀ ℕ))]
+  split_ifs <;> simp_all [coeff_monomial, eq_comm (a := (0 : κ →₀ ℕ))]
 
 omit [Fintype σ] in
 
@@ -388,7 +394,7 @@ theorem main1 (f : MvPowerSeries σ R) (Df : σ → MvPowerSeries σ R)
       fun i => map (algebraMap R D) (A i) + C DualNumber.eps * map (algebraMap R D) (B i k) from
         funext fun i => theta_Gfam k A B i, aeval_dual, ← hW, map_add, coeff_map, coeff_C_mul, coeff_map] at key
   have := congrArg TrivSqZeroExt.snd key
-  simp [TrivSqZeroExt.algebraMap_eq_inl, DualNumber.snd_eps, DualNumber.fst_eps] at this
+  simp [TrivSqZeroExt.algebraMap_eq_inl, DualNumber.fst_eps] at this
   exact this.symm
 
 end S17TY

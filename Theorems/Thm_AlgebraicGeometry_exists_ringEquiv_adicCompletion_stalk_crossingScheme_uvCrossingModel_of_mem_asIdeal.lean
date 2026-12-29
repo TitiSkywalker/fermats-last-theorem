@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_ringEquiv_adicCompletion_stalk_crossingScheme_uvCrossingModel_of_mem_asIdeal
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_ringEquiv_adicCompletion_stalk_crossingScheme_uvCrossingModel_of_mem_asIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instTopologicallyFGOfFiniteType
 
 set_option autoImplicit false

@@ -1,10 +1,15 @@
-import Theorems.Thm_fermatLastTheoremFive
-import Theorems.Thm_fermatLastTheoremSeven
-import Theorems.Thm_fermatLastTheoremThirteen
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_CofixedLine
-import P2M.Util
+module
+public import Theorems.Thm_fermatLastTheoremFive
+public import Theorems.Thm_fermatLastTheoremSeven
+public import Theorems.Thm_fermatLastTheoremThirteen
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_CofixedLine
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_frey_no_cofixed_small
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

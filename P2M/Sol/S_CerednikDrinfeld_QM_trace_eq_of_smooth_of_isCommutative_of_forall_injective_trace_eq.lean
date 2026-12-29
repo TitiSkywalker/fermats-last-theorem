@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_trace_eq_of_smooth_of_isCommutative_of_forall_injective_trace_eq
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem prod_pow_eq_zero_of_mul_eq_zero {σ : Type} [DecidableEq σ] (a : σ →
   obtain ⟨x, hx⟩ : ∃ x, u x ≠ 0 := by
     by_contra h
     push Not at h
-    exact hu0 (Finsupp.ext fun s => by simpa using h s)
+    exact hu0 (Finsupp.ext fun s => h s)
   have hxs : x ∈ u.support := Finsupp.mem_support_iff.mpr hx
   rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ hxs]
   by_cases h2 : 2 ≤ u x
@@ -125,7 +130,7 @@ theorem adicEval_sqZero {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C) 
     have : ∃ s, 2 < d s := by
       by_contra h
       push Not at h
-      exact hd fun s => by simpa using h s
+      exact hd fun s => h s
     obtain ⟨s, hs⟩ := this
     calc 2 ≤ d s := hs.le
       _ ≤ d.degree := by
@@ -294,7 +299,7 @@ theorem εpt_injective : Function.Injective (εpt (F := F) k) := by
   intro v w h
   funext i
   have := congrArg (fun x : F.Points (DualNumber k) (Jε k) => (x.val i).snd) h
-  simpa using this
+  exact this
 
 theorem εpt_mem (v : Fin g → k) (i : Fin g) : (εpt (F := F) k v).val i ∈ Jε k := inr_mem_Jε k (v i)
 
@@ -318,7 +323,7 @@ theorem εpt_add (v w : Fin g → k) : εpt (F := F) k v + εpt k w = εpt k (v 
   rw [adicEval_sqZero (Jε k) (Jε_sq k) hx, F.constantCoeff_eq_zero, map_zero, zero_add]
   simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, F.coeff_single_inl, F.coeff_single_inr, εpt_val]
   simp only [apply_ite (algebraMap Rᵢ (DualNumber k)), map_one, map_zero, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.mem_univ]
   exact (TrivSqZeroExt.inr_add k (v i) (w i)).symm
 
 theorem evalPoints_εpt (ρ : MvFormalGroup.Hom F F) (w : Fin g → k) :

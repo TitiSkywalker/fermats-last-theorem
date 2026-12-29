@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_whittaker_ode_neg_weight_zero_param_eq_zero_of_tendsto_of_mellinConvergent
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem real_core (k : ℝ) (hk : 0 < k) (u u' : ℝ → ℝ)
     have h2 : HasDerivAt (fun y => u y ^ 2 / (2 * y)) ((2 * u y * u' y * (2 * y) - u y ^ 2 * 2) / (2 * y) ^ 2) y := by
       have hn : HasDerivAt (fun y => u y ^ 2) (2 * u y * u' y) y := by
         have h__af := (hu y hy).pow 2
-        simp [pow_succ, mul_comm, mul_assoc, mul_left_comm, two_mul] at h__af ⊢
+        simp [pow_succ, mul_assoc, mul_left_comm, two_mul] at h__af ⊢
         exact h__af
       have hd : HasDerivAt (fun y : ℝ => 2 * y) 2 y := by simpa using (hasDerivAt_id y).const_mul (2 : ℝ)
       exact hn.div hd (by positivity)
@@ -92,7 +98,7 @@ theorem real_core (k : ℝ) (hk : 0 < k) (u u' : ℝ → ℝ)
     rw [hE'] at hder
     have h3 : 0 < 2 * π * k / y + 4 * π ^ 2 := by positivity
     have h4 : (2 * π * k / y + 4 * π ^ 2) * u y ^ 2 = 0 := by
-      nlinarith [sq_nonneg (u' y - u y / (2 * y)), mul_nonneg h3.le (sq_nonneg (u y))]
+      linarith [sq_nonneg (u' y - u y / (2 * y)), mul_nonneg h3.le (sq_nonneg (u y))]
     have h5 : u y ^ 2 = 0 := (mul_eq_zero.mp h4).resolve_left h3.ne'
     exact pow_eq_zero_iff (two_ne_zero) |>.mp h5
 
@@ -151,8 +157,7 @@ theorem solution
     have hLsmul : ∀ (r : ℝ) (z : ℂ), L ((r : ℂ) * z) = r * L z := by
       intro r z
       rcases hL with rfl | rfl <;> simp
-    have hLd : ∀ t : ℝ, 0 < t → HasDerivAt (fun t => L (f t)) (L (deriv f t)) t := fun t ht => by
-      exact L.hasFDerivAt.comp_hasDerivAt t (hd1 t ht).hasDerivAt
+    have hLd : ∀ t : ℝ, 0 < t → HasDerivAt (fun t => L (f t)) (L (deriv f t)) t := fun t ht => L.hasFDerivAt.comp_hasDerivAt t (hd1 t ht).hasDerivAt
     have hLd' : ∀ t : ℝ, 0 < t → HasDerivAt (fun t => L (deriv f t)) (Q t * L (f t)) t := by
       intro t ht
       have h1 : HasDerivAt (fun t => L (deriv f t)) (L (deriv (deriv f) t)) t := by
@@ -187,7 +192,7 @@ theorem solution
       · exact Complex.abs_re_le_norm (f t)
       · exact Complex.abs_im_le_norm (f t)
   apply Complex.ext
-  · simpa using key Complex.reCLM (Or.inl rfl) y hy
-  · simpa using key Complex.imCLM (Or.inr rfl) y hy
+  · exact key Complex.reCLM (Or.inl rfl) y hy
+  · exact key Complex.imCLM (Or.inr rfl) y hy
 
 end

@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_HeckeEigensystem_hasProd_rsEulerPoly_contragredient_fibre_eq_prod_twist_of_isBaseChangeOf
 
 set_option autoImplicit false
@@ -309,7 +314,7 @@ theorem G4_fibre_regroup
         simp only [rsFactor, hbb0, div_zero, inv_zero, rsEulerPoly_zero_zero, eval_one, inv_one]
       have hF1 : ∀ i ∈ Finset.range m, rsFactor (π.twist (chiPow 𝔣 η i)) π' v s = 1 := by
         intro i _
-        simp only [rsFactor, HeckeEigensystem.twist_a, HeckeEigensystem.twist_b, hb, mul_zero, div_zero, inv_zero,
+        simp only [rsFactor, HeckeEigensystem.twist_b, hb, mul_zero, div_zero, inv_zero,
           rsEulerPoly_zero_zero, eval_one, inv_one]
       rw [Finset.prod_eq_one hE1, Finset.prod_eq_one hF1]
     ·
@@ -403,5 +408,5 @@ theorem solution
                   (π'.a v.1) (π'.b v.1) 0).eval (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹) (L i)) →
           LE = ∏ i : Fin (Module.finrank F E), L i := by
   have h__af := RS9R4.G4_fibre_regroup F E 𝔣 h𝔣 η hη π π' Ψ h h'
-  simp only [RS9R4.rsFactor, RS9R4.chiPow] at h__af
+  simp only [RS9R4.rsFactor] at h__af
   exact h__af

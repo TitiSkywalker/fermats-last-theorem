@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_eq_one_of_forall_isUnramifiedCharAt_of_fst_eq_one_of_mem_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem coe_zS (t : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ)
     intro w
     show (1 : FiniteAdeleRing (𝓞 K) K) w = (sM K (yS t ht ∅)) w
     rw [sM_apply, coe_yS]
-    simp only [Finset.notMem_empty, if_false]
+    simp only [Finset.notMem_empty]
     rfl
   | insert a S ha ih =>
     rw [zS, Finset.prod_insert ha, Units.val_mul, ← zS, ih]

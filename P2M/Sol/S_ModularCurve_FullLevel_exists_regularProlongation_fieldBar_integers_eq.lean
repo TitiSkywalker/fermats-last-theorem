@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_regularProlongation_fieldBar_integers_eq
 
 set_option autoImplicit false

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_adjoin_exp
-import Theorems.Thm_CuspForm_exists_gamma1_qCoeff_eq_algEquiv_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_adjoin_exp
+public import Theorems.Thm_CuspForm_exists_gamma1_qCoeff_eq_algEquiv_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_basis_gamma1_qCoeff_mem_range_ratCast
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv
 attribute [-simp] ModularCurve.intSeriesC_one ModularCurve.JOne.torsionGaloisRep_apply ModularCurve.coe_restrictForm ModularCurve.intSeriesC_zero ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one
@@ -93,7 +98,7 @@ theorem eq_of_qCoeff_eq [NeZero N] (f g : CuspForm (Γ₁ℝ N) k)
     have hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (⇑(f - g)) := (f - g).holo'
     have hbdd : IsBoundedAtImInfty (⇑(f - g)) := ModularFormClass.bdd_at_infty (f - g)
     exact (qExpansion_eq_zero_iff one_pos hper hhol hbdd).1 hq
-  have : f - g = 0 := DFunLike.ext _ _ fun τ => by simpa using congrFun hzero τ
+  have : f - g = 0 := DFunLike.ext _ _ fun τ => congrFun hzero τ
   exact sub_eq_zero.1 this
 
 section Trace
@@ -171,10 +176,9 @@ theorem mem_span_ratForms (f : CuspForm (Γ₁ℝ N) k) (c : ℕ → kN N)
         have hj : ∀ j, ∑ i, a₀ i * (((e.symm i) (bK j) : kN N) : ℂ) = 0 := by
           intro j
           have := congrFun ha₀ j
-          simpa [Matrix.vecMul, dotProduct, M] using this
+          simpa [Matrix.vecMul, dotProduct] using this
         calc ∑ i, a₀ i * (((e.symm i) y : kN N) : ℂ)
-            = ∑ i, a₀ i * ∑ j, ((bK.repr y j : ℚ) : ℂ) * (((e.symm i) (bK j) : kN N) : ℂ) := by
-              exact Finset.sum_congr rfl fun i _ => by rw [step i]
+            = ∑ i, a₀ i * ∑ j, ((bK.repr y j : ℚ) : ℂ) * (((e.symm i) (bK j) : kN N) : ℂ) := Finset.sum_congr rfl fun i _ => by rw [step i]
           _ = ∑ j, ((bK.repr y j : ℚ) : ℂ) * ∑ i, a₀ i * (((e.symm i) (bK j) : kN N) : ℂ) := by
               simp_rw [Finset.mul_sum]
               rw [Finset.sum_comm]
@@ -184,7 +188,7 @@ theorem mem_span_ratForms (f : CuspForm (Γ₁ℝ N) k) (c : ℕ → kN N)
       have hfam : ∑ σ : (kN N) ≃ₐ[ℚ] (kN N), a₀ (e σ) •
           (fun y : kN N => ((σ y : kN N) : ℂ)) = 0 := by
         funext y
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+        simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply]
         rw [← hvan y]
         exact Fintype.sum_equiv e _ _ fun σ => by simp
       have := linearIndependent_iff'.1 hded Finset.univ (fun σ => a₀ (e σ)) hfam
@@ -204,7 +208,7 @@ theorem mem_span_ratForms (f : CuspForm (Γ₁ℝ N) k) (c : ℕ → kN N)
     have := congrFun hd (e σ)
     simp only [Matrix.mulVec, dotProduct, M, Equiv.symm_apply_apply] at this
     rw [this, Pi.single_apply]
-    simp [e.injective.eq_iff]
+    simp
 
   have hcomb : (∑ j, d j • T (bK j)) = f := by
     have : (∑ j, d j • T (bK j)) = ∑ σ, (∑ j, ((σ (bK j) : kN N) : ℂ) * d j) • fσ σ := by

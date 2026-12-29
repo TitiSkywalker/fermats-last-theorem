@@ -1,14 +1,14 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_comp_mul_left
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_comp_mul_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_two_mul_conductorExponent_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -121,7 +121,7 @@ private theorem psiLocal_level_spec :
         psiLocal K v x ≠ 1 :=
   forall_eq_one_and_exists_ne_one_of_addCharLevel K v (psiLocal K v)
     ⟨0, fun x hx => psiLocal_eq_one_of_mem_integers K v x (by
-      rw [HeightOneSpectrum.mem_adicCompletionIntegers]; simpa using hx)⟩
+      rw [HeightOneSpectrum.mem_adicCompletionIntegers]; exact hx)⟩
     (psiLocal_ne_one K v)
 
 private theorem valued_pin {χ : (v.adicCompletion K)ˣ →* ℂˣ} {a : ℕ} (ha : 2 ≤ a)
@@ -186,7 +186,7 @@ private theorem valued_pin {χ : (v.adicCompletion K)ˣ →* ℂˣ} {a : ℕ} (h
     rw [h1] at h2
     apply hψx
     have hcy : (c : v.adicCompletion K) * ((u : v.adicCompletion K) - 1) = x := by
-      simp only [hu, Units.val_mk0, add_sub_cancel_left, hy]
+      simp only [hu, Units.val_mk0, add_sub_cancel_left]
       exact mul_div_cancel₀ x c.ne_zero
     rw [hcy] at h2
     exact h2.symm
@@ -248,7 +248,7 @@ private theorem one_add_ne_zero {m : ℕ} (hm : 1 ≤ m) {t : v.adicCompletion K
 private theorem mk0_one_add_mem {m : ℕ} (hm : 1 ≤ m) {t : v.adicCompletion K} (ht : t ∈ ball K v m) :
     Units.mk0 (1 + t) (one_add_ne_zero hm ht) ∈ higherUnitsAt K v m := by
   refine (mem_higherUnitsAt_iff K v).mpr ⟨?_, Or.inr ?_⟩
-  · simpa using valued_one_add hm ht
+  · exact valued_one_add hm ht
   · simpa using (mem_ball.mp ht)
 
 private theorem isAddHaar : letI := localBorel K v; (selfDualHaarAt K v).IsAddHaarMeasure := by
@@ -427,7 +427,7 @@ private theorem setIntegral_unit_mul {ε : v.adicCompletion K} (hε : Valued.v �
   rw [← integral_indicator measurableSet_unitSet, ← integral_indicator measurableSet_unitSet]
   have hind : (unitSet K v).indicator (fun w => g (ε * w)) = fun w => (unitSet K v).indicator g (ε * w) := by
     funext w
-    by_cases hw : w ∈ unitSet K v <;> simp [Set.indicator_apply, mul_mem_unitSet_iff hε, hw]
+    by_cases hw : w ∈ unitSet K v <;> simp [mul_mem_unitSet_iff hε, hw]
   rw [hind]
   exact integral_unit_mul hε ((unitSet K v).indicator g)
 
@@ -447,7 +447,7 @@ private theorem integral_ball_psi (m : ℕ) (y : v.adicCompletion K) :
     unfold tateFourier
     congr 1
     funext t
-    by_cases ht : t ∈ ball K v m <;> simp [Set.indicator_apply, ht]
+    by_cases ht : t ∈ ball K v m <;> simp [ht]
   have h := tateFourier_indicator_setOf_valued_sub_le K v (selfDualHaarAt K v) (psiLocal K v)
     (addCharLevel (psiLocal K v)) hlev ⟨x, hx, hψx⟩ 0 (m : ℤ) y
   simp only [sub_zero, zero_mul, AddChar.map_zero_eq_one, one_mul] at h
@@ -456,7 +456,7 @@ private theorem integral_ball_psi (m : ℕ) (y : v.adicCompletion K) :
         * {y' : v.adicCompletion K | Valued.v y' ≤ WithZero.exp (addCharLevel (psiLocal K v) + m)}.indicator
             (fun _ => (1 : ℂ)) y at h
   rw [← hL, h]
-  by_cases hy : Valued.v y ≤ WithZero.exp (addCharLevel (psiLocal K v) + m) <;> simp [Set.indicator_apply, hy]
+  by_cases hy : Valued.v y ≤ WithZero.exp (addCharLevel (psiLocal K v) + m) <;> simp [Set.indicator_apply]
 
 private theorem ballVol_ne_zero (m : ℕ) : letI := localBorel K v; (selfDualHaarAt K v).real (ball K v m) ≠ 0 := by
   letI := localBorel K v
@@ -511,7 +511,7 @@ private theorem phi_one_add_mul {χ θ : (v.adicCompletion K)ˣ →* ℂˣ} {a b
   have h2 : t * ((c : v.adicCompletion K) * (w - 1))
       = t * ((c : v.adicCompletion K) * w) + -((c : v.adicCompletion K) * t) := by
     ring
-  simp only [phi, charExt_mul_of_ne_zero _ hε0 hw0, hχε, hθε, one_mul, h1, h2, AddChar.map_add_eq_mul,
+  simp only [phi, charExt_mul_of_ne_zero _ hε0 hw0, hχε, hθε, h1, h2, AddChar.map_add_eq_mul,
     AddChar.map_neg_eq_inv]
   ring
 
@@ -554,7 +554,7 @@ private theorem phi_mul_indicator_eq_zero {χ θ : (v.adicCompletion K)ˣ →* �
             push_cast [Nat.cast_sub hma]
             ring
     have hmemk : Units.mk0 w hw0 ∈ higherUnitsAt K v (a - ((a - 1) / 2 + 1)) :=
-      (mem_higherUnitsAt_iff K v).mpr ⟨by simpa using mem_unitSet.mp hw, Or.inr (by simpa using hball)⟩
+      (mem_higherUnitsAt_iff K v).mpr ⟨mem_unitSet.mp hw, Or.inr (hball)⟩
     have hmemb : Units.mk0 w hw0 ∈ higherUnitsAt K v b := higherUnitsAt_antitone K v (le_sub_index ha hab) hmemk
     have hθw : charExt θ⁻¹ w = 1 := by
       rw [charExt_of_ne_zero _ hw0, inv_apply_eq_one hθ _ hmemb, Units.val_one]

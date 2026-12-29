@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem mapK_mul (s t : H ⊗[k] H) : mapK K (s * t) = mapK K s * mapK K t := by
   | tmul a b =>
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul c d => simp [Algebra.TensorProduct.tmul_mul_tmul]
+    | tmul c d => simp
     | add x y hx hy => simp [mul_add, hx, hy]
   | add x y hx hy => simp [add_mul, hx, hy]
 
@@ -67,7 +73,7 @@ noncomputable def ψ₀ : H →ₐ[k] H ⊗[↥K] H :=
 
 theorem ψ₀_apply (c : H) :
     ψ₀ K c = mapK K ((HopfAlgebra.antipode k).rTensor H (Coalgebra.comul (R := k) c)) := by
-  simp only [ψ₀, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
+  simp only [ψ₀, AlgHom.comp_apply]
   show mapK K (Algebra.TensorProduct.map (Sₐ (k := k)) (AlgHom.id k H) (Coalgebra.comul c)) = _
   congr 1
 
@@ -88,8 +94,8 @@ theorem ψ₀_eq_zero_of_mem {a : H} (ha : a ∈ K) (hε : Coalgebra.counit (R :
         simp [Subalgebra.smul_def]]
       rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Subalgebra.smul_def, smul_eq_mul, mul_comm]
     | zero => simp
-    | add s t _ _ hs ht => simp [map_add, TensorProduct.add_tmul, hs, ht]
-    | smul c t _ ht => simp [map_smul, ht, TensorProduct.smul_tmul']
+    | add s t _ _ hs ht => simp [TensorProduct.add_tmul, hs, ht]
+    | smul c t _ ht => simp [ht, TensorProduct.smul_tmul']
   rw [ψ₀_apply, key _ (hΔ a ha), HopfAlgebra.mul_antipode_rTensor_comul_apply, hε, map_zero,
     TensorProduct.zero_tmul]
 
@@ -112,8 +118,8 @@ theorem θ_eq_of_mem_span (t : H ⊗[k] H)
     rw [π_eq_algebraMap_counit_of_mem K hy, Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul,
       TensorProduct.smul_tmul']
   | zero => simp
-  | add s t _ _ hs ht => simp [map_add, TensorProduct.add_tmul, hs, ht]
-  | smul c t _ ht => simp [map_smul, ht, TensorProduct.smul_tmul']
+  | add s t _ _ hs ht => simp [TensorProduct.add_tmul, hs, ht]
+  | smul c t _ ht => simp [ht, TensorProduct.smul_tmul']
 
 include hΔ in
 theorem θ_comul_of_mem {a : H} (ha : a ∈ K) : θ K (Coalgebra.comul (R := k) a) = a ⊗ₜ[k] (1 : Q K) := by
@@ -243,7 +249,7 @@ theorem β_ψ₀ (c : H) : β K hΔ (ψ₀ K c) = (1 : H) ⊗ₜ[k] π K c := by
         intro w
         induction w using TensorProduct.induction_on with
         | zero => simp
-        | tmul a b => simp [Algebra.TensorProduct.tmul_mul_tmul]
+        | tmul a b => simp
         | add a b ha hb => simp only [map_add, mul_add, ha, hb, TensorProduct.tmul_add]
       exact this _
     | add s t hs ht => simp only [map_add, hs, ht]
@@ -297,13 +303,13 @@ theorem ιbar_injective : Function.Injective (ιbar K' K) := by
   have : Function.Injective ((Kbar K' K).val.toLinearMap.lTensor H) :=
     Module.Flat.lTensor_preserves_injective_linearMap _ Subtype.val_injective
   intro x y hxy
-  exact this (by exact hxy)
+  exact this (hxy)
 
 noncomputable def c : H ⊗[↥K'] ↥K →ₐ[k] C K' :=
   ((β K' hΔ').restrictScalars k).comp ((idIncl K' K).restrictScalars k)
 
 theorem c_tmul (h : H) (a : ↥K) : c K' K hΔ' (h ⊗ₜ[↥K'] a) = (h ⊗ₜ[k] (1 : Q K')) * θ K' (Coalgebra.comul (R := k) (a : H)) := by
-  simp only [c, AlgHom.comp_apply, AlgHom.restrictScalars_apply, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
+  simp only [c, AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
   exact β_tmul K' hΔ' h _
 
 theorem θ_mem_range_of_mem_span (t : H ⊗[k] H)
@@ -356,7 +362,7 @@ theorem le_range_c : (ιbar K' K).range ≤ (c K' K hΔ').range := by
       | zero => exact ⟨0, by simp⟩
       | add s t _ _ hs ht =>
         obtain ⟨s₁, hs₁⟩ := hs; obtain ⟨t₁, ht₁⟩ := ht
-        exact ⟨s₁ + t₁, by simp [map_add, hs₁, ht₁]⟩
+        exact ⟨s₁ + t₁, by simp [hs₁, ht₁]⟩
       | smul r t _ ht =>
         obtain ⟨t₁, ht₁⟩ := ht
         refine ⟨algebraMap k (↥K') r • t₁, ?_⟩
@@ -383,7 +389,7 @@ theorem nontrivial_Q : Nontrivial (Q K') := by
     | mem x hx => exact hx.2
     | zero => simp
     | add x y _ _ hx hy => simp [hx, hy]
-    | smul r x _ hx => simp [Bialgebra.counit_mul, hx]
+    | smul r x _ hx => simp [hx]
   have := hε 1 ((Ideal.eq_top_iff_one _).mp h1)
   rw [Bialgebra.counit_one] at this
   exact one_ne_zero this
@@ -451,7 +457,7 @@ theorem ff_map_val_id (L : Subalgebra k (Q K')) [Module.Free ↥L (Q K')] :
   | zero => simp
   | tmul a h =>
     show (a : Q K') ⊗ₜ[k] h = e ((a ⊗ₜ[k] h) ⊗ₜ[↥L] (1 : Q K'))
-    simp only [e, AlgEquiv.trans_apply, Algebra.TensorProduct.comm_tmul]
+    simp only [e, AlgEquiv.trans_apply]
     erw [Algebra.TensorProduct.cancelBaseChange_tmul]
     rw [Algebra.smul_def, mul_one]
     rfl

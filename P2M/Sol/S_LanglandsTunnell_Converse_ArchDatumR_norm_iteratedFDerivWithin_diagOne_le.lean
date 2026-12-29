@@ -1,26 +1,30 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.PhragmenLindelof
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.Topology.Algebra.Module.Cardinality
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Complex.PhragmenLindelof
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
 
 set_option autoImplicit false
@@ -77,7 +81,7 @@ private theorem norm_add_natCast_le {s : ℂ} {R : ℝ} (j : ℕ) (hR : |s.re + 
   have him : (s + j).im = s.im := by simp
   rw [re_add_natCast, him] at h1
   have hR0 : 0 ≤ R := (abs_nonneg _).trans hR
-  nlinarith [abs_nonneg s.im, mul_nonneg hR0 (abs_nonneg s.im)]
+  linarith [abs_nonneg s.im, mul_nonneg hR0 (abs_nonneg s.im)]
 
 private theorem norm_Gamma_half_sq (y : ℝ) :
     ‖Gamma (1 / 2 + y * I)‖ ^ 2 = π / Real.cosh (π * y) := by
@@ -104,7 +108,7 @@ private theorem exp_le_norm_Gamma_half (y : ℝ) :
     rwa [abs_mul, abs_of_pos Real.pi_pos] at h
   have hsq : Real.exp (-(π / 2 * |y|)) ^ 2 ≤ ‖Gamma (1 / 2 + y * I)‖ ^ 2 := by
     rw [norm_Gamma_half_sq, exp_sq_eq, inv_eq_one_div, div_le_div_iff₀ hE hc]
-    nlinarith [Real.two_le_pi, mul_nonneg (sub_nonneg.2 Real.two_le_pi) hE.le]
+    linarith [Real.two_le_pi, mul_nonneg (sub_nonneg.2 Real.two_le_pi) hE.le]
   exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (norm_nonneg _) two_ne_zero).1 hsq
 
 private theorem norm_GammaSeq (s : ℂ) {n : ℕ} (hn : 0 < n) :
@@ -147,7 +151,7 @@ private theorem factor_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (y : ℝ) :
   have h2 : (0 : ℝ) ≤ a ^ 2 + y ^ 2 := by positivity
   refine (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 ?_
   rw [mul_pow, mul_pow, Real.sq_sqrt h1, Real.sq_sqrt h2]
-  nlinarith [mul_nonneg (sub_nonneg.2 (mul_le_mul hab hab ha.le hb.le)) (sq_nonneg y)]
+  linarith [mul_nonneg (sub_nonneg.2 (mul_le_mul hab hab ha.le hb.le)) (sq_nonneg y)]
 
 private theorem norm_GammaSeq_mul_le {x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx : x₁ ≤ x₂) (y : ℝ) {n : ℕ}
     (hn : 0 < n) :
@@ -157,7 +161,7 @@ private theorem norm_GammaSeq_mul_le {x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx : 
   have hre₁ : (x₁ + y * I : ℂ).re = x₁ := by simp
   have hre₂ : (x₂ + y * I : ℂ).re = x₂ := by simp
   rw [norm_GammaSeq _ hn, norm_GammaSeq _ hn, norm_GammaSeq _ hn, norm_GammaSeq _ hn]
-  simp only [hre₁, hre₂, Complex.ofReal_re]
+  simp only [hre₁, hre₂]
   rw [div_mul_div_comm, div_mul_div_comm]
   refine div_le_div_of_nonneg_left (by positivity) ?_ ?_
   · refine mul_pos (Finset.prod_pos fun j _ => ?_) (Finset.prod_pos fun j _ => ?_)
@@ -369,13 +373,13 @@ private theorem one_add_pow_le_exp (N : ℕ) {u : ℝ} (hu : 0 ≤ u) :
     have h := Real.add_one_le_exp (u / (N + 1))
     have h' : u / (N + 1) ≤ Real.exp (u / (N + 1)) - 1 := by linarith
     rw [div_le_iff₀ hN] at h'
-    nlinarith [h', hN0]
+    linarith [h', hN0]
   have h2 : Real.exp (u / (N + 1)) ^ N ≤ Real.exp (π / 2 * u) := by
     rw [← Real.exp_nat_mul, Real.exp_le_exp]
     have h3 : (N : ℝ) * (u / (N + 1)) ≤ u := by
       rw [← mul_div_assoc, div_le_iff₀ hN]
-      nlinarith [hu, hN0]
-    nlinarith [h3, mul_le_mul_of_nonneg_right Real.one_le_pi_div_two hu]
+      linarith [hu, hN0]
+    linarith [h3, mul_le_mul_of_nonneg_right Real.one_le_pi_div_two hu]
   calc (1 + u) ^ N ≤ (((N : ℝ) + 1) * Real.exp (u / (N + 1))) ^ N :=
         pow_le_pow_left₀ (by positivity) h1 N
     _ = ((N : ℝ) + 1) ^ N * Real.exp (u / (N + 1)) ^ N := mul_pow _ _ _
@@ -429,7 +433,7 @@ private theorem norm_add_le_mul {a b : ℝ} (hab : a < b) {s : ℂ} (hs : a ≤ 
   have h4 : (s + ((1 - a : ℝ) : ℂ)).re = s.re + (1 - a) := by
     rw [Complex.add_re, Complex.ofReal_re]
   rw [h3, h4, abs_of_pos (by linarith)] at h1
-  nlinarith [abs_nonneg s.im, mul_nonneg (sub_pos.2 hab).le (abs_nonneg s.im)]
+  linarith [abs_nonneg s.im, mul_nonneg (sub_pos.2 hab).le (abs_nonneg s.im)]
 
 private theorem norm_pow_add_pos {a : ℝ} {s : ℂ} (hs : a ≤ s.re) (N : ℕ) :
     0 < ‖(s + ((1 - a : ℝ) : ℂ)) ^ N‖ := by
@@ -965,7 +969,7 @@ private theorem le_norm_of_re_of_im {w : ℂ} {ρ b T : ℝ} (hρ : 0 < ρ) (hre
   have hD : 0 < ρ + 2 * b + 2 := by positivity
   rw [div_mul_eq_mul_div, div_le_iff₀ hD]
   rcases le_or_gt T (ρ + 2 * b + 1) with hcase | hcase
-  · nlinarith [mul_nonneg hρ.le (sub_nonneg.2 hcase), mul_nonneg hD.le (sub_nonneg.2 h1)]
+  · linarith [mul_nonneg hρ.le (sub_nonneg.2 hcase), mul_nonneg hD.le (sub_nonneg.2 h1)]
   · have h2b : (0 : ℝ) ≤ 2 * b + 2 := by positivity
     nlinarith [mul_nonneg hD.le (sub_nonneg.2 h2), mul_nonneg (sub_nonneg.2 hcase.le) h2b, mul_nonneg hb hρ.le,
       mul_nonneg hb hb]
@@ -973,7 +977,7 @@ private theorem le_norm_of_re_of_im {w : ℂ} {ρ b T : ℝ} (hρ : 0 < ρ) (hre
 private theorem abs_im_sub_le {s μ : ℂ} : |s.im| - |μ.im| ≤ |(s + μ).im| := by
   have h := abs_sub_abs_le_abs_sub s.im (-μ.im)
   rw [abs_neg, sub_neg_eq_add] at h
-  simpa using h
+  exact h
 
 private theorem norm_two_pi : ‖(2 * (π : ℂ))‖ = 2 * π := by
   rw [norm_mul, Complex.norm_ofNat, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
@@ -1595,7 +1599,7 @@ private def invCoords (p : Fin 2 → Fin 2 → 𝕜) : Fin 2 → Fin 2 → 𝕜 
 
 private theorem invCoords_apply (p : Fin 2 → Fin 2 → 𝕜) (i j : Fin 2) :
     invCoords p i j = ((Matrix.of p).det)⁻¹ * (Matrix.of p).adjugate i j := by
-  simp [invCoords, Matrix.inv_def, Ring.inverse_eq_inv]
+  simp [invCoords, Matrix.inv_def]
 
 private theorem mulCoords_invCoords_self {p : Fin 2 → Fin 2 → 𝕜} (hp : p ∈ invertibleCoords 𝕜) :
     mulCoords 𝕜 (invCoords p) p = Matrix.of.symm 1 := by
@@ -1654,8 +1658,7 @@ private theorem fderivWithin_invCoords {p : Fin 2 → Fin 2 → 𝕜} (hp : p �
   have hzero := (uniqueDiffOn_invertibleCoords p hp).eq hprod hconst
   ext w : 1
   have hw := congrArg (fun L => L w) hzero
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.precompR_apply, ContinuousLinearMap.precompL_apply,
-    id, ContinuousLinearMap.zero_apply] at hw
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.precompR_apply, id, ContinuousLinearMap.zero_apply] at hw
   have hkey : mulCoords 𝕜 (f' w) p = -(mulCoords 𝕜 (invCoords p) w) := by
     rw [eq_neg_iff_add_eq_zero, add_comm]; exact hw
   calc f' w = mulCoords 𝕜 (mulCoords 𝕜 (f' w) p) (invCoords p) := (mulCoords_mulCoords_invCoords hp _).symm
@@ -1818,7 +1821,7 @@ private theorem fderivWithin_eq_sum {ι : Type} [Fintype ι] (E : ι → Matrix 
           (mulCoords 𝕜 p (∑ i, coord i (mulCoords 𝕜 (invCoords p) v) • Matrix.of.symm (E i))) := by
         rw [← hw, ← hv]
     _ = ∑ i, coord i (mulCoords 𝕜 (invCoords p) v) • rightDeriv (E i) F p := by
-        simp [map_sum, map_smul, rightDeriv]
+        simp [map_sum, rightDeriv]
     _ = _ := by simp
 
 private theorem contDiffOn_summand (c : (Fin 2 → Fin 2 → 𝕜) →L[ℝ] ℝ) (X : Matrix (Fin 2) (Fin 2) 𝕜)
@@ -1979,11 +1982,11 @@ private theorem norm_invCoords_diagOneMulCoords_le (t : 𝕜) (k : Matrix (Fin 2
   rw [pi_norm_le_iff_of_nonneg hinv0]
   intro j
   fin_cases j
-  · simp only [Matrix.of_symm_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
+  · simp only [Matrix.of_symm_apply, Matrix.mul_apply, Matrix.star_apply]
     simp [norm_mul, norm_inv]
     calc ‖k 0 i‖ * ‖t‖⁻¹ ≤ 1 * ‖t‖⁻¹ := mul_le_mul_of_nonneg_right (hentry 0 i) hinv0
       _ = ‖t‖⁻¹ := one_mul _
-  · simp only [Matrix.of_symm_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply]
+  · simp only [Matrix.of_symm_apply, Matrix.mul_apply, Fin.sum_univ_two]
     simp
     exact (hentry 1 i).trans h1inv
 
@@ -2040,7 +2043,7 @@ private theorem norm_iteratedFDerivWithin_diagOneMulCoords_le_real (M : ℕ) :
   obtain ⟨C, hC⟩ := norm_iteratedFDerivWithin_diagOneMulCoords_le lettersR coordR coordR_spec M
   refine ⟨C, fun F hF y k hk hy hy1 => ?_⟩
   have hk' : k ∈ Matrix.unitaryGroup (Fin 2) ℝ := hk
-  simpa [Real.norm_eq_abs] using hC F hF y k hk' hy (by simpa [Real.norm_eq_abs] using hy1)
+  simpa [Real.norm_eq_abs] using hC F hF y k hk' hy (by simpa using hy1)
 
 private theorem norm_iteratedFDerivWithin_diagOneMulCoords_le_complex (M : ℕ) :
     ∃ C : ℝ, ∀ F : (Fin 2 → Fin 2 → ℂ) → ℂ, ContDiffOn ℝ (⊤ : ℕ∞) F (invertibleCoords ℂ) →
@@ -2250,10 +2253,10 @@ private theorem decay_top_rightDeriv_real (X : Matrix (Fin 2) (Fin 2) ℝ) (j : 
       k ∈ Matrix.unitaryGroup (Fin 2) ℝ → 1 ≤ ‖t‖ →
         ‖iteratedFDerivWithin ℝ m F (invertibleCoords ℝ) (diagOneMulCoords t k)‖ ≤ C * ‖t‖ ^ (-(N : ℝ)) :=
     fun m hm N => (hdec m hm N).imp fun C hC t k hk ht => by
-      simpa [Real.norm_eq_abs] using hC t k hk (by simpa [Real.norm_eq_abs] using ht)
+      simpa using hC t k hk (by simpa [Real.norm_eq_abs] using ht)
   obtain ⟨C, hC⟩ := decay_top_rightDeriv X j hF hdec' N
   exact ⟨C, fun y k hk hy => by
-    simpa [Real.norm_eq_abs] using hC y k hk (by simpa [Real.norm_eq_abs] using hy)⟩
+    simpa using hC y k hk (by simpa [Real.norm_eq_abs] using hy)⟩
 
 private theorem decay_zero_rightDeriv_real (X : Matrix (Fin 2) (Fin 2) ℝ) (j : ℕ) {F : (Fin 2 → Fin 2 → ℝ) → ℂ}
     (hF : ContDiffOn ℝ (⊤ : ℕ∞) F (invertibleCoords ℝ))
@@ -2268,7 +2271,7 @@ private theorem decay_zero_rightDeriv_real (X : Matrix (Fin 2) (Fin 2) ℝ) (j :
     fun m hm => by
       obtain ⟨C, σ, hC⟩ := hdec m hm
       exact ⟨C, σ, fun t k hk ht ht1 => by
-        simpa [Real.norm_eq_abs] using hC t k hk ht (by simpa [Real.norm_eq_abs] using ht1)⟩
+        simpa using hC t k hk ht (by simpa [Real.norm_eq_abs] using ht1)⟩
   obtain ⟨C, σ, hC⟩ := decay_zero_rightDeriv X j hF hdec'
   exact ⟨C, σ, fun y k hk hy hy1 => by
     simpa [Real.norm_eq_abs] using hC y k hk hy (by simpa [Real.norm_eq_abs] using hy1)⟩
@@ -2362,8 +2365,8 @@ private theorem isK_abs_entry_le_one {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : Arch
   have h := isK_row_sq hk i
   revert j
   rw [Fin.forall_fin_two]
-  exact ⟨(sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg (k i 1)]),
-    (sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg (k i 0)])⟩
+  exact ⟨(sq_le_one_iff_abs_le_one _).1 (by linarith [sq_nonneg (k i 1)]),
+    (sq_le_one_iff_abs_le_one _).1 (by linarith [sq_nonneg (k i 0)])⟩
 
 private theorem isK_norm_coords_le_one {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR.IsK k) :
     ‖(Matrix.of.symm k : Fin 2 → Fin 2 → ℝ)‖ ≤ 1 := by
@@ -2391,7 +2394,7 @@ private theorem diagOne_mul_diagOne (y t : ℝ) : ArchR.diagOne y * ArchR.diagOn
 
 private theorem diagOne_mul_unip (y x : ℝ) : ArchR.diagOne y * ArchR.unip x = ArchR.unip (y * x) * ArchR.diagOne y := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, ArchR.unip, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, ArchR.unip, Matrix.mul_apply]
 
 private theorem diagOne_neg (y : ℝ) : ArchR.diagOne (-y) = ArchR.diagOne y * ArchR.diagOne (-1) := by
   rw [diagOne_mul_diagOne, mul_neg_one]
@@ -2400,7 +2403,7 @@ private theorem isK_diagOne_neg_one : ArchR.IsK (ArchR.diagOne (-1 : ℝ)) := by
   rw [isK_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ArchR.diagOne, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
+    simp [ArchR.diagOne, Matrix.mul_apply, Matrix.transpose_apply]
 
 private theorem isK_weyl : ArchR.IsK ArchR.weyl := by
   rw [isK_iff]
@@ -2415,12 +2418,12 @@ private theorem abs_diagOne_mul_le {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR.
   rw [Fin.forall_fin_two]
   constructor
   · have : (ArchR.diagOne y * k) 0 j = y * k 0 j := by
-      simp [ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [ArchR.diagOne, Matrix.mul_apply]
     rw [this, abs_mul]
     calc |y| * |k 0 j| ≤ |y| * 1 := by gcongr; exact hent 0 j
       _ ≤ max 1 |y| := by rw [mul_one]; exact le_max_right _ _
   · have : (ArchR.diagOne y * k) 1 j = k 1 j := by
-      simp [ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [ArchR.diagOne, Matrix.mul_apply]
     rw [this]
     exact (hent 1 j).trans (le_max_left _ _)
 
@@ -2476,10 +2479,10 @@ private theorem iwasawa {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 0) :
     ring
   ext i j
   fin_cases i <;> fin_cases j
-  · simpa [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply, Fin.sum_univ_two] using h00
-  · simpa [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply, Fin.sum_univ_two] using h01
+  · simpa [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply] using h00
+  · simpa [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply] using h01
   · simp [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply, Fin.sum_univ_two]
-  · simp [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [ArchR.unip, ArchR.diagOne, rot, Matrix.mul_apply]
 
 private theorem rot_eq_smul_kPart {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 0) : rot g = rowNorm g • kPart g := by
   unfold kPart
@@ -2501,7 +2504,7 @@ private theorem rot_mul_transpose (g : Matrix (Fin 2) (Fin 2) ℝ) :
     rot g * (rot g)ᵀ = rowSq g • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rot, rowSq, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two] <;> ring
+    simp [rot, rowSq, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 private theorem isK_kPart {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det ≠ 0) : ArchR.IsK (kPart g) := by
   rw [isK_iff]
@@ -2855,7 +2858,7 @@ open GroupR DerivR
 private theorem diagOne_eq_add_smul (y : ℝ) :
     ArchR.diagOne y = ArchR.diagOne 0 + y • unitMat 0 0 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, unitMat, Matrix.single]
+  fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, unitMat]
 
 private theorem diagOne_mul_eq_line (y : ℝ) (k : Matrix (Fin 2) (Fin 2) ℝ) :
     ArchR.diagOne y * k = ArchR.diagOne 0 * k + y • (unitMat 0 0 * k) := by
@@ -2866,7 +2869,7 @@ private theorem det_diagOne_mul {k : Matrix (Fin 2) (Fin 2) ℝ} (y : ℝ) : (Ar
 
 private theorem transpose_mul_unitMat_mul (k : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 2) :
     (kᵀ * unitMat 0 0 * k) i j = k 0 i * k 0 j := by
-  simp [unitMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single, Matrix.transpose_apply]
+  simp [unitMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
 
 private theorem transpose_mul_unitMat_mul_eq_sum (k : Matrix (Fin 2) (Fin 2) ℝ) :
     kᵀ * unitMat 0 0 * k =
@@ -2884,7 +2887,7 @@ private theorem inv_mul_unitMat_mul {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR
     rw [diagOne_mul_diagOne, inv_mul_cancel₀ hy, diagOne_one]
   have hE : ArchR.diagOne y⁻¹ * unitMat 0 0 = y⁻¹ • unitMat 0 0 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, unitMat, Matrix.single, Matrix.mul_apply]
+    fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, unitMat, Matrix.mul_apply]
   rw [hinv, Matrix.mul_assoc, ← Matrix.mul_assoc (ArchR.diagOne y⁻¹), hE, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.mul_assoc]
 
@@ -3049,7 +3052,7 @@ private theorem integrableOn_env_mul_rpow_Ioi {σ N α : ℝ} (h0 : -1 < α - σ
   · exact (integrableOn_Ioi_rpow_of_lt h1 zero_lt_one).congr_fun env_mul_rpow_eqOn_Ioi.symm measurableSet_Ioi
 
 private theorem env_mul_rpow_even {σ N α : ℝ} (y : ℝ) : env σ N (-y) * |(-y)| ^ α = env σ N y * |y| ^ α := by
-  simp [env, abs_neg]
+  simp [env]
 
 private theorem integrable_env_mul_rpow {σ N α : ℝ} (h0 : -1 < α - σ) (h1 : α - N < -1) :
     Integrable (fun y : ℝ => env σ N y * |y| ^ α) := by
@@ -3172,7 +3175,7 @@ private theorem det_defo (g X : Matrix (Fin 2) (Fin 2) ℝ) (τ : ℝ) : (defo g
 
 private theorem continuous_det_one_add_smul (X : Matrix (Fin 2) (Fin 2) ℝ) :
     Continuous fun τ : ℝ => (1 + τ • X).det := by
-  simp only [Matrix.det_fin_two, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.det_fin_two, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply]
   fun_prop
 
 private theorem exists_defo_interval (X : Matrix (Fin 2) (Fin 2) ℝ) :
@@ -3485,8 +3488,7 @@ private theorem exists_dir_bound (X : Matrix (Fin 2) (Fin 2) ℝ) {t₀ : ℝ} (
     have hd : (1 + τ • X).det ≠ 0 := det_one_add_smul_ne_zero hdet (abs_le_iff_mem_Icc.2 hτ)
     have haff : Continuous fun t : ℝ => (1 : Matrix (Fin 2) (Fin 2) ℝ) + t • X :=
       continuous_const.add (continuous_id.smul continuous_const)
-    have hRi : ContinuousAt Ring.inverse ((1 : Matrix (Fin 2) (Fin 2) ℝ) + τ • X).det := by
-      simpa using NormedRing.inverse_continuousAt (Units.mk0 _ hd)
+    have hRi : ContinuousAt Ring.inverse ((1 : Matrix (Fin 2) (Fin 2) ℝ) + τ • X).det := NormedRing.inverse_continuousAt (Units.mk0 _ hd)
     have hinv : ContinuousAt (fun t : ℝ => ((1 : Matrix (Fin 2) (Fin 2) ℝ) + t • X)⁻¹) τ :=
       ContinuousAt.comp (f := fun t : ℝ => (1 : Matrix (Fin 2) (Fin 2) ℝ) + t • X) (g := Inv.inv)
         (continuousAt_matrix_inv _ hRi) (haff.continuousAt (x := τ))
@@ -4421,7 +4423,7 @@ private theorem one_add_abs_im_le (u s : ℂ) (hre : 1 ≤ (u + s - 1).re) : 1 +
     rw [him]
     exact (abs_sub _ _).trans (add_le_add (Complex.abs_im_le_norm _) le_rfl)
   have h3 : |u.im| ≤ |u.im| * ‖u + s - 1‖ := le_mul_of_one_le_right (abs_nonneg _) h1
-  nlinarith [abs_nonneg u.im]
+  linarith [abs_nonneg u.im]
 
 private theorem level (m : ℕ) :
     ∀ W : Matrix (Fin 2) (Fin 2) ℝ → ℂ, Good W → ∀ (u : ℂ) (a : ZMod 2), ∃ σ₀ : ℝ, ∀ σ : ℝ, σ₀ ≤ σ → ∃ M : ℝ,
@@ -4556,7 +4558,7 @@ private theorem mem_strip_line {c σ : ℝ} {a : ℝ} (hca : c ≤ a) (haσ : a 
   simp [strip, hca, haσ]
 
 private theorem one_add_sq_le (y : ℝ) : 1 + y ^ 2 ≤ (1 + |y|) ^ 2 := by
-  nlinarith [abs_nonneg y, sq_abs y]
+  linarith [abs_nonneg y, sq_abs y]
 
 private theorem div_pow_le_mul_inv {B : ℝ} (hB : 0 ≤ B) (y : ℝ) : B / (1 + |y|) ^ 2 ≤ B * (1 + y ^ 2)⁻¹ := by
   rw [← div_eq_mul_inv]
@@ -4962,7 +4964,7 @@ private theorem shiftFactor_ne_zero {R C : Multiset ℂ} {N : ℕ} {A : ℝ} (h 
   · obtain ⟨μ, hμ, hzero⟩ := Multiset.mem_map.1 hmem
     refine Complex.Gammaℝ_ne_zero_of_re_pos ?_ hzero
     have := h.1 μ hμ
-    simp only [add_re, mul_re, re_ofNat, natCast_re, im_ofNat, natCast_im, mul_zero, sub_zero]
+    simp only [add_re, mul_re, re_ofNat, natCast_re, natCast_im, mul_zero, sub_zero]
     linarith
   · obtain ⟨ν, hν, hzero⟩ := Multiset.mem_map.1 hmem
     have hre : 0 < (s + ν + N).re := by
@@ -5006,7 +5008,7 @@ private theorem norm_le_of_edges {R C R' C' : Multiset ℂ} (hrelR : Multiset.Re
   have hGdiff : DifferentiableOn ℂ G {s : ℂ | A - 1 < s.re} :=
     (hΦ.differentiableOn).mul (differentiableOn_shiftFactor hN)
   have hstrip_sub : Complex.re ⁻¹' Ioo A B ⊆ {s : ℂ | A - 1 < s.re} := fun s hs => by
-    simp only [mem_preimage, mem_Ioo] at hs; simp only [mem_setOf_eq]; linarith [hs.1]
+    simp only [mem_preimage] at hs; simp only [mem_setOf_eq]; linarith [hs.1]
   have hclos_sub : closure (Complex.re ⁻¹' Ioo A B) ⊆ {s : ℂ | A - 1 < s.re} := by
     refine (Complex.continuous_re.closure_preimage_subset _).trans fun s hs => ?_
     rw [closure_Ioo hAB.ne, mem_preimage, mem_Icc] at hs
@@ -5271,7 +5273,7 @@ private theorem dq_strip (d : ArchDatumR P) {g : Matrix (Fin 2) (Fin 2) ℝ} (hg
     have hε'pos : 0 < ε' := div_pos hε (by linarith)
     have hKε : K * ε' ≤ ε := by
       rw [hε', mul_div_assoc']
-      rw [div_le_iff₀ (by linarith)]; nlinarith
+      rw [div_le_iff₀ (by linarith)]; linarith
     obtain ⟨δ₁, hδ₁, hR⟩ := hRmod (ε' / 2) (by positivity)
     obtain ⟨δ₂, hδ₂, hL⟩ := hLmod (ε' / 2 * ‖Q.epsilonFactor‖) (by positivity)
     refine ⟨min (min δ₁ δ₂) t₁, lt_min (lt_min hδ₁ hδ₂) ht₁, fun h h' hh hhδ hh' hh'δ s hsA hsB => ?_⟩
@@ -5361,7 +5363,7 @@ private theorem dq_strip (d : ArchDatumR P) {g : Matrix (Fin 2) (Fin 2) ℝ} (hg
         ((le_max_right _ _).trans (le_max_left _ _))
     have := hPL (dq d g X u a h) M (le_max_right _ _) (differentiable_dq d g X u a h) (dq_finiteOrder d g X u a h A B)
       hright hleft s (hAA''.le.trans hsA) (hsB.trans hBB'')
-    simpa [hM, mul_assoc] using this
+    simpa [mul_assoc] using this
 
 private def hseq (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 

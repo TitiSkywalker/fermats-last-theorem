@@ -1,7 +1,13 @@
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2
+module
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2
     {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F) [W.IsElliptic]

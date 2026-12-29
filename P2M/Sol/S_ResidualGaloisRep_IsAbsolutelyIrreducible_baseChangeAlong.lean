@@ -1,9 +1,10 @@
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
 
 open Module LinearMap

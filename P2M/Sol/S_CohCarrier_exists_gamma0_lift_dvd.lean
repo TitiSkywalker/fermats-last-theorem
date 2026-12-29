@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_gamma0_lift_dvd
 
 set_option autoImplicit false

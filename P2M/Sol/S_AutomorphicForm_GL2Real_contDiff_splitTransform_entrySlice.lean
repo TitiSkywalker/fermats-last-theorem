@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_contDiff_splitTransform_entrySlice
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ lemma rotation_mul_rotation (θ φ : ℝ) : rotation θ * rotation φ = rotation
   intro i j
   simp only [Matrix.GeneralLinearGroup.coe_mul, coe_rotation, Real.cos_add, Real.sin_add]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [Matrix.mul_apply] <;> ring
 
 lemma rotation_zero : rotation 0 = 1 := by
   apply Matrix.GeneralLinearGroup.ext
@@ -67,7 +73,7 @@ lemma coe_conj (a₁ a₂ u θ : ℝ) (h : a₁ * a₂ ≠ 0) :
     Real.sin_neg, neg_neg]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ent] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 lemma entrySlice_conj {P : Type*} (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (p : P)
     (a₁ a₂ u θ : ℝ) (h : a₁ * a₂ ≠ 0) :
@@ -438,7 +444,7 @@ lemma upperTriangular_swap {a₁ a₂ : ℝ} (hne : a₁ ≠ a₂) (u : ℝ) (h 
     intro h0
     apply hne
     have := congrArg Complex.im h0
-    simp [hz_def] at this
+    simp at this
     linarith
   set N : ℝ := ‖z‖ with hN
   have hN0 : N ≠ 0 := norm_ne_zero_iff.2 hz
@@ -452,19 +458,19 @@ lemma upperTriangular_swap {a₁ a₂ : ℝ} (hne : a₁ ≠ a₂) (u : ℝ) (h 
   intro i j
   rw [coe_conj, coe_upperTriangular, Matrix.of_apply]
   fin_cases i <;> fin_cases j
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+  · simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one,
       Fin.zero_eta, ent_00, hc, hs]
     field_simp
     linear_combination a₂ * hNsq
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  · simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.cons_val_zero, Fin.zero_eta, Fin.mk_one, ent_01, hc, hs]
     field_simp
     linear_combination u * hNsq
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  · simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Fin.mk_one, Fin.zero_eta, ent_10, hc, hs]
     field_simp
     ring
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  · simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Fin.mk_one, ent_11, hc, hs]
     field_simp
     linear_combination a₁ * hNsq

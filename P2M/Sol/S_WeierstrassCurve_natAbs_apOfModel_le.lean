@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natAbs_apOfModel_le
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem card_filter_equation_le_two (W : WeierstrassCurve.Affine F) (x : F) :
     rw [Multiset.mem_toFinset, mem_roots hq0, IsRoot.def, hq]
     have h := hy.2
     rw [WeierstrassCurve.Affine.equation_iff] at h
-    simp only [eval_add, eval_mul, eval_C, eval_pow, eval_X, hb, hc]
+    simp only [eval_add, eval_mul, eval_C, eval_pow, eval_X, hb]
     linear_combination h
   calc (Finset.univ.filter (fun y : F => W.Equation x y)).card
       ≤ q.roots.toFinset.card := Finset.card_le_card hsub
@@ -49,11 +55,11 @@ theorem card_filter_equation_le (W : WeierstrassCurve.Affine F) :
     refine le_trans ?_ (card_filter_equation_le_two W x)
     apply Finset.card_le_card_of_injOn Prod.snd
     · intro xy hxy
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq, hT] at hxy ⊢
+      simp only [Finset.coe_filter, Finset.mem_univ, true_and, hT] at hxy ⊢
       obtain ⟨heq, rfl⟩ := hxy
       simpa using heq
     · intro a ha b hb hab
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq, hT] at ha hb
+      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at ha hb
       exact Prod.ext (ha.2.trans hb.2.symm) hab
   calc ∑ x ∈ (Finset.univ : Finset F), (T.filter (fun xy : F × F => xy.1 = x)).card
       ≤ ∑ x ∈ (Finset.univ : Finset F), 2 := Finset.sum_le_sum (fun x _ => hfib x)
@@ -70,8 +76,8 @@ theorem natCard_point_le (W : WeierstrassCurve F) :
   have hg : Function.Injective g := by
     rintro (_ | ⟨x₁, y₁, h₁⟩) (_ | ⟨x₂, y₂, h₂⟩) h
     · rfl
-    · exact absurd h (by simp [g])
-    · exact absurd h (by simp [g])
+    · exact absurd h (by simp)
+    · exact absurd h (by simp)
     · simp only [g, Option.some.injEq, Subtype.mk.injEq, Prod.mk.injEq] at h
       obtain ⟨rfl, rfl⟩ := h
       rfl

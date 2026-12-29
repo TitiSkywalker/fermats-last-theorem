@@ -1,18 +1,19 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushoutAll
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushoutAll
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.RingHom.Smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_bc_baseChangeIso
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude_bc_lean
 
@@ -62,13 +63,13 @@ theorem kw_no3a_wdp_mprt_pmsCR_ambient_irrelevant_le_span_X :
     · have hmem : ((DirectSum.decompose (homogeneousSubmodule (Fin 3) R) p n
           : MvPolynomial (Fin 3) R)).IsHomogeneous n :=
         (MvPolynomial.mem_homogeneousSubmodule _ _).mp (SetLike.coe_mem _)
-      exact hmem.coeff_eq_zero (by simpa using Ne.symm h0)
+      exact hmem.coeff_eq_zero (Ne.symm h0)
   rw [← Set.image_univ, MvPolynomial.mem_ideal_span_X_image]
   intro m hm
   have hmne : m ≠ 0 := by
     rintro rfl; exact (MvPolynomial.mem_support_iff.mp hm) hc0
   obtain ⟨l, hl⟩ := Finsupp.ne_iff.mp hmne
-  exact ⟨l, Set.mem_univ l, by simpa using hl⟩
+  exact ⟨l, Set.mem_univ l, hl⟩
 
 theorem kw_no3a_wdp_mprt_pmsCR_irrelevant_le_span_mk_X
     (V : WeierstrassCurve.Projective R) :

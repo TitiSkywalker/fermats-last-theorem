@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_exists_mem_forall_not_mem_of_forall_not_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_exists_mem_forall_not_mem_of_forall_not_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subring_exists_forall_algEquiv_apply_eq_and_forall_mem_and_not_mem_valuationSubring
 
 set_option autoImplicit false

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_PadicAlgCl_ringOfIntegers_finite_and_isDiscreteValuationRing_and_isAdicComplete
+public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_finrank_adjoin_image_le_addVal_of_isDiscreteValuationRing_of_liesOverPrime
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ scoped instance isScalarTower_field : IsScalarTower (PadicAlgCl.ringOfIntegers p
 theorem natCast_ne_zero : ((p : ℕ) : PadicAlgCl.ringOfIntegers p K) ≠ 0 := by
   intro h
   have h' := congrArg (fun x : PadicAlgCl.ringOfIntegers p K => (x : PadicAlgCl p)) h
-  simp only [SubringClass.coe_natCast, Subalgebra.coe_zero] at h'
+  simp only [Subalgebra.coe_zero] at h'
   exact (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero) h'
 
 scoped instance isFractionRing : IsFractionRing (PadicAlgCl.ringOfIntegers p K) K := by
@@ -253,7 +258,7 @@ theorem exists_norm_sub_apply_lt (T : Set (PadicAlgCl p))
       _ = δ * B := by rw [← Finset.mul_sum]
       _ < ε := by
           rw [hδ, div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
-          nlinarith
+          linarith
 
 end Place
 

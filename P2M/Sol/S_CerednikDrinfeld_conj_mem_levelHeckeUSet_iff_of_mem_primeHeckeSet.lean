@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_conj_mem_levelHeckeUSet_iff_of_mem_primeHeckeSet
 
 set_option autoImplicit false
@@ -61,7 +64,7 @@ theorem disjoint_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' 
   rw [mem_placesOf_iff hℓ'] at hv'
   have hcop : IsCoprime (ℓ : 𝓞 ℚ) (ℓ' : 𝓞 ℚ) := by
     have := (Nat.isCoprime_iff_coprime.mpr h : IsCoprime (ℓ : ℤ) (ℓ' : ℤ))
-    simpa using this.map (Int.castRingHom (𝓞 ℚ))
+    exact this.map (Int.castRingHom (𝓞 ℚ))
   obtain ⟨x, y, hxy⟩ := hcop
   apply v.isPrime.ne_top
   rw [Ideal.eq_top_iff_one, ← hxy]
@@ -115,7 +118,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁

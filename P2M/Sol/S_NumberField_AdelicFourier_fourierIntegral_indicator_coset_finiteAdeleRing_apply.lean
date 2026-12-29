@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_indicator_coset_finiteAdeleRing_apply
 
 set_option autoImplicit false

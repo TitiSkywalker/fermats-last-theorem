@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_exists_grid_reProdIm
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_exists_grid_reProdIm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Complex.exists_grid_reProdIm {a₁ a₂ b₁ b₂ δ : ℝ} (ha : a₁ ≤ a₂) (hb : b₁ ≤ b₂) (hδ : 0 < δ) :
     ∃ (m n : ℕ) (c : Fin (m + 1) × Fin (n + 1) → ℂ),

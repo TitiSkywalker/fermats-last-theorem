@@ -1,13 +1,18 @@
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_degree_eq_zero_of_forall_eq_ord
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.FieldTheory.SeparableClosure
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_degree_eq_zero_of_forall_eq_ord
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.FieldTheory.SeparableClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_hasPrincipalDivisors_of_finiteDimensional_ratFunc_of_isSeparable
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -164,8 +169,7 @@ private theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -259,8 +263,7 @@ private theorem surjective_residueOfCenter (hw : w.restrict F = v) :
 
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
-  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
+  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
   have hsord : w.ord (algebraMap (integralClosureAt F' v) F' s) = 0 := by
     have h1 : ¬ 0 < w.ord (algebraMap (integralClosureAt F' v) F' s) := by
       rw [← mem_fiberCenter_iff_ord_pos hw hs0]
@@ -310,8 +313,7 @@ private theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   rw [show (toValuationSubringOfRestrictEq hw (a * t) - x)
       = (⟨_, hmem'⟩ : w.toValuationSubring) from Subtype.ext hcoe,
     w.mem_maximalIdeal_iff_ord_pos hcoene hmem']
-  rw [hfactor, w.ord_mul (by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
+  rw [hfactor, w.ord_mul ((IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
     (inv_ne_zero hsF), w.ord_inv, hsord, neg_zero, add_zero]
   exact (mem_fiberCenter_iff_ord_pos hw hdiffC).mp hdiffP
 

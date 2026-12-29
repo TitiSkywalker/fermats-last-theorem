@@ -1,28 +1,32 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_isFrameOn_invModule_tensor_module_of_ideal_eq_span
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_ker_ideal_eq_span_of_span_germ_eq_maximalIdeal_of_forall_isUnit_germ
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_iso_of_map_eq_smul_of_map_eq_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_stalkMap_maximalIdeal_eq_of_etale_restrict
-import Theorems.Thm_MvPolynomial_CrossingQuotient_maximalIdeal_stalk_eq_span_germ_sub
-import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
-import Theorems.Thm_ModularCurve_XOneP_smoothOfRelativeDimension_one_and_geometricallyIntegral_baseChange_twoChartModel_x1_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_isFrameOn_invModule_tensor_module_of_ideal_eq_span
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_ker_ideal_eq_span_of_span_germ_eq_maximalIdeal_of_forall_isUnit_germ
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_iso_of_map_eq_smul_of_map_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_stalkMap_maximalIdeal_eq_of_etale_restrict
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_maximalIdeal_stalk_eq_span_germ_sub
+public import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_XOneP_smoothOfRelativeDimension_one_and_geometricallyIntegral_baseChange_twoChartModel_x1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_nonempty_pullback_iso_ofPoint_tensor_idealModule_of_isFrameOn_of_map_eq_smul_twoChartModel_x1_mul
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin
 attribute [-simp] PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.normModuleFunctor_obj AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase AlgebraicCurve.TwoChartIntegralModel.polynomialToChartFin_X AlgebraicCurve.TwoChartIntegralModel.coe_chartBaseChange AlgebraicCurve.TwoChartIntegralModel.polynomialToChartInf_X AlgebraicCurve.TwoChartIntegralModel.ιFin_toBase AlgebraicCurve.TwoChartIntegralModel.ιFin_toBase_assoc AlgebraicCurve.TwoChartIntegralModel.coe_jChartFin AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase_assoc AlgebraicCurve.TwoChartIntegralModel.coe_jInvChartInf ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub
@@ -118,7 +122,7 @@ theorem isLocalization_away_natCast {p : ℕ} [hp : Fact p.Prime] (A : Valuation
 
       have hc' : (c : AlgebraicClosure ℚ) * z⁻¹ = ((p : ℕ) : AlgebraicClosure ℚ) ^ n := by
         have := congrArg (fun a : ↥A => (a : AlgebraicClosure ℚ)) hc
-        simpa using this
+        exact this
       show z * algebraMap ↥A (AlgebraicClosure ℚ) (((p : ℕ) : ↥A) ^ n) = algebraMap ↥A (AlgebraicClosure ℚ) c
       rw [map_pow, map_natCast, ← hc']
       show z * ((c : AlgebraicClosure ℚ) * z⁻¹) = (c : AlgebraicClosure ℚ)
@@ -218,22 +222,22 @@ theorem mul_U_sub_ne_zero (t xv yv : A) (hxv : xv * yv = algebraMap A A t) (hx :
       rw [← map_mul, hxv]; rfl
     rw [TrivSqZeroExt.algebraMap_eq_inl', ht]
     ext
-    · simp [K, D, x, y, a, b, fst_mul]
-    · simp [K, D, x, y, a, b, snd_mul]
+    · simp [D, x, y, a, b, fst_mul]
+    · simp [K, D, x, y, a, b]
       rw [mul_div_cancel₀ _ hx', neg_add_cancel]
   let g : CrossingQuotient A t →ₐ[A] D := CrossingQuotient.lift (t := t) a b hab
   let L := CrossingQuotient.lift (t := t) xv yv hxv
   have hfg : ((TrivSqZeroExt.fstHom A K K).comp g : CrossingQuotient A t →ₐ[A] K) =
       (Algebra.ofId A K).comp L := by
     apply CrossingQuotient.algHom_ext_chart
-    · simp [K, D, g, L, a, Algebra.ofId_apply, x]
-    · simp [K, D, g, L, b, Algebra.ofId_apply, x, y]
+    · simp [K, D, g, L, a, x]
+    · simp [D, g, L, b, Algebra.ofId_apply, x, y]
   intro h0
   have h1 := congrArg g h0
   rw [map_mul, map_sub, map_zero, AlgHom.commutes, CrossingQuotient.lift_U, TrivSqZeroExt.algebraMap_eq_inl'] at h1
   have h2 : (g s).fst = 0 := by
     have := congrArg TrivSqZeroExt.snd h1
-    simpa [K, D, a, snd_mul, x] using this
+    simpa [D, a, snd_mul, x] using this
   have h3 : algebraMap A K (L s) = 0 := by
     have := congrArg (fun φ : CrossingQuotient A t →ₐ[A] K => φ s) hfg
     simp only [AlgHom.comp_apply, Algebra.ofId_apply] at this
@@ -423,7 +427,7 @@ theorem key
       rintro ⟨I, hI⟩ hm
       change I = _ at hm
       subst hm
-      have hxv1 : xv * yv = tt := by simpa using hxv
+      have hxv1 : xv * yv = tt := hxv
       exact MvPolynomial.CrossingQuotient.maximalIdeal_stalk_eq_span_germ_sub (↥Pl) tt xv yv hxv1 hxv0 hI
     exact gen _ hfx₀
   have hfgerm : ∀ x : (U : Scheme.{0}),
@@ -861,7 +865,7 @@ theorem main
         have hz' : gq.base ((graphOver c yb.1 yb.2).base z) ∈ W₃ := hU' hz
         refine havoid _ hz' ⟨(Spec.map (CommRingCat.ofHom Pl.subtype)).base z, ?_⟩
         have := congrArg (fun k => k.base z) hP
-        simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at this
+        simp only [TopCat.coe_comp, Function.comp_apply] at this
         simpa [Scheme.Hom.comp_base] using this.symm
 
       have hsub : Subsingleton Γ(Spec (CommRingCat.of (AlgebraicClosure ℚ)), (graphOver c yb.1 yb.2) ⁻¹ᵁ (U' : Y.Opens)) := by

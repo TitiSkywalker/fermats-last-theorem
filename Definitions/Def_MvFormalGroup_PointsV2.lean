@@ -1,6 +1,12 @@
-import Definitions.Def_MvFormalGroup_NegV2
-import Mathlib.RingTheory.AdicCompletion.Topology
-import Mathlib.RingTheory.Finiteness.Ideal
+module
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Mathlib.RingTheory.AdicCompletion.Topology
+public import Mathlib.RingTheory.Finiteness.Ideal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

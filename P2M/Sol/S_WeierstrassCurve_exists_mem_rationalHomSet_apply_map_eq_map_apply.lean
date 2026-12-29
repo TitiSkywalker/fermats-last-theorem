@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem transfer {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [Finite V] {L
   have h1 : (1 : MvPolynomial V K) ∈ I := by
     have hrad : I.radical = ⊤ := by
       rw [← MvPolynomial.vanishingIdeal_zeroLocus_eq_radical (K := K) I, hZ]
-      exact eq_top_iff.2 fun p _ => by simp [MvPolynomial.vanishingIdeal]
+      exact eq_top_iff.2 fun p _ => by simp
     have : (1 : MvPolynomial V K) ∈ I.radical := hrad ▸ Submodule.mem_top
     obtain ⟨n, hn⟩ := this
     simpa using hn
@@ -136,7 +142,7 @@ theorem aeval_ev (p : F[X][Y]) (a b : MvPolynomial V k₀) :
 
 theorem aeval_gp (B : Finset k₀) (a : MvPolynomial V k₀) :
     MvPolynomial.aeval z (gp (MvPolynomial V k₀) B a) = gp L B (MvPolynomial.aeval z a) := by
-  simp [gp, map_prod]
+  simp [gp]
 
 theorem aeval_addX (W : WeierstrassCurve F) (a b c : MvPolynomial V k₀) :
     MvPolynomial.aeval z ((W⁄(MvPolynomial V k₀)).toAffine.addX a b c) =
@@ -282,13 +288,13 @@ variable (L : Type*) [Field L] [Algebra F L] [Algebra k₀ L] [IsScalarTower F k
 theorem atoms1_aeval (z : V1 → L) (i : I1) :
     MvPolynomial.aeval z (atoms1 W₁ dX dY B (MvPolynomial V1 k₀) MvPolynomial.X i) =
       atoms1 W₁ dX dY B L z i := by
-  cases i <;> simp [atoms1, aeval_ev, aeval_gp, map_sub, map_mul]
+  cases i <;> simp [atoms1, aeval_ev, aeval_gp, map_mul]
 
 variable {W₁ dX dY B L}
 
 theorem exists_sem1_of_not_S1 (h : ¬ S1 W₁ dX dY B L) :
     ∃ z : V1 → L, Φ1.sem (atoms1 W₁ dX dY B L z) := by
-  simp only [S1, not_forall, not_and_or, not_not, exists_prop] at h
+  simp only [S1, not_forall, not_and_or, not_not] at h
   obtain ⟨x, y, hxy, hg, hd⟩ := h
   refine ⟨fun v => match v with | .x => x | .y => y | .w => (gp L B x)⁻¹, ?_, ?_, ?_⟩
   · exact (equation_iff_ev L W₁ x y).1 hxy
@@ -780,7 +786,7 @@ theorem ExtData.indep (hD : ExtData ρ Bad Coll) (P R R' : G) (hR : R ∉ Bad) (
 theorem ExtData.exists_aux (hD : ExtData ρ Bad Coll) (P : G) : ∃ R, R ∉ Bad ∧ P + R ∉ Bad := by
   obtain ⟨R, hR⟩ := exists_notMem_of_finite
     (hD.bad_finite.union (finite_preimage_add _ hD.bad_finite P))
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or] at hR
+  simp only [Set.mem_union, not_or] at hR
   exact ⟨R, hR.1, hR.2⟩
 
 noncomputable def ExtData.ext (hD : ExtData ρ Bad Coll) : G →+ H :=
@@ -805,7 +811,7 @@ theorem ExtData.ext_apply_of_notMem (hD : ExtData ρ Bad Coll) {P : G} (hP : P �
     hD.ext P = ρ P := by
   obtain ⟨R, hR⟩ := exists_notMem_of_finite ((hD.bad_finite.union
     (finite_preimage_add _ hD.bad_finite P)).union (hD.coll_finite P))
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or] at hR
+  simp only [Set.mem_union, not_or] at hR
   obtain ⟨⟨hR1, hR2⟩, hR3⟩ := hR
   change ρ (P + (hD.exists_aux P).choose) - ρ (hD.exists_aux P).choose = ρ P
   rw [hD.indep P _ R (hD.exists_aux P).choose_spec.1 (hD.exists_aux P).choose_spec.2 hR1 hR2,
@@ -822,7 +828,7 @@ theorem finite_setOf_equation (x : L) : {y : L | (W⁄L).toAffine.Equation x y}.
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 theorem finite_setOf_X_eq (c : L) :
@@ -835,7 +841,7 @@ theorem finite_setOf_X_eq (c : L) :
     rfl
   refine hfin.subset ?_
   rintro P ⟨x, y, h, rfl, rfl⟩
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion]
   exact ⟨y, h.left, h, rfl⟩
 
 theorem infinite_point [IsAlgClosed L] [W.IsElliptic] : Infinite (W⁄L).Point := by
@@ -891,7 +897,7 @@ theorem main_of_rep {α₀ : (W₁⁄k₀).Point →+ (W₂⁄k₀).Point}
   set B : Finset k₀ := hB₀.toFinset with hBdef
   have hgood₀ : ∀ {x : k₀}, GoodX B k₀ x ↔ x ∉ B₀ := by
     intro x
-    simp only [GoodX, hBdef, Set.Finite.mem_toFinset, Algebra.algebraMap_self, RingHom.id_apply]
+    simp only [GoodX, hBdef, Set.Finite.mem_toFinset, RingHom.id_apply]
     exact ⟨fun h hx => h x hx rfl, fun h b hb hxb => h (hxb ▸ hb)⟩
 
   have hrho₀ : ∀ {x y : k₀} (h : (W₁⁄k₀).toAffine.Nonsingular x y), x ∉ B₀ →
@@ -937,9 +943,9 @@ theorem main_of_rep {α₀ : (W₁⁄k₀).Point →+ (W₂⁄k₀).Point}
     rcases P with _ | ⟨x, y, h⟩
     · exact Set.mem_insert _ _
     · refine Set.mem_insert_of_mem _ ?_
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_coe]
+      simp only [Set.mem_iUnion, Set.mem_setOf_eq]
       have : ¬ GoodX B k x := fun hg => hP ⟨x, y, h, rfl, hg⟩
-      simp only [GoodX, not_forall, not_not, exists_prop] at this
+      simp only [GoodX, not_forall, not_not] at this
       obtain ⟨b, hb, hxb⟩ := this
       exact ⟨b, hb, x, y, h, rfl, hxb⟩
   have hD : ExtData (rho k W₁ W₂ nX dX nY dY) Bad Coll := by
@@ -948,7 +954,7 @@ theorem main_of_rep {α₀ : (W₁⁄k₀).Point →+ (W₂⁄k₀).Point}
       rcases P with _ | ⟨x₁, y₁, h₁⟩
       · convert Set.finite_empty
         ext Q
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, Coll]
+        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨_, _, _, _, _, _, h, -⟩
         exact (some_ne_zero _ h.symm).elim
       · refine (finite_setOf_X_eq k W₁ x₁).subset ?_
@@ -975,7 +981,7 @@ theorem main_of_rep {α₀ : (W₁⁄k₀).Point →+ (W₂⁄k₀).Point}
       exact hx ⟨b, hb, by rw [hxb]; rfl⟩
     obtain ⟨hdX, hdY⟩ := hS1 x y h.left hg
     refine ⟨hdX, hdY, nonsingular_rho hS1 hS2 h hg, ?_⟩
-    rw [hD.ext_apply_of_notMem (by exact fun hb => hb ⟨x, y, h, rfl, hg⟩)]
+    rw [hD.ext_apply_of_notMem (fun hb => hb ⟨x, y, h, rfl, hg⟩)]
     exact rho_some hS1 hS2 h hg
   ·
     suffices hEq : (hD.ext.comp (Point.map (W' := W₁) ι)).eqLocus ((Point.map (W' := W₂) ι).comp α₀) = ⊤ by
@@ -1003,7 +1009,7 @@ theorem main_of_rep {α₀ : (W₁⁄k₀).Point →+ (W₂⁄k₀).Point}
         have hxb' : x = b := (ι).injective hxb
         exact hxB₀ (hxb' ▸ (Set.Finite.mem_toFinset hB₀).1 hb)
       obtain ⟨hdX₀, hdY₀, h', e⟩ := hrep x y h hxB₀
-      rw [Point.map_some, hD.ext_apply_of_notMem (by exact fun hb => hb ⟨_, _, _, rfl, hgx⟩),
+      rw [Point.map_some, hD.ext_apply_of_notMem (fun hb => hb ⟨_, _, _, rfl, hgx⟩),
         rho_some hS1 hS2 _ hgx, e, Point.map_some]
       refine some_eq_some k ?_ ?_
       · change ev k nX ((ι) x) ((ι) y) / ev k dX ((ι) x) ((ι) y) = (ι) (ev k₀ nX x y / ev k₀ dX x y)

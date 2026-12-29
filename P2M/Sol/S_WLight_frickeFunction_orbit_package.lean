@@ -1,30 +1,34 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Theorems.Thm_WLight_levelOne_hauptmodul_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_ModularForm_weierstrassP_torsion_qExpansion_package
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Adjoin.PowerBasis
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.LinearDisjoint
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Theorems.Thm_WLight_levelOne_hauptmodul_package
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_frickeFunction_orbit_package
 
 set_option autoImplicit false
@@ -143,7 +147,7 @@ private lemma vecMulSL_mul (N : ℕ) (a : Fin 2 → ZMod N) (γ δ : SL(2, ℤ))
   simp only [vecMulSL, Matrix.vecMul_vecMul]
   congr 1
   ext i k
-  simp [Matrix.map_apply, Matrix.mul_apply, Matrix.SpecialLinearGroup.coe_mul]
+  simp [Matrix.mul_apply, Matrix.SpecialLinearGroup.coe_mul]
 
 private lemma vecMulSL_one (N : ℕ) (a : Fin 2 → ZMod N) : vecMulSL N a 1 = a := by
   simp only [vecMulSL, Matrix.SpecialLinearGroup.coe_one,
@@ -190,12 +194,10 @@ private lemma disc_bdd : IsBoundedAtImInfty (⇑CuspForm.discriminant : ℍ → 
   (CuspFormClass.zero_at_infty CuspForm.discriminant).isBoundedAtImInfty
 
 private lemma disc_per1 :
-    Function.Periodic ((⇑CuspForm.discriminant : ℍ → ℂ) ∘ ofComplex) 1 := by
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant one_mem_strictPeriods_SL
+    Function.Periodic ((⇑CuspForm.discriminant : ℍ → ℂ) ∘ ofComplex) 1 := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant one_mem_strictPeriods_SL
 
 private lemma E4_per1 :
-    Function.Periodic ((⇑ModularForm.E₄ : ℍ → ℂ) ∘ ofComplex) 1 := by
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex ModularForm.E₄ one_mem_strictPeriods_SL
+    Function.Periodic ((⇑ModularForm.E₄ : ℍ → ℂ) ∘ ofComplex) 1 := SlashInvariantFormClass.periodic_comp_ofComplex ModularForm.E₄ one_mem_strictPeriods_SL
 
 private lemma E4_hol : MDiff (⇑ModularForm.E₄ : ℍ → ℂ) := ModularForm.E₄.holo'
 
@@ -237,7 +239,7 @@ private lemma NiceK.disc {K : IntermediateField ℚ ℂ} {N : ℕ} [NeZero N] :
     NiceK K N (⇑CuspForm.discriminant : ℍ → ℂ) := by
   refine ⟨perN_of_per1 disc_per1 N, disc_hol, disc_bdd, fun n => ?_⟩
   have hd := (weierstrassP_torsion_qExpansion_package N (NeZero.ne N) periodPairOfTau
-      hppT).2.2.2.1 (⇑CuspForm.discriminant : ℍ → ℂ) (by simpa using disc_per1) disc_hol disc_bdd n
+      hppT).2.2.2.1 (⇑CuspForm.discriminant : ℍ → ℂ) (disc_per1) disc_hol disc_bdd n
   rw [hd]
   split_ifs
   · obtain ⟨q, hq⟩ := (weierstrassP_torsion_qExpansion_package N (NeZero.ne N) periodPairOfTau
@@ -251,7 +253,7 @@ private lemma NiceK.E4 {K : IntermediateField ℚ ℂ} {N : ℕ} [NeZero N] :
     NiceK K N (⇑ModularForm.E₄ : ℍ → ℂ) := by
   refine ⟨perN_of_per1 E4_per1 N, E4_hol, E4_bdd, fun n => ?_⟩
   have hd := (weierstrassP_torsion_qExpansion_package N (NeZero.ne N) periodPairOfTau
-      hppT).2.2.2.1 (⇑ModularForm.E₄ : ℍ → ℂ) (by simpa using E4_per1) E4_hol E4_bdd n
+      hppT).2.2.2.1 (⇑ModularForm.E₄ : ℍ → ℂ) (E4_per1) E4_hol E4_bdd n
   rw [hd]
   split_ifs
   · obtain ⟨q, hq⟩ := (weierstrassP_torsion_qExpansion_package N (NeZero.ne N) periodPairOfTau
@@ -316,7 +318,7 @@ private lemma kPole_add {K : IntermediateField ℚ ℂ} {N : ℕ} [NeZero N] {f 
         = (f * ⇑CuspForm.discriminant ^ mf) * ⇑CuspForm.discriminant ^ mg := by
       rw [mul_assoc, ← pow_add]
     rcases Nat.eq_zero_or_pos mg with rfl | hmg
-    · simpa using niceK_mul_disc_pow hfm hfa
+    · exact niceK_mul_disc_pow hfm hfa
     · rw [this]
       exact (niceK_mul_disc_pow hfm hfa).mul (NiceK.disc.pow mg hmg.ne')
   have hg' : NiceK K N (g * ⇑CuspForm.discriminant ^ (mf + mg)) := by
@@ -360,7 +362,7 @@ lemma kPole_j (K : IntermediateField ℚ ℂ) [NeZero N] : KPole K N j := by
   refine ⟨hmd, 1, kPoleAt_of_niceK ?_⟩
   have hjd : j * ⇑CuspForm.discriminant ^ 1 = (⇑ModularForm.E₄ : ℍ → ℂ) ^ 3 := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_one, j, coe_cuspDisc]
+    simp only [Pi.mul_apply, Pi.pow_apply, j, coe_cuspDisc]
     field_simp [ModularForm.discriminant_ne_zero τ]
   rw [hjd]
   exact NiceK.E4.pow 3 (by norm_num)
@@ -372,10 +374,10 @@ lemma kPole_frickeF {K : IntermediateField ℚ ℂ} [NeZero N] (hK : kN N ≤ K)
   refine ⟨hmd, 1, ?_, ?_, ?_⟩
   · have hper := (pkg.2.2.2.2.1 i.1 i.2).1
     rw [frickeF_eq, coe_cuspDisc]
-    simpa [pow_one] using hper
+    simpa using hper
   · have hbd := pkg.2.2.2.1 i.1 i.2
     rw [frickeF_eq, coe_cuspDisc]
-    simpa [pow_one] using hbd
+    simpa using hbd
   · intro n
     have hco := (pkg.2.2.2.2.1 i.1 i.2).2 n
     rw [frickeF_eq, coe_cuspDisc]
@@ -410,7 +412,7 @@ lemma coeff_X_sub_C_mul (a : ℂ) (p : Polynomial ℂ) (k : ℕ) :
   congr 1
   cases k with
   | zero => simp [Polynomial.mul_coeff_zero]
-  | succ k' => simp [Polynomial.coeff_X_mul]
+  | succ k' => simp
 
 theorem orbitCoeff_slash_invariant
     (hperm : ∀ γ : SL(2, ℤ), ∃ σ : Equiv.Perm I, ∀ i τ, h i (γ • τ) = h (σ i) τ)
@@ -451,7 +453,7 @@ lemma PoleBounded.mul {f g : ℍ → ℂ} (hf : PoleBounded f) (hg : PoleBounded
   have hshape : ((f * g) * ⇑CuspForm.discriminant ^ (m1 + m2) : ℍ → ℂ) =
       (f * ⇑CuspForm.discriminant ^ m1) * (g * ⇑CuspForm.discriminant ^ m2) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, Pi.pow_apply]
     ring
   rw [hshape]
   exact hf2.mul hg2
@@ -463,7 +465,7 @@ lemma poleBounded_j : PoleBounded j := by
   · refine ⟨1, ?_⟩
     have hshape : (j * ⇑CuspForm.discriminant ^ 1 : ℍ → ℂ) = ⇑ModularForm.E₄ ^ 3 := by
       funext τ
-      simp only [Pi.mul_apply, Pi.pow_apply, pow_one, j]
+      simp only [Pi.mul_apply, pow_one, j]
       rw [congrFun CuspForm.coe_discriminant τ]
       exact div_mul_cancel₀ _ (ModularForm.discriminant_ne_zero τ)
     rw [hshape]
@@ -586,7 +588,7 @@ theorem frickeF_integral_over_j_mem_kN (N : ℕ) [NeZero N] :
   have hcoeffs : ∀ k, Q.coeff k = Polynomial.eval (j τ) (P k) := by
     intro k
     have h1 := congrFun (hP k) τ
-    simpa [orbitCoeff, hQ] using h1
+    simpa [orbitCoeff] using h1
   rw [hroot.symm, hexp, hlead, one_mul, add_comm]
   congr 1
   exact Finset.sum_congr rfl fun k _ => by rw [hcoeffs k]

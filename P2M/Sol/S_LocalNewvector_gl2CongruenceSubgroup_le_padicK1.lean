@@ -1,5 +1,11 @@
-import Definitions.Def_LocalNewvector_ConductorDatum
-import P2M.Util
+module
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem gl2CongruenceSubgroup_le_padicK1_impl (n : ℕ) :
   · rw [← PadicInt.norm_le_pow_iff_mem_span_pow]
     have h11 : ((g : Matrix (Fin 2) (Fin 2) ℚ_[p]) - 1) 1 1
         = (g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 1 - 1 := by
-      simp [Matrix.sub_apply]
+      simp
     have hnorm :
         ‖((principalPreimage p hg : Matrix (Fin 2) (Fin 2) ℤ_[p]) 1 1 - 1 : ℤ_[p])‖
           = ‖(g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 1 - 1‖ := by

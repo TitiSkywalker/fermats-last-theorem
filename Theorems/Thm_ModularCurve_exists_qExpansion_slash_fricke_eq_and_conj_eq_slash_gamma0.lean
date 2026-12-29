@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_qExpansion_slash_fricke_eq_and_conj_eq_slash_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups ModularForm
 

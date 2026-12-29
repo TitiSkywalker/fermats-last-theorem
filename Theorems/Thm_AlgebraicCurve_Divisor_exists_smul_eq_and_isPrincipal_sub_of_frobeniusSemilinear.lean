@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Divisor_exists_smul_eq_and_isPrincipal_sub_of_frobeniusSemilinear
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Divisor_exists_smul_eq_and_isPrincipal_sub_of_frobeniusSemilinear
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

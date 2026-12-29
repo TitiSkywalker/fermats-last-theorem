@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixPicNeronCarriers
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixPicNeronCarriers
+public import Definitions.Def_ModularCurve_X0MqResolvedTable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_x0MqResolvedTable_inter_equiv_of_swap_of_rev
 
 set_option autoImplicit false
@@ -24,8 +30,8 @@ theorem solution
   have hl : ∀ i : Fin 2, Φ (Sum.inl i) = Sum.inl (Fin.rev i) := by
     intro i
     fin_cases i
-    · simpa using hΦ0
-    · simpa using hΦ1
+    · exact hΦ0
+    · exact hΦ1
 
   have hadj : ∀ a b : X0MqComponents e, x0MqAdj e (Φ a) (Φ b) = x0MqAdj e a b := by
     intro a b
@@ -36,13 +42,13 @@ theorem solution
       simp only [x0MqAdj]
       congr 1
       apply propext
-      fin_cases i <;> simp [Fin.ext_iff] <;> omega
+      fin_cases i <;> simp <;> omega
     · rw [hl, hr]
       have hk := k.isLt
       simp only [x0MqAdj]
       congr 1
       apply propext
-      fin_cases j <;> simp [Fin.ext_iff] <;> omega
+      fin_cases j <;> simp <;> omega
     · rw [hr, hr]
       have hk := k.isLt
       have hl' := l.isLt

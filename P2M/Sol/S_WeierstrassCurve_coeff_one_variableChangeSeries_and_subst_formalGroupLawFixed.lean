@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_coeff_one_variableChangeSeries
-import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Theorems.Thm_WeierstrassCurve_variableChangeDenom_map_and_variableChangeSeries_map
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_coeff_one_variableChangeSeries
+public import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
+public import Theorems.Thm_WeierstrassCurve_variableChangeDenom_map_and_variableChangeSeries_map
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_coeff_one_variableChangeSeries_and_subst_formalGroupLawFixed
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem coeff_subst_pair_of_degree_eq_one {R : Type*} [CommRing R] {σ : Type*}
     simp [Finsupp.single_eq_single_iff]
   rw [finsum_eq_sum_of_support_subset _ (s := {Finsupp.single 0 1, Finsupp.single 1 1}) ?hs]
   · rw [Finset.sum_pair hne]
-    simp [smul_eq_mul]
+    simp
   · intro e he
     rw [Function.mem_support] at he
     simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
@@ -124,7 +129,7 @@ variable {R S : Type*} [CommRing R] [CommRing S] (W : WeierstrassCurve R) (C : V
 
 theorem hasSubst_X (i : Fin 2) :
     PowerSeries.HasSubst (MvPowerSeries.X i : MvPowerSeries (Fin 2) R) :=
-  PowerSeries.HasSubst.of_constantCoeff_zero (by simp [MvPowerSeries.constantCoeff_X])
+  PowerSeries.HasSubst.of_constantCoeff_zero (by simp)
 
 theorem constantCoeff_substX_psi (i : Fin 2) :
     MvPowerSeries.constantCoeff
@@ -138,8 +143,8 @@ theorem hasSubst_pair_psi :
         PowerSeries.subst (MvPowerSeries.X 1 : MvPowerSeries (Fin 2) R) (W.variableChangeSeries C)]) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (fun i => by
     fin_cases i
-    · simpa using constantCoeff_substX_psi W C 0
-    · simpa using constantCoeff_substX_psi W C 1)
+    · exact constantCoeff_substX_psi W C 0
+    · exact constantCoeff_substX_psi W C 1)
 
 theorem map_lhs : MvPowerSeries.map f (lhs W C) = lhs (W.map f) (C.map f) := by
   unfold lhs
@@ -228,7 +233,7 @@ theorem exists_specialisation {R : Type*} [CommRing R] (W : WeierstrassCurve R) 
   refine ⟨IsLocalization.Away.lift (MvPolynomial.X 5 : P) hg, ?_, ?_⟩
   · unfold W₁
     rw [WeierstrassCurve.map_map]
-    ext <;> simp [WP, WeierstrassCurve.map, g, v]
+    ext <;> simp [WP, g, v]
   · simp only [C₁, VariableChange.map]
     ext <;> simp [u₁, g, v, IsLocalization.Away.lift_eq]
 
@@ -445,7 +450,7 @@ theorem UAt_eq_fgGenW [W.IsElliptic] (ha : MvPowerSeries.constantCoeff a = 0) (h
   rw [map_smul_genW, vcXInv_xGen W C ha ha0, vcYInv_yGen W C ha ha0] at hQ
   have hUK : (genι (UAt W C a) : GenK σ R) ≠ 0 := genι_ne_zero (UAt_ne_zero ha ha0)
   have hchart := chart_of_equation ((C • W).genW σ) hUK hQ
-  simp only [genW, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆] at hchart
+  simp only [genW, map_a₂, map_a₃, map_a₄, map_a₆] at hchart
   have key : UAt W C a
       = psiAt W C a ^ 3 + MvPowerSeries.C (C • W).a₁ * psiAt W C a * UAt W C a
         + MvPowerSeries.C (C • W).a₂ * psiAt W C a ^ 2 * UAt W C a

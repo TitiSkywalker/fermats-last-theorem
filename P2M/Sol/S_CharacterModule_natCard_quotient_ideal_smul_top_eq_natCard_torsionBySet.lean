@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CharacterModule_natCard_eq_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CharacterModule_natCard_eq_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
 
 set_option autoImplicit false

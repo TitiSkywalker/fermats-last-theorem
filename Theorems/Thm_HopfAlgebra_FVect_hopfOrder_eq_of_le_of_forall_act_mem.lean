@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Definitions.Def_HopfAlgebra_FVectStructure
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_FVect_hopfOrder_eq_of_le_of_forall_act_mem
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_FVect_hopfOrder_eq_of_le_of_forall_act_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

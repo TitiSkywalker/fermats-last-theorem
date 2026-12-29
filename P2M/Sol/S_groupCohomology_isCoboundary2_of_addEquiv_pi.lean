@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isCoboundary2_of_addEquiv_pi
 
 set_option autoImplicit false
@@ -20,5 +26,5 @@ theorem solution
   have hc' : f (y⁻¹ * g, h) - f (y⁻¹, g * h) + f (y⁻¹, g) = y⁻¹ • f (g, h) := by
     rw [sub_add_eq_add_sub, hf y⁻¹ g h, add_sub_cancel_right]
   have := congrArg (fun p => e p 1) hc'
-  simp only [map_add, map_sub, Pi.add_apply, Pi.sub_apply, he, inv_inv, mul_one] at this
+  simp only [map_add, map_sub, Pi.sub_apply, he, inv_inv, mul_one] at this
   exact this

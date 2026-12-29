@@ -1,10 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_continuous_and_isCuspidalAlong_and_whittaker3_fnTwist3_eq_chiDetGL_mul
 
 set_option autoImplicit false

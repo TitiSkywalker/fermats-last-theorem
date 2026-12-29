@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_padicIntegers_localGaloisToGlobal_eq
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ lemma aeval_eq_prod_aroots_padicEmbedding (h : ℚ[X]) (hm : h.Monic) (α : Padi
     IsAlgClosed.splits _
   have hfac : h.map (algebraMap ℚ (AlgebraicClosure ℚ))
       = ((h.aroots (AlgebraicClosure ℚ)).map (fun r => X - C r)).prod := by
-    simpa [Polynomial.aroots] using
+    simpa using
       hsplit.eq_prod_roots_of_monic (hm.map (algebraMap ℚ (AlgebraicClosure ℚ)))
   have hmapmap : h.map (algebraMap ℚ (PadicAlgCl q))
       = (h.map (algebraMap ℚ (AlgebraicClosure ℚ))).map (padicEmbedding q).toRingHom := by

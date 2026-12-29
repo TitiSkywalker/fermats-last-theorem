@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Theorems.Thm_NeronModelInfra_TopFormOrder_span_topFormMap_iotaMulti_eq_top_and_exists_units_eq_smul_of_isLocalization_away
-import Theorems.Thm_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
-import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Theorems.Thm_NeronModelInfra_TopFormOrder_span_topFormMap_iotaMulti_eq_top_and_exists_units_eq_smul_of_isLocalization_away
+public import Theorems.Thm_IsNoetherianRing_exists_unit_mul_zpow_eq_of_span_singleton_isPrime
+public import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_TopFormOrder_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_span_singleton_eq_top
 
 set_option autoImplicit false
@@ -89,7 +94,7 @@ theorem solution
   have hbc' : algebraMap B B' (b * c) = algebraMap B B' (algebraMap R B ϖ ^ (k + l)) := by
     have hu1 : (u : B') * ((u⁻¹ : B'ˣ) : B') = 1 := Units.mul_inv u
     rw [map_mul, ← hbk, ← hcl]
-    simp only [map_pow, map_mul, pow_add]
+    simp only [map_pow, map_mul]
     linear_combination (algebraMap B B' (algebraMap R B ϖ) ^ k * algebraMap B B' (algebraMap R B ϖ) ^ l) * hu1
   obtain ⟨⟨_, N, rfl⟩, hN⟩ := IsLocalization.exists_of_eq (M := Submonoid.powers (algebraMap R B ϖ)) hbc'
   simp only at hN

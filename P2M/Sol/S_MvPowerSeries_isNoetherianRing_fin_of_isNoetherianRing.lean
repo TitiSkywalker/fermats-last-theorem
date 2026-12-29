@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_isNoetherianRing_fin_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -23,9 +29,9 @@ private theorem Finsupp.sumElim_injective2 :
     Function.Injective2 (Finsupp.sumElim : (α →₀ ℕ) → (β →₀ ℕ) → (α ⊕ β →₀ ℕ)) := by
   intro a a' b b' h
   constructor
-  · simpa [Finsupp.comapDomain_inl_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inl d Sum.inl_injective.injOn) h
-  · simpa [Finsupp.comapDomain_inr_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inr d Sum.inr_injective.injOn) h
 
 private theorem Finsupp.sumElim_eq_zero_iff {a : α →₀ ℕ} {b : β →₀ ℕ} :

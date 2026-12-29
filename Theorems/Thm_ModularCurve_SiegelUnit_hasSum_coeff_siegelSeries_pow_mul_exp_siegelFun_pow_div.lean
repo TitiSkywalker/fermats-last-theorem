@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Definitions.Def_ModularCurve_LevelFunctionField
-import P2M.Util
-import P2M.Sol.S_ModularCurve_SiegelUnit_hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Definitions.Def_ModularCurve_LevelFunctionField
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_SiegelUnit_hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

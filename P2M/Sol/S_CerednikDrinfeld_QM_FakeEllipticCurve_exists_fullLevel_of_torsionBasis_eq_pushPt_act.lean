@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_fullLevel_of_torsionBasis_eq_pushPt_act
 
 set_option autoImplicit false
@@ -147,7 +153,7 @@ theorem solution
     obtain ⟨c, hc⟩ := hgen ⟨1, hΛ.one_mem⟩
     have hP1 : P = pushPt (E.act ⟨1, hΛ.one_mem⟩) (E.act_over _) P := by
       apply Subtype.ext
-      simp only [pushPt, mapPt_coe, E.act_one hΛ.one_mem, Category.comp_id]
+      simp only [mapPt_coe, E.act_one hΛ.one_mem, Category.comp_id]
     rw [nsmulPt_eq_pow, hP1, pushPt_congr E _ hc, pushPt_sum]
     simp only [← hQP]
     rw [← DbAux.one_def, ← Finset.prod_pow]
@@ -194,7 +200,7 @@ theorem solution
             add_zero, add_zero, add_zero, pow_succ, ← DbAux.one_def]
           calc v 0 ^ n 0 * v 0 * v 1 ^ n 1 * v 2 ^ n 2 * v 3 ^ n 3
               = (v 0 ^ n 0 * v 1 ^ n 1 * v 2 ^ n 2 * v 3 ^ n 3) * v 0 := by
-                simp only [mul_assoc, mul_comm, mul_left_comm]
+                simp only [mul_assoc, mul_comm]
             _ = (v 0)⁻¹ * v 0 := by rw [hn']
             _ = 1 := inv_mul_cancel _
       ·

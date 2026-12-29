@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Corestriction2
-import Theorems.Thm_groupCohomology_Cores_cores_map_res_eq_index_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Corestriction2
+public import Theorems.Thm_groupCohomology_Cores_cores_map_res_eq_index_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_eq_zero_of_map_res_two_eq_zero_of_coprime
 
 set_option autoImplicit false

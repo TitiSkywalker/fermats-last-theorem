@@ -1,50 +1,37 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Theorems.Thm_AutomorphicForm_integral_rationalTorusUnipotentQuotient_section_mul_conj_eq_mul_setIntegral_iwasawa_of_window
-import Theorems.Thm_AutomorphicForm_lintegral_canonicalTruncationDomain_enorm_pseudoEisenstein_mul_enorm_truncatedSection_add_tsum_lt_top_of_re_lt_re
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_setIntegral_lambdaT_mul_conj_eq_setIntegral_lambdaT_mul_conj_lambdaT_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_exists_forall_lambdaT_pseudoEisenstein_eq_pseudoEisenstein_ite_adelicHeight_le_of_mem_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_setIntegral_mul_pseudoEisenstein_eq_integral_rationalTorusUnipotentQuotient_constantTerm_mul
-import Theorems.Thm_AutomorphicForm_constantTerm_bruhatEisenstein_eq_section_add_weylIntertwiningIntegral
-import Theorems.Thm_AutomorphicForm_isInducedSection_and_continuous_weylIntertwiningIntegral_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_NumberField_Idele_exists_setLIntegral_indicator_ideleNorm_sq_mul_mem_Icc_eq_const
-import Theorems.Thm_NumberField_Idele_exists_setLIntegral_comp_ideleNorm_eq_mul_lintegral_Ioi
-import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_AutomorphicForm_IsInducedSection_apply_globalPoints_mul_of_mem_borelSubgroup_and_apply_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_continuous_pseudoEisenstein_of_isInducedSection_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_pseudoEisenstein_globalPoints_mul_eq_of_forall_mem_borelSubgroup_of_summable
-import Theorems.Thm_AutomorphicForm_memLp_two_lambdaT_pseudoEisenstein_restrict_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_TateGlobal_setIntegral_mul_apply_ideleNorm_eq_zero_of_isIdeleClassChar_of_exists_ideleNorm_eq_one_ne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Theorems.Thm_AutomorphicForm_integral_rationalTorusUnipotentQuotient_section_mul_conj_eq_mul_setIntegral_iwasawa_of_window
+public import Theorems.Thm_AutomorphicForm_lintegral_canonicalTruncationDomain_enorm_pseudoEisenstein_mul_enorm_truncatedSection_add_tsum_lt_top_of_re_lt_re
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_setIntegral_lambdaT_mul_conj_eq_setIntegral_lambdaT_mul_conj_lambdaT_canonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_exists_forall_lambdaT_pseudoEisenstein_eq_pseudoEisenstein_ite_adelicHeight_le_of_mem_canonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_setIntegral_mul_pseudoEisenstein_eq_integral_rationalTorusUnipotentQuotient_constantTerm_mul
+public import Theorems.Thm_AutomorphicForm_isInducedSection_and_continuous_weylIntertwiningIntegral_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_exists_lintegral_rationalTorusUnipotentQuotientMeasure_eq_mul_setLIntegral_iwasawa
+public import Theorems.Thm_AutomorphicForm_continuous_pseudoEisenstein_of_isInducedSection_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_memLp_two_lambdaT_pseudoEisenstein_restrict_canonicalTruncationDomain
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_NumberField_TateGlobal_setIntegral_mul_apply_ideleNorm_eq_zero_of_isIdeleClassChar_of_exists_ideleNorm_eq_one_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_cross_and_eq_zero_two_pairs_slab_of_re_lt_re
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg
@@ -140,7 +127,7 @@ theorem exists_norm_pushforward (D : Set (AdeleRing (𝓞 F) F)ˣ) (hD : Measura
 
 theorem ofReal_exp_cpow (R : ℝ) (X : ℂ) : ((Real.exp R : ℝ) : ℂ) ^ X = Complex.exp ((R : ℂ) * X) := by
   rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast (Real.exp_pos R).ne'), Complex.ofReal_exp,
-    Complex.log_exp (by simp [Real.pi_pos]) (by simpa using Real.pi_pos.le), mul_comm]
+    Complex.log_exp (by simp [Real.pi_pos]) (Real.pi_pos.le), mul_comm]
 
 theorem setIntegral_Ioc_zero_exp_cpow_sub_one {X : ℂ} (hX : 0 < X.re) (R : ℝ) :
     ∫ y in Set.Ioc 0 (Real.exp R), ((y : ℝ) : ℂ) ^ (X - 1) = Complex.exp ((R : ℂ) * X) / X := by
@@ -371,7 +358,7 @@ theorem torus_window_integral_eq (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ)
         I.indicator (fun y => ((y : ℝ) : ℂ) ^ (X - 1)) y := by
       intro y hy
       by_cases h : y ∈ I
-      · simp only [hwfn, Set.indicator_of_mem h, one_mul]
+      · simp only [hwfn, Set.indicator_of_mem h]
         rw [Complex.cpow_sub _ _ (by exact_mod_cast (ne_of_gt hy : y ≠ 0)), Complex.cpow_one, Complex.ofReal_inv]
         field_simp
       · simp only [hwfn, Set.indicator_of_notMem h, zero_mul, mul_zero]
@@ -496,8 +483,7 @@ theorem integrand_eq {μ ν μ' ν' : (𝔸)ˣ →* ℂˣ}
   have hz : (((α z : ℝˣ) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hα z).ne'
   have ht : (((α t : ℝˣ) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hα t).ne'
   rw [map_mul (starRingEnd ℂ), conj_etaFst_val hμ', conj_etaSnd_val hν', etaFst_apply, etaSnd_apply]
-  simp only [Units.val_mul, cpowChar_apply_val, map_mul, Complex.ofReal_mul, Complex.ofReal_inv, mul_inv,
-    Complex.mul_cpow_ofReal_nonneg (hα z).le (hα t).le]
+  simp only [Units.val_mul, cpowChar_apply_val, map_mul, Complex.ofReal_mul, Complex.ofReal_inv, Complex.mul_cpow_ofReal_nonneg (hα z).le (hα t).le]
 
   have hzpow : (((α z : ℝˣ) : ℝ) : ℂ) ^ (s + 1 / 2) * (((α z : ℝˣ) : ℝ) : ℂ) ^ (-(s + 1 / 2))
       * ((((α z : ℝˣ) : ℝ) : ℂ) ^ (conj s' + 1 / 2) * (((α z : ℝˣ) : ℝ) : ℂ) ^ (-(conj s' + 1 / 2))) = 1 := by
@@ -647,7 +633,7 @@ theorem nullMeasurableSet_of_restrict {X : Type*} [MeasurableSpace X] {μ : Meas
       exact ⟨hs, Or.inl ht'⟩
   have e2 : (t ∩ S) \ s = (t \ s) ∩ S := by
     ext x
-    simp only [Set.mem_diff, Set.mem_inter_iff]
+    simp only [Set.mem_inter_iff]
     constructor
     · rintro ⟨⟨ht', hS'⟩, hs⟩; exact ⟨⟨ht', hs⟩, hS'⟩
     · rintro ⟨⟨ht', hs⟩, hS'⟩; exact ⟨⟨ht', hS'⟩, hs⟩
@@ -880,7 +866,7 @@ theorem solution
       Matrix.GeneralLinearGroup.det (unipotentGL2 u : AdelicGL2 (𝓞 F) F) = 1 := by
     intro u
     ext
-    simp [Matrix.det_fin_two_of]
+    simp
   have hSG : ∀ (γ : GL (Fin 2) F) (x : AdelicGL2 (𝓞 F) F),
       globalPoints (𝓞 F) F γ * x ∈ {g : AdelicGL2 (𝓞 F) F | ideleNorm F (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β} ↔
         x ∈ {g : AdelicGL2 (𝓞 F) F | ideleNorm F (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β} := by
@@ -1060,7 +1046,7 @@ theorem solution
     have ht₂ := torus_halfline_lo F αm hαdef hαm ν μ hν hμ D D hDm hDm hDF hDF α β Cz hCzT hCz V hVT hVl hV (-s) s'
       (by simp only [Complex.add_re, Complex.conj_re, Complex.neg_re]; linarith) R
     have ht₃ := torus_halfline_hi F αm hαdef hαm μ ν hμ hν D D hDm hDm hDF hDF α β Cz hCzT hCz V hVT hVl hV s (-s')
-      (by simp only [Complex.add_re, Complex.conj_re, Complex.neg_re, map_neg]; linarith) R
+      (by simp only [Complex.add_re, Complex.conj_re, Complex.neg_re]; linarith) R
     have ht₄ := DW (κ₁ := ν) (κ₂ := μ) hμ hν hνF hμF hμF hνF hexCB (-s) (-s') (Set.Ioi (Real.exp R))
     rw [ht₁] at he₁
     rw [ht₂] at he₂
@@ -1069,7 +1055,7 @@ theorem solution
 
     refine hstepA.trans ?_
     rw [hUnf, hexp, e1, e2, e3, he₁, he₂, he₃, he₄]
-    simp only [map_neg, mul_zero, zero_add, sub_zero]
+    simp only [map_neg, mul_zero, sub_zero]
     rw [show -s + (starRingEnd ℂ) s' = -(s - (starRingEnd ℂ) s') by ring,
       show s + -(starRingEnd ℂ) s' = s - (starRingEnd ℂ) s' by ring]
     simp only [mul_neg, div_neg, Complex.ofReal_mul]

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_X0
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
-import P2M.Sol.S_ModularCurve_qExpansion_E6_eq_map_mk
+module
+public import Definitions.Def_ModularCurve_X0
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_qExpansion_E6_eq_map_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open UpperHalfPlane ModularForm Finset
 theorem ModularCurve.qExpansion_E6_eq_map_mk :

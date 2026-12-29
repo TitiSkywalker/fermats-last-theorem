@@ -1,12 +1,19 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_exists_isCompl_pow_F_le_and_L_inf_eq_bot
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 universe u
 
@@ -29,13 +36,13 @@ theorem O_cancel (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) {a : 𝓞} (h : (p :
 theorem vec_cancel (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) {x y : Fin r → 𝓞}
     (h : (p : 𝓞) • x = (p : 𝓞) • y) : x = y := by
   have h0 : (p : 𝓞) • (x - y) = 0 := by rw [smul_sub, h, sub_self]
-  have : x - y = 0 := funext fun i => O_cancel p hp (by simpa using congrFun h0 i)
+  have : x - y = 0 := funext fun i => O_cancel p hp (congrFun h0 i)
   exact sub_eq_zero.mp this
 
 theorem endo_cancel (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) {S T : Module.End 𝓞 (Fin r → 𝓞)}
     (h : (p : 𝓞) • S = (p : 𝓞) • T) : S = T := by
   refine LinearMap.ext fun m => ?_
-  exact vec_cancel p hp (by simpa using LinearMap.congr_fun h m)
+  exact vec_cancel p hp (LinearMap.congr_fun h m)
 
 section complete
 
@@ -151,8 +158,7 @@ theorem redMat_eq_zero (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.sp
   have hent : ∀ i j : Fin r, ∃ c : 𝓞, LinearMap.toMatrix' T i j = (p : 𝓞) * c := by
     intro i j
     have hij := congrFun (congrFun h i) j
-    simp only [redMat, RingHom.coe_comp, Function.comp_apply, RingHom.mapMatrix_apply,
-      Matrix.map_apply, Matrix.zero_apply] at hij
+    simp only [redMat, RingHom.coe_comp, Function.comp_apply, Matrix.map_apply, Matrix.zero_apply] at hij
     have : LinearMap.toMatrix' T i j ∈ RingHom.ker (algebraMap 𝓞 (ZMod p)) := hij
     rw [hker, Ideal.mem_span_singleton] at this
     exact this

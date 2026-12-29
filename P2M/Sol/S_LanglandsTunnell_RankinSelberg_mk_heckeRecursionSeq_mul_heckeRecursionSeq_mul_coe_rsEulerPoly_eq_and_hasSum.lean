@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_mk_heckeRecursionSeq_mul_heckeRecursionSeq_mul_coe_rsEulerPoly_eq_and_hasSum
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem coe_eq (a b a' b' : ℂ) :
         PowerSeries.C (b ^ 2 * b' ^ 2) * PowerSeries.X ^ 4 := by
   simp only [rsEulerPoly, Polynomial.coe_add, Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_C,
     Polynomial.coe_X]
-  simp only [map_add, map_sub, map_neg, map_mul, map_pow, map_zero, map_one, map_ofNat]
+  simp only [map_add, map_sub, map_neg, map_mul, map_pow, map_zero, map_one]
   ring
 
 theorem coeff_mul_C_mul_X_pow (φ : PowerSeries ℂ) (c : ℂ) (k d : ℕ) :
@@ -96,19 +102,18 @@ theorem mk_mul_eq (N lam om lam' om' : ℂ) :
   · simp [h0, h0', h1, h1']
   · simp only [show (1 : ℕ) ≤ 0 + 1 + 1 by omega, show (2 : ℕ) ≤ 0 + 1 + 1 by omega,
       show ¬ (3 : ℕ) ≤ 0 + 1 + 1 by omega, show ¬ (4 : ℕ) ≤ 0 + 1 + 1 by omega, if_true, if_false,
-      show 0 + 1 + 1 - 1 = 1 by omega, show 0 + 1 + 1 - 2 = 0 by omega, show 0 + 1 + 1 = 2 by omega,
+      show 0 + 1 + 1 - 1 = 1 by omega, show 0 + 1 + 1 = 2 by omega,
       show (2 = 0) = False by simp, add_zero]
     rw [h2, h2', h1, h1', h0, h0']
     ring
   · simp only [show (1 : ℕ) ≤ 0 + 1 + 1 + 1 by omega, show (2 : ℕ) ≤ 0 + 1 + 1 + 1 by omega,
       show (3 : ℕ) ≤ 0 + 1 + 1 + 1 by omega, show ¬ (4 : ℕ) ≤ 0 + 1 + 1 + 1 by omega, if_true, if_false,
-      show 0 + 1 + 1 + 1 - 1 = 2 by omega, show 0 + 1 + 1 + 1 - 2 = 1 by omega,
-      show 0 + 1 + 1 + 1 - 3 = 0 by omega, show 0 + 1 + 1 + 1 = 3 by omega,
+      show 0 + 1 + 1 + 1 - 1 = 2 by omega, show 0 + 1 + 1 + 1 - 3 = 0 by omega, show 0 + 1 + 1 + 1 = 3 by omega,
       show (3 = 0) = False by simp, show (3 = 2) = False by simp, add_zero]
     rw [h3, h3', h2, h2', h1, h1', h0, h0']
     ring
   · have e : n + 1 + 1 + 1 + 1 = n + 4 := by ring
-    simp only [e, show (1 : ℕ) ≤ n + 4 by omega, show (2 : ℕ) ≤ n + 4 by omega,
+    simp only [show (1 : ℕ) ≤ n + 4 by omega, show (2 : ℕ) ≤ n + 4 by omega,
       show (3 : ℕ) ≤ n + 4 by omega, show (4 : ℕ) ≤ n + 4 by omega, if_true,
       show n + 4 - 1 = n + 3 by omega, show n + 4 - 2 = n + 2 by omega, show n + 4 - 3 = n + 1 by omega,
       show n + 4 - 4 = n by omega, show (n + 4 = 0) = False by simp, show (n + 4 = 2) = False by simp,
@@ -222,7 +227,7 @@ theorem eval_ne_zero_and_hasSum (N lam om lam' om' : ℂ) (x : ℂ)
     intro n
     have := congrArg (PowerSeries.coeff n) (mk_mul_eq N lam om lam' om')
     rw [PowerSeries.coeff_mul] at this
-    simpa only [PowerSeries.coeff_mk, Polynomial.coeff_coe, ← hu, ← hu', ← hR, ← hr] using this
+    simpa only [PowerSeries.coeff_mk, Polynomial.coeff_coe, ← hu, ← hu', ← hr] using this
   have hprod : (∑' m, u m * u' m * x ^ m) * R.eval x = 1 - om / N * (om' / N) * x ^ 2 := by
     rw [← hg_sum, tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm hsumm_norm hg_norm, ← hr_sum]
     refine tsum_congr fun n => ?_
@@ -245,7 +250,7 @@ theorem eval_ne_zero_and_hasSum (N lam om lam' om' : ℂ) (x : ℂ)
         _ = (‖x‖ * (M * M')) * ‖x‖ := by ring
         _ < 1 := by
             have := mul_lt_one_of_nonneg_of_lt_one_left hr0 hx (le_of_lt hx1)
-            simpa using this
+            exact this
     intro h0
     have h1 : om / N * (om' / N) * x ^ 2 = 1 := (sub_eq_zero.mp h0).symm
     rw [h1, norm_one] at hlt

@@ -1,28 +1,28 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_PeriodMap
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_edgeNondegAt_stdEdge_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_cover_pullback_map_inEdgeChart_stdEdge_line_eq
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_isCartierQuadruple_isQuadrupleOf_of_line_eq_of_charP
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_ringHom_centralizer_matrix_injective_and_rigidification_compat
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsPeriodValue_isPullback_of_isTranslate
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_comp_frobenius_pow_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_exists_hasKernelOfDegree_of_generalLinearGroup_coe_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isCanonicalLMap_toGradedCartierModuleData_of_isSpecial_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isCartierQuadruple_of_isAdmissible_of_lieVarpi_eq_zero_wittVector
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_forall_existsUnique_isQuadrupleOf_and_forall_exists_and_isIsomorphic_iff_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_PeriodMap
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_edgeNondegAt_stdEdge_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_cover_pullback_map_inEdgeChart_stdEdge_line_eq
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_isCartierQuadruple_isQuadrupleOf_of_line_eq_of_charP
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_ringHom_centralizer_matrix_injective_and_rigidification_compat
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsPeriodValue_isPullback_of_isTranslate
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_comp_frobenius_pow_of_hasKernelOfDegree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_cover_isAdmissible_isCartierQuadruple_isQuadrupleOf_of_isQuadrupleOf_of_lieVarpi_eq_zero_of_charP
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup instTopologicallyFGOfFiniteType CerednikDrinfeld.LubinTate.instIsCommMap CerednikDrinfeld.LubinTate.instFintypeGaloisFieldTwo CerednikDrinfeld.LubinTate.sigma_isComm CerednikDrinfeld.LubinTate.sigmaBar_isComm CerednikDrinfeld.BoxBasisLemma.instDecidableInBox CerednikDrinfeld.Standard.law_isComm MvFormalGroup.CartierModule.instModulePadicInt
 attribute [-simp] MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt CerednikDrinfeld.Standard.emb_inr CerednikDrinfeld.BoxBasisLemma.toFinsupp_apply CerednikDrinfeld.Standard.chi_zero CerednikDrinfeld.Standard.emb_inl CerednikDrinfeld.Standard.chi_one CerednikDrinfeld.FormalODModule.frobTwist_F
@@ -66,7 +66,7 @@ theorem exists_pow_smul_eq_map (p : ℕ) [Fact p.Prime] (M : Matrix (Fin 2) (Fin
     exact mul_le_one₀ h1 (norm_nonneg _) (hn (i, j))
   refine ⟨N, Matrix.of fun i j => ⟨(p : ℚ_[p]) ^ N * M i j, hint i j⟩, ?_⟩
   ext i j
-  simp [Matrix.smul_apply, smul_eq_mul]
+  simp [smul_eq_mul]
 
 theorem exists_comp_frobenius_pow_eq (p : ℕ) [Fact p.Prime] (k : Type) [CommRing k] [CharP k p] [PerfectRing k p]
     {L : Type} [CommRing L] (ψL : WittVector p k →+* L) (m' : ℕ) :
@@ -74,7 +74,7 @@ theorem exists_comp_frobenius_pow_eq (p : ℕ) [Fact p.Prime] (k : Type) [CommRi
   refine ⟨ψL.comp (((WittVector.frobeniusEquiv p k).symm : WittVector p k ≃+* WittVector p k).toRingHom ^ m'), ?_⟩
   apply RingHom.ext
   intro a
-  simp only [RingHom.comp_apply, RingHom.coe_pow]
+  simp only [RingHom.comp_apply]
   congr 1
   have hl : Function.LeftInverse (((WittVector.frobeniusEquiv p k).symm : WittVector p k ≃+* WittVector p k).toRingHom)
       (WittVector.frobenius : WittVector p k →+* WittVector p k) := fun b =>
@@ -124,7 +124,7 @@ theorem eq_of_isPullback_pullback (p : ℕ) [Fact p.Prime] {B : Type} [CommRing 
       (actBaseChange B g M).toLinearMap = d.line M
   rw [DeligneDatum.line_transport (p : ℤ_[p]) d heq, d.homothety u M]
   ext z
-  simp only [Submodule.mem_comap, LinearEquiv.coe_coe, Submodule.mem_map]
+  simp only [Submodule.mem_comap, LinearEquiv.coe_coe]
   constructor
   · rintro ⟨_, ⟨y, hy, rfl⟩, hyz⟩
     rw [hcomp] at hyz

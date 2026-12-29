@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_mem_isFrameOn
 
 set_option autoImplicit false

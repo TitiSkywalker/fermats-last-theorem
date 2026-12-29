@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Theorems.Thm_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
-import Theorems.Thm_LanglandsTunnell_ExplicitLift_exists_mem_closure_map_red_eq_of_det_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Theorems.Thm_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
+public import Theorems.Thm_LanglandsTunnell_ExplicitLift_exists_mem_closure_map_red_eq_of_det_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ExplicitLift_exists_monoidHom_map_red_eq
 
 set_option autoImplicit false

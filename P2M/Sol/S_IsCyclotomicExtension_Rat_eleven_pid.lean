@@ -1,11 +1,17 @@
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Ideal.Pointwise
-import Mathlib.RingTheory.ZMod
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Pointwise
+public import Mathlib.RingTheory.ZMod
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Rat_eleven_pid
 
 p2m_open "NumberField Module NumberField.InfinitePlace Nat Real RingOfIntegers NumberField.RingOfIntegers Finset IsCyclotomicExtension.Rat Polynomial Real.Polynomial Polynomial.cyclotomic Ideal NumberField.Ideal"
@@ -46,7 +52,7 @@ theorem M11 : ⌊(M K)⌋₊ = 58 := by
   rw [discr_prime 11 K, IsCyclotomicExtension.finrank (n := 11) K
     (irreducible_rat (by norm_num)), nrComplexPlaces_eq_totient_div_two 11, totient_prime
       (by norm_num)]
-  simp only [Nat.add_one_sub_one, reduceDiv, cast_ofNat, Int.reduceNeg, Int.reducePow,
+  simp only [Nat.add_one_sub_one, reduceDiv, cast_ofNat, Int.reducePow,
     reduceSub, neg_mul, one_mul, Int.cast_neg, Int.cast_ofNat, abs_neg, abs_ofNat]
   exact crazy11
 
@@ -69,7 +75,7 @@ theorem isPrincipal_of_liesOver_twentythree (P : Ideal (𝓞 K)) [hP : P.IsPrime
 
   have hrel : z ^ 10 + z ^ 9 + z ^ 8 + z ^ 7 + z ^ 6 + z ^ 5 + z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0 := by
     have h := hζ.geom_sum_eq_zero (by norm_num : 1 < 11)
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero] at h
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add] at h
     have hzK : algebraMap (𝓞 K) K z = IsCyclotomicExtension.zeta 11 ℚ K := by
       rw [hz]; rfl
     refine (map_eq_zero_iff (algebraMap (𝓞 K) K) (RingOfIntegers.coe_injective)).mp ?_
@@ -117,7 +123,7 @@ theorem isPrincipal_of_liesOver_twentythree (P : Ideal (𝓞 K)) [hP : P.IsPrime
       rw [pb.lift_aeval 4 h4] at hx0
       have e4 : aeval (4 : ZMod 23) b = ((b.eval 4 : ℤ) : ZMod 23) := by
         have := Polynomial.aeval_algebraMap_apply_eq_algebraMap_eval (A := ZMod 23) (4 : ℤ) b
-        simpa using this
+        exact this
       rw [e4, ZMod.intCast_zmod_eq_zero_iff_dvd] at hx0
       obtain ⟨m, hm⟩ := hx0
 

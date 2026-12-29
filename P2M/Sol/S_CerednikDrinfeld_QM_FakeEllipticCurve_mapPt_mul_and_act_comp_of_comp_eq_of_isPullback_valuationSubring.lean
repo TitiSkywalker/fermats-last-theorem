@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_smooth_of_isSeparated
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_smooth_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_mapPt_mul_and_act_comp_of_comp_eq_of_isPullback_valuationSubring
 
 set_option autoImplicit false

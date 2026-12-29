@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_integers_linearIndependent_residue_pair_of_finiteDimensional
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -38,7 +43,7 @@ theorem span_range_colAt_eq_top (f : Fin n → ι → k) (hf : LinearIndependent
     ext i
     have hi : φ (colAt f i) = 0 := hle (Submodule.subset_span ⟨i, rfl⟩)
     rw [hφ] at hi
-    simpa [colAt, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm] using hi
+    simpa [colAt, Pi.smul_apply, smul_eq_mul, mul_comm] using hi
   have hc0 : ∀ j, c j = 0 := Fintype.linearIndependent_iff.mp hf c hsum
   apply hφ0
   apply LinearMap.pi_ext'
@@ -48,7 +53,7 @@ theorem span_range_colAt_eq_top (f : Fin n → ι → k) (hf : LinearIndependent
     LinearMap.zero_apply]
   have := hc0 j
   simp only [hc] at this
-  simpa using this
+  exact this
 
 theorem exists_submatrix_det_ne_zero_of_linearIndependent (f : Fin n → ι → k) (hf : LinearIndependent k f) :
     ∃ s : Fin n → ι, Function.Injective s ∧ (Matrix.of fun l j => f j (s l)).det ≠ 0 := by
@@ -96,9 +101,9 @@ theorem linearIndependent_map_of_linearIndependent {k' k : Type*} [Field k'] [Fi
   have hcol : (M.map σ) *ᵥ c = 0 := by
     ext l
     have := congrFun hc (s l)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply] at this
     rw [Matrix.mulVec, Pi.zero_apply]
-    simp only [dotProduct, Matrix.map_apply, hM, Matrix.of_apply]
+    simp only [Matrix.map_apply, hM, Matrix.of_apply]
     rw [← this]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   have := Matrix.eq_zero_of_mulVec_eq_zero hdet' hcol
@@ -141,11 +146,11 @@ theorem exists_basis_residue_linearIndependent (M : Submodule A₀ (ι → A₀)
     by_cases hc : c = 0
     · exact Or.inl hc
     · right
-      have : c • (x : ι → A₀) = 0 := by simpa using congrArg Subtype.val h
+      have : c • (x : ι → A₀) = 0 := congrArg Subtype.val h
       ext i
       have := congrFun this i
       simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply, mul_eq_zero] at this
-      simpa using this.resolve_left hc
+      exact this.resolve_left hc
   haveI : Module.Free A₀ M := Module.free_of_finite_type_torsion_free'
   set n := Module.finrank A₀ M
   let b : Module.Basis (Fin n) A₀ M := Module.finBasis A₀ M
@@ -157,11 +162,11 @@ theorem exists_basis_residue_linearIndependent (M : Submodule A₀ (ι → A₀)
   set v : M := ∑ j, c j • b j with hvdef
   have hvi : ∀ i, ((v : M) : ι → A₀) i = ∑ j, c j * ((b j : M) : ι → A₀) i := by
     intro i
-    simp [hvdef, Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp [hvdef, Submodule.coe_sum, Finset.sum_apply, smul_eq_mul]
   have hv𝔪 : ∀ i, ((v : M) : ι → A₀) i ∈ maximalIdeal A₀ := by
     intro i
     have hi := congrFun hrel i
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hi
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply] at hi
     rw [← Ideal.Quotient.eq_zero_iff_mem, hvi i, map_sum]
     simp only [map_mul, hc]
     exact hi
@@ -524,7 +529,7 @@ theorem exists_linearIndependent_residue_of_integral
     have heG : ∀ l i, e (G l) i = ((ψA (((m' l : M) : ι → A₀) i) : A) : K) := by
       intro l i
       rw [← hcompat, ← hΦ, ← hc l, hGdef]
-      simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [map_sum, map_smul, Finset.sum_apply, smul_eq_mul]
       push_cast
       refine Finset.sum_congr rfl fun j _ => ?_
       rfl
@@ -640,7 +645,7 @@ theorem exists_finiteDimensional_coeff_mem {L : Type*} [Field L] [Algebra ℚ L]
       rw [coeffEmb_coeff]
       exact (⊥ : IntermediateField ℚ L).algebraMap_mem (z.coeff k)
   | one => exact ⟨⊥, inferInstance, fun k => by
-      rw [HahnSeries.coeff_one]; split_ifs <;> simp [one_mem, zero_mem]⟩
+      rw [HahnSeries.coeff_one]; split_ifs <;> simp [zero_mem]⟩
   | add y z _ _ hy hz =>
     obtain ⟨K₁, hK₁, h₁⟩ := hy
     obtain ⟨K₂, hK₂, h₂⟩ := hz

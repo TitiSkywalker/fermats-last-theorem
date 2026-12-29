@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_formallyUnramified_iff_traceForm_nondegenerate_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isUnramifiedAt_iff_exists_notMem_forall_dual_eq_trace_of_field
 
 set_option autoImplicit false

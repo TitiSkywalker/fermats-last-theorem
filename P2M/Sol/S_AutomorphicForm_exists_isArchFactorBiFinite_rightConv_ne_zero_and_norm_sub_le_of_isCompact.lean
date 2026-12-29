@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchFactorBiFinite_rightConv_ne_zero_and_norm_sub_le_of_isCompact
 
 set_option autoImplicit false
@@ -111,7 +116,7 @@ private theorem rightConv_mem_span {n : ℕ} (φ : AdelicGL2 (𝓞 F) F → ℂ)
     refine ⟨fun g => ?_, ?_⟩
     · have e : (fun x => φ (g * x) * (a • f₁) x) = fun x => a * (φ (g * x) * f₁ x) := by
         funext x
-        simp only [Pi.smul_apply, smul_eq_mul]
+        simp only [Pi.smul_apply]
         ring
       rw [e]
       exact (h₁ g).const_mul a
@@ -120,7 +125,7 @@ private theorem rightConv_mem_span {n : ℕ} (φ : AdelicGL2 (𝓞 F) F → ℂ)
         rw [Pi.smul_apply, smul_eq_mul, rightConv_apply, rightConv_apply, ← MeasureTheory.integral_const_mul]
         congr 1
         funext x
-        simp only [Pi.smul_apply, smul_eq_mul]
+        simp only [Pi.smul_apply]
         ring
       rw [e]
       exact Submodule.smul_mem _ a m₁
@@ -457,7 +462,7 @@ private theorem IsSubstFinite.linear [FiniteDimensional ℝ E] (ℓ : E →ₗ[�
       conv_lhs => rw [← b.sum_repr m]
       rw [map_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [map_smul, Pi.smul_apply, Module.Basis.coord_apply, smul_eq_mul]
+      simp only [map_smul, Pi.smul_apply, Module.Basis.coord_apply]
       ring
     rw [hf]
     exact Submodule.sum_mem _ fun i _ =>
@@ -512,7 +517,7 @@ private theorem IsSubstFinite.exists_smooth_span {p : E → ℝ} (hs : IsSubstFi
   have hsum : (p ∘ L : E → ℝ) = ∑ i, bW.repr ⟨precomp L p, hmem⟩ i • (bW i : E → ℝ) := by
     have h := congrArg (W.subtype) hrepr
     rw [map_sum] at h
-    simp only [map_smul, Submodule.subtype_apply] at h
+    simp only [Submodule.subtype_apply] at h
     exact h.symm
   rw [hsum]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
@@ -577,8 +582,8 @@ private theorem exists_poly_pair_near (K : Set E) (hK : IsCompact K) (Φ : E →
   obtain ⟨q, hq1, hq2, hq3⟩ := exists_poly_near E K hK (fun x => (Φ x).im)
     (Complex.continuous_im.comp hΦ) (ε / 2) (half_pos hε)
   refine ⟨p, q, hp1, hp2, hq1, hq2, fun x hx => ?_⟩
-  have hre : |p x - (Φ x).re| < ε / 2 := by simpa [Real.norm_eq_abs] using hp3 x hx
-  have him : |q x - (Φ x).im| < ε / 2 := by simpa [Real.norm_eq_abs] using hq3 x hx
+  have hre : |p x - (Φ x).re| < ε / 2 := by simpa using hp3 x hx
+  have him : |q x - (Φ x).im| < ε / 2 := by simpa using hq3 x hx
   set z : ℂ := ((p x : ℂ) + (q x : ℂ) * Complex.I) - Φ x with hz
   have hzre : z.re = p x - (Φ x).re := by simp [hz]
   have hzim : z.im = q x - (Φ x).im := by simp [hz]
@@ -656,7 +661,7 @@ private def HS (A : Matrix (Fin 2) (Fin 2) K) : ℝ := ∑ i, ∑ j, ‖A i j‖
 
 private theorem HS_eq_four (A : Matrix (Fin 2) (Fin 2) K) :
     HS A = ‖A 0 0‖ ^ 2 + ‖A 0 1‖ ^ 2 + (‖A 1 0‖ ^ 2 + ‖A 1 1‖ ^ 2) := by
-  simp [HS, Fin.sum_univ_two]
+  simp [HS]
 
 private theorem HS_eq (g : GL (Fin 2) K) :
     HS (g : Matrix (Fin 2) (Fin 2) K) =
@@ -669,7 +674,7 @@ private theorem HS_eq (g : GL (Fin 2) K) :
     rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv]
   have hn : ‖(g : Matrix (Fin 2) (Fin 2) K).det‖ ≠ 0 := norm_ne_zero_iff.mpr hdet
   rw [hinv, Matrix.adjugate_fin_two, HS_eq_four]
-  simp [topNormSq, rowNormSq, Matrix.smul_apply, norm_mul, norm_inv, norm_neg]
+  simp [topNormSq, rowNormSq, Matrix.smul_apply, norm_mul, norm_inv]
   field_simp
   ring
 
@@ -1975,7 +1980,7 @@ private theorem exists_archFiniteVector_uniformOn (φ : AdelicGL2 (𝓞 F) F →
       _ ≤ η / (Bst * Ir + 1) * (Bst * Ir) := mul_le_mul_of_nonneg_right hδle₂ hBI0
       _ ≤ η := by
           rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
-          nlinarith
+          linarith
 
 end BiFinite
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_isArchFactorBiFinite_rightConv_ne_zero_and_norm_sub_le_of_isCompact.ArchFiniteVector P2MW.S_AutomorphicForm_exists_isArchFactorBiFinite_rightConv_ne_zero_and_norm_sub_le_of_isCompact.ArchFiniteVector.Poly"

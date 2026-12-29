@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_inertia_eigenvector_tameCharacter_pow_of_finite_flat_of_galoisSimple_of_forall_reductionKernel_map_eq_zero
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_TameCharacter
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_inertia_eigenvector_tameCharacter_pow_of_finite_flat_of_galoisSimple_of_forall_reductionKernel_map_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_inertia_eigenvector_tameCharacter_pow_of_finite_flat_of_galoisSimple_of_forall_reductionKernel_map_eq_zero
     {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)

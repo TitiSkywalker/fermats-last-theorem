@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
 
 p2m_open "ModularCurve P2MW.S_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed.ModularCurve ModularCurve.CharPReduction"

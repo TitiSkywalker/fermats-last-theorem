@@ -1,13 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_isUnramified_mul_of_linearMap_psCarrier_ne_zero
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open NumberField IsDedekindDomain
 
@@ -17,7 +23,7 @@ private theorem coe_borelElem_self_zero (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ)
     (LocalNewvector.borelElem q u u 0 : Matrix (Fin 2) (Fin 2) ℚ_[q]) = Matrix.scalar (Fin 2) (u : ℚ_[q]) := by
   rw [LocalNewvector.coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem mul_borelElem_self_zero (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ) (y : GL (Fin 2) ℚ_[q]) :
     y * LocalNewvector.borelElem q u u 0 = LocalNewvector.borelElem q u u 0 * y := by

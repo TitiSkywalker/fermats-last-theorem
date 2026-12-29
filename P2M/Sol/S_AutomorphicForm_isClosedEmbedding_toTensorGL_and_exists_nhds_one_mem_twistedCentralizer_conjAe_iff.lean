@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isClosedEmbedding_toTensorGL_and_exists_nhds_one_mem_twistedCentralizer_conjAe_iff
 
 set_option autoImplicit false
@@ -47,10 +53,10 @@ theorem coe_sigmaGL (x : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
 theorem ιr_apply (a : ℝ) : ιr a = (1 : ℂ) ⊗ₜ[ℝ] a := rfl
 
 theorem σr_tmul (w : ℂ) (b : ℝ) : σr (w ⊗ₜ[ℝ] b) = (conj w) ⊗ₜ[ℝ] b := by
-  simp [σr, sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [σr, sigmaTensor]
 
 theorem e_tmul (w : ℂ) (b : ℝ) : e (w ⊗ₜ[ℝ] b) = (b : ℂ) * w := by
-  simp [e, Algebra.TensorProduct.rid_tmul, Complex.real_smul]
+  simp [e, Algebra.TensorProduct.rid_tmul]
 
 theorem e_ιr (a : ℝ) : e (ιr a) = (a : ℂ) := by
   rw [ιr_apply, e_tmul, mul_one]
@@ -101,7 +107,7 @@ theorem mul_self_eq_two (T : Matrix (Fin 2) (Fin 2) S) :
     T * T = Matrix.trace T • T - T.det • (1 : Matrix (Fin 2) (Fin 2) S) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem commute_of_commute_mul_self {T X : Matrix (Fin 2) (Fin 2) S} (hu : IsUnit (Matrix.trace T))
     (h : X * (T * T) = (T * T) * X) : X * T = T * X := by
@@ -133,8 +139,8 @@ theorem coe_toTensorGL_scalar (d : ℝˣ) :
   ext i j
   by_cases hij : i = j
   · subst hij
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply]
-  · simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply, hij]
+    simp [Matrix.scalar_apply]
+  · simp [Matrix.scalar_apply, hij]
 
 theorem toTensorGL_scalar_mul_comm (d : ℝˣ) (y : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
     toTensorGL ℝ ℂ ℝ (Matrix.GeneralLinearGroup.scalar (Fin 2) d) * y =
@@ -242,8 +248,7 @@ theorem eR_apply (z : ℂ ⊗[ℝ] ℝ) : eR z = e z := by
   induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul w b =>
-      simp [eR, e_tmul, TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul,
-        TensorProduct.lid_tmul, Complex.real_smul]
+      simp [eR, e_tmul, TensorProduct.lid_tmul, Complex.real_smul]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem continuous_e : Continuous e := by

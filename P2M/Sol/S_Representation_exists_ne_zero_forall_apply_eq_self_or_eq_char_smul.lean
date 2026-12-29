@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_of_isPGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem main [Finite V] [Nontrivial V]
     obtain ⟨n, hn⟩ := hmem
     refine ⟨n, ?_⟩
     have := congrArg Subtype.val hn
-    simpa using this.symm
+    exact this.symm
 
   obtain ⟨v, hv, hvfix, e, he, hTv⟩ : ∃ v : V, v ≠ 0 ∧ (∀ g' ∈ H, ρ g' v = v) ∧
       ∃ e : kˣ, (e = 1 ∨ e = χ g₀) ∧ ρ g₀ v = (e : k) • v := by

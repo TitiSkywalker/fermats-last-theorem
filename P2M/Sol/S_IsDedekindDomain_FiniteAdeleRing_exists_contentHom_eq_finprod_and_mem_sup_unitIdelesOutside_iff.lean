@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_FiniteAdeleRing_exists_contentHom_eq_finprod_and_mem_sup_unitIdelesOutside_iff
 
 set_option autoImplicit false
@@ -11,6 +17,7 @@ open scoped nonZeroDivisors
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "IsDedekindDomain P2MW.S_IsDedekindDomain_FiniteAdeleRing_exists_contentHom_eq_finprod_and_mem_sup_unitIdelesOutside_iff.IsDedekindDomain IsDedekindDomain.HeightOneSpectrum WithZero"
 
@@ -138,7 +145,7 @@ lemma assocIdeal_ne_zero (x : (FiniteAdeleRing R K)ˣ) : assocIdeal R K x ≠ 0 
 theorem count_assocIdeal (v : HeightOneSpectrum R) (x : (FiniteAdeleRing R K)ˣ) :
     FractionalIdeal.count K v (assocIdeal R K x) = expAt R K v x :=
   FractionalIdeal.count_finprod K v _ (Filter.eventually_cofinite.mpr
-    (by simpa using finite_support_expAt R K x))
+    (finite_support_expAt R K x))
 
 theorem assocIdeal_mul (x y : (FiniteAdeleRing R K)ˣ) :
     assocIdeal R K (x * y) = assocIdeal R K x * assocIdeal R K y := by
@@ -202,7 +209,7 @@ theorem count_spanSingleton_eq_neg_log_valuation (v : HeightOneSpectrum R) (u : 
     (FractionalIdeal.spanSingleton_ne_zero_iff.mpr u.ne_zero) h_aJ]
   show _ = -log ((valuationOfNeZeroToFun v u : Multiplicative ℤ) : ℤᵐ⁰)
   rw [valuationOfNeZeroToFun]
-  simp only [← hn, ← hd]
+  simp only [← hn]
   rw [show ((Multiplicative.ofAdd _ : Multiplicative ℤ) : ℤᵐ⁰) = exp _ from rfl, log_exp]
   ring
 
@@ -253,7 +260,7 @@ theorem contentHom_eq_one_of_mem_unitIdeles {x : (FiniteAdeleRing R K)ˣ} (h : x
     rw [expAt_eq_zero_of_mem_unitIdeles R K h v, zpow_zero]
   rw [contentHom_apply, ← map_one (ClassGroup.mk (R := R) (K := K))]
   congr 1
-  exact Units.ext (by simpa using h1)
+  exact Units.ext (h1)
 
 theorem ker_contentHom_eq :
     (contentHom R K).ker = unitIdeles R K ⊔
@@ -266,7 +273,7 @@ theorem ker_contentHom_eq :
       apply FractionalIdeal.coeToSubmodule_injective
       show (assocIdeal R K x : Submodule R K) = (FractionalIdeal.spanSingleton R⁰ a : Submodule R K)
       rw [FractionalIdeal.coe_spanSingleton]
-      simpa using ha
+      exact ha
     have ha0 : a ≠ 0 := by
       intro h0
       apply assocIdeal_ne_zero R K x

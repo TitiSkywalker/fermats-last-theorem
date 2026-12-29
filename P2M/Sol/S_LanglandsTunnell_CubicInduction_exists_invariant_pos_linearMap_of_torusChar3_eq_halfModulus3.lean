@@ -1,10 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeRepresentatives
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_localMaximalCompact3_eq_mul_of_level_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeRepresentatives
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_localMaximalCompact3_eq_mul_of_level_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_invariant_pos_linearMap_of_torusChar3_eq_halfModulus3
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
@@ -343,7 +346,7 @@ private theorem levelSubgroup3_normalizes (n m : ℕ) :
 private theorem levelAvg_eq_smul_sum (S : Finset (LocalGL3 v)) (f : LocalGL3 v → ℂ) :
     levelAvg v S f = (S.card : ℂ)⁻¹ • ∑ s ∈ S, gl3AmbientRightTranslate (R := ℂ) s f := by
   funext g
-  simp [levelAvg, Finset.sum_apply]
+  simp [levelAvg]
 
 private theorem levelAvg_mem_principalSeries3 (S : Finset (LocalGL3 v)) {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)}
     {f : LocalGL3 v → ℂ} (hf : f ∈ principalSeries3 v χ) : levelAvg v S f ∈ principalSeries3 v χ := by
@@ -360,7 +363,7 @@ private theorem coe_levelAvgLin_apply (S : Finset (LocalGL3 v)) (χ : Fin 3 → 
     (f : ↥(principalSeries3 v χ)) :
     ((levelAvgLin v S χ f : ↥(principalSeries3 v χ)) : LocalGL3 v → ℂ) = levelAvg v S f := by
   rw [levelAvg_eq_smul_sum]
-  simp [levelAvgLin, LinearMap.sum_apply]
+  simp [levelAvgLin]
 
 section GenericRefinement
 
@@ -1082,7 +1085,7 @@ private theorem twoRowPointLocal_eq_diagonal3 (k₁ k₂ : ℕ) :
   apply Units.ext
   rw [twoRowPointLocal, coe_iotaGL, coe_diagUnits2, diagonal3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem centralGen_mul_heckeGen2_inv_eq_diagonal3 :
     centralGen v * (heckeGen2 v)⁻¹ = diagonal3 v ![1, 1, uniformizerUnit ℚ v] := by
@@ -1197,8 +1200,7 @@ private theorem absNorm_span_intCast (z : ℤ) : Ideal.absNorm (Ideal.span {(z :
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast (n : ℤ)
+private theorem absNorm_span_natCast (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast (n : ℤ)
 
 private theorem intValuation_intCast_eq_one {z : ℤ} (hz : z ≠ 0) (hlt : z.natAbs < Ideal.absNorm v.asIdeal) :
     v.intValuation (z : 𝓞 ℚ) = 1 := by
@@ -1489,7 +1491,7 @@ private theorem antidiagonal3_mul_heckeGen1_mul_inv :
   rw [show ((heckeGen1 v : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       Matrix.diagonal ![varpi v, 1, 1] from rfl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Pi.mulSingle, Function.update, varpi]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, Pi.mulSingle, Function.update, varpi]
 
 private theorem diagonal3_mem_localMaximalCompact3 {u : Fin 3 → (v.adicCompletion ℚ)ˣ}
     (hu : ∀ i, Valued.v (u i : v.adicCompletion ℚ) = 1) : diagonal3 v u ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v := by
@@ -1527,7 +1529,7 @@ private theorem diagonal3_mem_of_forall_exists {S : Subgroup (LocalGL3 v)} (hK :
     exact S.mul_mem (S.mul_mem (hK hw) ht) (S.inv_mem (hK hw))
   have hsplit : (fun _ : Fin 3 => ϖ) = Pi.mulSingle 0 ϖ * Pi.mulSingle 1 ϖ * Pi.mulSingle 2 ϖ := by
     funext i
-    fin_cases i <;> simp [Pi.mulSingle, Function.update]
+    fin_cases i <;> simp [Function.update]
   have hc1 : diagonal3 v (Pi.mulSingle 1 ϖ) ∈ S := by
     have hz' : diagonal3 v (Pi.mulSingle 0 ϖ) * diagonal3 v (Pi.mulSingle 1 ϖ) *
         diagonal3 v (Pi.mulSingle 2 ϖ) ∈ S := by
@@ -1540,7 +1542,7 @@ private theorem diagonal3_mem_of_forall_exists {S : Subgroup (LocalGL3 v)} (hK :
   have hdecomp : a = u * (Pi.mulSingle 0 ϖ ^ n 0 * Pi.mulSingle 1 ϖ ^ n 1 * Pi.mulSingle 2 ϖ ^ n 2) := by
     funext i
     rw [ha i]
-    fin_cases i <;> simp [Pi.mulSingle, Function.update]
+    fin_cases i <;> simp [Function.update]
   have hmem : ∀ i : Fin 3, diagonal3 v (Pi.mulSingle i ϖ) ∈ S := by
     intro i
     fin_cases i
@@ -1560,13 +1562,13 @@ private theorem inv_diagonal3_mul_upperUnipotent3_mul (d : (v.adicCompletion ℚ
   have h : upperUnipotent3 x y z * diagonal3 v ![1, d, d * d] =
       diagonal3 v ![1, d, d * d] * upperUnipotent3 (x * d) (y * d) (z * (d * d)) := by
     apply Units.ext
-    simp only [Units.val_mul, diagonal3_coe]
+    simp only [Units.val_mul]
     rw [show ((upperUnipotent3 x y z : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
         !![1, x, z; 0, 1, y; 0, 0, 1] from rfl]
     rw [show ((upperUnipotent3 (x * d) (y * d) (z * (d * d)) : LocalGL3 v) :
         Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) = !![1, x * d, z * (d * d); 0, 1, y * d; 0, 0, 1] from rfl]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three] <;> ring
   rw [mul_assoc, h, inv_mul_cancel_left]
 
 private theorem upperUnipotent3_mem_localMaximalCompact3 {x y z : v.adicCompletion ℚ} (hx : Valued.v x ≤ 1)
@@ -1773,8 +1775,7 @@ private theorem centralGen_mul_comm (g : LocalGL3 v) : centralGen v * g = g * ce
   rw [centralGen_eq_diagonal3]
   ext i j
   simp only [Units.val_mul, diagonal3_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal,
-      Matrix.vecHead, Matrix.vecTail, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecHead, Matrix.vecTail, mul_comm]
 
 private theorem antidiagonal3_mul_self : antidiagonal3 v * antidiagonal3 v = 1 := by
   ext i j
@@ -1794,7 +1795,7 @@ private theorem antidiagonal3_mul_diagonal3_mul_antidiagonal3 (a : Fin 3 → (v.
     antidiagonal3 v * diagonal3 v a * antidiagonal3 v = diagonal3 v ![a 2, a 1, a 0] := by
   ext i j
   simp only [Units.val_mul, antidiagonal3_coe, diagonal3_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal,
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal,
       Matrix.vecHead, Matrix.vecTail]
 
 private theorem antidiagonal3_mul_heckeGen2_mul_antidiagonal3 :
@@ -1841,7 +1842,7 @@ private theorem level_conj_heckeGen1 (m : ℕ) {k : LocalGL3 v}
     · simp only [Matrix.one_apply_ne hij, sub_zero]
   have hvA : ∀ i, Valued.v (A i : v.adicCompletion ℚ) = WithZero.exp ((![1, 0, 0] : Fin 3 → ℤ) i) := by
     intro i
-    fin_cases i <;> simp [hA, map_inv₀, hϖ, ← WithZero.exp_neg]
+    fin_cases i <;> simp [hA, map_inv₀, hϖ]
   have hvB : ∀ j, Valued.v (B j : v.adicCompletion ℚ) = WithZero.exp ((![-1, 0, 0] : Fin 3 → ℤ) j) := by
     intro j
     fin_cases j <;> simp [hB, hϖ]
@@ -1889,7 +1890,7 @@ private theorem level_conj_heckeGen1_inv (m : ℕ) {k : LocalGL3 v}
     fin_cases i <;> simp [hA, hϖ]
   have hvB : ∀ j, Valued.v (B j : v.adicCompletion ℚ) = WithZero.exp ((![1, 0, 0] : Fin 3 → ℤ) j) := by
     intro j
-    fin_cases j <;> simp [hB, map_inv₀, hϖ, ← WithZero.exp_neg]
+    fin_cases j <;> simp [hB, map_inv₀, hϖ]
   rw [hentry, map_mul, map_mul, hvA, hvB]
   calc WithZero.exp ((![-1, 0, 0] : Fin 3 → ℤ) i) *
         Valued.v (gl3Entry v k i j - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) *
@@ -1984,7 +1985,7 @@ private theorem diagonal3_mem_localMaximalCompact3 {a : Fin 3 → (v.adicComplet
     (ha : ∀ i, Valued.v (a i : v.adicCompletion ℚ) ≤ 1)
     (ha' : ∀ i, Valued.v (((a i)⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ) ≤ 1) : diagonal3 v a ∈ 𝕂 := by
   have ha'' : ∀ i, (Valued.v (a i : v.adicCompletion ℚ))⁻¹ ≤ 1 := fun i => by
-    simpa [Units.val_inv_eq_inv_val, map_inv₀] using ha' i
+    simpa [map_inv₀] using ha' i
   rw [mem_localMaximalCompact3_iff, diagonal3_inv]
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;> rw [diagonal3_coe] <;> by_cases h : i = j <;>
     simp [Matrix.diagonal_apply, h, ha, ha', ha'']
@@ -2013,7 +2014,7 @@ private theorem twoRowPointLocal_eq_diagonal3' (k₁ k₂ : ℕ) :
   apply Units.ext
   rw [twoRowPointLocal, coe_iotaGL, coe_diagUnits2, diagonal3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private noncomputable def landK1 : LandingIndex v → LocalGL3 v :=
   Sum.elim (fun ab => upperUnipotent3 (digit v ab.1) 0 (digit v ab.2))
@@ -2038,14 +2039,14 @@ private theorem landK1_mul_heckeGen1 (i : LandingIndex v) :
     rw [← Units.val_mul, ratPrimeUnit_mul_ratioUnit]
   rcases i with ab | c | u
   · rw [heckeGen1Reps_inl, twoRowPointLocal_eq_diagonal3', heckeGen1_eq_diagonal3]
-    simp only [landK1, landKappa1, Sum.elim_inl, mul_assoc, ← diagonal3_mul]
+    simp only [landKappa1, Sum.elim_inl, mul_assoc, ← diagonal3_mul]
     congr 2
     funext j
     fin_cases j <;> simp [ratPrimeUnit_mul_ratioUnit]
   · rw [heckeGen1Reps_inr_inl, twoRowPointLocal_eq_diagonal3', heckeGen1_eq_diagonal3]
     simp only [landK1, landKappa1, Sum.elim_inr, Sum.elim_inl]
     apply Units.ext
-    simp only [Units.val_mul, upperUnipotent3_coe', swap01_coe, diagonal3_coe]
+    simp only [Units.val_mul, upperUnipotent3_coe', swap01_coe]
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail] <;>
@@ -2055,7 +2056,7 @@ private theorem landK1_mul_heckeGen1 (i : LandingIndex v) :
     apply Units.ext
     simp only [Units.val_mul, antidiagonal3_coe, diagonal3_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal,
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal,
         Matrix.vecHead, Matrix.vecTail] <;>
       (try simp only [← hpr]) <;> ring
 
@@ -2073,7 +2074,7 @@ private theorem landKappa1_mem (hP : Valued.v (ratPrimeAt v) = Valued.v (uniform
   rcases i with ab | c | u
   · refine diagonal3_mem_localMaximalCompact3 v (fun j => ?_) fun j => ?_ <;> fin_cases j <;> simp [h1, h2]
   · refine mul_mem (diagonal3_mem_localMaximalCompact3 v (fun j => ?_) fun j => ?_)
-      (swap01_mem_localMaximalCompact3 v) <;> fin_cases j <;> simp [h1, h2]
+      (swap01_mem_localMaximalCompact3 v) <;> fin_cases j <;> simp [h1]
   · exact antidiagonal3_mem_localMaximalCompact3 v
 
 private theorem cellRep_mem (j : Fin 3) : cellRep v j ∈ 𝕂 := by
@@ -2086,12 +2087,12 @@ private theorem gl3Entry_landKappa1_two_zero (i : LandingIndex v) :
     gl3Entry v (landKappa1 v i) 2 0 = if indexType v i = 2 then 1 else 0 := by
   rcases i with ab | c | u <;>
     simp [landKappa1, indexType, gl3Entry, Units.val_mul, diagonal3_coe, swap01_coe, antidiagonal3_coe,
-      Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail]
+      Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, Matrix.vecHead]
 
 private theorem gl3Entry_landKappa1_one_zero (i : LandingIndex v) :
     gl3Entry v (landKappa1 v i) 1 0 = if indexType v i = 1 then (ratioUnit v : v.adicCompletion ℚ) else 0 := by
   rcases i with ab | c | u <;>
-    simp [landKappa1, indexType, gl3Entry, Units.val_mul, diagonal3_coe, swap01_coe, antidiagonal3_coe,
+    simp [landKappa1, indexType, gl3Entry, Units.val_mul, swap01_coe, antidiagonal3_coe,
       Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail]
 
 private theorem cellOf_landKappa1 (hP : Valued.v (ratPrimeAt v) = Valued.v (uniformizerUnit ℚ v : v.adicCompletion ℚ))
@@ -2144,7 +2145,7 @@ private theorem landK2_mul_heckeGen2_inr_inl (a : Fin (Ideal.absNorm v.asIdeal))
   simp only [Units.val_mul, upperUnipotent3_coe', swap12_coe, diagonal3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_three] <;>
-    simp [Matrix.diagonal, Matrix.vecHead, Matrix.vecTail, Units.val_pow_eq_pow_val, pow_zero, pow_one] <;>
+    simp [Matrix.vecHead, Matrix.vecTail, Units.val_pow_eq_pow_val, pow_zero, pow_one] <;>
       (try simp only [← hpr]) <;> ring
 
 private theorem landK2_mul_heckeGen2_inr_inr (u : Unit) :
@@ -2160,7 +2161,7 @@ private theorem landK2_mul_heckeGen2_inr_inr (u : Unit) :
   simp only [Units.val_mul, antidiagonal3_coe, diagonal3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail,
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecHead, Matrix.vecTail,
       Units.val_pow_eq_pow_val, pow_zero, pow_one] <;>
       (try simp only [← hpr]) <;> ring
 
@@ -2187,7 +2188,7 @@ private theorem landKappa2_mem (hP : Valued.v (ratPrimeAt v) = Valued.v (uniform
   · refine mul_mem (diagonal3_mem_localMaximalCompact3 v (fun j => ?_) fun j => ?_)
       (swap12_mem_localMaximalCompact3 v) <;> fin_cases j <;> simp [h1, h2]
   · refine mul_mem (diagonal3_mem_localMaximalCompact3 v (fun j => ?_) fun j => ?_)
-      (antidiagonal3_mem_localMaximalCompact3 v) <;> fin_cases j <;> simp [h1, h2]
+      (antidiagonal3_mem_localMaximalCompact3 v) <;> fin_cases j <;> simp [h1]
 
 private theorem landTau_mem (i : LandingIndex v) : landTau v i ∈ 𝕂 :=
   mul_mem (mul_mem (antidiagonal3_mem_localMaximalCompact3 v) (landK2_mem v i))
@@ -2217,7 +2218,7 @@ private theorem valued_natCast_eq_one' {n : ℕ} (hn : n ≠ 0) (hlt : n < Ideal
   exact absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) hdvd) (not_le.mpr hlt)
 
 private theorem digit_zero : digit v 0 = 0 := by
-  simp [digit, Fin.val_zero]
+  simp [digit]
 
 private theorem valued_digit_eq_one {d : Fin (Ideal.absNorm v.asIdeal)} (hd : d ≠ 0) : Valued.v (digit v d) = 1 :=
   valued_natCast_eq_one' v (fun h => hd (Fin.ext (by simpa using h))) d.isLt
@@ -2229,7 +2230,7 @@ private theorem valued_digit_eq_one_iff (d : Fin (Ideal.absNorm v.asIdeal)) : Va
 
 private theorem valued_digit_inv_le_one {d : Fin (Ideal.absNorm v.asIdeal)} (hd : d ≠ 0) :
     Valued.v (digit v d)⁻¹ ≤ 1 := by
-  simp [map_inv₀, valued_digit_eq_one v hd]
+  simp [valued_digit_eq_one v hd]
 
 private theorem digit_ne_zero {d : Fin (Ideal.absNorm v.asIdeal)} (hd : d ≠ 0) : digit v d ≠ 0 := by
   intro h
@@ -2243,7 +2244,7 @@ private noncomputable def digitUnit (d : Fin (Ideal.absNorm v.asIdeal)) (hd : d 
 private theorem gl3Entry_antidiagonal3_mul_mul_antidiagonal3 (g : LocalGL3 v) (i j : Fin 3) :
     gl3Entry v (antidiagonal3 v * g * antidiagonal3 v) i j = gl3Entry v g (Fin.rev i) (Fin.rev j) := by
   simp only [gl3Entry, Units.val_mul, antidiagonal3_coe]
-  fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_three] <;> simp [Fin.rev]
+  fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_three] <;> simp
 
 private theorem gl3Entry_inv_mul_zero_of_firstColumn {Mt τ : LocalGL3 v}
     (h : ∀ i, gl3Entry v τ i 0 = gl3Entry v Mt i 0) (i : Fin 3) :
@@ -2287,7 +2288,7 @@ private theorem heckeGen1_mul_mul_inv_mem_of_firstColumn {p : LocalGL3 v} (hp : 
       simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Fin.reduceFinMk, Pi.inv_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, inv_one, Units.val_one,
         map_one, mul_one, one_mul, Units.val_inv_eq_inv_val, map_inv₀, if_true, if_false, Fin.one_eq_zero_iff,
-        Fin.reduceEq, OfNat.ofNat_ne_zero, not_false_eq_true] at h0 ⊢ <;>
+        Fin.reduceEq, not_false_eq_true] at h0 ⊢ <;>
       first
         | (rw [h0]; simp)
         | (rw [h0, map_one, mul_one, mul_inv_cancel₀ ((Valuation.ne_zero_iff _).2 (Units.ne_zero _))])
@@ -2327,9 +2328,9 @@ private theorem gl3Entry_landTau_zero (i : LandingIndex v) (r : Fin 3) :
       Sum.elim (fun bc : Fin _ × Fin _ => ![1, digit v bc.2, digit v bc.1] r)
         (Sum.elim (fun a => ![0, 1, digit v a] r) fun _ => ![0, 0, 1] r) i := by
   rcases i with bc | a | u <;>
-    · simp only [landTau, gl3Entry_antidiagonal3_mul_mul_antidiagonal3, landK2, Sum.elim_inl, Sum.elim_inr,
+    · simp only [landTau, landK2, Sum.elim_inl, Sum.elim_inr,
         gl3Entry, Units.val_mul, upperUnipotent3_coe', swap12_coe, antidiagonal3_coe]
-      fin_cases r <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Fin.rev]
+      fin_cases r <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem cellOf_landTau (i : LandingIndex v) :
     cellOf v (landTau v i) =
@@ -2337,10 +2338,10 @@ private theorem cellOf_landTau (i : LandingIndex v) :
         (Sum.elim (fun a => if a ≠ 0 then 2 else 1) fun _ => 2) i := by
   rcases i with ⟨b, c⟩ | a | u
   · simp only [cellOf, gl3Entry_landTau_zero, Sum.elim_inl, Matrix.cons_val_two, Matrix.tail_cons,
-      Matrix.head_cons, Matrix.cons_val_one, valued_digit_eq_one_iff]
+      Matrix.head_cons, valued_digit_eq_one_iff]
     by_cases hb : b ≠ 0 <;> by_cases hc : c ≠ 0 <;> simp [hb, hc, valued_digit_eq_one_iff]
   · simp only [cellOf, gl3Entry_landTau_zero, Sum.elim_inr, Sum.elim_inl, Matrix.cons_val_two,
-      Matrix.tail_cons, Matrix.head_cons, Matrix.cons_val_one, valued_digit_eq_one_iff]
+      Matrix.head_cons, Matrix.cons_val_one, valued_digit_eq_one_iff]
     by_cases ha : a ≠ 0 <;> simp [ha, valued_digit_eq_one_iff]
   · simp [cellOf, gl3Entry_landTau_zero]
 
@@ -2350,7 +2351,7 @@ private theorem gl3Entry_unipotent_mul_diagonal3_mul_cellRep_zero (x y z : v.adi
       ![![(a 0 : v.adicCompletion ℚ), 0, 0] r, ![x * a 1, (a 1 : v.adicCompletion ℚ), 0] r,
         ![z * a 2, y * a 2, (a 2 : v.adicCompletion ℚ)] r] j := by
   fin_cases j <;> fin_cases r <;>
-    simp [cellRep, gl3Entry, Units.val_mul, upperUnipotent3_coe', diagonal3_coe, swap01_coe, antidiagonal3_coe,
+    simp [cellRep, gl3Entry, upperUnipotent3_coe', diagonal3_coe, swap01_coe, antidiagonal3_coe,
       Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail, Units.val_one]
 
 private theorem hasCellFactorisation_landTau (i : LandingIndex v) : HasCellFactorisation v (landTau v i) := by
@@ -2391,7 +2392,7 @@ private theorem hasCellFactorisation_landTau (i : LandingIndex v) : HasCellFacto
           fin_cases j <;> simp [digitUnit, hcv]
         · intro r
           rw [hcolτ, hcell]
-          simp only [ne_eq, not_true_eq_false, if_false, hc, if_true]
+          simp only [ne_eq, not_true_eq_false, hc, if_true]
           rw [hrep]
           fin_cases r <;> simp [digitUnit, digit_zero] <;> field_simp
       ·
@@ -2400,7 +2401,7 @@ private theorem hasCellFactorisation_landTau (i : LandingIndex v) : HasCellFacto
         refine hasCellFactorisation_of_firstColumn v hτ 0 0 0 hone 1 htriv ?_
         intro r
         rw [hcolτ, hcell]
-        simp only [ne_eq, not_true_eq_false, if_false]
+        simp only [ne_eq, not_true_eq_false]
         rw [hrep]
         fin_cases r <;> simp [digit_zero]
   · simp only [Sum.elim_inr, Sum.elim_inl] at hcolτ hcell
@@ -2422,7 +2423,7 @@ private theorem hasCellFactorisation_landTau (i : LandingIndex v) : HasCellFacto
       refine hasCellFactorisation_of_firstColumn v hτ 0 0 0 hone 1 htriv ?_
       intro r
       rw [hcolτ, hcell]
-      simp only [ne_eq, not_true_eq_false, if_false]
+      simp only [ne_eq, if_false]
       rw [hrep]
       fin_cases r <;> simp [digit_zero]
   ·
@@ -2444,13 +2445,13 @@ private theorem card_filter_sumElim_cells (N : ℕ) [NeZero N] (j : Fin 3) :
       ![1, N, N * N] j := by
   obtain ⟨n, rfl⟩ : ∃ n, N = n + 1 := Nat.exists_eq_succ_of_ne_zero (NeZero.ne N)
   rw [Finset.card_filter]
-  simp only [Fintype.sum_sum_type, Fintype.sum_prod_type, Fintype.sum_unique, Sum.elim_inl, Sum.elim_inr]
+  simp only [Fintype.sum_sum_type, Fintype.sum_prod_type, Sum.elim_inl, Sum.elim_inr]
   have h2 : ∀ x : Fin (n + 1), ((if x = 0 then (0 : Fin 3) else 1) = 2) ↔ False := fun x => by
     split_ifs <;> simp [Fin.ext_iff]
   have h3 : ∀ x : Fin (n + 1), ((if x = 0 then (1 : Fin 3) else 2) = 0) ↔ False := fun x => by
-    split_ifs <;> simp [Fin.ext_iff]
+    split_ifs <;> simp
   fin_cases j <;>
-    simp [Fin.sum_univ_succ, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Fin.succ_ne_zero, h2, h3,
+    simp [Fin.sum_univ_succ, Finset.sum_const, Finset.card_univ, Fintype.card_fin, h2, h3,
       Finset.filter_eq', Finset.filter_ne', Finset.card_erase_of_mem] <;> ring
 
 private theorem card_cellOf_landTau_nat (j : Fin 3) :
@@ -2669,9 +2670,9 @@ private theorem sum_gen1Weight_filter_indexType (j : Fin 3) :
   obtain ⟨h₀, h₁, h₂⟩ := cell_identities v
   rw [Finset.sum_filter, Fintype.sum_sum_type, Fintype.sum_sum_type]
   simp only [indexType, Sum.elim_inl, Sum.elim_inr, gen1Weight, gen1Triple, Finset.sum_const, Finset.card_univ,
-    Fintype.card_prod, Fintype.card_fin, Fintype.card_unit, nsmul_eq_mul, Nat.cast_mul, Nat.cast_one, one_mul]
+    Fintype.card_prod, Fintype.card_fin, Fintype.card_unit, nsmul_eq_mul, Nat.cast_mul, Nat.cast_one]
   simp only [pow_zero, pow_one] at h₀ h₁ h₂
-  fin_cases j <;> simp [h₀, h₁, h₂] <;> linear_combination h₀
+  fin_cases j <;> simp [h₁, h₂] <;> linear_combination h₀
 
 private theorem orbit_identity {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)}
     (hδ : ∀ a : Fin 3 → (v.adicCompletion ℚ)ˣ, torusChar3 v χ a = halfModulus3 v a) {m : ℕ} {T' : Finset (LocalGL3 v)}
@@ -2702,7 +2703,7 @@ private theorem orbit_identity {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* �
     intro j
     simp only [Finset.filter_image]
     rw [Finset.card_image_of_injective _ (landTau_injective v), Finset.sum_image fun a _ b _ h => landK1_injective v h]
-    simp only [Function.comp_def, Function.leftInverse_invFun (landK1_injective v) _,
+    simp only [Function.leftInverse_invFun (landK1_injective v) _,
       cellOf_landKappa1 v (valued_ratPrimeAt_eq_valued_uniformizerUnit v)]
     rw [sum_gen1Weight_filter_indexType]
     exact (card_cellOf_landTau v j).symm

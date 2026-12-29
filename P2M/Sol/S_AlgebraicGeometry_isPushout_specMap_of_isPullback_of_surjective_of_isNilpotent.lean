@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ lemma powers_le_comap (s : R) (hw : ∀ r : R, q (π₁ r) = q' (π₂ r)) :
     Submonoid.powers (π₂ s) ≤ (Submonoid.powers (q (π₁ s))).comap q' := by
   rintro _ ⟨n, rfl⟩
   refine ⟨n, ?_⟩
-  simp [map_pow, hw]
+  simp [hw]
 
 noncomputable def κ₂ : Localization.Away (π₂ s) →+* Localization.Away (q (π₁ s)) :=
   IsLocalization.map (M := Submonoid.powers (π₂ s)) (T := Submonoid.powers (q (π₁ s)))
@@ -84,19 +90,19 @@ noncomputable def κ₂ : Localization.Away (π₂ s) →+* Localization.Away (q
 
 lemma κ₂_algebraMap (x : C') :
     S.κ₂ s (algebraMap C' _ x) = algebraMap C₀ _ (q' x) := by
-  simp [κ₂, IsLocalization.map_eq]
+  simp [κ₂]
 
 omit S in
 lemma ρ₁_algebraMap (x : R) : ρ₁ π₁ s (algebraMap R _ x) = algebraMap C _ (π₁ x) := by
-  simp [ρ₁, IsLocalization.Away.map, IsLocalization.map_eq]
+  simp [ρ₁, IsLocalization.Away.map]
 
 omit S in
 lemma ρ₂_algebraMap (x : R) : ρ₂ π₂ s (algebraMap R _ x) = algebraMap C' _ (π₂ x) := by
-  simp [ρ₂, IsLocalization.Away.map, IsLocalization.map_eq]
+  simp [ρ₂, IsLocalization.Away.map]
 
 omit S in
 lemma κ₁_algebraMap (x : C) : κ₁ π₁ q s (algebraMap C _ x) = algebraMap C₀ _ (q x) := by
-  simp [κ₁, IsLocalization.Away.map, IsLocalization.map_eq]
+  simp [κ₁, IsLocalization.Away.map]
 
 omit S in
 lemma ρ₁_mk' (a : R) (n : ℕ) :
@@ -201,7 +207,7 @@ lemma exists_comp_eq_loc {A : Type u} [CommRing A] (a₁ : A →+* Localization.
       RingHom.rangeRestrict_surjective θ⟩
   have hmem : ∀ x : A, (a₁.prod a₂) x ∈ θ.range := by
     intro x
-    obtain ⟨z, hz₁, hz₂⟩ := S.lift_loc s (a₁ x) (a₂ x) (by simpa using congrArg (· x) h)
+    obtain ⟨z, hz₁, hz₂⟩ := S.lift_loc s (a₁ x) (a₂ x) (congrArg (· x) h)
     exact ⟨z, Prod.ext hz₁ hz₂⟩
   refine ⟨e.symm.toRingHom.comp ((a₁.prod a₂).codRestrict θ.range hmem), ?_, ?_⟩
   · ext x

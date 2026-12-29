@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

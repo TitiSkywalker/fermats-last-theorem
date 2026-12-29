@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_cechH1ToH1_mk_eq_of_cechH1ToH1_pullbackAlong_mk_eq
 
 set_option autoImplicit false

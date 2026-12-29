@@ -1,26 +1,18 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_IdeleBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isLocallyConstant_hasCompactSupport_eq_of_isTwistedWeightedOrbitalIntegral_finComponent_glFin_centralScalar_mul_diagUnits2
 
 set_option autoImplicit false
@@ -56,7 +48,7 @@ theorem map_diagUnits2 {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (
   apply Units.ext
   ext i j
   rw [Matrix.GeneralLinearGroup.map_apply]
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem finComponent_glFin_centralScalar_mul_diagUnits2
     (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (u : Kˣ)
@@ -67,7 +59,7 @@ theorem finComponent_glFin_centralScalar_mul_diagUnits2
       Matrix.GeneralLinearGroup.scalar (Fin 2) (NumberField.AdeleRing.finiteUnitsComponent (𝓞 K) K v z) *
         diagUnits2 (Units.map (algebraMap K (v.adicCompletion K) : K →* v.adicCompletion K) u) 1 := by
   simp only [AdelicLevel.finComponent, AdelicLevel.glFin, AutomorphicForm.centralScalar, map_mul,
-    MonoidHom.comp_apply, map_scalar, map_diagUnits2, map_one]
+    map_scalar, map_diagUnits2, map_one]
   congr 2 <;> exact Units.ext rfl
 
 theorem val_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
@@ -84,7 +76,7 @@ theorem isRegularSemisimple_scalar_mul_diagUnits2 {R : Type*} [Field R] (b a : R
     IsRegularSemisimple (Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 a 1) := by
   show IsUnit _
   rw [val_scalar_mul_diagUnits2, Matrix.trace_fin_two, Matrix.det_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val']
   have : ((b : R) * a + b) ^ 2 - 4 * ((b : R) * a * b - 0 * 0) = ((b : R) * (a - 1)) ^ 2 := by ring
   rw [this]
@@ -158,8 +150,8 @@ theorem isLocallyConstant_Fv : IsLocallyConstant (Fv K L σ v a φv) := by
   have hG : {ε : (v.adicCompletion K)ˣ | (ε : v.adicCompletion K) ∈ W ∧ ((ε⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ W}
       ∈ nhds (1 : (v.adicCompletion K)ˣ) := by
     refine Filter.inter_mem ?_ ?_
-    · exact Units.continuous_val.continuousAt.preimage_mem_nhds (by simpa using hW)
-    · exact Units.continuous_coe_inv.continuousAt.preimage_mem_nhds (by simpa using hW)
+    · exact Units.continuous_val.continuousAt.preimage_mem_nhds (hW)
+    · exact Units.continuous_coe_inv.continuousAt.preimage_mem_nhds (hW)
   have hN : {b : (v.adicCompletion K)ˣ | ((b * b₀⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ W ∧
       (((b * b₀⁻¹)⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ W} ∈ nhds b₀ := by
     have hc : Continuous fun b : (v.adicCompletion K)ˣ => b * b₀⁻¹ := continuous_mul_right _
@@ -278,7 +270,7 @@ theorem solution
       have h2 : ∀ᶠ y in nhds b', S6asm.Fv K L σ v uF φv y = S6asm.Fv K L σ v uF φv b' :=
         (IsLocallyConstant.iff_eventually_eq _).mp hFlc b'
       filter_upwards [h1.prod_nhds h2] with p hp
-      simp only [hp.1, ha', if_true, hp.2]
+      simp only [hp.1, ha', hp.2]
     · have h1 : ∀ᶠ y in nhds a', y ∉ U0 := hU0cl.compl.isOpen.mem_nhds ha'
       have h2 : ∀ᶠ y in nhds b', True := Filter.Eventually.of_forall fun _ => trivial
       filter_upwards [h1.prod_nhds h2] with p hp
@@ -302,7 +294,7 @@ theorem solution
     rwa [S6asm.finComponent_glFin_centralScalar_mul_diagUnits2] at h
   ·
     intro z hno
-    simp only [huU0, if_true]
+    simp only [huU0]
     apply S6asm.Fv_eq_zero_of_forall
     intro J hJ
     obtain ⟨δ, τ', hN, -, -, -⟩ := hJ

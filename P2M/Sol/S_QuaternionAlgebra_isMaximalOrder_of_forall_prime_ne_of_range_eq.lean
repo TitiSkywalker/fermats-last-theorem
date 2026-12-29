@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_sq_sub_trd_mul_add_nrd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_sq_sub_trd_mul_add_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_isMaximalOrder_of_forall_prime_ne_of_range_eq
 
 set_option autoImplicit false
@@ -111,7 +116,7 @@ theorem mapMatrix_smul (ℓ : ℕ) [Fact ℓ.Prime] (c : ℤ_[ℓ]) (A : Matrix 
     (PadicInt.toZMod : ℤ_[ℓ] →+* ZMod ℓ).mapMatrix (c • A) =
       PadicInt.toZMod c • (PadicInt.toZMod : ℤ_[ℓ] →+* ZMod ℓ).mapMatrix A := by
   ext i j
-  simp [Matrix.smul_apply, smul_eq_mul]
+  simp [Matrix.smul_apply]
 
 theorem redMap_surjective (ℓ : ℕ) [Fact ℓ.Prime]
     (φ : ℤ_[ℓ] ⊗[ℤ] O ≃ₐ[ℤ_[ℓ]] Matrix (Fin 2) (Fin 2) ℤ_[ℓ]) :
@@ -122,7 +127,7 @@ theorem redMap_surjective (ℓ : ℕ) [Fact ℓ.Prime]
   have key : ∀ t : ℤ_[ℓ] ⊗[ℤ] O, red (φ t) ∈ Set.range (redMap ℓ φ) := by
     intro t
     induction t using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp [redMap_apply, hred]⟩
+    | zero => exact ⟨0, by simp [hred]⟩
     | tmul c o =>
       obtain ⟨k, hk⟩ := ZMod.intCast_surjective (PadicInt.toZMod c)
       refine ⟨k • o, ?_⟩
@@ -159,7 +164,7 @@ theorem exists_eq_smul_of_redMap_eq_zero (ℓ : ℕ) [Fact ℓ.Prime] [Module.Fr
   have hent : ∀ i j, ∃ c : ℤ_[ℓ], (φ ((1 : ℤ_[ℓ]) ⊗ₜ[ℤ] x)) i j = (ℓ : ℤ_[ℓ]) * c := by
     intro i j
     have hij := congrFun (congrFun hx i) j
-    simp only [redMap_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.zero_apply] at hij
+    simp only [redMap_apply, Matrix.map_apply, Matrix.zero_apply] at hij
     have hmem : (φ ((1 : ℤ_[ℓ]) ⊗ₜ[ℤ] x)) i j ∈ RingHom.ker (PadicInt.toZMod : ℤ_[ℓ] →+* ZMod ℓ) := hij
     rw [PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton'] at hmem
     obtain ⟨c, hc⟩ := hmem
@@ -167,7 +172,7 @@ theorem exists_eq_smul_of_redMap_eq_zero (ℓ : ℕ) [Fact ℓ.Prime] [Module.Fr
   choose cM hcM using hent
   set M' : Matrix (Fin 2) (Fin 2) ℤ_[ℓ] := Matrix.of fun i j => cM i j with hM'
   have hφx : φ ((1 : ℤ_[ℓ]) ⊗ₜ[ℤ] x) = (ℓ : ℤ_[ℓ]) • M' := by
-    ext i j; simp [hM', hcM i j, Matrix.smul_apply, smul_eq_mul]
+    ext i j; simp [hM', hcM i j, smul_eq_mul]
 
   set t' := φ.symm M' with ht'
   have htx : ((1 : ℤ_[ℓ]) ⊗ₜ[ℤ] x : ℤ_[ℓ] ⊗[ℤ] O) = (ℓ : ℤ_[ℓ]) • t' := by
@@ -179,7 +184,7 @@ theorem exists_eq_smul_of_redMap_eq_zero (ℓ : ℕ) [Fact ℓ.Prime] [Module.Fr
   have hcoord : ∀ i, ((B.repr x i : ℤ) : ℤ_[ℓ]) = (ℓ : ℤ_[ℓ]) * BT.repr t' i := by
     intro i
     have h1 : BT.repr ((1 : ℤ_[ℓ]) ⊗ₜ[ℤ] x) i = ((B.repr x i : ℤ) : ℤ_[ℓ]) := by
-      simp [BT, Algebra.TensorProduct.basis_repr_tmul]
+      simp [BT]
     rw [← h1, htx, map_smul, Finsupp.smul_apply, smul_eq_mul]
   have hdvd : ∀ i, (ℓ : ℤ) ∣ B.repr x i := by
     intro i
@@ -225,7 +230,7 @@ theorem mem_of_prime_smul_mem_of_split
         (ℓ : ℤ) • (t • ((ℓ : ℤ) • y * θ o) - ((ℓ : ℤ) * n) • (1 : ℍ[ℚ, a, b])) =
         ((ℓ : ℚ) ^ 2) • (y * θ o * (y * θ o) - (t : ℚ) • (y * θ o) + (n : ℚ) • (1 : ℍ[ℚ, a, b])) := by
       simp only [← Int.cast_smul_eq_zsmul ℚ, Int.cast_mul, Int.cast_natCast, smul_mul_assoc,
-        smul_mul_smul_comm, mul_smul_comm]
+        mul_smul_comm]
       module
     rw [← sub_eq_zero, this, hrel, smul_zero]
 

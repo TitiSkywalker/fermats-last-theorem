@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_hasProd_inv_eval_eulerFactor_of_lSeriesSummable
-import Theorems.Thm_ArtinL_eulerFactor_mul_prod_pow_eq_prod_pow_of_trace_eq_sum
-import Theorems.Thm_ArtinL_Abelian_hasProd_primes_inv_eval_prod_placesOver
-import Theorems.Thm_ArtinL_LSeriesSummable_coeff_of_one_lt_re
-import Theorems.Thm_ArtinL_Abelian_lSeriesSummable_and_lSeries_ne_zero_and_hasProd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_hasProd_inv_eval_eulerFactor_of_lSeriesSummable
+public import Theorems.Thm_ArtinL_eulerFactor_mul_prod_pow_eq_prod_pow_of_trace_eq_sum
+public import Theorems.Thm_ArtinL_Abelian_hasProd_primes_inv_eval_prod_placesOver
+public import Theorems.Thm_ArtinL_LSeriesSummable_coeff_of_one_lt_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_lSeries_mul_prod_pow_eq_prod_pow_of_trace_eq_sum
 
 set_option autoImplicit false
@@ -57,4 +61,4 @@ theorem solution {n : ℕ} (ρ : Γℚ →* GL (Fin n) ℂ)
   simp only [Polynomial.eval_mul, Polynomial.eval_prod, Polynomial.eval_pow, mul_inv] at key
   rw [← Finset.prod_inv_distrib, ← Finset.prod_inv_distrib] at key
   simp only [← inv_pow] at key
-  simpa only [ArtinL.LSeries] using key.symm
+  simpa only using key.symm

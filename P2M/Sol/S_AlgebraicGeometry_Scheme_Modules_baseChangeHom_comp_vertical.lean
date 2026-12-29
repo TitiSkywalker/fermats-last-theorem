@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_vertical
 
 set_option autoImplicit false
@@ -64,8 +70,7 @@ theorem _root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_baseChangeHom_comp_vertic
   have s1 : ((pullbackPushforwardAdjunction ψ).unit.app ((pushforward (ρ ≫ σ)).obj F)).app U ≫ ((pullback ψ).map ((pushforwardComp ρ σ).inv.app F)).app (ψ ⁻¹ᵁ U) = ((pullbackPushforwardAdjunction ψ).unit.app ((pushforward σ).obj ((pushforward ρ).obj F))).app U := by
     have n := congrArg (fun t => Scheme.Modules.Hom.app t U)
       ((pullbackPushforwardAdjunction ψ).unit.naturality ((pushforwardComp ρ σ).inv.app F))
-    simp only [Functor.id_map, Functor.comp_map, Functor.id_obj, Functor.comp_obj,
-      Scheme.Modules.Hom.comp_app] at n
+    simp only [Functor.id_map, Functor.comp_map, Functor.id_obj, Scheme.Modules.Hom.comp_app] at n
     have t : ((pushforwardComp ρ σ).inv.app F).app U ≫ ((pullbackPushforwardAdjunction ψ).unit.app ((pushforward σ).obj ((pushforward ρ).obj F))).app U = ((pullbackPushforwardAdjunction ψ).unit.app ((pushforward (ρ ≫ σ)).obj F)).app U ≫ ((pullback ψ).map ((pushforwardComp ρ σ).inv.app F)).app (ψ ⁻¹ᵁ U) := n
     have t2 : ((pushforwardComp ρ σ).inv.app F).app U = 𝟙 _ := rfl
     rw [t2] at t

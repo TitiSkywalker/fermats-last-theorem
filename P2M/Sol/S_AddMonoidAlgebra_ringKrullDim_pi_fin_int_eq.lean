@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidAlgebra_ringKrullDim_pi_fin_int_eq
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem ringKrullDim_laurentPolynomial (R : Type*) [CommRing R] [IsDomain R] [Is
       exact one_ne_zero (WithBot.coe_injective hd)
     have hr : (LaurentPolynomial.T 1 - 1 : LaurentPolynomial R) ∈ nonZeroDivisors (LaurentPolynomial R) :=
       mem_nonZeroDivisors_of_ne_zero hne
-    have := ringKrullDim_succ_le_of_surjective φ.toRingHom hsurj hr (by simp [map_sub, hφT])
+    have := ringKrullDim_succ_le_of_surjective φ.toRingHom hsurj hr (by simp [hφT])
     exact this
 
 end DIM22

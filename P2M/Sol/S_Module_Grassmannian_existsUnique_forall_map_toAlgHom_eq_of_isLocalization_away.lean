@@ -1,5 +1,12 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away
 
 open scoped TensorProduct
@@ -125,7 +132,7 @@ lemma exists_pow_smul_mem (hN : Cocycle R M A f B N) (i j : Fin n) (m : A ⊗[R]
       (TensorProduct.mk (B j) C ((B j ⊗[R] M) ⧸ (N j).toSubmodule) 1)).mp h1
   refine ⟨a, ?_⟩
   rw [← Submodule.Quotient.mk_eq_zero, map_smul, Submodule.Quotient.mk_smul]
-  simpa [Submonoid.mk_smul, ← map_pow, algebraMap_smul] using ha
+  simpa [← map_pow, algebraMap_smul] using ha
 
 variable (A B N) in
 

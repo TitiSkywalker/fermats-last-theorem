@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_mvPolynomial_forall_hasSum_torusWeight_mul_eq_of_separated_recurrence
 
 set_option autoImplicit false
@@ -237,7 +243,7 @@ theorem growth (hD₁ : D₁.coeff 0 ≠ 0) (hD₂ : D₂.coeff 0 ≠ 0)
           have hx2 : x.2 ≤ k := by omega
           have hsum : 1 ≤ x.1 + x.2 := by
             rcases x with ⟨p, l⟩
-            simp only [ne_eq, Prod.mk.injEq, not_and_or] at hx0
+            simp only [ne_eq, Prod.mk.injEq] at hx0
             simp only; omega
           have hlt : (m - x.1) + (k - x.2) < n := by omega
           have hle : (m - x.1) + (k - x.2) ≤ n - 1 := by omega
@@ -266,8 +272,8 @@ theorem growth (hD₁ : D₁.coeff 0 ≠ 0) (hD₂ : D₂.coeff 0 ≠ 0)
           have hx0 : x ≠ (0, 0) := (Finset.mem_erase.mp hx).1
           have : (m : ℤ) - x.1 < 0 ∨ (k : ℤ) - x.2 < 0 := by
             rcases x with ⟨p, l⟩
-            simp only [ne_eq, Prod.mk.injEq, not_and_or] at hx0
-            simp only [hm0, hk0, Nat.cast_zero, zero_sub, neg_lt_zero, Nat.cast_pos]
+            simp only [ne_eq, Prod.mk.injEq] at hx0
+            simp only [hm0, hk0, zero_sub, neg_lt_zero, Nat.cast_pos]
             omega
           rw [hsupp _ _ this, mul_zero]
         rw [hz, neg_zero] at heq
@@ -316,7 +322,7 @@ theorem summable_norm_box (K C : ℝ) (hK : 0 ≤ K) (hC : 1 ≤ C)
   have hden : 0 < 2 * C * β := by positivity
   have hρ₁1 : ρ₁ < 1 := by
     have := (lt_div_iff₀ hden).mp hX
-    rw [hρ₁]; nlinarith
+    rw [hρ₁]; linarith
   have hρ₂1 : ρ₂ < 1 := by
     have h1 := (lt_div_iff₀ hden).mp hY
     rw [hρ₂]; nlinarith [norm_nonneg Y]
@@ -354,10 +360,10 @@ theorem tsum_mul_monomial_eq_tsum_shift (u : ℕ → ℕ → ℂ) (X Y : ℂ) (s
   rw [← hinj.tsum_eq (f := fun mk : ℕ × ℕ =>
       (if s ≤ mk.1 ∧ t ≤ mk.2 then u (mk.1 - s) (mk.2 - t) * X ^ mk.1 * Y ^ mk.2 else 0))]
   · refine tsum_congr fun mk => ?_
-    simp only [le_add_iff_nonneg_left, zero_le, and_self, if_true, Nat.add_sub_cancel, pow_add]
+    simp only [le_add_iff_nonneg_left, zero_le, and_self, if_true, Nat.add_sub_cancel]
     ring
   · intro mk hmk
-    simp only [Function.mem_support, ne_eq, ite_eq_right_iff, not_forall, exists_prop] at hmk
+    simp only [Function.mem_support, ne_eq, ite_eq_right_iff, not_forall] at hmk
     obtain ⟨⟨h1, h2⟩, _⟩ := hmk
     exact ⟨(mk.1 - s, mk.2 - t), by simp only [Nat.sub_add_cancel h1, Nat.sub_add_cancel h2]⟩
 
@@ -379,7 +385,7 @@ theorem summable_shift (u : ℕ → ℕ → ℂ) (X Y : ℂ) (s t : ℕ)
   · have : (fun mk : ℕ × ℕ => (if s ≤ mk.1 ∧ t ≤ mk.2 then u (mk.1 - s) (mk.2 - t) * X ^ mk.1 * Y ^ mk.2 else 0)) ∘
         (fun mk : ℕ × ℕ => (mk.1 + s, mk.2 + t)) = fun mk : ℕ × ℕ => (u mk.1 mk.2 * X ^ mk.1 * Y ^ mk.2) * (X ^ s * Y ^ t) := by
       funext mk
-      simp only [Function.comp_apply, le_add_iff_nonneg_left, zero_le, and_self, if_true, Nat.add_sub_cancel, pow_add]
+      simp only [Function.comp_apply, le_add_iff_nonneg_left, zero_le, and_self, if_true, Nat.add_sub_cancel]
       ring
     rw [this]
     exact hs.mul_right _
@@ -497,7 +503,7 @@ theorem c_eq_sum_q (b₁ b₂ : ℂ) (m k : ℕ) :
       refine sum_congr rfl fun r _ => ?_
       exact sum_range_extend _ (show D₂.natDegree + 1 ≤ B₂ by omega) (fun l hl =>
         Finset.sum_eq_zero fun i _ => S_eq_zero_of b₁ b₂ m k p r l i (Or.inr (Or.inr (Or.inl (by omega)))))
-    simp only [e2, hNF]
+    simp only [e2]
 
     calc ∑ p ∈ range B, ∑ r ∈ range B, ∑ l ∈ range B₂, ∑ i ∈ range (m + 1),
             S (A := A) (N₁ := N₁) (D₁ := D₁) (D₂ := D₂) b₁ b₂ m k p r l i
@@ -686,11 +692,11 @@ theorem solution
   rw [tsum_eq_sum (s := range (2 * M') ×ˢ range M) hvan, Finset.sum_product]
 
   simp only [MvPolynomial.eval_sum, MvPolynomial.eval_mul, MvPolynomial.eval_C, MvPolynomial.eval_pow,
-    MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one]
   refine sum_congr rfl fun m _ => sum_congr rfl fun k _ => ?_
   rw [Finset.sum_mul, Finset.sum_mul]
   refine sum_congr rfl fun i _ => ?_
-  simp only [Matrix.cons_val_succ', Fin.succ_zero_eq_one, Matrix.cons_val_one, Matrix.head_cons,
+  simp only [Matrix.cons_val_succ', Matrix.cons_val_one, Matrix.head_cons,
     show ((3 : Fin 4)) = Fin.succ (Fin.succ (Fin.succ 0)) from rfl, show ((2 : Fin 4)) = Fin.succ (Fin.succ 0) from rfl,
     Matrix.cons_val_succ, Matrix.cons_val_zero]
   ring

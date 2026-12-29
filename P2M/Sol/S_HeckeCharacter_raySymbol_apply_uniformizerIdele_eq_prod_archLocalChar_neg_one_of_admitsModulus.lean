@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Theorems.Thm_HeckeCharacter_apply_eq_one_of_isOfFinOrder_of_archSign
-import Theorems.Thm_HeckeCharacter_archRealProjTau_unitsMap_algebraMap
-import Theorems.Thm_HeckeCharacter_coe_fadContentHom_projFin_unitsMap_algebraMap
-import Theorems.Thm_HeckeCharacter_raySymbolUnitsHom_fadContentHom
-import Theorems.Thm_HeckeCharacter_mem_iff_forall_valued_algebraMap_finiteAdeleRing_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Theorems.Thm_HeckeCharacter_apply_eq_one_of_isOfFinOrder_of_archSign
+public import Theorems.Thm_HeckeCharacter_archRealProjTau_unitsMap_algebraMap
+public import Theorems.Thm_HeckeCharacter_coe_fadContentHom_projFin_unitsMap_algebraMap
+public import Theorems.Thm_HeckeCharacter_raySymbolUnitsHom_fadContentHom
+public import Theorems.Thm_HeckeCharacter_mem_iff_forall_valued_algebraMap_finiteAdeleRing_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_raySymbol_apply_uniformizerIdele_eq_prod_archLocalChar_neg_one_of_admitsModulus
 
 set_option autoImplicit false
@@ -93,7 +98,7 @@ theorem apply_finUnit_localUnit_eq_one_of_valued_eq_one {η : (𝔸K)ˣ →* ℂ
     · subst hw
       rw [localUnit_apply_self, idealMultiplicity_eq_zero_of_not_dvd h𝔣 hv]
       refine ⟨ht, ?_⟩
-      simp only [CharP.cast_eq_zero, neg_zero, WithZero.exp_zero]
+      simp only [CharP.cast_eq_zero, WithZero.exp_zero]
       calc Valued.v ((t : w.adicCompletion K) - 1)
           ≤ max (Valued.v (t : w.adicCompletion K)) (Valued.v (1 : w.adicCompletion K)) :=
             Valuation.map_sub _ _ _
@@ -149,7 +154,7 @@ theorem apply_finUnit_eq_finprod {η : (𝔸K)ˣ →* ℂˣ} {𝔣 : Ideal (𝓞
       · by_cases hdvd : w.asIdeal ∣ 𝔣
         · rw [hzapply, if_neg hw]; exact (hy w hdvd).2
         · rw [idealMultiplicity_eq_zero_of_not_dvd h𝔣 hdvd]
-          simp only [CharP.cast_eq_zero, neg_zero, WithZero.exp_zero]
+          simp only [CharP.cast_eq_zero, WithZero.exp_zero]
           calc Valued.v (((z : (𝔸Kf)ˣ) : 𝔸Kf) w - 1)
               ≤ max (Valued.v (((z : (𝔸Kf)ˣ) : 𝔸Kf) w)) (Valued.v (1 : w.adicCompletion K)) :=
                 Valuation.map_sub _ _ _

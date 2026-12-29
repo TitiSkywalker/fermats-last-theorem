@@ -1,25 +1,26 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_Rep_QuotientRightTranslation
-import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
-import Definitions.Def_NumberField_SUnitsMax
-import Theorems.Thm_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_pin
-import Theorems.Thm_groupCohomology_exists_kummerBrauer_maps_continuousH2Sr_cyclotomic_natural
-import Theorems.Thm_NumberField_LevelArith_exists_continuousH1Sr_sUnitsMaxRep_linearMap_sClassGroupRep_injective_natural
-import Theorems.Thm_NumberField_LevelArith_exists_continuousH1Sr_sUnitsMaxRep_linearMap_sClassGroupRep_injective
-import Theorems.Thm_NumberField_LevelArith_exists_restrict_and_torsionBy_sClassGroupRep_linearEquiv_sClassTorsionP
-import Theorems.Thm_NumberField_LevelArith_exists_placesAbove_inr_equiv_primesOver
-import Theorems.Thm_Rep_nonempty_iso_biprod_of_shortExact_of_trivial_of_coprime
-import Theorems.Thm_NumberField_LevelArith_nonempty_repTorsionP_iso_repModP
-import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_Rep_QuotientRightTranslation
+public import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
+public import Definitions.Def_NumberField_SUnitsMax
+public import Theorems.Thm_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_pin
+public import Theorems.Thm_groupCohomology_exists_kummerBrauer_maps_continuousH2Sr_cyclotomic_natural
+public import Theorems.Thm_NumberField_LevelArith_exists_continuousH1Sr_sUnitsMaxRep_linearMap_sClassGroupRep_injective_natural
+public import Theorems.Thm_NumberField_LevelArith_exists_continuousH1Sr_sUnitsMaxRep_linearMap_sClassGroupRep_injective
+public import Theorems.Thm_NumberField_LevelArith_exists_restrict_and_torsionBy_sClassGroupRep_linearEquiv_sClassTorsionP
+public import Theorems.Thm_NumberField_LevelArith_exists_placesAbove_inr_equiv_primesOver
+public import Theorems.Thm_Rep_nonempty_iso_biprod_of_shortExact_of_trivial_of_coprime
+public import Theorems.Thm_NumberField_LevelArith_nonempty_repTorsionP_iso_repModP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso
 attribute [-instance] M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup AlgebraicClosure.Rat.isGalois FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
@@ -437,7 +438,7 @@ theorem conjCocycle₁_mul_eq {σ τ : Γ} (hσ : Normalizes L σ) (hτ : Normal
     conjCocycle₁ S hστ c = conjCocycle₁ S hσ (conjCocycle₁ S hτ c) := by
   apply Subtype.ext; funext s
   change galES S L (σ * τ) (c (conjHom hστ s)) = galES S L σ (galES S L τ (c (conjHom hτ (conjHom hσ s))))
-  have : conjHom hστ s = conjHom hτ (conjHom hσ s) := Subtype.ext (by simp only [conjHom_coe, mul_inv_rev]; group)
+  have : conjHom hστ s = conjHom hτ (conjHom hσ s) := Subtype.ext (by simp only [conjHom_coe]; group)
   rw [this]
   exact Subtype.ext (congrArg Additive.ofMul (mul_smul σ τ (sUnitsMaxRep.val S L _)))
 
@@ -990,7 +991,7 @@ theorem exists_place : ∃ w : HeightOneSpectrum (𝓞 ↥L), w ∈ placesOverPr
     (by rw [(RingHom.injective_iff_ker_eq_bot _).1 (algebraMap ℤ (𝓞 ↥L)).injective_int]; exact bot_le)
   have hpQ : ((p : ℕ) : 𝓞 ↥L) ∈ Q := by
     have : (p : ℤ) ∈ Q.comap (algebraMap ℤ (𝓞 ↥L)) := hQP ▸ Ideal.subset_span rfl
-    simpa using this
+    exact this
   refine ⟨⟨Q, hQ.isPrime, fun h => ?_⟩, (mem_placesOverPrimes_iff _ _ _).2 ⟨pPrime p, hpS, hpQ⟩⟩
   rw [h, Ideal.comap_bot_of_injective _ (algebraMap ℤ (𝓞 ↥L)).injective_int] at hQP
   exact hp.ne_zero (Ideal.span_singleton_eq_bot.1 hQP.symm)
@@ -1455,7 +1456,7 @@ noncomputable def Ξ : (↥(placesOverPrimes ↥L (S : Set Nat.Primes)) → ZMod
 
 lemma Ξ_apply (f : ↥(placesOverPrimes ↥L (S : Set Nat.Primes)) → ZMod p) (q : ↥S) (x : placesAbove L S (Sum.inr q)) :
     Ξ S K L hKL p e f q x = f (pl S K L hKL q (e q) x) := by
-  simp only [Ξ, LinearEquiv.trans_apply, LinearEquiv.piCongrRight_apply, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply,
+  simp only [Ξ, LinearEquiv.piCongrRight_apply, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply,
     Finsupp.linearEquivFunOnFinite_symm_coe]
   rfl
 
@@ -1697,5 +1698,4 @@ theorem solution
     (h4 : p = 2 → ∃ i ∈ L, i ^ 2 = -1) :
     FiniteDimensional (ZMod p) (cyclotomicQuotientH2Rep S K L p) ∧
       Nonempty ((cyclotomicQuotientH2Rep S K L p ⊞ Rep.trivial (ZMod p) ↥K.fixingSubgroup (ZMod p) : Rep.{0} (ZMod p) ↥K.fixingSubgroup) ≅
-        sClassTorsionP K L hKL S p ⊞ ∏ᶜ fun q : ↥S => placesRep K L hnorm S (Sum.inr q) p) := by
-  exact NumberField.LevelArith.EQBK.main S hpS K L hK hL hKL hnorm hcop h4
+        sClassTorsionP K L hKL S p ⊞ ∏ᶜ fun q : ↥S => placesRep K L hnorm S (Sum.inr q) p) := NumberField.LevelArith.EQBK.main S hpS K L hK hL hKL hnorm hcop h4

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_regularProlongation_modularFunctionFieldBar
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -44,11 +49,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [HahnSeries.coeff_zero]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -193,9 +198,9 @@ theorem exists_primitive_form {x : LaurentSeries L} (hx : x ≠ 0) (M : Submodul
     simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
     have h2 : (y.coeff n₀ : L) = 1 := by
       have := congrArg (fun s : LaurentSeries L => s.coeff n₀) hy
-      simp only [coeffMap_coeff, hcoeff] at this
+      simp only [hcoeff] at this
       rw [← hn₀]; exact this
-    have h3 : y.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : y.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
   · rw [hy, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc0, map_one, one_mul]
@@ -543,7 +548,7 @@ theorem exists_primitive_poly {r : L[X]} (hr : r ≠ 0) :
       have := congrArg (fun p : L[X] => p.coeff n₀) hr₀
       simp only [Polynomial.coeff_map, Polynomial.coeff_C_mul, inv_mul_cancel₀ hc0] at this
       exact this
-    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (by simpa using h2)
+    have h3 : r₀.coeff n₀ = 1 := Subtype.ext (h2)
     rw [h3, map_one] at h1
     exact one_ne_zero h1
 
@@ -804,7 +809,7 @@ theorem resHom_mem_fullC
     exact one_ne_zero this
   · have htn' : ((t none : Fb) : LaurentSeries kk) ≠ 0 := by
       intro h; apply htn
-      exact Subtype.ext (Subtype.ext (by simpa using h))
+      exact Subtype.ext (Subtype.ext (h))
     have key : resHom A N f =
         -(∑ i, ((t (some i) : Fb) : LaurentSeries kk) * ((bbar i : Fb) : LaurentSeries kk)) /
           ((t none : Fb) : LaurentSeries kk) := by

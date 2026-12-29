@@ -1,9 +1,15 @@
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
-import P2M.Sol.S_CohCarrier_injective_and_residual_cornerSubmodule_of_isEis_of_dvd
+module
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_injective_and_residual_cornerSubmodule_of_isEis_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex
 attribute [-simp] CohCarrier.uMat_apply_10 CohCarrier.rightQuotEquivOfDvd_apply CohCarrier.uMat_apply_11 CohCarrier.uMat_apply_01 CohCarrier.uMat_apply_00 CohCarrier.coe_uElt
 

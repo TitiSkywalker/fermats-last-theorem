@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_CuspForm_forall_exists_eq_mul_qExpansion_alSlash_of_mem_maximal_of_forall_unitsMap_of_even
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_of_coe_eq_alSlash_diamondLinH
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_two_of_forall_qCoeff_diamondLinH_mem_and_qCoeff_alSlash_diamondLinH_mem
-import Theorems.Thm_CuspForm_exists_ne_zero_forall_isIntegral_mul_qExpansion_alSlash_diamondLinH
-import Theorems.Thm_CuspForm_exists_linearIndependent_forall_twoCuspLattice_eq_span
-import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_CuspForm_forall_exists_eq_mul_qExpansion_alSlash_of_mem_maximal_of_forall_unitsMap_of_even
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+public import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_of_coe_eq_alSlash_diamondLinH
+public import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_two_of_forall_qCoeff_diamondLinH_mem_and_qCoeff_alSlash_diamondLinH_mem
+public import Theorems.Thm_CuspForm_exists_ne_zero_forall_isIntegral_mul_qExpansion_alSlash_diamondLinH
+public import Theorems.Thm_CuspForm_exists_linearIndependent_forall_twoCuspLattice_eq_span
+public import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_not_dvd_and_smul_mem_twoCuspIntegralSet_integralClosure_of_coe_eq_alSlash_diamondLinH
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.GammaHLower_finiteIndex
@@ -375,8 +379,7 @@ theorem mapGL_alConjTSL_mul_alGL {M q : ℕ} [NeZero M] (W' : ModularForm.AtkinL
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [alConjTSL, alConjT, ModularForm.AtkinLehnerDatum.mat, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.GeneralLinearGroup.upperRightHom_apply]
+    simp [alConjTSL, alConjT, ModularForm.AtkinLehnerDatum.mat, Matrix.mul_apply, Matrix.GeneralLinearGroup.upperRightHom_apply]
   · ring
   · linear_combination ((q : ℝ) * W'.a) * hb
   · ring
@@ -418,7 +421,7 @@ theorem qCoeff_mem_of_mem_twoCuspIntegralSet'
     (A : Subring ℂ) (g : CuspForm (CohCarrier.GammaH M H) 2) (hg : g ∈ CuspForm.twoCuspIntegralSet M H 2 p A) (n : ℕ) :
     ModularFormClass.qCoeff (⇑g) n ∈ A := by
   have h := (hg 1 (CuspForm.heckeRingH M H 2).one_mem (atkinLehnerDatumOfNotSqDvd p M hpM hpM2) n).1
-  simpa using h
+  exact h
 
 section SeamGamma
 
@@ -511,7 +514,7 @@ theorem coord_mem_of_forall_mem {K : Type*} [Field K] (k : Subfield K) {ι σ : 
 
   have hrel : ∑ i, ψ (c i) • v i = 0 := by
     funext n
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
     have h1 : ψ ((∑ i, c i • v i) n) = 0 := by
       obtain ⟨a, ha⟩ : ∃ a : k, (a : K) = (∑ i, c i • v i) n := ⟨⟨_, hx n⟩, rfl⟩
       rw [← ha, hψk]
@@ -525,7 +528,7 @@ theorem coord_mem_of_forall_mem {K : Type*} [Field K] (k : Subfield K) {ι σ : 
     exact this
   have : c i = (π (c i) : K) := by
     have h := congrArg (fun z => z) h0
-    simp only [ψ, LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply, Submodule.subtype_apply, sub_eq_zero] at h
+    simp only [ψ, LinearMap.sub_apply, LinearMap.comp_apply, Submodule.subtype_apply, sub_eq_zero] at h
     exact h
   rw [this]
   obtain ⟨a, ha⟩ := (π (c i)).2

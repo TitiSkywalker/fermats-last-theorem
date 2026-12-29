@@ -1,44 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_DRResolvedModelChartsLevelRam
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_fst_comp_zero_genericPoint_eq_iotaFin_and_mem_asIdeal_iff
-import Theorems.Thm_ModularCurve_exists_qExpand_jqInt_sub_pow_eq_natCast_mul
-import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
-import Theorems.Thm_ModularCurve_IgusaScheme_qExpand_jq_mem_chartAlgFin_and_jFull_mem_chartAlg
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_spec_map_comp_iotaFin_of_comp_base_eq
-import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-import Definitions.Def_ModularCurve_KroneckerTransport
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import Definitions.Def_ModularCurve_DRResolvedModelChartsLevelRam
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_fst_comp_zero_genericPoint_eq_iotaFin_and_mem_asIdeal_iff
+public import Theorems.Thm_ModularCurve_exists_qExpand_jqInt_sub_pow_eq_natCast_mul
+public import Theorems.Thm_ModularCurve_IgusaScheme_qExpand_jq_mem_chartAlgFin_and_jFull_mem_chartAlg
 
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_germ_jq_sub_pow_and_stalkSpecializes_mem_maximalIdeal_comp_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra
 attribute [-instance] TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
@@ -105,7 +91,7 @@ private theorem crossing_mem_preimage_iotaFin
     simp only [DRLevel.bcMap, pullback.map, pullback.lift_fst, Category.comp_id]
   show (pullback.fst (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).base _ ∈ (IgusaScheme.ιFin (N₀ * q) q) ''ᵁ ⊤
   rw [← Scheme.Hom.comp_apply, Category.assoc, Category.assoc, hbc]
-  simp only [Scheme.Hom.comp_apply] at h1 ⊢
+  simp only at h1 ⊢
   exact h1
 
 private theorem algebraMap_germ_eq_germToFunctionField {X : Scheme.{0}} [IsIntegral X] (U : X.Opens) (x : X) (hx : x ∈ U)
@@ -248,7 +234,7 @@ theorem solution
       intro h0
       apply hqLS
       have := congrArg (fun z : ↥(modularFunctionFieldFull (N₀ * q)) => (z : LaurentSeries ℚ)) h0
-      simpa using this
+      exact this
 
     have hcl : ∀ s : LaurentSeries ℤ, coeffMap (Int.castRingHom ℚ) s = laurentMap (Int.castRingHom ℚ) s := fun s => by
       ext k; rfl
@@ -261,8 +247,7 @@ theorem solution
     have hgW : ((aA : ↥(IgusaScheme.chartAlgFin (N₀ * q) q)) : ↥(modularFunctionFieldFull (N₀ * q))) * (((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))))⁻¹ ∈ W 0 :=
       (hW₀ _).mpr ⟨h, 1, by simp, by rw [map_one, mul_one, hgLS]⟩
     have haq : ((aA : ↥(IgusaScheme.chartAlgFin (N₀ * q) q)) : ↥(modularFunctionFieldFull (N₀ * q))) =
-        ((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))) * (((aA : ↥(IgusaScheme.chartAlgFin (N₀ * q) q)) : ↥(modularFunctionFieldFull (N₀ * q))) * (((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))))⁻¹) := by
-      exact ((mul_comm _ _).trans (inv_mul_cancel_right₀ hq0 _)).symm
+        ((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))) * (((aA : ↥(IgusaScheme.chartAlgFin (N₀ * q) q)) : ↥(modularFunctionFieldFull (N₀ * q))) * (((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))))⁻¹) := ((mul_comm _ _).trans (inv_mul_cancel_right₀ hq0 _)).symm
     rw [haq, ValuationSubring.mem_nonunits_iff, map_mul]
     calc (W 0).valuation ((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))) * (W 0).valuation (((aA : ↥(IgusaScheme.chartAlgFin (N₀ * q) q)) : ↥(modularFunctionFieldFull (N₀ * q))) * (((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))))⁻¹)
         ≤ (W 0).valuation ((q : ℕ) : ↥(modularFunctionFieldFull (N₀ * q))) * 1 :=

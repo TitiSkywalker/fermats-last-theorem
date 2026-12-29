@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem solution
       · exact hT p hpT
   rw [Set.not_subset] at havoid
   obtain ⟨c, hcI, hc⟩ := havoid
-  simp only [Set.mem_iUnion, SetLike.mem_coe, not_exists, Finset.coe_insert, Set.mem_insert_iff] at hc
+  simp only [Set.mem_iUnion, SetLike.mem_coe, not_exists, Finset.coe_insert] at hc
   have hc0 : c ≠ 0 := fun h0 => hc ⊥ (Or.inl rfl) (by rw [h0]; exact Ideal.zero_mem _)
   have hcT : ∀ p ∈ T, c ∉ p := fun p hp => hc p (Or.inr hp)
   refine ⟨c, hc0, hcT, ?_⟩

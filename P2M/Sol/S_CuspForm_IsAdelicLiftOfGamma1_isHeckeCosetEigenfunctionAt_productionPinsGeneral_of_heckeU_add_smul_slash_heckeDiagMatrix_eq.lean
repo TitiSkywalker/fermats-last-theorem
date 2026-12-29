@@ -1,16 +1,18 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_NumberField_AdelicLevel_isHeckeCosetSystem_levelOne_rat_of_not_dvd_absNorm
-import Theorems.Thm_NumberField_AdelicLevel_finEmbed_globalPoints_diag_mul_heckeGenAt_inv_mem_levelOne_rat
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_det_gen_mul_eq_nebentypus_mul
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_mul_finEmbed_eq_inv_nebentypus_mul_of_mem_finiteLevelZero
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_NumberField_AdelicLevel_isHeckeCosetSystem_levelOne_rat_of_not_dvd_absNorm
+public import Theorems.Thm_NumberField_AdelicLevel_finEmbed_globalPoints_diag_mul_heckeGenAt_inv_mem_levelOne_rat
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_det_gen_mul_eq_nebentypus_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_isHeckeCosetEigenfunctionAt_productionPinsGeneral_of_heckeU_add_smul_slash_heckeDiagMatrix_eq
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -195,7 +197,7 @@ theorem leftPermIndex_bijective (u₀ : G) (hu₀ : u₀ ∈ U) :
     h₁.trans h₂.symm
   have hrep : (QuotientGroup.mk (reps i₁) : G ⧸ U) = QuotientGroup.mk (reps i₂) := by
     rw [QuotientGroup.eq] at heq ⊢
-    simpa [mul_assoc] using heq
+    simpa using heq
   exact hsys.mk_injective hrep
 
 theorem sum_mul_left_eq {M : Type*} [AddCommMonoid M]
@@ -279,7 +281,7 @@ theorem finEmbed_glFin_of_glArch_eq_one' (u : AdelicGL2 (𝓞 ℚ) ℚ) (hu : gl
       have h : (glArch (𝓞 ℚ) ℚ u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ)) i j
           = (1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ)) i j := by rw [hu, Units.val_one]
       rw [glArch_apply] at h
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
+      simp only [RingHom.mapMatrix_apply, adeleArch_apply]
       exact h.symm
     · rw [AdelicDock.mapMatrix_fin_finMat]
       ext i j
@@ -304,7 +306,7 @@ theorem upperUnit_one_mul_diag (p : ℚ) (hp : p ≠ 0) (b : ℚ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnit, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem ratArch_globalPoints_upperUnit_inv (p : ℕ) (hp : p ≠ 0) (j : ℕ) :
     (LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ
@@ -318,7 +320,7 @@ theorem ratArch_globalPoints_upperUnit_inv (p : ℕ) (hp : p ≠ 0) (j : ℕ) :
   rw [Units.val_mul, Units.val_mul, Units.val_one, ModularForm.val_heckeMatrix hp]
   have hp' : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hp
   fin_cases i <;> fin_cases k <;>
-    simp [upperUnit, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two, hp']
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two, hp']
 
 theorem ratArch_globalPoints_diag (p : ℕ) (hp : p ≠ 0) :
     LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ
@@ -328,7 +330,7 @@ theorem ratArch_globalPoints_diag (p : ℕ) (hp : p ≠ 0) :
   refine Matrix.GeneralLinearGroup.ext fun i k => ?_
   rw [ModularForm.val_heckeDiagMatrix hp]
   fin_cases i <;> fin_cases k <;>
-    simp [upperUnit, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
 theorem absNorm_prime (v : HeightOneSpectrum (𝓞 ℚ)) : (Ideal.absNorm v.asIdeal).Prime := by
   haveI : IsPrincipalIdealRing (𝓞 ℚ) :=
@@ -517,7 +519,7 @@ theorem solution
     set β : GL (Fin 2) ℚ := upperUnit (p : ℚ) (-((i : ℕ) : ℚ)) 1 hd_ne one_ne_zero with hβ
     have hβdet : 0 < ((GeneralLinearGroup.det β : ℚˣ) : ℚ) := by
       rw [Matrix.GeneralLinearGroup.val_det_apply, hβ]
-      simp [upperUnit, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two, hp.pos]
+      simp [upperUnit, Matrix.det_fin_two, hp.pos]
     have hR : reps (Fin.castSucc i) * AdelicDock.finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ w₂) = finPart (globalPoints (𝓞 ℚ) ℚ β) := by
       rw [finEmbed_glFin_of_glArch_eq_one' w₂ hw₂arch, hrep, hw₂, mul_assoc, mul_inv_cancel_left, ← map_mul, ← map_mul,
         ← map_mul, upperUnit_one_mul_diag (p : ℚ) hd_ne]
@@ -576,7 +578,7 @@ theorem solution
     set β : GL (Fin 2) ℚ := (upperUnit (p : ℚ) 0 1 (Nat.cast_ne_zero.mpr hp.ne_zero) one_ne_zero)⁻¹ with hβ
     have hβdet : 0 < ((GeneralLinearGroup.det β : ℚˣ) : ℚ) := by
       rw [hβ, map_inv, Units.val_inv_eq_inv_val, Matrix.GeneralLinearGroup.val_det_apply]
-      simp [upperUnit, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two, hp.pos]
+      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two, hp.pos]
     have hR : gA⁻¹ * AdelicDock.finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ w₁⁻¹) = finPart (globalPoints (𝓞 ℚ) ℚ β) := by
       rw [finEmbed_glFin_of_glArch_eq_one' w₁⁻¹ hw₁arch, hw₁, _root_.mul_inv_rev, inv_inv, inv_mul_cancel_left,
         ← map_inv, ← map_inv, hβ]

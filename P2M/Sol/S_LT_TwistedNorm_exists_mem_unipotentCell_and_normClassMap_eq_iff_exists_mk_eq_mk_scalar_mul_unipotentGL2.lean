@@ -1,7 +1,13 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mk_eq_mk_scalar_mul_unipotentGL2
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem isUnipotentType_of_upper {M : Matrix (Fin 2) (Fin 2) K} (h10 : M 1 0 = 0
   · rw [charpoly_of_upper M h10, ← hdiag, sq]
 
 theorem det_std (a : K) : Matrix.det !![a, a; 0, a] = a * a := by
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem exists_conj_eq_std_of_isUnipotentType (γ : GL (Fin 2) K)
     (hγ : AutomorphicForm.IsUnipotentType ((γ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) :
@@ -62,11 +68,11 @@ theorem exists_conj_eq_std_of_isUnipotentType (γ : GL (Fin 2) K)
         c • (1 : Matrix (Fin 2) (Fin 2) K) := by
     intro c hc
     have h01 := congrFun (congrFun hc 0) 1
-    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero] at h01
+    simp at h01
     exact ha' h01
   obtain ⟨Q, hQ⟩ := GL2.exists_conj_of_trace_eq_det_eq γ _ hA hJ
-    (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two, htr])
-    (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two, hdet])
+    (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, htr])
+    (by simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, hdet])
   exact ⟨Q, hQ⟩
 
 end Poly
@@ -114,7 +120,7 @@ theorem coe_scalar_mul_unipotentGL2 (ζ : Lˣ) (b : L) :
         Matrix (Fin 2) (Fin 2) L) = !![(ζ : L), (ζ : L) * b; 0, (ζ : L)] := by
   rw [Units.val_mul, Matrix.GeneralLinearGroup.coe_scalar, AutomorphicForm.unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
 theorem coe_iterate_map_scalar_mul_unipotentGL2 (ζ : Lˣ) (b : L) (k : ℕ) :
     (((Matrix.GeneralLinearGroup.map (n := Fin 2) τ)^[k]
@@ -125,10 +131,10 @@ theorem coe_iterate_map_scalar_mul_unipotentGL2 (ζ : Lˣ) (b : L) (k : ℕ) :
   rw [iterate_generalLinearGroup_map_apply, coe_scalar_mul_unipotentGL2]
   fin_cases i <;> fin_cases j
   · rfl
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, of_apply, cons_val', cons_val_one,
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, of_apply, cons_val_one,
       cons_val_fin_one, cons_val_zero]
     rw [← RingHom.coe_pow, map_mul]
-  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, of_apply, cons_val', cons_val_zero,
+  · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, of_apply, cons_val_zero,
       cons_val_fin_one, cons_val_one]
     rw [← RingHom.coe_pow, map_zero]
   · rfl
@@ -149,7 +155,7 @@ theorem coe_sigmaPartialNorm_scalar_mul_unipotentGL2 (ζ : Lˣ) (b : L) (r : ℕ
       rw [sigmaPartialNorm_succ, Units.val_mul, ih, coe_iterate_map_scalar_mul_unipotentGL2,
         Finset.prod_range_succ, Finset.sum_range_succ]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
       ring
 
 end NormOfStandard
@@ -221,7 +227,7 @@ theorem exists_eq_scalar_mul_unipotentGL2_of_commute {a : L} (ha : a ≠ 0) (g :
   set M : Matrix (Fin 2) (Fin 2) L := (g : Matrix (Fin 2) (Fin 2) L) with hM
   have h00 := congrFun (congrFun h 0) 0
   have h01 := congrFun (congrFun h 0) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+  simp [Matrix.mul_apply] at h00 h01
 
   have h10 : M 1 0 = 0 := by
     have : a * M 1 0 = 0 := by linear_combination h00.symm
@@ -247,7 +253,7 @@ theorem exists_eq_scalar_mul_unipotentGL2_of_commute {a : L} (ha : a ≠ 0) (g :
   · simp [hdiag]
 
 theorem det_ratStd (n t : F) : Matrix.det !![n, n * t; 0, n] = n * n := by
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem forward (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ : GL (Fin 2) L)
     (γ : GL (Fin 2) F) (hγ : γ ∈ AutomorphicForm.unipotentCell F)
@@ -274,7 +280,7 @@ theorem forward (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ 
         Matrix (Fin 2) (Fin 2) L) = !![algebraMap F L a, algebraMap F L a; 0, algebraMap F L a] := by
       ext i j
       rw [Matrix.GeneralLinearGroup.map_apply]
-      fin_cases i <;> fin_cases j <;> simp [hJ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      fin_cases i <;> fin_cases j <;> simp [hJ]
     have := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L)) hcomm
     simp only [Units.val_mul, hιJ] at this
     exact this
@@ -294,7 +300,7 @@ theorem forward (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ 
   have h00 := congrFun (congrFun hNM 0) 0
   have h01 := congrFun (congrFun hNM 0) 1
   rw [Matrix.GeneralLinearGroup.map_apply] at h00 h01
-  simp [hJ, Matrix.GeneralLinearGroup.mkOfDetNeZero] at h00 h01
+  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero] at h00 h01
 
   have htr : Algebra.trace F L b = 1 := by
     rw [h00] at h01
@@ -322,9 +328,9 @@ theorem backward (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ
   refine ⟨γ₀, ?_, ?_⟩
   · change AutomorphicForm.IsUnipotentType ((γ₀ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
     apply isUnipotentType_of_upper
-    · simp [hγ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero]
-    · simp [hγ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero]
-    · simp [hγ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    · simp [hγ₀]
+    · simp [hγ₀]
+    · simp [hγ₀]
       exact ⟨hn0, hb⟩
   · rw [hclass]
     apply normClassMap_mk_eq_of_isNormRep

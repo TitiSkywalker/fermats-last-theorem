@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_finrank_rat_tensorProduct_eq_four_and_forall_isUnit_and_forall_comm_mem_range
-import Theorems.Thm_exists_nonempty_algEquiv_quaternionAlgebra_of_finrank_eq_four
-import Theorems.Thm_QuaternionAlgebra_isOrder_toIntSubmodule_range_comp_includeRight
-import Theorems.Thm_QuaternionAlgebra_not_forall_isUnit_tensorProduct_adicCompletion_of_forall_prime_ne
-import Theorems.Thm_QuaternionAlgebra_isDefiniteRamifiedExactlyAt_of_split_away_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_isMaximalOrder_of_forall_prime_ne_of_range_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_finrank_rat_tensorProduct_eq_four_and_forall_isUnit_and_forall_comm_mem_range
+public import Theorems.Thm_exists_nonempty_algEquiv_quaternionAlgebra_of_finrank_eq_four
+public import Theorems.Thm_QuaternionAlgebra_isOrder_toIntSubmodule_range_comp_includeRight
+public import Theorems.Thm_QuaternionAlgebra_not_forall_isUnit_tensorProduct_adicCompletion_of_forall_prime_ne
+public import Theorems.Thm_QuaternionAlgebra_isDefiniteRamifiedExactlyAt_of_split_away_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_isMaximalOrder_of_forall_prime_ne_of_range_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_isDefiniteRamifiedExactlyAt_isMaximalOrder_range_eq_of_forall_prime_ne
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star
 
@@ -41,7 +46,7 @@ theorem solution
   obtain ⟨hθinj, hord⟩ := QuaternionAlgebra.isOrder_toIntSubmodule_range_comp_includeRight O e
   set Λ : Submodule ℤ ℍ[ℚ, a, b] := AddSubgroup.toIntSubmodule θ.range.toAddSubgroup with hΛdef
   have hrangeΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b]) := by
-    ext x; simp [hΛdef, RingHom.mem_range]
+    ext x; simp [hΛdef]
 
   have hdivQ : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit x := by
     intro x hx

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_TwoChartCech_isClosed_setOf_le_finrank_ker_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_TwoChartCech_isClosed_setOf_le_finrank_ker_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_isClosed_setOf_le_finrank_cohomology_baseChange_residueField_of_projective
 attribute [-simp] CoherentBaseChange.FibreH0Family.mk.sizeOf_spec CoherentBaseChange.FibreH0Family.mk.injEq
 

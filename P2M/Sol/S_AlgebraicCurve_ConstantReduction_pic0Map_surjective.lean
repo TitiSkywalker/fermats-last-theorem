@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Theorems.Thm_AlgebraicCurve_ConstantReduction_placeMap_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Theorems.Thm_AlgebraicCurve_ConstantReduction_placeMap_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ConstantReduction_pic0Map_surjective
 
 set_option autoImplicit false

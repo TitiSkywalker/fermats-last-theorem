@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
+public import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_map_span_eq_maximalIdeal_localization_atPrime_of_forall_valuationSubring_mul_inv_mem
 
 set_option autoImplicit false
@@ -80,7 +82,7 @@ theorem eq_of_le_of_height_eq_one
       have h2 := Ideal.height_add_one_le_of_lt_of_isPrime hqlt
       rw [hP] at h2
       rw [Ideal.height_bot, zero_add] at h1
-      have h3 : (1 : ℕ∞) + 1 ≤ 1 := (add_le_add_left h1 1).trans (by simpa [add_comm] using h2)
+      have h3 : (1 : ℕ∞) + 1 ≤ 1 := (add_le_add_left h1 1).trans (by simpa using h2)
       have h4 : ¬ ((1 : ℕ∞) + 1 ≤ 1) := by decide
       exact h4 h3
     have hQbot : Q = ⊥ := by
@@ -145,7 +147,7 @@ theorem solution
     apply le_antisymm (Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ 𝔭 h𝔭)
     have h := Ideal.height_add_one_le_of_lt_of_isPrime (lt_of_le_of_ne bot_le (Ne.symm h𝔭ne) : (⊥ : Ideal ↥(chartAlgFin R F j)) < 𝔭)
     rw [Ideal.height_bot] at h
-    simpa using h
+    exact h
 
   obtain ⟨V₁, hmem₁, hAV₁, hcen₁, htrans, -⟩ :=
     IsIntegrallyClosed.exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one (K := F) 𝔭 hP1

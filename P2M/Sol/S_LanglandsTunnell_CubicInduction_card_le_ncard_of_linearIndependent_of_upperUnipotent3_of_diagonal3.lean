@@ -1,12 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.Set.Card
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Tactic.IntervalCases
-import Theorems.Thm_LanglandsTunnell_CubicInduction_le_one_of_linearIndependent_domRestrict_of_upperUnipotent3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_torusChar3_mul_halfModulus3_of_linearIndependent_domRestrict_of_le_card
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.Set.Card
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Tactic.IntervalCases
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_le_one_of_linearIndependent_domRestrict_of_upperUnipotent3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_torusChar3_mul_halfModulus3_of_linearIndependent_domRestrict_of_le_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_card_le_ncard_of_linearIndependent_of_upperUnipotent3_of_diagonal3
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -181,7 +186,7 @@ theorem solution
     rw [Submodule.mem_comap, Submodule.mem_iInf] at hf
     have hf' : ∀ g, (f : LocalGL3 v → ℂ) g = 0 := fun g => by simpa using hf g
     rw [Submodule.mem_bot]
-    exact Subtype.ext (funext fun g => by simpa using hf' g)
+    exact Subtype.ext (funext fun g => hf' g)
   have hanti : ∀ k < 6, W' (k + 1) ≤ W' k := by
     intro k hk
     have h1 : W' (k + 1) = W ⟨k + 1, by omega⟩ := dif_pos (by omega)
@@ -218,7 +223,7 @@ theorem solution
   have hsum : ∑ k ∈ Finset.range 6, d k = (Finset.univ.filter fun i : Fin 6 => P (e i)).card := by
     rw [Finset.card_filter, Finset.sum_range]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [d, dif_pos i.isLt, Fin.eta]
+    simp only [d, dif_pos i.isLt]
   have hfin : {w : Equiv.Perm (Fin 3) | P w}.Finite := Set.toFinite _
   rw [Set.ncard_eq_toFinset_card _ hfin]
   calc s.card ≤ ∑ k ∈ Finset.range 6, d k := hcard
@@ -229,4 +234,4 @@ theorem solution
         refine Finset.card_le_card fun w hw => ?_
         simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and] at hw
         obtain ⟨i, hi, rfl⟩ := hw
-        simpa [Set.Finite.mem_toFinset] using hi
+        simpa using hi

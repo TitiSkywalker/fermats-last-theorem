@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ theorem solution
         rw [← hneg]
         exact this
       have := h1.sub h2
-      simp [W, sub_neg_eq_add] at this
+      simp [sub_neg_eq_add] at this
       exact this
     have hFTC : ∫ r in (0 : ℝ)..ρ, W (e, r) = B (e, ρ) - B (e, -ρ) := by
       have hcont : Continuous fun r : ℝ => W (e, r) := hW.continuous.comp (continuous_const.prodMk continuous_id)

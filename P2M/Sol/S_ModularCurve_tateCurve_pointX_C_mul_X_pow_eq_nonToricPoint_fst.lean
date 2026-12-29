@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_XAdic
+public import Definitions.Def_TateCurve_PointSeries
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateCurve_pointX_C_mul_X_pow_eq_nonToricPoint_fst
 
 set_option autoImplicit false
@@ -315,7 +320,7 @@ theorem xSeries_identity (a : F) :
     simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
       push_cast
       ring
   rw [sq, mul_assoc, h1]
@@ -323,10 +328,10 @@ theorem xSeries_identity (a : F) :
   simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
   rcases k with _ | k
   · simp
-  · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, Nat.succ_inj]
+  · simp only [Nat.succ_ne_zero, Nat.add_sub_cancel, Nat.succ_inj]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false]
       ring
 
 theorem one_sub_single_ne_zero {N : ℕ} (hN : 0 < N) (a : F) :
@@ -545,7 +550,7 @@ theorem sum_sum_divisors_pos :
     rw [he']
     exact ⟨⟨by omega, by omega⟩, ⟨Dvd.intro_left m rfl, Nat.mul_ne_zero hm0.ne' he0.ne'⟩, by rw [he]; ring⟩
   · rintro ⟨M, e⟩ hx
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range, Nat.mem_divisors] at hx
+    simp only [Finset.mem_filter, Finset.mem_product, Nat.mem_divisors] at hx
     obtain ⟨-, ⟨⟨m, rfl⟩, hM0⟩, hn⟩ := hx
     have he0 : 0 < e := Nat.pos_of_ne_zero fun h => hM0 (by rw [h, zero_mul])
     have hN0 : 0 < p * m + j := by omega
@@ -560,7 +565,7 @@ theorem sum_sum_divisors_pos :
     have he0 : 0 < e := Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at he; omega
     simp only [he', Nat.mul_div_cancel m he0]
   · rintro ⟨M, e⟩ hx
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range, Nat.mem_divisors] at hx
+    simp only [Finset.mem_filter, Finset.mem_product, Nat.mem_divisors] at hx
     obtain ⟨-, ⟨⟨m, rfl⟩, hM0⟩, hn⟩ := hx
     have he0 : 0 < e := Nat.pos_of_ne_zero fun h => hM0 (by rw [h, zero_mul])
     have hN0 : 0 < p * m + j := by omega
@@ -660,7 +665,7 @@ theorem sum_sum_divisors_neg (hn : 0 < n) :
     zify [this] at he ⊢
     linear_combination he
   · rintro ⟨M, e⟩ hx
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range, Nat.mem_divisors] at hx
+    simp only [Finset.mem_filter, Finset.mem_product, Nat.mem_divisors] at hx
     obtain ⟨-, ⟨⟨m', rfl⟩, hM0⟩, hne⟩ := hx
     have he0 : 0 < e := Nat.pos_of_ne_zero fun h => hM0 (by rw [h, zero_mul])
     have hm' : 0 < m' := Nat.pos_of_ne_zero fun h => hM0 (by rw [h, mul_zero])
@@ -675,7 +680,7 @@ theorem sum_sum_divisors_neg (hn : 0 < n) :
     have he0 : 0 < e := Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at he; omega
     simp only [he', Nat.mul_div_cancel (m + 1) he0, Nat.add_sub_cancel]
   · rintro ⟨M, e⟩ hx
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range, Nat.mem_divisors] at hx
+    simp only [Finset.mem_filter, Finset.mem_range, Nat.mem_divisors] at hx
     obtain ⟨-, ⟨⟨m', rfl⟩, hM0⟩, hne⟩ := hx
     have he0 : 0 < e := Nat.pos_of_ne_zero fun h => hM0 (by rw [h, zero_mul])
     have hm' : 0 < m' := Nat.pos_of_ne_zero fun h => hM0 (by rw [h, mul_zero])

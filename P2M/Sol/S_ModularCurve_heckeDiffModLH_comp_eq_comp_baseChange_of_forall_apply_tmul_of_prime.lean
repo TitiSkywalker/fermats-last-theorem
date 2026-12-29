@@ -1,13 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_AlgebraicCurve_Differential_map_correspondence_eq_correspondence_map_of_separableAlong_of_constantFieldExtension
-import Theorems.Thm_ModularCurve_finiteAlong_and_separableAlong_heckeAlphaModLH_heckeBetaModLH
-import Theorems.Thm_ModularCurve_heckeBetaModLHDefined
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_AlgebraicCurve_Differential_map_correspondence_eq_correspondence_map_of_separableAlong_of_constantFieldExtension
+public import Theorems.Thm_ModularCurve_finiteAlong_and_separableAlong_heckeAlphaModLH_heckeBetaModLH
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeDiffModLH_comp_eq_comp_baseChange_of_forall_apply_tmul_of_prime
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply
@@ -45,19 +47,19 @@ scoped instance finiteIndex_GammaH (N : ℕ) [NeZero N] (H' : Subgroup (ZMod N)�
 
 theorem T_mem_GammaH (N : ℕ) [NeZero N] (H' : Subgroup (ZMod N)ˣ) : ModularGroup.T ∈ CohCarrier.GammaH N H' := by
   have hT0 : ModularGroup.T ∈ Gamma0 N := by
-    rw [Gamma0_mem]; simp [ModularGroup.T]
+    rw [Gamma0_mem]; simp
   refine CohCarrier.mem_GammaH_iff.mpr ⟨hT0, ?_⟩
   have : CohCarrier.gamma0Units N ⟨ModularGroup.T, hT0⟩ = 1 := by
     apply Units.ext
     rw [CohCarrier.val_gamma0Units, Units.val_one]
     change ((ModularGroup.T 1 1 : ℤ) : ZMod N) = 1
-    simp [ModularGroup.T]
+    simp
   rw [this]
   exact one_mem _
 
 theorem T_mem_inf (N : ℕ) [NeZero N] (H' : Subgroup (ZMod N)ˣ) (ℓ : ℕ) :
     ModularGroup.T ∈ CohCarrier.GammaH N H' ⊓ Gamma0 (N * ℓ) := by
-  exact Subgroup.mem_inf.mpr ⟨T_mem_GammaH N H', by rw [Gamma0_mem]; simp [ModularGroup.T]⟩
+  exact Subgroup.mem_inf.mpr ⟨T_mem_GammaH N H', by rw [Gamma0_mem]; simp⟩
 
 section Setup
 variable (k : Type*) [Field k] (K : Type*) [Field K] [Algebra k K] (Γ : Subgroup SL(2, ℤ))

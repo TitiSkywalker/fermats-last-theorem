@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
+public import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_generator_frobenius_adjoin_rootsOfUnity_padic
 
 set_option autoImplicit false

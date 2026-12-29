@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
 
 set_option autoImplicit false
@@ -112,7 +117,7 @@ private theorem exists_algEquiv_baseChange (σ : F₀ ≃ₐ[ℚ] F₀) :
     IsLocalization.ringEquivOfRingEquiv_eq hmap x
   have he_tmul : ∀ (c : L) (f : F₀), e (c ⊗ₜ f) = c ⊗ₜ (σ f) := by
     intro c f
-    simp [he, Algebra.TensorProduct.congr, Algebra.TensorProduct.map_tmul]
+    simp [he, Algebra.TensorProduct.map_tmul]
   refine ⟨AlgEquiv.ofRingEquiv (f := τ₀) fun c => ?_, fun f hf => ?_⟩
   ·
     have h1 : algebraMap L (laurentBaseChange L F₀) c

@@ -1,22 +1,17 @@
-import Theorems.Thm_AutomorphicForm_mem_iSup_typeSubmodule_iff_forall_finsupp_sum_smul_eq_zero
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_mem_iSup_typeSubmodule_iff_forall_finsupp_sum_smul_eq_zero
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_axis_continuation_weylIntertwiningIntegral_mem_archCutSubmodule_of_forall_mem_archCutSubmodule
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -123,7 +118,7 @@ theorem solution
     have : ∀ u : AdeleRing (𝓞 F) F, (∑ k ∈ a.support, a k *
         φf s ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 u * (x * rowIsometryInclAt₀ F w k))) = 0 := fun u => by
       have h := hφzero s ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 u * x)
-      simp only [Finsupp.sum, mul_assoc] at h ⊢
+      simp only [mul_assoc] at h ⊢
       exact h
     simp only [this, integral_zero]
   have h1 : (1 : ℂ) ∈ Oφ := hhalf (by simp only [Set.mem_setOf_eq, Complex.one_re]; norm_num)

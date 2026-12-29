@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq
 
 set_option autoImplicit false
@@ -41,11 +46,11 @@ theorem uapp_mul (W : Y.Opens)
 theorem uapp_trans (W : Y.Opens)
     (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf)
     (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : uapp W (e ≪≫ e') x = uapp W e' (uapp W e x) := by
-  simp only [uapp, Iso.trans_hom, SheafOfModules.comp_val, PresheafOfModules.comp_app]
+  simp only [uapp, Iso.trans_hom, PresheafOfModules.comp_app]
   rfl
 
 theorem uapp_refl (W : Y.Opens) (x : (W : Scheme.{u}).presheaf.obj (op ⊤)) : uapp W (Iso.refl _) x = x := by
-  simp only [uapp, Iso.refl_hom, SheafOfModules.id_val, PresheafOfModules.id_app]
+  simp only [uapp, Iso.refl_hom, PresheafOfModules.id_app]
   rfl
 
 theorem unitAutSection_trans (W : Y.Opens)
@@ -91,8 +96,7 @@ lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N 
       (pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj N) ≫ (pullbackComp (f ≫ g) h).hom.app N =
     (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) := by
   have := NatTrans.congr_app (pseudofunctor_associativity f g h) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
-    eqToHom_app] at this
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, eqToHom_app] at this
   erw [Category.id_comp] at this
   exact (Iso.inv_comp_eq ((pullbackComp f (g ≫ h)).app N)).1 this
 
@@ -196,7 +200,7 @@ theorem unitAutSection_conj {W W' : Y.Opens} (h' : W' ≤ W)
     exact pullbackUnitIso_hom_app_pls (Y.homOfLE h') ⊤ _
   rw [uASm_eq, uASm_eq, step]
 
-  simp only [Scheme.Hom.appTop, Scheme.homOfLE_app, Scheme.Opens.topIso_hom, ← CategoryTheory.comp_apply]
+  simp only [Scheme.Hom.appTop, Scheme.homOfLE_app, ← CategoryTheory.comp_apply]
   exact presheaf_comp_apply_eq _ _ _ _ _
 
 end PV1TL
@@ -227,7 +231,7 @@ theorem genRestrict_comp (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k ≫ �
   apply Iso.ext
   simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_inv, Functor.mapIso_hom,
     Functor.map_comp, pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp]
-  simp only [Functor.comp_obj, Category.assoc]
+  simp only [Category.assoc]
   erw [assoc_app'' q k ι 𝓜]
   simp only [Functor.comp_obj, Category.assoc]
   erw [← reassoc_of% natinv]

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_PSCarrier_exists_forall_mem_higherUnits_apply_eq_one_of_ne_zero
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem continuous_borelElem_left (g₀ : GL (Fin 2) ℚ_[p]) :
   ·
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [coe_borelElem] <;> fun_prop
+      simp <;> fun_prop
   · have hinv : Continuous fun u : ℚ_[p]ˣ => ((u⁻¹ : ℚ_[p]ˣ) : ℚ_[p]) := Units.continuous_coe_inv
     have hinv' : Continuous fun u : ℚ_[p]ˣ => ((u : ℚ_[p]ˣ) : ℚ_[p])⁻¹ := by
       simpa only [Units.val_inv_eq_inv_val] using hinv

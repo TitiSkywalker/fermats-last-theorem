@@ -1,16 +1,23 @@
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_SchurMultiplierTrivial
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.NumberTheory.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_A3_EllStem
 

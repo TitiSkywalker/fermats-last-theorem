@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAtVia
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_iff_isTangentCoordsOfPairAtVia_top
 
 set_option autoImplicit false

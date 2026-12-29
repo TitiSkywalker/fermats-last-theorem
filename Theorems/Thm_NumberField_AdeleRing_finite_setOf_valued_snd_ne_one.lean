@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_valued_snd_ne_one
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdeleRing_finite_setOf_valued_snd_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsDedekindDomain NumberField

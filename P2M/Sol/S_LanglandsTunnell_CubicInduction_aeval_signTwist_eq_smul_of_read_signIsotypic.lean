@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_aeval_signTwist_eq_smul_of_read_signIsotypic
 
 set_option autoImplicit false
@@ -195,7 +201,7 @@ theorem exists_orth_col (u : Fin 3 → ℝ) (hu : ∑ a : Fin 3, u a ^ 2 = 1) :
   · intro i j
     have h := (orthonormal_iff_ite.mp b.orthonormal) i j
     rw [PiLp.inner_apply] at h
-    simpa [RCLike.inner_apply, mul_comm] using h
+    simpa [mul_comm] using h
   · intro a
     have := hb 0 (Set.mem_singleton 0)
     show (b 0) a = u a
@@ -309,9 +315,9 @@ theorem main
         (∏ a : Fin 3, s a) * (Matrix.of fun i j : Fin 3 => o i j).det := by
       rw [show (Matrix.of fun i j : Fin 3 => o' i j) =
           Matrix.diagonal s * (Matrix.of fun i j : Fin 3 => o i j) by
-            ext i j; simp [ho', Matrix.diagonal_mul], Matrix.det_mul, Matrix.det_diagonal]
+            ext i j; simp [ho'], Matrix.det_mul, Matrix.det_diagonal]
     have hprod : (∏ a : Fin 3, ((s a : ℝ) : ℂ)) = (-1 : ℂ) ^ (∑ a : Fin 3, (σ a : ℕ)) := by
-      simp only [hs, Complex.ofReal_pow, Complex.ofReal_neg, Complex.ofReal_one]
+      simp only [hs, Complex.ofReal_pow, Complex.ofReal_neg]
       exact Finset.prod_pow_eq_pow_sum _ _ _
 
     have hdiag_det : (Matrix.of fun a b : Fin 3 => if a = b then (-1 : ℝ) ^ (σ a : ℕ) else 0).det ≠ 0 := by
@@ -348,7 +354,7 @@ theorem main
 
     have hsign : (-1 : ℂ) ^ N = (-1 : ℂ) ^ (α * ∑ a : Fin 3, (σ a : ℕ)) * (-1 : ℂ) ^ (∑ a : Fin 3, (ε a : ℕ) * (σ a : ℕ)) := by
       have hN' : N = (ℓ + E) * (∑ a : Fin 3, (σ a : ℕ)) + ∑ a : Fin 3, (ε a : ℕ) * (σ a : ℕ) := by
-        simp only [hN, Finset.mul_sum, ← Finset.sum_add_distrib]
+        simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun a _ => ?_); ring
       rw [hN', pow_add, pow_mul, pow_mul, ← neg_one_pow_eq_pow_mod_two (n := ℓ + E)]
     show eval (cpt u) (q - C ((-1 : ℂ) ^ N) * p) = 0
@@ -405,5 +411,4 @@ theorem solution
         G (WhittakerBlock.archRealLift3 o * k₁)) :
     ∀ σ : Fin 3 → Fin 2,
       MvPolynomial.aeval (fun a : Fin 3 => MvPolynomial.C ((-1 : ℂ) ^ (σ a : ℕ)) * MvPolynomial.X a) p =
-        MvPolynomial.C ((-1 : ℂ) ^ (∑ a : Fin 3, ((ε a : ℕ) + ℓ + ∑ b : Fin 3, (ε b : ℕ)) * (σ a : ℕ))) * p := by
-  exact WsC.FS.main ν lam₁ lam₂ lam₃ ε V Vε k₁ hk₁ hVε ℓ p hp G hG hread
+        MvPolynomial.C ((-1 : ℂ) ^ (∑ a : Fin 3, ((ε a : ℕ) + ℓ + ∑ b : Fin 3, (ε b : ℕ)) * (σ a : ℕ))) * p := WsC.FS.main ν lam₁ lam₂ lam₃ ε V Vε k₁ hk₁ hVε ℓ p hp G hG hread

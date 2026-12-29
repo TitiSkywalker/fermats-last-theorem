@@ -1,54 +1,55 @@
-import Definitions.Def_ModularCurve_PDPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.LinearCombination
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Tactic.FinCases
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Schreier
-import Mathlib.Tactic.FieldSimp
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Algebra.Ring.Int.Parity
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-import Mathlib.Dynamics.PeriodicPts.Lemmas
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Coset.Basic
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Tactic.Group
-import Mathlib.Data.Nat.Find
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PDPairing
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Tactic.FinCases
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Algebra.Ring.Int.Parity
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.GroupTheory.Coset.Basic
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Tactic.Group
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod
 
 set_option autoImplicit false
@@ -722,7 +723,7 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.dart_collapse (d : Fin (2 * 
       rfl
     have hsum : (∑ i, D.dartVec d i * D.eps i j) = D.eps c j := by
       rw [hdv]
-      simp [Pi.single_apply, ite_mul, zero_mul]
+      simp [Pi.single_apply, ite_mul]
     rw [hsum, hd, partner_pos]
     rfl
   · have hd : d = D.neg c := by rw [neg, ← hsym, Equiv.apply_symm_apply]
@@ -1518,10 +1519,10 @@ private theorem _root_.PDPairing.Chord.ChordDiagram.exists_dualCycle (w : Fin n 
         rcases lt_or_gt_of_ne hwi with hneg | hpos
         · rw [hk₀e, flowSgn_false hneg]
           simp only [Bool.false_eq_true, if_false]
-          nlinarith
+          linarith
         · rw [hk₀e, flowSgn_true hpos]
           simp only [if_true]
-          nlinarith
+          linarith
       · exfalso
         exact hi (Finset.sum_eq_zero fun k hk => if_neg fun he => hhit ⟨k, hk, he⟩)
     ·
@@ -2314,7 +2315,7 @@ theorem perfect_of_eval
       rw [h1, hEval]; rfl
     intro c
     have hc : c = ∑ j, c j • Pi.single j (1 : R) := by
-      ext i; simp [Finset.sum_apply, Pi.single_apply]
+      ext i; simp [Pi.single_apply]
     rw [hc, map_sum, map_sum, map_sum]
     simp only [map_smul, hF, smul_eq_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -6502,7 +6503,7 @@ theorem cusp_tower_abstract (hle : K' ≤ K) [K'.FiniteIndex] [K.FiniteIndex] :
               (c' : G)⁻¹ := by
   refine ⟨(towerEquiv g hle).symm, ?_⟩
   intro q o
-  simpa using acuspGen_towerEquiv_conj g hle q o
+  exact acuspGen_towerEquiv_conj g hle q o
 
 end ModularCurve.PDPairing.CuspTower
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier"
@@ -6557,7 +6558,7 @@ theorem sq_sub_one_eq_zero_of_trace_eq_two (M : Matrix (Fin 2) (Fin 2) ℤ)
   ext i j
   rw [sq]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply, Fin.sum_univ_two] <;>
+    simp [Matrix.mul_apply, Matrix.sub_apply, Fin.sum_univ_two] <;>
     first
       | linear_combination M 0 0 * htr - hdet
       | linear_combination M 0 1 * htr
@@ -7364,7 +7365,7 @@ theorem isPosUnipotent_intertwine (a u u'' : Matrix (Fin 2) (Fin 2) ℤ) (ha : 0
     have h11 := e 1 1
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply] at h00 h01 h10 h11
     simp only [Fin.isValue, ↓reduceIte, OfNat.ofNat_ne_one, Fin.zero_eq_one_iff,
-      one_ne_zero, sub_zero] at h00 h01 h10 h11
+      one_ne_zero] at h00 h01 h10 h11
 
     by_contra hcon
     push Not at hcon
@@ -7773,7 +7774,7 @@ theorem centralizer_T_zpow (m : ℤ) (hm : m ≠ 0) (g : SL(2, ℤ)) (hg : g * T
   have e10 := e 1 0
   have e11 := e 1 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at e00 e10 e11
+    Matrix.cons_val_one, Matrix.cons_val_fin_one] at e00 e10 e11
 
   have hg10 : g 1 0 = 0 := by
     have : m * g 1 0 = 0 := by linear_combination -e00
@@ -7822,7 +7823,7 @@ theorem T_zpow_intertwine (m m' : ℤ) (hm : m ≠ 0) (g : SL(2, ℤ)) (hg : g *
   have e01 := e 0 1
   have e11 := e 1 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at e00 e01 e11
+    Matrix.cons_val_one, Matrix.empty_val'] at e00 e01 e11
 
   have hg10 : g 1 0 = 0 := by
     have : m * g 1 0 = 0 := by linear_combination e11
@@ -8357,7 +8358,7 @@ theorem hat_spec {Φ Φ'' : Subgroup SL(2, ℤ)} [Φ.FiniteIndex] [Φ''.FiniteIn
       have this' : b⁻¹ * T ^ n * b = -(b⁻¹ * T ^ (m' * k) * b) := by rw [← this, neg_neg]
       calc (T ^ n : SL(2, ℤ)) = b * (b⁻¹ * T ^ n * b) * b⁻¹ := by group
         _ = b * (-(b⁻¹ * T ^ (m' * k) * b)) * b⁻¹ := by rw [this']
-        _ = -T ^ (m' * k) := by simp [mul_neg, neg_mul]; group
+        _ = -T ^ (m' * k) := by simp [mul_neg]; group
     · apply T_zpow_injective
       rw [zpow_natCast]
       have : -(b⁻¹ * T ^ n * b) = -(b⁻¹ * T ^ (m' * k) * b) := by rw [← h1', h2, hwkb]
@@ -8595,7 +8596,7 @@ theorem cuspSum_eq_two_mul_sum_pm (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] (h
     have hvmem : ((O : pm Φ) : SL(2, ℤ))⁻¹ * ((u : pm Φ) : SL(2, ℤ)) ^ k * (O : SL(2, ℤ)) ∈ Φ := by
       have h := QuotientGroup.out_conj_pow_minimalPeriod_mem K u o.out
       rw [Subgroup.mem_subgroupOf] at h
-      simpa using h
+      exact h
     set v : Φ := ⟨_, hvmem⟩ with hvdef
     have hgen : cuspGen Φ (E.symm ⟨q, o⟩) = c' * v * c'⁻¹ := by
       apply Subtype.ext
@@ -9092,7 +9093,7 @@ theorem cuspGen_eq_conj_pmRep_pow (hΦ : (-1 : SL(2, ℤ)) ∉ Φ) (Q : Cusp Φ)
     have hvmem : ((O : pm Φ) : SL(2, ℤ))⁻¹ * ((u : pm Φ) : SL(2, ℤ)) ^ k * (O : SL(2, ℤ)) ∈ Φ := by
       have h := QuotientGroup.out_conj_pow_minimalPeriod_mem (Φ.subgroupOf (pm Φ)) u o.out
       rw [Subgroup.mem_subgroupOf] at h
-      simpa using h
+      exact h
     set v : Φ := ⟨_, hvmem⟩ with hvdef
     have hgen : cuspGen Φ (E.symm ⟨q, o⟩) = c' * v * c'⁻¹ := by
       apply Subtype.ext
@@ -9910,7 +9911,7 @@ theorem pairF_res_cores_normal {Φ Γ' : Subgroup SL(2, ℤ)} (hΦΓ : Φ ≤ Γ
       rw [hK, Subgroup.mem_subgroupOf]
       have h := hnorm s⁻¹ g
       simp only [Subgroup.coe_inv, inv_inv] at h
-      simpa [Subgroup.coe_mul, Subgroup.coe_inv, mul_assoc] using h
+      simpa [Subgroup.coe_mul, Subgroup.coe_inv] using h
 
   have hsum : res hΦΓ (cores hΦΓ z) =
       ∑ q : Γ' ⧸ K, z.comp (MonoidHom.toAdditive (normConj hnorm (Quotient.out q)).toMonoidHom) := by
@@ -9998,7 +9999,7 @@ theorem sq_sub_one_eq_zero_of_trace_eq_two (M : Matrix (Fin 2) (Fin 2) ℤ)
   ext i j
   rw [sq]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.sub_apply, Matrix.one_apply, Fin.sum_univ_two] <;>
+    simp [Matrix.mul_apply, Matrix.sub_apply, Fin.sum_univ_two] <;>
     first
       | linear_combination M 0 0 * htr - hdet
       | linear_combination M 0 1 * htr
@@ -10047,7 +10048,7 @@ theorem sq_trace_pow_eq_four (A : SL(2, ℤ))
   · rw [trace_pow_eq_two_of_trace_eq_two M hdet h2 n]; norm_num
   · have hdetneg : (-M).det = 1 := by
       rw [Matrix.det_neg]
-      simp [hdet, Fintype.card_fin]
+      simp [hdet]
     have htrneg : (-M).trace = 2 := by rw [Matrix.trace_neg, hm2]; ring
     have hkey := trace_pow_eq_two_of_trace_eq_two (-M) hdetneg htrneg n
     rcases Nat.even_or_odd n with he | ho
@@ -10811,13 +10812,13 @@ theorem fp_slot3 (v : VΦ Φ) : (G0 Φ).facePerm (cdU Φ (eV Φ v, 3)) = cdU Φ 
 theorem fp_slot1 (v : VΦ Φ) : (G0 Φ).facePerm (cdU Φ (eV Φ v, 1)) = cdU Φ (eV Φ ((sanL 0)⁻¹ • v), 3) := by
   apply Subtype.ext
   rw [fp_val]
-  simp [coverPrtFun, permL_symm_eV, cdU, finRotate]
+  simp [coverPrtFun, permL_symm_eV, cdU]
   decide
 
 theorem fp_slot2 (v : VΦ Φ) : (G0 Φ).facePerm (cdU Φ (eV Φ v, 2)) = cdU Φ (eV Φ ((sanL 1)⁻¹ • v), 2) := by
   apply Subtype.ext
   rw [fp_val]
-  simp [coverPrtFun, permL_symm_eV, cdU, finRotate]
+  simp [coverPrtFun, permL_symm_eV, finRotate]
   decide
 
 theorem fp_iter_slot0 (v : VΦ Φ) (k : ℕ) :
@@ -10886,7 +10887,7 @@ theorem minimalPeriod_slot3 (v : VΦ Φ) : minimalPeriod (G0 Φ).facePerm (cdU �
       have hfix := iterate_minimalPeriod (f := (G0 Φ).facePerm) (x := x)
       rw [hj, hx, fp_iter_slot3_odd] at hfix
       have := congrArg (fun y : ↥(Finset.univ : Finset (CD Φ)) => (y : CD Φ).2) hfix
-      simp [cdU] at this
+      simp at this
   have hdiv := minimalPeriod_iterate_eq_div_gcd' (n := 2) hper
   rw [h2, hj, ← two_mul, Nat.gcd_mul_right_left, Nat.mul_div_cancel_left _ two_pos] at hdiv
   rw [hj, ← two_mul, hdiv]

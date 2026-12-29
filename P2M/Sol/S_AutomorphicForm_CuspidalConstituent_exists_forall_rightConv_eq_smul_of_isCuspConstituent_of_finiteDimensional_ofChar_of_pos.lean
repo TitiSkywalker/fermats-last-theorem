@@ -1,12 +1,16 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_real_forall_rightConv_eq_smul_of_isLevelSphericalOfType
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_isLevelSphericalOfType_ofChar_flat
-import Theorems.Thm_AutomorphicForm_norm_archChar_eq_one_of_mem_archCutSubmodule_ofChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_real_forall_rightConv_eq_smul_of_isLevelSphericalOfType
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_isLevelSphericalOfType_ofChar_flat
+public import Theorems.Thm_AutomorphicForm_norm_archChar_eq_one_of_mem_archCutSubmodule_ofChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_forall_rightConv_eq_smul_of_isCuspConstituent_of_finiteDimensional_ofChar_of_pos
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv
@@ -115,7 +119,7 @@ theorem isLevelSphericalOfType_add_smul (tys : ArchTypeFamily F) (U : Subgroup (
   refine ⟨a • fa + b • ga, isArchTestFactor_add_smul F a b hfa hga, isArchFactorBiFinite_add_smul F tys a b hbf hbg,
     fun w k x => ?_, fun y => ?_⟩
   · simp only [Pi.add_apply, Pi.smul_apply, hconj, hconj']
-  · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hf y, hg y]
+  · simp only [Pi.add_apply, Pi.smul_apply, hf y, hg y]
     ring
 
 theorem isIrreducible_ofChar {w : InfinitePlace F} (χ : rowIsometrySubgroup₀ w.Completion →* ℂˣ) :
@@ -406,13 +410,13 @@ theorem solution
   have hflat₁ : flat F σ ((1/2 : ℂ) • f + (1/2 : ℂ) • flat F σ f) = (1/2 : ℂ) • f + (1/2 : ℂ) • flat F σ f := by
     rw [R5cGlue.flat_add_smul, R5cGlue.flat_flat]
     funext x
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_div₀, map_one, map_ofNat]
+    simp only [Pi.add_apply, smul_eq_mul, map_div₀, map_one, map_ofNat]
     ring
   have hflat₂ : flat F σ ((-Complex.I/2) • f + (Complex.I/2) • flat F σ f) =
       (-Complex.I/2) • f + (Complex.I/2) • flat F σ f := by
     rw [R5cGlue.flat_add_smul, R5cGlue.flat_flat]
     funext x
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_div₀, map_neg, Complex.conj_I, map_ofNat]
+    simp only [Pi.add_apply, Pi.smul_apply, map_div₀, map_neg, Complex.conj_I, map_ofNat]
     ring
   obtain ⟨lam₁, h₁⟩ := key _ (hcomb _ _).1 (hcomb _ _).2 hflat₁
   obtain ⟨lam₂, h₂⟩ := key _ (hcomb _ _).1 (hcomb _ _).2 hflat₂
@@ -423,7 +427,7 @@ theorem solution
   have hdecomp : f = (1 : ℂ) • ((1/2 : ℂ) • f + (1/2 : ℂ) • flat F σ f) +
       Complex.I • ((-Complex.I/2) • f + (Complex.I/2) • flat F σ f) := by
     funext x
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.smul_apply]
     linear_combination ((f x) / 2 - (flat F σ f x) / 2) * Complex.I_mul_I
   rw [hdecomp, R5cGlue.rightConv_add_smul_right F (hcont φ hφ.1.1) h1c h1cs h2c h2cs, h₁ φ hφ, h₂ φ hφ,
     one_smul, smul_smul, ← add_smul]

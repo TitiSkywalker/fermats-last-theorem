@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_finite_away_cover_trivial
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_finite_away_cover_trivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 set_option autoImplicit false

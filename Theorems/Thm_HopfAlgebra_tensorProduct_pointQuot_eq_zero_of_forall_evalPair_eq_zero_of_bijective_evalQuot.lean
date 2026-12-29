@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_tensorProduct_pointQuot_eq_zero_of_forall_evalPair_eq_zero_of_bijective_evalQuot
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_tensorProduct_pointQuot_eq_zero_of_forall_evalPair_eq_zero_of_bijective_evalQuot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

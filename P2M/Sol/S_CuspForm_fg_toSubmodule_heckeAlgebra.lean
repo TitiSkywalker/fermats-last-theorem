@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_fg_toSubmodule_heckeAlgebra
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

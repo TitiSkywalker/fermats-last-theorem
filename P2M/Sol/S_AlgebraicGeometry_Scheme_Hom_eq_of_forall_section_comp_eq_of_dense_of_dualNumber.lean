@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_eq_of_forall_section_comp_eq_of_dense_of_dualNumber
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ noncomputable def evalEps {k : Type u} [Field k] {A : Type u} [CommRing A] [Alge
 
 theorem evalEps_tmul {k : Type u} [Field k] {A : Type u} [CommRing A] [Algebra k A]
     (y : A →ₐ[k] k) (a : A) (x : k[ε]) : evalEps y (a ⊗ₜ x) = y a • x := by
-  simp [evalEps, Algebra.TensorProduct.lift_tmul, Algebra.smul_def]
+  simp [evalEps, Algebra.smul_def]
 
 theorem tensor_eq_zero_of_forall_evalEps {k : Type u} [Field k] [IsAlgClosed k]
     {A : Type u} [CommRing A] [Algebra k A] [IsReduced A] [Algebra.FiniteType k A]
@@ -92,7 +98,7 @@ theorem tensor_eq_zero_of_forall_evalEps {k : Type u} [Field k] [IsAlgClosed k]
     simp only [TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_smul, TrivSqZeroExt.fst_one,
       DualNumber.fst_eps, smul_eq_mul, mul_one, mul_zero, add_zero, TrivSqZeroExt.fst_zero,
       TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_smul, TrivSqZeroExt.snd_one, DualNumber.snd_eps,
-      zero_add, TrivSqZeroExt.snd_zero] at h0 h1
+      zero_add] at h0 h1
     exact ⟨h0, h1⟩
   have e0 : a₀ = 0 := eq_zero_of_forall_algHom U hUo hU a₀ (fun m hm y hy => (key m hm y hy).1)
   have e1 : a₁ = 0 := eq_zero_of_forall_algHom U hUo hU a₁ (fun m hm y hy => (key m hm y hy).2)
@@ -207,13 +213,13 @@ theorem main
   let X' : Over S := Over.mk (F ≫ i)
   let Y' : Over S := Over.mk i
   let F' : X' ⟶ Y' := Over.homMk F rfl
-  let G' : X' ⟶ Y' := Over.homMk G (by exact hFG.symm)
+  let G' : X' ⟶ Y' := Over.homMk G (hFG.symm)
   haveI : IsSeparated Y'.hom := ‹IsSeparated i›
   let ι : (equalizer F' G').left ⟶ pullback f _ := (equalizer.ι F' G').left
   haveI hιc : IsClosedImmersion ι := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left F' G'
   suffices IsIso ι by
     have hc := congr($(equalizer.condition F' G').left)
-    simp only [Over.comp_left, Over.homMk_left, F', G'] at hc
+    simp only [Over.comp_left, Over.homMk_left, G'] at hc
     rw [← cancel_epi ι]
     exact hc
   rw [IsClosedImmersion.isIso_iff_ker_eq_bot]
@@ -223,10 +229,10 @@ theorem main
     intro W T hT
     let W' : Over S := Over.mk (T ≫ F ≫ i)
     let T' : W' ⟶ X' := Over.homMk T rfl
-    have hT' : T' ≫ F' = T' ≫ G' := by ext; (simp [Over.comp_left, Over.homMk_left] at hT ⊢; exact hT)
+    have hT' : T' ≫ F' = T' ≫ G' := by ext; (simp [Over.homMk_left] at hT ⊢; exact hT)
     refine ⟨(equalizer.lift T' hT').left, ?_⟩
     have := congr($(equalizer.lift_ι T' hT').left)
-    simp only [Over.comp_left, Over.homMk_left] at this
+    simp only [Over.comp_left] at this
     exact this
 
   let 𝒰 := X.affineOpenCover
@@ -247,7 +253,7 @@ theorem main
   have he2 : ∀ j, (e₂ j).hom ≫ pullback.snd _ _ = Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := k) (A := 𝒰.X j) (B := k[ε])).toRingHom) := by
     intro j
-    simp only [e₂, Iso.trans_hom, Iso.symm_hom, pullback.congrHom_hom, Category.assoc]
+    simp only [e₂, Iso.trans_hom, Iso.symm_hom, Category.assoc]
     erw [pullback.lift_snd]
     rw [Category.comp_id, pullbackSpecIso_inv_snd]
     rfl

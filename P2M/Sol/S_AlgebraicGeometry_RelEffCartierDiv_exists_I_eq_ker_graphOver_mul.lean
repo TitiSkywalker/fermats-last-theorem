@@ -1,12 +1,16 @@
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.Algebra.Module.LocalizedModule.Exact
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import Theorems.Thm_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
-import Theorems.Thm_Module_finitePresentation_of_rankAtStalk_eq
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
+public import Theorems.Thm_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
+public import Theorems.Thm_Module_finitePresentation_of_rankAtStalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_ker_graphOver_mul
 
 set_option autoImplicit false
@@ -144,8 +148,7 @@ theorem fg_ideal_of_forall_exists_span {X : Scheme.{u}} (𝔞 : X.IdealSheafData
       have hopen : X.basicOpen f₁ = X.basicOpen f := by
         rw [hf₁, Scheme.basicOpen_res]
         exact inf_eq_right.mpr hle₂
-      have heq : X.affineBasicOpen f = X.affineBasicOpen f₁ := by
-        exact Subtype.ext hopen.symm
+      have heq : X.affineBasicOpen f = X.affineBasicOpen f₁ := Subtype.ext hopen.symm
       rw [hs, Set.mem_setOf_eq, heq, ← 𝔞.map_ideal_basicOpen (X.affineBasicOpen h₁) f₁]
       rw [hW₁, Ideal.map_span, Set.image_singleton]
       exact ⟨_, rfl⟩

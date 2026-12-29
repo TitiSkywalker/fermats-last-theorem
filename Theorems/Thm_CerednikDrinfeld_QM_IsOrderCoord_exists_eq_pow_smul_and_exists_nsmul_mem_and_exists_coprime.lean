@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_IsOrderCoord_exists_eq_pow_smul_and_exists_nsmul_mem_and_exists_coprime
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_IsOrderCoord_exists_eq_pow_smul_and_exists_nsmul_mem_and_exists_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

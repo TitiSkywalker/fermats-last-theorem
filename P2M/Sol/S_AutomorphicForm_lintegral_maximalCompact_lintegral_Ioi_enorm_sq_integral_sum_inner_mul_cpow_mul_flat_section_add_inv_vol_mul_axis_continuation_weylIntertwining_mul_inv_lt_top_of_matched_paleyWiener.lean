@@ -1,34 +1,31 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_NormPowChar
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_NormPowChar
 
-import Theorems.Thm_AutomorphicForm_continuous_and_integrable_and_memLp_two_integral_mul_conj_flat_section_of_matched_paleyWiener
-import Theorems.Thm_AutomorphicForm_differentiable_inner_and_decay_and_eq_sum_inner_mul_flat_orthonormal_of_matched_paleyWiener
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_axis_continuation_weylIntertwiningIntegral_le_mul_pow_of_flat
-import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
-import Theorems.Thm_MellinParseval_integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_continuous_and_integrable_and_memLp_two_integral_mul_conj_flat_section_of_matched_paleyWiener
+public import Theorems.Thm_AutomorphicForm_differentiable_inner_and_decay_and_eq_sum_inner_mul_flat_orthonormal_of_matched_paleyWiener
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_axis_continuation_weylIntertwiningIntegral_le_mul_pow_of_flat
+public import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
+public import Theorems.Thm_MellinParseval_integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_maximalCompact_lintegral_Ioi_enorm_sq_integral_sum_inner_mul_cpow_mul_flat_section_add_inv_vol_mul_axis_continuation_weylIntertwining_mul_inv_lt_top_of_matched_paleyWiener
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply
@@ -201,12 +198,12 @@ theorem lintegral_lintegral_Ioi_enorm_sq_integral_sum_mul_cpow_neg_mul_lt_top
 
   set b : X → ℝ → ℂ := fun x u => ∑ j, c j (-u - θ) * v j (-u) x with hb_def
   set w : ℝ → ℝ := fun t => (1 + |t|) ^ A with hw_def
-  have hw1 : ∀ t, 1 ≤ w t := fun t => one_le_pow₀ (by simp [abs_nonneg])
+  have hw1 : ∀ t, 1 ≤ w t := fun t => one_le_pow₀ (by simp)
   have hw0 : ∀ t, 0 ≤ w t := fun t => (zero_le_one.trans (hw1 t))
   have hwθ : ∀ u : ℝ, w (-u) ≤ (1 + |θ|) ^ A * w (-u - θ) := by
     intro u
     simp only [hw_def, ← mul_pow]
-    exact pow_le_pow_left₀ (by positivity) (by simpa using hθw (-u)) A
+    exact pow_le_pow_left₀ (by positivity) (hθw (-u)) A
 
   have hmp : MeasurePreserving (fun u : ℝ => -u - θ) volume volume :=
     (measurePreserving_sub_right volume θ).comp (Measure.measurePreserving_neg volume)
@@ -534,7 +531,7 @@ theorem solution
   · have hA := CuspPacket.lintegral_lintegral_Ioi_enorm_sq_integral_sum_mul_cpow_mul_lt_top
       (maximalCompactHaar K) (fun j (k : adelicMaximalCompact K) => φE (em i) j 0 (k : AdelicGL2 (𝓞 K) K)) hu hu2 c
       (fun j => (hCIJ j).2.1) (fun j => (hCIJ j).2.2) (τ i)
-    simpa only [hc_def] using hA
+    simpa only using hA
   ·
     set v : Fin (nE (em i)) → ℝ → adelicMaximalCompact K → ℂ :=
       fun j s k => ((((adelicAddHaar (𝓞 K) K) (adelicBox K)).toReal : ℂ))⁻¹ * NE (em i) j ((s : ℂ) * Complex.I) (k : AdelicGL2 (𝓞 K) K) with hv_def
@@ -572,7 +569,7 @@ theorem solution
     have hCv0 : 0 ≤ Cv := mul_nonneg (norm_nonneg _) (Finset.sum_nonneg (fun j _ => abs_nonneg _))
     have hvb : ∀ j t k, ‖v j t k‖ ≤ Cv * (1 + |t|) ^ Aexp := by
       intro j t k
-      have h1 : (1 : ℝ) ≤ 1 + |t| := by simp [abs_nonneg]
+      have h1 : (1 : ℝ) ≤ 1 + |t| := by simp
       have hnj : nj j ≤ Aexp := by
         simp only [hAexp]; exact Finset.single_le_sum (fun j _ => Nat.zero_le _) (Finset.mem_univ j)
       have hAj : |Aj j| ≤ ∑ j, |Aj j| :=
@@ -646,8 +643,7 @@ theorem solution
         have := hdecay 0 (by simp) t
         rwa [hcc j t] at this
       have hnn : ∀ t : ℝ, 0 ≤ (1 + |t|) ^ Aexp * ‖c j t‖ := fun t => by positivity
-      have hwc : Continuous (fun t : ℝ => (1 + |t|) ^ Aexp * ‖c j t‖) := by
-        exact ((continuous_const.add continuous_abs).pow _).mul (hCIJ j).1.norm
+      have hwc : Continuous (fun t : ℝ => (1 + |t|) ^ Aexp * ‖c j t‖) := ((continuous_const.add continuous_abs).pow _).mul (hCIJ j).1.norm
       refine ⟨Integrable.mono' hm hwc.aestronglyMeasurable (Filter.Eventually.of_forall (fun t => ?_)), ?_⟩
       · rw [Real.norm_eq_abs, abs_of_nonneg (hnn t)]; exact key t
       · refine Integrable.mono' (hm.const_mul Bm) ((continuous_pow 2).comp_aestronglyMeasurable hwc.aestronglyMeasurable)
@@ -658,4 +654,4 @@ theorem solution
           _ ≤ Bm * m t := mul_le_mul_of_nonneg_right (hBm t) ((hnn t).trans (key t))
     have hB := CuspPacket.lintegral_lintegral_Ioi_enorm_sq_integral_sum_mul_cpow_neg_mul_lt_top
       (maximalCompactHaar K) v hv hv2 Aexp Cv hCv0 hvb c hcm (fun j => (hc12 j).1) (fun j => (hc12 j).2) (τ i)
-    simpa only [hc_def, hv_def] using hB
+    simpa only [hv_def] using hB

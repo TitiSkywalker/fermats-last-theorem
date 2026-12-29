@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfIdealQuotient
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_isLocalRing_isReduced_bijective_tensorProduct_comul_zmodp
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem antipodeAlgHom_comp_eq (f : H →ₐc[R] B) :
     (HopfAlgebra.antipodeAlgHom R B).comp (f : H →ₐ[R] B) =
       (f : H →ₐ[R] B).comp (HopfAlgebra.antipodeAlgHom R H) := by
   refine AlgHom.ext fun y => ?_
-  simp only [AlgHom.comp_apply, HopfAlgebra.antipodeAlgHom_apply]
+  simp only [AlgHom.comp_apply]
   exact (HopfAlgebra.HopfKerHopf.map_antipode f y).symm
 
 theorem antipode_mem_J (σ : H →ₐc[R] B) {x : B} (hx : x ∈ Jideal σ) :
@@ -60,7 +65,7 @@ theorem antipode_mem_J (σ : H →ₐc[R] B) {x : B} (hx : x ∈ Jideal σ) :
       ← HopfAlgebra.HopfKerHopf.map_antipode σ y]
     refine σ_mem_J σ ?_
     rw [HopfAlgebra.counit_antipode]
-    simpa [RingHom.mem_ker] using hy
+    simpa using hy
   have := h1 hx
   rwa [Ideal.mem_comap, HopfAlgebra.antipodeAlgHom_apply] at this
 
@@ -176,7 +181,7 @@ theorem ThetaAlg_eq_convMul (πe : B →ₐc[R] H) (σ : H →ₐc[R] B) :
     Algebra.TensorProduct.lmul'_comp_map, ThetaAlg]
   congr 1
   refine Algebra.TensorProduct.ext' fun a b => ?_
-  simp [Algebra.TensorProduct.lift_tmul, inclL, inclR]
+  simp [Algebra.TensorProduct.lift_tmul, inclL]
 
 def gMap (πe : B →ₐc[R] H) (σ : H →ₐc[R] B) : B →ₐ[R] B :=
   (σ : H →ₐ[R] B).comp (πe : B →ₐ[R] H)
@@ -205,7 +210,7 @@ include hsec
 
 theorem πe_σ (y : H) : πe (σ y) = y := by
   have := DFunLike.congr_fun hsec y
-  simpa using this
+  exact this
 
 theorem πe_σ' (y : H) : (πe : B →ₐ[R] H) ((σ : H →ₐ[R] B) y) = y := by
   rw [BialgHom.coe_toAlgHom, BialgHom.coe_toAlgHom, πe_σ πe σ hsec]
@@ -248,8 +253,7 @@ theorem PsiMap_comp_ThetaAlg : (PsiMap πe σ hsec).comp (ThetaAlg πe σ) = Alg
       (Algebra.TensorProduct.map (qc σ : B →ₐ[R] B ⧸ Jideal σ) (πe : B →ₐ[R] H)) =
       Algebra.TensorProduct.lift (phiMap πe σ) (gMap πe σ) (fun _ _ => .all _ _) := by
     refine Algebra.TensorProduct.ext' fun a b => ?_
-    simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, PsiMap,
-      Algebra.TensorProduct.lift_tmul]
+    simp only [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul]
     rw [← phiBar_comp_qc πe σ hsec]
     rfl
   rw [h1, ← Algebra.TensorProduct.lmul'_comp_map]
@@ -495,7 +499,7 @@ theorem main :
       refine hnilpow _ ?_
       rw [map_sub, hτ', sub_eq_zero]
       have := DFunLike.congr_fun hsec z
-      simpa using this.symm
+      exact this.symm
     have : τ z = σ z + (τ z - σ z) := by ring
     rw [this, add_pow_char_pow, hd, add_zero]
   refine ⟨B ⧸ Jideal σ, inferInstance, inferInstance, inferInstance, inferInstance,

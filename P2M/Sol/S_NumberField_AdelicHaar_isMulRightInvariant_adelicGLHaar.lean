@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Mathlib.MeasureTheory.Group.ModularCharacter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
 
 set_option autoImplicit false
@@ -97,31 +103,31 @@ private theorem unimodGL2_s_E_s (x : A) :
     unimodGL2_s * unimodGL2_E x * unimodGL2_s⁻¹ = (unimodGL2_E x)⁻¹ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unimodGL2_s, unimodGL2_E, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unimodGL2_s, unimodGL2_E, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem unimodGL2_s_L_s (y : A) :
     unimodGL2_s * unimodGL2_L y * unimodGL2_s⁻¹ = (unimodGL2_L y)⁻¹ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unimodGL2_s, unimodGL2_L, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unimodGL2_s, unimodGL2_L, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem unimodGL2_w_D_w (u : Aˣ) :
     unimodGL2_w * unimodGL2_D u 1 * unimodGL2_w⁻¹ = unimodGL2_D 1 u := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unimodGL2_w, unimodGL2_D, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unimodGL2_w, unimodGL2_D, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem unimodGL2_D_mul_D (u : Aˣ) :
     unimodGL2_D u 1 * unimodGL2_D 1 u = unimodGL2_D u u := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unimodGL2_D, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unimodGL2_D, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem unimodGL2_D_eq_mul (u e : Aˣ) :
     unimodGL2_D u e = unimodGL2_D u 1 * unimodGL2_D 1 e := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unimodGL2_D, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unimodGL2_D, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem unimodGL2_D_central (u : Aˣ) (g : GL₂) :
     g * unimodGL2_D u u = unimodGL2_D u u * g := by

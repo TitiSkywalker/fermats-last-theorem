@@ -1,23 +1,23 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_nhds_forall_norm_toCarrier_rightTranslate_sub_lt
-import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_nonneg_and_tsupport_subset_and_conj_invariant_and_flat
-import Theorems.Thm_AutomorphicForm_exists_continuous_conj_invariant_integral_mul_apply_mul_eq_of_finiteDimensional_of_le_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_isArchTestFactor_and_isArchFactorBiFinite_integral_prod_of_continuous_of_mem_iSup_typeSubmodule
-import Theorems.Thm_AutomorphicForm_integral_prod_conj_eq_and_eq_conj_mul_of_conj_invariant_of_flat
-import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_rightConv_integral_prod_mul_indicator_eq_mul_integral_of_forall_integral_mul_apply_mul_eq
-import Theorems.Thm_MeasureTheory_lintegral_enorm_sub_integral_mul_sq_le_lintegral_mul_lintegral_enorm_sub_sq
-import Theorems.Thm_AutomorphicForm_finiteDimensional_span_translates_of_mem_archCutSubmodule
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightConv_mem_cuspMemberSubmodule
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_nhds_forall_norm_toCarrier_rightTranslate_sub_lt
+public import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_nonneg_and_tsupport_subset_and_conj_invariant_and_flat
+public import Theorems.Thm_AutomorphicForm_exists_continuous_conj_invariant_integral_mul_apply_mul_eq_of_finiteDimensional_of_le_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_isArchTestFactor_and_isArchFactorBiFinite_integral_prod_of_continuous_of_mem_iSup_typeSubmodule
+public import Theorems.Thm_AutomorphicForm_integral_prod_conj_eq_and_eq_conj_mul_of_conj_invariant_of_flat
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_rightConv_integral_prod_mul_indicator_eq_mul_integral_of_forall_integral_mul_apply_mul_eq
+public import Theorems.Thm_MeasureTheory_lintegral_enorm_sub_integral_mul_sq_le_lintegral_mul_lintegral_enorm_sub_sq
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_span_translates_of_mem_archCutSubmodule
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightConv_mem_cuspMemberSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_exists_norm_toCarrier_sub_lt_principal
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -386,7 +386,7 @@ theorem solution
       rw [ideleNorm_det_eq_of_glFin_mem_finiteLevelOne N g hgl]
       exact (hfa_f (glArch (𝓞 F) F g)).symm
     · have hg' : (glFin (𝓞 F) F g)⁻¹ ∉ (glFin (𝓞 F) F) '' ((fdPinsP F Φ₀).U N : Set (AdelicGL2 (𝓞 F) F)) := by
-        rw [hUimg] at hg ⊢; exact fun h => hg (by simpa using inv_mem h)
+        rw [hUimg] at hg ⊢; exact fun h => hg (inv_mem h)
       rw [Set.indicator_of_notMem hg, Set.indicator_of_notMem hg', mul_zero, mul_zero, map_zero, zero_mul]
   have hxf : rightConv F x f ∈ cuspMemberSubmodule F Φ₀ ξ :=
     AutomorphicForm.CuspidalSpectrum.rightConv_mem_cuspMemberSubmodule F hΦ₀ ξ f hftest x hx

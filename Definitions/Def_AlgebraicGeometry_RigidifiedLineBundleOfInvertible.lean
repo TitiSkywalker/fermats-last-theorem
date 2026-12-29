@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_tensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -79,8 +82,7 @@ namespace RigidifiedLineBundle
 
 theorem nonempty_ofInvertible_iso_of_iso {L L' : (Limits.pullback c t).Modules} (hL : Scheme.Modules.IsInvertible L)
     (hL' : Scheme.Modules.IsInvertible L') (e : L ≅ L') :
-    Nonempty ((ofInvertible (ε := ε) L hL).L ≅ (ofInvertible (ε := ε) L' hL').L) := by
-  exact ⟨Scheme.Modules.rigidifyMapIso _ _ e⟩
+    Nonempty ((ofInvertible (ε := ε) L hL).L ≅ (ofInvertible (ε := ε) L' hL').L) := ⟨Scheme.Modules.rigidifyMapIso _ _ e⟩
 
 theorem nonempty_ofInvertible_iso_of_rigidified (M : RigidifiedLineBundle c ε t) :
     Nonempty ((ofInvertible (ε := ε) M.L M.isInvertible).L ≅ M.L) := by

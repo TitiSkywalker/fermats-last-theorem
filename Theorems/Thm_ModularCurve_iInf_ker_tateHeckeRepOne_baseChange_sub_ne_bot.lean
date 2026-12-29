@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularCurve_X1HeckeModule
-import P2M.Util
-import P2M.Sol.S_ModularCurve_iInf_ker_tateHeckeRepOne_baseChange_sub_ne_bot
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_iInf_ker_tateHeckeRepOne_baseChange_sub_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped TensorProduct

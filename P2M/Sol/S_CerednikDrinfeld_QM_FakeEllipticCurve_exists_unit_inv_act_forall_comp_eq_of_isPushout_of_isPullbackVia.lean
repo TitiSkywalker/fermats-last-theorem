@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_unit_inv_act_forall_comp_eq_of_isPushout_of_isPullbackVia
 
 set_option autoImplicit false
@@ -146,7 +151,7 @@ theorem isPushout_spec {B B' B'' : Type} [CommRing B] [CommRing B'] [CommRing B'
   obtain ⟨n, hn⟩ := hφ''n
   have hxn : x ^ n ∈ RingHom.ker φ'' ^ n := Ideal.pow_mem_pow hx n
   rw [hn] at hxn
-  exact ⟨n, by simpa using hxn⟩
+  exact ⟨n, hxn⟩
 
 end GlueSpecAux
 

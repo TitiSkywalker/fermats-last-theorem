@@ -1,7 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_bddAbove_setOf_coordSub_pow_dvd
 
 set_option autoImplicit false

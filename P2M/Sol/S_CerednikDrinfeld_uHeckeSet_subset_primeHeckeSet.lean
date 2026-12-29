@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_uHeckeSet_subset_primeHeckeSet
 
 set_option autoImplicit false

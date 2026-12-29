@@ -1,7 +1,13 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
-import P2M.Sol.S_TW12CD1Dock_subsingleton_H2_gamma0
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+public import P2M.Sol.S_TW12CD1Dock_subsingleton_H2_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CongruenceSubgroup
 theorem TW12CD1Dock.subsingleton_H2_gamma0 {k : Type} [CommRing k] (M : ℕ) (h6 : IsUnit (6 : k))

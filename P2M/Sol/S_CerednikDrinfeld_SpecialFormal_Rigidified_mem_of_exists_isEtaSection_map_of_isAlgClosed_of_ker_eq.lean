@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_mem_of_smul_mem_of_exists_isEtaSection_map_of_isAlgClosed_of_ker_eq
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_pow_smul_mem_of_isAdmissible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_mem_of_smul_mem_of_exists_isEtaSection_map_of_isAlgClosed_of_ker_eq
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_pow_smul_mem_of_isAdmissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_mem_of_exists_isEtaSection_map_of_isAlgClosed_of_ker_eq
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt
@@ -32,7 +37,7 @@ theorem latticeRel_nsmul {p : ℕ} [Fact p.Prime] {S' : Type} [CommRing S'] {jS'
   refine ⟨m, kk, p ^ k • w, ?_, ?_⟩
   · rw [smul_comm, hw]
     funext i
-    simp [Pi.smul_apply, nsmul_eq_mul]
+    simp [Pi.smul_apply]
   · rw [map_nsmul, smul_comm, hr, smul_comm]
 
 end BwdAsm
@@ -102,7 +107,7 @@ theorem solution
   have hdesc : ∀ k : ℕ, k ≤ c → (algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p])) ^ (c - k) • v ∈ N x := by
     intro k
     induction k with
-    | zero => intro _; simpa using hc
+    | zero => intro _; exact hc
     | succ k ih =>
       intro hk
       have hk' : k ≤ c := Nat.le_of_succ_le hk

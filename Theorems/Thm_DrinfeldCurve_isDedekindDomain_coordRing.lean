@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Definitions.Def_DrinfeldCurve_CoordRing
-import P2M.Util
-import P2M.Sol.S_DrinfeldCurve_isDedekindDomain_coordRing
+module
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import P2M.Util
+public import P2M.Sol.S_DrinfeldCurve_isDedekindDomain_coordRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

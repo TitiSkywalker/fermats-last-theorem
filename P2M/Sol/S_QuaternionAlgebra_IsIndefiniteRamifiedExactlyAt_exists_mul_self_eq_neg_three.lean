@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
-import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
-import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
+public import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
+public import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_exists_mul_self_eq_neg_three
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -42,7 +47,7 @@ theorem asIdeal_eq_span_natGenerator (w : HeightOneSpectrum (𝓞 ℚ)) :
   have h1 : w.asIdeal = (w.asIdeal.map e).comap e := (Ideal.comap_map_of_bijective e e.bijective).symm
   rw [h1, ← h, ← Ideal.map_symm, Ideal.map_span, Set.image_singleton]
   congr 2
-  simp [e]
+  simp
 
 theorem valuation_natGenerator_self (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.valuation ℚ ((Rat.HeightOneSpectrum.natGenerator w : ℕ) : ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -392,13 +397,13 @@ theorem not_isSquare_neg_three_of_three_mem (w : HeightOneSpectrum (𝓞 ℚ))
   rw [eq_place_of_mem Nat.prime_three hw]
   refine not_isSquare_neg_algebraMap_of_odd _ _ (-1) (by decide) ?_
   have := valuation_place_self 3 Nat.prime_three
-  simpa using this
+  exact this
 
 theorem pure_mul_self (x y z : ℚ) :
     (⟨0, x, y, z⟩ : ℍ[ℚ, a, b]) * ⟨0, x, y, z⟩
       = algebraMap ℚ ℍ[ℚ, a, b] (-(-a * x ^ 2 - b * y ^ 2 + a * b * z ^ 2)) := by
   rw [QuaternionAlgebra.algebraMap_eq]
-  ext <;> simp [QuaternionAlgebra.mk_mul_mk] <;> ring
+  ext <;> simp <;> ring
 
 theorem main (hB : QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt a b 2 3) :
     ∃ ξ : ℍ[ℚ, a, b], ξ * ξ = algebraMap ℚ ℍ[ℚ, a, b] (-3) := by

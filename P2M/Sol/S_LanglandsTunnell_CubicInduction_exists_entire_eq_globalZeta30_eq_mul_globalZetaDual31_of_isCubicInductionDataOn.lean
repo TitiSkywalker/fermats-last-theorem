@@ -1,20 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_differentiable_boundedOnStrips_globalZeta30_eq_add_of_integrable
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_differentiable_boundedOnStrips_globalZeta31_eq_add_of_integrable
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSum_torus_radicalCoefficient_mirabolicSeries
-import Theorems.Thm_LanglandsTunnell_CubicInduction_box_integral_dualSeries_radical_eq_ideleNorm_mul_tsum_integral_dual
-import Theorems.Thm_LanglandsTunnell_CubicInduction_summable_growth_continuous_halfPlane_integrable_of_isGaugeMajorised3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionData_dualWhittaker_eq_dualWhittakerFn3
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_Idele_exists_setLIntegral_comp_ideleNorm_eq_mul_lintegral_Ioi
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_differentiable_boundedOnStrips_globalZeta30_eq_add_of_integrable
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_differentiable_boundedOnStrips_globalZeta31_eq_add_of_integrable
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSum_torus_radicalCoefficient_mirabolicSeries
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_box_integral_dualSeries_radical_eq_ideleNorm_mul_tsum_integral_dual
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionData_dualWhittaker_eq_dualWhittakerFn3
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_NumberField_Idele_exists_setLIntegral_comp_ideleNorm_eq_mul_lintegral_Ioi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_entire_eq_globalZeta30_eq_mul_globalZetaDual31_of_isCubicInductionDataOn
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff
@@ -86,7 +84,7 @@ private theorem globalPointsGL_weylPrime3 :
     globalPointsGL 3 (𝓞 ℚ) ℚ (weylPrime3 : GL (Fin 3) ℚ) = (weylPrime3 : AdelicGL 3 (𝓞 ℚ) ℚ) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPointsGL, weylPrime3]
+  fin_cases i <;> fin_cases j <;> simp [globalPointsGL]
 
 private theorem form_weylPrime3_mul (X : CubicInductionData) (S : Set (HeightOneSpectrum (𝓞 ℚ)))
     (hX : IsCubicInductionDataOn K (productionPinsOf ℚ D U gen (AdelicBox.adelicBox ℚ)) ψ μ S X) (x : AdelicGL 3 (𝓞 ℚ) ℚ) : X.form (weylPrime3 * x) = X.form x := by
@@ -215,11 +213,11 @@ private theorem continuous_iotaGL_diagUnitGL2 :
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [embedMat2] <;> first | exact Units.continuous_val | exact continuous_const
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact Units.continuous_val | exact continuous_const
   · show Continuous fun a : (AdeleRing (𝓞 ℚ) ℚ)ˣ =>
       embedMat2 !![((a⁻¹ : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ), 0; 0, 1]
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue] <;>
       first | exact Units.continuous_coe_inv | exact continuous_const
 
@@ -279,7 +277,7 @@ private theorem continuous_lowerUnipotent21 :
   · show Continuous fun x : AdeleRing (𝓞 ℚ) ℚ => !![(1 : AdeleRing (𝓞 ℚ) ℚ), 0, 0; -x, 1, 0; 0, 0, 1]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_neg | exact continuous_const
 
 private theorem continuous_jointPoint (h : AdelicGL 3 (𝓞 ℚ) ℚ) :

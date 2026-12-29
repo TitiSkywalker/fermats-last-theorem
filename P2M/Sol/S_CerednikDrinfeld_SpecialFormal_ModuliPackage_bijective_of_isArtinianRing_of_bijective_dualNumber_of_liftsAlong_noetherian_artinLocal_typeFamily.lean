@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_exists_ringEquiv_pullbackRing_self_dualNumber_of_span_singleton_of_mem
-import Theorems.Thm_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_bijective_of_ringEquiv_noetherian_typeFamily
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_bijective_of_bijective_quotient_of_bijective_dualNumber_of_ringEquiv_pullbackRing_noetherian_artinLocal_typeFamily
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_exists_ringEquiv_pullbackRing_self_dualNumber_of_span_singleton_of_mem
+public import Theorems.Thm_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_bijective_of_ringEquiv_noetherian_typeFamily
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_bijective_of_bijective_quotient_of_bijective_dualNumber_of_ringEquiv_pullbackRing_noetherian_artinLocal_typeFamily
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_bijective_of_isArtinianRing_of_bijective_dualNumber_of_liftsAlong_noetherian_artinLocal_typeFamily
 
 set_option autoImplicit false
@@ -154,7 +159,7 @@ theorem solution
         IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective ρ₂ hρ₂)
 
       have hlen₂ : Module.length (B ⧸ I) (B ⧸ I) ≤ n := by
-        have h1 : Module.length B (B ⧸ I) < Module.length B B := Submodule.length_quotient_lt (I.restrictScalars B) (by simpa using hI0)
+        have h1 : Module.length B (B ⧸ I) < Module.length B B := Submodule.length_quotient_lt (I.restrictScalars B) (hI0)
         rw [Module.length_eq_of_surjective (S := B) (R := B ⧸ I) (M := B ⧸ I) Ideal.Quotient.mk_surjective] at h1
         have h2 : Module.length (B ⧸ I) (B ⧸ I) < (n : ℕ∞) + 1 := lt_of_lt_of_le h1 (by exact_mod_cast hlen)
         exact (ENat.lt_add_one_iff (ENat.coe_ne_top n)).mp h2

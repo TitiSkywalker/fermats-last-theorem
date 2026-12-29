@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
-import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
+public import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_heckeKernel_primeHeckeSet_mk_mk_eq_natCard
 
 set_option autoImplicit false
@@ -95,7 +100,7 @@ theorem primeHeckeSet_mul_mem_left {S : Submodule ℤ ℍ[ℚ, a, b]} (hSm : ∀
     apply h3
     rw [mul_inv_rev, Units.val_mul] at h5
     have := mul_mem_finiteAdeleBox_of_mul_mem hSm h5 hu
-    simpa [mul_assoc] using this
+    simpa using this
   · intro h5
     apply h4
     rw [Units.val_mul, ← mul_smul_comm] at h5
@@ -184,7 +189,7 @@ theorem cosetIdeal_injective (hfg : R.FG) (hspan : Submodule.span ℚ (R : Set �
   change cosetIdeal R x (h : (𝔸H)ˣ ⧸ _) = cosetIdeal R x (h' : (𝔸H)ˣ ⧸ _) at e
   rw [cosetIdeal_mk, cosetIdeal_mk, Submodule.ofFiniteIdele_eq_ofFiniteIdele_iff R hfg hspan] at e
   change (h : (𝔸H)ˣ ⧸ Submodule.finiteIdeleStabilizer R) = (h' : (𝔸H)ˣ ⧸ Submodule.finiteIdeleStabilizer R)
-  exact QuotientGroup.eq.2 (by simpa [mul_assoc] using e)
+  exact QuotientGroup.eq.2 (by simpa using e)
 
 noncomputable def cosetsEquivIdeals (hfg : R.FG) (hspan : Submodule.span ℚ (R : Set ℍ[ℚ, a, b]) = ⊤) (T : Set (𝔸H)ˣ) (x : (𝔸H)ˣ) :
     {c : (𝔸H)ˣ ⧸ Submodule.finiteIdeleStabilizer R // ∃ h ∈ T, (h : (𝔸H)ˣ ⧸ Submodule.finiteIdeleStabilizer R) = c} ≃

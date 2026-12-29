@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_finite_groupCohomology_of_shortExact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_finite_groupCohomology_of_shortExact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finite_H1_of_shortExact
 
 set_option autoImplicit false
@@ -13,5 +18,4 @@ open Rep.FiniteCyclicGroup
 theorem solution
     {k G : Type u} [CommRing k] [Group G] {X : ShortComplex (Rep k G)} (hX : X.ShortExact)
     [Finite (H1 X.X₁)] [Finite (H1 X.X₃)] :
-    Finite (H1 X.X₂) := by
-  exact finite_groupCohomology_of_shortExact hX 1
+    Finite (H1 X.X₂) := finite_groupCohomology_of_shortExact hX 1

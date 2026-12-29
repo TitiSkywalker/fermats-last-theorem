@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_finite_and_projective_sections_of_closedImmersionBySections_type0
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_linearEquiv_tensorProduct_sections_pullback_type0
-import Theorems.Thm_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_finite_and_projective_sections_of_closedImmersionBySections_type0
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_linearEquiv_tensorProduct_sections_pullback_type0
+public import Theorems.Thm_Module_exists_away_forall_nonempty_basis_tensorProduct_of_projective_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_sections_finite_projective_and_isSectionBasisOn_pullback_type0
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory
 attribute [-instance] SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II
@@ -49,7 +54,7 @@ theorem isSectionBasisOn_iff_bijective_linearCombination (M : X.Modules) (V : X.
   rw [this]
 
 theorem appLE_top_eq_appTop : f.appLE ⊤ ⊤ le_top = f.appTop := by
-  simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+  simp [Scheme.Hom.appLE]
 
 theorem isSectionBasis_iff_bijective_linearCombination (M : X.Modules) {m : ℕ} (σ : Fin m → Γ(M, ⊤)) :
     letI : Module S Γ(M, ⊤) := Module.compHom _ ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ f.appTop).hom
@@ -95,7 +100,7 @@ theorem solution
     simp only [LinearEquiv.symm_symm]
     show Fintype.linearCombination R v (Pi.single i 1) = v i
     rw [Fintype.linearCombination_apply]
-    simp [Pi.single_apply]
+    simp
   have partC : ∀ {m : ℕ} (σ : Fin m → Γ(𝓛, ⊤)), Scheme.Modules.IsSectionBasis f 𝓛 σ →
       ∀ (S' : Type) [CommRing S'] (φ : S →+* S')
         (A' : Scheme) (f' : A' ⟶ Spec (CommRingCat.of S')) (gA : A' ⟶ A),
@@ -119,7 +124,7 @@ theorem solution
         simp only [LinearEquiv.symm_symm]
         show Fintype.linearCombination S σ (Pi.single i 1) = σ i
         rw [Fintype.linearCombination_apply]
-        simp [Pi.single_apply]
+        simp
       let b' : Module.Basis (Fin m) S' Γ((Scheme.Modules.pullback gA).obj 𝓛, gA ⁻¹ᵁ ⊤) :=
         (Algebra.TensorProduct.basis S' b).map e
       have hb' : ∀ i, b' i = Scheme.Modules.pullbackLocalSection gA (σ i) := by

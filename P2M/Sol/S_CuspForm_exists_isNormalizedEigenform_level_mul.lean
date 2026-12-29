@@ -1,12 +1,17 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_level_mul
 
 open ModularFormClass UpperHalfPlane
@@ -19,7 +24,7 @@ theorem pow_sub_beta_mul (a : ℕ → ℂ) (p : ℕ) (α β : ℂ) (h1 : a 1 = 1
     ∀ j : ℕ, a (p ^ (j + 1)) - β * a (p ^ j) = α ^ (j + 1) := by
   intro j
   induction j with
-  | zero => simp only [zero_add, pow_one, pow_zero, h1, mul_one]; linear_combination -hsum
+  | zero => simp only [zero_add, pow_one, pow_zero, h1]; linear_combination -hsum
   | succ j ih =>
     have := hrec j
     rw [show j + 1 + 1 = j + 2 from rfl]

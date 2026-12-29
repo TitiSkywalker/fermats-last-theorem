@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_isBoundedAtImInfty_eval
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_eq_zero_of_eval_eq_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_modularForm_eq_zero_of_coeffH1Mk_cocycle_eq_zero
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem row_vecMul_inv (γ : SL(2, ℤ)) (τ : ℍ) :
   · simp [Fin.sum_univ_two, HeckeEis.jFactor]
     ring
   · simp only [Fin.sum_univ_two, Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero,
-      Pi.smul_apply, smul_eq_mul, Matrix.cons_val_fin_one]
+      Pi.smul_apply, smul_eq_mul]
     have : HeckeEis.jFactor γ τ * -((γ • τ : ℍ) : ℂ) = -(((γ • τ : ℍ) : ℂ) * HeckeEis.jFactor γ τ) := by ring
     rw [this, hmul]
     push_cast
@@ -102,7 +107,7 @@ theorem mdifferentiable_perFun {n : ℕ} {g : ℍ → ℂ} {G : ℍ → ↥(Heck
     refine DifferentiableAt.mul ?_ ?_
     · have h := hG d (ofComplex z)
       rw [ofComplex_apply_of_im_pos hz] at h
-      simpa using h.differentiableAt
+      exact h.differentiableAt
     · refine DifferentiableAt.fun_finsetProd (𝔸' := ℂ) fun i _ => ?_
       refine DifferentiableAt.pow ?_ _
       fin_cases i

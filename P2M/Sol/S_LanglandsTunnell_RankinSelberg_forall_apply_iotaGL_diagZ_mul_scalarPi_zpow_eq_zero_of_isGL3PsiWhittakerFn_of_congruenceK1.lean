@@ -1,14 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_apply_iotaGL_diagZ_mul_scalarPi_zpow_eq_zero_of_isGL3PsiWhittakerFn_of_congruenceK1
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -49,19 +54,19 @@ theorem exists_psiLocal_ne_one_of_valued_le_exp_one :
 theorem iotaGL_unipotent (x : v.adicCompletion ℚ) : iotaGL (unipotent x) = (upperUnipotent3 x 0 0 : LocalGL3 v) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, unipotent, upperUnipotent3, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, unipotent, Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
 theorem diagZ_mul_unipotent (π : v.adicCompletion ℚ) (hπ : π ≠ 0) (k : ℤ) (x : v.adicCompletion ℚ) :
     diagZ π hπ k * unipotent x = unipotent (π ^ k * x) * diagZ π hπ k := by
   apply Units.ext
-  simp [diagZ, unipotent, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_fin_two]
+  simp [diagZ, unipotent, Matrix.mul_fin_two]
 
 theorem scalarPi_comm (π : v.adicCompletion ℚ) (hπ : π ≠ 0) (g : GL (Fin 2) (v.adicCompletion ℚ)) : scalarPi π hπ * g = g * scalarPi π hπ := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [scalarPi, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem scalarPi_zpow_comm (π : v.adicCompletion ℚ) (hπ : π ≠ 0) (n : ℤ) (g : GL (Fin 2) (v.adicCompletion ℚ)) :
     scalarPi π hπ ^ n * g = g * scalarPi π hπ ^ n :=
@@ -72,14 +77,14 @@ theorem iotaGL_scalarPi_mul_u23 (π : v.adicCompletion ℚ) (hπ : π ≠ 0) (y 
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, scalarPi, upperUnipotent3, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [embedMat2, scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem iotaGL_diagZ_mul_u23 (π : v.adicCompletion ℚ) (hπ : π ≠ 0) (k : ℤ) (y : v.adicCompletion ℚ) :
     iotaGL (diagZ π hπ k) * (upperUnipotent3 0 y 0 : LocalGL3 v) = upperUnipotent3 0 y 0 * iotaGL (diagZ π hπ k) := by
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, diagZ, upperUnipotent3, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [embedMat2, diagZ, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem zpow_mul_family {G : Type} [Group G] (a : G) (u : v.adicCompletion ℚ → G) (c : v.adicCompletion ℚ) (hc : c ≠ 0)
     (h : ∀ y, a * u y = u (c * y) * a) : ∀ (n : ℤ) (y : v.adicCompletion ℚ), a ^ n * u y = u (c ^ n * y) * a ^ n := by
@@ -110,13 +115,13 @@ theorem upperUnipotent3_mem_congruenceK1 (ℓ : ℕ) (x y : v.adicCompletion ℚ
     (upperUnipotent3 x y 0 : LocalGL3 v) ∈ congruenceK1 (𝓞 ℚ) ℚ v ℓ := by
   have hxy : Valued.v (x * y) ≤ 1 := by rw [map_mul]; exact mul_le_one' hx hy
   refine ⟨⟨fun i j => ?_, fun i j => ?_⟩, ?_, ?_, ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx, hy]
+  · fin_cases i <;> fin_cases j <;> simp [hx, hy]
   · show Valued.v ((upperUnipotent3 x y 0 : LocalGL3 v).inv i j) ≤ 1
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx, hy, Valuation.map_neg]
+    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx, hy]
     all_goals (try exact mul_le_one' hx hy)
-  · simp [upperUnipotent3]
-  · simp [upperUnipotent3]
-  · simp [upperUnipotent3]
+  · simp
+  · simp
+  · simp
 
 theorem psi_inv_ne_one {x : v.adicCompletion ℚ} (hx : NumberField.StandardAddChar.psiLocal ℚ v x ≠ 1) :
     (NumberField.StandardAddChar.psiLocal ℚ v)⁻¹ x ≠ 1 := by

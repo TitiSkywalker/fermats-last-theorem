@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Theorems.Thm_CerednikDrinfeld_Omega_pow_le_v_phi_of_mem_affinoid_of_v_det_lt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_pow_le_v_phi_of_mem_affinoid_of_v_det_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem exists_normalised (g₀ : GL (Fin 2) K₀) :
   · rw [map_mul, Matrix.ProjGenLinGroup.mk_scalar, mul_one]
   · have hentry : ∀ i j : Fin 2, (g₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 m hm)⁻¹) i j = g₀ i j * m⁻¹ := by
       intro i j
-      simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Matrix.diagonal_apply]
+      simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
     have hvm : Valued.v (algebraMap K₀ K m) ≠ 0 := by
       rw [ne_eq, Valuation.zero_iff]; exact fun h => hm ((algebraMap K₀ K).injective (by rw [h, map_zero]))
     intro i j
@@ -45,7 +50,7 @@ theorem exists_normalised (g₀ : GL (Fin 2) K₀) :
     exact hp (i, j) (Finset.mem_univ _)
   · refine ⟨p.1, p.2, ?_⟩
     have hentry : (g₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 m hm)⁻¹) p.1 p.2 = g₀ p.1 p.2 * m⁻¹ := by
-      simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Matrix.diagonal_apply]
+      simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
     rw [hentry, ← hm_def, mul_inv_cancel₀ hm, map_one, Valuation.map_one]
 
 end Law2Orb

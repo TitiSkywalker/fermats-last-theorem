@@ -1,9 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FinCases
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
 
 set_option autoImplicit false

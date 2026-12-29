@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_iso_pullback_of_isIso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_iso_pullback_of_isIso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_nonempty_cechEquiv_sliceAt_comap_baseChange_of_isAffineOpen
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app AlgebraicGeometry.OModulePresheaf.Hom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.id_app AlgebraicGeometry.OModulePresheaf.AffHom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffHom.comp_app AlgebraicGeometry.OModulePresheaf.AffSES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.kerMap_coe AlgebraicGeometry.OModulePresheaf.AffHom.id_app AlgebraicGeometry.OModulePresheaf.Hom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.toAffHom_app AlgebraicGeometry.OModulePresheaf.SES.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.AffHom.mk.sizeOf_spec AlgebraicGeometry.OModulePresheaf.Hom.comp_app AlgebraicGeometry.OModulePresheaf.SES.mk.injEq AlgebraicGeometry.OModulePresheaf.AffHom.mk.injEq AlgebraicGeometry.OModulePresheaf.Hom.appSections_apply AlgebraicGeometry.OModulePresheaf.AffSES.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ
@@ -47,11 +51,11 @@ theorem solution
   let Φ : pullback f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) ⟶ pullback (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) := e1.hom ≫ e2.inv
   haveI : IsIso Φ := inferInstance
   have hΦsnd : Φ ≫ pullback.snd (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) = pullback.snd f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) := by
-    simp [Φ, e1, e2, pullback.congrHom, pullback.map]
+    simp [Φ, e1, e2, pullback.map]
     exact pullback.lift_snd _ _ _
   have hΦfst : Φ ≫ pullback.fst (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ pullback.fst f (hV.fromSpec ≫ f) =
       pullback.fst f (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) := by
-    simp [Φ, e1, e2, pullback.congrHom, pullback.map]
+    simp [Φ, e1, e2, pullback.map]
     exact pullback.lift_fst _ _ _
 
   have hslice : sliceAt f (⟨(Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec, rfl⟩ : SchemeHomOver (((Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ hV.fromSpec) ≫ f) f) = Φ ≫ pullback.fst (pullback.snd f (hV.fromSpec ≫ f)) (Scheme.TwoAffineOpenCover.specMap Γ(A, V) B) ≫ sliceAt f (⟨hV.fromSpec, rfl⟩ : SchemeHomOver (hV.fromSpec ≫ f) f) := by

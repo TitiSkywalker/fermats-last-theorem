@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_rat_quotient_span_natCast_eq_prime_pow_factorization
-import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_pair_localBox_iff_conj_diagonal_pow_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_natCard_adicCompletionIntegers_rat_quotient_span_natCast_eq_prime_pow_factorization
+public import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_pair_localBox_iff_conj_diagonal_pow_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_relIndex_localBox_mul_eq_sq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LocalGL2.swapUnit_val QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star
@@ -79,8 +82,8 @@ theorem exists_splitting_of_not_forall_isUnit (ha : a ≠ 0) (hb : b ≠ 0) (v :
   have h2 : (2 : K) ≠ 0 := by
     have := (algebraMap ℚ K).injective.ne (show (2 : ℚ) ≠ 0 by norm_num)
     simpa using this
-  have haK : algebraMap ℚ K a ≠ 0 := by simpa using (algebraMap ℚ K).injective.ne ha
-  have hbK : algebraMap ℚ K b ≠ 0 := by simpa using (algebraMap ℚ K).injective.ne hb
+  have haK : algebraMap ℚ K a ≠ 0 := (algebraMap ℚ K).injective.ne ha
+  have hbK : algebraMap ℚ K b ≠ 0 := (algebraMap ℚ K).injective.ne hb
   have hiso : ∃ x₀ x₁ x₂ x₃ : K, ¬ (x₀ = 0 ∧ x₁ = 0 ∧ x₂ = 0 ∧ x₃ = 0) ∧
       x₀ ^ 2 - algebraMap ℚ K a * x₁ ^ 2 - algebraMap ℚ K b * x₂ ^ 2 + algebraMap ℚ K a * algebraMap ℚ K b * x₃ ^ 2 = 0 := by
     by_contra hno
@@ -304,7 +307,7 @@ theorem relIndex_intMat_comap_mulRight (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓv : (
     (AddMonoidHom.prodMap (Ideal.Quotient.mk I).toAddMonoidHom (Ideal.Quotient.mk I).toAddMonoidHom).comp (g₁.prod g₂)
   have hg : ∀ Y : M, g Y = (Ideal.Quotient.mk I (g₁ Y), Ideal.Quotient.mk I (g₂ Y)) := by
     intro Y
-    simp only [g, AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.prod_apply, AddMonoidHom.coe_prodMap, Prod.map_apply]
+    simp only [g, Function.comp_apply, AddMonoidHom.prod_apply, AddMonoidHom.coe_prodMap, Prod.map_apply]
     rfl
   have hg₁ : ∀ Y : M, ((g₁ Y : v.adicCompletionIntegers ℚ) : v.adicCompletion ℚ) = (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 1 :=
     fun _ => rfl
@@ -356,12 +359,12 @@ theorem diag_inv_mul_diag {K : Type*} [Field K] {n : K} (hn : n ≠ 0) :
 theorem col_decomp {K : Type*} [Field K] {n : K} (hn : n ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
     Y = !![Y 0 0, 0; Y 1 0, 0] * 1 + !![Y 0 1 * n, 0; Y 1 1 * n, 0] * !![0, n⁻¹; 0, 0] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_assoc, mul_inv_cancel₀ hn]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, mul_assoc, mul_inv_cancel₀ hn]
 
 theorem diag_conj_F {K : Type*} [Field K] {n : K} (hn : n ≠ 0) :
     Matrix.diagonal ![(1 : K), n⁻¹] * !![0, n⁻¹; 0, 0] * Matrix.diagonal ![(1 : K), n] = !![(0 : K), 1; 0, 0] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hn]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, inv_mul_cancel₀ hn]
 
 theorem mul_diag_apply {K : Type*} [Field K] (n : K) (Y : Matrix (Fin 2) (Fin 2) K) (i : Fin 2) :
     (Y * Matrix.diagonal ![(1 : K), n]) i 0 = Y i 0 ∧ (Y * Matrix.diagonal ![(1 : K), n]) i 1 = Y i 1 * n := by

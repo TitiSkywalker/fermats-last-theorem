@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_isMulCocycle1_of_level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_Kummer_exists_kummerCocycle_eq_of_isMulCocycle1_of_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_kummer_datum_of_triangular_package
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ private theorem exists_apply_eq_pow_of_pow_eq_one {K L : Type} [Field K] [Field 
     ∃ a : ℕ, ∀ μ : L, μ ^ n = 1 → g μ = μ ^ a := by
   refine ⟨(modularCyclotomicCharacter.toFun n g.toRingEquiv).val, fun μ hμ => ?_⟩
   have h := modularCyclotomicCharacter.toFun_spec g.toRingEquiv (rootsOfUnity.mkOfPowEq μ hμ)
-  simpa [Units.val_pow_eq_pow_val, rootsOfUnity.val_mkOfPowEq_coe] using h
+  simpa [Units.val_pow_eq_pow_val] using h
 
 private theorem pow_val_eq {M : Type} [Monoid M] {ζ : M} {p : ℕ} [NeZero p] (hζ : ζ ^ p = 1)
     (u : ZMod p) (m : ℕ) (h : (m : ZMod p) = u) : ζ ^ u.val = ζ ^ m := by

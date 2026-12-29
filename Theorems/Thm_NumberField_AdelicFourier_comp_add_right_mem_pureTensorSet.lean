@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicFourier
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_comp_add_right_mem_pureTensorSet
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_comp_add_right_mem_pureTensorSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField NumberField.AdelicFourier
 theorem NumberField.AdelicFourier.comp_add_right_mem_pureTensorSet

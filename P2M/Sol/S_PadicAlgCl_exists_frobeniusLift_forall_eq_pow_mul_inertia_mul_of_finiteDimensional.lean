@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_PadicAlgCl_mem_inertiaSubgroupIn_iff_forall_norm_sub_lt_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Theorems.Thm_PadicAlgCl_mem_inertiaSubgroupIn_iff_forall_norm_sub_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_frobeniusLift_forall_eq_pow_mul_inertia_mul_of_finiteDimensional
 
 set_option autoImplicit false
@@ -15,6 +18,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 160000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 

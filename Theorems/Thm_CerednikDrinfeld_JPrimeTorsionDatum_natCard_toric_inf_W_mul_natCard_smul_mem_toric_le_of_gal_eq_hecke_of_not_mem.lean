@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_JPrimeTorsionDatum_natCard_toric_inf_W_mul_natCard_smul_mem_toric_le_of_gal_eq_hecke_of_not_mem
+module
+public import Definitions.Def_CerednikDrinfeld_JPrimeTorsionDatum
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_JPrimeTorsionDatum_natCard_toric_inf_W_mul_natCard_smul_mem_toric_le_of_gal_eq_hecke_of_not_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open ModularCurve CerednikDrinfeld

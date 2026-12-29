@@ -1,10 +1,16 @@
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
+module
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.Ideal.Maximal
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Modularity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +31,7 @@ lemma not_isUnit_natCast_integralClosure {p : ℕ} (hp : p.Prime) :
 
   have h2 : (p : ℂ) * (x : ℂ) = 1 := by
     have := congrArg (fun z : integralClosure ℤ ℂ => (z : ℂ)) h1
-    push_cast at this; simpa using this
+    push_cast at this; exact this
   have hpne : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne_zero
 
   have hxval : (x : ℂ) = (p : ℂ)⁻¹ := by field_simp; linear_combination h2

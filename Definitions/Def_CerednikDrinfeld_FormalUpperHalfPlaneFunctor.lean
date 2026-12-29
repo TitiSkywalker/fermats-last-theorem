@@ -1,5 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

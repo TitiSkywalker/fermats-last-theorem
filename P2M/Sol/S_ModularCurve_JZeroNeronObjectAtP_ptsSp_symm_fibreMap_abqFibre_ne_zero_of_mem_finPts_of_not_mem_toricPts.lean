@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronAtPData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_of_pos
-import Theorems.Thm_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_le_ker_degeneracyPushforwardPair
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_le_finPts
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_finite_and_natCard_le_pow_toricRank_of_ptsSp_symm_fibreMap_abqFibre_eq_zero
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_pow_toricRank_le_card_toricPts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JZeroNeronAtPData
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_of_pos
+public import Theorems.Thm_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_le_ker_degeneracyPushforwardPair
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_le_finPts
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_finite_and_natCard_le_pow_toricRank_of_ptsSp_symm_fibreMap_abqFibre_eq_zero
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_pow_toricRank_le_card_toricPts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_ptsSp_symm_fibreMap_abqFibre_ne_zero_of_mem_finPts_of_not_mem_toricPts
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime instTopologicallyFGOfFiniteType AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField
 attribute [-instance] AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA GoodReductionJacobian.RelativeGroupLaw.kerPairStr_isSeparated GoodReductionJacobian.RelativeGroupLaw.kerPairι_isClosedImmersion GoodReductionJacobian.RelativeGroupLaw.kerPairStr_locallyOfFiniteType GoodReductionJacobian.RelativeGroupLaw.kerPairStr_quasiCompact TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free CuspForm.heckeAlgebra.instCommRing
@@ -172,7 +176,7 @@ theorem redChar_single (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A] ↥A) (g
     redChar A t m χA (AddMonoidAlgebra.single g 1) = residue ↥A (χA (AddMonoidAlgebra.single g 1)) := by
   rw [redChar]
   erw [AddMonoidAlgebra.lift_single]
-  simp [AddMonoidAlgebra.of_apply]
+  simp
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem redChar_comp_mapRingHom (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A] ↥A) :
@@ -183,7 +187,7 @@ theorem redChar_comp_mapRingHom (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A]
     simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     have h1 : AddMonoidAlgebra.mapRingHom (Fin t → ZMod m) (residue ↥A) (AddMonoidAlgebra.single 0 b) =
         AddMonoidAlgebra.single 0 (residue ↥A b) := by
-      simp [AddMonoidAlgebra.mapRingHom]
+      simp
     have h2 : (AddMonoidAlgebra.single (0 : Fin t → ZMod m) (residue ↥A b) : muCoord (ResidueField ↥A) t m) =
         algebraMap (ResidueField ↥A) _ (residue ↥A b) := rfl
     have h3 : (AddMonoidAlgebra.single (0 : Fin t → ZMod m) b : muCoord ↥A t m) = algebraMap ↥A _ b := rfl
@@ -193,7 +197,7 @@ theorem redChar_comp_mapRingHom (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A]
     simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     have h1 : AddMonoidAlgebra.mapRingHom (Fin t → ZMod m) (residue ↥A) (AddMonoidAlgebra.single g 1) =
         AddMonoidAlgebra.single g 1 := by
-      simp [AddMonoidAlgebra.mapRingHom]
+      simp
     rw [h1, redChar_single]
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in

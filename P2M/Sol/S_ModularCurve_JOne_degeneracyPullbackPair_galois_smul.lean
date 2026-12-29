@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1DegeneracyPullback
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1DegeneracyPullback
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JOne_degeneracyPullbackPair_galois_smul
 
 set_option autoImplicit false

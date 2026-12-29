@@ -1,24 +1,16 @@
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Mathlib
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Theorems.Thm_ModularCurve_LevelRelabelling_exists_natural_zsmul_gamma1Point
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isUnit_inLineMulPoly_eq_C_mul_of_isSectionThrough_zsmulSection
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_LevelTransport_map_relabel_eq_relabel_map
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_zlinComb_zlinComb_of_isUnit_det
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_GroupLaws_mul_comm_of_isOriginIdentity
-import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Theorems.Thm_ModularCurve_LevelRelabelling_exists_natural_zsmul_gamma1Point
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isUnit_inLineMulPoly_eq_C_mul_of_isSectionThrough_zsmulSection
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_zlinComb_zlinComb_of_isUnit_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_variableChange_act_mapRing_classify_act_univ_eq_relabel_toPoint_of_mem_gamma0_of_isDomain_rigidDataH1Pow_of_isUnit
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv ModularCurve.LevelP.instCommRingVCRing ModularCurve.LevelP.instCommRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelPRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelQRingBorelPRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingVCPolyVCRing ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatUnivBasisRingXVCRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelPRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingVCRing ModularCurve.LevelP.instAlgebraVCPolyVCRing ModularCurve.LevelP.instAlgebraBorelPRingBorelRing ModularCurve.LevelP.instAwayBorelPRingBorelDenomBorelRing
@@ -178,7 +170,7 @@ theorem solution
     have h1 : (ℓg : ℤ) ∣ 1 := by
       rw [← hdet]
       exact dvd_sub (dvd_mul_of_dvd_left hdiv _) (dvd_mul_of_dvd_right h10 _)
-    have h2 : (ℓg : ℤ).natAbs ∣ 1 := by simpa using Int.natAbs_dvd_natAbs.mpr h1
+    have h2 : (ℓg : ℤ).natAbs ∣ 1 := Int.natAbs_dvd_natAbs.mpr h1
     rw [Int.natAbs_natCast, Nat.dvd_one] at h2
     exact hℓg.one_lt.ne' h2
 
@@ -221,7 +213,7 @@ theorem solution
       hG1.map jR.toRingHom
     have h1 := hd1 Φ (xR.curve.map jR.toRingHom) hΔΦ' a ha (xR.level.2.1.map jR.toRingHom) hG1Φ
     rw [hd3 R Φ jR xR.curve xR.isUnit_Δ a ha xR.level.2.1 hG1] at h1
-    simpa [ModularCurve.LevelPData.map_xP, ModularCurve.LevelPData.map_yP] using h1
+    simpa [ModularCurve.LevelPData.map_xP] using h1
 
   let z : Rd.Raw R := Rd.mapRing (ι.comp (P₀.classify (ργ.act P₀.univ))) x
 
@@ -234,7 +226,7 @@ theorem solution
   have hpinΦ : ργ.act (Quot.mk _ (Rd.mapRing jR xR)) = (Quot.mk _ (Rd.mapRing jR x') : D.Pt Φ) := by
     refine hpin Φ (Rd.mapRing jR xR) (Rd.mapRing jR x') hΔΦ rfl rfl ?_ ?_ ?_ ?_
     ·
-      exact hslot _ (by simp [WeierstrassCurve.baseChange, WeierstrassCurve.map_map, Algebra.algebraMap_self]; rfl)
+      exact hslot _ (by simp [WeierstrassCurve.map_map, Algebra.algebraMap_self]; rfl)
     · exact congrArg jR hG1'.xQ_eq
     · exact congrArg jR hG1'.yQ_eq
     ·

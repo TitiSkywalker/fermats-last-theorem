@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicHeight
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicHeight
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

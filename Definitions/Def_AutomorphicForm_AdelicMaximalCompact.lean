@@ -1,7 +1,10 @@
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -132,8 +135,7 @@ theorem WindowedSiegel.IsRowIsometry.norm_apply_le_one {L : Type*} [NormedField 
     ‖(k : Matrix (Fin 2) (Fin 2) L) i j‖ ≤ 1 := by
   have h0 := hk.2 1 0
   have h1 := hk.2 0 1
-  simp only [one_mul, zero_mul, add_zero, zero_add, norm_one, norm_zero, one_pow,
-    zero_pow (two_ne_zero)] at h0 h1
+  simp only [one_mul, zero_mul, add_zero, zero_add, norm_one, norm_zero, one_pow] at h0 h1
   have hn := fun i j => sq_nonneg ‖(k : Matrix (Fin 2) (Fin 2) L) i j‖
   have hsq : ∀ i j : Fin 2, ‖(k : Matrix (Fin 2) (Fin 2) L) i j‖ ^ 2 ≤ 1 := by
     rw [Fin.forall_fin_two, Fin.forall_fin_two, Fin.forall_fin_two]
@@ -199,7 +201,7 @@ theorem isCompact_adelicMaximalCompact :
     · exact (mem_finiteIntegralGL2_iff.1 hk.1).1 i j
     · exact (hk.2 w).norm_apply_le_one i j
   intro k hk
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   refine ⟨hmemA k hk, _, hmemA k⁻¹ ((adelicMaximalCompact K).inv_mem hk), rfl⟩
 
 instance compactSpace_adelicMaximalCompact : CompactSpace (adelicMaximalCompact K) :=
@@ -258,7 +260,7 @@ private theorem isClosed_ker_finComponent_comp_glFin (v : HeightOneSpectrum (�
       Set (AdelicGL2 (𝓞 K) K)) := by
   have : ((((finComponent (𝓞 K) K v).comp (glFin (𝓞 K) K)).ker : Subgroup (AdelicGL2 (𝓞 K) K)) :
       Set (AdelicGL2 (𝓞 K) K)) = (fun k => finComponent (𝓞 K) K v (glFin (𝓞 K) K k)) ⁻¹' {1} := by
-    ext k; simp [MonoidHom.mem_ker]
+    ext k; simp
   rw [this]
   exact (isClosed_singleton).preimage
     ((continuous_finComponent (𝓞 K) K v).comp (continuous_glFin (𝓞 K) K))
@@ -279,7 +281,7 @@ theorem isClosed_maximalCompactAway :
   have hker : IsClosed (((glArch (𝓞 K) K).ker : Subgroup (AdelicGL2 (𝓞 K) K)) : Set (AdelicGL2 (𝓞 K) K)) := by
     have : (((glArch (𝓞 K) K).ker : Subgroup (AdelicGL2 (𝓞 K) K)) : Set (AdelicGL2 (𝓞 K) K)) =
         (glArch (𝓞 K) K) ⁻¹' {1} := by
-      ext k; simp [MonoidHom.mem_ker]
+      ext k; simp
     rw [this]
     exact (isClosed_singleton).preimage (continuous_glArch (𝓞 K) K)
   have h : (maximalCompactAway K S : Set (AdelicGL2 (𝓞 K) K)) =

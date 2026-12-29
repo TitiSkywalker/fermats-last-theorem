@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+module
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AutomorphicForm AutomorphicForm.WindowedSiegel NumberField AdelicLevel IsDedekindDomain Matrix
 
@@ -45,7 +51,7 @@ theorem archMatrixUpdate_apply_of_ne (w : InfinitePlace F)
     archMatrixUpdate F w m i j v = (1 : Matrix (Fin 2) (Fin 2) v.Completion) i j := by
   have h := archMatrixPiEquiv_archMatrixUpdate F w m
   have hv := congrFun h v
-  simp only [Function.update_of_ne hvw, Pi.one_apply] at hv
+  simp only [Function.update_of_ne hvw] at hv
   exact congrFun (congrFun hv i) j
 
 theorem archMatrixUpdate_one (w : InfinitePlace F) :

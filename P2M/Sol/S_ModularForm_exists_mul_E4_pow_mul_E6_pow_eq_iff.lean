@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
 
 set_option autoImplicit false
@@ -27,18 +32,18 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
     u = 0 := by
 
   have hvc : ContinuousAt (v ∘ ofComplex) (τ₀ : ℂ) := (differentiableAt_comp_ofComplex hv τ₀).continuousAt
-  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp, ofComplex_apply] using hv0
+  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [ofComplex_apply] using hv0
   have hne : ∀ᶠ z in 𝓝 (τ₀ : ℂ), (v ∘ ofComplex) z ≠ 0 := hvc.eventually_ne hv0'
   have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hne] with z hz
     have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
+    simp only [Pi.zero_apply] at hz ⊢
     exact (mul_eq_zero.1 this).resolve_right hz
   have hEq := (analyticOnNhd_comp_ofComplex hu).eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_halfSpace_im_gt 0).isPreconnected τ₀.im_pos hu0
   funext τ
   have := hEq τ.im_pos
-  simpa [Function.comp, ofComplex_apply] using this
+  simpa [ofComplex_apply] using this
 
 theorem mdifferentiableAt_of_eventuallyEq {f g : ℍ → ℂ} {τ : ℍ}
     (hfg : (f ∘ ofComplex) =ᶠ[𝓝 (τ : ℂ)] (g ∘ ofComplex))
@@ -61,7 +66,7 @@ theorem exists_mul_eq_of_coprime {P b c H₁ H₂ : ℍ → ℂ}
       have hbc : ContinuousAt (b ∘ ofComplex) (τ₀ : ℂ) :=
         (differentiableAt_comp_ofComplex hb τ₀).continuousAt
       have hne : ∀ᶠ z in 𝓝 (τ₀ : ℂ), (b ∘ ofComplex) z ≠ 0 :=
-        hbc.eventually_ne (by simpa [Function.comp, ofComplex_apply] using hb0)
+        hbc.eventually_ne (by simpa [Function.comp] using hb0)
       refine mdifferentiableAt_of_eventuallyEq (g := fun τ => H₂ τ / b τ) ?_ ?_
       · filter_upwards [hne] with z hz
         simp only [Function.comp_apply] at hz ⊢
@@ -74,21 +79,21 @@ theorem exists_mul_eq_of_coprime {P b c H₁ H₂ : ℍ → ℂ}
           rw [← e2] at e1
           linear_combination e1
       · exact ((differentiableAt_comp_ofComplex hH₂ τ₀).div (differentiableAt_comp_ofComplex hb τ₀)
-          (by simpa [Function.comp, ofComplex_apply] using hb0))
+          (by simpa [ofComplex_apply] using hb0))
     ·
       have hcc : ContinuousAt (c ∘ ofComplex) (τ₀ : ℂ) :=
         (differentiableAt_comp_ofComplex hc τ₀).continuousAt
       have hne : ∀ᶠ z in 𝓝 (τ₀ : ℂ), (c ∘ ofComplex) z ≠ 0 :=
-        hcc.eventually_ne (by simpa [Function.comp, ofComplex_apply] using hc0)
+        hcc.eventually_ne (by simpa [ofComplex_apply] using hc0)
       refine mdifferentiableAt_of_eventuallyEq (g := fun τ => H₁ τ / c τ) ?_ ?_
       · filter_upwards [hne] with z hz
         simp only [Function.comp_apply] at hz ⊢
         simp [f, hz]
       · exact ((differentiableAt_comp_ofComplex hH₁ τ₀).div (differentiableAt_comp_ofComplex hc τ₀)
-          (by simpa [Function.comp, ofComplex_apply] using hc0))
+          (by simpa [ofComplex_apply] using hc0))
   ·
     by_cases hcz : c τ = 0
-    · simp only [f, hcz, if_true, mul_zero]
+    · simp only [hcz, if_true, mul_zero]
       rw [← h₂ τ, hcz, mul_zero]
     · simp only [f, hcz, if_false]
       rw [← h₁ τ]
@@ -113,13 +118,13 @@ theorem E₄_ne_zero_or_E₆_ne_zero (τ : ℍ) : E₄ τ ≠ 0 ∨ E₆ τ ≠ 
 theorem exists_E₄_ne_zero : ∃ τ : ℍ, E₄ τ ≠ 0 := by
   by_contra h
   push Not at h
-  have : (E₄ : ModularForm 𝒮ℒ 4) = 0 := DFunLike.ext _ _ fun τ => by simpa using h τ
+  have : (E₄ : ModularForm 𝒮ℒ 4) = 0 := DFunLike.ext _ _ fun τ => h τ
   exact EisensteinSeries.E_ne_zero (by norm_num) ⟨2, rfl⟩ this
 
 theorem exists_E₆_ne_zero : ∃ τ : ℍ, E₆ τ ≠ 0 := by
   by_contra h
   push Not at h
-  have : (E₆ : ModularForm 𝒮ℒ 6) = 0 := DFunLike.ext _ _ fun τ => by simpa using h τ
+  have : (E₆ : ModularForm 𝒮ℒ 6) = 0 := DFunLike.ext _ _ fun τ => h τ
   exact EisensteinSeries.E_ne_zero (by norm_num) ⟨3, rfl⟩ this
 
 theorem mem_SL (A : SL(2, ℤ)) : (A : GL (Fin 2) ℝ) ∈ 𝒮ℒ := ⟨A, rfl⟩
@@ -164,7 +169,7 @@ theorem exists_Efun_ne_zero : ∃ τ : ℍ, Efun a b τ ≠ 0 := by
     rcases hprod τ with h0 | h0 <;> simp [h0]
   have := eq_zero_of_mul_eq_zero mdifferentiable_E₆ mdifferentiable_E₄ hmul h₄
   obtain ⟨τ₆, h₆⟩ := exists_E₆_ne_zero
-  exact h₆ (by simpa using congrFun this τ₆)
+  exact h₆ (congrFun this τ₆)
 
 theorem Efun_smul (A : SL(2, ℤ)) (τ : ℍ) :
     Efun a b (A • τ) = denom (A : GL (Fin 2) ℝ) τ ^ ((4 * a + 6 * b : ℕ) : ℤ) * Efun a b τ := by
@@ -193,7 +198,7 @@ theorem tendsto_Efun : Tendsto (Efun a b) atImInfty (𝓝 1) := by
   have h4 := (tendsto_E (by norm_num : 3 ≤ 4) ⟨2, rfl⟩).pow a
   have h6 := (tendsto_E (by norm_num : 3 ≤ 6) ⟨3, rfl⟩).pow b
   have h__af := h4.mul h6
-  simp [Efun] at h__af
+  simp at h__af
   exact h__af
 
 theorem isBoundedAtImInfty_Efun : IsBoundedAtImInfty (Efun a b) :=
@@ -242,7 +247,7 @@ theorem forward (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
     have hfA : IsBoundedAtImInfty ((⇑f : ℍ → ℂ) ∣[k] A) := ModularFormClass.bdd_at_infty_slash f A
     have hEq : ((F ∘ (A • ·)) * Δ ^ m : ℍ → ℂ) = fun τ => ((⇑f : ℍ → ℂ) ∣[k] A) τ * Efun a b τ := by
       funext τ
-      simp only [Pi.mul_apply, Function.comp_apply, Pi.pow_apply]
+      simp only [Pi.mul_apply, Pi.pow_apply]
       exact (slash_mul_Efun hk hf A τ).symm
     rw [hEq]
     exact hfA.mul (isBoundedAtImInfty_Efun a b)
@@ -289,12 +294,12 @@ theorem exists_div_E₄ (h : ∃ G : ℍ → ℂ, MDifferentiable 𝓘(ℂ) 𝓘
   have hmonic : P ^ 3 + ∑ i ∈ Finset.range 3, c i * B ^ (3 - i) * P ^ i = 0 := by
     funext τ
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Pi.add_apply, Pi.mul_apply, Pi.pow_apply,
-      Pi.zero_apply, c, P, B]
+      Pi.zero_apply, c, P]
     simp only [if_true, show (1 : ℕ) ≠ 0 from one_ne_zero, show (2 : ℕ) ≠ 0 from two_ne_zero, if_false,
       Pi.neg_apply, Pi.zero_apply]
     rw [hrel τ]; ring
   obtain ⟨H, hH, hHB⟩ := WLight.exists_mdifferentiable_div_of_monicRel hP hB hB0 hc hmonic
-  exact ⟨H, hH, fun τ => by simpa [P, B] using congrFun hHB τ⟩
+  exact ⟨H, hH, fun τ => by simpa [B] using congrFun hHB τ⟩
 
 include hF in
 
@@ -322,11 +327,11 @@ theorem exists_div_E₆ (h : ∃ G : ℍ → ℂ, MDifferentiable 𝓘(ℂ) 𝓘
   have hmonic : P ^ 2 + ∑ i ∈ Finset.range 2, c i * B ^ (2 - i) * P ^ i = 0 := by
     funext τ
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, Pi.add_apply, Pi.mul_apply, Pi.pow_apply,
-      Pi.zero_apply, c, P, B]
+      Pi.zero_apply, c, P]
     simp only [if_true, show (1 : ℕ) ≠ 0 from one_ne_zero, if_false, Pi.neg_apply, Pi.zero_apply]
     rw [hrel τ]; ring
   obtain ⟨H, hH, hHB⟩ := WLight.exists_mdifferentiable_div_of_monicRel hP hB hB0 hc hmonic
-  exact ⟨H, hH, fun τ => by simpa [P, B] using congrFun hHB τ⟩
+  exact ⟨H, hH, fun τ => by simpa [B] using congrFun hHB τ⟩
 
 include hk hF in
 
@@ -358,7 +363,7 @@ theorem backward
       exact h1.sub hfhol
     have := eq_zero_of_mul_eq_zero hdiff (mdifferentiable_Efun a b) hzero hτ₀
     funext τ
-    exact sub_eq_zero.1 (by simpa using congrFun this τ)
+    exact sub_eq_zero.1 (congrFun this τ)
 
   have hcusp : ∀ A : SL(2, ℤ), IsBoundedAtImInfty (f ∣[k] A) := by
     intro A

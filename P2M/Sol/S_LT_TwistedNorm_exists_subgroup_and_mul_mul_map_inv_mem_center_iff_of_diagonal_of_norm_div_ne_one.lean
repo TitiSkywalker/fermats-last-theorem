@@ -1,7 +1,13 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
 
 set_option autoImplicit false

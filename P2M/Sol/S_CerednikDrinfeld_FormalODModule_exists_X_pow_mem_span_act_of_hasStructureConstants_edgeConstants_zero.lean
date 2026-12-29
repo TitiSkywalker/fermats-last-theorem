@@ -1,24 +1,27 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_comp_of_X_pow_mem_span
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_X_pow_mem_span_comp_of_comp_eq_id
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_hom_map_eq_of_frobenius_eq_verschiebungInt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_comp_of_X_pow_mem_span
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_X_pow_mem_span_comp_of_comp_eq_id
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_hom_map_eq_of_frobenius_eq_verschiebungInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_act_of_hasStructureConstants_edgeConstants_zero
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply
@@ -353,8 +356,8 @@ theorem linearPart_chart_curve (X : FormalODModule p R) (γ : Fin 2 → CartierM
   rw [linearPart_chart _ _ _ (constantCoeff_curve _) (constantCoeff_curve _)]
   ext i k
   fin_cases k
-  · simp [Matrix.transpose_apply, coeff_one_curve]
-  · simp [Matrix.transpose_apply, coeff_one_curve]
+  · simp [coeff_one_curve]
+  · simp [coeff_one_curve]
 
 theorem isUnit_det_linearPart_chart_curve (X : FormalODModule p R) (γ : Fin 2 → CartierModule p X.F)
     (hγ2 : IsUnit (Matrix.of fun i k : Fin 2 => tangent (γ i) k).det) :
@@ -629,7 +632,7 @@ theorem axis_curve (hε : IsUnit (CartierModule.tangent ε 0)) (hγ : CartierMod
     · exact constantCoeff_subst_eq_zero (hsU hHst0) (fun _ => hHst0) heinv0
     ·
       have hX : HasSubst (![(X 0 : MvPowerSeries (Fin 2) R), 0] : Fin 2 → MvPowerSeries (Fin 2) R) :=
-        hasSubst_of_constantCoeff_zero (fun i => by fin_cases i <;> simp [constantCoeff_X])
+        hasSubst_of_constantCoeff_zero (fun i => by fin_cases i <;> simp)
       rw [subst_comp_subst_apply (hsU hHst0) hX]
       have h1 : subst ![(X 0 : MvPowerSeries (Fin 2) R), 0]
           (subst (Sum.elim (embA (curve ε 0) 0) (embA (curve ε 0) 1)) (H.toPowerSeries 0)) = embA (curve ε 0) 0 0 := by
@@ -968,7 +971,7 @@ theorem coeff_subst_axis (f : MvPowerSeries (Fin 2) R) (m : Fin 2 →₀ ℕ) (h
     · simp [hd]
   rw [coeff_subst hasSubst_axis, finsum_eq_single _ m]
   · rw [Finsupp.prod_fintype _ _ (fun i => pow_zero _), Fin.prod_univ_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, hm, pow_zero, mul_one,
+    simp only [Matrix.cons_val_zero, hm, pow_zero, mul_one,
       coeff_X_pow]
     rw [if_pos ((hsingle m hm).trans rfl), smul_eq_mul, mul_one]
   · intro d hd

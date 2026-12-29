@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RegularLocalRingFaithfullyFlatDescent
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RegularLocalRingFaithfullyFlatDescent
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_quotient_span_algebraMap_of_flat_of_isLocalHom_of_ringKrullDim_le_one
 
 set_option autoImplicit false

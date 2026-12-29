@@ -1,19 +1,25 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_AlgebraicCurve_PlaceCompletion
-import Definitions.Def_AlgebraicCurve_TateResidueCurrency
-import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_AlgebraicCurve_PlaceCompletion
+public import Definitions.Def_AlgebraicCurve_TateResidueCurrency
+public import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AlgebraicCurve_tateAgreement_v2
 
@@ -1221,7 +1227,7 @@ theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducib
         : u.adicCompletion)) * (b : u.adicCompletion)
       = (πh : u.adicCompletion)^M := by
     have := congrArg (algebraMap u.adicCompletionIntegers u.adicCompletion) hπheq
-    simp only [map_mul, map_pow] at this
+    simp only [map_mul] at this
     exact this
 
   rw [← hπheqK, mul_assoc, hbfh]
@@ -1982,7 +1988,7 @@ theorem finrankTrace_eq_trace_on_superspace
 
   let π : W →ₗ[K] LinearMap.range φ :=
     { toFun := fun w => ⟨φ (w : V), LinearMap.mem_range_self φ (w : V)⟩
-      map_add' := fun w₁ w₂ => by simp [Subtype.ext_iff]
+      map_add' := fun w₁ w₂ => by simp
       map_smul' := fun c w => by simp [Subtype.ext_iff] }
 
   have hip : i ∘ₗ π = φ.restrict hW := by
@@ -2090,7 +2096,7 @@ theorem range_mulLeft_eq_restrictScalars_span (a : u.adicCompletionIntegers) :
     LinearMap.range (LinearMap.mulLeft K a)
       = (Ideal.span {a} : Ideal u.adicCompletionIntegers).restrictScalars K := by
   ext y
-  simp only [LinearMap.mem_range, LinearMap.mulLeft_apply, Submodule.restrictScalars_mem,
+  simp only [LinearMap.mem_range, Submodule.restrictScalars_mem,
     Ideal.mem_span_singleton]
   exact ⟨fun ⟨x, hx⟩ => ⟨x, hx.symm⟩, fun ⟨x, hx⟩ => ⟨x, hx.symm⟩⟩
 
@@ -2539,8 +2545,7 @@ theorem finiteDimensional_principalPart_pA'_range
       Submodule.subtype_apply, map_sub]
     exact sub_eq_zero.mpr (h.idem_pA' _).symm
   ·
-    simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
-      Submodule.subtype_apply]
+    simp only [LinearMap.comp_apply, LinearMap.sub_apply, Submodule.subtype_apply]
     refine sub_mem ?_ ?_
     · exact lmul_adicIntegers_subset_poleWindow u fh πh M hfhM ⟨a, a.2, rfl⟩
     · refine adicIntegersKSubmod_le_poleWindowKSubmod u πh M ?_
@@ -2689,7 +2694,7 @@ theorem finrankTrace_conj (e : M ≃ₗ[K] N) (φ : M →ₗ[K] M)
 
   have hgf : ((e : M →ₗ[K] N) ∘ₗ φ) ∘ₗ (e.symm : N →ₗ[K] M) = e.conj φ := by
     apply LinearMap.ext; intro x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.conj_apply]
+    simp only [LinearMap.comp_apply, LinearEquiv.conj_apply]
   have hfg : (e.symm : N →ₗ[K] M) ∘ₗ ((e : M →ₗ[K] N) ∘ₗ φ) = φ := by
     apply LinearMap.ext; intro x
     simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
@@ -2886,7 +2891,7 @@ theorem kwF4gRRTate_projectorIndep : KwF4gRRTateProjectorIndep K L := by
       rw [alphaMap_apply, deltaQuotFactor_apply]
     have hT₂v : (T₂ a : u.adicCompletion)
         = gh * (tateProj u - pA') (fh * (a : u.adicCompletion)) := by
-      simp only [T₂, LinearMap.comp_apply, dQ]
+      simp only [T₂, LinearMap.comp_apply]
       rw [alphaMap_apply, mulOnRange_apply, deltaQuotFactor_apply]
     rw [hT₁v, hT₂v]
 
@@ -3863,7 +3868,7 @@ theorem kwHgf_v277_aCoeff_section_lift_mul (v : Place K F)
   have hzero := mp72a103_t2_taylor_coeff_eq_zero_of_depth v S (m + 1)
     (fun i => a * ax i - aax i) key m (Nat.lt_succ_self m)
   have han : aax m = a * ax m := (sub_eq_zero.mp hzero).symm
-  simp only [aCoeff, ← hax_def, ← haax_def]
+  simp only [aCoeff, ← haax_def]
   exact han
 
 end Generic

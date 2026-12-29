@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_contDiffOn_infty_of_differentiableOn_pi
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_contDiffOn_infty_of_differentiableOn_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGroupLaw_exists_localExp_family_of_differentiableOn_of_comm_of_assoc
 
 set_option autoImplicit false
@@ -113,7 +118,7 @@ theorem Φ_mul_ω {u : E} (hu : IsUnit (Φ F u)) : Φ F u * ω F u = 1 :=
 
 theorem Φ_ω_apply {u : E} (hu : IsUnit (Φ F u)) (a : E) : Φ F u (ω F u a) = a := by
   have := congrArg (fun T : E →L[ℂ] E => T a) (Φ_mul_ω hu)
-  simpa using this
+  exact this
 
 theorem ω_zero (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
     (hzero_left : ∀ v ∈ ball (0 : E) ρ, F 0 v = v) : ω F 0 = 1 := by
@@ -268,7 +273,7 @@ theorem DΦ_zero_symm (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
   have heq := (hasFDerivAt_Φ_zero hρ hF2).unique (hasFDerivAt_Φ_zero' hρ hF2 hcomm)
   conv_lhs => rw [heq]
   simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, Ψr_apply, Ψl_apply,
-    ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply]
+    ContinuousLinearMap.inr_apply]
   exact D2_symm hF2 (mem_S (zero_mem_ball hρ) (zero_mem_ball hρ)) _ _
 
 theorem hasFDerivAt_ω_zero (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
@@ -279,7 +284,7 @@ theorem hasFDerivAt_ω_zero (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)
       (-ContinuousLinearMap.mulLeftRight ℂ (E →L[ℂ] E) 1 1) (Φ F 0) := by
     have := hasFDerivAt_ringInverse (𝕜 := ℂ) (1 : (E →L[ℂ] E)ˣ)
     rw [Φ_zero hρ hF2 hzero_left]
-    simpa using this
+    exact this
   exact hinv.comp 0 (hasFDerivAt_Φ_zero hρ hF2)
 
 theorem ω'_zero_symm (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
@@ -520,8 +525,7 @@ theorem hasDerivAt_primitive {w : E → (E →L[ℂ] E)} {w' : E → (E →L[ℂ
     {x : E} (hx : x ∈ ball (0 : E) R) {t : ℝ} (ht : |t| ≤ 1) :
     HasDerivAt (fun s : ℝ => (s : ℂ) • w ((s : ℂ) • x))
       ((t : ℂ) • (w' ((t : ℂ) • x) x) + (1 : ℂ) • w ((t : ℂ) • x)) t := by
-  have hc : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := by
-    simpa using (hasDerivAt_id t).ofReal_comp
+  have hc : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := (hasDerivAt_id t).ofReal_comp
   have hpath : HasDerivAt (fun s : ℝ => (s : ℂ) • x) x t := by
     simpa using hc.smul_const x
   have hwt : HasFDerivAt w ((w' ((t : ℂ) • x)).restrictScalars ℝ) ((t : ℂ) • x) :=
@@ -540,7 +544,7 @@ theorem lineInt'_eq_of_symm {w : E → (E →L[ℂ] E)} {w' : E → (E →L[ℂ]
   have hs := hsymm _ (seg_mem hx ht) a x
   simp only [lineInt', ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
     ContinuousLinearMap.id_apply, ContinuousLinearMap.flip_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.coe_smul', Pi.smul_apply, one_smul, map_smul]
+    Pi.smul_apply, one_smul, map_smul]
   rw [hs, add_comm]
 
 theorem hasFDerivAt_lineInt {w : E → (E →L[ℂ] E)} {w' : E → (E →L[ℂ] (E →L[ℂ] E))}
@@ -837,7 +841,7 @@ theorem hasFDerivAt_LOG_integrand {W : P × E → (E →L[ℂ] E)} {W' : P × E 
   have hpath : HasFDerivAt (fun q' : P × E => ((q'.1, (t : ℂ) • q'.2) : P × E)) (πt t) q := by
     have h := (hasFDerivAt_fst (𝕜 := ℂ) (p := q)).prodMk ((hasFDerivAt_snd (𝕜 := ℂ) (p := q)).const_smul (t : ℂ))
     refine h.congr_fderiv ?_
-    ext q' <;> simp [πt]
+    ext q' <;> simp
   have hc : HasFDerivAt (fun q' : P × E => W (q'.1, (t : ℂ) • q'.2)) ((W' (q.1, (t : ℂ) • q.2)).comp (πt t)) q :=
     HasFDerivAt.comp (f := fun q' : P × E => ((q'.1, (t : ℂ) • q'.2) : P × E)) q (hWd _ (seg_mem_prod hq ht)) hpath
   exact hc.clm_apply (hasFDerivAt_snd (𝕜 := ℂ) (p := q))
@@ -1105,7 +1109,7 @@ theorem coreB1 (hσ : 0 < σ) (hρ : 0 < ρ) (hF3 : ContDiffOn ℂ 2 (F3 F) (N z
       rw [← L'.map_add]; simp
     have hk : L' (0, k) = k := by
       have := congrArg (fun T : E →L[ℂ] E => T k) hL'inr
-      simpa using this
+      exact this
     simp [D, hsplit, hk, add_comm]
   set H := hΛC.toOpenPartialHomeomorph (Lam (ωt F)) hΛD one_ne_zero with hHdef
   have hHcoe : (H : P × E → P × E) = Lam (ωt F) := rfl
@@ -1183,7 +1187,7 @@ theorem coreB1 (hσ : 0 < σ) (hρ : 0 < ρ) (hF3 : ContDiffOn ℂ 2 (F3 F) (N z
     intro q hq
     have hcd : ContDiffAt ℂ 1 H.symm q := by
       have := (hT₀ q.1 hq.1 q.2 hq.2).2.2.1
-      simpa using this
+      exact this
     exact ((hcd.differentiableAt (by simp)).snd).differentiableWithinAt
   ·
     refine ((hLOG.differentiableOn one_ne_zero).mono ?_).congr (fun q hq => rfl)
@@ -1208,12 +1212,12 @@ theorem coreB1 (hσ : 0 < σ) (hρ : 0 < ρ) (hF3 : ContDiffOn ℂ 2 (F3 F) (N z
       have := hlogfib z hzR 0 (mem_ball_self hRp)
       rw [ω_zero hρ (hfib z (ball_subset_ball hRσ hzR)) (hzero_left z (ball_subset_ball hRσ hzR)),
         ContinuousLinearMap.one_def] at this
-      simpa using this
+      exact this
     have hfg : ∀ᶠ y in 𝓝 (0 : E), LOG (ωt F) (z, (H.symm (z, y)).2) = y := by
       filter_upwards [ball_mem_nhds (0 : E) hrp] with y hy
       exact K2 z y (hT₀ z hz y hy).1
     have := HasFDerivAt.of_local_left_inverse hg hf hfg
-    simpa using this
+    exact this
   ·
     intro y hy y' hy' h
     have h1 := K2 z y (hT₀ z hz y hy).1

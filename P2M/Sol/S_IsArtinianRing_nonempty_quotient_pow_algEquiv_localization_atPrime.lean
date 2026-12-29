@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsArtinianRing_nonempty_quotient_pow_algEquiv_localization_atPrime
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem main (A : Type*) [CommRing A] [IsArtinianRing A] (𝔫 : Ideal A) [h𝔫
           exact ⟨hJ𝔫, hJ.2⟩
       have hmem : s * a ∈ Ideal.jacobson (⊥ : Ideal A) ^ N := hall (Ideal.mul_mem_mul hs ha)
       rw [hN, Ideal.mem_bot] at hmem
-      simpa using hmem
+      exact hmem
   exact ⟨(Ideal.quotientEquivAlgOfEq A hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hf)⟩
 
 end Ws23.CB4b

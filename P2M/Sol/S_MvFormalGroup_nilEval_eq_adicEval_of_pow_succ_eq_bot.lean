@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {N :
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx N
     rw [hN] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f N, fun m => by
     by_cases hm : m ≤ N
     · exact hf hm
@@ -45,7 +51,7 @@ theorem prod_pow_eq_zero_of_not_le {C : Type*} [CommRing C] {σ : Type*} [Finite
   classical
   simp only [Finsupp.le_def, not_forall, not_le] at hd
   obtain ⟨i, hi⟩ := hd
-  have hi' : n < d i := by simpa using hi
+  have hi' : n < d i := hi
   have hmem : i ∈ d.support := by
     rw [Finsupp.mem_support_iff]; omega
   rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ hmem, pow_eq_zero_of_mem hJ (hs i) hi', zero_mul]

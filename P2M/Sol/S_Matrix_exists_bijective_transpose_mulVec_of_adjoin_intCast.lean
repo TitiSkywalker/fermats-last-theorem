@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_bijective_transpose_mulVec_of_adjoin_intCast
 
 set_option autoImplicit false
@@ -254,9 +260,9 @@ theorem soc_line (hd : 0 < d)
     simpa using this.symm
   refine ⟨cy / cx, ?_⟩
   have ex : (x : 𝒜) = cx • (s : 𝒜) := by
-    have := congrArg Subtype.val hcx; simpa using this.symm
+    have := congrArg Subtype.val hcx; exact this.symm
   have ey : (y : 𝒜) = cy • (s : 𝒜) := by
-    have := congrArg Subtype.val hcy; simpa using this.symm
+    have := congrArg Subtype.val hcy; exact this.symm
   rw [ex, ey, smul_smul, div_mul_cancel₀ _ hcx0]
 
 include hv in
@@ -368,7 +374,7 @@ theorem eq_sum_of_mem_Tℚ (x : Tℚ N) :
       ∑ k, (c N).repr x k • ((c N k : Tℚ N) : Matrix (Fin n) (Fin n) ℚ) := by
   have h := congrArg (Submodule.subtype (Tℚ N)) ((c N).sum_repr x).symm
   rw [map_sum] at h
-  simpa using h
+  exact h
 
 theorem map_mem_span_cK (K : Type*) [Field K] [CharZero K] (x : Tℚ N) :
     (x : Matrix (Fin n) (Fin n) ℚ).map (algebraMap ℚ K) ∈ Submodule.span K (Set.range (cK N K)) := by
@@ -386,7 +392,7 @@ theorem exists_of_mem_closure (K : Type*) [Field K] [CharZero K] {x : Matrix (Fi
   have himg : ((algebraMap ℚ K).mapMatrix : Matrix (Fin n) (Fin n) ℚ →+* Matrix (Fin n) (Fin n) K) ''
       Set.range (NK N ℚ) = Set.range (NK N K) := by
     ext z
-    simp only [Set.mem_image, Set.mem_range, RingHom.mapMatrix_apply]
+    simp only [Set.mem_image, RingHom.mapMatrix_apply]
     constructor
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, (NK_map N K i).symm⟩
     · rintro ⟨i, rfl⟩; exact ⟨_, ⟨i, rfl⟩, NK_map N K i⟩
@@ -404,7 +410,7 @@ theorem map_mem_closure (K : Type*) [Field K] [CharZero K] {y : Matrix (Fin n) (
   have himg : ((algebraMap ℚ K).mapMatrix : Matrix (Fin n) (Fin n) ℚ →+* Matrix (Fin n) (Fin n) K) ''
       Set.range (NK N ℚ) = Set.range (NK N K) := by
     ext z
-    simp only [Set.mem_image, Set.mem_range, RingHom.mapMatrix_apply]
+    simp only [Set.mem_range, RingHom.mapMatrix_apply]
     constructor
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, (NK_map N K i).symm⟩
     · rintro ⟨i, rfl⟩; exact ⟨_, ⟨i, rfl⟩, NK_map N K i⟩
@@ -532,7 +538,7 @@ theorem span_cols_Φ_eq_top (K : Type*) [Field K] [CharZero K] (w : Fin d → Fi
   apply Submodule.span_le.mpr
   rintro _ ⟨⟨u, a⟩, rfl⟩
   have hmem := toSubmodule_AK_le N K u.2
-  simp only [SetLike.mem_coe]
+  simp only
   refine Submodule.span_induction
     (p := fun x _ => x *ᵥ w a ∈ Submodule.span K (Set.range (Φ N hn K w).col)) ?_ ?_ ?_ ?_ hmem
   · rintro _ ⟨k, rfl⟩
@@ -681,7 +687,7 @@ theorem image_transpose_range (K : Type*) [CommRing K] :
     Matrix.transpose '' (Set.range fun i => (M i).map (Int.cast : ℤ → K)) =
       Set.range fun i => ((M i)ᵀ).map (Int.cast : ℤ → K) := by
   ext x
-  simp only [Set.mem_image, Set.mem_range]
+  simp only [Set.mem_range]
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, Matrix.transpose_map⟩
   · rintro ⟨i, rfl⟩; exact ⟨_, ⟨i, rfl⟩, Matrix.transpose_map.symm⟩

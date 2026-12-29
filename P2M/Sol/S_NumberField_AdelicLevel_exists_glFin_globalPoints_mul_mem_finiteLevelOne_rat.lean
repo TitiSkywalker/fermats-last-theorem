@@ -1,9 +1,12 @@
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_finiteIntegralGL2_rat
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_finiteIntegralGL2_rat
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
+public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_exists_glFin_globalPoints_mul_mem_finiteLevelOne_rat
 attribute [-simp] AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe
 
@@ -207,7 +210,7 @@ theorem exists_map_mul_mem_finiteLevelOne {N : Ideal (𝓞 ℚ)} (hN : N ≠ ⊥
     refine mem_span_singleton_of_algebraMap_mem_idealBall (K := ℚ) hn0 ?_
     have himage : algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) (algebraMap (𝓞 ℚ) ℚ (c₀ * p₀ + d₀ * q₀ - 1))
         = intAdele c₀ * intAdele p₀ + intAdele d₀ * intAdele q₀ - 1 := by
-      simp only [intAdele, map_add, map_sub, map_mul, map_one]
+      simp only [map_add, map_sub, map_mul, map_one]
     rw [himage]
 
     have halg : intAdele c₀ * intAdele p₀ + intAdele d₀ * intAdele q₀ - 1
@@ -351,7 +354,7 @@ theorem exists_map_mul_mem_finiteLevelOne {N : Ideal (𝓞 ℚ)} (hN : N ≠ ⊥
         (mul_mem_idealBall_left hBint hsA))
     · rw [hMi, Matrix.mul_apply, Fin.sum_univ_two, hSAi01, hSAi11, ← hA, ← hB]
       have hone : intAdele a₀ * intAdele s₀ + intAdele b₀ * intAdele t₀ = 1 := by
-        simp only [intAdele, ← map_mul, ← map_add, hab₀, map_one]
+        simp only [← map_mul, ← map_add, hab₀, map_one]
       have h1 : A * intAdele a₀ + B * intAdele b₀ - 1
           = intAdele a₀ * (A - intAdele s₀) + intAdele b₀ * (B - intAdele t₀)
             + (intAdele a₀ * intAdele s₀ + intAdele b₀ * intAdele t₀ - 1) := by

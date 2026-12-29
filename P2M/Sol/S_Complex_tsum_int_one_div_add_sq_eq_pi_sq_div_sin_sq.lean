@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_tsum_int_one_div_add_sq_eq_pi_sq_div_sin_sq
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ lemma hasDerivAt_cot_sub {w : ℂ} (hw : w ∈ integerComplement) :
   have hq := (hc.div hsd hs).const_mul (π : ℂ)
   have hi : HasDerivAt (fun x : ℂ => 1 / x) (-(1 : ℂ) / w ^ 2) w := by
     have := (hasDerivAt_id w).inv hw0
-    simp [one_div] at this ⊢
+    simp at this ⊢
     exact this
   have h := hq.sub hi
   have hfun : (fun x : ℂ => π * cot (π * x) - 1 / x)
@@ -219,7 +225,7 @@ theorem main (z : ℂ) (hz : z ∈ integerComplement) :
   have htot : HasSum f ((∑' n : ℕ, f ((n : ℤ) + 1)) + f 0 + ∑' n : ℕ, f (-((n : ℤ) + 1))) :=
     hA.hasSum.of_add_one_of_neg_add_one hB.hasSum
   rw [htot.tsum_eq, add_right_comm, hAB]
-  simp only [hf, Int.cast_zero, add_zero]
+  simp only [hf, add_zero]
   ring
 
 end EIS2K2

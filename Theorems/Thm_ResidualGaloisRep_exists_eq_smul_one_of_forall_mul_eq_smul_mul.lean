@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_exists_eq_smul_one_of_forall_mul_eq_smul_mul
+module
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_exists_eq_smul_one_of_forall_mul_eq_smul_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

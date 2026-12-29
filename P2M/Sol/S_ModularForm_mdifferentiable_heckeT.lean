@@ -1,11 +1,17 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_mdifferentiable_heckeT
 
 set_option autoImplicit false

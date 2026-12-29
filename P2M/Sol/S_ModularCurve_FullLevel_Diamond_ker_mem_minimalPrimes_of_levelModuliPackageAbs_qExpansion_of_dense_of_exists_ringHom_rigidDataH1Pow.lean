@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_ker_mem_minimalPrimes_of_levelModuliPackageAbs_qExpansion_of_dense_of_exists_ringHom_rigidDataH1Pow
 
 set_option autoImplicit false
@@ -148,11 +150,11 @@ theorem solution
 
     obtain ⟨a, b, hb, hab⟩ := hdense j
     have hb' : κ b ≠ 0 := by
-      rw [hκapp]; exact fun h => hb (Subtype.ext (by simpa using h))
+      rw [hκapp]; exact fun h => hb (Subtype.ext (h))
     have hjκ : ModularCurve.coeffEmb L ModularCurve.jq = κ a * (κ b)⁻¹ := by
       rw [← hj, eq_mul_inv_iff_mul_eq₀ hb', hκapp, hκapp]
       have := congrArg (fun z : ↥K => (z : LaurentSeries L)) hab
-      simpa using this
+      exact this
     exact transcendental_coeffEmb_jq L (hjκ ▸ (halgκ a).mul (halgκ b).inv)
 
   have hcomap : (RingHom.ker ι.toRingHom).comap (algebraMap (↥R0) P₀.B₀) = ⊥ := by

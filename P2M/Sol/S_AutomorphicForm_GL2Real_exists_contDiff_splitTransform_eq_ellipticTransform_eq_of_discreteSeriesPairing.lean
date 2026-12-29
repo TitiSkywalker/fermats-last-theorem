@@ -1,13 +1,18 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Real_contDiff_splitTransform_entrySlice
-import Theorems.Thm_AutomorphicForm_GL2Real_ellipticTransform_entrySlice_continuousOn_and_exists_norm_le_mul_abs_sin
-import Theorems.Thm_AutomorphicForm_GL2Real_contDiff_integral_ellipticTransform_entrySlice_mul_chebyshevU
-import Theorems.Thm_Polynomial_Chebyshev_eq_zero_on_Ioo_of_forall_intervalIntegral_mul_U_eq_zero
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_one_splitTransform_eq
-import Theorems.Thm_AutomorphicForm_GL2Real_discreteSeriesPairing_entrySlice_eq_zero_of_weight
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_intervalIntegral_ellipticTransform_mul_chebyshevU_eq_of_le_weight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_contDiff_splitTransform_entrySlice
+public import Theorems.Thm_AutomorphicForm_GL2Real_ellipticTransform_entrySlice_continuousOn_and_exists_norm_le_mul_abs_sin
+public import Theorems.Thm_AutomorphicForm_GL2Real_contDiff_integral_ellipticTransform_entrySlice_mul_chebyshevU
+public import Theorems.Thm_Polynomial_Chebyshev_eq_zero_on_Ioo_of_forall_intervalIntegral_mul_U_eq_zero
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_one_splitTransform_eq
+public import Theorems.Thm_AutomorphicForm_GL2Real_discreteSeriesPairing_entrySlice_eq_zero_of_weight
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_intervalIntegral_ellipticTransform_mul_chebyshevU_eq_of_le_weight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_contDiff_splitTransform_eq_ellipticTransform_eq_of_discreteSeriesPairing
 
 set_option autoImplicit false
@@ -67,8 +72,8 @@ private lemma rotationMatrix_inv (θ : ℝ) :
       !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ] := by
   apply Matrix.inv_eq_right_inv
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
-    nlinarith [Real.cos_sq_add_sin_sq θ]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;>
+    linarith [Real.cos_sq_add_sin_sq θ]
 
 private lemma det_of_conjEntries (θ a₁ a₂ u : ℝ) : Matrix.det (Matrix.of (conjEntries θ a₁ a₂ u)) = a₁ * a₂ := by
   rw [Matrix.det_fin_two]
@@ -98,7 +103,7 @@ private lemma abs_le_of_norm_conjEntries_le {θ a₁ a₂ u R : ℝ} (h : ‖con
   have h10 := hsq 1 0
   have h11 := hsq 1 1
   refine ⟨abs_le_of_sq_le_sq ?_ (by linarith), abs_le_of_sq_le_sq ?_ (by linarith),
-    abs_le_of_sq_le_sq ?_ (by linarith)⟩ <;> nlinarith [sq_nonneg a₁, sq_nonneg a₂, sq_nonneg u]
+    abs_le_of_sq_le_sq ?_ (by linarith)⟩ <;> linarith [sq_nonneg a₁, sq_nonneg a₂, sq_nonneg u]
 
 private lemma conjEntries_eq_of_symm_coe (θ a₁ a₂ u : ℝ) (h : a₁ * a₂ ≠ 0) :
     Matrix.of.symm ((rotation θ * upperTriangular a₁ a₂ u h * (rotation θ)⁻¹ : GL (Fin 2) ℝ) :
@@ -349,7 +354,7 @@ private theorem conjugate_eq_conjMat (r θ x y : ℝ) (hr : 0 < r) (hy : 0 < y) 
     have hy0 : y ≠ 0 := hy.ne'
     rw [hg, hγ]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [conjMat, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring1
+    fin_cases i <;> fin_cases j <;> simp [conjMat, Matrix.mul_apply] <;> field_simp <;> ring1
   exact (Units.isUnit (upperHalfPlaneElt x y hy)).mul_left_injective (h1.trans h2.symm)
 
 private noncomputable def ellipticKernel {P : Type} (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (p : P)
@@ -502,14 +507,14 @@ private theorem kernel_support_box {P : Type} [NormedAddCommGroup P] (Φ : (Fin 
   have hu0 : 0 ≤ B / m := (div_pos hBpos hm).le
   have hyB : y ≤ B / m := by
     rw [le_div_iff₀ hm]
-    have h5 : y * m * y ≤ B * y := by nlinarith [mul_nonneg hm.le (sq_nonneg x)]
+    have h5 : y * m * y ≤ B * y := by linarith [mul_nonneg hm.le (sq_nonneg x)]
     exact le_of_mul_le_mul_right h5 hy
   refine ⟨?_, hyB, ?_⟩
   · rw [div_le_iff₀ hBpos]
-    nlinarith
+    linarith
   · have hx1 : x ^ 2 ≤ B / m * y := by
       rw [div_mul_eq_mul_div, le_div_iff₀ hm]
-      nlinarith [mul_nonneg hm.le (sq_nonneg y)]
+      linarith [mul_nonneg hm.le (sq_nonneg y)]
     have hx2 : x ^ 2 ≤ (B / m) ^ 2 :=
       calc x ^ 2 ≤ B / m * y := hx1
         _ ≤ B / m * (B / m) := mul_le_mul_of_nonneg_left hyB hu0
@@ -693,18 +698,18 @@ private theorem wt_rotM_mul (c s : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) :
 
 private theorem wt_mul_rotM (c s : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     wt (M * rotM c s) = (⟨c, s⟩ : ℂ) * wt M := by
-  apply Complex.ext <;> simp [wt, rotM, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  apply Complex.ext <;> simp [wt, rotM, Matrix.mul_apply] <;> ring
 
 private theorem nsq_rotM_mul (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     nsq (rotM c s * M) = nsq M := by
   simp only [nsq, rotM, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   linear_combination (M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2) * h
 
 private theorem nsq_mul_rotM (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     nsq (M * rotM c s) = nsq M := by
   simp only [nsq, rotM, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   linear_combination (M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2) * h
 
 private def core (φ : ℝ → ℝ) (k : ℕ) (M : Matrix (Fin 2) (Fin 2) ℝ) : ℂ :=
@@ -756,7 +761,7 @@ private theorem member_neg (ψ φ : ℝ → ℝ) (k : ℕ) (M : Matrix (Fin 2) (
     rw [Matrix.det_fin_two, Matrix.det_fin_two]; simp only [Matrix.neg_apply]; ring
   have hn : nsq (-M) = nsq M := by simp only [nsq, Matrix.neg_apply]; ring
   have hw : wt (-M) = -wt M := by
-    apply Complex.ext <;> simp [wt, Matrix.neg_apply] <;> ring
+    apply Complex.ext <;> simp [wt] <;> ring
   rw [member, member, core, core, hd, hn, hw, neg_pow]
   ring
 
@@ -764,9 +769,9 @@ private theorem core_smul (φ : ℝ → ℝ) (k : ℕ) {r : ℝ} (hr : r ≠ 0) 
     core φ k (r • M) = (r : ℂ) ^ k * core φ k M := by
   have hd : Matrix.det (r • M) = r ^ 2 * Matrix.det M := by
     rw [Matrix.det_fin_two, Matrix.det_fin_two]; simp only [Matrix.smul_apply, smul_eq_mul]; ring
-  have hn : nsq (r • M) = r ^ 2 * nsq M := by simp only [nsq, Matrix.smul_apply, smul_eq_mul]; ring
+  have hn : nsq (r • M) = r ^ 2 * nsq M := by simp only [nsq, Matrix.smul_apply]; ring
   have hw : wt (r • M) = (r : ℂ) * wt M := by
-    apply Complex.ext <;> simp [wt, Matrix.smul_apply, smul_eq_mul] <;> ring
+    apply Complex.ext <;> simp [wt, smul_eq_mul] <;> ring
   have hq : (nsq (r • M) - 2 * Matrix.det (r • M)) / Matrix.det (r • M) =
       (nsq M - 2 * Matrix.det M) / Matrix.det M := by
     rw [hd, hn, show r ^ 2 * nsq M - 2 * (r ^ 2 * Matrix.det M) = r ^ 2 * (nsq M - 2 * Matrix.det M) by ring]
@@ -826,7 +831,7 @@ private theorem re_pow_ge_of_abs_im_le (a b : ℝ) (ha : 0 < a) (k : ℕ)
     pow_le_pow_left₀ (add_nonneg ha.le (abs_nonneg b)) (by linarith) k
   have h2 : (k + 1) * |b| ≤ a / 2 ^ (k + 3) := by
     rw [le_div_iff₀ (by positivity)]
-    nlinarith [hb']
+    linarith [hb']
   have herr : (k + 1) * |b| * (a + |b|) ^ k ≤ a ^ (k + 1) / 8 := by
     calc (k + 1) * |b| * (a + |b|) ^ k ≤ (a / 2 ^ (k + 3)) * (2 * a) ^ k :=
           mul_le_mul h2 h1 (pow_nonneg (add_nonneg ha.le (abs_nonneg b)) k) (by positivity)
@@ -939,7 +944,7 @@ private theorem detE_mem_of_memberE_ne_zero {ψ φ : ℝ → ℝ} {δ Δ ε : �
   rw [div_lt_iff₀ hpos] at h3
   refine ⟨h1, h2, ?_⟩
   have hε : ε * detE M ≤ ε * Δ := mul_le_mul_of_nonneg_left h2.le hP.hε.le
-  nlinarith
+  linarith
 
 private theorem hasCompactSupport_memberE {ψ φ : ℝ → ℝ} {δ Δ ε : ℝ} (hP : Profiles ψ φ δ Δ ε) (k : ℕ) :
     HasCompactSupport (memberE ψ φ k) := by
@@ -954,10 +959,10 @@ private theorem hasCompactSupport_memberE {ψ φ : ℝ → ℝ} {δ Δ ε : ℝ}
   intro j
   rw [Real.norm_eq_abs]
   apply Real.abs_le_sqrt
-  have h00 : M 0 0 ^ 2 ≤ nsqE M := by unfold nsqE; nlinarith [sq_nonneg (M 0 1), sq_nonneg (M 1 0), sq_nonneg (M 1 1)]
-  have h01 : M 0 1 ^ 2 ≤ nsqE M := by unfold nsqE; nlinarith [sq_nonneg (M 0 0), sq_nonneg (M 1 0), sq_nonneg (M 1 1)]
-  have h10 : M 1 0 ^ 2 ≤ nsqE M := by unfold nsqE; nlinarith [sq_nonneg (M 0 0), sq_nonneg (M 0 1), sq_nonneg (M 1 1)]
-  have h11 : M 1 1 ^ 2 ≤ nsqE M := by unfold nsqE; nlinarith [sq_nonneg (M 0 0), sq_nonneg (M 0 1), sq_nonneg (M 1 0)]
+  have h00 : M 0 0 ^ 2 ≤ nsqE M := by unfold nsqE; linarith [sq_nonneg (M 0 1), sq_nonneg (M 1 0), sq_nonneg (M 1 1)]
+  have h01 : M 0 1 ^ 2 ≤ nsqE M := by unfold nsqE; linarith [sq_nonneg (M 0 0), sq_nonneg (M 1 0), sq_nonneg (M 1 1)]
+  have h10 : M 1 0 ^ 2 ≤ nsqE M := by unfold nsqE; linarith [sq_nonneg (M 0 0), sq_nonneg (M 0 1), sq_nonneg (M 1 1)]
+  have h11 : M 1 1 ^ 2 ≤ nsqE M := by unfold nsqE; linarith [sq_nonneg (M 0 0), sq_nonneg (M 0 1), sq_nonneg (M 1 0)]
   have hij : M i j ^ 2 ≤ nsqE M := by
     fin_cases i <;> fin_cases j <;> first | exact h00 | exact h01 | exact h10 | exact h11
   linarith
@@ -978,7 +983,7 @@ private theorem coe_rotation (θ : ℝ) :
 private theorem rotM_mul_rotM_neg (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : rotM c s * rotM c (-s) = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rotM, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination h
+    simp [rotM, Matrix.mul_apply] <;> first | ring1 | linear_combination h
 
 private theorem coe_rotation_inv (θ : ℝ) :
     (((rotation θ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = rotM (Real.cos θ) (-Real.sin θ) := by
@@ -991,10 +996,10 @@ private theorem coe_upperTriangular (a₁ a₂ u : ℝ) (h : a₁ * a₂ ≠ 0) 
 private theorem member_triangular (ψ φ : ℝ → ℝ) (k : ℕ) (a₁ a₂ u : ℝ) :
     member ψ φ k !![a₁, u; 0, a₂] =
       (ψ (a₁ * a₂) : ℂ) * ((φ (((a₁ - a₂) ^ 2 + u ^ 2) / (a₁ * a₂)) : ℂ) * (⟨a₁ + a₂, u⟩ : ℂ) ^ k) := by
-  have hd : Matrix.det !![a₁, u; 0, a₂] = a₁ * a₂ := by simp [Matrix.det_fin_two_of]
+  have hd : Matrix.det !![a₁, u; 0, a₂] = a₁ * a₂ := by simp
   have hn : nsq !![a₁, u; 0, a₂] = a₁ ^ 2 + u ^ 2 + 0 ^ 2 + a₂ ^ 2 := by
     simp only [nsq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one]
+      Matrix.cons_val_fin_one]
   have hw : wt !![a₁, u; 0, a₂] = ⟨a₁ + a₂, u⟩ := by
     apply Complex.ext <;> simp [wt]
   rw [member, core, hd, hn, hw,
@@ -1006,7 +1011,7 @@ private theorem member_conj_rotation (ψ φ : ℝ → ℝ) (k : ℕ) (θ : ℝ) 
   have hc' : Real.cos θ ^ 2 + (-Real.sin θ) ^ 2 = 1 := by rw [neg_sq]; exact hc
   have h1 : (⟨Real.cos θ, -Real.sin θ⟩ : ℂ) * ⟨Real.cos θ, Real.sin θ⟩ = 1 := by
     apply Complex.ext
-    · simp; nlinarith [hc]
+    · simp; linarith [hc]
     · simp; ring
   rw [member_mul_rotM ψ φ k _ _ hc', member_rotM_mul ψ φ k _ _ hc, ← mul_assoc, ← mul_pow, h1, one_pow,
     one_mul]
@@ -1336,7 +1341,7 @@ private theorem mk_eq_add_mul_I (a b : ℝ) : (⟨a, b⟩ : ℂ) = (a : ℂ) + (
 private theorem fibreIntegrand_eq_form (φ : ℝ → ℝ) (k : ℕ) (t v : ℝ) :
     fibreIntegrand φ k t v =
       ((φ (4 * Real.sinh t ^ 2 + v ^ 2) : ℝ) : ℂ) * (((2 * Real.cosh t : ℝ) : ℂ) + (v : ℂ) * Complex.I) ^ k := by
-  simp only [fibreIntegrand, mk_eq_add_mul_I, Complex.ofReal_mul, Complex.ofReal_ofNat]
+  simp only [fibreIntegrand, mk_eq_add_mul_I, Complex.ofReal_mul]
 
 private theorem continuous_fibreIntegrand_left (φ : ℝ → ℝ) (hφ : Continuous φ) (k : ℕ) (v : ℝ) :
     Continuous fun t : ℝ => fibreIntegrand φ k t v := by
@@ -1383,7 +1388,7 @@ private theorem exists_bound (φ : ℝ → ℝ) (hφ : Continuous φ) (k : ℕ) 
     exact Set.indicator_nonneg (fun _ _ => hK0) v
   · rw [not_le] at hwin
     have hsinh : 0 ≤ 4 * Real.sinh t ^ 2 := by positivity
-    have hv2 : v ^ 2 ≤ ε' := by nlinarith
+    have hv2 : v ^ 2 ≤ ε' := by linarith
     have hvs : |v| ≤ s := Real.abs_le_sqrt hv2
     have hmem : v ∈ Set.Icc (-s) s := abs_le.mp hvs
     rw [Set.indicator_of_mem hmem]
@@ -1454,7 +1459,7 @@ private theorem hasCompactSupport_fibreFun (φ : ℝ → ℝ) (k : ℕ) (hφ : C
       _ ≤ |Real.sinh t| ^ 2 := by gcongr
       _ = Real.sinh t ^ 2 := sq_abs _
   have hmax : ε ≤ max ε 0 := le_max_left _ _
-  nlinarith
+  linarith
 
 private theorem re_fibreIntegrand_ge (φ : ℝ → ℝ) (m : ℕ) (hφ0 : ∀ x, 0 ≤ φ x) {ε : ℝ}
     (hε : ε ≤ (1 / (2 ^ (m + 1 + 1) * (m + 1 : ℕ))) ^ 2) (hφε : ∀ x, ε ≤ x → φ x = 0) (t v : ℝ) :
@@ -1478,7 +1483,7 @@ private theorem re_fibreIntegrand_ge (φ : ℝ → ℝ) (m : ℕ) (hφ0 : ∀ x,
       have hX' : (0 : ℝ) < 2 ^ (m + 1 + 1) * ((m : ℝ) + 1) := by positivity
       rw [h3, div_le_div_iff₀ hX (by positivity)]
       push_cast
-      nlinarith [mul_nonneg hX'.le (sub_nonneg.mpr hc), hX']
+      linarith [mul_nonneg hX'.le (sub_nonneg.mpr hc), hX']
     have hre := re_pow_ge_of_abs_im_le (2 * Real.cosh t) v ha m (hv.trans hrad)
     have hφv : 0 ≤ φ (4 * Real.sinh t ^ 2 + v ^ 2) := hφ0 _
     rw [fibreIntegrand, Complex.re_ofReal_mul]
@@ -1766,7 +1771,7 @@ private theorem inv_mulVec_eq_zero_of_lt_two (N : ℕ) (e : ℕ → ℕ → ℂ)
     simp only [padMatrix]
     rw [if_neg (fun h => absurd h.1 (not_le.mpr hk))]
   rw [hc k hk] at h1
-  simp only [hrow, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h1
+  simp only [hrow, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ] at h1
   exact h1
 
 private theorem pairingE_member {ψ : ℝ → ℝ} {φs : ℕ → ℝ → ℝ} {δ Δ : ℝ} {εs : ℕ → ℝ}
@@ -2153,11 +2158,10 @@ private theorem apply_mul_coe_eq {P : Type} [TopologicalSpace P] (m : ℤ) (Φ :
         Matrix (Fin 2) (Fin 2) ℝ) = Matrix.of M := rfl
     constructor
     · have h := htype p 1 k (Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of M) hdet)
-      simp only [entrySlice, OneMemClass.coe_one, one_mul, Units.val_mul, hgM, _root_.map_one, Units.val_one,
-        Equiv.symm_apply_apply] at h
+      simp only [entrySlice, OneMemClass.coe_one, one_mul, Units.val_mul, hgM, _root_.map_one, Units.val_one] at h
       exact h
     · have h := htype p k 1 (Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of M) hdet)
-      simp only [entrySlice, OneMemClass.coe_one, mul_one, Units.val_mul, hgM, _root_.map_one, Units.val_one,
+      simp only [OneMemClass.coe_one, mul_one, Units.val_mul, hgM, _root_.map_one, Units.val_one,
         Equiv.symm_apply_apply] at h
       exact h
 
@@ -2169,7 +2173,7 @@ private theorem finiteDimensional_span_range_of_mem_span {V : Type*} [AddCommGro
 
 private lemma re_integral {f : ℝ → ℂ} (hf : Integrable f) : (∫ t, f t).re = ∫ t, (f t).re := by
   have h := integral_re hf
-  simpa using h.symm
+  exact h.symm
 
 private theorem re_kernel_integral_pos (h : ℝ → ℂ) (hh : Continuous h) (hhc : HasCompactSupport h)
     (hre : ∀ t, 0 ≤ (h t).re) (h0 : 0 < (h 0).re) (κ : ℝ) (hκ : 0 < κ) (k : ℕ) (hk : 1 ≤ k) :
@@ -2221,7 +2225,7 @@ private theorem re_kernel_integral_pos (h : ℝ → ℂ) (hh : Continuous h) (hh
     ring
   rw [hsum, hA, hB]
   have hπ := Real.pi_pos
-  nlinarith [mul_nonneg hκ.le hA₀, mul_pos (mul_pos two_pos hπ) hB₀]
+  linarith [mul_nonneg hκ.le hA₀, mul_pos (mul_pos two_pos hπ) hB₀]
 
 private theorem entryFun_diag_ne_zero (φs : ℕ → ℝ → ℝ) (εs : ℕ → ℝ) (k : ℕ) (hk : 2 ≤ k)
     (hφ : Continuous (φs k)) (hφ0 : ∀ x, 0 ≤ φs k x) (hε : εs k ≤ (1 / (2 ^ (k + 1) * k)) ^ 2)
@@ -2316,7 +2320,7 @@ private theorem translate_mem_span {P : Type} {N : ℕ} (L₀ L₁ : (Fin 2 → 
         (cg i • (fun q : (Fin 2 → Fin 2 → ℝ) × P => X i (Matrix.det (Matrix.of q.1), q.2) * g i q.1) -
           cJ i • fun q : (Fin 2 → Fin 2 → ℝ) × P => X i (Matrix.det (Matrix.of q.1), q.2) * J i q.1) := by
     funext ⟨M, p⟩
-    simp only [hF, hτ, h₀, h₁, hg, hJ, Pi.add_apply, Pi.smul_apply, Finset.sum_apply, Pi.sub_apply, smul_eq_mul]
+    simp only [hF, hτ, h₀, h₁, hg, hJ, Pi.add_apply, Pi.smul_apply, Finset.sum_apply, Pi.sub_apply]
     congr 1
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [hfun]
@@ -2441,7 +2445,7 @@ private theorem witness_eq {P : Type} (L₀ L₁ : (Fin 2 → Fin 2 → ℝ) × 
     (N : ℕ) (T : ℕ → ℝ × P → ℂ) :
     witness L₀ L₁ ψ φs N T = L₀ + L₁ + ∑ k : Fin (N + 1), corrFam ψ φs N T k := by
   funext q
-  simp only [witness, corrFam, adjuster, unitFamily, Pi.add_apply, Finset.sum_apply]
+  simp only [witness, corrFam, adjuster, Pi.add_apply, Finset.sum_apply]
 
 private structure Pieces {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (L₀ L₁ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (ψ : ℝ → ℝ) (φs : ℕ → ℝ → ℝ) (δ Δ : ℝ) (εs : ℕ → ℝ) (N : ℕ)
@@ -2465,7 +2469,7 @@ private theorem targetVec_eq_zero {P : Type} [NormedAddCommGroup P] [NormedSpace
     {T : ℕ → ℝ × P → ℂ} {r₀ r₁ : ℝ} (hW : Pieces L₀ L₁ ψ φs δ Δ εs N T r₀ r₁) {r : ℝ} (hr : r ≤ r₀ ∨ r₁ ≤ r)
     (p : P) : targetVec N T (r, p) = 0 := by
   funext j
-  simp only [targetVec, Pi.zero_apply]
+  simp only [targetVec]
   split_ifs with hj
   · exact hW.hT0 j hj (Nat.lt_succ_iff.mp j.isLt) r p hr
   · rfl
@@ -3285,16 +3289,14 @@ private theorem contDiff_coefTarget {P : Type} [NormedAddCommGroup P] [NormedSpa
       ∫ θ in (0 : ℝ)..Real.pi, E (q.1, θ, q.2) * (((Chebyshev.U ℝ (j : ℤ)).eval (Real.cos θ) : ℝ) : ℂ))
     (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : HasCompactSupport Φ)
     (hΦinv : tsupport Φ ⊆ {q | IsUnit (Matrix.det (Matrix.of q.1))}) (k : ℕ) (hk : 2 ≤ k) :
-    ContDiff ℝ (⊤ : ℕ∞) (coefTarget E Φ k) := by
-  exact (contDiff_modeE E hEmode k hk).sub (contDiff_modeFam Φ hΦ hΦc hΦinv k hk)
+    ContDiff ℝ (⊤ : ℕ∞) (coefTarget E Φ k) := (contDiff_modeE E hEmode k hk).sub (contDiff_modeFam Φ hΦ hΦc hΦinv k hk)
 
 private theorem hasCompactSupport_coefTarget {P : Type} [NormedAddCommGroup P] [NormedSpace ℝ P] (E : ℝ × ℝ × P → ℂ)
     (hEc : ∃ K : Set (ℝ × P), IsCompact K ∧ K ⊆ Set.Ioi 0 ×ˢ Set.univ ∧
       ∀ (r θ : ℝ) (p : P), (r, p) ∉ K → E (r, θ, p) = 0)
     (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (hΦ : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : HasCompactSupport Φ)
     (hΦinv : tsupport Φ ⊆ {q | IsUnit (Matrix.det (Matrix.of q.1))}) (k : ℕ) (hk : 2 ≤ k) :
-    HasCompactSupport (coefTarget E Φ k) := by
-  exact (hasCompactSupport_modeE E hEc k).sub (hasCompactSupport_modeFam Φ hΦ hΦc hΦinv k hk)
+    HasCompactSupport (coefTarget E Φ k) := (hasCompactSupport_modeE E hEc k).sub (hasCompactSupport_modeFam Φ hΦ hΦc hΦinv k hk)
 
 private theorem coefTarget_eq_zero_of_nonpos {P : Type} [NormedAddCommGroup P] (E : ℝ × ℝ × P → ℂ)
     (hEc : ∃ K : Set (ℝ × P), IsCompact K ∧ K ⊆ Set.Ioi 0 ×ˢ Set.univ ∧
@@ -3517,7 +3519,7 @@ private theorem sum_mul_ellipticTransform_entrySlice_eq_zero {P : Type} [NormedA
   have hzero : (∑ j, unitFamily fun M : Fin 2 → Fin 2 → ℝ => c j * L (M, q j)) =
       (0 : (Fin 2 → Fin 2 → ℝ) × Unit → ℂ) := by
     funext x
-    simp only [Finset.sum_apply, unitFamily, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.zero_apply]
     exact hrel x.1
   rw [hzero, ellipticTransform_entrySlice_zero] at hsum
   have hterm : ∀ j : Fin n, ellipticTransform (entrySlice (unitFamily fun M : Fin 2 → Fin 2 → ℝ =>
@@ -3600,7 +3602,7 @@ private theorem main
     intro j _ p r hr
     have h := coefTarget_eq_pairing_sub H E
       (witness (dataLift0 H) (dataLift1 H) ψ φs N (coefTarget E (dataLift H))) j p hr (hc7 p)
-    simp only [coefTarget, modeE, modeFam] at h
+    simp only [coefTarget, modeFam] at h
     exact h
   have hTD : ∀ j : ℕ, 2 ≤ j → j ≤ N → ∀ (p : P) (r : ℝ), 0 < r → coefTarget E (dataLift H) j (r, p) =
       discreteSeriesPairing j (fun a₁ a₂ => H (a₁, a₂, p)) (fun r' θ => E (r', θ, p)) r := by

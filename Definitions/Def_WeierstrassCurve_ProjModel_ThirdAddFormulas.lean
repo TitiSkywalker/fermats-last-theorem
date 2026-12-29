@@ -1,6 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_KwLRThirdAddFormulas_lean
 set_option autoImplicit false
@@ -246,8 +253,7 @@ theorem kw_lrThird_minor_XZ :
     kw_lrAdd_X, kw_lrAdd_Y, kw_lrAdd_Z,
     kw_lrAdd_starX, kw_lrAdd_starY, kw_lrAdd_starZ, kw_lrAdd_c₂₁, kw_lrAdd_c₁₂,
     kw_lrAdd_WP₁, kw_lrAdd_WP₂,
-    WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one, rename_X, rename_C,
+    WeierstrassCurve.Projective.polynomial, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one, rename_X, rename_C,
     MvPolynomial.algebraMap_eq]
   ring
 
@@ -265,8 +271,7 @@ theorem kw_lrThird_minor_YZ :
     kw_lrAdd_X, kw_lrAdd_Y, kw_lrAdd_Z,
     kw_lrAdd_starX, kw_lrAdd_starY, kw_lrAdd_starZ, kw_lrAdd_c₂₁, kw_lrAdd_c₁₂,
     kw_lrAdd_WP₁, kw_lrAdd_WP₂,
-    WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one, rename_X, rename_C,
+    WeierstrassCurve.Projective.polynomial, map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one, rename_X, rename_C,
     MvPolynomial.algebraMap_eq]
   ring
 
@@ -289,13 +294,12 @@ theorem kw_lrThird_X_diag : δ (kw_lrThird_X W) = kw_lrSym_dblX W := by
 
 theorem kw_lrThird_Y_diag : δ (kw_lrThird_Y W) = kw_lrSym_dblY W := by
   simp only [kw_lrThird_Y, kw_lrSym_dblY,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one,
-    aeval_X, aeval_C, Sum.elim_inl, Sum.elim_inr, MvPolynomial.algebraMap_eq]
+    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, aeval_X, aeval_C, Sum.elim_inl, Sum.elim_inr, MvPolynomial.algebraMap_eq]
   ring
 
 theorem kw_lrThird_Z_diag : δ (kw_lrThird_Z W) = kw_lrSym_dblZ W := by
   simp only [kw_lrThird_Z, kw_lrSym_dblZ,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one,
+    map_add, map_sub, map_mul, map_pow, map_ofNat, map_one,
     aeval_X, aeval_C, Sum.elim_inl, Sum.elim_inr, MvPolynomial.algebraMap_eq]
   ring
 

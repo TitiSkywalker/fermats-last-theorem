@@ -1,18 +1,21 @@
-import Definitions.Def_LanglandsTunnell_JLData
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Instances.Discrete
-import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.Analysis.Real.Pi.Bounds
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLData
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Topology.Algebra.Group.Quotient
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Topology.Instances.Discrete
+public import Mathlib.Algebra.Module.CharacterModule
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isJLTwist
@@ -35,7 +38,7 @@ private theorem discreteTopology_of_isolated_zero (Γ : AddSubgroup W)
   refine discreteTopology_of_isOpen_singleton_zero ?_
   have : ({0} : Set Γ) = Subtype.val ⁻¹' O := by
     ext γ
-    simp only [Set.mem_singleton_iff, Set.mem_preimage]
+    simp only [Set.mem_preimage]
     constructor
     · rintro rfl; exact h0O
     · intro hγ; exact Subtype.ext (hΓU γ γ.2 (hOU hγ))
@@ -52,7 +55,7 @@ private theorem exists_nhds_of_discreteTopology (Γ : AddSubgroup W) [DiscreteTo
   · have : ((0 : Γ) : W) ∈ O := by
       have h : (0 : Γ) ∈ Subtype.val ⁻¹' O := by rw [hOeq]; rfl
       exact h
-    simpa using this
+    exact this
   · have h : (⟨γ, hγ⟩ : Γ) ∈ Subtype.val ⁻¹' O := hγO
     rw [hOeq] at h
     exact congrArg Subtype.val h
@@ -86,7 +89,7 @@ private theorem forall_exists_pow_range {H G : Type} [CommGroup H] [CommGroup G]
   obtain ⟨h, rfl⟩ := MonoidHom.mem_range.mp ht
   obtain ⟨s, hs⟩ := hH h n hn
   refine ⟨⟨f s, MonoidHom.mem_range.mpr ⟨s, rfl⟩⟩, Subtype.ext ?_⟩
-  simp [← hs, map_pow]
+  simp [← hs]
 
 end IdeleClassSeparation
 end
@@ -252,7 +255,7 @@ private theorem ratCircleExp_eq_zero_iff (x : AddCircle (1 : ℚ)) : ratCircleEx
 
 private theorem exists_monoidHom_units_apply_ne_one {Q : Type} [CommGroup Q] {q : Q} (hq : q ≠ 1) :
     ∃ χ : Q →* ℂˣ, χ q ≠ 1 := by
-  have hq' : (Additive.ofMul q : Additive Q) ≠ 0 := fun h => hq (by simpa using h)
+  have hq' : (Additive.ofMul q : Additive Q) ≠ 0 := fun h => hq (h)
   obtain ⟨c, hc⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero hq'
   refine ⟨AddMonoidHom.toMultiplicative (ratCircleExp.comp (c : Additive Q →+ AddCircle (1 : ℚ))), fun h => ?_⟩
   apply hc
@@ -331,7 +334,7 @@ private theorem exists_continuous_quotient_monoidHom (N : Subgroup G) {x : G}
     (h : ∃ χ : G →* ℂˣ, Continuous χ ∧ (∀ m ∈ N, χ m = 1) ∧ χ x ≠ 1) :
     ∃ χ : G ⧸ N →* ℂˣ, Continuous χ ∧ χ (x : G ⧸ N) ≠ 1 := by
   obtain ⟨χ₀, hc, hN, hx⟩ := h
-  refine ⟨QuotientGroup.lift N χ₀ (fun m hm => hN m hm), ?_, by simpa using hx⟩
+  refine ⟨QuotientGroup.lift N χ₀ (fun m hm => hN m hm), ?_, hx⟩
   exact (QuotientGroup.isQuotientMap_mk N).continuous_iff.mpr hc
 
 end Assembly
@@ -407,7 +410,7 @@ private theorem exists_nhds_fst_eq_zero :
     have : ((0 : unitLattice K) : logSpace K) ∈ W := by
       change (0 : unitLattice K) ∈ Subtype.val ⁻¹' W
       rw [hW]; rfl
-    simpa using this
+    exact this
 
   let L : (InfinitePlace K → ℝ) → logSpace K := fun a w' => (mult w'.1 : ℝ) * a w'.1
   have hL : Continuous L := continuous_pi fun w' => continuous_const.mul (continuous_apply w'.1)
@@ -426,13 +429,13 @@ private theorem exists_nhds_fst_eq_zero :
       show logEmbedding K (Additive.ofMul ε) ∈ W
       rw [hlog]; exact hγ
     rw [hW] at h1
-    simpa using congrArg Subtype.val h1
+    exact congrArg Subtype.val h1
   have htors : ε ∈ torsion K := logEmbedding_eq_zero_iff.1 hzero
   funext w
   have h1 : Real.exp (γ.1 w) = 1 := by
     rw [← place_apply_eq_exp hε w]
     exact (mem_torsion K).1 htors w
-  simpa using Real.exp_eq_one_iff _ |>.1 h1
+  exact Real.exp_eq_one_iff _ |>.1 h1
 
 private theorem exists_nhds_snd_eq_zero :
     ∃ U ∈ 𝓝 (0 : InfinitePlace K → ℝ), ∀ γ ∈ unitLogLattice K, γ.1 = 0 → γ.2 ∈ U → γ.2 = 0 := by
@@ -460,7 +463,7 @@ private theorem exists_nhds_snd_eq_zero :
   have hU₂ : ∀ᶠ θ : InfinitePlace K → ℝ in 𝓝 0, ∀ w, θ w ∈ Metric.ball (0 : ℝ) 1 :=
     eventually_all.2 fun w =>
       (continuous_apply w).continuousAt.preimage_mem_nhds
-        (by simpa using Metric.ball_mem_nhds (0 : ℝ) one_pos)
+        (Metric.ball_mem_nhds (0 : ℝ) one_pos)
   refine ⟨_, inter_mem hU₁ hU₂, ?_⟩
   rintro γ ⟨ε, hε⟩ hγ1 ⟨hγN, hγball⟩
 
@@ -801,8 +804,7 @@ private theorem isOpen_unitBox : IsOpen (unitBox F : Set (AdeleRing (𝓞 F) F)�
         (fun a : (AdeleRing (𝓞 F) F)ˣ => ((a⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2) ⁻¹'
           {a | ∀ v, v ∉ (∅ : Set _) → a.1 v ∈ v.adicCompletionIntegers F} := by
     ext x
-    simp only [SetLike.mem_coe, mem_unitBox, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq,
-      Set.mem_empty_iff_false, not_false_eq_true, true_implies]
+    simp only [SetLike.mem_coe, mem_unitBox, Set.mem_inter_iff, Set.mem_preimage, Set.mem_empty_iff_false, not_false_eq_true, true_implies]
     exact ⟨fun h => ⟨fun v => (h v).1, fun v => (h v).2⟩, fun h v => ⟨h.1 v, h.2 v⟩⟩
   rw [hset]
   exact (hO.preimage h1).inter (hO.preimage h2)
@@ -1000,7 +1002,7 @@ private theorem exists_linearMap_int_on_archLattice {S : Subgroup (AdeleRing (�
   exact ⟨ℓ, fun g hg => hℓ g hg, hℓv⟩
 
 private theorem two_pi_I_ne_zero : (2 * (Real.pi : ℂ) * I) ≠ 0 := by
-  simp [Real.pi_ne_zero, I_ne_zero]
+  simp [Real.pi_ne_zero]
 
 end IdeleClassSeparation
 
@@ -1033,7 +1035,7 @@ private theorem circleUnits_divisible : ∀ (a : circleUnits) (n : ℕ), n ≠ 0
       rw [← norm_pow, ← Units.val_pow_eq_pow_val, hb]
       exact a.2
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hn).mp h1
-  exact ⟨⟨b, hbn⟩, Subtype.ext (by simpa using hb)⟩
+  exact ⟨⟨b, hbn⟩, Subtype.ext (hb)⟩
 
 section Join
 
@@ -1091,7 +1093,7 @@ private theorem exists_int_of_exp_two_pi_I_mul_eq_one {t : ℝ} (ht : exp (2 * R
     ∃ n : ℤ, t = n := by
   obtain ⟨n, hn⟩ := exp_eq_one_iff.mp ht
   refine ⟨n, ?_⟩
-  have h2 : (2 * Real.pi * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
+  have h2 : (2 * Real.pi * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
   have h3 : (t : ℂ) = n := by
     have h4 : (2 * Real.pi * I : ℂ) * t = (2 * Real.pi * I) * n := by rw [hn]; ring
     exact mul_left_cancel₀ h2 h4

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_nuThree_prime
-import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import Theorems.Thm_ModularCurve_natCard_fixedPoints_ST_cosets_Gamma0_eq_nuThree
-import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_nuThree_prime
+public import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+public import Theorems.Thm_ModularCurve_natCard_fixedPoints_ST_cosets_Gamma0_eq_nuThree
+public import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffCocycles_eq_sum_smul_map_intCast_add_three_of_exists_prime_dvd_mod_three_eq_two
 
 set_option autoImplicit false
@@ -61,7 +66,7 @@ private theorem conj_st_inv_notMem (N : ℕ) [NeZero N] (h3 : ModularCurve.nuThr
   apply st_smul_ne_self N h3 (g : Matrix.SpecialLinearGroup (Fin 2) ℤ ⧸ CongruenceSubgroup.Gamma0 N)
   rw [MulAction.Quotient.smul_mk, QuotientGroup.eq]
 
-  simpa [smul_eq_mul, mul_inv_rev, mul_assoc] using hmem
+  simpa [smul_eq_mul, mul_inv_rev] using hmem
 
 private theorem conj_st_notMem (N : ℕ) [NeZero N] (h3 : ModularCurve.nuThree N = 0)
     (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
@@ -69,7 +74,7 @@ private theorem conj_st_notMem (N : ℕ) [NeZero N] (h3 : ModularCurve.nuThree N
   intro hmem
   apply conj_st_inv_notMem N h3 g
   have h := (CongruenceSubgroup.Gamma0 N).inv_mem hmem
-  simpa [mul_inv_rev, mul_assoc] using h
+  simpa [mul_assoc] using h
 
 private theorem st_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = -1 := by
   decide
@@ -265,8 +270,8 @@ private theorem map_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (p : MvPolynomi
   have key : (MvPolynomial.map (Int.castRingHom K)).comp (HeckeEis.binarySubst ℤ M).toRingHom
       = (HeckeEis.binarySubst K M).toRingHom.comp (MvPolynomial.map (Int.castRingHom K)) := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
-    · simp [HeckeEis.binarySubst_C, MvPolynomial.map_C]
-    · simp [HeckeEis.binarySubst_X, MvPolynomial.map_X, MvPolynomial.map_C, eq_intCast]
+    · simp [HeckeEis.binarySubst_C]
+    · simp [HeckeEis.binarySubst_X, MvPolynomial.map_X, MvPolynomial.map_C]
   exact congrArg (fun φ => φ p) key
 
 private noncomputable def redForm : ↥(HeckeEis.BinaryForm ℤ n) →+ ↥(HeckeEis.BinaryForm K n) where
@@ -301,12 +306,12 @@ private theorem span_range_redForm_eq_top : Submodule.span K (Set.range (redForm
   have hsum : (⟨p, hp⟩ : ↥(HeckeEis.BinaryForm K n))
       = ∑ m : p.support, MvPolynomial.coeff m.1 p • redForm K n (mono 0 m) := by
     apply Subtype.ext
-    simp only [Submodule.coe_sum, Submodule.coe_smul, redForm_coe, MvPolynomial.map_monomial, map_one]
+    simp only [Submodule.coe_sum, Submodule.coe_smul, redForm_coe, map_one]
 
     conv_lhs => rw [MvPolynomial.as_sum p]
     rw [← Finset.sum_coe_sort p.support]
     refine Finset.sum_congr rfl fun m _ => ?_
-    simp only [mono, Submodule.coe_smul, redForm_coe, Submodule.coe_mk, MvPolynomial.map_monomial, map_one,
+    simp only [mono, Submodule.coe_smul, redForm_coe, MvPolynomial.map_monomial, map_one,
       MvPolynomial.smul_monomial, smul_eq_mul, mul_one]
   rw [hsum]
   exact Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨mono 0 m, rfl⟩)
@@ -342,7 +347,7 @@ private theorem span_range_redW_eq_top [Finite X] : Submodule.span K (Set.range 
     (s := Set.range (redForm K n))
   refine Submodule.span_mono ?_ (hmap ▸ Submodule.mem_map_of_mem h3)
   rintro _ ⟨_, ⟨q, rfl⟩, rfl⟩
-  exact ⟨Pi.single x q, funext fun y => by by_cases hy : y = x <;> simp [redW_apply, hy, Pi.single_apply]⟩
+  exact ⟨Pi.single x q, funext fun y => by by_cases hy : y = x <;> simp [redW_apply, hy]⟩
 
 private theorem redW_cosetRep (H : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ))
     (g : Matrix.SpecialLinearGroup (Fin 2) ℤ)
@@ -396,7 +401,7 @@ private theorem S_mul_S_eq_neg_one : (S : SL(2, ℤ)) * S = -1 := by
 
 private theorem ST_cube_eq_neg_one : (S * T) * (S * T) * (S * T) = (-1 : SL(2, ℤ)) := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_mul, coe_S, coe_T]
+  simp only [Matrix.SpecialLinearGroup.coe_mul, coe_T]
   decide
 
 section Generic
@@ -642,7 +647,7 @@ private theorem exists_eq_sub_cosetRep_st_of_norm_eq_zero (hH : (-1 : SL(2, ℤ)
   have n2 : (S * T) • (S * T) • r ≠ r := st_sq_smul_ne H hH hfix r
   have n3 : (S * T) • (S * T) • r ≠ (S * T) • r := hfix ((S * T) • r)
   have hfr := congrFun hf r
-  simp only [Pi.add_apply, cosetRep_apply, Pi.zero_apply, st_inv_smul H hH, st_cube_smul H hH] at hfr
+  simp only [Pi.add_apply, cosetRep_apply, st_inv_smul H hH, st_cube_smul H hH] at hfr
   rcases hxr with rfl | rfl | rfl
   · simp only [st_inv_smul H hH, rep_st_smul, hr0, n2, n3, if_true, if_false]
     rw [zero_sub, map_add, add_assoc] at *
@@ -724,7 +729,7 @@ private theorem two_ne_zero_of_charP_three (F : Type) [Field F] [CharP F 3] : (2
   omega
 
 private theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma0 N := by
-  simp [CongruenceSubgroup.Gamma0_mem]
+  simp
 
 private theorem mem_coeffCoboundaries_of_odd (F : Type) [Field F] [CharP F 3] (n N : ℕ) (hn : Odd n)
     (z : CongruenceSubgroup.Gamma0 N → ↥(HeckeEis.BinaryForm F n))

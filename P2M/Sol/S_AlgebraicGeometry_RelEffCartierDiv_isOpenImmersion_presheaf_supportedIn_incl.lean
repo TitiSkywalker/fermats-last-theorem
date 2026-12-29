@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.Sites.Representability
-import Mathlib.CategoryTheory.Limits.Types.Pullbacks
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Sites.Representability
+public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_isOpenImmersion_presheaf_supportedIn_incl
 
 set_option autoImplicit false
@@ -45,13 +51,13 @@ theorem isOpenImmersion_presheaf_supportedIn_incl_aux :
   refine ⟨?_, ?_, ?_⟩
   ·
     refine ConcreteCategory.hom_ext _ _ fun ψ => ?_
-    simp only [ConcreteCategory.comp_apply, yonedaEquiv_symm_app_apply, yoneda_map_app, hg]
+    simp only [ConcreteCategory.comp_apply, yoneda_map_app, hg]
     change (RelEffCartierDiv.functor f r).map ψ.op ((RelEffCartierDiv.functor f r).map W.ι.op x) = _
     rw [← Functor.map_comp_apply, ← op_comp]
     rfl
   ·
     rintro ψ₁ ψ₂ ⟨-, h⟩
-    simp only [yoneda_map_app] at h
+    simp only at h
     exact (cancel_mono W.ι).mp h
   ·
     intro y₂ φ h

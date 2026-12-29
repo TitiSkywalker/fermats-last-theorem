@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_schemeHomOverComp_mul_torusPt_fibreRestrictAlong_of_torsion
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ private def _root_.ModularCurve.NeronCompare.Tor.KRect.lift (t m : ℕ) (g : Fin
 p2m_export "ModularCurve.NeronCompare.Tor.KRect" "lift"
 theorem red_lift (t m : ℕ) [NeZero m] (g : Fin t → ZMod m) : red t m (lift t m g) = g := by
   funext i
-  simp [red_apply, lift, ZMod.intCast_zmod_cast]
+  simp [red_apply, lift]
 
 end KRect
 
@@ -194,7 +199,7 @@ theorem exists_monoidHom_comp_red_eq {κ : Type} [Field κ] {t : ℕ} (m : ℕ) 
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp this
     choose w hw using hdvd
     have hvw : Multiplicative.toAdd v = m • (fun i ↦ w i) := by
-      funext i; simp only [Pi.smul_apply, nsmul_eq_mul]; exact hw i
+      funext i; simp only [Pi.smul_apply]; exact hw i
     have : v = Multiplicative.ofAdd (fun i ↦ w i) ^ m := by
       rw [← ofAdd_nsmul, ← hvw, ofAdd_toAdd]
     rw [this, map_pow, hF]
@@ -223,7 +228,7 @@ theorem exists_residue_comp_eq_comp_mapRingHom (A : ValuationSubring (AlgebraicC
   let Fb : Multiplicative (Fin t → ZMod m) →* ResidueField ↥A := charOf χb
   have hFbm : ∀ g, Fb g ^ m = 1 := by
     intro g
-    have h0 : m • Multiplicative.toAdd g = 0 := funext fun i ↦ by simp [nsmul_eq_mul, ZMod.natCast_self]
+    have h0 : m • Multiplicative.toAdd g = 0 := funext fun i ↦ by simp [ZMod.natCast_self]
     have hg : g ^ m = 1 := by rw [← ofAdd_toAdd g, ← ofAdd_nsmul, h0, ofAdd_zero]
     rw [← map_pow, hg, map_one]
   choose ζ hζm hζ using fun g ↦ hsurj (Fb g) (hFbm g)
@@ -420,5 +425,4 @@ theorem solution
         (fibreRestrictAlong (resPt A ≫ σ) g₀ g Ψ) =
       (L₀.baseChange (resPt A ≫ σ)).mul (𝟙 _)
         (NeronModelInfra.schemeHomOverComp (NeronModelInfra.schemeHomOverComp (torusPt _ t χ) τ) (fibreRestrictAlong (resPt A ≫ σ) g₀ g Ψ))
-        (NeronModelInfra.schemeHomOverComp (NeronModelInfra.schemeHomOverComp (torusPt _ t χ') τ) (fibreRestrictAlong (resPt A ≫ σ) g₀ g Ψ)) := by
-  exact comp_mul_torusPt_of_isTorsPt σ L Lc L₀ Lc₀ Ψ hΨc hL hL₀ τ ιm hιm_sp χ χ' hχ hχ'
+        (NeronModelInfra.schemeHomOverComp (NeronModelInfra.schemeHomOverComp (torusPt _ t χ') τ) (fibreRestrictAlong (resPt A ≫ σ) g₀ g Ψ)) := comp_mul_torusPt_of_isTorsPt σ L Lc L₀ Lc₀ Ψ hΨc hL hL₀ τ ιm hιm_sp χ χ' hχ hχ'

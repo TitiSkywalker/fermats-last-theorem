@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
 
 set_option autoImplicit false
@@ -72,9 +78,9 @@ theorem germToFunctionField_constSec (M : CurveModel K L) (c : K) (U : M.C.Opens
     (M.C.germToFunctionField U).hom (constSec M c U) = M.ffEquiv (algebraMap K L c) := by
   rw [M.ffEquiv_algebraMap]
   unfold constSec baseToFunctionField
-  simp only [RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp]
   rw [Scheme.Hom.appLE, CommRingCat.hom_comp]
-  simp only [RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp]
   erw [TopCat.Presheaf.germ_res_apply]
   rfl
 

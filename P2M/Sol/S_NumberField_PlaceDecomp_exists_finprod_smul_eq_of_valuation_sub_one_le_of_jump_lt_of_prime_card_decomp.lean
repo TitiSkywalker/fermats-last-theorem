@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringGaloisGroup
-import Definitions.Def_DifferentFiltrationMonogenicDischarge
-import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
-import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
-import Theorems.Thm_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringGaloisGroup
+public import Definitions.Def_DifferentFiltrationMonogenicDischarge
+public import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
+public import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
+public import Theorems.Thm_IsDiscreteValuationRing_exists_adjoin_singleton_eq_top_of_isSeparable_residueField
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_map_subtype_inertiaSubgroup_valuationSubring_eq_inertia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -100,7 +105,7 @@ theorem smul_sub_free (hℓ : (Nat.card G).Prime) {j : ℕ} (hj0 : 0 < j) (hjℓ
     refine Finset.eq_univ_of_forall fun ρ => ?_
     have hmem : (ρ * σ₀⁻¹) • σ₀ ∈ (ρ * σ₀⁻¹) • (t : Finset G) := Finset.smul_mem_smul_finset hσ₀
     rw [hstab] at hmem
-    simpa [mul_smul] using hmem
+    simpa using hmem
   have : j = Nat.card G := by
     rw [← t.2, hall, Finset.card_univ, Nat.card_eq_fintype_card]
   omega
@@ -122,7 +127,7 @@ theorem exists_sum_powersetCard_eq (hℓ : (Nat.card G).Prime) (γ : B) {j : ℕ
   have hsum : ∑ t ∈ Finset.powersetCard j (Finset.univ : Finset G), ∏ σ ∈ t, σ • γ =
       ∑ t : Sub (G := G) j, ∏ σ ∈ (t : Finset G), σ • γ := by
     rw [← Finset.sum_coe_sort]
-    refine Fintype.sum_equiv ((Equiv.subtypeEquivRight fun t => by simp [Finset.mem_powersetCard])) _ _ fun t => rfl
+    refine Fintype.sum_equiv ((Equiv.subtypeEquivRight fun t => by simp)) _ _ fun t => rfl
   obtain ⟨R, hR, hRsum⟩ := exists_sum_eq_sum_smul_of_free (B := B) (G := G) (X := Sub (G := G) j)
     (smul_sub_free hℓ hj0 hjℓ) (fun t => ∏ σ ∈ (t : Finset G), σ • γ)
     (fun τ t => by beta_reduce; rw [coe_smul_sub, prod_smul_finset])
@@ -437,7 +442,7 @@ theorem finsum_smul_eq_algebraMap_trace (K L : Type*) [Field K] [Field L] [Algeb
   rw [finsum_eq_sum_of_fintype, trace_eq_sum_automorphisms,
     ← Fintype.sum_equiv (IsGaloisGroup.mulEquivAlgEquiv G K L).toEquiv (fun σ : G => σ • y) (fun τ : (L ≃ₐ[K] L) => τ y)]
   intro σ
-  simp [IsGaloisGroup.mulEquivAlgEquiv]
+  simp
 end galsum
 p2m_reactivate "P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp.Ws45 P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp.Ws45.CL2"
 
@@ -853,7 +858,7 @@ theorem finsum_smul_eq_algebraMap_trace (K L : Type*) [Field K] [Field L] [Algeb
   rw [finsum_eq_sum_of_fintype, trace_eq_sum_automorphisms,
     ← Fintype.sum_equiv (IsGaloisGroup.mulEquivAlgEquiv G K L).toEquiv (fun σ : G => σ • y) (fun τ : (L ≃ₐ[K] L) => τ y)]
   intro σ
-  simp [IsGaloisGroup.mulEquivAlgEquiv]
+  simp
 end galsum
 p2m_reactivate "P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp.Ws45 P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp.Ws45.CL2"
 
@@ -1019,7 +1024,7 @@ theorem IsDiscreteValuationRing.exists_sub_one_mem_and_finprod_smul_sub_mem_of_j
     rw [this, Nat.add_comm, Nat.add_mul_div_left _ _ (by omega : 0 < ℓ), Nat.div_eq_of_lt (by omega : ℓ - 1 < ℓ), zero_add]
   have hr2 : n + 1 ≤ (2 * ψ + (t + 1) * (ℓ - 1)) / ℓ := by
     rw [Nat.le_div_iff_mul_le (by omega : 0 < ℓ)]
-    have hnt : 1 ≤ ℓ * (n - t) + t := by nlinarith
+    have hnt : 1 ≤ ℓ * (n - t) + t := by linarith
     have : 2 * ψ + (t + 1) * (ℓ - 1) = ℓ * (n + 1) + (ℓ * (n - t) + t - 1) := by
       rw [hψ]
       zify [htn, (by omega : 1 ≤ ℓ), hnt]
@@ -1299,7 +1304,7 @@ theorem exists_valued_sub_coe_lt_one (x : w.adicCompletion F) :
     refine ⟨1, fun z hz => ?_⟩
     have hz' : Valued.v (z - y) < 1 := by
       have h := hz
-      simp only [Set.mem_setOf_eq, Units.val_one] at h
+      simp only [Set.mem_setOf_eq] at h
       exact (Valuation.restrict_lt_one_iff Valued.v).1 h
     show Valued.v (z - x) < 1
     calc Valued.v (z - x) = Valued.v (z - y + (y - x)) := by rw [sub_add_sub_cancel]

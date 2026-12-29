@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebung_homothety_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebung_homothety_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -190,7 +195,7 @@ theorem exists_expansion (hLie : IsCompl (X.lieZero j) (X.lieOne j))
     ∀ (N : ℕ) (m : CartierModule p X.F), m ∈ X.gradedPiece j i →
       ∃ a : Fin N → B, ∃ g ∈ X.gradedPiece j (i + N),
         m = vs X γ i a + (⇑(verschiebung (p := p) (Φ := X.F)))^[N] g
-  | 0, m, hm => ⟨Fin.elim0, m, by simpa using hm, by simp [vs]⟩
+  | 0, m, hm => ⟨Fin.elim0, m, hm, by simp [vs]⟩
   | N + 1, m, hm => by
     obtain ⟨a, g, hg, hmeq⟩ := exists_expansion hLie hγ i N m hm
     obtain ⟨c, h, hh, hgeq⟩ := step j X hLie hγ (i + N) hg

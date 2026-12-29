@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
 
-import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import P2M.Util
+public import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffHeckeFun_mem_coeffParabolicCocycles
 
 set_option autoImplicit false
@@ -67,7 +72,7 @@ theorem trace_conj (g h : SL(2, ℤ)) :
     inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one, one_mul]
 
 theorem trace_heckeConjMat (ℓ : ℕ) (g : Matrix (Fin 2) (Fin 2) ℤ) : (heckeConjMat ℓ g).trace = g.trace := by
-  simp [heckeConjMat, Matrix.trace_fin_two]
+  simp [Matrix.trace_fin_two]
 
 section Orbit
 
@@ -200,7 +205,7 @@ theorem isParabolicCocycle_coeffHeckeFun
     have hx : γ ^ minimalPeriod f q • q = q := by rw [← hfit]; exact iterate_minimalPeriod
     have key := sum_range_eq (γ := γ) (x := q) ha hzc (minimalPeriod f q)
     simp only [S, LinearMap.comp_apply] at key
-    simp only [hv, hfit]
+    simp only [hfit]
     rw [← map_sum, key, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     have hP := P_mem_range (ρ := ρ) (a := a) ha hx (hzp _ (htr q _ hx))
     simpa only [S, LinearMap.comp_apply] using hP

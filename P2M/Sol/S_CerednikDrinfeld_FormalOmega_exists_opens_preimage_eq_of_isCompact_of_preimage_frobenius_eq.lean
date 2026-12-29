@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_fixedPoints_frobenius_levels
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_opens_preimage_eq_of_isCompact_of_preimage_frobenius_eq
 
 set_option autoImplicit false
@@ -175,7 +180,7 @@ theorem solution
         have hbx : b ⊗ₜ[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] x = b ⊗ₜ[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] x' := by rw [hx, TensorProduct.tmul_add, hkill, add_zero]
         have hfix : (FrS ^ k) x' = x' := by
           have := (AlgHom.mem_equalizer _ _ _).mp hx'
-          simpa using this
+          exact this
         refine ⟨k, hk, ?_⟩
         rw [hbx, htmul, hfix]
     | add z₁ z₂ h₁ h₂ =>
@@ -190,7 +195,7 @@ theorem solution
     intro x
     have h0 := Set.ext_iff.mp ht x
     rw [Set.mem_compl_iff, PrimeSpectrum.mem_zeroLocus, Set.not_subset] at h0
-    simp only [Finset.mem_coe, SetLike.mem_coe] at h0
+    simp only [Finset.mem_coe] at h0
     exact h0.symm
 
   choose kf hkf hkf' using hper

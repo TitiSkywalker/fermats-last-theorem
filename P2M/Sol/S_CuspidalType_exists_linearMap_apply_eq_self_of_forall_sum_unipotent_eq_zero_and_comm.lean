@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_exists_linearMap_apply_eq_self_of_forall_sum_unipotent_eq_zero_and_comm
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem unipotent_mul (s t : ZMod q) : unipotent q s * unipotent q t = unipotent
   rw [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
 
 variable (ρ : Representation K (GL2 q) V)
 

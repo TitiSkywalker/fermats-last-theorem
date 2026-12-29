@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem ofFun_single (f : Γ → R) (x : Γ) (r : R) :
       (MonoidAlgebra.coeffLinearEquiv R).toLinearMap) (MonoidAlgebra.single x r) = r * f x
   rw [LinearMap.comp_apply, LinearEquiv.coe_coe, MonoidAlgebra.coeffLinearEquiv_apply,
     MonoidAlgebra.coeff_single, Finsupp.lsum_single]
-  simp [smul_eq_mul]
+  simp
 
 variable {R Γ} in
 

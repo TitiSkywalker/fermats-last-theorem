@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_HondaSelfExt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_HondaSelfExt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_finrank_selfExt_eq_one_add_finrank_endHonda
 
 set_option autoImplicit false
@@ -55,10 +61,10 @@ theorem theta_injective (hαβ : α ≠ 0 ∨ β ≠ 0) : Function.Injective (th
   rw [theta_apply, Prod.mk_eq_zero] at hc
   obtain ⟨hX, hY⟩ := hc
   have h1 : c 1 = 0 := by simpa using congr_fun (congr_fun hX 0) 0
-  have h2 : c 2 = 0 := by simpa using congr_fun (congr_fun hX 0) 1
-  have h3 : c 3 = 0 := by simpa using congr_fun (congr_fun hY 0) 1
-  have h4 : c 4 = 0 := by simpa using congr_fun (congr_fun hY 1) 1
-  have h0a : c 0 * α = 0 := by simpa using congr_fun (congr_fun hX 1) 0
+  have h2 : c 2 = 0 := congr_fun (congr_fun hX 0) 1
+  have h3 : c 3 = 0 := congr_fun (congr_fun hY 0) 1
+  have h4 : c 4 = 0 := congr_fun (congr_fun hY 1) 1
+  have h0a : c 0 * α = 0 := congr_fun (congr_fun hX 1) 0
   have h0b : c 0 * β = 0 := by simpa using congr_fun (congr_fun hX 1) 1
   have h0 : c 0 = 0 := by
     rcases hαβ with hα | hβ
@@ -111,17 +117,17 @@ theorem le_map_theta_ker (rel : α * γ + β * δ = 0) (hαβ : α ≠ 0 ∨ β 
   obtain ⟨h1, h2⟩ := hXY
 
   have E1 : α * Y 0 0 + β * Y 1 0 = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h1 0) 0
+    simpa [Matrix.mul_apply, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h1 0) 0
   have E2 : α * Y 0 1 + β * Y 1 1 + (X 0 0 * γ + X 0 1 * δ) = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h1 0) 1
+    simpa [Matrix.mul_apply, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h1 0) 1
   have E3 : X 1 0 * γ + X 1 1 * δ = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h1 1) 1
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul] using congr_fun (congr_fun h1 1) 1
   have E4 : γ * X 1 0 + Y 0 0 * α = 0 := by
     simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h2 0) 0
   have E5 : γ * X 1 1 + Y 0 0 * β = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h2 0) 1
+    simpa [Matrix.mul_apply, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h2 0) 1
   have E6 : δ * X 1 0 + Y 1 0 * α = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h2 1) 0
+    simpa [Matrix.mul_apply, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h2 1) 0
   have E7 : δ * X 1 1 + Y 1 0 * β = 0 := by
     simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] using congr_fun (congr_fun h2 1) 1
 
@@ -222,11 +228,11 @@ theorem exists_adapted_basis (hℓ : ℓ = 0) (hD : finrank k D = 2) (hL : finra
   have hgen₁ : ∀ x ∈ LinearMap.range H.F, ∃ c : k, c • e₁ = x := by
     intro x hx
     obtain ⟨c, hc⟩ := hv ⟨x, hx⟩
-    exact ⟨c, by simpa [he₁] using congr_arg Subtype.val hc⟩
+    exact ⟨c, by simpa using congr_arg Subtype.val hc⟩
   have hgen₂ : ∀ x ∈ H.L, ∃ c : k, c • e₂ = x := by
     intro x hx
     obtain ⟨c, hc⟩ := hw ⟨x, hx⟩
-    exact ⟨c, by simpa [he₂] using congr_arg Subtype.val hc⟩
+    exact ⟨c, by simpa using congr_arg Subtype.val hc⟩
 
   have hli : LinearIndependent k ![e₁, e₂] := by
     rw [LinearIndependent.pair_iff]

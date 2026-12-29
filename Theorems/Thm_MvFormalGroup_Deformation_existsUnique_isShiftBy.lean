@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_IsShiftBy
-import P2M.Util
-import P2M.Sol.S_MvFormalGroup_Deformation_existsUnique_isShiftBy
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_IsShiftBy
+public import P2M.Util
+public import P2M.Sol.S_MvFormalGroup_Deformation_existsUnique_isShiftBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_isUnitOf_smul_eq_of_smul_qmPeriodLattice_eq
 
 set_option autoImplicit false
@@ -29,16 +35,15 @@ noncomputable def Phi (τ : ℂ) : M2 →ₗ[ℝ] (Fin 2 → ℂ) where
 theorem Phi_apply (τ : ℂ) (M : M2) : Phi τ M = (M.map (algebraMap ℝ ℂ)).mulVec ![τ, 1] := rfl
 
 theorem Phi_apply_zero (τ : ℂ) (M : M2) : Phi τ M 0 = (M 0 0 : ℂ) * τ + M 0 1 := by
-  simp [Phi_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Phi_apply, dotProduct, Fin.sum_univ_two]
 
 theorem Phi_apply_one (τ : ℂ) (M : M2) : Phi τ M 1 = (M 1 0 : ℂ) * τ + M 1 1 := by
-  simp [Phi_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Phi_apply, dotProduct, Fin.sum_univ_two]
 
 theorem real_pair_eq_zero {τ : ℂ} (hτ : τ.im ≠ 0) {p q : ℝ} (h : (p : ℂ) * τ + q = 0) :
     p = 0 ∧ q = 0 := by
   have him := congrArg Complex.im h
-  simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
-    Complex.zero_im] at him
+  simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero] at him
   have hp : p = 0 := by
     rcases mul_eq_zero.mp him with h0 | h0
     · exact h0
@@ -106,10 +111,10 @@ theorem T3 (ι : ℍ[ℚ, a, b] →ₐ[ℚ] M2) (hι : Function.Injective ι) (�
 
   have hc0 : c * num g τ = (τ' : ℂ) := by
     have := congrFun hcw 0
-    simpa [hPM, Matrix.mulVec, dotProduct, Fin.sum_univ_two, num, hgcoe, hv'] using this
+    simpa [hPM, Matrix.mulVec, Fin.sum_univ_two, num, hgcoe, hv'] using this
   have hc1 : c * denom g τ = 1 := by
     have := congrFun hcw 1
-    simpa [hPM, Matrix.mulVec, dotProduct, Fin.sum_univ_two, denom, hgcoe, hv'] using this
+    simpa [hPM, Matrix.mulVec, Fin.sum_univ_two, denom, hgcoe, hv'] using this
   have hd : denom g τ ≠ 0 := denom_ne_zero g τ
   have hquot : num g τ / denom g τ = (τ' : ℂ) := by
     rw [← hc0, div_eq_iff hd, mul_comm c, mul_assoc, hc1, mul_one]

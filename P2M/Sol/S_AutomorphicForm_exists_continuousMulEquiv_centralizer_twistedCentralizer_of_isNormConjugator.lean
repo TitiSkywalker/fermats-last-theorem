@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_TwistedNormClasses
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem exists_eq_smul_one_add_smul {R : Type*} [CommRing R] (g X : Matrix (Fin 
   refine ⟨X 0 0 - B * g 0 0, B, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, B, Fin.zero_eta,
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Fin.zero_eta,
       Fin.mk_one, Fin.isValue, if_true, one_ne_zero, zero_ne_one, if_false, mul_one, mul_zero, zero_add]
   · ring
   · linear_combination (-(X 0 1)) * hd - (d * (g 0 0 - g 1 1)) * e01 + (2 * d * g 0 1) * e00

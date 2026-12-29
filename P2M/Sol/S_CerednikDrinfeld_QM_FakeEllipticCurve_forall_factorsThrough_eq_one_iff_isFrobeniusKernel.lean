@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
-import Theorems.Thm_AlgebraicGeometry_Smooth_isFinite_and_flat_and_surjective_of_isPullback_frobenius
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_finrank_kernel_eq
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
-import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_iso_of_isClosedImmersion_of_isFinite_of_subgroup
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isFinite_and_flat_and_surjective_of_isPullback_frobenius
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_smoothOfRelativeDimension_two
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_finrank_kernel_eq
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
+public import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_forall_factorsThrough_eq_one_iff_isFrobeniusKernel
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left AlgebraicGeometry.Scheme.relFrobenius_snd AlgebraicGeometry.Scheme.frobenius_preimage AlgebraicGeometry.Scheme.relFrobenius_fst AlgebraicGeometry.Scheme.relFrobenius_snd_assoc AlgebraicGeometry.Scheme.relFrobenius_fst_assoc AlgebraicGeometry.powCharRingHom_apply AlgebraicGeometry.Scheme.frobenius_base RegularLocalRingQuotientAscent.dualNumberFst_apply QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -35,7 +40,7 @@ theorem conv_sub_add_mem_sq
   classical
   set I : Ideal H := RingHom.ker (Bialgebra.counitAlgHom k H) with hI
   have memI : ∀ x : H, x ∈ I ↔ Coalgebra.counit (R := k) x = 0 := fun x ↦ by
-    simp [hI, RingHom.mem_ker]
+    simp [hI]
   let 𝓡 := Coalgebra.Repr.arbitrary k a
 
   have key : (WithConv.toConv φ * WithConv.toConv ψ).ofConv a =
@@ -151,23 +156,23 @@ theorem two_le_finrank_of_antirep
     rw [← hρmul]
     apply hcongr
     rw [hφmul, he12, he21, he11]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hST : (ρ e12).comp (ρ e21) = ρ e22 := by
     rw [← hρmul]
     apply hcongr
     rw [hφmul, he12, he21, he22]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hPQ0 : (ρ e11).comp (ρ e22) = 0 := by
     rw [← hρmul]
     apply hker0
     rw [hφmul, he11, he22]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
   haveI := hV
   have hid : (LinearMap.id : V →ₗ[k] V) ≠ 0 := by
     intro h
     obtain ⟨v, hv⟩ := exists_ne (0 : V)
-    exact hv (by simpa using congrArg (fun f : V →ₗ[k] V ↦ f v) h)
+    exact hv (congrArg (fun f : V →ₗ[k] V ↦ f v) h)
   have hP : ρ e11 ≠ 0 := by
     intro hP0
     have hQ1 : ρ e22 = LinearMap.id := by rwa [hP0, zero_add] at hPQ
@@ -417,7 +422,7 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
   have hα : ∀ x : ↥Λ, ∃ αx : H →ₐ[k] H, (e H (WithConv.toConv αx)).val = pushPt (E.act x) (E.act_over x) Pu := by
     intro x
     obtain ⟨φ, hφ⟩ := (hbij H).2 ⟨pushPt (E.act x) (E.act_over x) Pu, hact_mem x⟩
-    exact ⟨φ.ofConv, by simpa using congrArg Subtype.val hφ⟩
+    exact ⟨φ.ofConv, congrArg Subtype.val hφ⟩
   choose α hαspec using hα
 
   have hnat_u : ∀ (g : H →ₐ[k] H), ((e H (WithConv.toConv g)).val).1 = Spec.map (CommRingCat.ofHom g.toRingHom) ≫ Pu.1 := by
@@ -455,9 +460,9 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
     have rhs : ((e H (WithConv.toConv ((α y).comp (α x)))).val).1 =
         (pushPt (E.act ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), hord.mul_mem x.2 y.2⟩) (E.act_over _) Pu).1 := by
       have := hnat H H (α y) (WithConv.toConv (α x))
-      simp only [WithConv.ofConv_toConv] at this
+      simp only at this
       rw [this, hαspec x]
-      simp only [mapPt_coe, pushPt, E.act_mul x y, ← Category.assoc, hα1 y]
+      simp only [mapPt_coe, E.act_mul x y, ← Category.assoc, hα1 y]
     have : WithConv.toConv (α ⟨_, hord.mul_mem x.2 y.2⟩) = WithConv.toConv ((α y).comp (α x)) :=
       (hbij H).1 (Subtype.ext (Subtype.ext (by rw [lhs, rhs])))
     simpa using this
@@ -465,12 +470,12 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
   set I : Ideal H := RingHom.ker (Bialgebra.counitAlgHom k H) with hI
   have hαI : ∀ x : ↥Λ, I ≤ I.comap (α x) := by
     intro x h hh
-    simp only [hI, RingHom.mem_ker, Ideal.mem_comap] at hh ⊢
+    simp only [RingHom.mem_ker, Ideal.mem_comap] at hh ⊢
     change Coalgebra.counit (R := k) (α x h) = 0
     rw [hαε x h]; exact hh
   let ρ : ↥Λ → (I.Cotangent →ₗ[k] I.Cotangent) := fun x => Ideal.mapCotangent I I (α x) (hαI x)
   have hρtoC : ∀ (x : ↥Λ) (m : I), ρ x (I.toCotangent m) = I.toCotangent ⟨α x m, hαI x m.2⟩ :=
-    fun x m => by simp [ρ, Ideal.mapCotangent_toCotangent]
+    fun x m => by simp [ρ]
   have hρadd : ∀ x y : ↥Λ, ρ (x + y) = ρ x + ρ y := by
     intro x y
     apply LinearMap.ext
@@ -481,7 +486,7 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
     simp only [WithConv.ofConv_toConv] at hconv
     have := MoritaAlg.conv_sub_add_mem_sq (α x) (α y) (hαε x) (hαε y) m m.2
     rw [← hconv] at this
-    simpa [sq] using this
+    simpa using this
   have hρone : ρ ⟨1, hord.one_mem⟩ = LinearMap.id := by
     apply LinearMap.ext; intro v
     obtain ⟨m, rfl⟩ := I.toCotangent_surjective v
@@ -511,7 +516,7 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
         have hbij : Function.Bijective (algebraMap k H) := by
           refine ⟨(algebraMap k H).injective, fun h => ⟨Coalgebra.counit (R := k) h, ?_⟩⟩
           have : h - algebraMap k H (Coalgebra.counit (R := k) h) ∈ I := by
-            simp [hI, RingHom.mem_ker]
+            simp [hI]
           rw [h0, Ideal.mem_bot, sub_eq_zero] at this
           exact this.symm
         have e := (AlgEquiv.ofBijective (Algebra.ofId k H) hbij).toLinearEquiv
@@ -542,7 +547,7 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
       refine (Submodule.eq_bot_iff _).mpr fun x hx => ?_
       have : x ∈ J.restrictScalars k := hx
       rw [hbot] at this
-      simpa using this
+      exact this
     intro h hh
     have : h ^ ℓ ∈ J := Ideal.subset_span ⟨h, hh, rfl⟩
     rwa [hJbot, Ideal.mem_bot] at this
@@ -563,7 +568,7 @@ theorem isFrobeniusKernel_of_forall_eq_one {a b : ℚ} {Λ : Submodule ℤ ℍ[�
       simp only [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
       have hεu : Spec.map (CommRingCat.ofHom (Bialgebra.counitAlgHom k H).toRingHom) ≫ Pu.1 = (E.L.one tk).1 := by
         have := hnat H k (Bialgebra.counitAlgHom k H) u
-        simp only [u, WithConv.ofConv_toConv, AlgHom.comp_id] at this
+        simp only [u, WithConv.ofConv_toConv] at this
         rw [← this]
         exact congrArg Subtype.val (hK'' _ (e k _).property)
       rw [hεu, one_comp_val, one_comp_val]

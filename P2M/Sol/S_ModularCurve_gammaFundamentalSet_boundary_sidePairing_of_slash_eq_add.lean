@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
 
 noncomputable section
@@ -35,7 +41,7 @@ theorem pairElt_mem (hR : IsSection Γ R) (g : SL(2, ℤ)) (q : SL(2, ℤ) ⧸ �
 
 theorem inv_mul_eq_pairElt (g : SL(2, ℤ)) (q : SL(2, ℤ) ⧸ Γ) :
     (R (g • q))⁻¹ * g = pairElt R g q * (R q)⁻¹ := by
-  simp [pairElt, mul_assoc]
+  simp [pairElt]
 
 theorem sum_comp_smul [Fintype (SL(2, ℤ) ⧸ Γ)] {M : Type*} [AddCommMonoid M]
     (g : SL(2, ℤ)) (f : SL(2, ℤ) ⧸ Γ → M) : ∑ q, f (g • q) = ∑ q, f q :=
@@ -73,10 +79,10 @@ theorem D_T (z : ℂ) : D ModularGroup.T z = 1 := by simp [D, ModularGroup.T, de
 theorem D_S (z : ℂ) : D ModularGroup.S z = 1 / z ^ 2 := by simp [D, ModularGroup.S, denom]
 
 theorem T_smul_coe (w : ℍ) : ((ModularGroup.T • w : ℍ) : ℂ) = (w : ℂ) + 1 := by
-  rw [UpperHalfPlane.modular_T_smul]; simp [UpperHalfPlane.coe_vadd, add_comm]
+  rw [UpperHalfPlane.modular_T_smul]; simp [add_comm]
 
 theorem S_smul_coe (w : ℍ) : ((ModularGroup.S • w : ℍ) : ℂ) = -((w : ℂ))⁻¹ := by
-  rw [UpperHalfPlane.modular_S_smul]; simp [inv_neg]
+  rw [UpperHalfPlane.modular_S_smul]; simp
 
 theorem T_smul_leftRay {y : ℝ} (hy : 0 < y) :
     ModularGroup.T • ofComplex (-(1 / 2) + y * Complex.I) = ofComplex (1 / 2 + y * Complex.I) := by
@@ -106,7 +112,7 @@ theorem sum_integral_rightRay [Fintype (SL(2, ℤ) ⧸ Γ)] (φ : ℍ → ℂ) {
 theorem exp_arc_im_pos {θ : ℝ} (h1 : 0 < θ) (h2 : θ < Real.pi) :
     0 < (Complex.exp (θ * Complex.I)).im := by
   rw [Complex.exp_im, Complex.mul_I_im, Complex.mul_I_re]
-  simp only [Complex.ofReal_re, Complex.ofReal_im, neg_zero, Real.exp_zero, one_mul]
+  simp only [Complex.ofReal_im, neg_zero, Real.exp_zero, one_mul]
   exact Real.sin_pos_of_pos_of_lt_pi h1 h2
 
 theorem S_smul_arc {θ : ℝ} (h1 : 0 < θ) (h2 : θ < Real.pi) :

@@ -1,21 +1,26 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Theorems.Thm_EisensteinGeneral_Arch_exists_norm_archIntegral_le
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Theorems.Thm_EisensteinGeneral_Arch_exists_norm_archIntegral_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Arch_exists_realKType
 
 open Set MeasureTheory
@@ -189,7 +194,7 @@ private theorem exists_norm_sum_archIntegral_le {κ : Type} (T : Finset κ) (a :
     have hpow := e4_pow_mul_exp_le (abs_nonneg r) (hci i) (l i)
     have hc₂i : c₂ ≤ ci i / 2 := hc₂le i hi
     have hexp : Real.exp (-(ci i / 2) * |r|) ≤ Real.exp (-c₂ * |r|) :=
-      Real.exp_le_exp.mpr (by nlinarith [mul_le_mul_of_nonneg_right hc₂i (abs_nonneg r)])
+      Real.exp_le_exp.mpr (by linarith [mul_le_mul_of_nonneg_right hc₂i (abs_nonneg r)])
     rw [norm_mul, norm_mul, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs]
     calc _ ≤ A i * 1 * |r| ^ l i * (Ci i * max 1 (|r| ^ (-(Ni i : ℝ))) * Real.exp (-ci i * |r|)) :=
           mul_le_mul (mul_le_mul_of_nonneg_right (mul_le_mul ha' hβ' (norm_nonneg _) hA0i) (by positivity)) hI
@@ -529,7 +534,7 @@ private theorem e6_xgaussFT (v : ℝ) (hv : 0 < v) (t : ℝ) :
 
 private theorem e6_coe_bound (x : ℝ) : ‖((x : ℝ) : ℂ)‖ ≤ (1 + x ^ 2) ^ (((1 : ℕ) : ℝ) / 2) := by
   rw [Complex.norm_real, Real.norm_eq_abs, ← Real.sqrt_sq_eq_abs, Nat.cast_one, ← Real.sqrt_eq_rpow]
-  exact Real.sqrt_le_sqrt (by nlinarith)
+  exact Real.sqrt_le_sqrt (by linarith)
 
 private theorem e6_base0 (w : ℂ) (hw : 1 / 2 < w.re) (t : ℝ) :
     e6_A w * e6_K (w - 3 / 2) t

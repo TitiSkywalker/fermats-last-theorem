@@ -1,11 +1,17 @@
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Int.ModEq
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Data.Nat.PrimeFin
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Int_exists_modEq_and_modEq_and_isCoprime
 
 namespace M4aP1R

@@ -1,11 +1,15 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+public import Mathlib.RingTheory.Ideal.GoingUp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_ideal_heckeAlgebra_of_isNormalizedEigenform
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
@@ -140,7 +144,7 @@ theorem solution (p : ℕ) (W : WeierstrassCurve ℤ) {L : ℕ} [NeZero L] (S₀
       (R := ↥(heckeAlgebra L 2 S₀)) 𝔪
   · have hp' : χ (p : ↥(heckeAlgebra L 2 S₀)) = (p : ↥(integralClosure ℤ ℂ)) :=
       map_natCast χ p
-    simpa [Ideal.mem_comap, hp'] using hp𝔪
+    simpa [hp'] using hp𝔪
   · intro ℓ hℓ hℓS hℓN hgood
     obtain ⟨a, ha, hamem⟩ := hcong ℓ hℓ hgood hℓS
     have hχT : χ (heckeAlgebra.T hℓ hℓN hℓS) = a := by

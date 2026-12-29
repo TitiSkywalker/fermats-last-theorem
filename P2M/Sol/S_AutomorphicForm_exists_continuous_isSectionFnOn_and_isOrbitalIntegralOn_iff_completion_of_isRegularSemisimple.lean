@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_completion_of_isRegularSemisimple
 
 set_option autoImplicit false
@@ -340,7 +345,7 @@ private theorem mul_chartB (h : Matrix (Fin 2) (Fin 2) F) :
     h * chartB h = chartB h * companion h.trace h.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [chartB, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two,
+    simp [chartB, companion, Matrix.mul_apply, Matrix.trace_fin_two,
       Matrix.det_fin_two] <;> ring
 
 private theorem mul_chartC (h : Matrix (Fin 2) (Fin 2) F) :
@@ -351,7 +356,7 @@ private theorem mul_chartC (h : Matrix (Fin 2) (Fin 2) F) :
       Matrix.det_fin_two] <;> ring
 
 private theorem det_chartA (h : Matrix (Fin 2) (Fin 2) F) : (chartA h).det = h 1 0 := by
-  simp [chartA, Matrix.det_fin_two]
+  simp [chartA]
 
 private theorem det_chartB (h : Matrix (Fin 2) (Fin 2) F) : (chartB h).det = -h 0 1 := by
   simp [chartB, Matrix.det_fin_two]
@@ -488,7 +493,7 @@ private theorem isTwistedProper_id_of_chart (g P₀ : GL (Fin 2) F)
       (isCompact_range_chart hSC chartC continuous_chartC hneC P₀), ?_⟩
 
   intro x hx
-  simp only [Set.mem_preimage, MonoidHom.id_apply] at hx
+  simp only [MonoidHom.id_apply] at hx
   have hval_h : ((x⁻¹ * g * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       (↑x⁻¹ : Matrix (Fin 2) (Fin 2) F) * (g : Matrix (Fin 2) (Fin 2) F) *
         (x : Matrix (Fin 2) (Fin 2) F) := by

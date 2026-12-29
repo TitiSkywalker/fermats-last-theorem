@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAt_comp_mul_archRealGLAt
 
 set_option autoImplicit false
@@ -118,7 +124,7 @@ private theorem trace_conj_archDirMatrix (k : GL (Fin 2) ℝ) (d : ArchDir) :
   have h0 : Matrix.trace
       (((k⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) * archDirMatrix d * (k : Matrix (Fin 2) (Fin 2) ℝ)) = 0 := by
     rw [Matrix.trace_mul_cycle, Units.mul_inv, one_mul]
-    cases d <;> simp [archDirMatrix, Matrix.trace_fin_two]
+    cases d <;> simp [archDirMatrix]
   rw [Matrix.trace_fin_two] at h0
   linarith
 
@@ -194,7 +200,7 @@ private theorem adCoeff_quad (k : GL (Fin 2) ℝ) (i j : ArchDir) :
     exact det_coe_ne_zero k
   cases i <;> cases j <;>
     simp only [adCoeff, dirEntry, tForm, Matrix.coe_units_inv, coe_inv_eq] <;>
-    simp [archDirMatrix, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;>
+    simp [archDirMatrix, Matrix.mul_apply, Matrix.det_fin_two] <;>
     field_simp <;> ring
 
 private def casSym {w : InfinitePlace K} (hw : w.IsReal) (φ : AdelicGL2 (𝓞 K) K → ℂ) (x : AdelicGL2 (𝓞 K) K) : ℂ :=
@@ -283,8 +289,7 @@ private theorem archDerivAt_archDerivAt_eq {w : InfinitePlace K} {hw : w.IsReal}
             (Matrix.of.symm (archDirMatrix d * archDirMatrix d')) := by
   have hopen := isOpen_setOf_det_ne_zero
   set ψ : (Fin 2 → Fin 2 → ℝ) → ℂ := fun e => φ (x * archRealLiftAt hw e)
-  have h2 : ContDiffOn ℝ 2 ψ {e | (Matrix.of e).det ≠ 0} := by
-    simpa using contDiffOn_infty.mp (hφ x) 2
+  have h2 : ContDiffOn ℝ 2 ψ {e | (Matrix.of e).det ≠ 0} := contDiffOn_infty.mp (hφ x) 2
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ ψ) {e | (Matrix.of e).det ≠ 0} :=
     h2.fderiv_of_isOpen hopen (le_of_eq one_add_one_eq_two)
 
@@ -320,8 +325,7 @@ private theorem archDerivAt_comm_E_Fm {w : InfinitePlace K} {hw : w.IsReal}
     archDerivAt hw .E (archDerivAt hw .Fm φ) x - archDerivAt hw .Fm (archDerivAt hw .E φ) x
       = archDerivAt hw .H φ x := by
   have hopen := isOpen_setOf_det_ne_zero
-  have h2 : ContDiffOn ℝ 2 (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) {e | (Matrix.of e).det ≠ 0} := by
-    simpa using contDiffOn_infty.mp (hφ x) 2
+  have h2 : ContDiffOn ℝ 2 (fun e : Fin 2 → Fin 2 → ℝ => φ (x * archRealLiftAt hw e)) {e | (Matrix.of e).det ≠ 0} := contDiffOn_infty.mp (hφ x) 2
   have hsymm := (h2.contDiffAt (hopen.mem_nhds det_of_symm_one)).isSymmSndFDerivAt (by simp)
   rw [archDerivAt_archDerivAt_eq hφ .E .Fm x, archDerivAt_archDerivAt_eq hφ .Fm .E x,
     hsymm (Matrix.of.symm (archDirMatrix .Fm)) (Matrix.of.symm (archDirMatrix .E)), add_sub_add_left_eq_sub,

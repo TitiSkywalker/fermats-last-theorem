@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_edgeNondegAt_stdEdge_of_isUnit
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -186,13 +192,13 @@ theorem solution
       obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv
       obtain ⟨a, ha⟩ := hw 0
       refine ⟨⟨a, ?_⟩, ?_⟩
-      · rw [hgv]; simp [← ha, map_mul]
+      · rw [hgv]; simp [← ha]
       · rw [hgv]; simpa using hw 1
     · rintro ⟨⟨a, ha⟩, ⟨c, hc⟩⟩
       refine mem_latticeMap.mpr ⟨![algebraMap 𝒪 K a, algebraMap 𝒪 K c], ?_, ?_⟩
       · intro i; fin_cases i; exacts [⟨a, rfl⟩, ⟨c, rfl⟩]
       · rw [hgv]; ext i; fin_cases i
-        · simp [ha, map_mul]
+        · simp [ha]
         · simp [hc]
   refine ⟨?_, ?_, ?_, ?_⟩
 
@@ -225,7 +231,7 @@ theorem solution
       simp only [D, LinearMap.sub_apply, LinearMap.smul_apply, map_add, coord_tmul_stdBasisVec]
       simp
     have hDv := apply_mem_of_mem_sup_smul_top B D _ hD 𝔭 hmem
-    simp only [D, LinearMap.sub_apply, LinearMap.smul_apply, coord_tmul, one_mul, smul_eq_mul] at hDv
+    simp only [D, LinearMap.sub_apply, LinearMap.smul_apply, coord_tmul, one_mul] at hDv
     exact h𝔭.ne_top (Ideal.eq_top_of_isUnit_mem 𝔭
       (pow_pred_sub_one_mem B π hπ q hq hq0 𝔭 h𝔭 hπ𝔭 ξ (coordEquiv v 0) (coordEquiv v 1) ha₀ hDv) hξ)
 
@@ -277,6 +283,6 @@ theorem solution
       simp only [D, LinearMap.sub_apply, LinearMap.smul_apply, map_add, coord_tmul_stdBasisVec]
       simp
     have hDv := apply_mem_of_mem_sup_smul_top B D _ hD 𝔭 hmem'
-    simp only [D, LinearMap.sub_apply, LinearMap.smul_apply, coord_tmul, one_mul, smul_eq_mul] at hDv
+    simp only [D, LinearMap.sub_apply, LinearMap.smul_apply, coord_tmul, one_mul] at hDv
     exact h𝔭.ne_top (Ideal.eq_top_of_isUnit_mem 𝔭
       (pow_pred_sub_one_mem B π hπ q hq hq0 𝔭 h𝔭 hπ𝔭 η (coordEquiv ⟨w₀, hw₀⟩ 1) (coordEquiv ⟨w₀, hw₀⟩ 0) hb₁ hDv) hη)

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResidualRealization
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_semisimple_descent_of_trace_det_mem_range_finite
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResidualRealization
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_semisimple_descent_of_trace_det_mem_range_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.exists_semisimple_descent_of_trace_det_mem_range_finite
     {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.Prime]

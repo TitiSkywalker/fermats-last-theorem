@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_finset_forall_exists_localParam_eq_complex
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem adicValuation_le_one_of_mem (v : Place K F) {x : F} (hx : x ∈ v.toValu
     v.adicValuation x ≤ 1 := by
   have h := (v.adicValuation_coe ⟨x, hx⟩).trans_le
     (v.heightOneSpectrum.intValuation_le_one ⟨x, hx⟩)
-  simpa using h
+  exact h
 
 theorem adicValuation_eq_exp_neg_ord (v : Place K F) {f : F} (hf : f ≠ 0) :
     v.adicValuation f = WithZero.exp (-v.ord f) := by

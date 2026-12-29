@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_smoothingOperator_eq_archConvN_and_exists_levelSet_subset
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -98,8 +103,7 @@ theorem continuous_liftE_subtype {T : Set E33} (hTloc : T ⊆ {m | (Matrix.of m)
     rw [hfun]
     refine continuous_iff_continuousAt.mpr fun x => ?_
     have hdet : IsUnit (Matrix.of x.1).det := isUnit_iff_ne_zero.mpr (hTloc x.2)
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt hdet.unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt hdet.unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1)
       continuous_subtype_val.continuousAt
 
@@ -255,7 +259,7 @@ theorem coe_finEmbedN (k : GL (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
 theorem mapMatrix_fin_archMatrixInclN (M : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMatrixInclN (Fin 3) ℚ M) = 1 := by
   ext i j
-  simp [archMatrixInclN, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMatrixInclN, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 def finPart3 : AdelicGL 3 (𝓞 ℚ) ℚ →* GL (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ) :=
   Matrix.GeneralLinearGroup.map (AdelicLevel.adeleFin (𝓞 ℚ) ℚ)
@@ -622,7 +626,7 @@ theorem isCompact_localMaximalCompact3 :
       Units.embedProduct _ ⁻¹' (B ×ˢ (MulOpposite.op '' B)) := by
     ext k
     simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image,
-      MulOpposite.op_inj, exists_eq_right, SetLike.mem_coe]
+      MulOpposite.op_inj, exists_eq_right]
     rfl
   rw [hset]
   exact hemb.isCompact_preimage (hBc.prod (hBc.image MulOpposite.continuous_op))
@@ -687,7 +691,7 @@ theorem exists_finset_nat_of_mem_nhds_zero {U : Set (FiniteAdeleRing (𝓞 ℚ) 
     have htv := ht v
     rw [nhds_subtype, Filter.mem_comap] at htv
     obtain ⟨s, hs, hst⟩ := htv
-    obtain ⟨n, hn⟩ := exists_nat_forall_valued_le_imp_mem v (by simpa using hs)
+    obtain ⟨n, hn⟩ := exists_nat_forall_valued_le_imp_mem v (hs)
     exact ⟨n, fun y hy => hst (hn _ hy)⟩
   choose n hn using hloc
   refine ⟨hIfin.toFinset, hIfin.toFinset.sup n, fun x hx => hIt fun v hv => ?_⟩
@@ -790,13 +794,13 @@ theorem exists_isLevelDatum_levelSet_subset {V : Set (GL (Fin 3) (FiniteAdeleRin
     fun p => if p ∈ I then princLevel p n else localMaximalCompact3 (𝓞 ℚ) ℚ p
   have hK'le : ∀ p, K' p ≤ localMaximalCompact3 (𝓞 ℚ) ℚ p := fun p => by
     by_cases hp : p ∈ I
-    · simp only [K', hp, if_true]; exact princLevel_le p n
-    · simp only [K', hp, if_false]; exact le_rfl
+    · simp only [K', hp]; exact princLevel_le p n
+    · simp only [K', hp]; exact le_rfl
   have hK'I : ∀ p ∈ I, K' p = princLevel p n := fun p hp => by simp only [K', hp, if_true]
   refine ⟨K', ⟨fun p => ?_, ?_⟩, fun k hk => ?_⟩
   · by_cases hp : p ∈ I
     · simp only [K', hp, if_true]; exact ⟨isOpen_princLevel p n, isCompact_princLevel p n⟩
-    · simp only [K', hp, if_false]; exact ⟨isOpen_localMaximalCompact3 p, isCompact_localMaximalCompact3 p⟩
+    · simp only [K', hp]; exact ⟨isOpen_localMaximalCompact3 p, isCompact_localMaximalCompact3 p⟩
   · rw [Filter.eventually_cofinite]
     refine I.finite_toSet.subset fun p hp => ?_
     by_contra hpI
@@ -885,7 +889,7 @@ theorem exists_average {α : E33 → ℂ} (hα : SlabL2.IsSmoothArchFactor α)
       rw [hdiff]
       have := norm_setIntegral_le_of_norm_le_const (muFin_levelSet_lt_top K' hK') (f := fun k =>
         f (y * finEmbedN (Fin 3) (𝓞 ℚ) ℚ k) - f y) (C := ε) fun k hk => hε k hk
-      simpa [Measure.real, ← hV] using this
+      simpa [Measure.real] using this
     have hscale : (haarRatio : ℂ) * levelAvg K' f y - ((haarRatio * V : ℝ) : ℂ) * f y =
         (haarRatio : ℂ) * (levelAvg K' f y - (V : ℂ) * f y) := by
       push_cast; ring

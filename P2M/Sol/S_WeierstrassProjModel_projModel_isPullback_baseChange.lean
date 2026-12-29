@@ -1,9 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_projModel_isPullback_baseChange
 
 set_option autoImplicit false
@@ -296,6 +300,6 @@ theorem solution {R : Type u} [CommRing R] (V : WeierstrassCurve.Projective R)
         (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   ⟨WeierstrassProjModel.ProjBaseChange.projModelMap V K,
     WeierstrassProjModel.ProjBaseChange.isPullback V K (fun i => by
-      fin_cases i <;> simp only [Fin.isValue]
+      fin_cases i <;> simp only
       · exact WeierstrassProjModel.kw_bc_awayIsPushout_Y_univ V K
       · exact WeierstrassProjModel.kw_bc_awayIsPushout_Z_univ V K)⟩

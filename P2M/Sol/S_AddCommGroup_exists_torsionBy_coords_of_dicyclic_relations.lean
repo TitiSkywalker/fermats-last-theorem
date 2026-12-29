@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_exists_torsionBy_coords_of_dicyclic_relations
 
 set_option autoImplicit false
@@ -112,7 +118,7 @@ theorem det_eq_Q (ψ : V M →+ V M) (r0 r1 : V M) (h0 : ψ (1, 0) = r0) (h1 : �
 
 theorem map_Q {R S : Type*} [CommRing R] [CommRing S] (π : R →+* S) (b00 b01 b10 b11 x y : R) :
     π (Q b00 b01 b10 b11 x y) = Q (π b00) (π b01) (π b10) (π b11) (π x) (π y) := by
-  simp [Q, map_sub, map_mul, map_add]
+  simp [Q, map_mul, map_add]
 
 theorem exists_isUnit_Q (b00 b01 b10 b11 : ZMod M)
     (hns : ∀ (p : ℕ) (hp : p.Prime) (hpM : p ∣ M),

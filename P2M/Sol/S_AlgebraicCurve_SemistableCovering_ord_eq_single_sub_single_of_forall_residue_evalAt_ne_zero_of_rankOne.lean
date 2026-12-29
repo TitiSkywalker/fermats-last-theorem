@@ -1,10 +1,14 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-import Theorems.Thm_AlgebraicCurve_Annulus_ord_sub_div_sub_and_residue_src_eq_one_and_residue_tgt_eq_of_depth_eq
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
+public import Theorems.Thm_AlgebraicCurve_Annulus_ord_sub_div_sub_and_residue_src_eq_one_and_residue_tgt_eq_of_depth_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_ord_eq_single_sub_single_of_forall_residue_evalAt_ne_zero_of_rankOne
 
 set_option autoImplicit false
@@ -132,7 +136,7 @@ private theorem _root_.AlgebraicCurve.Annulus.exists_two_radii (An : Annulus A F
   have memMax : ∀ (x : L) (k : ℕ) (y : A) (hx : x ∈ A), y ∈ IsLocalRing.maximalIdeal A → x ^ k = (y : L) →
       (⟨x, hx⟩ : A) ∈ IsLocalRing.maximalIdeal A := by
     intro x k y hx hy hxy
-    have : (⟨x, hx⟩ : A) ^ k = y := Subtype.ext (by simpa using hxy)
+    have : (⟨x, hx⟩ : A) ^ k = y := Subtype.ext (hxy)
     have hmem : (⟨x, hx⟩ : A) ^ k ∈ IsLocalRing.maximalIdeal A := this ▸ hy
     exact (IsLocalRing.maximalIdeal.isMaximal A).isPrime.mem_of_pow_mem _ hmem
 

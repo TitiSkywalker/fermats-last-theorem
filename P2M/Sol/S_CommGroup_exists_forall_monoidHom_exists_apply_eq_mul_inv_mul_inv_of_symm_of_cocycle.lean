@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CommGroup_exists_forall_monoidHom_exists_apply_eq_mul_inv_mul_inv_of_symm_of_cocycle
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ def ι : A →* Tw C where
 theorem eq_ι_of_sndK_eq_zero (z : Tw C) (hz : z.sndK = 0) : z = ι (z.fstA * C.c 0 0) := by
   apply ext
   · simp
-  · simpa using hz
+  · exact hz
 
 def mapA {A' : Type v} [CommGroup A'] (φ : A →* A') : Tw C →* Tw (C.map φ) where
   toFun z := mk (φ z.fstA) z.sndK
@@ -224,7 +230,7 @@ theorem solution
             exact hgen_ord i
           rw [Tw.eq_ι_of_sndK_eq_zero _ hz]
           congr 1
-          simp only [Tw.fstA_mapA, a, Equiv.apply_symm_apply, map_mul]
+          simp only [a, Equiv.apply_symm_apply, map_mul]
           rw [mul_comm]; rfl
         rw [h1, ← hα, map_pow, mul_inv_cancel]
     choose z hz1 hz2 using key

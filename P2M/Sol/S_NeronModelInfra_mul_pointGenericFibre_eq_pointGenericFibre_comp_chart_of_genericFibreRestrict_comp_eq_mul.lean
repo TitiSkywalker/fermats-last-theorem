@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_mul_pointGenericFibre_eq_pointGenericFibre_comp_chart_of_genericFibreRestrict_comp_eq_mul
 
 set_option autoImplicit false
@@ -175,7 +179,7 @@ theorem solution
       simp only [mapU, pullback.lift_fst_assoc, Category.assoc, hPη₁']
     · simp only [Category.assoc, genericFibreRestrict, pullback.lift_snd, pointGenericFibre_coe_comp_snd]
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
-      simp only [mapU, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id, hPη₂]
+      simp only [mapU, Category.assoc, pullback.lift_snd, Category.comp_id, hPη₂]
 
   have hB : GoodReductionJacobian.schemeHomOverComp (Pη ≫ mapU) hψ
       (NeronModelInfra.schemeHomOverComp
@@ -195,8 +199,7 @@ theorem solution
     congr 1
     apply pullback.hom_ext
     · simp only [Category.assoc, genericFibreRestrict, pullback.lift_fst, mapU, pullback.lift_fst_assoc]
-    · simp only [Category.assoc, genericFibreRestrict, pullback.lift_snd, mapU, pullback.lift_snd_assoc,
-        Category.comp_id]
+    · simp only [Category.assoc, genericFibreRestrict, pullback.lift_snd, mapU, Category.comp_id]
   rw [hA, hB] at nat
 
   rw [← nat, Category.assoc, ← hτ₀, h1]

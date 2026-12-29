@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_isEllSequence_normEDS
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_isEllSequence_normEDS
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_prePsi_dvd_prePsi_of_dvd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -75,7 +80,7 @@ lemma normEDS_U (j : ℤ) :
       P4 j * if Even j then (MvPolynomial.X 0 : U) else 1 := rfl
 
 lemma expand_P (n : ℤ) : MvPolynomial.expand 4 (P n) = P4 n := by
-  simp only [P, P4, ← AlgHom.coe_toRingHom, map_preNormEDS]
+  simp only [P, P4, map_preNormEDS]
   simp
 
 lemma key (k m : ℤ) : ∃ β₁ β₂ : U,
@@ -136,7 +141,7 @@ lemma key (k m : ℤ) : ∃ β₁ β₂ : U,
 lemma P_ne_zero {k : ℤ} (hk : k ≠ 0) : P k ≠ 0 := by
   intro h0
   obtain ⟨ev, h1⟩ : ∃ ev : U →+* ℤ, ev (P k) = preNormEDS (16 : ℤ) 3 2 k :=
-    ⟨MvPolynomial.eval ![16, 3, 2], by simp only [P, map_preNormEDS]; simp⟩
+    ⟨MvPolynomial.eval ![16, 3, 2], by simp only [P]; simp⟩
   have h16 : preNormEDS ((2 : ℤ) ^ 4) 3 2 k = preNormEDS 16 3 2 k := by norm_num
   have hd : preNormEDS ((2 : ℤ) ^ 4) 3 2 k ∣ normEDS 2 3 2 k := ⟨if Even k then 2 else 1, rfl⟩
   rw [h16, ← h1, h0, map_zero, normEDS_two_three_two, zero_dvd_iff] at hd
@@ -144,7 +149,7 @@ lemma P_ne_zero {k : ℤ} (hk : k ≠ 0) : P k ≠ 0 := by
 
 lemma P_dvd_P_mul (k : ℤ) (n : ℤ) : P k ∣ P (n * k) := by
   rcases eq_or_ne k 0 with rfl | hk
-  · simp [P_zero]
+  · simp
   have hPk := P_ne_zero hk
   induction n using Int.negInduction with
   | nat n =>
@@ -176,7 +181,7 @@ theorem preNormEDS_dvd_preNormEDS_mul {R : Type u} [CommRing R] (B c d : R) (k n
   obtain ⟨q, hq⟩ := P_dvd_P_mul k n
   obtain ⟨ev, hev⟩ : ∃ ev : U →+* R, ∀ j : ℤ, ev (P j) = preNormEDS B c d j :=
     ⟨MvPolynomial.eval₂Hom (Int.castRingHom R) ![B, c, d],
-      fun j => by simp only [P, map_preNormEDS]; simp⟩
+      fun j => by simp only [P]; simp⟩
   refine ⟨ev q, ?_⟩
   rw [← hev, ← hev, hq, map_mul]
 

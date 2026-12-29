@@ -1,11 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_levelExt_eq_of_dvd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_isogenyData_forall_mem_iff_of_levelExt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_levelExt_setOf_factorsThrough_mapPt_of_dvd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_forall_factorsThrough_mapPt_iff_of_dvd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_fin_forall_factorsThrough_mapPt_iff_of_iso_of_dvd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_levelExt_eq_of_dvd
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_isogenyData_forall_mem_iff_of_levelExt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_levelExt_setOf_factorsThrough_mapPt_of_dvd
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_iso_of_forall_factorsThrough_mapPt_iff_of_dvd
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_fin_forall_factorsThrough_mapPt_iff_of_iso_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithExtraLevel_exists_fin_isLevelIsogeny_iso_of_dvd
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
 attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
@@ -64,7 +68,7 @@ theorem mapPt_comp {R : Type} [CommRing R] {A A' A'' : Scheme.{0}} {f : A ⟶ Sp
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {h : (φ ≫ ψ) ≫ f'' = f} {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 def Blk {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (ℓ : ℕ) (D : FakeEllipticCurve Λ N (AlgebraicClosure ℚ))
     (S : Set (SchemeHomOver (𝟙 (Spec (CommRingCat.of (AlgebraicClosure ℚ)))) D.f)) : Prop :=
@@ -145,13 +149,13 @@ theorem solution
       intro T t P
       rw [← LIFTCOUNT.mapPt_comp φ₁ hφ₁ ψ₁ hψ₁ (h := by rw [Category.assoc, hψ₁, hφ₁]),
         ← CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt u.1 hO.one_mem ℓ hℓΛ t P]
-      apply Subtype.ext; simp only [mapPt, pushPt, (hℓact hℓΛ).1]
+      apply Subtype.ext; simp only [pushPt, (hℓact hℓΛ).1]
     have h6 : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of (AlgebraicClosure ℚ))) (Q : SchemeHomOver t D.f),
         mapPt φ₁ hφ₁ (mapPt ψ₁ hψ₁ Q) = nsmulPt D.L t ℓ Q := by
       intro T t Q
       rw [← LIFTCOUNT.mapPt_comp ψ₁ hψ₁ φ₁ hφ₁ (h := by rw [Category.assoc, hφ₁, hψ₁]),
         ← CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt D hO.one_mem ℓ hℓΛ t Q]
-      apply Subtype.ext; simp only [mapPt, pushPt, (hℓact hℓΛ).2]
+      apply Subtype.ext; simp only [pushPt, (hℓact hℓΛ).2]
     have hblk : LIFTCOUNT.Blk ℓ D {P | FactorsThrough u.1.lev (mapPt ψ₁ hψ₁ P)} :=
       CerednikDrinfeld.QM.FakeEllipticCurve.WithExtraLevel.levelExt_setOf_factorsThrough_mapPt_of_dvd
         hqq' hB Λ hΛ ℓ hℓq hℓq' hℓN D u φ₁ hφ₁ ψ₁ hψ₁ h1 h2 h3 h4 h5 h6 h7 h8

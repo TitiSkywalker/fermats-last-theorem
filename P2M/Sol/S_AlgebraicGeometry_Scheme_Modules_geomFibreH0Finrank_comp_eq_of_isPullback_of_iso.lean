@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_comp_eq_of_isPullback_of_iso
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem h0_eq_of_iso {X X₀ : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of k)) (
   have key : ∀ c : k, X.presheaf.map (eqToHom htop).op (toΓ g c) = (e.hom.appIso ⊤).inv (toΓ (e.hom ≫ g) c) := by
     intro c
     have := congrArg (fun φ => (φ : CommRingCat.of k ⟶ Γ(X, e.hom ''ᵁ ⊤)) c) (toΓ_comp_map_eq g e htop)
-    simpa using this
+    exact this
   have hT : ∀ (c : k) (v : Γ(N, ⊤)), T (c • v) = c • T v := by
     intro c v
 

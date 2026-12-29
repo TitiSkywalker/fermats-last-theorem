@@ -1,61 +1,46 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_JacJ1Iface
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_range_subset_smoothLocus_of_mem_smoothLocus
-import Theorems.Thm_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single_of_notMem
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_comap_curveChange_pi_ofPoint_eq_mul_prod_pow_of_ker_le
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_XHDRModelAtP_degPull_mul_and_zeroSection_comp_of_classifies_pullback
-import Theorems.Thm_ModularCurve_XHDRModelAtP_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_module_tensor_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_mul_iso
-import Theorems.Thm_ModularCurve_qExpFrobeniusPushforwardModL_mk_eq_mk_of_eq_mapDomain
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_placeOfPoint_fibreMap_dia0_eq_diamondActionModL_smul_of_ker_le
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_nonempty_pullback_ker_pow_invModule_iso_of_isIso
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_range_subset_smoothLocus_of_mem_smoothLocus
+public import Theorems.Thm_AlgebraicCurve_Pic0_mem_closure_mk_single_sub_single_of_notMem
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_comap_curveChange_pi_ofPoint_eq_mul_prod_pow_of_ker_le
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_degPull_mul_and_zeroSection_comp_of_classifies_pullback
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_mem_preimage_smoothLocus_iff_not_mem_range_comp_inter
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_module_tensor_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_isLocalRing
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_poincare_pullbackAlong_mul_iso
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPushforwardModL_mk_eq_mk_of_eq_mapDomain
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_placeOfPoint_fibreMap_dia0_eq_diamondActionModL_smul_of_ker_le
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_nonempty_pullback_ker_pow_invModule_iso_of_isIso
 
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_w_inv_placeOfPoint_eq
-import P2M.Util
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_comp_w_inv_placeOfPoint_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_toPic0Pair_ptsSp_symm_schemeHomOverComp_degPull_eq
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase
 attribute [-instance] AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
@@ -139,7 +124,7 @@ theorem isInvertible_prod_pow {X : Scheme.{u}} {ι : Type*} (s : Finset ι) (I :
     (n : ι → ℕ) (h : ∀ i ∈ s, (I i).IsInvertible) : (∏ i ∈ s, I i ^ n i).IsInvertible := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using Scheme.IdealSheafData.isInvertible_top
+  | empty => exact Scheme.IdealSheafData.isInvertible_top
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact ((h a (Finset.mem_insert_self a s)).pow _).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -257,7 +242,7 @@ theorem curveChange_comp {R : Type u} [CommRing R] {C C' C'' : Scheme.{u}}
     (f : C' ⟶ C) (hf : f ≫ c = c') (g : C'' ⟶ C') (hg : g ≫ c' = c'') (hgf : (g ≫ f) ≫ c = c'')
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     curveChange (g ≫ f) hgf t = curveChange g hg t ≫ curveChange f hf t := by
-  apply pullback.hom_ext <;> simp [curveChange, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  apply pullback.hom_ext <;> simp [curveChange, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
 
 set_option backward.isDefEq.respectTransparency false in
 
@@ -266,8 +251,8 @@ theorem graphOver_translate_comp_curveChange {R : Type u} [CommRing R] {C : Sche
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (a b : SchemeHomOver t c) (hb : b.1 = a.1 ≫ w.inv) :
     graphOver c b.1 b.2 ≫ curveChange w.hom hw t = graphOver c a.1 a.2 := by
   apply pullback.hom_ext
-  · simp [curveChange, pullback.lift_fst, graphOver_fst, hb]
-  · simp [curveChange, pullback.lift_snd, graphOver_snd]
+  · simp [curveChange, graphOver_fst, hb]
+  · simp [curveChange, graphOver_snd]
 
 theorem cls_pullback_curveChange_ofPoint {R : Type u} [CommRing R] {C : Scheme.{u}}
     {c : C ⟶ Spec (CommRingCat.of R)} [IsSeparated c] (w : C ≅ C) (hw : w.hom ≫ c = c)
@@ -492,9 +477,9 @@ theorem HPRead.gen0
   have hfm_snd : XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓN p M H hpM) 𝔛.π ((IsLocalRing.residue ↥A).comp ρ) ≫ pullback.snd _ _ =
       pullback.snd _ _ := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   have hvκ₁₁ : vκ₁ ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ v₁.1 := by
-    simp only [vκ₁, v₁, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₁₁, Category.assoc]
+    simp only [vκ₁, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₁₁, Category.assoc]
   have hvκ₂₁ : vκ₂ ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ v₂.1 := by
-    simp only [vκ₂, v₂, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₂₁, Category.assoc]
+    simp only [vκ₂, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₂₁, Category.assoc]
   have hvκ₁₂ : vκ₁ ≫ pullback.snd _ _ = 𝟙 _ := by simp only [vκ₁, Category.assoc, hfm_snd]; exact huκ₁₂
   have hvκ₂₂ : vκ₂ ≫ pullback.snd _ _ = 𝟙 _ := by simp only [vκ₂, Category.assoc, hfm_snd]; exact huκ₂₂
   have hQv : ∀ (Q : closedPoints (𝔛.Mfib A hA ρ hρ).C) (uκ : Spec (CommRingCat.of (ResidueField ↥A)) ⟶ fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)),
@@ -566,12 +551,12 @@ theorem HPRead.gen0
     exact ((hSS s).1 hs).2.symm
   let xinf : ↥(GluingData.admissible SS) :=
     ⟨(Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint Q₁) 1 - Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint Q₂) 1, 0, 0),
-      hDw, zero_mem _, fun s hs => ⟨by simp [Finsupp.single_apply, hQ₁ s hs, hQ₂ s hs], rfl⟩⟩
+      hDw, zero_mem _, fun s hs => ⟨by simp [hQ₁ s hs, hQ₂ s hs], rfl⟩⟩
   let xr : Fin p → ↥(GluingData.admissible SS) := fun r =>
     ⟨(0, Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint (P'₁ (τ₁ r).1)) 1 -
         Finsupp.single ((𝔛.Mfib A hA ρ hρ).placeOfPoint (P'₂ (τ₂ r).1)) 1, 0),
       zero_mem _, hdz _ _, fun s hs => ⟨rfl, by
-        simp [Finsupp.single_apply, hP'off _ _ hQ₁ (hfrob₁ _) s hs, hP'off _ _ hQ₂ (hfrob₂ _) s hs]⟩⟩
+        simp [hP'off _ _ hQ₁ (hfrob₁ _) s hs, hP'off _ _ hQ₂ (hfrob₂ _) s hs]⟩⟩
 
   obtain ⟨sinf, ⟨isoinf⟩, hsinf⟩ := hptsSp 0 u₁ husm₁ uκ₁ huκ₁₁ huκ₁₂ Q₁ hP₁ u₂ husm₂ uκ₂ huκ₂₁ huκ₂₂ Q₂ hP₂ xinf
     (by simp [xinf]) (by simp [xinf]) rfl
@@ -621,7 +606,7 @@ theorem HPRead.gen0
     have hU₂unit : IsUnit U₂ :=
       (HPRead.isUnit_cls hIu₂.isInvertible_invModule).mul (IsUnit.prod_univ_iff.mpr fun r => HPRead.isUnit_cls (hIa₂ r).isInvertible_invModule)
     have hMU : M₂ * U₂ = 1 := by
-      simp only [M₂, U₂]
+      simp only [U₂]
       rw [mul_mul_mul_comm, ← Finset.prod_mul_distrib, HPRead.cls_module_mul_cls_invModule hIu₂,
         Finset.prod_eq_one (fun r _ => HPRead.cls_module_mul_cls_invModule (hIa₂ r)), one_mul]
 
@@ -658,7 +643,7 @@ theorem HPRead.gen0
         HPRead.cls_poincare_mul, HPRead.cls_poincare_list_prod, List.map_ofFn, List.prod_ofFn, HPRead.cls_congr isoinf, HPRead.cls_tensor]
       have hr : ∀ r, HPRead.cls (hD.poincare.pullbackAlong (sr r)).L = HPRead.cls (Ia₁ r).invModule * HPRead.cls (Ia₂ r).module := fun r =>
         (HPRead.cls_congr (hsr_iso r).some).trans (HPRead.cls_tensor _ _)
-      simp only [Function.comp_def, hr, Finset.prod_mul_distrib, U₁, M₂]
+      simp only [Function.comp_def, hr, Finset.prod_mul_distrib, M₂]
       rw [mul_mul_mul_comm]
 
     apply hD.ext_of_iso (Spec.map (CommRingCat.ofHom ρ))
@@ -895,9 +880,9 @@ theorem HPRead.gen1
   have hfm_snd : XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓN p M H hpM) 𝔛.π ((IsLocalRing.residue ↥A).comp ρ) ≫ pullback.snd _ _ =
       pullback.snd _ _ := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
   have hvκ₁₁ : vκ₁ ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ v₁.1 := by
-    simp only [vκ₁, v₁, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₁₁, Category.assoc]
+    simp only [vκ₁, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₁₁, Category.assoc]
   have hvκ₂₁ : vκ₂ ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ v₂.1 := by
-    simp only [vκ₂, v₂, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₂₁, Category.assoc]
+    simp only [vκ₂, Category.assoc, hfm_fst]; rw [← Category.assoc, huκ₂₁, Category.assoc]
   have hvκ₁₂ : vκ₁ ≫ pullback.snd _ _ = 𝟙 _ := by simp only [vκ₁, Category.assoc, hfm_snd]; exact huκ₁₂
   have hvκ₂₂ : vκ₂ ≫ pullback.snd _ _ = 𝟙 _ := by simp only [vκ₂, Category.assoc, hfm_snd]; exact huκ₂₂
   have hQv : ∀ (Q : closedPoints (𝔛.Mfib A hA ρ hρ).C) (uκ : Spec (CommRingCat.of (ResidueField ↥A)) ⟶ fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)),
@@ -1071,7 +1056,7 @@ theorem HPRead.gen1
     have hW₂unit : IsUnit W₂ :=
       (HPRead.isUnit_cls hIw₂.isInvertible_invModule).mul (IsUnit.prod_univ_iff.mpr fun r => HPRead.isUnit_cls (hIb₂ r).isInvertible_invModule)
     have hNW : N₂ * W₂ = 1 := by
-      simp only [N₂, W₂]
+      simp only [N₂]
       rw [mul_mul_mul_comm, ← Finset.prod_mul_distrib, HPRead.cls_module_mul_cls_invModule hIw₂,
         Finset.prod_eq_one (fun r _ => HPRead.cls_module_mul_cls_invModule (hIb₂ r)), one_mul]
 
@@ -1091,7 +1076,7 @@ theorem HPRead.gen1
       rw [htr u₁ w₁ hw₁ hIu₁ hIw₁]
       exact congrArg _ (Finset.prod_congr rfl fun r _ => htr (a₁ r) (b₁ r) (hb₁ r) (hIa₁ r) (hIb₁ r))
     have hW₂ : HPRead.pbc wA U₂ = W₂ := by
-      simp only [U₂, W₂, map_mul, map_prod]
+      simp only [U₂, map_mul, map_prod]
       rw [htr u₂ w₂ hw₂ hIu₂ hIw₂]
       exact congrArg _ (Finset.prod_congr rfl fun r _ => htr (a₂ r) (b₂ r) (hb₂ r) (hIa₂ r) (hIb₂ r))
 
@@ -1133,7 +1118,7 @@ theorem HPRead.gen1
         HPRead.cls_poincare_mul, HPRead.cls_poincare_list_prod, List.map_ofFn, List.prod_ofFn, HPRead.cls_congr isoinf, HPRead.cls_tensor]
       have hr : ∀ r, HPRead.cls (hD.poincare.pullbackAlong (sr r)).L = HPRead.cls (Ib₁ r).invModule * HPRead.cls (Ib₂ r).module := fun r =>
         (HPRead.cls_congr (hsr_iso r).some).trans (HPRead.cls_tensor _ _)
-      simp only [Function.comp_def, hr, Finset.prod_mul_distrib, W₁, N₂]
+      simp only [Function.comp_def, hr, Finset.prod_mul_distrib, N₂]
       rw [mul_mul_mul_comm]
 
     apply hD.ext_of_iso (Spec.map (CommRingCat.ofHom ρ))
@@ -1543,6 +1528,6 @@ theorem solution
     rintro _ ⟨V, hV, hVV₀, rfl⟩
     exact hS V V₀ hV hV₀ hVV₀
   have hx : Lf (ptsSp₀.symm x) = Rf (ptsSp₀.symm x) := DFunLike.congr_fun heq (ptsSp₀.symm x)
-  simp only [Lf, Rf, Equiv.apply_symm_apply] at hx
+  simp only [Lf, Equiv.apply_symm_apply] at hx
   exact hx
 

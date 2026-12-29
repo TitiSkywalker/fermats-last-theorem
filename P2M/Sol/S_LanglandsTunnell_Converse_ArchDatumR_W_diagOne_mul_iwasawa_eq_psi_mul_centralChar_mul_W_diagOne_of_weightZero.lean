@@ -1,21 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import Mathlib.Analysis.MellinTransform
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_W_diagOne_of_weightZero
 
 set_option autoImplicit false
@@ -37,7 +40,7 @@ noncomputable def gM (x y₁ y₂ θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
 
 theorem det_rotM (θ : ℝ) : (rotM θ).det = 1 := by
-  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; nlinarith [this]
+  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; linarith [this]
 
 noncomputable def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM θ) (by rw [det_rotM]; exact one_ne_zero)
@@ -50,7 +53,7 @@ theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine ⟨by rw [rotGL_coe, det_rotM], ?_, ?_⟩
   · rw [rotGL_coe, det_rotM, norm_one]
   · intro x y
-    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
@@ -58,7 +61,7 @@ theorem diagOne_mul_gM (c x y₁ y₂ θ : ℝ) (hy₂ : y₂ ≠ 0) :
     ArchR.diagOne c * gM x y₁ y₂ θ = unip (c * x) * (y₂ • (ArchR.diagOne (c * y₁ / y₂) * rotM θ)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ArchR.diagOne, gM, unip, rotM, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+    simp [ArchR.diagOne, gM, unip, rotM, Matrix.mul_apply] <;> field_simp
 
 theorem W_diagOne_mul_gM {P : RealArchParam} (D : ArchDatumR P)
     (hDW0 : ∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),

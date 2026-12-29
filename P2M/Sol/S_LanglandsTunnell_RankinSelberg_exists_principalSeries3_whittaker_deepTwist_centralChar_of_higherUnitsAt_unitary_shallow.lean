@@ -1,30 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_coefficientFn_ne_zero_forall_deepTwist_eq_of_forall_higherUnitsAt_of_pos
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_coefficientFn_ne_zero_forall_deepTwist_eq_of_forall_higherUnitsAt_of_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_principalSeries3_whittaker_deepTwist_centralChar_of_higherUnitsAt_unitary_shallow
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -202,12 +196,12 @@ theorem main
   ·
     intro t h
     have hscal : Matrix.GeneralLinearGroup.scalar (Fin 3) t = diagonal3 p (fun _ => t) := by
-      apply Units.ext; simp [Matrix.GeneralLinearGroup.scalar]
+      apply Units.ext; simp
     have hcomm : ∀ k : LocalGL3 p, k * Matrix.GeneralLinearGroup.scalar (Fin 3) t =
         Matrix.GeneralLinearGroup.scalar (Fin 3) t * k := by
       intro k; apply Units.ext
-      simp [Matrix.GeneralLinearGroup.scalar]
-      ext i j; simp [Matrix.mul_diagonal, Matrix.diagonal_mul, mul_comm]
+      simp
+      ext i j; simp [Matrix.diagonal_mul, mul_comm]
     have h1 : halfModulus3 p (fun _ => t) = 1 := by
       simp only [halfModulus3]
       rw [div_self (norm_ne_zero_iff.2 (Units.ne_zero t))]; simp
@@ -225,7 +219,7 @@ theorem main
       rw [← mul_assoc, hcomm k, mul_assoc, hscal, apply_diagonal3_mul_of_mem_principalSeries3 f.2, h2, h1, mul_one]
     show Λ _ = ((ω₃ t : ℂˣ) : ℂ) * Λ _
     rw [key, map_smul, smul_eq_mul]
-  · funext g; simp [gl3AmbientRightTranslate]
+  · funext g; simp
 
 end Ws46.PSW
 

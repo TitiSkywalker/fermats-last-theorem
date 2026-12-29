@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_IncidenceSystem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IncidenceSystem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IncidenceSystem_Data_isUnit_det_jacobian_iff
 
 set_option autoImplicit false
@@ -21,14 +27,14 @@ noncomputable def dT (d : R →+ R) (p : Polynomial R) : Polynomial R :=
 
 @[scoped simp] theorem coeff_dT (d : R →+ R) (p : Polynomial R) (n : ℕ) : (dT d p).coeff n = d (p.coeff n) := by
   rcases p with ⟨f⟩
-  simp [dT, Polynomial.coeff]
+  simp [dT]
 
 theorem dT_add (d : R →+ R) (p q : Polynomial R) : dT d (p + q) = dT d p + dT d q := by
   ext n; simp
 
 theorem dT_sum (d : R →+ R) {ι : Type*} (s : Finset ι) (f : ι → Polynomial R) :
     dT d (∑ i ∈ s, f i) = ∑ i ∈ s, dT d (f i) := by
-  ext n; simp [map_sum]
+  ext n; simp
 
 theorem dT_monomial (d : R →+ R) (n : ℕ) (a : R) : dT d (Polynomial.monomial n a) = Polynomial.monomial n (d a) := by
   ext k; simp [Polynomial.coeff_monomial]; split_ifs <;> simp
@@ -95,7 +101,7 @@ theorem dV_wser (v : Var g e m') (i : Fin g) (j : Fin e) :
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [dT_monomial]
   congr 1
-  simp [MvPolynomial.pderiv_X, Pi.single_apply, eq_comm]
+  simp [Pi.single_apply, eq_comm]
 
 theorem dV_sser (v : Var g e m') (k : Option (Fin (g * m'))) (i : Fin g) :
     dV v (sser (e := e) (A := A) k i) =
@@ -270,7 +276,7 @@ variable (i : Fin g)
     refine Finset.sum_eq_zero fun ρ _ => ?_
     rw [if_neg]; · simp
     intro hh
-    simp only [Var.w.injEq, Var.σ.injEq] at hh
+    simp only [Var.σ.injEq] at hh
     exact h ⟨hh.1, hh.2.1⟩
 
 @[scoped simp] theorem dV_c_sser (k' : Fin (g * m')) (k : Option (Fin (g * m'))) :
@@ -381,7 +387,7 @@ private theorem _root_.IncidenceSystem.Data.entry_inc_c (i : Fin g) (r : Fin (m'
   rw [pderiv_inc]
   have htc : ∀ k, MvPolynomial.pderiv (Var.c k') (D.tc k i r) = 0 := fun k => by
     rw [pderiv_tc, dV_c_subst, dV_c_sser]; simp
-  simp only [htc, mul_zero, add_zero, pderiv_cc_c, ite_mul, one_mul, zero_mul, map_sum]
+  simp only [htc, mul_zero, add_zero, pderiv_cc_c, ite_mul, one_mul, zero_mul]
   rw [Finset.sum_eq_single (some k')]
   · simp
   · intro k _ hk; simp [hk]
@@ -398,7 +404,7 @@ private theorem _root_.IncidenceSystem.Data.eval_pderiv_inc_of_c (v : Var g e m'
     MvPolynomial.eval pt (MvPolynomial.pderiv v (D.inc i r)) =
       MvPolynomial.eval pt (MvPolynomial.pderiv v (D.tc none i r)) := by
   rw [pderiv_inc, map_sum, Fintype.sum_option]
-  simp only [hv, zero_mul, zero_add]
+  simp only [hv, zero_mul]
   simp [cc, hc]
 
 p2m_export "IncidenceSystem.Data" "eval_pderiv_inc_of_c"
@@ -411,7 +417,7 @@ p2m_export "IncidenceSystem.Data" "substAt_p_none"
 include hp in
 private theorem _root_.IncidenceSystem.Data.pderiv_some_p_none (i : Fin g) (j : Fin e) : MvPolynomial.pderiv (some j) (D.p none i) = 0 := by
   rw [hp]
-  simp [(MvPolynomial.pderiv (some j)).leibniz_pow, MvPolynomial.pderiv_X]
+  simp [MvPolynomial.pderiv_X]
 
 p2m_export "IncidenceSystem.Data" "pderiv_some_p_none"
 include hp in

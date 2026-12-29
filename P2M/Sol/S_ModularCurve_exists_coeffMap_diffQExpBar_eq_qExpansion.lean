@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-import Theorems.Thm_ModularCurve_mem_laurentBaseChange_of_coeffMap_eq_qExpansion_div
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import Theorems.Thm_ModularCurve_mem_laurentBaseChange_of_coeffMap_eq_qExpansion_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeffMap_diffQExpBar_eq_qExpansion
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.ProjectiveLine.map_mk
@@ -79,7 +82,7 @@ theorem qL_mul {a b : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) a)
 
 theorem qL_mcast {a b : ℤ} (h : a = b) (f : ModularForm (CongruenceSubgroup.Gamma0 N) a) :
     qL (ModularForm.mcast h f) = qL f := by
-  simp only [qL, ModularForm.coe_mcast]
+  simp only [ModularForm.coe_mcast]
 
 theorem qL_ne_zero {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (hf : f ≠ 0) :
     qL f ≠ 0 := by
@@ -87,7 +90,7 @@ theorem qL_ne_zero {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods N)]
   apply HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ)
-  simpa [qL] using h
+  simpa using h
 
 theorem ne_zero_of_qL_ne_zero {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k)
     (h : qL f ≠ 0) : f ≠ 0 := by
@@ -181,7 +184,7 @@ theorem xBar_mem : xBar N ι₀ f hf ∈ modularFunctionFieldBar N := by
   have hDl0 : Dl ≠ 0 := by
     intro h0
     have := congrArg (fun F : ModularForm (CongruenceSubgroup.Gamma0 N) 12 => (F : ℍ → ℂ) I) h0
-    simp only [hDl, ModularForm.coe_zero, Pi.zero_apply] at this
+    simp only [hDl, Pi.zero_apply] at this
     exact DeltaMF_apply_ne_zero I this
   have hb0 : b ≠ 0 := qL_ne_zero Dl hDl0
 

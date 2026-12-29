@@ -1,16 +1,19 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_AutomorphicForm_exists_integral_eq_mul_integral_mul_prod_integral_localHaar_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_exists_integral_centralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_exists_integral_twistedCentralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegralOn_adeleRing_eq_mul_prod_of_isUnitFactorization
-import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization
-import Theorems.Thm_AutomorphicForm_exists_coupled_smul_and_eq_mul_prod_of_coupled_adeleRing
-import Theorems.Thm_AutomorphicForm_exists_isNormOf_adeleRing_of_forall_exists_isNormOf_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_AutomorphicForm_exists_integral_eq_mul_integral_mul_prod_integral_localHaar_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_integral_baseChange_eq_mul_integral_mul_prod_integral_semiLocalHaar_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_integral_centralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_integral_twistedCentralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegralOn_adeleRing_eq_mul_prod_of_isUnitFactorization
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization
+public import Theorems.Thm_AutomorphicForm_exists_coupled_smul_and_eq_mul_prod_of_coupled_adeleRing
+public import Theorems.Thm_AutomorphicForm_exists_isNormOf_adeleRing_of_forall_exists_isNormOf_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_areMatchingOn_adeleRing_of_areMatchingAt_of_prime
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -96,7 +99,7 @@ theorem isTwistedOrbitalIntegralOn_zero_of_forall
     {φ : GL (Fin 2) (L ⊗[K] A) → ℂ} (h : ∀ x, φ (x⁻¹ * δ * sigmaGL K L A σ x) = 0) :
     IsTwistedOrbitalIntegralOn K L A σ μ δ τ' φ 0 :=
   ⟨fun _ => 0, ⟨fun _ => le_rfl, measurable_const, HasCompactSupport.zero, fun x hx => absurd (h x) hx⟩,
-    by simp [h]⟩
+    by simp⟩
 
 theorem isOrbitalIntegralOn_zero_of_forall {A : Type} [CommRing A] [TopologicalSpace A]
     (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (γ : GL (Fin 2) A)
@@ -629,7 +632,7 @@ theorem clause_two (hprime : (Module.finrank K L).Prime) (hσ1 : σ ≠ 1)
   have hIv : ∀ v, IsOrbitalIntegral K v (cpt v γ) (τf v) (fSp K S' fS v) (Iv v) := by
     intro v
     by_cases hv : v ∈ S'
-    · simp only [fSp, hv, if_true]; exact hIvS v hv
+    · simp only [fSp, hv]; exact hIvS v hv
     · simp only [fSp, hv, if_false]; exact hIvnS v hv
 
   by_cases harch : ∃ δa : Ht K L, IsNormOf K L (InfiniteAdeleRing K) σ (glArch (𝓞 K) K γ) δa

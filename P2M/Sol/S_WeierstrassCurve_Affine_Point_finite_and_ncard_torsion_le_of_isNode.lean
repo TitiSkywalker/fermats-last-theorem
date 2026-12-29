@@ -1,12 +1,18 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_finite_and_ncard_torsion_le_of_isNode
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -193,7 +199,7 @@ lemma tc_add (P Q : W.toAffine.Point) :
         + ((L - (-W.a₁ - α)) * ν ^ 2) * hs₁ + (ν ^ 2 * (L - (-W.a₁ - α))) * hβ
 
     have hy₁ : y₁ = L * x₁ + μ := by rw [hμ]; ring
-    simp only [addY, negY, negAddY, e₁, e₃]
+    simp only [addY, negY, negAddY, e₃]
     rw [← hx₃, hy₂, hy₁]
     rw [hy₁] at hA₁ hB₁
     rw [hy₂] at hA₂ hB₂

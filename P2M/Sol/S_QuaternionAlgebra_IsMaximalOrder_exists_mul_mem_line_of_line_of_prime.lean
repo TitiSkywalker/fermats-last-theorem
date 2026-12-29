@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_linearMap_matrix_zmod_or_forall_eq_or_eq_or_eq_of_prime
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_linearMap_matrix_zmod_or_forall_eq_or_eq_or_eq_of_prime
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_mul_mem_line_of_line_of_prime
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -25,11 +29,11 @@ def colMat (c : Fin 2 → F) : Matrix (Fin 2) (Fin 2) F := Matrix.of fun i j => 
 
 theorem colMat_mul_N (c y : Fin 2 → F) : colMat c * N y = rk1 c y := by
   ext i j
-  simp [colMat, N, rk1, Matrix.mul_apply, Matrix.vecMulVec_apply, Fin.sum_univ_two, Pi.single_apply]
+  simp [colMat, N, rk1, Matrix.mul_apply, Matrix.vecMulVec_apply, Fin.sum_univ_two]
 
 theorem mul_N (C : Matrix (Fin 2) (Fin 2) F) (y : Fin 2 → F) : C * N y = rk1 (fun i => C i 0) y := by
   ext i j
-  simp [N, rk1, Matrix.mul_apply, Matrix.vecMulVec_apply, Fin.sum_univ_two, Pi.single_apply]
+  simp [N, rk1, Matrix.mul_apply, Matrix.vecMulVec_apply, Fin.sum_univ_two]
 
 theorem range_mul_N (y : Fin 2 → F) : Set.range (fun C : Matrix (Fin 2) (Fin 2) F => C * N y) = Set.range (fun c => rk1 c y) := by
   ext A
@@ -59,18 +63,18 @@ theorem exists_eq_range_of_card [Fintype F] (I : Set (Matrix (Fin 2) (Fin 2) F))
 
   obtain ⟨B, hB, hB0⟩ : ∃ B ∈ I, B ≠ 0 := by
     by_contra h; push Not at h
-    have : I ⊆ {0} := fun A hA => by simpa using h A hA
+    have : I ⊆ {0} := fun A hA => h A hA
     have h2 := Nat.card_mono (Set.finite_singleton 0) this
     rw [hcard, Nat.card_eq_fintype_card] at h2
     simp at h2
-    nlinarith
+    linarith
   obtain ⟨i, hi⟩ : ∃ i, B i ≠ 0 := by by_contra h; push Not at h; exact hB0 (funext h)
   refine ⟨B i, hi, ?_⟩
 
   have hN : N (B i) ∈ I := by
     have : N (B i) = (Matrix.of fun r s => if r = 0 ∧ s = i then (1 : F) else 0) * B := by
       ext r s
-      fin_cases r <;> fin_cases i <;> simp [N, rk1, Matrix.mul_apply, Matrix.vecMulVec_apply, Fin.sum_univ_two, Pi.single_apply]
+      fin_cases r <;> fin_cases i <;> simp [N, rk1, Matrix.mul_apply, Matrix.vecMulVec_apply, Pi.single_apply]
     rw [this]; exact hI _ _ hB
   have hsub : Set.range (fun C : Matrix (Fin 2) (Fin 2) F => C * N (B i)) ⊆ I := by
     rintro _ ⟨C, rfl⟩; exact hI _ _ hN
@@ -82,8 +86,8 @@ theorem exists_invertible_row (v : Fin 2 → F) (hv : v ≠ 0) :
     ∃ P Q : Matrix (Fin 2) (Fin 2) F, P * Q = 1 ∧ Q * P = 1 ∧ P 0 = v := by
   by_cases h0 : v 0 ≠ 0
   · refine ⟨Matrix.of ![![v 0, v 1], ![0, 1]], Matrix.of ![![(v 0)⁻¹, -(v 0)⁻¹ * v 1], ![0, 1]], ?_, ?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h0]
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h0]
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h0]
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h0]
     · funext j; fin_cases j <;> simp
   · have h1 : v 1 ≠ 0 := by
       intro h1; apply hv; funext j; fin_cases j
@@ -91,13 +95,13 @@ theorem exists_invertible_row (v : Fin 2 → F) (hv : v ≠ 0) :
       · exact h1
     push Not at h0
     refine ⟨Matrix.of ![![v 0, v 1], ![1, 0]], Matrix.of ![![0, 1], ![(v 1)⁻¹, -(v 1)⁻¹ * v 0]], ?_, ?_, ?_⟩
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h0, h1]
-    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h0, h1]
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h0, h1]
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h0, h1]
     · funext j; fin_cases j <;> simp
 
 theorem N_eq_E_mul (P : Matrix (Fin 2) (Fin 2) F) : N (P 0) = colMat (Pi.single 0 1) * P := by
   ext i j
-  simp [N, rk1, colMat, Matrix.mul_apply, Matrix.vecMulVec_apply, Pi.single_apply]
+  simp [N, rk1, colMat, Matrix.mul_apply, Matrix.vecMulVec_apply]
 
 theorem exists_units_transport {y₀ y : Fin 2 → F} (hy₀ : y₀ ≠ 0) (hy : y ≠ 0) :
     ∃ u u' : Matrix (Fin 2) (Fin 2) F, u * u' = 1 ∧ u' * u = 1 ∧
@@ -450,7 +454,7 @@ theorem LT8.stepB {a b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hO : IsOrder 
       have heq : x * d₂ = x * (d₁ : ℍ[ℚ, a, b]) +
           (ℓ : ℚ) • (x * ((d₁ : ℍ[ℚ, a, b]) * (-(x₁ : ℍ[ℚ, a, b]) * (Finset.range e').sum (fun i => r₁ ^ i)))) := by
         rw [hd₂, hw₁, LT8.geom_succ, hr₁]
-        simp only [mul_add, mul_one, smul_mul_assoc, mul_smul_comm, mul_assoc]
+        simp only [mul_add, mul_one, smul_mul_assoc, mul_smul_comm]
       rw [heq]
       refine L₀.add_mem hxd₁ ?_
       exact hℓL₀ ⟨_, hO.mul_mem hxΛ (hO.mul_mem d₁.2 (hO.mul_mem (Λ.neg_mem x₁.2) (LT8.geom_mem Λ hO hr₁Λ e')))⟩

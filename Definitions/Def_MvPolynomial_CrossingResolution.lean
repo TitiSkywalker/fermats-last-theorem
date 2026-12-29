@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingQuotient
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +27,7 @@ theorem aeval_rel_eq_zero {A : Type*} [CommRing A] [Algebra W A] (a b : A)
     (h : a * b = algebraMap W A t) :
     aeval ![a, b] (X 0 * X 1 - C t : MvPolynomial (Fin 2) W) = 0 := by
   rw [map_sub, map_mul, aeval_X, aeval_X, aeval_C]
-  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   rw [h, sub_self]
 
 def lift {A : Type*} [CommRing A] [Algebra W A] (a b : A) (h : a * b = algebraMap W A t) :

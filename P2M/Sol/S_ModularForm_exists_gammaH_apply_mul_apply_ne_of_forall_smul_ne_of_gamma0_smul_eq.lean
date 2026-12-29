@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import Theorems.Thm_ModularForm_exists_gamma1_coe_eq_pow_of_forall_slash_eq
-import Theorems.Thm_ModularForm_exists_gammaH_coe_eq_sum_of_forall_slash_eq
-import Theorems.Thm_PeriodPair_g2_ofTau_and_g3_ofTau
-import Theorems.Thm_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import Theorems.Thm_ModularForm_exists_gamma1_coe_eq_pow_of_forall_slash_eq
+public import Theorems.Thm_ModularForm_exists_gammaH_coe_eq_sum_of_forall_slash_eq
+public import Theorems.Thm_PeriodPair_g2_ofTau_and_g3_ofTau
+public import Theorems.Thm_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gammaH_apply_mul_apply_ne_of_forall_smul_ne_of_gamma0_smul_eq
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ def mpow {k : ℤ} (f : ModularForm 𝒮ℒ k) : (n : ℕ) → ModularForm 𝒮�
   | succ n ih =>
     ext τ
     change ((mpow f n).mul f) τ = ((⇑f) ^ (n + 1)) τ
-    simp [ModularForm.coe_mul, ih, pow_succ]
+    simp [ih, pow_succ]
 
 theorem E₄_cube_sub_E₆_sq_ne_zero (z : ℍ) : E₄ z ^ 3 - E₆ z ^ 2 ≠ 0 := fun h0 => by
   have h := ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq z
@@ -144,7 +149,7 @@ theorem solution (N : ℕ) [NeZero N]
       ∃ A : ModularForm 𝒮ℒ ((i : ℤ) * 2), A τ ≠ 0 := by
     intro a b i hi h4 h6
     refine ⟨((mpow E₄ a).mul (mpow E₆ b)).mcast (by rw [← hi]; push_cast; ring), ?_⟩
-    simp only [ModularForm.coe_mcast, ModularForm.coe_mul, Pi.mul_apply, coe_mpow, Pi.pow_apply]
+    simp only [ModularForm.coe_mcast, ModularForm.coe_mul, Pi.mul_apply, coe_mpow]
     refine mul_ne_zero ?_ ?_
     · rcases h4 with h | rfl
       · exact pow_ne_zero _ h
@@ -163,7 +168,7 @@ theorem solution (N : ℕ) [NeZero N]
       ((((CohCarrier.gamma0Units N ⟨γ₀, hγ₀⟩ * (h : (ZMod N)ˣ) : (ZMod N)ˣ) : ZMod N).val : ℂ) / N) ^ i := by
     intro i
     rw [hy]
-    simp only [hWv, mul_pow, Finset.mul_sum, Units.val_mul]
+    simp only [hWv, mul_pow, Finset.mul_sum]
     rfl
   have keyP : ∀ (i : ℕ) (A : ModularForm 𝒮ℒ ((i : ℤ) * 2)), A τ ≠ 0 →
       ∑ h : H, (PeriodPair.ofTau τ).weierstrassP ((((h : (ZMod N)ˣ) : ZMod N).val : ℂ) / N) ^ i =
@@ -224,7 +229,7 @@ theorem solution (N : ℕ) [NeZero N]
               ·
                 apply mul_left_cancel₀ (pow_ne_zero 1 hc0)
                 rw [← hxP, ← hyP]
-                simpa using hx1
+                exact hx1
               · obtain ⟨A, hA⟩ := anchor (m - 1) 1 (2 * m + 1) (by omega) (Or.inl h4) (Or.inl h6)
                 exact keyP (2 * m + 1) A hA)
       exact hτ γ hγ hγτ

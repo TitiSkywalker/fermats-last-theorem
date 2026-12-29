@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_algHom_tensorProduct_functionField_pullback_injective_isFractionRing
 
 set_option autoImplicit false
@@ -191,7 +197,7 @@ theorem iso_hom_comp_fstLeg :
       = ((fst c A) ∣_ U) ≫ hU.isoSpec.hom := by
   letI := algebraOfHom c U
   rw [pullbackAffineOpenIsoSpecTensor, ← pullbackSpecIso_inv_fst R Γ(X, U) A]
-  simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
+  simp only [Iso.trans_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
     pullback.lift_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc]
   rfl
 
@@ -204,7 +210,7 @@ theorem opens_ι_appTop_topIso_hom {Y : Scheme.{u}} (V : Y.Opens) :
 omit [CommRing R] in
 theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (W : Z.Opens) :
     W.topIso.inv ≫ (g ∣_ W).appTop ≫ (g ⁻¹ᵁ W).topIso.hom = g.app W := by
-  simp only [Scheme.Opens.topIso_inv, eqToHom_op, TopologicalSpace.Opens.map_top,
+  simp only [eqToHom_op, TopologicalSpace.Opens.map_top,
     Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
   erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
 
@@ -386,8 +392,7 @@ local notation "ϖ" => pullback.snd x (Spec.map (CommRingCat.ofHom (algebraMap K
 theorem functionFieldMap_comp_baseToFunctionField :
     (Scheme.Hom.functionFieldMap (π)).hom.comp (baseToFunctionField x) =
       (baseToFunctionField (ϖ)).comp (algebraMap K K') := by
-  haveI : Nonempty ((⊤ : X.Opens) : Scheme.{u}) := by
-    exact ⟨⟨genericPoint X, trivial⟩⟩
+  haveI : Nonempty ((⊤ : X.Opens) : Scheme.{u}) := ⟨⟨genericPoint X, trivial⟩⟩
   haveI : Nonempty (((π) ⁻¹ᵁ (⊤ : X.Opens) : (X').Opens) : Scheme.{u}) := by
     exact ⟨⟨genericPoint ((X') : Scheme.{u}), trivial⟩⟩
   ext a
@@ -400,7 +405,7 @@ theorem functionFieldMap_comp_baseToFunctionField :
         ((Scheme.ΓSpecIso (CommRingCat.of K)).inv a)) := by
     have h := congrArg (fun φ => (Scheme.Hom.appTop φ).hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv a))
       (pullback.condition (f := x) (g := Spec.map (CommRingCat.ofHom (algebraMap K K'))))
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
+    simp only [Scheme.Hom.comp_appTop, RingHom.coe_comp, Function.comp_apply] at h
     exact h
 
   have hnat : (Spec.map (CommRingCat.ofHom (algebraMap K K'))).appTop
@@ -408,7 +413,7 @@ theorem functionFieldMap_comp_baseToFunctionField :
       (Scheme.ΓSpecIso (CommRingCat.of K')).inv (algebraMap K K' a) := by
     have h := congrArg (fun φ => φ.hom a)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap K K')))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h
     exact h.symm
   show (Scheme.Hom.functionFieldMap (π)).hom
       ((X.presheaf.germ ⊤ (genericPoint X) trivial).hom
@@ -471,7 +476,7 @@ theorem exists_algHom_tensorProduct_functionField_pullback_injective_isFractionR
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | add a b ha hb => simp [map_add, ha, hb]
+    | add a b ha hb => simp [ha, hb]
     | tmul c s =>
       have hcs : (c ⊗ₜ[K] s : K' ⊗[K] Γ(X, U)) = c • ((1 : K') ⊗ₜ[K] s) := by
         rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
@@ -538,5 +543,4 @@ theorem solution
         Φ (1 ⊗ₜ X.germToFunctionField U s) =
           (pullback x (Spec.map (CommRingCat.ofHom (algebraMap K K')))).germToFunctionField
             ((pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ⁻¹ᵁ U)
-            ((pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K K')))).app U s) := by
-  exact AlgebraicGeometry.exists_algHom_tensorProduct_functionField_pullback_injective_isFractionRing K' x
+            ((pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K K')))).app U s) := AlgebraicGeometry.exists_algHom_tensorProduct_functionField_pullback_injective_isFractionRing K' x

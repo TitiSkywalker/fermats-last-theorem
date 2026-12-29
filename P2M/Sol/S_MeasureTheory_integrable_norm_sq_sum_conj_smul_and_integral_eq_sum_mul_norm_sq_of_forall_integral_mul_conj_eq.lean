@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_integrable_norm_sq_sum_conj_smul_and_integral_eq_sum_mul_norm_sq_of_forall_integral_mul_conj_eq
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem integrable_mul_conj (a b : X → ℂ) (ha : MemLp a 2 ρ) (hb : MemLp b 
   have hb' := (memLp_two_iff_integrable_sq_norm hb.1).1 hb
   have hpt : ∀ x, ‖a x * conj (b x)‖ ≤ (‖a x‖ ^ 2 + ‖b x‖ ^ 2) / 2 := fun x => by
     rw [norm_mul, RCLike.norm_conj]
-    nlinarith [sq_nonneg (‖a x‖ - ‖b x‖)]
+    linarith [sq_nonneg (‖a x‖ - ‖b x‖)]
   have hm : AEStronglyMeasurable (fun x => a x * conj (b x)) ρ :=
     ha.1.mul (Complex.continuous_conj.comp_aestronglyMeasurable hb.1)
   exact Integrable.mono' ((ha'.add hb').div_const 2) hm (Filter.Eventually.of_forall hpt)

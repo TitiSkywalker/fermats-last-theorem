@@ -1,11 +1,16 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.Complex.Circle
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Definitions.Def_LanglandsTunnell_ArchEpsilon
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.Complex.Circle
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchPlace_complexZeta_complexTestFun_complexCharFun_eq_pi_mul_GammaComplex
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ private theorem realZeta_realTestFun_realCharFun_eq_GammaReal (u : ℂ) (a : ZMo
     have habs0 : (0 : ℝ) < |x| := abs_pos.mpr hx
     have habsC : ((|x| : ℝ) : ℂ) ≠ 0 := by exact_mod_cast habs0.ne'
     rw [charExt_of_ne_zero (realCharFun u a) hx, realCharFun_val]
-    simp only [realTestFun, Units.val_mk0]
+    simp only [Units.val_mk0]
     have hexp : Complex.exp (-(↑Real.pi * (x : ℂ) ^ 2))
         = (Real.exp (-(Real.pi * |x| ^ 2)) : ℂ) := by
       rw [Complex.ofReal_exp]
@@ -151,7 +156,7 @@ private theorem realZeta_realTestFun_realCharFun_eq_GammaReal (u : ℂ) (a : ZMo
     simp
   have hcongr : realZeta volume (realTestFun a) (realCharFun u a) s
       = ∫ x : ℝ, (fun t : ℝ => ((t : ℂ) ^ (z - 1)) * (Real.exp (-(Real.pi * t ^ 2)) : ℂ)) |x| := by
-    simp only [realZeta]
+    simp only
     refine integral_congr_ae (h0ae.mono fun x hx => ?_)
     exact hpt x hx
   rw [hcongr, integral_comp_abs_cx
@@ -259,7 +264,7 @@ private theorem complexZeta_complexTestFun_complexCharFun_eq_pi_mul_GammaComplex
       ring_nf
     have hphase := conj_pow_mul_pow_mul_phase_zpow (k := k) hz
     rw [charExt_of_ne_zero (complexCharFun u k) hz, complexCharFun_apply]
-    simp only [complexTestFun, anglePhase, Units.val_mk0]
+    simp only [anglePhase, Units.val_mk0]
     calc (starRingEnd ℂ z) ^ k.toNat * z ^ (-k).toNat
           * Complex.exp (-(2 * (Real.pi : ℂ) * ((‖z‖ : ℝ) : ℂ) ^ 2))
           * (((‖z‖ : ℝ) : ℂ) ^ (2 * u) * (z / ((‖z‖ : ℝ) : ℂ)) ^ k)

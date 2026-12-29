@@ -1,17 +1,21 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_Petersson
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_petersson_add_left
-import Theorems.Thm_CuspForm_petersson_smul_left
-import Theorems.Thm_CuspForm_petersson_conj_symm
-import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
-import Theorems.Thm_CuspForm_petersson_heckeTLin
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_Petersson
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_petersson_add_left
+public import Theorems.Thm_CuspForm_petersson_smul_left
+public import Theorems.Thm_CuspForm_petersson_conj_symm
+public import Theorems.Thm_CuspForm_petersson_self_eq_zero_iff
+public import Theorems.Thm_CuspForm_petersson_heckeTLin
+public import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
+public import Theorems.Thm_CuspForm_exists_isNormalizedEigenform_of_forall_heckeTLin_eq_smul
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_sum_slash_S_mul_T_zpow_mul_S_inv_eq_zero
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -29,7 +33,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (f : ι → ℍ → ℂ) (k : ℤ
     (∑ i ∈ s, f i) ∣[k] g = ∑ i ∈ s, (f i ∣[k] g) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 section perm
@@ -428,7 +432,7 @@ theorem lowSL_mul_lowSL (x y : ℤ) : lowSL x * lowSL y = lowSL (x + y) := by
   apply Subtype.ext
   show (lowSL x : Matrix (Fin 2) (Fin 2) ℤ) * (lowSL y : Matrix (Fin 2) (Fin 2) ℤ) = lowSL (x + y)
   rw [lowSL_coe, lowSL_coe, lowSL_coe]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 theorem lowSL_zero : lowSL 0 = 1 := by
   apply Subtype.ext
@@ -472,7 +476,7 @@ theorem r_mul_r_inv_mem [NeZero R₀] [NeZero q] (i i' : Fin q)
     (h : r R₀ q i * (r R₀ q i')⁻¹ ∈ CongruenceSubgroup.Gamma0 R) : i = i' := by
   rw [r, r, lowSL_inv, lowSL_mul_lowSL, mem_Gamma0_iff_dvd, lowSL_coe, ← hqR] at h
   have h' : ((R₀ : ℤ) * q) ∣ (R₀ : ℤ) * ((i : ℕ) - (i' : ℕ)) := by
-    have := h; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    have := h; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
       Matrix.cons_val_fin_one] at this
     push_cast at this
     convert this using 1; ring
@@ -615,7 +619,7 @@ theorem solution
   have hqR' : R₀ * q = R := by rw [mul_comm]; exact hqR
   have h := congrArg (fun F : CuspForm (CongruenceSubgroup.Gamma0 R₀) 2 => (⇑F : ℍ → ℂ))
     (AlliAux1Trvan.trd_eq_zero hqR' hqR₀ hq hg)
-  simp only [AlliAux1Trvan.coe_trd, CuspForm.coe_zero] at h
+  simp only [AlliAux1Trvan.coe_trd] at h
   refine Eq.trans ?_ h
   refine Finset.sum_congr rfl fun j _ => ?_
   have hc : (-((R₀ * j : ℕ) : ℤ)) = -((R₀ : ℤ) * j) := by push_cast; ring

@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_sum_add_eq_zero_of_isUnit_of_forall_v_apply_eq_mul_zpow
 
 set_option autoImplicit false
@@ -118,7 +124,7 @@ theorem exists_ratPair_v_evalAt_eq (f : ↥(holRing ϖ)) (hf : IsUnit f) (n : �
   have hpt : ∀ z : ↥(upperHalfPlane K₀ K),
       (f : ↥(upperHalfPlane K₀ K) → K) z * (g : ↥(upperHalfPlane K₀ K) → K) z = 1 := fun z => by
     have := congrArg (fun h : ↥(holRing ϖ) => (h : ↥(upperHalfPlane K₀ K) → K) z) hfg
-    simpa using this
+    exact this
   obtain ⟨r, hr, -, hlim⟩ := f.2 n
   obtain ⟨B, hB⟩ := (g.2 n).bounded
   by_cases hB0 : B = 0

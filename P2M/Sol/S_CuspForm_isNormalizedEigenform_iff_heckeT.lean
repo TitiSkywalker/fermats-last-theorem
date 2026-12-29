@@ -1,10 +1,14 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_coeffHecke
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModularFormClass_heckeT_eq_smul_iff
-import Theorems.Thm_ModularFormClass_heckeU_eq_smul_iff
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_coeffHecke
+public import Theorems.Thm_ModularFormClass_heckeT_eq_smul_iff
+public import Theorems.Thm_ModularFormClass_heckeU_eq_smul_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_isNormalizedEigenform_iff_heckeT
 
 set_option autoImplicit false

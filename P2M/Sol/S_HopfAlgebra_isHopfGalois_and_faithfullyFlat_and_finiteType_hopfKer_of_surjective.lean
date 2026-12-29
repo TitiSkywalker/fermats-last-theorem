@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_isCocomm_of_finiteType_of_surjective
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing
-import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_isCocomm_of_finiteType_of_surjective
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_hopfKer_of_surjective_of_isPrincipalIdealRing
+public import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isHopfGalois_and_faithfullyFlat_and_finiteType_hopfKer_of_surjective
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -101,7 +106,7 @@ theorem span_augSet_qcF_le :
   refine Ideal.span_le.mpr ?_
   rintro w ⟨hw, hεw⟩
   obtain ⟨⟨h, s⟩, hs⟩ := IsLocalizedModule.surj (nonZeroDivisors R) (TensorProduct.mk R F H 1) w
-  simp only [TensorProduct.mk_apply] at hs
+  simp only at hs
 
   have hsw : (s : R) • w = (1 : F) ⊗ₜ[R] h := hs
   have hs0 : (algebraMap R F s) ≠ 0 :=

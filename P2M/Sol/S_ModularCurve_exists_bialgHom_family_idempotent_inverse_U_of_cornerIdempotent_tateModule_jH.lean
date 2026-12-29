@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Theorems.Thm_ModularCurve_heckeOperatorHAlong_comm
-import Theorems.Thm_ModularCurve_heckeOperatorHAlong_diamondHBar_comm
-import Theorems.Thm_ModularCurve_diamondHBar_mul
-import Definitions.Def_PDivisibleGroup_Points
-import Theorems.Thm_PDivisibleGroup_exists_tateModule_apply_eq_and_apply_eq_zero_iff_and_free_finrank_of_natCard_point_eq
-import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
-import Theorems.Thm_PDivisibleGroup_eq_of_forall_point_toAlgHom_apply_eq
-import Theorems.Thm_Bialgebra_exists_bialgHom_coe_eq_of_comp_convMul
-import Theorems.Thm_PDivisibleGroup_exists_moduleEnd_tateModule_apply_eq_pointsMkAdd_comp_of_comp_transition_eq
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Theorems.Thm_ModularCurve_heckeOperatorHAlong_comm
+public import Theorems.Thm_ModularCurve_heckeOperatorHAlong_diamondHBar_comm
+public import Theorems.Thm_ModularCurve_diamondHBar_mul
+public import Definitions.Def_PDivisibleGroup_Points
+public import Theorems.Thm_PDivisibleGroup_exists_tateModule_apply_eq_and_apply_eq_zero_iff_and_free_finrank_of_natCard_point_eq
+public import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
+public import Theorems.Thm_PDivisibleGroup_eq_of_forall_point_toAlgHom_apply_eq
+public import Theorems.Thm_Bialgebra_exists_bialgHom_coe_eq_of_comp_convMul
+public import Theorems.Thm_PDivisibleGroup_exists_moduleEnd_tateModule_apply_eq_pointsMkAdd_comp_of_comp_transition_eq
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_bialgHom_family_idempotent_inverse_U_of_cornerIdempotent_tateModule_jH
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring
@@ -40,7 +45,7 @@ theorem point_comp_one {v : ℕ} {L : Type} [CommRing L] [Algebra O L] (χ : �
   rw [AlgHom.convOne_def, AlgHom.convOne_def]
   congr 1
   ext a
-  simp [AlgHom.comp_apply]
+  simp
 
 noncomputable def evalAt {v : ℕ} {L : Type} [CommRing L] [Algebra O L] (χ : 𝒢.level v →ₐ[O] L) :
     E 𝒢 v →* WithConv (𝒢.level v →ₐ[O] L) where
@@ -260,8 +265,7 @@ theorem comp_comm_of_realises {ψ ψ' : ∀ v : ℕ, 𝒢.level v →ₐc[O] �
     have h3 := hψ v (PDivisibleGroup.Point.ofAlgHom (χ.comp (ψ' v : 𝒢.level v →ₐ[O] 𝒢.level v)))
     have h4 := hψ' v (PDivisibleGroup.Point.ofAlgHom χ)
 
-    simp only [PDivisibleGroup.Point.toAlgHom, PDivisibleGroup.Point.ofAlgHom, WithConv.ofConv_toConv,
-      AlgHom.comp_assoc] at h1 h2 h3 h4 ⊢
+    simp only [PDivisibleGroup.Point.toAlgHom, PDivisibleGroup.Point.ofAlgHom, AlgHom.comp_assoc] at h1 h2 h3 h4 ⊢
     have hc : (((ψ v).comp (ψ' v) : 𝒢.level v →ₐc[O] 𝒢.level v) : 𝒢.level v →ₐ[O] 𝒢.level v) =
         (ψ v : 𝒢.level v →ₐ[O] 𝒢.level v).comp (ψ' v : 𝒢.level v →ₐ[O] 𝒢.level v) := rfl
     have hc' : (((ψ' v).comp (ψ v) : 𝒢.level v →ₐc[O] 𝒢.level v) : 𝒢.level v →ₐ[O] 𝒢.level v) =

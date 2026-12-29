@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_PlaceDecomp_exists_fin_mul_forall_exists_finprod_smul_eq_of_tower
 
@@ -211,12 +216,12 @@ theorem solution
     exact (he j).symm
   have hy_eq : (∏ ρ : ↥(NumberField.PlaceDecomp.decomp E L (HeightOneSpectrum.under (𝓞 L) w)), ρ • ((b₁ * (d j)⁻¹ : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L)ˣ) : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L))) = (HeightOneSpectrum.Extension.adicCompletionSemialgHom E L (⟨HeightOneSpectrum.under (𝓞 L) w, rfl⟩ : (HeightOneSpectrum.under (𝓞 E) (HeightOneSpectrum.under (𝓞 L) w)).Extension (𝓞 L))) ((a * (c i * e j)⁻¹ : ((HeightOneSpectrum.under (𝓞 E) (HeightOneSpectrum.under (𝓞 L) w)).adicCompletion E)ˣ) : ((HeightOneSpectrum.under (𝓞 E) (HeightOneSpectrum.under (𝓞 L) w)).adicCompletion E)) := by
     have hY : ((b₁ * (d j)⁻¹ : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L)ˣ) : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L)) = (b₁ : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L)) * ((d j : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L)ˣ) : ((HeightOneSpectrum.under (𝓞 L) w).adicCompletion L))⁻¹ := by
-      simp [Units.val_mul, Units.val_inv_eq_inv_val]
+      simp [Units.val_mul]
     rw [hY]
     simp only [smul_mul', smul_inv₀', Finset.prod_mul_distrib, Finset.prod_inv_distrib, hb₁', he']
     rw [← map_inv₀, ← map_mul]
     congr 1
-    simp only [Units.val_mul, Units.val_inv_eq_inv_val, mul_inv]
+    simp only [Units.val_mul, Units.val_inv_eq_inv_val]
     ring
 
   rw [coe_finprod_smul_units b₂ hcoeF, finprod_eq_prod_of_fintype]

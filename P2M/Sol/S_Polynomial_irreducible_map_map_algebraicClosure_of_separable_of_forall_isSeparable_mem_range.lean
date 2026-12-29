@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_nilradical_isPrime_of_isAlgebraic_of_forall_isSeparable_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 
 set_option autoImplicit false
@@ -205,7 +210,7 @@ lemma θP_map (F : (MvPolynomial (Fin d) K)[X]) (p : MvPolynomial (Fin d) K) :
       simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_X, AlgHom.coe_toRingHom,
         AlgHom.toRingHom_eq_coe, Algebra.TensorProduct.includeLeft_apply]
       rw [θP, MvPolynomial.aeval_X]
-  exact congrArg (fun f => f p) key |> fun h => by simpa using h
+  exact congrArg (fun f => f p) key |> fun h => h
 
 lemma Θ₀_map (F G : (MvPolynomial (Fin d) K)[X]) :
     Θ₀ F (G.map (MvPolynomial.map (algebraMap K (Kb K)))) = (mkH F G) ⊗ₜ[K] (1 : Kb K) := by
@@ -222,7 +227,7 @@ lemma Θ₀_map (F G : (MvPolynomial (Fin d) K)[X]) :
         AlgHom.coe_toRingHom, AlgHom.toRingHom_eq_coe, Algebra.TensorProduct.includeLeft_apply]
       rw [Θ₀, Polynomial.aevalTower_X]
   have := congrArg (fun f => f G) key
-  simpa using this
+  exact this
 
 lemma Θ₀_Fb (F : (MvPolynomial (Fin d) K)[X]) : Θ₀ F (Fb F) = 0 := by
   rw [Fb, Θ₀_map, mkH_self, TensorProduct.zero_tmul]

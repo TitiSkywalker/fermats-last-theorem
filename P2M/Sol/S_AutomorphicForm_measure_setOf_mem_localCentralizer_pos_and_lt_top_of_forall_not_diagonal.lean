@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_measure_setOf_mem_localCentralizer_pos_and_lt_top_of_forall_not_diagonal
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ def lin (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) : Matrix (Fin 2) (Fin 2) F := 
 
 theorem lin_apply (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) (i j : Fin 2) :
     lin γ x y i j = x * (1 : Matrix (Fin 2) (Fin 2) F) i j + y * γ i j := by
-  simp [lin, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  simp [lin, Matrix.add_apply, Matrix.smul_apply]
 
 theorem eta_fin_two (M : Matrix (Fin 2) (Fin 2) F) : M = !![M 0 0, M 0 1; M 1 0, M 1 1] := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
@@ -136,8 +142,7 @@ theorem eq_lin_of_commute (hreg : IsRegularSemisimple γ₀) (M : Matrix (Fin 2)
   have hr' : r = q * c / b := by field_simp; linear_combination h00
   have hs' : s = p - q * (a - d) / b := by field_simp; linear_combination h01
   rw [hM, lin_eq, hγ]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-    Matrix.empty_val']
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   ext i j; fin_cases i <;> fin_cases j <;> simp [hr', hs'] <;> field_simp <;> ring
 
 theorem exists_eq_lin_of_commute (M : Matrix (Fin 2) (Fin 2) F)
@@ -353,10 +358,10 @@ theorem norm_inv_apply_le (g : GL (Fin 2) (v.adicCompletion K)) (R : ℝ)
     rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
   rw [hinv, Matrix.smul_apply, smul_eq_mul, norm_mul, norm_inv, hdet, inv_one, one_mul]
   fin_cases i <;> fin_cases j
-  · simpa using h 1 1
+  · exact h 1 1
   · simpa using h 0 1
   · simpa using h 1 0
-  · simpa using h 0 0
+  · exact h 0 0
 
 include hreg hns in
 

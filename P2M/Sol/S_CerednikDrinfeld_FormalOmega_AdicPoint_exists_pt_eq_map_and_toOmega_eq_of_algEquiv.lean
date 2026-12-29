@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_exists_pt_eq_map_and_toOmega_eq_of_algEquiv
 
 set_option autoImplicit false
@@ -46,14 +52,14 @@ theorem mem_lineBaseChange_iff_of_bijective (f : B →ₐ[𝒪] B') (hf : Functi
   have hφs : ∀ (b : B) (w : latticeBaseChange 𝒪 K₀ B M), φ (b • w) = f b • φ w := by
     intro b w
     induction w using TensorProduct.induction_on with
-    | zero => simp [φ]
-    | tmul x m => simp [φ, TensorProduct.smul_tmul', smul_eq_mul, LinearMap.rTensor_tmul]
+    | zero => simp
+    | tmul x m => simp [φ, TensorProduct.smul_tmul', smul_eq_mul]
     | add x y hx hy => simp only [smul_add, map_add, hx, hy]
   have hψs : ∀ (b : B') (w : latticeBaseChange 𝒪 K₀ B' M), ψ (b • w) = e.symm b • ψ w := by
     intro b w
     induction w using TensorProduct.induction_on with
-    | zero => simp [ψ]
-    | tmul x m => simp [ψ, TensorProduct.smul_tmul', smul_eq_mul, LinearMap.rTensor_tmul]
+    | zero => simp
+    | tmul x m => simp [ψ, TensorProduct.smul_tmul', smul_eq_mul]
     | add x y hx hy => simp only [smul_add, map_add, hx, hy]
   constructor
   · intro h
@@ -143,9 +149,9 @@ theorem solution
   have hσσ' : ∀ v, σ (σ' v) = v := fun v => funext fun i => s.apply_symm_apply _
   have hσ'σ : ∀ v, σ' (σ v) = v := fun v => funext fun i => s.symm_apply_apply _
   have hσ_add : ∀ u v, σ (u + v) = σ u + σ v := fun u v => funext fun i => map_add s _ _
-  have hσ_smul : ∀ (c : C) u, σ (c • u) = s c • σ u := fun c u => funext fun i => by simp [σ, smul_eq_mul, map_mul]
+  have hσ_smul : ∀ (c : C) u, σ (c • u) = s c • σ u := fun c u => funext fun i => by simp [σ, smul_eq_mul]
   have hσ'_add : ∀ u v, σ' (u + v) = σ' u + σ' v := fun u v => funext fun i => map_add s.symm _ _
-  have hσ'_smul : ∀ (c : C) u, σ' (c • u) = s.symm c • σ' u := fun c u => funext fun i => by simp [σ', smul_eq_mul, map_mul]
+  have hσ'_smul : ∀ (c : C) u, σ' (c • u) = s.symm c • σ' u := fun c u => funext fun i => by simp [σ', smul_eq_mul]
 
   have hgen : ∀ v : Fin 2 → C, v ∈ (fun w : Fin 2 → R => fun i => algebraMap R C (w i)) '' (x'.stdLine : Set (Fin 2 → R)) ↔
       σ' v ∈ (fun w : Fin 2 → R => fun i => algebraMap R C (w i)) '' (x.stdLine : Set (Fin 2 → R)) := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_isIntegral_adjoin_inv_of_bivariate_eq_zero_of_monic_of_symm
 
 set_option autoImplicit false
@@ -136,7 +142,7 @@ theorem InfLoc.exists_g
   have hsplit : ∑ j ∈ Finset.range (n + 2), aeval x⁻¹ (rev n P j) * y⁻¹ ^ (n + 1 - j)
       = aeval x⁻¹ (rev n P 0) * y⁻¹ ^ (n + 1) + ∑ j ∈ Finset.Ico 1 (n + 2), aeval x⁻¹ (rev n P j) * y⁻¹ ^ (n + 1 - j) := by
     rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < n + 2)]
-    simp only [Nat.sub_zero, zero_add]
+    simp only [Nat.sub_zero]
   have key : c * (∑ j ∈ Finset.range (n + 2), aeval x⁻¹ (rev n P j) * y⁻¹ ^ (n + 1 - j)) = 0 := by rw [hrev, mul_zero]
   rw [hsplit, mul_add, ← mul_assoc, hc, one_mul, Finset.mul_sum] at key
   convert key using 2

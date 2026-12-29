@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_exists_isInvertible_isNodeUnitModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedProjectiveLines_exists_isInvertible_isNodeUnitModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_IsNodeUnitModule_pullback_baseChangeSnd
 
 set_option autoImplicit false
@@ -600,7 +605,7 @@ theorem exists_unit_pair [IsClosedImmersion i₁] (ha : Function.Injective a) (u
   let V : X.Opens := ⟨Sᶜ, hS.isOpen_compl⟩
   have hx₀V : x₀ ∈ V := by
     change x₀ ∉ S
-    simp only [S, Set.mem_iUnion, Set.mem_singleton_iff, Set.mem_setOf_eq, not_exists]
+    simp only [S, Set.mem_iUnion, Set.mem_singleton_iff, not_exists]
     exact fun k hk e => hk e.symm
   have hV : ∀ k, nodePt M₁ i₁ a k ∈ V → nodePt M₁ i₁ a k = x₀ := by
     intro k hk

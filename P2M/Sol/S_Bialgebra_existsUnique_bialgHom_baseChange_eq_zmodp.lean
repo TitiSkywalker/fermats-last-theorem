@@ -1,8 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
-import Theorems.Thm_AlgHom_eq_of_forall_sub_mem_of_le_jacobson_of_formallyUnramified
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallyEtale_existsUnique_algHom_baseChange_eq_of_module_finite_free_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
 
 set_option autoImplicit false
@@ -47,7 +50,7 @@ noncomputable def Θ : (ZMod p ⊗[𝓞] L) ⊗[ZMod p] (ZMod p ⊗[𝓞] L) →
 
 theorem Θ_tmul (s s' : ZMod p) (l l' : L) :
     Θ p L ((s ⊗ₜ[𝓞] l) ⊗ₜ[ZMod p] (s' ⊗ₜ[𝓞] l')) = (s * s') ⊗ₜ[𝓞] (l ⊗ₜ[𝓞] l') := by
-  simp [Θ, Algebra.TensorProduct.productMap_apply_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [Θ, Algebra.TensorProduct.tmul_mul_tmul]
 
 end tensor
 

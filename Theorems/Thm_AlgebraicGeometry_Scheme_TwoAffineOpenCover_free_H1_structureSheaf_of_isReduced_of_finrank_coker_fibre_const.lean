@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_H1_structureSheaf_of_isReduced_of_finrank_coker_fibre_const
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Mathlib.RingTheory.Noetherian.Defs
+public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_free_H1_structureSheaf_of_isReduced_of_finrank_coker_fibre_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

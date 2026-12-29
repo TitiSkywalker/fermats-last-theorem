@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finrankAlong_eq_and_trace_eq_of_constantFieldExtension_of_isAlgClosed
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem span_range_algebraMap_eq_top
   have hinv : ∀ x ∈ A, x⁻¹ ∈ A := by
     intro x hx
     have := Subalgebra.inv_mem_of_algebraic (A := A) (x := ⟨x, hx⟩) (hAint x hx).isAlgebraic
-    simpa using this
+    exact this
 
   let T : IntermediateField E F'E := (A.restrictScalars E).toIntermediateField (fun x hx => hinv x hx)
   have hT : T = ⊤ := by
@@ -197,8 +202,7 @@ theorem linearIndependent_algebraMap
   have key : ∑ j ∈ s, r j • algebraMap F' F'E (b j) =
       ∑ a ∈ T, (⟨f₀ (κF a), hmemA' (κF a)⟩ : A') • algebraMap E F'E (ε a) := by
     calc ∑ j ∈ s, r j • algebraMap F' F'E (b j)
-        = ∑ j ∈ s, φE (r j : FE) * algebraMap F' F'E (b j) := by
-          exact Finset.sum_congr rfl fun j _ => rfl
+        = ∑ j ∈ s, φE (r j : FE) * algebraMap F' F'E (b j) := Finset.sum_congr rfl fun j _ => rfl
       _ = ∑ j ∈ s, ∑ a ∈ T, algebraMap F' F'E (φ (g (r j) a)) * algebraMap E F'E (ε a) *
             algebraMap F' F'E (b j) := by
           refine Finset.sum_congr rfl fun j hj => ?_

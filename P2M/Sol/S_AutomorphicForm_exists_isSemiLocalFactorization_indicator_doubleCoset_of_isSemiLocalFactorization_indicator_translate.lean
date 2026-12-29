@@ -1,19 +1,25 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSemiLocalFactorization_indicator_doubleCoset_of_isSemiLocalFactorization_indicator_translate
 
 set_option autoImplicit false
@@ -197,7 +203,7 @@ theorem mem_unitsOutside_iff {g : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)} :
       ∀ w, w ∉ above K L S → AdelicLevel.finComponent (𝓞 L) L w g ∈ AutomorphicForm.localIntegralSet L w := by
   show g ∈ AutomorphicForm.integralUnitsSet _ ↔ _
   simp only [AutomorphicForm.mem_integralUnitsSet, SetLike.mem_coe, mem_intOutside,
-    AutomorphicForm.mem_localIntegralSet, AdelicLevel.finComponent_apply, ← map_inv]
+    AutomorphicForm.mem_localIntegralSet, AdelicLevel.finComponent_apply]
   exact ⟨fun h w hw => ⟨fun i j => h.1 i j w hw, fun i j => h.2 i j w hw⟩,
     fun h => ⟨fun i j w hw => (h w hw).1 i j, fun i j w hw => (h w hw).2 i j⟩⟩
 
@@ -405,7 +411,7 @@ theorem hasCompactSupport_gluedAbove
       refine Set.mem_iUnion.mpr ⟨(i, j), Set.mem_union_right _ ⟨_, hsupp _ (mem_above_iff.mp hw), ?_⟩⟩
       have e1 : (AutomorphicForm.semiLocalComponent K L (w.under (𝓞 K)) h)⁻¹ =
           AutomorphicForm.semiLocalComponent K L (w.under (𝓞 K)) h⁻¹ := (map_inv _ _).symm
-      simp only [e1]
+      simp only
       exact (key w h⁻¹ i j).symm
     · simp only [D, if_neg hw]
       have := (AutomorphicForm.mem_localIntegralSet L w).mp (hmem w hw)

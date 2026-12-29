@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem rot_zero : rot 0 = 1 := by
 theorem rot_add (s t : ℝ) : rot (s + t) = rot s * rot t := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
 
 theorem rot_mul_rot_neg (θ : ℝ) : rot θ * rot (-θ) = 1 := by
   rw [← rot_add, add_neg_cancel, rot_zero]
@@ -460,7 +466,7 @@ theorem radFloor_pos (hg : g.det ≠ 0) : 0 < radFloor g := by
 
 theorem floor_aux {A D f : ℝ} (hA : 0 < A) (hD : 0 < D) (u : ℝ) :
     min (D / (1 + 2 * f ^ 2)) (A / 2) * (1 + u ^ 2) ≤ A * (u - f) ^ 2 + D := by
-  have h1 : 1 + u ^ 2 ≤ (1 + 2 * f ^ 2) + 2 * (u - f) ^ 2 := by nlinarith [sq_nonneg (u - 2 * f), sq_nonneg f]
+  have h1 : 1 + u ^ 2 ≤ (1 + 2 * f ^ 2) + 2 * (u - f) ^ 2 := by linarith [sq_nonneg (u - 2 * f), sq_nonneg f]
   have hf2 : 0 < 1 + 2 * f ^ 2 := by positivity
   have hmin0 : 0 ≤ min (D / (1 + 2 * f ^ 2)) (A / 2) := le_min (div_nonneg hD.le hf2.le) (by linarith)
   calc min (D / (1 + 2 * f ^ 2)) (A / 2) * (1 + u ^ 2)
@@ -620,8 +626,7 @@ theorem norm_Ψ (u : ℂ) (t : ℝ) : ‖Ψ u t‖ = Real.exp (-u.re * t) := by
   unfold Ψ
   rw [Complex.norm_exp]
   congr 1
-  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re, Complex.neg_im,
-    zero_mul, sub_zero]
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re, zero_mul, sub_zero]
   ring
 
 theorem norm_iteratedDeriv_Ψ_le (u : ℂ) (j : ℕ) (t : ℝ) :
@@ -825,7 +830,7 @@ theorem norm_fourierIntegral_cpow_radR_mul_le_polyDecay
         (pow_nonneg (div_nonneg (by norm_num : (0:ℝ) ≤ 2) hc.le) N)
       exact Real.rpow_le_rpow_of_nonpos h1ξ h2 (neg_nonpos_of_nonneg (Nat.cast_nonneg N))
     have hstep4 : (MN * (2 / c) ^ N : ℝ) ≤ M0 * 2 ^ N + MN * (2 / c) ^ N + 1 := by
-      nlinarith [mul_nonneg hM00 (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) N)]
+      linarith [mul_nonneg hM00 (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) N)]
     calc ‖VectorFourier.fourierIntegral 𝐞 volume L.toLinearMap₁₂ f ξ‖
         ≤ MN * (c * ‖ξ‖) ^ (-(N:ℝ)) := hdiv
       _ ≤ MN * ((2 / c) ^ N * (1 + ‖ξ‖) ^ (-(N:ℝ))) :=

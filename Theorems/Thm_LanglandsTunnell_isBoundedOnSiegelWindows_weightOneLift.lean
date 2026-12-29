@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
+module
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option autoImplicit false

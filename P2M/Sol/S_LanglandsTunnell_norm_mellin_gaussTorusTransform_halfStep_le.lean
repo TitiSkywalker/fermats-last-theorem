@@ -1,16 +1,18 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral
-import Theorems.Thm_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
-import Theorems.Thm_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
-import Theorems.Thm_LanglandsTunnell_exists_forall_norm_Gamma_add_mul_I_le_mul_rpow_mul_norm_Gamma
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral
+public import Theorems.Thm_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
+public import Theorems.Thm_LanglandsTunnell_exists_forall_norm_Gamma_add_mul_I_le_mul_rpow_mul_norm_Gamma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_norm_mellin_gaussTorusTransform_halfStep_le
 
 set_option autoImplicit false
@@ -38,7 +40,7 @@ theorem rpow_le_exp_mul_rpow {w ℓ : ℝ} (hw0 : 0 < w) (hlo : ℓ - 1 ≤ Real
   have h := abs_mul (α' - α) (Real.log w - ℓ)
   have : |(α' - α) * (Real.log w - ℓ)| ≤ |α' - α| * 1 := by rw [h]; exact mul_le_mul_of_nonneg_left this (abs_nonneg _)
   have := le_abs_self ((α' - α) * (Real.log w - ℓ))
-  nlinarith
+  linarith
 
 end OcBoxRatio
 
@@ -149,7 +151,7 @@ theorem LanglandsTunnell.halfStep_logBook
     have t2 : (Δα - Δβ) * c ≤ |Δα - Δβ| * (Real.log 2 / 4) := by
       calc (Δα - Δβ) * c ≤ |Δα - Δβ| * c := mul_le_mul_of_nonneg_right (le_abs_self _) hc0
         _ ≤ |Δα - Δβ| * (Real.log 2 / 4) := mul_le_mul_of_nonneg_left hc1 (abs_nonneg _)
-    nlinarith
+    linarith
 
   have h2 : (Δα + Δβ) * u' / 2 ≤ (Δα + Δβ) / 6 * Real.log y + |Δα + Δβ| / 6 * ((abs lpa) + Real.log 2) := by
     rw [hu']
@@ -171,8 +173,8 @@ theorem LanglandsTunnell.halfStep_logBook
 
   have hlog : Real.log M₀ + d * Real.log y + (Δα * lw' + Δβ * (u' - lw') + |Δα| + |Δβ|) ≤ Real.log δ := by
     have : Real.log M₀ + d * Real.log y + (Δα * lw' + Δβ * (u' - lw') + |Δα| + |Δβ|)
-        ≤ Real.log M₀ + C₂ + (d + (Δα + Δβ) / 6) * Real.log y := by rw [hC₂]; nlinarith
-    nlinarith
+        ≤ Real.log M₀ + C₂ + (d + (Δα + Δβ) / 6) * Real.log y := by rw [hC₂]; linarith
+    linarith
 
   have e : M₀ * y ^ d * Real.exp (Δα * lw' + Δβ * (u' - lw') + |Δα| + |Δβ|)
       = Real.exp (Real.log M₀ + d * Real.log y + (Δα * lw' + Δβ * (u' - lw') + |Δα| + |Δβ|)) := by
@@ -220,7 +222,7 @@ theorem solution
   set yof : ℝ → ℝ := fun x => (x + q.re + 1) / 2 with hyof
   set Sof : ℝ → ℂ := fun x => ((x : ℂ) + q + 1) / 2 with hSof
   have hS_eq : ∀ x : ℝ, Sof x = ((yof x : ℝ) : ℂ) + ((τ : ℝ) : ℂ) * Complex.I := by
-    intro x; simp only [hSof, hyof, hτ]; apply Complex.ext <;> simp <;> ring
+    intro x; simp only [hSof, hyof]; apply Complex.ext <;> simp <;> ring
   set G : ℝ → ℝ → ℝ → ℂ := fun y w r =>
       ((1 + ((w * r) ^ 2)⁻¹ : ℝ) : ℂ) ^ (-(((y : ℝ) : ℂ) + ((τ : ℝ) : ℂ) * Complex.I)) * ((w : ℝ) : ℂ) ^ A * ((r : ℝ) : ℂ) ^ B *
         (Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ) with hG
@@ -229,7 +231,7 @@ theorem solution
   have hnormG : ∀ (y w r : ℝ), 0 < w → 0 < r → ‖G y w r‖ = T y w r := by
     intro y w r hw hr
     have hv : 0 < 1 + ((w * r) ^ 2)⁻¹ := by positivity
-    simp only [hG, hT]
+    simp only [hG]
     rw [norm_mul, norm_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hv, Complex.norm_cpow_eq_rpow_re_of_pos hw,
       Complex.norm_cpow_eq_rpow_re_of_pos hr, Complex.norm_real, Real.norm_of_nonneg (Real.exp_nonneg _)]
     congr 2
@@ -250,7 +252,7 @@ theorem solution
       rw [← hS_eq x]
     refine ⟨?_, ?_⟩
     · rw [hM]; simp only [hcof, hSof, hG, hA, hB, hexp]
-    · simpa only [hG, hA, hB, hexp] using hI
+    · simpa only [hG, hB, hexp] using hI
 
   set A' : ℂ := κ - 1 - 1 - q' with hA'
   set B' : ℂ := p' - q' - 1 with hB'
@@ -260,7 +262,7 @@ theorem solution
   set Sof' : ℝ → ℂ := fun x => ((((x - 1 : ℝ)) : ℂ) + q' + 1) / 2 with hSof'
   have hS'_eq : ∀ x : ℝ, Sof' x = ((yof' x : ℝ) : ℂ) + ((τ' : ℝ) : ℂ) * Complex.I := by
     intro x; simp only [hSof', hyof', hτ']; apply Complex.ext <;> simp <;> ring
-  have hyy' : ∀ x : ℝ, yof' x = yof x + d := by intro x; simp only [hyof', hyof, hd]; ring
+  have hyy' : ∀ x : ℝ, yof' x = yof x + d := by intro x; simp only [hyof', hyof]; ring
   set G' : ℝ → ℝ → ℝ → ℂ := fun y w r =>
       ((1 + ((w * r) ^ 2)⁻¹ : ℝ) : ℂ) ^ (-(((y : ℝ) : ℂ) + ((τ' : ℝ) : ℂ) * Complex.I)) * ((w : ℝ) : ℂ) ^ A' * ((r : ℝ) : ℂ) ^ B' *
         (Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ) with hG'
@@ -269,7 +271,7 @@ theorem solution
   have hnormG' : ∀ (y w r : ℝ), 0 < w → 0 < r → ‖G' y w r‖ = T' y w r := by
     intro y w r hw hr
     have hv : 0 < 1 + ((w * r) ^ 2)⁻¹ := by positivity
-    simp only [hG', hT']
+    simp only [hG']
     rw [norm_mul, norm_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos hv, Complex.norm_cpow_eq_rpow_re_of_pos hw,
       Complex.norm_cpow_eq_rpow_re_of_pos hr, Complex.norm_real, Real.norm_of_nonneg (Real.exp_nonneg _)]
     congr 2
@@ -289,7 +291,7 @@ theorem solution
     have hcast : (((x - 1 : ℝ)) : ℂ) = (x : ℂ) - 1 := by push_cast; ring
     refine ⟨?_, ?_⟩
     · rw [← hcast, hM]; simp only [hcof', hSof', hG', hA', hB', hexp]
-    · simpa only [hG', hA', hB', hexp] using hI
+    · simpa only [hG', hA', hexp] using hI
 
   obtain ⟨R₁, hR₁⟩ := LanglandsTunnell.exists_forall_mul_integral_norm_tiltKernel_le_norm_integral a ha A B τ (1/2) one_half_pos
   obtain ⟨R₂, hR₂⟩ := LanglandsTunnell.exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel a ha A'.re B'.re (1/2) 1 one_half_pos one_pos
@@ -298,8 +300,8 @@ theorem solution
   set Δα : ℝ := A'.re - A.re with hΔα
   set Δβ : ℝ := B'.re - B.re with hΔβ
   have hΔα_eq : Δα = -1 - q'.re + q.re := by simp only [hΔα, hA', hA, Complex.sub_re, Complex.one_re]; ring
-  have hΔβ_eq : Δβ = p'.re - q'.re - p.re + q.re := by simp only [hΔβ, hB', hB, Complex.sub_re, Complex.one_re]; ring
-  have hpq : p'.re + q'.re ≤ p.re + q.re := by simpa [Complex.add_re] using hpq'
+  have hΔβ_eq : Δβ = p'.re - q'.re - p.re + q.re := by simp only [hΔβ, hB', hB, Complex.sub_re]; ring
+  have hpq : p'.re + q'.re ≤ p.re + q.re := by simpa using hpq'
   have hkey : d + (Δα + Δβ) / 6 ≤ -(2/3 : ℝ) := by rw [hd, hΔα_eq, hΔβ_eq]; linarith
 
   set ustar : ℝ → ℝ := fun y => (1/3 : ℝ) * Real.log (y / (Real.pi * |a|)) with hustar
@@ -403,7 +405,7 @@ theorem solution
       refine setIntegral_congr_fun measurableSet_Icc (fun w hw => setIntegral_congr_fun measurableSet_Icc (fun r hr => ?_))
       exact (hnormG' y' w r (hBw_sub hw) (hBr_sub hr)).symm
     have h'' : (1 - 1/2) * (∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ), T' y' w r) ≤ ∫ w in Bw, ∫ r in Br, T' y' w r := by
-      simpa only [hT', hBw, hBr, hlw, hlr, hustar] using h
+      simpa only [hT', hBw, hBr, hlw, hustar] using h
     rwa [hl, hr'] at h''
 
   set E : ℝ := Δα * lw y' + Δβ * lr y' + |Δα| + |Δβ| with hE
@@ -414,8 +416,8 @@ theorem solution
     show ‖G' y' w r‖ ≤ (2:ℝ) ^ |y - y'| * Real.exp E * ‖G y w r‖
     rw [hnormG' y' w r hw0 hr0, hnormG y w r hw0 hr0]
     have h := LanglandsTunnell.tiltKernel_le_mul_tiltKernel_of_mem_logBox a ha y y' A.re B.re A'.re B'.re hypos.le hy'pos.le
-      (by simpa only [hustar] using hθ') w r (by simpa only [hBw, hlw, hustar] using hw) (by simpa only [hBr, hlr, hlw, hustar] using hr)
-    simpa only [hT', hT, hE, hΔα, hΔβ, hlw, hlr, hustar] using h
+      (by simpa only [hustar] using hθ') w r (by simpa only [hBw, hlw, hustar] using hw) (by simpa only [hlr, hlw, hustar] using hr)
+    simpa only [hT', hT, hΔα, hΔβ, hlw, hlr, hustar] using h
   have hbox_int : ∫ v in Sb, ‖F' v‖ ∂μ2 ≤ (2:ℝ) ^ |y - y'| * Real.exp E * N := by
     have h1 : ∫ v in Sb, ‖F' v‖ ∂μ2 ≤ ∫ v in Sb, (2:ℝ) ^ |y - y'| * Real.exp E * ‖F0 v‖ ∂μ2 :=
       setIntegral_mono_on hI''.norm.integrableOn (hI0'.norm.const_mul _).integrableOn hSm hbox
@@ -502,7 +504,7 @@ theorem solution
     _ = (4 * L * (2:ℝ) ^ |d|) * y ^ d * Real.exp E * (‖cof x‖ * ‖∫ v, F0 v ∂μ2‖) := by ring
     _ ≤ M₀ * y ^ d * Real.exp E * (‖cof x‖ * ‖∫ v, F0 v ∂μ2‖) := by
         gcongr
-        rw [hM₀]; nlinarith [Real.rpow_nonneg (by norm_num : (0:ℝ) ≤ 2) |d|, hL0]
+        rw [hM₀]; linarith [Real.rpow_nonneg (by norm_num : (0:ℝ) ≤ 2) |d|, hL0]
     _ ≤ δ * (‖cof x‖ * ‖∫ v, F0 v ∂μ2‖) := by
         refine mul_le_mul_of_nonneg_right ?_ (mul_nonneg hcofn hI0n)
         rw [hE']; exact hbook

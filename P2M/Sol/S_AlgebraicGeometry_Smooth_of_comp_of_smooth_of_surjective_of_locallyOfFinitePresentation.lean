@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation
 
 set_option autoImplicit false

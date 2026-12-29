@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_FiniteFlat_SchematicClosure
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_characterClosure_points_equiv
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_FiniteFlat_SchematicClosure
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_characterClosure_points_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_isArchCompAt_comp_idelicNorm_genuineBaseChange
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -47,11 +52,11 @@ theorem norm_pi_mulSingle {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*}
     rintro ⟨a, g⟩
     have hsymm_i : (e.symm (a, g)) i = a := by
       show (Equiv.piSplitAt i S).symm (a, g) i = a
-      simp [Equiv.piSplitAt]
+      simp
     have hsymm_j : ∀ j : {j // j ≠ i}, (e.symm (a, g)) j.1 = g j := by
       intro j
       show (Equiv.piSplitAt i S).symm (a, g) j.1 = g j
-      simp [Equiv.piSplitAt, j.2]
+      simp [j.2]
     refine Prod.ext ?_ (funext fun j => ?_)
     · show (Pi.mulSingle i x * e.symm (a, g)) i = x * a
       rw [Pi.mul_apply, Pi.mulSingle_eq_same, hsymm_i]
@@ -176,7 +181,7 @@ theorem fibreEquiv_one_tmul (v : InfinitePlace E) (y : InfiniteAdeleRing M) :
         (Algebra.TensorProduct.congr AlgEquiv.refl te.symm
           ((1 : v.Completion) ⊗ₜ[InfiniteAdeleRing E] (te ((1 : InfiniteAdeleRing E) ⊗ₜ[E] m))))) = _
     rw [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
-    simp only [AlgEquiv.coe_algHom, AlgEquiv.coe_refl, AlgEquiv.symm_apply_apply]
+    simp only [AlgEquiv.coe_algHom, AlgEquiv.symm_apply_apply]
     rw [Algebra.TensorProduct.cancelBaseChange_tmul, one_smul]
     funext w
     show psi (K := E) (L := M) v ((1 : v.Completion) ⊗ₜ[E] m) w = _

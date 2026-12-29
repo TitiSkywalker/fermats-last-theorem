@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsArtinianRing_flat_and_finite_and_isNoetherianRing_tensorProduct_int_of_finite_residueField
 
 set_option autoImplicit false
@@ -27,8 +33,7 @@ theorem solution
     have heq : (Algebra.TensorProduct.includeRight : O →ₐ[ℤ] C ⊗[ℤ] O).toRingHom =
         (Algebra.TensorProduct.comm ℤ O C).toRingHom.comp (algebraMap O (O ⊗[ℤ] C)) := by
       ext o
-      simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.comm_tmul,
-        Algebra.TensorProduct.algebraMap_apply]
+      simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.algebraMap_apply]
     rw [heq]
     exact RingHom.Finite.comp (RingHom.Finite.of_surjective _ (Algebra.TensorProduct.comm ℤ O C).surjective)
       (RingHom.finite_algebraMap.2 hfinO)

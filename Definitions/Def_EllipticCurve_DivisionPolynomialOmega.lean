@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 open scoped Polynomial.Bivariate
@@ -34,7 +40,7 @@ def specialize (W : WeierstrassCurve R) : Poly →+* R :=
 
 lemma map_specialize : curve.map (specialize W) = W := by
   rcases W with ⟨a₁, a₂, a₃, a₄, a₆⟩
-  simp [curve, specialize, WeierstrassCurve.map]
+  simp [curve, WeierstrassCurve.map]
 
 def halveCoeff (r : Poly) : Poly :=
   AddMonoidAlgebra.ofCoeff

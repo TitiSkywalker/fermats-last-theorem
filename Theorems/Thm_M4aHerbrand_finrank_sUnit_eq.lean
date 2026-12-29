@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_finrank_sUnit_eq
+module
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_finrank_sUnit_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsDedekindDomain NumberField

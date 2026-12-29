@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousLinearMap_exists_comp_torusEmb_eq_and_cylinder_noAtomicMass_of_box_noAtomicMass
 
 set_option autoImplicit false
@@ -57,12 +63,12 @@ theorem solution
   refine ⟨fun i => (F '' S i)ᶜ, ?_, ?_⟩
   · intro i _
     refine ⟨((hSc i).isCompact.image hFc).isClosed.isOpen_compl, ?_⟩
-    simp only [Set.mem_compl_iff]
+    simp only
     rintro ⟨t, ht, hti⟩
     by_cases h : ∃ t, F t = τ i
     · have hτ' : F (τ' i) = τ i := by simp only [τ', dif_pos h]; exact h.choose_spec
       have htt : t = τ' i := hFi (hti.trans hτ'.symm)
-      simp only [S, if_pos h, Set.mem_compl_iff] at ht
+      simp only [S, if_pos h] at ht
       exact ht (htt ▸ (hU'o i).2)
     · exact h ⟨t, hti⟩
   · intro g hg0 hg1

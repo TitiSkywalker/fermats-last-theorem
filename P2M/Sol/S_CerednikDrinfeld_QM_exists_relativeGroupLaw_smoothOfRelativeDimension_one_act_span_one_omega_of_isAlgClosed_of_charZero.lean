@@ -1,24 +1,23 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_eq_equivOfVariableChangeEq
-import Theorems.Thm_WeierstrassProjModel_exists_relativeGroupLaw_isPointsEval_of_isElliptic_of_isDomain
-import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
-import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isCommutative_one_eq_zeroSect_of_isCommutative
-import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion
-import Theorems.Thm_WeierstrassProjModel_exists_action_rationalEndSubring_of_isAlgClosed
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smooth
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smoothOfRelativeDimension_one
-import Theorems.Thm_WeierstrassProjModel_kw_hgi_geometricallyIntegral_of_baseChangeIso
-import Theorems.Thm_WeierstrassProjModel_projModel_pullback_iso_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_eq_equivOfVariableChangeEq
+public import Theorems.Thm_WeierstrassProjModel_exists_relativeGroupLaw_isPointsEval_of_isElliptic_of_isDomain
+public import Theorems.Thm_WeierstrassProjModel_mul_comm_of_isPointsEval
+public import Theorems.Thm_WeierstrassProjModel_RelativeGroupLaw_exists_isCommutative_one_eq_zeroSect_of_isCommutative
+public import Theorems.Thm_WeierstrassProjModel_exists_isPointsEval_apply_eq_some_of_eq_comp_zChartInclusion
+public import Theorems.Thm_WeierstrassProjModel_exists_action_rationalEndSubring_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_relativeGroupLaw_smoothOfRelativeDimension_one_act_span_one_omega_of_isAlgClosed_of_charZero
 attribute [-instance] instTopologicallyFGOfFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec AlgebraicCurve.CurveModel.coe_gInf
@@ -77,7 +76,7 @@ theorem bundle (G : WeierstrassProjModel.RelativeGroupLaw k (π X)) :
   connectedFibres s := by
     have : (π X).base ⁻¹' {s} = Set.univ := by
       ext x
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+      simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
       exact Subsingleton.elim _ _
     rw [this]
     exact isConnected_univ
@@ -133,11 +132,11 @@ theorem some_add_some_eq_neg_of_isShortNF (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠
     rw [e₁, e₂, Point.add_self_of_Y_ne hneg]
     have hℓ : W.toAffine.slope 0 0 y y = 0 := by
       rw [slope_of_Y_ne rfl hneg]
-      simp only [negY, W.a₁_of_isShortNF, W.a₂_of_isShortNF, W.a₃_of_isShortNF, ha₄]
+      simp only [W.a₁_of_isShortNF, W.a₂_of_isShortNF, W.a₃_of_isShortNF, ha₄]
       ring
     apply point_some_eq_some
-    · simp only [addX, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF]; ring
-    · simp only [addY, addX, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
+    · simp only [addX, hℓ, W.a₂_of_isShortNF]; ring
+    · simp only [addY, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
         W.a₃_of_isShortNF]; ring
   · have hne : ζ ^ 2 * x ≠ ζ * x := by
       intro h
@@ -153,7 +152,7 @@ theorem some_add_some_eq_neg_of_isShortNF (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠
     apply point_some_eq_some
     · simp only [addX, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF]
       linear_combination (-x) * hζ
-    · simp only [addY, addX, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
+    · simp only [addY, negAddY, negY, hℓ, W.a₁_of_isShortNF, W.a₂_of_isShortNF,
         W.a₃_of_isShortNF]
       linear_combination (0 : K) * hζ
 
@@ -173,8 +172,7 @@ scoped instance isShortNF_W1 : (W1 K).IsShortNF := ⟨rfl, rfl, rfl⟩
 
 omit [DecidableEq K] in
 theorem Δ_W1 : (W1 K).Δ = -432 := by
-  simp [W1, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp [W1, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   norm_num
 
 omit [DecidableEq K] in
@@ -199,7 +197,7 @@ theorem exists_rho (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (ω : K) (hω : ω 
       have : ω ^ 2 * ω = 1 := by rw [← pow_succ]; exact hω3
       exact inv_eq_of_mul_eq_one_right this
     ext
-    · simp [W1, WeierstrassCurve.variableChange_a₁, hγdef]
+    · simp [WeierstrassCurve.variableChange_a₁, hγdef]
     · simp [W1, WeierstrassCurve.variableChange_a₂, hγdef]
     · simp [W1, WeierstrassCurve.variableChange_a₃, hγdef]
     · simp [W1, WeierstrassCurve.variableChange_a₄, hγdef]
@@ -213,10 +211,10 @@ theorem exists_rho (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (ω : K) (hω : ω 
     intro x y h
     obtain ⟨h', e⟩ := equivOfVariableChangeEq_apply_some (W1 K) γ hγ x y h
     have hX : vcX γ x = ω * x := by
-      simp only [vcX, hγdef, Units.val_mk0, add_zero]
+      simp only [vcX, hγdef, Units.val_mk0]
       linear_combination x * ω * hω3
     have hY : vcY γ x y = y := by
-      simp only [vcY, hγdef, Units.val_mk0, add_zero, mul_zero, zero_mul]
+      simp only [vcY, hγdef, Units.val_mk0, mul_zero, zero_mul]
       linear_combination y * (ω ^ 3 + 1) * hω3
     refine ⟨?_, ?_⟩
     · rw [← hX, ← hY]; exact h'
@@ -332,7 +330,7 @@ theorem exists_map_span_one_omega (ω : K) (hω : ω ^ 2 + ω + 1 = 0)
     have hpoly : poly (cd ⟨(x : K) * (y : K), h⟩)
         = poly (cd x) * poly (cd y) - C (b * b') * (X ^ 2 + X + 1) := by
       simp only [poly, e1, e2]
-      simp only [map_sub, map_mul, map_add, a, b, a', b']
+      simp only [map_sub, map_mul, map_add, a, b, a']
       ring
     beta_reduce
     rw [hpoly, map_sub, map_mul, map_mul]

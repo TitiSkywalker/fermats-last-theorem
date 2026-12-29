@@ -1,44 +1,39 @@
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_ModuliPoint
-import Definitions.Def_WeierstrassCurve_MapPoint
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_eq_dedekindPsi_of_addEquiv_torsionBy
-import Theorems.Thm_AddCommGroup_nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_ModularCurve_natCard_moduliPoint_j_eq_eq_dedekindPsi_of_ne_zero
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental
-import Theorems.Thm_WeierstrassCurve_bijective_reduceHom_restrict_torsion
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_natDegree_fibrePoly
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental_of_charZero
-import Theorems.Thm_ModularCurve_exists_phiIrreducible
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Theorems.Thm_WeierstrassCurve_map_veluQuotientOfSums
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_eq_veluQuotient_of_odd
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
-import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_TatePoint_fullKernelDiscAt_univ
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
-import Theorems.Thm_ModularCurve_exists_map_roots_places_of_card_roots_eq_dedekindPsi_univ
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Definitions.Def_ModularCurve_TatePoint
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_WeierstrassCurve_MapPoint
+public import Definitions.Def_ModularCurve_ModuliPointMap
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_ModularCurve_dedekindPsi_pos
+public import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_eq_dedekindPsi_of_addEquiv_torsionBy
+public import Theorems.Thm_AddCommGroup_nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_natCard_moduliPoint_j_eq_eq_dedekindPsi_of_ne_zero
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
+public import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental
+public import Theorems.Thm_WeierstrassCurve_bijective_reduceHom_restrict_torsion
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_natDegree_fibrePoly
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental_of_charZero
+public import Theorems.Thm_ModularCurve_exists_phiIrreducible
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_TatePoint_fullKernelDiscAt_univ
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
+public import Theorems.Thm_ModularCurve_exists_map_roots_places_of_card_roots_eq_dedekindPsi_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_equiv_ssPlaces_ssLocus_fibre_of_generic_centre_univ
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.B3.cycOfCongr_apply_coe ModularCurve.B3.cycOfTorsionBy_symm_apply_coe ModularCurve.B3.redPoint_zero ModularCurve.B3.pointAddEquivOfEq_rfl ModularCurve.B3.vcAddEquiv_apply ModularCurve.B3.scaleAddEquiv_apply ModularCurve.B3.cycOfTorsionBy_apply_coe ModularCurve.B3.val_inv_sU ModularCurve.B3.val_sU ModularCurve.B3.resO_apply ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul HahnSeries.coeff_hahnTwist ModularCurve.HahnSpecialise.coe_specialiseCycSub CycSubOf.coe_map ModularCurve.HahnSpecialise.algebraMap_Qbar_apply ModularCurve.HahnSpecialise.resH_apply ModularCurve.HahnSpecialise.liftModel_map_subtype
@@ -473,7 +468,7 @@ private theorem separable_fibrePoly_of_transcendental {K₀ F : Type u} [Field K
       Polynomial.eval₂RingHom (Int.castRingHom F) jv := by
     refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
     simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X,
-      Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
+      Polynomial.coe_eval₂RingHom]
     rw [IsFractionRing.lift_algebraMap]
     simp
   have hfib : ModularCurve.fibrePoly data.Φ jv =
@@ -942,7 +937,7 @@ variable {A : Type u} [AddCommGroup A]
 private theorem isAddCyclic_zmultiples (g : A) : IsAddCyclic (zmultiples g) := by
   refine ⟨⟨g, mem_zmultiples g⟩, fun x => ?_⟩
   obtain ⟨k, hk⟩ := mem_zmultiples_iff.mp x.2
-  exact mem_zmultiples_iff.mpr ⟨k, Subtype.ext (by simpa using hk)⟩
+  exact mem_zmultiples_iff.mpr ⟨k, Subtype.ext (hk)⟩
 
 private theorem exists_generator_of_isAddCyclic_card (H : AddSubgroup A) (N : ℕ)
     (hcyc : IsAddCyclic H) (hcard : Nat.card H = N) :
@@ -956,7 +951,7 @@ private theorem exists_generator_of_isAddCyclic_card (H : AddSubgroup A) (N : �
     constructor
     · intro hx
       obtain ⟨k, hk⟩ := mem_zmultiples_iff.mp (hg ⟨x, hx⟩)
-      exact mem_zmultiples_iff.mpr ⟨k, by simpa using congrArg Subtype.val hk⟩
+      exact mem_zmultiples_iff.mpr ⟨k, congrArg Subtype.val hk⟩
     · intro hx
       obtain ⟨k, hk⟩ := mem_zmultiples_iff.mp hx
       rw [← hk]
@@ -1183,8 +1178,8 @@ private theorem addOrderOf_eq_of_injOn_torsion {φ : A →+ B} {N : ℕ} [NeZero
     · intro h
       have h1 : N • (d • g) = 0 := by rw [smul_comm, hg, smul_zero]
       have h2 : (⟨d • g, h1⟩ : {x : A // N • x = 0}) = ⟨0, by simp⟩ :=
-        hinj (Subtype.ext (by simpa [map_nsmul] using h))
-      simpa using congrArg Subtype.val h2
+        hinj (Subtype.ext (by simpa using h))
+      exact congrArg Subtype.val h2
     · intro h
       rw [← map_nsmul, h, map_zero]
   refine Nat.dvd_antisymm ?_ ?_
@@ -1588,7 +1583,7 @@ private theorem P1_fibre_roots_equiv (data : ModularCurve.ModularPolynomialData 
       rw [Set.ncard_eq_one]
       refine ⟨y, ?_⟩
       ext y'
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_setOf_eq]
       constructor
       · rintro ⟨u, hu, huq⟩
         rw [Subgroup.mem_bot] at hu

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
-import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_eq_of_forall_algHom_apply_eq
+public import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem evalMap_apply_eq (x : L ⊗[K] A) (ν : A →ₐ[K] L) :
     apply Algebra.TensorProduct.ext
     · ext
     · ext a
-      simp [evalMap, pointsEquiv]
+      simp [pointsEquiv]
   exact congrArg (fun f => f x) (congrArg DFunLike.coe h)
 
 theorem main [Module.Finite K A] [Algebra.Etale K A] [IsAlgClosed L] :
@@ -91,5 +96,4 @@ theorem solution
         (Algebra.ofId L (WithConv (A →ₐ[K] L) → L))
         (Pi.algHom K _ fun ν : WithConv (A →ₐ[K] L) => (WithConv.ofConv ν : A →ₐ[K] L))
         (fun _ _ => Commute.all _ _) :
-        L ⊗[K] A →ₐ[L] (WithConv (A →ₐ[K] L) → L)) := by
-  exact EvalBijL.main K A L
+        L ⊗[K] A →ₐ[L] (WithConv (A →ₐ[K] L) → L)) := EvalBijL.main K A L

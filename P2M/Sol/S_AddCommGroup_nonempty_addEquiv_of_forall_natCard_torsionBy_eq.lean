@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_nonempty_addEquiv_of_forall_natCard_torsionBy_eq
 
 set_option autoImplicit false
@@ -222,7 +228,7 @@ theorem nonempty_addEquiv_of_prod_gcd_eq (hp : ∀ i, (p i).Prime) (hq : ∀ j, 
   have hnm : ∀ i : I₁, p i.1 ^ e i.1 = q (σ i).1 ^ f (σ i).1 := by
     intro i
     have := hσ i
-    simp only [key, key', Prod.ext_iff] at this
+    simp only [key', Prod.ext_iff] at this
     rw [this.1, this.2]
 
   have hsubI : ∀ i : ι, ¬ (e i ≠ 0) → Subsingleton (ZMod (p i ^ e i)) := by

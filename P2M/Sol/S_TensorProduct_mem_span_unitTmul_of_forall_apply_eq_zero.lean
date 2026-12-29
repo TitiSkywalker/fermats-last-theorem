@@ -1,10 +1,17 @@
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.TensorProduct.Map
-import Mathlib.LinearAlgebra.DirectSum.Finsupp
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Localization.BaseChange
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.TensorProduct.Map
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.BaseChange
+public import P2M.Util
+import all Mathlib.Algebra.Ring.Hom.InjSurj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TensorProduct_mem_span_unitTmul_of_forall_apply_eq_zero
 
 set_option autoImplicit false
@@ -281,8 +288,7 @@ theorem mem_span_unitTmul_of_forall_apply_eq_zero [NoZeroSMulDivisors R T]
             have hrw : k ⊗ₜ[S] (s ⊗ₜ[R] x) = (s • k) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x) := by
               rw [TensorProduct.smul_tmul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
             rw [hrw, hcomm i (s • k) x]
-            simp only [AlgebraTensorModule.cancelBaseChange_tmul, one_smul,
-              LinearMap.baseChange_tmul]
+            simp only [AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.baseChange_tmul]
             rfl
         | add m₁ m₂ ih₁ ih₂ =>
             rw [TensorProduct.tmul_add, map_add, map_add, ih₁, ih₂, map_add, map_add]

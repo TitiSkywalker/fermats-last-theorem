@@ -1,7 +1,11 @@
-import Theorems.Thm_AlgebraicGeometry_fppf_extClass_surjective
-import Theorems.Thm_AlgebraicGeometry_fppf_extClass_Gm_eq_zero
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicGeometry_fppf_extClass_surjective
+public import Theorems.Thm_AlgebraicGeometry_fppf_extClass_Gm_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_subsingleton_fppfH1_Gm_specZ
 attribute [-simp] Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 

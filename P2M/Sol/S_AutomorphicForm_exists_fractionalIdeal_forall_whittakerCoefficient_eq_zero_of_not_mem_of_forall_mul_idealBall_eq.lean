@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_fractionalIdeal_forall_whittakerCoefficient_eq_zero_of_not_mem_of_forall_mul_idealBall_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -100,7 +103,7 @@ private theorem unipotentGL2_coe_eq (y : FiniteAdeleRing (𝓞 K) K) :
       = 1 + y • Matrix.single (0 : Fin 2) (1 : Fin 2) (1 : FiniteAdeleRing (𝓞 K) K) := by
   rw [unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
 private theorem conj_unipotentGL2_coe (k : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) (y : FiniteAdeleRing (𝓞 K) K) :
     ((k⁻¹ * unipotentGL2 y * k : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
@@ -115,7 +118,7 @@ private theorem single_entry_mem (i j : Fin 2) :
     Matrix.single (0 : Fin 2) (1 : Fin 2) (1 : FiniteAdeleRing (𝓞 K) K) i j
       ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 K) K := by
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.single, NumberField.AdelicLevel.one_mem_integralFiniteAdeles,
+    simp [NumberField.AdelicLevel.one_mem_integralFiniteAdeles,
       NumberField.AdelicLevel.zero_mem_integralFiniteAdeles]
 
 private theorem mul_entry_mem {A C : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)}
@@ -155,7 +158,7 @@ private theorem exists_conjugation_ideal_ball (c u d₁ d₂ : ℝ) (T : Finset 
   refine ⟨n₀ * (b * b), mul_ne_zero hn₀ (mul_ne_zero hb hb), ?_⟩
   intro g hg r hr
   obtain ⟨x, hxT, s, hs, rfl⟩ := by
-    simpa only [Set.mem_iUnion, Set.mem_image, exists_prop] using hg
+    simpa only [Set.mem_iUnion, exists_prop] using hg
 
   have hsInt := NumberField.AdelicLevel.mem_finiteIntegralGL2_iff.1 (mem_centreCutSiegelSet_iff.1 hs).1
   have hxcl : ∀ i j,
@@ -285,7 +288,7 @@ private theorem whittakerCoefficient_eq_zero_of_shift
     exact inv_ne_one.mpr hψ
   have hGshift : ∀ x, G (finShift y + x) = c * G x := by
     intro x
-    simp only [hG, hc]
+    simp only [hG]
     rw [hshift x, mul_add, neg_add, AddChar.map_add_eq_mul]
     ring
   have hind : ∀ x, (adelicBox K).indicator G (finShift y + x) = c * (adelicBox K).indicator G x := by
@@ -316,7 +319,7 @@ private theorem psiLocal_level_facts (v : HeightOneSpectrum (𝓞 K)) :
           StandardAddChar.psiLocal K v x ≠ 1 :=
   LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel K v (StandardAddChar.psiLocal K v)
     ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers K v x
-      ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (by simpa using hx))⟩
+      ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (hx))⟩
     (LanglandsTunnell.TateLocal.psiLocal_ne_one K v)
 
 private theorem valuation_le_exp_neg_addCharLevel (v : HeightOneSpectrum (𝓞 K)) {D : 𝓞 K}

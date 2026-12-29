@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import P2M.Util
-import P2M.Sol.S_NumberField_TateGlobal_index_unitIdelesOutside_sup_range_unitsMap_algebraMap_eq_classNumber
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import P2M.Util
+public import P2M.Sol.S_NumberField_TateGlobal_index_unitIdelesOutside_sup_range_unitsMap_algebraMap_eq_classNumber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

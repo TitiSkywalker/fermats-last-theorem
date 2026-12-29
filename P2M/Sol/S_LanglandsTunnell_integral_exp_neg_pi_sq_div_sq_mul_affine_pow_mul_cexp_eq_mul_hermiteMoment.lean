@@ -1,8 +1,14 @@
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integral_exp_neg_pi_sq_div_sq_mul_affine_pow_mul_cexp_eq_mul_hermiteMoment
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ def j (k : ℕ) (η t : ℝ) (u : ℝ) : ℂ :=
 
 lemma norm_cexp_phase (η u : ℝ) : ‖cexp (2 * Real.pi * I * η * u)‖ = 1 := by
   rw [norm_exp]
-  have : (2 * (Real.pi : ℂ) * I * η * u).re = 0 := by simp [mul_re, mul_im]
+  have : (2 * (Real.pi : ℂ) * I * η * u).re = 0 := by simp [mul_re]
   rw [this, Real.exp_zero]
 
 lemma integrable_exp_neg_mul_abs {a : ℝ} (ha : 0 < a) : Integrable (fun u : ℝ => Real.exp (-(a * |u|))) := by
@@ -103,7 +109,7 @@ lemma hasDerivAt_j (k : ℕ) (η t u : ℝ) :
     have h2 := (Real.hasDerivAt_exp _).comp u h1
     have h3 := h2.ofReal_comp
     convert h3 using 1 <;> try with_reducible_and_instances rfl
-    · funext y; simp [Complex.ofReal_exp]
+    · funext y; simp
     · push_cast; ring
   have hE : HasDerivAt (fun u : ℝ => cexp (2 * Real.pi * I * η * u)) (cexp (2 * Real.pi * I * η * u) * (2 * Real.pi * I * η)) u := by
     have h1 : HasDerivAt (fun u : ℝ => (2 * Real.pi * I * η * u : ℂ)) (2 * Real.pi * I * η) u := by
@@ -135,7 +141,7 @@ theorem J_rec (k : ℕ) (η t : ℝ) :
     push_cast
     rcases Nat.eq_zero_or_pos k with hk | hk
     · subst hk
-      simp only [pow_zero, Nat.cast_zero, mul_zero, zero_mul, add_zero, zero_add, pow_one]
+      simp only [pow_zero, Nat.cast_zero, mul_zero, zero_mul, zero_add, pow_one]
       linear_combination (-(2 * Real.pi * (u : ℂ)) * cexp (-(Real.pi * u ^ 2)) * cexp (2 * Real.pi * I * η * u)) * Complex.I_sq
     · obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
       simp only [Nat.add_sub_cancel]
@@ -150,7 +156,7 @@ theorem J_rec (k : ℕ) (η t : ℝ) :
   rw [sub_self] at h0
   have hsplit : ∫ u, D' u = 2 * Real.pi * I * J (k + 1) η t - 2 * Real.pi * I * ((t - η : ℝ) : ℂ) * J k η t
       + I * ((k : ℕ) : ℂ) * J (k - 1) η t := by
-    simp only [hD', J]
+    simp only [hD']
     rw [integral_add, integral_sub, integral_const_mul, integral_const_mul, integral_const_mul]
     · rfl
     · exact (integrable_j (k + 1) η t).const_mul _
@@ -169,8 +175,7 @@ theorem J_rec (k : ℕ) (η t : ℝ) :
 theorem J_zero (η t : ℝ) : J 0 η t = cexp (-(Real.pi * η ^ 2)) := by
   have h := congrFun (fourier_gaussian_pi' (b := 1) (by simp) (I * η)) 0
   rw [Real.fourier_real_eq] at h
-  simp only [mul_zero, neg_zero, AddChar.map_zero_eq_one, one_smul, Complex.ofReal_zero, zero_add,
-    one_cpow, div_one, one_mul, mul_one] at h
+  simp only [mul_zero, neg_zero, AddChar.map_zero_eq_one, one_smul, Complex.ofReal_zero, one_cpow, div_one, one_mul, mul_one] at h
   unfold J
   have hint : ∀ v : ℝ, (Real.exp (-(Real.pi * v ^ 2)) : ℂ) * cexp (2 * Real.pi * I * η * v) * ((t : ℂ) + I * v) ^ 0 =
       cexp (-Real.pi * v ^ 2 + 2 * Real.pi * (I * η) * v) := by

@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_AutomorphicForm_exists_finset_convOp_eq_of_le_isotypicCuspSubmodule_inf_archCutSubmodule_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_exists_archTypeFamily_isotypicCuspSubmodule_inf_archCutSubmodule_ne_bot
-import Theorems.Thm_AutomorphicForm_twistedConvOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_of_isUnitFactorizableAboveOfType
-import Theorems.Thm_AutomorphicForm_exists_isContainedIn_forall_sigmaSectionActOn_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_sigmaSectionActOn_mem_isotypicCuspSubmodule_inf_archCutSubmodule_of_finiteDimensional
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_exists_finset_convOp_eq_of_le_isotypicCuspSubmodule_inf_archCutSubmodule_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_exists_archTypeFamily_isotypicCuspSubmodule_inf_archCutSubmodule_ne_bot
+public import Theorems.Thm_AutomorphicForm_twistedConvOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_of_isUnitFactorizableAboveOfType
+public import Theorems.Thm_AutomorphicForm_exists_isContainedIn_forall_sigmaSectionActOn_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_sigmaSectionActOn_mem_isotypicCuspSubmodule_inf_archCutSubmodule_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_twistedCutTrace_ne_zero_of_pos_of_isArithGenuineCuspRealizable_of_isConstantOnFibers
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] AutomorphicForm.CuspidalConstituent.rightRegular_apply AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply
@@ -217,7 +220,7 @@ private theorem twistedConvTraceOn_ne_zero_core
       sigmaAdelicAct K L D σ (sigmaAdelicAct K L D σ⁻¹ g) = g := by
     intro g
     have h := congrArg (fun m => m g) (sigmaAdelicAct_mul K L D σ σ⁻¹)
-    simp only [mul_inv_cancel, sigmaAdelicAct_one, MonoidHom.comp_apply, MonoidHom.id_apply] at h
+    simp only [mul_inv_cancel, sigmaAdelicAct_one, MonoidHom.id_apply] at h
     exact h.symm
   have hJinj : Function.Injective (sigmaSectionActOn K L D σ) := by
     intro u w huw
@@ -244,13 +247,13 @@ private theorem twistedConvTraceOn_ne_zero_core
     simp only [LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at h1
     have hEv : ((E v : V) : AdelicGL2 (𝓞 L) L → ℂ) = sigmaSectionActOn K L D σ v := rfl
     rw [LinearMap.id_apply, h1, hEv]
-    simp only [LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_sum, Submodule.coe_smul,
+    simp only [LinearMap.sum_apply, Submodule.coe_sum, Submodule.coe_smul,
       IsStableLinearOn.coe_toEnd_apply, twistedConvOp_apply, convOp_apply]
     exact (Finset.sum_attach s fun φ =>
       c φ • rightConv L (sigmaSectionActOn K L D σ (v : AdelicGL2 (𝓞 L) L → ℂ)) φ).symm
   have htr := congrArg (LinearMap.trace ℂ V) hid
   rw [LinearMap.trace_id, map_sum] at htr
-  simp only [map_smul, smul_eq_mul] at htr
+  simp only [map_smul] at htr
   have hne : (Module.finrank ℂ V : ℂ) ≠ 0 := by
     haveI : Nontrivial V := Submodule.nontrivial_iff_ne_bot.mpr hVne
     exact Nat.cast_ne_zero.mpr Module.finrank_pos.ne'

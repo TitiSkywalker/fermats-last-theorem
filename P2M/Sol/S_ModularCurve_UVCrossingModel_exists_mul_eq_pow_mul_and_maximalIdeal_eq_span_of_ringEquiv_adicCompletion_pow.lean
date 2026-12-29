@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_mem_span_U_of_mul_mem_of_notMem
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
-import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_mem_span_U_of_mul_mem_of_notMem
+public import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
+public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+public import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_mul_eq_pow_mul_and_maximalIdeal_eq_span_of_ringEquiv_adicCompletion_pow
 
 set_option autoImplicit false
@@ -465,7 +470,7 @@ theorem core
   have hβU_m : (maximalIdeal R).map βU ≤ Ideal.span {PowerSeries.X} := by
     rw [hmR, Ideal.map_span, Ideal.span_le]
     rintro y ⟨x, hx, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl | rfl
     · rw [hβU_cπ]; exact Ideal.zero_mem _
     · rw [huU, hβU_U]; exact Ideal.zero_mem _

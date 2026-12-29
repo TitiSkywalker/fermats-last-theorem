@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -560,7 +566,7 @@ theorem mem_typeSubmodule_charRep_dual {ι : H →* G} {χ : H →* ℂˣ} {f : 
         Module.Dual ℂ (Fin 1 → ℂ) →ₗ[ℂ] ℂ).smulRight f) := by
     intro k l x
     simp only [LinearMap.smulRight_apply, LinearMap.applyₗ_apply_apply, charRep_dual_apply,
-      LinearMap.smul_apply, Pi.smul_apply, smul_eq_mul]
+      LinearMap.smul_apply, Pi.smul_apply]
     rw [hf k x]
     ring
   have h1 : ((LinearMap.applyₗ (fun _ => (1 : ℂ)) :

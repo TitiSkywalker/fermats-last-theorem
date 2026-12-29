@@ -1,13 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_of_projective_piece_succ
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_map
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_ideal_forall_projective_piece_succ_iff
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_of_projective_piece_succ
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal
+import all Mathlib.RingTheory.Grassmannian
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
@@ -61,7 +68,7 @@ noncomputable def theta : A ⊗[R₀] Sm R₀ n m →ₗ[A] MvPolynomial (Fin (n
 
 theorem theta_tmul (a : A) (p : Sm R₀ n m) :
     theta R₀ n m A (a ⊗ₜ[R₀] p) = a • MvPolynomial.map (algebraMap R₀ A) (p : MvPolynomial (Fin (n + 1)) R₀) := by
-  simp [theta, LinearMap.baseChange_tmul, MvPolynomial.algebraTensorAlgEquiv_tmul]
+  simp [theta, MvPolynomial.algebraTensorAlgEquiv_tmul]
 
 theorem theta_mem (x : A ⊗[R₀] Sm R₀ n m) : theta R₀ n m A x ∈ homogeneousSubmodule (Fin (n + 1)) A m := by
   induction x using TensorProduct.induction_on with
@@ -102,7 +109,7 @@ theorem lam_map (p : Sm R₀ n m) :
   let u : (Fin (n + 1) →₀ ℕ) → Sm R₀ n m := fun s => ⟨monomial s (coeff s (p : MvPolynomial (Fin (n + 1)) R₀)), hw s⟩
   have hp_sum : p = ∑ s ∈ (p : MvPolynomial (Fin (n + 1)) R₀).support, u s := by
     apply Subtype.ext
-    simp only [u, AddSubmonoidClass.coe_finsetSum]
+    simp only [AddSubmonoidClass.coe_finsetSum]
     exact (p : MvPolynomial (Fin (n + 1)) R₀).as_sum
   have hmap : MvPolynomial.map (algebraMap R₀ A) (p : MvPolynomial (Fin (n + 1)) R₀) =
       ∑ s ∈ (p : MvPolynomial (Fin (n + 1)) R₀).support,
@@ -144,7 +151,7 @@ theorem theta_surjective (q : MvPolynomial (Fin (n + 1)) A) (hq : q.IsHomogeneou
   conv_rhs => rw [q.as_sum]
   refine Finset.sum_congr rfl fun s hs => ?_
   have hsd : s.degree = m := degree_eq_of_mem_support hq hs
-  simp only [w, dif_pos hsd, map_smul, theta_tmul, one_smul, map_monomial, map_one, smul_monomial, smul_eq_mul,
+  simp only [w, dif_pos hsd, map_smul, theta_tmul, map_monomial, map_one, smul_monomial, smul_eq_mul,
     mul_one]
 
 variable (R₀ n m) in
@@ -185,7 +192,7 @@ theorem homogeneousComponent_mem_of_mem_span (V : Submodule A (MvPolynomial (Fin
     · rw [homogeneousComponent_of_mem hvm, if_neg (Nat.ne_of_lt hd)]
   · exact ⟨by simp, fun d _ => by simp⟩
   · intro x y _ _ hx hy
-    exact ⟨by simpa [map_add] using V.add_mem hx.1 hy.1, fun d hd => by simp [map_add, hx.2 d hd, hy.2 d hd]⟩
+    exact ⟨by simpa using V.add_mem hx.1 hy.1, fun d hd => by simp [hx.2 d hd, hy.2 d hd]⟩
   · intro g x _ hx
     have key : ∀ d, d ≤ m → homogeneousComponent d (g • x) =
         homogeneousComponent 0 g * homogeneousComponent d x := by
@@ -255,11 +262,10 @@ theorem map_thetaE_eq_K (N : Submodule A (A ⊗[R₀] Sm R₀ n m)) :
   ext q
   constructor
   · rintro ⟨x, hx, rfl⟩
-    simp only [Submodule.mem_comap, Submodule.coe_subtype, Submodule.restrictScalars_mem, LinearEquiv.coe_coe,
-      thetaE_apply_coe]
+    simp only [Submodule.mem_comap, Submodule.coe_subtype, Submodule.restrictScalars_mem, LinearEquiv.coe_coe]
     exact theta_mem_idealOf A hx
   · intro hq
-    have hq' : (q : MvPolynomial (Fin (n + 1)) A) ∈ idealOf A N := by simpa using hq
+    have hq' : (q : MvPolynomial (Fin (n + 1)) A) ∈ idealOf A N := hq
     have hqV : (q : MvPolynomial (Fin (n + 1)) A) ∈ formsOf A N :=
       mem_of_mem_span_of_isHomogeneous (formsOf A N) (formsOf_le A N) hq' q.2
     obtain ⟨x, hx, hxq⟩ := hqV
@@ -289,7 +295,7 @@ theorem theta_cancel_tmul [Algebra A B] [IsScalarTower R₀ A B] (b : B) (x : A 
       MvPolynomial.smul_eq_C_mul (MvPolynomial.map (algebraMap R₀ A) _) a, map_mul, MvPolynomial.map_C,
       MvPolynomial.map_map, ← IsScalarTower.algebraMap_eq R₀ A B, ← MvPolynomial.smul_eq_C_mul,
       Algebra.smul_def a b, mul_comm, ← smul_eq_mul, smul_assoc]
-  | add x y hx hy => simp [TensorProduct.tmul_add, map_add, hx, hy, smul_add]
+  | add x y hx hy => simp [TensorProduct.tmul_add, hx, hy, smul_add]
 
 theorem idealOf_map (φ : A →ₐ[R₀] B) (N : Module.Grassmannian A (A ⊗[R₀] Sm R₀ n m) k) :
     idealOf B (Module.Grassmannian.map φ N).toSubmodule =
@@ -323,7 +329,7 @@ theorem idealOf_map (φ : A →ₐ[R₀] B) (N : Module.Grassmannian A (A ⊗[R�
         MvPolynomial.smul_eq_C_mul]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ (theta_mem_idealOf A x.2))
     | add x y hx hy =>
-      simp only [map_add, SetLike.mem_coe] at hx hy ⊢
+      simp only [map_add] at hx hy ⊢
       exact Ideal.add_mem _ hx hy
   ·
     rw [Ideal.map_le_iff_le_comap, idealOf, Ideal.span_le]
@@ -386,10 +392,10 @@ theorem formsOf_grOf (P : Point A n h) :
       {p | p ∈ P.I ∧ p.IsHomogeneous m} := by
   ext q
   simp only [formsOf, grOf_toSubmodule, Submodule.map_coe, Set.mem_image, SetLike.mem_coe, Submodule.mem_comap,
-    LinearEquiv.coe_coe, Submodule.coe_subtype, Submodule.restrictScalars_mem, Set.mem_setOf_eq]
+    LinearEquiv.coe_coe, Submodule.coe_subtype, Submodule.restrictScalars_mem]
   constructor
   · rintro ⟨x, hx, rfl⟩
-    exact ⟨by simpa using hx, theta_mem A x⟩
+    exact ⟨hx, theta_mem A x⟩
   · rintro ⟨hqI, hqm⟩
     obtain ⟨x, hx⟩ := theta_surjective R₀ A q hqm
     refine ⟨x, ?_, hx⟩
@@ -412,7 +418,7 @@ theorem grOf_eq_of_I_eq (P : Point A n h) (N : FG R₀ n m h A) (hPN : P.I = ide
   apply Module.Grassmannian.ext
   rw [grOf_toSubmodule R₀ m h A P]
   have : KP m h A P = K A N.toSubmodule := by
-    simp only [KP, K, hPN]
+    simp only [KP, hPN]
   rw [this, comap_K_eq]
 
 variable (R₀ m) in

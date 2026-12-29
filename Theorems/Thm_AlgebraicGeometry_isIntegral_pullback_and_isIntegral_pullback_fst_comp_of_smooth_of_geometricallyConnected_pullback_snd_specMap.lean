@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_isIntegral_pullback_and_isIntegral_pullback_fst_comp_of_smooth_of_geometricallyConnected_pullback_snd_specMap
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_isIntegral_pullback_and_isIntegral_pullback_fst_comp_of_smooth_of_geometricallyConnected_pullback_snd_specMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option autoImplicit false

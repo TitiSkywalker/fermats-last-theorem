@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Theorems.Thm_NumberField_AdeleRing_measurePreserving_mul_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Theorems.Thm_NumberField_AdeleRing_measurePreserving_mul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
 
 set_option autoImplicit false

@@ -1,20 +1,24 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Module.Hom
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Tactic.FieldSimp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_heckeULin
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -92,7 +96,7 @@ def repMat (ℓ : ℕ) : Option (Fin ℓ) → Matrix (Fin 2) (Fin 2) ℤ
   rfl
 
 lemma det_repMat (ℓ : ℕ) (i : Option (Fin ℓ)) : (repMat ℓ i).det = (ℓ : ℤ) := by
-  cases i <;> simp [repMat, Matrix.det_fin_two_of]
+  cases i <;> simp [Matrix.det_fin_two_of]
 
 def repGL (ℓ : ℕ) [NeZero ℓ] (i : Option (Fin ℓ)) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero ((repMat ℓ i).map (algebraMap ℤ ℝ)) (by

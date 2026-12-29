@@ -1,18 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_linearMap_prod_norm_pow_mul_integral_comp_sigmaTensor_sub_mul_twistedLogWeight_eq_add_sum
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_mul_of_isReal_place
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_mul_of_isComplex_place
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_linearMap_prod_norm_pow_mul_integral_comp_sigmaTensor_sub_mul_twistedLogWeight_eq_add_sum
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_mul_of_isReal_place
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_mul_of_isComplex_place
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_prod_norm_pow_mul_integral_ker_norm_integral_twistedLogWeight_eq_add_norm_mul_of_isReal
 
 set_option autoImplicit false
@@ -198,7 +194,7 @@ theorem comm_sigmaTensor_pow (σ : L ≃ₐ[K] L) (i : ℕ) (x : L ⊗[K] A) :
       Algebra.TensorProduct.map (AlgHom.id K A) ((σ ^ i : L ≃ₐ[K] L) : L →ₐ[K] L) (Algebra.TensorProduct.comm K L A x) := by
   induction i generalizing x with
   | zero =>
-    simp only [Function.iterate_zero, id_eq, pow_zero]
+    simp only [Function.iterate_zero, id_eq]
     induction (Algebra.TensorProduct.comm K L A x) using TensorProduct.induction_on with
     | zero => simp only [map_zero]
     | tmul a l => rw [Algebra.TensorProduct.map_tmul]; rfl
@@ -272,7 +268,7 @@ theorem diagUnits2_isDiag {A : Type} [CommRing A] (α β : Aˣ) :
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0 = α ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1 = β := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [diagUnits2]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
 
 theorem norm_eq_of_normString_diagUnits2 (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (α β : (L ⊗[K] InfiniteAdeleRing K)ˣ) (a b : (InfiniteAdeleRing K)ˣ)
@@ -309,7 +305,7 @@ theorem norm_inv_mul_eq (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ 
     intro v
     have h := congrArg Units.val (v.2 : Units.map (Algebra.norm (InfiniteAdeleRing K) :
       (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K) (v : (L ⊗[K] InfiniteAdeleRing K)ˣ) = 1)
-    simpa [Units.coe_map] using h
+    simpa using h
   have hαu : Algebra.norm (InfiniteAdeleRing K) (((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ)) : (L ⊗[K] InfiniteAdeleRing K)ˣ) :
       L ⊗[K] InfiniteAdeleRing K) = a := by
     rw [Units.val_mul, map_mul, hα, hu, mul_one]
@@ -470,7 +466,7 @@ theorem solution
     intro p hp
     simp only [hB]
     refine Finset.sum_eq_zero fun w' hw' => ?_
-    have : p ∉ tsupport (Bw w') := fun h => hp (by simp only [hKsupp, Set.mem_iUnion, Set.mem_union]; exact ⟨w', hw', Or.inr h⟩)
+    have : p ∉ tsupport (Bw w') := fun h => hp (by simp only [hKsupp, Set.mem_iUnion]; exact ⟨w', hw', Or.inr h⟩)
     rw [image_eq_zero_of_notMem_tsupport this, mul_zero]
   have hAc : HasCompactSupport A := HasCompactSupport.intro hKc hA0
   have hBc : HasCompactSupport B := HasCompactSupport.intro hKc hB0
@@ -566,7 +562,7 @@ theorem solution
     intro u y hu
     by_contra hne
     obtain ⟨q, hqC, hq0, hq1⟩ := hCG _ (subset_tsupport Φ hne)
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hq0 hq1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hq0 hq1
     have e0 : α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) = q.1 := Units.ext (hιinj hq0)
     have e1 : β * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) = q.2 := Units.ext (hιinj hq1)
     exact hu (by show (α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ), β * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ)) ∈ C; rw [e0, e1]; exact hqC)
@@ -646,7 +642,7 @@ theorem solution
     integral_const_mul, integral_finsetSum _ fun w' hw' => (hLay w' hw').1.const_mul _]
   simp_rw [integral_const_mul]
   rw [Finset.sum_congr rfl fun w' hw' => by rw [(hLay w' hw').2]]
-  simp only [hA, hB, Finset.mul_sum, mul_add, Finset.sum_add_distrib]
+  simp only [hB, Finset.mul_sum, mul_add, Finset.sum_add_distrib]
   have hcomm : ∀ x ∈ S, ((‖NumberField.AdelicLevel.archEval K w ((1 : InfiniteAdeleRing K) - (t : InfiniteAdeleRing K))‖ : ℝ) : ℂ) *
       ((x.mult : ℂ) * Bw x ![NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K (t : InfiniteAdeleRing K), NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K (a : InfiniteAdeleRing K)]) =
       (x.mult : ℂ) * (((‖NumberField.AdelicLevel.archEval K w ((1 : InfiniteAdeleRing K) - (t : InfiniteAdeleRing K))‖ : ℝ) : ℂ) *

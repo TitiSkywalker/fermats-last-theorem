@@ -1,11 +1,16 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib
-import Theorems.Thm_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul
-import Theorems.Thm_DrinfeldCurve_ncard_setOf_ellTwistedFrobenius_affineFixed
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib
+public import Theorems.Thm_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul
+public import Theorems.Thm_DrinfeldCurve_ncard_setOf_ellTwistedFrobenius_affineFixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_smul_of_torus
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
@@ -55,7 +60,7 @@ theorem mem_range_of_pow_eq {x : F2 q} (hx : x ^ q = x) : x ∈ Set.range (algeb
     rw [Multiset.card_map, hroots]
     calc (X ^ q - X : (F2 q)[X]).roots.card ≤ (X ^ q - X : (F2 q)[X]).natDegree := Polynomial.card_roots' _
       _ = q := FiniteField.X_pow_card_sub_X_natDegree_eq (F2 q) hq1
-      _ = _ := by simp [ZMod.card q]
+      _ = _ := by simp
   have heq := Multiset.eq_of_le_of_card_le hle hcard
   have hxr : x ∈ (X ^ q - X : (F2 q)[X]).roots := by
     rw [Polynomial.mem_roots hne, Polynomial.IsRoot, eval_sub, eval_pow, eval_X, hx, sub_self]
@@ -176,7 +181,7 @@ theorem no_rational_eigenrow (r : Fin 2 → ZMod q) (μ : ZMod q)
     rw [hdec 0, hdec 1, hdec j] at hj
     linear_combination hj - s₁ * hE0 j - s₂ * hF0 j
   obtain ⟨h1, h2⟩ := eq_zero_of_combination q (L := F2 q) (a := s₁ * ((α : F2 q) - φ μ))
-    (b := s₂ * ((α : F2 q) ^ q - φ μ)) (by simpa using hcomb 0) (by simpa using hcomb 1)
+    (b := s₂ * ((α : F2 q) ^ q - φ μ)) (hcomb 0) (hcomb 1)
   have hαμ : (α : F2 q) - φ μ ≠ 0 := sub_ne_zero.mpr fun h => hα ⟨μ, h.symm⟩
   have hαqμ : (α : F2 q) ^ q - φ μ ≠ 0 := sub_ne_zero.mpr fun h => hα ⟨μ, by
     rw [← pow_q_pow_q q (α : F2 q), h]; exact (algebraMap_zmod_pow q μ).symm⟩
@@ -233,11 +238,11 @@ variable (α : (F2 q)ˣ)
 
 theorem E_vecMul (j : Fin 2) : E q K 0 * ι q K (gF q α 0 j) + E q K 1 * ι q K (gF q α 1 j) = ι q K α * E q K j := by
   have h := congrArg (ι q K) (e_vecMul' q α j)
-  simpa [map_add, map_mul] using h
+  simpa [map_mul] using h
 
 theorem F_vecMul (j : Fin 2) : F q K 0 * ι q K (gF q α 0 j) + F q K 1 * ι q K (gF q α 1 j) = ι q K ((α : F2 q) ^ q) * F q K j := by
   have h := congrArg (ι q K) (f_vecMul' q α j)
-  simpa [map_add, map_mul] using h
+  simpa [map_mul] using h
 
 theorem form_Φ (u : K × K) :
     (Φ q K u).1 * (Φ q K u).2 ^ q - (Φ q K u).1 ^ q * (Φ q K u).2 =
@@ -369,7 +374,7 @@ theorem solution
     have h := no_rational_eigenrow q hα ![1, 0] (((torus q α : GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 0)
       (Fin.forall_fin_two.mpr ⟨by
           simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul, zero_mul, add_zero, mul_one],
-        by simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul, zero_mul, add_zero,
+        by simp only [Matrix.cons_val_zero, Matrix.cons_val_one, one_mul, zero_mul, add_zero,
           mul_zero, h0]⟩)
     simpa using h.1
   rw [hinf, if_neg h01, add_zero, add_zero] at hgen

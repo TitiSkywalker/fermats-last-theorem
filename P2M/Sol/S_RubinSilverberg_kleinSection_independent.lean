@@ -1,11 +1,11 @@
-import Theorems.Thm_RubinSilverberg_pt_kleinCurve_ne_zero_and_five_smul
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Abel
-import P2M.Util
+module
+public import Theorems.Thm_RubinSilverberg_pt_kleinCurve_ne_zero_and_five_smul
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_kleinSection_independent
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -244,7 +244,7 @@ theorem main [CharZero K] [DecidableEq K] (ζ : K) (hζ : IsPrimitiveRoot ζ 5) 
   have hζ5 : ζ ^ 5 = 1 := hζ.pow_eq_one
   have hΦ : ζ ^ 4 + ζ ^ 3 + ζ ^ 2 + ζ + 1 = 0 := by
     have hs := hζ.geom_sum_eq_zero (by norm_num : 1 < 5)
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, pow_one, zero_add] at hs
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, zero_add] at hs
     linear_combination hs
 
   obtain ⟨hQ0, hQ5⟩ := RubinSilverberg.pt_kleinCurve_ne_zero_and_five_smul u u hV rfl

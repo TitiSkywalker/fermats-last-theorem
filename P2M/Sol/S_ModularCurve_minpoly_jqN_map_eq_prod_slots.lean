@@ -1,20 +1,18 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
-import Theorems.Thm_ModularCurve_exists_phiIrreducible_evalSymm
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_of_prime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_functionFieldGeneration_of_squarefree
-import Theorems.Thm_ModularCurve_functionFieldGeneration_iff_full_eq
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.FieldTheory.Extension
-import Mathlib.Data.Nat.Factorization.Induction
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_at_slot
+public import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
+public import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
+public import Theorems.Thm_ModularCurve_functionFieldGeneration_of_squarefree
+public import Mathlib.FieldTheory.Extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_minpoly_jqN_map_eq_prod_slots
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -256,11 +254,11 @@ private theorem slotCond_mod_iff (x d b : ℕ) :
 
 private theorem slotAt_one (n : ℕ) : slotAt n 1 = 1 := by
   unfold slotAt
-  simp [Nat.gcd_one_right]
+  simp
 
 private theorem slotAt_self (n : ℕ) (hn : 0 < n) : slotAt n n = n := by
   unfold slotAt
-  simp [Nat.div_self hn, Nat.gcd_one_left]
+  simp [Nat.div_self hn]
 
 private theorem slotAt_prime_pow_mid {p : ℕ} (hp : p.Prime) {i k : ℕ} (hi0 : 0 < i)
     (hik : i < k) : slotAt (p ^ k) (p ^ i) = Nat.totient (p ^ i) := by
@@ -1302,10 +1300,10 @@ private theorem rval_aux : ∀ (M : ℕ) [NeZero M] {K : Type*} [Field K] [Algeb
         intro b hb b' hb' hvv
         have ha0 : a ≠ 0 := by
           rintro rfl
-          exact hM0 (Nat.eq_zero_of_zero_dvd (Nat.mem_divisors.mp (by exact ha)).1)
-        have hbr := Finset.mem_range.mp (Finset.mem_filter.mp (by exact hb)).1
-        have hbr' := Finset.mem_range.mp (Finset.mem_filter.mp (by exact hb')).1
-        have haM := (Nat.mem_divisors.mp (by exact ha)).1
+          exact hM0 (Nat.eq_zero_of_zero_dvd (Nat.mem_divisors.mp (ha)).1)
+        have hbr := Finset.mem_range.mp (Finset.mem_filter.mp (hb)).1
+        have hbr' := Finset.mem_range.mp (Finset.mem_filter.mp (hb')).1
+        have haM := (Nat.mem_divisors.mp (ha)).1
         have had : M / a * a = M := Nat.div_mul_cancel haM
         have hba : b * a < M := by
           calc b * a < M / a * a :=
@@ -1391,7 +1389,7 @@ private theorem rval_aux : ∀ (M : ℕ) [NeZero M] {K : Type*} [Field K] [Algeb
       = ∏ a ∈ M.divisors, ∏ b ∈ (Finset.range (M / a)).filter
           (fun b => Nat.gcd (Nat.gcd a b) (M / a) = 1),
           (Polynomial.X - Polynomial.C (sv K ζ a b))
-    simp only [Multiset.map_map, Function.comp]
+    simp only [Multiset.map_map]
     rfl
 
 end RValCore
@@ -1585,7 +1583,7 @@ private theorem jqN_prime_not_mem_adjoin (M : ℕ) [NeZero M] (p : ℕ) [hp : Fa
           (fun b => Nat.gcd (Nat.gcd a b) (M / a) = 1)).val.map
           (fun b => qExpand K p (sv K ((cycUnit (M * p) : Kˣ) ^ p) a b))).map
           (fun r => Polynomial.X - Polynomial.C r)).prod).prod
-    simp only [Multiset.map_map, Function.comp]
+    simp only [Multiset.map_map]
     rfl
   have hroots : ((minpoly ℚ⟮jq⟯ (jqN M)).map (((coeffEmb K).comp
       (qExpand ℚ (M * p))).comp (algebraMap ℚ⟮jq⟯ (LaurentSeries ℚ)))).roots = T' := by

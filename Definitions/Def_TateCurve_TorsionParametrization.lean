@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultDistinctRouteB
-import Definitions.Def_TateCurve_TateFiltrationPrep
-import Definitions.Def_TateCurve_KeystoneVocab
-import Theorems.Thm_TateCurve_symAddHyps_unconditional
-import Theorems.Thm_TateCurve_diffHyp_unconditional
-import Theorems.Thm_TateCurve_eq_zero_or_eq_tateParam_unconditional
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultDistinctRouteB
+public import Definitions.Def_TateCurve_TateFiltrationPrep
+public import Definitions.Def_TateCurve_KeystoneVocab
+public import Theorems.Thm_TateCurve_symAddHyps_unconditional
+public import Theorems.Thm_TateCurve_eq_zero_or_eq_tateParam_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 set_option autoImplicit false

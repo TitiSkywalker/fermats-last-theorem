@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_atkinLehnerSlashFun_slash_eq_slash_atkinLehnerSlashFun_of_upperLeft_gamma1_mul
 
 set_option autoImplicit false
@@ -101,7 +107,7 @@ theorem solution
     intro q X₁ X₂; exact Matrix.map_mul (f := Int.castRingHom (ZMod q))
   have hmapadj : ∀ (q : ℕ) (X₁ : Matrix (Fin 2) (Fin 2) ℤ),
       (X₁.adjugate).map (Int.cast : ℤ → ZMod q) = (X₁.map (Int.cast : ℤ → ZMod q)).adjugate := by
-    intro q X₁; simpa [RingHom.mapMatrix_apply] using RingHom.map_adjugate (Int.castRingHom (ZMod q)) X₁
+    intro q X₁; simpa using RingHom.map_adjugate (Int.castRingHom (ZMod q)) X₁
   have hYcoe : (Y : Matrix (Fin 2) (Fin 2) ℤ) = (δ : Matrix (Fin 2) (Fin 2) ℤ) * γ * Zp * (γ : Matrix (Fin 2) (Fin 2) ℤ).adjugate := by
     simp only [Y, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv]
 
@@ -124,12 +130,12 @@ theorem solution
       !![(u : ZMod M) * a * w' * e, (u : ZMod M) * (a * w' * (-b) + (a * (-(p * t')) + b * u') * a) + t * (e * u' * a);
         0, (w : ZMod M) * (e * u' * a)] := by
     rw [hYcoe, hmapmul, hmapmul, hmapmul, hmapadj, hδM, hγM, hZM, Matrix.adjugate_fin_two]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
   have hYp : (Y : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ZMod p) =
       !![(u : ZMod p) * (-(b * c) * u'), (u : ZMod p) * ((a * w' - b * (M * c₁)) * (-b) + b * u' * a) + t * (-(b * c) * w');
         0, (w : ZMod p) * (-(b * c) * w')] := by
     rw [hYcoe, hmapmul, hmapmul, hmapmul, hmapadj, hδp, hγp', hZp, Matrix.adjugate_fin_two]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
   have entryM : ∀ i j, (((Y : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod M) =
       !![(u : ZMod M) * a * w' * e, (u : ZMod M) * (a * w' * (-b) + (a * (-(p * t')) + b * u') * a) + t * (e * u' * a);
         0, (w : ZMod M) * (e * u' * a)] i j := fun i j => by
@@ -142,18 +148,18 @@ theorem solution
     rw [CongruenceSubgroup.Gamma1_mem]
     refine ⟨?_, ?_, ?_⟩
     · have hM' : (((Y : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod M) = ((1 : ℕ) : ℤ) := by
-        rw [entryM]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]; push_cast
+        rw [entryM]; simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]; push_cast
         linear_combination (u * w') * haeM + w' * huu'M + hu'w'M
       have hp' : (((Y : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod p) = ((1 : ℕ) : ℤ) := by
-        rw [entryp]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]; push_cast
+        rw [entryp]; simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]; push_cast
         linear_combination (u * u') * hbcp + huu'p
       have := intCast_eq_of_coprime hcop hM' hp'
       exact_mod_cast this
     · have hM' : (((Y : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod M) = ((1 : ℕ) : ℤ) := by
-        rw [entryM]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]; push_cast
+        rw [entryM]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one]; push_cast
         linear_combination (w * u') * haeM - w * huu'M + huwM
       have hp' : (((Y : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod p) = ((1 : ℕ) : ℤ) := by
-        rw [entryp]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]; push_cast
+        rw [entryp]; simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one]; push_cast
         linear_combination (w * w') * hbcp - (w * w') * huu'p + (u' * w') * huwp + hu'w'p
       have := intCast_eq_of_coprime hcop hM' hp'
       exact_mod_cast this
@@ -172,7 +178,7 @@ theorem solution
     simp only [Units.val_mul]
     fin_cases i <;> fin_cases j <;>
       simp [Zp, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hp0,
-        Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, ← hu', ← ht', ← hv', ← hw'] <;>
+        Matrix.SpecialLinearGroup.map, ← hu', ← ht', ← hv', ← hw'] <;>
       first | ring1
             | linear_combination (p : ℝ) * hdetR
             | linear_combination ((u' : ℤ) : ℝ) * hv'R

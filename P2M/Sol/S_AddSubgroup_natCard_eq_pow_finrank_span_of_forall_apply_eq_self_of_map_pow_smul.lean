@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_natCard_eq_pow_finrank_span_of_forall_apply_eq_self_of_map_pow_smul
 
 set_option autoImplicit false

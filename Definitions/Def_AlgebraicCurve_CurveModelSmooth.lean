@@ -1,21 +1,25 @@
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_JacJ1_ChartAlgebra
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Mathlib.RingTheory.Extension.Presentation.Submersive
-import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
-import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-import Mathlib.RingTheory.Smooth.Field
-import Mathlib.RingTheory.Smooth.Locus
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Etale.Kaehler
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
-import Mathlib.RingTheory.Smooth.Fiber
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.LocalRing.ResidueField.Instances
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Flat.TorsionFree
+module
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_JacJ1_ChartAlgebra
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.RingTheory.Extension.Presentation.Submersive
+public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
+public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
+public import Mathlib.RingTheory.Smooth.Field
+public import Mathlib.RingTheory.Smooth.Locus
+public import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
+public import Mathlib.RingTheory.Etale.Kaehler
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+public import Mathlib.RingTheory.Smooth.Fiber
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import Mathlib.RingTheory.LocalRing.ResidueField.Instances
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Flat.TorsionFree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -168,7 +172,7 @@ theorem formallySmooth_chartRing_localization_bot [CharZero K]
   let A := chartRing K ({s} : Set L)
 
   have heq : (⊥ : Ideal A).primeCompl = nonZeroDivisors A := by
-    ext x; simp [Ideal.primeCompl, mem_nonZeroDivisors_iff_ne_zero]
+    ext x; simp [mem_nonZeroDivisors_iff_ne_zero]
   haveI : IsLocalization (⊥ : Ideal A).primeCompl L :=
     heq.symm ▸ (inferInstance : IsFractionRing A L)
   let e : L ≃ₐ[K] Localization.AtPrime (⊥ : Ideal A) :=

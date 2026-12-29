@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_appLE_surjective_of_isAffineOpen_preimage_of_isPullback_of_flat
 
 set_option autoImplicit false
@@ -387,7 +393,7 @@ theorem xt_sc (n : ℕ) {W' : (X (n + 1)).Opens} {W : (X n).Opens} (e : W ≤ (x
   rw [htop]
   have hnat := Scheme.ΓSpecIso_inv_naturality φ
   have := congrArg (fun k => k.hom (Ideal.Quotient.mk (Ideal.span {π ^ (n + 1 + 1)}) o)) hnat
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+  simp only [CommRingCat.hom_comp] at this
   erw [← this]
   show (Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv
       (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow π (Nat.le_succ (n + 1))))

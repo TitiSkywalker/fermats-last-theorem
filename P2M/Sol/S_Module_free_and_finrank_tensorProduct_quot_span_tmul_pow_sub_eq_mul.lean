@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_and_finrank_tensorProduct_quot_span_tmul_pow_sub_eq_mul
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -90,7 +96,7 @@ noncomputable def equiv₁ :
 theorem equiv₁_tmul_mk (x : S₂) (p : S₁ ⊗[R] A) :
     equiv₁ R S₁ S₂ A a s₁ (x ⊗ₜ[S₁] Ideal.Quotient.mk (I₁ R S₁ A a s₁) p)
       = Ideal.Quotient.mk (I₂ R S₁ S₂ A a s₁) (canc R S₁ S₂ A (x ⊗ₜ[S₁] p)) := by
-  simp [equiv₁, step1, TensorProduct.tensorQuotientEquiv, Submodule.Quotient.equiv,
+  simp [equiv₁, TensorProduct.tensorQuotientEquiv, Submodule.Quotient.equiv,
     Submodule.Quotient.restrictScalarsEquiv]
   rfl
 

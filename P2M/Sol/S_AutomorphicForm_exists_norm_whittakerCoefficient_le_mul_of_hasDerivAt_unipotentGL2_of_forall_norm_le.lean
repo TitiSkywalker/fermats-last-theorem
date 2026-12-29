@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicFourier
-import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
-import Theorems.Thm_ZSpan_norm_setIntegral_fundamentalDomain_cexp_mul_le_inv_pow_mul_setIntegral_norm_of_hasDerivAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
+public import Theorems.Thm_ZSpan_norm_setIntegral_fundamentalDomain_cexp_mul_le_inv_pow_mul_setIntegral_norm_of_hasDerivAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_norm_whittakerCoefficient_le_mul_of_hasDerivAt_unipotentGL2_of_forall_norm_le
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -201,7 +204,7 @@ theorem setIntegral_box_eq (G : MS K × FiniteAdeleRing (𝓞 K) K → ℂ) (hG 
       rw [Measure.restrict_apply isClosed_closure.measurableSet.compl]
       have : (closure (FD K))ᶜ ∩ FD K = ∅ := by
         ext p
-        simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_and]
+        simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]
         exact fun h hp => h (subset_closure hp)
       rw [this, measure_empty]
     have hz2 : ((νf K).restrict (O K)) ((O K)ᶜ) = 0 := by
@@ -231,7 +234,7 @@ theorem eA_symm_apply_of_isReal (z : MS K) {w : InfinitePlace K} (hw : w.IsReal)
   have hy : eA K ((eA K).symm z) = z := RingEquiv.apply_symm_apply _ _
   have h1 : InfinitePlace.Completion.extensionEmbeddingOfIsReal hw ((eA K).symm z w) = z.1 ⟨w, hw⟩ := by
     have := congrArg (fun p : MS K => p.1 ⟨w, hw⟩) hy
-    simpa [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] using this
+    simpa using this
   apply (InfinitePlace.Completion.isometryEquivRealOfIsReal hw).injective
   rw [IsometryEquiv.apply_symm_apply]
   exact h1
@@ -241,7 +244,7 @@ theorem eA_symm_apply_of_isComplex (z : MS K) {w : InfinitePlace K} (hw : w.IsCo
   have hy : eA K ((eA K).symm z) = z := RingEquiv.apply_symm_apply _ _
   have h1 : InfinitePlace.Completion.extensionEmbedding w ((eA K).symm z w) = z.2 ⟨w, hw⟩ := by
     have := congrArg (fun p : MS K => p.2 ⟨w, hw⟩) hy
-    simpa [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] using this
+    simpa using this
   apply (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hw).injective
   rw [IsometryEquiv.apply_symm_apply]
   exact h1
@@ -642,4 +645,4 @@ theorem solution
           (inv_nonneg.mpr ENNReal.toReal_nonneg)
         exact hC4.trans (mul_le_mul_of_nonneg_left hIM (pow_nonneg (inv_nonneg.mpr (by positivity)) M))
     _ = cK * A := by rw [hcK]; ring
-    _ ≤ (cK + 1) * A := by nlinarith
+    _ ≤ (cK + 1) * A := by linarith

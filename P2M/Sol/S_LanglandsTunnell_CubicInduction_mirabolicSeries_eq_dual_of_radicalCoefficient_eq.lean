@@ -1,15 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
-import Theorems.Thm_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one
-import Theorems.Thm_RatAdele_denseRange_algebraMap_add_adeleSingleAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlongP21_mirabolicSeries
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
+public import Theorems.Thm_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one
+public import Theorems.Thm_RatAdele_denseRange_algebraMap_add_adeleSingleAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlongP21_mirabolicSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq
@@ -17,6 +18,7 @@ attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal ins
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open IsDedekindDomain NumberField NumberField.AdelicHaar AutomorphicForm Matrix MeasureTheory in
@@ -127,7 +129,7 @@ private theorem iotaGL_mul_upperUnipotent3_zero_aux1 (h : GL (Fin 2) A) (y z : A
         ((h : Matrix (Fin 2) (Fin 2) A) 0 0 * z + (h : Matrix (Fin 2) (Fin 2) A) 0 1 * y) * iotaGL h := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem iotaGL_mul_upperUnipotent3 (h : GL (Fin 2) A) (t : A) :
     iotaGL h * upperUnipotent3 0 t 0 =
@@ -167,7 +169,7 @@ private theorem weylPrime3_mul_iotaGL_diagUnitGL2_mul_weylPrime3 (b : Aˣ) :
     (weylPrime3 * iotaGL (diagUnitGL2 b) * weylPrime3 : GL (Fin 3) A) = iotaGL (diagUnitGL2 b) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem weylPrime3_mul_transposeInv3_radicalP21_mul_diag_mul (z y : A) (a : Aˣ) (g : GL (Fin 3) A) :
     weylPrime3 * transposeInv3 (radicalP21 ![z, y] * (iotaGL (diagUnitGL2 a) * g)) =
@@ -364,7 +366,7 @@ private theorem iotaGL_mul_lowerUnipotent21_of_apply_one_one_eq_zero (h : GL (Fi
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three, h11, hs, mul_comm]
+    simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three, h11, hs]
 
 private theorem whittaker_upperUnipotent3_left_mul {R : Type*} [CommRing R] (ψ' : AddChar A R)
     {W' : GL (Fin 3) A → R} (hW' : IsGL3PsiWhittakerFn ψ' W') (s : A) (X : GL (Fin 3) A) :
@@ -573,8 +575,7 @@ private theorem longWeyl3_mul_transposeInv3_iotaGL_dualModeMat_mul_weylPrime3 (�
     primalModeMat_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecHead, Matrix.vecTail, Matrix.scalar_apply,
-      Matrix.diagonal_apply] <;> field_simp
+    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecHead, Matrix.vecTail, Matrix.scalar_apply] <;> field_simp
 
 end Matrices
 
@@ -628,7 +629,7 @@ private theorem globalPointsGL_scalar3 (c : ℚˣ) :
       Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) = Matrix.scalar (Fin 3) (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) c) := rfl
   rw [hc]
   ext i j
-  by_cases hij : i = j <;> simp [globalPointsGL, scalar3_coe, Matrix.scalar_apply, Matrix.algebraMap_matrix_apply, hij]
+  by_cases hij : i = j <;> simp [globalPointsGL, scalar3_coe, Matrix.algebraMap_matrix_apply, hij]
 
 private theorem dualWhittakerFn3_dualModeMat_eq (W : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (α b : ℚˣ)
     (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -779,7 +780,7 @@ private theorem iotaGL_globalPoints_unipotentGL2 (x : ℚ) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [coe_iotaGL, embedMat2, globalPoints, Matrix.GeneralLinearGroup.map_apply]
+    simp [coe_iotaGL, embedMat2, globalPoints]
 
 private theorem dualMode_term_eq {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψ : IsGlobalAddChar ℚ ψ)
     {W : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hW : IsGL3PsiWhittakerFn ψ W) (α b : ℚˣ) (Y : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -1060,7 +1061,7 @@ private theorem iotaGL_mul_upperUnipotent3_zero_aux2 (h : GL (Fin 2) A) (y z : A
         ((h : Matrix (Fin 2) (Fin 2) A) 0 0 * z + (h : Matrix (Fin 2) (Fin 2) A) 0 1 * y) * iotaGL h := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 end Transport
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq.LanglandsTunnell.CubicInduction"
@@ -1333,7 +1334,7 @@ private theorem globalPointsGL_eq_of_parabolic (γ : GL (Fin 3) ℚ)
     ext i j
     rw [Units.val_mul, Units.val_mul, upperUnipotent3_coe, coe_iotaGL, hAval]
     fin_cases i <;> fin_cases j <;>
-      simp [← hM, h0, h1, ht, embedMat2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_three]
+      simp [← hM, h0, h1, ht, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
     all_goals field_simp
   rw [hγ, map_mul, map_mul, globalPointsGL_upperUnipotent3, map_zero, globalPointsGL_scalar, globalPointsGL_iotaGL]
 
@@ -1475,7 +1476,7 @@ private theorem charQ_star (hψ : IsGlobalAddChar ℚ ψ) (α : ℚ) : star (cha
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
   rw [ContinuousMap.star_apply, charQ_mk, charQ_mk, map_neg, neg_mul, AddChar.map_neg_eq_inv, Complex.star_def,
     Complex.inv_eq_conj]
-  simpa using NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ _
+  exact NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ _
 
 private theorem mul_mem_charSpan (hψ : IsGlobalAddChar ℚ ψ) {a b : C(PrincipalQuotient, ℂ)}
     (ha : a ∈ Submodule.span ℂ (Set.range (charQ hψ))) (hb : b ∈ Submodule.span ℂ (Set.range (charQ hψ))) :
@@ -1660,7 +1661,7 @@ private theorem integrable_slice_mul_addChar {ψ : AddChar (AdeleRing (𝓞 ℚ)
   refine (integrable_const M).mono' (hFz.mul hwc).aestronglyMeasurable ?_
   filter_upwards [(ProbabilityTheory.ae_cond_mem (AdelicBox.measurableSet_adelicBox ℚ)).mono fun w hw => hboxC hw]
     with w hw
-  rw [norm_mul, (by simpa using NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ _ : ‖ψ _‖ = 1),
+  rw [norm_mul, (NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ _ : ‖ψ _‖ = 1),
     mul_one]
   exact hM w hw
 
@@ -1959,7 +1960,7 @@ private theorem iotaGL_mul_upperUnipotent3_zero_aux6 (h : GL (Fin 2) A) (y z : A
         ((h : Matrix (Fin 2) (Fin 2) A) 0 0 * z + (h : Matrix (Fin 2) (Fin 2) A) 0 1 * y) * iotaGL h := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 end Conjugation
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq.LanglandsTunnell.CubicInduction"
@@ -2156,7 +2157,7 @@ private theorem integral_box_box_radical_coefficient_iotaGL_mul_eq (ψ : AddChar
       ∫ z, (∫ y, G (radicalP21 ![z, y] * X) * ψ (-(algebraMap ℚ 𝔸 β * y)) ∂μbox) *
         ψ (-(algebraMap ℚ 𝔸 c * z)) ∂μbox := by
   refine integral_congr_ae (Filter.Eventually.of_forall fun z => ?_)
-  simp only [map_zero, map_one, zero_mul, one_mul, neg_zero, AddChar.map_zero_eq_one, mul_one]
+  simp only [map_zero, map_one, zero_mul, one_mul, neg_zero, mul_one]
 
   set u : ℚˣ := (Units.mk0 β hβ)⁻¹ with hu
   have hu' : ((u : ℚˣ) : ℚ) = β⁻¹ := by simp [hu]

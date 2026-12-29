@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Omega_exists_finset_forall_v_apply_le_v_apply_of_mem_holOn_of_closedDisc_subset
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Omega_exists_finset_forall_v_apply_le_v_apply_of_mem_holOn_of_closedDisc_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

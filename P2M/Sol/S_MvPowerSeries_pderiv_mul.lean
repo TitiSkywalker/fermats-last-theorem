@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_pderiv_mul
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem sum_shift_fst {σ : Type*} {R : Type*} [CommRing R] [DecidableEq σ] (i 
     · simp only
       rw [tsub_add_cancel_of_le hle]
   · intro x hx _
-    simp [Finsupp.single_eq_same]
+    simp
 
 theorem sum_shift_snd {σ : Type*} {R : Type*} [CommRing R] [DecidableEq σ] (i : σ) (d : σ →₀ ℕ)
     (F G : (σ →₀ ℕ) → R) :
@@ -70,7 +76,7 @@ theorem sum_shift_snd {σ : Type*} {R : Type*} [CommRing R] [DecidableEq σ] (i 
     · simp only
       rw [tsub_add_cancel_of_le hle]
   · intro x hx _
-    simp [Finsupp.single_eq_same]
+    simp
 
 end DW2P1
 
@@ -96,5 +102,5 @@ theorem solution
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   have hxi : (x.1 : σ →₀ ℕ) i + (x.2 : σ →₀ ℕ) i = d i + 1 := by
     have := congrArg (fun e => e i) hx
-    simpa [Finsupp.single_eq_same] using this
+    simpa using this
   rw [← hxi]; push_cast; ring

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_contDiff_comp_ringInverse_and_contDiff_mul_twist_of_tsupport_subset_units
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem solution
       · simpa using hp1.symm
     have hSu : ∀ p ∈ S, IsUnit (p 0) := by
       rintro _ ⟨q, -, rfl⟩
-      simpa using hιu q.1
+      exact hιu q.1
     refine ⟨?_, ?_, ?_⟩
     · rw [contDiff_iff_contDiffAt]
       intro p
@@ -122,8 +128,8 @@ theorem solution
         refine hg'.mul (hB.contDiffAt.comp p ?_)
         refine contDiffAt_pi' fun i => ?_
         fin_cases i
-        · simpa using contDiffAt_apply (n := (⊤ : ℕ∞)) ℝ (mixedSpace K) (0 : Fin 2) p
-        · simpa using (contDiffAt_apply (n := (⊤ : ℕ∞)) ℝ (mixedSpace K) (1 : Fin 2) p).mul hinv
+        · exact contDiffAt_apply (n := (⊤ : ℕ∞)) ℝ (mixedSpace K) (0 : Fin 2) p
+        · exact (contDiffAt_apply (n := (⊤ : ℕ∞)) ℝ (mixedSpace K) (1 : Fin 2) p).mul hinv
       · have hcl : IsClosed S := hS.isClosed
         have hpS : p ∉ S := fun h => hp (hSu p h)
         have hev : (fun p : Fin 2 → mixedSpace K => g (p 0) * B ![p 0, p 1 * Ring.inverse (p 0)]) =ᶠ[nhds p]

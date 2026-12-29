@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_GroupCohomology_LocalInvariant
-import P2M.Util
-import P2M.Sol.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_of_assembly
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_of_assembly
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CategoryTheory Module groupCohomology ExtCitation
 

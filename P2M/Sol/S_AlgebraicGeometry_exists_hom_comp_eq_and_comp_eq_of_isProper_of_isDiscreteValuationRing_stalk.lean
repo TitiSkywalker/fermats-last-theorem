@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_isProper_of_isDiscreteValuationRing_stalk
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_isOpenImmersion_of_isProper_of_isDiscreteValuationRing_stalk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_hom_comp_eq_and_comp_eq_of_isProper_of_isDiscreteValuationRing_stalk
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem exists_opens_forall_genPt_specializes [IsLocallyNoetherian X] (x : X) [I
     have htr' : t * r ∈ 𝔮 := by rw [htr]; exact 𝔮.zero_mem
     exact (h𝔮min.1.1.mem_or_mem htr').resolve_left ht𝔮
   have hgen : genPt x = hW.fromSpec.base q₀ := by
-    simp only [genPt, q₀]
+    simp only [genPt]
     rw [← hW.fromSpecStalk_eq_fromSpecStalk hxW, IsAffineOpen.fromSpecStalk, Scheme.Hom.comp_apply]
   rw [hgen, ← hqz]
   exact ((PrimeSpectrum.le_iff_specializes q₀ q).mp (hq₀.trans h𝔮q)).map hW.fromSpec.continuous
@@ -261,7 +266,7 @@ theorem glue [IsReduced X] [IsSeparated g]
       have hwrange : w ∈ Set.range p.base := by
         rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Pullback.range_fst,
           Scheme.Opens.range_ι]
-        exact ⟨⟨w, hw₁⟩, by simpa using hw₂, by simp⟩
+        exact ⟨⟨w, hw₁⟩, hw₂, by simp⟩
       obtain ⟨z', rfl⟩ := hwrange
       have hz'z : z' ⤳ z := (p.isOpenEmbedding.isInducing.specializes_iff).mp hwz
       have hz'Q : z' ∈ (Q : Set P) := hwU

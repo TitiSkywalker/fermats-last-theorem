@@ -1,13 +1,13 @@
-import Mathlib
-import Theorems.Thm_FormalGroup_exists_lawIso_of_coeff_nthSeries_eq_of_sq_maximalIdeal_eq_bot
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_FormalGroup_LawHom_exists_isBaseChange_series_eq_map
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_FormalGroup_exists_lawIso_of_coeff_nthSeries_eq_of_sq_maximalIdeal_eq_bot
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_lawIso_of_coeff_nthSeries_eq_of_mul_maximalIdeal_eq_bot
 attribute [-instance] MvFormalGroup.instIsCommOfFormalGroup MvFormalGroup.instIsCommAddMv MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing
 attribute [-simp] MvFormalGroup.e3_one MvFormalGroup.e3_zero MvFormalGroup.e3_two MvFormalGroup.e2_one MvFormalGroup.e2_zero FormalGroup.LawHom.ofMvHom_series MvFormalGroup.e1_apply FormalGroup.LawHom.toMvHom_toPowerSeries MvFormalGroup.mk.injEq MvFormalGroup.nthSeries_zero MvFormalGroup.Hom.mk.sizeOf_spec MvFormalGroup.Hom.mk.injEq MvFormalGroup.mk.sizeOf_spec MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg'
@@ -585,7 +585,7 @@ theorem L3Aux.main_aux
       have e3 : (fun i => MvPowerSeries.map mkJ ((![LawHom.substX 0 Ψ, LawHom.substX 1 Ψ] : Fin 2 → MvPowerSeries (Fin 2) (U' I)) i))
           = ![LawHom.substX 0 ψ''.series, LawHom.substX 1 ψ''.series] := by
         funext i; fin_cases i <;>
-        · simp only [Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, LawHom.substX]
+        · simp only [Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, LawHom.substX]
           rw [PowerSeries.map_subst (PowerSeries.HasSubst.X _), MvPowerSeries.map_X, hΨJ]
       rw [e1, e2, e3]
       exact ψ''.comm

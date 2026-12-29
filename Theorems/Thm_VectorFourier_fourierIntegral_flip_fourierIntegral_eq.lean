@@ -1,8 +1,14 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Algebra.Module.ZLattice.Basic
-import P2M.Util
-import P2M.Sol.S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import P2M.Util
+public import P2M.Sol.S_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped FourierTransform SchwartzMap
 theorem VectorFourier.fourierIntegral_flip_fourierIntegral_eq

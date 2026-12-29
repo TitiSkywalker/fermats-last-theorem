@@ -1,7 +1,12 @@
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Definitions.Def_ModularCurve_HeckeOperator
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_modularPolynomialData
-import P2M.Util
+module
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeAlphaBarIntegral_of_modularPolynomialData
 attribute [-simp] ModularCurve.jqNModC_one
 

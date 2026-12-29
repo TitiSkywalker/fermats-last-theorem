@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

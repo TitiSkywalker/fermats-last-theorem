@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_Matrix_exists_contDiffOn_upperTriangular_pos_diag_mul_orthogonal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
 
 set_option autoImplicit false
@@ -73,10 +78,10 @@ theorem eq_one_of_upper_pos_orth (T : E33) (hup : ∀ i j : Fin 3, j < i → T i
 theorem colOrth_iff (o : E33) :
     (∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0) ↔ (Matrix.of o).transpose * Matrix.of o = 1 := by
   constructor
-  · intro h; ext i j; rw [Matrix.mul_apply, Matrix.one_apply]; simpa [Matrix.transpose_apply] using h i j
+  · intro h; ext i j; rw [Matrix.mul_apply, Matrix.one_apply]; simpa using h i j
   · intro h i j
     have := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M i j) h
-    simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
 
 theorem fac_iff (A b k : E33) :
     (∀ i j : Fin 3, A i j = ∑ l : Fin 3, b i l * k l j) ↔ Matrix.of A = Matrix.of b * Matrix.of k := by
@@ -194,7 +199,7 @@ theorem of_idE : Matrix.of idE = (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
 
 theorem of_dirE (i j : Fin 3) (s : ℝ) : Matrix.of (dirE i j s) = 1 + s • Matrix.single i j (1 : ℝ) := by
   ext a b
-  simp only [dirE, Matrix.of_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, Matrix.single_apply,
+  simp only [dirE, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.single_apply,
     smul_eq_mul, mul_ite, mul_one, mul_zero]
   congr 1
   by_cases h : a = i ∧ b = j
@@ -372,7 +377,7 @@ theorem main (ν : Fin 3 → ℂ) (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
   have hE2m : Km.transpose * O + O.transpose * Km = 0 := by
     ext i j
     rw [Matrix.add_apply, Matrix.mul_apply, Matrix.mul_apply, Matrix.zero_apply, ← Finset.sum_add_distrib]
-    simpa [Matrix.transpose_apply, hKm, hO, Matrix.of_apply] using hE2 i j
+    simpa [Matrix.transpose_apply, hKm, hO] using hE2 i j
   set κ' : Matrix (Fin 3) (Fin 3) ℝ := Km * O.transpose with hκ'
   have hBk : Bm + κ' = Wm * O.transpose := by
     rw [← hE1m, add_mul, Matrix.mul_assoc, hOOt, Matrix.mul_one]
@@ -432,7 +437,7 @@ theorem main (ν : Fin 3 → ℂ) (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
       (hbWij a a).ofReal_comp
     have h0 : (fun s : ℝ => ((bm (o + s • W) a a : ℝ) : ℂ)) 0 ∈ Complex.slitPlane := by
       show ((bm (o + (0:ℝ) • W) a a : ℝ) : ℂ) ∈ Complex.slitPlane
-      rw [hb0, if_pos rfl]; simp [Complex.one_mem_slitPlane]
+      rw [hb0, if_pos rfl]; simp
     have h2 : HasDerivAt ((fun w : ℂ => w ^ z a) ∘ (fun s : ℝ => ((bm (o + s • W) a a : ℝ) : ℂ)))
         (z a * ((fun s : ℝ => ((bm (o + s • W) a a : ℝ) : ℂ)) 0) ^ (z a - 1) * ((Db a a : ℝ) : ℂ)) 0 :=
       HasDerivAt.comp (h₂ := fun w : ℂ => w ^ z a) (h := fun s : ℝ => ((bm (o + s • W) a a : ℝ) : ℂ)) (0 : ℝ)
@@ -522,5 +527,4 @@ theorem solution
     HasDerivAt
       (fun s : ℝ => F (WhittakerBlock.archRealLift3 o * k₁ *
         WhittakerBlock.archRealLift3 fun a b => (if a = b then (1 : ℝ) else 0) + if a = c ∧ b = d then s else 0))
-      (MvPolynomial.eval (fun ij : Fin 3 × Fin 3 => ((o ij.1 ij.2 : ℝ) : ℂ)) (act ν c d P)) 0 := by
-  exact WsB.IP.main ν F hB k₁ hk₁ P hP o ho c d
+      (MvPolynomial.eval (fun ij : Fin 3 × Fin 3 => ((o ij.1 ij.2 : ℝ) : ℂ)) (act ν c d P)) 0 := WsB.IP.main ν F hB k₁ hk₁ P hP o ho c d

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_hasArchCharacterAt_rightConv_ne_zero_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_isBoundedOnSiegelWindows_rightConv_of_isCuspAutomorphicFnAt_of_coversModCentre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_hasArchCharacterAt_rightConv_ne_zero_of_hasArchCharacterAt
+public import Theorems.Thm_AutomorphicForm_memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_isBoundedOnSiegelWindows_rightConv_of_isCuspAutomorphicFnAt_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archOccursInClassOf_archWeightChar_neg_of_coversModCentre
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -134,7 +139,7 @@ theorem refl_mul_refl : refl w * refl w = 1 := by
   apply Units.ext
   ext i j
   rw [Units.val_mul, refl_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 variable {w}
 
@@ -303,7 +308,7 @@ theorem isBoundedOnSiegelWindows_translate {φ : AdelicGL2 (𝓞 F) F → ℂ}
   intro c u d₁ d₂ T hc hd₁
   obtain ⟨C, hC⟩ := hφ c u d₁ d₂ (T.image (· * h)) hc hd₁
   refine ⟨C, fun g hg => hC (g * h) ?_⟩
-  simp only [Set.mem_iUnion, Set.mem_image, Finset.mem_image, exists_prop] at hg ⊢
+  simp only [Set.mem_iUnion, Finset.mem_image, exists_prop] at hg ⊢
   obtain ⟨x, hx, s, hs, rfl⟩ := hg
   exact ⟨x * h, ⟨x, hx, rfl⟩, s, hs, by rw [mul_assoc]⟩
 

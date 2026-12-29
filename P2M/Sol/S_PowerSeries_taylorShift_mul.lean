@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
-import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
-import Theorems.Thm_PowerSeries_norm_coeff_taylorShift_mul_pow_le
-import Theorems.Thm_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
-import Theorems.Thm_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_tsum_coeff_mul_mul_pow_eq_of_norm_lt
+public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
+public import Theorems.Thm_PowerSeries_norm_coeff_taylorShift_mul_pow_le
+public import Theorems.Thm_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
+public import Theorems.Thm_PowerSeries_eq_of_forall_tsum_coeff_mul_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_taylorShift_mul
 
 set_option autoImplicit false

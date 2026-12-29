@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_forall_le_setIntegral_units_mul_zpow_eq_zero_of_mellin_eq_cpow_mul_eval
 
 set_option autoImplicit false
@@ -41,7 +43,7 @@ theorem locallyCompactSpace_units : LocallyCompactSpace (F)ˣ := by
   refine (⟨Units.isEmbedding_val₀, ?_⟩ : Topology.IsOpenEmbedding (Units.val : (F)ˣ → F)).locallyCompactSpace
   have : Set.range (Units.val : (F)ˣ → F) = {x | x ≠ 0} := by
     ext x
-    simp only [Set.mem_range, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     exact ⟨by rintro ⟨u, rfl⟩; exact u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
   rw [this]; exact isOpen_ne
 
@@ -134,7 +136,7 @@ theorem coeff_eq_zero_of_hasSum_zero (d : ℕ → ℂ) (R : ℝ) (hR : 0 < R)
   have hd0 : d 0 = 0 := by simpa only [hf, if_true] using hf0
   have hfz : f = 0 := by
     funext z
-    simp only [hf, Pi.zero_apply]
+    simp only [hf]
     split_ifs
     · exact hd0
     · rfl
@@ -294,7 +296,7 @@ theorem wbJF_R
     have := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
     rw [hq]
     have h' : (1 : ℝ) < ((Ideal.absNorm p.asIdeal : ℝ≥0) : ℝ) := by exact_mod_cast this
-    simpa using h'
+    exact h'
   have hq0 : 0 < q := one_pos.trans hq1
   have hqC : ((Ideal.absNorm p.asIdeal : ℂ)) = (q : ℂ) := by rw [hq]; push_cast; rfl
 

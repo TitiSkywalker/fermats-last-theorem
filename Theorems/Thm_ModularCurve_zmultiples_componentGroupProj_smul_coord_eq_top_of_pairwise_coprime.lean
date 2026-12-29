@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComponentGroup
-import P2M.Util
-import P2M.Sol.S_ModularCurve_zmultiples_componentGroupProj_smul_coord_eq_top_of_pairwise_coprime
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_zmultiples_componentGroupProj_smul_coord_eq_top_of_pairwise_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 

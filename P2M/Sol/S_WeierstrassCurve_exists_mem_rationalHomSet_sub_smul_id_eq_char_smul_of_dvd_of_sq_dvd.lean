@@ -1,19 +1,20 @@
-import Mathlib
-import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_exists_forall_mem_zmultiples_of_char_nsmul_eq_zero
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
+public import Theorems.Thm_WeierstrassCurve_exists_forall_mem_zmultiples_of_char_nsmul_eq_zero
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_sub_smul_id_eq_char_smul_of_dvd_of_sq_dvd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -27,7 +28,7 @@ variable {k : Type*} [Field k]
 
 theorem wronskian_C_mul (a : k) (u v : k[X]) :
     wronskian (C a * u) (C a * v) = C a ^ 2 * wronskian u v := by
-  simp only [wronskian, derivative_mul, derivative_C, zero_mul, zero_add]
+  simp only [wronskian, derivative_mul, zero_mul, zero_add]
   ring
 
 theorem wronskian_map {S : Type*} [Field S] (f : k →+* S) (u v : k[X]) :
@@ -272,7 +273,7 @@ theorem finite_fibre {u v : k[X]} (huv : IsCoprime u v) (h : 0 < max u.natDegree
   refine (finite_setOf_isRoot hne).subset ?_
   intro x hx
   simp only [Set.mem_setOf_eq] at hx ⊢
-  simp [IsRoot, hx]
+  simp [hx]
 
 end DeuringMaxP.Poly
 
@@ -419,11 +420,11 @@ theorem isRationallyRepresented_neg_id (W : WeierstrassCurve F) :
     IsRationallyRepresented K W W (-(AddMonoidHom.id _)) := by
   refine ⟨C X, 1, -Polynomial.X - C (C W.a₁ * X + C W.a₃), 1, ∅, Set.finite_empty,
     fun x y h _ => ?_⟩
-  have e0 : evalEvalBC K (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC K (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC K (C X : F[X][Y]) x y = x := by simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC K (-Polynomial.X - C (C W.a₁ * X + C W.a₃) : F[X][Y]) x y =
       (W.baseChange K).toAffine.negY x y := by
-    simp [evalEvalBC, Polynomial.evalEval, Affine.negY, WeierstrassCurve.baseChange]
+    simp [evalEvalBC, Polynomial.evalEval, WeierstrassCurve.baseChange]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   rw [e0, e1, e2, div_one, div_one, AddMonoidHom.neg_apply, AddMonoidHom.id_apply,
@@ -491,7 +492,7 @@ theorem isXPair_mulP :
   · rw [WeierstrassCurve.natDegree_Φ]
     exact lt_of_lt_of_le (by simp [(Fact.out : p.Prime).pos]) (le_max_left _ _)
   · intro x y h hx
-    simp only [Set.mem_setOf_eq, IsRoot.def] at hx
+    simp only [Set.mem_setOf_eq] at hx
     have hψ : (W.ψ p).evalEval x y ≠ 0 := by
       intro h0
       have := WeierstrassCurve.Affine.evalEval_psi_sq W h.1 (p : ℤ)
@@ -578,7 +579,7 @@ theorem main {β : W.toAffine.Point →+ W.toAffine.Point}
     intro P
     have e1 : β (β P) + q • P = t • β P := by
       have := DFunLike.congr_fun hchar P
-      simpa using this
+      exact this
     have e2 : ∀ Q, δ Q = β Q - k₀ • Q := fun Q => by simp [hδ_def]
     rw [e2, e2, map_sub, map_zsmul, eq_sub_of_add_eq e1]
     have hq : q = (p : ℤ) ^ 2 * q' - k₀ ^ 2 + t * k₀ := by linarith
@@ -628,7 +629,7 @@ theorem main {β : W.toAffine.Point →+ W.toAffine.Point}
     by_contra hlt
     push Not at hlt
     have h3 : (π + 1) * (e + 1) ≤ (π + 1) * π := Nat.mul_le_mul_left (π + 1) hlt
-    nlinarith
+    linarith
 
   obtain ⟨u, v, Bδ, c₁, c₂, hδpair, hu, hv, hcc, hcpos, hcw⟩ := hHe
   set d₁ := expand k (p ^ (e - π)) c₁ with hd₁

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Theorems.Thm_PadicAlgCl_exists_mem_intermediateField_norm_sub_le_mul_of_forall_norm_algEquiv_sub_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Theorems.Thm_PadicAlgCl_exists_mem_intermediateField_norm_sub_le_mul_of_forall_norm_algEquiv_sub_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_forall_smul_eq_self_iff_mem_closure
 
 set_option autoImplicit false

@@ -1,24 +1,24 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Theorems.Thm_EisensteinGeneral_Glue_whittakerCoefficientIntegrable_bruhatSeries_and_ae_summable_of_integrable
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Theorems.Thm_EisensteinGeneral_Glue_whittakerCoefficientIntegrable_bruhatSeries_and_ae_summable_of_integrable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Glue_whittakerCoefficient_bruhatSeries_eq_finset_sum
 
 set_option autoImplicit false
@@ -57,7 +57,7 @@ private theorem whittakerCoefficient_eq_finset_sum (F : Type) [Field F] [NumberF
     whittakerCoefficient F (productionPins F) ψ Φ' ξ g
       = ∑ i : Fin n, c i * whittakerCoefficient F (productionPins F) ψ (Θ i) ξ g := by
   letI := (productionPins F).nS
-  simp only [whittakerCoefficient, WhittakerCoefficientIntegrable] at hint ⊢
+  simp only [whittakerCoefficient] at hint ⊢
   simp_rw [hΦ', Finset.sum_mul, mul_assoc]
   rw [integral_finsetSum _ fun i _ => (hint i).const_mul (c i)]
   exact Finset.sum_congr rfl fun i _ => integral_const_mul (c i) _

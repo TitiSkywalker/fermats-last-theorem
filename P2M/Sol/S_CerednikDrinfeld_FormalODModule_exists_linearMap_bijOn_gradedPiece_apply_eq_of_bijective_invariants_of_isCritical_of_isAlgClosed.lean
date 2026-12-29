@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_mem_invariants_forall_existsUnique_eq_sum_smul_of_isCritical
-import Theorems.Thm_WittVector_exists_ringHom_padicInt_injective_frobenius_eq_iff_mem_range
-import Theorems.Thm_PadicInt_addMonoidHom_map_smul_of_free
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_mem_invariants_forall_existsUnique_eq_sum_smul_of_isCritical
+public import Theorems.Thm_WittVector_exists_ringHom_padicInt_injective_frobenius_eq_iff_mem_range
+public import Theorems.Thm_PadicInt_addMonoidHom_map_smul_of_free
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_linearMap_bijOn_gradedPiece_apply_eq_of_bijective_invariants_of_isCritical_of_isAlgClosed
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -50,7 +55,7 @@ theorem isUnit_det_of_basis_mem_span_cols {R : Type} [CommRing R] {M : Type} [Ad
       refine Finset.sum_congr rfl fun t _ => ?_
       ring_nf
     have h2 : e' s = ∑ r, (if r = s then (1 : R) else 0) • e' r := by
-      simp [Finset.sum_ite_eq', ite_smul]
+      simp [Finset.sum_ite_eq']
     obtain ⟨w, -, huniq⟩ := he'b (e' s) (he' s)
     have := (huniq _ h1).trans (huniq _ h2).symm
     exact congrFun this r
@@ -167,7 +172,7 @@ theorem solution
     intro a
     have h1 : ∀ s, c ((A.mulVec a) s) = ∑ r, c (a r) * (A.map c) s r := by
       intro s
-      simp only [Matrix.mulVec, dotProduct, map_sum, map_mul, Matrix.map_apply]
+      simp only [Matrix.mulVec, dotProduct, map_sum, map_mul]
       exact Finset.sum_congr rfl fun r _ => mul_comm _ _
     simp_rw [h1, Finset.sum_smul, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]

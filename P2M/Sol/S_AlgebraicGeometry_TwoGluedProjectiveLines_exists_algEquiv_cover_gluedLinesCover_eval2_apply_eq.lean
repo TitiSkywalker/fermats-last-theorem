@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_AlgebraicCurve_CurveModel_range_sections_eq_map_eval2_polyPart_invPolyPart_of_coe_eq_compl
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_app_injective_and_exists_of_app_pullback_eq_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_AlgebraicCurve_CurveModel_range_sections_eq_map_eval2_polyPart_invPolyPart_of_coe_eq_compl
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_app_injective_and_exists_of_app_pullback_eq_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_algEquiv_cover_gluedLinesCover_eval2_apply_eq
 
 set_option autoImplicit false
@@ -359,7 +364,7 @@ theorem app_pullback_eq_iff_eval_eq :
     rintro ⟨z, hz⟩
     have hcond : i₁.base ((pullback.fst i₁ i₂).base z) = i₂.base ((pullback.snd i₁ i₂).base z) := by
       have := congrArg (fun φ => φ.base z) (pullback.condition (f := i₁) (g := i₂))
-      simpa using this
+      exact this
     obtain ⟨i, hz1, hz2⟩ := hinter _ _ hcond
     have hi : i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint k (a i : k))).1 ∈ U := by
       rw [← hz1, hcond]; exact hz
@@ -384,7 +389,7 @@ theorem AlgebraicGeometry.Scheme.Hom.map_eqToHom_fst_app_app_eq_snd_app_app
   have h := Scheme.Hom.congr_app (pullback.condition (f := i₁) (g := i₂)).symm U
   rw [Scheme.Hom.comp_app, Scheme.Hom.comp_app] at h
   have h' := congrArg (fun φ => (ConcreteCategory.hom φ) f) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h'
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp] at h'
   exact h'.symm
 
 namespace RatFunc p2m_export "RatFunc" "isCoprime_num_denom algebraMap_X adicValuation_not_isEquiv_infty_valuation X eval_algebraMap X_ne_zero map algebraMap_C num denom eval num_div_denom C denom_ne_zero eval_C algebraMap_apply eval_mul denom_div_dvd denom_algebraMap" end RatFunc
@@ -439,7 +444,7 @@ theorem RatFunc.eval_ringHomId_eval₂_laurent (k : Type u) [Field k] (c : k) (h
 
   have e1 : RatFunc.eval (RingHom.id k) c (ι p) = Polynomial.eval₂ (RingHom.id k) c q / c ^ N := by
     rw [eq_div_iff hcN']
-    simpa using heval
+    exact heval
   have e2 : TwoChartCech.levalUnit k (Units.mk0 c hc) p = Polynomial.eval₂ (RingHom.id k) c q / c ^ N := by
     rw [eq_div_iff hcN', hlev]
   rw [e1, e2]
@@ -777,7 +782,7 @@ theorem coe_overlap_eq :
 theorem range_ιι_comp_val (T : Subalgebra k (LaurentPolynomial k × LaurentPolynomial k)) :
     Set.range ((ιι k).comp T.val) = ιι k '' (T : Set (LaurentPolynomial k × LaurentPolynomial k)) := by
   ext y
-  simp only [Set.mem_range, Set.mem_image, AlgHom.coe_comp, Function.comp_apply, Subalgebra.coe_val, SetLike.mem_coe]
+  simp only [Set.mem_range, Set.mem_image, AlgHom.coe_comp, Subalgebra.coe_val, SetLike.mem_coe]
   constructor
   · rintro ⟨t, rfl⟩; exact ⟨t, t.2, rfl⟩
   · rintro ⟨f, hf, rfl⟩; exact ⟨⟨f, hf⟩, rfl⟩

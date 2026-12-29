@@ -1,49 +1,35 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
 
-import Theorems.Thm_AutomorphicForm_exists_forall_finsum_integral_centralScalar_sub_tsum_convOp_sub_finsum_chiDet_eq_mul_integral_sum_rightConv_axis_continuation
-import Theorems.Thm_AutomorphicForm_exists_forall_dominated_sum_rightConv_axis_continuation_and_integrable_prod_lambdaT
-import Theorems.Thm_AutomorphicForm_tsum_cutTrace_eq_tsum_cutTrace_mul_ideleNorm_det_rpow_of_subset_slab
-import Theorems.Thm_AutomorphicForm_exists_iUnion_image_mul_centreCutSiegelSet_subset_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_setIntegral_lambdaT_mul_conj_eq_setIntegral_lambdaT_mul_conj_lambdaT_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_exists_orthonormal_isotypicCuspSubmodule_principalLevel_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_forall_integrableOn_and_setIntegral_lambdaT_mul_tsum_convOp_mul_conj_eq_mul_tsum_cutTrace
-import Theorems.Thm_AutomorphicForm_axis_continuation_bruhatEisenstein_globalPoints_mul_eq_of_isArchKFinite_family
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_and_isBiInvariantUnder_and_isArchBiFinite_mul_ideleNorm_det_rpow
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_one_of_isCompact_of_mem
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Definitions.Def_AutomorphicForm_FnTwist
-import Theorems.Thm_MeasureTheory_integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm
-import Theorems.Thm_AutomorphicForm_resKernel_twist_and_lambdaT_resKernel_diag
-import Theorems.Thm_AutomorphicForm_integrable_tsum_convOp_mul_conj_unipotentGL2_mul_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_slab_of_flat
-import Theorems.Thm_AutomorphicForm_continuous_integral_rightConv_axis_mul_conj_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_axis_continuation_mul_conj_lambdaT_canonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_exists_forall_finsum_integral_centralScalar_sub_tsum_convOp_sub_finsum_chiDet_eq_mul_integral_sum_rightConv_axis_continuation
+public import Theorems.Thm_AutomorphicForm_exists_forall_dominated_sum_rightConv_axis_continuation_and_integrable_prod_lambdaT
+public import Theorems.Thm_AutomorphicForm_tsum_cutTrace_eq_tsum_cutTrace_mul_ideleNorm_det_rpow_of_subset_slab
+public import Theorems.Thm_AutomorphicForm_exists_iUnion_image_mul_centreCutSiegelSet_subset_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_AutomorphicForm_exists_orthonormal_isotypicCuspSubmodule_principalLevel_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_forall_integrableOn_and_setIntegral_lambdaT_mul_tsum_convOp_mul_conj_eq_mul_tsum_cutTrace
+public import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_and_isBiInvariantUnder_and_isArchBiFinite_mul_ideleNorm_det_rpow
+public import Theorems.Thm_MeasureTheory_integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm
+public import Theorems.Thm_AutomorphicForm_resKernel_twist_and_lambdaT_resKernel_diag
+public import Theorems.Thm_AutomorphicForm_integrable_tsum_convOp_mul_conj_unipotentGL2_mul_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_axis_continuation_mul_conj_lambdaT_canonicalTruncationDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_setIntegral_lambdaT_finsum_sub_lambdaT_tsum_sub_lambdaT_finsum_chiDet_eq_mul_integral_sum_rightConv_mul_setIntegral_lambdaT_axis_continuation
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite
@@ -151,7 +137,7 @@ theorem twist_factor (w : ℝ)
     (((NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det y)) ^ (w / 2) : ℝ) : ℂ) := by
   have hpos := NumberField.TateGlobal.ideleNorm_pos (F := K)
   simp only [map_mul, map_inv, NumberField.TateGlobal.ideleNorm_mul, AutomorphicForm.ideleNorm_det_globalPoints,
-    AutomorphicForm.det_centralScalar K, map_pow, mul_one]
+    AutomorphicForm.det_centralScalar K, mul_one]
   have hinv : NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det x)⁻¹ =
       (NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det x))⁻¹ := by
     have h := NumberField.TateGlobal.ideleNorm_mul (Matrix.GeneralLinearGroup.det x)⁻¹ (Matrix.GeneralLinearGroup.det x)
@@ -423,7 +409,7 @@ theorem setIntegral_axis_continuation_mul_conj_lambdaT_eq
     have h := (Complex.conjCLE.integrable_comp_iff).mpr hI1
     refine h.congr ?_
     filter_upwards with x
-    simp [map_mul, Complex.conj_conj, mul_comm]
+    simp [Complex.conj_conj, mul_comm]
   have hIb : IntegrableOn (fun x : AdelicGL2 (𝓞 K) K => (@AutomorphicForm.lambdaT _
           (productionPinsOf K ΦK (fun M => principalLevel (𝓞 K) K M ⊓ finiteAdelicGL2Subgroup K)
             (fun v => heckeGen (𝓞 K) K v) (adelicBox K)).nS _ _
@@ -444,7 +430,7 @@ theorem setIntegral_axis_continuation_mul_conj_lambdaT_eq
     have h := (Complex.conjCLE.integrable_comp_iff).mpr hI2
     refine h.congr ?_
     filter_upwards with x
-    simp [map_mul, Complex.conj_conj, mul_comm]
+    simp [Complex.conj_conj, mul_comm]
   have E := hD (Real.exp R) hT (Eψ ((t : ℂ) * Complex.I)) (Eφ ((t : ℂ) * Complex.I)) hmψ hmφ hinvψ hinvφ hIa hIb
 
   have key : ∀ u v : ℂ, conj (u * conj v) = v * conj u := fun u v => by
@@ -863,7 +849,7 @@ theorem solution
     intro z
     rw [hξ₀ℝ z, Real.rpow_neg (NumberField.TateGlobal.ideleNorm_pos z).le, Complex.ofReal_inv]
   have hdetu : ∀ q : AdeleRing (𝓞 K) K, Matrix.GeneralLinearGroup.det (AutomorphicForm.unipotentGL2 q) = 1 := by
-    intro q; ext; simp [Matrix.det_fin_two_of]
+    intro q; ext; simp
 
   have S1 : ∀ (R : ℝ) (x : AdelicGL2 (𝓞 K) K),
       (@AutomorphicForm.lambdaT _
@@ -1158,7 +1144,7 @@ theorem solution
       (volume : Measure ℝ)
       ((productionPinsOf K ΦK (fun M => principalLevel (𝓞 K) K M ⊓ finiteAdelicGL2Subgroup K)
         (fun v => heckeGen (𝓞 K) K v) (adelicBox K)).ν) _ hH hHs
-    simpa using hI5.const_mul (κ : ℂ)
+    exact hI5.const_mul (κ : ℂ)
 
   have hintQ : ∀ g : AdeleRing (𝓞 K) K → ℂ, Continuous g → Integrable g
       ((productionPinsOf K ΦK (fun M => principalLevel (𝓞 K) K M ⊓ finiteAdelicGL2Subgroup K)

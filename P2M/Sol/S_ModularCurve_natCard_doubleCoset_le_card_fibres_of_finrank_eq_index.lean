@@ -1,22 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_LevelN_exists_monoidHom_algEquiv_fixedField_eq_adjoin
-import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
-import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_neg_forall_smul_eq
-import Theorems.Thm_ModularCurve_exists_ringHom_laurentBaseChange_qExpFunctionFieldC_levelN
-import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_jGen_le_two_three_level
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_finrank_le_and_natCard_places_le_of_constantFieldExtension_adjoin
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_WLight_levelN_structure_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_LevelN_exists_monoidHom_algEquiv_fixedField_eq_adjoin
+public import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
+public import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_neg_forall_smul_eq
+public import Theorems.Thm_ModularCurve_exists_ringHom_laurentBaseChange_qExpFunctionFieldC_levelN
+public import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_jGen_le_two_three_level
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_finrank_le_and_natCard_places_le_of_constantFieldExtension_adjoin
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_doubleCoset_le_card_fibres_of_finrank_eq_index
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg HahnSeries.ramScale_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk
@@ -47,7 +49,7 @@ theorem E₆_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     ModularForm.E₆ (γ • τ) = denom γ τ ^ (6 : ℤ) * ModularForm.E₆ τ := by
   have h := SlashInvariantForm.slash_action_eqn'' (Γ := 𝒮ℒ) (k := (6 : ℤ)) ModularForm.E₆
     (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb] using h
+  simpa using h
 
 theorem S_smul_I : ModularGroup.S • UpperHalfPlane.I = UpperHalfPlane.I :=
   ModularGroup.stabilizer_I.mpr (by simp)
@@ -241,11 +243,11 @@ theorem dvd_of_ST_pow_mem {N : ℕ} (hN : 2 ≤ N) {n : ℕ}
     rcases neg_one_pow_eq_or SL(2, ℤ) q with hk | hk
     · rw [hk, one_mul, hST2] at h10
       simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one, Int.cast_one] at h10
+        Int.cast_one] at h10
       exact one_ne_zero_zmod hN h10
     · rw [hk, neg_one_mul, Matrix.SpecialLinearGroup.coe_neg, hST2] at h10
       simp only [Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val_fin_one, Int.cast_neg, Int.cast_one,
+        Matrix.cons_val_one, Int.cast_neg, Int.cast_one,
         neg_eq_zero] at h10
       exact one_ne_zero_zmod hN h10
 
@@ -848,7 +850,7 @@ theorem isDomain_ring : IsDomain (LevelN.ring M) := by
     (fun v τ => rfl) (LevelN.fricke M) (fun v τ => rfl) LevelN.jAnalytic (fun τ => rfl)
   have hzd := h.2.2.2.2.2
   have hnz : NoZeroDivisors (LevelN.ring M) := ⟨fun {a b} hab => by
-    rcases hzd a b a.2 b.2 (by simpa using congrArg Subtype.val hab) with h | h
+    rcases hzd a b a.2 b.2 (congrArg Subtype.val hab) with h | h
     · exact Or.inl (Subtype.ext h)
     · exact Or.inr (Subtype.ext h)⟩
   have hnt : Nontrivial (LevelN.ring M) := ⟨⟨0, 1, fun h => by

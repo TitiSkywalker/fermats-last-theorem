@@ -1,14 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
 
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
-import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_W_diagOne_of_weightZero
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
+public import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_W_diagOne_of_weightZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integral_dualConfig_blockHarmonic_eq_two_pi_mul_integral_iwasawa_of_weightZero
 attribute [-instance] LanglandsTunnell.CubicInduction.countable_GL2 LanglandsTunnell.CubicInduction.countable_mirabolicIndex M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq LanglandsTunnell.RankinSelberg.mem_primeFibre LanglandsTunnell.CubicInduction.longWeyl3_coe LanglandsTunnell.CubicInduction.lowerUnipotent21_coe LanglandsTunnell.CubicInduction.weylPrime3_coe LanglandsTunnell.CubicInduction.gl3AmbientRightTranslate_apply LanglandsTunnell.CubicInduction.CubicInductionForm.mk.injEq LanglandsTunnell.CubicInduction.CubicInductionForm.mk.sizeOf_spec LanglandsTunnell.CubicInduction.coe_diagUnitGL2 LanglandsTunnell.CubicInduction.iotaTorusLocal_zero LanglandsTunnell.CubicInduction.coe_diagUnits2 UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent M4aHerbrand.IdeleGaloisDescent.sClassAct_mk M4aHerbrand.SIdeleClassGroup.ofLE_mk M4aHerbrand.repHomOfMulEquivariant_hom_apply M4aHerbrand.coe_finPart_apply M4aHerbrand.SIdeleClassGroup.ofLE_toSIdeleClass M4aHerbrand.IdeleGaloisDescent.sClassAct_toSIdeleClass M4aHerbrand.coe_infPart_apply M4aHerbrand.toSIdeleClass_mk M4aHerbrand.IdeleGaloisDescent.classAct_mk M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec LanglandsTunnell.deltaLiftSystem_level LanglandsTunnell.deltaLiftSystem_toRawCentral AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS
@@ -47,9 +50,9 @@ theorem eM_mul_gM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : eM x y₁ y₂ θ 
     linear_combination (Real.cos θ ^ 2) * h1 + (Real.sin θ ^ 2) * h2 + h
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination (-(Real.cos θ * Real.sin θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (-(Real.sin θ * Real.cos θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (Real.sin θ ^ 2) * h1 + (Real.cos θ ^ 2) * h2 + h
 
 theorem inv_eM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : (eM x y₁ y₂ θ)⁻¹ = gM x y₁ y₂ θ :=
@@ -178,7 +181,7 @@ theorem solution
             ((a : ℂ) * (a₁ : ℂ) * (y₂ : ℂ) * Complex.cos (θ : ℂ) +
               (a₂ : ℂ)⁻¹ * ((x : ℂ) * Complex.sin (θ : ℂ) / (y₁ : ℂ) + Complex.cos (θ : ℂ) / (y₂ : ℂ))))) *
           Complex.I_mul_I
-    simp only [hF, hG]
+    simp only [hF]
     rw [hW, hr1, hc0, hc1, habs, hdet]
     linear_combination
       ((Real.exp (-(Real.pi * (a₂⁻¹ ^ 2 * (x ^ 2 / y₁ ^ 2 + 1 / y₂ ^ 2) + 1 / y₁ ^ 2))) : ℂ) *
@@ -205,5 +208,5 @@ theorem solution
                         -(Real.sin p.2.2.2) / p.2.1, p.1 * Real.sin p.2.2.2 / p.2.1 + Real.cos p.2.2.2 / p.2.2.1] :
                           Matrix (Fin 2) (Fin 2) ℝ) i j) *
         ((p.2.2.1 ^ 2 * (|p.2.1 * p.2.2.1| ^ 4)⁻¹ : ℝ) : ℂ))
-    G (fun x y₁ y₂ θ hy₁ hy₂ => key x y₁ y₂ θ hy₁ hy₂ _ rfl) (by simpa only [hG] using hInt)
+    G (fun x y₁ y₂ θ hy₁ hy₂ => key x y₁ y₂ θ hy₁ hy₂ _ rfl) (by simpa only using hInt)
   rw [h2]

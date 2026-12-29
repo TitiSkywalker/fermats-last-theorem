@@ -1,10 +1,16 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.Algebra.Category.CommBialgCat
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.Algebra.Category.CommBialgCat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_hopfAlgebra_of_grpObj_over_spec
 
 open CategoryTheory AlgebraicGeometry
@@ -38,7 +44,7 @@ lemma lift_unop_hom_toLinearMap {X Y Z : (CommAlgCat.{u} R)ᵒᵖ} (f : Z ⟶ X)
         TensorProduct.map f.unop.hom.toLinearMap g.unop.hom.toLinearMap := by
   apply TensorProduct.ext'
   intro a b
-  simp [CommAlgCat.lift_unop_hom, Algebra.TensorProduct.lift_tmul]
+  simp [CommAlgCat.lift_unop_hom]
 
 noncomputable scoped instance hopfAlgebraUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [GrpObj A] :
     HopfAlgebra R A.unop where

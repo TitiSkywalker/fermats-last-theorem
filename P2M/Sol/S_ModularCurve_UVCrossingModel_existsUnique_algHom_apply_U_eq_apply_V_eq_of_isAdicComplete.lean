@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_existsUnique_algHom_apply_U_eq_apply_V_eq_of_isAdicComplete
 
 set_option autoImplicit false

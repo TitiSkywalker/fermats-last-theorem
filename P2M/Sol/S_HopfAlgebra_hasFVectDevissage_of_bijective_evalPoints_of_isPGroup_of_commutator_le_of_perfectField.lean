@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Definitions.Def_HopfAlgebra_HasFVectDevissage
-import Theorems.Thm_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup
-import Theorems.Thm_HopfAlgebra_exists_bialgHom_surjective_points_eq_of_submonoid_of_bijective_evalPoints_of_perfectField
-import Theorems.Thm_HopfAlgebra_exists_fVectStructure_of_pointAction_of_bijective_evalPoints
-import Theorems.Thm_HopfAlgebra_bijective_evalPoints_hopfKer_of_bijective_evalPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Definitions.Def_HopfAlgebra_HasFVectDevissage
+public import Theorems.Thm_Representation_exists_submodule_quotient_line_of_commutator_le_of_isPGroup
+public import Theorems.Thm_HopfAlgebra_exists_bialgHom_surjective_points_eq_of_submonoid_of_bijective_evalPoints_of_perfectField
+public import Theorems.Thm_HopfAlgebra_exists_fVectStructure_of_pointAction_of_bijective_evalPoints
+public import Theorems.Thm_HopfAlgebra_bijective_evalPoints_hopfKer_of_bijective_evalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_hasFVectDevissage_of_bijective_evalPoints_of_isPGroup_of_commutator_le_of_perfectField
 attribute [-instance] CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions
 attribute [-simp] HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply mem_flatClosure_iff
@@ -172,7 +177,7 @@ theorem quotient_package
     intro b
     obtain ⟨a, rfl⟩ := hπ b
     have := congrArg (fun f : WithConv (B →ₐ[K] AlgebraicClosure K) => WithConv.ofConv f a) h
-    simpa using this
+    exact this
   haveI : Finite (WithConv (Ā →ₐ[K] AlgebraicClosure K)) := Finite.of_injective _ hinj
   refine ⟨inferInstance, ?_, ?_, ?_, ?_⟩
   ·
@@ -206,10 +211,10 @@ theorem quotient_package
       apply Algebra.TensorProduct.ext
       · ext
       · apply AlgHom.ext; intro b; funext ψ
-        simp [evA, evB, idπ, pull, resπ, Algebra.TensorProduct.lift_tmul]
+        simp [evA, evB, idπ, pull, resπ]
     have hidπ : Function.Surjective idπ := by
       have : Function.Surjective ((π : B →ₐ[K] Ā).toLinearMap.lTensor Ω) :=
-        LinearMap.lTensor_surjective Ω (by exact hπ)
+        LinearMap.lTensor_surjective Ω (hπ)
       intro y; obtain ⟨x, hx⟩ := this y; exact ⟨x, by simp [idπ] at hx ⊢; exact hx⟩
     have hsurj : Function.Surjective evA := by
       intro φ

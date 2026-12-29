@@ -1,35 +1,37 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
-import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
-import Theorems.Thm_LanglandsTunnell_ArchPlace_tateFourier_psiReal_realTestFun
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_real_eq_nnnorm
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactor_eq_archFactor_twist_mul_GammaR
-import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactorDual_eq_archFactor_dual_twist_mul_GammaR
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isReal_split
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isComplex_of_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isComplex_of_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_norm_iteratedFDerivWithin_diagOne_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_tateFourier_psiReal_realTestFun
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_real_eq_nnnorm
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactor_eq_archFactor_twist_mul_GammaR
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactorDual_eq_archFactor_dual_twist_mul_GammaR
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isReal_split
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isComplex_of_ne_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_dualConstants_eq_epsilonFactor_mul_signEpsilon_of_isComplex_of_eq_zero
+import all Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archZetaDual31_jacquetVector3_mul_archFactor_eq
 
 set_option autoImplicit false
@@ -275,8 +277,7 @@ private theorem _root_.LanglandsTunnell.CubicInduction.IwasawaKernel.exists_fins
     have h2 : (sk.sup (schwartzSeminormFamily ℂ (ι → ℝ) ℂ)) φ ≤ S := by
       rw [← hbridge]
       exact Seminorm.le_def.1 (Finset.sup_mono hsub) φ
-    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, NNReal.smul_def,
-      smul_eq_mul] at h1
+    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, smul_eq_mul] at h1
     exact h1.trans (mul_le_mul_of_nonneg_left h2 Ck.coe_nonneg)
   have hq₀ := hb 0 s₀ C₀ h₀ Finset.subset_union_left
   have hqN := hb N s₁ C₁ h₁ Finset.subset_union_right
@@ -1605,7 +1606,7 @@ private theorem div_le_norm_sliceOff_dualN_p (a x T r p : ℝ) (hr : 0 < r) :
   rwa [sliceOff_dualN_10, abs_div, abs_of_pos hr] at h
 
 private theorem inv_pow_le_inv_one_add_sq (t : ℝ) (m : ℕ) (hm : 2 ≤ m) : ((1 + |t|) ^ m)⁻¹ ≤ (1 + t ^ 2)⁻¹ := by
-  have h1 : 1 + t ^ 2 ≤ (1 + |t|) ^ 2 := by nlinarith [abs_nonneg t, sq_abs t]
+  have h1 : 1 + t ^ 2 ≤ (1 + |t|) ^ 2 := by linarith [abs_nonneg t, sq_abs t]
   have h2 : (1 + |t|) ^ 2 ≤ (1 + |t|) ^ m := pow_le_pow_right₀ (by linarith [abs_nonneg t]) hm
   exact inv_anti₀ (by positivity) (h1.trans h2)
 
@@ -3247,8 +3248,8 @@ private theorem sq_one_add_abs_mul_inv_pow_four_le (x u : ℝ) (hu : 0 < u) :
   have h3 : 1 + (u * x) ^ 2 ≤ (1 + u * |x|) ^ 2 := by
     have e : (u * x) ^ 2 = (u * |x|) ^ 2 := by rw [mul_pow, mul_pow, sq_abs]
     rw [e]
-    nlinarith
-  have h4 : (1 + u⁻¹) ^ 2 ≤ 2 * (1 + u⁻¹ ^ 2) := by nlinarith [sq_nonneg (1 - u⁻¹)]
+    linarith
+  have h4 : (1 + u⁻¹) ^ 2 ≤ 2 * (1 + u⁻¹ ^ 2) := by linarith [sq_nonneg (1 - u⁻¹)]
   have hpos : 0 < 1 + u * |x| := by positivity
   have hq : 0 < 1 + (u * x) ^ 2 := by positivity
   calc (1 + |x|) ^ 2 * ((1 + u * |x|) ^ 4)⁻¹
@@ -3408,7 +3409,7 @@ private theorem integrable_tateFourier_dualProfile (F : 𝓢(Arr, ℂ)) (a T : �
           (((1 + r * T) ^ N)⁻¹ * ((1 + |a| / (r * T)) ^ N)⁻¹)) :=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h3 hPQX) hD0) hay
     refine (h1.trans_eq h2).trans (h4.trans_eq ?_)
-    simp only [majorant₂, ρ]
+    simp only [majorant₂]
     ring
 
   have hps : ∀ y p : ℝ, dualProfile F ω a T p * psiReal (p * (a * y)) =
@@ -3511,7 +3512,7 @@ private theorem integrable_tateFourier_dualProfile (F : 𝓢(Arr, ℂ)) (a T : �
       have hcmp : η⁻¹ ^ 2 ≤ 2 * (1 + η ^ 2)⁻¹ := by
         rw [inv_pow]
         rw [inv_le_comm₀ (by positivity) (by positivity), mul_inv, inv_inv]
-        nlinarith
+        linarith
       have hd := hdecay (η / a) hy
       rw [hay] at hd
       calc ‖tateFourier psiReal volume (dualProfile F ω a T) η‖ ≤ η⁻¹ ^ 2 * M := hd
@@ -4158,7 +4159,7 @@ private theorem exists_eq_unip_mul_smul_diagOne_mul_of_det_ne_zero (x : Matrix (
   · unfold ArchR.IsK
     rw [Matrix.mem_orthogonalGroup_iff]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> nlinarith [hz2]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> linarith [hz2]
   · rw [abs_div, abs_of_pos hq]
   · ext i j
     fin_cases i <;> fin_cases j <;>
@@ -4324,8 +4325,7 @@ private theorem exists_finset_forall_norm_integral_schwartzMap_mul_exp_neg_inner
     have h2 : (sk.sup (schwartzSeminormFamily ℂ (ι → ℝ) ℂ)) φ ≤ S := by
       rw [← hbridge]
       exact Seminorm.le_def.1 (Finset.sup_mono hsub) φ
-    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, NNReal.smul_def,
-      smul_eq_mul] at h1
+    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, smul_eq_mul] at h1
     exact h1.trans (mul_le_mul_of_nonneg_left h2 Ck.coe_nonneg)
   have hq₀ := hb 0 s₀ C₀ h₀ Finset.subset_union_left
   have hqN := hb N s₁ C₁ h₁ Finset.subset_union_right
@@ -4418,7 +4418,7 @@ private theorem exists_forall_pow_mul_exp_neg_pi_sq_le (m : ℕ) :
       rw [mul_inv_le_iff₀ hpos, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
       have := hexp
       rw [div_le_iff₀ (by positivity), mul_pow] at this
-      nlinarith [this, pow_pos hπ m, pow_nonneg (sq_nonneg t) m]
+      linarith [this, pow_pos hπ m, pow_nonneg (sq_nonneg t) m]
     calc t ^ m * (Real.exp (Real.pi * t ^ 2))⁻¹ ≤ (t ^ 2) ^ m * (Real.exp (Real.pi * t ^ 2))⁻¹ := by
           gcongr
       _ ≤ m.factorial / Real.pi ^ m := key
@@ -4569,7 +4569,7 @@ private theorem gauss_decay (k n : ℕ) :
     have h1 : max t 1 ^ 2 ≤ (1 + t) ^ 2 := pow_le_pow_left₀ (le_max_of_le_right zero_le_one) hmax 2
     have h2 : (1 : ℝ) ≤ (1 + t) ^ 2 := by nlinarith
     have h3 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 2 * Real.pi * Fintype.card ι)
-    rw [hc₁]; nlinarith [h3, h2]
+    rw [hc₁]; linarith [h3, h2]
   have hgauss : Real.exp (quad x) ≤ Real.exp (-(Real.pi * t ^ 2)) := exp_quad_le x
   have hexp0 : 0 < Real.exp (-(Real.pi * t ^ 2)) := Real.exp_pos _
   have hpow : t ^ k * (1 + t) ^ (2 * n) ≤ (1 + t) ^ (k + 2 * n) := by
@@ -4778,7 +4778,7 @@ private theorem exists_forall_norm_pow_mul_norm_iteratedFDeriv_slice_le (Ψ : �
     have h1 := norm_blk_le_norm_rmul T (hKdet T hT) h w
     have h2 : 3 * mnorm T⁻¹ * ‖P‖ ≤ 3 * R * ‖P‖ := by
       gcongr
-    nlinarith [norm_nonneg P]
+    linarith [norm_nonneg P]
   have hsl : ‖sliceLin T‖ ≤ 3 * R := (norm_sliceLin_le T).trans (by gcongr)
   have hD := norm_iteratedFDeriv_slice_le (F := ⇑Ψ) (Ψ.smooth (⊤ : ℕ∞)) T h n w
   have hw : ‖w‖ ≤ ‖blk h w‖ := norm_le_norm_blk_right h w
@@ -5009,7 +5009,7 @@ private theorem godementInner3_eq_integral (a : ℚ)
   rw [hΦ]
   congr 2
   ext i b
-  simp [Matrix.mul_apply, Fin.sum_univ_succ, Matrix.mulVec, dotProduct]
+  simp [Matrix.mul_apply, Fin.sum_univ_succ, Matrix.mulVec]
   ring
 
 private theorem exists_forall_norm_godementInner3_le (a : ℚ)
@@ -5128,7 +5128,7 @@ private theorem column_rpow_le_of_nonpos {p : ℝ} (hp : p ≤ 0) {x y : ℝ} (h
     Real.sqrt (x ^ 2 + y ^ 2) ^ p ≤ (2 : ℝ) ^ (p / 2) * (|x| ^ (p / 2) * |y| ^ (p / 2)) := by
   have hxy : 0 < 2 * (|x| * |y|) := by positivity
   have hle : 2 * (|x| * |y|) ≤ x ^ 2 + y ^ 2 := by
-    nlinarith [sq_nonneg (|x| - |y|), sq_abs x, sq_abs y]
+    linarith [sq_nonneg (|x| - |y|), sq_abs x, sq_abs y]
   have hsq : Real.sqrt (x ^ 2 + y ^ 2) ^ p = (x ^ 2 + y ^ 2) ^ (p / 2) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul (by positivity)]
     ring_nf
@@ -5329,7 +5329,7 @@ private theorem sqrt_col_div_le_norm_inv_lower (e : Fin 2 → Fin 2 → ℝ) (he
     have := mul_le_mul_of_nonneg_left hr1 hd.le
     rwa [← mul_assoc, mul_inv_cancel₀ hd.ne', one_mul] at this
   rw [div_le_iff₀ (by positivity)]
-  nlinarith [hsqrt, h0', h1']
+  linarith [hsqrt, h0', h1']
 
 private theorem abs_det_le_sqrt_col_mul (e : Fin 2 → Fin 2 → ℝ) :
     |(Matrix.of e).det| ≤ 2 * Real.sqrt (e 0 0 ^ 2 + e 1 0 ^ 2) * (1 + ‖e‖) := by
@@ -5354,7 +5354,7 @@ private theorem abs_det_le_sqrt_col_mul (e : Fin 2 → Fin 2 → ℝ) :
     _ = |e 0 0| * |e 1 1| + |e 0 1| * |e 1 0| := by rw [abs_mul, abs_mul]
     _ ≤ Real.sqrt (e 0 0 ^ 2 + e 1 0 ^ 2) * ‖e‖ + ‖e‖ * Real.sqrt (e 0 0 ^ 2 + e 1 0 ^ 2) := by
         gcongr
-    _ ≤ 2 * Real.sqrt (e 0 0 ^ 2 + e 1 0 ^ 2) * (1 + ‖e‖) := by nlinarith [norm_nonneg e]
+    _ ≤ 2 * Real.sqrt (e 0 0 ^ 2 + e 1 0 ^ 2) * (1 + ‖e‖) := by linarith [norm_nonneg e]
 
 private theorem gauge_coords {A : ℝ} (hA : A ≠ 0) (e : Fin 2 → Fin 2 → ℝ) (he : (Matrix.of e).det ≠ 0) :
     Real.sqrt ((ArchR.diagOne A * (Matrix.of e)⁻¹) 1 0 ^ 2 + (ArchR.diagOne A * (Matrix.of e)⁻¹) 1 1 ^ 2) =
@@ -8544,7 +8544,7 @@ private theorem integrable_iteratedFDeriv_planeFn (F : 𝓢(Arr3, ℂ)) (M₀ D�
 private def dirs (j₀ j₁ : ℕ) : Fin (j₀ + j₁) → V2 := Fin.append (fun _ => e₀) (fun _ => e₁)
 
 private theorem prod_dirs (j₀ j₁ : ℕ) (φ : V2 → ℝ) : ∏ i, φ (dirs j₀ j₁ i) = φ e₀ ^ j₀ * φ e₁ ^ j₁ := by
-  simp [dirs, Fin.prod_univ_add, Finset.prod_const]
+  simp [dirs, Fin.prod_univ_add]
 
 private theorem norm_iteratedFDeriv_planeFn_dirs_le (F : 𝓢(Arr3, ℂ)) (M₀ D₀ D₁ : Arr3) (j₀ j₁ : ℕ) (v : V2) :
     ‖iteratedFDeriv ℝ (j₀ + j₁) (planeFn F M₀ D₀ D₁) v (dirs j₀ j₁)‖ ≤
@@ -8670,15 +8670,15 @@ private theorem orth_rels {κ : Matrix (Fin 2) (Fin 2) ℝ} (hκ : κ ∈ Matrix
   have h11 := congrFun (congrFun h 1) 1
   have h01 := congrFun (congrFun h 0) 1
   simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h11 h01
-  exact ⟨by nlinarith [h00], by nlinarith [h11], by linarith [h01]⟩
+  exact ⟨by linarith [h00], by linarith [h11], by linarith [h01]⟩
 
 private theorem abs_entry_le_one {κ : Matrix (Fin 2) (Fin 2) ℝ} (hκ : κ ∈ Matrix.orthogonalGroup (Fin 2) ℝ)
     (i j : Fin 2) : |κ i j| ≤ 1 := by
   obtain ⟨h0, h1, -⟩ := orth_rels hκ
   have e00 : |κ 0 0| ≤ 1 := (sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg (κ 0 1)])
   have e01 : |κ 0 1| ≤ 1 := (sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg (κ 0 0)])
-  have e10 : |κ 1 0| ≤ 1 := (sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg (κ 1 1)])
-  have e11 : |κ 1 1| ≤ 1 := (sq_le_one_iff_abs_le_one _).1 (by nlinarith [sq_nonneg (κ 1 0)])
+  have e10 : |κ 1 0| ≤ 1 := (sq_le_one_iff_abs_le_one _).1 (by linarith [sq_nonneg (κ 1 1)])
+  have e11 : |κ 1 1| ≤ 1 := (sq_le_one_iff_abs_le_one _).1 (by linarith [sq_nonneg (κ 1 0)])
   fin_cases i <;> fin_cases j
   · exact e00
   · exact e01
@@ -8740,8 +8740,8 @@ private theorem abs_col_le {κ : Matrix (Fin 2) (Fin 2) ℝ} (hκ : κ ∈ Matri
   have hx1' : (r * x 1 b) ^ 2 ≤ (r * ‖x‖) ^ 2 := by
     rw [mul_pow, mul_pow]
     exact mul_le_mul_of_nonneg_left (by rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hn1 2) (by positivity)
-  have c0 : B 0 b ^ 2 ≤ (2 * r * ‖x‖) ^ 2 := by nlinarith [sq_nonneg (B 0 b), sq_nonneg (B 1 b)]
-  have c1 : B 1 b ^ 2 ≤ (2 * r * ‖x‖) ^ 2 := by nlinarith [sq_nonneg (B 0 b), sq_nonneg (B 1 b)]
+  have c0 : B 0 b ^ 2 ≤ (2 * r * ‖x‖) ^ 2 := by linarith [sq_nonneg (B 0 b), sq_nonneg (B 1 b)]
+  have c1 : B 1 b ^ 2 ≤ (2 * r * ‖x‖) ^ 2 := by linarith [sq_nonneg (B 0 b), sq_nonneg (B 1 b)]
   have h2 : 0 ≤ 2 * r * ‖x‖ := by positivity
   fin_cases j
   · exact abs_le.2 (abs_le_of_sq_le_sq' c0 h2)
@@ -9176,7 +9176,7 @@ private theorem diagOne_mul_weyl_mul_eM_inv {ρ γ Y : ℝ} (hρ : 0 < ρ) (hγ 
   rcases lt_or_gt_of_ne hY with hY' | hY' <;> rcases lt_or_gt_of_ne hγ with hγ' | hγ' <;>
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [diagOne, unip, kap, Matrix.mul_apply, Fin.sum_univ_two, abs_of_neg, abs_of_pos,
+      simp [diagOne, unip, kap, Matrix.mul_apply, abs_of_neg, abs_of_pos,
         sign_neg, sign_pos, hY', hγ'] <;>
       field_simp
     ring
@@ -9215,8 +9215,7 @@ private theorem eM_mul_handed {ρ γ Y : ℝ} (hρ : 0 < ρ) (hγ : γ ≠ 0) (h
   rcases lt_or_gt_of_ne hY with hY' | hY' <;> rcases lt_or_gt_of_ne hγ with hγ' | hγ' <;>
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [eM, handed, vOf, kap, directArray, Matrix.mul_apply, Fin.sum_univ_two,
-        Matrix.transpose_apply, abs_of_neg, abs_of_pos, sign_neg, sign_pos, hY', hγ'] <;>
+      simp [eM, handed, vOf, kap, directArray, Matrix.mul_apply, Matrix.transpose_apply, abs_of_neg, abs_of_pos, sign_neg, sign_pos, hY', hγ'] <;>
       field_simp <;> ring
 
 private theorem quasiChar_mul_abs_of_pos (cE : ℂ) (cS : ZMod 2) {r : ℝ} (hr : 0 < r) :
@@ -11061,7 +11060,7 @@ private theorem pow_mul_inv_pow_le {k N : ℕ} (hkN : k + 2 ≤ N) (x : ℝ) :
     (1 + |x|) ^ k * ((1 + |x|) ^ N)⁻¹ ≤ (1 + x ^ 2)⁻¹ := by
   have h1 : (1 : ℝ) ≤ 1 + |x| := le_add_of_nonneg_right (abs_nonneg x)
   have h2 : (1 + |x|) ^ (k + 2) ≤ (1 + |x|) ^ N := pow_le_pow_right₀ h1 hkN
-  have h3 : 1 + x ^ 2 ≤ (1 + |x|) ^ 2 := by nlinarith [abs_nonneg x, sq_abs x]
+  have h3 : 1 + x ^ 2 ≤ (1 + |x|) ^ 2 := by linarith [abs_nonneg x, sq_abs x]
   calc (1 + |x|) ^ k * ((1 + |x|) ^ N)⁻¹ ≤ (1 + |x|) ^ k * ((1 + |x|) ^ (k + 2))⁻¹ :=
         mul_le_mul_of_nonneg_left (inv_anti₀ (by positivity) h2) (by positivity)
     _ = ((1 + |x|) ^ 2)⁻¹ := by
@@ -12701,7 +12700,7 @@ private theorem eD_mul_Ad {ρ γ a : ℝ} (hρ : 0 < ρ) (hγ : γ ≠ 0) (ha : 
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [eD, Ad, kap, dualArray, Matrix.mul_apply, Fin.sum_univ_two,
-        Matrix.transpose_apply, abs_of_neg, abs_of_pos, sign_neg, sign_pos, ha', hγ'] <;>
+        Matrix.transpose_apply, abs_of_neg, abs_of_pos, sign_pos, ha', hγ'] <;>
       field_simp <;> ring
 
 private theorem whittaker_factor_dual (W : Matrix (Fin 2) (Fin 2) ℝ → ℂ) (cE : ℂ) (cS : ZMod 2)
@@ -13989,7 +13988,7 @@ private theorem godementInner3_point (ψ : AddChar (InfiniteAdeleRing ℚ) ℂ) 
   rw [hmain]
   congr 1
   refine integral_congr_ae (Filter.Eventually.of_forall fun w => ?_)
-  simp only [hf, Pi.smul_apply, smul_eq_mul, h0, h1, h2]
+  simp only [hf, Pi.smul_apply, h0, h1, h2]
   congr 2
   · congr 1
     ext i b
@@ -14920,7 +14919,7 @@ private theorem rpow_mul_abs_log_le {r ε t u : ℝ} (hr : 0 < r) (hε : 0 < ε)
       _ ≤ (2 / ε) * (r ^ (t + 2 * ε - 1) + r ^ (t - 2 * ε - 1)) := by
           have h2 : 1 / ε ≤ 2 / ε := by
             rw [div_le_div_iff_of_pos_right hε]; norm_num
-          nlinarith [mul_le_mul_of_nonneg_right h2 hp1, mul_nonneg hε'.le hp2]
+          linarith [mul_le_mul_of_nonneg_right h2 hp1, mul_nonneg hε'.le hp2]
   ·
     have hlog : |Real.log r| ≤ r ^ (-ε) / ε := by
       rw [abs_of_nonpos (Real.log_nonpos hr.le h1.le), ← Real.log_inv, Real.rpow_neg hr.le,
@@ -14935,7 +14934,7 @@ private theorem rpow_mul_abs_log_le {r ε t u : ℝ} (hr : 0 < r) (hε : 0 < ε)
       _ ≤ (2 / ε) * (r ^ (t + 2 * ε - 1) + r ^ (t - 2 * ε - 1)) := by
           have h2 : 1 / ε ≤ 2 / ε := by
             rw [div_le_div_iff_of_pos_right hε]; norm_num
-          nlinarith [mul_le_mul_of_nonneg_right h2 hp2, mul_nonneg hε'.le hp1]
+          linarith [mul_le_mul_of_nonneg_right h2 hp2, mul_nonneg hε'.le hp1]
 
 private theorem differentiableOn_integral_mul_cpow {α : Type*} [MeasurableSpace α] (μ : Measure α)
     (c : α → ℂ) (r : α → ℝ) (hr : ∀ a, 0 < r a) (hr_meas : Measurable r) (σ₀ : ℝ)

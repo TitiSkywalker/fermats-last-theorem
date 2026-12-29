@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_res_free_iso_free
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G] (S : Subgroup G) (α : Ty
       Φ (Finsupp.single a (MonoidAlgebra.single g r)) =
         Finsupp.single (a, (ψ g).1) (MonoidAlgebra.single (ψ g).2 r) := by
     intro a g r
-    simp [Φ, Finsupp.curryLinearEquiv, Finsupp.domLCongr_apply, Finsupp.domCongr_apply, Finsupp.equivMapDomain_single]
+    simp [Φ, Finsupp.domLCongr_apply, Finsupp.domCongr_apply, Finsupp.equivMapDomain_single]
   have hequiv : ∀ s : S, Φ.toLinearMap ∘ₗ (Rep.res S.subtype (Rep.free k G α)).ρ s = (Rep.free k S (α × P2mS26K7c.Ω S)).ρ s ∘ₗ Φ.toLinearMap := by
     intro s
     apply Finsupp.lhom_ext

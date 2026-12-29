@@ -1,18 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Mathlib.GroupTheory.Index
+module
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Mathlib.GroupTheory.Index
 
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_finiteHom_degTotal_eq_index_of_mumfordQuotient_conj
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
 
@@ -478,7 +481,7 @@ theorem solution
   have hHG₂ : ∀ h : PGL(2, K₀), h ∈ Γd.map ρ → (ρ g)⁻¹ * h * ρ g ∈ Γc.map ρ := by
     rintro h ⟨γ, hγ, rfl⟩
     obtain ⟨γ', hγ', hconj⟩ := Subgroup.mem_map.mp (hArr hγ)
-    refine ⟨g⁻¹ * γ * g, ?_, by simp [map_mul, map_inv]⟩
+    refine ⟨g⁻¹ * γ * g, ?_, by simp [map_inv]⟩
     have : g⁻¹ * γ * g = γ' := by
       rw [← hconj]; simp [MulAut.conj_apply, mul_assoc]
     rw [this]; exact hγ'

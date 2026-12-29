@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
 
 set_option autoImplicit false
@@ -215,7 +221,7 @@ private theorem exists_eq_upperUnipotent3_mul_of_lower_eq_zero (M : LocalGL3 v)
   apply Units.ext
   ext r s
   fin_cases r <;> fin_cases s <;>
-    simp [Units.val_mul, Matrix.mul_apply, Matrix.diagonal, h10, h20, h21, h11, h22]
+    simp [Matrix.mul_apply, Matrix.diagonal, h10, h20, h21, h11, h22]
 
 private theorem exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3 (g : LocalGL3 v) :
     ∃ (x y z : v.adicCompletion ℚ) (t : LocalGL3 v) (d : Fin 3 → v.adicCompletion ℚ),

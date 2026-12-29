@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_GaloisRep_LocalConditions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isOrdinaryAt_of_stableLine_baseChange
 
 open Polynomial TensorProduct
@@ -48,12 +53,12 @@ theorem exists_basis_span_of_saturated (hrk : Module.finrank A V = 2)
     set i0 : Fin n := ⟨0, h0n⟩ with hi0
     set i1 : Fin n := ⟨1, h1n⟩ with hi1
     have hne : i1 ≠ i0 := by
-      simp [hi0, hi1, Fin.ext_iff]
+      simp [hi0, hi1]
     obtain ⟨c, d, hcd, hrel⟩ :=
       hdep (bN i0 : V) (bN i0).2 (bN i1 : V) (bN i1).2
     have hrelL : c • bN i0 + d • bN i1 = (0 : ↥L) := by
       apply Subtype.ext
-      simpa using hrel
+      exact hrel
     have hfs := congrArg (fun z => bN.repr z) hrelL
     simp only [map_add, map_smul, Module.Basis.repr_self, map_zero] at hfs
     have hc : c = 0 := by
@@ -86,7 +91,7 @@ theorem exists_basis_span_of_saturated (hrk : Module.finrank A V = 2)
       rw [Fin.sum_univ_one] at hrepr
       have hcoe : (bN.repr ⟨x, hx⟩) 0 • ((bN 0 : ↥L) : V) = x := by
         have := congrArg Subtype.val hrepr
-        simpa using this
+        exact this
       have hx2 : x = (bN.repr ⟨x, hx⟩ 0 * a 0) • bM (f 0) := by
         rw [mul_smul, ← hsnf 0]
         exact hcoe.symm
@@ -113,7 +118,7 @@ theorem one_tmul_injective {A : Type} [CommRing A] {B : Type} [CommRing B] [Alge
   have h2 : ((Algebra.linearMap A B).rTensor V) ((TensorProduct.lid A V).symm x) =
       ((Algebra.linearMap A B).rTensor V) ((TensorProduct.lid A V).symm y) := by
     simpa [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul,
-      Algebra.linearMap_apply, map_one] using hxy
+      Algebra.linearMap_apply] using hxy
   exact (TensorProduct.lid A V).symm.injective (h1 h2)
 
 end Psi
@@ -220,7 +225,7 @@ theorem solution
           rw [← hcx, ← hcy, smul_smul, smul_smul, mul_comm cy cx]
           exact sub_self ((cx * cy) • g)
         have := congrArg Subtype.val h1
-        simpa using this
+        exact this
       obtain ⟨⟨nx, sx⟩, hnx⟩ := IsLocalization.surj (nonZeroDivisors A) cy
       obtain ⟨⟨ny, sy⟩, hny⟩ := IsLocalization.surj (nonZeroDivisors A) cx
 

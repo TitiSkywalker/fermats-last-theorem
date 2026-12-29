@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import P2M.Util
-import P2M.Sol.S_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
+module
+public import Definitions.Def_TwistedNormClasses
+public import P2M.Util
+public import P2M.Sol.S_LT_TwistedNorm_exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LT.TwistedNorm.exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers
     {F L : Type*} [Field F] [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L]

@@ -1,15 +1,20 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_pos
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_iff_adicValuation_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_pos
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_iff_adicValuation_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul
@@ -157,7 +162,7 @@ theorem center_ne_bot (hw : ∀ r : R, algebraMap R F r ∈ w.toValuationSubring
     have : r ∈ center R w hw :=
       (mem_center_iff w hw).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hu)
     rw [hbot] at this
-    exact hr (by simpa using this)
+    exact hr (this)
 
   refine SetLike.ext fun x => ⟨fun _ => ValuationSubring.mem_top x, fun _ => ?_⟩
   obtain ⟨a, b, hb, hx⟩ := IsFractionRing.div_surjective (A := R) x
@@ -285,7 +290,7 @@ theorem eq_ord_of_addHom_of_nonneg_iff (φ : F → ℤ)
 
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hπcancel := hcancel (π : F) hπ0
   rw [w.ord_coe_irreducible hπ] at hπcancel
 
@@ -402,10 +407,9 @@ theorem toValuationSubring_eq_of_restrict_eq (hw : w.restrict F = v) :
 theorem mem_maximalIdeal_iff_ord_pos' {r : v.toValuationSubring} (hr : r ≠ 0) :
     r ∈ IsLocalRing.maximalIdeal v.toValuationSubring ↔
       0 < v.ord (algebraMap v.toValuationSubring F r) := by
-  have hrF : (algebraMap v.toValuationSubring F r : F) ≠ 0 := by
-    simpa using (IsFractionRing.injective v.toValuationSubring F).ne_iff.mpr hr
+  have hrF : (algebraMap v.toValuationSubring F r : F) ≠ 0 := (IsFractionRing.injective v.toValuationSubring F).ne_iff.mpr hr
   have := v.mem_maximalIdeal_iff_ord_pos hrF (Subtype.coe_prop r)
-  simpa using this
+  exact this
 
 omit [Algebra K F'] [IsScalarTower K F F'] [FiniteDimensional F F']
   [Algebra.IsSeparable F F'] in
@@ -496,8 +500,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -592,8 +595,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
 
   have hsP : s ∉ (fiberCenter F' v hw).asIdeal := hs
   have hs0 : s ≠ 0 := fun h => hsP (h ▸ (fiberCenter F' v hw).asIdeal.zero_mem)
-  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
+  have hsF : algebraMap (integralClosureAt F' v) F' s ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hs0
   have hsord : w.ord (algebraMap (integralClosureAt F' v) F' s) = 0 := by
     have h1 : ¬ 0 < w.ord (algebraMap (integralClosureAt F' v) F' s) := by
       rw [← mem_fiberCenter_iff_ord_pos hw hs0]
@@ -643,8 +645,7 @@ theorem surjective_residueOfCenter (hw : w.restrict F = v) :
   rw [show (toValuationSubringOfRestrictEq hw (a * t) - x)
       = (⟨_, hmem'⟩ : w.toValuationSubring) from Subtype.ext hcoe,
     w.mem_maximalIdeal_iff_ord_pos hcoene hmem']
-  rw [hfactor, w.ord_mul (by
-      simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
+  rw [hfactor, w.ord_mul ((IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hdiffC)
     (inv_ne_zero hsF), w.ord_inv, hsord, neg_zero, add_zero]
   exact (mem_fiberCenter_iff_ord_pos hw hdiffC).mp hdiffP
 

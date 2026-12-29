@@ -1,14 +1,16 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_archDerivAt_mul_conj_add_eq_zero_of_isFundamentalDomain
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -66,7 +68,7 @@ private theorem rel_Fm (t : ℝ) : lowerUnipotentGL2 t * lowerUnipotentGL2 t * d
 private theorem rel_H (t : ℝ) : splitTorusGL2 t * dE t * sw = sw * dE t := by
   apply Units.ext
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [dE, sw, splitTorusGL2, Matrix.mul_apply, Fin.sum_univ_two, ← Real.exp_add]
+    simp [dE, sw, splitTorusGL2, Matrix.mul_apply, ← Real.exp_add]
 
 private theorem map_eq_one_of_rel {G C : Type*} [Group G] [CommGroup C] (ψ : G →* C) {m u a : G}
     (h : m * u * a = a * u) : ψ m = 1 := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_form_casimir_eq_of_skew_archDeriv
 
 set_option autoImplicit false
@@ -60,11 +66,11 @@ theorem solution
       rw [Finset.sum_insert hx, Finset.sum_insert hx, hadd2 a ha _ (hf x) _ (M.sum_mem (fun i _ => hf i)), ih]
 
   have c1 : ∀ v, WhittakerBlock.casimir1 v = ∑ i : Fin 3, D i i v := by
-    intro v; funext g; simp [WhittakerBlock.casimir1, Finset.sum_apply, hDdef]
+    intro v; funext g; simp [WhittakerBlock.casimir1, hDdef]
   have c2 : ∀ v, WhittakerBlock.casimir2 v = ∑ i : Fin 3, ∑ j : Fin 3, D i j (D j i v) := by
     intro v; funext g; simp [WhittakerBlock.casimir2, Finset.sum_apply, hDdef]
   have c3 : ∀ v, WhittakerBlock.casimir3 v = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, D i j (D j k (D k i v)) := by
-    intro v; funext g; simp [WhittakerBlock.casimir3, Finset.sum_apply, hDdef]
+    intro v; funext g; simp [WhittakerBlock.casimir3, hDdef]
   have c3' : (fun g => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
         WhittakerBlock.archDeriv i j (WhittakerBlock.archDeriv k i (WhittakerBlock.archDeriv j k w')) g) =
       ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, D i j (D k i (D j k w')) := by

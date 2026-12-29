@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_finite_range_residue_of_nonunits
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_finite_range_residue_of_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.finite_range_residue_of_nonunits
     (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K]

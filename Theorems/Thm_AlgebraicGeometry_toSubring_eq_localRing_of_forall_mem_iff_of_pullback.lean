@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_toSubring_eq_localRing_of_forall_mem_iff_of_pullback
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_toSubring_eq_localRing_of_forall_mem_iff_of_pullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

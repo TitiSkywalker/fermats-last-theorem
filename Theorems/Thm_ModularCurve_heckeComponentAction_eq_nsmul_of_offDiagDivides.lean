@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import P2M.Util
-import P2M.Sol.S_ModularCurve_heckeComponentAction_eq_nsmul_of_offDiagDivides
+module
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_heckeComponentAction_eq_nsmul_of_offDiagDivides
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 namespace ModularCurve

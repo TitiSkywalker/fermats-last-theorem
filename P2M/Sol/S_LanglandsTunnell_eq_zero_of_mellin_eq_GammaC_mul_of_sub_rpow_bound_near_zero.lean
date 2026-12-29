@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_eq_zero_of_mellin_eq_GammaC_mul_of_sub_rpow_bound_near_zero
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem differentiableAt_setIntegral_cpow_smul (S : Set ℝ) (hS : MeasurableSet
     refine hi.mono' (((hcpow_cont w).aestronglyMeasurable hS).smul hg) ?_
     refine (ae_restrict_mem hS).mono fun t ht => ?_
     rw [hF]
-    simp only [norm_smul, Complex.norm_cpow_eq_rpow_re_of_pos (hS0 ht), sub_re, one_re]
+    simp only [norm_smul, Complex.norm_cpow_eq_rpow_re_of_pos (hS0 ht), one_re]
     exact le_rfl
   have h2 : Integrable (F z) (volume.restrict S) := hFint z hpz hzq
   have h3 : AEStronglyMeasurable (F' z) (volume.restrict S) :=
@@ -71,7 +77,7 @@ theorem differentiableAt_setIntegral_cpow_smul (S : Set ℝ) (hS : MeasurableSet
     have ht0 : 0 < t := hS0 ht
     rw [hF', hbound]
     simp only [norm_smul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht0, sub_re, one_re,
-      Complex.norm_real, Real.norm_eq_abs]
+      Complex.norm_real]
     have hwz : |(w.re - 1) - (z.re - 1)| ≤ v := by
       rw [mem_ball_iff_norm] at hw
       have := abs_re_le_norm (w - z)
@@ -125,7 +131,7 @@ theorem integrableOn_tail (f : ℝ → ℂ) (hf : ContinuousOn f (Ioi 0)) (σ₀
   set s' : ℝ := max σ₀ σ + 1 with hs'
   have h0 : σ₀ < s' := by have := le_max_left σ₀ σ; linarith
   have h0' : σ ≤ s' := by have := le_max_right σ₀ σ; linarith
-  have h1 : σ₀ < ((s' : ℂ)).re := by simpa using h0
+  have h1 : σ₀ < ((s' : ℂ)).re := h0
   have h2 : IntegrableOn (fun t : ℝ => (t : ℂ) ^ ((s' : ℂ) - 1) • f t) (Ioi 1) :=
     (hmel _ h1).mono_set (Ioi_subset_Ioi zero_le_one)
   have hmeas : AEStronglyMeasurable (fun t : ℝ => t ^ (σ - 1) * ‖f t‖) (volume.restrict (Ioi 1)) := by
@@ -241,16 +247,16 @@ theorem pos_case (ν : ℝ) (hν : 0 < ν) (f : ℝ → ℂ) (hf : ContinuousOn 
     have hImain : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (w - 1) • (c * (t : ℂ) ^ a)) (Ioc 0 1) := by
       have h1 : IntegrableOn (fun t : ℝ => c * ((t : ℂ) ^ (w - 1) • ((t : ℂ) ^ a))) (Ioc 0 1) := hIa.const_mul c
       refine h1.congr_fun (fun t _ => ?_) measurableSet_Ioc
-      simp only [smul_eq_mul]; ring
+      simp only; ring
     have hIr : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (w - 1) • r t) (Ioc 0 1) := by
       have h1 : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (w - 1) • f t - (t : ℂ) ^ (w - 1) • (c * (t : ℂ) ^ a))
           (Ioc 0 1) := hIf.sub hImain
       refine h1.congr_fun (fun t _ => ?_) measurableSet_Ioc
-      simp only [hr, smul_eq_mul]; ring
+      simp only [smul_eq_mul]; ring
     have hhead : ∫ t in Ioc (0 : ℝ) 1, (t : ℂ) ^ (w - 1) • f t = c * (1 / (w + a)) + Hr w := by
       have hsplit : (fun t : ℝ => (t : ℂ) ^ (w - 1) • f t) =
           fun t : ℝ => (t : ℂ) ^ (w - 1) • (c * (t : ℂ) ^ a) + (t : ℂ) ^ (w - 1) • r t := by
-        funext t; simp only [hr, smul_eq_mul]; ring
+        funext t; simp only [smul_eq_mul]; ring
       rw [hsplit, integral_add hImain hIr, hHr]
       congr 1
       rw [← hvala, ← integral_const_mul]
@@ -290,12 +296,12 @@ theorem pos_case (ν : ℝ) (hν : 0 < ν) (f : ℝ → ℂ) (hf : ContinuousOn 
       refine IsOpen.mem_nhds ?_ ?_
       · exact (isOpen_lt continuous_const Complex.continuous_re).inter
           (isOpen_lt continuous_const Complex.continuous_re)
-      · simp only [mem_setOf_eq, ofReal_re]; exact ⟨hx1, hx2⟩
+      · simp only [mem_setOf_eq]; exact ⟨hx1, hx2⟩
     filter_upwards [hV] with w hw
     have h := hdecomp w hw.1 hw.2
     have hwa : w + a ≠ 0 := by
       intro h0; have := congrArg Complex.re h0; rw [add_re, hare] at this; simp at this; linarith
-    simp only [hL, hR]
+    simp only [hR]
     rw [← h]
     field_simp
     ring
@@ -407,11 +413,11 @@ theorem zero_case (f : ℝ → ℂ) (hf : ContinuousOn f (Ioi 0))
           b * ((t : ℂ) ^ (w - 1) • ((Real.log t : ℂ) * (t : ℂ) ^ (1 / 2 : ℂ)))) (Ioc 0 1) :=
         (hIa.const_mul a).add (hIb.const_mul b)
       refine h1.congr_fun (fun t ht => ?_) measurableSet_Ioc
-      simp only [smul_eq_mul, hsqrt t ht.1]; ring
+      simp only [hsqrt t ht.1]; ring
     have hIr : IntegrableOn (fun t : ℝ => (t : ℂ) ^ (w - 1) • r t) (Ioc 0 1) := by
       have h1 := hIf.sub hImain
       refine h1.congr_fun (fun t _ => ?_) measurableSet_Ioc
-      simp only [hr, smul_eq_mul, Pi.sub_apply]; ring
+      simp only [smul_eq_mul, Pi.sub_apply]; ring
     have hhead : ∫ t in Ioc (0 : ℝ) 1, (t : ℂ) ^ (w - 1) • f t =
         a * (1 / (w + 1 / 2)) + b * (-1 / (w + 1 / 2) ^ 2) + Hr w := by
       have hsplit : ∫ t in Ioc (0 : ℝ) 1, (t : ℂ) ^ (w - 1) • f t =
@@ -419,12 +425,12 @@ theorem zero_case (f : ℝ → ℂ) (hf : ContinuousOn f (Ioi 0))
             ∫ t in Ioc (0 : ℝ) 1, (t : ℂ) ^ (w - 1) • r t := by
         rw [← integral_add hImain hIr]
         refine setIntegral_congr_fun measurableSet_Ioc fun t _ => ?_
-        simp only [hr, smul_eq_mul]; ring
+        simp only [smul_eq_mul]; ring
       have hmain : ∫ t in Ioc (0 : ℝ) 1, (t : ℂ) ^ (w - 1) • ((a + b * (Real.log t : ℂ)) * (Real.sqrt t : ℂ)) =
           a * (1 / (w + 1 / 2)) + b * (-1 / (w + 1 / 2) ^ 2) := by
         rw [← hvala, ← hvalb, ← integral_const_mul, ← integral_const_mul, ← integral_add (hIa.const_mul a) (hIb.const_mul b)]
         refine setIntegral_congr_fun measurableSet_Ioc fun t ht => ?_
-        simp only [smul_eq_mul, hsqrt t ht.1]; ring
+        simp only [hsqrt t ht.1]; ring
       rw [hsplit, hmain, hHr]
     have hval' : mellin f w = Complex.Gammaℂ (w + 1 / 2) * Ψ w := by simpa using hval
     rw [← hval', mellin_eq_head_add_tail f w hconv, hhead, hT]
@@ -466,7 +472,7 @@ theorem zero_case (f : ℝ → ℂ) (hf : ContinuousOn f (Ioi 0))
       refine IsOpen.mem_nhds ?_ ?_
       · exact (isOpen_lt continuous_const Complex.continuous_re).inter
           (isOpen_lt continuous_const Complex.continuous_re)
-      · simp only [mem_setOf_eq, ofReal_re]; exact ⟨hx1, hx2⟩
+      · simp only [mem_setOf_eq]; exact ⟨hx1, hx2⟩
     filter_upwards [hV] with w hw
     have h := hdecomp w hw.1 hw.2
     have hwa : w + 1 / 2 ≠ 0 := by

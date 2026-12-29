@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isZero_H1_res_units_of_smul_eq
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem exists_smul_div_eq
     have h0 := linearIndependent_iff'.1 hli Finset.univ (fun s => (f s : M)) (by
       funext x
       rw [Finset.sum_apply]
-      simpa [Pi.smul_apply, smul_eq_mul] using h x) 1 (Finset.mem_univ _)
+      simpa [smul_eq_mul] using h x) 1 (Finset.mem_univ _)
     exact (f 1).ne_zero h0
   refine ⟨(Units.mk0 _ hz)⁻¹, fun s => ?_⟩
 

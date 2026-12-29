@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-import Definitions.Def_AlgebraicGeometry_RegularLocalRingRegularSequenceAscent
-import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
+public import Definitions.Def_AlgebraicGeometry_RegularLocalRingRegularSequenceAscent
+public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingFlatLocalAscent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section InlinedTheorems
 
@@ -43,7 +49,7 @@ private theorem exists_ringKrullDim_eq_natCast (R : Type u) [CommRing R] [IsNoet
   | bot => exact absurd hd h2
   | coe d =>
     cases d with
-    | top => exact absurd hd (by simpa using h1)
+    | top => exact absurd hd (h1)
     | coe d => exact ⟨d, rfl⟩
 
 end FromABFreeness

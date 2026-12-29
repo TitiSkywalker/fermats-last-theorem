@@ -1,10 +1,16 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.Adjoin.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.Adjoin.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ noncomputable def lam (φ : L →ₗ[ℚ] ℚ) : LaurentSeries L →+ LaurentSer
 theorem support_lam_subset (φ : L →ₗ[ℚ] ℚ) (y : LaurentSeries L) :
     (lam φ y).support ⊆ y.support := by
   intro k hk
-  simp only [HahnSeries.mem_support, lam_coeff, ne_eq] at hk ⊢
+  simp only [HahnSeries.mem_support, lam_coeff] at hk ⊢
   intro h; exact hk (by rw [h, map_zero])
 
 theorem lam_smul (φ : L →ₗ[ℚ] ℚ) (c : L) (y : LaurentSeries L) :
@@ -84,7 +90,7 @@ theorem exists_lam_ne_zero {y : LaurentSeries L} (hy : y ≠ 0) :
   obtain ⟨φ, hφ⟩ : ∃ φ : L →ₗ[ℚ] ℚ, φ (y.coeff k) ≠ 0 := by
     by_contra h; push Not at h
     exact hk ((Module.forall_dual_apply_eq_zero_iff ℚ (y.coeff k)).mp h)
-  exact ⟨φ, fun h => hφ (by simpa using congrArg (fun z => HahnSeries.coeff z k) h)⟩
+  exact ⟨φ, fun h => hφ (congrArg (fun z => HahnSeries.coeff z k) h)⟩
 
 theorem lam_mem_of_mem_adjoin {S : Set (LaurentSeries ℚ)} (A : Subalgebra ℚ (LaurentSeries ℚ))
     (hS : ∀ y ∈ Submonoid.closure (⇑(coeffEmb L) '' S), ∃ f ∈ A, coeffEmb L f = y)

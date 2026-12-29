@@ -1,7 +1,11 @@
-import Theorems.Thm_FrobeniusDensity_degOneSum_add_log_isBigO
-import Theorems.Thm_FrobeniusDensity_summable_degOne_term
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_degOneSum_add_log_isBigO
+public import Theorems.Thm_FrobeniusDensity_summable_degOne_term
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_degOneAsymptotic
 
 set_option autoImplicit false

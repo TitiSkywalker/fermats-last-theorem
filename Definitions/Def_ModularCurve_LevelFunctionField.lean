@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

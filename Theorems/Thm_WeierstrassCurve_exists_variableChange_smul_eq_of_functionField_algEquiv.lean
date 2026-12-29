@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_ValuationInfty
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_smul_eq_of_functionField_algEquiv
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_ValuationInfty
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_smul_eq_of_functionField_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-simp] WeierstrassCurve.Affine.ratFuncToFunctionField_algebraMap WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
 

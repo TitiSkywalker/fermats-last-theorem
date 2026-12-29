@@ -1,12 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
-import Theorems.Thm_LanglandsTunnell_mulConvGaussian_add_one_eq_two_mul_cpow_mul_exp_neg_two_pi_mul
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
+public import Theorems.Thm_LanglandsTunnell_mulConvGaussian_add_one_eq_two_mul_cpow_mul_exp_neg_two_pi_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_GammaR_mul_integral_dualTorusTriple_detPow_colHarmonic_eq_mul_prod_GammaR_of_evenPrincipal_of_discreteProfile
 
 set_option autoImplicit false
@@ -350,13 +354,13 @@ theorem four_point (W DW : ℝ → ℂ) (a : ℝ) (ha1 : a = -1) (u₀ cP c₂ :
   simp only [Fk, comm, bfac, abs_neg, neg_neg, even_two, Even.neg_pow]
   rw [sc_pp a₀ (n : ZMod 2) hT hQ, sc_pn a₀ (n : ZMod 2) hT hQ, sc_np a₀ (n : ZMod 2) hT hQ, sc_nn a₀ (n : ZMod 2) hT hQ]
   simp only [quasiChar_zero_of_pos 1 hT, quasiChar_zero_of_neg 1 (neg_neg_of_pos hT), val_one_zmod2,
-    pow_one, abs_of_pos hT, e1, e2, e3]
+    pow_one, abs_of_pos hT, e1, e2]
   rcases hδ with rfl | rfl
-  · simp only [pow_zero, mul_one, if_true]
+  · simp only [pow_zero, mul_one]
     rw [ha1]
     push_cast
     ring
-  · simp only [pow_one, if_false, one_ne_zero]
+  · simp only [pow_one, if_false]
     rw [ha1]
     push_cast
     field_simp
@@ -409,7 +413,7 @@ theorem piece_eq (ν₁ ν₂ q₁ q₂ u₀ cP c₂ s : ℂ) (a : ℝ) (ha1 : a
     have eQ : ((Q : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 2 - ((0 : ℕ) : ℂ))) = (Q : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 1) * (Q : ℂ)⁻¹ := by
       rw [show u₀ + cP + c₂ - 2 * s - 2 - ((0 : ℕ) : ℂ) = (u₀ + cP + c₂ - 2 * s - 1) + (-1) by push_cast; ring,
         cpow_ofReal_add hQ, cpow_neg_one]
-    simp only [rowInt, MCG4, comm, bfac, if_true, abs_of_pos hT, abs_of_pos hQ, eT, ep, eQ, ea, ea']
+    simp only [rowInt, MCG4, comm, bfac, abs_of_pos hT, abs_of_pos hQ, eT, ep, eQ, ea, ea']
     push_cast
     field_simp
   · have ep : ((p : ℂ) ^ (u₀ - c₂ - 1 - ((1 : ℕ) : ℂ))) = (p : ℂ) ^ (u₀ - c₂ - 3) * (p : ℂ) := by
@@ -460,7 +464,7 @@ theorem re_pos_of_norm_lt3 (s x y z : ℂ) (h : ‖x‖ + ‖y‖ + ‖z‖ < s.
   have hx := (abs_le.1 (Complex.abs_re_le_norm x)).2
   have hy := (abs_le.1 (Complex.abs_re_le_norm y)).2
   have hz := (abs_le.1 (Complex.abs_re_le_norm z)).1
-  simp only [sub_re, add_re, one_div, inv_re, re_ofNat, normSq_ofNat]
+  simp only [sub_re, add_re, one_div, inv_re, re_ofNat]
   norm_num
   linarith
 
@@ -515,7 +519,7 @@ theorem dualEvalZeroDisc
     rw [← h]
     rcases neg_one_pow_val_cases b with e | e <;> rw [e] <;> ring
   have hHval : ∀ τ : ℝ, 0 < τ → H τ = 2 * ((τ : ℂ) ^ γ₀ * (Real.exp (-(2 * Real.pi * τ)) : ℂ)) := fun τ hτ => by
-    simp only [hH, MCG4]
+    simp only [hH]
     exact LanglandsTunnell.mulConvGaussian_add_one_eq_two_mul_cpow_mul_exp_neg_two_pi_mul γ₀ τ hτ
   have hDp : ∀ τ : ℝ, 0 < τ → D.W (ArchR.diagOne τ) = ρ * (τ : ℂ) * H τ := fun τ hτ => by
     rw [hρ.1 τ hτ, hHval τ hτ, hγ₀, cpow_add _ _ (ofReal_ne_zero.mpr hτ.ne'), cpow_one]
@@ -609,7 +613,7 @@ theorem dualEvalZeroDisc
       have b₆ := (abs_le.1 (Complex.abs_re_le_norm u)).2
       have : ‖cP‖ ≤ ‖ν₁‖ + ‖ν₂‖ := by rw [hcP]; exact norm_add_le _ _
       rw [hc2]
-      simp only [add_re, sub_re, mul_re, re_ofNat, im_ofNat, natCast_re, one_re, zero_mul, sub_zero]
+      simp only [add_re, sub_re, mul_re, re_ofNat, im_ofNat, natCast_re, one_re, sub_zero]
       push_cast
       linarith))
   by_cases hK0 : Kc = 0
@@ -649,7 +653,7 @@ theorem dualEvalZeroDisc
       s + 1 / 2 - (ν₁ + ν₂) - 2 * u + ν₁ + (u + (m : ℂ) / 2) by ring),
     Gammaℝ_congr (show s + 1 / 2 + (-ν₂ + (-u + (m : ℂ) / 2)) + 1 =
       s + 1 / 2 - (ν₁ + ν₂) - 2 * u + ν₁ + (u + (m : ℂ) / 2 + 1) by ring)]
-  simp only [pow_add, pow_one]
+  simp only [pow_add]
   ring
 
 end KcDualEvalZeroDisc
@@ -685,5 +689,4 @@ theorem solution
           ((Complex.Gammaℝ (s + 1 / 2 + (-ν₁ + (-u + (m : ℂ) / 2))) *
             Complex.Gammaℝ (s + 1 / 2 + (-ν₁ + (-u + (m : ℂ) / 2)) + 1)) *
             (Complex.Gammaℝ (s + 1 / 2 + (-ν₂ + (-u + (m : ℂ) / 2))) *
-              Complex.Gammaℝ (s + 1 / 2 + (-ν₂ + (-u + (m : ℂ) / 2)) + 1)))) := by
-  exact KcDualEvalZeroDisc.dualEvalZeroDisc ν₁ ν₂ b W hWc hWpar hW u m hm D hP₂ ρ hρ a ha1 u₀ cP hcP a₀ sP hsP n hn δ hδ hδpar
+              Complex.Gammaℝ (s + 1 / 2 + (-ν₂ + (-u + (m : ℂ) / 2)) + 1)))) := KcDualEvalZeroDisc.dualEvalZeroDisc ν₁ ν₂ b W hWc hWpar hW u m hm D hP₂ ρ hρ a ha1 u₀ cP hcP a₀ sP hsP n hn δ hδ hδpar

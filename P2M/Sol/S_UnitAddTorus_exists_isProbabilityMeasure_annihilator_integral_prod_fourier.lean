@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnitAddTorus_exists_isProbabilityMeasure_annihilator_integral_prod_fourier
 
 set_option autoImplicit false
@@ -29,13 +35,13 @@ lemma toCircle_sum {ι : Type*} (s : Finset ι) (f : ι → AddCircle (1 : ℝ))
     AddCircle.toCircle (∑ i ∈ s, f i) = ∏ i ∈ s, AddCircle.toCircle (f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [AddCircle.toCircle_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, AddCircle.toCircle_add, ih]
 
 lemma chr_eq_toCircle {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) :
     chr n θ = ((AddCircle.toCircle (lin n θ) : Circle) : ℂ) := by
   unfold chr lin
-  simp only [fourier_apply, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
+  simp only [AddMonoidHom.coe_mk, ZeroHom.coe_mk]
   rw [toCircle_sum]
   exact (map_prod Circle.coeHom _ _).symm
 
@@ -61,7 +67,7 @@ lemma lin_single {d : ℕ} (n : Fin d → ℤ) (ψ : (Fin d → ℤ) →+ AddCir
   simp only [AddMonoidHom.coe_mk, ZeroHom.coe_mk]
   have hn : n = ∑ i, n i • Pi.single i (1 : ℤ) := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   conv_rhs => rw [hn]
   rw [map_sum]
   simp only [map_zsmul]
@@ -221,8 +227,7 @@ theorem main (d : ℕ) (Q : AddSubgroup (Fin d → ℤ)) :
         simp only [hpt, Finset.sum_const, nsmul_eq_mul, hF]
       rw [heq] at hle
       have h1 : (haar {0})⁻¹ * haar {0} = 1 := ENNReal.inv_mul_cancel hne (measure_ne_top haar _)
-      have h2 : (N : ENNReal) * haar {0} > (haar {0})⁻¹ * haar {0} := by
-        exact ENNReal.mul_lt_mul_left hne (measure_ne_top haar _) hN
+      have h2 : (N : ENNReal) * haar {0} > (haar {0})⁻¹ * haar {0} := ENNReal.mul_lt_mul_left hne (measure_ne_top haar _) hN
       rw [h1] at h2
       exact absurd hle (not_le.mpr h2)
     rw [hm, Measure.map_apply hval (measurableSet_singleton θ)]
@@ -236,7 +241,7 @@ theorem main (d : ℕ) (Q : AddSubgroup (Fin d → ℤ)) :
       rw [this, hpt, h0]
     · have : (Subtype.val : G → Tor d) ⁻¹' {θ} = ∅ := by
         ext x
-        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
         intro h; apply hθ; rw [← h]; exact x.2
       rw [this, measure_empty]
 

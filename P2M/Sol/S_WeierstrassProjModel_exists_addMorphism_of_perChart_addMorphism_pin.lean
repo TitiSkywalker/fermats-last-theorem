@@ -1,9 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_perChart_addMorphism_pin_outerCompat
-import Theorems.Thm_WeierstrassProjModel_perChart_addMorphism_pin_over
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_perChart_addMorphism_pin_outerCompat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_addMorphism_of_perChart_addMorphism_pin
 
 set_option autoImplicit false

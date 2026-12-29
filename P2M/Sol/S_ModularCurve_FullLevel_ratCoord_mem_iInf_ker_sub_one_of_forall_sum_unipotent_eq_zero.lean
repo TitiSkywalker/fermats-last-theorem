@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_DrinfeldCurve_TateRep
-import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
-import Theorems.Thm_ModularCurve_FullLevel_tateGal_mul_tateGL2_comm
-import Theorems.Thm_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_DrinfeldCurve_TateRep
+public import Definitions.Def_ModularCurve_FullLevelCuspidalSpecialization
+public import Theorems.Thm_ModularCurve_FullLevel_tateGal_mul_tateGL2_comm
+public import Theorems.Thm_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_ratCoord_mem_iInf_ker_sub_one_of_forall_sum_unipotent_eq_zero
 
 set_option autoImplicit false
@@ -26,14 +31,14 @@ theorem unipotent_mul (s t : ZMod q) : unipotent q s * unipotent q t = unipotent
   rw [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotent, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
 
 variable (ρ : Representation K (GL2 q) V)
 
 noncomputable def uniSum : V →ₗ[K] V := ∑ t : ZMod q, ρ (unipotent q t)
 
 theorem uniSum_apply (v : V) : uniSum ρ v = ∑ t : ZMod q, ρ (unipotent q t) v := by
-  simp [uniSum, LinearMap.sum_apply]
+  simp [uniSum]
 
 theorem rho_unipotent_uniSum (s : ZMod q) (v : V) :
     ρ (unipotent q s) (uniSum ρ v) = uniSum ρ v := by

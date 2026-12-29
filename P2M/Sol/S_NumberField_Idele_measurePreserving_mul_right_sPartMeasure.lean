@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem mem_unitIdelesOutside (S : Finset (HeightOneSpectrum (𝓞 K))) (u : (Ad
     u ∈ NumberField.AdeleRing.unitIdelesOutside (𝓞 K) K ((↑S : Set (HeightOneSpectrum (𝓞 K)))) := by
   rw [NumberField.AdeleRing.mem_unitIdelesOutside_iff, IsDedekindDomain.FiniteAdeleRing.mem_unitIdelesOutside_iff]
   intro v hv
-  have hv' : v ∉ S := by simpa using hv
+  have hv' : v ∉ S := hv
   constructor
   · show ((u : AdeleRing (𝓞 K) K)).2 v ∈ _
     rw [hu v hv']; exact one_mem _
@@ -61,7 +66,7 @@ theorem map_mul_right_sPartMeasure (S : Finset (HeightOneSpectrum (𝓞 K))) (u 
   have huU : u ∈ U := mem_unitIdelesOutside K S u hu
   have hpre : (fun t : (AdeleRing (𝓞 K) K)ˣ => u * t) ⁻¹' U = U := by
     ext t
-    simp only [Set.mem_preimage, hU, SetLike.mem_coe]
+    simp only [Set.mem_preimage, SetLike.mem_coe]
     constructor
     · intro h
       have := Subgroup.mul_mem _ (Subgroup.inv_mem _ huU) h

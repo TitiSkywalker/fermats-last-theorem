@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_integrableOn_and_differentiable_and_boundedOnStrips_rs22GlobalIntegral_of_isUniformlySiegelBounded
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_HonestLDatum
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_integrableOn_and_differentiable_and_boundedOnStrips_rs22GlobalIntegral_of_isUniformlySiegelBounded
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

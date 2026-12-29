@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Matrix_GeneralLinearGroup_surjective_of_isUnipotent_of_forall_exists_mulVec_ne_smul_of_det_surjective
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Matrix_GeneralLinearGroup_surjective_of_isUnipotent_of_forall_exists_mulVec_ne_smul_of_det_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Matrix.GeneralLinearGroup.surjective_of_isUnipotent_of_forall_exists_mulVec_ne_smul_of_det_surjective
     {G : Type*} [Group G] (ρ : G →* Matrix.GeneralLinearGroup (Fin 2) (ZMod 3))

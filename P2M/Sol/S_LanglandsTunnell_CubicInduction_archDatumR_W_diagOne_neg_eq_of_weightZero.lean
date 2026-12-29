@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archDatumR_W_diagOne_neg_eq_of_weightZero
 
 set_option autoImplicit false
@@ -51,7 +55,7 @@ theorem re_eq_zero_of_isArchCompAt_of_isReal {μ : (AdeleRing (𝓞 K) K)ˣ →*
   have h1 : ‖((archLocalChar μ w x : ℂˣ) : ℂ)‖ = 1 := huμ _
   rw [h x, hxn, hxe, div_self (by exact_mod_cast (Real.exp_pos 1).ne'), one_zpow, mul_one,
     Complex.ofReal_exp, Complex.cpow_def_of_ne_zero (Complex.exp_ne_zero _),
-    Complex.log_exp (by simpa using Real.pi_pos) (by simpa using Real.pi_pos.le), Complex.norm_exp,
+    Complex.log_exp (by simpa using Real.pi_pos) (Real.pi_pos.le), Complex.norm_exp,
     Real.exp_eq_one_iff] at h1
   have hm : (w.mult : ℝ) ≠ 0 := mult_coe_ne_zero
   simp only [Complex.ofReal_one, one_mul, Complex.mul_re, Complex.natCast_re, Complex.natCast_im,
@@ -63,10 +67,10 @@ theorem re_eq_zero_of_isArchCompAt_of_isReal {μ : (AdeleRing (𝓞 K) K)ˣ →*
 theorem diagOne_mul_diagonal (τ : ℝ) :
     ArchR.diagOne τ * Matrix.diagonal ![(-1 : ℝ), 1] = ArchR.diagOne (-τ) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem det_diagOne (τ : ℝ) : (ArchR.diagOne τ).det = τ := by
-  simp [ArchR.diagOne, Matrix.det_fin_two_of]
+  simp [ArchR.diagOne]
 
 end K5ParityWeightZero
 

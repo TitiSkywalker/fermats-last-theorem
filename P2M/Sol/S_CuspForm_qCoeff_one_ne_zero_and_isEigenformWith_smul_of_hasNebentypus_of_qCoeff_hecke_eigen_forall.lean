@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_qCoeff_zero_eq_zero_gamma1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CuspForm_qCoeff_zero_eq_zero_gamma1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_one_ne_zero_and_isEigenformWith_smul_of_hasNebentypus_of_qCoeff_hecke_eigen_forall
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ section Toolkit
 variable [NeZero N] {k : ℤ}
 
 private theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 @[local simp] private theorem mapGL_apply (g : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.mapGL ℝ g : GL (Fin 2) ℝ) i j = ((g i j : ℤ) : ℝ) := by

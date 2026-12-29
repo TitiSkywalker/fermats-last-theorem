@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CommRing_Pic_exists_boundaryHom_conductorSquare_exact
 
 open TensorProduct
@@ -193,8 +199,7 @@ theorem boundary_eq_one_iff (u : (B ⧸ 𝔠)ˣ) :
   rw [hker]
   constructor
   · rintro ⟨t, ht⟩
-    have hval : Submodule.span A {(t : B)} = glueSubmodule (A := A) 𝔠 (u : B ⧸ 𝔠) := by
-      simpa using congrArg (fun w : (Submodule A B)ˣ => (w : Submodule A B)) ht
+    have hval : Submodule.span A {(t : B)} = glueSubmodule (A := A) 𝔠 (u : B ⧸ 𝔠) := congrArg (fun w : (Submodule A B)ˣ => (w : Submodule A B)) ht
     have hinv : Submodule.span A {((t⁻¹ : Bˣ) : B)} =
         glueSubmodule (A := A) 𝔠 (↑u⁻¹ : B ⧸ 𝔠) := by
       have h__af := (congrArg (fun w : (Submodule A B)ˣ => (w : Submodule A B)) (congrArg (·⁻¹) ht))

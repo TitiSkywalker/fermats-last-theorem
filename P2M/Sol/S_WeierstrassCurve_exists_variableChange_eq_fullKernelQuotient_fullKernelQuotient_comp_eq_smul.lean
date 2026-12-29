@@ -1,42 +1,43 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_WeierstrassCurve_GenusOnePic0
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_exists_genusOnePlaceGate_isCentred_abelTheorem
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
-import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_veluPointHom_oddOrderSummingSet_of_ringHom
-import Theorems.Thm_WeierstrassCurve_exists_veluFunctionFieldHom_restrictAlong_placeOfPoint_eq_of_isAlgClosed
-import Theorems.Thm_Algebra_IsSeparable_of_coprime_finrank_expChar
-import Theorems.Thm_WeierstrassCurve_Affine_pointMapOfPushforward_surjective_of_separableAlong
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
-import Theorems.Thm_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_pointHom_apply_eq_pointEquivPlace_sub
-import Theorems.Thm_WeierstrassCurve_Affine_forall_normFormulaAlong_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_exists_pointHom_comp_eq_of_ker_le_of_separableAlong
-import Theorems.Thm_WeierstrassCurve_Affine_exists_isogenyEndDatum_restrictAlong_placeOfPoint_eq_smul
-import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_exists_algEquiv_of_ker_le_of_finrankAlong_eq
-import Theorems.Thm_WeierstrassCurve_Affine_exists_variableChange_forall_restrictAlong_placeOfPoint_eq_of_algEquiv
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul_of_two_ne_zero
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_discriminant_ne_zero
-import Theorems.Thm_WeierstrassCurve_fullKernelHom_eq_veluPointMap2_comp_of_stage_last
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
+public import Theorems.Thm_WeierstrassCurve_Affine_exists_genusOnePlaceGate_isCentred_abelTheorem
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
+public import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
+public import Theorems.Thm_WeierstrassCurve_exists_veluPointHom_oddOrderSummingSet_of_ringHom
+public import Theorems.Thm_WeierstrassCurve_exists_veluFunctionFieldHom_restrictAlong_placeOfPoint_eq_of_isAlgClosed
+public import Theorems.Thm_Algebra_IsSeparable_of_coprime_finrank_expChar
+public import Theorems.Thm_WeierstrassCurve_Affine_pointMapOfPushforward_surjective_of_separableAlong
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
+public import Theorems.Thm_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_pointHom_apply_eq_pointEquivPlace_sub
+public import Theorems.Thm_WeierstrassCurve_Affine_forall_normFormulaAlong_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_exists_pointHom_comp_eq_of_ker_le_of_separableAlong
+public import Theorems.Thm_WeierstrassCurve_Affine_exists_isogenyEndDatum_restrictAlong_placeOfPoint_eq_smul
+public import Theorems.Thm_WeierstrassCurve_Affine_IsogenyHomDatum_exists_algEquiv_of_ker_le_of_finrankAlong_eq
+public import Theorems.Thm_WeierstrassCurve_Affine_exists_variableChange_forall_restrictAlong_placeOfPoint_eq_of_algEquiv
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul_of_two_ne_zero
+public import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2
+public import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_discriminant_ne_zero
+public import Theorems.Thm_WeierstrassCurve_fullKernelHom_eq_veluPointMap2_comp_of_stage_last
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_eq_fullKernelQuotient_fullKernelQuotient_comp_eq_smul
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsDiscreteValuationRingSubtypeFunctionFieldMemValuationSubringValuationSubringWithZeroMultiplicativeIntValuationInfty WeierstrassCurve.Affine.valuationInfty_isNontrivial WeierstrassCurve.veluQuotient2_isShortNF WeierstrassCurve.instIsShortNFMk
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal
@@ -495,7 +496,7 @@ private theorem fullKernelPin_eq_veluXY_of_odd
     obtain ⟨x₁, y₁, h₁, hk'Q, -⟩ := haff k' hk'.1 (by omega)
     have hpt : k • Q = k' • Q := by
       rw [hkQ, hk'Q] at hkk ⊢
-      simp only [Point.coordsOrZero_some, Prod.mk.injEq] at hkk
+      simp only [Point.coordsOrZero_some] at hkk
       obtain ⟨rfl, rfl⟩ := hkk
       rfl
     have hmod := (nsmul_inj_mod (x := Q)).mp hpt
@@ -1003,9 +1004,9 @@ private theorem _root_.WeierstrassCurve.fullKernelHom_comp_two_pinned
         exact AddSubgroup.sub_mem _ (AddSubgroup.nsmul_mem _ (AddSubgroup.mem_zmultiples Q) _)
           (AddSubgroup.nsmul_mem _ (AddSubgroup.mem_zmultiples Q) _))
       have hadd1 : P + j • Q + Point.some x₀ y₀ h₀ = P + (j + (m + 1)) • Q := by
-        rw [← hT]; simp only [add_nsmul, one_nsmul, add_assoc]
+        rw [← hT]; simp only [add_nsmul, add_assoc]
       have hadd2 : j • Q + Point.some x₀ y₀ h₀ = (j + (m + 1)) • Q := by
-        rw [← hT]; simp only [add_nsmul, one_nsmul]
+        rw [← hT]; simp only [add_nsmul]
       rw [hstep _ hPj0 hPjT, hstep _ hjQ0 hjQT]
       dsimp only
       rw [hadd1, hadd2]
@@ -1079,7 +1080,7 @@ private theorem exists_fullKernelHom_all {F : Type*} [Field F] [DecidableEq F] (
     · obtain ⟨r, hr⟩ := heven
       have hr0 : r ≠ 0 := by
         rintro rfl
-        exact hN0 (by simpa using hr)
+        exact hN0 (hr)
       obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hr0
       have hN2 : N = 2 * (m + 1) := by omega
       subst hN2
@@ -2164,8 +2165,8 @@ private theorem dual_pair_fullKernel_two
         Point.equivOfVariableChangeEq hC (φ' (φ P)) = (2 : ℤ) • P := by
   classical
   obtain ⟨_h2', _hm1, x₀, y₀, h₀, hT, hgy, hΔ₂⟩ :=
-    exists_two_torsion_data W (m := 0) (by norm_num; exact_mod_cast h2) Q (by simpa using hQ)
-  have hQeq : Q = Point.some x₀ y₀ h₀ := by simpa using hT
+    exists_two_torsion_data W (m := 0) (by norm_num; exact_mod_cast h2) Q (hQ)
+  have hQeq : Q = Point.some x₀ y₀ h₀ := hT
   haveI : (W.veluQuotient2 x₀ y₀).IsElliptic := ⟨isUnit_iff_ne_zero.mpr hΔ₂⟩
   have hcomp : W.fullKernelQuotient Q 2 = W.veluQuotient2 x₀ y₀ := by
     rw [hQeq]; exact fullKernelQuotient_two W h₀ hgy
@@ -2276,11 +2277,11 @@ private theorem fullKernelHom_eq_veluPointMap2_comp_of_stage_last_zero
   classical
   have _ := ‹IsAlgClosed K›
   have _ := hN
-  have hR2 : addOrderOf R = 2 := by simpa using hR
+  have hR2 : addOrderOf R = 2 := hR
   have h2R0 : (2 : ℕ) • R = 0 := by rw [← hR2]; exact addOrderOf_nsmul_eq_zero R
   obtain ⟨_h2', _hm1, x₀, y₀, h₀, hT, hgy, hΔ₂⟩ :=
-    exists_two_torsion_data V (m := 0) (by norm_num; exact_mod_cast h2) R (by simpa using hR2)
-  have hReq : R = Point.some x₀ y₀ h₀ := by simpa using hT
+    exists_two_torsion_data V (m := 0) (by norm_num; exact_mod_cast h2) R (hR2)
+  have hReq : R = Point.some x₀ y₀ h₀ := hT
   have hcomp : V.fullKernelQuotient R (2 * (0 + 1)) = V.veluQuotient2 x₀ y₀ := by
     rw [hReq]; exact fullKernelQuotient_two V h₀ hgy
   have hone : V.fullKernelQuotient (2 • R) (0 + 1) = V := fullKernelQuotient_one V _
@@ -3039,7 +3040,7 @@ private theorem dual_all {K : Type*} [Field K] [IsAlgClosed K] [DecidableEq K] (
     have hN0 : N ≠ 0 := by rintro rfl; exact hN (by simp)
     rcases Nat.even_or_odd N with heven | hodd
     · obtain ⟨r, hr⟩ := heven
-      have hr0 : r ≠ 0 := by rintro rfl; exact hN0 (by simpa using hr)
+      have hr0 : r ≠ 0 := by rintro rfl; exact hN0 (hr)
       obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hr0
       have hN2 : N = 2 * (m + 1) := by omega
       subst hN2
@@ -3143,5 +3144,4 @@ theorem solution
     ∃ (C : VariableChange K)
       (hC : C • W = (W.fullKernelQuotient Q N).fullKernelQuotient Q' N),
       ∀ P : W.toAffine.Point,
-        Point.equivOfVariableChangeEq hC (φ' (φ P)) = (N : ℤ) • P := by
-  exact WeierstrassCurve.dual_all N W hN Q hQ hΔ φ hφker hφ Q' hQ' hQ'mem hΔ' φ' hφ'ker hφ'
+        Point.equivOfVariableChangeEq hC (φ' (φ P)) = (N : ℤ) • P := WeierstrassCurve.dual_all N W hN Q hQ hΔ φ hφker hφ Q' hQ' hQ'mem hΔ' φ' hφ'ker hφ'

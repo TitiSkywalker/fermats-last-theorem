@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_HeckeAlgebraHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_HeckeAlgebraHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ scoped instance : AddGroup.FG (A Γ) := by
 def cls (γ : ↥Γ) : A Γ := Additive.ofMul (Abelianization.of γ)
 
 theorem cls_mul (γ δ : ↥Γ) : cls Γ (γ * δ) = cls Γ γ + cls Γ δ := by
-  simp [cls, ofMul_mul]
+  simp [cls]
 
 def P : AddSubgroup (A Γ) :=
   AddSubgroup.closure {a | ∃ γ : ↥Γ, ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4 ∧ a = cls Γ γ}
@@ -67,7 +73,7 @@ def liftA (φ : Additive ↥Γ →+ R) : A Γ →+ R :=
   MonoidHom.toAdditiveLeft (Abelianization.lift (AddMonoidHom.toMultiplicativeRight φ))
 
 theorem liftA_cls (φ : Additive ↥Γ →+ R) (γ : ↥Γ) : liftA φ (cls Γ γ) = φ (Additive.ofMul γ) := by
-  simp [liftA, cls, Abelianization.lift_apply_of]
+  simp [liftA, cls]
 
 theorem P_le_ker (φ : Additive ↥Γ →+ R) (hφ : IsParabolicHom Γ φ) : P Γ ≤ (liftA φ).ker := by
   rw [P, AddSubgroup.closure_le]
@@ -136,7 +142,7 @@ theorem isOfFinAddOrder_sub_sect (q : Q Γ) :
     obtain ⟨m, hm, hm2⟩ := h2.exists_nsmul_eq_zero
     refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨m, hm, ?_⟩
     rw [Prod.ext_iff]
-    exact ⟨by simp, by simpa using hm2⟩
+    exact ⟨by simp, hm2⟩
   have hq : q - sect D (D.E q).1 = D.E.symm (0, (D.E q).2) := by
     apply D.E.injective; rw [h, AddEquiv.apply_symm_apply]
   rw [hq]
@@ -209,7 +215,7 @@ theorem Θ_injective : Function.Injective (Θ D R) := by
   obtain ⟨γ, hγ⟩ := exists_coord_eq_single D j
   have := congrArg (fun φ : ↥(parabolicHoms R Γ R) => (φ : Additive ↥Γ →+ R) (Additive.ofMul γ)) h
   simp only [Θ_apply_apply, hγ] at this
-  simpa [Finset.sum_ite_eq', Finset.mem_univ] using this
+  simpa [Finset.sum_ite_eq'] using this
 
 theorem Θ_surjective [IsAddTorsionFree R] : Function.Surjective (Θ D R) := by
   intro φ

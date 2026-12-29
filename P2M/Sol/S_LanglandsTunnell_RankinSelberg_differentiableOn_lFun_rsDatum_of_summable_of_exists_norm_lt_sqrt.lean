@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_converges_rsDatum_of_summable_of_forall_exists_norm_lt_sqrt
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_converges_rsDatum_of_summable_of_forall_exists_norm_lt_sqrt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_differentiableOn_lFun_rsDatum_of_summable_of_exists_norm_lt_sqrt
 attribute [-simp] AutomorphicForm.JPSSCubicLiftPackage.mk.sizeOf_spec AutomorphicForm.formalBaseChange_a AutomorphicForm.JPSSCubicLiftPackage.mk.injEq AutomorphicForm.formalBaseChange_b
 
@@ -216,20 +220,20 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have m1 := monomial_le hA hE (i := 1) (j := 1) (m := 1) le_rfl (by norm_num)
     have : ‖a‖ * ‖e₁‖ ≤ ‖a‖ ^ 1 * E ^ 1 := by
       simp only [pow_one]; exact mul_le_mul_of_nonneg_left h₁ hA
-    nlinarith [hP 1]
+    linarith [hP 1]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 2‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 2
     rw [c₂]
     have hsum := (norm_sub_le (a ^ 2 * e₂ + b * e₁ ^ 2) (2 * b * e₂)).trans
       (add_le_add (norm_add_le (a ^ 2 * e₂) (b * e₁ ^ 2)) le_rfl)
-    simp only [norm_mul, norm_pow, hb, one_mul, Complex.norm_ofNat] at hsum
+    simp only [norm_mul, norm_pow, hb, Complex.norm_ofNat] at hsum
     have t1 : ‖a‖ ^ 2 * ‖e₂‖ ≤ ‖a‖ ^ 2 * E ^ 1 := by
       rw [pow_one]; exact mul_le_mul_of_nonneg_left h₂ (by positivity)
     have m1 := monomial_le hA hE (i := 2) (j := 1) (m := 2) le_rfl (by norm_num)
     have m2 := monomial_le hA hE (i := 0) (j := 2) (m := 2) (by norm_num) (by norm_num)
     have m3 := monomial_le hA hE (i := 0) (j := 1) (m := 2) (by norm_num) (by norm_num)
-    simp only [pow_zero, one_mul, pow_one] at m2 m3
-    nlinarith [hP 2]
+    simp only [pow_zero, one_mul] at m2 m3
+    linarith [hP 2]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 3‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 3
     rw [c₃]
@@ -245,21 +249,21 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have m1 := monomial_le hA hE (i := 3) (j := 1) (m := 3) le_rfl (by norm_num)
     have m2 := monomial_le hA hE (i := 1) (j := 2) (m := 3) (by norm_num) (by norm_num)
     have m3 := monomial_le hA hE (i := 1) (j := 1) (m := 3) (by norm_num) (by norm_num)
-    nlinarith [hP 3]
+    linarith [hP 3]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 4‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 4
     rw [c₄]
     have hsum := (norm_add_le (a ^ 2 * b * e₁ * e₃ - 2 * b ^ 2 * e₁ * e₃) (b ^ 2 * e₂ ^ 2)).trans
       (add_le_add (norm_sub_le (a ^ 2 * b * e₁ * e₃) (2 * b ^ 2 * e₁ * e₃)) le_rfl)
-    simp only [norm_mul, norm_pow, hb, mul_one, one_pow, one_mul, Complex.norm_ofNat] at hsum
+    simp only [norm_mul, norm_pow, hb, mul_one, one_pow, Complex.norm_ofNat] at hsum
     have t1 : ‖a‖ ^ 2 * ‖e₁‖ * ‖e₃‖ ≤ ‖a‖ ^ 2 * E ^ 2 := by
       rw [mul_assoc]; exact mul_le_mul_of_nonneg_left h₁₃ (by positivity)
     have t2 : 2 * ‖e₁‖ * ‖e₃‖ ≤ 2 * E ^ 2 := by
       rw [mul_assoc]; exact mul_le_mul_of_nonneg_left h₁₃ (by norm_num)
     have m1 := monomial_le hA hE (i := 2) (j := 2) (m := 4) (by norm_num) (by norm_num)
     have m2 := monomial_le hA hE (i := 0) (j := 2) (m := 4) (by norm_num) (by norm_num)
-    simp only [pow_zero, one_mul] at m2
-    nlinarith [hP 4]
+    simp only [pow_zero] at m2
+    linarith [hP 4]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 5‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 5
     rw [c₅, norm_neg]
@@ -267,14 +271,14 @@ private theorem norm_coeff_rsEulerPoly_succ_le (a b e₁ e₂ e₃ : ℂ) {E : �
     have t : ‖a‖ * ‖e₂‖ * ‖e₃‖ ≤ ‖a‖ ^ 1 * E ^ 2 := by
       rw [pow_one, mul_assoc]; exact mul_le_mul_of_nonneg_left h₂₃ hA
     have m1 := monomial_le hA hE (i := 1) (j := 2) (m := 5) (by norm_num) (by norm_num)
-    nlinarith [hP 5]
+    linarith [hP 5]
   ·
     show ‖(rsEulerPoly a b e₁ e₂ e₃).coeff 6‖ ≤ 8 * (E + 1) ^ 3 * (1 + ‖a‖) ^ 6
     rw [c₆]
-    simp only [norm_mul, norm_pow, hb, one_pow, one_mul]
+    simp only [norm_mul, norm_pow, hb, one_pow]
     have m1 := monomial_le hA hE (i := 0) (j := 2) (m := 6) (by norm_num) (by norm_num)
-    simp only [pow_zero, one_mul] at m1
-    nlinarith [hP 6]
+    simp only [pow_zero] at m1
+    linarith [hP 6]
 
 end ConvCoefficients
 
@@ -378,7 +382,7 @@ private theorem norm_coeff_prod_inducedFactor_le (c : HeightOneSpectrum (𝓞 K)
   classical
   induction T using Finset.induction_on generalizing k with
   | empty =>
-    simp only [Finset.prod_empty, Finset.card_empty, pow_zero, Polynomial.coeff_one]
+    simp only [Finset.prod_empty, Finset.card_empty, Polynomial.coeff_one]
     split_ifs <;> simp
   | @insert 𝔓 T h𝔓 ih =>
     rw [Finset.prod_insert h𝔓, Finset.card_insert_of_notMem h𝔓, mul_comm]
@@ -443,7 +447,7 @@ private theorem norm_eval_cpow_sub_one_le_majorant {q : ℕ} (hq : 1 ≤ q) (P :
   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
   refine Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hq) ?_
   have hk : (0 : ℝ) ≤ (k : ℝ) + 1 := by positivity
-  nlinarith [mul_le_mul_of_nonneg_right hs hk]
+  linarith [mul_le_mul_of_nonneg_right hs hk]
 
 private theorem differentiableOn_lFun_and_lFunDual (D : LDatum ι) (hq : ∀ i, 1 ≤ D.norm i)
     (hdeg : ∀ i, (D.euler i).natDegree ≤ D.degree ∧ (D.dual i).natDegree ≤ D.degree)
@@ -469,7 +473,7 @@ private theorem differentiableOn_lFun_and_lFunDual (D : LDatum ι) (hq : ∀ i, 
     · refine ⟨fun i => ∑ k ∈ Finset.range D.degree, ‖(D.euler i).coeff (k + 1)‖ * (D.norm i : ℝ) ^ (-(σ₁ * (k + 1))),
         ?_, fun i s hs => norm_eval_cpow_sub_one_le_majorant (hq i) (D.euler i) (hdeg i).1 (h0 i).1 hs⟩
       refine summable_sum fun k hk => ?_
-      have hc := (hcoeff (σ₁ : ℂ) (by simpa using hσ₁) k (Finset.mem_range.mp hk)).1
+      have hc := (hcoeff (σ₁ : ℂ) (hσ₁) k (Finset.mem_range.mp hk)).1
       simpa only [Complex.ofReal_re] using hc
   · show DifferentiableOn ℂ (fun s => ∏' i, ((D.dual i).eval ((D.norm i : ℂ) ^ (-s)))⁻¹) _
     refine differentiableOn_tprod_inv_of_forall_exists_summable
@@ -481,7 +485,7 @@ private theorem differentiableOn_lFun_and_lFunDual (D : LDatum ι) (hq : ∀ i, 
     · refine ⟨fun i => ∑ k ∈ Finset.range D.degree, ‖(D.dual i).coeff (k + 1)‖ * (D.norm i : ℝ) ^ (-(σ₁ * (k + 1))),
         ?_, fun i s hs => norm_eval_cpow_sub_one_le_majorant (hq i) (D.dual i) (hdeg i).2 (h0 i).2 hs⟩
       refine summable_sum fun k hk => ?_
-      have hc := (hcoeff (σ₁ : ℂ) (by simpa using hσ₁) k (Finset.mem_range.mp hk)).2
+      have hc := (hcoeff (σ₁ : ℂ) (hσ₁) k (Finset.mem_range.mp hk)).2
       simpa only [Complex.ofReal_re] using hc
 
 end EulerAnalytic

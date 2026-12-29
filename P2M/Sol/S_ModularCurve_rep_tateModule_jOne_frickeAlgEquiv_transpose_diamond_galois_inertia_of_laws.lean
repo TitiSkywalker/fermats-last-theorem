@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
-import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
+public import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_rep_tateModule_jOne_frickeAlgEquiv_transpose_diamond_galois_inertia_of_laws
 
 set_option autoImplicit false
@@ -286,7 +288,7 @@ theorem tate_inertia
       have hne : ζ₁ ^ q ≠ 0 := hζ₀.ne_zero (fun h0 => hqM₀ (h0 ▸ dvd_zero q))
       exact (mul_left_eq_self₀.1 h.symm).resolve_right hne
     have hdvd : M₀ ∣ c' := (hζ₀.pow_eq_one_iff_dvd c').1 h1
-    have hdvd' : M₀ ∣ c' + 1 - 1 := by simpa using hdvd
+    have hdvd' : M₀ ∣ c' + 1 - 1 := hdvd
     exact ((Nat.modEq_iff_dvd' (Nat.le_add_left 1 c')).2 hdvd').symm
 
   have hd : c % M ∈ normFreeRepsAt M q := by

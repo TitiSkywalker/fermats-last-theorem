@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_exists_ringHom_heckeAlg_end_of_sectionsEquiv
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_exists_ringHom_heckeAlg_end_of_sectionsEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

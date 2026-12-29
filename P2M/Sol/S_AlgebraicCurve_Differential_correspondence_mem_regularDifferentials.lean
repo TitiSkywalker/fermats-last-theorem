@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Differential_correspondence_mem_regularDifferentials
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ theorem eq_ord_of_addHom_of_nonneg_iff (φ : F → ℤ)
     linarith
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hπcancel := hcancel (π : F) hπ0
   rw [w.ord_coe_irreducible hπ] at hπcancel
   have htord1 : w.ord t = 1 := by
@@ -178,8 +184,7 @@ theorem le_ord_iff_mem_pow_fiberCenter (hw : w.restrict F = v)
     {c : integralClosureAt F' v} (hc : c ≠ 0) (n : ℕ) :
     (n : ℤ) ≤ w.ord (algebraMap (integralClosureAt F' v) F' c) ↔
       c ∈ (fiberCenter F' v hw).asIdeal ^ n := by
-  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := by
-    simpa using (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
+  have hcF : algebraMap (integralClosureAt F' v) F' c ≠ 0 := (IsFractionRing.injective (integralClosureAt F' v) F').ne_iff.mpr hc
   rw [← neg_log_valuation_fiberCenter_eq_ord hw hcF,
     HeightOneSpectrum.valuation_of_algebraMap,
     ← HeightOneSpectrum.intValuation_le_pow_iff_mem]
@@ -615,7 +620,7 @@ theorem exists_D_eq_smul_D_of_ord_pos [IsAlgClosed K] [CharZero K] (v : Place K 
     rfl
   have hs0 : ((k.succ : ℕ) : F) * (u : v.toValuationSubring) + (ϖ' : F) * gu ≠ 0 := by
     rw [← hsF]
-    simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    simp [ZeroMemClass.coe_eq_zero]
   refine ⟨(ϖ' : F) ^ k * (((k.succ : ℕ) : F) * (u : v.toValuationSubring) + (ϖ' : F) * gu),
     mul_ne_zero (pow_ne_zero _ hϖ0) hs0, ?_, ?_⟩
   · rw [v.ord_mul (pow_ne_zero _ hϖ0) hs0, ← hsF, v.ord_coe_unit s, ← zpow_natCast,

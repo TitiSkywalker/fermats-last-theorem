@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_rightConv_rightConv_comm_of_isLevelSphericalOfType_of_isCompact
 
 set_option autoImplicit false
@@ -1354,7 +1359,7 @@ private theorem rot_transpose_mul_rot (p q : ℝ) :
   unfold rot
   rw [transpose_fin_two']
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem det_rot (p q : ℝ) : (rot p q).det = p ^ 2 + q ^ 2 := by
   unfold rot
@@ -1380,7 +1385,7 @@ private theorem exists_rotation_mul_mul_transpose_eq (g : Matrix (Fin 2) (Fin 2)
   obtain ⟨q, hq⟩ : ∃ q : ℝ, q = (b + c) / 2 := ⟨_, rfl⟩
   by_cases hs : p ^ 2 + q ^ 2 = 0
   ·
-    have hq2 : q ^ 2 = 0 := by nlinarith [sq_nonneg p, sq_nonneg q]
+    have hq2 : q ^ 2 = 0 := by linarith [sq_nonneg p, sq_nonneg q]
     have hq0 : q = 0 := (pow_eq_zero_iff two_ne_zero).mp hq2
     have hbc : c = -b := by
       rw [hq0] at hq
@@ -1451,7 +1456,7 @@ private theorem halfTurn_mul_halfTurnStar (m₁ n₂ m₃ : ℂ) :
     halfTurn m₁ n₂ m₃ * halfTurnStar m₁ n₂ m₃ = (n₂ ^ 2 - m₁ ^ 2 - m₃ ^ 2) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
   unfold halfTurn halfTurnStar
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem det_halfTurn (m₁ n₂ m₃ : ℂ) : (halfTurn m₁ n₂ m₃).det = n₂ ^ 2 - m₁ ^ 2 - m₃ ^ 2 := by
   unfold halfTurn
@@ -1464,7 +1469,7 @@ private theorem halfTurn_mul_mul_halfTurnStar (a b c d m₁ n₂ m₃ : ℂ) :
         (m₁ * (b + c) + n₂ * (c - b) + m₃ * (a - d)) • halfTurnStar m₁ n₂ m₃ := by
   unfold halfTurn halfTurnStar
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem halfTurnStar_eq_conjTranspose (n₁ n₂ n₃ : ℝ) :
     halfTurnStar (I * n₁) n₂ (I * n₃) = (halfTurn (I * n₁) n₂ (I * n₃)).conjTranspose := by
@@ -1701,7 +1706,7 @@ private theorem thetaMat_eq (ε : R) (g : Matrix (Fin 2) (Fin 2) R) :
   unfold thetaMat wmat
   rw [transpose_fin_two_lit]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem wmat_mul_wmat (ε : R) (hε : ε * ε = 1) : wmat ε * wmat ε = 1 := by
   unfold wmat
@@ -2314,8 +2319,7 @@ private theorem exists_matrix_of_commute {n : ℕ} (Ψ : N ≃ₗ[k] (Fin n → 
         by_cases h : i' = j
         · subst h; simp
         · simp [Pi.single_eq_of_ne h]
-      have h2 : T (L g (Ψ.symm (Pi.single j w))) = L g (T (Ψ.symm (Pi.single j w))) := by
-        simpa using congrArg (fun φ : N →ₗ[k] N => φ (Ψ.symm (Pi.single j w))) (hT g)
+      have h2 : T (L g (Ψ.symm (Pi.single j w))) = L g (T (Ψ.symm (Pi.single j w))) := congrArg (fun φ : N →ₗ[k] N => φ (Ψ.symm (Pi.single j w))) (hT g)
       simp only [f, LinearMap.comp_apply, LinearMap.coe_single, LinearEquiv.coe_coe,
         LinearMap.proj_apply, h1, h2, hΨ]
     let F : τ.IntertwiningMap τ := f.intertwiningMap_of_isIntertwiningMap τ τ hf
@@ -2372,7 +2376,7 @@ private theorem mem_span_range_of_isIsotypicOfType_dual' {M : Type*} [AddCommGro
         (τ.dual.asModuleEquiv.symm : Module.Dual k W →ₗ[k] τ.dual.asModule)
     refine Submodule.subset_span ⟨T, fun g μ => ?_, ⟨τ.dual.asModuleEquiv (e ⟨y, hy⟩), ?_⟩⟩
     · simp only [T, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.coe_restrictScalars,
-        Representation.asModuleEquiv_symm_map_rho, map_smul, Submodule.subtype_apply, heR]
+        Representation.asModuleEquiv_symm_map_rho, map_smul, heR]
     · simp [T]
   | zero => simp
   | add y z _ _ hy hz => simpa using P.add_mem hy hz
@@ -2414,7 +2418,7 @@ private theorem span_translates_invariants_eq_top'
 
   let B₀ : (Module.Dual k W →ₗ[k] (Fin n → k)) → W →ₗ[k] Module.Dual k W →ₗ[k] (Fin n → W) :=
     fun s => LinearMap.mk₂ k (fun w μ i => s μ i • w)
-      (fun w₁ w₂ μ => by ext i; simp [smul_add])
+      (fun w₁ w₂ μ => by ext i; simp)
       (fun a w μ => by ext i; simp [smul_comm a])
       (fun w μ₁ μ₂ => by ext i; simp [add_smul])
       (fun a w μ => by ext i; simp [mul_smul])
@@ -2503,7 +2507,7 @@ private theorem span_translates_invariants_eq_top'
     apply Ψ.injective; ext i
     simp only [map_sum, Finset.sum_apply, hΦ, LinearEquiv.apply_symm_apply]
     simp only [s, LinearMap.comp_apply, LinearMap.pi_apply, LinearMap.proj_apply,
-      LinearEquiv.coe_coe, Basis.coord_apply]
+      Basis.coord_apply]
     exact (b.sum_repr (Ψ (T μ) i)).symm
   change T μ ∈ P
   rw [hTμ]
@@ -2637,7 +2641,7 @@ private theorem asSubmodule_le_hull (σ : Representation k K U) (ρ : Representa
       · have h0 : mapA σ ρ T hT (σ.asModuleEquiv.symm u) = 0 := by
           have := LinearMap.mem_range_self (mapA σ ρ T hT) (σ.asModuleEquiv.symm u)
           rw [hT0] at this
-          simpa using this
+          exact this
         have h0' : T u = 0 := (mapA_apply σ ρ T hT u).symm.trans (by rw [h0])
         rw [h0', map_zero]
         exact Submodule.zero_mem _
@@ -2647,7 +2651,7 @@ private theorem asSubmodule_le_hull (σ : Representation k K U) (ρ : Representa
           exact le_biSup (fun m => m) hmem
         exact hle₁ (LinearMap.mem_range_self (mapA σ ρ T hT) (σ.asModuleEquiv.symm u))
     | zero => simp
-    | add y z _ _ hy hz => simpa using Submodule.add_mem _ hy hz
+    | add y z _ _ hy hz => exact Submodule.add_mem _ hy hz
     | smul c y _ hy =>
       rw [Representation.asModuleEquiv_symm_map_smul]
       exact Submodule.smul_mem _ _ hy
@@ -3395,7 +3399,7 @@ theorem solution
       exact continuous_const.prodMk (Units.continuous_coe_inv.matrix_elem i j)
   have himg : AdelicLevel.glFin (𝓞 F) F '' (U : Set (AdelicGL2 (𝓞 F) F)) = AdelicDock.finEmbed (𝓞 F) F ⁻¹' (O : Set (AdelicGL2 (𝓞 F) F)) := by
     ext y
-    simp only [Set.mem_image, Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_preimage, SetLike.mem_coe]
     constructor
     · rintro ⟨u, hu, rfl⟩
       have hu' := hUO ▸ hu

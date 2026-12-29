@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_coequifibered_iso_glued_comp_toBase_eq_of_isAffineHom
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ scoped instance : ((D f).functor ⋙ Scheme.forget).IsLocallyDirected :=
   Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin ..
 
 lemma D_cover_f (U : Y.AffineZariskiSite) : (D f).cover.f U = colimit.ι (D f).functor U := by
-  simp [D]
+  simp
 
 abbrev chart (U : Y.AffineZariskiSite) : pullback f U.1.ι ⟶ (D f).glued :=
   (pullbackRestrictIsoRestrict f _).hom ≫ (f ⁻¹ᵁ U.1).toSpecΓ ≫ (D f).cover.f U
@@ -82,7 +88,7 @@ lemma ι_toBase (U : Y.AffineZariskiSite) :
 lemma toBase_preimage (U : Y.AffineZariskiSite) :
     (D f).toBase ⁻¹ᵁ U.1 = ((D f).cover.f U).opensRange := by
   have h := (D f).toBase_preimage_eq_opensRange_ι U
-  simp only [Scheme.AffineZariskiSite.directedCover_f, Scheme.Opens.opensRange_ι] at h
+  simp only [Scheme.Opens.opensRange_ι] at h
   exact h
 
 set_option backward.isDefEq.respectTransparency false in

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CuspSpace
-import P2M.Util
-import P2M.Sol.S_ModularCurve_six_mul_card_add_le_index_of_linearIndependent_of_trace_sq_le_four
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CuspSpace
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_six_mul_card_add_le_index_of_linearIndependent_of_trace_sq_le_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 

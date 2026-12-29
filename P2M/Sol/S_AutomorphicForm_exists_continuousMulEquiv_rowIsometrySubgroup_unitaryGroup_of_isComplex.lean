@@ -1,9 +1,15 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_unitaryGroup_of_isComplex
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem rows_orthonormal_of_isRowIsometry {k : GL (Fin 2) 𝕜} (hk : IsRowIsome
     simpa using h
   have E3 : ‖a + c‖ ^ 2 + ‖b + d‖ ^ 2 = 2 := by
     have h := hiso 1 1
-    simp only [one_mul, norm_one, one_pow] at h
+    simp only [one_mul, norm_one] at h
     linarith
   have E4 : ‖a + RCLike.I * c‖ ^ 2 + ‖b + RCLike.I * d‖ ^ 2 = 1 + ‖(RCLike.I : 𝕜)‖ ^ 2 := by
     have h := hiso 1 RCLike.I
@@ -63,7 +69,7 @@ theorem rows_orthonormal_of_isRowIsometry {k : GL (Fin 2) 𝕜} (hk : IsRowIsome
     rw [h1, h2, norm_mul, norm_mul, mul_pow, mul_pow] at E4
     have hI : ‖(RCLike.I : 𝕜)‖ ^ 2 * (‖c‖ ^ 2 + ‖d‖ ^ 2) = ‖(RCLike.I : 𝕜)‖ ^ 2 := by
       rw [E2, mul_one]
-    have : RCLike.im (conj a * c) + RCLike.im (conj b * d) = 0 := by nlinarith [hI, E1, E4]
+    have : RCLike.im (conj a * c) + RCLike.im (conj b * d) = 0 := by linarith [hI, E1, E4]
     rw [hQ, map_add]
     exact this
   have hQ0 : Q = 0 := by
@@ -84,14 +90,14 @@ theorem mem_unitaryGroup_of_isRowIsometry {k : GL (Fin 2) 𝕜} (hk : IsRowIsome
     exact_mod_cast E2
   have hQ' : A 0 0 * conj (A 1 0) + A 0 1 * conj (A 1 1) = 0 := by
     have h := congrArg conj hQ
-    simpa [map_add, map_mul, mul_comm] using h
+    simpa [map_add, map_mul] using h
   have hQ'' : A 1 0 * conj (A 0 0) + A 1 1 * conj (A 0 1) = 0 := by
     rw [mul_comm (A 1 0), mul_comm (A 1 1)]
     exact hQ
   rw [Matrix.mem_unitaryGroup_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, E1', E2', hQ', hQ'']
+    simp [Matrix.mul_apply, Fin.sum_univ_two, E1', E2', hQ', hQ'']
 
 theorem isRowIsometry_of_mem_unitaryGroup {k : GL (Fin 2) 𝕜}
     (hk : (k : Matrix (Fin 2) (Fin 2) 𝕜) ∈ Matrix.unitaryGroup (Fin 2) 𝕜) : IsRowIsometry k := by
@@ -115,7 +121,7 @@ theorem isRowIsometry_of_mem_unitaryGroup {k : GL (Fin 2) 𝕜}
     exact_mod_cast h11
   have hQ : conj (A 0 0) * A 1 0 + conj (A 0 1) * A 1 1 = 0 := by
     have h := congrArg conj h01
-    simpa [map_add, map_mul, mul_comm] using h
+    simpa [map_add, map_mul] using h
   refine ⟨?_, fun x y => ?_⟩
   ·
     have hdet : A.det * conj A.det = 1 := by

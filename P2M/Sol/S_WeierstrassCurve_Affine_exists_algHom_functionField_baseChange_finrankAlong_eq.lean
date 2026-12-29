@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_algHom_functionField_baseChange_finrankAlong_eq
 
 set_option autoImplicit false

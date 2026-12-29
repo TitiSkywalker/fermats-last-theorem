@@ -1,14 +1,19 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
-import Theorems.Thm_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_conjAe_eq_scalar_mul_of_neg
-import Theorems.Thm_AutomorphicForm_exists_nhds_isCompact_forall_twistedCentralizer_conjAe_mul_mem_of_neg
-import Theorems.Thm_MeasureTheory_exists_pos_forall_integral_eq_of_forall_integral_subgroup_translate_eq_one_of_isCompact
-import Theorems.Thm_MeasureTheory_tendsto_integral_mul_nhdsGT_of_tendstoUniformlyOn_tsupport
-import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_integral_subgroup_mul_mul_of_forall_integral_translate_eq_one
-import Theorems.Thm_MeasureTheory_exists_nonneg_hasCompactSupport_forall_integral_subgroup_translate_eq_one_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_mul_of_integral_subgroup_translate_eq_one
+public import Theorems.Thm_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_twistedCentralizer_conjAe_eq_scalar_mul_of_neg
+public import Theorems.Thm_AutomorphicForm_exists_nhds_isCompact_forall_twistedCentralizer_conjAe_mul_mem_of_neg
+public import Theorems.Thm_MeasureTheory_exists_pos_forall_integral_eq_of_forall_integral_subgroup_translate_eq_one_of_isCompact
+public import Theorems.Thm_MeasureTheory_tendsto_integral_mul_nhdsGT_of_tendstoUniformlyOn_tsupport
+public import Theorems.Thm_MeasureTheory_integral_mul_eq_integral_integral_subgroup_mul_mul_of_forall_integral_translate_eq_one
+public import Theorems.Thm_MeasureTheory_exists_nonneg_hasCompactSupport_forall_integral_subgroup_translate_eq_one_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_tendsto_isTwistedOrbitalIntegralOn_mul_nhdsGT_conjAe_of_neg_of_inf_twistedCentralizer
 
 set_option autoImplicit false
@@ -165,7 +170,7 @@ theorem scalarE_val (e : ℝˣ) :
   ext i j
   by_cases hij : i = j
   · subst hij
-    simp [Algebra.TensorProduct.includeRight_apply]
+    simp
   · simp [hij]
 
 theorem mul_scalarE_comm (e : ℝˣ) (g : G𝔼) : g * scalarE e = scalarE e * g := by
@@ -766,7 +771,7 @@ theorem main (μL : @Measure G𝔼 (glBorelOf 𝔼)) (hμL : @Measure.IsHaarMeas
       have h3 : ((↑) : ↥(twistedCentralizer ℝ ℂ ℝ Complex.conjAe (u θ * δ)) → G𝔼) ⁻¹'
           (((twistedCentralizer ℝ ℂ ℝ Complex.conjAe (u θ * δ) : Subgroup G𝔼) : Set G𝔼)ᶜ) = ∅ := by
         ext t
-        simp only [Set.mem_preimage, Set.mem_compl_iff, SetLike.mem_coe, Set.mem_empty_iff_false, iff_false, not_not]
+        simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_not]
         exact t.2
       rw [← hmap θ hθ, h2, h3, measure_empty] at h1
       exact absurd h1 hpos.ne
@@ -820,7 +825,7 @@ theorem main (μL : @Measure G𝔼 (glBorelOf 𝔼)) (hμL : @Measure.IsHaarMeas
     set ε' : ℝ := ε / (κ + 1) with hε'
     have hε'pos : 0 < ε' := div_pos hε (by linarith)
     have hε'lt : ε' * κ < ε := by
-      rw [hε', div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
+      rw [hε', div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; linarith
     have hv := hu1.eventually (Metric.tendstoUniformly_iff.mp hTU ε' hε'pos)
     filter_upwards [hv] with θ hθv x hx
     rw [← hA1 x, dist_eq_norm]

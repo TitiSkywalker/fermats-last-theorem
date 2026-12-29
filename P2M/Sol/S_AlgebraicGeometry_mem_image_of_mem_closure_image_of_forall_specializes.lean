@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes
 
 set_option autoImplicit false

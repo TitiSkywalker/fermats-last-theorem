@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
 
 set_option autoImplicit false
@@ -38,8 +44,7 @@ lemma pls_app {L L' : S.Modules} {U : S.Opens} (θ : L ⟶ L') (s : Γ(L, U)) :
     pls p (θ.app U s) = ((pullback p).map θ).app (p ⁻¹ᵁ U) (pls p s) := by
   have h := congrArg (fun k => Scheme.Modules.Hom.app k U s)
     ((pullbackPushforwardAdjunction p).unit.naturality θ)
-  simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app,
-    CategoryTheory.comp_apply] at h
+  simp only [Functor.id_map, Functor.comp_map, Scheme.Modules.Hom.comp_app] at h
   exact h
 
 lemma pls_smul {L : S.Modules} {U : S.Opens} (r : Γ(S, U)) (s : Γ(L, U)) :
@@ -69,7 +74,7 @@ lemma pullbackUnitIso_inv_app_one :
   have hinj : Function.Injective ((pullbackUnitIso p).hom.app ⊤) := by
     intro x y hxy
     have := congrArg ((pullbackUnitIso p).inv.app ⊤) hxy
-    simpa [← CategoryTheory.comp_apply, ← Scheme.Modules.Hom.comp_app] using this
+    simpa [← CategoryTheory.comp_apply] using this
   apply hinj
   have h2 := pullbackUnitIso_hom_app_pls p (U := ⊤)
     (show Γ(SheafOfModules.unit S.ringCatSheaf, ⊤) from (1 : S.presheaf.obj (op ⊤)))
@@ -81,7 +86,7 @@ theorem unitConj_app_one (E : SheafOfModules.unit S.ringCatSheaf ≅ SheafOfModu
     Scheme.Modules.Hom.app (unitConj p E).hom ⊤ (1 : S'.presheaf.obj (op ⊤)) =
       p.appTop.hom ((E.hom.val.app (op ⊤)).hom (1 : S.presheaf.obj (op ⊤))) := by
   set uE : S.presheaf.obj (op ⊤) := (E.hom.val.app (op ⊤)).hom (1 : S.presheaf.obj (op ⊤)) with huE
-  simp only [unitConj, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Scheme.Modules.Hom.comp_app,
+  simp only [unitConj, Iso.trans_hom, Iso.symm_hom, Scheme.Modules.Hom.comp_app,
     CategoryTheory.comp_apply]
   rw [pullbackUnitIso_inv_app_one]
   change (pullbackUnitIso p).hom.app (p ⁻¹ᵁ ⊤)

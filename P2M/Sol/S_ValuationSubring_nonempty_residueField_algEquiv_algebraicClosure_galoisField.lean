@@ -1,5 +1,11 @@
-import Definitions.Def_ValuationSubring_ReduceAt
-import P2M.Util
+module
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_nonempty_residueField_algEquiv_algebraicClosure_galoisField
 
 set_option autoImplicit false

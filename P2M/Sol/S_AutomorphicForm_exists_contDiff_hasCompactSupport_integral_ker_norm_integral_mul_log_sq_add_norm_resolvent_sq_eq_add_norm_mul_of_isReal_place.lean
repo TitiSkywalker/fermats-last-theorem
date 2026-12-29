@@ -1,18 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_forall_norm_archEval_resolvent_eq_abs_fst_add_of_isReal
-import Theorems.Thm_MeasureTheory_exists_contDiff_integral_integral_mul_log_sq_linear_add_sq_eq_add_abs_mul_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_forall_norm_archEval_resolvent_eq_abs_fst_add_of_isReal
+public import Theorems.Thm_MeasureTheory_exists_contDiff_integral_integral_mul_log_sq_linear_add_sq_eq_add_abs_mul_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_mul_of_isReal_place
 
 set_option autoImplicit false
@@ -198,7 +197,7 @@ theorem comm_sigmaTensor_pow (σ : L ≃ₐ[K] L) (i : ℕ) (x : L ⊗[K] A) :
       Algebra.TensorProduct.map (AlgHom.id K A) ((σ ^ i : L ≃ₐ[K] L) : L →ₐ[K] L) (Algebra.TensorProduct.comm K L A x) := by
   induction i generalizing x with
   | zero =>
-    simp only [Function.iterate_zero, id_eq, pow_zero]
+    simp only [Function.iterate_zero, id_eq]
     induction (Algebra.TensorProduct.comm K L A x) using TensorProduct.induction_on with
     | zero => simp only [map_zero]
     | tmul a l => rw [Algebra.TensorProduct.map_tmul]; rfl
@@ -272,7 +271,7 @@ theorem diagUnits2_isDiag {A : Type} [CommRing A] (α β : Aˣ) :
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0 = α ∧
     ((diagUnits2 α β : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1 = β := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [diagUnits2]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
 
 theorem norm_eq_of_normString_diagUnits2 (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (α β : (L ⊗[K] InfiniteAdeleRing K)ˣ) (a b : (InfiniteAdeleRing K)ˣ)
@@ -653,7 +652,7 @@ theorem solution
     refine ⟨?_, ?_⟩
     · simp only [hcmap, Matrix.cons_val_zero]
       exact q.1.isUnit.map (RealLayer.iotaLE K L)
-    · simp only [hcmap, Matrix.cons_val_one, Matrix.head_cons]
+    · simp only [hcmap, Matrix.head_cons]
       exact q.2.isUnit.map (RealLayer.iotaLE K L)
   obtain ⟨χ, hχ, hχc, hχU, hχS⟩ := RealLayer.exists_bump hSc hUo hSU
 
@@ -685,9 +684,9 @@ theorem solution
       (![q.1 0, q.1 1, e.symm q.2] : Fin 3 → NumberField.mixedEmbedding.mixedSpace L) := by
     refine contDiff_pi.mpr fun i => ?_
     fin_cases i
-    · simpa using hΘ1
-    · simpa using hΘ2
-    · simpa using hΘ3
+    · exact hΘ1
+    · exact hΘ2
+    · exact hΘ3
   have hgs : ContDiff ℝ (⊤ : ℕ∞) g := hΦ.comp hΘ
 
   let Θ : (Fin 2 → NumberField.mixedEmbedding.mixedSpace L) × (ℝ × EuclideanSpace ℝ (Fin d)) ≃ₜ (Fin 3 → NumberField.mixedEmbedding.mixedSpace L) :=
@@ -772,10 +771,10 @@ theorem solution
     · show vmap uu ∈ tsupport χ
       rw [huu]; exact hp
     · rw [← huu]
-      simp only [hvmap, hψ, Matrix.cons_val_zero, Units.coe_map, hιL_apply]
+      simp only [hvmap, hψ, Matrix.cons_val_zero, hιL_apply]
       simp
     · rw [← huu]
-      simp only [hvmap, hψ, Matrix.cons_val_one, Matrix.head_cons, Units.coe_map, hιL_apply]
+      simp only [hvmap, hψ, Matrix.cons_val_one, Matrix.head_cons, hιL_apply]
       simp
   have hGAu : ∃ C' : Set ((L ⊗[K] InfiniteAdeleRing K)ˣ × (L ⊗[K] InfiniteAdeleRing K)ˣ), IsCompact C' ∧ ∀ p ∈ tsupport GA, ∃ q ∈ C',
       p 0 = NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L ((q.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K))) ∧
@@ -838,7 +837,7 @@ theorem solution
   have hrfun_u : ∀ u : ↥(Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K)).ker × ↥(Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K)).ker, rfun (pu u) =
       NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L ((((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ))⁻¹ * (β * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ)) : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)))) := by
     intro u
-    simp only [hrfun, hpu, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hinvE]
+    simp only [hrfun, hpu, Matrix.cons_val_zero, Matrix.cons_val_one, hinvE]
     simp only [hιL_apply, Units.val_mul, map_mul]
   have hρu : ∀ u, ρfun (pu u) = ρ := by
     intro u
@@ -865,8 +864,7 @@ theorem solution
             ‖NumberField.AdelicLevel.archEval L w' (AutomorphicForm.archIdent K L (Mu u y))‖ ^ 2) : ℂ) =
         H (e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y))) := by
       intro y
-      simp only [hH, hg, hpu, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        ContinuousLinearEquiv.symm_apply_apply, hnorm y, hρabs, sq_abs, one_mul]
+      simp only [hH, hg, hpu, Matrix.cons_val_zero, Matrix.cons_val_one, ContinuousLinearEquiv.symm_apply_apply, hnorm y, hρabs, sq_abs, one_mul]
       rw [add_comm (ρ ^ 2)]
     have hHm : Measurable H := by
       have h1 : Continuous fun sv : ℝ × EuclideanSpace ℝ (Fin d) => g (pu u, sv) :=
@@ -898,7 +896,7 @@ theorem solution
       refine (integral_congr_ae (ae_of_all lam hpt)).trans ?_
       rw [htrans, hR2u]
       simp only [hGA, hGB, hχ1, hρu u, one_smul, NNReal.smul_def, Complex.real_smul, smul_eq_mul,
-        Complex.ofReal_one, one_mul, mul_one]
+        Complex.ofReal_one, one_mul]
       ring
     ·
       have h0 : ∀ m : NumberField.mixedEmbedding.mixedSpace L, Φ ![NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L ((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K))), NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L ((β * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K))), m] = 0 := by
@@ -906,7 +904,7 @@ theorem solution
         by_contra hne
         have hmem := subset_tsupport Φ hne
         obtain ⟨q, hq, hq0, hq1⟩ := hCΦ _ hmem
-        simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hq0 hq1
+        simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hq0 hq1
         exact hSu ⟨q, hq, by simp only [hcmap, hpu, hq0, hq1]⟩
       have hL0 : (fun y : (L ⊗[K] InfiniteAdeleRing K) =>
           Φ ![NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L ((α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K))), NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L ((β * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K))), NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y)] *
@@ -916,13 +914,13 @@ theorem solution
         funext y
         rw [h0, zero_mul]
       have hg0 : ∀ sv : ℝ × EuclideanSpace ℝ (Fin d), g (pu u, sv) = 0 := fun sv => by
-        simp only [hg, hpu, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+        simp only [hg, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
         exact h0 _
       have hAB0 : A' (pu u, ρ) + ((|ρ| : ℝ) : ℂ) * B' (pu u, ρ) = 0 := by
         rw [← hR2u]
         simp only [hg0, zero_mul, integral_zero]
       rw [hL0, integral_zero]
-      simp only [hGA, hGB, hρu u, Complex.real_smul, smul_eq_mul]
+      simp only [hGA, hGB, hρu u, Complex.real_smul]
       linear_combination (-(((χ (pu u) : ℝ) : ℂ) * (((κ : NNReal) : ℝ) : ℂ))) * hAB0
   refine ⟨?_, ?_⟩
   ·

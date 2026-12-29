@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_CupProduct
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_CupProduct
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_theta0_and_theta2
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ theorem solution
                show φ (c • (m : M)) ((z : G × G → D) st) = c • φ (m : M) ((z : G × G → D) st)
                rw [map_smul, LinearMap.smul_apply] }, ?_⟩, ⟨LinearMap.mk₂ k (fun x d => inv (PR d x))
       (fun x x' d => by simp only [map_add])
-      (fun c x d => by simp only [map_smul, smul_eq_mul])
+      (fun c x d => by simp only [map_smul])
       (fun x d d' => by
         induction x using Submodule.Quotient.induction_on with | _ z =>
         show inv (PR (d + d') (continuousH2π r M z)) = inv (PR d (continuousH2π r M z)) + inv (PR d' (continuousH2π r M z))

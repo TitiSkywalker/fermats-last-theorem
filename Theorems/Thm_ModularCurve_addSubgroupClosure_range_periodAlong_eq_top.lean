@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
-import P2M.Sol.S_ModularCurve_addSubgroupClosure_range_periodAlong_eq_top
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import P2M.Sol.S_ModularCurve_addSubgroupClosure_range_periodAlong_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 
 theorem ModularCurve.addSubgroupClosure_range_periodAlong_eq_top (N : ℕ) [NeZero N] :

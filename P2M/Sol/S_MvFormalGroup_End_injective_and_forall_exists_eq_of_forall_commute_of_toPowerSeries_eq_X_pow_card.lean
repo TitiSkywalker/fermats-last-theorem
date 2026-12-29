@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Theorems.Thm_MvFormalGroup_coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_End_injective_and_forall_exists_eq_of_forall_commute_of_toPowerSeries_eq_X_pow_card
 
 set_option autoImplicit false
@@ -396,7 +401,7 @@ theorem step (n : ℕ) {g : MvPowerSeries (Fin 1) k} (hg : Good G ρ n g)
       (fun _ => g) (fun _ => hg.const) ?_ (fun i => ?_) 0 m ⟨0, hm⟩
     · ext i i'
       rw [Fin.fin_one_eq_zero i, Fin.fin_one_eq_zero i']
-      simp only [MvFormalGroup.linearPart, Matrix.of_apply, Matrix.zero_apply]
+      simp only [Matrix.of_apply, Matrix.zero_apply]
       exact hD
     · rw [Fin.fin_one_eq_zero i]
       exact hg.hom
@@ -409,7 +414,7 @@ theorem step (n : ℕ) {g : MvPowerSeries (Fin 1) k} (hg : Good G ρ n g)
       have hm : m = p • Finsupp.single 0 c := by
         rw [Finsupp.unique_single m]
         ext
-        simp only [Fin.default_eq_zero, Fin.isValue, Finsupp.single_eq_same, Finsupp.coe_smul,
+        simp only [Fin.default_eq_zero, Finsupp.single_eq_same, Finsupp.coe_smul,
           Pi.smul_apply, smul_eq_mul, hc]
       rw [hm, coeff_expand_smul]
       rfl

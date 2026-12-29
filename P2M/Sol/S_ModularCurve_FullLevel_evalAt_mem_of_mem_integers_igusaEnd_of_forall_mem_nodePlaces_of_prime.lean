@@ -1,25 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_isIntegral_and_evalAt_mem_of_mem_ends_of_forall_mem_toValuationSubring
-import Theorems.Thm_ValuationSubring_faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_maximalIdeal_comp_algebraMap_of_ringEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_isIntegral_and_evalAt_mem_of_mem_ends_of_forall_mem_toValuationSubring
+public import Theorems.Thm_ValuationSubring_faithfullyFlat_and_isIntegral_of_henselianLocalRing_comap
+public import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_maximalIdeal_comp_algebraMap_of_ringEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_evalAt_mem_of_mem_integers_igusaEnd_of_forall_mem_nodePlaces_of_prime
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -52,7 +52,7 @@ theorem exists_sum_of_mem_range_productMap
         IntermediateField.coe_val, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton]
       have : ((g : F) * (h : F)) = (g' : F) := by
         have := congrArg (fun z : ↥F₀ => (z : F)) hgh
-        simpa using this
+        exact this
       rw [Algebra.smul_def, mul_assoc, this]
   | add t₁ t₂ ih₁ ih₂ =>
     obtain ⟨n₁, c₁, a₁, b₁, hb₁, h₁⟩ := ih₁
@@ -246,7 +246,7 @@ theorem valuationSubring_eq_of_henselian_comap
   obtain ⟨n, w, hw⟩ := hrk ⟨v⁻¹, hvi⟩ ⟨algebraMap K L π₀, hπ₀A⟩ hvim hb0
   have hwL : (v⁻¹) ^ n = algebraMap K L π₀ * (w : L) := by
     have := congrArg (fun z : ↥A => (z : L)) hw
-    simpa using this
+    exact this
 
   obtain ⟨hπVmem, hπVmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hπV
   apply (mem_maximalIdeal _).mp hπVmax

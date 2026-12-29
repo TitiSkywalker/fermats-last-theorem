@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_valuationSubring_eq_of_comap_eq_of_forall_exists_coeffMap_eq
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ private theorem inv_one_add_mem {W : ValuationSubring L} {x : L} (hx : x ∈ W.n
   obtain ⟨z, hz⟩ := hunit.exists_right_inv
   have hzL : (1 + x) * (z : L) = 1 := by
     have := congrArg (fun w : W => (w : L)) hz
-    simpa using this
+    exact this
   have hne : (1 + x) ≠ 0 := fun h => by simp [h] at hzL
   refine ⟨?_, hne⟩
   have : (1 + x)⁻¹ = (z : L) := (eq_inv_of_mul_eq_one_right hzL).symm
@@ -256,7 +262,7 @@ private theorem exists_map_ne_zero_and_aeval_eq_zero {O : Type*} [CommRing O] [I
       rw [Polynomial.C_dvd_iff_dvd_coeff]
       intro i
       have := congrArg (fun q : Polynomial (ZMod p) => q.coeff i) hmap
-      simp only [Polynomial.coeff_map, eq_intCast, Polynomial.coeff_zero] at this
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp this
     have hunit := Q₀.isPrimitive_primPart _ hdvd
     rw [Int.isUnit_iff_natAbs_eq, Int.natAbs_natCast] at hunit

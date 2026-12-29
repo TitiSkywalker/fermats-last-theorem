@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_comp_homOfLE_eq_homOfLE_comp_of_preimage_eq
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem solution
     have h1 : Set.range (Y.homOfLE hZ ≫ φ.hom ≫ V'.ι).base =
         V'.ι.base '' (φ.hom.base '' Set.range (Y.homOfLE hZ).base) := by
       ext y
-      simp only [Set.mem_range, Set.mem_image, Scheme.Hom.comp_apply]
+      simp only [Set.mem_image, Scheme.Hom.comp_apply]
       constructor
       · rintro ⟨z, rfl⟩; exact ⟨_, ⟨_, ⟨z, rfl⟩, rfl⟩, rfl⟩
       · rintro ⟨_, ⟨_, ⟨z, rfl⟩, rfl⟩, rfl⟩; exact ⟨z, rfl⟩

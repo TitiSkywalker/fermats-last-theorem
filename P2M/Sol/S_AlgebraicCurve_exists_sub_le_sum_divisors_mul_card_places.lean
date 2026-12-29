@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceClassification
-import Theorems.Thm_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
-import Theorems.Thm_AlgebraicCurve_natCard_fixedPoints_restrictAlong_lt_of_isFrobeniusEndo_sq
-import Theorems.Thm_AlgebraicCurve_finrank_mul_natCard_fixedPoints_restrictAlong_eq_sum_natCard
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow
-import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceClassification
+public import Theorems.Thm_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
+public import Theorems.Thm_AlgebraicCurve_natCard_fixedPoints_restrictAlong_lt_of_isFrobeniusEndo_sq
+public import Theorems.Thm_AlgebraicCurve_finrank_mul_natCard_fixedPoints_restrictAlong_eq_sum_natCard
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finite_fixedPoints_restrictAlong_and_natCard_eq_of_map_X_eq_X_pow
+public import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_sub_le_sum_divisors_mul_card_places
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply
@@ -94,7 +97,7 @@ theorem IsFrobeniusEndo.comp_algEquiv {Q : ℕ} {ψ : M →ₐ[K] M} (h : IsFrob
     exact ⟨τ.symm z, by simpa using hz⟩
   mem_range_pow y := by
     obtain ⟨z, hz⟩ := h.mem_range_pow (τ y)
-    exact ⟨z, by simpa using hz⟩
+    exact ⟨z, hz⟩
 
 theorem natCard_fixedPoints_congr {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B]
     (e : A ≃ₐ[K] B) (φA : A →ₐ[K] A) (hA : φA.toRingHom.IsIntegral)
@@ -163,7 +166,7 @@ theorem lower_of_identity_of_upper {ι : Type*} [Fintype ι] (N : ι → ℕ) (A
       _ = (Fintype.card ι - 1 : ℝ) * (A + B) := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_erase_of_mem (Finset.mem_univ τ₀),
             Finset.card_univ, Nat.cast_sub (Fintype.card_pos_iff.mpr ⟨τ₀⟩), Nat.cast_one]
-  nlinarith [hsplit, hrest, hsum]
+  linarith [hsplit, hrest, hsum]
 
 theorem le_of_mul_eq_sum_of_forall_le {ι : Type*} [Fintype ι] [Nonempty ι] (N : ι → ℕ)
     (S : ℕ) (L : ℝ) (hsum : Fintype.card ι * S = ∑ h, N h) (hlb : ∀ h, L ≤ N h) :
@@ -413,7 +416,7 @@ theorem exists_span_FI [FiniteDimensional (kx k F x) F] :
     have h2 : (IsScalarTower.toAlgHom (kx k F x) F (Ω F)).toLinearMap '' Set.range b =
         Set.range fun i => algebraMap F (Ω F) (b i) := by
       ext z
-      simp only [Set.mem_image, Set.mem_range]
+      simp only [Set.mem_range]
       constructor
       · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
       · rintro ⟨i, rfl⟩; exact ⟨b i, ⟨i, rfl⟩, rfl⟩
@@ -554,7 +557,7 @@ theorem exists_ratFuncEquiv (hx : Transcendental k x) :
     simp only [Submonoid.mem_comap, mem_nonZeroDivisors_iff_ne_zero]
     have hp0 : p ≠ 0 := nonZeroDivisors.ne_zero hp
     intro h
-    exact hp0 ((transcendental_iff_injective.mp htr) (by simpa [φ] using h))
+    exact hp0 ((transcendental_iff_injective.mp htr) (by simpa using h))
   let e₀ : RatFunc (Kc k) →ₐ[Kc k] Lb k F x := RatFunc.liftAlgHom φ hφ
   have heX : e₀ RatFunc.X = xL k F x := by
     simp [e₀, φ, RatFunc.liftAlgHom_apply]
@@ -951,8 +954,7 @@ theorem ψS_pow_isIntegral (hS' : ∀ z ∈ S, (σE p n hq hconst).symm z ∈ S)
     (pow_ne_zero _ (pow_ne_zero _ (Fact.out : p.Prime).ne_zero))
 
 theorem ψS_isIntegral (hS' : ∀ z ∈ S, (σE p n hq hconst).symm z ∈ S) :
-    (ψS p n hq hconst S hS).toRingHom.IsIntegral := by
-  simpa using ψS_pow_isIntegral p n hq hconst S hS hS' 1
+    (ψS p n hq hconst S hS).toRingHom.IsIntegral := ψS_pow_isIntegral p n hq hconst S hS hS' 1
 
 end Psi
 

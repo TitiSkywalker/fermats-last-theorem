@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_arithmeticRingAut_geomAut
 
 open ModularCurve AlgebraicCurve

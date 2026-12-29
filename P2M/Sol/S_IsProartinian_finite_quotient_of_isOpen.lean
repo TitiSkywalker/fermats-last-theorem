@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_IsProartinian
-import Theorems.Thm_IsArtinianRing_finite_of_finite_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_IsProartinian
+public import Theorems.Thm_IsArtinianRing_finite_of_finite_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsProartinian_finite_quotient_of_isOpen
 
 universe u

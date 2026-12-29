@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero
@@ -109,7 +114,7 @@ theorem coeffMap_injective {f : R →+* S} (hf : Function.Injective f) :
   ext k
   apply hf
   have := congrArg (fun z : LaurentSeries S => z.coeff k) h
-  simpa [coeffMap_coeff] using this
+  simpa using this
 
 theorem ofPowerSeries_coeff_negSucc (p : PowerSeries R) (n : ℕ) :
     (ofPowerSeries ℤ R p).coeff (Int.negSucc n) = 0 := by
@@ -213,7 +218,7 @@ theorem one_mem_strictPeriods_of {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 theorem exists_RCtop :
     ∃ B : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 26,
@@ -242,7 +247,7 @@ open scoped MatrixGroups ModularForm
 local notation "Γ₁ℝ(" M ")" => ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
 theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁ℝ(M)).strictPeriods := by
-  simp [CongruenceSubgroup.strictPeriods_Gamma1]
+  simp
 
 variable {M : ℕ}
 
@@ -411,7 +416,7 @@ theorem isIntegralQExp_intCast (z : ℤ) :
   rw [IsIntegralQExp, PowerSeries.map_C]
   have h1 : (⇑(z : ModularForm Γ₁ℝ(M) 0) : ℍ → ℂ) = (z : ℂ) • ⇑(1 : ModularForm Γ₁ℝ(M) 0) := by
     funext τ
-    simp [ModularForm.coe_intCast, ModularForm.one_coe_eq_one]
+    simp [ModularForm.one_coe_eq_one]
   rw [h1, qExpansion_smul (ModularFormClass.analyticAt_cuspFunction_zero _ one_pos
     (one_mem_strictPeriods M)), ModularForm.one_coe_eq_one, qExpansion_one, Algebra.smul_def, mul_one,
     PowerSeries.algebraMap_eq]
@@ -490,7 +495,7 @@ theorem coeff_one_P4 : PowerSeries.coeff 1 P4 = 240 := by
   rw [P4, PowerSeries.coeff_mk]; simp [ArithmeticFunction.sigma_one]
 
 theorem coeff_one_P6 : PowerSeries.coeff 1 P6 = -504 := by
-  rw [P6, PowerSeries.coeff_mk]; simp [ArithmeticFunction.sigma_one]
+  rw [P6, PowerSeries.coeff_mk]; simp
 
 theorem intSeriesC_ne_zero_of_constantCoeff {K : Type*} [Field K] [CharZero K] {p : PowerSeries ℤ}
     (hp : PowerSeries.constantCoeff p = 1) : intSeriesC K p ≠ 0 := by
@@ -543,7 +548,7 @@ theorem qEuler_ratio_ne_zero (K : Type*) [Field K] [CharZero K] :
     rw [PowerSeries.coeff_map, PowerSeries.coeff_one_pow, coeff_one_P6, constantCoeff_P6]; norm_num
   simp only [Finset.map_singleton, Finset.sum_singleton, Function.Embedding.coe_prodMap,
     Function.Embedding.coeFn_mk, Prod.map_apply, Nat.succ_eq_add_one, zero_add, Function.Embedding.refl_apply,
-    PowerSeries.coeff_mk, Nat.cast_zero, zero_mul, Nat.cast_one, one_mul, c0A, c0B, c1A, c1B] at h3
+    PowerSeries.coeff_mk, Nat.cast_zero, zero_mul, Nat.cast_one, c0A, c0B, c1A, c1B] at h3
   norm_num at h3
 
 end Ratios
@@ -804,7 +809,7 @@ theorem main {d : ℕ}
   have hγ : γ'⁻¹ ∈ Gamma0 M := (Gamma0 M).inv_mem hγ'.1
   have hγd : (((γ'⁻¹ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = (d : ZMod M) := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl]
-    simpa using hγ'.2
+    exact hγ'.2
   have hγγ' : ((γ'⁻¹ : SL(2, ℤ)) : GL (Fin 2) ℝ) * (γ' : GL (Fin 2) ℝ) = 1 := by
     rw [← coeGL_mul, inv_mul_cancel]
     exact map_one (Matrix.SpecialLinearGroup.mapGL ℝ)

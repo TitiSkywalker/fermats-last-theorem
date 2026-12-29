@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_PDivisibleGroup_Basic
-import Theorems.Thm_CartierDual_pow_apply_pow_eq_apply_nsmulAlgHom_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Theorems.Thm_CartierDual_pow_apply_pow_eq_apply_nsmulAlgHom_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_span_pow_prime_le_finrank_cartierDual_quotient_of_nsmulAlgHom_eq
 
 set_option autoImplicit false

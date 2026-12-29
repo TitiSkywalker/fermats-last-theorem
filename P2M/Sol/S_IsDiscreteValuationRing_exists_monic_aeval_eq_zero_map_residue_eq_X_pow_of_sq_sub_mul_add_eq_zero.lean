@@ -1,10 +1,16 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_monic_aeval_eq_zero_map_residue_eq_X_pow_of_sq_sub_mul_add_eq_zero
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem solution
     rw [aeval_def, hom_eval₂, ← eval_map] at h1
     change eval (π a') (S.map ψ) = 0 at h1
     rw [← hψbar, ← Polynomial.map_map, hSmap] at h1
-    simpa only [Polynomial.map_pow, Polynomial.map_sub, map_X, map_C, map_zero, sub_zero, eval_pow,
+    simpa only [Polynomial.map_pow, map_X, map_C, map_zero, sub_zero, eval_pow,
       eval_X] using h1
 
   have hx' : x' * x' - a' * x' + algebraMap 𝒪 B ϖ = 0 := by

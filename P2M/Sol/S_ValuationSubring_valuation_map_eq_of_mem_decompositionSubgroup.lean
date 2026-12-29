@@ -1,10 +1,16 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.Algebraic.Integral
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
 
 open scoped Pointwise
@@ -83,7 +89,7 @@ theorem not_valuation_apply_lt [Algebra.IsAlgebraic K L] {A : ValuationSubring L
   have step : ∀ k : ℕ, A.valuation ((σ ^ (k + 1)) z) < A.valuation ((σ ^ k) z) := by
     intro k
     induction k with
-    | zero => simpa using h
+    | zero => exact h
     | succ k ih =>
       have := valuation_lt_of_lt hσ ih
       rwa [← AlgEquiv.mul_apply, ← AlgEquiv.mul_apply, ← pow_succ', ← pow_succ'] at this

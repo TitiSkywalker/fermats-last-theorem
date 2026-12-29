@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

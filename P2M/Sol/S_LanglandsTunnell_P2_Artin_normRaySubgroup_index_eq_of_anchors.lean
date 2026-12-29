@@ -1,13 +1,19 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
-import Mathlib.RingTheory.Flat.TorsionFree
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_P2_Artin_normRaySubgroup_index_eq_of_anchors
 
 set_option autoImplicit false
@@ -238,7 +244,7 @@ private theorem finrank_eq_zero_of_finite (G : Type*) [AddCommGroup G] [Finite G
   apply finrank_eq_zero_of_rank_eq_zero
   rw [rank_eq_zero_iff]
   exact fun x => ⟨Nat.card G, Nat.cast_ne_zero.mpr Nat.card_pos.ne',
-    by simp [card_nsmul_eq_zero']⟩
+    by simp⟩
 
 variable (K : Type*) [Field K] [NumberField K]
 
@@ -280,7 +286,7 @@ private theorem finrank_unit_le (T : Set (HeightOneSpectrum (RingOfIntegers K)))
 private theorem isPrincipal_asIdeal_pow_classNumber (v : HeightOneSpectrum (RingOfIntegers K)) :
     (v.asIdeal ^ classNumber K : Ideal (RingOfIntegers K)).IsPrincipal := by
   have hv : v.asIdeal ∈ (Ideal (RingOfIntegers K))⁰ :=
-    mem_nonZeroDivisors_of_ne_zero (by simpa using v.ne_bot)
+    mem_nonZeroDivisors_of_ne_zero (v.ne_bot)
   have hpow : v.asIdeal ^ classNumber K ∈ (Ideal (RingOfIntegers K))⁰ := pow_mem hv _
   have h1 : ClassGroup.mk0 (⟨v.asIdeal ^ classNumber K, hpow⟩ : (Ideal (RingOfIntegers K))⁰)
       = 1 := by
@@ -303,7 +309,7 @@ private theorem exists_sUnitCountHom_eq_classNumber_smul_single
   have hg0 : g ≠ 0 := by
     rintro rfl
     have hpow0 : (v : HeightOneSpectrum (RingOfIntegers K)).asIdeal ^ classNumber K ≠ 0 :=
-      pow_ne_zero _ (by simpa using (v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
+      pow_ne_zero _ ((v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
     rw [hg] at hpow0
     simp at hpow0
   have hK0 : algebraMap (RingOfIntegers K) K g ≠ 0 := by
@@ -354,9 +360,9 @@ private theorem classNumber_smul_mem_range_sUnitCountHom
       = ∑ v : ↥T, y v • ((classNumber K : ℤ) • Pi.single v 1) := by
     funext w
     simp only [Pi.smul_apply, smul_eq_mul, Finset.sum_apply, Pi.single_apply, mul_ite,
-      mul_one, mul_zero]
+      mul_zero]
     rw [Finset.sum_ite_eq]
-    simp [Finset.mem_univ, mul_comm]
+    simp [mul_comm]
   rw [hsum]
   refine Submodule.sum_mem _ fun v _ => Submodule.smul_mem _ _ ?_
   obtain ⟨x, hx⟩ := exists_sUnitCountHom_eq_classNumber_smul_single K T v
@@ -378,11 +384,11 @@ private theorem finrank_unit_eq (T : Set (HeightOneSpectrum (RingOfIntegers K)))
         fun y => classNumber_smul_mem_range_sUnitCountHom K T y
     have hg_inj : Function.Injective g := fun a b hab => by
       have h := congrArg Subtype.val hab
-      simp only [g, LinearMap.codRestrict_apply, LinearMap.smul_apply, LinearMap.id_apply] at h
+      simp only [g, LinearMap.codRestrict_apply, LinearMap.smul_apply] at h
       ext w
       have hw : a w = b w ∨ (classNumber K : ℤ) = 0 := by
         have h' := congrFun h w
-        simp only [Pi.smul_apply, smul_eq_mul] at h'
+        simp only [Pi.smul_apply] at h'
         rcases mul_eq_mul_left_iff.mp h' with h'' | h''
         · exact Or.inl h''
         · exact Or.inr h''
@@ -426,7 +432,7 @@ private theorem lsmul_comp_equiv {N : Type*} [AddCommGroup N] [Module ℤ N] (e 
     (e : M →ₗ[ℤ] N) ∘ₗ LinearMap.lsmul ℤ M 2
       = LinearMap.lsmul ℤ N 2 ∘ₗ (e : M →ₗ[ℤ] N) := by
   ext x
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.lsmul_apply,
+  simp only [LinearMap.coe_comp, LinearMap.lsmul_apply,
     LinearEquiv.coe_coe]
   exact e.map_smul 2 x
 
@@ -456,7 +462,7 @@ private theorem card_quotient_twoSMul_pi (n : ℕ) :
   have hpi : twoSMul (Fin n → ℤ)
       = Submodule.pi Set.univ (fun _ : Fin n => span ℤ {(2 : ℤ)}) := by
     ext f
-    simp only [twoSMul, LinearMap.mem_range, Submodule.mem_pi, Set.mem_univ,
+    simp only [twoSMul, Submodule.mem_pi, Set.mem_univ,
       forall_const, mem_span_singleton]
     constructor
     · rintro ⟨g, rfl⟩ i
@@ -464,7 +470,7 @@ private theorem card_quotient_twoSMul_pi (n : ℕ) :
     · intro hf
       choose c hc using hf
       refine ⟨c, funext fun i => ?_⟩
-      simpa [smul_eq_mul, mul_comm] using hc i
+      simpa [mul_comm] using hc i
   rw [hpi]
   have e1 := Submodule.quotientPi (fun _ : Fin n => span ℤ {(2 : ℤ)})
   rw [Nat.card_congr e1.toEquiv, Nat.card_pi]
@@ -485,7 +491,7 @@ private theorem card_quotient_twoSMul_eq_card_torsionBy_of_finite
     Nat.card_congr (lsmul ℤ T 2).quotKerEquivRange.toEquiv
   have h4 : Nat.card (torsionBy ℤ T 2) = Nat.card (LinearMap.ker (lsmul ℤ T 2)) :=
     Nat.card_congr (Equiv.setCongr (by
-      ext x; simp [LinearMap.mem_ker]))
+      ext x; simp))
   have hrange_pos : 0 < Nat.card (LinearMap.range (lsmul ℤ T 2)) := Nat.card_pos
   rw [h3] at h2
   rw [mul_comm] at h2
@@ -521,7 +527,7 @@ private theorem twoSMul_prod (A B : Type*) [AddCommGroup A] [Module ℤ A]
     [AddCommGroup B] [Module ℤ B] :
     twoSMul (A × B) = (twoSMul A).prod (twoSMul B) := by
   ext x
-  simp only [twoSMul, LinearMap.mem_range, Submodule.mem_prod]
+  simp only [LinearMap.mem_range, Submodule.mem_prod]
   constructor
   · rintro ⟨y, rfl⟩
     exact ⟨⟨y.1, rfl⟩, ⟨y.2, rfl⟩⟩
@@ -583,7 +589,7 @@ private theorem card_quotient_twoSMul_eq_card_torsionBy_mul_pow
   obtain ⟨f, hf⟩ := Module.projective_lifting_property T.mkQ LinearMap.id T.mkQ_surjective
   have hfmk : ∀ y, T.mkQ (f y) = y := fun y => by
     have := congrArg (fun g : (M ⧸ T) →ₗ[ℤ] (M ⧸ T) => g y) hf
-    simpa using this
+    exact this
   have hmem : ∀ x : M, x - f (T.mkQ x) ∈ T := by
     intro x
     have : T.mkQ (x - f (T.mkQ x)) = 0 := by
@@ -599,7 +605,7 @@ private theorem card_quotient_twoSMul_eq_card_torsionBy_mul_pow
     ext x
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.add_apply,
       LinearMap.prod_apply, LinearMap.fst_apply, LinearMap.snd_apply,
-      Submodule.coe_subtype, LinearMap.id_coe, id_eq, φ, ψ, π, Function.prod,
+      Submodule.coe_subtype, id_eq, φ, ψ, π, Function.prod,
       LinearMap.codRestrict_apply, LinearMap.sub_apply]
     abel
   have hφψ : φ ∘ₗ ψ = LinearMap.id := by
@@ -676,8 +682,7 @@ variable {G : Type*} [CommGroup G]
 private theorem mem_powTwoRange_iff_additive (x : G) :
     x ∈ (powMonoidHom 2 : G →* G).range
       ↔ Additive.ofMul x ∈ twoSMul (Additive G) := by
-  simp only [MonoidHom.mem_range, powMonoidHom_apply, twoSMul, LinearMap.mem_range,
-    LinearMap.lsmul_apply]
+  simp only [MonoidHom.mem_range, powMonoidHom_apply, twoSMul, LinearMap.lsmul_apply]
   constructor
   · rintro ⟨y, rfl⟩
     refine ⟨Additive.ofMul y, ?_⟩
@@ -712,11 +717,11 @@ private theorem card_torsionBy_additive_eq_sq_roots :
   constructor
   · intro h
     have : Additive.toMul ((2 : ℤ) • a) = Additive.toMul (0 : Additive G) := by rw [h]
-    simpa [toMul_zsmul, zpow_ofNat] using this
+    simpa [zpow_ofNat] using this
   · intro h
     have : Additive.toMul ((2 : ℤ) • a) = (1 : G) := by
-      simpa [toMul_zsmul, zpow_ofNat] using h
-    exact Additive.toMul.injective (by simpa using this)
+      simpa [toMul_zsmul] using h
+    exact Additive.toMul.injective (this)
 
 private theorem card_quotient_powTwo_range [Module.Finite ℤ (Additive G)] :
     Nat.card (G ⧸ (powMonoidHom 2 : G →* G).range)
@@ -745,7 +750,7 @@ private theorem sq_eq_one_iff_val (x : ↥(S.unit K)) :
       have h2 : ((x : Kˣ) : K) ^ 2 = 1 := by
         have := congrArg (fun u : ↥(S.unit K) => ((u : Kˣ) : K)) h
         push_cast at this
-        simpa using this
+        exact this
       ring_nf
       linear_combination h2
     rcases mul_eq_zero.mp hx with h1 | h1
@@ -769,16 +774,16 @@ private theorem card_sq_roots_unit : Nat.card {x : ↥(S.unit K) // x ^ 2 = 1} =
     simp only at this
     norm_num at this
   · ext z
-    simp only [Set.mem_univ, iff_true, Set.mem_insert_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_univ, iff_true, Set.mem_insert_iff]
     rcases (sq_eq_one_iff_val S (z : ↥(S.unit K))).mp z.2 with h | h
     · left
       ext
       push_cast
-      simpa using h
+      exact h
     · right
       ext
       push_cast
-      simpa using h
+      exact h
 
 end SqRoots
 p2m_reactivate "P2MW.S_LanglandsTunnell_P2_Artin_normRaySubgroup_index_eq_of_anchors.M4aHerbrand"
@@ -1045,7 +1050,7 @@ private theorem isAdjuster_principal_self (𝔣 : Ideal (𝓞 K)) (α : Kˣ) :
     IsAdjuster K 𝔣 (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α := by
   refine ⟨fun v _ => ?_, fun τ => ?_⟩
   · have h1 : adjFinV K (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α v = 1 := by
-      unfold adjFinV; simp only [mul_inv_cancel, Units.val_one]
+      unfold adjFinV; simp only [mul_inv_cancel]
       exact fad_one_apply K v
     show Valued.v (adjFinV K _ α v) = 1 ∧ Valued.v (adjFinV K _ α v - 1) ≤ _
     rw [h1]
@@ -1061,7 +1066,7 @@ private theorem adjFinV_ratio (u : (AdeleRing (𝓞 K) K)ˣ) (α α' : Kˣ) (v :
     ((x : FiniteAdeleRing (𝓞 K) K) : FiniteAdeleRing (𝓞 K) K) v)
     (congrArg (projFin K) (adj_adele_ratio K u α α'))
   rw [map_mul, map_inv, projFin_principal] at hkey
-  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply, projFin_val] at hkey
+  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply] at hkey
   rw [show ((FiniteAdeleRing.unitEmbedding (𝓞 K) K (α * α'⁻¹) : (FiniteAdeleRing (𝓞 K) K)ˣ) :
       FiniteAdeleRing (𝓞 K) K) v = (((α * α'⁻¹ : Kˣ) : K) : v.adicCompletion K) from by
     rw [FiniteAdeleRing.unitEmbedding_apply]; exact FiniteAdeleRing.algebraMap_apply ..] at hkey
@@ -1355,7 +1360,7 @@ private theorem denseRange_algebraMap_pi_mixedAbs (S : Finset (HeightOneSpectrum
     by_cases hw : u = w
     · rw [← hw, Pi.single_eq_same]
       have : mixedAbs K S u (a u)⁻¹ < 1 := by
-        simpa [← inv_pow, inv_lt_one_iff₀] using .inr (hx u).1
+        simpa [inv_lt_one_iff₀] using .inr (hx u).1
       simpa using (WithAbs.tendsto_one_div_one_add_pow_nhds_one this).mul_const (z u)
     · rw [Pi.single_eq_of_ne (M := fun i ↦ WithAbs (mixedAbs K S i)) hw (z w)]
       have haw0 : a w ≠ 0 := fun ha => by
@@ -1463,8 +1468,7 @@ private theorem cong_of_completion_close {v : HeightOneSpectrum (𝓞 K)} {α : 
   · have hfac : U * αv⁻¹ - 1 = (U - αv) * αv⁻¹ := by
       field_simp
     rw [hfac, norm_mul, norm_inv, hαeq, norm_sub_rev]
-    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := by
-          exact mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
+    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
       _ = δ := by field_simp
 
 private theorem adjCompEq (u : (AdeleRing (𝓞 K) K)ˣ) (α : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
@@ -1600,7 +1604,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hstep : ‖FinitePlace.embedding v α - fadComp K u v‖
         < ‖fadComp K u v‖ * ‖FinitePlace.embedding v (γ : K)‖ := by
       have hα_fin := hα_at (Sum.inr ⟨v, hvS⟩)
-      simp only [hz, Sum.elim_inr, NumberField.mixedAbs] at hα_fin
+      simp only [Sum.elim_inr, NumberField.mixedAbs] at hα_fin
 
       have h1 : ‖FinitePlace.embedding v α - FinitePlace.embedding v (tv v hvS)‖ < r := by
         rw [← map_sub]; exact hα_fin
@@ -1634,7 +1638,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hclose : (placeOf K τ) (α - archTgt (placeOf K τ)) < (placeOf K τ) (archTgt (placeOf K τ)) := by
       rw [habs_tgt]
       have := hα_at (Sum.inl (placeOf K τ))
-      simp only [hz, Sum.elim_inl, NumberField.mixedAbs] at this
+      simp only [Sum.elim_inl, NumberField.mixedAbs] at this
       exact this.trans hr1
     have hsign_iff := sign_eq_of_withAbs_dist_lt K τ α (archTgt (placeOf K τ))
       (harchTgt_ne _) hclose
@@ -2226,7 +2230,7 @@ private theorem intNorm_sub_one_mem_of_sub_one_mem (𝔠 : Ideal (𝓞 k)) (y : 
     have h1 : embO σ (y - 1) ∈ (𝔠.map (algebraMap (𝓞 k) (𝓞 E))).map (embO σ) :=
       Ideal.mem_map_of_mem (embO σ) hy
     rw [Ideal.map_map, embO_comp σ] at h1
-    simpa [map_sub] using h1
+    simpa using h1
   have hPsub : (∏ σ : E →ₐ[k] AlgebraicClosure k, embO σ y) - 1
       ∈ 𝔠.map (algebraMap (𝓞 k) (𝓞 (NCl k E))) :=
     prod_sub_one_mem _ _ _ fun σ _ => hmem σ
@@ -2304,7 +2308,7 @@ private theorem intNorm_totPos_of_totPos (y : 𝓞 E) (hy0 : y ≠ 0)
       rw [NumberField.ComplexEmbedding.isReal_iff]
       ext x
       have h1 := congrArg (fun ψ : E →ₐ[k] ℂ => ψ x) heq
-      simpa [NumberField.ComplexEmbedding.conjugate_coe_eq, hconjA_apply] using h1
+      simpa [hconjA_apply] using h1
     have hτpos := hpos hreal.embedding
     have hval : σ yE = ((hreal.embedding yE : ℝ) : ℂ) := (hreal.coe_embedding_apply yE).symm
     rw [hval, Complex.norm_real, Real.norm_of_nonneg hτpos.le]
@@ -2376,7 +2380,7 @@ private theorem fNC2_eq_mk_gcop (𝔠 : Ideal (𝓞 k)) (w : HeightOneSpectrum (
   classical
   unfold fNC2 gcopNC2
   split
-  · simp only [primeClass, ← map_pow]; rfl
+  · simp only [primeClass]; rfl
   · rw [map_one]
 
 private theorem coe_raySymbol_gcop_eq_fracRelNormUnit {𝔠 : Ideal (𝓞 k)} (α : 𝓞 E) (hα0 : α ≠ 0)
@@ -2536,7 +2540,7 @@ private theorem fracRelNormUnit_toPrincipalIdeal (α : Eˣ) :
   congr 1 <;>
     · rw [← toPrincipalIdeal_algebraMap k]
       exact congrArg _ (Units.ext (by
-        simp only [Units.coe_map, Units.val_mk0]
+        simp only [Units.coe_map]
         exact Algebra.algebraMap_intNorm (K := k) (L := E) _))
 
 private theorem ideleContentHom_comp_ideleNorm (𝔠 : Ideal (𝓞 k)) (h𝔠 : 𝔠 ≠ ⊥)
@@ -2751,7 +2755,7 @@ private theorem isUnit_mulSingle (x : v.adicCompletion K) (hx : x ≠ 0) [Decida
     · rw [Pi.mulSingle_eq_of_ne h]; exact one_ne_zero
   · filter_upwards [show ({v}ᶜ : Set (HeightOneSpectrum (𝓞 K))) ∈ Filter.cofinite by simp] with w hw
     show Valued.v (Pi.mulSingle (M := fun w : HeightOneSpectrum (𝓞 K) => w.adicCompletion K) v x w) = 1
-    rw [Pi.mulSingle_eq_of_ne (by simpa using hw), map_one]
+    rw [Pi.mulSingle_eq_of_ne (hw), map_one]
 
 open scoped Classical in
 

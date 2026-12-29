@@ -1,26 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_CharacterLatticePairings
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_pullbackHom_inv_comp_pullbackHom_hom_of_iso
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_equiv_forall_toricLift_comp_eq_of_iso_of_representsRelSubPic_of_abelianScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_CharacterLatticePairings
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_pullbackHom_inv_comp_pullbackHom_hom_of_iso
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_equiv_forall_toricLift_comp_eq_of_iso_of_representsRelSubPic_of_abelianScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_addEquiv_galois_map_toricPts_eq_map_finPts_eq_of_representsRelSubPic_of_ptsLaw_of_abelianScheme
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -293,7 +291,7 @@ theorem sigmaA_eq : Λ.σA = Λ'.σA := by
     ext x
 
     have := congrArg (fun f : CommRingCat.of (baseRing p) ⟶ CommRingCat.of (AlgebraicClosure ℚ) => f.hom x) (e1.trans e2.symm)
-    simpa using this
+    exact this
   rw [← hχ, ← hχ', hχχ']
 
 theorem extendsToPlace_iff (x : JH M H) :
@@ -324,7 +322,7 @@ theorem finPts_map (m : ℕ) :
   rw [AddMonoidHom.map_closure]
   congr 1
   ext y
-  simp only [Set.mem_setOf_eq, Set.mem_image, AddMonoidHom.coe_coe, AddEquiv.coe_toAddMonoidHom]
+  simp only [Set.mem_setOf_eq, Set.mem_image, AddMonoidHom.coe_coe]
   constructor
   · rintro ⟨hy, hext⟩
     refine ⟨e.symm y, ⟨?_, ?_⟩, by simp⟩
@@ -374,7 +372,7 @@ theorem toricPts_map (m : ℕ) (hm : 0 < m) :
   rw [dif_pos hm, dif_pos hm, AddMonoidHom.map_closure]
   congr 1
   ext y
-  simp only [Set.mem_range, Set.mem_image, AddMonoidHom.coe_coe, AddEquiv.coe_toAddMonoidHom]
+  simp only [Set.mem_image, AddMonoidHom.coe_coe, AddEquiv.coe_toAddMonoidHom]
   constructor
   · rintro ⟨χ', rfl⟩
     exact ⟨O.toricPoint m hm (a.symm χ'), ⟨a.symm χ', rfl⟩, by rw [ha, Equiv.apply_symm_apply]⟩

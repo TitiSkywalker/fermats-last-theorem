@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_IgusaScheme_exists_isPullback_twoChartIntegralModel_int_and_iso_pullback_and_iotaFin_comp_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_IgusaScheme_exists_isPullback_twoChartIntegralModel_int_and_iso_pullback_and_iotaFin_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

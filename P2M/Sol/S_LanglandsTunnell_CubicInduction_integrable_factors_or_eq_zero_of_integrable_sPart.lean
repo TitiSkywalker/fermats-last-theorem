@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
-import Theorems.Thm_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
-import Theorems.Thm_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
+public import Theorems.Thm_NumberField_Idele_lintegral_mul_prod_ord_sPartMeasure_eq_lintegral_sPartMeasure_empty_mul_prod_tsum
+public import Theorems.Thm_NumberField_Idele_measurePreserving_mul_right_sPartMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integrable_factors_or_eq_zero_of_integrable_sPart
 
 set_option autoImplicit false
@@ -17,15 +22,15 @@ private theorem ae_zero_left_or_right_of_mul_ae_zero {X Y : Type*} [MeasurableSp
     g =ᵐ[μ] 0 ∨ h =ᵐ[ν] 0 := by
   have H' : (μ.prod ν) {p : X × Y | ¬ g p.1 * h p.2 = 0} = 0 := by
     have := ae_iff.mp H
-    simpa using this
+    exact this
   have hrect : (μ.prod ν) ({x | ¬ g x = 0} ×ˢ {y | ¬ h y = 0}) = 0 := by
     refine measure_mono_null ?_ H'
     rintro ⟨x, y⟩ ⟨hx, hy⟩
     exact mul_ne_zero hx hy
   rw [Measure.prod_prod, mul_eq_zero] at hrect
   rcases hrect with hx | hy
-  · exact Or.inl (ae_iff.mpr (by simpa using hx))
-  · exact Or.inr (ae_iff.mpr (by simpa using hy))
+  · exact Or.inl (ae_iff.mpr (hx))
+  · exact Or.inr (ae_iff.mpr (hy))
 
 private theorem integrable_mul_prod_or_ae_zero_left_or_right {X Y : Type*} [MeasurableSpace X]
     [MeasurableSpace Y] (μ : Measure X) (ν : Measure Y) [SFinite μ] [SFinite ν]
@@ -71,7 +76,7 @@ private theorem integrable_mul_prod_or_ae_zero_left_or_right {X Y : Type*} [Meas
     refine ae_iff.mpr ?_
     convert h0 using 2
     ext y
-    simp [Function.mem_support]
+    simp
   have H2' : Integrable (fun x => ‖g x‖ * ∫ y, ‖h y‖ ∂ν) μ := by
     refine H2.congr (Filter.Eventually.of_forall fun x => ?_)
     simp only [norm_mul, integral_const_mul]
@@ -206,7 +211,7 @@ private theorem glueAt_eq_piecewise (T : Finset (HeightOneSpectrum (𝓞 ℚ))) 
       (fun p => Idele.partAt ℚ T p.1) (fun p => Idele.partAt ℚ T p.1 * ideleAt v (unitOf v p.2)) := by
   funext p
   by_cases hx : p.2 = 0
-  · simp [glueAt, Set.piecewise, hx]
+  · simp [glueAt, hx]
   · simp [glueAt, Set.piecewise, unitOf, hx]
 
 attribute [local instance] NumberField.Idele.ideleBorel NumberField.AdelicHaar.adeleBorel in
@@ -788,8 +793,7 @@ private theorem mem_unitIdelesOutside_iff_and_valued_eq_one (T S : Finset (Heigh
     a ∈ NumberField.AdeleRing.unitIdelesOutside (𝓞 ℚ) ℚ (↑T : Set (HeightOneSpectrum (𝓞 ℚ))) ↔
       a ∈ NumberField.AdeleRing.unitIdelesOutside (𝓞 ℚ) ℚ (↑S : Set (HeightOneSpectrum (𝓞 ℚ))) ∧
         Valued.v ((a : AdeleRing (𝓞 ℚ) ℚ).2 v) = 1 := by
-  simp only [NumberField.AdeleRing.mem_unitIdelesOutside_iff, FiniteAdeleRing.mem_unitIdelesOutside_iff,
-    Finset.mem_coe]
+  simp only [NumberField.AdeleRing.mem_unitIdelesOutside_iff, FiniteAdeleRing.mem_unitIdelesOutside_iff]
 
   have hval : ((Units.map (RingHom.snd (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).toMonoidHom a :
       (FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : FiniteAdeleRing (𝓞 ℚ) ℚ) = (a : AdeleRing (𝓞 ℚ) ℚ).2 := rfl
@@ -988,7 +992,7 @@ private theorem sliceMeasure_setOf_valued_eq_one (T S : Finset (HeightOneSpectru
     Measure.restrict_apply (hA.preimage (Idele.measurable_partAt ℚ T))]
   congr 1
   ext a
-  simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq, SetLike.mem_coe,
+  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, SetLike.mem_coe,
     mem_unitIdelesOutside_iff_and_valued_eq_one T S hv hS a]
   tauto
 
@@ -1066,7 +1070,7 @@ private theorem prod_sPartMeasure_mulMeasure_eq_smul_map (T S : Finset (HeightOn
       sliceMeasure_apply T S v A hB, Set.mk_preimage_prod]
     congr 1
     ext a
-    simp only [Set.mem_inter_iff, Set.mem_preimage]
+    simp only [Set.mem_inter_iff]
     tauto
   have hslice := eq_smul_of_forall_preimage_mul_eq v (sliceMeasure T S v A) μv (sliceMeasure_singleton_zero T S v A)
     (mulMeasure_singleton_zero v) (fun u B' hB' => sliceMeasure_preimage_mul_left T S hv hS A u hB')

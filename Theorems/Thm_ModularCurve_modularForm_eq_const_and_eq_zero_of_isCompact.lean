@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import P2M.Util
-import P2M.Sol.S_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_modularForm_eq_const_and_eq_zero_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

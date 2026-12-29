@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_exists_tree_cotree
 
 open AlgebraicCurve
@@ -444,7 +448,7 @@ private lemma bd_cellBdryChain (hvert : Function.Injective 𝒟.vert) :
           simp only [Fin.val_succ, Fin.val_last]; omega)
         rw [h0, hl, (𝒟.cell C).R.hφ0, (𝒟.cell C).R.hφN,
           show (2 * π : ℝ) = 0 + 2 * π from by ring, cell_bdry_periodic]
-    simp only [heV_def, hsV_def]
+    simp only [heV_def]
     rw [← h1, ← h2, hb]
   rw [hbd_eq]
   simp_rw [hcorner, Finset.sum_sub_distrib]
@@ -502,7 +506,7 @@ private lemma cellBdryChain_eq (C : 𝒟.ιC) (e : 𝒟.ιE) :
     obtain ⟨e', σ⟩ := 𝒟.side C k
     by_cases he' : e' = e <;> rcases σ <;>
       simp only [he', if_true, if_false, Prod.mk.injEq, and_true, and_false,
-        mul_one, mul_zero, sub_zero, zero_sub, reduceCtorEq, sub_self]
+        mul_one, mul_zero, sub_zero, zero_sub, reduceCtorEq]
   simp_rw [hrw, Finset.sum_sub_distrib, sum_side_indicator]
 
 private lemma Γconn (hvert : Function.Injective 𝒟.vert)
@@ -537,7 +541,7 @@ private lemma Γconn (hvert : Function.Injective 𝒟.vert)
       rw [← h1, ← h2, hb]
     have hsVk : sV C k = if (𝒟.side C k).2 then (𝒟.ends (𝒟.side C k).1).1
         else (𝒟.ends (𝒟.side C k).1).2 := rfl
-    simp only [hdΓ, tlΓ]
+    simp only [tlΓ]
     by_cases hσ : (𝒟.side C k).2
     · rw [show sV C k = (𝒟.ends (𝒟.side C k).1).1 from hsVk.trans (if_pos hσ),
         show sV C (nxt k) = (𝒟.ends (𝒟.side C k).1).2 from heV.trans (if_pos hσ)]
@@ -615,8 +619,7 @@ private lemma Γconn (hvert : Function.Injective 𝒟.vert)
     · set p := Function.surjInv 𝒟.side_bij.surjective (e, false)
       have hp := Function.surjInv_eq 𝒟.side_bij.surjective (e, false)
       refine ⟨p.1, p.2, ?_⟩
-      simp only [sV, show (𝒟.side p.1 p.2) = (e, false) from hp,
-        if_neg (by simp : ¬ (false = true))]
+      simp only [sV, show (𝒟.side p.1 p.2) = (e, false) from hp]
       exact hhd
 
   intro u v

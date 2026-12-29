@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_qExpansion_comp_smul_coeff_eq_and_eq_apply_of_gamma_invariant
-import Theorems.Thm_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_qExpansion_comp_smul_coeff_eq_and_eq_apply_of_gamma_invariant
+public import Theorems.Thm_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpansion_comp_smul_coeff_eq_and_comp_mul_smul_coeff_eq_apply_of_gamma1_mul
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N : ℕ) [NeZero N]
@@ -125,7 +130,7 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
   have hNpos : 0 < N := NeZero.pos N
   have hsum : ∀ τ : ℍ, HasSum (fun m => c m • Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ m) (g τ) := by
     intro τ
-    have h1 := hasSum_qExpansion hhpos (by simpa using hper) hg hbd τ
+    have h1 := hasSum_qExpansion hhpos (hper) hg hbd τ
     have hinj : Function.Injective fun m : ℕ => N * m := mul_right_injective₀ hNpos.ne'
     have hsupp : ∀ x ∉ Set.range (fun m : ℕ => N * m),
         (fun m => c m • Periodic.qParam ((N * h : ℕ) : ℝ) τ ^ m) x = 0 := by
@@ -139,7 +144,7 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
     simp only [comp_apply, hc, dvd_mul_right, ↓reduceIte, Nat.mul_div_cancel_left _ hNpos]
     rw [qParam_eq_pow_mul N h τ, ← pow_mul]
   rw [← qExpansion_coeff_unique' (natCast_pos (N * h)) (analyticAt_cuspFunction_zero (natCast_pos (N * h))
-    (by simpa using hperN) hg hbd) hsum n]
+    (hperN) hg hbd) hsum n]
 
 end Width
 
@@ -305,7 +310,7 @@ theorem exists_T_zpow_congr (M p : ℕ) [NeZero M] [hp : Fact p.Prime] (hpM : ¬
     have heM' : ((e₀ : ℕ) : ZMod M) = eM := by exact_mod_cast heM
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hcM, hvM, huM, hwM, hsM, heM', eM] <;> ring
+      simp [Matrix.mul_apply, hcM, hvM, huM, hwM, hsM, heM', eM] <;> ring
   ·
     rw [hmapmul, hmapmul, hDcast, hcoeγ']
     have hγp' : (γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.cast : ℤ → ZMod p) = !![(a : ZMod p), (b : ZMod p); (c : ZMod p), 0] := by
@@ -332,7 +337,7 @@ theorem exists_T_zpow_congr (M p : ℕ) [NeZero M] [hp : Fact p.Prime] (hpM : ¬
     have hep' : ((e₀ : ℕ) : ZMod p) = ep := by exact_mod_cast hep
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hdp, hvp, hup, hep', ep] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, hdp, hvp, hup, hep'] <;>
       first
         | ring1
         | linear_combination (↑c : ZMod p) * hsw
@@ -463,7 +468,7 @@ theorem ringHom_ext_on_kC (M p : ℕ) [NeZero M] [hp : Fact p.Prime] (s b : ℕ)
     have hζp := isPrimitiveRoot_zeta p
     rw [← pow_mod_orderOf (zeta p) s, ← pow_mod_orderOf (zeta p) b, ← hζp.eq_orderOf, (hsb : s % p = b % p)]
   have := congrArg (fun f : ↥(kC p) →ₐ[ℚ] ℂ => f ⟨z, hz⟩) key
-  simp [incl] at this
+  simp at this
   exact this
 
 end Cyclo
@@ -514,7 +519,7 @@ theorem main (M p : ℕ) [NeZero M] [hp : Fact p.Prime] (hpM : ¬ p ∣ M) (m : 
     periodic_of_T_invariant fun τ => hinv _ (by simpa using T_pow_mem_Gamma1 (M * p) 1) τ
   have hper1 : Periodic ((G * Δ ^ m) ∘ ofComplex) 1 := periodic_mul hperG (periodic_pow periodic_disc_one m)
   have hmd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (G * Δ ^ m) := hG.mul (mdifferentiable_disc.pow m)
-  have hbd1 : IsBoundedAtImInfty (G * Δ ^ m) := by simpa [cw_one, cw] using hbd 1
+  have hbd1 : IsBoundedAtImInfty (G * Δ ^ m) := by simpa [cw_one] using hbd 1
   have hratN : ∀ n, ∃ r : ℚ, (qExpansion ((M * p : ℕ) : ℝ) (G * Δ ^ m)).coeff n = (r : ℂ) :=
     qExpansion_widthN_rat (M * p) hmd hper1 hbd1 hrat
 
@@ -543,7 +548,7 @@ theorem main (M p : ℕ) [NeZero M] [hp : Fact p.Prime] (hpM : ¬ p ∣ M) (m : 
     have hv : ((δ 1 0 : ℤ) : ZMod M) = 0 :=
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ M).mpr ((Int.natCast_dvd_natCast.mpr (dvd_mul_right M p)).trans
         ((ZMod.intCast_zmod_eq_zero_iff_dvd _ (M * p)).mp hvN))
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hc, hv]
+    simp [Matrix.mul_apply, hc, hv]
 
   have hperγ : ∀ {α : SL(2, ℤ)}, α ∈ Gamma0 M → Periodic ((cw G α * Δ ^ m) ∘ ofComplex) p := by
     intro α hα

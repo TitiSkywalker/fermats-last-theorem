@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_trace_eq_of_isPullback_of_comp_eq
 
 set_option autoImplicit false
@@ -130,8 +136,7 @@ theorem tangentScale_tangentBase (k : Type u) [Field k] (s : Ω →+* k) (c : k)
       CommRingCat.ofHom ((algebraMap k (DualNumber k)).comp s) := by
     apply CommRingCat.hom_ext
     refine RingHom.ext fun r => ?_
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply,
-      AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact AlgHom.commutes _ _
   rw [tangentScale, tangentBase, ← Spec.map_comp, h]
 

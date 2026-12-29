@@ -1,14 +1,17 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
-import Theorems.Thm_AutomorphicForm_localHaar_setOf_unipotentGL2_mul_eq_relIndex_and_setIntegral_weight_eq_of_norm_eq_inv
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
-import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_includeRight_mul_mem_of_sigmaTensor_mul_inv_mem_adicCompletion
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
+public import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
+public import Theorems.Thm_AutomorphicForm_localHaar_setOf_unipotentGL2_mul_eq_relIndex_and_setIntegral_weight_eq_of_norm_eq_inv
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
+public import Theorems.Thm_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_includeRight_mul_mem_of_sigmaTensor_mul_inv_mem_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_torusSection_forall_normString_diagUnits2_eq
 
@@ -186,7 +189,7 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
     apply Units.ext
     simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h01, h10, mul_comm]
 
 theorem centralizer_entries {a b : Kvˣ} (hab : a ≠ b) (t : localCentralizer K v (diagUnits2 a b)) :
     ((t : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv) 0 1 = 0 ∧
@@ -235,8 +238,8 @@ theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖(a : Kv)‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖(b : Kv)‖ ≤ 1 := by simpa using h1 1 1
+    have ha : ‖(a : Kv)‖ ≤ 1 := h1 0 0
+    have hb : ‖(b : Kv)‖ ≤ 1 := h1 1 1
     have hy : ‖(a : Kv) - b‖ * ‖y‖ ≤ 1 := by simpa using h1 0 1
     have ha1 : ‖(a : Kv)‖ = 1 := by
       by_contra hne
@@ -245,10 +248,10 @@ theorem unipotent_conj_mem_iff (a b : Kvˣ) (y : Kv) :
   · rintro ⟨ha, hb, hy⟩
     refine ⟨fun i j => ?_, by rw [ha, hb, one_mul]⟩
     fin_cases i <;> fin_cases j
-    · simpa using ha.le
+    · exact ha.le
     · simpa using hy
     · simp
-    · simpa using hb.le
+    · exact hb.le
 
 end Algebra
 
@@ -312,7 +315,7 @@ attribute [local instance] AutomorphicForm.localGLBorel AutomorphicForm.borelSpa
 private theorem _root_.P2mUnitWeightK.diagUnits2_mul_diagUnits2 (s₁ s₂ t₁ t₂ : Kvˣ) :
     diagUnits2 s₁ s₂ * diagUnits2 t₁ t₂ = (diagUnits2 (s₁ * t₁) (s₂ * t₂) : GL (Fin 2) Kv) := by
   apply Units.ext
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  simp only [Units.val_mul]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 p2m_export "P2mUnitWeightK" "diagUnits2_mul_diagUnits2"
@@ -514,9 +517,9 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖A‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖D‖ ≤ 1 := by simpa using h1 1 1
-    have hy : ‖B‖ ≤ 1 := by simpa using h1 0 1
+    have ha : ‖A‖ ≤ 1 := h1 0 0
+    have hb : ‖D‖ ≤ 1 := h1 1 1
+    have hy : ‖B‖ ≤ 1 := h1 0 1
     have ha1 : ‖A‖ = 1 := by
       by_contra hne
       exact (mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (lt_of_le_of_ne ha hne) hb).ne h2
@@ -524,10 +527,10 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
   · rintro ⟨ha, hb, hy⟩
     refine ⟨fun i j => ?_, by rw [ha, hb, one_mul]⟩
     fin_cases i <;> fin_cases j
-    · simpa using ha.le
-    · simpa using hy
+    · exact ha.le
+    · exact hy
     · simp
-    · simpa using hb.le
+    · exact hb.le
 
 theorem diagUnits2_mem_iff (t₁ t₂ : Kvˣ) :
     diagUnits2 t₁ t₂ ∈ localIntegralSet K v ↔ ‖(t₁ : Kv)‖ = 1 ∧ ‖(t₂ : Kv)‖ = 1 := by
@@ -580,7 +583,7 @@ p2m_export "P2mInertUnitE2" "diagUnits2_mem_centralizer"
 theorem diagUnits2_mul_diagUnits2 (s₁ s₂ t₁ t₂ : Kvˣ) :
     diagUnits2 s₁ s₂ * diagUnits2 t₁ t₂ = (diagUnits2 (s₁ * t₁) (s₂ * t₂) : GL (Fin 2) Kv) := by
   apply Units.ext
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  simp only [Units.val_mul]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem diagUnits2_inv (t₁ t₂ : Kvˣ) : (diagUnits2 t₁ t₂ : GL (Fin 2) Kv)⁻¹ = diagUnits2 t₁⁻¹ t₂⁻¹ := by
@@ -990,7 +993,7 @@ theorem map_cw_toTensorGL (w : v.Extension (𝓞 L)) (g : GL (Fin 2) Kv) :
       Matrix.GeneralLinearGroup.map (algebraMap Kv (w.1.adicCompletion L)) g := by
   apply Units.ext
   ext i j
-  simp only [toTensorGL, Matrix.GeneralLinearGroup.val_map_apply, Matrix.map_apply, RingHom.coe_comp,
+  simp only [Matrix.GeneralLinearGroup.val_map_apply, Matrix.map_apply, RingHom.coe_comp,
     Function.comp_apply, Pi.evalRingHom_apply]
   show HeightOneSpectrum.adicCompletion.baseChange K L (𝓞 L) v
       ((Algebra.TensorProduct.includeRight : Kv →ₐ[K] EE).toRingHom ((g : Matrix (Fin 2) (Fin 2) Kv) i j)) w = _
@@ -1008,11 +1011,11 @@ theorem toTensorGL_diag_mem_iff (e₁ e₂ : Kvˣ) :
   · intro h
     have h0 := h w₀
     rw [map_cw_toTensorGL, P2mInertUnitE2.map_diagUnits2, P2mInertUnitE2.diagUnits2_mem_iff] at h0
-    simp only [Units.coe_map, MonoidHom.coe_coe] at h0
+    simp only [Units.coe_map] at h0
     exact ⟨(norm_algebraMap_eq_one_iff K L v w₀ _).1 h0.1, (norm_algebraMap_eq_one_iff K L v w₀ _).1 h0.2⟩
   · rintro ⟨h1, h2⟩ w
     rw [map_cw_toTensorGL, P2mInertUnitE2.map_diagUnits2, P2mInertUnitE2.diagUnits2_mem_iff]
-    simp only [Units.coe_map, MonoidHom.coe_coe]
+    simp only [Units.coe_map]
     exact ⟨(norm_algebraMap_eq_one_iff K L v w _).2 h1, (norm_algebraMap_eq_one_iff K L v w _).2 h2⟩
 
 theorem section_property
@@ -1125,7 +1128,7 @@ theorem isCompact_annulus (r₁ r₂ : ℝ) :
       (r₂⁻¹ ≤ ‖((d⁻¹ : Kvˣ) : Kv)‖ ∧ ‖((d⁻¹ : Kvˣ) : Kv)‖ ≤ r₁⁻¹)} =
       Units.embedProduct Kv ⁻¹' ({x : Kv | r₁ ≤ ‖x‖ ∧ ‖x‖ ≤ r₂} ×ˢ (MulOpposite.op '' {x : Kv | r₂⁻¹ ≤ ‖x‖ ∧ ‖x‖ ≤ r₁⁻¹})) := by
     ext d
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+    simp only [Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, ⟨_, h2, rfl⟩⟩
     · rintro ⟨h1, ⟨y, hy, hy'⟩⟩

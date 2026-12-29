@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_commute_iff_exists_eq_smul_one_add_smul
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_casimir_mul_mem_range_intCast_and_exists_casimir_mul_ne_zero
 
 set_option autoImplicit false

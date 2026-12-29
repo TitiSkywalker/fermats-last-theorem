@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_absNorm_mul_measure_image_integralFiniteAdeles
 
 set_option autoImplicit false
@@ -116,9 +122,9 @@ theorem sub_mem_span_of_sub_mem_dBox {d a a' : 𝓞 F} (hd : d ≠ 0)
   have hb' : (b : F) = y := hb
   show ((b * d : 𝓞 F) : F) = ((a - a' : 𝓞 F) : F)
   have e1 : ((b * d : 𝓞 F) : F) = (b : F) * (d : F) := by
-    simp only [RingOfIntegers.coe_eq_algebraMap, map_mul]
+    simp only [map_mul]
   have e2 : ((a - a' : 𝓞 F) : F) = (a : F) - (a' : F) := by
-    simp only [RingOfIntegers.coe_eq_algebraMap, map_sub]
+    simp only [map_sub]
   rw [e1, e2, hb', hy, mul_comm, ← mul_assoc, mul_inv_cancel₀ hd', one_mul]
 
 end LatIdx
@@ -177,7 +183,7 @@ theorem main [MeasurableSpace (FiniteAdeleRing (𝓞 F) F)] [BorelSpace (FiniteA
             - algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F) * algebraMap F (FiniteAdeleRing (𝓞 F) F) (b : F) := by
         have e : ((r (Ideal.Quotient.mk I a) : 𝓞 F) : F) = (a : F) + (d : F) * (b : F) := by
           have hb2 : (r (Ideal.Quotient.mk I a) : 𝓞 F) = a + d * b := by rw [mul_comm, hb]; abel
-          rw [hb2]; simp only [RingOfIntegers.coe_eq_algebraMap, map_add, map_mul]
+          rw [hb2]; simp only [map_add, map_mul]
         rw [e, map_add, map_mul]
         abel
       rw [this]

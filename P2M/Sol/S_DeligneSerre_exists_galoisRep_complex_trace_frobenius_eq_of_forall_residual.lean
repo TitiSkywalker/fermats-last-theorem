@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_Representation_exists_monoidHom_complex_charpoly_map_eq_of_not_dvd_natCard
-import Theorems.Thm_GaloisRep_exists_conj_eq_of_charpoly_frobenius_eq_of_galoisFactorsThroughFiniteLevel
-import Theorems.Thm_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_Representation_exists_monoidHom_complex_charpoly_map_eq_of_not_dvd_natCard
+public import Theorems.Thm_GaloisRep_exists_conj_eq_of_charpoly_frobenius_eq_of_galoisFactorsThroughFiniteLevel
+public import Theorems.Thm_CommRing_infinite_setOf_prime_nonempty_ringHom_zmod_of_moduleFinite_int
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_exists_galoisRep_complex_trace_frobenius_eq_of_forall_residual
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec BrauerNesbitt.actionEndoHom_apply BrauerNesbitt.actionTrace_apply BrauerNesbitt.actionEndo_apply
@@ -29,7 +34,7 @@ theorem finite_range_of_factorsThroughFiniteLevel {M : Type} [Group M] (ρ : Γ�
     have hfix : ∀ x ∈ L, (τ⁻¹ * σ) x = x := by
       intro x hx
       have hx' := congrArg (fun φ : L →ₐ[ℚ] AlgebraicClosure ℚ => φ ⟨x, hx⟩) h
-      simp only [F, AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
+      simp only [F, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
       change σ x = τ x at hx'
       rw [AlgEquiv.mul_apply, hx']
       exact τ.symm_apply_apply x
@@ -128,7 +133,7 @@ theorem exists_trace_eq_add_of_pow_eq_one {A : Matrix (Fin 2) (Fin 2) ℂ} {n : 
 theorem coeff_quadratic {S : Type*} [CommRing S] (u v : S) :
     (X ^ 2 - C u * X + C v : S[X]).coeff 1 = -u ∧ (X ^ 2 - C u * X + C v : S[X]).coeff 0 = v := by
   constructor
-  · simp [coeff_X_pow, coeff_X, coeff_C]
+  · simp [coeff_X, coeff_C]
   · simp [coeff_X_pow, coeff_C]
 
 theorem exists_lift_at

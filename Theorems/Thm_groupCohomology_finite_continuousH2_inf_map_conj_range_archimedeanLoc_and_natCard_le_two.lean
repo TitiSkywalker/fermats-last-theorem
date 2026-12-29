@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_GroupCohomology_ContinuousH2
-import P2M.Util
-import P2M.Sol.S_groupCohomology_finite_continuousH2_inf_map_conj_range_archimedeanLoc_and_natCard_le_two
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_finite_continuousH2_inf_map_conj_range_archimedeanLoc_and_natCard_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory groupCohomology ExtCitation

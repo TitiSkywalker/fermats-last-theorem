@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_eventually_forall_exists_smul_mem_of_meromorphicOrderAt_pos
 
 noncomputable section
@@ -21,7 +27,7 @@ theorem num_mul_denom_sub (γ : SL(2, ℤ)) (z w : ℂ) :
   have h' := det_entries γ
   simp only [num, denom, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
     Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
-    Int.coe_castRingHom, Complex.ofReal_intCast]
+    Int.coe_castRingHom]
   linear_combination (z - w) * h'
 
 theorem denom_eq (γ : SL(2, ℤ)) (z : ℂ) :

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp
 
 noncomputable section
@@ -274,7 +279,7 @@ theorem jChar_injective (τ : ℍ) : Function.Injective (jChar (N := N) τ) := b
   intro γ hγ
   have hJ : J ((γ : CongruenceSubgroup.Gamma0 N) : SL(2, ℤ)) τ = 1 := by
     have := congrArg (fun u : ℂˣ => (u : ℂ)) hγ
-    simpa using this
+    exact this
   have h1 : ((γ : CongruenceSubgroup.Gamma0 N) : SL(2, ℤ)) = 1 :=
     eq_one_of_J_eq_one (smul_eq_of_mem_stabilizer γ.prop) hJ
   ext : 2

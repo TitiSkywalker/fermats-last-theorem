@@ -1,15 +1,19 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
-import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.CharP.Lemmas
+public import Theorems.Thm_ValuationSubring_tameCharacter_pow_left
+public import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_inertia_eigenvector_of_additive_eigenfunctional_of_inertiaSimple_step
 
 set_option autoImplicit false
@@ -342,7 +346,7 @@ theorem solution
     intro i
     apply KEY
     have h := congrArg (fun q : (IsLocalRing.ResidueField P)[X] => q.coeff i) hQfrob
-    simp only [Polynomial.coeff_map, frobenius_def] at h
+    simp only [Polynomial.coeff_map] at h
     exact h
   have hev : Q.eval γ = 0 := by
     rw [hQ, Polynomial.eval_prod]

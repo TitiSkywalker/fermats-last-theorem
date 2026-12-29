@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_forall_mem_and_finite_compl
-import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_iUnion_range_eq_univ
-import Theorems.Thm_AlgebraicCurve_finite_compl_of_isOpen
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_exists_isAffineOpen_forall_mem_and_finite_compl
+public import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isAffine_of_iUnion_range_eq_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_of_finite_of_isProper_of_forall_smoothOfRelativeDimension_one
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
 attribute [-simp] AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add AlgebraicCurve.Place.ord_zero AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec
@@ -137,6 +141,6 @@ theorem solution
   show ⋃ j, (fun Y => Set.range ((i Y) ∣_ U).base) (e.symm j) = Set.univ
   rw [e.symm.surjective.iUnion_comp (fun Y => Set.range ((i Y) ∣_ U).base)]
   ext x
-  simp only [Set.mem_iUnion, Set.mem_range, Set.mem_univ, iff_true]
+  simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
   obtain ⟨Y, z, hz⟩ := hcov' x
   exact ⟨Y, z, hz⟩

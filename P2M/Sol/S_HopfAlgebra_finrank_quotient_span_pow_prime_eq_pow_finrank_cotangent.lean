@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_quotient_span_pow_prime_eq_pow_finrank_cotangent
 
 set_option autoImplicit false

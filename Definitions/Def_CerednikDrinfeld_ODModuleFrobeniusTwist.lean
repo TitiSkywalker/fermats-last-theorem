@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -95,9 +101,9 @@ theorem lieOne_frobTwist (X : FormalODModule p B) (j : Zp2 p →+* B) :
   · refine le_iInf fun b => ?_
     obtain ⟨a, rfl⟩ := (Zp2.frobenius_bijective (p := p)).2 b
     refine (iInf_le _ a).trans (le_of_eq ?_)
-    simp only [lieAct_frobTwist, RingHom.comp_apply, Zp2.frobenius_frobenius]
+    simp only [lieAct_frobTwist, RingHom.comp_apply]
   · refine le_iInf fun a => (iInf_le _ (WittVector.frobenius a)).trans (le_of_eq ?_)
-    simp only [lieAct_frobTwist, RingHom.comp_apply, Zp2.frobenius_frobenius]
+    simp only [lieAct_frobTwist, RingHom.comp_apply]
 
 theorem isSpecial_frobTwist_iff (X : FormalODModule p B) (j : Zp2 p →+* B) :
     (frobTwist X).IsSpecial (j.comp (WittVector.frobenius : Zp2 p →+* Zp2 p)) ↔ X.IsSpecial j := by

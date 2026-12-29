@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_DirichletCharacter_hasConductorExponentAt_localChar_dirichletIdeleChar
-import Theorems.Thm_DirichletCharacter_isFiniteOrderHeckeChar_dirichletIdeleChar
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_mul_of_hasConductorExponentAt_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_DirichletCharacter_hasConductorExponentAt_localChar_dirichletIdeleChar
+public import Theorems.Thm_DirichletCharacter_isFiniteOrderHeckeChar_dirichletIdeleChar
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_mul_of_hasConductorExponentAt_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_even_isAdmissibleTwist_hasConductorExponentAt_of_three_le
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ private theorem absNorm_span_intCast_rat (z : ℤ) : Ideal.absNorm (Ideal.span {
 private theorem absNorm_asIdeal_eq_natGenerator (v : HeightOneSpectrum (𝓞 ℚ)) :
     Ideal.absNorm v.asIdeal = Rat.HeightOneSpectrum.natGenerator v := by
   rw [RatIdele.asIdeal_eq_span_natGenerator v]
-  simpa using absNorm_span_intCast_rat (Rat.HeightOneSpectrum.natGenerator v : ℤ)
+  exact absNorm_span_intCast_rat (Rat.HeightOneSpectrum.natGenerator v : ℤ)
 
 private theorem factorization_pow_natGenerator_self (v : HeightOneSpectrum (𝓞 ℚ)) (c : ℕ) :
     (Rat.HeightOneSpectrum.natGenerator v ^ c).factorization (Ideal.absNorm v.asIdeal) = c := by

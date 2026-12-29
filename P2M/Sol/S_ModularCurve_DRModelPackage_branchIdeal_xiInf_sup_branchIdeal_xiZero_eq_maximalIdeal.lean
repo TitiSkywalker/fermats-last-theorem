@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_compInf_genericPoint_ne_baseChangeMap_compZero_genericPoint
-import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_mem_preimage_smoothLocus
-import Theorems.Thm_ModularCurve_DRModel_isReduced_pullback_toBase_of_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_compInf_genericPoint_ne_baseChangeMap_compZero_genericPoint
+public import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
+public import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_mem_preimage_smoothLocus
+public import Theorems.Thm_ModularCurve_DRModel_isReduced_pullback_toBase_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_branchIdeal_xiInf_sup_branchIdeal_xiZero_eq_maximalIdeal
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
@@ -436,7 +441,7 @@ private theorem map_eq_of_flat_of_forall_le {A B : Type*} [CommRing A] [CommRing
       algebraMap A (B ⧸ P.map (algebraMap A B)) a • (0 : B ⧸ P.map (algebraMap A B)) := by
     rw [smul_zero, smul_eq_mul, IsScalarTower.algebraMap_apply A B (B ⧸ P.map (algebraMap A B)),
       Ideal.Quotient.algebraMap_eq, ← map_mul]
-    simpa using congrArg (Ideal.Quotient.mk (P.map (algebraMap A B))) hsq
+    exact congrArg (Ideal.Quotient.mk (P.map (algebraMap A B))) hsq
   exact Ideal.Quotient.eq_zero_iff_mem.mp (hreg hzero)
 
 private theorem map_eq_of_flat_of_forall_le_ringHom {A B : Type*} [CommRing A] [CommRing B] (ψ : A →+* B)
@@ -594,7 +599,7 @@ private theorem isRadical_of_specLift {Z : Scheme.{u}} [IsReduced Z] (j : Z ⟶ 
       Ideal.Quotient.mk K a := by
     have := claim (g ≫ j) hg hpt a
     rw [Scheme.stalkClosedPointTo_comp] at this
-    simp only [CommRingCat.comp_apply] at this
+    simp only at this
     exact this
   have ham : a ^ m ∈ K := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_pow]
@@ -668,10 +673,10 @@ private theorem isRadical_comap_ker_sup_comap_ker {C₁ C₂ : Scheme.{u}}
     (Ideal.Quotient.factor hK₂le).comp (RingHom.quotientKerEquivOfSurjective hσ₂).symm.toRingHom
   have hα₁ : α₁.comp σ₁ = Ideal.Quotient.mk K := by
     ext a
-    simp [α₁, RingHom.quotientKerEquivOfSurjective_symm_apply, Ideal.Quotient.factor_mk]
+    simp [α₁, Ideal.Quotient.factor_mk]
   have hα₂ : α₂.comp σ₂ = Ideal.Quotient.mk K := by
     ext a
-    simp [α₂, RingHom.quotientKerEquivOfSurjective_symm_apply, Ideal.Quotient.factor_mk]
+    simp [α₂, Ideal.Quotient.factor_mk]
   haveI : IsLocalHom α₁ := IsLocalHom.of_surjective _
     (Function.Surjective.of_comp (g := σ₁) (by rw [← RingHom.coe_comp, hα₁]; exact Ideal.Quotient.mk_surjective))
   haveI : IsLocalHom α₂ := IsLocalHom.of_surjective _
@@ -988,7 +993,7 @@ theorem solution
   have hPQ : Scheme.branchIdeal ((DRModel.baseChangeMap (p := p) toκ).base.hom.map_specializes h₁) ≠
       Scheme.branchIdeal ((DRModel.baseChangeMap (p := p) toκ).base.hom.map_specializes h₂) :=
     fun h => baseChangeMap_compInf_genericPoint_ne_baseChangeMap_compZero_genericPoint p 𝔛 O hϖ κ toκ
-      (by simp only [Scheme.Hom.comp_base, TopCat.comp_app]; exact eq_of_branchIdeal_eq _ _ h)
+      (by simp only [Scheme.Hom.comp_base]; exact eq_of_branchIdeal_eq _ _ h)
 
   have H := TransvChair.descent _ hθ _ hψ hP hQ hPQ (fun 𝔮 h𝔮 => htri 𝔮) hPm hQm hPQ' hQP' hκ
 

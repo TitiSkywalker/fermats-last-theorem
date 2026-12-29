@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_perfectField_residueField_of_isAlgebraic_rat
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem solution
   have hpκ : ((p : ℕ) : IsLocalRing.ResidueField A₀) = 0 := by
     have : IsLocalRing.residue A₀ (p : A₀) = 0 := by
       rwa [← RingHom.mem_ker, IsLocalRing.ker_residue]
-    simpa using this
+    exact this
   haveI : CharP (IsLocalRing.ResidueField A₀) p :=
     (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hpκ
   letI : Algebra (ZMod p) (IsLocalRing.ResidueField A₀) := ZMod.algebra _ p

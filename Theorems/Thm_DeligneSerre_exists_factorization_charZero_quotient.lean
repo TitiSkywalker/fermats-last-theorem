@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_DeligneSerre_exists_factorization_charZero_quotient
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_DeligneSerre_exists_factorization_charZero_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem DeligneSerre.exists_factorization_charZero_quotient {T : Type*} [CommRing T] [Module.Finite ℤ T]
   [Module.IsTorsionFree ℤ T] {k : Type*} [Field k] (χ : T →+* k) :

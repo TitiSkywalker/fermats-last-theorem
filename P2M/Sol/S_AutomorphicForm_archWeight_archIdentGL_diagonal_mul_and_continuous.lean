@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_archWeight_archIdentGL_diagonal_mul_and_continuous
 
@@ -39,10 +43,10 @@ theorem topNormSq_pos {F : Type*} [NormedField F] (g : GL (Fin 2) F) :
 
 theorem rowNormSq_swap_mul {F : Type*} [NormedField F] (M : Matrix (Fin 2) (Fin 2) F) :
     rowNormSq (!![(0 : F), 1; 1, 0] * M) = topNormSq M := by
-  simp [rowNormSq, topNormSq, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [rowNormSq, topNormSq, Matrix.mul_apply]
 
 theorem det_swap {F : Type*} [NormedField F] : (!![(0 : F), 1; 1, 0]).det = -1 := by
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem continuous_localHeight' {F : Type*} [NormedField F] :
     Continuous fun g : GL (Fin 2) F => localHeight g := by

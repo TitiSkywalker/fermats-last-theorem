@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smooth_of_geometricallyReduced_of_locallyOfFiniteType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smooth_of_geometricallyReduced_of_locallyOfFiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_homomorphism
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -507,7 +512,7 @@ theorem abelianSchemePropertyBundle [GeometricallyReduced g] [ConnectedSpace X] 
   · exact GoodReductionJacobian.RelativeGroupLaw.smooth_of_geometricallyReduced_of_locallyOfFiniteType (lawB L hJ LX σ hσ)
   · intro s
     have : (σ.1.imageι ≫ f).base ⁻¹' {s} = Set.univ := by
-      ext b; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+      ext b; simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
       exact Subsingleton.elim (α := PrimeSpectrum k) _ _
     rw [this]
     exact isConnected_univ

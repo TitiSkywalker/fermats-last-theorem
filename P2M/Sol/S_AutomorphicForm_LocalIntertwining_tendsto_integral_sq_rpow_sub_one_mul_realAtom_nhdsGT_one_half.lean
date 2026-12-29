@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_tendsto_integral_sq_rpow_sub_one_mul_realAtom_nhdsGT_one_half
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem continuous_atom (k : ℤ) (σ : ℝ) : Continuous (atom k σ) := by
     exact_mod_cast Complex.ofReal_mem_slitPlane.mpr (one_add_sq_pos x)
 
 theorem sq_le (c' d' x : ℝ) : (c' * x + d') ^ 2 ≤ (c' ^ 2 + d' ^ 2) * (1 + x ^ 2) := by
-  nlinarith [sq_nonneg (c' - d' * x)]
+  linarith [sq_nonneg (c' - d' * x)]
 
 theorem rpow_le_max (K t : ℝ) (hK : 0 ≤ K) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : K ^ t ≤ max 1 K := by
   rcases le_or_gt K 1 with h | h
@@ -72,7 +78,7 @@ theorem norm_F_le {c' d' : ℝ} (k : ℤ) {σ : ℝ} (hσ : 1 / 2 < σ) (hσ1 : 
     rw [← Real.rpow_add hX, ← Real.rpow_neg_one]; congr 1; rw [ht]; ring
   have h2 : (1 + x ^ 2) ^ (-(σ + 1 / 2)) ≤ (1 + x ^ 2)⁻¹ := by
     rw [← Real.rpow_neg_one]
-    exact Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg x]) (by linarith)
+    exact Real.rpow_le_rpow_of_exponent_le (by linarith [sq_nonneg x]) (by linarith)
   have hpos : 0 ≤ (1 + x ^ 2) ^ (-(σ + 1 / 2)) := Real.rpow_nonneg hX.le _
   have hM0 : 0 ≤ max 1 K := le_trans zero_le_one (le_max_left _ _)
   calc ‖((c' * x + d') ^ 2) ^ t - 1‖ * (1 + x ^ 2) ^ (-(σ + 1 / 2))
@@ -103,7 +109,7 @@ theorem tendsto_F {c' d' : ℝ} (k : ℤ) {x : ℝ} (hx : c' * x + d' ≠ 0) :
   rw [norm_mul, Complex.norm_real, norm_atom]
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
   have hσ' : (1 / 2 : ℝ) < σ := hσ
-  exact Real.rpow_le_one_of_one_le_of_nonpos (by nlinarith [sq_nonneg x]) (by linarith)
+  exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith [sq_nonneg x]) (by linarith)
 
 theorem main (c' d' : ℝ) (h : c' ≠ 0 ∨ d' ≠ 0) (k : ℤ) :
     Tendsto (fun σ : ℝ =>
@@ -143,5 +149,4 @@ theorem solution
         ∫ x : ℝ, ((((c' * x + d') ^ 2) ^ (σ - 1 / 2) - 1 : ℝ) : ℂ)
           * (((((x : ℝ) : ℂ) - Complex.I) / ((Real.sqrt (1 + x ^ 2) : ℝ) : ℂ)) ^ k
               * (((1 + x ^ 2 : ℝ) : ℂ)) ^ (-((σ : ℂ) + 1 / 2))))
-      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := by
-  exact ARCHA4R.main c' d' _h k
+      (𝓝[>] (1 / 2 : ℝ)) (𝓝 0) := ARCHA4R.main c' d' _h k

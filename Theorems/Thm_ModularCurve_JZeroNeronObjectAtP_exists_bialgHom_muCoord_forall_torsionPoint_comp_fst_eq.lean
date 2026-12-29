@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_exists_bialgHom_muCoord_forall_torsionPoint_comp_fst_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import P2M.Sol.S_ModularCurve_JZeroNeronObjectAtP_exists_bialgHom_muCoord_forall_torsionPoint_comp_fst_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

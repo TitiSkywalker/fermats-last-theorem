@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SiegelCoordinates
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_exists_pullback_snd_schemeHomOverEquiv
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NeronModelInfra WeierstrassProjModel
@@ -83,7 +89,7 @@ theorem solution
             pullback.lift_snd _ _ _⟩
           = schemeHomOverComp (𝟙 _) rfl X := fun X =>
       Subtype.ext (by
-        simp only [τ, Equiv.coe_fn_mk, schemeHomOverComp_coe, Category.id_comp]
+        simp only [Equiv.coe_fn_mk, schemeHomOverComp_coe, Category.id_comp]
         exact pullback.lift_fst _ _ _)
     rw [hτσ (G.mul tK P Q), hτσ P, hτσ Q]
     exact G.mul_natural tK (𝟙 _ ≫ tK) (𝟙 _) rfl P Q
@@ -94,7 +100,7 @@ theorem solution
             ((G.one tK).2.trans (Category.id_comp tK).symm), pullback.lift_snd _ _ _⟩
           = schemeHomOverComp (𝟙 _) rfl (G.one tK) :=
       Subtype.ext (by
-        simp only [τ, Equiv.coe_fn_mk, schemeHomOverComp_coe, Category.id_comp]
+        simp only [Equiv.coe_fn_mk, schemeHomOverComp_coe, Category.id_comp]
         exact pullback.lift_fst _ _ _)
     rw [hτσ₁]
     exact G.one_natural tK (𝟙 _ ≫ tK) (𝟙 _) rfl

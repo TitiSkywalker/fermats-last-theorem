@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_AlgebraicCurve_PlaceCompletion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_AlgebraicCurve_PlaceCompletion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_hensel_lift_unique
 
 set_option autoImplicit false

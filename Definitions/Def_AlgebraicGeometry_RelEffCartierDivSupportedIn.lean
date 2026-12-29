@@ -1,7 +1,13 @@
-import Mathlib.CategoryTheory.Subfunctor.Basic
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.PullbackCarrier
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
+module
+public import Mathlib.CategoryTheory.Subfunctor.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivFunctor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -72,7 +78,7 @@ lemma supportedIn_pullbackAlong_iff (D : RelEffCartierDiv f r g) (U : 𝒞.Opens
 
     obtain ⟨w, hw₁, hw₂⟩ := Scheme.exists_preimage_of_isPullback
       (isPullback_mapOnProdOver f φ hφ) (D.I.subschemeι z) t'
-      (by simpa [Scheme.Hom.comp_apply] using hz)
+      (by simpa using hz)
     have hw : w ∈ ((D.pullbackAlong φ hφ).I.support : Set _) := by
       rw [hsupp]; exact ⟨z, hw₁.symm⟩
     have := h hw

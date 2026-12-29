@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_forall_exists_norm_sub_counit_lt_one_map_of_forall_exists_norm_sub_counit_lt_one
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_forall_exists_norm_sub_counit_lt_one_map_of_forall_exists_norm_sub_counit_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

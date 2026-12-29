@@ -1,11 +1,16 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Theorems.Thm_NumberField_AdelicFourier_addChar_zero_finitePart_algebraMap_eq_fourierChar_neg_trace
-import Theorems.Thm_NumberField_AdelicBox_integralFiniteAdeles_subset_closure_range_algebraMap_ringOfIntegers
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Theorems.Thm_NumberField_AdelicFourier_addChar_zero_finitePart_algebraMap_eq_fourierChar_neg_trace
+public import Theorems.Thm_NumberField_AdelicBox_integralFiniteAdeles_subset_closure_range_algebraMap_ringOfIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox AutomorphicForm IsDedekindDomain MeasureTheory
@@ -79,7 +84,7 @@ theorem solution
         rwa [Algebra.traceForm_apply] at this
       obtain ⟨n, hn⟩ := htr
       refine (hfc _).mpr ⟨-n, ?_⟩
-      have : (algebraMap ℤ ℚ) n = (n : ℚ) := by simp [eq_intCast]
+      have : (algebraMap ℤ ℚ) n = (n : ℚ) := by simp
       rw [← hn, this]; push_cast; ring
     have hdense := integralFiniteAdeles_subset_closure_range_algebraMap_ringOfIntegers F
     exact hK_closed.closure_subset_iff.mpr hιO_K (hdense hz)

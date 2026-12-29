@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_inertia_equivariant_reduceHom_of_variableChange_eq_map
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_inertia_equivariant_reduceHom_of_variableChange_eq_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] FormalCoordinates.mk.injEq WeierstrassCurve.formalParam_zero WeierstrassCurve.SmoothLocusReductionData.reduceHom₀_apply WeierstrassCurve.formalParam_some FormalCoordinates.mk.sizeOf_spec WeierstrassCurve.SmoothLocusReductionData.mk.injEq WeierstrassCurve.reducePointSmooth_zero WeierstrassCurve.SmoothLocusReductionData.mk.sizeOf_spec WeierstrassCurve.mem_zeroComponentSubgroup_iff
 

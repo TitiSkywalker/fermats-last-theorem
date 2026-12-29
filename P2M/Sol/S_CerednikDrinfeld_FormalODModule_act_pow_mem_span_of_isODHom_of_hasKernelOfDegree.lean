@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_cover_free_and_span_range_eq_map_of_subgroup_ideal
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hopfAlgebra_ker_eq_of_subgroup_ideal
-import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_hasKernelOfDegree
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map_of_X_pow_mem
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_mem_span_of_isODHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_cover_free_and_span_range_eq_map_of_subgroup_ideal
+public import Theorems.Thm_HopfAlgebra_convPow_finrank_eq_one_of_isCocomm
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_hasKernelOfDegree
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map_of_X_pow_mem
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_mem_span_of_isODHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_act_pow_mem_span_of_isODHom_of_hasKernelOfDegree
 
 set_option autoImplicit false
@@ -87,7 +91,7 @@ theorem mem_of_forall_coeff_eq_zero_of_forall_monomial_mem (N : ℕ) (I : Ideal 
     with hD
   have hmemD : ∀ y, y ∈ D ↔ y.degree = N := by
     intro y
-    simp only [hD, Finset.mem_filter, Set.Finite.mem_toFinset, Set.mem_setOf_eq, and_iff_right_iff_imp]
+    simp only [hD, Finset.mem_filter, Set.Finite.mem_toFinset, and_iff_right_iff_imp]
     intro h; exact h.le
 
   let r : (σ →₀ ℕ) → MvPowerSeries σ R := fun y z =>
@@ -398,7 +402,7 @@ theorem F_comp_G (φ : ι → MvPowerSeries σ R) (N : ℕ)
   refine AlgHom.ext fun z => ?_
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective z
   have := congrArg (fun Ψ => Ψ (truncTotal N q)) hΨ
-  simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, coeAlgHom_apply] at this
+  simp only [AlgHom.comp_apply, coeAlgHom_apply] at this
   rw [AlgHom.comp_apply, G_mk, G0_apply, this, AlgHom.id_apply]
   exact mk_coe_truncTotal N _ (pow_span_X_le_span_map (algebraMap R S) φ N hN) q
 
@@ -552,8 +556,7 @@ theorem solution
     rintro x (⟨j, rfl⟩ | ⟨j, rfl⟩)
     · exact Or.inl ⟨ρ j, Ideal.subset_span ⟨j, rfl⟩, rfl⟩
     · exact Or.inr ⟨ρ j, Ideal.subset_span ⟨j, rfl⟩, rfl⟩
-  have hact : ∀ (a : Zp2 p), ∀ f ∈ I, MvPowerSeries.subst (X.act a) f ∈ I := by
-    exact fun a f hf => (CerednikDrinfeld.FormalODModule.subst_mem_span_of_isODHom p X Y ρ hρ).1 a f hf
+  have hact : ∀ (a : Zp2 p), ∀ f ∈ I, MvPowerSeries.subst (X.act a) f ∈ I := fun a f hf => (CerednikDrinfeld.FormalODModule.subst_mem_span_of_isODHom p X Y ρ hρ).1 a f hf
   have hvarpi : ∀ f ∈ I, MvPowerSeries.subst X.varpi f ∈ I := by
     exact fun f hf => (CerednikDrinfeld.FormalODModule.subst_mem_span_of_isODHom p X Y ρ hρ).2.1 f hf
   obtain ⟨q, hq⟩ := CerednikDrinfeld.FormalODModule.exists_X_pow_mem_span_of_hasKernelOfDegree ρ hρ0 hdeg

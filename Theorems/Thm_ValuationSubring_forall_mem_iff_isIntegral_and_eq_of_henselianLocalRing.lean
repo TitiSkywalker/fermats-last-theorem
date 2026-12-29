@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
     {K L : Type*} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]

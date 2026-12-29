@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_ModularCurve_exists_point_tateLaurent_nsmul_eq_toricPoint_of_isPrimitiveRoot
-import Theorems.Thm_ModularCurve_exists_qExpFunctionFieldC_gammaH_bot_coe_eq_toricPoint_pow_and_diamondPullbackModL_apply_eq
-import Theorems.Thm_WeierstrassCurve_exists_algEquiv_map_eq_of_addOrderOf_eq_of_transcendental_j
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ModularCurve_j_tateLaurent
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_ModularCurve_exists_point_tateLaurent_nsmul_eq_toricPoint_of_isPrimitiveRoot
+public import Theorems.Thm_ModularCurve_exists_qExpFunctionFieldC_gammaH_bot_coe_eq_toricPoint_pow_and_diamondPullbackModL_apply_eq
+public import Theorems.Thm_WeierstrassCurve_exists_algEquiv_map_eq_of_addOrderOf_eq_of_transcendental_j
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
+public import Theorems.Thm_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_bot_comp_eq_iff_and_comp_diamondPullbackModL_of_transcendental_j
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
@@ -762,7 +762,7 @@ theorem main :
   have hTb₂ : TL.b₂ = 1 := by
     simp only [WeierstrassCurve.b₂, hTa₁, hTa₂]; ring
   have hTb₄ : TL.b₄ = 2 * TL.a₄ := by
-    simp only [WeierstrassCurve.b₄, hTa₁, hTa₃]; ring
+    simp only [WeierstrassCurve.b₄, hTa₃]; ring
   have hTa₄ : TL.a₄ = algebraMap F L T.a₄ := by
     change (T.map (algebraMap F L)).a₄ = _
     rw [WeierstrassCurve.map_a₄]
@@ -807,7 +807,7 @@ theorem main :
         linear_combination (-(12 * xt * (vv * uu + 1))) * hvu
       have hθg₁ : θ (w₁ t) = TL.c₄ * (1 + 12 * XL) / TL.c₆ := by
         rw [hθ, hw₁ t, hTc₄', hTc₆', hXL]
-        simp only [map_div₀, map_mul, map_add, map_one, map_ofNat]
+        simp only [map_div₀, map_mul, map_add, map_ofNat]
         rfl
       rw [hI1, hv2, hθg₁, div_mul_eq_mul_div, div_mul_div_comm,
         div_eq_div_iff (mul_ne_zero hEc₄ hTc₆) (mul_ne_zero hEc₄ hTc₆)]
@@ -824,7 +824,7 @@ theorem main :
         linear_combination (-(6 * xt ^ 2)) * hvu4 + (-(vv ^ 2 * xt) - 12 * vv ^ 2 * C.r * xt) * hvu2
       have hθg₂ : θ (w₂ t) = (XL + 6 * XL ^ 2 + 2 * TL.a₄) / TL.c₄ := by
         rw [hθ, hw₂ t, hTc₄', hTa₄, hXL]
-        simp only [map_div₀, map_mul, map_add, map_pow, map_ofNat]
+        simp only [map_div₀, map_mul, map_add, map_pow]
         rfl
       rw [hI2, hθg₂, hEc₄', ← mul_div_assoc, eq_div_iff hTc₄]
       ring
@@ -987,7 +987,7 @@ theorem main :
     have hσψ : ((σ : Ω →ₐ[k] Ω).restrictScalars K).comp ψ₀ = ψ₀ := (hstabψ σ).1 hσ
     have hσx₁ : σ x₁ = x₁ := by
       have := congrArg (fun φ : Fb →ₐ[K] Ω => φ (Wf 1)) hσψ
-      simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply] at this
+      simp only [AlgHom.comp_apply] at this
       rw [hψ₁] at this
       exact this
     rw [hP₀xy, Point.map_some]

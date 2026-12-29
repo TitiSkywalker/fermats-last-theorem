@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_Twist_d_sq
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem Twist.d_sq (i : ℕ) :
   case hsurj =>
     rintro ⟨a', b'⟩ hab'
     have hlt : (b' : ℕ) < (a' : ℕ) := by
-      simpa [S, Finset.compl_filter, Finset.mem_filter, not_le] using hab'
+      simpa [S, Finset.compl_filter, not_le] using hab'
     have ha'0 : a' ≠ 0 := fun h => by simp [h] at hlt
     refine ⟨(Fin.castSucc b', a'.pred ha'0), ?_, ?_⟩
     · simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_castSucc,
@@ -81,7 +87,7 @@ theorem Twist.d_sq (i : ℕ) :
       simp only [Fin.val_succ, a', Fin.val_castLT]
       rw [show ((b:ℕ) + 1 + (a:ℕ)) = ((a:ℕ) + (b:ℕ)) + 1 from by ring, pow_succ]
       ring
-    simp only [Fin.val_succ, a', Fin.val_castLT] at hsign ⊢
+    simp only [Fin.val_succ, Fin.val_castLT] at hsign ⊢
     rw [hsign, neg_smul]
     refine congrArg Neg.neg (congrArg₂ (· • ·) rfl ?_)
 

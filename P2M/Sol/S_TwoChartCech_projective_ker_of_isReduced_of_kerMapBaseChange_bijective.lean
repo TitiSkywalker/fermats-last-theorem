@@ -1,10 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Theorems.Thm_CoherentBaseChange_TwoTermComplex_projective_ker_of_isReduced_of_fibreH0_const
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Nilpotent.Defs
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Theorems.Thm_CoherentBaseChange_TwoTermComplex_projective_ker_of_isReduced_of_fibreH0_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
 
 set_option autoImplicit false
@@ -27,8 +28,8 @@ theorem lid_baseChange (f : M →ₗ[R] N) (x : R ⊗[R] M) :
     TensorProduct.lid R N (f.baseChange R x) = f (TensorProduct.lid R M x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul r m => simp [LinearMap.baseChange_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul r m => simp
+  | add x y hx hy => simp [hx, hy]
 
 def kerLidEquiv (f : M →ₗ[R] N) : LinearMap.ker (f.baseChange R) ≃ₗ[R] LinearMap.ker f where
   toFun x := ⟨TensorProduct.lid R M x, by

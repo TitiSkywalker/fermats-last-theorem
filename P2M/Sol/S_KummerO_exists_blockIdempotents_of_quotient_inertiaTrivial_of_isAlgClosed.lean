@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+public import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial_of_isAlgClosed
 attribute [-instance] GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
@@ -799,7 +804,7 @@ theorem exists_surjective_dualFlag
   haveI : Finite ↥S := Finite.of_injective (fun x : ↥S => (⟨x.1, hSM x.2⟩ : ↥M)) (fun x y h => Subtype.ext (congrArg (fun z : ↥M => (z : J)) h))
   have hSq : ∀ x : ↥S, q • x = 0 := fun x => by
     have := hMq ⟨x.1, hSM x.2⟩
-    exact Subtype.ext (by simpa using congrArg (fun z : ↥M => (z : J)) this)
+    exact Subtype.ext (congrArg (fun z : ↥M => (z : J)) this)
   obtain ⟨a', ha'⟩ := natCard_eq_pow_of_prime_nsmul_eq_zero q ↥S hSq
   have hmul := natCard_S₂_mul pts hadd gl b hMstab hcard S hSM
   have hle : a' ≤ s := by

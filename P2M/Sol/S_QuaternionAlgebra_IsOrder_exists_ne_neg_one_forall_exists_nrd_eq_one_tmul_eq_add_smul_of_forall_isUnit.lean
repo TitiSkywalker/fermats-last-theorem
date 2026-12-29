@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
-import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
-import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
-import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_forall_exists_units_smul_conj_mem_of_int_trd_nrd_of_forall_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
+public import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
+public import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
+public import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_forall_exists_units_smul_conj_mem_of_int_trd_nrd_of_forall_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_ne_neg_one_forall_exists_nrd_eq_one_tmul_eq_add_smul_of_forall_isUnit
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -49,7 +54,7 @@ theorem asIdeal_eq_span_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
   have h1 : w.asIdeal = (w.asIdeal.map e).comap e := (Ideal.comap_map_of_bijective e e.bijective).symm
   rw [h1, ← h, ← Ideal.map_symm, Ideal.map_span, Set.image_singleton]
   congr 2
-  simp [e]
+  simp
 
 theorem valuation_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.valuation ℚ ((pgen w : ℕ) : ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -513,7 +518,7 @@ variable {a b : ℚ}
 theorem nrd_one_add (y : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (1 + y) = 1 + QuaternionAlgebra.trd y + QuaternionAlgebra.nrd y := by
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd]
+  simp [QuaternionAlgebra.nrd]
   ring
 
 theorem trd_one_add (y : ℍ[ℚ, a, b]) :
@@ -525,13 +530,13 @@ theorem trd_one_add (y : ℍ[ℚ, a, b]) :
 theorem trd_smul (r : ℚ) (y : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.trd (r • y) = r * QuaternionAlgebra.trd y := by
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp [QuaternionAlgebra.trd]
+  simp
   ring
 
 theorem nrd_smul (r : ℚ) (y : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (r • y) = r ^ 2 * QuaternionAlgebra.nrd y := by
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp [QuaternionAlgebra.nrd]
+  simp
   ring
 
 theorem trd_mul_comm (x y : ℍ[ℚ, a, b]) :
@@ -883,7 +888,7 @@ theorem main (hind : 0 < a ∨ 0 < b) (hD : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → 
     intro n
     have h := congrArg (fun t : ℚ => (t : ℚ_[q])) (hnrd (ψ n))
     simp only [QuaternionAlgebra.nrd, Rat.cast_sub, Rat.cast_add, Rat.cast_mul, Rat.cast_pow, Rat.cast_one] at h
-    simp only [hy, coord]
+    simp only [coord]
     exact h
   have hnrdlim : alim 0 ^ 2 - (a : ℚ_[q]) * alim 1 ^ 2 - (b : ℚ_[q]) * alim 2 ^ 2
       + (a : ℚ_[q]) * (b : ℚ_[q]) * alim 3 ^ 2 = 1 := by
@@ -897,8 +902,8 @@ theorem main (hind : 0 < a ∨ 0 < b) (hD : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → 
   have hnrdx : QuaternionAlgebra.nrd xlim = 1 := by
     apply e.injective
     rw [map_one, hxlim, QuaternionAlgebra.nrd_mk]
-    simp only [map_add, map_sub, map_mul, map_pow, he, hes, e.apply_symm_apply] at hnrdlim ⊢
-    convert hnrdlim using 2 <;> simp [he]
+    simp only [map_add, map_sub, map_mul, map_pow, he, hes] at hnrdlim ⊢
+    convert hnrdlim using 2 <;> simp
   have hsnrd : ∀ φ' : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
       ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b],
       IsCoord a b w φ' → QuaternionAlgebra.nrd (φ' s) = 1 := by
@@ -959,7 +964,7 @@ theorem main (hind : 0 < a ∨ 0 < b) (hD : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → 
     have h1 : xlim = -1 := by rw [← hφs, h, map_neg, map_one]
     have h2 : e.symm (alim 0) = -1 := by
       have := congrArg QuaternionAlgebra.re h1
-      simpa [hxlim] using this
+      simpa using this
     exact ha0ne2 (by simpa using congrArg e h2)
   refine ⟨s, hs1, hs2, hsnrd, fun M hM => ?_⟩
 

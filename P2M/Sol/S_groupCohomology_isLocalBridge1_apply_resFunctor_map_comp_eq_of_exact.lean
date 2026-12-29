@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocalBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isLocalBridge1_apply_resFunctor_map_comp_eq_of_exact
 
 set_option autoImplicit false
@@ -241,7 +247,7 @@ theorem solution
     intro x'
     have hsq : f.hom (ρR.hom x') = ρP.hom (f'.hom x') := by
       have := congrArg (fun τ => Rep.Hom.hom τ x') hsqf
-      simpa [Rep.hom_comp] using this
+      simpa using this
     change ev π χ (ρP.hom (f'.hom x')) = ι' (jX.hom (φ.hom (ρR.hom x')))
     rw [hj, ← hsq, hχ']
   have hcob' : ∀ (h : H) (x' : P'), cob π' χ' h x' = cob π χ h (ρP.hom x') := by

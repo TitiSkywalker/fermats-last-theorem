@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_C_mul_X_add_X_pow_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_generator_of_perfectPairing_antisymm_of_quotient_dual_of_finrank_eq_two_mul
 
 set_option autoImplicit false
@@ -519,7 +525,7 @@ theorem isotropic {y₀ : P} (hy₀ : ∀ w, π₀ (β y₀ w) = Φ w 1) {y y' :
     Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self r)
   have hmem : β (a • y₀ + r • w) (a' • y₀ + r • w') =
       r * (β (a • y₀) w' + β w (a' • y₀) + r * β w w') := by
-    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, h0]
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, h0]
     ring
   rw [hmem]
   exact hr1 _

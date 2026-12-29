@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
-import P2M.Sol.S_Algebra_PointDerivations_exists_reader_tensor_linearMap_dual_of_linearEquiv_tensor
+module
+public import Mathlib
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+public import P2M.Sol.S_Algebra_PointDerivations_exists_reader_tensor_linearMap_dual_of_linearEquiv_tensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,14 +1,17 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_differentiable_eq_sub_mul_eulerProduct_and_eq_mul_prod_Gamma_mul_of_eq_normPowChar
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent
@@ -143,7 +146,7 @@ theorem shift_eq_zero (τ₀ : ℝ) (m : InfinitePlace K → ℤ)
     set θ : ℝ := ((m v : ℤ) : ℝ)⁻¹ with hθ
     set ζ : ℂ := Complex.exp ((θ : ℂ) * Complex.I) with hζ
     have hζ0 : ζ ≠ 0 := Complex.exp_ne_zero _
-    have hζ1 : ‖ζ‖ = 1 := by simp [hζ, Complex.norm_exp_ofReal_mul_I]
+    have hζ1 : ‖ζ‖ = 1 := by simp [hζ]
     set u : (v.Completion)ˣ := Units.mk0 ((ringEquivComplexOfIsComplex hc).symm ζ)
       (by intro h; apply hζ0; simpa using congrArg (ringEquivComplexOfIsComplex hc) h) with hu
     have heu : extensionEmbedding v (u : v.Completion) = ζ := by
@@ -159,7 +162,7 @@ theorem shift_eq_zero (τ₀ : ℝ) (m : InfinitePlace K → ℤ)
     obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h1
     have him := congrArg Complex.im hn
     simp only [Complex.I_im, Complex.mul_im, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, Complex.I_re,
-      Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.re_ofNat, mul_zero, zero_mul, sub_zero,
       add_zero, mul_one] at him
     have hpos : (0 : ℝ) < (n : ℝ) := by nlinarith [Real.pi_pos]
     have hn1 : (1 : ℤ) ≤ n := by have := Int.cast_pos.1 hpos; omega
@@ -174,7 +177,7 @@ theorem prod_ite_isReal (f g : ℂ) :
   · rw [nrComplexPlaces, Fintype.card_subtype]
     congr 1
     ext v
-    simp [not_isReal_iff_isComplex]
+    simp
 
 end LexB
 

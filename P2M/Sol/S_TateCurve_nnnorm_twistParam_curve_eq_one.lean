@@ -1,8 +1,13 @@
-import Definitions.Def_TateCurve_QSeries
-import Theorems.Thm_WeierstrassCurve_nnnorm_twistParam_eq_one
-import Theorems.Thm_TateCurve_nnnorm_c4
-import Theorems.Thm_TateCurve_nnnorm_Delta
-import P2M.Util
+module
+public import Definitions.Def_TateCurve_QSeries
+public import Theorems.Thm_WeierstrassCurve_nnnorm_twistParam_eq_one
+public import Theorems.Thm_TateCurve_nnnorm_c4
+public import Theorems.Thm_TateCurve_nnnorm_Delta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_nnnorm_twistParam_curve_eq_one
 
 open scoped NNReal

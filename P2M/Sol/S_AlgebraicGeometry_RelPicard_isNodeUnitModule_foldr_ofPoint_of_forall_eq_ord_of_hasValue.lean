@@ -1,75 +1,58 @@
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_module_tensor_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
-import Theorems.Thm_AlgebraicGeometry_isIso_morphismRestrict_and_smoothOfRelativeDimension_one_of_coe_eq_compl_range_of_isClosedImmersion
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_tensor
-import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_injective_and_range_eq_nodeCondition_of_forall_exists_isFrameOn
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_comap_curveChange_ofPoint_comp_eq_and_isIso_pullbackModuleComparison_of_isIso_morphismRestrict
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_comap_curveChange_ofPoint_eq_top_and_isIso_pullbackModuleComparison_of_disjoint
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_smul_units
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_and_isIso_curry_braiding_ev
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_tensorUnit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_zeroSchemeIdeal_invModuleSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_whiskerLeft_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_whiskerRight_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_iso_app_eq_of_isFrameOn_of_eq_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_module_tensor_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_invModule_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
+public import Theorems.Thm_AlgebraicGeometry_isIso_morphismRestrict_and_smoothOfRelativeDimension_one_of_coe_eq_compl_range_of_isClosedImmersion
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_tensor
+public import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_comap_curveChange_ofPoint_comp_eq_and_isIso_pullbackModuleComparison_of_isIso_morphismRestrict
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_comap_curveChange_ofPoint_eq_top_and_isIso_pullbackModuleComparison_of_disjoint
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_smul_units
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_ev_app_and_isIso_curry_braiding_ev
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
+public import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_zeroSchemeIdeal_invModuleSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_whiskerLeft_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_whiskerRight_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_iso_app_eq_of_isFrameOn_of_eq_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
+public import Theorems.Thm_AlgebraicCurve_CurveModel_infinite_place
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_divisor_range_eq_lSpaceOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_isNodeUnitModule_foldr_ofPoint_of_forall_eq_ord_of_hasValue
 attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isClosedImmersion_subschemeι_resProdMap AlgebraicGeometry.RelEffCartierDiv.isOpenImmersion_resProdMap AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicGeometry.RelEffCartierDiv.restrictAlong_extendAlong AlgebraicGeometry.RelEffCartierDiv.extendAlong_I AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd AlgebraicGeometry.RelEffCartierDiv.restrictAlong_I AlgebraicGeometry.RelEffCartierDiv.extendAlong_restrictAlong AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst_assoc AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd_assoc AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk
@@ -118,7 +101,7 @@ theorem comap_pow {Y' : Scheme.{u}} (I : Y.IdealSheafData) (f : Y' ⟶ Y) :
 abbrev twist (P : V → Y.IdealSheafData) (D : V →₀ ℤ) : Y.Modules := twistL P D D.support.toList
 
 theorem twist_zero (P : V → Y.IdealSheafData) : twist P (0 : V →₀ ℤ) = 𝟙_ Y.Modules := by
-  simp [twist, twistL]
+  simp [twist]
 
 end EPkgTwist
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_isNodeUnitModule_foldr_ofPoint_of_forall_eq_ord_of_hasValue.EPkgTwist"
@@ -1381,7 +1364,7 @@ theorem locRead_eCan {K : Type u} [Field K] {Y : Scheme.{u}} (x : Y ⟶ Spec (Co
       rw [map_eCan (fun w => (Pt w).ker) D l (homOfLE hWU) (cpl_comap l) hW', Int.toNat_sub_toNat_neg] at h1
       exact h1
     · have hif : (if v₀ ∈ u :: l then D v₀ else 0) = (if v₀ ∈ l then D v₀ else 0) := by
-        simp [List.mem_cons, Ne.symm hu]
+        simp [Ne.symm hu]
       rw [hif]
 
       have hyσ : (Pt v₀).base (IsLocalRing.closedPoint K) ∈ cplPts _ hclosed [u] :=
@@ -1681,7 +1664,7 @@ theorem invModuleComparisonIso_hom_app_pullbackLocalSection_oneInv (I : Y.IdealS
     (invModuleComparisonIso f I hI hI').hom.app (f ⁻¹ᵁ W) (pullbackLocalSection f (oneInv I W)) = oneInv (I.comap f) (f ⁻¹ᵁ W) := by
   have hM := congrArg (fun φ => Scheme.Modules.Hom.app φ (f ⁻¹ᵁ W) (unitSection (f ⁻¹ᵁ W)))
     (pullbackUnitIso_inv_map_invModuleSection_dualComparison f I hI hI')
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply] at hM
+  simp only [CategoryTheory.comp_apply] at hM
   have e1 : pullbackLocalSection f (oneInv I W) =
       ((Scheme.Modules.pullback f).map I.invModuleSection).app (f ⁻¹ᵁ W) (pullbackLocalSection f (unitSection W)) :=
     pullbackLocalSection_app f I.invModuleSection (unitSection W)
@@ -1850,7 +1833,7 @@ theorem appLE_rigSection_eq_of_hasValue_readF [IsAlgClosed k]
         (Scheme.ΓSpecIso (CommRingCat.of k)).hom ((Spec (CommRingCat.of k)).presheaf.map
           (eqToHom (Scheme.preimage_eq_top_of_closedPoint_mem g hW).symm).op (g.app W s)) := by
       have := congrArg (fun φ => φ.hom s) h
-      simpa using this
+      exact this
     rw [h']
     change _ = ((Scheme.ΓSpecIso (CommRingCat.of k)).hom ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).inv) _
     rw [Iso.hom_inv_id]
@@ -1946,7 +1929,7 @@ theorem appLE_rigSection_eq_of_hasValue_readF [IsAlgClosed k]
       rw [hp]
       rfl
     erw [hpa]
-    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, CommRingCat.hom_comp, RingHom.coe_comp]
     simp
     try exact CategoryTheory.Iso.inv_hom_id_apply _ _
   have hfin : (Scheme.stalkClosedPointTo p).hom s₀ = a := by
@@ -2357,7 +2340,7 @@ theorem exists_unit (hL : Scheme.Modules.IsInvertible L) (hnode : ∀ j, (p₁ j
     rw [map_mul, map_one, huj', hwj']
     have h1 := (ha t).mul_val_inv
     have h2 := (hb t).mul_val_inv
-    simp only [r, r']
+    simp only [r]
     linear_combination (BV j (U t) (s t) * ↑((hb t).unit⁻¹)) * h1 + h2
   have hunit : IsUnit uj := IsUnit.of_mul_eq_one wj hmul
   refine ⟨hunit.unit, fun W e he => ?_⟩
@@ -2577,8 +2560,7 @@ theorem app_isoUnitOfPullbackIso_hom (φ : Y' ⟶ Y) [IsIso φ] (M : Y.Modules)
     have h := congrArg (fun ψ => Scheme.Modules.Hom.app ψ W t)
       (IsIso.inv_hom_id (show (𝟙_ Y.Modules) ⟶ (Scheme.Modules.pushforward φ).obj (𝟙_ Y'.Modules) from
         φ.unitToPushforwardUnit))
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app, CategoryTheory.comp_apply,
-      CategoryTheory.id_apply] at h
+    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app, CategoryTheory.comp_apply] at h
     exact h
   rw [isoUnitOfPullbackIso, Iso.trans_hom, asIso_hom, Iso.symm_hom, asIso_inv, Scheme.Modules.Hom.comp_app,
     CategoryTheory.comp_apply, h1]
@@ -2718,7 +2700,7 @@ theorem solution
     · simp only [nodeSectionFst, rigSection, curveChange, graphOver_eq_lift, pullback.map, Category.assoc, pullback.lift_fst,
         pullback.lift_fst_assoc, Category.id_comp]
     · simp only [nodeSectionFst, rigSection, curveChange, graphOver_eq_lift, pullback.map, Category.assoc, pullback.lift_snd,
-        pullback.lift_snd_assoc, Category.id_comp, Category.comp_id]
+        Category.id_comp, Category.comp_id]
   have hjV : ∀ j, IsLocalRing.closedPoint k ∈ nodeLocus x i i' p p' (𝟙 _) j V := fun j =>
     TwoGluedCurvesN7.mem_nodeLocus x i i' p p' (𝟙 _) hnode j V _ (by rw [hsec]; exact hnodeV j)
 

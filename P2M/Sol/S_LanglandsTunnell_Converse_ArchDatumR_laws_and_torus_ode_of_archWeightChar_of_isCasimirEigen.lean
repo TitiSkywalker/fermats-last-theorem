@@ -1,15 +1,15 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_LanglandsTunnell_Converse_continuous_archW_and_isArchSmoothAt_and_archCasimirAt_eq_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_splitTorus_of_isArchSmoothAt_of_archCasimirAt_eq
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_continuous_archW_and_isArchSmoothAt_and_archCasimirAt_eq_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_splitTorus_of_isArchSmoothAt_of_archCasimirAt_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
 
 set_option autoImplicit false
@@ -98,7 +98,7 @@ theorem J_splitTorus_coe (y : ℝ) (hy : 0 < y) :
   show (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) * !![Real.exp (Real.log y / 2), 0; 0, Real.exp (-(Real.log y / 2))] = _
   rw [exp_log_half y hy, exp_neg_log_half y hy]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem sheet_eq_smul (ε y : ℝ) (hy : 0 < y) :
     (!![ε * Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ) =

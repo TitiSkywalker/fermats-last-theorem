@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_hermite_fourfold_twoSheet_reflection_eq_sum_filter
+module
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_hermite_fourfold_twoSheet_reflection_eq_sum_filter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_coe_eq_heckeU_pow_and_qCoeff_sub_pow_mem_span
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_exists_coe_eq_heckeU_pow_and_qCoeff_sub_pow_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_cuspForm_mul_ordCompl_qCoeff_congr_pow_of_sq_dvd
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

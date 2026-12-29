@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Mathlib.Algebra.Group.Submonoid.Membership
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
+module
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Mathlib.Algebra.Group.Submonoid.Membership
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LanglandsTunnell.ExplicitLift.map_red_injOn_closure :
     Set.InjOn (fun M : Matrix (Fin 2) (Fin 2) (ℤ√(-2)) => M.map FLT.ExplicitLift.red)

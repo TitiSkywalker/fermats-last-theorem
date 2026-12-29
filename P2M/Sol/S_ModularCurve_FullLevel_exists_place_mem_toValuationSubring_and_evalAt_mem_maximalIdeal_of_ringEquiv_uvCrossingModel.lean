@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_two_le_ringKrullDim
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_AlgebraicCurve_isCurveOver_iff_exists_transcendental_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_two_le_ringKrullDim
+public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_iff_exists_transcendental_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_forall_mem_iff_isIntegral_and_eq_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_place_mem_toValuationSubring_and_evalAt_mem_maximalIdeal_of_ringEquiv_uvCrossingModel
 attribute [-instance] instTopologicallyFGOfFiniteType AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -60,7 +64,7 @@ theorem exists_prime_ne_bot_not_mem {R : Type*} [CommRing R] [IsDomain R] [IsNoe
   have hxnot : ∀ i ∈ (Ideal.span {π} : Ideal R).minimalPrimes, x ∉ i := by
     intro i hi hxi
     apply hxU
-    simp only [Set.mem_iUnion, Finset.mem_coe, id]
+    simp only [Set.mem_iUnion, Finset.mem_coe]
     exact ⟨i, hfin.mem_toFinset.mpr hi, hxi⟩
   have hx0 : x ≠ 0 := by
     rintro rfl; exact hxnot p₀ hp₀ (zero_mem _)
@@ -84,7 +88,7 @@ theorem exists_prime_ne_bot_not_mem {R : Type*} [CommRing R] [IsDomain R] [IsNoe
       rw [bot_lt_iff_ne_bot]
       rintro rfl
       have : π ∈ (⊥ : Ideal R) := hq.1.2 (Ideal.subset_span rfl)
-      exact hπ0 (by simpa using this)
+      exact hπ0 (this)
 
     have h1 : (⊥ : Ideal R).height < q.height := Ideal.height_strict_mono_of_isPrime hq0
     have h2 : q.height < p.height := Ideal.height_strict_mono_of_isPrime hlt
@@ -368,7 +372,7 @@ theorem solution
       have hxeq : (x : ↥k₀) = ((u⁻¹ : (↥A₀)ˣ) : ↥A₀) * (π₀⁻¹) ^ n := by
         have h1 : (x⁻¹ : ↥k₀) = ((u : ↥A₀) : ↥k₀) * (π₀ : ↥k₀) ^ n := by
           have := congrArg (fun z : ↥A₀ => (z : ↥k₀)) hu
-          simpa using this
+          exact this
         have huinv : (((u⁻¹ : (↥A₀)ˣ) : ↥A₀) : ↥k₀) = (((u : ↥A₀)) : ↥k₀)⁻¹ := by
           have h2 : ((u : ↥A₀) : ↥k₀) * (((u⁻¹ : (↥A₀)ˣ) : ↥A₀) : ↥k₀) = 1 := by
             rw [show ((u : ↥A₀) : ↥k₀) * (((u⁻¹ : (↥A₀)ˣ) : ↥A₀) : ↥k₀) =
@@ -487,7 +491,7 @@ theorem solution
     by_contra hxA
     have hx0 : x ≠ 0 := by
       rintro rfl
-      exact hxA (by simpa using A.zero_mem)
+      exact hxA (A.zero_mem)
     have hxinv : (x⁻¹ : ↥k₀) ∈ A₀ := by
       rw [hmemA₀]
       rcases A.mem_or_inv_mem (x : AlgebraicClosure ℚ) with h | h
@@ -499,7 +503,7 @@ theorem solution
       obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hu
       have hw' : (x⁻¹ : ↥k₀) * (w : ↥A₀) = 1 := by
         have := congrArg (fun z : ↥A₀ => (z : ↥k₀)) hw
-        simpa using this
+        exact this
       have hwx : ((w : ↥A₀) : ↥k₀) = x := by
         have := eq_inv_of_mul_eq_one_right hw'
         simpa using this
@@ -510,7 +514,7 @@ theorem solution
     obtain ⟨y, hy⟩ := hxnu
     have hy' : ((y : ↥A₀) : ↥k₀) * π₀ = x⁻¹ := by
       have := congrArg (fun z : ↥A₀ => (z : ↥k₀)) hy
-      simpa using this
+      exact this
 
     have hyW : ((y : ↥A₀) : AlgebraicClosure ℚ) ∈ W := hA₀W _ ((hmemA₀ _).mp (y : ↥A₀).2)
     apply hπW
@@ -521,7 +525,7 @@ theorem solution
     have hk : (π₀ : ↥k₀) * (((y : ↥A₀) : ↥k₀) * x) = 1 := by
       rw [← mul_assoc, mul_comm (π₀ : ↥k₀), hy', inv_mul_cancel₀ hx0]
     have := congrArg (fun z : ↥k₀ => (z : AlgebraicClosure ℚ)) hk
-    simpa using this
+    exact this
   have hAk : ∀ x : ↥k₀, algebraMap ↥k₀ (AlgebraicClosure ℚ) x ∈ A ↔ x ∈ A₀ := fun x => (hmemA₀ x).symm
   haveI : Algebra.IsAlgebraic ↥k₀ (AlgebraicClosure ℚ) := Algebra.IsAlgebraic.tower_top (K := ℚ) ↥k₀
   have hWA : W = A :=

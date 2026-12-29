@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma1_isIntegralQExp_eisenstein_four_six
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem bernoulli_four : bernoulli 4 = -1 / 30 := by
 theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
   rw [bernoulli'_def]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
-    bernoulli'_three, bernoulli'_four, bernoulli'_eq_zero_of_odd (by decide : Odd 5) (by norm_num)]
+    bernoulli'_four, bernoulli'_eq_zero_of_odd (by decide : Odd 5) (by norm_num)]
   norm_num [Nat.choose]
 
 theorem bernoulli_six : bernoulli 6 = 1 / 42 := by

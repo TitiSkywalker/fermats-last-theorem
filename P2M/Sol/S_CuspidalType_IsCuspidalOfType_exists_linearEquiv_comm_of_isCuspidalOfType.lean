@@ -1,13 +1,17 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_IsCuspidalOfType_toSubmodule_eq_top_of_ne_bot
-import Theorems.Thm_CuspidalType_character_scalar_mul
-import Theorems.Thm_CuspidalType_character_unipotent
-import Theorems.Thm_CuspidalType_character_unipotent_mul_diagElem
-import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
-import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
-import Theorems.Thm_CuspidalType_exists_conj_eq_torus
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_IsCuspidalOfType_toSubmodule_eq_top_of_ne_bot
+public import Theorems.Thm_CuspidalType_character_scalar_mul
+public import Theorems.Thm_CuspidalType_character_unipotent
+public import Theorems.Thm_CuspidalType_character_unipotent_mul_diagElem
+public import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
+public import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
+public import Theorems.Thm_CuspidalType_exists_conj_eq_torus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_exists_linearEquiv_comm_of_isCuspidalOfType
 
 set_option autoImplicit false
@@ -42,7 +46,7 @@ theorem unipotent_zero : unipotent q 0 = 1 := by
 
 theorem scalarElem_comm (d : (ZMod q)ˣ) (g : GL2 q) : g * scalarElem q d = scalarElem q d * g := by
   apply Units.ext
-  simp only [Units.val_mul, scalarElem, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.val_mul, scalarElem, Units.coe_map, MonoidHom.coe_coe]
   exact ((Matrix.scalar_commute (d : ZMod q) (fun r' => Commute.all _ _)
     (g : Matrix (Fin 2) (Fin 2) (ZMod q))).eq).symm
 

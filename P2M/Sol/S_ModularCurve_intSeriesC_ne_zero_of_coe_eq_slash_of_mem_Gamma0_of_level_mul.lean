@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ModularCurve_exists_mul_ofPowerSeries_eq_of_diamondAutHBar_apply_eq_coeffEmb_of_level_mul
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+public import Theorems.Thm_ModularCurve_exists_mul_ofPowerSeries_eq_of_diamondAutHBar_apply_eq_coeffEmb_of_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_intSeriesC_ne_zero_of_coe_eq_slash_of_mem_Gamma0_of_level_mul
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing
 attribute [-instance] AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul
@@ -41,7 +45,7 @@ variable {M : ℕ} {H : Subgroup (ZMod M)ˣ}
 theorem T_mem_GammaH : ModularGroup.T ∈ GammaH M H := by
   rw [mem_GammaH_iff]
   have hT0 : ModularGroup.T ∈ Gamma0 M := by
-    rw [Gamma0_mem]; simp [ModularGroup.T]
+    rw [Gamma0_mem]; simp
   refine ⟨hT0, ?_⟩
   have : gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
@@ -139,7 +143,7 @@ theorem intSeriesC_eq_zero_iff {K K' : Type*} [Field K] [Field K'] (f : K →+* 
 theorem c_intSeriesC_eq_Q {φ : UpperHalfPlane → ℂ} {P : PowerSeries ℤ} (hP : IsIntegralQExp φ P) :
     c (intSeriesC ℚ P) = Q φ := by
   rw [coeffMap_intSeriesC]
-  simp only [intSeriesC, Q]
+  simp only [intSeriesC]
   rw [hP]
 
 variable {M : ℕ} {H : Subgroup (ZMod M)ˣ} {k : ℤ}
@@ -173,7 +177,7 @@ private abbrev _root_.ValNz.T (γ : SL(2, ℤ)) (k : ℤ) (φ : UpperHalfPlane �
 
 p2m_export "ValNz" "T"
 theorem T_zero (γ : SL(2, ℤ)) (k : ℤ) (φ : UpperHalfPlane → ℂ) : T γ k φ 0 = Q φ := by
-  simp [T, SlashAction.slash_one]
+  simp [T]
 
 theorem slash_slash_pow (γ : SL(2, ℤ)) (k : ℤ) (φ : UpperHalfPlane → ℂ) (i : ℕ) :
     ((φ ∣[k] (γ : GL (Fin 2) ℝ)) ∣[k] ((γ ^ i : SL(2, ℤ)) : GL (Fin 2) ℝ)) =
@@ -265,7 +269,7 @@ theorem cx_mul_Q (O : Orb M H γ k) : c O.x * Q ⇑O.h = Q ⇑O.h₁ := by
 
 theorem T_one (O : Orb M H γ k) : T γ k ⇑O.h 1 = Q ⇑O.h₁ := by
   rw [O.hhs]
-  simp [T, pow_one]
+  simp [T]
 
 theorem y_zero (O : Orb M H γ k) : O.y 0 = O.x := by
   have h0 := O.y_T 0
@@ -293,7 +297,7 @@ abbrev toA (P : PowerSeries ℤ) : PowerSeries ↥(GaloisRep.ratLocalizedAt p) :
 theorem toA_subtype (P : PowerSeries ℤ) :
     (toA p P).map (GaloisRep.ratLocalizedAt p).subtype = P.map (Int.castRingHom ℚ) := by
   ext n
-  simp [toA, PowerSeries.coeff_map]
+  simp [PowerSeries.coeff_map]
 
 theorem ofPowerSeries_toA (P : PowerSeries ℤ) :
     HahnSeries.ofPowerSeries ℤ ℚ ((toA p P).map (GaloisRep.ratLocalizedAt p).subtype) = intSeriesC ℚ P := by

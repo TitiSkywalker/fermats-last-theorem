@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Selmer
-import P2M.Util
-import P2M.Sol.S_Rep_dualTwist_of_invariants_eq_bot_of_forall_linearMap_eq_zero
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Selmer
+public import P2M.Util
+public import P2M.Sol.S_Rep_dualTwist_of_invariants_eq_bot_of_forall_linearMap_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

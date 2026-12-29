@@ -1,9 +1,15 @@
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MulAction_ncard_orbit_inter_orbit_mul_card
 
 open MulAction
@@ -47,7 +53,7 @@ theorem card_smul_mem_eq [Finite G] (H : Subgroup G) (x : X) (B : Set X) :
       Nat.card (stabilizer H x) := by
     rintro ⟨_, ⟨h₀, rfl⟩⟩
     rw [← card_fiber_smul_eq x h₀]
-    exact Nat.card_congr (Equiv.subtypeEquivRight fun h => by simp [Subtype.ext_iff])
+    exact Nat.card_congr (Equiv.subtypeEquivRight fun h => by simp)
   have := card_preimage_eq_mul_of_card_fiber (fun h : H => (⟨h • x, mem_orbit x h⟩ : orbit H x))
     (Nat.card (stabilizer H x)) hfib {o | (o : X) ∈ B}
   rw [← Nat.card_coe_set_eq]

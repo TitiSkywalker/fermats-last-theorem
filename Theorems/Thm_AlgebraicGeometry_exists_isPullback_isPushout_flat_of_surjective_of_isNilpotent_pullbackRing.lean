@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_isPullback_isPushout_flat_of_surjective_of_isNilpotent_pullbackRing
+module
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_isPullback_isPushout_flat_of_surjective_of_isNilpotent_pullbackRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent CerednikDrinfeld.SpecialFormal.ModuliPackage~isLocalization_away_pullbackRing_of_comp_eq"

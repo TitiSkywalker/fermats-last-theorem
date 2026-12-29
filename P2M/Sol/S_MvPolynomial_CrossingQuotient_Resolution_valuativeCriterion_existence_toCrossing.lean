@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_comp_resolutionChart_eq_of_valuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_comp_resolutionChart_eq_of_valuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_valuativeCriterion_existence_toCrossing
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ variable {A : Type*} [CommRing A]
 theorem eval₂Hom_rel (s : W) (f : W →+* A) (a b : A) (h : a * b = f s) :
     eval₂Hom f ![a, b] (X 0 * X 1 - C s : MvPolynomial (Fin 2) W) = 0 := by
   rw [map_sub, map_mul, eval₂Hom_X', eval₂Hom_X', eval₂Hom_C]
-  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [h, sub_self]
 
 noncomputable def pointHom (s : W) (f : W →+* A) (a b : A) (h : a * b = f s) :

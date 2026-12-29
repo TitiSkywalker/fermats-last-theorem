@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_BaseChange
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_exists_mulEquiv_point_baseChange_and_addEquiv_points_baseChange
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_exists_mulEquiv_point_baseChange_and_addEquiv_points_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

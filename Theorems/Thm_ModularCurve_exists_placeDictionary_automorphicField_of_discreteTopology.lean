@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_AutomorphicField
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.Analysis.Meromorphic.Order
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_placeDictionary_automorphicField_of_discreteTopology
+module
+public import Definitions.Def_ModularCurve_AutomorphicField
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.Analysis.Meromorphic.Order
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_placeDictionary_automorphicField_of_discreteTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

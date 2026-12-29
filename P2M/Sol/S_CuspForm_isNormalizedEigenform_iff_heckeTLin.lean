@@ -1,7 +1,11 @@
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_isNormalizedEigenform_iff_heckeTLin
 
 theorem solution {N : ℕ} [NeZero N] (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) :

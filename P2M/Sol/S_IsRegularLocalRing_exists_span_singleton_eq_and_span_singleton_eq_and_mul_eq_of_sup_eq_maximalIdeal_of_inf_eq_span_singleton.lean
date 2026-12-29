@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_exists_span_singleton_eq_and_span_singleton_eq_and_mul_eq_of_sup_eq_maximalIdeal_of_inf_eq_span_singleton
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem exists_eq_span_singleton {R : Type*} [CommRing R] [IsRegularLocalRing R]
     intro p hp
     rw [IsDomain.minimalPrimes_eq_singleton_bot, Set.mem_singleton_iff] at hp
     subst hp
-    simpa using hu0
+    exact hu0
   have hreg := (IsRegularLocalRing.quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem R hu𝔪 hu2 hmin).1
   haveI := hreg
   haveI : IsDomain (R ⧸ Ideal.span {u}) := IsRegularLocalRing.isDomain _

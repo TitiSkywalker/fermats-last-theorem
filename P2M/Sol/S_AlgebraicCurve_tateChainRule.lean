@@ -1,18 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_AlgebraicCurve_PlaceCompletion
-import Definitions.Def_AlgebraicCurve_TateResidueCurrency
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_AlgebraicCurve_PlaceCompletion
+public import Definitions.Def_AlgebraicCurve_TateResidueCurrency
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AlgebraicCurve_tateChainRule
 
@@ -799,7 +805,7 @@ theorem kwF4gRRTate_clearPole (πh : u.adicCompletionIntegers) (hπh : Irreducib
         : u.adicCompletion)) * (b : u.adicCompletion)
       = (πh : u.adicCompletion)^M := by
     have := congrArg (algebraMap u.adicCompletionIntegers u.adicCompletion) hπheq
-    simp only [map_mul, map_pow] at this
+    simp only [map_pow] at this
     exact this
 
   rw [← hπheqK, mul_assoc, hbfh]

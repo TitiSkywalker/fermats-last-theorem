@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_HopfAlgebra_exists_basis_tateOort_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_HopfAlgebra_exists_basis_tateOort_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_prime_and_exists_isLocalizationAway_of_not_module_finite_of_natCard_algHom_eq_two
 
 open scoped TensorProduct
@@ -303,9 +308,9 @@ theorem nonempty_TOData [Module.Finite ℚ (KQ K)] (h2 : Module.finrank ℚ (KQ 
   obtain ⟨e, a, b, he0, hab, hε, hxx, hΔ, -⟩ :=
     HopfAlgebra.exists_basis_tateOort_two (R := ℚ) (H := KQ K) h2
   have hc0 : e.coord 1 (e 0) = 0 := by
-    simp [Module.Basis.coord_apply, Module.Basis.repr_self]
+    simp [Module.Basis.coord_apply]
   have hc1 : e.coord 1 (e 1) = 1 := by
-    simp [Module.Basis.coord_apply, Module.Basis.repr_self]
+    simp [Module.Basis.coord_apply]
   have hε1 : εQ K (e 1) = 0 := hε
   refine ⟨⟨e 1, a, b, e.coord 1, hab, hε1, hxx, hΔ, by rw [← he0]; exact hc0, hc1, fun w => ?_⟩⟩
   have hw := (e.sum_repr w).symm
@@ -330,7 +335,7 @@ theorem TOData.mul_eq (α β γ δ : ℚ) :
     (α • (1 : KQ K) + β • T.x) * (γ • (1 : KQ K) + δ • T.x) =
       (α * γ) • (1 : KQ K) + (α * δ + β * γ + T.a * β * δ) • T.x := by
   have hxx := T.hxx
-  simp only [Algebra.smul_def, mul_one] at hxx ⊢
+  simp only [Algebra.smul_def] at hxx ⊢
   simp only [map_add, map_mul]
   linear_combination (algebraMap ℚ (KQ K) β * algebraMap ℚ (KQ K) δ) * hxx
 
@@ -695,7 +700,7 @@ lemma e_mul_e (i j : ι) : e R ι i * e R ι j = if i = j then e R ι i else 0 :
   by_cases h : i = j
   · subst h
     by_cases hk : k = i <;> simp [hk]
-  · simp only [Pi.mul_apply, Pi.single_apply, if_neg h, Pi.zero_apply]
+  · simp only [Pi.mul_apply, Pi.single_apply, if_neg h]
     by_cases hk : k = i
     · subst hk; simp [h]
     · simp [hk]
@@ -740,7 +745,7 @@ lemma comulLin_mul (f g : ι → R) :
   have key : (LinearMap.mul R (ι → R)).compr₂ (comulLin R ι)
       = (LinearMap.mul R ((ι → R) ⊗[R] (ι → R))).compl₁₂ (comulLin R ι) (comulLin R ι) := by
     refine (Pi.basisFun R ι).ext fun a => (Pi.basisFun R ι).ext fun b => ?_
-    simp only [LinearMap.compr₂_apply, LinearMap.mul_apply', LinearMap.compl₁₂_apply,
+    simp only [LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
       Pi.basisFun_apply]
     exact comulLin_mul_e R ι a b
   exact congr($key f g)
@@ -792,7 +797,7 @@ lemma lTensor_counit_e (g : ι) :
     AlgHom.id_apply, counit_e, sub_eq_zero, TensorProduct.tmul_ite]
   simp_rw [show ∀ a : ι, (g = a) = (a = g) from fun a => propext eq_comm]
   rw [Finset.sum_ite_eq' Finset.univ g, if_pos (Finset.mem_univ _)]
-  simp [Algebra.TensorProduct.rid_symm_apply]
+  simp
 
 lemma algHom_ext_e {B : Type*} [Semiring B] [Algebra R B] {φ ψ : (ι → R) →ₐ[R] B}
     (h : ∀ g, φ (e R ι g) = ψ (e R ι g)) : φ = ψ := by
@@ -1078,7 +1083,7 @@ def chiU : G2 →* K where
     rcases G2_cases a with rfl | rfl <;> rcases G2_cases b with rfl | rfl <;>
       simp [gg_mul_gg, hu]
 
-theorem chiU_one : chiU u hu 1 = 1 := by simp [chiU]
+theorem chiU_one : chiU u hu 1 = 1 := by simp
 
 theorem chiU_gg : chiU u hu gg = u := by simp [chiU]
 

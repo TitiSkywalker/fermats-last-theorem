@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_TwoChart_germToFunctionField_app_iotaInf_mul_germToFunctionField_app_iotaFin_pow_eq
 
 set_option autoImplicit false
@@ -116,7 +122,7 @@ theorem germ_secInf_mul_germ_secFin_pow_eq (q : XMid A K j)
   rw [hF, hF, hI, ← map_pow, ← map_mul, ← map_pow, ← map_mul]
   congr 2
   apply Subtype.ext
-  simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, coe_chartIncl, coe_jChartFin]
+  simp only [Subalgebra.coe_mul, coe_chartIncl, coe_jChartFin]
   exact hab
 
 theorem germToFunctionField_secInf_mul_pow_eq {Z : Scheme.{u}} [IsIntegral Z] (h : Z ⟶ ModularCurve.TwoChartModel A K j)

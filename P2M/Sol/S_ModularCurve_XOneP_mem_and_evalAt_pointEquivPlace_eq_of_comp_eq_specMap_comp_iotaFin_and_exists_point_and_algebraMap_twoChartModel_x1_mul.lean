@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
 
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import P2M.Util
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_mem_and_evalAt_pointEquivPlace_eq_of_comp_eq_specMap_comp_iotaFin_and_exists_point_and_algebraMap_twoChartModel_x1_mul
 
 set_option autoImplicit false
@@ -271,5 +276,4 @@ theorem solution
             (((eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ))).app ((ModularCurve.TwoChart.ιFin A (↥K) j) ''ᵁ ⊤)).hom
               (((ModularCurve.TwoChart.ιFin A (↥K) j).appIso ⊤).inv
                 ((Scheme.ΓSpecIso (CommRingCat.of ↥(ModularCurve.TwoChart.chartAlgFin A (↥K) j))).inv (algebraMap A ↥(ModularCurve.TwoChart.chartAlgFin A (↥K) j) a)))))) =
-        algebraMap (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)) (algebraMap A (AlgebraicClosure ℚ) a)) := by
-  exact ⟨K5_eval p M L K A j Mη eη heη, K5_conv p M L K A j Mη eη heη, K5_const p M L K A j Mη eη heη⟩
+        algebraMap (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)) (algebraMap A (AlgebraicClosure ℚ) a)) := ⟨K5_eval p M L K A j Mη eη heη, K5_conv p M L K A j Mη eη heη, K5_const p M L K A j Mη eη heη⟩

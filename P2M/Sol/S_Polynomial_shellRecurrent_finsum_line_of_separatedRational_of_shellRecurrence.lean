@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_shellRecurrent_finsum_line_of_separatedRational_of_shellRecurrence
 
 set_option autoImplicit false
@@ -49,12 +55,12 @@ theorem shiftFinite_of_rec (x : ℤ → ℂ) (N : ℤ) (E : Polynomial ℂ) (M :
     rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos _)] at h
     simp only [Pi.neg_apply, Pi.smul_apply, Finset.sum_apply, sh_apply, smul_eq_mul]
     have e0 : x (N + ((k + n : ℕ) : ℤ) - ((0 : ℕ) : ℤ)) = s (n + k) := by
-      simp only [hs, seqAt_apply, Nat.cast_zero, sub_zero, Nat.cast_add]; ring_nf
+      simp only [hs, seqAt_apply, sub_zero, Nat.cast_add]; ring_nf
     have ei : ∀ i ∈ Finset.Ico 1 (d + 1), E.coeff i * x (N + ((k + n : ℕ) : ℤ) - (i : ℤ)) = E.coeff i * s (n + (k - i)) := by
       intro i hi
       have hi' : i ≤ k := le_trans (Nat.lt_succ_iff.1 (Finset.mem_Ico.1 hi).2) hkd
       congr 1
-      simp only [hs, seqAt_apply]; congr 1; push_cast; omega
+      simp only [hs]; congr 1; push_cast; omega
     rw [e0, Finset.sum_congr rfl ei] at h
     rw [← mul_right_inj' hE0, mul_neg, ← mul_assoc, mul_inv_cancel₀ hE0, one_mul]
     linear_combination h
@@ -117,7 +123,7 @@ theorem sr_of_shiftFinite (x : ℤ → ℂ) (N : ℤ) (hN : ∀ m : ℤ, m < N �
     apply Finset.sum_subset (Finset.range_mono (by omega))
     intro i hi hi'
     rw [Polynomial.coeff_eq_zero_of_natDegree_lt, zero_mul]
-    simp only [Finset.mem_range, not_lt] at hi hi'; omega
+    simp only [Finset.mem_range] at hi hi'; omega
   rw [hsum]
 
   obtain ⟨k, rfl⟩ : ∃ k, m = k + r := ⟨m - r, by omega⟩
@@ -137,10 +143,10 @@ theorem sr_of_shiftFinite (x : ℤ → ℂ) (N : ℤ) (hN : ∀ m : ℤ, m < N �
   have h0 := congrArg (fun (w : W) => (w : ℕ → ℂ) 0) (show Polynomial.aeval T p ⟨_, hw⟩ = 0 by rw [hp, LinearMap.zero_apply])
   simp only [Polynomial.aeval_eq_sum_range, LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_zero,
     Pi.zero_apply, Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, hTpow, sh_apply,
-    smul_eq_mul, zero_add, ← hr] at h0
+    zero_add, ← hr] at h0
   rw [← h0]
   refine Finset.sum_congr rfl fun j _ => ?_
-  simp only [sh_apply, seqAt_apply]; ring_nf
+  simp only [seqAt_apply]; ring_nf
 
 end ShellRec
 p2m_reactivate "P2MW.S_Polynomial_shellRecurrent_finsum_line_of_separatedRational_of_shellRecurrence.ShellRec"
@@ -249,7 +255,7 @@ theorem sh_one_convR (v f : ℕ → ℂ) : sh 1 (convR v f) = f 0 • sh 1 v + c
   funext m
   simp only [sh_apply, convR_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rw [Finset.sum_range_succ', add_comm]
-  simp only [Nat.sub_zero, Nat.add_sub_add_right, zero_add]
+  simp only [Nat.sub_zero, Nat.add_sub_add_right]
 
 theorem shiftFinite_convR {u v : ℕ → ℂ} (hu : ShiftFinite u) (hv : ShiftFinite v) : ShiftFinite (convR v u) := by
   classical
@@ -347,9 +353,9 @@ theorem shiftFinite_geom (c α : ℂ) : ShiftFinite (fun m => c * α ^ m) := by
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 hf
     rw [map_smul]
     refine Submodule.smul_mem _ _ (Submodule.mem_span_singleton.2 ⟨α, ?_⟩)
-    funext n; simp only [sh_apply, Pi.smul_apply, smul_eq_mul, g, pow_succ]; ring
+    funext n; simp only [sh_apply, Pi.smul_apply, smul_eq_mul, g]; ring
   · refine Submodule.mem_span_singleton.2 ⟨α ^ k, ?_⟩
-    funext n; simp only [sh_apply, Pi.smul_apply, smul_eq_mul, g, pow_add]; ring
+    funext n; simp only [sh_apply, Pi.smul_apply, smul_eq_mul, g]; ring
 
 theorem shiftFinite_sh {s : ℕ → ℂ} (hs : ShiftFinite s) (j : ℕ) : ShiftFinite (sh j s) :=
   shiftFinite_of_eventually hs 0 j 0 (fun k _ => by rw [add_zero, sh_sh, add_comm])
@@ -376,13 +382,13 @@ theorem finsum_line_eq_boxLine (w : ℤ × ℤ → ℂ) (N₁ N₂ : ℤ) (hw : 
   let B : Finset (ℤ × ℤ) := Finset.Icc N₁ (N₁ + m) ×ˢ Finset.Icc N₂ (N₂ + m)
   have hsupp : F.support ⊆ (B : Set (ℤ × ℤ)) := by
     intro n hn
-    simp only [Function.mem_support, F, ne_eq, ite_eq_right_iff, not_forall, exists_prop] at hn
+    simp only [Function.mem_support, F, ne_eq, ite_eq_right_iff, not_forall] at hn
     obtain ⟨hl, hne⟩ := hn
     have hx1 : N₁ ≤ n.1 := by by_contra h; exact hne (hw _ (Or.inl (not_le.1 h)))
     have hy1 : N₂ ≤ n.2 := by by_contra h; exact hne (hw _ (Or.inr (not_le.1 h)))
     have he₁' : (1 : ℤ) ≤ e₁ := by exact_mod_cast he₁
     have he₂' : (1 : ℤ) ≤ e₂ := by exact_mod_cast he₂
-    simp only [B, Finset.coe_product, Finset.coe_Icc, Set.mem_prod, Set.mem_Icc]
+    simp only [B, Finset.coe_product, Finset.coe_Icc, Set.mem_prod]
     refine ⟨⟨hx1, ?_⟩, ⟨hy1, ?_⟩⟩ <;> nlinarith
   rw [finsum_eq_sum_of_support_subset F hsupp]
 
@@ -446,17 +452,17 @@ theorem boxLine_mul (e₁ e₂ : ℕ) (he₁ : 0 < e₁) (he₂ : 0 < e₂) (p q
     simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range, ha', hc']
     refine ⟨⟨by omega, by omega⟩, by omega⟩
   · intro jl hjl
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hjl
+    simp only [Finset.mem_filter, Finset.mem_product] at hjl
     obtain ⟨⟨h1, h2⟩, h3⟩ := hjl
     simp only [Finset.mem_filter, Finset.mem_range]
     refine ⟨by omega, ⟨jl.1, rfl⟩, ?_⟩
     rw [show m - e₁ * jl.1 = e₂ * jl.2 by omega]; exact ⟨jl.2, rfl⟩
   · intro i hi
-    simp only [Finset.mem_filter, Finset.mem_range] at hi
+    simp only [Finset.mem_filter] at hi
     obtain ⟨him, ⟨a, ha⟩, -⟩ := hi
     simp only; rw [ha, Nat.mul_div_cancel_left _ he₁]
   · intro jl hjl
-    simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hjl
+    simp only [Finset.mem_filter, Finset.mem_product] at hjl
     obtain ⟨⟨h1, h2⟩, h3⟩ := hjl
     refine Prod.ext ?_ ?_
     · show e₁ * jl.1 / e₁ = jl.1; exact Nat.mul_div_cancel_left _ he₁
@@ -511,18 +517,18 @@ theorem exists_coord (D : Polynomial ℂ) (hD : D.eval 0 ≠ 0) (K : ℕ) (hK : 
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective ρ (LinearMap.ker_eq_bot.2 hρ)
   refine ⟨fun k => (g (Pi.single k 1) : ℕ → ℂ), fun k => (g (Pi.single k 1)).2, fun s hs => ?_⟩
   have h1 : g (ρ ⟨s, hs⟩) = ⟨s, hs⟩ := by
-    have := congrArg (fun f => f ⟨s, hs⟩) hg; simpa using this
+    have := congrArg (fun f => f ⟨s, hs⟩) hg; exact this
   have h2 : ρ ⟨s, hs⟩ = ∑ k : Fin K, s k • (Pi.single k (1 : ℂ) : Fin K → ℂ) := by
     funext k'
     simp only [ρ, LinearMap.coe_mk, AddHom.coe_mk, Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul,
-      mul_ite, mul_one, mul_zero]
+      mul_ite, mul_zero]
     rw [Finset.sum_ite_eq]; simp
   rw [h2, map_sum] at h1
   have h3 := congrArg (fun (w : S) => (w : ℕ → ℂ)) h1
-  simp only [map_smul, Submodule.coe_sum, Submodule.coe_smul] at h3
+  simp only [map_smul, Submodule.coe_sum] at h3
   funext m
   have := congrFun h3 m
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
+  simp only [Finset.sum_apply, smul_eq_mul] at this
   exact this.symm
 
 theorem shiftFinite_of_mem_solSpace (D : Polynomial ℂ) (hD : D.eval 0 ≠ 0) (K : ℕ) (hK : D.natDegree ≤ K)
@@ -686,7 +692,7 @@ theorem solution
     have h2 : (fun j l : ℕ => A (N₁ + (j : ℤ), N₁ + (l : ℤ)) * b (N₁ + (j : ℤ)) * α ^ (N₁ + (j : ℤ)) * β ^ (N₁ + (l : ℤ))) =
         fun j l => ∑ k : Fin K, p k j * q k l := by
       funext j l
-      simp only [p, q, hdec j l, Finset.sum_mul, Finset.mul_sum]
+      simp only [q, hdec j l, Finset.sum_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl fun k _ => ?_; ring
     rw [h2, boxLine_sum]
     refine Finset.sum_congr rfl fun k _ => ?_

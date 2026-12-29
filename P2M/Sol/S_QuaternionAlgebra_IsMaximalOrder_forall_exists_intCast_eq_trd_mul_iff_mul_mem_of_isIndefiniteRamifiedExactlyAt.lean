@@ -1,13 +1,17 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_dvd_trd_of_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_forall_dvd_trd_mul_of_ne_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_dvd_nrd_of_forall_dvd_trd_mul_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_forall_sq_dvd_trd_mul_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mul_eq_natCast_smul_of_dvd_nrd_of_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_dvd_trd_of_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_forall_dvd_trd_mul_of_ne_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_dvd_nrd_of_forall_dvd_trd_mul_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_forall_sq_dvd_trd_mul_of_isIndefiniteRamifiedExactlyAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_forall_exists_intCast_eq_trd_mul_iff_mul_mem_of_isIndefiniteRamifiedExactlyAt
 attribute [-instance] CerednikDrinfeld.CosetGraph.projGraphAction CerednikDrinfeld.CosetGraph.projVertMulAction CerednikDrinfeld.CosetGraph.awayVertMulAction CerednikDrinfeld.CosetGraph.actionKer_normal CerednikDrinfeld.CosetGraph.vertMulAction CerednikDrinfeld.Mumford.dartAction
 attribute [-simp] QuaternionAlgebra.ClassSet.map_mk QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -22,7 +26,7 @@ namespace Codiff29
 variable {a b : ℚ}
 
 theorem trd_smul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd (c • x) = c * trd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [trd]; ring
+  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp; ring
 
 theorem trd_zsmul' (n : ℤ) (x : ℍ[ℚ, a, b]) : trd (n • x) = n * trd x := by
   rw [← Int.cast_smul_eq_zsmul ℚ, trd_smul']
@@ -48,7 +52,7 @@ theorem re_eq_zero_of_mul_self {μ : ℍ[ℚ, a, b]} {s : ℚ} (hs : s < 0) (hμ
     have : m₀ * m₂ * 2 = 0 := by linarith
     simpa [h] using this
   have h3 : m₃ = 0 := by
-    have : m₀ * m₃ * 2 = 0 := by nlinarith
+    have : m₀ * m₃ * 2 = 0 := by linarith
     simpa [h] using this
   subst h1 h2 h3
   have : m₀ * m₀ = s := by simpa using hR

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import P2M.Util
-import P2M.Sol.S_ModularCurve_inertiaField_comap_isDVR_and_residue_surjective_and_place_fixed
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_inertiaField_comap_isDVR_and_residue_surjective_and_place_fixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois ValuationSubring.instIsAlgClosedResidueField WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ValuationSubring.reduceAt_coe ValuationSubring.reduceAt_one ValuationSubring.reduceAt_natCast ValuationSubring.reduceAt_intCast ValuationSubring.reduceAt_zero WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 set_option autoImplicit false

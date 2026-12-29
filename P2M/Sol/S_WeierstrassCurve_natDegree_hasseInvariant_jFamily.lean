@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natDegree_hasseInvariant_jFamily
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem twoTorsion_eq_A_add_tB :
   rw [twoTorsion_jFamily]
   simp only [polyA, polyB, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_X,
     Polynomial.map_C]
-  simp only [map_neg, map_ofNat, map_mul, map_one]
+  simp only [map_neg, map_ofNat, map_mul]
   ring
 
 noncomputable def cj (n j : ℕ) : k := (n.choose j : k) * ((polyB k) ^ j * (polyA k) ^ (n - j)).coeff (2 * n)
@@ -145,7 +151,7 @@ theorem cj_top (n : ℕ) (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0) :
   have hprod : (polyB k) ^ m * (polyA k) ^ a =
       C ((-4) ^ m * (36 ^ m * 4 ^ a)) * (Polynomial.X ^ (2 * a) * Qm) := by
     rw [polyA_eq, polyB_eq, C_mul_X_add_one_eq h4, C_mul_X_add_one_eq h36, hQm]
-    simp only [mul_pow, map_pow, map_mul, ← pow_mul]
+    simp only [mul_pow, map_pow, map_mul]
     ring
   rw [hprod, Polynomial.coeff_C_mul]
   congr 1

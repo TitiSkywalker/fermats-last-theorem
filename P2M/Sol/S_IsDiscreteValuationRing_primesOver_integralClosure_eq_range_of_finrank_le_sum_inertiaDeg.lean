@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_primesOver_integralClosure_eq_range_of_finrank_le_sum_inertiaDeg
 
 set_option autoImplicit false
@@ -337,7 +343,7 @@ theorem valuationSubring_mem_of_inertiaDeg_le
     obtain ⟨a, ha⟩ := hxn'
     refine ⟨(a : F), hVW.le a.2, ?_⟩
     have := congrArg (fun z : ↥(HeightOneSpectrum.valuationSubringAtPrime F (centreHOS (V i) (hOV i) h0)) => (z : F)) ha
-    simp only [RingHom.comp_apply] at this
+    simp only at this
     rw [← this, mul_comm]
     rfl
 

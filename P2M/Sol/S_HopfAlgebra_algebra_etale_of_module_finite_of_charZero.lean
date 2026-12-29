@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+module
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
 
 set_option maxHeartbeats 3200000

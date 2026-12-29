@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_ProartinianCat
-import P2M.Util
-import P2M.Sol.S_Deformation_ProartinianCat_isCorepresentable_of_preservesLimits
+module
+public import Mathlib
+public import Definitions.Def_Deformations_ProartinianCat
+public import P2M.Util
+public import P2M.Sol.S_Deformation_ProartinianCat_isCorepresentable_of_preservesLimits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] Deformation.ProartinianCat.instFiniteResidueField Deformation.ProartinianCat.instCompactSpace
 attribute [-simp] CategoryTheory.Functor.corepresentableByOfIsInitial_homEquiv_symm_apply CategoryTheory.Functor.representableByOfIsInitial_homEquiv_symm_apply CategoryTheory.Functor.corepresentableByOfIsInitial_homEquiv_apply CategoryTheory.Functor.representableByOfIsInitial_homEquiv_apply
 

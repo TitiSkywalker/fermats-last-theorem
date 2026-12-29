@@ -1,5 +1,11 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_smul_eq_qmPeriodLattice_of_forall_mem_iff_of_smul_eq_qmPeriodMap
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem qmPeriodMap_injective {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matri
       Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply, mul_one, Complex.coe_algebraMap] at hi
     have h0 : ι (x - y) i 0 = 0 := by
       have := congrArg Complex.im hi
-      simpa [hτ, hτ'] using this
+      simpa [hτ] using this
     fin_cases j
     · exact h0
     · have := congrArg Complex.re hi
@@ -38,7 +44,7 @@ theorem qmPeriodMap_rat_smul {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix
   ext i
   simp only [qmPeriodMap_apply, map_smul, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply,
     Matrix.smul_apply, Pi.smul_apply, smul_eq_mul, Rat.smul_def, Complex.coe_algebraMap,
-    Matrix.cons_val_zero, Matrix.cons_val_one]
+    Matrix.cons_val_zero]
   push_cast
   ring
 
@@ -107,7 +113,7 @@ theorem solution
     have hκz := hκ z hz
     have hcz := hc z hz
     ext w'
-    simp only [SetLike.mem_coe, Set.mem_image]
+    simp only [SetLike.mem_coe]
     constructor
     · intro hw'
       obtain ⟨w, hw, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hw'

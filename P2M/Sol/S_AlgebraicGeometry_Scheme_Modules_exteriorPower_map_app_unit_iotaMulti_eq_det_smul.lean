@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exteriorPower_map_app_unit_iotaMulti_eq_det_smul
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ lemma alternatingMap_apply_matrix_smul {A : Type*} [CommRing A] {M N : Type*} [A
     have h2 : (fun i => b (v i)) = b ∘ σ := rfl
     rw [AlternatingMap.compLinearMap_apply, h1, AlternatingMap.map_perm, AlternatingMap.smulRight_apply,
       h2, AlternatingMap.map_perm, Module.Basis.det_self]
-    simp [Units.smul_def, Int.cast_smul_eq_zsmul]
+    simp [Int.cast_smul_eq_zsmul]
   have h3 : (fun j => ∑ i, a i j • f i) = fun j => L (a.transpose j) := by
     funext j
     simp [L, Fintype.linearCombination_apply, Matrix.transpose_apply]

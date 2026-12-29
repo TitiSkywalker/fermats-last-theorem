@@ -1,7 +1,11 @@
-import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
 
 open scoped Pointwise
@@ -131,7 +135,7 @@ theorem exists_frobenius_algEquiv {q : ℕ} (hq : q.Prime) {A : ValuationSubring
   have hqmem : ((q : ℤ) : Zbar) ∈ center A := by
     have := (Ideal.mem_of_liesOver (center A) (Ideal.span {(q : ℤ)}) (q : ℤ)).mp
       (Ideal.mem_span_singleton_self _)
-    simpa using this
+    exact this
   haveI : CharP (Zbar ⧸ center A) q := by
     rw [CharP.charP_iff_prime_eq_zero hq]
     have : ((q : ℕ) : Zbar ⧸ center A) = Ideal.Quotient.mk (center A) ((q : ℤ) : Zbar) := by

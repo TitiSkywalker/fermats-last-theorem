@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Theorems.Thm_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
-import Theorems.Thm_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper
-import Theorems.Thm_AlgebraicGeometry_exists_isProper_twoAffineLineCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
+public import Theorems.Thm_AlgebraicGeometry_exists_toLaurent_comp_eq_of_isProper
+public import Theorems.Thm_AlgebraicGeometry_exists_isProper_twoAffineLineCover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_polynomial
 
 set_option autoImplicit false
@@ -320,7 +325,7 @@ theorem pt_map (s : S) : pt S' (φ s) ≫ map φ = Spec.map (CommRingCat.ofHom �
 
 theorem preimage_opensRange_ι₀ : map φ ⁻¹ᵁ (ι₀ S).opensRange = (ι₀ S').opensRange := by
   ext x
-  simp only [TopologicalSpace.Opens.map_coe, Scheme.Hom.coe_opensRange, Set.mem_preimage,
+  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage,
     Set.mem_range]
   constructor
   · rintro ⟨y, hy⟩
@@ -344,7 +349,7 @@ theorem preimage_opensRange_ι₀ : map φ ⁻¹ᵁ (ι₀ S).opensRange = (ι�
 
 theorem preimage_opensRange_ι₁ : map φ ⁻¹ᵁ (ι₁ S).opensRange = (ι₁ S').opensRange := by
   ext x
-  simp only [TopologicalSpace.Opens.map_coe, Scheme.Hom.coe_opensRange, Set.mem_preimage,
+  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage,
     Set.mem_range]
   constructor
   · rintro ⟨y, hy⟩
@@ -612,8 +617,8 @@ theorem actB_comp_f₁ :
       ((LaurentPolynomial.invert (R := k[T;T⁻¹])).toRingEquiv.toRingHom.comp Polynomial.toLaurent).comp
         (actA' k) := by
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
-  · simp [Polynomial.toLaurent_C, actB_C, actA'_C]
-  · simp [Polynomial.toLaurent_C, Polynomial.toLaurent_X, actB_T_neg_one, actA'_X]
+  · simp [Polynomial.toLaurent_C, actB_C]
+  · simp [Polynomial.toLaurent_X, actB_T_neg_one, actA'_X]
 
 def act : ProjectiveLine k[T;T⁻¹] ⟶ ProjectiveLine k :=
   homOfRingHoms (actA k) (actA' k) (actB k) (IsLocalization.Away.lift_comp (x := (X : k[X])) _)
@@ -680,8 +685,8 @@ theorem pt_one_act : pt k[T;T⁻¹] 1 ≫ act k = f₀ k ≫ ι₀ k := by
   congr 2
   apply CommRingCat.hom_ext
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
+  · simp
   · simp [Polynomial.toLaurent_C]
-  · simp [Polynomial.toLaurent_C, Polynomial.toLaurent_X]
 
 theorem pt_one_π : pt k[T;T⁻¹] 1 ≫ π k =
     Spec.map (CommRingCat.ofHom (algebraMap k k[T;T⁻¹])) ≫ pt k 1 := by

@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_exists_eq_sum_of_forall_mem_higherUnitsAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_exists_eq_sum_of_forall_mem_higherUnitsAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_torusShell_eq_sum_mul_torusShellArray_of_shellRecurrence_of_central
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -300,7 +303,7 @@ theorem val_eq_one_iff_norm_eq_one (x : F) : Valued.v x = 1 ↔ ‖x‖ = 1 := b
 
 theorem image_val_sph : Units.val '' sph K v = Metric.sphere (0 : F) 1 := by
   ext x
-  simp only [Set.mem_image, sph, Set.mem_setOf_eq, mem_sphere_zero_iff_norm]
+  simp only [Set.mem_image, Set.mem_setOf_eq, mem_sphere_zero_iff_norm]
   constructor
   · rintro ⟨u, hu, rfl⟩
     exact (val_eq_one_iff_norm_eq_one K v _).mp hu
@@ -310,7 +313,7 @@ theorem image_val_sph : Units.val '' sph K v = Metric.sphere (0 : F) 1 := by
 
 theorem sph_eq_preimage : sph K v = Units.val ⁻¹' Metric.sphere (0 : F) 1 := by
   ext u
-  simp only [sph, Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
+  simp only [sph, Set.mem_preimage, mem_sphere_zero_iff_norm]
   exact val_eq_one_iff_norm_eq_one K v _
 
 theorem isOpen_sph : IsOpen (sph K v) := by
@@ -337,7 +340,7 @@ theorem isOpen_higherUnitsAt : IsOpen (higherUnitsAt K v b) := by
       exact_mod_cast WithZeroMulInt.toNNReal_pos (NumberField.HeightOneSpectrum.absNorm_ne_zero v) WithZero.exp_ne_zero
     have hset : higherUnitsAt K v b = sph K v ∩ Units.val ⁻¹' Metric.closedBall (1 : F) r := by
       ext u
-      simp only [mem_higherUnitsAt_iff, sph, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage,
+      simp only [mem_higherUnitsAt_iff, sph, Set.mem_inter_iff, Set.mem_preimage,
         Metric.mem_closedBall, dist_eq_norm]
       have hb0 : b ≠ 0 := by omega
       simp only [hb0, false_or]
@@ -641,7 +644,7 @@ theorem scalarPi_eq_scalar :
   refine Units.ext ?_
   change ((scalarPi (algebraMap _ F ϖ) hπ : G₂) : Mat) = Matrix.scalar (Fin 2) ((piU K v ϖ hπ : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, Matrix.scalar]
+  fin_cases i <;> fin_cases j <;> simp [scalarPi]
 
 theorem scalarPi_zpow_eq_scalar (n : ℤ) :
     scalarPi (algebraMap _ F ϖ) hπ ^ n = Matrix.GeneralLinearGroup.scalar (Fin 2) (piU K v ϖ hπ ^ n) := by
@@ -771,7 +774,7 @@ theorem solution
       refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) this
       simp only [βfun, mul_assoc]
     have := congrArg (fun x => ψ x η) hzero
-    simp only [map_sum, map_smul, map_zero, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    simp only [map_sum, map_smul, map_zero, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
     exact this
 
   have hcoef_zero : ∀ (r : GL (Fin 2) (v.adicCompletion K)) (hr : r ∈ kzero K v) (m : ℤ), m < N₁ →

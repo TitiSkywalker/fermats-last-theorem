@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
-import Theorems.Thm_AlgebraicCurve_adeleSpace_eq_of_genusReached
-import Theorems.Thm_AlgebraicCurve_one_le_deg
-import Theorems.Thm_AlgebraicCurve_ell_add_of_forall_eq_ord
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
+public import Theorems.Thm_AlgebraicCurve_adeleSpace_eq_of_genusReached
+public import Theorems.Thm_AlgebraicCurve_one_le_deg
+public import Theorems.Thm_AlgebraicCurve_ell_add_of_forall_eq_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem strongApprox_aux {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurv
   have hWv : ∀ v ∈ S, W v ≤ D v := by
     intro v hv
     have hne : v ≠ v₀ := fun h => hv₀ (h ▸ hv)
-    have hs : (Finsupp.single v₀ (1 : ℤ)) v = 0 := by simp [Finsupp.single_apply, hne, hne.symm]
+    have hs : (Finsupp.single v₀ (1 : ℤ)) v = 0 := by simp [Finsupp.single_apply, hne.symm]
     rw [hW, Finsupp.add_apply, Finsupp.smul_apply, hs, smul_zero, zero_add, hN, Finsupp.inf_apply]
     exact inf_le_left
 

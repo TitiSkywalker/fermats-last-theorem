@@ -1,19 +1,18 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_levelLifts_pi_of_forall_exists_levelLifts
-import Theorems.Thm_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
-import Theorems.Thm_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_cover_thetaPt_pt_eq_of_memKernel
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_commutatorPairing_of_thetaPt
-import Theorems.Thm_CompleteOrthogonalIdempotents_exists_forall_mul_eq_mul_pow_val_of_pow_eq_one_of_isUnit_one_sub_pow
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_forall_eq_zero_of_commutatorPairing_of_rootedSymmetricOfType
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_mul_act
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_one_act
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_ofScalar_act
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_thetaPt_eq_of_pt_eq_of_forall_act_eq
-import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_levelLifts_of_commutatorPairing_eq_pow
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_levelLifts_pi_of_forall_exists_levelLifts
+public import Theorems.Thm_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
+public import Theorems.Thm_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
+public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_cover_thetaPt_pt_eq_of_memKernel
+public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_commutatorPairing_of_thetaPt
+public import Theorems.Thm_CompleteOrthogonalIdempotents_exists_forall_mul_eq_mul_pow_val_of_pow_eq_one_of_isUnit_one_sub_pow
+public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_forall_eq_zero_of_commutatorPairing_of_rootedSymmetricOfType
+public import Theorems.Thm_AlgebraicGeometry_PolarisedAbelianScheme_exists_levelLifts_of_commutatorPairing_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_levelLifts_of_rootedSymmetricOfType
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.ThetaLevel.Heis.instInv AlgebraicGeometry.ThetaLevel.Heis.Gam.instFinite AlgebraicGeometry.ThetaLevel.Heis.instMul AlgebraicGeometry.ThetaLevel.Heis.Gam.instFintype AlgebraicGeometry.ThetaLevel.Heis.instGroup AlgebraicGeometry.ThetaLevel.Heis.instDecidableEq AlgebraicGeometry.ThetaLevel.Heis.instOne AlgebraicGeometry.ThetaLevel.Heis.instFintype TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA
 attribute [-instance] TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul
@@ -446,7 +445,7 @@ theorem exists_ffEtale_hasLevelLifts_piece [NeZero d] (hδd : ∏ i, δ i = d)
     ext
     have := congrArg (algebraMap R (Localization.Away ε₀)) (hεe k k')
     rw [map_mul, map_mul, hψε₀, one_mul, one_mul, map_pow] at this
-    simpa [Units.val_pow_eq_pow_val] using this
+    simpa using this
 
   have hr : Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away ε₀))) ≫ Spec.map (CommRingCat.ofHom φ) =
       Spec.map (CommRingCat.ofHom (algebraMap S (Localization.Away ε₀))) := by
@@ -591,10 +590,10 @@ theorem strong_piUnits {P : Type} [Fintype P] (Rp : P → Type) [∀ p, CommRing
     ((MulEquiv.piUnits.symm ζ : (Π p, Rp p)ˣ) : Π p, Rp p) ^ d = 1 ∧
       ∀ j : ℕ, 0 < j → j < d → IsUnit (1 - ((MulEquiv.piUnits.symm ζ : (Π p, Rp p)ˣ) : Π p, Rp p) ^ j) := by
   refine ⟨funext fun p => ?_, fun j hj hj' => ?_⟩
-  · simpa using hζ p
+  · exact hζ p
   · rw [Pi.isUnit_iff]
     intro p
-    simpa using hζu p j hj hj'
+    exact hζu p j hj hj'
 
 theorem exists_ffEtale_hasLevelLifts_of_theta0 [NeZero d] (hδd : ∏ i, δ i = d)
     {S : Type} [CommRing S] (hd : IsUnit ((d : ℕ) : S))

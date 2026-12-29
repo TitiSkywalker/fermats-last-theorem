@@ -1,33 +1,34 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_detPow_colHarmonic_of_mulConvGaussian_sheet
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_xAffineGaussian_psi_mul_torusPair_of_mulConvGaussian_sheet
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_detPow_colHarmonic_of_mulConvGaussian_sheet
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_setIntegral_iwasawa_tateM_of_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_sheet_eq_archFactor
-import Theorems.Thm_LanglandsTunnell_Converse_prod_twistedGammaR_mul_prod_twistedGammaC_archOfParam_eq_archFactor_mul_of_principal
-import Theorems.Thm_LanglandsTunnell_mulConvGaussian_add_one_eq_two_mul_cpow_mul_exp_neg_two_pi_mul
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Algebra.GroupWithZero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_detPow_colHarmonic_of_mulConvGaussian_sheet
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_xAffineGaussian_psi_mul_torusPair_of_mulConvGaussian_sheet
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_detPow_colHarmonic_of_mulConvGaussian_sheet
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_unfoldedTorusPair_eq_setIntegral_iwasawa_tateM_of_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_sheet_eq_archFactor
+public import Theorems.Thm_LanglandsTunnell_Converse_prod_twistedGammaR_mul_prod_twistedGammaC_archOfParam_eq_archFactor_mul_of_principal
+public import Theorems.Thm_LanglandsTunnell_mulConvGaussian_add_one_eq_two_mul_cpow_mul_exp_neg_two_pi_mul
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Topology.Algebra.GroupWithZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_unfoldedTorusPair_eq_explicit_mul_gammaFactor_of_evenPrincipal_of_detPow_colHarmonic_gaussian3_of_discrete_profile
 
 set_option autoImplicit false
@@ -50,7 +51,7 @@ noncomputable def gM (x y₁ y₂ θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]
 
 theorem det_rotM (θ : ℝ) : (rotM θ).det = 1 := by
-  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; nlinarith [this]
+  rw [rotM, Matrix.det_fin_two_of]; have := Real.sin_sq_add_cos_sq θ; linarith [this]
 
 noncomputable def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM θ) (by rw [det_rotM]; exact one_ne_zero)
@@ -71,7 +72,7 @@ theorem diagOne_mul_gM (c x y₁ y₂ θ : ℝ) (hy₂ : y₂ ≠ 0) :
     ArchR.diagOne c * gM x y₁ y₂ θ = unip (c * x) * (y₂ • (ArchR.diagOne (c * y₁ / y₂) * rotM θ)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ArchR.diagOne, gM, unip, rotM, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+    simp [ArchR.diagOne, gM, unip, rotM, Matrix.mul_apply] <;> field_simp
 
 theorem moment_zero (ξ : ℝ) :
     ∫ u : ℝ, (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) =
@@ -367,7 +368,7 @@ theorem octant_pp {P₂ : RealArchParam} (D : ArchDatumR P₂)
   subst ha
   rw [absorb_col]
   have hy12 : 0 < y₁ * y₂ := mul_pos hy₁ hy₂
-  simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, inv_neg, div_neg, neg_div, abs_neg, neg_sq, quasiChar_neg,
+  simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, div_neg, neg_div, abs_neg, neg_sq, quasiChar_neg,
     pow_zero, Nat.cast_zero, add_zero]
   rw [ArchR.centralChar, quasiChar_pos _ _ hy₂, quasiChar_pos _ _ (inv_pos.2 hy12),
     abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, abs_of_pos hy12, abs_of_pos (inv_pos.2 hy12)]
@@ -381,7 +382,7 @@ theorem octant_pp {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hy20 : ((y₂ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₂.ne'
   rw [show s - 5 / 2 = (s - 1 / 2) - 2 by ring]
   simp only [Complex.cpow_sub _ _ ht0, Complex.cpow_add _ _ hy10, Complex.cpow_sub _ _ hy10, Complex.cpow_neg,
-    Complex.cpow_add _ _ hy20, Complex.cpow_sub _ _ hy20, Complex.cpow_one, Complex.cpow_ofNat, Complex.cpow_natCast]
+    Complex.cpow_add _ _ hy20, Complex.cpow_one, Complex.cpow_ofNat, Complex.cpow_natCast]
   have hA := pos_cpow_ne_zero ht s
   have hB := pos_cpow_ne_zero ht (1 / 2)
   have hC := pos_cpow_ne_zero hy₁ u₀
@@ -392,7 +393,7 @@ theorem octant_pp {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hH : ((y₂ : ℝ) : ℂ) ^ n ≠ 0 := pow_ne_zero _ hy20
   rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a₀ with rfl | rfl <;> rcases hδ with rfl | rfl
   all_goals (
-    simp only [show ((0 : ZMod 2) + 1).val = 1 from rfl, show (0 : ZMod 2).val = 0 from rfl,
+    simp only [show (0 : ZMod 2).val = 0 from rfl,
       show ((1 : ZMod 2) + 1).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_one, pow_zero, Nat.cast_zero, Nat.cast_one]
     push_cast
     field_simp
@@ -420,7 +421,7 @@ theorem octant_np {P₂ : RealArchParam} (D : ArchDatumR P₂)
   rw [absorb_col]
   have hy12 : 0 < y₁ * y₂ := mul_pos hy₁ hy₂
   simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, inv_neg, div_neg, neg_div, abs_neg, neg_sq, quasiChar_neg,
-    pow_zero, Nat.cast_zero, add_zero]
+    pow_zero, Nat.cast_zero]
   rw [ArchR.centralChar, quasiChar_pos _ _ hy₂, quasiChar_pos _ _ (inv_pos.2 hy12),
     abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, abs_of_pos hy12, abs_of_pos (inv_pos.2 hy12)]
   rw [pi_sq_cpow' hy₂, inv_mul_cpow hy₁ hy₂]
@@ -432,7 +433,7 @@ theorem octant_np {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hy10 : ((y₁ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₁.ne'
   have hy20 : ((y₂ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₂.ne'
   rw [show s - 5 / 2 = (s - 1 / 2) - 2 by ring]
-  simp only [Complex.cpow_sub _ _ ht0, Complex.cpow_add _ _ hy10, Complex.cpow_sub _ _ hy10, Complex.cpow_neg,
+  simp only [Complex.cpow_sub _ _ ht0, Complex.cpow_add _ _ hy10, Complex.cpow_neg,
     Complex.cpow_add _ _ hy20, Complex.cpow_sub _ _ hy20, Complex.cpow_one, Complex.cpow_ofNat, Complex.cpow_natCast]
   have hA := pos_cpow_ne_zero ht s
   have hB := pos_cpow_ne_zero ht (1 / 2)
@@ -444,7 +445,7 @@ theorem octant_np {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hH : ((y₂ : ℝ) : ℂ) ^ n ≠ 0 := pow_ne_zero _ hy20
   rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a₀ with rfl | rfl <;> rcases hδ with rfl | rfl
   all_goals (
-    simp only [show ((0 : ZMod 2) + 1).val = 1 from rfl, show (0 : ZMod 2).val = 0 from rfl,
+    simp only [show (0 : ZMod 2).val = 0 from rfl,
       show ((1 : ZMod 2) + 1).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_one, pow_zero, Nat.cast_zero, Nat.cast_one]
     push_cast
     field_simp
@@ -471,7 +472,7 @@ theorem octant_pn {P₂ : RealArchParam} (D : ArchDatumR P₂)
   subst ha
   rw [absorb_col]
   have hy12 : 0 < y₁ * y₂ := mul_pos hy₁ hy₂
-  simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, inv_neg, div_neg, neg_div, abs_neg, neg_sq, quasiChar_neg,
+  simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, inv_neg, neg_div, abs_neg, neg_sq, quasiChar_neg,
     pow_zero, Nat.cast_zero, add_zero]
   rw [ArchR.centralChar, quasiChar_pos _ _ hy₂, quasiChar_pos _ _ (inv_pos.2 hy12),
     abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, abs_of_pos hy12, abs_of_pos (inv_pos.2 hy12)]
@@ -485,7 +486,7 @@ theorem octant_pn {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hy20 : ((y₂ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₂.ne'
   rw [show s - 5 / 2 = (s - 1 / 2) - 2 by ring]
   simp only [Complex.cpow_sub _ _ ht0, Complex.cpow_add _ _ hy10, Complex.cpow_sub _ _ hy10, Complex.cpow_neg,
-    Complex.cpow_add _ _ hy20, Complex.cpow_sub _ _ hy20, Complex.cpow_one, Complex.cpow_ofNat, Complex.cpow_natCast]
+    Complex.cpow_add _ _ hy20, Complex.cpow_one, Complex.cpow_ofNat, Complex.cpow_natCast]
   have hA := pos_cpow_ne_zero ht s
   have hB := pos_cpow_ne_zero ht (1 / 2)
   have hC := pos_cpow_ne_zero hy₁ u₀
@@ -496,7 +497,7 @@ theorem octant_pn {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hH : ((y₂ : ℝ) : ℂ) ^ n ≠ 0 := pow_ne_zero _ hy20
   rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a₀ with rfl | rfl <;> rcases hδ with rfl | rfl
   all_goals (
-    simp only [show ((0 : ZMod 2) + 1).val = 1 from rfl, show (0 : ZMod 2).val = 0 from rfl,
+    simp only [show (0 : ZMod 2).val = 0 from rfl,
       show ((1 : ZMod 2) + 1).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_one, pow_zero, Nat.cast_zero, Nat.cast_one]
     push_cast
     field_simp
@@ -524,7 +525,7 @@ theorem octant_nn {P₂ : RealArchParam} (D : ArchDatumR P₂)
   rw [absorb_col]
   have hy12 : 0 < y₁ * y₂ := mul_pos hy₁ hy₂
   simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, inv_neg, div_neg, neg_div, abs_neg, neg_sq, quasiChar_neg,
-    pow_zero, Nat.cast_zero, add_zero]
+    pow_zero, add_zero]
   rw [ArchR.centralChar, quasiChar_pos _ _ hy₂, quasiChar_pos _ _ (inv_pos.2 hy12),
     abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, abs_of_pos hy12, abs_of_pos (inv_pos.2 hy12)]
   rw [pi_sq_cpow' hy₂, inv_mul_cpow hy₁ hy₂]
@@ -536,7 +537,7 @@ theorem octant_nn {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hy10 : ((y₁ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₁.ne'
   have hy20 : ((y₂ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₂.ne'
   rw [show s - 5 / 2 = (s - 1 / 2) - 2 by ring]
-  simp only [Complex.cpow_sub _ _ ht0, Complex.cpow_add _ _ hy10, Complex.cpow_sub _ _ hy10, Complex.cpow_neg,
+  simp only [Complex.cpow_sub _ _ ht0, Complex.cpow_add _ _ hy10, Complex.cpow_neg,
     Complex.cpow_add _ _ hy20, Complex.cpow_sub _ _ hy20, Complex.cpow_one, Complex.cpow_ofNat, Complex.cpow_natCast]
   have hA := pos_cpow_ne_zero ht s
   have hB := pos_cpow_ne_zero ht (1 / 2)
@@ -548,7 +549,7 @@ theorem octant_nn {P₂ : RealArchParam} (D : ArchDatumR P₂)
   have hH : ((y₂ : ℝ) : ℂ) ^ n ≠ 0 := pow_ne_zero _ hy20
   rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a₀ with rfl | rfl <;> rcases hδ with rfl | rfl
   all_goals (
-    simp only [show ((0 : ZMod 2) + 1).val = 1 from rfl, show (0 : ZMod 2).val = 0 from rfl,
+    simp only [show (0 : ZMod 2).val = 0 from rfl,
       show ((1 : ZMod 2) + 1).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_one, pow_zero, Nat.cast_zero, Nat.cast_one]
     push_cast
     field_simp
@@ -574,7 +575,7 @@ theorem sign_of_par {a₀ b : ZMod 2} {δ : ℕ} (hδ : δ = 0 ∨ δ = 1) (hδp
     subst hab
     rcases zmod2_cases b with rfl | rfl
     · simp only [show ((0:ZMod 2) + 1).val = 1 from rfl, show (0:ZMod 2).val = 0 from rfl, pow_one, pow_zero]; ring
-    · simp only [show ((1:ZMod 2) + 1).val = 0 from rfl, show (1:ZMod 2).val = 1 from rfl, pow_one, pow_zero]; ring
+    · simp only [show ((1:ZMod 2) + 1).val = 0 from rfl, show (1:ZMod 2).val = 1 from rfl, pow_one]; ring
 
 theorem quad {P₂ : RealArchParam} (D : ArchDatumR P₂)
     (W : ℝ → ℂ) (u₀ cP s : ℂ) (a₀ b : ZMod 2) (a : ℝ) (ha : a = -1) (δ n : ℕ) (hδ : δ = 0 ∨ δ = 1)
@@ -1000,16 +1001,16 @@ theorem core {P₂ : RealArchParam} (D : ArchDatumR P₂) (u : ℂ) (m : ℕ) (h
   case p2 =>
     simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith
   case p3 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p4 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p5 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p6 =>
     simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
   have hΓ : Complex.Gammaℝ (cP + P₂.centralExponent + 2 * s + n + 1) ≠ 0 := by
     apply Complex.Gammaℝ_ne_zero_of_re_pos
-    simp only [Complex.add_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, Complex.natCast_re]
+    simp only [Complex.add_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero, Complex.natCast_re]
     have : (0:ℝ) ≤ (n : ℝ) := n.cast_nonneg
     linarith
   exact gamma_close ν₁ ν₂ γ₀ u u₀ cP P₂.centralExponent s ρ b a₀ δ n m hnm hδ hδpar hcP hcE hγ₀ hΓ
@@ -1026,15 +1027,15 @@ theorem continuous_diagOneGL :
     rw [this]
     refine Continuous.matrix_diagonal (continuous_pi fun i => ?_)
     fin_cases i
-    · simpa using Units.continuous_val
-    · simpa using continuous_const
+    · exact Units.continuous_val
+    · exact continuous_const
   · have : (fun u : ℝˣ => (((NumberField.AdelicLevel.diagOne u : GL (Fin 2) ℝ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) =
         (fun u : ℝˣ => Matrix.diagonal ![((u⁻¹ : ℝˣ) : ℝ), 1]) := rfl
     rw [this]
     refine Continuous.matrix_diagonal (continuous_pi fun i => ?_)
     fin_cases i
     · simpa using (Units.continuous_coe_inv : Continuous (fun u : ℝˣ => ((u⁻¹ : ℝˣ) : ℝ)))
-    · simpa using continuous_const
+    · exact continuous_const
 
 theorem continuousOn_Wr (WA : GL (Fin 2) ℝ → ℂ) (hWAc : Continuous WA) (Wr : ℝ → ℂ)
     (hWAt : ∀ t : ℝˣ, WA (NumberField.AdelicLevel.diagOne t) = Wr (t : ℝ)) :

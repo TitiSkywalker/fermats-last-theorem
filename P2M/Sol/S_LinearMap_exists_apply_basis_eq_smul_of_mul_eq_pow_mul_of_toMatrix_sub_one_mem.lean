@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_apply_eq_zero_of_diagonal_mul_eq_pow_mul_diagonal_of_sub_one_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_apply_eq_zero_of_diagonal_mul_eq_pow_mul_diagonal_of_sub_one_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_apply_basis_eq_smul_of_mul_eq_pow_mul_of_toMatrix_sub_one_mem
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R]
   have hΦm : LinearMap.toMatrix b b Φ = Matrix.diagonal ![a, d] := by
     ext i j
     rw [LinearMap.toMatrix_apply]
-    fin_cases j <;> fin_cases i <;> simp [hΦ0, hΦ1, Matrix.diagonal]
+    fin_cases j <;> fin_cases i <;> simp [hΦ0, hΦ1]
   have hrelm : Matrix.diagonal ![a, d] * M = M ^ q * Matrix.diagonal ![a, d] := by
     have h := congrArg (LinearMap.toMatrix b b) hrel
     rw [LinearMap.toMatrix_mul, LinearMap.toMatrix_mul, hΦm] at h

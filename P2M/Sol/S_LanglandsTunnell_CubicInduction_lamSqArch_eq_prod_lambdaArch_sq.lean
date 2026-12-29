@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_lamSqArch_eq_prod_lambdaArch_sq
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ private theorem prod_lambdaArch_eq (K : Type) [Field K] [NumberField K] :
       = Fintype.card {w : InfinitePlace K // w.IsComplex} from rfl, Fintype.card_subtype]
   congr 1
   ext w
-  simp [InfinitePlace.not_isReal_iff_isComplex]
+  simp
 
 private theorem discQ_neg_iff (K : Type) [Field K] [NumberField K] :
     LanglandsTunnell.CubicInduction.discQ K < 0 ↔ discr K < 0 := by

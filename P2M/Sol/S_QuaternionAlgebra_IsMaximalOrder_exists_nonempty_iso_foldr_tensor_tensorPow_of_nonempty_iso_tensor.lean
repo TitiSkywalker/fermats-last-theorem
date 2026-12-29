@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_sum_smul_biadditive_mul_eq_sum_smul_biadditive_mul_star
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_sum_smul_biadditive_mul_eq_sum_smul_biadditive_mul_star
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_nonempty_iso_foldr_tensor_tensorPow_of_nonempty_iso_tensor
 
 set_option autoImplicit false
@@ -205,7 +210,7 @@ theorem solution
     (fun i => ⟨(w i : ℍ[ℚ, a, b]) * (star x : ℍ[ℚ, a, b]), hΛ.isOrder.mul_mem (w i).2 (star x).2⟩) (fun i => w i)
     (fun T _ B => H T B x)
   have key' := congrArg Additive.toMul key
-  simp only [toMul_sum, toMul_nsmul, β, toMul_ofMul] at key'
+  simp only [toMul_sum, toMul_nsmul, toMul_ofMul] at key'
   refine (toSkeleton_eq_toSkeleton_iff).mp ?_
   rw [toSkeleton_foldr, toSkeleton_foldr]
   simp only [toSkeleton_tensorPow]

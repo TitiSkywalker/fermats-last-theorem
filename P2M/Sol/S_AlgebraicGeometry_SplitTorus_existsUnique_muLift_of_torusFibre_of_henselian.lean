@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_schemeKerStr_props_of_schemeNsmul
-import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_addMonoidAlgebra_lift_residueField_of_henselianLocalRing
-import Theorems.Thm_Bialgebra_exists_bialgHom_coe_eq_of_comp_convMul
-import Theorems.Thm_AddMonoidAlgebra_surjective_of_surjective_residueField_comp
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_forall_torusPt_mul_of_torusPtId_mul_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_convPow_eq_one_and_comp_mapDomain_convMul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_schemeKerStr_props_of_schemeNsmul
+public import Theorems.Thm_HopfAlgebra_existsUnique_bialgHom_addMonoidAlgebra_lift_residueField_of_henselianLocalRing
+public import Theorems.Thm_Bialgebra_exists_bialgHom_coe_eq_of_comp_convMul
+public import Theorems.Thm_AddMonoidAlgebra_surjective_of_surjective_residueField_comp
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_forall_torusPt_mul_of_torusPtId_mul_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_convPow_eq_one_and_comp_mapDomain_convMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_existsUnique_muLift_of_torusFibre_of_henselian
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul mem_flatClosure_iff
@@ -394,7 +399,7 @@ theorem solution
       apply Subtype.ext
       rw [hej]
       change (muPt R S t m θ).1 ≫ ι₁ = _
-      simp only [muPt, ι₁]
+      simp only [muPt]
       rw [show (θ.comp (ψ : H →ₐ[R] AddMonoidAlgebra R (Fin t → ZMod m))).toRingHom =
           θ.toRingHom.comp (ψ : H →ₐ[R] AddMonoidAlgebra R (Fin t → ZMod m)).toRingHom from rfl,
         CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
@@ -404,7 +409,7 @@ theorem solution
   ·
     change muBaseChange (residue R) t m ≫ ι₁ = _
     rw [← hψ₀E]
-    simp only [ι₁, muBaseChange, ← Category.assoc]
+    simp only [ι₁, ← Category.assoc]
     congr 2
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
@@ -438,8 +443,7 @@ theorem solution
         L.torsionSubset (Spec.map (CommRingCat.ofHom (algebraMap R (muCoord R t m)))) m := by
       rw [RelativeGroupLaw.mem_torsionSubset, RelativeGroupLaw.isTorsionPoint_def, hΦpow,
         (AlgebraicGeometry.SplitTorus.convPow_eq_one_and_comp_mapDomain_convMul R (muCoord R t m) t m).1, hΦone]
-    haveI : Module.Finite R (muCoord R t m) := by
-      exact Module.Finite.equiv (AddMonoidAlgebra.coeffLinearEquiv R).symm
+    haveI : Module.Finite R (muCoord R t m) := Module.Finite.equiv (AddMonoidAlgebra.coeffLinearEquiv R).symm
     obtain ⟨φ', hφ'⟩ := hesurj (muCoord R t m) ⟨_, htors⟩
 
     have hι' : ι'.1 = Spec.map (CommRingCat.ofHom φ'.ofConv.toRingHom) ≫ j ≫
@@ -494,7 +498,7 @@ theorem solution
       apply Subtype.ext
       apply Subtype.ext
       rw [hej, hej, WithConv.ofConv_toConv, WithConv.ofConv_toConv, hψ₀E, ← hspec, hι', hψ'']
-      simp only [muBaseChange, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      simp only [muBaseChange, ← Category.assoc, ← Spec.map_comp]
       rfl
     have hψeq : ψ'' = ψ := hψuniq ψ'' hred''
 

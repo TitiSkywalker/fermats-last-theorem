@@ -1,7 +1,12 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Theorems.Thm_ValuationSubring_valuation_intCast_eq_pow_padicValInt
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Theorems.Thm_ValuationSubring_valuation_intCast_eq_pow_padicValInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_valuation_ratCast_eq_zpow_padicValRat
 
 set_option autoImplicit false

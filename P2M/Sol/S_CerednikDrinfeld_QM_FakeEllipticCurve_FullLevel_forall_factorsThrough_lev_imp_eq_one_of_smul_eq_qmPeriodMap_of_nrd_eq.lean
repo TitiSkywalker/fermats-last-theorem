@@ -1,15 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
 
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_forall_le_qmPeriodLattice_transversal_iff_exists_mem_nrd_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_iff_smul_mem_of_transversal_of_pointEquiv
-import P2M.Util
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_forall_le_qmPeriodLattice_transversal_iff_exists_mem_nrd_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_iff_smul_mem_of_transversal_of_pointEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_forall_factorsThrough_lev_imp_eq_one_of_smul_eq_qmPeriodMap_of_nrd_eq
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -32,7 +35,7 @@ theorem TransRead.qmPeriodMap_injective {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[
   have row : ∀ i : Fin 2, ι z i 0 = 0 ∧ ι z i 1 = 0 := by
     intro i
     have hi := congrFun h0 i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply] at hi
+    simp [Matrix.mulVec, dotProduct, Matrix.map_apply] at hi
 
     have him := congrArg Complex.im hi
     have hre := congrArg Complex.re hi
@@ -205,7 +208,7 @@ theorem solution
   have H_act : ∀ (y : ↥Λ) Q', H (pushPt (E.act y) (E.act_over y) Q') = pushPt (E.act y) (E.act_over y) (H Q') := by
     intro y Q'
     apply Subtype.ext
-    simp only [H_coe, pushPt, mapPt_coe, Category.assoc]
+    simp only [H_coe, mapPt_coe, Category.assoc]
   have key : H Q₁ = pushPt (E.act x) (E.act_over x)
       (nsmulPt E.L (geomPoint k sk) (m / ℓ) (FakeEllipticCurve.sectionAt P.P k sk)) := by
     show H (pushPt (E.act x) (E.act_over x) (nsmulPt E.L (𝟙 (Spec (CommRingCat.of ℂ))) (m / ℓ) P.P)) = _

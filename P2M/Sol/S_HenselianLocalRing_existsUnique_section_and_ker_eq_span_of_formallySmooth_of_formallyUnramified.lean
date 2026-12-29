@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_existsUnique_section_and_ker_eq_span_of_formallySmooth_of_formallyUnramified
 
 set_option autoImplicit false

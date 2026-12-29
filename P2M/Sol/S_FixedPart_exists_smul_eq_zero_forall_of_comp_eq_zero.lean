@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FixedPart_exists_smul_eq_zero_forall_of_comp_eq_zero
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem Module.End.exists_ne_zero_forall_apply_eq_zero_of_forall_comp_eq_zero
     obtain ⟨w, hw⟩ := this
     refine ⟨f i₀ w, hw, fun j => ?_⟩
     have := congrArg (fun g : Module.End R V => g w) (h j i₀)
-    simpa using this
+    exact this
 
 theorem solution
     (T : Type) [CommRing T] [IsReduced T] [IsArtinianRing T]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_NormClass
-import Definitions.Def_NumberField_RayCharacterData
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_NormClass
+public import Definitions.Def_NumberField_RayCharacterData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -313,7 +319,7 @@ theorem normClass_mem_U0 {ζ : L} (hζ : IsPrimitiveRoot ζ m) (v : HeightOneSpe
     have hφζ : φ ζ = ζ ^ Ideal.absNorm v.asIdeal := by
       have h := congrArg (fun x : 𝓞 L => (x : L)) hφζ'
       have h2 : ((φ • hζ.toInteger : 𝓞 L) : L) = φ ζ := rfl
-      simpa [h2, hζ.coe_toInteger] using h
+      simpa [h2] using h
     have hspec := hζ.autToPow_spec K φ
     rw [hφζ] at hspec
     have hmod : ((hζ.autToPow K φ : ZMod m)).val ≡ Ideal.absNorm v.asIdeal [MOD m] := by

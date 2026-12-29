@@ -1,13 +1,19 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_level_congruence
 
 set_option autoImplicit false

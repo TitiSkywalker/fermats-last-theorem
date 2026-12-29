@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import Theorems.Thm_AlgebraicCurve_placesOf_preimage_eq_preimage_restrictAlong_placesOf
-import Theorems.Thm_AlgebraicCurve_germToFunctionField_inf_mem_lSpaceOn_inter_placesOf
-import Theorems.Thm_AlgebraicCurve_germToFunctionField_mem_lSpaceOn_placesOf
-import Theorems.Thm_AlgebraicCurve_cechH1ToH1_mk_eq_of_cechH1ToH1_pullbackAlong_mk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
+public import Theorems.Thm_AlgebraicCurve_placesOf_preimage_eq_preimage_restrictAlong_placesOf
+public import Theorems.Thm_AlgebraicCurve_germToFunctionField_inf_mem_lSpaceOn_inter_placesOf
+public import Theorems.Thm_AlgebraicCurve_germToFunctionField_mem_lSpaceOn_placesOf
+public import Theorems.Thm_AlgebraicCurve_cechH1ToH1_mk_eq_of_cechH1ToH1_pullbackAlong_mk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_cechH1ToH1_corrH1_of_pullback_specMap_self
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -120,7 +124,7 @@ theorem exists_algEquiv_functionField_of_isIso
           (θiso p).hom ⁻¹' (v.toValuationSubring : Set X₁.functionField) := fun v => by
       ext f; exact mem_restrictAlong_iff _ hθ v f
     ext v
-    simp only [Set.mem_preimage, mem_placesOf_iff]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨x₁, hx₁U, hcl, hrg⟩
       refine ⟨p x₁, hx₁U, ?_, ?_⟩

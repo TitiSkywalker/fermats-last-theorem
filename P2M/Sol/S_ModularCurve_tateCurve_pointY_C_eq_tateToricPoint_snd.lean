@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_XAdic
+public import Definitions.Def_TateCurve_PointSeries
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateCurve_pointY_C_eq_tateToricPoint_snd
 
 set_option autoImplicit false
@@ -313,7 +319,7 @@ theorem xSeries_identity (a : F) :
     simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel]
       push_cast
       ring
   rw [sq, mul_assoc, h1]
@@ -321,10 +327,10 @@ theorem xSeries_identity (a : F) :
   simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
   rcases k with _ | k
   · simp
-  · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, Nat.succ_inj]
+  · simp only [Nat.succ_ne_zero, Nat.add_sub_cancel, Nat.succ_inj]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false]
       ring
 
 theorem one_sub_single_ne_zero {N : ℕ} (hN : 0 < N) (a : F) :
@@ -424,7 +430,7 @@ theorem sum_divisors_mul_ite {A : Type*} [AddCommMonoid A] (p : ℕ) (hp : 0 < p
   have hset : (p * M).divisors.filter (fun d => p ∣ d)
       = M.divisors.map ⟨fun n => p * n, mul_right_injective₀ hp.ne'⟩ := by
     ext d
-    simp only [Finset.mem_filter, Nat.mem_divisors, Finset.mem_map, Function.Embedding.coeFn_mk]
+    simp only [Finset.mem_filter, Nat.mem_divisors, Finset.mem_map]
     constructor
     · rintro ⟨⟨hd, hpM⟩, ⟨n, rfl⟩⟩
       exact ⟨n, ⟨(Nat.mul_dvd_mul_iff_left hp).mp hd, fun h => hpM (by rw [h, mul_zero])⟩, rfl⟩
@@ -461,7 +467,7 @@ theorem ySeries_identity (a : F) :
     simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ, Nat.choose_succ_succ', Nat.choose_one_right,
+    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, Nat.choose_succ_succ', Nat.choose_one_right,
         Nat.cast_add]
       ring
 
@@ -471,7 +477,7 @@ theorem ySeries_identity (a : F) :
     simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
     rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ]
+    · simp only [Nat.succ_ne_zero, if_false, pow_succ]
       rcases k with _ | k
       · simp
       · rw [if_neg (by omega), Nat.add_sub_cancel]
@@ -489,7 +495,7 @@ theorem ySeries_identity (a : F) :
       · simp
       · rw [if_neg (by omega)]
         rcases k with _ | k
-        · simp [pow_succ]
+        · simp
         · rw [if_neg (by omega), if_neg (by omega), pow_succ]
           ring
   rw [pow_succ, mul_assoc, h1, sq, mul_assoc, h2, h3]
@@ -595,19 +601,19 @@ theorem pointY_toric (p : ℕ) [NeZero p] (c : Fˣ) (hc : (c : F) ≠ 1) :
   rw [TateCurve.pointY, (hasSum_yTerm_toric p hp (c : F) hc0).tsum_eq, s₁_X_pow p hp, yfun_C,
     C_eq_expand_ofPowerSeries_C p hp]
   set ψ : PowerSeries F →+* LaurentSeries F := (expand F p hp).comp (ofPowerSeries ℤ F) with hψ
-  simp only [xPos, yPos]
+  simp only [xPos]
   show ψ _ + ψ _ + (-ψ _ - ψ _) + ψ _ = ψ _
   rw [← map_neg, ← map_sub, ← map_add, ← map_add, ← map_add]
   congr 1
   ext M
   simp only [map_add, map_sub, map_neg, PowerSeries.coeff_mk, PowerSeries.coeff_C]
   rcases Nat.eq_zero_or_pos M with rfl | hM
-  · simp [Ring.inverse_eq_inv, div_eq_mul_inv]
+  · simp [div_eq_mul_inv]
   · have hpM : p * M ≠ 0 := Nat.mul_ne_zero hp.ne' hM.ne'
     rw [if_neg hM.ne', if_neg hpM, if_pos (Dvd.intro M rfl), Nat.mul_div_cancel_left _ hp,
       sum_divisors_mul_ite p hp M
         (fun k => (((k.choose 2 : ℕ) : F) * (c : F) ^ k - (((k + 1).choose 2 : ℕ) : F) * ((c⁻¹ : Fˣ) : F) ^ k))]
-    simp only [Units.val_inv_eq_inv_val, Finset.sum_sub_distrib, zero_add, Nat.choose_succ_succ', Nat.choose_one_right,
+    simp only [Units.val_inv_eq_inv_val, Finset.sum_sub_distrib, Nat.choose_succ_succ', Nat.choose_one_right,
       Nat.cast_add, add_mul, Finset.sum_add_distrib]
     ring
 

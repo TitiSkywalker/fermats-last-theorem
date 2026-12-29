@@ -1,13 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAtZero_of_isArchSmoothAt
 
 set_option autoImplicit false
@@ -27,7 +29,7 @@ def rmat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, Real.sin θ;
 
 theorem det_rmat (θ : ℝ) : (rmat θ).det = 1 := by
   rw [rmat, Matrix.det_fin_two_of]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 def rGL (θ : ℝ) : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.mkOfDetNeZero (rmat θ) (by rw [det_rmat]; exact one_ne_zero)
 
@@ -37,14 +39,14 @@ theorem rGL_mem (θ : ℝ) : rGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine (mem_rowIsometrySubgroup₀_iff ℝ).mpr ⟨by rw [coe_rGL, det_rmat], ?_, ?_⟩
   · rw [coe_rGL, det_rmat, norm_one]
   · intro x y
-    simp only [coe_rGL, rmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [coe_rGL, rmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     nlinarith [Real.cos_sq_add_sin_sq θ]
 
 theorem hasDerivAt_rmat (i j : Fin 2) :
     HasDerivAt (fun θ : ℝ => rmat θ i j) ((!![(0 : ℝ), 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ) i j) 0 := by
   fin_cases i <;> fin_cases j <;>
-    simp only [rmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue]
   · simpa using Real.hasDerivAt_cos 0
   · simpa using Real.hasDerivAt_sin 0
@@ -141,9 +143,9 @@ theorem main {w : InfinitePlace F} (hw : w.IsReal) (k : ℤ)
     have h1 : HasDerivAt (fun θ : ℝ => Complex.exp (Complex.I * k * θ)) (Complex.I * k) 0 := by
       have := ((Complex.hasDerivAt_exp (Complex.I * k * (0 : ℝ))).comp (0 : ℝ)
         ((hasDerivAt_id (0 : ℝ)).ofReal_comp.const_mul (Complex.I * k)))
-      simp [mul_comm] at this ⊢
+      simp at this ⊢
       exact this
-    simpa using h1.mul_const (φ g)
+    exact h1.mul_const (φ g)
   have hEF : L (Matrix.of.symm (!![(0 : ℝ), 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℝ)) =
       L (Matrix.of.symm (archDirMatrix ArchDir.E)) - L (Matrix.of.symm (archDirMatrix ArchDir.Fm)) := by
     rw [← map_sub]

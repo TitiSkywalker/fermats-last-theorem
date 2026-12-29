@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_exists_commute_mul_eq_orderOf_coprime_pow_prime_pow_eq_one
-import Theorems.Thm_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
-import Theorems.Thm_Rep_forall_eq_zero_of_sum_mul_trace_eq_zero_of_isIrreducible
-import Theorems.Thm_Rep_exists_isIrreducible_trace_eq_sum_of_card_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_exists_commute_mul_eq_orderOf_coprime_pow_prime_pow_eq_one
+public import Theorems.Thm_Representation_trace_mul_eq_trace_of_commute_of_pow_prime_pow_eq_one
+public import Theorems.Thm_Rep_forall_eq_zero_of_sum_mul_trace_eq_zero_of_isIrreducible
+public import Theorems.Thm_Rep_exists_isIrreducible_trace_eq_sum_of_card_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_eq_zero_of_forall_sum_mul_finrank_hom_res_eq_zero
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ lemma finrank_end_pos (T : Rep.{0} (ZMod p) G) [FiniteDimensional (ZMod p) T] (h
   refine ⟨𝟙 T, fun h0 => ?_⟩
   obtain ⟨x, hx⟩ := exists_ne (0 : T)
   have : (𝟙 T : T ⟶ T).hom x = (0 : T ⟶ T).hom x := by rw [h0]
-  exact hx (by simpa using this)
+  exact hx (this)
 
 variable [Finite G]
 

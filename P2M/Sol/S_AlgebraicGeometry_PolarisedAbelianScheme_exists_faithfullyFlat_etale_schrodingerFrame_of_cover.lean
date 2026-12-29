@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_pt_eq_comp_act_eq_of_isIdempotentElem_of_sum_eq_one
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_faithfullyFlat_etale_schrodingerFrame_of_cover
 
 set_option autoImplicit false
@@ -256,7 +260,7 @@ theorem appTop_baseScalar {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Sp
     rw [← Scheme.Hom.comp_appTop, hb₂, Scheme.Hom.comp_appTop, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
       Category.assoc]
   have := congrArg (fun k => k.hom x) key
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at this
   exact this
 
 theorem algebraMap_away_apply_eq_one {R : Type} [CommRing R] (e : R) (he : IsIdempotentElem e) :
@@ -457,7 +461,7 @@ theorem isLocalizationAway_single_eval {m : ℕ} (A : Fin m → Type) [∀ i, Co
       funext i
       by_cases hij : i = j
       · subst hij; simp [h]
-      · simp [Pi.single_apply, hij]
+      · simp [hij]
     · intro h
       have := congrFun h j
       simpa using this

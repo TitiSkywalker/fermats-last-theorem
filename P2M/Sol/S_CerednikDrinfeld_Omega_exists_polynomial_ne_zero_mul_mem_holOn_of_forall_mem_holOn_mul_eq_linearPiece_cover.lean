@@ -1,11 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_linearPiece_eq_empty_or_exists_tube_and_closedDisc_subset
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_eq_prod_sub_pow_mul_of_mem_holOn_of_finite_setOf_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_mem_holOn_tube_of_forall_ne_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_inv_mem_holOn_of_forall_le_v_apply
-import Theorems.Thm_CerednikDrinfeld_Omega_mem_holOn_of_forall_mem_holOn_linearPiece_of_cover
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_CerednikDrinfeld_Omega_linearPiece_eq_empty_or_exists_tube_and_closedDisc_subset
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_eq_prod_sub_pow_mul_of_mem_holOn_of_finite_setOf_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_mem_holOn_tube_of_forall_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_inv_mem_holOn_of_forall_le_v_apply
+public import Theorems.Thm_CerednikDrinfeld_Omega_mem_holOn_of_forall_mem_holOn_linearPiece_of_cover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_polynomial_ne_zero_mul_mem_holOn_of_forall_mem_holOn_mul_eq_linearPiece_cover
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem solution
       rw [this]; exact Subring.add_mem _ hp hq
     | monomial n a =>
       have : (fun z : ↥S => (monomial n a).eval (z : K)) = (fun _ : ↥S => a) * (fun z : ↥S => (z : K)) ^ n := by
-        funext z; simp [eval_monomial]
+        funext z; simp
       rw [this]
       exact Subring.mul_mem _ ((mem_holOn_iff _).2 (IsHolOn.const S a)) (Subring.pow_mem _ (coordHol S hS) n)
   have hsubP : ∀ i, {z : K | z ∈ P ∧ (∀ er ∈ L i, Valued.v er.2 ≤ Valued.v (z - er.1)) ∧

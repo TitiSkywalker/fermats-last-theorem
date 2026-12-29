@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
+module
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 

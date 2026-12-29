@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Theorems.Thm_Module_Invertible_of_localization_maximal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Theorems.Thm_Module_Invertible_of_localization_maximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_Omega_existsUnique_glue_of_span_eq_top
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem away_algebraMap_of_away_mul (f g : B) [IsLocalization.Away g C] [IsLocal
     Subsingleton.elim (h := IsLocalization.algHom_subsingleton (Submonoid.powers g)) _ _
   have hce : ∀ c : C, e (algebraMap C T c) = algebraMap C D c := fun c => by
     have := congrArg (fun φ : C →ₐ[B] D => φ c) hcomp
-    simpa using this
+    exact this
   let e' : T ≃ₐ[C] D := AlgEquiv.ofRingEquiv (f := e.toRingEquiv) hce
   exact IsLocalization.isLocalization_of_algEquiv (Submonoid.powers (algebraMap B C f)) e'
 

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
-import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
-import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
+public import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
+public import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebung_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_nonempty_basis_quotient_span_range_map_of_comp_eq_X_pow
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -299,7 +304,7 @@ theorem main (Ψ Ψ' : MvFormalGroup d k) [Ψ.IsComm] [Ψ'.IsComm] (π : Ψ.Hom 
     have ha : (∑ i, a i • (bC i : Fin d → k)) = tangent (CartierModule.map ρ x) := by
       have h1 := bC.sum_repr ⟨_, hΘmem x⟩
       have h2 := congrArg (Subtype.val : C → Fin d → k) h1
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at h2
+      simp only [Submodule.coe_sum] at h2
       exact h2
     let w : Fin L.rank → 𝕎 := fun i => WittVector.teichmuller p (a i)
     have hdiff : tangent (CartierModule.map ρ (x - ∑ i, w i • y i)) = 0 := by

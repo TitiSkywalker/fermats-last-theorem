@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_FiniteFlat_SchematicClosure
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
-import Theorems.Thm_CartierDual_exists_subalgebra_eq_annihilator_vanishingIdealOfPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_FiniteFlat_SchematicClosure
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
+public import Theorems.Thm_CartierDual_exists_subalgebra_eq_annihilator_vanishingIdealOfPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
 
 set_option autoImplicit false

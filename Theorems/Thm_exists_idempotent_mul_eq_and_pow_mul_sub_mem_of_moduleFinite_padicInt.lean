@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

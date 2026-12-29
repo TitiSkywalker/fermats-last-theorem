@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Basic
-import P2M.Util
-import P2M.Sol.S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
+module
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Module.Submodule.Basic
+public import P2M.Util
+public import P2M.Sol.S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

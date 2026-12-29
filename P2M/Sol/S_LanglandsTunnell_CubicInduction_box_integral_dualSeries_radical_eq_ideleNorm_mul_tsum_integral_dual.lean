@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_box_integral_dualSeries_radical_eq_ideleNorm_mul_tsum_integral_dual
 
 set_option autoImplicit false
@@ -48,12 +53,12 @@ private theorem transposeInv3_longWeyl3 : transposeInv3 (longWeyl3 : GL (Fin 3) 
       !![0, 0, 1; 0, 1, 0; 1, 0, 0] := rfl
   rw [h, longWeyl3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem longWeyl3_mul_self : (longWeyl3 : GL (Fin 3) A) * longWeyl3 = 1 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem longWeyl3_mul_transposeInv3_upperUnipotent3_mul_longWeyl3 (x y z : A) :
     (longWeyl3 * transposeInv3 (upperUnipotent3 x y z) * longWeyl3 : GL (Fin 3) A) =
@@ -135,7 +140,7 @@ private theorem weylPrime3_mul_transposeInv3_radicalP21_mul_weylPrime3_eq (v : F
   refine Units.ext ?_
   rw [weylPrime3_mul_transposeInv3_radicalP21_mul_weylPrime3]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
     transposeInv3 (iotaGL (diagUnitGL2 a)) = iotaGL (diagUnitGL2 a⁻¹) := by
@@ -143,13 +148,13 @@ private theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
   change ((((iotaGL (diagUnitGL2 a))⁻¹ : GL (Fin 3) A)) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
   rw [← map_inv iotaGL, ← diagHom_apply, ← map_inv diagHom, diagHom_apply]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [coe_iotaGL, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem weylPrime3_mul_iotaGL_diagUnitGL2_mul_weylPrime3 (b : Aˣ) :
     (weylPrime3 * iotaGL (diagUnitGL2 b) * weylPrime3 : GL (Fin 3) A) = iotaGL (diagUnitGL2 b) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem weylPrime3_mul_transposeInv3_radicalP21_mul_diag_mul (z y : A) (a : Aˣ) (g : GL (Fin 3) A) :
     weylPrime3 * transposeInv3 (radicalP21 ![z, y] * (iotaGL (diagUnitGL2 a) * g)) =
@@ -295,8 +300,7 @@ private theorem integral_box_tsum_phase {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ)
   have hnn : ∀ (i : MirabolicIndex ℚ) (y : AdeleRing (𝓞 ℚ) ℚ), ‖ψ (d i * y) * T i * ψ (-y)‖ₑ = ‖T i‖ₑ := by
     intro i y
     have h1 : ∀ x, ‖ψ x‖ₑ = 1 := fun x => by
-      have hx : ‖ψ x‖ = 1 := by
-        simpa using NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ x
+      have hx : ‖ψ x‖ = 1 := NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ x
       rw [← ofReal_norm, hx, ENNReal.ofReal_one]
     rw [enorm_mul, enorm_mul, h1, h1, one_mul, mul_one]
   have hsumn : Summable fun i => ‖T i‖₊ :=
@@ -356,7 +360,7 @@ private def mirabolicMat (α : Kˣ) (c : K) : GL (Fin 2) K where
 private theorem unipotentGL2_mul_apply_one (x : K) (g : GL (Fin 2) K) (j : Fin 2) :
     ((AutomorphicForm.unipotentGL2 x * g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 j =
       (g : Matrix (Fin 2) (Fin 2) K) 1 j := by
-  fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem eq_unipotentGL2_mul_mirabolicMat (g : GL (Fin 2) K) (hg : (g : Matrix (Fin 2) (Fin 2) K) 1 1 = 1) :
     g = AutomorphicForm.unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) K) 0 1) *
@@ -367,7 +371,7 @@ private theorem eq_unipotentGL2_mul_mirabolicMat (g : GL (Fin 2) K) (hg : (g : M
         (g : Matrix (Fin 2) (Fin 2) K) 0 1 * (g : Matrix (Fin 2) (Fin 2) K) 1 0 := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, hg, mul_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hdet, hg]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, hdet, hg]
 
 private def mirabolicIdx (α : Kˣ) (c : K) : MirabolicIndex K :=
   Quotient.mk _ (mirabolicMat α c)
@@ -449,7 +453,7 @@ private theorem iotaGL_globalPoints_unipotentGL2 (x : ℚ) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [coe_iotaGL, embedMat2, globalPoints, Matrix.GeneralLinearGroup.map_apply]
+    simp [coe_iotaGL, embedMat2, globalPoints]
 
 private theorem iotaGL_globalPoints_mirabolicMat_mul (α : ℚˣ) (c : ℚ) (z : AdeleRing (𝓞 ℚ) ℚ)
     (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
@@ -461,8 +465,7 @@ private theorem iotaGL_globalPoints_mirabolicMat_mul (α : ℚˣ) (c : ℚ) (z :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, coe_iotaGL, embedMat2, globalPoints,
-      Matrix.GeneralLinearGroup.map_apply, Algebra.smul_def, Matrix.vecHead, Matrix.vecTail, Pi.mul_apply,
-      Pi.algebraMap_apply, sub_eq_neg_add, add_comm]
+      Matrix.GeneralLinearGroup.map_apply, Algebra.smul_def, Matrix.vecHead, Matrix.vecTail, Pi.algebraMap_apply, sub_eq_neg_add, add_comm]
 
 private theorem class_term_eq {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψ : IsGlobalAddChar ℚ ψ)
     {W : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hW : IsGL3PsiWhittakerFn ψ W) (α : ℚˣ) (c : ℚ) (z : AdeleRing (𝓞 ℚ) ℚ)

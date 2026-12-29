@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_CurveModel_exists_algHom_finiteAlong_pointEquivPlace_restrictAlong_of_isFinite
+module
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_CurveModel_exists_algHom_finiteAlong_pointEquivPlace_restrictAlong_of_isFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

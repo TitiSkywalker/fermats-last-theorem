@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_eq_pullbackUnitIso
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_conj_app_top_one_eq_appTop
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_eq_pullbackUnitIso
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_tensor_add
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection
 
@@ -194,13 +199,12 @@ theorem restrict_tensor (𝒱 : Y.OrderedAffineCover) (𝓛 𝓜 : Y.Modules)
     rw [← pullbackTensorUnitObjIso_eq_pullbackUnitIso]; simp [pullbackTensorUnitObjIso]
   simp only [CechTrivialisation.restrict]
   rw [pullbackComp_app_tensorObj, pullbackCongr_app_tensorObj]
-  simp only [Iso.trans_symm, Iso.symm_symm_eq, Functor.mapIso_trans, Iso.trans_assoc, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc]
+  simp only [Iso.trans_symm, Iso.symm_symm_eq, Functor.mapIso_trans, Iso.trans_assoc, Iso.symm_self_id_assoc]
   apply Iso.ext
   simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, tensorIso_hom, tensorIso_inv, Iso.symm_inv,
-    Category.assoc, pullbackTensorObjIso, Functor.Monoidal.μIso_hom, Functor.Monoidal.μIso_inv]
+    Category.assoc, pullbackTensorObjIso, Functor.Monoidal.μIso_hom]
   rw [← Functor.LaxMonoidal.μ_natural_assoc, Functor.Monoidal.map_leftUnitor]
-  simp only [Category.assoc, Functor.Monoidal.μ_δ_assoc]
+  simp only [Category.assoc]
   rw [hη, ← leftUnitor_naturality, ← MonoidalCategory.tensorHom_def_assoc]
   erw [Functor.Monoidal.μ_δ_assoc]
   simp only [MonoidalCategory.tensorHom_comp_tensorHom_assoc, Category.assoc]
@@ -230,7 +234,7 @@ theorem conj_tensor {B V : Scheme.{u}} (k : B ⟶ V) {L' M' : V.Modules}
   have hη : Functor.OplaxMonoidal.η (Scheme.Modules.pullback k) = (pullbackUnitIso k).hom := by
     rw [← pullbackTensorUnitObjIso_eq_pullbackUnitIso]; simp [pullbackTensorUnitObjIso]
   apply Iso.ext
-  simp only [Iso.trans_hom, Functor.mapIso_hom, tensorIso_hom, Functor.map_comp, Category.assoc, pullbackTensorObjIso,
+  simp only [Iso.trans_hom, Functor.mapIso_hom, tensorIso_hom, Functor.map_comp, pullbackTensorObjIso,
     Iso.symm_hom, Functor.Monoidal.μIso_inv]
   rw [Functor.Monoidal.map_leftUnitor]
   simp only [Category.assoc]
@@ -251,7 +255,7 @@ theorem comap_eq_genRestrict' {Y' : Scheme.{u}} {𝒱 : Y.OrderedAffineCover} {�
       genRestrict 𝓜 (𝒱.U c).ι ((h ⁻¹ᵁ 𝒱.U c).ι ≫ h) (h ∣_ 𝒱.U c) (morphismRestrict_ι h (𝒱.U c)) (τ c) := by
   apply Iso.ext
   simp only [CechTrivialisation.comap, genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv,
-    Functor.mapIso_hom, pullbackCongr_hom_app_eq, pullbackCongr_inv_app_eq]
+    pullbackCongr_hom_app_eq, pullbackCongr_inv_app_eq]
   try rfl
 
 noncomputable def tens {𝒱 : Y.OrderedAffineCover} {L M : Y.Modules} (τ : CechTrivialisation 𝒱 L)
@@ -269,7 +273,7 @@ theorem genRestrict_tensor {V B : Scheme.{u}} (L M : Y.Modules) (ι : V ⟶ Y) (
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     tensorIso_hom, tensorIso_inv, Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc,
     Iso.map_inv_hom_id_assoc, Iso.map_hom_inv_id_assoc,
-    MonoidalCategory.tensorHom_comp_tensorHom_assoc, MonoidalCategory.tensorHom_comp_tensorHom]
+    MonoidalCategory.tensorHom_comp_tensorHom_assoc]
   try rfl
 
 section cmp
@@ -286,7 +290,7 @@ theorem comap_tens (a : 𝒱.ι) :
   apply Iso.ext
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     tensorIso_hom, tensorIso_inv, Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc,
-    MonoidalCategory.tensorHom_comp_tensorHom_assoc, MonoidalCategory.tensorHom_comp_tensorHom, Iso.app_hom, Iso.app_inv]
+    MonoidalCategory.tensorHom_comp_tensorHom_assoc, MonoidalCategory.tensorHom_comp_tensorHom, Iso.app_inv]
   try rfl
 
 end cmp
@@ -324,7 +328,7 @@ theorem transition_tens {𝒱 : Y.OrderedAffineCover} {L M : Y.Modules} (τ : Ce
   rw [← TT.unitAutSection_trans, ← E]
   congr 1
   apply Iso.ext
-  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, tensorIso_hom, tensorIso_inv, Category.assoc,
+  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, tensorIso_hom, tensorIso_inv, Category.assoc,
     Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc, MonoidalCategory.tensorHom_comp_tensorHom_assoc,
     MonoidalCategory.tensorHom_comp_tensorHom]
   rfl
@@ -345,7 +349,7 @@ theorem disc_tens {X X₀ : Scheme.{u}} (g : X₀ ⟶ X) [IsAffineHom g] {𝒰 :
   apply Iso.ext
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, tensorIso_hom, tensorIso_inv, Category.assoc,
     Functor.mapIso_hom, Functor.mapIso_inv, Iso.map_inv_hom_id_assoc, Iso.map_hom_inv_id_assoc,
-    Iso.hom_inv_id_assoc, Iso.inv_hom_id_assoc, MonoidalCategory.tensorHom_comp_tensorHom_assoc,
+    Iso.inv_hom_id_assoc, MonoidalCategory.tensorHom_comp_tensorHom_assoc,
     MonoidalCategory.tensorHom_comp_tensorHom]
   rfl
 

@@ -1,24 +1,23 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdeleRing_exists_isAddHaarMeasure_map_pi_fst_snd_eq_prod
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-import Theorems.Thm_AutomorphicForm_linearIndependent_mulVec_and_span_eq_top_of_forall_isUnit_of_card_eq_four
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_map_restrict_integralOutside_eq_smul_pi_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_measure_setOf_not_exists_twistedCentralizer_coe_eq_sum_map_tmul_eq_zero
-import Theorems.Thm_AutomorphicForm_exists_twistedCentralizer_coe_eq_sum_map_tmul_and_tensorPlace_eq_one_of_forall_exists
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_NumberField_AdeleRing_exists_isAddHaarMeasure_map_pi_fst_snd_eq_prod
+public import Theorems.Thm_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
+public import Theorems.Thm_AutomorphicForm_linearIndependent_mulVec_and_span_eq_top_of_forall_isUnit_of_card_eq_four
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+public import Theorems.Thm_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_map_restrict_integralOutside_eq_smul_pi_of_isAddHaarMeasure
+public import Theorems.Thm_AutomorphicForm_measure_setOf_not_exists_twistedCentralizer_coe_eq_sum_map_tmul_eq_zero
+public import Theorems.Thm_AutomorphicForm_exists_twistedCentralizer_coe_eq_sum_map_tmul_and_tensorPlace_eq_one_of_forall_exists
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_measure_colPreimage_mul_prod_measure_pi_integers_eq_measure_pi_adelicBox_mul_prod_measure_preimage_level
 
 set_option autoImplicit false
@@ -110,7 +109,7 @@ def wBasis : Module.Basis ι K (Fin 2 → L) := Module.Basis.mk hli (by rw [hsp]
 def T : (ι → K) ≃ₗ[K] (Fin 2 → L) := (wBasis K L b v hli hsp).equivFun.symm
 
 theorem T_apply (k : ι → K) : T K L b v hli hsp k = ∑ i, k i • (b i).mulVec v := by
-  simp [T, Module.Basis.equivFun_symm_apply]
+  simp [T]
 
 def XiEquiv : (ι → AK) ≃ₗ[AK] (Fin 2 → AL) :=
   (Algebra.TensorProduct.basis AK (Pi.basisFun K ι)).equivFun.symm ≪≫ₗ
@@ -134,8 +133,8 @@ theorem XiEquiv_apply (a : ι → AK) (j : Fin 2) :
   rw [M4aHerbrand.Bridge.genuineTensorEquiv_apply, genuineRingEquiv_tmul, smul_def']
   congr 2
   rw [T_apply]
-  simp [Pi.basisFun_apply, Finset.sum_apply, Pi.single_apply]
-  simp only [Finset.sum_apply, ite_apply, Pi.zero_apply, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  simp [Pi.basisFun_apply, Pi.single_apply]
+  simp only [Finset.sum_apply, ite_apply, Pi.zero_apply, Finset.mem_univ, if_true]
   rw [Finset.sum_ite_eq']; simp
 
 theorem XiEquiv_eq_Xi (a : ι → AK) : XiEquiv K L b v hli hsp a = Xi K L b v a := by
@@ -575,7 +574,7 @@ theorem setOf_forall_mem_integralFiniteAdeles_eq (S : Finset (HeightOneSpectrum 
           (Set.pi Set.univ fun v : ↥S => {z : ι → v.1.adicCompletion K | ∀ k, z k ∈ v.1.adicCompletionIntegers K}) ∩
         HS K S := by
   ext y
-  simp only [Set.mem_setOf_eq, NumberField.AdelicBox.integralFiniteAdeles, Set.mem_inter_iff, Set.mem_preimage,
+  simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage,
     Set.mem_univ_pi, HS]
   constructor
   · intro h
@@ -776,7 +775,7 @@ theorem solution
     simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_prod, Set.mem_univ_pi, θ, Pbox, this, hCdef]
   have hsetB : {a : ι → AdeleRing (𝓞 K) K | ∀ k, a k ∈ adelicBox K} = θ ⁻¹' (Pbox ×ˢ OF) := by
     ext a
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_prod, Set.mem_univ_pi, adelicBox, θ, Pbox, OF]
+    simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ_pi, adelicBox, θ, Pbox, OF]
     exact ⟨fun h => ⟨fun k => (h k).1, fun k => (h k).2⟩, fun h k => ⟨h.1 k, h.2 k⟩⟩
   have hρ : ∀ D : Set (ι → FiniteAdeleRing (𝓞 K) K), MeasurableSet D → ρ (θ ⁻¹' (Pbox ×ˢ D)) = ν Pbox * ν' D := by
     intro D hD

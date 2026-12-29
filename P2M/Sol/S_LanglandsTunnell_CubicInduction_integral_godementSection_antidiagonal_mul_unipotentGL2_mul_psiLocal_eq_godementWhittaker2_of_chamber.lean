@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_godementSection_antidiagonal_mul_unipotentGL2_mul_psiLocal_eq_godementWhittaker2_of_chamber
 
 set_option autoImplicit false
@@ -209,7 +212,7 @@ local notation "Mat" => (Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletio
 
 theorem row_one_weyl_unip (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : F) (g : G) (j : Fin 2) :
     ((w₀ * unipotentGL2 y * g : G) : Mat) 1 j = (g : Mat) 0 j + y * (g : Mat) 1 j := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hw₀, unipotentGL2_coe]
+  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hw₀]
 
 theorem det_weyl (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) :
     Matrix.GeneralLinearGroup.det w₀ = -1 := by
@@ -274,8 +277,8 @@ theorem norm_coord_le (g : G) (t u : F) (R : ℝ) (hR : 0 ≤ R)
             (mul_le_mul (hvj 1) (norm_entry_le_invBound p g 1 i) (norm_nonneg _) hR)
       _ = 2 * R * invBound p g := by ring
   refine ⟨?_, ?_⟩
-  · simpa using key 0
-  · simpa using key 1
+  · exact key 0
+  · exact key 1
 
 theorem exists_bound_support (Φ : (Fin 2 → F) → ℂ) (hΦ : HasCompactSupport Φ) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ v, Φ v ≠ 0 → ‖v‖ ≤ R := by
@@ -408,7 +411,7 @@ theorem integrable_kernel {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ
 
   have hB_fin : ν B < ⊤ := by
     have : B = Metric.closedBall (0 : F) R' := by
-      ext u; simp [hB, Metric.mem_closedBall, dist_zero_right]
+      ext u; simp [hB, dist_zero_right]
     rw [this]
     exact (isCompact_closedBall (0 : F) R').measure_lt_top
 

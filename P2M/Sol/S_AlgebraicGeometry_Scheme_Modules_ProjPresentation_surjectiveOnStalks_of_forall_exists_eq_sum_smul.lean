@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_surjectiveOnStalks_of_forall_exists_eq_sum_smul
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ variable {M}
 
 theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
     M.presheaf.map (homOfLE h).op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 namespace IsFrameOn

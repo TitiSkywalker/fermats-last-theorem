@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_hasValue_transport_of_pullback_map_comp_sectionScalar_eq_of_appTop_eq
 
 set_option autoImplicit false
@@ -175,7 +181,7 @@ theorem mapComp'_inv_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
       (Scheme.Modules.pullbackComp f g).hom.app M ≫
       eqToHom (show (Scheme.Modules.pullback (f ≫ g)).obj M = (Scheme.Modules.pullback fg).obj M by rw [hfg]) := by
   subst hfg
-  simp only [Pseudofunctor.mapComp', Iso.trans_inv, PrelaxFunctor.map₂Iso_inv, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
+  simp only [Pseudofunctor.mapComp', Iso.trans_inv, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
     Cat.Hom₂.comp_app, Cat.eqToHom_app, mapComp_inv_app]
   try rfl
 
@@ -314,7 +320,7 @@ theorem transported_inv (q : X ⟶ Y) {N M : Y.Modules}
         (FF.mapComp' gY.op.toLoc q'.op.toLoc (q' ≫ gY).op.toLoc (Gen.toLoc_eq q' gY (q' ≫ gY) rfl)).hom.toNatTrans.app N := by
   rw [pullHom_eq₂, mapComp'_inv_app q' gY (q' ≫ gY) rfl, mapComp'_hom_app q' gY (q' ≫ gY) rfl]
   simp only [Iso.trans_inv, Iso.app_hom, Iso.symm_inv, Iso.app_inv, Functor.mapIso_inv, pullbackCongr_hom_app,
-    pullbackCongr_inv_app', eqToHom_refl, Category.id_comp, Category.comp_id, Category.assoc]
+    pullbackCongr_inv_app', eqToHom_refl, Category.id_comp, Category.assoc]
 
 theorem datum_eq (q : X ⟶ Y) (p₁ p₂ : P ⟶ X) (hp : p₁ ≫ q = p₂ ≫ q) {N M : Y.Modules}
     (σ : (Scheme.Modules.pullback p₁).obj ((Scheme.Modules.pullback q).obj M) ⟶
@@ -333,7 +339,7 @@ theorem datum_eq (q : X ⟶ Y) (p₁ p₂ : P ⟶ X) (hp : p₁ ≫ q = p₂ ≫
       pullHom (F := FF) (M₁ := N) (M₂ := M) (f₁ := q) (f₂ := q) β.hom p₁ (p₁ ≫ q) (p₁ ≫ q) rfl rfl ≫
         ((Scheme.Modules.pullbackComp p₁ q).inv.app M ≫ σ ≫ (Scheme.Modules.pullbackComp p₁ q).hom.app M) := by
   rw [pullHom_eq₂, pullHom_eq₂]
-  simp only [pullbackCongr_hom_app, pullbackCongr_inv_app', eqToHom_refl, Category.id_comp, Category.comp_id,
+  simp only [pullbackCongr_hom_app, pullbackCongr_inv_app', eqToHom_refl, Category.comp_id,
     Category.assoc, Iso.hom_inv_id_app_assoc]
   have h2 : eqToHom (show (Scheme.Modules.pullback (p₁ ≫ q)).obj N = (Scheme.Modules.pullback (p₂ ≫ q)).obj N by
         rw [hp]) ≫ (Scheme.Modules.pullbackComp p₂ q).inv.app N ≫ (Scheme.Modules.pullback p₂).map β.hom =
@@ -346,7 +352,7 @@ theorem datum_eq (q : X ⟶ Y) (p₁ p₂ : P ⟶ X) (hp : p₁ ≫ q = p₂ ≫
     simpa only [Category.assoc] using hβ.symm
   have h3 := h2 =≫ ((Scheme.Modules.pullbackComp p₂ q).hom.app M ≫
     eqToHom (show (Scheme.Modules.pullback (p₂ ≫ q)).obj M = (Scheme.Modules.pullback (p₁ ≫ q)).obj M by rw [hp]))
-  simp only [Category.assoc, Iso.inv_hom_id_app_assoc, eqToHom_trans, eqToHom_refl, Category.comp_id] at h3
+  simp only [Category.assoc, Iso.inv_hom_id_app_assoc, eqToHom_trans, Category.comp_id] at h3
   exact h3
 
 theorem main (q : X ⟶ Y)

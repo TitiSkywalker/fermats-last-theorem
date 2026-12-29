@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_of_isRegular_of_span_eq_maximalIdeal
 
 set_option autoImplicit false
@@ -138,5 +144,4 @@ theorem solution
     {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
     (rs : List A) (hA : RingTheory.Sequence.IsRegular A rs) (hspan : Ideal.ofList rs = IsLocalRing.maximalIdeal A)
     (M : Type*) [AddCommGroup M] [Module A M] [Module.Finite A M] (hM : RingTheory.Sequence.IsRegular M rs) :
-    Module.Free A M := by
-  exact Module.FreeOfRegular.free_of_isWeaklyRegular_aux rs.length A rs rfl hspan M hM.toIsWeaklyRegular
+    Module.Free A M := Module.FreeOfRegular.free_of_isWeaklyRegular_aux rs.length A rs rfl hspan M hM.toIsWeaklyRegular

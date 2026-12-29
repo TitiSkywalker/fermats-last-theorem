@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_isSeparable_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_isSeparable_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_of_maximalIdeal_eq_span_of_perfectField
 
 set_option autoImplicit false

@@ -1,20 +1,24 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isPullbackVia_id
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isPullbackVia_id
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_levelIff
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isPullbackVia_of_isPullbackVia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_strata_point_specMap_comp_eq_of_atPrime_map_eq_of_rigidifiedToG
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -192,7 +196,7 @@ theorem isPullbackVia_pad (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) �
     (h : Rigidification.IsPullbackVia f g hE' ρ ρ') :
     Rigidification.IsPullbackVia f g hE' (pad hΛℤ j k ρ) (pad hΛℤ j k ρ') := by
   obtain ⟨ub, uA, hEb, hgb, hAb, hgA, hd, hφ⟩ := h
-  refine ⟨ub, uA, hEb, hgb, hAb, hgA, by simp [pad, hd], ?_⟩
+  refine ⟨ub, uA, hEb, hgb, hAb, hgA, by simp [hd], ?_⟩
   obtain ⟨_, _, hact, _⟩ := hAb
   show ub ≫ (ρ.φ ≫ ρ.Ab.act _) = (ρ'.φ ≫ ρ'.Ab.act _) ≫ uA
   rw [← Category.assoc, hφ, Category.assoc, Category.assoc, hact]

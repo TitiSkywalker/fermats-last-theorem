@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_FiniteAdeleRing_unitIdelesOutside_sup_range_eq_top
 
 set_option autoImplicit false
@@ -33,13 +39,13 @@ def expAt (v : HeightOneSpectrum R) (δ : (FiniteAdeleRing R K)ˣ) : ℤ :=
   -log (Valued.v ((δ : FiniteAdeleRing R K) v))
 
 lemma expAt_one (v : HeightOneSpectrum R) : expAt R K v 1 = 0 := by
-  simp only [expAt, Units.val_one]
+  simp only [expAt]
   change -log (Valued.v (1 : v.adicCompletion K)) = 0
   rw [Valuation.map_one, log_one, neg_zero]
 
 lemma expAt_mul (v : HeightOneSpectrum R) (x y : (FiniteAdeleRing R K)ˣ) :
     expAt R K v (x * y) = expAt R K v x + expAt R K v y := by
-  simp only [expAt, Units.val_mul]
+  simp only [expAt]
   change -log (Valued.v ((x : FiniteAdeleRing R K) v * (y : FiniteAdeleRing R K) v)) = _
   rw [Valuation.map_mul, log_mul (valued_apply_ne_zero R K v x) (valued_apply_ne_zero R K v y)]
   ring
@@ -124,7 +130,7 @@ lemma assoc_ne_zero (x : (FiniteAdeleRing R K)ˣ) : assoc R K x ≠ 0 := by
 
 lemma count_assoc (v : HeightOneSpectrum R) (x : (FiniteAdeleRing R K)ˣ) :
     FractionalIdeal.count K v (assoc R K x) = expAt R K v x :=
-  FractionalIdeal.count_finprod K v _ (Filter.eventually_cofinite.mpr (by simpa using finite_expAt_ne_zero R K x))
+  FractionalIdeal.count_finprod K v _ (Filter.eventually_cofinite.mpr (finite_expAt_ne_zero R K x))
 
 theorem count_spanSingleton_eq_neg_log_valuation (v : HeightOneSpectrum R) (u : Kˣ) :
     FractionalIdeal.count K v (FractionalIdeal.spanSingleton R⁰ (u : K)) = -log (v.valuation K (u : K)) := by
@@ -143,7 +149,7 @@ theorem count_spanSingleton_eq_neg_log_valuation (v : HeightOneSpectrum R) (u : 
   rw [FractionalIdeal.count_well_defined K v (FractionalIdeal.spanSingleton_ne_zero_iff.mpr u.ne_zero) h_aJ]
   show _ = -log ((valuationOfNeZeroToFun v u : Multiplicative ℤ) : ℤᵐ⁰)
   rw [valuationOfNeZeroToFun]
-  simp only [← hn, ← hd]
+  simp only [← hn]
   rw [show ((Multiplicative.ofAdd _ : Multiplicative ℤ) : ℤᵐ⁰) = exp _ from rfl, log_exp]
   ring
 
@@ -188,7 +194,7 @@ theorem solution
     change ((P2mS26JS.assoc R K δ * ((I : Ideal R) : FractionalIdeal R⁰ K) : FractionalIdeal R⁰ K) : Submodule R K) =
       ((FractionalIdeal.spanSingleton R⁰ a : FractionalIdeal R⁰ K) : Submodule R K)
     rw [FractionalIdeal.coe_spanSingleton]
-    simpa [FractionalIdeal.coe_mk0] using ha
+    simpa using ha
   have hI0 : ((I : Ideal R) : FractionalIdeal R⁰ K) ≠ 0 :=
     FractionalIdeal.coeIdeal_ne_zero.mpr (nonZeroDivisors.coe_ne_zero I)
   have ha0 : a ≠ 0 := by

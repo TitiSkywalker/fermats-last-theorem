@@ -1,13 +1,17 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaH
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import P2M.Sol.S_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000

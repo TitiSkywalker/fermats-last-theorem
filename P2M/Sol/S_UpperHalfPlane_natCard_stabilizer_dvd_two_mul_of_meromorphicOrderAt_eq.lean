@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem bottom_row_eq {c d c' d' : ℤ} (τ : ℍ)
     (h : (c : ℂ) * τ + d = (c' : ℂ) * τ + d') : c = c' ∧ d = d' := by
   have him := congrArg Complex.im h
   simp only [Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im,
-    zero_mul, add_zero, UpperHalfPlane.coe_im, UpperHalfPlane.coe_re] at him
+    zero_mul, add_zero, UpperHalfPlane.coe_re] at him
   have hc : (c : ℝ) = c' := mul_right_cancel₀ τ.im_pos.ne' him
   have hc' : c = c' := by exact_mod_cast hc
   subst hc'

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FiniteType_of_faithfullyFlat_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -92,7 +97,7 @@ theorem finitePresentation_of_projective_of_faithfullyFlat
       refine ⟨x, ?_⟩
       simp [g, LinearMap.mem_ker.mp hx]
     · rintro ⟨y, rfl⟩
-      simp [g, LinearMap.mem_ker, hφσ]
+      simp [g, hφσ]
   let φP : (Fin k → B) →ₗ[P] A := φ.restrictScalars P
   have hφP : Function.Surjective φP := hφ
   have hkerP : (LinearMap.ker φP).FG := by
@@ -100,7 +105,7 @@ theorem finitePresentation_of_projective_of_faithfullyFlat
       ext x
       change x ∈ LinearMap.ker φ ↔ _
       rw [hker]
-      simp [LinearMap.mem_range]
+      simp
     rw [h1, LinearMap.range_eq_map]
     exact Submodule.FG.map _ Module.Finite.fg_top
   haveI : Module.FinitePresentation P A := Module.finitePresentation_of_surjective φP hφP hkerP

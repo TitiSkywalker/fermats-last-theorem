@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_twistedLocalFactor_eq_zero_of_exists_semiLocalCharacter_ne_one_unram
 
 set_option autoImplicit false

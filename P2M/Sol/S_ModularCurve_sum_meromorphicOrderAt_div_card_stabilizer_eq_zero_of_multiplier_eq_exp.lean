@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import Theorems.Thm_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+public import Theorems.Thm_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sum_meromorphicOrderAt_div_card_stabilizer_eq_zero_of_multiplier_eq_exp
 
 noncomputable section
@@ -31,7 +36,7 @@ theorem meromorphicOn_of_forall (F : ℍ → ℂ)
     MeromorphicOn (fun z : ℂ => F (ofComplex z)) UHP := by
   intro z hz
   have := hF ⟨z, hz⟩
-  simpa using this
+  exact this
 
 theorem exists_forall_ne_zero_of_tendsto (F : ℍ → ℂ) {L : ℂ} (hL : L ≠ 0)
     (h : Tendsto F atImInfty (𝓝 L)) :
@@ -295,7 +300,7 @@ theorem dlog_isBigO_exp (g : ℂ → ℂ) {h : ℝ} (hh : 0 < h) (hper : Functio
   have h_zer : ZeroAtFilter (comap Complex.im atTop) ψ := by
     have := hderiv.div hgreg hL
     rw [zero_div] at this
-    first | simpa [hψ, Pi.div_def] using this | (have h' := this; simp [hψ, Pi.div_def] at h'; exact h') | exact this
+    first | simpa [hψ] using this | (have h' := this; simp [Pi.div_def] at h'; exact h') | exact this
   have hdecay := Function.Periodic.exp_decay_of_zero_at_inf hh hψper h_hol h_zer
 
   refine IsBigO.trans (IsBigO.of_bound 1 ?_) hdecay
@@ -516,8 +521,7 @@ theorem dlog_slash_eq_of_mul (F : ℍ → ℂ) (γ : SL(2, ℤ)) {c : ℂ} (hc :
 
 theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (δ : SL(2, ℤ)) :
     δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ CongruenceSubgroup.Gamma0 N := by
-  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTmem : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   have hconj : δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ CongruenceSubgroup.Gamma N :=
     (CongruenceSubgroup.Gamma_normal N).conj_mem _ hTmem δ
   exact CongruenceSubgroup.Gamma0_mem.mpr (CongruenceSubgroup.Gamma_mem.mp hconj).2.2.1
@@ -527,7 +531,7 @@ theorem ofComplex_add_natCast {z : ℂ} (hz : 0 < z.im) (h : ℕ) :
   have hz' : 0 < (z + (h : ℂ)).im := by simpa using hz
   rw [ofComplex_apply_of_im_pos hz, ofComplex_apply_of_im_pos hz', modular_T_zpow_smul]
   ext1
-  simp [coe_vadd, add_comm]
+  simp [add_comm]
 
 theorem periodic_comp_ofComplex (F : ℍ → ℂ) (σ : SL(2, ℤ)) (h : ℕ)
     (hinv : ∀ w : ℍ, F (σ • ((ModularGroup.T ^ (h : ℤ)) • w)) = F (σ • w)) :

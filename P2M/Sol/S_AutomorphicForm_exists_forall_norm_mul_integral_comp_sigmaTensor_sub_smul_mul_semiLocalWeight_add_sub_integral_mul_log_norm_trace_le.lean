@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_map_sigmaTensor_sub_mul_eq_inv_nnnorm_one_sub_norm_smul
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_forall_integrableOn_and_setIntegral_one_add_abs_log_norm_le_of_surjective
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_forall_measureReal_inter_norm_le_le_of_surjective
-import Theorems.Thm_HeightOneSpectrum_adicCompletion_norm_tensorProduct_eq_finprod_norm_baseChangeAlgEquiv_and_norm_norm_eq_norm
-import Theorems.Thm_AutomorphicForm_semiLocalWeight_unipotentGL2_eq_finsum_log_max_and_eq_log_norm_norm_of_one_le_and_norm_baseChangeAlgEquiv_algebraMap_eq_pow
-import Theorems.Thm_Algebra_trace_tensorProduct_rightActions_tmul_eq_algebraMap_trace_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_map_sigmaTensor_sub_mul_eq_inv_nnnorm_one_sub_norm_smul
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_forall_integrableOn_and_setIntegral_one_add_abs_log_norm_le_of_surjective
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_forall_measureReal_inter_norm_le_le_of_surjective
+public import Theorems.Thm_HeightOneSpectrum_adicCompletion_norm_tensorProduct_eq_finprod_norm_baseChangeAlgEquiv_and_norm_norm_eq_norm
+public import Theorems.Thm_AutomorphicForm_semiLocalWeight_unipotentGL2_eq_finsum_log_max_and_eq_log_norm_norm_of_one_le_and_norm_baseChangeAlgEquiv_algebraMap_eq_pow
+public import Theorems.Thm_Algebra_trace_tensorProduct_rightActions_tmul_eq_algebraMap_trace_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_mul_integral_comp_sigmaTensor_sub_smul_mul_semiLocalWeight_add_sub_integral_mul_log_norm_trace_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -98,14 +102,14 @@ theorem Top_Mop [FiniteDimensional K L] (u : v.adicCompletion K) (η : L ⊗[K] 
       ι K L v u ^ (ℓ - 1 - j) * (S ^ j) (Mop K L σ v u η) = a (j + 1) - a j := by
     intro j hj
     have hjl : j < ℓ := Finset.mem_range.1 hj
-    simp only [ha, Mop]
+    simp only [ha]
     rw [map_sub, map_mul, ← hS, sigmaPow_iota, show (S ^ j) (S η) = (S ^ (j + 1)) η by rw [pow_succ, RingHom.coe_mul, Function.comp_apply], mul_sub]
     congr 1
     · rw [show ℓ - (j + 1) = ℓ - 1 - j by omega]
     · rw [← mul_assoc, ← pow_succ, show ℓ - 1 - j + 1 = ℓ - j by omega]
   unfold Top
   rw [Finset.sum_congr rfl hterm, Finset.sum_range_sub]
-  simp only [ha, Nat.sub_self, pow_zero, one_mul, Nat.sub_zero]
+  simp only [ha, Nat.sub_self, pow_zero, Nat.sub_zero]
   rw [hS, sigmaPow_finrank, RingHom.one_def, RingHom.id_apply]
   simp only [ι, map_sub, map_one, map_pow, sub_mul, one_mul]
 
@@ -277,7 +281,7 @@ theorem norm_comp_Top_sub_Top_one [FiniteDimensional K L] (w : v.Extension (𝓞
         ((AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ) ^ j) z =
       ι K L v (u ^ (Module.finrank K L - 1 - j) - 1) * ((AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ) ^ j) z := by
     intro j _
-    simp only [ι, map_sub, map_pow, map_one, sub_mul, one_mul]
+    simp only [map_sub, map_pow, map_one, sub_mul, one_mul]
   rw [Finset.sum_congr rfl hterm, comp_finset_sum]
   refine (norm_sum_le _ _).trans ?_
   rw [Finset.mul_sum]
@@ -306,7 +310,7 @@ theorem continuous_sigmaPow [FiniteDimensional K L] (j : ℕ) :
     IsModuleTopology.continuous_of_linearMap
       (TensorProduct.RightActions.AlgebraMap.baseChange K L L (v.adicCompletion K) σ.toAlgHom).toLinearMap
   induction j with
-  | zero => simpa using continuous_id
+  | zero => exact continuous_id
   | succ j ih => rw [pow_succ, RingHom.coe_mul]; exact ih.comp hσ
 
 theorem continuous_Top [FiniteDimensional K L] (u : v.adicCompletion K) : Continuous (Top K L σ v u) := by
@@ -733,7 +737,7 @@ theorem solution
           2 * (Module.finrank K L : ℝ) * Real.log ‖(1 : v.adicCompletion K) - (((u ^ Module.finrank K L : (v.adicCompletion K)ˣ)) : v.adicCompletion K)‖ : ℝ) : ℂ)) =
       fun η => Ψ (Mop K L σ v (u : v.adicCompletion K) η) := by
     funext η
-    simp only [hΨ, hW, hA η]
+    simp only [hW, hA η]
     rfl
   have hC := integral_comp_Mop K L σ v hgen ν u hul Ψ hΨm
   rw [hB, hC]
@@ -769,7 +773,7 @@ theorem solution
         ‖Algebra.norm (v.adicCompletion K) (q : L ⊗[K] v.adicCompletion K)‖ * (ρ ^ Module.finrank K L)⁻¹ * ‖Tr z‖ ^ Module.finrank K L := by
       simp only [hy]
       rw [map_mul, map_mul, norm_mul, norm_mul, hNinv, hNT]
-    simp only [hD, hKq, hWz, hNy]
+    simp only [hD, hWz, hNy]
     rw [Real.log_mul (mul_pos hNq0 (inv_pos.2 (pow_pos hρ0 _))).ne' (pow_pos hTz _).ne',
       Real.log_mul hNq0.ne' (inv_pos.2 (pow_pos hρ0 _)).ne', Real.log_inv, Real.log_pow, Real.log_pow]
     ring
@@ -783,7 +787,7 @@ theorem solution
       rw [abs_mul, abs_two]; exact mul_le_mul_of_nonneg_left hNq (by norm_num)
     have h4 : |2 * (Module.finrank K L : ℝ) * Real.log ‖Tr z‖| ≤ 2 * (Module.finrank K L : ℝ) * |Real.log ‖Tr z‖| := by
       rw [abs_mul, abs_of_nonneg h2ℓ]
-    simp only [hD, hKq, hAdef]
+    simp only [hKq, hAdef]
     calc |W z + 2 * (Module.finrank K L : ℝ) * Real.log ρ -
           (2 * Real.log ‖Algebra.norm (v.adicCompletion K) (q : L ⊗[K] v.adicCompletion K)‖ + 2 * (Module.finrank K L : ℝ) * Real.log ‖Tr z‖)|
         ≤ |W z| + |2 * (Module.finrank K L : ℝ) * Real.log ρ| +
@@ -803,7 +807,7 @@ theorem solution
           _ = |D z| := one_mul _
           _ ≤ _ := hDslab z hz hsl
       · rw [hDoff z hz (not_lt.1 hsl)]
-        simp only [Complex.ofReal_zero, mul_zero, norm_zero, hbnd]
+        simp only [Complex.ofReal_zero, mul_zero, norm_zero]
         exact Set.indicator_nonneg (fun w _ => by positivity) z
     · rw [hgZ z hz, zero_mul, norm_zero]
       simp only [hbnd]
@@ -832,7 +836,7 @@ theorem solution
       (integrableOn_const (hs := hZ.measure_lt_top.ne)).add ((hInt.norm).const_mul _)
     have hbKi : Integrable (Z.indicator fun z : L ⊗[K] v.adicCompletion K => 2 * C_D + 2 * (Module.finrank K L : ℝ) * |Real.log ‖Tr z‖|) ν := by
       rw [integrable_indicator_iff hZm]
-      simpa only [Real.norm_eq_abs] using hbK
+      simpa only using hbK
     refine Integrable.mono' hbKi ((hgm.mul (Complex.measurable_ofReal.comp hKm)).aestronglyMeasurable)
       (Filter.Eventually.of_forall fun z => ?_)
     by_cases hz : z ∈ Z

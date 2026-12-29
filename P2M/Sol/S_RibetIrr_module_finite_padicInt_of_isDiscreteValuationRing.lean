@@ -1,14 +1,21 @@
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Ideal.Quotient.Index
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.BigOperators.Intervals
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.Ideal.Quotient.Index
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.Algebra.BigOperators.Intervals
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace SolS2
 
@@ -108,7 +115,7 @@ theorem invariant [DecidableEq (O ⧸ Ideal.span {(p : O)})]
           + ((p : ℤ_[p]) ^ k) • sec p O (stepQ p O (Rm p O x k)) := by
       simp only [hco, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul]
       congr 1
-      simp [Finset.sum_ite_eq]
+      simp
     rw [hsum, smul_eq_cast_mul]
     have hstep := step_spec p O (Rm p O x k)
     calc x = (∑ q, coeff p O x k q • sec p O q) + (p : O) ^ k * Rm p O x k := ih

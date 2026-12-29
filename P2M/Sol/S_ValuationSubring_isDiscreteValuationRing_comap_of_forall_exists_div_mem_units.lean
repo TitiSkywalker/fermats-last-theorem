@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem solution
     have hwΩ : algebraMap L Ω c * algebraMap L Ω ((w : ↥OL) : L) = algebraMap L Ω (π : L) ^ n := by
       rw [← map_mul, ← map_pow]; congr 1
       have := congrArg (fun z : ↥OL => (z : L)) hw
-      simpa using this
+      exact this
     set wΩ : Ω := algebraMap L Ω ((w : ↥OL) : L) with hwΩdef
     set wΩ' : Ω := algebraMap L Ω ((↑(w⁻¹) : ↥OL) : L) with hwΩ'def
     have hwA : wΩ ∈ A := (hmemOL _).mp (w : ↥OL).2
@@ -114,7 +120,7 @@ theorem solution
     obtain ⟨q, hq⟩ := isUnit_iff_exists_inv.mp hu
     have hqΩ : (pM : Ω) * (((q : ↥O) : ↥M) : Ω) = 1 := by
       have := congrArg (fun z : ↥O => ((z : ↥M) : Ω)) hq
-      simpa using this
+      exact this
     have hinvA : (algebraMap L Ω (π : L))⁻¹ ∈ A := by
       rw [← hpM, ← eq_inv_of_mul_eq_one_right hqΩ]
       exact hcoeO q

@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ private lemma single_add_single {i₀ i₁ : Fin 2} (hne : i₀ ≠ i₁) :
   ext j
   have hj : j = i₀ ∨ j = i₁ := by omega
   rcases hj with rfl | rfl <;>
-    simp [hne, hne.symm]
+    simp [hne]
 
 private lemma single_mul_single {i₀ i₁ : Fin 2} (hne : i₀ ≠ i₁) :
     (Pi.single i₀ 1 : Fin 2 → ℤ) * Pi.single i₁ 1 = 0 := by
@@ -65,7 +71,7 @@ private lemma algHom_pi2_int_eq_eval (ε : (Fin 2 → ℤ) →ₐ[ℤ] ℤ) :
     ext p
     conv_lhs => rw [pi_decomp p i₀ i₁ hne]
     rw [map_add, map_zsmul, map_zsmul, h1, h0]
-    simp [Pi.evalAlgHom_apply]
+    simp
   rcases int_idem haa with h | h
   · refine ⟨1, 0, by omega, key 1 0 (by omega) ?_ ?_⟩
     · omega
@@ -124,7 +130,7 @@ private lemma gen_decomp (f : K ≃ₐ[ℤ] (Fin 2 → ℤ)) (x : K) :
   rw [map_add, map_mul, map_mul, AlgEquiv.commutes, AlgEquiv.commutes, f_sVec, f_sVec]
   ext j
   fin_cases j <;>
-    simp [Pi.intCast_apply]
+    simp
 
 private lemma tmul_intCast_mul (k : K) (c : ℤ) (x : Fin 2 → ℤ) :
     k ⊗ₜ[ℤ] (((c : ℤ) : Fin 2 → ℤ) * x) = (algebraMap ℤ K c * k) ⊗ₜ[ℤ] x := by
@@ -169,7 +175,7 @@ private theorem exists_conv_idem (f : K ≃ₐ[ℤ] (Fin 2 → ℤ)) :
   have hεap : ∀ p : Fin 2 → ℤ, counitAlgHom ℤ K (f.symm p) = p i₀ := by
     intro p
     have h := congrArg (fun g : (Fin 2 → ℤ) →ₐ[ℤ] ℤ => g p) hε
-    simpa using h
+    exact h
   have hcompl : sVec f i₀ = 1 - sVec f i₁ := by
     rw [eq_sub_iff_add_eq, sVec, sVec, ← map_add, single_add_single hne, map_one]
   have hcu : counitAlgHom ℤ K (sVec f i₁) = 0 := by
@@ -252,15 +258,15 @@ private theorem exists_conv_idem (f : K ≃ₐ[ℤ] (Fin 2 → ℤ)) :
       · exfalso
         have hfy1 : f y₁ = 1 := by
           ext j; fin_cases j
-          · simpa using hfy10
-          · simpa using hc
+          · exact hfy10
+          · exact hc
         have hy1 : y₁ = 1 := by
           have h := congrArg f.symm hfy1
           rwa [f.symm_apply_apply, map_one] at h
         have hA3 := HopfAlgebra.mul_antipode_rTensor_comul_apply (R := ℤ) (A := K) (sVec f 1)
         rw [← Bialgebra.comulAlgHom_apply, hz, hcu', hmul_one, hy1] at hA3
         simp only [map_add, LinearMap.rTensor_tmul, LinearMap.mul'_apply,
-          HopfAlgebra.antipode_one, one_mul, map_zero] at hA3
+          HopfAlgebra.antipode_one, one_mul] at hA3
 
         have h3c := congrArg (fun k => f k 1) hA3
         simp only [map_add, map_mul, map_zero, f_sVec, Pi.add_apply, Pi.mul_apply,
@@ -294,15 +300,15 @@ private theorem exists_conv_idem (f : K ≃ₐ[ℤ] (Fin 2 → ℤ)) :
       · have hfy0 : f y₀ = Pi.single 1 1 := by
           ext j; fin_cases j
           · simpa [Pi.single_apply] using hc
-          · simpa [Pi.single_apply] using hfy01
+          · simpa using hfy01
         have hy0 : y₀ = sVec f 1 := by
           rw [sVec, ← hfy0, f.symm_apply_apply]
         rw [hz, hmul_one, hy0, hcompl, add_comm]
       · exfalso
         have hfy0 : f y₀ = 1 := by
           ext j; fin_cases j
-          · simpa using hc
-          · simpa using hfy01
+          · exact hc
+          · exact hfy01
         have hy0 : y₀ = 1 := by
           have h := congrArg f.symm hfy0
           rwa [f.symm_apply_apply, map_one] at h

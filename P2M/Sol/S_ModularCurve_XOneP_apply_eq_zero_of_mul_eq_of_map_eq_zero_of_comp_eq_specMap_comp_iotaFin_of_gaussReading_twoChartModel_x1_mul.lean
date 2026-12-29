@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_apply_eq_zero_of_mul_eq_of_map_eq_zero_of_comp_eq_specMap_comp_iotaFin_of_gaussReading_twoChartModel_x1_mul
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem appIso_hom_res_app_appIso_inv_apply
   have e6 := CategoryTheory.ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality θ) a
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
-  simp only [← CategoryTheory.comp_apply]
+  simp only
   rfl
 
 end GaussQEPTools

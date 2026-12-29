@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_tensorHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_tensorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_monoidHom_tensor_self_pt_eq_and_isScalarElt_mul_self
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -26,13 +31,13 @@ variable {A : Scheme.{0}}
 theorem fib_mapComp_inv_app (a b : A ⟶ A) (N : A.Modules) :
     (Scheme.Modules.fibration.mapComp b.op.toLoc a.op.toLoc).inv.toNatTrans.app N =
       (Scheme.Modules.pullbackComp a b).hom.app N := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
 theorem fib_mapId_inv_app (N : A.Modules) :
     (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app N = (Scheme.Modules.pullbackId A).inv.app N := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
 
 theorem pullbackTensorObjIso_inv {X Y : Scheme.{0}} (b : X ⟶ Y) (L N : Y.Modules) :
@@ -84,14 +89,14 @@ theorem eps_comp (u v : modulePair (A := A) M ⟶ modulePair (A := A) M) :
   obtain ⟨b', ψ⟩ := v
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl) ?_
   simp only [eqToHom_refl, Category.comp_id, eps_fiber, Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber,
-    Pseudofunctor.CoGrothendieck.categoryStruct_comp_base, eps_base, modulePair_fiber,
+    eps_base, modulePair_fiber,
     Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app]
   exact epsFiber_comp M b b' φ ψ
 
 theorem id_fiber_eq (N : A.Modules) :
     (𝟙 (modulePair (A := A) N) : modulePair (A := A) N ⟶ modulePair (A := A) N).fiber =
       (Scheme.Modules.pullbackId A).inv.app N := by
-  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_base, modulePair_fiber, fib_mapId_inv_app]
+  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_fiber, fib_mapId_inv_app]
 
 theorem eps_id : eps M (𝟙 (modulePair (A := A) M)) = 𝟙 _ := by
   have h2 : eps M (𝟙 _) ≫ eps M (𝟙 _) = 𝟙 _ ≫ eps M (𝟙 (modulePair (A := A) M)) := by
@@ -132,7 +137,7 @@ theorem rd_congr (N : A.Modules) {u v : modulePair (A := A) N ⟶ modulePair (A 
 theorem rd_id (N : A.Modules) (h : (𝟙 (modulePair (A := A) N) : modulePair (A := A) N ⟶ modulePair (A := A) N).base = 𝟙 A) :
     rd N (𝟙 _) h = 𝟙 N := by
   simp only [rd, Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_fiber, modulePair_base, fib_mapId_inv_app,
-    Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app]
+    eqToIso_refl, Iso.refl_hom, NatTrans.id_app]
   erw [Category.id_comp]
   exact (Scheme.Modules.pullbackId A).inv_hom_id_app N
 
@@ -145,7 +150,7 @@ theorem rd_eps (u : modulePair (A := A) M ⟶ modulePair (A := A) M) (h : u.base
   obtain ⟨b, φ⟩ := u
   change b = 𝟙 A at h
   subst h
-  simp only [rd, eps_fiber, epsFiber, theta, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app,
+  simp only [rd, eps_fiber, epsFiber, theta, eqToIso_refl, Iso.refl_hom, NatTrans.id_app,
     Category.assoc]
   erw [Category.id_comp, Category.id_comp]
   rw [tensorHom_comp_tensorHom_assoc]

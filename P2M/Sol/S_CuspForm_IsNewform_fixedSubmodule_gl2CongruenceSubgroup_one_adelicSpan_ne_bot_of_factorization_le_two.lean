@@ -1,12 +1,16 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Theorems.Thm_CuspForm_IsNewform_hasNewvectorConductor_adelicSpan_factorization_of_isAdelicLiftOf
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Theorems.Thm_CuspForm_IsNewform_hasNewvectorConductor_adelicSpan_factorization_of_isAdelicLiftOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_fixedSubmodule_gl2CongruenceSubgroup_one_adelicSpan_ne_bot_of_factorization_le_two
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
@@ -70,7 +74,7 @@ theorem mem_padicK1_of_norm_le {n : ℕ} {g : GL (Fin 2) ℚ_[q]}
       ((g⁻¹ : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) := by
     ext i j; rfl
   have hinj : Function.Injective (algebraMap ℤ_[q] ℚ_[q]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+    exact Subtype.ext (by simpa using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[q] ℚ_[q]) =
@@ -159,7 +163,7 @@ theorem mul_diag_eq_diag_mul_central_mul {k : GL (Fin 2) ℚ_[q]} (hk : k ∈ gl
     rw [hk', Units.val_mul, Units.val_mul, Units.val_mul, hK, ht, coe_diagGL, coe_diagGL_inv,
       coe_centralGL, hdUi, coe_qUnit, coe_qUnit_inv, inv_one, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hd0] <;> field_simp
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hd0] <;> field_simp
   have hk'i : k'⁻¹ = t⁻¹ * k⁻¹ * t * centralGL q dU := by
     rw [hk']; simp only [mul_inv_rev, inv_inv, map_inv, mul_assoc]
   have hcoe' : (((k'⁻¹ : GL (Fin 2) ℚ_[q])) : Matrix (Fin 2) (Fin 2) ℚ_[q])
@@ -199,19 +203,19 @@ theorem mul_diag_eq_diag_mul_central_mul {k : GL (Fin 2) ℚ_[q]} (hk : k ∈ gl
   · intro i j
     rw [hcoe]
     fin_cases i <;> fin_cases j
-    · simpa using e00
-    · simpa using e01
-    · simpa using e10'
+    · exact e00
+    · exact e01
+    · exact e10'
     · simp [e11]
   · intro i j
     rw [hcoe']
     fin_cases i <;> fin_cases j
-    · simpa using f00
-    · simpa using f01
-    · simpa using f10
-    · simpa using f11
+    · exact f00
+    · exact f01
+    · exact f10
+    · exact f11
   · rw [hcoe]
-    simpa using e10
+    exact e10
   · rw [hcoe]
     have : (q : ℝ) ^ (-((2 : ℕ) : ℤ)) ≥ 0 := by positivity
     simpa [e11] using this
@@ -295,7 +299,7 @@ private theorem coe_borelElem_self_zero (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ)
     (LocalNewvector.borelElem q u u 0 : Matrix (Fin 2) (Fin 2) ℚ_[q]) = Matrix.scalar (Fin 2) (u : ℚ_[q]) := by
   rw [LocalNewvector.coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem centralGL_eq_borelElem (q : ℕ) [Fact q.Prime] (u : ℚ_[q]ˣ) :
     LocalNewvector.centralGL q u = LocalNewvector.borelElem q u u 0 := by

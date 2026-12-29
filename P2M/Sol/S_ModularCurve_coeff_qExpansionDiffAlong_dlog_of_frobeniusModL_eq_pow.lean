@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FrobeniusModL
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_D
-import Theorems.Thm_ModularCurve_qExpansionDiffAlong_smul
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FrobeniusModL
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_D
+public import Theorems.Thm_ModularCurve_qExpansionDiffAlong_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_qExpansionDiffAlong_dlog_of_frobeniusModL_eq_pow
 
 set_option autoImplicit false

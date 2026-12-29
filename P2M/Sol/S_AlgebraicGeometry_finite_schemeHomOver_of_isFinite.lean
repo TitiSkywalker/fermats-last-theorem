@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_finite_schemeHomOver_of_isFinite
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem finite_schemeHomOver_of_isFinite
   let β : Sec → (A ⟶ CommRingCat.of k) := fun s => s.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom
   have hβι : ∀ s : Sec, ι ≫ β s = 𝟙 _ := by
     intro s
-    simp only [ι, β, Category.assoc]
+    simp only [ι, Category.assoc]
     rw [← Category.assoc q.appTop, ← Scheme.Hom.comp_appTop, s.2, Scheme.Hom.id_appTop,
       Category.id_comp, Iso.inv_hom_id]
   have hβ : Function.Injective β := by
@@ -54,7 +60,7 @@ theorem finite_schemeHomOver_of_isFinite
     haveI : Module.Finite k A := by
       have : ι.hom.Finite := by
         have e : ι.hom = q.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom := by
-          simp [ι, CommRingCat.hom_comp]
+          simp [ι]
         rw [e]
         exact RingHom.Finite.comp hfin (RingHom.Finite.of_surjective _
           (Scheme.ΓSpecIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.symm.surjective)
@@ -63,7 +69,7 @@ theorem finite_schemeHomOver_of_isFinite
   have hβι' : ∀ (s : Sec) (z : k), (β s).hom (ι.hom z) = z := by
     intro s z
     have := congrArg (fun m => m.hom z) (hβι s)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.comp_apply, RingHom.id_apply] at this
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.id_apply] at this
     exact this
   let κ : Sec → PrimeSpectrum A := fun s => ⟨RingHom.ker (β s).hom, RingHom.ker_isPrime _⟩
   have hκ : Function.Injective κ := by

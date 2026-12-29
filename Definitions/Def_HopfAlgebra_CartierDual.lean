@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -429,7 +435,7 @@ theorem dualDistrib_map_dualDistrib_ttcomm_apply
         (TensorProduct.tensorTensorTensorComm R A A A A W) := by
   have h := LinearMap.congr_fun
     (LinearMap.congr_fun (dualDistrib_map_dualDistrib_ttcomm R A) T) W
-  simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_toLinearMap,
+  simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.dualMap_apply] using h
 
 omit [Module.Finite R A] [Module.Free R A] in

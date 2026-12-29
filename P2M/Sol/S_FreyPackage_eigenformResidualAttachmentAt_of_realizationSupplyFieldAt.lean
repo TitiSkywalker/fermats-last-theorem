@@ -1,10 +1,15 @@
-import Mathlib.Algebra.Algebra.ZMod
-import Definitions.Def_FreyPackage_EigenformRealizationSupplyField
-import Definitions.Def_FreyPackage_EigenformResidualAttachment
-import Definitions.Def_ModularCurve_AttachmentConcrete
-import Definitions.Def_ModularCurve_HeckeModule
-import Theorems.Thm_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.ZMod
+public import Definitions.Def_FreyPackage_EigenformRealizationSupplyField
+public import Definitions.Def_FreyPackage_EigenformResidualAttachment
+public import Definitions.Def_ModularCurve_AttachmentConcrete
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Theorems.Thm_Module_End_trace_eq_of_mul_self_sub_smul_add_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_eigenformResidualAttachmentAt_of_realizationSupplyFieldAt
 
 set_option autoImplicit false
@@ -180,7 +185,7 @@ private theorem _root_.ModularCurve.IsResidualRealization.frobenius_quadratic
   calc ((ρ σ).toLinearMap * (ρ σ).toLinearMap - φ (heckeGen ⟨ℓ, hℓ⟩) • (ρ σ).toLinearMap
       + (ℓ : k) • (1 : Module.End k V)) (π x)
       = (ρ σ) ((ρ σ) (π x)) - φ (heckeGen ⟨ℓ, hℓ⟩) • (ρ σ) (π x) + (ℓ : k) • π x := by
-        simp [Module.End.mul_apply]
+        simp
     _ = π (σ • σ • x - heckeGen ⟨ℓ, hℓ⟩ • (σ • x) + ℓ • x) := hπ.symm
     _ = π 0 := by rw [hrel]
     _ = 0 := h.map_zero

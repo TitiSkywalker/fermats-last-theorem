@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_not_agreesAwayFromFinite_twist_resolventSign_of_liftTraceSeed_quatH
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_not_agreesAwayFromFinite_twist_resolventSign_of_liftTraceSeed_quatH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isDedekindDomain_ringHom_flat_of_isUnit_of_charZero
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution
   have hnO : IsUnit (Int.castRingHom 𝒪 (n : ℤ)) := by simpa using hn
   let i : B₀ →+* 𝒪 := Localization.awayLift (Int.castRingHom 𝒪) (n : ℤ) hnO
   have hi_alg : ∀ z : ℤ, i (algebraMap ℤ B₀ z) = (z : 𝒪) := fun z => by
-    simp [i, Localization.awayLift, IsLocalization.Away.lift, IsLocalization.lift_eq]
+    simp [Localization.awayLift, IsLocalization.Away.lift, IsLocalization.lift_eq]
 
   have hinj : Function.Injective i := by
     intro x y hxy

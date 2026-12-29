@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_localZeta31_fe_of_forall_mem_gl3CyclicSubspace_exists_localZeta30_localZetaDual31_fe
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -48,7 +51,7 @@ theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
     refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
     rw [Units.val_mul, coe_diagUnitGL2, coe_diagUnitGL2, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [this, coe_diagUnitGL2]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
@@ -57,7 +60,7 @@ theorem iotaGL_mul_lowerUnipotent21_mul_upperUnipotent3 (a : Aˣ) (x y : A) :
     (iotaGL (diagUnitGL2 a) : GL (Fin 3) A) * lowerUnipotent21 x * upperUnipotent3 0 0 y =
       upperUnipotent3 0 (x * y) ((a : A) * y) * (iotaGL (diagUnitGL2 a) * lowerUnipotent21 x) := by
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, lowerUnipotent21_coe, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, lowerUnipotent21_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -83,20 +86,20 @@ theorem longWeyl3_dual_lowerUnipotent21 (r : Aˣ) (x x' : A) :
 
 theorem upperUnipotent3_zero : (upperUnipotent3 0 0 0 : GL (Fin 3) A) = 1 := by
   refine Units.ext ?_
-  simp only [upperUnipotent3_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
 theorem lowerUnipotent21_zero : (lowerUnipotent21 0 : GL (Fin 3) A) = 1 := by
   refine Units.ext ?_
-  simp only [lowerUnipotent21_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
 theorem lowerUnipotent21_add (x y : A) :
     (lowerUnipotent21 (x + y) : GL (Fin 3) A) = lowerUnipotent21 x * lowerUnipotent21 y := by
   refine Units.ext ?_
-  simp only [lowerUnipotent21_coe, Units.val_mul]
+  simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -429,7 +432,7 @@ theorem ball_eq_biUnion_piece {W : GL (Fin 3) (v.adicCompletion K) → ℂ} (hW 
     (h : GL (Fin 3) (v.adicCompletion K)) (m : ℤ) :
     ball K v m = ⋃ f ∈ (finite_image_transl hW h m).toFinset, piece W h m f := by
   ext x
-  simp only [Set.mem_iUnion, Set.Finite.mem_toFinset, exists_prop]
+  simp only [Set.mem_iUnion, Set.Finite.mem_toFinset]
   constructor
   · intro hx
     exact ⟨transl K v W h x, ⟨x, hx, rfl⟩, hx, rfl⟩
@@ -457,7 +460,7 @@ theorem avg_apply_eq_sum (ν : Measure (v.adicCompletion K)) [ν.IsAddHaarMeasur
       show transl K v W h x g = f g
       rw [show transl K v W h x = f from hx]
     rw [setIntegral_congr_fun (measurableSet_piece hW h m f) hcongr, setIntegral_const, measureReal_def]
-    simp [Complex.real_smul]
+    simp
   · intro f hf
     have hcongr : Set.EqOn (fun _ => f g) (fun x => transl K v W h x g) (piece W h m f) := by
       rintro x ⟨_, hx⟩

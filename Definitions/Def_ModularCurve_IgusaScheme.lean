@@ -1,12 +1,18 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.Algebra.Polynomial.Lifts
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_GaloisRep_Flat
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.AlgebraicGeometry.Limits
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_GaloisRep_Flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -42,7 +48,7 @@ def jFull : F := ⟨jq, modularFunctionField_le_full N (jq_mem N)⟩
 @[simp] theorem coe_jFull : (jFull N : LaurentSeries ℚ) = jq := rfl
 
 theorem jFull_ne_zero : jFull N ≠ 0 :=
-  fun h => jq_ne_zero (by simpa using congrArg Subtype.val h)
+  fun h => jq_ne_zero (congrArg Subtype.val h)
 
 instance fact_jFull_ne_zero : Fact (jFull N ≠ 0) := ⟨jFull_ne_zero N⟩
 
@@ -202,7 +208,7 @@ theorem isLocalization_away_inclFin :
       exact z.2
     obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartAlg (Set.mem_singleton _) (jFull_ne_zero N) hz
     refine ⟨(⟨(jFull N) ^ n * z, hn⟩, ⟨jChartFin N ℓ ^ n, n, rfl⟩), Subtype.ext ?_⟩
-    simp only [RingHom.algebraMap_toAlgebra, map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
+    simp only [map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
       AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, coe_chartIncl, coe_jChartFin]
     exact mul_comm _ _
   · intro x y h
@@ -224,7 +230,7 @@ theorem isLocalization_away_inclInf :
     obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartAlg (Set.mem_singleton _)
       (inv_ne_zero (jFull_ne_zero N)) hz
     refine ⟨(⟨(jFull N)⁻¹ ^ n * z, hn⟩, ⟨jInvChartInf N ℓ ^ n, n, rfl⟩), Subtype.ext ?_⟩
-    simp only [RingHom.algebraMap_toAlgebra, map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
+    simp only [map_pow, Subalgebra.coe_mul, Subalgebra.coe_pow,
       AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, coe_chartIncl, coe_jInvChartInf]
     exact mul_comm _ _
   · intro x y h

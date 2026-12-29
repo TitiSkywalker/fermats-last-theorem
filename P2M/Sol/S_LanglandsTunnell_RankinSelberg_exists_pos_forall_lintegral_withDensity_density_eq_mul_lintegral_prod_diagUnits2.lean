@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_eq_tsum_cellMass_mul_apply_torus_of_invariant
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_lintegral_eq_tsum_cellMass_mul_apply_torus_of_invariant
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_withDensity_density_eq_mul_lintegral_prod_diagUnits2
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -110,7 +110,7 @@ theorem diagU_inv (a b : (HeightOneSpectrum.adicCompletion K v)ˣ) :
     (diagU K v a b)⁻¹ = diagU K v a⁻¹ b⁻¹ := by
   refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
   change ((diagU K v a b : G) : Mat) * ((diagU K v a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagU_mul (a b a' b' : (HeightOneSpectrum.adicCompletion K v)ˣ) :
     diagU K v a b * diagU K v a' b' = diagU K v (a * a') (b * b') := by
@@ -133,7 +133,7 @@ theorem coe_unip_eq :
     ((unip K v : Subgroup G) : Set G) =
       {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -338,7 +338,7 @@ theorem diagZ_eq_diagU (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
     diagZ (algebraMap _ (HeightOneSpectrum.adicCompletion K v) ϖ) hπ d = diagU K v (piUnit K v ϖ hϖ ^ d) 1 := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
+  simp [diagZ, piUnit]
 
 theorem scalarPi_zpow_mul_diagZ_eq_shellRep (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
     (hπ : algebraMap (HeightOneSpectrum.adicCompletionIntegers K v) (HeightOneSpectrum.adicCompletion K v) ϖ ≠ 0)
@@ -405,7 +405,7 @@ def cell (a : G) : Set G := {g : G | ∃ x ∈ unip ℚ p, ∃ k ∈ kzero ℚ p
 theorem cell_eq_iUnion (a : G) :
     cell p a = ⋃ x : (unip ℚ p : Subgroup G), (fun k : G => (x : G) * a * k) '' ((kzero ℚ p : Subgroup G) : Set G) := by
   ext g
-  simp only [cell, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, SetLike.mem_coe]
+  simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, SetLike.mem_coe]
   constructor
   · rintro ⟨x, hx, k, hk, rfl⟩
     exact ⟨⟨x, hx⟩, k, hk, rfl⟩
@@ -594,7 +594,7 @@ theorem main :
     have hset : {g : G | ∃ n ∈ (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion ℚ p)).range,
         ∃ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤, g = n * k} = ((unip ℚ p : Subgroup G) : Set G) * K₀ := by
       ext g
-      simp only [Set.mem_setOf_eq, Set.mem_mul, SetLike.mem_coe, hK₀]
+      simp only [Set.mem_setOf_eq, SetLike.mem_coe, hK₀]
       constructor
       · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
       · rintro ⟨n, hn, k, hk, rfl⟩; exact ⟨n, hn, k, hk, rfl⟩
@@ -704,11 +704,11 @@ theorem main :
       constructor
       · refine continuous_matrix fun i j => ?_
         fin_cases i <;> fin_cases j
-        · simp [diagUnits2]
+        · simp
           exact Units.continuous_val.comp continuous_fst
-        · simpa [diagUnits2] using continuous_const
-        · simpa [diagUnits2] using continuous_const
-        · simp [diagUnits2]
+        · simpa using continuous_const
+        · simpa using continuous_const
+        · simp
           exact Units.continuous_val.comp continuous_snd
       · refine continuous_matrix fun i j => ?_
         fin_cases i <;> fin_cases j

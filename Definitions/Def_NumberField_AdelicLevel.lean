@@ -1,4 +1,10 @@
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_NumberField_AdelicHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField RestrictedProduct
 open scoped Topology
@@ -278,7 +284,7 @@ theorem isOpen_idealBall {N : Ideal R} (hN : N ≠ ⊥) : IsOpen (idealBall R K 
       ⋂ v ∈ {v : HeightOneSpectrum R | idealBound R N v ≠ 1},
         (fun x : FiniteAdeleRing R K => x v) ⁻¹' {y | Valued.v y ≤ idealBound R N v} := by
     ext x
-    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
     refine ⟨fun hx => ⟨idealBall_subset_integralFiniteAdeles N hx, fun v _ => hx v⟩,
       fun ⟨hint, hT⟩ v => ?_⟩
     by_cases hv : idealBound R N v = 1
@@ -496,7 +502,7 @@ theorem isOpen_setOf_isLevelOneMatrix (hN : N ≠ ⊥) :
   have : {m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K) | IsLevelOneMatrix R K N m}
       = {m | IsLevelZeroMatrix R K N m} ∩ (fun m => m 1 1 - 1) ⁻¹' idealBall R K N := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_preimage]
+    simp only [Set.mem_inter_iff, Set.mem_preimage]
     exact ⟨fun h => ⟨h.toIsLevelZeroMatrix, h.lowerRight⟩, fun h => ⟨h.1, h.2⟩⟩
   rw [this]
   exact (isOpen_setOf_isLevelZeroMatrix R K hN).inter
@@ -555,7 +561,7 @@ theorem isCompact_setOf_integral :
       = (Units.embedProduct (Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K))) ⁻¹'
         (C ×ˢ (MulOpposite.op '' C)) := by
     ext g
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
+    simp only [Set.mem_setOf_eq, Units.embedProduct_apply, Set.mem_prod,
       Set.mem_image, hC_def]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩

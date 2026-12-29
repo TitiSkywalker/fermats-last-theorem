@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsKfSmooth_exists_ideal_forall_apply_mul_conj_unipotentGL2_eq
 
 set_option autoImplicit false
@@ -229,8 +235,7 @@ theorem conj_unipotentGL2_sub_one_apply (k : GL (Fin 2) A) (y : A) (i j : Fin 2)
   rw [hE]
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-      Matrix.cons_val_fin_one] <;> ring
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] <;> ring
 
 end Conj
 

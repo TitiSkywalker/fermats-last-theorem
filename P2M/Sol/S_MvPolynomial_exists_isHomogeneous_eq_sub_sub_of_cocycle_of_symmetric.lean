@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_isHomogeneous_eq_sub_sub_of_cocycle_of_symmetric
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem pderiv_aeval [Fintype σ] {τ : Type*} (w : τ) (φ : σ → MvPolynomia
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, aeval_X, pderiv_X]
       by_cases hu : u = u₀
       · subst hu; simp
-      · simp [Ne.symm hu, hu]
+      · simp [hu]
     simp_rw [hX, mul_add, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
       if_true]
     rw [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, smul_eq_mul, h, Finset.mul_sum, mul_comm (aeval φ q)]
@@ -81,7 +87,7 @@ theorem pderiv_Z_φ (k : σ) :
     (∀ u, pderiv (Sum.inr (Sum.inr k)) (φXY R σ u) = 0) := by
   classical
   refine ⟨?_, ?_, ?_, ?_⟩ <;> rintro (s | s) <;>
-    simp [φYZ, φXYZ, φXYZ', φXY, pderiv_X, Pi.single_apply, eq_comm]
+    simp [φYZ, φXYZ, φXYZ', φXY, pderiv_X, Pi.single_apply]
 
 theorem pderiv_inr_eq (Γ : P2)
     (hcoc : aeval (φYZ R σ) Γ - aeval (φXYZ R σ) Γ + aeval (φXYZ' R σ) Γ - aeval (φXY R σ) Γ = 0) (k : σ) :

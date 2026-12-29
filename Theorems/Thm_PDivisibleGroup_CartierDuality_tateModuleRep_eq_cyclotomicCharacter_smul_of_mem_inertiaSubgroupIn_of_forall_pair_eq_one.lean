@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_CartierDuality_tateModuleRep_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_of_forall_pair_eq_one
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_CartierDuality_tateModuleRep_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_of_forall_pair_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HasNebentypus_qCoeff_hecke_eq_of_isAdelicLiftOfGamma1_of_sum_apply_padicToAdelic_eq
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
@@ -28,7 +32,7 @@ private theorem repZ_last : repZ p (Fin.last p) = !![(p : ℤ_[p]), 0; 0, 1] := 
 
 private theorem det_repZ (i : Fin (p + 1)) : (repZ p i).det = (p : ℤ_[p]) := by
   unfold repZ
-  split_ifs <;> simp [Matrix.det_fin_two_of]
+  split_ifs <;> simp
 
 end HeckeCosets
 
@@ -70,7 +74,7 @@ private theorem mapMatrix_injective {A B : Type*} [Semiring A] [Semiring B] {f :
     (hf : Function.Injective f) :
     Function.Injective ((RingHom.mapMatrix f : Matrix (Fin 2) (Fin 2) A →+* _)) := fun M N h => by
   ext i j
-  exact hf (by simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using congrFun (congrFun h i) j)
+  exact hf (by simpa [RingHom.mapMatrix_apply] using congrFun (congrFun h i) j)
 
 private theorem exists_glMap_eq {R : Type*} [CommRing R] {K : Type*} [CommRing K]
     (f : R →+* K) (hf : Function.Injective f) (x : GL (Fin 2) K)
@@ -147,7 +151,7 @@ private theorem coe_ι (k : GL (Fin 2) ℤ_[p]) :
     ((ι p k : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])
       = (k : Matrix (Fin 2) (Fin 2) ℤ_[p]).map (algebraMap ℤ_[p] ℚ_[p]) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.map_apply]
+  simp
 
 private noncomputable def ρQ (i : Fin (p + 1)) : GL (Fin 2) ℚ_[p] :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero ((repZ p i).map (algebraMap ℤ_[p] ℚ_[p])) (by
@@ -174,7 +178,7 @@ private def repMat (i : Fin (p + 1)) : Matrix (Fin 2) (Fin 2) ℤ :=
 
 omit hp in
 private theorem det_repMat (i : Fin (p + 1)) : (repMat p i).det = (p : ℤ) := by
-  unfold repMat; split_ifs <;> simp [Matrix.det_fin_two_of]
+  unfold repMat; split_ifs <;> simp
 
 omit hp in
 private theorem repMat_lowerLeft (i : Fin (p + 1)) : repMat p i 1 0 = 0 := by
@@ -354,7 +358,7 @@ private theorem coe_repQ_mul_repInvMat (i : Fin (p + 1)) :
   rw [coe_repQ]
   unfold repMat repInvMat
   split_ifs <;> ext a b <;> fin_cases a <;> fin_cases b <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two]; (try field_simp); (try ring))
+    (simp [Matrix.mul_apply]; (try field_simp); (try ring))
 
 private theorem coe_repQ_inv (i : Fin (p + 1)) :
     (((repQ p i)⁻¹ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = repInvMat p i := by
@@ -371,7 +375,7 @@ omit hp in
 private theorem isPShape_repInvMat_entry (i : Fin (p + 1)) (a b : Fin 2) : IsPShape p (repInvMat p i a b) := by
   unfold repInvMat IsPShape
   split_ifs <;> fin_cases a <;> fin_cases b <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
+    Matrix.cons_val_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · exact Or.inl ⟨1, by simp⟩
   · exact Or.inr ⟨_, rfl⟩
   · exact Or.inl ⟨0, by simp⟩
@@ -581,7 +585,7 @@ private theorem dense_ratPoints :
     Rat.denseRange_cast.prod Rat.denseRange_cast
   have h2 : {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} =
       Complex.equivRealProdCLM ⁻¹' (Set.range ((↑) : ℚ → ℝ) ×ˢ Set.range ((↑) : ℚ → ℝ)) := by
-    ext w; simp [Set.mem_prod]
+    ext w; simp
   have hS : Dense {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} := by
     rw [h2]; exact h1.preimage Complex.equivRealProdCLM.toHomeomorph.isOpenMap
   exact hS.preimage UpperHalfPlane.isOpenEmbedding_coe.isOpenMap
@@ -595,7 +599,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   have hy0 : (0 : ℝ) < y := by rw [hy]; exact z.im_pos
   have hyq : (0 : ℚ) < y := by exact_mod_cast hy0
   let A : Matrix (Fin 2) (Fin 2) ℚ := !![y, x; 0, 1]
-  have hdetA : A.det = y := by simp [A, Matrix.det_fin_two_of]
+  have hdetA : A.det = y := by simp [A]
   let γ : GL (Fin 2) ℚ := Matrix.GeneralLinearGroup.mkOfDetNeZero A (by rw [hdetA]; exact hyq.ne')
   let h : AdelicGL2 (𝓞 ℚ) ℚ :=
     globalPoints (𝓞 ℚ) ℚ γ * finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ))⁻¹
@@ -618,8 +622,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
   simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
-    Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
   apply Complex.ext <;> simp [← hx, ← hy]
 
 private theorem eq_of_forall_slash_apply_I {F G : UpperHalfPlane → ℂ} (hF : Continuous F) (hG : Continuous G)
@@ -780,14 +783,14 @@ private theorem glFin_globalPoints_eq_map (δ : GL (Fin 2) ℚ) :
 
 private theorem mapGL_entry_int (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (a b : Fin 2) :
     ∃ n : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) a b = n :=
-  ⟨γ a b, by simp [Matrix.SpecialLinearGroup.mapGL]⟩
+  ⟨γ a b, by simp⟩
 
 private theorem mapGL_lowerLeft_of_mem_Gamma0 {N : ℕ} {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ∃ m : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 0 = (N : ℚ) * m := by
   obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ 1 0) N).mp (CongruenceSubgroup.Gamma0_mem.mp hγ)
   refine ⟨m, ?_⟩
-  simp [Matrix.SpecialLinearGroup.mapGL, hm]
+  simp [hm]
 
 private theorem glFin_globalPoints_mapGL_mem_finiteLevelZero {N : ℕ} (hN : N ≠ 0) {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
@@ -804,12 +807,12 @@ private theorem map_castHom_mapGL (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 private theorem mapGL_mem_GLPos (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos]
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 end DescentEngine
 
@@ -930,7 +933,7 @@ private theorem glFin_globalPoints_mul_kRep_mem_finiteLevelOne {N : ℕ} (hN : N
         ((Matrix.SpecialLinearGroup.mapGL ℚ σ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 1
           * ((repMat p i).map (Int.castRingHom ℚ)) 1 1) - 1
         = (((σ 1 0 * repMat p i 0 1 + (σ 1 1 * repMat p i 1 1 - 1) : ℤ)) : ℚ) := by
-      simp [Matrix.SpecialLinearGroup.mapGL]
+      simp
       ring
     rw [show (1 : (padicPlace ℓ).adicCompletion ℚ) = (algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) 1) (padicPlace ℓ) from
         by rw [map_one]; rfl, ← coe_sub_apply, ← map_sub, hentry,
@@ -952,7 +955,7 @@ private theorem exists_gamma0_lowerRight_mul_eq_one {N : ℕ} [NeZero N] {ℓ : 
   set u : (ZMod N)ˣ := (ZMod.unitOfCoprime ℓ hℓ)⁻¹ with hu
   set d : ℕ := (u : ZMod N).val with hd
   have hdcop : d.Coprime N := ZMod.val_coe_unit_coprime u
-  obtain ⟨x, y, hxy⟩ : IsCoprime (d : ℤ) (N : ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr (by simpa using hdcop)
+  obtain ⟨x, y, hxy⟩ : IsCoprime (d : ℤ) (N : ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr (hdcop)
   refine ⟨⟨!![x, -y; (N : ℤ), (d : ℤ)], by rw [Matrix.det_fin_two_of]; linarith⟩, ?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma0_mem]
     show (((N : ℤ) : ℤ) : ZMod N) = 0
@@ -1034,7 +1037,7 @@ private theorem apply_mul_finEmbed_kRep [NeZero N] (hε : CuspForm.HasNebentypus
       rw [if_pos hi]
       push_cast
       simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
-        Matrix.cons_val_zero, Int.cast_natCast]
+        Int.cast_natCast]
       rw [hσℓ, sub_self]
     rw [apply_mul_finEmbed_eq_of_mem_finiteLevelOne hε hΨ hσ
       (glFin_globalPoints_mul_kRep_mem_finiteLevelOne p hN hpN hσ i hcong) hX hXpos]
@@ -1077,7 +1080,7 @@ private theorem sum_apply_eq_slash [NeZero N] (hε : CuspForm.HasNebentypus ε F
     if_neg (by simp)
   have hcast : ∀ i : Fin p,
       (if ((Fin.castSucc i : Fin (p + 1)) : ℕ) < p then (ε ((p : ℕ) : ZMod N))⁻¹ else (1 : ℂ))
-        = (ε ((p : ℕ) : ZMod N))⁻¹ := fun i => if_pos (by simp [Fin.is_lt])
+        = (ε ((p : ℕ) : ZMod N))⁻¹ := fun i => if_pos (by simp)
   rw [hlast, one_mul, map_repQ_last_eq_heckeDiagMatrix]
   rw [Finset.sum_congr rfl fun (i : Fin p) _ => by rw [hcast i], ← Finset.mul_sum]
 

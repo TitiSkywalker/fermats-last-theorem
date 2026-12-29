@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_descendsAlong_surjective_inf_flat_inf_quasiCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_quasiFiniteAt_of_isPullback_of_locallyQuasiFinite
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem main
   have huniv : ((f.fiberToSpecResidueField (f x)) ⁻¹'
       {(f.fiberToSpecResidueField (f x)) (f.asFiber x)}) = Set.univ := by
     ext z
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   rw [huniv, isDiscrete_univ_iff] at hdisc
   exact isOpen_discrete _

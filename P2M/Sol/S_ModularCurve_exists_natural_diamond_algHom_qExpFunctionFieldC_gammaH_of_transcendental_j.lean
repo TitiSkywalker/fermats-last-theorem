@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Theorems.Thm_ModularCurve_exists_natural_diamond_algHom_qExpFunctionFieldC_gammaH_bot_of_transcendental_j
-import Theorems.Thm_ModularCurve_exists_isDiamondPullbackModL_bot_forall_coe_mem_gammaH_iff
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Theorems.Thm_ModularCurve_exists_natural_diamond_algHom_qExpFunctionFieldC_gammaH_bot_of_transcendental_j
+public import Theorems.Thm_ModularCurve_exists_isDiamondPullbackModL_bot_forall_coe_mem_gammaH_iff
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_natural_diamond_algHom_qExpFunctionFieldC_gammaH_of_transcendental_j
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
@@ -171,8 +173,8 @@ theorem exists_gamma0_diag (h : (ZMod M)ˣ) :
   refine ⟨⟨⟨!![a, b; (M : ℤ), d], hdet⟩, ?_⟩, ?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma0_mem]
     simp
-  · simpa using hcast_a
-  · simpa using hcast_d
+  · exact hcast_a
+  · exact hcast_d
 
 theorem gamma0Units_mem_of_mem {H : Subgroup (ZMod M)ˣ} (γ : CongruenceSubgroup.Gamma0 M)
     (hγ : (γ : SL(2, ℤ)) ∈ CohCarrier.GammaH M H) : CohCarrier.gamma0Units M γ ∈ H := by
@@ -229,7 +231,7 @@ theorem finite_and_natCard_le_of_mk_le {X : Type*} {n : ℕ} (h : Cardinal.mk X 
   haveI : Finite X := Cardinal.lt_aleph0_iff_finite.mp hfin
   refine ⟨this, ?_⟩
   have := Cardinal.toNat_le_toNat h Cardinal.natCast_lt_aleph0
-  first | simpa using this | simpa [Nat.card] using this | exact this
+  first | exact this | simpa [Nat.card] using this | exact this
 
 theorem finite_and_natCard_algHom_le (L F Ω : Type*) [Field L] [Field F] [Field Ω] [Algebra L F]
     [Algebra L Ω] [FiniteDimensional L F] :
@@ -502,7 +504,7 @@ theorem PhiFun_injective : Function.Injective (PhiFun H x c Ψ) := by
       Subtype.ext ((coe_incl H ⟨(y : LaurentSeries K), hyH⟩).trans
         (rfl : (((⟨(y : LaurentSeries K), hyH⟩ : FH K M H) : LaurentSeries K)) = (y : LaurentSeries K)))
     have := congrArg (fun φ : FH K M H →ₐ[K] Ω => φ ⟨(y : LaurentSeries K), hyH⟩) hres
-    simp only [res_apply, hyy] at this
+    simp only [res_apply] at this
     exact this
   obtain ⟨g, hg⟩ := exists_smul_of_forall_fixed ((Ψ P).1 : Fb K M →+* Ω) ((Ψ P').1 : Fb K M →+* Ω) hagree
   obtain ⟨γ, hγH, hγg⟩ := (mem_GH_iff H ρ _).mp g.2

@@ -1,42 +1,13 @@
-import Theorems.Thm_RibetIrr_irreducible_of_point_of_not_dvd
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import Theorems.Thm_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
-import Theorems.Thm_RibetIrr_isFlatAt_of_linearEquiv_baseChange
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_ModularCurve_exists_finiteFlat_model_jZero_torsion
-import Theorems.Thm_W54_pow_smul_tateModule_eq_vanishing
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_pi
-import Theorems.Thm_CuspForm_exists_eigenPlane_tateModule_jZero_of_point
-import Theorems.Thm_W54_exists_galoisRepAdic_of_eigenPiece_flat
-import Theorems.Thm_W54_finite_free_tateModule
-import Theorems.Thm_W54_tateModule_frobeniusQuadratic
-import Theorems.Thm_W54_tateModule_unramified
-import Theorems.Thm_W54_tateModule_adicContinuity
-import Theorems.Thm_W54_jZeroPPowTorsion_frobeniusQuadratic
-import Theorems.Thm_W54_jZeroPPowTorsion_unramifiedOutside
-import Theorems.Thm_W54_jZeroPPowTorsion_factorsThroughFiniteLevel
-import Theorems.Thm_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Finiteness.Quotient
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Flat.TorsionFree
-import P2M.Util
+module
+public import Theorems.Thm_RibetIrr_irreducible_of_point_of_not_dvd
+public import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
+public import Theorems.Thm_RibetIrr_linearEquiv_of_charpoly_eq_of_span_eq_top
+public import Theorems.Thm_RibetIrr_isFlatAt_of_linearEquiv_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_isFlatAt_of_point_of_not_dvd
 attribute [-instance] AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicGeometry.Scheme.Hom.opensMapFinal
 attribute [-instance] AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal
@@ -71,6 +42,7 @@ attribute [-simp] AlgebraicCurve.WeilPairingData.eval_zero_right AlgebraicCurve.
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -125,7 +97,7 @@ theorem hfrob_baseChangeAlong
   intro ℓ hℓ hℓN hℓS A hA σ hσ
   rw [GaloisRepAdic.charpoly_baseChangeAlong φ hφ ρ σ, hfrob ℓ hℓ hℓN hℓS A hA σ hσ]
   simp [Polynomial.map_add, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
-    Polynomial.map_natCast, RingHom.comp_apply]
+    Polynomial.map_natCast]
 
 end RibetIrr.C4
 
@@ -563,7 +535,7 @@ theorem hquad_of_T {σ : G} {ℓ : ℕ} {t : HeckeAlg}
         + (ℓ : ℤ_[p]) • LinearMap.id).baseChange 𝒪'') m
     rw [LinearMap.baseChange_add, LinearMap.baseChange_sub, LinearMap.baseChange_comp,
       LinearMap.baseChange_comp, LinearMap.baseChange_smul, LinearMap.baseChange_id]
-    simp only [LinearMap.add_apply, LinearMap.sub_apply, LinearMap.comp_apply,
+    simp only [LinearMap.add_apply, LinearMap.comp_apply,
       LinearMap.smul_apply, LinearMap.id_apply]
     congr 1
     rw [Nat.cast_smul_eq_nsmul 𝒪'' ℓ m, Nat.cast_smul_eq_nsmul ℤ_[p] ℓ m]
@@ -591,7 +563,7 @@ theorem hcont_of_T [IsLocalRing 𝒪''] (hp𝒪'' : (p : 𝒪'') ∈ IsLocalRing
   refine ⟨L, hL, fun σ hσ v => ?_⟩
 
   induction v using TensorProduct.induction_on with
-  | zero => simp only [map_zero, sub_zero]; exact Submodule.zero_mem _
+  | zero => simp only [map_zero]; exact Submodule.zero_mem _
   | add x y hx hy =>
     have : ρM p J 𝒪'' σ (x + y) - (x + y)
         = (ρM p J 𝒪'' σ x - x) + (ρM p J 𝒪'' σ y - y) := by
@@ -605,7 +577,7 @@ theorem hcont_of_T [IsLocalRing 𝒪''] (hp𝒪'' : (p : 𝒪'') ∈ IsLocalRing
       refine Subtype.ext (funext fun m => ?_)
 
       have hm := congrFun hpy m
-      simp only [Pi.sub_apply, Pi.smul_apply] at hm
+      simp only [Pi.sub_apply] at hm
       show ((ρT p J σ t : ModularCurve.TateModule p J) : ℕ → J) m - (t : ℕ → J) m
         = ((p ^ n : ℕ) • (⟨y, hy⟩ : ModularCurve.TateModule p J) : ℕ → J) m
       rw [ρT_apply]
@@ -704,6 +676,7 @@ attribute [-instance] RibetIrr.C4.instSMulPadic RibetIrr.C4.instModulePadic
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace RibetIrr
 p2m_export "RibetIrr" "irreducible_of_point_of_not_dvd linearEquiv_of_charpoly_eq_of_span_eq_top isFlatAt_of_linearEquiv_baseChange module_finite_padicInt_of_isDiscreteValuationRing"
@@ -724,7 +697,7 @@ theorem algHom_finite : Finite (H →ₐ[R] L) := by
       intro f g hfg
       refine AlgHom.ext fun h => ?_
       have := DFunLike.congr_fun hfg h
-      simpa using this
+      exact this
     exact hded.comp _ hinj
 
   let ℓcoe : (H →ₗ[R] L) →ₗ[L] (H → L) :=
@@ -748,13 +721,13 @@ theorem algHom_finite : Finite (H →ₐ[R] L) := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨i, rfl⟩
     refine ⟨Pi.single i 1, ?_⟩
-    simp [π, Pi.single_apply, Finset.sum_ite_eq']
+    simp [π, Finset.sum_ite_eq']
 
   letI : Module.Finite L ((Fin n → R) →ₗ[R] L) := Module.Finite.linearMap R L (Fin n → R) L
   have hker : LinearMap.ker (LinearMap.lcomp L L π) = ⊥ := by
     rw [LinearMap.ker_eq_bot]
     intro φ ψ h
-    exact (LinearMap.cancel_right hπ).mp (by exact h)
+    exact (LinearMap.cancel_right hπ).mp (h)
   have hLIbig :
       LinearIndependent L
         (⇑(LinearMap.lcomp L L π) ∘ fun f : H →ₐ[R] L => f.toLinearMap) :=
@@ -782,7 +755,7 @@ theorem jZero_pSmul_finite (N p : ℕ) [NeZero N] [Fact p.Prime] (hpN : ¬ p ∣
   have hset : {v : JZero N | p • v = 0}
       = ((Submodule.torsionBy ℤ (JZero N) ((p : ℤ) ^ 1)) : Set (JZero N)) := by
     ext v
-    simp [pow_one, natCast_zsmul]
+    simp [natCast_zsmul]
   rw [hset]
   exact Set.toFinite _
 
@@ -805,6 +778,7 @@ attribute [-instance] RibetIrr.C4.instSMulPadic RibetIrr.C4.instModulePadic
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "ModularCurve~baseChangeHom"
 open scoped Pointwise
@@ -1093,7 +1067,7 @@ theorem Ψ_lTensor (φ : T →ₗ[ℤ_[p]] T) (m : O ⊗[ℤ_[p]] T) :
     Ψ p O T (LinearMap.lTensor O φ m) = fun i => φ (Ψ p O T m i) := by
   induction m using TensorProduct.induction_on with
   | zero => funext i; simp
-  | tmul a t => funext i; simp [Ψ_tmul, map_smul]
+  | tmul a t => funext i; simp [Ψ_tmul]
   | add x y hx hy =>
       funext i
       simp only [map_add, Pi.add_apply] at hx hy ⊢

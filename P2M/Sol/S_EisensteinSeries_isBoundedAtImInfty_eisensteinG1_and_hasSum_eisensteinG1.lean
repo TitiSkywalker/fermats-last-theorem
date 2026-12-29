@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_WeierstrassZeta
-import Theorems.Thm_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
-import Theorems.Thm_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_WeierstrassZeta
+public import Theorems.Thm_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
+public import Theorems.Thm_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_isBoundedAtImInfty_eisensteinG1_and_hasSum_eisensteinG1
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ lemma cot_neg (x : ℂ) : Complex.cot (-x) = -Complex.cot x := by
 lemma norm_cexp_two_pi_I (w : ℂ) : ‖cexp (2 * π * I * w)‖ = Real.exp (-2 * π * w.im) := by
   rw [Complex.norm_exp]
   congr 1
-  simp [Complex.mul_re, Complex.mul_im, mul_comm]
+  simp [Complex.mul_re, Complex.mul_im]
 
 lemma pi_cot_add_eq (w : ℂ) (hq : cexp (2 * π * I * w) ≠ 1) :
     π * Complex.cot (π * w) + π * I =
@@ -71,8 +76,7 @@ lemma norm_pi_cot_sub_le {w : ℂ} {Y : ℝ} (hY : 0 < Y) (hw : w.im ≤ -Y) :
 lemma hasSum_pi_cot_add {w : ℂ} (hw : 0 < w.im) :
     HasSum (fun k : ℕ+ => -2 * π * I * cexp (2 * π * I * w) ^ (k : ℕ))
       (π * Complex.cot (π * w) + π * I) := by
-  have hq1 : ‖cexp (2 * π * I * w)‖ < 1 := by
-    simpa using UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨w, hw⟩
+  have hq1 : ‖cexp (2 * π * I * w)‖ < 1 := UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨w, hw⟩
   have hgeom : Summable fun n : ℕ => cexp (2 * π * I * w) ^ n :=
     summable_geometric_of_norm_lt_one hq1
   have h := pi_mul_cot_pi_q_exp ⟨w, hw⟩
@@ -174,7 +178,7 @@ def rho : ℝ := Real.exp (-2 * π)
 lemma rho_nonneg : 0 ≤ rho := (Real.exp_pos _).le
 
 lemma rho_lt_one : rho < 1 := by
-  rw [rho, Real.exp_lt_one_iff]; nlinarith [Real.pi_pos]
+  rw [rho, Real.exp_lt_one_iff]; linarith [Real.pi_pos]
 
 def Kof (Y : ℝ) : ℝ := 1 - Real.exp (-2 * π * Y)
 
@@ -220,8 +224,8 @@ lemma norm_ser_le {τ : ℍ} (hτ : 1 ≤ τ.im) {z : ℂ} {α : ℝ} (hα0 : 0 
 
   have hcoefneg : α - (m + 1) ≤ 0 := by linarith
   have h3 : (α - (m + 1)) * τ.im ≤ (α - (m + 1)) * 1 := mul_le_mul_of_nonpos_left hτ hcoefneg
-  have hIm2 : (z - ((m : ℂ) + 1) * τ).im ≤ -(1 / N) := by rw [him_sub]; nlinarith
-  have hIm2' : (z - ((m : ℂ) + 1) * τ).im ≤ -m := by rw [him_sub]; nlinarith
+  have hIm2 : (z - ((m : ℂ) + 1) * τ).im ≤ -(1 / N) := by rw [him_sub]; linarith
+  have hIm2' : (z - ((m : ℂ) + 1) * τ).im ≤ -m := by rw [him_sub]; linarith
   have hB := norm_pi_cot_sub_le hNinv hIm2
   have hexpB : Real.exp (2 * π * (z - ((m : ℂ) + 1) * τ).im) ≤ rho ^ m := by
     rw [rho, ← Real.exp_nat_mul]
@@ -287,7 +291,7 @@ theorem isBoundedAtImInfty_eisensteinG1 (v : Fin 2 → ℤ) (hv : ¬ ∀ i, (N :
       exact_mod_cast this
     rw [div_le_iff₀ hNpos]
     field_simp
-    nlinarith
+    linarith
   rw [UpperHalfPlane.isBoundedAtImInfty_iff]
   refine ⟨1 / N * ((2 * π / Kof 1 + 2 * π / Kof (1 / N)) * (1 - rho)⁻¹ +
     max (π + 2 * π / Kof (1 / N)) ‖π * Complex.cot (π * ((v' 1 : ℂ) / N))‖ + 2 * π), 1,
@@ -475,7 +479,7 @@ theorem hasSum_eisensteinG1 (b : ℤ) (hb : ¬ (N : ℤ) ∣ b) :
         cexp (2 * π * I * τ) ^ n)
       (eisensteinG1 N ![0, b] τ) := by
   have hN : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
-  have hv : ¬ ∀ i, (N : ℤ) ∣ (![0, b] : Fin 2 → ℤ) i := fun h => hb (by simpa using h 1)
+  have hv : ¬ ∀ i, (N : ℤ) ∣ (![0, b] : Fin 2 → ℤ) i := fun h => hb (h 1)
   have hzb : om τ ![0, b] / N = (b : ℂ) / N := by simp [om]
   have hzn : NotLat τ ((b : ℂ) / N) := hzb ▸ notLat_of_not_dvd N τ hv
   have hzim : ((b : ℂ) / N).im = 0 := by

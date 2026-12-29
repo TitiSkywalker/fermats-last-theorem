@@ -1,13 +1,20 @@
-import Definitions.Def_NarrowRayClassGroup
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.NumberTheory.NumberField.Norm
-import P2M.Util
+module
+public import Definitions.Def_NarrowRayClassGroup
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.NumberTheory.NumberField.Norm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aKummer_normClassIndex_dvd_mul_of_tower
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -168,7 +175,7 @@ theorem intNorm_sub_one_mem_of_sub_one_mem (𝔠 : Ideal (𝓞 k)) (y : 𝓞 E)
     have h1 : embO σ (y - 1) ∈ (𝔠.map (algebraMap (𝓞 k) (𝓞 E))).map (embO σ) :=
       Ideal.mem_map_of_mem (embO σ) hy
     rw [Ideal.map_map, embO_comp σ] at h1
-    simpa [map_sub] using h1
+    simpa using h1
   have hPsub : (∏ σ : E →ₐ[k] AlgebraicClosure k, embO σ y) - 1
       ∈ 𝔠.map (algebraMap (𝓞 k) (𝓞 (NCl k E))) :=
     prod_sub_one_mem _ _ _ fun σ _ => hmem σ
@@ -246,7 +253,7 @@ theorem intNorm_totPos_of_totPos (y : 𝓞 E) (hy0 : y ≠ 0)
       rw [NumberField.ComplexEmbedding.isReal_iff]
       ext x
       have h1 := congrArg (fun ψ : E →ₐ[k] ℂ => ψ x) heq
-      simpa [NumberField.ComplexEmbedding.conjugate_coe_eq, hconjA_apply] using h1
+      simpa [hconjA_apply] using h1
     have hτpos := hpos hreal.embedding
     have hval : σ yE = ((hreal.embedding yE : ℝ) : ℂ) := (hreal.coe_embedding_apply yE).symm
     rw [hval, Complex.norm_real, Real.norm_of_nonneg hτpos.le]
@@ -318,7 +325,7 @@ theorem finprod_primeUnit_zpow_count (I : (FractionalIdeal ((𝓞 k)⁰) k)ˣ) :
         primeUnit k v ^ FractionalIdeal.count k v (I : FractionalIdeal ((𝓞 k)⁰) k) = I := by
   apply Units.ext
   rw [val_finprod _ (hasFiniteMulSupport_raySymbol_factors k (primeUnit k) _)]
-  simp only [Units.val_zpow_eq_zpow_val, primeUnit_val]
+  simp only [Units.val_zpow_eq_zpow_val]
   exact FractionalIdeal.finprod_heightOneSpectrum_factorization' k I.ne_zero
 
 theorem hom_eq_raySymbolUnitsHom {G : Type*} [CommGroup G] (ψ : (FractionalIdeal ((𝓞 k)⁰) k)ˣ →* G) :
@@ -438,7 +445,7 @@ theorem normSub_eq_range (𝔠 : Ideal (𝓞 k)) :
         (coprimeToModulus k 𝔠)
       = (nrmCTM k E 𝔠).range := by
   ext x
-  simp only [Subgroup.mem_subgroupOf, Subgroup.mem_map, MonoidHom.mem_range]
+  simp only [Subgroup.mem_subgroupOf, MonoidHom.mem_range]
   constructor
   · rintro ⟨Y, hY, hYx⟩
     exact ⟨⟨Y, hY⟩, Subtype.ext hYx⟩

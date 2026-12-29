@@ -1,9 +1,14 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_eight_eq_one
-import P2M.Util
+module
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_eight_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_cycloChar_ne_one
 
 set_option autoImplicit false

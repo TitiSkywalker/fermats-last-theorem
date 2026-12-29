@@ -1,9 +1,13 @@
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_TateModule
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv.WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point IsLocalRing"
@@ -53,7 +57,7 @@ theorem linearIndependent_levelOne_basisOfCard :
   rw [LinearIndependent.pair_iff]
   intro s t hst
   have h0 := congrArg (fun m : Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point p => (m : (W⁄(AlgebraicClosure ℚ)).Point)) hst
-  simp only [Submodule.coe_add, zmod_smul_torsionBy_eq, coe_levelOne, Submodule.coe_zero] at h0
+  simp only [Submodule.coe_add, zmod_smul_torsionBy_eq, coe_levelOne] at h0
   obtain ⟨hs, ht⟩ := basisOfCard_rel_one hcard _ _ h0
   refine ⟨?_, ?_⟩
   · rw [← ZMod.intCast_zmod_cast s]; exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hs

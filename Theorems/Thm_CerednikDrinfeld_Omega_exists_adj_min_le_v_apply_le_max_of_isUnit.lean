@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

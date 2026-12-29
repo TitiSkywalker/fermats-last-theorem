@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_norm_one_add_eps_tmul
 
 set_option autoImplicit false
@@ -23,8 +29,7 @@ theorem solution
         = (Algebra.lmul A' B g).baseChange (DualNumber A') := by
       apply b'.ext
       intro k
-      simp [b', Algebra.TensorProduct.basis_apply, LinearMap.baseChange_tmul,
-        Algebra.TensorProduct.tmul_mul_tmul]
+      simp [b', Algebra.TensorProduct.basis_apply, Algebra.TensorProduct.tmul_mul_tmul]
     rw [Algebra.leftMulMatrix_apply, hlmul, LinearMap.toMatrix_baseChange, Algebra.leftMulMatrix_apply]
   have hone : Algebra.leftMulMatrix (R := DualNumber A') (S := DualNumber A' ⊗[A'] B) b' 1 = 1 := by
     rw [Algebra.TensorProduct.one_def, hM 1, map_one, Matrix.map_one _ (map_zero _) (map_one _)]

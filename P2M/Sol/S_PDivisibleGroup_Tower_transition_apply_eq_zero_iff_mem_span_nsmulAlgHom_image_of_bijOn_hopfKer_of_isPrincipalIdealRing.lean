@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Tower
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_ker_eq_map_hopfKer_inf_ker_counit_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Tower
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_ker_eq_map_hopfKer_inf_ker_counit_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Tower_transition_apply_eq_zero_iff_mem_span_nsmulAlgHom_image_of_bijOn_hopfKer_of_isPrincipalIdealRing
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -61,7 +66,7 @@ theorem apply_mem_hopfKer_of_mem_hopfKer_comp {A : Type} [CommRing A] [Bialgebra
       (TensorProduct.map (σ : A →ₐc[R] A').toLinearMap (LinearMap.id : C →ₗ[R] C)).comp
         (Algebra.TensorProduct.map (AlgHom.id R A) ((π.comp σ : A →ₐc[R] C) : A →ₐ[R] C)).toLinearMap := by
     ext a b
-    simp only [AlgHom.toLinearMap_apply, LinearMap.coe_comp, Function.comp_apply, TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply, LinearMap.coe_restrictScalars, TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, LinearMap.id_coe]
+    simp only [AlgHom.toLinearMap_apply, LinearMap.coe_comp, Function.comp_apply, TensorProduct.AlgebraTensorModule.curry_apply, LinearMap.coe_restrictScalars, TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, LinearMap.id_coe]
     rfl
   have := LinearMap.congr_fun hcomp (comul (R := R) x)
   simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply] at this

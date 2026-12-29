@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
 
-import Definitions.Def_ModularCurve_ModularUnit
-import P2M.Util
+public import Definitions.Def_ModularCurve_ModularUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_forall_mem_or_forall_mem_range_of_irreducibleSpace_fibre_twoChartModel_x1_mul
 
 set_option autoImplicit false
@@ -78,7 +82,7 @@ theorem solution
       ((ModularCurve.TwoChart.ιFin A (↥K) j).base '' {𝔮 : ↥(ModularCurve.TwoChart.XFin A (↥K) j) | v ∉ 𝔮.asIdeal})ᶜ := by
     intro v
     ext z
-    simp only [Lv, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
+    simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
     constructor
     · intro h 𝔮 hv h𝔮
       exact hv (h 𝔮 h𝔮.symm)

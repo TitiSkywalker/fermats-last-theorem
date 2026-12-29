@@ -1,9 +1,15 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Complex.Circle
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Complex.Circle
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
 
 set_option autoImplicit false
@@ -62,5 +68,4 @@ p2m_open "NumberField P2MW.S_NumberField_AdelicFourier_norm_apply_eq_one_of_isGl
 
 theorem solution (F : Type) [Field F] [NumberField F]
     {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ} (hψ : IsGlobalAddChar F ψ) (x : AdeleRing (𝓞 F) F) :
-    ‖ψ x‖ = 1 := by
-  exact NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar_impl F hψ x
+    ‖ψ x‖ = 1 := NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar_impl F hψ x

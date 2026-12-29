@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesIhomSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_leftUnitor_hom_app_tensorSections
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_range_moduleIota_app_and_injective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_exists_tensor_iso_mul_module
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -55,7 +60,7 @@ lemma subschemeι_app_eq_zero_of_locally (K : X.IdealSheafData) {U : X.Opens} (r
     (fun V => homOfLE (fun z hz => V.2.1 hz)) hcover _ _ (fun V => ?_)
   obtain ⟨hVU, hV⟩ := V.2
   have nat := ConcreteCategory.congr_hom (K.subschemeι.naturality (homOfLE hVU).op) r
-  simp only [CommRingCat.comp_apply] at nat
+  simp only at nat
   rw [map_zero]
   erw [← nat]
   exact hV
@@ -131,7 +136,7 @@ lemma mulLift_app_surjective (V : X.affineOpens) :
   have hy : (show Γ(X, V) from (I * J).moduleι.app V y) ∈ I.ideal V * J.ideal V := by
     have : (show Γ(X, V) from (I * J).moduleι.app V y) ∈ ((I * J).ideal V : Set Γ(X, V)) := by
       rw [← hrange]; exact ⟨y, rfl⟩
-    simp only [ideal_mul, Pi.mul_apply] at this
+    simp only [Pi.mul_apply] at this
     exact this
   suffices H : ∀ r ∈ I.ideal V * J.ideal V,
       ∃ z, (show Γ(X, V) from (I * J).moduleι.app V ((mulLift I J).app V z)) = r by

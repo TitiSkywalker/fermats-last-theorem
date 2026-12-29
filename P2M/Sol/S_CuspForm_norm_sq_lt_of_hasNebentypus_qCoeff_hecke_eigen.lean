@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import Definitions.Def_CuspForm_PeterssonCoset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+public import Definitions.Def_CuspForm_PeterssonCoset
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_norm_sq_lt_of_hasNebentypus_qCoeff_hecke_eigen
 
 set_option autoImplicit false
@@ -199,8 +205,7 @@ theorem heckeDiag_mul_eq (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (γ : Lam0 M ℓ
     simpa only [Int.cast_mul, Int.cast_natCast] using h
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hℓ, val_mapGL_eq, val_mapGL_eq]
-  simp only [dConj, Matrix.SpecialLinearGroup.coe_mk, dConjMat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [dConj, Matrix.SpecialLinearGroup.coe_mk, dConjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   simp only [Matrix.mul_fin_two]
   ext i j
@@ -219,8 +224,7 @@ theorem heckeDiag_mul_eq' (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (γ : Gamma M) 
   symm
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hℓ, val_mapGL_eq, val_mapGL_eq]
-  simp only [dConjInv, Matrix.SpecialLinearGroup.coe_mk, dConjInvMat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [dConjInv, Matrix.SpecialLinearGroup.coe_mk, dConjInvMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   simp only [Matrix.mul_fin_two]
   ext i j
@@ -237,8 +241,7 @@ theorem delta_mul_eq (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (γ : Gamma M) :
     simpa only [Int.cast_mul, Int.cast_natCast] using h
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeMatrix hℓ, val_mapGL_eq, val_mapGL_eq]
-  simp only [dConjInv, Matrix.SpecialLinearGroup.coe_mk, dConjInvMat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [dConjInv, Matrix.SpecialLinearGroup.coe_mk, dConjInvMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   simp only [Matrix.mul_fin_two]
   ext i j
@@ -344,8 +347,7 @@ theorem gam0_mul_heckeDiag (hℓ : ℓ ≠ 0) (u v : ℤ) (h : u * ℓ + v * M =
       = heckeMatrix ℓ 0 * (Matrix.SpecialLinearGroup.mapGL ℝ (sig0 M ℓ u v h) : GL (Fin 2) ℝ) := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hℓ, val_heckeMatrix hℓ, val_mapGL_eq, val_mapGL_eq]
-  simp only [gam0, sig0, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [gam0, sig0, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   simp only [Matrix.mul_fin_two]
   ext i j
@@ -429,7 +431,7 @@ theorem sum_apply_heckeMatrix_smul (hp : p ≠ 0) (F : CuspForm Γ₁(M) k) (e a
         HasSum (fun n : ℕ => c n * (r ^ n * (ζ ^ j) ^ n)) (F (heckeMatrix p j • τ)) := by
       intro j _
       have h := hasSum_F F (heckeMatrix p j • τ)
-      simp only [qParam_heckeMatrix_smul hp j τ, smul_eq_mul, mul_pow] at h
+      simp only [qParam_heckeMatrix_smul hp j τ, mul_pow] at h
       exact h
     have hs := hasSum_sum hu
     refine hs.congr_fun fun n => ?_
@@ -446,7 +448,7 @@ theorem sum_apply_heckeMatrix_smul (hp : p ≠ 0) (F : CuspForm Γ₁(M) k) (e a
   set G : ℕ → ℂ := fun m => (if p ∣ m then c (m / p) else 0) * q ^ m with hG
   have hGD : HasSum G (F (heckeDiagMatrix p • τ)) := by
     have h := hasSum_F F (heckeDiagMatrix p • τ)
-    simp only [qParam_heckeDiag_smul hp τ, smul_eq_mul] at h
+    simp only [qParam_heckeDiag_smul hp τ] at h
     have h' : HasSum (fun m : ℕ => G (p * m)) (F (heckeDiagMatrix p • τ)) := by
       refine h.congr_fun fun m => ?_
       show (if p ∣ p * m then c (p * m / p) else 0) * q ^ (p * m) = c m * (q ^ p) ^ m
@@ -463,7 +465,7 @@ theorem sum_apply_heckeMatrix_smul (hp : p ≠ 0) (F : CuspForm Γ₁(M) k) (e a
     refine h.congr_fun fun m => ?_
     have hrq : r ^ (p * m) = q ^ m := by rw [hr, hq]; exact r_pow_mul hp τ m
     show g (p * m) = (p : ℂ) * a * (c m * q ^ m) - (p : ℂ) * e * G m
-    simp only [hg, hG, if_pos (dvd_mul_right p m), ha' m]
+    simp only [hg, if_pos (dvd_mul_right p m), ha' m]
     rw [hrq]
     ring
 
@@ -560,7 +562,7 @@ theorem pair_add_left' {u v w : ℍ → ℂ} (hu : Nice Λ k u) (hv : Nice Λ k 
     pair Λ k (u + v) w = pair Λ k u w + pair Λ k v w := by
   have h := pair_sum_left Λ (k := k) Finset.univ ![u, v] w
     (fun i => by fin_cases i <;> assumption) hw
-  simpa [Fin.sum_univ_two] using h
+  simpa using h
 
 theorem pair_neg_left' (u w : ℍ → ℂ) : pair Λ k (-u) w = -pair Λ k u w := by
   have h := pair_smul_left Λ (k := k) (-1) u w
@@ -704,7 +706,7 @@ theorem eq_zero_of_slash_delta_eq [NeZero M] (hp : p.Prime) (F : CuspForm Γ₁(
       · exact h
       · exact absurd h hy.ne'
     simpa using this
-  exact DFunLike.ext F 0 fun σ => by simpa using hall σ
+  exact DFunLike.ext F 0 fun σ => hall σ
 
 end decay
 
@@ -765,7 +767,7 @@ theorem norm_sq_lt [NeZero M] (ε : DirichletCharacter ℂ M) (F : CuspForm Γ�
 
   have hwp : w p = ε (p : ZMod M) • ((⇑F : ℍ → ℂ) ∣[k] heckeDiagMatrix p) := by
     show (⇑F : ℍ → ℂ) ∣[k] (δ * (Matrix.SpecialLinearGroup.mapGL ℝ (sM p) : GL (Fin 2) ℝ)) = _
-    simp only [sM, lt_irrefl, if_false, hδ]
+    simp only [sM, lt_irrefl, if_false]
     rw [← gam0_mul_heckeDiag hp0 u v huv', SlashAction.slash_mul,
       slash_eq_smul_of_hasNebentypus hFneb (gam0_mem u v huv'), gam0_apply_11, Int.cast_natCast,
       ModularForm.smul_slash, σ_heckeDiagMatrix]
@@ -779,7 +781,7 @@ theorem norm_sq_lt [NeZero M] (ε : DirichletCharacter ℂ M) (F : CuspForm Γ�
       rw [heckeU_def]
       refine Finset.sum_congr rfl fun j hj => ?_
       show (⇑F : ℍ → ℂ) ∣[k] (δ * (Matrix.SpecialLinearGroup.mapGL ℝ (sM j) : GL (Fin 2) ℝ)) = _
-      simp only [sM, if_pos (Finset.mem_range.mp hj), hδ]
+      simp only [sM, if_pos (Finset.mem_range.mp hj)]
       rw [← heckeMatrix_eq_delta_mul hp0 j]
     rw [h1, hwp]
     exact heckeT_eq_smul hp0 F (ε (p : ZMod M)) a ha
@@ -813,7 +815,7 @@ theorem norm_sq_lt [NeZero M] (ε : DirichletCharacter ℂ M) (F : CuspForm Γ�
     intro h0
     apply hF0
     have h := eq_zero_of_pair_self_eq_zero (Gamma (M * p)) niceFΓ h0
-    exact DFunLike.ext F 0 fun x => by simpa using congrFun h x
+    exact DFunLike.ext F 0 fun x => congrFun h x
   have hPrpos : 0 < Pr := by
     refine lt_of_le_of_ne hPnn (fun h0 => hP0 ?_)
     rw [hPre, ← h0]; simp
@@ -849,7 +851,7 @@ theorem norm_sq_lt [NeZero M] (ε : DirichletCharacter ℂ M) (F : CuspForm Γ�
   have hcard : s.card = p + 1 := Finset.card_range (p + 1)
 
   have hB : ((p : ℝ) + 1) ^ 2 * (p : ℝ) ^ (k - 2) * Pr = ∑ i ∈ s, ∑ j ∈ s, Qr := by
-    simp only [Finset.sum_const, hcard, nsmul_eq_mul]
+    simp only [Finset.sum_const, hcard]
     push_cast; ring
   by_cases hlt : (pair (Gamma (M * p)) k (w 0) (w p)).re < Qr
   ·

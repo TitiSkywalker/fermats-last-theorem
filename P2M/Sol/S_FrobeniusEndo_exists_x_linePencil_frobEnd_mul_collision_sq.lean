@@ -1,8 +1,12 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_exists_x_linePencil_frobEnd_mul_collision_sq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -173,7 +177,7 @@ lemma ν_mk_negPolynomial : ν W (CoordinateRing.mk W W.toAffine.negPolynomial) 
     rw [CoordinateRing.smul, CoordinateRing.smul, mul_one, ← _root_.map_mul, ← _root_.map_add,
       Affine.negPolynomial]
     congr 1
-    simp only [map_neg, map_add, map_mul, map_one]
+    simp only [map_neg, map_mul, map_one]
     ring
   rw [e] at h
   rw [h, natDegree_neg, natDegree_neg, natDegree_one]
@@ -489,16 +493,16 @@ lemma Ψ₂Sq_ne_zero [W.IsElliptic] : W.Ψ₂Sq ≠ 0 := by
   intro h0
   have c3 : (4 : K) = 0 := by
     have := congrArg (fun p => p.coeff 3) h0
-    simpa [WeierstrassCurve.Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] using this
+    simpa [coeff_X, coeff_C, coeff_X_pow] using this
   have c2 : W.b₂ = 0 := by
     have := congrArg (fun p => p.coeff 2) h0
-    simpa [WeierstrassCurve.Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] using this
+    simpa [WeierstrassCurve.Ψ₂Sq, coeff_X, coeff_X_pow] using this
   have c1 : 2 * W.b₄ = 0 := by
     have := congrArg (fun p => p.coeff 1) h0
     simpa [WeierstrassCurve.Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] using this
   have c0 : W.b₆ = 0 := by
     have := congrArg (fun p => p.coeff 0) h0
-    simpa [WeierstrassCurve.Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] using this
+    simpa [WeierstrassCurve.Ψ₂Sq, coeff_C, coeff_X_pow] using this
   apply W.isUnit_Δ.ne_zero
   rw [WeierstrassCurve.Δ, c2, c0]
   linear_combination (-(2 : K) * W.b₄ ^ 3) * c3
@@ -514,7 +518,7 @@ lemma exists_equation [IsAlgClosed K] (x : K) : ∃ y : K, W.toAffine.Equation x
     (C 1 * X ^ 2 + C (W.a₁ * x + W.a₃) * X + C (-(x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆)))
     (natDegree_pos_iff_degree_pos.mp (by rw [natDegree_quadratic one_ne_zero]; norm_num)).ne'
   refine ⟨y, (W.toAffine.equation_iff x y).mpr ?_⟩
-  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X, one_mul] at hy
+  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X] at hy
   linear_combination hy
 
 noncomputable def redX (g : K[X][Y]) : K[X] := (g %ₘ W.toAffine.polynomial).coeff 0

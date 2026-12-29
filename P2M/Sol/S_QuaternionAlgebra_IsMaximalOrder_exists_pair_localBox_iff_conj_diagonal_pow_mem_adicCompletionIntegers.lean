@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_LocalLanglands_CartanDecomposition
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
+public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_pair_localBox_iff_conj_diagonal_pow_mem_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -76,9 +79,9 @@ theorem irreducible_natCast {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓv : (ℓ : 𝓞 
     have hlog := congrArg WithZero.log h
     rw [WithZero.log_exp, WithZero.log_mul hx0 hy0] at hlog
     have hxl : WithZero.log (Valued.v (x : Kv v)) ≤ 0 :=
-      (WithZero.log_le_iff_le_exp hx0).mpr (by simpa using hx1)
+      (WithZero.log_le_iff_le_exp hx0).mpr (hx1)
     have hyl : WithZero.log (Valued.v (y : Kv v)) ≤ 0 :=
-      (WithZero.log_le_iff_le_exp hy0).mpr (by simpa using hy1)
+      (WithZero.log_le_iff_le_exp hy0).mpr (hy1)
     rcases (show WithZero.log (Valued.v (x : Kv v)) = 0 ∨ WithZero.log (Valued.v (y : Kv v)) = 0 by omega)
       with hx | hy
     · left
@@ -176,11 +179,11 @@ def wGL : GL (Fin 2) (Kv v) :=
 
 theorem isInt_wGL : IsInt v ((wGL v : GL (Fin 2) (Kv v)) : Matrix (Fin 2) (Fin 2) (Kv v)) := by
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [wGL, zero_mem, one_mem]
+  fin_cases i <;> fin_cases j <;> simp [wGL, zero_mem]
 
 theorem isInt_wGL_inv : IsInt v (((wGL v)⁻¹ : GL (Fin 2) (Kv v)) : Matrix (Fin 2) (Fin 2) (Kv v)) := by
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [wGL, zero_mem, one_mem]
+  fin_cases i <;> fin_cases j <;> simp [wGL, zero_mem]
 
 theorem dGL_wGL_dGL (n : Kv v) (hn : n ≠ 0) :
     ((dGL v n hn : GL (Fin 2) (Kv v)) : Matrix (Fin 2) (Fin 2) (Kv v)) *

@@ -1,9 +1,13 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
-import Theorems.Thm_integrableOn_Ioi_min_one_rpow_mul_max_one_rpow_mul_rpow_sub_one
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
+public import Theorems.Thm_integrableOn_Ioi_min_one_rpow_mul_max_one_rpow_mul_rpow_sub_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_integrable_sPartMeasure_empty_of_norm_le_ideleNorm_rpow_mul_prod_min_one_rpow_of_norm_le_rpow_neg
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -103,7 +107,7 @@ theorem solution
     have h2 : ε * δp ≤ s / (2 * (δp + 1)) * δp := mul_le_mul_of_nonneg_right h1 hδp0
     have h3 : s / (2 * (δp + 1)) * δp < s / 2 := by
       rw [div_mul_eq_mul_div, div_lt_div_iff₀ (by linarith) (by norm_num : (0:ℝ) < 2)]
-      nlinarith
+      linarith
     exact h2.trans_lt h3
   set q : ℝ := 2 * |c| + 1 with hq
   have hq0 : 0 < q := by positivity

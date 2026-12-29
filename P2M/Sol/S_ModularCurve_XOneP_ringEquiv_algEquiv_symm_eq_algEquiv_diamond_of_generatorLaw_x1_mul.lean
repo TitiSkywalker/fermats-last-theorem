@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_apply_eq_qExpansion_coeff_atkinLehnerSlash_and_slash_mul_eq_apply_aut_gamma1_mul
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularCurve_exists_isDiamondAut
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Theorems.Thm_ModularCurve_coeffEmb_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_apply_eq_qExpansion_coeff_atkinLehnerSlash_and_slash_mul_eq_apply_aut_gamma1_mul
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+public import Theorems.Thm_ModularCurve_exists_isDiamondAut
+public import Theorems.Thm_ModularCurve_coeffMap_injective
+public import Theorems.Thm_ModularCurve_coeffEmb_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_ringEquiv_algEquiv_symm_eq_algEquiv_diamond_of_generatorLaw_x1_mul
 
 set_option autoImplicit false
@@ -45,7 +48,7 @@ theorem coeffMap_algebraMap' (f : L →+* L) (c : L) :
 theorem coeffMap_aut_coeffEmb (s : L ≃ₐ[ℚ] L) (y : LaurentSeries ℚ) :
     coeffMap (s.toAlgHom.toRingHom) (coeffEmb L y) = coeffEmb L y := by
   ext n
-  simp only [coeffMap_coeff, coeffEmb_coeff]
+  simp only [coeffMap_coeff]
   exact s.commutes (y.coeff n)
 
 end Laurent
@@ -180,7 +183,7 @@ noncomputable def Qc (F : UpperHalfPlane → ℂ) : LaurentSeries ℂ :=
 abbrev Γ1 (N : ℕ) : Subgroup (GL (Fin 2) ℝ) :=
   ((CongruenceSubgroup.Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
-theorem one_mem_strictPeriods_Γ1 {N : ℕ} : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by simp [Γ1]
+theorem one_mem_strictPeriods_Γ1 {N : ℕ} : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by simp
 
 theorem Qc_coe_smul {N : ℕ} {k : ℤ} (c : ℂ) (F : ModularForm (Γ1 N) k) :
     Qc (⇑(c • F) : UpperHalfPlane → ℂ) = HahnSeries.C c * Qc (⇑F : UpperHalfPlane → ℂ) := by
@@ -224,7 +227,7 @@ abbrev MF (N : ℕ) (k : ℤ) := ModularForm (Γ1 N) k
 variable {N : ℕ}
 
 theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by
-  simp [Γ1]
+  simp
 
 theorem Qc_coe_smul {k : ℤ} (c : ℂ) (F : MF N k) :
     Qc (⇑(c • F) : UpperHalfPlane → ℂ) = HahnSeries.C c * Qc (⇑F : UpperHalfPlane → ℂ) := by
@@ -642,7 +645,7 @@ theorem comp_heckeDiag_ne_zero (p : ℕ) (hp : p ≠ 0) (F : UpperHalfPlane → 
     rw [mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hp)]
   have := congrFun h τ'
   rw [hτ] at this
-  simpa using this
+  exact this
 
 theorem mul_mem_Gamma0_and_dvd {M p : ℕ} (δ γ : SL(2, ℤ)) (hδ : δ ∈ CongruenceSubgroup.Gamma0 (M * p))
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) (hγp : (p : ℤ) ∣ γ 1 1) :
@@ -652,9 +655,9 @@ theorem mul_mem_Gamma0_and_dvd {M p : ℕ} (δ γ : SL(2, ℤ)) (hδ : δ ∈ Co
   have hM : (M : ℤ) ∣ δ 1 0 := (Int.natCast_dvd_natCast.mpr (dvd_mul_right M p)).trans hδ10
   have hp : (p : ℤ) ∣ δ 1 0 := (Int.natCast_dvd_natCast.mpr (dvd_mul_left p M)).trans hδ10
   have h10 : (δ * γ) 1 0 = δ 1 0 * γ 0 0 + δ 1 1 * γ 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have h11 : (δ * γ) 1 1 = δ 1 0 * γ 0 1 + δ 1 1 * γ 1 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   refine ⟨?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma0_mem, h10]
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (dvd_add (dvd_mul_of_dvd_left hM _) (dvd_mul_of_dvd_right hγ10 _))
@@ -811,5 +814,4 @@ theorem solution
           (x : LaurentSeries L) = (x' : LaurentSeries L) →
             ((θb' x : ↥K) : LaurentSeries L) =
               ((ModularCurve.baseChangeAut L (ModularCurve.diamondAut (M * p) b') x' : ↥(ModularCurve.laurentBaseChange L (ModularCurve.x1FunctionField (M * p)))) : LaurentSeries L)) →
-          ∀ x : ↥K, ((Ss (σ (Ss.symm x)) : ↥K) : LaurentSeries L) = ((σ (θb' x) : ↥K) : LaurentSeries L)) := by
-  exact Conj6.main p M hpM L ζ hζ K hK j hj σ hWσ
+          ∀ x : ↥K, ((Ss (σ (Ss.symm x)) : ↥K) : LaurentSeries L) = ((σ (θb' x) : ↥K) : LaurentSeries L)) := Conj6.main p M hpM L ζ hζ K hK j hj σ hWσ

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top
 
 set_option autoImplicit false

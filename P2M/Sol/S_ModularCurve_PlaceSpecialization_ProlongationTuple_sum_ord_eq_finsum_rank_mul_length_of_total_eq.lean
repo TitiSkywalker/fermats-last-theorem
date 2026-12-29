@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_sum_ord_le_finsum_rank_mul_length_of_ringEquiv_uvCrossingModel
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_xDepth_pow_eq_valuation_pow_of_reduceFst_eq
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
-import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
-import Theorems.Thm_ENat_sum_toNat_eq_sum_depth_and_finsum_eq_sum_depth
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_sum_ord_le_finsum_rank_mul_length_of_ringEquiv_uvCrossingModel
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_xDepth_pow_eq_valuation_pow_of_reduceFst_eq
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
+public import Theorems.Thm_ENat_sum_toNat_eq_sum_depth_and_finsum_eq_sum_depth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_sum_ord_eq_finsum_rank_mul_length_of_total_eq
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AdicCompletion.instIsLocalRingMaximalIdeal ValuationSubring.instIsAlgClosedResidueField
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ValuationSubring.reduceAt_coe ValuationSubring.reduceAt_one ValuationSubring.reduceAt_natCast ValuationSubring.reduceAt_intCast ValuationSubring.reduceAt_zero WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -92,7 +96,7 @@ theorem scale_aux {E r' p' R : ℕ} (hp' : 1 ≤ p') (hpE : p' + 1 ≤ r' * E) (
   have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr (by rintro rfl; simp at hR)
   have hmul : (p' + 1) * k ≤ r' * E * k := Nat.mul_le_mul_right k hpE
   refine ⟨Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega)), ?_, rfl⟩
-  nlinarith [hmul, hk1]
+  linarith [hmul, hk1]
 
 theorem mem_of_length_localizedModule_quotient_ne_zero {S : Type*} [CommRing S] (x : S) (Q : PrimeSpectrum S)
     (h : Module.length (Localization.AtPrime Q.asIdeal)
@@ -249,7 +253,7 @@ theorem sum_eq_finsum_of_forall_le_of_total_eq
     have h2 : (p + 1) * r₀ ≤ r * E * r₀ := Nat.mul_le_mul_right r₀ hpE
     constructor
     · exact h1
-    · have : p * r₀ + 1 ≤ R * E := by rw [hR]; nlinarith [h2, hr₀pos]
+    · have : p * r₀ + 1 ≤ R * E := by rw [hR]; linarith [h2, hr₀pos]
       omega
   have hTeq : T = Ttot.filter (fun V => xd V ^ R = vϖ ^ (p * r₀)) := by
     ext V

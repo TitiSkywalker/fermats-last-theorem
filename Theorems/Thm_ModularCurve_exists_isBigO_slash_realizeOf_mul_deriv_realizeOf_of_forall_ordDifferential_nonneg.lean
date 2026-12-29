@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_isBigO_slash_realizeOf_mul_deriv_realizeOf_of_forall_ordDifferential_nonneg
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_isBigO_slash_realizeOf_mul_deriv_realizeOf_of_forall_ordDifferential_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000

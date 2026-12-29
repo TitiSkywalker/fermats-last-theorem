@@ -1,14 +1,20 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem coe_basisFun_equivFun_symm (n : d → ℤ) :
     Pi.basisFun_apply]
   ext j
   simp only [intVec, Finset.sum_apply, Pi.smul_apply, Pi.single_apply,
-    smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ]
   simp [zsmul_eq_mul]
 
 theorem finrank_span_basisFun :
@@ -57,7 +63,7 @@ theorem summable_norm_intVec_inv_pow {N : ℕ} (hN : Fintype.card d < N) :
   have := ((((Pi.basisFun ℝ d).restrictScalars ℤ).equivFun.toEquiv.symm.summable_iff
     (f := fun z : span ℤ (Set.range (Pi.basisFun ℝ d)) => ‖(z : d → ℝ)‖⁻¹ ^ N))).mpr hL
   refine this.congr fun n => ?_
-  simp only [Function.comp_apply, LinearEquiv.coe_toEquiv_symm]
+  simp only [Function.comp_apply]
   congr 2
   exact congrArg norm (coe_basisFun_equivFun_symm n)
 
@@ -71,7 +77,7 @@ theorem summable_norm_schwartz_intVec (g : SchwartzMap (d → ℝ) ℂ) :
   rw [Filter.eventually_cofinite]
   refine Set.Finite.subset (s := {(0 : d → ℤ)}) (Set.finite_singleton _) ?_
   intro n hn
-  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff] at hn ⊢
+  simp only [Set.mem_singleton_iff] at hn ⊢
   by_contra hne
   apply hn
   have hne0 : intVec (d := d) n ≠ 0 := by
@@ -95,8 +101,7 @@ theorem piFourierIntegral_eq_fourier_euclidean (h : SchwartzMap (d → ℝ) ℂ)
   rw [← MeasurePreserving.integral_comp (PiLp.volume_preserving_ofLp d)
     (MeasurableEquiv.toLp 2 (d → ℝ)).symm.measurableEmbedding]
   refine integral_congr_ae (Filter.Eventually.of_forall fun v => ?_)
-  simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply,
-    Circle.smul_def, smul_eq_mul]
+  simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Circle.smul_def, smul_eq_mul]
   have hinner : ∑ i, (ofLp v) i * ξ i = ⟪v, toLp 2 ξ⟫_ℝ := by
     rw [PiLp.inner_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -144,7 +149,7 @@ theorem solution
   let bd : Module.Basis ι ℝ V := B.flip.dualBasis hB.flip b
   have hbd : ∀ i j, B (b j) (bd i) = if j = i then 1 else 0 := fun i j => by
     have := LinearMap.BilinForm.apply_dualBasis_left hB.flip b i j
-    simpa only [bd, LinearMap.BilinForm.flip_apply] using this
+    simpa only [LinearMap.BilinForm.flip_apply] using this
   have hLd : LinearMap.BilinForm.dualSubmodule B.flip L = span ℤ (Set.range bd) := by
     rw [← bZ.ofZLatticeBasis_span ℝ L]
     exact LinearMap.BilinForm.dualSubmodule_span_of_basis B.flip hB.flip b
@@ -161,7 +166,7 @@ theorem solution
       B (A v) (∑ i, (k i : ℝ) • bd i) = ∑ i, v i * (k i : ℝ) := fun v k => by
     rw [hA]
     simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, hbd, smul_eq_mul,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
   have hterm : ∀ k : ι → ℤ,
@@ -190,7 +195,7 @@ theorem solution
     SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := ι)).symm g'
   have hg : ∀ ξ : ι → ℝ, piFourierIntegral (⇑h) ξ = g ξ := fun ξ => by
     rw [piFourierIntegral_eq_fourier_euclidean h ξ]
-    simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+    simp only [g, g', h', Function.comp_apply]
     rfl
 
   have hsum : Summable fun k : ι → ℤ =>

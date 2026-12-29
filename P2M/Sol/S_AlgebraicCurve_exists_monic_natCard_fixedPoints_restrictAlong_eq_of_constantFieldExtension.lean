@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
-import Theorems.Thm_AlgebraicCurve_exists_LPolynomial_of_finite
-import Theorems.Thm_AlgebraicCurve_card_effectiveDivisors_mul_eq_sum
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_finite_fixedPoints_restrictAlong_iterate_and_natCard_eq_sum_divisors
+public import Theorems.Thm_AlgebraicCurve_exists_LPolynomial_of_finite
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X
@@ -116,7 +120,7 @@ theorem irreducible_mk_comap {g : F₀} (hg0 : g ≠ 0)
   · rw [isUnit_mk_comap_iff hg0 hmem, hge]
     omega
   · rintro ⟨a, ha⟩ ⟨b, hb⟩ hab
-    have hab' : g = a * b := by simpa [Subtype.ext_iff] using hab
+    have hab' : g = a * b := by simpa using hab
     have ha0 : a ≠ 0 := by
       rintro rfl
       exact hg0 (by simpa using hab')
@@ -333,7 +337,7 @@ theorem constantsAreBase_down (hCF : ConstantsAreBase K F) (φ : F →ₐ[K] F)
     have hyF : algebraMap F₀ F y ∈ LSpace (0 : Divisor K F) := by
       rw [mem_lSpace_iff_ord]
       refine Or.inr fun W => ?_
-      simp only [Finsupp.coe_zero, Pi.zero_apply, neg_zero]
+      simp only [Finsupp.coe_zero, Pi.zero_apply]
       by_contra hneg
       push Not at hneg
 
@@ -345,7 +349,7 @@ theorem constantsAreBase_down (hCF : ConstantsAreBase K F) (φ : F →ₐ[K] F)
         rcases hy with h | h
         · exact absurd h hy0
         · have := h v
-          simp only [Finsupp.coe_zero, Pi.zero_apply, neg_zero] at this
+          simp only [Finsupp.coe_zero, neg_zero] at this
           exact (v.mem_iff_ord_nonneg hy0).mpr this
       have hyW : algebraMap F₀ F y ∈ W.toValuationSubring := by
         rw [hvdef, comapPlace_toValuationSubring] at hyv
@@ -371,7 +375,7 @@ theorem constantsAreBase_down (hCF : ConstantsAreBase K F) (φ : F →ₐ[K] F)
     rcases eq_or_ne a 0 with rfl | ha0
     · exact Or.inl (map_zero _)
     · refine Or.inr fun v => ?_
-      simp only [Finsupp.coe_zero, Pi.zero_apply, neg_zero]
+      simp only [Finsupp.coe_zero, Pi.zero_apply]
       exact (v.mem_iff_ord_nonneg ((map_ne_zero _).mpr ha0)).mp (v.algebraMap_mem' a)
 
 end ConstantsAreBaseDown
@@ -436,7 +440,7 @@ theorem coeff_E (f : ℂ⟦X⟧) (n : ℕ) : coeff n (E f) = (n : ℂ) * coeff n
     ring
 
 theorem E_mul (f g : ℂ⟦X⟧) : E (f * g) = E f * g + f * E g := by
-  simp only [E, Derivation.leibniz, smul_eq_mul]
+  simp only [E, Derivation.leibniz]
   ring
 
 theorem E_prod {ι : Type*} (s : Finset ι) (f M : ι → ℂ⟦X⟧)
@@ -516,7 +520,7 @@ theorem series_core {m : ℕ} (q : ℂ) (α : Fin m → ℂ) (A N : ℕ → ℂ)
   have hr0 : r ≠ 0 := by omega
   have := congrArg (coeff r) hNc
   rw [hNdef, coeff_mk, map_sub, map_add, map_sum, coeff_geomTail, coeff_geomTail] at this
-  simp only [coeff_geomTail, hr0, if_false, one_pow] at this
+  simp only [coeff_geomTail, hr0, if_false] at this
   rw [this]
   ring
 
@@ -585,7 +589,7 @@ theorem core (g q : ℕ) (A N : ℕ → ℕ) (hN0 : N 0 = 0) (L : ℤ[X])
   have hmk : PowerSeries.map (Int.castRingHom ℂ) (PowerSeries.mk fun n : ℕ => (A n : ℤ))
       = PowerSeries.mk fun n : ℕ => ((A n : ℕ) : ℂ) := by
     ext n
-    simp [PowerSeries.coeff_map]
+    simp
   have hZ : (1 - PowerSeries.X) * (1 - PowerSeries.C (q : ℂ) * PowerSeries.X) *
       PowerSeries.mk (fun n : ℕ => ((A n : ℕ) : ℂ))
         = ∏ i, (1 - PowerSeries.C (ρ i) * PowerSeries.X) := by

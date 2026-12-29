@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_isClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_place_range_stalk_eq
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem AlgebraicCurve.baseToFunctionField_apply_eq_algebraMap_stalk
     simp_rw [RingHom.algebraMap_toAlgebra]
     change _ = (C.presheaf.germ ⊤ x trivial ≫ C.presheaf.stalkSpecializes _).hom s
     rw [C.presheaf.germ_stalkSpecializes]
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   exact key _
 
 theorem solution

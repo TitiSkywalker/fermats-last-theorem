@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_contDiffOn_infty_of_differentiableOn_pi
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_contDiffOn_infty_of_differentiableOn_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGroupLaw_exists_ball_eq_localExp_comp_fderiv_of_map_add
 
 set_option autoImplicit false
@@ -99,8 +104,7 @@ theorem core {r ρ : ℝ} (hr : 0 < r) (hρ : 0 < ρ) (F : E → E → E)
     (A : E →L[ℂ] E) (hA : HasFDerivAt h A 0) :
     ∃ s' : ℝ, 0 < s' ∧ s' ≤ s ∧ ∀ v ∈ ball (0 : E) s', A v ∈ ball (0 : E) r ∧ h v = e (A v) := by
 
-  have hde' : HasFDerivAt e ((ContinuousLinearEquiv.refl ℂ E : E ≃L[ℂ] E) : E →L[ℂ] E) 0 := by
-    simpa using hde
+  have hde' : HasFDerivAt e ((ContinuousLinearEquiv.refl ℂ E : E ≃L[ℂ] E) : E →L[ℂ] E) 0 := hde
   set H := heC.toOpenPartialHomeomorph e hde' one_ne_zero with hHdef
   have hHcoe : (H : E → E) = e := rfl
   have h0s : (0 : E) ∈ H.source := heC.mem_toOpenPartialHomeomorph_source hde' one_ne_zero

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_exists_forall_mem_iff_single_sub_mul_mem_of_sum_mul_eq_one
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem solution
       fin_cases i
       · simp only [u, Fin.zero_eta, Matrix.cons_val_zero, Finset.sum_mul]
         exact Finset.sum_congr rfl fun k _ => by rw [mul_assoc]
-      · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+      · simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
         calc ∑ k ∈ t, m k 1 * (y k * v 1) = ∑ k ∈ t, x k * y k * v 1 :=
               Finset.sum_congr rfl fun k hk => by rw [(hm k hk).2, mul_assoc]
           _ = v 1 := by rw [← Finset.sum_mul, hsum, one_mul]

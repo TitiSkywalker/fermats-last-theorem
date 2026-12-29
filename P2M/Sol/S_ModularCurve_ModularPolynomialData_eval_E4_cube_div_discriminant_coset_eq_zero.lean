@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_smul_eq_zero
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_eq_mul_diagonal_mul_of_gcd_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_smul_eq_zero
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_eq_mul_diagonal_mul_of_gcd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_eval_E4_cube_div_discriminant_coset_eq_zero
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ theorem coe_upperTriangularGL_smul {a b d : ℕ} (ha : 0 < a) (hd : 0 < d) (had'
     have : (0 : ℝ) < a * d := mul_pos (by exact_mod_cast ha) (by exact_mod_cast hd)
     linarith
   rw [UpperHalfPlane.coe_smul_of_det_pos hdet]
-  simp [UpperHalfPlane.num, UpperHalfPlane.denom, ModularForm.val_upperTriangularGL]
+  simp [UpperHalfPlane.num, UpperHalfPlane.denom]
 
 end ModularCurve.CosetRootAux
 
@@ -66,7 +71,7 @@ theorem solution (N : ℕ) [NeZero N]
   rw [mem_primCosetReps hN] at habd
   obtain ⟨had, hbd, hgcd⟩ := habd
   have ha : 0 < a := Nat.pos_of_ne_zero (by rintro rfl; exact hN (by simpa using had.symm))
-  have hd : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; exact hN (by simpa using had.symm))
+  have hd : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; exact hN (had.symm))
   have had' : (a : ℝ) * d ≠ 0 := by exact_mod_cast (mul_pos ha hd).ne'
   obtain ⟨γ₁, γ₂, hM⟩ := Matrix.SpecialLinearGroup.exists_eq_mul_diagonal_mul_of_gcd_eq_one hN had hgcd
   set g : GL (Fin 2) ℝ := ModularForm.upperTriangularGL a b d had' with hg

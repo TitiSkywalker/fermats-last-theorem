@@ -1,15 +1,19 @@
-import Theorems.Thm_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
-import Mathlib.FieldTheory.Finite.GaloisField
-import P2M.Util
+module
+public import Theorems.Thm_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.FieldTheory.Finite.GaloisField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
 
 namespace SolW1
@@ -45,7 +49,7 @@ private lemma det_GL_two_surjective :
   have hmul : ∀ x y : F, !![x, 0; 0, 1] * !![y, 0; 0, 1] = !![x * y, 0; 0, 1] := by
     intro x y
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hone : (1 : Matrix (Fin 2) (Fin 2) F) = !![1, 0; 0, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp
@@ -408,7 +412,7 @@ theorem frobLin_det (hq2 : q ≠ 2) : LinearMap.det (frobLin q) = -1 := by
     simpa [map_ofNat] using this
   have hli : LinearIndependent (ZMod q) ![(1 : GaloisField q 2), α] := by
     rw [linearIndependent_fin2]
-    refine ⟨by simpa using hα0, fun a ha => ?_⟩
+    refine ⟨hα0, fun a ha => ?_⟩
     simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at ha
     have key : (-1 : GaloisField q 2) = 1 := by
       calc (-1 : GaloisField q 2) = -(a • α) := by rw [ha]
@@ -423,9 +427,9 @@ theorem frobLin_det (hq2 : q ≠ 2) : LinearMap.det (frobLin q) = -1 := by
   let b2 : Module.Basis (Fin 2) (ZMod q) (GaloisField q 2) :=
     basisOfLinearIndependentOfCardEqFinrank hli hcard
   have hb0 : b2 0 = 1 := by
-    simp [b2, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [b2]
   have hb1 : b2 1 = α := by
-    simp [b2, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [b2]
   rw [← LinearMap.det_toMatrix b2]
   have hf0 : frobLin q (b2 0) = b2 0 := by
     rw [hb0, frobLin_apply, one_pow]
@@ -446,7 +450,7 @@ theorem frobLin_det (hq2 : q ≠ 2) : LinearMap.det (frobLin q) = -1 := by
   have hmat : LinearMap.toMatrix b2 b2 (frobLin q) = !![1, 0; 0, -1] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.cons_val', Matrix.of_apply, Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.cons_val', Matrix.cons_val_fin_one] <;>
       first | exact e00 | exact e01 | exact e10 | exact e11
   rw [hmat, Matrix.det_fin_two_of]
   ring
@@ -454,7 +458,7 @@ theorem frobLin_det (hq2 : q ≠ 2) : LinearMap.det (frobLin q) = -1 := by
 theorem exists_norm_eq_neg_one :
     ∃ c : GaloisField q 2, Algebra.norm (ZMod q) c = -1 := by
   obtain ⟨c, hc⟩ := FiniteField.unitsMap_norm_surjective (ZMod q) (GaloisField q 2) (-1)
-  exact ⟨c, by simpa using congrArg Units.val hc⟩
+  exact ⟨c, congrArg Units.val hc⟩
 
 noncomputable def uConjLin (c : GaloisField q 2) :
     GaloisField q 2 →ₗ[ZMod q] GaloisField q 2 :=
@@ -556,7 +560,7 @@ private theorem exists_orderOf_eq_of_dvd {G : Type*} [Group G] [Finite G] [IsCyc
   obtain ⟨c, hc⟩ := hd
   have hc0 : c ≠ 0 := by
     rintro rfl
-    exact Nat.card_pos.ne' (by simpa using hc)
+    exact Nat.card_pos.ne' (hc)
   refine ⟨g ^ c, ?_⟩
   rw [orderOf_pow, orderOf_eq_card_of_forall_mem_zpowers hg, hc,
     Nat.gcd_eq_right ⟨d, mul_comm d c ▸ rfl⟩, Nat.mul_div_cancel _ (Nat.pos_of_ne_zero hc0)]
@@ -582,10 +586,10 @@ theorem neg_one_mem_normOne (hq2 : q ≠ 2) : (-1 : (GaloisField q 2)ˣ) ∈ nor
     apply hinj
     rw [← key, map_one]
 
-  simp only [normOne, MonoidHom.mem_ker]
+  simp only [normOne]
   ext
   simp only [Units.coe_map, Units.val_one]
-  simpa using hnorm
+  exact hnorm
 
 end NormOneCircle
 
@@ -611,9 +615,9 @@ theorem det_leftMulMatrix_normOne (ξ : normOne q) :
       ((ξ : (GaloisField q 2)ˣ) : GaloisField q 2)).det = 1 := by
   rw [← Algebra.norm_eq_matrix_det]
   have h := ξ.2
-  simp only [normOne, MonoidHom.mem_ker] at h
+  simp only [normOne] at h
   have h2 := congrArg Units.val h
-  simpa using h2
+  exact h2
 
 noncomputable def circleToSL : normOne q →* SL(2, ZMod q) where
   toFun ξ := ⟨Algebra.leftMulMatrix (stdBasis2 q)
@@ -840,7 +844,7 @@ theorem closure_pair_eq_dicyclic (hconj : b * a * b⁻¹ = a⁻¹)
   apply le_antisymm
   · rw [closure_le]
     rintro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with h | h
     · rw [h]
       exact ⟨1, Or.inl (zpow_one a).symm⟩
@@ -1015,7 +1019,7 @@ theorem diagT_neg_one : diagT (-1 : (ZMod q)ˣ) = -1 := by
   rw [inv_neg_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.one_fin_two]
+    simp
 
 def diagTHom : (ZMod q)ˣ →* SL(2, ZMod q) where
   toFun := diagT
@@ -1082,7 +1086,7 @@ theorem arm_of_pair {E : Type} [Group E] (π : E →* SL(2, ZMod q))
     ∃ n : ℕ, ¬ 2 ∣ n ∧ x ^ n = 1 := by
   have hsqz : b ^ 2 ∈ zpowers a := by
     rw [hsqt]
-    exact ⟨(t : ℤ), by simp [zpow_natCast]⟩
+    exact ⟨(t : ℤ), by simp⟩
   have hcardH : Nat.card (Subgroup.closure ({a, b} : Set (SL(2, ZMod q)))) = 2 * orderOf a := by
     rw [closure_pair_eq_dicyclic hconj hsqz]
     exact card_dicyclicSubgroup hconj hsqz hb

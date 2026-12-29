@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_forall_exists_comap_pullbackFst_eq_I_and_forall_exists_I_eq_comap_pullbackFst
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 theorem isPullback_comap {X Y : Scheme.{u}} (I : Y.IdealSheafData) (m : X ⟶ Y) :
     IsPullback ((I.comapIso m).hom ≫ pullback.snd m I.subschemeι) (I.comap m).subschemeι I.subschemeι m := by
   refine (IsPullback.of_iso_pullback ⟨?_⟩ (I.comapIso m) ?_ ?_).flip
-  · simp [pullback.condition]
+  · simp
   · simp
   · simp
 

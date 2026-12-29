@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
-import P2M.Sol.S_GaussProlongation_residue_mem_adjoin_residue_of_mem_adjoin_integers
+module
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+public import P2M.Sol.S_GaussProlongation_residue_mem_adjoin_residue_of_mem_adjoin_integers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve
 

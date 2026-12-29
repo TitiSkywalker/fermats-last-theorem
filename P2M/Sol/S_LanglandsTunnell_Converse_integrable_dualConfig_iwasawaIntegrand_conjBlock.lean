@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integrable_dualConfig_iwasawaIntegrand_conjBlock
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -81,7 +86,7 @@ end Profile
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
   rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
+  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_im]
   rw [this, Real.exp_zero]
 
 theorem continuous_psi : Continuous ArchR.psi := by
@@ -161,7 +166,7 @@ local notation "νY" => Measure.prod (volume : Measure ℝ) (Measure.restrict (v
 theorem ae_ne_zero' : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
   have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
   filter_upwards [this] with x hx
-  simpa using hx
+  exact hx
 
 theorem ae_goodY : ∀ᵐ y : ℝ × ℝ ∂νY, y.1 ≠ 0 ∧ 0 < y.2 :=
   ((Measure.quasiMeasurePreserving_fst).ae ae_ne_zero').and
@@ -440,7 +445,7 @@ theorem solution
         Real.rpow_add hy₂, Real.rpow_natCast, Real.rpow_neg hy₂.le]
     have eYZr : ((|y₁| * y₂) ^ r)⁻¹ = (|y₁| ^ r)⁻¹ * (y₂ ^ r)⁻¹ := by
       rw [Real.mul_rpow hY.le hy₂.le, mul_inv]
-    simp only [hM, hZS, hZT, hK₁, hK₂, eY, eZ3, eZ1, eZ2, eYZr]
+    simp only [hM, hZS, hZT, hK₂, eY, eZ3, eZ1, eZ2, eYZr]
     field_simp
     ring
 
@@ -448,4 +453,4 @@ theorem solution
       ((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Set.Ioi 0)))) :=
     DualRB3a.integrable_of_dilate _ Φ hmΦ.aestronglyMeasurable (fun z => z.1)
       (DualRB3a.ae_goodY.mono fun z hz => hz.1) hG
-  simpa only [hΦ] using hΦi
+  simpa only using hΦi

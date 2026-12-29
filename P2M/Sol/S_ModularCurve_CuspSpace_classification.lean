@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CuspSpace
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_CuspSpace_exists_normalForm
-import Theorems.Thm_ModularCurve_CuspSpace_normalFormCriterion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CuspSpace
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_CuspSpace_exists_normalForm
+public import Theorems.Thm_ModularCurve_CuspSpace_normalFormCriterion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CuspSpace_classification
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ lemma exists_dvd_sub_and_isCoprime {M : ℤ} (hM : M ≠ 0) {s₀ : ℤ} (hs₀ 
       exact h2
     rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at h1
     have h4 : (m : ℤ) ∣ ((S : ZMod (m * e)).val : ℤ) - s₀ := by
-      simpa [neg_sub] using dvd_neg.mpr h1
+      simpa using dvd_neg.mpr h1
     exact Int.natAbs_dvd.mp h4
   ·
     have h3 : Nat.Coprime (S : ZMod (m * e)).val (m * e) := ZMod.val_coe_unit_coprime S
@@ -93,7 +98,7 @@ lemma exists_intCast_eq_unit {d : ℕ} (hd0 : d ≠ 0)
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mpr hs_mod
   rw [← h1]
   push_cast
-  simp [ZMod.natCast_val, ZMod.cast_id]
+  simp [ZMod.cast_id]
 
 noncomputable def fiberToUnits (hN : N ≠ 0) {d : ℕ}
     (x : {x : CuspSpace N // cuspDenom N x = d}) : (ZMod (Nat.gcd d (N / d)))ˣ :=

@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_GPoint_leg_eq_and_eq_map_pt_of_map_eq_mk
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_mem_range_binaryFormRepSL_T_zpow_sub_one_of_prime_smul_mem
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ noncomputable def expo (j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 (n - j) 
 theorem expo_injOn : Set.InjOn (expo n) (Finset.range (n + 1) : Set ℕ) := by
   intro i _ j _ h
   have := congrArg (fun d : Fin 2 →₀ ℕ => d 1) h
-  simpa [expo, Finsupp.single_apply] using this
+  simpa [expo] using this
 
 theorem degree_eq_iff (d : Fin 2 →₀ ℕ) : d.degree = n ↔ ∃ j ∈ Finset.range (n + 1), expo n j = d := by
   rw [Finsupp.degree_eq_sum, Fin.sum_univ_two]
@@ -38,10 +44,10 @@ theorem degree_eq_iff (d : Fin 2 →₀ ℕ) : d.degree = n ↔ ∃ j ∈ Finset
   · intro h
     refine ⟨d 1, Finset.mem_range.mpr (by omega), ?_⟩
     ext i
-    fin_cases i <;> simp [expo, Finsupp.single_apply] <;> omega
+    fin_cases i <;> simp [expo] <;> omega
   · rintro ⟨j, hj, rfl⟩
     rw [Finset.mem_range] at hj
-    simp [expo, Finsupp.single_apply]
+    simp [expo]
     omega
 
 theorem eq_sum_range {P : MvPolynomial (Fin 2) R} (hP : P ∈ BinaryForm R n) :
@@ -63,7 +69,7 @@ theorem dehom_monomial (j : ℕ) (c : R) :
     dehom (MvPolynomial.monomial (expo n j) c) = Polynomial.C c * Polynomial.X ^ j := by
   rw [expo, MvPolynomial.monomial_eq, Finsupp.prod_add_index' (by simp) (by simp [pow_add]),
     Finsupp.prod_single_index (by simp), Finsupp.prod_single_index (by simp)]
-  simp [dehom, Polynomial.C_mul']
+  simp [dehom]
 
 theorem dehom_eq_sum {P : MvPolynomial (Fin 2) R} (hP : P ∈ BinaryForm R n) :
     dehom P = ∑ j ∈ Finset.range (n + 1), Polynomial.C (MvPolynomial.coeff (expo n j) P) * Polynomial.X ^ j := by
@@ -96,7 +102,7 @@ theorem dehom_binarySubst_T_zpow (h : ℤ) (P : MvPolynomial (Fin 2) R) :
     rw [AlgHom.comp_apply, AlgHom.comp_apply, binarySubst_X, ModularGroup.coe_T_zpow]
     fin_cases i <;> simp [dehom, Fin.sum_univ_two, add_comm]
   have := congrArg (fun φ => φ P) key
-  simpa [Polynomial.aeval_X, Polynomial.comp_eq_aeval] using this
+  simpa [Polynomial.comp_eq_aeval] using this
 
 end UnipotentFixedAux
 
@@ -279,7 +285,7 @@ theorem SolMain.G2 (n : ℕ) {p : ℕ} (hp : p.Prime) (hn : n < p)
       | (simp only [SetLike.val_smul, Submodule.coe_smul, zsmul_eq_mul, MvPolynomial.smul_eq_C_mul]; simp)
       | simp [MvPolynomial.smul_eq_C_mul, zsmul_eq_mul]
   have hdC : dehom (MvPolynomial.C (p : ℤ) : MvPolynomial (Fin 2) ℤ) = Polynomial.C (p : ℤ) := by
-    simp [dehom]
+    simp
   have he : delta h (dehom (u : MvPolynomial (Fin 2) ℤ)) = Polynomial.C (p : ℤ) * dehom (v : MvPolynomial (Fin 2) ℤ) := by
     rw [← dehom_sub_eq_delta, hu, hcoe, map_mul, hdC]
   obtain ⟨U, hU, hdU⟩ := exists_delta_eq_of_prime_mul h n hp hn hph _ _ (natDegree_dehom_le v.2) (natDegree_dehom_le u.2) he

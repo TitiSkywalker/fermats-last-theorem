@@ -1,21 +1,23 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Theorems.Thm_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaH
-import Theorems.Thm_CohCarrier_cornerSubmodule_sigmaCorner_gammaH_eq_map_iDegL_one_of_isUnit_index
-import Theorems.Thm_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaZero_auxLevel
-import Theorems.Thm_CohCarrier_finrank_cornerSubmodule_sigmaCorner_gammaZero_auxLevel_le_two_mul
-import Theorems.Thm_CohCarrier_cornerSubmodule_sigmaCorner_gammaZero_auxLevel_eq_iDegL_sup_iDegL
-import Theorems.Thm_CohCarrier_exists_hdata_corner_of_subfamily_corner_top
-import Theorems.Thm_CohCarrier_finrank_cornerSubmodule_H1_eq_two_mul_of_not_isEisenstein
-import Theorems.Thm_CohCarrier_opFamily_comm
-import Theorems.Thm_ResidualGaloisRep_exists_prime_modEq_one_isFrobeniusAt_eval_charpoly_ne_zero_of_isAbsolutelyIrreducible
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Theorems.Thm_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaH
+public import Theorems.Thm_CohCarrier_cornerSubmodule_sigmaCorner_gammaH_eq_map_iDegL_one_of_isUnit_index
+public import Theorems.Thm_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaZero_auxLevel
+public import Theorems.Thm_CohCarrier_finrank_cornerSubmodule_sigmaCorner_gammaZero_auxLevel_le_two_mul
+public import Theorems.Thm_CohCarrier_cornerSubmodule_sigmaCorner_gammaZero_auxLevel_eq_iDegL_sup_iDegL
+public import Theorems.Thm_CohCarrier_exists_hdata_corner_of_subfamily_corner_top
+public import Theorems.Thm_CohCarrier_finrank_cornerSubmodule_H1_eq_two_mul_of_not_isEisenstein
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_torsionBySet_ne_bot_and_finrank_sigmaCornerSubmodule_auxLevel_eq_mul
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion
@@ -107,7 +109,7 @@ theorem finrank_torsionBySet_ker_eq_of_equivariant {𝒪 : Type} [CommRing 𝒪]
       Module.finrank 𝒪 ↥((torsionBySet R' V' ↑(RingHom.ker (π.comp e.symm.toAlgHom))).restrictScalars 𝒪) := by
   refine (LinearEquiv.finrank_eq ((φ.submoduleMap _).trans (LinearEquiv.ofEq _ _ ?_))).symm
   ext v
-  simp only [Submodule.mem_map, Submodule.restrictScalars_mem, LinearEquiv.coe_coe]
+  simp only [Submodule.mem_map, Submodule.restrictScalars_mem]
   constructor
   · rintro ⟨a, ha, rfl⟩
     exact (mem_torsionBySet_ker_iff_of_equivariant e φ hφ π a).2 ha
@@ -123,14 +125,14 @@ theorem finrank_torsionBySet_prod {𝒪 : Type} [CommRing 𝒪] [StrongRankCondi
       2 * Module.finrank 𝒪 ↥((torsionBySet R V s).restrictScalars 𝒪) := by
   have h1 : ∀ v : ↥((torsionBySet R (V × V) s).restrictScalars 𝒪), (v : V × V).1 ∈ (torsionBySet R V s).restrictScalars 𝒪 :=
     fun v => (mem_torsionBySet_iff _ _).2 fun a => by
-      have := congrArg Prod.fst ((mem_torsionBySet_iff _ _).1 v.2 a); simpa using this
+      have := congrArg Prod.fst ((mem_torsionBySet_iff _ _).1 v.2 a); exact this
   have h2 : ∀ v : ↥((torsionBySet R (V × V) s).restrictScalars 𝒪), (v : V × V).2 ∈ (torsionBySet R V s).restrictScalars 𝒪 :=
     fun v => (mem_torsionBySet_iff _ _).2 fun a => by
-      have := congrArg Prod.snd ((mem_torsionBySet_iff _ _).1 v.2 a); simpa using this
+      have := congrArg Prod.snd ((mem_torsionBySet_iff _ _).1 v.2 a); exact this
   have h3 : ∀ ab : ↥((torsionBySet R V s).restrictScalars 𝒪) × ↥((torsionBySet R V s).restrictScalars 𝒪),
       ((ab.1 : V), (ab.2 : V)) ∈ (torsionBySet R (V × V) s).restrictScalars 𝒪 :=
     fun ab => (mem_torsionBySet_iff _ _).2 fun a =>
-      Prod.ext (by simpa using (mem_torsionBySet_iff _ _).1 ab.1.2 a) (by simpa using (mem_torsionBySet_iff _ _).1 ab.2.2 a)
+      Prod.ext ((mem_torsionBySet_iff _ _).1 ab.1.2 a) ((mem_torsionBySet_iff _ _).1 ab.2.2 a)
   let ψ : ↥((torsionBySet R (V × V) s).restrictScalars 𝒪) ≃ₗ[𝒪]
       ↥((torsionBySet R V s).restrictScalars 𝒪) × ↥((torsionBySet R V s).restrictScalars 𝒪) :=
     { toFun := fun v => (⟨(v : V × V).1, h1 v⟩, ⟨(v : V × V).2, h2 v⟩)

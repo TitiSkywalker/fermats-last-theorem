@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_stableT
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_stableT
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_heckeTLinH_eq_qCoeff_mul_add_pow_mul_qCoeff_diamondLinH
 
 set_option autoImplicit false
@@ -126,7 +131,7 @@ theorem periodic_smul {G : ℍ → ℂ} (hG : Periodic (G ∘ ofComplex) 1) (c :
     Periodic ((c • G) ∘ ofComplex) 1 := by
   intro w
   have h2 := hG w
-  simp only [comp_apply, Pi.smul_apply, smul_eq_mul] at h2 ⊢
+  simp only [comp_apply, Pi.smul_apply] at h2 ⊢
   rw [h2]
 
 variable (F : CuspForm (ΓHℝ M, H) k)

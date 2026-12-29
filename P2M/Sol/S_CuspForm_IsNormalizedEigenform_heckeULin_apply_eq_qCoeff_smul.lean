@@ -1,7 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_heckeULin_apply_eq_qCoeff_smul
 
 open ModularForm Complex
@@ -25,7 +29,7 @@ lemma qParam_heckeMatrix_pow {p : ℕ} (hp : p ≠ 0) (j : ℕ) (τ : ℍ) (m : 
     𝕢 1 ((heckeMatrix p j • τ : ℍ) : ℂ) ^ m
       = cexp (2 * Real.pi * I * τ * m / p) * (cexp (2 * Real.pi * I / p) ^ m) ^ j := by
   rw [coe_heckeMatrix_smul hp j τ]
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, div_one]
   rw [← Complex.exp_nat_mul, ← pow_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
   congr 1
   push_cast

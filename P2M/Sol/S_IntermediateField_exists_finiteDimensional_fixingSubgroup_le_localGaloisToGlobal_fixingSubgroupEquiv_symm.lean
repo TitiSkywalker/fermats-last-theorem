@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
+public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_padicEmbedding_image
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_finiteDimensional_fixingSubgroup_le_localGaloisToGlobal_fixingSubgroupEquiv_symm
 
 set_option autoImplicit false

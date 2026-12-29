@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_map_eq_and_exists_isIso_of_pullback_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_isProrepresentedBy_deformations_of_forall_bijective_algHom
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -787,7 +792,7 @@ theorem main :
     obtain ⟨o, rfl⟩ := IsLocalRing.residue_surjective x
     refine ⟨algebraMap O R o, ?_⟩
     have := congrArg (fun g => g o) hresR
-    simpa using this
+    exact this
   have hkerR : RingHom.ker resR = maximalIdeal R :=
     IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective resR hsR)
   have hker : maximalIdeal R ≤ RingHom.ker resR := hkerR.ge

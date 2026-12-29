@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularCurve_relrank_adjoin_qExpansion_div_le_relIndex
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_relrank_adjoin_qExpansion_div_le_relIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.relrank_adjoin_qExpansion_div_le_relIndex
     (Γ Γ' : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) (hle : Γ' ≤ Γ)

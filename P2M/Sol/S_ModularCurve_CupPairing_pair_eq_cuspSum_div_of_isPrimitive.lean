@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CupPairing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CupPairing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
 
 set_option autoImplicit false
@@ -19,19 +25,19 @@ open ModularCurve.PDPairing
 theorem S_sq : ModularGroup.S * ModularGroup.S = (-1 : SL(2, ℤ)) := by
   apply Subtype.ext
   rw [Matrix.SpecialLinearGroup.coe_mul]
-  simpa using ModularGroup.S_mul_S_eq
+  exact ModularGroup.S_mul_S_eq
 
 theorem S_pow_four : ModularGroup.S ^ 4 = (1 : SL(2, ℤ)) := by
   rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, sq ModularGroup.S, S_sq, neg_one_sq]
 
 theorem ST_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = (-1 : SL(2, ℤ)) := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_pow, Matrix.SpecialLinearGroup.coe_mul,
+  simp only [Matrix.SpecialLinearGroup.coe_mul,
     ModularGroup.coe_S, ModularGroup.coe_T, Matrix.SpecialLinearGroup.coe_neg,
     Matrix.SpecialLinearGroup.coe_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [pow_succ, Matrix.one_fin_two]
+    simp [pow_succ]
 
 theorem ST_pow_six : (ModularGroup.S * ModularGroup.T) ^ 6 = (1 : SL(2, ℤ)) := by
   rw [show (6 : ℕ) = 3 * 2 from rfl, pow_mul, ST_pow_three, neg_one_sq]

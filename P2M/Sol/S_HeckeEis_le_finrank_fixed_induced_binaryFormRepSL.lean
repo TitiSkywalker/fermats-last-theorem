@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Theorems.Thm_HeckeEis_binaryFormRepSL_neg_one_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_le_finrank_fixed_induced_binaryFormRepSL
 
 set_option autoImplicit false
@@ -160,7 +165,7 @@ theorem card_fiber {p : ℕ} (hp : p.Prime) (hσ : σ ^ p = 1) {r : X} (hr : r �
     have : j - i = 0 := Nat.eq_zero_of_dvd_of_lt hdvd (by omega)
     omega
   intro i hi j hj e
-  simp only [Finset.coe_range, Set.mem_Iio] at hi hj
+  simp only [Finset.coe_range] at hi hj
   rcases le_total i j with h | h
   · exact aux i j h hj e
   · exact (aux j i h hi e.symm).symm
@@ -335,7 +340,7 @@ theorem neg_one_smul_coset (x : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N) : (-
     rw [MulAction.Quotient.smul_mk, smul_eq_mul, neg_one_mul, ← mul_neg_one]
     apply QuotientGroup.mk_mul_of_mem
     rw [CongruenceSubgroup.Gamma0_mem]
-    simp [Matrix.SpecialLinearGroup.coe_neg]
+    simp
 
 theorem toPerm_coset_pow_eq_one {g : SL(2, ℤ)} {p : ℕ} (hg : g ^ p = -1) :
     (MulAction.toPerm g : Equiv.Perm (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)) ^ p = 1 := by
@@ -346,12 +351,12 @@ theorem toPerm_coset_pow_eq_one {g : SL(2, ℤ)} {p : ℕ} (hg : g ^ p = -1) :
 
 theorem S_sq : ModularGroup.S ^ 2 = -1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_S, pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem ST_cube : (ModularGroup.S * ModularGroup.T) ^ 3 = -1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.coe_S, ModularGroup.coe_T, pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [ModularGroup.coe_S, pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem binaryFormRepSL_pow_eq_one (n : ℕ) (hn : Even n) {g : SL(2, ℤ)} {p : ℕ} (hg : g ^ p = -1) :
     (binaryFormRepSL ℂ n g) ^ p = 1 := by
@@ -370,7 +375,7 @@ theorem xPow_ne_zero (n : ℕ) : xPow n ≠ 0 := by
 theorem binaryFormRepSL_T_xPow (n : ℕ) : binaryFormRepSL ℂ n ModularGroup.T (xPow n) = xPow n := by
   apply Subtype.ext
   rw [binaryFormRepSL_apply_coe]
-  simp [xPow, map_pow, binarySubst_X, ModularGroup.coe_T, Fin.sum_univ_two]
+  simp [xPow, map_pow, binarySubst_X, Fin.sum_univ_two]
 
 end Concrete
 

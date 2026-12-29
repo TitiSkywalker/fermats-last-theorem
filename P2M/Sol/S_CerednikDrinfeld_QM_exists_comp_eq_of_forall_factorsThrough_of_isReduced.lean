@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
 
 set_option autoImplicit false
@@ -39,5 +45,5 @@ theorem solution
     rw [← Scheme.IdealSheafData.map_bot φ, Scheme.IdealSheafData.le_map_iff_comap_le, le_bot_iff,
       ← Scheme.IdealSheafData.support_eq_top_iff, ← SetLike.coe_set_eq,
       Scheme.IdealSheafData.support_comap]
-    simpa using hall
+    exact hall
   exact ⟨IsClosedImmersion.lift i φ key, IsClosedImmersion.lift_fac i φ key⟩

@@ -1,19 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp
-import Theorems.Thm_Complex_integral_mul_logDeriv_mul_dbar_eq_neg_pi_mul_finsum
-import Theorems.Thm_FLT_Gamma0FundamentalSet_tendsto_integral_mul_smoothedFundamental
-import Theorems.Thm_ModularCurve_exists_mem_periodLattice_tendsto_windingPairing_smoothedFundamental
-import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
-import Theorems.Thm_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
-import Theorems.Thm_ModularCurve_meromorphicOrderAt_smul_eq_and_card_stabilizer_dvd_of_multiplier_eq_exp
-import Theorems.Thm_ModularCurve_sum_meromorphicOrderAt_div_card_stabilizer_eq_zero_of_multiplier_eq_exp
-import Theorems.Thm_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_ModularCurve_exists_invariant_untwist_of_multiplier_eq_exp
+public import Theorems.Thm_Complex_integral_mul_logDeriv_mul_dbar_eq_neg_pi_mul_finsum
+public import Theorems.Thm_FLT_Gamma0FundamentalSet_tendsto_integral_mul_smoothedFundamental
+public import Theorems.Thm_ModularCurve_exists_mem_periodLattice_tendsto_windingPairing_smoothedFundamental
+public import Theorems.Thm_ModularCurve_sum_meromorphicOrderAt_div_card_stabilizer_eq_zero_of_multiplier_eq_exp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_periodLattice_sum_periodAlong_add_petersson_eq_of_multiplier_eq_exp
 attribute [-instance] FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -62,7 +62,7 @@ theorem periodAlong_eq_sub (f : CuspForm (Γ₀ N) 2)
   set G : ℝ → ℂ := fun t => P (ModularCurve.segmentPath τ₀ τ₁ t) with hG
   have hGF : ∀ t, G t = (P ∘ ofComplex) (ModularCurve.segmentPoint τ₀ τ₁ t) := by
     intro t
-    simp only [hG, Function.comp]
+    simp only [hG]
     congr 1
     rw [← ModularCurve.coe_segmentPath, ofComplex_apply]
   have hG0 : G 0 = P τ₀ := by
@@ -208,7 +208,7 @@ theorem fderiv_Eg_mul_conj_apply (g k : CuspForm (Γ₀ N) 2) {z : ℂ} (hz : 0 
     fderiv ℝ (fun w => Eg N g w * conj (kC N k w)) z v =
       Eg N g z * conj (deriv (kC N k) z * v) + conj (kC N k z) * (kC N g z * v) := by
   rw [(hasFDerivAt_Eg_mul_conj N g k hz).fderiv]
-  simp [smul_eq_mul]
+  simp
 
 theorem integral_Eg_mul_conj_mul_del (g k : CuspForm (Γ₀ N) 2) (ψ : ℂ → ℂ) (hψ : ContDiff ℝ 1 ψ)
     (hψs : HasCompactSupport ψ) (hψV : tsupport ψ ⊆ 𝕌) :

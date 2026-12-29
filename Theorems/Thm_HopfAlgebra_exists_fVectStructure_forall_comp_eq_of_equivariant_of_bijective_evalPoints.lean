@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_FVectStructure
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_fVectStructure_forall_comp_eq_of_equivariant_of_bijective_evalPoints
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_fVectStructure_forall_comp_eq_of_equivariant_of_bijective_evalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped TensorProduct

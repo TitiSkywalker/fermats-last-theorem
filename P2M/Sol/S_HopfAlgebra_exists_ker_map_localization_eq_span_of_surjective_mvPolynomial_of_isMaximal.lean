@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_pi_mvPolynomial_quotient_span_pow_of_isAlgClosed
-import Theorems.Thm_Algebra_exists_ker_map_localization_eq_span_of_surjective_of_exists_square_presentation_of_surjective_algebraMap_residueField
-import Theorems.Thm_Ideal_exists_map_localization_eq_span_of_baseChange_mvPolynomial
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_algEquiv_pi_mvPolynomial_quotient_span_pow_of_isAlgClosed
+public import Theorems.Thm_Algebra_exists_ker_map_localization_eq_span_of_surjective_of_exists_square_presentation_of_surjective_algebraMap_residueField
+public import Theorems.Thm_Ideal_exists_map_localization_eq_span_of_baseChange_mvPolynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_ker_map_localization_eq_span_of_surjective_mvPolynomial_of_isMaximal
 attribute [-instance] HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient HopfAlgebra.IsHopfTower.refl HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfIdealQuotient.comul_mk HopfAlgebra.antipodeAlgHom_apply HopfAlgebra.quotientFactorBialgHom_apply_mk HopfAlgebra.quotientBialgHom_apply HopfAlgebra.quotientLiftPoint_mk HopfAlgebra.convCompMonoidHom_apply HopfAlgebra.HopfIdealQuotient.antipode_mk HopfAlgebra.HopfIdealQuotient.counit_mk HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
@@ -11,6 +16,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 universe u v
 
@@ -85,7 +91,7 @@ theorem solution
     refine Algebra.IsIntegral.of_surjective θ ?_
     intro g
     induction g using MvPolynomial.induction_on with
-    | C c => exact ⟨(1 : P) ⊗ₜ[k] c, by simp [θ, Algebra.ofId_apply]; rfl⟩
+    | C c => exact ⟨(1 : P) ⊗ₜ[k] c, by simp [θ]; rfl⟩
     | add f g hf hg =>
       obtain ⟨x, rfl⟩ := hf; obtain ⟨y, rfl⟩ := hg; exact ⟨x + y, map_add _ _ _⟩
     | mul_X f i hf =>
@@ -93,7 +99,7 @@ theorem solution
       refine ⟨x * ((MvPolynomial.X i : P) ⊗ₜ[k] (1 : kb)), ?_⟩
       rw [map_mul]
       congr 1
-      simp [θ, Algebra.ofId_apply, hιalg, ι]
+      simp [θ, hιalg, ι]
       exact MvPolynomial.map_X _ i
   obtain ⟨𝔫', h𝔫'max, hcomap⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := Pb) 𝔫 (by
     have : RingHom.ker (algebraMap P Pb) = ⊥ := by

@@ -1,18 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_ModPFormFn
-import Definitions.Def_SwdAlgebra
-import Theorems.Thm_ModularCurve_exists_coe_eq_thetaL_jqModC_zpow_and_stackOrd_eq
-import Theorems.Thm_ModularCurve_qP_mul_thetaL_jqModC_zpow_mul_eq
-import Theorems.Thm_ModularCurve_thetaL_div_thetaL_jqModC_mem_modularFunctionFieldC
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_jGeomGen_sub_mul_div_mem_and_evalAt_eq_of_coe_eq_thetaL_div
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_inv
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_SwdAlgebra
+public import Theorems.Thm_ModularCurve_exists_coe_eq_thetaL_jqModC_zpow_and_stackOrd_eq
+public import Theorems.Thm_ModularCurve_qP_mul_thetaL_jqModC_zpow_mul_eq
+public import Theorems.Thm_ModularCurve_thetaL_div_thetaL_jqModC_mem_modularFunctionFieldC
+public import Theorems.Thm_ModularCurve_jGeomGen_sub_mul_div_mem_and_evalAt_eq_of_coe_eq_thetaL_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_stackOrd_qP_mul_thetaL_jqModC_zpow_eq_zero_of_mem_ssPlaces
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero
@@ -309,8 +309,7 @@ theorem natCast_two_pow_mul_three_pow_ne_zero (hp5 : 5 ≤ p) (a b : ℕ) : ((2 
   · have := Nat.le_of_dvd (by norm_num) (hp.out.dvd_of_dvd_pow h2); omega
   · have := Nat.le_of_dvd (by norm_num) (hp.out.dvd_of_dvd_pow h3); omega
 
-theorem two_ne_zero' (hp5 : 5 ≤ p) : (2 : K) ≠ 0 := by
-  simpa using natCast_two_pow_mul_three_pow_ne_zero p K hp5 1 0
+theorem two_ne_zero' (hp5 : 5 ≤ p) : (2 : K) ≠ 0 := natCast_two_pow_mul_three_pow_ne_zero p K hp5 1 0
 theorem twelve_ne_zero (hp5 : 5 ≤ p) : (12 : K) ≠ 0 := by
   have := natCast_two_pow_mul_three_pow_ne_zero p K hp5 2 1; norm_num at this; exact this
 theorem twentyfour_ne_zero (hp5 : 5 ≤ p) : (24 : K) ≠ 0 := by

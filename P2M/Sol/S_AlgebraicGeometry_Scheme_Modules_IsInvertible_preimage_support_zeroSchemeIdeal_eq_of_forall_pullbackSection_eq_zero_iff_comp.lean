@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_preimage_support_zeroSchemeIdeal_eq_of_forall_pullbackSection_eq_zero_iff_comp
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem solution
   have key : T.base ⁻¹' ((Scheme.Modules.zeroSchemeIdeal s).support : Set X) ∩ closedPoints X =
       ((Scheme.Modules.zeroSchemeIdeal s).support : Set X) ∩ closedPoints X := by
     ext p
-    simp only [Set.mem_inter_iff, Set.mem_preimage, mem_closedPoints_iff, SetLike.mem_coe]
+    simp only [Set.mem_inter_iff, Set.mem_preimage, mem_closedPoints_iff]
     constructor
     · rintro ⟨hp, hpc⟩; exact ⟨(hpt p hpc).mpr hp, hpc⟩
     · rintro ⟨hp, hpc⟩; exact ⟨(hpt p hpc).mp hp, hpc⟩

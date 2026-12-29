@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_exists_ternary_isotropic_of_sq_eq_smul_of_anticommute
 
 open Filter Topology
@@ -24,12 +30,12 @@ def qconj (w : Fin 4 → ℤ) : Fin 4 → ℤ := ![w 0, -w 1, -w 2, -w 3]
 theorem qmap_sub (w w' : Fin 4 → ℤ) : qmap i j (w - w') = qmap i j w - qmap i j w' := by
   ext P
   simp only [qmap, Pi.sub_apply, AddMonoidHom.add_apply, AddMonoidHom.sub_apply,
-    AddMonoidHom.zsmul_apply, AddMonoidHom.id_apply, AddMonoidHom.comp_apply]
+    AddMonoidHom.zsmul_apply, AddMonoidHom.comp_apply]
   module
 
 theorem qmap_smul (c : ℤ) (w : Fin 4 → ℤ) : qmap i j (c • w) = c • qmap i j w := by
   ext P
-  simp only [qmap, Pi.smul_apply, smul_eq_mul, AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply,
+  simp only [qmap, Pi.smul_apply, AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply,
     AddMonoidHom.id_apply, AddMonoidHom.comp_apply]
   module
 
@@ -41,7 +47,7 @@ theorem qmap_qconj_qmap (hi : ∀ a, i (i a) = u • a) (hj : ∀ a, j (j a) = v
   have hji : ∀ a, j (i a) = -(i (j a)) := fun a => by rw [hij, neg_neg]
   simp only [qmap, qconj, qnorm, AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply,
     AddMonoidHom.comp_apply, AddMonoidHom.id_apply, map_add, map_zsmul, map_neg, hi, hj, hji,
-    smul_neg, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   module
 
 theorem qnorm_smul_eq_zero (hi : ∀ a, i (i a) = u • a) (hj : ∀ a, j (j a) = v • a)
@@ -122,7 +128,7 @@ theorem exists_primitive_pow_dvd_qnorm (hi : ∀ a, i (i a) = u • a) (hj : ∀
   let f : box → T := fun w => ⟨qmap i j (toVec w) P₀, hmemT _⟩
   have hTne : Nonempty T := ⟨f fun _ => ⟨0, pow_pos hℓpos n⟩⟩
   have hcard_box : Fintype.card box = ℓ ^ (4 * n) := by
-    simp [box, Fintype.card_fin, pow_mul]
+    simp [box, Fintype.card_fin]
     ring
   have hmul : Fintype.card T * ℓ ^ (2 * n) ≤ Fintype.card box := by
     rw [hcard_box, Fintype.card_coe]
@@ -157,7 +163,7 @@ theorem exists_primitive_pow_dvd_qnorm (hi : ∀ a, i (i a) = u • a) (hj : ∀
       have hdvd : ((ℓ ^ s₀ : ℕ) : ℤ) ∣ ((w t : ℕ) : ℤ) - ((w' t : ℕ) : ℤ) := by
         have := dvd_sub h1 h2
         push_cast at this ⊢
-        simpa [toVec] using this
+        simpa using this
       exact eq_of_div_eq_of_dvd_sub hq hdvd
     have hle : F₀.card ≤ Fintype.card (Fin 4 → Fin (ℓ ^ (n - s₀))) := by
       rw [← Finset.card_univ]
@@ -357,7 +363,7 @@ theorem solution {A : Type*} [AddCommGroup A] (ℓ : ℕ) [Fact ℓ.Prime] (hA :
       intro t
       fin_cases t
       exacts [h.1, h.2.1, h.2.2.1, h.2.2.2]
-    have hb0 : b t₀ = 0 := Subtype.ext (by simpa using hall t₀)
+    have hb0 : b t₀ = 0 := Subtype.ext (hall t₀)
     have := ht₀
     rw [hb0, norm_zero] at this
     exact zero_ne_one this

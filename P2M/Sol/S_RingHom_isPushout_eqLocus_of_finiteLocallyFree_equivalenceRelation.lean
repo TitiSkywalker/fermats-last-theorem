@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
 
 set_option autoImplicit false
@@ -80,7 +86,7 @@ theorem isPushout_shear : IsPushout (ofHom s) (ofHom s) (ofHom inl) (ofHom c) :=
   have cond : ∀ sq : Limits.PushoutCocone (ofHom s) (ofHom s),
       sq.inl.hom.comp s = sq.inr.hom.comp s := fun sq => by
     have := congrArg CommRingCat.Hom.hom sq.condition
-    simpa using this
+    exact this
   let v' : ∀ sq : Limits.PushoutCocone (ofHom s) (ofHom s), B →+* sq.pt := fun sq =>
     (exists_shear hequiv sq.inl.hom sq.inr.hom (cond sq)).choose
   have hv'₁ : ∀ sq : Limits.PushoutCocone (ofHom s) (ofHom s),
@@ -92,7 +98,7 @@ theorem isPushout_shear : IsPushout (ofHom s) (ofHom s) (ofHom inl) (ofHom c) :=
   have hdesc : ∀ sq : Limits.PushoutCocone (ofHom s) (ofHom s),
       ofHom t ≫ sq.inl = ofHom s ≫ ofHom (v' sq) := fun sq => by
     ext a
-    simpa using (RingHom.congr_fun (hv'₁ sq) a).symm
+    exact (RingHom.congr_fun (hv'₁ sq) a).symm
   refine IsPushout.of_isColimit' ⟨by rw [← ofHom_comp, ← ofHom_comp, hcs]⟩ ?_
   refine Limits.PushoutCocone.IsColimit.mk _ (fun sq => hP.desc sq.inl (ofHom (v' sq)) (hdesc sq))
     (fun sq => hP.inl_desc _ _ _) (fun sq => ?_) (fun sq m hm₁ hm₂ => ?_)
@@ -163,7 +169,7 @@ theorem isPushout_P₁ :
 theorem inl₁_comp_t : (inl₁ t).comp t = (inr₁ t).comp (algebraMap A B) := by
   have := (isPushout_P₁ t).w
   have := congrArg CommRingCat.Hom.hom this
-  simpa using this
+  exact this
 
 theorem isPushout_P₂ :
     IsPushout (CommRingCat.ofHom (algebraMap A B)) (CommRingCat.ofHom (algebraMap A B))
@@ -302,7 +308,7 @@ theorem rankAtStalk_eq_rankAtStalk_of_isLocalRing [IsLocalRing C] (p q : PrimeSp
   have hst : (PrimeSpectrum.comap (algebraMap A B)) ⁻¹' (f ⁻¹' {f p}) =
       (PrimeSpectrum.comap t) ⁻¹' (f ⁻¹' {f p}) := by
     ext 𝔯
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, hf_def]
+    simp only [Set.mem_preimage, hf_def]
     rw [rankAtStalk_comap_algebraMap_eq_rankAtStalk_comap (t := t) hgen hequiv 𝔯]
   have h1 : ∀ (g : A →+* B), (PrimeSpectrum.comap g) ⁻¹' (PrimeSpectrum.basicOpen e : Set _) =
       (PrimeSpectrum.basicOpen (g e) : Set (PrimeSpectrum B)) := fun g => by
@@ -460,7 +466,7 @@ section split
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (𝓔 : Envelope R S)
 
 theorem sub_ι_π_mem_ker (v : Fin 𝓔.n → R) : v - 𝓔.ι (𝓔.π v) ∈ LinearMap.ker 𝓔.π := by
-  simp [LinearMap.mem_ker]
+  simp
 
 noncomputable def toKer : (Fin 𝓔.n → R) →ₗ[R] LinearMap.ker 𝓔.π :=
   (LinearMap.id - 𝓔.ι ∘ₗ 𝓔.π).codRestrict _ (sub_ι_π_mem_ker 𝓔)
@@ -471,7 +477,7 @@ noncomputable def toKer : (Fin 𝓔.n → R) →ₗ[R] LinearMap.ker 𝓔.π :=
 theorem toKer_subtype (k : LinearMap.ker 𝓔.π) : toKer 𝓔 (k : Fin 𝓔.n → R) = k := by
   apply Subtype.ext
   have hk : 𝓔.π k = 0 := k.2
-  simp [hk]
+  simp
 
 noncomputable def splitEquiv : (Fin 𝓔.n → R) ≃ₗ[R] S × LinearMap.ker 𝓔.π :=
   LinearEquiv.ofLinear (LinearMap.prod 𝓔.π (toKer 𝓔))
@@ -544,7 +550,7 @@ theorem finrank_localization :
   have h := congrFun (Module.rankAtStalk_eq_finrank_of_free (R := Localization.AtPrime J)
     (M := Localization.AtPrime J ⊗[R] S)) ⟨IsLocalRing.maximalIdeal _, inferInstance⟩
   rw [Module.rankAtStalk_baseChange, hr] at h
-  simp only [Pi.natCast_apply, Nat.cast_id] at h
+  simp only [Pi.natCast_apply] at h
   exact h.symm
 
 omit [Module.Finite R S] [Module.Projective R S] in
@@ -877,11 +883,11 @@ theorem vB_injective : Function.Injective (vB t x) := by
   have h𝒷 : ∀ i, 𝒷 i = t (x i) := fun i => by
     rw [Module.Basis.coe_ofEquivFun, LinearEquiv.symm_symm]
     change vA t x (Pi.single i 1) = _
-    simp [vA, Fintype.linearCombination_apply_single]
+    simp [vA]
   let 𝒷₁ : Module.Basis (Fin r) (Tgt t) (P₁ t) := Algebra.TensorProduct.basis (Tgt t) 𝒷
   have key : ∀ b : Fin r → B, vB t x b = 𝒷₁.equivFun.symm (fun i => Tgt.of t (b i)) := fun b => by
     rw [Module.Basis.equivFun_symm_apply]
-    simp only [vB, 𝒷₁, Algebra.TensorProduct.basis_apply, h𝒷]
+    simp only [𝒷₁, Algebra.TensorProduct.basis_apply, h𝒷]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   intro b b' h
@@ -892,7 +898,7 @@ theorem vB_injective : Function.Injective (vB t x) := by
 
 omit [Algebra C A] in
 theorem vB_comp_t (a : Fin r → A) : vB t x (fun i => t (a i)) = inr₁ t (vA t x a) := by
-  simp only [vB, vA_apply, inr₁_apply, map_sum]
+  simp only [vA_apply, inr₁_apply, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have : Tgt.of t (t (a i)) = algebraMap A (Tgt t) (a i) := rfl
   rw [this, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul, Algebra.smul_def]
@@ -901,7 +907,7 @@ omit [Algebra C A] in
 theorem vB_comp_s {c : B →+* P₁ t} (hcs : c.comp (algebraMap A B) = (inl₁ t).comp (algebraMap A B))
     (hct : c.comp t = (inr₁ t).comp t) (a : Fin r → A) :
     vB t x (fun i => algebraMap A B (a i)) = c (vA t x a) := by
-  simp only [vB, vA_apply, map_sum, map_mul]
+  simp only [vA_apply, map_sum, map_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [show c (algebraMap A B (a i)) = inl₁ t (algebraMap A B (a i)) from RingHom.congr_fun hcs (a i),
     show c (t (x i)) = inr₁ t (t (x i)) from RingHom.congr_fun hct (x i), inl₁_apply, inr₁_apply,
@@ -975,7 +981,7 @@ theorem isPushout_of_basis :
   have h𝓍 : ∀ i, 𝓍 i = x i := fun i => by
     rw [Module.Basis.coe_ofEquivFun, LinearEquiv.symm_symm]
     change vC (C := C) x (Pi.single i 1) = _
-    simp [vC, Fintype.linearCombination_apply_single]
+    simp [vC]
   let 𝓍A : Module.Basis (Fin r) A (A ⊗[C] A) := Algebra.TensorProduct.basis A 𝓍
   have hΦ' : ∀ a : Fin r → A, Φ (𝓍A.equivFun.symm a) = ∑ i, algebraMap A B (a i) * t (x i) := by
     intro a
@@ -1369,7 +1375,7 @@ theorem L7_invariants [Module.Flat C C']
     induction x using TensorProduct.induction_on with
     | zero => simp
     | add x y hx hy => rw [map_add, hx, hy, map_add, map_add]; abel
-    | tmul c a => simp [LinearMap.lTensor_tmul, hsL, htL]
+    | tmul c a => simp [hsL, htL]
   have e2 : Set.range (LinearMap.lTensor C' (Algebra.linearMap C A)) =
       Set.range (algebraMap C' (C' ⊗[C] A)) := by
     ext x
@@ -1538,7 +1544,7 @@ theorem isUnit_mulLeft_iff (R S : Type u) [CommRing R] [CommRing S] [Algebra R S
   constructor
   · intro h
     obtain ⟨y, hy⟩ := (Module.End.isUnit_iff _).mp h |>.2 1
-    exact isUnit_iff_exists_inv.mpr ⟨y, by simpa using hy⟩
+    exact isUnit_iff_exists_inv.mpr ⟨y, hy⟩
   · intro h
     have : Algebra.lmul R S x = LinearMap.mulLeft R x := rfl
     rw [← this]
@@ -1602,7 +1608,7 @@ theorem L4b_exists_prime_of_comap_eq_of_isMaximal (q q' : Ideal A) [hq : q.IsMax
     have hne : 𝔯.asIdeal.comap t ≠ ⊤ := Ideal.comap_ne_top t 𝔯.isPrime.ne_top
     exact hcon 𝔯.asIdeal 𝔯.isPrime h𝔯s (hq'.eq_of_le hne hle).symm
   obtain ⟨f, hfq', hfK⟩ := Set.not_subset.mp havoid
-  simp only [Set.mem_iUnion, SetLike.mem_coe, not_exists] at hfK
+  simp only [Set.mem_iUnion, not_exists] at hfK
 
   set g : A := (charpoly A B r hr (t f)).coeff 0 with hg
 
@@ -1670,7 +1676,7 @@ theorem L4c_setOf_isMaximal_finite [IsLocalRing C] [Algebra.IsIntegral C A] :
   obtain ⟨𝔯, h𝔯p, h𝔯s, h𝔯t⟩ := L4b_exists_prime_of_comap_eq_of_isMaximal (t := t) hgen hequiv hinv r hr
     q₀ q ((hcontract q₀).trans (hcontract q).symm)
   refine ⟨⟨𝔯, h𝔯p⟩, ?_, h𝔯t⟩
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, PrimeSpectrum.ext_iff, PrimeSpectrum.comap_asIdeal]
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, PrimeSpectrum.ext_iff]
   exact h𝔯s
 
 end L4b
@@ -1962,7 +1968,7 @@ theorem bijective_of_surjective_of_rankAtStalk_eq {r : ℕ}
   have h0 : Module.rankAtStalk (R := A) (LinearMap.ker Φ) = 0 := by
     funext p
     have := congrFun hrk p
-    simp only [Pi.add_apply, Pi.natCast_apply, Nat.cast_id] at this
+    simp only [Pi.add_apply, Nat.cast_id] at this
     change r = Module.rankAtStalk B p + Module.rankAtStalk (LinearMap.ker Φ) p at this
     rw [hr] at this
     simp only [Pi.zero_apply]
@@ -2040,7 +2046,7 @@ noncomputable def theta : A ⊗[C] A →ₐ[A] B :=
   Algebra.TensorProduct.lift (Algebra.ofId A B) (tAlgHom t hinv) (fun _ _ => .all _ _)
 
 @[scoped simp] theorem theta_tmul (a a' : A) : theta t hinv (a ⊗ₜ[C] a') = algebraMap A B a * t a' := by
-  simp [theta, Algebra.ofId_apply]
+  simp [theta]
 
 theorem isPushout_of_bijective_theta (hθ : Function.Bijective (theta t hinv)) :
     IsPushout (CommRingCat.ofHom (algebraMap C A)) (CommRingCat.ofHom (algebraMap C A))
@@ -2318,7 +2324,7 @@ theorem local_world (C' : Type u) [CommRing C'] [Algebra C C'] [Module.Flat C C'
     IsScalarTower.algebraMap_eq C C' (C' ⊗[C] A), ← Ideal.comap_comap]
   have h1 : Q'.asIdeal.comap (algebraMap C' (C' ⊗[C] A)) = IsLocalRing.maximalIdeal C' := by
     have := congrArg PrimeSpectrum.asIdeal hQ'
-    simpa using this
+    exact this
   rw [h1]
 
 include hgen hequiv hinj in

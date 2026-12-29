@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
-import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
-import Theorems.Thm_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
-import Theorems.Thm_IsDiscreteValuationRing_finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot
-import Theorems.Thm_IsDiscreteValuationRing_exists_sub_one_mem_and_finprod_smul_sub_mem_of_jump_lt_of_prime_card
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Theorems.Thm_FixedPoints_isDiscreteValuationRing_subring
+public import Theorems.Thm_IsDiscreteValuationRing_addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints
+public import Theorems.Thm_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
+public import Theorems.Thm_IsDiscreteValuationRing_finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot
+public import Theorems.Thm_IsDiscreteValuationRing_exists_sub_one_mem_and_finprod_smul_sub_mem_of_jump_lt_of_prime_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finset_card_le_forall_exists_sub_mul_finprod_smul_mem_pow_of_prime_card
 
 set_option autoImplicit false
@@ -73,7 +78,7 @@ theorem succ_le_div_of_lt {ℓ t m : ℕ} (hℓ : 2 ≤ ℓ) (hm : m < t) :
   simp only [Nat.add_sub_cancel]
   refine (Nat.le_div_iff_mul_le (by omega)).mpr ?_
   have : (m + 1) * k ≤ t * k := Nat.mul_le_mul_right k hm
-  nlinarith
+  linarith
 
 end IsDiscreteValuationRing.XCNormGrInj
 
@@ -255,9 +260,9 @@ theorem jump_arith {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) :
   simp only [Nat.add_sub_cancel]
   constructor
   · refine (Nat.le_div_iff_mul_le (by omega)).mpr ?_
-    nlinarith
+    linarith
   · refine (Nat.le_div_iff_mul_le (by omega)).mpr ?_
-    nlinarith
+    linarith
 
 theorem finprod_one_add_smul_sub_one_sub_finsum_sub_finprod_mem (hℓ : (Nat.card G).Prime) (t : ℕ) (ht1 : 1 ≤ t)
     (ht : IsLocalRing.lowerRamificationGroup B G t = ⊤) (ht' : IsLocalRing.lowerRamificationGroup B G (t + 1) = ⊥)
@@ -356,7 +361,7 @@ theorem exists_uniformizer_package {t : ℕ} (ht : IsLocalRing.lowerRamification
     obtain ⟨βA, hβ⟩ := hdvd
     refine ⟨(βA : B), βA.2, ?_⟩
     have := congrArg (fun z : A => (z : B)) hβ
-    simpa using this
+    exact this
 
 theorem exists_finprod_smul_sub_mem_of_lt_jump (hℓ : (Nat.card G).Prime) (t : ℕ)
     (ht : IsLocalRing.lowerRamificationGroup B G t = ⊤) (ht' : IsLocalRing.lowerRamificationGroup B G (t + 1) = ⊥)
@@ -397,7 +402,7 @@ theorem exists_finprod_smul_sub_mem_of_lt_jump (hℓ : (Nat.card G).Prime) (t : 
     refine ⟨(uA : B), uA.2, ?_, ?_⟩
     · have h := mem_maximalIdeal_pow_card_of_forall_smul_eq (G := G) ht (x := ((βA - uA ^ Nat.card G : A) : B))
         (βA - uA ^ Nat.card G).2 (FixedPoints.mem_maximalIdeal_subring_iff.mp hdiff)
-      simpa using h
+      exact h
     · intro hβu
       have hβA : IsUnit βA := (FixedPoints.isUnit_subring_iff βA).mpr hβu
       have huA : IsUnit uA := by
@@ -413,7 +418,7 @@ theorem exists_finprod_smul_sub_mem_of_lt_jump (hℓ : (Nat.card G).Prime) (t : 
     obtain ⟨u, huG, hau', huu⟩ := hlift a haG
     refine ⟨u, huu hau, by simp, ?_⟩
     rw [finprod_smul_of_forall_smul_eq huG, zero_add, mul_one]
-    simpa using hau'
+    exact hau'
   ·
     obtain ⟨β, hβG, hαβ⟩ := hdiv y (a - 1) (fun σ => by rw [smul_sub, haG, smul_one]) ha
     obtain ⟨u, huG, hβu, -⟩ := hlift β hβG
@@ -648,8 +653,7 @@ theorem exists_finset_of_eq_jump_wild (hℓ : (Nat.card G).Prime) (t : ℕ) (ht1
       have hδB := mem_maximalIdeal_pow_card_of_forall_smul_eq (G := G) ht
         (x := ((βA - L r - cA * uA - uA ^ Nat.card G : A) : B)) (βA - L r - cA * uA - uA ^ Nat.card G).2
         (FixedPoints.mem_maximalIdeal_subring_iff.mp hδA)
-      have hδB' : β - (L r : B) - c * (uA : B) - (uA : B) ^ Nat.card G ∈ IsLocalRing.maximalIdeal B ^ Nat.card G := by
-        simpa using hδB
+      have hδB' : β - (L r : B) - c * (uA : B) - (uA : B) ^ Nat.card G ∈ IsLocalRing.maximalIdeal B ^ Nat.card G := hδB
       rw [Nat.mul_succ, pow_add]
       exact Ideal.mul_mem_mul (hϖy t) hδB'
     · refine Ideal.mul_mem_right _ _ ?_
@@ -707,7 +711,7 @@ theorem exists_finset_of_jump_zero (hℓ : (Nat.card G).Prime)
     have hδB := mem_maximalIdeal_pow_card_of_forall_smul_eq (G := G) ht
       (x := ((aA - L (r : k) * L (ubar : k) ^ Nat.card G : A) : B)) (aA - L (r : k) * L (ubar : k) ^ Nat.card G).2
       (FixedPoints.mem_maximalIdeal_subring_iff.mp hδA)
-    simpa using hδB
+    exact hδB
 
 end jumpcases
 

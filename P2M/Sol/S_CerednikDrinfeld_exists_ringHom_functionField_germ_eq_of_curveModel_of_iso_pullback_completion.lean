@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_functionField_pullback_generates_and_linearIndependent
-import Theorems.Thm_AlgebraicGeometry_genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Theorems.Thm_AlgebraicGeometry_functionField_pullback_generates_and_linearIndependent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_ringHom_functionField_germ_eq_of_curveModel_of_iso_pullback_completion
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq
@@ -86,7 +89,7 @@ theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
   subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
     X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
@@ -110,7 +113,7 @@ theorem pull_baseToFunctionField_map [IsIntegral X] [IsIntegral Y] {K K' : Type 
     (cX : X ⟶ Spec (CommRingCat.of K')) (cY : Y ⟶ Spec (CommRingCat.of K)) (τ : K →+* K')
     (hf : f ≫ cY = cX ≫ Spec.map (CommRingCat.ofHom τ)) (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX (τ a) := by
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) = X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
   have key : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
@@ -184,7 +187,7 @@ theorem linIndep_transfer {k A B P Q C : Type*} [Field k] [Field A] [Algebra k A
     have hsum : (∑ x : t, (d ∘ e) x • ((x : t) : A)) = 0 := by
       apply β.injective
       rw [map_sum, map_zero]
-      simp only [Function.comp_apply, Algebra.smul_def, map_mul, hβk]
+      simp only [Algebra.smul_def, map_mul, hβk]
       rw [← hd]
       exact Fintype.sum_equiv e _ _ (fun x => rfl)
     have := ht' hsum (e.symm y)
@@ -289,7 +292,7 @@ theorem solution
     intro U hUo hmem
     have := genericPoint_mem_preimage_comp_pullback_fst_of_injective_algebraMap hinj (Limits.pullback.snd πX sbar)
       (𝟙 _) ⟨U, hUo⟩ ⟨_, hmem⟩
-    simpa using this
+    exact this
   have hθs : θ.inv.base (genericPoint _) ⤳ genericPoint _ := MFFGen.FunctionFieldPull.specializes_of_iso_inv θ
   have hes : (CategoryTheory.inv e𝔐).base (genericPoint _) ⤳ genericPoint 𝔐.C :=
     MFFGen.FunctionFieldPull.specializes_of_iso_inv (asIso e𝔐)

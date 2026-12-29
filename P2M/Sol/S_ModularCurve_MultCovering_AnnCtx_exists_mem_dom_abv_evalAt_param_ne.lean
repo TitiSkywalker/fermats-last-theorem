@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_AnnCtx_exists_mem_dom_abv_evalAt_param_ne
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -50,7 +55,7 @@ theorem solution
       rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hxm
       apply hxm
       exact ⟨⟨⟨x, hxA⟩, ⟨x⁻¹, hinvA⟩, Subtype.ext (mul_inv_cancel₀ hx0), Subtype.ext (inv_mul_cancel₀ hx0)⟩, rfl⟩
-  have hμπ1 : μ (π : AlgebraicClosure ℚ) < 1 := (key _ hπ0).mpr ⟨π.2, by simpa using hπm⟩
+  have hμπ1 : μ (π : AlgebraicClosure ℚ) < 1 := (key _ hπ0).mpr ⟨π.2, hπm⟩
 
   obtain ⟨c₁, hc₁⟩ := IsAlgClosed.exists_pow_nat_eq ((π : ↥A) : AlgebraicClosure ℚ) (by norm_num : 0 < 2)
   obtain ⟨c₂, hc₂⟩ := IsAlgClosed.exists_pow_nat_eq ((π : ↥A) : AlgebraicClosure ℚ) (by norm_num : 0 < 3)

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_exists_surjective_of
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ def τ (r : ZMod p) : Var p ≃ Var p := Equiv.prodCongr (Equiv.addRight r) (Equ
 
 theorem τ_symm_apply (r : ZMod p) (v : Var p) : (τ p r).symm v = (v.1 - r, v.2) := by
   rcases v with ⟨j, l⟩
-  simp [τ, Equiv.prodCongr, sub_eq_add_neg]
+  simp [τ, sub_eq_add_neg]
 
 noncomputable def ρ (r : ZMod p) : U p →ₐ[ZMod p] U p := rename (τ p r)
 
@@ -37,7 +43,7 @@ noncomputable def ρ (r : ZMod p) : U p →ₐ[ZMod p] U p := rename (τ p r)
 
 theorem ρ_zero (f : U p) : ρ p 0 f = f := by
   have : (⇑(τ p 0) : Var p → Var p) = id := funext fun v => by simp
-  simp [ρ, this, rename_id]
+  simp [ρ, this]
 
 noncomputable def sh (r : ZMod p) (d : Var p →₀ ℕ) : Var p →₀ ℕ := d.mapDomain (τ p r)
 
@@ -142,7 +148,7 @@ theorem exists_eq_tr_add {f : U p} (hf : ∀ r : ZMod p, ρ p r f = f) :
     intro d
     simp only [g, coeff_sum, coeff_monomial]
     rw [Finset.sum_ite_eq' (f.support.filter _) d (fun x => coeff x f)]
-    simp only [Finset.mem_filter, mem_support_iff, ne_eq]
+    simp only [Finset.mem_filter, mem_support_iff]
     by_cases h : ¬IsFixed p d ∧ rep p d = d
     · by_cases h0 : coeff d f = 0
       · simp [h, h0]
@@ -250,7 +256,7 @@ noncomputable def S : WittVector p (U p) := ∑ j : ZMod p, Yvec p j
 theorem map_ρ_Yvec (r j : ZMod p) :
     WittVector.map (ρ p r).toRingHom (Yvec p j) = Yvec p (j + r) := by
   ext l
-  simp [Yvec, WittVector.map_coeff]
+  simp [Yvec]
 
 theorem ρ_S_coeff (r : ZMod p) (i : ℕ) : ρ p r ((S p).coeff i) = (S p).coeff i := by
   have : WittVector.map (ρ p r).toRingHom (S p) = S p := by
@@ -264,7 +270,7 @@ noncomputable def Ydiag : WittVector p (MvPolynomial ℕ (ZMod p)) := WittVector
 
 theorem map_diag_Yvec (j : ZMod p) : WittVector.map (diag p).toRingHom (Yvec p j) = Ydiag p := by
   ext l
-  simp [Yvec, Ydiag, WittVector.map_coeff, diag, rename_X]
+  simp [Yvec, Ydiag, diag, rename_X]
 
 theorem map_diag_S : WittVector.map (diag p).toRingHom (S p) = Ydiag p * p := by
   simp only [S, map_sum, map_diag_Yvec, Finset.sum_const, Finset.card_univ, ZMod.card]
@@ -272,19 +278,19 @@ theorem map_diag_S : WittVector.map (diag p).toRingHom (S p) = Ydiag p * p := by
 
 theorem diag_S_coeff_zero : diag p ((S p).coeff 0) = 0 := by
   have h := congrArg (fun x => x.coeff 0) (map_diag_S p)
-  simp only [WittVector.map_coeff, WittVector.mul_charP_coeff_zero] at h
+  simp only [WittVector.mul_charP_coeff_zero] at h
   exact h
 
 theorem diag_S_coeff_succ (i : ℕ) : diag p ((S p).coeff (i + 1)) = X i ^ p := by
   have h := congrArg (fun x => x.coeff (i + 1)) (map_diag_S p)
-  simp only [WittVector.map_coeff, WittVector.mul_charP_coeff_succ] at h
+  simp only [WittVector.mul_charP_coeff_succ] at h
   simpa [Ydiag] using h
 
 noncomputable def e (i : ℕ) : Var p →₀ ℕ := ∑ j : ZMod p, Finsupp.single (j, i) 1
 
 theorem e_apply (i : ℕ) (j : ZMod p) (l : ℕ) : e p i (j, l) = if l = i then 1 else 0 := by
   classical
-  simp only [e, Finsupp.finsetSum_apply, Finsupp.single_apply, Prod.mk.injEq]
+  simp only [e, Finsupp.finsetSum_apply, Finsupp.single_apply]
   by_cases h : l = i
   · subst h
     rw [Finset.sum_eq_single j]
@@ -525,7 +531,7 @@ theorem finsupp_prod_eq (d : Univ.Var p →₀ ℕ) (g : Univ.Var p → (Dp k p 
 
 theorem lam_δ (a : A) : (Dp k p A T β).lam ((Dp k p A T β).δ a) = (β ^ p).ofConv a := by
   have := LinearMap.congr_fun (Dp k p A T β).lam_comp a
-  simpa using this
+  exact this
 
 variable [CharP k p] (y : WittVector p A)
 
@@ -569,7 +575,7 @@ theorem map_ev_Yvec (j : ZMod p) :
     WittVector.map (ev k p A T β y) (Univ.Yvec p j) =
       WittVector.map (ιZ k p A T β j).toRingHom y := by
   ext l
-  simp [Univ.Yvec, WittVector.map_coeff, ev]
+  simp [Univ.Yvec, ev]
 
 theorem map_ev_S :
     WittVector.map (ev k p A T β y) (Univ.S p) =

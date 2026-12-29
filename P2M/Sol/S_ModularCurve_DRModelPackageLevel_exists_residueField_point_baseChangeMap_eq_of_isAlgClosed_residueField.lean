@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_preimage_smoothLocus_eq_compl_range_and_openImmersion_of_twoGluedSmoothCurves
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_residueField_point_baseChangeMap_eq_of_isAlgClosed_residueField
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq
@@ -111,12 +116,12 @@ theorem solution
       (by rw [Category.comp_id, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← RingHom.comp_assoc, hι])
   have hgbc : g ≫ DRLevel.bcMap ρO (IsLocalRing.residue O) = DRLevel.bcMap (N₀ := N₀) ρO toκ := by
     apply pullback.hom_ext
-    · simp only [g, DRLevel.bcMap, pullback.map, Category.assoc, pullback.lift_fst, Category.comp_id]
-    · simp only [g, DRLevel.bcMap, pullback.map, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, ← Spec.map_comp,
+    · simp only [g, DRLevel.bcMap, Category.assoc, pullback.lift_fst, Category.comp_id]
+    · simp only [g, DRLevel.bcMap, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, ← Spec.map_comp,
         ← CommRingCat.ofHom_comp, hι]
   have hgfst : g ≫ pullback.fst (DRLevel.toBase N₀ p) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue O).comp ρO))) =
       pullback.fst (DRLevel.toBase N₀ p) (Spec.map (CommRingCat.ofHom (toκ.comp ρO))) := by
-    simp only [g, pullback.map, pullback.lift_fst, Category.comp_id]
+    simp only [g, pullback.lift_fst, Category.comp_id]
 
   let x' : ↥(DRLevel.fibre (N₀ := N₀) (toκ.comp ρO)) :=
     (pullback.fst (𝔓.comp κ (toκ.comp ρO) 0) (𝔓.comp κ (toκ.comp ρO) 1) ≫ 𝔓.comp κ (toκ.comp ρO) 0).base x

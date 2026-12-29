@@ -1,21 +1,22 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_IdeleLocalInvariant
-import Definitions.Def_NumberField_BrauerLocalInvariantChar
-import Definitions.Def_NumberField_BrauerLocalInvariantPresentation
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_NumberField_PlaceDecomp_subsingleton_tateCohomology_integerUnits_of_ramificationIdx_eq_one
-import Theorems.Thm_NumberField_LevelArith_ramificationIdx_eq_one_of_isUnramifiedOutside_of_under_not_mem_placesOverPrimesFinset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_IdeleLocalInvariant
+public import Definitions.Def_NumberField_BrauerLocalInvariantChar
+public import Definitions.Def_NumberField_BrauerLocalInvariantPresentation
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Theorems.Thm_NumberField_PlaceDecomp_subsingleton_tateCohomology_integerUnits_of_ramificationIdx_eq_one
+public import Theorems.Thm_NumberField_LevelArith_ramificationIdx_eq_one_of_isUnramifiedOutside_of_under_not_mem_placesOverPrimesFinset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_map_prG_map_principalIdele_eq_zero_of_forall_comap_ne
 
 set_option autoImplicit false
@@ -41,7 +42,7 @@ theorem smul_locw (σ : NumberField.PlaceDecomp.decomp E K w) (x : K) :
     σ • locw K w x = locw K w ((σ : K ≃ₐ[E] K) x) := by
   rw [NumberField.PlaceDecomp.smul_def, show locw K w = algebraMap K _ from rfl,
     IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion]
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply, WithVal.equiv_symm_apply]
+  simp only [Function.comp_apply, RingHom.id_apply, WithVal.equiv_symm_apply]
   rw [NumberField.PlaceDecomp.actRingEquiv_coe, WithVal.congr_apply]
   rfl
 

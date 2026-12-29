@@ -1,31 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_ModularCurve_XHHeckeOperator
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_restrictAlong_pt_eq_pt_of_le
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_restrictAlong_pt_qExpand
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_pt_eq_pt_iff_gammaH
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_two_mul_ramification_eq_card_stabilizer
-import Theorems.Thm_ModularCurve_card_stabilizer_sup_zpowers_negOne_mul_card_inf_eq_two_mul_card_stabilizer
-import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_pt_eq_of_mem
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_exists_complexPlaceDictionaryOf
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_CohCarrier_gammaH_inf_gamma0_mul_eq_gammaH_comap_unitsMap
-import Theorems.Thm_ModularCurve_xHTopFunctionFieldC_mul_eq_xHFunctionField_comap_unitsMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_ModularCurve_XHHeckeOperator
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_restrictAlong_pt_eq_pt_of_le
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_restrictAlong_pt_qExpand
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_pt_eq_pt_iff_gammaH
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_two_mul_ramification_eq_card_stabilizer
+public import Theorems.Thm_ModularCurve_card_stabilizer_sup_zpowers_negOne_mul_card_inf_eq_two_mul_card_stabilizer
+public import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_exists_complexPlaceDictionaryOf
+public import Theorems.Thm_CohCarrier_gammaH_inf_gamma0_mul_eq_gammaH_comap_unitsMap
+public import Theorems.Thm_ModularCurve_xHTopFunctionFieldC_mul_eq_xHFunctionField_comap_unitsMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionaryOf_heckeDivHBar_single_pt
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄ AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring ModularCurve.qExpandAlgHomC_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀
@@ -327,7 +322,7 @@ theorem mem_upper_iff (γ : Γ) :
 omit [NeZero M] [Fact ℓ.Prime] in
 theorem SL_mul_apply01 (A B : SL(2, ℤ)) :
     (A * B) 0 1 = A 0 0 * B 0 1 + A 0 1 * B 1 1 := by
-  simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply]
 
 omit [NeZero M] [Fact ℓ.Prime] in
 theorem SL_inv_apply (A : SL(2, ℤ)) :
@@ -383,7 +378,7 @@ theorem bez2_ne_zero (h : ¬ ℓ ∣ M) : (((bez M ℓ).2 : ℤ) : ZMod ℓ) ≠
   intro h0
   have := congrArg (fun z : ℤ => (z : ZMod ℓ)) (bez_spec M ℓ h)
   simp only [Int.cast_sub, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, h0,
-    Int.cast_one, zero_sub] at this
+    Int.cast_one] at this
   simp at this
 
 theorem cover (g : Γ) :
@@ -541,8 +536,8 @@ theorem up_bijective : Function.Bijective (up M H ℓ) := by
     fin_cases i <;> fin_cases j
     · simp [CohCarrier.conjUpperMat, A]
     · simp [CohCarrier.conjUpperMat, A, Int.mul_ediv_cancel _ hℓ]
-    · simp [CohCarrier.conjUpperMat, A, Int.ediv_mul_cancel hℓc]
-    · simp [CohCarrier.conjUpperMat, A]
+    · simp [A, Int.ediv_mul_cancel hℓc]
+    · simp [A]
 
 end Up
 
@@ -592,7 +587,7 @@ theorem sl_denom_ne_zero (g : SL(2, ℤ)) (z : ℍ) :
     ((g 1 0 : ℤ) : ℂ) * (z : ℂ) + ((g 1 1 : ℤ) : ℂ) ≠ 0 := by
   have := UpperHalfPlane.denom_ne_zero (g : GL (Fin 2) ℝ) z
   rw [UpperHalfPlane.denom] at this
-  simpa using this
+  exact this
 
 theorem conjUpperMat_smul (h : SL(2, ℤ)) (hdvd : (ℓ : ℤ) ∣ h 0 1) (v : ℍ) :
     (CohCarrier.conjUpperMat ℓ h hdvd) • v =
@@ -608,7 +603,7 @@ theorem conjUpperMat_smul (h : SL(2, ℤ)) (hdvd : (ℓ : ℤ) ∣ h 0 1) (v : �
   have hden : ((h 1 0 : ℤ) : ℂ) * ((ℓ : ℂ) * (v : ℂ)) + ((h 1 1 : ℤ) : ℂ) ≠ 0 := by
     have := UpperHalfPlane.denom_ne_zero (h : GL (Fin 2) ℝ) (ModularForm.heckeDiagMatrix ℓ • v)
     rw [UpperHalfPlane.denom, ModularForm.coe_heckeDiagMatrix_smul (hℓ0 ℓ)] at this
-    simpa using this
+    exact this
   push_cast
   field_simp
   ring
@@ -749,12 +744,12 @@ theorem qL_ne_zero {Δ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Δ) {k : 
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods_of_T_mem hT)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
+  simpa using h
 
 theorem HΔ_ne_zero (Δ : Subgroup SL(2, ℤ)) : HΔ Δ ≠ 0 := by
   intro h
   have := congrArg (fun f : ModularForm (Δ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact HΔ_apply_ne_zero Δ I (by simpa using this)
+  exact HΔ_apply_ne_zero Δ I (this)
 
 theorem qL_GΔ (Δ : Subgroup SL(2, ℤ)) : qL (GΔ Δ) =
     ((qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ) ^ 3 := by

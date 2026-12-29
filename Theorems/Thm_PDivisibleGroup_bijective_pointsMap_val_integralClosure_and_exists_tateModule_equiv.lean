@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_bijective_pointsMap_val_integralClosure_and_exists_tateModule_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

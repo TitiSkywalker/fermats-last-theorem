@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_forall_smul_completion_eq_self_iff_mem_closure
 
 set_option autoImplicit false
@@ -105,7 +110,7 @@ omit hp in
 lemma taylor_multiset_prod (r : Ω) (t : Multiset (Polynomial Ω)) :
     taylor r t.prod = (t.map fun q => taylor r q).prod := by
   induction t using Multiset.induction with
-  | empty => simp [taylor_one]
+  | empty => simp
   | cons a t ih => rw [Multiset.prod_cons, Multiset.map_cons, Multiset.prod_cons, taylor_mul, ih]
 
 omit hp in
@@ -120,7 +125,7 @@ lemma taylor_prod_X_sub_C (r : Ω) (s : Multiset Ω) :
 lemma hasseDeriv_map {R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R →+* S) (k : ℕ)
     (f : R[X]) : hasseDeriv k (f.map φ) = (hasseDeriv k f).map φ := by
   ext n
-  simp [hasseDeriv_coeff, coeff_map]
+  simp [hasseDeriv_coeff]
 
 variable [IsAlgClosed Ω]
 
@@ -270,7 +275,7 @@ lemma natDegree_minpoly_le_of_mem_roots_hasseDeriv (α : Ω) (j : ℕ)
       intro hc
       apply hN
       have := congrArg (algebraMap K Ω) hc
-      simpa using this
+      exact this
     exact hc this.symm
   have hmap0 : gK.map (algebraMap K Ω) ≠ 0 := by
     rwa [Ne, Polynomial.map_eq_zero]
@@ -339,7 +344,7 @@ lemma not_sq_dvd_choose_prime_pow_pred {L : ℕ} (hL : 1 ≤ L) :
   have hL1 : L - (L - 1) = 1 := by omega
   rw [hL1] at hem
   have := (emultiplicity_eq_coe.mp hem).2
-  simpa using this
+  exact this
 
 lemma sum_pow_le_two_mul_pow (K : ℕ) : ∑ i ∈ Finset.range (K + 1), p ^ i ≤ 2 * p ^ K := by
   induction K with

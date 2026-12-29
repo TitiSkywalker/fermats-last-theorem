@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_aeval_div_eq_aeval_div_add_aeval_inv_div
 
 open Polynomial
@@ -36,7 +42,7 @@ theorem ACoeff.mul {p q : L[X]} (hp : ACoeff A p) (hq : ACoeff A q) : ACoeff A (
 theorem ACoeff.multiset_prod {ι : Type*} (s : Multiset ι) (g : ι → L[X])
     (hg : ∀ i ∈ s, ACoeff A (g i)) : ACoeff A (s.map g).prod := by
   induction s using Multiset.induction_on with
-  | empty => simpa using ACoeff.one A
+  | empty => exact ACoeff.one A
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons]
     exact ACoeff.mul A (hg a (Multiset.mem_cons_self _ _))
@@ -80,7 +86,7 @@ theorem IsGood.one_sub {c : L} (hc : A.valuation c < 1) :
   · simp
   · rw [coeff_sub, coeff_one, if_neg hj, coeff_C_mul]
     by_cases h1 : j = 1
-    · subst h1; simp [Valuation.map_neg, hc]
+    · subst h1; simp [hc]
     · rw [coeff_X_of_ne_one h1, mul_zero, sub_zero, map_zero]; exact zero_lt_one
 
 theorem IsGood.mul {t s : L[X]} (ht : IsGood A t) (hs : IsGood A s) : IsGood A (t * s) := by
@@ -103,7 +109,7 @@ theorem IsGood.mul {t s : L[X]} (ht : IsGood A t) (hs : IsGood A s) : IsGood A (
 theorem IsGood.multiset_prod_one_sub (rs : Multiset L) (hrs : ∀ r ∈ rs, A.valuation r < 1) :
     IsGood A (rs.map fun r => (1 - Polynomial.C r * Polynomial.X : L[X])).prod := by
   induction rs using Multiset.induction_on with
-  | empty => simpa using IsGood.one A
+  | empty => exact IsGood.one A
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons]
     exact IsGood.mul A (IsGood.one_sub A (hrs a (Multiset.mem_cons_self _ _)))
@@ -121,7 +127,7 @@ theorem IsGood.one_lt_valuation_of_isRoot {t : L[X]} (ht : IsGood A t) {ρ : L}
   push Not at hle
   have hev : t.eval ρ = 0 := hρ
   rw [eval_eq_sum_range, Finset.sum_range_succ'] at hev
-  simp only [pow_zero, mul_one] at hev
+  simp only [pow_zero] at hev
   have h0 : t.coeff 0 = -∑ j ∈ Finset.range t.natDegree, t.coeff (j + 1) * ρ ^ (j + 1) := by
     linear_combination hev
   have hlt : A.valuation (∑ j ∈ Finset.range t.natDegree, t.coeff (j + 1) * ρ ^ (j + 1)) < 1 := by

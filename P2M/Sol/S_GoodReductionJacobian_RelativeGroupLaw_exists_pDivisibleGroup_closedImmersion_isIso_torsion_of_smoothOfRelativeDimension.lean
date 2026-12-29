@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_point_equiv_torsionSubset_of_isFinite_of_flat
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_hasDimension_of_point_equiv_torsionSubset_of_smoothOfRelativeDimension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_point_equiv_torsionSubset_of_isFinite_of_flat
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_hasDimension_of_point_equiv_torsionSubset_of_smoothOfRelativeDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_closedImmersion_isIso_torsion_of_smoothOfRelativeDimension
 attribute [-simp] GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -120,7 +124,7 @@ theorem schemeHomOverComp_idPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.
     (x : SchemeHomOver t f) :
     GoodReductionJacobian.schemeHomOverComp x.1 x.2 (RelativeGroupLaw.idPoint (f := f)) = x := by
   apply Subtype.ext
-  simp [GoodReductionJacobian.schemeHomOverComp_coe]
+  simp
 
 theorem nsmul_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
     (x : SchemeHomOver t f) :
@@ -283,7 +287,7 @@ theorem isIso_lift (hfin : ∀ v : ℕ, IsFinite (L.schemeNsmul (p ^ v))) (v : �
       { χ.hom with
         commutes' := fun r => by
           have := congrArg (fun g => (CommRingCat.Hom.hom g) r) hχalg
-          simpa using this }
+          exact this }
     have hχₐ : CommRingCat.ofHom χₐ.toRingHom = χ := by
       ext a; rfl
 
@@ -296,7 +300,7 @@ theorem isIso_lift (hfin : ∀ v : ℕ, IsFinite (L.schemeNsmul (p ^ v))) (v : �
       (e v (G.level v)).injective (Subtype.ext (Subtype.ext hval))
     have hχid : χₐ = AlgHom.id R (G.level v) := by
       have := congrArg PDivisibleGroup.Point.toAlgHom heq
-      simpa using this
+      exact this
     have : χ = 𝟙 _ := by
       rw [← hχₐ, hχid]
       rfl

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_charpoly_mul_eq_of_ne
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec
@@ -23,7 +27,7 @@ theorem mul_self_fin_two (A : Matrix (Fin 2) (Fin 2) K) :
     A * A = A.trace • A - A.det • (1 : Matrix (Fin 2) (Fin 2) K) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem det_one_add_fin_two (U : Matrix (Fin 2) (Fin 2) K) :
     (1 + U).det = 1 + U.trace + U.det := by
@@ -183,7 +187,7 @@ theorem main_aux (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
     fun g => LinearMap.toMatrix bO bO (ρ.ρ g)
   let mapM : Matrix (Fin 2) (Fin 2) O →+* Matrix (Fin 2) (Fin 2) K := alg.mapMatrix
   have hmapM : Function.Injective mapM := fun A B h =>
-    Matrix.map_injective halg (by simpa [mapM, RingHom.mapMatrix_apply] using h)
+    Matrix.map_injective halg (by simpa [mapM] using h)
   let Mk : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → Matrix (Fin 2) (Fin 2) K :=
     fun g => mapM (M g)
   have M_mul : ∀ g h, M (g * h) = M g * M h := fun g h => by
@@ -306,7 +310,7 @@ theorem main_aux (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
     intro w hw
     have h := congrFun (congrFun (hc w hw) j) k
     rw [Mk_sub_one, hU₀def, Mk_sub_one] at h
-    simpa [mapM, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.sub_apply]
+    simpa [mapM, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.sub_apply]
       using h
 
   obtain ⟨r₁, r₂, hr₂, hr12⟩ := IsFractionRing.div_surjective (A := O) r

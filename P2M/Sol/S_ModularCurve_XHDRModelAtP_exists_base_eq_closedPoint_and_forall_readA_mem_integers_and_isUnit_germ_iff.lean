@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_base_eq_closedPoint_and_forall_readA_mem_integers_and_isUnit_germ_iff
 
 set_option autoImplicit false
@@ -98,7 +101,7 @@ theorem isLocalHom_ofHom_symm {K L : Type u} [CommRing K] [CommRing L] (e : K â‰
     IsLocalHom (CommRingCat.ofHom e.symm.toRingHom).hom := by
   constructor
   intro a ha
-  have ha' : IsUnit (e.symm a) := by simpa using ha
+  have ha' : IsUnit (e.symm a) := ha
   simpa using ha'.map e
 
 theorem SpecMap_ffEquiv_fromSpecStalk_toBase {K : Type u} [Field K] {L : Type u} [Field L] [Algebra K L]

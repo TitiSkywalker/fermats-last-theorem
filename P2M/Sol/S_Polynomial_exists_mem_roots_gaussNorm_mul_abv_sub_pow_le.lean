@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_log_abv_eval_eq_log_gaussNorm_add_sum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ theorem solution {K : Type*} [Field K]
   have hG : 0 < p.gaussNorm v 1 := lt_of_le_of_lt (v.nonneg _) hlt
   have hp : p ≠ 0 := by
     rintro rfl
-    simp [Polynomial.gaussNorm] at hG
+    simp at hG
   by_cases hpz : p.eval z = 0
   ·
     refine ⟨z, (Polynomial.mem_roots hp).2 hpz, hz, ?_⟩
@@ -75,7 +80,7 @@ theorem solution {K : Type*} [Field K]
           rw [this]
           exact (Polynomial.mem_roots hp).1 (Multiset.mem_filter.1 hb).1
         exact Real.log_le_log hm0 (hmin b hb')
-      simpa [Multiset.map_const', Multiset.sum_replicate, nsmul_eq_mul] using this
+      simpa [Multiset.sum_replicate, nsmul_eq_mul] using this
 
     have hcard : S.card ≤ p.natDegree :=
       (Multiset.card_le_card (Multiset.filter_le _ _)).trans (Polynomial.card_roots' p)

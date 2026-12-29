@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicFourier
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_comp_add_right_mem_pureTensorSet
 
 open NumberField NumberField.AdelicFourier
@@ -25,7 +31,7 @@ theorem solution
     hcs.comp_homeomorph (Homeomorph.addRight y.2), ?_⟩
   funext x
 
-  simp only [SchwartzMap.compCLM_apply, Function.comp_apply]
+  simp only [SchwartzMap.compCLM_apply]
   congr 1
   rw [show (x + y).1 = x.1 + y.1 from rfl]
   exact congrArg g (map_add (InfiniteAdeleRing.ringEquiv_mixedSpace F) x.1 y.1)

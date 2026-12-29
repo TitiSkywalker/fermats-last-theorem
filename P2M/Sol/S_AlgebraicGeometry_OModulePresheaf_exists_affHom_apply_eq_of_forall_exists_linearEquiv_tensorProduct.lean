@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
-import Theorems.Thm_IsLocalizedModule_exists_forall_apply_eq_of_span_range_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
+public import Theorems.Thm_IsLocalizedModule_exists_forall_apply_eq_of_span_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_affHom_apply_eq_of_forall_exists_linearEquiv_tensorProduct
 
 set_option autoImplicit false
@@ -227,7 +232,7 @@ theorem isLocalizedModule_resV (G' : OModulePresheaf (p ≫ q)) (hq' : G'.IsQuas
     rw [Module.End.isUnit_iff] at hu ⊢
     convert hu using 1
     funext a
-    simp only [Module.algebraMap_end_apply]
+    simp only
     exact hact n a
   · intro y
     obtain ⟨⟨x, ⟨_, n, rfl⟩⟩, e⟩ := H.surj y
@@ -360,7 +365,7 @@ theorem θ_surjective (U : P.affineOpens) (W : V'.affineOpens) (h : W.1 ≤ p �
     rw [LinearMap.baseChange_eq_ltensor]
     exact LinearMap.lTensor_surjective _ hψU
   show Function.Surjective (fun y => _)
-  simp only [θ, LinearMap.coe_comp, LinearEquiv.coe_coe]
+  simp only [θ, LinearMap.coe_comp]
   exact (Classical.choose (hβ₂ U W h)).surjective.comp (hbc.comp (Classical.choose (hβ₁ U W h)).symm.surjective)
 
 def JΓ (G' : OModulePresheaf (p ≫ q)) (J : Ideal A) (W : V'.Opens) : Submodule Γ(V', W) (G'.obj W) where
@@ -385,7 +390,7 @@ theorem smul_eq_zero_chart (J : Ideal A) (U : P.affineOpens) (W : V'.affineOpens
   letI := Scheme.TwoAffineOpenCover.algebraOfHom (p ≫ q) W.1
   have key := chart_ext G₂ G'₂ η₂ U W h (hβ₂ U W h) (RingHom.id _)
     (DistribMulAction.toAddMonoidHom (G'₂.obj W.1) j) 0
-    (fun b z => by simp only [DistribMulAction.toAddMonoidHom_apply, RingHom.id_apply]; exact (smul_algebra_smul_comm j b z).symm)
+    (fun b z => by simp only [RingHom.id_apply]; exact (smul_algebra_smul_comm j b z).symm)
     (fun b z => by simp)
     (fun y => by
       obtain ⟨x, rfl⟩ := hsU y

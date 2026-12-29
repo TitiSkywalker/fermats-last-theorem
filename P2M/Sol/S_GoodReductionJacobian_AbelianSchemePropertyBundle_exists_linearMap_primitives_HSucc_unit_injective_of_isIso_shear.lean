@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Definitions.Def_Dieudonne_ModpRealization
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_forall_affineOpens_coaction_of_isIso_shear
-import Theorems.Thm_HopfAlgebra_exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_linearMap_primitives_HSucc_unit_injective_of_forall_affineOpens_coaction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_forall_affineOpens_coaction_of_isIso_shear
+public import Theorems.Thm_HopfAlgebra_exists_coaction_eq_tmul_one_add_one_tmul_of_comul_eq_of_faithfullyFlat
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_linearMap_primitives_HSucc_unit_injective_of_forall_affineOpens_coaction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_linearMap_primitives_HSucc_unit_injective_of_isIso_shear
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -71,7 +75,7 @@ theorem solution
   · intro U h hh
     have hh' : Coalgebra.comul (R := K) h = h ⊗ₜ[K] 1 + 1 ⊗ₜ[K] h := by
       have h0 := hh
-      simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.flip_apply, TensorProduct.mk_apply] at h0
+      simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, TensorProduct.mk_apply] at h0
       rw [sub_sub, sub_eq_zero] at h0
       exact h0
     exact (key U h hh').1

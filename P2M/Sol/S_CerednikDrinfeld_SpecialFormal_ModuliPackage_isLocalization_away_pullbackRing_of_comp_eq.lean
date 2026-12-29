@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_ModuliPackage_isLocalization_away_pullbackRing_of_comp_eq
 
 set_option autoImplicit false
@@ -173,11 +179,11 @@ theorem locCart
     obtain ⟨n₂, hn₂⟩ := IsLocalization.Away.exists_of_eq (S := B''₁) g.1.2 h2
     refine ⟨n₁ + n₂, Subtype.ext (Prod.ext ?_ ?_)⟩
     · show pullbackFst φ' φ'' (g ^ (n₁ + n₂) * a) = pullbackFst φ' φ'' (g ^ (n₁ + n₂) * b)
-      simp only [map_mul, map_pow]
+      simp only [map_mul]
       show g.1.1 ^ (n₁ + n₂) * a.1.1 = g.1.1 ^ (n₁ + n₂) * b.1.1
       rw [pow_add, mul_comm (g.1.1 ^ n₁), mul_assoc, hn₁, ← mul_assoc]
     · show pullbackSnd φ' φ'' (g ^ (n₁ + n₂) * a) = pullbackSnd φ' φ'' (g ^ (n₁ + n₂) * b)
-      simp only [map_mul, map_pow]
+      simp only [map_mul]
       show g.1.2 ^ (n₁ + n₂) * a.1.2 = g.1.2 ^ (n₁ + n₂) * b.1.2
       rw [pow_add, mul_assoc, hn₂, ← mul_assoc]
 

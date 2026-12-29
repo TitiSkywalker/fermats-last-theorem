@@ -1,6 +1,12 @@
-import Mathlib.CategoryTheory.Sites.Continuous
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+module
+public import Mathlib.CategoryTheory.Sites.Continuous
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe v' u' wE vE uE v₁ v₂ u₁ u₂ u w' w v
 
@@ -292,7 +298,7 @@ theorem cohomologyZeroAddEquivHom_naturality {F G : Sheaf J AddCommGrpCat.{w}}
     (φ : F ⟶ G) (x : F.H 0) :
     cohomologyZeroAddEquivHom G (cohomologyMap φ 0 x) =
       cohomologyZeroAddEquivHom F x ≫ φ := by
-  simp only [cohomologyZeroAddEquivHom_apply_eq, cohomologyMap_apply]
+  simp only [cohomologyMap_apply]
   exact Ext.addEquiv₀_comp_mk₀ x φ (add_zero 0)
 
 noncomputable def homPostcompAddEquiv {F G : Sheaf J AddCommGrpCat.{w}} (e : F ≅ G) :

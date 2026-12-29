@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_SemistableModel_isOpen_compl_closures_and_mem_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_isOpen_compl_closures_and_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_cartierData_eq_ord_and_pt_mem_iff_of_forall_mapDomain_placeMap_eq_zero_of_prod_evalAt_param_zpow_eq_one_add_of_semistableModel
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -126,7 +130,7 @@ theorem ord_param_sub_eval [HasPrincipalDivisors L F] (i : ιV) (Q : Place (Resi
       have hTP : T ∈ P.toValuationSubring := (hTdisc P hP hPQ).1
       have e1 := P.algebraMap_evalAt hPrat hTP
       have : (⟨f, hfP⟩ : P.toValuationSubring) = ⟨T, hTP⟩ - algebraMap L P.toValuationSubring c := by
-        apply Subtype.ext; simp [hfdef, Place.coe_algebraMap]
+        apply Subtype.ext; simp [hfdef]
       rw [this, map_sub, ← e1, hc]
       show algebraMap L P.ResidueField (P.evalAt T) -
         IsLocalRing.residue P.toValuationSubring (algebraMap L P.toValuationSubring (P.evalAt T)) = 0
@@ -233,7 +237,7 @@ theorem exists_unit_residue_one_ord_eq [HasPrincipalDivisors L F] (i : ιV) (hra
         exact (C i).integers.toSubring.pow_mem h2 k
       refine ⟨hmem, ?_⟩
       have : (⟨g P, hmem⟩ : (C i).integers) = ⟨(T - algebraMap L F (P.evalAt T))⁻¹, h2⟩ ^ k :=
-        Subtype.ext (by simp [hgdef, hk, inv_pow])
+        Subtype.ext (by simp [hgdef, hk])
       rw [this, map_pow, hr2, hr1, hk, zpow_neg, zpow_natCast, inv_pow]
 
   have hprod : ∀ s : Finset (Place L F), s ⊆ G.support →
@@ -301,7 +305,7 @@ theorem exists_eq_mul_one_add_pt (π : A) (hπ : π ∈ maximalIdeal A) (hπ0 : 
     (f g : F) (hf : f ≠ 0) (hg : g ≠ 0) (hord : P.ord f = P.ord g) :
     ∃ t ∈ maximalIdeal A, ∃ r ∈ SemistableModel.localRing M.X M.ffEquiv (M.pt P),
       f = g * (1 + algebraMap L F ((t : A) : L) * r) := by
-  have hπL : ((π : A) : L) ≠ 0 := fun h => hπ0 (Subtype.ext (by simpa using h))
+  have hπL : ((π : A) : L) ≠ 0 := fun h => hπ0 (Subtype.ext (h))
   have hπF : algebraMap L F ((π : A) : L) ≠ 0 := by
     rw [map_ne_zero_iff _ (algebraMap L F).injective]; exact hπL
   refine ⟨π, hπ, (f / g - 1) / algebraMap L F ((π : A) : L), ?_, ?_⟩
@@ -366,7 +370,7 @@ theorem exists_eq_one_add_mul_integers (i : ιV) (f : F) (hf : f ∈ (C i).integ
     apply (algebraMap (ResidueField A) (Fbar i)).injective
     rw [map_zero, ← (C i).residue_algebraMap ⟨c⁻¹, hcinvA⟩]
     have : (⟨algebraMap L F ((⟨c⁻¹, hcinvA⟩ : A) : L), ((C i).algebraMap_mem_iff _).mpr hcinvA⟩ : (C i).integers) =
-        ⟨f - 1, hg⟩ * ⟨(c • (f - 1))⁻¹, hinv⟩ := Subtype.ext (by simpa using hcinvF)
+        ⟨f - 1, hg⟩ * ⟨(c • (f - 1))⁻¹, hinv⟩ := Subtype.ext (hcinvF)
     rw [this, map_mul, hgres, zero_mul]
   refine ⟨⟨c⁻¹, hcinvA⟩, hcinvm, c • (f - 1), hc, ?_⟩
   show f = 1 + algebraMap L F c⁻¹ * (c • (f - 1))
@@ -605,8 +609,7 @@ theorem isOpen_U2set [Fintype ιV] [Fintype ιE] (e₁ : ιE) (B : Finset (Place
 theorem mem_U2set_iff (e₁ : ιE) (B : Finset (Place L F)) (x : M.X) :
     x ∈ U2set M e₁ B ↔ (∀ i, i ≠ src e₁ → i ≠ tgt e₁ → ¬ (M.gen i ⤳ x)) ∧ (∀ e', e' ≠ e₁ → ¬ (M.nd e' ⤳ x)) ∧
       ∀ P' ∈ B, ¬ (M.pt P' ⤳ x) := by
-  simp only [U2set, Set.mem_compl_iff, Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop,
-    not_or, not_exists, not_and]
+  simp only [U2set, Set.mem_compl_iff, Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq, not_or, not_exists, not_and]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3⟩
     exact ⟨fun i hi hi' => h1 i ⟨hi, hi'⟩, h2, h3⟩
@@ -1181,7 +1184,7 @@ theorem solution
     obtain ⟨y, rfl⟩ := M.classify_bijective.2 x
     rcases y with ⟨⟩ | P'' | j | ⟨j, Q''⟩ | e''
     ·
-      have hπL : ((π : A) : L) ≠ 0 := fun h => hπ0 (Subtype.ext (by simpa using h))
+      have hπL : ((π : A) : L) ≠ 0 := fun h => hπ0 (Subtype.ext (h))
       have hπF : algebraMap L F ((π : A) : L) ≠ 0 := by
         rw [map_ne_zero_iff _ (algebraMap L F).injective]; exact hπL
       refine ⟨π, hπ, (hh o / hh o' - 1) / algebraMap L F ((π : A) : L), ?_, ?_⟩

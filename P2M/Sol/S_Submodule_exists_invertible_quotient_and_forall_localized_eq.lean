@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Invertible_of_localization_maximal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Invertible_of_localization_maximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_invertible_quotient_and_forall_localized_eq
 
 set_option autoImplicit false

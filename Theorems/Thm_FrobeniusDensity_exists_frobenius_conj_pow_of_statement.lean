@@ -1,7 +1,13 @@
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import P2M.Sol.S_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+public import P2M.Sol.S_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 open scoped NumberField Pointwise

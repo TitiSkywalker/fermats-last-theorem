@@ -1,33 +1,20 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_orderSubalgebra_finite_span_eq_top
-import Theorems.Thm_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_ModularCurve_CharPReduction_mem_or_inv_mem_modularLocalized
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Mathlib.FieldTheory.Relrank
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import Mathlib.Algebra.CharP.Two
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Theorems.Thm_AlgebraicCurve_finrankAlong_eq_relfinrank_fieldRange
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Definitions.Def_ModularCurve_HeckeOperator
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_AlgebraicCurve_finrankAlong_id
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_geomAut_atkinLehner_comp_legs
-import Theorems.Thm_ModularCurve_CharPReduction_exists_modularRedLocHom_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_orderSubalgebra_finite_span_eq_top
+public import Theorems.Thm_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Mathlib.Algebra.CharP.Two
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_eq_relfinrank_fieldRange
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_good
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_id
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_normReduction_of_not_dvd_of_surjective
 attribute [-instance] ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ValuationSubring.reduceAt_coe ValuationSubring.reduceAt_one ValuationSubring.reduceAt_natCast ValuationSubring.reduceAt_intCast ValuationSubring.reduceAt_zero WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -270,7 +257,7 @@ private theorem finrankAlong_frobeniusGeomLevel (hqN : ¬ q ∣ N) :
   have hjqS : jqModC k ∈ S :=
     (mem_restrictScalars k).mpr (subset_adjoin E {jqModC k} (Set.mem_singleton _))
   have hE_S : ∀ x ∈ E, x ∈ S := fun x hx =>
-    (mem_restrictScalars k).mpr (by simpa using (adjoin E {jqModC k}).algebraMap_mem (⟨x, hx⟩ : E))
+    (mem_restrictScalars k).mpr ((adjoin E {jqModC k}).algebraMap_mem (⟨x, hx⟩ : E))
   have hjqNS : jqNModC k N ∈ S := by
     set L₀ : IntermediateField k (LaurentSeries k) := adjoin k {jqModC k} with hL₀
     have hsep : IsSeparable L₀ (jqNModC k N) := isSeparable_jqNModC_of_good k N q hqN

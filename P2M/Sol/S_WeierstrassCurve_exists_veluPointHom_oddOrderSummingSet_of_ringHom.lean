@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_veluPointHom_oddOrderSummingSet_of_ringHom
 
 set_option autoImplicit false
@@ -71,14 +77,14 @@ theorem map_veluX (S : Finset (F × F)) (x : F) :
     (W.map f).veluX (S.image (pm f)) (f x) = f (W.veluX S x) := by
   rw [veluX, veluX, Finset.sum_image (fun a _ b _ h => pm_injective f h), map_add, map_sum]
   refine congrArg _ (Finset.sum_congr rfl fun P _ => ?_)
-  simp only [pm, Prod.map_fst, Prod.map_snd, map_veluT, map_veluU, map_add, map_div₀, map_sub,
+  simp only [Prod.map_fst, Prod.map_snd, map_veluT, map_veluU, map_add, map_div₀, map_sub,
     map_pow]
 
 theorem map_veluY (S : Finset (F × F)) (x y : F) :
     (W.map f).veluY (S.image (pm f)) (f x) (f y) = f (W.veluY S x y) := by
   rw [veluY, veluY, Finset.sum_image (fun a _ b _ h => pm_injective f h), map_sub, map_sum]
   refine congrArg _ (Finset.sum_congr rfl fun P _ => ?_)
-  simp only [pm, Prod.map_fst, Prod.map_snd, map_veluT, map_veluU, map_veluGx, map_veluGy,
+  simp only [Prod.map_fst, Prod.map_snd, map_veluT, map_veluU, map_veluGx, map_veluGy,
     WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃, map_add, map_div₀, map_sub, map_pow, map_mul,
     map_ofNat]
 

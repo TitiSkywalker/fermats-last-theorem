@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AbstractHeckeOperator
+module
+public import Mathlib
+public import Definitions.Def_AbstractHeckeOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,7 +46,7 @@ theorem IsHeckeFun.add {f g : G → R₀} (hf : IsHeckeFun (U := U) f) (hg : IsH
     refine Set.image_mono fun x hx => ?_
     by_contra hcon
     simp only [Set.mem_union, Function.mem_support, not_or, not_not] at hcon
-    exact hx (by simp [Pi.add_apply, hcon.1, hcon.2])
+    exact hx (by simp [hcon.1, hcon.2])
 
 variable {U R₀} in
 
@@ -51,7 +57,7 @@ theorem IsHeckeFun.smul {f : G → R₀} (r : R₀) (hf : IsHeckeFun (U := U) f)
   · simp only [Pi.smul_apply, hf.right_inv u hu]
   · refine hf.finite_cosets.subset (Set.image_mono ?_)
     intro x hx
-    simp only [Function.mem_support, Pi.smul_apply, smul_eq_mul] at hx
+    simp only [Function.mem_support, Pi.smul_apply] at hx
     exact Function.mem_support.mpr (right_ne_zero_of_mul hx)
 
 def heckeSubmodule : Submodule R₀ (G → R₀) where
@@ -326,7 +332,7 @@ protected theorem mul_assoc (f₁ f₂ f₃ : HeckeAlgebra U R₀) :
     intro d c hc
     refine hT₁ ?_
     obtain ⟨z, rfl⟩ := QuotientGroup.mk_surjective d
-    simp only [hA, convTerm_mk, Function.mem_support] at hc
+    simp only [convTerm_mk, Function.mem_support] at hc
     have h₁ : (f₁ : G → R₀) z ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hc)
     have h₂ : (f₂ : G → R₀) (z⁻¹ * Quotient.out c) ≠ 0 :=
       right_ne_zero_of_mul (left_ne_zero_of_mul hc)

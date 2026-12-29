@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_exists_basis_kaehler_of_isAffineOpen_of_smoothOfRelativeDimension
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ lemma algebraMap_sections_eq {U W : X.Opens} (h : W ≤ U) (a : A) :
     letI := f.sectionsAlgebra W
     algebraMap A Γ(X, W) a = (X.presheaf.map (homOfLE h).op).hom (algebraMap A Γ(X, U) a) := by
   have := congrArg (fun φ => φ.hom a) (f.constToPresheaf.naturality (homOfLE h).op)
-  simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, CommRingCat.hom_comp] at this
+  simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp] at this
   exact this
 
 theorem main (d : ℕ) [SmoothOfRelativeDimension d f] (x : X) :

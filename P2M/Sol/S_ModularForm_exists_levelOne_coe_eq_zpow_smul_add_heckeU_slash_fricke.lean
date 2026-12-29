@@ -1,6 +1,12 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
 p2m_open_scoped "ModularForm P2MW.S_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke.ModularForm MatrixGroups"
 open scoped Manifold
@@ -37,8 +43,7 @@ private theorem T_mem : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 p := by
 
 private theorem S_mul_S_mem : ModularGroup.S * ModularGroup.S ∈ CongruenceSubgroup.Gamma0 p := by
   rw [CongruenceSubgroup.Gamma0_mem]
-  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, Matrix.mul_apply,
-    Fin.sum_univ_two]
+  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, Matrix.mul_apply]
 
 private noncomputable def eta0 (q : ℕ) : SL(2, ℤ) :=
   ⟨!![1, 0; -(q : ℤ), 1], by simp [Matrix.det_fin_two_of]⟩
@@ -55,8 +60,7 @@ private theorem S_T_pow_add_p (j : ℕ) :
       = eta0 p * (ModularGroup.S * ModularGroup.T ^ j) := by
   refine Matrix.SpecialLinearGroup.ext _ _ fun i l => ?_
   fin_cases i <;> fin_cases l <;>
-    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_pow,
-      ModularGroup.coe_S, coe_T_pow', -ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, coe_T_pow', -ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
 
 private theorem u_add_p (j : ℕ) : u X (j + p) = u X j := by
   unfold u
@@ -110,8 +114,7 @@ private theorem u_mul_S (j j' : ℕ) (hmod : (((j : ℤ) * (j' : ℤ) + 1 : ℤ)
       = etaS j j' * (ModularGroup.S * ModularGroup.T ^ j') := by
     refine Matrix.SpecialLinearGroup.ext _ _ fun i l => ?_
     fin_cases i <;> fin_cases l <;>
-      simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_pow,
-        ModularGroup.coe_S, coe_T_pow', -ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, coe_T_pow', -ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two]
   unfold u
   rw [← SlashAction.slash_mul, hmat, SlashAction.slash_mul, slash_eq_self_of_mem X hmem]
 
@@ -262,14 +265,14 @@ private theorem heckeU_slash_W [Fact p.Prime] (W : Matrix.GeneralLinearGroup (Fi
       = !![0, -1; 1, (j : ℤ)] := by
     rw [Matrix.SpecialLinearGroup.coe_mul, coe_T_pow, ModularGroup.coe_S]
     ext i l
-    fin_cases i <;> fin_cases l <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases l <;> simp [Matrix.mul_apply]
   have hR : ((Matrix.SpecialLinearGroup.mapGL ℝ
       (ModularGroup.S * ModularGroup.T ^ j) : Matrix.GeneralLinearGroup (Fin 2) ℝ) :
         Matrix (Fin 2) (Fin 2) ℝ) = !![0, -1; 1, (j : ℝ)] := by
     rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
       RingHom.mapMatrix_apply, hZ]
     ext i l
-    fin_cases i <;> fin_cases l <;> simp [Matrix.map_apply]
+    fin_cases i <;> fin_cases l <;> simp
   have hWM : W * ModularForm.heckeMatrix p j
       = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 (p : ℝ) hpu)
         * Matrix.SpecialLinearGroup.mapGL ℝ (ModularGroup.S * ModularGroup.T ^ j) := by
@@ -281,7 +284,7 @@ private theorem heckeU_slash_W [Fact p.Prime] (W : Matrix.GeneralLinearGroup (Fi
     rw [hR, Matrix.scalar_apply, ← Matrix.smul_eq_diagonal_mul]
     ext i l
     fin_cases i <;> fin_cases l <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
   rw [hWM, SlashAction.slash_mul, slash_scalar]
   exact ModularForm.SL_smul_slash k (ModularGroup.S * ModularGroup.T ^ j) ⇑X ((p : ℂ) ^ (k - 2))
 

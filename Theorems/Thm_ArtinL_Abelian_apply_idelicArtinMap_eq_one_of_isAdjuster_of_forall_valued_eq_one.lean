@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import P2M.Util
-import P2M.Sol.S_ArtinL_Abelian_apply_idelicArtinMap_eq_one_of_isAdjuster_of_forall_valued_eq_one
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_Abelian_apply_idelicArtinMap_eq_one_of_isAdjuster_of_forall_valued_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

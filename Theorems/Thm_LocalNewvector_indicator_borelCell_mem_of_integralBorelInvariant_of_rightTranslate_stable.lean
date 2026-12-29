@@ -1,6 +1,12 @@
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
-import P2M.Sol.S_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable
+module
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+public import P2M.Sol.S_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalNewvector.unitValuation_apply LocalNewvector.valChar_apply
 

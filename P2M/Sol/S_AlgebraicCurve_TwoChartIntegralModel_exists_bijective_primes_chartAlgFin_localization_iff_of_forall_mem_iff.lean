@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_bijective_primes_chartAlgFin_localization_iff_of_forall_mem_iff
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem zero_mem_M : (0 : T) ∈ M B y := ⟨0, 1, one_notMem B y, y.zero_mem, b
 theorem coe_mem_M_iff (b : ↥B) : (b : T) ∈ M B y ↔ b ∈ y := by
   constructor
   · rintro ⟨g, h, hh, hg, e⟩
-    have : b * h = g := Subtype.ext (by simpa using e)
+    have : b * h = g := Subtype.ext (e)
     have hbh : b * h ∈ y := this ▸ hg
     exact (hy.mem_or_mem hbh).resolve_right hh
   · intro hb; exact ⟨b, 1, one_notMem B y, hb, by simp⟩
@@ -44,7 +50,7 @@ theorem add_mem_M {f₁ f₂ : T} (h₁ : f₁ ∈ M B y) (h₂ : f₂ ∈ M B y
   obtain ⟨g₂, k₂, hk₂, hg₂, e₂⟩ := h₂
   refine ⟨g₁ * k₂ + g₂ * k₁, k₁ * k₂, fun hk => (hy.mem_or_mem hk).elim hk₁ hk₂,
     y.add_mem (y.mul_mem_right _ hg₁) (y.mul_mem_right _ hg₂), ?_⟩
-  simp only [Subalgebra.coe_mul, Subalgebra.coe_add]
+  simp only [Subalgebra.coe_mul]
   calc (f₁ + f₂) * ((k₁ : T) * k₂) = (f₁ * k₁) * k₂ + (f₂ * k₂) * k₁ := by ring
     _ = g₁ * k₂ + g₂ * k₁ := by rw [e₁, e₂]
 
@@ -59,7 +65,7 @@ theorem inv_mem_L_of_notMem_M {f : T} (hf : f ∈ L B y) (hfM : f ∉ M B y) : f
 
 theorem one_notMem_M : (1 : T) ∉ M B y := by
   intro h
-  have := (coe_mem_M_iff B y 1).mp (by simpa using h)
+  have := (coe_mem_M_iff B y 1).mp (h)
   exact one_notMem B y this
 
 end Basic
@@ -195,13 +201,13 @@ theorem solution
   have hσB : ∀ b : ↥(TwoChartIntegralModel.chartAlgFin A T j), σ (b : T) ∈ (TwoChartIntegralModel.chartAlgFin A T j) := fun b => (hσ b).mp b.2
   have hσB' : ∀ b : ↥(TwoChartIntegralModel.chartAlgFin A T j), σ.symm (b : T) ∈ (TwoChartIntegralModel.chartAlgFin A T j) := fun b =>
     (hσ (σ.symm b)).mpr (by rw [AlgEquiv.apply_symm_apply]; exact b.2)
-  have hσsB' : ∀ b : ↥(TwoChartIntegralModel.chartAlgFin A T j), σ.symm.symm (b : T) ∈ (TwoChartIntegralModel.chartAlgFin A T j) := fun b => by simpa using hσB b
+  have hσsB' : ∀ b : ↥(TwoChartIntegralModel.chartAlgFin A T j), σ.symm.symm (b : T) ∈ (TwoChartIntegralModel.chartAlgFin A T j) := fun b => hσB b
   let Φ : {y : Ideal ↥(TwoChartIntegralModel.chartAlgFin A T j) // y.IsPrime} → {y : Ideal ↥(TwoChartIntegralModel.chartAlgFin A T j) // y.IsPrime} := fun y =>
     ⟨transport (TwoChartIntegralModel.chartAlgFin A T j) σ hσB' y.1, by haveI := y.2; exact transport_isPrime (TwoChartIntegralModel.chartAlgFin A T j) σ hσB' y.1⟩
   let Ψ : {y : Ideal ↥(TwoChartIntegralModel.chartAlgFin A T j) // y.IsPrime} → {y : Ideal ↥(TwoChartIntegralModel.chartAlgFin A T j) // y.IsPrime} := fun y =>
     ⟨transport (TwoChartIntegralModel.chartAlgFin A T j) σ.symm hσsB' y.1, by haveI := y.2; exact transport_isPrime (TwoChartIntegralModel.chartAlgFin A T j) σ.symm hσsB' y.1⟩
   have hΦ : ∀ y (b : ↥(TwoChartIntegralModel.chartAlgFin A T j)), b ∈ (Φ y).1 ↔ (⟨σ.symm b, hσB' b⟩ : ↥(TwoChartIntegralModel.chartAlgFin A T j)) ∈ y.1 := fun y b => Iff.rfl
-  have hΨ : ∀ y (b : ↥(TwoChartIntegralModel.chartAlgFin A T j)), b ∈ (Ψ y).1 ↔ (⟨σ b, by simpa using hσsB' b⟩ : ↥(TwoChartIntegralModel.chartAlgFin A T j)) ∈ y.1 := by
+  have hΨ : ∀ y (b : ↥(TwoChartIntegralModel.chartAlgFin A T j)), b ∈ (Ψ y).1 ↔ (⟨σ b, hσsB' b⟩ : ↥(TwoChartIntegralModel.chartAlgFin A T j)) ∈ y.1 := by
     intro y b
     show (⟨σ.symm.symm b, hσsB' b⟩ : ↥(TwoChartIntegralModel.chartAlgFin A T j)) ∈ y.1 ↔ _
     simp only [AlgEquiv.symm_symm]

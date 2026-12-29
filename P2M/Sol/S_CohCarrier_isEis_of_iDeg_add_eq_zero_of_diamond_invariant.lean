@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
-import Theorems.Thm_CohCarrier_iDeg_comp
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
+public import Theorems.Thm_CohCarrier_iDeg_comp
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_isEis_of_iDeg_add_eq_zero_of_diamond_invariant
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq

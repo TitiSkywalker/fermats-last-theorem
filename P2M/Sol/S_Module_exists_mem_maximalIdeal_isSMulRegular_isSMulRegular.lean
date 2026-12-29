@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-import Mathlib.RingTheory.Regular.IsSMulRegular
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Ideal.Prime
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import Mathlib.RingTheory.Regular.IsSMulRegular
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Ideal.Prime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_mem_maximalIdeal_isSMulRegular_isSMulRegular
 
 theorem solution {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (N₁ N₂ : Type*) [AddCommGroup N₁] [Module R N₁] [Module.Finite R N₁] [AddCommGroup N₂] [Module R N₂] [Module.Finite R N₂] (h₁ : ¬ IsAssociatedPrime (IsLocalRing.maximalIdeal R) N₁) (h₂ : ¬ IsAssociatedPrime (IsLocalRing.maximalIdeal R) N₂) :
@@ -27,7 +33,7 @@ theorem solution {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (
     · exact hp.isPrime
     · exact hp.isPrime
   obtain ⟨p, hpmem, hple⟩ := (Ideal.subset_union_prime_finite hfin (f := id)
-    (I := IsLocalRing.maximalIdeal R) ⊥ ⊥ hprime).mp (by simpa using hsub)
+    (I := IsLocalRing.maximalIdeal R) ⊥ ⊥ hprime).mp (hsub)
   have hpprime : p.IsPrime := by
     rcases hpmem with hp | hp
     · exact hp.isPrime

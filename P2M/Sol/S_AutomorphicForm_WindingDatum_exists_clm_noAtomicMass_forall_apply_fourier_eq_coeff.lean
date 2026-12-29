@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Theorems.Thm_MeasureTheory_exists_forall_exists_clm_opNorm_le_noAtomicMass_forall_hasSum_fibre_mul_fourier_eq_apply_fourier_of_le_of_discrete_of_productFormula_of_fourier_decay
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Theorems.Thm_MeasureTheory_exists_forall_exists_clm_opNorm_le_noAtomicMass_forall_hasSum_fibre_mul_fourier_eq_apply_fourier_of_le_of_discrete_of_productFormula_of_fourier_decay
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindingDatum_exists_clm_noAtomicMass_forall_apply_fourier_eq_coeff
 
 set_option autoImplicit false
@@ -160,8 +165,7 @@ theorem solution
   have hle2 : ∀ (n : Fin d → ℤ) (i : ℕ), ‖𝒟.lam i * 𝒟.fibreCoeff i n‖ ≤ K * (‖𝒟.lam i‖ * 𝒟.C i) := by
     intro n i
     rw [norm_mul]
-    calc ‖𝒟.lam i‖ * ‖𝒟.fibreCoeff i n‖ ≤ ‖𝒟.lam i‖ * (K * 𝒟.C i) := by
-          exact mul_le_mul_of_nonneg_left (hbound i n) (norm_nonneg _)
+    calc ‖𝒟.lam i‖ * ‖𝒟.fibreCoeff i n‖ ≤ ‖𝒟.lam i‖ * (K * 𝒟.C i) := mul_le_mul_of_nonneg_left (hbound i n) (norm_nonneg _)
       _ = K * (‖𝒟.lam i‖ * 𝒟.C i) := by ring
   have h2 : ∀ n : Fin d → ℤ, Summable fun i : ℕ => 𝒟.lam i * 𝒟.fibreCoeff i n := fun n =>
     Summable.of_norm_bounded hmaj (hle2 n)

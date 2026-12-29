@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem T_mul_comm (r s : R) : T r * T s = T s * T r := by
 
 theorem T_comm_apply (r s : R) (x : M) : T r (T s x) = T s (T r x) := by
   have h := congrArg (fun f : Module.End K M => f x) (T_mul_comm T r s)
-  simpa using h
+  exact h
 
 theorem N_T_comm (r s : R) (x : M) : N T a r (T s x) = T s (N T a r x) := by
   rw [N_apply, N_apply, T_comm_apply T r s x, map_sub, map_smul]
@@ -38,7 +44,7 @@ theorem N_mem {W : Submodule K M} (hW : Stable T W) (r : R) {w : M} (hw : w ∈ 
 theorem N_pow_mem {W : Submodule K M} (hW : Stable T W) (r : R) (k : ℕ) {w : M} (hw : w ∈ W) :
     (N T a r ^ k) w ∈ W := by
   induction k generalizing w with
-  | zero => simpa using hw
+  | zero => exact hw
   | succ k ih => rw [pow_succ, Module.End.mul_apply]; exact ih (N_mem T a hW r hw)
 
 theorem coe_restrict_pow_apply (f : Module.End K M) {W : Submodule K M} (hf : ∀ w ∈ W, f w ∈ W) (k : ℕ) (x : W) :
@@ -52,7 +58,7 @@ include hco
 
 theorem mu_N (r : R) (x : M) : μ (N T a r x) = 0 := by
   have h := congrArg (fun f : Module.Dual K M => f x) (hco r)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply, smul_eq_mul] at h
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.smul_apply] at h
   rw [N_apply, map_sub, map_smul, h, smul_eq_mul, sub_self]
 
 theorem mu_N_pow (r : R) {k : ℕ} (hk : 0 < k) (x : M) : μ ((N T a r ^ k) x) = 0 := by
@@ -167,7 +173,7 @@ theorem exists_of_mu_ne : ∀ (n : ℕ) (W : Submodule K M), Module.finrank K W 
       obtain ⟨z, rfl⟩ := LinearMap.mem_range.mp hv
       have hwsum : w = (u : M) + (((f ^ k) z : W) : M) := by
         have := congrArg (fun y : W => (y : M)) huv
-        simpa using this.symm
+        exact this.symm
       have hu0 : μ (u : M) = 0 := hcon _ ⟨u, hu, rfl⟩
       rw [hwsum, map_add, hu0, hf, coe_restrict_pow_apply, mu_N_pow T a μ hco r hkpos, add_zero]
 

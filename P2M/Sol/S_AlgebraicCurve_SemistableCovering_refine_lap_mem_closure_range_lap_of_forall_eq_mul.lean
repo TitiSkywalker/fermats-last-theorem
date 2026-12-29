@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_refine_lap_mem_closure_range_lap_of_forall_eq_mul
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem lapOf_apply_eq_sum_seg {V E : Type*} [Fintype E] [DecidableEq V] (ends :
   by_cases hp : (ends ε).1 = u <;> by_cases hq : (ends ε).2 = u
   · rw [if_pos hp, if_pos hq, if_pos hp, if_pos hq, ← hp, hq.trans hp.symm]; simp
   · rw [if_pos hp, if_neg hq, if_pos hp, if_neg hq, ← hp]; simp
-  · rw [if_neg hp, if_pos hq, if_neg hp, if_pos hq, ← hq]; simp [neg_sub]
+  · rw [if_neg hp, if_pos hq, if_neg hp, if_pos hq, ← hq]; simp
   · rw [if_neg hp, if_neg hq, if_neg hp, if_neg hq]; simp
 
 theorem sum_smul_lapOf {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] (ends : E → V × V) (τ : V → ℤ) :
@@ -95,11 +101,11 @@ theorem solution
     simp only [ρ, AddMonoidHom.pi_apply, AddMonoidHom.finsetSum_apply, Pi.evalAddMonoidHom_apply]
   have hι : Function.Injective ι := by
     rintro (i | ⟨e, d⟩) (i' | ⟨e', d'⟩) h
-    · simp only [ι, Sum.elim_inl] at h
+    · simp only [ι] at h
       rw [Sum.inl_injective h]
     · simp [ι] at h
     · simp [ι] at h
-    · simp only [ι, Sum.elim_inr] at h
+    · simp only [ι] at h
       have h' := Sum.inr_injective h
       have he : e = e' := congrArg Sigma.fst h'
       subst he

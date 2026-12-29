@@ -1,25 +1,29 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_exists_integral_twistedCentralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_integral_twistedCentralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_integral_twistedCentralizer_eq_mul_integral_tensorArch_mul_prod_integral_tensorPlace_of_diagonal
 
 set_option autoImplicit false
@@ -73,7 +77,7 @@ theorem dinf_injective : Function.Injective (dinf K L) := by
   intro p q hpq
   have h00 := congrArg (fun g : Ginf K L => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) 0 0) hpq
   have h11 := congrArg (fun g : Ginf K L => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) 1 1) hpq
-  simp only [dinf, toTensorGL_val_apply, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply,
+  simp only [dinf, toTensorGL_val_apply, Matrix.of_apply,
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val'] at h00 h11
   have h1 : (p.1 : InfiniteAdeleRing K) = q.1 := includeRight_injective_arch K L h00
@@ -86,8 +90,8 @@ theorem continuous_diagUnits2 (A : Type) [CommRing A] [TopologicalSpace A] [IsTo
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
     · simpa [Function.comp_def] using Units.continuous_val.comp continuous_fst
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
     · simpa [Function.comp_def] using Units.continuous_val.comp continuous_snd
   · have h : ∀ p : Aˣ × Aˣ, ((diagUnits2 p.1 p.2 : GL (Fin 2) A)⁻¹ : GL (Fin 2) A).val =
         !![((p.1⁻¹ : Aˣ) : A), 0; 0, ((p.2⁻¹ : Aˣ) : A)] := fun p => rfl
@@ -95,8 +99,8 @@ theorem continuous_diagUnits2 (A : Type) [CommRing A] [TopologicalSpace A] [IsTo
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
     · simpa [Function.comp_def] using Units.continuous_coe_inv.comp continuous_fst
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
     · simpa [Function.comp_def] using Units.continuous_coe_inv.comp continuous_snd
 
 theorem continuous_includeRight (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A]

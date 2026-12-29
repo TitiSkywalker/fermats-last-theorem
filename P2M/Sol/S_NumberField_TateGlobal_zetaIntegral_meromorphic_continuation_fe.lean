@@ -1,18 +1,21 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_NumberField_AdelicFourier_comp_mul_mem_schwartzBruhat
-import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
-import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_of_apply_eq_fourierChar_trace
-import Theorems.Thm_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_NumberField_AdelicFourier_comp_mul_mem_schwartzBruhat
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_comp_mul_left
+public import Theorems.Thm_NumberField_TateGlobal_integrable_zetaIntegrand
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe
 
@@ -117,6 +120,7 @@ end Fold_TateSDecomp
 section Fold_ValuationOrd
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -367,14 +371,14 @@ def ordAt (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) : ℤ :=
 
 theorem ordAt_mul (v : HeightOneSpectrum (𝓞 F)) (s t : (v.adicCompletion F)ˣ) :
     ordAt v (s * t) = ordAt v s + ordAt v t := by
-  simp [ordAt, ofMul_mul, map_add]
+  simp [ordAt, ofMul_mul]
 
 theorem ordAt_one (v : HeightOneSpectrum (𝓞 F)) : ordAt v (1 : (v.adicCompletion F)ˣ) = 0 := by
   simp [ordAt]
 
 theorem ordAt_zpow (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) (n : ℤ) :
     ordAt v (t ^ n) = n * ordAt v t := by
-  simp [ordAt, ofMul_zpow, map_zsmul]
+  simp [ordAt, ofMul_zpow]
 
 theorem ordAt_eq_zero_iff (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) :
     ordAt v t = 0 ↔ (t : v.adicCompletion F) ∈ v.adicCompletionIntegers F ∧
@@ -822,7 +826,7 @@ theorem preimage_adeleSingle_add_coordAt (c : v.adicCompletion F) (E : Set (v.ad
 theorem coordAt_preimage_integers_inter_slab (B : Set (InfiniteAdeleRing F)) :
     coordAt v ⁻¹' (v.adicCompletionIntegers F : Set (v.adicCompletion F)) ∩ slab v B = box B := by
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_preimage, slab, box, Set.mem_setOf_eq, coordAt]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, box, Set.mem_setOf_eq, coordAt]
   constructor
   · rintro ⟨hv, hB, hw⟩
     refine ⟨hB, fun w => ?_⟩
@@ -1806,20 +1810,17 @@ theorem exists_irreducible_valued :
     have hane : (a : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, zero_mul]
     have hbne : (b : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, mul_zero]
     have hmul : Valued.v ((a : v.adicCompletion F)) * Valued.v ((b : v.adicCompletion F))
         = WithZero.exp (-1 : ℤ) := by
       rw [← map_mul]
-      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := by
-        simpa using (congrArg Subtype.val hab).symm
+      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := (congrArg Subtype.val hab).symm
       rw [this, hy]
     have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := by
       exact valued_ne_zero_of_ne_zero hane
@@ -1894,8 +1895,7 @@ theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
         = (c : v.adicCompletion F) from rfl] at this
     have hcoe : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
         = ((π₀ : v.adicCompletionIntegers F) : v.adicCompletion F)
-          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-      simpa using congrArg Subtype.val hc
+          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := congrArg Subtype.val hc
     rw [hcoe, map_mul, hv₀, h1, mul_one]
 
 theorem valued_coe_units_eq_exp_neg_ord (x : (v.adicCompletion F)ˣ) :
@@ -2538,7 +2538,7 @@ theorem distribHaarChar_completion_of_isReal (hv : w.IsReal) (t : (w.Completion)
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarReal.distribHaarChar_real, pow_one]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe]
   exact nnnorm_ringEquivReal hv _
 
 theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Completion)ˣ) :
@@ -2552,7 +2552,7 @@ theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Compl
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarComplex.distribHaarChar_complex]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact congrArg (fun a => a ^ 2) (nnnorm_ringEquivComplex hv _)
 
 variable {μ : Measure w.Completion} [μ.IsAddHaarMeasure] [μ.Regular]
@@ -5153,7 +5153,7 @@ theorem exists_map_idelesSplit_eq_prod
       have hpc : IsCompact ((Prod.swap ∘ ⇑(FujisakiC3.idelesSplit F)) ⁻¹' (K ×ˢ ((e n)⁻¹ • K0))) := by
         have : (Prod.swap ∘ ⇑(FujisakiC3.idelesSplit F)) ⁻¹' (K ×ˢ ((e n)⁻¹ • K0))
             = ⇑(FujisakiC3.idelesSplit F) ⁻¹' (((e n)⁻¹ • K0) ×ˢ K) := by
-          ext x; simp [Set.mem_prod, and_comm]
+          ext x; simp [and_comm]
         rw [this]
         exact (FujisakiC3.idelesSplit F).toHomeomorph.isCompact_preimage.2 hcomp
       exact hpc.measure_lt_top
@@ -5585,7 +5585,7 @@ theorem differentiable_integral_mul_exp {α : Type*} [MeasurableSpace α] {μ : 
           ≤ (1 + |ℓ a|) * (‖w a‖ * Real.exp (s.re * ℓ a)) := by
             have h1 : (0:ℝ) ≤ ‖w a‖ * Real.exp (s.re * ℓ a) :=
               mul_nonneg (norm_nonneg _) (Real.exp_pos _).le
-            nlinarith [abs_nonneg (ℓ a)]
+            linarith [abs_nonneg (ℓ a)]
         _ ≤ b a := ha s hs)
     hb_int
     (by
@@ -5854,7 +5854,7 @@ theorem theta_inversion (hμ1 : μ (adelicBox F) = 1)
   have hpoisson := tsum_sub_inv_measure_mul_integral_eq_inv_measure_mul_tsum_fourierIntegral_ne_zero
     F μ hψ hfxSB
   rw [hμ1] at hpoisson
-  simp only [ENNReal.toReal_one, Complex.ofReal_one, inv_one, one_mul] at hpoisson
+  simp only [ENNReal.toReal_one, Complex.ofReal_one, inv_one] at hpoisson
   have hsplit : (∑' ξ : F, fx (algebraMap F (AdeleRing (𝓞 F) F) ξ))
       = fx 0 + ∑' ξ : {ξ : F // ξ ≠ 0}, fx (algebraMap F (AdeleRing (𝓞 F) F) ↑ξ) := by
     have hg : Summable fun ξ : F => fx (algebraMap F (AdeleRing (𝓞 F) F) ξ) := hsum
@@ -6019,8 +6019,7 @@ theorem preimage_eq_domPlus_union_domMinus (F : Type) [Field F] [NumberField F]
     (D1 : Set ↥(normOneIdeles F)) :
     (fun x => (FujisakiC3.idelesSplit F x).1) ⁻¹' D1 = domPlus F D1 ∪ domMinus F D1 := by
   ext x
-  simp only [domPlus, domMinus, Set.mem_preimage, Set.mem_union, Set.mem_prod,
-    Set.mem_setOf_eq]
+  simp only [domPlus, domMinus, Set.mem_preimage, Set.mem_union, Set.mem_prod]
   constructor
   · intro hx
     by_cases h : (1 : ℝ) ≤ (((FujisakiC3.idelesSplit F x).2 : ℝ≥0) : ℝ)

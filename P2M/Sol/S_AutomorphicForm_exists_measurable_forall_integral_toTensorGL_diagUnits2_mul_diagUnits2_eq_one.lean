@@ -1,11 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_NumberField_InfiniteAdeleRing_measure_setOf_forall_le_norm_apply_le_mul_eq_and_pos_and_lt_top
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_measure_setOf_forall_le_norm_apply_le_mul_eq_and_pos_and_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measurable_forall_integral_toTensorGL_diagUnits2_mul_diagUnits2_eq_one
 
 set_option autoImplicit false
@@ -78,7 +80,7 @@ def InW (z : F) : Prop := ∀ v : InfinitePlace K, 1 ≤ ‖z v‖ ∧ ‖z v‖
 
 theorem isClosed_setOf_inW : IsClosed {z : F | InW (K := K) (L := L) z} := by
   have : {z : F | InW (K := K) (L := L) z} = ⋂ v : InfinitePlace K, (fun z : F => ‖z v‖) ⁻¹' Icc 1 ((2 : ℝ) ^ n) := by
-    ext z; simp [InW, mem_Icc]
+    ext z; simp [InW]
   rw [this]
   exact isClosed_iInter fun v => isClosed_Icc.preimage (continuous_apply v).norm
 
@@ -114,7 +116,7 @@ theorem e₀_act (p₁ p₂ : Fˣ) (a₁ a₂ : Eˣ) :
   rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   change Algebra.TensorProduct.includeRight ((diagUnits2 p₁ p₂ : GL (Fin 2) F) 0 0) * (diagUnits2 a₁ a₂ : G) 0 0 +
     Algebra.TensorProduct.includeRight ((diagUnits2 p₁ p₂ : GL (Fin 2) F) 0 1) * (diagUnits2 a₁ a₂ : G) 1 0 = _
-  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Algebra.TensorProduct.includeRight_apply]
+  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 theorem e₁_act (p₁ p₂ : Fˣ) (a₁ a₂ : Eˣ) :
     e₁ (AutomorphicForm.toTensorGL K L F (diagUnits2 p₁ p₂) * diagUnits2 a₁ a₂) = algebraMap F E p₂ * a₂ := by
@@ -122,7 +124,7 @@ theorem e₁_act (p₁ p₂ : Fˣ) (a₁ a₂ : Eˣ) :
   rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   change Algebra.TensorProduct.includeRight ((diagUnits2 p₁ p₂ : GL (Fin 2) F) 1 0) * (diagUnits2 a₁ a₂ : G) 0 1 +
     Algebra.TensorProduct.includeRight ((diagUnits2 p₁ p₂ : GL (Fin 2) F) 1 1) * (diagUnits2 a₁ a₂ : G) 1 1 = _
-  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Algebra.TensorProduct.includeRight_apply]
+  simp [Algebra.TensorProduct.includeRight_apply]
 
 def rad (a : Eˣ) (v : InfinitePlace K) : ℝ := (‖Algebra.norm F (a : E) v‖⁻¹) ^ ((n : ℝ)⁻¹)
 
@@ -137,14 +139,14 @@ def shell (c : InfinitePlace K → ℝ) : Set Fˣ :=
 
 theorem isClosed_shell (c : InfinitePlace K → ℝ) : IsClosed (shell (K := K) c) := by
   have : shell (K := K) c = ⋂ v : InfinitePlace K, (fun p : Fˣ => ‖((p : Fˣ) : F) v‖) ⁻¹' Icc (c v) (2 * c v) := by
-    ext p; simp [shell, mem_Icc]
+    ext p; simp [shell]
   rw [this]
   exact isClosed_iInter fun v => isClosed_Icc.preimage ((continuous_apply v).comp Units.continuous_val).norm
 
 theorem inW_act_iff (p : Fˣ) (a : Eˣ) :
     InW (K := K) (L := L) (Algebra.norm F (algebraMap F E (p : F) * a)) ↔ p ∈ shell (K := K) (rad (K := K) (L := L) a) := by
   rw [norm_algebraMap_mul]
-  simp only [InW, shell, mem_setOf_eq]
+  simp only [InW, mem_setOf_eq]
   refine forall_congr' fun v => ?_
   have hz : 0 < ‖Algebra.norm F (a : E) v‖ := norm_pos_iff.2 (norm_apply_ne_zero a v)
   have hr := rad_pos (K := K) (L := L) a v

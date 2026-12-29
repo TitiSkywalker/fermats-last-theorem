@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_placeRamificationJ_charLGeomPlaceOfPoint_eq_one_and_placeWidth_eq_jWidth
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

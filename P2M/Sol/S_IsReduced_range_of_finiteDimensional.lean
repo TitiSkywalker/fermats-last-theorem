@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsReduced_range_of_finiteDimensional
 set_option autoImplicit false
 theorem solution
@@ -50,7 +56,7 @@ theorem solution
   obtain ⟨m, hm⟩ := hnil
   have hm' : (f a) ^ m = 0 := by
     have := congrArg Subtype.val hm
-    simpa using this
+    exact this
   refine Subtype.ext ?_
   show f a = 0
   cases m with

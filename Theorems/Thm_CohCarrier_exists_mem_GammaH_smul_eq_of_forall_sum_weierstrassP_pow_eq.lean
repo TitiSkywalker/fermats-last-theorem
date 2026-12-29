@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_PeriodPair_Uniformization
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_PeriodPair_Uniformization
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_mem_GammaH_smul_eq_of_forall_sum_weierstrassP_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,26 +1,17 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
-import Mathlib.Analysis.InnerProductSpace.JointEigenspace
-import Mathlib.NumberTheory.ModularForms.Petersson
-import Mathlib.NumberTheory.Modular
-import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.Bounds
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.RingTheory.Unramified.Pi
-import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.RingTheory.Unramified.Pi
+public import Mathlib.RingTheory.LocalProperties.Reduced
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Flat.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_isReduced_heckeLocal_of_primeFactors_subset
 
 set_option autoImplicit false
@@ -106,8 +97,8 @@ theorem heckeMatrix_mul_mem_coset {p N : ℕ} (hp : p.Prime) (γ : SL(2, ℤ))
       fin_cases i <;> fin_cases j <;>
         simp [Units.val_mul, val_heckeMatrix hp0, val_heckeDiagMatrix hp0,
           Matrix.SpecialLinearGroup.mapGL_coe_matrix, hγval,
-          Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two] <;>
-        nlinarith [haR]
+          Matrix.mul_apply, Fin.sum_univ_two] <;>
+        linarith [haR]
   ·
     have haZ : (a : ZMod p) ≠ 0 := by
       rwa [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -140,9 +131,9 @@ theorem heckeMatrix_mul_mem_coset {p N : ℕ} (hp : p.Prime) (γ : SL(2, ℤ))
       ext i j'
       fin_cases i <;> fin_cases j' <;>
         simp [Units.val_mul, val_heckeMatrix hp0,
-          Matrix.SpecialLinearGroup.mapGL_coe_matrix, hγval,
+          hγval,
           Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two] <;>
-        nlinarith [hepR]
+        linarith [hepR]
 
 theorem heckeMatrix_coset_inj {p : ℕ} (hp : p ≠ 0) {j j' : ℕ} (hj : j < p) (hj' : j' < p)
     (δ : SL(2, ℤ))
@@ -160,11 +151,11 @@ theorem heckeMatrix_coset_inj {p : ℕ} (hp : p ≠ 0) {j j' : ℕ} (hj : j < p)
   have h00 : (u : ℝ) = 1 := by
     have := congrFun (congrFun hm 0) 0
     simpa [val_heckeMatrix hp, Matrix.SpecialLinearGroup.mapGL_coe_matrix, hδval,
-      Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two] using this
+      Matrix.mul_apply, Fin.sum_univ_two] using this
   have h01 : (u : ℝ) * j + v * p = j' := by
     have := congrFun (congrFun hm 0) 1
     simpa [val_heckeMatrix hp, Matrix.SpecialLinearGroup.mapGL_coe_matrix, hδval,
-      Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two] using this
+      Matrix.map_apply, Matrix.mul_apply] using this
   have hu1 : u = 1 := by exact_mod_cast h00
   have hZ : (j : ℤ) + v * p = j' := by
     have : (1 : ℝ) * j + v * p = j' := by rw [← h00]; exact h01
@@ -201,7 +192,7 @@ theorem heckeDiagMatrix_ne_mul_heckeMatrix {p : ℕ} (hp : 1 < p) (j : ℕ)
   have h10 : (w : ℝ) = 0 := by
     have := congrFun (congrFun hm 1) 0
     simpa [val_heckeMatrix hp0, val_heckeDiagMatrix hp0,
-      Matrix.SpecialLinearGroup.mapGL_coe_matrix, hδval,
+      hδval,
       Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two] using this
   have h11 : (w : ℝ) * j + x * p = 1 := by
     have := congrFun (congrFun hm 1) 1
@@ -312,7 +303,7 @@ theorem heckeMatrix_mul_unipotent (hp : p ≠ 0) (j : ℕ) (u : SL(2, ℤ))
   fin_cases i <;> fin_cases j₀ <;>
     simp [Units.val_mul, val_heckeMatrix hp,
       Matrix.SpecialLinearGroup.mapGL_coe_matrix, hu,
-      Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two]
+      Matrix.map_apply, Matrix.mul_apply]
 
 theorem heckeT_eq_sum_unfold_of_decomp (hp : p.Prime) (k : ℤ)
     (f : UpperHalfPlane → ℂ)
@@ -1168,13 +1159,13 @@ theorem heckeAlphaQ_map {p : ℕ} (hp : p ≠ 0) :
     (heckeAlphaQ p hp).map (Rat.castHom ℝ) = heckeMatrix p 0 := by
   ext i j
   rw [Matrix.GeneralLinearGroup.map_apply, val_heckeMatrix hp]
-  fin_cases i <;> fin_cases j <;> simp [heckeAlphaQ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [heckeAlphaQ]
 
 theorem heckeAlpha'Q_map {p : ℕ} (hp : p ≠ 0) :
     (heckeAlpha'Q p hp).map (Rat.castHom ℝ) = heckeDiagMatrix p := by
   ext i j
   rw [Matrix.GeneralLinearGroup.map_apply, val_heckeDiagMatrix hp]
-  fin_cases i <;> fin_cases j <;> simp [heckeAlpha'Q, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [heckeAlpha'Q]
 
 theorem heckeDiagMatrix_coe_eq_smul_inv {p : ℕ} (hp : p ≠ 0) :
     ((heckeDiagMatrix p : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -1186,7 +1177,7 @@ theorem heckeDiagMatrix_coe_eq_smul_inv {p : ℕ} (hp : p ≠ 0) :
     rw [Matrix.coe_units_inv, val_heckeMatrix hp]
     refine Matrix.inv_eq_left_inv ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hp']
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hp']
   rw [hinv, det_heckeMatrix hp, val_heckeDiagMatrix hp]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [hp']
@@ -1547,7 +1538,7 @@ theorem cuspForm_eq_zero_of_ae_restrict_zero'
     ((Filter.eventually_of_mem (hU.mem_nhds hτ₀) fun z hz => heq hz).filter_mono
       nhdsWithin_le_nhds).frequently
   have h0 : ⇑f = 0 := UpperHalfPlane.eq_zero_of_frequently (ModularFormClass.holo f) hfreq
-  exact DFunLike.coe_injective (by simpa using h0)
+  exact DFunLike.coe_injective (h0)
 
 theorem isOpen_smul_fdo (γ : SL(2, ℤ)) : IsOpen ((γ : SL(2,ℤ)) • (𝒟ᵒ : Set ℍ)) := by
   rw [show ((γ : SL(2,ℤ)) • (𝒟ᵒ : Set ℍ)) = (fun z => γ⁻¹ • z) ⁻¹' 𝒟ᵒ by
@@ -1720,7 +1711,7 @@ theorem core_symm_pow_eq_zero {T : Module.End 𝕜 V} (hT : IsCoreSymmetric c T)
   | succ m ih =>
     rcases Nat.lt_or_ge 1 (m + 1) with hm | hm
     · exact ih (by omega) (core_symm_pow_succ_eq_zero c hT (by omega) hx)
-    · simpa [show m = 0 by omega, pow_one] using hx
+    · simpa [show m = 0 by omega] using hx
 
 end CoreSymmetric
 p2m_reactivate "P2MW.S_CuspForm_isReduced_heckeLocal_of_primeFactors_subset.H6.PΓ"

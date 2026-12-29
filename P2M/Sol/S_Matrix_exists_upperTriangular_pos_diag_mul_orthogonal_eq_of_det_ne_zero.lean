@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_upperTriangular_pos_diag_mul_orthogonal_eq_of_det_ne_zero
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ theorem main (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.det ≠ 0) :
       rw [hinner] at this
       simp only [Matrix.transpose_apply]
       rw [show (∑ c, o i c * o j c) = ∑ c, U (Fin.rev i) c * U (Fin.rev j) c from rfl, this]
-      simp [Fin.rev_inj]
+      simp
     have hcol : o.transpose * o = 1 := mul_eq_one_comm.1 hrow
     intro i j
     have := congrFun (congrFun hcol i) j
@@ -79,7 +85,7 @@ theorem main (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.det ≠ 0) :
     have hsum : (∑ j, ⟪U j, f (Fin.rev i)⟫_ℝ • U j) = f (Fin.rev i) := U.sum_repr' (f (Fin.rev i))
     have h2 : (f (Fin.rev i)) c = A i c := by rw [hf_apply, Fin.rev_rev]
     rw [Fintype.sum_equiv Fin.revPerm (fun j => ⟪f (Fin.rev i), U (Fin.rev j)⟫_ℝ * U (Fin.rev j) c)
-        (fun j => ⟪U j, f (Fin.rev i)⟫_ℝ * U j c) (fun j => by simp [Fin.revPerm_apply, real_inner_comm])]
+        (fun j => ⟪U j, f (Fin.rev i)⟫_ℝ * U j c) (fun j => by simp [real_inner_comm])]
     rw [← h2]
     conv_lhs => rw [← hsum]
     simp

@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace WeierstrassCurve
 
@@ -216,18 +222,16 @@ theorem deuringVariableChange_smul {x₁ y₁ : F} (heq : W.toAffine.Equation x�
   · simp only [variableChange_a₁, deuringVariableChange, deuringCurve_a₁, deuringA₁_def,
       Units.val_inv_eq_inv_val, ← hm]
     field_simp
-  · simp only [variableChange_a₂, deuringVariableChange, deuringCurve_a₂, Units.val_inv_eq_inv_val,
-      ← hm]
+  · simp only [variableChange_a₂, deuringVariableChange, deuringCurve_a₂, ← hm]
     rw [show W.a₂ - m * W.a₁ + 3 * x₁ - m ^ 2 = 0 by linear_combination -hfl, mul_zero]
   · simp only [variableChange_a₃, deuringVariableChange, deuringCurve_a₃, deuringA₃_def,
       Units.val_inv_eq_inv_val]
     field_simp
     ring
-  · simp only [variableChange_a₄, deuringVariableChange, deuringCurve_a₄, Units.val_inv_eq_inv_val,
-      ← hm]
+  · simp only [variableChange_a₄, deuringVariableChange, deuringCurve_a₄, ← hm]
     rw [show W.a₄ - m * W.a₃ + 2 * x₁ * W.a₂ - (y₁ + x₁ * m) * W.a₁ + 3 * x₁ ^ 2 - 2 * m * y₁ = 0 by
       linear_combination -hmd, mul_zero]
-  · simp only [variableChange_a₆, deuringVariableChange, deuringCurve_a₆, Units.val_inv_eq_inv_val]
+  · simp only [variableChange_a₆, deuringVariableChange, deuringCurve_a₆]
     rw [show W.a₆ + x₁ * W.a₄ + x₁ ^ 2 * W.a₂ + x₁ ^ 3 - y₁ * W.a₃ - y₁ ^ 2 - x₁ * y₁ * W.a₁ = 0 by
       linear_combination -heq, mul_zero]
 

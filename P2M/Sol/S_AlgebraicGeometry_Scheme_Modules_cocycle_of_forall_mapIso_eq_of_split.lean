@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_of_openCover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_cocycle_of_forall_mapIso_eq_of_split
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem loc_comp (Tg Th Tgh : X ⟶ X) (emul : Tgh = Tg ≫ Th)
     {V : Scheme.{u}} (f₁ f₂ f₃ : V ⟶ X) (e₁₂ : f₁ ≫ Tg = f₂) (e₂₃ : f₂ ≫ Th = f₃) (e₁₃ : f₁ ≫ Tgh = f₃) :
     loc M f₁ f₂ Tg ψg e₁₂ ≫ loc M f₂ f₃ Th ψh e₂₃ = loc M f₁ f₃ Tgh ψgh e₁₃ := by
   subst emul hmul e₁₂ e₂₃
-  simp only [loc, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, pullbackCongr_hom_app,
+  simp only [loc, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, pullbackCongr_hom_app,
     pullbackCongr_inv_app, eqToHom_refl, Category.comp_id, CategoryTheory.Functor.map_comp, Category.assoc]
   rw [pullbackComp_assoc_app]
   simp only [eqToHom_refl, Category.comp_id]
@@ -77,7 +82,7 @@ theorem mapComp'_hom_app {V V' : Scheme.{u}} (f₁ : V ⟶ X) (w : V' ⟶ V) (N 
     (h : f₁.op.toLoc ≫ w.op.toLoc = (w ≫ f₁).op.toLoc) :
     (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₁.op.toLoc w.op.toLoc (w ≫ f₁).op.toLoc h).hom.toNatTrans.app N =
       (Scheme.Modules.pullbackComp w f₁).inv.app N := by
-  simp [Pseudofunctor.mapComp', Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Pseudofunctor.mapComp', Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
@@ -85,7 +90,7 @@ theorem mapComp'_inv_app {V V' : Scheme.{u}} (f₁ : V ⟶ X) (w : V' ⟶ V) (N 
     (h : f₁.op.toLoc ≫ w.op.toLoc = (w ≫ f₁).op.toLoc) :
     (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₁.op.toLoc w.op.toLoc (w ≫ f₁).op.toLoc h).inv.toNatTrans.app N =
       (Scheme.Modules.pullbackComp w f₁).hom.app N := by
-  simp [Pseudofunctor.mapComp', Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Pseudofunctor.mapComp', Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 

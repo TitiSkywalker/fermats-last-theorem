@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_qParam_mul
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ namespace ModularCurve
 namespace Realized
 
 theorem norm_qParam_lt_one_of_pos {h : ℝ} (hh : 0 < h) (τ : ℍ) : ‖𝕢 h (τ : ℂ)‖ < 1 := by
-  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (by simpa using τ.im_pos)
+  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (τ.im_pos)
   simpa using this
 
 theorem summable_norm_of_hasSum_qParam {h : ℝ} (hh : 0 < h) {a : ℕ → ℂ} {F : ℍ → ℂ}

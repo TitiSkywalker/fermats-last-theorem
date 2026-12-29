@@ -1,4 +1,10 @@
-import Mathlib.NumberTheory.NumberField.AdeleRing
+module
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

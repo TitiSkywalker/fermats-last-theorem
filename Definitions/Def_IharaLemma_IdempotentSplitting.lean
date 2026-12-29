@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.Tactic.LinearCombination
+module
+public import Mathlib.RingTheory.Idempotents
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.Tactic.LinearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace IharaLemma
 

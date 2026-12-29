@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularForm_exists_gamma_weight_two_forall_tendsto_slash_atImInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_weight_two_forall_tendsto_slash_atImInfty
 
 set_option autoImplicit false
@@ -219,7 +224,7 @@ lemma finsum_gamma_eq (v : SL(2, ℤ) → ℂ) (hv : ∀ (σ γ : SL(2, ℤ)), �
     rw [← hfst, Equiv.apply_symm_apply]
   simp_rw [this]
   rw [Fintype.sum_prod_type, Finset.sum_comm]
-  simp [Finset.sum_const, Finset.card_univ, Finset.mul_sum]
+  simp [Finset.sum_const, Finset.card_univ]
 
 theorem main (v : SL(2, ℤ) → ℂ)
     (hv : ∀ (σ γ : SL(2, ℤ)), γ ∈ Γ₀ N → ∀ j : ℤ, v (γ * σ * ModularGroup.T ^ j) = v σ)

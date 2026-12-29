@@ -1,22 +1,27 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
-import Theorems.Thm_Deformation_DieudonneModule_exact_map_hopfKerVal_map
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_primitives_of_forall_convPow_prime_eq_zero
-import Theorems.Thm_Deformation_mem_wittHom_one_iff_coeff_mem_primitives
-import Theorems.Thm_Deformation_wittHomShift_surjective_of_forall_convPow_eq_zero
-import Theorems.Thm_HopfAlgebra_exists_ne_zero_comul_eq_tmul_one_add_one_tmul_of_isLocalRing_cartierDual
-import Theorems.Thm_HopfAlgebra_isLocalRing_cartierDual_of_surjective
-import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
+public import Theorems.Thm_Deformation_DieudonneModule_exact_map_hopfKerVal_map
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_primitives_of_forall_convPow_prime_eq_zero
+public import Theorems.Thm_Deformation_mem_wittHom_one_iff_coeff_mem_primitives
+public import Theorems.Thm_Deformation_wittHomShift_surjective_of_forall_convPow_eq_zero
+public import Theorems.Thm_HopfAlgebra_exists_ne_zero_comul_eq_tmul_one_add_one_tmul_of_isLocalRing_cartierDual
+public import Theorems.Thm_HopfAlgebra_isLocalRing_cartierDual_of_surjective
+public import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual
 attribute [-instance] CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -169,7 +174,7 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hR : ∀ z : H ⊗[R] H,
       Algebra.TensorProduct.map (.id R (H ⧸ I)) (comul R I) (Algebra.TensorProduct.map π π z) =
@@ -178,10 +183,10 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hx : comul R I (π x) = Algebra.TensorProduct.map π π (comulAlgHom R H x) := by
-    simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    simp [π]
   simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, hx, hL, hR, assoc_map_map_apply]
   congr 1
   have hassoc : ∀ z : (H ⊗[R] H) ⊗[R] H,
@@ -233,8 +238,8 @@ private theorem lift_antipode_id_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (sAlgHom R) (.id R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk, antipode]
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp [antipode]
+  · simp
 
 private theorem lift_id_antipode_comp_map :
     (Algebra.TensorProduct.lift (.id R (H ⧸ I)) (antipode R I) fun _ _ => .all _ _).comp
@@ -242,8 +247,8 @@ private theorem lift_id_antipode_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (.id R H) (sAlgHom R) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
-  · simp [Ideal.Quotient.mkₐ_eq_mk, antipode]
+  · simp
+  · simp [antipode]
 
 private theorem lift_sAlgHom_comp_apply (z : H ⊗[R] H) :
     Algebra.TensorProduct.lift (sAlgHom R) (.id R H) (fun _ _ => .all _ _) z =
@@ -251,14 +256,14 @@ private theorem lift_sAlgHom_comp_apply (z : H ⊗[R] H) :
   induction z with
   | zero => simp
   | tmul x y => simp [LinearMap.rTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | add x y hx hy => simp [hx, hy]
 
 private theorem lift_id_sAlgHom_apply (z : H ⊗[R] H) :
     Algebra.TensorProduct.lift (.id R H) (sAlgHom R) (fun _ _ => .all _ _) z =
       LinearMap.mul' R H ((HopfAlgebra.antipode R).lTensor H z) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
+  | tmul x y => simp
   | add x y hx hy => simp [map_add, hx, hy]
 
 private theorem lift_sAlgHom_id_comp_comulAlgHom :
@@ -267,7 +272,7 @@ private theorem lift_sAlgHom_id_comp_comulAlgHom :
   refine AlgHom.ext fun x => ?_
   rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, lift_sAlgHom_comp_apply,
     HopfAlgebra.mul_antipode_rTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 private theorem lift_id_sAlgHom_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (.id R H) (sAlgHom R) fun _ _ => .all _ _).comp
@@ -275,7 +280,7 @@ private theorem lift_id_sAlgHom_comp_comulAlgHom :
   refine AlgHom.ext fun x => ?_
   rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, lift_id_sAlgHom_apply,
     HopfAlgebra.mul_antipode_lTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 theorem mul_antipode_rTensor_comul :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
@@ -396,7 +401,7 @@ private theorem mul'_map_aone_mul (β γ : WithConv (B →ₗ[k] k)) (a : B) (z 
       LinearMap.mul' k k (TensorProduct.map (dmul a β).ofConv γ.ofConv z) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul, dmul]
+  | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul]
   | add x y hx hy => simp only [mul_add, map_add, hx, hy]
 
 private theorem mul'_map_onea_mul (β γ : WithConv (B →ₗ[k] k)) (a : B) (z : B ⊗[k] B) :
@@ -404,7 +409,7 @@ private theorem mul'_map_onea_mul (β γ : WithConv (B →ₗ[k] k)) (a : B) (z 
       LinearMap.mul' k k (TensorProduct.map β.ofConv (dmul a γ).ofConv z) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul, dmul]
+  | tmul x y => simp [Algebra.TensorProduct.tmul_mul_tmul]
   | add x y hx hy => simp only [mul_add, map_add, hx, hy]
 
 theorem dmul_mul {a : B} (ha : comul (R := k) a = a ⊗ₜ[k] 1 + 1 ⊗ₜ[k] a)
@@ -496,7 +501,7 @@ theorem natCard_wittHom_one_eq [CharP k p] {B : Type v} [CommRing B] [HopfAlgebr
     exact congrArg Subtype.val hxy
   · rintro ⟨b, hb⟩
     refine ⟨⟨TruncatedWittVector.mk p fun _ => b, (Deformation.mem_wittHom_one_iff_coeff_mem_primitives
-      k p B _).2 (by simpa using hb)⟩, Subtype.ext (by simp)⟩
+      k p B _).2 (hb)⟩, Subtype.ext (by simp)⟩
 
 theorem natCard_eq_card_ker_mul_card_range {X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
     (f : X →+ Y) : Nat.card X = Nat.card f.ker * Nat.card f.range := by

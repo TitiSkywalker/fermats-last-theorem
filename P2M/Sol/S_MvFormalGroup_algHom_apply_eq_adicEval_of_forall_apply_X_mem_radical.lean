@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
 
 set_option autoImplicit false
@@ -97,7 +103,7 @@ theorem solution
         simp only [Set.mem_setOf_eq, Set.mem_iInter]
       rw [this, Filter.biInter_finset_mem]
       intro e _
-      refine IsOpen.mem_nhds ?_ (by simp [coeff_zero])
+      refine IsOpen.mem_nhds ?_ (by simp)
       exact (isOpen_discrete ({0} : Set R)).preimage (continuous_coeff (R := R) e)
     filter_upwards [hU] with f hf
 

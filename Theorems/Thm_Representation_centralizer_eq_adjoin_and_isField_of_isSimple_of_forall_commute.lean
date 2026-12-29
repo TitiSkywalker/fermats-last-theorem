@@ -1,7 +1,13 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.RingTheory.Adjoin.Basic
-import P2M.Util
-import P2M.Sol.S_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
+module
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RingTheory.Adjoin.Basic
+public import P2M.Util
+public import P2M.Sol.S_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Representation.centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
     {k : Type*} [Field k] {Γ : Type*} [Group Γ] {V : Type*} [AddCommGroup V] [Module k V]

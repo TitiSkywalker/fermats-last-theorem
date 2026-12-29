@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
 
 set_option autoImplicit false
@@ -108,7 +114,7 @@ theorem finitePresentation_of_faithfullyFlat [Module.FinitePresentation S (S ⊗
   have hFf : ⇑F = ⇑(f.lTensor S) := by
     funext z
     induction z using TensorProduct.induction_on with
-    | zero => simp [F]
+    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul a m => simp [F]
   have hF : Function.Surjective F := by
@@ -160,8 +166,7 @@ theorem invertible_of_faithfullyFlat [Module.Invertible S (S ⊗[R] M)] :
       | tmul φ m =>
         simp only [E, e1, e2, e3, θ, cR, LinearMap.comp_apply, LinearEquiv.coe_coe,
           LinearMap.lTensor_tmul, TensorProduct.lift.tmul, LinearMap.id_apply]
-        simp [-TensorProduct.tmul_smul, TensorProduct.AlgebraTensorModule.distribBaseChange_tmul,
-          dualBC_tmul, contractLeft_apply]
+        simp [-TensorProduct.tmul_smul, dualBC_tmul, contractLeft_apply]
 
         rw [TensorProduct.smul_tmul, smul_eq_mul, mul_one]
   have key : Function.Bijective (cR.lTensor S) := by

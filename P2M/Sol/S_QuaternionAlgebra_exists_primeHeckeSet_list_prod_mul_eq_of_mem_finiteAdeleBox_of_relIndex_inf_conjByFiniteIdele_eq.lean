@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_primeHeckeSet_of_finiteAdeleEvalAt_eq_conj_diagonal
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_primeHeckeSet_of_finiteAdeleEvalAt_eq_conj_diagonal
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_primeHeckeSet_list_prod_mul_eq_of_mem_finiteAdeleBox_of_relIndex_inf_conjByFiniteIdele_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -30,7 +33,7 @@ theorem map_prod_map_eq_pow_count {α M N : Type*} [DecidableEq α] [Monoid M] [
     · subst ha
       simp [pow_succ']
     · rw [h a List.mem_cons_self ha, one_mul]
-      simp [beq_iff_eq, ha]
+      simp [ha]
 
 theorem map_prod_map_eq_one {α M N : Type*} [Monoid M] [Monoid N]
     (f : M →* N) (t : α → M) (L : List α) (h : ∀ a ∈ L, f (t a) = 1) : f (L.map t).prod = 1 := by

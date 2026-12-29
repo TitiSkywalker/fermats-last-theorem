@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteAlong_inclusion_xHFunctionFieldBar_x1FunctionFieldBar
 
 set_option autoImplicit false

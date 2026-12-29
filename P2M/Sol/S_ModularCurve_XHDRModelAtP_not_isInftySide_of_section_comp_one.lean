@@ -1,23 +1,19 @@
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_eq_specMap_comp_iotaInf_of_isCuspidal_of_section
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_chartAlgInf_coe_eq_qExpand_jqModC_mul_inv_pow_and_coeffMap_eq_one_add
-import Theorems.Thm_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffEmb
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_exists_ratAlgEquiv_atkinLehner_gammaH_qExpand_diamondAutHBar
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_minimalPrimes_chartAlgInf_eq_pair_and_mem_iff_gauss_and_mem_range_comp_iff_le
-import Theorems.Thm_ModularCurve_XHDRLevel_comap_atkinLehner_valuationSubring_gauss_gammaH
-import Theorems.Thm_ModularCurve_XHDRLevel_mem_iff_coe_mem_nonunits_comap_atkinLehner_of_mem_minimalPrimes_chartAlgInf
-import Theorems.Thm_ModularCurve_map_j_sub_pow_mem_nonunits_gauss_of_coe_map_eq_qExpand
-import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import P2M.Util
+module
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_eq_specMap_comp_iotaInf_of_isCuspidal_of_section
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_chartAlgInf_coe_eq_qExpand_jqModC_mul_inv_pow_and_coeffMap_eq_one_add
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffEmb
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
+public import Theorems.Thm_ModularCurve_exists_ratAlgEquiv_atkinLehner_gammaH_qExpand_diamondAutHBar
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_minimalPrimes_chartAlgInf_eq_pair_and_mem_iff_gauss_and_mem_range_comp_iff_le
+public import Theorems.Thm_ModularCurve_XHDRLevel_mem_iff_coe_mem_nonunits_comap_atkinLehner_of_mem_minimalPrimes_chartAlgInf
+public import Theorems.Thm_ModularCurve_map_j_sub_pow_mem_nonunits_gauss_of_coe_map_eq_qExpand
+public import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_not_isInftySide_of_section_comp_one
 attribute [-instance] ModularCurve.TwoChart.isOpenImmersion_fInf ModularCurve.TwoChart.isOpenImmersion_ιFin ModularCurve.TwoChart.isOpenImmersion_ιInf ModularCurve.TwoChart.isOpenImmersion_fFin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.TwoChart.coe_jChartFin ModularCurve.TwoChart.ιFin_modelTo ModularCurve.TwoChart.ιInf_modelTo ModularCurve.TwoChart.ιInf_modelTo_assoc ModularCurve.TwoChart.coe_jInvChartInf ModularCurve.TwoChart.ιFin_modelTo_assoc AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.CurveModel.coe_primeEquivChartPlaces CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply ModularCurve.ProjectiveLine.map_mk WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -40,7 +36,7 @@ theorem coeffEmb_injective (L : Type*) [Field L] [CharZero L] [Algebra ℚ L] :
   intro x y h
   ext k
   have := congrArg (fun s : LaurentSeries L => s.coeff k) h
-  simpa [coeffEmb_coeff] using this
+  simpa using this
 
 theorem coeffEmb_rat (x : LaurentSeries ℚ) : coeffEmb ℚ x = x := by
   rw [coeffEmb, coeffMap_congr (f := algebraMap ℚ ℚ) (g := RingHom.id ℚ) (RingHom.ext fun _ => rfl), coeffMap_id]
@@ -359,7 +355,7 @@ theorem false_of_hasValue_inv_of_isCuspidal
     have h1 : ((cu⁻¹ : (↥A)ˣ) : ↥A) * c = 1 := by rw [← hcu']; exact Units.inv_mul cu
     have h2 : (((cu⁻¹ : (↥A)ˣ) : ↥A) : AlgebraicClosure ℚ) * ((c : ↥A) : AlgebraicClosure ℚ) = 1 := by
       have := congrArg (fun t : ↥A => (t : AlgebraicClosure ℚ)) h1
-      simpa using this
+      exact this
     exact eq_inv_of_mul_eq_one_left h2
   have hvx' : W.HasValue x (((cu⁻¹ : (↥A)ˣ) : ↥A) : AlgebraicClosure ℚ) := by
     rw [hdinv]; exact hvx

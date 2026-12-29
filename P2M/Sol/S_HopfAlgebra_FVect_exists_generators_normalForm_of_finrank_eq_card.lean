@@ -1,37 +1,42 @@
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Hom
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.Nakayama
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.Fixed
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Data.Nat.Choose.Lucas
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.LinearAlgebra.Basis.SMul
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Algebra.DualNumber
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.RingTheory.Ideal.GoingUp
-import Theorems.Thm_CyclicPowerRelations_presentation
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Hom
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.Fixed
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.LinearAlgebra.TensorProduct.Quotient
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.Data.Nat.Choose.Lucas
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Basis
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Theorems.Thm_CyclicPowerRelations_presentation
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_FVect_exists_generators_normalForm_of_finrank_eq_card
 
 universe u v w
@@ -96,7 +101,7 @@ private theorem act_zero_eq (hadd : ActAdd act) (x : B) :
             WithConv.toConv ((act 0 : B →ₐ[R] B).toLinearMap ∘ₗ HopfAlgebra.antipode R)) := by rw [hw, mul_one]
       _ = 1 := by rw [← mul_assoc, hu, hw]
   have h2 := LinearMap.congr_fun (congrArg WithConv.ofConv h1) x
-  simpa [LinearMap.convOne_def] using h2
+  simpa using h2
 
 omit [Field F] in
 
@@ -495,7 +500,7 @@ private theorem exists_pow_eq_of_additive {j : ℕ} (hj : 1 ≤ j)
   haveI := charP_of_card p r hF
   letI : Algebra (ZMod p) F := ZMod.algebra F p
   have key : ∀ a b : F, (a + b) ^ j = a ^ j + b ^ j := fun a b =>
-    ι.injective (by simpa [map_pow, map_add] using hadd a b)
+    ι.injective (by simpa [map_add] using hadd a b)
   obtain ⟨⟨n, hn⟩, hθ⟩ :=
     (FiniteField.bijective_frobeniusAlgHom_pow (ZMod p) F).2 (powAlgHom p j (by omega) key)
   have hfr : Module.finrank (ZMod p) F = r := by
@@ -566,8 +571,7 @@ private theorem isCompl_one_aug :
     rw [h2, zero_smul]
   · rw [Submodule.eq_top_iff']
     intro x
-    have hx : x = Coalgebra.counit (R := R) x • (1 : B) + (x - Coalgebra.counit (R := R) x • (1 : B)) := by
-      exact (add_sub_cancel _ _).symm
+    have hx : x = Coalgebra.counit (R := R) x • (1 : B) + (x - Coalgebra.counit (R := R) x • (1 : B)) := (add_sub_cancel _ _).symm
     rw [hx]
     refine Submodule.add_mem_sup (Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self (1 : B))) ?_
     rw [mem_augSub, map_sub, map_smul, Bialgebra.counit_one, smul_eq_mul, mul_one, sub_self]
@@ -676,7 +680,7 @@ private theorem finrank_eq_one_add_sum :
   have hEfix : ∀ o, ∀ x ∈ N o, E o x = x := by
     rintro (_ | j) x hx
     · obtain ⟨s, rfl⟩ := LinearMap.mem_range.mp hx
-      simp [E, Algebra.linearMap_apply, Bialgebra.counit_algebraMap]
+      simp [E, Bialgebra.counit_algebraMap]
     · exact Qp_eq_self hone hmul χ hc hx
   have hEkill : ∀ o o', o ≠ o' → ∀ x ∈ N o', E o x = 0 := by
     rintro (_ | j) (_ | j') hne x hx
@@ -751,7 +755,7 @@ private theorem linearIndependent_eval (K : Type*) [Field K] [Algebra R K] {ι :
   have h := hAcols.map' (LinearEquiv.funCongrLeft K K σ).toLinearMap (LinearEquiv.ker _)
   convert h using 1
   all_goals try rfl
-  all_goals (funext i; funext f; simp [A, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply, Matrix.col_apply])
+  all_goals (funext i; funext f; simp [A, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply])
 
 omit [IsLocalRing R] [Module.Free R B] [Module.Finite R B] in
 include hone hmul hadd hF in
@@ -810,7 +814,7 @@ private theorem finrank_piece_le_one (j : ℕ) : Module.finrank R (piece hone hm
   let bC := Module.Free.chooseBasis R (LinearMap.ker rQ)
   let bB := (bN.prod bC).map (Submodule.prodEquivOfIsCompl (p := N) (q := LinearMap.ker rQ) hcompl)
   have hbB : ∀ k, bB (Sum.inl k) = (bN k : B) := fun k => by
-    simp [bB, Module.Basis.prod_apply, Submodule.coe_prodEquivOfIsCompl']
+    simp [bB, Module.Basis.prod_apply]
 
   have hcardι : Nat.card (B →ₐ[R] L) =
       Fintype.card (Module.Free.ChooseBasisIndex R N ⊕ Module.Free.ChooseBasisIndex R (LinearMap.ker rQ)) := by
@@ -851,8 +855,7 @@ private theorem finrank_piece_le_one (j : ℕ) : Module.finrank R (piece hone hm
     dsimp only
     rw [hw k]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self w)
-  have h3 : Module.finrank L (Submodule.span L ({w} : Set ((B →ₐ[R] L) → L))) ≤ 1 := by
-    simpa using finrank_span_le_card ({w} : Set ((B →ₐ[R] L) → L))
+  have h3 : Module.finrank L (Submodule.span L ({w} : Set ((B →ₐ[R] L) → L))) ≤ 1 := finrank_span_le_card ({w} : Set ((B →ₐ[R] L) → L))
   calc Module.finrank R N = Fintype.card (Module.Free.ChooseBasisIndex R N) := Module.finrank_eq_card_chooseBasisIndex R N
     _ = Module.finrank L (Submodule.span L (Set.range fun k => fun f : B →ₐ[R] L => f (bN k : B))) := h1
     _ ≤ Module.finrank L (Submodule.span L ({w} : Set ((B →ₐ[R] L) → L))) := Submodule.finrank_mono h2
@@ -895,8 +898,8 @@ private theorem exists_gen_piece :
       have e := b.sum_repr ⟨y', hy'⟩
       rw [hsingle] at e
       have e' := congrArg Subtype.val e
-      simpa using e'.symm
-    · have h0 : c • b k = 0 := Subtype.ext (by simpa using hc)
+      exact e'.symm
+    · have h0 : c • b k = 0 := Subtype.ext (hc)
       have h1 : ∑ i, (fun _ => c) i • b i = 0 := by rw [hsingle]; exact h0
       exact Fintype.linearIndependent_iff.mp b.linearIndependent (fun _ => c) h1 k
   choose! Y hY' using hY
@@ -1010,7 +1013,7 @@ private theorem act_add_sub_mem_sq {x : B} (hx : x ∈ augIdeal R B) (a b : F) :
   have h1 : act (a + b) x = LinearMap.mul' R B (TensorProduct.map (act a : B →ₐ[R] B).toLinearMap
       (act b : B →ₐ[R] B).toLinearMap (Coalgebra.comul (R := R) x)) := by
     have := LinearMap.congr_fun (hadd a b) x
-    simpa using this
+    exact this
 
   have hrem : ∀ t : B ⊗[R] B, LinearMap.mul' R B (TensorProduct.map (act a : B →ₐ[R] B).toLinearMap
       (act b : B →ₐ[R] B).toLinearMap (TensorProduct.map (piAug R B) (piAug R B) t)) ∈ (augIdeal R B) ^ 2 := by
@@ -1081,7 +1084,7 @@ private theorem piece_le_sq_sup_of_not_fundamental {j : ℕ} (hj1 : 1 ≤ j)
   intro x hx
   obtain ⟨hx1, hx2⟩ := Submodule.mem_inf.mp hx
   have hεx : Coalgebra.counit (R := R) x = 0 := (mem_augSub (R := R)).mp hx2
-  have hxI : x ∈ augIdeal R B := (RingHom.mem_ker).mpr (by simpa using hεx)
+  have hxI : x ∈ augIdeal R B := (RingHom.mem_ker).mpr (hεx)
 
   have hna : ¬ ∀ a b : F, ι (a + b) ^ j = ι a ^ j + ι b ^ j := fun H => by
     obtain ⟨i, hi, h⟩ := exists_pow_eq_of_additive (p := p) (r := r) (hF := hF) (χ := χ) (ι := ι) hj1 H
@@ -1217,13 +1220,13 @@ private theorem adjoin_eq_top_of_aug_pow_le (X : Fin r → B) (hXI : ∀ i, X i 
 
       obtain ⟨w, hw, mu, hmu, rfl⟩ := Submodule.mem_sup.mp (ih hu)
       obtain ⟨cu, hcu, iu, hiu, rfl⟩ := Submodule.mem_sup.mp hw
-      have hv1 : v ∈ (I ^ 1).restrictScalars R := by simpa [pow_one] using hv
+      have hv1 : v ∈ (I ^ 1).restrictScalars R := by simpa using hv
       obtain ⟨w', hw', mv, hmv, rfl⟩ := Submodule.mem_sup.mp (hbase hv1)
       obtain ⟨cv, hcv, iv, hiv, rfl⟩ := Submodule.mem_sup.mp hw'
       obtain ⟨hcuC, hcuI⟩ := Submodule.mem_inf.mp hcu
       obtain ⟨hcvC, hcvI⟩ := Submodule.mem_inf.mp hcv
       have hcuI' : cu ∈ I ^ m := hcuI
-      have hcvI' : cv ∈ I := by simpa [pow_one] using (hcvI : cv ∈ I ^ 1)
+      have hcvI' : cv ∈ I := by simpa using (hcvI : cv ∈ I ^ 1)
       have hiuI : iu ∈ I ^ (m + 1) := hiu
       have hivI : iv ∈ I ^ 2 := hiv
 
@@ -1371,7 +1374,7 @@ private theorem one_or_card_points (hrank : Module.finrank R B = p ^ r) (K : Typ
       · rw [Ideal.span_le]
         intro y hy
         have hy' : y ∈ augSub R B := hS ▸ Submodule.subset_span hy
-        exact (RingHom.mem_ker).mpr (by simpa using (mem_augSub (R := R)).mp hy')
+        exact (RingHom.mem_ker).mpr ((mem_augSub (R := R)).mp hy')
       · intro y hy
         have hy' : y ∈ augSub R B := (mem_augSub (R := R)).mpr (by simpa using (RingHom.mem_ker).mp hy)
         rw [← hS] at hy'
@@ -1464,7 +1467,7 @@ private theorem adjoin_singleton_eq_top_of_card_points (hrank : Module.finrank R
   let v : κ → B := fun i => bB i₀ ^ (τ i : ℕ)
   have hW : E * (bB.toMatrix v).map (algebraMap R K) = Matrix.of (fun i' i => ((σ.symm i') (bB i₀)) ^ (τ i : ℕ)) := by
     ext i' i
-    simp only [Matrix.mul_apply, Matrix.map_apply, Matrix.of_apply, E]
+    simp only [Matrix.map_apply, Matrix.of_apply, E]
     calc ∑ j, (σ.symm i') (bB j) * algebraMap R K (bB.toMatrix v j i)
         = (σ.symm i') (∑ j, bB.toMatrix v j i • bB j) := by
           rw [map_sum]
@@ -1476,7 +1479,7 @@ private theorem adjoin_singleton_eq_top_of_card_points (hrank : Module.finrank R
     have e : (Matrix.of fun i' i => ((σ.symm i') (bB i₀)) ^ (τ i : ℕ)) =
         (Matrix.vandermonde fun m => (σ.symm (τ.symm m)) (bB i₀)).submatrix τ τ := by
       ext i' i
-      simp [Matrix.vandermonde_apply, Matrix.submatrix_apply]
+      simp [Matrix.vandermonde_apply]
     rw [e, Matrix.det_submatrix_equiv_self, Matrix.det_vandermonde_ne_zero_iff]
     exact hvinj.comp (σ.symm.injective.comp τ.symm.injective)
 
@@ -1527,7 +1530,7 @@ private theorem adjoin_singleton_eq_top_of_card_points' (hq : IsUnit ((p ^ r : R
     exact ⟨c', Subtype.ext (by simp [hc'])⟩
   let bN : Module.Basis Unit R N := Module.Basis.mk hli hsp
   have hbN : (bN () : B) = x₀ := by
-    simp [bN, Module.Basis.mk_apply]
+    simp [bN]
 
   let rQ : B →ₗ[R] N := LinearMap.codRestrict _ (Qp hone hmul χ c 1) (Qp_mem hone hmul χ c 1)
   have hrQ : ∀ w : N, rQ w = w := fun w => Subtype.ext (Qp_eq_self hone hmul χ hc w.2)
@@ -1572,7 +1575,7 @@ private theorem exists_algHom_of_solution (p r : ℕ) [NeZero r] (Xv : Fin r →
     intro P hP
     have hP' : P ∈ RingHom.ker (aeval (R := R) Xv).toRingHom := by simpa [RingHom.mem_ker] using hP
     have hPk := hle (hker ▸ hP')
-    simpa [RingHom.mem_ker] using hPk
+    simpa using hPk
   let e := Ideal.quotientKerAlgEquivOfSurjective hsurj
   let φ := Ideal.Quotient.liftₐ (RingHom.ker (aeval (R := R) Xv)) (aeval x) hI
   refine ⟨φ.comp e.symm.toAlgHom, fun i => ?_⟩
@@ -1720,7 +1723,7 @@ theorem solution
     fun i l => (mem_eig _).mp (Submodule.mem_inf.mp (hXpiece i)).1 l
   have h5 : ∀ i : Fin r, Coalgebra.counit (R := R') (X i) = 0 :=
     fun i => (mem_augSub (R := R')).mp (Submodule.mem_inf.mp (hXpiece i)).2
-  have hXI : ∀ i : Fin r, X i ∈ augIdeal R' B := fun i => (RingHom.mem_ker).mpr (by simpa using h5 i)
+  have hXI : ∀ i : Fin r, X i ∈ augIdeal R' B := fun i => (RingHom.mem_ker).mpr (h5 i)
 
   have hpow : ∀ i : Fin r, X i ^ p ∈ piece hone hmul χ (p ^ ((i + 1 : Fin r) : ℕ)) := by
     intro i
@@ -1756,7 +1759,7 @@ theorem solution
   have h4 : ∀ i : Fin r, δ i ∣ (p : R') := by
     intro i
     have h := dvd_of_sq p r hp.two_le X δ hsurj hker (Bialgebra.counitAlgHom R' B)
-      (fun j => by simpa using h5 j) (i + 1)
+      (fun j => h5 j) (i + 1)
       (p_smul_mem_sq (hone := hone) (hadd := hadd) (p := p) (r := r) (hF := hF) (hXI (i + 1)))
     simpa using h
   exact ⟨X, δ, h1, hδ, h4, h5, hgen⟩

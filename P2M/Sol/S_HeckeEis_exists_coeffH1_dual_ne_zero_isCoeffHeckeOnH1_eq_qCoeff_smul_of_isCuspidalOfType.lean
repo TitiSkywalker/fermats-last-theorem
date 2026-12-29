@@ -1,13 +1,18 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
-import Theorems.Thm_CuspForm_IsNewform_exists_linearMap_fixedSubmodule_H1_gammaH_laws_of_isCuspidalOfType
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
+public import Theorems.Thm_CuspForm_IsNewform_exists_linearMap_fixedSubmodule_H1_gammaH_laws_of_isCuspidalOfType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffH1_dual_ne_zero_isCoeffHeckeOnH1_eq_qCoeff_smul_of_isCuspidalOfType
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.FullLevel.instAddCommGroupJac ModularCurve.FullLevel.instFintypeIdx ModularCurve.FullLevel.instMulActionAlgEquivRatAlgebraicClosureIdx ModularCurve.FullLevel.instDecidableEqIdx AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule
 attribute [-instance] ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime CuspForm.GammaH_finiteIndex HeckeIntegralSeam.finite_padicInt_quotient_span_p
@@ -53,11 +58,11 @@ private theorem conj_1b
         (1 : Matrix (Fin 2) (Fin 2) (ZMod q)) i j := by
       intro i j
       have h := congrArg (fun m : CuspidalType.GL2 q => (m : Matrix (Fin 2) (Fin 2) (ZMod q)) i j) hx
-      simpa using h
+      exact h
     refine ⟨?_, ?_, ?_⟩
-    · simpa using h' 0 1
-    · simpa using h' 1 0
-    · simpa using h' 1 1
+    · exact h' 0 1
+    · exact h' 1 0
+    · exact h' 1 1
   have hdvd_b : ∀ x : ↥red.ker, (q : ℤ) ∣ ((x : Gamma0 N) : Matrix.SpecialLinearGroup (Fin 2) ℤ) 0 1 :=
     fun x => (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp (hker x).1
   have hcop : IsCoprime (N : ℤ) (q : ℤ) :=
@@ -85,7 +90,7 @@ private theorem conj_1b
     rw [hH₁, MonoidHom.mem_ker]
     ext
     rw [ZMod.unitsMap_val, CohCarrier.val_gamma0Units, Units.val_one]
-    simp only [Gamma0Map, MonoidHom.coe_mk, OneHom.coe_mk, CohCarrier.conjUpperMat_apply_11]
+    simp only [Gamma0Map, OneHom.coe_mk, CohCarrier.conjUpperMat_apply_11]
     exact (ZMod.cast_intCast ((dvd_pow_self q two_ne_zero).mul_left N) _).trans (hker x).2.2
   refine ⟨{ toFun := fun x => ⟨_, hmem x⟩
             map_one' := ?_

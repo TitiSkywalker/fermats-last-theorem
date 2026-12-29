@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_sub_sub_mul_le_mul_sq_of_mem_affinoid_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_v_sub_sub_mul_le_mul_sq_of_mem_affinoid_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_v_sub_sum_div_sub_le_of_forall_eq_mul_prod_zpow_mul_one_add
 
 set_option autoImplicit false
@@ -66,8 +71,7 @@ lemma v_prodRem_le {ι : Type} [DecidableEq ι] (T : Finset ι) (x : ι → K) {
     rw [map_mul]
     exact mul_le_mul' hP1 hy
 
-lemma v_one_add_eq_one {u : K} (hu : Valued.v u < 1) : Valued.v (1 + u) = 1 := by
-  simpa using Valuation.map_one_add_of_lt Valued.v hu
+lemma v_one_add_eq_one {u : K} (hu : Valued.v u < 1) : Valued.v (1 + u) = 1 := Valuation.map_one_add_of_lt Valued.v hu
 
 lemma v_one_add_pow_sub_le (u : K) (hu : Valued.v u ≤ 1) (n : ℕ) :
     Valued.v ((1 + u) ^ n - 1 - (n : K) * u) ≤ Valued.v u ^ 2 := by
@@ -210,7 +214,7 @@ theorem solution
   have hfac : ∀ t ∈ T, ((z : K) - algebraMap K₀ K t) ^ (m t) = ((b : K) - algebraMap K₀ K t) ^ (m t) * (1 + x t) := by
     intro t ht
     have h1 : (z : K) - algebraMap K₀ K t = ((b : K) - algebraMap K₀ K t) * (1 + u t) := by
-      simp only [hu, hε]
+      simp only [hu]
       field_simp [hbt0 t ht]
       ring
     rw [h1, mul_zpow]
@@ -229,7 +233,7 @@ theorem solution
   have hxlin : ∀ t ∈ T, Valued.v (x t - lin t) ≤ Valued.v ε * Valued.v ε := by
     intro t ht
     have h1 : x t - lin t = (1 + u t) ^ (m t) - 1 - (m t : K) * u t := by
-      simp only [hx, hlin, hu]; ring
+      simp only [hx, hlin]; ring
     rw [h1, ← pow_two, ← hvu t ht]
     exact LocCore.v_one_add_zpow_sub_le (u t) (by rw [hvu t ht]; exact hz) (m t)
   have hxle : ∀ t ∈ T, Valued.v (x t) ≤ Valued.v ε := by
@@ -268,7 +272,7 @@ theorem solution
   have key : (f : ↥(upperHalfPlane K₀ K) → K) z - (f : ↥(upperHalfPlane K₀ K) → K) b * (1 + ((∑ t ∈ T, (m t : K) / ((b : K) - algebraMap K₀ K t)) + e / (1 + (h : ↥(upperHalfPlane K₀ K) → K) b)) * ((z : K) - (b : K))) =
       (f : ↥(upperHalfPlane K₀ K) → K) b * ((P - 1 - S) + ((P - 1) * xh + ((S - L) + (xh - e / (1 + (h : ↥(upperHalfPlane K₀ K) → K) b) * ε)))) := by
     rw [hFz, add_mul, Finset.sum_mul]
-    simp only [hL, hlin, hε]
+    simp only [hlin, hε]
     ring
   rw [key, map_mul, pow_two]
   refine mul_le_mul' le_rfl ?_

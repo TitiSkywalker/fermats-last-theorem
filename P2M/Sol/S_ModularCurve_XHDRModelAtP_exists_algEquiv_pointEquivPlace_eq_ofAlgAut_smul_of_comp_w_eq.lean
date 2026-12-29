@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_algEquiv_pointEquivPlace_eq_ofAlgAut_smul_of_comp_w_eq
 
 set_option autoImplicit false
@@ -145,7 +150,7 @@ theorem pointEquivPlace_eq_smul (y y' : {q : Spec (CommRingCat.of K) ⟶ Mdl.C /
   rw [CurveModel.pointEquivPlace_apply, CurveModel.pointEquivPlace_apply]
   apply placeOfPoint_eq_smul
   have := congrArg (fun f : Spec (CommRingCat.of K) ⟶ Mdl.C => f.base (IsLocalRing.closedPoint K)) h
-  simpa using this
+  exact this
 
 end Points
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem solution
       intro x hx
       have hx𝔪 : x ∈ Ideal.span {π} := hmax ▸ hP𝔪 hx
       obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.1 hx𝔪
-      have hy : y ∈ P := ((hP.mem_or_mem (by simpa [mul_comm] using hx)).resolve_right hπP)
+      have hy : y ∈ P := ((hP.mem_or_mem (by simpa using hx)).resolve_right hπP)
       rw [mul_comm]
       exact Submodule.smul_mem_smul (hmax ▸ Ideal.mem_span_singleton_self π) hy
     have hPbot : P = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal A) P

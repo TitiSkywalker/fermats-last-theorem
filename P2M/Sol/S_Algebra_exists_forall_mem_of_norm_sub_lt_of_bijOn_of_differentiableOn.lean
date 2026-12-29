@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_bijOn_eval_differentiableOn_of_smooth_of_kaehlerDifferential
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_forall_mem_of_norm_sub_lt_of_bijOn_of_differentiableOn
 
 set_option autoImplicit false
@@ -140,7 +145,7 @@ theorem mem_branch_of_near
     intro s _
     have := (hFc s).preimage_mem_nhds (Metric.ball_mem_nhds (F s z₁) hε')
     filter_upwards [this] with z hz
-    simpa [Metric.mem_ball, dist_eq_norm] using hz
+    simpa [dist_eq_norm] using hz
   obtain ⟨δ₁, hδ₁, hball⟩ := Metric.eventually_nhds_iff_ball.mp hev
 
   have hbranch : ∀ z ∈ Metric.ball z₁ δ₁, ∃ σ ∈ 𝒰, σ t = z ∧ σ ∈ 𝒰' := by

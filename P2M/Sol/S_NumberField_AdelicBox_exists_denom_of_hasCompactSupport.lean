@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_exists_denom_of_hasCompactSupport
 
 open NumberField NumberField.AdelicBox IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
@@ -32,7 +38,7 @@ theorem solution
       subset_tsupport h hκ
 
     have hκcov := hT hκ_supp
-    simp only [Finset.mem_coe, Set.mem_iUnion, exists_prop] at hκcov
+    simp only [Set.mem_iUnion, exists_prop] at hκcov
     obtain ⟨s₀, hs₀T, hκU⟩ := hκcov
 
     have hd_mul : algebraMap (𝓞 F) (FiniteAdeleRing (𝓞 F) F) (∏ s ∈ T, (s : 𝓞 F))

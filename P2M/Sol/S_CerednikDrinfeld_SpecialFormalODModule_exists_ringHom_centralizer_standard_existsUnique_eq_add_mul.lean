@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_LubinTateModule
-import Definitions.Def_CerednikDrinfeld_StandardFormalODModule
-import Theorems.Thm_MvFormalGroup_End_injective_and_forall_exists_eq_of_forall_commute_of_toPowerSeries_eq_X_pow_card
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_LubinTateModule
+public import Definitions.Def_CerednikDrinfeld_StandardFormalODModule
+public import Theorems.Thm_MvFormalGroup_End_injective_and_forall_exists_eq_of_forall_commute_of_toPowerSeries_eq_X_pow_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_ringHom_centralizer_standard_existsUnique_eq_add_mul
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ def mxMul (x y : Fin 2 → Fin 2 → ES j) : Fin 2 → Fin 2 → ES j :=
 
 theorem Mx_mul (x y : Fin 2 → Fin 2 → ES j) : Mx j x * Mx j y = Mx j (mxMul j x y) := by
   simp only [Mx, mxMul, add_mul, mul_add, cell_mul_cell, Fin.isValue, ↓reduceIte, one_ne_zero,
-    zero_ne_one, add_zero, zero_add, cell_add]
+    zero_ne_one, add_zero, cell_add]
   abel
 
 theorem Mx_one : Mx j (fun i i' => if i = i' then 1 else 0) = 1 := by
@@ -64,7 +69,7 @@ def diag (x y : ES j) : Fin 2 → Fin 2 → ES j := fun i i' => if i = i' then (
 def anti (x y : ES j) : Fin 2 → Fin 2 → ES j := fun i i' => if i = i' then 0 else (if i = 0 then x else y)
 
 theorem Mx_diag (x y : ES j) : Mx j (diag j x y) = cell j 0 0 x + cell j 1 1 y := by
-  simp only [Mx, diag, Fin.isValue, ↓reduceIte, zero_ne_one, one_ne_zero, cell_zero, add_zero, zero_add]
+  simp only [Mx, diag, ↓reduceIte, zero_ne_one, one_ne_zero, cell_zero, add_zero, zero_add]
 
 theorem Mx_anti (x y : ES j) : Mx j (anti j x y) = cell j 0 1 x + cell j 1 0 y := by
   simp only [Mx, anti, Fin.isValue, ↓reduceIte, zero_ne_one, one_ne_zero, cell_zero, add_zero, zero_add]
@@ -79,7 +84,7 @@ theorem mxMul_diag_left (x y : ES j) (m : Fin 2 → Fin 2 → ES j) :
     mxMul j (diag j x y) m = fun i i' => (if i = 0 then x else y) * m i i' := by
   funext i i'
   revert i i'
-  simp only [Fin.forall_fin_two, mxMul, diag, Fin.isValue, ↓reduceIte, one_ne_zero, zero_ne_one, zero_mul,
+  simp only [Fin.forall_fin_two, mxMul, diag, ↓reduceIte, one_ne_zero, zero_ne_one, zero_mul,
     add_zero, zero_add, and_self]
 
 theorem mxMul_diag_right (x y : ES j) (m : Fin 2 → Fin 2 → ES j) :
@@ -93,7 +98,7 @@ theorem mxMul_anti_left (x y : ES j) (m : Fin 2 → Fin 2 → ES j) :
     mxMul j (anti j x y) m = fun i i' => if i = 0 then x * m 1 i' else y * m 0 i' := by
   funext i i'
   revert i i'
-  simp only [Fin.forall_fin_two, mxMul, anti, Fin.isValue, ↓reduceIte, one_ne_zero, zero_ne_one, zero_mul,
+  simp only [Fin.forall_fin_two, mxMul, anti, ↓reduceIte, one_ne_zero, zero_ne_one, zero_mul,
     add_zero, zero_add, and_self]
 
 theorem mxMul_anti_right (x y : ES j) (m : Fin 2 → Fin 2 → ES j) :
@@ -214,9 +219,9 @@ theorem entries_of_mem {E : EF j} (hE : E ∈ S j) : Entries j E := by
   rw [mxMul_anti_left, mxMul_anti_right] at hV
   refine ⟨fun a => ?_, fun a => ?_, ?_, ?_⟩
   · have := congrFun (congrFun (hA a) 0) 0
-    simpa using this
+    exact this
   · have := congrFun (congrFun (hA a) 1) 0
-    simpa using this
+    exact this
   · have := congrFun (congrFun hV 1) 0
     simpa using this.symm
   · have := congrFun (congrFun hV 0) 0
@@ -342,7 +347,7 @@ theorem coords_unique {a c a' c' : 𝕆} (h : (A j a + A j c * Ψ j : S j) = A j
   have h'' := Mx_inj j h'
   have h00 := congrFun (congrFun h'' 0) 0
   have h10 := congrFun (congrFun h'' 1) 0
-  simp only [coordMx, Fin.isValue, ↓reduceIte, one_ne_zero] at h00 h10
+  simp only [coordMx, Fin.isValue, ↓reduceIte] at h00 h10
   exact ⟨(oneDim j).1 h00, (oneDim j).1 (mul_phi_cancel j h10)⟩
 
 theorem existsUnique_coords (e : S j) : ∃! ac : 𝕆 × 𝕆, e = A j ac.1 + A j ac.2 * Ψ j := by

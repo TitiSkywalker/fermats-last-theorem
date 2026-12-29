@@ -1,17 +1,20 @@
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_HahnSeries_Monodromy
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_HahnSeries_isAlgClosed_rat
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
-import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
-import Definitions.Def_ModularCurve_SpecialisationBridge
-import Definitions.Def_ModularCurve_HahnSpecialise
-import Theorems.Thm_ModularCurve_HahnSpecialise_specialiseCycSub_bijective
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_HahnSeries_Monodromy
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
+public import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
+public import Definitions.Def_ModularCurve_SpecialisationBridge
+public import Theorems.Thm_ModularCurve_HahnSpecialise_specialiseCycSub_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_B3_specialisationEquivariance_level
 
 set_option autoImplicit false
@@ -278,7 +281,7 @@ theorem goodModel_1728_eq : goodModel 1728 =
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
   · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
     linear_combination h1
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, val_inv_sU]
     ring
   · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
     ring
@@ -301,11 +304,11 @@ theorem goodModel_zero_eq : goodModel 0 =
     congr 1 <;> norm_num
   rw [goodModel, scaleVC_zero, nearCurve_eq_ofJNe0Or1728, variableChange_def]
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, val_inv_sU]
     ring
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, hA]
     ring
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, hA]
     ring
   · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU, map_mul, map_pow, map_sub, map_neg,
       map_div₀, map_one, map_ofNat, HahnSeries.ofPowerSeries_C, HahnSeries.ofPowerSeries_X]
@@ -584,7 +587,7 @@ theorem heq_vcInvFun_mul (γ δ : VariableChange K) (W : WeierstrassCurve K)
       field_simp
       ring
     · simp only [WeierstrassCurve.Affine.vcXInv, WeierstrassCurve.Affine.vcYInv,
-        VariableChange.mul_def, mul_inv_rev, Units.val_mul, Units.val_inv_eq_inv_val]
+        VariableChange.mul_def, Units.val_mul, Units.val_inv_eq_inv_val]
       field_simp
       ring
 
@@ -822,7 +825,7 @@ theorem m_single_quarter_1728 {m : H ≃ₐ[Qbar] H} (hm : m ∈ HahnSeries.mono
   rw [HahnSeries.hahnTwist_single] at hζs ⊢
   have hval : (χ (Multiplicative.ofAdd (3 / 4 : ℚ)) : Qbar) = ζ := by
     have hcoeff := congrArg (fun z : H => z.coeff (3 / 4 : ℚ)) hζs
-    simpa [HahnSeries.coeff_single_same] using hcoeff
+    simpa using hcoeff
   have hc4 : (χ (Multiplicative.ofAdd (1 / 4 : ℚ)) : Qbar) ^ 4 = 1 := by
     have h14 : (4 : ℕ) • (1 / 4 : ℚ) = (1 : ℚ) := by norm_num
     have h := HahnSeries.mem_monoChar_iff.mp hχ

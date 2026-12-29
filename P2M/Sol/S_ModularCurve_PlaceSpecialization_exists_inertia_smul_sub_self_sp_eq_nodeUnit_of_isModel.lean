@@ -1,46 +1,33 @@
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_ProlongationTuple
+module
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_ProlongationTuple
 
-import Theorems.Thm_ModularCurve_PlaceSpecialization_IsGluedSpecialization_isGoodClass_and_toPic0Pair_apply_smul_sub_self_of_isModel
-import Theorems.Thm_ModularCurve_PlaceSpecialization_gluedSpecialization_componentMap_injective_primeToTorsion_of_isModel
-import Theorems.Thm_AlgebraicCurve_Pic0_finite_and_card_torsion_le_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_IsGluedSpecialization_isGoodClass_and_toPic0Pair_apply_smul_sub_self_of_isModel
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_gluedSpecialization_componentMap_injective_primeToTorsion_of_isModel
+public import Theorems.Thm_AlgebraicCurve_Pic0_finite_and_card_torsion_le_of_natCast_ne_zero
 
-import Theorems.Thm_ValuationSubring_exists_tame_generator_inertiaSubgroupIn
-import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldBar_mul_add_one_eq_of_ssPlaces
-import Theorems.Thm_ModularCurve_JZero_cardinalityAJ_genusFF
-import Theorems.Thm_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
-import Theorems.Thm_AlgebraicCurve_GluedPic0_ker_toPic0Pair_eq_range_nodeUnit
-import Theorems.Thm_ModularCurve_constantsAreBase_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_nonempty_residueField_ringEquiv_algebraicClosure_zmod_of_liesOverPrime
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jqModC
-import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ValuationSubring_exists_tame_generator_inertiaSubgroupIn
+public import Theorems.Thm_ModularCurve_JZero_cardinalityAJ_genusFF
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_natCard_ker_toPic0Pair_inf_torsionBy
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_jqModC
 
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.GCD.BigOperators
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.GroupTheory.QuotientGroup.Finite
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.Nat.PrimeFin
-import Mathlib.Data.Int.GCD
-import P2M.Util
+public import Mathlib.Data.Nat.GCD.BigOperators
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Data.Nat.Log
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Finite
+public import Mathlib.Data.Nat.PrimeFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_inertia_smul_sub_self_sp_eq_nodeUnit_of_isModel
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.numberField_of_finiteDimensional ModularCurve.instIsElliptic_tateBase GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin
@@ -73,6 +60,7 @@ attribute [-simp] AlgebraicGeometry.RelEffCartierDiv.resProdMap_snd_assoc Algebr
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -358,7 +346,7 @@ private theorem engine
         (fun x : Φ'.ker => (⟨(x : JM), ⟨x.1.2, (hker x.1).mp x.2⟩⟩ : ↥(torsionOf J (l ^ M) ⊓ H))) ?_
       intro x x' e
       have h := congrArg (fun w : ↥(torsionOf J (l ^ M) ⊓ H) => (w : J)) e
-      exact Subtype.ext (Subtype.ext (by simpa using h))
+      exact Subtype.ext (Subtype.ext (h))
     obtain ⟨f, hf⟩ := hcomp M
     have h2 : Nat.card ↥(torsionOf J (l ^ M) ⊓ H) ≤ c * Nat.card {g : T // l ^ M • g = 0} := by
       rw [hc, ← Nat.card_prod]
@@ -561,10 +549,10 @@ private theorem exists_pow_eq_one_of_algebraicClosure_zmod {q : ℕ} [Fact q.Pri
       have := Nat.dvd_sub hq hdvd
       rwa [Nat.sub_sub_self (Fintype.one_lt_card (α := L)).le] at this
     exact (Fact.out : q.Prime).one_lt.ne' (Nat.dvd_one.1 h1)
-  · have hxL0 : (⟨x, hxL⟩ : L) ≠ 0 := fun h => hx (by simpa using congrArg Subtype.val h)
+  · have hxL0 : (⟨x, hxL⟩ : L) ≠ 0 := fun h => hx (congrArg Subtype.val h)
     have h := FiniteField.pow_card_sub_one_eq_one (⟨x, hxL⟩ : L) hxL0
     have h' := congrArg (fun a : L => (a : AlgebraicClosure (ZMod q))) h
-    simpa using h'
+    exact h'
 
 private scoped instance finite_torsion_submodule (M : Type*) [AddCommGroup M] [Module.Finite ℤ M] :
     Finite (Submodule.torsion ℤ M) := by
@@ -597,10 +585,10 @@ private theorem finite_isOfFinAddOrder_componentGroup {ι : Type*} [Fintype ι] 
 
 private theorem exists_pow_eq_one_of_ringEquiv {k : Type*} [Field k] {q : ℕ} [Fact q.Prime]
     (e : k ≃+* AlgebraicClosure (ZMod q)) (u : kˣ) : ∃ n : ℕ, 0 < n ∧ ¬ q ∣ n ∧ u ^ n = 1 := by
-  obtain ⟨m, hm, hqm, hpow⟩ := exists_pow_eq_one_of_algebraicClosure_zmod (e u) (by simp [u.ne_zero])
+  obtain ⟨m, hm, hqm, hpow⟩ := exists_pow_eq_one_of_algebraicClosure_zmod (e u) (by simp)
   refine ⟨m, hm, hqm, Units.ext ?_⟩
   apply e.injective
-  simpa [map_pow] using hpow
+  simpa using hpow
 
 private theorem algebraMap_residueField_surjective {K F : Type*} [Field K] [Field F] [Algebra K F]
     [IsAlgClosed K] [AlgebraicCurve.IsCurveOver K F] (v : AlgebraicCurve.Place K F) :

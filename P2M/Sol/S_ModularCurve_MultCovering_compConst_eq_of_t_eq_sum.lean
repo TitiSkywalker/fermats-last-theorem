@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringLink
-import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringLink
+public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_compConst_eq_of_t_eq_sum
 
 set_option autoImplicit false

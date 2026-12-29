@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 200000
@@ -136,13 +142,13 @@ theorem ι_jointly_surjective (y : D.glued) :
       simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
       rw [← this]
       have h1 := congr($(colimit.w (D.F₁ n) (WidePushoutShape.Hom.init true)).base z)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h1
+      simp only [TopCat.comp_app] at h1
       exact congrArg _ h1
     · cases b
       · exact Or.inr ⟨n, z, rfl⟩
       · refine Or.inl ⟨z, ?_⟩
         have := congr($(D.ιX0''_ιY''glued n).base z)
-        simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+        simp only [Scheme.Hom.comp_base] at this
         exact this.symm
 
 def openCover : D.glued.OpenCover :=
@@ -186,7 +192,7 @@ theorem range_ιY (n : N) : Set.range (D.ιY n).base = D.toDR.base ⁻¹' (D.U n
       simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
       rw [← this]
       have happ : (X.homOfLE (inf_le_right : D.U n ⊓ D.X0 ≤ D.X0)).base ⟨x0.1, hx0, x0.2⟩ = x0 :=
-        Subtype.ext (by simpa using congr($(X.homOfLE_ι (inf_le_right : D.U n ⊓ D.X0 ≤ D.X0)).base ⟨x0.1, hx0, x0.2⟩))
+        Subtype.ext (congr($(X.homOfLE_ι (inf_le_right : D.U n ⊓ D.X0 ≤ D.X0)).base ⟨x0.1, hx0, x0.2⟩))
       rw [happ]
     rcases D.ι_jointly_surjective y with ⟨x0, rfl⟩ | ⟨m, ym, rfl⟩
     · exact key x0 hy
@@ -327,8 +333,7 @@ theorem range_a_f_subset (n : N) :
   rw [Scheme.Opens.range_ι]
   show (C.f n).base ((C.a n).base w) ∈ (C.Vc n : Set (C.S n))
   rw [SetLike.mem_coe, C.f_mem_Vc_iff]
-  have hw : ((C.a n).base w).1 = w.1 := by
-    simpa using congr($(X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n)).base w)
+  have hw : ((C.a n).base w).1 = w.1 := congr($(X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n)).base w)
   rw [hw]
   exact ((C.mem_X0 _).mp w.2.2) n
 
@@ -389,8 +394,7 @@ def toGlueInput : GlueInput X N where
 
 theorem hq (n : N) (y : C.Y n) (hy : ((C.q n).base y).1 ∈ C.X0) : y ∈ Set.range (C.j n).base := by
   have hw : (X.homOfLE (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n)).base ⟨((C.q n).base y).1, ((C.q n).base y).2, hy⟩ = (C.q n).base y :=
-    Subtype.ext (by
-      simpa using congr($(X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n)).base ⟨((C.q n).base y).1, ((C.q n).base y).2, hy⟩))
+    Subtype.ext (congr($(X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n)).base ⟨((C.q n).base y).1, ((C.q n).base y).2, hy⟩))
   obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback (f := C.a n) (g := C.q n) _ y hw
   refine ⟨(pullback.fst (C.a n) (C.q n)).base z, ?_⟩
   rw [← hz2]
@@ -490,7 +494,7 @@ def avoid (n : N) : X.Opens :=
 
 theorem mem_avoid (n : N) (y : X) : y ∈ R.avoid n ↔ ∀ m, m ≠ n → y ≠ R.x m := by
   simp only [avoid, ← SetLike.mem_coe, TopologicalSpace.Opens.coe_mk, Set.mem_compl_iff, Set.mem_iUnion,
-    Set.mem_singleton_iff, not_exists]
+    not_exists]
   exact ⟨fun h m hm => h ⟨m, hm⟩, fun h m => h m.1 m.2⟩
 
 theorem node_comp {V W S : Scheme.{0}} (ι : V ⟶ W) [IsOpenImmersion ι] (f : W ⟶ S) (v : V)
@@ -558,7 +562,7 @@ theorem node_homOfLE_f₀ (n : N) (y : R.U hnbhd n) (hy : (y : X) = R.x n) :
         IsLocalRing.maximalIdeal _ ∧
       IsIso ((X.homOfLE (R.U_le hnbhd n) ≫ R.f₀ n).residueFieldMap y) := by
   have hy0 : ((X.homOfLE (R.U_le hnbhd n)).base y).1 = R.x n := by
-    rw [← hy]; simpa using congr($(X.homOfLE_ι (R.U_le hnbhd n)).base y)
+    rw [← hy]; exact congr($(X.homOfLE_ι (R.U_le hnbhd n)).base y)
   exact node_comp (X.homOfLE (R.U_le hnbhd n)) (R.f₀ n) y (R.f₀_node n _ hy0)
 
 def toChartInput : ChartInput X N where
@@ -663,7 +667,7 @@ theorem isPullback_of_le_X0 {V : X.Opens} (hV : V ≤ D.X0) :
     obtain ⟨x0, rfl⟩ := hy'
     have hx0 : D.toDR.base (D.ιX0.base x0) = x0.1 := by
       have h := congr($(D.ιX0_toDR).base x0)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+      simp only [Scheme.Hom.comp_base] at h
       exact h.trans (by simp)
     have hxV : x0.1 ∈ V := by
       have : D.toDR.base (D.ιX0.base x0) ∈ (V : Set X) := hy
@@ -672,7 +676,7 @@ theorem isPullback_of_le_X0 {V : X.Opens} (hV : V ≤ D.X0) :
     show (X.homOfLE hV ≫ D.ιX0).base _ = _
     rw [Scheme.Hom.comp_base, TopCat.comp_app]
     congr 1
-    exact Subtype.ext (by simpa using congr($(X.homOfLE_ι hV).base ⟨x0.1, hxV⟩))
+    exact Subtype.ext (congr($(X.homOfLE_ι hV).base ⟨x0.1, hxV⟩))
   · rintro _ ⟨v, rfl⟩
     show D.toDR.base ((X.homOfLE hV ≫ D.ιX0).base v) ∈ (V : Set X)
     have h := congr($(D.ιX0_toDR).base ((X.homOfLE hV).base v))
@@ -810,7 +814,7 @@ include hq
 theorem preimage_toDR_x_eq_image (n : N) :
     D.toDR.base ⁻¹' {D.x n} = (D.ιY n).base '' {y : D.Y n | ((D.q n).base y).1 = D.x n} := by
   ext y'
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
   have key : ∀ y : D.Y n, D.toDR.base ((D.ιY n).base y) = ((D.q n).base y).1 := fun y => by
     have h := congr($(D.ιY_toDR n).base y)
     simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h

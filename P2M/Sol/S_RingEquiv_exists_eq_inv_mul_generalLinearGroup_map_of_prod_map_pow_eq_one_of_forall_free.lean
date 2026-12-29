@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingEquiv_exists_eq_inv_mul_generalLinearGroup_map_of_prod_map_pow_eq_one_of_forall_free
 
 set_option autoImplicit false
@@ -288,7 +294,7 @@ theorem Φp_add (k : ℕ) (v w : Fin m → S) : Φp S θ m x k (v + w) = Φp S �
   rw [← Matrix.mulVec_add]
   congr 1
   funext j
-  simp [map_add]
+  simp
 
 theorem Φ_add (v w : Fin m → S) : Φ S θ m x (v + w) = Φ S θ m x v + Φ S θ m x w := by
   unfold Φ

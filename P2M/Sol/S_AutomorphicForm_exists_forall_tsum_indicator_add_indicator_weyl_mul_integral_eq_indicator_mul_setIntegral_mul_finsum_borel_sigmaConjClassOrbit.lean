@@ -1,12 +1,15 @@
-import Theorems.Thm_AutomorphicForm_integrableOn_and_setIntegral_mul_finsum_sigmaConjClassOrbit_cosetFamily_eq_tsum_subtype_integral
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_le_adelicHeight_mul_of_mem_centreCutSiegelSet_of_isCompact
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_inter_setOf_apply_one_zero_eq_zero_eq_union_and_disjoint
-import Theorems.Thm_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_integrableOn_and_setIntegral_mul_finsum_sigmaConjClassOrbit_cosetFamily_eq_tsum_subtype_integral
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_le_adelicHeight_mul_of_mem_centreCutSiegelSet_of_isCompact
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+public import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_inter_setOf_apply_one_zero_eq_zero_eq_union_and_disjoint
+public import Theorems.Thm_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_tsum_indicator_add_indicator_weyl_mul_integral_eq_indicator_mul_setIntegral_mul_finsum_borel_sigmaConjClassOrbit
 
 set_option autoImplicit false
@@ -36,13 +39,13 @@ theorem mul_wL_apply (m : GL (Fin 2) L) (i : Fin 2) :
     ((m * wL : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i 0 = (m : Matrix (Fin 2) (Fin 2) L) i 1 ∧
       ((m * wL : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i 1 = (m : Matrix (Fin 2) (Fin 2) L) i 0 := by
   constructor <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.gl2Weyl_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem wL_mul_apply (m : GL (Fin 2) L) (j : Fin 2) :
     ((wL * m : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 j = (m : Matrix (Fin 2) (Fin 2) L) 1 j ∧
       ((wL * m : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 j = (m : Matrix (Fin 2) (Fin 2) L) 0 j := by
   constructor <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.gl2Weyl_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem wL_apply_one_zero : ((wL : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 1 := by
   simp [AutomorphicForm.gl2Weyl_val]
@@ -73,7 +76,7 @@ theorem exists_scalar_of_mem_center {s : GL (Fin 2) L} (hs : s ∈ Subgroup.cent
 theorem scalar_mem_BL (u : Lˣ) : Matrix.GeneralLinearGroup.scalar (Fin 2) u ∈ BL L := by
   rw [mem_BL]
   show Matrix.scalar (Fin 2) (u : L) 1 0 = 0
-  simp [Matrix.scalar_apply]
+  simp
 
 theorem mem_BL_of_diag {d : GL (Fin 2) L} (hd : (d : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) : d ∈ BL L := hd
 
@@ -158,7 +161,7 @@ omit [FiniteDimensional K L] [IsGalois K L] in
 theorem σG_wL (σ : L ≃ₐ[K] L) : σG σ (wL : GL (Fin 2) L) = wL := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [σG_apply]
-  fin_cases i <;> fin_cases j <;> simp [AutomorphicForm.gl2Weyl_val]
+  fin_cases i <;> fin_cases j <;> simp
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem σG_mem_BL (σ : L ≃ₐ[K] L) {m : GL (Fin 2) L} (hm : m ∈ BL L) : σG σ m ∈ BL L := by
@@ -492,7 +495,7 @@ theorem main :
         simp [hHx, hB, hBw, hSi]
       · by_cases hBw : r i * wL ∈ BL L
         · simp [hHx, hB, hBw, hSi]
-        · simp [hHx, hB, hBw, hSi]
+        · simp [hB, hBw, hSi]
     · simp [hHx]
   calc (∑' i : ι,
           (indH L R ((AutomorphicForm.globalPoints (𝓞 L) L (r i))⁻¹ * x) +

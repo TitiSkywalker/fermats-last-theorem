@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
 
 set_option autoImplicit false
@@ -68,8 +73,7 @@ private noncomputable def V {ι : Type*} [Fintype ι] (b : Module.Basis ι (ZMod
 omit [Module.Finite (ZMod p) A] in
 private theorem V_apply {ι : Type*} [Fintype ι] (b : Module.Basis ι (ZMod p) A) (a : A) :
     V b a = ∑ i, (ofDual (ZMod p) A (b.coord i) ^ p) a • b i := by
-  simp only [V, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply,
-    LinearMap.toSpanSingleton_apply]
+  simp only [V, LinearMap.coe_sum, Finset.sum_apply, LinearMap.toSpanSingleton_apply]
   rfl
 
 omit [Module.Finite (ZMod p) A] in
@@ -93,7 +97,7 @@ private theorem apply_V {ι : Type*} [Fintype ι] (b : Module.Basis ι (ZMod p) 
   conv_rhs => rw [hφ, sum_smul_pow]
   change _ = (toDual (ZMod p) A (∑ i, φ (b i) • ofDual (ZMod p) A (b.coord i) ^ p)) a
   rw [map_sum]
-  simp only [map_smul, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul,
+  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul,
     toDual_apply]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_nonempty_HEquiv_pi
 
 set_option autoImplicit false
@@ -73,10 +79,10 @@ theorem GradedModule.pi_monMul_apply (a : Fin (n + 1) → ℕ)
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj,
       Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Module.End.mul_apply, Module.End.mul_apply]
     have hih := ih (hc.mono (by simp [Finset.subset_insert]))
-      (hc'.mono (by simp [Finset.subset_insert]))
+      (hc'.mono (by simp))
 
     induction a j with
-    | zero => simpa using hih
+    | zero => exact hih
     | succ p ihp =>
       rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply]
       exact congrArg ((D k).xMul j) ihp
@@ -134,8 +140,7 @@ theorem GradedModule.secPiFwd_injective (I : Finset (Fin (n + 1))) :
       (∀ j ∉ I, c j = 0) ∧ GradedModule.monMul (D k) c (x.num k) = 0 := by
     intro k
     have hzk := congrFun hz k
-    simp only [GradedModule.secPiFwd, GradedModule.secPiProj, LinearMap.pi_apply,
-      LinearMap.coe_mk, AddHom.coe_mk, Pi.zero_apply] at hzk
+    simp only [GradedModule.secPiFwd, GradedModule.secPiProj, LinearMap.coe_mk, AddHom.coe_mk, Pi.zero_apply] at hzk
     have hrel := (GradedModule.sec_mk_eq (D k) I).mp hzk
     obtain ⟨c, hc, heq⟩ := hrel
     exact ⟨c, hc, by simpa using heq⟩
@@ -184,7 +189,7 @@ theorem GradedModule.secPiFwd_surjective (I : Finset (Fin (n + 1))) :
       linarith
     rwa [← hgrade] at h
   · funext k
-    simp only [GradedModule.secPiFwd, GradedModule.secPiProj, LinearMap.pi_apply,
+    simp only [GradedModule.secPiProj, LinearMap.pi_apply,
       LinearMap.coe_mk, AddHom.coe_mk, hx]
     refine ((GradedModule.sec_mk_eq (D k) I).mpr ⟨0, fun _ _ => rfl, ?_⟩)
     show GradedModule.monMul (D k) (0 + (x k).denExp)
@@ -231,7 +236,7 @@ theorem GradedModule.cochainPiEquiv_comm (i : ℕ) :
   simp only [LinearMap.comp_apply, GradedModule.piAltd, LinearMap.pi_apply, LinearMap.proj_apply,
     LinearEquiv.coe_toLinearMap, GradedModule.cochainPiEquiv_apply,
     GradedModule.d_apply, map_sum, map_smul, Finset.sum_apply, Pi.smul_apply,
-    GradedModule.secPiFwd, GradedModule.faceRes]
+    GradedModule.secPiFwd]
   refine Finset.sum_congr rfl fun j _ => ?_
   exact congrArg (((-1 : R) ^ (j : ℕ)) • ·)
     (congrFun (LinearMap.congr_fun
@@ -305,7 +310,7 @@ theorem GradedModule.kerPiEquiv_apply_coe (i : ℕ)
     ((GradedModule.cochainPiEquiv_ker D i).trans (GradedModule.ker_piAltd D i))
     (((GradedModule.cochainPiEquiv D i).submoduleMap
       (LinearMap.ker (GradedModule.d (GradedModule.pi D) i))) x)
-  simp only [GradedModule.kerPiEquiv, LinearEquiv.trans_apply]
+  simp only [GradedModule.kerPiEquiv]
   calc (GradedModule.piSubmodEquiv (R := R)
           (fun k => LinearMap.ker (GradedModule.d (D k) i)) _ k).1
       = (((LinearEquiv.ofEq _ _ _)
@@ -342,8 +347,8 @@ theorem GradedModule.kerPiEquiv_comap_range (j : ℕ) :
   refine le_antisymm ?_ ?_
   · rw [Submodule.map_le_iff_le_comap]
     rintro ⟨y, hy⟩ hyr
-    simp only [Submodule.mem_comap, Submodule.coe_subtype] at hyr
-    simp only [Submodule.mem_comap, LinearEquiv.coe_coe, Submodule.mem_pi, Set.mem_univ,
+    simp only [Submodule.mem_comap] at hyr
+    simp only [Submodule.mem_comap, Submodule.mem_pi, Set.mem_univ,
       forall_true_left]
     intro k
     show (GradedModule.kerPiEquiv D (j + 1) ⟨y, hy⟩ k).1
@@ -358,7 +363,7 @@ theorem GradedModule.kerPiEquiv_comap_range (j : ℕ) :
     rw [← GradedModule.kerPiEquiv_apply_coe D (j + 1) ⟨y, hy⟩ k]
     have hzk := hz k (Set.mem_univ k)
     rw [← hyz] at hzk
-    simp only [Submodule.mem_comap, Submodule.coe_subtype] at hzk
+    simp only [Submodule.coe_subtype] at hzk
     exact hzk
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in

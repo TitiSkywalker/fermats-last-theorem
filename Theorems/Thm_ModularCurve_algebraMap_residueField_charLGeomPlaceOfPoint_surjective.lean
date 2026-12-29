@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializeModuli
-import P2M.Util
-import P2M.Sol.S_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
+module
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import P2M.Sol.S_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve
 theorem ModularCurve.algebraMap_residueField_charLGeomPlaceOfPoint_surjective

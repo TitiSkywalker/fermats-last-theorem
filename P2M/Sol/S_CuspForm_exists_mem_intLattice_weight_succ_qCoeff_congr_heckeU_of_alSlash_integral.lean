@@ -1,16 +1,21 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
-import Theorems.Thm_ModularCurve_StarBank_eisInt_series
-import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
-import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_ModularForm_alSlash_mul
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
+public import Theorems.Thm_ModularCurve_StarBank_eisInt_series
+public import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
+public import Theorems.Thm_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_ModularForm_alSlash_mul
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_mem_intLattice_weight_succ_qCoeff_congr_heckeU_of_alSlash_integral
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ private lemma alGL_eq [NeZero M] :
   change _ = ((gam0 A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) * _
   rw [gam0_coe, ModularForm.AtkinLehnerDatum.mat]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private lemma alSlash_levelOne_apply [NeZero M] {k : ℤ} (E : ModularForm 𝒮ℒ k) (τ : UpperHalfPlane) :
     ModularForm.alSlash A k ⇑E τ = (q : ℂ) ^ (k - 1) * E (ModularForm.heckeDiagMatrix q • τ) := by
@@ -84,7 +89,7 @@ private lemma coeff_qExpansion_alSlash_levelOne [NeZero M] {k : ℤ} (E : Modula
   convert hsum.mul_left ((q : ℂ) ^ (k - 1)) using 1
   all_goals
     ext m
-    simp only [Function.comp_apply, Nat.mul_div_cancel_left _ hqpos, dvd_mul_right, if_true, pow_mul, smul_eq_mul]
+    simp only [Function.comp_apply, Nat.mul_div_cancel_left _ hqpos, dvd_mul_right, if_true, smul_eq_mul]
     try ring
 
 end al

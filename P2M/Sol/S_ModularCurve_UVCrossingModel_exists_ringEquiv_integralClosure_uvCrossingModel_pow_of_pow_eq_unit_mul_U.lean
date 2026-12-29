@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_U_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_integralClosure_uvCrossingModel_pow_of_pow_eq_unit_mul_U
 
 set_option autoImplicit false
@@ -549,7 +554,7 @@ theorem axisRes_C (w : W) : axisRes (MvPowerSeries.C w : MvPowerSeries (Fin 2) W
   classical
   ext l
   rw [coeff_axisRes, MvPowerSeries.coeff_C, PowerSeries.coeff_C]
-  simp [Finsupp.single_eq_zero]
+  simp
 
 variable [IsLocalRing W]
 
@@ -612,7 +617,7 @@ theorem residue_coeff10_eq_zero_of_mem_sq (c : W) (hc : c ∈ IsLocalRing.maxima
     rw [MvPowerSeries.coeff_mul, Finsupp.antidiagonal_single, Finset.sum_map,
       Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
     simp only [Function.Embedding.coe_prodMap, Function.Embedding.coeFn_mk, Prod.map_fst,
-      Prod.map_snd, Prod.map_apply, zero_add, Finsupp.single_zero,
+      Prod.map_snd, zero_add, Finsupp.single_zero,
       MvPowerSeries.coeff_zero_eq_constantCoeff_apply, map_add, map_mul, hA, hB, zero_mul, mul_zero,
       add_zero]
   · intro x y hx hy G hG

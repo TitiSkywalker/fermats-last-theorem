@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_apply_one_eq_zero_of_forall_apply_antidiagonal2_mul_upperUnipotent2_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_principalSeries2_apply_one_eq_zero_apply_antidiagonal2_mul_upperUnipotent2_eq_indicator
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_span_of_apply_one_eq_zero_of_forall_apply_antidiagonal2_mul_upperUnipotent2_eq_indicator
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_finset_card_eq_absNorm_indicator_ball_eq_sum_rat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_apply_one_eq_zero_of_forall_apply_antidiagonal2_mul_upperUnipotent2_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_principalSeries2_apply_one_eq_zero_apply_antidiagonal2_mul_upperUnipotent2_eq_indicator
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_span_of_apply_one_eq_zero_of_forall_apply_antidiagonal2_mul_upperUnipotent2_eq_indicator
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_finset_card_eq_absNorm_indicator_ball_eq_sum_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_zero_of_forall_apply_principalSeries2Rep_eq_det_mul_of_norm_eq_one
@@ -52,7 +56,7 @@ theorem apply_diagonal2_mul (f : PS) (a : Fin 2 → Fˣ) (g : G) :
   (mem_principalSeries2_iff.mp f.2).2.2 a g
 
 theorem det_upperUnipotent2 (x : F) : Matrix.GeneralLinearGroup.det (upperUnipotent2 p x) = 1 := by
-  ext; simp [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent2, Matrix.det_fin_two_of]
+  ext; simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
 
 theorem det_diagonal2 (a : Fin 2 → Fˣ) : Matrix.GeneralLinearGroup.det (diagonal2 p a) = a 0 * a 1 := by
   ext; simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_diagonal, Fin.prod_univ_two]
@@ -61,9 +65,9 @@ theorem antidiagonal2_upperUnipotent2_diagonal2 (x : F) (a : Fin 2 → Fˣ) :
     antidiagonal2 p * upperUnipotent2 p x * diagonal2 p a =
       diagonal2 p ![a 1, a 0] * (antidiagonal2 p * upperUnipotent2 p (((a 0)⁻¹ : Fˣ) * a 1 * x)) := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal2_coe, upperUnipotent2_coe, diagonal2_coe]
+  simp only [Units.val_mul, antidiagonal2_coe, diagonal2_coe]
   ext i j : 1
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
   rw [← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (a 0).ne_zero, one_mul, mul_comm]
 
 theorem prof_rep_upperUnipotent2 (f : PS) (s x : F) : prof θ (ρ (upperUnipotent2 p s) f) x = prof θ f (x + s) := by
@@ -139,7 +143,7 @@ theorem main
       · simp only [prof] at hφp ⊢
         rw [coe_sum', hφp]
         simp_rw [hφp]
-        simpa using hS x
+        exact hS x
     rw [heq, map_sum]
     simp_rw [hA (n + 1)]
     rw [Finset.sum_const, hScard, hq, nsmul_eq_mul]
@@ -169,7 +173,7 @@ theorem main
     refine eq_of_prof θ _ _ ?_ fun x => ?_
     · rw [apply_one_rep, apply_diagonal2, hφ1, coe_smul', hφ1, mul_zero, mul_zero]
     · rw [prof_rep_diagonal2]
-      simp only [prof, coe_smul', Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
+      simp only [prof, coe_smul', Matrix.cons_val_one, Matrix.cons_val_zero]
       rw [hφ, hφ]
       simp only [sub_zero, inv_one, Units.val_one, one_mul]
       congr 1
@@ -177,16 +181,16 @@ theorem main
       simp only [exp_mul_le_exp_iff, show (-n - (-1 : ℤ)) = -(n - 1) by ring]
 
   have hT₁n : ‖T₁‖ = 1 := by
-    simp only [hT₁, torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [hT₁, torusChar2, Fin.prod_univ_two, Matrix.cons_val_one, Matrix.head_cons,
       norm_mul, hθu, mul_one]
   have hT₂n : ‖T₂‖ = 1 := by
-    simp only [hT₂, torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [hT₂, torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.head_cons,
       norm_mul, hθu, mul_one]
   have hH₁₂ : H₁ * H₂ = 1 := by
     rw [hH₁, hH₂, ← halfModulus2_mul]
     have : (![1, ϖ] * ![ϖ, 1] : Fin 2 → Fˣ) = ![ϖ, ϖ] := by funext i; fin_cases i <;> simp
     rw [this]
-    simp [halfModulus2, div_self (norm_ne_zero_iff.mpr (ϖ.ne_zero))]
+    simp [halfModulus2]
   have hH₂sq : H₂ ^ 2 = ((q : ℂ))⁻¹ := by
     rw [hH₂, hϖ, hq, halfModulus2_sq_uniformizerUnit p]; push_cast; rfl
   have hH₂n : ‖H₂‖ ^ 2 = ((q : ℕ) : ℝ)⁻¹ := by
@@ -223,10 +227,10 @@ theorem main
 
       have : (1 : ℝ) = ‖H₂‖ ^ 2 * (q : ℝ) ^ 2 := by
         field_simp at hn
-        nlinarith [hn, hH₂pos]
+        linarith [hn, hH₂pos]
       rw [hH₂n] at this
       field_simp at this
-      nlinarith [this, hq1]
+      linarith [this, hq1]
     · rw [b2, h0, mul_zero]
 
   have hker : ∀ f : PS, (f : G → ℂ) 1 = 0 → lam f = 0 := by
@@ -256,7 +260,7 @@ theorem main
     · exfalso
       have hn := congrArg norm (sub_eq_zero.mp h0)
       rw [norm_mul, norm_mul, hT₁n, hT₂n, one_mul, one_mul, hH₁n] at hn
-      have : ‖H₂‖ ^ 2 = 1 := by field_simp at hn; nlinarith [hn, hH₂pos]
+      have : ‖H₂‖ ^ 2 = 1 := by field_simp at hn; linarith [hn, hH₂pos]
       rw [hH₂n] at this
       field_simp at this
       linarith

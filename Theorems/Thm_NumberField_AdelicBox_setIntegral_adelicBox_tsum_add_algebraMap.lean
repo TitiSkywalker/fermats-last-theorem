@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicBox_setIntegral_adelicBox_tsum_add_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 open MeasureTheory NumberField NumberField.AdelicHaar NumberField.AdelicBox IsDedekindDomain

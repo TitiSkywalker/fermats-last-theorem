@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
 
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_span_range_map_algebraMap_eq_top_of_isMaximalOrder
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem φ_smul (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (q 
   unfold φ
   rw [map_smul]
   ext i j
-  simp only [Matrix.map_apply, Matrix.smul_apply, Rat.smul_def, smul_eq_mul, Complex.coe_algebraMap]
+  simp only [Matrix.map_apply, Matrix.smul_apply, Rat.smul_def, Complex.coe_algebraMap]
   push_cast
   ring
 
@@ -128,9 +133,9 @@ theorem linearIndependent_quaternion {X Y : Matrix (Fin 2) (Fin 2) ℂ} {α β :
   obtain ⟨h0, h1⟩ := key _ _ hsum
   obtain ⟨h2, h3⟩ := key _ _ hdiff'
   have two : (2 : ℂ) ≠ 0 := two_ne_zero
-  have g0 : g 0 = 0 := by simpa [two] using h0
-  have g1 : g 1 = 0 := by simpa [two, hα] using h1
-  have g2 : g 2 = 0 := by simpa [two, hβ] using h2
+  have g0 : g 0 = 0 := by simpa using h0
+  have g1 : g 1 = 0 := by simpa [hα] using h1
+  have g2 : g 2 = 0 := by simpa [hβ] using h2
   have g3 : g 3 = 0 := by simpa [two, hα, hβ] using h3
   intro i
   fin_cases i <;> assumption
@@ -160,11 +165,11 @@ theorem solution
   have hi0 : B.i ≠ 0 := by
     intro h
     have := congrArg QuaternionAlgebra.imI h
-    simp [hBdef, QuaternionAlgebra.Basis.self] at this
+    simp [hBdef] at this
   have hj0 : B.j ≠ 0 := by
     intro h
     have := congrArg QuaternionAlgebra.imJ h
-    simp [hBdef, QuaternionAlgebra.Basis.self] at this
+    simp [hBdef] at this
   have ha : (a : ℂ) ≠ 0 := by
     intro ha0
     have ha' : a = 0 := by exact_mod_cast ha0
@@ -191,7 +196,7 @@ theorem solution
   refine Submodule.span_le.mpr ?_
   rintro M ⟨i, rfl⟩
   fin_cases i
-  · simpa using (by rw [← φ_one ι]; exact hmem 1 : (1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ S)
+  · exact (by rw [← φ_one ι]; exact hmem 1 : (1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ S)
   · have h__af := hmem B.i
     simp at h__af ⊢
     exact h__af

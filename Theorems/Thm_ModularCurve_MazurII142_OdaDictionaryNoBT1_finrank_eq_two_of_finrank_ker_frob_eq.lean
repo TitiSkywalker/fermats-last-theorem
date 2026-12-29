@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
-import P2M.Util
-import P2M.Sol.S_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_MazurCase1BundleNoBT1
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_MazurII142_OdaDictionaryNoBT1_finrank_eq_two_of_finrank_ker_frob_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 set_option autoImplicit false

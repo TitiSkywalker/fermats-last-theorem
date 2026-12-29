@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_Affine_IsogenyHomDatum_pointHom_apply_eq_sub
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_Affine_IsogenyHomDatum_pointHom_apply_eq_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine AlgebraicCurve
 

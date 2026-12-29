@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_map_mulRight_of_isIndefiniteRamifiedExactlyAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_eq_map_mulRight_of_isIndefiniteRamifiedExactlyAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_im_ne_zero_forall_mem_smul_iff_of_forall_mulVec_mem
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -36,7 +41,7 @@ theorem ιC_add (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (x 
 theorem ιC_smul (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (r : ℚ) (x : ℍ[ℚ, a, b]) :
     ιC ι (r • x) = (r : ℂ) • ιC ι x := by
   ext i j
-  simp only [ιC, map_smul, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, Rat.smul_def, map_mul]
+  simp only [ιC, map_smul, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, Rat.smul_def]
   simp
 
 noncomputable def orb (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (v : Fin 2 → ℂ) : ℍ[ℚ, a, b] →ₗ[ℚ] (Fin 2 → ℂ) where
@@ -115,7 +120,7 @@ theorem false_of_full_of_smul_real (e : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ)
     intro s
     have : (lam • fun i => ((s i : ℝ) : ℂ)) = ∑ j : Fin 2, s j • bv j := by
       ext i
-      simp only [bv, Pi.smul_apply, Finset.sum_apply, smul_eq_mul, Fin.sum_univ_two, Pi.single_apply]
+      simp only [bv, Pi.smul_apply, Finset.sum_apply, smul_eq_mul, Pi.single_apply]
       fin_cases i <;> simp <;> ring
     rw [this]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
@@ -128,7 +133,7 @@ theorem false_of_full_of_smul_real (e : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ)
   have h4 : 4 ≤ Module.finrank ℝ T := by
     have := Submodule.finrank_mono htop
     rw [finrank_top, Module.finrank_eq_card_basis e] at this
-    simpa using this
+    exact this
   omega
 
 theorem mulVec_real (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (y : ℍ[ℚ, a, b]) (s : Fin 2 → ℝ) :
@@ -167,7 +172,7 @@ theorem core {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
     exact ⟨x, by show orb ι v x ∈ L; rw [hx]; exact hw, hx⟩
   have hIfg : I.FG := by
     apply Submodule.fg_of_fg_map_injective ((orb ι v).restrictScalars ℤ)
-      (by simpa using orb_injective ι hdiv hv)
+      (orb_injective ι hdiv hv)
     rw [hImap, hL]
     exact Submodule.fg_span (Set.finite_range e)
   have hIspan : Submodule.span ℚ (I : Set ℍ[ℚ, a, b]) = ⊤ := by

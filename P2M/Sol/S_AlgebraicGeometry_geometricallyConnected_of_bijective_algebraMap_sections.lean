@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_geometricallyConnected_of_bijective_algebraMap_sections
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem connectedSpace_of_forall_isIdempotentElem {X : Scheme.{u}} [Nontrivial �
     have hUV : U ⊓ V = ⊥ := TopologicalSpace.Opens.ext (Set.inter_compl_self s)
     have htop : U ⊔ V = ⊤ := by
       ext x
-      simp only [Opens.coe_sup, Set.mem_union, Opens.coe_top, Set.mem_univ, iff_true]
+      simp only [Opens.coe_sup, Opens.coe_top, Set.mem_univ, iff_true]
       exact em (x ∈ s)
     have hsub : Subsingleton (X.sheaf.1.obj (op (U ⊓ V))) :=
       CommRingCat.subsingleton_of_isTerminal (X.sheaf.isTerminalOfEqEmpty hUV)

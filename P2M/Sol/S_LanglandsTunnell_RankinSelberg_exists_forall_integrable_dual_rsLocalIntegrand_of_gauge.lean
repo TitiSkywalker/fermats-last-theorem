@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mul_dual_eq_of_isGL3PsiWhittakerFn_inv_of_unipotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mul_dual_eq_of_isGL3PsiWhittakerFn_inv_of_unipotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_dual_rsLocalIntegrand_of_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -215,7 +217,7 @@ open LanglandsTunnell.CubicInduction
 variable {L : Type*} [NormedField L]
 
 theorem lastRowSup_iotaGL (g : GL (Fin 2) L) : lastRowSup (iotaGL g) = 1 := by
-  simp [lastRowSup, coe_iotaGL, embedMat2]
+  simp [lastRowSup, embedMat2]
 
 theorem minorSup_iotaGL (g : GL (Fin 2) L) :
     minorSup (iotaGL g) = max ‖(g : Matrix (Fin 2) (Fin 2) L) 1 0‖ ‖(g : Matrix (Fin 2) (Fin 2) L) 1 1‖ := by
@@ -255,13 +257,13 @@ theorem diagU_inv (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     (diagU v a b)⁻¹ = diagU v a⁻¹ b⁻¹ := by
   refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
   change ((diagU v a b : G) : Mat) * ((diagU v a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagU_mul (a b a' b' : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     diagU v a b * diagU v a' b' = diagU v (a * a') (b * b') := by
   refine Units.ext ?_
   change ((diagU v a b : G) : Mat) * ((diagU v a' b' : G) : Mat) = ((diagU v (a * a') (b * b') : G) : Mat)
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def diagUHom : (HeightOneSpectrum.adicCompletion ℚ v)ˣ × (HeightOneSpectrum.adicCompletion ℚ v)ˣ →* G where
   toFun p := diagU v p.1 p.2
@@ -293,13 +295,13 @@ theorem scalarPi_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) :
     scalarPi (algebraMap (O) (F) ϖ) hπ = diagU v (piUnit hπ) (piUnit hπ) := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [scalarPi, piUnit]
+  simp [scalarPi]
 
 theorem diagZ_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (d : ℤ) :
     diagZ (algebraMap (O) (F) ϖ) hπ d = diagU v (piUnit hπ ^ d) 1 := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
+  simp [diagZ, Units.val_zpow_eq_zpow_val]
 
 theorem shellRep_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
     scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
@@ -396,10 +398,10 @@ theorem coe_unipotentGL2Hom (z : Multiplicative (HeightOneSpectrum.adicCompletio
 theorem coe_unip_eq :
     ((unip v : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom, unipotentGL2_coe]
+    simp [unipotentGL2Hom]
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd ((g : Mat) 0 1), Units.ext ?_⟩
     change ((unipotentGL2 ((g : Mat) 0 1) : G) : Mat) = (g : Mat)
@@ -468,9 +470,9 @@ theorem unipotentGL2Hom_mem_kzero_iff (z : Multiplicative (HeightOneSpectrum.adi
     have hz' : z.toAdd ∈ (O) := (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr hz
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · rw [coe_unipotentGL2Hom]
-      fin_cases i <;> fin_cases j <;> simp [hz', one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [hz', one_mem]
     · rw [hinv]
-      fin_cases i <;> fin_cases j <;> simp [hz', one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [hz', one_mem]
 
 theorem shellSlice_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
     {x : ↥(unip v) |
@@ -537,7 +539,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      simp only [coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
         Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hc _ _
   · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
@@ -545,7 +547,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
 theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
@@ -695,12 +697,12 @@ theorem weyl_mul_diagU {w₀p : G} (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (a 
     w₀p * diagU v a b = diagU v b a * w₀p := by
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, hw₀p, coe_diagU, coe_diagU]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem weyl_mem_kzero {w₀p : G} (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) : w₀p ∈ kzero v := by
   rw [eq_gl2Weyl_of_coe hw₀p, mem_kzero_iff, gl2Weyl_inv, gl2Weyl_val]
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;>
-    fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem]
+    fin_cases i <;> fin_cases j <;> simp [one_mem]
 
 theorem transposeInvN_mem_kzero {k : G} (hk : k ∈ kzero v) : transposeInvN (Fin 2) k ∈ kzero v := by
   rw [mem_kzero_iff] at hk ⊢
@@ -712,7 +714,7 @@ theorem scalar_eq_diagU (u : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) u = diagU v u u := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
 
 theorem weyl_mul_transposeInvN_shell (hπ : algebraMap (O) (F) ϖ ≠ 0) {w₀p : G}
     (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (dn : ℤ × ℤ) (k : G) :
@@ -806,7 +808,7 @@ theorem coe_transposeInv3_upperUnipotent3 (x y z : F) :
   change (((upperUnipotent3 x y z)⁻¹ : G₃) : Matrix (Fin 3) (Fin 3) F)ᵀ = _
   rw [hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem transposeInv3_mul (g h : G₃) : transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
   refine Units.ext ?_
@@ -817,7 +819,7 @@ theorem transposeInv3_mul (g h : G₃) : transposeInv3 (g * h) = transposeInv3 g
 theorem longWeyl3_mul_self : (longWeyl3 : G₃) * longWeyl3 = 1 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem longWeyl3_inv : (longWeyl3 : G₃)⁻¹ = longWeyl3 :=
   inv_eq_of_mul_eq_one_right longWeyl3_mul_self
@@ -945,7 +947,7 @@ theorem norm_cpow_shell
   rw [coe_modulus_det_shell hϖ hπ dn hk, Complex.norm_cpow_eq_rpow_re_of_pos (zpow_pos (qR_pos v) _),
     ← Real.rpow_intCast, ← Real.rpow_mul (qR_pos v).le]
   congr 1
-  have hre : (s - 1 / 2 : ℂ).re = s.re - 1 / 2 := by simp [Complex.sub_re]
+  have hre : (s - 1 / 2 : ℂ).re = s.re - 1 / 2 := by simp
   rw [hre]
   push_cast
   ring

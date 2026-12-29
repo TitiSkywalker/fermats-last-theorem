@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_symmetryGroup_semilinearAut_invariantFieldOf
 
 set_option autoImplicit false
@@ -97,8 +103,8 @@ theorem relations :
     scalar D (σ₀ D) = 1 ∧ scalar D (σ₁ D) = 1 ∧ σ₀ D * σ₀ D = 1 ∧ σ₁ D * σ₁ D = 1 ∧
     σ₀ D * σ₁ D = σ₁ D * σ₀ D ∧ (∀ τ, ιS D τ * σ₀ D = σ₀ D * ιS D τ) ∧ (∀ τ, ιS D τ * σ₁ D = σ₁ D * ιS D τ) := by
   refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [σ₀, Prod.ext_iff, gen_mul_gen]
-  · simp [σ₁, Prod.ext_iff, gen_mul_gen]
+  · simp [σ₀, gen_mul_gen]
+  · simp [σ₁, gen_mul_gen]
   · simp [σ₀, σ₁]
   · intro τ; simp [σ₀]
   · intro τ; simp [σ₁]
@@ -262,11 +268,11 @@ theorem solution
     intro y
     have e : liftAll (fHom K G M D amb χ Δ w hw hww) (θ K G M Δ ⟨w, hw⟩) (θ K G M Δ ⟨wbar, hwbar⟩) hθw hθb hθwb hf0 hf1
         (σ₀ D) = θ K G M Δ ⟨w, hw⟩ := by
-      rw [liftAll_apply]; simp [σ₀, fHom_apply]
+      rw [liftAll_apply]; simp [σ₀]
     rw [e]; rfl
   ·
     intro y
     have e : liftAll (fHom K G M D amb χ Δ w hw hww) (θ K G M Δ ⟨w, hw⟩) (θ K G M Δ ⟨wbar, hwbar⟩) hθw hθb hθwb hf0 hf1
         (σ₁ D) = θ K G M Δ ⟨wbar, hwbar⟩ := by
-      rw [liftAll_apply]; simp [σ₁, fHom_apply]
+      rw [liftAll_apply]; simp [σ₁]
     rw [e]; rfl

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_eq_inf_map_conj_of_finiteAdeleEvalAt_eq
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_eq_inf_map_conj_of_finiteAdeleEvalAt_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
 set_option autoImplicit false

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_ModularCurve_exists_sum_single_mul_coeffEmb_of_mem_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_ModularCurve_exists_sum_single_mul_coeffEmb_of_mem_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_tensorProduct_chartAlg_laurentBaseChange_of_smooth
 
 set_option autoImplicit false
@@ -314,7 +319,7 @@ theorem solution
         (TensorProduct.finsuppScalarLeft ↥(GaloisRep.ratLocalizedAt p) ↥B _)
     have heT : ∀ (i) (c : ↥B), eT.symm (Finsupp.single i c) = bA i ⊗ₜ c := by
       intro i c
-      simp [eT, TensorProduct.finsuppScalarLeft_symm_apply_single]
+      simp [eT]
     rw [injective_iff_map_eq_zero]
     intro t ht
 

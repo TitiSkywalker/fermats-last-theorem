@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
 
 universe u v w
@@ -31,7 +36,7 @@ private theorem map_antipode {R : Type u} [CommRing R] {A : Type v} [CommRing A]
     change (∑ i ∈ (ℛ R x).index, φ ((ℛ R x).left i) * HopfAlgebra.antipode R (φ ((ℛ R x).right i))) = _
     have key := HopfAlgebra.mul_antipode_lTensor_comul_apply (R := R) (φ x)
     rw [← CoalgHomClass.map_comp_comul_apply, ← (ℛ R x).eq, CoalgHomClass.counit_comp_apply] at key
-    simpa [map_sum, TensorProduct.map_tmul, LinearMap.lTensor_tmul, LinearMap.mul'_apply] using key
+    simpa [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply] using key
 
 end Pen5K9a
 
@@ -49,15 +54,15 @@ theorem solution
   set I : Ideal B := Ideal.map (φ : A →ₐ[R] B) (RingHom.ker (Bialgebra.counitAlgHom R A)) with hI
 
   have hgen : ∀ a : A, Coalgebra.counit (R := R) a = 0 → φ a ∈ I := fun a ha =>
-    Ideal.mem_map_of_mem _ (by simpa [RingHom.mem_ker] using ha)
+    Ideal.mem_map_of_mem _ (by simpa using ha)
 
   have hcounit : ∀ b ∈ I, Coalgebra.counit (R := R) b = 0 := by
     have hle : I ≤ RingHom.ker (Bialgebra.counitAlgHom R B) := by
       refine Ideal.map_le_iff_le_comap.2 fun a ha => ?_
       simp only [RingHom.mem_ker, Bialgebra.counitAlgHom_apply] at ha
-      simp [Ideal.mem_comap, RingHom.mem_ker, ha]
+      simp [Ideal.mem_comap, ha]
     intro b hb
-    simpa [RingHom.mem_ker] using hle hb
+    simpa using hle hb
 
   have hanti : ∀ b ∈ I, HopfAlgebraStruct.antipode (R := R) b ∈ I := by
     intro b hb
@@ -84,7 +89,7 @@ theorem solution
         (Coalgebra.comul (R := R) b) := fun b => rfl
     have hle : I ≤ RingHom.ker D := by
       refine Ideal.map_le_iff_le_comap.2 fun a ha => ?_
-      have ha' : Coalgebra.counit (R := R) a = 0 := by simpa [RingHom.mem_ker] using ha
+      have ha' : Coalgebra.counit (R := R) a = 0 := by simpa using ha
       have hπ : ∀ a' : A, Coalgebra.counit (R := R) a' = 0 → Ideal.Quotient.mkₐ R I (φ a') = 0 := fun a' h =>
         (Ideal.Quotient.eq_zero_iff_mem).2 (hgen a' h)
       simp only [Ideal.mem_comap, RingHom.mem_ker, hD, BialgHom.coe_toAlgHom]

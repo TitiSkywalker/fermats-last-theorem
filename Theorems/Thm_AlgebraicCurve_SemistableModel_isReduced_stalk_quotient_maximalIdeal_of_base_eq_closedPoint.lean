@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_SemistableModel_isReduced_stalk_quotient_maximalIdeal_of_base_eq_closedPoint
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_SemistableModel_isReduced_stalk_quotient_maximalIdeal_of_base_eq_closedPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

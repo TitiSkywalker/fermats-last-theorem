@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_cuspForm_mul_eq_of_analyticOrderAt_le
 
 open UpperHalfPlane Filter
@@ -66,11 +72,11 @@ theorem vanish {P : ℍ → ℂ} (hP : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) P) {W
   have hnhds : (P ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hW'.mem_nhds ⟨τ₀, hτ₀, rfl⟩]
     rintro _ ⟨σ, hσ, rfl⟩
-    simp [ofComplex_apply, h0 σ hσ]
+    simp [h0 σ hσ]
   have hEq := hPa.eqOn_zero_of_preconnected_of_eventuallyEq_zero hconn τ₀.im_pos hnhds
   intro τ
   have := hEq τ.im_pos
-  simpa [ofComplex_apply] using this
+  simpa using this
 
 end ANa
 
@@ -98,7 +104,7 @@ theorem solution (N : ℕ) {a b : ℤ} (c : ℤ) (habc : b + c = a)
       (f := Ψ') (U := {z : ℂ | 0 < z.im}) (fun w hw => hΨa w hw) hUconn hz hloc
     refine DFunLike.ext Ψ 0 fun τ => ?_
     have := hEq τ.im_pos
-    simpa [hΨ', ofComplex_apply] using this
+    simpa [hΨ'] using this
   have hle : ∀ z ∈ {z : ℂ | 0 < z.im}, analyticOrderAt Ψ' z ≤ analyticOrderAt Φ' z :=
     fun z hz => hord ⟨z, hz⟩
 

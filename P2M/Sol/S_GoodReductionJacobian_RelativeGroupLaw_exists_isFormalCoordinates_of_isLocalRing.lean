@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isFormalCoordinates_of_isLocalRing
 
 set_option autoImplicit false
@@ -90,7 +95,7 @@ theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdi
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
@@ -116,7 +121,7 @@ theorem aeval_mem_of_coeff_zero {S : Type} [CommRing S] [Algebra S C] {σ : Type
   · obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
       by_contra h
       push Not at h
-      exact hd0 (Finsupp.ext fun s => by simpa using h s)
+      exact hd0 (Finsupp.ext fun s => h s)
     refine Ideal.mul_mem_left _ _ ?_
     rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ (Finsupp.mem_support_iff.mpr hs)]
     refine Ideal.mul_mem_right _ _ ?_

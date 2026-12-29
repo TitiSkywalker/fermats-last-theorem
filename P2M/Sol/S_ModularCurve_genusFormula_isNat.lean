@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_cuspCount_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_cuspCount_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_genusFormula_isNat
 
 set_option linter.unusedSectionVars false
@@ -383,7 +388,7 @@ theorem squarefree_iff_forall_Icc {d : ℕ} (hd : d ≠ 0) :
     rw [Nat.isUnit_iff]
     rcases Nat.lt_or_ge x 2 with hx2 | hx2
     · interval_cases x
-      · exact absurd (Nat.eq_zero_of_zero_dvd (by simpa using hx)) hd
+      · exact absurd (Nat.eq_zero_of_zero_dvd (hx)) hd
       · rfl
     · exact absurd hx (h x (Finset.mem_Icc.mpr
         ⟨hx2, le_trans (Nat.le_mul_of_pos_left x (by omega)) (Nat.le_of_dvd (by omega) hx)⟩))
@@ -522,7 +527,7 @@ theorem nuTwo_prime_pow_le_nuTwo_prime (hp : p.Prime) (hp2 : p ≠ 2) (hk : 0 < 
   obtain ⟨u, hu⟩ := (ZMod.isUnit_iff_castHom_ne_zero hp hk (x + y)).mpr hsum_ne
   have hxy : x - y = 0 := by
     have := congrArg (· * (↑u⁻¹ : ZMod (p ^ k))) hprod
-    simpa [mul_assoc, ← hu] using this
+    simpa [← hu] using this
   exact sub_eq_zero.mp hxy
 
 private theorem castHom_sq_add_self_add_one_PsiGrowt {p k : ℕ} (hk : 0 < k) {x : ZMod (p ^ k)}
@@ -559,7 +564,7 @@ theorem nuThree_prime_pow_le_nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) (hk : 
   obtain ⟨u, hu⟩ := (ZMod.isUnit_iff_castHom_ne_zero hp hk (x + y + 1)).mpr hsum_ne
   have hxy : x - y = 0 := by
     have := congrArg (· * (↑u⁻¹ : ZMod (p ^ k))) hprod
-    simpa [mul_assoc, ← hu] using this
+    simpa [← hu] using this
   exact sub_eq_zero.mp hxy
 
 end HenselFree
@@ -720,7 +725,7 @@ private lemma genusFormulaNum_two_pow_eq_HIBGenus {k : ℕ} (hk : 2 ≤ k) :
     genusFormulaNum (2 ^ k) = 12 + 3 * 2 ^ (k - 1)
       - 6 * ((2 : ℤ) ^ (k / 2) + 2 ^ ((k - 1) / 2)) := by
   have h4dvd : (4 : ℕ) ∣ 2 ^ k := by
-    have : (2 : ℕ) ^ 2 ∣ 2 ^ k := pow_dvd_pow 2 hk; simpa using this
+    have : (2 : ℕ) ^ 2 ∣ 2 ^ k := pow_dvd_pow 2 hk; exact this
   rw [genusFormulaNum_eq (pow_ne_zero k two_ne_zero),
     dedekindPsi_prime_pow 2 k Nat.prime_two (by omega),
     nuTwo_eq_zero_of_four_dvd h4dvd, nuThree_two_pow_HIBGenus (by omega),
@@ -734,7 +739,7 @@ private lemma genusFormulaNum_three_pow_eq_HIBGenus {k : ℕ} (hk : 2 ≤ k) :
     genusFormulaNum (3 ^ k) = 12 + 4 * 3 ^ (k - 1)
       - 6 * ((3 : ℤ) ^ (k / 2) + 3 ^ ((k - 1) / 2)) := by
   have h9dvd : (9 : ℕ) ∣ 3 ^ k := by
-    have : (3 : ℕ) ^ 2 ∣ 3 ^ k := pow_dvd_pow 3 hk; simpa using this
+    have : (3 : ℕ) ^ 2 ∣ 3 ^ k := pow_dvd_pow 3 hk; exact this
   rw [genusFormulaNum_eq (pow_ne_zero k three_ne_zero),
     dedekindPsi_prime_pow 3 k Nat.prime_three (by omega),
     nuTwo_three_pow_HIBGenus (by omega), nuThree_eq_zero_of_nine_dvd h9dvd,

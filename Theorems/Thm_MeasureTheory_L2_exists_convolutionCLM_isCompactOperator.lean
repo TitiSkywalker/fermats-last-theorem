@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Convolution
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.Normed.Operator.Mul
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator
+module
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] MeasureTheory.L2.kernelIntegralLM_apply
 
 open scoped Convolution

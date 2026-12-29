@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_isUnit_nthSeries_eq_mul_X_pow_of_variableChange
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_isUnit_nthSeries_eq_mul_X_pow_of_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.instIsCommFormalGroup
 attribute [-simp] FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
 

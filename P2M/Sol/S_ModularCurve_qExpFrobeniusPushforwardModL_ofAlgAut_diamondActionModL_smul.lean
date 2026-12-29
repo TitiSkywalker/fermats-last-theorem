@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_ModularCurve_qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental
-import Theorems.Thm_ModularCurve_IsDiamondPullbackModL_unique
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
+public import Theorems.Thm_ModularCurve_qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental
+public import Theorems.Thm_ModularCurve_IsDiamondPullbackModL_unique
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpFrobeniusPushforwardModL_ofAlgAut_diamondActionModL_smul
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
@@ -266,7 +269,7 @@ theorem exists_transcendental_finiteDimensional (hN : (N : K) ≠ 0) :
   haveI : (CongruenceSubgroup.Gamma1 N).FiniteIndex := (CongruenceSubgroup.Gamma1_is_congruence N).finiteIndex
   haveI : (CohCarrier.GammaH N H').FiniteIndex := Subgroup.finiteIndex_of_le (ModularCurve.Gamma1_le_GammaH N H')
   have hT : ModularGroup.T ∈ CohCarrier.GammaH N H' := ModularCurve.Gamma1_le_GammaH N H' (by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T])
+    rw [CongruenceSubgroup.Gamma1_mem]; simp)
   obtain ⟨hfin, -⟩ := finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index K
     (CohCarrier.GammaH N H') hT (CohCarrier.GammaH N H') le_rfl (fun γ hγ => Or.inl hγ) x rfl
   refine ⟨x, ?_, hfin⟩
@@ -278,7 +281,7 @@ theorem exists_transcendental_finiteDimensional (hN : (N : K) ≠ 0) :
     have h0 := minpoly.aeval K x
     rw [Polynomial.eq_X_add_C_of_degree_eq_one hdeg] at h0
     rw [(minpoly.monic hint).leadingCoeff] at h0
-    simp only [map_one, one_mul, map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C] at h0
+    simp only [map_one, one_mul, map_add, Polynomial.aeval_X, Polynomial.aeval_C] at h0
     rw [map_neg, eq_neg_iff_add_eq_zero]; exact h0
   have hcoe := congrArg (fun y : FF K (CohCarrier.GammaH N H') => (y : LaurentSeries K).coeff (-1)) hx
   beta_reduce at hcoe
@@ -327,5 +330,4 @@ theorem solution
     qExpFrobeniusPushforwardModL K (CohCarrier.GammaH N H') p
         (SemilinearAut.ofAlgAut (diamondActionModL K N H' (CuspForm.gammaLift N d)) • z) =
       SemilinearAut.ofAlgAut (diamondActionModL K N H' (CuspForm.gammaLift N d)) •
-        qExpFrobeniusPushforwardModL K (CohCarrier.GammaH N H') p z := by
-  exact ModularCurve.QExpFrobBij.comm K p N H' hpN (CuspForm.gammaLift N d) z
+        qExpFrobeniusPushforwardModL K (CohCarrier.GammaH N H') p z := ModularCurve.QExpFrobBij.comm K p N H' hpN (CuspForm.gammaLift N d) z

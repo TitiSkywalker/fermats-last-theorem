@@ -1,13 +1,18 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_Rep_dualTwist_cycloChar_smooth
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import Theorems.Thm_groupCohomology_exists_eq_d12_of_invariant_of_mul_dvd_orderOf
-import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
-import Theorems.Thm_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
-import Theorems.Thm_ExtCitation_exists_level_dvd_of_frobenius_pow_mem_inertia_sup
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_Rep_dualTwist_cycloChar_smooth
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+public import Theorems.Thm_groupCohomology_exists_eq_d12_of_invariant_of_mul_dvd_orderOf
+public import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
+public import Theorems.Thm_ExtCitation_exists_frobenius_pow_inv_mul_mem_inertia_sup_level
+public import Theorems.Thm_ExtCitation_exists_level_dvd_of_frobenius_pow_mem_inertia_sup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_theta1_apply_eq_zero_of_mem_unramified_of_mem_unramified
 attribute [-instance] instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 
@@ -297,7 +302,7 @@ private theorem cupCochain_mem_levelCocycles₂_and_levelCoboundaries₂
   · funext st
     obtain ⟨x, y⟩ := st
     have h := congrArg Subtype.val (hbE x y)
-    simp only [d₁₂_hom_apply]
+    simp only
     exact h.symm
 
 end Coboundary

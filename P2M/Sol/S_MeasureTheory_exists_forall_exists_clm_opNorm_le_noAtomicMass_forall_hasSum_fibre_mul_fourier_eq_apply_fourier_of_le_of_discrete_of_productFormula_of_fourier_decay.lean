@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_AddSubgroup_exists_continuousLinearEquiv_prod_mem_iff_of_discreteTopology
-import Theorems.Thm_UnitAddTorus_exists_isProbabilityMeasure_annihilator_integral_prod_fourier
-import Theorems.Thm_MeasureTheory_hasSum_translate_intCast_fst_eq_tsum_integral_fourierIntegral_of_summable
-import Theorems.Thm_MeasureTheory_exists_forall_summable_integral_prod_inv_one_add_abs_sq_continuousLinearEquiv_le
-import Theorems.Thm_Summable_exists_forall_tsum_prod_inv_one_add_abs_linearMap_intCast_sub_sq_le_of_injective
-import Theorems.Thm_MeasureTheory_exists_clm_opNorm_le_noAtomicMass_apply_eq_tsum_integral_mul_fourier_of_summable_of_ae_measure_fibre_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddSubgroup_exists_continuousLinearEquiv_prod_mem_iff_of_discreteTopology
+public import Theorems.Thm_UnitAddTorus_exists_isProbabilityMeasure_annihilator_integral_prod_fourier
+public import Theorems.Thm_MeasureTheory_hasSum_translate_intCast_fst_eq_tsum_integral_fourierIntegral_of_summable
+public import Theorems.Thm_MeasureTheory_exists_forall_summable_integral_prod_inv_one_add_abs_sq_continuousLinearEquiv_le
+public import Theorems.Thm_Summable_exists_forall_tsum_prod_inv_one_add_abs_linearMap_intCast_sub_sq_le_of_injective
+public import Theorems.Thm_MeasureTheory_exists_clm_opNorm_le_noAtomicMass_apply_eq_tsum_integral_mul_fourier_of_summable_of_ae_measure_fibre_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_exists_clm_opNorm_le_noAtomicMass_forall_hasSum_fibre_mul_fourier_eq_apply_fourier_of_le_of_discrete_of_productFormula_of_fourier_decay
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ lemma chr_add {d : ℕ} (n : Fin d → ℤ) (θ θ' : Tor d) : chr n (θ + θ') 
   unfold chr
   rw [← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_
-  simpa using fourier_add_point (n := n i) (θ i) (θ' i)
+  exact fourier_add_point (n := n i) (θ i) (θ' i)
 
 lemma norm_fourier_apply (n : ℤ) (x : AddCircle (1 : ℝ)) : ‖fourier n x‖ = 1 := by
   rw [fourier_apply]
@@ -168,7 +173,7 @@ lemma volume_setOf_pt_eq_zero (hθ₂ : θ₂ ≠ 0) (κ : Fin a → ℤ) (p : T
       apply hθ₂
       ext η i
       have : η ∈ LinearMap.ker (θ₂ : (Fin b → ℝ) →ₗ[ℝ] (Fin d → ℝ)) := by rw [htop]; trivial
-      have h0 : θ₂ η = 0 := by simpa using this
+      have h0 : θ₂ η = 0 := this
       simp [h0]
     have h0 : volume ((LinearMap.ker (θ₂ : (Fin b → ℝ) →ₗ[ℝ] (Fin d → ℝ))) : Set (Fin b → ℝ)) = 0 :=
       Measure.addHaar_submodule volume _ hker
@@ -233,7 +238,7 @@ def ιZ (q : Fin d → ℤ) : Fin d → ℝ := fun i => (q i : ℝ)
 
 lemma ιZ_eq_sum (q : Fin d → ℤ) : ιZ q = ∑ i, (q i : ℝ) • (Pi.basisFun ℝ (Fin d) i) := by
   funext j
-  simp [ιZ, Pi.basisFun_apply, Finset.sum_apply, Pi.single_apply]
+  simp [ιZ, Pi.basisFun_apply, Pi.single_apply]
 
 lemma ιZ_mem_span (q : Fin d → ℤ) :
     ιZ q ∈ Submodule.span ℤ (Set.range ⇑(Pi.basisFun ℝ (Fin d))) := by
@@ -267,7 +272,7 @@ theorem exists_linear_section (Λ : AddSubgroup ((Fin r → ℝ) × (Fin d → �
 
   set Q' : Submodule ℤ L := (AddSubgroup.toIntSubmodule Q).comap bZ.equivFun.toLinearMap with hQ'
   have hmemQ' : ∀ x : L, x ∈ Q' ↔ bZ.equivFun x ∈ Q := by
-    intro x; simp [hQ']; rfl
+    intro x; simp; rfl
   obtain ⟨n, snf⟩ := Submodule.smithNormalForm bZ Q'
 
   set B : Module.Basis (Fin d) ℝ (Fin d → ℝ) := Module.Basis.ofZLatticeBasis ℝ L snf.bM with hB
@@ -286,7 +291,7 @@ theorem exists_linear_section (Λ : AddSubgroup ((Fin r → ℝ) × (Fin d → �
     intro i h0
     have h1 : ((snf.bN i : Q') : L) = snf.a i • snf.bM (snf.f i) := snf.snf i
     rw [h0, zero_smul] at h1
-    exact snf.bN.ne_zero i (Subtype.ext (by simpa using h1))
+    exact snf.bN.ne_zero i (Subtype.ext (h1))
 
   set v : Fin d → (Fin r → ℝ) := fun j => ∑ i : Fin n, if snf.f i = j then ((snf.a i : ℝ))⁻¹ • (γ i).1 else 0
   set A : (Fin d → ℝ) →ₗ[ℝ] (Fin r → ℝ) := B.constr ℝ v with hA
@@ -309,7 +314,7 @@ theorem exists_linear_section (Λ : AddSubgroup ((Fin r → ℝ) × (Fin d → �
   have hxsum : (x : L) = ∑ i, cf i • ((snf.bN i : Q') : L) := by
     have h := snf.bN.sum_repr ⟨x, hxQ'⟩
     have h' := congrArg (fun z : Q' => (z : L)) h
-    simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower] at h'
+    simp only [Submodule.coe_sum] at h'
     exact h'.symm
   have hxsum' : (x : L) = ∑ i, (cf i * snf.a i) • snf.bM (snf.f i) := by
     rw [hxsum]
@@ -412,7 +417,7 @@ theorem exists_linear_lift_addCircle (L : Submodule ℤ V) [DiscreteTopology L]
   have hspan : Submodule.span ℤ (Set.range v) = L := by
     have : Set.range v = (L.subtype) '' Set.range b := by
       ext x
-      simp only [Set.mem_range, Set.mem_image, v]
+      simp only [Set.mem_image, v]
       constructor
       · rintro ⟨i, rfl⟩; exact ⟨b i, ⟨i, rfl⟩, rfl⟩
       · rintro ⟨y, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
@@ -534,7 +539,7 @@ theorem prod_fourier_eq_toCircle (m : Fin c → ℤ) (t : Fin c → AddCircle (1
     ∏ j, fourier (m j) (t j) = ((AddCircle.toCircle (∑ j, m j • t j) : Circle) : ℂ) := by
   simp only [fourier_apply]
   induction (Finset.univ : Finset (Fin c)) using Finset.induction_on with
-  | empty => simp [AddCircle.toCircle_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, AddCircle.toCircle_add, Circle.coe_mul, ih]
 
 theorem toCircle_coe_eq_exp (x : ℝ) :
@@ -595,13 +600,13 @@ theorem pairZ_single_fst {a b : ℕ} (ζ : (Fin a → ℝ) × (Fin b → ℝ)) (
     pairZ ζ (Pi.single l 1, 0) = ζ.1 l := by
   classical
   rw [pairZ_apply]
-  simp [Pi.single_apply, Finset.sum_ite_eq']
+  simp [Pi.single_apply]
 
 theorem pairZ_single_snd {a b : ℕ} (ζ : (Fin a → ℝ) × (Fin b → ℝ)) (j : Fin b) :
     pairZ ζ (0, Pi.single j 1) = ζ.2 j := by
   classical
   rw [pairZ_apply]
-  simp [Pi.single_apply, Finset.sum_ite_eq']
+  simp [Pi.single_apply]
 
 noncomputable def dualMap₀ {a b r : ℕ} (T : ((Fin a → ℝ) × (Fin b → ℝ)) ≃L[ℝ] (Fin r → ℝ)) :
     ((Fin a → ℝ) × (Fin b → ℝ)) →ₗ[ℝ] (Fin r → ℝ) where
@@ -626,7 +631,7 @@ theorem sum_dualMap₀_mul {a b r : ℕ} (T : ((Fin a → ℝ) × (Fin b → ℝ
   have hs : (Pi.single i (x i) : Fin r → ℝ) = x i • (Pi.single i (1 : ℝ) : Fin r → ℝ) := by
     ext j; by_cases h : j = i
     · subst h; simp
-    · simp [Pi.single_apply, h]
+    · simp [Pi.single_apply]
   rw [dualMap₀_apply, hs, map_smul, map_smul, smul_eq_mul, mul_comm]
 
 theorem dualMap₀_injective {a b r : ℕ} (T : ((Fin a → ℝ) × (Fin b → ℝ)) ≃L[ℝ] (Fin r → ℝ)) :
@@ -857,7 +862,7 @@ lemma fhat_eq (κ : Fin a → ℤ) (η : Fin b → ℝ) :
     congr 1
     funext p
     rw [hker p]
-    simp only [hG, ex]
+    simp only [hG]
     congr 1
     congr 1
     push_cast
@@ -984,7 +989,7 @@ theorem poisson_package (hcT0 : 0 < cT)
       (hK₂ t').mul_left (C * 4 ^ r), fun y' hy' k => ?_⟩
     have hδ : ∀ i, |(T y' - T y) i| ≤ 1 := by
       intro i
-      have h1 : ‖T y' - T y‖ ≤ 1 := by simpa [Metric.mem_closedBall, dist_eq_norm] using hy'
+      have h1 : ‖T y' - T y‖ ≤ 1 := by simpa [dist_eq_norm] using hy'
       exact (Real.norm_eq_abs _ ▸ norm_le_pi_norm (T y' - T y) i).trans h1
 
     have hx : x₀ + T (y' + ((fun i => (k i : ℝ)), 0)) =
@@ -1022,7 +1027,7 @@ theorem exists_linear_coord (L : Submodule ℤ V) [DiscreteTopology L]
   have hspan : Submodule.span ℤ (Set.range v) = L := by
     have : Set.range v = (L.subtype) '' Set.range b := by
       ext x
-      simp only [Set.mem_range, Set.mem_image, v]
+      simp only [Set.mem_range, v]
       constructor
       · rintro ⟨i, rfl⟩; exact ⟨b i, ⟨i, rfl⟩, rfl⟩
       · rintro ⟨y, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
@@ -1131,7 +1136,7 @@ theorem solution
 
   set Λ₀ : AddSubgroup (Fin r → ℝ) := Λ.comap (AddMonoidHom.inl (Fin r → ℝ) (Fin d → ℤ)) with hΛ₀
   have hmemΛ₀ : ∀ x, x ∈ Λ₀ ↔ (x, (0 : Fin d → ℤ)) ∈ Λ := fun x => by
-    simp [hΛ₀, AddSubgroup.mem_comap]
+    simp [hΛ₀]
   haveI : DiscreteTopology Λ₀ := by
     refine DiscreteTopology.of_continuous_injective
       (f := fun x : Λ₀ => (⟨((x : Fin r → ℝ), (0 : Fin d → ℤ)), (hmemΛ₀ x).mp x.2⟩ : Λ)) ?_ ?_
@@ -1230,7 +1235,7 @@ theorem solution
       show chr q (torPi (t • ω)) = 1
       rw [chr_torPi]
       have : (∑ i, (q i : ℝ) * (t • ω) i) = t * ∑ i, ω i * (q i : ℝ) := by
-        simp only [Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+        simp only [Pi.smul_apply, Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => ?_; ring
       rw [this, horth q hq]
       simp
@@ -1320,7 +1325,7 @@ theorem solution
           mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
     have hxy : ((x, y) : Amb r d) = (x, (0 : Fin d → ℝ)) + ((0 : Fin r → ℝ), y) := by simp
     rw [hxy, map_add, hx, hy', map_sum, map_sum]
-    simp only [map_smul, smul_eq_mul, dotR, htφ, hwφ]
+    simp only [map_smul, smul_eq_mul, htφ, hwφ]
     congr 1 <;> exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   have htcont : Continuous tφ := by
     refine continuous_pi fun i => ?_
@@ -1360,7 +1365,7 @@ theorem solution
     fun κ q => cT * C * ∏ i, (1 + |S (zeta κ q.2) i - tφ q.1 i|)⁻¹ ^ 2 with hG
   have hcpk_le : ∀ κ q, ‖cpk κ q‖ ≤ G κ q := by
     intro κ q
-    simp only [hcpk, hG]
+    simp only [hcpk]
     rw [norm_mul, hZnorm, one_mul]
     exact norm_fhat_le T S cT hS hcT Ψ hΨi C hΨhatd' x₀ (tφ q.1) hcT0 κ q.2
 
@@ -1577,7 +1582,7 @@ theorem solution
     calc ‖∫ η, cpk κ (φ, η) * (chr (n - n₀) (Pmap κ (φ, η)) * 1)‖
         ≤ ∫ η, ‖cpk κ (φ, η) * (chr (n - n₀) (Pmap κ (φ, η)) * 1)‖ := norm_integral_le_integral_norm _
       _ = ∫ η, ‖cpk κ (φ, η)‖ := by
-          congr 1; funext η; simp only [norm_mul, norm_chr, norm_one, mul_one]
+          congr 1; funext η; simp only [norm_mul, norm_chr, mul_one]
   have hstep1 : μ en = ∫ φ, (∑' k : Fin a → ℤ, H φ k) ∂ν := by
     rw [hμ]
     have h1 : ∀ κ, ∫ q, cpk κ q * (chr (n - n₀) (Pmap κ q) * 1) ∂(ν.prod volume) =
@@ -1617,7 +1622,7 @@ theorem solution
     have : (fun k => ∫ φ, ‖H φ k‖ ∂ν) = fun k => ‖fT T Ψ x₀ (tφ 0) (y + (fun i => (k i : ℝ), 0))‖ := by
       funext k
       simp_rw [hH_norm]
-      rw [integral_const, show ν.real Set.univ = 1 by simp [Measure.real], one_smul]
+      rw [integral_const, show ν.real Set.univ = 1 by simp, one_smul]
       exact (norm_twist _ _ _).symm
     rw [this]
     exact ((hPois 0).2.2 y).1
@@ -1670,7 +1675,7 @@ theorem solution
         rw [this, ← ex_add, ← ex_add, ← ex_add]
         congr 1
         rw [← e3, e4, dotR_add_right]; ring
-      simp only [hH, hZ]
+      simp only [hH]
       rw [e1, e2]
       calc (∏ j, fourier (mtw j) (θ₀ j)) * ex (-(dotR (tφ φ) x₀)) * ex (dotR (wφ φ) (ιZ (n - n₀))) *
             (ex (dotR (tφ φ) (x₀ + xg)) * Ψ (x₀ + xg))
@@ -1717,7 +1722,7 @@ theorem solution
   have hFinj : Function.Injective Fk := by
     intro k k' hkk'
     have h1 := congrArg (fun z : Sfib => ((z : Λ) : (Fin r → ℝ) × (Fin d → ℤ)).1) hkk'
-    simp only [hFk, hγk] at h1
+    simp only [hFk] at h1
     have h2 : T ((fun i => (k i : ℝ)), 0) = T ((fun i => (k' i : ℝ)), 0) := add_left_cancel h1
     have h3 := congrArg Prod.fst (T.injective h2)
     funext i
@@ -1745,5 +1750,5 @@ theorem solution
   rw [← eqv.hasSum_iff]
   convert hstep2 using 1
   funext k
-  simp only [Function.comp_apply, eqv, Equiv.ofBijective_apply, hFk]
+  simp only [Function.comp_apply, eqv, Equiv.ofBijective_apply]
   exact (hstep3 k).symm

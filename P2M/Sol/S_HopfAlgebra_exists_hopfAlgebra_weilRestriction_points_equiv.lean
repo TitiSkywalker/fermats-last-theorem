@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_algEquiv_of_natural_mul
-import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_weilRestriction_points_equiv
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_algEquiv_of_natural_mul
+public import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_weilRestriction_points_equiv
 
 set_option autoImplicit false
@@ -41,10 +46,10 @@ theorem solution
     fun T _ _ f => (e T).symm (Classical.choose (HopfAlgebra.exists_comp_antipode_convMul_eq_one (e T f)))
   have c_mul : ∀ (T : Type u) [CommRing T] [Algebra A T] (f g : W →ₐ[A] T), c T (mul T f g) = c T f * c T g := by
     intro T _ _ f g
-    simp only [c, mul, Equiv.apply_symm_apply, WithConv.toConv_ofConv]
+    simp only [c, mul, Equiv.apply_symm_apply]
   have c_one : ∀ (T : Type u) [CommRing T] [Algebra A T], c T (one T) = 1 := by
     intro T _ _
-    simp only [c, one, Equiv.apply_symm_apply, WithConv.toConv_ofConv]
+    simp only [c, one, Equiv.apply_symm_apply]
   have c_inv : ∀ (T : Type u) [CommRing T] [Algebra A T] (f : W →ₐ[A] T), c T (inv T f) * c T f = 1 := by
     intro T _ _ f
     have h := (Classical.choose_spec (HopfAlgebra.exists_comp_antipode_convMul_eq_one (e T f))).2.1
@@ -91,7 +96,7 @@ theorem solution
     apply congrArg WithConv.toConv
     apply AlgHom.ext
     intro x
-    simp [AlgHom.convOne_apply]
+    simp
 
   obtain ⟨W', _, _, ψ, hcc, hψ_mul⟩ :=
     HopfAlgebra.exists_hopfAlgebra_algEquiv_of_natural_mul A W mul one inv h_assoc h_comm h_one h_inv h_nat_mul h_nat_one
@@ -102,12 +107,12 @@ theorem solution
       pre T f' = f'.comp (ψ.symm : W →ₐ[A] W') := by
     intro T _ _ f'
     ext x
-    simp [pre, AlgEquiv.arrowCongr]
+    simp [pre]
   have pre_symm_apply : ∀ (T : Type u) [CommRing T] [Algebra A T] (f : W →ₐ[A] T),
       (pre T).symm f = f.comp (ψ : W' →ₐ[A] W) := by
     intro T _ _ f
     ext x
-    simp [pre, AlgEquiv.arrowCongr]
+    simp [pre]
   let wc : ∀ (X : Type u), X ≃ WithConv X := fun X =>
     ⟨WithConv.toConv, WithConv.ofConv, WithConv.ofConv_toConv, WithConv.toConv_ofConv⟩
   let e' : ∀ (T : Type u) [CommRing T] [Algebra A T], WithConv (W' →ₐ[A] T) ≃ WithConv (H →ₐ[B] (B ⊗[A] T)) :=

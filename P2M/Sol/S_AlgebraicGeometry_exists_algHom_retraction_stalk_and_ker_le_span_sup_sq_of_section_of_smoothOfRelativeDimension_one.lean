@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_algHom_retraction_stalk_and_ker_le_span_sup_sq_of_section_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false
@@ -57,9 +63,8 @@ theorem free_tensor_kaehlerDifferential [IsLocalRing R] (e : A →ₐ[R] R)
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth 1
   let e' : At →+* R := IsLocalization.Away.lift t (g := e.toRingHom) hunit
   haveI : Nontrivial At := e'.domain_nontrivial
-  have hrank : Module.rank At Ω[At⁄R] = 1 := by
-    simpa using Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := At) 1
-  have hfin : Module.finrank At Ω[At⁄R] = 1 := Module.finrank_eq_of_rank_eq (by simpa using hrank)
+  have hrank : Module.rank At Ω[At⁄R] = 1 := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := At) 1
+  have hfin : Module.finrank At Ω[At⁄R] = 1 := Module.finrank_eq_of_rank_eq (hrank)
   letI : Algebra At R := e'.toAlgebra
   haveI : IsScalarTower A At R :=
     IsScalarTower.of_algebraMap_eq' (IsLocalization.Away.lift_comp t hunit).symm
@@ -139,7 +144,7 @@ theorem Lpi {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (c : X �
         ((X.presheaf.germ ⊤ (σ.base (IsLocalRing.closedPoint R)) trivial).hom
           (c.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) = r
     have := congrArg (fun φ => φ.hom r) key
-    simpa using this
+    exact this
   ·
     intro x hx
     rw [RingHom.mem_ker] at hx ⊢

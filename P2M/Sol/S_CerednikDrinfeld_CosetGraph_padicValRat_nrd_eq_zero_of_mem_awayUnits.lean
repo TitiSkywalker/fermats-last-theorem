@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_padicValRat_nrd_eq_zero_of_mem_awayUnits
 
 set_option autoImplicit false
@@ -48,7 +52,7 @@ theorem isIntegral_nrd_of_isIntegral {O : Type*} [CommRing O] [Algebra O S] {m :
   haveI : IsMulCommutative T := by
     refine Algebra.isMulCommutative_adjoin O ?_
     intro x hx y hy
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
+    simp only [Set.mem_insert_iff] at hx hy
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
     · rfl
     · rw [mul_star_eq_coe_nrd, star_mul_eq_coe_nrd]

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullbackSection_eq_zero_iff_mem_support
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_eq_of_forall_pullbackSection_eq
 
 set_option autoImplicit false
@@ -38,7 +42,7 @@ lemma map_toUnitSection_one {V W : X.Opens} (i : W ⟶ V) :
 lemma map_app_one {V W : X.Opens} (i : W ⟶ V) (s : 𝟙_ X.Modules ⟶ M) :
     M.presheaf.map i.op (s.app V (toUnitSection V 1)) = s.app W (toUnitSection W 1) := by
   have h := NatTrans.naturality_apply s.mapPresheaf i.op (toUnitSection V 1)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at h
+  simp only [Scheme.Modules.mapPresheaf_app] at h
   rw [← h, map_toUnitSection_one]
 
 theorem eq_zero_of_zeroSchemeIdeal_eq_bot (hM : Scheme.Modules.IsInvertible M) (s : 𝟙_ X.Modules ⟶ M)

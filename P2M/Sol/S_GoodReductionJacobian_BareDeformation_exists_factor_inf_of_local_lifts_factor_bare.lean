@@ -1,19 +1,24 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_factor_inf_of_local_lifts_factor_bare
 
 set_option autoImplicit false
@@ -67,7 +72,7 @@ theorem solution
       intro x hx
       have hxN : x ^ N ∈ (RingHom.ker (algebraMap B B₁)) ^ N := Ideal.pow_mem_pow hx N
       rw [hN] at hxN
-      have h0 : x ^ N = 0 := by simpa using hxN
+      have h0 : x ^ N = 0 := hxN
       exact P.isPrime.mem_of_pow_mem N (by rw [h0]; exact zero_mem _)
     have hP : P ∈ Set.range (PrimeSpectrum.comap (algebraMap B B₁)) := by
       rw [range_comap_of_surjective _ (algebraMap B B₁) hπ]
@@ -91,17 +96,17 @@ theorem solution
       (m j).base ((D₀.g ∣_ 𝒰.U j).base ⟨a, ha⟩) = D₀.g.base (φ₁.base a) := by
     intro j a ha
     have := congrArg (fun φ => φ.base (⟨a, ha⟩ : ↥(D₀.g ⁻¹ᵁ 𝒰.U j))) (hmμ j)
-    simpa [Scheme.Hom.comp_apply] using this
+    simpa using this
   have hmp_pt : ∀ (j : 𝒰.ι) (a : A₁) (ha : D₀.g.base a ∈ 𝒰.U j),
       (mp j).base ((D₀.g ∣_ 𝒰.U j).base ⟨a, ha⟩) = D.g.base (φ₁.base a) := by
     intro j a ha
     have := congrArg (fun φ => φ.base (⟨a, ha⟩ : ↥(D₀.g ⁻¹ᵁ 𝒰.U j))) (hmpμ j)
-    simpa [Scheme.Hom.comp_apply] using this
+    simpa using this
   have hιD_pt : ∀ (i : 𝒰.ι) (a : A₁) (ha : D₀.g.base a ∈ 𝒰.U i),
       (ιD i).base ((D₀.g ∣_ 𝒰.U i).base ⟨a, ha⟩) = D.g.base a := by
     intro i a ha
     have := congrArg (fun φ => φ.base (⟨a, ha⟩ : ↥(D₀.g ⁻¹ᵁ 𝒰.U i))) (hιg i)
-    simpa [Scheme.Hom.comp_apply] using this
+    simpa using this
 
   have hDg_inj : Function.Injective D.g.base := by
     haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap B B₁))) :=

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subgroup_existsUnique_eq_mul_mul_and_finsum_mem_eq_sum_sum_finsum_mem_of_existsUnique_mul_inv_mem
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem solution
     obtain ⟨j, hj, hjuniq⟩ := hclass φ hφF hφA
     refine ⟨(⟨ζ, hζ⟩, j, ⟨φ * (c j)⁻¹, hj⟩), ?_, ?_⟩
     · simp only
-      simp [mul_comm, mul_left_comm, mul_assoc]
+      simp [mul_comm, mul_assoc]
     · rintro ⟨⟨ζ', hζ'⟩, j', ⟨h', hh'⟩⟩ hEq
       simp only at hEq
 
@@ -50,14 +56,14 @@ theorem solution
         have := congrArg (· * φ) h2
         simpa using this.symm
       have hj' : φ * (c j')⁻¹ ∈ H := by
-        rw [hφeq]; simpa [mul_comm, mul_assoc] using hh'
+        rw [hφeq]; simpa [mul_comm] using hh'
       have hjj : j' = j := hjuniq j' hj'
       subst hjj
       ext
       · exact hζeq
       · rfl
       · show h' = φ * (c j')⁻¹
-        rw [hφeq]; simp [mul_comm]
+        rw [hφeq]; simp
   refine ⟨hexu, ?_⟩
   intro M _ g hg
 

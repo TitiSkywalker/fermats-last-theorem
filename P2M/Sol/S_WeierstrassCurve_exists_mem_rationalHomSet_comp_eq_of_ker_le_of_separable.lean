@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable
 
 p2m_open "Polynomial P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable.Polynomial"
@@ -227,7 +232,7 @@ theorem descent [IsAlgClosed k]
       rw [this]
       exact finite_setOf_isRoot ((Polynomial.map_ne_zero_iff (algebraMap F k).injective).mpr h)
   intro x' hx'
-  simp only [Set.mem_union, Set.mem_image, Set.mem_setOf_eq, not_or, not_exists, not_and] at hx'
+  simp only [Set.mem_union, Set.mem_image, not_or, not_exists, not_and] at hx'
   obtain ⟨⟨hxT, hximg⟩, hxe⟩ := hx'
   refine ⟨hxe, fun ξ hξG hξx => ?_⟩
   set m := fibrePoly Φ S x' with hm
@@ -528,7 +533,7 @@ theorem N₁_ne_zero [IsAlgClosed k] [W.IsElliptic] [W₂.IsElliptic] (hPm : P.M
   · exact absurd hQ (phi_some_ne_zero hφ hη hξB)
   obtain ⟨hS, hR, hx, hy⟩ := phi_coords hφ hξB hQ
   obtain ⟨-, -, -, hy'⟩ := phi_coords hφ hξB (phi_neg hQ)
-  simp only [map_zero, zero_mul, add_zero] at hy hy'
+  simp only [map_zero, zero_mul] at hy hy'
   refine Set.mem_iUnion₂.mpr ⟨x₁, aeval_Ψ₂Sq_eq_zero W₂ h₁.left ?_, ?_⟩
   · exact mul_right_cancel₀ hR (hy.trans hy'.symm)
   · simp only [Set.mem_setOf_eq]

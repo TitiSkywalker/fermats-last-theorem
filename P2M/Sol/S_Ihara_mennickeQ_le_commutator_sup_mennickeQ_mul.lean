@@ -1,14 +1,20 @@
-import Definitions.Def_IharaMennickeCarrier
-import Theorems.Thm_Ihara_mennickeLemma21
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Theorems.Thm_Ihara_mennickeLemma21
+public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.Group
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace Ihara
@@ -32,7 +38,7 @@ theorem slToAway_mennickeA_coe :
       !![1, 0; 1, 1] := by
   rw [coe_slToAway, mennickeA_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem slToAway_mennickeA_pow_coe (k : ℕ) :
     (((slToAway q mennickeA) ^ k : SL(2, ZAway q)) :
@@ -69,7 +75,7 @@ theorem slToAway_mennickeB_coe :
     ((slToAway q mennickeB : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, 1; -1, 0] := by
   rw [coe_slToAway, mennickeB_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 end GateSlice
 
@@ -176,7 +182,7 @@ theorem mem_of_torus_kill_data (D : Subgroup G) [hD : D.Normal]
   have hconj1 : (QuotientGroup.mk' D T)⁻¹ * QuotientGroup.mk' D g * QuotientGroup.mk' D T =
       (QuotientGroup.mk' D g) ^ s := by
     have h1 : QuotientGroup.mk' D (T⁻¹ * g * T * (g ^ s)⁻¹) = 1 := (hmem _).mp hconj
-    simp only [map_mul, map_inv, map_pow] at h1
+    simp only [map_mul, map_inv] at h1
     rwa [mul_inv_eq_one] at h1
 
   have hfix : (QuotientGroup.mk' D T)⁻¹ * QuotientGroup.mk' D g * QuotientGroup.mk' D T =
@@ -349,7 +355,7 @@ theorem conj_pow_mem_of_centralizing_chain (Q N Z : Subgroup G)
 
     (fun j => by
       have h := (hcommQ (g ^ j) (Z.pow_mem hgZ j) _ hkN).symm
-      simp only [map_mul, map_inv, map_pow] at h
+      simp only [map_inv, map_pow] at h
       exact h)
 
     (by
@@ -359,12 +365,12 @@ theorem conj_pow_mem_of_centralizing_chain (Q N Z : Subgroup G)
 
     (fun j => by
       have h := (hcommQ (g ^ j) (Z.pow_mem hgZ j) _ hMN).symm
-      simp only [map_mul, map_inv, map_pow] at h
+      simp only [map_inv, map_pow] at h
       exact h)
 
     (by
       have h := hcommQ _ hkZ _ hMN
-      simp only [map_mul, map_inv, map_pow] at h
+      simp only [map_mul, map_pow] at h
       exact h.symm)
 
     (fun j => by
@@ -667,7 +673,7 @@ theorem slAwayReduction_eq_map_castHom (m m' : ℕ) (hdvd : m' ∣ m) (hmq : Nat
     rfl
   rw [slAwayReduction_coe, hR, Matrix.map_map]
   ext i j
-  simp only [Matrix.map_apply, Function.comp_apply]
+  simp only [Matrix.map_apply]
   exact (DFunLike.congr_fun (castHom_comp_zAwayToZMod m' m q hmq hm'q hdvd)
     (((x : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) i j)).symm
 
@@ -745,14 +751,14 @@ theorem slAwayReduction_slToAway_mennickeB (r : ℕ) (hrq : Nat.Coprime r q) :
   apply Subtype.ext
   rw [slAwayReduction_coe, slToAway_mennickeB_coe, shRot_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply, map_neg]
+  fin_cases i <;> fin_cases j <;> simp [map_neg]
 
 theorem slAwayReduction_mennickeU_coe (r : ℕ) (hrq : Nat.Coprime r q) :
     ((slAwayReduction r q hrq (mennickeU q) : SL(2, ZMod r)) : Matrix (Fin 2) (Fin 2) (ZMod r)) =
       !![((q : ℕ) : ZMod r), 0; 0, zAwayToZMod r q hrq (qInv q)] := by
   rw [slAwayReduction_coe, mennickeU_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply, map_natCast]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
 
 end Reductions
 p2m_reactivate "P2MW.S_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul.Ihara"

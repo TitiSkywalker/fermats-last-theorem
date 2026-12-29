@@ -1,6 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_tendsto_lintegral_nhds_zero_of_le_of_limsup_lintegral_le
 
 set_option autoImplicit false

@@ -1,13 +1,19 @@
-import Mathlib.Analysis.Convolution
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
-import Mathlib.Analysis.InnerProductSpace.Symmetric
-import Mathlib.Analysis.Normed.Operator.Mul
-import P2M.Util
+module
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Group.MeasurableEquiv
+public import Mathlib.Analysis.InnerProductSpace.Symmetric
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_L2_convolutionCLM_isSymmetric_of_conj_neg
 
 open scoped Convolution InnerProductSpace ENNReal
@@ -34,7 +40,7 @@ theorem solution
       ((f : G → ℂ) ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] (φ : G → ℂ)) =
       ((f : G → ℂ) ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] p) := by
     intro φ p hφp; ext x
-    simp only [convolution, ContinuousLinearMap.mul_apply']
+    simp only [convolution]
     refine integral_congr_ae ?_
     filter_upwards [(Measure.measurePreserving_sub_left μ x).quasiMeasurePreserving.ae_eq_comp hφp]
       with t ht

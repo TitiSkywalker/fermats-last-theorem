@@ -1,9 +1,14 @@
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_NormPowChar
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_NormPowChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_twistedConvOp_mul_conj_eq_zero_of_exists_apply_act_ne_of_isFundamentalDomain_slab
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -32,7 +37,7 @@ theorem distribHaarChar_ringEquiv (θ : AdeleRing (𝓞 L) L ≃+* AdeleRing (�
   haveI : ν.IsAddHaarMeasure := isAddHaarMeasure_adelicAddHaar (𝓞 L) L
   haveI : ν.Regular := by
     rw [hν]
-    dsimp only [adelicAddHaar, Measure.addHaar]
+    dsimp only [adelicAddHaar]
     infer_instance
 
   obtain ⟨s, hs_compact, hs_mem⟩ := exists_compact_mem_nhds (0 : AdeleRing (𝓞 L) L)
@@ -58,7 +63,7 @@ theorem distribHaarChar_ringEquiv (θ : AdeleRing (𝓞 L) L ≃+* AdeleRing (�
   have hset : (Units.map (θ.toRingHom : AdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L) z) • s =
       e ⁻¹' (z • (θ ⁻¹' s)) := by
     ext a
-    simp only [Set.mem_preimage, Set.mem_smul_set, Units.smul_def, smul_eq_mul, Units.coe_map,
+    simp only [Set.mem_smul_set, Units.smul_def, smul_eq_mul, Units.coe_map,
       MonoidHom.coe_coe, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
     constructor
     · rintro ⟨b, hb, rfl⟩
@@ -388,7 +393,7 @@ theorem solution
   have hFz : ∀ (z : (AdeleRing (𝓞 L) L)ˣ) (x),
       F (centralScalar (𝓞 L) L z * x) = (ξf (θu z) * conj (ξf z)) * F x := by
     intro z x
-    simp only [hF, hA, hξf, hθu, twistedConvOp_centralScalar_mul σ φ u hu,
+    simp only [hF, hA, hθu, twistedConvOp_centralScalar_mul σ φ u hu,
       hv.central_transform ⟨z, Subgroup.mem_top z⟩, map_mul]
     ring
   have hGγ : ∀ (γ : GL (Fin 2) L) (x), G (globalPoints (𝓞 L) L γ * x) = G x := by
@@ -397,7 +402,7 @@ theorem solution
   have hGz : ∀ (z : (AdeleRing (𝓞 L) L)ˣ) (x),
       G (centralScalar (𝓞 L) L z * x) = (ξf z * conj (ξf z)) * G x := by
     intro z x
-    simp only [hG, hξf, hv.central_transform ⟨z, Subgroup.mem_top z⟩, map_mul]
+    simp only [hG, hv.central_transform ⟨z, Subgroup.mem_top z⟩, map_mul]
     ring
 
   by_cases hI : ∫ x in Φ₀, F x ∂(adelicGLHaar (Fin 2) (𝓞 L) L) = 0
@@ -414,7 +419,7 @@ theorem solution
     have hae := (integral_eq_zero_iff_of_nonneg (fun x => sq_nonneg ‖v x‖) hvint).1 h0
     refine integral_eq_zero_of_ae ?_
     filter_upwards [hae] with x hx
-    have hx0 : v x = 0 := by simpa [sq_eq_zero_iff, norm_eq_zero] using hx
+    have hx0 : v x = 0 := by simpa [norm_eq_zero] using hx
     simp [hF, hx0]
   have hGc : ∫ x in Φ₀, G x ∂(adelicGLHaar (Fin 2) (𝓞 L) L) =
       ((∫ x in Φ₀, (‖v x‖ ^ 2 : ℝ) ∂(adelicGLHaar (Fin 2) (𝓞 L) L) : ℝ) : ℂ) := by
@@ -494,7 +499,7 @@ theorem solution
     intro z
     rw [hθu, iterate_unitsMap_act σ (orderOf σ) z, pow_orderOf_eq_one, map_one]
     refine Units.ext ?_
-    simp [RingAut.one_apply]
+    simp
   have hpow : ∀ z, χ z ^ orderOf σ = 1 := by
     intro z
     have h := hiter (orderOf σ) z

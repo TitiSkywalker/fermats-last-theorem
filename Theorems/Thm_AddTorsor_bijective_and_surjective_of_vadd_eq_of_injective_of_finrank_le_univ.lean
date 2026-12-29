@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AddTorsor_bijective_and_surjective_of_vadd_eq_of_injective_of_finrank_le_univ
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AddTorsor_bijective_and_surjective_of_vadd_eq_of_injective_of_finrank_le_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

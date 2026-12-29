@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_AdelicIndex
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
 
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_residue_fst_box_and_residue_snd_box_and_node_hasValue_of_mem_riemannRochSpace
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_ofAlgAut_diamondActionModL_smul
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_eq_qExpArithFrobC_smul
-import P2M.Util
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_residue_fst_box_and_residue_snd_box_and_node_hasValue_of_mem_riemannRochSpace
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_eq_qExpArithFrobC_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_IsModel_residue_mem_riemannRochSpace_mapDomain_and_node_hasValue_of_isGoodDiv
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite
 attribute [-instance] WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ValuationSubring.instIsAlgClosedResidueField
@@ -32,9 +34,9 @@ namespace ResMemRR
 
 theorem mapDomain_nonneg {α β : Type*} (r : α → β) (X : α →₀ ℤ) (hX : ∀ a, 0 ≤ X a) (b : β) :
     0 ≤ Finsupp.mapDomain r X b := by
-  have h : (0 : α →₀ ℤ) ≤ X := fun a => by simpa using hX a
+  have h : (0 : α →₀ ℤ) ≤ X := fun a => hX a
   have h2 := Finsupp.le_def.mp (Finsupp.mapDomain_mono (f := r) h) b
-  simpa using h2
+  exact h2
 
 theorem filter_nonneg {α : Type*} (Q : α → Prop) {hQ : DecidablePred Q} (X : α →₀ ℤ) (hX : ∀ a, 0 ≤ X a)
     (a : α) : 0 ≤ X.filter Q a := by
@@ -221,7 +223,7 @@ theorem solution
       exact hφinj h2
     · exact hs.2 hfix
 
-  have hD' : ∀ V, 0 ≤ D V := fun V => by simpa using (Finsupp.le_def.mp hD V)
+  have hD' : ∀ V, 0 ≤ D V := fun V => (Finsupp.le_def.mp hD V)
   have hE₁ : ∀ w, 0 ≤ Finsupp.mapDomain (Psp.reduceFst α hα) (Psp.fstDiv α (θ.toAlgHom.comp α) hα hβ δ D) w := fun w => by
     unfold JHPlaceSpecialization.fstDiv
     exact mapDomain_nonneg _ _ (filter_nonneg _ D hD') w

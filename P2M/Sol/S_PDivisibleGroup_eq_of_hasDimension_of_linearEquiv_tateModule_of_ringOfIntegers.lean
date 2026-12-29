@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Theorems.Thm_PDivisibleGroup_exists_basis_padicComplex_tateModule_eq_cyclotomicCharacter_pow_smul_of_hasDimension_of_ringOfIntegers
-import Theorems.Thm_PadicComplex_eq_zero_of_forall_mem_fixingSubgroup_smul_eq_cyclotomicCharacter_zpow_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_PDivisibleGroup_exists_basis_padicComplex_tateModule_eq_cyclotomicCharacter_pow_smul_of_hasDimension_of_ringOfIntegers
+public import Theorems.Thm_PadicComplex_eq_zero_of_forall_mem_fixingSubgroup_smul_eq_cyclotomicCharacter_zpow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_eq_of_hasDimension_of_linearEquiv_tateModule_of_ringOfIntegers
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions PDivisibleGroup.CPoints.instDistribMulAction PrimaryTorsion.instSMul PrimaryTorsion.instModule
 attribute [-simp] PDivisibleGroup.CartierDuality.mk.injEq PDivisibleGroup.CartierDuality.toDualEquiv_apply PDivisibleGroup.CartierDuality.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul PDivisibleGroup.cotangentBaseChange_tmul PDivisibleGroup.baseChange_transition_tmul PDivisibleGroup.cotangentToBaseChange_toCotangent PDivisibleGroup.baseChange_level HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul mem_flatClosure_iff PDivisibleGroup.cotangentClass_algebraMap PDivisibleGroup.cotangentClass_one
@@ -28,7 +33,7 @@ theorem map_smul_left {k C V V' : Type} [Field k] [CommRing C] [Algebra k C]
   | zero => rw [smul_zero, map_zero, smul_zero]
   | tmul x y =>
     rw [TensorProduct.smul_tmul', TensorProduct.map_tmul, TensorProduct.map_tmul, TensorProduct.smul_tmul']
-    simp [smul_eq_mul, map_mul]
+    simp [smul_eq_mul]
   | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
 
 theorem baseChange_intertwine {R A M N : Type} [CommRing R] [CommRing A] [Algebra R A]
@@ -86,7 +91,7 @@ theorem core {C W W' S : Type} [Field C] [AddCommGroup W] [Module C W] [AddCommG
     have h3 := congrArg (fun w => bG.repr w i) (h2.symm.trans h1)
     simp only [map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply,
       Finsupp.coe_smul, Pi.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true] at h3
+      Finset.sum_ite_eq', Finset.mem_univ] at h3
     exact h3
   have hzero₁ : ∀ j i : Fin h, (j : ℕ) < n' → n ≤ (i : ℕ) → bG.repr (E (bΓ j)) i = 0 := by
     intro j i hj hi
@@ -203,7 +208,7 @@ theorem solution
     have h := hc ⟨σ, hσ⟩
     have hu : (algebraMap ℚ_[p] ℂ_[p] (((cyclotomicCharacter (PadicAlgCl p) p σ.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p])) ≠ 0 := by
       have hz : (((cyclotomicCharacter (PadicAlgCl p) p σ.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) ≠ 0 := by
-        simp [Units.ne_zero]
+        simp
       exact fun h0 => hz ((map_eq_zero _).1 h0)
     rw [zpow_neg, zpow_one, eq_inv_mul_iff_mul_eq₀ hu, mul_comm]
     exact h

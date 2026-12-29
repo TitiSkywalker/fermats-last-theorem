@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Divisor_pullbackAlong_algEquiv_eq_ofAlgAut_smul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Divisor_pullbackAlong_algEquiv_eq_ofAlgAut_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.Divisor.pullbackAlong_algEquiv_eq_ofAlgAut_smul
     {K F : Type*} [Field K] [Field F] [Algebra K F] [AlgebraicCurve.HasPrincipalDivisors K F]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_natCard_H2_mul_of_shortExact
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ private noncomputable def normHomCompSubMap : normHomCompSub A g ⟶ normHomComp
 private theorem homologyMap_tateMap_comp_homologyOddIso (j : ℕ) (hj : Odd j) :
     HomologicalComplex.homologyMap (tateMap g φ) j ≫ (homologyOddIso g B j hj).hom
       = (homologyOddIso g A j hj).hom ≫ ShortComplex.homologyMap (normHomCompSubMap g φ) := by
-  dsimp only [homologyOddIso, HomologicalComplex.alternatingConstHomologyIsoOdd,
+  dsimp only [HomologicalComplex.alternatingConstHomologyIsoOdd,
     HomologicalComplex.homologyMap]
   erw [← ShortComplex.homologyMap_comp, ← ShortComplex.homologyMap_comp]
   congr 1

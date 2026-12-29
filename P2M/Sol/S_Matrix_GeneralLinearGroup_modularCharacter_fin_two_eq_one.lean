@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_modularCharacter_fin_two_eq_one
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem T01_mul_T01 (c : F) : T01 c * T01 c = T01 (c + c) := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, T01, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem T10_mul_T10 (c : F) : T10 c * T10 c = T10 (c + c) := by
   apply Matrix.GeneralLinearGroup.ext
@@ -78,14 +84,14 @@ theorem Dg_mul_T10 (h2 : (2 : F) ≠ 0) (c : F) :
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, T10, Dg, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   ring
 
 theorem W_mul_Dg {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) : W * Dg ha hb = Dg hb ha * W := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, W, Dg, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem Dg_mul_Dg_comm {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) (g : GL (Fin 2) F) :
     g * (Dg ha hb * Dg hb ha) = Dg ha hb * Dg hb ha * g := by
@@ -171,12 +177,12 @@ theorem glOf_toMatrix_eq (t : TransvectionStruct (Fin 2) F) (h : t.toMatrix.det 
     apply Matrix.GeneralLinearGroup.ext
     intro a b
     simp only [coe_glOf, T01, TransvectionStruct.toMatrix, Matrix.transvection]
-    fin_cases a <;> fin_cases b <;> simp [Matrix.single]
+    fin_cases a <;> fin_cases b <;> simp
   · right
     apply Matrix.GeneralLinearGroup.ext
     intro a b
     simp only [coe_glOf, T10, TransvectionStruct.toMatrix, Matrix.transvection]
-    fin_cases a <;> fin_cases b <;> simp [Matrix.single]
+    fin_cases a <;> fin_cases b <;> simp
   · exact absurd rfl hij
 
 theorem mc_glOf_toMatrix (t : TransvectionStruct (Fin 2) F) (h : t.toMatrix.det ≠ 0) :

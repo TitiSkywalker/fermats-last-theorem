@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_GraphAction_dist_smul_smul
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_GraphAction_dist_smul_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

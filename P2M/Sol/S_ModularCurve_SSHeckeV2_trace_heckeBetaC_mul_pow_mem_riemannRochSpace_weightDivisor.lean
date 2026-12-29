@@ -1,49 +1,33 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SSCarrier
-import Definitions.Def_ModularCurve_SSHeckeV2
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Differentials
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_AlgebraicCurve_Place_neg_le_ord_trace_of_forall_le_ord_sub_pred
-import Theorems.Thm_AlgebraicCurve_Place_neg_le_ord_trace_of_forall_le_ord_of_isCurveOver
-import Theorems.Thm_ModularCurve_ord_heckeMultiplier_eq
-import Theorems.Thm_ModularCurve_ord_heckeMultiplier_eq_of_ord_neg_of_eq_smul_map
-import Theorems.Thm_ModularCurve_ramificationIndexAlong_mul_placeWidth_eq_placeWidth_restrictAlong_of_five_le
-import Theorems.Thm_ModularCurve_ord_heckeAlphaC_jGeomGen_neg_iff_ord_heckeBetaC_jGeomGen_neg
-import Theorems.Thm_ModularCurve_cast_natAbs_ord_heckeAlphaC_ne_zero_and_heckeBetaC_of_ord_neg
-import Theorems.Thm_ModularCurve_SSHeckeV2_heckeMultiplier_spec
-import Theorems.Thm_ModularCurve_SSHeckeV2_coe_heckeMultiplier_mul_thetaL_eq_smul_qExpand_of_ne_zero
-import Theorems.Thm_ModularCurve_ordDifferential_D_jGeomGen_eq_of_not_dvd_of_cast_natAbs_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ordDifferential_of_perfectField
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import Theorems.Thm_ModularCurve_thetaL_jqNModC_ne_zero
-import Theorems.Thm_ModularCurve_placeRamificationJ_dvd_jWidth_of_ord_pos
-import Theorems.Thm_ModularCurve_heckeAlphaCIntegral_unconditional
-import Theorems.Thm_ModularCurve_heckeBetaCIntegral_unconditional
-import Theorems.Thm_ModularCurve_separableAlong_heckeAlphaC_heckeBetaC
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaC
-import Theorems.Thm_ModularCurve_weightFloor_eq_of_isAffineGeomPlace
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_ord_neg
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SSCarrier
+public import Definitions.Def_ModularCurve_SSHeckeV2
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_AlgebraicCurve_Place_neg_le_ord_trace_of_forall_le_ord_sub_pred
+public import Theorems.Thm_AlgebraicCurve_Place_neg_le_ord_trace_of_forall_le_ord_of_isCurveOver
+public import Theorems.Thm_ModularCurve_ord_heckeMultiplier_eq
+public import Theorems.Thm_ModularCurve_ord_heckeMultiplier_eq_of_ord_neg_of_eq_smul_map
+public import Theorems.Thm_ModularCurve_ramificationIndexAlong_mul_placeWidth_eq_placeWidth_restrictAlong_of_five_le
+public import Theorems.Thm_ModularCurve_ord_heckeAlphaC_jGeomGen_neg_iff_ord_heckeBetaC_jGeomGen_neg
+public import Theorems.Thm_ModularCurve_cast_natAbs_ord_heckeAlphaC_ne_zero_and_heckeBetaC_of_ord_neg
+public import Theorems.Thm_ModularCurve_SSHeckeV2_heckeMultiplier_spec
+public import Theorems.Thm_ModularCurve_SSHeckeV2_coe_heckeMultiplier_mul_thetaL_eq_smul_qExpand_of_ne_zero
+public import Theorems.Thm_ModularCurve_ordDifferential_D_jGeomGen_eq_of_not_dvd_of_cast_natAbs_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ordDifferential_of_perfectField
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
+public import Theorems.Thm_ModularCurve_thetaL_jqNModC_ne_zero
+public import Theorems.Thm_ModularCurve_separableAlong_heckeAlphaC_heckeBetaC
+public import Theorems.Thm_ModularCurve_weightFloor_eq_of_isAffineGeomPlace
+public import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SSHeckeV2_trace_heckeBetaC_mul_pow_mem_riemannRochSpace_weightDivisor
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.instIsElliptic_tateLaurent ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField
@@ -236,7 +220,7 @@ theorem key_affine (A w e B : ℤ) (hw : 0 < w) (he : 0 < e) (hA : 0 ≤ A) (hB 
     have hmod := Int.emod_lt_of_pos A hw
     have hmod0 := Int.emod_nonneg A hw.ne'
     have : w * B ≤ w * (-(A / w) - 1) := mul_le_mul_of_nonneg_left (by omega) hw.le
-    nlinarith
+    linarith
   have h2 : A / w ≤ e * (A / (e * w)) + (e - 1) := by
     have hew : 0 < e * w := mul_pos he hw
     set Q := A / (e * w) with hQ
@@ -391,13 +375,13 @@ theorem main (hp5 : 5 ≤ p) (hN : (N : K) ≠ 0) (hℓN : ¬ ℓ ∣ N) (hℓp 
       change _ ≤ _ + (m : ℤ) * (_ - Y.ord xα)
       rw [hordα Y hY, hn]
       have := heβ1 Y
-      nlinarith [hGz, mul_le_mul_of_nonneg_left hGz (show (0:ℤ) ≤ (Place.ramificationIndexAlong (heckeBetaC K N ℓ) Y : ℤ) by positivity)]
+      linarith [hGz, mul_le_mul_of_nonneg_left hGz (show (0:ℤ) ≤ (Place.ramificationIndexAlong (heckeBetaC K N ℓ) Y : ℤ) by positivity)]
 
     have htr := Place.neg_le_ord_trace_of_forall_le_ord_of_isCurveOver (heckeAlphaC K N ℓ) hα hfin hsep v S hSv 0 le_rfl
       (heckeAlphaC K N ℓ (π ^ (-n)) * (heckeBetaC K N ℓ G * heckeMultiplier N K ℓ ^ m)) (fun Y hY => by
         rw [mul_zero, neg_zero, Y.ord_mul ((map_ne_zero _).2 (zpow_ne_zero _ hπ0)) hg0, map_zpow₀, Y.ord_zpow,
           Place.ord_restrictAlong (heckeAlphaC K N ℓ) hα Y π, (hSv Y).1 hY, hπ1, mul_one]
-        have := hfib Y hY; nlinarith)
+        have := hfib Y hY; linarith)
     have hlin : Algebra.trace ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ)
         (heckeAlphaC K N ℓ (π ^ (-n)) * (heckeBetaC K N ℓ G * heckeMultiplier N K ℓ ^ m)) = π ^ (-n) * T := by
       rw [hTdef, ← smul_eq_mul (a := π ^ (-n)), ← LinearMap.map_smul_of_tower, Algebra.smul_def]; rfl
@@ -525,7 +509,7 @@ theorem main (hp5 : 5 ≤ p) (hN : (N : K) ≠ 0) (hℓN : ¬ ℓ ∣ N) (hℓp 
       have h1 : -((m : ℤ) * (Wz - 1)) ≤ uz * oz := by
         have hq := Int.ediv_mul_le ((m : ℤ) * (Wz - 1)) huz0.ne'
         have : uz * (-((m : ℤ) * (Wz - 1) / uz)) ≤ uz * oz := mul_le_mul_of_nonneg_left hGz huz0.le
-        nlinarith [Int.ediv_mul_le ((m : ℤ) * (Wz - 1)) huz0.ne', Int.lt_ediv_add_one_mul_self ((m : ℤ) * (Wz - 1)) huz0]
+        linarith [Int.ediv_mul_le ((m : ℤ) * (Wz - 1)) huz0.ne', Int.lt_ediv_add_one_mul_self ((m : ℤ) * (Wz - 1)) huz0]
 
       have hcalc : (w : ℤ) * (eβ * oz + (m : ℤ) * ((eβ * (rz - 1) + eβ) - (eα * (rv - 1) + eα)))
           = uz * oz + (m : ℤ) * (Wz - Wv) := by

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -291,7 +296,7 @@ theorem AlgebraicGeometry.RigidityAux.bijective_app_pullback_snd_of_isAffineOpen
       ((Scheme.ΓSpecIso B).inv ≫ (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k B)))).appTop)
       (Scheme.Hom.appTop H2.isoPullback.hom) hj).mpr hC
     rw [← e2, Scheme.Hom.comp_appTop]
-    simp only [Category.id_comp, Category.assoc] at h
+    simp only [Category.id_comp] at h
     exact h
 
   rw [Scheme.Hom.comp_appTop, ← Category.assoc] at hC'

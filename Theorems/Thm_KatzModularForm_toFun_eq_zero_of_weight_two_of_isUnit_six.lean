@@ -1,6 +1,12 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import P2M.Util
-import P2M.Sol.S_KatzModularForm_toFun_eq_zero_of_weight_two_of_isUnit_six
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import P2M.Util
+public import P2M.Sol.S_KatzModularForm_toFun_eq_zero_of_weight_two_of_isUnit_six
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 theorem KatzModularForm.toFun_eq_zero_of_weight_two_of_isUnit_six
     (R : Type) [CommRing R] (h6 : IsUnit (6 : R)) (F : KatzModularForm R 2)

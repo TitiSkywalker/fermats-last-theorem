@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite_principal
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite_principal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

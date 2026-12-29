@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordGlueLevel_factor_comp_iota_eq_iota_comp_factor
 
 set_option autoImplicit false

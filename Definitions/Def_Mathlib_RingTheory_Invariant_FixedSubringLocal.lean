@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace FixedPoints
 
@@ -25,13 +31,13 @@ theorem isUnit_subring_iff (a : FixedPoints.subring R M) :
     IsUnit a ↔ IsUnit (a : R) := by
   constructor
   · intro h
-    simpa using h.map (FixedPoints.subring R M).subtype
+    exact h.map (FixedPoints.subring R M).subtype
   · intro h
     obtain ⟨b, hab, hba⟩ := isUnit_iff_exists.mp h
     refine isUnit_iff_exists.mpr
       ⟨⟨b, mem_subring_of_mul_eq_one a.2 hab hba⟩, Subtype.ext ?_, Subtype.ext ?_⟩
-    · simpa using hab
-    · simpa using hba
+    · exact hab
+    · exact hba
 
 instance isLocalHom_subring_subtype :
     IsLocalHom (FixedPoints.subring R M).subtype :=

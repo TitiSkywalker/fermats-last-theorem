@@ -1,6 +1,12 @@
-import Definitions.Def_ModelTransfer_ClearedData
-import P2M.Util
-import P2M.Sol.S_FLT_ModelTransfer_reducedChange_smul_reductionMod
+module
+public import Definitions.Def_ModelTransfer_ClearedData
+public import P2M.Util
+public import P2M.Sol.S_FLT_ModelTransfer_reducedChange_smul_reductionMod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve
 namespace FLT.ModelTransfer

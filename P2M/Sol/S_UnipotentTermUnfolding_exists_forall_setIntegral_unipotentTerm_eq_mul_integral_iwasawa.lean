@@ -1,54 +1,49 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_adelicHeight_globalPoints_mul_le_of_subset_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_AutomorphicForm_WindowedSiegel_exists_forall_adelicHeight_globalPoints_mul_le_of_subset_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+public import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnipotentTermUnfolding_exists_forall_setIntegral_unipotentTerm_eq_mul_integral_iwasawa
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open MeasureTheory NumberField NumberField.AdelicLevel NumberField.AdelicBox NumberField.AdelicHaar
 open IsDedekindDomain
@@ -1696,14 +1691,14 @@ private theorem isUnipotentType_sigmaNormPow {K L : Type} [Field K] [NumberField
 private theorem mulVec_vecOne {L : Type} [Field L] (M : Matrix (Fin 2) (Fin 2) L) :
     M *ᵥ (![1, 0] : Fin 2 → L) = ![M 0 0, M 1 0] := by
   funext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 private theorem mulVec_eq_smul_iff {L : Type} [Field L] (M : Matrix (Fin 2) (Fin 2) L) (w : Fin 2 → L) (c : L) :
     M *ᵥ w = c • w ↔ M 0 0 * w 0 + M 0 1 * w 1 = c * w 0 ∧ M 1 0 * w 0 + M 1 1 * w 1 = c * w 1 := by
   constructor
   · intro h
-    exact ⟨by simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h 0,
-      by simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h 1⟩
+    exact ⟨by simpa [Matrix.mulVec, dotProduct] using congrFun h 0,
+      by simpa [Matrix.mulVec, Fin.sum_univ_two] using congrFun h 1⟩
   · rintro ⟨h0, h1⟩
     funext i
     fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, h0, h1]
@@ -1720,12 +1715,12 @@ private theorem eigenline {L : Type} [Field L] (M : Matrix (Fin 2) (Fin 2) L)
   rw [Matrix.charpoly_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two] at ha
   have hexp : ((Polynomial.X : Polynomial L) - Polynomial.C a) ^ 2 =
       Polynomial.X ^ 2 - Polynomial.C (2 * a) * Polynomial.X + Polynomial.C (a * a) := by
-    simp only [sub_sq, map_mul, map_ofNat]
+    simp only [map_mul, map_ofNat]
     ring
   rw [hexp] at ha
   have h1 := congrArg (fun P : Polynomial L => P.coeff 1) ha
   have h0 := congrArg (fun P : Polynomial L => P.coeff 0) ha
-  simp [Polynomial.coeff_X_pow, Polynomial.coeff_X_zero, Polynomial.coeff_C] at h1 h0
+  simp [Polynomial.coeff_X_zero, Polynomial.coeff_C] at h1 h0
   have htr : M 0 0 + M 1 1 = 2 * a := by linear_combination -h1
   have hdet : M 0 0 * M 1 1 - M 0 1 * M 1 0 = a * a := by linear_combination h0
 
@@ -1796,14 +1791,14 @@ private theorem eigenline {L : Type} [Field L] (M : Matrix (Fin 2) (Fin 2) L)
           funext i
           fin_cases i
           · simp [hw00, hq]
-          · simp only [Fin.mk_one, Fin.isValue, Pi.smul_apply, Matrix.cons_val_one, Matrix.cons_val_zero, smul_eq_mul]
+          · simp only [Fin.mk_one, Pi.smul_apply, Matrix.cons_val_one, Matrix.cons_val_zero, smul_eq_mul]
             rw [div_mul_cancel₀ _ hap]
         · refine ⟨w 0 / M 0 1, ?_⟩
           funext i
           fin_cases i
-          · simp only [Fin.zero_eta, Fin.isValue, Pi.smul_apply, Matrix.cons_val_zero, smul_eq_mul]
+          · simp only [Fin.zero_eta, Pi.smul_apply, Matrix.cons_val_zero, smul_eq_mul]
             rw [div_mul_cancel₀ _ hq]
-          · simp only [Fin.mk_one, Fin.isValue, Pi.smul_apply, Matrix.cons_val_one, Matrix.cons_val_zero, smul_eq_mul]
+          · simp only [Fin.mk_one, Pi.smul_apply, Matrix.cons_val_one, Matrix.cons_val_zero, smul_eq_mul]
             rw [div_mul_eq_mul_div, eq_div_iff hq]
             linear_combination e0
 
@@ -1896,7 +1891,7 @@ private theorem eigen_transport {L : Type} [Field L] (f : L →+* L) {n δ : GL 
     rw [coe_generalLinearGroup_map]
     funext i
     rw [← RingHom.map_mulVec, hc]
-    simp [map_mul]
+    simp
   have hnδ : n * δ = δ * Matrix.GeneralLinearGroup.map f n := by
     rw [hσn]
     group
@@ -1908,7 +1903,7 @@ private theorem exists_mulVec_vecOne_eq {L : Type} [Field L] {v : Fin 2 → L} (
   · have h1 : v 1 ≠ 0 := fun h1 => hv (vec_eq_zero_of h0 h1)
     have hdet : (!![v 0, 1; v 1, 0] : Matrix (Fin 2) (Fin 2) L).det ≠ 0 := by
       rw [Matrix.det_fin_two_of]
-      simpa [h0] using h1
+      simpa using h1
     refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet, ?_⟩
     rw [show ((Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) =
       !![v 0, 1; v 1, 0] from rfl, mulVec_vecOne]
@@ -2115,7 +2110,7 @@ private theorem finsum_normUnipotent_eq_finsum_cuspKernel (K L : Type) [Field K]
   unfold cuspKernel
   refine finsum_mem_congr rfl fun β _ => ?_
   rw [hcomm, sigmaAdelicAct_globalPoints_mul']
-  simp only [map_mul, map_inv, mul_inv_rev]
+  simp only [map_mul, map_inv]
   congr 1
   group
 
@@ -2165,7 +2160,7 @@ private theorem mul_apply_diag_of_borel {L : Type} [Field L] {x y : GL (Fin 2) L
         (x : Matrix (Fin 2) (Fin 2) L) 0 0 * (y : Matrix (Fin 2) (Fin 2) L) 0 0 ∧
       ((x * y : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 =
         (x : Matrix (Fin 2) (Fin 2) L) 1 1 * (y : Matrix (Fin 2) (Fin 2) L) 1 1 := by
-  constructor <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hx, hy]
+  constructor <;> simp [Units.val_mul, Matrix.mul_apply, hx, hy]
 
 private theorem inv_apply_diag_of_borel {L : Type} [Field L] {b : GL (Fin 2) L}
     (hb : b ∈ AutomorphicForm.borelSubgroup L) :
@@ -2232,13 +2227,13 @@ private theorem mul_unipotentGL2_mem_borelNormOne {K L : Type} [Field K] [Field 
   obtain ⟨hδ10, hδN⟩ := hδ
   have h10 : ((δ * AutomorphicForm.unipotentGL2 k : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 =
       (δ : Matrix (Fin 2) (Fin 2) L) 1 0 := by
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hδ10]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hδ10]
   have h00 : ((δ * AutomorphicForm.unipotentGL2 k : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 =
       (δ : Matrix (Fin 2) (Fin 2) L) 0 0 := by
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Units.val_mul, Matrix.mul_apply]
   have h11 : ((δ * AutomorphicForm.unipotentGL2 k : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 =
       (δ : Matrix (Fin 2) (Fin 2) L) 1 1 := by
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hδ10]
+    simp [Units.val_mul, Matrix.mul_apply, hδ10]
   exact ⟨by rw [h10, hδ10], by rw [h00, h11]; exact hδN⟩
 
 private theorem finsum_mem_twistedConj {K L : Type} [Field K] [Field L] [Algebra K L] (σ : L ≃ₐ[K] L)
@@ -2255,7 +2250,7 @@ private theorem finsum_mem_twistedConj {K L : Type} [Field K] [Field L] [Algebra
   · intro δ' hδ'
     have hbinv : b⁻¹ ∈ AutomorphicForm.borelSubgroup L := (AutomorphicForm.borelSubgroup L).inv_mem hb
     refine ⟨b⁻¹⁻¹ * δ' * Matrix.GeneralLinearGroup.map (σ : L →+* L) b⁻¹, hS b⁻¹ hbinv δ' hδ', ?_⟩
-    simp only [inv_inv, map_inv]
+    simp only [map_inv]
     group
 
 private theorem finsum_mem_borelNormOne_mul_unipotentGL2 {K L : Type} [Field K] [Field L] [Algebra K L] (k : L)
@@ -2316,7 +2311,7 @@ private theorem unipotentGL2_mul_globalPoints_of_borel {L : Type} [Field L] [Num
     rw [← map_mul, hmul]
   ext i j
   rw [Units.val_mul, Units.val_mul, AutomorphicForm.unipotentGL2_coe, AutomorphicForm.unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, AutomorphicForm.globalPoints_apply, hb10]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, AutomorphicForm.globalPoints_apply, hb10]
   linear_combination (-t) * hα
 
 private noncomputable def borelSum (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
@@ -2379,7 +2374,7 @@ private theorem cuspKernel_globalPoints_mul (K L : Type) [Field K] [NumberField 
     (finsum_mem_twistedConj σ _ (fun b hb δ hδ => twistedConj_mem_normUnipotent_inter_borel σ hgen hb hδ) hb _).symm]
   refine finsum_mem_congr rfl fun β _ => ?_
   rw [hcomm, sigmaAdelicAct_globalPoints_mul]
-  simp only [map_mul, map_inv, mul_inv_rev]
+  simp only [map_mul, map_inv]
   congr 1
   group
 
@@ -2484,7 +2479,7 @@ private theorem exists_forall_cuspTruncation_eq_finsum (K L : Type) [Field K] [N
   have hρ₀B' : ρ₀ ∈ AutomorphicForm.borelSubgroup L := by
     have h := hρ₀B
     rw [one_mul] at h
-    simpa using (AutomorphicForm.borelSubgroup L).inv_mem h
+    exact (AutomorphicForm.borelSubgroup L).inv_mem h
   have hsub : reps ∩ Function.support
       (fun ρ : GL (Fin 2) L => cuspTruncation K L D σ R φ z (AutomorphicForm.globalPoints (𝓞 L) L ρ * x)) ⊆
         ↑({ρ₀} : Finset (GL (Fin 2) L)) := by
@@ -2554,10 +2549,9 @@ private theorem map_mul_word (ι : L →+* A) (γ : GL (Fin 2) L)
       unipotentGL2 (ι β + ι α * x) * GeneralLinearGroup.scalar (Fin 2) (Units.map ι.toMonoidHom d * ζ)
         * diagOne (Units.map ι.toMonoidHom αU * t) := by
   refine GeneralLinearGroup.ext fun i j => ?_
-  simp only [GeneralLinearGroup.coe_mul, coe_map, coe_scalar, coe_unipotentGL2, coe_diagOne]
+  simp only [GeneralLinearGroup.coe_mul, coe_map, coe_scalar, coe_diagOne]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.vecMul_diagonal, h10, h00, h01, hd, hα,
-      map_mul] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.vecMul_diagonal, h10, h00, h01, hd, hα] <;>
     ring
 
 end Generic
@@ -2979,7 +2973,7 @@ private theorem isFundamentalDomain_productDomain [SigmaFinite (NumberField.Idel
     ·
       have hnull : NumberField.Idele.idelicHaar L ((toRange L (dChar L γ) • Ω₁) ∩ Ω₁) = 0 := by
         have h := hΩ₁.aedisjoint (toRange_ne_one L hd)
-        simpa only [Function.onFun, one_smul, AEDisjoint] using h
+        simpa only [one_smul, AEDisjoint] using h
       refine measure_mono_null ?_ (iwasawaMeasure_cyl_ζ_null L hnull)
       rintro _ ⟨⟨q, hq, rfl⟩, hp⟩
       exact ⟨Set.mem_univ _,
@@ -3958,7 +3952,7 @@ private theorem cuspKernel_globalPoints_mul_eq (K L : Type) [Field K] [NumberFie
   unfold TwistedBruhat.cuspKernel
   refine finsum_mem_congr rfl fun β _ => ?_
   rw [hcomm, TwistedBruhat.sigmaAdelicAct_globalPoints_mul']
-  simp only [map_mul, map_inv, mul_inv_rev]
+  simp only [map_mul, map_inv]
   congr 1
   group
 

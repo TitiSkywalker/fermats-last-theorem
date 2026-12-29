@@ -1,5 +1,11 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_Correspondence
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_Correspondence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -65,8 +71,7 @@ private theorem retract_map (r : k' →ₗ[k] k) (hr : ∀ c : k, r (algebraMap 
 theorem mapConstants_injective : Function.Injective (mapConstants q k k') := by
   obtain ⟨r, hr⟩ := (Algebra.linearMap k k').exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot.mpr (algebraMap k k').injective)
-  have hr' : ∀ c : k, r (algebraMap k k' c) = c := fun c => by
-    simpa using LinearMap.congr_fun hr c
+  have hr' : ∀ c : k, r (algebraMap k k' c) = c := fun c => LinearMap.congr_fun hr c
   rw [injective_iff_map_eq_zero]
   intro z hz
   obtain ⟨a, rfl⟩ := mk_surjective q k z
@@ -209,7 +214,7 @@ theorem map_substPoly (g : Matrix (Fin 2) (Fin 2) (ZMod q)) (f : MvPolynomial (F
         (MvPolynomial.map (algebraMap k k')) := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [MvPolynomial.algHom_C]
+      simp
     · intro j
       simp [substPoly_X, algebraMap_ofZMod]
   exact RingHom.congr_fun hcomp f
@@ -223,7 +228,7 @@ theorem map_scalePoly (c : k) (f : MvPolynomial (Fin 2) k) :
         (MvPolynomial.map (algebraMap k k')) := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [MvPolynomial.algHom_C]
+      simp
     · intro j
       simp [scalePoly_X]
   exact RingHom.congr_fun hcomp f

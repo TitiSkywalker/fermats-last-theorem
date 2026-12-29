@@ -1,7 +1,13 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_TateLocal_image_norm_higherUnitsAt_eq_of_ramificationIdx_eq_one
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_TateLocal_image_norm_higherUnitsAt_eq_of_ramificationIdx_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

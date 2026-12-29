@@ -1,21 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_relIndex_eq_of_isMaximalOrder_of_le_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_pair_localBox_iff_conj_diagonal_pow_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_relIndex_eq_of_isMaximalOrder_of_le_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_ne_zero_and_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_and_eq_inf_and_relIndex_eq_of_squarefree_of_le
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LocalGL2.swapUnit_val QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star
@@ -285,14 +282,14 @@ theorem mem_integers_of_diag_mem {c : 𝕂} (i : Fin 2)
   have ht := trace_mem_of_mem_intMat v h
   rw [Matrix.trace_mul_cycle, Units.mul_inv, one_mul] at ht
   have : Matrix.trace (Matrix.single i i c) = c := by
-    fin_cases i <;> simp [Matrix.trace_fin_two, Matrix.single_apply]
+    fin_cases i <;> simp [Matrix.single_apply]
   rwa [this] at ht
 
 theorem single_mul_mul_single (X : M₂) (i j : Fin 2) :
     Matrix.single i i (1 : 𝕂) * X * Matrix.single j j 1 = Matrix.single i j (X i j) := by
   ext a b
   fin_cases i <;> fin_cases j <;> fin_cases a <;> fin_cases b <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.single_apply]
+    simp [Fin.sum_univ_two, Matrix.single_apply]
 
 theorem single_entry_mem {S : Subring M₂} {X : M₂} (hX : X ∈ S) (i j : Fin 2)
     (hi : Matrix.single i i (1 : 𝕂) ∈ S) (hj : Matrix.single j j (1 : 𝕂) ∈ S) :
@@ -371,22 +368,22 @@ include hπ
 omit k in
 theorem dmat_mul_dinv : dmat v π * dinv v π = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [dmat, dinv, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, mul_inv_cancel₀ hπ]
+    simp [dmat, dinv, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ hπ]
 
 omit k in
 theorem dinv_mul_dmat : dinv v π * dmat v π = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [dmat, dinv, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, inv_mul_cancel₀ hπ]
+    simp [dmat, dinv, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hπ]
 
 omit k in
 theorem nmat_mul_ninv : nmat v π * ninv v π = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [nmat, ninv, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ hπ]
+    simp [nmat, ninv, Matrix.mul_apply, mul_inv_cancel₀ hπ]
 
 omit k in
 theorem ninv_mul_nmat : ninv v π * nmat v π = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [nmat, ninv, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hπ]
+    simp [nmat, ninv, Matrix.mul_apply, inv_mul_cancel₀ hπ]
 
 omit k in
 
@@ -394,7 +391,7 @@ theorem dinv_mul_mul_dmat (X : M₂) :
     dinv v π * X * dmat v π = !![X 0 0, X 0 1 * π; π⁻¹ * X 1 0, X 1 1] := by
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [dmat, dinv, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+    simp [dmat, dinv, Matrix.mul_apply, Fin.sum_univ_two]
   rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ hπ, one_mul]
 
 omit k in
@@ -439,15 +436,15 @@ theorem endpoint
     intro i
     refine hIw _ (single_one_mem_intMat v i i) ?_
     rw [dinv_mul_mul_dmat v hπ, mem_intMat_iff']
-    fin_cases i <;> simp [Matrix.single_apply, one_mem, zero_mem]
+    fin_cases i <;> simp [one_mem, zero_mem]
   have h01 : Matrix.single 0 1 (1 : 𝕂) ∈ conjInt v k := by
     refine hIw _ (single_one_mem_intMat v 0 1) ?_
     rw [dinv_mul_mul_dmat v hπ, mem_intMat_iff']
-    simp [Matrix.single_apply, one_mem, zero_mem, hπO]
+    simp [one_mem, zero_mem, hπO]
   have h10 : Matrix.single 1 0 π ∈ conjInt v k := by
     refine hIw _ ((single_mem_intMat_iff v 1 0 π).2 hπO) ?_
     rw [dinv_mul_mul_dmat v hπ, mem_intMat_iff']
-    simp [Matrix.single_apply, one_mem, zero_mem, inv_mul_cancel₀ hπ]
+    simp [one_mem, zero_mem, inv_mul_cancel₀ hπ]
 
   have hent : ∀ X ∈ conjInt v k, ∀ i j : Fin 2, Matrix.single i j (X i j) ∈ conjInt v k :=
     fun X hX i j => single_entry_mem v hX i j (hdiag i) (hdiag j)
@@ -481,7 +478,7 @@ theorem endpoint
     have hle : ∀ X ∈ conjInt v k, dinv v π * X * dmat v π ∈ intMat v := by
       intro X hX
       rw [dinv_mul_mul_dmat v hπ, mem_intMat_iff']
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one]
       refine ⟨hdiag' X hX 0, h01π X hX, ?_, hdiag' X hX 1⟩
 
@@ -628,7 +625,7 @@ theorem LocalData.exponent_le
   have key : (piPow v e)⁻¹ * ((M : ℕ) : 𝕂) ∈ 𝓞v := by
     have := (mem_intMat_iff' v _).1 hMx₀.2
     rw [mul_comm]
-    simpa [Matrix.single_apply] using this.2.2.1
+    simpa using this.2.2.1
 
   have hM0 : M ≠ 0 := hM.ne_zero
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_inv₀, valued_piPow, valued_natCast,
@@ -698,28 +695,28 @@ theorem coord_conj_swap (x : ℍv) :
 
 theorem LocalData.swap_mem : swap v φ h e ∈ Submodule.localBox (Λ₁ ⊓ Λ₂) v := by
   rw [H.memR_iff, coord_swap, dinv_mul_mul_dmat v (piPow_ne_zero v e), mem_intMat_iff', mem_intMat_iff']
-  simp [nmat, one_mem, zero_mem, piPow_mem, inv_mul_cancel₀ (piPow_ne_zero v e)]
+  simp [nmat, zero_mem, piPow_mem, inv_mul_cancel₀ (piPow_ne_zero v e)]
 
 theorem LocalData.swapInv_mem (he : e = 0) : swapInv v φ h e ∈ Submodule.localBox (Λ₁ ⊓ Λ₂) v := by
   rw [H.memR_iff, coord_swapInv, dinv_mul_mul_dmat v (piPow_ne_zero v e), mem_intMat_iff', mem_intMat_iff']
   subst he
-  simp [ninv, piPow, one_mem, zero_mem]
+  simp [ninv, one_mem, zero_mem]
 
 theorem LocalData.conj_mem_of_memR (he : e ≤ 1) (x : ℍv) (hx : x ∈ Submodule.localBox (Λ₁ ⊓ Λ₂) v) :
     swapInv v φ h e * x * swap v φ h e ∈ Submodule.localBox Λ v := by
   have hπ := piPow_ne_zero v e
   rw [H.memR_iff, dinv_mul_mul_dmat v hπ, mem_intMat_iff' v (Matrix.of _)] at hx
   obtain ⟨hX, h00, h01, h10, h11⟩ := hx
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one] at h00 h01 h10 h11
   rw [mem_intMat_iff'] at hX
   rcases H.dichotomy he with hcase | hcase
   · rw [hcase, H.h1, coord_conj_swap, ninv_mul_mul_nmat v hπ, mem_intMat_iff']
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     exact ⟨hX.2.2.2, h10, by rw [mul_comm]; exact h01, hX.1⟩
   · rw [hcase, H.h2, coord_conj_swap, dinv_ninv_mul_mul_nmat_dmat v hπ, mem_intMat_iff']
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     exact ⟨hX.2.2.2, hX.2.2.1, hX.2.1, hX.1⟩
 
@@ -733,12 +730,12 @@ theorem LocalData.memR_of_conj_mem (he : e ≤ 1) (x : ℍv) (hx : x ∈ Submodu
   rcases H.dichotomy he with hcase | hcase
   · rw [hcase, H.h1, mem_intMat_iff'] at hx
     rw [hcase, H.h1, coord_conj_swap, ninv_mul_mul_nmat v hπ, mem_intMat_iff'] at hx'
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one] at hx'
     exact ⟨hx, hx.1, by rw [mul_comm]; exact hx'.2.2.1, hx'.2.1, hx.2.2.2⟩
   · rw [hcase, H.h2, dinv_mul_mul_dmat v hπ, mem_intMat_iff'] at hx
     rw [hcase, H.h2, coord_conj_swap, dinv_ninv_mul_mul_nmat_dmat v hπ, mem_intMat_iff'] at hx'
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one] at hx hx'
     exact ⟨⟨hx'.2.2.2, hx'.2.2.1, hx'.2.1, hx'.1⟩, hx.1, hx.2.1, hx.2.2.1, hx.2.2.2⟩
 

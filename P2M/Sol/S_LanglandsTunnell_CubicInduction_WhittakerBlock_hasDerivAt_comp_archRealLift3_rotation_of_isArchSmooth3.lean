@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem exists_fderiv_of_isArchSmooth3 (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) 
       by_cases hab : a = i ∧ b = j
       · simp only [hab, and_self, if_true]
         exact (hasDerivAt_id 0).const_add _
-      · simp only [hab, if_false, add_zero]
+      · simp only [hab, if_false]
         exact hasDerivAt_const 0 _
     have h0 : (fun a b : Fin 3 => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then (0 : ℝ) else 0) = I₃ := by
       funext a b; simp [I₃]

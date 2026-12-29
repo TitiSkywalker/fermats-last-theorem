@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Theorems.Thm_HopfAlgebra_algHom_eq_of_forall_comp_eq_of_bijective_evalPoints
-import Theorems.Thm_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_bijective_evalPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Theorems.Thm_HopfAlgebra_algHom_eq_of_forall_comp_eq_of_bijective_evalPoints
+public import Theorems.Thm_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_bijective_evalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_fVectStructure_forall_comp_eq_of_equivariant_of_bijective_evalPoints
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem main
   have hu' : ∀ (a : F) (ν : Pt), (WithConv.ofConv ν).comp (u a : A →ₐ[F′] A) = WithConv.ofConv (act a ν) := by
     intro a ν
     have := congrArg WithConv.ofConv (hu a ν)
-    simpa using this
+    exact this
   have sepB : ∀ v v' : A →ₐc[F′] A,
       (∀ ν : Pt, WithConv.toConv ((WithConv.ofConv ν).comp (v : A →ₐ[F′] A)) =
         WithConv.toConv ((WithConv.ofConv ν).comp (v' : A →ₐ[F′] A))) → v = v' :=

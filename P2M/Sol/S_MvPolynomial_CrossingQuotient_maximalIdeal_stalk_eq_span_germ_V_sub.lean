@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_maximalIdeal_stalk_eq_span_germ_V_sub
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem sub_C_eval_mem_span {W : Type u} [CommRing W] (c : Fin 2 → W) (p : MvP
     rw [this]; exact I.add_mem hp hq
   | mul_X p i hp =>
     have : p * X i - C (eval c (p * X i)) = (p - C (eval c p)) * X i + C (eval c p) * (X i - C (c i)) := by
-      simp only [map_mul, eval_X, map_sub]; ring
+      simp only [map_mul, eval_X]; ring
     rw [this]
     exact I.add_mem (I.mul_mem_right _ hp) (I.mul_mem_left _ (hX i))
 
@@ -113,7 +119,7 @@ theorem maximalIdeal_eq_span_of_isLocalization_V
     refine hPle.trans ?_
     rw [Ideal.span_le]
     rintro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl
     · exact Ideal.mem_comap.mpr haS
     · exact Ideal.mem_comap.mpr (Ideal.mem_span_singleton_self _)

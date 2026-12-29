@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
-import P2M.Sol.S_TateModule_finrank_le_of_forall_proj_mem_of_card_le_pow
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+public import P2M.Sol.S_TateModule_finrank_le_of_forall_proj_mem_of_card_le_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

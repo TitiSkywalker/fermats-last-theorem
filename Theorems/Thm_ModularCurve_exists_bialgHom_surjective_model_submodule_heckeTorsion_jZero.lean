@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_bialgHom_surjective_model_submodule_heckeTorsion_jZero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_bialgHom_surjective_model_submodule_heckeTorsion_jZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open ModularCurve in

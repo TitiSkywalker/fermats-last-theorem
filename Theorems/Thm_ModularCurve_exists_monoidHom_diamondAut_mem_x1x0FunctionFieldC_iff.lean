@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1Diamond
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_monoidHom_diamondAut_mem_x1x0FunctionFieldC_iff
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1Diamond
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_monoidHom_diamondAut_mem_x1x0FunctionFieldC_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

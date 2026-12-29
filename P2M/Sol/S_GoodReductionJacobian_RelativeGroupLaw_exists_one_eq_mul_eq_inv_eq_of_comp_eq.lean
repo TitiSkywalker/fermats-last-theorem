@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_one_eq_mul_eq_inv_eq_of_comp_eq
 
 set_option autoImplicit false

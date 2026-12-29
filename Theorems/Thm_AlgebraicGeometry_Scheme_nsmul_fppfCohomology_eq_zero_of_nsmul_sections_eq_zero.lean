@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_nsmul_fppfCohomology_eq_zero_of_nsmul_sections_eq_zero
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_nsmul_fppfCohomology_eq_zero_of_nsmul_sections_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory
 universe u
 theorem AlgebraicGeometry.Scheme.nsmul_fppfCohomology_eq_zero_of_nsmul_sections_eq_zero

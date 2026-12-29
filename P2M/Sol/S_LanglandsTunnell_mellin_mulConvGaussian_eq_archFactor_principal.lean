@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
 
 set_option autoImplicit false
@@ -179,7 +185,7 @@ private theorem integrable_kernel (α β w : ℂ) (hα : 0 < (w + α).re) (hβ :
           t * C := by
         have := integral_comp_mul_left_Ioi (fun x : ℝ => ‖(x : ℂ) ^ (w - 1) * wGauss β x‖) 0
           (inv_pos.mpr ht')
-        simp only [mul_zero, inv_inv, smul_eq_mul] at this
+        simp only [mul_zero, inv_inv] at this
         rw [hC]
         exact this
       rw [hsub, Complex.sub_re, Complex.one_re, Real.rpow_sub ht', Real.rpow_one]

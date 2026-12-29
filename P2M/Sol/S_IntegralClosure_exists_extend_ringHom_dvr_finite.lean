@@ -1,19 +1,23 @@
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Module.Torsion.Free
-import Mathlib.Data.Complex.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.TensorProduct.Nontrivial
-import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
-import Theorems.Thm_IsLocalRing_of_isDomain_of_module_finite_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Module.Torsion.Free
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.TensorProduct.Nontrivial
+public import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntegralClosure_exists_extend_ringHom_dvr_finite
 
 set_option autoImplicit false

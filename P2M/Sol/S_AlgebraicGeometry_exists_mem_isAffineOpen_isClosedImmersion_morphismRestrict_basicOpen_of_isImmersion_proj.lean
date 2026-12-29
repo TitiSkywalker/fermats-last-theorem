@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HomogeneousIdeal_exists_homogeneous_pos_mem_forall_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_mem_isAffineOpen_isClosedImmersion_morphismRestrict_basicOpen_of_isImmersion_proj
 
 set_option autoImplicit false

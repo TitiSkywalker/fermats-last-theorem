@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_GrothendieckComplex_nonempty_of_isLocalRing
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Noetherian.Basic
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_GrothendieckComplex_nonempty_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

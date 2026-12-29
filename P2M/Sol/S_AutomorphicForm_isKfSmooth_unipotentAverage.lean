@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isKfSmooth_unipotentAverage
 
 set_option autoImplicit false

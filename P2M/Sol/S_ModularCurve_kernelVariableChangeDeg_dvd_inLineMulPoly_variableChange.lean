@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
-import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
+public import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_kernelVariableChangeDeg_dvd_inLineMulPoly_variableChange
 
 set_option autoImplicit false
@@ -22,12 +27,12 @@ abbrev σ : T[X] := Polynomial.C ((C.u : Tˣ) : T) ^ 2 * X + Polynomial.C C.r
 abbrev ui : T := ((C.u⁻¹ : Tˣ) : T)
 
 theorem ui_mul_u : ui C * ((C.u : Tˣ) : T) = 1 := by
-  simp [ui, Units.inv_mul]
+  simp [ui]
 
 theorem point_eq_X :
     ((((C.map (Polynomial.C : T →+* T[X])).u⁻¹ : T[X]ˣ) : T[X])) ^ 2 *
       (σ C - (C.map (Polynomial.C : T →+* T[X])).r) = X := by
-  simp only [WeierstrassCurve.VariableChange.map_u, WeierstrassCurve.VariableChange.map_r, σ, add_sub_cancel_right,
+  simp only [WeierstrassCurve.VariableChange.map_u, WeierstrassCurve.VariableChange.map_r, add_sub_cancel_right,
     Units.coe_map_inv, MonoidHom.coe_coe]
   rw [← mul_assoc, ← mul_pow, ← Polynomial.C_mul, ui_mul_u, Polynomial.C_1, one_pow, one_mul]
 
@@ -61,7 +66,7 @@ theorem inLineMulPoly_eq (V : WeierstrassCurve T) (ℓ n : ℕ) (x₀ : T) :
 
 theorem F_comp (V : WeierstrassCurve T) (n a : ℕ) (x₀ : T) (q : T[X]) :
     (F V n a x₀).comp q = (V.Φ n).comp q * Polynomial.C ((V.ΨSq a).eval x₀) - Polynomial.C ((V.Φ a).eval x₀) * (V.ΨSq n).comp q := by
-  simp only [F, ← Polynomial.coe_compRingHom_apply, map_sub, map_mul]
+  simp only [← Polynomial.coe_compRingHom_apply, map_sub, map_mul]
   simp only [Polynomial.coe_compRingHom_apply, Polynomial.C_comp]
 
 theorem F_vc (n a : ℕ) (ha : 1 ≤ a) (x₀ : T) :
@@ -79,7 +84,7 @@ theorem F_vc (n a : ℕ) (ha : 1 ≤ a) (x₀ : T) :
   rw [hΨa, hΦa, hΨn, hΦn, hA', Nat.add_sub_cancel]
   rcases Nat.eq_zero_or_pos n with hn | hn
   · subst hn
-    simp only [Nat.cast_zero, WeierstrassCurve.ΨSq_zero, WeierstrassCurve.Φ_zero, Polynomial.zero_comp, Polynomial.one_comp,
+    simp only [Nat.cast_zero, WeierstrassCurve.ΨSq_zero, Polynomial.zero_comp, Polynomial.one_comp,
       mul_zero, sub_zero, mul_one, Polynomial.C_mul, Polynomial.C_pow]
     ring
   · obtain ⟨N', hN'⟩ : ∃ N' : ℕ, n ^ 2 = N' + 1 := ⟨n ^ 2 - 1, (Nat.sub_add_cancel (Nat.one_le_pow _ _ hn)).symm⟩

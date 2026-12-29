@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mdifferentiable_im_cpow_mul_iff_forall_lowering_fderiv_eq
 
 set_option autoImplicit false
@@ -37,12 +43,12 @@ theorem rot_zero : rot 0 = 1 := by
 
 theorem secM_mul_matH (ζ : ℂ) : secM ζ * matH = -secM ζ + (2 * ζ.im) • e00 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [secM, matH, e00, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [secM, matH, e00, Matrix.mul_apply] <;> ring
 
 theorem secM_mul_matS (ζ : ℂ) : secM ζ * matS = -(secM ζ * matW) + (2 * ζ.im) • e01 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [secM, matS, matW, e01, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [secM, matS, matW, e01, Matrix.mul_apply] <;> ring
 
 theorem secM_eq (ζ : ℂ) : secM ζ = ζ.im • e00 + ζ.re • e01 + e11 := by
   ext i j
@@ -57,7 +63,7 @@ theorem hasDerivAt_rot_entry (p j : Fin 2) :
     simpa [rot, matW] using (Real.hasDerivAt_sin 0)
   ·
     have h__af := (Real.hasDerivAt_sin 0).neg
-    simp [rot, matW] at h__af
+    simp [rot] at h__af
     exact h__af
   ·
     simpa [rot, matW] using (Real.hasDerivAt_cos 0)
@@ -111,7 +117,7 @@ theorem fderiv_mul_matW_of_weight (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : �
       simpa using ((hasDerivAt_id (0 : ℝ)).ofReal_comp).const_mul (Complex.I * k)
     have hexp := hlin.cexp
     simp only [ofReal_zero, mul_zero, Complex.exp_zero, one_mul] at hexp
-    simpa using hexp.mul_const (F A)
+    exact hexp.mul_const (F A)
   have hfun : (fun θ : ℝ => F (A * rot θ)) = fun θ : ℝ => Complex.exp (Complex.I * k * θ) * F A := by
     funext θ; exact hk θ
   rw [hfun] at h1
@@ -128,9 +134,9 @@ theorem fderiv_self_of_central (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (c₀ : �
   have h2 : HasDerivAt (fun t : ℝ => ((t : ℂ) ^ c₀) * F A) (c₀ * F A) 1 := by
     have hpow : HasDerivAt (fun t : ℝ => (t : ℂ) ^ c₀) c₀ 1 := by
       have h := (Complex.hasStrictDerivAt_cpow_const (c := c₀) (x := ((1 : ℝ) : ℂ))
-        (by simp [Complex.slitPlane, Complex.one_re])).hasDerivAt.comp_ofReal
+        (by simp [Complex.one_re])).hasDerivAt.comp_ofReal
       simpa using h
-    simpa using hpow.mul_const (F A)
+    exact hpow.mul_const (F A)
   have h1' : HasDerivAt (fun t : ℝ => ((t : ℂ) ^ c₀) * F A) (fderiv ℝ F A A) 1 := by
     refine h1.congr_of_eventuallyEq ?_
     filter_upwards [Ioi_mem_nhds (zero_lt_one' ℝ)] with t ht
@@ -192,7 +198,7 @@ theorem hasFDerivAt_im_cpow (σ : ℂ) {ζ : ℂ} (hζ : 0 < ζ.im) :
     HasFDerivAt (fun ζ : ℂ => (((ζ.im : ℝ) : ℂ) ^ σ))
       (Complex.imCLM.smulRight (σ * ((ζ.im : ℝ) : ℂ) ^ (σ - 1))) ζ := by
   have hslit : ((ζ.im : ℝ) : ℂ) ∈ Complex.slitPlane := by
-    simp [Complex.slitPlane, hζ]
+    simp [hζ]
   have hpow : HasDerivAt (fun t : ℝ => (t : ℂ) ^ σ) (σ * ((ζ.im : ℝ) : ℂ) ^ (σ - 1)) ζ.im :=
     (Complex.hasStrictDerivAt_cpow_const (c := σ) hslit).hasDerivAt.comp_ofReal
   have := hpow.hasFDerivAt.comp ζ Complex.imCLM.hasFDerivAt
@@ -247,7 +253,7 @@ theorem differentiableAt_descC_iff (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : 
     have h := secM_mul_matS ζ
     rw [← hA, ← hy] at h
     rw [hLfM, h, map_add, map_neg, LinearMap.map_smul, ← hLfM, ← hLfM, hW]
-    simp [Complex.real_smul]
+    simp
 
   have hD := hasFDerivAt_descC F σ hζ hF
   rw [← hA] at hD
@@ -264,7 +270,7 @@ theorem differentiableAt_descC_iff (F : (Fin 2 → Fin 2 → ℝ) → ℂ) (k : 
     rw [Complex.cpow_add _ _ hyC, Complex.cpow_one]
   have hP : ((y : ℝ) : ℂ) ^ (σ - 1) ≠ 0 := by
     rw [Complex.cpow_def]
-    simp [hyC, Complex.exp_ne_zero]
+    simp [hyC]
   rw [differentiableAt_complex_iff_of_hasFDerivAt hD', hD1, hDI, hH, hS, hpow]
   constructor
   · intro h

@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_AutomorphicForm_exists_haar_localGL2_eq_smul_map_lowerUnipotentGL2_mul_diagUnits2_mul_unipotentGL2
-import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_exists_haar_localGL2_eq_smul_map_lowerUnipotentGL2_mul_diagUnits2_mul_unipotentGL2
+public import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_iotaGL_jacquetIntegral_eq_mul_integral_localZeta31
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -114,7 +115,7 @@ theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :
 theorem coe_unip_eq :
     ((unip p : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -182,7 +183,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      simp only [coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
         Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hc _ _
   · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
@@ -190,7 +191,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
 theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
@@ -230,7 +231,7 @@ theorem lower_torus (x : A) (d a : Aˣ) :
       iotaGL (diagUnits2 d a) * lowerUnipotent21 (x * d * ((a⁻¹ : Aˣ) : A)) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
   all_goals (rw [mul_comm ((a : Aˣ) : A), mul_assoc, Units.inv_mul, mul_one])
 
 theorem torus_lower (x : A) (d a : Aˣ) :
@@ -262,7 +263,7 @@ theorem upperUnipotent2_eq (x : F) : upperUnipotent2 p x = (unipotentGL2 x : G) 
 theorem diagonal2_eq (a d : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : diagonal2 p ![a, d] = (diagUnits2 a d : G) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagonal2, coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp [coe_diagUnits2]
 
 theorem weyl_cell (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (x y : F) (d a : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
     w₀ * (lowerUnipotentGL2 x * diagUnits2 d a * unipotentGL2 y) =
@@ -499,7 +500,7 @@ theorem continuous_diagUnits2 :
       (continuous_fst : Continuous fun da : (HeightOneSpectrum.adicCompletion ℚ p)ˣ ×
         (HeightOneSpectrum.adicCompletion ℚ p)ˣ => da.1)
     refine this.congr fun da => ?_
-    simp [Function.comp_apply, Units.val_inv_eq_inv_val]
+    simp [Units.val_inv_eq_inv_val]
   have h2' : Continuous fun da : (HeightOneSpectrum.adicCompletion ℚ p)ˣ × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
       ((da.2 : F))⁻¹ := by
     have := (Units.continuous_coe_inv (M := F)).comp

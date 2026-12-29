@@ -1,28 +1,25 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_ribbonKernel_and_v_apply_smul_eq_mul_zpow_stabWidth_of_isUnit_of_forall_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Mumford_eq_zero_of_forall_sum_mul_mul_walkCycle_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Omega_forall_exists_finset_v_sub_lt_pow_of_finite_quotient
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_isUnit_coe_eq_thetaMer_apply_smul_eq_period_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_isUnit_of_v_apply_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_v_period_eq_zpow_neg_sum_stabWidth_mul_pathCycle_mul_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_isAutomorphicWithMultiplier_theta
-import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
-import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_ribbonKernel_and_v_apply_smul_eq_mul_zpow_stabWidth_of_isUnit_of_forall_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Mumford_eq_zero_of_forall_sum_mul_mul_walkCycle_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_isUnit_coe_eq_thetaMer_apply_smul_eq_period_mul
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_algebraMap_of_isUnit_of_v_apply_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_period_eq_zpow_neg_sum_stabWidth_mul_pathCycle_mul_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
+public import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_forall_eq_period_of_isUnit_of_apply_smul_eq_mul_of_forall_isOfFinOrder
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 
@@ -91,7 +88,7 @@ theorem solution
   have τc : ∀ (γ : G) (gl : GL (Fin 2) K₀), τ ((cl γ * gl) • (LT.LatticeTree.stdVertex R K₀)) = τ (gl • (LT.LatticeTree.stdVertex R K₀)) := by
     intro γ gl; rw [← actv, hτ]
   have hinv : ∀ (p : PGL(2, K₀)) {y : K}, y ∈ upperHalfPlane K₀ K → pmoebius K₀ p⁻¹ (pmoebius K₀ p y) = y := by
-    intro p y hy; rw [← pmoebius_mul K₀ hy, inv_mul_cancel]; simp [pmoebius]
+    intro p y hy; rw [← pmoebius_mul K₀ hy, inv_mul_cancel]; simp
   have hz₀a : ∀ γ : G, pmoebius K₀ (ρ γ) a ≠ z₀ := by
     intro γ h
     rw [ha_def, actp γ gₐ hΩₐ] at h
@@ -160,7 +157,7 @@ theorem solution
       (U : ↥(upperHalfPlane K₀ K) → K) z * (Ui : ↥(upperHalfPlane K₀ K) → K) z = 1 := by
     intro z
     have := congrArg (fun F : ↥(holRing ϖ₁) => (F : ↥(upperHalfPlane K₀ K) → K) z) hUUi
-    simpa using this
+    exact this
   have hUne : ∀ z : ↥(upperHalfPlane K₀ K), (U : ↥(upperHalfPlane K₀ K) → K) z ≠ 0 := fun z h0 => by
     have := hUival z; rw [h0, zero_mul] at this; exact zero_ne_one this
   have hUiaut : ∀ (γ : G) (z : ↥(upperHalfPlane K₀ K)),
@@ -260,7 +257,7 @@ theorem solution
     · exact absurd h (by exact_mod_cast (CerednikDrinfeld.Mumford.stabWidth G (CerednikDrinfeld.BruhatTits.tree R K₀) (eE e).1).ne_zero)
     · exact mul_self_eq_zero.1 h
   have hcUeq : cU = -pathCycle (CerednikDrinfeld.BruhatTits.tree R K₀) (fun e => (eE e).1) (LT.LatticeTree.stdVertex R K₀) α := by
-    funext e; have := congrFun hd0 e; simp only [hd, Pi.zero_apply] at this; rw [Pi.neg_apply]; linarith
+    funext e; have := congrFun hd0 e; simp only [Pi.zero_apply] at this; rw [Pi.neg_apply]; linarith
   have hflowU : ∀ (gg : GL (Fin 2) K₀)
       (p : (CerednikDrinfeld.BruhatTits.tree R K₀).Walk (LT.LatticeTree.stdVertex R K₀) (gg • (LT.LatticeTree.stdVertex R K₀)))
       (w w' : K) (hw : w ∈ affinoid ϖ₁ 0) (hw' : w' ∈ affinoid ϖ₁ 0),
@@ -316,7 +313,7 @@ theorem solution
       obtain ⟨f', hf'⟩ := hf.exists_right_inv
       intro z h0
       have h1 := congrArg (fun F : ↥(holRing ϖ₁) => (F : ↥(upperHalfPlane K₀ K) → K) z) hf'
-      have h2 : (f : ↥(upperHalfPlane K₀ K) → K) z * (f' : ↥(upperHalfPlane K₀ K) → K) z = 1 := by simpa using h1
+      have h2 : (f : ↥(upperHalfPlane K₀ K) → K) z * (f' : ↥(upperHalfPlane K₀ K) → K) z = 1 := h1
       rw [h0, zero_mul] at h2; exact zero_ne_one h2
     have hvf0 : ∀ z, Valued.v ((f : ↥(upperHalfPlane K₀ K) → K) z) ≠ 0 := fun z => (Valuation.ne_zero_iff _).2 (hfval z)
     have key : q ^ Sg = 1 := by

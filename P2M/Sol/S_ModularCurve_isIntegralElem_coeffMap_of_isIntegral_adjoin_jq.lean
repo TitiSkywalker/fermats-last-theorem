@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegralElem_coeffMap_of_isIntegral_adjoin_jq
 
 open ModularCurve
@@ -39,7 +45,7 @@ theorem solution (y : LaurentSeries ℚ)
   have hle : A.toSubring ≤ φ.range := fun x hx => hAB hx
 
   have hbij : Function.Bijective φ.rangeRestrict :=
-    ⟨fun a b h => coeffMap_intCast_injective_s18 (by simpa using congrArg Subtype.val h),
+    ⟨fun a b h => coeffMap_intCast_injective_s18 (congrArg Subtype.val h),
       φ.rangeRestrict_surjective⟩
   let e : LaurentSeries ℤ ≃+* φ.range := RingEquiv.ofBijective φ.rangeRestrict hbij
   let h : A →+* LaurentSeries ℤ := e.symm.toRingHom.comp (Subring.inclusion hle)
@@ -48,7 +54,7 @@ theorem solution (y : LaurentSeries ℚ)
       _ = (z : LaurentSeries ℚ) := by rw [e.apply_symm_apply]
   have hcomp : φ.comp h = (algebraMap A (LaurentSeries ℚ) : A →+* LaurentSeries ℚ) :=
     RingHom.ext fun a => by
-      simp only [h, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+      simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       exact h3 _
   obtain ⟨p, hpm, hp⟩ := hy
   refine ⟨p.map h, hpm.map h, ?_⟩

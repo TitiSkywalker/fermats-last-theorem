@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
-import P2M.Sol.S_Module_End_exists_common_eigenvector_of_commute
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Pi
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+public import P2M.Sol.S_Module_End_exists_common_eigenvector_of_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Module.End.exists_common_eigenvector_of_commute
     {K : Type*} [Field K] [IsAlgClosed K] {V : Type*} [AddCommGroup V] [Module K V]

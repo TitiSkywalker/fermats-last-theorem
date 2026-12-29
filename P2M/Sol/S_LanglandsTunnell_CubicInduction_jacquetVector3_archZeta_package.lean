@@ -1,40 +1,33 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Data.Real.Sign
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetIntegrand3_integrable_and_jacquetVector3_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_isArchZetaConvergentAbove
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_jacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_scalar_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_re_eq_zero_of_isArchCompAt_of_isUnitaryChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactor_eq_archFactor_twist_mul_GammaR
-import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactorDual_eq_archFactor_dual_twist_mul_GammaR
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_jacquetVector3_eq_archFactor_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archZetaDual31_jacquetVector3_mul_archFactor_eq
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isKFinite_jacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_norm_archComponent3_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_differentiable_unfoldingIntegral_eq_GammaR_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_pow_mul_norm_archZeta30_jacquetVector3_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_pow_mul_norm_archZetaDual31_jacquetVector3_le
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Analysis.Normed.Ring.Units
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Mathlib.Data.Real.Sign
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetIntegrand3_integrable_and_jacquetVector3_continuous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_isArchZetaConvergentAbove
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_jacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_scalar_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_re_eq_zero_of_isArchCompAt_of_isUnitaryChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactor_eq_archFactor_twist_mul_GammaR
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_heckeDatum_archFactorDual_eq_archFactor_dual_twist_mul_GammaR
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_jacquetVector3_eq_archFactor_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archZetaDual31_jacquetVector3_mul_archFactor_eq
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isKFinite_jacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_norm_archComponent3_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_differentiable_unfoldingIntegral_eq_GammaR_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_pow_mul_norm_archZeta30_jacquetVector3_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_pow_mul_norm_archZetaDual31_jacquetVector3_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetVector3_archZeta_package
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply LanglandsTunnell.CubicInduction.diagonal3_coe LanglandsTunnell.CubicInduction.halfModulus3_one LanglandsTunnell.CubicInduction.torusChar3_one
 
@@ -479,7 +472,7 @@ private theorem rpow_mul_abs_log_le {r ε t u : ℝ} (hr : 0 < r) (hε : 0 < ε)
       _ ≤ (2 / ε) * (r ^ (t + 2 * ε - 1) + r ^ (t - 2 * ε - 1)) := by
           have h2 : 1 / ε ≤ 2 / ε := by
             rw [div_le_div_iff_of_pos_right hε]; norm_num
-          nlinarith [mul_le_mul_of_nonneg_right h2 hp1, mul_nonneg hε'.le hp2]
+          linarith [mul_le_mul_of_nonneg_right h2 hp1, mul_nonneg hε'.le hp2]
   ·
     have hlog : |Real.log r| ≤ r ^ (-ε) / ε := by
       rw [abs_of_nonpos (Real.log_nonpos hr.le h1.le), ← Real.log_inv, Real.rpow_neg hr.le,
@@ -494,7 +487,7 @@ private theorem rpow_mul_abs_log_le {r ε t u : ℝ} (hr : 0 < r) (hε : 0 < ε)
       _ ≤ (2 / ε) * (r ^ (t + 2 * ε - 1) + r ^ (t - 2 * ε - 1)) := by
           have h2 : 1 / ε ≤ 2 / ε := by
             rw [div_le_div_iff_of_pos_right hε]; norm_num
-          nlinarith [mul_le_mul_of_nonneg_right h2 hp2, mul_nonneg hε'.le hp1]
+          linarith [mul_le_mul_of_nonneg_right h2 hp2, mul_nonneg hε'.le hp1]
 
 private theorem integrable_integral_mul_mul {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (μ : Measure α) (ν : Measure β) [SFinite ν] (w : α → β → ℂ) (c q : α → ℂ)
@@ -728,7 +721,7 @@ private theorem LanglandsTunnell.CubicInduction.differentiableAt_multiset_prod_G
       simp [Complex.Gammaℝ_def] at h__af ⊢
       exact h__af
     have h__af := hΓ.mul (ih hM)
-    simp [Multiset.map_cons, Multiset.prod_cons] at h__af ⊢
+    simp [Multiset.prod_cons] at h__af ⊢
     exact h__af
 
 p2m_open_scoped "LanglandsTunnell LanglandsTunnell.CubicInduction" in
@@ -759,7 +752,7 @@ private theorem LanglandsTunnell.CubicInduction.differentiableAt_multiset_prod_G
         (h1.mul h2).const_mul (2 : ℂ)
       simpa [Complex.Gammaℂ_def, mul_assoc] using h12
     have h__af := hΓ.mul (ih hM)
-    simp [Multiset.map_cons, Multiset.prod_cons] at h__af ⊢
+    simp [Multiset.prod_cons] at h__af ⊢
     exact h__af
 
 p2m_open_scoped "LanglandsTunnell LanglandsTunnell.LDatum" in
@@ -1187,7 +1180,7 @@ private theorem LanglandsTunnell.CubicInduction.exists_pos_forall_le_norm_cpow (
     lt_min (Real.rpow_pos_of_pos hx _) (Real.rpow_pos_of_pos hx _), fun s h₁ h₂ => ?_⟩
   rw [Complex.norm_cpow_eq_rpow_re_of_pos hx]
   have hre : (3 * (s - 1 / 2)).re = 3 * (s.re - 1 / 2) := by
-    simp [Complex.mul_re, Complex.sub_re]
+    simp [Complex.mul_re]
   rw [hre]
   rcases le_or_gt 1 x with h1 | h1
   · exact le_trans (min_le_left _ _) (Real.rpow_le_rpow_of_exponent_le h1 (by linarith))

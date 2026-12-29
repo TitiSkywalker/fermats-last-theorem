@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRLevel_exists_retraction_chart_comp_zero_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import P2M.Sol.S_ModularCurve_XHDRLevel_exists_retraction_chart_comp_zero_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

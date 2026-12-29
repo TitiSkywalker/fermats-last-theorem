@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AutomorphicField
-import Theorems.Thm_ModularCurve_automorphicField_realize_laws
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AutomorphicField
+public import Theorems.Thm_ModularCurve_automorphicField_realize_laws
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_realize_eventuallyEq_of_isCompact
 
 set_option autoImplicit false
@@ -179,7 +184,7 @@ theorem solution
       have hGd : DifferentiableOn ℂ G {z : ℂ | 0 < z.im} :=
         fun z hz => (hGan ⟨z, hz⟩).differentiableAt.differentiableWithinAt
       refine hGd.congr fun z hz => ?_
-      simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz, UpperHalfPlane.coe_mk]
+      simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz]
     · intro τ
       refine ((eventually_coe_iff (p := fun z : ℂ => G z = P (ofComplex z) * f (ofComplex z))).mpr
         (hGev τ)).mono fun w hw => ?_

@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Spectrum.Maximal.Basic
-import Mathlib.RingTheory.Noetherian.Defs
-import P2M.Util
-import P2M.Sol.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
+module
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Spectrum.Maximal.Basic
+public import Mathlib.RingTheory.Noetherian.Defs
+public import P2M.Util
+public import P2M.Sol.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.finite_maximalSpectrum_and_bijective_localization_of_module_finite
     {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] [IsNoetherianRing 𝒪]

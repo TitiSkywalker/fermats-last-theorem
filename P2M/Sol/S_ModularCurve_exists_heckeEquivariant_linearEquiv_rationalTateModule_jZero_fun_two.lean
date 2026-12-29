@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_HeckeInputsAll
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_periodLatticeHeckeStable
-import Theorems.Thm_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top
-import Theorems.Thm_CuspForm_exists_basis_repr_heckeTLin_heckeULin_mem_range_ratCast
-import Theorems.Thm_ModularCurve_exists_heckeEquivariant_linearEquiv_tateModule_jZero_padicInt_tensor_periodLattice
-import Theorems.Thm_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero
-import Theorems.Thm_CuspForm_finrank_span_heckeAlgebra_eq_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_HeckeInputsAll
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Theorems.Thm_ModularCurve_periodLatticeHeckeStable
+public import Theorems.Thm_ModularCurve_exists_basis_periodLattice_linearIndependent_real_span_eq_top
+public import Theorems.Thm_CuspForm_exists_basis_repr_heckeTLin_heckeULin_mem_range_ratCast
+public import Theorems.Thm_ModularCurve_exists_heckeEquivariant_linearEquiv_tateModule_jZero_padicInt_tensor_periodLattice
+public import Theorems.Thm_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two
 attribute [-instance] ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
 attribute [-instance] AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par
@@ -63,7 +65,7 @@ theorem mem_sup_of_mem_span_complex (S : Set E) {x : E} (hx : x ∈ Submodule.sp
     · exact Submodule.mem_sup_right ⟨c.re • v', Submodule.smul_mem _ _ hv', by simp⟩
     · refine Submodule.mem_sup_left ?_
       have : c.im • (Complex.I • (mulI v' : E)) = (-c.im) • v' := by
-        simp [smul_smul, neg_smul]
+        simp [smul_smul]
       rw [this]
       exact Submodule.smul_mem _ _ hv'
 
@@ -170,7 +172,7 @@ theorem span_real_eq_top :
     rw [Submodule.map_span, Submodule.span_le]
     rintro _ ⟨_, ⟨t, rfl⟩, rfl⟩
     refine Submodule.subset_span ⟨(t, 1), ?_⟩
-    simp [u, map_smul]
+    simp [u]
   exact sup_le h1 h2 h
 
 end Generation
@@ -269,7 +271,7 @@ theorem dualMap_injective' : Function.Injective
   refine LinearMap.ext fun f => ?_
   have : ∀ φ : D N, φ (S f) = φ (S' f) := fun φ => by
     have := congrArg (fun T : Module.End ℂ (D N) => T φ f) h
-    simpa using this
+    exact this
   have h0 : ∀ φ : D N, φ (S f - S' f) = 0 := fun φ => by rw [map_sub, this φ, sub_self]
   exact sub_eq_zero.mp ((Module.forall_dual_apply_eq_zero_iff ℂ _).mp h0)
 
@@ -386,7 +388,7 @@ theorem ReMat_inf_ImMat : ReMat (m := m) ⊓ ImMat = ⊥ := by
   rw [Submodule.mem_bot]
   ext i j
   apply Complex.ext
-  · simpa using him i j
+  · exact him i j
   · simpa using hre i j
 
 theorem RatMat_le_ReMat (B : Matrix (Fin m) (Fin m) ℂ) (hB : B ∈ RatMat (m := m)) : B ∈ ReMat (m := m) := by
@@ -398,7 +400,7 @@ theorem RatMat_le_ReMat (B : Matrix (Fin m) (Fin m) ℂ) (hB : B ∈ RatMat (m :
 
 theorem map_mulI_ReMat_le : (ReMat (m := m)).map mulI ≤ ImMat := by
   rintro _ ⟨B, hB, rfl⟩ i j
-  simp [Matrix.smul_apply, hB i j]
+  simp [hB i j]
 
 abbrev RV' : Submodule ℝ (Matrix (Fin m) (Fin m) ℂ) := Submodule.span ℝ (Set.range (A N β))
 
@@ -457,7 +459,7 @@ theorem finrank_RV'_eq_RVℝ : finrank ℝ (RV' N β) = finrank ℝ (RVℝ N) :=
     rfl
   rw [this]
   exact (LinearEquiv.finrank_eq (Submodule.equivMapOfInjective Ψ₂
-    (by exact (LinearMap.toMatrix β β).injective) (RVℝ N))).symm
+    ((LinearMap.toMatrix β β).injective) (RVℝ N))).symm
 
 end Rational
 p2m_reactivate "P2MW.S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two.W1C P2MW.S_ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two.W1A"
@@ -516,7 +518,7 @@ theorem eq_sum_of_mem_Tℚ (x : Tℚ Mℤ) :
     (x : Matrix (Fin n) (Fin n) ℚ) = ∑ k, (c Mℤ).repr x k • ((c Mℤ k : Tℚ Mℤ) : Matrix (Fin n) (Fin n) ℚ) := by
   have h := congrArg (Submodule.subtype (Tℚ Mℤ)) ((c Mℤ).sum_repr x).symm
   rw [map_sum] at h
-  simpa using h
+  exact h
 
 theorem map_mem_span_cK (K : Type) [Field K] [CharZero K] (x : Tℚ Mℤ) :
     (x : Matrix (Fin n) (Fin n) ℚ).map (algebraMap ℚ K) ∈ Submodule.span K (Set.range (cK Mℤ K)) := by
@@ -606,7 +608,7 @@ theorem span_cols_Φ_of_isUnit (K : Type) [Field K] [CharZero K] (v : Fin 2 → 
 theorem continuous_det_Φ : Continuous fun v : Fin 2 → Fin n → ℝ => (Φ Mℤ hn ℝ v).det := by
   refine Continuous.matrix_det ?_
   refine continuous_pi fun i => continuous_pi fun j => ?_
-  simp only [Φ, Matrix.of_apply, Matrix.mulVec, dotProduct]
+  simp only [Φ, Matrix.of_apply, Matrix.mulVec]
   fun_prop
 
 theorem exists_rat_isUnit_Φ
@@ -881,7 +883,7 @@ theorem E1_equivariant (t : HeckeAlg)
   induction v using TensorProduct.induction_on with
   | zero => simp
   | tmul a x =>
-    simp [E1, rationalHeckeRep_tmul, LinearEquiv.baseChange, he]
+    simp [E1, rationalHeckeRep_tmul, he]
   | add x y hx hy => simp [map_add, hx, hy]
 
 theorem E2_equivariant (t : HeckeAlg) (v : ℚ_[p] ⊗[ℤ_[p]] (ℤ_[p] ⊗[ℤ] Λ)) :

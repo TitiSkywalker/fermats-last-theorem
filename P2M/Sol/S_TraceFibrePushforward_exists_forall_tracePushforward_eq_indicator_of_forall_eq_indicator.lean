@@ -1,20 +1,25 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_TraceFibrePushforward_exists_forall_tracePushforward_eq_indicator_of_forall_eq_indicator
@@ -23,6 +28,7 @@ attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open MeasureTheory NumberField NumberField.AdelicHaar IsDedekindDomain
 open AutomorphicForm.AdelicTracePushforward
@@ -501,8 +507,7 @@ private theorem semiLocalEval_finiteConorm (K L : Type) [Field K] [NumberField K
   funext w
   obtain ⟨w, rfl⟩ := w
   simp only [HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv, AlgEquiv.ofBijective_apply,
-    HeightOneSpectrum.adicCompletion.baseChange_tmul_apply, map_one, one_mul, M4aHerbrand.Bridge.finiteConorm_apply,
-    RingHom.algebraMap_toAlgebra]
+    HeightOneSpectrum.adicCompletion.baseChange_tmul_apply, map_one, one_mul, M4aHerbrand.Bridge.finiteConorm_apply]
   rfl
 
 private theorem semiLocalEval_algebraMap (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]
@@ -515,7 +520,7 @@ private theorem semiLocalEval_algebraMap (K L : Type) [Field K] [NumberField K] 
     AlgEquiv.apply_symm_apply]
   funext w
   simp only [HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv, AlgEquiv.ofBijective_apply,
-    HeightOneSpectrum.adicCompletion.baseChange_tmul_apply, map_one, mul_one, FiniteAdeleRing.algebraMap_apply]
+    HeightOneSpectrum.adicCompletion.baseChange_tmul_apply, map_one, mul_one]
   rfl
 
 private theorem semiLocalEval_traceFibre_snd (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]
@@ -640,7 +645,7 @@ private theorem exists_forall_integral_mul_comp_eq_integral_mul (μ : Measure G)
     intro y
     have hpre : (fun g : G => sec y + g) ⁻¹' W c = W c := by
       ext g
-      simp only [hW, Set.mem_preimage, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff,
+      simp only [hW, Set.mem_preimage, Set.mem_inter_iff, Set.mem_singleton_iff,
         Function.mem_support, hQinv]
     calc Measure.map (fun h : H => y + h) (ν c)
         = Measure.map (fun g : G => p (sec y + g)) (μ.restrict (W c)) := by
@@ -957,7 +962,7 @@ private theorem stepQ_mul_indicator {S : Finset (HeightOneSpectrum (𝓞 K))} {v
     simp [unitBox]
   simp only [stepQ, finIntegrand, Set.indicator_apply, offIntegral_insert_iff K m hv₀, hbox]
   by_cases h₁ : OffIntegral K m (insert v₀ S) y <;>
-    by_cases h₂ : ∀ i, pFin K m v₀ y i ∈ v₀.adicCompletionIntegers K <;> simp [h₁, h₂]
+    by_cases h₂ : ∀ i, pFin K m v₀ y i ∈ v₀.adicCompletionIntegers K <;> simp [h₂]
 
 private theorem stepQ_secFin_add {S : Finset (HeightOneSpectrum (𝓞 K))} {v₀ : HeightOneSpectrum (𝓞 K)} (hv₀ : v₀ ∉ S)
     (b : (v : HeightOneSpectrum (𝓞 K)) → (Fin m → v.adicCompletion K) → ℂ) (z : Fin m → v₀.adicCompletion K)
@@ -1332,7 +1337,7 @@ private theorem functionalLift_localTraceFibre (v : HeightOneSpectrum (𝓞 K)) 
     functionalLift K L v ℓ (localTraceFibre K L v r w) =
       ℓ ((Module.finrank K L : L)⁻¹) • r +
         ∑ i, ℓ (Module.finBasis K (LinearMap.ker (Algebra.trace K L)) i : L) • w i := by
-  simp [localTraceFibre, functionalLift_tmul, map_sum]
+  simp [localTraceFibre, functionalLift_tmul]
 
 private theorem trace_inv_finrank : Algebra.trace K L ((Module.finrank K L : L)⁻¹) = 1 := by
   haveI : Module.Finite K L := Module.Finite.of_restrictScalars_finite ℚ K L
@@ -1365,7 +1370,7 @@ private theorem coordFunctional_inv_finrank (j : Fin (Module.finrank K (LinearMa
 
 private theorem coordFunctional_finBasis (j i : Fin (Module.finrank K (LinearMap.ker (Algebra.trace K L)))) :
     coordFunctional K L j (Module.finBasis K (LinearMap.ker (Algebra.trace K L)) i : L) = if i = j then 1 else 0 := by
-  simp [coordFunctional, kerProjection_finBasis, Module.Basis.coord, Module.Basis.repr_self, Finsupp.single_apply]
+  simp [coordFunctional, kerProjection_finBasis, Module.Basis.repr_self, Finsupp.single_apply]
 
 private theorem functionalLift_trace_localTraceFibre (v : HeightOneSpectrum (𝓞 K)) (r : v.adicCompletion K)
     (w : Fin (Module.finrank K (LinearMap.ker (Algebra.trace K L))) → v.adicCompletion K) :
@@ -1376,7 +1381,7 @@ private theorem functionalLift_coord_localTraceFibre (v : HeightOneSpectrum (�
     (w : Fin (Module.finrank K (LinearMap.ker (Algebra.trace K L))) → v.adicCompletion K)
     (j : Fin (Module.finrank K (LinearMap.ker (Algebra.trace K L)))) :
     functionalLift K L v (coordFunctional K L j) (localTraceFibre K L v r w) = w j := by
-  simp [functionalLift_localTraceFibre, coordFunctional_inv_finrank, coordFunctional_finBasis, ite_smul]
+  simp [functionalLift_localTraceFibre, coordFunctional_inv_finrank, coordFunctional_finBasis]
 
 private theorem exists_denominator {ι : Type} [Fintype ι] (ℓ : ι → (L →ₗ[K] K)) :
     ∃ d : 𝓞 K, d ≠ 0 ∧ ∀ (i : ι) (b : 𝓞 L), ∃ c : 𝓞 K,
@@ -1682,7 +1687,7 @@ private theorem isCompact_preimage_localTraceFibre (K L : Type) [Field K] [Numbe
       · show e (Fin.cons p.1 p.2) ∈ C
         rw [he]
         exact hp
-      · simp only [Fin.cons_zero, Fin.tail_cons, Prod.mk.eta]
+      · simp only [Fin.cons_zero, Fin.tail_cons]
     · rintro ⟨x, hx, rfl⟩
       show localTraceFibre K L v (x 0) (Fin.tail x) ∈ C
       rw [← he, Fin.cons_self_tail]
@@ -1739,7 +1744,7 @@ private theorem indicator_traceFibre_eq_of_inf (K L : Type) [Field K] [NumberFie
   have hmem : traceFibre K L r w ∈ semiLocalIntegralOutside K L SK ↔
       r ∈ NumberField.TateGlobal.integralOutside SK ∧
         ∀ i, ∀ v ∉ SK, ((w i).2 : FiniteAdeleRing (𝓞 K) K) v ∈ v.adicCompletionIntegers K := by
-    simp only [semiLocalIntegralOutside, NumberField.TateGlobal.integralOutside, Set.mem_setOf_eq,
+    simp only [semiLocalIntegralOutside, Set.mem_setOf_eq,
       semiLocalEval_traceFibre_snd]
     constructor
     · intro h

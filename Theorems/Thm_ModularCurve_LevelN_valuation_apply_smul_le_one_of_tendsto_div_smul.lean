@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_LevelN_valuation_apply_smul_le_one_of_tendsto_div_smul
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_LevelN_valuation_apply_smul_le_one_of_tendsto_div_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

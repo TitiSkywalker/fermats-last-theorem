@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

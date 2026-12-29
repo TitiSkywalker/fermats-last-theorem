@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_integral_conj_apply_smul_ne_zero_of_forall_norm_apply_eq_of_continuous
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ omit [TopologicalSpace K] in
 theorem kronRep_apply {n m : ℕ} (ρ : K →* Matrix (Fin n) (Fin n) ℂ) (ρ' : K →* Matrix (Fin m) (Fin m) ℂ)
     (k : K) (i j : Fin n) (i' j' : Fin m) :
     kronRep ρ ρ' k (finProdFinEquiv (i, i')) (finProdFinEquiv (j, j')) = ρ k i j * ρ' k i' j' := by
-  simp [kronRep, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.kroneckerMap_apply]
+  simp [kronRep, Matrix.submatrix_apply, Matrix.kroneckerMap_apply]
 
 theorem continuous_kronRep {n m : ℕ} {ρ : K →* Matrix (Fin n) (Fin n) ℂ} {ρ' : K →* Matrix (Fin m) (Fin m) ℂ}
     (hρ : Continuous ρ) (hρ' : Continuous ρ') : Continuous (kronRep ρ ρ') := by

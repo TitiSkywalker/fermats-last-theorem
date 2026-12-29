@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_addSubgroup_forall_nnnorm_sub_counit_lt_one_padicInt
 
 set_option autoImplicit false
@@ -84,7 +88,7 @@ theorem convMul_apply_repr (f g : Pt) {h : H} {ι𝓡 : Type*} (𝓡 : Coalgebra
     (f * g) h = ∑ i ∈ 𝓡.index, f (𝓡.left i) * g (𝓡.right i) := by
   have := congrArg (fun (φ : WithConv (H →ₗ[ℤ_[p]] Kp)) => (WithConv.ofConv φ) h)
     (AlgHom.toLinearMap_convMul f g)
-  simp only [WithConv.ofConv_toConv, AlgHom.toLinearMap_apply] at this
+  simp only [AlgHom.toLinearMap_apply] at this
   rw [this, Coalgebra.Repr.convMul_apply 𝓡]
   rfl
 
@@ -95,22 +99,22 @@ theorem counit_repr {h : H} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr ℤ_[p] h ι
   have h1 := Coalgebra.sum_counit_smul 𝓡
   have h2 : (counit (R := ℤ_[p]) h) = ∑ i ∈ 𝓡.index, counit (R := ℤ_[p]) (𝓡.left i) * counit (R := ℤ_[p]) (𝓡.right i) := by
     conv_lhs => rw [← h1]
-    simp [map_sum, map_smul, smul_eq_mul]
+    simp [map_sum, smul_eq_mul]
   rw [h2, map_sum]
-  simp [map_mul]
+  simp
 
 theorem apply_repr (g : Pt) {h : H} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr ℤ_[p] h ι𝓡) :
     (g h : Kp) = ∑ i ∈ 𝓡.index, algebraMap ℤ_[p] Kp (counit (𝓡.left i)) * g (𝓡.right i) := by
   have h1 := Coalgebra.sum_counit_smul 𝓡
   conv_lhs => rw [← h1]
-  simp [map_sum, map_smul, Algebra.smul_def]
+  simp [map_smul, Algebra.smul_def]
 
 theorem conn_mul {f g : Pt} (hf : Conn f) (hg : Conn g) : Conn (f * g) := by
   classical
   intro h
   let 𝓡 := Coalgebra.Repr.arbitrary ℤ_[p] h
   rw [convMul_apply_repr f g 𝓡, counit_repr 𝓡, ← Finset.sum_sub_distrib]
-  refine Valuation.map_sum_lt _ (by exact one_ne_zero) fun i _ => ?_
+  refine Valuation.map_sum_lt _ (one_ne_zero) fun i _ => ?_
   have e1 : f (𝓡.left i) * g (𝓡.right i) -
       algebraMap ℤ_[p] Kp (counit (𝓡.left i)) * algebraMap ℤ_[p] Kp (counit (𝓡.right i)) =
       (f (𝓡.left i) - algebraMap ℤ_[p] Kp (counit (𝓡.left i))) * g (𝓡.right i) +
@@ -130,7 +134,7 @@ theorem conn_inv {f f' : Pt} (hf : Conn f) (hff' : f * f' = 1) : Conn f' := by
   have h1 : algebraMap ℤ_[p] Kp (counit h) = ∑ i ∈ 𝓡.index, f (𝓡.left i) * f' (𝓡.right i) := by
     rw [← convMul_apply_repr f f' 𝓡, hff', AlgHom.convOne_apply]
   rw [apply_repr f' 𝓡, h1, ← Finset.sum_sub_distrib]
-  refine Valuation.map_sum_lt _ (by exact one_ne_zero) fun i _ => ?_
+  refine Valuation.map_sum_lt _ (one_ne_zero) fun i _ => ?_
   rw [← sub_mul, map_mul, ← Valuation.map_neg, neg_sub]
   exact mul_lt_one_aux (hf _) (v_apply_le_one f' _)
 
@@ -173,7 +177,7 @@ theorem conn_displacement {σ : Kp ≃ₐ[ℚ_[p]] Kp} (hσ : σ ∈ (padicInteg
   have h1 : algebraMap ℤ_[p] Kp (counit h) = ∑ i ∈ 𝓡.index, f (𝓡.left i) * f' (𝓡.right i) := by
     rw [← convMul_apply_repr f f' 𝓡, hff', AlgHom.convOne_apply]
   rw [convMul_apply_repr _ _ 𝓡, h1, ← Finset.sum_sub_distrib]
-  refine Valuation.map_sum_lt _ (by exact one_ne_zero) fun i _ => ?_
+  refine Valuation.map_sum_lt _ (one_ne_zero) fun i _ => ?_
   rw [translate_apply, ← sub_mul, map_mul]
   exact mul_lt_one_aux (v_sub_lt_one_of_inertia hσ (v_apply_le_one f _)) (v_apply_le_one f' _)
 

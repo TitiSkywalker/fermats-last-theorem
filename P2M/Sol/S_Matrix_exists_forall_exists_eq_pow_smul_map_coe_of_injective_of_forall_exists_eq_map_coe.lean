@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_forall_exists_eq_pow_smul_map_coe_of_injective_of_forall_exists_eq_map_coe
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem exists_pow_smul_mem_range_of_injective (f : V →ₗ[ℤ_[p]] V) (hf : F
       have h' : b.repr (f x) = 0 := by
         ext i
         have := congrFun h i
-        simpa using this.symm
+        exact this.symm
       exact b.repr.map_eq_zero_iff.mp h'
     have hx0 : x = 0 := hf (by rw [hfx, map_zero])
     apply hc0
@@ -92,7 +98,7 @@ theorem up_injective : Function.Injective (up : Matrix n n ℤ_[p] → Matrix n 
 
 theorem up_smul (z : ℤ_[p]) (M : Matrix n n ℤ_[p]) : up (z • M) = (z : ℚ_[p]) • up M := by
   ext i j
-  simp [Matrix.map_apply, Matrix.smul_apply]
+  simp [Matrix.smul_apply]
 
 theorem up_pow_smul (k : ℕ) (M : Matrix n n ℤ_[p]) :
     up ((p : ℤ_[p]) ^ k • M) = (p : ℚ_[p]) ^ k • up M := by

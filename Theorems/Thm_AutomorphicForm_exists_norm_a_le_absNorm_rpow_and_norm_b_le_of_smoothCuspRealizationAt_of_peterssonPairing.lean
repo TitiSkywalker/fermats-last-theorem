@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_norm_a_le_absNorm_rpow_and_norm_b_le_of_smoothCuspRealizationAt_of_peterssonPairing
+module
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_norm_a_le_absNorm_rpow_and_norm_b_le_of_smoothCuspRealizationAt_of_peterssonPairing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

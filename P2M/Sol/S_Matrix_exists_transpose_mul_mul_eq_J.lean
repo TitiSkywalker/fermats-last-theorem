@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_transpose_mul_mul_eq_J
 
 namespace SymplecticNormalFormZ
@@ -65,7 +71,7 @@ theorem exists_basis (k : ℕ) :
       map_add' := fun x y => by
         simp only [map_add, LinearMap.add_apply, Prod.mk_add_mk]
       map_smul' := fun a x => by
-        simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, RingHom.id_apply, Prod.smul_mk]
+        simp only [map_smul, LinearMap.smul_apply, RingHom.id_apply, Prod.smul_mk]
       invFun := fun q => q.1.1 • u - q.1.2 • v + (q.2 : M)
       left_inv := fun x => by
         simp only [hp]
@@ -137,15 +143,15 @@ theorem exists_basis (k : ℕ) :
     intro s
     simp only [e, e₀, Module.Basis.reindex_apply, Equiv.sumSumSumComm_symm, Module.Basis.map_apply]
   have hbH1 : bH (Sum.inl ()) = (1, 0) := by
-    simp [bH, Module.Basis.prod_apply]
+    simp [bH]
   have hbH2 : bH (Sum.inr ()) = (0, 1) := by
     simp [bH, Module.Basis.prod_apply]
   have hs1 : ∀ a : Unit, Equiv.sumSumSumComm Unit ι' Unit ι' (Sum.inl (Sum.inl a)) =
-      Sum.inl (Sum.inl a) := fun a => by simp [Equiv.sumSumSumComm_apply]
+      Sum.inl (Sum.inl a) := fun a => by simp
   have hs2 : ∀ i : ι', Equiv.sumSumSumComm Unit ι' Unit ι' (Sum.inl (Sum.inr i)) =
-      Sum.inr (Sum.inl i) := fun i => by simp [Equiv.sumSumSumComm_apply]
+      Sum.inr (Sum.inl i) := fun i => by simp
   have hs3 : ∀ a : Unit, Equiv.sumSumSumComm Unit ι' Unit ι' (Sum.inr (Sum.inl a)) =
-      Sum.inl (Sum.inr a) := fun a => by simp [Equiv.sumSumSumComm_apply]
+      Sum.inl (Sum.inr a) := fun a => by simp
   have hs4 : ∀ i : ι', Equiv.sumSumSumComm Unit ι' Unit ι' (Sum.inr (Sum.inr i)) =
       Sum.inr (Sum.inr i) := fun i => by simp [Equiv.sumSumSumComm_apply]
   have he1 : ∀ a : Unit, e (Sum.inl (Sum.inl a)) = u := fun a => by
@@ -184,7 +190,7 @@ theorem exists_basis (k : ℕ) :
     · simp only [he2, he1, hNu]
     · simp only [he2, ← hB', h1']
   · rintro (a | i) (a' | j)
-    · simp only [he3, halt]
+    · simp only [halt]
     · simp only [he3, he4, map_neg, LinearMap.neg_apply, hvN, neg_zero]
     · simp only [he4, he3, map_neg, hNv, neg_zero]
     · simp only [he4, ← hB', h2']
@@ -234,7 +240,7 @@ theorem solution {n : ℕ} (Q : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℤ)
     have hφ : ∀ y, φ y = c ⬝ᵥ y := fun y => by
       conv_lhs => rw [← Finset.univ_sum_single y]
       rw [map_sum]
-      simp only [dotProduct, c]
+      simp only [dotProduct]
       refine Finset.sum_congr rfl fun k _ => ?_
       have hk : (Pi.single k (y k) : V) = y k • (Pi.single k 1 : V) := by
         ext l; by_cases h : l = k <;> simp [Pi.single_apply, h]

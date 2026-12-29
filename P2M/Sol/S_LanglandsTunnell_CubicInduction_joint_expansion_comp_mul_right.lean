@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_joint_expansion_comp_mul_right
 
 set_option autoImplicit false
@@ -111,5 +116,4 @@ theorem solution
         (∀ K : Set (AdelicGL 3 (𝓞 ℚ) ℚ), IsCompact K → ∃ C : ℝ, ∀ k ∈ K, ∀ (i : Fin n) (j : Fin J),
         ∀ y₂ : ℝ, 0 < y₂ → y₂ ≤ 1 →
         ‖(fun i j y k => cv i j y (k * k')) i j y₂ k - (∑ i' : Fin n, ∑ j' : Fin J, (fun i j i' j' k => cv' i j i' j' (k * k')) i j i' j' k *
-          ((y₂ : ℂ) ^ e i' * ((Real.log y₂ : ℝ) : ℂ) ^ (j' : ℕ)))‖ ≤ C * y₂ ^ (ρ + δ)) := by
-  exact WsC.H2.main ρ n J e δ v cv cv' hexp k'
+          ((y₂ : ℂ) ^ e i' * ((Real.log y₂ : ℝ) : ℂ) ^ (j' : ℕ)))‖ ≤ C * y₂ ^ (ρ + δ)) := WsC.H2.main ρ n J e δ v cv cv' hexp k'

@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_pos_forall_le_prod_placeNorm_pow_mult_sum_mul_repr_stdBasis
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ private def modeForm (m : Module.Free.ChooseBasisIndex ℤ I → ℤ) : mixedSpa
 
 private theorem modeForm_apply (m : Module.Free.ChooseBasisIndex ℤ I → ℤ) (x : mixedSpace F) :
     modeForm F I m x = ∑ i, (m i : ℝ) * (idealBasis F I).repr x i := by
-  simp [modeForm, LinearMap.sum_apply, LinearMap.smul_apply, Module.Basis.coord_apply]
+  simp [modeForm, LinearMap.sum_apply, Module.Basis.coord_apply]
 
 private theorem modeForm_basis (m : Module.Free.ChooseBasisIndex ℤ I → ℤ) (j : Module.Free.ChooseBasisIndex ℤ I) :
     modeForm F I m (idealBasis F I j) = m j := by
@@ -91,7 +97,7 @@ private theorem abs_re_mul_add_im_mul_le (u : ℂ) (p q : ℝ) :
     |u.re * p + u.im * q| ≤ ‖u‖ * Real.sqrt (p ^ 2 + q ^ 2) := by
   rw [Complex.norm_eq_sqrt_sq_add_sq, ← Real.sqrt_mul (by positivity)]
   refine Real.abs_le_sqrt ?_
-  nlinarith [sq_nonneg (u.re * q - u.im * p)]
+  linarith [sq_nonneg (u.re * q - u.im * p)]
 
 private def basisSum : ℝ :=
   ∑ j : Module.Free.ChooseBasisIndex ℤ I,

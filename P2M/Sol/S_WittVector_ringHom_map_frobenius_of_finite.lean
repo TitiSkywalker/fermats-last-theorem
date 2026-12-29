@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_ringHom_map_frobenius_of_finite
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem exists_eq_p_mul_of_coeff_zero (y : WittVector p R) (hy : y.coeff 0 = 0) 
     have := WittVector.eq_iterate_verschiebung (x := y) (n := 1) (fun i hi => by
       have : i = 0 := by omega
       subst this; exact hy)
-    simpa using this
+    exact this
   obtain ⟨z, hz⟩ := (WittVector.frobenius_bijective p R).2 (y.shift 1)
   refine ⟨z, ?_⟩
   rw [hV, ← hz, WittVector.verschiebung_frobenius, mul_comm]

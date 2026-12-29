@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_unitPullback_sub_unitPullback_mem_range_d_zero_of_coaction_lifts
 
 set_option autoImplicit false
@@ -132,7 +137,7 @@ theorem unitPullback_one_eq_Z (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam
       · intro a b hab
         fin_cases a <;> fin_cases b
         · exact le_rfl
-        · exact le_of_lt (by simpa using hgt)
+        · exact le_of_lt (hgt)
         · exact absurd hab (by decide)
         · exact le_rfl
       · intro a b hab hfab

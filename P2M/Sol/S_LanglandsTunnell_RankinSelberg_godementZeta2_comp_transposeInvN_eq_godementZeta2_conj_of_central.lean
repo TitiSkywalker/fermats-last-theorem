@@ -1,28 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_godementZeta2_comp_transposeInvN_eq_godementZeta2_conj_of_central
 
 set_option autoImplicit false
@@ -89,7 +85,7 @@ theorem solution
     rw [hinv, hhinv, hwJ, hwJinv]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.transpose_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, Matrix.diagonal]
+      simp [Matrix.transpose_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
 
   have hconj : ∀ h : GL (Fin 2) (p.adicCompletion ℚ), wJ * (wJ⁻¹ * h * wJ) * wJ⁻¹ = h := fun h => by group
   have hdetc : ∀ h : GL (Fin 2) (p.adicCompletion ℚ), Matrix.GeneralLinearGroup.det (wJ⁻¹ * h * wJ) = Matrix.GeneralLinearGroup.det h := by
@@ -99,7 +95,7 @@ theorem solution
     have h4 : wJ ^ 4 = 1 := by
       apply Units.ext
       rw [Units.val_pow_eq_pow_val, hwJ, Units.val_one]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, Fin.sum_univ_two]
     have : (Measure.modularCharacter (G := GL (Fin 2) (p.adicCompletion ℚ))) wJ ^ 4 = 1 := by
       rw [← map_pow, h4, map_one]
     have h1 : (Measure.modularCharacter (G := GL (Fin 2) (p.adicCompletion ℚ))) wJ = 1 :=

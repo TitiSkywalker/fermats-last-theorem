@@ -1,12 +1,18 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Push
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Push
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -147,17 +153,17 @@ theorem solution
       WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, eq_intCast, map_intCast] using this
 
   have ka₁ : Wk.toAffine.a₁ = residue A (W.a₁ : A) := by
-    simp only [hWk, WeierstrassCurve.map_a₁, map_intCast]; rfl
+    simp only [hWk, WeierstrassCurve.map_a₁]; rfl
   have ka₂ : Wk.toAffine.a₂ = residue A (W.a₂ : A) := by
-    simp only [hWk, WeierstrassCurve.map_a₂, map_intCast]; rfl
+    simp only [hWk, WeierstrassCurve.map_a₂]; rfl
   have ka₃ : Wk.toAffine.a₃ = residue A (W.a₃ : A) := by
-    simp only [hWk, WeierstrassCurve.map_a₃, map_intCast]; rfl
+    simp only [hWk, WeierstrassCurve.map_a₃]; rfl
   have ka₄ : Wk.toAffine.a₄ = residue A (W.a₄ : A) := by
-    simp only [hWk, WeierstrassCurve.map_a₄, map_intCast]; rfl
+    simp only [hWk, WeierstrassCurve.map_a₄]; rfl
   have ka₆ : Wk.toAffine.a₆ = residue A (W.a₆ : A) := by
-    simp only [hWk, WeierstrassCurve.map_a₆, map_intCast]; rfl
+    simp only [hWk, WeierstrassCurve.map_a₆]; rfl
   have kb₂ : Wk.b₂ = residue A (W.b₂ : A) := by
-    simp only [hWk, WeierstrassCurve.map_b₂, map_intCast]; rfl
+    simp only [hWk, WeierstrassCurve.map_b₂]; rfl
 
   set F₀A : A := y₀A ^ 2 + (W.a₁ : A) * x₀A * y₀A + (W.a₃ : A) * y₀A
     - (x₀A ^ 3 + (W.a₂ : A) * x₀A ^ 2 + (W.a₄ : A) * x₀A + (W.a₆ : A)) with hF₀A
@@ -171,24 +177,24 @@ theorem solution
     rw [equation_iff, ka₁, ka₂, ka₃, ka₄, ka₆]
     have := hF₀
     rw [hF₀A] at this
-    simp only [map_sub, map_add, map_mul, map_pow] at this
+    simp only [map_sub, map_mul, map_pow] at this
     exact sub_eq_zero.mp this
   have hsk₀ : ¬ Wk.toAffine.Nonsingular (residue A x₀A) (residue A y₀A) := by
     rw [nonsingular_iff', ka₁, ka₂, ka₃, ka₄]
     rintro ⟨-, hns⟩
     have tX : (W.a₁ : A) * y₀A - (3 * x₀A ^ 2 + 2 * (W.a₂ : A) * x₀A + (W.a₄ : A)) = 0 := by
       apply A.subtype_injective
-      simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, map_intCast, _root_.map_zero,
+      simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, _root_.map_zero,
         ValuationSubring.subtype_apply, hx₀A, hy₀A]
       linear_combination hFx
     have tY : 2 * y₀A + (W.a₁ : A) * x₀A + (W.a₃ : A) = 0 := by
       apply A.subtype_injective
-      simp only [map_add, map_mul, map_ofNat, map_intCast, _root_.map_zero,
+      simp only [map_add, map_mul, map_ofNat, _root_.map_zero,
         ValuationSubring.subtype_apply, hx₀A, hy₀A]
       linear_combination hFy
     have rX := congrArg (residue A) tX
     have rY := congrArg (residue A) tY
-    simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, _root_.map_zero] at rX rY
+    simp only [map_sub, map_mul, map_pow, map_ofNat, _root_.map_zero] at rX rY
     rcases hns with hns | hns
     · exact hns rX
     · exact hns rY
@@ -243,13 +249,13 @@ theorem solution
           - (3 * x₀A + (W.a₂ : A)) * (⟨x, hx⟩ - x₀A) ^ 2 - (⟨x, hx⟩ - x₀A) ^ 3 + F₀A = 0 := by
         apply A.subtype_injective
         rw [hF₀A]
-        simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, map_intCast, _root_.map_zero,
+        simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, _root_.map_zero,
           ValuationSubring.subtype_apply, hx₀A, hy₀A]
         linear_combination heK - (x - x₀) * hFx - (y - y₀) * hFy
       have rT := congrArg (residue A) T
       rw [← sub_eq_zero] at hX
       rw [← map_sub] at hX
-      simp only [map_add, map_sub, map_mul, map_pow, _root_.map_zero, hF₀] at rT
+      simp only [map_add, map_sub, map_mul, map_pow, hF₀] at rT
       rw [map_sub] at hX
       rw [hX] at rT
       simp only [mul_zero, zero_mul, sub_zero, add_zero, ne_eq, OfNat.ofNat_ne_zero,

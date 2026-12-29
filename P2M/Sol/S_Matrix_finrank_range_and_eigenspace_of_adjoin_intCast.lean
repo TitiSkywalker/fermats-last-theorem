@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_finrank_range_and_eigenspace_of_adjoin_intCast
 
 set_option autoImplicit false
@@ -582,7 +588,7 @@ theorem exists_algHom_of_isPointVals {T : Type*} [CommRing T] [Algebra R T] {ν 
       exact hcast _ m
     intro x y
     have := LinearMap.congr_fun (LinearMap.congr_fun key x) y
-    simpa using this
+    exact this
   exact ⟨AlgHom.ofLinearMap φ h1 hmul, hφ⟩
 
 theorem iInf_eigenspace_eq_Esp (lam : ↥(AR M R) →ₗ[R] R) :

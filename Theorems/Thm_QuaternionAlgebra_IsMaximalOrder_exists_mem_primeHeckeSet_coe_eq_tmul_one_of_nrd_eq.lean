@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_primeHeckeSet_coe_eq_tmul_one_of_nrd_eq
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_primeHeckeSet_coe_eq_tmul_one_of_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

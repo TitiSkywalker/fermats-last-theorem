@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_charP_residue_and_forall_exists_pow_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_ringHom_ext_of_isNilpotent_natCast
-import Theorems.Thm_WittVector_existsUnique_ringHom_comp_eq_of_surjective_of_mul_eq_zero_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_ringHom_wittVector_surjective_and_ker_eq_of_ker_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_charP_residue_and_forall_exists_pow_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_ringHom_ext_of_isNilpotent_natCast
+public import Theorems.Thm_WittVector_existsUnique_ringHom_comp_eq_of_surjective_of_mul_eq_zero_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_ringHom_wittVector_surjective_and_ker_eq_of_ker_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_existsUnique_algHom_comp_eq_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem core (r : ℕ) (π : 𝒪) (hrπ : (r : 𝒪) ∈ Ideal.span {π})
   have hpψ : p.comp ψ = ψ₀ := by
     apply AlgHom.ext; intro x
     have h1 := congrArg (fun φ : Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π ^ N} →+* B₀ => φ (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 Onr π ^ N}) x)) hpgbar
-    simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe] at h1
+    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.coe_coe] at h1
     rw [AlgHom.comp_apply]
     refine h1.trans ?_
     show (Ideal.Quotient.liftₐ (Ideal.span {algebraMap 𝒪 Onr π ^ N}) ψ₀ hψ₀I) (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 Onr π ^ N}) x) = ψ₀ x

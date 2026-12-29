@@ -1,41 +1,34 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_unitary_mul_modulus_cpow_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_psiLocal_and_inv_eq_jacquetValue_and_eq_sum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_jacquetWhittaker3_eq_zero_of_rootSize_gt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_jacquetWhittaker3_le_of_rootSize_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetWhittaker3_mul_eq_modulus_det_cpow_mul_jacquetWhittaker3
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_unitary_mul_modulus_cpow_of_hasConductorExponentAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_psiLocal_and_inv_eq_jacquetValue_and_eq_sum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_jacquetWhittaker3_eq_zero_of_rootSize_gt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_jacquetWhittaker3_le_of_rootSize_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetWhittaker3_mul_eq_modulus_det_cpow_mul_jacquetWhittaker3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_detTwist_jacquetWhittaker3_translate_whittaker_smooth_central_admissible_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.injEq LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.sizeOf_spec
@@ -98,7 +91,7 @@ theorem isLocallyConstant_modPow (a : ℝ) : IsLocallyConstant (⇑(modPow (K :=
     have := hs.preimage (Units.continuous_val (M := (p.adicCompletion ℚ)))
     convert this using 1
     ext u
-    simp [Metric.mem_sphere, dist_zero_right]
+    simp [dist_zero_right]
   filter_upwards [hopen.mem_nhds (show u₀ ∈ {u : (p.adicCompletion ℚ)ˣ | ‖(u : (p.adicCompletion ℚ))‖ = ‖(u₀ : (p.adicCompletion ℚ))‖} from rfl)] with u hu
   apply Units.ext
   rw [modPow_apply, modPow_apply, modulus_adicCompletion_eq_nnnorm, modulus_adicCompletion_eq_nnnorm, coe_nnnorm,
@@ -168,22 +161,22 @@ theorem exists_eq_coefficientFn_of_mem_gl3CyclicSubspace (Λ : ↥(principalSeri
 theorem scalar_eq_diagonal3 (t : (p.adicCompletion ℚ)ˣ) :
     (Matrix.GeneralLinearGroup.scalar (Fin 3) t : LocalGL3 p) = diagonal3 p (fun _ => t) := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.scalar, diagonal3_coe]
+  simp [diagonal3_coe]
 
 theorem scalar_comm (t : (p.adicCompletion ℚ)ˣ) (k : LocalGL3 p) :
     k * Matrix.GeneralLinearGroup.scalar (Fin 3) t = Matrix.GeneralLinearGroup.scalar (Fin 3) t * k := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.scalar]
+  simp
   ext i j
-  simp [Matrix.mul_diagonal, Matrix.diagonal_mul, mul_comm]
+  simp [Matrix.mul_diagonal, mul_comm]
 
 theorem halfModulus3_const (t : (p.adicCompletion ℚ)ˣ) : halfModulus3 p (fun _ : Fin 3 => t) = 1 := by
   have h : ‖(t : (p.adicCompletion ℚ))‖ ≠ 0 := norm_ne_zero_iff.2 t.ne_zero
-  simp [halfModulus3, div_self h]
+  simp [halfModulus3]
 
 theorem torusChar3_const (t : (p.adicCompletion ℚ)ˣ) :
     torusChar3 p lam (fun _ : Fin 3 => t) = (((lam 0 * lam 1 * lam 2) t : ℂˣ) : ℂ) := by
-  simp [torusChar3, Fin.prod_univ_three, MonoidHom.mul_apply, Units.val_mul]
+  simp [torusChar3, Fin.prod_univ_three, Units.val_mul]
 
 theorem diag_mul_entry (h : LocalGL3 p) (i j : Fin 3) :
     ((diagonal3 p ![1, -1, 1] * h : LocalGL3 p) : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) i j =
@@ -191,7 +184,7 @@ theorem diag_mul_entry (h : LocalGL3 p) (i j : Fin 3) :
   rw [Units.val_mul, diagonal3_coe, Matrix.diagonal_mul]
 
 theorem lastRowSup_diag_mul (h : LocalGL3 p) : lastRowSup (diagonal3 p ![1, -1, 1] * h) = lastRowSup h := by
-  simp only [lastRowSup, diag_mul_entry]
+  simp only [lastRowSup]
   simp
 
 theorem minorSup_diag_mul (h : LocalGL3 p) : minorSup (diagonal3 p ![1, -1, 1] * h) = minorSup h := by
@@ -203,7 +196,7 @@ theorem minorSup_diag_mul (h : LocalGL3 p) : minorSup (diagonal3 p ![1, -1, 1] *
   simp only [minorSup, hb, norm_neg]
 
 theorem detSize_diag_mul (h : LocalGL3 p) : detSize (diagonal3 p ![1, -1, 1] * h) = detSize h := by
-  simp only [detSize, Units.val_mul, Matrix.det_mul, diagonal3_coe, Matrix.det_diagonal, norm_mul, Fin.prod_univ_three]
+  simp only [detSize, Units.val_mul, Matrix.det_mul, diagonal3_coe, Matrix.det_diagonal, Fin.prod_univ_three]
   simp
 
 theorem gauge_diag_mul (W : LocalGL3 p → ℂ)
@@ -379,7 +372,7 @@ theorem solution
           have := (continuous_add_right ((((NumberField.AdelicLevel.uniformizerUnit ℚ p : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) ^ n))).tendsto (0 : (p.adicCompletion ℚ))
           rwa [zero_add] at this
         refine Filter.mem_of_superset (h2 h1) fun w hw => ?_
-        simp only [Set.mem_preimage, Set.mem_setOf_eq] at hw
+        simp only [Set.mem_preimage] at hw
         show Valued.v w ≤ WithZero.exp (-(n : ℤ))
         calc Valued.v w = Valued.v ((w + ((NumberField.AdelicLevel.uniformizerUnit ℚ p : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) ^ n) -
               ((NumberField.AdelicLevel.uniformizerUnit ℚ p : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) ^ n) := by rw [add_sub_cancel_right]

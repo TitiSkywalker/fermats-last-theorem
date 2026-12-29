@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import Theorems.Thm_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_pow_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue_of_isUnit
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_etale_of_isLocalRing_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
-import Theorems.Thm_ModularCurve_UVCrossingModel_two_le_ringKrullDim
-import Theorems.Thm_Algebra_isUnramifiedAt_adicCompletion_of_forall_not_isMaximal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_Algebra_IsInvariant_isInvariant_adicCompletion_stabilizer_and_injective_and_finite
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+public import Theorems.Thm_IsGaloisGroup_exists_subalgebra_fixedPoints_inertia_etale_and_isLocalRing_and_finrank_eq
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_of_isLocalization_atPrime_of_isMaximal
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_pow_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue_of_isUnit
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_etale_of_isLocalRing_of_isAdicComplete
+public import Theorems.Thm_Algebra_isUnramifiedAt_adicCompletion_of_forall_not_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_adicCompletion_uvCrossingModel_pow_of_isInvariant_of_card_inertia_eq_of_isUnit
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
@@ -294,7 +296,7 @@ theorem solution
         have hx := hw'
         rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hx ⊢
         intro hu
-        exact hx (hlocB₁ _ (by simpa using hu))
+        exact hx (hlocB₁ _ (hu))
       have := Ideal.add_mem _ h1 h2
       rw [sub_add_sub_cancel] at this
       rw [halgR]; exact this

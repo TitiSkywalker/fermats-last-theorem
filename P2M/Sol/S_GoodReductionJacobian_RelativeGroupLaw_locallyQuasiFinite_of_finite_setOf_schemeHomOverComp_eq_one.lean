@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_of_finite_setOf_schemeHomOverComp_eq_one
 
 set_option autoImplicit false
@@ -168,7 +174,7 @@ theorem solution
   let ybar : Spec (CommRingCat.of Ω) ⟶ H :=
     Spec.map (CommRingCat.ofHom (algebraMap (H.residueField y) Ω)) ≫ H.fromSpecResidueField y
   have hybar : ∀ s, ybar s = y := fun s => by
-    simp only [ybar, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply]
+    simp only [ybar, Scheme.Hom.comp_base, TopCat.coe_comp]
     exact H.fromSpecResidueField_apply y _
   have hF : Finite ↥(pullback u.1 ybar) :=
     finite_pullback u ybar

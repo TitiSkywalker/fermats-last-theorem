@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_exists_index_two_stable_line_of_trace_frobenius_eq_zero_of_modEq_two
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_exists_index_two_stable_line_of_trace_frobenius_eq_zero_of_modEq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

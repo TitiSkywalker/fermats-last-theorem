@@ -1,36 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_Differentials
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ordDifferential
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ord_diffCoeff
-import Theorems.Thm_AlgebraicCurve_Place_diffCoeff_smul_D_of_ord_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_ord_diffCoeff_D_nonneg
-import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_genus_eq_genusFF_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_ModularCurve_constantsAreBase_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finiteDimensional_lSpace_zero_of_constantsAreBase
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import Theorems.Thm_ModularCurve_JZero_exists_abs_pointHt_sub_pointHt_le_of_forall_exists_ord_add_eq_zero
-import Theorems.Thm_ModularCurve_JZero_exists_abs_pointHt_sub_add_pointHt_le
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import Theorems.Thm_ModularCurve_JZero_diffCoeff_wronskian_mem_riemannRochSpace_and_exists_ord_add_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_Place_ordDiff_eq_ordDifferential
+public import Theorems.Thm_AlgebraicCurve_Place_diffCoeff_smul_D_of_ord_eq_one
+public import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_genus_eq_genusFF_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_ModularCurve_constantsAreBase_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finiteDimensional_lSpace_zero_of_constantsAreBase
+public import Theorems.Thm_ModularCurve_JZero_exists_abs_pointHt_sub_pointHt_le_of_forall_exists_ord_add_eq_zero
+public import Theorems.Thm_ModularCurve_JZero_exists_abs_pointHt_sub_add_pointHt_le
+public import Theorems.Thm_ModularCurve_JZero_diffCoeff_wronskian_mem_riemannRochSpace_and_exists_ord_add_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_abs_absLogHeight_regVal_sub_pointHt_add_pointHt_le
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar
 attribute [-instance] ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -542,7 +536,7 @@ theorem absLogHeight_smul {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure 
   congr 1
   convert Height.logHeight_smul_eq_logHeight (fun i => (⟨x i, hx' i⟩ : E')) (c := ⟨c, hcE⟩) ?_ using 2
   all_goals first
-    | exact fun h0 => hc (by simpa using congrArg Subtype.val h0)
+    | exact fun h0 => hc (congrArg Subtype.val h0)
     | (funext i; apply Subtype.ext; simp [Pi.smul_apply, smul_eq_mul])
 
 theorem absLogHeight_linear_le {ι κ : Type} [Fintype ι] [Fintype κ] [Nonempty ι]
@@ -598,7 +592,7 @@ theorem absLogHeight_reindex_le {ι κ : Type} [Fintype ι] [Fintype κ] [Decida
     + (Real.log (Fintype.card κ) + absLogHeight (fun q : ι × κ => M' q.1 q.2)), fun y hy => ?_⟩
   have h1 : (y ∘ e) = fun k => ∑ p, M k p * y p := by
     funext k
-    simp only [Function.comp_apply, M, ite_mul, one_mul, zero_mul]
+    simp only [M, ite_mul, one_mul, zero_mul]
     rw [Finset.sum_ite_eq' Finset.univ (e k) (fun p => y p)]
     simp
   have h2 : y = fun p => ∑ k, M' p k * (y ∘ e) k := by

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_of_abelianSchemePropertyBundle
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_comp_mul_eq_mul_comp_of_genericFibre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_of_abelianSchemePropertyBundle
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_comp_mul_eq_mul_comp_of_genericFibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_existsUnique_extension_hom_of_genericFibre
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -47,7 +51,7 @@ theorem solution
     have h := congrArg (RelativeGroupLaw.baseChangePointToBase (specGenericFibreInclusion R K))
       (hφK s (RelativeGroupLaw.baseChangePointOfBase _ x) (RelativeGroupLaw.baseChangePointOfBase _ y))
     simp only [RelativeGroupLaw.baseChangePointToBase_comp_genericFibreRestrict,
-      RelativeGroupLaw.genericFibre, RelativeGroupLaw.baseChangePointToBase_mul,
+      RelativeGroupLaw.baseChangePointToBase_mul,
       RelativeGroupLaw.baseChangePointToBase_ofBase] at h
     exact congrArg Subtype.val h
 

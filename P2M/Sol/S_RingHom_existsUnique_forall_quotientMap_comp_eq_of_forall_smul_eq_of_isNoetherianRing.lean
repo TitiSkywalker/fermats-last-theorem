@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_existsUnique_forall_quotientMap_comp_eq_of_forall_smul_eq_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -118,7 +124,7 @@ theorem lift_down {A C : Type} [CommRing A] [CommRing C] (x : A)
     (d n : ℕ) (a : A) (z : C) (h : Ideal.Quotient.mk (Ideal.span {x ^ (n + d)}) a = q (n + d) z) :
     Ideal.Quotient.mk (Ideal.span {x ^ n}) a = q n z := by
   induction d generalizing n with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih =>
     apply ih
     have h' : Ideal.Quotient.mk (Ideal.span {x ^ (n + d + 1)}) a = q (n + d + 1) z := by
@@ -261,7 +267,7 @@ theorem solution
     rw [← hs, Ideal.quotientMap_mk] at this
     exact this
   have h2 : Ideal.Quotient.mk (Ideal.span {algebraMap R A π ^ (n + k')}) a = c (n + k') z :=
-    lift_down (algebraMap R A π) c hc k (n + k') a z (by exact ha)
+    lift_down (algebraMap R A π) c hc k (n + k') a z (ha)
   have h3 : algebraMap R A s - a ∈ Ideal.span {algebraMap R A π ^ (n + k')} := by rw [← Ideal.Quotient.eq, h1, h2]
   rw [map_sub]
   have : algebraMap R A s - algebraMap R A ((hE n z).choose) = (algebraMap R A s - a) + (a - algebraMap R A (hE n z).choose) := by ring

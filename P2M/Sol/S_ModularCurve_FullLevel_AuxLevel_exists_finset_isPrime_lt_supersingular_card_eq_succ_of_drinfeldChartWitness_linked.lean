@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
 
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isPrime_forall_mem_iff_germ_mem_comap_of_le_of_ne_of_drinfeldChartWitness
-import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isPrime_forall_mem_iff_germ_mem_comap_of_le_of_ne_of_drinfeldChartWitness
+public import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_finset_isPrime_lt_supersingular_card_eq_succ_of_drinfeldChartWitness_linked
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
 
@@ -470,7 +473,7 @@ theorem solution
       have h𝔐le : 𝔐 ≤ P ⊔ 𝔐 • 𝔐 := by
         refine Ideal.span_le.mpr ?_
         rintro s hs
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
+        simp only [Set.mem_insert_iff] at hs
         rcases hs with rfl | rfl | rfl
         · exact Ideal.mem_sup_left hπP
         · exact hXmem 0
@@ -489,7 +492,7 @@ theorem solution
   have hgermY : ∀ a : ↥(chartAlgFin A (↥K) j), eL.hom.hom (germY a) = algebraMap ↥(chartAlgFin A (↥K) j) (Localization.AtPrime y'.asIdeal) a := heL
   have hinvhom : ∀ x, eL.inv.hom (eL.hom.hom x) = x := fun x => by
     have := congrArg (fun f => CommRingCat.Hom.hom f x) eL.hom_inv_id
-    simpa [CommRingCat.hom_comp, CommRingCat.hom_id] using this
+    simpa [CommRingCat.hom_id] using this
   have hinj : ∀ Q₁ Q₂ : Ideal ((AlgebraicCurve.TwoChartIntegralModel A (↥K) j).presheaf.stalk ((AlgebraicCurve.TwoChartIntegralModel.ιFin A (↥K) j).base y')),
       Ideal.comap germY Q₁ = Ideal.comap germY Q₂ → Q₁ = Q₂ := by
     intro Q₁ Q₂ h
@@ -510,7 +513,7 @@ theorem solution
     rw [← back Q₁, ← back Q₂, h'']
   have hΨ' : ∀ P : Ideal S,
       Ideal.comap germY (Ideal.comap ((e₁ : (AdicCompletion (IsLocalRing.maximalIdeal ((AlgebraicCurve.TwoChartIntegralModel A (↥K) j).presheaf.stalk ((AlgebraicCurve.TwoChartIntegralModel.ιFin A (↥K) j).base y'))) ((AlgebraicCurve.TwoChartIntegralModel A (↥K) j).presheaf.stalk ((AlgebraicCurve.TwoChartIntegralModel.ιFin A (↥K) j).base y'))) →+* S).comp toC) P) = Ideal.comap Ψ P := by
-    intro P; ext a; simp only [Ideal.mem_comap]; rfl
+    intro P; ext a; simp only; rfl
 
   haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
   have hq2 : 2 ≤ q := (Fact.out : q.Prime).two_le
@@ -528,10 +531,10 @@ theorem solution
     · exact hne rfl
     · apply hq1; simpa [ra, rb] using h
     · apply hq1
-      have : (q : ℤ) ∣ -(((i : ℕ) : ℤ) * 0 - 1 * 1) := (dvd_neg).mpr (by simpa [ra, rb] using h)
-      simpa using this
+      have : (q : ℤ) ∣ -(((i : ℕ) : ℤ) * 0 - 1 * 1) := (dvd_neg).mpr (by simpa [rb] using h)
+      exact this
     · apply hne
-      have h2 : (q : ℤ) ∣ ((i : ℕ) : ℤ) - ((i' : ℕ) : ℤ) := by simpa [ra, rb] using h
+      have h2 : (q : ℤ) ∣ ((i : ℕ) : ℤ) - ((i' : ℕ) : ℤ) := by simpa [rb] using h
       have h3 : (((i' : ℕ) : ℤ) : ZMod q) = (((i : ℕ) : ℤ) : ZMod q) := (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mpr h2
       simp only [Int.cast_natCast] at h3
       rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt i'.isLt, Nat.mod_eq_of_lt i.isLt] at h3
@@ -564,7 +567,7 @@ theorem solution
       obtain ⟨P, hP, hPX', hPπ', hP𝔭⟩ :=
         ModularCurve.FullLevel.AuxLevel.exists_isPrime_forall_mem_iff_germ_mem_comap_of_le_of_ne_of_drinfeldChartWitness q hq M' hqM' ℓ hℓ3 hℓq hℓM' L ξ hξ hι K hK A hAq hξA j hj ϖ hϖ ϖt hϖt y hy hϖy hss _ ϖz hϖz hz y' rfl hss' hy'y W₁ σ₁ hσ₁ f₁ u₁ v₁ hu₁ hv₁ hf₁ e₁ hW₁ 𝔭 h𝔭 hϖ𝔭 h𝔭y h𝔭ne
       have h𝔭eq : 𝔭 = Ideal.comap Ψ P := by
-        ext a; rw [hP𝔭 a]; simp only [Ideal.mem_comap]; rfl
+        ext a; rw [hP𝔭 a]; simp only; rfl
       obtain ⟨A', B', hAB', h₀, hh₀, hlinP⟩ := hcls P hP hPX' hPπ'
 
       have hrep : ∃ r : Option (Fin q), (q : ℤ) ∣ A' * rb r - ra r * B' := by
@@ -578,7 +581,7 @@ theorem solution
           apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp
           push_cast
           rw [ZMod.natCast_zmod_val]
-          simp only [x, mul_one]
+          simp only [mul_one]
           rw [inv_mul_cancel_right₀ hB0, sub_self]
       obtain ⟨r, hr⟩ := hrep
       have hPeq : P = Pof r :=

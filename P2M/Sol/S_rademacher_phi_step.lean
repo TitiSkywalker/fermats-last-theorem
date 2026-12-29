@@ -1,12 +1,18 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_step
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ theorem six_mul_dedekindSum_sq (h k : ℕ) (hk : 0 < k) :
       = 3 / 2 * (k : ℚ) ^ 2 := by
     rw [← Finset.sum_filter]
     have h0mem : 0 ∈ Finset.filter (fun r => h * r % k = 0) (Finset.range k) := by
-      simp [Finset.mem_filter, Finset.mem_range, hk]
+      simp [Finset.mem_range, hk]
     rw [← Finset.insert_erase h0mem, Finset.sum_insert (Finset.notMem_erase _ _)]
     have hrest : ∑ r ∈ (Finset.filter (fun r => h * r % k = 0) (Finset.range k)).erase 0,
         (3 / 2 * (k : ℚ) ^ 2 - 3 * (k : ℚ) * (r : ℚ)) = 0 := by

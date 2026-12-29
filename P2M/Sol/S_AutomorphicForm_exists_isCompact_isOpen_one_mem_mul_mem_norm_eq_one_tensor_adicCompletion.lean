@@ -1,9 +1,11 @@
-import Theorems.Thm_HeightOneSpectrum_adicCompletion_norm_tensorProduct_eq_finprod_norm_baseChangeAlgEquiv_and_norm_norm_eq_norm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Theorems.Thm_HeightOneSpectrum_adicCompletion_norm_tensorProduct_eq_finprod_norm_baseChangeAlgEquiv_and_norm_norm_eq_norm
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_isOpen_one_mem_mul_mem_norm_eq_one_tensor_adicCompletion
 
 set_option autoImplicit false
@@ -29,7 +31,7 @@ theorem solution
     Set.univ.pi fun w => {y : w.1.adicCompletion L | ‖y‖ = 1}
   have hG : {x : L ⊗[K] v.adicCompletion K | ∀ w : v.Extension (𝓞 L), ‖e x w‖ = 1} = h ⁻¹' S := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, S, Set.mem_univ_pi]
+    simp only [Set.mem_preimage, S, Set.mem_univ_pi]
     rfl
   refine ⟨{x : L ⊗[K] v.adicCompletion K | ∀ w : v.Extension (𝓞 L), ‖e x w‖ = 1}, ?_, ?_, ?_, ?_, ?_, ?_⟩
   ·

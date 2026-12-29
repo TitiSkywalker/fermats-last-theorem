@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_natCard_algHom_comap_eq_ramificationIdx_mul_inertiaDeg
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem isUnit_iff_inv_mem {L : Type*} [Field L] (B : ValuationSubring L) (x : B
   · obtain ⟨y, hy⟩ := hx.exists_left_inv
     have hyx : (y : L) * (x : L) = 1 := by
       have := congrArg (Subtype.val) hy
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left hyx]
     exact y.2
   · exact isUnit_iff_exists_inv.mpr ⟨⟨_, hx⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
@@ -396,7 +402,7 @@ theorem card_twist (V : ValuationSubring N) (hV : Over C V) (B : ValuationSubrin
       algebraMap (integralClosure C κ) (integralClosure C N) s = jS s := fun s => rfl
   haveI : IsScalarTower (integralClosure C κ) (integralClosure C N) N :=
     ⟨fun s t n => by
-      simp only [Subalgebra.smul_def, Algebra.smul_def, hSS, smul_eq_mul, MulMemClass.coe_mul, coe_jS,
+      simp only [Subalgebra.smul_def, Algebra.smul_def, smul_eq_mul, MulMemClass.coe_mul, coe_jS,
         mul_assoc, map_mul]
       rfl⟩
   haveI : IsScalarTower C (integralClosure C κ) (integralClosure C N) :=

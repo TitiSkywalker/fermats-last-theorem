@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_exists_comp_pair_fibre_of_ringHom
 
 set_option autoImplicit false

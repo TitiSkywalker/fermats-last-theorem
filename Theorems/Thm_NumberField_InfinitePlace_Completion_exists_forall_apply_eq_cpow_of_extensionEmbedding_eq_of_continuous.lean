@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import P2M.Util
-import P2M.Sol.S_NumberField_InfinitePlace_Completion_exists_forall_apply_eq_cpow_of_extensionEmbedding_eq_of_continuous
+module
+public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import P2M.Util
+public import P2M.Sol.S_NumberField_InfinitePlace_Completion_exists_forall_apply_eq_cpow_of_extensionEmbedding_eq_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

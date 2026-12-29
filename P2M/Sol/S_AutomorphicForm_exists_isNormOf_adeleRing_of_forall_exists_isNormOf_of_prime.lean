@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_normString_eq_toTensorGL_of_mem_localIntegralSet_of_ramificationIdx_eq_one_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_normString_eq_toTensorGL_of_mem_localIntegralSet_of_ramificationIdx_eq_one_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isNormOf_adeleRing_of_forall_exists_isNormOf_of_prime
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem glmap_iterate_comm {f : R →+* S} {τR : R →+* R} {τS : S →+* S}
     rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ih]
     congr 1
     ext i j
-    simp [Matrix.GeneralLinearGroup.map_apply, h]
+    simp [h]
 
 end GLmaps
 
@@ -102,7 +107,7 @@ theorem glmap_compFin_normString (v : HeightOneSpectrum (𝓞 K)) (δ : GL (Fin 
   congr 1
   apply List.map_congr_left
   intro i _
-  simp only [Function.comp_apply, sigmaGL]
+  simp only [sigmaGL]
   exact glmap_iterate_comm (fun x => compFin_sigmaTensor K L σ v x) i δ
 
 theorem glmap_compArch_normString (δ : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
@@ -113,7 +118,7 @@ theorem glmap_compArch_normString (δ : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) 
   congr 1
   apply List.map_congr_left
   intro i _
-  simp only [Function.comp_apply, sigmaGL]
+  simp only [sigmaGL]
   exact glmap_iterate_comm (fun x => compArch_sigmaTensor K L σ x) i δ
 
 end General
@@ -154,7 +159,7 @@ theorem coord_sum_tmul (c : Fin (Module.finrank K L) → M) :
   have : ∀ i, (c i) ⊗ₜ[K] (bL K L i) = (c i) • ((bL K L).baseChange M i) := fun i => by
     rw [Module.Basis.baseChange_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   simp_rw [this]
-  simp [Finsupp.single_apply]
+  simp
 
 theorem coord_tmul (l : L) (m : M) (i : Fin (Module.finrank K L)) :
     coord K L M (l ⊗ₜ m) i = algebraMap K M ((bL K L).repr l i) * m := by
@@ -397,7 +402,7 @@ theorem eventually_valuation_discr_eq_one (γ : GL (Fin 2) (AdeleRing (𝓞 K) K
           Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = piFin K v (u : AdeleRing (𝓞 K) K) := by
     intro v
     rw [hu, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
-    simp only [map_sub, map_pow, map_add, map_mul, map_ofNat]
+    simp only [map_sub, map_add, map_mul, map_ofNat]
     rfl
   have h1 : ∀ᶠ v : HeightOneSpectrum (𝓞 K) in Filter.cofinite,
       (u : AdeleRing (𝓞 K) K).2 v ∈ v.adicCompletionIntegers K := (u : AdeleRing (𝓞 K) K).2.2

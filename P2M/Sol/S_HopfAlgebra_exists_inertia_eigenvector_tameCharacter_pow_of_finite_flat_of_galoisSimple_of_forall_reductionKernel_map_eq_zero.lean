@@ -1,12 +1,15 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.Etale.Basic
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Theorems.Thm_ValuationSubring_algebraMap_rat_mem_iff_of_liesOverPrime
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Theorems.Thm_ValuationSubring_algebraMap_rat_mem_iff_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_inertia_eigenvector_tameCharacter_pow_of_finite_flat_of_galoisSimple_of_forall_reductionKernel_map_eq_zero
 
 set_option autoImplicit false
@@ -90,7 +93,7 @@ theorem solution
   have hker : MulSemiringAction.toRingAut _ (IsLocalRing.ResidueField ↥P) σ' = 1 :=
     MonoidHom.mem_ker.mp hσ'mem
   have hfix : ∀ y : IsLocalRing.ResidueField ↥P, σ' • y = y := fun y => by
-    simpa [MulSemiringAction.toRingAut_apply] using RingEquiv.congr_fun hker y
+    simpa using RingEquiv.congr_fun hker y
   have hmove : ∀ x : AlgebraicClosure ℚ, x ∈ P → P.valuation (σ x - x) < 1 := by
     intro x hx
     have hcoe : σ x - x = ((σ' • (⟨x, hx⟩ : ↥P) - ⟨x, hx⟩ : ↥P) : AlgebraicClosure ℚ) := by

@@ -1,7 +1,13 @@
-import Definitions.Def_IharaMennickeCarrier
-import Definitions.Def_SchurMultiplierTrivial
-import P2M.Util
-import P2M.Sol.S_Ihara_mennickeCSP_of_coprime_of_stem
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Definitions.Def_SchurMultiplierTrivial
+public import P2M.Util
+public import P2M.Sol.S_Ihara_mennickeCSP_of_coprime_of_stem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 theorem Ihara.mennickeCSP_of_coprime_of_stem (q m : ℕ) [NeZero q] (hmq : Nat.Coprime m q)

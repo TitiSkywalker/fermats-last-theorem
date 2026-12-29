@@ -1,6 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_norm_algebraMap_adicCompletion_eq_norm_uniformizer_zpow_ord
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ theorem solution
       obtain ⟨a, ha⟩ := hmax
       have ha' : (a : v.adicCompletion K) * (ϖ : v.adicCompletion K) = ((π : K) : v.adicCompletion K) := by
         have := congrArg (fun x : v.adicCompletionIntegers K => (x : v.adicCompletion K)) ha
-        simpa using this
+        exact this
       calc WithZero.exp (-1) = Valued.v ((π : K) : v.adicCompletion K) := hπv.symm
         _ = Valued.v (a : v.adicCompletion K) * Valued.v (ϖ : v.adicCompletion K) := by rw [← ha', map_mul]
         _ ≤ 1 * Valued.v (ϖ : v.adicCompletion K) := mul_le_mul_left a.2 _

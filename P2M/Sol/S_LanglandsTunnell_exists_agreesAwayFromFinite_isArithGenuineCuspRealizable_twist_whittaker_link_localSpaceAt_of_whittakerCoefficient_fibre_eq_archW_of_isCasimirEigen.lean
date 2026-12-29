@@ -1,46 +1,32 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_LanglandsTunnell_archOccursInClassOf_archWeightChar_zero_archCasimirAt_apply_mul_J_eq_neg_one_pow_of_whittakerCoefficient_fibre_eq_archW_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_exists_finset_norm_b_eq_absNorm_of_whittakerCoefficient_fibre_eq_archW_of_re_centralExponent_eq_zero
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite
-import Theorems.Thm_AutomorphicForm_exists_smoothCuspRealizationAt_productionPinsGeneral_toFun_eq_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_LanglandsTunnell_Converse_continuous_archW_and_isArchSmoothAt_and_archCasimirAt_eq_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_exists_archOccursInClassOf_archCasimirAt_laplaceEigenvalue_of_whittakerCoefficient_fibre_eq
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_twist_W_eq_abs_det_rpow_mul
-import Theorems.Thm_AutomorphicForm_eq_stdAddChar_of_isGlobalAddChar_of_apply_infinitePlace_eq_exp
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_sq_mul_sq_eq_one_and_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_LanglandsTunnell_RealArchParam_eq_of_archFactor_twist_mul_eq_archFactor_twist_mul_entire
-import Theorems.Thm_AutomorphicForm_IsIsotypicCuspFormAt_exists_smoothCuspRealizationAt_toFun_eq_of_ne_bot
-import Theorems.Thm_AutomorphicForm_exists_isIsotypicCuspFormAt_hasArchCharacterAt_whittakerCoefficient_eq_of_whittakerCoefficient_mul_archIncl_eq
-import Theorems.Thm_AutomorphicForm_exists_forall_archCasimirAt_eq_smul_of_mem_isotypicCuspSubmodule_of_mem_archCutSubmodule_of_coversModCentre
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_LanglandsTunnell_exists_whittaker_factorization_apply_one_ne_zero_localSpaceAt_of_archCasimir_eigenvector_minimalWeight
-import Theorems.Thm_LanglandsTunnell_exists_whittaker_factorization_apply_one_ne_zero_localSpaceAt_of_archCasimir_eigenvector_weightOne_of_ne_of_torus_profile_eigen
-import Theorems.Thm_LanglandsTunnell_exists_agreesAwayFromFinite_twist_archCasimir_eigenvector_minimalWeight_mem_isCuspConstituent_whittaker_diagOne_ne_zero_of_whittakerCoefficient_fibre_eq_archW_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_exists_agreesAwayFromFinite_twist_archCasimir_eigenvector_weightOne_whittakerCoefficient_torus_eq_archW_mem_isCuspConstituent_whittaker_diagOne_ne_zero_of_whittakerCoefficient_fibre_eq_archW_of_ne_of_ne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Theorems.Thm_LanglandsTunnell_archOccursInClassOf_archWeightChar_zero_archCasimirAt_apply_mul_J_eq_neg_one_pow_of_whittakerCoefficient_fibre_eq_archW_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_exists_finset_norm_b_eq_absNorm_of_whittakerCoefficient_fibre_eq_archW_of_re_centralExponent_eq_zero
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_twist_W_eq_abs_det_rpow_mul
+public import Theorems.Thm_AutomorphicForm_eq_stdAddChar_of_isGlobalAddChar_of_apply_infinitePlace_eq_exp
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_sq_mul_sq_eq_one_and_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
+public import Theorems.Thm_LanglandsTunnell_RealArchParam_eq_of_archFactor_twist_mul_eq_archFactor_twist_mul_entire
+public import Theorems.Thm_LanglandsTunnell_exists_whittaker_factorization_apply_one_ne_zero_localSpaceAt_of_archCasimir_eigenvector_minimalWeight
+public import Theorems.Thm_LanglandsTunnell_exists_whittaker_factorization_apply_one_ne_zero_localSpaceAt_of_archCasimir_eigenvector_weightOne_of_ne_of_torus_profile_eigen
+public import Theorems.Thm_LanglandsTunnell_exists_agreesAwayFromFinite_twist_archCasimir_eigenvector_minimalWeight_mem_isCuspConstituent_whittaker_diagOne_ne_zero_of_whittakerCoefficient_fibre_eq_archW_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_exists_agreesAwayFromFinite_twist_archCasimir_eigenvector_weightOne_whittakerCoefficient_torus_eq_archW_mem_isCuspConstituent_whittaker_diagOne_ne_zero_of_whittakerCoefficient_fibre_eq_archW_of_ne_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_agreesAwayFromFinite_isArithGenuineCuspRealizable_twist_whittaker_link_localSpaceAt_of_whittakerCoefficient_fibre_eq_archW_of_isCasimirEigen
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply
@@ -126,8 +112,7 @@ theorem exists_archTypeFamily_mem_one (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (h
 
 theorem mem_isotypicCuspSubmodule' (ξ : (productionPinsGeneral ℚ).Z →* ℂˣ) (N : Ideal (𝓞 ℚ)) (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
     (Ψ : HeckeEigensystem ℚ ℂ) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (hφ : IsIsotypicCuspFormAt ℚ (productionPinsGeneral ℚ) ξ N S Ψ φ) :
-    φ ∈ isotypicCuspSubmodule ℚ (productionPinsGeneral ℚ) ξ N S Ψ := by
-  exact hφ.mem_isotypicCuspSubmodule
+    φ ∈ isotypicCuspSubmodule ℚ (productionPinsGeneral ℚ) ξ N S Ψ := hφ.mem_isotypicCuspSubmodule
 
 end Ws47.PIN.CB
 
@@ -191,7 +176,7 @@ theorem dz_whittakerCoefficient_sub_smul_add (ψ : AddChar (AdeleRing (𝓞 ℚ)
           - c * (φ₂ (unipotentGL2 x * g) * ψ (-(algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) 1 * x))
             + φ₃ (unipotentGL2 x * g) * ψ (-(algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) 1 * x))) := by
     funext x
-    simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+    simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply]
     ring
   have h23 : MeasureTheory.Integrable (fun x : AdeleRing (𝓞 ℚ) ℚ =>
       c * (φ₂ (unipotentGL2 x * g) * ψ (-(algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) 1 * x))
@@ -376,8 +361,8 @@ theorem integrand_pos (P : RealArchParam) (D : ArchDatumR P) (b : ZMod 2) (s : �
   have hs : ((SignType.sign t : ℝ) : ℂ) = 1 := by simp [sign_pos ht]
   rw [abs_of_pos ht]
   by_cases hb : b = 0
-  · simp [hb, div_eq_mul_inv]; ring
-  · simp [hb, hs, div_eq_mul_inv]; ring
+  · simp [hb]; ring
+  · simp [hb, hs]; ring
 
 theorem integrand_neg (P : RealArchParam) (D : ArchDatumR P) (b : ZMod 2) (s : ℂ) {t : ℝ} (ht : 0 < t) :
     zetaIntegrand D.W 1 0 b s (-t) = ((t : ℂ) ^ (s - 1)) * ((-1 : ℂ) ^ b.val * D.W (diagOne (-t)) / (t : ℂ)) := by
@@ -385,13 +370,13 @@ theorem integrand_neg (P : RealArchParam) (D : ArchDatumR P) (b : ZMod 2) (s : �
   have hs : ((SignType.sign (-t) : ℝ) : ℂ) = -1 := by simp [sign_neg (neg_lt_zero.mpr ht)]
   rw [abs_neg, abs_of_pos ht]
   by_cases hb : b = 0
-  · simp [hb, div_eq_mul_inv]; ring
+  · simp [hb]; ring
   · have hb1 : b.val = 1 := by
       have : b = 1 := by
         have h2 : ∀ x : ZMod 2, x ≠ 0 → x = 1 := by decide
         exact h2 b hb
       subst this; rfl
-    simp [hb, hs, hb1, div_eq_mul_inv]; ring
+    simp [hb, hs, hb1]; ring
 
 theorem mellinConvergent_and_mellin_torus_eq_archFactor_mul_zetaEntire
     (P : RealArchParam) (D : ArchDatumR P) (b : ZMod 2) (s : ℂ) (hs : D.zeta_abscissa < s.re) :
@@ -639,8 +624,8 @@ theorem caseB_v3
       refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioi (fun t ht => ?_)
       have ht0 : (t : ℝ) ≠ 0 := (Set.mem_Ioi.mp ht).ne'
       have hneg : Wr Rat.infinitePlace (-(t : ℂ)) = ρ' * z₁ * D.W (ArchR.diagOne (-t)) := by
-        have := hprof (-t) (neg_ne_zero.mpr ht0); simpa [hDdef] using this
-      simp only [smul_eq_mul, Pi.smul_apply, hprof t ht0, hneg, hDdef]
+        have := hprof (-t) (neg_ne_zero.mpr ht0); simpa using this
+      simp only [Pi.smul_apply, hprof t ht0, hneg, hDdef]
       ring
     rw [one_mul, ← h1, hcongr, h2]
     ring

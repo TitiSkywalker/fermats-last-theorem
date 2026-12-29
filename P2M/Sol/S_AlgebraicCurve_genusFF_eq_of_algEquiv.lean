@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_genusFF_eq_of_algEquiv
 
 set_option autoImplicit false
@@ -95,7 +101,7 @@ p2m_open_scoped "AlgebraicCurve.Place" in
 theorem Place.congr_congr_symm (w : Place K F₂) :
     (w.congr e.symm).congr e = w := by
   have h := Place.congr_symm_congr e.symm w
-  simpa using h
+  exact h
 
 p2m_open_scoped "AlgebraicCurve.Place" in
 
@@ -167,7 +173,7 @@ theorem repLinMap_mem_repartitionsOf_zero (α : ↥(repartitions K F₁))
     ((α : Place K F₁ → F₁) (w.congr e.symm))
   rw [Place.congr_congr_symm e w] at key
   rw [key]
-  simpa using hα (w.congr e.symm)
+  exact hα (w.congr e.symm)
 
 theorem repLinMap_mem_principal (α : ↥(repartitions K F₁))
     (hα : α ∈ principalRepartitions K F₁) :
@@ -191,7 +197,7 @@ theorem solution
     { repLinMap e with
       invFun := repLinMap e.symm
       left_inv := repLinMap_symm_repLinMap e
-      right_inv := fun β => by simpa using repLinMap_symm_repLinMap e.symm β }
+      right_inv := fun β => repLinMap_symm_repLinMap e.symm β }
   have hmap :
       (repartitionsOf (0 : Divisor K F₁) ⊔ principalRepartitions K F₁).map
         (eRep : ↥(repartitions K F₁) →ₗ[K] ↥(repartitions K F₂))

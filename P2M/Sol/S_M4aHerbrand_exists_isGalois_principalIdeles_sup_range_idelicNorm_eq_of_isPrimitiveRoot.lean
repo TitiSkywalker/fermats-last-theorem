@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
-import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
-import Theorems.Thm_M4aHerbrand_AdeleBaseChange_ideleBox_le_range_idelicNorm
-import Theorems.Thm_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
-import Theorems.Thm_NumberField_AdeleRing_principalIdeles_sup_unitIdelesOutside_eq_top
-import Theorems.Thm_NumberField_exists_isGalois_principalIdeles_sup_range_idelicNorm_eq_unitIdelesTrivialOn_of_sup_unitIdelesOutside_eq_top
-import Theorems.Thm_NumberField_finrank_eq_index_and_ker_eq_and_ramificationIdx_eq_one_of_restrictNormalHom_ker_eq_map
-import Theorems.Thm_M4aHerbrand_inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Theorems.Thm_NumberField_exists_idelicArtinMap_ker_eq_and_surjective_and_eq_finprod_artinFrob_of_isAdmissibleModulusOfDegree_finrank
+public import Theorems.Thm_LanglandsTunnell_P2_Artin_exists_dvd_and_isAdmissibleModulusOfDegree_of_ramified_dvd
+public import Theorems.Thm_NumberField_exists_isGalois_principalIdeles_sup_range_idelicNorm_eq_unitIdelesTrivialOn_of_sup_unitIdelesOutside_eq_top
+public import Theorems.Thm_NumberField_finrank_eq_index_and_ker_eq_and_ramificationIdx_eq_one_of_restrictNormalHom_ker_eq_map
+public import Theorems.Thm_M4aHerbrand_inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_exists_isGalois_principalIdeles_sup_range_idelicNorm_eq_of_isPrimitiveRoot
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
@@ -48,7 +49,7 @@ theorem solution
     rw [this]
     refine Set.Finite.biUnion S.finite_toSet fun q _ => Ideal.finite_factors ?_
     have hq0 : ((q : ℕ) : 𝓞 E) ≠ 0 := by exact_mod_cast q.2.ne_zero
-    simpa [Ideal.span_singleton_eq_bot] using hq0
+    simpa using hq0
 
   obtain ⟨S₀, hS₀⟩ := ClassGroup.exists_finset_forall_exists_mk0_eq_of_dvd (𝓞 E)
   set S' : Finset (HeightOneSpectrum (𝓞 E)) := S₀ ∪ hTfin.toFinset with hS'def
@@ -60,7 +61,7 @@ theorem solution
       exact ⟨I, hI, fun v hv => by simp [hS'def, hIS v hv]⟩)
   have hSp' : ∀ v : HeightOneSpectrum (𝓞 E), (p : 𝓞 E) ∈ v.asIdeal → v ∈ S' := by
     intro v hv
-    have : v ∈ T := ⟨⟨p, hp⟩, hpS, by simpa using hv⟩
+    have : v ∈ T := ⟨⟨p, hp⟩, hpS, hv⟩
     exact_mod_cast hTS' this
 
   obtain ⟨F', _i1, _i2, _i3, _i4, hcomm', hexp', hunr', hnorm'⟩ :=
@@ -121,13 +122,13 @@ theorem solution
     intro v hvT w' hw'
     by_cases hvS' : v ∈ S'
     ·
-      have hw'' : w'.under (𝓞 E) = v := HeightOneSpectrum.ext (by simpa using hw')
+      have hw'' : w'.under (𝓞 E) = v := HeightOneSpectrum.ext (hw')
       refine le_trans (M4aHerbrand.inertia_le_map_unitIdelesTrivialOn_compl_singleton_of_idelicArtinMap
         E F' 𝔣' hadm' r' hr'₁ hr'₂ hr'₃ hr'₄ v w' hw'') (Subgroup.map_mono ?_)
 
       refine le_trans (unitIdelesTrivialOn_antitone ?_) le_sup_right
       intro t ht
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+      simp only [Set.mem_compl_iff]
       rintro rfl; exact hvT ht
     · rw [hunr' v hvS' w' hw']; exact bot_le
   refine ⟨F, inferInstance, inferInstance, inferInstance, inferInstance, ?_, ?_, ?_, ?_⟩
@@ -141,7 +142,7 @@ theorem solution
       rintro ⟨q, hq, hqw⟩
       refine hw ⟨q, hq, ?_⟩
       have : (algebraMap (𝓞 E) (𝓞 F)) ((q : ℕ) : 𝓞 E) ∈ w.asIdeal := by
-        simpa [Ideal.mem_comap] using hqw
+        simpa using hqw
       simpa using this
     exact hunrF (w.under (𝓞 E)) (hinert _ hvT) w (by simp)
   ·
@@ -209,7 +210,7 @@ theorem solution
             Units.val_one]
           rfl
       · exact hinertF v (fun h => hv (hTfin.mem_toFinset.mpr h)) w.1 (by
-          have := w.2; simpa using congrArg HeightOneSpectrum.asIdeal this)
+          have := w.2; exact congrArg HeightOneSpectrum.asIdeal this)
     have hH₀F : H₀ ≤ rF.ker := by
       rw [hH₀def, hrF₂]
       refine sup_le (sup_le le_sup_left ?_) (le_trans hUT le_sup_right)

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_quasiIso_baseChange_of_quasiIso_of_flat
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ theorem flat_prod {R : Type u} [CommRing R] (M N : Type u) [AddCommGroup M] [Mod
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp only [map_zero]
-    | tmul q m => simp [LinearMap.rTensor_tmul, TensorProduct.prodRight_tmul]
+    | tmul q m => simp [TensorProduct.prodRight_tmul]
     | add x y hx hy => simp only [map_add, hx, hy]
   intro z₁ z₂ h
   have h' := congrArg (TensorProduct.prodRight R R P M N) h

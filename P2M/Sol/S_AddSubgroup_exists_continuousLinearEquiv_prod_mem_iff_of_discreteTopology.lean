@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_exists_continuousLinearEquiv_prod_mem_iff_of_discreteTopology
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem main
     rw [hT0]
     have h := bZ.sum_equivFun ⟨⟨x, hxW⟩, hxL₂⟩
     have h' := congrArg (fun z : L₂ => ((z : W) : V)) h
-    simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower] at h'
+    simp only [Submodule.coe_sum] at h'
     exact h'
   · rintro ⟨k, rfl⟩
     rw [hT0]

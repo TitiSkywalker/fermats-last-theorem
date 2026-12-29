@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import P2M.Util
-import P2M.Sol.S_NumberField_LevelArith_exists_placesAbove_inr_equiv_primesOver
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import P2M.Util
+public import P2M.Sol.S_NumberField_LevelArith_exists_placesAbove_inr_equiv_primesOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
 set_option autoImplicit false

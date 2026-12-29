@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_map_val_centralizer_upperTriangular_eq_smul_map_diag
 set_option autoImplicit false
 open MeasureTheory
@@ -26,14 +32,14 @@ private theorem mem_centralizer_upperTriangular_zero_iff (a₁ a₂ : ℝ) (h : 
   · intro hg
     have h01 := hg 0 1
     have h10 := hg 1 0
-    simp [Units.val_mul, hγ, Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
+    simp [hγ, Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
     constructor
     · have h1 : (a₁ - a₂) * (g : Matrix (Fin 2) (Fin 2) ℝ) 0 1 = 0 := by linarith
       exact (mul_eq_zero.1 h1).resolve_left hsub
     · have h2 : (a₁ - a₂) * (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0 = 0 := by linarith
       exact (mul_eq_zero.1 h2).resolve_left hsub
   · rintro ⟨h01, h10⟩ i j
-    fin_cases i <;> fin_cases j <;> simp [Units.val_mul, hγ, Matrix.mul_apply, Fin.sum_univ_two, h01, h10] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [hγ, Matrix.mul_apply, Fin.sum_univ_two, h01, h10] <;> ring
 
 private noncomputable def planeMap (a b c d : ℝ) : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ where
   toFun z := (a * z.1 + b * z.2, c * z.1 + d * z.2)
@@ -104,7 +110,7 @@ private theorem map_planeMap_diag_withDensity (d₁ d₂ : ℝ) (hd : d₁ * d�
   · intro z
     rw [hdet, planeMap_apply, ← ENNReal.ofReal_mul (inv_nonneg.2 (abs_nonneg _))]
     congr 1
-    simp only [zero_mul, add_zero, zero_add]
+    simp only [add_zero, zero_add]
     rw [← mul_inv, ← abs_mul]
     congr 2
     ring
@@ -172,7 +178,7 @@ private theorem measurable_of_continuousOn_of_eq_one {P : ℝ × ℝ → GL (Fin
   have h : P = D.piecewise P (fun _ => 1) := by
     funext α
     by_cases hα : α ∈ D
-    · simp [Set.piecewise, hα]
+    · simp [hα]
     · simp [Set.piecewise, hα, hP1 α hα]
   rw [h]
   exact hPD.measurable_piecewise continuousOn_const hD.measurableSet
@@ -183,7 +189,7 @@ private theorem measurable_of_continuousOn_of_eq_zero {w : ℝ × ℝ → ℝ} {
   have h : w = D.piecewise w (fun _ => 0) := by
     funext α
     by_cases hα : α ∈ D
-    · simp [Set.piecewise, hα]
+    · simp [hα]
     · simp [Set.piecewise, hα, hw0 α hα]
   rw [h]
   exact hwD.measurable_piecewise continuousOn_const hD.measurableSet
@@ -442,7 +448,7 @@ private theorem exists_map_val_centralizer_upperTriangular_eq_smul_map_diag' (a�
     simp only [dif_pos hα, dif_pos hLα]
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [Units.val_mul, coe_upperTriangular, coe_upperTriangular, planeMap_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h01, h10]
 
 end AutomorphicForm.GL2Real
 

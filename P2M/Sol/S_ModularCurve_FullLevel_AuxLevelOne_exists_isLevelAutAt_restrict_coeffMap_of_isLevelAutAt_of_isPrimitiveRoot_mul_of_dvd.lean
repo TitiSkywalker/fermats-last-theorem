@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_exists_isLevelAutAt_restrict_coeffMap_of_isLevelAutAt_of_isPrimitiveRoot_mul_of_dvd
 
 open scoped MatrixGroups ModularForm
@@ -66,7 +71,7 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downMat (m :
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * b / m = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (mneZ m)
   simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
+    hb, h1] at hdet ⊢
   linear_combination hdet
 
 def downSL (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : SL(2, ℤ) := ⟨downMat (m := m) ε, det_downMat ε h⟩
@@ -85,7 +90,7 @@ theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
   obtain ⟨b, hb⟩ := h
   have h1 : (m : ℤ) * b / m = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (mneZ m)
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, downSL, downMat, hb, h1] <;> ring
 
@@ -126,7 +131,7 @@ abbrev ιB : LaurentSeries L →+* LaurentSeries ℂ := coeffMap ι₀
 theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
-    simpa using this))
+    exact this))
 
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     ιC (intSeriesC ℚ p) = qC F := by
@@ -135,7 +140,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 abbrev eq (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / m)
 
@@ -278,7 +283,7 @@ theorem exists_conj_mem {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') {δ : SL(2, �
           ((γ 1 0 : ℤ) * u 0 0 + (γ 1 1 : ℤ) * u 1 0) * (-(γ 0 1 : ℤ)) +
           ((γ 1 0 : ℤ) * u 0 1 + (γ 1 1 : ℤ) * u 1 1) * (γ 0 0 : ℤ) := by
         rw [hε]
-        simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
+        simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.adjugate_fin_two,
           Matrix.mul_apply, Fin.sum_univ_two]
       rw [hε11]
       push_cast
@@ -435,7 +440,7 @@ theorem P.mul {x y : LaurentSeries L₀} (hx : P ι₀ τ τ₀ x) (hy : P ι₀
   refine P.mk' h₁ ?_
   have e : (⟨coeffMap ι₀ (x * y), coeffMap_mem_KL ι₀ h₁⟩ : KL L N H) =
       ⟨coeffMap ι₀ x, hx.mem₂⟩ * ⟨coeffMap ι₀ y, hy.mem₂⟩ :=
-    Subtype.ext (by simp [map_mul])
+    Subtype.ext (by simp)
   have e' : (⟨x * y, h₁⟩ : KL L₀ N H) = ⟨x, hx.1⟩ * ⟨y, hy.1⟩ := Subtype.ext rfl
   rw [e, e', map_mul, map_mul]
   push_cast
@@ -455,7 +460,7 @@ theorem P.inv {x : LaurentSeries L₀} (hx : P ι₀ τ τ₀ x) : P ι₀ τ τ
   have h₁ : x⁻¹ ∈ KL L₀ N H := inv_mem hx.1
   refine P.mk' h₁ ?_
   have e : (⟨coeffMap ι₀ x⁻¹, coeffMap_mem_KL ι₀ h₁⟩ : KL L N H) = (⟨coeffMap ι₀ x, hx.mem₂⟩ : KL L N H)⁻¹ :=
-    Subtype.ext (by simp [map_inv₀])
+    Subtype.ext (by simp)
   have e' : (⟨x⁻¹, h₁⟩ : KL L₀ N H) = (⟨x, hx.1⟩ : KL L₀ N H)⁻¹ := Subtype.ext rfl
   rw [e, e', map_inv₀, map_inv₀]
   push_cast
@@ -615,20 +620,20 @@ theorem solution
       ((A 1 0 : ℤ) : ZMod (q ^ 2 * M')) = 0 ∧ ((A 1 1 : ℤ) : ZMod q) = 1 ∧ ((A 1 1 : ℤ) : ZMod ℓ) = 1 := by
     intro A
     rw [W1xLBCH.GH, CohCarrier.mem_GammaH_iff, hH₁]
-    simp only [Subgroup.mem_inf, MonoidHom.mem_ker, ModularCurve.FullLevel.mem_levelH_iff]
+    simp only [Subgroup.mem_inf, MonoidHom.mem_ker]
     constructor
     · rintro ⟨hA, hH, hK⟩
       refine ⟨CongruenceSubgroup.Gamma0_mem.mp hA, ?_, ?_⟩
       · have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-        simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map] using this
+        simpa [ZMod.unitsMap_def, CongruenceSubgroup.Gamma0Map] using this
       · have := congrArg (fun u : (ZMod ℓ)ˣ => (u : ZMod ℓ)) hK
-        simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map] using this
+        simpa [ZMod.unitsMap_def, CongruenceSubgroup.Gamma0Map] using this
     · rintro ⟨h10, h11, h1ℓ⟩
       refine ⟨CongruenceSubgroup.Gamma0_mem.mpr h10, ?_, ?_⟩
       · ext
-        simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, h11]
+        simp [ZMod.unitsMap_def, CongruenceSubgroup.Gamma0Map, h11]
       · ext
-        simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, h1ℓ]
+        simp [ZMod.unitsMap_def, CongruenceSubgroup.Gamma0Map, h1ℓ]
   subst hK hK₀
   refine ⟨fun x => W1xLBCH.coeffMap_mem_KL ι₀ x.2, fun γ hγ τ hτ => ?_⟩
 

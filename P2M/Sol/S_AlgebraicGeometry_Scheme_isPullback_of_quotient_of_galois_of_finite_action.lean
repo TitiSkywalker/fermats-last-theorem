@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_isPullback_of_quotient_of_galois_of_finite_action
 
 set_option autoImplicit false

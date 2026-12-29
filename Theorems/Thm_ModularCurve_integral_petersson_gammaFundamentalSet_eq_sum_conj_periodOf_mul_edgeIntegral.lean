@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
-import P2M.Sol.S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_periodOf_mul_edgeIntegral
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import P2M.Sol.S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_periodOf_mul_edgeIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

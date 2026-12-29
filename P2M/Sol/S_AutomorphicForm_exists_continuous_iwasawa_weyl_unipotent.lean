@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_continuous_iwasawa_weyl_unipotent
@@ -47,14 +51,14 @@ theorem kf_mul_kfInv (y : Fv) : kf F v y * kfInv F v y = 1 := by
   split_ifs with h
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   · have hy : y ≠ 0 := fun h0 => h (h0 ▸ zero_mem _)
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hy] <;> skip
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> skip
 
 theorem kfInv_mul_kf (y : Fv) : kfInv F v y * kf F v y = 1 := by
   unfold kf kfInv
   split_ifs with h
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   · have hy : y ≠ 0 := fun h0 => h (h0 ▸ zero_mem _)
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hy] <;> skip
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hy] <;> skip
 
 theorem kf_mem (y : Fv) (i j : Fin 2) : kf F v y i j ∈ v.adicCompletionIntegers F := by
   unfold kf
@@ -140,9 +144,9 @@ theorem continuous_kfInv_apply (i j : Fin 2) : Continuous fun y : Fv => kfInv F 
 theorem weylUnip_mul_kfInv_10 (y : Fv) : (!![(0 : Fv), 1; 1, y] * kfInv F v y) 1 0 = 0 := by
   unfold kfInv
   split_ifs with h
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
   · have hy : y ≠ 0 := fun h0 => h (h0 ▸ zero_mem _)
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hy]
+    simp [Matrix.mul_apply, hy]
 
 end Finite
 
@@ -224,7 +228,7 @@ theorem ka_mul_kaInv (z : L) : ka F w z * kaInv F w z = 1 := by
   rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply] <;> linear_combination h
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination h
 
 theorem kaInv_mul_ka (z : L) : kaInv F w z * ka F w z = 1 := by
   have h := cc_sq_mul F w z
@@ -232,7 +236,7 @@ theorem kaInv_mul_ka (z : L) : kaInv F w z * ka F w z = 1 := by
   rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply] <;> linear_combination h
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> linear_combination h
 
 theorem continuous_ka_apply (i j : Fin 2) : Continuous fun z : L => ka F w z i j := by
   unfold ka
@@ -244,7 +248,7 @@ theorem continuous_ka_apply (i j : Fin 2) : Continuous fun z : L => ka F w z i j
 
 theorem continuous_kaInv_apply (i j : Fin 2) : Continuous fun z : L => kaInv F w z i j := by
   unfold kaInv
-  fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
+  fin_cases i <;> fin_cases j <;> simp
   · exact ((continuous_cc F w).mul continuous_id).neg
   · exact continuous_cc F w
   · exact continuous_cc F w
@@ -271,7 +275,7 @@ theorem rowIso_ka (z a b : L) :
     rw [Complex.mul_conj, ← norm_emb F w u, Complex.normSq_eq_norm_sq]; norm_cast
   rw [key, key, key a, key b]
   unfold ka
-  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const,
     map_add, map_mul, map_neg, map_one, emb_cj, Complex.conj_conj, emb_cc]
   set α := emb F w a
@@ -284,7 +288,7 @@ theorem rowIso_ka (z a b : L) :
     exact this
   rw [← Complex.add_re, ← Complex.add_re]
   congr 1
-  simp only [map_add, map_mul, map_neg, map_one, Complex.conj_conj, Complex.conj_ofReal]
+  simp only [map_mul, map_neg, map_one, Complex.conj_conj, Complex.conj_ofReal]
   linear_combination (α * (starRingEnd ℂ) α + β * (starRingEnd ℂ) β) * hc2
 
 end Arch
@@ -379,7 +383,7 @@ theorem continuous_kMat : Continuous (kMat F) := by
 
 theorem continuous_kMatInv : Continuous (kMatInv F) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
-  simp only [kMatInv, Matrix.of_apply]
+  simp only [kMatInv]
   refine Continuous.prodMk ?_ ?_
   · exact continuous_pi fun w => (continuous_kaInv_apply F w i j).comp ((continuous_apply w).comp continuous_fst)
   · exact (continuous_finEntryInv F i j).comp continuous_snd
@@ -427,7 +431,7 @@ theorem coe_weylInv_mul_unipotent (x : AdeleRing (𝓞 F) F) :
     change algebraMap F (AdeleRing (𝓞 F) F) ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) F) i j) = _
     fin_cases i <;> fin_cases j <;> simp
   rw [hw]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem weylInv_mul_unipotent_mul_kappa_inv_mem (x : AdeleRing (𝓞 F) F) :
     (adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x * (kappa F x)⁻¹ ∈ adelicBorel (𝓞 F) F := by
@@ -438,13 +442,13 @@ theorem weylInv_mul_unipotent_mul_kappa_inv_mem (x : AdeleRing (𝓞 F) F) :
     rw [Matrix.mul_apply, Fin.sum_univ_two] at h
     simp only [kMatInv, Matrix.of_apply, Fin.sum_univ_two]
     change (1 : w.Completion) * kaInv F w (x.1 w) 0 0 + x.1 w * kaInv F w (x.1 w) 1 0 = 0
-    simpa using h
+    exact h
   · rw [mul_apply_snd]
     have h := weylUnip_mul_kfInv_10 F v (x.2 v)
     rw [Matrix.mul_apply, Fin.sum_univ_two] at h
-    simp only [kMatInv, Matrix.of_apply, Fin.sum_univ_two, finEntryInv_apply]
+    simp only [kMatInv, Fin.sum_univ_two, finEntryInv_apply]
     change (1 : v.adicCompletion F) * kfInv F v (x.2 v) 0 0 + x.2 v * kfInv F v (x.2 v) 1 0 = 0
-    simpa using h
+    exact h
 
 theorem finComponent_kappa_eq {x y : AdeleRing (𝓞 F) F} {v : HeightOneSpectrum (𝓞 F)} (h : x.2 v = y.2 v) :
     finComponent (𝓞 F) F v (glFin (𝓞 F) F (kappa F x)) = finComponent (𝓞 F) F v (glFin (𝓞 F) F (kappa F y)) := by
@@ -505,11 +509,11 @@ theorem bor_fst_arch (x : AdeleRing (𝓞 F) F) (w : InfinitePlace F) :
     ((borelDiagFst (bor F x) : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 w = cc F w (x.1 w) ∧
     ((borelDiagSnd (bor F x) : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 w = cc F w (x.1 w) * (1 + x.1 w * cj F w (x.1 w)) := by
   rw [borelDiagFst_apply_val, borelDiagSnd_apply_val, coe_bor, mul_apply_fst, mul_apply_fst]
-  simp only [Fin.sum_univ_two, kMatInv, Matrix.of_apply]
+  simp only [Fin.sum_univ_two, kMatInv]
   change (0 : w.Completion) * kaInv F w (x.1 w) 0 0 + 1 * kaInv F w (x.1 w) 1 0 = _ ∧
     (1 : w.Completion) * kaInv F w (x.1 w) 0 1 + x.1 w * kaInv F w (x.1 w) 1 1 = _
   unfold kaInv
-  constructor <;> simp [Matrix.smul_apply] <;> ring
+  constructor <;> simp <;> ring
 
 theorem bor_fst_fin (x : AdeleRing (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F)) :
     ((borelDiagFst (bor F x) : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v = kfInv F v (x.2 v) 1 0 ∧

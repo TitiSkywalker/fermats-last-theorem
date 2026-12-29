@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_algEquiv_residue_eq_of_integers_eq
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ theorem solution
       intro hu
       apply hx
       have := hu.map e.symm
-      simpa using this
+      exact this
     rw [← R₂.ker_residue] at hx'
     exact hx'
   have hk₂ : RingHom.ker R₂.residue ≤ RingHom.ker g₁ := by
@@ -47,7 +53,7 @@ theorem solution
       intro hu
       apply hy
       have := hu.map e
-      simpa using this
+      exact this
     rw [← R₁.ker_residue] at hy'
     exact hy'
   let φ : Fbar₁ →+* Fbar₂ := RingHom.liftOfSurjective R₁.residue R₁.residue_surjective ⟨g₂, hk₁⟩

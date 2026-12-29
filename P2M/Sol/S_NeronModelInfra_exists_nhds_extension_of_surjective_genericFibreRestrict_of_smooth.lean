@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_extension_of_pointwise_extension_dense
-import Theorems.Thm_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_opens_extension_of_pointwise_extension_dense
+public import Theorems.Thm_AlgebraicGeometry_Smooth_dense_setOf_exists_section_of_henselianLocalRing_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_nhds_extension_of_surjective_genericFibreRestrict_of_smooth
 
 set_option autoImplicit false
@@ -150,8 +155,8 @@ theorem repack
       pullback.map (U.ι ≫ t) ιK t ιK U.ι (𝟙 _) (𝟙 _) (Category.comp_id _)
         ((Category.comp_id _).trans (Category.id_comp _).symm) := by
     apply pullback.hom_ext
-    · simp only [mUG, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Scheme.homOfLE_ι]
-    · simp only [mUG, pullback.map, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id]
+    · simp only [mUG, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, Scheme.homOfLE_ι]
+    · simp only [mUG, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id]
   apply pullback.hom_ext
   · rw [genericFibreRestrict_coe_comp_fst]
     change pullback.fst (U.ι ≫ t) ιK ≫ e.inv ≫ v = _
@@ -170,7 +175,7 @@ theorem exists_integral_opens
   haveI : IsLocallyNoetherian T := Aux.isLocallyNoetherian_of_locallyOfFiniteType t
   haveI : CompactSpace T := by
     have := QuasiCompact.isCompact_preimage (f := t) Set.univ isOpen_univ isCompact_univ
-    simpa using isCompact_univ_iff.mp (by simpa using this)
+    simpa using isCompact_univ_iff.mp (this)
   haveI : IsNoetherian T := ⟨⟩
   haveI : IsReduced T := AlgebraicGeometry.Smooth.isReduced_of_isReduced_of_isLocallyNoetherian t
   obtain ⟨hdom, -⟩ := AlgebraicGeometry.Smooth.isDiscreteValuationRing_stalk_of_forall_specializes R t η hηs hgen
@@ -193,7 +198,7 @@ theorem exists_integral_opens
     rintro ⟨y, hy, hyη⟩
     have : y = η' := Subtype.ext hyη
     subst this
-    simp only [F, Set.mem_iUnion, Set.mem_setOf_eq] at hy
+    simp only [F, Set.mem_iUnion] at hy
     obtain ⟨C, ⟨-, hC⟩, hC'⟩ := hy
     exact hC hC'
 
@@ -323,7 +328,7 @@ theorem main
           have e2 : (genericFibreRestrict R K f (𝟙 _) gx).1 ≫ pullback.fst f ιK = pullback.fst (𝟙 _) ιK ≫ gx.1 :=
             pullback.lift_fst _ _ _
           rw [← e2, e1]
-          simp only [xK, φK, Category.assoc]
+          simp only [xK, Category.assoc]
       have hk := congrArg (fun φ => φ.base w) key
       simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply] at hk
       rw [hk, fst_base_eq_bot]
@@ -351,5 +356,4 @@ theorem solution
     ∃ (U : T.Opens) (_ : η ∈ U) (g : SchemeHomOver (U.ι ≫ t) f),
       (genericFibreRestrict R K f (U.ι ≫ t) g).1 =
         pullback.map (U.ι ≫ t) (specGenericFibreInclusion R K) t (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
-          (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫ uK.1 := by
-  exact NBHDEXT.main R K f hext t uK η hηs hgen
+          (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫ uK.1 := NBHDEXT.main R K f hext t uK η hηs hgen

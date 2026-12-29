@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Polynomial_DeuringPolynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_separable_deuringPolynomial_map
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ variable {F : Type*} [Field F] (q : ℕ)
 
 theorem coeff_deuringPolynomial_map (n : ℕ) :
     ((deuringPolynomial q).map (Int.castRingHom F)).coeff n = ((((q - 1) / 2).choose n : F)) ^ 2 := by
-  simp [coeff_map, coeff_deuringPolynomial]
+  simp [coeff_deuringPolynomial]
 
 theorem natDegree_deuringPolynomial_map :
     ((deuringPolynomial q).map (Int.castRingHom F)).natDegree = (q - 1) / 2 := by
@@ -109,7 +115,7 @@ noncomputable def deuringOp (k : ℕ) (G : F[X]) : F[X] :=
 theorem derivative_deuringOp (k : ℕ) (G : F[X]) :
     derivative (deuringOp k G) = deuringOp (k + 1) (derivative G) := by
   simp only [deuringOp, derivative_sub, derivative_add, derivative_mul, derivative_pow, derivative_X,
-    derivative_one, derivative_natCast, derivative_sub]
+    derivative_one, derivative_natCast]
   have h4 : derivative (4 : F[X]) = 0 := by simp
   have h2 : derivative (2 : F[X]) = 0 := by simp
   rw [h4, h2]
@@ -170,7 +176,7 @@ theorem deuringOp_zero_deuringPolynomial_map [Fact q.Prime] [CharP F q] (hq2 : q
 theorem deuringOp_iterate_derivative [Fact q.Prime] [CharP F q] (hq2 : q ≠ 2) (k : ℕ) :
     deuringOp k (derivative^[k] ((deuringPolynomial q).map (Int.castRingHom F))) = 0 := by
   induction k with
-  | zero => simpa using deuringOp_zero_deuringPolynomial_map q (F := F) hq2
+  | zero => exact deuringOp_zero_deuringPolynomial_map q (F := F) hq2
   | succ k ih => rw [Function.iterate_succ_apply', ← derivative_deuringOp, ih, map_zero]
 
 theorem not_isRoot_derivative_deuringPolynomial_map [Fact q.Prime] [CharP F q] (hq2 : q ≠ 2) {t : F}
@@ -209,8 +215,8 @@ theorem not_isRoot_derivative_deuringPolynomial_map [Fact q.Prime] [CharP F q] (
   have hall : ∀ k, (derivative^[k] H).eval t = 0 := by
     intro k
     induction k using Nat.twoStepInduction with
-    | zero => simpa using ht.eq_zero
-    | one => simpa using ht'.eq_zero
+    | zero => exact ht.eq_zero
+    | one => exact ht'.eq_zero
     | more k hk hk1 => exact step k hk hk1
   have hm := hall ((q - 1) / 2)
   rw [hH, iterate_derivative_deuringPolynomial_map, eval_C, CharP.cast_eq_zero_iff F q,

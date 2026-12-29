@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluY_mem_and_residue_veluY_eq_of_forall_fst_ne_residue
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem injOn_coordsOrZero_nsmul (Q : W.toAffine.Point) (n : ℕ)
   have hl0 : l • Q ≠ 0 := nsmul_ne_zero_of_lt_addOrderOf (by omega) (by rw [hQ]; omega)
   obtain ⟨x, y, h, hjQ⟩ := exists_eq_some_of_ne_zero hj0
   obtain ⟨x', y', h', hlQ⟩ := exists_eq_some_of_ne_zero hl0
-  simp only [hjQ, hlQ, Affine.Point.coordsOrZero_some, Prod.mk.injEq] at hjl
+  simp only [hjQ, hlQ, Affine.Point.coordsOrZero_some] at hjl
   obtain ⟨rfl, rfl⟩ := hjl
   have heq : j • Q = l • Q := by rw [hjQ, hlQ]
   rw [nsmul_eq_nsmul_iff_modEq, hQ] at heq
@@ -144,16 +150,16 @@ theorem main {E : WeierstrassCurve A} (hΔ : (E.map (residue A)).Δ ≠ 0) {n : 
     have htL : (tA : L) = EL.veluT xj yj := by
       rw [veluT_eq]
       show ((6 * xA ^ 2 + E.b₂ * xA + E.b₄ : A) : L) = _
-      simp only [EL, map_b₂, map_b₄]
+      simp only [EL, map_b₂]
       push_cast
       rfl
     have hgyL : (gyA : L) = EL.veluGy xj yj := by
-      simp only [EL, veluGy, map_a₁, map_a₃]
+      simp only [EL, map_a₁, map_a₃]
       show (((-(2 * yA + E.a₁ * xA + E.a₃)) : A) : L) = _
       push_cast
       rfl
     have hgxL : (gxA : L) = EL.veluGx xj yj := by
-      simp only [EL, veluGx, map_a₁, map_a₂, map_a₄]
+      simp only [veluGx, map_a₁, map_a₂, map_a₄]
       show (((3 * xA ^ 2 + 2 * E.a₂ * xA + E.a₄ - E.a₁ * yA) : A) : L) = _
       push_cast
       rfl
@@ -186,7 +192,7 @@ theorem main {E : WeierstrassCurve A} (hΔ : (E.map (residue A)).Δ ≠ 0) {n : 
       rfl
     · have hxx : residue A xx = xb := rfl
       have hyy : residue A yy = yb := rfl
-      simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, hures, htres, hires, hgxres, hgyres,
+      simp only [map_add, map_mul, map_pow, map_ofNat, hures, htres, hires, hgxres, hgyres,
         ha₁res, ha₃res, hdAres, hxx, hyy]
       simp only [gb, div_eq_mul_inv, inv_pow]
       rfl

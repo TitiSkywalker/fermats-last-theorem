@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem entries_of_commute_unip (M : Matrix (Fin 2) (Fin 2) R)
   have e01 := congrFun (congrFun h₁ 0) 1
   have f11 := congrFun (congrFun h₂ 1) 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, one_mul, mul_one, mul_zero,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul, mul_one, mul_zero,
     add_zero, zero_add] at e00 e01 f11
 
   have hc : M 1 0 = 0 := by linear_combination e00
@@ -50,10 +56,8 @@ theorem exists_eq_scalar_of_commute_unip (ε : GL (Fin 2) R)
     (h₁ : (unipUpper : GL (Fin 2) R) * ε = ε * unipUpper)
     (h₂ : (unipLower : GL (Fin 2) R) * ε = ε * unipLower) :
     ∃ d : Rˣ, ε = Matrix.GeneralLinearGroup.scalar (Fin 2) d := by
-  have h₁' : !![(1 : R), 1; 0, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 1; 0, 1] := by
-    simpa using congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₁
-  have h₂' : !![(1 : R), 0; 1, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 0; 1, 1] := by
-    simpa using congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₂
+  have h₁' : !![(1 : R), 1; 0, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 1; 0, 1] := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₁
+  have h₂' : !![(1 : R), 0; 1, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 0; 1, 1] := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₂
   obtain ⟨hc, hb, hd⟩ := entries_of_commute_unip (ε : Matrix (Fin 2) (Fin 2) R) h₁' h₂'
 
   have hinv : (ε : Matrix (Fin 2) (Fin 2) R) 0 0 * (ε⁻¹ : GL (Fin 2) R) 0 0 = 1 := by
@@ -66,9 +70,9 @@ theorem exists_eq_scalar_of_commute_unip (ε : GL (Fin 2) R)
   change (ε : Matrix (Fin 2) (Fin 2) R) i j = Matrix.scalar (Fin 2) ((ε : Matrix (Fin 2) (Fin 2) R) 0 0) i j
   fin_cases i <;> fin_cases j
   · simp
-  · simpa using hb
-  · simpa using hc
-  · simpa using hd
+  · exact hb
+  · exact hc
+  · exact hd
 
 end LinearAlgebra
 
@@ -159,7 +163,7 @@ theorem isClosed_twistedCentralizer [T2Space A] (δ : GL (Fin 2) (L ⊗[K] A)) :
   have hset : (AutomorphicForm.twistedCentralizer K L A σ δ : Set (GL (Fin 2) (L ⊗[K] A))) =
       (fun t => t * δ * (AutomorphicForm.sigmaGL K L A σ t)⁻¹) ⁻¹' {δ} := by
     ext t
-    simp [AutomorphicForm.mem_sigmaCentralizer_iff]
+    simp
   rw [hset]
   refine IsClosed.preimage ?_ isClosed_singleton
   exact (continuous_id.mul continuous_const).mul ((continuous_sigmaGL K L σ A).comp continuous_id).inv
@@ -209,7 +213,7 @@ theorem toTensorGL_mem_conj_twistedCentralizer [T2Space A]
     · rw [Measure.map_apply_of_aemeasurable hm hS.measurableSet.compl]
       have hemp : cj ⁻¹' Sᶜ = ∅ := by
         ext t
-        simp only [Set.mem_preimage, Set.mem_compl_iff, hS_def, hcj_def, Set.mem_empty_iff_false, iff_false,
+        simp only [Set.mem_preimage, Set.mem_compl_iff, hS_def, Set.mem_empty_iff_false, iff_false,
           not_not, SetLike.mem_coe]
         have : y * (y⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * y) * y⁻¹ = t := by group
         rw [this]
@@ -413,7 +417,7 @@ theorem sigmaGL_conj_conj (g : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
 theorem normString_conj (δ : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
     normString ℝ ℂ ℝ Complex.conjAe δ = δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
   rw [AutomorphicForm.normString, Complex.finrank_real_complex]
-  simp [List.range_succ]
+  simp
 
 def ρ : ℂ ⊗[ℝ] ℝ ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)

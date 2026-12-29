@@ -1,33 +1,33 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchEpsilon
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
-import Theorems.Thm_LanglandsTunnell_Converse_integral_dualConfig_minor_eq_two_pi_mul_integral_iwasawa_of_weightZero
-import Theorems.Thm_LanglandsTunnell_Converse_dualTorusPair_iwasawa_eq_const_mul_integral_torusTriple_minor_of_re_gt
-import Theorems.Thm_LanglandsTunnell_Converse_integrable_dualConfig_iwasawaIntegrand_minor
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_setIntegral_dualConfig_of_weightOne_of_minorSection_gaussian3
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_minor_of_mulConvGaussian_sheets
-import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archDatumR_W_diagOne_neg_eq_of_weightZero
-import Theorems.Thm_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_dual_and_archRootNumber_three_real
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Algebra.GroupWithZero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
+public import Theorems.Thm_LanglandsTunnell_Converse_integral_dualConfig_minor_eq_two_pi_mul_integral_iwasawa_of_weightZero
+public import Theorems.Thm_LanglandsTunnell_Converse_dualTorusPair_iwasawa_eq_const_mul_integral_torusTriple_minor_of_re_gt
+public import Theorems.Thm_LanglandsTunnell_Converse_integrable_dualConfig_iwasawaIntegrand_minor
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_setIntegral_dualConfig_of_weightOne_of_minorSection_gaussian3
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_minor_of_mulConvGaussian_sheets
+public import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archDatumR_W_diagOne_neg_eq_of_weightZero
+public import Theorems.Thm_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_dual_and_archRootNumber_three_real
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Topology.Algebra.GroupWithZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_dualTorusPair_eq_archRootNumber_mul_explicit_mul_gammaFactor_of_weightOne_of_minorSection_gaussian3_of_profile
 attribute [-simp] AutomorphicForm.iotaZsqrtdNegTwo_apply AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U
 
@@ -50,7 +50,7 @@ theorem quasiChar_neg (u : ℂ) (a : ZMod 2) (y : ℝ) :
   rw [abs_neg, Left.sign_neg]
   rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a with rfl | rfl
   · simp
-  · simp only [show (1 : ZMod 2) ≠ 0 from by decide, if_false, show (1 : ZMod 2).val = 1 from rfl, pow_one]
+  · simp only [show (1 : ZMod 2) ≠ 0 from by decide, if_false, show (1 : ZMod 2).val = 1 from rfl]
     push_cast; ring
 
 theorem zmod2_cases (b : ZMod 2) : b = 0 ∨ b = 1 := by
@@ -215,7 +215,7 @@ theorem dquadA {P₂ : RealArchParam} (D : ArchDatumR P₂) (u₁ u₂ : ℂ) (c
   subst ha ha₀ hsP
   have hτ : 0 < t * p / q := div_pos (mul_pos ht hp) hq
   simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, zero_mul, mul_zero, add_zero, zero_add, neg_zero, neg_div, div_neg,
-    abs_neg, neg_sq, Ws23K7pt.quasiChar_neg, Complex.ofReal_neg]
+    abs_neg, neg_sq, Ws23K7pt.quasiChar_neg]
   simp only [Ws23K7pt.quasiChar_pos _ _ ht, Ws23K7pt.quasiChar_pos _ _ hq, Complex.cpow_zero, abs_of_pos ht, abs_of_pos hq,
     one_mul, mul_one]
   rw [hDpar _ hτ, hρ _ hτ]
@@ -239,14 +239,14 @@ theorem dquadA {P₂ : RealArchParam} (D : ArchDatumR P₂) (u₁ u₂ : ℂ) (c
     rw [show ((u₀ + cP + P₂.centralExponent - 2 * s - 1) : ℂ) = (u₀ + cP + P₂.centralExponent - 2 * s - 2) + 1 by ring, Complex.cpow_add _ _ hq0, Complex.cpow_one]
   rw [eT, eP, eQ]
   rcases Ws23K7pt.zmod2_cases c with rfl | rfl
-  · simp only [show ((0 : ZMod 2) + 1 + 1).val = 0 from rfl, show ((0 : ZMod 2) + 1).val = 1 from rfl,
+  · simp only [show ((0 : ZMod 2) + 1).val = 1 from rfl,
       show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, if_true, if_false] at hW ⊢
     have hWt : W t = (t : ℂ) * Gs - ((-1 : ℂ)) * W (-t) := by linear_combination hW
     rw [hWt]
     push_cast
     field_simp
     ring
-  · simp only [show ((1 : ZMod 2) + 1 + 1).val = 1 from rfl, show ((1 : ZMod 2) + 1).val = 0 from rfl,
+  · simp only [show ((1 : ZMod 2) + 1).val = 0 from rfl,
       show (1 : ZMod 2).val = 1 from rfl, show (0 : ZMod 2).val = 0 from rfl, pow_zero, pow_one, if_true, if_false] at hW ⊢
     have hWt : W t = (t : ℂ) * Gs - ((1 : ℂ)) * W (-t) := by linear_combination hW
     rw [hWt]
@@ -302,9 +302,9 @@ theorem dquadB {P₂ : RealArchParam} (D : ArchDatumR P₂) (u₁ u₂ : ℂ) (c
   subst ha ha₀ hsP
   have hτ : 0 < t * p / q := div_pos (mul_pos ht hp) hq
   simp only [neg_mul, mul_neg, neg_neg, one_mul, mul_one, one_pow, zero_mul, mul_zero, add_zero, zero_add, neg_zero, neg_div, div_neg,
-    abs_neg, neg_sq, Ws23K7pt.quasiChar_neg, Complex.ofReal_neg]
+    abs_neg, neg_sq, Ws23K7pt.quasiChar_neg]
   simp only [Ws23K7pt.quasiChar_pos _ _ ht, Ws23K7pt.quasiChar_pos _ _ hq, Complex.cpow_zero, abs_of_pos ht, abs_of_pos hq,
-    one_mul, mul_one]
+    mul_one]
   rw [hDpar _ hτ, hρ _ hτ]
   obtain ⟨Gq, hGq⟩ : ∃ Gq : ℂ, ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (u₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
@@ -328,14 +328,14 @@ theorem dquadB {P₂ : RealArchParam} (D : ArchDatumR P₂) (u₁ u₂ : ℂ) (c
     rw [show ((u₀ + cP + P₂.centralExponent - 2 * s - 1) : ℂ) = (u₀ + cP + P₂.centralExponent - 2 * s - 2) + 1 by ring, Complex.cpow_add _ _ hq0, Complex.cpow_one]
   rw [eT, eP, eQ]
   rcases Ws23K7pt.zmod2_cases c with rfl | rfl
-  · simp only [show ((0 : ZMod 2) + 1 + 1).val = 0 from rfl, show ((0 : ZMod 2) + 1).val = 1 from rfl,
+  · simp only [show ((0 : ZMod 2) + 1).val = 1 from rfl,
       show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, if_true, if_false] at hW ⊢
     have hWt : W t = (t : ℂ) * Gs - ((1 : ℂ)) * W (-t) := by linear_combination hW
     rw [hWt]
     push_cast
     field_simp
     ring
-  · simp only [show ((1 : ZMod 2) + 1 + 1).val = 1 from rfl, show ((1 : ZMod 2) + 1).val = 0 from rfl,
+  · simp only [show ((1 : ZMod 2) + 1).val = 0 from rfl,
       show (1 : ZMod 2).val = 1 from rfl, show (0 : ZMod 2).val = 0 from rfl, pow_zero, pow_one, if_true, if_false] at hW ⊢
     have hWt : W t = (t : ℂ) * Gs - ((-1 : ℂ)) * W (-t) := by linear_combination hW
     rw [hWt]
@@ -672,20 +672,20 @@ theorem dcore {P₂ : RealArchParam} (D : ArchDatumR P₂) (u₁ u₂ : ℂ) (c 
   rw [LanglandsTunnell.integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div π₁ π₂ u₁ u₂ (s - 1 / 2 - cP - P₂.centralExponent) (u₀ - P₂.centralExponent - 1) (u₀ + cP + P₂.centralExponent - 2 * s - 2)
     hbal ?p1 ?p2 ?p3 ?p4 ?p5 ?p6]
   case p1 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p2 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p3 =>
     simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p4 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re]; linarith
   case p5 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
   case p6 =>
-    simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith
   have hΓ : Complex.Gammaℝ (2 * s - cP - P₂.centralExponent + 1 + 1) ≠ 0 := by
     apply Complex.Gammaℝ_ne_zero_of_re_pos
-    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+    simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
     linarith
   exact dgamma_close π₁ π₂ u₁ u₂ u₀ cP P₂.centralExponent s ρ c f₁ f₂ a₀ k hf₁ hf₂ ha₀ hcP hcE hΓ
 
@@ -770,15 +770,15 @@ theorem continuous_diagOneGL :
     rw [this]
     refine Continuous.matrix_diagonal (continuous_pi fun i => ?_)
     fin_cases i
-    · simpa using Units.continuous_val
+    · exact Units.continuous_val
     · simpa using continuous_const
   · have : (fun u : ℝˣ => (((NumberField.AdelicLevel.diagOne u : GL (Fin 2) ℝ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) =
         (fun u : ℝˣ => Matrix.diagonal ![((u⁻¹ : ℝˣ) : ℝ), 1]) := rfl
     rw [this]
     refine Continuous.matrix_diagonal (continuous_pi fun i => ?_)
     fin_cases i
-    · simpa using (Units.continuous_coe_inv : Continuous (fun u : ℝˣ => ((u⁻¹ : ℝˣ) : ℝ)))
-    · simpa using continuous_const
+    · exact (Units.continuous_coe_inv : Continuous (fun u : ℝˣ => ((u⁻¹ : ℝˣ) : ℝ)))
+    · exact continuous_const
 
 theorem continuousOn_Wr (WA : GL (Fin 2) ℝ → ℂ) (hWAc : Continuous WA) (Wr : ℝ → ℂ)
     (hWAt : ∀ t : ℝˣ, WA (NumberField.AdelicLevel.diagOne t) = Wr (t : ℝ)) :
@@ -836,8 +836,7 @@ theorem signShift_sum_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) (p : ZMod 2
   rcases zmod2_cases' e₁ with rfl | rfl <;> rcases zmod2_cases' e₂ with rfl | rfl <;> rcases zmod2_cases' p with rfl | rfl <;>
     first
     | exact absurd rfl h
-    | (simp only [show (0 : ZMod 2) + 0 = 0 from rfl, show (0 : ZMod 2) + 1 = 1 from rfl, show (1 : ZMod 2) + 0 = 1 from rfl,
-        show (1 : ZMod 2) + 1 = 0 from rfl, signShift_zero, signShift_one]; norm_num)
+    | (simp only [show (0 : ZMod 2) + 0 = 0 from rfl, show (0 : ZMod 2) + 1 = 1 from rfl, show (1 : ZMod 2) + 1 = 0 from rfl, signShift_zero, signShift_one]; norm_num)
 
 end Ws23K7kit3
 
@@ -1049,7 +1048,7 @@ theorem solution
       have c₁ := (abs_le.1 (Complex.abs_re_le_norm P.centralExponent)).2
       have c₂ := (abs_le.1 (Complex.abs_re_le_norm P₂.centralExponent)).2
       have n₁ := norm_nonneg P.centralExponent; have n₂ := norm_nonneg P₂.centralExponent
-      simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+      simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
       linarith
     have hL := (Ws23K7dlink.dual_link D hDW0 (fun t : ℝ => Wr par₀ default t) ((a : ℚ) : ℝ) ha' (uR w₀ h₀) P.centralExponent (aR w₀ h₀)
       P.centralSign (kw par₀ default) s hw (hR s hsr).1).trans (hcore s hs₂)
@@ -1058,7 +1057,7 @@ theorem solution
     simp only [Complex.ofReal_div, Complex.ofReal_neg] at hL ⊢
     rw [hL, hkw, ← hinj.1, ← hinj.2.1, ← hinj.2.2.1, ← hinj.2.2.2, he₁, he₂, ha₀]
     simp only [Ws23K7core.zmod2_cc, Ws23K7core.zmod2_c1c, Ws23K7core.zmod2_cc1, Ws23K7core.zmod2_c1c1, signEpsilon_zero, signEpsilon_one,
-      zpow_one, ZMod.val_one, pow_one]
+      zpow_one, ZMod.val_one]
     ring_nf
     simp [Complex.I_sq]
   ·
@@ -1077,7 +1076,7 @@ theorem solution
       have c₁ := (abs_le.1 (Complex.abs_re_le_norm P.centralExponent)).2
       have c₂ := (abs_le.1 (Complex.abs_re_le_norm P₂.centralExponent)).2
       have n₁ := norm_nonneg P.centralExponent; have n₂ := norm_nonneg P₂.centralExponent
-      simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+      simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
       linarith
     have hL := (Ws23K7dlink.dual_link D hDW0 (fun t : ℝ => Wr par₀ default t) ((a : ℚ) : ℝ) ha' (uR w₀ h₀) P.centralExponent (aR w₀ h₀)
       P.centralSign (kw par₀ default) s hw (hR s hsr).1).trans (hcore s hs₂)
@@ -1086,6 +1085,6 @@ theorem solution
     simp only [Complex.ofReal_div, Complex.ofReal_neg] at hL ⊢
     rw [hL, hkw, ← hinj.1, ← hinj.2.1, ← hinj.2.2.1, ← hinj.2.2.2, he₁, he₂, ha₀]
     simp only [Ws23K7core.zmod2_cc, Ws23K7core.zmod2_c1c, Ws23K7core.zmod2_cc1, Ws23K7core.zmod2_c1c1, signEpsilon_zero, signEpsilon_one,
-      zpow_one, ZMod.val_one, pow_one]
+      zpow_one, ZMod.val_one]
     ring_nf
-    simp [Complex.I_sq]
+    simp

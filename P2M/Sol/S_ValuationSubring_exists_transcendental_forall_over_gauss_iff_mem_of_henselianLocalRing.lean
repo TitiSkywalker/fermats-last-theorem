@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
-import Theorems.Thm_Ideal_exists_isMaximal_forall_mem_minimalPrimes_le_imp_eq_of_finiteType
-import Theorems.Thm_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem
-import Theorems.Thm_HenselianLocalRing_exists_ideal_moduleFinite_quotient_of_forall_isPrime_imp_eq_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_over_gauss_iff_exists_forall_mem_iff_of_mul_pow_isUnit_of_forall_mem_localization
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_forall_mem_localization_chartAlg_and_mul_pow_jChartFin_isUnit_of_branchData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_or_isMaximal_of_mem_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
+public import Theorems.Thm_Ideal_exists_isMaximal_forall_mem_minimalPrimes_le_imp_eq_of_finiteType
+public import Theorems.Thm_IsIntegrallyClosed_exists_not_mem_and_mul_mem_span_singleton_of_forall_mem_minimalPrimes_not_mem
+public import Theorems.Thm_HenselianLocalRing_exists_ideal_moduleFinite_quotient_of_forall_isPrime_imp_eq_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_over_gauss_iff_exists_forall_mem_iff_of_mul_pow_isUnit_of_forall_mem_localization
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_forall_mem_localization_chartAlg_and_mul_pow_jChartFin_isUnit_of_branchData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_transcendental_forall_over_gauss_iff_mem_of_henselianLocalRing
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing
 attribute [-instance] TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
@@ -193,7 +196,7 @@ theorem isIntegral_polynomialToChartFin [Fact (f ≠ 0)] :
       B.val.toRingHom.comp g := by
     ext q
     · simp [g, fB, polynomialToChartFin]
-    · simp [g, fB, polynomialToChartFin, jChartFin]
+    · simp [g, fB, polynomialToChartFin]
   rw [hcomp, ← eval₂_map, hP'map]
   change eval₂ (algebraMap ↥B F) (x : F) p = 0
   exact hpx
@@ -370,7 +373,7 @@ theorem solution
     intro a b hab
     apply hRF
     have := congrArg (fun x : ↥(chartAlgFin R F f) => (x : F)) hab
-    simpa using this
+    exact this
 
   obtain ⟨hFT, -⟩ := AlgebraicCurve.TwoChartIntegralModel.finiteType_chartAlgFin_and_chartAlgInf R K₀ F f htf hFD hsep
   haveI := hFT
@@ -474,7 +477,7 @@ theorem solution
       (chartAlgFin R F f) := by
     have hcoe : ((Polynomial.aeval (jChartFin R F f) P : ↥(chartAlgFin R F f)) : F) = Polynomial.aeval f P := by
       have := Polynomial.aeval_algHom_apply (chartAlgFin R F f).val (jChartFin R F f) P
-      simpa using this.symm
+      exact this.symm
     have hPS : Polynomial.aeval f P ∈ chartAlgFin R F f := hcoe ▸ (Polynomial.aeval (jChartFin R F f) P).2
     refine ⟨hPS, fun i => ⟨𝔮 i, 𝔪 i, h𝔮min i, h𝔮nm i, h𝔮loc i, h𝔪max i, h𝔮𝔪 i, ?_, honly i⟩⟩
     have heq : (⟨Polynomial.aeval f P, hPS⟩ : ↥(chartAlgFin R F f)) = Polynomial.aeval (jChartFin R F f) P :=
@@ -548,7 +551,7 @@ theorem solution
     intro a b hab
     apply hRF
     have := congrArg (fun x : ↥(chartAlgFin R F f₁) => (x : F)) hab
-    simpa using this
+    exact this
   have hisolAll : ∀ i (Q : Ideal ↥(chartAlgFin R F f₁)), Q.IsPrime → jChartFin R F f₁ ∈ Q →
       algebraMap R ↥(chartAlgFin R F f₁) ϖ ∈ Q → Q ≤ 𝔪₁ i → Q = 𝔪₁ i := by
     intro i Q hQ hfQ hϖQ hle
@@ -583,7 +586,7 @@ theorem solution
       (fun i => (hIall i).2.2.2.1) (fun i => (hIall i).2.2.2.2) hisolAll
   have h3' : ∀ i, ∃ b c : ↥(chartAlgFin R F f₁), b ∉ 𝔪₁ i ∧ c ∉ 𝔪₁ i ∧
       g * ((fun _ : ↥V => jChartFin R F f₁) i : F) ^ n * (c : F) = (b : F) := by
-    intro i; simpa using h3 i
+    intro i; exact h3 i
   obtain ⟨htg, hiff⟩ :=
     AlgebraicCurve.TwoChartIntegralModel.forall_over_gauss_iff_exists_forall_mem_iff_of_mul_pow_isUnit_of_forall_mem_localization
       R ϖ hϖ K₀ F f₁ htf₁ hFD₁ hsep₁ 𝔮₁ h𝔮₁min 𝔪₁ h𝔪₁max h𝔮𝔪₁ honly₁ (fun _ => jChartFin R F f₁) hf𝔪₁ hf𝔮₁ I

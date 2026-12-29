@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
-import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Theorems.Thm_Representation_span_range_eq_top_of_span_range_eq_top_of_trace_eq
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
+public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
+public import Theorems.Thm_Representation_span_range_eq_top_of_span_range_eq_top_of_trace_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_exists_surjective_steinberg_toSubmodule_eq_zero_iff_smul_constFun_of_charpoly_ind_eq_X_sub_one_sq_mul
 
 set_option autoImplicit false
@@ -417,7 +421,7 @@ theorem charpoly_lmapDomain_of_transitive [Nonempty S] (g : G)
     induction m with
     | zero =>
       ext x
-      simp [f, Finsupp.lmapDomain_apply]
+      simp [Finsupp.lmapDomain_apply]
     | succ m ih =>
       rw [pow_succ, ih]
       apply LinearMap.ext
@@ -456,7 +460,7 @@ theorem charpoly_lmapDomain_of_transitive [Nonempty S] (g : G)
     have h1 : ∀ i : ℕ, (f ^ i) (Finsupp.single x 1) = Finsupp.single (g ^ i • x) 1 := by
       intro i
       rw [hfpow, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
-    simp only [h1, Finsupp.smul_single, smul_eq_mul, mul_one] at h0
+    simp only [h1, Finsupp.smul_single, mul_one] at h0
     have h2 := congrArg (fun l : S →₀ k => l (g ^ (minpoly k f).natDegree • x)) h0
     simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, Finsupp.coe_finsetSum,
       Finset.sum_apply, Finsupp.coe_zero, Pi.zero_apply] at h2
@@ -544,12 +548,12 @@ theorem eq_infty_or_eq_aff (pt : ProjLine q) : pt = infty q ∨ ∃ x, pt = aff 
 theorem unipotent_smul_aff (t x : ZMod q) : unipotent q t • aff q x = aff q (x + t) := by
   rw [aff, aff, smul_mk]
   congr 1
-  ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, mul_comm]
+  ext i; fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two, mul_comm]
 
 theorem unipotent_smul_infty (t : ZMod q) : unipotent q t • infty q = infty q := by
   rw [infty, smul_mk]
   congr 1
-  ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  ext i; fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 noncomputable def chart : Unit ⊕ ZMod q ≃ ProjLine q :=
   Equiv.ofBijective (Sum.elim (fun _ => infty q) (aff q)) (by
@@ -608,8 +612,7 @@ theorem charpoly_ind_unipotent_one :
         LinearMap.prodMap_apply, LinearMap.id_apply, map_zero, LinearEquiv.coe_coe]
       have h1 : E.symm (Finsupp.single a c, 0) = Finsupp.single (infty q) c := by
         rw [LinearEquiv.symm_apply_eq]
-        simp [E, Finsupp.domLCongr_apply, Finsupp.sumFinsuppLEquivProdFinsupp,
-          Finsupp.equivMapDomain_single]
+        simp [E, Finsupp.domLCongr_apply, Finsupp.equivMapDomain_single]
       rw [h1, Representation.ofMulActionFinsupp_single,
         unipotent_smul_infty, ← h1, LinearEquiv.apply_symm_apply]
     · apply Finsupp.lhom_ext
@@ -620,8 +623,7 @@ theorem charpoly_ind_unipotent_one :
       have h1 : ∀ y : ZMod q, E.symm (0, Finsupp.single y c) = Finsupp.single (aff q y) c := by
         intro y
         rw [LinearEquiv.symm_apply_eq]
-        simp [E, Finsupp.domLCongr_apply, Finsupp.sumFinsuppLEquivProdFinsupp,
-          Finsupp.equivMapDomain_single]
+        simp [E, Finsupp.domLCongr_apply, Finsupp.equivMapDomain_single]
       rw [h1, Representation.ofMulActionFinsupp_single,
         unipotent_smul_aff, ← h1, LinearEquiv.apply_symm_apply]
   rw [← LinearEquiv.charpoly_conj E, hconj, LinearMap.charpoly_prodMap,
@@ -666,12 +668,12 @@ theorem exists_singer : ∃ g₀ : GL2 q, ∀ x y : ProjLine q, ∃ n : ℕ, g�
 
 theorem unipotent_add (s t : ZMod q) : unipotent q s * unipotent q t = unipotent q (s + t) := by
   apply Units.ext
-  simp only [Units.val_mul, unipotent_val]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  simp only [Units.val_mul]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
   apply Units.ext
-  simp only [unipotent_val, Units.val_one]
+  simp only [Units.val_one]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_one_pow (n : ℕ) : unipotent q 1 ^ n = unipotent q n := by
@@ -708,7 +710,7 @@ theorem coeffSum_ind (g : GL2 q) (v : ProjLine q →₀ k) :
 theorem coeffSum_surjective : Function.Surjective (coeffSum q k) := by
   intro c
   refine ⟨Finsupp.single (infty q) c, ?_⟩
-  simp [coeffSum, Finsupp.linearCombination_single]
+  simp [coeffSum]
 
 theorem constFun_ne_zero : constFun q k ≠ 0 := by
   intro h
@@ -764,12 +766,12 @@ theorem solution
   have hfixV : ∀ v : V, ρ (unipotent q 1) v = v → v = 0 := by
     have h1 := hρ (unipotent q 1)
     rw [charpoly_ind_unipotent_one, pow_two, mul_assoc] at h1
-    have h2 := mul_left_cancel₀ (X_sub_C_ne_zero (1 : κ)) (by simpa using h1)
+    have h2 := mul_left_cancel₀ (X_sub_C_ne_zero (1 : κ)) (h1)
 
     have h3 : (ρ (unipotent q 1)).charpoly = ∑ i ∈ Finset.range q, X ^ i := by
       have h4 : (X - 1 : κ[X]) * (ρ (unipotent q 1)).charpoly = (X - 1) * ∑ i ∈ Finset.range q, X ^ i := by
         rw [← h2, mul_comm, geom_sum_mul]
-      exact mul_left_cancel₀ (by simpa using X_sub_C_ne_zero (1 : κ)) h4
+      exact mul_left_cancel₀ (X_sub_C_ne_zero (1 : κ)) h4
     have h5 : ¬ Module.End.HasEigenvalue (ρ (unipotent q 1)) 1 := by
       rw [Module.End.hasEigenvalue_iff_isRoot_charpoly, h3, IsRoot.def, eval_finsetSum]
       simp only [eval_pow, eval_X, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul,

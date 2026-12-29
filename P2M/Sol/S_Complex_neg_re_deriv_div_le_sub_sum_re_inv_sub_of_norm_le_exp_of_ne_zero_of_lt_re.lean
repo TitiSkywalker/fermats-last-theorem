@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_neg_re_deriv_div_le_sub_sum_re_inv_sub_of_norm_le_exp_of_ne_zero_of_lt_re
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ lemma norm_logDeriv_le (g : ℂ → ℂ) (s₀ : ℂ) (ρ M : ℝ) (hρ : 0 < ρ
   have hmemB : ∀ w ∈ ball (0 : ℂ) ρ, s₀ + w ∈ B := by
     intro w hw
     rw [mem_ball_zero_iff] at hw
-    simpa [hB, mem_ball, dist_eq_norm] using hw
+    simpa [hB, dist_eq_norm] using hw
   have hHd : ∀ w ∈ ball (0 : ℂ) ρ, HasDerivAt H (L (s₀ + w)) w := by
     intro w hw
     exact HasDerivAt.comp_const_add s₀ w (hhd _ (hmemB w hw))
@@ -79,7 +85,7 @@ lemma norm_logDeriv_le (g : ℂ → ℂ) (s₀ : ℂ) (ρ M : ℝ) (hρ : 0 < ρ
   have hHre : Set.MapsTo H (ball 0 ρ) {z | z.re ≤ M + 1} := by
     intro w hw
     have := hre _ (hmemB w hw)
-    simp only [Set.mem_setOf_eq, hH]
+    simp only [Set.mem_setOf_eq]
     linarith
   have hBC : ∀ w ∈ sphere (0 : ℂ) (ρ / 2), ‖H w‖ ≤ 2 * (M + 1) := by
     intro w hw
@@ -157,7 +163,7 @@ theorem main (f : ℂ → ℂ) (s₀ : ℂ) (r M : ℝ) (hr : 0 < r)
       rw [← hnD u, zpow_natCast]
     · intro u hu
       rw [Function.mem_mulSupport] at hu
-      simp only [hS, Set.Finite.coe_toFinset, Function.mem_support]
+      simp only [hS, Set.Finite.coe_toFinset]
       intro h0
       apply hu
       rw [h0, zpow_zero]
@@ -199,7 +205,7 @@ theorem main (f : ℂ → ℂ) (s₀ : ℂ) (r M : ℝ) (hr : 0 < r)
       have : ((∏ᶠ u, (· - u) ^ D u : ℂ → ℂ) • g₀) = fun s => P s * g₀ s := by
         rw [hPeq]
         funext s
-        simp [smul_eq_mul]
+        simp
       rw [← this]
       exact hfg₀
     have h2 := (hfU x hx).meromorphicAt.eventuallyEq_nhdsNE_of_eventuallyEq_codiscreteWithin_preperfect
@@ -251,7 +257,7 @@ theorem main (f : ℂ → ℂ) (s₀ : ℂ) (r M : ℝ) (hr : 0 < r)
       have := mem_sphere.mp hs
       rwa [dist_eq_norm] at this
     have hsU : s ∉ U := by
-      simp only [hU, mem_closedBall, dist_eq_norm, hsr, not_le]
+      simp only [hU, mem_closedBall, dist_eq_norm, hsr]
       linarith
     have hsS : s ∉ S := fun h => hsU ((hmemS s).mp h).1
     have hPle : ‖P s₀‖ ≤ ‖P s‖ := by
@@ -326,7 +332,7 @@ theorem main (f : ℂ → ℂ) (s₀ : ℂ) (r M : ℝ) (hr : 0 < r)
     congr 1
     apply Finset.sum_congr rfl
     intro u _
-    simp [Complex.mul_re]
+    simp
 
   have hnn : ∀ u ∈ S, 0 ≤ ((s₀ - u)⁻¹).re := by
     intro u hu

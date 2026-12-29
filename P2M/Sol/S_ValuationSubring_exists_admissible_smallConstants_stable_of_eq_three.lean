@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import Theorems.Thm_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_admissible_smallConstants_stable_of_eq_three
 
 set_option autoImplicit false
@@ -376,11 +380,11 @@ theorem solution
     have hwz' : wR * zR = 1 := by
       apply Subtype.ext; apply Subtype.ext
       have := congrArg (fun t : ↥L => (t : AlgebraicClosure ℚ)) hwz
-      simpa using this
+      exact this
     refine ⟨m, wR, IsUnit.of_mul_eq_one zR hwz', ?_⟩
     apply Subtype.ext; apply Subtype.ext
     have := congrArg (fun t : ↥L => (t : AlgebraicClosure ℚ)) haw
-    simpa using this
+    exact this
 
   have hqunitA : ¬ IsUnit (⟨((q : ℕ) : AlgebraicClosure ℚ), hqA⟩ : ↥A) := by
     intro h
@@ -391,7 +395,7 @@ theorem solution
     apply Subtype.ext; apply Subtype.ext
     have := congrArg (fun t : ↥L => (t : AlgebraicClosure ℚ)) hpow
     rw [hqL] at this
-    simpa using this
+    exact this
   have hϖRu : ¬ IsUnit ϖR := by
     intro hunit
     have h1 : IsUnit (ϖR ^ n) := hunit.pow n

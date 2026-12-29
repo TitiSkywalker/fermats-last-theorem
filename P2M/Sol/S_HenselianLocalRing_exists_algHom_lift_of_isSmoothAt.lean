@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem exists_lift_of_isStandardEtale_mvPolynomial
       apply MvPolynomial.algHom_ext
       intro i
       simp [θ', hc]
-    simpa using congrArg (fun g => g r) h
+    exact congrArg (fun g => g r) h
 
   letI iR : Algebra (MvPolynomial (Fin n) R) R := θ'.toRingHom.toAlgebra
   letI iK : Algebra (MvPolynomial (Fin n) R) (ResidueField R) :=
@@ -88,11 +93,11 @@ theorem exists_lift_of_isSmoothAt
     rintro ⟨y, k, rfl⟩
     rw [map_pow]
     refine IsUnit.pow _ (Ne.isUnit ?_)
-    simpa [RingHom.mem_ker] using hf
+    simpa using hf
   let φf : Localization.Away f →ₐ[R] ResidueField R :=
     IsLocalization.liftAlgHom (M := Submonoid.powers f) hu
   have hφf : ∀ s, φf (algebraMap S (Localization.Away f) s) = φ s := fun s => by
-    simp [φf, IsLocalization.liftAlgHom_apply]
+    simp [φf]
   obtain ⟨ψf, hψf⟩ :=
     @exists_lift_of_isStandardEtale_mvPolynomial R _ _ n (Localization.Away f) _ _ iA iT iE φf
   refine ⟨ψf.comp (IsScalarTower.toAlgHom R S (Localization.Away f)), fun s => ?_⟩

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_finrank_invariants_linHom_modP_add_torsion_eq_of_finiteIndex
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ private theorem act_apply_inv (d : Δ) (a : A) : act d (act d⁻¹ a) = a := by
 
 include hB in
 private theorem act_mem_iff (d : Δ) (a : A) : act d a ∈ B ↔ a ∈ B :=
-  ⟨fun h => by simpa [act_inv_apply] using hB d⁻¹ _ h, hB d a⟩
+  ⟨fun h => by simpa using hB d⁻¹ _ h, hB d a⟩
 
 private def subAct : Δ →* AddAut B where
   toFun d :=
@@ -190,7 +196,7 @@ private theorem delta₀_eq (c : tor C p) (a : A) (ha : (QuotientAddGroup.mk a :
   have hdiff : -Quotient.out (c : C) + a ∈ B := by
     rw [← QuotientAddGroup.eq, QuotientAddGroup.out_eq', ha]
   refine ⟨⟨-Quotient.out (c : C) + a, hdiff⟩, Subtype.ext ?_⟩
-  simp [smul_add]
+  simp
 
 private noncomputable def delta : tor C p →ₗ[ZMod p] (B ⧸ pmul B p) :=
   AddMonoidHom.toZModLinearMap p
@@ -241,7 +247,7 @@ private theorem exact_Tq_delta : Function.Exact (Tq (p := p) B) (delta (p := p) 
 
     have hb' : p • ((b : B) : A) = p • Quotient.out (c : C) := by
       have := congrArg (fun z : B => (z : A)) hb
-      simpa using this
+      exact this
     refine ⟨⟨Quotient.out (c : C) - b, mem_tor.mpr ?_⟩, Subtype.ext ?_⟩
     · rw [smul_sub, ← hb', sub_self]
     · show (QuotientAddGroup.mk (Quotient.out (c : C) - (b : A)) : C) = c
@@ -368,7 +374,7 @@ private theorem exists_postComp_eq (f : VA →ₗ[k] VB) (hf : ∀ d, f ∘ₗ P
   refine ⟨⟨(N.linHom PA).averageMap χ, (N.linHom PA).averageMap_invariant χ⟩, Subtype.ext ?_⟩
   show f ∘ₗ (N.linHom PA).averageMap χ = (φ : VN →ₗ[k] VB)
   have hexp : (N.linHom PA).averageMap χ = ⅟(Fintype.card Δ : k) • ∑ d : Δ, (N.linHom PA) d χ := by
-    simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
+    simp [GroupAlgebra.average, map_sum, LinearMap.sum_apply]
   have hterm : ∀ d : Δ, f ∘ₗ ((N.linHom PA) d χ) = (φ : VN →ₗ[k] VB) := by
     intro d
     apply LinearMap.ext
@@ -381,7 +387,7 @@ private theorem exists_postComp_eq (f : VA →ₗ[k] VB) (hf : ∀ d, f ∘ₗ P
       map_one, Module.End.one_apply]
   rw [hexp, LinearMap.comp_smul]
   have hsum : f ∘ₗ (∑ d : Δ, (N.linHom PA) d χ) = ∑ d : Δ, f ∘ₗ ((N.linHom PA) d χ) := by
-    apply LinearMap.ext; intro v; simp [LinearMap.sum_apply, map_sum]
+    apply LinearMap.ext; intro v; simp [LinearMap.sum_apply]
   rw [hsum]
   simp only [hterm, Finset.sum_const, Finset.card_univ]
   rw [← Nat.cast_smul_eq_nsmul k, smul_smul, invOf_mul_self, one_smul]

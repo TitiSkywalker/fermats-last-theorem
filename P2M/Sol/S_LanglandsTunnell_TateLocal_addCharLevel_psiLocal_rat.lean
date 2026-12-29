@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
 
@@ -92,7 +98,7 @@ private theorem setOf_trivial_eq_Iic (v : HeightOneSpectrum (𝓞 ℚ)) :
     {n : ℤ | ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp n → psiLocal ℚ v x = 1}
       = Set.Iic 0 := by
   ext n
-  simp only [Set.mem_setOf_eq, Set.mem_Iic]
+  simp only [Set.mem_Iic]
   constructor
   · intro h
     by_contra hn

@@ -1,14 +1,18 @@
-import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_comp_eq_of_isPullback_of_iso
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_sigma_eq_isClosedImmersion_of_isSectionBasis
-import Theorems.Thm_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_preimage_pullback_snd_eq_of_smooth_of_isConnected
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_comp_eq_of_isPullback_of_iso
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_sigma_eq_isClosedImmersion_of_isSectionBasis
+public import Theorems.Thm_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isPullback_isThetaAdapted_of_schrodingerFrame
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
@@ -36,7 +40,7 @@ def castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingC
 theorem castPt_injective {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {T : Scheme.{u}}
     {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') : Function.Injective (castPt (f := f) h) := by
   intro P Q hPQ
-  exact Subtype.ext (by simpa [castPt] using congrArg Subtype.val hPQ)
+  exact Subtype.ext (by simpa using congrArg Subtype.val hPQ)
 
 theorem nsmul_castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') (m : ℕ) (P : SchemeHomOver s f) :
@@ -224,7 +228,7 @@ theorem isSectionBasis_σf : Scheme.Modules.IsSectionBasis (ub R' u).f (ub R' u)
       (fun c : ((i : Fin g) → ZMod (δ i)) → R' =>
         ∑ h, Polarisation.baseScalar u.f (t R') (c h) • F.σ h) ∘ (fun c => c ∘ e.symm) := by
     funext c
-    simp only [Function.comp_apply, σf_apply, appLE_top_eq]
+    simp only [Function.comp_apply, appLE_top_eq]
     rw [← e.sum_comp]
     simp only [Equiv.symm_apply_apply]
     rfl

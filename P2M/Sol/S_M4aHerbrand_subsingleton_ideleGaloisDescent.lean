@@ -1,6 +1,12 @@
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_M4aHerbrand_subsingleton_ideleGaloisDescent
 
@@ -647,7 +653,7 @@ omit [DecidableEq (InfinitePlace F)] [DecidableEq (HeightOneSpectrum R)] in
 theorem infinitePlace_two_inv_lt_one (v : InfinitePlace F) : v (2⁻¹ : F) < 1 := by
   have h2 : v (2 : F) = 2 := by
     have := NumberField.InfinitePlace.map_natCast v 2
-    simpa using this
+    exact this
   rw [map_inv₀, h2]
   norm_num
 
@@ -657,7 +663,7 @@ theorem two_ne_zero_of_infinitePlace (v : InfinitePlace F) : (2 : F) ≠ 0 := by
   intro h
   have h2 : v (2 : F) = 2 := by
     have := NumberField.InfinitePlace.map_natCast v 2
-    simpa using this
+    exact this
   rw [h, map_zero] at h2
   norm_num at h2
 

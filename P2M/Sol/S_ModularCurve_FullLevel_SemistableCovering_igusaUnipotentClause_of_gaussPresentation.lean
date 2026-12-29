@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ValuationSubring_mem_and_sub_mem_maximalIdeal_of_gaussPresentation_of_coe_eq_of_coeffMap_residue_comp_eq
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
-import Theorems.Thm_ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ValuationSubring_mem_and_sub_mem_maximalIdeal_of_gaussPresentation_of_coe_eq_of_coeffMap_residue_comp_eq
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
+public import Theorems.Thm_ValuationSubring_residue_eq_one_of_pow_prime_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_SemistableCovering_igusaUnipotentClause_of_gaussPresentation
 
 set_option autoImplicit false
@@ -143,7 +148,7 @@ private theorem coeffMap_qTwist (f : R →+* S) (u : Rˣ) (y : LaurentSeries R) 
 
 private theorem coeffMap_qTwist_of_map_eq_one (f : R →+* S) (u : Rˣ) (hu : f u = 1) (y : LaurentSeries R) :
     coeffMap f (qTwist u y) = coeffMap f y := by
-  have h1 : Units.map (f : R →* S) u = 1 := Units.ext (by simpa using hu)
+  have h1 : Units.map (f : R →* S) u = 1 := Units.ext (hu)
   rw [coeffMap_qTwist, h1, qTwist_one_apply]
 
 end Twist
@@ -162,7 +167,7 @@ private theorem redQ_inv_unipotent {γ : SL(2, ℤ)} {t : ZMod q} (h : redQ q γ
   rw [map_inv, h]
   apply inv_eq_of_mul_eq_one_right
   apply Units.ext
-  simp [Units.val_mul, CuspidalType.unipotent_val, Matrix.mul_fin_two, Matrix.one_fin_two]
+  simp [CuspidalType.unipotent_val, Matrix.mul_fin_two, Matrix.one_fin_two]
 
 set_option synthInstance.maxHeartbeats 1600000 in
 

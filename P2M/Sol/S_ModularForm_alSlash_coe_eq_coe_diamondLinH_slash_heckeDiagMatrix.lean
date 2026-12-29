@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_stableD
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_CuspForm_stableD
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_alSlash_coe_eq_coe_diamondLinH_slash_heckeDiagMatrix
 
 set_option autoImplicit false
@@ -35,6 +39,6 @@ theorem solution {M p : ℕ} [NeZero M] (hp : p.Prime) (W : ModularForm.AtkinLeh
     rw [Units.val_mul, ModularForm.val_heckeDiagMatrix hp.ne_zero, AtkinLehnerDatum.alGL_coe, AtkinLehnerDatum.mat]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.mapGL, hσdef, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, hσdef, mul_comm]
   rw [ModularForm.alSlash_def, hW, SlashAction.slash_mul,
     CuspForm.coe_diamondLinH_eq_slash k (CuspForm.stableD W.R H' k) d₀ ⟨σ, hσ0⟩ hσu G]

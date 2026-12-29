@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import P2M.Sol.S_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped MatrixGroups ModularForm TensorProduct

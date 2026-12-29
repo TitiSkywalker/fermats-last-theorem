@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringHom_functionField_germ_eq_and_linearIndependent_of_isPullback
 
 set_option autoImplicit false
@@ -188,7 +194,7 @@ theorem solution
         (Scheme.ΓSpecIso (.of k)).inv (ι a) := by
       have h := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom ι)
       have := congrArg (fun ψ : CommRingCat.of κ ⟶ _ => ψ.hom a) h
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+      simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
       exact this.symm
     calc φ (baseToFunctionField c a)
         = Y.presheaf.germ ⊤ (genericPoint Y) trivial
@@ -217,8 +223,8 @@ theorem solution
     refine hP1.of_iso hV.isoSpec hU.isoSpec (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
     · rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
       exact (Scheme.Opens.toSpecΓ_naturality f U).symm
-    · simp [IsAffineOpen.isoSpec_hom]
-    · simp [IsAffineOpen.isoSpec_hom]
+    · simp
+    · simp
     · simp
   have hPO := isPushout_appTop_of_isPullback hP2
 

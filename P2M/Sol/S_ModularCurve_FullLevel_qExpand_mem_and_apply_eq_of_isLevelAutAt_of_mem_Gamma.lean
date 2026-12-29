@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_qExpand_mem_and_apply_eq_of_isLevelAutAt_of_mem_Gamma
 
 open scoped MatrixGroups ModularForm

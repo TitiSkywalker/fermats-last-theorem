@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
+public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_finiteFlat_point_eq_one_of_pow_prime_pow_of_forall_dvr
 
 set_option autoImplicit false
@@ -105,7 +110,7 @@ theorem postComp_one (g : A →ₐ[R] B) : postComp g (1 : WithConv (C →ₐ[R]
   rw [h1, h2]
   congr 1
   ext c
-  simp [Algebra.ofId_apply]
+  simp
 
 theorem postComp_pow (g : A →ₐ[R] B) (f : WithConv (C →ₐ[R] A)) (n : ℕ) :
     postComp g (f ^ n) = postComp g f ^ n := by
@@ -121,8 +126,8 @@ theorem postComp_injective (g : A →ₐ[R] B) (hg : Function.Injective g) :
   have h' := congrArg WithConv.ofConv h
   unfold postComp at h'
   rw [WithConv.ofConv_toConv, WithConv.ofConv_toConv] at h'
-  have : f₁.ofConv = f₂.ofConv := AlgHom.ext fun c => hg (by simpa using congrArg (fun φ => φ c) h')
-  simpa using congrArg WithConv.toConv this
+  have : f₁.ofConv = f₂.ofConv := AlgHom.ext fun c => hg (congrArg (fun φ => φ c) h')
+  exact congrArg WithConv.toConv this
 
 end Conv
 
@@ -213,7 +218,7 @@ theorem solution
       = algebraMap (GaloisRep.ratLocalizedAt ℓ) O (Coalgebra.counit h)
     have h1 : (E.symm (WithConv.ofConv (1 : WithConv (O ⊗[GaloisRep.ratLocalizedAt ℓ] H →ₐ[O] O)))) h
         = (WithConv.ofConv (1 : WithConv (O ⊗[GaloisRep.ratLocalizedAt ℓ] H →ₐ[O] O))) (1 ⊗ₜ h) := by
-      simp [E, AlgHom.liftEquiv]
+      simp [E]
     rw [h1, AlgHom.convOne_apply]
     simp [Algebra.smul_def]
   have hEs_pow : ∀ y (n : ℕ), Es (y ^ n) = Es y ^ n := fun y n => by
@@ -230,7 +235,7 @@ theorem solution
     have h1 : E.symm y.ofConv = E.symm z.ofConv := by
       simpa [Es] using congrArg WithConv.ofConv h
     have h2 : y.ofConv = z.ofConv := E.symm.injective h1
-    simpa using congrArg WithConv.toConv h2
+    exact congrArg WithConv.toConv h2
   have hxk : x ^ ℓ ^ k = 1 := by
     apply hEs_inj
     rw [hEs_pow, hEs_x, hφOk, hEs_one]
@@ -240,7 +245,7 @@ theorem solution
       x t - algebraMap O O (Coalgebra.counit t) ∈ IsLocalRing.maximalIdeal O := by
     intro t
     induction t using TensorProduct.induction_on with
-    | zero => simp [hxapp]
+    | zero => simp
     | add a b ha hb =>
         have : x (a + b) - algebraMap O O (Coalgebra.counit (a + b)) =
             (x a - algebraMap O O (Coalgebra.counit a)) + (x b - algebraMap O O (Coalgebra.counit b)) := by
@@ -248,7 +253,7 @@ theorem solution
         rw [this]; exact Ideal.add_mem _ ha hb
     | tmul o h =>
         have h1 : x (o ⊗ₜ[GaloisRep.ratLocalizedAt ℓ] h) = o * φO h := by
-          rw [hxapp]; simp [E, AlgHom.liftEquiv, Algebra.smul_def]
+          rw [hxapp]; simp [E, Algebra.smul_def]
         have h2 : algebraMap O O (Coalgebra.counit (R := O) (o ⊗ₜ[GaloisRep.ratLocalizedAt ℓ] h)) =
             o * algebraMap (GaloisRep.ratLocalizedAt ℓ) O (Coalgebra.counit h) := by
           simp [Algebra.smul_def, mul_comm]

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Definitions.Def_Submodule_LocalBox
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_conj_mem_awayUnits_of_conjByFiniteIdele_finiteIdeleDiagonal_mul_eq
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem solution
     intro u hu
     set c : (CosetGraph.Loc a b u)ˣ := CosetGraph.toLoc u γ₀ with hcdef
     ext y
-    simp only [Set.mem_image, MulAut.conj_apply]
+    simp only [MulAut.conj_apply]
     constructor
     · rintro ⟨hy₁, hy₂⟩
       refine ⟨c⁻¹ * y * c, ⟨?_, ?_⟩, by group⟩

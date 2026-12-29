@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_eq_map_comap_includeLeft_of_forall_map_eq_of_sum_mul_smul_eq
-import Theorems.Thm_Algebra_Etale_exists_sum_mul_smul_eq_ite_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_eq_map_comap_includeLeft_of_forall_map_eq_of_sum_mul_smul_eq
+public import Theorems.Thm_Algebra_Etale_exists_sum_mul_smul_eq_ite_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_crossingPresentation_of_baseChange_of_forall_map_span_eq
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem exists_eq_span_singleton_of_map_eq_span {S T : Type*} [CommRing S] [IsNo
     have hrepr : ∀ i, ((j i : J) : S) = ((j' i : J) : S) := by
       intro i
       have h1 := congrArg (fun t => b.repr t i) hjj
-      simpa [hΦ_apply, map_sum, map_smul, Finsupp.single_apply, b.repr_self] using h1
+      simpa [hΦ_apply, map_sum, Finsupp.single_apply, b.repr_self] using h1
     exact funext fun i => Subtype.ext (hrepr i)
 
   have hrange : LinearMap.range Φ = (J.map (algebraMap S T)).restrictScalars S := by
@@ -116,7 +121,7 @@ theorem exists_eq_span_singleton_of_map_eq_span {S T : Type*} [CommRing S] [IsNo
   let mulx : T →ₗ[S] (Ideal.span {x'}).restrictScalars S :=
     { toFun := fun t => ⟨t * x', Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self x')⟩
       map_add' := fun t t' => Subtype.ext (add_mul t t' x')
-      map_smul' := fun c t => Subtype.ext (by simp [Algebra.smul_def, mul_assoc]) }
+      map_smul' := fun c t => Subtype.ext (by simp [mul_assoc]) }
   have hmulx : Function.Bijective mulx := by
     constructor
     · intro t t' htt
@@ -148,7 +153,7 @@ theorem exists_eq_span_singleton_of_map_eq_span {S T : Type*} [CommRing S] [IsNo
     rw [Fin.sum_univ_one] at hsum
     have : j = β.repr ⟨j, hj⟩ 0 * ((β 0 : J) : S) := by
       have := congrArg Subtype.val hsum
-      simpa [smul_eq_mul] using this.symm
+      simpa using this.symm
     rw [this]
     exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
   · rw [Ideal.span_singleton_le_iff_mem]
@@ -197,7 +202,7 @@ theorem solution
     apply pow_mem
     rw [mem_nonZeroDivisors_iff_right]
     intro t ht
-    exact hπ (by simpa [smul_eq_mul, mul_comm] using ht)
+    exact hπ (by simpa [mul_comm] using ht)
   have hx'reg : x' ∈ nonZeroDivisors (S ⊗[W] W') := by
     rw [mem_nonZeroDivisors_iff_right]
     intro t ht

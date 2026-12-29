@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_pos_forall_integral_eq_mul_setIntegral_iwasawaChart
-import Theorems.Thm_AutomorphicForm_GL2Twisted_unitaryAverage_eq_mul_setIntegral_of_continuous
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_exists_pos_forall_integral_eq_mul_setIntegral_iwasawaChart
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_unitaryAverage_eq_mul_setIntegral_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_diagonal_complex_eq_mul_integral_unitaryAverage
 
 set_option autoImplicit false
@@ -391,7 +396,7 @@ theorem sq_Pq_le (a₁ a₂ : ℂ) (γ x : GL (Fin 2) ℂ) (hγ : (γ : Matrix (
   have e01 := congr_fun (congr_fun hxy 0) 1
   have e10 := congr_fun (congr_fun hxy 1) 0
   have e11 := congr_fun (congr_fun hxy 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, zero_mul, add_zero, zero_add] at e00 e01 e10 e11
   have hdet : X.det = X 0 0 * X 1 1 - X 0 1 * X 1 0 := Matrix.det_fin_two _
   have k10 : X.det * Y 1 0 = (a₂ - a₁) * (X 0 0 * X 1 0) := by
@@ -484,7 +489,7 @@ theorem offdiag_of_mem_centralizer {a₁ a₂ : ℂ} {γ : GL (Fin 2) ℂ}
   rw [Units.val_mul, Units.val_mul, hγ] at h
   have e01 := congr_fun (congr_fun h 0) 1
   have e10 := congr_fun (congr_fun h 1) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
+  simp [Matrix.mul_apply] at e01 e10
   have hsub : a₁ - a₂ ≠ 0 := sub_ne_zero.2 hne
   constructor
   · have : (a₂ - a₁) * (t : Matrix (Fin 2) (Fin 2) ℂ) 0 1 = 0 := by linear_combination e01
@@ -624,7 +629,7 @@ theorem Cτ_pos {a₁ a₂ : ℂ} {γ : GL (Fin 2) ℂ}
     (hasCompactSupport_g₁ hγ hne) (g₁_nonneg γ) (x := diagT hγ _ _ h32) ?_
   unfold g₁
   rw [coe_diagT]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, hns, ρ₀_three_halves]
   norm_num
 
@@ -663,9 +668,9 @@ theorem hasCompactSupport_probe (R : ℝ) (hR : 0 ≤ R) : HasCompactSupport (pr
   rw [lt_div_iff₀ hQ] at l1
   rw [div_lt_iff₀ hQ] at u1
   rw [div_lt_iff₀ hD] at u3
-  have hD4 : Dq x < 4 := by nlinarith
+  have hD4 : Dq x < 4 := by linarith
   have hP : Pq x < 4 * (R + 1) := by nlinarith [Pq_nonneg x]
-  refine ⟨fun i j => ?_, by nlinarith⟩
+  refine ⟨fun i j => ?_, by linarith⟩
   fin_cases i
   · refine (normSq_entry_le_zero_row x j).trans ?_
     rw [div_le_iff₀ hQ]
@@ -706,7 +711,7 @@ theorem probe_diag_mul {a₁ a₂ : ℂ} (hγ : (γ : Matrix (Fin 2) (Fin 2) ℂ
           Matrix (Fin 2) (Fin 2) ℂ) 1 1 = (((t : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) 1 1) * β := by
     intro α β h
     rw [Subgroup.coe_mul, Units.val_mul, coe_diagT]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, h10]
   unfold probe g₁
   obtain ⟨hs0, hs1⟩ := hs (Real.sqrt (Dq x / Qq x)) (Real.sqrt (Qq x))
     (mul_ne_zero (by exact_mod_cast (Real.sqrt_pos.2 (div_pos (Dq_pos x) (Qq_pos x))).ne')
@@ -787,7 +792,7 @@ theorem Qq_splitElt (b₁ b₂ : ℝ) (z : ℂ) (h : 0 < b₁ ∧ 0 < b₂) :
     Qq (twistedSplitElt (b₁ ^ 2) (b₂ ^ 2) (b₁ * z) ⟨pow_pos h.1 2, pow_pos h.2 2⟩) = b₂ ^ 2 := by
   unfold Qq
   rw [coe_splitElt b₁ b₂ z h]
-  simp [Complex.normSq_ofReal]
+  simp
   ring
 
 theorem Dq_splitElt (b₁ b₂ : ℝ) (z : ℂ) (h : 0 < b₁ ∧ 0 < b₂) :
@@ -801,7 +806,7 @@ theorem Pq_splitElt (b₁ b₂ : ℝ) (z : ℂ) (h : 0 < b₁ ∧ 0 < b₂) :
   unfold Pq
   rw [coe_splitElt b₁ b₂ z h]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-    Matrix.cons_val_fin_one, map_zero, mul_zero, zero_add, Complex.conj_ofReal]
+    map_zero, mul_zero, zero_add, Complex.conj_ofReal]
   rw [map_mul, map_mul, Complex.normSq_ofReal, Complex.normSq_ofReal]
   ring
 
@@ -1090,7 +1095,7 @@ theorem final
     have h3 : (‖((x⁻¹ * γ * x : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) 0 1‖ +
         ‖((x⁻¹ * γ * x : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) 1 0‖) ^ 2 * Dq x ≤ max M 0 * Dq x :=
       mul_le_mul_of_nonneg_right (h2.trans (le_max_left _ _)) hD.le
-    nlinarith
+    linarith
   have hρz : ∀ (k : GL (Fin 2) ℂ) (ψ η ξ₁ ξ₂ : ℝ) (z : ℂ), k = unitaryElt ψ η ξ₁ ξ₂ →
       f (k⁻¹ * U a₁ a₂ ha ((a₁ - a₂) * z) * k) ≠ 0 → Complex.normSq z ≤ R := by
     intro k ψ η ξ₁ ξ₂ z hk hv

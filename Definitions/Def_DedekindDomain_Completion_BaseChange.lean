@@ -1,14 +1,21 @@
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Definitions.Def_Mathlib_IsModuleTopology
-import Definitions.Def_Mathlib_Topology_Algebra_UniformRing
-import Definitions.Def_Mathlib_RightActionInstances
+module
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_DedekindDomain_IntegralClosure
+public import Definitions.Def_Mathlib_IsModuleTopology
+public import Definitions.Def_Mathlib_Topology_Algebra_UniformRing
+public import Definitions.Def_Mathlib_RightActionInstances
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 400000
 
 set_option maxSynthPendingDepth 3
 set_option Elab.async false
+set_option Elab.async true
 
 section
 
@@ -89,7 +96,7 @@ theorem SemialgHom.baseChange_of_algebraMap_tmul_right [Semiring A] [Algebra R S
 theorem SemialgHom.baseChange_of_algebraMap_tmul_left [Semiring A] [Algebra R S] [Algebra R A]
     [Semiring B] [Algebra S B] (ψ : A →ₛₐ[algebraMap R S] B) (s : S) :
     ψ.baseChange_of_algebraMap (s ⊗ₜ[R] 1) = algebraMap _ _ s := by
-  simp [baseChange_of_algebraMap, SemialgHom.toLinearMap_eq_coe, Algebra.ofId_apply]
+  simp [baseChange_of_algebraMap, SemialgHom.toLinearMap_eq_coe]
 
 open scoped TensorProduct.RightActions in
 
@@ -248,7 +255,7 @@ theorem closureAlgebraMapIntegers_eq_prodIntegers {ι : Type*}
   · apply closure_minimal
     · rintro c ⟨a, ha⟩ i -
       rw [← ha]
-      simp only [Pi.algebraMap_apply]
+      simp only
       exact coe_mem_adicCompletionIntegers (v i) a
     · apply isClosed_set_pi
       rintro w -
@@ -466,37 +473,37 @@ end Extension
 
 section shortcut_instances
 
-private noncomputable instance : Valued (v.adicCompletion K) ℤᵐ⁰ := inferInstance
-private noncomputable instance : Field (v.adicCompletion K) := inferInstance
-private noncomputable instance : CommRing (v.adicCompletion K) := inferInstance
-private noncomputable instance : Ring (v.adicCompletion K) := inferInstance
-private noncomputable instance : CommSemiring (v.adicCompletion K) := inferInstance
-private noncomputable instance : Semiring (v.adicCompletion K) := inferInstance
-private noncomputable instance : AddCommGroup (v.adicCompletion K) := inferInstance
-private noncomputable instance : AddCommMonoid (v.adicCompletion K) := inferInstance
+noncomputable instance : Valued (v.adicCompletion K) ℤᵐ⁰ := inferInstance
+noncomputable instance : Field (v.adicCompletion K) := inferInstance
+noncomputable instance : CommRing (v.adicCompletion K) := inferInstance
+noncomputable instance : Ring (v.adicCompletion K) := inferInstance
+noncomputable instance : CommSemiring (v.adicCompletion K) := inferInstance
+noncomputable instance : Semiring (v.adicCompletion K) := inferInstance
+noncomputable instance : AddCommGroup (v.adicCompletion K) := inferInstance
+noncomputable instance : AddCommMonoid (v.adicCompletion K) := inferInstance
 
-private noncomputable instance (w : v.Extension B) : Valued (w.1.adicCompletion L) ℤᵐ⁰ := inferInstance
-private noncomputable instance (w : v.Extension B) : Field (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : CommRing (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : Ring (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : CommSemiring (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : Semiring (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : AddCommGroup (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : AddCommMonoid (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : Algebra (v.adicCompletion K) (w.1.adicCompletion L) := inferInstance
-private noncomputable instance (w : v.Extension B) : Module (v.adicCompletion K) (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : Valued (w.1.adicCompletion L) ℤᵐ⁰ := inferInstance
+noncomputable instance (w : v.Extension B) : Field (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : CommRing (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : Ring (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : CommSemiring (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : Semiring (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : AddCommGroup (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : AddCommMonoid (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : Algebra (v.adicCompletion K) (w.1.adicCompletion L) := inferInstance
+noncomputable instance (w : v.Extension B) : Module (v.adicCompletion K) (w.1.adicCompletion L) := inferInstance
 
-private noncomputable instance : CommRing (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : Ring (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : CommSemiring (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : Semiring (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : AddCommGroup (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : AddCommMonoid (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : Algebra (v.adicCompletion K) (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : Module (v.adicCompletion K) (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private noncomputable instance : Algebra L (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private instance : IsTopologicalRing (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
-private instance : IsTopologicalAddGroup (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : CommRing (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : Ring (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : CommSemiring (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : Semiring (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : AddCommGroup (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : AddCommMonoid (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : Algebra (v.adicCompletion K) (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : Module (v.adicCompletion K) (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+noncomputable instance : Algebra L (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+instance : IsTopologicalRing (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
+instance : IsTopologicalAddGroup (Π w : v.Extension B, w.1.adicCompletion L) := inferInstance
 
 end shortcut_instances
 
@@ -644,7 +651,7 @@ lemma tensorAdicCompletionIntegersTo_range_subset_closure [FiniteDimensional K L
         exact add_mem ha hb
     | tmul b a' =>
 
-        simp only [RingHom.coe_range, tensorAdicCompletionIntegersTo,
+        simp only [tensorAdicCompletionIntegersTo,
           AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.lift_tmul,
           AlgHom.coe_comp, AlgHom.coe_restrictScalars', IsScalarTower.coe_toAlgHom',
           Function.comp_apply, ValuationSubring.algebraMap_apply,

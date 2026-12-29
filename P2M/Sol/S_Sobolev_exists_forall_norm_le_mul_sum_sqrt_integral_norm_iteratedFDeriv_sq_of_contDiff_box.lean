@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Sobolev_exists_forall_norm_le_mul_sum_sqrt_integral_norm_iteratedFDeriv_sq_of_contDiff_box
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem norm_le_inv_mul_integral_add_integral
     hφ'c.norm.continuousOn.integrableOn_Icc
   have hI₀int : IntegrableOn (fun t => ‖φ t‖) (Icc α (α + ℓ)) :=
     hφc.norm.continuousOn.integrableOn_Icc
-  have hfin : volume (Icc α (α + ℓ)) ≠ ∞ := by simp [Real.volume_Icc]
+  have hfin : volume (Icc α (α + ℓ)) ≠ ∞ := by simp
   have hpt : ∀ s ∈ Icc α (α + ℓ), ‖g x‖ ≤ ‖φ s‖ + I₁ := by
     intro s hs
     have h1 : ‖φ (x i) - φ s‖ ≤ I₁ := by
@@ -50,7 +56,7 @@ theorem norm_le_inv_mul_integral_add_integral
       _ ≤ I₁ + ‖φ s‖ := by gcongr
       _ = ‖φ s‖ + I₁ := add_comm _ _
   have hvol : (volume : Measure ℝ).real (Icc α (α + ℓ)) = ℓ := by
-    simp [Measure.real, Real.volume_Icc, hℓ.le]
+    simp [Measure.real, hℓ.le]
   have hint := setIntegral_mono_on (μ := volume) (s := Icc α (α + ℓ)) (f := fun _ => ‖g x‖)
     (g := fun s => ‖φ s‖ + I₁) (integrableOn_const hfin) (hI₀int.add (integrableOn_const hfin))
     measurableSet_Icc hpt
@@ -247,11 +253,11 @@ theorem isCompact_box (a : Fin n → ℝ) (ℓ : ℝ) : IsCompact (box a ℓ) :=
 theorem volume_box (a : Fin n → ℝ) (ℓ : ℝ) :
     volume (box a ℓ) = ENNReal.ofReal ℓ ^ n := by
   rw [box, volume_pi_pi]
-  simp [Real.volume_Icc, Finset.prod_const]
+  simp [Real.volume_Icc]
 
 theorem volume_real_box (a : Fin n → ℝ) (ℓ : ℝ) (hℓ : 0 < ℓ) :
     (volume : Measure (Fin n → ℝ)).real (box a ℓ) = ℓ ^ n := by
-  simp [Measure.real, volume_box a ℓ, ENNReal.toReal_pow, hℓ.le]
+  simp [Measure.real, volume_box a ℓ, hℓ.le]
 
 theorem pi_boxMeasure (a : Fin n → ℝ) (ℓ : ℝ) :
     Measure.pi (boxMeasure a ℓ) = (volume : Measure (Fin n → ℝ)).restrict (box a ℓ) := by

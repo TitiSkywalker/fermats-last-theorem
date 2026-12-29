@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_unitsMap_beta_mem_principalIdeles_iff
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import Theorems.Thm_M4aHerbrand_Bridge_genuineBeta_comp_of_tower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_unitsMap_beta_mem_principalIdeles_iff
+public import Theorems.Thm_M4aHerbrand_Bridge_genuineBeta_comp_of_tower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_exists_hom_res_ideles_and_ideleClassGroup_injective_range_eq_invariants_of_isScalarTower
 
 set_option autoImplicit false
@@ -125,7 +129,7 @@ theorem lTensor_congr (γ : F ≃ₐ[E] F) (g : M ≃ₐ[E] M) (hγ : ∀ x : F,
   | tmul a b =>
     rw [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul, LinearMap.lTensor_tmul, LinearMap.lTensor_tmul,
       Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
-    simp only [AlgHom.toLinearMap_apply, IsScalarTower.toAlgHom_apply]
+    simp only [AlgHom.toLinearMap_apply]
     congr 1
     exact hγ b
   | add x y hx hy => simp only [map_add, hx, hy]

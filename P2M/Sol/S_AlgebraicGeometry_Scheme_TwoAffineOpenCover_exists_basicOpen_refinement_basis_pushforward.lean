@@ -1,10 +1,14 @@
-import Mathlib
-import Theorems.Thm_Module_exists_forall_notMem_and_linearIndependent_and_smul_mem_span_of_finrank_baseChange_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_baseChange_sections_linearEquiv_pushforward_tensorUnit_of_affineOpen_le
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_exists_forall_notMem_and_linearIndependent_and_smul_mem_span_of_finrank_baseChange_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_baseChange_sections_linearEquiv_pushforward_tensorUnit_of_affineOpen_le
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_exists_basis_map_eq_of_forall_isAffineOpen
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_basicOpen_refinement_basis_pushforward
 
 set_option autoImplicit false
@@ -54,8 +58,8 @@ theorem finrank_Bmod [IsFinite (Spec.map φ)] [Flat (Spec.map φ)] (n : ℕ)
     exact h1
   let ψ : I.ResidueField →+* K := Ideal.ResidueField.lift I (algebraMap A K) le_rfl (by
     intro a ha
-    simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff]
-    exact isUnit_iff_ne_zero.mpr (fun h0 => ha (by simpa [I, RingHom.mem_ker] using h0)))
+    simp only [Submonoid.mem_comap]
+    exact isUnit_iff_ne_zero.mpr (fun h0 => ha (by simpa [I] using h0)))
   letI : Algebra I.ResidueField K := ψ.toAlgebra
   haveI : IsScalarTower A I.ResidueField K := IsScalarTower.of_algebraMap_eq (fun a =>
     (Ideal.ResidueField.lift_algebraMap I (algebraMap A K) le_rfl _ a).symm)

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
-import P2M.Sol.S_ModularCurve_sum_meromorphicOrderAt_div_card_stabilizer_eq_zero_of_multiplier_eq_exp_periodOf
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import P2M.Sol.S_ModularCurve_sum_meromorphicOrderAt_div_card_stabilizer_eq_zero_of_multiplier_eq_exp_periodOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 p2m_open "UpperHalfPlane~sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant"
 open scoped MatrixGroups Topology

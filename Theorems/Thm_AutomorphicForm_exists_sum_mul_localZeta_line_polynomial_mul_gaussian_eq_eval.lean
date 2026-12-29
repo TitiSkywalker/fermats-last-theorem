@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_sum_mul_localZeta_line_polynomial_mul_gaussian_eq_eval
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_sum_mul_localZeta_line_polynomial_mul_gaussian_eq_eval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

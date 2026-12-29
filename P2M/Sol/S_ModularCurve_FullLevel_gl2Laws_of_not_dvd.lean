@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_gl2Laws_of_not_dvd
 
 open scoped MatrixGroups
@@ -95,7 +99,7 @@ theorem exists_crt {P M₁ : ℕ} [NeZero P] [NeZero M₁] (hcop : Nat.Coprime P
   have h01 : (n : ℤ) ∣ (e * g 0 1) - g₁ 0 1 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 0 1)
   have h10 : (n : ℤ) ∣ (e * g 1 0) - g₁ 1 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 1 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 1 0)
   have h11 : (n : ℤ) ∣ (e * g 1 1 + f) - g₁ 1 1 :=
     (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 1 1)
   have hPn : (P : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_right _ _

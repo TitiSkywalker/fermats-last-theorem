@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ContinuousLinearMap_noAtomicMass_comp_of_finite_fibres
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ContinuousLinearMap_noAtomicMass_comp_of_finite_fibres
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.Topology.LocallyConstant.Basic
+module
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Mathlib.Topology.LocallyConstant.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

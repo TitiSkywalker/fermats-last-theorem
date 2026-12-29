@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsGalois_exists_units_quotientToInvariants_iso_res_apply_eq
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ theorem toInvariants_bijective [IsScalarTower E L M] [FiniteDimensional E M] [Is
   constructor
   · intro a b h
     have h' := congrArg (fun x => ((Additive.toMul (Subtype.val x) : Mˣ) : M)) h
-    simp only [toInvariants_apply, toMul_ofMul, Units.coe_map, MonoidHom.coe_coe] at h'
+    simp only [toInvariants_apply, toMul_ofMul, MonoidHom.coe_coe] at h'
 
     exact Additive.toMul.injective (Units.ext ((algebraMap L M).injective h'))
   · rintro ⟨v', hv⟩

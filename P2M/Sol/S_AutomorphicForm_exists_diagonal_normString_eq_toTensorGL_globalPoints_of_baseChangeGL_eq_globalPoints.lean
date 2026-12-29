@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_diagonal_normString_eq_toTensorGL_globalPoints_of_baseChangeGL_eq_globalPoints
 
 set_option autoImplicit false
@@ -155,8 +158,8 @@ theorem solution
   refine ⟨γ, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hγv]; simp
   · rw [hγv]; simp
-  · rw [hγv]; simp [hn0]
-  · rw [hγv]; simp [hn1]
+  · rw [hγv]; simp
+  · rw [hγv]; simp
 
   have hδv : ∀ i j : Fin 2, ((δ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j =
       ((t : Matrix (Fin 2) (Fin 2) L) i j) ⊗ₜ[K] (1 : A) := by

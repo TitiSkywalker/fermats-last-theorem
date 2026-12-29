@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_LaurentSeries_coeff_pow_char
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_LaurentSeries_coeff_pow_char
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_linearIndependent_pow
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ theorem solution (κ : Type*) [Field κ] (q : ℕ) [Fact q.Prime] [CharP κ q]
     apply hjP
     have hb' : ((b : LaurentSeries κ)) ^ q = j ^ q := by
       have := congrArg (fun z : P => (z : LaurentSeries κ)) hb
-      simpa using this
+      exact this
     have hbj : (b : LaurentSeries κ) = j := by
       have h0 : ((b : LaurentSeries κ) - j) ^ q = 0 := by rw [sub_pow_char, hb', sub_self]
       exact sub_eq_zero.mp (pow_eq_zero_iff (hq.ne_zero) |>.mp h0)

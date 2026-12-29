@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_negMor_eq_and_kernelTrivial_iff_and_isSymmetric_iff_of_forall_mul_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_negMor_eq_and_kernelTrivial_iff_and_isSymmetric_iff_of_forall_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

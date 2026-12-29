@@ -1,9 +1,14 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Algebra.Module.Torsion.Basic
-import Theorems.Thm_WeierstrassCurve_Affine_Point_two_nsmul_eq_zero_iff_Y_eq_negY
-import Theorems.Thm_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_nsmul_eq_zero_iff_Y_eq_negY
+public import Theorems.Thm_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_card_torsionBy_two_eq_card_option_Psi2Sq_roots
 
 open Polynomial
@@ -67,7 +72,7 @@ private lemma twoTorsionOfRoot'_bijective (h2 : (2 : K) ≠ 0) :
       exact congrArg Option.some (Subtype.ext hxy.1)
   · rintro ⟨P, hP⟩
     have hP2 : 2 • P = 0 := by
-      simp [Submodule.mem_torsionBy_iff, Nat.cast_smul_eq_nsmul] at hP
+      simp [Nat.cast_smul_eq_nsmul] at hP
       exact hP
     rcases P with _ | ⟨x, y, hxy⟩
     · exact ⟨none, rfl⟩

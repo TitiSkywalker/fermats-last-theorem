@@ -1,20 +1,27 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.HopfAlgebra.Convolution
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.HopfAlgebra.Convolution
+public import Mathlib.RingTheory.Coalgebra.Convolution
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FinFlatHopf_exists_left_integral_frobenius
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -141,14 +148,14 @@ theorem comul_comp_antipode :
     let ℛx := ℛ B x
     rw [LinearMap.convMul_apply, LinearMap.convOne_apply]
     rw [← ℛx.eq]
-    simp only [map_sum, TensorProduct.map_tmul, LinearMap.comp_apply, LinearMap.mul'_apply]
+    simp only [map_sum, LinearMap.comp_apply, LinearMap.mul'_apply]
     exact sum_comul_antipode_mul_comul ℛx
   ·
     refine WithConv.ext (LinearMap.ext fun x => ?_)
     let ℛx := ℛ B x
     rw [LinearMap.convMul_apply, LinearMap.convOne_apply]
     rw [← ℛx.eq]
-    simp only [map_sum, TensorProduct.map_tmul, LinearMap.comp_apply, LinearMap.mul'_apply,
+    simp only [map_sum, LinearMap.comp_apply, LinearMap.mul'_apply,
       LinearEquiv.coe_toLinearMap]
     exact sum_comul_mul_twist ℛx
 
@@ -242,7 +249,7 @@ lemma act_sum_left {κ : Type*} (s : Finset κ) (F : κ → WithConv (H →ₗ[B
     act (∑ k ∈ s, F k) a = ∑ k ∈ s, act (F k) a := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using act_zero_left a
+  | empty => exact act_zero_left a
   | insert c s hc ih =>
       rw [Finset.sum_insert hc, Finset.sum_insert hc, act_add_left, ih]
 
@@ -297,7 +304,7 @@ lemma dual_expansion (g : H →ₗ[B] B) : g = ∑ i, g (b i) • b.coord i := b
   refine b.ext fun j => ?_
   rw [LinearMap.sum_apply]
   simp only [LinearMap.smul_apply, Basis.coord_apply, Basis.repr_self_apply, smul_eq_mul]
-  simp [Finset.sum_ite_eq', mul_comm]
+  simp [Finset.sum_ite_eq']
 
 lemma dual_expansion_cv (g : WithConv (H →ₗ[B] B)) :
     ∑ i, g (b i) • cv b i = g := by
@@ -330,7 +337,7 @@ lemma comul_basis_expansion (i : ι) :
     rw [𝓡.convMul_apply, ← 𝓡.eq, map_sum, Finsupp.finsetSum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hT, Basis.tensorProduct_repr_tmul_apply]
-    simp [Basis.coord_apply, mul_comm]
+    simp [mul_comm]
   calc comul (R := B) (b i)
       = ∑ p, T.repr (comul (R := B) (b i)) p • T p := (T.sum_repr _).symm
     _ = ∑ p : ι × ι, (cv b p.1 * cv b p.2) (b i) • (b p.1 ⊗ₜ[B] b p.2) := by
@@ -406,8 +413,7 @@ lemma collapse_kernel (h : H) {ι𝓡 : Type} (𝓡 : Coalgebra.Repr B h ι𝓡)
       = ∑ j ∈ 𝓡.index, antipode B (𝓡.left j) ⊗ₜ[B]
           (∑ m ∈ (Coalgebra.Repr.arbitrary B (𝓡.right j)).index,
             antipode B ((Coalgebra.Repr.arbitrary B (𝓡.right j)).left m) *
-              (Coalgebra.Repr.arbitrary B (𝓡.right j)).right m) := by
-        exact Finset.sum_congr rfl fun j _ => (TensorProduct.tmul_sum _ _ _).symm
+              (Coalgebra.Repr.arbitrary B (𝓡.right j)).right m) := Finset.sum_congr rfl fun j _ => (TensorProduct.tmul_sum _ _ _).symm
     _ = ∑ j ∈ 𝓡.index, counit (R := B) (𝓡.right j) •
           (antipode B (𝓡.left j) ⊗ₜ[B] (1 : H)) := Finset.sum_congr rfl inner
     _ = (∑ j ∈ 𝓡.index, counit (R := B) (𝓡.right j) • antipode B (𝓡.left j))
@@ -464,15 +470,15 @@ lemma conv_act (g f : WithConv (H →ₗ[B] B)) (h : H) {ι𝓡 : Type} (𝓡 : 
 
   set φ : H →ₗ[B] H →ₗ[B] B := LinearMap.mk₂ B
       (fun u v => g (𝓧.left i * v) * f (𝓧.right i * u))
-      (fun u u' v => by simp [mul_add, map_add, add_mul])
+      (fun u u' v => by simp [mul_add, map_add])
       (fun s u v => by
         simp [mul_smul_comm, map_smul, smul_eq_mul]; ring)
       (fun u v v' => by simp [mul_add, map_add, add_mul, mul_add])
       (fun s u v => by
-        simp [mul_smul_comm, map_smul, smul_eq_mul]; ring) with hφ
+        simp [mul_smul_comm, smul_eq_mul]; ring) with hφ
   have hpair := collapse_kernel_paired h 𝓡 𝓛 φ
   have hφ1 : φ (antipode B h) 1 = g (𝓧.left i) * f (𝓧.right i * antipode B h) := by
-    rw [hφ]; simp [LinearMap.mk₂_apply]
+    rw [hφ]; simp
   rw [← hφ1, ← hpair]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun m _ => ?_
   rw [hφ]
@@ -742,7 +748,7 @@ lemma P_sum {κ : Type*} (s : Finset κ) (F : κ → WithConv (H →ₗ[B] B)) :
     P b (∑ k ∈ s, F k) = ∑ k ∈ s, P b (F k) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using P_zero b
+  | empty => exact P_zero b
   | insert c s hc ih => rw [Finset.sum_insert hc, Finset.sum_insert hc, P_add, ih]
 
 include hSco in
@@ -982,8 +988,7 @@ theorem exists_frobenius_pair'
     show act ((bJ j₀ : WithConv (H →ₗ[B] B))) (∑ i, vB.repr f (j₀, i) • b i) = f
     rw [act_sum_right]
     calc ∑ i, act ((bJ j₀ : WithConv (H →ₗ[B] B))) (vB.repr f (j₀, i) • b i)
-        = ∑ i, vB.repr f (j₀, i) • v (j₀, i) := by
-          exact Finset.sum_congr rfl fun i _ => by rw [act_smul_right, hv]
+        = ∑ i, vB.repr f (j₀, i) • v (j₀, i) := Finset.sum_congr rfl fun i _ => by rw [act_smul_right, hv]
       _ = ∑ p : _ × κ, vB.repr f p • v p := by
           conv_rhs => rw [Fintype.sum_prod_type, Fintype.sum_unique]
           simp only [hj₀]

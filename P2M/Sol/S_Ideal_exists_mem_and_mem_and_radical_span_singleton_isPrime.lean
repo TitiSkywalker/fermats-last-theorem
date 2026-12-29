@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
-import Theorems.Thm_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IntermediateField_mem_adjoin_sum_mul_of_isSeparable_of_algebraicIndependent
+public import Theorems.Thm_Ideal_exists_ne_zero_and_forall_isMaximal_radical_map_isPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_mem_and_mem_and_radical_span_singleton_isPrime
 
 set_option autoImplicit false
@@ -155,7 +160,7 @@ theorem two_le_height_of_mem_of_mem (k : Type u) [Field k] {σ : Type*} [Decidab
   have hmem2 : (X j - C b : MvPolynomial σ k) ∈ P₂ := by
     change φ₂ (X j - C b) = 0
     rw [map_sub, hφ₂X]
-    simp [v₂, φ₂, hij.symm]
+    simp [v₂, hij.symm]
   have hnmem2 : (X j - C b : MvPolynomial σ k) ∉ P₁ := by
     intro h
     change φ₁ (X j - C b) = 0 at h
@@ -166,7 +171,7 @@ theorem two_le_height_of_mem_of_mem (k : Type u) [Field k] {σ : Type*} [Decidab
       have := congrArg (MvPolynomial.eval fun _ => b + 1) h'
       simp at this
     apply hne
-    simpa [φ₁] using h
+    simpa using h
   have hlt : P₁ < P₂ := lt_of_le_of_ne h12 fun h => hnmem2 (h ▸ hmem2)
 
   have hP₂q : P₂ ≤ q := by
@@ -254,7 +259,7 @@ theorem not_mem_of_mem_minimalPrimes {s : ℕ} (g : MvPolynomial (Fin s) k →�
       (X l - C c : MvPolynomial (Fin s) k) ∈ q := by
     intro l c h
     change g.toRingHom (X l - C c) ∈ Q
-    simpa [map_sub, ← MvPolynomial.algebraMap_eq, AlgHom.commutes] using h
+    simpa [← MvPolynomial.algebraMap_eq, AlgHom.commutes] using h
 
   have hf₀ : (g (X i) - algebraMap k A a) * (g (X i) - algebraMap k A a') ∈ Q :=
     hQ.1.2 (Ideal.subset_span (Set.mem_singleton _))
@@ -335,8 +340,8 @@ theorem exists_ne_zero_forall_fibre
   have hx1ne : xΩ 1 ≠ 0 := hxΩ.ne_zero 1
   have hξ_tr : Transcendental S (UΩ * xΩ 0 + WΩ * xΩ 1) := by
     have h := transcendental_add_mul hW_tr ⟨UΩ * xΩ 0, S.mul_mem hUS hx0S⟩ ⟨xΩ 1, hx1S⟩
-      (by simpa using hx1ne)
-    simpa using h
+      (hx1ne)
+    exact h
 
   have hopt : AlgebraicIndependent k (fun o : Option (Fin 3) => o.elim (UΩ * xΩ 0 + WΩ * xΩ 1) b₃) :=
     AlgebraicIndependent.option_iff.mpr ⟨hb₃, hξ_tr⟩
@@ -345,7 +350,7 @@ theorem exists_ne_zero_forall_fibre
   have hξ_eq : (∑ i, algebraMap Kf Ω (uvK i) * xΩ i) = UΩ * xΩ 0 + WΩ * xΩ 1 := by
     simp [Fin.sum_univ_two, uvK, hUΩ, hWΩ]
   have hδ_eq : algebraMap Kf Ω (∑ i, cK i • uvK i) = UΩ := by
-    simp [Fin.sum_univ_two, uvK, cK, hUΩ]
+    simp [uvK, cK, hUΩ]
 
   have hind : AlgebraicIndependent k
       (Fin.snoc (Fin.snoc xΩ (∑ i, algebraMap Kf Ω (uvK i) * xΩ i))
@@ -357,11 +362,11 @@ theorem exists_ne_zero_forall_fibre
     funext i
     fin_cases i
     · have : finSuccEquiv' (2 : Fin 4) 0 = some 0 := by decide
-      simp [this, b₃, Fin.snoc]
+      simp [this, b₃]
     · have : finSuccEquiv' (2 : Fin 4) 1 = some 1 := by decide
       simp [this, b₃, Fin.snoc]
     · have : finSuccEquiv' (2 : Fin 4) 2 = none := by decide
-      simp [this, Fin.snoc]
+      simp [Fin.snoc]
     · show ((finSuccEquiv' (2 : Fin 4)) (Fin.last 3)).elim (UΩ * xΩ 0 + WΩ * xΩ 1) b₃ =
         (Fin.snoc (α := fun _ => Ω) (Fin.snoc (α := fun _ => Ω) xΩ (UΩ * xΩ 0 + WΩ * xΩ 1)) UΩ
           (Fin.last 3) : Ω)
@@ -389,7 +394,7 @@ theorem exists_ne_zero_forall_fibre
   have hgC_inj : Function.Injective g_C := by
     have : (g_C : C2 → Ω) = (algebraMap KX Ω) ∘ (MvPolynomial.map (algebraMap A' Kf)) := by
       have h := congrArg (fun f : C2 →+* Ω => (f : C2 → Ω)) hgC_eq
-      simpa using h
+      exact h
     rw [this]
     exact (IsFractionRing.injective KX Ω).comp
       (MvPolynomial.map_injective _ (IsFractionRing.injective A' Kf))
@@ -410,7 +415,7 @@ theorem exists_ne_zero_forall_fibre
     convert h using 1
     funext i
     simp only [Function.comp_apply, hgCρ]
-    fin_cases i <;> simp [ι', hb₃0, hb₃1, hξ']
+    fin_cases i <;> simp [ι', hb₃0, hb₃1]
   have hρ_inj : Function.Injective (rho k A' u w) := hρv
 
   letI : Algebra R3 C2 := (rho k A' u w).toRingHom.toAlgebra
@@ -532,7 +537,7 @@ theorem algebraicIndependent_ratio (k : Type u) [Field k] {L : Type*} [Field L] 
       rw [(Polynomial.monic_X_sub_C _).natDegree_mul (Polynomial.monic_X_sub_C _),
         Polynomial.natDegree_X_sub_C, Polynomial.natDegree_X_sub_C]
     have hPeval : Polynomial.aeval (τ 0) P = D := by
-      simp only [P, map_mul, map_sub, Polynomial.aeval_X, Polynomial.aeval_C, hD]
+      simp only [P, map_mul, map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
       rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
     rw [← hPeval] at hDalg
     exact hDalg.of_aeval P (by rw [hPdeg]; norm_num)
@@ -609,7 +614,7 @@ theorem irredHyp
   obtain ⟨s, g, hg, hfin, hs⟩ := exists_noether_two_le k hA
   let i₀ : Fin s := ⟨0, by omega⟩
   let i₁ : Fin s := ⟨1, by omega⟩
-  have hi : i₀ ≠ i₁ := by simp [i₀, i₁, Fin.ext_iff]
+  have hi : i₀ ≠ i₁ := by simp [i₀, Fin.ext_iff]
   let ι : Fin 2 → Fin s := ![i₀, i₁]
   have hι : Function.Injective ι := by
     intro a b hab
@@ -662,7 +667,7 @@ theorem irredHyp
       hT.map' (f := IsScalarTower.toAlgHom k A (FractionRing A'))
         ((IsFractionRing.injective A' (FractionRing A')).comp hinjA')
     have hτ1 : τ 1 = algebraMap A' (FractionRing A') t₂' := by
-      simp only [τ, hT1, ht₂']
+      simp only [τ, hT1]
       exact IsScalarTower.algebraMap_apply A A' (FractionRing A') t₂
     rw [← hτ1]
     refine algebraicIndependent_ratio k τ hτ α₁ β₁ α₂ β₂ _ ?_
@@ -770,7 +775,7 @@ theorem irredHyp
   set J : Ideal (MvPolynomial (Fin 2) A') := n.map ρ.toRingHom with hJ
 
   have hnle : n ≤ Ideal.span (Set.range fun i : Fin 3 => (X i - C (a i) : MvPolynomial (Fin 3) k)) :=
-    fun p hp => mem_span_X_sub_C_of_aeval_eq_zero a (by simp [MvPolynomial.aeval_eq_eval] at hp ⊢; exact hp)
+    fun p hp => mem_span_X_sub_C_of_aeval_eq_zero a (by simp at hp ⊢; exact hp)
   have hJle : J ≤ (Ideal.span {h}).comap ψ.toRingHom := by
     rw [hJ]
     refine (Ideal.map_mono hnle).trans ?_
@@ -793,12 +798,12 @@ theorem irredHyp
     have : (X 0 - C (algebraMap k A' (a 1)) : MvPolynomial (Fin 2) A') = ρ (X 1 - C (a 1)) := by
       rw [map_sub, hρX1, hρC]
     rw [this]
-    exact Ideal.mem_map_of_mem _ (by simp [n, RingHom.mem_ker])
+    exact Ideal.mem_map_of_mem _ (by simp [n])
   have hX1J : (X 1 - C (algebraMap k A' (a 2)) : MvPolynomial (Fin 2) A') ∈ J := by
     have : (X 1 - C (algebraMap k A' (a 2)) : MvPolynomial (Fin 2) A') = ρ (X 2 - C (a 2)) := by
       rw [map_sub, hρX2, hρC]
     rw [this]
-    exact Ideal.mem_map_of_mem _ (by simp [n, RingHom.mem_ker])
+    exact Ideal.mem_map_of_mem _ (by simp [n])
   have hkerJ : RingHom.ker ψ.toRingHom ≤ J := by
     intro p hp
     have hp' : MvPolynomial.aeval av p = 0 := hp
@@ -816,12 +821,12 @@ theorem irredHyp
       ring
     rw [this]
     refine J.sub_mem (J.sub_mem ?_ (J.mul_mem_left _ hX0J)) (J.mul_mem_left _ hX1J)
-    exact Ideal.mem_map_of_mem _ (by simp [n, RingHom.mem_ker])
+    exact Ideal.mem_map_of_mem _ (by simp [n])
   have hmapJ : J.map ψ.toRingHom = Ideal.span {h} := by
     refine le_antisymm ?_ ?_
     · exact (Ideal.map_mono hJle).trans Ideal.map_comap_le
     · rw [Ideal.span_singleton_le_iff_mem]
-      have : ψ.toRingHom (C h) = h := by simp [ψ]
+      have : ψ.toRingHom (C h) = h := by simp
       rw [← this]
       exact Ideal.mem_map_of_mem _ hChJ
 

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Twisted_map_splitProductChart
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Twisted_map_splitProductChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open MeasureTheory
 

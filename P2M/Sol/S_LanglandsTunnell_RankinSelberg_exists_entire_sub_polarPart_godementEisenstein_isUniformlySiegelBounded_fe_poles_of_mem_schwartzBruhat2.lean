@@ -1,27 +1,25 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_AutomorphicForm_InducedSection
-import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_eq_entirePart_add_polarPart_and_fe_of_thetaInversion
-import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div
-import Theorems.Thm_AutomorphicForm_summable_godementSection_and_bruhatSeries_eq_mul_setIntegral_tsum_of_lintegral_tsum_enorm_lt_top
-import Theorems.Thm_MeasureTheory_differentiable_and_continuous_integral_mul_cpow_of_eventually_norm_mul_rpow_add_rpow_neg_le
-import Theorems.Thm_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
-import Theorems.Thm_NumberField_AdelicFourier_tsum_apply_smul_vecMul_add_eq_ideleNorm_cpow_neg_two_mul_tsum_reflectPair_of_mem_schwartzBruhat2
-import Theorems.Thm_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_smul_vecMul_le_and_continuous_tsum_of_mem_schwartzBruhat2
-import Theorems.Thm_NumberField_AdelicFourier_exists_forall_setIntegral_tsum_norm_apply_smul_vecMul_mul_rpow_le_mul_archHeight_pow_of_mem_integralWindowedSiegelSet
-import Theorems.Thm_NumberField_AdelicFourier_fourierTransform2_mem_schwartzBruhat2_and_reflectPair_mem_schwartzBruhat2
-import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
-import Theorems.Thm_NumberField_TateGlobal_exists_measurableSet_forall_isFundamentalDomain_range_unitsMap_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_eq_entirePart_add_polarPart_and_fe_of_thetaInversion
+public import Theorems.Thm_AutomorphicForm_summable_godementSection_and_bruhatSeries_eq_mul_setIntegral_tsum_of_lintegral_tsum_enorm_lt_top
+public import Theorems.Thm_MeasureTheory_differentiable_and_continuous_integral_mul_cpow_of_eventually_norm_mul_rpow_add_rpow_neg_le
+public import Theorems.Thm_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
+public import Theorems.Thm_NumberField_AdelicFourier_tsum_apply_smul_vecMul_add_eq_ideleNorm_cpow_neg_two_mul_tsum_reflectPair_of_mem_schwartzBruhat2
+public import Theorems.Thm_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_smul_vecMul_le_and_continuous_tsum_of_mem_schwartzBruhat2
+public import Theorems.Thm_NumberField_AdelicFourier_exists_forall_setIntegral_tsum_norm_apply_smul_vecMul_mul_rpow_le_mul_archHeight_pow_of_mem_integralWindowedSiegelSet
+public import Theorems.Thm_NumberField_AdelicFourier_fourierTransform2_mem_schwartzBruhat2_and_reflectPair_mem_schwartzBruhat2
+public import Theorems.Thm_NumberField_TateGlobal_exists_measurableSet_forall_isFundamentalDomain_range_unitsMap_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_sub_polarPart_godementEisenstein_isUniformlySiegelBounded_fe_poles_of_mem_schwartzBruhat2
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-instance] HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
@@ -175,7 +173,7 @@ theorem archHeight_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (h : AdelicG
   · have hzu : IsUnit ((z : AdeleRing (𝓞 F) F).1 v) :=
       (Units.isUnit z).map ((Pi.evalRingHom _ v).comp (RingHom.fst _ _))
     exact not_isUnit_zero (h0 ▸ hzu)
-  all_goals simp [glArch_apply, centralScalar_apply]; try rfl
+  all_goals simp [glArch_apply]; try rfl
 
 variable (F) in
 
@@ -193,7 +191,7 @@ def thetaG (Φ : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ) (m : AdelicGL2 (𝓞 
   ∑' ξ : {ξ : Fin 2 → F // ξ ≠ 0}, Φ (Matrix.vecMul (rowOf F ξ.1) (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)))
 
 theorem rowOf_smul (u : F) (ξ : Fin 2 → F) : rowOf F (u • ξ) = algebraMap F (AdeleRing (𝓞 F) F) u • rowOf F ξ := by
-  funext i; simp [rowOf, Pi.smul_apply, smul_eq_mul, map_mul]
+  funext i; simp [rowOf, Pi.smul_apply, map_mul]
 
 theorem smul_vecMul_eq (t : (AdeleRing (𝓞 F) F)ˣ) (v : Fin 2 → AdeleRing (𝓞 F) F) (m : AdelicGL2 (𝓞 F) F) :
     (t : AdeleRing (𝓞 F) F) • Matrix.vecMul v (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) =
@@ -418,7 +416,7 @@ theorem majorant_upper {C x : ℝ} (hC : 0 ≤ C) (hx : 1 ≤ x) (N : ℕ) :
     C * (1 + x⁻¹ ^ 2) * min 1 (x⁻¹ ^ N) ≤ 2 * C * x ^ (-(N : ℝ)) := by
   have hx0 : 0 < x := lt_of_lt_of_le one_pos hx
   have hinv : x⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hx
-  have h1 : 1 + x⁻¹ ^ 2 ≤ 2 := by nlinarith [pow_le_one₀ (inv_nonneg.mpr hx0.le) hinv (n := 2)]
+  have h1 : 1 + x⁻¹ ^ 2 ≤ 2 := by linarith [pow_le_one₀ (inv_nonneg.mpr hx0.le) hinv (n := 2)]
   have h2 : min 1 (x⁻¹ ^ N) ≤ x ^ (-(N : ℝ)) := by
     rw [Real.rpow_neg hx0.le, Real.rpow_natCast, ← inv_pow]; exact min_le_right _ _
   have h3 : 0 ≤ min 1 (x⁻¹ ^ N) := le_min zero_le_one (pow_nonneg (inv_nonneg.mpr hx0.le) _)
@@ -749,7 +747,7 @@ theorem pointwise (hΩ : IsFundamentalDomain (principalUnits F) Ω ν₀) (hΩm 
     rw [hR', upA, upB, h2c, show (2 : ℂ) - (2 * s + 1) = 1 - 2 * s by ring]
 
   have hs' : 2 < (2 * s + 1).re := by
-    simp only [add_re, mul_re, re_ofNat, im_ofNat, one_re, zero_mul, sub_zero]; linarith
+    simp only [add_re, mul_re, re_ofNat, im_ofNat, one_re, sub_zero]; linarith
   have hs'd : (2 : ℝ) < (2 * s + 1).re := hs'
   have hs'N : (2 * s + 1).re < ((⌈(2 * s + 1).re⌉₊ + 1 : ℕ) : ℝ) := by
     have := Nat.le_ceil ((2 * s + 1).re); push_cast; linarith

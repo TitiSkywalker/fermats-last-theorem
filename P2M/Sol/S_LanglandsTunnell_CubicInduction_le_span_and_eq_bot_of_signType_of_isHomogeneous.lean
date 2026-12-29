@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_le_span_and_eq_bot_of_signType_of_isHomogeneous
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem coeff_aeval_scale (s : Fin 3 → ℂ) (p : R3) (m : Fin 3 →₀ ℕ) :
   classical
   conv_lhs => rw [p.as_sum, map_sum]
   simp only [aeval_scale_monomial, coeff_sum, coeff_monomial]
-  simp only [Finset.sum_ite_eq, Finset.sum_ite_eq', mem_support_iff, ne_eq, ite_not]
+  simp only [Finset.sum_ite_eq', mem_support_iff, ne_eq, ite_not]
   split_ifs with h
   · rw [h, mul_zero]
   · rfl
@@ -184,7 +190,7 @@ theorem lap_sq (c : ℂ) (i : Fin 3) :
   · simp only [Fin.sum_univ_three, pow_two, pderiv_mul, pderiv_C, pderiv_X_self,
       pderiv_X_of_ne ne01, pderiv_X_of_ne ne10, pderiv_X_of_ne ne02, pderiv_X_of_ne ne20,
       pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, map_add, map_zero, Derivation.map_one_eq_zero,
-      zero_mul, mul_zero, one_mul, mul_one, zero_add, add_zero]
+      zero_mul, mul_zero, mul_one, zero_add, add_zero]
     simp only [map_mul, map_ofNat]
     ring
 
@@ -330,5 +336,4 @@ theorem solution
     ((ε 0 = ε b₀ ∧ ε 0 ≠ ε c₀) →
       S 0 = ⊥ ∧
           S 1 ≤ Submodule.span ℂ {(MvPolynomial.X c₀ : MvPolynomial (Fin 3) ℂ)} ∧
-          S 2 ≤ Submodule.span ℂ {(MvPolynomial.X 0 * MvPolynomial.X b₀ : MvPolynomial (Fin 3) ℂ)}) := by
-  exact WsC.SC.main ε S hS hsign b₀ c₀ hb₀ hc₀ hbc
+          S 2 ≤ Submodule.span ℂ {(MvPolynomial.X 0 * MvPolynomial.X b₀ : MvPolynomial (Fin 3) ℂ)}) := WsC.SC.main ε S hS hsign b₀ c₀ hb₀ hc₀ hbc

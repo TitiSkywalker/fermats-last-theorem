@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_WeylSelectors
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeylSelectors
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WeylIntegrable_finprod_norm_eq_relIndex_dilate
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec
@@ -120,7 +125,7 @@ private theorem measure_fibreSlab_eq_relIndex_mul (μ : Measure 𝔸) [μ.IsAddL
   have hcard : Nat.card s = A.relIndex B := hs.card_left
   have hcover : (B : Set 𝔸f) = ⋃ c : s, ((c : B) : 𝔸f) +ᵥ (A : Set 𝔸f) := by
     ext b
-    simp only [Set.mem_iUnion, Set.mem_vadd_set, SetLike.mem_coe]
+    simp only [Set.mem_iUnion, SetLike.mem_coe]
     constructor
     · intro hb
       have hmem : (⟨b, hb⟩ : B) ∈ (Set.univ : Set B) := Set.mem_univ _

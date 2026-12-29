@@ -1,8 +1,14 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_forall_mem_asIdeal_iff_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_forall_mem_asIdeal_iff_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain
 

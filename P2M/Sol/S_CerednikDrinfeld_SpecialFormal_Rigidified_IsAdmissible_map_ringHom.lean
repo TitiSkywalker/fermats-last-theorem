@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
 
 set_option autoImplicit false

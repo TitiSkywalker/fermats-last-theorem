@@ -1,6 +1,12 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FreyPackage_LevelRaising
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FreyPackage_LevelRaising
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace ModularCurve
 

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import Definitions.Def_ModularCurve_ModularUnit
-import P2M.Util
-import P2M.Sol.S_ModularCurve_kirchhoffCount_eq_eisensteinNumerator_of_massFormula
+module
+public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Definitions.Def_ModularCurve_ModularUnit
+public import P2M.Sol.S_ModularCurve_kirchhoffCount_eq_eisensteinNumerator_of_massFormula
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve Finset
 namespace ModularCurve

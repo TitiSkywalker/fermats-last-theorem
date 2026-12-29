@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PowerSeries_dvd_coeff_of_smul_eq_mul_X_add_C_pow_sub_X_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_irreducible
 
 set_option autoImplicit false
@@ -63,7 +67,7 @@ theorem law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → 
     rw [ih₁, ih₂, mul_add]
   | smul a W' _ ih =>
     intro x g
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     rw [ih]
     ring
 
@@ -80,7 +84,7 @@ theorem smooth_of_mem_cyc (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpen
     · rw [Subgroup.coe_comap]
       refine hK₀.preimage ?_
       show Continuous fun k : G => (MulAut.conj h⁻¹) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       fun_prop
     · intro k hk g
       rw [Subgroup.mem_comap] at hk
@@ -115,7 +119,7 @@ theorem unipotent_add (x y : F) : unipotent (x + y) = unipotent x * unipotent y 
   apply Units.ext
   simp only [Units.val_mul, unipotent_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] ; ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] ; ring
 
 theorem unipotent_zero : (unipotent (0 : F)) = 1 := by
   apply Units.ext
@@ -136,7 +140,7 @@ theorem diagOne_mul_unipotent (y : Fˣ) (x : F) :
   apply Units.ext
   simp only [Units.val_mul, unipotent_val, diagOne_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 variable [TopologicalSpace F] [IsTopologicalRing F]
 
@@ -159,11 +163,11 @@ theorem continuous_diagOne : Continuous (diagOne : Fˣ → GL (Fin 2) F) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![(t : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![((t⁻¹ : Fˣ) : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact (Units.continuous_val.inv₀ fun a => a.ne_zero)
@@ -213,7 +217,7 @@ theorem psiLocal_eq_one_iff (s : F) :
 
     have h1 : (a : ℂ) / (((primesEquiv p : Nat.Primes) : ℕ) : ℂ) ^ k = -(n : ℂ) := by
       have h2 : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
-        simp [Real.pi_ne_zero, Complex.I_ne_zero]
+        simp [Complex.I_ne_zero]
       have h3 : (2 * (Real.pi : ℂ) * Complex.I) * ((a : ℂ) / (((primesEquiv p : Nat.Primes) : ℕ) : ℂ) ^ k) =
           (2 * (Real.pi : ℂ) * Complex.I) * (-(n : ℂ)) := by
         linear_combination -hn
@@ -377,7 +381,7 @@ theorem isCompact_window (n₁ n₀ : ℤ) : IsCompact (window p n₁ n₀) := b
   have himg : Units.val '' window p n₁ n₀ =
       {x : F | WithZero.exp (-n₀) ≤ Valued.v x ∧ Valued.v x ≤ WithZero.exp (-n₁)} := by
     ext x
-    simp only [Set.mem_image, window, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_setOf_eq]
     constructor
     · rintro ⟨u, hu, rfl⟩; exact hu
     · intro hx
@@ -456,7 +460,7 @@ include hw₁ in
 theorem avg_mem (N : ℕ) : avg p w₁ k N ∈ cyc w₀ := by
   have : avg p w₁ k N = ∑ a ∈ Finset.range (natGenerator p ^ (N + k)),
       ψ (-(xa p N a)) • fun g => w₁ (g * unipotent (xa p N a)) := by
-    funext g; simp [avg, Finset.sum_apply]
+    funext g; simp [avg]
   rw [this]
   exact Submodule.sum_mem _ fun a _ => Submodule.smul_mem _ _ (translate_mem_cyc w₀ hw₁ _)
 
@@ -465,13 +469,13 @@ include hlaw hw₁ in
 theorem avg_diagOne (N : ℕ) (y : Fˣ) :
     avg p w₁ k N (diagOne y) = w₁ (diagOne y) *
       ∑ a ∈ Finset.range (natGenerator p ^ (N + k)), ψ (((y : F) - 1) * (varpi p ^ N)⁻¹) ^ a := by
-  simp only [avg, Finset.mul_sum]
+  simp only [Finset.mul_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
   have h1 := kirillov_unipotent_translate p w₀ hlaw hw₁ (xa p N a) y
   simp only at h1
   rw [h1, ← mul_assoc, ← AddChar.map_add_eq_mul, mul_comm, ← AddChar.map_nsmul_eq_pow]
   congr 2
-  simp only [xa, nsmul_eq_mul]
+  simp only [xa]
   ring
 
 include hlaw hw₁ hk in
@@ -483,7 +487,7 @@ theorem psi_sub_one_mul_eq_one {y : Fˣ} (hy : w₁ (diagOne y) ≠ 0) {x : F}
   rw [hk x hx] at h1
   have hψ : ψ ((y : F) * x) = 1 := by
     have := mul_left_injective₀ hy (h1.symm.trans (one_mul _).symm)
-    simpa using this
+    exact this
   have hxint : ψ x = 1 := (psiLocal_eq_one_iff p x).mpr (hx.trans (exp_neg_natCast_le_one k))
   have : ((y : F) - 1) * x = (y : F) * x + (-x) := by ring
   rw [this, AddChar.map_add_eq_mul, hψ, one_mul, AddChar.map_neg_eq_inv, hxint, inv_one]
@@ -532,7 +536,7 @@ theorem eN_mem (N : ℕ) : eN p w₁ k N ∈ cyc w₀ :=
 include hlaw hw₁ hk hm₁ in
 theorem eN_diagOne {N : ℕ} (hN : m₁ ≤ N) (h1 : w₁ 1 ≠ 0) (y : Fˣ) :
     eN p w₁ k N (diagOne y) = if Valued.v ((y : F) - 1) ≤ WithZero.exp (-(N : ℤ)) then 1 else 0 := by
-  simp only [eN, Pi.smul_apply, smul_eq_mul]
+  simp only [eN, Pi.smul_apply]
   rw [avg_diagOne_eq p w₀ hlaw hw₁ hk N y]
   split_ifs with hyN
   · have hy1 : w₁ (diagOne y) = w₁ 1 := by

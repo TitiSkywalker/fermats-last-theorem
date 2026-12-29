@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsFormalModuleVia_mapPt_of_iso
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isODHom_isRigTransport_of_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_isFormalModuleVia_map_and_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsFormalModuleVia_mapPt_of_iso
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isODHom_isRigTransport_of_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_apply_nilEval_natCast_eq_mapPt_act_of_isFormalModuleVia
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_series_isODHom_represents_of_isoVia_of_corr_of_isRigTransport
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -231,7 +235,7 @@ theorem solution
 
       (((X.map (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 B π}))).act (((r : ℕ) : Zp2 r) ^ (ϱ.d + j₁))).comp σ' = ((X.map (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 B π}))).act (((r : ℕ) : Zp2 r) ^ (ϱ'.d + i₁))).comp σ) := by
   classical
-  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+  have h1Λ : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
   have hnat : ∀ m : ℕ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := fun m => by
     have := hΛℤ (m : ℤ); rwa [Int.cast_natCast] at this
 

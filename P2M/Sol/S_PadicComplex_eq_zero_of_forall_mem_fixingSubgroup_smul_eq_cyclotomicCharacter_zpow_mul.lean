@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_PadicComplex_eq_zero_of_forall_smul_eq_cyclotomicCharacter_zpow_mul
-import Theorems.Thm_cyclotomicCharacter_localGaloisToGlobal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Theorems.Thm_PadicComplex_eq_zero_of_forall_smul_eq_cyclotomicCharacter_zpow_mul
+public import Theorems.Thm_cyclotomicCharacter_localGaloisToGlobal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_eq_zero_of_forall_mem_fixingSubgroup_smul_eq_cyclotomicCharacter_zpow_mul
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 theorem S42C4.eq_zero_of_forall_mem_smul_eq_of_finiteIndex
     {G : Type*} [Group G] {L : Type*} [Field L] [MulSemiringAction G L]

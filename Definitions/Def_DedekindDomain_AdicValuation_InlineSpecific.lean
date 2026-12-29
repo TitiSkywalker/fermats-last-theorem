@@ -1,13 +1,19 @@
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.NumberTheory.RamificationInertia.Inertia
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.Topology.Path
-import Mathlib.Algebra.Group.Int.TypeTags
-import Mathlib.RingTheory.Valuation.Discrete.RankOne
+module
+public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Defs
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.NumberTheory.RamificationInertia.Inertia
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import Mathlib.Topology.Path
+public import Mathlib.Algebra.Group.Int.TypeTags
+public import Mathlib.RingTheory.Valuation.Discrete.RankOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 400000
 
@@ -17,7 +23,7 @@ namespace IsDedekindDomain.HeightOneSpectrum
 
 open IsDedekindDomain
 
-private instance {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Countable K]
+instance {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K] [Countable K]
     [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R) :
     TopologicalSpace.SeparableSpace (v.adicCompletion K) where
   exists_countable_dense :=
@@ -127,7 +133,7 @@ lemma emultiplicity_eq_of_valuation_eq_ofAdd {a : A} {k : ℕ}
   have hnz : a ≠ 0 := ne_zero_of_some_le_intValuation _ (le_of_eq hv.symm)
   have hnb : Ideal.span {a} ≠ ⊥ := by
     rwa [ne_eq, Ideal.span_singleton_eq_bot]
-  simp only [intValuation_if_neg _ hnz, WithZero.exp, ofAdd_neg, WithZero.coe_inv, inv_inj,
+  simp only [intValuation_if_neg _ hnz, WithZero.exp, ofAdd_neg, inv_inj,
     WithZero.coe_inj, EmbeddingLike.apply_eq_iff_eq, Nat.cast_inj] at hv
   rw [← hv, UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors v.irreducible hnb,
     count_associates_factors_eq hnb v.isPrime v.ne_bot, normalize_eq]
@@ -180,7 +186,7 @@ lemma exists_adicValued_sub_lt_of_adicValued_le_one {x : (WithVal (v.valuation K
             (valuation K v) ((algebraMap A (WithVal (v.valuation K))) d).ofVal :=
                 mul_le_of_le_one_left' hx
         _ = Valued.v ((algebraMap A (WithVal (v.valuation K))) n) := hnd'
-  simp only [ge_iff_le, WithVal.algebraMap_right_apply, WithVal.valued_toVal] at hge
+  simp only [WithVal.algebraMap_right_apply, WithVal.valued_toVal] at hge
   simp only [valuation_of_algebraMap] at hge
   have hdz : (algebraMap A (WithVal (v.valuation K)) d) ≠ 0 :=
     IsLocalization.to_map_ne_zero_of_mem_nonZeroDivisors _ (fun _ ↦ id) hd
@@ -254,7 +260,7 @@ theorem closureAlgebraMapIntegers_eq_integers :
     · use a
       rfl
     · apply hγ
-      simp only [sub_zero, WithVal.equiv_symm_apply, Set.mem_setOf_eq]
+      simp only [sub_zero, Set.mem_setOf_eq]
       rwa [← (valueGroup₀_equiv_withZeroMulInt_strictMono _).lt_iff_lt,
         valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
         (valuedAdicCompletion_surjective K v)]
@@ -269,7 +275,7 @@ theorem denseRange_of_integerAlgebraMap :
       (algebraMap A (v.adicCompletion K)).range by
     rw [h, closureAlgebraMapIntegers_eq_integers K v]
     exact Subtype.coe_prop x
-  simp only [RingHom.coe_range, ← Set.range_comp']
+  simp only [← Set.range_comp']
   rfl
 
 open Valuation.IsRankOneDiscrete in
@@ -483,7 +489,7 @@ theorem maximalIdeal_eq_span_uniformizer {π : v.adicCompletionIntegers K}
     have hn : ¬(IsUnit x) := fun h =>
       (IsLocalRing.maximalIdeal.isMaximal _).ne_top (Ideal.eq_top_of_isUnit_mem _ hx h)
     replace hn : n ≠ 0 := fun h => by {rw [hu, h, pow_zero, one_mul] at hn; exact hn u.isUnit}
-    simpa [Ideal.mem_span_singleton, hu, IsUnit.dvd_mul_right, Units.isUnit] using dvd_pow_self π hn
+    simpa [Ideal.mem_span_singleton, hu, IsUnit.dvd_mul_right] using dvd_pow_self π hn
 
 instance : Ring.DimensionLEOne (v.adicCompletionIntegers K) where
   maximalOfPrime {𝔭} h𝔭_ne_bot h𝔭_prime := by
@@ -534,8 +540,7 @@ lemma mem_completionIdeal_pow {n : ℕ} (x : v.adicCompletionIntegers K) :
     rw [← ofAdd_nsmul, Nat.smul_one_eq_cast]
   constructor
   · rintro ⟨a, rfl⟩
-    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow, ofAdd_neg,
-      WithZero.coe_inv]
+    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow, ofAdd_neg]
     apply mul_le_of_le_one_of_le a.prop <| le_of_eq hvalπ_pow
   · intro hx
     set a := x.val / (π ^ n) with ha'
@@ -544,7 +549,7 @@ lemma mem_completionIdeal_pow {n : ℕ} (x : v.adicCompletionIntegers K) :
         div_le_one₀ (WithZero.zero_lt_coe _)]
     use ⟨a, ha⟩
     apply Subtype.val_injective
-    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, ha']
+    simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
     rw [div_mul_eq_mul_div₀, mul_div_cancel_right₀]
     apply pow_ne_zero n
     norm_cast

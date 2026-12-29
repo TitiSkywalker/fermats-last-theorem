@@ -1,11 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_projPresentation_pullback_sigma_eq_toProj_eq
-import Theorems.Thm_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_iso_forall_app_eq_of_toProj_eq
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_projPresentation_pullback_sigma_eq_toProj_eq
+public import Theorems.Thm_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_iso_forall_app_eq_of_toProj_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_isThetaAdapted_of_iso
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
@@ -95,7 +99,7 @@ theorem actTop_conj {X X' : Scheme.{0}} (M : X.Modules) (M' : X'.Modules) (b : X
       (pullbackLocalSection b (φ.hom.app ⊤ (pullbackLocalSection a s : Γ((Scheme.Modules.pullback a).obj M, ⊤))) : Γ(((Scheme.Modules.pullback b).obj M), ⊤)) :=
     pullback_map_app_top₂ b a φ.hom s
   unfold actTop
-  simp only [Iso.trans_hom, Iso.app_hom, Iso.app_inv, Iso.symm_hom, Functor.mapIso_hom]
+  simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Functor.mapIso_hom]
   rw [comp_app_apply, comp_app_apply, comp_app_apply, comp_app_apply, comp_app_apply]
   change c.hom.app ⊤
       (((Scheme.Modules.pullback b).map φ.hom).app ⊤
@@ -172,7 +176,7 @@ theorem T_smul (r : R) (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 
     unfold baseScalar
     have h := congrArg (fun φ : pullback f' t ⟶ Spec (CommRingCat.of R) =>
       φ.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r)) (eT_inv_snd t e he)
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [Scheme.Hom.comp_appTop, RingHom.comp_apply] at h
     exact h
   simp only [T]
   rw [pullbackLocalSection_smul]

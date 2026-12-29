@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_unit_eigen_of_tangent
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algEquiv_apply_U_eq_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_powMap_range_eq_fixedPoints
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_unit_eigen_of_tangent
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_algEquiv_apply_U_eq_mul
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_powMap_range_eq_fixedPoints
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_algHom_range_eq_fixedPoints_apply_U_apply_V_of_tangent
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem rescale_X_eq (c : Fin 2 → Ô) (i : Fin 2) : rescale c (X i) = C (c i) 
   rw [coeff_rescale, coeff_C_mul, coeff_X]
   split_ifs with h
   · subst h
-    simp only [Finsupp.prod_single_index, pow_zero, pow_one, mul_one]
+    simp only [Finsupp.prod_single_index, pow_zero, pow_one]
   · rw [mul_zero, mul_zero]
 
 theorem not_isUnit_mk_X (π : Ô) (hπu : ¬ IsUnit π) (i : Fin 2) : ¬ IsUnit (mk π (X i)) := by

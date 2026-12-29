@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_realize_eq_div
-import Theorems.Thm_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_realize_eq_div
+public import Theorems.Thm_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_adjoin_coeffEmb_jq_of_forall_isBoundedUnder_realize
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -122,11 +126,11 @@ theorem exists_mdifferentiable_mul_eq {g h : ℍ → ℂ} (hg : MDiff g) (hh : M
   refine ⟨fun τ => ψ τ, ?_, ?_⟩
   · refine UpperHalfPlane.mdifferentiable_iff.mpr (hC.congr fun z hz => ?_)
     have hz' : 0 < z.im := hz
-    simp only [comp_apply, ofComplex_apply_of_im_pos hz', UpperHalfPlane.coe_mk]
+    simp only [comp_apply, ofComplex_apply_of_im_pos hz']
   · have hF : MDiff (fun τ : ℍ => ψ τ) := by
       refine UpperHalfPlane.mdifferentiable_iff.mpr (hC.congr fun z hz => ?_)
       have hz' : 0 < z.im := hz
-      simp only [comp_apply, ofComplex_apply_of_im_pos hz', UpperHalfPlane.coe_mk]
+      simp only [comp_apply, ofComplex_apply_of_im_pos hz']
     have key := eq_of_eq_off_zeros (u := fun τ => ψ τ * h τ) (v := g) hh0
       (hF.continuous.mul hh.continuous) hg.continuous (fun τ hτ => by
         have h1 : h (ofComplex (τ : ℂ)) ≠ 0 := by rwa [ofComplex_apply]
@@ -142,7 +146,7 @@ section CuspGrowth
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
 theorem norm_qParam_lt_one' {h : ℝ} (hh : 0 < h) (τ : ℍ) : ‖Periodic.qParam h (τ : ℂ)‖ < 1 := by
-  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (by simpa using τ.im_pos)
+  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (τ.im_pos)
   simpa using this
 
 theorem exists_qParam_pow_le {h : ℝ} (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
@@ -166,7 +170,7 @@ theorem exists_qParam_pow_le {h : ℝ} (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriod
       simpa using norm_qParam_lt_one' hh τ
     have := hz hq
     rw [eq_cuspFunction τ hh.ne' hper] at this
-    simpa using this
+    exact this
   obtain ⟨n, φ, hφ, hφ0, hev⟩ := hΦ.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hne
   refine ⟨n, ‖φ 0‖ / 2, by positivity, ?_⟩
   have hlow : ∀ᶠ q in 𝓝 (0 : ℂ), ‖φ 0‖ / 2 < ‖φ q‖ :=
@@ -245,7 +249,7 @@ theorem Gamma_le_conj (A : SL(2, ℤ)) :
     ConjAct.toConjAct_smul]
   refine ⟨A * y * A⁻¹,
     Gamma_le_Gamma0 N ((CongruenceSubgroup.Gamma_normal N).conj_mem y hy A), ?_⟩
-  simp [map_mul, map_inv]
+  simp [map_inv]
 
 def translateSL (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (A : SL(2, ℤ)) :
     ModularForm (CongruenceSubgroup.Gamma N) k :=
@@ -453,7 +457,7 @@ theorem coe_liftForm {k : ℤ} (g h : ModularForm (CongruenceSubgroup.Gamma0 N) 
     (⇑(liftForm N g h hh F₀ hF₀ hF m hm)) * ⇑h = ⇑g * ⇑((Δ₀ N).pow m) := by
   rw [coe_liftForm']
   funext τ
-  simp only [Pi.mul_apply, ModularForm.coe_pow, Pi.pow_apply, coe_Δ₀, coe_Δ₁]
+  simp only [Pi.mul_apply, ModularForm.coe_pow, coe_Δ₀, coe_Δ₁]
   rw [mul_right_comm, hF]
 
 theorem qL_liftForm_mul {k : ℤ} (g h : ModularForm (CongruenceSubgroup.Gamma0 N) k) (hh : h ≠ 0)
@@ -467,7 +471,7 @@ theorem qL_liftForm_mul {k : ℤ} (g h : ModularForm (CongruenceSubgroup.Gamma0 
     g ((Δ₀ N).pow m)
   have h3 := ModularForm.qExpansion_pow one_pos (one_mem_strictPeriods_Gamma0 N) (Δ₀ N) m
   rw [coe_liftForm] at h1
-  simp only [qL, ← PowerSeries.coe_mul, ← PowerSeries.coe_pow, ← h1, h2, h3, coe_Δ₀]
+  simp only [← PowerSeries.coe_mul, ← PowerSeries.coe_pow, ← h1, h2, h3, coe_Δ₀]
 
 omit [NeZero N] in
 theorem qL_ne_zero {k : ℤ} (h : ModularForm (CongruenceSubgroup.Gamma0 N) k) (hh : h ≠ 0) :
@@ -476,13 +480,13 @@ theorem qL_ne_zero {k : ℤ} (h : ModularForm (CongruenceSubgroup.Gamma0 N) k) (
   apply hh
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods_Gamma0 N)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using e
+  simpa using e
 
 omit [NeZero N] in
 theorem Δ₀_ne_zero : Δ₀ N ≠ 0 := by
   intro e
   have := congrArg (fun f : ModularForm (CongruenceSubgroup.Gamma0 N) 12 => (f : ℍ → ℂ) I) e
-  exact ModularForm.discriminant_ne_zero I (by simpa using this)
+  exact ModularForm.discriminant_ne_zero I (this)
 
 theorem qL_discriminant_ne_zero : qL ModularForm.discriminant ≠ 0 := by
   rw [← coe_Δ₀ 1]

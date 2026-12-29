@@ -1,15 +1,15 @@
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_psiSq_ne_zero_of_nodal
-import Theorems.Thm_WeierstrassCurve_eval_psiSq_eq_zero_of_singular
-import Theorems.Thm_Polynomial_exists_isRoot_and_valuation_lt_one
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
+public import Theorems.Thm_WeierstrassCurve_psiSq_ne_zero_of_nodal
+public import Theorems.Thm_WeierstrassCurve_eval_psiSq_eq_zero_of_singular
+public import Theorems.Thm_Polynomial_exists_isRoot_and_valuation_lt_one
+public import Definitions.Def_FLTPrelim_Modularity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_torsionBy_residueChar_not_inZeroComponentAt
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -128,7 +128,7 @@ theorem solution
   obtain ⟨n, hn⟩ : ∃ n, (GA.map (residue A)).coeff n ≠ 0 := by
     by_contra hall
     push Not at hall
-    exact hGbar_ne (Polynomial.ext fun m => by simpa using hall m)
+    exact hGbar_ne (Polynomial.ext fun m => hall m)
   rw [Polynomial.coeff_map] at hn
   have hunit : A.valuation ((GA.coeff n : A) : AlgebraicClosure ℚ) = 1 := by
     refine le_antisymm (A.valuation_le_one _) ?_

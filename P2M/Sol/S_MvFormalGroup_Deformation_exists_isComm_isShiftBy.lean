@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_IsShiftBy
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import Theorems.Thm_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
-import Theorems.Thm_MvFormalGroup_mem_firstOrderCocycles_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_IsShiftBy
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+public import Theorems.Thm_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
+public import Theorems.Thm_MvFormalGroup_mem_firstOrderCocycles_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Deformation_exists_isComm_isShiftBy
 
 set_option autoImplicit false
@@ -158,7 +163,7 @@ theorem hasSubst_pert_fam {σ τ : Type} [Fintype σ] (fam : σ → MvPowerSerie
     MvPowerSeries.HasSubst (fun s => fam s + ∑ i, j i • Bf s i) :=
   MvPowerSeries.hasSubst_of_constantCoeff_nilpotent fun s => by
     rw [map_add, hfam, zero_add, map_sum]
-    simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_smul]
+    simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
     exact isNilpotent_sum_mul j hj2 _
 
 include hj2 in

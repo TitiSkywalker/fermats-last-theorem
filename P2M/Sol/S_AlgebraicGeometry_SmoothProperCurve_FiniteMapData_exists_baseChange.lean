@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange
 
 set_option autoImplicit false
@@ -202,7 +208,7 @@ def ΓIso : Γ(pullback c (sm (R := R) R'), (p c R') ⁻¹ᵁ U) ≅ CommRingCat
 lemma ΓIso_hom_eq : (ΓIso c R' U hU halg).hom =
     ((p c R') ⁻¹ᵁ U).topIso.inv ≫ (Φ c R' U hU halg).inv.appTop ≫
       (Scheme.ΓSpecIso (.of (Γ(C, U) ⊗[R] R'))).hom := by
-  simp only [ΓIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, Iso.op_inv, Scheme.Γ_map_op]
+  simp only [ΓIso, Iso.symm_hom, Functor.mapIso_inv, Iso.op_inv, Scheme.Γ_map_op]
   rfl
 
 lemma Φ_hom_appTop_comp_inv_appTop :

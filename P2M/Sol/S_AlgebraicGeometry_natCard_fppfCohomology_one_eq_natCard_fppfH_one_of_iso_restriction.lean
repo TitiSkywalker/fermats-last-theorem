@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Mathlib.CategoryTheory.Sites.EpiMono
-import Mathlib.Algebra.Category.Grp.EpiMono
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import Mathlib.CategoryTheory.Sites.EpiMono
+public import Mathlib.Algebra.Category.Grp.EpiMono
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction
 
 set_option autoImplicit false
@@ -809,5 +815,4 @@ theorem solution
     (X : Sheaf Scheme.fppfTopology.{0} Ab.{1})
     (L : Sheaf (smallFppfTopology specInt) Ab.{1})
     (e : L.obj ≅ (Scheme.Fppf.forget specInt ⋙ Over.forget specInt).op ⋙ X.obj) :
-    Nat.card (fppfCohomology specInt L 1) = Nat.card (FppfCohomologyLES.FppfH X 1) := by
-  exact CECH1DN.natCard_H_one_eq X L e
+    Nat.card (fppfCohomology specInt L 1) = Nat.card (FppfCohomologyLES.FppfH X 1) := CECH1DN.natCard_H_one_eq X L e

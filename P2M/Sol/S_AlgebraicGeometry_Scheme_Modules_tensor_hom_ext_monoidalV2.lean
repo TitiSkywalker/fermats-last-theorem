@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_tensor_hom_ext_monoidalV2
 
 set_option autoImplicit false
@@ -68,5 +73,4 @@ theorem solution
     (h : ∀ (U : X.Opens) (m : Γ(M, U)) (p : Γ(P, U)),
       θ.app U (AlgebraicGeometry.Scheme.Modules.tensorSections m p) =
         θ'.app U (AlgebraicGeometry.Scheme.Modules.tensorSections m p)) :
-    θ = θ' := by
-  exact AlgebraicGeometry.Scheme.Modules.TensorHomExtV2.tensor_hom_ext h
+    θ = θ' := AlgebraicGeometry.Scheme.Modules.TensorHomExtV2.tensor_hom_ext h

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_Deformation_DieudonneModule_exists_addEquiv_prod_apply_eq_map_of_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_Deformation_DieudonneModule_exists_addEquiv_prod_apply_eq_map_of_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isReduced_cartierDual_of_bijective_tensorProduct_isReduced_cartierDual_of_bijective_tensorProduct_comul_zmodp
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem exists_mul_mul_eq_self {E : Type*} [CommRing E] [IsArtinianRing E] [IsRe
   have hs : ∀ I, φ x I * φ x I * s I = φ x I := by
     intro I
     by_cases h : φ x I = 0
-    · simp [s, h]
+    · simp [h]
     · have := Classical.choose_spec ((hF I).mul_inv_cancel h)
       simp only [s, dif_neg h]
       rw [mul_assoc, this, mul_one]
@@ -80,7 +85,7 @@ theorem algHom_apply_eq_algebraMap {k : Type*} [Field k] {E : Type*} [CommRing E
     refine ⟨N, ?_⟩
     have : ψ e' ^ N ∈ (⊥ : Ideal C).jacobson ^ N := Ideal.pow_mem_pow hmem N
     rw [hN] at this
-    simpa using this
+    exact this
 
   obtain ⟨t, ht⟩ := exists_mul_mul_eq_self e'
   have hf : IsIdempotentElem (e' * t) := by
@@ -189,6 +194,6 @@ theorem solution
     intro x
     obtain ⟨m, rfl⟩ := hφsurj x
     have := congrArg (fun v : CartierDual (ZMod p) M => v m) hu
-    simp [CartierDual.map_apply] at this
+    simp at this
     exact this
   exact isReduced_of_injective (CartierDual.map φ) hinj

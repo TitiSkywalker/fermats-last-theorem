@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicFourier
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnramifiedWhittaker_integral_mul_zetaIntegrand_sPartMeasure_ne_zero_of_nonneg_of_le_re
 
 set_option autoImplicit false

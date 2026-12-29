@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Theorems.Thm_AlgebraicCurve_Place_taylorRem_succ_eq_taylorRem_taylorRem_one
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Theorems.Thm_AlgebraicCurve_Place_taylorRem_succ_eq_taylorRem_taylorRem_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_succ_eq_taylorCoeff_taylorRem_one
 
 set_option autoImplicit false

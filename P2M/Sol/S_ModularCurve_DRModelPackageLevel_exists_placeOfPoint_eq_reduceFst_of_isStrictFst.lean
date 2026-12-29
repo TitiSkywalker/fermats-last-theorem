@@ -1,16 +1,18 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_exists_placeOfPoint_eq_reduceFst_of_isStrictFst
 
 set_option autoImplicit false
@@ -111,7 +113,7 @@ theorem solution
     rw [mem_closedPoints_iff] at hz ⊢
     haveI := 𝔓.comp_isClosedImmersion κ (algebraMap (R p) κ) i
     have hpre : (𝔓.comp κ (algebraMap (R p) κ) i).base ⁻¹' {z} = {y0} := by
-      ext y; simp only [Set.mem_preimage, Set.mem_singleton_iff]
+      ext y; simp only [Set.mem_singleton_iff]
       constructor
       · intro hy; exact (𝔓.comp κ (algebraMap (R p) κ) i).isClosedEmbedding.injective (hy.trans hy0.symm)
       · rintro rfl; exact hy0

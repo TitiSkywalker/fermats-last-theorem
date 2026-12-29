@@ -1,13 +1,18 @@
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.Ideal.Quotient.Index
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Theorems.Thm_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.Ideal.Quotient.Index
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
+public import Theorems.Thm_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isFlatAt_of_forall_point_of_finite_index
 
 open scoped TensorProduct
@@ -34,7 +39,7 @@ theorem exists_pow_natCast_mem_of_finite_quotient {P : Type} [CommRing P] [IsLoc
     have hmem : (Ideal.Quotient.mk I (p : P)) ^ k ∈ ((⊥ : Ideal (P ⧸ I)).jacobson) ^ k :=
       hle (Ideal.pow_mem_pow hpmem k)
     rw [hk] at hmem
-    simpa using hmem
+    exact hmem
   rwa [← map_pow, Ideal.Quotient.eq_zero_iff_mem] at hmk
 
 theorem pow_dvd_of_forall_pow_dvd_algebraMap {P : Type} [CommRing P] {n : ℕ}
@@ -73,8 +78,7 @@ theorem mem_span_pow_smul_of_forall_tmul_mem {P : Type} [CommRing P] {n : ℕ}
     obtain ⟨w, -, hw⟩ := h
     refine ⟨(Algebra.TensorProduct.basis (A i) b).repr w j, ?_⟩
     have hrepr := congrArg (fun z => (Algebra.TensorProduct.basis (A i) b).repr z j) hw.symm
-    simpa [Algebra.TensorProduct.basis_repr_tmul, Finsupp.mapRange_apply, map_smul,
-      Finsupp.smul_apply, smul_eq_mul] using hrepr
+    simpa [Algebra.TensorProduct.basis_repr_tmul, Finsupp.mapRange_apply, Finsupp.smul_apply, smul_eq_mul] using hrepr
   have hdvd : ∀ j, (p : P) ^ m ∣ b.repr v j := fun j =>
     pow_dvd_of_forall_pow_dvd_algebraMap hinj hidx m _ (fun i => hcoord i j)
   choose y hy using hdvd
@@ -209,8 +213,8 @@ theorem pointsModel_prod (p : ℕ) {M₁ M₂ : Type} [AddCommGroup M₁] [AddCo
   · ext <;> simp [heT_mul, he₁_add, he₂_add]
   · obtain ⟨h1, h2⟩ := heT_act σ f g hfg
     ext
-    · simpa using he₁_act σ (eT f).1 (eT g).1 h1
-    · simpa using he₂_act σ (eT f).2 (eT g).2 h2
+    · exact he₁_act σ (eT f).1 (eT g).1 h1
+    · exact he₂_act σ (eT f).2 (eT g).2 h2
 
 theorem pointsModel_congr (p : ℕ) {M N : Type} [AddCommGroup M] [AddCommGroup N]
     [DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) M]

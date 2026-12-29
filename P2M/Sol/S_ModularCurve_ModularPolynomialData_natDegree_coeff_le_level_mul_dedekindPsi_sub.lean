@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_phiIrreducible_all
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
+public import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
+public import Theorems.Thm_ModularCurve_phiIrreducible_all
+public import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_natDegree_coeff_le_level_mul_dedekindPsi_sub
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -66,7 +69,7 @@ theorem good_X_sub_C {B : ℤ} (r : LaurentSeries K)
   rcases Nat.lt_trichotomy i 1 with hi | rfl | hi
   · have hi0 : i = 0 := by omega
     subst hi0
-    simp only [↓reduceIte, Nat.cast_zero, zero_sub, neg_mul]
+    simp only [Nat.cast_zero, zero_sub, neg_mul]
     simpa using hr
   · simp
   · have h1 : (1 : ℕ) ≠ i := by omega
@@ -79,7 +82,7 @@ theorem good_prod {B : ℤ} {ι : Type*} (s : Finset ι) (r : ι → LaurentSeri
     Good B (∏ j ∈ s, (X - C (r j))) s.card := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using good_one B
+  | empty => exact good_one B
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.card_insert_of_notMem ha, Nat.add_comm]
     exact good_mul (good_X_sub_C _ (hr a (Finset.mem_insert_self a s)))
@@ -165,7 +168,7 @@ theorem main (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (i : ℕ) :
   set ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / N) with hζ_def
   have hζ : IsPrimitiveRoot ζ N := Complex.isPrimitiveRoot_exp N hN0
   have hζ0 : ζ ≠ 0 := hζ.ne_zero hN0
-  have hζu : IsPrimitiveRoot ((Units.mk0 ζ hζ0 : ℂˣ) : ℂ) N := by simpa using hζ
+  have hζu : IsPrimitiveRoot ((Units.mk0 ζ hζ0 : ℂˣ) : ℂ) N := hζ
 
   have hprod := minpoly_jqN_map_eq_prod_slots (K := ℂ) N (Units.mk0 ζ hζ0) hζu
     (fun d _ _ => ⟨finrank_adjoin_jqN_eq_dedekindPsi d, modularFunctionField_eq_full d⟩)
@@ -191,10 +194,10 @@ theorem main (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (i : ℕ) :
   set y : LaurentSeries ℂ := coeffEmb ℂ (qExpand ℚ N (evalAtJ c)) with hy
   have hyeq : y = (∏ x ∈ S, (X - C (r x))).coeff i := by
     rw [← hprod', coeff_map, ModularPolynomialData.toAdjoin, coeff_map, hy, hφ]
-    simp only [RingHom.coe_comp, Function.comp_apply]
+    simp only [RingHom.coe_comp]
     congr 2
     have := congrArg (fun f : Polynomial ℤ →+* LaurentSeries ℚ => f c) algebraMap_comp_evalAtJGen
-    simpa using this.symm
+    exact this.symm
 
   have hgood := good_prod (K := ℂ) (B := (N : ℤ) * N) S r fun x hx => by
     have hx1 : x.1 ∈ N.divisors := (Finset.mem_sigma.mp hx).1
@@ -211,9 +214,9 @@ theorem main (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (i : ℕ) :
   have hineq := WithTop.coe_le_coe.mp (hlow.trans hup)
 
   have hNpos : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN0
-  have h1 : ((c.natDegree : ℤ)) * N ≤ ((dedekindPsi N : ℤ) - i) * N * N := by nlinarith
+  have h1 : ((c.natDegree : ℤ)) * N ≤ ((dedekindPsi N : ℤ) - i) * N * N := by linarith
   have h2 : (c.natDegree : ℤ) ≤ ((dedekindPsi N : ℤ) - i) * N :=
-    le_of_mul_le_mul_right (by nlinarith) hNpos
+    le_of_mul_le_mul_right (by linarith) hNpos
   have h3 : (c.natDegree : ℤ) ≤ ((N * (dedekindPsi N - i) : ℕ) : ℤ) := by
     push_cast [Nat.cast_sub hiψ]; linarith
   exact_mod_cast h3

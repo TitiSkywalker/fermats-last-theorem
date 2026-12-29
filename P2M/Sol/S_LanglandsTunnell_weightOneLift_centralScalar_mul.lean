@@ -1,14 +1,15 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Definitions.Def_AutomorphicForm_ArchType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_weightOneLift_centralScalar_mul
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -329,7 +330,7 @@ private theorem slash_one_scalar (c : GL (Fin 2) ℝ) (r : ℝ) (hr : 0 < r)
   funext z
   rw [ModularForm.slash_apply, σ, if_pos hdetpos, hsmul z, denom, h10, h11]
   simp only [ContinuousAlgEquiv.refl_apply, Complex.ofReal_zero, zero_mul, zero_add, sub_self,
-    zpow_zero, mul_one, _root_.zpow_neg, zpow_one, Complex.ofReal_inv]
+    zpow_zero, _root_.zpow_neg, zpow_one, Complex.ofReal_inv]
   ring
 
 private theorem weightOneArchLift_scalar_mul (c h : GL (Fin 2) ℝ) (r : ℝ) (hr : 0 < r)
@@ -696,7 +697,7 @@ private theorem coe_distribHaarChar_unitPart
     finprod_eq_one_of_forall_eq_one (norm_snd_unitPart x), mul_one, Fintype.prod_unique,
     show (default : InfinitePlace ℚ) = Rat.infinitePlace from Subsingleton.elim _ _, norm_fst_unitPart]
   have hmult : (Rat.infinitePlace).mult = 1 := by
-    simp [InfinitePlace.mult, Rat.isReal_infinitePlace]
+    simp [Rat.isReal_infinitePlace]
   rw [hmult, pow_one]
 
 private theorem coe_distribHaarChar_eq_archCoord
@@ -898,11 +899,11 @@ private theorem twistMat_apply_11 {n : ℕ} (d m a : ℤ) (hdet : d * a - m * n 
 
 private theorem twistMat_inv_apply_10 {n : ℕ} (d m a : ℤ) (hdet : d * a - m * n = 1) :
     (twistMat (n := n) d m a hdet)⁻¹ 1 0 = -(n : ℤ) := by
-  simp [twistMat, Matrix.SpecialLinearGroup.SL2_inv_expl]
+  simp [twistMat]
 
 private theorem twistMat_inv_apply_11 {n : ℕ} (d m a : ℤ) (hdet : d * a - m * n = 1) :
     (twistMat (n := n) d m a hdet)⁻¹ 1 1 = d := by
-  simp [twistMat, Matrix.SpecialLinearGroup.SL2_inv_expl]
+  simp [twistMat]
 
 private theorem twistMat_mem_Gamma0 {n : ℕ} (d m a : ℤ) (hdet : d * a - m * n = 1) :
     twistMat (n := n) d m a hdet ∈ Gamma0 n := by

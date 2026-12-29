@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_exists_smul_toricPoint_eq_toricPoint_galoisValues_comp_mapDomainAlgHom
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_exists_comp_toricLift_fibreRestrictAlong_eq_toricLift_comp_mapDomainAlgHom
-import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_exists_smul_toricPoint_eq_toricPoint_galoisValues_comp_mapDomainAlgHom
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_exists_comp_toricLift_fibreRestrictAlong_eq_toricLift_comp_mapDomainAlgHom
+public import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_frobMatrix_comp_torusMatrix_eq_id_of_forall_prime_pow_smul_toricPoint
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
@@ -42,7 +46,7 @@ theorem exists_isPrimitiveRoot_valuationSubring (A : ValuationSubring (Algebraic
   have hprim : IsPrimitiveRoot z ℓ := (Polynomial.isRoot_cyclotomic_iff).mp hz
   have hzA : z ∈ A := mem_valuationSubring_of_pow_eq_one A (NeZero.pos ℓ) hprim.pow_eq_one
   refine ⟨⟨z, hzA⟩, ?_⟩
-  exact IsPrimitiveRoot.of_map_of_injective (f := A.subtype) (by exact hprim) Subtype.val_injective
+  exact IsPrimitiveRoot.of_map_of_injective (f := A.subtype) (hprim) Subtype.val_injective
 
 theorem pow_val_add {R : Type*} [Monoid R] {ℓ : ℕ} [NeZero ℓ] (a : R) (ha : a ^ ℓ = 1) (x y : ZMod ℓ) :
     a ^ (x + y).val = a ^ x.val * a ^ y.val := by
@@ -320,7 +324,7 @@ theorem toricPoint_injective (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m 
   have h5 : Spec.map (CommRingCat.ofHom χ.toRingHom) = Spec.map (CommRingCat.ofHom χ'.toRingHom) :=
     (cancel_mono (O.toricLift m hm).1).mp h4
   have h6 := congrArg CommRingCat.Hom.hom (Spec.map_injective h5)
-  simp only [CommRingCat.hom_ofHom] at h6
+  simp only at h6
   exact AlgHom.ext fun x => congrFun (congrArg DFunLike.coe h6) x
 
 theorem toricPoint_convMul (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m : ℕ) (hm : 0 < m)
@@ -359,7 +363,7 @@ theorem pts_symm_comp_toricPoint_eq (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA 
       O.toricPoint m hm (θ.comp (AddMonoidAlgebra.mapDomainAlgHom ↥A ↥A Mbar)) := by
   apply O.pts.injective
   apply Subtype.ext
-  simp only [JZeroNeronObjectAtP.toricPoint, Equiv.apply_symm_apply, NeronModelInfra.schemeHomOverComp_coe]
+  simp only [JZeroNeronObjectAtP.toricPoint, Equiv.apply_symm_apply]
   show (genOfBaseChangePt Λ.hσA _).1 ≫ φU.1 = (genOfBaseChangePt Λ.hσA _).1
   rw [← hfac θ]
   simp only [genOfBaseChangePt, castOver, RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe,

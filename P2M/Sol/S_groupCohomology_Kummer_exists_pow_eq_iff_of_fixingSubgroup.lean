@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_exists_rootOfUnity_coboundary
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_exists_rootOfUnity_coboundary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_Kummer_exists_pow_eq_iff_of_fixingSubgroup
 
 set_option autoImplicit false

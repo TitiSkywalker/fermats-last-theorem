@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AbelFibreSum
-import Theorems.Thm_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice
-import Theorems.Thm_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AbelFibreSum
+public import Theorems.Thm_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_abelJacobi_mem_periodLattice_of_meromorphicOrderAt_eq_card_stabilizer
 attribute [-simp] ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 
@@ -119,7 +123,7 @@ scoped instance finite_stabilizer (τ : ℍ) :
   exact this.to_subtype
 
 theorem neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma0 N := by
-  simp [CongruenceSubgroup.Gamma0_mem]
+  simp
 
 theorem two_le_card_stabilizer (τ : ℍ) :
     2 ≤ Nat.card (MulAction.stabilizer (CongruenceSubgroup.Gamma0 N) τ) := by
@@ -291,7 +295,7 @@ theorem mapDomain_eq_zero_of_order_eq_top (F : ℍ → ℂ)
     exact_mod_cast h.symm
   rcases mul_eq_zero.1 h' with h1 | h1
   · exact absurd (by exact_mod_cast h1) (orbifoldIndex_pos N ξ.out).ne'
-  · simpa using h1
+  · exact h1
 
 end Degenerate
 
@@ -358,7 +362,7 @@ theorem abelFibreSum_zero_sub_abelFibreSum_inv_zero (F : ℍ → ℂ)
     rw [h1]
     have hne : (ModularCurve.orbifoldIndex N ξ.out : ℂ) ≠ 0 := by
       exact_mod_cast (he_pos ξ).ne'
-    simp only [hk, he]
+    simp only [hk]
     push_cast
     rw [mul_div_cancel_left₀ _ hne]
   have hsuppF : Function.support sF ⊆ ↑cq.support := by
@@ -461,7 +465,7 @@ theorem abel_necessity (c : UpperHalfPlane →₀ ℤ)
       ((countable_cuspValues F).union (Set.countable_singleton 0)).union
         ((countable_cuspValues G).image _)
     exact (hcount.dense_compl ℝ).nonempty
-  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_singleton_iff, Set.mem_image, not_or,
+  simp only [Set.mem_compl_iff, Set.mem_union, Set.mem_image, not_or,
     not_exists, not_and] at ht
   obtain ⟨⟨htF, ht0⟩, htG⟩ := ht
   have htG' : t⁻¹ ∉ cuspValues G := fun h => htG t⁻¹ h (inv_inv t)

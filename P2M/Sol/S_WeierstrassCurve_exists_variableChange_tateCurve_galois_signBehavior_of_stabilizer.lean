@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_TateCurve_TateParameter
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
-import Theorems.Thm_TateCurve_nnnorm_twistParam_curve_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TateParameter
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
+public import Theorems.Thm_TateCurve_nnnorm_twistParam_curve_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_tateCurve_galois_signBehavior_of_stabilizer
 
 open scoped NNReal WeierstrassCurve.Affine
@@ -110,7 +115,7 @@ theorem solution
 
   have hσmid : ((⟨Units.mk0 s hs0, 0, 0, 0⟩ : VariableChange _).map σ.toAlgHom.toRingHom)
       = (⟨Units.map (σ.toAlgHom.toRingHom : _ →* _) (Units.mk0 s hs0), 0, 0, 0⟩ : VariableChange _) := by
-    ext <;> simp [VariableChange.map]
+    ext <;> simp
 
   set C : VariableChange (AlgebraicClosure ℚ_[p]) :=
     (A.map f) * (⟨Units.mk0 s hs0, 0, 0, 0⟩ : VariableChange _) * (B.map f) with hC
@@ -145,7 +150,7 @@ theorem solution
             : VariableChange (AlgebraicClosure ℚ_[p]))
           = (⟨-1, 0, 0, 0⟩ : VariableChange _) * ⟨Units.mk0 s hs0, 0, 0, 0⟩ := by
       refine VariableChange.ext (Units.ext ?_) ?_ ?_ ?_
-      · simp only [VariableChange.mul_def, Units.val_mul, Units.coe_map, MonoidHom.coe_coe,
+      · simp only [VariableChange.mul_def, Units.val_mul, MonoidHom.coe_coe,
           Units.val_mk0, Units.val_neg, Units.val_one]
         exact hσsneg.trans (neg_one_mul s).symm
       all_goals simp [VariableChange.mul_def]
@@ -184,7 +189,7 @@ theorem solution
         rw [hDu] at hu1
         have hK : (-1 : AlgebraicClosure ℚ_[p]) = 1 := by
           have := Units.ext_iff.mp hu1
-          simpa [Units.val_neg, Units.val_one] using this
+          simpa [Units.val_one] using this
         exact (two_ne_zero : (2 : AlgebraicClosure ℚ_[p]) ≠ 0) (by linear_combination -hK)
       · exact hι
     rw [hσC_eq, hDι]

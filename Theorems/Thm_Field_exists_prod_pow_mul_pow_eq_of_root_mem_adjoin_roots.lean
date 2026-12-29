@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Field_exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Field_exists_prod_pow_mul_pow_eq_of_root_mem_adjoin_roots
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

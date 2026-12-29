@@ -1,7 +1,14 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_TensorProduct_exists_eq_one_tmul_of_map_eq_one_tmul_of_mul_one_tmul_eq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_TensorProduct_exists_eq_one_tmul_of_map_eq_one_tmul_of_mul_one_tmul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open scoped TensorProduct

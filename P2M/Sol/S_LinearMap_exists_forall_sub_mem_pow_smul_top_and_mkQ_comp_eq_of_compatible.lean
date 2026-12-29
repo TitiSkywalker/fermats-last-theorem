@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
-import Theorems.Thm_LinearMap_exists_forall_mem_pow_smul_top_of_range_le_pow_smul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_exists_forall_exists_mkQ_comp_eq_factor_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_forall_sub_mem_pow_smul_top_and_mkQ_comp_eq_of_compatible
 
 set_option autoImplicit false

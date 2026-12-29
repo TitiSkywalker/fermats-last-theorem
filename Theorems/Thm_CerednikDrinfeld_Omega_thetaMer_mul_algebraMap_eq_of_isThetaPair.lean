@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Omega_thetaMer_mul_algebraMap_eq_of_isThetaPair
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Omega_thetaMer_mul_algebraMap_eq_of_isThetaPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

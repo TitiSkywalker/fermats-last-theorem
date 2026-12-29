@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_mem_primeHeckeSet_of_finiteAdeleEvalAt_eq_conj_diagonal
 
 set_option autoImplicit false
@@ -49,7 +52,7 @@ theorem intM_step {k₁ k₂ : GL (Fin 2) K}
     (hk₁ : IntM O (k₁ : Matrix (Fin 2) (Fin 2) K)) (hk₂ : IntM O (k₂ : Matrix (Fin 2) (Fin 2) K))
     {t : K} (ht : t ∈ O) :
     IntM O ((k₁ : Matrix (Fin 2) (Fin 2) K) * Matrix.diagonal ![(1 : K), t] * (k₂ : Matrix (Fin 2) (Fin 2) K)) :=
-  (hk₁.mul (IntM.diagonal fun i => by fin_cases i <;> simp [ht, one_mem])).mul hk₂
+  (hk₁.mul (IntM.diagonal fun i => by fin_cases i <;> simp [ht])).mul hk₂
 
 theorem intM_smul_step_inv {k₁ k₂ : GL (Fin 2) K}
     (hk₁i : IntM O ((k₁⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))
@@ -58,7 +61,7 @@ theorem intM_smul_step_inv {k₁ k₂ : GL (Fin 2) K}
     IntM O (t • (((k₂⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) * Matrix.diagonal ![(1 : K), t⁻¹] *
         ((k₁⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))) := by
   rw [← smul_mul_assoc, ← mul_smul_comm, ← Matrix.diagonal_smul]
-  exact (hk₂i.mul (IntM.diagonal fun i => by fin_cases i <;> simp [ht, ht0, one_mem])).mul hk₁i
+  exact (hk₂i.mul (IntM.diagonal fun i => by fin_cases i <;> simp [ht, ht0])).mul hk₁i
 
 theorem inv_mem_of_intM_step_inv {k₁ k₂ : GL (Fin 2) K}
     (hk₁ : IntM O (k₁ : Matrix (Fin 2) (Fin 2) K)) (hk₂ : IntM O (k₂ : Matrix (Fin 2) (Fin 2) K)) {t : K}
@@ -73,7 +76,7 @@ theorem inv_mem_of_intM_step_inv {k₁ k₂ : GL (Fin 2) K}
         fun _ _ _ _ _ => by simp only [mul_assoc], Units.mul_inv, Units.inv_mul, one_mul, mul_one]
     rw [← this]
     exact (hk₂.mul hB).mul hk₁
-  simpa [Matrix.diagonal] using hD' 1 1
+  simpa using hD' 1 1
 
 theorem inv_mem_of_intM_of_smul_eq_step {k₁ k₂ : GL (Fin 2) K}
     (hk₁i : IntM O ((k₁⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))
@@ -90,7 +93,7 @@ theorem inv_mem_of_intM_of_smul_eq_step {k₁ k₂ : GL (Fin 2) K}
         fun _ _ _ _ _ => by simp only [mul_assoc], Units.inv_mul, Units.mul_inv, one_mul, mul_one]
   have h00 : t * Y' 0 0 = 1 := by
     have := congrArg (fun N : Matrix (Fin 2) (Fin 2) K => N 0 0) hY'
-    simpa [Matrix.diagonal] using this
+    simpa using this
   rw [← eq_inv_of_mul_eq_one_right h00]
   exact hint 0 0
 

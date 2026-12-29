@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Theorems.Thm_WeierstrassCurve_j_mem_of_a_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Theorems.Thm_WeierstrassCurve_j_mem_of_a_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluQuotient_j_mem_of_mem
 
 set_option autoImplicit false

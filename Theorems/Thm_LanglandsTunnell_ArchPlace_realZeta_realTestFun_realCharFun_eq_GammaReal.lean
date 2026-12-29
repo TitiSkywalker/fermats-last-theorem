@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero
 
 set_option autoImplicit false

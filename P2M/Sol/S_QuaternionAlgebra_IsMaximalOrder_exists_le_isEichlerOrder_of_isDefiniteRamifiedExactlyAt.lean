@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
-import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
+public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
+public import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_forall_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_le_isEichlerOrder_of_isDefiniteRamifiedExactlyAt
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -238,7 +240,7 @@ theorem assembly {q : ℕ} (hq : q.Prime) (hB : QuaternionAlgebra.IsDefiniteRami
       have hφy1 : (φ v hv) (y v : ℍ[ℚ, a, b] ⊗[ℚ] (Kv v)) =
           (h v hv : Matrix (Fin 2) (Fin 2) (Kv v)) * xM v * ((h v hv)⁻¹ : GL (Fin 2) (Kv v)) := by
         have := congrArg Units.val hφy
-        simp [Units.val_mul] at this ⊢
+        simp at this ⊢
         exact this
       have hφy2 : (φ v hv) ((y v)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] (Kv v))ˣ) =
           (h v hv : Matrix (Fin 2) (Fin 2) (Kv v)) * (xM v)⁻¹ * ((h v hv)⁻¹ : GL (Fin 2) (Kv v)) := by

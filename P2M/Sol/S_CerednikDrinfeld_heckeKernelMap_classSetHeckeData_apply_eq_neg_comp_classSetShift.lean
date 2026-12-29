@@ -1,9 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_CerednikDrinfeld_uHeckeSet_cosets_eq_finiteIdeleStabilizer_mul_of_conjByFiniteIdele_meetOrder_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_CerednikDrinfeld_uHeckeSet_cosets_eq_finiteIdeleStabilizer_mul_of_conjByFiniteIdele_meetOrder_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_heckeKernelMap_classSetHeckeData_apply_eq_neg_comp_classSetShift
 attribute [-instance] CerednikDrinfeld.CosetGraph.projGraphAction CerednikDrinfeld.CosetGraph.projVertMulAction CerednikDrinfeld.CosetGraph.awayVertMulAction CerednikDrinfeld.CosetGraph.actionKer_normal CerednikDrinfeld.CosetGraph.vertMulAction CerednikDrinfeld.Mumford.dartAction IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
@@ -57,7 +61,7 @@ theorem b_eq_a_shift (R : Submodule ℤ ℍ[ℚ, a, b]) (n : 𝔾)
 
 theorem pushforward_apply {E V : Type*} [Fintype E] [DecidableEq V] (f : E → V) (x : E → ℤ) (v : V) :
     pushforward f x v = ∑ e, (if f e = v then 1 else 0) * x e := by
-  simp [pushforward, Matrix.mulVec, dotProduct, degeneracyMatrix, Matrix.of_apply]
+  simp [pushforward, Matrix.mulVec, dotProduct, degeneracyMatrix]
 
 section Counting
 
@@ -121,10 +125,10 @@ theorem Bset_eq_union {R : Submodule ℤ ℍ[ℚ, a, b]} {n : 𝔾} {q : ℕ}
     by_cases hu : u ∈ US
     · refine Or.inr ⟨?_, ?_⟩
       · rw [QuotientGroup.eq]
-        simpa [mul_assoc] using hnUS u⁻¹ (inv_mem hu)
+        simpa using hnUS u⁻¹ (inv_mem hu)
       · rw [← hi]
         refine hmk (u * n) n ?_
-        simpa [mul_assoc] using hnUS u⁻¹ (inv_mem hu)
+        simpa using hnUS u⁻¹ (inv_mem hu)
     · obtain ⟨h, hh, hhu⟩ := hU3 u huR hu
       refine Or.inl ⟨h, hh, ?_, ?_⟩
       · rw [QuotientGroup.eq]; exact hhu
@@ -133,7 +137,7 @@ theorem Bset_eq_union {R : Submodule ℤ ℍ[ℚ, a, b]} {n : 𝔾} {q : ℕ}
     · obtain ⟨u, huR, -, hhu⟩ := hU2 h hh
       refine ⟨u, huR, ?_, ?_⟩
       · rw [QuotientGroup.eq]
-        simpa using inv_mem hhu
+        exact inv_mem hhu
       · rw [← hi]; exact hmk h (u * n) hhu
     · exact ⟨1, one_mem _, by rw [one_mul], by rw [one_mul]; exact hi⟩
   · rw [Set.disjoint_left]
@@ -239,7 +243,7 @@ theorem sum_heckeKernel_mul_eq {R : Submodule ℤ ℍ[ℚ, a, b]} {n : 𝔾} {q 
       · intro h; rw [← h, hsq]
       · intro h; rw [h, hsq]
     simp_rw [ncard_B0set, hiff]
-    simp [ite_mul]
+    simp
 
   calc ∑ j, heckeKernel (Submodule.finiteIdeleStabilizer (meetOrder R n)) (uHeckeSet R n q) j i * x j
       = ∑ j, (((Bset R n j.out i).ncard : ℤ) - (B0set R n j.out i).ncard) * x j := by
@@ -295,6 +299,6 @@ theorem solution
   funext i
   show ((classSetHeckeData N q Λ R n).T ⟨q, Fact.out⟩).mulVecLin (x : ClassSet (Submodule.finiteIdeleStabilizer (meetOrder R n)) → ℤ) i = _
   rw [hT, Matrix.mulVecLin_apply]
-  simp only [Matrix.mulVec, dotProduct, classSetHeckeMatrix, Matrix.of_apply]
+  simp only [Matrix.mulVec, dotProduct, Matrix.of_apply]
   exact sum_heckeKernel_mul_eq hn.isOrder hSR hU1 hU2 hU3 hsq _ hxa i
 

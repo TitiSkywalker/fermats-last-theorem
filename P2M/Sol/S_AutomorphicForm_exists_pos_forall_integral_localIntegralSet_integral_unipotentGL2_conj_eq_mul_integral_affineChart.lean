@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_integral_localIntegralSet_integral_unipotentGL2_conj_eq_mul_integral_affineChart
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -118,7 +123,7 @@ theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) (v.adicCompletion K)
 theorem unipotentGL2_mem_iff (t : v.adicCompletion K) : unipotentGL2 t ∈ localIntegralSet K v ↔ ‖t‖ ≤ 1 := by
   rw [mem_localIntegralSet_iff_norm, unipotentGL2_coe, Matrix.det_fin_two_of]
   constructor
-  · intro h; simpa using h.1 0 1
+  · intro h; exact h.1 0 1
   · intro h
     refine ⟨fun i j => ?_, by simp⟩
     fin_cases i <;> fin_cases j <;> simp [h]
@@ -146,7 +151,7 @@ def weylGL : GL (Fin 2) (v.adicCompletion K) where
 theorem weylGL_mem : weylGL K v ∈ localIntegralSet K v := by
   refine mem_localIntegralSet_of_norm K v (fun i j => ?_) ?_
   · fin_cases i <;> fin_cases j <;> simp [weylGL]
-  · simp [weylGL, Matrix.det_fin_two_of]
+  · simp [weylGL]
 
 theorem weylGL_coe : ((weylGL K v : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) =
     !![0, 1; 1, 0] := rfl
@@ -187,7 +192,7 @@ theorem chartGL_coe (b : Fˣ) (a : F) :
   rw [chartGL, Units.val_mul, Units.val_mul, unipotentGL2_coe, sGL_inv_coe, sGL_coe]
   have hb : (b : F) ≠ 0 := b.ne_zero
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
 
 def conjGL (p : GL (Fin 2) F × F) : GL (Fin 2) F := p.1⁻¹ * unipotentGL2 p.2 * p.1
 
@@ -214,7 +219,7 @@ theorem conjGL_coe (k : GL (Fin 2) F) (x : F) :
   set M := (k : Matrix (Fin 2) (Fin 2) F) with hM
   have hdet : M.det = M 0 0 * M 1 1 - M 0 1 * M 1 0 := Matrix.det_fin_two M
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> (try rw [hdet]) <;> ring
+    simp [Matrix.mul_apply] <;> field_simp <;> (try rw [hdet]) <;> ring
 
 theorem conjGL_eq_chartGL (k : GL (Fin 2) F) {x : F} (hx : x ≠ 0)
     (hδ : (k : Matrix (Fin 2) (Fin 2) F) 1 1 ≠ 0) :
@@ -328,7 +333,7 @@ theorem mul_lowerGL_apply (g : GL (Fin 2) (v.adicCompletion K)) (t : v.adicCompl
       ((g * lowerGL K v t : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det =
         (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det := by
   simp only [eδ, eγ, Units.val_mul, lowerGL_coe, Matrix.det_mul, Matrix.det_fin_two_of]
-  refine ⟨?_, ?_, ?_, by ring⟩ <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  refine ⟨?_, ?_, ?_, by ring⟩ <;> simp [Matrix.mul_apply]
 
 theorem mul_lowerGL_mem_Dset_iff (g : GL (Fin 2) (v.adicCompletion K)) (t : v.adicCompletion K) :
     g * lowerGL K v t ∈ Dset K v ↔ g ∈ Dset K v := by
@@ -481,11 +486,11 @@ def Mset (t : v.adicCompletion K) : Set (GL (Fin 2) (v.adicCompletion K)) :=
 theorem preimage_N0 {t : v.adicCompletion K} (ht : ‖t‖ ≤ 1) :
     (fun g => g * unipotentGL2 t) ⁻¹' N0 K v = Mset K v (-t) := by
   ext g
-  simp only [Set.mem_preimage, N0, Mset, Set.mem_setOf_eq,
+  simp only [Set.mem_preimage, N0, Set.mem_setOf_eq,
     mul_mem_localIntegralSet_iff_left K v ((unipotentGL2_mem_iff K v t).2 ht)]
   refine and_congr_right fun _ => ?_
   have : eδ K v (g * unipotentGL2 t) = eγ K v g * t + eδ K v g := by
-    simp [eδ, eγ, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [eδ, eγ, Units.val_mul, Matrix.mul_apply]
   rw [this]
   constructor
   · intro h; linear_combination h
@@ -563,7 +568,7 @@ variable [MeasurableSpace (v.adicCompletion K)ˣ] [BorelSpace (v.adicCompletion 
 
 theorem range_units_val : Set.range (Units.val : (v.adicCompletion K)ˣ → v.adicCompletion K) = {0}ᶜ := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_range, Set.mem_singleton_iff]
   exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
 
 theorem measurableEmbedding_units_val :
@@ -631,7 +636,7 @@ theorem lintegral_inv_sq_comp_inv (m : v.adicCompletion K → ℝ≥0∞) (hm : 
   have hR : ∫⁻ z in {z | 1 < ‖z‖}, m z ∂μ = ∫⁻ x in {0}ᶜ, G' x ∂μ := by
     have hset : {z : v.adicCompletion K | 1 < ‖z‖} = {x | 1 < ‖x‖} ∩ {0}ᶜ := by
       ext y
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_singleton_iff, iff_self_and]
+      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_singleton_iff, iff_self_and]
       intro hy h0; rw [h0, norm_zero] at hy; exact (not_lt.2 zero_le_one) hy
     rw [hset, hG', lintegral_indicator hmeas2, Measure.restrict_restrict hmeas2]
   rw [hL, hR]
@@ -678,7 +683,7 @@ theorem measurableSet_K2 : MeasurableSet (K2 K v) :=
 
 theorem K1_union_K2 : K1 K v ∪ K2 K v = localIntegralSet K v := by
   ext g
-  simp only [K1, K2, Set.mem_union, Set.mem_setOf_eq]
+  simp only [K2, Set.mem_union, Set.mem_setOf_eq]
   constructor
   · rintro (⟨h, -⟩ | ⟨h, -⟩) <;> exact h
   · intro h
@@ -696,12 +701,12 @@ theorem K1_eq_inter : K1 K v = ratio K v ⁻¹' Metric.closedBall 0 1 ∩ Dset K
 
 theorem mul_weylGL_apply (g : GL (Fin 2) (v.adicCompletion K)) :
     eδ K v (g * weylGL K v) = eγ K v g ∧ eγ K v (g * weylGL K v) = eδ K v g := by
-  simp [eδ, eγ, Units.val_mul, weylGL_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [eδ, eγ, Units.val_mul, weylGL_coe, Matrix.mul_apply]
 
 theorem mul_weylGL_mem_K2_iff (g : GL (Fin 2) (v.adicCompletion K)) :
     g * weylGL K v ∈ K2 K v ↔ g ∈ K1 K v ∧ ‖ratio K v g‖ < 1 := by
   obtain ⟨h1, h2⟩ := mul_weylGL_apply K v g
-  simp only [K2, K1, Set.mem_setOf_eq, mul_mem_localIntegralSet_iff_left K v (weylGL_mem K v), h1]
+  simp only [K2, Set.mem_setOf_eq, mul_mem_localIntegralSet_iff_left K v (weylGL_mem K v), h1]
   constructor
   · rintro ⟨hk, hγ⟩
     have hδ : ‖eδ K v g‖ = 1 := by
@@ -867,7 +872,7 @@ def mA (A : Set (GL (Fin 2) (v.adicCompletion K))) (y : v.adicCompletion K) : �
 omit [BorelSpace (v.adicCompletion K)] [MeasurableSpace (v.adicCompletion K)ˣ] [BorelSpace (v.adicCompletion K)ˣ] in
 theorem mem_Tset_iff (A : Set (GL (Fin 2) (v.adicCompletion K))) (y x : v.adicCompletion K) :
     (y, x) ∈ Tset K v A ↔ ∃ h : x ≠ 0, chartGL (Units.mk0 x h, x * y) ∈ A := by
-  simp only [Tset, Wset, Set.mem_image, Set.mem_setOf_eq, Prod.exists, Prod.map_apply, id_eq, Prod.mk.injEq]
+  simp only [Tset, Set.mem_image, Set.mem_setOf_eq, Prod.exists, Prod.map_apply, id_eq, Prod.mk.injEq]
   constructor
   · rintro ⟨y', b, hb, rfl, rfl⟩
     exact ⟨b.ne_zero, by rw [Units.mk0_val]; exact hb⟩
@@ -939,7 +944,7 @@ theorem measure_fibre_conjGL (A : Set (GL (Fin 2) (v.adicCompletion K)))
     have h12 : (Prod.mk k ⁻¹' (conjGL ⁻¹' A) \ {0} : Set (v.adicCompletion K)) =
         (fun x => cδ * x) ⁻¹' (Prod.mk (ratio K v k) ⁻¹' Tset K v A) \ {0} := by
       ext x
-      simp only [Set.mem_diff, Set.mem_singleton_iff]
+      simp only [Set.mem_diff]
       constructor
       · rintro ⟨h, hx⟩; exact ⟨(hagree x hx).1 h, hx⟩
       · rintro ⟨h, hx⟩; exact ⟨(hagree x hx).2 h, hx⟩
@@ -988,7 +993,7 @@ theorem Qmeas_apply {c₁ : ℝ≥0}
     have hset : Prod.mk b ⁻¹' (chartGL ⁻¹' A) =
         (fun y => (b : v.adicCompletion K) * y) '' {y | chartGL (b, (b : v.adicCompletion K) * y) ∈ A} := by
       ext a
-      simp only [Set.mem_preimage, Set.mem_image, Set.mem_setOf_eq]
+      simp only [Set.mem_image, Set.mem_setOf_eq]
       constructor
       · intro ha
         refine ⟨(b : v.adicCompletion K)⁻¹ * a, ?_, ?_⟩
@@ -1078,7 +1083,7 @@ theorem exists_bound_unipotent (fv : GL (Fin 2) (v.adicCompletion K) → ℂ) (h
     refine ⟨(k, conjGL (k, x), k⁻¹), ⟨hk, subset_tsupport _ (Function.mem_support.2 hx), inv_mem_localIntegralSet K v hk⟩, ?_⟩
     simp only [conjGL]; group
   have := hR _ hmem
-  simpa [unipotentGL2_coe] using this
+  simpa using this
 
 variable [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)]
   (μ : Measure (v.adicCompletion K)) [μ.IsAddHaarMeasure]

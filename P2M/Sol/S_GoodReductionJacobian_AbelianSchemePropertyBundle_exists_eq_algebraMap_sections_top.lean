@@ -1,8 +1,11 @@
-import Mathlib
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinrank_unit_zero_eq_one
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_cechFinrank_unit_zero_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

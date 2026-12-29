@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_HeckeEis_isEigensystemH1_ind_comp_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_charP_three
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_isEigensystemH1_ind_comp_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_charP_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

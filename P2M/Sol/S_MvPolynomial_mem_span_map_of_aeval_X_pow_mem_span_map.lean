@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem coeff_coord (b : Module.Basis ι F K) (j : ι) (g : MvPolynomial σ K) (
   rw [Finset.sum_ite_eq']
   split_ifs with hm
   · rfl
-  · have h0 : g.coeff m = 0 := by simpa [mem_support_iff] using hm
+  · have h0 : g.coeff m = 0 := by simpa using hm
     rw [h0, map_zero, Finsupp.zero_apply]
 
 theorem coord_add (b : Module.Basis ι F K) (j : ι) (g h : MvPolynomial σ K) :
@@ -70,7 +76,7 @@ theorem repr_coeff_support_subset [DecidableEq ι] (b : Module.Basis ι F K) (g 
     (b.repr (g.coeff m)).support ⊆ g.support.biUnion fun m => (b.repr (g.coeff m)).support := by
   by_cases hm : m ∈ g.support
   · exact Finset.subset_biUnion_of_mem (fun m => (b.repr (g.coeff m)).support) hm
-  · have h0 : g.coeff m = 0 := by simpa [mem_support_iff] using hm
+  · have h0 : g.coeff m = 0 := by simpa using hm
     rw [h0, map_zero, Finsupp.support_zero]
     exact Finset.empty_subset _
 

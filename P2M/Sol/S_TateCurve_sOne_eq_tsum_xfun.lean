@@ -1,6 +1,11 @@
-import Definitions.Def_TateCurve_PointSeries
-import Theorems.Thm_TateCurve_hasSum_xfun
-import P2M.Util
+module
+public import Definitions.Def_TateCurve_PointSeries
+public import Theorems.Thm_TateCurve_hasSum_xfun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_sOne_eq_tsum_xfun
 p2m_open "TateCurve P2MW.S_TateCurve_sOne_eq_tsum_xfun.TateCurve IsUltrametricDist Filter"
 open scoped NNReal
@@ -40,7 +45,7 @@ private theorem summable_sigmaTerm (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hq'
   apply Set.Finite.subset ((Set.finite_Iio N).prod (Set.finite_Iio N))
   rintro ⟨n, m⟩ hp
-  simp only [Set.mem_setOf_eq, not_lt] at hp
+  simp only [not_lt] at hp
   have hbound : ‖sigmaTerm q (n, m)‖ ≤ ‖q‖ ^ ((n + 1) * (m + 1)) := by
     exact_mod_cast nnnorm_sigmaTerm_le (q := q) (n, m)
   have hexp : (n + 1) * (m + 1) < N := by
@@ -88,11 +93,11 @@ theorem solution {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
     exact tsum_congr fun n => (hasSum_sigmaTerm_row hq n).tsum_eq
   have hswap : Summable fun p : ℕ × ℕ => sigmaTerm q (p.2, p.1) := by
     have := (Equiv.prodComm ℕ ℕ).summable_iff.mpr hF
-    simpa [Function.comp_def, Equiv.prodComm_apply, Prod.swap] using this
+    simpa [Function.comp_def, Prod.swap] using this
   have hcols : ∑' p : ℕ × ℕ, sigmaTerm q p = ∑' m : ℕ, term (fun k => k) q (m + 1) := by
     have h1 : ∑' p : ℕ × ℕ, sigmaTerm q p = ∑' p : ℕ × ℕ, sigmaTerm q (p.2, p.1) := by
       rw [← (Equiv.prodComm ℕ ℕ).tsum_eq (fun p => sigmaTerm q p)]
-      exact tsum_congr fun p => by simp [Equiv.prodComm_apply, Prod.swap]
+      exact tsum_congr fun p => by simp [Prod.swap]
     rw [h1, hswap.tsum_prod]
     exact tsum_congr fun m => (hasSum_sigmaTerm_col hq m).tsum_eq
   have hs₁ : s₁ q = ∑' m : ℕ, term (fun k => k) q (m + 1) := by

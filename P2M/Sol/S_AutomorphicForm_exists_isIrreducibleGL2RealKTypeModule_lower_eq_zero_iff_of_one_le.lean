@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isIrreducibleGL2RealKTypeModule_lower_eq_zero_iff_of_one_le
 
 set_option autoImplicit false
@@ -136,7 +142,7 @@ theorem E_b_mem (i : J) : E k (b i) ∈ wt k (weightOf k i + 2) := by
     cases j with
     | zero => simp [Efun]
     | succ j =>
-      simp only [Efun, weightOf]
+      simp only [weightOf]
       have : -(k + 2 * ((j + 1 : ℕ) : ℤ)) + 2 = weightOf k (Sum.inr j) := by
         simp only [weightOf]; push_cast; ring
       rw [this]
@@ -149,13 +155,13 @@ theorem L_b_mem (i : J) : L k (b i) ∈ wt k (weightOf k i - 2) := by
     cases j with
     | zero => simp [Lfun]
     | succ j =>
-      simp only [Lfun, weightOf]
+      simp only [weightOf]
       have : k + 2 * ((j + 1 : ℕ) : ℤ) - 2 = weightOf k (Sum.inl j) := by
         simp only [weightOf]; push_cast; ring
       rw [this]
       exact Submodule.smul_mem _ _ (b_mem_wt hk _)
   | inr j =>
-    simp only [Lfun, weightOf]
+    simp only [weightOf]
     have : -(k + 2 * (j : ℤ)) - 2 = weightOf k (Sum.inr (j + 1)) := by
       simp only [weightOf]; push_cast; ring
     rw [this]
@@ -355,7 +361,7 @@ theorem lowestWeight_iff (k' : ℤ) : (∃ v ∈ wt k k', v ≠ 0 ∧ L k v = 0)
         | zero => simp [weightOf]
         | succ j =>
           exfalso
-          simp only [Lfun, smul_smul] at hL
+          simp only [Lfun] at hL
           have hcoef : a * -((j + 1 : ℕ) : ℂ) = 0 := by
             have := congrArg (fun f : J →₀ ℂ => f (Sum.inl j)) hL
             simpa [b_apply] using this
@@ -365,7 +371,7 @@ theorem lowestWeight_iff (k' : ℤ) : (∃ v ∈ wt k k', v ≠ 0 ∧ L k v = 0)
             exact (Nat.cast_ne_zero.mpr (Nat.succ_ne_zero j)) h
       | inr j =>
         exfalso
-        simp only [Lfun, smul_smul] at hL
+        simp only [Lfun] at hL
         have hcoef : a * ((k : ℂ) + j) = 0 := by
           have := congrArg (fun f : J →₀ ℂ => f (Sum.inr (j + 1))) hL
           simpa [b_apply] using this

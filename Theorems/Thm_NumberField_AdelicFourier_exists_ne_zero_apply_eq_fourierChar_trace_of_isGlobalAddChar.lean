@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.Analysis.Fourier.FourierTransform
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+module
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField AutomorphicForm
 open scoped FourierTransform

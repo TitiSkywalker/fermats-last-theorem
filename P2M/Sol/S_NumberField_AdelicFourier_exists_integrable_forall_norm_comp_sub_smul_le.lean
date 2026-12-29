@@ -1,12 +1,18 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_ConstantTerm
 
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Module.ZLattice.Summable
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import P2M.Util
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_integrable_forall_norm_comp_sub_smul_le
 
 set_option autoImplicit false
@@ -284,5 +290,5 @@ theorem solution
   show ‖InfiniteAdeleRing.ringEquiv_mixedSpace F
       ((InfiniteAdeleRing.ringEquiv_mixedSpace F).symm (t • e))‖ ≤ ‖e‖
   rw [RingEquiv.apply_symm_apply, norm_smul, Real.norm_eq_abs]
-  have ht' : |t| < 1 := by simpa [Metric.mem_ball, dist_zero_right] using ht
+  have ht' : |t| < 1 := by simpa [dist_zero_right] using ht
   exact mul_le_of_le_one_left (norm_nonneg _) ht'.le

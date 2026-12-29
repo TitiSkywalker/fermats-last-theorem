@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchKFinite_integral_maximalCompactAtHaar_mul_of_translatesSpanFinite
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ def avg (e : Kc K → ℝ) (f : AdelicGL2 (𝓞 K) K → ℂ) (x : AdelicGL2 (�
 omit [NumberField K] in
 theorem isRowIsometry_one (L : Type*) [NormedField L] : IsRowIsometry (1 : GL (Fin 2) L) := by
   refine ⟨by simp, fun x y => ?_⟩
-  simp [Matrix.one_apply]
+  simp
 
 theorem mem_maximalCompactAt_of_mem_archRowIsometrySubgroup (w : InfinitePlace K) {k : AdelicGL2 (𝓞 K) K}
     (hk : k ∈ archRowIsometrySubgroup K w) : k ∈ maximalCompactAt K ∅ := by
@@ -110,7 +116,7 @@ theorem main (κ : Kc K → ℝ) (hκc : Continuous κ)
 
   have hfun : (fun k => κ (a⁻¹ * k)) = ∑ i, c i • ((b i : W) : Kc K → ℝ) := by
     have := congrArg (fun v : W => (v : Kc K → ℝ)) hrepr
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at this
+    simp only [Submodule.coe_sum] at this
     exact this.symm
   have key : (fun x => ∫ k, (κ k : ℂ) * f (x * k' * (k : AdelicGL2 (𝓞 K) K)) ∂(μK K)) =
       ∑ i, ((c i : ℝ) : ℂ) • avg ((b i : W) : Kc K → ℝ) f := by
@@ -134,7 +140,7 @@ theorem main (κ : Kc K → ℝ) (hκc : Continuous κ)
         · have h := continuous_finsetSum t fun j (_ : j ∈ t) => (hcont _ (b j).2).const_smul (c j)
           convert h using 1
           funext a
-          simp only [Finset.sum_apply, Pi.smul_apply]
+          simp only [Finset.sum_apply]
     rw [hlin]
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   show (fun x => ∫ k, (κ k : ℂ) * f (x * k' * (k : AdelicGL2 (𝓞 K) K)) ∂(μK K)) ∈ _

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_AuxLevelOne_mul_mul_inv_mem_and_map_fixedField_of_isLevelAutAt_gamma0_of_dvd
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_FullLevel_AuxLevelOne_mul_mul_inv_mem_and_map_fixedField_of_isLevelAutAt_gamma0_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_isZeroAt_add_heckeU_alSlash
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ def repMat (ℓ : ℕ) : Option (Fin ℓ) → Matrix (Fin 2) (Fin 2) ℤ
   rfl
 
 lemma det_repMat (ℓ : ℕ) (i : Option (Fin ℓ)) : (repMat ℓ i).det = (ℓ : ℤ) := by
-  cases i <;> simp [repMat, Matrix.det_fin_two_of]
+  cases i <;> simp [Matrix.det_fin_two_of]
 
 lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ} {m m' : Option (Fin ℓ)}
     (h : repMat ℓ m' = E * repMat ℓ m) : m' = m := by
@@ -51,7 +57,7 @@ lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ
       exfalso
       have h10 := congrFun (congrFun h 1) 0
       have h11 := congrFun (congrFun h 1) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h10 h11
+      simp [Matrix.mul_apply, Fin.sum_univ_two] at h10 h11
       rw [← h10, zero_mul, zero_add] at h11
       have hdvd : (ℓ : ℤ) ∣ 1 := ⟨E 1 1, by linear_combination h11⟩
       have := Int.le_of_dvd one_pos hdvd
@@ -60,7 +66,7 @@ lemma repMat_unique {ℓ : ℕ} (hℓ : 1 < ℓ) {E : Matrix (Fin 2) (Fin 2) ℤ
 
       have h00 := congrFun (congrFun h 0) 0
       have h01 := congrFun (congrFun h 0) 1
-      simp [repMat, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+      simp [repMat, Matrix.mul_apply] at h00 h01
 
       have hcast : ((j' : ℕ) : ZMod ℓ) = ((j : ℕ) : ZMod ℓ) := by
         have : ((j' : ℤ) : ZMod ℓ) = ((E 0 0 * (j : ℤ) + E 0 1 * (ℓ : ℤ) : ℤ) : ZMod ℓ) := by
@@ -130,7 +136,7 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
         show ((c' : ℤ) : ZMod N) = 0
         have hcopN : Nat.Coprime N ℓ := ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓN).symm
         have hcop : IsCoprime (N : ℤ) (ℓ : ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr (by
-          simpa [Int.gcd_natCast_natCast] using hcopN)
+          simpa using hcopN)
         have hNc' : (N : ℤ) ∣ c' := by
           refine hcop.dvd_of_dvd_mul_left ?_
           rw [← hc']
@@ -773,7 +779,7 @@ lemma heckeU_add (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (f g : Modul
       = ModularForm.heckeU ℓ hℓ hℓN f + ModularForm.heckeU ℓ hℓ hℓN g := by
   haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
   ext τ
-  simp only [heckeU_coe, ModularForm.coe_add, Pi.add_apply, heckeUSlashSum_add]
+  simp only [heckeU_coe, ModularForm.coe_add, heckeUSlashSum_add]
 
 lemma heckeU_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N) (c : ℂ)
     (f : ModularForm (Gamma0 N) k) :
@@ -1147,7 +1153,7 @@ private lemma val_det_scalarGL (hq : 0 < q) : ((scalarGL q hq).det : ℝ) = (q :
   ring
 
 private lemma denom_scalarGL (hq : 0 < q) (z : ℂ) : denom (scalarGL q hq) z = (q : ℝ) := by
-  simp [UpperHalfPlane.denom, scalarGL_coe]
+  simp [UpperHalfPlane.denom]
 
 private lemma num_scalarGL (hq : 0 < q) (z : ℂ) : num (scalarGL q hq) z = (q : ℝ) * z := by
   simp [UpperHalfPlane.num, scalarGL_coe]
@@ -1194,7 +1200,7 @@ private lemma alGL_mul_alGL [NeZero M] :
 
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.natCast_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.natCast_apply]
 
 theorem alSlash_alSlash (k : ℤ) [NeZero M] {f : ℍ → ℂ}
     (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f) :

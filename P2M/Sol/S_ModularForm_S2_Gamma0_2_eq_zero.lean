@@ -1,11 +1,17 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.NumberTheory.ModularForms.DimensionFormulas.LevelOne
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
-import Mathlib.GroupTheory.Index
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.FinCases
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import Mathlib.NumberTheory.ModularForms.DimensionFormulas.LevelOne
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.FinCases
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_S2_Gamma0_2_eq_zero
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ p2m_open "ModularForm"
 lemma coe_Gamma_one_eq_SL : (↑Γ(1) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
   rw [CongruenceSubgroup.Gamma_one_top]
   ext x
-  simp [Subgroup.mem_map, MonoidHom.mem_range]
+  simp [MonoidHom.mem_range]
 
 lemma cuspForm_eq_zero_of_subgroup_eq {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)} (h : Γ₂ = Γ₁)
     {k : ℤ} (H : ∀ g : CuspForm Γ₂ k, g = 0) (f : CuspForm Γ₁ k) : f = 0 := by
@@ -121,7 +127,7 @@ private lemma firstColMod2_mul_mem (g : SL(2, ℤ)) {h : SL(2, ℤ)}
   have hh10 : (h.1 1 0 : ZMod 2) = 0 := CongruenceSubgroup.Gamma0_mem.1 hh
   have hh00 : (h.1 0 0 : ZMod 2) = 1 := Gamma0_two_diag_eq_one hh
   have hmul : ∀ i : Fin 2, (g * h).1 i 0 = g.1 i 0 * h.1 0 0 + g.1 i 1 * h.1 1 0 := fun i => by
-    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   unfold firstColMod2
   refine Prod.ext ?_ ?_ <;> simp only [hmul] <;> push_cast <;> rw [hh10, hh00] <;> ring
 
@@ -149,7 +155,7 @@ private lemma cosetToProj_injective : Function.Injective cosetToProj := by
   have hinv11 : (g₁⁻¹).1 1 1 = g₁.1 0 0 := by
     rw [Matrix.SpecialLinearGroup.SL2_inv_expl]; simp
   have hmul : (g₁⁻¹ * g₂).1 1 0 = (g₁⁻¹).1 1 0 * g₂.1 0 0 + (g₁⁻¹).1 1 1 * g₂.1 1 0 := by
-    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply]
   rw [hmul, hinv10, hinv11]
   push_cast
   rw [h00, h10]; ring

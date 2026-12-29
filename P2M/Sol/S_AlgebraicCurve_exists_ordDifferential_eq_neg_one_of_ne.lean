@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_ordDifferential_eq_neg_one_of_ne
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 theorem degree_eq_sum (D : Divisor K F) :
     Divisor.degree D = D.sum fun v n => n * (v.deg : ℤ) := by
-  simp [Divisor.degree, Finsupp.liftAddHom_apply]
+  simp [Divisor.degree]
 
 theorem degree_nonneg_of_nonneg {D : Divisor K F} (hD : 0 ≤ D) : 0 ≤ Divisor.degree D := by
   rw [degree_eq_sum]

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_pow_valuation_ratClosure_natCast_le_of_liesOverPrime
 
 set_option autoImplicit false

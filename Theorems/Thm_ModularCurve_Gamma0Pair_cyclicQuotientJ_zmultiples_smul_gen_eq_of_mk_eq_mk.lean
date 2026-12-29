@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModuliPoint
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import P2M.Util
-import P2M.Sol.S_ModularCurve_Gamma0Pair_cyclicQuotientJ_zmultiples_smul_gen_eq_of_mk_eq_mk
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModuliPoint
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_Gamma0Pair_cyclicQuotientJ_zmultiples_smul_gen_eq_of_mk_eq_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

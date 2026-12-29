@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_ringHom_padicInt_and_root_of_forall_sq_sub_mul_add_ne_zero
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem g_irreducible (hirr : ∀ x : ZMod p, x ^ 2 - (t : ZMod p) * x + (n : ZM
 
 theorem g_aeval {A : Type*} [CommRing A] [Algebra (ZMod p) A] (x : A) :
     aeval x (g p t n) = x ^ 2 - (t : A) * x + (n : A) := by
-  simp [g, map_neg, map_intCast]; ring
+  simp [g, map_neg]; ring
 
 theorem exists_root_galoisField (hirr : ∀ x : ZMod p, x ^ 2 - (t : ZMod p) * x + (n : ZMod p) ≠ 0) :
     ∃ ω : GaloisField p 2, ω ^ 2 - (t : GaloisField p 2) * ω + (n : GaloisField p 2) = 0 ∧

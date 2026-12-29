@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme
 theorem AlgebraicGeometry.natCard_fppfCohomology_one_eq_natCard_fppfH_one_of_iso_restriction
     (X : Sheaf Scheme.fppfTopology.{0} Ab.{1})

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_CuspForm_heckeTLin_apply_eq_smul_iff
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import P2M.Sol.S_CuspForm_heckeTLin_apply_eq_smul_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.heckeTLin_apply_eq_smul_iff {N : ℕ} (k : ℤ) {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) (c : ℂ) :

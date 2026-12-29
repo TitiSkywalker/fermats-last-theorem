@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_minorSection_gaussian3
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ variable (E : Matrix (Fin 2) (Fin 2) ℝ) (a₁ a₂ : ℝ) (v : Fin 2 → ℝ)
 def MD (a₁ a₂ : ℝ) (v : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 3) ℝ := !![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0]
 
 theorem mul_MD_zero (i : Fin 2) : (E * MD a₁ a₂ v) i 0 = (E.mulVec v) i / a₁ := by
-  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct] <;> ring
+  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec] <;> ring
 
 theorem mul_MD_one (i : Fin 2) : (E * MD a₁ a₂ v) i 1 = E i 1 * a₂⁻¹ := by
   fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two]
@@ -143,7 +148,7 @@ theorem solution
     intro v
     have h : (E⁻¹.mulVec (E.mulVec v)) 1 = v 1 := by
       rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdetU, Matrix.one_mulVec]
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
+    simpa [Matrix.mulVec, dotProduct] using h
   set ξ : Fin 2 → ℝ := ![(a : ℝ) * a₁ * ρ₀, (a : ℝ) * a₁ * ρ₁] with hξ
 
   set fp : (Fin 2 → ℝ) → ℂ := fun u =>
@@ -195,7 +200,7 @@ theorem solution
     rw [hS]
     beta_reduce
     rw [mul_MD_zero, mul_MD_zero, mul_MD_one, mul_MD_one, mul_MD_two, mul_MD_two, hblock, hg, hchar]
-    simp only [hCst, hfp, hfm, hf0]
+    simp only [hCst, hfm, hf0]
     ring
   have hMD : ∀ v : Fin 2 → ℝ, (!![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0] : Matrix (Fin 2) (Fin 3) ℝ) = MD a₁ a₂ v := fun v => rfl
   calc (∫ v : Fin 2 → ℝ, S (Matrix.of e * !![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0]) *
@@ -221,7 +226,7 @@ theorem solution
                   (((ρ₀ : ℝ) : ℂ) * ((E 1 0 : ℝ) : ℂ) - ((ρ₁ : ℝ) : ℂ) * ((E 0 0 : ℝ) : ℂ)) +
                 Complex.I * ((a₂⁻¹ : ℝ) : ℂ) * ((E.det : ℝ) : ℂ)) * G := by
             intro G
-            simp only [hcp, hcm, hc₀, hξ, Matrix.cons_val_zero, Matrix.cons_val_one, pow_one, pow_zero]
+            simp only [hcm, hc₀, hξ, Matrix.cons_val_zero, Matrix.cons_val_one, pow_one, pow_zero]
             push_cast
             linear_combination (-Complex.I * ((E 0 0 : ℝ) : ℂ) * ((a : ℝ) : ℂ) * (a₁ : ℂ) * ((ρ₁ : ℝ) : ℂ) * G) * Complex.I_sq
           rw [hfp, hfm, hf0, hHBp.2, hHBm.2, hHB0.2, hbr, hCst]

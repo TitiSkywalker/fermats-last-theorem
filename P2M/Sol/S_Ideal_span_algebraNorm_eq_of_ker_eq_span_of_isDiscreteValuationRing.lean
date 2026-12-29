@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_exteriorPower_map_mulLeft_apply_eq_norm_smul
-import Theorems.Thm_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_exteriorPower_map_mulLeft_apply_eq_norm_smul
+public import Theorems.Thm_exteriorPower_range_map_subtype_eq_maximalIdeal_smul_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_span_algebraNorm_eq_of_ker_eq_span_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem span_norm_tmul_eq_maximalIdeal :
   let χₐ : B →ₐ[A] K := { toRingHom := χ, commutes' := fun a => (hθ a).symm }
   let Φ : L ⊗[A] B →ₐ[L] K := Algebra.TensorProduct.lift (Algebra.ofId L K) χₐ fun _ _ => mul_comm _ _
   have hΦ : ∀ (l : L) (b : B), Φ (l ⊗ₜ b) = θ l * χ b := fun l b => by
-    simp only [Φ, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+    simp only [Φ, Algebra.TensorProduct.lift_tmul]
     rfl
 
   have hΦsurj : Function.Surjective Φ.toLinearMap := fun k => by

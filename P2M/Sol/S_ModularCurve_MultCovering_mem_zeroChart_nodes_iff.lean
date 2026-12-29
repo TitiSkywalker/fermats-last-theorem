@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
 
 set_option maxHeartbeats 1600000

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PadicComplex_TateTrace
-import P2M.Util
-import P2M.Sol.S_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PadicComplex_TateTrace
+public import P2M.Util
+public import P2M.Sol.S_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

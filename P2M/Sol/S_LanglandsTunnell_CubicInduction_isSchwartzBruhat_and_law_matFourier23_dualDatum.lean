@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isSchwartzBruhat_and_law_matFourier23_dualDatum
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem sb_sum {ι : Type*} (s : Finset ι) (g : ι → M23 → ℂ) (hg : ∀ i
     IsSchwartzBruhat (fun Y => ∑ i ∈ s, g i Y) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using sb_zero v
+  | empty => exact sb_zero v
   | insert a s ha ih =>
     have h : (fun Y => ∑ i ∈ insert a s, g i Y) = fun Y => g a Y + ∑ i ∈ s, g i Y := by
       funext Y; rw [Finset.sum_insert ha]
@@ -72,11 +77,11 @@ theorem w2_mul_transposeInvN_unipotent (w₂ : G2) (hw₂ : ((w₂ : G2) : Matri
     refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
     rw [Units.val_mul, unipotentGL2_coe, unipotentGL2_coe, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, coe_transposeInvN, hinv, hw₂, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem main (η : AddChar F ℂ) (n : ℤ)
     (hηn : ∀ x : F, Valued.v x ≤ WithZero.exp n → η x = 1)

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option autoImplicit false

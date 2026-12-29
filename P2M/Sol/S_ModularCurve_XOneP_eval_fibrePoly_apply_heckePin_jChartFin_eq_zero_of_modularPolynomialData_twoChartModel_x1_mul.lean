@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_eval_fibrePoly_apply_heckePin_jChartFin_eq_zero_of_modularPolynomialData_twoChartModel_x1_mul
 
 set_option autoImplicit false

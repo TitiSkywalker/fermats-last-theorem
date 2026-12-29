@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_Module_End_exists_common_eigenvector_of_commute
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_Module_End_exists_common_eigenvector_of_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_dirichletCharacter_pair_of_not_mem_parabolicHoms_of_heckeT_eq_smul
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem conj_T_zpow_eq_unipMat (δ : SL(2, ℤ)) (m : ℤ) :
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.SL2_inv_expl, ModularGroup.coe_T_zpow m]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, unipMat]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination hdet
   · ring
   · ring
@@ -151,7 +156,7 @@ theorem exists_conj_of_col_congr (N : ℕ) (σ₁ σ₂ : SL(2, ℤ))
       simp [Matrix.mul_apply, Fin.sum_univ_two]
     rw [Gamma_mem, hW, hmul, hmul, hmul, hmul, ModularGroup.coe_T_zpow]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, mul_one, mul_zero, add_zero]
+      mul_one, mul_zero, add_zero]
     push_cast
     refine ⟨c00, ?_, c10, ?_⟩
     · rw [c00]; ring
@@ -169,7 +174,7 @@ theorem Gamma_le_GammaH (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) : Gamma N
   refine mem_GammaH_iff.mpr ⟨h0, ?_⟩
   have : gamma0Units N ⟨A, h0⟩ = 1 := by
     apply Units.ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]; exact one_mem H
 
@@ -738,7 +743,7 @@ theorem exists_lift (p : P N) : ∃ δ : SL(2, ℤ), colRed N δ = p.1 := by
   refine ⟨δ, ?_⟩
   have e : ∀ i j, ((δ i j : ℤ) : ZMod N) = g i j := fun i j => by
     have := congrArg (fun x : SL(2, ZMod N) => x i j) hδ
-    simpa using this
+    exact this
   exact Prod.ext ((e 0 0).trans hg0) ((e 1 0).trans hg1)
 
 noncomputable def lift (p : P N) : SL(2, ℤ) := Classical.choose (exists_lift p)
@@ -895,7 +900,7 @@ theorem main (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (S : Set ℕ)
   have hf : ∀ (g : (ZMod M)ˣ × (ZMod M)ˣ) (p : P M), f (scale g.1 g.2 p) = χ g * f p := by
     intro g p
     have := congrArg (fun v : ↥(W S a e) => (v : P M → ℂ) p) (hw g)
-    simpa [ρW, hfdef] using this
+    simpa [ρW] using this
   have hfW : f ∈ W S a e := w.2
   have hf0 : f ≠ 0 := fun h => hw0 (Subtype.ext h)
   obtain ⟨p₀, hp₀⟩ := Function.ne_iff.mp hf0

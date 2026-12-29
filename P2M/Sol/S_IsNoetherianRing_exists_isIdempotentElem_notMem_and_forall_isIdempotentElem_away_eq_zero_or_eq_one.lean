@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsNoetherianRing_exists_isIdempotentElem_notMem_and_forall_isIdempotentElem_away_eq_zero_or_eq_one
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem isOpen_connectedComponent_of_noetherianSpace {X : Type} [TopologicalSpac
   have key : (connectedComponent x)ᶜ =
       ⋃ Z ∈ {Z ∈ irreducibleComponents X | ¬ Z ⊆ connectedComponent x}, Z := by
     ext y
-    simp only [Set.mem_compl_iff, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_compl_iff, Set.mem_iUnion, exists_prop]
     constructor
     · intro hy
       refine ⟨irreducibleComponent y, ⟨irreducibleComponent_mem_irreducibleComponents y, ?_⟩, mem_irreducibleComponent⟩
@@ -41,7 +47,7 @@ theorem isIdempotentElem_eq_zero_or_one_of_preconnectedSpace {S : Type} [CommRin
   · left
     have hbot : PrimeSpectrum.basicOpen x = ⊥ := by
       apply TopologicalSpace.Opens.ext
-      simpa using h
+      exact h
     obtain ⟨n, hn⟩ := (PrimeSpectrum.basicOpen_eq_bot_iff x).mp hbot
     cases n with
     | zero =>
@@ -60,7 +66,7 @@ theorem isIdempotentElem_eq_zero_or_one_of_preconnectedSpace {S : Type} [CommRin
     have := hx.eq
 
     have h2 : (u : S) * u * ↑u⁻¹ = u * ↑u⁻¹ := by rw [this]
-    simpa [mul_assoc] using h2
+    simpa using h2
 
 theorem main (B : Type) [CommRing B] [IsNoetherianRing B] (𝔭 : Ideal B) [h𝔭 : 𝔭.IsPrime] :
     ∃ e : B, IsIdempotentElem e ∧ e ∉ 𝔭 ∧

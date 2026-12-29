@@ -1,30 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_smul_D_mem_regularDifferentials_qExpFunctionFieldC_algebraicClosure_of_mul_thetaL_jqModC_eq
-import Theorems.Thm_AlgebraicCurve_exists_mem_smul_D_of_map_mem_regularDifferentials_of_constantFieldExtension
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+public import Theorems.Thm_ModularCurve_mem_range_algebraMap_of_isAlgebraic_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
+public import Theorems.Thm_ModularCurve_smul_D_mem_regularDifferentials_qExpFunctionFieldC_algebraicClosure_of_mul_thetaL_jqModC_eq
+public import Theorems.Thm_AlgebraicCurve_exists_mem_smul_D_of_map_mem_regularDifferentials_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_kaehlerDifferential_diffQExp_eq_ofPowerSeries_and_forall_valuationSubring_of_isIntegralQExp
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
@@ -101,7 +96,7 @@ theorem qL_mul (hT : ModularGroup.T ∈ Γ) {a b : ℤ} (f : ModularForm Γ a) (
 
 theorem qL_mcast {a b : ℤ} (h : a = b) (f : ModularForm Γ a) :
     qL (ModularForm.mcast h f) = qL f := by
-  simp only [qL, ModularForm.coe_mcast]
+  simp only [ModularForm.coe_mcast]
 
 theorem qL_ne_zero (hT : ModularGroup.T ∈ Γ) {k : ℤ} (f : ModularForm Γ k) (hf : f ≠ 0) :
     qL f ≠ 0 := by
@@ -109,7 +104,7 @@ theorem qL_ne_zero (hT : ModularGroup.T ∈ Γ) {k : ℤ} (f : ModularForm Γ k)
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods hT)]
   apply HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ)
-  simpa [qL] using h
+  simpa using h
 
 theorem ne_zero_of_qL_ne_zero {k : ℤ} (f : ModularForm Γ k) (h : qL f ≠ 0) : f ≠ 0 := by
   rintro rfl
@@ -158,7 +153,7 @@ local notation "FQ" => ModularCurve.qExpFunctionFieldC ℚ Γ
 local notation "FB" => ModularCurve.qExpFunctionFieldC (AlgebraicClosure ℚ) Γ
 
 theorem coeffEmb_rat (x : LaurentSeries ℚ) : coeffEmb ℚ x = x := by
-  ext n; simp [coeffEmb_coeff]
+  ext n; simp
 
 theorem eq_laurentBaseChange_rat : (FQ) = laurentBaseChange ℚ FQ := by
   rw [qExpFunctionFieldC, ModularCurve.laurentBaseChange_adjoin]
@@ -285,7 +280,7 @@ theorem exists_coeffEmb_xQ_eq_div (f : CuspForm (CohCarrier.GammaH M H : Subgrou
   have hDl0 : Dl ≠ 0 := by
     intro h0
     have := congrArg (fun F : ModularForm (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)) 12 => (F : ℍ → ℂ) I) h0
-    simp only [hDl, ModularForm.coe_zero, Pi.zero_apply] at this
+    simp only [hDl, Pi.zero_apply] at this
     exact DeltaMF_apply_ne_zero I this
   have hb0 : b ≠ 0 := qL_ne_zero hT' Dl hDl0
   have hBq : qL B = C (12 : ℂ) * W := by
@@ -445,7 +440,7 @@ theorem solution
             have : (⟨(0 : LaurentSeries (AlgebraicClosure ℚ))⁻¹, IntermediateField.inv_mem _ hw⟩ :
                 ↥(qExpFunctionFieldC (AlgebraicClosure ℚ) (CohCarrier.GammaH M H))) = 0 := Subtype.ext (by simp)
             rw [this]; exact B.zero_mem
-          · have hb0 : (⟨⟨w, hw⟩, ih⟩ : ↥B) ≠ 0 := fun h => hw0 (by simpa using congrArg (fun t : ↥B => ((t : ↥(qExpFunctionFieldC (AlgebraicClosure ℚ) (CohCarrier.GammaH M H))) : LaurentSeries (AlgebraicClosure ℚ))) h)
+          · have hb0 : (⟨⟨w, hw⟩, ih⟩ : ↥B) ≠ 0 := fun h => hw0 (congrArg (fun t : ↥B => ((t : ↥(qExpFunctionFieldC (AlgebraicClosure ℚ) (CohCarrier.GammaH M H))) : LaurentSeries (AlgebraicClosure ℚ))) h)
             obtain ⟨c, hc⟩ := hBfield.mul_inv_cancel hb0
             have hc' : ((⟨w, hw⟩ : ↥(qExpFunctionFieldC (AlgebraicClosure ℚ) (CohCarrier.GammaH M H))) * (c : ↥(qExpFunctionFieldC (AlgebraicClosure ℚ) (CohCarrier.GammaH M H)))) = 1 :=
               congrArg Subtype.val hc
@@ -475,7 +470,7 @@ theorem solution
         exact halg.algebraMap
       haveI hfd : FiniteDimensional ↥(IntermediateField.adjoin ℚ ({j} : Set ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) :=
         ModularCurve.finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange (CohCarrier.GammaH M H) hTΓ ℚ _
-          (M1Body.eq_laurentBaseChange_rat (CohCarrier.GammaH M H)) j (by rw [hj]; ext n; simp [ModularCurve.coeffEmb_coeff])
+          (M1Body.eq_laurentBaseChange_rat (CohCarrier.GammaH M H)) j (by rw [hj]; ext n; simp)
 
       have hconst : ∀ y : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)), IsAlgebraic ℚ y →
           y ∈ (algebraMap ℚ ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))).range :=

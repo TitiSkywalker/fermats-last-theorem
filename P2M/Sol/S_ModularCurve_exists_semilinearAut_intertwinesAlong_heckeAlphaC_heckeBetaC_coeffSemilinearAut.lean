@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ private theorem w3a_coeffMap_mem_roof {k : Type*} [Field k] (N ℓ : ℕ) [NeZer
       rcases hy with ⟨a, rfl⟩ | hy
       · rw [coeffMap_algebraMap]
         exact (charLDegeneracyRoof k N ℓ).algebraMap_mem _
-      · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+      · simp only [Set.mem_insert_iff] at hy
         rcases hy with rfl | rfl | rfl | rfl
         · rw [coeffSemilinearAut.coeffMap_jqModC]
           exact hgen _ (by simp)

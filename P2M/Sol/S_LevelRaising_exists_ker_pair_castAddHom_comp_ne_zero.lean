@@ -1,11 +1,18 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.LinearAlgebra.Prod
-import P2M.Util
+module
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.ZMod
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.LinearAlgebra.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LevelRaising_exists_ker_pair_castAddHom_comp_ne_zero
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open Polynomial
@@ -200,10 +207,10 @@ theorem solution
       - (p : ℤ) • x : ↥par₁) : A₁ →+ ℤ), Submodule.coe_mem _, ?_, ?_, ?_, ?_⟩
   ·
     have h1 := congrArg (fun z : ↥par₀ × ↥par₀ => ((z.1 : ↥par₀) : A₀ →+ ℤ)) hβH
-    simpa [LinearMap.prod_apply, Function.prod, LinearMap.coe_restrict_apply] using h1
+    simpa [LinearMap.prod_apply, LinearMap.coe_restrict_apply] using h1
   ·
     have h2 := congrArg (fun z : ↥par₀ × ↥par₀ => ((z.2 : ↥par₀) : A₀ →+ ℤ)) hβH
-    simpa [LinearMap.prod_apply, Function.prod, LinearMap.coe_restrict_apply] using h2
+    simpa [LinearMap.prod_apply, LinearMap.coe_restrict_apply] using h2
   ·
     rw [hHval]
     intro hH

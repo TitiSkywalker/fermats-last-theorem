@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_pow_mul_zpow_mem_integersSnd_residue_ne_zero
 set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 1600000
 set_option autoImplicit false
 
@@ -281,7 +287,7 @@ theorem solution
       (fun x : (modularFunctionFieldBar (N * q))ˣ => (x : modularFunctionFieldBar (N * q)))
       (map_zpow (Units.map (R.R₂.integers.subtype : R.R₂.integers →* modularFunctionFieldBar (N * q)))
         wu j)
-    simp only [Units.coe_map, Units.val_zpow_eq_zpow_val] at this
+    simp only [Units.val_zpow_eq_zpow_val] at this
     rw [← hwu_val]
     exact this
   have hmem_pow : (cf • f) ^ m ∈ R.R₂.integers := pow_mem hcf m

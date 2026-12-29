@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_sub_div_nhdsWithin_Ioi_zero
 
 set_option autoImplicit false
@@ -142,12 +148,12 @@ theorem lt_norm_Mm (hr : 0 < r) {R θ : ℝ} {q : ℝ × ℝ} (hq : 0 < q.1) (h 
 theorem lt_norm_A (hr : 0 < r) {R u : ℝ} (h : R < r * |u|) : R < ‖A r u‖ := by
   refine h.trans_le ?_
   have := abs_apply_le_norm (A r u) 1 0
-  simpa [A, abs_mul, abs_of_pos hr] using this
+  simpa [A, abs_of_pos hr] using this
 
 theorem lt_norm_B (hr : 0 < r) {R u : ℝ} (h : R < r * |u|) : R < ‖B r u‖ := by
   refine h.trans_le ?_
   have := abs_apply_le_norm (B r u) 1 0
-  simpa [B, abs_mul, abs_of_pos hr] using this
+  simpa [B, abs_of_pos hr] using this
 
 theorem A_zero : A r 0 = Matrix.of.symm (r • (1 : Matrix (Fin 2) (Fin 2) ℝ)) := by
   ext i j
@@ -218,14 +224,14 @@ theorem integral_Ioi_D_sub_D (hΦs : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : Has
       exact h__af
     have h__af := (hasDerivAt_matrix2 (hasDerivAt_const u r) (hasDerivAt_const u (0 : ℝ)) h3
       (hasDerivAt_const u r))
-    simp [A] at h__af
+    simp at h__af
     exact h__af
   have hB : ∀ u, HasDerivAt (B r) (Matrix.of.symm !![0, 0; r, 0]) u := fun u => by
     have h3 : HasDerivAt (fun x : ℝ => r * x) r u := by
       simpa using (hasDerivAt_id u).const_mul r
     have h__af := (hasDerivAt_matrix2 (hasDerivAt_const u r) (hasDerivAt_const u (0 : ℝ)) h3
       (hasDerivAt_const u r))
-    simp [B] at h__af
+    simp at h__af
     exact h__af
   have hAe : Matrix.of.symm !![(0 : ℝ), 0; -r, 0] = (-r) • e10 := by
     ext i j
@@ -242,7 +248,7 @@ theorem integral_Ioi_D_sub_D (hΦs : ContDiff ℝ (⊤ : ℕ∞) Φ) (hΦc : Has
     have h12 := (h1.add h2).const_mul (-(r : ℂ))⁻¹
     convert h12 using 1 <;> try rfl
     have hrC : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-    simp only [Complex.real_smul, neg_smul, smul_eq_mul, D]
+    simp only [Complex.real_smul, neg_smul, D]
     field_simp
     ring
 

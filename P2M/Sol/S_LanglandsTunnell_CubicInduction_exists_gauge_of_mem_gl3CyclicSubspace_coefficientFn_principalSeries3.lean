@@ -1,31 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_jacquetWhittaker3_eq_zero_of_rootSize_gt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_jacquetWhittaker3_le_of_rootSize_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_coefficientFn_eq_sum_jacquetWhittaker3_of_isWhittakerFunctional3_inv
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_jacquetWhittaker3_eq_zero_of_rootSize_gt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_jacquetWhittaker3_le_of_rootSize_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_coefficientFn_eq_sum_jacquetWhittaker3_of_isWhittakerFunctional3_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_gauge_of_mem_gl3CyclicSubspace_coefficientFn_principalSeries3
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.injEq LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.sizeOf_spec
@@ -122,7 +117,7 @@ theorem lastRowSup_mul_le (k x : LocalGL3 p) : lastRowSup (k * x) ≤ 3 * cst p 
         ≤ ∑ l, ‖(k : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) 2 l * (x : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) l j‖ := norm_sum_le _ _
       _ ≤ ∑ l, lastRowSup k * cst p x := Finset.sum_le_sum fun l _ => by
           rw [norm_mul]; exact mul_le_mul (norm_lastRow_le p k l) (norm_entry_le_cst p x l j) (norm_nonneg _) (lastRowSup_nonneg p k)
-      _ = 3 * cst p x * lastRowSup k := by simp [Finset.sum_const, Finset.card_univ]; ring
+      _ = 3 * cst p x * lastRowSup k := by simp [Finset.card_univ]; ring
   unfold lastRowSup
   exact max_le (max_le (hb 0) (hb 1)) (hb 2)
 
@@ -375,7 +370,7 @@ theorem hasGauge_sum {n : ℕ} (κ : Fin n → ℂ) (J : Fin n → LocalGL3 p �
   have : ∀ s : Finset (Fin n), HasGauge p (fun h => ∑ j ∈ s, κ j * J j h) := by
     intro s
     induction s using Finset.induction_on with
-    | empty => simpa using hasGauge_zero p
+    | empty => exact hasGauge_zero p
     | insert a s ha ih =>
       have := hasGauge_add p (hasGauge_smul p (hJ a) (κ a)) ih
       simpa [Finset.sum_insert ha] using this
@@ -403,11 +398,11 @@ theorem exists_eq_coefficientFn_of_mem_gl3CyclicSubspace {lam : Fin 3 → ((p.ad
     congr 1
     apply Subtype.ext
     funext k
-    simp [gl3AmbientRightTranslate, mul_assoc]
+    simp [mul_assoc]
   | zero =>
     refine ⟨0, ?_⟩
     funext g
-    simp only [coefficientFn, Pi.zero_apply]
+    simp only [Pi.zero_apply]
     rw [← map_zero Λ]
     congr 1
   | add x y _ _ hx hy =>

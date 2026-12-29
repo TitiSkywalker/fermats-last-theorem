@@ -1,13 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_appLE_of_forall_section
-import Theorems.Thm_AlgebraicGeometry_exists_forall_gammaSpecIso_appLE_specMap_comp_eq_div_pow
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_appLE_of_forall_section
+public import Theorems.Thm_AlgebraicGeometry_exists_forall_gammaSpecIso_appLE_specMap_comp_eq_div_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_const_generator_frameCoords_of_uniformization_family_of_smooth
 
 set_option autoImplicit false
@@ -33,7 +37,7 @@ theorem not_countable_quotient (S : AddSubgroup (Fin 2 → ℂ)) (hS : (S : Set 
       exact QuotientAddGroup.out_eq' _
     exact (Set.countable_iUnion fun q => hS.image _).mono hcov
   have : (Set.univ : Set ℂ) = (fun v : Fin 2 → ℂ => v 0) '' Set.univ := by
-    ext z; simp only [Set.mem_univ, Set.image_univ, Set.mem_range, true_iff]; exact ⟨fun _ => z, rfl⟩
+    ext z; simp only [Set.mem_univ, Set.image_univ, true_iff]; exact ⟨fun _ => z, rfl⟩
   rw [this]; exact hV.image _
 
 theorem countable_span_range {ι : Type} [Fintype ι] (b : ι → (Fin 2 → ℂ)) :
@@ -106,7 +110,7 @@ theorem exists_lattice_gap (v : Fin 4 → ℂ → (Fin 2 → ℂ)) (z₀ : ℂ) 
     have := norm_sub_norm_le (∑ i, ((d i : ℤ) : ℂ) • v i z₀) (∑ i, ((d i : ℤ) : ℂ) • v i z)
     rw [← norm_neg, neg_sub] at hpert
     linarith [abs_le.1 (abs_norm_sub_norm_le (∑ i, ((d i : ℤ) : ℂ) • v i z₀) (∑ i, ((d i : ℤ) : ℂ) • v i z))]
-  have h3 : 4 * ‖dr‖ * (8 * (K : ℝ))⁻¹ = ‖dr‖ / K / 2 := by simp only [mul_inv, div_eq_mul_inv]; ring
+  have h3 : 4 * ‖dr‖ * (8 * (K : ℝ))⁻¹ = ‖dr‖ / K / 2 := by simp only [mul_inv]; ring
   have h4 : (2 * (K : ℝ))⁻¹ ≤ ‖dr‖ / K / 2 := by
     rw [show (2 * (K : ℝ))⁻¹ = 1 / K / 2 by simp only [mul_inv, div_eq_mul_inv, one_mul]; ring]
     gcongr

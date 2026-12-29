@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_surjective_of_isAdicComplete_of_le_map_sup_sq
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem solution
     obtain ⟨j, hj, h⟩ := hA 1 y (by simpa using hy)
     refine ⟨j, by simpa using hj, ?_⟩
     have : y + z - φ j = (y - φ j) + z := by ring
-    rw [this]; exact add_mem (by simpa using h) hz
+    rw [this]; exact add_mem (h) hz
 
   have hB : ∀ (n : ℕ) (x : R), x ∈ I ^ n → ∃ j ∈ J ^ n, x - φ j ∈ I ^ (n + 1) := by
     intro n

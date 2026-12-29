@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem thetaInv_theta : (thetaInv K L A) ∘ₗ (theta K L A) = LinearMap.id :=
   have : ∀ j k, TensorProduct.map (Matrix.singleLinearMap K j k) (LinearMap.id : A →ₗ[K] A)
       ((x.map fun l : L => l ⊗ₜ[K] a) j k) = (Matrix.single j k (x j k)) ⊗ₜ[K] a := by
     intro j k
-    simp [Matrix.map_apply, TensorProduct.map_tmul]
+    simp [Matrix.map_apply]
   simp_rw [this, ← TensorProduct.sum_tmul]
   rw [← Matrix.matrix_eq_sum_single]
 
@@ -78,7 +84,7 @@ theorem theta_thetaInv : (theta K L A) ∘ₗ (thetaInv K L A) = LinearMap.id :=
     · rw [Matrix.map_apply, Matrix.single_apply_of_ne _ _ _ _ _ h, Matrix.single_apply_of_ne _ _ _ _ _ h,
         TensorProduct.zero_tmul]
   have := congrArg (fun φ => φ (Y j k)) key
-  simpa using this
+  exact this
 
 theorem theta_thetaInv_apply (Y : MA) : theta K L A (thetaInv K L A Y) = Y := by
   have := congrArg (fun φ => φ Y) (theta_thetaInv K L A)
@@ -86,7 +92,7 @@ theorem theta_thetaInv_apply (Y : MA) : theta K L A (thetaInv K L A Y) = Y := by
 
 theorem thetaInv_theta_apply (z : (V) ⊗[K] A) : thetaInv K L A (theta K L A z) = z := by
   have := congrArg (fun φ => φ z) (thetaInv_theta K L A)
-  simpa using this
+  exact this
 
 theorem theta_injective : Function.Injective (theta K L A) :=
   Function.LeftInverse.injective (g := thetaInv K L A) (thetaInv_theta_apply K L A)
@@ -95,7 +101,7 @@ theorem theta_tmul_mul_left (x y : V) (a : A) :
     theta K L A ((y * x) ⊗ₜ[K] a) = (y.map fun l : L => l ⊗ₜ[K] (1 : A)) * theta K L A (x ⊗ₜ[K] a) := by
   rw [theta_tmul, theta_tmul]
   ext j k
-  simp [Matrix.mul_apply, Matrix.map_apply, TensorProduct.add_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [Matrix.mul_apply, TensorProduct.add_tmul, Algebra.TensorProduct.tmul_mul_tmul]
 
 theorem theta_tmul_mul_right (x y : V) (a : A) :
     theta K L A ((x * y) ⊗ₜ[K] a) = theta K L A (x ⊗ₜ[K] a) * (y.map fun l : L => l ⊗ₜ[K] (1 : A)) := by
@@ -132,7 +138,7 @@ def fMapA (δ₀ : V) (Y : MA) : MA :=
 theorem theta_rTensor_fMap (δ₀ : V) (z : (V) ⊗[K] A) :
     theta K L A ((fMap K L σ δ₀).rTensor A z) = fMapA K L A σ δ₀ (theta K L A z) := by
   induction z using TensorProduct.induction_on with
-  | zero => simp [fMapA, Matrix.map_zero]
+  | zero => simp [fMapA]
   | tmul x a =>
       rw [LinearMap.rTensor_tmul, fMap_apply, TensorProduct.sub_tmul, map_sub, theta_tmul_mul_right,
         theta_tmul_mul_left, ← map_sigmaTensor_theta_tmul]
@@ -154,7 +160,7 @@ theorem coe_scalar (c : (L ⊗[K] A)ˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) (L ⊗[K] A)) : MA) =
       (c : L ⊗[K] A) • (1 : MA) := by
   ext j k
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply, Matrix.smul_apply, Matrix.one_apply,
+  simp [Matrix.scalar_apply, Matrix.smul_apply, Matrix.one_apply,
     Matrix.diagonal_apply]
 
 theorem mem_twistedCommutant_map_mul_scalar_iff (δ₀ : GL (Fin 2) L) (c : (L ⊗[K] A)ˣ) (X : MA) :
@@ -185,7 +191,7 @@ theorem E_eq_theta (b : ι → V) (a : ι → A) : E K L A b a = theta K L A (�
 theorem fMapA_E (δ₀ : V) (b : ι → V) (hb : ∀ i, fMap K L σ δ₀ (b i) = 0) (a : ι → A) :
     fMapA K L A σ δ₀ (E K L A b a) = 0 := by
   rw [E_eq_theta, ← theta_rTensor_fMap, map_sum]
-  simp [LinearMap.rTensor_tmul, hb]
+  simp [hb]
 
 theorem exists_E_eq_of_fMapA_eq_zero (δ₀ : V) (b : ι → V)
     (hspan : ∀ x : V, fMap K L σ δ₀ x = 0 → x ∈ Submodule.span K (Set.range b))
@@ -227,7 +233,7 @@ theorem contrK_tmul (ψ : L →ₗ[K] K) (l : L) (a : A) : contrK K L A ψ (l �
   simp [contrK]
 
 theorem rightActions_smul_tmul (r : A) (l : L) (a : A) : r • (l ⊗ₜ[K] a) = l ⊗ₜ[K] (r * a) := by
-  simp [TensorProduct.RightActions.smul_def, TensorProduct.smul_tmul']
+  simp [TensorProduct.smul_tmul']
 
 def contrA (ψ : L →ₗ[K] K) : L ⊗[K] A →ₗ[A] A where
   toFun := contrK K L A ψ

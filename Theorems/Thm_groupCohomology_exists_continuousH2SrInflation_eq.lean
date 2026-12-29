@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import P2M.Util
-import P2M.Sol.S_groupCohomology_exists_continuousH2SrInflation_eq
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousH2Inflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_exists_continuousH2SrInflation_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory groupCohomology

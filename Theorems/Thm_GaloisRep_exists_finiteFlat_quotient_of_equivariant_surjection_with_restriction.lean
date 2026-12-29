@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
-import P2M.Sol.S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection_with_restriction
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection_with_restriction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.exists_finiteFlat_quotient_of_equivariant_surjection_with_restriction (p : ℕ)
     (G : Type) [CommRing G] [HopfAlgebra (GaloisRep.ratLocalizedAt p) G]

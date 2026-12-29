@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_flatSection_mem_principalSeries2_and_iwasawaHeight_mul_eq
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_flatSection_mem_principalSeries2_and_iwasawaHeight_mul_eq
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_finset_forall_setIntegral_flatSection_antidiagonal_unipotentGL2_addChar_eq_sum_cpow
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -119,7 +121,7 @@ theorem isCompact_shell (m : ℤ) : IsCompact (shell p m) :=
 
 theorem ball_succ (m : ℤ) : ball p (m + 1) = ball p m ∪ shell p (m + 1) := by
   ext y
-  simp only [mem_ball, Set.mem_union, mem_shell]
+  simp only [mem_ball, Set.mem_union]
   constructor
   · intro h
     rcases lt_or_eq_of_le h with h | h
@@ -163,7 +165,7 @@ theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
 
@@ -171,7 +173,7 @@ theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
 

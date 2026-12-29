@@ -1,6 +1,12 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Mathlib.FieldTheory.Finite.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_kerDeg_frobEnd_one_one
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
-import Theorems.Thm_IharaLemma_IdempotentSplitting_finite_cornerRing
-import Theorems.Thm_IharaLemma_IdempotentSplitting_exists_basis_cornerSubmodule_coe_eq_smul
-import Theorems.Thm_IsLocalRing_free_and_finrank_add_eq_of_isCompl
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
+public import Theorems.Thm_IharaLemma_IdempotentSplitting_finite_cornerRing
+public import Theorems.Thm_IharaLemma_IdempotentSplitting_exists_basis_cornerSubmodule_coe_eq_smul
+public import Theorems.Thm_IsLocalRing_free_and_finrank_add_eq_of_isCompl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisLattice_exists_adaptedBasis_cornerSubmodule_of_involution_of_similitudePairing
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -51,8 +56,7 @@ theorem toV_injective : Function.Injective (toV p T) := by
   intro x y hxy
   have : (Algebra.linearMap ℤ_[p] ℚ_[p]).rTensor T ((TensorProduct.lid ℤ_[p] T).symm x) =
       (Algebra.linearMap ℤ_[p] ℚ_[p]).rTensor T ((TensorProduct.lid ℤ_[p] T).symm y) := by
-    simp only [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply,
-      map_one]
+    simp only [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply]
     exact hxy
   exact (TensorProduct.lid ℤ_[p] T).symm.injective (h2 this)
 
@@ -672,7 +676,7 @@ theorem idem_eq_zero_or_one {C : Type} [CommRing C] [IsLocalRing C] {z : C} (hz 
     have : (w : C) * w = w := by rw [hw]; exact hz.eq
     have h1 : (w : C) = 1 := by
       have := congrArg (fun t => ((w⁻¹ : Cˣ) : C) * t) this
-      simpa [← mul_assoc] using this
+      simpa using this
     rw [← hw, h1]
   · left
     obtain ⟨w, hw⟩ := h
@@ -680,7 +684,7 @@ theorem idem_eq_zero_or_one {C : Type} [CommRing C] [IsLocalRing C] {z : C} (hz 
     have : (w : C) * w = w := by rw [hw]; exact hz'.eq
     have h1 : (w : C) = 1 := by
       have := congrArg (fun t => ((w⁻¹ : Cˣ) : C) * t) this
-      simpa [← mul_assoc] using this
+      simpa using this
     have : (1 : C) - z = 1 := by rw [← hw, h1]
     simpa using this
 
@@ -1022,7 +1026,7 @@ theorem core
       have := congrArg (toV p T) hab
       rw [map_add, map_zero, ← ψ_toV, ← ψ_toV, ← hx0, ← hy, map_smul, map_smul] at this
       rw [R_smul_def, R_smul_def]
-      simpa using this
+      exact this
     have key : ∀ (c : S'.CornerRing i₀) (k : ℕ),
         (∀ j ∈ J, ((p : ℚ_[p]) ^ k • (⟨ψ p T 𝕋 c, ψ_mem_R A op hop hgen _⟩ : R p T A)) * SR.e j = 0) →
         c = 0 := by

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_ModularForm_eta_pow_twentyfour_eq
-import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Theorems.Thm_ModularForm_eta_pow_twentyfour_eq
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
+public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_two_etaProd_pow_twentyfour
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -44,7 +48,7 @@ theorem hasSum_coeff_single (k : ℤ) (c q : ℂ) :
     HasSum (fun n : ℤ => (HahnSeries.single k c : LaurentSeries ℂ).coeff n * q ^ n) (c * q ^ k) := by
   have := hasSum_single (f := fun n : ℤ => (HahnSeries.single k c : LaurentSeries ℂ).coeff n * q ^ n) k
     (fun n hn => by simp only [HahnSeries.coeff_single_of_ne hn, zero_mul])
-  simpa [HahnSeries.coeff_single_same] using this
+  simpa using this
 
 theorem QS_single_one : QS (HahnSeries.single (1 : ℤ) (1 : ℂ)) (fun τ => 𝕢 2 (τ : ℂ)) := fun τ => by
   simpa using hasSum_coeff_single 1 1 (𝕢 2 (τ : ℂ))
@@ -123,7 +127,7 @@ theorem euler_F1 (τ : UpperHalfPlane) :
         16 * 𝕢 2 (τ : ℂ) * (∏' n : ℕ, (1 - (𝕢 2 (τ : ℂ) ^ 1) ^ (n + 1))) ^ 8 *
           (∏' n : ℕ, (1 - (𝕢 2 (τ : ℂ) ^ 4) ^ (n + 1))) ^ 16 := by
   have h := ModularForm.eta_pow_twentyfour_eq τ
-  simp only [eta_eq, mul_pow, qParam_one_half (τ : ℂ), qParam_one_two_mul (τ : ℂ), qParam_one_eq_sq (τ : ℂ)] at h
+  simp only [eta_eq, qParam_one_half (τ : ℂ), qParam_one_two_mul (τ : ℂ), qParam_one_eq_sq (τ : ℂ)] at h
   have hc : (𝕢 24 (τ : ℂ)) ^ 24 ≠ 0 := pow_ne_zero _ (exp_ne_zero _)
   apply mul_left_cancel₀ hc
   linear_combination (exp := 1) h

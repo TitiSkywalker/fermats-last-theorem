@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_monic_aeval_div_eq_of_mem_centre_blowupChart_supersingular_fibre_of_drinfeldChartWitness_linked_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_blowupChart_centre_levelAut_stable_of_eq_adjoin_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_map_orbitCentre_eq_span_drinfeldChartWitness_of_stabilizes_of_dense_of_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_monic_aeval_div_eq_of_mem_centre_blowupChart_supersingular_fibre_of_drinfeldChartWitness_linked_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_isMaximal_of_isPrime_of_supersingular_le_of_div_mem_blowupChart_of_drinfeldChartWitness_linked_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -424,7 +426,7 @@ theorem solution
         have : (⟨algebraMap ↥(chartAlgFin A (↥K) j) ↥K c, hx⟩ : ↥Ba) - algebraMap A ↥Ba a₀ =
             ⟨((c - algebraMap A ↥(chartAlgFin A (↥K) j) a₀ : ↥(chartAlgFin A (↥K) j)) : ↥K), hCBa _⟩ := by
           apply Subtype.ext
-          simp only [Subalgebra.coe_sub, Subalgebra.coe_algebraMap]
+          simp only [Subalgebra.coe_algebraMap]
           rfl
         rw [this]; exact h2
       have h1 : π ⟨algebraMap ↥(chartAlgFin A (↥K) j) ↥K c, hx⟩ = algebraMap A (↥Ba ⧸ Q) a₀ := by
@@ -455,7 +457,7 @@ theorem solution
       have h1 : algebraMap A (↥Ba ⧸ Q) ϖ = π (algebraMap A ↥Ba ϖ) := (π.commutes ϖ).symm
       rw [h1, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
       have h2 : algebraMap A ↥Ba ϖ = ⟨_, hCBa (algebraMap A ↥(chartAlgFin A (↥K) j) ϖ)⟩ := by
-        apply Subtype.ext; simp [Subalgebra.coe_algebraMap]
+        apply Subtype.ext; simp
       rw [h2]
       exact hQy _ _ hϖy
     have hne : (⊥ : Ideal (↥Ba ⧸ Q)).comap (algebraMap A (↥Ba ⧸ Q)) ≠ ⊤ := by

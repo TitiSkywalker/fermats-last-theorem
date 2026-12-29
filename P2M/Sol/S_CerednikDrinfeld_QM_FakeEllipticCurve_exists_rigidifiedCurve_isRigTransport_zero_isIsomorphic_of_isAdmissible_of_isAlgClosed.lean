@@ -1,21 +1,20 @@
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_and_ringHom_centralizer_injective_of_isIsogenyOfHeight_of_isMaximal
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_map_of_bijective
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasHeight_hasKernelOfDegree_act_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_map_of_field
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_le_and_of_comp_pow
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_closedSubgroup_factorsThrough_iff_nilEval_eq_zero_of_isIsogenyOfHeight_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_rigidifiedCurve_isRigTransport_zero_isIsomorphic_of_quotient_of_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_quotient_core_of_isAlgClosed_of_nsmulPt_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isFormalCoordinates_quotient_comp_eq_nilEval_of_factorsThrough_iff_nilEval_eq_zero_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_QM_forall_trace_eq_intCast_of_isFormalCoordinates_of_isSpecial
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isIsogenyPair_preservesLevel_isFormalModuleVia_of_quotient_groupCore_of_coprime_germ
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_isFormalModuleVia_map_and_comp_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import P2M.Util
+module
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_comp_eq_act_pow_and_ringHom_centralizer_injective_of_isIsogenyOfHeight_of_isMaximal
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_map_of_bijective
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasHeight_hasKernelOfDegree_act_pow
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_le_and_of_comp_pow
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_closedSubgroup_factorsThrough_iff_nilEval_eq_zero_of_isIsogenyOfHeight_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_rigidifiedCurve_isRigTransport_zero_isIsomorphic_of_quotient_of_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_quotient_core_of_isAlgClosed_of_nsmulPt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isFormalCoordinates_quotient_comp_eq_nilEval_of_factorsThrough_iff_nilEval_eq_zero_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_QM_forall_trace_eq_intCast_of_isFormalCoordinates_of_isSpecial
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isIsogenyPair_preservesLevel_isFormalModuleVia_of_quotient_groupCore_of_coprime_germ
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_IsPullbackVia_exists_isFormalModuleVia_map_and_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_rigidifiedCurve_isRigTransport_zero_isIsomorphic_of_isAdmissible_of_isAlgClosed
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
@@ -86,7 +85,7 @@ theorem gapF
     apply RingHom.ext; intro x
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
     have := congrArg (fun φ : k →+* k => mk (φ y)) her_mk
-    simpa using this
+    exact this
   have he_bij : Function.Bijective e_r := eR.bijective
 
   set g : (Onr ⧸ pIdeal r Onr) →+* k := e_r.comp rm with hg
@@ -145,7 +144,7 @@ theorem gapF
       rw [h1]; exact hΦk4.hasKernelOfDegree_act_pow N₀
     have hβ'k_deg : FormalODModule.HasKernelOfDegree β'k (r ^ (4 * N₀ - 4 * n₀)) :=
       (CerednikDrinfeld.FormalODModule.HasKernelOfDegree.le_and_of_comp_pow
-        (by simpa [hβk] using fun i => (hβk_hom.constantCoeff i)) hβ'k_hom.constantCoeff hβk_deg hcomp).2
+        (by simpa using fun i => (hβk_hom.constantCoeff i)) hβ'k_hom.constantCoeff hβk_deg hcomp).2
     have hρk_deg : FormalODModule.HasKernelOfDegree ρk (r ^ (4 * t.n)) :=
       CerednikDrinfeld.FormalODModule.HasKernelOfDegree.map_of_bijective e_r he_bij hρ.2
     have := CerednikDrinfeld.FormalODModule.HasKernelOfDegree.comp_map_of_field (RingHom.id k) hρk_deg hβ'k_hom.constantCoeff hβ'k_deg
@@ -154,8 +153,8 @@ theorem gapF
     have hγmk : (ρk.comp β'k).map mk = t.ρ.comp (β₀'.map rm) := by
       rw [Series.map_comp mk _ _ hβ'k_hom.constantCoeff, hρk, hβ'k, Series.map_map, Series.map_map, hmk_er, hg,
         ← RingHom.comp_assoc, hmk_er, RingHom.id_comp, Series.map_ringHom_id]
-    rw [hγmk, Series.comp_assoc _ _ _ (by simpa using fun i => (hβ₀'.map rm).constantCoeff i)
-        (by simpa using fun i => (hβ₀.1.map rm).constantCoeff i),
+    rw [hγmk, Series.comp_assoc _ _ _ (fun i => (hβ₀'.map rm).constantCoeff i)
+        (fun i => (hβ₀.1.map rm).constantCoeff i),
       ← Series.map_comp rm _ _ hβ0, hβ'β]
 
     exact hρhom.2.1 ((r : Zp2 r) ^ N₀)
@@ -262,8 +261,7 @@ theorem solution
     CerednikDrinfeld.QM.forall_trace_eq_intCast_of_isFormalCoordinates_of_isSpecial
       coord hcoord k (structureMap ι ((ψ : Onr →ₐ[𝒪] k) : Onr →+* k)) f' L' act' hact' hact'_hom t.X θ' hθ'F hθ'act ht.1
 
-  have hcop : Nat.Coprime (r ^ c) N := by
-    exact Nat.Coprime.pow_left c ((Nat.Prime.coprime_iff_not_dvd Fact.out).mpr hrN)
+  have hcop : Nat.Coprime (r ^ c) N := Nat.Coprime.pow_left c ((Nat.Prime.coprime_iff_not_dvd Fact.out).mpr hrN)
   obtain ⟨E, q, hq, q', hq', θE, hpair, hlevq, hlevq', hqker, hXE, hgerm'⟩ :=
     CerednikDrinfeld.QM.FakeEllipticCurve.exists_isIsogenyPair_preservesLevel_isFormalModuleVia_of_quotient_groupCore_of_coprime_germ
       coord k A hΛ.1 (X₀.map ψb) θA (r ^ c) hcop K ιK hKtor

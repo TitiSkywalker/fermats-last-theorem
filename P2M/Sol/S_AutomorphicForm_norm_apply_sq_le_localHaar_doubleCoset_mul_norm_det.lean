@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Theorems.Thm_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_norm_apply_sq_le_localHaar_doubleCoset_mul_norm_det
 
 set_option autoImplicit false
@@ -192,7 +196,7 @@ theorem exists_reps {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) (n 
     set F : Kv × Kv → Kv := fun p => p.1 + (ϖ : Kv) ^ n * p.2 with hF
     have hFinj : Set.InjOn F (T ×ˢ S : Finset (Kv × Kv)) := by
       rintro ⟨c, x⟩ hcx ⟨c', x'⟩ hcx' h
-      simp only [Finset.coe_product, Set.mem_prod, Finset.mem_coe] at hcx hcx'
+      simp only [Finset.coe_product, Set.mem_prod] at hcx hcx'
       simp only [hF] at h
       have hcc' : c = c' := by
         by_contra hne
@@ -423,7 +427,7 @@ theorem sq_mx_le_localHaar_mul_det (ρ : GL (Fin 2) Kv) :
     have h0 := mx_nonneg K v (ρ : M2)
     rcases h0.lt_or_eq with hlt | heq
     · exact hlt
-    · rw [← heq] at h; nlinarith
+    · rw [← heq] at h; linarith
   have hρij0 : (ρ : M2) i₀ j₀ ≠ 0 := by
     rw [← norm_pos_iff, hij₀]; exact hMpos
   obtain ⟨kM, hkM⟩ := exists_norm_eq_zpow K v hϖ hρij0
@@ -489,7 +493,7 @@ theorem sq_mx_le_localHaar_mul_det (ρ : GL (Fin 2) Kv) :
     intro x
     rw [Units.val_mul, Units.val_mul, hinv, unipotentGL2_coe, hdlcoe, hdl'm, Matrix.mul_diagonal,
       Matrix.diagonal_mul]
-    simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+    simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.of_apply, Matrix.cons_val_one,
       Matrix.cons_val_fin_one]
     rw [zpow_sub₀ hπ0, zpow_neg, div_eq_mul_inv]
     ring

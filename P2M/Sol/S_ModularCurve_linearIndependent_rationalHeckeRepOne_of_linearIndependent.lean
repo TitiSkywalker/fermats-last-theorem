@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Theorems.Thm_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jH_quotient_periodLatticeOf
-import Theorems.Thm_ModularCurve_exists_basis_periodLatticeOf_linearIndependent_real_span_eq_top_of_isCongruenceSubgroup
-import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
-import Theorems.Thm_CuspForm_heckeULinH_comm
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularCurve_periodLatticeOf_gammaH_heckeDiamondStable
-import Theorems.Thm_ModularCurve_pic0Congr_jOne_jH_bot_compat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Theorems.Thm_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jH_quotient_periodLatticeOf
+public import Theorems.Thm_ModularCurve_exists_basis_periodLatticeOf_linearIndependent_real_span_eq_top_of_isCongruenceSubgroup
+public import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
+public import Theorems.Thm_CuspForm_heckeULinH_comm
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+public import Theorems.Thm_ModularCurve_periodLatticeOf_gammaH_heckeDiamondStable
+public import Theorems.Thm_ModularCurve_pic0Congr_jOne_jH_bot_compat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_linearIndependent_rationalHeckeRepOne_of_linearIndependent
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0
 attribute [-instance] HeckeEis.instFiniteIndexHeckeUpper FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par Ihara.instGroupIharaAmalgam
@@ -387,7 +391,7 @@ theorem E1_equivariant (t : HeckeAlgOne)
   induction v using TensorProduct.induction_on with
   | zero => simp
   | tmul a x =>
-    simp [E1, rationalHeckeRepOne_tmul, LinearEquiv.baseChange, he]
+    simp [E1, rationalHeckeRepOne_tmul, he]
   | add x y hx hy => simp [map_add, hx, hy]
 
 theorem E2_equivariant (t : HeckeAlgOne) (v : ℚ_[p] ⊗[ℤ_[p]] (ℤ_[p] ⊗[ℤ] Λ)) :
@@ -400,7 +404,7 @@ theorem E2_equivariant (t : HeckeAlgOne) (v : ℚ_[p] ⊗[ℤ_[p]] (ℤ_[p] ⊗[
     | tmul b y => simp [E2]
     | add x y hx hy =>
       rw [TensorProduct.tmul_add, map_add, map_add, map_add, hx, hy, map_add]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | add x y hx hy => simp [hx, hy]
 
 theorem E3_equivariant (t : HeckeAlgOne) (v : ℚ_[p] ⊗[ℤ] Λ) :
     E3 p bΛ ((ρΛ t).baseChange ℚ_[p] v) = (Mp p ρΛ bΛ t).mulVec (E3 p bΛ v) := by
@@ -724,7 +728,7 @@ theorem hspan {n : ℕ} (b : Module.Basis (Fin n) ℤ (Λ M))
     rw [LinearMap.restrictScalars_apply, h i, LinearMap.zero_apply]
   apply LinearMap.ext; intro v
   have := congrArg (fun F : D M →ₗ[ℝ] D M => F v) key
-  simpa using this
+  exact this
 
 theorem isBaseChangeAutOf_diamondAutBar (d : ℕ) :
     IsBaseChangeAutOf (AlgebraicClosure ℚ) (diamondAut M d) (diamondAutBar M d) := by

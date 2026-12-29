@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_v_sub_lt_of_forall_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_v_sub_lt_of_forall_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_forall_le_v_apply_of_mem_holOn_tube_of_forall_ne_zero
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ theorem exists_generic (B : Multiset K) : ∃ y : K, v y ≤ 1 ∧ ∀ b ∈ B, 
   have hprod : (L.map fun b => y - b).prod = -1 := by
     have h := hy
     rw [IsRoot, eval_add, eval_one, eval_multiset_prod, Multiset.map_map, add_eq_zero_iff_eq_neg] at h
-    simpa [Function.comp_def] using h
+    simpa using h
   have hvprod : (L.map fun b => v (y - b)).prod = 1 := by
     have := congrArg (Valued.v (R := K) (Γ₀ := Γ₀)) hprod
     rwa [map_multiset_prod, Multiset.map_map, Valuation.map_neg, map_one] at this
@@ -369,7 +374,7 @@ theorem exists_generic (B : Multiset K) : ∃ y : K, v y ≤ 1 ∧ ∀ b ∈ B, 
   have hprod : (L.map fun b => y - b).prod = -1 := by
     have h := hy
     rw [IsRoot, eval_add, eval_one, eval_multiset_prod, Multiset.map_map, add_eq_zero_iff_eq_neg] at h
-    simpa [Function.comp_def] using h
+    simpa using h
   have hvprod : (L.map fun b => v (y - b)).prod = 1 := by
     have := congrArg (Valued.v (R := K) (Γ₀ := Γ₀)) hprod
     rwa [map_multiset_prod, Multiset.map_map, Valuation.map_neg, map_one] at this
@@ -422,7 +427,7 @@ private theorem _root_.CoverDrv.exists_generic_disc (x π : K) (hπ : π ≠ 0) 
         rw [Valuation.map_sub_swap]
         have e2 : (b - x) / π - y' = ((b - x) / π - 0) - (y' - 0) := by ring
         rw [sub_zero] at *
-        exact Valuation.map_sub_eq_of_lt_left _ (by simpa using hy'.trans_lt h1)
+        exact Valuation.map_sub_eq_of_lt_left _ (hy'.trans_lt h1)
       rw [this]
       exact le_mul_of_one_le_right' h1.le
 

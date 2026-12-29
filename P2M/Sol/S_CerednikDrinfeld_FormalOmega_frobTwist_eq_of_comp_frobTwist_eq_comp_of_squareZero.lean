@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_frobTwist_eq_of_comp_frobTwist_eq_comp_of_squareZero
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem main
       have e2 : (Fr ^ m) x - x ^ (r ^ m) ∈ I := by
         rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero, mk_pow_apply π r Onr Fr hFr m x, map_pow]
       have e3 : x ^ (r ^ m) - (x + 1) ∈ I := by
-        simpa [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_add, Polynomial.eval_C] using hxr
+        simpa [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_add] using hxr
       have := I.add_mem e2 e3
       convert this using 1
       ring

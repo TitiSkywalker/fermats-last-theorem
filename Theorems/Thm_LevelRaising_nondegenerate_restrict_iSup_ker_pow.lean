@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import P2M.Util
-import P2M.Sol.S_LevelRaising_nondegenerate_restrict_iSup_ker_pow
+module
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import P2M.Util
+public import P2M.Sol.S_LevelRaising_nondegenerate_restrict_iSup_ker_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem LevelRaising.nondegenerate_restrict_iSup_ker_pow

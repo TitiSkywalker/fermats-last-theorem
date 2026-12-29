@@ -1,49 +1,34 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_discrete_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_principal_of_ne_of_archWeightChar_one_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
-import Theorems.Thm_AutomorphicForm_archOccursInClassOf_archWeightChar_zero_apply_mul_archRealGLAt_J_eq_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_archOccursInClassOf_archWeightChar_one_apply_mul_archRealGLAt_J_eq_mul_lower_of_ne_of_coversModCentre_rat
-import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_archRealLiftAt_mul_laws_and_torus_ode_of_archCasimirAt_eq_smul_rat
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAtZero_of_isArchSmoothAt
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_exists_whittakerCoefficient_one_ne_zero_of_continuous_foldr_archDerivAt_rat
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_twist_sign_W_eq_sign_det_mul
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_detOneTorus_eq_zero_of_iterate_lower_eq_zero
-import Theorems.Thm_AutomorphicForm_archOccursInClassOf_lower_eq_zero_of_archCasimirAt_eq_smul_of_coversModCentre
-import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAt_and_continuous_foldr_archDerivAt_of_mem_cut
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isAutomorphicFnAt_of_continuous
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_norm_foldr_archDerivAt_le_of_mem_cut
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Theorems.Thm_AutomorphicForm_eq_stdAddChar_of_isGlobalAddChar_of_apply_infinitePlace_eq_exp
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_discrete_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_principal_of_ne_of_archWeightChar_one_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
+public import Theorems.Thm_AutomorphicForm_archOccursInClassOf_archWeightChar_zero_apply_mul_archRealGLAt_J_eq_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_archOccursInClassOf_archWeightChar_one_apply_mul_archRealGLAt_J_eq_mul_lower_of_ne_of_coversModCentre_rat
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_archRealLiftAt_mul_laws_and_torus_ode_of_archCasimirAt_eq_smul_rat
+public import Theorems.Thm_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAtZero_of_isArchSmoothAt
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_exists_whittakerCoefficient_one_ne_zero_of_continuous_foldr_archDerivAt_rat
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_twist_sign_W_eq_sign_det_mul
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_detOneTorus_eq_zero_of_iterate_lower_eq_zero
+public import Theorems.Thm_AutomorphicForm_archOccursInClassOf_lower_eq_zero_of_archCasimirAt_eq_smul_of_coversModCentre
+public import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Theorems.Thm_AutomorphicForm_eq_stdAddChar_of_isGlobalAddChar_of_apply_infinitePlace_eq_exp
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_exists_whittakerCoefficient_fibre_eq_archW_mul_of_apply_mul_archRealGLAt_J_eq_mul_lower_of_mem_isCuspConstituent_weightOne_of_ne_bot
@@ -162,7 +147,7 @@ theorem realComponent_det_ne_zero (g : AdelicGL2 (𝓞 ℚ) ℚ) :
 theorem coe_UpperHalfPlane_J_eq_diagonal :
     ((UpperHalfPlane.J : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = Matrix.diagonal ![(-1 : ℝ), 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.J, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.J]
 
 abbrev Dset (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ)) : Set (AdelicGL2 (𝓞 ℚ) ℚ) :=
   ⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂
@@ -230,7 +215,7 @@ theorem ext_component {A B : Matrix (Fin 2) (Fin 2) ℝ → ℂ} {k : ℤ} {e : 
 
 theorem W1_mul_right (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ)) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
     (g h : AdelicGL2 (𝓞 ℚ) ℚ) : W1 c u d₁ d₂ T φ (g * h) = W1 c u d₁ d₂ T (fun y => φ (y * h)) g := by
-  simp only [W1, whittakerCoefficient, mul_assoc]
+  simp only [whittakerCoefficient, mul_assoc]
 
 theorem W1_const_mul (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ)) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (a : ℂ)
     (g : AdelicGL2 (𝓞 ℚ) ℚ) : W1 c u d₁ d₂ T (fun y => a * φ y) g = a * W1 c u d₁ d₂ T φ g := by
@@ -238,7 +223,7 @@ theorem W1_const_mul (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ
   exact MeasureTheory.integral_const_mul _ _
 
 theorem det_mul_Jm (x : Matrix (Fin 2) (Fin 2) ℝ) : (x * Jm).det = -x.det := by
-  rw [Matrix.det_mul]; simp [Jm, Matrix.det_diagonal, Fin.prod_univ_two]
+  rw [Matrix.det_mul]; simp [Jm, Fin.prod_univ_two]
 
 theorem exists_sq_eq (z : ℂ) : ∃ ν : ℂ, ν ^ 2 = z := IsAlgClosed.exists_pow_nat_eq z (by norm_num)
 
@@ -266,12 +251,12 @@ abbrev Lm (W : Matrix (Fin 2) (Fin 2) ℝ → ℂ) (x : Matrix (Fin 2) (Fin 2) �
 theorem det_archFlowMatrix (d : ArchDir) (t : ℝ) :
     ((archFlowMatrix d t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
   cases d
-  · simp [archFlowMatrix, splitTorusGL2, Matrix.det_fin_two_of, ← Real.exp_add]
-  · simp [archFlowMatrix, unipotentGL2, Matrix.det_fin_two_of]
-  · simp [archFlowMatrix, lowerUnipotentGL2, Matrix.det_fin_two_of]
+  · simp [archFlowMatrix, splitTorusGL2, ← Real.exp_add]
+  · simp [archFlowMatrix, unipotentGL2]
+  · simp [archFlowMatrix, lowerUnipotentGL2]
 
 theorem Jm_mul_Jm : Jm * Jm = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Jm]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem mfd_prop {A B : Matrix (Fin 2) (Fin 2) ℝ → ℂ} {z : ℂ} {s : ℝ}
     (h : ∀ y : Matrix (Fin 2) (Fin 2) ℝ, 0 < s * y.det → A y = z * B y) (d : ArchDir)
@@ -336,7 +321,7 @@ theorem Afun_lower (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ))
       fun g => ∑ j, cs j * φs j g := by
     funext g
     simp only [φs, cs, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+      Matrix.head_cons, Matrix.tail_cons, Pi.sub_apply, Pi.smul_apply, Pi.add_apply]
     ring
   have hcont : ∀ j, Continuous (φs j) := by
     intro j; fin_cases j <;> simp [φs] <;> exact hD _
@@ -350,7 +335,7 @@ theorem Afun_lower (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ))
     (fun g => ∑ j, cs j * φs j g) 1 (archRealLiftAt hwQ (Matrix.of.symm x) * finPart g₁) = _
   rw [hlin]
   simp only [Lm, mfd_Afun c u d₁ d₂ T hsm hKf g₁ _ x hx, φs, cs, Fin.sum_univ_three, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Afun]
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 
 end Ws1.WM
@@ -393,12 +378,12 @@ theorem adelicArchGLInclAt_scalar_eq_centralScalar {w : InfinitePlace F} (hw : w
     · subst hv
       rw [archMatrixUpdate_apply_self]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.diagonal, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
+        simp [Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
           archCentralUnit_fst_self]
       all_goals rfl
     · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.diagonal, archCentralUnit_fst_of_ne _ _ hv]
+        simp [archCentralUnit_fst_of_ne _ _ hv]
       all_goals rfl
   · show glFin (𝓞 F) F (adelicArchGLIncl F (archGLIncl F w _)) = _
     rw [glFin_adelicArchGLIncl]
@@ -410,7 +395,7 @@ theorem adelicArchGLInclAt_scalar_eq_centralScalar {w : InfinitePlace F} (hw : w
           (archCentralUnit F w (Units.map (ringEquivRealOfIsReal hw).symm.toRingHom.toMonoidHom t)) :
             AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).2
     rw [centralScalar_val]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, archCentralUnit_snd]
+    fin_cases i <;> fin_cases j <;> simp [archCentralUnit_snd]
     all_goals rfl
 
 theorem apply_centralScalar_mul_of_isAutomorphicFnAt (D : Set (AdelicGL2 (𝓞 F) F))
@@ -486,7 +471,7 @@ theorem laws_DW {P : RealArchParam} (D : ArchDatumR P) {k : ℤ} {e : ℂ} (hB :
   refine ⟨fun t x hx => ?_, fun t x ht hx => ?_, hDW⟩
   · have h := hB.unip t x hx
     have hdet : (ArchR.unip t * x).det = x.det := by
-      rw [Matrix.det_mul]; simp [ArchR.unip, Matrix.det_fin_two_of]
+      rw [Matrix.det_mul]; simp [ArchR.unip]
     simp only [Bfun, hdet] at h
     exact mul_left_cancel₀ (hfac x hx) (h.trans (by ring))
   · have h := hB.cent t x ht hx

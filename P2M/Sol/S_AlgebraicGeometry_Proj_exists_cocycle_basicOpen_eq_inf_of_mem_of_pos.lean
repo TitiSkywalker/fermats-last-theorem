@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Proj_exists_cocycle_basicOpen_eq_inf_of_mem_of_pos
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem solution
     intro P U₁ U₂ e x y h
     subst e
     have : (homOfLE (le_refl U₁)).op = 𝟙 _ := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
-    simpa [this] using h
+    simpa using h
 
   let q : ∀ i j : Fin r, Away 𝒜 (F i) := fun i j =>
     Away.mk 𝒜 (hF i) 1 (F j) (by simpa only [one_smul] using hF j)
@@ -72,7 +78,7 @@ theorem solution
     simp only [q, HomogeneousLocalization.awayMap_mk, HomogeneousLocalization.val_mul, Away.val_mk, Localization.mk_mul]
     rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
     refine ⟨1, ?_⟩
-    simp only [OneMemClass.coe_one, Submonoid.coe_mul, one_mul]
+    simp only [Submonoid.coe_mul, one_mul]
     ring
   ·
     intro i j
@@ -91,7 +97,7 @@ theorem solution
         apply HomogeneousLocalization.val_injective
         simp only [q, Away.isLocalizationElem, Away.val_mk, HomogeneousLocalization.val_pow, Localization.mk_pow]
         congr 1
-        exact Subtype.ext (by simp [← pow_mul, pow_one])
+        exact Subtype.ext (by simp [pow_one])
       rw [hq]
       conv_rhs => rw [← PrimeSpectrum.basicOpen_pow _ d hd, ← map_pow]
       ext1

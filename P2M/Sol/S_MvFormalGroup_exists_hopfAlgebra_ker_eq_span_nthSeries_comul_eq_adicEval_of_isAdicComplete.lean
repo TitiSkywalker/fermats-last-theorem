@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_hopfAlgebra_ker_eq_span_nthSeries_comul_eq_adicEval_of_isAdicComplete
 
 open scoped TensorProduct
@@ -131,7 +136,7 @@ theorem algHom_eq_adicEval (J : Ideal S) [IsAdicComplete J S] (ψ : MvPowerSerie
         MvPowerSeries.map_id, RingHom.id_apply, MvPolynomial.coe_X]
       rw [hE, MvFormalGroup.adicEval_X]
     have h := congrArg (fun χ => χ P) this
-    simpa [MvPolynomial.coeToMvPowerSeries.algHom_apply, MvPowerSeries.map_id] using h
+    simpa [MvPowerSeries.map_id] using h
 
   have hEX : ∀ s, E (X s) ∈ J.radical := fun s => by rw [hE, MvFormalGroup.adicEval_X]; exact hψ s
   obtain ⟨N₁, hN₁, h₁⟩ := exists_pow_span_X_le J ψ hψ
@@ -563,7 +568,7 @@ theorem coassoc :
     have hB : ∀ s : Fin d ⊕ Fin d, ((Sum.elim
         (fun l => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) 𝓞))
         fun l => X (Sum.inr (Sum.inl l))) s).constantCoeff = 0 := by
-      rintro (l | l) <;> simp [constantCoeff_X]
+      rintro (l | l) <;> simp
     have hu : ∀ j, (subst (Sum.elim
         (fun l => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) 𝓞))
         fun l => X (Sum.inr (Sum.inl l))) (Φ.toPowerSeries j)).constantCoeff = 0 := fun j =>
@@ -633,7 +638,7 @@ theorem coassoc :
     have hC : ∀ s : Fin d ⊕ Fin d, ((Sum.elim
         (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) 𝓞))
         fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
-      rintro (l | l) <;> simp [constantCoeff_X]
+      rintro (l | l) <;> simp
     have hu : ∀ j, (X (Sum.inl j) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) 𝓞).constantCoeff = 0 :=
       fun j => constantCoeff_X _
     have hv : ∀ j, (subst (Sum.elim

@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_RatIdele_Normalizer
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_RatIdele_Normalizer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_zpow_mul_twoRowPointLocal_of_coe_eq_diagonal_of_isRightInvariant
 
@@ -37,7 +43,7 @@ private theorem valued_ratPrimeAt_pow_mul_zpow (k : ℕ) (c : ℤ) :
     Valued.v (ratPrimeAt v ^ k * ratPrimeAt v ^ c) = WithZero.exp (-((k : ℤ) + c)) := by
   rw [map_mul, map_pow, map_zpow₀, valued_ratPrimeAt, ← WithZero.exp_nsmul, ← WithZero.exp_zsmul,
     ← WithZero.exp_add, WithZero.exp_inj]
-  simp only [Int.nsmul_eq_mul, Int.zsmul_eq_mul]
+  simp only [Int.zsmul_eq_mul]
   ring
 
 private theorem valued_ratPrimeAt_zpow (c : ℤ) : Valued.v (ratPrimeAt v ^ c) = WithZero.exp (-c) := by

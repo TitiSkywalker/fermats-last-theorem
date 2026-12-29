@@ -1,9 +1,13 @@
-import Definitions.Def_HaarQuotient
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Prod
-import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import P2M.Util
+module
+public import Definitions.Def_HaarQuotient
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
 
 set_option autoImplicit false

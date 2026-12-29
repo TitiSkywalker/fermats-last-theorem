@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_NeronModelInfra_exists_opens_extension_of_forall_nhds_extension
-import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_NeronModelInfra_exists_opens_extension_of_forall_nhds_extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_opens_mul_extension_isOpenImmersion_lift_of_forall_nhds_translation_extension
 
 set_option autoImplicit false
@@ -94,14 +98,14 @@ theorem isMaxSp_comp_iff {W : Scheme.{u}} (i : W ⟶ P) [IsOpenImmersion i] (x :
     IsMaxSp (i ≫ p) x ↔ IsMaxSp p (i.base x) := by
   constructor
   · rintro ⟨hx, hmax⟩
-    refine ⟨by simpa using hx, fun y hy hys => ?_⟩
+    refine ⟨hx, fun y hy hys => ?_⟩
     have hyr : y ∈ Set.range i.base := hy.mem_open i.isOpenEmbedding.isOpen_range ⟨x, rfl⟩
     obtain ⟨y, rfl⟩ := hyr
-    rw [hmax y ((i.isOpenEmbedding.isInducing.specializes_iff).mp hy) (by simpa using hys)]
+    rw [hmax y ((i.isOpenEmbedding.isInducing.specializes_iff).mp hy) (hys)]
   · rintro ⟨hx, hmax⟩
-    refine ⟨by simpa using hx, fun y hy hys => ?_⟩
+    refine ⟨hx, fun y hy hys => ?_⟩
     apply i.isOpenEmbedding.injective
-    exact hmax _ (hy.map i.base.hom.continuous) (by simpa using hys)
+    exact hmax _ (hy.map i.base.hom.continuous) (hys)
 
 end MaxPts
 
@@ -651,7 +655,7 @@ theorem injective_of_local {Y : Scheme.{u}} (Φ' : Y ⟶ pullback f f)
   have hb : b ≫ Φ' = O.ι := by rw [Category.assoc, IsOpenImmersion.lift_fac]
   have hb' : b' ≫ Φ' = O.ι := by rw [Category.assoc, IsOpenImmersion.lift_fac]
   have hbb' := hagree O b b' hb hb'
-  have hq : Φ'.base (i.base u) ∈ O := ⟨⟨u, rfl⟩, ⟨u', by simpa using hyy'.symm⟩⟩
+  have hq : Φ'.base (i.base u) ∈ O := ⟨⟨u, rfl⟩, ⟨u', hyy'.symm⟩⟩
   have h1 : b.base ⟨_, hq⟩ = i.base u := by
     change i.base ((IsOpenImmersion.lift (i ≫ Φ') O.ι hO).base ⟨_, hq⟩) = i.base u
     congr 1
@@ -952,7 +956,7 @@ theorem main
     rw [← cancel_mono W.ι]
     apply pullback.hom_ext
     · rw [hbf hb, hbf hb']
-    · simpa only [Category.assoc] using h2
+    · simpa only using h2
   have hagreeΨ : ∀ (O : (pullback f f).Opens) (b b' : (O : Scheme.{u}) ⟶ W), b ≫ Ψ = O.ι → b' ≫ Ψ = O.ι →
       b = b' := by
     intro O b b' hb hb'
@@ -985,7 +989,7 @@ theorem main
     simp only [NeronModelInfra.schemeHomOverComp_coe] at h2
     rw [← cancel_mono W.ι]
     apply pullback.hom_ext
-    · simpa only [Category.assoc] using h2
+    · simpa only using h2
     · rw [hbs hb, hbs hb']
 
   have hΦ : IsOpenImmersion Φ :=

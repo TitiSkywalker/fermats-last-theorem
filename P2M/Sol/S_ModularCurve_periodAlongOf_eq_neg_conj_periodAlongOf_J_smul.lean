@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularCurve_PeriodHomPair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_ModularCurve_PeriodHomPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem J_smul_segmentPath (τ₀ τ₁ : ℍ) (t : ℝ) :
     ModularCurve.segmentPoint, ModularCurve.segmentPoint, UpperHalfPlane.coe_J_smul,
     UpperHalfPlane.coe_J_smul]
   simp only [Complex.ext_iff, Complex.add_re, Complex.add_im, Complex.neg_re, Complex.neg_im,
-    Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_im,
     Complex.conj_re, Complex.conj_im, zero_mul, sub_zero, add_zero]
   constructor <;> ring
 

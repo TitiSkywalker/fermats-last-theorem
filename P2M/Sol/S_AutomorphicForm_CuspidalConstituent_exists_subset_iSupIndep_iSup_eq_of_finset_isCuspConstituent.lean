@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_subset_iSupIndep_iSup_eq_of_finset_isCuspConstituent
 
 set_option autoImplicit false
@@ -101,7 +106,7 @@ theorem main (𝒱 : Finset (Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)))
         ·
           refine (disjoint_iff.mpr hbot).mono_right (sSup_le_sSup (Set.diff_subset_iff.mpr ?_))
           intro x hx
-          simpa using hx
+          exact hx
         ·
           have hD : Disjoint a (sSup ((↑𝒲 : Set (Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ))) \ {a})) := hind haW
           have hle' : a ⊔ sSup ((↑𝒲 : Set (Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ))) \ {a})

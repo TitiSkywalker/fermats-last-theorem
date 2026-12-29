@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
-import P2M.Sol.S_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+public import P2M.Sol.S_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

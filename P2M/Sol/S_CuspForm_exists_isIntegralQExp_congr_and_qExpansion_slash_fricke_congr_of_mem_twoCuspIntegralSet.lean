@@ -1,22 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Theorems.Thm_ModularForm_exists_map_eq_qExpansion_smul_trace_mul_pow_and_map_eq_of_slash_alGL_inv
-import Theorems.Thm_ModularForm_exists_coe_eq_slash_mul_alGL_and_coe_trace_slash_eq_coe_trace
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-import Theorems.Thm_ModularForm_eisenstein_qCoeff_p_integral_dvd
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
-import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_ModularForm_exists_map_eq_qExpansion_smul_trace_mul_pow_and_map_eq_of_slash_alGL_inv
+public import Theorems.Thm_ModularForm_exists_coe_eq_slash_mul_alGL_and_coe_trace_slash_eq_coe_trace
+public import Theorems.Thm_ModularForm_eisenstein_qCoeff_p_integral_dvd
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
+public import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isIntegralQExp_congr_and_qExpansion_slash_fricke_congr_of_mem_twoCuspIntegralSet
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -86,8 +84,7 @@ lemma scalarGL_smul (τ : ℍ) : scalarGL q • τ = τ := by
   have hqC : ((q : ℝ) : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne q
   apply UpperHalfPlane.ext
   rw [coe_smul_of_det_pos (det_scalarGL_pos q)]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL_coe, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, add_zero,
+  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul, add_zero,
     zero_add]
   rw [mul_div_cancel_left₀ _ hqC]
 
@@ -165,7 +162,7 @@ theorem alGL_eq_mapGL_mul_heckeDiag [NeZero q] :
     ModularForm.val_heckeDiagMatrix (NeZero.ne q)]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat] <;> ring
+    simp [Matrix.mul_apply, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat] <;> ring
 
 theorem heckeDiag_R_mul_gammaW [NeZero W.R] :
     ModularForm.heckeDiagMatrix W.R * Matrix.SpecialLinearGroup.mapGL ℝ (gammaW W) =
@@ -245,7 +242,7 @@ theorem levelOne_slash_heckeDiag_slash_of_mem_Gamma0 (E : F) (N : ℕ) [NeZero N
     rw [Units.val_mul, Units.val_mul, mapGL_coe_eq, mapGL_coe_eq, ModularForm.val_heckeDiagMatrix (NeZero.ne N)]
     refine Matrix.ext fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, γ', hc] <;> ring
+      simp [Matrix.mul_apply, Fin.sum_univ_two, γ', hc] <;> ring
   rw [← SlashAction.slash_mul, key, levelOne_slash_mapGL_mul]
 
 end LevelOne
@@ -500,7 +497,7 @@ theorem coe_epsAW_eq_slash (EA EWA : ModularForm (Γ M H) (wt p))
     smul_slash_alGL_inv, E_slash_DQ_slash_W_inv, E_slash_DM_slash_W_inv]
 
 lemma coe_S_inv : ((ModularGroup.S⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 0] := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, ModularGroup.coe_S]; simp [Matrix.adjugate_fin_two]
+  rw [Matrix.SpecialLinearGroup.coe_inv, ModularGroup.coe_S]; simp
 
 def rho0 : SL(2, ℤ) := gammaW Wd * gamma3 (𝕎) * ModularGroup.S⁻¹
 
@@ -547,7 +544,7 @@ local notation "D" => ModularForm.heckeDiagMatrix
 theorem E_def : E (p := p) = ModularForm.E (three_le_wt (p := p)) := rfl
 
 lemma sigma_one : (ArithmeticFunction.sigma (wt p - 1)) 1 = 1 := by
-  simp [ArithmeticFunction.sigma_apply]
+  simp
 
 theorem exists_PE : ∃ (x : ℤ) (s : ℕ), ¬ p ∣ s ∧ (p : ℤ) ∣ x ∧
     ∀ n : ℕ, (((if n = 0 then (s : ℤ) else x * ((ArithmeticFunction.sigma (wt p - 1)) n : ℤ)) : ℤ) : ℂ) =
@@ -639,7 +636,7 @@ end Expansions
 section Helpers
 
 theorem real_smul_fun (r : ℝ) (f : ℍ → ℂ) : r • f = ((r : ℂ)) • f := by
-  funext τ; simp [Pi.smul_apply, Complex.real_smul]
+  funext τ; simp [Pi.smul_apply]
 
 theorem mul_pow_slash (k₁ k₂ : ℤ) (A : GL (Fin 2) ℝ) (g ε : ℍ → ℂ) (i : ℕ) :
     (g * ε ^ i) ∣[k₁ + (i : ℤ) * k₂] A =
@@ -871,7 +868,7 @@ theorem main
         PowerSeries.C x * (PowerSeries.heckeV N₁ Pσ - PowerSeries.heckeV N₂ Pσ) := by
     intro N₁ N₂ h₁ h₂
     rw [hPEz, heckeV_PE N₁ h₁, heckeV_PE N₂ h₂, ← hxdef, ← hPσ]; ring
-  have hV1 : PowerSeries.heckeV 1 Pσ = Pσ := by ext n; simp [PowerSeries.coeff_heckeV]
+  have hV1 : PowerSeries.heckeV 1 Pσ = Pσ := by ext n; simp
   have hV1E : PowerSeries.heckeV 1 PEz = PEz := by ext n; simp [PowerSeries.coeff_heckeV]
 
   set Pε₁ : PowerSeries ℤ := PEz - PowerSeries.C ((p : ℤ) ^ a) * PowerSeries.heckeV p PEz with hPε₁

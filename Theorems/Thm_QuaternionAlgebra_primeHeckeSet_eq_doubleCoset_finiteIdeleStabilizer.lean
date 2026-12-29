@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_primeHeckeSet_eq_doubleCoset_finiteIdeleStabilizer
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_primeHeckeSet_eq_doubleCoset_finiteIdeleStabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
-import P2M.Sol.S_NumberField_setIntegral_ideleChar_mul_comp_idelicNorm_eq_zero_of_exists_idelicNorm_eq_one
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import P2M.Util
+public import P2M.Sol.S_NumberField_setIntegral_ideleChar_mul_comp_idelicNorm_eq_zero_of_exists_idelicNorm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

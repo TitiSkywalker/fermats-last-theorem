@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_mem_irreducibleComponents_of_apply_closedPoint_mem
 
 set_option autoImplicit false
@@ -214,7 +219,7 @@ theorem subset_range_mulMap_left (C₁ C₂ : Closeds N) (e₂ : clpt (LN.one pt
     (C₁ : Set N) ⊆ Set.range (mulMap LN C₁ C₂) := by
   let e₂' : Spec (CommRingCat.of k) ⟶ redSub C₂ := ratLift C₂ (LN.one pt) e₂
   have hb : ((redι C₁ ≫ gN) ≫ e₂') ≫ redι C₂ ≫ gN = redι C₁ ≫ gN := by
-    simp only [Category.assoc, e₂']
+    simp only [Category.assoc]
     rw [ratLift_over, Category.comp_id]
   have hj := lift_mulMap LN C₁ C₂ (redι C₁ ≫ gN) (𝟙 _) ((redι C₁ ≫ gN) ≫ e₂')
     (Category.id_comp _) hb
@@ -236,7 +241,7 @@ theorem subset_range_mulMap_right (C₁ C₂ : Closeds N) (e₁ : clpt (LN.one p
     (C₂ : Set N) ⊆ Set.range (mulMap LN C₁ C₂) := by
   let e₁' : Spec (CommRingCat.of k) ⟶ redSub C₁ := ratLift C₁ (LN.one pt) e₁
   have ha : ((redι C₂ ≫ gN) ≫ e₁') ≫ redι C₁ ≫ gN = redι C₂ ≫ gN := by
-    simp only [Category.assoc, e₁']
+    simp only [Category.assoc]
     rw [ratLift_over, Category.comp_id]
   have hj := lift_mulMap LN C₁ C₂ (redι C₂ ≫ gN) ((redι C₂ ≫ gN) ≫ e₁') (𝟙 _)
     ha (Category.id_comp _)

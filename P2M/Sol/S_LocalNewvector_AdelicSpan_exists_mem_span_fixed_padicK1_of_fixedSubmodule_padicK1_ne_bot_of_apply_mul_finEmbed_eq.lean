@@ -1,17 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_AdelicSpan_exists_mem_span_fixed_padicK1_of_fixedSubmodule_padicK1_ne_bot_of_apply_mul_finEmbed_eq
 
 set_option autoImplicit false
@@ -57,8 +57,7 @@ private theorem isOpen_padicK1 (p : ℕ) [Fact p.Prime] (n : ℕ) :
   have hBmap : B.map (algebraMap ℤ_[p] ℚ_[p]) =
       ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j; rfl
-  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+  have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[p] ℚ_[p]) =
@@ -121,7 +120,7 @@ private theorem gl2Congr_le_padicK1 (p : ℕ) [Fact p.Prime] (n : ℕ) :
       ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) := by
     ext i j; rfl
   have hinj : Function.Injective (algebraMap ℤ_[p] ℚ_[p]) := fun a b hab => by
-    exact Subtype.ext (by simpa [PadicInt.algebraMap_apply] using hab)
+    exact Subtype.ext (by simpa using hab)
   have hAB : A * B = 1 := by
     apply Matrix.map_injective hinj
     change (A * B).map (algebraMap ℤ_[p] ℚ_[p]) =

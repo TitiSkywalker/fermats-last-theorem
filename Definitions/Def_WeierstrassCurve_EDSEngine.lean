@@ -1,31 +1,35 @@
-import Mathlib.NumberTheory.EllipticDivisibilitySequence
-import Definitions.Def_Compat_Mathlib430
-import Mathlib.Algebra.Ring.NegOnePow
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.Separable
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Logic.Embedding.Set
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.Module.Torsion.Basic
+module
+public import Mathlib.NumberTheory.EllipticDivisibilitySequence
+public import Definitions.Def_Compat_Mathlib430
+public import Mathlib.Algebra.Ring.NegOnePow
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Logic.Embedding.Set
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.Module.Torsion.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace WeierstrassCurve.Affine
 
@@ -683,7 +687,7 @@ private lemma normEDS_of_mem_nonZeroDivisors (hb : b ∈ R⁰) : IsEllSequence' 
     (by rw [normEDS_one]; exact one_mem _) (by rwa [normEDS_two])
     (fun m _ => by simp only [OddRec, normEDS_one, one_pow, mul_one]; exact normEDS_odd b c d m)
     (fun m _ => by
-      simp only [EvenRec, normEDS_one, normEDS_two, one_pow, mul_one]
+      simp only [EvenRec, normEDS_one, normEDS_two, one_pow]
       rw [normEDS_even]; ring)
 
 protected lemma IsEllSequence'.normEDS : IsEllSequence' (normEDS b c d) := by
@@ -835,10 +839,10 @@ lemma invarDenom_eq_redInvarDenom_mul :
   all_goals rw [normEDS_three, normEDS_two]; ring
 
 @[simp] lemma redInvarDenom_zero : redInvarDenom b c d 0 = 0 := by
-  simp [redInvarDenom, complEDS, compl', compl]
+  simp [redInvarDenom, complEDS, compl]
 
 @[simp] lemma redInvarDenom_one : redInvarDenom b c d 1 = 0 := by
-  simp [redInvarDenom, complEDS, compl', compl]
+  simp [redInvarDenom, complEDS, compl]
 
 @[simp] lemma redInvarDenom_two : redInvarDenom b c d 2 = 1 := by
   simp [redInvarDenom, complEDS, compl', compl]
@@ -1319,7 +1323,7 @@ def slopeOne : Univ.Field :=
 lemma slopeOne_eq_neg_div : slopeOne = -polyToField curve.polynomialX / ψᵤ 2 := by
   rw [slopeOne, Affine.slope_of_Y_ne rfl smulY_one_ne_negY, smulY_one_sub_negY, Affine.polynomialX]
   congr
-  simp [algebraMap_field_eq_comp, Polynomial.algebraMap_apply, map_ofNat]
+  simp [algebraMap_field_eq_comp, map_ofNat]
 
 private lemma addX_smul_one_smul_one_aux {F} [Field F] {a₁ a₂ x dx dy : F} (h0 : dy ≠ 0) :
     (-dx / dy) ^ 2 + a₁ * (-dx / dy) - a₂ - x - x - x =
@@ -1505,7 +1509,7 @@ lemma dblXYZ_smulField : dblXYZ curveField (smulField n) = smulField (2 * n) := 
     rw [mul_zero]
     have h0 : smulField (0 : ℤ) = ![1, 1, 0] := by
       ext i
-      fin_cases i <;> simp [smulField, smulPoly, φ_zero, ωe_zero, ψ_zero]
+      fin_cases i <;> simp [smulField, smulPoly, φ_zero, ψ_zero]
     rw [h0, dblXYZ_of_Z_eq_zero equation_zero rfl]
     simp
 
@@ -1514,7 +1518,7 @@ lemma dblXYZ_smulField : dblXYZ curveField (smulField n) = smulField (2 * n) := 
     rw [two_zsmul, Point.add_point, zsmul_point_eq_smulField, addMap_eq, add_self]
   refine (equiv_iff_eq_of_Z_eq ?_ (ψᵤ_ne_zero <| mul_ne_zero two_ne_zero hn)).mp
     (Quotient.exact ?_)
-  · simp only [smulField, smulPoly, fin3_def_ext, Function.comp, ← dblZ_smulPoly, ← map_dblZ]
+  · simp only [smulPoly, fin3_def_ext, Function.comp, ← dblZ_smulPoly, ← map_dblZ]
     rfl
   rw [← h2, ← mul_zsmul]
   exact zsmul_point_eq_smulField
@@ -1536,7 +1540,7 @@ lemma ωe_neg_eq_neg_negY : curve.ωe (-n) = -negY curvePoly (smulPoly n) := by
   ring
 
 lemma smulPoly_neg : smulPoly (-n) = (-1 : Poly) • neg curvePoly (smulPoly n) := by
-  simp [smulPoly, ωe_neg_eq_neg_negY, neg, smul_fin3, (show Odd 3 by decide).neg_pow]
+  simp [ωe_neg_eq_neg_negY, neg, smul_fin3, (show Odd 3 by decide).neg_pow]
 
 lemma smulRing_neg : smulRing (-n) = (-1 : Univ.Ring) • neg curveRing (smulRing n) := by
   simp_rw [smulRing, smulPoly_neg, Jacobian.comp_smul, ← Jacobian.map_neg, map_neg, map_one]; rfl
@@ -1544,7 +1548,7 @@ lemma smulRing_neg : smulRing (-n) = (-1 : Univ.Ring) • neg curveRing (smulRin
 lemma smulField_neg : smulField (-n) = (-1 : Univ.Field) • neg curveField (smulField n) := by
   simp_rw [smulField, smulPoly_neg, Jacobian.comp_smul, ← Jacobian.map_neg, map_neg, map_one]; rfl
 
-lemma smulPoly_zero : smulPoly 0 = ![1, 1, 0] := by simp [smulPoly]
+lemma smulPoly_zero : smulPoly 0 = ![1, 1, 0] := by simp
 lemma smulField_zero : smulField 0 = ![1, 1, 0] := by simp [smulField, smulPoly_zero, comp_fin3]
 
 lemma addXYZ_smulField :
@@ -1719,7 +1723,7 @@ theorem smul_eq_zero_iff_evalEval_ψ {x y : F} (h : W.toAffine.Nonsingular x y) 
         · intro hz
           refine Quotient.eq.mpr (Jacobian.equiv_zero_of_Z_eq_zero
             ((Jacobian.nonsingularLift_iff _).mp hQns) ?_)
-          simpa only [smulEval, Function.comp_apply, Matrix.cons_val_two, Matrix.tail_cons,
+          simpa only [Function.comp_apply, Matrix.cons_val_two, Matrix.tail_cons,
             Matrix.head_cons] using hz
 
 end WeierstrassCurve

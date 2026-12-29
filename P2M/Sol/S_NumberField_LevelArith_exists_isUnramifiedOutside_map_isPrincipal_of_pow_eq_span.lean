@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Theorems.Thm_NumberField_LevelArith_inertia_apply_eq_of_dvd_valuation
-import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Theorems.Thm_NumberField_LevelArith_inertia_apply_eq_of_dvd_valuation
+public import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_isUnramifiedOutside_map_isPrincipal_of_pow_eq_span
 
 set_option autoImplicit false
@@ -230,7 +234,7 @@ theorem exists_level_root (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Fi
       intro h; apply ha; apply Subtype.ext; apply Subtype.ext; (simp at h ⊢; exact h)
     have hyval : (((y : 𝓞 ↥E) : ↥E) : AlgebraicClosure ℚ) ^ p ^ j = ((a : ↥F) : AlgebraicClosure ℚ) := by
       have := congrArg (fun t : 𝓞 ↥E => ((t : ↥E) : AlgebraicClosure ℚ)) hy
-      simpa using this
+      exact this
     have hy0 : ((y : 𝓞 ↥E) : ↥E) ≠ 0 := by
       intro h
       apply ha'
@@ -246,7 +250,7 @@ theorem exists_level_root (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Fi
 
     have hzp : (⟨z, hzE'⟩ : ↥E') ^ p = ((φ hEE' y : 𝓞 ↥E') : ↥E') := by
       apply Subtype.ext
-      simpa using hz
+      exact hz
     have hint : IsIntegral ℤ (⟨z, hzE'⟩ : ↥E') := by
       apply IsIntegral.of_pow hp.pos
       rw [hzp]

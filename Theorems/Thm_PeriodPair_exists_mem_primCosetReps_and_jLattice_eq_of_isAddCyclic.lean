@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Definitions.Def_PeriodPair_Uniformization
-import P2M.Util
-import P2M.Sol.S_PeriodPair_exists_mem_primCosetReps_and_jLattice_eq_of_isAddCyclic
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Definitions.Def_PeriodPair_Uniformization
+public import P2M.Util
+public import P2M.Sol.S_PeriodPair_exists_mem_primCosetReps_and_jLattice_eq_of_isAddCyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open UpperHalfPlane
 theorem PeriodPair.exists_mem_primCosetReps_and_jLattice_eq_of_isAddCyclic

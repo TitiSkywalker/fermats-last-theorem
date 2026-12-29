@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_isCompact_forall_exists_eq_mul_of_map_mul_eq_of_isAddFundamentalDomain
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem isCompact_units_of_val_mem_of_inv_mem {A B : Set R} (hA : IsCompact A) (
   have heq : {k : Rˣ | (k : R) ∈ A ∧ ((k⁻¹ : Rˣ) : R) ∈ B} =
       Units.embedProduct R ⁻¹' (A ×ˢ (MulOpposite.op '' B)) := by
     ext k
-    simp only [mem_setOf_eq, mem_preimage, Units.embedProduct_apply, mem_prod, mem_image]
+    simp only [mem_setOf_eq, mem_preimage, Units.embedProduct_apply, mem_prod]
     constructor
     · rintro ⟨h1, h2⟩
       exact ⟨h1, ⟨_, h2, rfl⟩⟩

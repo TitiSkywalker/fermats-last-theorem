@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_TateFormal
-import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Delta_tatePowerSeries
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem c₆_tatePowerSeries : tatePowerSeries.c₆ = -eisenstein6 := by
     coeff_tateA6]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
-  · simp only [if_neg hn.ne', mul_neg, neg_zero, zero_add, sub_neg_eq_add, Finset.mul_sum]
+  · simp only [if_neg hn.ne', mul_neg, zero_add, sub_neg_eq_add, Finset.mul_sum]
     have hSb : (∑ d ∈ n.divisors, (864 : ℤ) * tateB d)
         = (∑ d ∈ n.divisors, 72 * (5 * (d : ℤ) ^ 3)) + ∑ d ∈ n.divisors, 504 * (d : ℤ) ^ 5 := by
       rw [← Finset.sum_add_distrib]

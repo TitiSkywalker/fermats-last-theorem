@@ -1,14 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_KFinite3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archDeriv_comp_mul_right_eq_sum_realMat_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_invariants_gKSpan_of_isCentreFinite
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_KFinite3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archDeriv_comp_mul_right_eq_sum_realMat_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_componentAt3_archRealLift3_eq_one_and_realMat_archComponent3_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_hasDerivAt_comp_archRealLift3_rotation_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_invariants_gKSpan_of_isCentreFinite
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_finiteDimensional_forall_mem_hull_of_rotationType_of_smoothingSubmodule
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_b
@@ -60,7 +63,7 @@ theorem RM_col (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) (a c : 
     (∑ i : Fin 3, RM k i a * RM k i c) = if a = c then 1 else 0 := by
   have h : (RM k).transpose * RM k = 1 := AutomorphicForm.StandardKernel.realMat_orth hk
   have := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M a c) h
-  simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
+  simpa [Matrix.mul_apply, Matrix.one_apply] using this
 
 theorem RM_inv (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) : (RM k)⁻¹ = (RM k).transpose :=
   Matrix.inv_eq_left_inv (AutomorphicForm.StandardKernel.realMat_orth hk)
@@ -381,7 +384,7 @@ theorem det_ne_zero_of_colOrth' (r : E33)
   have h1 : (Matrix.of r).transpose * Matrix.of r = 1 := by
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa [Matrix.transpose_apply] using ho i j
+    simpa using ho i j
   have h2 := congrArg Matrix.det h1
   rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h2
   intro h0
@@ -432,7 +435,7 @@ theorem Lr_coe_mem_orthSpan (f : G3 → ℂ) (hfin : WhittakerBlock.IsOrthFinite
         WhittakerBlock.coe_archDerivₗ_apply]
     rw [hval]
     refine hslope.congr (fun s => ?_)
-    simp only [slope, vsub_eq_sub, D, Pi.smul_apply, Pi.sub_apply, Rf_apply]
+    simp only [slope, vsub_eq_sub, Pi.smul_apply, Pi.sub_apply, Rf_apply]
     try rfl
   exact hclosed.mem_of_tendsto hlim (Eventually.of_forall hDmem)
 
@@ -622,7 +625,7 @@ theorem main (M : Submodule ℂ (G3 → ℂ))
     · obtain ⟨φ, hφ, hφu⟩ := hH hu 1 isK_one
       rw [Rf_one] at hφu
       refine Submodule.mem_map.mpr ⟨φ, Submodule.mem_inf.mpr ⟨hφ, ?_⟩, hφu⟩
-      simp only [Submodule.mem_iInf, LinearMap.mem_ker]
+      simp only [Submodule.mem_iInf]
       intro i j
       exact Subtype.ext (by rw [show WhittakerBlock.derivAction3 _ φ = Lr i j φ from rfl, coe_Lr, hφu,
         Submodule.coe_zero]; exact hu0 i j)

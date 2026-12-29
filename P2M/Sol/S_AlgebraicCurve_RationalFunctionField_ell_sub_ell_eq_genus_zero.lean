@@ -1,11 +1,16 @@
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_isPrincipal_of_degree_eq_zero
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_ofHeightOneSpectrum_or_eq_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_deg_placeInfty
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_isPrincipal_of_degree_eq_zero
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_ofHeightOneSpectrum_or_eq_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_deg_placeInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RationalFunctionField_ell_sub_ell_eq_genus_zero
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -42,7 +47,7 @@ theorem lSpace_add_map_mulLeft {D P : Divisor K F} {f : F} (hf : f ≠ 0)
       · exact absurd h hg0
       · have := h v
         rw [v.ord_mul hf hg0, ← hP v]
-        simp only [Finsupp.coe_add, Pi.add_apply, neg_add] at this
+        simp only [Finsupp.coe_add, Pi.add_apply] at this
         linarith
   · intro g hg
     refine ⟨f⁻¹ * g, ?_, by rw [LinearMap.mulLeft_apply, ← mul_assoc, mul_inv_cancel₀ hf, one_mul]⟩
@@ -55,7 +60,7 @@ theorem lSpace_add_map_mulLeft {D P : Divisor K F} {f : F} (hf : f ≠ 0)
       · exact absurd h hg0
       · have := h v
         rw [v.ord_mul (inv_ne_zero hf) hg0, v.ord_inv, ← hP v]
-        simp only [Finsupp.coe_add, Pi.add_apply, neg_add]
+        simp only [Finsupp.coe_add, Pi.add_apply]
         linarith
 
 theorem ell_add_of_forall_eq_ord {D P : Divisor K F} {f : F} (hf : f ≠ 0)

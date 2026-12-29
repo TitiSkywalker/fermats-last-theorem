@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDedekindDomain_exists_ne_zero_forall_isUnramifiedAt_of_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDedekindDomain_exists_ne_zero_forall_isUnramifiedAt_of_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_finset_forall_ramificationIdx_eq_one
 
 set_option autoImplicit false

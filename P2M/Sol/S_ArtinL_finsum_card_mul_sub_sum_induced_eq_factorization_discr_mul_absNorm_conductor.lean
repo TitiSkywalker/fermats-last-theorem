@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ArtinL_Conductor
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_Abelian_finsum_sum_one_sub_apply_inertia_pow_eq_ramificationIdx_mul_conductorExponent
-import Theorems.Thm_ArtinL_Abelian_factorization_absNorm_conductor_eq_finsum_inertiaDeg_mul_conductorExponent
-import Theorems.Thm_NumberField_card_mul_factorization_discr_fixedField_eq_inertiaDeg_mul_finsum_u0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Conductor
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_Abelian_finsum_sum_one_sub_apply_inertia_pow_eq_ramificationIdx_mul_conductorExponent
+public import Theorems.Thm_ArtinL_Abelian_factorization_absNorm_conductor_eq_finsum_inertiaDeg_mul_conductorExponent
+public import Theorems.Thm_NumberField_card_mul_factorization_discr_fixedField_eq_inertiaDeg_mul_finsum_u0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_finsum_card_mul_sub_sum_induced_eq_factorization_discr_mul_absNorm_conductor
 attribute [-instance] FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO
 attribute [-instance] ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
@@ -31,7 +36,7 @@ noncomputable def extChar (H : Subgroup G) (χ : H →* ℂˣ) (g : G) : ℂ :=
 
 open scoped Classical in
 lemma extChar_of_mem {H : Subgroup G} (χ : H →* ℂˣ) (t : H) : extChar H χ (t : G) = ((χ t : ℂˣ) : ℂ) := by
-  simp [extChar, t.2]
+  simp [extChar]
 
 open scoped Classical in
 lemma extChar_of_not_mem {H : Subgroup G} (χ : H →* ℂˣ) {g : G} (hg : g ∉ H) : extChar H χ g = 0 := by
@@ -85,7 +90,7 @@ lemma mem_inertia_smul_pow_iff (x g : G) (I : Ideal B) (k : ℕ) :
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, ← mul_smul, ← mul_smul,
       inv_smul_smul] at this
     rw [Submodule.mem_toAddSubgroup]
-    simpa [mul_assoc] using this
+    simpa using this
   · intro hg y
     have := hg (x⁻¹ • y)
     rw [Submodule.mem_toAddSubgroup] at this ⊢
@@ -305,7 +310,7 @@ lemma toGalFixed_smul (h : H) (y : 𝓞 F) : toGalFixed F H h • y = (h : F ≃
 
 lemma toGalFixed_mem_inertia_iff (h : H) (I : Ideal (𝓞 F)) :
     toGalFixed F H h ∈ I.inertia (F ≃ₐ[IntermediateField.fixedField H] F) ↔ (h : F ≃ₐ[ℚ] F) ∈ I.inertia (F ≃ₐ[ℚ] F) := by
-  simp only [Ideal.inertia, AddSubgroup.mem_inertia, Submodule.mem_toAddSubgroup, toGalFixed_smul]
+  simp only [Ideal.inertia, AddSubgroup.mem_inertia, toGalFixed_smul]
 
 lemma ofSubgroup_toGalFixed (χ : H →* ℂˣ) (h : H) : ArtinL.Abelian.ofSubgroup H χ (toGalFixed F H h) = χ h :=
   ArtinL.Abelian.ofSubgroup_fixingSubgroupEquiv H χ h
@@ -346,7 +351,7 @@ variable {F H} in
 lemma natCast_mem_of_mem_primesOver {p : ℕ} {𝔔 : Ideal (𝓞 F)} (h𝔔 : 𝔔 ∈ (Ideal.span {(p : ℤ)}).primesOver (𝓞 F)) :
     ((p : ℕ) : 𝓞 F) ∈ 𝔔 := by
   have : (p : ℤ) ∈ 𝔔.under ℤ := by rw [← h𝔔.2.over]; exact Ideal.subset_span rfl
-  simpa using this
+  exact this
 
 variable {F H} in
 
@@ -390,7 +395,7 @@ lemma inertiaDeg_mul_sum_ramificationIdx_mul_cE_eq (ψ : (F ≃ₐ[Kf F H] F) �
     intro h
     have hp' : ((p : ℕ) : 𝓞 (Kf F H)) ∈ P₀ := by
       have : (p : ℤ) ∈ P₀.under ℤ := by rw [← hP₀'.2.over]; exact Ideal.subset_span rfl
-      simpa using this
+      exact this
     rw [h, Ideal.mem_bot] at hp'
     exact hp.ne_zero (by exact_mod_cast hp')
   haveI : P₀.IsMaximal := hP₀'.1.isMaximal hP₀ne
@@ -535,7 +540,7 @@ lemma finsum_indicator_eq_sum (ψ : (F ≃ₐ[Kf F H] F) →* ℂˣ) (p : ℕ) (
     have hp' : ((p : ℕ) : 𝓞 (Kf F H)) ∈ (ι P).asIdeal := by
       have hP' := (IsDedekindDomain.mem_primesOverFinset_iff (span_ne_bot hp) (𝓞 (Kf F H))).mp P.2
       have : (p : ℤ) ∈ P.1.under ℤ := by rw [← hP'.2.over]; exact Ideal.subset_span rfl
-      simpa using this
+      exact this
     simp only [Function.Embedding.coeFn_mk, if_pos hp', ← cE_eq]
     rfl
   · intro w hw

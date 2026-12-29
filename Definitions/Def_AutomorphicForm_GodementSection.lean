@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_EtaFamily
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_EtaFamily
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain MeasureTheory
 open scoped SchwartzMap

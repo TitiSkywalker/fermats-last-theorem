@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero
 
 set_option linter.unusedSectionVars false
@@ -25,7 +31,7 @@ def 𝒪 : Subring (LaurentSeries ℚ) := (Valued.v : Valuation (LaurentSeries �
 theorem mem_𝒪_iff (f : LaurentSeries ℚ) : f ∈ 𝒪 ↔ ∀ n : ℤ, n < 0 → f.coeff n = 0 := by
   rw [𝒪, Valuation.mem_integer_iff]
   have h := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (K := ℚ) (D := 0) (f := f)
-  simpa using h
+  exact h
 
 theorem exists_powerSeries_of_mem_𝒪 {f : LaurentSeries ℚ} (hf : f ∈ 𝒪) :
     ∃ F : PowerSeries ℚ, (F : LaurentSeries ℚ) = f :=
@@ -86,7 +92,7 @@ theorem mem_ratLocalizedAt_iff (x : ℚ) :
       exact hcop ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hnd).symm
     have hnum : ¬ (ℓ : ℤ) ∣ x.num := by
       intro hn
-      have h1 : ℓ ∣ x.num.natAbs := Int.natCast_dvd.mp (by simpa using hn)
+      have h1 : ℓ ∣ x.num.natAbs := Int.natCast_dvd.mp (hn)
       have h2 := Nat.Coprime.eq_one_of_dvd (Nat.Coprime.coprime_dvd_left h1 x.reduced) hd
       exact hℓ.one_lt.ne' h2
     rw [padicValInt.eq_zero_of_not_dvd hnum] at hval

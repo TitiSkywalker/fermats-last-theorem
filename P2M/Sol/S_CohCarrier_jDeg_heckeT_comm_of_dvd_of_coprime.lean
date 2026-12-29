@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_heckeT_comm_of_dvd_of_coprime
 
 set_option autoImplicit false
@@ -331,7 +337,7 @@ theorem conjUpperMat_congr {A B : SL(2, ℤ)} (hAB : A = B) (hA : (ℓ : ℤ) �
 
 theorem SL2_mul_apply (A B : SL(2, ℤ)) (i j : Fin 2) :
     (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 end Matrices
 
@@ -460,7 +466,7 @@ theorem lowerUnipotent_mem (s : ℤ) : lowerUnipotent (M' := M') s ∈ GammaH M'
   refine mem_GammaH_iff.mpr ⟨h0, ?_⟩
   have : gamma0Units M' ⟨_, h0⟩ = 1 := by
     ext
-    simp only [val_gamma0Units, Gamma0Map, Units.val_one]
+    simp only [val_gamma0Units, Units.val_one]
     show ((((!![1, 0; (M' : ℤ) * s, 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod M') = 1)
     simp
   rw [this]

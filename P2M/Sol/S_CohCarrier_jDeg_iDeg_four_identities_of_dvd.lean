@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_dvd
-import Theorems.Thm_CohCarrier_coresAdd_comp_inclusion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_dvd
+public import Theorems.Thm_CohCarrier_coresAdd_comp_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_iDeg_four_identities_of_dvd
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem range_iotaDeg_q_eq :
     have hk0 : ((k : ↥(GammaH N ⊤)) : SL(2, ℤ)) ∈ Gamma0 N := (mem_GammaH_top_iff _ _).mp k.2
     have hA0 : A ∈ Gamma0 (N * q) := by
       rw [Gamma0_mem]
-      have : A 1 0 = (k : SL(2, ℤ)) 1 0 * q := by simp [hAdef, conjUpperMat]
+      have : A 1 0 = (k : SL(2, ℤ)) 1 0 * q := by simp [hAdef]
       rw [this, ZMod.intCast_zmod_eq_zero_iff_dvd]
       push_cast
       exact mul_dvd_mul_right ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hk0)) _
@@ -99,7 +104,7 @@ theorem mul_inv_apply_10 (x y : SL(2, ℤ)) :
     (x * y⁻¹ : SL(2, ℤ)) 1 0 = x 1 0 * y 1 1 - x 1 1 * y 1 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
-import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
+public import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AnalyticOnNhd_integrableOn_log_norm_ball
 
 open MeasureTheory Metric Real Set

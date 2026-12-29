@@ -1,21 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_JWidth
-import Theorems.Thm_ValuationSubring_exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime
-import Theorems.Thm_AlgebraicCurve_Annulus_abv_modulus_zpow_ord_residue_le_abv_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_eq_of_isAttached_both_ends_of_forall_abv_lt
-import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_lt_one_of_mem_annIn_dom
-import Theorems.Thm_ModularCurve_MultCovering_AnnCtx_exists_mem_dom_abv_evalAt_param_ne
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_MultCovering_infChart_goodFamily_residue_ne_zero
-import Theorems.Thm_ModularCurve_MultCovering_zeroChart_residue_goodFamilyZero_ne_zero
-import Theorems.Thm_ModularCurve_MultCovering_hasseExp_zero
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Theorems.Thm_ValuationSubring_exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime
+public import Theorems.Thm_AlgebraicCurve_Annulus_abv_modulus_zpow_ord_residue_le_abv_of_isAttached_both_ends
+public import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_eq_of_isAttached_both_ends_of_forall_abv_lt
+public import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_lt_one_of_mem_annIn_dom
+public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_zero
+import all Definitions.Def_AlgebraicCurve_GluedPic0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_tangentDet_ne_zero_of_hasseExp_two
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom
@@ -51,7 +49,7 @@ private theorem abv_sub_le_max {L : Type*} [Field L] {A : ValuationSubring L}
   · rcases eq_or_ne b 0 with rfl | hb0
     · rw [map_zero] at hab
       have ha : a = 0 := μ.eq_zero.1 (le_antisymm hab (μ.nonneg a))
-      simp [ha]
+      simp
     have hq : a * b⁻¹ ∈ A := (hμA _).2 (by
       rw [map_mul, map_inv₀]
       exact (mul_inv_le_iff₀ (μ.pos hb0)).2 (by simpa using hab))
@@ -69,7 +67,7 @@ private theorem abv_eq_one_of_isUnit_vs {L : Type*} [Field L] {A : ValuationSubr
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2
@@ -205,7 +203,7 @@ private theorem Place.ord_algebraMap' {K F : Type*} [Field K] [Field F] [Algebra
     rw [← map_inv₀]; exact v.algebraMap_mem' _
   have h1 : 0 ≤ v.ord (algebraMap K F c) := by
     rcases (v.adicValuation_le_one_iff).1 (v.adicValuation_le_one_of_mem hmem) with h | h
-    · simp [h]
+    · simp
     · exact h
   have h2 : 0 ≤ v.ord (algebraMap K F c)⁻¹ := by
     rcases (v.adicValuation_le_one_iff).1 (v.adicValuation_le_one_of_mem hmem') with h | h
@@ -596,7 +594,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p)
       show (((Δ.An e).modulus : ↥A) : (AlgebraicClosure ℚ)) = _
       rw [Δ.modulus_eq e]; norm_cast
     have hlt : μ ((p : (AlgebraicClosure ℚ)) ^ jWidth (ssValue Γ e)) < 1 := by
-      rw [← hπ]; exact abv_lt_one_of_mem_maximalIdeal_vs μ hμA ((Δ.annIn e).modulus).2 (by simpa using (Δ.annIn e).modulus_mem)
+      rw [← hπ]; exact abv_lt_one_of_mem_maximalIdeal_vs μ hμA ((Δ.annIn e).modulus).2 ((Δ.annIn e).modulus_mem)
     rw [map_pow] at hlt
     by_contra hge; push_neg at hge
     exact absurd hlt (not_lt.2 (one_le_pow₀ hge))
@@ -730,13 +728,13 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p)
           · subst h3; simp [g, h2]; rfl
           · simp [g, h2, h3]
       rw [Finset.sum_congr rfl (fun i _ => hsplit i), Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq']
-      simp only [Finset.mem_univ, if_true]
+      simp only [Finset.mem_univ]
       exact hPab
     have hz := (Fintype.linearIndependent_iff.1 hPind) g hg
     have ha := hz i₂
     have hb := hz i₃
-    simp only [g, if_true] at ha
-    simp only [g, if_neg h23'.symm, if_true] at hb
+    simp only [g] at ha
+    simp only [g, if_neg h23'.symm] at hb
     exact ⟨ha, hb⟩
 
   set u := ssValue Γ e with hu_def
@@ -761,7 +759,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p)
       apply hlin
       · refine (Polynomial.natDegree_add_le _ _).trans (max_le ?_ ?_) <;>
           exact (Polynomial.natDegree_smul_le _ _).trans (by assumption)
-      · simp only [Polynomial.eval_add, Polynomial.eval_smul, smul_eq_mul]; linear_combination heq
+      · simp only [Polynomial.eval_add, Polynomial.eval_smul]; linear_combination heq
       · simp only [Polynomial.eval_add, Polynomial.eval_smul, smul_eq_mul]; ring
     obtain ⟨h3v, h2v⟩ := hQind _ _ hR0
     have h2v' : Q₂.eval v = 0 := neg_eq_zero.1 h2v

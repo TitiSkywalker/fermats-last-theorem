@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_continuous_and_isGaugeMajorised3_of_eq_mul_prod
 
 set_option autoImplicit false
@@ -97,7 +103,7 @@ private theorem bottomMinor_eq_det_mul_inv_entry (k : GL (Fin 3) L) :
   have h10 := congrFun (congrFun hadj 1) 0
   have h20 := congrFun (congrFun hadj 2) 0
   simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.smul_apply, smul_eq_mul] at h00 h10 h20
+    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.smul_apply] at h00 h10 h20
   refine ⟨?_, ?_, ?_⟩
   · unfold bottomMinor; linear_combination h00
   · unfold bottomMinor; linear_combination -h10
@@ -252,13 +258,13 @@ section EuclSizes
 variable {L : Type*} [NormedField L]
 
 private theorem le_sqrt_sq_add₁ (a b c : ℝ) : a ≤ Real.sqrt (a ^ 2 + b ^ 2 + c ^ 2) :=
-  (le_abs_self a).trans (Real.abs_le_sqrt (by nlinarith [sq_nonneg b, sq_nonneg c]))
+  (le_abs_self a).trans (Real.abs_le_sqrt (by linarith [sq_nonneg b, sq_nonneg c]))
 
 private theorem le_sqrt_sq_add₂ (a b c : ℝ) : b ≤ Real.sqrt (a ^ 2 + b ^ 2 + c ^ 2) :=
-  (le_abs_self b).trans (Real.abs_le_sqrt (by nlinarith [sq_nonneg a, sq_nonneg c]))
+  (le_abs_self b).trans (Real.abs_le_sqrt (by linarith [sq_nonneg a, sq_nonneg c]))
 
 private theorem le_sqrt_sq_add₃ (a b c : ℝ) : c ≤ Real.sqrt (a ^ 2 + b ^ 2 + c ^ 2) :=
-  (le_abs_self c).trans (Real.abs_le_sqrt (by nlinarith [sq_nonneg a, sq_nonneg b]))
+  (le_abs_self c).trans (Real.abs_le_sqrt (by linarith [sq_nonneg a, sq_nonneg b]))
 
 private theorem lastRowSup_le_lastRowEucl (k : GL (Fin 3) L) : lastRowSup k ≤ lastRowEucl k := by
   unfold lastRowSup lastRowEucl
@@ -466,7 +472,7 @@ private theorem setOf_forall_notMem_componentAt3_mem_eq (T : Finset (HeightOneSp
             integralOff R K T := by
   ext g
   simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage, mem_localMaximalCompact3_iff,
-    integralOff, coe_componentAt3_apply, coe_componentAt3_inv_apply, HeightOneSpectrum.mem_adicCompletionIntegers]
+    coe_componentAt3_apply, coe_componentAt3_inv_apply, HeightOneSpectrum.mem_adicCompletionIntegers]
   exact ⟨fun h i j => ⟨fun v hv => (h v hv).1 i j, fun v hv => (h v hv).2 i j⟩,
     fun h v hv => ⟨fun i j => (h i j).1 v hv, fun i j => (h i j).2 v hv⟩⟩
 
@@ -525,7 +531,7 @@ private theorem coe_localMaximalCompact3_eq (v : HeightOneSpectrum R) :
             ((k⁻¹ : GL (Fin 3) (v.adicCompletion K)) : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) i j) ⁻¹'
             {y : v.adicCompletion K | Valued.v y ≤ 1} := by
   ext k
-  simp only [SetLike.mem_coe, mem_localMaximalCompact3_iff, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage,
+  simp only [SetLike.mem_coe, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage,
     Set.mem_setOf_eq]
   exact ⟨fun h i j => ⟨h.1 i j, h.2 i j⟩, fun h => ⟨fun i j => (h i j).1, fun i j => (h i j).2⟩⟩
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_baseChange_padic_comul_of_withConv_equiv
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_algEquiv_baseChange_padic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_algEquiv_baseChange_padic_comul_of_withConv_equiv
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_algEquiv_baseChange_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_padicInt_of_withConv_equiv
 
 open scoped NNReal TensorProduct

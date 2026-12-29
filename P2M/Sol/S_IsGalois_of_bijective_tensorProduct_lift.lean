@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsGalois_of_bijective_tensorProduct_lift
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem solution
     ext x
     obtain ⟨y, rfl⟩ := eE.surjective x
     simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      AlgEquiv.coe_ringEquiv, AlgEquiv.symm_apply_apply, RingEquiv.refl_apply]
+      AlgEquiv.coe_ringEquiv, AlgEquiv.symm_apply_apply]
     show algebraMap E F y = ((IntermediateField.topEquiv.symm.trans (IntermediateField.equivMap ⊤ gE)) y : F)
     rw [AlgEquiv.trans_apply, IntermediateField.coe_equivMap_apply, IntermediateField.topEquiv_symm_apply_coe]
     rfl
@@ -77,19 +83,19 @@ theorem solution
     have key : (σ : F →ₐ[E] F).comp L = (AlgHom.id E F).comp L := by
       apply Algebra.TensorProduct.ext
       · exact AlgHom.ext fun e => by
-          simp [hLdef, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+          simp [hLdef, Algebra.ofId_apply]
       · ext k
         have := hψ σ k
         rw [hσ] at this
         simp only [AlgHom.coe_comp, AlgHom.coe_restrictScalars', Function.comp_apply,
-          Algebra.TensorProduct.includeRight_apply, AlgHom.coe_coe, AlgHom.id_comp]
+          Algebra.TensorProduct.includeRight_apply, AlgHom.id_comp]
         rw [hLdef, Algebra.TensorProduct.lift_tmul]
         simpa using this.symm
     apply AlgEquiv.ext
     intro y
     obtain ⟨t, rfl⟩ := h.2 y
     have := congrArg (fun φ => φ t) key
-    simpa using this
+    exact this
   have hcard : Nat.card (K ≃ₐ[K₁] K) ≤ Nat.card (F ≃ₐ[E] F) := by
     rw [IsGalois.card_aut_eq_finrank, IsGalois.card_aut_eq_finrank, hrank]
   have hbij : Function.Bijective ψ := hinj.bijective_of_nat_card_le hcard

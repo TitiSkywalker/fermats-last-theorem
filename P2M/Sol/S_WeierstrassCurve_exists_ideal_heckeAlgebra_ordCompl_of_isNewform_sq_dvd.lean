@@ -1,27 +1,26 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
-import Theorems.Thm_CuspForm_exists_cuspForm_mul_ordCompl_qCoeff_congr_pow_of_sq_dvd
-import Theorems.Thm_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
-import Theorems.Thm_CuspForm_exists_normalized_eigenvector
-import Theorems.Thm_CuspForm_exists_weight_ge_qCoeff_congr_level_div_of_alSlash_p_integral
-import Theorems.Thm_CuspForm_finiteDimensional_adjoin_qCoeff
-import Theorems.Thm_CuspForm_forall_exists_qCoeff_eq_of_isNormalizedEigenform
-import Theorems.Thm_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
-import Theorems.Thm_ModularForm_alSlash_eq_neg_heckeU_of_trace_alSlash_eq_zero
-import Theorems.Thm_ModularForm_heckeT_trace_alSlash_of_eigen
-import Theorems.Thm_PowerSeries_coeff_heckeT_pow_sub_mem_span
-import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
-import Theorems.Thm_CuspForm_qCoeff_zero
-import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
+public import Theorems.Thm_CuspForm_exists_cuspForm_mul_ordCompl_qCoeff_congr_pow_of_sq_dvd
+public import Theorems.Thm_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
+public import Theorems.Thm_CuspForm_exists_normalized_eigenvector
+public import Theorems.Thm_CuspForm_exists_weight_ge_qCoeff_congr_level_div_of_alSlash_p_integral
+public import Theorems.Thm_CuspForm_finiteDimensional_adjoin_qCoeff
+public import Theorems.Thm_CuspForm_forall_exists_qCoeff_eq_of_isNormalizedEigenform
+public import Theorems.Thm_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
+public import Theorems.Thm_ModularForm_alSlash_eq_neg_heckeU_of_trace_alSlash_eq_zero
+public import Theorems.Thm_ModularForm_heckeT_trace_alSlash_of_eigen
+public import Theorems.Thm_PowerSeries_coeff_heckeT_pow_sub_mem_span
+public import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_ideal_heckeAlgebra_ordCompl_of_isNewform_sq_dvd
 attribute [-simp] CuspForm.coe_heckeULowerLin_apply
 
@@ -342,7 +341,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassCurve 
   set A : ModularForm.AtkinLehnerDatum (p * (L / p ^ (L.factorization p))) p :=
     ⟨L / p ^ (L.factorization p), rfl, a0, b0, hab⟩ with hAdef
   have hw2 : (2 : ℤ) ≤ 2 * (p : ℤ) ^ (L.factorization p - 1) := by
-    nlinarith [pow_pos (by exact_mod_cast hp'.pos : (0 : ℤ) < (p : ℤ)) (L.factorization p - 1)]
+    linarith [pow_pos (by exact_mod_cast hp'.pos : (0 : ℤ) < (p : ℤ)) (L.factorization p - 1)]
   have hS₀N' : ∀ q : ℕ, q.Prime → q ∣ L / p ^ (L.factorization p) → q ∈ S₀ := fun q hq hqd =>
     hS₀L q hq (hqd.trans (Nat.ordCompl_dvd L p))
   by_cases hTrW : ModularForm.alSlash A (2 * (p : ℤ) ^ (L.factorization p - 1)) ⇑f +
@@ -362,7 +361,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassCurve 
         have h : ⇑(heckeULin (2 * (p : ℤ) ^ (L.factorization p - 1))
             (dvd_mul_right p (L / p ^ (L.factorization p))) f) = ⇑((α : ℂ) • f) := by
           rw [hαeq]
-        simpa using h
+        exact h
       have hA : AnalyticAt ℂ (UpperHalfPlane.cuspFunction 1 ⇑f) 0 :=
         ModularFormClass.analyticAt_cuspFunction_zero f one_pos
           (CongruenceSubgroup.one_mem_strictPeriods_Gamma0 _)
@@ -457,7 +456,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassCurve 
             UpperHalfPlane.qExpansion_smul hA]
           simp
         have hw1 : (1 : ℤ) ≤ 2 * (p : ℤ) ^ (L.factorization p - 1) := le_trans one_le_two (by
-          nlinarith [pow_pos (by exact_mod_cast hp'.pos : (0 : ℤ) < (p : ℤ)) (L.factorization p - 1)])
+          linarith [pow_pos (by exact_mod_cast hp'.pos : (0 : ℤ) < (p : ℤ)) (L.factorization p - 1)])
         have hzk : (k - 1 : ℤ) = (((k - 1).toNat : ℕ) : ℤ) := (Int.toNat_of_nonneg (by omega)).symm
         have hzw : ((2 * (p : ℤ) ^ (L.factorization p - 1)) - 1 : ℤ) =
             ((((2 * (p : ℤ) ^ (L.factorization p - 1)) - 1).toNat : ℕ) : ℤ) :=
@@ -528,7 +527,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassCurve 
             apply Subtype.coe_injective
             push_cast
             rw [hx]
-            simp only [if_neg hdvd, mul_zero, add_zero]
+            simp only [if_neg hdvd, mul_zero]
             rw [hg1]
             ring
           have hf𝕫 : fx1 * fy0 - lamf ℓ hℓ hℓS hℓM * (fx0 * fy1) = 0 := by
@@ -655,7 +654,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (W : WeierstrassCurve 
       have hℓM : ¬ ℓ ∣ p * (L / p ^ (L.factorization p)) := (hMof ℓ hℓ hℓN hℓc).2
       have hlamc : lamc ℓ = (lamf ℓ hℓ hℓS hℓM : ℂ) := by
         simp only [lamc, dif_pos (And.intro hℓ (And.intro hℓN hℓc))]
-      refine ⟨lamf ℓ hℓ hℓS hℓM, fun _ => by simpa using hlamf ℓ hℓ hℓS hℓM, ?_⟩
+      refine ⟨lamf ℓ hℓ hℓS hℓM, fun _ => hlamf ℓ hℓ hℓS hℓM, ?_⟩
       intro n x x' y _ _ hx hx'
       have hTcoeff : ModularFormClass.qCoeff
           (((heckeAlgebra.T hℓ hℓN hℓS :

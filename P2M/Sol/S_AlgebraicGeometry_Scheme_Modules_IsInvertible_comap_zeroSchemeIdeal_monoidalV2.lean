@@ -1,10 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Mathlib.AlgebraicGeometry.Cover.Open
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.RingTheory.LocalProperties.Submodule
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Mathlib.AlgebraicGeometry.Cover.Open
+public import Mathlib.RingTheory.LocalProperties.Submodule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_comap_zeroSchemeIdeal_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.map_appLE Scheme.Modules.Hom.app_smul Scheme.Modules.pushforward Scheme.Modules.pullback Scheme.Hom Scheme.Hom.resLE_appLE Scheme.Modules.Hom.comp_app Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Modules.pushforward_map_app Scheme.Hom.image_preimage_eq_opensRange_inf Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app IsOpenImmersion Scheme.Opens.topIso_hom Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Opens.ι_image_top Scheme.IdealSheafData.ext Scheme.Modules.map_smul Scheme.Opens.opensRange_ι Scheme.IdealSheafData Scheme.Modules.zeroSchemeIdeal Scheme.Modules.pullbackSection Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2 Scheme.IdealSheafData.ideal_comap_of_le" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.resLE_comp_ι Hom.map_appLE Modules.Hom.app_smul Modules.pushforward Modules.pullback Hom.id_app Hom Hom.resLE_appLE Γ Modules.Hom.comp_app Opens.ι_appIso Hom.app topIso_hom Modules.Hom Modules.pushforward_map_app Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Modules.Hom.id_app Modules.Hom.app Opens.topIso_hom affineBasicOpen affineOpens Hom.comp_app basicOpen Modules.pullbackPushforwardAdjunction Modules Opens Hom.appLE_map Hom.app_eq_appLE Opens.ι_image_top IdealSheafData.ext Modules.map_smul Opens.opensRange_ι basicOpen_le restrict IdealSheafData Cover evaluation Modules.zeroSchemeIdeal Modules.pullbackSection Modules.IsInvertible Modules.pullbackUnitIso Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2 IdealSheafData.ideal_comap_of_le" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul pushforward pushforwardComp pullback presheaf Hom.comp_app Hom pushforward_map_app mapPresheaf_app Hom.id_app Hom.app restrictFunctorIsoPullback restrictAdjunction pullbackCongr pullbackPushforwardAdjunction restrict conjugateEquiv_pullbackComp_inv map_smul pullbackComp toUnitSection ofUnitSection ofUnitSection_injective ofUnitSection_map restrictSection coeff zeroSchemeIdeal pullbackSection IsInvertible pullbackUnitIso IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "exists_restrict_iso pullback coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" end AlgebraicGeometry.Scheme.Modules.IsInvertible
@@ -65,7 +68,7 @@ lemma map_coord (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {V V' 
     X.presheaf.map (U.ι.opensFunctor.map i).op (coord φ V m) =
       coord φ V' (M.presheaf.map (U.ι.opensFunctor.map i).op m) := by
   have nat := congrArg (fun g => g m) (φ.mapPresheaf.naturality i.op)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
+  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at nat
   unfold coord
   change ofUnitSection V' ((𝟙_ (U : Scheme.{u}).Modules).presheaf.map i.op (φ.app V m)) = _
   exact (congrArg (ofUnitSection V') nat).symm
@@ -99,7 +102,7 @@ lemma resM'_sApp {W : X.Opens} (hW : W ≤ U) :
   unfold resM' sAt
   have nat := congrArg (fun g => g (toUnitSection W 1))
     (s.mapPresheaf.naturality (homOfLE (image_preimage_eq_of_le hW).le).op)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
+  simp only [Scheme.Modules.mapPresheaf_app, ConcreteCategory.comp_apply] at nat
   rw [← nat, unit_map_one]
 
 def cX (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U) : Γ(X, W) :=
@@ -301,7 +304,7 @@ variable {X X' : Scheme.{u}} (F : X' ⟶ X) {M : X.Modules} (s : 𝟙_ X.Modules
 lemma app_map {Y : Scheme.{u}} {N N' : Y.Modules} (φ : N ⟶ N') {W₁ W₂ : Y.Opens} (i : W₁ ⟶ W₂)
     (x : Γ(N, W₂)) : φ.app W₁ (N.presheaf.map i.op x) = N'.presheaf.map i.op (φ.app W₂ x) := by
   have nat := congrArg (fun g => g x) (φ.mapPresheaf.naturality i.op)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
+  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at nat
   exact nat
 
 lemma inv_app_hom_app {Y : Scheme.{u}} {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (x : Γ(N, W)) :
@@ -366,7 +369,7 @@ lemma app_triv_sAt {U : X.Opens} (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}
     rfl
   rw [hin]
   unfold triv
-  simp only [Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.trans_hom,
+  simp only [Iso.app_hom, Iso.symm_hom, Functor.mapIso_hom, Iso.trans_hom,
     Scheme.Modules.Hom.comp_app]
   change (Scheme.Modules.pullbackUnitIso (F.resLE U Ω hΩ)).hom.app _
     (((Scheme.Modules.pullback (F.resLE U Ω hΩ)).map

@@ -1,29 +1,31 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
-import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_exists_eq_XYIdeal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
-import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_WeierstrassCurve_Affine_natCard_ker_pointMapOfPushforward_eq_finrankAlong
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_inv
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
+public import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
+public import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+public import Theorems.Thm_WeierstrassCurve_Affine_natCard_ker_pointMapOfPushforward_eq_finrankAlong
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_inv
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_discriminant_ne_zero
+public import Theorems.Thm_PeriodPair_isUniformization_toPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_differentiable_toPoint_comp_eq_pointMapOfPushforward_toPoint
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff
@@ -345,7 +347,7 @@ theorem isFinitePlace_of_mem
       simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
         Polynomial.coeff_C_mul, Polynomial.coeff_C]
       refine add_mem ?_ (sub_mem ?_ ?_)
-      · split <;> simp [v.toValuationSubring.one_mem, v.toValuationSubring.zero_mem]
+      · split <;> simp [v.toValuationSubring.one_mem]
       · split
         · rw [mul_one]; exact hpoly _
         · rw [mul_zero]; exact v.toValuationSubring.zero_mem
@@ -1276,7 +1278,7 @@ theorem kw_evalAt_placeOfEquation_mk {r s : F} (hrs : W.Equation r s) (p : Polyn
       show (algebraMap F W.CoordinateRing) (p.evalEval r s)
         = CoordinateRing.mk W (C (C (p.evalEval r s))) from rfl]
   have hmemzero : CoordinateRing.mk W (p - C (C (p.evalEval r s)))
-      ∈ XYIdeal W r (C s) := (mk_mem_XYIdeal_iff hrs _).mpr (by simp [evalEval])
+      ∈ XYIdeal W r (C s) := (mk_mem_XYIdeal_iff hrs _).mpr (by simp)
   refine ((placeOfEquation hrs).evalAt_congr hmem
     ((placeOfEquation hrs).algebraMap_mem' _) ?_).trans
     ((placeOfEquation hrs).evalAt_algebraMap _)
@@ -1303,7 +1305,7 @@ private theorem _root_.PeriodPair.kw_differentiableOn_eval_wp (q : ℂ[X]) :
   | add p q hp hq => simpa using hp.fun_add hq
   | monomial n a ih =>
     refine (ih.mul hP).congr fun z _ => ?_
-    simp only [eval_mul, eval_C, eval_pow, eval_X, pow_succ, Pi.mul_apply]; ring
+    simp only [eval_mul, eval_C, eval_X, pow_succ, Pi.mul_apply]; ring
 
 p2m_export "PeriodPair" "kw_differentiableOn_eval_wp"
 private theorem _root_.PeriodPair.kw_differentiableOn_evalEval_wp (p : Polynomial ℂ[X]) :
@@ -1312,10 +1314,10 @@ private theorem _root_.PeriodPair.kw_differentiableOn_evalEval_wp (p : Polynomia
     L.analyticOnNhd_derivWeierstrassP.differentiableOn.div_const 2
   induction p using Polynomial.induction_on with
   | C c => simpa [evalEval] using L.kw_differentiableOn_eval_wp c
-  | add p q hp hq => simpa [evalEval] using hp.fun_add hq
+  | add p q hp hq => simpa using hp.fun_add hq
   | monomial n c ih =>
     refine (ih.mul hP').congr fun z _ => ?_
-    simp only [evalEval, eval_mul, eval_pow, eval_C, eval_X, pow_succ, Pi.mul_apply]; ring
+    simp only [evalEval, eval_mul, eval_pow, eval_C, eval_X, Pi.mul_apply]; ring
 
 p2m_export "PeriodPair" "kw_differentiableOn_evalEval_wp"
 end PeriodPair
@@ -1550,7 +1552,7 @@ private theorem _root_.PeriodPair.kw_countable_toPointHom_preimage {T : Set L.we
   refine (Set.Countable.biUnion hT.countable fun t _ => ?_).mono hcov
   obtain ⟨w, hw⟩ := L.kw_surjective_toPointHom t
   have hfib : L.kw_toPointHom ⁻¹' {t} = (· + w) '' (L.lattice : Set ℂ) := by
-    ext z; simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_image]
+    ext z; simp only [Set.mem_preimage, Set.mem_singleton_iff]
     constructor
     · intro hz
       refine ⟨z - w, ?_, by ring⟩
@@ -1612,7 +1614,7 @@ theorem kw_surgehgf4_hH2c_betweenCurvesLocallyHoloLift_of_cocountable
   obtain ⟨S, hSc, hgen⟩ := hH2d L L' ι'' hι'' hfin''
   obtain ⟨w, hw⟩ : ∃ w, z₀ + w ∉ S := by
     obtain ⟨ζ, hζ⟩ := (hSc.isPathConnected_compl_of_one_lt_rank
-      (by simp [Complex.rank_real_complex])).nonempty
+      (by simp)).nonempty
     exact ⟨ζ - z₀, by rwa [add_sub_cancel]⟩
   obtain ⟨U', hU', G', hG'd, hG'int⟩ := hgen (z₀ + w) hw
   obtain ⟨cw, hcw⟩ := L'.kw_surjective_toPointHom
@@ -1831,7 +1833,7 @@ theorem kw_surgehgf4_hH2d_betweenCurvesCocountableHoloLift_of_affineHoloCoords
         have hG := (WeierstrassCurve.Affine.equation_iff _ _).mp
           (hPGz ▸ L'.equation_weierstrassP hGzΛ)
         have hY := (WeierstrassCurve.Affine.equation_iff _ _).mp hnsz.1
-        simp only [L'.weierstrassCurve_a₁, L'.weierstrassCurve_a₂, L'.weierstrassCurve_a₃,
+        simp only [L'.weierstrassCurve_a₁, L'.weierstrassCurve_a₃,
           zero_mul, add_zero] at hG hY
         exact hG.trans hY.symm
       have hfac : (℘'[L'] (G z) / 2 - Y z) * (℘'[L'] (G z) / 2 + Y z) = 0 := by

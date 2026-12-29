@@ -1,14 +1,18 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 
-import Theorems.Thm_PartialDeriv_contDiff_succ_and_norm_iteratedFDeriv_le_of_hasDerivAt_single
-import Theorems.Thm_AutomorphicForm_flowChart_add_single_eq_mul_conj
-import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archRealGLAt_inv_mul_archFlowMatrix_mul
-import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archComplexGLAt_inv_mul_archFlowMatrixComplex_mul
-import Theorems.Thm_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
-import P2M.Util
+public import Theorems.Thm_PartialDeriv_contDiff_succ_and_norm_iteratedFDeriv_le_of_hasDerivAt_single
+public import Theorems.Thm_AutomorphicForm_flowChart_add_single_eq_mul_conj
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archRealGLAt_inv_mul_archFlowMatrix_mul
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archComplexGLAt_inv_mul_archFlowMatrixComplex_mul
+public import Theorems.Thm_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_contDiff_norm_iteratedFDeriv_comp_flowChart_le_sum_foldr_archDeriv
 
 set_option autoImplicit false
@@ -75,7 +79,7 @@ theorem length_le_of_mem_Λ {l : List (Letter K)} (h : l ∈ Λ K L₀) : l.leng
 theorem cons_mem_Λ {l : List (Letter K)} (h : l ∈ Λ K L₀) (hl : l.length < L₀.length) {d : Letter K}
     (hd : d ∈ S K L₀) : d :: l ∈ Λ K L₀ := by
   rw [mem_Λ_iff] at h ⊢
-  refine ⟨by simpa using hl, fun d' hd' => ?_⟩
+  refine ⟨hl, fun d' hd' => ?_⟩
   rcases List.mem_cons.mp hd' with rfl | hd'
   · exact hd
   · exact h.2 d' hd'
@@ -110,7 +114,7 @@ def SmoothGL {𝔽 : Type} [RCLike 𝔽] {n : ℕ} (M : (Fin n → ℝ) → GL (
   (∀ p q, ContDiff ℝ (⊤ : ℕ∞) fun t => (((M t)⁻¹ : GL (Fin 2) 𝔽) : Matrix (Fin 2) (Fin 2) 𝔽) p q)
 
 theorem smoothGL_one {𝔽 : Type} [RCLike 𝔽] {n : ℕ} : SmoothGL (fun _ : Fin n → ℝ => (1 : GL (Fin 2) 𝔽)) :=
-  ⟨fun p q => contDiff_const, fun p q => by simp only [inv_one]; exact contDiff_const⟩
+  ⟨fun p q => contDiff_const, fun p q => by simp only; exact contDiff_const⟩
 
 theorem smoothGL_mul {𝔽 : Type} [RCLike 𝔽] {n : ℕ} {M N : (Fin n → ℝ) → GL (Fin 2) 𝔽} (hM : SmoothGL M) (hN : SmoothGL N) :
     SmoothGL fun t => M t * N t := by
@@ -142,7 +146,7 @@ theorem smoothGL_archFlowMatrix {n : ℕ} (dir : ArchDir) (i : Fin n) :
       ContDiff ℝ (⊤ : ℕ∞) fun t => (archFlowMatrix dir (c t) : Matrix (Fin 2) (Fin 2) ℝ) p q := by
     intro c hc p q
     cases dir <;> fin_cases p <;> fin_cases q <;>
-      simp only [archFlowMatrix, splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
+      simp only [splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
         Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first
@@ -163,7 +167,7 @@ theorem smoothGL_archFlowMatrixComplex {n : ℕ} (dir : ArchDirComplex) (i : Fin
     have hcC : ContDiff ℝ (⊤ : ℕ∞) fun t => ((c t : ℝ) : ℂ) := Complex.ofRealCLM.contDiff.comp hc
     have hcI : ContDiff ℝ (⊤ : ℕ∞) fun t => ((c t : ℝ) : ℂ) * Complex.I := hcC.mul contDiff_const
     cases dir <;> fin_cases p <;> fin_cases q <;>
-      simp only [archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
+      simp only [splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
         Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first
@@ -178,7 +182,7 @@ theorem smoothGL_archFlowMatrixComplex {n : ℕ} (dir : ArchDirComplex) (i : Fin
   refine ⟨key _ hci, fun p q => ?_⟩
   simp only [hinv]
   have := key (fun t => -(t i)) hci.neg p q
-  simpa using this
+  exact this
 
 theorem smoothGL_facR (w : InfinitePlace K) (i : Fin L₀.length) : SmoothGL (facR K L₀ w i) := by
   unfold facR

@@ -1,6 +1,12 @@
-import Definitions.Def_LatticeTreeBaseChange
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_unitOrbitalCount_eq_of_anisotropic_and_eq_of_eisenstein_of_depth
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_unitOrbitalCount_eq_of_anisotropic_and_eq_of_eisenstein_of_depth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
 set_option autoImplicit false

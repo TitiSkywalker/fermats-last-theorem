@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.UrysohnsLemma
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
+public import Mathlib.Topology.UrysohnsLemma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisimple_real
 
 set_option autoImplicit false
@@ -247,7 +251,7 @@ theorem exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisi
   set ν : GL (Fin 2) A := (List.ofFn dv).prod with hνdef
   have hγν : γ = y₀⁻¹ * ν * y₀ := by
     have h1 := congrArg (fun g => Θ g 0) (show toTensorGL K L A γ = y⁻¹ * normString K L A σ δ * y from hy)
-    simp only [hΘ1, map_mul, map_inv, Pi.mul_apply, Pi.inv_apply, hΘN0] at h1
+    simp only [hΘ1, map_mul, Pi.mul_apply, Pi.inv_apply, hΘN0] at h1
     exact h1
   have hν : ν = y₀ * γ * y₀⁻¹ := by rw [hγν]; group
   have hνreg : IsRegularSemisimple ν := by rw [hν]; exact isRegularSemisimple_conj γ y₀ hγ
@@ -361,7 +365,7 @@ theorem exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisi
       rw [map_mul, ← hξ, ht, heC]
       simp only [W]
       have hR_inv : R (tOf dv (Θ (t : GL (Fin 2) (L ⊗[K] A)) 0) * ξ) = R ξ := by
-        funext j; simp only [R, Pi.mul_apply, tOf_apply, P_zero, inv_one, one_mul, mul_one]; group
+        funext j; simp only [R, Pi.mul_apply, tOf_apply, P_zero, one_mul, mul_one]; group
       rw [hR_inv, hβR, mul_one, Pi.mul_apply, tOf_zero]
     simp_rw [hint]
 
@@ -388,6 +392,5 @@ theorem solution
     (τ' : @Measure (twistedCentralizer K L ℝ σ δ) (twistedCentralizerBorel K L ℝ σ δ))
     (hτ' : @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L ℝ σ δ) τ')
     (φ : GL (Fin 2) (L ⊗[K] ℝ) → ℂ) (hφc : Continuous φ) (hφs : HasCompactSupport φ) :
-    ∃ I' : ℂ, IsTwistedOrbitalIntegralOn K L ℝ σ μL δ τ' φ I' := by
-  exact exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisimple_of_field K L hdeg σ hσ ℝ ι μL hμL γ hγ δ y hy τ' hτ' φ hφc hφs
+    ∃ I' : ℂ, IsTwistedOrbitalIntegralOn K L ℝ σ μL δ τ' φ I' := exists_isTwistedOrbitalIntegralOn_of_isNormConjugator_of_isRegularSemisimple_of_field K L hdeg σ hσ ℝ ι μL hμL γ hγ δ y hy τ' hτ' φ hφc hφs
 

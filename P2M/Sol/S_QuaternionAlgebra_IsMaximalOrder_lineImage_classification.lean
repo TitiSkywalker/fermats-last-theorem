@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_lineImage_classification
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -22,26 +27,26 @@ def row0 (x : Fin 2 → ZMod ℓ) : Matrix (Fin 2) (Fin 2) (ZMod ℓ) := Matrix.
 @[scoped simp] theorem row0_apply_one (x : Fin 2 → ZMod ℓ) : row0 x 1 = 0 := rfl
 
 theorem row0_add (x y : Fin 2 → ZMod ℓ) : row0 (x + y) = row0 x + row0 y := by
-  ext i j; fin_cases i <;> simp [row0]
+  ext i j; fin_cases i <;> simp
 theorem row0_zero : row0 (0 : Fin 2 → ZMod ℓ) = 0 := by
-  ext i j; fin_cases i <;> simp [row0]
+  ext i j; fin_cases i <;> simp
 theorem row0_smul (c : ZMod ℓ) (x : Fin 2 → ZMod ℓ) : row0 (c • x) = (algebraMap (ZMod ℓ) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) c) * row0 x := by
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-  ext i j; fin_cases i <;> simp [row0]
+  ext i j; fin_cases i <;> simp
 theorem row0_eq_zero_iff (x : Fin 2 → ZMod ℓ) : row0 x = 0 ↔ x = 0 := by
   constructor
-  · intro h; funext j; have := congrFun (congrFun h 0) j; simpa [row0] using this
+  · intro h; funext j; have := congrFun (congrFun h 0) j; simpa using this
   · rintro rfl; exact row0_zero
 
 theorem single_mul_eq_row0 (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (i : Fin 2) :
     Matrix.of (fun a b => if a = 0 ∧ b = i then (1 : ZMod ℓ) else 0) * X = row0 (X i) := by
-  ext a b; fin_cases a <;> fin_cases i <;> simp [row0, Matrix.mul_apply, Fin.sum_univ_two]
+  ext a b; fin_cases a <;> fin_cases i <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem low_mul_row0 (y : Fin 2 → ZMod ℓ) :
     Matrix.of (fun a b => if a = 1 ∧ b = 0 then (1 : ZMod ℓ) else 0) * row0 y = Matrix.of ![0, y] := by
-  ext a b; fin_cases a <;> simp [row0, Matrix.mul_apply, Fin.sum_univ_two]
+  ext a b; fin_cases a <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 theorem eq_row0_add (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) : X = row0 (X 0) + Matrix.of ![0, X 1] := by
-  ext a b; fin_cases a <;> simp [row0]
+  ext a b; fin_cases a <;> simp
 
 def rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) where
   carrier := {x | row0 x ∈ I}
@@ -373,9 +378,9 @@ theorem partA_equiv (J : Submodule ℤ ℍ[ℚ, a, b])
       f ⟨P.1 + Q.1, h⟩ = f P + f Q := by
     intro P Q h
     have hW0 : (⟨EM (P.1 + Q.1) 0, hrow ⟨P.1 + Q.1, h⟩ 0⟩ : W) = ⟨EM P.1 0, hrow P 0⟩ + ⟨EM Q.1 0, hrow Q 0⟩ :=
-      Subtype.ext (by simp only [Submodule.coe_add, hEMadd]; rfl)
+      Subtype.ext (by simp only [hEMadd]; rfl)
     have hW1 : (⟨EM (P.1 + Q.1) 1, hrow ⟨P.1 + Q.1, h⟩ 1⟩ : W) = ⟨EM P.1 1, hrow P 1⟩ + ⟨EM Q.1 1, hrow Q 1⟩ :=
-      Subtype.ext (by simp only [Submodule.coe_add, hEMadd]; rfl)
+      Subtype.ext (by simp only [hEMadd]; rfl)
     simp only [f]
     rw [hW0, hW1, map_add, map_add, Prod.mk_add_mk]
   refine ⟨e, fun x y => ?_⟩

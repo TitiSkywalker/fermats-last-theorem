@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
-import Theorems.Thm_groupCohomology_natCard_H2_eq_natCard_of_shortExact_of_iso_trivial
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_natCard_H1_eq_natCard_H2_of_shortExact_of_subsingleton_of_finite
+public import Theorems.Thm_groupCohomology_natCard_H2_eq_natCard_of_shortExact_of_iso_trivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_natCard_H2_ofMulDistribMulAction_eq_of_valuation
 
 set_option autoImplicit false
@@ -153,7 +158,7 @@ theorem solution
   let vZ : Additive M →+ ℤ :=
     { toFun := fun x => Multiplicative.toAdd (v (Additive.toMul x))
       map_zero' := by simp
-      map_add' := fun x y => by simp [toMul_add, map_mul, toAdd_mul] }
+      map_add' := fun x y => by simp [toMul_add, toAdd_mul] }
   have hvZ : ∀ x, vZ x = Multiplicative.toAdd (v (Additive.toMul x)) := fun _ => rfl
   let vL : A →ₗ[ℤ] ℤ := vZ.toIntLinearMap
   have hvL : ∀ x : A, vL x = Multiplicative.toAdd (v (Additive.toMul (show Additive M from x))) := fun _ => rfl

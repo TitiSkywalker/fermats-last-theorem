@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_isSheaf_smallFppfTopology_specInt_pullback_forget_comp
 
 set_option autoImplicit false
@@ -30,14 +36,14 @@ noncomputable abbrev bc : S.Fppf ⥤ Scheme.{u} :=
 @[reassoc]
 theorem bc_map_fst {V U : S.Fppf} (k : V ⟶ U) :
     (bc ι).map k ≫ pullback.fst U.hom ι = pullback.fst V.hom ι ≫ k.left := by
-  dsimp [Over.pullback, Scheme.Fppf.forget]
+  dsimp [Scheme.Fppf.forget]
   try erw [pullback.lift_fst]
   try rfl
 
 @[reassoc]
 theorem bc_map_snd {V U : S.Fppf} (k : V ⟶ U) :
     (bc ι).map k ≫ pullback.snd U.hom ι = pullback.snd V.hom ι := by
-  dsimp [Over.pullback, Scheme.Fppf.forget]
+  dsimp [Scheme.Fppf.forget]
   try erw [pullback.lift_snd]
   try rfl
 

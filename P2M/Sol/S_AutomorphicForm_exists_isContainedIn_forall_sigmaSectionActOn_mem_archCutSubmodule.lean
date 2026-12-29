@@ -1,14 +1,19 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_one
-import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_trans_transport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_one
+public import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_trans_transport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_isContainedIn_forall_sigmaSectionActOn_mem_archCutSubmodule
@@ -171,7 +176,7 @@ private theorem sigmaAdelicAct_rowIsometryInclAt₀ (σ : L ≃ₐ[K] L) (w : In
     · have hne : σ⁻¹ • v ≠ w := fun h0 => hv (by rw [← h0, smul_inv_smul])
       rw [M4aHerbrand.GenuineDescent.genuineDescentDatum_act_fst_apply K L σ _ (smul_inv_smul σ v),
         entry_fst, entry_fst, archMatrixUpdate_apply_of_ne _ _ _ _ _ hne, archMatrixUpdate_apply_of_ne _ _ _ _ _ hv]
-      by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
+      by_cases hij : i = j <;> simp [Matrix.one_apply]
   · refine FiniteAdeleRing.ext L fun v => ?_
     rw [M4aHerbrand.GenuineDescent.genuineDescentDatum_act_snd_apply K L σ _ (smul_inv_smul σ v),
       entry_snd, entry_snd]

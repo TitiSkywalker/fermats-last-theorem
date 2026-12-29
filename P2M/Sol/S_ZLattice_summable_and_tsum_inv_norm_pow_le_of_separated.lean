@@ -1,5 +1,11 @@
-import Mathlib.Algebra.Module.ZLattice.Summable
-import P2M.Util
+module
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZLattice_summable_and_tsum_inv_norm_pow_le_of_separated
 
 set_option autoImplicit false

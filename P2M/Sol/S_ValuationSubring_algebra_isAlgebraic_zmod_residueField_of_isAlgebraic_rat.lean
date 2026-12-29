@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem solution
       rw [Polynomial.C_dvd_iff_dvd_coeff]
       intro n
       have hn := congrArg (fun q => q.coeff n) h0
-      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, algebraMap_int_eq, Int.coe_castRingHom] at hn
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, Int.coe_castRingHom] at hn
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hn
     have hu := hQprim (p : ℤ) hdvd
     rw [Int.isUnit_iff] at hu

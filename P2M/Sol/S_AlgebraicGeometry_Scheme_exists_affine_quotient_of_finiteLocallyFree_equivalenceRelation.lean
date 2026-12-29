@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation
 
 set_option autoImplicit false
@@ -167,8 +172,8 @@ theorem main {X R : Scheme.{u}} [IsAffine X] (s t : R ⟶ X)
     isPullback_SpecMap_of_isPushout ι ι s.appTop t.appTop hpo
   have hker : IsPullback s t p p := by
     refine hpb.of_iso R.isoSpec.symm X.isoSpec.symm X.isoSpec.symm (Iso.refl _) ?_ ?_ ?_ ?_
-    · simpa [Iso.symm_hom] using (Scheme.isoSpec_inv_naturality s)
-    · simpa [Iso.symm_hom] using (Scheme.isoSpec_inv_naturality t)
+    · simpa using (Scheme.isoSpec_inv_naturality s)
+    · simpa using (Scheme.isoSpec_inv_naturality t)
     · simp [p]
     · simp [p]
   have hk : IsKernelPair p s t := hker

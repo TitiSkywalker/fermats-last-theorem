@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_exists_not_mem_forall_lineBaseChange_eq_of_lineBaseChange_localization_eq
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_exists_not_mem_forall_lineBaseChange_eq_of_lineBaseChange_localization_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

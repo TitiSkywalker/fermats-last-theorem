@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_finrank_sup_cyclotomicTower_of_forall_norm_eq_zpow
 
 set_option autoImplicit false
@@ -207,7 +212,7 @@ theorem mul_le_finrank_sup (hK : Unr p K) [FiniteDimensional ℚ_[p] K] {n : ℕ
 
     have hg' : ∑ ij : Fin (e p n) × Fin d, g ij • (((b ij.2 : K) : Ω) * π ^ (ij.1 : ℕ)) = 0 := by
       have h := congrArg (fun x : ↥(K ⊔ L n) => (x : Ω)) hg
-      simpa [v] using h
+      simpa using h
     set a : Fin (e p n) → Ω := fun i => ∑ j : Fin d, g (i, j) • ((b j : K) : Ω) with hadef
     have hamem : ∀ i, a i ∈ K := fun i =>
       sum_mem fun j _ => IntermediateField.smul_mem _ (b j).2
@@ -233,7 +238,7 @@ theorem mul_le_finrank_sup (hK : Unr p K) [FiniteDimensional ℚ_[p] K] {n : ℕ
     have hai' : (∑ j : Fin d, g (i, j) • (b j : K)) = 0 := by
       apply Subtype.ext
       rw [IntermediateField.coe_sum]
-      simpa [hadef, IntermediateField.coe_smul] using hai
+      simpa [IntermediateField.coe_smul] using hai
     have hb := (Fintype.linearIndependent_iff.mp b.linearIndependent) (fun j => g (i, j)) hai'
     exact hb j
   have hcard := hv.fintype_card_le_finrank

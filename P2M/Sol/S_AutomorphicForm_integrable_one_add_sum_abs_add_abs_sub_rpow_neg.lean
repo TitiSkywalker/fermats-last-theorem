@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_one_add_sum_abs_add_abs_sub_rpow_neg
 
 set_option autoImplicit false

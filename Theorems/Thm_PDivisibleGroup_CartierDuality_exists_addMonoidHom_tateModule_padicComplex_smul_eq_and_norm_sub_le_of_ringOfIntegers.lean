@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_padicComplex_smul_eq_and_norm_sub_le_of_ringOfIntegers
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_padicComplex_smul_eq_and_norm_sub_le_of_ringOfIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

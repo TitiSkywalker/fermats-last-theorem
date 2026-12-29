@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_isTangentVector_of_isFormalCoordinates
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_injective_range_isTangentVector_of_isFormalCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_apply_trace_linearPart_addVia_eq_of_isFormalModuleVia
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem prod_pow_eq_zero_of_mul_eq_zero (a : σ → C) (ha : ∀ x y, a x * a y 
   obtain ⟨x, hx⟩ : ∃ x, u x ≠ 0 := by
     by_contra h
     push Not at h
-    exact hu0 (Finsupp.ext fun s => by simpa using h s)
+    exact hu0 (Finsupp.ext fun s => h s)
   have hxs : x ∈ u.support := Finsupp.mem_support_iff.mpr hx
   rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ hxs]
   by_cases h2 : 2 ≤ u x

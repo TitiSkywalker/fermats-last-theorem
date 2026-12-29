@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isReduced_of_flat_of_formallyUnramified_of_isIntegral
 
 universe u
@@ -22,7 +28,7 @@ theorem Algebra.FormallyUnramified.isReduced_of_isDomain_of_flat (A B : Type*) [
       Module.Flat.rTensor_preserves_injective_linearMap _ (IsFractionRing.injective A K)
     have hφ' : ⇑φ = ((Algebra.linearMap A K).rTensor B) ∘ (TensorProduct.lid A B).symm := by
       ext b
-      simp [φ, Algebra.TensorProduct.includeRight_apply, LinearMap.rTensor_tmul]
+      simp [φ, LinearMap.rTensor_tmul]
     rw [hφ']
     exact h1.comp (TensorProduct.lid A B).symm.injective
   exact isReduced_of_injective φ hφ

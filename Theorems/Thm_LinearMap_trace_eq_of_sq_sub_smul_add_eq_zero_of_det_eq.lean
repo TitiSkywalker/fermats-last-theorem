@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Determinant
-import P2M.Util
-import P2M.Sol.S_LinearMap_trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
+module
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Determinant
+public import P2M.Util
+public import P2M.Sol.S_LinearMap_trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LinearMap.trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
     {R : Type*} {M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem isBaseChange_Msub (hφ₁ : ∀ (b : B) (x : N ⊗[A] B), φ (b • x) =
     | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul b m =>
-      simp only [θ, κ, LinearMap.liftBaseChange_tmul, LinearMap.lTensor_tmul, Submodule.subtype_apply]
+      simp only [θ, κ, LinearMap.liftBaseChange_tmul, LinearMap.lTensor_tmul]
       exact δ_smul_of_mem φ hφ₁ m.2 b
   have hκ : Function.Injective κ :=
     Module.Flat.lTensor_preserves_injective_linearMap _ (Msub φ).injective_subtype
@@ -131,7 +137,7 @@ theorem isBaseChange_Msub (hφ₁ : ∀ (b : B) (x : N ⊗[A] B), φ (b • x) =
       convert hy using 1
       rfl
   refine IsBaseChange.of_equiv (LinearEquiv.ofBijective θ hθ) fun m => ?_
-  simp [θ, LinearMap.liftBaseChange_tmul]
+  simp [θ]
 
 theorem φ_tmul_of_mem (hφ₁ : ∀ (b : B) (x : N ⊗[A] B), φ (b • x) = b • φ x)
     (hφ₂ : ∀ (b : B) (x : N ⊗[A] B),

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_prod_norm_archIdent_pow_mult_eq_abs_algebraNorm_real
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_prod_norm_archIdent_pow_mult_eq_abs_algebraNorm_real
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

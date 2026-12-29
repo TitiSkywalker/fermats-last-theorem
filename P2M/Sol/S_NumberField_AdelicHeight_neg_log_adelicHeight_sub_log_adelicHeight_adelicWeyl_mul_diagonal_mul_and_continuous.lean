@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_WindowedSiegelTopology
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_WindowedSiegelTopology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_diagonal_mul_and_continuous
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem diag_mul_apply_one (d g : GL (Fin 2) K) (hd10 : (d : Matrix (Fin 2) (Fin
 theorem weyl_mul_apply_one (w M : GL (Fin 2) K) (hw11 : (w : Matrix (Fin 2) (Fin 2) K) 1 1 = 0) (j : Fin 2) :
     ((w * M : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 j =
       (w : Matrix (Fin 2) (Fin 2) K) 1 0 * (M : Matrix (Fin 2) (Fin 2) K) 0 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hw11]
+  simp [Matrix.mul_apply, hw11]
 
 theorem det_diag (d : GL (Fin 2) K) (hd10 : (d : Matrix (Fin 2) (Fin 2) K) 1 0 = 0) :
     (d : Matrix (Fin 2) (Fin 2) K).det = (d : Matrix (Fin 2) (Fin 2) K) 0 0 * (d : Matrix (Fin 2) (Fin 2) K) 1 1 := by
@@ -230,11 +235,11 @@ theorem continuous_finHeight : Continuous (finHeight F) := by
     · exact hV.preimage (Units.continuous_val.matrix_elem i j)
     · exact hV.preimage (Units.continuous_coe_inv.matrix_elem i j)
   have hg₀ : g₀ ∈ U := by
-    simp only [hU, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [hU, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage]
     exact fun i j => ⟨fun v hv => (hS.2 v hv).1 i j, fun v hv => (hS.2 v hv).2 i j⟩
   have heq : ∀ g ∈ U, ∏ v ∈ hS.1.toFinset, finLocalHeight (finComponent (𝓞 F) F v g) = finHeight F g := by
     intro g hg
-    simp only [hU, Set.mem_iInter, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq] at hg
+    simp only [hU, Set.mem_iInter, Set.mem_preimage, Set.mem_setOf_eq] at hg
     unfold finHeight
     refine (finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_).symm
     rw [Set.Finite.coe_toFinset]

@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordGlueCore
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordGlueCore
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordGlueCore_exists_isPullback_of_zeta_comp_eq_of_isUnit_xi
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -41,7 +45,7 @@ theorem pullback_mul (a b : Matrix.GeneralLinearGroup (Fin 2) K) (d : DeligneDat
   have h := (Omega.action K π).act_mul B b⁻¹ a⁻¹ d
   change DeligneDatum.pullback π B (b⁻¹ * a⁻¹)⁻¹ d =
     DeligneDatum.pullback π B b⁻¹⁻¹ (DeligneDatum.pullback π B a⁻¹⁻¹ d) at h
-  simp only [mul_inv_rev, inv_inv] at h
+  simp only [inv_inv] at h
   exact h
 
 namespace IsPullback
@@ -161,7 +165,7 @@ theorem act_wrev_s₁ : Vertex.act (wrev 𝒪 K₀ g₁) (s₁ 𝒪 K₀ g₁) =
     rw [Units.val_mul, Units.val_mul, Units.val_mul, swap_val, hg₁, scalarGL_coe]
     have : ((piU 𝒪 π hπ K₀ : K₀ˣ) : K₀) = algebraMap 𝒪 K₀ π := rfl
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.smul_apply, this,
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, this,
         Algebra.algebraMap_eq_smul_one]
   show Vertex.act (g₁ * swap 𝒪 K₀) (Vertex.act g₁ (stdVertex 𝒪 K₀)) = stdVertex 𝒪 K₀
   rw [← Vertex.act_mul, key, Vertex.act_mul, act_swap_s₀, act_scalarGL]

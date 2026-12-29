@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
 
-import Theorems.Thm_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_sq_eq_bot
-import P2M.Util
+public import Theorems.Thm_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_sq_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_VariableChange_eq_one_of_map_eq_one_of_smul_eq_of_isArtinianRing
 
 set_option autoImplicit false

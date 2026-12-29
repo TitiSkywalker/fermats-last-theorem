@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import P2M.Util
-import P2M.Sol.S_Deformation_HondaSystem_comap_L_eq_of_injective_of_map_L_le
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import P2M.Util
+public import P2M.Sol.S_Deformation_HondaSystem_comap_L_eq_of_injective_of_map_L_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

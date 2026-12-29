@@ -1,5 +1,11 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_galoisRepIsIrreducible_iff_of_linearEquiv
 
 set_option autoImplicit false

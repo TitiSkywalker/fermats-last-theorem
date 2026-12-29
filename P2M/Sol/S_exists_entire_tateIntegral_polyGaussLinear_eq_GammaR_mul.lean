@@ -1,28 +1,32 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Data.Real.Sign
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.MeasureTheory.Order.Group.Lattice
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.Data.Real.Sign
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Order.Group.Lattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
 
 set_option autoImplicit false
@@ -114,7 +118,7 @@ private theorem half {f f₁ w : ℝ → ℂ} {c : ℂ}
       exact h__af
     have h := ((hf y hy).mul (hw y hy)).mul hid
     refine h.congr_deriv ?_
-    simp only [hG'def, Pi.mul_apply]
+    simp only [Pi.mul_apply]
     field_simp
     ring
   have hG'int : IntegrableOn G' (Ioi 0) := hf₁w.add (hfw.const_mul (c + 1))
@@ -165,7 +169,7 @@ private theorem whole {f f₁ w : ℝ → ℂ} {c : ℂ}
     intro F hF
     rw [← intervalIntegral.integral_Iic_add_Ioi hF.integrableOn hF.integrableOn (b := 0), add_comm,
       integral_comp_neg_Ioi]
-    simp [integral_Iic_eq_integral_Iio]
+    simp
   rw [split _ hfw, split _ hf₁w, mul_add, hp, hn]
   ring
 
@@ -1080,7 +1084,7 @@ private theorem exists_inv_norm_Gamma_le (a b : ℝ) (ha : 0 < a) :
   ·
     push Not at him
     have hwK : w ∈ K := by
-      simp only [hK, Set.mem_preimage, Set.mem_prod, Set.mem_Icc]
+      simp only [hK, Set.mem_prod, Set.mem_Icc]
       exact ⟨⟨hwa, hwb⟩, abs_le.mp him.le⟩
     have hle : ‖Complex.Gamma w₀‖ ≤ ‖Complex.Gamma w‖ := hmin hwK
     calc ‖Complex.Gamma w‖⁻¹ ≤ ‖Complex.Gamma w₀‖⁻¹ := inv_anti₀ hc₀ hle

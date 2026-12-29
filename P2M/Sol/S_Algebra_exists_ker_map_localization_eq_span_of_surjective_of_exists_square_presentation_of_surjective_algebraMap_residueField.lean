@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
-import Theorems.Thm_Ideal_map_algebraMap_localizationAtPrime_eq_span_of_le_span_sup_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_ker_eq_span_of_surjective_truncated_of_ker_eq_span
+public import Theorems.Thm_Ideal_map_algebraMap_localizationAtPrime_eq_span_of_le_span_sup_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_ker_map_localization_eq_span_of_surjective_of_exists_square_presentation_of_surjective_algebraMap_residueField
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem ker_constantCoeff_eq_span (n : ℕ) :
   · intro h m hm
     by_contra hne
     push Not at hne
-    have : m = 0 := Finsupp.ext fun i => by simpa using hne i (Set.mem_univ i)
+    have : m = 0 := Finsupp.ext fun i => hne i (Set.mem_univ i)
     exact h (this ▸ hm)
   · intro h h0
     obtain ⟨i, -, hi⟩ := h 0 h0
@@ -48,7 +53,7 @@ theorem eq_comap_maximalIdeal {A C : Type*} [CommRing A] [CommRing C] [IsLocalRi
   rw [Ideal.mem_comap]
   by_contra hunit
   have hu : IsUnit (ψ x) := by
-    simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hunit
+    simpa [IsLocalRing.mem_maximalIdeal] using hunit
   obtain ⟨y, hy⟩ := hψ (hu.unit⁻¹ : Cˣ)
   have h1 : 1 - y * x ∈ RingHom.ker ψ := by
     rw [RingHom.mem_ker, map_sub, map_one, map_mul, hy, IsUnit.val_inv_mul, sub_self]
@@ -75,7 +80,7 @@ variable {n : ℕ} (φ : MvPolynomial (Fin n) k →ₐ[k] C)
 theorem exists_transl_X_mem (hres : Function.Surjective (algebraMap k (IsLocalRing.ResidueField C))) :
     ∃ a : Fin n → k, ∀ j, (φ.comp (transl k n a).toAlgHom) (X j) ∈ IsLocalRing.maximalIdeal C := by
   choose a ha using fun j => exists_add_algebraMap_mem k hres (φ (X j))
-  exact ⟨a, fun j => by simpa [AlgHom.commutes] using ha j⟩
+  exact ⟨a, fun j => by simpa using ha j⟩
 
 theorem pow_ker_constantCoeff_le_ker (M : ℕ) (hM : IsLocalRing.maximalIdeal C ^ M = ⊥)
     (hX : ∀ j, φ (X j) ∈ IsLocalRing.maximalIdeal C) :
@@ -179,7 +184,7 @@ theorem solution
 
   have hkerψ : RingHom.ker ψ = (RingHom.ker ψ₁).map (transl k N a).toAlgHom := by
     have h1 : RingHom.ker ψ₁ = (RingHom.ker ψ).comap (transl k N a).toAlgHom := by
-      ext x; simp [ψ₁, RingHom.mem_ker, Ideal.mem_comap]
+      ext x; simp [ψ₁, RingHom.mem_ker]
     rw [h1]
     exact (Ideal.map_comap_of_surjective (transl k N a).toAlgHom (transl k N a).surjective _).symm
   let h : Fin N → MvPolynomial (Fin N) k := fun i => transl k N a (h₁ i)

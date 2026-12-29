@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ValuationSubring_ResidueValuationSubring
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_eq_algebraMap_add_mul_of_valuation_lt_one_of_krullDimLE_one
-import Theorems.Thm_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top
-import Theorems.Thm_ValuationSubring_ringKrullDim_residueValuationSubring_ofPrime_eq_krullDim_Icc
-import Theorems.Thm_ValuationSubring_exists_eq_algebraMap_of_forall_valuationSubring_mul_aeval_mem
-import Theorems.Thm_ValuationSubring_exists_mul_pow_inv_mem_of_finiteDimensional_adjoin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ValuationSubring_ResidueValuationSubring
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_eq_algebraMap_add_mul_of_valuation_lt_one_of_krullDimLE_one
+public import Theorems.Thm_ValuationSubring_finite_primeSpectrum_of_ringKrullDim_lt_top
+public import Theorems.Thm_ValuationSubring_ringKrullDim_residueValuationSubring_ofPrime_eq_krullDim_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_forall_residue_eq_algebraMap_of_mem_residueSpan_inf_of_ringKrullDim_lt_top
 
 open Polynomial AlgebraicCurve IsLocalRing
@@ -66,8 +69,7 @@ theorem X_pow (m : ℕ) : IsGoodAt A m ((X : L[X]) ^ m) := by
   rw [coeff_X_pow, if_neg hj, map_zero]
   exact zero_lt_one
 
-theorem one : IsGoodAt A 0 (1 : L[X]) := by
-  simpa using X_pow (A := A) 0
+theorem one : IsGoodAt A 0 (1 : L[X]) := X_pow (A := A) 0
 
 end IsGoodAt
 
@@ -157,7 +159,7 @@ theorem valuation_algebraMap_eq_one {a : L} (ha : A.valuation a = 1) :
   have haA : a ∈ A := (A.valuation_le_one_iff a).mp ha.le
   have hu : IsUnit (⟨a, haA⟩ : A) := (A.valuation_eq_one_iff _).mpr ha
   have := (R.integers.valuation_eq_one_iff (cst R ⟨a, haA⟩)).mp (hu.map (cst R))
-  simpa using this
+  exact this
 
 theorem valuation_aeval_eq_one {g : F} (hg : g ∈ R.integers) {t : L[X]} (ht : IsGoodAt A 0 t) :
     R.integers.valuation (aeval g t) = 1 := by

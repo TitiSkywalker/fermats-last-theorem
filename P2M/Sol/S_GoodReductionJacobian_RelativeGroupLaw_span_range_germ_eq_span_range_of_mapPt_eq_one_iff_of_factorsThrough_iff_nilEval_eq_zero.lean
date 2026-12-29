@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
 
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_span_range_germ_eq_span_range_of_mapPt_eq_one_iff_of_factorsThrough_iff_nilEval_eq_zero
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_DeligneRapoport
-import Definitions.Def_ModularCurve_EigenformIdeal
-import Definitions.Def_ModularCurve_MultiplicativeType
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_DeligneRapoport
+public import Definitions.Def_ModularCurve_EigenformIdeal
+public import Definitions.Def_ModularCurve_MultiplicativeType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

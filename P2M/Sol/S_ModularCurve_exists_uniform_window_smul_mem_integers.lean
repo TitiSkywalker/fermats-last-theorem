@@ -1,24 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_FinitePlaceLift
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_IsPlaceReductionModL_coordinate_clauses
-import Theorems.Thm_AlgebraicCurve_ConstantReduction_isUnit_evalAt_of_ord_eq_zero_of_hasPrincipalDivisors
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_IsPlaceReductionModL_coordinate_clauses
+public import Theorems.Thm_AlgebraicCurve_ConstantReduction_isUnit_evalAt_of_ord_eq_zero_of_hasPrincipalDivisors
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_uniform_window_smul_mem_integers
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring
@@ -97,7 +91,7 @@ theorem exists_pow_mul_mem (p : ℕ) (hp : p.Prime) (α : AlgebraicClosure ℚ) 
     exact dvd_zero p
   have hmem : (m : AlgebraicClosure ℚ) * α ∈ A := by
     have := mem_of_isIntegral A hint
-    simpa [Algebra.smul_def] using this
+    simpa using this
   have habs : ((m.natAbs : ℤ) : AlgebraicClosure ℚ) * α ∈ A := by
     rcases Int.natAbs_eq m with h | h
     · rw [← h]; exact hmem
@@ -138,13 +132,13 @@ theorem isUnit_sub_of_pow_eq {L : Type*} [Field L] (A : ValuationSubring L) {p :
   set q : ℕ := p ^ (f + 1) with hqdef
   set X' : A := ⟨x, hxA⟩
   set Y' : A := ⟨y, hyA⟩
-  have hX : X' ^ q = X' := Subtype.ext (by simpa using hx)
-  have hY : Y' ^ q = Y' := Subtype.ext (by simpa using hy)
+  have hX : X' ^ q = X' := Subtype.ext (hx)
+  have hY : Y' ^ q = Y' := Subtype.ext (hy)
   have hXY : X' - Y' ≠ 0 := by
     intro h
     apply hxy
     have := congrArg (Subtype.val : A → L) h
-    simpa [X', Y', sub_eq_zero] using this
+    simpa [X', sub_eq_zero] using this
 
   have hgeom : (∑ i ∈ Finset.range q, X' ^ i * Y' ^ (q - 1 - i)) = 1 := by
     have h := Commute.geom_sum₂_mul (Commute.all X' Y') q

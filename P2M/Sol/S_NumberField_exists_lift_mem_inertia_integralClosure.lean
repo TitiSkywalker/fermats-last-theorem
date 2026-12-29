@@ -1,10 +1,16 @@
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Invariant.Profinite
-import P2M.Util
+module
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Invariant.Profinite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_lift_mem_inertia_integralClosure
 
 open scoped NumberField Pointwise
@@ -182,7 +188,7 @@ theorem solution
       Ideal.Quotient.mk 𝔔 ((rsh g * σ₀) • b) := by
     intro b
     have h := congrArg (fun e => e (Ideal.Quotient.mk 𝔔 b)) ht
-    simp only [Ideal.Quotient.stabilizerHom_apply, hφ] at h
+    simp only [hφ] at h
     exact h
 
   refine ⟨(rsh (t : ℚ̄ ≃ₐ[L] ℚ̄))⁻¹ * (rsh g * σ₀), ?_, 𝔔, h𝔔max, ?_, ?_⟩

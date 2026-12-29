@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_ModularCurve_EichlerMass
-import Theorems.Thm_ModularCurve_card_eq_ssCountFormula_of_ssPlaces_of_lt_five
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_ModularCurve_EichlerMass
+public import Theorems.Thm_ModularCurve_card_eq_ssCountFormula_of_ssPlaces_of_lt_five
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_twelve_mul_card_eq_dedekindPsi_of_ssPlaces_of_eq_two_of_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.qExpandAlgHomC_apply ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty
@@ -34,7 +39,7 @@ theorem noRoot_of_mod_twelve (ℓ : ℕ) (hℓ : ℓ.Prime) (h12 : ℓ % 12 = 11
     have hord : orderOf (Units.mk0 x hx0) = 3 := by
       refine orderOf_eq_prime ?_ ?_
       · ext; simp [hx3]
-      · intro h; apply hx1; have := congrArg Units.val h; simpa using this
+      · intro h; apply hx1; have := congrArg Units.val h; exact this
     have hdvd : 3 ∣ Fintype.card (ZMod ℓ)ˣ := hord ▸ orderOf_dvd_card
     rw [ZMod.card_units_eq_totient, Nat.totient_prime hℓ] at hdvd
     omega
@@ -49,7 +54,7 @@ theorem noRoot_of_mod_twelve (ℓ : ℕ) (hℓ : ℓ.Prime) (h12 : ℓ % 12 = 11
     have hx4 : x ^ 4 = 1 := by rw [show x ^ 4 = (x ^ 2) ^ 2 by ring, hx2]; ring
     have hord : orderOf (Units.mk0 x hx0) = 4 := by
       refine (orderOf_eq_iff (by norm_num)).2 ⟨by ext; simp [hx4], fun m hm hm0 h => ?_⟩
-      have hm' : (x : ZMod ℓ) ^ m = 1 := by have := congrArg Units.val h; simpa using this
+      have hm' : (x : ZMod ℓ) ^ m = 1 := by have := congrArg Units.val h; exact this
       interval_cases m
       · apply hx1; rw [pow_one] at hm'; rw [hm']; ring
       · exact hx1 hm'

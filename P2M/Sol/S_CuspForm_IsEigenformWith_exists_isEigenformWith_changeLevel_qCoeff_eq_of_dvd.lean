@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsEigenformWith_exists_isEigenformWith_changeLevel_qCoeff_eq_of_dvd
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
@@ -108,14 +113,14 @@ theorem stepB {L : ℕ} [NeZero L] (ε : DirichletCharacter ℂ L) (g : CuspForm
   set h : CuspForm (Γ₁ℝ (L * q)) k := G₁ - β • Gq with hh
   set c : ℕ → ℂ := fun n => qCoeff (⇑h) n with hc
   have hcn : ∀ n : ℕ, c n = b n - β * (if q ∣ n then b (n / q) else 0) := fun n => by
-    simp only [hc, hh]
+    simp only [hc]
     rw [qCoeff_sub_smul, hq₁, hGqq n]
 
   have hb1 : b 1 = 1 := hg.qCoeff_one
   have hTq : ∀ n : ℕ, b (q * n) + e * (if q ∣ n then b (n / q) else 0) = b q * b n := by
     intro n
     have := hg.hecke_of_not_dvd hq hqL n
-    simpa only [hb, he] using this
+    simpa only [hb] using this
 
   have hcq : c q = α := by
     rw [hcn q, if_pos dvd_rfl, Nat.div_self hq.pos, hb1, mul_one, ← hαβ]
@@ -145,7 +150,7 @@ theorem stepB {L : ℕ} [NeZero L] (ε : DirichletCharacter ℂ L) (g : CuspForm
     have hTp : ∀ m : ℕ, b (p * m) + ep * (if p ∣ m then b (m / p) else 0) = b p * b m := by
       intro m
       have := hg.hecke_of_not_dvd hp hpL m
-      simpa only [hb, hep] using this
+      simpa only [hep] using this
     have hcp : c p = b p := by rw [hcn p, if_neg hqp]; ring
     rw [hcp, hcn (p * n), hcn n]
 

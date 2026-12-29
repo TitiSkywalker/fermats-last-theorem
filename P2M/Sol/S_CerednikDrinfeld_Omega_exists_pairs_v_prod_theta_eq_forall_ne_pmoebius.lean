@@ -1,19 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
 
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Algebra.GroupWithZero.Range
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq_v_zpow_stabWidth_mul_pathCycle_forall_ne
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_addMonoidHom_abelianization_ribbonKernel_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
-import P2M.Util
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Algebra.GroupWithZero.Range
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq_v_zpow_stabWidth_mul_pathCycle_forall_ne
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq_forall_ne_pmoebius
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 
@@ -51,7 +51,7 @@ theorem exists_v_eq_prod_v_zpow
   let c : G →* ↥A :=
     { toFun := fun g => ⟨Units.mk0 (vv ((χ g : Kˣ) : K)) (hne g), MonoidWithZeroHom.mem_valueGroup (MonoidWithZeroHom.ofClass vv) ⟨_, rfl⟩⟩
       map_one' := by ext; simp
-      map_mul' := fun g h => by ext; simp [map_mul] }
+      map_mul' := fun g h => by ext; simp }
   have hcval : ∀ g : G, (((c g : ↥A) : Γ₀ˣ) : Γ₀) = vv ((χ g : Kˣ) : K) := fun g => rfl
 
   have hval : ∀ a : ↥A, ∃ y : K, y ≠ 0 ∧ vv y = ((a : Γ₀ˣ) : Γ₀) := by
@@ -79,12 +79,12 @@ theorem exists_v_eq_prod_v_zpow
     have h1 : (c g) ^ n = 1 := by
       rw [← map_pow]
       have : (⟨g, hg⟩ : ↥(stabilizer G w)) ^ n = 1 := hpow
-      have hg1 : g ^ n = 1 := by simpa using congrArg Subtype.val this
+      have hg1 : g ^ n = 1 := congrArg Subtype.val this
       rw [hg1, map_one]
     have h2 : ((c g : ↥A) : Γ₀ˣ) ^ n = 1 := by
-      have := congrArg (fun a : ↥A => (a : Γ₀ˣ)) h1; simpa using this
+      have := congrArg (fun a : ↥A => (a : Γ₀ˣ)) h1; exact this
     have h3 : ((c g : ↥A) : Γ₀ˣ) = 1 := (pow_eq_one_iff_left hn.ne').mp h2
-    exact Subtype.ext (by simpa using h3)
+    exact Subtype.ext (h3)
   obtain ⟨ν, hν⟩ := CerednikDrinfeld.Mumford.exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
     𝒯 hT τ hτ hadj D eE eV ha hb v₀ Φ hΦ (↥A) hdiv c hc
   choose x hx0 hx using fun e => hval (ν e)
@@ -93,7 +93,7 @@ theorem exists_v_eq_prod_v_zpow
   set nn : E → ℤ := ((Φ (Additive.ofMul (Abelianization.of g)) : ↥(ribbonKernel D)) : E → ℤ) with hnn
   have h1 : ((∏ e : E, ν e ^ nn e : ↥A) : Γ₀ˣ) = ∏ e : E, ((ν e : ↥A) : Γ₀ˣ) ^ nn e := by
     rw [← Subgroup.coe_subtype, map_prod]
-    simp only [map_zpow, Subgroup.coe_subtype]
+    simp only [map_zpow]
   rw [h1, Units.coe_prod]
   refine Finset.prod_congr rfl fun e _ => ?_
   rw [Units.val_zpow_eq_zpow_val, hx]

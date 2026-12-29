@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Theorems.Thm_WeierstrassCurve_exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero
-import Theorems.Thm_WittVector_exists_valuationSubring_lift_with_transcendental
-import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero
-import Theorems.Thm_WeierstrassCurve_transcendental_j_perturb
-import Theorems.Thm_WeierstrassCurve_addOrderOf_reduceHom_of_natCast_ne_zero
-import Theorems.Thm_WeierstrassCurve_map_veluQuotientOfSums
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Theorems.Thm_WeierstrassCurve_exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero
+public import Theorems.Thm_WittVector_exists_valuationSubring_lift_with_transcendental
+public import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_with_transcendental_of_charZero
+public import Theorems.Thm_WeierstrassCurve_transcendental_j_perturb
+public import Theorems.Thm_WeierstrassCurve_addOrderOf_reduceHom_of_natCast_ne_zero
+public import Theorems.Thm_WeierstrassCurve_map_veluQuotientOfSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -315,7 +320,7 @@ private theorem exists_map_eq_fullKernelQuotient_and_map_residue_eq_fullKernelQu
   let TA : Finset (A × A) := (Finset.Icc 1 (N - 1)).image fun m => Prod.map sec sec (m • Q).coordsOrZero
 
   have hTsub : TA.image (Prod.map A.subtype A.subtype) = (W.map A.subtype).oddOrderSummingSet Q (N - 1) := by
-    simp only [TA, WeierstrassCurve.oddOrderSummingSet, Finset.image_image]
+    simp only [TA, Finset.image_image]
     refine Finset.image_congr fun m hm => ?_
     rw [Finset.mem_coe, Finset.mem_Icc] at hm
     obtain ⟨x, y, h, hx, hP⟩ := hmem m hm.1 hm.2
@@ -406,7 +411,7 @@ private theorem spec_specialFibre
   have hΔL : (WA.map A.subtype).Δ ≠ 0 := by
     rw [map_Δ]
     intro h
-    exact hΔunit.ne_zero (Subtype.val_injective (by simpa using h))
+    exact hΔunit.ne_zero (Subtype.val_injective (h))
   haveI : (WA.map A.subtype).IsElliptic := ⟨isUnit_iff_ne_zero.mpr hΔL⟩
 
   have hlift' : ∀ i, ∃ Qt : (WA.map A.subtype).toAffine.Point,
@@ -449,7 +454,7 @@ private theorem spec_specialFibre
   have hΔt : ∀ i, ((WA.map A.subtype).fullKernelQuotient (Qt i) N).Δ ≠ 0 := by
     intro i
     rw [← (hV i).1, map_Δ]
-    exact fun h => (hVunit i).ne_zero (Subtype.val_injective (by simpa using h))
+    exact fun h => (hVunit i).ne_zero (Subtype.val_injective (h))
 
   let e := (Fintype.equivFin ι).symm
   have hιF : Fintype.card (Fin (Fintype.card ι)) = dedekindPsi N := by simpa using hι
@@ -540,7 +545,7 @@ private theorem main_charZero
     ⟨⟨φ W.a₁, hφ _⟩, ⟨φ W.a₂, hφ _⟩, ⟨φ W.a₃, hφ _⟩, ⟨φ W.a₄, hφ _⟩ + tA, ⟨φ W.a₆, hφ _⟩ + tA ^ 2⟩
   have htres : residue A tA = 0 := (residue_eq_zero_iff (R := A) tA).mpr htm
   have hWA_res : WA.map (residue A) = W.map ιh := by
-    ext <;> simp [WA, WeierstrassCurve.map, hι_res, htres]
+    ext <;> simp [WA, hι_res, htres]
   have hWA_gen : WA.map A.subtype = ⟨φ W.a₁, φ W.a₂, φ W.a₃, φ W.a₄ + t, φ W.a₆ + t ^ 2⟩ := by
     ext <;> rfl
   obtain ⟨hΔgen, hJ⟩ := _root_.WeierstrassCurve.transcendental_j_perturb (R := K) φ t htr W
@@ -632,7 +637,7 @@ private theorem main_charP
      ⟨φ (τ W.a₄), hφ _⟩ + tA, ⟨φ (τ W.a₆), hφ _⟩ + tA ^ 2⟩
   have htres : residue A tA = 0 := (residue_eq_zero_iff (R := A) tA).mpr htm
   have hWA_res : WA.map (residue A) = W.map ιh := by
-    ext <;> simp [WA, τ, WeierstrassCurve.map, hι_res, htres]
+    ext <;> simp [WA, τ, hι_res, htres]
   have hWA_gen : WA.map A.subtype =
       ⟨φ W𝕎.a₁, φ W𝕎.a₂, φ W𝕎.a₃, φ W𝕎.a₄ + t, φ W𝕎.a₆ + t ^ 2⟩ := by
     ext <;> rfl

@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Theorems.Thm_ResidualGaloisRep_trace_eq_of_trace_frobenius_eq
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import Theorems.Thm_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Theorems.Thm_ResidualGaloisRep_trace_eq_of_trace_frobenius_eq
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
+public import Theorems.Thm_MonoidHom_isOpen_ker_of_cycloCharSpec
+public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
+public import Theorems.Thm_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_not_isAbsolutelyIrreducible_of_charpoly_frobenius_eisenstein
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 
@@ -41,13 +45,13 @@ theorem trace_eq_of_charpoly_eq (hV : Module.finrank A V = 2) (f : Module.End A 
     (h : f.charpoly = X ^ 2 - C t * X + C d) : LinearMap.trace A V f = t := by
   have h' := (charpoly_eq_of_finrank_eq_two hV f).symm.trans h
   have := congrArg (fun q : A[X] => q.coeff 1) h'
-  simpa [coeff_X, coeff_C, coeff_X_pow] using this
+  simpa [coeff_X, coeff_X_pow] using this
 
 theorem det_eq_of_charpoly_eq (hV : Module.finrank A V = 2) (f : Module.End A V) {t d : A}
     (h : f.charpoly = X ^ 2 - C t * X + C d) : LinearMap.det f = d := by
   have h' := (charpoly_eq_of_finrank_eq_two hV f).symm.trans h
   have := congrArg (fun q : A[X] => q.coeff 0) h'
-  simpa [coeff_X, coeff_C, coeff_X_pow] using this
+  simpa [coeff_C, coeff_X_pow] using this
 
 theorem two_mul_det_eq (hV : Module.finrank A V = 2) (f : Module.End A V) :
     2 * LinearMap.det f = LinearMap.trace A V f ^ 2 - LinearMap.trace A V (f * f) := by
@@ -59,7 +63,7 @@ theorem two_mul_det_eq (hV : Module.finrank A V = 2) (f : Module.End A V) :
   rw [h1] at hCH
   have htr := congrArg (LinearMap.trace A V) hCH
   rw [map_zero, map_add, map_sub, map_smul, map_smul, LinearMap.trace_id, hV] at htr
-  simp only [smul_eq_mul, Nat.cast_ofNat] at htr
+  simp only [smul_eq_mul] at htr
   rw [pow_two] at htr
   rw [sq]
   linear_combination htr
@@ -107,7 +111,7 @@ theorem trace_diagHom (χ₁ χ₂ : Galℚ →* kˣ) (σ : Galℚ) :
 theorem det_diagHom (χ₁ χ₂ : Galℚ →* kˣ) (σ : Galℚ) :
     LinearMap.det (diagHom χ₁ χ₂ σ) = (χ₁ σ : k) * (χ₂ σ : k) := by
   rw [diagHom_apply, LinearMap.det_toLin', Matrix.det_diagonal]
-  simp [Fin.prod_univ_two]
+  simp
 
 def diagRep (χ₁ χ₂ : Galℚ →* kˣ) (h₁ : IsOpen ((χ₁.ker : Subgroup Galℚ) : Set Galℚ))
     (h₂ : IsOpen ((χ₂.ker : Subgroup Galℚ) : Set Galℚ)) : ResidualGaloisRep k :=

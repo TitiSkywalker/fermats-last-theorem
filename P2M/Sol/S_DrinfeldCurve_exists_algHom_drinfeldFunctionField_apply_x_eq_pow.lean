@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Theorems.Thm_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
-import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Theorems.Thm_MvPolynomial_mem_span_map_of_aeval_X_pow_mem_span_map
+public import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_exists_algHom_drinfeldFunctionField_apply_x_eq_pow
 
 set_option autoImplicit false

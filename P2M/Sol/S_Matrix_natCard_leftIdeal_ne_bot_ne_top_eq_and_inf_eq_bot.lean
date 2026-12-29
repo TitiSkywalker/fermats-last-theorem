@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_natCard_leftIdeal_ne_bot_ne_top_eq_and_inf_eq_bot
 
 set_option autoImplicit false
@@ -17,26 +23,26 @@ def row0 (x : Fin 2 → ZMod ℓ) : Matrix (Fin 2) (Fin 2) (ZMod ℓ) := Matrix.
 @[scoped simp] theorem row0_apply_one (x : Fin 2 → ZMod ℓ) : row0 x 1 = 0 := rfl
 
 theorem row0_add (x y : Fin 2 → ZMod ℓ) : row0 (x + y) = row0 x + row0 y := by
-  ext i j; fin_cases i <;> simp [row0]
+  ext i j; fin_cases i <;> simp
 theorem row0_zero : row0 (0 : Fin 2 → ZMod ℓ) = 0 := by
-  ext i j; fin_cases i <;> simp [row0]
+  ext i j; fin_cases i <;> simp
 theorem row0_smul (c : ZMod ℓ) (x : Fin 2 → ZMod ℓ) : row0 (c • x) = (algebraMap (ZMod ℓ) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) c) * row0 x := by
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-  ext i j; fin_cases i <;> simp [row0]
+  ext i j; fin_cases i <;> simp
 theorem row0_eq_zero_iff (x : Fin 2 → ZMod ℓ) : row0 x = 0 ↔ x = 0 := by
   constructor
-  · intro h; funext j; have := congrFun (congrFun h 0) j; simpa [row0] using this
+  · intro h; funext j; have := congrFun (congrFun h 0) j; simpa using this
   · rintro rfl; exact row0_zero
 
 theorem single_mul_eq_row0 (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (i : Fin 2) :
     Matrix.of (fun a b => if a = 0 ∧ b = i then (1 : ZMod ℓ) else 0) * X = row0 (X i) := by
-  ext a b; fin_cases a <;> fin_cases i <;> simp [row0, Matrix.mul_apply, Fin.sum_univ_two]
+  ext a b; fin_cases a <;> fin_cases i <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem low_mul_row0 (y : Fin 2 → ZMod ℓ) :
     Matrix.of (fun a b => if a = 1 ∧ b = 0 then (1 : ZMod ℓ) else 0) * row0 y = Matrix.of ![0, y] := by
-  ext a b; fin_cases a <;> simp [row0, Matrix.mul_apply, Fin.sum_univ_two]
+  ext a b; fin_cases a <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 theorem eq_row0_add (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) : X = row0 (X 0) + Matrix.of ![0, X 1] := by
-  ext a b; fin_cases a <;> simp [row0]
+  ext a b; fin_cases a <;> simp
 
 def rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) where
   carrier := {x | row0 x ∈ I}
@@ -89,7 +95,7 @@ theorem rowSp_bot : rowSp (⊥ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (
 theorem rowSp_top : rowSp (⊤ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊤ := by
   ext x; simp [mem_rowSp]
 theorem idealOf_inf (W W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : idealOf (W ⊓ W') = idealOf W ⊓ idealOf W' := by
-  ext X; simp only [mem_idealOf, Submodule.mem_inf]; exact forall_and
+  ext X; simp only [mem_idealOf]; exact forall_and
 theorem idealOf_bot : idealOf (⊥ : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) = ⊥ := by
   rw [← rowSp_bot, idealOf_rowSp]
 

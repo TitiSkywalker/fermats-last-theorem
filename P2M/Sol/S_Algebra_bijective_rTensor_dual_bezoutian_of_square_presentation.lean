@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_forall_field
-import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_forall_field
+public import Theorems.Thm_Algebra_bijective_rTensor_dual_bezoutian_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_bijective_rTensor_dual_bezoutian_of_square_presentation
 
 set_option autoImplicit false

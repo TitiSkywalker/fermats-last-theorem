@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PhiGen_intCoeffs_jq_pow
 
 set_option autoImplicit false
@@ -173,7 +179,7 @@ private theorem coeff_aeval_jq_neg (P : Polynomial ℚ) {m : ℕ} (hm : P.natDeg
   · intro hm'
     rw [algebraMap_apply_eq_single, HahnSeries.coeff_single_zero_mul,
       Polynomial.coeff_eq_zero_of_natDegree_lt
-        (by simp only [Finset.mem_range, not_lt] at hm'; omega),
+        (by simp only [Finset.mem_range] at hm'; omega),
       zero_mul]
 
 end PhiGen

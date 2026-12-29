@@ -1,12 +1,14 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_slab_of_flat
-import Theorems.Thm_AutomorphicForm_integral_axis_continuation_weylIntertwiningIntegral_mul_conj_eq_integral_mul_conj_of_isUnitaryChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Complex.Liouville
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_slab_of_flat
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Complex.Liouville
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_setIntegral_norm_sq_lambdaT_axis_continuation_le_of_flat_of_eLpNorm_deriv_le
 attribute [-instance] FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions
 attribute [-instance] instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -63,7 +65,7 @@ theorem eLpNorm_two_eq_ofReal_sqrt {g : X → ℂ} (hg : MemLp g 2 m) :
   rw [ENNReal.toReal_ofNat, Real.sqrt_eq_rpow, one_div]
   congr 1
   refine integral_congr_ae (ae_of_all _ fun k => ?_)
-  simp [Real.rpow_two]
+  simp
 
 theorem sqrt_integral_norm_sq_le_of_eLpNorm_le {g : X → ℂ} (hg : MemLp g 2 m) {B : ℝ} (hB : 0 ≤ B)
     (h : eLpNorm g 2 m ≤ ENNReal.ofReal B) : Real.sqrt (∫ k, ‖g k‖ ^ 2 ∂m) ≤ B := by
@@ -118,7 +120,7 @@ theorem continuous_eval_coe_of_continuousOn {O : Set ℂ} (N : ℂ → AdelicGL2
   exact continuous_const.mul h
 
 theorem axis_mem {O : Set ℂ} (hO : {s : ℂ | s.re = 0} ⊆ O) (t : ℝ) : (t : ℂ) * Complex.I ∈ O :=
-  hO (by simp [Complex.mul_re])
+  hO (by simp)
 
 theorem stronglyMeasurable_deriv_eval {O : Set ℂ} (hO : IsOpen O) (N : ℂ → AdelicGL2 (𝓞 F) F → ℂ)
     (hNa : ∀ g : AdelicGL2 (𝓞 F) F, AnalyticOnNhd ℂ (fun s => N s g) O)
@@ -225,16 +227,16 @@ theorem norm_offdiag_rhs_le {P₁ D : ℂ} {P B₁ B₂ R : ℝ} (hP : 0 ≤ P) 
   have hRP : 0 ≤ |R| * P := by positivity
   calc ‖P₁ * (2 * (R : ℂ)) - D‖ ≤ ‖P₁ * (2 * (R : ℂ))‖ + ‖D‖ := norm_sub_le _ _
     _ ≤ 2 * |R| * P + Real.sqrt P * B₁ := by rw [hslope]; linarith
-    _ ≤ (4 * |R| + 1) * P + Real.sqrt P * B₁ + B₂ := by nlinarith
+    _ ≤ (4 * |R| + 1) * P + Real.sqrt P * B₁ + B₂ := by linarith
 
 theorem exp_facts (R t : ℝ) :
     ‖Complex.exp (2 * Complex.I * (R : ℂ) * (t : ℂ))‖ = 1 ∧
     Complex.exp (-(2 * Complex.I * (R : ℂ) * (t : ℂ))) = conj (Complex.exp (2 * Complex.I * (R : ℂ) * (t : ℂ))) ∧
     |(Complex.exp (2 * Complex.I * (R : ℂ) * (t : ℂ))).im| ≤ 2 * |R| * |t| := by
   have hre : (2 * Complex.I * (R : ℂ) * (t : ℂ)).re = 0 := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_re]
   have him : (2 * Complex.I * (R : ℂ) * (t : ℂ)).im = 2 * R * t := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_re]
   refine ⟨?_, ?_, ?_⟩
   · rw [Complex.norm_exp, hre, Real.exp_zero]
   · rw [← Complex.exp_conj]
@@ -293,7 +295,7 @@ theorem neg_le_im_div_of_re_nonneg {P₁ D z z' e e' : ℂ} {P R c₀ t CX : ℝ
     push_cast; ring
   have hre : ((c₀ : ℂ) * (((P * (2 * R) + (z * e).im / t : ℝ) : ℂ) - D)).re =
       c₀ * ((P * (2 * R) + (z * e).im / t) - D.re) := by
-    simp [Complex.mul_re, Complex.sub_re, Complex.sub_im, Complex.ofReal_re, Complex.ofReal_im]
+    simp [Complex.mul_re, Complex.sub_re, Complex.sub_im, Complex.ofReal_im]
   have h' : 0 ≤ c₀ * ((P * (2 * R) + (z * e).im / t) - D.re) := by
     rw [hw, hre] at h
     exact h
@@ -572,7 +574,7 @@ theorem solution
       rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hc₀]
     have hsq : 0 ≤ Real.sqrt P * B₁ := by positivity
     have h3 : (4 * |R| + 1) * P + Real.sqrt P * B₁ + B₂ ≤ 4 * ((|R| + 1) * P + Real.sqrt P * B₁ + B₂) := by
-      nlinarith [abs_nonneg R]
+      linarith [abs_nonneg R]
     calc ((c₀ : ℂ) * X).re ≤ c₀ * ‖X‖ := h2 ▸ h1
       _ ≤ c₀ * ((4 * |R| + 1) * P + Real.sqrt P * B₁ + B₂) := mul_le_mul_of_nonneg_left hX hc₀.le
       _ ≤ c₀ * (4 * ((|R| + 1) * P + Real.sqrt P * B₁ + B₂)) := mul_le_mul_of_nonneg_left h3 hc₀.le

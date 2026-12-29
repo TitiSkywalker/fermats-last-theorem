@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -162,7 +166,7 @@ theorem exists_associated_pow (x : decDVR A) (hx : x ≠ 0) : ∃ n : ℕ, Assoc
 
   have hval : val x * ((u : O') : AlgebraicClosure ℚ) = (ℓ : AlgebraicClosure ℚ) ^ n := by
     have := congrArg Subtype.val hu
-    simpa using this
+    exact this
   have huinv : ((u : O') : AlgebraicClosure ℚ) * ((↑u⁻¹ : O') : AlgebraicClosure ℚ) = 1 := by
     rw [← Subring.coe_mul, Units.mul_inv]; rfl
   have hu0 : ((u : O') : AlgebraicClosure ℚ) ≠ 0 := left_ne_zero_of_mul_eq_one huinv

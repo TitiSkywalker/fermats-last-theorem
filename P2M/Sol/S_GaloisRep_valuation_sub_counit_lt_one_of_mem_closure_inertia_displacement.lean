@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.RingTheory.Valuation.Integral
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.RingTheory.Valuation.Integral
+public import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_valuation_sub_counit_lt_one_of_mem_closure_inertia_displacement
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem convMul_apply_repr (f g : Pt) {h : H} {ι𝓡 : Type*} (𝓡 : Coalgebra
     (f * g) h = ∑ i ∈ 𝓡.index, f (𝓡.left i) * g (𝓡.right i) := by
   have := congrArg (fun (φ : WithConv (H →ₗ[Rp] K)) => (WithConv.ofConv φ) h)
     (AlgHom.toLinearMap_convMul f g)
-  simp only [WithConv.ofConv_toConv, AlgHom.toLinearMap_apply] at this
+  simp only [AlgHom.toLinearMap_apply] at this
   rw [this, Coalgebra.Repr.convMul_apply 𝓡]
   rfl
 
@@ -96,15 +101,15 @@ theorem counit_repr {h : H} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr Rp h ι𝓡)
   have h1 := Coalgebra.sum_counit_smul 𝓡
   have h2 : (counit (R := Rp) h) = ∑ i ∈ 𝓡.index, counit (R := Rp) (𝓡.left i) * counit (R := Rp) (𝓡.right i) := by
     conv_lhs => rw [← h1]
-    simp [map_sum, map_smul, smul_eq_mul]
+    simp [map_sum, map_smul]
   rw [h2, map_sum]
-  simp [map_mul]
+  simp
 
 theorem apply_repr (g : Pt) {h : H} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr Rp h ι𝓡) :
     (g h : K) = ∑ i ∈ 𝓡.index, algebraMap Rp K (counit (𝓡.left i)) * g (𝓡.right i) := by
   have h1 := Coalgebra.sum_counit_smul 𝓡
   conv_lhs => rw [← h1]
-  simp [map_sum, map_smul, Algebra.smul_def]
+  simp [map_sum, Algebra.smul_def]
 
 theorem conn_mul (A : ValuationSubring K) (hA : A.LiesOverPrime p) {f g : Pt}
     (hf : Conn A f) (hg : Conn A g) : Conn A (f * g) := by
@@ -112,7 +117,7 @@ theorem conn_mul (A : ValuationSubring K) (hA : A.LiesOverPrime p) {f g : Pt}
   intro h
   let 𝓡 := Coalgebra.Repr.arbitrary Rp h
   rw [convMul_apply_repr f g 𝓡, counit_repr 𝓡, ← Finset.sum_sub_distrib]
-  refine A.valuation.map_sum_lt (by exact one_ne_zero) fun i _ => ?_
+  refine A.valuation.map_sum_lt (one_ne_zero) fun i _ => ?_
   have e1 : f (𝓡.left i) * g (𝓡.right i) -
       algebraMap Rp K (counit (𝓡.left i)) * algebraMap Rp K (counit (𝓡.right i)) =
       (f (𝓡.left i) - algebraMap Rp K (counit (𝓡.left i))) * g (𝓡.right i) +
@@ -133,7 +138,7 @@ theorem conn_inv (A : ValuationSubring K) (hA : A.LiesOverPrime p) {f f' : Pt}
   have h1 : algebraMap Rp K (counit h) = ∑ i ∈ 𝓡.index, f (𝓡.left i) * f' (𝓡.right i) := by
     rw [← convMul_apply_repr f f' 𝓡, hff', AlgHom.convOne_apply]
   rw [apply_repr f' 𝓡, h1, ← Finset.sum_sub_distrib]
-  refine A.valuation.map_sum_lt (by exact one_ne_zero) fun i _ => ?_
+  refine A.valuation.map_sum_lt (one_ne_zero) fun i _ => ?_
   rw [← sub_mul, map_mul, ← Valuation.map_neg, neg_sub]
   exact mul_lt_one_aux (hf _) (val_apply_le_one A hA f' _)
 
@@ -157,7 +162,7 @@ theorem conn_displacement (A : ValuationSubring K) (hA : A.LiesOverPrime p)
   have h1 : algebraMap Rp K (counit h) = ∑ i ∈ 𝓡.index, f (𝓡.left i) * f' (𝓡.right i) := by
     rw [← convMul_apply_repr f f' 𝓡, hff', AlgHom.convOne_apply]
   rw [convMul_apply_repr _ _ 𝓡, h1, ← Finset.sum_sub_distrib]
-  refine A.valuation.map_sum_lt (by exact one_ne_zero) fun i _ => ?_
+  refine A.valuation.map_sum_lt (one_ne_zero) fun i _ => ?_
   rw [translate_apply, ← sub_mul, map_mul]
   exact mul_lt_one_aux
     (A.valuation_sub_lt_one_of_mem_inertiaSubgroupIn hσ (apply_mem A hA f _)).2

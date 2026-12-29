@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
 
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import P2M.Util
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_linCombAdic_zero_right
 
 set_option autoImplicit false

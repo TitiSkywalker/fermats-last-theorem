@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_map_padicInt_eq_of_subst_log_eq_of_functionalEquation
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem coeff_subst_logType
   rw [finsum_eq_sum_of_support_subset φ hsupp,
     Finset.sum_image (fun x _ y _ h => single_pow_injective p h), Finset.sum_product]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => ?_
-  simp only [φ, ι, hF3, hprod, smul_eq_mul]
+  simp only [φ, hF3, hprod, smul_eq_mul]
 
 end LogType
 
@@ -211,7 +217,7 @@ theorem pow_mul_logCoeff_mem (k : ℕ) (i j : Fin d) :
                   (⇑(sigK p d))^[m + 1] (a (k - m) l j) := by
           have h := congrArg (fun M => M i j) (h2 k)
           simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sum_apply,
-            Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, hcoe] at h
+            Matrix.of_apply, Matrix.map_apply, hcoe] at h
           exact h
         have hpush : ∀ (n : ℕ) (y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)),
             (p : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ^ k * (⇑(sigK p d))^[n] y = (⇑(sigK p d))^[n] ((p : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ^ k * y) := by
@@ -392,7 +398,7 @@ theorem p_mul_logCoeff_entry (k : ℕ) (i j : Fin d) :
         = ⇑(sigK p d) := rfl
   have h := congrArg (fun M => M i j) (h2 k)
   simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sum_apply,
-    Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, hcoe, ← RingHom.coe_pow] at h
+    Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, hcoe] at h
   exact h
 
 include h2 in

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mapDomain_filter_apply_le_ord_of_sections
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem penA_mapDomain_filter_apply (r : Place K F → Place k E)
   rw [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.sum, Finsupp.support_filter, Finset.sum_filter,
     Finset.sum_filter]
   refine Finset.sum_congr rfl fun W _ => ?_
-  simp only [Finsupp.single_apply, Finsupp.filter_apply]
+  simp only [Finsupp.single_apply]
   by_cases hS : S W <;> by_cases hr : r W = v <;> simp [hS, hr]
 
 open Classical in
@@ -100,7 +106,7 @@ theorem penA_lsc_sum_le_of_slots (𝒪 : ValuationSubring F) (ρ : 𝒪 →+* E)
     have hn' : Finsupp.mapDomain r (D'.filter S) v = n := by
       have h1 : Finsupp.mapDomain r
           ((Finsupp.single Q (1 : ℤ) : Divisor K F).filter S) v = 1 := by
-        simp [Finsupp.filter_single_of_pos, hSQ, hrQ]
+        simp [hSQ, hrQ]
       rw [hD'def, Finsupp.filter_sub, Finsupp.mapDomain_sub, Finsupp.sub_apply, hn, h1]
       push_cast; ring
     have hih := ih (f * τ) hg hρg0 D' hD' hreg' hn'

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PadicComplex_TateTrace
-import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PadicComplex_TateTrace
+public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_forall_pow_eq_one_of_isTateTrace_of_tmul_eq_mul
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ omit [Fintype ι] [DecidableEq ι] in
 omit [Fintype ι] [DecidableEq ι] in
 @[scoped simp] lemma coord_tmul (a : ℂ_[p]) (l : L) (i : ι) :
     coord p b (a ⊗ₜ[ℚ_[p]] l) i = a * algebraMap ℚ_[p] ℂ_[p] (b.repr l i) := by
-  simp [coord, Algebra.TensorProduct.basis_repr_tmul, Finsupp.mapRange_apply]
+  simp [coord, Finsupp.mapRange_apply]
 
 omit [Fintype ι] [DecidableEq ι] in
 
@@ -188,7 +193,7 @@ private lemma _root_.PadicComplex.IsTateTrace.map_sum_algebraMap_mul
   | empty =>
       simp only [Finset.sum_empty]
       have h0 := hR.apply_coe 0
-      simpa using h0
+      exact h0
   | insert j s hj ih =>
       have hg' : ∀ i ∈ s, g i ∈ PadicComplex.towerClosure p Km :=
         fun i hi => hg i (Finset.mem_insert_of_mem hi)
@@ -350,7 +355,7 @@ lemma apply_eq_one_of_generator {ι : Type*} [Fintype ι] [DecidableEq ι]
           have h1 : |d| * ‖c i₁ - ((k₁ : Ω) : ℂ_[p])‖ ≤ |d| * ε :=
             mul_le_mul_of_nonneg_left hk₁.le (abs_nonneg d)
           have h2 : 0 < ε := lt_of_le_of_lt (norm_nonneg _) hk₁
-          nlinarith
+          linarith
       _ ≤ ‖c i₁‖ := hε
   exact lt_irrefl _ hchain
 
@@ -419,7 +424,7 @@ lemma exists_level_trivial (hx : x ≠ 0)
         rw [hρ]; group
       rw [hτeq, map_mul, h1, h2, one_mul]
     · have := hkill (τ : Γ) hτ hτ'
-      simpa using this
+      exact this
 
 theorem main (hfin : ∀ m, FiniteDimensional ℚ_[p] (Km m)) (hx : x ≠ 0)
     (d : ℝ) (m₀ : ℕ)
@@ -431,7 +436,7 @@ theorem main (hfin : ∀ m, FiniteDimensional ℚ_[p] (Km m)) (hx : x ≠ 0)
   refine ⟨N, hN, fun σ => ?_⟩
   rw [← map_pow]
   apply hM
-  simpa using hpow σ
+  exact hpow σ
 
 end main
 

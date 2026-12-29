@@ -1,22 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_self_collapse_unconditional
-import Theorems.Thm_ModularCurve_exists_hasValue_frobNodePair_of_mem_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_isIntegral_modularLocalizedAtPoint_of_forall_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_SpecializeModuli
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_SupersingularNodes
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_self_collapse_unconditional
+public import Theorems.Thm_ModularCurve_exists_hasValue_frobNodePair_of_mem_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_algebraMap_residueField_charLGeomPlaceOfPoint_surjective
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+public import Theorems.Thm_ModularCurve_isIntegral_modularLocalizedAtPoint_of_forall_ord_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_hasValue_and_hasValue_frobNodePair_of_forall_pole_not_centred
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom
@@ -392,13 +395,13 @@ theorem exists_hasValue_of_presentation (g : LaurentSeries (AlgebraicClosure ℚ
       redKer A.toSubring red (modularRing (1 * q) A.toSubring) (modularRing_le_integralCoeffs (1 * q) A.toSubring) := by
     rw [notMem_redKer_iff, redRes_modularEvalRing]; exact hsK
   have h₁ : g ∈ modularLocalized (1 * q) A.toSubring red :=
-    ⟨modularEvalRing (1 * q) A.toSubring r, modularEvalRing (1 * q) A.toSubring s, hs_notin, by simpa using hgs⟩
+    ⟨modularEvalRing (1 * q) A.toSubring r, modularEvalRing (1 * q) A.toSubring s, hs_notin, hgs⟩
   have hπ : modularRedLocHom (1 * q) A.toSubring red ⟨g, h₁⟩
       = modularEvalRed (1 * q) A.toSubring red r / modularEvalRed (1 * q) A.toSubring red s := by
     rw [eq_div_iff hsK]
     have := redLoc_spec (A := A.toSubring) (red := red) (R := modularRing (1 * q) A.toSubring)
       (hR := modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨g, h₁⟩
-      (r := modularEvalRing (1 * q) A.toSubring r) (s := modularEvalRing (1 * q) A.toSubring s) (by simpa using hgs)
+      (r := modularEvalRing (1 * q) A.toSubring r) (s := modularEvalRing (1 * q) A.toSubring s) (hgs)
     rw [redRes_modularEvalRing, redRes_modularEvalRing] at this
     exact this
   have h₁F := modularRedLocHom_mem_one A.toSubring red ⟨g, h₁⟩

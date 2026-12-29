@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_trdeg_residueField_le_trdeg
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_trdeg_residueField_le_trdeg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_le_trdeg_residueField_comap_of_le_trdeg_residueField
 
 set_option autoImplicit false

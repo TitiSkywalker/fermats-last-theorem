@@ -1,15 +1,19 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residueFst_modularUnit_eq_mul_ord_jqModC_of_not_isAffineGeomPlace
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option Elab.async false
+set_option Elab.async true
 set_option synthInstance.maxHeartbeats 1600000
 open AlgebraicCurve ModularCurve
 open ModularCurve.PlaceSpecialization ModularCurve.PlaceSpecialization.ProlongationTuple
@@ -23,8 +27,7 @@ private theorem desc
           (ModularCurve.dedekindEtaUnit.map (Int.castRingHom k)) *
         (ModularCurve.qExpand k q (HahnSeries.single (1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ k
           (ModularCurve.dedekindEtaUnit.map (Int.castRingHom k))))⁻¹
-        = Polynomial.aeval (ModularCurve.jqModC k) G := by
-  exact ModularCurve.exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP k q
+        = Polynomial.aeval (ModularCurve.jqModC k) G := ModularCurve.exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP k q
 
 section UnitForms
 section AnyRing
@@ -224,7 +227,7 @@ private theorem ord_aeval_eq {x : F} (hx : v.ord x < 0) (hx0 : x ≠ 0) (G : K[X
           (ord_aeval_ge v hx hx0 G.eraseLead hdeg).resolve_left hr
         have hlt : (n : ℤ) * v.ord x < ((n - 1 : ℕ) : ℤ) * v.ord x := by
           have : ((n - 1 : ℕ) : ℤ) = (n : ℤ) - 1 := by omega
-          rw [this]; nlinarith
+          rw [this]; linarith
         rw [hsplit, map_add, ord_add_eq_left v htop0 hr (by rw [htop]; exact lt_of_lt_of_le hlt hge),
           htop]
 end Ultrametric
@@ -269,7 +272,7 @@ private theorem ord_jGeomGen_neg (v : Place k (modularFunctionFieldC k N))
   have hj0 : jGeomGen k N ≠ 0 := by
     intro h0
     have := congrArg (fun x : modularFunctionFieldC k N => (x : LaurentSeries k)) h0
-    simp only [coe_jGeomGen, ZeroMemClass.coe_zero] at this
+    simp only [ZeroMemClass.coe_zero] at this
     exact jqModC_ne_zero_def k this
   have hj : jGeomGen k N ∈ v.toValuationSubring := v.mem_toValuationSubring_of_ord_nonneg_alt hj0 hnot
   apply hv

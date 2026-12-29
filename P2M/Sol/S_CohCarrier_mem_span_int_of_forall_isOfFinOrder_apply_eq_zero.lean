@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_mem_span_int_of_forall_isOfFinOrder_apply_eq_zero
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ omit [AddCommGroup A] in
 
 omit [AddCommGroup A] in
 theorem tr_one (F : Ω → A) : tr (1 : G) F = F := by
-  funext x; simp [tr]
+  funext x; simp
 
 omit [AddCommGroup A] in
 theorem tr_mul (g h : G) (F : Ω → A) : tr (g * h) F = tr g (tr h F) := by
@@ -297,7 +302,7 @@ theorem totalHom_right (F : ι → Ω → A) (g : Monoid.CoprodI M) : (totalHom 
     apply Monoid.CoprodI.ext_hom
     intro i
     ext m
-    simp [totalHom, genHom, SemidirectProduct.rightHom]
+    simp [totalHom, genHom]
   exact DFunLike.congr_fun h g
 
 def liftCrossed (F : ι → Ω → A) : Monoid.CoprodI M → Ω → A :=
@@ -386,7 +391,7 @@ open Matrix.SpecialLinearGroup ModularGroup
 theorem eq_one_or_eq_neg_one_of_mem_center {z : SL(2, ℤ)} (hz : z ∈ Subgroup.center SL(2, ℤ)) :
     z = 1 ∨ z = -1 := by
   obtain ⟨r, hr, hrz⟩ := Matrix.SpecialLinearGroup.mem_center_iff.mp hz
-  have hr2 : r ^ 2 = 1 := by simpa using hr
+  have hr2 : r ^ 2 = 1 := hr
   rcases sq_eq_one_iff.mp hr2 with rfl | rfl
   · left
     apply Subtype.ext

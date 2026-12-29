@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PowerSeries_exists_map_eq_sum_smul_map_of_forall_map_algEquiv_mem
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PowerSeries_exists_map_eq_sum_smul_map_of_forall_map_algEquiv_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem PowerSeries.exists_map_eq_sum_smul_map_of_forall_map_algEquiv_mem
     {E : Type*} [Field E] [CharZero E] (ι : AlgebraicClosure ℚ →+* E)

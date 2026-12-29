@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_measure_setOf_mem_localLevelOne_top_pos_and_lt_top
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_measure_setOf_mem_localLevelOne_top_pos_and_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

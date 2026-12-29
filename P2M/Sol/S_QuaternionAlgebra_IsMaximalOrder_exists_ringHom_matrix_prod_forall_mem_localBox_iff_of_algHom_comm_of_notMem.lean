@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_localBox_iff_forall_rTensor_entryLinearMap_comp_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_localBox_iff_forall_rTensor_entryLinearMap_comp_mem_localBox
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_ringHom_matrix_prod_forall_mem_localBox_iff_of_algHom_comm_of_notMem
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -222,5 +227,4 @@ theorem solution
       (∀ (m : ℍ[ℚ, a, b]) (c' : w.adicCompletion ℚ), (∀ i l : Fin 2, j m i l ∈ O) → c' ∈ w.adicCompletionIntegers ℚ →
         ∀ I J : Fin 2 × Fin 2, jK (m ⊗ₜ[ℚ] c') I J ∈ w.adicCompletionIntegers ℚ) ∧
       (∀ x : ℍ[ℚ, a₁, b₁] ⊗[ℚ] w.adicCompletion ℚ,
-        x ∈ Submodule.localBox R w ↔ ∀ I J : Fin 2 × Fin 2, τK x I J ∈ w.adicCompletionIntegers ℚ) := by
-  exact LocalMatrixFrame.main hH' O hO j τ hτ hτj R hRiff w hrw
+        x ∈ Submodule.localBox R w ↔ ∀ I J : Fin 2 × Fin 2, τK x I J ∈ w.adicCompletionIntegers ℚ) := LocalMatrixFrame.main hH' O hO j τ hτ hτj R hRiff w hrw

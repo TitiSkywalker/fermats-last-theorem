@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_LocalBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isLocalBridge1_apply_eq_zero_iff
 
 set_option autoImplicit false

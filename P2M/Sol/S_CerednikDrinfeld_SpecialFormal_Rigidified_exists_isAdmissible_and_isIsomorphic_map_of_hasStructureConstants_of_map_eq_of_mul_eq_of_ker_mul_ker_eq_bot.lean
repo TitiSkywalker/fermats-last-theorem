@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
 
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
 
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_and_hasStructureConstants_of_mul_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hom_isIso_forall_map_eq_of_hasStructureConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_of_isHomogeneousVBasis
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_map_of_surjective_of_isNilpotent_ker
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_mk_and_act_pow_comp_map_eq_of_map_eq_of_surjective_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_and_hasStructureConstants_of_mul_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hom_isIso_forall_map_eq_of_hasStructureConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_of_isHomogeneousVBasis
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_map_of_surjective_of_isNilpotent_ker
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_id
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_mk_and_act_pow_comp_map_eq_of_map_eq_of_surjective_of_isNilpotent
 
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_span_range_eq
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_span_range_eq
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_and_isIsomorphic_map_of_hasStructureConstants_of_map_eq_of_mul_eq_of_ker_mul_ker_eq_bot
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply
@@ -43,12 +48,12 @@ theorem mem_span_range_id_iff {B : Type} [CommRing B] (f : MvPowerSeries (Fin 2)
   constructor
   · intro h
     have := h 0 (by simp)
-    simpa using this
+    exact this
   · intro h n hn
     have hn0 : n = 0 := by
       ext i; fin_cases i <;> simp <;> omega
     subst hn0
-    simpa using h
+    exact h
 
 theorem span_range_eq_of_comp_eq_id {B : Type} [CommRing B] (u v : Series B)
     (hu0 : ∀ i, constantCoeff (u i) = 0) (hv0 : ∀ i, constantCoeff (v i) = 0)
@@ -97,7 +102,7 @@ theorem hasKernelOfDegree_one_of_comp_eq_id {B : Type} [CommRing B] (u v : Serie
       rw [Series.map_id] at h2
       rw [pow_zero, ← h2]
       exact (Ideal.quotientEquivAlgOfEq κ hI).toLinearEquiv.finrank_eq)
-  simpa using h
+  exact h
 
 theorem hasHeight_of_isIso {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] [IsNoetherianRing B]
     (X Y : FormalODModule p B) (u v : Series B)

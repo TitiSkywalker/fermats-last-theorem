@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_ModularCurve_QAdicPlace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_QAdicPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_liesOverPrime_schemeHomOver_comp_eq_base_closedPoint_eq_of_specializes
 
 set_option autoImplicit false
@@ -115,7 +118,7 @@ theorem solution
     intro r
     apply Subtype.ext
     have h := congrArg (fun f : ↥(GaloisRep.ratLocalizedAt p) →+* AlgebraicClosure ℚ => f r) ((hρ A hA).trans hθ.symm)
-    simpa using h
+    exact h
   refine ⟨A, hA, ⟨g, ?_⟩, hgen, hclosed⟩
   rw [hρθ]
   exact hgc

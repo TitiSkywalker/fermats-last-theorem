@@ -1,14 +1,15 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_SwdAlgebra
-import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
-import Mathlib.NumberTheory.ModularForms.Derivative
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_SwdAlgebra
+public import Theorems.Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_smul_thetaPS_sub_smul_mem_modPMod_add_two
 
 set_option autoImplicit false
@@ -32,9 +33,9 @@ include hper in
 private lemma periodic_D_comp_ofComplex : Periodic ((D f) ∘ ofComplex) 1 := by
   intro z
   rcases le_or_gt z.im 0 with hz | hz
-  · have hz1 : (z + 1).im ≤ 0 := by simp [Complex.add_im, hz]
+  · have hz1 : (z + 1).im ≤ 0 := by simp [hz]
     exact congrArg (D f) (ofComplex_apply_eq_of_im_nonpos hz1 hz)
-  · have hz1 : (0 : ℝ) < (z + 1).im := by simp [Complex.add_im, hz]
+  · have hz1 : (0 : ℝ) < (z + 1).im := by simp [hz]
     show (2 * π * I : ℂ)⁻¹ * deriv (f ∘ ofComplex) ↑(ofComplex (z + 1))
       = (2 * π * I : ℂ)⁻¹ * deriv (f ∘ ofComplex) ↑(ofComplex z)
     rw [ofComplex_apply_of_im_pos hz1, ofComplex_apply_of_im_pos hz,
@@ -196,9 +197,9 @@ private lemma E2_T_periodic (τ : ℍ) : E2 ((1 : ℝ) +ᵥ τ) = E2 τ := by
 private lemma periodic_E2_comp_ofComplex : Periodic (E2 ∘ ofComplex) 1 := by
   intro z
   rcases le_or_gt z.im 0 with hz | hz
-  · have hz1 : (z + 1).im ≤ 0 := by simp [Complex.add_im, hz]
+  · have hz1 : (z + 1).im ≤ 0 := by simp [hz]
     exact congrArg E2 (ofComplex_apply_eq_of_im_nonpos hz1 hz)
-  · have hz1 : (0 : ℝ) < (z + 1).im := by simp [Complex.add_im, hz]
+  · have hz1 : (0 : ℝ) < (z + 1).im := by simp [hz]
     show E2 (ofComplex (z + 1)) = E2 (ofComplex z)
     rw [ofComplex_apply_of_im_pos hz1, ofComplex_apply_of_im_pos hz]
     have heq : (⟨z + 1, hz1⟩ : ℍ) = (1 : ℝ) +ᵥ (⟨z, hz⟩ : ℍ) := by
@@ -220,7 +221,7 @@ private theorem isBoundedAtImInfty_E2 : IsBoundedAtImInfty E2 := by
   refine ⟨1 + 24 * ∑' n : ℕ+, ((n : ℕ) : ℝ) ^ 2 * r₀ ^ (n : ℕ), 1 / 2, fun z hz => ?_⟩
 
   have hq : ‖cexp (2 * Real.pi * I * (z : ℂ))‖ ≤ r₀ := by
-    have h := Function.Periodic.norm_qParam_le_of_one_half_le_im (ξ := (z : ℂ)) (by simpa using hz)
+    have h := Function.Periodic.norm_qParam_le_of_one_half_le_im (ξ := (z : ℂ)) (hz)
     simpa [Function.Periodic.qParam] using h
 
   have hle : ∀ n : ℕ+, ‖(σ 1 n : ℂ) * cexp (2 * Real.pi * I * (z : ℂ)) ^ (n : ℕ)‖ ≤
@@ -280,9 +281,9 @@ private lemma hasSum_E2 (τ : ℍ) :
       (- 24 * ∑' n : ℕ+, (σ 1 n : ℂ) * q ^ (n : ℕ)) := by
     have h0 := hre.mul_left (-24 : ℂ)
     convert h0 using 1 <;> try with_reducible_and_instances rfl
-    funext m; simp only [e2c, smul_eq_mul]; push_cast; ring
+    funext m; simp only [e2c]; push_cast; ring
   have hfull := (hasSum_nat_add_iff (f := fun n : ℕ => ((e2c n : ℤ) : ℂ) • q ^ n) 1).mp htar
-  simp only [Finset.range_one, Finset.sum_singleton, pow_zero, smul_eq_mul, mul_one] at hfull
+  simp only [Finset.range_one, Finset.sum_singleton, pow_zero, mul_one] at hfull
   convert hfull using 1 <;> try with_reducible_and_instances rfl
   all_goals first | (simp only [e2c, Int.cast_one]; ring) | (simp only [e2c, Int.cast_one]) | ring
 
@@ -314,7 +315,7 @@ variable {N' : ℕ} {k : ℤ}
 variable {N' : ℕ} {k : ℤ}
 
 private lemma T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ Gamma0 N := by
-  simp [Gamma0_mem, ModularGroup.coe_T]
+  simp [ModularGroup.coe_T]
 
 private lemma one_mem_strictPeriods_Gamma0 (N : ℕ) :
     (1 : ℝ) ∈ ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
@@ -348,7 +349,7 @@ private theorem exists_form_qCoeff_serreCoeff [NeZero N']
       (12 : ℂ) • D ⇑f - (k : ℂ) • (EisensteinSeries.E2 * ⇑f) := by
     ext z
     simp only [ModularForm.IsGLPos.coe_smul, Pi.smul_apply, hgf, serreDerivative_apply,
-      Pi.sub_apply, Pi.mul_apply, smul_eq_mul]
+      Pi.sub_apply, Pi.mul_apply]
     ring
   have hDf := qExpansion_coeff_normalizedDeriv (periodic_mf f) (ModularFormClass.holo f) (bdd_mf f)
   have hDf_an := analyticAt_cuspFunction_normalizedDeriv (periodic_mf f) (ModularFormClass.holo f) (bdd_mf f)
@@ -415,7 +416,7 @@ private theorem serreN (N' : ℕ) [NeZero N'] (F : Type) [Field F] (k : ℤ) (φ
         PowerSeries.mk fun n => ((serreCoeff k a n : ℤ) : F) := by
       ext n
       simp only [map_sub, map_smul, coeff_thetaPS', PowerSeries.coeff_mul, coeff_qP,
-        PowerSeries.coeff_mk, serreCoeff, smul_eq_mul]
+        PowerSeries.coeff_mk, serreCoeff]
       push_cast
       ring
     rw [hiden]

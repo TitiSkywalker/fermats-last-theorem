@@ -1,16 +1,23 @@
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_SchurMultiplierTrivial
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.NumberTheory.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_A3_EllStem
 
@@ -108,7 +115,7 @@ theorem sq_eq_trace_smul_sub_one (A : SL(2, R)) :
   rw [det_fin_two] at hdet
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two] <;>
+    simp [Matrix.mul_apply, Matrix.trace_fin_two] <;>
     first
     | ring1
     | linear_combination (-1 : R) * hdet
@@ -206,8 +213,7 @@ theorem prime_dvd_card_SL2_ZMod_two_pow_mul_three_pow_impl (a b : ℕ) {ℓ : �
   haveI : NeZero (2 ^ a * 3 ^ b) := ⟨by positivity⟩
   obtain ⟨x, hx⟩ := exists_prime_orderOf_dvd_card' ℓ hdvd
 
-  have hcop : Nat.Coprime (2 ^ a) (3 ^ b) := by
-    exact Nat.Coprime.pow _ _ (by norm_num)
+  have hcop : Nat.Coprime (2 ^ a) (3 ^ b) := Nat.Coprime.pow _ _ (by norm_num)
   set e := slZModMulEquiv hcop
   have h1 : (e x).1 ^ (12 * 2 ^ a) = 1 := pow_twelve_mul_eq_one_SL2_ZMod_prime_pow (Or.inl rfl) a _
   have h2 : (e x).2 ^ (12 * 3 ^ b) = 1 := pow_twelve_mul_eq_one_SL2_ZMod_prime_pow (Or.inr rfl) b _

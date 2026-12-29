@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.Regular.RegularSequence
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
 
 set_option autoImplicit false
@@ -161,7 +167,7 @@ theorem ofList_X_append_C_eq_maximalIdeal [IsLocalRing R] (n : ℕ) {ϖ : R}
   apply le_antisymm
   · rw [Ideal.ofList, Ideal.span_le]
     intro x hx
-    simp only [List.mem_append, List.mem_ofFn, List.mem_singleton, Set.mem_setOf_eq] at hx
+    simp only [List.mem_append, List.mem_ofFn, List.mem_singleton] at hx
     rcases hx with ⟨j, rfl⟩ | rfl
     · rw [SetLike.mem_coe, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_constantCoeff,
         constantCoeff_X]

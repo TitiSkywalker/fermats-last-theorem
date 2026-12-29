@@ -1,10 +1,16 @@
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Etale.Pi
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.AbsoluteGaloisGroup
-import P2M.Util
-import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_comp_eq
+module
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.RingTheory.Etale.Pi
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+public import P2M.Util
+public import P2M.Sol.S_Algebra_Etale_algHom_ext_of_forall_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.Etale.algHom_ext_of_forall_comp_eq
     {K : Type*} [Field K] {Ω : Type*} [Field Ω] [Algebra K Ω] [IsAlgClosed Ω]

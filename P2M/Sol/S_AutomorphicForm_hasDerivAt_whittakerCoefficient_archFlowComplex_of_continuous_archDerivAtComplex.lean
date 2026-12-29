@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2
   have e6 : HasDerivAt (fun s : ℝ => (s : ℂ) * I) I 0 := hasDerivAt_ofReal_mul_const I 0
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrixComplex, archDirMatrixComplex, splitTorusGL2Complex_coe, unipotentGL2_coe,
-      lowerUnipotentGL2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      lowerUnipotentGL2_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact hasDerivAt_const _ _
@@ -87,7 +93,7 @@ theorem archComplexLiftAt_mul_archComplexGLAt {w : InfinitePlace F} (hw : w.IsCo
   rw [archComplexLiftAt_of_det_ne_zero hw h, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem contDiff_of_symm_mul_const_complex (A : Matrix (Fin 2) (Fin 2) ℂ) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 2 → Fin 2 → ℂ => (Matrix.of.symm (Matrix.of e * A) : Fin 2 → Fin 2 → ℂ) := by
@@ -144,7 +150,7 @@ theorem archComplexLiftAt_of_symm_one {w : InfinitePlace F} (hw : w.IsComplex) :
   rw [archComplexLiftAt_of_det_ne_zero hw hdet, ← map_one (archComplexGLAt hw)]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem isArchSmoothAtComplex_differentiableAt_flow {w : InfinitePlace F} {hw : w.IsComplex}
     {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (d : ArchDirComplex) (g : AdelicGL2 (𝓞 F) F) :
@@ -179,13 +185,13 @@ theorem continuous_unipotentGL2 (A : Type*) [CommRing A] [TopologicalSpace A] [I
   rw [Units.continuous_iff]
   constructor
   · have h__af := hmat id continuous_id
-    simp [unipotentGL2_coe] at h__af
+    simp at h__af
     exact h__af
   · have hinv : ∀ x : A, ((unipotentGL2 x : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) = unipotentGL2 (-x) := by
       intro x
       rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
     simp only [hinv]
-    simpa [unipotentGL2_coe] using hmat Neg.neg continuous_neg
+    simpa using hmat Neg.neg continuous_neg
 
 theorem continuous_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2) :
     Continuous fun t : ℝ => (archFlowMatrixComplex d t : Matrix (Fin 2) (Fin 2) ℂ) i j := by
@@ -196,7 +202,7 @@ theorem continuous_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2
   have c5 : Continuous fun s : ℝ => Complex.exp ((s : ℂ) * I) := Complex.continuous_exp.comp c2
   have c6 : Continuous fun s : ℝ => Complex.exp (-((s : ℂ) * I)) := Complex.continuous_exp.comp c2.neg
   cases d <;> fin_cases i <;> fin_cases j <;>
-    simp only [archFlowMatrixComplex, splitTorusGL2Complex_coe, unipotentGL2_coe,
+    simp only [splitTorusGL2Complex_coe, unipotentGL2_coe,
       lowerUnipotentGL2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
@@ -251,7 +257,7 @@ theorem hasDerivAt_flow_of_isArchSmoothAtComplex {w : InfinitePlace F} {hw : w.I
   have h0 : HasDerivAt (fun s : ℝ => φ ((g * archFlowAtComplex hw d t) * archFlowAtComplex hw d s))
       (archDerivAtComplex hw d φ (g * archFlowAtComplex hw d t)) 0 :=
     (isArchSmoothAtComplex_differentiableAt_flow hφ d (g * archFlowAtComplex hw d t)).hasDerivAt
-  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := by simpa using (hasDerivAt_id t).sub_const t
+  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := (hasDerivAt_id t).sub_const t
   have h0' : HasDerivAt (fun s : ℝ => φ ((g * archFlowAtComplex hw d t) * archFlowAtComplex hw d s))
       (archDerivAtComplex hw d φ (g * archFlowAtComplex hw d t)) ((fun s : ℝ => s - t) t) := by
     simp only [sub_self]; exact h0

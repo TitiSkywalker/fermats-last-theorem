@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isAdicComplete
 
 open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry Opposite TopologicalSpace
@@ -26,7 +32,7 @@ lemma mem_map_colon_of_flat {A C : Type*} [CommRing A] [CommRing C] (f : A →+*
 
   have h2 : (f₂.lTensor C) (c ⊗ₜ[A] (1 : A)) = 0 := by
     simp only [LinearMap.lTensor_tmul, f₂, LinearMap.coe_comp, Function.comp_apply,
-      LinearMap.mulLeft_apply, mul_one, Submodule.mkQ_apply]
+      LinearMap.mulLeft_apply, mul_one]
     apply (TensorProduct.tensorQuotEquivQuotSMul C I).injective
     change (tensorQuotEquivQuotSMul C I) (c ⊗ₜ[A] Ideal.Quotient.mk I π) = _
     rw [map_zero, TensorProduct.tensorQuotEquivQuotSMul_tmul_mk,
@@ -45,10 +51,10 @@ lemma mem_map_colon_of_flat {A C : Type*} [CommRing A] [CommRing C] (f : A →+*
     induction w using TensorProduct.induction_on with
     | zero => simp
     | tmul x j =>
-      simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, f₁, Submodule.subtype_apply]
+      simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, Submodule.subtype_apply]
       rw [Algebra.smul_def, mul_comm]
       exact Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ j.2)
-    | add x y hx hy => simpa [map_add] using add_mem hx hy
+    | add x y hx hy => simpa using add_mem hx hy
   rw [hc]
   exact key z
 
@@ -83,7 +89,7 @@ lemma ker_eq_map_and_surjective_of_isPushout {R A B P : CommRingCat} {f : R ⟶ 
       exact Ideal.Quotient.eq_zero_iff_mem.mp this.symm
     · rw [Ideal.map_le_iff_le_comap]
       intro r hr
-      simp only [Ideal.mem_comap, RingHom.mem_ker]
+      simp only [Ideal.mem_comap]
       change (f ≫ inl) r = 0
       rw [H.w]
       change inr (g r) = 0
@@ -232,7 +238,7 @@ lemma LiftsAt.restrict {I : Ideal A} {U V : X.Opens} (i : V ≤ U) {t : Γ(XI p 
   unfold LiftsAt at *
   have := (ι p I).naturality (homOfLE i).op
   have h2 := congrArg (fun φ => φ.hom c) this
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2
+  simp only [RingHom.coe_comp, Function.comp_apply] at h2
   change (ι p I).app V (X.presheaf.map (homOfLE i).op c) = _
   rw [← CommRingCat.comp_apply, this, CommRingCat.comp_apply, h, ← CommRingCat.comp_apply,
     ← Functor.map_comp]
@@ -260,7 +266,7 @@ lemma LiftsAt.alg (I : Ideal A) (U : X.Opens) (a : A) :
     rw [← h3]
     change _ = ((pI p I).appLE ⊤ ((ι p I) ⁻¹ᵁ U) le_top)
       ((Scheme.ΓSpecIso (.of (A ⧸ I))).inv (Ideal.Quotient.mk I a))
-    simp only [Scheme.Hom.appLE, CommRingCat.comp_apply]
+    simp only [CommRingCat.comp_apply]
     rfl
   rw [e1, e2, appLE_congr_hom (f := ι p I ≫ p) (g := pI p I ≫ Spec.map (quot I)) pullback.condition]
 
@@ -807,7 +813,7 @@ theorem bijective_alg_top [IsNoetherianRing A] [IsLocalRing A] [IsAdicComplete �
 lemma bijective_φ_iff (I : Ideal A) :
     Function.Bijective (φ p I) ↔ Function.Bijective ((pI p I).appTop) := by
   unfold φ
-  simp only [RingHom.coe_comp]
+  simp only
   exact Function.Bijective.of_comp_iff _
     (Scheme.ΓSpecIso (.of (A ⧸ I))).symm.commRingCatIsoToRingEquiv.bijective
 

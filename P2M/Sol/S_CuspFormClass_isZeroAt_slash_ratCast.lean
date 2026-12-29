@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspFormClass_isZeroAt_slash_ratCast
 
 namespace ModularForm

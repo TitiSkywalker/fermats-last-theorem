@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -79,10 +85,10 @@ theorem iwasawaShellIndex_eq_zero_iff :
   · intro h
     have h' : WithZero.log (finDetValuation K v g) =
         WithZero.log ((max (finEntryValuation K v g 1 0) (finEntryValuation K v g 1 1)) ^ 2) := by
-      rw [WithZero.log_pow, ← h]; simp [two_mul]
+      rw [WithZero.log_pow, ← h]; simp
     rw [← WithZero.exp_log hD, ← WithZero.exp_log (pow_ne_zero 2 hM), h']
   · intro h
-    rw [h, WithZero.log_pow]; simp [two_mul]
+    rw [h, WithZero.log_pow]; simp
 
 theorem iwasawaShellIndex_eq_zero_iff' :
     iwasawaShellIndex K v g = 0 ↔
@@ -128,7 +134,7 @@ theorem iwasawaShellIndex_centralScalar_mul (u : (AdeleRing (𝓞 K) K)ˣ) :
       max_finEntryValuation_ne_zero v g),
     WithZero.log_mul (pow_ne_zero 2 hvu) ((Valuation.ne_zero_iff _).mpr (det_localMatrix_ne_zero v g)),
     WithZero.log_pow]
-  simp only [nsmul_eq_mul, Nat.cast_ofNat]
+  simp only [nsmul_eq_mul]
   ring
 
 theorem iwasawaShellIndex_unipotentGL2_mul (x : AdeleRing (𝓞 K) K) :

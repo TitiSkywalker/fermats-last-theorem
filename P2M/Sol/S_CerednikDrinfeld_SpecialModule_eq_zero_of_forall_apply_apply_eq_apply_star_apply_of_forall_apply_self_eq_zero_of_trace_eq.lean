@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_add_star_eq_and_mul_add_mul_sub_smul_eq_and_star_sub_eq_of_eq_or_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_add_star_eq_and_mul_add_mul_sub_smul_eq_and_star_sub_eq_of_eq_or_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialModule_eq_zero_of_forall_apply_apply_eq_apply_star_apply_of_forall_apply_self_eq_zero_of_trace_eq
 attribute [-instance] CerednikDrinfeld.CosetGraph.projGraphAction CerednikDrinfeld.CosetGraph.projVertMulAction CerednikDrinfeld.CosetGraph.awayVertMulAction CerednikDrinfeld.CosetGraph.actionKer_normal CerednikDrinfeld.CosetGraph.vertMulAction
 attribute [-simp] QuaternionAlgebra.ClassSet.map_mk QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -90,7 +95,7 @@ theorem swap_coeffs (v₁ v₂ : W) (hspan : ∀ v : W, ∃ s t : k, v = s • v
     ∃ β γ : k, P v₁ = β • v₂ ∧ P v₂ = γ • v₁ := by
   have hc : ∀ v, P (Ω v) = (α + α') • P v - Ω (P v) := fun v => by
     have := congrArg (fun f : W →ₗ[k] W => f v) hPΩ
-    simpa using this
+    exact this
   obtain ⟨s, t, hst⟩ := hspan (P v₁)
   obtain ⟨s', t', hst'⟩ := hspan (P v₂)
   have a1 := hc v₁
@@ -131,12 +136,11 @@ theorem kill (v₁ v₂ : W) (hspan : ∀ v : W, ∃ s t : k, v = s • v₁ + t
   obtain ⟨l₁₂, l₂₂, hL₂⟩ := hspan (L v₂)
   have e1 := hbal v₁ v₂
   have e2 := hbal v₂ v₁
-  simp only [LinearMap.add_apply, LinearMap.comp_apply, hΩ₁, hΩ₂, map_smul, map_add, LinearMap.smul_apply,
+  simp only [LinearMap.add_apply, LinearMap.comp_apply, hΩ₁, hΩ₂, map_add, LinearMap.smul_apply,
     smul_eq_mul, h11, h22] at e1 e2
   rw [hL₁] at e1
   rw [hL₂] at e2
-  simp only [map_add, map_smul, hP₁, hP₂, smul_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
-    h11, h22, h21, mul_zero, add_zero, zero_add, mul_neg] at e1 e2
+  simp only [map_add, map_smul, hP₁, hP₂, smul_smul, LinearMap.add_apply, LinearMap.smul_apply, h11, h22, h21, mul_zero, add_zero, zero_add, mul_neg] at e1 e2
   by_contra hbf
   have h12 : bf v₁ v₂ ≠ 0 := by
     intro h12
@@ -167,12 +171,12 @@ theorem exists_roots (k : Type) [Field k] [IsAlgClosed k] {p : ℕ} [Fact p.Prim
     intro h
     apply hdisc
     apply (ZMod.castHom (dvd_refl p) k).injective
-    simp [map_sub, map_mul, map_pow, map_intCast, map_ofNat, h]
+    simp [map_sub, map_mul, map_intCast, map_ofNat, h]
   obtain ⟨α, hα⟩ := IsAlgClosed.exists_root
     (Polynomial.C (1 : k) * Polynomial.X ^ 2 + Polynomial.C (-(t : k)) * Polynomial.X + Polynomial.C (n : k))
     (by rw [Polynomial.degree_quadratic one_ne_zero]; decide)
   simp only [Polynomial.IsRoot, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow,
-    Polynomial.eval_X, one_mul] at hα
+    Polynomial.eval_X] at hα
   refine ⟨α, (t : k) - α, ?_, by ring, by linear_combination (-1 : k) * hα⟩
   intro h
   apply hdk

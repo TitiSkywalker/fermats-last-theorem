@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_RingTheory_AffineDilatation
-import P2M.Util
-import P2M.Sol.S_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective
+module
+public import Mathlib
+public import Definitions.Def_RingTheory_AffineDilatation
+public import P2M.Util
+public import P2M.Sol.S_AffineDilatation_exists_algHom_surjective_ker_iff_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

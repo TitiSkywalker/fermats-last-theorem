@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_exists_coeff_eval_sum_monomial_eq_zero_of_isUnit_derivative
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_exists_coeff_eval_sum_monomial_eq_zero_of_isUnit_derivative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_coeff_aeval_optionElim_eq_zero_of_isUnit_eval_pderiv
 set_option autoImplicit false
 
@@ -21,7 +26,7 @@ theorem aeval_eq_eval_optionEquivLeft {R : Type*} [CommRing R] {σ τ : Type*} {
   have hΦ : ∀ H', Φ H' = ((optionEquivLeft R τ (rename e.symm H')).map
       (aeval (fun t => g (e (some t))) : MvPolynomial τ R →ₐ[R] S).toRingHom).eval (g (e none)) := by
     intro H'
-    simp only [Φ, ev, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
+    simp only [Φ, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
     rw [Polynomial.eval_map]
     rfl
   rw [← hΦ]
@@ -67,7 +72,7 @@ theorem coeff_zero_aeval {σ : Type*} (c : σ → Polynomial A) (H : MvPolynomia
 theorem coeff_zero_jet {m : ℕ} (w : Fin (m + 1) → A) :
     (∑ r' : Fin (m + 1), Polynomial.monomial (r' : ℕ) (w r')).coeff 0 = w 0 := by
   rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single (0 : Fin (m + 1))]
-  · simp [Polynomial.coeff_monomial]
+  · simp
   · intro r' _ hr'
     rw [Polynomial.coeff_monomial, if_neg]
     exact fun h => hr' (Fin.ext h)
@@ -172,7 +177,7 @@ theorem exists_branch_jets (m : ℕ) (u : A) (w0 : Fin 2 → A) (G : Fin 2 → M
   fin_cases j
   ·
     rw [hcf]
-    simp only [Fin.zero_eta, Fin.isValue]
+    simp only [Fin.zero_eta]
     rw [aeval_congr_of_not_mem_vars (G 0) (some 1) hvars _ c₁ (fun o ho => Function.update_of_ne ho _ _)]
     exact hwa r
   · rw [hcf]

@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_exists_polygonWord
 
 open AlgebraicCurve
@@ -125,7 +130,7 @@ private lemma cyc_splice {P P' : α → α → Prop} {a b : α} {l₁ l₂ : Lis
   | cons d l =>
     have hx' : x ∈ (d :: l).getLast? := by
       rw [List.getLast?_eq_some_getLast (List.cons_ne_nil d l)] at hx ⊢
-      simpa using hx
+      exact hx
     have hxb : P x b := hlast₂ x hx'
     cases l₁ with
     | nil =>
@@ -414,7 +419,7 @@ private lemma corner_arc (hvert : Function.Injective 𝒟.vert) (C : 𝒟.ιC)
         simp only [Fin.val_succ, Fin.val_last]; omega)
       rw [h0, hl, (𝒟.cell C).R.hφ0, (𝒟.cell C).R.hφN,
         show (2 * π : ℝ) = 0 + 2 * π from by ring, cell_bdry_periodic]
-  simp only [eV, sV]
+  simp only [sV]
   rw [← h1, ← h2, hb]
 
 private def crossAt (G : Finset 𝒟.ιE) (v : 𝒟.ιV) (D D' : 𝒟.ιC) : Prop :=
@@ -653,7 +658,7 @@ private lemma state_final (hvert : Function.Injective 𝒟.vert) {𝒯s : Finset
       State 𝒟 𝒯s 𝒞 G ws → 𝒞.card + n = Fintype.card 𝒟.ιC →
       ∃ (G : Finset 𝒟.ιE) (ws : List (𝒟.ιE × Bool)), State 𝒟 𝒯s Finset.univ G ws
   | 0, 𝒞, G, ws, hS, hn => by
-    have h𝒞 : 𝒞 = Finset.univ := Finset.eq_univ_of_card 𝒞 (by simpa using hn)
+    have h𝒞 : 𝒞 = Finset.univ := Finset.eq_univ_of_card 𝒞 (hn)
     exact ⟨G, ws, h𝒞 ▸ hS⟩
   | n + 1, 𝒞, G, ws, hS, hn => by
     have h𝒞 : 𝒞 ≠ Finset.univ := by
@@ -751,7 +756,7 @@ private lemma w3_of_w1 {𝒯s : Finset 𝒟.ιE} {m : ℕ} [NeZero m]
         exact hkd
   have hinj : Set.InjOn (fun k : ℕ => αe + (k : ZMod m)) ↑(Finset.Ico 1 d) := by
     intro k hk k' hk' hkk'
-    simp only [Finset.coe_Ico, Set.mem_Ico] at hk hk'
+    simp only [Finset.coe_Ico] at hk hk'
     have h := add_left_cancel hkk'
     have := congrArg ZMod.val h
     rwa [ZMod.val_cast_of_lt (hk.2.trans hd_lt), ZMod.val_cast_of_lt (hk'.2.trans hd_lt)] at this

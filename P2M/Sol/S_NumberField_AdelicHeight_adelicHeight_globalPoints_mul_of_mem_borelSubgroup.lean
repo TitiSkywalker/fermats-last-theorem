@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
 

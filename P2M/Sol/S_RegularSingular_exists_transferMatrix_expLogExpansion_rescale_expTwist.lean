@@ -1,13 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_exists_transferMatrix_expLogExpansion_rescale_expTwist
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ private theorem rpow_mul_abs_log_pow_le (δ : ℝ) (hδ : 0 < δ) (j : ℕ) (y :
         ring
     _ ≤ 1 * (1 / ε) ^ j := by
         gcongr
-        · exact (Real.rpow_le_one hy0.le hy1 (by rw [hε]; field_simp; nlinarith [hδ])).trans le_rfl
+        · exact (Real.rpow_le_one hy0.le hy1 (by rw [hε]; field_simp; linarith [hδ])).trans le_rfl
     _ = ((j + 1) / δ) ^ j := by rw [one_mul, hε, one_div_div]
 
 private theorem mul_abs_log_pow_le (j : ℕ) (y : ℝ) (hy : y ∈ Set.Ioc (0 : ℝ) 1) :
@@ -606,7 +612,7 @@ theorem solution
           (((m : ℕ).choose (k : ℕ) : ℕ) : ℂ)
       else 0) with hL
   refine ⟨L, fun i k i₀ m => ?_, ?_⟩
-  · simp only [hL, hΛc]
+  · simp only [hL]
     exact transferEntry_bound e lam₀ hlam₀ hlam₀1 aB Kd Ω' hΩ' κ₀ a' hκ₀ ha' lam hlam hlam_ge hlam_le i k i₀ m
   intro Bc' C₁' W₀ hBc'0 hC₁'0 hW₀0 G F c hcb hG hGW hW
   set LAM : ℝ := ∑ i : Fin n, (lam₀ ^ (e i).re + lam₀ ^ (-(e i).re)) with hLAM

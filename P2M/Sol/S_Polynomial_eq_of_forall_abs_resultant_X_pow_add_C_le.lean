@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_eq_of_forall_sum_roots_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_eq_of_forall_abs_resultant_X_pow_add_C_le
 
 set_option autoImplicit false
@@ -82,7 +87,7 @@ theorem map_A_eq_B (P : ℚ[X]) (hP : P.Monic) (n : ℕ) : (A P n).map ι = B P 
   · exact Set.infinite_range_of_injective (algebraMap ℚ ℂ).injective
 
 theorem esymm_one {R : Type*} [CommSemiring R] (s : Multiset R) : s.esymm 1 = s.sum := by
-  simp [Multiset.esymm, Multiset.powersetCard_one, Multiset.map_map]
+  simp [Multiset.esymm, Multiset.powersetCard_one]
 
 noncomputable def psum (P : ℚ[X]) (n : ℕ) : ℂ := ((P.map ι).roots.map (fun z => z ^ n)).sum
 

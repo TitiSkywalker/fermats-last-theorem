@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_iso_forall_app_eq_of_toProj_eq
 
 set_option autoImplicit false
@@ -150,7 +155,7 @@ theorem app_map {P Q : X.Modules} (φ : P ⟶ Q) {V V' : X.Opens} (hle : V' ≤ 
     Q.presheaf.map (homOfLE hle).op (φ.app V x) = φ.app V' (P.presheaf.map (homOfLE hle).op x) := by
   have := φ.mapPresheaf.naturality (homOfLE hle).op
   have e := congrArg (fun f => f x) this
-  simpa using e.symm
+  exact e.symm
 
 end TwoPresSol
 

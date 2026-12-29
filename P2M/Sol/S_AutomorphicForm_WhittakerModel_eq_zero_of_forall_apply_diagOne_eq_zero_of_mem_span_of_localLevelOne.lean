@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_apply_diagOne_eq_zero_of_irreducible_of_admissible
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_apply_diagOne_eq_zero_of_irreducible_of_admissible
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_eq_zero_of_forall_apply_diagOne_eq_zero_of_mem_span_of_localLevelOne
 
 set_option autoImplicit false
@@ -105,7 +108,7 @@ theorem solution
       rw [mul_assoc, hu, hw₂law, NumberField.StandardAddChar.psiLocal_rat_eq_psiV]
     | zero => intro x g; simp
     | add w w' _ _ hw hw' => intro x g; simp only [Pi.add_apply, hw, hw']; ring
-    | smul a w _ hw => intro x g; simp only [Pi.smul_apply, hw, smul_eq_mul]; ring
+    | smul a w _ hw => intro x g; simp only [Pi.smul_apply, hw]; ring
 
   have hirr : ∀ T : Submodule ℂ (GL (Fin 2) (p.adicCompletion ℚ) → ℂ), T ≤ S →
       (∀ W ∈ T, ∀ k : GL (Fin 2) (p.adicCompletion ℚ), (fun g => W (g * k)) ∈ T) → T = ⊥ ∨ T = S := by

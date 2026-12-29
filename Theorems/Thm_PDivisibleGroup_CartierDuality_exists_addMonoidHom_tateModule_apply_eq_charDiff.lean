@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CharacterDifferential
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CharacterDifferential
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_CartierDuality_exists_addMonoidHom_tateModule_apply_eq_charDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

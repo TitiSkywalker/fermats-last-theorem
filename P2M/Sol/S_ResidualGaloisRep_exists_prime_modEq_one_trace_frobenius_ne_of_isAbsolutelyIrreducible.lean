@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import Theorems.Thm_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
-import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
+public import Theorems.Thm_MonoidHom_exists_galoisCharacter_apply_complexConjugation_eq_apply_frobenius_eq_natCast_mul
+public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_prime_modEq_one_trace_frobenius_ne_of_isAbsolutelyIrreducible
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -45,7 +50,7 @@ theorem pair_eq_of_add_eq_add (h2 : (2 : K) ≠ 0) (a b c d : N →* K)
 
   have hwa := hw a ha
   have hwb := hw b hb
-  simp only [w, if_pos rfl] at hwa hwb
+  simp only [w] at hwa hwb
   by_cases hca : c = a
   · subst hca
     left
@@ -54,9 +59,9 @@ theorem pair_eq_of_add_eq_add (h2 : (2 : K) ≠ 0) (a b c d : N →* K)
     have hdb : ¬ d = b := fun h' => hbd h'.symm
     by_cases hab : c = b
     · subst hab
-      simp only [if_pos rfl, if_neg hdb] at hwb
+      simp only [if_neg hdb] at hwb
       norm_num at hwb
-    · simp only [if_neg hab, if_neg hdb] at hwb
+    · simp only [if_neg hdb] at hwb
       norm_num at hwb
   · by_cases hda : d = a
     · subst hda
@@ -66,9 +71,9 @@ theorem pair_eq_of_add_eq_add (h2 : (2 : K) ≠ 0) (a b c d : N →* K)
       have hcb : ¬ c = b := fun h' => hbc h'.symm
       by_cases hab : d = b
       · subst hab
-        simp only [if_pos rfl, if_neg hcb] at hwb
+        simp only [if_neg hcb] at hwb
         norm_num at hwb
-      · simp only [if_neg hab, if_neg hcb] at hwb
+      · simp only [if_neg hcb] at hwb
         norm_num at hwb
     · exfalso
       simp only [if_neg hca, if_neg hda] at hwa
@@ -355,8 +360,7 @@ theorem false_of_trace_eq_one_add (h2 : (2 : K) ≠ 0)
       have hfix : ∀ (m : ↥N) (y : V), ρ (m : G) (f y) = f y := by
         intro m y
         have := congrArg (fun h : Module.End K V => h y) (hz m n₀)
-        simp only [Module.End.mul_apply, LinearMap.zero_apply, LinearMap.sub_apply,
-          Module.End.one_apply] at this
+        simp only [Module.End.mul_apply, LinearMap.zero_apply, Module.End.one_apply] at this
         exact sub_eq_zero.mp this
       obtain ⟨y, hy⟩ : ∃ y, f y ≠ 0 := by
         by_contra h

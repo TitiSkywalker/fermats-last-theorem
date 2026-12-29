@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolution
-import P2M.Util
-import P2M.Sol.S_MvPolynomial_CrossingQuotient_one_sub_algebraMap_mul_U_mem_nonZeroDivisors_and_V
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolution
+public import P2M.Util
+public import P2M.Sol.S_MvPolynomial_CrossingQuotient_one_sub_algebraMap_mul_U_mem_nonZeroDivisors_and_V
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_MvFormalGroup_Deformation
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_MvFormalGroup_Deformation
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_liftsCoordinates_of_isIso
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem isAdicComplete_of_pow_eq_bot (J : Ideal C) {M : ℕ} (hM : J ^ M = ⊥) 
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx M
     rw [hM] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f M, fun m => by
     by_cases hm : m ≤ M
     · exact hf hm

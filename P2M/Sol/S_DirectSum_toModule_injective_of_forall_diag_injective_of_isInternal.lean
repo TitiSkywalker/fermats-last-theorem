@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DirectSum_toModule_injective_of_forall_diag_injective_of_isInternal
 
 set_option autoImplicit false

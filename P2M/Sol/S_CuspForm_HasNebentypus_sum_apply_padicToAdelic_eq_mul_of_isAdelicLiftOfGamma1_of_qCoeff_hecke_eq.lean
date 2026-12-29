@@ -1,14 +1,17 @@
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_HeckeCosets_sum_apply_eq_slash
-import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
-import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
-import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Theorems.Thm_HeckeCosets_sum_apply_eq_slash
+public import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
+public import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
+public import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HasNebentypus_sum_apply_padicToAdelic_eq_mul_of_isAdelicLiftOfGamma1_of_qCoeff_hecke_eq
 
 set_option autoImplicit false
@@ -33,7 +36,7 @@ private theorem repZ_last : repZ p (Fin.last p) = !![(p : ℤ_[p]), 0; 0, 1] := 
 
 private theorem det_repZ (i : Fin (p + 1)) : (repZ p i).det = (p : ℤ_[p]) := by
   unfold repZ
-  split_ifs <;> simp [Matrix.det_fin_two_of]
+  split_ifs <;> simp
 
 private theorem exists_repZ_eq (m : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : ‖m.det‖ = (p : ℝ)⁻¹) :
     ∃ (i : Fin (p + 1)) (k : GL (Fin 2) ℤ_[p]), (k : Matrix (Fin 2) (Fin 2) ℤ_[p]) * repZ p i = m := by
@@ -123,13 +126,13 @@ private theorem exists_repZ_eq (m : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : ‖m
       have e2 : (p : ℤ_[p]) * y₂ = d - c * (j : ℤ_[p]) := hy₂.symm
       linear_combination a * e2 - c * e1)
     refine ⟨⟨j, by omega⟩, u, ?_⟩
-    rw [hu, repZ_of_lt p (by simpa using hjp), hm]
+    rw [hu, repZ_of_lt p (hjp), hm]
     ext i l
     fin_cases i <;> fin_cases l
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]; linear_combination -hy₁
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]
-    · simp [Matrix.mul_apply, Fin.sum_univ_two]; linear_combination -hy₂
+    · simp [Matrix.mul_apply]
+    · simp [Matrix.mul_apply]; linear_combination -hy₁
+    · simp [Matrix.mul_apply]
+    · simp [Matrix.mul_apply]; linear_combination -hy₂
   ·
     rw [not_or] at hprim
     have ha1 : ‖a‖ < 1 := lt_of_le_of_ne (PadicInt.norm_le_one a) hprim.1
@@ -141,7 +144,7 @@ private theorem exists_repZ_eq (m : Matrix (Fin 2) (Fin 2) ℤ_[p]) (hdet : ‖m
     refine ⟨Fin.last p, u, ?_⟩
     rw [hu, repZ_last, hm]
     ext i l
-    fin_cases i <;> fin_cases l <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha', hc', mul_comm]
+    fin_cases i <;> fin_cases l <;> simp [Matrix.mul_apply, ha', hc', mul_comm]
 
 private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ_[p])
     (h : (k : Matrix (Fin 2) (Fin 2) ℤ_[p]) * repZ p i = repZ p j) : i = j := by
@@ -154,7 +157,7 @@ private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ
     rw [repZ_of_lt p hi, repZ_of_lt p hj] at h
     have h00 := congr_fun (congr_fun h 0) 0
     have h01 := congr_fun (congr_fun h 0) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+    simp [Matrix.mul_apply] at h00 h01
 
     rw [h00, one_mul] at h01
     have hdvd : ‖((j : ℕ) : ℤ_[p]) - ((i : ℕ) : ℤ_[p])‖ < 1 := by
@@ -164,7 +167,7 @@ private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ
         _ < 1 := by rw [one_mul]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.out.one_lt)
     have hz : ((j : ℕ) : ℤ) - ((i : ℕ) : ℤ) = 0 := by
       have hd : (p : ℤ) ∣ ((j : ℕ) : ℤ) - ((i : ℕ) : ℤ) :=
-        (PadicInt.norm_int_lt_one_iff_dvd _).mp (by push_cast; simpa using hdvd)
+        (PadicInt.norm_int_lt_one_iff_dvd _).mp (by push_cast; exact hdvd)
       exact Int.eq_zero_of_abs_lt_dvd hd (by rw [abs_sub_lt_iff]; omega)
     exact Fin.ext (by omega)
   ·
@@ -173,7 +176,7 @@ private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ
     have h00 := congr_fun (congr_fun h 0) 0
     have h10 := congr_fun (congr_fun h 1) 0
     have h11 := congr_fun (congr_fun h 1) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h10 h11
+    simp [Matrix.mul_apply] at h00 h10 h11
 
     rw [h10, zero_mul, zero_add] at h11
     exact hpn (IsUnit.of_mul_eq_one (K 1 1) (by rw [mul_comm]; exact h11))
@@ -181,7 +184,7 @@ private theorem repZ_injective_mod_units {i j : Fin (p + 1)} (k : GL (Fin 2) ℤ
     exfalso
     rw [Fin.eq_last_of_not_lt hi, repZ_last, repZ_of_lt p hj] at h
     have h00 := congr_fun (congr_fun h 0) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00
+    simp [Matrix.mul_apply] at h00
 
     exact hpn (IsUnit.of_mul_eq_one (K 0 0) (by rw [mul_comm]; exact h00))
   · rw [Fin.eq_last_of_not_lt hi, Fin.eq_last_of_not_lt hj]
@@ -263,7 +266,7 @@ private theorem mapMatrix_injective {A B : Type*} [Semiring A] [Semiring B] {f :
     (hf : Function.Injective f) :
     Function.Injective ((RingHom.mapMatrix f : Matrix (Fin 2) (Fin 2) A →+* _)) := fun M N h => by
   ext i j
-  exact hf (by simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using congrFun (congrFun h i) j)
+  exact hf (by simpa [Matrix.map_apply] using congrFun (congrFun h i) j)
 
 private theorem exists_glMap_eq {R : Type*} [CommRing R] {K : Type*} [CommRing K]
     (f : R →+* K) (hf : Function.Injective f) (x : GL (Fin 2) K)
@@ -340,7 +343,7 @@ private theorem coe_ι (k : GL (Fin 2) ℤ_[p]) :
     ((ι p k : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])
       = (k : Matrix (Fin 2) (Fin 2) ℤ_[p]).map (algebraMap ℤ_[p] ℚ_[p]) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.map_apply]
+  simp
 
 private noncomputable def ρQ (i : Fin (p + 1)) : GL (Fin 2) ℚ_[p] :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero ((repZ p i).map (algebraMap ℤ_[p] ℚ_[p])) (by
@@ -390,7 +393,7 @@ private theorem exists_perm_mul_ρA_inv {N : ℕ} (hN : N ≠ 0) (hpN : ¬ p ∣
     rw [map_inv] at hk
 
     have := congrArg (fun x : GL (Fin 2) ℚ_[p] => x⁻¹) hk
-    simp only [mul_inv_rev, inv_inv] at this
+    simp only [mul_inv_rev] at this
     exact this
   refine ⟨(padicToFinAdelic p (ι p k))⁻¹ * w, mul_mem (inv_mem (padicToFinAdelic_ι_mem p hN hpN k)) hw_mem, ?_⟩
 

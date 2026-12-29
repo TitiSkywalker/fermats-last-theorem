@@ -1,27 +1,29 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_ModularCurve_QAdicPlace
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_QAdicPlace
 
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_ModularCurve_exists_coeffMap_diffQExpBar_eq_qExpansion
-import Theorems.Thm_ModularCurve_mem_regularDifferentialsBar_of_coeffMap_diffQExpBar_eq_qExpansion
-import Theorems.Thm_ModularCurve_exists_ringHom_cover_modularFunctionFieldBar_of_ratCurveModel_of_neZero
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_AlgebraicGeometry_not_isAffine_of_isProper_of_smoothOfRelativeDimension_one
-import Theorems.Thm_ModularCurve_mem_span_range_res_of_mem_regularDifferentialsBar_of_chartMap_of_neZero
-import P2M.Util
+public import Theorems.Thm_ModularCurve_exists_coeffMap_diffQExpBar_eq_qExpansion
+public import Theorems.Thm_ModularCurve_mem_regularDifferentialsBar_of_coeffMap_diffQExpBar_eq_qExpansion
+public import Theorems.Thm_ModularCurve_exists_ringHom_cover_modularFunctionFieldBar_of_ratCurveModel_of_neZero
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_AlgebraicGeometry_not_isAffine_of_isProper_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_ModularCurve_mem_span_range_res_of_mem_regularDifferentialsBar_of_chartMap_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_pow_smul_kaehlerH0_coeffMap_diffQExpBar_eq_qExpansion_of_mem_intLattice_of_ratCurveModel_of_cuspSection_compat_of_neZero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.ProjectiveLine.map_mk AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply
@@ -51,7 +53,7 @@ theorem exists_eq_coeffEmb_of_forall_coeff (L : Type*) [Field L] [Algebra ℚ L]
 theorem qEuler_coeffEmb (L : Type*) [Field L] [Algebra ℚ L] (x : LaurentSeries ℚ) :
     qEuler L (coeffEmb L x) = coeffEmb L (qEuler ℚ x) := by
   ext k
-  simp [qEuler_coeff, coeffEmb_coeff, map_mul]
+  simp [coeffEmb_coeff, map_mul]
 
 theorem exists_diffQExpBar_mapOfRingHom_eq_coeffEmb (N : ℕ) [NeZero N] {R A : Type*} [CommRing R] [CommRing A]
     [Algebra R A] (τ : R →+* AlgebraicClosure ℚ) (ι : A →+* ↥(modularFunctionFieldBar N))
@@ -114,7 +116,7 @@ theorem mem_span_of_coeffEmb_mem_span_image (L : Type*) [Field L] [Algebra ℚ L
   rw [← hlw, Finsupp.linearCombination_apply, Finsupp.sum]
   refine Submodule.sum_mem _ (fun x hx => Submodule.smul_mem _ _ ?_)
   have hxV : x ∈ Submodule.span ℚ (Set.range v) := by
-    rw [hspanv]; exact Submodule.subset_span (by simpa using hx)
+    rw [hspanv]; exact Submodule.subset_span (hx)
 
   have key : ∀ y ∈ Submodule.span ℚ (Set.range v),
       coeffEmb L y ∈ Submodule.span L (Set.range fun j => coeffEmb L (v j)) := by
@@ -352,7 +354,7 @@ theorem solution
     rw [hr ω hω, map_mul, map_pow, map_natCast]
   have hcoeffQ : ∀ (q : ℚ) (x : LaurentSeries ℚ),
       algebraMap ℚ (AlgebraicClosure ℚ) q • coeffEmb (AlgebraicClosure ℚ) x = coeffEmb (AlgebraicClosure ℚ) (q • x) := by
-    intro q x; ext k; simp [coeffEmb_coeff, map_mul]
+    intro q x; ext k; simp [coeffEmb_coeff]
   have key : diffQExpBar N (res (∑ ω ∈ μ.support, r ω • ω)) = ((p : AlgebraicClosure ℚ) ^ m) • diffQExpBar N η := by
     rw [map_sum, map_sum]
     simp_rw [hres_smul, hsmulQ, hg]
@@ -363,5 +365,5 @@ theorem solution
 
   have hcoeffMap_smul : ∀ (a : AlgebraicClosure ℚ) (y : LaurentSeries (AlgebraicClosure ℚ)),
       coeffMap ι₀ (a • y) = ι₀ a • coeffMap ι₀ y := by
-    intro a y; ext k; simp [coeffMap_coeff]
+    intro a y; ext k; simp
   rw [key, hcoeffMap_smul, hη, map_pow, map_natCast]

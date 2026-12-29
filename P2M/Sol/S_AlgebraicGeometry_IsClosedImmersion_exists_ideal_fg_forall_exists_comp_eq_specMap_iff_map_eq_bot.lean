@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_fg_forall_exists_comp_eq_specMap_iff_map_eq_bot
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem solution
   have hfp : (Ideal.Quotient.mk I).FinitePresentation := by
     have := (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)
       (φ := CommRingCat.ofHom (Ideal.Quotient.mk I))).mp hlfp
-    simpa using this
+    exact this
   haveI : Algebra.FinitePresentation S (S ⧸ I) := by
     rw [← RingHom.finitePresentation_algebraMap, Ideal.Quotient.algebraMap_eq]; exact hfp
   have hFG : I.FG := by
@@ -40,7 +46,7 @@ theorem solution
     intro a ha
     have : φ a = ψ.hom (Ideal.Quotient.mk I a) := by
       have := congrArg (fun k => (CommRingCat.Hom.hom k) a) hc'
-      simpa using this.symm
+      exact this.symm
     rw [RingHom.mem_ker, this, Ideal.Quotient.eq_zero_iff_mem.mpr ha, map_zero]
   · intro hle
     refine ⟨Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I φ fun a ha => hle ha)) ≫ e.inv, ?_⟩

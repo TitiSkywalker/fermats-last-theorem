@@ -1,28 +1,32 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_mem_mul_of_inv_mul_globalPoints_mul_sigmaAdelicAct_centralScalar_mul_mem_of_diagonal
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_AutomorphicForm_integral_mul_apply_inv_mul_mul_sigmaAdelicAct_centralScalar_mul_eq_of_inv_mul_mul_sigmaAdelicAct_eq_mul_centralScalar
-import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_mem_mul_of_inv_mul_globalPoints_mul_sigmaAdelicAct_centralScalar_mul_mem_of_diagonal
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_integral_mul_apply_inv_mul_mul_sigmaAdelicAct_centralScalar_mul_eq_of_inv_mul_mul_sigmaAdelicAct_eq_mul_centralScalar
+public import Theorems.Thm_AutomorphicForm_isInducedSection_adelicHeight_cpow
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_twistedOrbital_and_weighted_and_exists_height_mul_le_of_diagonal_of_norm_ne_one
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.sClassAct_mk M4aHerbrand.SIdeleClassGroup.ofLE_mk M4aHerbrand.repHomOfMulEquivariant_hom_apply M4aHerbrand.coe_finPart_apply M4aHerbrand.SIdeleClassGroup.ofLE_toSIdeleClass M4aHerbrand.IdeleGaloisDescent.sClassAct_toSIdeleClass M4aHerbrand.coe_infPart_apply M4aHerbrand.toSIdeleClass_mk M4aHerbrand.IdeleGaloisDescent.classAct_mk GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply NumberField.SIdele.fibre_inr NumberField.SIdele.toFinite_hom_apply NumberField.SIdele.fibre_inl NumberField.SIdele.toArch_hom_apply NumberField.SUnits.coe_unitOfValuedEqOne NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl NumberField.SUnits.val_zsmul NumberField.SUnits.val_add Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -53,8 +57,7 @@ theorem adelicHeight_borel_mul {b : AdelicGL2 (𝓞 L) L} (hb : b ∈ adelicBore
   have hexp : (1 / 2 : ℂ) + 1 / 2 = 1 := by norm_num
   rw [etaFst_apply, etaSnd_apply] at h
   simp only [MonoidHom.one_apply, one_mul, cpowChar_apply_val,
-    MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, Function.comp_apply,
-    RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, NNReal.coe_toRealHom] at h
+    MonoidHom.coe_toHomUnits, MonoidHom.coe_comp, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, NNReal.coe_toRealHom] at h
   rw [hexp, Complex.cpow_one, Complex.cpow_one, Complex.cpow_one, Complex.cpow_neg_one] at h
   have h' : adelicHeight L (b * g)
       = ((distribHaarChar (AdeleRing (𝓞 L) L)
@@ -184,19 +187,19 @@ theorem continuous_centralScalar : Continuous (centralScalar (𝓞 L) L : (Adele
       Continuous fun z : (AdeleRing (𝓞 L) L)ˣ =>
         (!![(z : AdeleRing (𝓞 L) L), 0; 0, (z : AdeleRing (𝓞 L) L)] : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))).congr
       fun z => (centralScalar_val z).symm
-    · simpa using Units.continuous_val
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using Units.continuous_val
+    · exact Units.continuous_val
+    · exact continuous_const
+    · exact continuous_const
+    · exact Units.continuous_val
   · refine (continuous_matrix_two ?_ ?_ ?_ ?_ :
       Continuous fun z : (AdeleRing (𝓞 L) L)ˣ =>
         (!![((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L), 0; 0, ((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L)] :
           Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))).congr
       fun z => ?_
-    · simpa using Units.continuous_coe_inv
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using Units.continuous_coe_inv
+    · exact Units.continuous_coe_inv
+    · exact continuous_const
+    · exact continuous_const
+    · exact Units.continuous_coe_inv
     · show _ = (((centralScalar (𝓞 L) L z)⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))
       rw [← map_inv, centralScalar_val]
 
@@ -324,7 +327,7 @@ theorem orb_mul_of_diag_of_mem_center (h : AdelicGL2 (𝓞 L) L)
     apply Units.ext
     have hval := congrArg (fun M : AdelicGL2 (𝓞 L) L => (M : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 1) e1
     rw [hsh, sigmaAdelicAct_apply, val_mul_apply, centralScalar_val] at hval
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', zero_mul, zero_add] at hval
     rw [Units.val_mul]
     exact hval.symm

@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_NumberField_AdelicVolume
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_ideleNorm_archIdele
 attribute [-instance] instCountableOfNumberField_definitions
 

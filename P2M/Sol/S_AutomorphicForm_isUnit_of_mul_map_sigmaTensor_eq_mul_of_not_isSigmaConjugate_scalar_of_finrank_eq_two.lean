@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ theorem conj_scalar (u : (L ⊗[K] A)ˣ) (g : GL (Fin 2) (L ⊗[K] A)) :
 
 theorem normString_two (h2 : Module.finrank K L = 2) (δ : GL (Fin 2) (L ⊗[K] A)) :
     AutomorphicForm.normString K L A σ δ = δ * AutomorphicForm.sigmaGL K L A σ δ := by
-  simp [AutomorphicForm.normString, h2, List.range_succ]
+  simp [AutomorphicForm.normString, h2]
 
 end Twist
 
@@ -189,7 +195,7 @@ theorem fixedSub_inf_map_eq_bot (ε : GL (Fin 2) (L ⊗[K] A)) (η : (L ⊗[K] A
     nth_rewrite 1 [← hxV']
     exact neg_add_cancel _
   have := congrArg (fun y => (2 : A)⁻¹ • y) h2
-  simpa [smul_smul, inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
+  simpa [inv_mul_cancel₀ (two_ne_zero : (2 : A) ≠ 0)] using this
 
 theorem finrank_fixedSub_le (h2 : Module.finrank K L = 2) (ε : GL (Fin 2) (L ⊗[K] A))
     (η : (L ⊗[K] A)ˣ) (hη : AutomorphicForm.sigmaTensor K L A σ η = -η) :
@@ -277,7 +283,7 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
   set x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) := Matrix.of fun i j => v j i with hx
   have hxmul : ∀ c : Fin 2 → L ⊗[K] A, x.mulVec c = ∑ j, c j • v j := fun c => by
     funext i
-    simp [hx, Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
+    simp [hx, Matrix.mulVec, Finset.sum_apply, mul_comm]
   have hsurj : Function.Surjective x.mulVec := fun w => by
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun (L ⊗[K] A)).mp (hall w)
     exact ⟨c, (hxmul c).trans hc⟩
@@ -288,9 +294,9 @@ theorem hilbert90 (h2 : Module.finrank K L = 2) (hσ : ∀ l : L, σ (σ l) = l)
     intro i j
     have hj : phi K L A σ ε (v j) = v j := hvV j
     have hij := congrFun hj i
-    simp only [phi, Matrix.mulVec, dotProduct] at hij
+    simp only [phi, Matrix.mulVec] at hij
     rw [Units.val_mul, Matrix.mul_apply]
-    simp only [sigmaGL_apply, hX, hx, Matrix.of_apply]
+    simp only [sigmaGL_apply, hX, Matrix.of_apply]
     simpa [hX, hx] using hij
   refine ⟨X⁻¹, ?_⟩
   rw [inv_inv, map_inv, eq_mul_inv_iff_mul_eq, hfix]
@@ -402,7 +408,7 @@ theorem map_smul_sigma (a : L ⊗[K] A) (N : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)
     (a • N).map (AutomorphicForm.sigmaTensor K L A σ) =
       AutomorphicForm.sigmaTensor K L A σ a • N.map (AutomorphicForm.sigmaTensor K L A σ) := by
   ext i j
-  simp [Matrix.map_apply]
+  simp
 
 theorem coe_scalar_eq_smul_one (u : (L ⊗[K] A)ˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) (L ⊗[K] A)) :
@@ -436,12 +442,12 @@ theorem isSigmaConjugate_scalar_of_idempotent (δ : GL (Fin 2) (L ⊗[K] A)) (cE
   have hXX' : X * X' = 1 := by
     rw [hX, hX']
     simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_add, smul_smul,
-      Matrix.one_mul, Matrix.mul_one, hDD', hε, hε1, hε2, hε3, zero_smul, add_zero, zero_add]
+      Matrix.mul_one, hDD', hε, hε1, hε2, hε3, zero_smul, add_zero, zero_add]
     rw [← add_smul, add_sub_cancel, one_smul]
   have hX'X : X' * X = 1 := by
     rw [hX, hX']
     simp only [Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_add, smul_smul,
-      Matrix.one_mul, Matrix.mul_one, hD'D, hε, hε1, hε2, hε3, zero_smul, add_zero, zero_add]
+      Matrix.mul_one, hD'D, hε, hε1, hε2, hε3, zero_smul, add_zero, zero_add]
     rw [← add_smul, add_sub_cancel, one_smul]
   let Xg : GL (Fin 2) (L ⊗[K] A) := ⟨X, X', hXX', hX'X⟩
 
@@ -676,14 +682,14 @@ theorem main (h2 : Module.finrank K L = 2)
     funext i
     have h := congrFun (congrFun hyk i) j₀
     simp only [Matrix.mul_apply, Matrix.map_apply, hfac, Fin.sum_univ_two, hρ, mul_one] at h
-    simp only [phi, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul, hlam]
+    simp only [phi, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply, hlam]
     linear_combination h
 
   have hΦΦ := phi_phi_eq_smul K L A σ hσσ δ cE hNM w
   rw [hΦ, phi_smul, hΦ, smul_smul, ← hs] at hΦΦ
   have hlamc : s lam * lam = cE := by
     have h := congrFun hΦΦ i₀
-    simp only [Pi.smul_apply, smul_eq_mul] at h
+    simp only [Pi.smul_apply] at h
     obtain ⟨u, hu⟩ := hE _ hi₀
     rw [← hu] at h
     exact (Units.mul_left_inj u).mp h

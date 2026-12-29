@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_OmegaModuliPackage
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_forall_map_eq_and_exists_forall_map_eq_of_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_OmegaModuliPackage
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_forall_map_eq_and_exists_forall_map_eq_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_omegaPackage_isZariskiSheaf
 
 set_option autoImplicit false

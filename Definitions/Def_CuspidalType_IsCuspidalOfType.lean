@@ -1,12 +1,18 @@
-import Mathlib.RepresentationTheory.Subrepresentation
-import Mathlib.LinearAlgebra.Projectivization.Action
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.FieldTheory.Finite.GaloisField
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib.RepresentationTheory.Subrepresentation
+public import Mathlib.LinearAlgebra.Projectivization.Action
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -73,8 +79,7 @@ theorem coeffSum_constFun : coeffSum q k (constFun q k) = (q : k) + 1 := by
   have hcard : (Fintype.card (ProjLine q) : k) = (q : k) + 1 := by
     rw [← Nat.card_eq_fintype_card, card_projLine]; push_cast; rfl
   rw [coeffSum, Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (fun _ => zero_smul k (1 : k))]
-  simp only [constFun, Finsupp.coe_equivFunOnFinite_symm, one_smul, Finset.sum_const, Finset.card_univ,
-    nsmul_eq_mul, mul_one]
+  simp only [constFun, Finsupp.coe_equivFunOnFinite_symm, one_smul, Finset.sum_const, nsmul_eq_mul, mul_one]
   exact hcard
 
 theorem constFun_mem_steinberg_iff : constFun q k ∈ (steinberg q k).toSubmodule ↔ (q : k) + 1 = 0 := by

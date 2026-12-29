@@ -1,40 +1,25 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_ModularCurve_FullLevel_exists_supersingularRegularProlongation_smoothPointCharts_nodePresentations_crossUnits_inertia_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_exists_supersingularRegularProlongation_smoothPointCharts_nodePresentations_crossUnits_igusaOverS_inertia_nodeCharts_hasseJ_of_eq_two_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_componentChart_integers_eq_of_isCurveOver_of_over_of_comap_levelAutBar_eq_of_eq_two_of_dvd
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_componentChart_of_discFamily
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_isCurveOver_and_essFiniteType_of_exists_transcendental
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_FullLevel_exists_eq_igusaRing_of_forall_mem_integers_mem_of_eq_two
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_algEquiv_residue_eq_of_integers_eq
-import Theorems.Thm_ModularCurve_FullLevel_existsUnique_place_restrictAlong_eq_of_mem_ssPlaces_of_eq_two
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_isResidueDisc_of_integers_eq_of_algEquiv
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_isResidueDisc_of_etaleChart_of_sections
-import Theorems.Thm_AlgebraicCurve_exists_annulusPair_isAttached_of_ringEquiv_uvCrossingModel_of_nodeCoordinates
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_residue_nonneg_and_finsum_ord_eq_ord_residue_add_of_ringEquiv_uvCrossingModel_layers
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
-import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_iff_forall_exists_pow_le
-import Theorems.Thm_AlgebraicCurve_Annulus_integers_ne_of_crossUnit
-import Theorems.Thm_ModularCurve_FullLevel_eq_of_forall_mem_iff_map_mem_of_integers_eq_igusaRing_of_eq_two_of_dvd
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Theorems.Thm_ModularCurve_FullLevel_exists_supersingularRegularProlongation_smoothPointCharts_nodePresentations_crossUnits_inertia_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_componentChart_integers_eq_of_isCurveOver_of_over_of_comap_levelAutBar_eq_of_eq_two_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_exists_eq_igusaRing_of_forall_mem_integers_mem_of_eq_two
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_algEquiv_residue_eq_of_integers_eq
+public import Theorems.Thm_ModularCurve_FullLevel_existsUnique_place_restrictAlong_eq_of_mem_ssPlaces_of_eq_two
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_isResidueDisc_of_integers_eq_of_algEquiv
+public import Theorems.Thm_AlgebraicCurve_Annulus_integers_ne_of_crossUnit
+public import Theorems.Thm_ModularCurve_FullLevel_eq_of_forall_mem_iff_map_mem_of_integers_eq_igusaRing_of_eq_two_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_tubeAnnuli_width_inertia_discs_charted_inertNodes_nodeRings_nodeCharts_moduliHasse_of_eq_two_of_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal CuspForm.GammaH_finiteIndex ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg
 attribute [-instance] ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul ModularCurve.LevelModuliDatum.Twist.instCommRing ModularCurve.LevelModuliDatum.Twist.instAlgebra ModularCurve.LevelModuliPackageAbs.instCommRing ModularCurve.LevelModuliPackageAbs.instAlgebra HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedMonoid HomogeneousIdealQuotientGrading.quotGradingGradedMonoid HomogeneousIdealQuotientGrading.quotGradingSubmoduleGradedAlgebraOfHomogeneous HomogeneousIdealQuotientGrading.quotGradingGradedRingOfHomogeneous AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop
@@ -1024,7 +1009,7 @@ theorem solution
       ValuationSubring.mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one A (Fact.out) hq1
     have key := (ValuationSubring.mulArchimedean_valueGroup_iff_forall_exists_pow_le A).mp hMA
     intro a b ha hb
-    have hb' : (b : AlgebraicClosure ℚ) ≠ 0 := fun h => hb (Subtype.ext (by simpa using h))
+    have hb' : (b : AlgebraicClosure ℚ) ≠ 0 := fun h => hb (Subtype.ext (h))
     obtain ⟨n, hn⟩ := key (b : AlgebraicClosure ℚ) hb' a ha
     have hmem : (a : AlgebraicClosure ℚ) ^ n / b ∈ A := by
       rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
@@ -1252,7 +1237,7 @@ theorem solution
         have hymem₀ := hymem lp₀
         have hxy₀ : (⟨cx nd, hxmem₀⟩ : ↥(𝒩₀p nd lp₀)) * ⟨cy nd, hymem₀⟩ =
             ⟨algebraMap (AlgebraicClosure ℚ) ↥(fieldBar q M') ((ϖp' lp₀ : ↥(Cp' lp₀)) : AlgebraicClosure ℚ), hCmem lp₀ _ (ϖp' lp₀).2⟩ ^ Ep₀ * ⟨cu nd, humem lp₀⟩ :=
-          Subtype.ext (by simpa using hxy)
+          Subtype.ext (hxy)
         obtain ⟨An, An', hdom, hdom', hmod', hmodϖ, hmod0, hparam, hrecip, hatt₁, hatt₂⟩ :=
           AlgebraicCurve.exists_annulusPair_isAttached_of_ringEquiv_uvCrossingModel_of_nodeCoordinates
             A (Rx nd) R (bx nd) (nd) (Sp nd) hrat (𝒩p nd) h𝒩' hval hreg hord (𝒩₀p nd lp₀) (h𝒩₀ lp₀) (hS lp₀) hgen₀
@@ -1536,7 +1521,7 @@ theorem solution
     have hymem₀ := hymem l₀
     have hxy₀ : (⟨x ℓ, hxmem₀⟩ : ↥(𝒩₀ ℓ l₀)) * ⟨y ℓ, hymem₀⟩ =
         ⟨algebraMap (AlgebraicClosure ℚ) ↥(fieldBar q M') ((ϖ' l₀ : ↥(C' l₀)) : AlgebraicClosure ℚ), hCmem l₀ _ (ϖ' l₀).2⟩ ^ E₀ * ⟨u ℓ, humem l₀⟩ :=
-      Subtype.ext (by simpa using hxy)
+      Subtype.ext (hxy)
     obtain ⟨An, An', hdom, hdom', hmod', hmodϖ, hmod0, hparam, hrecip, hatt₁, hatt₂⟩ :=
       AlgebraicCurve.exists_annulusPair_isAttached_of_ringEquiv_uvCrossingModel_of_nodeCoordinates
         A R₁ (RSS s) (xs ℓ s) (xt ℓ) (S ℓ) hrat (𝒩 ℓ) h𝒩' hval hreg hord (𝒩₀ ℓ l₀) (h𝒩₀ l₀) (hS l₀) hgen₀
@@ -1549,7 +1534,7 @@ theorem solution
       refine ⟨w, hw, v, ?_⟩
       rw [← hv]
       apply Subtype.ext
-      simpa using hmodϖ
+      exact hmodϖ
     have hiner : ∀ τ ∈ A.inertiaSubgroupIn ℚ, A.tameCharacter πt τ = 1 →
         let g := ModularCurve.arithmeticGalois (xHFunctionField (q ^ 2 * M') (levelH q M')) τ
         (∀ P, P ∈ An.dom ↔ g • P ∈ An.dom) ∧ g • An.param = An.param ∧ g • An'.param = An'.param := by

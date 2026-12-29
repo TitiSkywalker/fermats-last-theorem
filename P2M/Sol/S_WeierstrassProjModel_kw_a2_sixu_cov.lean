@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_sixu_cov
 
 open MvPolynomial WeierstrassCurve HomogeneousLocalization WeierstrassProjModel
@@ -8,6 +14,7 @@ open scoped TensorProduct WeierstrassCurve.Projective
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 6400000
 
 noncomputable section
@@ -37,7 +44,7 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
   have hx : P 0 = 0 := WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero (W' := V) hP hPz
   funext i
   fin_cases i <;>
-    simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    simp [hx, hPz, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
 
 end PointDictionary
@@ -283,7 +290,7 @@ theorem kw_lrSixUCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblZ W) = (W_F).dblZ P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrSixUCov_WF_a₁, kw_lrSixUCov_WF_a₂, kw_lrSixUCov_WF_a₃,
-    kw_lrSixUCov_WF_a₄, kw_lrSixUCov_WF_a₆] at heq
+    kw_lrSixUCov_WF_a₆] at heq
   linear_combination (norm := (simp_N3; ring1))
     (-(3:F) * P 0 * (algebraMap R F W.a₁) - (6:F) * P 1
       - (3:F) * P 2 * (algebraMap R F W.a₃)) * heq
@@ -291,7 +298,7 @@ theorem kw_lrSixUCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
 theorem kw_lrSixUCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblX W) = (W_F).dblX P := by
   have heq := (Projective.equation_iff P).mp hP
-  simp only [kw_lrSixUCov_WF_a₁, kw_lrSixUCov_WF_a₂, kw_lrSixUCov_WF_a₃,
+  simp only [kw_lrSixUCov_WF_a₂, kw_lrSixUCov_WF_a₃,
     kw_lrSixUCov_WF_a₄, kw_lrSixUCov_WF_a₆] at heq
   linear_combination (norm := (simp_N3; ring1))
     ((P 0 * (algebraMap R F W.a₁)^3 + (4:F) * P 0 * (algebraMap R F W.a₁) * (algebraMap R F W.a₂)

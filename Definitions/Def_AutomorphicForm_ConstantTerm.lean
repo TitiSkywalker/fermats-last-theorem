@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Matrix MeasureTheory
 
@@ -12,7 +18,7 @@ private theorem unipotent_mul_unipotent (x y : R) :
     !![1, x; 0, 1] * !![1, y; 0, 1] = !![1, x + y; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [Matrix.mul_apply, add_comm]
 
 def unipotentGL2 (x : R) : GL (Fin 2) R where
   val := !![1, x; 0, 1]
@@ -24,7 +30,7 @@ def unipotentGL2 (x : R) : GL (Fin 2) R where
     (unipotentGL2 x : Matrix (Fin 2) (Fin 2) R) = !![1, x; 0, 1] := rfl
 
 @[simp] theorem unipotentGL2_zero : unipotentGL2 (0 : R) = 1 := by
-  ext i j; simp [unipotentGL2, Matrix.one_fin_two]
+  ext i j; simp [Matrix.one_fin_two]
 
 theorem unipotentGL2_add (x y : R) :
     unipotentGL2 (x + y) = unipotentGL2 x * unipotentGL2 y := by
@@ -53,7 +59,7 @@ noncomputable def constantTerm (μ : Measure Q) (u : Q → G) (f : G → ℂ) (g
 
 @[simp] theorem constantTerm_const (μ : Measure Q) [IsProbabilityMeasure μ] (u : Q → G)
     (c : ℂ) (g : G) : constantTerm μ u (fun _ => c) g = c := by
-  simp [constantTerm, constantTermIntegrand, integral_const, measureReal_def]
+  simp [constantTerm, constantTermIntegrand, integral_const]
 
 def IsCuspidalFn (μ : Measure Q) (u : Q → G) (f : G → ℂ) : Prop :=
   ∀ g : G, constantTerm μ u f g = 0

@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_Representation_isIrreducible_of_span_range_eq_top
-import Theorems.Thm_ResidualGaloisRep_isIrreducible_iff_representationIsIrreducible
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Theorems.Thm_Representation_isIrreducible_of_span_range_eq_top
+public import Theorems.Thm_ResidualGaloisRep_isIrreducible_iff_representationIsIrreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_IsAbsolutelyIrreducible_isIrreducible
 
 set_option autoImplicit false

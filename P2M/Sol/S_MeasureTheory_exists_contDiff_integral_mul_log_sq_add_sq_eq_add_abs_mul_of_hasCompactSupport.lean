@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
-import Theorems.Thm_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
-import Theorems.Thm_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace
-import Theorems.Thm_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_contDiff_iteratedFDeriv_eq_iteratedFDerivWithin_halfSpace
+public import Theorems.Thm_MeasureTheory_contDiff_comp_abs_of_contDiffOn_halfSpace_of_iteratedFDerivWithin_eq_zero
+public import Theorems.Thm_MeasureTheory_contDiffOn_integral_mul_log_sq_add_sq_halfSpace
+public import Theorems.Thm_exists_contDiff_even_sub_comp_neg_eq_two_mul_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_mul_log_sq_add_sq_eq_add_abs_mul_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem solution
     refine uniqueDiffOn_convex ?_ ⟨((0 : E), (1 : ℝ)), ?_⟩
     · intro a ha b hb s t hs ht _
       show (0 : ℝ) ≤ (s • a + t • b).2
-      simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
+      simp only [Prod.snd_add, Prod.smul_snd]
       exact add_nonneg (mul_nonneg hs ha) (mul_nonneg ht hb)
     · rw [mem_interior_iff_mem_nhds]
       have ho : IsOpen {p : E × ℝ | 0 < p.2} := isOpen_lt continuous_const continuous_snd

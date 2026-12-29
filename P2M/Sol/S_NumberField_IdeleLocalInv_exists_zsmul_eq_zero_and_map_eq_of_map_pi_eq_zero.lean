@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_NumberField_IdeleLocalInvariant
-import Theorems.Thm_groupCohomology_exists_map_eq_of_map_eq_zero_of_injective_of_surjective
-import Theorems.Thm_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_NumberField_IdeleLocalInvariant
+public import Theorems.Thm_groupCohomology_exists_map_eq_of_map_eq_zero_of_injective_of_surjective
+public import Theorems.Thm_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_IdeleLocalInv_exists_zsmul_eq_zero_and_map_eq_of_map_pi_eq_zero
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem solution
         (Rep.ofMulDistribMulAction (K ≃ₐ[E] K) Kˣ))) 2).hom y₀ = 0 := by
       have := congrArg (fun T => (ModuleCat.Hom.hom T) ((groupCohomology.map (⊥ : Subgroup (K ≃ₐ[E] K)).subtype
         (𝟙 (Rep.res (⊥ : Subgroup (K ≃ₐ[E] K)).subtype (Rep.ofMulDistribMulAction (K ≃ₐ[E] K) Kˣ))) 2).hom y₀)) (hZ.eq_of_src (𝟙 _) 0)
-      simpa using this
+      exact this
     have h1 := hcor y₀
     rw [h0, map_zero, Subgroup.index_bot] at h1
     rw [natCast_zsmul]

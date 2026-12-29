@@ -1,22 +1,26 @@
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import Theorems.Thm_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.UrysohnsLemma
-import P2M.Util
+module
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Algebra.Constructions
+public import Mathlib.Topology.Instances.Complex
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import Theorems.Thm_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Topology.UrysohnsLemma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousMap_exists_continuous_monoidHom_forall_sum_eq_zero_of_compactSpace
 attribute [-simp] MeasureTheory.L2.kernelIntegralLM_apply
 
@@ -48,7 +52,7 @@ private theorem ra_exists_joint_eigenvector {E : Type*} [AddCommGroup E] [Module
     refine ⟨a, ?_⟩
     have hw_eq : T i (w : E) = a • (w : E) := by
       have h1 := congrArg Subtype.val hw.apply_eq_smul
-      simpa [LinearMap.coe_restrict_apply] using h1
+      simpa using h1
     have hW'bot : W ⊓ Module.End.eigenspace (T i) a ≠ ⊥ := by
       rw [Submodule.ne_bot_iff]
       refine ⟨(w : E), Submodule.mem_inf.mpr ⟨w.2, Module.End.mem_eigenspace_iff.mpr hw_eq⟩, ?_⟩
@@ -493,7 +497,7 @@ private theorem ra_core [CompactSpace H] [T2Space H] [IsFiniteMeasure μ] [μ.Is
       unfold ra_relSpace at h
       rw [Submodule.mem_iInf] at h
       have h' := h i
-      simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe] at h'
+      simp only [LinearMap.mem_ker] at h'
       exact h'
     have h2 : (ra_relOp μ s c i e.1.1 : H → ℂ) =ᵐ[μ] 0 := by
       rw [h1]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_lift_baseChange_fst_baseChange_snd
 set_option autoImplicit false
 
@@ -43,20 +49,20 @@ theorem solution
   ·
     apply pullback.hom_ext
     · apply pullback.hom_ext
-      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, reassoc_of% hA1, hA1,
+      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, hA1,
           pullback.lift_fst_assoc, pullback.lift_fst]
-      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, reassoc_of% hA2, hA2,
+      · simp only [Category.assoc, Category.id_comp, reassoc_of% hI1, hA2,
           pullback.lift_snd_assoc, pullback.lift_fst_assoc, pullback.lift_fst]
-    · simp only [Category.assoc, Category.id_comp, reassoc_of% hI2, hI2,
+    · simp only [Category.assoc, Category.id_comp, hI2,
         pullback.lift_fst_assoc, pullback.lift_snd]
   ·
     apply pullback.hom_ext
     · apply pullback.hom_ext
-      · simp only [Category.assoc, Category.id_comp, pullback.lift_fst_assoc, pullback.lift_fst,
+      · simp only [Category.assoc, Category.id_comp, pullback.lift_fst,
           reassoc_of% hI1, hA1]
       · simp only [Category.assoc, Category.id_comp, pullback.lift_fst_assoc, pullback.lift_snd, hI2]
     · apply pullback.hom_ext
       · simp only [Category.assoc, Category.id_comp, pullback.lift_snd_assoc, pullback.lift_fst,
           reassoc_of% hI1, hA2]
-      · simp only [Category.assoc, Category.id_comp, pullback.lift_snd_assoc, pullback.lift_snd, hI2]
+      · simp only [Category.assoc, Category.id_comp, pullback.lift_snd, hI2]
         exact pullback.condition

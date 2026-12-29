@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_algEquiv_laurentBaseChange_coeffMap_eq_of_arithmeticGalois_comm
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_algEquiv_laurentBaseChange_coeffMap_eq_of_arithmeticGalois_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

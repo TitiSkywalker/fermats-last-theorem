@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Set_ncard_pairing_annihilator_mul_ncard_eq_ncard_mul_ncard_radical
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Set_ncard_pairing_annihilator_mul_ncard_eq_ncard_mul_ncard_radical
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_forall_mem_of_forall_pairing_eq_one_of_natCard_mul_eq
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem solution
     (fun a _ a' _ y _ => hadd₁ a a' y) (fun a _ y _ y' _ => hadd₂ a y y')
   have hradT : {a : G | a ∈ (T : Set G) ∧ ∀ y ∈ (Set.univ : Set G), B a y = 1} = {0} := by
     ext a
-    simp only [Set.mem_setOf_eq, Set.mem_univ, forall_const, Set.mem_singleton_iff, SetLike.mem_coe]
+    simp only [Set.mem_univ, forall_const, Set.mem_singleton_iff, SetLike.mem_coe]
     constructor
     · rintro ⟨-, h⟩; exact hleft a h
     · rintro rfl
@@ -91,7 +96,7 @@ theorem solution
         have := hval 0 y; rw [h0, zero_pow hn] at this; exact zero_ne_one this
       exact (mul_right_eq_self₀.mp h.symm).resolve_right hne
   have hannR_set : {y : G | y ∈ (Set.univ : Set G) ∧ ∀ a ∈ (T : Set G), B a y = 1} = (annR : Set G) := by
-    ext y; simp only [Set.mem_setOf_eq, Set.mem_univ, true_and, SetLike.mem_coe]; rfl
+    ext y; simp only [Set.mem_setOf_eq, Set.mem_univ, true_and]; rfl
   rw [hradT, hannR_set, Set.ncard_singleton, mul_one, Set.ncard_univ] at hA
 
   have hB := Set.ncard_pairing_annihilator_mul_ncard_eq_ncard_mul_ncard_radical (F : Set G) (Set.univ : Set G)
@@ -100,7 +105,7 @@ theorem solution
     (fun a _ a' _ y _ => hadd₂ y a a') (fun a _ y _ y' _ => hadd₁ y y' a)
   have hradF : {a : G | a ∈ (F : Set G) ∧ ∀ y ∈ (Set.univ : Set G), B y a = 1} = {0} := by
     ext a
-    simp only [Set.mem_setOf_eq, Set.mem_univ, forall_const, Set.mem_singleton_iff, SetLike.mem_coe]
+    simp only [Set.mem_setOf_eq, Set.mem_univ, forall_const, Set.mem_singleton_iff]
     constructor
     · rintro ⟨-, h⟩; exact hright a h
     · rintro rfl
@@ -111,7 +116,7 @@ theorem solution
         have := hval y 0; rw [h0, zero_pow hn] at this; exact zero_ne_one this
       exact (mul_right_eq_self₀.mp h.symm).resolve_right hne
   have hannL_set : {y : G | y ∈ (Set.univ : Set G) ∧ ∀ a ∈ (F : Set G), B y a = 1} = (annL : Set G) := by
-    ext y; simp only [Set.mem_setOf_eq, Set.mem_univ, true_and, SetLike.mem_coe]; rfl
+    ext y; simp only [Set.mem_setOf_eq, Set.mem_univ, true_and]; rfl
   rw [hradF, hannL_set, Set.ncard_singleton, mul_one, Set.ncard_univ] at hB
 
   have cT : Set.ncard (T : Set G) = Nat.card T := (Nat.card_coe_set_eq (T : Set G)).symm

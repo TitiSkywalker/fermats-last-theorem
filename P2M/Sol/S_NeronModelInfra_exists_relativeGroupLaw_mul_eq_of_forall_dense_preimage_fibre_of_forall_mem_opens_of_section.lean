@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_NeronModelInfra_exists_mul_extension_isIso_lift_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_NeronModelInfra_exists_mul_extension_isIso_lift_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_relativeGroupLaw_mul_eq_of_forall_dense_preimage_fibre_of_forall_mem_opens_of_section
 
 set_option autoImplicit false
@@ -292,7 +297,7 @@ theorem dense_assocLocus [Smooth y] [IsIso (PhiM y M)] (Y₀ : Y.Opens) (hd : De
   have h3 : Dense ((P23 y ≫ pullback.snd y y) ⁻¹ᵁ Y₀ : Set (Y3 y)) := hd.preimage (Scheme.Hom.isOpenMap _)
   have h4 : Dense ((P12 y ≫ M.1) ⁻¹ᵁ Y₀ : Set (Y3 y)) := hd.preimage (Scheme.Hom.isOpenMap _)
   have h5 : Dense ((P23 y ≫ M.1) ⁻¹ᵁ Y₀ : Set (Y3 y)) := hd.preimage (Scheme.Hom.isOpenMap _)
-  simp only [assocLocus, TopologicalSpace.Opens.coe_inf]
+  simp only [assocLocus]
   exact (((h1.inter_of_isOpen_left h2 (TopologicalSpace.Opens.isOpen _)).inter_of_isOpen_right h3
     (TopologicalSpace.Opens.isOpen _)).inter_of_isOpen_right h4
     (TopologicalSpace.Opens.isOpen _)).inter_of_isOpen_right h5 (TopologicalSpace.Opens.isOpen _)
@@ -372,7 +377,7 @@ theorem mulFst_M_eq_mulSnd_M : mulFst y M ≫ M.1 = mulSnd y M ≫ M.1 := by
     (by rw [reassoc_of% e₄, reassoc_of% e₁, mulSnd_fst])
     (by rw [← hMm, reassoc_of% e₂, reassoc_of% e₄, mulSnd_snd])
   rw [← hMm, reassoc_of% e₃, reassoc_of% e₄] at key
-  simpa only [Category.assoc] using key
+  simpa only using key
 
 include hassoc hMm hY₀ hY₀U in
 

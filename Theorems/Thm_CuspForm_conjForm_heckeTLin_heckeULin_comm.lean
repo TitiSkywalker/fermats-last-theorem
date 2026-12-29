@@ -1,6 +1,11 @@
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
-import P2M.Sol.S_CuspForm_conjForm_heckeTLin_heckeULin_comm
+module
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import P2M.Sol.S_CuspForm_conjForm_heckeTLin_heckeULin_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem CuspForm.conjForm_heckeTLin_heckeULin_comm (N : ℕ) [NeZero N] (k : ℤ)

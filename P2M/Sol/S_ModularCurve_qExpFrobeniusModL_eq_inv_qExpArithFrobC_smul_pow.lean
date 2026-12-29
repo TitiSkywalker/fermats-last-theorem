@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QExpFrobeniusModL
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpFrobeniusModL_eq_inv_qExpArithFrobC_smul_pow
 
 set_option autoImplicit false

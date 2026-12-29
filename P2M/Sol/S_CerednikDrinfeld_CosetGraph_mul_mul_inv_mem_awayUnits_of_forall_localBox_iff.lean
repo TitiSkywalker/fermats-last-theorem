@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_mul_mul_inv_mem_awayUnits_of_forall_localBox_iff
 
 set_option autoImplicit false
@@ -54,4 +60,4 @@ theorem solution
       (Subgroup.closure (Submodule.localBoxUnits R u)).map (MulAut.conj c).toMonoidHom :=
     Subgroup.mem_map_of_mem _ hxu
   have := hle hmem
-  simpa only [map_mul, map_inv, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, hc] using this
+  simpa only [map_mul, map_inv, MulEquiv.coe_toMonoidHom, MulAut.conj_apply] using this

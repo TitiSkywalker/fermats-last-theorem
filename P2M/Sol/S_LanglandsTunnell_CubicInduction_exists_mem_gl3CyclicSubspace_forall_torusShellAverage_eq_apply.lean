@@ -1,17 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_AdelicDock_isCompact_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_AdelicDock_isCompact_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_forall_torusShellAverage_eq_apply
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -64,7 +64,7 @@ theorem continuous_transposeInvN : Continuous (AutomorphicForm.transposeInvN (Fi
 
 theorem transposeInv3_mul (g k : G₃) : transposeInv3 (g * k) = transposeInv3 g * transposeInv3 k := by
   apply Units.ext
-  simp [transposeInv3, Matrix.transpose_mul, mul_inv_rev]
+  simp [transposeInv3, mul_inv_rev]
 
 theorem continuous_transposeInv3 : Continuous (transposeInv3 : G₃ → G₃) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -109,7 +109,7 @@ theorem isCompact_sphereK : IsCompact {x : Kv | Valued.v x = 1} := by
   have : {x : Kv | Valued.v x = 1} = (v.adicCompletionIntegers ℚ : Set Kv) ∩ {x : Kv | Valued.v x < 1}ᶜ := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_inter_iff, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Set.mem_compl_iff, not_lt]
+      Set.mem_compl_iff, not_lt]
     constructor
     · intro h; exact ⟨h.le, h.ge⟩
     · rintro ⟨h1, h2⟩; exact le_antisymm h1 h2
@@ -136,7 +136,7 @@ theorem higherUnitsAt_mem_nhds {π : Kv} (hπ : Valued.v π = WithZero.exp (-1 :
   have hVo : IsOpen V := isOpen_le_one.preimage (by fun_prop)
   have h1V : (1 : Kv) ∈ V := by simp [hV]
   have hVn : (Units.val : Kvˣ → Kv) ⁻¹' V ∈ 𝓝 (1 : Kvˣ) :=
-    Units.continuous_val.continuousAt.preimage_mem_nhds (hVo.mem_nhds (by simpa using h1V))
+    Units.continuous_val.continuousAt.preimage_mem_nhds (hVo.mem_nhds (h1V))
   refine Filter.mem_of_superset hVn fun u hu => ?_
   have h : WithZero.exp ((c : ℤ) + 1) * Valued.v ((u : Kv) - 1) ≤ 1 := by
     have h' : Valued.v (π ^ (-((c : ℤ) + 1)) * ((u : Kv) - 1)) ≤ 1 := hu
@@ -271,7 +271,7 @@ theorem main [MeasurableSpace Kv] [BorelSpace Kv] [MeasurableSpace G₂] [BorelS
       refine setIntegral_congr_fun hKm fun k hk => ?_
       have := hpt x (u, k) ⟨hu, hk⟩
       simp only [Set.indicator_apply, Set.mem_preimage]
-      simpa only [hPdef, mul_assoc] using this
+      simpa only [mul_assoc] using this
     rw [h1, integral_finsetSum]
     · refine Finset.sum_congr rfl fun q _ => ?_
       rw [integral_indicator_const _ (hEu_open q u).measurableSet]
@@ -295,7 +295,7 @@ theorem main [MeasurableSpace Kv] [BorelSpace Kv] [MeasurableSpace G₂] [BorelS
   ·
     have : (fun x => ∑ q ∈ Q, cq q * W (x * r q)) =
         ∑ q ∈ Q, cq q • gl3AmbientRightTranslate (R := ℂ) (r q) W := by
-      funext x; simp [Finset.sum_apply, gl3AmbientRightTranslate_apply, smul_eq_mul]
+      funext x; simp [Finset.sum_apply, gl3AmbientRightTranslate_apply]
     rw [this]
     exact Submodule.sum_mem _ fun q _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨r q, rfl⟩)
   ·
@@ -398,11 +398,9 @@ theorem solution
   intro μ₂ _ A Ad
   obtain ⟨Uv, hUo, hUW⟩ := hsm
   have hshell := LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq v
-  have hSm : MeasurableSet {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1} := by
-    simpa using hshell.1 0
+  have hSm : MeasurableSet {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1} := hshell.1 0
   have hSf : (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))
-      {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1} < ⊤ := by
-    simpa using (hshell.2.2.1 0).2.2
+      {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1} < ⊤ := (hshell.2.2.1 0).2.2
   have hηc' := continuous_char hϖ hηc
   set ϖ' : v.adicCompletion ℚ := algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ with hϖ'
   have hdmul : ∀ (a u : (v.adicCompletion ℚ)ˣ), diagUnitGL2 (a * u) = diagUnitGL2 a * diagUnitGL2 u :=

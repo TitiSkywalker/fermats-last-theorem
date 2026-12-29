@@ -1,6 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_hermite_fourfold_twoSheet_reflection_eq_sum_filter
 
 set_option autoImplicit false
@@ -160,7 +166,7 @@ theorem solution
       simp only [Finset.mem_range] at hr ⊢
       omega
     · intro r hr hr'
-      simp only [Finset.mem_range, not_lt] at hr hr'
+      simp only [Finset.mem_range] at hr hr'
       apply Finset.sum_eq_zero; intro i _
       apply Finset.sum_eq_zero; intro j _
       apply Finset.sum_eq_zero; intro l _

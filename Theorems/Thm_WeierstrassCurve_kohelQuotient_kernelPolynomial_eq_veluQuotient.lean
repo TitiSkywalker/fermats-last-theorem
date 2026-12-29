@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_KernelPolynomial
-import Definitions.Def_WeierstrassCurve_KohelQuotient
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_kohelQuotient_kernelPolynomial_eq_veluQuotient
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_KernelPolynomial
+public import Definitions.Def_WeierstrassCurve_KohelQuotient
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_kohelQuotient_kernelPolynomial_eq_veluQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.kohelQuotient_kernelPolynomial_eq_veluQuotient
     {R : Type*} [CommRing R] (W : WeierstrassCurve R) (S : Finset (R × R))

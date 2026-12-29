@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Theorems.Thm_NumberField_exists_algebraNorm_eq_of_mem_range_idelicNorm_of_isCyclic
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Theorems.Thm_NumberField_unitsMap_algebraMap_mem_range_idelicNorm_of_forall_exists_norm_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Theorems.Thm_NumberField_exists_algebraNorm_eq_of_mem_range_idelicNorm_of_isCyclic
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+public import Theorems.Thm_NumberField_unitsMap_algebraMap_mem_range_idelicNorm_of_forall_exists_norm_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isNormClass_mk_of_mem_ellipticCell_of_forall_isNormOf
 attribute [-instance] M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver
 attribute [-instance] LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal
@@ -55,12 +60,12 @@ theorem quad_map {S : Type*} [CommRing S] (φ : R →+* S) :
   simp [quad, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
 
 theorem det_comp : (comp t d).det = d := by
-  simp [Matrix.det_fin_two, comp]
+  simp [Matrix.det_fin_two]
 
 theorem comp_map {S : Type*} [CommRing S] (φ : R →+* S) :
     (comp t d).map φ = comp (φ t) (φ d) := by
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [comp]
+  fin_cases a <;> fin_cases b <;> simp
 
 def lin (p q : R) : Matrix (Fin 2) (Fin 2) R := p • (1 : Matrix (Fin 2) (Fin 2) R) + q • comp t d
 
@@ -73,7 +78,7 @@ theorem eq_lin_of_comm (Y : Matrix (Fin 2) (Fin 2) R) (h : comp t d * Y = Y * co
     Y = lin t d (Y 0 0) (Y 1 0) := by
   have h00 := congrFun (congrFun h 0) 0
   have h10 := congrFun (congrFun h 1) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, comp] at h00 h10
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j <;> simp
   · linear_combination -h00
@@ -136,7 +141,7 @@ include ht hd in
 theorem comp_map_iterate (i : ℕ) : (comp t d).map (s^[i]) = comp t d := by
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [comp, iterate_map_fixed s ht, iterate_map_fixed s hd, iterate_map_zero, iterate_map_one,
+    simp [iterate_map_fixed s ht, iterate_map_fixed s hd, iterate_map_zero, iterate_map_one,
       iterate_map_neg]
 
 include ht hd in
@@ -147,7 +152,7 @@ theorem lin_map_iterate (p q : R) (i : ℕ) :
   have hcab := congrFun (congrFun hc a) b
   simp only [Matrix.map_apply] at hcab
   fin_cases a <;> fin_cases b <;>
-    simp [iterate_map_mul, iterate_map_add, iterate_map_neg, iterate_map_fixed s ht,
+    simp [iterate_map_mul, iterate_map_add, iterate_map_fixed s ht,
       iterate_map_fixed s hd]
 
 theorem coe_iterate_map (i : ℕ) (δ : GL (Fin 2) R) :
@@ -405,7 +410,7 @@ theorem local_push_inert {B : Type*} [CommRing B] [Algebra K B]
     simpa only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes] using hroot
   have := prod_iterate_eq_of_dvd _ _ (AutomorphicForm.sigmaTensor K L A σ) (Module.finrank K L)
     ψ.toRingHom τB hτ β hβ hroot' p q hdvd
-  simpa using this
+  exact this
 
 include hgen in
 
@@ -443,7 +448,7 @@ theorem local_push_split {B : Type*} [CommRing B] [Algebra K B]
   set u := (p + q * lamT) * s (p + q * muT) with hu
   refine ⟨ψ u, ?_⟩
   have hτ' : ∀ x, τB (ψ.toRingHom x) = ψ.toRingHom ((s.comp s) x) := fun x => hτ x
-  have h2 : (⇑s)^[2] = ⇑(s.comp s) := by ext x; simp [Function.iterate_succ]
+  have h2 : (⇑s)^[2] = ⇑(s.comp s) := by ext x; simp
   calc ∏ k ∈ Finset.range m, τB^[k] (ψ u)
       = ∏ k ∈ Finset.range m, ψ ((s.comp s)^[k] u) := by
         refine Finset.prod_congr rfl fun k _ => ?_
@@ -1012,7 +1017,7 @@ theorem caseSplit [NumberField K] [NumberField L] [FiniteDimensional K L] [IsGal
   have hpar : ∀ k, (σ ^ (2 * k)) lam = lam ∧ (σ ^ (2 * k + 1)) lam = mu := by
     intro k
     induction k with
-    | zero => exact ⟨rfl, by simpa using hσlam⟩
+    | zero => exact ⟨rfl, hσlam⟩
     | succ k ih =>
         constructor
         · rw [show 2 * (k + 1) = 2 * k + 1 + 1 by ring, pow_succ', AlgEquiv.mul_apply, ih.2, hσmu]

@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_EllipticCurve_TateModule
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
-import Mathlib.LinearAlgebra.Basis.Defs
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_EllipticCurve_TateModule
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+public import Mathlib.LinearAlgebra.Basis.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

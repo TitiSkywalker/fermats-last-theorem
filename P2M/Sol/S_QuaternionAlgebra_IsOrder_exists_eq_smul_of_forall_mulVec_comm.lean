@@ -1,8 +1,13 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_eq_smul_of_forall_mulVec_comm
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem cx_one : cx (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
 theorem cx_add (A B : Matrix (Fin 2) (Fin 2) ℝ) : cx (A + B) = cx A + cx B := by ext i j; simp [cx]
 theorem cx_neg (A : Matrix (Fin 2) (Fin 2) ℝ) : cx (-A) = -cx A := by ext i j; simp [cx]
 theorem cx_smul (r : ℝ) (A : Matrix (Fin 2) (Fin 2) ℝ) : cx (r • A) = (r : ℂ) • cx A := by
-  ext i j; simp [cx, Matrix.map_apply]
+  ext i j; simp [cx]
 
 theorem coeff_zero {I J : Matrix (Fin 2) (Fin 2) ℂ} {a' b' : ℂ} (ha : a' ≠ 0) (hb : b' ≠ 0)
     (hI : I * I = a' • 1) (hJ : J * J = b' • 1) (hIJ : I * J = -(J * I)) (x y : ℂ)
@@ -106,9 +111,9 @@ theorem solution
   have hqJ : (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) * ⟨0, 0, 1, 0⟩ = (b : ℚ) • (1 : ℍ[ℚ, a, b]) := by ext <;> simp
   have hqIJ : (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) * ⟨0, 0, 1, 0⟩ = -(⟨0, 0, 1, 0⟩ * ⟨0, 1, 0, 0⟩) := by ext <;> simp
   have hI : I * I = ((a : ℝ) : ℂ) • 1 := by
-    rw [hIdef, ← cx_mul, ← map_mul, hqI, map_smul, map_one, show ((a : ℚ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) = ((a : ℝ) • 1) from by ext i j; simp [Matrix.smul_apply, Rat.smul_def], cx_smul, cx_one]
+    rw [hIdef, ← cx_mul, ← map_mul, hqI, map_smul, map_one, show ((a : ℚ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) = ((a : ℝ) • 1) from by ext i j; simp [Rat.smul_def], cx_smul, cx_one]
   have hJ : J * J = ((b : ℝ) : ℂ) • 1 := by
-    rw [hJdef, ← cx_mul, ← map_mul, hqJ, map_smul, map_one, show ((b : ℚ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) = ((b : ℝ) • 1) from by ext i j; simp [Matrix.smul_apply, Rat.smul_def], cx_smul, cx_one]
+    rw [hJdef, ← cx_mul, ← map_mul, hqJ, map_smul, map_one, show ((b : ℚ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) = ((b : ℝ) • 1) from by ext i j; simp [Rat.smul_def], cx_smul, cx_one]
   have hIJ : I * J = -(J * I) := by
     rw [hIdef, hJdef, ← cx_mul, ← cx_mul, ← map_mul, ← map_mul, hqIJ, map_neg, cx_neg]
   have ha' : ((a : ℝ) : ℂ) ≠ 0 := by exact_mod_cast ha
@@ -136,7 +141,7 @@ theorem solution
       let f : Matrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] Matrix (Fin 2) (Fin 2) ℂ :=
         (LinearMap.mulRight ℂ C).comp (LinearMap.mulLeft ℂ J)
       have hf : ∀ X, f X = J * X * C := fun X => by
-        simp [f, LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
+        simp [f, LinearMap.mulRight_apply]
       have h := congrArg f hg
       rw [map_zero, map_add, map_add, map_add, map_smul, map_smul, map_smul, map_smul, hf, hf, hf, hf,
         e1, e2, e3, e4] at h
@@ -192,4 +197,4 @@ theorem solution
   refine ⟨c, fun w => ?_⟩
   rw [hAv, ← hc, Matrix.scalar_apply]
   ext i
-  rw [Matrix.mulVec_diagonal]; simp [Pi.smul_apply]
+  rw [Matrix.mulVec_diagonal]; simp

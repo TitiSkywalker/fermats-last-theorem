@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_eq_sum_mul_prod_indicator_ball_of_isLocallyConstant_of_hasCompactSupport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_eq_sum_mul_prod_indicator_ball_of_isLocallyConstant_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_normPowChar_godementSection_abs_mem_principalSeries2_of_lt
 
 set_option autoImplicit false
@@ -278,8 +281,8 @@ theorem norm_coord_le (g : G) (t u : F) (R : ℝ) (hR : 0 ≤ R)
             (mul_le_mul (hvj 1) (norm_entry_le_invBound p g 1 i) (norm_nonneg _) hR)
       _ = 2 * R * invBound p g := by ring
   refine ⟨?_, ?_⟩
-  · simpa using key 0
-  · simpa using key 1
+  · exact key 0
+  · exact key 1
 
 theorem exists_bound_support (Φ : (Fin 2 → F) → ℂ) (hΦ : HasCompactSupport Φ) :
     ∃ R : ℝ, 0 ≤ R ∧ ∀ v, Φ v ≠ 0 → ‖v‖ ≤ R := by
@@ -559,7 +562,7 @@ theorem posSection_diagonal2_mul (σ : Fin 2 → ℝ) (Φ : (Fin 2 → F) → �
   have hc : 0 < ‖((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)‖ := norm_units_pos p _
   rw [posSection, posSection, integral_gInt_diagonal2_mul, det_diagonal2_mul, map_mul, map_mul, Units.val_mul, Units.val_mul,
     Units.val_mul, Units.val_mul]
-  simp only [torusChar2, Fin.prod_univ_two, halfModulus2, normChar_apply, coe_modulus_eq_norm, norm_mul]
+  simp only [torusChar2, Fin.prod_univ_two, halfModulus2, coe_modulus_eq_norm, norm_mul]
   rw [cpow_half_ofReal (by positivity), cpow_half_ofReal hc.le,
     Real.sqrt_mul' _ hc.le, Real.sqrt_mul h0.le, Real.sqrt_div h0.le]
   have hs1 : ((Real.sqrt ‖((a 1 : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)‖ : ℝ) : ℂ) ≠ 0 := by

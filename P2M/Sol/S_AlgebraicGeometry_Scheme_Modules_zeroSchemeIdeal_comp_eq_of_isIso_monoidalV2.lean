@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le_monoidalV2
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_le_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_zeroSchemeIdeal_comp_eq_of_isIso_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme Scheme.Modules Scheme.Modules.zeroSchemeIdeal Scheme.Modules.zeroSchemeIdeal_comp_le_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules Modules.zeroSchemeIdeal Modules.zeroSchemeIdeal_comp_le_monoidalV2" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "zeroSchemeIdeal zeroSchemeIdeal_comp_le_monoidalV2" end AlgebraicGeometry.Scheme.Modules

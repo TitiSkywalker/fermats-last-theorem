@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Definitions.Def_WeierstrassCurve_VeluQuotientJInvariant
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_Delta_eq
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_cFour
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Definitions.Def_WeierstrassCurve_VeluQuotientJInvariant
+public import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_veluQuotient2_cFour
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluQuotient2_j
 
 open WeierstrassCurve WeierstrassCurve.Affine in

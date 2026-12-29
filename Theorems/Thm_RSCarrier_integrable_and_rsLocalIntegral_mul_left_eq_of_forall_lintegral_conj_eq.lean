@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import P2M.Util
-import P2M.Sol.S_RSCarrier_integrable_and_rsLocalIntegral_mul_left_eq_of_forall_lintegral_conj_eq
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import P2M.Util
+public import P2M.Sol.S_RSCarrier_integrable_and_rsLocalIntegral_mul_left_eq_of_forall_lintegral_conj_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

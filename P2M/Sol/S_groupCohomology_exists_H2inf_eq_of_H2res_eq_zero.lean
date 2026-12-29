@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_H2inf_eq_of_H2res_eq_zero
 
 set_option autoImplicit false
@@ -125,7 +131,7 @@ theorem solution
   have hr_mul : ∀ (g t : G), t ∈ S → r (g * t) = r g := fun g t ht => by
     have e : ((g * t : G) : G ⧸ S) = (g : G ⧸ S) := by
       rw [QuotientGroup.eq]
-      simpa [mul_inv_rev, mul_assoc] using S.inv_mem ht
+      simpa [mul_inv_rev] using S.inv_mem ht
     simp only [r, e]
   let c₂ : G → A := fun g => -F₁ (r g, (r g)⁻¹ * g)
   have hdc₂ : ∀ (g t : G), t ∈ S → d₁₂ A c₂ (g, t) = F₁ (g, t) := by

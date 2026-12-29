@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_TorsorGrading
-import Theorems.Thm_HopfAlgebra_blockPieces_torsor_core_of_isAlgClosed
-import Theorems.Thm_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_HopfAlgebra_TorsorGrading
+public import Theorems.Thm_HopfAlgebra_blockPieces_torsor_core_of_isAlgClosed
+public import Theorems.Thm_HopfAlgebra_exists_unit_pow_of_torsor_grading_nsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KummerO_exists_units_of_block_of_isAlgClosed
 
 set_option autoImplicit false

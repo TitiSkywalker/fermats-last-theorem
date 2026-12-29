@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -135,13 +141,13 @@ private lemma some_eq_some {W' : WeierstrassCurve.Affine K} {x₁ y₁ x₂ y₂
 lemma vcFun_leftInverse : Function.LeftInverse (vcInvFun C W) (vcFun C W) := by
   rintro (_ | ⟨x', y', h⟩)
   · rfl
-  · simp only [vcFun, vcInvFun]
+  · simp only [vcFun]
     exact some_eq_some (vcXInv_vcX x') (vcYInv_vcY x' y')
 
 lemma vcFun_rightInverse : Function.RightInverse (vcInvFun C W) (vcFun C W) := by
   rintro (_ | ⟨x, y, h⟩)
   · rfl
-  · simp only [vcFun, vcInvFun]
+  · simp only [vcInvFun]
     exact some_eq_some (vcX_vcXInv x) (vcY_vcYInv x y)
 
 variable (C W) in

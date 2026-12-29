@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ClassicalModularPolynomials
-import Theorems.Thm_ModularCurve_coeff_jNum_le_six
-import Theorems.Thm_ModularCurve_eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_ClassicalModularPolynomials
+public import Theorems.Thm_ModularCurve_coeff_jNum_le_six
+public import Theorems.Thm_ModularCurve_eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_phi_eq_phiTwo
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -127,7 +132,7 @@ theorem coeff_jNum_eq_LJ (i : ℕ) (hi : i < 7) : (PowerSeries.coeff i jNum : �
 theorem nf_jq : NF jq (-1) LJ := by
   refine ⟨PowerSeries.mk fun i => jq.coeff (-1 + i), eq_single_mul_ofPS jq (-1) (fun m hm => coeff_jq_of_lt hm), ?_⟩
   intro i hi
-  simp only [List.length_map, LJ, List.length_cons, List.length_nil] at hi
+  simp only [List.length_map, LJ, List.length_cons] at hi
   rw [PowerSeries.coeff_mk, coeff_jq_eq, coeff_jNum_eq_LJ i (by omega), getD_map_intCast]
 
 def LC : List ℤ := [-1, 744, -196884, 21493760, -864299970, 20245856256, -333202640600]
@@ -139,7 +144,7 @@ theorem nf_qTwist_neg_one_jq : NF (qTwist (-1 : ℚˣ) jq) (-1) LC := by
   simp only [List.length_map, LC, List.length_cons, List.length_nil] at hi
   rw [PowerSeries.coeff_mk, qTwist_coeff, coeff_jq_eq, coeff_jNum_eq_LJ i (by omega)]
   rw [getD_map_intCast]
-  interval_cases i <;> simp [LJ, LC, Units.val_zpow_eq_zpow_val] <;> norm_num
+  interval_cases i <;> simp [LJ, LC] <;> norm_num
 
 def LA : List ℤ := [1, 0, 0, 0, 744, 0, 0]
 
@@ -214,8 +219,7 @@ theorem nf_J22 : NF (qExpand ℚ 2 jq * qExpand ℚ 2 jq) (-4) [1, 0, 1488, 0, 9
 theorem nf_J23 : NF (qExpand ℚ 2 jq * qExpand ℚ 2 jq * qExpand ℚ 2 jq) (-6) [1, 0, 2232, 0, 2251260, 0, 1355202240] :=
   (nf_J22.mul nf_qExpand_two_jq).congr (by decide)
 
-theorem isPrimitiveRoot_neg_one : IsPrimitiveRoot ((-1 : ℚˣ) : ℚ) 2 := by
-  simpa using IsPrimitiveRoot.neg_one (R := ℚ) 0 (by norm_num)
+theorem isPrimitiveRoot_neg_one : IsPrimitiveRoot ((-1 : ℚˣ) : ℚ) 2 := IsPrimitiveRoot.neg_one (R := ℚ) 0 (by norm_num)
 
 theorem eval₂_qExpand_two_jq (P : Polynomial ℤ) :
     Polynomial.eval₂ (Int.castRingHom (LaurentSeries ℚ)) (qExpand ℚ 2 jq) P = qExpand ℚ 2 (evalAtJ P) := by
@@ -257,7 +261,7 @@ theorem phiTwo_coeff :
       ∀ n, 4 ≤ n → phiTwo.coeff n = 0 := by
   have hdeg : phiTwo.natDegree ≤ 3 := by unfold phiTwo; compute_degree!
   refine ⟨?_, ?_, ?_, ?_, fun n hn => Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)⟩ <;>
-    simp [phiTwo, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul]
+    simp [phiTwo, Polynomial.coeff_C, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul]
 
 theorem natDegree_phiTwoC : phiTwoC0.natDegree ≤ 3 ∧ phiTwoC1.natDegree ≤ 3 ∧ phiTwoC2.natDegree ≤ 3 := by
   refine ⟨?_, ?_, ?_⟩
@@ -374,19 +378,19 @@ theorem ModularPolynomialData.phi_eq_phiTwo' (data : ModularPolynomialData 2) : 
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C',
-            cA_6, cA_4, cA_2, cA_0, cB_6, cB_4, cB_2, cB_0, cC_6, cC_4, cC_2, cC_0, cAB_6, cAB_4, cAB_2, cAB_0, cAC_6, cAC_4, cAC_2, cAC_0, cBC_6, cBC_4, cBC_2, cBC_0, cABC_6, cABC_4, cABC_2, cABC_0, cJ2_6, cJ2_4, cJ2_2, cJ2_0, cJ22_6, cJ22_4, cJ22_2, cJ22_0, cJ23_6, cJ23_4, cJ23_2, cJ23_0]
+            cA_6, cA_4, cA_2, cA_0, cB_6, cB_4, cB_2, cB_0, cC_6, cC_4, cC_2, cC_0, cAB_6, cAB_4, cAB_2, cAB_0, cAC_6, cAC_4, cAC_2, cBC_6, cBC_4, cBC_2, cBC_0, cABC_6, cABC_4, cABC_2, cABC_0, cJ2_6, cJ2_4, cJ2_2, cJ2_0, cJ22_6, cJ22_4, cJ22_2, cJ22_0, cJ23_6, cJ23_4, cJ23_2, cJ23_0]
           norm_num [LA, LJ, LC, L2, Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
       · rw [p1, h1, e1]
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C',
-            cA_6, cA_4, cA_2, cA_0, cB_6, cB_4, cB_2, cB_0, cC_6, cC_4, cC_2, cC_0, cAB_6, cAB_4, cAB_2, cAB_0, cAC_6, cAC_4, cAC_2, cAC_0, cBC_6, cBC_4, cBC_2, cBC_0, cABC_6, cABC_4, cABC_2, cABC_0, cJ2_6, cJ2_4, cJ2_2, cJ2_0, cJ22_6, cJ22_4, cJ22_2, cJ22_0, cJ23_6, cJ23_4, cJ23_2, cJ23_0]
+            cA_6, cA_4, cA_2, cA_0, cB_6, cB_4, cB_2, cB_0, cC_6, cC_4, cC_2, cC_0, cAB_6, cAB_4, cAB_2, cAB_0, cAC_6, cAC_4, cAC_2, cAC_0, cBC_6, cBC_4, cBC_2, cBC_0, cABC_6, cABC_2, cABC_0, cJ2_6, cJ2_4, cJ2_2, cJ2_0, cJ22_6, cJ22_4, cJ22_2, cJ22_0, cJ23_6, cJ23_4, cJ23_2, cJ23_0]
           norm_num [LA, LJ, LC, L2, Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
       · rw [p2, h2, e2]
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C',
-            cA_6, cA_4, cA_2, cA_0, cB_6, cB_4, cB_2, cB_0, cC_6, cC_4, cC_2, cC_0, cAB_6, cAB_4, cAB_2, cAB_0, cAC_6, cAC_4, cAC_2, cAC_0, cBC_6, cBC_4, cBC_2, cBC_0, cABC_6, cABC_4, cABC_2, cABC_0, cJ2_6, cJ2_4, cJ2_2, cJ2_0, cJ22_6, cJ22_4, cJ22_2, cJ22_0, cJ23_6, cJ23_4, cJ23_2, cJ23_0]
+            cA_6, cA_4, cA_2, cA_0, cB_6, cB_4, cB_2, cB_0, cC_6, cC_4, cC_2, cC_0, cAB_6, cAB_4, cAB_2, cAB_0, cAC_6, cAC_4, cAC_2, cAC_0, cBC_6, cBC_4, cBC_2, cBC_0, cABC_6, cABC_4, cABC_2, cJ2_6, cJ2_4, cJ2_2, cJ2_0, cJ22_6, cJ22_4, cJ22_2, cJ22_0, cJ23_6, cJ23_4, cJ23_2, cJ23_0]
           norm_num [LA, LJ, LC, L2, Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
   ·
     rcases Nat.lt_or_ge k 4 with hk4 | hk4

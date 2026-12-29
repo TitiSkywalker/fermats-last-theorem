@@ -1,12 +1,15 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_bc_awayIsPushout_Y
 
 section MEGA_prelude_y_lean
@@ -401,7 +404,7 @@ theorem kw_no3a_wdp_mprt_aqcCR_q_comp_ambientFromR (V : WeierstrassCurve.Project
       = kw_no3a_wdp_mprt_zcdCR_fromR V i := by
   refine RingHom.ext fun r => ?_
   rw [HomogeneousLocalization.ext_iff_val, kw_no3a_wdp_mprt_aqcCR_fromR_val, RingHom.comp_apply]
-  simp only [kw_no3a_wdp_mprt_aqcCR_q, kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
+  simp only [kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk, kw_no3a_wdp_mprt_aqcCR_ambientFromRElem,
     HomogeneousLocalization.Away.map]
   rfl

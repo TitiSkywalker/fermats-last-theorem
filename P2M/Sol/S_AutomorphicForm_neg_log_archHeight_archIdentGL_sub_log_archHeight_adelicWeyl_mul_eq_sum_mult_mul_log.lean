@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_neg_log_archHeight_archIdentGL_sub_log_archHeight_adelicWeyl_mul_eq_sum_mult_mul_log
 
@@ -37,12 +43,12 @@ theorem topNormSq_pos {F : Type*} [NormedField F] (g : GL (Fin 2) F) :
 
 theorem rowNormSq_swap_mul {F : Type*} [NormedField F] (M : Matrix (Fin 2) (Fin 2) F) :
     rowNormSq (!![(0 : F), 1; 1, 0] * M) = topNormSq M := by
-  simp [rowNormSq, topNormSq, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [rowNormSq, topNormSq, Matrix.mul_apply]
 
 theorem norm_det_swap_mul {F : Type*} [NormedField F] (M : Matrix (Fin 2) (Fin 2) F) :
     ‖(!![(0 : F), 1; 1, 0] * M).det‖ = ‖M.det‖ := by
   rw [Matrix.det_mul, norm_mul]
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem log_aux (d r t : ℝ) (hd : 0 < d) (hr : 0 < r) (ht : 0 < t) :
     -Real.log (d / r) - Real.log (d / t) = Real.log (t * r / d ^ 2) := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_FirstOrderDeformation
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_FirstOrderDeformation
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_mem_firstOrderCocycles_iff
 
 set_option autoImplicit false
@@ -156,8 +161,8 @@ theorem pair_eq_iff (a b a' b' : k) :
   · intro h
     have h1 := congrArg TrivSqZeroExt.fst h
     have h2 := congrArg TrivSqZeroExt.snd h
-    simp only [TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_inl, fst_eps_mul, add_zero] at h1
-    simp only [TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, snd_eps_mul, TrivSqZeroExt.fst_inl, zero_add] at h2
+    simp only [TrivSqZeroExt.fst_add, fst_eps_mul, add_zero] at h1
+    simp only [TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, snd_eps_mul, zero_add] at h2
     exact ⟨h1, h2⟩
   · rintro ⟨rfl, rfl⟩; rfl
 
@@ -185,7 +190,7 @@ theorem coeff_single_iff (l : Fin d) (s : (Fin d ⊕ Fin d)) (c : k) (hG : MvPow
 include hF in
 theorem comm_iff [G₀.IsComm] (l : Fin d) :
     MvPowerSeries.subst (Sum.elim (fun j => (MvPowerSeries.X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) (DualNumber k))) fun j => MvPowerSeries.X (Sum.inl j)) (F l) = F l ↔ MvPowerSeries.subst (Sum.elim (fun j => (MvPowerSeries.X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) k)) fun j => MvPowerSeries.X (Sum.inl j)) (z l) = z l := by
-  rw [hF, subst_rename_lift2 (Sum.elim (fun j => (MvPowerSeries.X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) k)) fun j => MvPowerSeries.X (Sum.inl j)) (Sum.elim (fun j => (MvPowerSeries.X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) (DualNumber k))) fun j => MvPowerSeries.X (Sum.inl j)) (by rintro (j | j) <;> simp [MvPowerSeries.map_X])
+  rw [hF, subst_rename_lift2 (Sum.elim (fun j => (MvPowerSeries.X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) k)) fun j => MvPowerSeries.X (Sum.inl j)) (Sum.elim (fun j => (MvPowerSeries.X (Sum.inr j) : MvPowerSeries (Fin d ⊕ Fin d) (DualNumber k))) fun j => MvPowerSeries.X (Sum.inl j)) (by rintro (j | j) <;> simp)
     (by rintro (j | j) <;> exact MvPowerSeries.constantCoeff_X _), MvFormalGroup.IsComm.comm, lift2_eq_iff]
   exact ⟨fun h => h.2, fun h => ⟨rfl, h⟩⟩
 
@@ -210,7 +215,7 @@ theorem famL_eq : (Sum.elim (fun j => MvPowerSeries.subst (Sum.elim (fun l => (M
   rcases s with j | j
   · show MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) (DualNumber k))) (fun l => MvPowerSeries.X (Sum.inr (Sum.inl l)))) (F j) = lift2 (MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) k)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inl l)))) (G₀.toPowerSeries j)) (MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) k)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inl l)))) (z j))
     rw [hF]
-    exact subst_rename_lift2 _ _ (by rintro (l | l) <;> simp [MvPowerSeries.map_X]) (by rintro (l | l) <;> exact MvPowerSeries.constantCoeff_X _) _ _
+    exact subst_rename_lift2 _ _ (by rintro (l | l) <;> simp) (by rintro (l | l) <;> exact MvPowerSeries.constantCoeff_X _) _ _
   · show (MvPowerSeries.X (Sum.inr (Sum.inr j)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) (DualNumber k)) = lift2 (MvPowerSeries.X (Sum.inr (Sum.inr j))) 0
     rw [lift2_zero_right, MvPowerSeries.map_X]
 
@@ -223,7 +228,7 @@ theorem famR_eq : (Sum.elim (fun j => (MvPowerSeries.X (Sum.inl j) : MvPowerSeri
     rw [lift2_zero_right, MvPowerSeries.map_X]
   · show MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) (DualNumber k))) (fun l => MvPowerSeries.X (Sum.inr (Sum.inr l)))) (F j) = lift2 (MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) k)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inr l)))) (G₀.toPowerSeries j)) (MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) k)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inr l)))) (z j))
     rw [hF]
-    exact subst_rename_lift2 _ _ (by rintro (l | l) <;> simp [MvPowerSeries.map_X]) (by rintro (l | l) <;> exact MvPowerSeries.constantCoeff_X _) _ _
+    exact subst_rename_lift2 _ _ (by rintro (l | l) <;> simp) (by rintro (l | l) <;> exact MvPowerSeries.constantCoeff_X _) _ _
 
 include hF in
 

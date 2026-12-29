@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularForm_realize_eventuallyEq_div
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_coeffEmb_qExpand_jq
-import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Theorems.Thm_ModularCurve_exists_modularForm_realize_eventuallyEq_div
+public import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_eq_zero_of_jq_not_mem_of_realize_tendsto
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd
@@ -24,8 +26,7 @@ variable {k : ℤ}
 
 private theorem conj_T_zpow_mem_Gamma0 (N : ℕ) (σ : SL(2, ℤ)) :
     σ * ModularGroup.T ^ (N : ℤ) * σ⁻¹ ∈ CongruenceSubgroup.Gamma0 N := by
-  have h1 : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have h1 : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   have h2 : σ * ModularGroup.T ^ (N : ℤ) * σ⁻¹ ∈ CongruenceSubgroup.Gamma N :=
     (CongruenceSubgroup.Gamma_normal N).conj_mem _ h1 σ
   rw [CongruenceSubgroup.Gamma0_mem]
@@ -46,7 +47,7 @@ private theorem mapGL_T_zpow (N : ℕ) :
   rw [hval]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.upperRightHom]
+    simp
 
 private theorem natCast_mem_strictPeriods_translate (N : ℕ) (σ : SL(2, ℤ)) :
     (N : ℝ) ∈ Subgroup.strictPeriods
@@ -173,7 +174,7 @@ private theorem exists_chart {N : ℕ} [NeZero N] {F : ℍ → ℂ}
     · exact (continuous_const.mul (continuous_pow j)).continuousOn
     · rw [norm_mul, norm_pow]
       gcongr
-      exact le_of_lt (by simpa [Metric.mem_ball, dist_zero_right] using hz)
+      exact le_of_lt (by simpa [dist_zero_right] using hz)
   have huCA : ContinuousAt u 0 :=
     hucont.continuousAt (Metric.ball_mem_nhds _ (by norm_num))
   have hu0 : u 0 = P.coeff (P.order.toNat) := by
@@ -261,7 +262,7 @@ private theorem qExpansion_slash_ne_zero {N : ℕ} [NeZero N]
   apply hh
   have h1 : ⇑h = (0 : ℍ → ℂ) := by
     have h2 := congrArg (· ∣[k] (σ⁻¹ : SL(2, ℤ))) h0
-    simpa only [SL_slash, ← SlashAction.slash_mul, ← map_mul, mul_inv_cancel, map_one,
+    simpa only [← SlashAction.slash_mul, ← map_mul, mul_inv_cancel, map_one,
       SlashAction.slash_one, SlashAction.zero_slash] using h2
   ext τ
   rw [h1]
@@ -1132,7 +1133,7 @@ private theorem Dm_mul_mapGL {N : ℕ} [NeZero N] (A : SL(2, ℤ))
   rw [hL, hR]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [conjWitness, Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, mul_comm, hcR]
+    simp [conjWitness, Matrix.mul_apply, Matrix.map_apply, mul_comm, hcR]
 
 private theorem Gamma0_le_conj_Dm (N : ℕ) [NeZero N] :
     ((CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤
@@ -1244,7 +1245,7 @@ private theorem exists_im_lt_and_agree {F G : ℍ → ℂ}
         rwa [show ((σ • hShift τ₀ 0 : ℍ) : ℂ) = (w₀ : ℂ) from hpath_zero] at this
       exact h2.mono_left nhdsWithin_le_nhds
     · refine eventually_nhdsWithin_of_forall fun t ht => ?_
-      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+      simp only [Set.mem_compl_iff]
       intro heq
       have hw_eq : σ • hShift τ₀ t = w₀ :=
         UpperHalfPlane.ext heq

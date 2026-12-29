@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunits
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem mem_inertiaSubgroupIn_iff_forall {K L : Type*} [Field K] [Field L] [Alge
     · have hker : MulSemiringAction.toRingAut (A.decompositionSubgroup K) (IsLocalRing.ResidueField A) d = 1 := hd
       have h1 : d • IsLocalRing.residue A ⟨a, ha⟩ = IsLocalRing.residue A ⟨a, ha⟩ := by
         have := RingEquiv.congr_fun hker (IsLocalRing.residue A ⟨a, ha⟩)
-        simpa using this
+        exact this
       rw [← IsLocalRing.ResidueField.residue_smul] at h1
       rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff] at h1
       have h2 := ValuationSubring.coe_mem_nonunits_iff.mpr h1

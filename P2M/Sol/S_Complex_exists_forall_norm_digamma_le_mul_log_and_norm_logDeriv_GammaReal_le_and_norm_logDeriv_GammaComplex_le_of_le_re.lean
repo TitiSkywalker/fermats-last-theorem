@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_exists_forall_norm_digamma_le_mul_log_of_le_re
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_exists_forall_norm_digamma_le_mul_log_of_le_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_forall_norm_digamma_le_mul_log_and_norm_logDeriv_GammaReal_le_and_norm_logDeriv_GammaComplex_le_of_le_re
 
 set_option autoImplicit false

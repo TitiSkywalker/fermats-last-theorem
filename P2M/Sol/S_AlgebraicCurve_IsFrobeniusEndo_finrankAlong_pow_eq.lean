@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import Theorems.Thm_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import Theorems.Thm_AlgebraicCurve_finrank_frobeniusSubfield_eq_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_IsFrobeniusEndo_finrankAlong_pow_eq
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isFactorizableTestFn_chiDet_mul_of_continuous_of_isOfFinOrder
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem isLocallyConstant_of_continuous_of_finite_range {X Y : Type*} [Topologic
   intro y
   have h : f ⁻¹' {y} = (f ⁻¹' (Set.range f \ {y}))ᶜ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_compl_iff, Set.mem_diff, Set.mem_range_self,
+    simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_diff, Set.mem_range_self,
       true_and, not_not]
   rw [h, isOpen_compl_iff]
   exact ((hfin.subset Set.diff_subset).isClosed).preimage hc

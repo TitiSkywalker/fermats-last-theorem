@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import Theorems.Thm_Ideal_ramificationIdx_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+public import Theorems.Thm_Ideal_ramificationIdx_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -216,7 +221,7 @@ theorem irreducible_natCast_comap (hℓ : ((ℓ : ℕ) : N) ∈ V.nonunits) (E :
     have hab' : ((ℓ : ℕ) : N) = algebraMap E N a * algebraMap E N b := by
       have h := congrArg (fun t : V.comap (algebraMap E N) =>
         algebraMap E N ((V.comap (algebraMap E N)).subtype t)) hab
-      simp only [map_natCast, map_mul] at h
+      simp only [map_natCast] at h
       exact h
     have hb0 : algebraMap E N b ≠ 0 := by
       intro h0; rw [h0, mul_zero] at hab'; exact hℓ0N hab'

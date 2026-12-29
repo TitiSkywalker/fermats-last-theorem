@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_foldr_archDeriv_comm_of_ne_place
-import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
-import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_foldr_archDeriv_comm_of_ne_place
+public import Theorems.Thm_AutomorphicForm_archDerivAt_commutator_of_isArchSmoothAt
+public import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAt_foldr_archDeriv_eq_foldr_archDeriv_archCasimirAt
 
 set_option autoImplicit false
@@ -90,7 +93,7 @@ theorem casimir_eq_lin3 {w : InfinitePlace K} (hw : w.IsReal) (ψ : AdelicGL2 (�
     archCasimirAt hw ψ = (-(1 / 4 : ℂ)) • archDerivAt hw .H (archDerivAt hw .H ψ) + (1 / 2 : ℂ) • archDerivAt hw .H ψ +
       (-1 : ℂ) • archDerivAt hw .E (archDerivAt hw .Fm ψ) := by
   funext g
-  simp only [archCasimirAt, Pi.add_apply, Pi.neg_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archCasimirAt, Pi.add_apply, Pi.neg_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem D1_casimir (d : Dir K) {w : InfinitePlace K} (hw : w.IsReal) {ψ : AdelicGL2 (𝓞 K) K → ℂ}
@@ -153,7 +156,7 @@ theorem comm_E {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : IsArchSmoothAt hw ψ) 
     D1_casimir (R hw .E) hw (sH.archDerivAt .H) sH (sF.archDerivAt .E)
   rw [hD, casimir_eq_lin3, e2, e3, e1, e5]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem comm_Fm {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : IsArchSmoothAt hw ψ) :
@@ -177,7 +180,7 @@ theorem comm_Fm {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : IsArchSmoothAt hw ψ)
     D1_casimir (R hw .Fm) hw (sH.archDerivAt .H) sH (sF.archDerivAt .E)
   rw [hD, casimir_eq_lin3, f2, f3, f4, f1]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem comm_same (x : ArchDir) {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : IsArchSmoothAt hw ψ) :

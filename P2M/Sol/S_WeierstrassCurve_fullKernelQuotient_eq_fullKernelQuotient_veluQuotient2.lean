@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_fullKernelQuotient_eq_fullKernelQuotient_veluQuotient2.WeierstrassCurve WeierstrassCurve.Affine"
@@ -115,7 +120,7 @@ private theorem _root_.WeierstrassCurve.veluGx_velu2 {x₀ y₀ x y : F} (hP : W
       = W.velu2YNum x₀ y₀ (x₀ + e) (y₀ + L * e) / e ^ 3 := by
     rw [W.velu2Y_eq_div x₀ y₀ _ hx, hsub]
   rw [hX, hY]
-  simp only [veluGx, velu2XNum, velu2YNum, Affine.addX, Affine.addY, Affine.negAddY,
+  simp only [veluGx, velu2YNum, Affine.addX, Affine.addY, Affine.negAddY,
     Affine.negY, veluQuotient2_a₁, veluQuotient2_a₂, veluQuotient2_a₄] at key ⊢
   field_simp
   linear_combination key

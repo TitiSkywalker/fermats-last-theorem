@@ -1,58 +1,39 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isCubicInductionDataOn_whittakerLoc_eq_of_mem_gl3CyclicSubspace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_nonempty_automorphyDatum31_of_zeta_fe
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker3_eq_mul_prod_hasWhittakerMultOne_of_isCuspidalAlong
-import Theorems.Thm_LanglandsTunnell_CubicInduction_summable_growth_continuous_halfPlane_integrable_of_isGaugeMajorised3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_isCosetEigenfunction
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_congruenceK1_torusValues_of_isCubicInductionDataOn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_principalLevel_le_of_isRamifiedIn_of_isCubicInductionDataOn_of_conductorBound
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_hasConductorExponentAt_le_finsum_pinnedExp_of_eulerCoeff_eq_inducedE3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_hasConductorExponentAt_le_inducedLevelAt_of_eulerCoeff_eq_inducedE3
-import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionData_dualWhittaker_eq_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isGL3PsiWhittakerFn_isInducedSphericalAt_of_not_isBadPlace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_entire_eulerTwist_induced_of_not_exists_eq_pow_inertiaDeg
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_rootSize_bound_of_isInducedSphericalAt_of_isUnitaryChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_whittaker3_of_forall_upperUnipotent3_mul_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finite_setOf_isBadPlace_of_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_isGaugeMajorised3_of_eq_mul_prod
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSum_whittaker3_mirabolicTranslate_mul_of_summable_of_isCuspidalAlong
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasIotaMoments_and_dualForm_of_hasSum_of_hasWhittakerHalfPlane
-import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_isCuspidalAlong_isModerateGrowth3_dualForm
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_eval_inducedEulerPoly_eq_of_finrank_le_three
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_exists_localWhittaker_saturated_and_laurent_fe_of_mem_bad
-import Theorems.Thm_LanglandsTunnell_Converse_isArchCompAt_comp_idelicNorm_genuineBaseChange
-import Theorems.Thm_LanglandsTunnell_Converse_chiDetGL_eq_prod_localChar_det_componentAt3_of_isArchCompAt_zero_zero
-import Theorems.Thm_LanglandsTunnell_Converse_exists_even_isAdmissibleTwist_hasConductorExponentAt_of_three_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_isCuspidalAlong_and_whittaker3_fnTwist3_eq_chiDetGL_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker_zeta_fe_of_forall_not_mem_isInducedSphericalAt_of_arch
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedCoeff_mul_comp_idelicNorm_and_isBadPlace_iff_of_conductorExponentAt_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedE3_eq_pow_three_mul_of_fibre_eq_pow_inertiaDeg_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_and_hasWhittakerMultOne_of_eq_mul_det
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isInducedSphericalAt_iff_and_hasSphericalTorusValuesAt_iff_localChar_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_not_exists_eq_pow_inertiaDeg_mul_comp_idelicNorm_of_not_exists
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isCubicInductionDataOn_whittakerLoc_eq_of_mem_gl3CyclicSubspace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_nonempty_automorphyDatum31_of_zeta_fe
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker3_eq_mul_prod_hasWhittakerMultOne_of_isCuspidalAlong
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_isCosetEigenfunction
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_congruenceK1_torusValues_of_isCubicInductionDataOn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_principalLevel_le_of_isRamifiedIn_of_isCubicInductionDataOn_of_conductorBound
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_hasConductorExponentAt_le_finsum_pinnedExp_of_eulerCoeff_eq_inducedE3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isGL3PsiWhittakerFn_isInducedSphericalAt_of_not_isBadPlace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_entire_eulerTwist_induced_of_not_exists_eq_pow_inertiaDeg
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_rootSize_bound_of_isInducedSphericalAt_of_isUnitaryChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_whittaker3_of_forall_upperUnipotent3_mul_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_isGaugeMajorised3_of_eq_mul_prod
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSum_whittaker3_mirabolicTranslate_mul_of_summable_of_isCuspidalAlong
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasIotaMoments_and_dualForm_of_hasSum_of_hasWhittakerHalfPlane
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_exists_localWhittaker_saturated_and_laurent_fe_of_mem_bad
+public import Theorems.Thm_LanglandsTunnell_Converse_chiDetGL_eq_prod_localChar_det_componentAt3_of_isArchCompAt_zero_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_isCuspidalAlong_and_whittaker3_fnTwist3_eq_chiDetGL_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_whittaker_zeta_fe_of_forall_not_mem_isInducedSphericalAt_of_arch
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedCoeff_mul_comp_idelicNorm_and_isBadPlace_iff_of_conductorExponentAt_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedE3_eq_pow_three_mul_of_fibre_eq_pow_inertiaDeg_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_and_hasWhittakerMultOne_of_eq_mul_det
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isInducedSphericalAt_iff_and_hasSphericalTorusValuesAt_iff_localChar_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_not_exists_eq_pow_inertiaDeg_mul_comp_idelicNorm_of_not_exists
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isCubicInductionDataOn_arch_torusValues_localPackage_bad
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions IsDedekindDomain.HeightOneSpectrum.instSeparableSpaceAdicCompletionOfCountable_definitions Deep.NTSupply.instNormalRayClassSubgroup instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions FLT.SpectralSide.instCompactSpaceMatrix WhittakerBlock.sigmaCompactSpace_adelicGL3 ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE
@@ -105,14 +86,14 @@ private theorem dual_row_two (k : GL (Fin 3) L) (j : Fin 3) :
 private theorem dual_row_one (k : GL (Fin 3) L) (j : Fin 3) :
     ((longWeyl3 * transposeInv3 k : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) 1 j =
       ((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) j 1 := by
-  simp [longWeyl3, transposeInv3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [longWeyl3, transposeInv3, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem dual_entry_20 (k : GL (Fin 3) L) :
     ((longWeyl3 * transposeInv3 k : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) 2 0 =
       ((k : Matrix (Fin 3) (Fin 3) L).det)⁻¹ * bottomMinor k 1 2 := by
   rw [dual_row_two, inv_apply', Matrix.adjugate_fin_three]
   simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons, bottomMinor]
+    Matrix.head_cons, bottomMinor]
   first | done | ring
 
 private theorem dual_entry_21 (k : GL (Fin 3) L) :
@@ -120,7 +101,7 @@ private theorem dual_entry_21 (k : GL (Fin 3) L) :
       ((k : Matrix (Fin 3) (Fin 3) L).det)⁻¹ * -bottomMinor k 0 2 := by
   rw [dual_row_two, inv_apply', Matrix.adjugate_fin_three]
   simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons, bottomMinor]
+    Matrix.head_cons, bottomMinor]
   first | done | ring
 
 private theorem dual_entry_22 (k : GL (Fin 3) L) :
@@ -137,7 +118,7 @@ private theorem dual_minor_01 (k : GL (Fin 3) L) :
   have hd := det_ne_zero' k
   simp only [bottomMinor, dual_row_one, dual_row_two, inv_apply', Matrix.adjugate_fin_three]
   simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons]
+    Matrix.head_cons]
   field_simp
   rw [Matrix.det_fin_three]
   ring
@@ -287,7 +268,7 @@ private theorem componentAt3_longWeyl3 (v : HeightOneSpectrum (𝓞 F)) :
   change (AdelicLevel.finAdeleEval (𝓞 F) F v) (AdelicLevel.adeleFin (𝓞 F) F
       (((longWeyl3 : AdelicGL 3 (𝓞 F) F) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 F) F)) i j)) =
     ((longWeyl3 : GL (Fin 3) (v.adicCompletion F)) : Matrix (Fin 3) (Fin 3) (v.adicCompletion F)) i j
-  fin_cases i <;> fin_cases j <;> simp [longWeyl3]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem archPlaceComponent3_longWeyl3 (w : InfinitePlace F) :
     archPlaceComponent3 F w longWeyl3 = longWeyl3 := by
@@ -295,7 +276,7 @@ private theorem archPlaceComponent3_longWeyl3 (w : InfinitePlace F) :
   change (AdelicLevel.archEval F w) (AdelicLevel.adeleArch (𝓞 F) F
       (((longWeyl3 : AdelicGL 3 (𝓞 F) F) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 F) F)) i j)) =
     ((longWeyl3 : GL (Fin 3) w.Completion) : Matrix (Fin 3) (Fin 3) w.Completion) i j
-  fin_cases i <;> fin_cases j <;> simp [longWeyl3]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem finRoot₁_dualArg (v : HeightOneSpectrum (𝓞 F)) (g : AdelicGL 3 (𝓞 F) F) :
     finRoot₁ F v (longWeyl3 * transposeInv3 g) = finRoot₂ F v g := by
@@ -405,12 +386,12 @@ private noncomputable def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRin
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, archMat3, AdelicLevel.adeleArch_apply]
+  simp [RingHom.mapMatrix_apply, archMat3, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, archMat3, AdelicLevel.adeleFin_apply]
+  simp [RingHom.mapMatrix_apply, archMat3, AdelicLevel.adeleFin_apply]
 
 private theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -626,7 +607,7 @@ private theorem central_of_mem_gl3CyclicSubspace {F : Type*} [CommRing F] {R : T
   · intro f₁ f₂ _ _ h₁ h₂ t h
     simp only [Pi.add_apply, h₁ t h, h₂ t h, mul_add]
   · intro c f _ hf t h
-    simp only [Pi.smul_apply, hf t h, smul_eq_mul]
+    simp only [Pi.smul_apply, hf t h]
     ring
 
 private theorem admissible_of_mem_gl3CyclicSubspace {F : Type*} [CommRing F] [TopologicalSpace (GL (Fin 3) F)]
@@ -793,7 +774,7 @@ private theorem conductor_floor (ω : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (
 
 private theorem norm_localChar (ω : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (hu : IsUnitaryChar (𝓞 ℚ) ℚ ω)
     (v : HeightOneSpectrum (𝓞 ℚ)) (z : (v.adicCompletion ℚ)ˣ) : ‖((localChar ω v z : ℂˣ) : ℂ)‖ = 1 := by
-  simp only [localChar, MonoidHom.comp_apply]
+  simp only [localChar]
   exact hu _
 
 private theorem isGlobalAddChar_inv (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (hψ : IsGlobalAddChar ℚ ψ) :
@@ -969,7 +950,7 @@ private theorem centralScalarGL_ideleAt (v : HeightOneSpectrum (𝓞 ℚ)) (t : 
     · subst hij
       simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply, hval,
         AdelicLevel.finIncl_apply_fst]
-    · simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply, hij]
+    · simp [Matrix.map_apply, AdelicLevel.adeleArch_apply, hij]
       rfl
   · rw [mapMatrix_fin_finMatN]
     refine matrixFin_ext (Fin 3) (𝓞 ℚ) ℚ fun w => ?_
@@ -979,10 +960,9 @@ private theorem centralScalarGL_ideleAt (v : HeightOneSpectrum (𝓞 ℚ)) (t : 
       ext i j
       by_cases hij : i = j
       · subst hij
-        simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+        simp [Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
           hval, AdelicLevel.finIncl_apply_snd, AdelicLevel.localUnit_apply_self]
-      · simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
-          hij]
+      · simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, hij]
         rfl
     · rw [mapMatrix_localMatN_of_ne (Fin 3) (𝓞 ℚ) ℚ v _ hw]
       ext i j
@@ -990,8 +970,7 @@ private theorem centralScalarGL_ideleAt (v : HeightOneSpectrum (𝓞 ℚ)) (t : 
       · subst hij
         simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
           hval, AdelicLevel.finIncl_apply_snd, AdelicLevel.localUnit_apply_of_ne (𝓞 ℚ) ℚ v t hw]
-      · simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
-          hij]
+      · simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply, hij]
         rfl
 
 private theorem local_central (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (W : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
@@ -1289,7 +1268,7 @@ private theorem coreP
     · show (ω * χ₀ ^ 3) _ = 1
       rw [MonoidHom.mul_apply, MonoidHom.pow_apply, hω.1.1 u, hχ₀.1 u, one_pow, mul_one]
     · show Continuous fun x => (ω * χ₀ ^ 3) x
-      simp only [MonoidHom.mul_apply, MonoidHom.pow_apply]
+      simp only [MonoidHom.mul_apply]
       exact hωc.mul (hχ₀.2.1.pow 3)
     · show ‖(((ω * χ₀ ^ 3) x : ℂˣ) : ℂ)‖ = 1
       rw [MonoidHom.mul_apply, MonoidHom.pow_apply, Units.val_mul, Units.val_pow_eq_pow_val, norm_mul, norm_pow,

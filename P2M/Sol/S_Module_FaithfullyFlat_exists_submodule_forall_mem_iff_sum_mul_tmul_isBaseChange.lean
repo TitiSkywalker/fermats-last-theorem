@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Algebra_DescentCofaces
-import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Algebra_DescentCofaces
+public import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_exists_submodule_forall_mem_iff_sum_mul_tmul_isBaseChange
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem transl_neg_transl {S : Type*} [CommRing S] (u : G → S) (hu : CompleteO
     funext K
     by_cases hK : K = 0
     · subst hK
-      simp only [zero_sub, Pi.single_eq_same]
+      simp only [Pi.single_eq_same]
       rw [← hu.complete]
       refine (Fintype.sum_equiv (Equiv.neg G) _ _ (fun i => ?_))
       simp [(hu.idem (-i)).eq]
@@ -329,7 +334,7 @@ theorem cY_lTensor_comm (t : (G → A) ⊗[R] (A ⊗[R] A)) (k : G) :
   | tmul f z =>
     induction z using TensorProduct.induction_on with
     | zero =>
-      simp only [TensorProduct.tmul_zero, LinearMap.map_zero, LinearEquiv.map_zero, Pi.zero_apply]
+      simp only [TensorProduct.tmul_zero, LinearMap.map_zero, LinearEquiv.map_zero]
       exact (map_zero (σ R A)).symm
     | add x y hx hy =>
       rw [TensorProduct.tmul_add, map_add, map_add, Pi.add_apply, hx, hy, map_add, Pi.add_apply, map_add]

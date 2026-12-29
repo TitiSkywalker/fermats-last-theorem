@@ -1,38 +1,37 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_sub_one_pow_mul_eq_of_isOrbitalIntegralOn_scalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_isLocallyConstant_hasCompactSupport_norm_sub_one_mul_eq_of_isOrbitalIntegral_scalar_mul_diagUnits2
-import Theorems.Thm_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
-import Theorems.Thm_MeasureTheory_exists_forall_norm_le_mul_prod_and_norm_integral_cexp_mul_le_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_sum_eq_neg_sum_log_absNorm_mul
-import Theorems.Thm_MeasureTheory_exists_summable_forall_norm_setIntegral_mul_cexp_le_prod_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_pos_of_forall_integral_adelicGLHaar_eq_mul_integral_mul_prod
-import Theorems.Thm_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
-import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_WindingDatum_sum_mul_coeff_eq_tsum_mul_tsum
-import Theorems.Thm_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_sub_one_pow_mul_eq_of_isOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2_of_ne_one
-import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_normAtPlace_eq_exp_div_mult_polarCoord_units
-import Theorems.Thm_NumberField_exists_subgroup_units_valuationOfNeZero_eq_one_inf_torsion_eq_bot_existsUnique_coset_of_isOpen
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_norm_apply_units_eq_prod_norm_rpow_of_continuous
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_norm_apply_units_eq_one_of_valuation_eq_one_and_exists_isOpen_subgroup_apply_eq_one
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_NumberField_exists_addSubgroup_discreteTopology_units_log_valuation_div_sum_eq_neg_sum_log_pow_mul
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_sub_one_pow_mul_eq_of_isOrbitalIntegralOn_scalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_isLocallyConstant_hasCompactSupport_norm_sub_one_mul_eq_of_isOrbitalIntegral_scalar_mul_diagUnits2
+public import Theorems.Thm_NumberField_Idele_contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
+public import Theorems.Thm_MeasureTheory_exists_forall_norm_le_mul_prod_and_norm_integral_cexp_mul_le_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_MeasureTheory_exists_summable_forall_norm_setIntegral_mul_cexp_le_prod_of_contDiff_of_periodic
+public import Theorems.Thm_MeasureTheory_hasSum_fourierCoeff_pi_mul_cexp_of_continuous_of_periodic_of_summable
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_pos_of_forall_integral_adelicGLHaar_eq_mul_integral_mul_prod
+public import Theorems.Thm_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
+public import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_WindingDatum_sum_mul_coeff_eq_tsum_mul_tsum
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_sub_one_pow_mul_eq_of_isOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2_of_ne_one
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_normAtPlace_eq_exp_div_mult_polarCoord_units
+public import Theorems.Thm_NumberField_exists_subgroup_units_valuationOfNeZero_eq_one_inf_torsion_eq_bot_existsUnique_coset_of_isOpen
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_norm_apply_units_eq_prod_norm_rpow_of_continuous
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_norm_apply_units_eq_one_of_valuation_eq_one_and_exists_isOpen_subgroup_apply_eq_one
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_isOpen_subgroup_forall_apply_mul_eq_of_isLocallyConstant_of_hasCompactSupport
 
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_partAt_algebraMap_eq_prod_norm_pow_mult_mul_prod_norm
-import Theorems.Thm_NumberField_exists_addSubgroup_forall_finsum_units_mul_prod_zpow_neg_mul_sum_integral_window_eq_sum_tsum_ite_of_contDiff_of_isLocallyConstant
-import P2M.Util
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_partAt_algebraMap_eq_prod_norm_pow_mult_mul_prod_norm
+public import Theorems.Thm_NumberField_exists_addSubgroup_forall_finsum_units_mul_prod_zpow_neg_mul_sum_integral_window_eq_sum_tsum_ite_of_contDiff_of_isLocallyConstant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_finsum_mul_prod_zpow_neg_mul_ideleNorm_mul_integral_orbital_eq_sum_tsum_ite_of_smul_eq_map_partAt_of_ne_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv
@@ -261,7 +260,7 @@ theorem solution
     have hmem := (hΛ_mem γ).1 hγ
     have hR1 := hΛf_pf _ hmem
     have hsl : sl γ.1 = ∑ i, γ.1 i := by
-      simp [sl, LinearMap.sum_apply]
+      simp [sl]
     rw [hsl]
     simp only at hR1
     rw [hR1]
@@ -293,7 +292,7 @@ theorem solution
       have h : IsUnit (u : Kv) ∧ IsUnit (z : Kv) := ⟨u.isUnit, z.isUnit⟩
       simp only [Φf, dif_pos h]
       congr 1
-      ext <;> simp [IsUnit.unit_spec]
+      ext <;> simp
     have hΦfι : ∀ q, Φf (ι q) = Φ q := fun q => hval q.1 q.2
 
     set Kc : Set (Kv × Kv) := ι '' tsupport Φ
@@ -302,7 +301,7 @@ theorem solution
       intro x hx
       by_cases h : IsUnit x.1 ∧ IsUnit x.2
       · have hx' : x = ι (h.1.unit, h.2.unit) := by
-          simp [ι, IsUnit.unit_spec]
+          simp [ι]
         rw [hx', hΦfι]
         apply image_eq_zero_of_notMem_tsupport
         intro hmem
@@ -318,7 +317,7 @@ theorem solution
           refine ⟨Units.isEmbedding_val₀, ?_⟩
           have hr : Set.range (Units.val : Kvˣ → Kv) = {x | x ≠ 0} := by
             ext x
-            simp only [Set.mem_range, Set.mem_setOf_eq]
+            simp only [Set.mem_setOf_eq]
             exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
           rw [hr]
           exact isOpen_ne
@@ -448,7 +447,7 @@ theorem solution
     · intro v hv
       have hset : ((ULC v ⊓ ⨅ ξ ∈ Ξ, UTc v ξ : Subgroup (v.adicCompletion K)ˣ) : Set (v.adicCompletion K)ˣ) =
           (ULC v : Set (v.adicCompletion K)ˣ) ∩ ⋂ ξ ∈ Ξ, (UTc v ξ : Set (v.adicCompletion K)ˣ) := by
-        simp [Subgroup.coe_inf, Subgroup.coe_iInf]
+        simp [Subgroup.coe_inf]
       rw [hset]
       exact (hULC v hv).1.inter (isOpen_biInter_finset fun ξ hξ => (hUTc v ξ hξ).1)
     · intro v hv t ht b z
@@ -485,7 +484,7 @@ theorem solution
     obtain ⟨q, hq, hpq⟩ := hΦa_Ca p (subset_tsupport _ (Function.mem_support.2 hp))
     refine ⟨q.2, ⟨q, hq, rfl⟩, ?_⟩
     rw [hpq]
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
   have hR4 := fun (ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ) (hξ : ξ ∈ Ξ) =>
     NumberField.Idele.contDiff_and_exists_isCompact_and_isLocallyConstant_integral_mul_window_prod_map_partAt_of_isCompact
       K νZK SK ξ (hΞc ξ hξ) Φa hΦa_smooth hΦa_cs (Prod.snd '' Ca) (hCa.image continuous_snd) hΦa0 Φf
@@ -577,7 +576,7 @@ theorem solution
       rw [AutomorphicForm.coe_finComponent_glFin_centralScalar_mul_diagUnits2]
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, huv, hzv, h1v, h1v', Matrix.mul_apply, Fin.sum_univ_two]
+        simp [diagUnits2, Matrix.GeneralLinearGroup.scalar, huv, hzv, h1v, h1v', Matrix.mul_apply, Fin.sum_univ_two]
     have h1 : (u : K) - 1 ≠ 0 := sub_ne_zero.2 hu
 
     have hN : NumberField.TateGlobal.ideleNorm K

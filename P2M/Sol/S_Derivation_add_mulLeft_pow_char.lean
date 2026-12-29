@@ -1,13 +1,19 @@
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Choose.Dvd
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.GroupTheory.GroupAction.Ring
-import Mathlib.Algebra.GroupWithZero.Action.Defs
-import P2M.Util
+module
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.Choose.Dvd
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.Algebra.GroupWithZero.Action.Defs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Derivation_add_mulLeft_pow_char
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ private lemma key (d : Derivation R F F) (a s : F) (i : ℕ) :
         + LinearMap.mulLeft R (d s + a * s) * d.toLinearMap ^ i := by
   ext f
   simp only [mul_app, LinearMap.add_apply, mulLeft_app, dtl_app, pow_succ',
-    Derivation.leibniz, smul_eq_mul]
+    Derivation.leibniz]
   ring
 
 private lemma struct (d : Derivation R F F) (a : F) (n : ℕ) :
@@ -48,7 +54,7 @@ private lemma struct (d : Derivation R F F) (a : F) (n : ℕ) :
           n.choose i • (LinearMap.mulLeft R (sseq d a (n - i)) * d.toLinearMap ^ i) := by
   induction n with
   | zero =>
-      simp [sseq_zero, LinearMap.mulLeft_one, ← Module.End.one_eq_id, mul_one, one_mul]
+      simp [sseq_zero, LinearMap.mulLeft_one, ← Module.End.one_eq_id, one_mul]
   | succ n ih =>
       have hterm : ∀ i ∈ Finset.range (n + 1),
           (d.toLinearMap + LinearMap.mulLeft R a)
@@ -65,7 +71,7 @@ private lemma struct (d : Derivation R F F) (a : F) (n : ℕ) :
             + LinearMap.mulLeft R (sseq d a (n + 1)) := by
         rw [Finset.sum_range_succ']
         conv_rhs => rw [Finset.sum_range_succ]
-        simp [Nat.succ_sub_succ, Nat.choose_succ_self, Nat.choose_zero_right]
+        simp [Nat.succ_sub_succ, Nat.choose_succ_self]
       have hR : (∑ j ∈ Finset.range (n + 1 + 1),
             (n + 1).choose j • (LinearMap.mulLeft R (sseq d a (n + 1 - j)) * d.toLinearMap ^ j))
           = ((∑ i ∈ Finset.range (n + 1),
@@ -85,7 +91,7 @@ private lemma struct (d : Derivation R F F) (a : F) (n : ℕ) :
 
 private lemma char_nsmul_zero (p : ℕ) [CharP F p] (x : F →ₗ[R] F) : p • x = 0 := by
   ext f
-  simp [nsmul_eq_mul, CharP.cast_eq_zero]
+  simp [CharP.cast_eq_zero]
 
 private theorem iterate_form (p : ℕ) [Fact p.Prime] [CharP F p] (d : Derivation R F F) (a : F) :
     (d.toLinearMap + LinearMap.mulLeft R a) ^ p
@@ -97,7 +103,7 @@ private theorem iterate_form (p : ℕ) [Fact p.Prime] [CharP F p] (d : Derivatio
         obtain ⟨c, hc⟩ := hp.dvd_choose_self hne (Finset.mem_range.mp hi)
         rw [hc, mul_smul, char_nsmul_zero])]
   simp [Nat.choose_zero_right, Nat.choose_self, sseq_zero,
-    LinearMap.mulLeft_one, ← Module.End.one_eq_id, mul_one, one_mul]
+    ← Module.End.one_eq_id, mul_one, one_mul]
   abel
 
 private theorem head_b_of_collapse (p : ℕ) [Fact p.Prime] [CharP F p] (d : Derivation R F F) (a : F)
@@ -124,8 +130,7 @@ private lemma dm_rel2 (d : Derivation R F F) (b : F) :
     d.toLinearMap * LinearMap.mulLeft R b
       = LinearMap.mulLeft R b * d.toLinearMap + LinearMap.mulLeft R (d b) := by
   ext f
-  simp only [mul_app2, LinearMap.add_apply, mulLeft_app2, dtl_app2, Derivation.leibniz,
-    smul_eq_mul]
+  simp only [mul_app2, LinearMap.add_apply, mulLeft_app2, dtl_app2, Derivation.leibniz]
   ring
 
 private lemma mulLeft_pow' (a : F) (n : ℕ) :
@@ -226,7 +231,7 @@ private lemma adSeq_expand (z w : Polynomial (F →ₗ[R] F)) (n : ℕ) :
       conv_rhs => rw [Finset.sum_range_succ']
       conv_lhs => rw [Finset.sum_range_succ']
       simp only [Nat.succ_sub_succ, Nat.sub_zero, pow_zero, mul_one, Nat.choose_zero_right,
-        Nat.cast_one, one_smul]
+        Nat.cast_one]
       have hext : (∑ i ∈ Finset.range n,
             ((-1:ℤ)^(i+1) * (n.choose (i+1) : ℤ)) • (z ^ (n - i) * w * z ^ (i+1)))
           = ∑ i ∈ Finset.range (n+1),

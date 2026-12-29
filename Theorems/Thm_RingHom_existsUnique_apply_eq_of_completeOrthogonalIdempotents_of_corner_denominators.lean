@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_RingHom_existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_RingHom_existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem RingHom.existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
     (K : Type) [CommRing K] (ι : Type) [Fintype ι] [DecidableEq ι]

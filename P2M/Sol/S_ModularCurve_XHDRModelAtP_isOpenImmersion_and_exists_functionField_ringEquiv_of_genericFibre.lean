@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isOpenImmersion_and_exists_functionField_ringEquiv_of_genericFibre
 
 set_option autoImplicit false
@@ -125,7 +130,6 @@ theorem solution
   change 𝔛.Meta.ffEquiv.symm ((e1.hom ≫ e2.hom).hom
     ((Limits.pullback (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ))).germToFunctionField U a)) = _
   congr 1
-  simp only [e1, e2, TopCat.Presheaf.stalkCongr_hom, asIso_hom, CommRingCat.comp_apply,
-    Scheme.germToFunctionField]
+  simp only [e1, e2, TopCat.Presheaf.stalkCongr_hom, asIso_hom, CommRingCat.comp_apply]
   rw [TopCat.Presheaf.germ_stalkSpecializes_apply]
   erw [Scheme.Hom.germ_stalkMap_apply]

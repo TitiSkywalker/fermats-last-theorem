@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallyUnramified_of_forall_isAlgClosed_formallyUnramified_tensorProduct_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_geometricFibre_formallyUnramified
 
 set_option autoImplicit false
@@ -117,14 +122,14 @@ theorem fibre_step
     have h2 := Scheme.Hom.appLE_comp_appLE iX φ U.1 V.1 (iX ⁻¹ᵁ V.1) e le_rfl
     rw [appLE_congr_hom hcomm] at h2
     have := congrArg (fun t => CommRingCat.Hom.hom t a) (h1.trans h2.symm)
-    simpa using this
+    exact this
   have F2 : ∀ y, (φ'.appLE (iY ⁻¹ᵁ U.1) (iX ⁻¹ᵁ V.1) e').hom ((q'.appLE ⊤ (iY ⁻¹ᵁ U.1) le_top).hom y) =
       (p'.appLE ⊤ (iX ⁻¹ᵁ V.1) le_top).hom y := by
     intro y
     have h1 := Scheme.Hom.appLE_comp_appLE φ' q' ⊤ (iY ⁻¹ᵁ U.1) (iX ⁻¹ᵁ V.1) le_top e'
     rw [appLE_congr_hom hq'] at h1
     have := congrArg (fun t => CommRingCat.Hom.hom t y) h1
-    simpa using this
+    exact this
 
   have key : (Algebra.TensorProduct.map (IsScalarTower.toAlgHom S (Y.presheaf.obj (Opposite.op U.1)) (X.presheaf.obj (Opposite.op V.1))) (AlgHom.id S k)).toRingHom =
       eB.symm.toRingEquiv.toRingHom.comp ((φ'.appLE (iY ⁻¹ᵁ U.1) (iX ⁻¹ᵁ V.1) e').hom.comp eA.toRingEquiv.toRingHom) := by

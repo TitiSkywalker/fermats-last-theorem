@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_HopfAlgebra_bijective_withConv_algHomComp_of_finite_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_withConv_equiv_padic_of_withConv_equiv_algebraicClosure
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem solution
     intro g a
     have := congrArg (fun φ : WithConv (A →ₐ[ℚ] AlgebraicClosure ℚ_[p]) => φ.ofConv a)
       (θ.apply_symm_apply g)
-    simpa only [θ, Equiv.ofBijective_apply, AlgHom.comp_apply, WithConv.ofConv_toConv] using this
+    simpa only [θ, Equiv.ofBijective_apply, AlgHom.comp_apply] using this
   refine ⟨θ.symm.trans eA, fun f g => ?_, fun σ f g hfg => ?_⟩
   ·
     show eA (θ.symm (f * g)) = eA (θ.symm f) + eA (θ.symm g)

@@ -1,13 +1,17 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallySmooth_etale_aeval_of_basis_kaehlerDifferential
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_germ_mul_sub_fst_sub_snd_mem_maximalIdeal_sq
-import Theorems.Thm_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallySmooth_etale_aeval_of_basis_kaehlerDifferential
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_germ_mul_sub_fst_sub_snd_mem_maximalIdeal_sq
+public import Theorems.Thm_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_affine_formallyUnramified_stalkMap_action_one
 
 set_option autoImplicit false
@@ -311,7 +315,7 @@ theorem exists_adapted_coords
   let b : Module.Basis (Fin h ⊕ Fin (g - h)) k V :=
     b₀.reindex ((Equiv.sumCongr (Equiv.refl _) eC).trans (Equiv.sumComm _ _))
   have hbinl : ∀ i, b (Sum.inl i) = b₀ (Sum.inr (eC.symm i)) := fun i ↦ by
-    simp [b, Module.Basis.reindex_apply]
+    simp [b]
   have hbinr : ∀ j, b (Sum.inr j) = uvec j := fun j ↦ by
     simp [b, Module.Basis.reindex_apply, hb₀inl]
   choose t ht0 ht using fun i ↦ exists_eq_one_tmul_D (b (Sum.inl i))
@@ -420,7 +424,7 @@ theorem mvPolynomial_isStandardSmoothOfRelativeDimension (k : Type u) [CommRing 
       jacobian_isUnit := by
         rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, Matrix.det_isEmpty, map_one]
         exact isUnit_one }
-  have hbot : Ideal.span (Set.range v) = ⊥ := by simp [v, Set.range_eq_empty]
+  have hbot : Ideal.span (Set.range v) = ⊥ := by simp [Set.range_eq_empty]
   let e : (MvPolynomial (Fin n) k ⧸ Ideal.span (Set.range v)) ≃ₐ[k] MvPolynomial (Fin n) k :=
     (Ideal.quotientEquivAlgOfEq k hbot).trans (AlgEquiv.quotientBot k (MvPolynomial (Fin n) k))
   exact (P₁.ofAlgEquiv e).isStandardSmoothOfRelativeDimension (by
@@ -665,7 +669,7 @@ theorem stalkClosedPointTo_comp_algebraMap (p : Y ⟶ Spec (.of k)) (y : Spec (.
     rw [H]; rfl
   rw [Scheme.germ_stalkClosedPointTo y ⊤ trivial, ← Category.assoc (p.appTop),
     show p.appTop ≫ y.app ⊤ = (y ≫ p).app ⊤ from (Scheme.Hom.comp_app _ _ _).symm, Scheme.Hom.congr_app hy ⊤]
-  simp only [Scheme.Hom.id_app, Category.id_comp, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom,
+  simp only [Scheme.Hom.id_app, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom,
     Category.assoc, ← Functor.map_comp_assoc, ← op_comp, eqToHom_trans, eqToHom_op, eqToHom_map]
   simp
 
@@ -833,7 +837,7 @@ theorem map_comp_action_eq_map_comp_mul (L : RelativeGroupLaw k f)
     have h2 : GoodReductionJacobian.schemeHomOverComp ψ₁ hψ₁
         (⟨pullback.snd f f, pullback.condition.symm⟩ : SchemeHomOver (pullback.fst f f ≫ f) f) = L.actionSndPoint i := by
       apply Subtype.ext
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, actionSndPoint_coe, ψ₁]
+      simp only [GoodReductionJacobian.schemeHomOverComp_coe, actionSndPoint_coe]
       erw [pullback.lift_snd]
       simp
     rw [h1, h2]

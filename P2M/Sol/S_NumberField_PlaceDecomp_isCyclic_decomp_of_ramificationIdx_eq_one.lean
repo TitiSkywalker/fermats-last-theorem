@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Theorems.Thm_NumberField_PlaceDecomp_decomp_eq_one_of_ramificationIdx_eq_one
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Theorems.Thm_NumberField_PlaceDecomp_decomp_eq_one_of_ramificationIdx_eq_one
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_isCyclic_decomp_of_ramificationIdx_eq_one
 
 set_option autoImplicit false
@@ -12,6 +17,7 @@ p2m_open_scoped "NumberField.PlaceDecomp P2MW.S_NumberField_PlaceDecomp_isCyclic
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "IsDedekindDomain NumberField P2MW.S_NumberField_PlaceDecomp_isCyclic_decomp_of_ramificationIdx_eq_one.NumberField CategoryTheory"
 

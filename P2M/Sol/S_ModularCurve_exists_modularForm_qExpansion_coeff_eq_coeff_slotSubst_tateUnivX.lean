@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_TateSlots
-import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
-import Theorems.Thm_WLight_weierstrassP_qExpansion_package
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_TateSlots
+public import Theorems.Thm_PeriodPair_weierstrassP_torsion_modularForm_slash_tendsto_atImInfty
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
 
 set_option autoImplicit false

@@ -1,11 +1,18 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 section Fold_TateSDecomp
 
@@ -99,6 +106,7 @@ end Fold_TateSDecomp
 section Fold_ValuationOrd
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -246,7 +254,7 @@ theorem ord_ofMul_of_mem {x : Lˣ} (hx : (x : L) ∈ A) {n : ℕ}
   have h := ord_spec A (coe_mk_ne_zero A x hx rfl) one_ne_zero
     (b := 1) (by push_cast; exact mul_one _) hspan
     (by rw [span_singleton_eq_top.mpr isUnit_one, pow_zero, one_eq_top])
-  simpa using h
+  exact h
 
 theorem ord_ofMul_mk0_of_irreducible {ϖ : A} (hϖ : Irreducible ϖ)
     (h0 : ((ϖ : A) : L) ≠ 0) :
@@ -297,7 +305,7 @@ theorem ord_eq_zero_iff (x : Lˣ) :
         from Subtype.ext rfl]
       rw [span_singleton_eq_top.mpr u.isUnit, pow_zero, one_eq_top]
     have := ord_ofMul_of_mem A hmem hspan
-    simpa using this
+    exact this
 
 end ValuationOrd
 
@@ -345,14 +353,14 @@ def ordAt (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) : ℤ :=
 
 theorem ordAt_mul (v : HeightOneSpectrum (𝓞 F)) (s t : (v.adicCompletion F)ˣ) :
     ordAt v (s * t) = ordAt v s + ordAt v t := by
-  simp [ordAt, ofMul_mul, map_add]
+  simp [ordAt, map_add]
 
 theorem ordAt_inv (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) : ordAt v t⁻¹ = -ordAt v t := by
-  simp [ordAt, ofMul_inv, map_neg]
+  simp [ordAt, map_neg]
 
 theorem ordAt_zpow (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) (n : ℤ) :
     ordAt v (t ^ n) = n * ordAt v t := by
-  simp [ordAt, ofMul_zpow, map_zsmul]
+  simp [ordAt, map_zsmul]
 
 theorem ordAt_eq_zero_iff (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) :
     ordAt v t = 0 ↔ (t : v.adicCompletion F) ∈ v.adicCompletionIntegers F ∧
@@ -1365,8 +1373,7 @@ theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion F)]
       = (Nat.card (ResidueField (v.adicCompletionIntegers F)) : ℝ≥0∞)
         * μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
-  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   have hTopen : IsOpen (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
       (v.adicCompletionIntegers F : Set (v.adicCompletion F))) :=
     (NumberField.isOpenAdicCompletionIntegers F v).smul₀ hϖ0
@@ -1485,8 +1492,7 @@ theorem distribHaarChar_adicCompletion (x : (v.adicCompletion F)ˣ) :
       = ((Ideal.absNorm v.asIdeal : ℝ≥0))
           ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (v.adicCompletionIntegers F)
-  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   set w : (v.adicCompletion F)ˣ := Units.mk0 _ h0 with hw
   set k : ℤ := ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x) with hk
   set y : (v.adicCompletion F)ˣ := x * w ^ (-k) with hy
@@ -1796,14 +1802,14 @@ theorem smul_set_eq_preimage {c : v.adicCompletion F} (hc : c ≠ 0)
   · rintro ⟨y, hy, rfl⟩
     simpa [smul_eq_mul, inv_mul_cancel_left₀ hc] using hy
   · intro hx
-    exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
+    exact ⟨c⁻¹ * x, hx, by simp [mul_inv_cancel_left₀ hc]⟩
 
 theorem isOpen_smul_set {c : v.adicCompletion F} (hc : c ≠ 0)
     {S : Set (v.adicCompletion F)} (hS : IsOpen S) :
     IsOpen (c • S) := by
   have h : c • S = (Homeomorph.mulLeft₀ c hc) '' S := by
     ext x
-    simp [Homeomorph.coe_mulLeft₀, Set.mem_smul_set, smul_eq_mul, Set.mem_image]
+    simp [Homeomorph.coe_mulLeft₀, Set.mem_smul_set, smul_eq_mul]
   rw [h]
   exact (Homeomorph.mulLeft₀ c hc).isOpenMap _ hS
 
@@ -1855,7 +1861,7 @@ theorem mem_genShell_iff (hϖ : Irreducible ϖ) {k : ℤ} {x : v.adicCompletion 
   · rintro ⟨y, hy, rfl⟩
     have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
     have hu : Units.mk0 _ hx = piUnit hϖ ^ k * Units.mk0 y hy0 :=
-      Units.ext (by simp [smul_eq_mul])
+      Units.ext (by simp)
     rw [hu, ord_ofMul_mul, ord_ofMul_zpow_piUnit hϖ,
       (mem_shellSet_iff_ord_eq hϖ 0 hy0).mp hy]
     simp
@@ -1934,7 +1940,7 @@ theorem mulMeasure_eq_of_subset_smul_shell (hϖ : Irreducible ϖ)
     intro x hx
     rcases hsub hx with ⟨y, hy, rfl⟩
     have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff, smul_eq_mul]
+    simp only [Set.mem_singleton_iff, smul_eq_mul]
     exact mul_ne_zero w.ne_zero hy0
   rw [mulMeasure, withDensity_apply _ hS, Measure.restrict_restrict hS,
     Set.inter_eq_left.mpr hS0,
@@ -2022,7 +2028,7 @@ theorem isMulLeftInvariant_mulHaar (hϖ : Irreducible ϖ) :
   intro g A hA
   have hpre : (fun h => g * h) ⁻¹' A = g⁻¹ • A := by
     ext a
-    simp [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul]
+    simp [Set.mem_smul_set_iff_inv_smul_mem]
   have hApre : MeasurableSet ((fun h => g * h) ⁻¹' A) :=
     hA.preimage (measurable_const_mul g)
   rw [hpre] at hApre ⊢
@@ -2141,7 +2147,7 @@ variable (μ : Measure ℝ) [μ.IsAddHaarMeasure]
 
 theorem distribHaarChar_real (t : ℝˣ) : distribHaarChar ℝ t = ‖(t : ℝ)‖₊ := by
   refine distribHaarChar_eq_of_measure_smul_eq_mul (μ := volume) (s := Icc (0 : ℝ) 1)
-    (by simp [Real.volume_Icc]) (by simp [Real.volume_Icc]) ?_
+    (by simp) (by simp) ?_
   have hset : t • Icc (0 : ℝ) 1 = (t : ℝ) • Icc (0 : ℝ) 1 := by
     ext x
     simp only [Set.mem_smul_set, Units.smul_def]
@@ -2191,7 +2197,7 @@ theorem det_lmul_complex (c : ℂ) :
   rw [← LinearMap.det_toMatrix Complex.basisOneI]
   rw [Matrix.det_fin_two]
   simp only [LinearMap.toMatrix_apply, Complex.coe_basisOneI_repr, hap]
-  simp [Complex.normSq_apply, Complex.mul_re, Complex.mul_im]
+  simp [Complex.normSq_apply, Complex.mul_im]
 
 theorem smul_set_eq_image_lmul (c : ℂ) (s : Set ℂ) :
     c • s = (Algebra.lmul ℝ ℂ c) '' s := by
@@ -2345,7 +2351,7 @@ theorem distribHaarChar_completion_of_isReal (hv : w.IsReal) (t : (w.Completion)
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarReal.distribHaarChar_real, pow_one]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact nnnorm_ringEquivReal hv _
 
 theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Completion)ˣ) :
@@ -2359,7 +2365,7 @@ theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Compl
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarComplex.distribHaarChar_complex]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact congrArg (fun a => a ^ 2) (nnnorm_ringEquivComplex hv _)
 
 omit [MeasurableSpace w.Completion] [BorelSpace w.Completion] in
@@ -2723,20 +2729,17 @@ theorem exists_irreducible_valued :
     have hane : (a : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, zero_mul]
     have hbne : (b : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, mul_zero]
     have hmul : Valued.v ((a : v.adicCompletion F)) * Valued.v ((b : v.adicCompletion F))
         = WithZero.exp (-1 : ℤ) := by
       rw [← map_mul]
-      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := by
-        simpa using (congrArg Subtype.val hab).symm
+      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := (congrArg Subtype.val hab).symm
       rw [this, hy]
     have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := by
       exact valued_ne_zero_of_ne_zero hane
@@ -2811,8 +2814,7 @@ theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
         = (c : v.adicCompletion F) from rfl] at this
     have hcoe : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
         = ((π₀ : v.adicCompletionIntegers F) : v.adicCompletion F)
-          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-      simpa using congrArg Subtype.val hc
+          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := congrArg Subtype.val hc
     rw [hcoe, map_mul, hv₀, h1, mul_one]
 
 theorem valued_coe_units_eq_exp_neg_ord (x : (v.adicCompletion F)ˣ) :
@@ -3292,7 +3294,7 @@ theorem preimage_adeleSingle_add_coordAt (c : v.adicCompletion F) (E : Set (v.ad
 theorem coordAt_preimage_integers_inter_slab (B : Set (InfiniteAdeleRing F)) :
     coordAt v ⁻¹' (v.adicCompletionIntegers F : Set (v.adicCompletion F)) ∩ slab v B = box B := by
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_preimage, slab, box, Set.mem_setOf_eq, coordAt]
+  simp only [Set.mem_inter_iff, Set.mem_preimage, slab, Set.mem_setOf_eq, coordAt]
   constructor
   · rintro ⟨hv, hB, hw⟩
     refine ⟨hB, fun w => ?_⟩
@@ -3643,7 +3645,7 @@ theorem archCoord_preimage_inter_archSlab (B : (w' : InfinitePlace F) → Set (w
     archCoord w ⁻¹' (B w) ∩ archSlab w B = archBox B := by
   ext x
   rw [mem_archBox_iff]
-  simp only [Set.mem_inter_iff, Set.mem_preimage, archSlab, Set.mem_setOf_eq, archCoord]
+  simp only [Set.mem_preimage, archSlab, Set.mem_setOf_eq, archCoord]
   constructor
   · rintro ⟨hw, hB, hv⟩
     refine ⟨fun w' => ?_, hv⟩
@@ -4426,8 +4428,8 @@ theorem sigmaT_insert (hF : Summable fun k : ι →₀ ℕ => ‖mono a k‖) {T
     unfold sigmaT
     refine tsum_congr fun k => ?_
     simp only [hG1, Finset.forall_mem_insert, and_comm]
-  have hG1s : Summable G1 := by simpa [hG1] using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i = 0)
-  have hG2s : Summable G2 := by simpa [hG2] using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i ≠ 0)
+  have hG1s : Summable G1 := by simpa using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i = 0)
+  have hG2s : Summable G2 := by simpa using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i ≠ 0)
   set φ : (ι →₀ ℕ) → (ι →₀ ℕ) := fun k => k + single i 1 with hφ
   have hφinj : Function.Injective φ := add_left_injective (single i 1)
   have hsupp : Function.support G2 ⊆ Set.range φ := by
@@ -4474,7 +4476,7 @@ theorem sigmaT_eq_prod_mul (hF : Summable fun k : ι →₀ ℕ => ‖mono a k�
 theorem norm_sigmaT_sub_one_le (hF : Summable fun k : ι →₀ ℕ => ‖mono a k‖) (T : Finset ι) :
     ‖sigmaT a T - 1‖ ≤ (∑' i, if i ∈ T then 0 else ‖a i‖) * ∑' k, ‖mono a k‖ := by
   set R : (ι →₀ ℕ) → ℂ := fun k => if (∀ j ∈ T, k j = 0) ∧ k ≠ 0 then mono a k else 0 with hR
-  have hRs : Summable R := by simpa [hR] using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k ≠ 0)
+  have hRs : Summable R := by simpa using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k ≠ 0)
   have hRn : Summable fun k => ‖R k‖ := by
     refine Summable.of_norm_bounded hF fun k => ?_
     simp only [hR, norm_norm]
@@ -4570,7 +4572,7 @@ theorem tsum_mono_mul_tprod_one_sub (hF : Summable fun k : ι →₀ ℕ => ‖m
   have hprod : Tendsto (fun T : Finset ι => ∏ i ∈ T, (1 - a i)) atTop (𝓝 (∏' i, (1 - a i))) := by
     have h := hmult.hasProd
     rw [HasProd] at h
-    simpa using h
+    exact h
   have h1 : Tendsto (fun T : Finset ι => sigmaT a T) atTop (𝓝 ((∏' i, (1 - a i)) * ∑' k, mono a k)) := by
     have h := hprod.mul_const (∑' k, mono a k)
     refine h.congr fun T => ?_

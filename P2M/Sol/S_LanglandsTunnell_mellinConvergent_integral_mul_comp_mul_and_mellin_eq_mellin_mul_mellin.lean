@@ -1,7 +1,13 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mellinConvergent_integral_mul_comp_mul_and_mellin_eq_mellin_mul_mellin
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem core (φ g : ℝ → ℂ) (z : ℂ)
     · have h1 : Integrable (fun r : ℝ => ((r : ℂ) ^ (z - 1)) • g (t * r)) μ :=
         (MellinConvergent.comp_mul_left ht).2 hg
       refine (h1.const_mul (φ t)).congr (ae_of_all _ fun r => ?_)
-      simp only [hF, smul_eq_mul, mul_comm t r]
+      simp only [hF, mul_comm t r]
       ring
     · refine (hφnorm.const_mul M).congr ?_
       exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t ht => (hfibre ht).symm)
@@ -98,7 +104,7 @@ theorem core (φ g : ℝ → ℂ) (z : ℂ)
       ring
     rw [setIntegral_congr_fun measurableSet_Ioi (fun t ht => hinner ht), integral_mul_const]
     congr 1
-    simp only [mellin, smul_eq_mul]
+    simp only [mellin]
     refine setIntegral_congr_fun measurableSet_Ioi fun t _ => ?_
     congr 2
     ring

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_upperTriangular_globalPoints_mul_mul_scalar_mul_finIdeleDiag_inv_mem_finiteIntegralGL2
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_upperTriangular_globalPoints_mul_mul_scalar_mul_finIdeleDiag_inv_mem_finiteIntegralGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem AutomorphicForm.exists_upperTriangular_globalPoints_mul_mul_scalar_mul_finIdeleDiag_inv_mem_finiteIntegralGL2

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringHom_range_comp_rangeRestrict_eq_of_surjective
 
 set_option autoImplicit false
@@ -20,5 +26,5 @@ theorem solution
     apply hker
     rw [RingHom.mem_ker] at hx ⊢
     have := congrArg Subtype.val hx
-    simpa using this
+    exact this
   · exact RingHom.liftOfRightInverse_comp_apply _ _ _ _ r

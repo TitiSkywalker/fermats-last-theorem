@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
-import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_exists_eq_XYIdeal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
-import Theorems.Thm_WeierstrassCurve_hasPrincipalDivisors_functionField_of_isElliptic
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
-import Theorems.Thm_WeierstrassCurve_Affine_forall_normFormulaAlong_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
+public import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
+public import Theorems.Thm_WeierstrassCurve_hasPrincipalDivisors_functionField_of_isElliptic
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
+public import Theorems.Thm_WeierstrassCurve_Affine_forall_normFormulaAlong_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_algEquiv_forall_restrictAlong_placeOfPoint_eq_add
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal WeierstrassCurve.Affine.ratFuncToFunctionField_algebraMap AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X
@@ -3262,7 +3265,7 @@ theorem kw_addYFun_sub_mul_linear_charFree :
           * ((W.map ι).addX ((polyToFunctionField W) X) (ι a)
               ((W.map ι).slope ((polyToFunctionField W) X) (ι a) W.yGen (ι b)) - ι a)
   rw [slope_of_X_ne hxne, addY, negAddY, negY, addX]
-  simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, kwTISDβ_charFree,
+  simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃, kwTISDβ_charFree,
     map_add, map_mul, map_ofNat]
   field_simp
   ring
@@ -3279,8 +3282,7 @@ theorem kw_addYFun_sub_mul_cube_num_charFree :
   have h0a := kw_addXFun_sub_mul_sq_num_charFree W a b
   have step_i := kw_addYFun_sub_mul_linear_charFree W a b
   simp only [kwTISDδ2_charFree, kwTISDδ1_charFree, kwTISDδY_charFree, kwTISDδ0_charFree,
-    kwTISDα_charFree, kwTISDβ_charFree, kwTISDγ_charFree,
-    map_add, map_sub, map_mul, map_pow, map_ofNat, _root_.map_neg] at h0a step_i ⊢
+    kwTISDα_charFree, kwTISDβ_charFree, map_add, map_sub, map_mul, map_pow, map_ofNat, _root_.map_neg] at h0a step_i ⊢
   linear_combination ((polyToFunctionField W) X - ι a) ^ 2 * step_i
     - ((W.yGen - ι b) + ι W.a₁ * ((polyToFunctionField W) X - ι a)) * h0a
     + (2 * ι b + ι W.a₁ * ι a + ι W.a₃) * hEq
@@ -3446,7 +3448,7 @@ theorem kw_ord_addXFun_sub_addX_pos_charFree (h : W.Nonsingular a b) (hP : W.Non
               - C (x₃ - a) * (X - C a) ^ 2)
           - algebraMap F[X] W.CoordinateRing (C (kwTISDβ_charFree W a b))
             * CoordinateRing.mk W Y := by
-      simp only [hqX, map_sub, map_mul]; rfl
+      simp only [hqX, map_mul]; rfl
     have hyGen : algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)
         = W.yGen := rfl
     rw [hmk, map_sub, map_mul, ← polyToFunctionField_apply, ← polyToFunctionField_apply, hyGen]
@@ -3499,7 +3501,7 @@ theorem kw_ord_addYFun_sub_addY_pos_charFree (h : W.Nonsingular a b) (hP : W.Non
           + algebraMap F[X] W.CoordinateRing
               (C (kwTISDδY_charFree W a b) - C (kwTISDα_charFree W a b) * X)
             * CoordinateRing.mk W Y := by
-      simp only [hqY, map_add, map_sub, map_mul]; rfl
+      simp only [hqY, map_add, map_mul]; rfl
     have hyGen : algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W Y)
         = W.yGen := rfl
     rw [hmk, map_add, map_mul, ← polyToFunctionField_apply, ← polyToFunctionField_apply, hyGen]
@@ -3896,8 +3898,7 @@ theorem kw_taseq_ord_addXFun_sub_double_pos_charFree :
             - (XClass W a + ι' (3 * a + W.a₂)) * XClass W a ^ 2 := by
         have hc : (C (2 * a + W.a₂) : F[X]) = C 2 * C a + C W.a₂ := by
           rw [Polynomial.C_add, Polynomial.C_mul]
-        simp only [taylorRemainder₂, map_sub, map_add, map_mul, map_pow, hc,
-          ← CoordinateRing.algebraMap_eq_mk_C_C, map_ofNat,
+        simp only [taylorRemainder₂, map_sub, map_add, map_mul, map_pow, ← CoordinateRing.algebraMap_eq_mk_C_C, map_ofNat,
           show CoordinateRing.mk W (Y - C (C b)) = YClass W (C b) from rfl,
           hXgen]
         ring

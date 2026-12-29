@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_AdicCompletion_isAdicComplete_map_algebraMap_of_fg
-import Theorems.Thm_IsAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_AdicCompletion_isAdicComplete_map_algebraMap_of_fg
+public import Theorems.Thm_IsAdicComplete_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_bijective_forall_apply_tmul_eq_of_isBaseChange_of_forall_ker_eq_pow_smul_top
 
 set_option autoImplicit false

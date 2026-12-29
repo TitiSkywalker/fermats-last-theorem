@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import Theorems.Thm_ModularForm_exists_coe_eq_of_levelOne
-import Theorems.Thm_omegaRow_T2
-import Theorems.Thm_ModularCurve_thetaL_coeffMap_eq_coeffMap_single_mul_derivative
-import Theorems.Thm_ModularCurve_exists_tendsto_realizeOf_mul_exp_of_not_mem_toValuationSubring
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_gamma1_eq_index
-import Theorems.Thm_ModularForm_exists_tendsto_slash_div_qParam_pow_of_conj_T_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Theorems.Thm_ModularCurve_realizeOf_eq_div
+public import Theorems.Thm_ModularForm_exists_coe_eq_of_levelOne
+public import Theorems.Thm_omegaRow_T2
+public import Theorems.Thm_ModularCurve_exists_tendsto_realizeOf_mul_exp_of_not_mem_toValuationSubring
+public import Theorems.Thm_ModularForm_exists_tendsto_slash_div_qParam_pow_of_conj_T_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_even_ord_add_ord_of_not_mem_toValuationSubring_laurentBaseChange_gamma1
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.LevelN.coe_jGen PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero
@@ -128,7 +130,7 @@ theorem realizeOf_eq (M : ℕ) (w : ModularForm (Gamma1 M) 1) (hw : w ≠ 0) (V 
     ModularCurve.realizeOf (CongruenceSubgroup.Gamma1 M) V z =
       -(w z ^ 2 * ModularForm.discriminant z) / (ModularForm.E₄ z ^ 2 * ModularForm.E₆ z) := by
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 M := by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma1_mem]; simp
   obtain ⟨Gv, Hh, -, hHhcoe, hGvcoe, hpres⟩ := exists_presentation M w hw V hv
   rw [ModularCurve.realizeOf_eq_div (CongruenceSubgroup.Gamma1 M) hT Gv Hh _ hpres z (by rw [hHhcoe]; exact hz),
     hGvcoe, hHhcoe]
@@ -169,7 +171,7 @@ theorem trace_conj_T_zpow (σ : SL(2, ℤ)) (h : ℤ) :
     ModularGroup.coe_T_zpow h
   rw [Matrix.trace_fin_two, Matrix.trace_fin_two] at h1
   rw [h2] at h1
-  simpa using h1
+  exact h1
 
 theorem conj_T_zpow_mem_Gamma1 (M : ℕ) (hM : ¬ M ∣ 4)
     (σ : SL(2, ℤ)) (h : ℤ) (hmem : σ * ModularGroup.T ^ h * σ⁻¹ ∈ CongruenceSubgroup.Gamma1 M ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) :
@@ -181,8 +183,8 @@ theorem conj_T_zpow_mem_Gamma1 (M : ℕ) (hM : ¬ M ∣ 4)
     set g : SL(2, ℤ) := σ * ModularGroup.T ^ h * σ⁻¹ with hgdef
     have htr : (g 0 0 : ℤ) + g 1 1 = 2 := trace_conj_T_zpow σ h
     have hneg := (CongruenceSubgroup.Gamma1_mem M (-g)).1 hg
-    have e00 : ((-g : SL(2, ℤ)) 0 0 : ℤ) = -(g 0 0) := by simp [Matrix.SpecialLinearGroup.coe_neg]
-    have e11 : ((-g : SL(2, ℤ)) 1 1 : ℤ) = -(g 1 1) := by simp [Matrix.SpecialLinearGroup.coe_neg]
+    have e00 : ((-g : SL(2, ℤ)) 0 0 : ℤ) = -(g 0 0) := by simp
+    have e11 : ((-g : SL(2, ℤ)) 1 1 : ℤ) = -(g 1 1) := by simp
     have h00 : (((-(g 0 0) : ℤ)) : ZMod M) = 1 := by rw [← e00]; exact hneg.1
     have h11 : (((-(g 1 1) : ℤ)) : ZMod M) = 1 := by rw [← e11]; exact hneg.2.1
     have h2 : (((-2 : ℤ)) : ZMod M) = ((2 : ℤ) : ZMod M) := by
@@ -197,7 +199,7 @@ theorem conj_T_zpow_mem_Gamma1 (M : ℕ) (hM : ¬ M ∣ 4)
 
 theorem qParam_pow_self (h : ℕ) (hh : 0 < h) (z : ℂ) :
     Function.Periodic.qParam (h : ℝ) z ^ h = Function.Periodic.qParam 1 z := by
-  simp only [Function.Periodic.qParam, ← Complex.exp_nat_mul, Complex.ofReal_natCast, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, ← Complex.exp_nat_mul, Complex.ofReal_natCast, Complex.ofReal_one]
   congr 1
   have : (h : ℂ) ≠ 0 := by exact_mod_cast hh.ne'
   field_simp
@@ -306,7 +308,7 @@ theorem solution
   classical
   haveI : (CongruenceSubgroup.Gamma1 M).FiniteIndex := inferInstance
   have hT : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 M := by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T]
+    rw [CongruenceSubgroup.Gamma1_mem]; simp
   have hΓ := CongruenceSubgroup.Gamma1_is_congruence M
   have hM4 : ¬ M ∣ 4 := fun h => by have := Nat.le_of_dvd (by norm_num) h; omega
 

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_eval_prePsi_variableChange
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_eval_prePsi_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.eval_prePsi_variableChange {R : Type*} [CommRing R]
     (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (n : ℤ) (x : R) :

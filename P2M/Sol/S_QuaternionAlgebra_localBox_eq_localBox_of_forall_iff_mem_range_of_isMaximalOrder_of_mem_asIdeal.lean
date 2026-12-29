@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringHom_matrix_prod_forall_mem_localBox_iff_of_algHom_comm_of_notMem
-import Theorems.Thm_Matrix_bijective_mulVec_and_forall_exists_mulVec_eq_of_forall_isUnit_of_finrank_eq_card
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_isUnit_forall_mem_iff_exists_mem_localBox_eq_mul_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_nrd_apply_eq_nrd_of_map_one_of_map_mul_self_of_injective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringHom_matrix_prod_forall_mem_localBox_iff_of_algHom_comm_of_notMem
+public import Theorems.Thm_Matrix_bijective_mulVec_and_forall_exists_mulVec_eq_of_forall_isUnit_of_finrank_eq_card
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_isUnit_forall_mem_iff_exists_mem_localBox_eq_mul_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_nrd_apply_eq_nrd_of_map_one_of_map_mul_self_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_localBox_eq_localBox_of_forall_iff_mem_range_of_isMaximalOrder_of_mem_asIdeal
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -143,7 +148,7 @@ theorem exists_mul_pow_le_one {γ δ : WithZero (Multiplicative ℤ)} (hγ : γ 
   obtain ⟨zγ, rfl⟩ : ∃ z : ℤ, γ = ((Multiplicative.ofAdd z : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) :=
     ⟨Multiplicative.toAdd (WithZero.unzero hγ0), by simp [WithZero.coe_unzero hγ0]⟩
   obtain ⟨zδ, rfl⟩ : ∃ z : ℤ, δ = ((Multiplicative.ofAdd z : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) :=
-    ⟨Multiplicative.toAdd (WithZero.unzero hδ), by simp [WithZero.coe_unzero hδ]⟩
+    ⟨Multiplicative.toAdd (WithZero.unzero hδ), by simp⟩
   rw [← WithZero.coe_one, WithZero.coe_lt_coe, ← ofAdd_zero, Multiplicative.ofAdd_lt] at hγ
   refine ⟨zδ.toNat, ?_⟩
   rw [← WithZero.coe_pow, ← WithZero.coe_mul, ← WithZero.coe_one, WithZero.coe_le_coe,

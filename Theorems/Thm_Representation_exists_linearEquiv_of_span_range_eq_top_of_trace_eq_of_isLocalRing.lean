@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import P2M.Util
-import P2M.Sol.S_Representation_exists_linearEquiv_of_span_range_eq_top_of_trace_eq_of_isLocalRing
+module
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import P2M.Util
+public import P2M.Sol.S_Representation_exists_linearEquiv_of_span_range_eq_top_of_trace_eq_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Representation.exists_linearEquiv_of_span_range_eq_top_of_trace_eq_of_isLocalRing
     {A : Type} [CommRing A] [IsLocalRing A] {G : Type} [Monoid G]

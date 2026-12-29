@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_integralClosure_coe_eq_qCoeff
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_integralClosure_coe_eq_qCoeff
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_ringHom_heckeAlgebra_integralClosure
 
 noncomputable section

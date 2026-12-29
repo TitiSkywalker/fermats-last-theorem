@@ -1,9 +1,15 @@
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Algebra.Module.BigOperators
+module
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Algebra.Module.BigOperators
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -94,7 +100,7 @@ theorem finiteRangeIntegral_eq_sum (μ : Measure X) {F : X → V} (hF : (Set.ran
     intro w _ hw
     have hempty : F ⁻¹' {w} = ∅ := by
       ext x
-      simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_preimage, Set.mem_empty_iff_false, iff_false]
       intro hx
       exact hw (hF.mem_toFinset.mpr ⟨x, hx⟩)
     rw [hempty, measureCoeff_empty, zero_smul]
@@ -178,7 +184,7 @@ theorem finiteRangeIntegral_comp_eq_sum {W : Type*} (μ : Measure X) {P : X → 
               = ⋃ w ∈ hP.toFinset.filter (fun w => φ w = v), P ⁻¹' {w} := by
             ext x
             simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_iUnion,
-              Finset.mem_filter, Set.Finite.mem_toFinset, exists_prop]
+              Finset.mem_filter, Set.Finite.mem_toFinset]
             constructor
             · intro hx
               exact ⟨P x, ⟨⟨x, rfl⟩, hx⟩, rfl⟩
@@ -672,9 +678,9 @@ theorem heckeSmul_heckeIdempotent_mem_fixedPoints [OpensMeasurableSpace G] [Meas
     funext h
     by_cases hh : h ∈ (K : Set G)
     · rw [heckeIdempotent_apply_of_mem 𝕜 μ hh,
-        heckeIdempotent_apply_of_mem 𝕜 μ (by exact (mul_mem_cancel_left (K.inv_mem hk)).mpr hh)]
+        heckeIdempotent_apply_of_mem 𝕜 μ ((mul_mem_cancel_left (K.inv_mem hk)).mpr hh)]
     · rw [heckeIdempotent_apply_of_notMem 𝕜 μ hh, heckeIdempotent_apply_of_notMem 𝕜 μ
-        (by exact fun hmem => hh ((mul_mem_cancel_left (K.inv_mem hk)).mp hmem))]
+        (fun hmem => hh ((mul_mem_cancel_left (K.inv_mem hk)).mp hmem))]
   rw [hinv] at htrans
   exact htrans.symm
 
@@ -733,7 +739,7 @@ theorem measureCoeff_smul_sub_heckeSmul_indicator_mem_augmentation [OpensMeasura
       = ⋃ x ∈ hFrange.toFinset.erase 0,
           (fun g => ((K : Set G).indicator fun _ => (1 : 𝕜)) g • g • u) ⁻¹' {x} := by
     ext g
-    simp only [Set.mem_iUnion, Set.mem_preimage, Set.mem_singleton_iff, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_singleton_iff, exists_prop]
     constructor
     · intro hg
       exact ⟨((K : Set G).indicator fun _ => (1 : 𝕜)) g • g • u, hTmem g (hFne g hg), rfl⟩

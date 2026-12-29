@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
 
 set_option autoImplicit false
@@ -84,7 +90,7 @@ theorem le_degree_of_not_mem_Iic [Fintype σ] [DecidableEq σ] (N : ℕ) (d : σ
   have : ∃ s, N < d s := by
     by_contra h
     push Not at h
-    exact hd fun s => by simpa using h s
+    exact hd fun s => h s
   obtain ⟨s, hs⟩ := this
   calc N ≤ d s := hs.le
     _ ≤ d.degree := by

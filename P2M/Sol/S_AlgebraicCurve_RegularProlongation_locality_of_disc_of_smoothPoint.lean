@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_prime_forall_evalAt_eq_zero_iff_dvd_of_mem_disc
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_mem_disc_forall_evalAt_eq_zero_iff_dvd_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_prime_forall_evalAt_eq_zero_iff_dvd_of_mem_disc
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_mem_disc_forall_evalAt_eq_zero_iff_dvd_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_locality_of_disc_of_smoothPoint
 
 set_option autoImplicit false
@@ -154,8 +159,8 @@ theorem solution
       mul_ne_zero (pow_ne_zero _ hϖK0) (inv_ne_zero (pow_ne_zero _ hϖK0)), ?_⟩
     have hϖF : ((φ₁ (Polynomial.C ϖ) : ↥S₁) : F) = algebraMap L F (((ϖ : ↥A₁) : ↥K₁) : L) := hφC ϖ
     have hϖF0 : algebraMap L F (((ϖ : ↥A₁) : ↥K₁) : L) ≠ 0 := by
-      rw [← hϖF]; exact fun h0 => hϖ₁.ne_zero (Subtype.ext (by simpa using h0))
-    have hhF : (h : F) ≠ 0 := fun h0 => hh0 (Subtype.ext (by simpa using h0))
+      rw [← hϖF]; exact fun h0 => hϖ₁.ne_zero (Subtype.ext (h0))
+    have hhF : (h : F) ≠ 0 := fun h0 => hh0 (Subtype.ext (h0))
     have hfeq : f = (g : F) * (h : F)⁻¹ := by rw [← hfh, mul_inv_cancel_right₀ hhF]
     have hwinv : (((w⁻¹ : (↥S₁)ˣ) : ↥S₁) : F) = ((((w : (↥S₁)ˣ) : ↥S₁) : F))⁻¹ :=
       eq_inv_of_mul_eq_one_left (by
@@ -166,7 +171,7 @@ theorem solution
       simp only [IntermediateField.coe_mul, IntermediateField.coe_pow, IntermediateField.coe_inv, map_mul, map_pow,
         map_inv₀]
     have hx0 : x ≠ 0 := by rw [hx]; exact hϖF0
-    have hw0 : (((w : (↥S₁)ˣ) : ↥S₁) : F) ≠ 0 := fun h0 => w.ne_zero (Subtype.ext (by simpa using h0))
+    have hw0 : (((w : (↥S₁)ˣ) : ↥S₁) : F) ≠ 0 := fun h0 => w.ne_zero (Subtype.ext (h0))
     have hgF' : ((g : ↥S₁) : F) = (((u : (↥S₁)ˣ) : ↥S₁) : F) * x ^ a := by
       have := congrArg Subtype.val hu
       rw [Subring.coe_mul, SubmonoidClass.coe_pow, hϖF] at this
@@ -200,7 +205,7 @@ theorem solution
       · exact hϖh (hqϖ.symm.dvd.trans hqh)
       · exact key q hq hqϖ f g h hf hcop hfh hdisc hqh
     obtain ⟨w, rfl⟩ := hhu
-    have hwF : ((w : ↥S₁) : F) ≠ 0 := fun h0 => hh0 (Subtype.ext (by simpa using h0))
+    have hwF : ((w : ↥S₁) : F) ≠ 0 := fun h0 => hh0 (Subtype.ext (h0))
     have : f = ((g * (w⁻¹ : (↥S₁)ˣ) : ↥S₁) : F) := by
       rw [← mul_inv_cancel_right₀ hwF f, hfh]
       push_cast

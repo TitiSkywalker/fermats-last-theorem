@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_inertiaSubgroupIn_le_fixingSubgroup_of_not_dvd_discr
 
 set_option autoImplicit false
@@ -95,7 +101,7 @@ theorem inertia_le_fixingSubgroup
     apply hne
     intro x hx
     have := DFunLike.congr_fun h ⟨x, hx⟩
-    simp [hτ₀, hτ₁] at this
+    simp [hτ₀] at this
     exact this
 
   set b := integralBasis F with hb
@@ -110,7 +116,7 @@ theorem inertia_le_fixingSubgroup
   have hMij : ∀ i j, M i j = (e j) (b i) := by
     intro i j
     simp [hM, Algebra.embeddingsMatrixReindex, Algebra.embeddingsMatrix_apply,
-      Matrix.reindex_apply, Matrix.submatrix_apply]
+      Matrix.submatrix_apply]
 
   have hint : ∀ i j, M i j ∈ P := by
     intro i j

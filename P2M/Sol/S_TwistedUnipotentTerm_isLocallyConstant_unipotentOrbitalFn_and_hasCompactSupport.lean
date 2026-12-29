@@ -1,5 +1,11 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_isLocallyConstant_unipotentOrbitalFn_and_hasCompactSupport
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
     (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
   ext x
   simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
+    semiLocalIntegers]
 
 theorem mem_semiLocalSubring_iff (v : HeightOneSpectrum (𝓞 K)) (x : SL K L v) :
     x ∈ semiLocalSubring (K := K) (L := L) v ↔ x ∈ semiLocalIntegers K L v := by
@@ -199,7 +205,7 @@ theorem readOff_central_mul_unipotent (ζ : (SL K L v)ˣ) (x : SL K L v) :
     unfold TwistedUnipotentTerm.semiLocalCentral
     rw [← map_inv]; rfl
   rw [h1, h2]
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, ← mul_assoc]
+  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
 
 def wordSet : Set (Gsl K L v) :=
   ⋃ ι : Fin k → Fin m,

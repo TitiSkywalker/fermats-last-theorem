@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsRegularLocalRing_localization_atPrime_tensor_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

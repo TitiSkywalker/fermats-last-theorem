@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_det_of_apply_ne_zero_of_linearIndependent
 
 set_option autoImplicit false
@@ -17,11 +23,11 @@ theorem det_eval_snoc {n : ℕ} (f : Fin (n + 1) → X → 𝕜) (x' : Fin n →
   rw [Matrix.det_succ_row _ (Fin.last n)]
   refine Finset.sum_congr rfl fun j _ => ?_
   have h1 : (Matrix.of fun i j : Fin (n + 1) => f j (Fin.snoc (α := fun _ => X) x' y i)) (Fin.last n) j = f j y := by
-    simp [Matrix.of_apply, Fin.snoc_last]
+    simp [Fin.snoc_last]
   have h2 : (Matrix.of fun i j : Fin (n + 1) => f j (Fin.snoc (α := fun _ => X) x' y i)).submatrix (Fin.last n).succAbove j.succAbove =
       Matrix.of fun i k : Fin n => f (j.succAbove k) (x' i) := by
     ext i k
-    simp [Matrix.submatrix_apply, Matrix.of_apply, Fin.succAbove_last, Fin.snoc_castSucc]
+    simp [Matrix.of_apply, Fin.succAbove_last, Fin.snoc_castSucc]
   rw [h1, h2]
   ring
 
@@ -63,7 +69,7 @@ theorem exists_det_ne_zero_fintype {ι : Type*} [Fintype ι] [DecidableEq ι] (f
   have h : (Matrix.of fun i j : ι => f j (x (e i))) =
       (Matrix.of fun k l : Fin (Fintype.card ι) => f (e.symm l) (x k)).submatrix e e := by
     ext i j
-    simp [Matrix.submatrix_apply]
+    simp
   rw [h, Matrix.det_submatrix_equiv_self]
   exact hx
 

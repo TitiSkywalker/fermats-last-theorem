@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_hasDerivAt_of_starConvex
 
 open scoped Interval Topology
@@ -78,7 +84,7 @@ theorem main {U : Set ℂ} (hU : IsOpen U) {q : ℂ}
       (hf.differentiableAt (hU.mem_nhds hp)).hasDerivAt
     have h4 := h1.mul (h3.comp w h2)
     refine h4.congr_deriv ?_
-    simp only [hF', mul_one, one_mul, Function.comp_apply]
+    simp only [mul_one, one_mul, Function.comp_apply]
     ring
   have hbound : ∀ t ∈ Ι (0 : ℝ) 1, ∀ w ∈ closedBall z₀ δ,
       ‖F' w t‖ ≤ M₁ + (δ + ‖z₀ - q‖) * M₂ := by
@@ -129,7 +135,7 @@ theorem main {U : Set ℂ} (hU : IsOpen U) {q : ℂ}
         (hf.differentiableAt (hU.mem_nhds hp)).hasDerivAt
       have h4 := h1.mul (h3.comp t h2)
       refine h4.congr_deriv ?_
-      simp only [hF', one_mul, Function.comp_apply, hv]
+      simp only [one_mul, Function.comp_apply, hv]
       ring
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hG
       ((hF'c z₀ hz₀).intervalIntegrable_of_Icc (zero_le_one' ℝ))]

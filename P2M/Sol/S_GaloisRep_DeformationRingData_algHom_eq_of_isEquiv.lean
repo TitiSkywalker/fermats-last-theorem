@@ -1,5 +1,11 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
 
 theorem solution

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_TopFormOrder_integralTopForms_eq_span_and_ord_smul_of_basis
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_TopFormOrder_integralTopForms_eq_span_and_ord_smul_of_basis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

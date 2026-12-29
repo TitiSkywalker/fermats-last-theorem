@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {N :
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx N
     rw [hN] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f N, fun m => by
     by_cases hm : m ≤ N
     · exact hf hm

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_int_chartAlgInf_eq_coeff_zero
-import Theorems.Thm_ModularCurve_DRModel_dvd_coeffZero_of_mem_nonunits_and_exists_not_dvd_of_prime
-import Theorems.Thm_ModularCurve_DRModel_forall_mem_iff_dvd_or_forall_mem_of_isMaximal_of_jInvChartInf_mem_of_prime
-import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgInf_mul_sub_one_mem_nonunits_of_valuationSubring_pair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_int_chartAlgInf_eq_coeff_zero
+public import Theorems.Thm_ModularCurve_DRModel_dvd_coeffZero_of_mem_nonunits_and_exists_not_dvd_of_prime
+public import Theorems.Thm_ModularCurve_DRModel_forall_mem_iff_dvd_or_forall_mem_of_isMaximal_of_jInvChartInf_mem_of_prime
+public import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgInf_mul_sub_one_mem_nonunits_of_valuationSubring_pair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModel_exists_chartAlgInf_residue_eq_inv_and_cusps_separate_of_valuationSubring_pair
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq AlgebraicCurve.ConstantReduction.mk.injEq AlgebraicCurve.ConstantReduction.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.divMap_apply AlgebraicCurve.ConstantReduction.coe_degZeroMap ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq
@@ -206,10 +211,10 @@ theorem solution
     rw [Polynomial.map_X]; exact Polynomial.X_ne_zero
   have hjW₁ : (IgusaScheme.jFull p : ↥(modularFunctionFieldFull p)) ∈ W₁ ∧ (IgusaScheme.jFull p : ↥(modularFunctionFieldFull p))⁻¹ ∈ W₁ := by
     have := hgen 1 Polynomial.X hX
-    simpa [Polynomial.eval₂_X] using this
+    simpa using this
   have hjW₀ : (IgusaScheme.jFull p : ↥(modularFunctionFieldFull p)) ∈ W₀ ∧ (IgusaScheme.jFull p : ↥(modularFunctionFieldFull p))⁻¹ ∈ W₀ := by
     have := hgen 0 Polynomial.X hX
-    simpa [Polynomial.eval₂_X] using this
+    simpa using this
   have hAW₀ : ∀ a : ↥(TwoChartIntegralModel.chartAlgInf ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)), (a : ↥(modularFunctionFieldFull p)) ∈ W₀ := coe_mem_of_inv_mem p W₀ hjW₀.2
   have hAW₁ : ∀ a : ↥(TwoChartIntegralModel.chartAlgInf ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)), (a : ↥(modularFunctionFieldFull p)) ∈ W₁ := coe_mem_of_inv_mem p W₁ hjW₁.2
   refine ⟨?_, ?_⟩

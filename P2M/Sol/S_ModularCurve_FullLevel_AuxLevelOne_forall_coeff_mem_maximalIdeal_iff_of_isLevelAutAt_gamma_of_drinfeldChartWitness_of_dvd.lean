@@ -1,26 +1,28 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_mem_iff_forall_coeff_mem_maximalIdeal_le_ne_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_isMaximal_comap_restrict_and_mem_ssJSet_of_isLevelAutAt_of_eq_levelH_inf_ker
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_asIdeal_eq_and_germ_mem_maximalIdeal_stalk_of_isMaximal_of_mem
-import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
-import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
-import Theorems.Thm_DrinfeldCurve_LocalChart_isPrime_comap_and_exists_linear_add_mem_comap_of_ringEquiv_linearPart_of_branchPrime
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_forall_mem_iff_germ_mem_comap_of_le_of_ne_of_drinfeldChartWitness_of_dvd
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_mem_iff_forall_coeff_mem_maximalIdeal_le_ne_of_drinfeldChartWitness_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_isMaximal_comap_restrict_and_mem_ssJSet_of_isLevelAutAt_of_eq_levelH_inf_ker
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_asIdeal_eq_and_germ_mem_maximalIdeal_stalk_of_isMaximal_of_mem
+public import Theorems.Thm_DrinfeldCurve_LocalChart_isPrime_comap_and_exists_linear_add_mem_comap_of_ringEquiv_linearPart_of_branchPrime
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_exists_isPrime_forall_mem_iff_germ_mem_comap_of_le_of_ne_of_drinfeldChartWitness_of_dvd
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_forall_coeff_mem_maximalIdeal_iff_of_isLevelAutAt_gamma_of_drinfeldChartWitness_of_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.ProjectiveLine.map_mk ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀
@@ -498,7 +500,7 @@ theorem solution
   have hent : ∀ i k : Fin 2, (((δ i k : ℤ)) : ZMod q) = (gT : Matrix (Fin 2) (Fin 2) (ZMod q)) i k := by
     intro i k
     have := congrArg (fun m : SL(2, ZMod q) => (m : Matrix (Fin 2) (Fin 2) (ZMod q)) i k) hδg
-    simpa using this
+    exact this
   have hδ00 : (((δ 0 0 : ℤ)) : ZMod q) = 1 := by simpa [gT] using hent 0 0
   have hδ01 : (((δ 0 1 : ℤ)) : ZMod q) = 1 := by simpa [gT] using hent 0 1
   have hδ10 : (((δ 1 0 : ℤ)) : ZMod q) = 0 := by simpa [gT] using hent 1 0
@@ -532,7 +534,7 @@ theorem solution
       toC (germY (((τ : ↥K →+* ↥K).restrict (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) (AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j) hpres) b)) ∈ Ideal.comap (e₁ : CMP →+* S) X ↔
         toC (germY b) ∈ Ideal.comap (e₁ : CMP →+* S) (X.comap (θ : S →+* S)) := by
     intro X b
-    simp only [Ideal.mem_comap, RingHom.coe_coe, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
     rw [hθe b]
 
   obtain ⟨P₀, hP₀, hP₀X, hP₀π, h₀, hh₀, hlin₀⟩ := hexb 1 0 (by
@@ -544,7 +546,7 @@ theorem solution
   obtain ⟨hQ₀, hQ₀X, hQ₀π, h₁, hh₁, hlinQ₀⟩ :=
     DrinfeldCurve.LocalChart.isPrime_comap_and_exists_linear_add_mem_comap_of_ringEquiv_linearPart_of_branchPrime q W₁ (σ₁ ϖ) hσ₁ hqW
       (σ₁ (ϖt ^ (q + 1))) hc hc0 f₁ u₁ v₁ hu₁ hv₁ hf₁ θ hθW M hθM cW hcW δ hMc P₀ hP₀ hP₀X hP₀π 1 0 1 0
-      (by simpa using hlabA 1 0) (by simpa using hlabB 1 0) ⟨h₀, hh₀, hlin₀⟩
+      (hlabA 1 0) (hlabB 1 0) ⟨h₀, hh₀, hlin₀⟩
   have hanch₀ := hanch P₀ hP₀ hP₀X hP₀π ⟨h₀, hh₀, by simpa only [Int.cast_one, Int.cast_zero] using hlin₀⟩
   have hanchQ₀ := hanch (Ideal.comap (θ : S →+* S) P₀) hQ₀ hQ₀X hQ₀π
     ⟨h₁, hh₁, by simpa only [Int.cast_one, Int.cast_zero] using hlinQ₀⟩
@@ -559,10 +561,10 @@ theorem solution
       AlgebraicCurve.TwoChartIntegralModel.exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq A (↥K) j z y' hy'
     have hinvL : ∀ s, eL.inv.hom (eL.hom.hom s) = s := fun s => by
       have := congrArg (fun ψ => CommRingCat.Hom.hom ψ s) eL.hom_inv_id
-      simpa [CommRingCat.hom_comp, CommRingCat.hom_id] using this
+      simpa [CommRingCat.hom_comp] using this
     have hinvL' : ∀ t, eL.hom.hom (eL.inv.hom t) = t := fun t => by
       have := congrArg (fun ψ => CommRingCat.Hom.hom ψ t) eL.inv_hom_id
-      simpa [CommRingCat.hom_comp, CommRingCat.hom_id] using this
+      simpa [CommRingCat.hom_id] using this
 
     let J₁ : Ideal (Localization.AtPrime y'.asIdeal) := I₁.comap eL.inv.hom
     let J₂ : Ideal (Localization.AtPrime y'.asIdeal) := I₂.comap eL.inv.hom
@@ -572,7 +574,7 @@ theorem solution
       rw [← h1, ← h2]
       congr 1
       ext b
-      simp only [Ideal.under, J₁, J₂, Ideal.mem_comap]
+      simp only [J₁, J₂, Ideal.mem_comap]
       rw [← heL2 b, hinvL]
       exact hI b
     ext s
@@ -625,7 +627,7 @@ theorem solution
     have hc : ν (τ (b : ↥K)) = τ (ν (b : ↥K)) := by
       have := hcomm γ δ hγq hγ hδℓ hδ0 ν τ hν hτ
       have := congrArg (fun φ : ↥K ≃ₐ[L] ↥K => φ (b : ↥K)) this
-      simpa [AlgEquiv.mul_apply] using this
+      simpa using this
     rw [hmemQ, hmemQ]
     refine (hGst ⟨ν (b : ↥K), hfin γ hγ ν hν (b : ↥K) b.2⟩).trans ?_
     exact Iff.of_eq (congrArg (· ∈ G) (Subtype.ext hc.symm))

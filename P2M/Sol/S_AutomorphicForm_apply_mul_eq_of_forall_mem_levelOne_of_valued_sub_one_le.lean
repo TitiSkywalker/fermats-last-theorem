@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_mul_eq_of_forall_mem_levelOne_of_valued_sub_one_le
 
 set_option autoImplicit false

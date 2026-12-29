@@ -1,11 +1,17 @@
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.SimpleModule.Basic
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RepresentationTheory_Admissible_exists_sum_translate_eq_of_linearIndependent
 
 set_option autoImplicit false
@@ -110,7 +116,7 @@ theorem solution
       have : (e.symm ⟨u ⟨0, hn⟩, hu _⟩ : π.asModule) ∈ (⊥ : Submodule (MonoidAlgebra ℂ G) π.asModule) := by
         rw [h]; exact Submodule.mem_top
       rw [Submodule.mem_bot] at this
-      exact hne0 (by simpa using congrArg e this)
+      exact hne0 (congrArg e this)
     ·
       let N' : Submodule ℂ V := (N.restrictScalars ℂ).map (e : π.asModule →ₗ[ℂ] V)
       have hN' : ∀ (g : G) (y : V), y ∈ N' → π g y ∈ N' := by
@@ -130,7 +136,7 @@ theorem solution
         exact (e.injective hyx) ▸ hy
 
   let u' : Fin n → V := fun i => ⟨u i, hu i⟩
-  have hind' : LinearIndependent ℂ u' := LinearIndependent.of_comp V.subtype (by exact hind)
+  have hind' : LinearIndependent ℂ u' := LinearIndependent.of_comp V.subtype (hind)
   obtain ⟨F, hF⟩ : ∃ F : V →ₗ[ℂ] V, ∀ i, F (u' i) = ⟨v i, hv i⟩ := by
     let S : Submodule ℂ V := Submodule.span ℂ (Set.range u')
     let bS := Module.Basis.span hind'
@@ -163,7 +169,7 @@ theorem solution
           rw [h, LinearEquiv.map_smul]
         show e.symm (F (e (T x))) = T (e.symm (F (e x)))
         rw [hT, hT]
-        simp only [map_smul, LinearEquiv.map_smul] }
+        simp only [map_smul] }
 
   obtain ⟨r, hr⟩ := jacobson_density f (Finset.univ.image fun i => e.symm (u' i))
 
@@ -187,6 +193,6 @@ theorem solution
   rw [hexp] at hval
   funext g
   have hg := congrFun hval g
-  simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hg
+  simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply] at hg
   rw [hg, ← Finset.sum_coe_sort r.coeff.support]
   exact Fintype.sum_equiv r.coeff.support.equivFin.symm _ _ fun j => by simp only [hπap]; rfl

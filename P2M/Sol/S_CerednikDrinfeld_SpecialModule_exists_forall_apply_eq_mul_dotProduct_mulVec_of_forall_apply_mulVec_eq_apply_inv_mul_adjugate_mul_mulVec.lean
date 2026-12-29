@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialModule_exists_forall_apply_eq_mul_dotProduct_mulVec_of_forall_apply_mulVec_eq_apply_inv_mul_adjugate_mul_mulVec
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem solution
 
   have hmv : ∀ (A : Matrix (Fin 2) (Fin 2) k) (z : Fin 2 → k) (i : Fin 2),
       A.mulVec z i = A i 0 * z 0 + A i 1 * z 1 := by
-    intro A z i; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    intro A z i; simp [Matrix.mulVec, Fin.sum_univ_two]
   have hv0 : ∀ c : k, (![0, c] : Fin 2 → k) = c • ![0, 1] := fun c => by
     ext i; fin_cases i <;> simp
   have hv1 : ∀ c : k, (![c, 0] : Fin 2 → k) = c • ![1, 0] := fun c => by
@@ -71,7 +77,7 @@ theorem solution
     have h3 := hE3 (μ⁻¹.mulVec ![0, 1])
     have h5 := hE5 (μ⁻¹.mulVec ![0, 1])
     rw [hμinv] at h3 h5
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, one_mul, neg_mul] at h3 h5
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, one_mul, neg_mul] at h3 h5
     rw [← h3, h5]
 
   have hbv : ∀ x y : Fin 2 → k, b x y = x 0 * b ![1, 0] y + x 1 * b ![0, 1] y := by

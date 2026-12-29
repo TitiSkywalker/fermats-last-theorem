@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_sum_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_comp_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_doubleSlotCoeff_archFlow_of_joint_expansion_archDeriv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_sum_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_comp_mul_right
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_doubleSlotCoeff_archFlow_of_joint_expansion_archDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_linearMap_doubleSlotCoeff_of_smoothingSubmodule
 attribute [-instance] WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level
@@ -67,7 +71,7 @@ theorem hasBlock_lincomb (v w : G3 → ℂ) (hv : Continuous v) (hw : Continuous
   have e3 : (fun (i : Fin n) (j : Fin J) (i' : Fin n) (j' : Fin J) (k : G3) =>
       ∑ l : Fin 2, ![a, b] l * ![cv', cw'] l i j i' j' k) =
       fun i j i' j' k => a * cv' i j i' j' k + b * cw' i j i' j' k := by
-    funext i j i' j' k; simp [Fin.sum_univ_two]
+    funext i j i' j' k; simp
   rw [e1, e2, e3] at h
   exact h
 
@@ -246,8 +250,7 @@ theorem solution
       (h1 v v.2).1 (h3 v v.2) (hrel v v.2).1 (hrel v v.2).2 hN).1
     exact ⟨(c, c'), hc1, hc2, hc'1, hc'2⟩
   choose blk hblk using hexist
-  have hcont : ∀ v : ↥M, Continuous (v : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) := fun v => by
-    simpa using (h1 v v.2).2.2.1 []
+  have hcont : ∀ v : ↥M, Continuous (v : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) := fun v => (h1 v v.2).2.2.1 []
   have huniq : ∀ (v : ↥M) (cv : WsB.CM.CV n J) (cv' : WsB.CM.CV' n J),
       WsB.CM.HasBlock ρ n J e δ (v : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) cv cv' → (blk v).2 = cv' :=
     fun v cv cv' hb => WsB.CM.cv'_unique hδ he hre _ (hcont v) _ _ _ _ (hblk v) hb

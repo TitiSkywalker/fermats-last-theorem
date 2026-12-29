@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_W54_exists_galoisRepAdic_of_eigenPiece_flat
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Sol.S_W54_exists_galoisRepAdic_of_eigenPiece_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instIsScalarTowerTensorProduct_definitions
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
 

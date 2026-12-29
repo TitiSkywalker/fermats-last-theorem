@@ -1,48 +1,38 @@
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_NumberField_AdelicFourier_inv_measure_mul_fourierIntegral_finiteAdeleRing_prod_mul_indicator_eq
-import Theorems.Thm_LanglandsTunnell_ArchPlace_fourierIntegral_mixedSpace_pureTensor
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_eq_one_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_Converse_hasConductorExponentAt_localChar_zero_of_isUnramifiedCharAt
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_Converse_isNicePinned_of_entire_pair
-import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_norm_le_of_re_mem_Icc_of_exists_mem_normOneIdeles_ne_one
-import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
-import Theorems.Thm_LanglandsTunnell_HeckeTate_finite_setOf_stdRootNumberAt_ne_one_and_finite_setOf_pinnedExp_ne_zero
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
-import Theorems.Thm_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
-import Theorems.Thm_LanglandsTunnell_ArchPlace_complexZeta_complexTestFun_complexCharFun_eq_pi_mul_GammaComplex
-import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_of_unramified
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_ne_zero_of_unramified
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_NumberField_AdelicFourier_inv_measure_mul_fourierIntegral_finiteAdeleRing_prod_mul_indicator_eq
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_fourierIntegral_mixedSpace_pureTensor
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_eq_one_of_hasConductorExponentAt_zero
+public import Theorems.Thm_LanglandsTunnell_Converse_hasConductorExponentAt_localChar_zero_of_isUnramifiedCharAt
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_LanglandsTunnell_Converse_isNicePinned_of_entire_pair
+public import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_norm_le_of_re_mem_Icc_of_exists_mem_normOneIdeles_ne_one
+public import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
+public import Theorems.Thm_LanglandsTunnell_HeckeTate_finite_setOf_stdRootNumberAt_ne_one_and_finite_setOf_pinnedExp_ne_zero
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_realZeta_realTestFun_realCharFun_eq_GammaReal
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_complexZeta_complexTestFun_complexCharFun_eq_pi_mul_GammaComplex
+public import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_ne_zero_of_unramified
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_HeckeTate_isNicePinned_heckeDatum
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -229,7 +219,7 @@ private theorem addChar_sum (χ : AddChar (FiniteAdeleRing (𝓞 K) K) ℂ) (s :
     (f : HeightOneSpectrum (𝓞 K) → FiniteAdeleRing (𝓞 K) K) :
     χ (∑ v ∈ s, f v) = ∏ v ∈ s, χ (f v) := by
   induction s using Finset.induction_on with
-  | empty => simp [AddChar.map_zero_eq_one]
+  | empty => simp
   | insert v s hv ih => rw [Finset.sum_insert hv, Finset.prod_insert hv, AddChar.map_add_eq_mul, ih]
 
 private
@@ -360,7 +350,7 @@ theorem signEpsilon_eq_I_pow_val (a : ZMod 2) : signEpsilon a = Complex.I ^ a.va
     simp [signEpsilon, hv]
   · have h1 : (1 : ZMod 2) ≠ 0 := by decide
     have hv : (1 : ZMod 2).val = 1 := by decide
-    simp [signEpsilon, h1, hv]
+    simp [h1, hv]
 
 private
 theorem neg_I_pow (n : ℕ) : (-Complex.I) ^ n = (-1 : ℂ) ^ n * Complex.I ^ n := neg_pow _ _
@@ -609,7 +599,7 @@ noncomputable def boxHaar : @Measure (AdeleRing (𝓞 F) F) (adeleBorel (𝓞 F)
 
 private
 theorem boxHaar_adelicBox : boxHaar F (adelicBox F) = 1 := by
-  simp only [boxHaar, Measure.smul_apply, smul_eq_mul]
+  simp only [boxHaar, Measure.smul_apply]
   exact ENNReal.inv_mul_cancel (adelicAddHaar_adelicBox_pos F).ne' (adelicAddHaar_adelicBox_lt_top F).ne
 
 private
@@ -1002,7 +992,7 @@ theorem tateFourier_stdTestFunAt_of_hasConductorExponentAt_zero (χ : (v.adicCom
     rw [if_pos hχ]
   have h := tateFourier_indicator_setOf_valued_sub_le K v (selfDualHaarAt K v) (psiLocal K v)
     (addCharLevel (psiLocal K v)) hψn hψn' 0 0 y
-  simp only [sub_zero, neg_zero, WithZero.exp_zero, zero_mul, AddChar.map_zero_eq_one, one_mul, add_zero] at h
+  simp only [sub_zero, WithZero.exp_zero, zero_mul, AddChar.map_zero_eq_one, one_mul, add_zero] at h
   rw [hf, coe_integers_eq_setOf_valued_le_one]
   exact h
 
@@ -1036,7 +1026,7 @@ private theorem isClopen_sphere_valued {y : v.adicCompletion K} (hy : y ≠ 0) :
   have hset : {x : v.adicCompletion K | Valued.v x = Valued.v y}
       = {x | Valued.v.restrict x = Valued.v.restrict y} := by
     ext x
-    simp only [Set.mem_setOf_eq, le_antisymm_iff, Valuation.restrict_le_iff]
+    simp only [le_antisymm_iff, Valuation.restrict_le_iff]
   rw [hset]
   exact Valued.isClopen_sphere _ hr
 
@@ -1065,7 +1055,7 @@ private theorem shell_eq_smul_unitSphere (j : ℤ) : shell K v j = (uniformizerU
 private theorem ball_diff_zero_eq_iUnion (k : ℤ) :
     {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp k} \ {0} = ⋃ m : ℕ, shell K v ((m : ℤ) - k) := by
   ext x
-  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_singleton_iff, Set.mem_iUnion, mem_shell]
+  simp only [Set.mem_diff, Set.mem_setOf_eq, Set.mem_iUnion, mem_shell]
   constructor
   · rintro ⟨hle, hne⟩
     have hv0 : Valued.v x ≠ 0 := (Valuation.ne_zero_iff _).mpr hne
@@ -1654,13 +1644,13 @@ private theorem wellFormed_heckeDatum (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
       fun c => (Polynomial.natDegree_sub_le _ _).trans
         (by simpa using (Polynomial.natDegree_C_mul_le c Polynomial.X).trans Polynomial.natDegree_X_le)
     simp only [heckeDatum]
-    split_ifs <;> simp [Polynomial.coeff_sub, Polynomial.coeff_X, hdeg]
+    split_ifs <;> simp [Polynomial.coeff_sub, hdeg]
   · intro μ hμ
     simp only [heckeDatum, Multiset.mem_sum, Multiset.mem_singleton, Finset.mem_univ, true_and] at hμ
     obtain ⟨w, rfl⟩ := hμ
     have h0 := re_eq_zero_of_isArchCompAt F χ hu (_hR w.1 w.2)
     have h1 := signShift_re_nonneg (aR w.1 w.2)
-    simp only [heckeDatum, Complex.add_re, h0, zero_add]
+    simp only [heckeDatum, Complex.add_re, h0]
     linarith
   · intro μ hμ
     simp only [heckeDatum, Multiset.mem_sum, Multiset.mem_singleton, Finset.mem_univ, true_and] at hμ
@@ -1677,7 +1667,7 @@ private theorem wellFormed_heckeDatum (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     obtain ⟨w, rfl⟩ := hμ
     have h0 := re_eq_zero_of_isArchCompAt F χ hu (_hR w.1 w.2)
     have h1 := signShift_re_nonneg (aR w.1 w.2)
-    simp only [heckeDatum, Complex.add_re, Complex.neg_re, h0, neg_zero, zero_add]
+    simp only [heckeDatum, Complex.add_re, Complex.neg_re, h0, neg_zero]
     linarith
   · intro μ hμ
     simp only [heckeDatum, Multiset.mem_sum, Multiset.mem_singleton, Finset.mem_univ, true_and] at hμ
@@ -1813,7 +1803,7 @@ private theorem gauss_poly_bound (m : ℕ) :
   have h2 : Real.exp t ^ m = Real.exp ((m : ℝ) * t) := (Real.exp_nat_mul t m).symm
   have h4 : (m : ℝ) * t - π * t ^ 2 ≤ (m : ℝ) ^ 2 / (4 * π) := by
     rw [le_div_iff₀ (by positivity : (0 : ℝ) < 4 * π)]
-    nlinarith [sq_nonneg (2 * π * t - (m : ℝ)), Real.pi_pos, sq_nonneg t]
+    linarith [sq_nonneg (2 * π * t - (m : ℝ)), Real.pi_pos, sq_nonneg t]
   calc (1 + t) ^ m * Real.exp (-(π * t ^ 2))
       ≤ Real.exp ((m : ℝ) * t) * Real.exp (-(π * t ^ 2)) :=
         mul_le_mul_of_nonneg_right (h1.trans_eq h2) (Real.exp_pos _).le
@@ -1869,7 +1859,7 @@ private theorem norm_iteratedFDeriv_clm_apply_le {F : Type*} [NormedAddCommGroup
   | 0 =>
     rw [norm_iteratedFDeriv_zero]
     calc ‖c y‖ ≤ ‖c‖ * ‖y‖ := c.le_opNorm y
-      _ ≤ ‖c‖ * (1 + ‖y‖) := by nlinarith
+      _ ≤ ‖c‖ * (1 + ‖y‖) := by linarith
   | 1 =>
     rw [norm_iteratedFDeriv_one, c.fderiv]
     nlinarith
@@ -1895,7 +1885,7 @@ private theorem hasFDerivAt_gaussExponent (y : E) :
   have hCLM : ((-(2 * π)) • gaussInnerCLM E) y = -(π • (2 • innerSL ℝ y)) := by
     ext z
     simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.neg_apply,
-      gaussInnerCLM_apply, smul_eq_mul, nsmul_eq_mul]
+      gaussInnerCLM_apply, smul_eq_mul]
     have hSL : innerSL ℝ y z = ⟪y, z⟫ := rfl
     rw [hSL]
     ring
@@ -1933,7 +1923,7 @@ private theorem norm_iteratedFDeriv_gaussProfile_le (n : ℕ) (y : E) :
   · intro i hi _
     refine (norm_iteratedFDeriv_gaussExponent_le i hi y).trans ?_
     calc ‖(-(2 * π)) • gaussInnerCLM E‖ * (1 + ‖y‖)
-        ≤ (1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖) := by nlinarith
+        ≤ (1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖) := by linarith
       _ = ((1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖)) ^ 1 := (pow_one _).symm
       _ ≤ ((1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖)) ^ i :=
           pow_le_pow_right₀ hD1 hi
@@ -2184,7 +2174,7 @@ private theorem archTensor_ringEquiv_mixedSpace (aR : ∀ w : InfinitePlace F, w
     (kC : ∀ w : InfinitePlace F, w.IsComplex → ℤ) (y : InfiniteAdeleRing F) :
     archTensor F aR kC (InfiniteAdeleRing.ringEquiv_mixedSpace F y) = ∏ w, archFactorAt F aR kC w (y w) := by
   rw [← Fintype.prod_subtype_mul_prod_subtype (fun w : InfinitePlace F => w.IsReal)]
-  simp only [archTensor, InfiniteAdeleRing.ringEquiv_mixedSpace_apply]
+  simp only [archTensor]
   congr 1
   · refine Finset.prod_congr rfl fun w _ => ?_
     rw [archFactorAt, dif_pos w.2]
@@ -2487,7 +2477,7 @@ private theorem localZeta_archMeasure_of_isReal {w : InfinitePlace F} (hw : w.Is
     funext x; simp only [archFactorAt, dif_pos hw, Function.comp_apply]
   have hs' : 0 < (s + (u + signShift (aR w hw))).re := by
     have h0 : 0 ≤ (signShift (aR w hw)).re := by unfold signShift; split_ifs <;> simp
-    simp only [Complex.add_re, hu]
+    simp only [Complex.add_re]
     linarith
   rw [hM, hA, hξ, LanglandsTunnell.ArchPlace.ZetaTransport.localZeta_map_symm
       (InfinitePlace.Completion.ringEquivRealOfIsReal hw)

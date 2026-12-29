@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_inertiaInvariants_to_schemeHomOver_specGenericFibreInclusion_bijective
 
 set_option autoImplicit false
@@ -150,8 +155,7 @@ theorem solution
         O.pts.apply_symm_apply w
       rw [hpw]
       apply pullback.hom_ext
-      · simp only [LevelData.shGenLift, RelativeGroupLaw.baseChangePointOfBase_coe, pullback.lift_fst, InvPts_d51776f2.castOver_coe,
-          Category.assoc]
+      · simp only [LevelData.shGenLift, RelativeGroupLaw.baseChangePointOfBase_coe, pullback.lift_fst, Category.assoc]
         rfl
       · simp only [LevelData.shGenLift, RelativeGroupLaw.baseChangePointOfBase_coe, pullback.lift_snd, Category.assoc]
         rw [hbar]

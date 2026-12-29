@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.MeasureTheory.Constructions.Pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
 
 set_option autoImplicit false

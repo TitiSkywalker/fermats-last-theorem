@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import Theorems.Thm_M4aTorus_completedRayL_fe
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import Theorems.Thm_NumberField_exists_isGaussDatum
-import Theorems.Thm_NumberField_exists_completedRayL_functionalEquation_of_modulus_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import Theorems.Thm_M4aTorus_completedRayL_fe
+public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+public import Theorems.Thm_NumberField_exists_isGaussDatum
+public import Theorems.Thm_NumberField_exists_completedRayL_functionalEquation_of_modulus_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_completedRayL_functionalEquation_of_primitive
 
 set_option autoImplicit false
@@ -261,7 +266,7 @@ theorem image_narrowRaySet :
       simpa using this
     · intro τ
       have := hpos (τ.comp e.toRingHom)
-      simpa [intEquiv_coe] using this
+      simpa using this
     · rw [← map_span_singleton]
       refine unitEquiv_coeIdeal e _ ?_ _ hI
       rw [Ne, Ideal.span_singleton_eq_bot]
@@ -274,7 +279,7 @@ theorem image_narrowRaySet :
       exact Ideal.apply_mem_of_equiv_iff.mp h1
     · intro τ
       have := hpos (τ.comp e.symm.toRingHom)
-      simpa [intEquiv_coe] using this
+      simpa using this
     · have hspan : (Ideal.span {α} : Ideal (𝓞 K)) ≠ ⊥ := by
         rw [Ne, Ideal.span_singleton_eq_bot]
         exact hα
@@ -387,7 +392,7 @@ abbrev chiMap (χ : NarrowRayClassGroup K 𝔣 →* ℂ) :
 
 theorem chiMap_apply (χ : NarrowRayClassGroup K 𝔣 →* ℂ) (C : NarrowRayClassGroup K 𝔣) :
     chiMap e 𝔣 χ (rayEquiv e 𝔣 C) = χ C := by
-  simp [chiMap]
+  simp
 
 theorem chiMap_eq_one_iff (χ : NarrowRayClassGroup K 𝔣 →* ℂ) : chiMap e 𝔣 χ = 1 ↔ χ = 1 := by
   constructor
@@ -396,7 +401,7 @@ theorem chiMap_eq_one_iff (χ : NarrowRayClassGroup K 𝔣 →* ℂ) : chiMap e 
     rw [← chiMap_apply e 𝔣 χ C, h, MonoidHom.one_apply, MonoidHom.one_apply]
   · intro h
     refine MonoidHom.ext fun C' => ?_
-    simp [chiMap, h]
+    simp [h]
 
 theorem chiMap_conj (χ : NarrowRayClassGroup K 𝔣 →* ℂ) :
     chiMap e 𝔣 ((starRingEnd ℂ).toMonoidHom.comp χ) =
@@ -506,10 +511,10 @@ theorem totallyPositive_map_iff (α : 𝓞 K) :
   constructor
   · intro h τ
     have := h (τ.comp (e.symm : L →+* K))
-    simpa [intEquiv_coe] using this
+    simpa using this
   · intro h τ
     have := h (τ.comp (e : K →+* L))
-    simpa [intEquiv_coe] using this
+    simpa using this
 
 theorem parity_map (χ : NarrowRayClassGroup K 𝔣 →* ℂ) (S : Finset {w : InfinitePlace K // w.IsReal})
     (hpar : ∀ (α : 𝓞 K) (hα : α ≠ 0) (hc : principalUnit K α hα ∈ coprimeToModulus K 𝔣),
@@ -670,7 +675,7 @@ theorem summable_card_absNorm {s : ℂ} (hs : 1 < s.re) :
     refine (h1.mul (Asymptotics.isBigO_refl (fun n : ℕ ↦ (n : ℝ)) atTop)).congr_right fun n ↦ ?_
     rw [Real.rpow_one, one_mul]
   have h4 := LSeriesSummable_of_sum_norm_bigO_and_nonneg hO (fun n ↦ Nat.cast_nonneg _)
-    zero_le_one (by simpa using hs)
+    zero_le_one (hs)
   refine (LSeriesSummable_congr s fun {n} _ ↦ ?_).1 h4
   simp [hd]
 
@@ -772,7 +777,7 @@ theorem exists_completedRayL_ne_zero {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ �
   rw [coeff_one h𝔣] at ht
   obtain ⟨t, ht1, hne⟩ := ((eventually_gt_atTop (1 : ℝ)).and (ht.eventually_ne one_ne_zero)).exists
   refine ⟨t, ht1, ?_⟩
-  have hre : 1 < (t : ℂ).re := by simpa using ht1
+  have hre : 1 < (t : ℂ).re := ht1
   have hre0 : 0 < (t : ℂ).re := by simp; linarith
   have hre1 : 0 < ((t : ℂ) + 1).re := by simp; linarith
   unfold M4aTorus.completedRayL
@@ -898,8 +903,7 @@ theorem eq_of_forall_ne {f g : ℂ → ℂ} (hf : Continuous f) (hg : Continuous
   have hd : Dense ((Set.univ : Set ℂ) \ {0, 1}) :=
     dense_univ.diff_finite (Set.toFinite _)
   refine Continuous.ext_on hd hf hg fun s hs => ?_
-  simp only [Set.mem_diff, Set.mem_univ, Set.mem_insert_iff, Set.mem_singleton_iff,
-    true_and, not_or] at hs
+  simp only [Set.mem_diff, Set.mem_univ, Set.mem_insert_iff, true_and, not_or] at hs
   exact h s hs.1 hs.2
 
 theorem conj_comp_one {G : Type*} [Group G] :
@@ -942,7 +946,7 @@ theorem core (𝔣 : Ideal (𝓞 K)) (h𝔣 : 𝔣 ≠ ⊥)
         Finset.prod_eq_one (fun w hw => by
           rw [sign_pos (hpos w (Finset.ne_of_mem_erase hw))]
           simp)] at h
-      simp only [SignType.coe_neg_one, Int.cast_neg, Int.cast_one, mul_one] at h
+      simp only [SignType.coe_neg_one, Int.cast_neg, Int.cast_one] at h
       norm_num at h
     subst hS
     obtain ⟨Λ, -, hΛfe, hΛeq, ⟨ξ, hξd, hξeq, -⟩, -, -⟩ :=
@@ -993,7 +997,7 @@ theorem core (𝔣 : Ideal (𝓞 K)) (h𝔣 : 𝔣 ≠ ⊥)
         have h1 : F (t : ℂ) = 0 := by
           have := hfe' (1 - t)
           rwa [hW0, zero_mul, sub_sub_cancel] at this
-        rw [← hFeq t (by simpa using ht)]
+        rw [← hFeq t (ht)]
         exact h1
       refine ⟨W, F, G, hW, hFd, hGd, fun s hs => ?_, hfe'⟩
       rw [if_neg hχ, one_mul, one_mul]

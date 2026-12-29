@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relIndex_gamma0_le_relrank_adjoin_insert_jqNModC
 
 set_option linter.unusedSectionVars false
@@ -105,7 +110,7 @@ theorem jC_coeff_neg_one : jC.coeff (-1) = 1 := by
 
 theorem jC_coeff_of_lt {m : ℤ} (hm : m < -1) : jC.coeff m = 0 := by
   rw [← jqModC_eq_jC]
-  have := ModularCurve.coeff_jqModC_pow_of_lt ℂ (b := 1) (m := m) (by simpa using hm)
+  have := ModularCurve.coeff_jqModC_pow_of_lt ℂ (b := 1) (m := m) (hm)
   rwa [pow_one] at this
 
 end LevelOne
@@ -124,7 +129,7 @@ theorem det_dMul (γ : SL(2, ℤ)) : (dMul N γ).det = N := by
 
 theorem dMul_eq (γ : SL(2, ℤ)) : dMul N γ = !![(N : ℤ), 0; 0, 1] * (γ : Matrix (Fin 2) (Fin 2) ℤ) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [dMul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [dMul, Matrix.mul_apply]
 
 theorem exists_hermite (γ : SL(2, ℤ)) :
     ∃ (δ : SL(2, ℤ)) (a b d : ℤ), 0 < a ∧ 0 ≤ b ∧ b < d ∧ 0 < d ∧ a * d = N ∧
@@ -199,8 +204,7 @@ theorem mul_inv_mem_Gamma0_of_hermite_eq {γ₁ γ₂ : SL(2, ℤ)} (ha : hA N �
     rw [hinv1, Matrix.mul_one]
 
   have h10 := congrArg (fun A : Matrix (Fin 2) (Fin 2) ℤ => A 1 0) hX
-  simp only [hDm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
+  simp only [hDm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h10
   rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd]
   refine ⟨((hδ N γ₂ * (hδ N γ₁)⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0, ?_⟩
   linarith
@@ -233,7 +237,7 @@ theorem coe_upperRightHom_smul (x : ℝ) (τ : ℍ) :
     (((Matrix.GeneralLinearGroup.upperRightHom x • τ : ℍ)) : ℂ) = (τ : ℂ) + x := by
   have hdet : 0 < ((Matrix.GeneralLinearGroup.upperRightHom x).det : ℝˣ).val := by
     rw [Matrix.GeneralLinearGroup.val_det_apply]
-    simp [Matrix.det_fin_two_of]
+    simp
   rw [UpperHalfPlane.coe_smul_of_det_pos hdet]
   simp [UpperHalfPlane.num, UpperHalfPlane.denom]
 
@@ -289,7 +293,7 @@ theorem heckeDiag_conj_upperRightHom {t : ℕ} (ht : t ≠ 0) :
   ext i j
   simp only [Matrix.GeneralLinearGroup.coe_mul, val_heckeDiagMatrix ht]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.upperRightHom]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem one_mem_strictPeriods_conjDiag (hΓ : (1 : ℝ) ∈ Γg.strictPeriods) {t : ℕ} (ht : t ≠ 0) :
     (1 : ℝ) ∈ (ConjAct.toConjAct (heckeDiagMatrix t)⁻¹ • Γg).strictPeriods := by
@@ -359,7 +363,7 @@ def twist (x : ℝ) (F : ModularForm Γg k) : ModularForm (ConjAct.toConjAct (Ux
 theorem twist_apply (x : ℝ) (F : ModularForm Γg k) (τ : ℍ) : twist x F τ = F (Ux x • τ) := by
   rw [twist, ModularForm.coe_translate, ModularForm.slash_apply]
   have hdet : ((Ux x).det : ℝˣ).val = 1 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply]; simp [Matrix.det_fin_two_of]
+    rw [Matrix.GeneralLinearGroup.val_det_apply]; simp
   have hσ : UpperHalfPlane.σ (Ux x) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos (by rw [hdet]; exact one_pos)]
   have hden : UpperHalfPlane.denom (Ux x) τ = 1 := by
@@ -545,7 +549,7 @@ theorem det_conjMat (γ : SL(2, ℤ)) (h : (N : ℤ) ∣ γ 1 0) : (conjMat (N :
   rw [Matrix.det_fin_two] at hdet ⊢
   have h0 : (N : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne N
   have h1 : (N : ℤ) * c / N = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-  simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -570,7 +574,7 @@ theorem heckeDiag_mul_mul_inv {γ : SL(2, ℤ)} (h : (N : ℤ) ∣ γ 1 0) :
   have h11 : (conjSL γ ⟨c, hc⟩ : SL(2, ℤ)) 1 1 = γ 1 1 := rfl
   simp only [Matrix.GeneralLinearGroup.coe_mul, val_heckeDiagMatrix (NeZero.ne N)]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h00, h01, h11, hc] <;> ring
+    simp [Matrix.mul_apply, h10, h00, h01, h11, hc] <;> ring
 
 variable (Γ N) in
 
@@ -741,7 +745,7 @@ theorem rel_R (hT : ModularGroup.T ∈ Γ) {k : ℤ} {m : ℕ} (f : Fin (m + 1) 
     twRaiseFn x t DF ^ (m - (i : ℕ))) with hψ
   have hψ0 : ψ = 0 := by
     funext τ
-    simp only [hψ, Finset.sum_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply]
+    simp only [hψ, Finset.sum_apply, Pi.pow_apply, Pi.zero_apply]
     exact rel_twisted f hΦ hγ τ
   have hLR : ∀ i, An1 (⇑(raise N (f i))) := fun i =>
     An1.of_form (one_mem_strictPeriods_conjDiag (hΓ1 hT) (NeZero.ne N)) _
@@ -921,7 +925,7 @@ theorem rho_rep_injective : Function.Injective fun q : Q Γ N => rho (N := N) ((
   apply Eq.symm
   apply QuotientGroup.eq.mpr
   rw [Subgroup.mem_subgroupOf]
-  simpa [rep] using hmem
+  simpa using hmem
 
 theorem core (hT : ModularGroup.T ∈ Γ) {k : ℤ} {m : ℕ} (hm : m < (Gamma0 N).relIndex Γ)
     (f : Fin (m + 1) → ModularForm (GamGL Γ) k)
@@ -994,7 +998,7 @@ theorem qC_ne_zero_iff {F : ℍ → ℂ} : qC F ≠ 0 ↔ qExpansion 1 F ≠ 0 :
 
 theorem mem_S_iff {x : LaurentSeries ℂ} :
     x ∈ S Γ ↔ ∃ (k : ℤ) (f g : ModularForm (GamGL Γ) k), qC g ≠ 0 ∧ x = qC f / qC g := by
-  simp only [S, Set.mem_setOf_eq, qC_ne_zero_iff]
+  simp only [S, qC_ne_zero_iff]
   rfl
 
 variable (hT : ModularGroup.T ∈ Γ)

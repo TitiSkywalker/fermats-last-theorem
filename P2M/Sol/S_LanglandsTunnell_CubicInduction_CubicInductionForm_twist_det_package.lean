@@ -1,12 +1,15 @@
-import Mathlib.Topology.Algebra.Group.Matrix
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Theorems.Thm_LanglandsTunnell_Converse_chiDetGL_eq_prod_localChar_det_componentAt3_of_isArchCompAt_zero_zero
-import P2M.Util
+module
+public import Mathlib.Topology.Algebra.Group.Matrix
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
+public import Theorems.Thm_LanglandsTunnell_Converse_chiDetGL_eq_prod_localChar_det_componentAt3_of_isArchCompAt_zero_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_CubicInductionForm_twist_det_package
 attribute [-simp] NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent
 
@@ -26,7 +29,7 @@ variable {A : Type*} [CommRing A]
 theorem det_iotaGL (h : GL (Fin 2) A) :
     Matrix.GeneralLinearGroup.det (iotaGL h) = Matrix.GeneralLinearGroup.det h := by
   ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three, Matrix.det_fin_two, embedMat2]
+  simp [Matrix.det_fin_three, Matrix.det_fin_two, embedMat2]
 
 theorem det_transposeInv3 (g : GL (Fin 3) A) :
     Matrix.GeneralLinearGroup.det (transposeInv3 g) = (Matrix.GeneralLinearGroup.det g)⁻¹ := by

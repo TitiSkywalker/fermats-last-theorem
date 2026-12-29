@@ -1,32 +1,28 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibrePoly
-import Theorems.Thm_ModularCurve_fibrePoly_eq_of_kroneckerCongruence
-import Theorems.Thm_Polynomial_exists_root_reducing_to_simple_root
-import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_modularPolynomialData
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_of_prime
-import Theorems.Thm_ModularCurve_kroneckerCentreDichotomy
-import Theorems.Thm_ModularCurve_kroneckerCoordinatewiseDichotomy
-import Theorems.Thm_ModularCurve_kroneckerPairIntegral
-import Theorems.Thm_ModularCurve_minpoly_heckeAlphaBar_along_heckeBetaBar
-import Theorems.Thm_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j_pole
-import Theorems.Thm_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_evalEval_ne_zero
-import Theorems.Thm_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_swapBivar_evalEval_ne_zero
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Theorems.Thm_ModularCurve_fibrePoly_eq_of_kroneckerCongruence
+public import Theorems.Thm_Polynomial_exists_root_reducing_to_simple_root
+public import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_modularPolynomialData
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_kroneckerCentreDichotomy
+public import Theorems.Thm_ModularCurve_kroneckerCoordinatewiseDichotomy
+public import Theorems.Thm_ModularCurve_kroneckerPairIntegral
+public import Theorems.Thm_ModularCurve_minpoly_heckeAlphaBar_along_heckeBetaBar
+public import Theorems.Thm_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j_pole
+public import Theorems.Thm_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_evalEval_ne_zero
+public import Theorems.Thm_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_swapBivar_evalEval_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d2_of_derivative_evalEval_ne_zero_of_level
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one
@@ -174,7 +170,7 @@ private theorem residue_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) {x y : F
     congr 1
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+      simp only [eq_intCast, map_intCast]
     · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X]
       rfl
@@ -185,7 +181,7 @@ private theorem residue_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) {x y : F
     congr 1
     · apply Polynomial.ringHom_ext
       · intro n
-        simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+        simp only [eq_intCast, map_intCast]
       · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
           AlgHom.coe_toRingHom, Polynomial.aeval_X]
         exact hx
@@ -278,7 +274,7 @@ private theorem fibreAt_map_red (Φ : Polynomial (Polynomial ℤ)) (a : A) :
   congr 1
   apply Polynomial.ringHom_ext
   · intro n
-    simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       Polynomial.aeval_X, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
 
@@ -393,7 +389,7 @@ private theorem hom_eval₂Bivar {R S : Type*} [CommRing R] [CommRing S] [Algebr
   congr 1
   apply Polynomial.ringHom_ext
   · intro n
-    simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       Polynomial.aeval_X]
 
@@ -402,7 +398,7 @@ private theorem comp_aeval_toRingHom {R S : Type*} [CommRing R] [CommRing S] [Al
     g.comp (Polynomial.aeval (R := ℤ) r).toRingHom = (Polynomial.aeval (R := ℤ) (g r)).toRingHom := by
   apply Polynomial.ringHom_ext
   · intro n
-    simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       Polynomial.aeval_X]
 
@@ -412,7 +408,7 @@ private theorem map_eq_map_aeval {R : Type*} [CommRing R] [Algebra ℤ R] (Φ : 
   congr 1
   apply Polynomial.ringHom_ext
   · intro n
-    simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   · rw [hf]
     simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Polynomial.aeval_X]
 
@@ -654,7 +650,7 @@ private theorem eval_eq_zero_qExpand (N ℓ : ℕ) [NeZero N] [NeZero ℓ] (data
   have hcomp : (qExpand ℚ N).comp evalAtJ = (Polynomial.aeval (R := ℤ) (qExpand ℚ N jq)).toRingHom := by
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [eq_intCast, map_intCast, AlgHom.toRingHom_eq_coe]
+      simp only [eq_intCast, map_intCast]
     · simp only [RingHom.coe_comp, Function.comp_apply, evalAtJ_X, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X]
   rw [hcomp] at h
@@ -679,7 +675,7 @@ private theorem aeval_along_eq_zero (Φ : Polynomial (Polynomial ℤ)) (x : Laur
       = (coeffEmb Qb).comp (Polynomial.aeval (R := ℤ) (qExpand ℚ ℓ x)).toRingHom := by
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [eq_intCast, map_intCast, AlgHom.toRingHom_eq_coe]
+      simp only [eq_intCast, map_intCast]
     · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X]
       show ((heckeBetaBar Qb N ℓ ⟨coeffEmb Qb x, hx⟩ : Fb (N * ℓ)) : LaurentSeries Qb) = _
@@ -759,7 +755,7 @@ private theorem rel_JN (data : ModularPolynomialData ℓ) (hsym : EvalSymm data.
       = (Polynomial.aeval (R := ℤ) (qExpand ℚ ℓ (qExpand ℚ N jq))).toRingHom := by
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [eq_intCast, map_intCast, AlgHom.toRingHom_eq_coe]
+      simp only [eq_intCast, map_intCast]
     · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X, hcomm]
   rw [hcomp] at h
@@ -780,7 +776,7 @@ private theorem rel_N (dataN : ModularPolynomialData N) :
         : Fb N)).toRingHom = (coeffEmb Qb).comp evalAtJ := by
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [eq_intCast, map_intCast, AlgHom.toRingHom_eq_coe]
+      simp only [eq_intCast, map_intCast]
     · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X, evalAtJ_X]
       rfl

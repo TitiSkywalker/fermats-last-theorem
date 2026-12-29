@@ -1,51 +1,50 @@
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.Analysis.AbsoluteValue.Equivalence
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.GroupTheory.QuotientGroup.Defs
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import Mathlib.GroupTheory.Index
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_Lift48
-import Mathlib.Algebra.Group.Submonoid.Membership
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Sqrt
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_LanglandsTunnell_C8Character
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
-import P2M.Util
+module
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.Analysis.AbsoluteValue.Equivalence
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.NumberTheory.NumberField.Norm
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import Mathlib.GroupTheory.Index
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_LanglandsTunnell_Lift48
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Real.Sqrt
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Theorems.Thm_LanglandsTunnell_Artin_exists_badPrimes_finrank_sup_adjoin_eq_mul_totient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore
 
 namespace Deep
@@ -562,8 +561,7 @@ private theorem relNormCTM_primeUnit {𝔠 : Ideal (𝓞 k)} {w : HeightOneSpect
     ((relNormCTM k E 𝔠 ⟨primeUnit E w, primeUnit_mem_coprimeToModulus E hw⟩
         : ↥(coprimeToModulus k 𝔠)) : (FractionalIdeal ((𝓞 k)⁰) k)ˣ)
       = primeUnit k (placeUnder' k E w)
-          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := by
-  exact fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
+          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
 
 end HeckeCharacter
 p2m_reactivate "P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell.P2 P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell.P2.Artin P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.M4aP2"
@@ -1712,7 +1710,7 @@ private theorem admissibleExp_le (w' : HeightOneSpectrum (𝓞 E)) (v₀ : Heigh
   unfold admissibleExp
   rw [htower2, htower3]
   have h1 : 1 ≤ Ideal.ramificationIdx' v₀.asIdeal w'.asIdeal := Nat.one_le_iff_ne_zero.mpr he'
-  nlinarith [h1]
+  linarith [h1]
 
 end Exponent
 p2m_reactivate "P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell.P2 P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell.P2.Artin P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.M4aP2 P2MW.S_LanglandsTunnell_Artin_exists_artinFieldCore_nonempty_artinPairCore.LanglandsTunnell.P2.Artin.Ambient"
@@ -1912,7 +1910,7 @@ private theorem two_mul_sum_range_id_add_self (n : ℕ) : 2 * (∑ i ∈ Finset.
   | zero => simp
   | succ n ih =>
     rw [Finset.sum_range_succ]
-    nlinarith [ih]
+    linarith [ih]
 
 private theorem pow_eq_one_of_dvd_geomSum {q ℓ b : ℕ} (hq : q ∣ ∑ i ∈ Finset.range ℓ, b ^ i) :
     (b : ZMod q) ^ ℓ = 1 := by
@@ -1953,7 +1951,7 @@ private theorem exists_prime_ne_dvd_geomSum {ℓ : ℕ} (hℓ : ℓ.Prime) (hodd
     have hS : (∑ i ∈ Finset.range ℓ, i) = ℓ * d := by
       have h := two_mul_sum_range_id_add_self ℓ
       rw [hd] at h ⊢
-      nlinarith [h]
+      linarith [h]
     have hℓsq : ((ℓ : ZMod (ℓ ^ 2)) * (ℓ : ZMod (ℓ ^ 2))) = 0 := by
       have h := ZMod.natCast_self (ℓ ^ 2)
       push_cast at h
@@ -1970,7 +1968,7 @@ private theorem exists_prime_ne_dvd_geomSum {ℓ : ℕ} (hℓ : ℓ.Prime) (hodd
       have hsumcast : (∑ i ∈ Finset.range ℓ, (i : ZMod (ℓ ^ 2))) = ((ℓ * d : ℕ) : ZMod (ℓ ^ 2)) := by
         rw [← hS, Nat.cast_sum]
       rw [hsumcast]
-      simp only [Nat.cast_mul, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+      simp only [Nat.cast_mul, Finset.sum_const, Finset.card_range, mul_one]
       linear_combination ((d : ZMod (ℓ ^ 2)) * (c : ZMod (ℓ ^ 2))) * hℓsq
     have hnot_sq : ¬ ℓ ^ 2 ∣ ∑ i ∈ Finset.range ℓ, b ^ i := by
       intro h2

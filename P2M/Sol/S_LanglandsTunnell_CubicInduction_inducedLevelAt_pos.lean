@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedLevelAt_pos
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+module
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import P2M.Sol.S_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 

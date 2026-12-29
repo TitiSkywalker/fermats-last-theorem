@@ -1,11 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.Geometry.Manifold.Notation
-import Theorems.Thm_WLight_levelOne_hauptmodul_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.Geometry.Manifold.Notation
+public import Theorems.Thm_WLight_levelOne_hauptmodul_package
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
 
 set_option autoImplicit false
@@ -33,9 +38,9 @@ theorem mdifferentiable_eq_zero_or_eq_zero_of_mul_eq_zero {f g : ℍ → ℂ}
   have key := AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero (hf.analyticOnNhd hU)
     (hg.analyticOnNhd hU) (fun z hz ↦ by
       have := congrFun hfg (ofComplex z)
-      simpa using this) (convex_halfSpace_im_gt 0).isPreconnected
+      exact this) (convex_halfSpace_im_gt 0).isPreconnected
   rcases key with k | k
-  · left; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
+  · left; funext τ; simpa using k (τ : ℂ) τ.im_pos
   · right; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
 
 end HBridge
@@ -185,7 +190,7 @@ lemma gammaOrbit_one (F : ℍ → ℂ)
     gammaOrbit N F hFinv (QuotientGroup.mk 1) = F := by
   rw [gammaOrbit_mk]
   funext τ
-  simp [one_smul]
+  simp
 
 variable (N) in
 
@@ -241,7 +246,7 @@ lemma coeff_X_sub_C_mul (a : ℂ) (p : Polynomial ℂ) (k : ℕ) :
   congr 1
   cases k with
   | zero => simp [Polynomial.mul_coeff_zero]
-  | succ k' => simp [Polynomial.coeff_X_mul]
+  | succ k' => simp
 
 omit [Fintype I] in
 lemma mdiff_orbitCoeff_prod (hhol : ∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (h i)) (s : Finset I)
@@ -262,7 +267,7 @@ lemma mdiff_orbitCoeff_prod (hhol : ∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (
     | zero =>
       exact mdifferentiable_const.sub ((hhol a).mul (ih 0))
     | succ k' =>
-      simp only [if_neg (Nat.succ_ne_zero k'), Nat.add_sub_cancel]
+      simp only [if_neg (Nat.succ_ne_zero k')]
       exact (ih k').sub ((hhol a).mul (ih (k' + 1)))
 
 omit [Fintype I] in
@@ -273,7 +278,7 @@ lemma bounded_orbitCoeff_prod
   induction s using Finset.cons_induction generalizing k with
   | empty =>
     simp only [Finset.prod_empty, Polynomial.coeff_one, Finset.card_empty, Nat.zero_sub,
-      Nat.zero_mul, pow_zero, mul_one]
+      Nat.zero_mul, pow_zero]
     exact Filter.const_boundedAtFilter _ _
   | cons a s ha ih =>
     have hdeg : ∀ τ : ℍ, (∏ i ∈ s, (X - C (h i τ))).natDegree = s.card := by
@@ -407,7 +412,7 @@ theorem orbit_integral_over_j
   have hcoeffs : ∀ k, Q.coeff k = Polynomial.eval (jf τ) (P k) := by
     intro k
     have := congrFun (hP k) τ
-    simpa [orbitCoeff, hQ] using this
+    simpa [orbitCoeff] using this
   rw [hroot.symm, hexp, hlead, one_mul, add_comm]
   congr 1
   exact Finset.sum_congr rfl fun k _ => by rw [hcoeffs k]

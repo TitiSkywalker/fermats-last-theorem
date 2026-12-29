@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_exists_ne_zero_flat_localization_tensorProduct
 
 open TensorProduct
@@ -215,7 +221,7 @@ lemma map_filt_le (i : ℕ) : (filt f M' i).map f ≤ filt f M' (i + 1) := by
 lemma pow_apply_mem_filt {i : ℕ} {x : M} (hx : x ∈ filt f M' i) (j : ℕ) :
     (f ^ j) x ∈ filt f M' (i + j) := by
   induction j with
-  | zero => simpa using hx
+  | zero => exact hx
   | succ j ih =>
     rw [pow_succ', Module.End.mul_apply, ← add_assoc]
     exact map_filt_le f M' _ (Submodule.mem_map_of_mem ih)

@@ -1,11 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_normString_scalar_eq_toTensorGL_centralScalar_of_mem_range_idelicNorm
 
 set_option autoImplicit false
@@ -37,7 +40,7 @@ theorem scalar_injective : Function.Injective (Matrix.GeneralLinearGroup.scalar 
   intro a b h
   have := congrArg (fun g : GL (Fin 2) A => (g : Matrix (Fin 2) (Fin 2) A) 0 0) h
   refine Units.ext ?_
-  simpa [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using this
+  simpa [Matrix.GeneralLinearGroup.coe_scalar] using this
 
 end Scalars
 

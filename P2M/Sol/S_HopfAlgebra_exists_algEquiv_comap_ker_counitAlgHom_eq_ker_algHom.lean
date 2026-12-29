@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_comap_ker_counitAlgHom_eq_ker_algHom
 
 p2m_open "Bialgebra Coalgebra TensorProduct Bialgebra.TensorProduct Coalgebra.TensorProduct"
@@ -53,10 +59,9 @@ theorem counitAlgHom_comp_rightTranslate (χ : A →ₐ[K] K) :
       = (TensorProduct.lid K K).toLinearMap.comp
           (χ.toLinearMap.lTensor K |>.comp ((Coalgebra.counit (R := K)).rTensor A)) := by
     ext a b
-    simp [Algebra.TensorProduct.rid_tmul, TensorProduct.lid_tmul, Algebra.smul_def, mul_comm]
+    simp [Algebra.TensorProduct.rid_tmul, TensorProduct.lid_tmul, mul_comm]
   have h2 := congrArg (· (Coalgebra.comul (R := K) x)) (congrArg DFunLike.coe hmap)
-  simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, AlgEquiv.toLinearMap_apply,
-    LinearEquiv.coe_toLinearMap, Coalgebra.rTensor_counit_comul, LinearMap.lTensor_tmul,
+  simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearEquiv.coe_toLinearMap, Coalgebra.rTensor_counit_comul, LinearMap.lTensor_tmul,
     TensorProduct.lid_tmul, one_smul] at h2
   exact h2
 

@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsEulerPoly_contragredient_twist_eq
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem solution
   have h3 : -(((t * a) / (t ^ 2 * b)) ^ 3 * 0) - (t * a) / (t ^ 2 * b) * (t ^ 2 * b)⁻¹ * (t * a) * (t ^ 2 * b) +
         3 * ((t * a) / (t ^ 2 * b)) * (t ^ 2 * b)⁻¹ * 0 =
       -((a / b) ^ 3 * 0) - a / b * b⁻¹ * a * b + 3 * (a / b) * b⁻¹ * 0 := by
-    simp only [mul_zero, neg_zero, zero_sub, add_zero]
+    simp only [mul_zero, zero_sub, add_zero]
     congr 1; field_simp
   have h4 : ((t * a) / (t ^ 2 * b)) ^ 2 * (t ^ 2 * b)⁻¹ * (t * a) * 0 - 2 * (t ^ 2 * b)⁻¹ ^ 2 * (t * a) * 0 +
         (t ^ 2 * b)⁻¹ ^ 2 * (t ^ 2 * b) ^ 2 =

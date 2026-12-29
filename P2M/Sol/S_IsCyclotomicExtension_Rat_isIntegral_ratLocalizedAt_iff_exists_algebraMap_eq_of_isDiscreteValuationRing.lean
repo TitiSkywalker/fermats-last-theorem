@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Rat_isIntegral_ratLocalizedAt_iff_exists_algebraMap_eq_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -265,7 +270,7 @@ theorem isIntegral_ratLocalizedAt_iff (y : L) :
     obtain ⟨⟨m, hm⟩, hint⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
       (Ideal.span {(p : ℤ)}).primeCompl y hy
     have hint' : IsIntegral ℤ ((m : L) * y) := by
-      simpa [Submonoid.smul_def, zsmul_eq_mul] using hint
+      simpa [Submonoid.smul_def] using hint
     obtain ⟨a₀, ha₀⟩ := exists_algebraMap_eq_of_isIntegral_int (A := A) hint'
     have hm' : ¬ (p : ℤ) ∣ m := fun h => hm (Ideal.mem_span_singleton.mpr h)
     have hm0 : (m : L) ≠ 0 := by

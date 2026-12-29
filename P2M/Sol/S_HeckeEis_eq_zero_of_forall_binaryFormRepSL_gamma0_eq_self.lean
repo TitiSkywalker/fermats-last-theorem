@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_eq_zero_of_forall_binaryFormRepSL_gamma0_eq_self
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem degree_eq_of_mem_support {a : ℕ} {P : MvPolynomial (Fin 2) K} (hP : P.
 theorem eq_δ_of_degree {a : ℕ} {d : Fin 2 →₀ ℕ} (hd : d.degree = a) : d = δ a (d 1) := by
   have hsum : d 0 + d 1 = a := by
     rw [← hd, Finsupp.degree_eq_sum]
-    simp [Fin.sum_univ_two]
+    simp
   ext i
   fin_cases i
   · simp only [Fin.zero_eta, δ_zero]
@@ -49,7 +55,7 @@ theorem eq_δ_of_degree {a : ℕ} {d : Fin 2 →₀ ℕ} (hd : d.degree = a) : d
 theorem D_monomial (d : Fin 2 →₀ ℕ) (c : K) :
     D (monomial d c) = Polynomial.C c * Polynomial.X ^ (d 1) := by
   rw [D_apply, aeval_monomial, Finsupp.prod_fintype _ _ (by simp)]
-  simp [Fin.prod_univ_two, Polynomial.C_eq_algebraMap]
+  simp [Fin.prod_univ_two]
 
 theorem coeff_D {a : ℕ} {P : MvPolynomial (Fin 2) K} (hP : P.IsHomogeneous a) (k : ℕ) :
     (D P).coeff k = coeff (δ a k) P := by
@@ -87,7 +93,7 @@ theorem natDegree_D_le {a : ℕ} {P : MvPolynomial (Fin 2) K} (hP : P.IsHomogene
   rw [coeff_D hP k]
   apply hP.coeff_eq_zero
   rw [Finsupp.degree_eq_sum]
-  simp [Fin.sum_univ_two]
+  simp
   omega
 
 theorem D_binarySubst_upper (P : MvPolynomial (Fin 2) K) :
@@ -95,13 +101,13 @@ theorem D_binarySubst_upper (P : MvPolynomial (Fin 2) K) :
   rw [Polynomial.comp_eq_aeval, D_apply, D_apply, binarySubst, comp_aeval_apply, comp_aeval_apply]
   congr 1
   ext j : 1
-  fin_cases j <;> simp [Fin.sum_univ_two, dvec, add_comm]
+  fin_cases j <;> simp [Fin.sum_univ_two, add_comm]
 
 theorem D_binarySubst_lower_X_pow (c : ℤ) (a : ℕ) :
     D (binarySubst K !![1, 0; c, 1] ((X 0 : MvPolynomial (Fin 2) K) ^ a))
       = (1 + Polynomial.C (c : K) * Polynomial.X) ^ a := by
   rw [map_pow, map_pow, binarySubst_X, D_apply]
-  simp [Fin.sum_univ_two, dvec]
+  simp [Fin.sum_univ_two]
 
 theorem eq_C_of_comp_X_add_one_eq {p : ℕ} [Fact p.Prime] [CharP K p] (f : K[X])
     (hf : f.comp (Polynomial.X + 1) = f) (hdeg : f.natDegree < p) :
@@ -144,7 +150,7 @@ def gT (N : ℕ) : Gamma0 N :=
     simp⟩
 
 @[scoped simp] theorem coe_gT (N : ℕ) : (((gT N : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 1; 0, 1] := by
-  simp [gT, ModularGroup.coe_T]
+  simp [gT]
 
 def gL (N : ℕ) : Gamma0 N :=
   ⟨⟨!![1, 0; (N : ℤ), 1], by norm_num [Matrix.det_fin_two_of]⟩, by

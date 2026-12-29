@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_nsmulPt_eq_one_and_torsionBasis_of_nsmul_eq_one_of_finComb
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_nsmulPt_eq_one_and_torsionBasis_of_nsmul_eq_one_of_finComb
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

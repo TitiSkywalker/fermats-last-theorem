@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_sum_verschiebungInt_iterate_smul_eq_sum_homothety_teichmuellerDigit_add
 
 set_option autoImplicit false
@@ -80,14 +86,14 @@ theorem eq_teichmuller_add_verschiebung_shift (w : WittVector p R) :
     ext n
     simp only [WittVector.init, WittVector.select, WittVector.coeff_mk]
     cases n with
-    | zero => simp [WittVector.teichmuller_coeff_zero]
+    | zero => simp
     | succ n => simp [WittVector.teichmuller_coeff_pos p (w.coeff 0) (n + 1) (Nat.succ_pos n)]
   have ht : WittVector.tail 1 w = WittVector.verschiebung (w.shift 1) := by
     ext n
     simp only [WittVector.tail, WittVector.select, WittVector.coeff_mk]
     cases n with
-    | zero => simp [WittVector.verschiebung_coeff_zero]
-    | succ n => simp [WittVector.verschiebung_coeff_succ, WittVector.shift_coeff, Nat.add_comm]
+    | zero => simp
+    | succ n => simp [WittVector.shift_coeff, Nat.add_comm]
   rw [hi, ht] at h
   exact h.symm
 

@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_AdelicEpstein_epsteinPlus_le_div_sub_one_of_forall_exists_le_norm_vecMul
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_AdelicEpstein_epsteinPlus_le_div_sub_one_of_forall_exists_le_norm_vecMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

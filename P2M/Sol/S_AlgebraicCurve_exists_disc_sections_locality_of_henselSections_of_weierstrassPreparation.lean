@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_disc_sections_locality_of_henselSections_of_weierstrassPreparation
 
 set_option autoImplicit false
@@ -145,7 +151,7 @@ theorem exists_place_of_section
   have hVadd : ∀ f₁ f₂ : F, f₁ ∈ Vset → f₂ ∈ Vset → f₁ + f₂ ∈ Vset := by
     rintro f₁ f₂ ⟨g₁, h₁, hh₁, e₁⟩ ⟨g₂, h₂, hh₂, e₂⟩
     refine ⟨g₁ * h₂ + g₂ * h₁, h₁ * h₂, fun h => (h𝔭p.mem_or_mem h).elim hh₁ hh₂, ?_⟩
-    simp only [Subring.coe_mul, Subring.coe_add]
+    simp only [Subring.coe_mul]
     calc (f₁ + f₂) * ((h₁ : F) * h₂) = (f₁ * h₁) * h₂ + (f₂ * h₂) * h₁ := by ring
       _ = g₁ * h₂ + g₂ * h₁ := by rw [e₁, e₂]
   have hVneg : ∀ f : F, f ∈ Vset → -f ∈ Vset := by
@@ -179,7 +185,7 @@ theorem exists_place_of_section
     induction n with
     | zero =>
       intro r _
-      have h1 : (1 : F) ∈ Vset := by simpa using hSV 1
+      have h1 : (1 : F) ∈ Vset := hSV 1
       exact ⟨0, 1, h1, by rw [inv_one]; exact h1, by simp⟩
     | succ n ih =>
       intro r hr
@@ -269,7 +275,7 @@ theorem exists_place_of_section
     intro f hf
     obtain ⟨g₀, h₀, hh₀, e₀⟩ := hfrac f
     have hg₀ : g₀ ≠ 0 := by
-      intro h; rw [h] at e₀; exact mul_ne_zero hf hh₀ (by simpa using e₀)
+      intro h; rw [h] at e₀; exact mul_ne_zero hf hh₀ (e₀)
     have hh₀' : h₀ ≠ 0 := fun h => hh₀ (by rw [h]; rfl)
     obtain ⟨e₁, w₁, hw₁, hw₁i, ew₁⟩ := hNF_S g₀ hg₀
     obtain ⟨e₂, w₂, hw₂, hw₂i, ew₂⟩ := hNF_S h₀ hh₀'
@@ -297,15 +303,15 @@ theorem exists_place_of_section
   let V : ValuationSubring F :=
     { carrier := Vset
       mul_mem' := fun {f₁ f₂} h₁ h₂ => hVmul _ _ h₁ h₂
-      one_mem' := by simpa using hSV 1
+      one_mem' := hSV 1
       add_mem' := fun {f₁ f₂} h₁ h₂ => hVadd _ _ h₁ h₂
-      zero_mem' := by simpa using hSV 0
+      zero_mem' := hSV 0
       neg_mem' := fun {f} hf => hVneg _ hf
       mem_or_inv_mem' := by
         intro f
         change f ∈ Vset ∨ f⁻¹ ∈ Vset
         by_cases hf0 : f = 0
-        · left; rw [hf0]; simpa using hSV 0
+        · left; rw [hf0]; exact hSV 0
         obtain ⟨e, w, hw, hwi, ef⟩ := hNF f hf0
         rcases le_or_gt 0 e with he | he
         · left; rw [ef]; exact hVmul _ _ (hVzpow e he) hw
@@ -338,7 +344,7 @@ theorem exists_place_of_section
     simpa only [MulMemClass.coe_mul, SubmonoidClass.coe_pow] using this
   have hVunitF : ∀ w : (↥V)ˣ, ((w : ↥V) : F) ∈ Vset ∧ (((w : ↥V) : F))⁻¹ ∈ Vset ∧ ((w : ↥V) : F) ≠ 0 := by
     intro w
-    have h := (hVunit _ (w : ↥V).2).mp (by simpa using w.isUnit)
+    have h := (hVunit _ (w : ↥V).2).mp (w.isUnit)
     exact ⟨(w : ↥V).2, h.2, h.1⟩
   have hirrV : Irreducible πV := by
     refine ⟨hπV_notunit, ?_⟩
@@ -497,7 +503,7 @@ theorem exists_place_of_section
     push Not at hall
     exact hneq (le_antisymm (fun z hz => hall z hz) (fun z hz => hle z hz))
   obtain ⟨z, hzP', hzV⟩ := hlt
-  have hz0 : z ≠ 0 := fun h0 => hzV (h0 ▸ (by simpa using hSV 0))
+  have hz0 : z ≠ 0 := fun h0 => hzV (h0 ▸ (hSV 0))
   obtain ⟨e, w, hw, hwi, ez⟩ := hNF z hz0
   have hw0 : w ≠ 0 := hwne _ _ _ hz0 ez
   have he : e < 0 := by

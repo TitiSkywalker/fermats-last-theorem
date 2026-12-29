@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_map_appTop_mem_nonZeroDivisors_of_flat
 set_option autoImplicit false
 open AlgebraicGeometry CategoryTheory TopologicalSpace Topology Opposite
@@ -13,7 +19,7 @@ theorem solution
       ∈ nonZeroDivisors Γ(Y, U) := by
   have happ : Y.presheaf.map (homOfLE le_top).op (f.appTop.hom ((Scheme.ΓSpecIso (.of R)).inv.hom r))
       = (f.appLE ⊤ U le_top).hom ((Scheme.ΓSpecIso (.of R)).inv.hom r) := by
-    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop, RingHom.comp_apply]
     rfl
   rw [happ]
   have hflat : (f.appLE ⊤ U le_top).hom.Flat :=

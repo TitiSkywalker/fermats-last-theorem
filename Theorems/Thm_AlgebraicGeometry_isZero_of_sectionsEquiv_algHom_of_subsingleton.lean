@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_isZero_of_sectionsEquiv_algHom_of_subsingleton
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_isZero_of_sectionsEquiv_algHom_of_subsingleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory
 
 theorem AlgebraicGeometry.isZero_of_sectionsEquiv_algHom_of_subsingleton

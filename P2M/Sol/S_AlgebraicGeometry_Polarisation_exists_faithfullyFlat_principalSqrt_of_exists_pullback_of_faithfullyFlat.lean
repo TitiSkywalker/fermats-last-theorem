@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import Theorems.Thm_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_inv_of_iso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_kernelTrivial_pullback_inv_of_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_exists_faithfullyFlat_principalSqrt_of_exists_pullback_of_faithfullyFlat
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem comp_negMor {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : Re
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
     x.1 ≫ negMor f L = (L.inv t x).1 := by
   have h := schemeHomOverComp_inv L f t x.1 x.2 (idPt f)
-  have h2 : schemeHomOverComp x.1 x.2 (idPt f) = x := by apply Subtype.ext; simp [schemeHomOverComp, idPt]
+  have h2 : schemeHomOverComp x.1 x.2 (idPt f) = x := by apply Subtype.ext; simp [idPt]
   rw [h2] at h
   have := congrArg Subtype.val h
   simpa [schemeHomOverComp, negMor] using this
@@ -49,7 +54,7 @@ theorem schemeHomOverComp_mapPt {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat
     (φ : A ⟶ A') (hφ : φ ≫ f' = f) {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)}
     (ρ : T' ⟶ T) (hρ : ρ ≫ t = t') (P : SchemeHomOver t f) :
     schemeHomOverComp ρ hρ (mapPt φ hφ P) = mapPt φ hφ (schemeHomOverComp ρ hρ P) :=
-  Subtype.ext (by simp [mapPt_coe, schemeHomOverComp])
+  Subtype.ext (by simp [schemeHomOverComp])
 
 variable {B B' : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of R)} {g' : B' ⟶ Spec (CommRingCat.of R)}
   (κ : B ≅ B') (hκ : κ.hom ≫ g' = g)
@@ -60,11 +65,11 @@ theorem inv_over : κ.inv ≫ g = g' := by rw [← hκ, Iso.inv_hom_id_assoc]
 
 @[scoped simp] theorem mapPt_hom_inv {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t g') :
     mapPt κ.hom hκ (mapPt κ.inv (inv_over κ hκ) P) = P :=
-  Subtype.ext (by simp [mapPt_coe])
+  Subtype.ext (by simp)
 
 @[scoped simp] theorem mapPt_inv_hom {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t g) :
     mapPt κ.inv (inv_over κ hκ) (mapPt κ.hom hκ P) = P :=
-  Subtype.ext (by simp [mapPt_coe])
+  Subtype.ext (by simp)
 
 def conjLaw (L' : RelativeGroupLaw R g') : RelativeGroupLaw R g where
   mul t P Q := mapPt κ.inv (inv_over κ hκ) (L'.mul t (mapPt κ.hom hκ P) (mapPt κ.hom hκ Q))

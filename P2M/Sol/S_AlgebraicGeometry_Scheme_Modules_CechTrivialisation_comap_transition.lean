@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_comap_transition
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N 
       (pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj N) ≫ (pullbackComp (f ≫ g) h).hom.app N =
     (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) := by
   have := NatTrans.congr_app (pseudofunctor_associativity f g h) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
     Category.id_comp, eqToHom_app] at this
   exact (Iso.inv_comp_eq ((pullbackComp f (g ≫ h)).app N)).1 this
 
@@ -75,7 +80,7 @@ lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (
       _ = (δ ≪≫ η) ≪≫ (γ.symm ≪≫ β.symm) := by rw [h2]
       _ = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by simp
   have h4 := congrArg Iso.hom h3
-  simpa [α, β, γ, δ, η, eqToIso] using h4
+  simpa [α, β, γ, δ, η] using h4
 
 lemma assoc_app' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
     (pullbackComp f g).inv.app ((Scheme.Modules.pullback h).obj N) ≫
@@ -103,7 +108,7 @@ lemma assoc_app' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N
       _ = β.symm ≪≫ (β ≪≫ γ) ≪≫ (η.symm ≪≫ δ.symm) := by rw [h2']
       _ = γ ≪≫ η.symm ≪≫ δ.symm := by simp
   have h4 := congrArg Iso.hom h3
-  simpa [α, β, γ, δ, η, eqToIso] using h4
+  simpa [α, β, γ, δ, η] using h4
 
 lemma comp_congr_right (f : T' ⟶ T) {g g' : T ⟶ A'} (H : g = g') (N : A'.Modules) :
     (pullbackComp f g).inv.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp f g').hom.app N =
@@ -140,9 +145,9 @@ theorem genRestrict_comp (ι : V ⟶ Y) (j : B ⟶ Y) (k : B ⟶ V) (e : k ≫ �
   apply Iso.ext
   simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_inv, Functor.mapIso_hom,
     Functor.map_comp, pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp]
-  simp only [Functor.comp_obj, Category.assoc]
+  simp only [Functor.comp_obj]
   erw [assoc_app'' q k ι 𝓜]
-  simp only [Functor.comp_obj, Category.assoc, Iso.inv_hom_id_app_assoc]
+  simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
   erw [← reassoc_of% natinv]
   erw [← u]
   erw [Iso.inv_hom_id_app_assoc]
@@ -161,7 +166,7 @@ lemma pre_symm_trans_pre {M : C} {N U : D} {I : C} (P : N ≅ F.obj M) (ε : F.o
     (P ≪≫ F.mapIso Ra ≪≫ ε).symm ≪≫ (P ≪≫ F.mapIso Rb ≪≫ ε) =
       ε.symm ≪≫ F.mapIso (Ra.symm ≪≫ Rb) ≪≫ ε := by
   apply Iso.ext
-  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Functor.mapIso_inv,
+  simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Functor.mapIso_hom, Functor.mapIso_inv,
     Category.assoc, Iso.inv_hom_id_assoc, Functor.map_comp]
 
 end isoAlgebra2
@@ -182,18 +187,18 @@ theorem genRestrict_pullback (h : Y' ⟶ Y) (ι : V ⟶ Y) (j₁ : B ⟶ Y') (k 
   simp only [Functor.comp_map] at natinv
   have u := Scheme.Modules.pullbackComp_hom_app_comp_pullbackUnitIso_hom k₂ k
   apply Iso.ext
-  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.app_inv, Iso.app_hom, Functor.mapIso_hom,
+  simp only [genRestrict, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom, Functor.mapIso_hom,
     Functor.map_comp, pullbackCongr_inv_app_eq, eqToHom_refl, Category.id_comp, eqToHom_map]
-  simp only [Functor.comp_obj, Category.assoc]
+  simp only [Functor.comp_obj]
   erw [assoc_app'' k₂ k ι 𝓜]
-  simp only [Functor.comp_obj, Category.assoc]
+  simp only [Category.assoc]
   erw [← reassoc_of% natinv]
   erw [← u]
   erw [Iso.inv_hom_id_app_assoc]
 
   erw [reassoc_of% (assoc_app' k₂ j₁ h 𝓜)]
   erw [reassoc_of% (comp_congr_right k₂ e.symm 𝓜)]
-  simp only [eqToHom_trans_assoc, Category.assoc]
+  simp only [eqToHom_trans_assoc]
   done
 
 end GG

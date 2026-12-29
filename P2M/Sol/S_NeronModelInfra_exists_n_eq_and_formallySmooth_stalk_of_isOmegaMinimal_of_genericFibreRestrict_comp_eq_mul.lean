@@ -1,27 +1,26 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
 
-import Theorems.Thm_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
-import Theorems.Thm_NeronModelInfra_TopFormOrder_eq_addOrd_and_bijective_mapBaseChange_of_topFormMap_eq_of_addOrd_le
-import Theorems.Thm_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
-import Theorems.Thm_NeronModelInfra_isFractionRing_stalk_of_genericFibreRestrict_comp_eq_mul_of_pullback_lift
-import Theorems.Thm_NeronModelInfra_isIndexOneExtension_stalk_of_smooth_of_forall_specializes
-import Theorems.Thm_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
-import Theorems.Thm_NeronModelInfra_mul_pointGenericFibre_eq_pointGenericFibre_comp_chart_of_genericFibreRestrict_comp_eq_mul
-import Theorems.Thm_NeronModelInfra_MinimalComponentData_exists_ringHom_stalk_chart_comp_eq_pointGenericFibre_of_forall_specializes
-import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
-import Theorems.Thm_KaehlerDifferential_bijective_map_comp_mapBaseChange_of_isLocalization_tensorProduct
-import P2M.Util
+public import Theorems.Thm_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
+public import Theorems.Thm_NeronModelInfra_TopFormOrder_eq_addOrd_and_bijective_mapBaseChange_of_topFormMap_eq_of_addOrd_le
+public import Theorems.Thm_AlgebraicGeometry_bijective_kaehlerDifferential_map_comp_mapBaseChange_stalk_pullback
+public import Theorems.Thm_NeronModelInfra_isFractionRing_stalk_of_genericFibreRestrict_comp_eq_mul_of_pullback_lift
+public import Theorems.Thm_Algebra_FormallyEtale_of_formallySmooth_of_bijective_mapBaseChange
+public import Theorems.Thm_NeronModelInfra_mul_pointGenericFibre_eq_pointGenericFibre_comp_chart_of_genericFibreRestrict_comp_eq_mul
+public import Theorems.Thm_NeronModelInfra_MinimalComponentData_exists_ringHom_stalk_chart_comp_eq_pointGenericFibre_of_forall_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_n_eq_and_formallySmooth_stalk_of_isOmegaMinimal_of_genericFibreRestrict_comp_eq_mul
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -138,7 +137,7 @@ theorem bijective_map_comp_mapBaseChange_stalk_of_isOpenImmersion
       (ι.stalkMap u).hom (((pullback.fst z f).stalkMap (ι.base u)).hom a) := by
     intro a
     rw [hA, Scheme.Hom.stalkMap_comp]
-    simp [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl]
+    simp [TopCat.Presheaf.stalkCongr_hom]
     rfl
   have hB' : ∀ b, algebraMap O₀ (U.presheaf.stalk u) b =
       (ι.stalkMap u).hom (((pullback.snd z f).stalkMap (ι.base u)).hom (φ b)) := by
@@ -214,7 +213,7 @@ theorem stalkAlgebraMap_comp' {R : Type u} [CommRing R] {X Y : Scheme.{u}} (g : 
     (f : Y ⟶ Spec (CommRingCat.of R)) (x : X) :
     (g.stalkMap x).hom.comp (stalkAlgebraMap f (g.base x)) = stalkAlgebraMap (g ≫ f) x := by
   ext r
-  simp only [RingHom.comp_apply, stalkAlgebraMap_apply, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  simp only [RingHom.comp_apply, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
   erw [Scheme.Hom.germ_stalkMap_apply]
   rfl
 
@@ -354,15 +353,15 @@ theorem solution    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationR
     have hηsp : (U₀.ι ≫ pullback.fst z f ≫ z).base ηU = IsLocalRing.closedPoint R := hη
     have hy₁sp : T.f.base y₁ = IsLocalRing.closedPoint R := by
       have h := congrArg (fun φ => φ.base ηU) e₁
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+      simp only [TopCat.comp_app] at h
       rw [← hηsp]; exact h
     have hξsp : f.base ((pullback.snd z f).base (U₀.ι.base ηU)) = IsLocalRing.closedPoint R := by
       have h := congrArg (fun φ => φ.base ηU) e₂
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+      simp only [TopCat.comp_app] at h
       rw [← hηsp]; exact h
     have hζ₀sp : z.base ζ₀ = IsLocalRing.closedPoint R := by
       have h := congrArg (fun φ => φ.base ηU) e₃
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+      simp only [TopCat.comp_app] at h
       rw [← hηsp]; exact h
     have hξmax : ∀ y : ↥X, y ⤳ ((pullback.snd z f).base (U₀.ι.base ηU)) → f.base y = IsLocalRing.closedPoint R → y = ((pullback.snd z f).base (U₀.ι.base ηU)) := by
       intro y hy hysp
@@ -431,7 +430,7 @@ theorem solution    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationR
     haveI := hdomO; haveI := hdomO'
     obtain ⟨hdomO2, hdvrO, hlocO, hidxO⟩ :=
       NeronModelInfra.isIndexOneExtension_stalk_of_smooth_of_forall_specializes (U₀.ι ≫ pullback.fst z f ≫ z) ηU
-        (by simpa using hη) hmaxU halgO
+        (hη) hmaxU halgO
     haveI := hdvrO; haveI := hlocO
     obtain ⟨hdomR', hdvrR', hlocR', hidxR'⟩ :=
       NeronModelInfra.isIndexOneExtension_stalk_of_smooth_of_forall_specializes z ζ₀ hζ₀sp hζ₀max halgZ
@@ -565,7 +564,7 @@ theorem solution    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationR
         (v ≫ pullback.fst z T.f) hv₁ ζ₀ rfl halgZ halgX ((D.C c).Y.presheaf.stalk (D.C c).y) φ hφbij hφR
         (fun a => by
           rw [Scheme.Hom.stalkMap_comp]
-          simp [TopCat.Presheaf.stalkCongr_hom, TopCat.Presheaf.stalkSpecializes_refl]
+          simp [TopCat.Presheaf.stalkCongr_hom]
           rfl)
         (fun b => rfl)
 

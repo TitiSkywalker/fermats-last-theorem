@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -26,7 +29,7 @@ private def rotMat (t : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos t, Real
 omit hw in
 private theorem det_rotMat (t : ℝ) : (rotMat t).det = 1 := by
   rw [rotMat, Matrix.det_fin_two_of]
-  nlinarith [Real.cos_sq_add_sin_sq t]
+  linarith [Real.cos_sq_add_sin_sq t]
 
 private def rotGL (t : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotMat t) (by rw [det_rotMat]; exact one_ne_zero)
@@ -40,7 +43,7 @@ private theorem rotGL_mem (t : ℝ) : rotGL t ∈ rowIsometrySubgroup₀ ℝ := 
   refine ⟨det_rotMat t, ?_, ?_⟩
   · rw [rotGL_coe, det_rotMat, norm_one]
   · intro x y
-    simp only [rotGL_coe, rotMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotGL_coe, rotMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * Real.cos_sq_add_sin_sq t
 
@@ -50,7 +53,7 @@ omit hw in
 private theorem archWeightOneℝ_rotSO (t : ℝ) : ((archWeightOneℝ (rotSO t) : ℂˣ) : ℂ) = Complex.exp (t * Complex.I) := by
   rw [Complex.exp_mul_I]
   show (⟨Real.cos t, Real.sin t⟩ : ℂ) = _
-  apply Complex.ext <;> simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im, Complex.sin_ofReal_im]
+  apply Complex.ext <;> simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im]
 
 omit [NumberField F] hw in
 private theorem norm_symm (hw : w.IsReal) (x : ℝ) : ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖ := by
@@ -90,8 +93,7 @@ private theorem hasDerivAt_rotMat_entries :
   rw [hasDerivAt_pi]
   intro j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_symm_apply, rotMat, archDirMatrix, Matrix.sub_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue,
+    simp only [Matrix.of_symm_apply, rotMat, archDirMatrix, Matrix.sub_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue,
       sub_zero, zero_sub]
   · simpa using Real.hasDerivAt_cos 0
   · simpa using Real.hasDerivAt_sin 0
@@ -115,7 +117,7 @@ private theorem archRealGLAt_eq_archRealLiftAt (M : GL (Fin 2) ℝ) :
   rw [archRealLiftAt_of_det_ne_zero hw hdet]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 private theorem one_mem_U' : (Matrix.of (Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ))).det ≠ 0 := by
   rw [Equiv.apply_symm_apply, Matrix.det_one]; exact one_ne_zero

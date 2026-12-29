@@ -1,31 +1,32 @@
-import Definitions.Def_ModularCurve_PDPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.GroupTheory.Schreier
-import Mathlib.Tactic.FieldSimp
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.GroupTheory.Transfer
-import Mathlib.Tactic.Abel
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Algebra.Ring.Int.Parity
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-import Mathlib.Dynamics.PeriodicPts.Lemmas
-import Mathlib.Algebra.Module.Hom
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
-import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Coset.Basic
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Algebra.Group.Action.End
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Tactic.Group
-import Mathlib.Data.Nat.Find
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PDPairing
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import Mathlib.Tactic.Abel
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Algebra.Ring.Int.Parity
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.GroupTheory.Coset.Basic
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Algebra.Group.Action.End
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Tactic.Group
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PDPairing_index_Gamma_four
 
 set_option autoImplicit false
@@ -64,12 +65,12 @@ open scoped Pointwise
 theorem smul_apply_0 (m : SL(2, ℤ)) (v : Fin 2 → ℤ) :
     (m • v) 0 = (m : Matrix (Fin 2) (Fin 2) ℤ) 0 0 * v 0 + (m : Matrix (Fin 2) (Fin 2) ℤ) 0 1 * v 1 := by
   show ((m : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ v) 0 = _
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Fin.sum_univ_two]
 
 theorem smul_apply_1 (m : SL(2, ℤ)) (v : Fin 2 → ℤ) :
     (m • v) 1 = (m : Matrix (Fin 2) (Fin 2) ℤ) 1 0 * v 0 + (m : Matrix (Fin 2) (Fin 2) ℤ) 1 1 * v 1 := by
   show ((m : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ v) 1 = _
-  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Fin.sum_univ_two]
 
 theorem coe_sanovA_zpow (n : ℤ) :
     (↑(sanovA ^ n) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, 2 * n; 0, 1] := by
@@ -233,11 +234,11 @@ scoped instance sanov_isFreeGroup : IsFreeGroup ↥sanovSubgroup := by
       (MonoidHom.ofInjective sanovLift_injective))
 
 theorem sanovA_mem_Gamma_two : sanovA ∈ Gamma 2 := by
-  rw [Gamma_mem]; simp only [coe_sanovA, Matrix.of_apply]
+  rw [Gamma_mem]; simp only [coe_sanovA]
   decide
 
 theorem sanovB_mem_Gamma_two : sanovB ∈ Gamma 2 := by
-  rw [Gamma_mem]; simp only [coe_sanovB, Matrix.of_apply]
+  rw [Gamma_mem]; simp only [coe_sanovB]
   decide
 
 theorem sanovSubgroup_le_Gamma_two : sanovSubgroup ≤ Gamma 2 :=
@@ -274,7 +275,7 @@ theorem mem_sanov_of_coe_10_eq_zero {g : SL(2, ℤ)} (hg2 : g ∈ Gamma 2)
     apply Matrix.SpecialLinearGroup.ext
     intro i j
     rw [coe_sanovA_zpow]
-    fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val',
+    fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val',
       Matrix.cons_val_fin_one, Matrix.empty_val']
     · exact ha1
     · rw [show (2 * k : ℤ) = b from hk.symm]; rfl
@@ -289,7 +290,7 @@ theorem sanovA_zpow_mul_entries (ε : ℤ) (g : SL(2, ℤ)) :
     ((sanovA ^ ε * g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0
       = (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   refine ⟨?_, ?_⟩ <;>
-  · simp only [SpecialLinearGroup.coe_mul, coe_sanovA_zpow, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp only [SpecialLinearGroup.coe_mul, coe_sanovA_zpow, Matrix.mul_apply]
     simp
 
 theorem sanovB_zpow_mul_entries (ε : ℤ) (g : SL(2, ℤ)) :
@@ -492,7 +493,7 @@ theorem coe_sanovEquiv_of (i : Fin 2) :
     ((sanovEquiv (FreeGroup.of i) : ↥sanovSubgroup) : SL(2, ℤ)) = ![sanovA, sanovB] i := by
   have h1 : (freeGroupEquivCoprodI (ι := Fin 2)) (FreeGroup.of i)
       = Monoid.CoprodI.of (i := i) (FreeGroup.of ()) := by
-    simp [freeGroupEquivCoprodI_apply]
+    simp
   show (sanovLift ((freeGroupEquivCoprodI (ι := Fin 2)) (FreeGroup.of i))) = ![sanovA, sanovB] i
   rw [h1]
   simp [sanovLift, sanovFactor]
@@ -521,7 +522,7 @@ theorem closure_sanov_generators_eq_top :
   have hset : ({⟨sanovA, sanovA_mem⟩, ⟨sanovB, sanovB_mem⟩} : Set ↥sanovSubgroup) =
       Subtype.val ⁻¹' {sanovA, sanovB} := by
     ext x
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_preimage]
+    simp only [Set.mem_insert_iff, Set.mem_preimage]
     constructor
     · rintro (rfl | rfl)
       · exact Or.inl rfl
@@ -935,7 +936,7 @@ omit [K.FiniteIndex] in
 theorem conj_zpow_eq_acuspGen_zpow (j : ℤ) :
     q.out.out⁻¹ * g ^ ((m : ℤ) * j) * q.out.out = ((acuspGen g K q : K) : G) ^ j := by
   have h1 : ((acuspGen g K q : K) : G) = q.out.out⁻¹ * g ^ (m : ℤ) * q.out.out := by
-    simp [acuspGen, zpow_natCast]
+    simp [acuspGen]
   rw [h1, zpow_mul]
   induction j using Int.induction_on with
   | zero => simp
@@ -1231,16 +1232,16 @@ def E (s : ℤ) : SL(2, ℤ) := ⟨!![1, s; 0, 1], by simp [Matrix.det_fin_two]�
 theorem map_U_val (x : ZMod 4) :
     ((SLMOD(4) (U (x.val : ℤ))) : Matrix (Fin 2) (Fin 2) (ZMod 4)) = !![1, 0; x, 1] := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [U, Matrix.SpecialLinearGroup.map, ZMod.natCast_val, ZMod.intCast_cast]
+    simp [U, ZMod.natCast_val, ZMod.intCast_cast]
 
 theorem map_E_val (x : ZMod 4) :
     ((SLMOD(4) (E (x.val : ℤ))) : Matrix (Fin 2) (Fin 2) (ZMod 4)) = !![1, x; 0, 1] := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [E, Matrix.SpecialLinearGroup.map, ZMod.natCast_val, ZMod.intCast_cast]
+    simp [E, ZMod.natCast_val, ZMod.intCast_cast]
 
 theorem map_neg_one :
     ((SLMOD(4) (-1 : SL(2, ℤ))) : Matrix (Fin 2) (Fin 2) (ZMod 4)) = !![-1, 0; 0, -1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.SpecialLinearGroup.map]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 def liftFn (a b c : ZMod 4) : SL(2, ℤ) :=
   U ((c * a).val : ℤ) * (if a = 1 then 1 else -1) * E ((a * b).val : ℤ)
@@ -1256,7 +1257,7 @@ theorem map_liftFn_aux : ∀ a b c d : ZMod 4, a * d - b * c = 1 → IsUnit a �
   simp only [liftFn, map_mul, SpecialLinearGroup.coe_mul, map_U_val, map_E_val, hmid]
   split_ifs with h1 <;>
     · ext i j; fin_cases i <;> fin_cases j <;>
-        · simp only [Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val',
+        · simp only [Matrix.mul_fin_two, Matrix.cons_val',
             Matrix.cons_val_fin_one, Matrix.empty_val']
           revert hdet hu h1; decide +revert
 
@@ -1285,7 +1286,7 @@ theorem SLMOD_four_surjective : Function.Surjective (SLMOD(4)) := by
           : Matrix (Fin 2) (Fin 2) (ZMod 4)) 0 0
           = - (g : Matrix (Fin 2) (Fin 2) (ZMod 4)) 1 0 := by
         simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
-          Matrix.SpecialLinearGroup.map, MonoidHom.coe_mk, OneHom.coe_mk, ModularGroup.S]
+          MonoidHom.coe_mk, OneHom.coe_mk, ModularGroup.S]
         simp
       rw [this]; exact h1.neg
     obtain ⟨y, hy⟩ := mem_range_of_isUnit_00 _ hSg
@@ -1381,7 +1382,7 @@ theorem innerSummand_coe (g : G) (hle : K' ≤ K) (q : ACusp g K) (o : InnerOrbi
     ((innerSummand g hle q o : K') : G)
       = ((o.out.out : K) : G)⁻¹ * ((acuspGen g K q : K) : G) ^
           minimalPeriod ((acuspGen g K q) • ·) o.out * ((o.out.out : K) : G) := by
-  simp [innerSummand, Subgroup.subgroupOfEquivOfLe]
+  simp [innerSummand]
 
 theorem transfer_eq_prod_sigma (g : G) (hle : K' ≤ K) [K'.FiniteIndex] [K.FiniteIndex]
     (ϕ : K' →* A) :
@@ -1400,7 +1401,7 @@ theorem transfer_eq_prod_sigma (g : G) (hle : K' ≤ K) [K'.FiniteIndex] [K.Fini
   rw [← map_conj_eq ϕ c' (innerSummand g hle q o)]
   congr 1
   apply Subtype.ext
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv, innerSummand_coe]
+  simp only [Subgroup.coe_mul, Subgroup.coe_inv]
   exact hc'
 
 theorem prod_innerSummand_eq_transfer (g : G) (hle : K' ≤ K) [K'.FiniteIndex] [K.FiniteIndex]
@@ -1695,7 +1696,7 @@ theorem monoidHom_SL2Z_eq_one [Invertible (6 : R)] (f : SL(2, ℤ) →* Multipli
   set b : R := Multiplicative.toAdd (f ModularGroup.T) with hb_def
   have h1 : (4 : R) * a = 0 := by
     have h := congrArg (fun x : SL(2, ℤ) => Multiplicative.toAdd (f x)) hS4
-    simp only [map_pow, toAdd_pow, map_one, toAdd_one] at h
+    simp only [toAdd_pow, map_one, toAdd_one] at h
     simpa [nsmul_eq_mul] using h
   have h2 : (6 : R) * a + 6 * b = 0 := by
     have h := congrArg (fun x : SL(2, ℤ) => Multiplicative.toAdd (f x)) hST6
@@ -1922,7 +1923,7 @@ noncomputable abbrev sanL : Fin 2 → ↥sanovSubgroup := fun i => sanovBasis i
 
 theorem range_sanL : Set.range sanL = {⟨sanovA, sanovA_mem⟩, ⟨sanovB, sanovB_mem⟩} := by
   ext x
-  simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨i, rfl⟩
     fin_cases i
@@ -2026,8 +2027,7 @@ theorem relIndex_inf_Gamma4_dvd (Γ' : Subgroup SL(2, ℤ)) :
   rw [inf_comm, Subgroup.inf_relIndex_right]
   exact Subgroup.relIndex_dvd_index_of_normal _ _
 
-private theorem _root_.ModularCurve.PDPairing.TD.index_Gamma_four_impl : (Gamma 4).index = 48 := by
-  exact ModularCurve.PDPairing.IDX.index_Gamma_four_impl
+private theorem _root_.ModularCurve.PDPairing.TD.index_Gamma_four_impl : (Gamma 4).index = 48 := ModularCurve.PDPairing.IDX.index_Gamma_four_impl
 
 p2m_export "ModularCurve.PDPairing.TD" "index_Gamma_four_impl"
 noncomputable scoped instance invertibleRelIndexInfGammaFour [Invertible (2 : R)] [Invertible (6 : R)]

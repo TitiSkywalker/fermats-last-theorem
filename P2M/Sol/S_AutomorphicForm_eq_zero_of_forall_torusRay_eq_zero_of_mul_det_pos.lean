@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_zero_of_forall_torusRay_eq_zero_of_mul_det_pos
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem rotGL_mem (α β : ℝ) (h : α ^ 2 + β ^ 2 = 1) : rotGL α β h ∈ ro
   · rw [coe_rotGL, det_rotM, h]
   · rw [coe_rotGL, det_rotM, h]; simp
   · intro x y
-    simp only [coe_rotGL, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [coe_rotGL, rotM, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
@@ -93,7 +99,7 @@ theorem main
     rw [rotM]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two] <;> first | exact e00 | exact e01 | exact e10 | exact e11
+      simp [Matrix.mul_apply] <;> first | exact e00 | exact e01 | exact e10 | exact e11
   set TG : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.mkOfDetNeZero _ hTdet0 with hTG
   have hcoeTG : ((TG : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = !![(a * d - b * c) / ρ, (a * c + b * d) / ρ; 0, ρ] := by simp [hTG]
@@ -129,7 +135,7 @@ theorem main
   have hsmul : r • (!![ε * (r / ρ), 0; 0, (r / ρ)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ)
       = !![(a * d - b * c) / ρ, 0; 0, ρ] := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply, hrq, hrq'']
+    fin_cases i <;> fin_cases j <;> simp [hrq, hrq'']
   have hsmuldet : (r • (!![ε * (r / ρ), 0; 0, (r / ρ)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ)).det ≠ 0 := by
     rw [hsmul, Matrix.det_fin_two_of]
     have : (a * d - b * c) / ρ * ρ - 0 * 0 = a * d - b * c := by
@@ -141,7 +147,7 @@ theorem main
       = !![1, (a * c + b * d) / ρ ^ 2; 0, 1] * (r • !![ε * (r / ρ), 0; 0, (r / ρ)⁻¹]) := by
     rw [hsmul]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     exact f01.symm
 
   have hBT : B !![(a * d - b * c) / ρ, (a * c + b * d) / ρ; 0, ρ]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem norm_eq_prod_placeFactor {K : Type} [Field K] [NumberField K] (x : K) :
     rw [Algebra.norm_eq_prod_embeddings ℚ ℂ x,
       ← Fintype.prod_equiv (RingHom.equivRatAlgHom K ℂ) (fun φ : K →+* ℂ => φ x)
         (fun σ : K →ₐ[ℚ] ℂ => σ x)
-        (fun φ => by simp [RingHom.equivRatAlgHom_apply]),
+        (fun φ => by simp),
       ← Finset.prod_fiberwise Finset.univ InfinitePlace.mk (fun φ : K →+* ℂ => φ x),
       Finset.prod_congr rfl fun w _ => prod_fiber_eq w x, ← Complex.ofReal_prod]
   have hofreal : (((Algebra.norm ℚ x : ℚ) : ℝ) : ℂ) =

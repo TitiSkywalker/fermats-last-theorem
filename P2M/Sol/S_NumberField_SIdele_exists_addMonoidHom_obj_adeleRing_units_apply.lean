@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localUnits_transportUnits_apply
-import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localIntegerUnits_transportIntegerUnits_apply
-import Theorems.Thm_NumberField_ArchIdele_exists_addEquiv_coind_localUnits_transportUnits_apply
-import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import Theorems.Thm_NumberField_PlaceTransport_under_smul
-import Theorems.Thm_NumberField_PlaceTransport_transport_trans_transport
-import Theorems.Thm_NumberField_InfinitePlaceTransport_transport_trans_transport
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localUnits_transportUnits_apply
+public import Theorems.Thm_NumberField_FiniteSIdele_exists_addEquiv_coind_localIntegerUnits_transportIntegerUnits_apply
+public import Theorems.Thm_NumberField_ArchIdele_exists_addEquiv_coind_localUnits_transportUnits_apply
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_NumberField_SIdele_exists_addMonoidHom_obj_adeleRing_units_apply
@@ -196,7 +197,7 @@ set_option synthInstance.maxHeartbeats 800000 in
 theorem coe_inv_cF_of_not_mem (x : NumberField.SIdele.obj E K S) (w : HeightOneSpectrum (𝓞 K)) (hv : w.under (𝓞 E) ∉ S) :
     (((cF x w)⁻¹ : (w.adicCompletion K)ˣ) : w.adicCompletion K) =
       ((((cI x w hv)⁻¹ : (w.adicCompletionIntegers K)ˣ) : w.adicCompletionIntegers K) : w.adicCompletion K) := by
-  simp only [cF, dif_neg hv, ← map_inv]; rfl
+  simp only [cF, dif_neg hv]; rfl
 
 variable (E K S) in
 theorem finite_setOf_under_mem : {w : HeightOneSpectrum (𝓞 K) | w.under (𝓞 E) ∈ S}.Finite := by
@@ -457,7 +458,7 @@ theorem Φu_pre (u : (AdeleRing (𝓞 K) K)ˣ)
     rw [finUnitAt_finPart]
     by_cases hv : w.under (𝓞 E) ∈ S
     · simp only [cF, dif_pos hv, cU, xU, pre, AddEquiv.apply_symm_apply, toMul_ofMul]
-    · simp only [cF, dif_neg hv, cI, xI, pre, AddEquiv.apply_symm_apply, toMul_ofMul]
+    · simp only [cF, dif_neg hv, cI, xI, pre, AddEquiv.apply_symm_apply]
       ext; rfl
 
 theorem range_Φ : (Φ E K S).range = (NumberField.AdeleRing.unitIdelesOutside (𝓞 K) K {w | w.under (𝓞 E) ∈ S}).toAddSubgroup := by
@@ -472,7 +473,7 @@ omit [NumberField E] [IsGalois E K] in
 theorem transport_algebraMap (σ : K ≃ₐ[E] K) {w w' : HeightOneSpectrum (𝓞 K)} (h : σ • w = w') (k : K) :
     NumberField.PlaceTransport.transport σ h (algebraMap K (w.adicCompletion K) k) = algebraMap K (w'.adicCompletion K) (σ k) := by
   rw [IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion, IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion]
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply]
+  simp only [Function.comp_apply, RingHom.id_apply]
   rw [NumberField.PlaceTransport.transport_coe, WithVal.congr_apply]
   rfl
 

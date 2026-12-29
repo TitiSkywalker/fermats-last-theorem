@@ -1,12 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.GroupTheory.PGroup
-import Mathlib.GroupTheory.Index
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Mathlib.Algebra.Group.TypeTags.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.GroupTheory.Index
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+public import Mathlib.Algebra.Group.TypeTags.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_inertiaStable_simple_step_of_map_ne_zero
 
 set_option autoImplicit false

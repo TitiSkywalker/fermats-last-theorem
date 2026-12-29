@@ -1,13 +1,19 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_card_ker_eq_max_natDegree
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -49,10 +55,10 @@ lemma Ψ₂Sq_ne_zero [W.IsElliptic] : W.Ψ₂Sq ≠ 0 := by
   have h3 : (4 : k) = 0 := by rw [← W.coeff_Ψ₂Sq, h0, coeff_zero]
   have h2 : W.b₂ = 0 := by
     have h := congrArg (fun p : k[X] => p.coeff 2) h0
-    simpa [Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] using h
+    simpa [Ψ₂Sq, coeff_X, coeff_X_pow] using h
   have h0' : W.b₆ = 0 := by
     have h := congrArg (fun p : k[X] => p.coeff 0) h0
-    simpa [Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] using h
+    simpa [Ψ₂Sq, coeff_C, coeff_X_pow] using h
   apply W.isUnit_Δ.ne_zero
   rw [Δ, h2, h0']
   linear_combination (-2 * W.b₄ ^ 3) * h3
@@ -63,7 +69,7 @@ lemma exists_equation [IsAlgClosed k] (x : k) : ∃ y : k, W.toAffine.Equation x
       C (-(x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆)))
     (natDegree_pos_iff_degree_pos.mp (by rw [natDegree_quadratic one_ne_zero]; norm_num)).ne'
   refine ⟨y, (W.toAffine.equation_iff x y).mpr ?_⟩
-  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X, one_mul] at hy
+  simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_C, eval_X] at hy
   linear_combination hy
 
 end Curve

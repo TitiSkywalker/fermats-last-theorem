@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_algHom_laurentSeries_of_deg_eq_one
 
 set_option autoImplicit false
@@ -321,7 +327,7 @@ private theorem ord_coe_nonneg (w : Place K F) {y : w.toValuationSubring} (hy : 
   rw [not_le] at hneg
   obtain ⟨π₀, hπ₀⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hyF : (y : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hy
-  have hπ₀F : (π₀ : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ₀.ne_zero
+  have hπ₀F : (π₀ : F) ≠ 0 := by simpa [ne_eq] using hπ₀.ne_zero
   obtain ⟨u, hu⟩ := w.exists_unit_mul_zpow hyF hπ₀
   set n0 := w.ord (y : F) with hn0
   obtain ⟨m, hm⟩ : ∃ m : ℕ, (-n0).toNat = m + 1 := ⟨(-n0).toNat - 1, by omega⟩
@@ -342,7 +348,7 @@ private theorem exists_unit_mul_pow (w : Place K F) {y : w.toValuationSubring} (
     {π : w.toValuationSubring} (hπ : Irreducible π) :
     ∃ u : w.toValuationSubringˣ,
       y = (u : w.toValuationSubring) * π ^ (w.ord (y : F)).toNat := by
-  have hyF : (y : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hy
+  have hyF : (y : F) ≠ 0 := by simpa [ne_eq] using hy
   obtain ⟨u, hu⟩ := w.exists_unit_mul_zpow hyF hπ
   set n0 := w.ord (y : F) with hn0
   have h0 : 0 ≤ n0 := by rw [hn0]; exact ord_coe_nonneg w hy

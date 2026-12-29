@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Padic.exists_ternary_isotropic_two_mul_iff_of_norm_eq_one (a b : ℚ_[2]) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
     (∃ z x y : ℚ_[2], ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧

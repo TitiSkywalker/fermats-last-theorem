@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -48,7 +51,7 @@ theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (f : R →+* 
   ext k
   apply hf
   have := congrArg (fun z : LaurentSeries S => z.coeff k) h
-  simpa using this
+  exact this
 
 abbrev evalJ (R : Type*) [CommRing R] : Polynomial ℤ →+* LaurentSeries R :=
   eval₂RingHom (Int.castRingHom (LaurentSeries R)) (jqModC R)

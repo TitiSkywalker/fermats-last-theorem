@@ -1,5 +1,11 @@
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
-import P2M.Util
+module
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_ShortComplex_ShortExact_extClass_eq_zero_iff_exists_section_g
 
 set_option autoImplicit false

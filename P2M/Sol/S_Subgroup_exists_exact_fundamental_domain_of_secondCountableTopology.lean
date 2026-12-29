@@ -1,5 +1,11 @@
-import Mathlib.Topology.Algebra.Group.Basic
-import P2M.Util
+module
+public import Mathlib.Topology.Algebra.Group.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subgroup_exists_exact_fundamental_domain_of_secondCountableTopology
 
 open Set
@@ -53,7 +59,7 @@ private theorem eq_of_mul_mem_rightTranslate {V W : Set G} (hVΓ : V ∩ (Γ : S
   have hδW : ((δ : G) * z) * h⁻¹ ∈ W := hδ
   have hkey : (((γ : G) * z) * h⁻¹) * (((δ : G) * z) * h⁻¹)⁻¹ ∈ V := hWV _ hγW _ hδW
   have hsimp : (((γ : G) * z) * h⁻¹) * (((δ : G) * z) * h⁻¹)⁻¹ = (γ : G) * (δ : G)⁻¹ := by
-    simp only [mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left]
+    simp only [mul_inv_rev, mul_assoc, inv_mul_cancel_left, mul_inv_cancel_left]
   rw [hsimp] at hkey
   have hmemΓ : (γ : G) * (δ : G)⁻¹ ∈ Γ := mul_mem γ.2 (inv_mem δ.2)
   have hone : (γ : G) * (δ : G)⁻¹ ∈ V ∩ (Γ : Set G) := ⟨hkey, hmemΓ⟩
@@ -84,7 +90,7 @@ private theorem coe_mul_mem_orbitMeets_iff {S : Set G} (δ : ↥Γ) {x : G} :
   · rintro ⟨γ, hγ⟩
     exact ⟨γ * δ, by simpa [mul_assoc] using hγ⟩
   · rintro ⟨γ, hγ⟩
-    exact ⟨γ * δ⁻¹, by simpa [mul_assoc] using hγ⟩
+    exact ⟨γ * δ⁻¹, by simpa using hγ⟩
 
 private def fdPiece (Γ : Subgroup G) (W : Set G) (e : ℕ → G) (n : ℕ) : Set G :=
   rightTranslate W (e n) \ ⋃ m, ⋃ (_ : m < n), orbitMeets Γ (rightTranslate W (e m))

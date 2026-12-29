@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModuliPoint
-import Definitions.Def_WeierstrassCurve_MapPoint
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModuliPoint
+public import Definitions.Def_WeierstrassCurve_MapPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -21,13 +27,13 @@ omit [DecidableEq L] [DecidableEq L'] in
 
 theorem vcXInv_map (σ : L →+* L') (γ : VariableChange L) (x : L) :
     σ (vcXInv γ x) = vcXInv (γ.map σ) (σ x) := by
-  simp [vcXInv, map_mul, map_pow, map_sub]
+  simp [vcXInv, map_mul, map_sub]
 
 omit [DecidableEq L] [DecidableEq L'] in
 
 theorem vcYInv_map (σ : L →+* L') (γ : VariableChange L) (x y : L) :
     σ (vcYInv γ x y) = vcYInv (γ.map σ) (σ x) (σ y) := by
-  simp [vcYInv, map_mul, map_pow, map_sub]
+  simp [vcYInv, map_mul, map_pow]
 
 omit [DecidableEq L] [DecidableEq L'] in
 

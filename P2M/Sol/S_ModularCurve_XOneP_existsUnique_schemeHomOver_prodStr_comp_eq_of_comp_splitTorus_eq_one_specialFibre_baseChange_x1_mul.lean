@@ -1,28 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JOnePGeom
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_comp_mul_eq_mul_comp_of_transform
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JOnePGeom
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
+public import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_comp_mul_eq_mul_comp_of_transform
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_tensorUnit_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_existsUnique_schemeHomOver_prodStr_comp_eq_of_comp_splitTorus_eq_one_specialFibre_baseChange_x1_mul
 
 set_option autoImplicit false
@@ -364,7 +366,7 @@ theorem existsUnique_factor (H : Hyp Ls L₁ L₂ LY ν₁ ν₂ jT ψ) :
       (by rw [← Category.assoc, ← pullback.condition, Category.assoc]) (xU j)
     have key := comp_ψ_eq_of_proj_eq H w a b ?_ ?_
     · have := congrArg Subtype.val key
-      simpa [a, b, F] using this
+      simpa [a, b] using this
     · apply Subtype.ext
       show pullback.fst (U i).ι (U j).ι ≫ (xU i).1 ≫ ν₁.1 = pullback.snd (U i).ι (U j).ι ≫ (xU j).1 ≫ ν₁.1
       have ei : (xU i).1 ≫ ν₁.1 = (U i).ι ≫ u₁.1 := hxU1 i
@@ -401,7 +403,7 @@ theorem existsUnique_factor (H : Hyp Ls L₁ L₂ LY ν₁ ν₂ jT ψ) :
 
     apply Scheme.hom_ext_of_forall
     intro z'
-    refine ⟨q ⁻¹ᵁ (U (q.base z')), by simpa using hU (q.base z'), ?_⟩
+    refine ⟨q ⁻¹ᵁ (U (q.base z')), hU (q.base z'), ?_⟩
 
     set V := q ⁻¹ᵁ (U (q.base z')) with hV
     let r : (V : Scheme.{u}) ⟶ (U (q.base z') : Scheme.{u}) := q ∣_ (U (q.base z'))

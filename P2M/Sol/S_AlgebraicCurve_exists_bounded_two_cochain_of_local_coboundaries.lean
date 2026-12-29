@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_bounded_two_cochain_of_local_coboundaries
 
 set_option autoImplicit false
@@ -219,7 +225,7 @@ theorem sum3_rot' (f : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) :
 theorem coord_L1_mul' (lam : Fin (N + 1) → Fin (N + 1) → R) (x y : TAlg T) (m : Fin (N + 1)) :
     (L1 T lam x * y).coord m = ∑ i, ∑ j, x.coord i * y.coord j * ∑ q, lam i q * T.γ q j m := by
   rw [TAlg.coord_mul, cst_apply]
-  simp only [L1, TAlg.coord_mk, Finset.sum_mul, Finset.mul_sum]
+  simp only [L1, Finset.sum_mul, Finset.mul_sum]
   rw [sum3_rot']
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun q _ => ?_
@@ -285,7 +291,7 @@ theorem D2_add (φ φ' : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) (i j
 
 theorem D2_smul (c : R) (φ : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) (i j l m : Fin (N + 1)) :
     D2 γ (c • φ) i j l m = c * D2 γ φ i j l m := by
-  simp only [D2, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_add, mul_sub]
+  simp only [D2, Pi.smul_apply, Finset.mul_sum, mul_add, mul_sub]
   refine congrArg₂ _ (congrArg₂ _ (congrArg₂ _ ?_ ?_) ?_) ?_ <;>
     exact Finset.sum_congr rfl fun k _ => by ring
 
@@ -321,7 +327,7 @@ theorem D1_symm (hγc : ∀ i j k, γ i j k = γ j i k) (lam : Fin (N + 1) → F
 theorem D1_norm (hγ1 : ∀ j k, γ 0 j k = if j = k then 1 else 0)
     (lam : Fin (N + 1) → Fin (N + 1) → R) (hlam : ∀ m, lam 0 m = 0) (j m : Fin (N + 1)) :
     D1 γ lam 0 j m = 0 := by
-  simp only [D1, hlam, zero_mul, Finset.sum_const_zero, add_zero, hγ1]
+  simp only [D1, hlam, zero_mul, Finset.sum_const_zero, hγ1]
   rw [Finset.sum_eq_single m, Finset.sum_eq_single j]
   · simp
   · intro k _ hk; simp [Ne.symm hk]

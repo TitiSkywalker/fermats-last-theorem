@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_IsCoarseModuli_exists_iso_pullback_awayD
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_IsCoarseModuli_exists_iso_pullback_awayD
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
 attribute [-simp] AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst
 

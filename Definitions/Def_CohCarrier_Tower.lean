@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.LinearAlgebra.Prod
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.Algebra.Polynomial.Module.AEval
+public import Mathlib.LinearAlgebra.Prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

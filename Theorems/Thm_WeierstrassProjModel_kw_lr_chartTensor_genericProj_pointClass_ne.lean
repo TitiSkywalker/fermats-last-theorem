@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Mathlib.RingTheory.Localization.FractionRing
-import Theorems.Thm_WeierstrassProjModel_isDomain_chartTensor_of_isElliptic
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_kw_lr_chartTensor_genericProj_pointClass_ne
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Theorems.Thm_WeierstrassProjModel_isDomain_chartTensor_of_isElliptic
+public import P2M.Sol.S_WeierstrassProjModel_kw_lr_chartTensor_genericProj_pointClass_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 open MvPolynomial WeierstrassCurve HomogeneousLocalization

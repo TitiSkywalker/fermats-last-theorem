@@ -1,7 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_mem_of_eq_sum_smul_goodFamily
 
 set_option autoImplicit false

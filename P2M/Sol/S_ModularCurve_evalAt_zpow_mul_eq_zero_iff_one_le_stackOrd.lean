@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Theorems.Thm_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_evalAt_zpow_mul_eq_zero_iff_one_le_stackOrd
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000

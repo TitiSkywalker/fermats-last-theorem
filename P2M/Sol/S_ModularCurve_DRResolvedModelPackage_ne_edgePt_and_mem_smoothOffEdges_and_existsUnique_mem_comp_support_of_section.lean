@@ -1,31 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRModelLegTwoInput
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_ModularUnit
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRModelLegTwoInput
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_LevelOneGlueData
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_ModularUnit
 
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_range_subset_of_closedPoint_mem
-import P2M.Util
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_range_subset_of_closedPoint_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackage_ne_edgePt_and_mem_smoothOffEdges_and_existsUnique_mem_comp_support_of_section
 
 set_option autoImplicit false
@@ -115,7 +109,7 @@ theorem chainPos_ne_chainPos_succ (n : 𝔛reg.node) (d : Fin (𝔛reg.width n))
     DRResolvedModelPackage.chainPos 𝔛reg.width n d ≠ DRResolvedModelPackage.chainPos 𝔛reg.width n (d + 1) := by
   have hd := d.2
   unfold DRResolvedModelPackage.chainPos
-  split_ifs with h1 h2 h3 h4 h5 <;> first | omega | simp [Fin.ext_iff] <;> omega
+  split_ifs with h1 h2 h3 h4 h5 <;> first | omega | simp <;> omega
 
 theorem base_closedPoint_ne_edgePt (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
     (σ : Spec (CommRingCat.of O) ⟶ 𝔛reg.Y) (n : 𝔛reg.node) (d : Fin (𝔛reg.width n)) :

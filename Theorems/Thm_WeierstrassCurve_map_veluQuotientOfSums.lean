@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_map_veluQuotientOfSums
+module
+public import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_map_veluQuotientOfSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem WeierstrassCurve.map_veluQuotientOfSums

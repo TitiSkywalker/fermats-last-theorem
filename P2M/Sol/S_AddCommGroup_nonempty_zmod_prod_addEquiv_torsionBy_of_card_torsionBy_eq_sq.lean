@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem nonempty_zmodPowSqAddEquiv_of_card_pow {p : ℕ} (hp : p.Prime) (k : ℕ
   ·
 
     exfalso
-    have h1 : Nat.card M = 1 := by simpa using hcard
+    have h1 : Nat.card M = 1 := hcard
     have hle : Nat.card (Submodule.torsionBy ℤ M (p : ℤ)) ≤ Nat.card M :=
       Nat.card_le_card_of_injective _ Subtype.val_injective
     rw [hcardp, h1] at hle
@@ -174,7 +180,7 @@ theorem nonempty_zmodPowSqAddEquiv_of_card_pow {p : ℕ} (hp : p.Prime) (k : ℕ
             = E.symm ((QuotientAddGroup.mk' R) t) := by
           apply Prod.ext
           · simpa [Int.smul_one_eq_cast] using ha
-          · simpa [Int.smul_one_eq_cast] using hb
+          · simpa using hb
         rw [hpair, AddEquiv.apply_symm_apply]
       have h0 : (QuotientAddGroup.mk' R) (t - (a • x + b • y)) = 0 := by
         rw [map_sub, hxy, sub_self]

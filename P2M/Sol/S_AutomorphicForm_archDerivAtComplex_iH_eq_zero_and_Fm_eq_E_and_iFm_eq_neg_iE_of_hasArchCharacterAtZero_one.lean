@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAtComplex_iH_eq_zero_and_Fm_eq_E_and_iFm_eq_neg_iE_of_hasArchCharacterAtZero_one
 
 set_option autoImplicit false
@@ -73,10 +77,10 @@ noncomputable def swayGL (t : ℝ) : GL (Fin 2) ℂ where
 theorem rotGL_mem (t : ℝ) : rotGL t ∈ rowIsometrySubgroup₀ ℂ := by
   have h : (Real.cos t : ℂ) ^ 2 + (Real.sin t : ℂ) ^ 2 = 1 := by exact_mod_cast Real.cos_sq_add_sin_sq t
   refine mem_rowIsometrySubgroup₀_complex _ ?_ ?_
-  · simp [rotGL, Matrix.det_fin_two, -Complex.ofReal_cos, -Complex.ofReal_sin]; linear_combination h
+  · simp [rotGL, -Complex.ofReal_cos, -Complex.ofReal_sin]; linear_combination h
   · intro x y
     simp only [rotGL, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Complex.sq_norm, Complex.normSq_apply]
+      Matrix.cons_val_fin_one, Complex.sq_norm, Complex.normSq_apply]
     simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im,
       Complex.ofReal_re, Complex.ofReal_im]
     have hr := Real.cos_sq_add_sin_sq t
@@ -86,10 +90,10 @@ theorem rotGL_mem (t : ℝ) : rotGL t ∈ rowIsometrySubgroup₀ ℂ := by
 theorem swayGL_mem (t : ℝ) : swayGL t ∈ rowIsometrySubgroup₀ ℂ := by
   have h : (Real.cos t : ℂ) ^ 2 + (Real.sin t : ℂ) ^ 2 = 1 := by exact_mod_cast Real.cos_sq_add_sin_sq t
   refine mem_rowIsometrySubgroup₀_complex _ ?_ ?_
-  · simp [swayGL, Matrix.det_fin_two, -Complex.ofReal_cos, -Complex.ofReal_sin]; ring_nf; simp only [Complex.I_sq]; linear_combination h
+  · simp [swayGL, -Complex.ofReal_cos, -Complex.ofReal_sin]; ring_nf; simp only [Complex.I_sq]; linear_combination h
   · intro x y
     simp only [swayGL, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Complex.sq_norm, Complex.normSq_apply]
+      Matrix.cons_val_fin_one, Complex.sq_norm, Complex.normSq_apply]
     simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
       Complex.ofReal_re, Complex.ofReal_im]
     have hr := Real.cos_sq_add_sin_sq t
@@ -109,7 +113,7 @@ theorem flow_iH_mem (t : ℝ) : archFlowMatrixComplex .iH t ∈ rowIsometrySubgr
   · rw [hcoe, Matrix.det_fin_two_of, ← Complex.exp_add]; simp
   · intro x y
     rw [hcoe]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, mul_zero, add_zero, zero_add, norm_mul, hn1, hn2, mul_one]
 
 theorem archComplexGLAt_eq_lift {w : InfinitePlace F} (hw : w.IsComplex) (m : GL (Fin 2) ℂ) :

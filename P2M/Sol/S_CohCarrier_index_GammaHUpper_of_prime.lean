@@ -1,9 +1,14 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_index_GammaHUpper_of_prime
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 theorem mul_inv_apply_01 (x y : SL(2, ℤ)) : (x * y⁻¹) 0 1 = -(x 0 0 * y 0 1) + x 0 1 * y 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 

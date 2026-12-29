@@ -1,38 +1,34 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Theorems.Thm_AutomorphicForm_exists_centralScalar_mem_adelicMaximalCompact_det_archComponent_mul_eq_one
-import Theorems.Thm_AutomorphicForm_comp_mul_mem_archCutSubmodule_of_mem_adelicMaximalCompact_of_det_archComponent_eq_one
-import Theorems.Thm_NumberField_AdelicLevel_conj_mem_principalLevel_inf_finiteAdelicGL2Subgroup_of_mem_adelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_star_mem_archCutSubmodule_of_finiteDimensional_of_forall_comp_mul_mem_of_support
-import Theorems.Thm_AutomorphicForm_finiteDimensional_iInf_iSup_typeSubmodule_mulSingle
-import Theorems.Thm_AutomorphicForm_comp_mem_iSup_typeSubmodule_of_mem_iSup_typeSubmodule_of_comp_eq
-import Theorems.Thm_AutomorphicForm_exists_finset_adelicMaximalCompact_finiteAdelic_coset_principalLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Theorems.Thm_AutomorphicForm_exists_centralScalar_mem_adelicMaximalCompact_det_archComponent_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_comp_mul_mem_archCutSubmodule_of_mem_adelicMaximalCompact_of_det_archComponent_eq_one
+public import Theorems.Thm_NumberField_AdelicLevel_conj_mem_principalLevel_inf_finiteAdelicGL2Subgroup_of_mem_adelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_star_mem_archCutSubmodule_of_finiteDimensional_of_forall_comp_mul_mem_of_support
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_iInf_iSup_typeSubmodule_mulSingle
+public import Theorems.Thm_AutomorphicForm_comp_mem_iSup_typeSubmodule_of_mem_iSup_typeSubmodule_of_comp_eq
+public import Theorems.Thm_AutomorphicForm_exists_finset_adelicMaximalCompact_finiteAdelic_coset_principalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finiteDimensional_biInvariant_levelTypeOrbitSubmodule_maximalCompact_detOne
 
 set_option autoImplicit false
@@ -309,7 +305,7 @@ theorem eq_of_glFin_eq_of_forall_archComponent_eq {g g' : AdelicGL2 (𝓞 F) F}
   · funext v
     have h := congrArg (fun m : GL (Fin 2) v.Completion => (m : Matrix (Fin 2) (Fin 2) v.Completion) i j)
       (ha v)
-    simp only [archComponent_apply, glArch_apply] at h
+    simp only [archComponent_apply] at h
     exact h
   · have h := congrArg
       (fun m : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F) =>
@@ -659,13 +655,13 @@ theorem archComponent_refl_apply (ε : InfinitePlace K → Bool) (w : InfinitePl
     ((archComponent K w (glArch (𝓞 K) K (refl ε)) : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion) i j =
       Matrix.diagonal ![(if ε w then (-1 : w.Completion) else 1), 1] i j := by
   rw [archComponent_apply, glArch_apply, refl, NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, signIdele_fst]
+  fin_cases i <;> fin_cases j <;> simp [signIdele_fst]
   all_goals rfl
 
 theorem glFin_refl (ε : InfinitePlace K → Bool) : glFin (𝓞 K) K (refl ε) = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [glFin_apply, refl, NumberField.AdelicLevel.diagOne_coe_apply, Units.val_one]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, signIdele_snd, Matrix.one_apply_ne, Matrix.one_apply_eq]
+  fin_cases i <;> fin_cases j <;> simp [signIdele_snd, Matrix.one_apply_ne, Matrix.one_apply_eq]
   all_goals rfl
 
 theorem det_archComponent_refl (ε : InfinitePlace K → Bool) (w : InfinitePlace K) :
@@ -673,7 +669,7 @@ theorem det_archComponent_refl (ε : InfinitePlace K → Bool) (w : InfinitePlac
       if ε w then -1 else 1 := by
   rw [Matrix.det_fin_two, archComponent_refl_apply, archComponent_refl_apply, archComponent_refl_apply,
     archComponent_refl_apply]
-  simp [Matrix.diagonal]
+  simp
 
 theorem refl_mem (ε : InfinitePlace K → Bool) : refl ε ∈ adelicMaximalCompact K := by
   refine mem_adelicMaximalCompact_iff.mpr ⟨?_, fun w => ?_⟩
@@ -683,7 +679,7 @@ theorem refl_mem (ε : InfinitePlace K → Bool) : refl ε ∈ adelicMaximalComp
     · rw [archComponent_refl_apply, archComponent_refl_apply, archComponent_refl_apply, archComponent_refl_apply]
       simp only [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1),
         Matrix.diagonal_apply_ne _ (by decide : (1 : Fin 2) ≠ 0), Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons, mul_zero, add_zero, zero_add, mul_one]
+        Matrix.head_cons, mul_zero, add_zero, zero_add]
       split_ifs <;> simp
 
 theorem det_eq_one_or_eq_neg_one {k : AdelicGL2 (𝓞 K) K} (hk : k ∈ adelicMaximalCompact K)
@@ -747,9 +743,9 @@ theorem E_leftFinite' (hN : N ≠ ⊥) {v : AdelicGL2 (𝓞 K) K → ℂ} (hv : 
         ∑ j, (b.repr ⟨_, hmem⟩ j) • fam (ε, j) := by
       funext x
       have := congrArg (fun u : ↥(E K ξK N tysK) => (u : AdelicGL2 (𝓞 K) K → ℂ) (refl ε * x)) hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
+      simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
       rw [Finset.sum_apply]
-      simp only [Pi.smul_apply, smul_eq_mul, fam]
+      simp only [Pi.smul_apply, smul_eq_mul]
       exact this.symm
     rw [hexp]
     refine Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
@@ -829,7 +825,7 @@ theorem isClopen_setOf_mem_Kp' :
         ⋂ w : {w : InfinitePlace K // w.IsReal},
           (fun k : ↥(adelicMaximalCompact K) => archDetU K w.1 (k : AdelicGL2 (𝓞 K) K)) ⁻¹' {1} := by
       ext k
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff, Subtype.forall,
+      simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff, Subtype.forall,
         mem_Kp_iff, archDetU_eq_one_iff]
       exact ⟨fun h w hw => h.2 w hw, fun h => ⟨k.2, h⟩⟩
     rw [h]
@@ -841,7 +837,7 @@ theorem isClopen_setOf_mem_Kp' :
           (fun k : ↥(adelicMaximalCompact K) => ((archDetU K w.1 (k : AdelicGL2 (𝓞 K) K) : (w.1.Completion)ˣ) :
             w.1.Completion)) ⁻¹' {-1}ᶜ := by
       ext k
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff,
+      simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff,
         Subtype.forall, mem_Kp_iff, archDetU_apply]
       constructor
       · rintro ⟨-, h⟩ w hw

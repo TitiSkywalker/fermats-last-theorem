@@ -1,19 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_pullback_pow_module_tensor_eq_sub_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_pullback_pow_invModule_tensor_eq_add_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensorPow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_invModule
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_pullback_pow_module_tensor_eq_sub_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_pullback_pow_invModule_tensor_eq_add_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensorPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_eulerChar_sectionsOf_tensor_tensorPow_foldr_module_eq_sub_and_invModule_eq_add_of_finrank_eq_one
 attribute [-instance] AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections SheafOfModules.isIso_ihomModelToIhom AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module
 attribute [-instance] DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
@@ -40,7 +34,7 @@ theorem chi_congr {M M' : Y.Modules} (e : M ≅ M') : chi y 𝒲 M = chi y 𝒲 
     AlgebraicGeometry.Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso y y (Iso.refl Y) hφ 𝒲 M' M e'
   have hVW : 𝒱 = 𝒲 := by
     cases 𝒱; cases 𝒲
-    simp only [Iso.refl_hom] at h0 h1
+    simp only at h0 h1
     congr
   subst hVW
   unfold chi
@@ -75,7 +69,7 @@ theorem chi_module_tensor [IsProper y] (𝔭 : Y.IdealSheafData) (h𝔭 : 𝔭.I
     (𝟙 Y) y h𝔭 hIY hZ hdeg' M hM 1 𝒲
   have hp1 : 𝔭 ^ 1 = 𝔭 := pow_one 𝔭
   rw [hp1] at h1 h2
-  simp only [Nat.cast_one, one_mul, mul_one] at h1 h2
+  simp only [Nat.cast_one, one_mul] at h1 h2
   have eM : (Scheme.Modules.pullback (𝟙 Y)).obj M ≅ M := (Scheme.Modules.pullbackId Y).app M
   have e1 : (Scheme.Modules.pullback (𝟙 Y)).obj (𝔭.module ⊗ M) ≅ 𝔭.module ⊗ M := (Scheme.Modules.pullbackId Y).app _
   have e2 : (Scheme.Modules.pullback (𝟙 Y)).obj (𝔭.invModule ⊗ M) ≅ 𝔭.invModule ⊗ M := (Scheme.Modules.pullbackId Y).app _
@@ -99,7 +93,7 @@ theorem chi_foldr [IsProper y] {n : ℕ} (𝔭 : Fin n → Y.IdealSheafData) (h�
     have hinv2 := isInvertible_foldr (fun i => (𝔭 i).invModule) (fun i => (h𝔭 i).isInvertible_invModule) hN l
     obtain ⟨s1, -⟩ := chi_module_tensor y 𝒲 (𝔭 a) (h𝔭 a) (hfin a) (hdeg a) _ hinv1
     obtain ⟨-, s2⟩ := chi_module_tensor y 𝒲 (𝔭 a) (h𝔭 a) (hfin a) (hdeg a) _ hinv2
-    simp only [List.foldr_cons, List.length_cons, Nat.cast_add, Nat.cast_one]
+    simp only [List.foldr_cons, List.length_cons, Nat.cast_add]
     constructor
     · rw [s1, ih1]; ring
     · rw [s2, ih2]; ring
@@ -142,13 +136,13 @@ theorem solution
     intro d
     induction d with
     | zero =>
-      simp only [Scheme.Modules.tensorPow_zero, Nat.cast_zero, zero_mul, sub_zero, add_zero]
+      simp only [Nat.cast_zero, zero_mul, sub_zero, add_zero]
       exact ⟨TwPtsKit.chi_congr y 𝒲 (ρ_ L), TwPtsKit.chi_congr y 𝒲 (ρ_ L)⟩
     | succ d ih =>
       obtain ⟨ihm, ihi⟩ := ih
       have hNm : Scheme.Modules.IsInvertible (L ⊗ Fm.tensorPow d) := hL.tensor (hFm_inv.tensorPow d)
       have hNi : Scheme.Modules.IsInvertible (L ⊗ Fi.tensorPow d) := hL.tensor (hFi_inv.tensorPow d)
-      simp only [Scheme.Modules.tensorPow_succ, Nat.cast_add, Nat.cast_one]
+      simp only [Scheme.Modules.tensorPow_succ, Nat.cast_add]
       constructor
       · rw [TwPtsKit.chi_congr y 𝒲 (α_ L (Fm.tensorPow d) Fm).symm, stepm _ hNm, ihm]; ring
       · rw [TwPtsKit.chi_congr y 𝒲 (α_ L (Fi.tensorPow d) Fi).symm, stepi _ hNi, ihi]; ring

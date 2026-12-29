@@ -1,16 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_twist_det_package
-import Theorems.Thm_LanglandsTunnell_CubicInduction_twist_det_localPackage
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedLevelAt_twist_eq_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_twist_det_package
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_twist_det_localPackage
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedLevelAt_twist_eq_of_isUnramifiedCharAt
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isCubicInductionDataOn_twist_det
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.fnTwist3_apply
@@ -41,18 +44,18 @@ def twist : CubicInductionData :=
 theorem det_upperUnipotent3 {A : Type*} [CommRing A] (x y z : A) :
     Matrix.GeneralLinearGroup.det (upperUnipotent3 x y z) = 1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent3_coe, Matrix.det_fin_three]
+  simp [upperUnipotent3_coe, Matrix.det_fin_three]
 
 theorem det_centralScalarGL (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     Matrix.GeneralLinearGroup.det (centralScalarGL 3 (𝓞 ℚ) ℚ z) = z ^ 3 := by
   apply Units.ext
-  simp [centralScalarGL, pow_succ]
+  simp [centralScalarGL]
 
 theorem det_transposeInv3 {A : Type*} [CommRing A] (g : GL (Fin 3) A) :
     Matrix.GeneralLinearGroup.det (transposeInv3 g) = (Matrix.GeneralLinearGroup.det g)⁻¹ := by
   rw [← map_inv]
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, transposeInv3, Matrix.det_transpose]
+  simp [transposeInv3, Matrix.det_transpose]
 
 theorem whittaker3_twist (c : (AdeleRing (𝓞 ℚ) ℚ)ˣ → ℂ) (ψ' : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ)
     (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -68,7 +71,7 @@ theorem isCuspidalAlongP21_twist (c : (AdeleRing (𝓞 ℚ) ℚ)ˣ → ℂ) {Φ 
   unfold IsCuspidalAlongP21 at h ⊢
   intro g
   have hg := h g
-  simp only [radicalP21, map_mul, det_upperUnipotent3, one_mul] at hg ⊢
+  simp only [radicalP21, map_mul, det_upperUnipotent3] at hg ⊢
   simp only [integral_const_mul, hg, mul_zero]
 
 theorem isCuspidalAlongP12_twist (c : (AdeleRing (𝓞 ℚ) ℚ)ˣ → ℂ) {Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ}
@@ -77,7 +80,7 @@ theorem isCuspidalAlongP12_twist (c : (AdeleRing (𝓞 ℚ) ℚ)ˣ → ℂ) {Φ 
   unfold IsCuspidalAlongP12 at h ⊢
   intro g
   have hg := h g
-  simp only [radicalP12, map_mul, det_upperUnipotent3, one_mul] at hg ⊢
+  simp only [radicalP12, map_mul, det_upperUnipotent3] at hg ⊢
   simp only [integral_const_mul, hg, mul_zero]
 
 theorem dualForm_twist (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :

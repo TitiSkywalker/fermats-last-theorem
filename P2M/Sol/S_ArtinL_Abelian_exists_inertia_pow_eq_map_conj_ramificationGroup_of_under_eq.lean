@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_exists_inertia_pow_eq_map_conj_ramificationGroup_of_under_eq
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem solution
     rw [mem_inertia, Subgroup.mem_map]
     constructor
     · intro h
-      refine ⟨τ⁻¹ * σ * τ, (mem_inertia J _).2 fun y => ?_, by simp [MulAut.conj_apply, mul_assoc]⟩
+      refine ⟨τ⁻¹ * σ * τ, (mem_inertia J _).2 fun y => ?_, by simp [mul_assoc]⟩
       have hy := h (τ • y)
       rw [← Ideal.smul_mem_pointwise_smul_iff (a := τ), smul_sub, ← mul_smul]
       have e : τ * (τ⁻¹ * σ * τ) = σ * τ := by group

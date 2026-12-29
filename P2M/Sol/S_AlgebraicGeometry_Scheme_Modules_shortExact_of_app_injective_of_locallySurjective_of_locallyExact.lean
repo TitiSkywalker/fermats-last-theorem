@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_mono_iff_injective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_shortExact_of_app_injective_of_locallySurjective_of_locallyExact
 
 set_option autoImplicit false
@@ -39,5 +44,5 @@ theorem solution
     have h2 : (kernel.ι S.g).app V ((kernel S.g).presheaf.map (homOfLE i).op s) =
         S.X₂.presheaf.map (homOfLE i).op ((kernel.ι S.g).app U s) := by
       have := congr($((kernel.ι S.g).mapPresheaf.naturality (homOfLE i).op) s)
-      simpa using this
+      exact this
     rw [h1, h2, he]

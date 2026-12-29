@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_exists_one_tmul_eq_of_map_eq_and_exists_units_eq_map_mul_inv_of_prod_iterate_map_eq_one
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem exists_one_tmul_eq_of_fixed (z : L ⊗[K] F) (hz : T F σ z = z) :
       apply TensorProduct.ext'
       intro l f
       simp only [LinearMap.rTensor_tmul, hd, LinearMap.sub_apply, LinearMap.id_apply,
-        AlgHom.toLinearMap_apply, TensorProduct.sub_tmul]
+        TensorProduct.sub_tmul]
       rfl
     rw [hrT, LinearMap.sub_apply, LinearMap.id_apply, AlgHom.toLinearMap_apply, hz, sub_self]
   obtain ⟨w, hw⟩ := (hexactF z).mp hdz
@@ -141,7 +147,7 @@ theorem exists_units_of_norm_eq_one (x : L ⊗[K] F)
   have hxu : IsUnit x := by
     have h := hx
     rw [hm, Finset.prod_range_succ'] at h
-    simp only [Function.iterate_zero, id_eq] at h
+    simp only [Function.iterate_zero] at h
     exact IsUnit.of_mul_eq_one_right _ h
 
   set a : ℕ → L ⊗[K] F := fun i => ∏ j ∈ Finset.range i, (⇑s)^[j] x with ha_def
@@ -203,19 +209,19 @@ theorem exists_units_of_norm_eq_one (x : L ⊗[K] F)
       have h := congrArg (fun φ : (L ⊗[K] F →* (L ⊗[K] F) ⧸ 𝔪) => φ (l ⊗ₜ (1 : F))) hij
       simp only [hχapply] at h
       rw [hs_def, T_iterate_tmul, T_iterate_tmul] at h
-      simpa [Algebra.TensorProduct.includeLeftRingHom_apply] using h
+      simpa using h
     have hli := (linearIndependent_monoidHom (L ⊗[K] F) ((L ⊗[K] F) ⧸ 𝔪)).comp χ hχinj
     rw [Fintype.linearIndependent_iff] at hli
     have hcomb : ∑ i : Fin n, π (a i) • ((fun f : (L ⊗[K] F →* (L ⊗[K] F) ⧸ 𝔪) =>
         (f : L ⊗[K] F → (L ⊗[K] F) ⧸ 𝔪)) ∘ χ) i = 0 := by
       funext c
-      simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul, hχapply,
+      simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, hχapply,
         Pi.zero_apply]
       rw [← Ideal.Quotient.eq_zero_iff_mem.mpr (hall c)]
-      simp only [hY_def, map_sum, map_mul]
+      simp only [hY_def, map_sum]
       exact (Fin.sum_univ_eq_sum_range (fun i => π (a i) * π ((⇑s)^[i] c)) n)
     have h0 := hli (fun i => π (a i)) hcomb ⟨0, hn⟩
-    simp only [ha0, map_one] at h0
+    simp only [ha0] at h0
     exact one_ne_zero h0
   obtain ⟨c₀, hc₀⟩ := hex
   set y := Y c₀ with hy_def

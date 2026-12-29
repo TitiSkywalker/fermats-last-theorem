@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_exists_sq_add_mul_add_mul_sq_eq_of_isUnit_of_forall_ne_zero
 
 set_option autoImplicit false
@@ -57,8 +63,7 @@ theorem exists_root_quadratic (B C a : ℤ_[p]) (hval : ‖a ^ 2 + B * a + C‖ 
   have hFd : ∀ z : ℤ_[p], F.derivative.aeval z = 2 * z + B := by
     intro z
     rw [aeval_eq_eval, hF]
-    simp only [derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, map_add,
-      eval_add, eval_mul, eval_C, eval_X, eval_pow, eval_zero, eval_one, zero_mul, add_zero, mul_one,
+    simp only [derivative_add, derivative_mul, derivative_X_pow, derivative_C, derivative_X, eval_add, eval_mul, eval_C, eval_X, eval_pow, eval_zero, eval_one, zero_mul, add_zero, mul_one,
       Nat.cast_ofNat, eval_natCast]
     ring
   have hnorm : ‖F.aeval a‖ < ‖F.derivative.aeval a‖ ^ 2 := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingInitialForm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingInitialForm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_leadingResidue_nfCoeff_eq_residue_constantCoeff_and_mem_dominantIndices_of_sub_mul_U_pow_mem
 set_option autoImplicit false
 
@@ -34,7 +40,7 @@ theorem dvd_coeff_single_zero_of_mem (ϖ : W) (e : ℕ) (he : 1 ≤ e)
   refine Submodule.span_induction
     (p := fun F _ => ∀ j : ℕ, ϖ ∣ MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) j) F) ?_ ?_ ?_ ?_ hF
   · intro G hG j
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hG
+    simp only [Set.mem_insert_iff] at hG
     rcases hG with rfl | rfl | rfl
     · rw [MvPowerSeries.coeff_C]
       split_ifs <;> simp

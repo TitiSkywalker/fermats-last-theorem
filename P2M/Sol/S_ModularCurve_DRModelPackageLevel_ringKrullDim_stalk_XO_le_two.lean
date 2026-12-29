@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
-import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
+public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_ringKrullDim_stalk_eq
+public import Theorems.Thm_AlgebraicGeometry_IsAffineOpen_ringKrullDim_stalk_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_ringKrullDim_stalk_XO_le_two
 
 set_option autoImplicit false
@@ -67,7 +72,7 @@ private theorem ringKrullDim_tensorProduct_le_two (R : Type) [CommRing R] (O : T
         have := ha.map ι'
         exact this.tower_top
       have : o ⊗ₜ[R] a = (o ⊗ₜ[R] (1 : A)) * ((1 : O) ⊗ₜ[R] a) := by
-        simp [Algebra.TensorProduct.tmul_mul_tmul]
+        simp
       rw [this]
       exact h1.mul h2
     | add x y hx hy => exact hx.add hy

@@ -1,22 +1,27 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.LinearAlgebra.Complex.Module
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.Tactic.NoncommRing
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.LinearAlgebra.Complex.Module
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.Tactic.NoncommRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_map_splitProductChart
 set_option autoImplicit false
 open MeasureTheory
@@ -249,18 +254,17 @@ private theorem val_unitaryElt_mul_conjTranspose (ψ η ξ₁ ξ₂ : ℝ) :
       ℂ) ^ 2) * hξ₁ + ((Real.sin η : ℂ) ^ 2) * hξ₂ + (1) * hcs
   · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (0 : ℂ) * hψ
   · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
+      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
     linear_combination (0 : ℂ) * hψ
   · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+      Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
       Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
       Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_mul, map_neg, Complex.conj_ofReal, conj_exp_mul_I,
       conj_exp_neg_mul_I]
@@ -421,7 +425,7 @@ private theorem exists_closedBox_preimage (m : Fin 2 → Fin 2 → ℂ) (hm : m 
     · rw [hK]
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
         Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_mul,
-        map_neg, Complex.conj_ofReal, conj_exp_mul_I, conj_exp_neg_mul_I]
+        Complex.conj_ofReal, conj_exp_mul_I, conj_exp_neg_mul_I]
       rw [Complex.ofReal_div, div_eq_iff hb₂c]
       symm
       apply mul_left_cancel₀ hE
@@ -430,12 +434,12 @@ private theorem exists_closedBox_preimage (m : Fin 2 → Fin 2 → ℂ) (hm : m 
         (Complex.exp (-(ψ * Complex.I))*m 0 1) * hm10 +
         (Complex.exp (-(ψ * Complex.I))) * hdet +
         (Complex.exp (ψ * Complex.I)*(‖m 0 0 * m 1 1 - m 0 1 * m 1 0‖ : ℂ)) * hFE
-    · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+    · simp only [Fin.zero_eta, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.head_cons]
       exact hv
     · rw [hK]
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
-        Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_mul,
+        Fin.zero_eta, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_mul,
         map_neg, Complex.conj_ofReal, conj_exp_mul_I, conj_exp_neg_mul_I]
       symm
       linear_combination
@@ -443,7 +447,7 @@ private theorem exists_closedBox_preimage (m : Fin 2 → Fin 2 → ℂ) (hm : m 
         (Complex.exp (-(ψ * Complex.I))*Complex.exp (-(ξ₁ * Complex.I))*(Real.cos η : ℂ)) * hm10
     · rw [hK]
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, Complex.star_def, Matrix.of_apply,
-        Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_mul,
+        Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, map_mul,
         map_neg, Complex.conj_ofReal, conj_exp_mul_I, conj_exp_neg_mul_I]
       symm
       linear_combination
@@ -857,7 +861,7 @@ private theorem det_eq_det_coordTable (N : (Fin 2 → Fin 2 → ℂ) →ₗ[ℝ]
   congr 1
   ext ⟨i, j, s⟩ ⟨k, l, t⟩
   simp [Matrix.reindex_apply, Matrix.submatrix_apply, coordTable, sigmaSlots, LinearMap.toMatrix_apply, arrayBasis,
-    Pi.basis_repr, Equiv.sigmaCongrRight_symm, Equiv.sigmaCongrRight_apply, Equiv.sigmaEquivProd_symm_apply]
+    Equiv.sigmaCongrRight_symm, Equiv.sigmaCongrRight_apply, Equiv.sigmaEquivProd_symm_apply]
 
 private theorem arrayBasis_apply (k l : Fin 2) (t : Fin 2) :
     arrayBasis ⟨k, l, t⟩ = Pi.single k (Pi.single l (Complex.basisOneI t)) := by
@@ -2484,18 +2488,16 @@ private theorem unitaryDeriv_eq_xi1 (p : Fin 2 → Fin 2 → ℂ)
     refine Complex.ext ?_ ?_
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
+      Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination ((Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
         0).re) + (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2) *
         hξ₂
-  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
         0).im) ^ 2 + (Real.cos (p 0 0).im) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
         0).re)) * hξ₂
-  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0
         0).re) - (Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) -
@@ -2514,8 +2516,7 @@ private theorem unitaryDeriv_eq_xi1 (p : Fin 2 → Fin 2 → ℂ)
         (p 0 1).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 0).im) ^ 3 + (Real.cos (p 0 1).im) * (Real.cos (p 0
         0).re) * (Real.sin (p 0 0).im) + (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) ^ 3 * (Real.sin (p 0 0).re) -
         (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0 0).re)) * hξ₁
-  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0
         0).re) + (Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) -
@@ -2524,7 +2525,7 @@ private theorem unitaryDeriv_eq_xi1 (p : Fin 2 → Fin 2 → ℂ)
         0 1).im) * (Real.sin (p 0 0).im) ^ 3 * (Real.sin (p 0 0).re) - (Real.cos (p 0 1).im) * (Real.sin (p 0 0).im)
         * (Real.sin (p 0 0).re) - (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) ^ 3 +
         (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im)) * hξ₁
-  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
+  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination ((Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 1).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
@@ -2536,12 +2537,12 @@ private theorem unitaryDeriv_eq_xi1 (p : Fin 2 → Fin 2 → ℂ)
         (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0 0).re)) * hξ₁
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
+      Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
         0).re) + (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2) *
         hξ₂
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.neg_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination ((Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
         0).im) ^ 2 + (Real.cos (p 0 0).im) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
@@ -2555,7 +2556,7 @@ private theorem column_eq_xi1 (p : Fin 2 → Fin 2 → ℂ)
     simp only [splitColumn2, scaleTrig, rightMC_xi1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] <;>
     refine Complex.ext ?_ ?_
-  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
+  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination
@@ -2598,20 +2599,20 @@ private theorem unitaryDeriv_eq_xi2 (p : Fin 2 → Fin 2 → ℂ)
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] <;>
     refine Complex.ext ?_ ?_
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
         0).re) - (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2) *
         hξ₂
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.neg_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination ((Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
         0).im) ^ 2 - (Real.cos (p 0 0).im) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
         0).re)) * hξ₂
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
+      Complex.zero_re, Complex.zero_im, Complex.one_re]) <;>
       linear_combination ((Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0
         0).re) + (Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) +
         (Real.cos (p 0 1).im) * (Real.sin (p 0 1).re) ^ 2 * (Real.sin (p 0 0).im) * (Real.sin (p 0 0).re) + (Real.cos
@@ -2621,7 +2622,7 @@ private theorem unitaryDeriv_eq_xi2 (p : Fin 2 → Fin 2 → ℂ)
         (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im)) * hξ₁
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
+      Complex.zero_re, Complex.zero_im, Complex.one_re]) <;>
       linear_combination (-(Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 1).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
         0).im) + (Real.cos (p 0 1).re) ^ 2 * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0 0).re) -
         (Real.cos (p 0 1).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).re) ^ 2 * (Real.sin (p 0 0).im) + (Real.sin
@@ -2639,8 +2640,7 @@ private theorem unitaryDeriv_eq_xi2 (p : Fin 2 → Fin 2 → ℂ)
         (p 0 1).im) * (Real.sin (p 0 0).im) ^ 3 * (Real.sin (p 0 0).re) + (Real.cos (p 0 1).im) * (Real.sin (p 0
         0).im) * (Real.sin (p 0 0).re) + (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) ^ 3 -
         (Real.cos (p 0 0).re) * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im)) * hξ₁
-  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 1).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
         0).im) - (Real.cos (p 0 1).re) ^ 2 * (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0 0).re) -
@@ -2651,12 +2651,12 @@ private theorem unitaryDeriv_eq_xi2 (p : Fin 2 → Fin 2 → ℂ)
         (Real.sin (p 0 1).im) * (Real.sin (p 0 0).im) * (Real.sin (p 0 0).re)) * hξ₁
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
+      Complex.zero_re, Complex.zero_im, Complex.one_re]) <;>
       linear_combination ((Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
         0).re) - (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2) *
         hξ₂
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.neg_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination (-(Real.cos (p 0 1).re) * (Real.cos (p 0 0).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0
         0).im) ^ 2 - (Real.cos (p 0 0).im) * (Real.sin (p 0 1).re) * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0
@@ -2671,7 +2671,7 @@ private theorem column_eq_xi2 (p : Fin 2 → Fin 2 → ℂ)
       Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] <;>
     refine Complex.ext ?_ ?_
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.neg_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
@@ -2760,7 +2760,7 @@ private theorem det_unitaryTrig (p : Fin 2 → Fin 2 → ℂ)
   simp only [unitaryTrig, Matrix.det_fin_two_of]
   refine Complex.ext ?_ ?_
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-      Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.neg_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
       Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
       linear_combination ((Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 0).im) ^ 2 + (Real.cos (p 0 1).im) ^ 2 *
         (Real.sin (p 0 0).im) ^ 2 + (Real.cos (p 0 0).im) ^ 2 * (Real.sin (p 0 1).re) ^ 2 + (Real.sin (p 0 1).im) ^ 2
@@ -2771,7 +2771,7 @@ private theorem det_unitaryTrig (p : Fin 2 → Fin 2 → ℂ)
         (Real.sin (p 0 0).im) ^ 2) * hξ₂
   · (try simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im]) <;>
+      Complex.zero_re, Complex.one_re, Complex.one_im]) <;>
       linear_combination (2 * (Real.cos (p 0 1).re) ^ 2 * (Real.cos (p 0 0).re) * (Real.sin (p 0 0).re) + 2 *
         (Real.cos (p 0 0).re) * (Real.sin (p 0 1).re) ^ 2 * (Real.sin (p 0 0).re)) * hη + (-2 * (Real.cos (p 0 0).re)
         * (Real.sin (p 0 0).im) ^ 2 * (Real.sin (p 0 0).re) + 2 * (Real.cos (p 0 0).re) * (Real.sin (p 0 0).re)) *
@@ -3153,7 +3153,7 @@ private theorem injOn_splitChart : Set.InjOn splitChart splitDom := by
   have e11 := congrFun (congrFun hM 1) 1
   have e01 := congrFun (congrFun hM 0) 1
   simp only [scaleTrig, unitaryTrig, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Fin.zero_eta, Fin.mk_one,
-      Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at e10 e11 e01
+      Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one] at e10 e11 e01
   have e10re := congrArg Complex.re e10
   have e10im := congrArg Complex.im e10
   have e11re := congrArg Complex.re e11
@@ -3162,7 +3162,7 @@ private theorem injOn_splitChart : Set.InjOn splitChart splitDom := by
   have e01im := congrArg Complex.im e01
   simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
       Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
-      Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im] at e10re e10im e11re e11im e01re e01im
+      Complex.zero_re, Complex.zero_im, Complex.one_re] at e10re e10im e11re e11im e01re e01im
   have hb₂eq : (p 1 0).im = (q 1 0).im := by
     refine eq_of_mul_self_eq_of_pos _ _ hb₂ hb₂' ?_
     linear_combination (-((p 1 0).im) * (Real.cos (p 0 1).im) * (Real.cos (p 0 0).re) * (Real.sin (p 0 0).im) - ((p 1
@@ -3214,7 +3214,7 @@ private theorem injOn_splitChart : Set.InjOn splitChart splitDom := by
       q hψ' hη' hξ₁' hξ₂'] at hdet
   have hb₁eq : (p 1 0).re = (q 1 0).re := by
     have hn := congrArg Complex.normSq hdet
-    simp only [map_mul, normSq_phase, normSq_phase_mul_self, Complex.normSq_ofReal, mul_one] at hn
+    simp only [map_mul, normSq_phase, Complex.normSq_ofReal, mul_one] at hn
     have hprod := eq_of_mul_self_eq_of_pos _ _ (mul_pos hb₁ hb₂) (mul_pos hb₁' hb₂') (by linear_combination hn)
     rw [← hb₂eq] at hprod
     exact mul_right_cancel₀ hb₂.ne' hprod
@@ -3228,7 +3228,7 @@ private theorem injOn_splitChart : Set.InjOn splitChart splitDom := by
     have hre := congrArg Complex.re hEE
     have him := congrArg Complex.im hEE
     simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.sub_re, Complex.sub_im,
-        Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+        Complex.neg_re, Complex.neg_im, Complex.ofReal_im, Complex.I_re, Complex.I_im,
         Complex.zero_re, Complex.zero_im, Complex.one_re, Complex.one_im] at hre him
     have hc2 : Real.cos (2 * (p 0 0).re) = Real.cos (2 * (q 0 0).re) := by
       rw [Real.cos_two_mul, Real.cos_two_mul]

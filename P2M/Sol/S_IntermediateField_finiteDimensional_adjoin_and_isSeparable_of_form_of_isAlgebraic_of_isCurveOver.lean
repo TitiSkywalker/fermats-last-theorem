@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_trdeg_eq_one
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_linearDisjoint_and_exists_sum_smul_div_of_isAlgClosedIn
-import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_of_linearDisjoint_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_trdeg_eq_one
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_linearDisjoint_and_exists_sum_smul_div_of_isAlgClosedIn
+public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_of_linearDisjoint_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_finiteDimensional_adjoin_and_isSeparable_of_form_of_isAlgebraic_of_isCurveOver
 
 set_option autoImplicit false
@@ -171,7 +175,7 @@ theorem linearIndependent_coe (n : ℕ) (b : Fin n → ↥F₀) (hb : LinearInde
   have hlam : ∀ i, lam i = ∑ j, (μ i j : L) * e j := by
     intro i
     have h := congrArg (fun w : ↥W => (w : L)) (B.sum_repr ⟨lam i, hlamW i⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+    simp only [Submodule.coe_sum] at h
     rw [← h]
     rfl
   have he : LinearIndependent ↥K₀ e := B.linearIndependent.map' W.subtype (Submodule.ker_subtype W)

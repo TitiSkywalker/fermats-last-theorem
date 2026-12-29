@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasSum_torus_radicalCoefficient_mirabolicSeries
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ private theorem iotaGL_mul_upperUnipotent3_zero (h : GL (Fin 2) A) (y z : A) :
         ((h : Matrix (Fin 2) (Fin 2) A) 0 0 * z + (h : Matrix (Fin 2) (Fin 2) A) 0 1 * y) * iotaGL h := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [coe_iotaGL, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 end Transport
 
@@ -144,8 +149,7 @@ private theorem integral_box_tsum_phase {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ)
   have hnn : ∀ (i : MirabolicIndex ℚ) (y : AdeleRing (𝓞 ℚ) ℚ), ‖ψ (d i * y) * T i * ψ (-y)‖ₑ = ‖T i‖ₑ := by
     intro i y
     have h1 : ∀ x, ‖ψ x‖ₑ = 1 := fun x => by
-      have hx : ‖ψ x‖ = 1 := by
-        simpa using NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ x
+      have hx : ‖ψ x‖ = 1 := NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ x
       rw [← ofReal_norm, hx, ENNReal.ofReal_one]
     rw [enorm_mul, enorm_mul, h1, h1, one_mul, mul_one]
   have hsumn : Summable fun i => ‖T i‖₊ :=
@@ -217,7 +221,7 @@ private def mirabolicMat (α : Kˣ) (c : K) : GL (Fin 2) K where
 private theorem unipotentGL2_mul_apply_one (x : K) (g : GL (Fin 2) K) (j : Fin 2) :
     ((AutomorphicForm.unipotentGL2 x * g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 j =
       (g : Matrix (Fin 2) (Fin 2) K) 1 j := by
-  fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply]
 
 private theorem eq_unipotentGL2_mul_mirabolicMat (g : GL (Fin 2) K) (hg : (g : Matrix (Fin 2) (Fin 2) K) 1 1 = 1) :
     g = AutomorphicForm.unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) K) 0 1) *
@@ -228,7 +232,7 @@ private theorem eq_unipotentGL2_mul_mirabolicMat (g : GL (Fin 2) K) (hg : (g : M
         (g : Matrix (Fin 2) (Fin 2) K) 0 1 * (g : Matrix (Fin 2) (Fin 2) K) 1 0 := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, hg, mul_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hdet, hg]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hdet, hg]
 
 private def mirabolicIdx (α : Kˣ) (c : K) : MirabolicIndex K :=
   Quotient.mk _ (mirabolicMat α c)
@@ -300,7 +304,7 @@ private theorem iotaGL_globalPoints_unipotentGL2 (x : ℚ) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [coe_iotaGL, embedMat2, globalPoints, Matrix.GeneralLinearGroup.map_apply]
+    simp [coe_iotaGL, embedMat2, globalPoints]
 
 end Reindex
 
@@ -328,8 +332,7 @@ private theorem primal_term_radical_eq {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) 
 private theorem summable_addChar_mul_iff {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψ : IsGlobalAddChar ℚ ψ)
     (c : MirabolicIndex ℚ → AdeleRing (𝓞 ℚ) ℚ) (T : MirabolicIndex ℚ → ℂ) :
     (Summable fun i => ψ (c i) * T i) ↔ Summable T := by
-  have hone : ∀ x, ‖ψ x‖ = 1 := fun x => by
-    simpa using NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ x
+  have hone : ∀ x, ‖ψ x‖ = 1 := fun x => NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ hψ x
   rw [← summable_norm_iff (f := fun i => ψ (c i) * T i), ← summable_norm_iff (f := T)]
   simp [hone]
 
@@ -376,7 +379,7 @@ private theorem globalPoints_mirabolicMat_zero (α : ℚˣ) :
     globalPoints (𝓞 ℚ) ℚ (mirabolicMat α 0) = diagUnitGL2 (Units.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) α) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map_apply]
+  fin_cases i <;> fin_cases j <;> simp [globalPoints]
 
 private theorem torus_term_eq {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψ : IsGlobalAddChar ℚ ψ)
     {W : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hW : IsGL3PsiWhittakerFn ψ W) (α : ℚˣ) (X : AdelicGL 3 (𝓞 ℚ) ℚ) :

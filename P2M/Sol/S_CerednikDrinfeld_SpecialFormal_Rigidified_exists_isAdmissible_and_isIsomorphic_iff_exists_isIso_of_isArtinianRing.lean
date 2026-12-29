@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_act_pow_comp_eq_of_map_eq_and_isODHom_act_pow_comp_of_ker_pow_eq_bot
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_eq_of_isODHom_of_act_pow_comp_map_comp_eq
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
-import Theorems.Thm_MvPowerSeries_finite_free_finrank_quotient_span_eq_of_isArtinianRing_of_finite_map
-import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
-import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_act_pow_comp_eq_of_map_eq_and_isODHom_act_pow_comp_of_ker_pow_eq_bot
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_eq_of_isODHom_of_act_pow_comp_map_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
+public import Theorems.Thm_MvPowerSeries_finite_free_finrank_quotient_span_eq_of_isArtinianRing_of_finite_map
+public import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
+public import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_and_isIsomorphic_iff_exists_isIso_of_isArtinianRing
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -56,8 +60,8 @@ theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
 theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
     ∃ g : Y.Hom X, g.toSeries.comp f.toSeries = Series.id A ∧ f.toSeries.comp g.toSeries = Series.id A := by
   obtain ⟨g, h1, h2⟩ := hf
-  exact ⟨g, by simpa using congrArg FormalODModule.Hom.toSeries h1,
-    by simpa using congrArg FormalODModule.Hom.toSeries h2⟩
+  exact ⟨g, congrArg FormalODModule.Hom.toSeries h1,
+    congrArg FormalODModule.Hom.toSeries h2⟩
 
 theorem isIso_of_inv (f : X.Hom Y) (g : Y.Hom X) (h1 : g.toSeries.comp f.toSeries = Series.id A)
     (h2 : f.toSeries.comp g.toSeries = Series.id A) : f.IsIso :=
@@ -232,7 +236,7 @@ theorem exists_lift {R S : Type u} [CommRing R] [CommRing S] (π : R →+* S) (h
       simp only [if_true, map_zero]
       exact (hg i).symm
     · show π ((fun n => if n = 0 then 0 else Function.surjInv hπ (g i n)) n) = _
-      simp only [hn, if_false]
+      simp only [hn]
       exact Function.surjInv_eq hπ _
 
 end thick

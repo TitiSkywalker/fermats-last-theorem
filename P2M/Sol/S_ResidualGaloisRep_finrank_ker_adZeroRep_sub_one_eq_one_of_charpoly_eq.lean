@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZeroMatrixGlue
-import Definitions.Def_Deformations_TaylorWilesLocal
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq
-import Theorems.Thm_TaylorWiles_finrank_inf_traceZero_of_hasDistinctRationalEigenvalues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZeroMatrixGlue
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq
+public import Theorems.Thm_TaylorWiles_finrank_inf_traceZero_of_hasDistinctRationalEigenvalues
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
 
 open Module TaylorWiles

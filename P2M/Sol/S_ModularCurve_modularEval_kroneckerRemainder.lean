@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_SupersingularNodes
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_modularEval_kroneckerRemainder
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -64,8 +68,7 @@ theorem solution
     congr 1
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, hθ,
-        map_intCast, eq_intCast]
+      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hθ,
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hgen0]
 
@@ -75,7 +78,7 @@ theorem solution
     simp only [one_mul]
   have hEJ : E.comp evalAtJ = θ := by
     apply Polynomial.ringHom_ext
-    · intro n; simp only [RingHom.coe_comp, Function.comp_apply, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
+    · intro n; simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
         map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, evalAtJ_X, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hgJ, hE]
   have hΦ : data.Φ.eval₂ θ gJq = 0 := by

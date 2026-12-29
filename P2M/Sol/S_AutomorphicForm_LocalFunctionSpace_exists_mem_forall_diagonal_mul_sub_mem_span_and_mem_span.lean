@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Mathlib.NumberTheory.Padics.ProperSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Mathlib.NumberTheory.Padics.ProperSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_exists_mem_forall_diagonal_mul_sub_mem_span_and_mem_span
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ private theorem isOpen_unit_ball : IsOpen {x : F | Valued.v x < (1 : WithZero (M
   have h := Valued.isOpen_ball (R := F) 1
   convert h using 1
   ext x
-  simp [Valuation.restrict_lt_iff_lt_embedding]
+  simp
 
 private theorem isOpen_radiusBall (r : Γ) : IsOpen {x : F | Valued.v x < (r : WithZero (Multiplicative ℤ))} := by
   obtain ⟨c, hc⟩ := exists_valuation_eq p r
@@ -293,7 +299,7 @@ private theorem exists_psiV_eq_one :
       NumberField.StandardAddChar.psiV p x = 1 := by
   refine ⟨1, fun x hx => NumberField.StandardAddChar.psiV_eq_one_of_mem_integers p ?_⟩
   rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-  simpa using hx.le
+  exact hx.le
 
 private theorem continuous_unipotentGL2 : Continuous (fun x : F => (unipotentGL2 x : G)) := by
   rw [Units.continuous_iff]
@@ -318,7 +324,7 @@ private theorem exists_unipotent_mem_of_isOpen (K : Subgroup G) (hK : IsOpen (K 
   apply hγ
   show Valued.v.restrict z < γ.val
   rw [Valuation.restrict_lt_iff_lt_embedding]
-  simpa using hz
+  exact hz
 
 private theorem sum_char_eq_zero {β δ : Γ} {T : Finset F} (hT : IsRepSystem p β δ T) (c : F)
     (hsmall : ∀ z : F, Valued.v z < (δ : WithZero (Multiplicative ℤ)) →
@@ -422,7 +428,7 @@ theorem solution
   have hW'fix : ∀ z : p.adicCompletion ℚ, Valued.v z < (r₁ : WithZero (Multiplicative ℤ)) →
       ∀ h : GL (Fin 2) (p.adicCompletion ℚ), W' (h * AutomorphicForm.unipotentGL2 z) = W' h := by
     intro z hz h
-    simp only [hW', Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+    simp only [hW', Pi.smul_apply, Finset.sum_apply]
     congr 1
     refine Finset.sum_congr rfl fun x _ => ?_
     congr 1
@@ -450,7 +456,7 @@ theorem solution
   have htrans : (fun g => W' (g * t)) = m⁻¹ • ∑ x ∈ T, NumberField.StandardAddChar.psiV p (-a₀ * x) •
       (fun g => U (g * AutomorphicForm.unipotentGL2 (a * x))) := by
     funext g
-    simp only [hW', hU, Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+    simp only [hW', Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
     congr 1
     refine Finset.sum_congr rfl fun x _ => ?_
     congr 1

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_Mathlib_Topology_Algebra_Valued_WithZeroMulInt
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
+module
+public import Mathlib
+public import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
+public import Definitions.Def_Mathlib_Topology_Algebra_Valued_WithZeroMulInt
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 400000
 

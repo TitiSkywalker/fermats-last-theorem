@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_isPullback_toBase_specMap_and_iotaFin_comp_eq_of_isPushout_of_chartAlg_eq_span
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem mulMap_eq_comp (S : Set F) :
         (((chartAlg R F S).val.toLinearMap).lTensor R'') := by
   apply TensorProduct.ext'
   intro r a
-  simp only [LinearMap.coe_restrictScalars, AlgHom.toLinearMap_apply, LinearMap.coe_comp, Function.comp_apply,
+  simp only [LinearMap.coe_restrictScalars, LinearMap.coe_comp, Function.comp_apply,
     LinearMap.lTensor_tmul, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply, mulMap_tmul,
     Algebra.IsPushout.equiv_tmul]
   rfl
@@ -90,7 +96,7 @@ theorem mulMap_eq_comp (S : Set F) :
 theorem mulMap_injective [Module.Flat R R''] (S : Set F) : Function.Injective (mulMap R F R'' F' S) := by
   have h := congrArg (fun f : R'' ⊗[R] ↥(chartAlg R F S) →ₗ[R] F' => (f : R'' ⊗[R] ↥(chartAlg R F S) → F'))
     (mulMap_eq_comp R F R'' F' S)
-  simp only [LinearMap.coe_restrictScalars, LinearMap.coe_comp, LinearEquiv.coe_coe] at h
+  simp only [LinearMap.coe_restrictScalars, LinearEquiv.coe_coe] at h
   have h' : (mulMap R F R'' F' S : R'' ⊗[R] ↥(chartAlg R F S) → F') =
       (Algebra.IsPushout.equiv R R'' F F') ∘ (((chartAlg R F S).val.toLinearMap).lTensor R'') := h
   rw [h']
@@ -269,13 +275,13 @@ theorem inclInf_comp_toChart :
 theorem fFin_comp_Spec_cFin :
     fFin R F' (j' F F' j) ≫ Spec.map (CommRingCat.ofHom (cFin R F F' j).toRingHom) =
       Spec.map (CommRingCat.ofHom (cMid R F F' j).toRingHom) ≫ fFin R F j := by
-  simp only [fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rw [inclFin_comp_cFin]
 
 theorem fInf_comp_Spec_cInf :
     fInf R F' (j' F F' j) ≫ Spec.map (CommRingCat.ofHom (cInf R F F' j).toRingHom) =
       Spec.map (CommRingCat.ofHom (cMid R F F' j).toRingHom) ≫ fInf R F j := by
-  simp only [fInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rw [inclInf_comp_cInf]
 
 def overBase :
@@ -595,7 +601,7 @@ theorem isIso_toPullback : IsIso (toPullback R F R'' F' j) :=
 theorem preimage_chartFinOpen :
     overBase R F F' j ⁻¹ᵁ chartFinOpen R F j = chartFinOpen R F' (j' F F' j) := by
   ext x
-  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, chartFinOpen, Scheme.Hom.coe_opensRange,
+  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, Scheme.Hom.coe_opensRange,
     SetLike.mem_coe, TopologicalSpace.Opens.mem_mk]
   constructor
   · intro hx
@@ -609,7 +615,7 @@ theorem preimage_chartFinOpen :
 theorem preimage_chartInfOpen :
     overBase R F F' j ⁻¹ᵁ chartInfOpen R F j = chartInfOpen R F' (j' F F' j) := by
   ext x
-  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, chartInfOpen, Scheme.Hom.coe_opensRange,
+  simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, Scheme.Hom.coe_opensRange,
     SetLike.mem_coe, TopologicalSpace.Opens.mem_mk]
   constructor
   · intro hx

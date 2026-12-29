@@ -1,12 +1,13 @@
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
 
 p2m_open "Module P2MW.S_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq.Module LinearMap"
@@ -50,9 +51,9 @@ theorem tracePairing_injective {G : Type*} (ρ : G → Module.End k V)
       LinearMap.ker ((LinearMap.trace k V) ∘ₗ LinearMap.mulLeft k a) := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨g, rfl⟩
-    simpa using congrFun ha g
+    exact congrFun ha g
   rw [hspan] at hle
-  simpa using hle (Submodule.mem_top (x := x))
+  exact hle (Submodule.mem_top (x := x))
 
 end
 

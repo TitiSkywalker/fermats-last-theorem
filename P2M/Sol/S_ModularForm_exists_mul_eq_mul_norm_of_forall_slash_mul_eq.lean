@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq
 
 open UpperHalfPlane SlashInvariantForm
@@ -79,7 +85,7 @@ theorem prod_smul_eq [Fintype 𝒬] (F G : ModularForm 𝒢 k)
     have hb1 : h'⁻¹ • one𝒬 𝒢 ℋ ≠ one𝒬 𝒢 ℋ := by
       rw [Ne, smul_one𝒬, mk_eq_one𝒬_iff]
       intro hi
-      exact hmem (by simpa using 𝒢.inv_mem hi)
+      exact hmem (𝒢.inv_mem hi)
     have hb2 : h' • (h'⁻¹ • one𝒬 𝒢 ℋ) = one𝒬 𝒢 ℋ := smul_inv_smul _ _
     have hne : h' • one𝒬 𝒢 ℋ ≠ one𝒬 𝒢 ℋ := by
       rw [Ne, smul_one𝒬, mk_eq_one𝒬_iff]; exact hmem

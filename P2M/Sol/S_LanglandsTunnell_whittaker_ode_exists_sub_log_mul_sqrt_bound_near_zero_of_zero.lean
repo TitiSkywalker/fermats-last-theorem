@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_whittaker_ode_exists_sub_log_mul_sqrt_bound_near_zero_of_zero
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem integral_log_div_le {s y₀ : ℝ} (hs : 0 < s) (hsy : s ≤ y₀) :
   have h2 : s * Real.log s - s * Real.log y₀ ≤ 0 := by
     rw [← mul_sub, ← Real.log_div hs.ne' hy₀.ne']
     exact mul_nonpos_of_nonneg_of_nonpos hs.le (Real.log_nonpos (div_pos hs hy₀).le ((div_le_one hy₀).mpr hsy))
-  nlinarith [h2]
+  linarith [h2]
 
 theorem log_div_le_two_sqrt {t y₀ : ℝ} (ht : 0 < t) (hty : t ≤ y₀) (hy₀1 : y₀ ≤ 1) :
     t * (Real.log y₀ - Real.log t) ≤ 2 * Real.sqrt t := by
@@ -54,7 +60,7 @@ theorem log_div_le_two_sqrt {t y₀ : ℝ} (ht : 0 < t) (hty : t ≤ y₀) (hy�
   have h1 : Real.log (y₀ / t) ≤ 2 * Real.sqrt (y₀ / t) := by
     have := Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hu)
     rw [Real.log_sqrt hu.le] at this
-    nlinarith [Real.sqrt_nonneg (y₀ / t)]
+    linarith [Real.sqrt_nonneg (y₀ / t)]
   have key : t * Real.sqrt (y₀ / t) = Real.sqrt (y₀ * t) := by
     rw [show t * Real.sqrt (y₀ / t) = Real.sqrt (t ^ 2) * Real.sqrt (y₀ / t) by rw [Real.sqrt_sq ht.le],
       ← Real.sqrt_mul (sq_nonneg t)]
@@ -142,18 +148,18 @@ theorem bound (t : ℝ) (ht : 0 < t) (hty : t ≤ y₀) :
       intervalIntegral.integral_const, intervalIntegral.integral_const_mul, smul_eq_mul]
     · have h1 := integral_log_div_le hs₀0 hs₀.2
       have h2 : (y₀ - s₀) * ‖g y₀‖ ≤ y₀ * ‖g y₀‖ := by nlinarith [norm_nonneg (g y₀), hs₀0]
-      nlinarith [mul_le_mul_of_nonneg_left h1 (mul_nonneg hQ hX0), mul_le_mul_of_nonneg_left h2 hQ]
+      linarith [mul_le_mul_of_nonneg_left h1 (mul_nonneg hQ hX0), mul_le_mul_of_nonneg_left h2 hQ]
     · exact (intervalIntegrable_const.sub intervalIntegral.intervalIntegrable_log').const_mul X
   have hXle : X ≤ A + Q * y₀ * X := by
     have : ‖h s₀‖ ≤ ‖h y₀‖ + ‖h y₀ - h s₀‖ := by
       calc ‖h s₀‖ = ‖h y₀ - (h y₀ - h s₀)‖ := by rw [sub_sub_cancel]
         _ ≤ _ := norm_sub_le _ _
     rw [e] at this
-    nlinarith [this, hint, hI]
+    linarith [this, hint, hI]
   have hX2 : X ≤ 2 * A := by nlinarith [hXle, hsmall, hX0]
   refine ⟨(hX t ⟨le_rfl, hty⟩).trans hX2, (hgs t ⟨le_rfl, hty⟩).trans ?_⟩
   have hlog : 0 ≤ Real.log y₀ - Real.log t := sub_nonneg.mpr (Real.log_le_log ht hty)
-  nlinarith [mul_le_mul_of_nonneg_right hX2 hlog]
+  linarith [mul_le_mul_of_nonneg_right hX2 hlog]
 
 end Core
 
@@ -229,7 +235,7 @@ theorem core : ∃ (a b : ℂ) (K : ℝ), ∀ t : ℝ, 0 < t → t ≤ y₀ →
         intervalIntegral.integral_const, intervalIntegral.integral_const_mul,
         intervalIntegral.integral_sub intervalIntegrable_const intervalIntegral.intervalIntegrable_log',
         intervalIntegral.integral_const, integral_log]
-      simp only [sub_zero, smul_eq_mul, Real.log_zero, mul_zero]
+      simp only [sub_zero, smul_eq_mul, mul_zero]
       ring
     have h3 := log_div_le_two_sqrt ht hty hy₀1
     have h4 : t ≤ Real.sqrt t := by

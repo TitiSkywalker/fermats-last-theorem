@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GlueData
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_restrict_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GlueData
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_restrict_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_reduceSnd_arithmeticGalois_smul
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization

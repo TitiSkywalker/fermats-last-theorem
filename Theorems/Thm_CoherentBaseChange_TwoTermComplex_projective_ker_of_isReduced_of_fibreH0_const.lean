@@ -1,8 +1,14 @@
-import Mathlib.Algebra.Module.Projective
-import Mathlib.RingTheory.Nilpotent.Defs
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-import P2M.Util
-import P2M.Sol.S_CoherentBaseChange_TwoTermComplex_projective_ker_of_isReduced_of_fibreH0_const
+module
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
+public import P2M.Util
+public import P2M.Sol.S_CoherentBaseChange_TwoTermComplex_projective_ker_of_isReduced_of_fibreH0_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 

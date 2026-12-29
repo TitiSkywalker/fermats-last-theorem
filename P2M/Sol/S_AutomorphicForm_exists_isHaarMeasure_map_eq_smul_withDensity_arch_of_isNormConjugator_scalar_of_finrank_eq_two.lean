@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_subgroup_units_map_val_eq_withDensity_of_abs_det_eq
-import Theorems.Thm_NumberField_InfiniteAdeleRing_traceForm_nondegenerate_and_traceForm_tensorProduct_nondegenerate
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_subgroup_units_map_val_eq_withDensity_of_abs_det_eq
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_traceForm_nondegenerate_and_traceForm_tensorProduct_nondegenerate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isHaarMeasure_map_eq_smul_withDensity_arch_of_isNormConjugator_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -418,8 +422,7 @@ theorem colEquiv_mul (Y X : Matrix (Fin 2) (Fin 2) S) :
 theorem rowEquiv_mul (X Y : Matrix (Fin 2) (Fin 2) S) :
     rowEquiv S (X * Y) = LinearMap.prodMap (Matrix.toLin' Yᵀ) (Matrix.toLin' Yᵀ) (rowEquiv S X) := by
   refine Prod.ext (funext fun j => ?_) (funext fun j => ?_) <;> fin_cases j <;>
-    simp [rowEquiv, Matrix.mul_apply, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-      Matrix.transpose_apply, mul_comm]
+    simp [rowEquiv, Matrix.mul_apply, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply, mul_comm]
 
 theorem det_mulLeft_matrix (Y : Matrix (Fin 2) (Fin 2) S) :
     LinearMap.det (LinearMap.mulLeft S Y) = Y.det ^ 2 := by
@@ -712,7 +715,7 @@ theorem toMatrix_mulLeft (a : Adelta K L σ δ) :
     have h0 : ∑ x : Fin n, (Sum.elim (fun i => P i j) (fun _ => (0 : ℝ)) (Sum.inr x)) • Bb (Sum.inr x) = 0 :=
       Finset.sum_eq_zero fun x _ => by rw [Sum.elim_inr]; exact zero_smul ℝ (Bb (Sum.inr x))
     rw [h0, add_zero]
-    simp only [Sum.elim_inl, hBb, B_inl]
+    simp only [hBb, B_inl]
     exact mul_e_eq_sum K L σ δ e hli hsp a j
   have hcol' : ∀ j : Fin n, (a : ME K L) * (u • e j) = ∑ k, (Sum.elim (fun _ => (0 : ℝ)) (fun i => P i j) k) • Bb k := by
     intro j
@@ -748,7 +751,7 @@ theorem toMatrix_mulRight (a : Adelta K L σ δ) :
     have h0 : ∑ x : Fin n, (Sum.elim (fun i => Q i j) (fun _ => (0 : ℝ)) (Sum.inr x)) • Bb (Sum.inr x) = 0 :=
       Finset.sum_eq_zero fun x _ => by rw [Sum.elim_inr]; exact zero_smul ℝ (Bb (Sum.inr x))
     rw [h0, add_zero]
-    simp only [Sum.elim_inl, hBb, B_inl]
+    simp only [hBb, B_inl]
     exact e_mul_eq_sum K L σ δ e hli hsp a j
   have hcol' : ∀ j : Fin n, (u • e j) * (a : ME K L) = ∑ k, (Sum.elim (fun _ => (0 : ℝ)) (fun i => Q i j) k) • Bb k := by
     intro j

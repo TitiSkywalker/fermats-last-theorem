@@ -1,28 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_AlgebraicCurve_Differentials
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_ord_le_three_and_ord_sub_le_two_and_ord_sub_le_one_laurentBaseChange_qExpFunctionFieldC_algebraicClosure
-import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_regularDiffs_eq_regularDifferentials
-import Theorems.Thm_AlgebraicCurve_mem_regularDiffs_iff
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_D_eq_ord_sub_one
-import Theorems.Thm_AlgebraicCurve_Place_ordDiff_smul_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_exists_finset_sum_neg_ord_eq_finrank_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_AlgebraicCurve_Differentials
+public import Theorems.Thm_ModularCurve_ord_le_three_and_ord_sub_le_two_and_ord_sub_le_one_laurentBaseChange_qExpFunctionFieldC_algebraicClosure
+public import Theorems.Thm_ModularCurve_laurentBaseChange_qExpFunctionFieldC_eq
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_regularDiffs_eq_regularDifferentials
+public import Theorems.Thm_AlgebraicCurve_mem_regularDiffs_iff
+public import Theorems.Thm_AlgebraicCurve_Place_ordDiff_D_eq_ord_sub_one
+public import Theorems.Thm_AlgebraicCurve_Place_ordDiff_smul_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_exists_finset_sum_neg_ord_eq_finrank_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_and_isIntegral_of_smul_D_mem_regularDifferentials_qExpFunctionFieldC
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.LevelN.coe_jGen PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄ ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg HahnSeries.ramScale_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring
@@ -161,7 +159,7 @@ theorem solution
   classical
 
   haveI : Γ.FiniteIndex := Subgroup.finiteIndex_of_le hΓ₁
-  have hT : ModularGroup.T ∈ Γ := hΓ₁ (by rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T])
+  have hT : ModularGroup.T ∈ Γ := hΓ₁ (by rw [CongruenceSubgroup.Gamma1_mem]; simp)
   obtain ⟨x₀, hx₀, htr, hFD⟩ :=
     ModularCurve.exists_transcendental_finiteDimensional_qExpFunctionFieldC_of_isAlgClosed (AlgebraicClosure ℚ) Γ hT
   have hxj : x₀ = jbar := Subtype.ext (hx₀.trans hjbar.symm)
@@ -302,10 +300,10 @@ theorem solution
       have hb := IntH.ord_bound J hDJ x hx0 hreg v hpos.ne' rfl
       rw [hordJsub_of_pos v hpos]
       push_cast
-      nlinarith
+      linarith
     · rcases hfinite v hzero.symm with ⟨hx', h1728'⟩ | ⟨a, ha0, ha2, h1728', hb⟩
-      · rw [← hzero, h1728']; push_cast; nlinarith
-      · rw [← hzero, h1728']; push_cast; nlinarith
+      · rw [← hzero, h1728']; push_cast; linarith
+      · rw [← hzero, h1728']; push_cast; linarith
   ·
     have htr' : Transcendental (AlgebraicClosure ℚ) J⁻¹ := by
       intro halg

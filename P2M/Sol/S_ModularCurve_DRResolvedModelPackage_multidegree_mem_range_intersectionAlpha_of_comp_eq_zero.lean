@@ -1,36 +1,29 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRModelLegTwoInput
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_ModularCurve_ComponentGroup
-import Theorems.Thm_ModularCurve_exists_addEquiv_appendixComponentGroup_x0MqResolvedTable_apply_eq_componentGroupProj
-import Theorems.Thm_ModularCurve_PlaceSpecialization_isStrictFst_or_isStrictSnd_iff
-import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_ssPlaces_nonempty
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRModelLegTwoInput
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_LevelOneGlueData
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import Theorems.Thm_ModularCurve_exists_addEquiv_appendixComponentGroup_x0MqResolvedTable_apply_eq_componentGroupProj
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_isStrictFst_or_isStrictSnd_iff
+public import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_ssPlaces_nonempty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRResolvedModelPackage_multidegree_mem_range_intersectionAlpha_of_comp_eq_zero
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] ModularCurve.Gamma0Pair.map_toCurve WeierstrassCurve.mapPoint_eq_ratPointMap ModularCurve.Gamma0Pair.map_gen ModularCurve.Gamma0Pair.map_eq_gamma0PairMap ModularCurve.ModuliPoint.map_eq_moduliPointMapRingHom ModularCurve.ModuliPoint.map_mk WeierstrassCurve.mapPointHom_apply WeierstrassCurve.mapPoint_zero AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero
@@ -68,7 +61,7 @@ theorem proj_smul_cc_eq (s s' : ι) :
   rw [Submodule.Quotient.mk_eq_zero, LinearMap.mem_range]
   refine ⟨⟨Pi.single s 1 - Pi.single s' 1, ?_⟩, ?_⟩
   · rw [mem_characterLattice]
-    simp [Finset.sum_sub_distrib]
+    simp
   · apply LinearMap.ext
     intro γ
     rw [gramMap_apply]
@@ -76,7 +69,7 @@ theorem proj_smul_cc_eq (s s' : ι) :
     by_cases hss : s = s'
     · subst hss; simp
     · rw [Finset.sum_eq_add_of_mem s s' (Finset.mem_univ _) (Finset.mem_univ _) hss]
-      · simp [hss, Ne.symm hss]; ring
+      · simp [hss]; ring
       · intro x _ hx
         simp [hx.1, hx.2]
 
@@ -170,7 +163,7 @@ theorem coe_sum_single_mem_degreeZeroSublattice {m : ℕ} (v : Fin m → X0MqCom
     (hc : ∑ j, c j = 0) :
     (⇑(∑ j, Finsupp.single (v j) (c j)) : X0MqComponents w → ℤ) ∈ degreeZeroSublattice (x0MqResolvedTable w) := by
   rw [mem_degreeZeroSublattice]
-  simp only [x0MqResolvedTable, Nat.cast_one, mul_one, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+  simp only [x0MqResolvedTable, Nat.cast_one, mul_one, Finsupp.coe_finsetSum, Finset.sum_apply]
   rw [Finset.sum_comm]
   simpa [Finset.sum_ite_eq'] using hc
 
@@ -249,7 +242,7 @@ theorem coe_sum_single_mem_range_intersectionAlpha (hw : ∀ s, 0 < w s) (s₀ :
   have hPL : (∑ j, componentGroupProj w (lawTerm w s₀ (c j) (isFst j) (isSnd j) (nd j) (dp j))) = 0 := by
     rw [← map_sum, hL, hlaw]
   cases swap
-  · simpa using hPL
+  · exact hPL
   · simp only [↓reduceIte, Finset.sum_sub_distrib, hPL, sub_zero]
     rw [← Finset.sum_smul, hc, zero_smul]
 
@@ -405,7 +398,7 @@ theorem solution
       · simp [Fpl, h1, h2]
       · have hw := hnodeW j h1 h2
         simp only [Fpl] at h1 h2 hw
-        simp only [h1, h2, ↓reduceIte, hw, ↓reduceDIte, Fpl, dp]
+        simp only [h1, h2, ↓reduceIte, hw, ↓reduceDIte, Fpl]
         rw [hnd j hw]
 
   let g := arithFrobC p k 1
@@ -419,7 +412,7 @@ theorem solution
 
   let τ : ↥(nodePairsOfPlaces g W) ≃ 𝔛reg.node := (nodeEquivOfPlaces g W).symm.trans σN
   have hτ : ∀ s, 𝔛reg.width (τ s) = widthOfPlaces g W e s := fun s => by
-    simp only [τ, Equiv.trans_apply, widthOfPlaces_apply]
+    simp only [τ, Equiv.trans_apply]
     rw [hσN]
     rfl
   have hB := RCore.proj_comp_latticeComap_eq_zero (widthOfPlaces g W e) 𝔛reg.width τ hτ _ hzero
@@ -498,7 +491,7 @@ theorem solution
   rw [hdepthDual γ]
   simp only [hsnd]
   simp only [LinearMap.coe_sum, Finset.sum_apply, smul_eq_mul,
-    RCore.latticeComap_apply_coe, crossingCoord_apply, hτ s₀, widthOfPlaces_apply]
+    RCore.latticeComap_apply_coe, crossingCoord_apply, hτ s₀]
   congr 1
   · refine Finset.sum_congr rfl fun j _ => ?_
     split_ifs

@@ -1,8 +1,14 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HaarQuotient
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_weighted_eq_finrank_mul_slopeFactor_mul_sum_sum_add_window_of_forall_eq_add
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_sum_mul_integral_haarQuotient_ker_idelicNorm_weighted_eq_finrank_mul_slopeFactor_mul_sum_sum_add_window_of_forall_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

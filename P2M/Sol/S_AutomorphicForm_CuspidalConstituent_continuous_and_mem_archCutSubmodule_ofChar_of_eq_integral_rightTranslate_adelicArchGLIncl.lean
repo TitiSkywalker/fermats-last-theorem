@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.UniformSpace.HeineCantor
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_continuous_and_mem_archCutSubmodule_ofChar_of_eq_integral_rightTranslate_adelicArchGLIncl
 
 set_option autoImplicit false
@@ -142,7 +148,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
     simpa using h
   have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ^ 2 + b ^ 2 = 1 → a ≤ 1 := by
     intro a b ha hb h
-    nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+    linarith [sq_nonneg b, sq_nonneg (a - 1)]
   fin_cases i <;> fin_cases j
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) hr0
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) (by rw [add_comm]; exact hr0)
@@ -590,7 +596,7 @@ private theorem pchi_main
     rw [Pi.smul_apply, smul_eq_mul, hP', hP', ← integral_const_mul,
       ← integral_mul_right_eq_self (fun κ => (∏ w, ((χ w (κ₀ w) : ℂˣ) : ℂ)) * (e κ * φ (x * a κ))) κ₀]
     refine integral_congr_ae (Filter.Eventually.of_forall fun κ => ?_)
-    dsimp only [rightTranslate]
+    dsimp only
     rw [he_mul, map_mul, ← mul_assoc x, ← mul_assoc (∏ w, ((χ w (κ₀ w) : ℂˣ) : ℂ)), ← mul_assoc (∏ w, ((χ w (κ₀ w) : ℂˣ) : ℂ)),
       mul_comm (∏ w, ((χ w (κ₀ w) : ℂˣ) : ℂ)) (e κ), mul_assoc (e κ) _ (e κ₀),
       show (∏ w, ((χ w (κ₀ w) : ℂˣ) : ℂ)) * e κ₀ = 1 from (mul_comm _ _).trans (he_chi κ₀), mul_one]

@@ -1,30 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Mathlib
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_setIntegral_localLevelOne_eq_setIntegral_setIntegral_units_diagUnitGL2_mul_of_isLocallyConstant
 
 set_option autoImplicit false
@@ -122,7 +116,7 @@ def USet : Set (v.adicCompletion K)ˣ := {u : (v.adicCompletion K)ˣ | Valued.v 
 
 theorem image_val_USet : Units.val '' USet v = {u : (v.adicCompletion K) | Valued.v u = 1} := by
   ext x
-  simp only [Set.mem_image, USet, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨u, hu, rfl⟩; exact hu
   · intro hx
@@ -141,12 +135,12 @@ theorem continuous_diagOne :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · change Continuous (fun t : (v.adicCompletion K)ˣ => Matrix.diagonal ![(t : v.adicCompletion K), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · change Continuous (fun t : (v.adicCompletion K)ˣ =>
       Matrix.diagonal ![((t⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact (Units.continuous_val.inv₀ fun a => a.ne_zero)
@@ -207,10 +201,10 @@ theorem diagOne_mem_localLevelOne_top (u : Fˣ) (hu : Valued.v (u : F) = 1) :
   constructor
   · intro i j
     change Valued.v ((Matrix.diagonal ![(u : F), 1]) i j) ≤ 1
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hu]
+    fin_cases i <;> fin_cases j <;> simp [hu]
   · intro i j
     change Valued.v ((Matrix.diagonal ![(((u⁻¹ : Fˣ)) : F), 1]) i j) ≤ 1
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, Units.val_inv_eq_inv_val, map_inv₀, hu]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, Units.val_inv_eq_inv_val, hu]
 
 end K0
 
@@ -219,7 +213,7 @@ theorem diagUnitGL2_eq_diagOne {A : Type*} [CommRing A] (u : Aˣ) :
   apply Units.ext
   ext i j
   rw [LanglandsTunnell.CubicInduction.coe_diagUnitGL2, NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagUnitGL2_eq_diagOne' {A : Type*} [CommRing A] :
     (LanglandsTunnell.CubicInduction.diagUnitGL2 : Aˣ → GL (Fin 2) A) = diagOne :=

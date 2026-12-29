@@ -1,18 +1,23 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_converges_rsDatum_of_summable_of_forall_exists_norm_lt_sqrt
-import Theorems.Thm_LanglandsTunnell_satake_norm_lt_sqrt_absNorm_of_norm_b_eq_one
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_converges_rsDatum_of_summable_of_forall_exists_norm_lt_sqrt
+public import Theorems.Thm_LanglandsTunnell_satake_norm_lt_sqrt_absNorm_of_norm_b_eq_one
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_wellFormed_and_converges_rsDatum_and_finiteConductor_pos_of_le_conductorExponentAt_of_not_exists_eq_pow_inertiaDeg
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv
@@ -75,7 +80,7 @@ section Euler
 variable {R : Type*} [CommRing R]
 
 theorem rsEulerPoly_coeff_zero (a b e₁ e₂ e₃ : R) : (rsEulerPoly a b e₁ e₂ e₃).coeff 0 = 1 := by
-  simp [rsEulerPoly, coeff_X_pow, coeff_X]
+  simp [rsEulerPoly, coeff_X_pow]
 
 theorem rsEulerPoly_natDegree_le (a b e₁ e₂ e₃ : R) : (rsEulerPoly a b e₁ e₂ e₃).natDegree ≤ 6 := by
   unfold rsEulerPoly
@@ -121,7 +126,7 @@ theorem neg_re_le_one_of_mem_gammaR_twist (P : RealArchParam)
     · simp [RealArchParam.twist, RealArchParam.dual, RealArchParam.gammaC] at h
   | discrete u₀ k₀ hk =>
     have hs : (2 * u₀).re = 0 := hsum
-    have hs' : u₀.re = 0 := by simpa [Complex.mul_re] using hs
+    have hs' : u₀.re = 0 := by simpa using hs
     have hk0 : (0 : ℝ) ≤ ((k₀ : ℂ) / 2).re := by
       rw [show ((k₀ : ℂ) / 2) = ((k₀ / 2 : ℝ) : ℂ) by push_cast; ring]
       rw [Complex.ofReal_re]; positivity
@@ -157,7 +162,7 @@ theorem neg_re_le_one_of_mem_gammaC_baseChange_twist (P : RealArchParam)
         [linarith [habs (-0 + -k)]; linarith [habs (-0 + -k)]]
   | discrete u₀ k₀ hk =>
     have hs : (2 * u₀).re = 0 := hsum
-    have hs' : u₀.re = 0 := by simpa [Complex.mul_re] using hs
+    have hs' : u₀.re = 0 := by simpa using hs
     rintro (h | h)
     · simp only [RealArchParam.baseChange, ComplexArchParam.twist, ComplexArchParam.gammaC, Multiset.insert_eq_cons,
         Multiset.mem_cons, Multiset.mem_singleton] at h

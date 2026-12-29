@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_AutomorphicForm_L2AutomorphicCarrier
-import Definitions.Def_AutomorphicForm_TruncatedDomainPartition
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_AutomorphicForm_L2AutomorphicCarrier
+public import Definitions.Def_AutomorphicForm_TruncatedDomainPartition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -73,7 +79,7 @@ theorem gamma0L2Const_ne_zero (N : ℕ) [NeZero N] : gamma0L2Const N ≠ 0 := by
       Set.univ = 0 := by
     have h3 : ∀ᵐ z ∂((volume : Measure ℍ).restrict (gammaFundamentalSet (Gamma0 N))),
         (1 : ℂ) = 0 := h2
-    simpa [ae_iff] using h3
+    simpa using h3
   rw [Measure.restrict_apply_univ] at hnull
   exact absurd hnull (volume_gammaFundamentalSet_pos (Gamma0 N)).ne'
 

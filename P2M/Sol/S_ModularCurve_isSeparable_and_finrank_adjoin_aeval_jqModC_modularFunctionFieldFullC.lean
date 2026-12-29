@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isSeparable_and_finrank_adjoin_aeval_jqModC_modularFunctionFieldFullC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -208,7 +213,7 @@ theorem linearIndependent_pow_jF (hr : 0 < r.natDegree) :
     have hck : (((c k : Es K N r) : FN) : L) ≠ 0 := fun h => hxk (by rw [h, zero_mul])
     rw [HahnSeries.order_mul hci (pow_ne_zero _ hj), HahnSeries.order_mul hck (pow_ne_zero _ hj),
       HahnSeries.order_pow, HahnSeries.order_pow, order_jqModC] at hik
-    simp only [nsmul_eq_mul, mul_neg, mul_one] at hik
+    simp only [nsmul_eq_mul, mul_one] at hik
     have hci0 : ((c i : Es K N r) : FN) ≠ 0 := fun h => hci (by rw [h]; rfl)
     have hck0 : ((c k : Es K N r) : FN) ≠ 0 := fun h => hck (by rw [h]; rfl)
     obtain ⟨mi, hmi⟩ := dvd_order_of_mem_Es hr (c i).2 hci0

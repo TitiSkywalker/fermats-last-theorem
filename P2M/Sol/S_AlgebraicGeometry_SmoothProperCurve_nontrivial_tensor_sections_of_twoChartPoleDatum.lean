@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_section
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_isDiscreteValuationRing_stalk_of_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
 
 set_option autoImplicit false
@@ -117,7 +122,7 @@ theorem nontrivial_tensor_fields {R : Type u} [CommRing R] (𝔭 : Ideal R) [�
           simp only [RingHom.id_apply, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply]
           rw [← algebraMap_smul κ r k, ← algebraMap_smul κ r (k ⊗ₜ[κ] f), TensorProduct.smul_tmul'] }
   have hL : L ((1 : K) ⊗ₜ[R] (1 : F)) = (1 : K ⊗[κ] F) := by
-    simp [L, TensorProduct.lift.tmul, Algebra.TensorProduct.one_def]
+    simp [L, Algebra.TensorProduct.one_def]
   refine ⟨⟨(1 : K) ⊗ₜ[R] (1 : F), 0, fun h => ?_⟩⟩
   have := congrArg L h
   rw [hL, map_zero] at this

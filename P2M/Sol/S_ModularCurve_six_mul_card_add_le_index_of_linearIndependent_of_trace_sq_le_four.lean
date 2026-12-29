@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CuspSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_six_mul_card_add_le_index_of_linearIndependent_of_trace_sq_le_four
 
 namespace KbManinAnyChar
@@ -253,8 +259,7 @@ theorem ker_orbFun_le (hconn : Connected σ₂ σ₃ K) :
     simp [LinearMap.toSpanSingleton_apply, hconst x x₀]
   · obtain ⟨x, rfl⟩ := orbQ_surjective σ₃ y
     have := hpt x
-    simp only [LinearMap.toSpanSingleton_apply, Prod.smul_snd, Pi.smul_apply, smul_eq_mul,
-      mul_neg, mul_one]
+    simp only [LinearMap.toSpanSingleton_apply, Prod.smul_snd, Pi.smul_apply, mul_neg, mul_one]
     have hc : a (orbQ σ₂ x₀) = a (orbQ σ₂ x) := hconst x₀ x
     rw [hc]; linear_combination (-1 : K) * this
 
@@ -335,7 +340,7 @@ theorem ST_inv_mul_ST_inv : (S * T : SL(2, ℤ))⁻¹ * (S * T)⁻¹ = S * T * (
       = (S * T) * ((S * T) * (S * T) * (S * T))⁻¹ := by group
     _ = S * T * (-1) := by rw [ST_cube]; simp
 
-theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by simp [Gamma0_mem]
+theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by simp
 
 variable (Γ : Subgroup SL(2, ℤ))
 

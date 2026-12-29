@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsCyclotomicExtension_Rat_surjective_algebraMap_int_residueField_of_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsCyclotomicExtension_Rat_surjective_algebraMap_int_residueField_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Rat_frobenius_comp_algebraMap_eq
 
 set_option autoImplicit false

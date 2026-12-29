@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.MellinInversion
-import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.MellinInversion
+public import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_sheet_eq_archFactor
 
 set_option autoImplicit false
@@ -342,14 +347,14 @@ theorem main (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (W : ℝ → ℂ)
     intro y
     simp only [add_re, ofReal_re, mul_re, ofReal_im, I_re, I_im, mul_zero, mul_one,
       sub_zero, add_zero]
-    exact ⟨by simpa using hσ₀, by linarith, by linarith⟩
+    exact ⟨hσ₀, by linarith, by linarith⟩
 
   have hFG : ∀ y : ℝ, mellin F ((σ : ℂ) + (y : ℂ) * I) = mellin (G p q) ((σ : ℂ) + (y : ℂ) * I) := by
     intro y
     obtain ⟨h0, h1, h2⟩ := hline y
     rw [(hs₀ _ h0).2, hp, hq, mellin_G u₁ u₂ a₁ a₂ b _ h1 h2]
 
-  have hσre : s₀ < ((σ : ℂ)).re := by simpa using hσ₀
+  have hσre : s₀ < ((σ : ℂ)).re := hσ₀
   have hFconv : MellinConvergent F σ := (hs₀ (σ : ℂ) hσre).1
   have hFvert : VerticalIntegrable (mellin F) σ := by
     have hI := verticalIntegrable_archFactor u₁ u₂ a₁ a₂ b σ hσp hσq

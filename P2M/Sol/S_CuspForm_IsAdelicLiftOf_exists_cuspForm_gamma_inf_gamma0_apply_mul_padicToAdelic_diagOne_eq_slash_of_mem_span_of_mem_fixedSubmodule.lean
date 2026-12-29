@@ -1,16 +1,17 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_cuspForm_gamma_inf_gamma0_apply_mul_padicToAdelic_diagOne_eq_slash_of_mem_span_of_mem_fixedSubmodule
 
 set_option autoImplicit false
@@ -331,7 +332,7 @@ theorem ratArchGL2_globalPoints_mapGL (γ : SL(2, ℤ)) :
       Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   rw [ratArchGL2_def, archComponent_glArch_globalPoints_mapGL]
   ext i j
-  simp [Matrix.GeneralLinearGroup.map_apply, Matrix.SpecialLinearGroup.mapGL]
+  simp [Matrix.GeneralLinearGroup.map_apply]
 
 theorem coe_GL_eq_mapGL (γ : SL(2, ℤ)) : ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) = Matrix.SpecialLinearGroup.mapGL ℝ γ := rfl
 
@@ -708,7 +709,7 @@ theorem toGL_smul_I (τ : ℍ) : toGL τ.re τ.im τ.im_pos • UpperHalfPlane.I
   rw [coe_smul_of_det_pos (by rw [toGL_det]; exact τ.im_pos)]
   simp only [num, denom, toGL_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', UpperHalfPlane.coe_I,
-    Complex.ofReal_zero, zero_mul, Complex.ofReal_one, zero_add, div_one]
+    Complex.ofReal_zero, Complex.ofReal_one, zero_add, div_one]
   apply Complex.ext <;> simp
 
 theorem slash_toGL_apply_I {k : ℤ} (F : ℍ → ℂ) (τ : ℍ) :

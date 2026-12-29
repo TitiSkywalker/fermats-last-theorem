@@ -1,24 +1,29 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
-import Mathlib.AlgebraicGeometry.Morphisms.Affine
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.RingHom.Flat
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Algebra.Category.Ring.Constructions
-import Mathlib.RingTheory.IsTensorProduct
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.RingTheory.LocalProperties.Basic
-import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import Theorems.Thm_Module_Flat_mem_nonZeroDivisors_and_flat_quotient_span_of_forall_isAlgClosed
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Mathlib.AlgebraicGeometry.Morphisms.Affine
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.RingHom.Flat
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.Algebra.Category.Ring.Constructions
+public import Mathlib.RingTheory.IsTensorProduct
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
+public import Theorems.Thm_Module_Flat_mem_nonZeroDivisors_and_flat_quotient_span_of_forall_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isInvertible_zeroSchemeIdeal_and_flat
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem ker_algebraMap_eq_map_ker
   have h1 : algebraMap B P = e.toRingEquiv.toRingHom.comp
       (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := C)).toRingHom := by
     ext b
-    simp [e]
+    simp
   rw [h1, RingHom.ker_comp_of_injective _ e.toRingEquiv.injective]
 
   let g : R →ₐ[R] C := Algebra.ofId R C
@@ -52,7 +57,7 @@ theorem ker_algebraMap_eq_map_ker
       (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom.comp
         (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := R)).toRingHom := by
     ext b
-    simp [g]
+    simp
   have h3 : RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R B) g).toRingHom =
       (RingHom.ker (algebraMap R C)).map
         (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := R)).toRingHom := by
@@ -133,12 +138,12 @@ theorem ideal_comap_of_le (I : X.IdealSheafData) (f : Y ⟶ X) (U : X.affineOpen
   rw [← comap_comp, Scheme.Hom.resLE_comp_ι, comap_comp,
     ideal_comap_of_isOpenImmersion (I.comap f) (V : Y.Opens).ι,
     ideal_comap_of_isOpenImmersion I (U : X.Opens).ι] at h
-  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv, Scheme.Hom.appTop,
+  simp only [Scheme.Opens.ι_appIso, Scheme.Hom.appTop,
     Scheme.Hom.resLE_app_top] at h
   convert h using 2
   all_goals first | rfl | (erw [Ideal.comap_id]) | skip
   congr 1
-  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, eqToHom_op, Scheme.Hom.appLE_map,
+  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, Scheme.Hom.appLE_map,
     Scheme.Hom.map_appLE]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
@@ -206,7 +211,7 @@ theorem mem_nonZeroDivisors_of_ideal_eq_span {Y : Scheme.{u}} {J : Y.IdealSheafD
       rw [RingHom.algebraMap_toAlgebra, ← map_mul, hz, map_zero]
     obtain ⟨⟨_, n, rfl⟩, hn⟩ := (IsLocalization.map_eq_zero_iff (.powers (hh y)) _ _).mp h0
     exact ⟨n, by simpa [smul_eq_mul] using hn⟩
-  simpa using hz0
+  exact hz0
 
 theorem isInvertible_of_forall_exists {X : Scheme.{u}} (I : X.IdealSheafData)
     (h : ∀ x : X, ∃ (U : X.affineOpens) (g : Γ(X, U)),

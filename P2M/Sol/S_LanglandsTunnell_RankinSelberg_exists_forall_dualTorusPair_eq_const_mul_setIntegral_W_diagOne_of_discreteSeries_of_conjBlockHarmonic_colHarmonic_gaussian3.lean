@@ -1,28 +1,31 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
 
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_const_mul_setIntegral_scaledShape_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_setIntegral_dualTorusPair_scaling
-import Theorems.Thm_LanglandsTunnell_setIntegral_cpow_mul_exp_mul_eq_GammaReal_mul_setIntegral_of_integrable
-import Theorems.Thm_LanglandsTunnell_setIntegral_dualFibres_eq_oneSided_torusPair
-import Theorems.Thm_LanglandsTunnell_integrable_dualFibres_of_integrable_oneSided
-import Theorems.Thm_LanglandsTunnell_integrable_cpow_mul_exp_mul_of_integrable_abs_cpow_mul
-import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
-import Theorems.Thm_LanglandsTunnell_setIntegral_oneSided_torusPair_flatBracket_eq_const_mul_laplaceMellin_and_mirror_eq_zero
-import P2M.Util
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_const_mul_setIntegral_scaledShape_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_setIntegral_dualTorusPair_scaling
+public import Theorems.Thm_LanglandsTunnell_setIntegral_cpow_mul_exp_mul_eq_GammaReal_mul_setIntegral_of_integrable
+public import Theorems.Thm_LanglandsTunnell_setIntegral_dualFibres_eq_oneSided_torusPair
+public import Theorems.Thm_LanglandsTunnell_integrable_dualFibres_of_integrable_oneSided
+public import Theorems.Thm_LanglandsTunnell_integrable_cpow_mul_exp_mul_of_integrable_abs_cpow_mul
+public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
+public import Theorems.Thm_LanglandsTunnell_setIntegral_oneSided_torusPair_flatBracket_eq_const_mul_laplaceMellin_and_mirror_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_dualTorusPair_eq_const_mul_setIntegral_W_diagOne_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3
 
 set_option autoImplicit false
@@ -53,7 +56,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -89,7 +92,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 end K8G
@@ -111,7 +114,7 @@ lemma norm_bracket_pow_le (m : ℕ) (x z : ℝ) :
   rw [norm_pow]
   apply pow_le_pow_left₀ (norm_nonneg _)
   calc ‖((x : ℝ) : ℂ) + Complex.I * (z : ℂ)‖ ≤ ‖((x : ℝ) : ℂ)‖ + ‖Complex.I * (z : ℂ)‖ := norm_add_le _ _
-    _ = |x| + |z| := by simp [Complex.norm_real, Real.norm_eq_abs]
+    _ = |x| + |z| := by simp [Real.norm_eq_abs]
 
 lemma bracketMinus_bound (m : ℕ) (p q r z : ℝ) :
     ‖(((p - q + r : ℝ) : ℂ) + Complex.I * (z : ℂ)) ^ m‖

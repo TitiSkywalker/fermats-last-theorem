@@ -1,27 +1,33 @@
-import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.RingTheory.Spectrum.Prime.Defs
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Support
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.LocalProperties.Projective
-import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Mathlib.RingTheory.Spectrum.Prime.Defs
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.Support
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.LocalProperties.Projective
+public import Mathlib.RingTheory.LocalProperties.Reduced
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.Nilpotent.Lemmas
+public import Mathlib.RingTheory.Noetherian.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_projective_of_isReduced_of_finrank_fiber_const
 
 set_option autoImplicit false
@@ -186,7 +192,7 @@ theorem free_localizedModule_of_isReduced [IsReduced R] [Module.Finite R M] {e :
     refine IsLocalRing.span_eq_top_of_tmul_eq_basis (R := Rp) bv (b.map E.symm) ?_
     intro i
     rw [Module.Basis.map_apply, LinearEquiv.eq_symm_apply, hb i]
-    simp only [E, bv, f, LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.congr_tmul,
+    simp only [E, f, LinearEquiv.trans_apply, TensorProduct.AlgebraTensorModule.congr_tmul,
       LinearEquiv.refl_apply]
     have hsymm : ebc.symm (LocalizedModule.mkLinearMap S M (m i)) = (1 : Rp) ⊗ₜ[R] m i := by
       rw [LinearEquiv.symm_apply_eq, IsBaseChange.equiv_tmul, one_smul]
@@ -203,7 +209,7 @@ theorem free_localizedModule_of_isReduced [IsReduced R] [Module.Finite R M] {e :
         rw [hr j, smul_assoc]
       rw [hc, smul_zero] at this
       rw [map_sum]
-      simpa only [bv, map_smul, algebraMap_smul] using this
+      simpa only [map_smul, algebraMap_smul] using this
     obtain ⟨t, ht⟩ := (IsLocalizedModule.eq_zero_iff S f).mp hrel
     have hx : Fintype.linearCombination R m (fun j => (t : R) * r j) = 0 := by
       rw [Fintype.linearCombination_apply]

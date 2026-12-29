@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kC_apply
 
 set_option autoImplicit false
@@ -50,9 +56,9 @@ theorem botNormSqC_pos (hg : g.det ≠ 0) : 0 < botNormSqC g := by
   · exact h
   · exfalso
     have hc : Complex.normSq (g 1 0) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     have hd : Complex.normSq (g 1 1) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     apply hg
     rw [Matrix.det_fin_two, Complex.normSq_eq_zero.1 hc, Complex.normSq_eq_zero.1 hd,
       mul_zero, mul_zero, sub_zero]
@@ -82,9 +88,9 @@ theorem radC_pos (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
   · exact h
   · exfalso
     have hP : Complex.normSq (botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hQ : Complex.normSq (botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [botP] at hP0
@@ -108,8 +114,7 @@ theorem kC_mul_conjTranspose (hg : g.det ≠ 0) (z : ℂ) :
   rw [kC, Matrix.one_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg,
-      Complex.conj_ofReal] <;>
+    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg] <;>
     (try field_simp) <;>
     first
     | linear_combination key
@@ -127,8 +132,7 @@ theorem conjTranspose_mul_kC (hg : g.det ≠ 0) (z : ℂ) :
   rw [kC, Matrix.one_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg,
-      Complex.conj_ofReal] <;>
+    simp [Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two, map_div₀, map_neg] <;>
     (try field_simp) <;>
     first
     | linear_combination key
@@ -160,7 +164,7 @@ theorem contDiff_radC (hg : g.det ≠ 0) : ContDiff ℝ ∞ (radC g) := by
     rw [← radC_sq g z]
     exact (pow_pos (radC_pos hg z) 2).ne'
   have h := (Real.contDiffAt_sqrt hpos).comp z hinner.contDiffAt
-  simp [radC, Function.comp_def] at h
+  simp [Function.comp_def] at h
   exact h
 
 theorem contDiff_kC_apply (hg : g.det ≠ 0) (i j : Fin 2) :
@@ -182,9 +186,9 @@ theorem contDiff_kC_apply (hg : g.det ≠ 0) (i j : Fin 2) :
     intro w r
     rw [Complex.ofReal_inv, div_eq_mul_inv]
   fin_cases i <;> fin_cases j <;>
-    simp only [kC, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [kC, Matrix.cons_val', Matrix.cons_val_one, Matrix.head_cons,
       Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const] <;>
-    simp only [hdiv, neg_div]
+    simp only [hdiv]
   · exact hQc.mul hradInvC
   · first
     | exact (hPc.mul hradInvC).neg
@@ -229,7 +233,7 @@ theorem iteratedDerivWithin_rpow_const {c : ℝ} (hc : 0 < c) (r : ℝ) (k : ℕ
   induction k with
   | zero =>
     intro v hv
-    simp [iteratedDerivWithin_zero]
+    simp
   | succ k ih =>
     intro v hv
     have hvpos : 0 < v := hc.trans hv
@@ -305,13 +309,13 @@ theorem hasFDerivAt_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (w : ℂ) :
     have h1 : HasFDerivAt (fun v : ℂ => v.re - (centerC g).re)
         (Complex.reCLM : ℂ →L[ℝ] ℝ) w :=
       (Complex.reCLM.hasFDerivAt).sub_const _
-    simpa [pow_one, mul_comm, mul_assoc, smul_smul] using h1.pow 2
+    simpa [pow_one, mul_assoc, smul_smul] using h1.pow 2
   have him : HasFDerivAt (fun v : ℂ => (v.im - (centerC g).im) ^ 2)
       ((2 * (w.im - (centerC g).im)) • (Complex.imCLM : ℂ →L[ℝ] ℝ)) w := by
     have h1 : HasFDerivAt (fun v : ℂ => v.im - (centerC g).im)
         (Complex.imCLM : ℂ →L[ℝ] ℝ) w :=
       (Complex.imCLM.hasFDerivAt).sub_const _
-    simpa [pow_one, mul_comm, mul_assoc, smul_smul] using h1.pow 2
+    simpa [pow_one, mul_assoc, smul_smul] using h1.pow 2
   have hsum := ((hre.add him).const_mul (botNormSqC g)).add_const
     (Complex.normSq g.det / botNormSqC g)
   have huq : HasFDerivAt (uQuad g)
@@ -323,7 +327,7 @@ theorem hasFDerivAt_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (w : ℂ) :
     simp only [Pi.add_apply]
   convert huq using 1
   ext v
-  simp [ContinuousLinearMap.smul_apply, Complex.reCLM_apply, Complex.imCLM_apply,
+  simp [Complex.reCLM_apply, Complex.imCLM_apply,
     Complex.sub_re, Complex.sub_im]
   ring
 
@@ -369,7 +373,7 @@ theorem fderiv_uQuad (g : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ) :
     fderiv ℝ (uQuad g) z = lamQuad g (z - centerC g) := by
   rw [(hasFDerivAt_uQuad g z).fderiv]
   ext w
-  simp [ContinuousLinearMap.smul_apply, Complex.reCLM_apply, Complex.imCLM_apply,
+  simp [Complex.reCLM_apply, Complex.imCLM_apply,
     Complex.sub_re, Complex.sub_im]
   ring
 
@@ -720,10 +724,10 @@ theorem exists_bound_iteratedFDeriv_inv_radC_smul_affine (hg : g.det ≠ 0)
               mul_le_mul_of_nonneg_right
                 (div_le_self hC1.le (one_le_pow₀ hW1)) (norm_nonneg _)
           _ ≤ (‖c₀‖ + ‖L‖ * ‖centerC g‖ + ‖L‖) * C0 + ‖L‖ * C1 := by
-              nlinarith
+              linarith
     · obtain ⟨k, hk⟩ : ∃ k, n - i = k + 2 := ⟨n - i - 2, by omega⟩
       rw [hk, hq2 k, mul_zero]
-      nlinarith
+      linarith
   calc ∑ i ∈ Finset.range (n + 1), (n.choose i : ℝ)
         * ‖iteratedFDeriv ℝ i (fun w => (radC g w)⁻¹) z‖
         * ‖iteratedFDeriv ℝ (n - i) (fun w : ℂ => c₀ + L w) z‖
@@ -786,7 +790,7 @@ theorem exists_bound_iteratedFDeriv_kC (hg : g.det ≠ 0) :
       funext w
       show botQ g w / ((radC g w : ℝ) : ℂ) = _
       simp only [botQ, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply,
-        smul_eq_mul, Complex.real_smul, Complex.ofReal_inv, div_eq_mul_inv]
+        smul_eq_mul, Complex.real_smul, Complex.ofReal_inv]
       ring
     rw [heq]
     exact (hb11 z).trans (by linarith)

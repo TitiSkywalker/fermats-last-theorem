@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_valuation_le_one_of_equation
 
 set_option autoImplicit false

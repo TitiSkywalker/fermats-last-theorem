@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RROpens_exists_forall_hasValue_forall_ord_nonneg
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -163,7 +168,7 @@ private theorem ell_aux [IsAlgClosed K] [IsCurveOver K F] {Kc : Divisor K F} {g 
   have hdegA : Divisor.degree (∑ a ∈ A, Finsupp.single a (1 : ℤ) : Divisor K F) = (A.card : ℤ) := by
     rw [map_sum]
     simp only [Divisor.degree_single, IsCurveOver.deg_eq_one_of_isAlgClosed, Nat.cast_one, mul_one,
-      Finset.sum_const, nsmul_eq_mul, mul_one]
+      Finset.sum_const, nsmul_eq_mul]
   have hdegD : Divisor.degree D = (n : ℤ) - A.card := by
     rw [hD, map_sub, map_zsmul, Divisor.degree_single, IsCurveOver.deg_eq_one_of_isAlgClosed P₀,
       hdegA]
@@ -226,7 +231,7 @@ private theorem exists_section_aux [IsAlgClosed K] [IsCurveOver K F] {Kc : Divis
     have hge : 0 ≤ e.ord u := by
       have h := hord₁ e
       rw [hD₁w, if_neg hP₀e, if_neg (Finset.notMem_erase e E)] at h
-      simpa using h
+      exact h
     by_contra hne0
     apply hu₂
     rw [mem_lSpace_iff_ord]
@@ -295,7 +300,7 @@ theorem exists_forall_hasValue_forall_ord_nonneg_impl [IsAlgClosed K] [IsCurveOv
     have hval : e₀.HasValue (∑ e ∈ E, algebraMap K F (c e) * u e) (c e₀) := by
       have := e₀.hasValue_sum' E (fun e => algebraMap K F (c e) * u e)
         (fun e => if e = e₀ then c e₀ else 0) ?_
-      · simpa [Finset.sum_ite_eq', he₀] using this
+      · simpa [he₀] using this
       · intro e he
         by_cases hee : e = e₀
         · subst hee
@@ -307,7 +312,7 @@ theorem exists_forall_hasValue_forall_ord_nonneg_impl [IsAlgClosed K] [IsCurveOv
   · intro e₀ he₀
     have := e₀.hasValue_sum' E (fun e => algebraMap K F (c e) * u e)
       (fun e => if e = e₀ then c e₀ else 0) ?_
-    · simpa [Finset.sum_ite_eq', he₀] using this
+    · simpa [he₀] using this
     · intro e he
       by_cases hee : e = e₀
       · subst hee

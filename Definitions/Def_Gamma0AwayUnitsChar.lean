@@ -1,7 +1,13 @@
-import Definitions.Def_Gamma0Away
-import Definitions.Def_Gamma0UnitsChar
-import Definitions.Def_IharaAmalgamMap
-import Mathlib.Data.ZMod.Basic
+module
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_Gamma0UnitsChar
+public import Definitions.Def_IharaAmalgamMap
+public import Mathlib.Data.ZMod.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace Ihara
 

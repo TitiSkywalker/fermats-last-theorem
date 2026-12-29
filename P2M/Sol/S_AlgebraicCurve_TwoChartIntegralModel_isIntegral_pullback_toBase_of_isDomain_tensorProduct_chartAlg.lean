@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isIntegral_pullback_toBase_of_isDomain_tensorProduct_chartAlg
 
 set_option autoImplicit false
@@ -113,11 +119,11 @@ theorem solution
       haveI := hcomp b
       have := (IrreducibleSpace.isIrreducible_univ ↥((coverY R F j k).X b)).image
         ⇑((coverY R F j k).f b) ((coverY R F j k).f b).continuous.continuousOn
-      simpa [U, Set.image_univ] using this
+      simpa [Set.image_univ] using this
     have hopen : ∀ b, IsOpen (U b) := fun b => IsOpenImmersion.isOpen_range _
     have hcov : U true ∪ U false = Set.univ := by
       ext y
-      simp only [Set.mem_union, Set.mem_univ, iff_true]
+      simp only [Set.mem_univ, iff_true]
       obtain ⟨b, z, hz⟩ := (coverY R F j k).exists_eq y
       rcases b with (_ | _)
       · exact Or.inr ⟨z, hz⟩

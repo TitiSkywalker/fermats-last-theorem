@@ -1,10 +1,16 @@
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -46,13 +52,13 @@ lemma slash_scalarGL (k : ℤ) (hq : 0 < q) (f : ℍ → ℂ) :
     rw [UpperHalfPlane.σ, if_pos (det_scalarGL_pos hq)]; rfl
 
   have hdenom : denom (scalarGL hq) ↑τ = (q : ℝ) := by
-    simp only [UpperHalfPlane.denom, scalarGL_coe]
+    simp only [UpperHalfPlane.denom]
     simp
 
   have hsmul : scalarGL hq • τ = τ := by
     apply UpperHalfPlane.ext
     rw [coe_smul_of_det_pos (det_scalarGL_pos hq)]
-    simp only [num, denom, scalarGL_coe]
+    simp only [num, denom]
     have hqC' : ((q : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
     simp
     field_simp
@@ -152,14 +158,14 @@ private lemma heckeDiagMatrix_coe_eq (hq : q ≠ 0) :
       = (!![(q : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) := by
   rw [val_heckeDiagMatrix hq]
   refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private lemma heckeMatrix_coe_eq (hq : q ≠ 0) (j : ℕ) :
     ((heckeMatrix q j : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = (!![1, (j : ℤ); 0, (q : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) := by
   rw [val_heckeMatrix hq]
   refine Matrix.ext fun i j' => ?_
-  fin_cases i <;> fin_cases j' <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j' <;> simp
 
 private lemma scalarGL_coe_eq (hq : 0 < q) :
     ((scalarGL hq : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
@@ -273,7 +279,7 @@ theorem traceLin_of_coe_eq_slash_heckeDiagMatrix_impl {f : CuspForm (Gamma0 W.R)
     {g : CuspForm (Gamma0 M) 2} (hg : ⇑g = (⇑f) ∣[(2 : ℤ)] heckeDiagMatrix q) :
     traceLin W hq g = heckeTLin (2 : ℤ) hq (W.not_dvd_R_impl hq.one_lt) f := by
   refine DFunLike.coe_injective ?_
-  simp only [coe_traceLin_apply, hg, coe_heckeTLin_apply]
+  simp only [coe_traceLin_apply, hg]
   exact traceSlashClosed_slash_heckeDiagMatrix_of_lowerLevel W
     (SlashInvariantFormClass.slash_action_eq f)
 

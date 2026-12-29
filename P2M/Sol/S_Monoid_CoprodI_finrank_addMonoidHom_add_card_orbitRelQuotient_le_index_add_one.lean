@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_SimpleGraph_exists_walkConnected_transversal_of_preconnected
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one
 
 set_option autoImplicit false

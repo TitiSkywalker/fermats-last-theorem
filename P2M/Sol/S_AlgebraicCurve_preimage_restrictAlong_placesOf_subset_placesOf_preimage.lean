@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_preimage_restrictAlong_placesOf_subset_placesOf_preimage
 
 set_option autoImplicit false

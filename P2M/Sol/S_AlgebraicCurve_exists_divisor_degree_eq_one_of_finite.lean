@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicCurve_card_effectiveDivisors_mul_eq_sum
-import Theorems.Thm_AlgebraicCurve_exists_constantFieldExtension_of_finite
-import Theorems.Thm_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Pic0_finite_of_finite
-import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
-import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_card_effectiveDivisors_mul_eq_sum
+public import Theorems.Thm_AlgebraicCurve_exists_constantFieldExtension_of_finite
+public import Theorems.Thm_AlgebraicCurve_card_places_deg_one_eq_sum_divisors_of_constantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Pic0_finite_of_finite
+public import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
+public import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
+public import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_divisor_degree_eq_one_of_finite
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Pic.baseChange_mk AlgebraicCurve.Place.forgetConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_symm_apply AlgebraicCurve.Place.ord_forgetConstants AlgebraicCurve.Place.extendConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_apply_toValuationSubring AlgebraicCurve.Place.mem_fiberConstants AlgebraicCurve.Place.restrictConstants_toValuationSubring AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -407,8 +409,7 @@ theorem rat_lemma (w : ℕ → ℚ) (p N₀ : ℕ) (hp : 0 < p) (hN₀ : p ∣ N
       (PowerSeries.X ^ N₀ * PowerSeries.C α * (1 - PowerSeries.X ^ p)) * hR -
         (PowerSeries.X ^ N₀ * PowerSeries.C β *
           (1 - PowerSeries.C R * PowerSeries.X ^ p)) * h1
-  · simp [Qpoly, Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_sub,
-      Polynomial.eval_pow]
+  · simp [Qpoly, Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_pow]
     ring
 
 noncomputable def Eu (f : ℚ⟦X⟧) : ℚ⟦X⟧ := PowerSeries.X * (d⁄dX ℚ) f
@@ -423,7 +424,7 @@ theorem coeff_Eu (f : ℚ⟦X⟧) (n : ℕ) :
 
 theorem Eu_pow (f : ℚ⟦X⟧) (d : ℕ) :
     Eu (f ^ d) = (d : ℚ⟦X⟧) * f ^ (d - 1) * Eu f := by
-  simp only [Eu, Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul]
+  simp only [Eu, Derivation.leibniz_pow, nsmul_eq_mul]
   ring
 
 theorem Eu_sub (f g : ℚ⟦X⟧) : Eu (f - g) = Eu f - Eu g := by
@@ -439,7 +440,7 @@ theorem eq_zero_of_Eu_eq (𝒩 U : ℚ⟦X⟧) (h𝒩 : PowerSeries.coeff 0 𝒩
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · simpa using h0
+    · exact h0
     · have h := congrArg (PowerSeries.coeff n) hU
       rw [coeff_Eu, PowerSeries.coeff_mul] at h
       have hsum : ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n,
@@ -625,7 +626,7 @@ theorem core (d : ℕ) (hd : 0 < d) (A A' N : ℕ → ℚ)
   have h3 := mul_left_cancel₀ one_sub_X_ne_zero h2
   have h4 := congrArg (Polynomial.eval 1) h3
   simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_one,
-    Polynomial.eval_X, Polynomial.eval_C, eval_one_geo, hev₁, hev₂, one_pow, mul_one, sub_self,
+    Polynomial.eval_X, Polynomial.eval_C, eval_one_geo, hev₁, one_pow, mul_one, sub_self,
     zero_pow (show d - 1 ≠ 0 by omega), zero_mul] at h4
   have hL : ((d * p₂ : ℕ) : ℚ) * (1 - R₂) * (β₁ * (R₁ - 1)) ^ d ≠ 0 := by
     apply mul_ne_zero (mul_ne_zero ?_ ?_) ?_
@@ -648,7 +649,7 @@ theorem eq_zero_of_nonneg_of_degree_eq_zero [IsCurveOver K E] (D : Divisor K E) 
     (hdeg : Divisor.degree D = 0) : D = 0 := by
   classical
   have hsum : Divisor.degree D = ∑ v ∈ D.support, D v * (v.deg : ℤ) := by
-    simp [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
+    simp [Divisor.degree, Finsupp.sum]
   rw [hsum] at hdeg
   have hnn : ∀ v ∈ D.support, 0 ≤ D v * (v.deg : ℤ) := fun v _ =>
     mul_nonneg (Finsupp.le_def.mp h0 v) (by positivity)
@@ -901,4 +902,4 @@ theorem solution
       (fun n => by simpa only [hNN] using rec_effCount (K := k') (E := F') n)
       hd hN₁ hz₁ ht₁ hβ₁ hR₁ hd' hN₂ hz₂ ht₂ hR₂
   subst h1
-  exact ⟨D₀, by simpa using hD₀⟩
+  exact ⟨D₀, hD₀⟩

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem conv_apply (x y : H →ₐ[k] k) (h : H) :
   | zero => simp only [map_zero]
   | tmul a b =>
     simp only [Algebra.TensorProduct.lift_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply,
-      AlgHom.toLinearMap_apply, WithConv.ofConv_toConv]
+      AlgHom.toLinearMap_apply]
   | add a b ha hb => simp only [map_add, ha, hb]
 
 theorem comp_T (x g : H →ₐ[k] k) (h : H) :
@@ -120,7 +126,7 @@ theorem threefold (a b : H →ₐ[k] k) (w : (H ⊗[k] H) ⊗[k] H) :
     | zero => simp only [TensorProduct.zero_tmul, map_zero]
     | tmul u v =>
       simp only [TensorProduct.assoc_tmul, LinearMap.rTensor_tmul, TensorProduct.lid_tmul,
-        AlgHom.toLinearMap_apply, map_smul, LinearMap.comp_apply, TensorProduct.map_tmul,
+        map_smul, LinearMap.comp_apply, TensorProduct.map_tmul,
         LinearMap.mul'_apply, smul_smul, mul_comm (b u) (a v)]
     | add z₁ z₂ h₁ h₂ => simp only [TensorProduct.add_tmul, map_add, h₁, h₂]
   | add w₁ w₂ h₁ h₂ => simp only [map_add, h₁, h₂]
@@ -170,7 +176,7 @@ theorem T_mem (K : Subalgebra k H)
     induction hz using Submodule.span_induction with
     | mem t ht =>
       obtain ⟨a, ha, b, hb, rfl⟩ := ht
-      simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul, AlgHom.toLinearMap_apply]
+      simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul]
       exact K.smul_mem hb _
     | zero => simp only [map_zero]; exact K.zero_mem
     | add a b _ _ ha hb => simp only [map_add]; exact K.add_mem ha hb

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_legendreCurve_of_isUnit_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_legendreCurve_of_isUnit_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isGalois_goodModel_inertia_faithful_of_two_ne_zero
 
 set_option autoImplicit false
@@ -429,30 +434,30 @@ theorem model_and_faithful (A : ValuationSubring M) (h2A : IsUnit (2 : A))
       have ha₃ : σ (E.baseChange M).a₃ = (E.baseChange M).a₃ := σ.commutes E.a₃
       apply VariableChange.ext
       · apply Units.ext
-        simp only [VariableChange.map, VariableChange.mul_def, Units.coe_map, Units.val_mul, hε]
+        simp only [VariableChange.mul_def, Units.coe_map, Units.val_mul, hε]
         show σ (κ.u : M) = σ w / w * κ.u
         rw [hκu, div_mul_cancel₀ _ hw0]
-      · simp only [VariableChange.map, VariableChange.mul_def]
+      · simp only [VariableChange.mul_def]
         show σ κ.r = 0 * (κ.u : M) ^ 2 + κ.r
         rw [hκr, hσ₁]; ring
-      · simp only [VariableChange.map, VariableChange.mul_def]
+      · simp only [VariableChange.map]
         show σ κ.s = (κ.u : M) * 0 + κ.s
         rw [hκs, map_div₀, map_neg, ha₁, map_ofNat]; ring
-      · simp only [VariableChange.map, VariableChange.mul_def]
+      · simp only [VariableChange.mul_def]
         show σ κ.t = 0 * (κ.u : M) ^ 3 + 0 * κ.s * (κ.u : M) ^ 2 + κ.t
         rw [hκt, map_div₀, map_neg, map_add, map_mul, ha₁, ha₃, hσ₁, map_ofNat]; ring
     have hgu : ((g.u : A) : M) = w / σ w := by
       have hgM' := hgM
       rw [hκσ, mul_inv_rev, ← mul_assoc, mul_inv_cancel, one_mul] at hgM'
       have hu := congrArg (fun C : VariableChange M => (C.u : M)) hgM'
-      simp only [VariableChange.map, VariableChange.inv_def, Units.coe_map, Units.val_inv_eq_inv_val,
+      simp only [VariableChange.inv_def, Units.coe_map, Units.val_inv_eq_inv_val,
         MonoidHom.coe_coe] at hu
       rw [hε, inv_div] at hu
       exact hu
 
     have hgu1 : residue A (g.u : A) = 1 := by
       have := congrArg (fun C : VariableChange (ResidueField A) => (C.u : ResidueField A)) hg1
-      simp [VariableChange.map] at this
+      simp at this
       exact this
     have hmem : (g.u : A) - 1 ∈ IsLocalRing.maximalIdeal A := by
       rw [← IsLocalRing.residue_eq_zero_iff, map_sub, hgu1, map_one, sub_self]

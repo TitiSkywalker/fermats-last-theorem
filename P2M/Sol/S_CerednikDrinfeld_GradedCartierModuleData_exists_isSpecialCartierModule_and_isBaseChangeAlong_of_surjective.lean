@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_isSpecialCartierModule_and_isBaseChangeAlong_of_surjective
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem exists_eq_verschiebung_of_coeff_zero (v : WittVector p B) (hv : v.coeff 
   have h := WittVector.eq_iterate_verschiebung (x := v) (n := 1) (fun i hi => by
     have : i = 0 := by omega
     subst this; exact hv)
-  simpa using h
+  exact h
 
 theorem coeff_zero_sub (x y : WittVector p B) : (x - y).coeff 0 = x.coeff 0 - y.coeff 0 := by
   have h := WittVector.add_coeff_zero (x - y) y
@@ -284,9 +290,9 @@ theorem isGraded_vImage {S : Submodule (WittVector p B) D.M} (hS : IsGraded S) :
   refine ⟨D.verschiebung t₁, verschiebung_mem_vImage D ht₁, D.verschiebung t₀,
     verschiebung_mem_vImage D ht₀, ?_, ?_, by rw [map_add, add_comm]⟩
   · have := D.verschiebung_mem 1 t₁ h₁
-    simpa using this
+    exact this
   · have := D.verschiebung_mem 0 t₀ h₀
-    simpa using this
+    exact this
 
 theorem isGraded_sup {S S' : Submodule (WittVector p B) D.M} (hS : IsGraded S) (hS' : IsGraded S') :
     IsGraded (S ⊔ S') := by

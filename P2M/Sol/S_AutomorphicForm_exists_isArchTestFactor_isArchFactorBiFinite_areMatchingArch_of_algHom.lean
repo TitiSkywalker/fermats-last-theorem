@@ -1,31 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
-import Theorems.Thm_AutomorphicForm_exists_isSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_isArchTestFactor_of_forall_eq_integral_snoc
-import Theorems.Thm_AutomorphicForm_exists_isArchFactorBiFinite_of_forall_eq_integral_snoc
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.TensorProduct.Pi
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_isArchTestFactor_of_forall_eq_integral_snoc
+public import Theorems.Thm_AutomorphicForm_exists_isArchFactorBiFinite_of_forall_eq_integral_snoc
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.RingTheory.TensorProduct.Pi
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_algHom
 
 set_option autoImplicit false
@@ -55,11 +51,11 @@ private noncomputable def fib {n : ℕ} (Φ : (Fin (n + 1) → G) → ℂ) (h : 
 
 omit [MeasurableInv G] in
 private theorem measurable_ofFn_prod : ∀ m : ℕ, Measurable fun c : Fin m → G => (List.ofFn c).prod
-  | 0 => by simp only [List.ofFn_zero, List.prod_nil]; exact measurable_const
+  | 0 => by simp only [List.ofFn_zero]; exact measurable_const
   | m + 1 => by
     have htail : Measurable fun c : Fin (m + 1) → G => Fin.tail c :=
       measurable_pi_iff.2 fun i => measurable_pi_apply i.succ
-    simp only [List.ofFn_succ, List.prod_cons]
+    simp only [List.ofFn_succ]
     exact (measurable_pi_apply 0).mul ((measurable_ofFn_prod m).comp htail)
 
 private theorem measurable_twc {m : ℕ} (δ : Fin (m + 1) → G) : Measurable (twc δ) := by
@@ -419,7 +415,7 @@ private noncomputable def psiL : F ⊗[K] L →ₐ[F] (Fin (n + 1) → F) :=
 private theorem psiL_tmul (a : F) (x : L) :
     psiL K L F ι σ n (a ⊗ₜ x) = fun i : Fin (n + 1) => a * ι ((σ ^ (i : ℕ)) x) := by
   funext i
-  simp [psiL, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, chiAlg_apply]
+  simp [psiL, Algebra.TensorProduct.lift_tmul, chiAlg_apply]
 
 private theorem psiL_tmul_apply (a : F) (x : L) (i : Fin (n + 1)) :
     psiL K L F ι σ n (a ⊗ₜ x) i = a * ι ((σ ^ (i : ℕ)) x) := by
@@ -914,7 +910,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -922,7 +918,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -1180,7 +1176,7 @@ private theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 private theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -1450,7 +1446,7 @@ private theorem fib_norm_ne_zero_of_continuous [SecondCountableTopology G] [Open
     have hc₀ : g c₀ ≠ 0 := norm_ne_zero_iff.2 hne
     exact hopen.measure_pos _ ⟨c₀, Function.mem_support.2 hc₀⟩
   have hcast : fib μ (fun y => (‖Φ y‖ : ℂ)) h = ((∫ c, g c ∂(Measure.pi fun _ : Fin n => μ) : ℝ) : ℂ) := by
-    simp only [fib, hg]
+    simp only [fib]
     exact integral_complex_ofReal
   rw [hcast]
   exact_mod_cast hpos.ne'
@@ -1513,7 +1509,7 @@ private theorem coe_archIdentGL (g : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) 
     ((archIdentGL K L g : GL (Fin 2) (InfiniteAdeleRing L)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L))
       = (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K)).map (archIdent K L) := by
   ext i j
-  simp [archIdentGL, Matrix.GeneralLinearGroup.map_apply]
+  simp [archIdentGL]
 
 private noncomputable def archIdentGLInv :
     GL (Fin 2) (InfiniteAdeleRing L) →* GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K) :=
@@ -1737,7 +1733,7 @@ private theorem exists_forall_algHom_pi_eq_algebraMap_apply {F B : Type*} [Field
     rw [← map_sum]
     have h1 : (∑ j : Fin m, Pi.single j (1 : F) : Fin m → F) = 1 := by
       funext i
-      simp [Finset.sum_apply, Pi.single_apply]
+      simp [Pi.single_apply]
     rw [h1, map_one]
   have hex : ∃ j : Fin m, φ (Pi.single j (1 : F)) = 1 := by
     by_contra hno
@@ -1755,13 +1751,13 @@ private theorem exists_forall_algHom_pi_eq_algebraMap_apply {F B : Type*} [Field
         funext k
         by_cases hki : k = i
         · subst hki; simp [hij]
-        · simp [Pi.single_apply, hki]
+        · simp [hki]
       rw [this, map_zero]
     rwa [hj, mul_one] at h0
 
   have hx : x = ∑ i : Fin m, x i • (Pi.single i (1 : F) : Fin m → F) := by
     funext k
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   conv_lhs => rw [hx]
   rw [map_sum, Finset.sum_eq_single j]
   · rw [map_smul, hj, Algebra.smul_def, mul_one]
@@ -2273,7 +2269,7 @@ private theorem mul_pullback_mem_iSup_typeSubmodule {ι : H →* G} {ι' : H' �
 private theorem dual_comp (ρ : Representation ℂ H W) (e : H' →* H) :
     Representation.dual (ρ.comp e) = (Representation.dual ρ).comp e := by
   ext k φ v
-  simp [Representation.dual, map_inv]
+  simp [map_inv]
 
 end LeftTranslate
 
@@ -2550,8 +2546,7 @@ private theorem sigmaCompact_archGL : SigmaCompactSpace (GL (Fin 2) (InfiniteAde
   exact OrbitalCarriers.sigmaCompactSpace_gl (InfiniteAdeleRing K)
 
 private theorem _root_.SplitMatching.isHaarMeasure_archHaarK :
-    @Measure.IsHaarMeasure _ _ _ (glBorelOf (InfiniteAdeleRing K)) (archHaarK K) := by
-  exact OrbitalCarriers.isHaarMeasure_archHaarK K
+    @Measure.IsHaarMeasure _ _ _ (glBorelOf (InfiniteAdeleRing K)) (archHaarK K) := OrbitalCarriers.isHaarMeasure_archHaarK K
 
 p2m_export "SplitMatching" "isHaarMeasure_archHaarK"
 private theorem borelSpace_pi (m : ℕ) :
@@ -2977,7 +2972,7 @@ private theorem exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_
         y⁻¹ * normString K L (InfiniteAdeleRing K) σ δ * y := hy
     have hγ' : γ = (M.Θ y 0)⁻¹ * nrm (M.Θ δ) * M.Θ y 0 := by
       have h1 := congrArg (fun g => M.Θ g 0) hy'
-      simp only [M.Θ_toTensorGL, map_mul, map_inv, Pi.mul_apply, Pi.inv_apply, M.Θ_normString,
+      simp only [M.Θ_toTensorGL, map_mul, map_inv, Pi.mul_apply, M.Θ_normString,
         zero_add] at h1
       exact h1
     have hTw : ∀ s, s ∈ twistedCentralizer K L (InfiniteAdeleRing K) σ δ ↔

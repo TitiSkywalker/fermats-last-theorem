@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_IharaIota
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
-import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_IharaIota
+public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+public import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_mem_coeffCoboundaries_of_forall_apply_infty_eq_zero
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem projLineAct_infty_eq_infty_iff (p : ℕ) (g : SL(2, ℤ)) :
   constructor
   · intro h
     obtain ⟨w, h1, -⟩ := Quotient.exact h
-    simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add] at h1
+    simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul] at h1
 
     have h0 : redMat p (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 0 := by
       have := congrArg (fun t => (↑w⁻¹ : ZMod p) * t) h1
@@ -54,7 +59,7 @@ theorem projLineAct_infty_eq_infty_iff (p : ℕ) (g : SL(2, ℤ)) :
     have hdet := redMat_det_coe p g
     rw [Matrix.det_fin_two, h10, mul_zero, sub_zero] at hdet
     refine ⟨Units.mkOfMulEqOne _ _ hdet, ?_, ?_⟩
-    · simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add, h10, mul_zero]
+    · simp only [ProjectiveLine.vecMulRow_fst, zero_mul, zero_add, h10, mul_zero]
     · simp only [ProjectiveLine.vecMulRow_snd, zero_mul, one_mul, zero_add, Units.val_mkOfMulEqOne, hdet]
 
 theorem projLineAct_infty_eq_infty_iff_mem (N p : ℕ) (hNp : Nat.Coprime N p) (g : Gamma0 N) :
@@ -144,10 +149,10 @@ theorem exists_gamma0_projLineAct_infty_eq (N p : ℕ) [NeZero p] (hNp : Nat.Cop
         exact this
       rw [mul_assoc, this, mul_one]
     refine ⟨1, ?_, ?_⟩
-    · simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add, Units.val_one, redMat_apply]
+    · simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add, Units.val_one]
       show (((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ZMod p) = x
       rw [show ((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = c' from rfl, hcp]
-    · simp only [ProjectiveLine.vecMulRow_snd, zero_mul, one_mul, zero_add, Units.val_one, redMat_apply]
+    · simp only [ProjectiveLine.vecMulRow_snd, zero_mul, one_mul, zero_add, Units.val_one]
       show (((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ZMod p) = y
       rw [show ((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = d' from rfl, hdp]
 
@@ -210,7 +215,7 @@ theorem mem_coeffCoboundaries_of_forall_eq_zero {z : Gamma0 N → (ProjectiveLin
     (hz0 : ∀ γ : Gamma0 (N * p), z (Ihara.ι₀ N p γ) (infty p) = 0) : z ∈ coeffCoboundaries (rho N p K) := by
   refine ⟨fun P => z (σ P) (infty p), ?_⟩
   funext g P
-  simp only [coeffCoboundaryMap_apply, Pi.sub_apply, LinearMap.sub_apply, rho_apply]
+  simp only [coeffCoboundaryMap_apply, LinearMap.sub_apply, rho_apply]
 
   have h1 : z (σ P * g) (infty p) = z (σ P) (infty p) + z g P := by
     rw [hz (σ P) g, Pi.add_apply, rho_apply, hσ]

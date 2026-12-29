@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_small_fppfCohomology_zero_of_small_sections
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_small_fppfCohomology_zero_of_small_sections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry AlgebraicGeometry.Scheme
 

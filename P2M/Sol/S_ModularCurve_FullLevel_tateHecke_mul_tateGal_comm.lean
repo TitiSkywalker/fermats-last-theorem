@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularCurve_galois_smul_genOpH_comm
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_galois_smul_genOpH_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_tateHecke_mul_tateGal_comm
 
 set_option autoImplicit false

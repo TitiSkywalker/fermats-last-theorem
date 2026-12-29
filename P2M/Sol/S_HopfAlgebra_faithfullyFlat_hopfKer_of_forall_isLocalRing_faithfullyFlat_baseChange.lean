@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
-import Theorems.Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_hopfKer_baseChange_toSubmodule_eq_range_baseChange
+public import Theorems.Thm_Module_FaithfullyFlat_of_forall_isMaximal_exists_flat_algebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_hopfKer_of_forall_isLocalRing_faithfullyFlat_baseChange
 
 set_option autoImplicit false

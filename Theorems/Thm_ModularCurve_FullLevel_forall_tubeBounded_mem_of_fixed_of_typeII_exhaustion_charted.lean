@@ -1,10 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
-import P2M.Sol.S_ModularCurve_FullLevel_forall_tubeBounded_mem_of_fixed_of_typeII_exhaustion_charted
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import P2M.Sol.S_ModularCurve_FullLevel_forall_tubeBounded_mem_of_fixed_of_typeII_exhaustion_charted
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,17 +1,17 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.Bounds
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.NumberTheory.Modular
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.Bounds
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Mathlib.NumberTheory.Modular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_isCuspidalFn_weightOneLift
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -92,7 +92,7 @@ private theorem deltaArch_scalar_mul (c h : GL (Fin 2) ℝ) (r : ℝ) (hr : 0 < 
   rw [SlashAction.slash_mul, slash_scalar c r hr hc]
   have hfun : (fun z => ((r ^ 10 : ℝ) : ℂ) * CuspForm.discriminant z)
       = ((r ^ 10 : ℝ) : ℂ) • (⇑CuspForm.discriminant) := by
-    funext z; simp [smul_eq_mul]
+    funext z; simp
   rw [hfun, ModularForm.smul_slash, σ_ofReal, Pi.smul_apply, smul_eq_mul, map_mul, Units.val_mul, hdet]
   have hr' : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   have hh : ((h.det.val : ℝ) : ℂ) ≠ 0 := by
@@ -101,7 +101,7 @@ private theorem deltaArch_scalar_mul (c h : GL (Fin 2) ℝ) (r : ℝ) (hr : 0 < 
   field_simp
 
 private theorem deltaArch_one : deltaArch 1 = CuspForm.discriminant UpperHalfPlane.I := by
-  simp [deltaArch, SlashAction.slash_one]
+  simp [deltaArch]
 
 private theorem deltaArch_one_ne_zero : deltaArch 1 ≠ 0 := by
   rw [deltaArch_one]
@@ -125,7 +125,7 @@ private theorem norm_deltaArch_le : ∃ C : ℝ, ∀ h : GL (Fin 2) ℝ, 0 < h.d
     have hd0 : ‖denom h UpperHalfPlane.I‖ ≠ 0 := norm_ne_zero_iff.mpr hd
     have hdet' : (h.det.val : ℝ) ≠ 0 := hh.ne'
     rw [show (12 : ℤ) - 1 = 11 by norm_num]
-    simp only [_root_.zpow_neg, zpow_ofNat]
+    simp only [zpow_ofNat]
     field_simp
   rw [hnorm]
   have himpos : 0 < (h • UpperHalfPlane.I).im := (h • UpperHalfPlane.I).im_pos
@@ -647,15 +647,15 @@ private theorem exists_borel_mul_mapGL (γ : GL (Fin 2) ℚ) :
   obtain ⟨g, -, hg⟩ := ModularGroup.bottom_row_surj (R := ℤ)
     (show ![r.num, -(r.den : ℤ)] ∈ {cd : Fin 2 → ℤ | IsCoprime (cd 0) (cd 1)} from hcop)
   have hg0 : (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = r.num := by
-    have := congrFun hg 0; simpa using this
+    have := congrFun hg 0; exact this
   have hg1 : (g : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = -(r.den : ℤ) := by
-    have := congrFun hg 1; simpa using this
+    have := congrFun hg 1; exact this
 
   let δ : SL(2, ℤ) := Matrix.SpecialLinearGroup.transpose g * ModularGroup.S
   have hδ00 : (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = r.num := by
-    simp [δ, Matrix.SpecialLinearGroup.coe_transpose, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two, hg0]
+    simp [δ, Matrix.SpecialLinearGroup.coe_transpose, ModularGroup.coe_S, Matrix.mul_apply, hg0]
   have hδ10 : (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = -(r.den : ℤ) := by
-    simp [δ, Matrix.SpecialLinearGroup.coe_transpose, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two, hg1]
+    simp [δ, Matrix.SpecialLinearGroup.coe_transpose, Matrix.mul_apply, Fin.sum_univ_two, hg1]
   refine ⟨γ * Matrix.SpecialLinearGroup.mapGL ℚ δ, ?_, δ⁻¹, by rw [map_inv, mul_inv_cancel_right]⟩
 
   rw [AutomorphicForm.mem_borelSubgroup_iff, Matrix.GeneralLinearGroup.coe_mul,
@@ -776,7 +776,7 @@ private theorem slash_one_scalar (c : GL (Fin 2) ℝ) (r : ℝ) (hr : 0 < r)
     rw [zero_mul, zero_add, add_zero, mul_div_cancel_left₀ _ hr']
   funext z
   rw [ModularForm.slash_apply, σ, if_pos hdetpos, hsmul z, denom, h10, h11]
-  simp only [ContinuousAlgEquiv.refl_apply, Complex.ofReal_zero, zero_mul, zero_add, sub_self,
+  simp only [ContinuousAlgEquiv.refl_apply, Complex.ofReal_zero, zero_mul, sub_self,
     zpow_zero, mul_one, _root_.zpow_neg, zpow_one, Complex.ofReal_inv]
   ring
 
@@ -796,7 +796,7 @@ private theorem weightOneArchLift_scalar_mul (c h : GL (Fin 2) ℝ) (r : ℝ) (h
   unfold weightOneArchLift
   rw [SlashAction.slash_mul, slash_one_scalar f c r hr hc]
   have hfun : (fun z => ((r⁻¹ : ℝ) : ℂ) * f z) = ((r⁻¹ : ℝ) : ℂ) • f := by
-    funext z; simp [smul_eq_mul]
+    funext z; simp
   rw [hfun, ModularForm.smul_slash, σ_ofReal, Pi.smul_apply, smul_eq_mul, map_mul, Units.val_mul,
     hdet]
   have hr' : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
@@ -805,32 +805,31 @@ private theorem weightOneArchLift_scalar_mul (c h : GL (Fin 2) ℝ) (r : ℝ) (h
   field_simp
 
 private theorem weightOneArchLift_one : weightOneArchLift f 1 = f UpperHalfPlane.I := by
-  simp [weightOneArchLift, SlashAction.slash_one]
+  simp [weightOneArchLift]
 
 private theorem weightOneArchLift_iwasawa (z : ℍ) (h : GL (Fin 2) ℝ)
     (hh : (h : Matrix (Fin 2) (Fin 2) ℝ) = !![z.im, z.re; 0, 1]) :
     weightOneArchLift f h = (z.im : ℂ) * f z := by
   have h00 : h 0 0 = z.im := by
-    have := congr_fun (congr_fun hh 0) 0; simpa using this
+    have := congr_fun (congr_fun hh 0) 0; exact this
   have h01 : h 0 1 = z.re := by
-    have := congr_fun (congr_fun hh 0) 1; simpa using this
+    have := congr_fun (congr_fun hh 0) 1; exact this
   have h10 : h 1 0 = 0 := by
-    have := congr_fun (congr_fun hh 1) 0; simpa using this
+    have := congr_fun (congr_fun hh 1) 0; exact this
   have h11 : h 1 1 = 1 := by
-    have := congr_fun (congr_fun hh 1) 1; simpa using this
+    have := congr_fun (congr_fun hh 1) 1; exact this
   have hdet : h.det.val = z.im := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, h00, h01, h10, h11]; ring
   have hdetpos : 0 < h.det.val := by rw [hdet]; exact z.im_pos
   have hsmul : h • UpperHalfPlane.I = z := by
     apply UpperHalfPlane.ext
     rw [coe_smul_of_det_pos hdetpos, num, denom, h00, h01, h10, h11]
-    simp only [UpperHalfPlane.coe_I, Complex.ofReal_zero, Complex.ofReal_one, zero_mul, zero_add,
-      div_one]
+    simp only [UpperHalfPlane.coe_I, Complex.ofReal_zero, Complex.ofReal_one, zero_mul, zero_add]
     apply Complex.ext <;> simp
   unfold weightOneArchLift
   rw [ModularForm.slash_apply, σ, if_pos hdetpos, hsmul, denom, h10, h11, hdet]
   simp only [ContinuousAlgEquiv.refl_apply, Complex.ofReal_zero, Complex.ofReal_one, zero_mul,
-    zero_add, sub_self, zpow_zero, mul_one, _root_.zpow_neg, inv_one, zpow_one]
+    zero_add, sub_self, zpow_zero, _root_.zpow_neg, inv_one, zpow_one]
   ring
 
 private theorem norm_weightOneArchLift_le (C : ℝ)
@@ -1426,8 +1425,7 @@ private theorem slash_vadd_natCast {n : ℕ} (f : ℍ → ℂ)
     (hf : ∀ ε : SL(2, ℤ), ε ∈ CongruenceSubgroup.Gamma1 n → f ∣[(1 : ℤ)] (ε : GL (Fin 2) ℝ) = f)
     (ρ : SL(2, ℤ)) (w : ℍ) :
     (f ∣[(1 : ℤ)] (ρ : GL (Fin 2) ℝ)) ((n : ℝ) +ᵥ w) = (f ∣[(1 : ℤ)] (ρ : GL (Fin 2) ℝ)) w := by
-  have hT : ModularGroup.T ^ (n : ℤ) ∈ CongruenceSubgroup.Gamma n := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (n : ℤ) (n : ℤ) dvd_rfl
+  have hT : ModularGroup.T ^ (n : ℤ) ∈ CongruenceSubgroup.Gamma n := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (n : ℤ) (n : ℤ) dvd_rfl
   have hκ : ρ * ModularGroup.T ^ (n : ℤ) * ρ⁻¹ ∈ CongruenceSubgroup.Gamma1 n :=
     gamma_le_gamma1_of_level n ((CongruenceSubgroup.Gamma_normal n).conj_mem _ hT ρ)
   have hfκ : f ∣[(1 : ℤ)] (ρ * ModularGroup.T ^ (n : ℤ) * ρ⁻¹) = f := hf _ hκ
@@ -1536,7 +1534,7 @@ private theorem glFin_unipotentGL2_mem_integral {x : 𝔸}
     simpa using sub_mem_integralFiniteAdeles zero_mem_integralFiniteAdeles hx
   have hmem : glFin (𝓞 ℚ) ℚ (unipotentGL2 x) ∈ finiteLevelOne (𝓞 ℚ) ℚ ⊤ := by
     rw [mem_finiteLevelOne_iff, hval, hinv]
-    refine ⟨⟨⟨?_, by simpa using h0⟩, by simpa using h0⟩, ⟨⟨?_, by simpa using h0⟩, by simpa using h0⟩⟩
+    refine ⟨⟨⟨?_, h0⟩, by simpa using h0⟩, ⟨⟨?_, h0⟩, by simpa using h0⟩⟩
     · intro i j
       fin_cases i <;> fin_cases j <;>
         simp [one_mem_integralFiniteAdeles, zero_mem_integralFiniteAdeles, hx]
@@ -1827,5 +1825,4 @@ theorem solution
     (C : ℝ) (hC : ∀ τ : ℍ, ‖f τ‖ ≤ C / τ.im ^ (((1 : ℤ) : ℝ) / 2))
     (hzero : ∀ δ : SL(2, ℤ), IsZeroAtImInfty (f ∣[(1 : ℤ)] (δ : GL (Fin 2) ℝ))) :
     @IsCuspidalFn _ (productionPinsCompact ℚ).nS _ _ (productionPinsCompact ℚ).ν unipotentGL2
-      (weightOneLift (Ideal.span {(n : 𝓞 ℚ)}) f) := by
-  exact P2GProbe.R8.isCuspidalFn_weightOneLift hn f hf_hol hf C hC hzero
+      (weightOneLift (Ideal.span {(n : 𝓞 ℚ)}) f) := P2GProbe.R8.isCuspidalFn_weightOneLift hn f hf_hol hf C hC hzero

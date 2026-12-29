@@ -1,12 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_TateGlobal_exists_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_mul_log
-import Theorems.Thm_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_TateGlobal_exists_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_mul_log
+public import Theorems.Thm_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measure_fundamentalDomain_centralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_mem_ellipticCell
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] ContinuousAddEquiv.preimage_mulLeft_smul ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -147,7 +150,7 @@ theorem exists_of_commute (X : Matrix (Fin 2) (Fin 2) A) (hX : Commute X (γA γ
     ext i j; fin_cases i <;> fin_cases j <;> rfl
   rw [hXe] at hc
   simp only [Matrix.cons_mul, Matrix.vecMul_cons, Matrix.smul_cons, smul_eq_mul,
-    Matrix.smul_empty, Matrix.empty_vecMul, add_zero, Matrix.empty_mul, Matrix.cons_add_cons,
+    Matrix.empty_vecMul, add_zero, Matrix.empty_mul, Matrix.cons_add_cons,
     Matrix.empty_add_empty] at hc
   have e00 := congrFun (congrFun hc 0) 0
   have e01 := congrFun (congrFun hc 0) 1
@@ -171,9 +174,9 @@ theorem exists_of_commute (X : Matrix (Fin 2) (Fin 2) A) (hX : Commute X (γA γ
   ext i j
   fin_cases i <;> fin_cases j
   · simp
-  · simpa [Matrix.one_apply] using h01
-  · simpa [Matrix.one_apply] using h10
-  · simpa [Matrix.one_apply] using h11
+  · simpa using h01
+  · simpa using h10
+  · simpa using h11
 
 theorem mem_range_ιA_iff (X : Matrix (Fin 2) (Fin 2) A) :
     X ∈ Set.range (ιA γ₀ A) ↔ Commute X (γA γ₀ A) := by
@@ -233,7 +236,7 @@ theorem ι₀_injective : Function.Injective (ι₀ γ₀) := (ι₀ γ₀).toRi
 
 omit [Fact (Irreducible γ₀.charpoly)] in
 theorem γA_self : γA γ₀ K = γ₀ := by
-  ext i j; simp [γA]
+  ext i j; simp
 
 variable (hq : γ₀ 0 1 ≠ 0)
 include hq
@@ -304,7 +307,7 @@ theorem norm_eq_det (z : A ⊗[K] E γ₀) : Algebra.norm A z = (ιA γ₀ A z).
     rw [hzr, map_add, map_smul, map_smul, (bA γ₀ A).repr_self, (bA γ₀ A).repr_self]
     simp
   rw [hr0, hr1, Matrix.trace_fin_two, Matrix.det_fin_two]
-  simp [γA]
+  simp
   ring
 
 end Norm
@@ -402,7 +405,7 @@ theorem mem_centralizer_iff (g₀ : GL (Fin 2) K) (u : (𝔸K)ˣ) (t : GL (Fin 2
     rw [Matrix.scalar_apply]
     ext i j
     rw [Matrix.mul_diagonal]
-    simp [γA, mul_comm]
+    simp [mul_comm]
   constructor
   · intro h
     have h' := congrArg (fun g : AdelicGL2 (𝓞 K) K => (g : Matrix (Fin 2) (Fin 2) (𝔸K))) h
@@ -481,7 +484,7 @@ theorem ρ_Ψ (y : 𝔸E) : ρ K γ₀ (Ψ K γ₀ y) = y := by
   congr 1
   · congr 1
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq, Matrix.one_apply_ne
-      (show (0 : Fin 2) ≠ 1 by decide), γA, Matrix.map_apply, smul_eq_mul, mul_one, mul_zero,
+      (show (0 : Fin 2) ≠ 1 by decide), γA, smul_eq_mul, mul_one, mul_zero,
       zero_add, map_mul]
     calc c₀ + c₁ * algebraMap K (𝔸K) (γ₀ 0 0) -
           c₁ * algebraMap K (𝔸K) (γ₀ 0 1) * (algebraMap K (𝔸K) (γ₀ 0 1)⁻¹ * algebraMap K (𝔸K) (γ₀ 0 0))
@@ -490,7 +493,7 @@ theorem ρ_Ψ (y : 𝔸E) : ρ K γ₀ (Ψ K γ₀ y) = y := by
       _ = c₀ := by rw [hqq]; ring
   · congr 1
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_ne
-      (show (0 : Fin 2) ≠ 1 by decide), γA, Matrix.map_apply, smul_eq_mul, mul_zero, zero_add]
+      (show (0 : Fin 2) ≠ 1 by decide), Matrix.map_apply, smul_eq_mul, mul_zero, zero_add]
     rw [mul_assoc, hqq, mul_one]
 
 include hq in

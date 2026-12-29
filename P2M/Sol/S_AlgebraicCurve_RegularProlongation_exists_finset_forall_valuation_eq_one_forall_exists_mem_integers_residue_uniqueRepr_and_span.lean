@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_monic_coeff_natDegree_le_of_forall_valuationSubring
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
-import Theorems.Thm_GaussProlongation_residue_mem_adjoin_residue_of_mem_adjoin_integers
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_monic_coeff_natDegree_le_of_forall_valuationSubring
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
+public import Theorems.Thm_GaussProlongation_residue_mem_adjoin_residue_of_mem_adjoin_integers
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span
 
 set_option autoImplicit false
@@ -91,7 +96,7 @@ private theorem rb_linearIndependent {f : F} (hf : Transcendental L f) {ι : Typ
   have hcli := hcl i
   rw [hr0, map_zero] at hcli
   rcases mul_eq_zero.mp hcli with h | h
-  · exact Subtype.ext (by simpa using h)
+  · exact Subtype.ext (h)
   · exact absurd h (rb_aeval_ne_zero hf (hs0 i))
 
 private theorem rb_exists_poly_multiple {f : F} {ι : Type*} [Fintype ι]
@@ -498,7 +503,7 @@ private theorem rb_cramer {f : F} (hfR : f ∈ R.integers)
     fun i => Algebra.trace (IntermediateField.adjoin L ({f} : Set F)) F (bE i * x) with htK
   have hsys : TK.mulVec cK = tK := by
     funext i
-    simp only [Matrix.mulVec, dotProduct, hTKapply, htK, hcK]
+    simp only [Matrix.mulVec, dotProduct, hTKapply, htK]
     conv_rhs => rw [← bE.sum_repr x, Finset.mul_sum, map_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mul_smul_comm, map_smul, smul_eq_mul, mul_comm]

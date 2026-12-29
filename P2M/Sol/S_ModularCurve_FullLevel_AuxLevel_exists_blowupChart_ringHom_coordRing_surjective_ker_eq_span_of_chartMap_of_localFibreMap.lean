@@ -1,15 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_blowupChart_ringHom_coordRing_surjective_ker_eq_span_of_chartMap_of_localFibreMap
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem exists_pow_mul_eq_of_mem_closure {S L : Type*} [CommRing S] [CommRing L]
   | mem x hx =>
       rcases hx with ⟨s, rfl⟩ | hx
       · exact ⟨0, s, by rw [pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top, by rw [pow_zero, mul_one]⟩
-      · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      · simp only [Set.mem_insert_iff] at hx
         rcases hx with rfl | rfl
         · refine ⟨1, s₀, by rw [pow_one]; exact hs₀, ?_⟩
           rw [pow_one, mul_assoc, mul_comm (IsLocalization.Away.invSelf t), hinv, mul_one]
@@ -606,7 +612,7 @@ theorem solution
         rw [← hAK]; exact hbc
       have e2 : algebraMap A ↥K ϖ * (d : ↥K) = (s : ↥K) * ((c : ↥K) * algebraMap A ↥K ϖt ^ M) := by
         have h := congrArg (algebraMap ↥(chartAlgFin A (↥K) j) ↥K) hsd
-        simp only [map_mul, map_pow, hAK] at h
+        simp only [map_mul, hAK] at h
         exact h
       apply mul_right_cancel₀ hpow
       calc (s : ↥K) * (b : ↥K) * algebraMap A ↥K ϖt ^ (M + N)

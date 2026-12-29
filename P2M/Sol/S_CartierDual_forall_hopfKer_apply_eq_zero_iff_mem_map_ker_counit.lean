@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_forall_hopfKer_apply_eq_zero_iff_mem_map_ker_counit
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem dualDistrib_tmul_comp {M N N' : Type*} [AddCommGroup M] [Module R M] [Ad
       TensorProduct.dualDistrib R M N' (ψ ⊗ₜ[R] χ) (g.lTensor M z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | tmul a b => simp [TensorProduct.dualDistrib_apply]
+  | tmul a b => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem dualDistrib_map_dualMap {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N]
@@ -124,7 +129,7 @@ theorem Θ_tmul (ψ : Module.Dual R A) (χ : Module.Dual R B) :
 theorem Θ_apply (w : Module.Dual R A ⊗[R] Module.Dual R B) (a : A) :
     Θ π w a = TensorProduct.dualDistrib R A B w (coaction π a) := by
   induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero, LinearMap.zero_apply]; rfl
+  | zero => simp only [map_zero]; rfl
   | tmul ψ χ =>
     rw [Θ_tmul, CartierDual.mul_apply, CartierDual.toDual_ofDual, CartierDual.toDual_map,
       CartierDual.toDual_ofDual, LinearMap.dualMap_apply', coaction_eq_lTensor]

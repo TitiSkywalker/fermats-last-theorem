@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.Ideal.Colon
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import P2M.Util
-import P2M.Sol.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.Ideal.Colon
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import P2M.Util
+public import P2M.Sol.S_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem MvPowerSeries.quotient_mk_det_mem_of_ne_bot

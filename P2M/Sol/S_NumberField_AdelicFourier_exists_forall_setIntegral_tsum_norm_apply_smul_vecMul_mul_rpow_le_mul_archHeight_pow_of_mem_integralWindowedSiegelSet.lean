@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Theorems.Thm_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_vecMul_le_of_mem_schwartzBruhat2_of_isCompact
-import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_vecMul_le_of_mem_schwartzBruhat2_of_isCompact
+public import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_forall_setIntegral_tsum_norm_apply_smul_vecMul_mul_rpow_le_mul_archHeight_pow_of_mem_integralWindowedSiegelSet
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq AutomorphicForm.rightTranslationEmbed_smul_apply AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add AutomorphicForm.whittakerCoefficient_zero LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul LocalGL2.swapUnit_val AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D
@@ -133,15 +133,15 @@ theorem diagGL_mem_adelicMaximalCompact {a b : (AdeleRing (𝓞 F) F)ˣ}
       exact zero_mem_integralFiniteAdeles
     · simp
       exact zero_mem_integralFiniteAdeles
-    · simpa using hb
+    · exact hb
   · rw [← map_inv, glFin_apply, diagGL_inv_coe]
     fin_cases i <;> fin_cases j
-    · simpa using hai
+    · exact hai
     · simp
       exact zero_mem_integralFiniteAdeles
     · simp
       exact zero_mem_integralFiniteAdeles
-    · simpa using hbi
+    · exact hbi
   · have h1 : archComponent F w (glArch (𝓞 F) F (diagGL a b)) = 1 := by
       apply Units.ext
       ext i j
@@ -230,10 +230,10 @@ theorem reduction_identity (bB k t₀ : AdelicGL2 (𝓞 F) F) (p s : (AdeleRing 
   funext j
   fin_cases j
   · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, rowOf, centralScalar_apply, diagGL_coe,
-      Matrix.diagonal, h10, htc, Pi.smul_apply, smul_eq_mul, map_mul]
+      Matrix.diagonal, h10, htc, Pi.smul_apply, smul_eq_mul]
     linear_combination (-(algebraMap F (AdeleRing (𝓞 F) F) (η : F) * (z : AdeleRing (𝓞 F) F) * (κ : AdeleRing (𝓞 F) F) *
       algebraMap F (AdeleRing (𝓞 F) F) (ξ 0))) * hpp
-  · simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, rowOf, centralScalar_apply, diagGL_coe,
+  · simp [Matrix.vecMul, dotProduct, rowOf, centralScalar_apply, diagGL_coe,
       Matrix.diagonal, htc, Pi.smul_apply, smul_eq_mul, map_mul]
     linear_combination (-(algebraMap F (AdeleRing (𝓞 F) F) (η : F) * (z : AdeleRing (𝓞 F) F) * (κ : AdeleRing (𝓞 F) F) *
         algebraMap F (AdeleRing (𝓞 F) F) (ξ 0) * (bB : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 0 1)) * hsi
@@ -326,7 +326,7 @@ theorem sqrt_le_one_add {H : ℝ} (hH : 0 ≤ H) : Real.sqrt H ≤ 1 + H := by
   rw [Real.sqrt_le_iff]
   constructor
   · linarith
-  · nlinarith [sq_nonneg H]
+  · linarith [sq_nonneg H]
 
 theorem real_bound (C c D : ℝ) (hC : 0 ≤ C) (hc : 0 < c) (hD : 0 < D) (N : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ (r α δ H : ℝ), 1 ≤ r → 0 < α → 0 < δ → D ≤ α * δ → α / δ = H → c ≤ H →
@@ -454,7 +454,7 @@ theorem majorant_integral [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace
   obtain ⟨CK, hCK, hK4⟩ :=
     NumberField.TateGlobal.exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div F ν₀
   refine ⟨CK, hCK, fun Ω hΩ w hw => ?_⟩
-  obtain ⟨-, -, hI, hE⟩ := (hK4 Ω hΩ).2.1 (w : ℂ) (by simpa using hw)
+  obtain ⟨-, -, hI, hE⟩ := (hK4 Ω hΩ).2.1 (w : ℂ) (hw)
   have hfun : (fun x : (AdeleRing (𝓞 F) F)ˣ => ((ideleNorm F x : ℝ) : ℂ) ^ (-(w : ℂ))) =
       fun x => ((ideleNorm F x ^ (-w) : ℝ) : ℂ) := by
     funext x

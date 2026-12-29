@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_isIrreducible_trace_eq_sum_of_card_coprime
 
 set_option autoImplicit false
@@ -201,7 +207,7 @@ theorem exists_mult (hsimple : ∀ j, IsSimpleModule R (Tm j))
     ·
       rw [← trace_act_eq_of_linearEquiv k e, act_prod, LinearMap.trace_prodMap', htW x,
         trace_act_eq_of_linearEquiv k eU x]
-      simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one, Nat.cast_zero, add_mul, Finset.sum_add_distrib,
+      simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_zero, add_mul, Finset.sum_add_distrib,
         ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
       ring
 
@@ -317,7 +323,7 @@ theorem solution
       have h1 : (𝟙 (Rep.of (SST.repOfModule (ZMod p) H (Tm i))) : _ ⟶ _) = 0 := by
         rw [← φ.hom_inv_id, h0, Limits.zero_comp]
       have h2 := congrArg (fun f : Rep.of (SST.repOfModule (ZMod p) H (Tm i)) ⟶ _ => f.hom v) h1
-      simp only [Rep.hom_id, Rep.zero_hom] at h2
+      simp only [Rep.zero_hom] at h2
       exact hv h2
   ·
     intro V hV

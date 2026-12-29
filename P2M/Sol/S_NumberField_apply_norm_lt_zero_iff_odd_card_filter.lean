@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_apply_norm_lt_zero_iff_odd_card_filter
 
 set_option autoImplicit false
@@ -133,10 +139,10 @@ theorem prod_real_eq (τ : K →+* ℝ) (β : F) :
     have h := (mem_filter.mp hψ).2
     refine mem_filter.mpr ⟨mem_embAbove.mpr ?_, ?_⟩
     · ext x
-      simp only [RingHom.coe_comp, Function.comp_apply]
+      simp only [RingHom.coe_comp]
       rw [← h]
       rfl
-    · rw [isReal_iff]; ext x; simp [conjugate_coe_eq]
+    · rw [isReal_iff]; ext x; simp
   · intro σ hσ
     obtain ⟨h1, h2⟩ := mem_filter.mp hσ
     refine mem_filter.mpr ⟨mem_univ _, ?_⟩
@@ -153,7 +159,7 @@ theorem prod_real_eq (τ : K →+* ℝ) (β : F) :
     rfl
   · intro σ hσ
     ext x
-    simp only [RingHom.coe_comp, Function.comp_apply]
+    simp only [RingHom.coe_comp]
     exact IsReal.coe_embedding_apply (mem_filter.mp hσ).2 x
   · intro ψ _
     rfl

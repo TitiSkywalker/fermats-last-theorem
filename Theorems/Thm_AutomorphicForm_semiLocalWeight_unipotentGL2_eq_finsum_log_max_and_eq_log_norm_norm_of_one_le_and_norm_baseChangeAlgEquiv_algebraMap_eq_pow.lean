@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_semiLocalWeight_unipotentGL2_eq_finsum_log_max_and_eq_log_norm_norm_of_one_le_and_norm_baseChangeAlgEquiv_algebraMap_eq_pow
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_semiLocalWeight_unipotentGL2_eq_finsum_log_max_and_eq_log_norm_norm_of_one_le_and_norm_baseChangeAlgEquiv_algebraMap_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_etale_nhd_of_flat_stalkMap_of_map_maximalIdeal_eq_of_isIso_residueFieldMap
 
 set_option autoImplicit false
@@ -108,9 +114,8 @@ theorem exists_etale_nhd_of_flat_of_formallyUnramified_stalkMap
     ext
     dsimp
     simp only [IsScalarTower.algebraMap_apply Γ(S, U₀) Γ(U, V₀) (Localization _),
-      IsLocalization.map_eq, AlgEquiv.commutes]
-    simp only [RingHom.algebraMap_toAlgebra, RingHomCompTriple.comp_apply,
-      ← ConcreteCategory.comp_apply, Scheme.Hom.appLE_map]
+      AlgEquiv.commutes]
+    simp only [RingHom.algebraMap_toAlgebra, ← ConcreteCategory.comp_apply, Scheme.Hom.appLE_map]
   have : IsAffine _ := hU₀
   have : IsAffine _ := hV₀.basicOpen r
   have : Etale (f.resLE U₀ (U.basicOpen r) e) := by

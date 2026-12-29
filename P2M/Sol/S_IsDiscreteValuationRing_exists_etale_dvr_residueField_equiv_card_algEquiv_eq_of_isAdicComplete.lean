@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
-import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
+public import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_etale_dvr_residueField_equiv_card_algEquiv_eq_of_isAdicComplete
 
 set_option autoImplicit false
@@ -392,7 +397,7 @@ theorem mem_range_of_forall_smul_eq [IsAdicComplete (maximalIdeal (W' W k)) (W' 
   simp only [P, coeff_sub, coeff_zero, finsetSum_coeff, coeff_C_mul, coeff_X_pow, coeff_C_zero,
     mul_ite, mul_one, mul_zero] at hcoeff
   rw [Finset.sum_eq_single (⟨0, hdpos⟩ : Fin pb.dim)] at hcoeff
-  · simp only [if_true, sub_eq_zero] at hcoeff
+  · simp only [sub_eq_zero] at hcoeff
     exact ⟨c ⟨0, hdpos⟩, hcoeff⟩
   · intro i _ hi
     rw [if_neg]

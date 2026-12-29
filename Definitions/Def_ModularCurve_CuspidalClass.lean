@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_GeometricBaseChange
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

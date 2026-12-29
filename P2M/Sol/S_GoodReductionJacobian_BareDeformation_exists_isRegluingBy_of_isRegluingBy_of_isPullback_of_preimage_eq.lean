@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_isRegluingBy_of_isRegluingBy_of_isPullback_of_preimage_eq
 
 set_option autoImplicit false
@@ -103,7 +109,7 @@ theorem solution
   ·
     intro x
     obtain ⟨i, y, hy⟩ := hsurj (h.base x)
-    obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback (f := h) (g := ι i) x y (by simpa using hy.symm)
+    obtain ⟨z, hz1, hz2⟩ := Scheme.Pullback.exists_preimage_pullback (f := h) (g := ι i) x y (hy.symm)
     refine ⟨i, (hsq i).isoPullback.inv.base z, ?_⟩
     have e1 : ((hsq i).isoPullback.inv ≫ ι' i).base z = x := by
       rw [IsPullback.isoPullback_inv_fst]; exact hz1

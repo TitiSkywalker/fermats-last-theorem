@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
@@ -179,7 +185,7 @@ theorem constantCoeff_invDiffDenom : PowerSeries.constantCoeff F.invDiffDenom = 
       = MvPowerSeries.constantCoeff (σ := Unit) from rfl,
     MvPowerSeries.constantCoeff_subst hasSubst_invDiff]
   rw [finsum_eq_single _ (0 : Fin 2 →₀ ℕ) (fun d hd => ?_)]
-  · simp [F.constantCoeff_partialX, MvPowerSeries.coeff_zero_eq_constantCoeff]
+  · simp [F.constantCoeff_partialX]
   · rcases Finsupp.ne_iff.mp hd with ⟨i, hi⟩
     rw [Finsupp.prod, map_prod]
     refine smul_eq_zero_of_right _ (Finset.prod_eq_zero (i := i) (Finsupp.mem_support_iff.mpr hi) ?_)
@@ -189,7 +195,7 @@ theorem constantCoeff_invDiffDenom : PowerSeries.constantCoeff F.invDiffDenom = 
       · simp
       · exact MvPowerSeries.constantCoeff_X _
     rw [map_pow, hcc]
-    exact zero_pow (by simpa using hi)
+    exact zero_pow (hi)
 
 noncomputable def invDiff : PowerSeries R :=
   PowerSeries.invOfUnit F.invDiffDenom (1 : Rˣ)
@@ -200,7 +206,7 @@ theorem invDiffDenom_mul_invDiff : F.invDiffDenom * F.invDiff = 1 := by
 
 theorem constantCoeff_invDiff : PowerSeries.constantCoeff F.invDiff = 1 := by
   unfold invDiff
-  simp [PowerSeries.constantCoeff_invOfUnit]
+  simp
 
 end FormalGroup
 

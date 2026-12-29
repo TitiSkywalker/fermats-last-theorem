@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldC_one
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldC_one
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_ord_nodeSrc_zeroChart_residue_of_digits
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring
 

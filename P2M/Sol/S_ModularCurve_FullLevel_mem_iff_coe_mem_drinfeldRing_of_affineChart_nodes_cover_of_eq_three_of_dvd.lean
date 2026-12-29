@@ -1,21 +1,24 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
 
-import Theorems.Thm_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing
-import Theorems.Thm_ValuationSubring_nonempty_ringHom_residueField_of_finite_of_charP
-import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_DrinfeldCurve_isDedekindDomain_coordRing
-import Theorems.Thm_DrinfeldCurve_affinePlaces_census
-import Theorems.Thm_DrinfeldCurve_algebraMap_mem_quotField_iff_forall_muAction_eq_and_exists_of_mem_quotField
-import P2M.Util
+public import Theorems.Thm_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing
+public import Theorems.Thm_ValuationSubring_nonempty_ringHom_residueField_of_finite_of_charP
+public import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_DrinfeldCurve_isDedekindDomain_coordRing
+public import Theorems.Thm_DrinfeldCurve_affinePlaces_census
+public import Theorems.Thm_DrinfeldCurve_algebraMap_mem_quotField_iff_forall_muAction_eq_and_exists_of_mem_quotField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_mem_iff_coe_mem_drinfeldRing_of_affineChart_nodes_cover_of_eq_three_of_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.sizeOf_spec AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.injEq AlgebraicCurve.adeleSingle_coe AlgebraicCurve.kaehlerResidueTermKFam_apply AlgebraicCurve.Place.LocalResidueData.mk.injEq AlgebraicCurve.Place.LocalResidueData.mk.sizeOf_spec AlgebraicCurve.Place.kw_ffgc_adicCompletionComapIntegers_coe AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.sizeOf_spec AlgebraicCurve.Place.mem_simplePoleSubmodule AlgebraicCurve.Place.coe_uniformizerSubring ModularCurve.Lg37.Lg37CompletionSection.mk.injEq AlgebraicCurve.Place.CoefficientFieldSection.mk.injEq AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.injEq ModularCurve.Lg37.Lg37CompletionSection.mk.sizeOf_spec AlgebraicCurve.Place.CoefficientFieldSection.mk.sizeOf_spec AlgebraicCurve.Place.poleSubmodule_one AlgebraicCurve.Place.mem_poleSubmodule AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq
@@ -42,7 +45,7 @@ theorem isUnit_iff_ne_zero_and_inv_mem {K : Type*} [Field K] (A : ValuationSubri
     have h1 : ((u⁻¹ : (↥A)ˣ) : ↥A) * (⟨x, hx⟩ : ↥A) = 1 := by rw [← hu, Units.inv_mul]
     have h1' : (((u⁻¹ : (↥A)ˣ) : ↥A) : K) * x = 1 := by
       have := congrArg Subtype.val h1
-      simpa using this
+      exact this
     have hx0 : x ≠ 0 := by
       intro h0; rw [h0, mul_zero] at h1'; exact zero_ne_one h1'
     refine ⟨hx0, ?_⟩
@@ -62,7 +65,7 @@ theorem isUnit_subring_iff_ne_zero_and_inv_mem {K : Type*} [Field K] (A : Subrin
     have h1 : ((u⁻¹ : (↥A)ˣ) : ↥A) * (⟨x, hx⟩ : ↥A) = 1 := by rw [← hu, Units.inv_mul]
     have h1' : (((u⁻¹ : (↥A)ˣ) : ↥A) : K) * x = 1 := by
       have := congrArg Subtype.val h1
-      simpa using this
+      exact this
     have hx0 : x ≠ 0 := by
       intro h0; rw [h0, mul_zero] at h1'; exact zero_ne_one h1'
     refine ⟨hx0, ?_⟩
@@ -245,9 +248,9 @@ theorem solution
     rw [SSIC.isUnit_iff_ne_zero_and_inv_mem V f hfV, SSIC.isUnit_iff_ne_zero_and_inv_mem O' _ hfO, hV]
     constructor
     · rintro ⟨h0, hinv⟩
-      exact ⟨fun h => h0 (Subtype.ext (by rw [h]; rfl)), by simpa using hinv⟩
+      exact ⟨fun h => h0 (Subtype.ext (by rw [h]; rfl)), hinv⟩
     · rintro ⟨h0, hinv⟩
-      exact ⟨fun h => h0 (by rw [h]; rfl), by simpa using hinv⟩
+      exact ⟨fun h => h0 (by rw [h]; rfl), hinv⟩
 
   have hVk : ∀ x : ↥k₀, (x : (AlgebraicClosure ℚ)) ∈ A ↔ algebraMap ↥k₀ ↥F₀ x ∈ V := by
     intro x; rw [hV, hconst, hO'_A]
@@ -304,10 +307,10 @@ theorem solution
       refine ⟨fun h => h0 (Subtype.ext ?_), ?_⟩
       · have := congrArg Subtype.val h
         simpa using this
-      · have h1 : (⟨f⁻¹, hfi⟩ : ↥F₀) ∈ V := by exact hinv
+      · have h1 : (⟨f⁻¹, hfi⟩ : ↥F₀) ∈ V := hinv
         have h2 := key.mp h1
         have h3 : (⟨levelAutBar q M' ζ' γ f⁻¹, hfi'⟩ : ↥F₀) = (⟨levelAutBar q M' ζ' γ f, hf'⟩ : ↥F₀)⁻¹ :=
-          Subtype.ext (by simp [map_inv₀])
+          Subtype.ext (by simp)
         rw [h3] at h2; exact h2
     · rintro ⟨h0, hinv⟩
       refine ⟨fun h => h0 (Subtype.ext ?_), ?_⟩
@@ -315,7 +318,7 @@ theorem solution
         simp only [ZeroMemClass.coe_zero] at this ⊢
         rw [this, map_zero]
       · have h3 : (⟨levelAutBar q M' ζ' γ f⁻¹, hfi'⟩ : ↥F₀) = (⟨levelAutBar q M' ζ' γ f, hf'⟩ : ↥F₀)⁻¹ :=
-          Subtype.ext (by simp [map_inv₀])
+          Subtype.ext (by simp)
         have h2 : (⟨levelAutBar q M' ζ' γ f⁻¹, hfi'⟩ : ↥F₀) ∈ V := by rw [h3]; exact hinv
         have h1 := key.mpr h2
         have h4 : (⟨f⁻¹, hfi⟩ : ↥F₀) = (⟨f, hf⟩ : ↥F₀)⁻¹ := Subtype.ext (by simp)
@@ -351,7 +354,7 @@ theorem solution
         refine ⟨hf0, ?_⟩
         have hfi' : levelAutBar q M' ζ γ ((f⁻¹ : ↥F₀) : ↥(fieldBar q M')) ∈ F₀ := hSTAB ζ γ hγ _ (f⁻¹).2
         have h3 : (⟨_, hfi'⟩ : ↥F₀) = (⟨levelAutBar q M' ζ γ (f : ↥(fieldBar q M')), hf'⟩ : ↥F₀)⁻¹ :=
-          Subtype.ext (by simp [map_inv₀])
+          Subtype.ext (by simp)
         have := (hγO ((f⁻¹ : ↥F₀) : ↥(fieldBar q M')) (f⁻¹).2 hfi').mpr (by rw [h3]; exact hinv)
         have hff' : (⟨((f⁻¹ : ↥F₀) : ↥(fieldBar q M')), (f⁻¹).2⟩ : ↥F₀) = f⁻¹ := Subtype.ext rfl
         rw [hff'] at this; exact this
@@ -581,7 +584,7 @@ theorem solution
       ValuationSubring.mem_comap.mpr hinv
     rw [hO'_fix ζ γ' hγ'] at h2; exact h2
   have hT : ∀ n : ℕ, ∃ γ : SL(2, ℤ), γ ∈ Gamma0 M' ∧ (γ : Matrix (Fin 2) (Fin 2) ℤ) = !![1, (n : ℤ); 0, 1] := fun n =>
-    ⟨⟨!![1, (n : ℤ); 0, 1], by simp [Matrix.det_fin_two_of]⟩, by simp [CongruenceSubgroup.Gamma0_mem], rfl⟩
+    ⟨⟨!![1, (n : ℤ); 0, 1], by simp⟩, by simp, rfl⟩
   have hstep : ∀ n : ℕ, ((n : ResidueField ↥A) * a + b) ^ (q + 1) = b ^ (q + 1) := by
     intro n
     obtain ⟨γ, hγ, hγmat⟩ := hT n
@@ -607,8 +610,7 @@ theorem solution
       obtain ⟨d, hd⟩ := sub_dvd_pow_sub_pow (DrinfeldCurve.y q (ResidueField ↥A)) (algebraMap (ResidueField ↥A) _ b) (q + 1)
       rw [hd]; exact 𝔐.mul_mem_right _ hyb
     have h1 := hσ𝔐 _ hfN
-    simp only [map_sub, map_pow, hfY, hfb, DrinfeldCurve.slAction_y, AlgEquiv.commutes, hg01, hg11, map_one, one_mul,
-      map_natCast] at h1
+    simp only [map_sub, map_pow, hfY, hfb, DrinfeldCurve.slAction_y, AlgEquiv.commutes, hg01, hg11, map_one, map_natCast] at h1
 
     have h2 : (n : DrinfeldCurve.CoordRing q (ResidueField ↥A)) * DrinfeldCurve.x q (ResidueField ↥A) + DrinfeldCurve.y q (ResidueField ↥A)
         - algebraMap (ResidueField ↥A) _ ((n : ResidueField ↥A) * a + b) ∈ 𝔐 := by
@@ -627,7 +629,7 @@ theorem solution
         (((n : ResidueField ↥A) * a + b) ^ (q + 1) - b ^ (q + 1)) ∈ 𝔐 := by
       have := 𝔐.sub_mem h1 h3
       convert this using 1
-      simp only [map_sub, map_pow, map_add, map_mul, map_natCast]
+      simp only [map_sub, map_pow, map_mul, map_natCast]
       ring
     by_contra hne
     exact h𝔐p.ne_top (Ideal.eq_top_of_isUnit_mem 𝔐 h4 ((IsUnit.mk0 _ (sub_ne_zero.mpr hne)).map _))

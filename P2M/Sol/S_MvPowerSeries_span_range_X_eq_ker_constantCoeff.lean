@@ -1,8 +1,13 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.Data.Finsupp.Order
-import Theorems.Thm_MvPowerSeries_mem_span_C_sup_ofList_take_iff
-import P2M.Util
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.Data.Finsupp.Order
+public import Theorems.Thm_MvPowerSeries_mem_span_C_sup_ofList_take_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_span_range_X_eq_ker_constantCoeff
 
 open MvPowerSeries
@@ -29,7 +34,7 @@ theorem solution {R : Type*} [CommRing R] (n : ℕ) :
     · intro hF m hm
       have hm0 : m = 0 := by
         ext j
-        simpa using hm j j.isLt
+        exact hm j j.isLt
       rw [hm0, zero_dvd_iff, coeff_zero_eq_constantCoeff_apply]
       exact hF
   have hcur : Ideal.span (Set.range (X : Fin n → MvPowerSeries (Fin n) R)) =

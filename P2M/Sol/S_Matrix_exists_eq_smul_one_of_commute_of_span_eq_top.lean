@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_eq_smul_one_of_commute_of_span_eq_top
 
 theorem solution {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CommRing A]
@@ -25,4 +31,4 @@ theorem solution {n : Type*} [Fintype n] [DecidableEq n] {A : Type*} [CommRing A
   refine ⟨a, ?_⟩
   rw [← ha, Matrix.scalar_apply]
   ext i j
-  simp [Matrix.one_apply, Matrix.diagonal_apply, Matrix.smul_apply, mul_comm]
+  simp [Matrix.one_apply, Matrix.diagonal_apply, Matrix.smul_apply]

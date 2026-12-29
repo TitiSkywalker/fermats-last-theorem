@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_exists_heckeGen_inv_eq_centralScalar_mul_mul_heckeGen_mul_of_forall_finEmbed_localEmbed_mem
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem eq_one_of_components (g : AdelicGL2 (𝓞 F) F) (h₁ : glArch (𝓞 F) 
     rw [map_one, map_one]
     ext i j : 1
     have e := congrArg (fun x : GL (Fin 2) (v.adicCompletion F) => (x : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j) (h₂ v)
-    simp only [finComponent_apply, glFin_apply, Units.val_one] at e
+    simp only [finComponent_apply, glFin_apply] at e
     rw [RingHom.mapMatrix_apply, Matrix.map_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
     exact e
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_relIndex_eq_pow_of_forall_mem_iff_conj_diagonal_integral
 
 set_option autoImplicit false
@@ -199,7 +205,7 @@ theorem solution
     · intro h
       have h10 := h 1 0
       rw [hdiag, hent] at h10
-      simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_fin_one, mul_one] at h10
+      simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, mul_one] at h10
       refine ⟨⟨_, h10⟩, Subtype.ext ?_⟩
       have e1 : ((((((ℓ : ℕ) : v.adicCompletionIntegers ℚ) ^ n) * ⟨_, h10⟩ : v.adicCompletionIntegers ℚ)) :
           v.adicCompletion ℚ) = (((ℓ : ℕ) : v.adicCompletion ℚ) ^ n) *
@@ -215,17 +221,15 @@ theorem solution
         push_cast at h'
         exact h'
       fin_cases i <;> fin_cases j
-      · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, one_mul, mul_one]
+      · simp only [Fin.zero_eta, Matrix.cons_val_zero, one_mul, mul_one]
         exact (X 0 0).2
-      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-          Matrix.cons_val_fin_one, one_mul]
+      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul]
         exact mul_mem (X 0 1).2 hℓnO
-      · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero,
+      · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.cons_val_one, Matrix.cons_val_zero,
           Matrix.cons_val_fin_one, mul_one]
         rw [hX10, ← mul_assoc, inv_mul_cancel₀ hℓnK, one_mul]
         exact T.2
-      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero,
-          Matrix.cons_val_fin_one]
+      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
         rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ hℓnK, one_mul]
         exact (X 1 1).2
 

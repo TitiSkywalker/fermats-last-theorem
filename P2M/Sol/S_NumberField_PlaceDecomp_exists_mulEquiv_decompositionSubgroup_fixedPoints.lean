@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
-import Theorems.Thm_NumberField_PlaceDecomp_decompositionSubgroup_fixedPoints_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Theorems.Thm_NumberField_PlaceDecomp_faithfulSMul_decomp
+public import Theorems.Thm_NumberField_PlaceDecomp_decompositionSubgroup_fixedPoints_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_exists_mulEquiv_decompositionSubgroup_fixedPoints
 
 set_option autoImplicit false

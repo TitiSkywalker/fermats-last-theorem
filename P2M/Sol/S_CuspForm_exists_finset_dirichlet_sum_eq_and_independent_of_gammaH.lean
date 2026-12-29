@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_finset_dirichlet_sum_eq_and_independent_of_gammaH
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ private abbrev dd (γ : SL(2, ℤ)) : ZMod M := ((γ 1 1 : ℤ) : ZMod M)
 
 private theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) :
     ((γ 0 0 : ℤ) : ZMod M) * ((γ 1 1 : ℤ) : ZMod M) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hγ
   have h := γ.det_coe
   rw [Matrix.det_fin_two] at h
   have := congrArg (Int.cast : ℤ → ZMod M) h

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_sub_one_pow_eq_zero_of_pow_sub_one_pow_eq_zero_of_eq_one_add_pow_smul
 
 set_option autoImplicit false
@@ -143,7 +149,7 @@ theorem exists_one_add_pow_prime_sub_one_eq (ℓ : ℕ) (hℓ : ℓ.Prime) (b : 
             rw [← hkeq] at hb
             norm_num at hb
           have : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk0
-          nlinarith
+          linarith
         · nlinarith
       have hexp : (b + 1) * (k + 2) = (b + 3) + ((b + 1) * (k + 2) - (b + 3)) := by omega
       have hk2 : u ^ (k + 2) * (ℓ.choose (k + 2) : S) =
@@ -284,7 +290,7 @@ theorem solution
     apply Subtype.ext
     apply end_eq_zero_of_natCast_mul ℓ htf
     have := congrArg (fun z : C => (z : Module.End R M)) hx
-    simpa using this
+    exact this
   have hsepC : ∀ x : C, (∀ k : ℕ, ∃ z : C, (ℓ : C) ^ k * z = x) → x = 0 := by
     intro x hx
     apply Subtype.ext
@@ -314,7 +320,7 @@ theorem solution
     apply Subtype.ext
     have := hn
     rw [← hgC] at this
-    simpa using this
+    exact this
   have hcore := pow_eq_zero_of_pow_pow_sub_one_eq_zero (S := C) ℓ hℓ b ha htfC hsepC n m hm hunitC y' hyp
 
   have : (((ℓ : C) ^ (b + 1) * y' : C) : Module.End R M) = g - 1 := by
@@ -322,4 +328,4 @@ theorem solution
     simp [hy', hcast]
   have h2 := congrArg (fun w : C => (w : Module.End R M)) hcore
   rw [← this]
-  simpa using h2
+  exact h2

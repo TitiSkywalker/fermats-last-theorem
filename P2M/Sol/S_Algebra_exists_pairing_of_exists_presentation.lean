@@ -1,14 +1,19 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvPowerSeries_exists_bijective_compr2_mul_of_finite
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_MvPowerSeries_exists_bijective_compr2_mul_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_pairing_of_exists_presentation
 
 universe u w

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfPlaceDecomp_eq_one_of_mem_decomp_of_sq_eq_neg_one
 
 set_option autoImplicit false
@@ -27,8 +33,8 @@ theorem solution
     have hreal : ComplexEmbedding.IsReal w.embedding := InfinitePlace.isReal_iff.1 hvR
     have hconj : ComplexEmbedding.conjugate w.embedding = w.embedding := ComplexEmbedding.isReal_iff.1 hreal
     have h2 : starRingEnd ℂ (w.embedding i) = w.embedding i := by
-      simpa [ComplexEmbedding.conjugate_coe_eq] using RingHom.congr_fun hconj i
+      simpa using RingHom.congr_fun hconj i
     have h1 : (w.embedding i) ^ 2 = -1 := by rw [← map_pow, hi, map_neg, map_one]
     have hre : ((w.embedding i).re : ℂ) = w.embedding i := Complex.conj_eq_iff_re.1 h2
     rw [← hre, ← Complex.ofReal_pow, ← Complex.ofReal_one, ← Complex.ofReal_neg, Complex.ofReal_inj] at h1
-    nlinarith [sq_nonneg (w.embedding i).re]
+    linarith [sq_nonneg (w.embedding i).re]

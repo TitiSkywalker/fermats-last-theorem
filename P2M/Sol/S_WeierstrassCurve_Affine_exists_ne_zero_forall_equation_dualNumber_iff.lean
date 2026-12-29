@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_ne_zero_forall_equation_dualNumber_iff
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
         WeierstrassCurve.map_a₆, TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_sub,
         TrivSqZeroExt.fst_mul, TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_sub,
-        TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_inl, TrivSqZeroExt.snd_inl, smul_eq_mul, op_smul_eq_mul,
+        TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_inl, TrivSqZeroExt.snd_inl, op_smul_eq_mul,
         pow_succ, pow_zero, one_mul, mul_zero, zero_mul, add_zero, zero_add]
       constructor
       · rintro ⟨-, h2⟩; linear_combination h2

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_two_mul_eq
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem mul_hp (s : ℕ) : (PX + PY) * hp (s + 1) = hp (s + 2) + PX * PY * hp s 
   rw [sum_congr rfl h1, ← mul_sum]
   have h2 : ∀ i ∈ range (s + 1), PX * PY * (PX ^ i * PY ^ (s - i)) = PY * (PX ^ (i+1) * PY ^ (s + 1 - (i + 1))) := by
     intro i hi
-    have hi' : i ≤ s := by simpa [mem_range, Nat.lt_succ_iff] using hi
+    have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
     have : s + 1 - (i + 1) = s - i := by omega
     rw [this]; ring
   rw [mul_sum (range (s+1)), sum_congr rfl h2, ← mul_sum]
@@ -39,7 +45,7 @@ theorem mul_hp (s : ℕ) : (PX + PY) * hp (s + 1) = hp (s + 2) + PX * PY * hp s 
       (∑ i ∈ range (s + 1), PX ^ (i + 1) * PY ^ (s + 1 - (i + 1))) + PY ^ (s + 1) := by
     rw [sum_range_succ']; simp
   rw [hS]
-  simp only [pow_zero, one_mul, Nat.sub_zero]
+  simp only [one_mul, Nat.sub_zero]
   ring
 
 def zS (R : ℂ) : MvPolynomial (Fin 2) ℂ := C R⁻¹ * (PX * PY)
@@ -88,8 +94,8 @@ theorem mul_tS (R : ℂ) (hR : R ≠ 0) (s : ℕ) :
     (PX + PY) * tS R s = tS R (s + 1) + C (wt R s) * zS R * tS R (s - 1) := by
   rcases s with _ | _ | s
   · simp [wt, mul_tS_zero]
-  · simpa using mul_tS_one R hR
-  · simpa using mul_tS_add_two R hR s
+  · exact mul_tS_one R hR
+  · exact mul_tS_add_two R hR s
 
 section Walk
 
@@ -174,7 +180,7 @@ theorem word_expansion (hr : (r : ℂ) ≠ 0) (h00 : W 0 0 = 1) (n : ℕ) :
     ·
       rw [sum_range_succ' (fun s => C ((W n s : ℕ) : ℂ) * zS R ^ ((n - s) / 2) *
         (C (wt R s) * zS R * tS R (s - 1)))]
-      simp only [wt, C_0, zero_mul, mul_zero, add_zero, Nat.add_sub_cancel]
+      simp only [wt, zero_mul, mul_zero, add_zero, Nat.add_sub_cancel]
       rw [sum_range_succ, sum_range_succ, hW0 (n + 1) (by omega), hW0 (n + 2) (by omega)]
       simp only [mul_zero, C_0, zero_mul, add_zero]
       apply sum_congr rfl
@@ -246,7 +252,7 @@ theorem Λ_zS_pow_mul_hp (lam : (Fin 2 →₀ ℕ) → ℂ) (R c : ℂ) (a s : �
   rw [zS_pow, hp, Hsum, mul_sum, map_sum, mul_sum]
   apply sum_congr rfl
   intro i hi
-  have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
+  have hi' : i ≤ s := by simpa using hi
   have : C c * (C (R⁻¹ ^ a) * (PX * PY) ^ a) * (PX ^ i * PY ^ (s - i)) =
       C (c * R⁻¹ ^ a) * (PX ^ (a + i) * PY ^ (a + s - i)) := by
     rw [mul_pow, C_mul, show a + s - i = a + (s - i) by omega, pow_add, pow_add]; ring
@@ -717,7 +723,7 @@ theorem shell_AG :
 include hPd in
 theorem shell_total : ∑ i ∈ range (d + 1), (Pf i - Pf (i + 1)) = Pf 0 := by
   have := tele Pf (fun _ => 1) d
-  simp only [mul_one, sub_self, mul_zero, sum_const_zero, add_zero] at this
+  simp only [mul_one, sub_self, mul_zero, sum_const_zero] at this
   rw [this, hPd (d + 1) (by omega)]; ring
 
 include hq hℓ hP0 hP hPd in

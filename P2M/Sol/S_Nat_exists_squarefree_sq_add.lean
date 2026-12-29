@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Nat_exists_squarefree_sq_add
 
 set_option autoImplicit false
@@ -192,7 +198,7 @@ theorem kw_existsSqfreeSqAdd_proved : KwExistsSqfreeSqAdd := by
       interval_cases p
       · exact absurd hp (by decide)
       · exact absurd hp (by decide)
-      · exact kw_four_not_dvd_f D k (by simpa using hdvd)
+      · exact kw_four_not_dvd_f D k (hdvd)
     have hpnD : ¬ p ∣ D := fun hpD =>
       kw_primeDvdD_not_dvd_f k hp hpD (dvd_trans (dvd_pow_self p two_ne_zero) hdvd)
     have hpP : p < P := by
@@ -258,7 +264,7 @@ theorem kw_existsSqfreeSqAdd_proved : KwExistsSqfreeSqAdd := by
     have hSle : S.card ≤ P.primeCounting := by
       calc S.card ≤ ((Finset.range P).filter Nat.Prime).card := by
             apply Finset.card_le_card; intro p hp
-            simp only [S, Finset.mem_filter, Finset.mem_range] at hp ⊢
+            simp only [S, Finset.mem_filter] at hp ⊢
             exact ⟨hp.1, hp.2.1⟩
         _ = P.primesBelow.card := by rfl
         _ = P.primeCounting' := Nat.primesBelow_card_eq_primeCounting' P

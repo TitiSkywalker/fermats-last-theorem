@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CohCarrier_LevelPairing
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CohCarrier_LevelPairing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

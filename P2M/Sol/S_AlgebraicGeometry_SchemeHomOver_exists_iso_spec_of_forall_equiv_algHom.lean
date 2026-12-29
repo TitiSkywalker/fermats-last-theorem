@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem solution
       rw [Spec.map_comp, hc, hρ, Category.assoc, Iso.hom_inv_id_assoc]
       exact (E H (AlgHom.id R H)).2
     have h2 := congrArg (fun g => CommRingCat.Hom.hom g) (Spec.map_injective h1)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h2
+    simp only [CommRingCat.hom_ofHom] at h2
     exact h2
   let cₐ : Γ(Y, ⊤) →ₐ[R] H :=
     { toRingHom := c.hom

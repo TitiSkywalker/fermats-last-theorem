@@ -1,24 +1,25 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_place_isRational_forall_mem_iff_exists_residue_eq_and_ord_eq_one_and_forall_eq_of_isNoetherianRing_range
-import Theorems.Thm_IsLocalRing_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_V_notMem_span_U
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_exists_constantsTower_of_totallyRamified_of_isIntegral
-import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_place_isRational_forall_mem_iff_exists_residue_eq_and_ord_eq_one_and_forall_eq_of_isNoetherianRing_range
+public import Theorems.Thm_IsLocalRing_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringEquiv_adicCompletion_uvCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_V_notMem_span_U
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
+public import Theorems.Thm_ValuationSubring_exists_constantsTower_of_totallyRamified_of_isIntegral
+public import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
+public import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_centrePlace_ord_residue_eq_one_of_node_crossingPresentation_of_prime
 
 set_option autoImplicit false
@@ -56,7 +57,7 @@ theorem isUnit_of_isUnit_toW (a : A) (h : IsUnit (toW A W hA a)) : IsUnit a := b
   have hinv : (algebraMap L F a)⁻¹ ∈ W := by
     have : ((u : W) : F) = (algebraMap L F a)⁻¹ := by
       have h1 : algebraMap L F a * (u : F) = 1 := by
-        have := congrArg Subtype.val hu; simpa using this
+        have := congrArg Subtype.val hu; exact this
       exact (eq_inv_of_mul_eq_one_right h1)
     rw [← this]; exact u.2
   rw [← map_inv₀, hA] at hinv
@@ -348,7 +349,7 @@ theorem exists_smul_isUnit_of_uniformizer {L F : Type*} [Field L] [Field F] [Alg
     intro g hg hg0
     obtain ⟨n, v, hv⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
       (show (⟨g, hg⟩ : ↥W) ≠ 0 from fun h => hg0 (congrArg Subtype.val h)) hϖ
-    exact ⟨n, v, by simpa using congrArg Subtype.val hv⟩
+    exact ⟨n, v, congrArg Subtype.val hv⟩
   rcases W.mem_or_inv_mem f with hfW | hfW
   · obtain ⟨n, v, hv⟩ := key f hfW hf
     have hcf : (π₀ ^ n)⁻¹ • f = ((v : ↥W) : F) := by

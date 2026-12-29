@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.Geometrically.Connected
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Geometrically.Connected
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_GeometricallyConnected_of_comp_of_surjective
 
 set_option autoImplicit false

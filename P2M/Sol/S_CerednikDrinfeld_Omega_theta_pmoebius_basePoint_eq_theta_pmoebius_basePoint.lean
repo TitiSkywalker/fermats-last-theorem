@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_mul_crossRatio
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_pmoebius
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_self_eq_one
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_mul_crossRatio
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_pmoebius
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_self_eq_one
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_pmoebius_basePoint_eq_theta_pmoebius_basePoint
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem guard_pmoebius {G : Type*} [Group G] (ρ : G →* PGL(2, K₀)) {a z₀ 
   rw [h2]
   have h1 := pmoebius_mul K₀ hz₀ (1 : PGL(2, K₀)) 1
   rw [one_mul] at h1
-  simp [pmoebius]
+  simp
 
 end Law3Z0
 

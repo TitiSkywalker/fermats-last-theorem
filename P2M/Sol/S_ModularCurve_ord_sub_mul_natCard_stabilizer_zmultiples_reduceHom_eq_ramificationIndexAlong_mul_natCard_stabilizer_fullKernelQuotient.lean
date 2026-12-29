@@ -1,44 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Theorems.Thm_ModularCurve_ord_mul_natCard_stabilizer_zmultiples_reduceHom_eq_ramificationIndexAlong_mul_natCard_stabilizer
-import Theorems.Thm_WeierstrassCurve_exists_map_eq_fullKernelQuotient_map_residue_eq_fullKernelQuotient_reduceHom
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_zmultiples_eq_natCard_stabilizer_zmultiples_fullKernelQuotient
-import Theorems.Thm_WeierstrassCurve_addOrderOf_reduceHom_of_natCast_ne_zero
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_discriminant_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
-import Theorems.Thm_WeierstrassCurve_j_fullKernelQuotient_fullKernelQuotient_eq_j
-import Theorems.Thm_ModularCurve_exists_equiv_algHom_modularFunctionFieldFullC_isRoot_of_transcendental
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_of_mul_eq_zero
-import Theorems.Thm_WeierstrassCurve_map_fullKernelQuotient_mapPoint
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_intermediateField_isGalois_card_torsion_eq_sq
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_ModularCurve_order_qExpand
-import Theorems.Thm_ModularCurve_order_jqModC
-import Theorems.Thm_WeierstrassCurve_finite_stabilizer_variableChange
-import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_WeierstrassCurve_heq_reduceHom_fullKernelHom_of_map_eq_fullKernelQuotient
-import Definitions.Def_WeierstrassCurve_MapPoint
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ_forall_place_reduceHom
-import Theorems.Thm_ModularCurve_ord_mul_natCard_stabilizer_eq_ramificationIndexAlong_mul_of_equivariant_torsion_reduction
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_eq_and_reduceHom_vcFun_eq
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_variableChange_vcInvFun
-import Theorems.Thm_ModularCurve_exists_equiv_algHom_modularFunctionFieldFullC_apply_jqNModC_eq_fullKernelQuotient_j
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_AddMonoidHom_exists_addOrderOf_apply_eq_forall_apply_mem_zmultiples_of_ker_eq_zmultiples
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Theorems.Thm_ModularCurve_ord_mul_natCard_stabilizer_zmultiples_reduceHom_eq_ramificationIndexAlong_mul_natCard_stabilizer
+public import Theorems.Thm_WeierstrassCurve_exists_map_eq_fullKernelQuotient_map_residue_eq_fullKernelQuotient_reduceHom
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_zmultiples_eq_natCard_stabilizer_zmultiples_fullKernelQuotient
+public import Theorems.Thm_WeierstrassCurve_j_fullKernelQuotient_fullKernelQuotient_eq_j
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+public import Theorems.Thm_WeierstrassCurve_map_fullKernelQuotient_mapPoint
+public import Theorems.Thm_ModularCurve_order_qExpand
+public import Theorems.Thm_AlgebraicCurve_isAlgebraic_adjoin_of_transcendental
+public import Theorems.Thm_WeierstrassCurve_heq_reduceHom_fullKernelHom_of_map_eq_fullKernelQuotient
+public import Theorems.Thm_AddMonoidHom_exists_addOrderOf_apply_eq_forall_apply_mem_zmultiples_of_ker_eq_zmultiples
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_sub_mul_natCard_stabilizer_zmultiples_reduceHom_eq_ramificationIndexAlong_mul_natCard_stabilizer_fullKernelQuotient
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.Gamma0Pair.isElliptic ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.Affine.instIsDiscreteValuationRingSubtypeFunctionFieldMemValuationSubringValuationSubringWithZeroMultiplicativeIntValuationInfty WeierstrassCurve.Affine.valuationInfty_isNontrivial WeierstrassCurve.veluQuotient2_isShortNF WeierstrassCurve.instIsShortNFMk
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero compl₂EDSAux_neg_two
@@ -117,13 +99,13 @@ theorem mapPt_injective (f : L →+* L') (V : WeierstrassCurve L) : Function.Inj
 omit [DecidableEq L] [DecidableEq L'] in
 theorem map_vcXInv (f : L →+* L') (C : VariableChange L) (x : L) :
     f (vcXInv C x) = vcXInv (C.map f) (f x) := by
-  simp only [vcXInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcXInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 omit [DecidableEq L] [DecidableEq L'] in
 theorem map_vcYInv (f : L →+* L') (C : VariableChange L) (x y : L) :
     f (vcYInv C x y) = vcYInv (C.map f) (f x) (f y) := by
-  simp only [vcYInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcYInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 def autPt {V : WeierstrassCurve L} (γ : VariableChange L) (hγ : γ • V = V) :
@@ -639,7 +621,7 @@ theorem isRoot_jF (K : Type*) [Field K] (N : ℕ) [NeZero N] (data : ModularPoly
   rw [hval]
   have h := data.eval_jqNModC_of_mul_eq_zero hsymm K 1
   simp only [one_mul, jqNModC_one] at h
-  simpa using h
+  exact h
 
 theorem exists_frickeEquiv (K : Type u) [Field K] [IsAlgClosed K] (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0) :
     ∃ w : modularFunctionFieldFullC K N ≃ₐ[K] modularFunctionFieldFullC K N,
@@ -681,7 +663,7 @@ theorem exists_frickeEquiv (K : Type u) [Field K] [IsAlgClosed K] (N : ℕ) [NeZ
     exact congrArg Subtype.val h2
   have hww : ∀ x, w₀ (w₀ x) = x := fun x => by
     have := congrArg (fun f : F →ₐ[K] F => f x) hid
-    simpa using this
+    exact this
   refine ⟨AlgEquiv.ofAlgHom w₀ w₀ hid hid, hw₀j, hw₀jN⟩
 
 end ORDJN
@@ -776,7 +758,7 @@ namespace ORDJN
 theorem coordsOrZero_mapPoint {F k : Type*} [Field F] [Field k] (f : F →+* k) {W : WeierstrassCurve F} (P : W.toAffine.Point) :
     (mapPoint f P).coordsOrZero = (f P.coordsOrZero.1, f P.coordsOrZero.2) := by
   rcases P with _ | ⟨x, y, h⟩
-  · simp [Affine.Point.coordsOrZero, mapPoint]
+  · simp [mapPoint]
   · rfl
 
 theorem coordsOrZero_congr {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂)

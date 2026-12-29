@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_qExpansion_coeff_eq_coeff_tateToricPoint
 
 set_option autoImplicit false
@@ -24,8 +29,8 @@ scoped instance (N : ℕ) [NeZero N] : (levelGroup N).FiniteIndex := by
 
 theorem T_mem_levelGroup (N : ℕ) : ModularGroup.T ∈ levelGroup N := by
   refine ⟨?_, ?_⟩
-  · simp [Gamma1_mem, ModularGroup.T]
-  · simp [Gamma0_mem, ModularGroup.T]
+  · simp [ModularGroup.T]
+  · simp [ModularGroup.T]
 
 def diagInt (N : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![(N : ℤ), 0; 0, 1]
 
@@ -179,13 +184,13 @@ theorem sum_divisors_filter_dvd {N m : ℕ} (hN : 0 < N) (g : ℕ → ℂ) :
     simp only [Finset.mem_filter, Nat.mem_divisors]
     exact ⟨⟨Nat.mul_dvd_mul_left N hd.1, Nat.mul_ne_zero hN.ne' hd.2⟩, Dvd.intro _ rfl⟩
   · intro d hd
-    simp only [Finset.mem_filter, Nat.mem_divisors] at hd
+    simp only [Finset.mem_filter] at hd
     obtain ⟨-, ⟨k, rfl⟩⟩ := hd
     rw [Nat.mul_div_cancel_left k hN]
   · intro d _
     exact Nat.mul_div_cancel_left d hN
   · intro d hd
-    simp only [Finset.mem_filter, Nat.mem_divisors] at hd
+    simp only [Finset.mem_filter] at hd
     obtain ⟨-, ⟨k, rfl⟩⟩ := hd
     simp only [Nat.mul_div_cancel_left k hN, Nat.mul_div_mul_left m k hN]
 

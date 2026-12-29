@@ -1,10 +1,16 @@
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import P2M.Util
-import P2M.Sol.S_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_free
+module
+public import Definitions.Def_Algebra_PatchingDatum
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+public import P2M.Util
+public import P2M.Sol.S_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem Algebra.PatchingDatum.nonempty_of_exists_presentation_of_free

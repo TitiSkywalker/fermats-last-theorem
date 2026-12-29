@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_ne_and_le_span_X_of_signType_one_of_odd
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem mem_span_X_of_flip {p : MvPolynomial (Fin 3) ℂ} (hp : p.IsHomogeneous 
     have h2 := congrArg (coeff (Finsupp.single a 1)) h
     rw [hpe] at h2
     simp only [map_sum, map_smul, aeval_X, coeff_sum, coeff_smul, coeff_C_mul, coeff_X', smul_eq_mul,
-      mul_ite, mul_one, mul_zero, Finsupp.single_left_inj one_ne_zero, Finset.sum_ite_eq', Finset.mem_univ,
+      mul_ite, mul_zero, Finsupp.single_left_inj one_ne_zero, Finset.sum_ite_eq', Finset.mem_univ,
       if_true, ham, if_false] at h2
 
     have : (2 : ℂ) * coeff (Finsupp.single a 1) p = 0 := by linear_combination h2

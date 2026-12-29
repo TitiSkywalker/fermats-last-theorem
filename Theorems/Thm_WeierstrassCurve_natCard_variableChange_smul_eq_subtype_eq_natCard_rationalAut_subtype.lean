@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_natCard_variableChange_smul_eq_subtype_eq_natCard_rationalAut_subtype
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_natCard_variableChange_smul_eq_subtype_eq_natCard_rationalAut_subtype
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,13 +1,16 @@
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
-import Theorems.Thm_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one
-import Theorems.Thm_WeierstrassCurve_reducePoint_some
-import Theorems.Thm_WeierstrassCurve_reducePoint_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_reducePoint_add
-import Theorems.Thm_WeierstrassCurve_eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_PointReduction
-import P2M.Util
+module
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_exists_inertiaSubgroup_restrictNormal_eq
+public import Theorems.Thm_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one
+public import Theorems.Thm_WeierstrassCurve_reducePoint_some
+public import Theorems.Thm_WeierstrassCurve_reducePoint_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_reducePoint_add
+public import Theorems.Thm_WeierstrassCurve_eq_zero_of_smul_eq_zero_of_reducePoint_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_galoisRepUnramifiedAt_of_hasGoodReduction
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -138,8 +141,7 @@ theorem galoisRepUnramifiedAt_of_hasGoodReduction'
   set PL : (E.baseChange L).toAffine.Point :=
     WeierstrassCurve.Affine.Point.some ⟨x, hx⟩ ⟨y, hy⟩ h' with hPLdef
 
-  have hnP : (n : ℤ) • (WeierstrassCurve.Affine.Point.some x y h : (E⁄Qb).Point) = 0 := by
-    simpa using hPn
+  have hnP : (n : ℤ) • (WeierstrassCurve.Affine.Point.some x y h : (E⁄Qb).Point) = 0 := hPn
   have hnPL : (n : ℤ) • PL = 0 := by
     apply WeierstrassCurve.Affine.Point.map_injective (f := L.val)
     rw [map_zsmul, hmap, map_zero]

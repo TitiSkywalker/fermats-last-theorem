@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Twisted_contDiff_twistedSplitTransform
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Twisted_contDiff_twistedSplitTransform
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_PadicAlgCl_exists_frobeniusLift_forall_eq_pow_mul_inertia_mul_of_finiteDimensional
-import Theorems.Thm_PadicAlgCl_exists_rootOfUnity_norm_sub_lt_one_and_artinSchreier_and_lang
-import Theorems.Thm_PadicAlgCl_mem_inertiaSubgroupIn_iff_forall_norm_sub_lt_one
-import Theorems.Thm_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
-import Theorems.Thm_PadicAlgCl_exists_norm_eq_norm_pow_of_forall_inertia_apply_eq_self
-import Theorems.Thm_PadicAlgCl_inertiaSubgroupIn_normal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Theorems.Thm_PadicAlgCl_exists_frobeniusLift_forall_eq_pow_mul_inertia_mul_of_finiteDimensional
+public import Theorems.Thm_PadicAlgCl_exists_rootOfUnity_norm_sub_lt_one_and_artinSchreier_and_lang
+public import Theorems.Thm_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
+public import Theorems.Thm_PadicAlgCl_exists_norm_eq_norm_pow_of_forall_inertia_apply_eq_self
+public import Theorems.Thm_PadicAlgCl_inertiaSubgroupIn_normal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_ne_zero_forall_smul_eq_det_mul_of_forall_inertia_eq_one_of_ringOfIntegers
 attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
@@ -49,7 +51,7 @@ theorem norm_det_sub_one_le {T : Type} [AddCommGroup T] [Module ℤ_[p] T] [Modu
     intro i j
     obtain ⟨s, hs⟩ := hf (b j)
     have : (LinearMap.toMatrix b b f - 1) i j = b.repr (f (b j) - b j) i := by
-      simp [Matrix.sub_apply, LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
+      simp [LinearMap.toMatrix_apply, Matrix.one_apply, Finsupp.single_apply, eq_comm]
     rw [this, hs, map_smul, Finsupp.smul_apply, smul_eq_mul, hI]
     exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)
   have hdet : LinearMap.det f - 1 ∈ I := by
@@ -60,7 +62,7 @@ theorem norm_det_sub_one_le {T : Type} [AddCommGroup T] [Module ℤ_[p] T] [Modu
       ext i j
       have := hentry i j
       rw [Matrix.sub_apply, ← Ideal.Quotient.eq] at this
-      simpa [RingHom.mapMatrix_apply] using this
+      simpa using this
     rw [Matrix.det_one, map_one] at hq
     rw [← Ideal.Quotient.eq, hq, map_one]
   rw [hI, Ideal.mem_span_singleton] at hdet
@@ -77,7 +79,7 @@ private theorem _root_.Ws47.U3.norm_p_cast : ‖((p : ℕ) : ℤ_[p])‖ = ‖((
 
 p2m_export "Ws47.U3" "norm_p_cast"
 theorem usub (x y : ℂ_[p]) : ‖x - y‖ ≤ max ‖x‖ ‖y‖ := by
-  simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max x (-y)
+  simpa [sub_eq_add_neg] using IsUltrametricDist.norm_add_le_max x (-y)
 
 end Ws47.U3
 
@@ -332,7 +334,7 @@ theorem smul_mem_S (γ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) {x : ℂ_[p]
     intro ι hι
     have hconj : γ⁻¹ * ι * γ ∈ (padicIntegers p).inertiaSubgroupIn ℚ_[p] := by
       have := (PadicAlgCl.inertiaSubgroupIn_normal p).conj_mem ι hι γ⁻¹
-      simpa using this
+      exact this
     have := hy' _ hconj
     simp only [AlgEquiv.mul_apply] at this
     calc ι (γ y) = γ (γ⁻¹ (ι (γ y))) := by simp
@@ -397,10 +399,10 @@ theorem inertia_fix_map (φ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) {y : Pa
   haveI := PadicAlgCl.inertiaSubgroupIn_normal p
   have hconj : φ⁻¹ * ι * φ ∈ (padicIntegers p).inertiaSubgroupIn ℚ_[p] := by
     have := Subgroup.Normal.conj_mem inferInstance ι hι φ⁻¹
-    simpa using this
+    exact this
   have h := hy _ hconj
   have : φ ((φ⁻¹ * ι * φ) y) = φ y := by rw [h]
-  simpa [AlgEquiv.mul_apply] using this
+  simpa using this
 
 theorem norm_le_norm_p_of_lt_one {w : PadicAlgCl p}
     (hw : ∀ ι : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p, ι ∈ (padicIntegers p).inertiaSubgroupIn ℚ_[p] → ι w = w)

@@ -1,8 +1,14 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Prod
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ private theorem twc_eq_snoc {n : ℕ} (δ x : Fin (n + 1) → G) :
   induction j using Fin.lastCases with
   | last =>
     rw [Fin.snoc_last, twc_last, prod_ofFn_cc, nrm, List.ofFn_succ' δ, List.prod_concat]
-    simp only [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left, inv_mul_cancel_left]
+    simp only [mul_inv_rev, mul_assoc, mul_inv_cancel_left, inv_mul_cancel_left]
   | cast i => rw [Fin.snoc_castSucc, twc_castSucc]
 
 omit [Group G] [MeasurableMul₂ G] [MeasurableInv G] in
@@ -114,7 +120,7 @@ private theorem measurable_cons {m : ℕ} :
     Measurable fun p : G × (Fin m → G) => (Fin.cons p.1 p.2 : Fin (m + 1) → G) := by
   refine measurable_pi_iff.2 fun j => ?_
   induction j using Fin.cases with
-  | zero => simpa using measurable_fst
+  | zero => exact measurable_fst
   | succ k => (simp; exact (measurable_pi_apply k).comp measurable_snd)
 
 private theorem measurable_cc_cons {m : ℕ} (δ : Fin (m + 1) → G) :
@@ -126,11 +132,11 @@ private theorem measurable_cc_cons {m : ℕ} (δ : Fin (m + 1) → G) :
 
 omit [MeasurableInv G] in
 private theorem measurable_ofFn_prod : ∀ m : ℕ, Measurable fun c : Fin m → G => (List.ofFn c).prod
-  | 0 => by simp only [List.ofFn_zero, List.prod_nil]; exact measurable_const
+  | 0 => by simp only [List.ofFn_zero]; exact measurable_const
   | m + 1 => by
     have htail : Measurable fun c : Fin (m + 1) → G => Fin.tail c :=
       measurable_pi_iff.2 fun i => measurable_pi_apply i.succ
-    simp only [List.ofFn_succ, List.prod_cons]
+    simp only [List.ofFn_succ]
     exact (measurable_pi_apply 0).mul ((measurable_ofFn_prod m).comp htail)
 
 private theorem measurable_twc {m : ℕ} (δ : Fin (m + 1) → G) : Measurable (twc δ) := by
@@ -400,11 +406,11 @@ private theorem ae_fib_norm_ne_zero_of_ne_zero {n : ℕ} (δ : Fin (n + 1) → G
     · refine measure_mono_null (fun y hy => ?_)
         ((measurePreserving_cc_cons μ n δ g).measure_preimage
           ((hkm g) (measurableSet_singleton 0)).compl.nullMeasurableSet |>.trans (hnull g hg))
-      simp only [hA_def, Set.mem_preimage, Set.mem_setOf_eq, Fin.cons_zero] at hy
+      simp only [Set.mem_preimage, Set.mem_setOf_eq, Fin.cons_zero] at hy
       simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
       have hy' := hy.1
       rw [twc_eq_snoc] at hy'
-      simpa only [Fin.cons_zero, hk_def] using hy'
+      simpa only [Fin.cons_zero] using hy'
     · have : Prod.mk g ⁻¹' A = ∅ := by
         ext y
         simp only [hA_def, Set.mem_preimage, Set.mem_setOf_eq, Fin.cons_zero, Set.mem_empty_iff_false,
@@ -495,7 +501,7 @@ private theorem integral_twc_mul_eq_integral_fib_mul_of_uniqAt {n : ℕ} (δ : F
     · have hΦx : Φ (twc δ x) = 0 := by
         by_contra hne
         exact hxP (hx hne)
-      simp only [hF'_def, Set.indicator_of_notMem hxP, hΦx, zero_mul]
+      simp only [hF'_def, Set.indicator_of_notMem hxP, hΦx]
 
   have h1 : ∫ x, F' x * (W₀ x : ℂ) ∂(Measure.pi fun _ => μ) =
       ∫ x, F' x * ((w₁ (y₀⁻¹ * x 0) * β (cc δ x) : ℝ) : ℂ) ∂(Measure.pi fun _ => μ) :=

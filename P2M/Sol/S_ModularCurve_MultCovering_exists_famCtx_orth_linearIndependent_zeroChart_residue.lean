@@ -1,23 +1,24 @@
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Theorems.Thm_ModularCurve_exists_ratFamily_isEmbBasis
-import Theorems.Thm_Module_exists_basis_padicValRat_apply_nonneg_iff_pair
-import Theorems.Thm_ModularCurve_exists_forall_padicValRat_pow_mul_coeff_nonneg_of_forall_ord_nonneg
-import Theorems.Thm_ModularCurve_linearIndependent_coeffMap_algebraMap
-import Theorems.Thm_ModularCurve_MultCovering_nonempty_annCtx
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_MultCovering_nonempty_chartCtx
-import Theorems.Thm_ModularCurve_MultCovering_eq_mAnnuli_add_one_of_isEmbBasis
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_padicValRat_coeff_frickeInvolutionFull_nonneg
-import Theorems.Thm_ModularCurve_MultCovering_infChart_residue_eq_ssPolyBar_mul_of_orthogonal
-import Theorems.Thm_ModularCurve_MultCovering_FamData_t_zeroChart_of_orth
-import Theorems.Thm_ModularCurve_MultCovering_FamData_one_le_hasseExp_of_orth
-import Theorems.Thm_ModularCurve_MultCovering_FamData_inf_h0_of_one_le_hasseExp
-import Theorems.Thm_ModularCurve_MultCovering_FamData_linearIndependent_zeroChart_residue_goodFamilyZero
-import Theorems.Thm_ModularCurve_MultCovering_FamData_goodFamilyZero_mem_zeroChart_integers
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Theorems.Thm_ModularCurve_exists_ratFamily_isEmbBasis
+public import Theorems.Thm_Module_exists_basis_padicValRat_apply_nonneg_iff_pair
+public import Theorems.Thm_ModularCurve_exists_forall_padicValRat_pow_mul_coeff_nonneg_of_forall_ord_nonneg
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffMap_algebraMap
+public import Theorems.Thm_ModularCurve_MultCovering_nonempty_annCtx
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_MultCovering_nonempty_chartCtx
+public import Theorems.Thm_ModularCurve_MultCovering_eq_mAnnuli_add_one_of_isEmbBasis
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_padicValRat_coeff_frickeInvolutionFull_nonneg
+public import Theorems.Thm_ModularCurve_MultCovering_infChart_residue_eq_ssPolyBar_mul_of_orthogonal
+public import Theorems.Thm_ModularCurve_MultCovering_FamData_t_zeroChart_of_orth
+public import Theorems.Thm_ModularCurve_MultCovering_FamData_one_le_hasseExp_of_orth
+public import Theorems.Thm_ModularCurve_MultCovering_FamData_inf_h0_of_one_le_hasseExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_exists_famCtx_orth_linearIndependent_zeroChart_residue
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ValuationSubring.instIsAlgClosedResidueField instFieldLaurentSeriesAlgClosureRat instAlgebraModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algGaussBase instAlgebraModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResOne ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraSubtypeMemValuationSubringGaussBaseResTwo instFieldModularFunctionFieldC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resOne instFieldLaurentSeries' ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_resTwo instModuleModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_resBase₁ instAlgebraModularFunctionFieldC
 attribute [-instance] ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_constToGaussBase ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instFieldResOne instFieldModularFunctionFieldBar ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instAlgebraResidueFieldSubtypeMemValuationSubringGaussBaseResTwo ModularCurve.PlaceSpecialization.LevelOneProlongationPair.instFieldResTwo instFieldModularFunctionFieldFullC ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isScalarTower_gaussBase instAlgebraLaurentSeriesAlgClosureRat ModularCurve.PlaceSpecialization.LevelOneProlongationPair.isLocalHom_resBase₂ ModularCurve.PlaceSpecialization.LevelOneProlongationPair.algResidueConst instCommRingModularFunctionFieldBar AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue
@@ -175,9 +176,9 @@ theorem forall_ord_nonneg_of_mem_riemannRochSpace (f : ↥(modularFunctionFieldB
   rw [AlgebraicCurve.mem_riemannRochSpace_iff] at hf
   rcases hf W with h0 | h
   · rw [h0]
-    simp [AlgebraicCurve.Place.ord_zero]
+    simp
   · have : embDivisor (1 * p) W = 0 := by
-      simp [embDivisor, Finsupp.single_apply, Ne.symm hW, hW]
+      simp [embDivisor, Finsupp.single_apply, hW]
     rw [this, neg_zero] at h
     exact h
 
@@ -263,11 +264,11 @@ theorem hasseExp_eq_of_orth (p : ℕ) [Fact p.Prime] {r : ℕ} (D : FamData p r)
     · intro hi
       by_cases hx : x = 0
       · exact Or.inl hx
-      · exact Or.inr (by simpa [Pi.single_eq_same] using hi l)
+      · exact Or.inr (by simpa using hi l)
     · rintro (rfl | hx) i
-      · simp [Pi.single_apply]
+      · simp
       · by_cases hi : i = l
-        · subst hi; simpa [Pi.single_eq_same] using hx
+        · subst hi; simpa using hx
         · rw [Pi.single_eq_of_ne hi, padicValRat.zero]; exact neg_nonpos.mpr (by exact_mod_cast Nat.zero_le _)
 
   have hge : ∀ k : ℤ, z.coeff k ≠ 0 → (e l : ℤ) ≤ padicValRat p (z.coeff k) := by
@@ -405,7 +406,7 @@ theorem exists_famCtx_of (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ}
       ext m
       have := hx m
       rw [ha'] at this
-      simpa using this
+      exact this
     have h2 : frickeInvolutionFull (1 * p) (x : ↥(modularFunctionFieldFull (1 * p))) = 0 := by
       apply Subtype.ext
       rw [h1]
@@ -521,7 +522,7 @@ theorem exists_famCtx_of (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ}
     constructor
     · intro h i
       have h' := (horth' (fun j => c (σ.symm j))).mp (fun m => by rw [key m]; exact h m) (σ i)
-      simpa only [e', Equiv.symm_apply_apply] using h'
+      simpa only [Equiv.symm_apply_apply] using h'
     · intro h m
       rw [← key m]
       exact (horth' (fun j => c (σ.symm j))).mpr (fun j => by simpa only [e', Equiv.apply_symm_apply] using h (σ.symm j)) m

@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_finite_fppfCohomology_of_shortExact
 
 set_option autoImplicit false

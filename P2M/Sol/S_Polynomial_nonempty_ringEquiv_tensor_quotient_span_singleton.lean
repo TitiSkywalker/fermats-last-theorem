@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton
 
 p2m_open "Polynomial P2MW.S_Polynomial_nonempty_ringEquiv_tensor_quotient_span_singleton.Polynomial"
@@ -41,7 +47,7 @@ theorem Polynomial.nonempty_ringEquiv_tensor_quotient_span_singleton
         rfl
     have h1 : polyEquivTensor κ D (p.map (algebraMap κ D)) = (1 : D) ⊗ₜ[κ] p := by
       have := RingHom.congr_fun hF p
-      simpa using this
+      exact this
     rw [h1]
     rfl
   let e₁ : D[X] ≃ₐ[κ[X]] κ[X] ⊗[κ] D := AlgEquiv.ofRingEquiv (f := e₀.toRingEquiv) he₀

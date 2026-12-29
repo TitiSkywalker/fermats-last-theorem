@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Invertible_of_isLocalizedModule_of_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Invertible_of_isLocalizedModule_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Invertible_of_isLocalizedModule_of_span_range_eq_top
 
 set_option autoImplicit false

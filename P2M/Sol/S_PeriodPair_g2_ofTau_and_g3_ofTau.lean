@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_g2_ofTau_and_g3_ofTau
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem G_ofTau_eq {k : ℕ} (hk : 3 ≤ k) (τ : ℍ) :
       ((↑p.1 * (τ : ℂ) + ↑p.2) ^ k)⁻¹ = eisSummand k ((finTwoArrowEquiv ℤ).symm p) τ := by
     intro p
     simp only [eisSummand, finTwoArrowEquiv_symm_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, zpow_neg, zpow_natCast]
+      Matrix.cons_val_one, zpow_neg, zpow_natCast]
   simp only [hstep]
   rw [(finTwoArrowEquiv ℤ).symm.tsum_eq (f := fun v => eisSummand (k : ℤ) v τ),
     tsum_eisSummand_eq_riemannZeta_mul_eisensteinSeries hk τ,

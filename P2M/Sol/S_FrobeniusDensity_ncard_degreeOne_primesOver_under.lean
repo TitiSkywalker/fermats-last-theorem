@@ -1,11 +1,12 @@
-import Theorems.Thm_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
-import Definitions.Def_FrobeniusDensity_BadPrimes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.Fixed
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Theorems.Thm_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.Tactic.Group
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_ncard_degreeOne_primesOver_under
 
 set_option autoImplicit false
@@ -30,7 +31,7 @@ private theorem inertia_smul_eq_bot {Q : Ideal (𝓞 L)}
     intro x
     have hx := hσ (g • x)
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub] at hx
-    simpa [Submodule.mem_toAddSubgroup, mul_smul] using hx
+    simpa [mul_smul] using hx
   have h1 := hQ _ h
   rw [show σ = g * (g⁻¹ * σ * g) * g⁻¹ by group, h1]
   group
@@ -121,7 +122,7 @@ private theorem card_under_eq_of_stabilizer_le (hℓ : ℓ.Prime) (Q : Ideal (�
         = algebraMap (𝓞 E) (𝓞 L) x := smul_algebraMap (⟨σ, hσH⟩ : H) x
     have hcong := hσ (algebraMap (𝓞 E) (𝓞 L) x)
     rw [card_quotient_under_int (ℓ := ℓ) Q, hfix] at hcong
-    simpa using hcong
+    exact hcong
   exact card_le_of_forall_pow_eq hℓ.one_lt hpow
 
 private theorem stabilizer_le_of_card_under_eq (hℓ : ℓ.Prime) (Q : Ideal (𝓞 L)) [Q.IsPrime]

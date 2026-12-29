@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotient
+public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

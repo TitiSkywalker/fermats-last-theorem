@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
-import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
-import Theorems.Thm_rademacher_phi_level_witness_eleven
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Int.ModEq
+public import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
+public import Theorems.Thm_rademacher_phi_level_witness_eleven
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_mod_twelve_eq_eleven
 
 set_option autoImplicit false

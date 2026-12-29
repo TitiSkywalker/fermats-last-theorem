@@ -1,28 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_XH
-import Theorems.Thm_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
-import Theorems.Thm_EisensteinSeries_qExpansion_coeff_of_apply_eq_tsum_eisSummand
-import Theorems.Thm_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
-import Theorems.Thm_Complex_tsum_one_div_add_int_pow_four
-import Theorems.Thm_ModularCurve_coeff_cuspPoint_fst_add_inv_twelve_sq
-import Theorems.Thm_ModularCurve_FullLevel_exists_modularForm_gammaH_levelH_weight_four_qExpansion_eq_cFour_tateBase
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_gammaH_coe_eq_slash_heckeDiagMatrix
-import Theorems.Thm_ModularCurve_coeff_zero_cuspPoint_fst_add_inv_twelve_sq
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_exists_ratCast_slash_conjElemN_eq_sum_exp_pow_smul_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_mem_and_apply_eq_of_isLevelAutAt_of_mem_Gamma
-import Theorems.Thm_ModularForm_exists_mul_eq_mul_norm_of_forall_slash_mul_eq
-import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_EisensteinSeries_exists_modularForm_gamma_apply_eq_tsum_eisSummand
+public import Theorems.Thm_EisensteinSeries_qExpansion_coeff_of_apply_eq_tsum_eisSummand
+public import Theorems.Thm_EisensteinSeries_qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand
+public import Theorems.Thm_Complex_tsum_one_div_add_int_pow_four
+public import Theorems.Thm_ModularCurve_coeff_cuspPoint_fst_add_inv_twelve_sq
+public import Theorems.Thm_ModularCurve_FullLevel_exists_modularForm_gammaH_levelH_weight_four_qExpansion_eq_cFour_tateBase
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_modularForm_gammaH_coe_eq_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularCurve_coeff_zero_cuspPoint_fst_add_inv_twelve_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_modularForm_gammaH_levelH_weight_four_qExpansion_eq_cuspPoint_sq_and_cFour
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -52,9 +45,9 @@ def Dr : GL (Fin 2) ℝ :=
 
 private theorem _root_.W1xLA.Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr m * conjElemN m γ = (γ : GL (Fin 2) ℝ) * Dr m := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
+    simp [Matrix.mul_apply, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
 
 p2m_export "W1xLA" "Dr_mul_conjElem"
 theorem conjElemN_eq (γ : SL(2, ℤ)) : conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by
@@ -79,7 +72,7 @@ theorem det_upMat (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : (upMat (m := m)
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -92,7 +85,7 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downMat (m :
   have hdet := Matrix.SpecialLinearGroup.det_coe ε
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * b / m = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (mneZ m)
-  simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [downMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
   linear_combination hdet
 
@@ -105,16 +98,16 @@ theorem upSL_coe (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, upSL, upMat, hc, h1] <;> ring
+    simp [Matrix.mul_apply, upSL, upMat, hc, h1] <;> ring
 
 theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
     Dr m * ((downSL ε h : SL(2, ℤ)) : GL (Fin 2) ℝ) = (ε : GL (Fin 2) ℝ) * Dr m := by
   obtain ⟨b, hb⟩ := h
   have h1 : (m : ℤ) * b / m = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (mneZ m)
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, downSL, downMat, hb, h1] <;> ring
+    simp [Matrix.mul_apply, downSL, downMat, hb, h1] <;> ring
 
 end W1xLA
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_modularForm_gammaH_levelH_weight_four_qExpansion_eq_cuspPoint_sq_and_cFour.W1xLA"
@@ -137,12 +130,12 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
     refine ⟨Gamma0_mem.mp hA, ?_⟩
     rw [mem_levelH_iff] at hH
     have := congrArg (fun u : (ZMod m)ˣ => (u : ZMod m)) hH
-    simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+    simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [mem_levelH_iff]
     ext
-    simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+    simp [ZMod.unitsMap_def, Gamma0Map, h11]
 
 abbrev SLq (m : ℕ) : SL(2, ℤ) →* SL(2, ZMod m) := Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod m))
 
@@ -476,9 +469,9 @@ abbrev Dr : GL (Fin 2) ℝ := ModularForm.heckeDiagMatrix m
 
 theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr m * conjElemN m γ = (γ : GL (Fin 2) ℝ) * Dr m := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
+    simp [Matrix.mul_apply, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
 
 theorem conjElemN_eq (γ : SL(2, ℤ)) : conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by
   rw [mul_assoc, ← Dr_mul_conjElem, inv_mul_cancel_left]
@@ -518,7 +511,7 @@ theorem det_upMat (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : (upMat (m := m)
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -532,7 +525,7 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downMat (m :
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * b / m = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (mneZ m)
   simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
+    hb, h1] at hdet ⊢
   linear_combination hdet
 
 def downSL (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : SL(2, ℤ) := ⟨downMat (m := m) ε, det_downMat ε h⟩
@@ -544,7 +537,7 @@ theorem upSL_coe (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, upSL, upMat, hc, h1] <;> ring
+    simp [Matrix.mul_apply, upSL, upMat, hc, h1] <;> ring
 
 theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
     Dr m * ((downSL ε h : SL(2, ℤ)) : GL (Fin 2) ℝ) = (ε : GL (Fin 2) ℝ) * Dr m := by
@@ -553,7 +546,7 @@ theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, downSL, downMat, hb, h1] <;> ring
+    simp [Matrix.mul_apply, downSL, downMat, hb, h1] <;> ring
 
 theorem conjElemN_upSL (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : conjElemN m (upSL δ h) = (δ : GL (Fin 2) ℝ) := by
   rw [conjElemN_eq, mul_assoc, upSL_coe, ← mul_assoc, inv_mul_cancel, one_mul]
@@ -582,12 +575,12 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
     refine ⟨Gamma0_mem.mp hA, ?_⟩
     rw [mem_levelH_iff] at hH
     have := congrArg (fun u : (ZMod m)ˣ => (u : ZMod m)) hH
-    simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+    simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [mem_levelH_iff]
     ext
-    simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+    simp [ZMod.unitsMap_def, Gamma0Map, h11]
 
 scoped instance GH_finiteIndex (m M' : ℕ) [NeZero m] [NeZero M'] : (GH m M').FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH _ _)
@@ -895,7 +888,7 @@ theorem natCast_mem_strictPeriods_Gamma : (N : ℝ) ∈ (CongruenceSubgroup.Gamm
     refine Units.ext ?_
     rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, hT]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom]
+    fin_cases i <;> fin_cases j <;> simp
 
 def stretchGamma {k : ℤ} (F : ModularForm (CongruenceSubgroup.Gamma N : Subgroup (GL (Fin 2) ℝ)) k) :
     ModularForm (Γ N M') k :=
@@ -1036,7 +1029,7 @@ theorem solution
     have hN0 : q ≠ 0 := NeZero.ne q
     have hNC : ((q : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN0
     have h2pi : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by
-      simp [Real.pi_ne_zero, Complex.I_ne_zero]
+      simp [Real.pi_ne_zero]
     have hqC : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero
     have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     set ξu : Lˣ := (hξ.isUnit (Fact.out : q.Prime).ne_zero).unit with hξu_def
@@ -1118,7 +1111,7 @@ theorem solution
         rw [EisensteinSeries.qExpansion_coeff_zero_of_apply_eq_tsum_eisSummand q 4 (by norm_num) (X4Asm.swap v)
             (X4Asm.G (X4Asm.swap v)) ((X4Asm.G_spec (N := q)).1 (X4Asm.swap v)),
           Nat.cast_zero, ModularCurve.coeff_zero_cuspPoint_fst_add_inv_twelve_sq L q ξu hξu v hv, hc40]
-        simp only [X4Asm.swap, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+        simp only [X4Asm.swap, Matrix.cons_val_zero, Matrix.cons_val_one]
         by_cases hv1 : v 1 = 0
         ·
           rw [if_pos hv1, if_pos hv1]
@@ -1166,7 +1159,7 @@ theorem solution
           ModularCurve.coeff_cuspPoint_fst_add_inv_twelve_sq L q ξu hξu v hv n hn, hc4coeff]
 
         rw [hconst']
-        simp only [X4Asm.swap, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_add, map_mul, map_sum,
+        simp only [X4Asm.swap, Matrix.cons_val_zero, Matrix.cons_val_one, map_add, map_mul, map_sum,
           map_pow, map_natCast, apply_ite ι, map_zero, map_inv₀, map_ofNat, map_div₀, hιξ, hιξi]
         have he1 : ∀ t : ℕ, Complex.exp (2 * Real.pi * Complex.I * (t : ℂ) / (q : ℕ)) =
             Complex.exp (2 * Real.pi * Complex.I / (q : ℕ)) ^ t := by
@@ -1174,7 +1167,7 @@ theorem solution
         have he2 : ∀ t : ℕ, Complex.exp (-(2 * Real.pi * Complex.I * (t : ℂ) / (q : ℕ))) =
             (Complex.exp (2 * Real.pi * Complex.I / (q : ℕ)))⁻¹ ^ t := by
           intro t; rw [← Complex.exp_neg, ← Complex.exp_nat_mul]; congr 1; ring
-        simp only [he1, he2, mul_comm ((v 0).val : ℕ) _]
+        simp only [he1, he2]
         have hterm : ∀ md ∈ n.divisorsAntidiagonal, ∀ (A A' B B' : ℂ), A = A' → B = B' →
             (md.2 : ℂ) ^ (4 - 1) * (A + (-1) ^ 4 * B) = (md.2 : ℂ) ^ 3 * (A' + B') := by
           intro md _ A A' B B' hA hB; subst hA hB; norm_num
@@ -1188,13 +1181,13 @@ theorem solution
           congr 1
           congr 1
           refine hsums _ _ fun md hmd => hterm md hmd _ _ _ _ ?_ ?_
-          · by_cases h1 : ((md.1 : ℕ) : ZMod q) = v 1 <;> simp [h1, mul_comm]
-          · by_cases h2 : ((md.1 : ℕ) : ZMod q) = -v 1 <;> simp [h2, mul_comm]
+          · by_cases h1 : ((md.1 : ℕ) : ZMod q) = v 1 <;> simp [h1]
+          · by_cases h2 : ((md.1 : ℕ) : ZMod q) = -v 1 <;> simp [h2]
         · rw [if_neg hdv, if_neg hdv, mul_zero, add_zero, add_zero]
           congr 1
           refine hsums _ _ fun md hmd => hterm md hmd _ _ _ _ ?_ ?_
-          · by_cases h1 : ((md.1 : ℕ) : ZMod q) = v 1 <;> simp [h1, mul_comm]
-          · by_cases h2 : ((md.1 : ℕ) : ZMod q) = -v 1 <;> simp [h2, mul_comm]
+          · by_cases h1 : ((md.1 : ℕ) : ZMod q) = v 1 <;> simp [h1]
+          · by_cases h2 : ((md.1 : ℕ) : ZMod q) = -v 1 <;> simp [h2]
 
   ·
     have hσ : ∀ z : ℂ, UpperHalfPlane.σ (ModularCurve.FullLevel.conjElemN q ρ) z = z := W1xLA.σ_conjElemN_apply ρ

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffEmb
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem AlgebraicGeometry.Scheme.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply]
+  simp only
   rfl
 
 namespace PoleRead

@@ -1,12 +1,17 @@
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Definitions.Def_GaloisRep_LocalConditions
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isOrdinaryAt_of_forall_quotient
 
 open scoped TensorProduct
@@ -51,15 +56,13 @@ theorem charpoly_eq_of_sub_smul_mem_span [Nontrivial A] (c : Basis (Fin 2) A V) 
   have h10 : c.repr (φ (c 0)) 1 = 0 := by
     obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (h (c 0))
     have := congrArg (fun v => c.repr v 1) hr
-    simp only [map_smul, map_sub, Finsupp.smul_apply, Basis.repr_self, smul_eq_mul,
-      Finsupp.sub_apply] at this
-    simpa [Finsupp.single_apply] using this.symm
+    simp only [map_smul, map_sub, Finsupp.smul_apply, Basis.repr_self, Finsupp.sub_apply] at this
+    simpa using this.symm
   have h11 : c.repr (φ (c 1)) 1 = μ := by
     obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (h (c 1))
     have := congrArg (fun v => c.repr v 1) hr
-    simp only [map_smul, map_sub, Finsupp.smul_apply, Basis.repr_self, smul_eq_mul,
-      Finsupp.sub_apply] at this
-    simpa [Finsupp.single_apply, sub_eq_zero] using this.symm
+    simp only [map_smul, map_sub, Finsupp.smul_apply, Basis.repr_self, Finsupp.sub_apply] at this
+    simpa [sub_eq_zero] using this.symm
   rw [← φ.charpoly_toMatrix c, Matrix.charpoly_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [LinearMap.toMatrix_apply, h10, h11, mul_zero, sub_zero]
   exact X_sq_sub_X_add_eq_mul _ _
@@ -186,15 +189,15 @@ theorem exists_basis_of_corner_isUnit (b₀ : Basis (Fin 2) A V) (ψ : End A V)
     have hinv : (↑u⁻¹ : A) * b₀.repr (ψ (b₀ 0)) 0 = 1 := by rw [← hu, Units.inv_mul]
     intro i
     fin_cases i
-    · simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Fin.zero_eta]
+    · simp only [map_smul, Finsupp.smul_apply, Fin.zero_eta]
       linear_combination -(b₀.repr (ψ (b₀ 1)) 0) * hinv
-    · simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Fin.mk_one]
+    · simp only [map_smul, Finsupp.smul_apply, Fin.mk_one]
       linear_combination (↑u⁻¹ : A) * hdet - (b₀.repr (ψ (b₀ 1)) 1) * hinv
   rw [LinearMap.range_eq_map, ← b₀.span_eq, Submodule.map_span, Submodule.span_le]
   rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
   fin_cases i
   · exact Submodule.mem_span_singleton_self _
-  · simp only [Fin.mk_one, SetLike.mem_coe]
+  · simp only [Fin.mk_one]
     rw [hmul]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
 
@@ -212,7 +215,7 @@ theorem exists_basis_range_eq_of_charpoly (h2 : finrank A V = 2) {ψ : End A V} 
     intro b₀
     have hM := ψ.charpoly_toMatrix b₀
     rw [hψ, Matrix.charpoly_fin_two, show ((X - C u) * X : A[X]) = X ^ 2 - C u * X + C 0 by
-      simp only [map_zero, add_zero]; ring] at hM
+      simp only [map_zero]; ring] at hM
     obtain ⟨htr, hdet⟩ := eq_of_quadratic_eq hM
     rw [Matrix.trace_fin_two] at htr
     rw [Matrix.det_fin_two, sub_eq_zero] at hdet
@@ -253,7 +256,7 @@ theorem span_basis_eq_of_le {ι : Type} (b : Basis ι A V) (i : ι) {w : V}
   have hcu : IsUnit c := by
     refine IsUnit.of_mul_eq_one (b.coord i w) ?_
     have := congrArg (b.coord i) hc
-    simpa [Basis.coord_apply] using this
+    simpa using this
   obtain ⟨u, rfl⟩ := hcu
   refine Submodule.mem_span_singleton.mpr ⟨↑u⁻¹, ?_⟩
   rw [← hc, smul_smul, Units.inv_mul, one_smul]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MazurAdmissible_GaloisModule
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_MazurAdmissible_GaloisModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MazurAdmissible_exists_admissibleChain_filtAlpha_eq_add
 
 set_option autoImplicit false
@@ -185,7 +190,7 @@ theorem spliceStep_of_ge (i : Fin (cN.n + cQ.n + 1)) (h : cN.n ≤ (i : ℕ)) :
 theorem relIndex_spliceStep (hq : q.Prime) (i : Fin (cN.n + cQ.n)) :
     (spliceStep cN cQ i.castSucc).relIndex (spliceStep cN cQ i.succ) = q := by
   by_cases h : (i : ℕ) + 1 ≤ cN.n
-  · rw [spliceStep_of_le i.castSucc (by simp; omega), spliceStep_of_le i.succ (by simpa using h),
+  · rw [spliceStep_of_le i.castSucc (by simp; omega), spliceStep_of_le i.succ (h),
       ← AddSubgroup.relIndex_comap,
       AddSubgroup.comap_map_eq_self_of_injective N.subtype_injective]
     have := cN.hcard ⟨i, by omega⟩

@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_negSheet_ode_and_growth_and_mellin_eq_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_whittaker_ode_neg_weight_eq_zero_of_moderateGrowth_of_mellin_eq_GammaC_mul
-import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_negSheet_ode_and_growth_and_mellin_eq_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_whittaker_ode_neg_weight_eq_zero_of_moderateGrowth_of_mellin_eq_GammaC_mul
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchR_eq_mul_of_unip_law_of_central_law_of_archWeightChar_of_torus_eq_of_sign_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_discrete_of_archWeightChar_of_isCasimirEigen
 
 set_option autoImplicit false
@@ -48,7 +51,7 @@ theorem W_eq_zero_of_ray (D : ArchDatumR P) (k : ℤ)
     (fun t x _ => D.unip_law t x) (fun t x _ => by simp)
     (fun t x ht _ => central_pos D t x ht) (fun t x _ _ => by simp)
     hDW (fun r x => by simp) (-1) (Or.inr rfl)
-    (fun y hy => by rw [neg_one_mul, hray y hy]; simp) x (by nlinarith)
+    (fun y hy => by rw [neg_one_mul, hray y hy]; simp) x (by linarith)
   simpa using h
 
 end LanglandsTunnell.Converse.DZGlue

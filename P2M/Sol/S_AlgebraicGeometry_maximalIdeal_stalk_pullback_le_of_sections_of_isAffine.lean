@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections_of_isAffine
 
 set_option autoImplicit false
@@ -167,7 +173,7 @@ theorem solution
       have : b ⊗ₜ[k] c = (b ⊗ₜ[k] 1) * (1 ⊗ₜ[k] c) := by
         rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
       rw [this, map_mul, map_mul, hΦl, hΦr, hevl, hevr]
-      simp [Algebra.TensorProduct.map_tmul]
+      simp
     | add x x' hx hx' => simp only [map_add, hx, hx']
 
   letI algSt : Algebra Γ(pullback pY pZ, ⊤) ((pullback pY pZ).presheaf.stalk (s (closedPoint k))) :=

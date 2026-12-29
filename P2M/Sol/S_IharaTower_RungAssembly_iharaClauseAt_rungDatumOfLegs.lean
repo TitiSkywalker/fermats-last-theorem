@@ -1,5 +1,11 @@
-import Definitions.Def_HeckeModule_IharaRungDatum
-import P2M.Util
+module
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_RungAssembly_iharaClauseAt_rungDatumOfLegs
 
 set_option autoImplicit false

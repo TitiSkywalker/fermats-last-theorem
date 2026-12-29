@@ -1,12 +1,17 @@
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_ModularCurve_TateSlots
-import Mathlib.RingTheory.MvPowerSeries.Substitution
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_ModularCurve_TateSlots
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_variableChange_veluQuotient_toricSlotSet
 
 set_option autoImplicit false
@@ -125,10 +130,10 @@ theorem tateTheta_tateUnivA6 : tateTheta tateUnivA6 = 0 :=
     simp only [MvPowerSeries.coeff_apply, tateUnivA6, if_neg he]
 
 theorem tateUnivCurve_b₂ : tateUnivCurve.b₂ = 1 := by
-  simp [WeierstrassCurve.b₂, tateUnivCurve_a₁, tateUnivCurve_a₂]
+  simp [WeierstrassCurve.b₂, tateUnivCurve_a₂]
 
 theorem tateUnivCurve_b₄ : tateUnivCurve.b₄ = 2 * tateUnivA4 := by
-  simp [WeierstrassCurve.b₄, tateUnivCurve_a₁, tateUnivCurve_a₃, tateUnivCurve_a₄]
+  simp [WeierstrassCurve.b₄, tateUnivCurve_a₃, tateUnivCurve_a₄]
 
 theorem coeff_tateTheta_iterate (k : ℕ) (f : MvPowerSeries (Fin 2) ℤ) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (tateTheta^[k] f) =
@@ -284,7 +289,7 @@ theorem tateTheta_tateUnivY_of_equation
   have hEq := tateUniv_equation hE
   have hθE := congrArg tateTheta hEq
   simp only [tateTheta_add, tateTheta_mul, tateTheta_sq, tateTheta_cube,
-    tateTheta_tateUnivA4, tateTheta_tateUnivA6, zero_mul, add_zero] at hθE
+    tateTheta_tateUnivA4, tateTheta_tateUnivA6, zero_mul] at hθE
   have key : tateTheta tateUnivX *
       (tateTheta tateUnivY + tateUnivY - (3 * tateUnivX ^ 2 + tateUnivA4)) = 0 := by
     linear_combination hθE + tateTheta tateUnivY * tateTheta_tateUnivX
@@ -881,8 +886,8 @@ theorem ratform_X :
   ext n
   simp only [pow_succ, pow_zero, one_mul, mul_assoc]
   rcases n with _ | _ | n
-  · simp [coeff_zero_one_sub_X_mul, PowerSeries.coeff_X]
-  · simp [coeff_succ_one_sub_X_mul, coeff_zero_one_sub_X_mul, PowerSeries.coeff_X]
+  · simp [coeff_zero_one_sub_X_mul]
+  · simp [coeff_succ_one_sub_X_mul, coeff_zero_one_sub_X_mul]
   · have hr : PowerSeries.coeff (n + 1 + 1) (PowerSeries.X : PowerSeries ℤ) = 0 := by
       simp [PowerSeries.coeff_X]
     simp only [coeff_succ_one_sub_X_mul, PowerSeries.coeff_mk, hr]
@@ -1331,7 +1336,7 @@ theorem ratCurve_map : ratCurve.map (PowerSeries.map tateRatToLaurent) = tateUni
   · simp only [WeierstrassCurve.map_a₃, ratCurve, tateUnivCurve_a₃, map_zero]
   · simp only [WeierstrassCurve.map_a₄, ratCurve, tateUnivCurve_a₄]
     exact map_ratA4 ι hι
-  · simp only [WeierstrassCurve.map_a₆, ratCurve, tateUnivCurve_a₆]
+  · simp only [WeierstrassCurve.map_a₆, ratCurve]
     exact map_ratA6 ι hι
 
 end AlocA5
@@ -2331,7 +2336,7 @@ theorem cbP_closed (K : Type*) [Field K] [CharZero K] (p : ℕ) (hp : 1 ≤ p) (
   have E6 := cb_star hp hζ 6 (by norm_num)
   have E7 := cb_star hp hζ 7 (by norm_num)
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.choose_zero_right, Nat.choose_one_right,
-    Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat, hb2, hb3, hb4, hb5, hb6, hb7] at E2 E3 E4 E5 E6 E7
+    Nat.cast_zero, Nat.cast_one, hb2, hb3, hb4, hb5, hb6, hb7] at E2 E3 E4 E5 E6 E7
   norm_num at E2 E3 E4 E5 E6 E7
   rw [hP0] at E2 E3 E4 E5 E6 E7
   have hP1 : cbP p ζ 1 = ((p : K) - 1) / 2 := by

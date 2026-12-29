@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap
 
 p2m_open "AlgebraicGeometry P2MW.S_AlgebraicGeometry_exists_etale_of_formallyUnramified_stalkMap.AlgebraicGeometry CategoryTheory CategoryTheory.Limits"
@@ -170,7 +176,7 @@ theorem exists_etale_of_formallySmooth_of_formallyUnramified_stalkMap
       ext
       dsimp
       simp only [IsScalarTower.algebraMap_apply Γ(Y, U) Γ(X, V) (Localization _),
-        IsLocalization.map_eq, AlgEquiv.commutes]
+        AlgEquiv.commutes]
       simp only [RingHom.algebraMap_toAlgebra, RingHomCompTriple.comp_apply, ← ConcreteCategory.comp_apply,
         Scheme.Hom.appLE_map]
     rw [← Scheme.Hom.resLE_comp_ι f e]
@@ -289,5 +295,4 @@ theorem solution
           (Y.presheaf.stalk (f.base (σ.base (IsLocalRing.closedPoint K)))))
         (IsLocalRing.CotangentSpace
           (Y.presheaf.stalk (f.base (σ.base (IsLocalRing.closedPoint K)))))) :
-    ∃ U : X.Opens, σ.base (IsLocalRing.closedPoint K) ∈ U ∧ Etale (U.ι ≫ f) := by
-  exact AlgebraicGeometry.exists_etale_of_formallyUnramified_stalkMap_aux sX sY f hf σ hσ hfu hdim
+    ∃ U : X.Opens, σ.base (IsLocalRing.closedPoint K) ∈ U ∧ Etale (U.ι ≫ f) := AlgebraicGeometry.exists_etale_of_formallyUnramified_stalkMap_aux sX sY f hf σ hσ hfu hdim

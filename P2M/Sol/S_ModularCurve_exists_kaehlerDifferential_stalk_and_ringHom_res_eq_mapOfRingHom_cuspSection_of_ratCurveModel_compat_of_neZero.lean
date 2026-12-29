@@ -1,24 +1,25 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixGenericFibreOpenImmersionDVR
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_AlgebraicGeometry_MazurRapoportAppendixGenericFibreOpenImmersionDVR
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_kaehlerDifferential_stalk_and_ringHom_res_eq_mapOfRingHom_cuspSection_of_ratCurveModel_compat_of_neZero
 
 set_option autoImplicit false
@@ -47,7 +48,7 @@ theorem genericPoint_mem_preimage (U : X.Opens) (hU : genericPoint X ∈ U) : ge
 theorem germ_ffIso_hom (U : X.Opens) (hU : genericPoint X ∈ U) :
     X.presheaf.germ U (genericPoint X) hU ≫ (ffIso h).hom =
       h.app U ≫ Y.presheaf.germ (h ⁻¹ᵁ U) (genericPoint Y) (genericPoint_mem_preimage h U hU) := by
-  simp only [ffIso, Iso.trans_hom, asIso_hom, TopCat.Presheaf.stalkCongr_hom]
+  simp only [ffIso, Iso.trans_hom, TopCat.Presheaf.stalkCongr_hom]
   rw [← Category.assoc, TopCat.Presheaf.germ_stalkSpecializes]
   exact Scheme.Hom.germ_stalkMap h U (genericPoint Y) _
 
@@ -60,7 +61,7 @@ theorem ffIso_germ (U : X.Opens) (hU : genericPoint X ∈ U) (s : Γ(X, U)) :
     (ffIso h).hom.hom ((X.presheaf.germ U (genericPoint X) hU).hom s) =
       (Y.presheaf.germ (h ⁻¹ᵁ U) (genericPoint Y) (genericPoint_mem_preimage h U hU)).hom ((h.app U).hom s) := by
   have := congrArg (fun φ => φ.hom s) (germ_ffIso_hom h U hU)
-  simpa using this
+  exact this
 
 end K1
 

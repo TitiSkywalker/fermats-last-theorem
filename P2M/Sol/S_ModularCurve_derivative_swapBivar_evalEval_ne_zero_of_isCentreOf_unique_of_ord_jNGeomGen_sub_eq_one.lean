@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Theorems.Thm_AlgebraicCurve_Place_derivative_evalEval_evalAt_ne_zero_of_ord_sub_eq_one_of_forall_evalAt_ne_of_isSeparable
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Theorems.Thm_AlgebraicCurve_Place_derivative_evalEval_evalAt_ne_zero_of_ord_sub_eq_one_of_forall_evalAt_ne_of_isSeparable
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_irreducible_map_ratFunc_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_derivative_swapBivar_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jNGeomGen_sub_eq_one
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -49,7 +51,7 @@ theorem ModularCurve.evalModularPair_swapBivar {R : Type*} [CommRing R] (x y : R
     · simp only [RingHom.comp_apply, swapBivar_X, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X,
         Polynomial.eval₂_C]
   have h' := congrArg (fun g : Polynomial (Polynomial ℤ) →+* R => g Φ) h
-  simp only [RingHom.comp_apply, Polynomial.coe_eval₂RingHom] at h'
+  simp only [RingHom.comp_apply] at h'
   exact h'
 
 theorem solution
@@ -111,7 +113,7 @@ theorem solution
       apply huniq
       have hc' := exists_isCentreOf_of_isRational (hrat Q') ⟨hy', hz'⟩
       rw [hzv, hyv, hvz, hvy] at hc'
-      simpa only [Prod.mk.eta] using hc'
+      simpa only using hc'
 
     have key := Place.derivative_evalEval_evalAt_ne_zero_of_ord_sub_eq_one_of_forall_evalAt_ne_of_isSeparable
       (jNGeomGen k N) hrat hz G hGirr hGrel v hc.jNGeomGen_mem hc.jGeomGen_mem he hlead hsep
@@ -140,7 +142,7 @@ theorem solution
           (by rw [h3', Polynomial.map_zero])
       rw [hXa, eq_neg_of_add_eq_zero_right h3, map_neg, ← sub_eq_add_neg]
     rw [hΦ]
-    simp only [map_sub, swapBivar_X, swapBivar_C_X, Polynomial.map_sub, Polynomial.map_C,
+    simp only [map_sub, swapBivar_X, swapBivar_C_X, Polynomial.map_C,
       Polynomial.coe_mapRingHom, Polynomial.map_X, Polynomial.derivative_sub, Polynomial.derivative_C,
       Polynomial.derivative_X]
-    simp [Polynomial.evalEval]
+    simp

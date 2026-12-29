@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_localRing_eq_localization_of_affineModel_of_map_maximalIdeal_le_of_isIntegrallyClosed_ofPrime
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_localRing_eq_localization_of_affineModel_of_map_maximalIdeal_le_of_isIntegrallyClosed_ofPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,44 +1,42 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Group.Conj
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_centreCutSiegelSet_archHeight_le_mem
-import Theorems.Thm_AutomorphicForm_integrableOn_iUnion_centreCutSiegelSet_setIntegral_mul_finsum_borel_centralElliptic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Definitions.Def_NumberField_PlaceTransport
+public import Mathlib.Algebra.BigOperators.Fin
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_centreCutSiegelSet_archHeight_le_mem
+public import Theorems.Thm_AutomorphicForm_integrableOn_iUnion_centreCutSiegelSet_setIntegral_mul_finsum_borel_centralElliptic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrableOn_setIntegral_mul_finsum_centralElliptic_twistedAdelicKernel
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -234,7 +232,7 @@ private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 L) L)ˣ) (g
   have hcoe : ((AutomorphicForm.centralScalar (𝓞 L) L z : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
   refine adelicHeight_scalar_shape_mul L (ζ := (z : AdeleRing (𝓞 L) L)) ?_ ?_ ?_ ?_ g <;>
-    simp [hcoe, Matrix.scalar_apply]
+    simp [hcoe]
 
 variable (K : Type) [Field K] [Algebra K L] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
 
@@ -249,7 +247,7 @@ private theorem adelicHeight_sigmaAdelicAct_unipotentGL2_mul (t : AdeleRing (�
     adelicHeight L (AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.unipotentGL2 t) * g)
       = adelicHeight L g := by
   refine adelicHeight_unipotent_shape_mul L ?_ ?_ ?_ g <;>
-    rw [sigmaAdelicAct_apply_entry] <;> simp [AutomorphicForm.unipotentGL2_coe]
+    rw [sigmaAdelicAct_apply_entry] <;> simp
 
 private theorem adelicHeight_sigmaAdelicAct_centralScalar_mul (z : (AdeleRing (𝓞 L) L)ˣ)
     (g : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
@@ -259,7 +257,7 @@ private theorem adelicHeight_sigmaAdelicAct_centralScalar_mul (z : (AdeleRing (�
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
   refine adelicHeight_scalar_shape_mul L
     (ζ := (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (z : AdeleRing (𝓞 L) L)) ?_ ?_ ?_ ?_ g <;>
-    rw [sigmaAdelicAct_apply_entry] <;> simp [hcoe, Matrix.scalar_apply]
+    rw [sigmaAdelicAct_apply_entry] <;> simp [hcoe]
 
 end Adelic
 
@@ -657,7 +655,7 @@ private theorem coe_mul_scalar (γ : GL (Fin 2) R) (s : Rˣ) :
       = (s : R) • (γ : Matrix (Fin 2) (Fin 2) R) := by
   rw [Units.val_mul, coe_scalar, Matrix.scalar_apply]
   ext i j
-  simp only [Matrix.mul_diagonal, Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.mul_diagonal, Matrix.smul_apply]
   ring
 
 private theorem isCentralType_smul (a : R) {M : Matrix (Fin 2) (Fin 2) R}
@@ -1841,8 +1839,7 @@ private theorem mul_scalar_mem_centralElliptic_setOf
       ∀ c : Lˣ, δ * Matrix.GeneralLinearGroup.scalar (Fin 2) c ∈
         {δ : GL (Fin 2) L | ∃ γ : GL (Fin 2) K,
             (γ ∈ AutomorphicForm.ellipticCell K ∨ γ ∈ AutomorphicForm.centralCell K) ∧
-            LT.TwistedNorm.normClassMap hgen (LT.TwistedNorm.SigmaConjClasses.mk σ δ) = ConjClasses.mk γ} := by
-  exact fun δ hδ c => CellScalarStability.mul_scalar_mem_centralElliptic hgen hδ c
+            LT.TwistedNorm.normClassMap hgen (LT.TwistedNorm.SigmaConjClasses.mk σ δ) = ConjClasses.mk γ} := fun δ hδ c => CellScalarStability.mul_scalar_mem_centralElliptic hgen hδ c
 
 private theorem mul_scalar_mem_borel_setOf
     [NumberField K] [IsGalois K L] (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) :

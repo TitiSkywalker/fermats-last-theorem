@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_nodeNormalForm_of_not_isElliptic_of_c4_ne_zero
 
 set_option maxHeartbeats 6400000
@@ -28,12 +34,12 @@ theorem solution
   have hA : A ≠ 0 := by
     intro h; apply hc4'
     have : W'.c₄ = -48 * A := by
-      simp only [c₄, b₂, b₄, ha1, ha2, ha3, hA_def]; ring
+      simp only [c₄, b₂, b₄, ha1, ha2, hA_def]; ring
     rw [this, h, mul_zero]
 
   have hDisc : 4 * A^3 + 27 * B^2 = 0 := by
     have hΔeq : W'.Δ = -16 * (4 * A^3 + 27 * B^2) := by
-      simp only [Δ, b₂, b₄, b₆, b₈, ha1, ha2, ha3, hA_def, hB_def]; ring
+      simp only [Δ, b₂, b₄, b₆, ha1, ha2, ha3, hA_def, hB_def]; ring
     have h16 : (-16 : K) ≠ 0 := by norm_num
     have := hΔ'.symm.trans hΔeq
     exact (mul_eq_zero.mp this.symm).resolve_left h16
@@ -60,16 +66,15 @@ theorem solution
     rw [hc]; exact div_ne_zero (mul_ne_zero (by norm_num : (-9:K) ≠ 0) hB) h2A
   · rw [mul_smul, ← hW']
     refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-    · simp only [variableChange_a₁, ha1, Units.val_one, inv_one, mul_zero,
+    · simp only [variableChange_a₁, ha1, Units.val_one, mul_zero,
         one_mul, add_zero]
-    · simp only [variableChange_a₂, ha1, ha2, Units.val_one, inv_one, one_pow,
-        one_mul, mul_zero, zero_mul, sub_zero, zero_add]
+    · simp only [variableChange_a₂, ha1, ha2, Units.val_one, inv_one, one_mul, mul_zero, zero_mul, sub_zero, zero_add]
       ring
-    · simp only [variableChange_a₃, ha1, ha3, Units.val_one, inv_one, one_pow,
+    · simp only [variableChange_a₃, ha1, ha3, Units.val_one, one_pow,
         one_mul, mul_zero, zero_mul, add_zero]
     · simp only [variableChange_a₄, ha1, ha2, ha3, hA_def, Units.val_one, inv_one,
-        one_pow, one_mul, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
+        one_pow, one_mul, mul_zero, sub_zero, add_zero, zero_add]
       linear_combination ha4'
-    · simp only [variableChange_a₆, ha1, ha2, ha3, hA_def, hB_def, Units.val_one,
+    · simp only [variableChange_a₆, ha2, ha3, hA_def, hB_def, Units.val_one,
         inv_one, one_pow, one_mul, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
       linear_combination ha6'

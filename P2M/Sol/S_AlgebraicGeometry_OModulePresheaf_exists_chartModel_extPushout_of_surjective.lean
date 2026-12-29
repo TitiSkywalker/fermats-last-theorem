@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_LinearMap_ExtPushout
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_IsQuasicoherent_exists_linearEquiv_tensorProduct_apply_one_tmul_eq_res
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_LinearMap_ExtPushout
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_IsQuasicoherent_exists_linearEquiv_tensorProduct_apply_one_tmul_eq_res
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_chartModel_extPushout_of_surjective
 
 set_option autoImplicit false
@@ -88,7 +93,7 @@ theorem bc_apply (v : Fin r → S) : bc S μ p v = ∑ i, v i • μ (p (Pi.sing
 theorem bc_φ (v : Fin r → R) : bc S μ p (φ R S r v) = μ (p v) := by
   rw [bc_apply]
   conv_rhs => rw [show v = ∑ i, v i • (Pi.single i 1 : Fin r → R) from by
-    ext j; simp [Finset.sum_apply, Pi.single_apply]]
+    ext j; simp [Pi.single_apply]]
   rw [map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, map_smul, φ_apply, algebraMap_smul]
@@ -287,7 +292,7 @@ omit q in
 
 theorem flat_ρ {U : P.Opens} (hU : IsAffineOpen U) (V : P.affineOpens) (h : V.1 ≤ U) : (ρ P h).Flat := by
   have H := AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat (𝟙 P) inferInstance ⟨U, hU⟩ V h
-  simp only [Scheme.Hom.appLE, Scheme.Hom.id_app, Category.id_comp] at H
+  simp only [Scheme.Hom.appLE, Category.id_comp] at H
   exact H
 
 def resₛ (F : OModulePresheaf q) {U V : P.Opens} (h : V ≤ U) : F.obj U →ₛₗ[ρ P h] F.obj V where

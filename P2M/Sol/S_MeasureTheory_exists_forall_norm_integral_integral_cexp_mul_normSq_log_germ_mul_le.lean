@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_Complex_exists_contDiffOn_norm_one_sub_exp_sq_mul_log_eq_mul_add
-import Theorems.Thm_Real_exists_forall_norm_pow_mul_norm_iteratedFDeriv_mul_log_quadratic_le
-import Theorems.Thm_MeasureTheory_exists_forall_norm_integral_integral_cexp_mul_le_of_contDiff_of_periodic
-import Theorems.Thm_MeasureTheory_exists_forall_norm_integral_cexp_mul_mul_le_of_norm_iteratedFDeriv_le_mul_log
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_exists_contDiffOn_norm_one_sub_exp_sq_mul_log_eq_mul_add
+public import Theorems.Thm_Real_exists_forall_norm_pow_mul_norm_iteratedFDeriv_mul_log_quadratic_le
+public import Theorems.Thm_MeasureTheory_exists_forall_norm_integral_integral_cexp_mul_le_of_contDiff_of_periodic
+public import Theorems.Thm_MeasureTheory_exists_forall_norm_integral_cexp_mul_mul_le_of_norm_iteratedFDeriv_le_mul_log
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_norm_integral_integral_cexp_mul_normSq_log_germ_mul_le
 
 set_option autoImplicit false
@@ -47,14 +52,14 @@ lemma ψ_eq_one {u : ℝ} (hu : |u| ≤ 1 / 6) : ψ u = 1 := by
   unfold ψ; apply φ_of_le_one
   have : u ^ 2 ≤ (1 / 6) ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hu 2
-  nlinarith
+  linarith
 
 lemma ψ_eq_zero {u : ℝ} (hu : 1 / 4 ≤ |u|) : ψ u = 0 := by
   unfold ψ; apply φ_of_two_le
   have : (1 / 4) ^ 2 ≤ u ^ 2 := by
     have h := pow_le_pow_left₀ (by norm_num) hu 2
     rwa [sq_abs] at h
-  nlinarith
+  linarith
 
 noncomputable def χt (θ : ℝ) : ℝ := φ (8 * (1 - Real.cos (2 * Real.pi * θ)))
 
@@ -139,7 +144,7 @@ lemma W_eq_Ψ {p : ℝ × ℝ} (hp : |p.2| ≤ 1 / 2) : W p = Ψ p := by
 lemma W_hasCompactSupport : HasCompactSupport W := by
   apply HasCompactSupport.intro (K := Metric.closedBall (0 : ℝ × ℝ) 1) (isCompact_closedBall _ _)
   intro p hp
-  simp only [Metric.mem_closedBall, dist_zero_right, not_le] at hp
+  simp only [Metric.mem_closedBall, dist_zero_right] at hp
   exact W_eq_zero_of_le (by linarith)
 
 noncomputable def ψ₂ (p : ℝ × ℝ) : ℝ := φ (8 * p.2 ^ 2)
@@ -152,14 +157,14 @@ lemma ψ₂_eq_one {p : ℝ × ℝ} (hp : ‖p‖ < 1 / 3) : ψ₂ p = 1 := by
   have h := abs_snd_le p
   have : p.2 ^ 2 ≤ (1 / 3) ^ 2 := by
     rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (by linarith) 2
-  nlinarith
+  linarith
 
 lemma ψ₂_eq_zero {p : ℝ × ℝ} (hp : 1 / 2 ≤ |p.2|) : ψ₂ p = 0 := by
   unfold ψ₂; apply φ_of_two_le
   have : (1 / 2) ^ 2 ≤ p.2 ^ 2 := by
     have h := pow_le_pow_left₀ (by norm_num) hp 2
     rwa [sq_abs] at h
-  nlinarith
+  linarith
 
 noncomputable def zC (p : ℝ × ℝ) : ℂ := (p.1 / 2 : ℝ) + 2 * Real.pi * Complex.I * (p.2 : ℝ)
 
@@ -331,7 +336,7 @@ lemma exists_bound_of_periodic (f : ℝ × ℝ → ℝ) (hf : ContDiff ℝ (⊤ 
   have heq' : iteratedFDeriv ℝ i f q = iteratedFDeriv ℝ i f (q.1, θ') := heq
   rw [heq']
   apply hC i hi
-  simp only [hK, mem_prod, mem_Icc]
+  simp only [hK, mem_Icc]
   exact ⟨abs_le.1 hq, hθ'.1, hθ'.2.le⟩
 
 noncomputable def gR (p : ℝ × ℝ) : ℝ := γ p * (1 - Ψ p)
@@ -347,7 +352,7 @@ lemma gR_eventuallyEq_zero {p : ℝ × ℝ} (h : Complex.exp (zC p) = 1) :
     · exact isOpen_lt (continuous_abs.comp continuous_fst) continuous_const
     · exact isOpen_lt (continuous_abs.comp (continuous_snd.sub continuous_const)) continuous_const
   have hmem : p ∈ {q : ℝ × ℝ | |q.1| < 1 / 16 ∧ |q.2 - k| < 1 / 16} := by
-    simp only [mem_setOf_eq, h1, hk, abs_zero, sub_self]; norm_num
+    simp only [mem_setOf_eq, h1, hk, sub_self]; norm_num
   filter_upwards [hopen.mem_nhds hmem] with q hq
   simp only [gR, Ψ_eq_one_of_near k hq.1 hq.2, sub_self, mul_zero]
 
@@ -773,7 +778,7 @@ lemma F2_integrable : Integrable (F2 h ξ m) (volume : Measure (ℝ × ℝ)) := 
   apply (F2_continuous h hh ξ m).integrable_of_hasCompactSupport
   apply HasCompactSupport.intro (K := Metric.closedBall (0 : ℝ × ℝ) 1) (isCompact_closedBall _ _)
   intro p hp
-  simp only [Metric.mem_closedBall, dist_zero_right, not_le] at hp
+  simp only [Metric.mem_closedBall, dist_zero_right] at hp
   exact F2_eq_zero h ξ m p (by linarith)
 
 include hper in
@@ -800,7 +805,7 @@ lemma sing_slice (x : ℝ) :
   apply setIntegral_eq_integral_of_forall_compl_eq_zero
   intro θ hθ
   apply F2_eq_zero
-  simp only [mem_Ioc, not_and_or, not_lt, not_le] at hθ
+  simp only [mem_Ioc, not_and_or, not_lt] at hθ
   have : 1 / 4 ≤ |θ| := by
     rw [le_abs]
     rcases hθ with hθ | hθ

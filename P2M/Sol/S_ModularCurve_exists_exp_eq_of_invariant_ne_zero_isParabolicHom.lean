@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_isParabolicHom_periodHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_isParabolicHom_periodHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_exp_eq_of_invariant_ne_zero_isParabolicHom
 
 set_option linter.unusedSectionVars false
@@ -112,7 +117,7 @@ theorem eventuallyEq_log (hΦ : ContinuousAt Φ (τ : ℂ)) (hne : Φ τ ≠ 0)
   have hnorm : ‖L z - L τ - ℓ z‖ < 2 * π := by
     calc ‖L z - L τ - ℓ z‖ ≤ ‖L z - L τ‖ + ‖ℓ z‖ := norm_sub_le _ _
       _ < 1 + 1 := add_lt_add h1 h2
-      _ ≤ 2 * π := by nlinarith [Real.pi_gt_three]
+      _ ≤ 2 * π := by linarith [Real.pi_gt_three]
   have := eq_zero_of_exp_eq_one_of_norm_lt hone hnorm
   show L z = L τ + ℓ z
   linear_combination this
@@ -156,7 +161,7 @@ variable {Γ : Subgroup SL(2, ℤ)} {Φ : ℂ → ℂ}
 
 def Lext (L₀ : C(ℍ, ℂ)) (z : ℂ) : ℂ := L₀ (ofComplex z)
 
-theorem Lext_coe (τ : ℍ) : Lext L₀ τ = L₀ τ := by simp [Lext, ofComplex_apply]
+theorem Lext_coe (τ : ℍ) : Lext L₀ τ = L₀ τ := by simp [Lext]
 
 theorem continuousAt_Lext (τ : ℍ) : ContinuousAt (Lext L₀) (τ : ℂ) := by
   have h : ContinuousAt (Lext L₀ ∘ UpperHalfPlane.coe) τ := by
@@ -213,7 +218,7 @@ theorem mInt_spec (γ : Γ) (τ : ℍ) :
   (exists_int_coboundary L₀ hL₀ hinv γ γ.2).choose_spec τ
 
 theorem two_pi_I_ne_zero' : (2 * π * Complex.I : ℂ) ≠ 0 := by
-  simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  simp [Complex.I_ne_zero]
 
 theorem mInt_mul (γ δ : Γ) :
     mInt L₀ hL₀ hinv (γ * δ) = mInt L₀ hL₀ hinv γ + mInt L₀ hL₀ hinv δ := by

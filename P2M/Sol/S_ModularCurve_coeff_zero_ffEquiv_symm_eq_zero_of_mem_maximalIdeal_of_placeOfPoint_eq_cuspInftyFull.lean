@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_zero_ffEquiv_symm_eq_zero_of_mem_maximalIdeal_of_placeOfPoint_eq_cuspInftyFull
 set_option autoImplicit false
 noncomputable section
@@ -50,7 +56,7 @@ theorem isUnit_of_order_qexp_eq_zero (hx : M.placeOfPoint x = ModularCurve.cuspI
   have hw' : (G : ↥(ModularCurve.modularFunctionFieldFull p)) * (w : ↥(ModularCurve.modularFunctionFieldFull p)) = 1 := by
     have := congrArg (fun z : ModularCurve.qIntegersBar ℚ (ModularCurve.modularFunctionFieldFull p) =>
       (z : ↥(ModularCurve.modularFunctionFieldFull p))) hw
-    simpa using this
+    exact this
   have hh' : M.ffEquiv.symm (algebraMap (M.C.presheaf.stalk x.1) M.C.functionField h) =
       (w : ↥(ModularCurve.modularFunctionFieldFull p)) := hh
   refine isUnit_iff_exists_inv.mpr ⟨h, ?_⟩

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_natDegree_map_eq_card_roots_of_splits
 
 open scoped Polynomial
@@ -142,7 +148,7 @@ theorem main (n : ℕ) : ∀ p : A[X], p.natDegree = n → p.map σ ≠ 0 →
         refine Multiset.eq_zero_of_forall_notMem fun c hc => ?_
         have hc' := ((mem_roots hlin0).mp hc)
         have he : (1 - C β * X : A[X]).eval c = 1 - β * c := by
-          simp [eval_sub, eval_one, eval_mul, eval_C, eval_X]
+          simp [eval_sub, eval_one, eval_C, eval_X]
         rw [IsRoot.def, he, sub_eq_zero] at hc'
         have h1 : (1 : A) ∈ IsLocalRing.maximalIdeal A := by
           rw [hc']; exact Ideal.mul_mem_right _ _ hβmax

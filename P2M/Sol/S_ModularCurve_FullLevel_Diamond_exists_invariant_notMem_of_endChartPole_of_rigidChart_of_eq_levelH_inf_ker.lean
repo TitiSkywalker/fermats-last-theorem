@@ -1,25 +1,23 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 
-import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin
-import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
-import P2M.Util
+public import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin
+public import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_invariant_notMem_of_endChartPole_of_rigidChart_of_eq_levelH_inf_ker
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -159,7 +157,7 @@ theorem exists_valuationSubring_extension {k K : Type} [Field k] [Field K] [Alge
           refine ⟨((u⁻¹ : (↥V₀)ˣ) : ↥V₀), ((u⁻¹ : (↥V₀)ˣ) : ↥V₀).2, ?_⟩
           have h := congrArg (fun z : ↥V₀ => (z : ↥K₀)) u.mul_inv
           rw [hu] at h
-          simpa using h
+          exact h
         have : y = f := by
           have := eq_inv_of_mul_eq_one_right hy1
           rw [this, inv_inv]
@@ -192,7 +190,7 @@ theorem exists_valuationSubring_extension {k K : Type} [Field k] [Field K] [Alge
       have hK : (f : K) * ((((u⁻¹ : (↥V₀)ˣ) : ↥V₀) : ↥K₀) : K) = 1 := by
         have h := congrArg (fun z : ↥V₀ => ((z : ↥K₀) : K)) u.mul_inv
         rw [hu] at h
-        simpa using h
+        exact h
       have hv1 : V.valuation ((((u⁻¹ : (↥V₀)ˣ) : ↥V₀) : ↥K₀) : K) ≤ 1 :=
         (V.valuation_le_one_iff _).mpr (hsub _ hinv)
       have := mul_lt_one_of_lt_of_le hm hv1
@@ -213,7 +211,7 @@ theorem mem_maximalIdeal_comap_algEquiv_iff {k K : Type} [Field k] [Field K] [Al
       · exact ((u⁻¹ : (↥(V.comap (τ : K →+* K)))ˣ) : ↥(V.comap (τ : K →+* K))).2
       · have h := congrArg (fun z : ↥(V.comap (τ : K →+* K)) => (z : K)) u.mul_inv
         rw [hu] at h
-        simpa using h
+        exact h
     · rintro ⟨z, hz, hyz⟩
       exact IsUnit.of_mul_eq_one (b := (⟨z, hz⟩ : ↥(V.comap (τ : K →+* K)))) (Subtype.ext hyz)
   rw [key x hx hx']
@@ -231,7 +229,7 @@ theorem mem_maximalIdeal_comap_algEquiv_iff {k K : Type} [Field k] [Field K] [Al
       rw [map_mul, AlgEquiv.apply_symm_apply, map_one]
       have h := congrArg (fun z : ↥V => (z : K)) u.mul_inv
       rw [hu] at h
-      simpa using h
+      exact h
 
 theorem mem_valuationSubring_of_isIntegral {K : Type} [Field K] {R : Type} [CommRing R] [Algebra R K]
     (V : ValuationSubring K) (S : Set K) (hS : ∀ s : K, s ∈ S → s ∈ V) (hR : ∀ r : R, algebraMap R K r ∈ V)

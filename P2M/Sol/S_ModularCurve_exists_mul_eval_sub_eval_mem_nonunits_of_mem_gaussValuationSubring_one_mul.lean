@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_exists_polynomial_mul_aeval_eq_aeval_of_coeffMap
-import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_one
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ModularCurve_exists_polynomial_mul_aeval_eq_aeval_of_coeffMap
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mul_eval_sub_eval_mem_nonunits_of_mem_gaussValuationSubring_one_mul
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf
 attribute [-instance] AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -351,7 +354,7 @@ theorem clause0 (p : ℕ) [hp : Fact p.Prime] [NeZero p]
     have h1 : ((p : A) : AlgebraicClosure ℚ) ∈ A.nonunits := by simpa [ValuationSubring.LiesOverPrime] using hA
     have h2 : (p : A) ∈ IsLocalRing.maximalIdeal A := A.coe_mem_nonunits_iff.mp h1
     have : IsLocalRing.residue A (p : A) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr h2
-    simpa using this
+    exact this
   haveI : CharP (IsLocalRing.ResidueField A) p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hpk
   let θ : ZMod p →+* IsLocalRing.ResidueField A := ZMod.castHom (dvd_refl p) (IsLocalRing.ResidueField A)
   have hθinj : Function.Injective θ := θ.injective
@@ -510,7 +513,7 @@ theorem clause0 (p : ℕ) [hp : Fact p.Prime] [NeZero p]
   have hmul : z * (((u⁻¹ : W₀ˣ) : W₀) : ↥(modularFunctionFieldFull (1 * p))) = 1 := by
     have := congrArg (fun s : W₀ => (s : ↥(modularFunctionFieldFull (1 * p)))) u.mul_inv
     rw [hu] at this
-    first | exact_mod_cast this | simpa using this | (push_cast at this; exact this)
+    first | exact_mod_cast this | exact this | (push_cast at this; exact this)
   rw [hmul, map_one]
 
 end GaussResMain
@@ -578,7 +581,7 @@ theorem main (p : ℕ) [hp : Fact p.Prime] [NeZero p]
   have hmul : y * (((u⁻¹ : W₁ˣ) : W₁) : ↥(modularFunctionFieldFull (1 * p))) = 1 := by
     have := congrArg (fun s : W₁ => (s : ↥(modularFunctionFieldFull (1 * p)))) u.mul_inv
     rw [hu] at this
-    first | exact_mod_cast this | simpa using this | (push_cast at this; exact this)
+    first | exact_mod_cast this | exact this | (push_cast at this; exact this)
   have hzunit : IsUnit (⟨atkinLehnerInvolutionFull 1 p y, hzW₀⟩ : W₀) := by
     refine isUnit_iff_exists_inv.mpr ⟨⟨_, hvW₀⟩, ?_⟩
     apply Subtype.ext

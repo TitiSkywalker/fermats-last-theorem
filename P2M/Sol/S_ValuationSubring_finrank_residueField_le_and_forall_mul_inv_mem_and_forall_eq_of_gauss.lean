@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import Theorems.Thm_IsDiscreteValuationRing_primesOver_integralClosure_eq_range_of_finrank_le_sum_inertiaDeg
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import Theorems.Thm_IsDiscreteValuationRing_primesOver_integralClosure_eq_range_of_finrank_le_sum_inertiaDeg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_finrank_residueField_le_and_forall_mul_inv_mem_and_forall_eq_of_gauss
 
 set_option autoImplicit false
@@ -234,7 +239,7 @@ theorem residue_aeval (P : R[X]) (hP : aeval j P ∈ V) :
     | monomial n a =>
         have : (⟨aeval j (monomial n a), aeval_mem V hRV jV hjV' _⟩ : ↥V) = ⟨algebraMap R F a, hRV a⟩ * jV ^ n := by
           apply Subtype.ext
-          simp [aeval_monomial, hjV']
+          simp [hjV']
         rw [this, map_mul, map_pow, ← hcomp, Polynomial.map_monomial, aeval_monomial]
   exact key P
 
@@ -397,7 +402,7 @@ theorem P₁_ne_bot (h𝔪 : ∀ b ∈ IsLocalRing.maximalIdeal (Localization.At
     rw [mem_P₁_iff]
     exact h𝔪 x hx
   have hinj' : Function.Injective (algebraMap (Localization.AtPrime 𝔤) ↥(integralClosure (Localization.AtPrime 𝔤) F)) := fun a b h =>
-    hinj (by simpa using congrArg (fun y : ↥(integralClosure (Localization.AtPrime 𝔤) F) => (y : F)) h)
+    hinj (congrArg (fun y : ↥(integralClosure (Localization.AtPrime 𝔤) F) => (y : F)) h)
   rw [h0, Ideal.mem_bot, map_eq_zero_iff _ hinj'] at hmem
   exact hx0 hmem
 
@@ -634,7 +639,7 @@ theorem finite_and_finrank_eq_inertiaDeg_and_le
     have e1 : algebraMap (ResidueField B) (↥(integralClosure B F) ⧸ P₁) (Ideal.Quotient.mk (maximalIdeal B) x) =
         Ideal.Quotient.mk P₁ (algebraMap B ↥(integralClosure B F) x) := rfl
     have e2 : ∀ y, jj (Ideal.Quotient.mk P₁ y) = g' y := fun y => by
-      simp only [jj, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk]
+      simp only [jj, Ideal.quotEquivOfEq_mk]
       rfl
     rw [e1, e2]
     change (gL x : ResidueField ↥V) = g' (algebraMap B ↥(integralClosure B F) x)

@@ -1,9 +1,14 @@
-import Theorems.Thm_LocalParametrix_exists_continuous_hasCompactSupport_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top
-import Theorems.Thm_LocalParametrix_exists_continuous_hasCompactSupport_invariant_apply_eq_integral_add_integral_of_compactSpace
-import Theorems.Thm_NumberField_mixedEmbedding_sum_iteratedFDeriv_two_comp_conj_eq_of_mul_conjTranspose_eq_one
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import P2M.Util
+module
+public import Theorems.Thm_LocalParametrix_exists_continuous_hasCompactSupport_apply_eq_integral_iterate_sum_iteratedFDeriv_add_integral_of_span_eq_top
+public import Theorems.Thm_LocalParametrix_exists_continuous_hasCompactSupport_invariant_apply_eq_integral_add_integral_of_compactSpace
+public import Theorems.Thm_NumberField_mixedEmbedding_sum_iteratedFDeriv_two_comp_conj_eq_of_mul_conjTranspose_eq_one
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_conjInvariant_forall_exists_eq_sum_integral_comp_mul_archEntries
 
 set_option autoImplicit false
@@ -264,15 +269,15 @@ theorem real_rows (k : Matrix (Fin 2) (Fin 2) ℝ)
   have h10 := h 1 0
   have h01 := h 0 1
   have h11 := h 1 1
-  simp only [one_mul, zero_mul, add_zero, zero_add, one_pow, zero_pow two_ne_zero] at h10 h01 h11
+  simp only [one_mul, zero_mul, add_zero, zero_add, one_pow] at h10 h01 h11
   have hcross : k 0 0 * k 1 0 + k 0 1 * k 1 1 = 0 := by linear_combination (h11 - h10 - h01) / 2
   fin_cases i <;> fin_cases l
-  · simp only [Fin.sum_univ_two, Fin.zero_eta, Fin.isValue, if_true]; linear_combination h10
+  · simp only [Fin.sum_univ_two, Fin.zero_eta, if_true]; linear_combination h10
   · simp only [Fin.sum_univ_two, Fin.zero_eta, Fin.mk_one, Fin.isValue, zero_ne_one, if_false]
     linear_combination hcross
   · simp only [Fin.sum_univ_two, Fin.zero_eta, Fin.mk_one, Fin.isValue, one_ne_zero, if_false]
     linear_combination hcross
-  · simp only [Fin.sum_univ_two, Fin.mk_one, Fin.isValue, if_true]; linear_combination h01
+  · simp only [Fin.sum_univ_two, Fin.mk_one, if_true]; linear_combination h01
 
 theorem complex_rows (k : Matrix (Fin 2) (Fin 2) ℂ)
     (h : ∀ x y : ℂ, ‖x * k 0 0 + y * k 1 0‖ ^ 2 + ‖x * k 0 1 + y * k 1 1‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2)
@@ -289,7 +294,7 @@ theorem complex_rows (k : Matrix (Fin 2) (Fin 2) ℂ)
   have hI1 := key Complex.I 1
   simp only [one_mul, zero_mul, add_zero, zero_add, map_one, map_zero,
     Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
-    Complex.I_re, Complex.I_im, mul_one, mul_zero, zero_sub] at h10 h01 h11 hI1
+    Complex.I_re, Complex.I_im, mul_one, zero_sub] at h10 h01 h11 hI1
   have hre : (k 0 0).re * (k 1 0).re + (k 0 0).im * (k 1 0).im + (k 0 1).re * (k 1 1).re + (k 0 1).im * (k 1 1).im = 0 := by
     linear_combination (h11 - h10 - h01) / 2
   have him : (k 0 0).im * (k 1 0).re - (k 0 0).re * (k 1 0).im + (k 0 1).im * (k 1 1).re - (k 0 1).re * (k 1 1).im = 0 := by
@@ -518,7 +523,7 @@ theorem main (U : Set (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K)) (hU : U
       · exact ⟨hΦ, subset_rfl⟩
     · intro X
       rw [Fin.sum_univ_two]
-      simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one]
       by_cases hX : IsUnit (Matrix.det (Matrix.of X))
       ·
         set F : Ent K → ℂ := fun E => Φ (mulLeft K (Matrix.of X) E) with hF_def

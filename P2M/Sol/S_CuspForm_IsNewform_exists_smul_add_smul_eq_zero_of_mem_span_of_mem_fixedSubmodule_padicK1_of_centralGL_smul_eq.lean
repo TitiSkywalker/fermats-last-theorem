@@ -1,20 +1,24 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_fnTwist_of_fixed
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_sum_apply_padicToAdelic_eq_mul_of_mem_span_fnTwist
-import Theorems.Thm_CuspForm_HasNebentypus_qCoeff_hecke_eq_of_isAdelicLiftOfGamma1_of_sum_apply_padicToAdelic_eq
-import Theorems.Thm_CuspForm_heckeTLin_apply_eq_smul_iff
-import Theorems.Thm_CuspForm_IsNewform_iInf_eigenspace_heckeTLin_eq_span_singleton
-import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_fnTwist_of_fixed
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_sum_apply_padicToAdelic_eq_mul_of_mem_span_fnTwist
+public import Theorems.Thm_CuspForm_HasNebentypus_qCoeff_hecke_eq_of_isAdelicLiftOfGamma1_of_sum_apply_padicToAdelic_eq
+public import Theorems.Thm_CuspForm_heckeTLin_apply_eq_smul_iff
+public import Theorems.Thm_CuspForm_IsNewform_iInf_eigenspace_heckeTLin_eq_span_singleton
+public import Theorems.Thm_AutomorphicForm_ext_of_invariant_of_forall_glFin_eq_one_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_smul_add_smul_eq_zero_of_mem_span_of_mem_fixedSubmodule_padicK1_of_centralGL_smul_eq
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
@@ -383,7 +387,7 @@ private theorem dense_ratPoints :
     Rat.denseRange_cast.prod Rat.denseRange_cast
   have h2 : {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} =
       Complex.equivRealProdCLM ⁻¹' (Set.range ((↑) : ℚ → ℝ) ×ˢ Set.range ((↑) : ℚ → ℝ)) := by
-    ext w; simp [Set.mem_prod]
+    ext w; simp
   have hS : Dense {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} := by
     rw [h2]; exact h1.preimage Complex.equivRealProdCLM.toHomeomorph.isOpenMap
   exact hS.preimage UpperHalfPlane.isOpenEmbedding_coe.isOpenMap
@@ -419,8 +423,7 @@ private theorem exists_glFin_eq_one_and_smul_I_eq (z : UpperHalfPlane) (hx : (z 
   rw [UpperHalfPlane.coe_im] at hy
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
+  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
     Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
   apply Complex.ext <;> simp [← hx, ← hy]
 
@@ -452,14 +455,14 @@ theorem glFin_globalPoints_eq_map (δ : GL (Fin 2) ℚ) :
 
 private theorem mapGL_entry_int (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (a b : Fin 2) :
     ∃ n : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) a b = n :=
-  ⟨γ a b, by simp [Matrix.SpecialLinearGroup.mapGL]⟩
+  ⟨γ a b, by simp⟩
 
 private theorem mapGL_lowerLeft_of_mem_Gamma0 {N : ℕ} {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ∃ m : ℤ, ((Matrix.SpecialLinearGroup.mapGL ℚ γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) 1 0 = (N : ℚ) * m := by
   obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd (γ 1 0) N).mp (CongruenceSubgroup.Gamma0_mem.mp hγ)
   refine ⟨m, ?_⟩
-  simp [Matrix.SpecialLinearGroup.mapGL, hm]
+  simp [hm]
 
 theorem glFin_globalPoints_mapGL_mem_finiteLevelZero {N : ℕ} (hN : N ≠ 0) {γ : Matrix.SpecialLinearGroup (Fin 2) ℤ}
     (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
@@ -476,12 +479,12 @@ theorem map_castHom_mapGL (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 theorem mapGL_mem_GLPos (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) ∈ Matrix.GLPos (Fin 2) ℝ := by
   rw [Matrix.mem_glpos]
-  simp [Matrix.SpecialLinearGroup.mapGL]
+  simp
 
 end NewvectorLineC
 
@@ -539,7 +542,7 @@ private noncomputable def repZ' (i : Fin (p + 1)) : Matrix (Fin 2) (Fin 2) ℤ_[
 
 private theorem det_repZ' (i : Fin (p + 1)) : (repZ' p i).det = (p : ℤ_[p]) := by
   unfold repZ'
-  split_ifs <;> simp [Matrix.det_fin_two_of]
+  split_ifs <;> simp
 
 noncomputable def ρQ' (i : Fin (p + 1)) : GL (Fin 2) ℚ_[p] :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero ((repZ' p i).map (algebraMap ℤ_[p] ℚ_[p])) (by

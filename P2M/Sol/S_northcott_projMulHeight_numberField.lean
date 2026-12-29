@@ -1,11 +1,17 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.NumberTheory.Height.Northcott
-import Mathlib.NumberTheory.Height.Projectivization
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.NumberTheory.Height.Northcott
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_northcott_projMulHeight_numberField
 
 set_option autoImplicit false
@@ -40,8 +46,7 @@ theorem denIdeal_ne_bot (x : F) : denIdeal F x ≠ ⊥ := by
   refine ⟨b, ?_, hbne⟩
   rw [mem_denIdeal_iff]
   refine ⟨a, ?_⟩
-  have hbF : algebraMap (𝓞 F) F b ≠ 0 := by
-    simpa using (map_ne_zero_iff _ (NumberField.RingOfIntegers.coe_injective (K := F))).mpr hbne
+  have hbF : algebraMap (𝓞 F) F b ≠ 0 := (map_ne_zero_iff _ (NumberField.RingOfIntegers.coe_injective (K := F))).mpr hbne
   rw [← hab, mul_div_cancel₀ _ hbF]
 
 theorem absNorm_denIdeal_pos (x : F) : 0 < Ideal.absNorm (denIdeal F x) := by

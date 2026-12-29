@@ -1,43 +1,40 @@
-import Definitions.Def_EisensteinGeneral_FactorizationDatum
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_EisensteinGeneral_Arch_exists_complexKType
-import Theorems.Thm_EisensteinGeneral_Arch_exists_realKType
-import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
-import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
-import Theorems.Thm_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable
-import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
-import Theorems.Thm_EisensteinGeneral_LocalRam_integral_twisted_smooth_eq
-import Theorems.Thm_EisensteinGeneral_LocalRam_integral_twisted_smooth_eq_zero_of_exp_lt
-import Theorems.Thm_EisensteinGeneral_LocalUnr_integrable_twisted_and_integral_norm_eq
-import Theorems.Thm_EisensteinGeneral_LocalUnr_integral_twisted_eq
-import Theorems.Thm_EisensteinGeneral_LocalUnr_integral_twisted_eq_zero_of_exp_lt
-import Theorems.Thm_EisensteinGeneral_Piece_exists_summable_majorant_of_lattice_vanishing
-import Theorems.Thm_EisensteinGeneral_Piece_integrable_weyl_unipotent_mul_of_factorization
-import Theorems.Thm_EisensteinGeneral_Piece_integral_smul_add_mul_addChar_neg_mul_eq
-import Theorems.Thm_EisensteinGeneral_Unfolding_whittakerCoefficient_bruhatSeries_eq_of_isInducedSection
-import P2M.Util
+module
+public import Definitions.Def_EisensteinGeneral_FactorizationDatum
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Theorems.Thm_EisensteinGeneral_Arch_exists_complexKType
+public import Theorems.Thm_EisensteinGeneral_Arch_exists_realKType
+public import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
+public import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_adelicBox_mul_fourierIntegral_tensor_eq
+public import Theorems.Thm_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable
+public import Theorems.Thm_EisensteinGeneral_LocalRam_integrable_twisted_smooth
+public import Theorems.Thm_EisensteinGeneral_LocalRam_integral_twisted_smooth_eq
+public import Theorems.Thm_EisensteinGeneral_LocalRam_integral_twisted_smooth_eq_zero_of_exp_lt
+public import Theorems.Thm_EisensteinGeneral_LocalUnr_integrable_twisted_and_integral_norm_eq
+public import Theorems.Thm_EisensteinGeneral_LocalUnr_integral_twisted_eq
+public import Theorems.Thm_EisensteinGeneral_LocalUnr_integral_twisted_eq_zero_of_exp_lt
+public import Theorems.Thm_EisensteinGeneral_Piece_exists_summable_majorant_of_lattice_vanishing
+public import Theorems.Thm_EisensteinGeneral_Piece_integrable_weyl_unipotent_mul_of_factorization
+public import Theorems.Thm_EisensteinGeneral_Piece_integral_smul_add_mul_addChar_neg_mul_eq
+public import Theorems.Thm_EisensteinGeneral_Unfolding_whittakerCoefficient_bruhatSeries_eq_of_isInducedSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Piece_exists_entire_partialEulerProduct_mul_eq_whittakerCoefficient_and_summable_majorant
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -341,7 +338,7 @@ private theorem pc_norm_cpow_neg_two_mul_le {N : ℕ} (hN : 1 ≤ N) {R : ℝ} {
   refine Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN) ?_
   have h := Complex.abs_re_le_norm s
   have h' := neg_abs_le s.re
-  simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+  simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
   linarith
 
 private theorem pc_norm_cpow_neg_two_mul_add_one_le {N : ℕ} (hN : 1 ≤ N) {R : ℝ} {s : ℂ} (hs : ‖s‖ ≤ R) :
@@ -351,7 +348,7 @@ private theorem pc_norm_cpow_neg_two_mul_add_one_le {N : ℕ} (hN : 1 ≤ N) {R 
   have h := Complex.abs_re_le_norm s
   have h' := neg_abs_le s.re
   simp only [Complex.neg_re, Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul,
-    sub_zero, Complex.one_re]
+    Complex.one_re]
   linarith
 
 private theorem pc_geom_norm_le {χϖ : ℂ} (hχ : ‖χϖ‖ = 1) {N : ℕ} (hN : 1 ≤ N) (M : ℕ) {R : ℝ} {s : ℂ}
@@ -560,16 +557,16 @@ private theorem pc_corrOff_differentiable (χϖ : ℂ) {N : ℕ} (hN : 0 < N) (e
   by_cases he : e ≤ 0
   · simp only [he, ↓reduceIte]
     exact pc_geom_differentiable χϖ hN _
-  · simp only [he, ↓reduceIte]
+  · simp only [he]
     exact differentiable_const 0
 
 private theorem pc_corrOn_differentiable {N : ℕ} (hN : 0 < N) (n : ℤ) (c m : ℕ) (e : ℤ) (μ𝒪 : ℝ) (c₀ : ℂ)
     (sh : ℕ → ℂ) : Differentiable ℂ (pc_corrOn N n c m e μ𝒪 c₀ sh) := by
   unfold pc_corrOn
   by_cases he : e ≤ n + (max m c : ℕ)
-  · simp only [he, ↓reduceIte]
+  · simp only [he]
     exact (pc_ram_differentiable hN _ c₀ sh).const_mul _
-  · simp only [he, ↓reduceIte]
+  · simp only [he]
     exact differentiable_const 0
 
 private theorem pc_corrOff_spec (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
@@ -664,7 +661,7 @@ private theorem pc_norm_mul_cpow_lt_one {χϖ : ℂ} (hχ : ‖χϖ‖ = 1) {N :
     ‖χϖ * ((N : ℕ) : ℂ) ^ (-(2 * s))‖ < 1 := by
   rw [norm_mul, hχ, one_mul, Complex.norm_natCast_cpow_of_pos (by omega)]
   refine Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hN) ?_
-  simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+  simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul]
   linarith
 
 open scoped Classical in
@@ -826,7 +823,7 @@ private theorem pc_excess_bounds (F : Type) [Field F] [NumberField F] (v : Heigh
   · rw [sub_nonneg, ← div_eq_mul_inv, le_div_iff₀ h1x]
     linarith
   · rw [← div_eq_mul_inv, div_sub_one h1x.ne', div_le_iff₀ h1x]
-    nlinarith [hkey, hxN0, hxN, hx0]
+    linarith [hkey, hxN0, hxN, hx0]
 
 private theorem pc_fac_hint (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
     [MeasurableSpace (v.adicCompletion F)] [BorelSpace (v.adicCompletion F)]
@@ -1134,7 +1131,7 @@ private theorem pc_fin_fourier_eq (F : Type) [Field F] [NumberField F] (ψ : Add
   have hfh : Function.HasFiniteMulSupport fun v => h v (x v) := by
     refine hT.subset fun v hv => ?_
     by_contra hvT
-    simp only [Set.mem_union, Set.mem_setOf_eq, Finset.mem_coe, not_or, not_not] at hvT
+    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hvT
     exact hv (hone v hvT.1.1 _ hvT.1.2)
   have hfψ : Function.HasFiniteMulSupport fun v => ψv v ((-(x * w)) v) := by
     refine hT.subset fun v hv => ?_

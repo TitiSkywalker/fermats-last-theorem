@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -47,7 +53,7 @@ theorem coe_smul_mul_jFactor (g : SL(2, ℤ)) (τ : ℍ) :
 theorem binarySubst_line (M : Matrix (Fin 2) (Fin 2) ℤ) (τ : ℂ) :
     binarySubst ℂ M (C τ * X 0 + X 1)
       = C ((M 0 0 : ℂ) * τ + (M 0 1 : ℂ)) * X 0 + C ((M 1 0 : ℂ) * τ + (M 1 1 : ℂ)) * X 1 := by
-  simp only [map_add, map_mul, binarySubst_C, binarySubst_X, Fin.sum_univ_two, Fin.isValue]
+  simp only [map_add, map_mul, binarySubst_C, binarySubst_X, Fin.sum_univ_two]
   ring
 
 theorem binaryFormRepSL_linePow (g : SL(2, ℤ)) (τ : ℍ) :

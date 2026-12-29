@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_map_eq_veluQuotient_and_map_residue_eq_veluQuotient_reduceHom
 
 set_option autoImplicit false
@@ -162,7 +168,7 @@ theorem solution
 
   have hTres : TA.image (Prod.map (residue A) (residue A)) =
       (W.map (residue A)).oddOrderSummingSet (reduceHom hΔ Q) n := by
-    simp only [TA, WeierstrassCurve.oddOrderSummingSet, Finset.image_image]
+    simp only [TA, Finset.image_image]
     refine Finset.image_congr fun m hm => ?_
     rw [Finset.mem_coe, Finset.mem_Icc] at hm
     obtain ⟨x, y, h, hx, hP⟩ := hmem m hm.1 hm.2

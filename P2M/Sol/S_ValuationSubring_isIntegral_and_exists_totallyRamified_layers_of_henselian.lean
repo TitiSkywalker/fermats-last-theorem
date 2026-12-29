@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
 
 set_option autoImplicit false
@@ -172,9 +177,9 @@ theorem ValuationSubring.layer_pack
     exact h1.map (IsScalarTower.toAlgHom ↥A₀ ↥K' ↥L)
   · obtain ⟨u, v, huv, hϖn⟩ := hrel ϖ hϖ
     refine ⟨((u : ↥K') : ↥L), ((v : ↥K') : ↥L), (hO'mem _).mp u.2, (hO'mem _).mp v.2, ?_, ?_⟩
-    · have := congrArg (fun t : ↥O' => (((t : ↥K') : ↥L))) huv; simpa using this
+    · have := congrArg (fun t : ↥O' => (((t : ↥K') : ↥L))) huv; exact this
     · have := congrArg (fun t : ↥K' => (t : ↥L)) hϖn
-      simpa using this
+      exact this
 
 end Pack
 

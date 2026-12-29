@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_isOpen_setOf_restrictScalars_smul_points_eq
 
 set_option autoImplicit false
@@ -29,10 +35,10 @@ theorem pointMap_eq_of_forall {v : ℕ} (f : G.Point L v) (τ : L ≃ₐ[K] L)
   set ψ : G.level v →ₗ[R] L :=
     ((τ.restrictScalars R : L ≃ₐ[R] L) : L →ₐ[R] L).toLinearMap ∘ₗ φ with hψ
   have hψφ : ψ = φ := b.ext fun i => by
-    simp only [hψ, hφ, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply]
+    simp only [hφ, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply]
     exact hτ i
   have := LinearMap.congr_fun hψφ a
-  simp only [hψ, hφ, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply] at this
+  simp only [hφ, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply] at this
   exact this
 
 end HTCONT

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import P2M.Util
-import P2M.Sol.S_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import P2M.Sol.S_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

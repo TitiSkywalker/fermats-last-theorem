@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

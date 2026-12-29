@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_TwoChartCech_isLocallyConstant_fibreEulerChar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_TwoChartCech_isLocallyConstant_fibreEulerChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_sub_finrank_coker_baseChange_eq
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
@@ -132,13 +137,13 @@ theorem flat_prod {R : Type u} [CommRing R] {M N : Type u} [AddCommGroup M] [Mod
       ((f.rTensor M).prodMap (f.rTensor N)) ∘ₗ (TensorProduct.prodRight R R P M N).toLinearMap := by
     apply TensorProduct.ext'
     intro p mn
-    simp [TensorProduct.prodRight_tmul]
+    simp
   have hinj : Function.Injective ((TensorProduct.prodRight R R Q M N).toLinearMap ∘ₗ f.rTensor (M × N)) := by
     rw [key]
     exact (Function.Injective.prodMap (Module.Flat.rTensor_preserves_injective_linearMap f hf)
       (Module.Flat.rTensor_preserves_injective_linearMap f hf)).comp
         (TensorProduct.prodRight R R P M N).injective
-  exact fun x y h => hinj (by simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, h])
+  exact fun x y h => hinj (by simp only [LinearMap.coe_comp, Function.comp_apply, h])
 
 theorem flat_sections {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (.of R)) [Flat c]
     {U : X.Opens} (hU : IsAffineOpen U) :
@@ -191,8 +196,7 @@ theorem main (R : Type u) [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     haveI h𝔭p : 𝔭.asIdeal.IsPrime := 𝔭.isPrime
     letI : Algebra 𝔭.asIdeal.ResidueField L :=
       (Ideal.ResidueField.lift 𝔭.asIdeal (algebraMap R L) le_rfl (fun x hx => by
-        simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff, isUnit_iff_ne_zero, ne_eq,
-          ← RingHom.mem_ker]
+        simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff, isUnit_iff_ne_zero, ne_eq]
         exact hx)).toAlgebra
     haveI : IsScalarTower R 𝔭.asIdeal.ResidueField L :=
       IsScalarTower.of_algebraMap_eq fun r =>

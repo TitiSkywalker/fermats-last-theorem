@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Integral.Pi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_integral_twistedCentralizer_eq_mul_integral_mul_prod_integral_of_isHaarMeasure
 
 set_option autoImplicit false
@@ -139,7 +144,7 @@ theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
     (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
   ext x
   simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
+    semiLocalIntegers]
 
 theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
     (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
@@ -361,7 +366,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
@@ -971,7 +976,7 @@ theorem integral_testFnH_eq :
   rw [h]
   have ha : ∫ x : B.Ha, testFa B x ∂τa = τa.real (archCompactH B : Set B.Ha) := by
     rw [hfa_eq, integral_indicator_const _ hmeasA]
-    simp [Complex.real_smul]
+    simp
   have h1 : ∀ v ∈ S, ∫ t : B.Hv v,
       (semiLocalIntegralSet K L v).indicator (fun _ => (1 : ℂ)) (t : Gsl K L v) ∂(τf v) = 1 := by
     intro v _

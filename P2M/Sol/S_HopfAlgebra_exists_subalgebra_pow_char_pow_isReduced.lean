@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
 
 set_option autoImplicit false
@@ -99,7 +105,7 @@ theorem solution
     obtain ⟨x, hx, hxq⟩ := (memK' y).mp y.2
     have hyn : (y : H) ^ n = 0 := by
       have := congrArg Subtype.val hn
-      simpa using this
+      exact this
     have hxn : (⟨x, hx⟩ : ↥K) ∈ nilradical ↥K := by
       refine ⟨p ^ r * n, Subtype.ext ?_⟩
       show x ^ (p ^ r * n) = 0
@@ -108,7 +114,7 @@ theorem solution
     have hxm : x ^ m = 0 := by
       have h1 := Ideal.pow_mem_pow hxn m
       rw [hm, Ideal.zero_eq_bot, Ideal.mem_bot] at h1
-      simpa using congrArg Subtype.val h1
+      exact congrArg Subtype.val h1
     apply Subtype.ext
     show (y : H) = 0
     rw [hxq, ← Nat.add_sub_cancel' hr, pow_add, hxm, zero_mul]

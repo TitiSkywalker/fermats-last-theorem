@@ -1,10 +1,14 @@
-import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_isDomain_isLocalRing_moduleFinite_eq_prod_X_sub_C_of_monic_of_coeff_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -90,7 +94,7 @@ theorem solution
       rw [List.map_ofFn]
       rfl
     rw [h1, List.prod_ofFn]
-    exact Fintype.prod_equiv (finCongr hlen) _ _ (fun j => by simp [rL, finCongr])
+    exact Fintype.prod_equiv (finCongr hlen) _ _ (fun j => by simp [rL])
   have hprodV : P.map (algebraMap S ↥V) = ∏ i, (Polynomial.X - Polynomial.C (r i)) := by
     apply Polynomial.map_injective (algebraMap ↥V L) Subtype.val_injective
     rw [Polynomial.map_map, ← IsScalarTower.algebraMap_eq S ↥V L, Polynomial.map_prod]

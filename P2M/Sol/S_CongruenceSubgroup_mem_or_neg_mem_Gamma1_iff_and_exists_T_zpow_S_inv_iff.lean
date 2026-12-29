@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_mem_or_neg_mem_Gamma1_iff_and_exists_T_zpow_S_inv_iff
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem coe_mul_T_zpow_mul_S_inv (β : SL(2, ℤ)) (j : ℤ) :
     fin_cases i <;> fin_cases j <;> simp
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, hS]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 end GCusp
 
@@ -102,11 +108,11 @@ theorem solution
     · rintro ⟨j, h | h⟩
       · obtain ⟨-, h11, -⟩ := (hmem _).mp h
         rw [GCusp.coe_mul_T_zpow_mul_S_inv] at h11
-        simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one] at h11
+        simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h11
         exact Or.inl h11
       · obtain ⟨-, h11, -⟩ := (hmem _).mp h
         rw [hneg, GCusp.coe_mul_T_zpow_mul_S_inv] at h11
-        simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one] at h11
+        simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h11
         push_cast at h11
         right
         have h' : -(c : ZMod N) = 1 := h11
@@ -115,7 +121,7 @@ theorem solution
       ·
         refine ⟨-d, Or.inl ((hmem _).mpr ?_)⟩
         rw [GCusp.coe_mul_T_zpow_mul_S_inv]
-        simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+        simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
         push_cast
         have hc1 : (c : ZMod N) = 1 := h10
         refine ⟨?_, hc1, ?_⟩
@@ -128,7 +134,7 @@ theorem solution
       ·
         refine ⟨d, Or.inr ((hmem _).mpr ?_)⟩
         rw [hneg, hneg, hneg, GCusp.coe_mul_T_zpow_mul_S_inv]
-        simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+        simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
         push_cast
         have hc1 : (c : ZMod N) = -1 := h10
         refine ⟨?_, ?_, ?_⟩

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isPullback_chartFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isPullback_chartInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_chartIncl_comp_chartBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isLocalization_chartAlg
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isPullback_chartFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isPullback_chartInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_chartIncl_comp_chartBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_isPullback_toBase_of_isLocalization
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ variable (R' : Type u) [CommRing R'] [Algebra R R'] [Algebra R' F] [IsScalarTowe
 theorem fFin_comp_Spec_chartBaseChange :
     fFin R' F j ≫ Spec.map (CommRingCat.ofHom (chartBaseChange R F R' {j})) =
       Spec.map (CommRingCat.ofHom (chartBaseChange R F R' {j, j⁻¹})) ≫ fFin R F j := by
-  simp only [fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rw [chartIncl_comp_chartBaseChange R F R' (sFin_subset F j)]
 
 theorem fInf_comp_Spec_chartBaseChange :
@@ -172,7 +177,7 @@ theorem injective_Spec_chartBaseChange (S : Set F) :
   letI : Algebra (chartAlg R F S) (chartAlg R' F S) := (chartBaseChange R F R' S).toAlgebra
   haveI := isLocalization_chartAlg R F R' M S
   intro x y h
-  simp only [Spec.map_apply, CommRingCat.hom_ofHom] at h
+  simp only [Spec.map_apply] at h
   exact PrimeSpectrum.localization_comap_injective (chartAlg R' F S)
     (M.map (algebraMap R (chartAlg R F S))) h
 

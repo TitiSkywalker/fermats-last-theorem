@@ -1,6 +1,12 @@
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsOrder_exists_zmod_prod_section_of_relIndex_eq_sq
+module
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsOrder_exists_zmod_prod_section_of_relIndex_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

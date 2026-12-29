@@ -1,11 +1,18 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Algebra.Field.ZMod
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.Algebra.Field.ZMod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LevelRaising_exists_mem_range_of_forall_exists_add_dvd
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open Polynomial
@@ -86,7 +93,7 @@ private lemma τQuot_pow_mk (n : ℕ) (x : C₀) :
     ((τQuot τ₁ τ₀ β hβτ) ^ n) (Submodule.Quotient.mk x) = Submodule.Quotient.mk ((τ₀ ^ n) x) := by
   induction n generalizing x with
   | zero => simp
-  | succ n ih => simp only [pow_succ, Module.End.mul_apply]; exact ih (τ₀ x)
+  | succ n ih => simp only [pow_succ]; exact ih (τ₀ x)
 
 omit [Module.Finite ℤ C₀] in
 private lemma aeval_τQuot_mk (s : ℤ[X]) (x : C₀) :

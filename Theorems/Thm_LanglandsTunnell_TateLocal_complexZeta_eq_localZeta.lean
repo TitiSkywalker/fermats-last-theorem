@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open MeasureTheory LanglandsTunnell.TateLocal LanglandsTunnell.ArchPlace

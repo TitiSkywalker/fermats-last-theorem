@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSymmTwoCocycle_subst_act_and_subst_act_add
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_act_smul_eq_subst_act_add_addCoboundary
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_eq_addCoboundary_of_forall_subst_act_eq_smul_add
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_varpi_smul_eq_subst_varpi_add_addCoboundary
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSymmTwoCocycle_subst_act_and_subst_act_add
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_act_smul_eq_subst_act_add_addCoboundary
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_eq_addCoboundary_of_forall_subst_act_eq_smul_add
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_varpi_smul_eq_subst_varpi_add_addCoboundary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_forall_cocycleTuple_eq_smul_add_addCoboundary_of_not_and
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq Deformation.DieudonneDatum.mk.sizeOf_spec Deformation.HondaSystem.mk.injEq Deformation.DieudonneDatum.mk.injEq Deformation.HondaSystem.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -202,7 +207,7 @@ theorem rho_mk (φ : Series k) (hφ : ∀ i, constantCoeff (φ i) = 0)
     rho X₀ φ hφ hB (mk X₀ Γ) = mk X₀ (subst (pullF φ) Γ) := by
   show (Bc X₀.F).mapQ (Bc X₀.F) _ _ (Submodule.Quotient.mk Γ) = Submodule.Quotient.mk _
   rw [Submodule.mapQ_apply]
-  simp only [LinearMap.coe_restrictScalars, AlgHom.toLinearMap_apply, MvPowerSeries.substAlgHom_apply]
+  simp only [AlgHom.toLinearMap_apply, MvPowerSeries.substAlgHom_apply]
 
 def mv (M : Matrix (Fin 2) (Fin 2) k) (x : Fin 2 → Q X₀) : Fin 2 → Q X₀ := fun l => ∑ i, M l i • x i
 
@@ -454,7 +459,7 @@ theorem main
       simp [hP, hPi, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
   have hPiP : Pi * P = 1 := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [hP, hPi, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [hP, hPi, Matrix.mul_apply] <;> field_simp <;> ring
 
   let χ₁ : Zp2 q →+* k := j₀.comp (WittVector.frobenius (p := q) (R := GaloisField q 2))
   set D : Zp2 q → Matrix (Fin 2) (Fin 2) k := fun a => !![j₀ a, 0; 0, χ₁ a] with hD
@@ -465,17 +470,17 @@ theorem main
     have e0' : ∀ i, MvFormalGroup.linearPart (X₀.act a) i 0 * v₀ 0 +
         MvFormalGroup.linearPart (X₀.act a) i 1 * v₀ 1 = j₀ a * v₀ i := fun i => by
       have := congrFun e0 i
-      simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+      simpa [Matrix.mulVec, Fin.sum_univ_two] using this
     have e1' : ∀ i, MvFormalGroup.linearPart (X₀.act a) i 0 * v₁ 0 +
         MvFormalGroup.linearPart (X₀.act a) i 1 * v₁ 1 = χ₁ a * v₁ i := fun i => by
       have := congrFun e1 i
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at this
+      simp [Matrix.mulVec, Fin.sum_univ_two] at this
       exact this
     ext i j
     fin_cases j
     · simp [hP, hD, Matrix.mul_apply, Fin.sum_univ_two]
       linear_combination e0' i
-    · simp [hP, hD, Matrix.mul_apply, Fin.sum_univ_two]
+    · simp [hP, hD, Matrix.mul_apply]
       linear_combination e1' i
 
   set L : Matrix (Fin 2) (Fin 2) k := MvFormalGroup.linearPart X₀.varpi with hL

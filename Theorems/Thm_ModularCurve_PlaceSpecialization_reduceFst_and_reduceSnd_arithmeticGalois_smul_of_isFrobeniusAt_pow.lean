@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_reduceFst_and_reduceSnd_arithmeticGalois_smul_of_isFrobeniusAt_pow
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_reduceFst_and_reduceSnd_arithmeticGalois_smul_of_isFrobeniusAt_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 p2m_open "AlgebraicCurve IsLocalRing ModularCurve~arithFrobC_smul_eq_frobOnPlacesGeomLevel ModularCurve.PlaceSpecialization"

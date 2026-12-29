@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_MumfordTruncation
-import Theorems.Thm_TwoChartCech_Mumford_flat_K0
-import Theorems.Thm_TwoChartCech_Mumford_finite_K0
-import Theorems.Thm_TwoChartCech_Mumford_bijective_kerMapBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_MumfordTruncation
+public import Theorems.Thm_TwoChartCech_Mumford_flat_K0
+public import Theorems.Thm_TwoChartCech_Mumford_finite_K0
+public import Theorems.Thm_TwoChartCech_Mumford_bijective_kerMapBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_mumfordTruncation_of_flat_complex
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem prodRight_apply_eq_baseChange (A : Type u) [CommRing A] [Algebra R A] {M
       = (((LinearMap.fst R M N).baseChange A) w, ((LinearMap.snd R M N).baseChange A) w) := by
   induction w using TensorProduct.induction_on with
   | zero => simp only [map_zero]; exact rfl
-  | tmul a x => simp [TensorProduct.prodRight_tmul]
+  | tmul a x => simp
   | add x y hx hy => simp only [map_add, hx, hy, Prod.mk_add_mk]
 
 theorem prodRight_subtype_baseChange (A : Type u) [CommRing A] [Algebra R A] (z : A ⊗[R] K0 d1) :
@@ -61,7 +66,7 @@ theorem coprod_baseChange_apply (A : Type u) [CommRing A] [Algebra R A]
         + ((lift d1).baseChange A) ((TensorProduct.prodRight R A A C1 (Fin (rank d1) → R)) w).2 := by
   induction w using TensorProduct.induction_on with
   | zero => simp only [map_zero, Prod.fst_zero, Prod.snd_zero, add_zero]
-  | tmul a x => simp [TensorProduct.prodRight_tmul, LinearMap.coprod_apply, TensorProduct.tmul_add]
+  | tmul a x => simp [TensorProduct.prodRight_tmul, TensorProduct.tmul_add]
   | add x y hx hy => simp only [map_add, hx, hy, Prod.fst_add, Prod.snd_add]; abel
 
 def stepDiff : C0 →ₗ[R] K0 d1 :=
@@ -141,7 +146,7 @@ theorem h1ToCoker_exact :
   refine le_antisymm ?_ ?_
   · rw [LinearMap.range_le_ker_iff]
     refine Submodule.linearMap_qext _ (LinearMap.ext fun x => ?_)
-    simp only [LinearMap.comp_apply, Submodule.mkQ_apply, h1ToCoker, Submodule.liftQ_apply, cokerToFree,
+    simp only [Submodule.mkQ_apply, h1ToCoker, Submodule.liftQ_apply, cokerToFree,
       LinearMap.zero_comp, LinearMap.zero_apply]
     exact LinearMap.congr_fun (dK_comp_kerToK0 d1) x
   · rintro w hw
@@ -151,10 +156,10 @@ theorem h1ToCoker_exact :
     have hv : v = 0 := hw
     have hx : x ∈ LinearMap.ker d1 := by
       have hxv' : d1 x + lift d1 v = 0 := by
-        have := (LinearMap.mem_ker).mp hxv; simpa [LinearMap.coprod_apply] using this
-      rw [LinearMap.mem_ker]; simpa [hv, map_zero, add_zero] using hxv'
+        have := (LinearMap.mem_ker).mp hxv; simpa using this
+      rw [LinearMap.mem_ker]; simpa [hv, map_zero] using hxv'
     refine ⟨Submodule.Quotient.mk ⟨x, hx⟩, ?_⟩
-    simp only [h1ToCoker, Submodule.liftQ_apply, LinearMap.comp_apply, Submodule.mkQ_apply]
+    simp only [h1ToCoker, Submodule.liftQ_apply, LinearMap.comp_apply]
     exact congrArg _ (Subtype.ext (Prod.ext rfl hv.symm))
 
 variable [IsNoetherianRing R]
@@ -471,7 +476,7 @@ theorem solution
         ((LinearMap.range (d 0)).comap (LinearMap.ker T.d').subtype)
         (LinearEquiv.ofEq _ _ T.hker.symm) ?_)
     ext ⟨x, hx⟩
-    simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range]
+    simp only [Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range]
     refine ⟨?_, fun ⟨y, hy⟩ => ⟨⟨x, T.hker.symm ▸ hx⟩, ⟨y, hy⟩, rfl⟩⟩
     rintro ⟨⟨y, hy⟩, ⟨z, hz⟩, heq⟩
     exact ⟨z, hz.trans (congrArg Subtype.val heq)⟩

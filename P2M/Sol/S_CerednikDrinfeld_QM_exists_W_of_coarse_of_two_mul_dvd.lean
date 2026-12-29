@@ -1,10 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_exists_atkinLehner_involution_of_isUnit
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isAtkinLehnerQuotient_of_iso_of_iso
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_IsCoarseModuli_exists_atkinLehner_involution_of_isUnit
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_semilinearAut_baseAut_eq_and_pointEquivPlace_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_W_of_coarse_of_two_mul_dvd
 attribute [-instance] CerednikDrinfeld.CosetGraph.projGraphAction CerednikDrinfeld.CosetGraph.projVertMulAction CerednikDrinfeld.CosetGraph.awayVertMulAction CerednikDrinfeld.CosetGraph.actionKer_normal CerednikDrinfeld.CosetGraph.vertMulAction CerednikDrinfeld.Mumford.dartAction instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra
 attribute [-instance] TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb
@@ -37,12 +40,12 @@ theorem CerednikDrinfeld.QM.FakeEllipticCurve.iso_refl_aux
   refine ⟨CategoryTheory.Iso.refl E.A, by simp, ?_, ?_, ?_⟩
   · intro T t P Q
     have hP : ∀ (he : (CategoryTheory.Iso.refl E.A).hom ≫ E.f = E.f) (R : SchemeHomOver t E.f),
-        mapPt (CategoryTheory.Iso.refl E.A).hom he R = R := fun he R => Subtype.ext (by simp [mapPt])
+        mapPt (CategoryTheory.Iso.refl E.A).hom he R = R := fun he R => Subtype.ext (by simp)
     simp only [hP]
   · intro x; simp
   · intro T t P
     have hP : ∀ (he : (CategoryTheory.Iso.refl E.A).hom ≫ E.f = E.f) (R : SchemeHomOver t E.f),
-        mapPt (CategoryTheory.Iso.refl E.A).hom he R = R := fun he R => Subtype.ext (by simp [mapPt])
+        mapPt (CategoryTheory.Iso.refl E.A).hom he R = R := fun he R => Subtype.ext (by simp)
     simp only [hP]
 
 theorem pt_fst_congr' {B : Type} [CommRing B] {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {X : Scheme.{0}} {πX : X ⟶ Spec (CommRingCat.of B)}
@@ -176,5 +179,5 @@ theorem solution
   obtain ⟨g₁, hg₁b, hg₁⟩ := build q' (Or.inr rfl)
   refine ⟨fun i => if i = 0 then g₀ else g₁, ?_, ?_, ?_⟩
   · intro i c; fin_cases i <;> simp [hg₀b, hg₁b]
-  · intro P; simpa using hg₀ P
-  · intro P; simpa using hg₁ P
+  · intro P; exact hg₀ P
+  · intro P; exact hg₁ P

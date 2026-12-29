@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import P2M.Util
-import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_pi_eq_and_rho_eq_baseChangeAlong
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_exists_pi_eq_and_rho_eq_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 open Polynomial

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_lift_comp_eq_of_isPullback_of_isAffine_of_isNilpotent
 
 set_option autoImplicit false
@@ -46,15 +52,14 @@ theorem isPushout_quotient :
   · ext a; rfl
   · ext t
     obtain ⟨x, rfl⟩ := hπ t
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom, πbar_apply,
-      Ideal.Quotient.lift_mk]
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom, πbar_apply]
     have := CategoryTheory.congr_fun s.condition x
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
     exact this
   · intro s m hm₁ hm₂
     ext a
     have := CategoryTheory.congr_fun hm₁ a
-    simpa using this
+    exact this
 
 end Pushout
 

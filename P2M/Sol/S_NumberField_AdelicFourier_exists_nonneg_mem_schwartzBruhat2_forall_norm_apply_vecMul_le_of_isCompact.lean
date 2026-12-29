@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_nonneg_mem_schwartzBruhat2_forall_norm_apply_vecMul_le_of_isCompact
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem exists_level_mul_pow_le (hc : 0 < c) (N : ℕ) :
     have h2 : (2 : ℝ) ^ n - 1 ≤ c⁻¹ * ‖z‖ := by
       rw [le_inv_mul_iff₀' hc]
       linarith [hz, mul_comm c ((2 : ℝ) ^ n - 1)]
-    nlinarith [norm_nonneg z, inv_pos.2 hc]
+    linarith [norm_nonneg z, inv_pos.2 hc]
   have h3 : ((2 : ℝ) ^ n) ^ N ≤ (1 + c⁻¹) ^ N * (1 + ‖z‖) ^ N := by
     rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) h1 N
   calc ‖g z‖ * ((2 : ℝ) ^ n) ^ N ≤ ‖g z‖ * ((1 + c⁻¹) ^ N * (1 + ‖z‖) ^ N) :=

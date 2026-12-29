@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_RepPi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_RepPi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GroupCohomology_RepPi_nonempty_tateHneg1_obj_linearEquiv
 
 set_option autoImplicit false
@@ -33,9 +39,9 @@ theorem solution {k G ι : Type u} [CommRing k] [Group G] [Fintype G]
       · intro h _ hne; simp [Pi.single_eq_of_ne hne]
       · intro h; exact absurd (Finset.mem_univ g) h
     · rintro a b - - ⟨wa, rfl⟩ ⟨wb, rfl⟩
-      exact ⟨wa + wb, by simp [Finset.sum_add_distrib, map_add]; abel⟩
+      exact ⟨wa + wb, by simp [Finset.sum_add_distrib]; abel⟩
     · rintro c a - ⟨w, rfl⟩
-      exact ⟨c • w, by simp [Finset.smul_sum, smul_sub, map_smul]⟩
+      exact ⟨c • w, by simp [Finset.smul_sum, smul_sub]⟩
 
   let cC : P.ρ.Coinvariants →ₗ[k] ((i : ι) → (F i).ρ.Coinvariants) :=
     Representation.Coinvariants.lift P.ρ (LinearMap.pi fun i => Representation.Coinvariants.mk (F i).ρ ∘ₗ LinearMap.proj i)

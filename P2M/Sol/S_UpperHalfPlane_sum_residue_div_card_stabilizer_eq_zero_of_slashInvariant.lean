@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_UpperHalfPlane_levelOne_sum_residue_div_card_stabilizer_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_UpperHalfPlane_levelOne_sum_residue_div_card_stabilizer_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_sum_residue_div_card_stabilizer_eq_zero_of_slashInvariant
 
 open UpperHalfPlane Filter Complex MulAction
@@ -80,7 +85,7 @@ theorem num_mul_denom_sub (γ : SL(2, ℤ)) (z w : ℂ) :
   have h' := det_entries γ
   simp only [num, denom, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
     Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
-    Int.coe_castRingHom, Complex.ofReal_intCast]
+    Int.coe_castRingHom]
   linear_combination (z - w) * h'
 
 theorem denom_eq (γ : SL(2, ℤ)) (z : ℂ) :
@@ -196,7 +201,7 @@ theorem finite_stabilizer (x : ℍ) : (stabilizer SL(2, ℤ) x : Set SL(2, ℤ))
   refine (h.image Subtype.val).subset ?_
   rintro _ ⟨g, hg, rfl⟩
   refine ⟨⟨φ g, ⟨g, rfl⟩⟩, ?_, rfl⟩
-  simp only [Set.mem_setOf_eq, Set.image_singleton, Set.singleton_inter_nonempty,
+  simp only [Set.image_singleton, Set.singleton_inter_nonempty,
     Set.mem_singleton_iff]
   exact hg
 
@@ -432,4 +437,4 @@ theorem solution
 
   have key := UpperHalfPlane.levelOne_sum_residue_div_card_stabilizer_eq_zero Ω C S₁ h1 h2 h3 h4 h5
   rw [← sum_trace_residue_div hcinv hS hinj]
-  simpa only [hC, hS₁] using key
+  simpa only [hS₁] using key

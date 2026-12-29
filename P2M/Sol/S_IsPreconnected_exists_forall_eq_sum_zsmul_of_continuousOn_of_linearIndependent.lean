@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsPreconnected_exists_forall_eq_sum_zsmul_of_continuousOn_of_linearIndependent
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ theorem solution
 
     have hKε : K * εv z ≤ 1 / 2 := by
       have h1' : εv z * (2 * K) < 1 := by rwa [lt_div_iff₀ (by positivity)] at h1
-      nlinarith [h1', hKpos, hεv_nn]
+      linarith [h1', hKpos, hεv_nn]
     have hn₁nn : 0 ≤ n₁ := norm_nonneg _
     have hKn₁ε : K * (n₁ * εv z) ≤ 1 / 4 := by
       have h2' : εv z * (4 * K * (n₁ + 1)) < 1 := by
@@ -97,7 +103,7 @@ theorem solution
     have hΔnn : 0 ≤ Δx z := by rw [hΔx]; exact norm_nonneg _
     have hKΔ : K * Δx z < 1 / 8 := by
       have h3' : Δx z * (8 * K) < 1 := by rwa [lt_div_iff₀ (by positivity)] at h3
-      nlinarith [h3', hKpos, hΔnn]
+      linarith [h3', hKpos, hΔnn]
     have hc1 : ‖c‖ < 1 := by nlinarith [hc_le, hKε, hKn₁ε, hKΔ, norm_nonneg c, hεv_nn]
 
     funext i

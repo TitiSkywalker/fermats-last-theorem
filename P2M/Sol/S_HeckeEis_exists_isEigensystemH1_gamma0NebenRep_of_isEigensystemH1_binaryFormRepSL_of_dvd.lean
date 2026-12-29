@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_Gamma0NebenRep
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_Gamma0NebenRep
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_gamma0NebenRep_of_isEigensystemH1_binaryFormRepSL_of_dvd
 
 set_option autoImplicit false
@@ -255,7 +260,7 @@ theorem exists_H1map_eq_of_H1map_eq_zero (hinj : Function.Injective i)
     rw [map_add, f_ρ N ρ' ρ i hi, hd, hd, hd]
     have hc2 := (c.2 : (c : Gamma0 N → V) ∈ coeffCocycles ρ) g h
     have hb2 := coeffCoboundaries_le_coeffCocycles ρ (LinearMap.mem_range_self _ w) g h
-    simp only [hc2, hb2, map_sub, coeffCoboundaryMap_apply]
+    simp only [hc2, hb2, map_sub]
     abel
   refine ⟨coeffH1Mk ρ' ⟨d, hd_mem⟩, ?_⟩
   rw [H1map_mk]
@@ -449,11 +454,11 @@ theorem exists_common_eigenvector {M : Type*} [AddCommGroup M] [Module F M] [Fin
     · exact (Commute.one_left _).smul_left _
     · exact ((Commute.refl (1 : M →ₗ[F] M)).smul_right _).smul_left _
   have hTP' : ∀ i x, T' i x ∈ P := fun i x => by
-    simpa [T', LinearMap.sub_apply, LinearMap.smul_apply] using hTP i x
+    simpa [T', LinearMap.sub_apply] using hTP i x
   obtain ⟨v, hv, hTv⟩ := exists_common_ker_of_range_le _ T' hT' P hP hTP' rfl
   refine ⟨v, hv, fun i => ?_⟩
   have := hTv i
-  simp only [T', LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at this
+  simp only [T', LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
   exact this
 
 end LinAlg
@@ -838,9 +843,9 @@ theorem gr_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (h10 : ((M 1 0 : ℤ) : 
   rw [Finset.sum_eq_single (expo n j) (fun d hd hne => hterm d hd hne)
     (fun h => by rw [MvPolynomial.notMem_support_iff.mp h, map_zero, map_zero, coeff_zero])]
   rw [binarySubst_monomial_of_lower κ M h10, coeff_monomial_mul', if_pos (by
-      intro i; fin_cases i <;> simp [expo]),
+      intro i; fin_cases i <;> simp),
     show expo n j - Finsupp.single 0 (expo n j 0) = Finsupp.single 1 (n - j) by
-      ext i; fin_cases i <;> simp [expo],
+      ext i; fin_cases i <;> simp,
     expo_zero, expo_one, coeff_single_one_linear_pow]
   ring
 
@@ -998,8 +1003,7 @@ theorem goodCompat_neben (e j : ℕ) :
   intro ℓ h u
   haveI := h.neZero
   refine LinearMap.ext fun v => ?_
-  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, gamma0NebenRep_apply,
-    smul_eq_mul]
+  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, gamma0NebenRep_apply]
   have hdd : gamma0NebenChar p N hpN κ e (heckeConj N ℓ u) = gamma0NebenChar p N hpN κ e (u : Gamma0 N) := by
     rw [gamma0NebenChar_apply, gamma0NebenChar_apply]
     rfl

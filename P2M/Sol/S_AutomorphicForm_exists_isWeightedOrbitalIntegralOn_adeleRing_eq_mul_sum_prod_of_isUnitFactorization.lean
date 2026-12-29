@@ -1,18 +1,18 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_isSectionFnOn_indicator_localIntegralSet_of_isSectionFnOn_adeleRing
-import Theorems.Thm_AutomorphicForm_isSectionFnOn_adeleRing_indicator_prod_of_forall_isSectionFnOn
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_isSectionFnOn_indicator_localIntegralSet_of_isSectionFnOn_adeleRing
+public import Theorems.Thm_AutomorphicForm_isSectionFnOn_adeleRing_indicator_prod_of_forall_isSectionFnOn
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_isWeightedOrbitalIntegralOn_adeleRing_eq_mul_sum_prod_of_isUnitFactorization
@@ -293,7 +293,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
@@ -412,7 +412,7 @@ theorem entries_of_commute (g X : Matrix (Fin 2) (Fin 2) A) (h : X * g = g * X) 
   refine ⟨X 0 0 - B * g 0 0, B, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, B, Fin.zero_eta,
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Fin.zero_eta,
       Fin.mk_one, Fin.isValue, if_true, one_ne_zero, zero_ne_one, if_false, mul_one, mul_zero, zero_add]
   · ring
   · linear_combination (-(X 0 1)) * hu - (u * (g 0 0 - g 1 1)) * e01 + (2 * u * g 0 1) * e00
@@ -776,7 +776,7 @@ theorem finWeight_eq_sum (S₁ : Finset (HeightOneSpectrum (𝓞 K))) (x : Gad K
   unfold finWeight
   refine finsum_eq_sum_of_support_subset _ fun v hv => ?_
   by_contra hvS
-  exact hv (lw_eq_zero_of_mem v (hx v (by simpa using hvS)))
+  exact hv (lw_eq_zero_of_mem v (hx v (hvS)))
 
 theorem continuous_finWeight : Continuous (finWeight : Gad K → ℝ) := by
   refine continuous_iff_continuousAt.2 fun x₀ => ?_
@@ -904,7 +904,7 @@ theorem gW_eq_of_integral (Wa : Garch K → ℝ) (S₁ : Finset (HeightOneSpectr
   congr 1
   refine finsum_eq_sum_of_support_subset _ fun v hv => ?_
   by_contra hvS
-  exact hv (lw_eq_zero_of_mem v (hx v (by simpa using hvS)))
+  exact hv (lw_eq_zero_of_mem v (hx v (hvS)))
 
 theorem unit_weightedOrbitalIntegral (v : HeightOneSpectrum (𝓞 K))
     (hunit : IsSectionFn K v (cpt v γ) (τf v)
@@ -1182,7 +1182,7 @@ theorem weuler (Wa : Garch K → ℝ) (hWac : Continuous Wa)
           intro y hy
           apply hE
           rw [Set.mem_setOf_eq, fSp_of_not_mem S fS (fun h => hv₀ (hSS₀ h))] at hy
-          simpa [Set.indicator_apply_ne_zero] using hy
+          simpa using hy
         obtain ⟨wv, hwv⟩ := exists_local_sectionFn γ hγ τf v (fSp S fS v) C hC hE'
         exact ⟨wv, fun _ => hwv⟩
     · exact ⟨fun _ => 0, fun h => absurd h hv⟩

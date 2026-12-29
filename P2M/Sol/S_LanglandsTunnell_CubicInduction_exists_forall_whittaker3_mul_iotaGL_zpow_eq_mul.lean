@@ -1,12 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -245,7 +247,7 @@ private theorem upperUnipotent3_mul_upperUnipotent3 (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 end Unipotent
 
@@ -423,7 +425,7 @@ private theorem globalPointsGL_upperUnipotent3 (q₁ q₂ q₃ : ℚ) :
         (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) q₃) := by
   refine Units.ext ?_
   ext i j
-  simp only [globalPointsGL, Matrix.GeneralLinearGroup.map, Units.coe_map, upperUnipotent3_coe]
+  simp only [globalPointsGL, Units.coe_map, upperUnipotent3_coe]
   fin_cases i <;> fin_cases j <;> simp
 
 variable {D : Set (AdelicGL2 (𝓞 ℚ) ℚ)} {U : Ideal (𝓞 ℚ) → Subgroup (AdelicGL2 (𝓞 ℚ) ℚ)}
@@ -536,7 +538,7 @@ private theorem mem_doubleCoset_map (f : G →* H) (U : Subgroup G) (g : G) {x :
     (hx : x ∈ HeckePair.doubleCoset U g) : f x ∈ HeckePair.doubleCoset (U.map f) (f g) := by
   obtain ⟨u, hu, u', hu', rfl⟩ := HeckePair.mem_doubleCoset_iff.mp hx
   exact HeckePair.mem_doubleCoset_iff.mpr
-    ⟨f u, Subgroup.mem_map_of_mem f hu, f u', Subgroup.mem_map_of_mem f hu', by simp [map_mul]⟩
+    ⟨f u, Subgroup.mem_map_of_mem f hu, f u', Subgroup.mem_map_of_mem f hu', by simp⟩
 
 private theorem exists_of_mem_doubleCoset_map (f : G →* H) (U : Subgroup G) (g : G) {y : H}
     (hy : y ∈ HeckePair.doubleCoset (U.map f) (f g)) :
@@ -645,7 +647,7 @@ private theorem localToAdelic3_upperUnipotent3 (x y z : v.adicCompletion ℚ) :
     rw [mapMatrix_arch_finMatN]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [RingHom.mapMatrix_apply, Matrix.map_apply, adeleSingleAt_apply, AdelicLevel.adeleArch_apply,
+      simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply,
         upperUnipotent3_coe] <;> rfl
   · change (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (finMatN (Fin 3) (𝓞 ℚ) ℚ
         (localMatN (Fin 3) (𝓞 ℚ) ℚ v (upperUnipotent3 x y z : Matrix (Fin 3) (Fin 3) _))) = _
@@ -657,12 +659,12 @@ private theorem localToAdelic3_upperUnipotent3 (x y z : v.adicCompletion ℚ) :
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [RingHom.mapMatrix_apply, Matrix.map_apply, adeleSingleAt_apply, AdelicLevel.adeleFin_apply,
-          AdelicLevel.finAdeleEval_apply, finAdeleSingleAt_apply_self, upperUnipotent3_coe] <;> rfl
+          AdelicLevel.finAdeleEval_apply, finAdeleSingleAt_apply_self] <;> rfl
     · rw [mapMatrix_localMatN_of_ne (Fin 3) (𝓞 ℚ) ℚ v _ hw]
       ext i j
       fin_cases i <;> fin_cases j <;>
         simp [RingHom.mapMatrix_apply, Matrix.map_apply, adeleSingleAt_apply, AdelicLevel.adeleFin_apply,
-          AdelicLevel.finAdeleEval_apply, finAdeleSingleAt_apply_of_ne _ _ _ hw, upperUnipotent3_coe] <;> rfl
+          AdelicLevel.finAdeleEval_apply, finAdeleSingleAt_apply_of_ne _ _ _ hw] <;> rfl
 
 private theorem isGL3PsiWhittakerFn_sliceAt {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} {W : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ}
     (hψ : IsGL3PsiWhittakerFn ψ W) {g₀ : AdelicGL 3 (𝓞 ℚ) ℚ}
@@ -671,7 +673,7 @@ private theorem isGL3PsiWhittakerFn_sliceAt {ψ : AddChar (AdeleRing (𝓞 ℚ) 
   intro x y z h
   simp only [sliceAt, map_mul]
   rw [← mul_assoc, hg₀, mul_assoc, localToAdelic3_upperUnipotent3, hψ]
-  simp [psiLoc, map_add]
+  simp [psiLoc]
 
 end Slice
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul.WhittakerTorusRecursion.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul.WhittakerTorusRecursion.LanglandsTunnell.CubicInduction"
@@ -701,7 +703,7 @@ private theorem twoRowPointLocal_coe (k₁ k₂ : ℕ) :
       Matrix.diagonal ![ratPrimeAt v ^ k₁, ratPrimeAt v ^ k₂, 1] := by
   rw [twoRowPointLocal, coe_iotaGL, coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, ratPrimeUnit, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, ratPrimeUnit]
 
 private theorem iotaTorusLocal_coe (n : ℕ) :
     (iotaTorusLocal v n : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
@@ -770,7 +772,7 @@ private theorem localToAdelic3_centralGen :
     rw [mapMatrix_arch_finMatN]
     ext i j
     by_cases h : i = j <;>
-      simp [h, centralScalarGL, uniformizerIdele, RingHom.mapMatrix_apply, Matrix.map_apply,
+      simp [h, centralScalarGL, uniformizerIdele, Matrix.map_apply,
         AdelicLevel.adeleArch_apply, Matrix.one_apply, finIncl_apply_fst]
     rfl
   · change (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (finMatN (Fin 3) (𝓞 ℚ) ℚ
@@ -782,13 +784,13 @@ private theorem localToAdelic3_centralGen :
       rw [mapMatrix_localMatN_self, centralGen_coe]
       ext i j
       by_cases h : i = j <;>
-        simp [h, centralScalarGL, uniformizerIdele, varpi, RingHom.mapMatrix_apply, Matrix.map_apply,
+        simp [h, centralScalarGL, uniformizerIdele, RingHom.mapMatrix_apply, Matrix.map_apply,
           AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply, finIncl_apply_snd, localUnit_apply_self]
       rfl
     · rw [mapMatrix_localMatN_of_ne (Fin 3) (𝓞 ℚ) ℚ v _ hw]
       ext i j
       by_cases h : i = j <;>
-        simp [h, centralScalarGL, uniformizerIdele, RingHom.mapMatrix_apply, Matrix.map_apply,
+        simp [h, centralScalarGL, uniformizerIdele, Matrix.map_apply,
           AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply, Matrix.one_apply, finIncl_apply_snd,
           localUnit_apply_of_ne (𝓞 ℚ) ℚ v _ hw]
       rfl
@@ -872,7 +874,7 @@ private theorem pointOfCone {t : LocalGL3 v} {m : ℤ × ℤ} (hm : 0 ≤ m.2 �
     rw [← zpow_natCast, Int.toNat_of_nonneg hm.1]
   rw [h1, h2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, ratPrimeUnit, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, ratPrimeUnit]
 
 private theorem eq_mul_torusValueTable_of_conclusions (W : LocalGL3 v → ℂ) (e₁ e₂ e₃ : ℂ)
     (hsupp : ∀ (t : LocalGL3 v) (d : Fin 3 → v.adicCompletion ℚ),
@@ -1080,7 +1082,7 @@ theorem solution
       Matrix.diagonal ![ratPrimeAt p ^ m.1, ratPrimeAt p ^ m.2, 1] := by
     rw [coe_iotaGL, coe_diagUnits2, coe_ratPrimeUnit_zpow, coe_ratPrimeUnit_zpow]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
   have key := eq_mul_torusValueTable_of_isGL3PsiWhittakerFn (psiLoc psiQ p)
     (sliceAt p g₀ (whittaker3 (prodPins ∅ (fun _ => ⊥) (fun _ => 1)) psiQ f))

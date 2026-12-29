@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_charP_residue_and_forall_exists_pow_eq
 
 set_option autoImplicit false
@@ -41,4 +47,4 @@ theorem solution
     obtain ⟨y, hy⟩ := hOnr_closed _ hmonic hdeg
     refine ⟨Ideal.Quotient.mk _ y, ?_⟩
     rw [← map_pow, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
-    simpa [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C] using hy
+    simpa [Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C] using hy

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_sq_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_sq_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_map_eq_of_forall_variableChange_smul_ne
 
 set_option autoImplicit false
@@ -55,15 +60,15 @@ section reduction
 variable {E₀ : WeierstrassCurve k} {W : WeierstrassCurve (DualNumber k)}
 
 lemma fst_a₁ (hW : W.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀) : W.a₁.fst = E₀.a₁ := by
-  simpa [fstHom_toRingHom_apply] using congrArg WeierstrassCurve.a₁ hW
+  simpa using congrArg WeierstrassCurve.a₁ hW
 lemma fst_a₂ (hW : W.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀) : W.a₂.fst = E₀.a₂ := by
-  simpa [fstHom_toRingHom_apply] using congrArg WeierstrassCurve.a₂ hW
+  simpa using congrArg WeierstrassCurve.a₂ hW
 lemma fst_a₃ (hW : W.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀) : W.a₃.fst = E₀.a₃ := by
-  simpa [fstHom_toRingHom_apply] using congrArg WeierstrassCurve.a₃ hW
+  simpa using congrArg WeierstrassCurve.a₃ hW
 lemma fst_a₄ (hW : W.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀) : W.a₄.fst = E₀.a₄ := by
-  simpa [fstHom_toRingHom_apply] using congrArg WeierstrassCurve.a₄ hW
+  simpa using congrArg WeierstrassCurve.a₄ hW
 lemma fst_a₆ (hW : W.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀) : W.a₆.fst = E₀.a₆ := by
-  simpa [fstHom_toRingHom_apply] using congrArg WeierstrassCurve.a₆ hW
+  simpa using congrArg WeierstrassCurve.a₆ hW
 
 end reduction
 
@@ -90,7 +95,7 @@ variable {C : VariableChange (DualNumber k)}
 lemma fst_coe_u (hC : C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1) : (↑C.u : DualNumber k).fst = 1 := by
   have h := congrArg VariableChange.u hC
   have h' := congrArg (fun v : (k)ˣ => (v : k)) h
-  simp [VariableChange.map, fstHom_toRingHom_apply] at h'
+  simp [fstHom_toRingHom_apply] at h'
   exact h'
 
 lemma fst_coe_u_inv (hC : C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1) :
@@ -102,15 +107,15 @@ lemma fst_coe_u_inv (hC : C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1) :
 
 lemma fst_r (hC : C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1) : C.r.fst = 0 := by
   have h__af := congrArg VariableChange.r hC
-  simp [VariableChange.map, fstHom_toRingHom_apply] at h__af
+  simp [fstHom_toRingHom_apply] at h__af
   exact h__af
 lemma fst_s (hC : C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1) : C.s.fst = 0 := by
   have h__af := congrArg VariableChange.s hC
-  simp [VariableChange.map, fstHom_toRingHom_apply] at h__af
+  simp [fstHom_toRingHom_apply] at h__af
   exact h__af
 lemma fst_t (hC : C.map (TrivSqZeroExt.fstHom k k k).toRingHom = 1) : C.t.fst = 0 := by
   have h__af := congrArg VariableChange.t hC
-  simp [VariableChange.map, fstHom_toRingHom_apply] at h__af
+  simp [fstHom_toRingHom_apply] at h__af
   exact h__af
 
 end infinitesimal
@@ -134,7 +139,7 @@ lemma vec_smul {E₀ : WeierstrassCurve k} {W : WeierstrassCurve (DualNumber k)}
       simp only [WeierstrassCurve.variableChange_a₁, DualNumber.snd_mul, TrivSqZeroExt.fst_mul,
         TrivSqZeroExt.snd_add, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub,
         TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_pow, smul_eq_mul, nsmul_eq_mul, Nat.pred_eq_sub_one,
-        Nat.reduceSub, fst_ofNat', snd_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
+        Nat.reduceSub, fst_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
         mul_zero, zero_mul, add_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
         Nat.cast_ofNat, sub_zero, zero_sub]
       ring
@@ -142,7 +147,7 @@ lemma vec_smul {E₀ : WeierstrassCurve k} {W : WeierstrassCurve (DualNumber k)}
       simp only [WeierstrassCurve.variableChange_a₂, DualNumber.snd_mul, TrivSqZeroExt.fst_mul,
         TrivSqZeroExt.snd_add, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub,
         TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_pow, smul_eq_mul, nsmul_eq_mul, Nat.pred_eq_sub_one,
-        Nat.reduceSub, fst_ofNat', snd_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
+        Nat.reduceSub, fst_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
         mul_zero, zero_mul, add_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
         Nat.cast_ofNat, sub_zero, zero_sub]
       ring
@@ -150,7 +155,7 @@ lemma vec_smul {E₀ : WeierstrassCurve k} {W : WeierstrassCurve (DualNumber k)}
       simp only [WeierstrassCurve.variableChange_a₃, DualNumber.snd_mul, TrivSqZeroExt.fst_mul,
         TrivSqZeroExt.snd_add, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub,
         TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_pow, smul_eq_mul, nsmul_eq_mul, Nat.pred_eq_sub_one,
-        Nat.reduceSub, fst_ofNat', snd_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
+        Nat.reduceSub, fst_ofNat', snd_ofNat', hu, hr, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
         mul_zero, zero_mul, add_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
         Nat.cast_ofNat, sub_zero, zero_sub]
       ring
@@ -159,7 +164,7 @@ lemma vec_smul {E₀ : WeierstrassCurve k} {W : WeierstrassCurve (DualNumber k)}
       simp only [WeierstrassCurve.variableChange_a₄, DualNumber.snd_mul, TrivSqZeroExt.fst_mul,
         TrivSqZeroExt.snd_add, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub,
         TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_pow, smul_eq_mul, nsmul_eq_mul, Nat.pred_eq_sub_one,
-        Nat.reduceSub, fst_ofNat', snd_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
+        Nat.reduceSub, fst_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
         mul_zero, zero_mul, add_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
         Nat.cast_ofNat, sub_zero, zero_sub]
       ring
@@ -168,7 +173,7 @@ lemma vec_smul {E₀ : WeierstrassCurve k} {W : WeierstrassCurve (DualNumber k)}
       simp only [WeierstrassCurve.variableChange_a₆, DualNumber.snd_mul, TrivSqZeroExt.fst_mul,
         TrivSqZeroExt.snd_add, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub,
         TrivSqZeroExt.fst_pow, TrivSqZeroExt.snd_pow, smul_eq_mul, nsmul_eq_mul, Nat.pred_eq_sub_one,
-        Nat.reduceSub, fst_ofNat', snd_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
+        Nat.reduceSub, fst_ofNat', hu, hr, hs, ht, h1, h2, h3, h4, h6, one_pow, pow_one, mul_one,
         mul_zero, zero_mul, add_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
         Nat.cast_ofNat, sub_zero, zero_sub]
       ring
@@ -215,11 +220,11 @@ lemma chg_map (m : Fin 4 → k) : (chg m).map (TrivSqZeroExt.fstHom k k k).toRin
     rw [fstHom_toRingHom_apply, coe_chg_u]
     simp
   · show (TrivSqZeroExt.fstHom k k k).toRingHom (inr (m 1)) = 0
-    simp [fstHom_toRingHom_apply]
+    simp
   · show (TrivSqZeroExt.fstHom k k k).toRingHom (inr (m 2)) = 0
-    simp [fstHom_toRingHom_apply]
+    simp
   · show (TrivSqZeroExt.fstHom k k k).toRingHom (inr (m 3)) = 0
-    simp [fstHom_toRingHom_apply]
+    simp
 
 lemma par_one : par (1 : VariableChange (DualNumber k)) = 0 := by
   ext i
@@ -230,7 +235,7 @@ lemma triv_map (E₀ : WeierstrassCurve k) :
   rw [WeierstrassCurve.map_map]
   have : ((TrivSqZeroExt.fstHom k k k).toRingHom.comp (algebraMap k (DualNumber k))) = RingHom.id k := by
     ext x
-    simp [fstHom_toRingHom_apply, TrivSqZeroExt.algebraMap_eq_inl]
+    simp [fstHom_toRingHom_apply]
   rw [this, WeierstrassCurve.map_id]
 
 lemma vec_triv (E₀ : WeierstrassCurve k) : vec (E₀.map (algebraMap k (DualNumber k))) = 0 := by
@@ -243,8 +248,8 @@ lemma ker_sq_eq_bot : (RingHom.ker (TrivSqZeroExt.fstHom k k k).toRingHom) ^ 2 =
   rw [RingHom.mem_ker, fstHom_toRingHom_apply] at hx hy
   rw [Ideal.mem_bot]
   apply TrivSqZeroExt.ext
-  · simp [TrivSqZeroExt.fst_mul, hx]
-  · simp [DualNumber.snd_mul, hx, hy]
+  · simp [hx]
+  · simp [hx, hy]
 
 lemma lin_eq_zero {E₀ : WeierstrassCurve k} [E₀.IsElliptic] {m : Fin 4 → k} (hm : lin E₀ m = 0) : m = 0 := by
   set W := E₀.map (algebraMap k (DualNumber k)) with hWdef
@@ -286,7 +291,7 @@ lemma exists_eq_smul_add_lin (E₀ : WeierstrassCurve k) [E₀.IsElliptic] (v₁
     intro h0
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, hN, LinearMap.mem_range] at h0
     obtain ⟨m, hm⟩ := h0
-    exact hv₁ m (by simpa using hm)
+    exact hv₁ m (hm)
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (N.mkQ v₁) hnz).1 hq (N.mkQ v)
   have hmem : v - c • v₁ ∈ N := by
     rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mkQ_apply, map_sub, map_smul, hc, sub_self]
@@ -307,7 +312,7 @@ lemma map_scale {E₀ : WeierstrassCurve k} {E₁ : WeierstrassCurve (DualNumber
     have : (TrivSqZeroExt.fstHom k k k).toRingHom.comp
         (TrivSqZeroExt.map (c • LinearMap.id : k →ₗ[k] k)).toRingHom =
         (TrivSqZeroExt.fstHom k k k).toRingHom :=
-      RingHom.ext fun x => by simp [fstHom_toRingHom_apply]
+      RingHom.ext fun x => by simp
     rw [this, hE₁]
   · ext i
     fin_cases i <;> simp [vec]

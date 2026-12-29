@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import Theorems.Thm_Algebra_FinitePresentation_of_forall_isDirectLimit_exists_comp_eq
-import Theorems.Thm_AlgebraicGeometry_exists_forall_specMap_base_mem_of_isDirectLimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import Theorems.Thm_Algebra_FinitePresentation_of_forall_isDirectLimit_exists_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_exists_forall_specMap_base_mem_of_isDirectLimit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_locallyOfFinitePresentation_of_forall_directed_colimit
 
 set_option autoImplicit false

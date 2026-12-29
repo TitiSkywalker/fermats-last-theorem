@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
 
 set_option autoImplicit false
@@ -88,11 +94,11 @@ theorem solution
     have e : ψ = (Scheme.ΓSpecIso A).inv ≫ (Spec.map ψ).appTop ≫ (Scheme.ΓSpecIso B).hom := by
       simp
     rw [e]
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+    simp only [CommRingCat.hom_comp]
     exact (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso B).hom).2.comp
       (H.comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso A).inv).2)
   have hfin : IsFinite (Spec.map θ) := by rw [← w]; infer_instance
-  simp only [IsFinite.SpecMap_iff, Flat.SpecMap_iff, LocallyOfFinitePresentation.SpecMap_iff] at *
+  simp only [IsFinite.SpecMap_iff, Flat.SpecMap_iff] at *
   have h' : ∀ p, θ.hom.finrank p = φ.hom.finrank p := fun p ↦ by
     have := h p
     rwa [Scheme.Hom.finrank_SpecMap_eq_finrank ‹θ.hom.Finite› ‹θ.hom.Flat›,

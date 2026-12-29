@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_natCard_algHom_dvd_natCard_algHom_of_surjective
 
 set_option autoImplicit false

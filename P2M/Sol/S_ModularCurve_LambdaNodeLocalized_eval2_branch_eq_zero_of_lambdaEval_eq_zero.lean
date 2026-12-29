@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_NodeDescent
-import Theorems.Thm_ModularCurve_frobenius_identity_lambda
-import Theorems.Thm_ModularCurve_coeffRed_lambdaEval
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_lambdaEval_aeval_sixteenth_sub_swap_eq_zero
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Theorems.Thm_ModularCurve_frobenius_identity_lambda
+public import Theorems.Thm_ModularCurve_coeffRed_lambdaEval
+public import Theorems.Thm_ModularCurve_transcendental_lambdaModC
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_lambdaEval_aeval_sixteenth_sub_swap_eq_zero
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_eval2_branch_eq_zero_of_lambdaEval_eq_zero
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -75,10 +79,10 @@ theorem isUnit_sixteen_of_not_isUnit {R : Type*} [CommRing R] [IsLocalRing R] (h
   have hcop : Nat.Coprime 16 q := by
     have hodd : Odd q := (Fact.out : q.Prime).odd_of_ne_two hq2
     have h2 : Nat.Coprime 2 q := Nat.coprime_two_left.mpr hodd
-    simpa using Nat.Coprime.pow_left 4 h2
+    exact Nat.Coprime.pow_left 4 h2
   obtain ⟨a, b, hab⟩ := (Nat.isCoprime_iff_coprime.mpr hcop : IsCoprime (16 : ℤ) (q : ℤ))
   have hcast := congrArg (Int.castRingHom R) hab
-  simp only [map_add, map_mul, map_one, eq_intCast, Int.cast_natCast] at hcast
+  simp only [map_mul, map_one, eq_intCast, Int.cast_natCast] at hcast
   have hm16' : ((16 : ℤ) : R) ∈ IsLocalRing.maximalIdeal R := by exact_mod_cast hm16
   have hmem : (a : R) * ((16 : ℤ) : R) + (b : R) * (q : ℕ) ∈ IsLocalRing.maximalIdeal R :=
     add_mem (Ideal.mul_mem_left _ _ hm16') (Ideal.mul_mem_left _ _ hmq)

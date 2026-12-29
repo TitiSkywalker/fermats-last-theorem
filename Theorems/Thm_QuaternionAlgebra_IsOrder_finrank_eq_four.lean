@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsOrder_finrank_eq_four
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsOrder_finrank_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Quaternion
 

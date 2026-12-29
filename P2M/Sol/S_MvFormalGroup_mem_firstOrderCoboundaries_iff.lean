@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_FirstOrderDeformation
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import Theorems.Thm_MvFormalGroup_exists_hom_toPowerSeries_eq_add_sum_smul_of_mul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_FirstOrderDeformation
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+public import Theorems.Thm_MvFormalGroup_exists_hom_toPowerSeries_eq_add_sum_smul_of_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_mem_firstOrderCoboundaries_iff
 attribute [-instance] MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg'
@@ -278,7 +283,7 @@ theorem solution
         rw [hL, hR, K4Aux.lift2_eq_iff] at heq
         have key := heq.2
         rw [Fintype.sum_sum_type] at key
-        simp only [Sum.elim_inl, Sum.elim_inr] at key
+        simp only [Sum.elim_inl] at key
         rw [K4Aux.bf]
         exact eq_sub_of_add_eq key
     · rintro x y - - ⟨η, hη, hx⟩ ⟨η', hη', hy⟩

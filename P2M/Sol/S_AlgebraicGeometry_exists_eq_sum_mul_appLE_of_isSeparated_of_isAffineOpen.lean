@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_eq_sum_mul_appLE_of_isSeparated_of_isAffineOpen
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem opHom_eq {X : Scheme.{u}} {A B : X.Opens} (i j : op A ⟶ op B) : i = j 
 theorem topIso_hom_homOfLE_appTop {X : Scheme.{u}} {U W : X.Opens} (e : W ≤ U) (a : Γ(X, U)) :
     W.topIso.hom ((X.homOfLE e).appTop (U.topIso.inv a)) = X.presheaf.map (homOfLE e).op a := by
   rw [Scheme.homOfLE_appTop]
-  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv]
+  simp only [Scheme.Opens.topIso_inv]
   rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply]
   change (X.presheaf.map _ ≫ X.presheaf.map _ ≫ X.presheaf.map _) a = _
   rw [← X.presheaf.map_comp, ← X.presheaf.map_comp]
@@ -65,7 +71,7 @@ theorem main {R₀ : CommRingCat.{u}} {X Y : Scheme.{u}} (q : Y ⟶ Spec R₀) [
   have hP : IsPullback (X.homOfLE (inf_le_left : U ⊓ g ⁻¹ᵁ V ≤ U) ≫ hU.isoSpec.hom)
       (g.resLE V (U ⊓ g ⁻¹ᵁ V) inf_le_right ≫ hV.isoSpec.hom) (hU.fromSpec ≫ g) hV.fromSpec :=
     hP0.of_iso (Iso.refl _) hU.isoSpec hV.isoSpec (Iso.refl _)
-      (by simp) (by simp) (by simp [IsAffineOpen.isoSpec_hom]) (by simp [IsAffineOpen.isoSpec_hom])
+      (by simp) (by simp) (by simp) (by simp)
 
   set ψ := pullback.mapDesc (hU.fromSpec ≫ g) hV.fromSpec q with hψ
   haveI : IsClosedImmersion ψ := inferInstance
@@ -78,12 +84,12 @@ theorem main {R₀ : CommRingCat.{u}} {X Y : Scheme.{u}} (q : Y ⟶ Spec R₀) [
       X.homOfLE inf_le_left ≫ hU.isoSpec.hom := by
     rw [hF, hψ]
     simp only [Category.assoc, pullbackSpecIso_hom_fst, pullback.congrHom_hom,
-      pullback.lift_fst, pullback.lift_fst_assoc, Category.comp_id, IsPullback.isoPullback_hom_fst]
+      pullback.lift_fst, Category.comp_id, IsPullback.isoPullback_hom_fst]
   have hF2 : F ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R₀) (A := A) (B := B) : B →+* A ⊗[R₀] B)) =
       g.resLE V (U ⊓ g ⁻¹ᵁ V) inf_le_right ≫ hV.isoSpec.hom := by
     rw [hF, hψ]
     simp only [Category.assoc, pullbackSpecIso_hom_snd, pullback.congrHom_hom,
-      pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id, IsPullback.isoPullback_hom_snd]
+      pullback.lift_snd, Category.comp_id, IsPullback.isoPullback_hom_snd]
 
   set Φ : A ⊗[R₀] B →+* Γ(X, U ⊓ g ⁻¹ᵁ V) :=
     ((Scheme.ΓSpecIso (.of (A ⊗[R₀] B))).inv ≫ F.appTop ≫ (U ⊓ g ⁻¹ᵁ V).topIso.hom).hom with hΦ
@@ -128,7 +134,7 @@ theorem main {R₀ : CommRingCat.{u}} {X Y : Scheme.{u}} (q : Y ⟶ Spec R₀) [
   obtain ⟨s, hs⟩ := hsurj ((U ⊓ g ⁻¹ᵁ V).topIso.inv c)
   set t : A ⊗[R₀] B := (Scheme.ΓSpecIso (.of (A ⊗[R₀] B))).hom s with ht
   have hc : Φ t = c := by
-    simp only [hΦ, ht, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+    simp only [hΦ, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
     rw [← CommRingCat.comp_apply (Scheme.ΓSpecIso _).hom, Iso.hom_inv_id, CommRingCat.id_apply, hs,
       ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
   obtain ⟨S, hS⟩ := TensorProduct.exists_finset t

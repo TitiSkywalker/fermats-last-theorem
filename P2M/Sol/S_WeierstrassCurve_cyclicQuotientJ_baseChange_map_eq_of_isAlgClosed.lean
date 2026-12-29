@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_WeierstrassCurve_VeluEquivariance
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluEquivariance
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_cyclicQuotientJ_baseChange_map_eq_of_isAlgClosed
 
 open WeierstrassCurve
@@ -40,7 +46,7 @@ theorem ptMap_ne_zero (V : WeierstrassCurve A) {P : V.toAffine.Point} :
 theorem kernelXSet_map (V : WeierstrassCurve A) (H : AddSubgroup V.toAffine.Point) (ℓ : ℕ) :
     (V.map f).kernelXSet (H.map (ptMap f V)) ℓ = f '' V.kernelXSet H ℓ := by
   ext x'
-  simp only [kernelXSet, Set.mem_image, Set.mem_setOf_eq, AddSubgroup.mem_map]
+  simp only [kernelXSet, Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨P', ⟨⟨P, hP, rfl⟩, hne, hsm⟩, rfl⟩
     refine ⟨P.coordsOrZero.1, ⟨P, ⟨hP, (ptMap_ne_zero f V).1 hne, ?_⟩, rfl⟩, ?_⟩
@@ -55,7 +61,7 @@ theorem kernelXSet_map (V : WeierstrassCurve A) (H : AddSubgroup V.toAffine.Poin
 theorem coKernelXSet_map (V : WeierstrassCurve A) (H : AddSubgroup V.toAffine.Point) (ℓ : ℕ) :
     (V.map f).coKernelXSet (H.map (ptMap f V)) ℓ = f '' V.coKernelXSet H ℓ := by
   ext x'
-  simp only [coKernelXSet, Set.mem_image, Set.mem_setOf_eq, AddSubgroup.mem_map]
+  simp only [coKernelXSet, Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨P', ⟨⟨P, hP, rfl⟩, hsm⟩, rfl⟩
     refine ⟨P.coordsOrZero.1, ⟨P, ⟨hP, fun h => hsm ?_⟩, rfl⟩, ?_⟩
@@ -161,7 +167,7 @@ theorem subgroupOfX_map [IsAlgClosed A] (V : WeierstrassCurve A) (Y : Set A) :
   rw [subgroupOfX, subgroupOfX, AddMonoidHom.map_closure]
   congr 1
   ext P'
-  simp only [Set.mem_setOf_eq, Set.mem_image]
+  simp only [Set.mem_setOf_eq]
   constructor
   · rintro ⟨hne, ⟨x, hxY, hx⟩⟩
     rcases P' with _ | ⟨x', y', h'⟩

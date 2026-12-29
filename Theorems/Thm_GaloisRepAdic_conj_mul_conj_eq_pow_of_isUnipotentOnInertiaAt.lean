@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec
 

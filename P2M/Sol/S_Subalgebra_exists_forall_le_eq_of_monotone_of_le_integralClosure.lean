@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_integralClosure_moduleFinite_of_isReduced_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_integralClosure_moduleFinite_of_isReduced_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_forall_le_eq_of_monotone_of_le_integralClosure
 
 set_option autoImplicit false

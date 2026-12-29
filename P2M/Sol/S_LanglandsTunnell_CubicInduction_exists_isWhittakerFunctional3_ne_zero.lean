@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_ne_zero
 
@@ -224,7 +230,7 @@ private theorem antidiagonal3_mul_upperUnipotent3_mul_scalingDiagonal_mem_cellCu
       exact ⟨hx'.mp (by simpa using h 0), hy'.mp (by simpa using h 2), hz'.mp (by simpa using h 1)⟩
     · rintro ⟨hx, hy, hz⟩ i
       fin_cases i
-      · simpa using hx'.mpr hx
+      · exact hx'.mpr hx
       · simpa using hz'.mpr hz
       · simpa using hy'.mpr hy
   rw [cellCutoff, Set.mem_setOf_eq, hcorner, hlower, hratio]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
 
 set_option autoImplicit false
@@ -231,13 +237,13 @@ theorem kwCartier68e_Ψ_apply_eq_zero_of_mem_pow_succ
           (Algebra.TensorProduct.includeLeft (R := k) (S := k) (B := A)).toRingHom
         = (Algebra.TensorProduct.includeLeft (R := k) (S := k)
               (B := A ⧸ I ^ 2)).toRingHom.comp πn.toRingHom := by
-    ext a; simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.map_tmul]
+    ext a; simp [Algebra.TensorProduct.map_tmul]
   have hcommR :
       (Algebra.TensorProduct.map πn π2).toRingHom.comp
           (Algebra.TensorProduct.includeRight (R := k) (A := A)).toRingHom
         = (Algebra.TensorProduct.includeRight (R := k)
               (A := A ⧸ I ^ n)).toRingHom.comp π2.toRingHom := by
-    ext a; simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+    ext a; simp [Algebra.TensorProduct.includeRight_apply]
   have hle : I.map (kwCartier68e_Ψ k A n).toRingHom ≤ L ⊔ R := by
     rw [Ideal.map_le_iff_le_comap]
     intro x hx
@@ -328,7 +334,7 @@ theorem kwCartier68e_eq_zero_of_sum_tmul_linearIndependent
   have hcoord := congrArg
     (fun z => (TensorProduct.rid k V) (((Finsupp.lapply j).lTensor V) z)) hzero
   simp only [map_sum, LinearMap.lTensor_tmul, Finsupp.lapply_apply,
-    Finsupp.single_apply, map_zero] at hcoord
+    Finsupp.single_apply] at hcoord
   have hterm : ∀ i, (TensorProduct.rid k V)
         (m i ⊗ₜ[k] (if (i : ι) = j then (1 : k) else 0))
       = if i = j then m i else 0 := fun i => by
@@ -408,13 +414,13 @@ theorem kwCartier68e_aeval_homogeneous_not_mem_augIdeal_pow_succ
           (Algebra.TensorProduct.includeRight (R := k) (A := A)).toRingHom
         = (Algebra.TensorProduct.includeRight (R := k)
               (A := A ⧸ I ^ n)).toRingHom.comp π2.toRingHom := by
-    ext a; simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+    ext a; simp [Algebra.TensorProduct.map_tmul]
   have hcommL :
       (Algebra.TensorProduct.map πn π2).toRingHom.comp
           (Algebra.TensorProduct.includeLeft (R := k) (S := k) (B := A)).toRingHom
         = (Algebra.TensorProduct.includeLeft (R := k) (S := k)
               (B := A ⧸ I ^ 2)).toRingHom.comp πn.toRingHom := by
-    ext a; simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.map_tmul]
+    ext a; simp [Algebra.TensorProduct.includeLeft_apply]
 
   have hΨi : ∀ i, Ψ (ξ i)
       = πn (ξ i) ⊗ₜ[k] (1 : A ⧸ I ^ 2) + (1 : A ⧸ I ^ n) ⊗ₜ[k] π2 (ξ i)
@@ -446,7 +452,7 @@ theorem kwCartier68e_aeval_homogeneous_not_mem_augIdeal_pow_succ
 
   let iL' : (A ⧸ I ^ n) →ₐ[k] Rng :=
     Algebra.TensorProduct.includeLeft (R := k) (S := k) (B := A ⧸ I ^ 2)
-  have haLbR : aL + bR = fun i => Ψ (ξ i) := funext fun i => by simp [aL, bR]
+  have haLbR : aL + bR = fun i => Ψ (ξ i) := funext fun i => by simp [bR]
   have haevaL : ∀ q : MvPolynomial ι k, aeval aL q = iL' (πn (aeval ξ q)) := fun q => by
     have heq : (aeval aL : MvPolynomial ι k →ₐ[k] Rng) = (iL'.comp πn).comp (aeval ξ) :=
       MvPolynomial.algHom_ext fun i => by

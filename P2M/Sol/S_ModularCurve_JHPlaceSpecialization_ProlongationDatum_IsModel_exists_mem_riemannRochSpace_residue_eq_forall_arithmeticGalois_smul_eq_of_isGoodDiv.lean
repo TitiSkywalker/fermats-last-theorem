@@ -1,29 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_unit_smul_riemannRochSpace_basis_coeffMap_eq_smul_forall_arithmeticGalois_smul_eq
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_IsModel_residue_mem_riemannRochSpace_mapDomain_and_node_hasValue_of_isGoodDiv
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_linearIndependent_residuePair_forall_arithmeticGalois_smul_eq_of_finiteDimensional
-import Theorems.Thm_ModularCurve_deg_eq_one_and_finiteDimensional_lSpace_and_ell_eq_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_genusFF_xHFunctionFieldBar_add_one_eq_two_mul_genusFF_residueField_add_natCard_ssNodePairsQExp
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
-import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_degree_add_one_sub_genusFF_le_finrank_riemannRochSpace_xHFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_mul_of_exists_not_mem
-import Theorems.Thm_AlgebraicCurve_finrank_add_card_le_of_forall_exists_mem_riemannRochSpace_hasValue_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_ValuationSubring_exists_residue_eq_and_forall_mem_inertiaSubgroupIn_apply_eq_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_unit_smul_riemannRochSpace_basis_coeffMap_eq_smul_forall_arithmeticGalois_smul_eq
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_IsModel_residue_mem_riemannRochSpace_mapDomain_and_node_hasValue_of_isGoodDiv
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_linearIndependent_residuePair_forall_arithmeticGalois_smul_eq_of_finiteDimensional
+public import Theorems.Thm_ModularCurve_deg_eq_one_and_finiteDimensional_lSpace_and_ell_eq_qExpFunctionFieldC_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_genusFF_xHFunctionFieldBar_add_one_eq_two_mul_genusFF_residueField_add_natCard_ssNodePairsQExp
+public import Theorems.Thm_ModularCurve_degree_add_one_sub_genusFF_le_finrank_riemannRochSpace_xHFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_mul_of_exists_not_mem
+public import Theorems.Thm_AlgebraicCurve_finrank_add_card_le_of_forall_exists_mem_riemannRochSpace_hasValue_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_IsModel_exists_mem_riemannRochSpace_residue_eq_forall_arithmeticGalois_smul_eq_of_isGoodDiv
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup
 attribute [-instance] ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
@@ -111,7 +105,7 @@ private theorem hvSum {v : Place K F} {ι : Type*} (s : Finset ι) (f : ι → F
     v.HasValue (∑ j ∈ s, f j) (∑ j ∈ s, b j) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using hasValue_zero v
+  | empty => exact hasValue_zero v
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact hvAdd (h a (Finset.mem_insert_self a s)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
@@ -227,7 +221,7 @@ theorem degree_mapDomain_of_deg_eq_one (r : Place K F → Place K' F')
 
 theorem degree_nonneg_of_deg_eq_one (h1 : ∀ w : Place K F, w.deg = 1) {D : Divisor K F} (hD : ∀ w, 0 ≤ D w) :
     0 ≤ Divisor.degree D := by
-  simp only [Divisor.degree, Finsupp.liftAddHom_apply]
+  simp only [Divisor.degree]
   refine Finset.sum_nonneg fun w _ => ?_
   show 0 ≤ D w * (w.deg : ℤ)
   rw [h1]; simpa using hD w
@@ -243,7 +237,7 @@ open AlgebraicCurve
 theorem finsuppDegree_eq_divisorDegree {K F : Type*} [Field K] [Field F] [Algebra K F]
     (h1 : ∀ w : Place K F, w.deg = 1) (E : Divisor K F) : Finsupp.degree E = Divisor.degree E := by
   classical
-  simp only [Finsupp.degree, Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
+  simp only [Finsupp.degree, Divisor.degree, Finsupp.sum]
   refine Finset.sum_congr rfl fun w _ => ?_
   show E w = E w * (w.deg : ℤ)
   rw [h1]; simp
@@ -392,7 +386,7 @@ theorem linearIndependent_mul_units' {k₀ L : Type*} [Field k₀] [Field L] [Al
   have hφ : LinearMap.ker φ = ⊥ := by
     rw [LinearMap.ker_eq_bot]
     rintro ⟨x1, x2⟩ ⟨y1, y2⟩ h
-    simp only [φ, LinearMap.prodMap_apply, LinearMap.mulLeft_apply, Prod.mk.injEq] at h
+    simp only [φ, LinearMap.prodMap_apply, Prod.mk.injEq] at h
     exact Prod.ext (mul_left_cancel₀ ha h.1) (mul_left_cancel₀ hb h.2)
   exact hr.map' φ hφ
 

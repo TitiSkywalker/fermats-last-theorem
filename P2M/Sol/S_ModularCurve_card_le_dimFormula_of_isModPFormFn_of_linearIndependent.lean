@@ -1,22 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ModPFormFn
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_mem_riemannRochSpace_of_isModPFormFn
-import Theorems.Thm_ModularCurve_degree_eq_of_forall_eq_weightFloor
-import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldFullC_eq_genusFormula
-import Theorems.Thm_ModularCurve_ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_ord_jqModC_dvd_three_and_ord_sub_dvd_two_of_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_ModularCurve_mem_riemannRochSpace_of_isModPFormFn
+public import Theorems.Thm_ModularCurve_degree_eq_of_forall_eq_weightFloor
+public import Theorems.Thm_ModularCurve_genusFF_modularFunctionFieldFullC_eq_genusFormula
+public import Theorems.Thm_ModularCurve_ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero
+public import Theorems.Thm_ModularCurve_ord_jqModC_dvd_three_and_ord_sub_dvd_two_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_card_le_dimFormula_of_isModPFormFn_of_linearIndependent
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin
@@ -83,7 +82,7 @@ theorem nonspecial (N : ℕ) [NeZero N] (m : ℕ) (hm : 1 ≤ m) {g : ℚ} (hg :
       have h' : ((m - 1 : ℕ) : ℚ) ≤ ((m / 2 + 2 * m / 3 : ℕ) : ℚ) := by exact_mod_cast this
       push_cast [Nat.cast_sub hm] at h'
       linarith
-    nlinarith
+    linarith
   · have hc : (2 : ℚ) ≤ cuspCount N := by exact_mod_cast two_le_cuspCount hN
     nlinarith
 
@@ -178,7 +177,7 @@ theorem solution
       have := nonspecial N m hm rfl hg0
       push_cast
       rw [hgen, hdegQ]
-      nlinarith
+      linarith
     exact_mod_cast hq
 
   have hRR := ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC K N D hns
@@ -186,4 +185,4 @@ theorem solution
     exact_mod_cast hRR
   have hcardQ : (Fintype.card ι : ℚ) ≤ (ell D : ℚ) := by exact_mod_cast hcard
   rw [hRRQ, hdegQ, hgen] at hcardQ
-  nlinarith
+  linarith

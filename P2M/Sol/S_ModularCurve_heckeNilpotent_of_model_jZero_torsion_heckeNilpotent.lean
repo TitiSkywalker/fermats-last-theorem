@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeNilpotent_of_model_jZero_torsion_heckeNilpotent
 
 open ModularCurve WithConv

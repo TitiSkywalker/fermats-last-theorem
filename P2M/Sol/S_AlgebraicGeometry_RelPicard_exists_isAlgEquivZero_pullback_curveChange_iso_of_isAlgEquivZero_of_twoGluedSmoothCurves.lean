@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse
-import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
-import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isInvertible_pullback_curveChange_iso_of_closedCover
-import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_of_pullback_curveChange_iso_unit_of_twoGluedSmoothCurves
-import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_tensor_of_pullback_baseChangeSnd_iso_of_tensor_iso_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_rigSection_iso_unit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
+public import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isInvertible_pullback_curveChange_iso_of_closedCover
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_of_pullback_curveChange_iso_unit_of_twoGluedSmoothCurves
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_isAlgEquivZero_tensor_of_pullback_baseChangeSnd_iso_of_tensor_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_rigSection_iso_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_isAlgEquivZero_pullback_curveChange_iso_of_isAlgEquivZero_of_twoGluedSmoothCurves
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 set_option autoImplicit false
@@ -53,7 +54,7 @@ theorem exists_ev_of_isAlgEquivZero {A : Scheme.{u}} {a : A ⟶ Spec (.of K)} {L
     intro t
     apply pullback.hom_ext <;>
       simp only [σ, ev, baseChangeSnd, Category.assoc, pullback.lift_fst, pullback.lift_snd,
-        pullback.lift_fst_assoc, pullback.lift_snd_assoc, Category.comp_id, Category.id_comp]
+        pullback.lift_snd_assoc, Category.comp_id, Category.id_comp]
   have hσfst : σ ≫ pullback.fst a (𝟙 _) = 𝟙 A := by simp only [σ, pullback.lift_fst]
   refine ⟨T, h, hft, hgi, M, hM, t₀, t₁, ⟨?_⟩, ⟨?_⟩⟩
   · exact (Scheme.Modules.pullbackCongr (hσ t₀).symm).app M ≪≫
@@ -215,7 +216,7 @@ lemma rigSection_cmp {C T : Scheme.{u}} (c : C ⟶ Spec (.of k)) (h : T ⟶ Spec
           by simp only [pullback.lift_snd]⟩ := by
   apply pullback.hom_ext
   · apply pullback.hom_ext
-    · simp only [Category.assoc, cmp_fst_fst, rigSection, pullback.lift_fst, pullback.lift_fst_assoc]
+    · simp only [Category.assoc, cmp_fst_fst, rigSection, pullback.lift_fst]
     · simp only [Category.assoc, cmp_fst_snd, rigSection, pullback.lift_snd_assoc, Category.id_comp,
         pullback.lift_fst_assoc, pullback.lift_snd, Category.comp_id]
   · simp only [Category.assoc, cmp_snd, rigSection, pullback.lift_snd_assoc, Category.id_comp, pullback.lift_snd,
@@ -228,8 +229,8 @@ lemma baseChangeSnd_cmp {C T : Scheme.{u}} (c : C ⟶ Spec (.of k)) (h : T ⟶ S
   apply pullback.hom_ext
   · apply pullback.hom_ext
     · simp only [Category.assoc, cmp_fst_fst, baseChangeSnd, pullback.lift_fst, Category.comp_id, ev,
-        pullback.lift_fst_assoc, Category.id_comp]
-    · have hv' : v ≫ V.ι ≫ h = 𝟙 _ := by simpa using hv
+        Category.id_comp]
+    · have hv' : v ≫ V.ι ≫ h = 𝟙 _ := hv
       simp only [Category.assoc, cmp_fst_snd, baseChangeSnd, pullback.lift_snd_assoc, ev, pullback.lift_fst_assoc,
         Category.id_comp, overκ]
       rw [hv', Category.comp_id]
@@ -294,7 +295,7 @@ theorem S1C.Ext.exists_gluedFamily
   have hsq : curveChange j₁.1 j₁.2 t ≫ curveChange i₁.1 i₁.2 t = curveChange j₂.1 j₂.2 t ≫ curveChange i₂.1 i₂.2 t := by
     apply pullback.hom_ext
     · simp only [curveChange, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, hj]
-    · simp only [curveChange, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, Category.comp_id]
+    · simp only [curveChange, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
 
   let ζ : Fin s → SchemeHomOver (𝟙 (Spec (.of k))) z := fun j =>
     ⟨pullback.lift (p₁ j).1 (p₂ j).1 (hnode j), by

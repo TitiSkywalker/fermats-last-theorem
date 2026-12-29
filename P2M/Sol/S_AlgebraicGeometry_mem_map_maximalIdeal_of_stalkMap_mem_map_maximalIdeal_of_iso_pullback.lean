@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_mem_map_maximalIdeal_of_stalkMap_mem_map_maximalIdeal_of_iso_pullback
 
 set_option autoImplicit false
@@ -120,8 +126,7 @@ lemma stalkMap_baseAt (ι₁ : A₁ →+* A) {X₁ P : Scheme.{u}} (f₁ : X₁ 
   have h2 := congrArg (fun φ => φ.appTop ((Scheme.ΓSpecIso (CommRingCat.of A₁)).inv a₁)) hw
   have h3 := congrArg (fun φ => φ.hom a₁)
     (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom ι₁))
-  simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
-    CommRingCat.hom_ofHom] at h2 h3
+  simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2 h3
   rw [baseAt_apply, baseAt_apply]
   erw [Scheme.Hom.germ_stalkMap_apply, h2, ← h3]
   rfl
@@ -278,7 +283,7 @@ theorem core (ι₁ : A₁ →+* A) [IsLocalHom ι₁] (hres₁ : Function.Surje
     rw [hg]
     have := congrArg (fun φ => φ.hom s) (Scheme.germ_stalkClosedPointTo σ W (hσp.symm ▸ hW))
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Iso.trans_hom,
-      Functor.mapIso_hom, Iso.op_hom, eqToIso.hom] at this
+      Functor.mapIso_hom, Iso.op_hom] at this
     exact this
   have hih : ∀ w, (Scheme.ΓSpecIso (CommRingCat.of (X₁.presheaf.stalk (π.base p) ⧸ I))).hom
       ((Scheme.ΓSpecIso (CommRingCat.of (X₁.presheaf.stalk (π.base p) ⧸ I))).inv w) = w := fun w => by
@@ -293,7 +298,7 @@ theorem core (ι₁ : A₁ →+* A) [IsLocalHom ι₁] (hres₁ : Function.Surje
     have e2 := congrArg (fun φ => φ.hom s) (Scheme.Hom.congr_app hσ₁ U)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at e2
     rw [e2, comp_app_apply, Scheme.fromSpecStalk_app hU]
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+    simp only [RingHom.coe_comp, Function.comp_apply]
     erw [app_map_top]
     have n1 := congrArg (fun φ => φ.hom (X₁.presheaf.germ U (π.base p) hU s)) (Scheme.ΓSpecIso_inv_naturality q)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at n1
@@ -309,10 +314,10 @@ theorem core (ι₁ : A₁ →+* A) [IsLocalHom ι₁] (hres₁ : Function.Surje
     obtain ⟨hW', e1⟩ := hτgerm (β ⁻¹ᵁ ⊤) trivial (β.app ⊤ ((Scheme.ΓSpecIso (CommRingCat.of A)).inv t))
     rw [e1, ← comp_app_apply]
     have e2 := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv t)) (Scheme.Hom.congr_app hσ₂ ⊤)
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at e2
+    simp only [RingHom.coe_comp, Function.comp_apply] at e2
     rw [e2]
     have n3 := congrArg (fun φ => φ.hom t) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom a))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at n3
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at n3
     erw [← n3]
     first
     | (rw [map_map_eq, map_top_endo]; exact hih _)

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_app_injective_and_range_eq_invariants_of_isBasis
-import Theorems.Thm_AlgebraicGeometry_Scheme_app_basicOpen_injective_and_range_eq_invariants_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_app_injective_and_range_eq_invariants_of_isBasis
+public import Theorems.Thm_AlgebraicGeometry_Scheme_app_basicOpen_injective_and_range_eq_invariants_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_quotientInvariants_pullback_of_flat
 
 set_option autoImplicit false

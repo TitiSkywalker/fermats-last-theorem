@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_sub_mem_nonunits_of_finrank_le_card
     {F F' : Type*} [Field F] [Field F'] [Algebra F F'] [FiniteDimensional F F']

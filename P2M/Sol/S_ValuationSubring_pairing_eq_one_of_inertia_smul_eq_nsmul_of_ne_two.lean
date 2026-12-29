@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_pairing_eq_one_of_inertia_smul_eq_nsmul_of_ne_two
 
 set_option autoImplicit false
@@ -93,5 +98,5 @@ theorem solution
     have h24 : 2 ≡ 2 * 2 [MOD q] := hmod.symm.trans (hmodq.trans (Nat.ModEq.mul hmod hmod))
     have hqd : q ∣ 2 := by
       have := (Nat.modEq_iff_dvd' (by norm_num : 2 ≤ 2 * 2)).mp h24
-      simpa using this
+      exact this
     exact hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp hqd)

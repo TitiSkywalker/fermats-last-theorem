@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
-import P2M.Sol.S_Rep_card_smul_eq_zero_of_tateCohomology
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+public import P2M.Sol.S_Rep_card_smul_eq_zero_of_tateCohomology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] Rep.coe_tateδneg2_apply
 
 set_option autoImplicit false

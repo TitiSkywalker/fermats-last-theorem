@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_subst_injective_of_finite_projective_quotient_of_X_pow_mem_span
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_quotient_sum_tensorProduct_quotient_apply_mk_rename_mul_rename
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_subst_injective_of_finite_projective_quotient_of_X_pow_mem_span
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_quotient_sum_tensorProduct_quotient_apply_mk_rename_mul_rename
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_subst_sumElim_injective_of_finite_projective_quotient_of_X_pow_mem_span
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -31,7 +36,7 @@ theorem range_rho2 (ρ : Fin n → MvPowerSeries (Fin n) B) :
     Set.range (rho2 ρ) = Set.range (fun i => rename (Sum.inl : Fin n → Fin n ⊕ Fin n) (ρ i)) ∪
       Set.range (fun i => rename (Sum.inr : Fin n → Fin n ⊕ Fin n) (ρ i)) := by
   rw [rho2, Set.Sum.elim_range]
-  congr 1 <;> (ext x; simp only [Set.mem_range, rename_eq_subst]; rfl)
+  congr 1 <;> (ext x; simp only [rename_eq_subst]; rfl)
 
 theorem constantCoeff_rho2 (ρ : Fin n → MvPowerSeries (Fin n) B) (hρ0 : ∀ i, constantCoeff (ρ i) = 0)
     (s : Fin n ⊕ Fin n) : constantCoeff (rho2 ρ s) = 0 := by

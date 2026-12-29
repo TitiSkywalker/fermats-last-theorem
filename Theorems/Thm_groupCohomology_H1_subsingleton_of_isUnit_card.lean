@@ -1,8 +1,14 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_groupCohomology_H1_subsingleton_of_isUnit_card
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_H1_subsingleton_of_isUnit_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 open CategoryTheory in

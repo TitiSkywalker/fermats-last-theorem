@@ -1,6 +1,11 @@
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_half_sub_abs_re_near_zero_of_whittaker_ode
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_half_sub_abs_re_near_zero_of_whittaker_ode
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_whittaker_ode_exists_sub_mul_rpow_bound_near_zero_of_half_integer
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem bound_of_deriv_large {φ φ' : ℝ → ℂ} {M r : ℝ} (hr : 1 < r) (hM
         have h1 : ‖φ 1‖ ≤ ‖φ 1‖ * y ^ (1 - r) := le_mul_of_one_le_right (norm_nonneg _) hypow
         have h2 : M / (r - 1) * (y ^ (1 - r) - 1) ≤ M / (r - 1) * y ^ (1 - r) := by
           have : 0 ≤ M / (r - 1) := div_nonneg hM hr1.le
-          nlinarith
+          linarith
         linarith
     _ = (‖φ 1‖ + M / (r - 1)) * y ^ (1 - r) := by ring
 
@@ -155,8 +160,7 @@ def GF (α β : ℝ) (f : ℝ → ℂ) (y : ℝ) : ℂ := P (-α) y * gF β f y
 
 def FF (β : ℝ) (f : ℝ → ℂ) (y : ℝ) : ℂ := P (-β) y * f y
 
-theorem hasDerivAt_ofReal' (y : ℝ) : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 y := by
-  simpa using (hasDerivAt_id y).ofReal_comp
+theorem hasDerivAt_ofReal' (y : ℝ) : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 y := (hasDerivAt_id y).ofReal_comp
 
 theorem hasDerivAt_GF (α β : ℝ) (f : ℝ → ℂ) (φc : ℝ → ℂ) (hab : α + β = 1) {y : ℝ} (hy : 0 < y)
     (hdf : HasDerivAt f (deriv f y) y) (hddf : HasDerivAt (deriv f) (deriv (deriv f) y) y)
@@ -531,7 +535,7 @@ theorem main (n : ℕ) (hn : 1 ≤ n) (ν : ℂ) (hν : ν = (n : ℂ) / 2) (κ 
       refine hψlim.congr' ?_
       refine eventually_nhdsWithin_of_forall fun y hy => ?_
       have hy0 : 0 < y := hy
-      simp only [hψ]
+      simp only
       rw [P_eq_cpow (r := -α) hy0 _ (by rw [hνC, hα]; push_cast; ring), hfF y hy0, ← mul_assoc, hQ4 y hy0]
     ·
       have hlim2 : Tendsto (fun y => G y - (n : ℂ) * ψ y) (𝓝[>] 0) (𝓝 (G₀ - (n : ℂ) * (G₀ / n))) :=

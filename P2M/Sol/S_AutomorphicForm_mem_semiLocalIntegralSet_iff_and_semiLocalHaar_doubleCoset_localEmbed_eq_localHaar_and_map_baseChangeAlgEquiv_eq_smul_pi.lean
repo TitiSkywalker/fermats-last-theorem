@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_semiLocalIntegralSet_iff_and_semiLocalHaar_doubleCoset_localEmbed_eq_localHaar_and_map_baseChangeAlgEquiv_eq_smul_pi
 
 set_option autoImplicit false
@@ -95,8 +101,7 @@ theorem mem_semiLocalIntegers_iff (x : L ⊗[K] v.adicCompletion K) :
 
 theorem mem_semiLocalIntegralSet_iff (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     g ∈ semiLocalIntegralSet K L v ↔ ∀ w : v.Extension (𝓞 L), coordGL K L v w g ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, mem_integralUnitsSet, mem_semiLocalIntegers_iff, mem_localIntegralSet,
-    coordGL_apply, coordGL_inv_apply]
+  simp only [semiLocalIntegralSet, mem_integralUnitsSet, mem_semiLocalIntegers_iff, coordGL_apply, coordGL_inv_apply]
   constructor
   · rintro ⟨h1, h2⟩ w
     exact ⟨fun i j => h1 i j w, fun i j => h2 i j w⟩
@@ -380,7 +385,7 @@ theorem map_addHaar_eq_smul_pi [Fintype (v.Extension (𝓞 L))]
   rw [← he', ← hμ']
   conv_lhs => rw [h]
   ext s
-  simp only [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+  simp only [Measure.smul_apply, ENNReal.smul_def]
 
 end Measures
 

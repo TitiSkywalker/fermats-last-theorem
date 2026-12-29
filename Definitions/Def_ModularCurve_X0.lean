@@ -1,10 +1,16 @@
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.PowerSeries.PiTopology
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Data.Nat.Squarefree
+module
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.PowerSeries.PiTopology
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Data.Nat.Squarefree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -184,7 +190,7 @@ theorem coeff_jq_neg_one : jq.coeff (-1 : ℤ) = 1 := by
   simpa using h
 
 theorem coeff_jq_of_lt {k : ℤ} (hk : k < -1) : jq.coeff k = 0 := by
-  have h := coeff_jq_pow_of_lt (n := 1) (m := k) (by simpa using hk)
+  have h := coeff_jq_pow_of_lt (n := 1) (m := k) (hk)
   simpa using h
 
 theorem jq_ne_zero : jq ≠ 0 := fun h => by simpa [h] using coeff_jq_neg_one

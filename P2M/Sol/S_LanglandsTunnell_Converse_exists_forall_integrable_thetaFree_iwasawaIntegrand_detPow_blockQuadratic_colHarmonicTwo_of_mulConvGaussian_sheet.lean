@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_detPow_blockQuadratic_colHarmonicTwo_of_mulConvGaussian_sheet
 
 set_option autoImplicit false
@@ -178,7 +184,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -281,7 +287,7 @@ theorem measurable_quasiChar (u : ℂ) (e : ZMod 2) : Measurable (ArchR.quasiCha
   unfold ArchR.quasiChar
   refine ((Complex.measurable_ofReal.comp measurable_abs).pow_const _).mul ?_
   by_cases h : e = 0
-  · simp only [h, if_true]; exact measurable_const
+  · simp only [h]; exact measurable_const
   · simp only [h, if_false]; exact measurable_sign_coe
 
 end K7RA5c
@@ -356,7 +362,7 @@ theorem integrable_pairT {b g : ℝ} (hb : b < -1) (hg : g < -1) {φ : ℝ → �
 theorem ae_ne_zero' : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
   have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
   filter_upwards [this] with x hx
-  simpa using hx
+  exact hx
 
 theorem ae_goodY : ∀ᵐ y : ℝ × ℝ ∂νY, y.1 ≠ 0 ∧ 0 < y.2 :=
   ((Measure.quasiMeasurePreserving_fst).ae ae_ne_zero').and
@@ -639,7 +645,7 @@ theorem solution
       have eE : rexp (-(π * ((1 + (y₁ * u) ^ 2) / y₁ ^ 2 + 1 / y₂ ^ 2))) =
           rexp (-(π / y₁ ^ 2)) * rexp (-(π / y₂ ^ 2)) * rexp (-π * u ^ 2) := by
         rw [← Real.exp_add, ← Real.exp_add]; congr 1; field_simp; ring
-      simp only [M2, norm_mul, norm_neg, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, nQ1, nC, ncp1, ncp2, nhalf, nIa, nIy, nDet,
+      simp only [M2, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, nQ1, nC, ncp1, ncp2, nhalf, nIa, nIy, nDet,
         norm_psi, abs_abs, abs_inv, abs_mul, abs_pow, abs_div, abs_of_pos hy₂, Real.abs_exp, eα, eE, Fp, eβ, eγ]
       have hYu : |y₁| ^ u₀.re ≠ 0 := (Real.rpow_pos_of_pos hY _).ne'
       have hZu : y₂ ^ u₀.re ≠ 0 := (Real.rpow_pos_of_pos hy₂ _).ne'
@@ -686,7 +692,7 @@ theorem solution
       ((y₂ ^ 2 * (|y₁ * y₂| ^ 4)⁻¹ : ℝ) : ℂ)) *
     (W t * ArchR.psi (a * t * (y₁ * u)) * D.W (ArchR.diagOne (a * t * y₁ / y₂)) *
       (((|t| : ℝ) : ℂ) ^ (s - 1 / 2)) * (((t ^ 2)⁻¹ : ℝ) : ℂ)))‖ * ‖((((1 + (y₁ * u) ^ 2) / y₁ ^ 2 - 1 / y₂ ^ 2 : ℝ) : ℂ) - Complex.I * (((2 * (y₁ * u) / (y₁ * y₂) : ℝ) : ℂ)))‖ := by
-      simp only [norm_mul, norm_pow]; ring
+      simp only [norm_mul]; ring
     have eb2 : M2 W (Fp D) a α (β - 2) γ ((y₁, y₂), t) = M2 W (Fp D) a α β γ ((y₁, y₂), t) * |y₁| ^ (-2:ℝ) := by
       simp only [M2]; rw [show β - 2 = β + (-2) by ring, Real.rpow_add hY]; ring
     have ec2 : M2 W (Fp D) a α β (γ - 2) ((y₁, y₂), t) = M2 W (Fp D) a α β γ ((y₁, y₂), t) * y₂ ^ (-2:ℝ) := by

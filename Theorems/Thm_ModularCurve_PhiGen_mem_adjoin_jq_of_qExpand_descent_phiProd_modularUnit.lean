@@ -1,11 +1,16 @@
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PhiGen_mem_adjoin_jq_of_qExpand_descent_phiProd_modularUnit
+module
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_PhiGen_mem_adjoin_jq_of_qExpand_descent_phiProd_modularUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false
 

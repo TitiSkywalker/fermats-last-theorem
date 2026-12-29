@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_dominantIndices_finite_nonempty
 
 set_option maxHeartbeats 800000
@@ -98,7 +104,7 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
   cases n with
   | ofNat i =>
     rw [Int.ofNat_eq_natCast, nfExponent_natCast, nfCoeff_natCast, coeff_inU_add_inV]
-    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, if_true]
+    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, if_false, if_true]
     by_cases hi : i = 0
     · subst hi; simp [hb]
     · simp [hi]
@@ -199,12 +205,12 @@ theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]

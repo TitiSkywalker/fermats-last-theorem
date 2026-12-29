@@ -1,12 +1,15 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qExpand_sq_jqModC_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qExpand_sq_jqModC_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_isUnit_levelAutBar_jBar_sub_algebraMap_of_gauss
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -61,7 +64,7 @@ private theorem exists_mem_isUnit_of_coe_eq_coeffMap (O : ValuationSubring (fiel
     have h' : coeffMap A.subtype X = 0 := by rw [← hf, h]; rfl
     ext k
     have hk := congrArg (fun s : LaurentSeries (AlgebraicClosure ℚ) => s.coeff k) h'
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at hk
+    simp only [HahnSeries.coeff_zero] at hk
     rw [HahnSeries.coeff_zero, ZeroMemClass.coe_zero]
     exact hk
   have hinvO : f⁻¹ ∈ O := (hO f⁻¹).mpr ⟨1, X, hX, by
@@ -91,7 +94,7 @@ private theorem exists_mem_isUnit_sub_algebraMap_of_coeffMap (O : ValuationSubri
   · intro h0
     apply hXn
     have hk := congrArg (fun s : LaurentSeries (ResidueField A) => s.coeff n) h0
-    simp only [map_sub, coeffMap_coeff, HahnSeries.coeff_zero, HahnSeries.coeff_sub,
+    simp only [coeffMap_coeff, HahnSeries.coeff_zero, HahnSeries.coeff_sub,
       coeffMap_single_zero, HahnSeries.coeff_single_of_ne hn, sub_zero] at hk
     exact hk
 

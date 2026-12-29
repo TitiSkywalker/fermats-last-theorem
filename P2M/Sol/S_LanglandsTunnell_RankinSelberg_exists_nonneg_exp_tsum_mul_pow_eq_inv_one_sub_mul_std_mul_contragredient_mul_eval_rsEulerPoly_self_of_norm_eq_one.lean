@@ -1,10 +1,16 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_nonneg_exp_tsum_mul_pow_eq_inv_one_sub_mul_std_mul_contragredient_mul_eval_rsEulerPoly_self_of_norm_eq_one
 
 set_option autoImplicit false
@@ -229,7 +235,7 @@ theorem solution
     have hsq : ‖1 + α₁ ^ m + α₂ ^ m‖ ^ 2 ≤ (1 + ‖α₁‖ ^ m + ‖α₂‖ ^ m) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) htri 2
     have hkey : (1 + ‖α₁‖ ^ m + ‖α₂‖ ^ m) ^ 2 ≤ 9 * N ^ m := by
-      nlinarith [sq_nonneg (1 - ‖α₁‖ ^ m), sq_nonneg (1 - ‖α₂‖ ^ m), sq_nonneg (‖α₁‖ ^ m - ‖α₂‖ ^ m)]
+      linarith [sq_nonneg (1 - ‖α₁‖ ^ m), sq_nonneg (1 - ‖α₂‖ ^ m), sq_nonneg (‖α₁‖ ^ m - ‖α₂‖ ^ m)]
     calc c m = ‖1 + α₁ ^ m + α₂ ^ m‖ ^ 2 / m := hc m
       _ ≤ ‖1 + α₁ ^ m + α₂ ^ m‖ ^ 2 / 1 := div_le_div_of_nonneg_left (sq_nonneg _) one_pos hm1
       _ ≤ 9 * N ^ m := by rw [div_one]; exact hsq.trans hkey

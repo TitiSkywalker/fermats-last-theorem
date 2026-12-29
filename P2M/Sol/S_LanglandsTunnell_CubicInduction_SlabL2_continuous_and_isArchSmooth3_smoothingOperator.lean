@@ -1,12 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Group.Integral
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Group.Integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_continuous_and_isArchSmooth3_smoothingOperator
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -132,12 +137,12 @@ private def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) : Matr
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat3, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat3, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 private theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -250,8 +255,7 @@ private theorem isCompact_preimage_archEntries3 {T : Set (Fin 3 → Fin 3 → �
   have hof : Continuous fun x : T => Matrix.of x.1 := continuous_subtype_val
   have hinv : Continuous fun x : T => (Matrix.of x.1)⁻¹ := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt (hdet x).unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt (hdet x).unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1) hof.continuousAt
   have hj : Continuous j := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -813,13 +817,13 @@ private theorem KernelSmooth.mulRightL_apply (m h : Fin 3 → Fin 3 → ℝ) :
 private theorem KernelSmooth.continuous_mulArr_right (d : Fin 3 → Fin 3 → ℝ) :
     Continuous fun m : Fin 3 → Fin 3 → ℝ => KernelSmooth.mulArr d m := by
   refine continuous_pi fun a => continuous_pi fun b => ?_
-  simp only [KernelSmooth.mulArr, Fin.sum_univ_three]
+  simp only [KernelSmooth.mulArr]
   fun_prop
 
 private theorem KernelSmooth.continuous_mulArr :
     Continuous fun q : (Fin 3 → Fin 3 → ℝ) × (Fin 3 → Fin 3 → ℝ) => KernelSmooth.mulArr q.1 q.2 := by
   refine continuous_pi fun a => continuous_pi fun b => ?_
-  simp only [KernelSmooth.mulArr, Fin.sum_univ_three]
+  simp only [KernelSmooth.mulArr]
   fun_prop
 
 private theorem KernelSmooth.norm_mulArr_le (h m : Fin 3 → Fin 3 → ℝ) :
@@ -834,7 +838,7 @@ private theorem KernelSmooth.norm_mulArr_le (h m : Fin 3 → Fin 3 → ℝ) :
           ((norm_le_pi_norm (m c) b).trans (norm_le_pi_norm m c)) (norm_nonneg _) (norm_nonneg _)
     _ = 3 * ‖m‖ * ‖h‖ := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
-        simp only [nsmul_eq_mul, Nat.cast_ofNat]
+        simp only [nsmul_eq_mul]
         ring
 
 private theorem KernelSmooth.norm_mulRightL_le (m : Fin 3 → Fin 3 → ℝ) : ‖KernelSmooth.mulRightL m‖ ≤ 3 * ‖m‖ :=
@@ -1066,7 +1070,7 @@ private theorem KernelSmooth.mulArr_eq_sum (p m : Fin 3 → Fin 3 → ℝ) :
 private theorem KernelSmooth.contDiff_mulArr_right (d : Fin 3 → Fin 3 → ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) fun m : Fin 3 → Fin 3 → ℝ => KernelSmooth.mulArr d m := by
   refine contDiff_pi.2 fun a => contDiff_pi.2 fun b => ?_
-  simp only [KernelSmooth.mulArr, Fin.sum_univ_three]
+  simp only [KernelSmooth.mulArr]
   fun_prop
 
 private def KernelSmooth.mulRightLin : (Fin 3 → Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → Fin 3 → ℝ) →L[ℝ] (Fin 3 → Fin 3 → ℝ) where
@@ -1224,8 +1228,7 @@ private theorem KernelSmooth.dPsi_apply (β : (Fin 3 → Fin 3 → ℝ) → ℂ)
     KernelSmooth.dPsi β G d h =
       ∑ a, ∑ b, ((KernelSmooth.mulArr h (KernelSmooth.invArr d) a b : ℝ) : ℂ) *
         KernelSmooth.Psi (KernelSmooth.dKer β a b) G d := by
-  simp only [KernelSmooth.dPsi, ContinuousLinearMap.coe_sum', Finset.sum_apply, ContinuousLinearMap.coe_smul',
-    Pi.smul_apply, ContinuousLinearMap.smulRight_apply, KernelSmooth.entryL_apply, Complex.real_smul]
+  simp only [KernelSmooth.dPsi, ContinuousLinearMap.coe_sum', Finset.sum_apply, Pi.smul_apply, ContinuousLinearMap.smulRight_apply, KernelSmooth.entryL_apply, Complex.real_smul]
   refine Finset.sum_congr rfl fun a _ => ?_
   refine Finset.sum_congr rfl fun b _ => ?_
   show ∑ c, ((KernelSmooth.invArr d c b : ℝ) : ℂ) *

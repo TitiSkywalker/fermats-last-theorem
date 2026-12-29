@@ -1,40 +1,33 @@
-import Definitions.Def_LanglandsTunnell_JLSynthesis
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_JLData
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Probability.ConditionalProbability
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_GaussTwist
-import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
-import Theorems.Thm_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le
-import Theorems.Thm_LanglandsTunnell_Converse_exists_archParams_of_continuous
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isJLTwist
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLSynthesis
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_GaussTwist
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
+public import Theorems.Thm_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_archParams_of_continuous
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isJLTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_CuspSynthesis_exists_growth_exponent_and_local_majorant_and_bounded_on_siegel_of_isJLNice
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open IsDedekindDomain NumberField AutomorphicForm
@@ -187,7 +180,7 @@ private theorem exists_map_eq_of_isIntegral {g : GL (Fin 2) (v.adicCompletion L)
     exact hmul'
   refine ⟨⟨toIntegersMatrix v hg, toIntegersMatrix v hg', hAB, hBA⟩, ?_⟩
   ext i j
-  simp only [Matrix.GeneralLinearGroup.map, Units.coe_map]
+  simp only [Matrix.GeneralLinearGroup.map]
   exact congrFun (congrFun hA i) j
 
 end MapSurj
@@ -387,7 +380,7 @@ private theorem archComponent_glArch_diagOne (w : InfinitePlace K) (a : (AdeleRi
     archComponent K w (glArch (𝓞 K) K (diagOne a)) = diagOne (archUnitAt w a) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [archComponent_apply, glArch_apply, diagOne_coe_apply, diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [archUnitAt_val] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 end TorusComponents
 
@@ -952,7 +945,7 @@ private theorem epsChar_eventuallyEq {S : Finset (HeightOneSpectrum (𝓞 K))}
       have h0 : {z : v.1.adicCompletion K |
           Valued.v z ≤ Valued.v ((localOf K v.1 d.A : (v.1.adicCompletion K)ˣ) : v.1.adicCompletion K)}
             ∈ 𝓝 ((fun g => F g / F g₀ - 1) g₀) := by
-        simp only [div_self hF0, sub_self]
+        simp only [div_self hF0]
         exact setOf_v_le_mem_nhds ht (by simp)
       filter_upwards [hc.preimage_mem_nhds h0] with g hg
       simpa only [Set.mem_preimage, Set.mem_setOf_eq, d.A_ord v] using hg
@@ -1455,7 +1448,7 @@ private theorem diagOne_mul_unip_mul (t x : A) (M : Matrix (Fin 2) (Fin 2) A) :
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc]
   congr 1
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem diagOne_mul_smul (t r : A) (M : Matrix (Fin 2) (Fin 2) A) :
     !![t, 0; 0, 1] * (r • M) = r • (!![t, 0; 0, 1] * M) :=
@@ -1517,7 +1510,7 @@ private theorem kOf_mem (hg : g.det ≠ 0) : kOf g ∈ Matrix.orthogonalGroup (F
   rw [Matrix.mem_orthogonalGroup_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kOf, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [kOf, Matrix.mul_apply] <;>
     field_simp <;> (try rw [hsq]) <;> ring
 
 private theorem eq_unip_mul (hg : g.det ≠ 0) :
@@ -1526,7 +1519,7 @@ private theorem eq_unip_mul (hg : g.det ≠ 0) :
   have hsq := rowNorm_sq (g := g)
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kOf, xOf, yOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;>
+    simp [kOf, xOf, yOf, Matrix.mul_apply, Matrix.det_fin_two] <;>
     field_simp <;> (try rw [hsq]) <;> ring
 
 private theorem abs_yOf : |yOf g| = |g.det| / rowNorm g ^ 2 := by
@@ -1606,7 +1599,7 @@ private theorem kOf_mem (hg : g.det ≠ 0) : kOf g ∈ Matrix.unitaryGroup (Fin 
   rw [Matrix.mem_unitaryGroup_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply] <;>
+    simp [kOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
     field_simp <;> (try rw [hsq]) <;> ring
 
 private theorem eq_unip_mul (hg : g.det ≠ 0) :
@@ -1615,7 +1608,7 @@ private theorem eq_unip_mul (hg : g.det ≠ 0) :
   have hsq := ofReal_rowNorm_sq (g := g)
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [kOf, xOf, yOf, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;>
+    simp [kOf, xOf, yOf, Matrix.mul_apply, Matrix.det_fin_two] <;>
     field_simp <;> (try rw [hsq]) <;> ring
 
 private theorem norm_yOf : ‖yOf g‖ = ‖g.det‖ / rowNorm g ^ 2 := by
@@ -1951,7 +1944,7 @@ private theorem exists_high_const {m₁ m₂ σ : ℝ} (hm₁ : 0 < m₁) (hm₂
   have hrm : m₂⁻¹ ≤ r := by
     rw [← one_div]
     exact (div_le_iff₀ hm₂).mpr hrm₂
-  have h1r : 1 + r ≤ (1 + m₂) * r := by nlinarith [hrm₂]
+  have h1r : 1 + r ≤ (1 + m₂) * r := by linarith [hrm₂]
   have h1 : (r * ρ) ^ (-((M : ℝ) + ⌈σ⌉₊)) ≤ r ^ (-((M : ℝ) + ⌈σ⌉₊)) * m₁ ^ (-((M : ℝ) + ⌈σ⌉₊)) :=
     (Real.rpow_le_rpow_of_nonpos (by positivity) (mul_le_mul_of_nonneg_left hρ₁ hr.le) hn).trans_eq
       (Real.mul_rpow hr.le hm₁.le)
@@ -3120,9 +3113,9 @@ private theorem abs_yOf_mul_ge (m x : Matrix (Fin 2) (Fin 2) ℝ) (hm : m.det �
   have hR : 0 < rowNorm (m * x) ^ 2 := pow_pos (rowNorm_pos hmx) 2
 
   have e10 : (m * x) 1 0 = m 1 0 * x 0 0 + m 1 1 * x 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have e11 : (m * x) 1 1 = m 1 0 * x 0 1 + m 1 1 * x 1 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
   have hCS : rowNorm (m * x) ^ 2 ≤ rowNorm m ^ 2 * (x 0 0 ^ 2 + x 0 1 ^ 2 + x 1 0 ^ 2 + x 1 1 ^ 2) := by
     rw [rowNorm_sq, rowNorm_sq, e10, e11]
@@ -3156,9 +3149,9 @@ private theorem norm_yOf_mul_ge (m x : Matrix (Fin 2) (Fin 2) ℂ) (hm : m.det �
     ring
   have hR : 0 < rowNorm (m * x) ^ 2 := pow_pos (rowNorm_pos hmx) 2
   have e10 : (m * x) 1 0 = m 1 0 * x 0 0 + m 1 1 * x 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have e11 : (m * x) 1 1 = m 1 0 * x 0 1 + m 1 1 * x 1 1 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
   have hcs : ∀ a b p q : ℂ, ‖a * p + b * q‖ ^ 2 ≤ (‖a‖ ^ 2 + ‖b‖ ^ 2) * (‖p‖ ^ 2 + ‖q‖ ^ 2) := by
     intro a b p q
@@ -3168,12 +3161,12 @@ private theorem norm_yOf_mul_ge (m x : Matrix (Fin 2) (Fin 2) ℂ) (hm : m.det �
     have h0 : 0 ≤ ‖a‖ * ‖p‖ + ‖b‖ * ‖q‖ := by positivity
     calc ‖a * p + b * q‖ ^ 2 ≤ (‖a‖ * ‖p‖ + ‖b‖ * ‖q‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
       _ ≤ (‖a‖ ^ 2 + ‖b‖ ^ 2) * (‖p‖ ^ 2 + ‖q‖ ^ 2) := by
-          nlinarith [sq_nonneg (‖a‖ * ‖q‖ - ‖b‖ * ‖p‖), h0]
+          linarith [sq_nonneg (‖a‖ * ‖q‖ - ‖b‖ * ‖p‖), h0]
   have hCS : rowNorm (m * x) ^ 2 ≤ rowNorm m ^ 2 * (‖x 0 0‖ ^ 2 + ‖x 0 1‖ ^ 2 + ‖x 1 0‖ ^ 2 + ‖x 1 1‖ ^ 2) := by
     rw [rowNorm_sq, rowNorm_sq, e10, e11]
     have c1 := hcs (m 1 0) (m 1 1) (x 0 0) (x 1 0)
     have c2 := hcs (m 1 0) (m 1 1) (x 0 1) (x 1 1)
-    nlinarith [c1, c2, sq_nonneg ‖m 1 0‖, sq_nonneg ‖m 1 1‖]
+    linarith [c1, c2, sq_nonneg ‖m 1 0‖, sq_nonneg ‖m 1 1‖]
   rw [norm_yOf, norm_yOf, Matrix.det_mul, norm_mul, div_mul_div_comm]
   have hnum : 0 ≤ ‖m.det‖ * ‖x.det‖ := mul_nonneg (norm_nonneg _) (norm_nonneg _)
   exact div_le_div_of_nonneg_left hnum hR hCS
@@ -3553,8 +3546,8 @@ private theorem exists_siegel_bounds_complex (w : InfinitePlace K) (hw : w.IsCom
       have hij := sq_nonneg ‖rx i j‖
       have hall : ‖rx 0 0‖ ^ 2 = 0 ∧ ‖rx 0 1‖ ^ 2 = 0 ∧ ‖rx 1 0‖ ^ 2 = 0 ∧ ‖rx 1 1‖ ^ 2 = 0 := by
         refine ⟨?_, ?_, ?_, ?_⟩ <;>
-          nlinarith [sq_nonneg ‖rx 0 0‖, sq_nonneg ‖rx 0 1‖, sq_nonneg ‖rx 1 0‖, sq_nonneg ‖rx 1 1‖]
-      fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one] <;>
+          linarith [sq_nonneg ‖rx 0 0‖, sq_nonneg ‖rx 0 1‖, sq_nonneg ‖rx 1 0‖, sq_nonneg ‖rx 1 1‖]
+      fin_cases i <;> fin_cases j <;> simp only [Fin.mk_one] <;>
         [exact pow_eq_zero_iff (two_ne_zero) |>.mp hall.1; exact pow_eq_zero_iff (two_ne_zero) |>.mp hall.2.1;
          exact pow_eq_zero_iff (two_ne_zero) |>.mp hall.2.2.1; exact pow_eq_zero_iff (two_ne_zero) |>.mp hall.2.2.2]
     exact hdx (by rw [Matrix.det_fin_two, norm_eq_zero.mp (hn 0 0), norm_eq_zero.mp (hn 0 1), norm_eq_zero.mp (hn 1 0),

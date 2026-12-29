@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
-import Definitions.Def_AlgebraicGeometry_AffineLimit
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_AffineLimit_presheafULift_isOpenImmersion_and_isLocallySurjective_of_locallyOfFiniteType
+module
+public import Mathlib
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import Definitions.Def_AlgebraicGeometry_LocalRepresentabilityULift
+public import Definitions.Def_AlgebraicGeometry_AffineLimit
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_AffineLimit_presheafULift_isOpenImmersion_and_isLocallySurjective_of_locallyOfFiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

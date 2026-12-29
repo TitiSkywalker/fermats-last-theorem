@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_toH0_bijective
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_toH0_bijective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_ker_cechDiff_baseChange_eq_one_of_geometricallyReduced_of_connected
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem cancelBaseChange_tmul_baseChange (l : L) (x : K ⊗[R] C0) :
   induction x using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy => rw [map_add, TensorProduct.tmul_add, map_add, hx, hy, TensorProduct.tmul_add, map_add, map_add]
-  | tmul k m => simp [LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+  | tmul k m => simp [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
 
 theorem cancelBaseChange_baseChange (z : L ⊗[K] (K ⊗[R] C0)) :
     TensorProduct.AlgebraTensorModule.cancelBaseChange R K L L C1 (((d.baseChange K).baseChange L) z)
@@ -117,7 +122,7 @@ theorem idempotent_trivial {Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y] [Con
 
   have hcompl : ((Y.basicOpen e : Set ↥Y))ᶜ = (Y.basicOpen (1 - e) : Set ↥Y) := by
     ext y
-    simp only [Set.mem_compl_iff, SetLike.mem_coe]
+    simp only [Set.mem_compl_iff]
     constructor
     · intro hy
       exact (hcov y).resolve_left hy
@@ -133,7 +138,7 @@ theorem idempotent_trivial {Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y] [Con
   · left
     have hb : Y.basicOpen e = ⊥ := by
       apply TopologicalSpace.Opens.ext
-      simpa using h
+      exact h
     exact (basicOpen_eq_bot_iff e).mp hb
   · right
     have hb : Y.basicOpen (1 - e) = ⊥ := by

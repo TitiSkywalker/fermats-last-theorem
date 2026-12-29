@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_hasArchCharacterAt_rightConv_ne_zero_of_hasArchCharacterAt
-import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
-import Theorems.Thm_AutomorphicForm_isBoundedOnSiegelWindows_rightConv_of_isCuspAutomorphicFnAt_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_lowering_fderiv_mul_rotation_eq_exp_mul_of_weight
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Theorems.Thm_AutomorphicForm_exists_isFactorizableTestFn_hasArchCharacterAt_rightConv_ne_zero_of_hasArchCharacterAt
+public import Theorems.Thm_AutomorphicForm_isCuspidalFn_isKfSmooth_levelInvariant_isHeckeCosetEigenfunctionAt_rightConv_of_isFactorizableTestFn_of_support_subset
+public import Theorems.Thm_AutomorphicForm_isBoundedOnSiegelWindows_rightConv_of_isCuspAutomorphicFnAt_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_lowering_fderiv_mul_rotation_eq_exp_mul_of_weight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_archOccursInClassOf_isArchLoweringAnnihilatedAt_of_not_archOccursInClassOf_archWeightChar_sub_two_of_coversModCentre_of_pos
@@ -38,7 +41,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rotMat, Matrix.det_fin_two]
+  simp [rotMat]
   linarith
 
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
@@ -68,8 +71,7 @@ theorem archWeightOneℝ_rotSO_eq_exp (θ : ℝ) :
     ((archWeightOneℝ (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (θ * Complex.I) := by
   rw [archWeightOneℝ_rotSO, Complex.exp_mul_I]
   apply Complex.ext <;>
-    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im,
-      Complex.sin_ofReal_im]
+    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.sin_ofReal_im]
 
 theorem archWeightCharℝ_rotSO_eq_exp (k : ℤ) (θ : ℝ) :
     ((archWeightCharℝ k (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (Complex.I * k * θ) := by
@@ -87,7 +89,7 @@ theorem rotSO_surjective : Function.Surjective rotSO := by
   have hnorm : ‖z‖ = 1 := by
     have : Complex.normSq z = 1 := by
       rw [hz, Complex.normSq_mk]
-      nlinarith [hab]
+      linarith [hab]
     have h2 : ‖z‖ ^ 2 = 1 := by rw [← Complex.normSq_eq_norm_sq]; exact this
     have h3 : 0 ≤ ‖z‖ := norm_nonneg z
     nlinarith [h2, h3]
@@ -479,7 +481,7 @@ theorem isFactorizableTestFn_beta {w : InfinitePlace F} (hw : w.IsReal) {α : Ad
         · exact hcE.mul_left
         · exact hcF.mul_left
       have h2 := h1.mul_right (f' := fun _ => (2 : ℂ)⁻¹)
-      simp only [div_eq_mul_inv, mul_comm] at h2 ⊢
+      simp only [div_eq_mul_inv] at h2 ⊢
       first | exact h2 | (convert h2 using 1)
   · intro y
     simp only [heq]
@@ -528,7 +530,7 @@ theorem measurableSet_D :
   refine Finset.measurableSet_biUnion _ fun x _ => ?_
   have himg : (· * x) '' centreCutSiegelSet F X.c X.u X.d₁ X.d₂
       = (· * x⁻¹) ⁻¹' centreCutSiegelSet F X.c X.u X.d₁ X.d₂ := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [himg]
   exact measurable_mul_const x⁻¹ (measurableSet_centreCutSiegelSet X.c X.u X.d₁ X.d₂)
 

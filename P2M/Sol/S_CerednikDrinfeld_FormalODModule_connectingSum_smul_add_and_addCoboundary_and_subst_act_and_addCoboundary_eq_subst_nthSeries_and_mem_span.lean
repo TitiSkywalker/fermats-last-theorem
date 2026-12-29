@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem symm_elim (hΓ : F.IsSymmTwoCocycle Γ) {a b : Fin g → MvPowerSeries �
   have hswap : HasSubst (Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) :=
-    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp)
   have key := congrArg (subst (R := R) (Sum.elim a b)) hΓ.symm
   rw [subst_comp_subst_apply hswap hT] at key
   have hfam : (fun s => subst (Sum.elim a b) ((Sum.elim
@@ -58,7 +64,7 @@ theorem cocycle_elim (hΓ : F.IsSymmTwoCocycle Γ) {a b c : Fin g → MvPowerSer
   have hzC : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
       fun l => X (Sum.inr (Sum.inr l))) s).constantCoeff = 0 := by
-    rintro (l | l) <;> simp [constantCoeff_X]
+    rintro (l | l) <;> simp
   have hB := hasSubst_of_constantCoeff_zero hzB
   have hC := hasSubst_of_constantCoeff_zero hzC
   have hA : HasSubst (Sum.elim
@@ -400,7 +406,7 @@ theorem mem_span_range_X_of_constantCoeff [Fintype σ] {f : MvPowerSeries σ R}
   have h := mem_span_X_image (R := R) (Finset.univ : Finset σ) f (fun d hd => by
     have hd0 : d = 0 := Finsupp.ext fun s => hd s (Finset.mem_univ s)
     rw [hd0, coeff_zero_eq_constantCoeff_apply, hf])
-  simpa [Set.image_univ] using h
+  simpa using h
 
 theorem subst_mem_span_of_constantCoeff [Fintype σ] {τ : Type*} {a : σ → MvPowerSeries τ R}
     (ha : HasSubst a) {f : MvPowerSeries σ R} (hf : constantCoeff f = 0) :

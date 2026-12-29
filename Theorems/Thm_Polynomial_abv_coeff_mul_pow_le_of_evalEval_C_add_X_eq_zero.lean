@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

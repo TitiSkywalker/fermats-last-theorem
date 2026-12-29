@@ -1,7 +1,13 @@
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Algebra.Group.Subgroup.Defs
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Data.ZMod.Defs
+module
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Algebra.Group.Subgroup.Defs
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Data.ZMod.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

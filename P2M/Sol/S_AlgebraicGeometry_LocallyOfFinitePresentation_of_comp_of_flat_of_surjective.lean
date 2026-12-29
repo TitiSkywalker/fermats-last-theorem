@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective
 
 set_option autoImplicit false

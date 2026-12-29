@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem ev_eq_stalkClosedPointTo {X : Scheme.{u}} (z : Spec (CommRingCat.of K) �
   have h2 := congrArg (fun φ => φ.hom t) H
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
   rw [h2]
-  simp only [ev, RingHom.comp_apply, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, CommRingCat.hom_comp,
+  simp only [ev, RingHom.comp_apply, Iso.trans_hom, Iso.op_hom, CommRingCat.hom_comp,
     Scheme.Hom.appLE]
   congr 3
 
@@ -69,7 +75,7 @@ theorem ev_chart {X : Scheme.{u}} {Y : Scheme.{u}} (f : X ⟶ Y) {B : Type u} [C
     rw [h1, h2, Category.assoc, h3', h4, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
       Category.assoc, Iso.inv_hom_id, Category.comp_id]
   have := congrArg (fun φ : CommRingCat.of B ⟶ CommRingCat.of K => φ.hom b) hcomp
-  simpa using this
+  exact this
 
 noncomputable def cst {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of K)) (U : X.Opens) (c : K) : Γ(X, U) :=
   (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom
@@ -98,7 +104,7 @@ theorem ev_cst {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of K)) (z : Spec (C
       rfl
     rw [← Category.assoc (Scheme.Hom.appTop g), this, Category.id_comp, Iso.inv_hom_id]
   have := congrArg (fun φ : CommRingCat.of K ⟶ CommRingCat.of K => φ.hom c) hcomp
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at this
+  simp only [RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at this
   exact this
 
 theorem ffEquiv_symm_germToFunctionField_cst {L : Type v} [Field L] [Algebra K L] (N : CurveModel K L)

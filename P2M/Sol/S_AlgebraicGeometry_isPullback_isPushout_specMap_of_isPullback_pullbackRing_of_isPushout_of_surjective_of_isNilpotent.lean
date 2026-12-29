@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_CommRingCat_isPushout_of_isPullback_of_isPullback_of_isPushout_of_surjective
-import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_CommRingCat_isPushout_of_isPullback_of_isPullback_of_isPushout_of_surjective
+public import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isPullback_isPushout_specMap_of_isPullback_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ theorem po_surj {C C₀ A A₀ : CommRingCat.{u}} {φ : C ⟶ C₀} {u : C ⟶ A
     · obtain ⟨c, rfl⟩ := hφ c₀
       refine ⟨u c, ?_⟩
       have := congrArg (fun k : C ⟶ A₀ => k c) h.w
-      simpa using this.symm
+      exact this.symm
     · exact ⟨a, rfl⟩
   have hle : Subring.closure (Set.range u₀ ∪ Set.range q) ≤ q.hom.range := Subring.closure_le.mpr hsub
   rw [htop, top_le_iff] at hle
@@ -48,7 +53,7 @@ theorem po_ker {C C₀ A A₀ : CommRingCat.{u}} {φ : C ⟶ C₀} {u : C ⟶ A}
     intro x hx
     rw [RingHom.mem_ker] at hx
     have := congrArg (fun k : A ⟶ CommRingCat.of (A ⧸ I) => k x) hd
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hx, map_zero, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hx, map_zero] at this
     exact Ideal.Quotient.eq_zero_iff_mem.mp this.symm
   · rw [Ideal.map_le_iff_le_comap]
     intro c hc

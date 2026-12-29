@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_span_image_map_eq_top_of_span_eq_top
 
 open IsLocalRing
@@ -25,7 +31,7 @@ theorem solution
     | smul a x _ hx =>
       have hsmul : (a • x).map f = f a • x.map f := by
         ext i j
-        simp [Matrix.map_apply, smul_eq_mul]
+        simp [smul_eq_mul]
       rw [hsmul]; exact Submodule.smul_mem _ _ hx
   rw [eq_top_iff]
   rintro M -

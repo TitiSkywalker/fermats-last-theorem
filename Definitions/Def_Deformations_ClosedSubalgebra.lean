@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Deformations_TraceAlgebra
-import Definitions.Def_Deformations_ProartinianCompact
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TraceAlgebra
+public import Definitions.Def_Deformations_ProartinianCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -187,7 +193,7 @@ lemma hasBasis_nhds_zero :
     exact IsLinearTopology.hasBasis_open_ideal
   refine (hval.basis_nhds hbasis).congr (fun _ => Iff.rfl) (fun I _ => ?_)
   ext x
-  simp only [Function.comp_apply, Set.mem_preimage, SetLike.mem_coe, Ideal.mem_comap]
+  simp only [Function.comp_apply, Set.mem_preimage, SetLike.mem_coe]
   rfl
 
 instance : IsLinearTopology S S := .mk_of_hasBasis _ (hasBasis_nhds_zero S)

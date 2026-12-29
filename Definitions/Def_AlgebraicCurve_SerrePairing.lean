@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_WeilOfKaehler
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

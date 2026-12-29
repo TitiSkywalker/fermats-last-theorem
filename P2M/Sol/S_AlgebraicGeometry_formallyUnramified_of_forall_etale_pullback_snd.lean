@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd
 
 set_option autoImplicit false
@@ -157,7 +163,7 @@ theorem surjective_and_ker_of_isPushout_of_surjective {A B C P : CommRingCat.{u}
     Function.Surjective inl.hom ∧ RingHom.ker inl.hom = (RingHom.ker g.hom).map f.hom := by
   have hw : ∀ a, inl.hom (f.hom a) = inr.hom (g.hom a) := fun a => by
     have := congrArg (fun k => k.hom a) h.w
-    simpa using this
+    exact this
   constructor
   · let S : Subring P := inl.hom.range
     have hinrS : ∀ b, inr.hom b ∈ S := fun b => by
@@ -178,7 +184,7 @@ theorem surjective_and_ker_of_isPushout_of_surjective {A B C P : CommRingCat.{u}
     intro p
     have : val.hom (u.hom p) = p := by
       have := congrArg (fun k => k.hom p) huv
-      simpa using this
+      exact this
     obtain ⟨c, hc⟩ := (u.hom p).2
     exact ⟨c, hc.trans this⟩
   · apply le_antisymm

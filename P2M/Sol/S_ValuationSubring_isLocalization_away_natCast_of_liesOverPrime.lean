@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isLocalization_away_natCast_of_liesOverPrime
 
 set_option autoImplicit false
@@ -49,8 +55,8 @@ theorem solution
       have h1 : (1 : ↥O) ∈ IsLocalRing.maximalIdeal ↥O := by
         rw [← hab]
         refine Ideal.add_mem _ (Ideal.mul_mem_left _ _ ?_) (Ideal.mul_mem_left _ _ ?_)
-        · simpa using hpmax
-        · simpa using hm
+        · exact hpmax
+        · exact hm
       exact (IsLocalRing.maximalIdeal.isMaximal ↥O).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
     obtain ⟨mu, hmu⟩ := hmunit
     have hmem : (p : AlgebraicClosure ℚ) ^ n * z ∈ O := by

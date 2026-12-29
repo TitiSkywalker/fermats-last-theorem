@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_locallyQuasiFinite_quasiCompact_flat_schemeNsmul_baseChange
-import Theorems.Thm_AlgebraicGeometry_exists_section_of_flat_of_locallyQuasiFinite_of_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_locallyQuasiFinite_quasiCompact_flat_schemeNsmul_baseChange
+public import Theorems.Thm_AlgebraicGeometry_exists_section_of_flat_of_locallyQuasiFinite_of_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_nsmul_eq
 
 set_option autoImplicit false
@@ -224,5 +229,4 @@ theorem solution
     (Λ : JZeroNeronObjectAtP.LevelData N₀ p A) (hΛ : Λ.IsJacobian)
     (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ)
     (m : ℕ) (hm : 0 < m) (s : SchemeHomOver Λ.σA O.g) :
-    ∃ z : SchemeHomOver Λ.σA O.g, O.L.nsmul Λ.σA m z = s := by
-  exact MROOT.main hΛ O hm s
+    ∃ z : SchemeHomOver Λ.σA O.g, O.L.nsmul Λ.σA m z = s := MROOT.main hΛ O hm s

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CanonicalDivisor
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open KaehlerDifferential
 
@@ -35,13 +41,13 @@ theorem kw_hwcd_ord_nonneg_of_mem {z : F} (hz : z ∈ v.toValuationSubring) :
     0 ≤ v.ord z := by
   have _ := kw_hwcd_axiomAnchor
   rcases eq_or_ne z 0 with rfl | hz0
-  · simp [v.ord_zero]
+  · simp
   by_contra hneg
   rw [Int.not_le] at hneg
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hz0 hπ
   have hπF : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
 
   set m : ℕ := (-(v.ord z)).toNat with hm
   have hm_pos : 0 < m := by omega
@@ -83,7 +89,7 @@ theorem kw_hwcd_ord_algebraMap {a : K} (ha : a ≠ 0) :
     rw [← map_mul, mul_inv_cancel₀ ha, map_one]
   have hunit : IsUnit (⟨algebraMap K F a, hmem⟩ : v.toValuationSubring) :=
     IsUnit.of_mul_eq_one _ hprod
-  simpa using v.ord_coe_unit hunit.unit
+  exact v.ord_coe_unit hunit.unit
 
 end Place
 

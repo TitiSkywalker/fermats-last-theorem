@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem surjective_evaluation_top_Spec_field (K : Type u) [Field K] (y : Spec (C
   have h1 : Function.Surjective ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
       (Spec (CommRingCat.of K)).presheaf.germ ⊤ y trivial ≫ (Spec (CommRingCat.of K)).residue y) := by
     rw [← key]
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+    simp only [RingHom.coe_comp]
     exact (Scheme.Spec.residueFieldIso (CommRingCat.of K) y).symm.commRingCatIsoToRingEquiv.surjective.comp hs
   intro c
   obtain ⟨a, ha⟩ := h1 c

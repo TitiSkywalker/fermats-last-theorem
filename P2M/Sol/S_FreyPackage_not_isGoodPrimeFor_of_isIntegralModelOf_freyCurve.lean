@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_FreyPackage_frey_isSemistableModel
-import Theorems.Thm_FreyPackage_freyCurveInt_map
-import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_FreyPackage_frey_isSemistableModel
+public import Theorems.Thm_FreyPackage_freyCurveInt_map
+public import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_not_isGoodPrimeFor_of_isIntegralModelOf_freyCurve
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_nontrivial_and_forall_isIdempotentElem_of_isAlgClosed
 
 set_option autoImplicit false
@@ -118,7 +124,7 @@ theorem isLocalRing_tensorProduct_of_isAlgClosed
         refine ⟨n, ?_⟩
         have hy : (y : R) ^ n ∈ m ^ n := Ideal.pow_mem_pow y.2 n
         rw [hn] at hy
-        have hy0 : (y : R) ^ n = 0 := by simpa using hy
+        have hy0 : (y : R) ^ n = 0 := hy
         rw [Algebra.TensorProduct.tmul_pow, one_pow, hy0, TensorProduct.tmul_zero]
       have h2 : (a ⊗ₜ[k] (y : R) : K ⊗[k] R) = (a ⊗ₜ[k] (1 : R)) * ((1 : K) ⊗ₜ[k] (y : R)) := by
         rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]

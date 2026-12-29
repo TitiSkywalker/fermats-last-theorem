@@ -1,11 +1,14 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_NumberField_AdelicTraceProducer
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_contDiff_two_unipotentGL2_ratArchLine_mul
 
 set_option autoImplicit false
@@ -86,7 +89,7 @@ theorem contDiff_slash_two_apply_I (f : ℍ → ℂ) (hf : MDifferentiable 𝓘(
   have hent : ∀ i j, ContDiff ℝ 2 (fun t => ((g t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
     intro i j
     simp only [hg, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   have hentC : ∀ i j, ContDiff ℝ 2 (fun t => ((((g t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j : ℝ) : ℂ)) :=
     fun i j => Complex.ofRealCLM.contDiff.comp (hent i j)

@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_Dieudonne_WittGroupHopf
-import Definitions.Def_HopfAlgebra_HopfIdealQuotient
-import Theorems.Thm_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_DieudonneModule_exists_map_eq_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_DieudonneModule_finrank_adjoin_coeff_le_natCard
-import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_UnipotentWittCovector
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_Dieudonne_WittGroupHopf
+public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
+public import Theorems.Thm_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_exists_map_eq_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_eval_injective_and_exists_eval_eq_of_isLocalRing_cartierDual
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
@@ -141,14 +145,14 @@ theorem map_antipode_of_mem_wittHom {R : Type w} [CommRing R] {H : Type v} [Comm
     have hfac : (1 : WithConv (H →ₐ[R] H)).ofConv.toRingHom =
         (algebraMap R H).comp (Bialgebra.counitAlgHom R H).toRingHom := by
       refine RingHom.ext fun c => ?_
-      simp [AlgHom.convOne_apply]
+      simp
     rw [hfac, ← TruncWitt.map_map, map_counit_of_mem_wittHom hx, map_zero]
   rw [h1, WithConv.ofConv_toConv, WithConv.ofConv_toConv] at h
   have hid : TruncWitt.map (AlgHom.id R H).toRingHom x = x := TruncWitt.map_id x
   rw [hid] at h
   have h' : TruncWitt.map ((AlgHom.id R H).comp (HopfAlgebra.antipodeAlgHom R H)).toRingHom x = -x :=
     eq_neg_of_add_eq_zero_right h.symm
-  simpa using h'
+  exact h'
 
 theorem apply_eq_zero_of_mem_relIdeal {T : Type w} [CommRing T] (g : C p B N →+* T)
     (hg : ∀ ρ ∈ relSet p B N, TruncWitt.map (p := p) g ρ = 0) {x : C p B N}

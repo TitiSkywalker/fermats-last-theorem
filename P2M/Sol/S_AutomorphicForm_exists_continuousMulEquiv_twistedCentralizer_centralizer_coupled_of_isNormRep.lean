@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_TwistedNormClasses
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuousMulEquiv_twistedCentralizer_centralizer_coupled_of_isNormRep
 
 set_option autoImplicit false
@@ -31,7 +35,7 @@ theorem exists_eq_smul_one_add_smul {R : Type*} [CommRing R] (g X : Matrix (Fin 
   refine ⟨X 0 0 - B * g 0 0, B, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, B, Fin.zero_eta,
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Fin.zero_eta,
       Fin.mk_one, Fin.isValue, if_true, one_ne_zero, zero_ne_one, if_false, mul_one, mul_zero, zero_add]
   · ring
   · linear_combination (-(X 0 1)) * hd - (d * (g 0 0 - g 1 1)) * e01 + (2 * d * g 0 1) * e00
@@ -336,7 +340,7 @@ theorem exists_map_algebraMap_eq_of_jL_eq_toTensorGL (halg : Function.Injective 
         (T : Matrix (Fin 2) (Fin 2) A) i j = algebraMap K A k := by
     intro x T hxT i j
     have hij := congrArg (fun u : GL (Fin 2) (L ⊗[K] A) => (u : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j) hxT
-    simp only [Matrix.GeneralLinearGroup.map_apply, val_toTensorGL, Matrix.map_apply,
+    simp only [val_toTensorGL, Matrix.map_apply,
       Algebra.TensorProduct.includeRight_apply] at hij
     exact exists_eq_algebraMap_of_tmul_one_eq_one_tmul K L A σ halg hfix hij
   have hinv : jL K L A w⁻¹ = toTensorGL K L A S⁻¹ := by rw [map_inv, map_inv, h]

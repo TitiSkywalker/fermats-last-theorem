@@ -1,7 +1,12 @@
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_Matrix_trace_pow_eq_sum_pow
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_Matrix_trace_pow_eq_sum_pow
+public import Mathlib.Tactic.LinearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_hasDistinctRationalEigenvalues_pow
 
 open Matrix in
@@ -13,7 +18,7 @@ theorem solution {𝕜 : Type*} [Field 𝕜]
 
   have hsum : α ^ d + β ^ d = 2 := by
     have h := Matrix.trace_pow_eq_sum_pow htr hdet d
-    rw [hM] at h; simpa [Matrix.trace_one] using h.symm
+    rw [hM] at h; simpa using h.symm
   have hprod : α ^ d * β ^ d = 1 := by
     have h : (M ^ d).det = α ^ d * β ^ d := by rw [Matrix.det_pow, hdet, mul_pow]
     rw [hM] at h; simpa using h.symm

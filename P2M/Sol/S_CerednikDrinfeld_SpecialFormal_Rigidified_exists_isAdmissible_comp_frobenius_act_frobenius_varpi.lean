@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_map_iterateFrobenius_comp_X_pow_eq_act_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_map_of_field
-import Theorems.Thm_WittVector_ringHom_map_frobenius_of_finite
-import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_map_eq_prime_pow_of_isComm
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_map_of_bijective
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isODHom_map_iterateFrobenius_comp_X_pow_eq_act_pow
+public import Theorems.Thm_WittVector_ringHom_map_frobenius_of_finite
+public import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_map_eq_prime_pow_of_isComm
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_map_of_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_comp_frobenius_act_frobenius_varpi
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -97,10 +100,10 @@ theorem lieOne_frobTwist (X : FormalODModule p B) (j : Zp2 p →+* B) :
   · refine le_iInf fun b => ?_
     obtain ⟨a, rfl⟩ := (frobenius_bijective_Zp2 (p := p)).2 b
     refine (iInf_le _ a).trans (le_of_eq ?_)
-    simp only [lieAct_frobTwist, RingHom.comp_apply, frobenius_frobenius]
+    simp only [lieAct_frobTwist, RingHom.comp_apply]
   · refine le_iInf fun a => ?_
     refine (iInf_le _ (WittVector.frobenius a)).trans (le_of_eq ?_)
-    simp only [lieAct_frobTwist, RingHom.comp_apply, frobenius_frobenius]
+    simp only [lieAct_frobTwist, RingHom.comp_apply]
 
 theorem isSpecial_frobTwist_iff (X : FormalODModule p B) (j : Zp2 p →+* B) :
     (frobTwist X).IsSpecial (j.comp (WittVector.frobenius : Zp2 p →+* Zp2 p)) ↔ X.IsSpecial j := by
@@ -304,7 +307,7 @@ theorem main (k : Type u) [Field k] [CharP k p] [PerfectRing k p]
     show (frobTwist t.X).IsSpecial ((ψ.comp Fr).comp ι)
     have hι : (ψ.comp Fr).comp ι = (ψ.comp ι).comp (WittVector.frobenius : Zp2 p →+* Zp2 p) := by
       ext a
-      simp only [RingHom.comp_apply, Fr]
+      simp only [RingHom.comp_apply]
       rw [WittVector.ringHom_map_frobenius_of_finite p ι a]
     rw [hι, isSpecial_frobTwist_iff]
     exact ht.1

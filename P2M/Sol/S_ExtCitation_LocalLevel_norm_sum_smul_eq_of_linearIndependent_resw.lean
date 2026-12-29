@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_norm_sum_smul_eq_of_linearIndependent_resw
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ theorem main {ι : Type} [Fintype ι] (y : ι → Rw q Kw) (hy : LinearIndepende
   have hT1 : ‖e₂ (e₁ T)‖ = 1 := norm_eq_one_of_resw_ne_zero q Kw T hres
 
   have hTsum : e₂ (e₁ T) = ∑ i, algebraMap ℚ_[q] (PadicAlgCl q) (c i / c j) * e₂ (e₁ (y i)) := by
-    simp only [T, map_sum, map_mul, he]
+    simp only [T, map_sum, he]
     rfl
   have hS : e₂ (∑ i, c i • (y i : Kw)) = algebraMap ℚ_[q] (PadicAlgCl q) (c j) * e₂ (e₁ T) := by
     rw [hTsum, map_sum, Finset.mul_sum]

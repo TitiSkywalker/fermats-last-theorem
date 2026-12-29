@@ -1,37 +1,32 @@
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.Complex
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
-import Theorems.Thm_M4aHerbrand_valuation_adelicNorm_eq_finprod_pow_inertiaDeg
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_norm_centralChar_eq_ideleNorm_of_forall_norm_b_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_NumberField_InfiniteAdeleRing_BaseChangeData
+public import Definitions.Def_M4aHerbrand_ArchSemilocal
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Mathlib.RingTheory.Norm.Basic
+public import Mathlib.RingTheory.Complex
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
+public import Theorems.Thm_M4aHerbrand_valuation_adelicNorm_eq_finprod_pow_inertiaDeg
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_norm_centralChar_eq_ideleNorm_of_forall_norm_b_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isAdmissibleTwist_eq_formalBaseChange_b_isArchCompAt_archOfParam
@@ -226,7 +221,7 @@ private theorem apply_eq_one_of_admitsModulus (η : (AdeleRing (𝓞 ℚ) ℚ)ˣ
     have h := Valuation.map_sub Valued.v ((u : AdeleRing (𝓞 ℚ) ℚ).2 v) 1
     rw [hp1, Valuation.map_one, max_self] at h
     rw [hp]
-    simpa using h
+    exact h
   · rw [hoff v hv]
     refine ⟨Valuation.map_one _, ?_⟩
     rw [sub_self, Valuation.map_zero]
@@ -757,7 +752,7 @@ private theorem isArchCompAt_comp_idelicNorm_of_isComplex (η : (AdeleRing (𝓞
   have hx2 : (((‖(x : w.Completion)‖ ^ 2 : ℝ)) : ℂ) ≠ 0 := by exact_mod_cast (pow_pos hx 2).ne'
   rw [h1, h2, mult_default, div_self hx2, one_zpow, zpow_zero,
     show ((w.mult : ℕ) : ℂ) = 2 by rw [InfinitePlace.mult, if_neg (InfinitePlace.not_isReal_iff_isComplex.2 hw)]; simp]
-  simp only [mul_one, one_mul]
+  simp only [one_mul]
   rw [← Real.rpow_two, ← Complex.cpow_mul_ofReal_nonneg hx.le]
   norm_num
 
@@ -843,7 +838,7 @@ theorem solution
       (circleNormalization (R.centralChar.comp Subgroup.topEquiv.symm.toMonoidHom)) Φ.level :=
     admitsModulus_circleNormalization _ hfacts.2.1
   have hfin : {v : HeightOneSpectrum (𝓞 ℚ) | v.asIdeal ∣ Φ.level}.Finite :=
-    Ideal.finite_factors (by simpa using Φ.level_ne_bot)
+    Ideal.finite_factors (Φ.level_ne_bot)
   refine ⟨hfin.toFinset ∪ R.exceptionalSet ∪ SQ₀,
     (circleNormalization (R.centralChar.comp Subgroup.topEquiv.symm.toMonoidHom)).comp
       (M4aHerbrand.GenuineDescent.genuineBaseChange ℚ K).idelicNorm, ?_, ?_, ?_, ?_⟩

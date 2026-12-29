@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relfinrank_adjoin_jqModC_pow_adjoin_jqModC_eq
 
 set_option autoImplicit false
@@ -68,14 +73,14 @@ theorem relfinrank_adjoin_pow_eq (t : E) (ht : Transcendental κ t) (p : ℕ) [h
     intro b hb
     have hb' : ((b : E)) ^ p = t ^ p := by
       have := congrArg (fun z : ↥S => (z : E)) hb
-      simpa using this
+      exact this
     have hbt : ((b : E) - t) ^ p = 0 := by rw [sub_pow_char, hb', sub_self]
     have hbt' : (b : E) = t := sub_eq_zero.mp (pow_eq_zero_iff (hp.out.ne_zero) |>.mp hbt)
     exact hnot (hbt' ▸ b.2)
   have hmonic : (X ^ p - C s : (↥S)[X]).Monic := monic_X_pow_sub_C s hp.out.ne_zero
   have haeval : Polynomial.aeval t (X ^ p - C s : (↥S)[X]) = 0 := by
-    simp [hs, sub_self]
-  have hint : IsIntegral (↥S) t := ⟨X ^ p - C s, hmonic, by simpa using haeval⟩
+    simp [hs]
+  have hint : IsIntegral (↥S) t := ⟨X ^ p - C s, hmonic, haeval⟩
   rw [IntermediateField.adjoin.finrank hint, ← minpoly.eq_of_irreducible_of_monic hirr haeval hmonic,
     natDegree_X_pow_sub_C]
 

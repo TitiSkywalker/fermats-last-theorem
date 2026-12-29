@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Function_exists_eq_sum_mul_prod_apply_update_of_forall_exists_forall_apply_update_eq_sum_mul
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem exists_points_eq_sum_apply_smul {X : Type} (W : Submodule ℂ (X → ℂ
     refine ⟨r + 1, Fin.cons x s, Fin.cons ℓ₀ ℓ, ?_, ?_⟩
     · refine Fin.cases ?_ ?_
       · simpa using hℓ₀
-      · intro j; simpa using hW'le (hℓ j)
+      · intro j; exact hW'le (hℓ j)
     · intro f hf
       set c : ℂ := f x * (f₀ x)⁻¹ with hc
       have hmem : f - c • f₀ ∈ W' := by
@@ -124,7 +130,7 @@ theorem direction_step (Φ : (∀ j, X j) → ℂ) (i : ι)
   have hPbW : P b ∈ W := Submodule.subset_span ⟨b, rfl⟩
   have e1 : Φ (Function.update b i t) = ∑ j, Φ (Function.update b i (s j)) * ℓ j t := by
     have := congrFun (hrep _ hPbW) t
-    simpa only [P, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using this
+    simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using this
   have e2 : ∀ j, ℓ j t = ∑ b' ∈ (cf j).support, cf j b' * Φ (Function.update b' i t) := by
     intro j
     have := congrFun (hcf j) t

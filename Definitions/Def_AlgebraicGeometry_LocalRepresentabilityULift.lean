@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -106,7 +112,7 @@ lemma uliftYoneda_toGlued_uliftYonedaGluedToSheaf (i : ι) :
   have h := uliftYonedaEquiv_naturality (uliftYonedaGluedToSheaf hf).hom (toGlued hf i).op
   rw [Quiver.Hom.unop_op] at h
   rw [← h]
-  simp only [uliftYonedaGluedToSheaf, toGlued, Equiv.apply_symm_apply]
+  simp only [uliftYonedaGluedToSheaf, Equiv.apply_symm_apply]
   exact GlueData.sheafValGluedMk_val _ _ _ _
 
 @[simp]

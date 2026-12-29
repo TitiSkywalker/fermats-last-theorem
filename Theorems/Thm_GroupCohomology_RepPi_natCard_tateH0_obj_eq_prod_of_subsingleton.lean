@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_RepPi
-import P2M.Util
-import P2M.Sol.S_GroupCohomology_RepPi_natCard_tateH0_obj_eq_prod_of_subsingleton
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_RepPi
+public import P2M.Util
+public import P2M.Sol.S_GroupCohomology_RepPi_natCard_tateH0_obj_eq_prod_of_subsingleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

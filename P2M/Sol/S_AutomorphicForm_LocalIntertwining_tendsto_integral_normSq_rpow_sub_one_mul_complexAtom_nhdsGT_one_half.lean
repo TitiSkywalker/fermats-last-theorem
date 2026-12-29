@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_tendsto_integral_normSq_rpow_sub_one_mul_complexAtom_nhdsGT_one_half
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem normSq_le (c' d' z : ℂ) : ‖c' * z + d'‖ ^ 2 ≤ (‖c'‖ ^ 2 + �
     refine (norm_add_le _ _).trans ?_; rw [norm_mul]
   have h2 : 0 ≤ ‖c'‖ * ‖z‖ + ‖d'‖ := by positivity
   calc ‖c' * z + d'‖ ^ 2 ≤ (‖c'‖ * ‖z‖ + ‖d'‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
-    _ ≤ (‖c'‖ ^ 2 + ‖d'‖ ^ 2) * (1 + ‖z‖ ^ 2) := by nlinarith [sq_nonneg (‖c'‖ - ‖d'‖ * ‖z‖)]
+    _ ≤ (‖c'‖ ^ 2 + ‖d'‖ ^ 2) * (1 + ‖z‖ ^ 2) := by linarith [sq_nonneg (‖c'‖ - ‖d'‖ * ‖z‖)]
 
 theorem rpow_le_max (K t : ℝ) (hK : 0 ≤ K) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : K ^ t ≤ max 1 K := by
   rcases le_or_gt K 1 with h | h

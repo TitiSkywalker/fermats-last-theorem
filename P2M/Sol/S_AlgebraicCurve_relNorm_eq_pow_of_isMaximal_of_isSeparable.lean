@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.FieldTheory.SeparableClosure
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.FieldTheory.SeparableClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_relNorm_eq_pow_of_isMaximal_of_isSeparable
 
 set_option autoImplicit false

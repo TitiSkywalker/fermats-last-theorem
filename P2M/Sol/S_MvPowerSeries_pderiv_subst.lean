@@ -1,12 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_pderiv_mul
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_pderiv_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_pderiv_subst
 
 set_option autoImplicit false

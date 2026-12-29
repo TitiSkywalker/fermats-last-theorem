@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgHom_range_eq_range_aeval_X_of_isIntegral_adjoin_singleton
-import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgHom_range_eq_range_aeval_X_of_isIntegral_adjoin_singleton
+public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_ringEquiv_quotient_polynomial_zmod_of_residue_generated
 
 set_option autoImplicit false
@@ -40,9 +45,9 @@ theorem solution
   have hψsub : ∀ a b : ↥A, ((a : F) - (b : F)) ∈ W.nonunits → ψ a = ψ b := by
     intro a b hab
     rw [← sub_eq_zero, ← map_sub, hψker, h𝔭]
-    simpa using hab
+    exact hab
 
-  have hpA : ((p : ℕ) : ↥A) ∈ 𝔭 := by rw [h𝔭]; simpa using hpW
+  have hpA : ((p : ℕ) : ↥A) ∈ 𝔭 := by rw [h𝔭]; exact hpW
   have hpκ : ((p : ℕ) : IsLocalRing.ResidueField ↥W) = 0 := by
     rw [← map_natCast ψ, hψker]; exact hpA
   haveI : CharP (IsLocalRing.ResidueField ↥W) p := (CharP.charP_iff_prime_eq_zero hpprime).mpr hpκ
@@ -184,7 +189,7 @@ theorem solution
       Ideal.Quotient.mk 𝔭 a = Ideal.Quotient.mk 𝔭 b := by
     intro a b hab
     rw [Ideal.Quotient.eq, h𝔭]
-    simpa using hab
+    exact hab
   have haevalB : ∀ (y : ↥A) (Q : Polynomial ℤ),
       Ideal.Quotient.mk 𝔭 (aeval y Q) = aeval (Ideal.Quotient.mk 𝔭 y) Q := fun y Q =>
     (Polynomial.aeval_algHom_apply (Ideal.Quotient.mkₐ ℤ 𝔭) y Q).symm

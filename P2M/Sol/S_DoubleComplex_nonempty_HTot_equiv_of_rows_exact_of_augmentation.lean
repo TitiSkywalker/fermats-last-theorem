@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_E2II_zero_of_forall_subsingleton_colH_transpose
-import Theorems.Thm_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_E2II_zero_of_forall_subsingleton_colH_transpose
+public import Theorems.Thm_LinearMap_nonempty_kerModRange_equiv_of_equiv_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_nonempty_HTot_equiv_of_rows_exact_of_augmentation
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem main
     rw [Submodule.Quotient.subsingleton_iff, eq_top_iff]
     rintro z -
     show z ∈ colB (transpose D) q (p + 1)
-    simp only [colB, Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_range]
+    simp only [colB, Submodule.subtype_apply, LinearMap.mem_range]
     obtain ⟨b, hb⟩ := hrows p q z.2
     exact ⟨b, hb⟩
 

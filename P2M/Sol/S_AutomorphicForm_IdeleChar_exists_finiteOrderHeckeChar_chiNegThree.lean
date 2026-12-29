@@ -1,14 +1,18 @@
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.NumberTheory.NumberField.Units.Basic
-import Theorems.Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
-import P2M.Util
+module
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import Theorems.Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IdeleChar_exists_finiteOrderHeckeChar_chiNegThree
 
 set_option autoImplicit false

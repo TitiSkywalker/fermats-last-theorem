@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_iterate_frobenius_eq_smul_of_forall_nsmul_char_eq_zero
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -274,7 +279,7 @@ theorem solution {F : Type*} [Field F] [Fintype F] (k : Type*) [Field k] [Decida
   have haeval : ∀ x : k, a.eval x = c₀ * x ^ (q ^ 2) + c₁ := by
     intro x
     rw [haeq, ← hpt]
-    simp [eval_add, eval_mul, eval_C, eval_pow, eval_X]
+    simp [eval_add, eval_C, eval_pow, eval_X]
 
   have hσinj : Function.Injective σ := σ.toRingHom.injective
   have hσsurj : Function.Surjective σ := by
@@ -282,7 +287,7 @@ theorem solution {F : Type*} [Field F] [Fintype F] (k : Type*) [Field k] [Decida
     obtain ⟨x, hx⟩ := IsAlgClosed.exists_root (X ^ q - C y : k[X])
       (by rw [degree_X_pow_sub_C hq0]; exact_mod_cast hq0.ne')
     refine ⟨x, ?_⟩
-    have : x ^ q - y = 0 := by simpa [eval_sub, eval_pow, eval_X, eval_C] using hx
+    have : x ^ q - y = 0 := by simpa [eval_sub, eval_X, eval_C] using hx
     rw [hσ, sub_eq_zero.mp this]
   set σe : k ≃ₐ[F] k := AlgEquiv.ofBijective σ ⟨hσinj, hσsurj⟩ with hσe
   have hσe_apply : ∀ x, σe x = σ x := fun x => rfl

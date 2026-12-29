@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_StarBank_onePoint
 
 set_option autoImplicit false

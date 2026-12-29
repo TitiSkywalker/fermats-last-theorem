@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CoherentBaseChange_TwoTermComplex_exists_nonempty_H0_linearEquiv_annihilator_of_fibreH0_le_one
 
 set_option autoImplicit false
@@ -173,7 +179,7 @@ theorem mem_H0_iff (y : B ⊗[R] G.C0) : y ∈ G.H0 B ↔ ((β0 G B).repr y : ι
     apply (β1 G B).repr.injective
     ext j
     have := congrFun h j
-    simpa using this
+    exact this
 
 def H0Equiv : G.H0 B ≃ₗ[B] Kmat G B :=
   (LinearEquiv.ofEq _ _ (by
@@ -352,7 +358,7 @@ theorem Φ_surjective (b : B) (hb : b ∈ ((J G q).map (algebraMap R B)).annihil
     intro j
     have h1 : ∑ i, algebraMap R B (Dm G j i) * x i =
         u * b * algebraMap R B (∑ i, Dm G j i * rr (Pi.single i 1)) := by
-      simp only [x, map_sum, map_mul, Finset.mul_sum]
+      simp only [map_sum, map_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => by ring
     rw [h1, mul_assoc, mul_comm b, hkill _ (hs j), mul_zero]
   refine ⟨⟨x, hx⟩, ?_⟩
@@ -379,7 +385,7 @@ theorem Φ_surjective (b : B) (hb : b ∈ ((J G q).map (algebraMap R B)).annihil
   rw [Φ_apply]
   change pair G B q x = b
   have h3 : pair G B q x = u * b * algebraMap R B (∑ i, q i * rr (Pi.single i 1)) := by
-    simp only [pair, x, map_sum, map_mul, Finset.mul_sum]
+    simp only [x, map_sum, map_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => by ring
   rw [h3, mul_assoc, mul_comm b, ← h2, ← mul_assoc, hu', one_mul]
 

@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_ModPForms_heckeT_apply_eq_heckePS
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
+public import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
+public import Theorems.Thm_ModPForms_heckeT_apply_eq_heckePS
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_ringHom_apply_eq_of_isModPEigen_of_heckeU_eq_smul
 
 set_option autoImplicit false
@@ -253,7 +256,7 @@ theorem solution
     rw [LinearMap.zero_apply]
     have : actL hk1 (0 : T N k S) f = 0 := by
       apply Subtype.ext
-      simp only [coe_actL, ZeroMemClass.coe_zero, LinearMap.zero_apply, ZeroMemClass.coe_zero]
+      simp only [coe_actL, ZeroMemClass.coe_zero, LinearMap.zero_apply]
     rw [this]
     ext n
     simp [coeff_red, ← cf_apply]

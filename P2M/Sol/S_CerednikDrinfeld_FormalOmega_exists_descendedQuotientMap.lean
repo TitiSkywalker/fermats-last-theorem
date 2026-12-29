@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_descendedQuotientMap
 
 set_option autoImplicit false
@@ -185,7 +190,7 @@ theorem solution
     induction z using Int.induction_on with
     | zero =>
         intro y y' h
-        have : y' = y := Subtype.ext (by simpa using h)
+        have : y' = y := Subtype.ext (h)
         rw [zpow_zero, AlgEquiv.one_apply, this]
     | succ i ih =>
         intro y y' h
@@ -229,8 +234,7 @@ theorem solution
     apply CommRingCat.hom_ext
     apply RingHom.ext
     intro t
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, Ideal.Quotient.algebraMap_eq,
-      Ideal.quotientMap_mk]
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, Ideal.Quotient.algebraMap_eq]
     erw [psi2_mk]
     rw [Subalgebra.coe_algebraMap, AlgHom.commutes]
   choose xx hxx using mk_lift

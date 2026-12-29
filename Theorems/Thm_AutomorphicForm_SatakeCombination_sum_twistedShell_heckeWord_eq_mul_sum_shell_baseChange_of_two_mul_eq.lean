@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_two_mul_eq
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_two_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

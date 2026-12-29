@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ theorem exists_heckeConj_eq (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (x : Gamma
 
   have hNc : ((A 1 0 : ℤ) : ZMod N) = 0 := by
     have := Gamma0_mem.mp x.2
-    simpa [hA] using this
+    simpa using this
   have hNc' : ((c' : ℤ) : ZMod N) = 0 := by
     have hcop : IsCoprime (N : ℤ) (ℓ : ℤ) :=
       Nat.isCoprime_iff_coprime.mpr ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓN).symm
@@ -126,9 +131,9 @@ theorem exists_heckeConj_eq (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (x : Gamma
   ext i j
   fin_cases i <;> fin_cases j
   · rfl
-  · simp only [heckeConjMat_apply_zero_one, Fin.zero_eta, Fin.mk_one, Fin.isValue, hB01]
+  · simp only [heckeConjMat_apply_zero_one, Fin.zero_eta, Fin.mk_one, hB01]
     exact Int.mul_ediv_cancel _ hℓ0
-  · simp only [heckeConjMat_apply_one_zero, Fin.zero_eta, Fin.mk_one, Fin.isValue, hB10, hc'']
+  · simp only [heckeConjMat_apply_one_zero, Fin.zero_eta, Fin.mk_one, hB10, hc'']
     ring
   · rfl
 
@@ -177,7 +182,7 @@ theorem exists_mul_mem_dvd (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (γ : Gamma
     change (((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * B) 1 0 = _
     rw [Matrix.mul_apply, Fin.sum_univ_two, hB00, hB10]
   rw [hentry, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  simp only [Int.cast_add, Int.cast_mul, Int.cast_one, hzz]
+  simp only [Int.cast_add, Int.cast_mul, hzz]
   have hNe : ((N : ℤ) : ZMod ℓ) * (e : ZMod ℓ) ≠ 0 := mul_ne_zero hNZ heZ
   have hX : (((N : ℤ) : ZMod ℓ) * (e : ZMod ℓ)) * Y = -(c : ZMod ℓ) := by
     rw [hY, mul_comm, mul_assoc, inv_mul_cancel₀ hNe, mul_one]

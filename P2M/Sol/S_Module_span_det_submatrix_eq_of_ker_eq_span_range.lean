@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_span_det_submatrix_eq_of_ker_eq_span_range
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem det_mul_mem_minorsG {ρ γ : Type*} [Fintype ρ] [DecidableEq ρ] [Finty
 
   have hrow : (Y * C)ᵀ = Matrix.of fun i => ∑ j, C j i • fun k => Y k j := by
     ext i k
-    simp [Matrix.mul_apply, Matrix.transpose_apply, Finset.sum_apply, mul_comm]
+    simp [Matrix.mul_apply, Finset.sum_apply, mul_comm]
   rw [← Matrix.det_transpose, hrow]
   have hdet : (Matrix.of fun i => ∑ j, C j i • fun k => Y k j).det =
       Matrix.detRowAlternating (fun i => ∑ j, C j i • fun k => Y k j) := rfl
@@ -207,9 +213,9 @@ theorem span_col_submatrix (Y : Matrix ρ γ R) (eρ : ρ' ≃ ρ) (eγ : γ' �
   simp only [Set.mem_range, Set.mem_image, exists_exists_eq_and]
   constructor
   · rintro ⟨s', rfl⟩
-    exact ⟨eγ s', by ext r'; simp [LinearEquiv.funCongrLeft_apply]⟩
+    exact ⟨eγ s', by ext r'; simp⟩
   · rintro ⟨s, rfl⟩
-    exact ⟨eγ.symm s, by ext r'; simp [LinearEquiv.funCongrLeft_apply]⟩
+    exact ⟨eγ.symm s, by ext r'; simp⟩
 
 end Reindex
 
@@ -291,11 +297,11 @@ theorem ker_sumPres_eq_span : LinearMap.ker (sumPres π π') =
       rw [LinearMap.mem_ker]
       have h1 : u₁ = (w ∘ Sum.inl) + ∑ j, w (Sum.inr j) • fun i => A i j := by
         ext i
-        simp only [u₁, hv, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul]
+        simp only [u₁, hv, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
         rfl
       have h2 : (w ∘ Sum.inr) = ∑ j, w (Sum.inr j) • (Pi.single j (1 : R) : ι' → R) := by
         ext i'
-        simp [Finset.sum_apply, Pi.single_apply]
+        simp [Pi.single_apply]
       rw [h1, map_add, map_sum]
       simp_rw [map_smul, hA, ← map_smul, ← map_sum, ← h2]
       exact hw
@@ -340,9 +346,9 @@ theorem solution
     intro w
     rw [LinearMap.comp_apply, sumPres_apply, sumPres_apply, LinearEquiv.coe_coe]
     have h1 : (e w : Fin k' ⊕ Fin k → R) ∘ Sum.inl = w ∘ Sum.inr := by
-      ext j; simp [e, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
+      ext j; simp [e, LinearMap.funLeft_apply]
     have h2 : (e w : Fin k' ⊕ Fin k → R) ∘ Sum.inr = w ∘ Sum.inl := by
-      ext i; simp [e, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
+      ext i; simp [e, LinearMap.funLeft_apply]
     rw [h1, h2, add_comm]
   let Z' : Matrix (Fin k ⊕ Fin k') (Fin k ⊕ Fin l') R :=
     (adjoin X' B).submatrix (Equiv.sumComm (Fin k) (Fin k')) (Equiv.sumComm (Fin k) (Fin l'))

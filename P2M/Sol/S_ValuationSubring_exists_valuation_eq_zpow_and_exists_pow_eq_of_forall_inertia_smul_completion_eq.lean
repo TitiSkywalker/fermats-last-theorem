@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import Theorems.Thm_ValuationSubring_forall_smul_completion_eq_self_iff_mem_closure
-import Theorems.Thm_ValuationSubring_exists_eq_prime_pow_mul_of_forall_mem_inertiaSubgroupIn_apply_eq
-import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
-import Theorems.Thm_ValuationSubring_valuation_completion_smul_sub_self_lt_one_of_mem_inertiaSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ValuationSubring_CompletionDecompositionAction
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+public import Theorems.Thm_ValuationSubring_forall_smul_completion_eq_self_iff_mem_closure
+public import Theorems.Thm_ValuationSubring_exists_eq_prime_pow_mul_of_forall_mem_inertiaSubgroupIn_apply_eq
+public import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+public import Theorems.Thm_ValuationSubring_valuation_completion_smul_sub_self_lt_one_of_mem_inertiaSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_valuation_eq_zpow_and_exists_pow_eq_of_forall_inertia_smul_completion_eq
 set_option autoImplicit false
 
@@ -152,8 +157,7 @@ private theorem exists_vp_pow_lt (p : ℕ) (hp : p.Prime) (A : ValuationSubring 
     have hz' : Valued.v z = Valued.v y := hz
     exact hz'.trans hy'
   obtain ⟨b, hb⟩ : ∃ b : WithVal A.valuation,
-      (b : A.valuation.Completion) ∈ {y : A.valuation.Completion | Valued.v y = Valued.v c} := by
-    exact UniformSpace.Completion.denseRange_coe.exists_mem_open hopen ⟨c, rfl⟩
+      (b : A.valuation.Completion) ∈ {y : A.valuation.Completion | Valued.v y = Valued.v c} := UniformSpace.Completion.denseRange_coe.exists_mem_open hopen ⟨c, rfl⟩
   have hb' : Valued.v (b : A.valuation.Completion) = Valued.v c := hb
   rw [Valued.valuedCompletion_apply] at hb'
   obtain ⟨b₀, hvb₀⟩ : ∃ b₀ : AlgebraicClosure ℚ, A.valuation b₀ = Valued.v c :=
@@ -426,7 +430,7 @@ private theorem exists_inv_pow_eq (p : ℕ) (hp : p.Prime) (A : ValuationSubring
     rw [Valued.mem_nhds]
     refine ⟨1, fun y hy => ?_⟩
     have hy' := hy
-    try simp only [Set.mem_setOf_eq, Units.val_one] at hy'
+    try simp only [Units.val_one] at hy'
     show Valued.v (y - μ) < 1
     exact (Valuation.restrict_lt_one_iff _).1 hy'
   obtain ⟨a, hafix, haμ⟩ := exists_coe_mem_nhds p hp A hA μ hμ _ hU

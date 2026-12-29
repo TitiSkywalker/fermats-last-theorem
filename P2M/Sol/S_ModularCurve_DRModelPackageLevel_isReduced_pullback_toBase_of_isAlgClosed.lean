@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_isReduced_pullback_toBase_of_isAlgClosed
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -29,7 +34,7 @@ theorem isUnit_natCast_R_of_prime_ne {p : ℕ} (hp : p.Prime) (hpq : p ≠ q) : 
     have : (q : ℤ).natAbs ∣ (p : ℤ).natAbs := Int.natAbs_dvd_natAbs.mpr h
     simp only [Int.natAbs_natCast] at this
     exact hpq ((Nat.prime_dvd_prime_iff_eq (Fact.out) hp).mp this).symm
-  simpa using IsLocalization.map_units (R q) (⟨(p : ℤ), hmem⟩ : (Ideal.span {(q : ℤ)}).primeCompl)
+  exact IsLocalization.map_units (R q) (⟨(p : ℤ), hmem⟩ : (Ideal.span {(q : ℤ)}).primeCompl)
 
 theorem charZero_of_ringHom_of_ne_zero {k : Type} [Field k] (toκ : R q →+* k) (hq : (q : k) ≠ 0) : CharZero k := by
   obtain ⟨p, hp⟩ := CharP.exists k

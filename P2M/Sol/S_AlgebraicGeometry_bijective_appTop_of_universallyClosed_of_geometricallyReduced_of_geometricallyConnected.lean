@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_of_universallyClosed_of_geometricallyReduced_of_geometricallyConnected
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -64,7 +70,7 @@ theorem isField_of_isReduced_of_isIntegral_of_idem [Nontrivial A] [IsReduced A]
   have haS : (⟨a, Algebra.self_mem_adjoin_singleton K a⟩ : S) ≠ 0 := by
     intro h0; exact ha (congr_arg Subtype.val h0)
   obtain ⟨b, hb⟩ := hSf.mul_inv_cancel haS
-  exact ⟨(b : A), by simpa using congr_arg Subtype.val hb⟩
+  exact ⟨(b : A), congr_arg Subtype.val hb⟩
 
 end Algebra
 
@@ -170,7 +176,7 @@ theorem main : Function.Bijective f.appTop := by
 
   have hUY : (⊤ : Y.Opens) = pullback.snd f j ⁻¹ᵁ ⊤ ⊓ pullback.fst f j ⁻¹ᵁ ⊤ := by simp
   have hmono := mono_pushoutSection_of_isCompact_of_flat_left H (US := ⊤) (UT := ⊤) (UX := ⊤)
-    le_top le_top hUY (isAffineOpen_top _) (isAffineOpen_top _) (by simpa using isCompact_univ)
+    le_top le_top hUY (isAffineOpen_top _) (isAffineOpen_top _) (isCompact_univ)
   set b' := j.appLE (⊤ : (Spec (.of K)).Opens) ⊤ le_top with hb'
   set a' := f.appLE (⊤ : (Spec (.of K)).Opens) ⊤ le_top with ha'
   have ha'' : a' = f.appTop := f.appLE_eq_app
@@ -186,7 +192,7 @@ theorem main : Function.Bijective f.appTop := by
       rw [hb'']
       simp [j]
     · rw [ha'', halg]
-      simp only [Iso.symm_hom, Iso.refl_hom, Category.comp_id, algK]
+      simp only [Iso.symm_hom, Iso.refl_hom, Category.comp_id]
       change CommRingCat.ofHom ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop).hom = _
       rw [CommRingCat.ofHom_hom]
     · simp

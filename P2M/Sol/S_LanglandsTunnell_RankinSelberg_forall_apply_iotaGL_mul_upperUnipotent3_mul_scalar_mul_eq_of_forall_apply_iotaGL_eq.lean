@@ -1,27 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_apply_iotaGL_mul_upperUnipotent3_mul_scalar_mul_eq_of_forall_apply_iotaGL_eq
 
 set_option autoImplicit false
@@ -43,12 +40,12 @@ theorem upperUnipotent3_split (x y z : p.adicCompletion ℚ) :
     (upperUnipotent3 x y z : LocalGL3 p) = upperUnipotent3 x 0 0 * upperUnipotent3 0 y (z - x * y) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem iotaGL_unipotent (x : p.adicCompletion ℚ) : iotaGL (unipotent x) = (upperUnipotent3 x 0 0 : LocalGL3 p) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, unipotent, upperUnipotent3, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, unipotent, Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
 theorem iotaGL_mul_u (h : GL (Fin 2) (p.adicCompletion ℚ)) (y z : p.adicCompletion ℚ) :
     iotaGL h * (upperUnipotent3 0 y z : LocalGL3 p) =
@@ -57,13 +54,13 @@ theorem iotaGL_mul_u (h : GL (Fin 2) (p.adicCompletion ℚ)) (y z : p.adicComple
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 theorem scalar_comm (t : (p.adicCompletion ℚ)ˣ) (k : LocalGL3 p) :
     k * Matrix.GeneralLinearGroup.scalar (Fin 3) t = Matrix.GeneralLinearGroup.scalar (Fin 3) t * k := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.scalar]
-  ext i j; simp [Matrix.mul_diagonal, Matrix.diagonal_mul, mul_comm]
+  simp
+  ext i j; simp [Matrix.diagonal_mul, mul_comm]
 
 theorem reduce (W : LocalGL3 p → ℂ) (hW : IsGL3PsiWhittakerFn (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ W)
     (f : ℕ) (hK : ∀ k ∈ congruenceK1 (𝓞 ℚ) ℚ p f, ∀ g : LocalGL3 p, W (g * k) = W g)

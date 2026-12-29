@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
+public import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_span_range_eq_top_of_isAbsolutelyIrreducible
 
 open scoped TensorProduct

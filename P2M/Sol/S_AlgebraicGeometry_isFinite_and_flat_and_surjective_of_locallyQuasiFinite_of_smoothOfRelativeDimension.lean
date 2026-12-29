@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_ringKrullDim_stalk_quotient_eq_zero
-import Theorems.Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_LocallyQuasiFinite_ringKrullDim_stalk_quotient_eq_zero
+public import Theorems.Thm_Module_Flat_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_quotient_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isFinite_and_flat_and_surjective_of_locallyQuasiFinite_of_smoothOfRelativeDimension
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -43,7 +48,7 @@ theorem height_eq_height_under_of_quasiFiniteAt
     intro a b hab
     apply (faithfulSMul_iff_algebraMap_injective A B).mp inferInstance
     have := congrArg (fun s : S' => (s : B)) hab
-    simpa using this
+    exact this
 
   let q₁ : Ideal S' := q.under S'
   haveI : q₁.IsPrime := Ideal.IsPrime.under S' q
@@ -63,7 +68,7 @@ theorem height_eq_height_under_of_quasiFiniteAt
       commutes' := fun s => by
         show Localization.awayMap S'.val.toRingHom r (algebraMap S' (Localization.Away r) s) =
           algebraMap B Br (S'.val.toRingHom s)
-        simp only [Localization.awayMap, IsLocalization.Away.map]
+        simp only [Localization.awayMap]
         exact IsLocalization.map_eq _ s }
   let eφ : Localization.Away r ≃ₐ[S'] Br := AlgEquiv.ofBijective φ hbij
   haveI : IsLocalization (Submonoid.powers r) Br :=
@@ -151,7 +156,7 @@ theorem add_one_le_topologicalKrullDim [QuasiSober X] [T0Space Y] [IrreducibleSp
     obtain ⟨x, -, rfl⟩ := (h'.symm ▸ Set.mem_univ y : y ∈ f '' _)
     exact ⟨x, rfl⟩
   refine Order.le_krullDim_iff.mpr ⟨l'.snoc top hlast, ?_⟩
-  simp [l', LTSeries.map, hl]
+  simp [l', hl]
 
 theorem surjective_of_topologicalKrullDim [QuasiSober X] [T0Space Y] [IrreducibleSpace Y]
     (f : X → Y) (hf : Continuous f) (hc : IsClosedMap f) (hfib : ∀ y, IsDiscrete (f ⁻¹' {y}))
@@ -189,7 +194,7 @@ theorem appLE_injective_of_surjective [IsIntegral X] [IsIntegral Y] (φ : X ⟶ 
   have hφξ : φ.base (genericPoint X) = genericPoint Y := by
     have h1 := (genericPoint_spec X).image φ.continuous
     have h1' : IsGenericPoint (φ.base (genericPoint X)) (closure (Set.range φ.base)) := by
-      simpa [Set.image_univ] using h1
+      simpa using h1
     rw [φ.surjective.range_eq, closure_univ] at h1'
     exact h1'.eq (genericPoint_spec Y)
 

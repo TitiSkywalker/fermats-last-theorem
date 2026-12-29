@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Regular.ProjectiveDimension
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Regular.ProjectiveDimension
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
 
 universe u v

@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCusp_not_isHeckeCosetEigenfunctionAt_levelOne_bot_inf_finiteAdelicGL2Subgroup
 
 set_option autoImplicit false
@@ -145,8 +150,7 @@ theorem localRepInf_inv_entries {v : HeightOneSpectrum (𝓞 F)} (ϖ : v.adicCom
   have h10 := congrArg (fun X : Matrix (Fin 2) (Fin 2) (v.adicCompletion F) => X 1 0) hmul
   have h11 := congrArg (fun X : Matrix (Fin 2) (Fin 2) (v.adicCompletion F) => X 1 1) hmul
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide),
-    Matrix.one_apply_eq, mul_one, mul_zero, add_zero, zero_add] at h10 h11
+    Matrix.cons_val_one, Matrix.one_apply_eq, mul_one, mul_zero, add_zero, zero_add] at h10 h11
   exact ⟨h10, eq_inv_of_mul_eq_one_left h11⟩
 
 end Ws20.LevelBot

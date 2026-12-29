@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_hasFrobeniusVerschiebung_of_iso
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem mapPt_comp {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {
     (h : (φ ≫ χ) ≫ f'' = f)
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (φ ≫ χ) h P = mapPt χ hχ (mapPt φ hφ P) :=
-  Subtype.ext (by simp [mapPt_coe, Category.assoc])
+  Subtype.ext (by simp [mapPt_coe])
 
 theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     {φ φ' : A ⟶ A'} (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f) (h : φ = φ')
@@ -27,7 +33,7 @@ theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' 
 
 theorem mapPt_id {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (h : 𝟙 A ≫ f = f)
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
-    mapPt (𝟙 A) h P = P := Subtype.ext (by simp [mapPt_coe])
+    mapPt (𝟙 A) h P = P := Subtype.ext (by simp)
 
 theorem mul_val_congr {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) {X X' Y Y' : SchemeHomOver t f}
@@ -127,7 +133,7 @@ theorem solution
     have h := D.pr_mul t' (mapPt e.inv hei P) (mapPt e.inv hei Q)
     rw [← heimul, mapPt_coe, Category.assoc] at h
     rw [h]
-    exact mul_val_congr d.L _ (by simp [mapPt_coe, Category.assoc]) (by simp [mapPt_coe, Category.assoc])
+    exact mul_val_congr d.L _ (by simp [Category.assoc]) (by simp [Category.assoc])
   ·
     intro x
     rw [← Category.assoc, heinv_act, Category.assoc, D.pr_act, Category.assoc]

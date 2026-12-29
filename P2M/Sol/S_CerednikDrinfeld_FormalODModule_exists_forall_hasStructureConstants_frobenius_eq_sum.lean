@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
-import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Theorems.Thm_WittVector_exists_forall_ghostComponent_eq_of_sub_frobeniusLift_mem
+public import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_forall_hasStructureConstants_frobenius_eq_sum
 
 set_option autoImplicit false
@@ -85,16 +90,16 @@ theorem eq_teichmuller_add_verschiebung_shift (w : WittVector p R) :
   have h := WittVector.init_add_tail w 1
   have hi : WittVector.init 1 w = WittVector.teichmuller p (w.coeff 0) := by
     ext n
-    simp only [WittVector.init, WittVector.select, WittVector.coeff_mk]
+    simp only [WittVector.init, WittVector.select]
     cases n with
-    | zero => simp [WittVector.teichmuller_coeff_zero]
+    | zero => simp
     | succ n => simp [WittVector.teichmuller_coeff_pos p (w.coeff 0) (n + 1) (Nat.succ_pos n)]
   have ht : WittVector.tail 1 w = WittVector.verschiebung (w.shift 1) := by
     ext n
     simp only [WittVector.tail, WittVector.select, WittVector.coeff_mk]
     cases n with
     | zero => simp [WittVector.verschiebung_coeff_zero]
-    | succ n => simp [WittVector.verschiebung_coeff_succ, WittVector.shift_coeff, Nat.add_comm]
+    | succ n => simp [WittVector.shift_coeff, Nat.add_comm]
   rw [hi, ht] at h
   exact h.symm
 
@@ -382,7 +387,7 @@ theorem Good.sum_mem {K : ℕ} (hK : Good X X' γ γ' K) {ι : Type*} (s : Finse
     (∑ i ∈ s, f i, ∑ i ∈ s, f' i) ∈ S X X' γ γ' K := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using zero_mem_S X X' γ γ' K
+  | empty => exact zero_mem_S X X' γ γ' K
   | insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact hK.add (h i (Finset.mem_insert_self i s)) (ih fun k hk => h k (Finset.mem_insert_of_mem hk))
@@ -547,7 +552,7 @@ theorem sum_mem_of_add {K : ℕ}
     (∑ i ∈ s, f i, ∑ i ∈ s, f' i) ∈ S X X' γ γ' K := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using zero_mem_S X X' γ γ' K
+  | empty => exact zero_mem_S X X' γ γ' K
   | insert i s hi ih =>
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact hadd (h i (Finset.mem_insert_self i s)) (ih fun k hk => h k (Finset.mem_insert_of_mem hk))

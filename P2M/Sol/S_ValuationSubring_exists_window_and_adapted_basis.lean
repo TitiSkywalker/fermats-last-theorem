@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_window_and_adapted_basis
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem exists_window :
   obtain ⟨c, hc⟩ := hn
   refine ⟨c, fun i => ?_⟩
   have h := congrArg (fun v : Fin r → O => ((v i : O) : L)) hc
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+  simp only [Finset.sum_apply, smul_eq_mul] at h
   have hβ : ((β n i : O) : L) = x i n := rfl
   rw [← hβ, ← h]
   push_cast
@@ -117,9 +123,9 @@ theorem mem_cut_iff (U : Submodule L (m → L)) (n₀ : m) (w : m → L) :
       w ∈ U ∧ w n₀ = 0 := by
   constructor
   · rintro ⟨⟨w, hwU⟩, hw, rfl⟩
-    exact ⟨hwU, by simpa using hw⟩
+    exact ⟨hwU, hw⟩
   · rintro ⟨hwU, hw0⟩
-    exact ⟨⟨w, hwU⟩, by simpa using hw0, rfl⟩
+    exact ⟨⟨w, hwU⟩, hw0, rfl⟩
 
 theorem gauss_elim : ∀ (r : ℕ) (U : Submodule L (m → L)), Module.finrank L U = r →
     ∃ (u : Fin r → m → L) (c : Fin r → m), (∀ k, u k ∈ U) ∧ (∀ k n, u k n ∈ A) ∧
@@ -270,7 +276,7 @@ theorem main (x : Fin r → ι → L)
     funext k
     have h := congrFun hab ⟨c k, hcW k⟩
     simp only [hτ_apply] at h
-    simp only [Matrix.vecMul, dotProduct, hCm, Matrix.of_apply]
+    simp only [dotProduct, hCm, Matrix.of_apply]
     exact h
   set U : Submodule L (W → L) := LinearMap.range τ with hU
   have hUrank : Module.finrank L U = r := by
@@ -333,7 +339,7 @@ theorem main (x : Fin r → ι → L)
     have ha₀0 : a₀ = 0 := hτinj (by rw [hτa₀, map_zero])
     intro n
     have h := congrArg (fun a : Fin r → L => ∑ j, a j * x j n) ha₀0
-    simp only [ha₀, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
+    simp only [ha₀, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, Pi.zero_apply,
       zero_mul, Finset.sum_const_zero, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul,
       Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_eq_zero] at h
     rw [h, ht]
@@ -371,7 +377,7 @@ theorem main (x : Fin r → ι → L)
     rw [Fintype.linearIndependent_iff]
     intro g hg l
     have h := congrFun hg (c' l : ι)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at h
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
     have hres : ∀ k, IsLocalRing.residue A ⟨t k (c' l : ι), htA k _⟩ = if k = l then 1 else 0 := by
       intro k
       have hval : (⟨t k (c' l : ι), htA k _⟩ : A) = if k = l then 1 else 0 := by

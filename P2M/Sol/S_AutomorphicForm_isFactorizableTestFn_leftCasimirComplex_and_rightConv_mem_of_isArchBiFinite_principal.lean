@@ -1,20 +1,21 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_rightConv_mem_archCutSubmodule_of_isArchBiFinite
-import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAtComplex_and_archDerivAtComplex_eq_tensor
-import Theorems.Thm_AutomorphicForm_leftCasimirComplex_eq_archCasimirAtComplex_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_rightTranslate_archComplexGLAt
-import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_rightTranslate_rowIsometryInclAt_of_ne
-import Theorems.Thm_AutomorphicForm_apply_mem_iSup_typeSubmodule_of_isRightEquivariant_of_injective
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_rightConv_mem_archCutSubmodule_of_isArchBiFinite
+public import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAtComplex_and_archDerivAtComplex_eq_tensor
+public import Theorems.Thm_AutomorphicForm_leftCasimirComplex_eq_archCasimirAtComplex_of_isArchSmoothAtComplex
+public import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_rightTranslate_archComplexGLAt
+public import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_rightTranslate_rowIsometryInclAt_of_ne
+public import Theorems.Thm_AutomorphicForm_apply_mem_iSup_typeSubmodule_of_isRightEquivariant_of_injective
+public import Definitions.Def_NumberField_PrincipalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isFactorizableTestFn_leftCasimirComplex_and_rightConv_mem_of_isArchBiFinite_principal
 
 set_option autoImplicit false
@@ -60,13 +61,13 @@ def c10b : Fin 10 → ℂ :=
 theorem leftCas_eq_sum (α : AdelicGL2 (𝓞 K) K → ℂ) :
     leftCas hw α = fun y => ∑ i, c10 i * W10 hw α i y := by
   funext y
-  simp only [leftCas, W10, c10, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
+  simp only [leftCas, W10, c10, Fin.sum_univ_succ, Matrix.cons_val_zero, Matrix.cons_val_succ]
   ring
 
 theorem leftCasBar_eq_sum (α : AdelicGL2 (𝓞 K) K → ℂ) :
     leftCasBar hw α = fun y => ∑ i, c10b i * W10 hw α i y := by
   funext y
-  simp only [leftCasBar, W10, c10b, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
+  simp only [leftCasBar, W10, c10b, Fin.sum_univ_succ, Matrix.cons_val_zero, Matrix.cons_val_succ]
   ring
 
 def Tens (ff : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K) → ℂ) (γ : AdelicGL2 (𝓞 K) K → ℂ) : Prop :=
@@ -117,7 +118,7 @@ theorem Tens.sum {ff : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K) 
     {W : Fin n → (AdelicGL2 (𝓞 K) K → ℂ)} (hW : ∀ i, Tens ff (W i)) (c : Fin n → ℂ) :
     Tens ff (fun y => ∑ i, c i * W i y) := by
   induction n with
-  | zero => simpa using Tens.zero ff
+  | zero => exact Tens.zero ff
   | succ n ih =>
     have h := (Tens.const_mul (hW 0) (c 0)).add (ih (W := fun i => W i.succ) (fun i => hW i.succ) (fun i => c i.succ))
     refine (show (fun y => ∑ i, c i * W i y) = fun y => c 0 * W 0 y + ∑ i : Fin n, c i.succ * W i.succ y from ?_) ▸ h
@@ -143,7 +144,7 @@ theorem tens_W10 {ff : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 K) K) 
     (hα : Tens ff α) : ∀ i, Tens ff (W10 hw α i) := by
   intro i
   fin_cases i <;>
-    simp only [W10] <;>
+    simp only <;>
     first
       | exact tens_Ld hw (tens_Ld hw hα _) _
       | exact tens_Ld hw hα _
@@ -264,7 +265,7 @@ theorem equivariant_mem_iSup_typeSubmodule {m : ℕ} {W : Fin m → Type*} [∀ 
     Ψ u ∈ ⨆ i, typeSubmodule ι (ρ i) := by
   have h := AutomorphicForm.apply_mem_iSup_typeSubmodule_of_isRightEquivariant_of_injective ι ι hι V
     (fun k u hu => hV k u hu) Ψ (fun k u x => congrFun (hΨ k u) x) ρ (u : G → ℂ) u.2 (hVle u.2)
-  simpa only [Subtype.coe_eta] using h
+  simpa only using h
 
 theorem rT_mem_iSup_typeSubmodule {m : ℕ} {W : Fin m → Type*}
     [∀ i, AddCommGroup (W i)] [∀ i, Module ℂ (W i)] (ι : H →* G)
@@ -316,26 +317,26 @@ theorem archDelAt_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoot
     archDelAt hw d (φ + ψ) = archDelAt hw d φ + archDelAt hw d ψ := by
   unfold archDelAt
   rw [archDerivAtComplex_add hφ hψ, archDerivAtComplex_add hφ hψ]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply]; ring
 
 theorem archDelBarAt_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ)
     (hψ : IsArchSmoothAtComplex hw ψ) (d : ArchDir) :
     archDelBarAt hw d (φ + ψ) = archDelBarAt hw d φ + archDelBarAt hw d ψ := by
   unfold archDelBarAt
   rw [archDerivAtComplex_add hφ hψ, archDerivAtComplex_add hφ hψ]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply]; ring
 
 theorem archDelAt_smul' (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) (d : ArchDir) :
     archDelAt hw d (c • φ) = c • archDelAt hw d φ := by
   unfold archDelAt
   rw [archDerivAtComplex_smul, archDerivAtComplex_smul]
-  funext x; simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.sub_apply]; ring
 
 theorem archDelBarAt_smul' (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) (d : ArchDir) :
     archDelBarAt hw d (c • φ) = c • archDelBarAt hw d φ := by
   unfold archDelBarAt
   rw [archDerivAtComplex_smul, archDerivAtComplex_smul]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply]; ring
 
 theorem archCasimirAtComplex_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ)
     (hψ : IsArchSmoothAtComplex hw ψ) :
@@ -343,7 +344,7 @@ theorem archCasimirAtComplex_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : 
   unfold archCasimirAtComplex
   rw [archDelAt_add' hw hφ hψ .H, archDelAt_add' hw (hφ.archDelAt .H) (hψ.archDelAt .H) .H,
     archDelAt_add' hw hφ hψ .Fm, archDelAt_add' hw (hφ.archDelAt .Fm) (hψ.archDelAt .Fm) .E]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]; ring
 
 theorem archCasimirBarAtComplex_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : IsArchSmoothAtComplex hw φ)
     (hψ : IsArchSmoothAtComplex hw ψ) :
@@ -351,46 +352,46 @@ theorem archCasimirBarAtComplex_add' {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ
   unfold archCasimirBarAtComplex
   rw [archDelBarAt_add' hw hφ hψ .H, archDelBarAt_add' hw (hφ.archDelBarAt .H) (hψ.archDelBarAt .H) .H,
     archDelBarAt_add' hw hφ hψ .Fm, archDelBarAt_add' hw (hφ.archDelBarAt .Fm) (hψ.archDelBarAt .Fm) .E]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]; ring
 
 theorem archCasimirAtComplex_smul' (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) :
     archCasimirAtComplex hw (c • φ) = c • archCasimirAtComplex hw φ := by
   unfold archCasimirAtComplex
   rw [archDelAt_smul' hw c φ .H, archDelAt_smul' hw c _ .H, archDelAt_smul' hw c φ .Fm, archDelAt_smul' hw c _ .E]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]; ring
 
 theorem archCasimirBarAtComplex_smul' (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) :
     archCasimirBarAtComplex hw (c • φ) = c • archCasimirBarAtComplex hw φ := by
   unfold archCasimirBarAtComplex
   rw [archDelBarAt_smul' hw c φ .H, archDelBarAt_smul' hw c _ .H, archDelBarAt_smul' hw c φ .Fm,
     archDelBarAt_smul' hw c _ .E]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]; ring
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]; ring
 
 theorem archDelAt_comp_mul_left' (d : ArchDir) (φ : AdelicGL2 (𝓞 K) K → ℂ) (a : AdelicGL2 (𝓞 K) K) :
     archDelAt hw d (fun x => φ (a * x)) = fun x => archDelAt hw d φ (a * x) := by
   unfold archDelAt
   rw [archDerivAtComplex_comp_mul_left, archDerivAtComplex_comp_mul_left]
-  funext x; simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  funext x; simp only [Pi.smul_apply, Pi.sub_apply]
 
 theorem archDelBarAt_comp_mul_left' (d : ArchDir) (φ : AdelicGL2 (𝓞 K) K → ℂ) (a : AdelicGL2 (𝓞 K) K) :
     archDelBarAt hw d (fun x => φ (a * x)) = fun x => archDelBarAt hw d φ (a * x) := by
   unfold archDelBarAt
   rw [archDerivAtComplex_comp_mul_left, archDerivAtComplex_comp_mul_left]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+  funext x; simp only [Pi.smul_apply, Pi.add_apply]
 
 theorem archCasimirAtComplex_comp_mul_left' (φ : AdelicGL2 (𝓞 K) K → ℂ) (a : AdelicGL2 (𝓞 K) K) :
     archCasimirAtComplex hw (fun x => φ (a * x)) = fun x => archCasimirAtComplex hw φ (a * x) := by
   unfold archCasimirAtComplex
   rw [archDelAt_comp_mul_left' hw .H φ, archDelAt_comp_mul_left' hw .H, archDelAt_comp_mul_left' hw .Fm φ,
     archDelAt_comp_mul_left' hw .E]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]
 
 theorem archCasimirBarAtComplex_comp_mul_left' (φ : AdelicGL2 (𝓞 K) K → ℂ) (a : AdelicGL2 (𝓞 K) K) :
     archCasimirBarAtComplex hw (fun x => φ (a * x)) = fun x => archCasimirBarAtComplex hw φ (a * x) := by
   unfold archCasimirBarAtComplex
   rw [archDelBarAt_comp_mul_left' hw .H φ, archDelBarAt_comp_mul_left' hw .H, archDelBarAt_comp_mul_left' hw .Fm φ,
     archDelBarAt_comp_mul_left' hw .E]
-  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, smul_eq_mul]
+  funext x; simp only [Pi.smul_apply, Pi.add_apply, Pi.sub_apply, Pi.neg_apply]
 
 def Reg (u : AdelicGL2 (𝓞 K) K → ℂ) : Prop :=
   Continuous u ∧ IsArchSmoothAtComplex hw u ∧ (∀ d : ArchDirComplex, Continuous (archDerivAtComplex hw d u)) ∧
@@ -639,14 +640,14 @@ theorem solution
   · show rightConv K x' (Ws26.CASL.leftCas hw α) = _
     rw [Ws26.CASL.leftCas_eq_sum, Ws26.CASL.rightConv_sum x' hx' (Ws26.CASL.isFactorizableTestFn_W10 hw hαf)]
     funext g
-    simp only [Ws26.CASL.W10, Ws26.CASL.c10, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
+    simp only [Ws26.CASL.W10, Ws26.CASL.c10, Fin.sum_univ_succ, Matrix.cons_val_zero,
       Matrix.cons_val_succ]
     show _ = -((1 / 4 : ℂ) * ((1 / 4 : ℂ) * ((1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .H (Ws26.CASL.Ld hw .H (α))) g + ((-Complex.I) : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .H (Ws26.CASL.Ld hw .iH (α))) g + ((-Complex.I) : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iH (Ws26.CASL.Ld hw .H (α))) g + (-1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iH (Ws26.CASL.Ld hw .iH (α))) g)) - (1 / 2 : ℂ) * ((1 / 2 : ℂ) * ((1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .H (α)) g + ((-Complex.I) : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iH (α)) g)) + (1 / 4 : ℂ) * ((1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .E (Ws26.CASL.Ld hw .Fm (α))) g + ((-Complex.I) : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .E (Ws26.CASL.Ld hw .iFm (α))) g + ((-Complex.I) : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iE (Ws26.CASL.Ld hw .Fm (α))) g + (-1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iE (Ws26.CASL.Ld hw .iFm (α))) g))
     ring
   · show rightConv K x' (Ws26.CASL.leftCasBar hw α) = _
     rw [Ws26.CASL.leftCasBar_eq_sum, Ws26.CASL.rightConv_sum x' hx' (Ws26.CASL.isFactorizableTestFn_W10 hw hαf)]
     funext g
-    simp only [Ws26.CASL.W10, Ws26.CASL.c10b, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero,
+    simp only [Ws26.CASL.W10, Ws26.CASL.c10b, Fin.sum_univ_succ, Matrix.cons_val_zero,
       Matrix.cons_val_succ]
     show _ = -((1 / 4 : ℂ) * ((1 / 4 : ℂ) * ((1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .H (Ws26.CASL.Ld hw .H (α))) g + (Complex.I : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .H (Ws26.CASL.Ld hw .iH (α))) g + (Complex.I : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iH (Ws26.CASL.Ld hw .H (α))) g + (-1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iH (Ws26.CASL.Ld hw .iH (α))) g)) - (1 / 2 : ℂ) * ((1 / 2 : ℂ) * ((1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .H (α)) g + (Complex.I : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iH (α)) g)) + (1 / 4 : ℂ) * ((1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .E (Ws26.CASL.Ld hw .Fm (α))) g + (Complex.I : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .E (Ws26.CASL.Ld hw .iFm (α))) g + (Complex.I : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iE (Ws26.CASL.Ld hw .Fm (α))) g + (-1 : ℂ) * rightConv K x' (Ws26.CASL.Ld hw .iE (Ws26.CASL.Ld hw .iFm (α))) g))
     ring

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_smul_units
 
 set_option autoImplicit false
@@ -86,7 +92,7 @@ lemma appLE_sndFun (j : ι) (W : (XT).Opens) (d : Γ(T, ⊤)) :
   unfold sndFun
   rw [← ConcreteCategory.comp_apply, Scheme.Hom.appLE_comp_appLE]
   rw [appLE_congr_hom (nodeSectionSnd_snd j) ⊤ (nl j W) _ le_top]
-  simp only [Scheme.Hom.appLE, Scheme.Hom.id_app]
+  simp only [Scheme.Hom.appLE]
   rfl
 
 def mulSnd (d : Γ(T, ⊤)) (W : (XT).Opens) (g : Γ(P², W)) : Γ(P², W) := ofFn₂ W (sndFun d W * fn₂ W g)

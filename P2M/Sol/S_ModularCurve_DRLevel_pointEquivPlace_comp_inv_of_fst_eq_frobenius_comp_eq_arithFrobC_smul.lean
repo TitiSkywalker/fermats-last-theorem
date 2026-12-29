@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Theorems.Thm_ModularCurve_DRLevel_fromSpecStalk_comp_eq_of_chartPin
-import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_comp_eq_congrRingEquiv_of_fromSpecStalk_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Theorems.Thm_ModularCurve_DRLevel_fromSpecStalk_comp_eq_of_chartPin
+public import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_comp_eq_congrRingEquiv_of_fromSpecStalk_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_pointEquivPlace_comp_inv_of_fst_eq_frobenius_comp_eq_arithFrobC_smul
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -34,7 +39,7 @@ theorem baseToFunctionField_comp_SpecMap (c : C ⟶ Spec (CommRingCat.of K)) (σ
   congr 1
   have h := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom σ)
   have h' := congrArg (fun φ => φ.hom a) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h'
+  simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h'
   exact congrArg _ h'.symm
 
 end BaseToFF
@@ -262,8 +267,7 @@ theorem solution
     simp only [Category.assoc, IsIso.inv_hom_id_assoc]
   have hL : M.pointEquivPlace ⟨x ≫ inv e, by rw [Category.assoc, ← heM, IsIso.inv_hom_id_assoc, hx]⟩ =
       M.pointEquivPlace ⟨(x ≫ inv (W (N₀ := N₀) κ toκ) ≫ inv e) ≫ (e ≫ W (N₀ := N₀) κ toκ) ≫ inv e,
-        by rw [Category.assoc, hθ, hz]⟩ := by
-    exact congrArg M.pointEquivPlace (Subtype.ext hzθ.symm)
+        by rw [Category.assoc, hθ, hz]⟩ := congrArg M.pointEquivPlace (Subtype.ext hzθ.symm)
 
   have hyW : y ≫ W (N₀ := N₀) κ toκ = Spec.map (CommRingCat.ofHom (frobenius κ q)) ≫ x := by
     apply pullback.hom_ext

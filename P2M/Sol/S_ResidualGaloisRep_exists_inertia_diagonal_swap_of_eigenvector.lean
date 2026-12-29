@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_inertia_diagonal_swap_of_eigenvector
 
 namespace DichIVb

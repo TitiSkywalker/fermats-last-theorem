@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolution
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolution
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_exists_algEquiv_quotient_span_U_and_span_V_polynomial
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem exists_normalForm (f : CrossingQuotient W s) :
         conv_lhs => rw [← Polynomial.X_mul_divX_add Q]
         simp only [map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C]
       rw [map_mul, hPQ]
-      simp only [Fin.zero_eta, Fin.isValue, map_add, map_mul, Polynomial.aeval_X,
+      simp only [Fin.zero_eta, map_add, map_mul, Polynomial.aeval_X,
         Polynomial.aeval_C]
       rw [hQ]
       change _ * U s = U s * _ + _ + _
@@ -50,7 +56,7 @@ theorem exists_normalForm (f : CrossingQuotient W s) :
         conv_lhs => rw [← Polynomial.X_mul_divX_add P]
         simp only [map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C]
       rw [map_mul, hPQ]
-      simp only [Fin.mk_one, Fin.isValue, map_add, map_mul, Polynomial.aeval_X,
+      simp only [Fin.isValue, map_add, map_mul, Polynomial.aeval_X,
         Polynomial.aeval_C]
       rw [hP]
       change _ * V s = _
@@ -115,10 +121,10 @@ theorem ker_branchY (hs : s ∈ I) : RingHom.ker (branchY s I hs) =
     have hq : q.map (algebraMap W (W ⧸ I)) = 0 := by
       ext n
       have := congrArg (fun g => Polynomial.coeff g (n+1)) hf
-      simpa [Polynomial.coeff_C, Polynomial.coeff_X_mul] using this
+      simpa [Polynomial.coeff_X_mul] using this
     have hp0 : algebraMap W (W ⧸ I) (p.coeff 0) = 0 := by
       have := congrArg (fun g => Polynomial.coeff g 0) hf
-      simpa [hq] using this
+      simpa using this
     rw [Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem] at hp0
     have hP : Polynomial.aeval (U s) p = U s * Polynomial.aeval (U s) p.divX +
         algebraMap W _ (p.coeff 0) := by

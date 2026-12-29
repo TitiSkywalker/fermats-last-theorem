@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidAlgebra_exists_equiv_withConv_algHom_rootsOfUnity_zmod
 
 set_option maxHeartbeats 12800000
@@ -44,7 +50,7 @@ lemma convMul_of (f g : WithConv (A →ₐ[K] K̄)) (x : G) :
   show (f * g).ofConv _ = f.ofConv _ * g.ofConv _
   rw [AlgHom.convMul_apply, MonoidAlgebra.of_apply, MonoidAlgebra.comul_single]
   have h1 : (CoalgebraStruct.comul (R := K) (1 : K)) = (1:K) ⊗ₜ[K] (1:K) := by
-    simp [CoalgebraStruct.comul]
+    simp
   rw [h1, TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul]
   rfl
 

@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsIsotypicCuspFormAt_of_le_of_subset
 
 set_option autoImplicit false
@@ -52,7 +55,7 @@ theorem isHeckeCosetSystem_comp_equiv {G : Type*} [Group G] {U : Subgroup G} {g 
   covers x hx := by
     obtain ⟨i, hi⟩ := h.covers x hx
     exact ⟨e.symm i, by simpa using hi⟩
-  mk_injective k k' hkk' := e.injective (h.mk_injective (by simpa using hkk'))
+  mk_injective k k' hkk' := e.injective (h.mk_injective (hkk'))
 
 end P2mS28R9
 

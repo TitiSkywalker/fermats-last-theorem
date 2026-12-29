@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_isLevelConstant_three_eq_comp_add_d_of_shortExact
 
 set_option autoImplicit false
@@ -244,7 +247,7 @@ theorem solution
     have h2 : (inhomogeneousCochains.d N 3).hom u = 0 := by rw [← hd34]; exact hcoc
     have h3 : (inhomogeneousCochains.d N 3).hom ((inhomogeneousCochains.d N 2).hom b) = 0 := by
       have := congrArg (fun φ => (ModuleCat.Hom.hom φ) b) (inhomogeneousCochains.d_comp_d (A := N) (n := 2))
-      simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
+      simp only [LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
       exact this
     rw [h2, h3, Pi.zero_apply, sub_zero]
   ·

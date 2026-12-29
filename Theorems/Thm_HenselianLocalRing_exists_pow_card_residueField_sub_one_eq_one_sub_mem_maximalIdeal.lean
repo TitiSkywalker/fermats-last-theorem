@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import P2M.Util
-import P2M.Sol.S_HenselianLocalRing_exists_pow_card_residueField_sub_one_eq_one_sub_mem_maximalIdeal
+module
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import P2M.Util
+public import P2M.Sol.S_HenselianLocalRing_exists_pow_card_residueField_sub_one_eq_one_sub_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HenselianLocalRing.exists_pow_card_residueField_sub_one_eq_one_sub_mem_maximalIdeal
     {A : Type*} [CommRing A] [IsLocalRing A] [HenselianLocalRing A]

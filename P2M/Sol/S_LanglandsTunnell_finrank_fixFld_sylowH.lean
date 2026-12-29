@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_C8Tower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_C8Tower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_finrank_fixFld_sylowH
 
 set_option autoImplicit false
@@ -9,7 +15,7 @@ open NumberField LanglandsTunnell
 
 theorem card_GL2_F3_aux : Nat.card (GL (Fin 2) (ZMod 3)) = 48 := by
   rw [Matrix.card_GL_field]
-  simp [ZMod.card, Fin.prod_univ_two]
+  simp [Fin.prod_univ_two]
 
 theorem solution {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
     (e : (L ≃ₐ[ℚ] L) ≃* Matrix.GeneralLinearGroup (Fin 2) (ZMod 3)) :

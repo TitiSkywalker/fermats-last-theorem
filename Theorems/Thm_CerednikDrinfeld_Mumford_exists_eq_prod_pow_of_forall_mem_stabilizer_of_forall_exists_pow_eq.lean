@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
+module
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_eq_prod_pow_of_forall_mem_stabilizer_of_forall_exists_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

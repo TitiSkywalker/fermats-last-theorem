@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_commute_archDeriv_and_sum_reversed_cubic_eq
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_commute_archDeriv_and_sum_reversed_cubic_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

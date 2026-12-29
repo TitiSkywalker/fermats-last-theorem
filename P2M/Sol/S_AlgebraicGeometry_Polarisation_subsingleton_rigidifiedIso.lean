@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_app_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_app_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_subsingleton_rigidifiedIso
 
 set_option autoImplicit false
@@ -30,7 +34,7 @@ noncomputable abbrev resTop (s : Γ(X, ⊤)) (U : X.Opens) : Γ(X, U) :=
 
 @[scoped simp] lemma map_resTop (s : Γ(X, ⊤)) {U V : X.Opens} (i : U ⟶ V) :
     X.presheaf.map i.op (resTop s V) = resTop s U := by
-  simp only [resTop, ← CommRingCat.comp_apply, ← Functor.map_comp]
+  simp only [← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
 
 @[scoped simp] lemma resTop_top (s : Γ(X, ⊤)) : resTop s ⊤ = s := by
@@ -65,7 +69,7 @@ noncomputable def smulHom (s : Γ(X, ⊤)) (M : X.Modules) : M ⟶ M :=
 @[scoped simp] lemma smulHom_one (M : X.Modules) : smulHom (1 : Γ(X, ⊤)) M = 𝟙 M := by
   ext U x
   change (smulHom 1 M).app U x = x
-  simp [smulHom_app_apply, resTop]
+  simp [smulHom_app_apply]
 
 noncomputable def unitOne (U : X.Opens) : Γ(unitModule X, U) := (1 : Γ(X, U))
 
@@ -73,7 +77,7 @@ def toΓ {U : X.Opens} (x : Γ(unitModule X, U)) : Γ(X, U) := x
 
 lemma resTop_appTop (f : X ⟶ Y) (s : Γ(Y, ⊤)) (U : Y.Opens) :
     resTop (f.appTop s) (f ⁻¹ᵁ U) = f.app U (resTop s U) := by
-  simp only [resTop, Scheme.Hom.appTop, ← CommRingCat.comp_apply, Scheme.Hom.naturality]
+  simp only [Scheme.Hom.appTop, ← CommRingCat.comp_apply, Scheme.Hom.naturality]
   rfl
 
 lemma pushforward_map_smulHom (f : X ⟶ Y) (s : Γ(Y, ⊤)) (P : X.Modules) :
@@ -87,7 +91,7 @@ lemma pullback_map_smulHom (f : X ⟶ Y) (s : Γ(Y, ⊤)) (M : Y.Modules) :
     (pullback f).map (smulHom s M) = smulHom (f.appTop s) ((pullback f).obj M) := by
   apply ((pullbackPushforwardAdjunction f).homEquiv M ((pullback f).obj M)).injective
   have h1 := (pullbackPushforwardAdjunction f).unit.naturality (smulHom s M)
-  dsimp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map] at h1
+  dsimp only [Functor.id_obj, Functor.id_map, Functor.comp_obj] at h1
   rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit]
   erw [← h1, pushforward_map_smulHom]
   exact smulHom_comp _ _
@@ -149,7 +153,7 @@ theorem solution
           = α.inv ≫ α.hom ≫ smulHom (e.appTop s) (unitModule (Spec (CommRingCat.of T))) := by simp
         _ = 𝟙 _ := by rw [← hc, Iso.inv_hom_id]
     have h'' := congrArg (fun u => toΓ (Scheme.Modules.Hom.app u ⊤ (unitOne ⊤))) h'
-    simp only [smulHom_app_apply, resTop_top, Scheme.Modules.Hom.id_app] at h''
+    simp only [smulHom_app_apply, Scheme.Modules.Hom.id_app] at h''
     have h3 : (e.appTop s * 1 : Γ(Spec (CommRingCat.of T), ⊤)) = 1 := h''
     simpa using h3
 

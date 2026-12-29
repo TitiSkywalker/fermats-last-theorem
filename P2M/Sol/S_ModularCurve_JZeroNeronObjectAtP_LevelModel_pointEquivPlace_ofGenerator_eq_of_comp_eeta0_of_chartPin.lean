@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_LevelModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Definitions.Def_ModularCurve_FibreModel
-import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_comp_eq_congrRingEquiv_of_fromSpecStalk_comp_eq
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_ModularCurve_IgusaScheme_qExpand_jq_mem_chartAlgFin_and_jFull_mem_chartAlg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_LevelModel
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Definitions.Def_ModularCurve_FibreModel
+public import Theorems.Thm_AlgebraicCurve_CurveModel_pointEquivPlace_comp_eq_congrRingEquiv_of_fromSpecStalk_comp_eq
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_ModularCurve_IgusaScheme_qExpand_jq_mem_chartAlgFin_and_jFull_mem_chartAlg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_LevelModel_pointEquivPlace_ofGenerator_eq_of_comp_eeta0_of_chartPin
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] HahnSeries.ramScale_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -81,7 +86,7 @@ private theorem e4_ffPull_apply (f : L₂) : e4_ffPull M₁ M₂ θ f = M₁.ffE
 
 private theorem e4_ffMap_baseToFunctionField (hθ : θ ≫ M₂.toBase = M₁.toBase) (a : K) :
     e4_ffMap θ (baseToFunctionField M₂.toBase a) = baseToFunctionField M₁.toBase a := by
-  simp only [baseToFunctionField, RingHom.comp_apply]
+  simp only [RingHom.comp_apply]
   erw [e4_ffMap_germ_apply θ ⊤ trivial]
   rw [← hθ]
   rfl
@@ -348,7 +353,7 @@ private theorem e4_main
   rw [e4_congrRingEquiv_refl] at hT
   have hx₀ : (⟨x.1 ≫ θ, by rw [Category.assoc, hθ, x.2]⟩ :
       {q' : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ M.Meta₀.C // q' ≫ M.Meta₀.toBase = 𝟙 _}) = x₀ :=
-    Subtype.ext (by simp only [θ]; rw [reassoc_of% hxx₀, IsIso.hom_inv_id, Category.comp_id])
+    Subtype.ext (by simp only; rw [reassoc_of% hxx₀, IsIso.hom_inv_id, Category.comp_id])
   rw [hx₀] at hT
   exact hT.symm
 

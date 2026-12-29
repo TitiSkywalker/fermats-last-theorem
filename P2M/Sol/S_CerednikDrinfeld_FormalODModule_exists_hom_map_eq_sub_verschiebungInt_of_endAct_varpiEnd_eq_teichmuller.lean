@@ -1,23 +1,25 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_addMonoidHom_apply_eq_of_frobenius_expansion
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_hom_forall_map_eq_of_algebra_padicInt
-import Theorems.Thm_MvFormalGroup_CartierModule_eq_of_forall_map_eq_of_algebra_padicInt
-import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebungInt_iterate_homothety_add
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_addMonoidHom_apply_eq_of_frobenius_expansion
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_hom_forall_map_eq_of_algebra_padicInt
+public import Theorems.Thm_MvFormalGroup_CartierModule_eq_of_forall_map_eq_of_algebra_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_sub_verschiebungInt_of_endAct_varpiEnd_eq_teichmuller
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvPowerSeries.blockPermEmbed_apply
@@ -51,9 +53,9 @@ theorem eq_zero_of_forall_exists_iterate (x : CartierModule p Φ)
   refine h.unique ?_ ?_
   · intro N
     obtain ⟨t, ht⟩ := hx N
-    exact ⟨t, by simpa [Function.iterate_fixed (map_zero _)] using ht⟩
+    exact ⟨t, by simpa using ht⟩
   · intro N
-    exact ⟨0, by simp [Function.iterate_fixed (map_zero _)]⟩
+    exact ⟨0, by simp⟩
 
 noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ where
   toFun := (⇑VV)^[N]
@@ -386,8 +388,7 @@ theorem frob_gamma0 :
   apply hV
   have h := pi_pi_eq X (γ 0)
   rw [hPi0, map_add, endAct_smul_witt, hPi1, endAct_verschiebungInt, hPi0, smul_add, ← mul_smul,
-    show (WittVector.frobenius u - u) * (WittVector.frobenius v - v) = 0 from by
-      simpa using cross11 (p := p) u v huv 1 0 1 0,
+    show (WittVector.frobenius u - u) * (WittVector.frobenius v - v) = 0 from cross11 (p := p) u v huv 1 0 1 0,
     zero_smul, zero_add, smul_verschiebungInt, map_add] at h
   have hs : WittVector.frobenius (WittVector.frobenius u - u) + (WittVector.frobenius u - u) =
       WittVector.frobenius (WittVector.frobenius u) - u := by rw [map_sub]; abel
@@ -401,7 +402,7 @@ theorem frob_gamma1 :
   have h := pi_pi_eq X (γ 1)
   rw [hPi1, map_add, endAct_smul_witt, hPi0, endAct_verschiebungInt, hPi1, smul_add, ← mul_smul,
     show (WittVector.frobenius v - v) * (WittVector.frobenius u - u) = 0 from by
-      rw [mul_comm]; simpa using cross11 (p := p) u v huv 1 0 1 0,
+      rw [mul_comm]; exact cross11 (p := p) u v huv 1 0 1 0,
     zero_smul, zero_add, smul_verschiebungInt, map_add] at h
   have hs : WittVector.frobenius (WittVector.frobenius v - v) + (WittVector.frobenius v - v) =
       WittVector.frobenius (WittVector.frobenius v) - v := by rw [map_sub]; abel
@@ -690,7 +691,7 @@ theorem solution
   have hsep : IsHausdorff (Ideal.span {(p : R)}) R := by
     have hp0 : (p : R) = 0 := CharP.cast_eq_zero R p
     rw [hp0, Ideal.span_singleton_eq_bot.mpr rfl]
-    exact ⟨fun x hx => by simpa [SModEq.sub_mem] using hx 1⟩
+    exact ⟨fun x hx => by simpa using hx 1⟩
   have hZp2 : ∀ (cc : Zp2 p) f, θ (endAct (Y.actEnd cc) f) = endAct (X.actEnd cc) (θ f) := by
     intro cc f
     have h0 := defect_eq_zero Y X θ hθV hθH hsep δ γ hδ.2 hγ.2 hT cc f

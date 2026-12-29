@@ -1,11 +1,15 @@
-import Definitions.Def_CuspForm_ModPForms
-import Mathlib.NumberTheory.ModularForms.Derivative
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Mathlib.NumberTheory.ModularForms.Derivative
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
+public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_coe_eq_serreDerivative
 
 set_option autoImplicit false
@@ -173,7 +177,7 @@ private theorem isBoundedAtImInfty_E2 : IsBoundedAtImInfty E2 := by
   refine ⟨1 + 24 * ∑' n : ℕ+, ((n : ℕ) : ℝ) ^ 2 * r₀ ^ (n : ℕ), 1 / 2, fun z hz => ?_⟩
 
   have hq : ‖cexp (2 * Real.pi * I * (z : ℂ))‖ ≤ r₀ := by
-    have h := Function.Periodic.norm_qParam_le_of_one_half_le_im (ξ := (z : ℂ)) (by simpa using hz)
+    have h := Function.Periodic.norm_qParam_le_of_one_half_le_im (ξ := (z : ℂ)) (hz)
     simpa [Function.Periodic.qParam] using h
 
   have hle : ∀ n : ℕ+, ‖(σ 1 n : ℂ) * cexp (2 * Real.pi * I * (z : ℂ)) ^ (n : ℕ)‖ ≤
@@ -279,8 +283,7 @@ private theorem isBoundedAtImInfty_serreDerivative {h : ℍ → ℂ} {p : ℝ} (
   have hE2h : IsBoundedAtImInfty (((k : ℂ) * 12⁻¹ : ℂ) • (E2 * h)) :=
     (isBoundedAtImInfty_E2.mul hbdd).const_smul_left _
   have heq : serreDerivative (k : ℂ) h = D h - ((k : ℂ) * 12⁻¹ : ℂ) • (E2 * h) := by
-    ext τ; simp only [serreDerivative_eq, Pi.sub_apply, Pi.smul_apply, Pi.mul_apply,
-      smul_eq_mul]; ring
+    ext τ; simp only [serreDerivative_eq, Pi.sub_apply, Pi.smul_apply, Pi.mul_apply]; ring
   rw [heq, sub_eq_add_neg]
   exact hDh.add hE2h.neg_left
 

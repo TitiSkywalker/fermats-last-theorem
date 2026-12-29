@@ -1,17 +1,16 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
-import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
-import Theorems.Thm_CuspForm_qCoeff_sq_eq_one_of_isNewform
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import Theorems.Thm_CuspForm_forall_exists_qCoeff_eq_of_isNormalizedEigenform
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_Newforms
+public import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
+public import Theorems.Thm_CuspForm_qCoeff_eq_zero_of_isNewform_of_sq_dvd
+public import Theorems.Thm_CuspForm_qCoeff_sq_eq_one_of_isNewform
+public import Theorems.Thm_CuspForm_forall_exists_qCoeff_eq_of_isNormalizedEigenform
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_heckeULin_mul_aeval_eq_zero_isIntegral_of_sq_dvd_of_not_cube_dvd
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply CuspForm.coe_heckeULowerLin_apply CuspForm.heckeAlgebra.coe_U CuspForm.heckeAlgebra.coe_T PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
@@ -168,7 +167,7 @@ theorem L_three (q : ℕ) (x y z : ℂ) (c : ℕ → ℂ) (n : ℕ) :
 
 theorem L_two (q : ℕ) (x y : ℂ) (c : ℕ → ℂ) (n : ℕ) :
     L q ![x, y] c n = x * c n + y * c (n * q) := by
-  simp [L, Fin.sum_univ_two]
+  simp [L]
 
 theorem L_one (q : ℕ) (x : ℂ) (c : ℕ → ℂ) (n : ℕ) : L q ![x] c n = x * c n := by
   simp [L]

@@ -1,23 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_AlgebraicCurve_finrankAlong_eq_relfinrank_fieldRange
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
-import Theorems.Thm_ModularCurve_relfinrank_modularFunctionFieldFullC_mul_dedekindPsi
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_jqModC_of_prime
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaC
-import Theorems.Thm_AlgebraicCurve_finiteAlong_comp
-import Theorems.Thm_ModularCurve_jqModC_mem_adjoin_jqNModC_of_prime_of_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
+public import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_eq_relfinrank_fieldRange
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
+public import Theorems.Thm_ModularCurve_relfinrank_modularFunctionFieldFullC_mul_dedekindPsi
+public import Theorems.Thm_ModularCurve_dedekindPsi_pos
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_jqModC_of_prime
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaC
+public import Theorems.Thm_AlgebraicCurve_finiteAlong_comp
+public import Theorems.Thm_ModularCurve_jqModC_mem_adjoin_jqNModC_of_prime_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_degeneracyPair_pushforwardAlong_correspondence_heckeBetaC_heckeAlphaC_comm_of_ne_of_not_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
@@ -163,7 +166,7 @@ theorem roof_map_le (hle : modularFunctionFieldC k M ≤ modularFunctionFieldC k
   unfold charLDegeneracyRoof
   rw [IntermediateField.adjoin_map, IntermediateField.adjoin_le_iff]
   rintro _ ⟨x, hx, rfl⟩
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  simp only [Set.mem_insert_iff] at hx
   rw [qExpandAlgC_apply]
   rcases hx with rfl | rfl | rfl | rfl
   · exact hC hjs
@@ -596,7 +599,7 @@ theorem eval₂_swapBivar {R : Type*} [CommRing R] (Φ : Polynomial (Polynomial 
     · rw [RingHom.comp_apply, swapBivar_X]
       simp
   have := congrFun (congrArg DFunLike.coe key) Φ
-  simpa using this
+  exact this
 
 variable (k : Type*) [Field k]
 
@@ -786,7 +789,7 @@ theorem hgen_zero (hφα : ∀ x, ((φ 0 x : modularFunctionFieldC k (M * s)) : 
     have h2 := mem_adjoin_preimage (charLDegeneracyRoof k (M * s) ℓ) _ hSE x hmem
     refine (IntermediateField.adjoin_le_iff.mpr ?_) h2
     intro y hy
-    simp only [Set.mem_preimage, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_preimage, Set.mem_insert_iff] at hy
     rcases hy with hy | hy
     · exact hj y hy
     · exact hjMsℓ y hy
@@ -945,7 +948,7 @@ theorem hsep_one
   have hS : ∀ x ∈ ({jqModC k, jqNModC k (M * s), jqNModC k ℓ, jqNModC k (M * s * ℓ)} : Set (LaurentSeries k)),
       IsSeparable T x := by
     intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl | rfl | rfl
     ·
       refine isSeparable_of_le' T ?_ (isSeparable_jqModC_adjoin_jqNModC k ℓ hℓ0)

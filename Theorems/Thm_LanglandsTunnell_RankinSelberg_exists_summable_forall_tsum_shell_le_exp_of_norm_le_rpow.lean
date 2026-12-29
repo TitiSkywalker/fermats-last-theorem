@@ -1,12 +1,15 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_summable_forall_tsum_shell_le_exp_of_norm_le_rpow
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_summable_forall_tsum_shell_le_exp_of_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

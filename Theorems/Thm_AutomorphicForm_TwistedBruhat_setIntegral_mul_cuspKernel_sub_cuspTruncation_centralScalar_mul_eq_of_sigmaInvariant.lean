@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_TwistedBruhat_setIntegral_mul_cuspKernel_sub_cuspTruncation_centralScalar_mul_eq_of_sigmaInvariant
+module
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_TwistedBruhat_setIntegral_mul_cuspKernel_sub_cuspTruncation_centralScalar_mul_eq_of_sigmaInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

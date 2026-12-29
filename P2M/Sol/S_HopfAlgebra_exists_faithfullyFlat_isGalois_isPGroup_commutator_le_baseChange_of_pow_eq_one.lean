@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_exists_faithfullyFlat_isAdicComplete_irreducible
-import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
-import Theorems.Thm_IsDiscreteValuationRing_exists_finite_etale_isGalois_isPGroup_commutator_le_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_exists_faithfullyFlat_isAdicComplete_irreducible
+public import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
+public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_algebraicClosure
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finite_etale_isGalois_isPGroup_commutator_le_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_faithfullyFlat_isGalois_isPGroup_commutator_le_baseChange_of_pow_eq_one
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ noncomputable def extPt (ψ : WithConv (K →ₐ[R] T)) : WithConv (S ⊗[R] K �
 
 theorem extPt_apply (ψ : WithConv (K →ₐ[R] T)) (s : S) (k : K) :
     (extPt (S := S) ψ).ofConv (s ⊗ₜ[R] k) = algebraMap S T s * ψ.ofConv k := by
-  simp only [extPt, WithConv.ofConv_toConv, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp only [extPt, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
 
 theorem extPt_resPt (f : WithConv (S ⊗[R] K →ₐ[S] T)) : extPt (resPt f) = f := by
   apply WithConv.ofConv_injective

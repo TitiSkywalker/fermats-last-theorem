@@ -1,13 +1,18 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_whittakerCoefficient_diagOne_eq_mul_whittakerCoefficient_splitTorusGL2Complex_of_hasCircleWeightAt
 attribute [-instance] instCountableOfNumberField_definitions
@@ -186,7 +191,7 @@ theorem diagGL_eq_scalar_mul_split_mul_circle (z t ζ : ℂˣ) (u : ℝ) (ht : (
   intro i j
   rw [Units.val_mul, Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [diagGL, splitTorusGL2Complex, circleGL2, Matrix.mul_apply, Fin.sum_univ_two, ← ht, sq]
+    simp [diagGL, splitTorusGL2Complex, circleGL2, Matrix.mul_apply, ← ht, sq]
   · exact huζ.symm
   · exact h11.symm
 
@@ -218,7 +223,7 @@ theorem glFin_diagOne_of_snd_eq_one (t : (AdeleRing (𝓞 K) K)ˣ) (ht : ((t : A
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [glFin_apply]
   change ((Matrix.diagonal ![(t : AdeleRing (𝓞 K) K), 1] i j).2) = ((1 : Matrix (Fin 2) (Fin 2) _) i j)
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ht] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [ht] <;> rfl
 
 theorem diagOne_archUnitHom_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsComplex) (c : (w.Completion)ˣ) :
     (diagOne (archUnitHom w c) : AdelicGL2 (𝓞 K) K) =
@@ -239,13 +244,13 @@ theorem diagOne_archUnitHom_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
       change ((Matrix.diagonal ![(((archUnitHom v c : (AdeleRing (𝓞 K) K)ˣ)) : AdeleRing (𝓞 K) K), 1] i j).1 v) = _
       rw [archUnitHom_apply]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal, hm, diagGL]
+      · simp [hm, diagGL]
         show Function.update (1 : InfiniteAdeleRing K) v (c : v.Completion) v = _
         rw [Function.update_self]
         exact ((eC hw).symm_apply_apply _).symm
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
     · rw [archComponent_archGLIncl_of_ne K hv]
       ext i j
       rw [archComponent_apply, glArch_apply]
@@ -253,12 +258,12 @@ theorem diagOne_archUnitHom_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
         (1 : Matrix (Fin 2) (Fin 2) _) i j
       rw [archUnitHom_apply]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal]
+      · simp
         show Function.update (1 : InfiniteAdeleRing K) w (c : w.Completion) v = 1
         rw [Function.update_of_ne hv]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]; rfl
+      · simp; rfl
+      · simp; rfl
+      · simp; rfl
   · rw [hfin, glFin_diagOne_of_snd_eq_one K _ hsnd]
 
 theorem centralScalar_iotaW_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsComplex) (t : ℂˣ) :
@@ -273,7 +278,7 @@ theorem centralScalar_iotaW_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
     ext i j
     change (Matrix.scalar (Fin 2) ((iotaW hw t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)) i j = _
     rw [Matrix.scalar_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp
   refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
   · rw [harch]
     refine glInf_ext K fun v => ?_
@@ -283,28 +288,28 @@ theorem centralScalar_iotaW_eq_archComplexGLAt {w : InfinitePlace K} (hw : w.IsC
     · subst hv
       rw [archComponent_archGLIncl_self, glEquivOfRingEquiv_apply_entry]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal, hm, diagGL]
+      · simp [hm, diagGL]
         show Function.update (1 : InfiniteAdeleRing K) v _ v = _
         rw [Function.update_self]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]; rfl
-      · simp [Matrix.diagonal, hm, diagGL]
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]; rfl
+      · simp [hm, diagGL]
         show Function.update (1 : InfiniteAdeleRing K) v _ v = _
         rw [Function.update_self]; rfl
     · rw [archComponent_archGLIncl_of_ne K hv]
       fin_cases i <;> fin_cases j
-      · simp [Matrix.diagonal]
+      · simp
         show Function.update (1 : InfiniteAdeleRing K) w _ v = 1
         rw [Function.update_of_ne hv]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]; rfl
-      · simp [Matrix.diagonal]
+      · simp; rfl
+      · simp; rfl
+      · simp
         show Function.update (1 : InfiniteAdeleRing K) w _ v = 1
         rw [Function.update_of_ne hv]; rfl
   · rw [hfin]
     ext i j
     rw [glFin_apply, hmat, hι, archUnitHom_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 end E40DCFN
 

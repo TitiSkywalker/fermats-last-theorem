@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
 
 section Fold_LocalHaarModulus
@@ -140,8 +146,7 @@ private theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion 
       = (Nat.card (ResidueField (v.adicCompletionIntegers F)) : ℝ≥0∞)
         * μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
-  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   have hTopen : IsOpen (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
       (v.adicCompletionIntegers F : Set (v.adicCompletion F))) :=
     (NumberField.isOpenAdicCompletionIntegers F v).smul₀ hϖ0
@@ -166,8 +171,7 @@ private theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion 
     _ = ∑' k : ResidueField (v.adicCompletionIntegers F),
           μ (((Quotient.out k : v.adicCompletionIntegers F) : v.adicCompletion F) +ᵥ
             (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
-              (v.adicCompletionIntegers F : Set (v.adicCompletion F)))) := by
-        exact tsum_congr fun k => by rw [hbridge k]
+              (v.adicCompletionIntegers F : Set (v.adicCompletion F)))) := tsum_congr fun k => by rw [hbridge k]
     _ = ∑' _ : ResidueField (v.adicCompletionIntegers F),
           μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by

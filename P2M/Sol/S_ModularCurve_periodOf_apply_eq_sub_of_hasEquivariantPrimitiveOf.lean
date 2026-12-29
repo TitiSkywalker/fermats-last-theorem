@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem periodAlongOf_eq_sub (Γ : Subgroup SL(2, ℤ)) (f : CuspForm Γ 2)
   set g : ℝ → ℂ := fun t => F (ModularCurve.segmentPath τ₀ τ₁ t) with hg
   have hgF : ∀ t, g t = (F ∘ ofComplex) (ModularCurve.segmentPoint τ₀ τ₁ t) := by
     intro t
-    simp only [hg, Function.comp]
+    simp only [hg]
     congr 1
     rw [← ModularCurve.coe_segmentPath, ofComplex_apply]
   have hg0 : g 0 = F τ₀ := by

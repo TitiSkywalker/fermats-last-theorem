@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Theorems.Thm_IntermediateField_isUnramifiedOutside_of_forall_ramificationIdx_eq_one
-import Theorems.Thm_IntermediateField_exists_le_isUnramifiedOutside_dvd_finrank
-import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Theorems.Thm_IntermediateField_isUnramifiedOutside_of_forall_ramificationIdx_eq_one
+public import Theorems.Thm_IntermediateField_exists_le_isUnramifiedOutside_dvd_finrank
+public import Theorems.Thm_IntermediateField_isUnramifiedOutside_normalClosure_1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_le_isGalois_ringHom_dvd_finrank_of_ramificationIdx_eq_one
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
@@ -80,11 +85,11 @@ theorem solution
           rwa [Ideal.map_comap_of_surjective θ θ.surjective, Ideal.map_bot] at this }
     have hw₀ : w₀ ∉ NumberField.placesOverPrimes F₀ (↑S : Set Nat.Primes) := by
       rintro ⟨q, hqS, hq⟩
-      exact hw ⟨q, hqS, by simpa [w₀, Ideal.mem_comap, map_natCast] using hq⟩
+      exact hw ⟨q, hqS, by simpa [w₀, map_natCast] using hq⟩
     have h1 := hunr w₀ hw₀
     have hunder : w₀.asIdeal.under (𝓞 ↥L') = w.asIdeal.under (𝓞 ↥L') := by
       ext x
-      simp only [Ideal.under_def, Ideal.mem_comap, w₀]
+      simp only [Ideal.mem_comap, w₀]
       rw [AlgEquiv.commutes]
     rw [hunder] at h1
     change (w.asIdeal.under (𝓞 ↥L')).ramificationIdx' (w.asIdeal.comap θ) = 1 at h1

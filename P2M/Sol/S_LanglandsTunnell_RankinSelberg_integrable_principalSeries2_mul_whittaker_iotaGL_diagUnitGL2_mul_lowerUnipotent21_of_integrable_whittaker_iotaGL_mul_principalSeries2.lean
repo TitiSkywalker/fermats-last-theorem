@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_exists_haar_localGL2_eq_smul_map_lowerUnipotentGL2_mul_diagUnits2_mul_unipotentGL2
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AutomorphicForm_exists_haar_localGL2_eq_smul_map_lowerUnipotentGL2_mul_diagUnits2_mul_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integrable_principalSeries2_mul_whittaker_iotaGL_diagUnitGL2_mul_lowerUnipotent21_of_integrable_whittaker_iotaGL_mul_principalSeries2
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -52,7 +54,7 @@ theorem smul_set_eq_preimage {c : F} (hc : c ≠ 0) (T : Set F) :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [smul_eq_mul, inv_mul_cancel_left₀ hc] using hy
+    simpa [inv_mul_cancel_left₀ hc] using hy
   · intro hx
     exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
 
@@ -106,7 +108,7 @@ theorem torus_lower (x : A) (d a : Aˣ) :
       iotaGL (diagUnitGL2 d) * lowerUnipotent21 ((a : A) * x) * iotaGL (diagUnits2 1 a) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
 
 theorem cell_iota (x y : A) (d a : Aˣ) :
     lowerUnipotent21 x * iotaGL (diagUnits2 d a) * iotaGL (unipotentGL2 y) =
@@ -140,7 +142,7 @@ theorem upperUnipotent2_eq (x : F) : upperUnipotent2 p x = (unipotentGL2 x : G) 
 theorem diagonal2_eq (a d : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : diagonal2 p ![a, d] = (diagUnits2 a d : G) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagonal2, coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp [coe_diagUnits2]
 
 theorem weyl_cell (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (x y : F) (d a : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
     w₀ * (lowerUnipotentGL2 x * diagUnits2 d a * unipotentGL2 y) =

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import P2M.Util
-import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_unitIdelesOutside_sup_range_eq_top
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import P2M.Util
+public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_unitIdelesOutside_sup_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped nonZeroDivisors

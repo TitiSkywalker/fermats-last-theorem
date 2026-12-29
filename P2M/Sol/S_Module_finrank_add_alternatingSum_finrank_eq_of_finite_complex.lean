@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_finrank_add_alternatingSum_finrank_eq_of_finite_complex
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem solution
     obtain ⟨y, rfl⟩ := hx
     rw [LinearMap.mem_ker]
     have h := congrArg (fun f => f y) (hδδ i)
-    simpa using h
+    exact h
   have hd : ∀ i, (Module.finrank k (K i) : ℤ) =
       (Module.finrank k (LinearMap.ker (δ i)) : ℤ) + (Module.finrank k (LinearMap.range (δ i)) : ℤ) := by
     intro i

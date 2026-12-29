@@ -1,5 +1,10 @@
-import Theorems.Thm_AutomorphicForm_exists_isCompact_setOf_mem_centralizer_normString_twistedConj_mem_subset_twistedCentralizer_mul_of_isArtinianRing
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_setOf_mem_centralizer_normString_twistedConj_mem_subset_twistedCentralizer_mul_of_isArtinianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport_of_isArtinianRing
 
 set_option autoImplicit false
@@ -41,9 +46,9 @@ theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.I
     rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
     linear_combination hu
   have hsX : (s : Matrix (Fin 2) (Fin 2) A) * g = g * s := by
-    simpa [hg] using congrArg Units.val hs
+    simpa using congrArg Units.val hs
   have htX : (t : Matrix (Fin 2) (Fin 2) A) * g = g * t := by
-    simpa [hg] using congrArg Units.val ht
+    simpa using congrArg Units.val ht
   obtain ⟨a1, a2, a3⟩ := entries_of_commute g s hsX u hu'
   obtain ⟨b1, b2, b3⟩ := entries_of_commute g t htX u hu'
   set X : Matrix (Fin 2) (Fin 2) A := (s : Matrix (Fin 2) (Fin 2) A)
@@ -77,14 +82,14 @@ theorem sigmaTensor_iterate (k : ℕ) (y : L ⊗[K] A) :
       simp only [Function.iterate_zero, id_eq, pow_zero]
       induction y using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.map_tmul]
+      | tmul a b => simp
       | add x y hx hy => rw [map_add, ← hx, ← hy]
   | succ k ih =>
       rw [Function.iterate_succ_apply', ih]
       induction y using TensorProduct.induction_on with
       | zero => simp
       | tmul a b =>
-          simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul, pow_succ',
+          simp [AutomorphicForm.sigmaTensor, pow_succ',
             AlgEquiv.mul_apply]
       | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
@@ -105,7 +110,7 @@ theorem sigmaGL_iterate_finrank (hσ : σ ^ Module.finrank K L = 1) (x : GL (Fin
   rw [hentry, sigmaTensor_iterate, hσ]
   induction (x i j) using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
+  | tmul a b => simp
   | add x y hx hy => rw [map_add, hx, hy]
 
 theorem sigmaGL_iterate_mul (k : ℕ) (x y : GL (Fin 2) (L ⊗[K] A)) :
@@ -157,7 +162,7 @@ theorem pnorm_zero (y : GL (Fin 2) (L ⊗[K] A)) : pnorm K L A σ 0 y = 1 := by
 
 theorem pnorm_succ (k : ℕ) (y : GL (Fin 2) (L ⊗[K] A)) :
     pnorm K L A σ (k + 1) y = pnorm K L A σ k y * (AutomorphicForm.sigmaGL K L A σ)^[k] y := by
-  simp [pnorm, List.range_succ, List.map_append, List.prod_append]
+  simp [pnorm, List.range_succ, List.prod_append]
 
 theorem normString_eq_pnorm (y : GL (Fin 2) (L ⊗[K] A)) :
     AutomorphicForm.normString K L A σ y = pnorm K L A σ (Module.finrank K L) y := rfl
@@ -306,13 +311,13 @@ private def _root_.P2mTwistedSectionLocal.comp (t d : A) : Matrix (Fin 2) (Fin 2
 p2m_export "P2mTwistedSectionLocal" "comp"
 theorem det_cyc (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     (cyc M a b).det = M 1 0 * a ^ 2 + (M 1 1 - M 0 0) * a * b - M 0 1 * b ^ 2 := by
-  simp [cyc, Matrix.det_fin_two]; ring
+  simp [cyc]; ring
 
 theorem mul_cyc (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     M * cyc M a b = cyc M a b * comp M.trace M.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cyc, comp, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [cyc, comp, Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem cyc_map {B : Type*} [CommRing B] (f : A →+* B) (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     (cyc M a b).map f = cyc (M.map f) (f a) (f b) := by
@@ -333,7 +338,7 @@ theorem exists_det_cyc_notMem (M : Matrix (Fin 2) (Fin 2) A) (m : Ideal A) [m.Is
     have := h (0, 1)
     simp only [det_cyc] at this
     have : -(M 0 1) ∈ m := by simpa using this
-    simpa using m.neg_mem_iff.mp this
+    exact m.neg_mem_iff.mp this
   have h11 : M 1 0 + (M 1 1 - M 0 0) - M 0 1 ∈ m := by
     have := h (1, 1)
     simpa [det_cyc] using this
@@ -506,7 +511,7 @@ theorem exists_isCompact_subset_centralizer_mul [TopologicalSpace A] [IsTopologi
     exact hz
   obtain ⟨x, hxt, n, hn, hnz⟩ : ∃ x ∈ t, ∃ n ∈ interior (N x), n • y₀ = z⁻¹ • y₀ := by
     have := ht hzK
-    simp only [mem_iUnion, mem_image, exists_prop] at this
+    simp only [mem_iUnion, exists_prop] at this
     obtain ⟨x, hxt, n, hn, hnz⟩ := this
     exact ⟨x, hxt, n, hn, hnz⟩
   have hval : n * γ * n⁻¹ = z⁻¹ * γ * z⁻¹⁻¹ := by
@@ -570,7 +575,7 @@ theorem continuous_avg [LocallyCompactSpace G] [SecondCountableTopology G] (hT :
     hψc.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst)
   have hcont : Continuous fun x => ∫ t in s, ψ ((t : G) * x) ∂τ :=
     continuous_parametric_integral_of_continuous (f := fun x (t : T) => ψ ((t : G) * x))
-      (by exact hF) hsc
+      (hF) hsc
   have heq : ∀ x ∈ N, avg T τ ψ x = ∫ t in s, ψ ((t : G) * x) ∂τ := by
     intro x hx
     unfold avg
@@ -615,7 +620,7 @@ theorem exists_continuous_section [LocallyCompactSpace G] [SecondCountableTopolo
     obtain ⟨t₀, ht₀, c, hc, rfl⟩ := Set.mem_mul.mp (hE hx)
     have havg : avg T τ ψ (t₀ * c) = avg T τ ψ c := by
       have := avg_mul (T := T) (τ := τ) ψ ⟨t₀, ht₀⟩ c
-      simpa using this
+      exact this
     have hpos : 0 < avg T τ ψ (t₀ * c) := by
       rw [havg]
       exact avg_pos hT hψc hψs hψ0 (by rw [hψC hc]; simp)

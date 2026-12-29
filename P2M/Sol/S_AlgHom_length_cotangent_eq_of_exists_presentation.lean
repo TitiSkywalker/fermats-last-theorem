@@ -1,24 +1,28 @@
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Finiteness.Ideal
-import Theorems.Thm_MvPowerSeries_annihilator_ker_eq_span_det
-import Theorems.Thm_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.Finiteness.Ideal
+public import Theorems.Thm_MvPowerSeries_annihilator_ker_eq_span_det
+public import Theorems.Thm_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_length_cotangent_eq_of_exists_presentation
 
 universe u v w x
@@ -110,7 +114,7 @@ theorem smul_cotangent_eq (r : R) (m : (RingHom.ker π).Cotangent) : r • m = (
   rw [← IsScalarTower.algebraMap_smul R (π r), ← sub_eq_zero, ← sub_smul, ← map_smul,
     Ideal.toCotangent_eq_zero, sq]
   refine Ideal.mul_mem_mul ?_ x.2
-  simp [RingHom.mem_ker]
+  simp
 
 variable {n : ℕ} (a : Fin n → R) (hI : Ideal.span (Set.range a) = RingHom.ker π)
 
@@ -190,7 +194,7 @@ theorem ker_eq_span (f : Fin n → MvPowerSeries (Fin n) 𝒪)
       RingHom.ker π := by
   have hπ' : ∀ q, π (Ideal.Quotient.mk _ q) = MvPowerSeries.constantCoeff q := fun q => by
     have := RingHom.congr_fun hπ q
-    simpa using this
+    exact this
   have hJI : Ideal.span (Set.range f) ≤
       Ideal.span (Set.range (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) 𝒪)) :=
     Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hfX i)
@@ -231,7 +235,7 @@ theorem core (g : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) 𝒪))
   set T := MvPowerSeries (Fin n) 𝒪 ⧸ Ideal.span (Set.range f)
   have hπ' : ∀ q, π (Ideal.Quotient.mk _ q) = MvPowerSeries.constantCoeff q := fun q => by
     have := RingHom.congr_fun hπ q
-    simpa using this
+    exact this
   refine le_antisymm ?_ ?_
   swap
   ·
@@ -261,8 +265,7 @@ theorem core (g : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) 𝒪))
     have h0 : (∑ j, (Ideal.Quotient.mk (Ideal.span (Set.range f)) (g i j)) • gen π a hI j :
         RingHom.ker π) = 0 := by
       apply Subtype.ext
-      simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, coe_gen, smul_eq_mul, ZeroMemClass.coe_zero,
-        a, ← map_mul, ← map_sum, ← hf i]
+      simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, coe_gen, smul_eq_mul, a, ← map_mul, ← map_sum, ← hf i]
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span ⟨i, rfl⟩)
     have h1 := congrArg (RingHom.ker π).toCotangent h0
     rw [map_zero, map_sum] at h1
@@ -313,7 +316,7 @@ theorem core (g : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) 𝒪))
     rw [hlen]
     refine Module.length_le_of_surjective
       (Submodule.mapQ (Ideal.span {δ}) (Ideal.span {∏ i, c i}) LinearMap.id ?_) ?_
-    · simpa [Ideal.span_le] using hδmem
+    · simpa using hδmem
     · intro y; obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ y
       exact ⟨Submodule.Quotient.mk y, rfl⟩
   ·

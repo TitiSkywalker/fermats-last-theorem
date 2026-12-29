@@ -1,27 +1,29 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_CohCarrier_CharInvolution
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_exists_complexPlaceDictionaryOf
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_pt_eq_of_mem
-import Theorems.Thm_ModularCurve_addSubgroupClosure_range_periodAlongOf_eq_top
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_abelJacobi_mem_periodLatticeOf_gammaH_of_isPrincipal
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_isPrincipal_of_abelJacobi_mem_periodLatticeOf_gammaH
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_mapDomain_eq_heckeDivHBar_abelJacobi_sub_mem_periodLatticeOf
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_ofAlgAut_smul_pt_eq_pt_inv_smul_of_qExpansion_slash
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_arithmeticGalois_complexConjAlgEquiv_smul_pt
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_CohCarrier_CharInvolution
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_exists_complexPlaceDictionaryOf
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_pt_eq_of_mem
+public import Theorems.Thm_ModularCurve_addSubgroupClosure_range_periodAlongOf_eq_top
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_abelJacobi_mem_periodLatticeOf_gammaH_of_isPrincipal
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_isPrincipal_of_abelJacobi_mem_periodLatticeOf_gammaH
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_mapDomain_eq_heckeDivHBar_abelJacobi_sub_mem_periodLatticeOf
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_ofAlgAut_smul_pt_eq_pt_inv_smul_of_qExpansion_slash
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_arithmeticGalois_complexConjAlgEquiv_smul_pt
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
+public import Theorems.Thm_ModularCurve_periodAlongOf_eq_neg_conj_periodAlongOf_J_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_bijective_heckeEquivariant_addMonoidHom_pic0_complex_xH_quotient_periodLatticeOf_slash
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par
@@ -69,7 +71,7 @@ theorem periodAlongOf_eq_sub (f : CuspForm Γ 2)
   set g : ℝ → ℂ := fun t => F (ModularCurve.segmentPath τ₀ τ₁ t) with hg
   have hgF : ∀ t, g t = (F ∘ ofComplex) (ModularCurve.segmentPoint τ₀ τ₁ t) := by
     intro t
-    simp only [hg, Function.comp]
+    simp only [Function.comp]
     congr 1
     rw [← ModularCurve.coe_segmentPath, ofComplex_apply]
   have hg0 : g 0 = F τ₀ := by
@@ -199,7 +201,7 @@ def aj : (ℍ →₀ ℤ) →+ Module.Dual ℂ (CuspForm Γ 2) :=
 
 theorem aj_apply (c : ℍ →₀ ℤ) :
     aj Γ c = c.sum fun τ n => n • ModularCurve.periodAlongOf Γ I τ := by
-  simp only [aj, Finsupp.liftAddHom_apply]
+  simp only [aj]
   rfl
 
 @[scoped simp]
@@ -328,7 +330,7 @@ theorem exists_decomp (D : ModularCurve.ComplexPlaceDictionaryOf Γ (xHFunctionF
   refine ⟨x, Finsupp.mapDomain lift E', hx0, fun v => ?_⟩
   have hcomp : Finsupp.mapDomain D.pt (Finsupp.mapDomain lift E') = E' := by
     rw [← Finsupp.mapDomain_comp]
-    rw [Finsupp.mapDomain_congr (g := id) (fun v hv => by simp [Function.comp, hlift v hv]),
+    rw [Finsupp.mapDomain_congr (g := id) (fun v hv => by simp [hlift v hv]),
       Finsupp.mapDomain_id]
   rw [hcomp, hE']
   simp [hDx v]

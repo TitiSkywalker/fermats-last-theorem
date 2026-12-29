@@ -1,41 +1,36 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
-import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Finset.Max
-import Mathlib.Algebra.Order.Floor.Defs
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Data.Fin.Rev
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
+public import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Data.Fin.Rev
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_exponents_whittaker3_diag_expansion_of_casimir_relations
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply
@@ -276,7 +271,7 @@ private theorem expansion_on_piece {G : Type} [TopologicalSpace G]
     · funext i
       refine Finset.sum_congr rfl fun j _ => ?_
       congr 1
-      simp [M, Matrix.sum_apply, Matrix.smul_apply]
+      simp [M, Matrix.sum_apply]
     · refine Finset.sum_congr rfl fun k _ => ?_
       simp only [A', ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, Finset.smul_sum, smul_smul]
   have hbound' : ∀ p : Pset, ∀ y ∈ Set.Ioc (0 : ℝ) 1,
@@ -317,7 +312,7 @@ private theorem sum_reindex_family {n J D : ℕ} (e : Fin n → ℂ) (he : Funct
       ((Real.log y : ℝ) : ℂ) ^ j) J]
     rw [← Finset.sum_filter_add_sum_filter_not (Finset.range J) (fun j => j < D)]
     have h1 : (Finset.range J).filter (fun j => j < D) = Finset.range D := by
-      ext j; simp [Finset.mem_filter, Finset.mem_range]; omega
+      ext j; simp [Finset.mem_range]; omega
     have h2 : ∑ j ∈ (Finset.range J).filter (fun j => ¬ j < D),
         (if j < D then v μ j else 0) * (y : ℂ) ^ μ * ((Real.log y : ℝ) : ℂ) ^ j = 0 := by
       refine Finset.sum_eq_zero fun j hj => ?_
@@ -444,7 +439,7 @@ private theorem rpow_mul_abs_log_pow_le (δ : ℝ) (hδ : 0 < δ) (j : ℕ) (y :
         ring
     _ ≤ 1 * (1 / ε) ^ j := by
         gcongr
-        · exact (Real.rpow_le_one hy0.le hy1 (by rw [hε]; field_simp; nlinarith [hδ])).trans le_rfl
+        · exact (Real.rpow_le_one hy0.le hy1 (by rw [hε]; field_simp; linarith [hδ])).trans le_rfl
     _ = ((j + 1) / δ) ^ j := by rw [one_mul, hε, one_div_div]
 
 private theorem mul_abs_log_pow_le (j : ℕ) (y : ℝ) (hy : y ∈ Set.Ioc (0 : ℝ) 1) :
@@ -1260,7 +1255,7 @@ private theorem continuous_upperUnipotent3_of_entries :
       (upperUnipotent3 p.1 p.2.1 p.2.2 : AdelicGL 3 (𝓞 ℚ) ℚ) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    simp only [Function.comp_def, upperUnipotent3_coe]
+    simp only [Function.comp_def]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     show Continuous fun p : AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ =>
@@ -1406,7 +1401,7 @@ private theorem contDiffOn_inv_entry (k l : Fin 3) :
 private theorem continuous_archRealMat3 : Continuous WhittakerBlock.archRealMat3 := by
   refine continuous_matrix fun i j => ?_
   unfold WhittakerBlock.archRealMat3
-  simp only [AutomorphicForm.archMatrixInclN, Matrix.of_apply]
+  simp only [AutomorphicForm.archMatrixInclN]
   exact (AutomorphicForm.StandardKernel.continuous_ofReal.comp
     ((continuous_apply j).comp (continuous_apply i))).prodMk continuous_const
 
@@ -1433,7 +1428,7 @@ private theorem continuousOn_archRealLift3_detSet :
         ((WhittakerBlock.archRealLift3 e.1 : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) =
           WhittakerBlock.archRealMat3 e.1 :=
       fun e => coe_archRealLift3_of_det_ne_zero e.2
-    simp only [Set.restrict, Set.domRestrict_apply, Function.comp_def, h]
+    simp only [Set.domRestrict_apply, Function.comp_def, h]
     exact continuous_archRealMat3.comp continuous_subtype_val
   · have h : ∀ e : {e : Fin 3 → Fin 3 → ℝ | (Matrix.of e).det ≠ 0},
         (((WhittakerBlock.archRealLift3 e.1)⁻¹ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) =
@@ -1441,7 +1436,7 @@ private theorem continuousOn_archRealLift3_detSet :
       intro e
       rw [archRealLift3_inv_of_det_ne_zero e.2]
       exact coe_archRealLift3_of_det_ne_zero (det_of_inv_ne_zero e.2)
-    simp only [Set.restrict, Set.domRestrict_apply, h]
+    simp only [Set.domRestrict_apply, h]
     refine continuous_archRealMat3.comp ?_
     refine continuous_pi fun k => continuous_pi fun l => ?_
     exact (contDiffOn_inv_entry k l).continuousOn.comp_continuous continuous_subtype_val fun e => e.2
@@ -1508,10 +1503,10 @@ private theorem continuousOn_whittaker3_diag_mul {f : AdelicGL 3 (𝓞 ℚ) ℚ 
       ext i j
       simp [Matrix.diagonal_apply]
     rw [hdiag, Matrix.det_diagonal]
-    simp only [Fin.prod_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
+    simp only [Fin.prod_univ_three, Matrix.cons_val_one, Matrix.cons_val_two]
     have h12 : w.1 * w.2.1 * w.2.1 * 1 ≠ 0 :=
       mul_ne_zero (mul_ne_zero (mul_ne_zero h1.ne' h2.ne') h2.ne') one_ne_zero
-    simpa using h12
+    exact h12
   have hlift : ContinuousOn (fun w : ℝ × ℝ × AdelicGL 3 (𝓞 ℚ) ℚ =>
       WhittakerBlock.archRealLift3 (fun i j => if i = j then ![w.1 * w.2.1, w.2.1, 1] i else 0))
       (Set.Ioi 0 ×ˢ Set.Ioi 0 ×ˢ Set.univ) :=
@@ -1562,7 +1557,7 @@ private theorem archRealLift3_diag_mul_unipotent (y₁ y₂ x y z : ℝ) (hy₁ 
     have h1 : (Matrix.of fun i j : Fin 3 => if i = j then ![y₁ * y₂, y₂, 1] i else (0 : ℝ)) =
         Matrix.diagonal ![y₁ * y₂, y₂, 1] := rfl
     rw [h1, Matrix.det_diagonal, Fin.prod_univ_three]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+    simp only [Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two,
       Matrix.tail_cons]
     positivity
   have hN : ∀ a b c : ℝ,
@@ -1612,11 +1607,11 @@ private theorem exists_archRealLift3_scalar_eq_centralScalarGL (c : ℝ) (hc : c
   show archMatrixInclN (Fin 3) ℚ _ = Matrix.scalar (Fin 3) s
   ext i j
   simp only [archMatrixInclN, Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
-    Matrix.scalar_apply, Matrix.diagonal_apply, hs]
+    Matrix.scalar_apply, hs]
   by_cases hij : i = j
   · subst hij
-    simp [Matrix.one_apply_eq, archOfRealHom_apply]
-  · simp [hij, Matrix.one_apply_ne hij, map_zero, adele_zero_eq]
+    simp [archOfRealHom_apply]
+  · simp [hij, map_zero, adele_zero_eq]
 
 private theorem archRealLift3_realMat (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     WhittakerBlock.archRealLift3 (fun i j => StandardKernel.realMat h i j) = archInclN (Fin 3) ℚ h := by
@@ -1628,7 +1623,7 @@ private theorem archRealLift3_realMat (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
   show archMatrixInclN (Fin 3) ℚ _ = archMatrixInclN (Fin 3) ℚ (h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ))
   congr 1
   ext i j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, archOfRealHom_apply,
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, archOfRealHom_apply,
     StandardKernel.realMat_eq]
   exact StandardKernel.ofReal_realCoord _
 
@@ -1669,7 +1664,7 @@ private theorem isCompact_orthMat :
   have h2 : e i j * e i j ≤ ∑ k, (Matrix.of e).transpose j k * Matrix.of e k j := by
     refine Finset.single_le_sum (f := fun k => (Matrix.of e).transpose j k * Matrix.of e k j)
       (fun k _ => ?_) (Finset.mem_univ i)
-    simp only [Matrix.transpose_apply, Matrix.of_apply]
+    simp only [Matrix.of_apply]
     exact mul_self_nonneg _
   simp only [Matrix.transpose_apply, Matrix.of_apply] at h2
   rw [h1] at h2
@@ -2156,15 +2151,15 @@ private theorem exists_unipotent_mul_diagonal_mul_orthogonal_of_det_ne_zero
       conv_lhs => rw [← hexp]
       simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     rw [Matrix.mul_apply, hU, hK]
-    simpa only [WithLp.ofLp_toLp] using hl
+    simpa only using hl
 
   have hKK : K * Kᵀ = 1 := by
     ext j j'
     have h := (orthonormal_iff_ite.mp b'.orthonormal) j j'
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, hK]
+    simp only [Matrix.transpose_apply, Matrix.one_apply, hK]
     rw [← h]
     show ∑ x, (b' j).ofLp x * (b' j').ofLp x = (b' j').ofLp ⬝ᵥ star (b' j).ofLp
-    simp only [dotProduct, star_trivial]
+    simp only [star_trivial]
     exact Finset.sum_congr rfl fun l _ => mul_comm _ _
   have hKtK : Kᵀ * K = 1 := mul_eq_one_comm.mp hKK
 
@@ -2324,8 +2319,7 @@ private theorem diag_mul_eq_of_iwasawa (g : AdelicGL 3 (𝓞 ℚ) ℚ) (Nm T Km 
     have h1 : (Matrix.of fun i j : Fin 3 => if i = j then ![T 0 0, T 1 1, T 2 2] i else (0 : ℝ)) =
         Matrix.diagonal ![T 0 0, T 1 1, T 2 2] := rfl
     rw [h1, Matrix.det_diagonal, Fin.prod_univ_three]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
-      Matrix.tail_cons]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons]
     positivity
   have hdetK : (Matrix.of fun i j => Km i j).det ≠ 0 := by
     intro h0
@@ -2346,7 +2340,7 @@ private theorem diag_mul_eq_of_iwasawa (g : AdelicGL 3 (𝓞 ℚ) ℚ) (Nm T Km 
     have h1 : (Matrix.of fun i j : Fin 3 => if i = j then ![d₁, d₂, 1] i else (0 : ℝ)) =
         Matrix.diagonal ![d₁, d₂, 1] := rfl
     rw [h1, Matrix.det_diagonal, Fin.prod_univ_three]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+    simp only [Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two,
       Matrix.tail_cons]
     positivity
   have hdetS : (Matrix.of fun i j : Fin 3 => if i = j then T 2 2 else (0 : ℝ)).det ≠ 0 := by
@@ -2785,7 +2779,7 @@ private theorem passage
     ring
   have ha're : a'.re = 0 := by
     rw [ha', Complex.div_ofReal_re, ha]
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_im]
 
   obtain ⟨v, hvB, hv⟩ := transfer_expansion e he ρ δ hδ hre hcl hgapF lam₀ hlam₀pos hlam₀le1 aB Kd hKd2
     Bc' C₁' Ω' W₀ hBc'0 hC₁'0 hΩ'0 hW₀0 G
@@ -3167,7 +3161,7 @@ private theorem passage'
     ring
   have ha're : a'.re = 0 := by
     rw [ha', Complex.div_ofReal_re, ha]
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_im]
 
   obtain ⟨v, hvB, hv⟩ := transfer_expansion e he ρ δ hδ hre hcl hgapF lam₀ hlam₀pos hlam₀le1 aB Kd hKd2
     Bc' C₁' Ω' W₀ hBc'0 hC₁'0 hΩ'0 hW₀0 G
@@ -3254,7 +3248,7 @@ private theorem expansion_first_variable
     have hmap : Continuous fun p : P => ((y₁, p.1.1, p.1.2) : ℝ × ℝ × AdelicGL 3 (𝓞 ℚ) ℚ) :=
       continuous_const.prodMk (continuous_subtype_val.fst.prodMk continuous_subtype_val.snd)
     have := hc.comp_continuous hmap (fun p => ⟨hy₁.1, p.2, Set.mem_univ _⟩)
-    simpa [hF, mul_one, Function.comp_def] using this
+    simpa [mul_one, Function.comp_def] using this
 
   have hloc : ∀ p₀ : P, ∃ C B : ℝ, ∀ᶠ p in nhds p₀, ∃ v : Fin n → Fin J → ℂ, (∀ i j, ‖v i j‖ ≤ B) ∧
       ∀ y₁ ∈ Set.Ioc (0 : ℝ) 1,
@@ -3332,7 +3326,7 @@ private theorem expansion_first_variable
       rw [Subtype.isCompact_iff]
       convert (isCompact_Icc (a := b⁻¹) (b := b)).prod hK using 1
       ext q
-      simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_prod, Subtype.exists, Prod.exists]
+      simp only [Set.mem_image, Set.mem_prod, Subtype.exists, Prod.exists]
       constructor
       · rintro ⟨y, g, hy, ⟨hI, hg⟩, rfl⟩
         exact ⟨hI, hg⟩
@@ -3411,7 +3405,7 @@ private theorem expansion_second_variable
     have hmap : Continuous fun p : P => ((p.1.1, y₂, p.1.2) : ℝ × ℝ × AdelicGL 3 (𝓞 ℚ) ℚ) :=
       continuous_subtype_val.fst.prodMk (continuous_const.prodMk continuous_subtype_val.snd)
     have := hc.comp_continuous hmap (fun p => ⟨p.2, hy₂.1, Set.mem_univ _⟩)
-    simpa [hF, mul_one, Function.comp_def] using this
+    simpa [mul_one, Function.comp_def] using this
 
   have hloc : ∀ p₀ : P, ∃ C B : ℝ, ∀ᶠ p in nhds p₀, ∃ v : Fin n → Fin J → ℂ, (∀ i j, ‖v i j‖ ≤ B) ∧
       ∀ y₂ ∈ Set.Ioc (0 : ℝ) 1,
@@ -3489,7 +3483,7 @@ private theorem expansion_second_variable
       rw [Subtype.isCompact_iff]
       convert (isCompact_Icc (a := b⁻¹) (b := b)).prod hK using 1
       ext q
-      simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_prod, Subtype.exists, Prod.exists]
+      simp only [Set.mem_image, Set.mem_setOf_eq, Subtype.exists, Prod.exists]
       constructor
       · rintro ⟨y, g, hy, ⟨hI, hg⟩, rfl⟩
         exact ⟨hI, hg⟩

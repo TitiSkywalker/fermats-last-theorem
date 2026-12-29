@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
-import Theorems.Thm_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularGroup_exists_mulEquiv_freeProduct_quotient_center
+public import Theorems.Thm_Monoid_CoprodI_exists_addMonoidHom_conj_pow_minimalPeriod_eq_of_finsum_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
 
 set_option autoImplicit false
@@ -23,11 +28,11 @@ omit [AddCommGroup A] in
 
 omit [AddCommGroup A] in
 theorem tr_one (F : Ω → A) : tr (1 : G) F = F := by
-  funext x; simp [tr]
+  funext x; simp
 
 omit [AddCommGroup A] in
 theorem tr_mul (g h : G) (F : Ω → A) : tr (g * h) F = tr g (tr h F) := by
-  funext x; simp [tr, mul_smul, mul_inv_rev]
+  funext x; simp [tr, mul_smul]
 
 theorem tr_add (g : G) (F F' : Ω → A) : tr g (F + F') = tr g F + tr g F' := rfl
 
@@ -298,7 +303,7 @@ theorem totalHom_right (F : ι → Ω → A) (g : Monoid.CoprodI M) : (totalHom 
     apply Monoid.CoprodI.ext_hom
     intro i
     ext m
-    simp [totalHom, genHom, SemidirectProduct.rightHom]
+    simp [totalHom, genHom]
   exact DFunLike.congr_fun h g
 
 def liftCrossed (F : ι → Ω → A) : Monoid.CoprodI M → Ω → A :=
@@ -306,7 +311,7 @@ def liftCrossed (F : ι → Ω → A) : Monoid.CoprodI M → Ω → A :=
 
 theorem isCrossed_liftCrossed (F : ι → Ω → A) : IsCrossed (liftCrossed (M := M) F) := by
   intro g h
-  simp only [liftCrossed, map_mul, SemidirectProduct.mul_left, totalHom_right, trHom_apply]
+  simp only [liftCrossed, map_mul, SemidirectProduct.mul_left, totalHom_right]
   rfl
 
 theorem liftCrossed_of (F : ι → Ω → A) (i : ι) (m : M i) :
@@ -543,7 +548,7 @@ theorem neg_one_mem_center : (-1 : SL(2, ℤ)) ∈ Subgroup.center SL(2, ℤ) :=
 theorem eq_one_or_eq_neg_one_of_mem_center {z : SL(2, ℤ)} (hz : z ∈ Subgroup.center SL(2, ℤ)) :
     z = 1 ∨ z = -1 := by
   obtain ⟨r, hr, hrz⟩ := Matrix.SpecialLinearGroup.mem_center_iff.mp hz
-  have hr2 : r ^ 2 = 1 := by simpa using hr
+  have hr2 : r ^ 2 = 1 := hr
   rcases sq_eq_one_iff.mp hr2 with rfl | rfl
   · left
     apply Subtype.ext

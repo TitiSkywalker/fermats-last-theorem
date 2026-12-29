@@ -1,5 +1,10 @@
-import Theorems.Thm_ModularCurve_PhiGen_evalAtJ_injective
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_PhiGen_evalAtJ_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_evalAtJGen_injective
 
 open ModularCurve IntermediateField

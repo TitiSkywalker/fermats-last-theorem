@@ -1,13 +1,19 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Push
-import Definitions.Def_FLTPrelim_FreyPackage
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_freyCurve_rational_p_torsion_eq_zero
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -186,7 +192,7 @@ lemma I_one_mul_add_one {q : ℚ} (hq : I 0 q) : I 1 (q * (q + 1)) := by
       have : q + 1 = (q - 1) + 2 := by ring
       rw [this]; exact I_add (I_one_sub_one_of_unit hu) I_two
     have := I_mul (Or.inr h : I 0 q) h1
-    simpa using this
+    exact this
   · have hq1 : I 1 q := Or.inr (by omega)
     have h1 : I 0 (q + 1) := I_add (Or.inr h) (by exact_mod_cast I_int 1)
     have := I_mul hq1 h1
@@ -204,7 +210,7 @@ lemma E_of_v {q : ℚ} (hq : q ≠ 0) : E (v q) q := ⟨hq, rfl⟩
 lemma E_three : E 0 (3 : ℚ) := by
   refine ⟨by norm_num, ?_⟩
   rw [show (3 : ℚ) = ((3 : ℕ) : ℚ) by norm_num, padicValRat.of_nat]
-  simp [padicValNat.eq_zero_of_not_dvd (show ¬ 2 ∣ 3 by omega)]
+  simp
 
 lemma E_two : E 1 (2 : ℚ) := ⟨by norm_num, v_two⟩
 
@@ -227,7 +233,7 @@ lemma frey_a₄ : (P.freyCurve⁄ℚ).a₄ = -((P.a : ℚ) ^ P.p) * (P.b : ℚ) 
   simp [FreyPackage.freyCurve]
 
 lemma frey_negY (x y : ℚ) : (P.freyCurve⁄ℚ).negY x y = -y - x := by
-  simp [negY, FreyPackage.freyCurve]
+  simp [FreyPackage.freyCurve]
 
 lemma frey_eqn {x y : ℚ} (h : (P.freyCurve⁄ℚ).Nonsingular x y) :
     y ^ 2 + x * y = x ^ 3 + (P.freyCurve⁄ℚ).a₂ * x ^ 2 + (P.freyCurve⁄ℚ).a₄ * x := by
@@ -266,7 +272,7 @@ lemma E_pow {n : ℤ} {q : ℚ} (hq : E n q) (k : ℕ) : E (k * n) (q ^ k) :=
   ⟨pow_ne_zero _ hq.1, by rw [padicValRat.pow _, hq.2]⟩
 
 lemma frey_EA : E 0 ((P.a : ℚ) ^ P.p) := by
-  have := E_pow (frey_Ea P) P.p; simpa using this
+  have := E_pow (frey_Ea P) P.p; exact this
 
 lemma frey_EB : E ((P.p : ℤ) * (padicValInt 2 P.b : ℤ)) ((P.b : ℚ) ^ P.p) :=
   E_pow (frey_Eb P) P.p
@@ -345,11 +351,11 @@ lemma frey_I_y {x y : ℚ} (h : (P.freyCurve⁄ℚ).Nonsingular x y) (hx : I 0 x
 
   have hR : I 0 (x ^ 3 + (P.freyCurve⁄ℚ).a₂ * x ^ 2 + (P.freyCurve⁄ℚ).a₄ * x) := by
     have h3 : I 0 (x ^ 3) := by
-      have := I_mul hx (I_pow_two hx); rw [← pow_succ'] at this; simpa using this
+      have := I_mul hx (I_pow_two hx); rw [← pow_succ'] at this; exact this
     have h2 : I 0 ((P.freyCurve⁄ℚ).a₂ * x ^ 2) := by
-      have := I_mul (frey_I_a₂ P) (I_pow_two hx); simpa using this
+      have := I_mul (frey_I_a₂ P) (I_pow_two hx); exact this
     have h1 : I 0 ((P.freyCurve⁄ℚ).a₄ * x) := by
-      have := I_mul (I_of_le (frey_I_a₄ P) (by norm_num : (0:ℤ) ≤ 1)) hx; simpa using this
+      have := I_mul (I_of_le (frey_I_a₄ P) (by norm_num : (0:ℤ) ≤ 1)) hx; exact this
     exact I_add (I_add h3 h2) h1
 
   have hEy : E (v y) y := E_of_v hy0
@@ -365,7 +371,7 @@ lemma frey_neg_val {x y : ℚ} (h : (P.freyCurve⁄ℚ).Nonsingular x y) {e : �
   have heq := frey_eqn P h
 
   have hR : E (3 * e) (x ^ 3 + (P.freyCurve⁄ℚ).a₂ * x ^ 2 + (P.freyCurve⁄ℚ).a₄ * x) := by
-    have h3 : E (3 * e) (x ^ 3) := by have := E_pow hx 3; simpa using this
+    have h3 : E (3 * e) (x ^ 3) := by have := E_pow hx 3; exact this
     have h2 : I (0 + (e + e)) ((P.freyCurve⁄ℚ).a₂ * x ^ 2) := I_mul (frey_I_a₂ P) (I_pow_two hx.I)
     have h1 : I (1 + e) ((P.freyCurve⁄ℚ).a₄ * x) := I_mul (frey_I_a₄ P) hx.I
     exact E_add_I (E_add_I h3 h2 (by omega)) h1 (by omega)
@@ -553,7 +559,7 @@ theorem frey_deep_of_order (Q : (P.freyCurve⁄ℚ).Point) (hQ : addOrderOf Q = 
       · have hfac : y ^ 2 + x * y = y * (y + x) := by ring
         rw [hfac]
         have := I_mul hyu.I (I_one_add_of_units hyu hEx)
-        simpa using this
+        exact this
       · have hy1 : I 1 y := by
           by_cases hy0 : y = 0
           · exact Or.inl hy0
@@ -565,7 +571,7 @@ theorem frey_deep_of_order (Q : (P.freyCurve⁄ℚ).Point) (hQ : addOrderOf Q = 
         have h2 : I (0 + 1) (x * y) := I_mul hEx.I hy1
         exact I_add (I_of_le h1 (by norm_num)) (I_of_le h2 (by norm_num))
     have hR : E 0 (x ^ 3 + (P.freyCurve⁄ℚ).a₂ * x ^ 2 + (P.freyCurve⁄ℚ).a₄ * x) := by
-      have h3 : E 0 (x ^ 3) := by have := E_pow hEx 3; simpa using this
+      have h3 : E 0 (x ^ 3) := by have := E_pow hEx 3; exact this
       have h2 : I (1 + (0 + 0)) ((P.freyCurve⁄ℚ).a₂ * x ^ 2) := I_mul hA2 (I_pow_two hEx.I)
       have h1 : I (1 + 0) ((P.freyCurve⁄ℚ).a₄ * x) := I_mul (frey_I_a₄ P) hEx.I
       exact E_add_I (E_add_I h3 h2 (by norm_num)) h1 (by norm_num)
@@ -579,8 +585,8 @@ theorem frey_deep_of_order (Q : (P.freyCurve⁄ℚ).Point) (hQ : addOrderOf Q = 
       · by_contra hv; exact hA2 (Or.inr (by omega))
 
     have hD : y - (P.freyCurve⁄ℚ).negY x y = x + 2 * y := by rw [frey_negY]; ring
-    have h2y : I 1 (2 * y) := by have := I_mul I_two hIy; simpa using this
-    have h2x : I 1 (2 * x) := by have := I_mul I_two hEx.I; simpa using this
+    have h2y : I 1 (2 * y) := by have := I_mul I_two hIy; exact this
+    have h2x : I 1 (2 * x) := by have := I_mul I_two hEx.I; exact this
     have hED : E 0 (x + 2 * y) := E_add_I hEx h2y (by norm_num)
     have hy : y ≠ (P.freyCurve⁄ℚ).negY x y := by
       intro hyy; apply hED.1; rw [← hD]; exact sub_eq_zero.mpr hyy
@@ -598,7 +604,7 @@ theorem frey_deep_of_order (Q : (P.freyCurve⁄ℚ).Point) (hQ : addOrderOf Q = 
       rw [slope_of_Y_ne rfl hy, hD]
     set ℓ := (P.freyCurve⁄ℚ).slope x x y y with hℓ
     have hIℓ : I 0 ℓ := by
-      rw [hslope]; have := I_div_E hN hED; simpa using this
+      rw [hslope]; have := I_div_E hN hED; exact this
 
     have hns₂ : (P.freyCurve⁄ℚ).Nonsingular ((P.freyCurve⁄ℚ).addX x x ℓ)
         ((P.freyCurve⁄ℚ).addY x x y ℓ) := nonsingular_add h h fun hxy => hy hxy.right
@@ -631,10 +637,10 @@ theorem frey_deep_of_order (Q : (P.freyCurve⁄ℚ).Point) (hQ : addOrderOf Q = 
 
     have hdy : E 0 (y₂ - y) := by
       have hrw : y₂ - y = -x₂ + (-(ℓ * (x₂ - x)) - 2 * y) := by
-        rw [hy₂, hx₂]; simp only [addY, negAddY, negY, addX, frey_a₁, frey_a₃]; ring
+        rw [hy₂, hx₂]; simp only [addY, negAddY, negY, frey_a₁, frey_a₃]; ring
       rw [hrw]
       have hℓd : I 1 (ℓ * (x₂ - x)) := by
-        have := I_mul hIℓ (I_one_sub_of_units hEx₂ hEx); simpa using this
+        have := I_mul hIℓ (I_one_sub_of_units hEx₂ hEx); exact this
       exact E_add_I (E_neg hEx₂) (I_sub (I_neg hℓd) h2y) (by norm_num)
     have hdx : E (v (x₂ - x)) (x₂ - x) := E_of_v (sub_ne_zero.mpr hxx₂)
     have hdx1 : 1 ≤ v (x₂ - x) := by
@@ -742,7 +748,7 @@ lemma frey_no_unit_point_split (hA2 : I 1 (P.freyCurve⁄ℚ).a₂) {x y : ℚ}
     · have hfac : y ^ 2 + x * y = y * (y + x) := by ring
       rw [hfac]
       have := I_mul hyu.I (I_one_add_of_units hyu hEx)
-      simpa using this
+      exact this
     · have hy1 : I 1 y := by
         by_cases hy0 : y = 0
         · exact Or.inl hy0
@@ -754,7 +760,7 @@ lemma frey_no_unit_point_split (hA2 : I 1 (P.freyCurve⁄ℚ).a₂) {x y : ℚ}
       have hxy : I (0 + 1) (x * y) := I_mul hEx.I hy1
       exact I_add (I_of_le hy2 (by norm_num)) (I_of_le hxy (by norm_num))
   have hR : E 0 (x ^ 3 + (P.freyCurve⁄ℚ).a₂ * x ^ 2 + (P.freyCurve⁄ℚ).a₄ * x) := by
-    have h3 : E 0 (x ^ 3) := by have := E_pow hEx 3; simpa using this
+    have h3 : E 0 (x ^ 3) := by have := E_pow hEx 3; exact this
     have h2 : I (1 + (0 + 0)) ((P.freyCurve⁄ℚ).a₂ * x ^ 2) := I_mul hA2 (I_pow_two hEx.I)
     have h1 : I (1 + 0) ((P.freyCurve⁄ℚ).a₄ * x) := I_mul (frey_I_a₄ P) hEx.I
     exact E_add_I (E_add_I h3 h2 (by norm_num)) h1 (by norm_num)
@@ -767,8 +773,8 @@ lemma frey_unit_double_nonsplit (hEA2 : E 0 (P.freyCurve⁄ℚ).a₂) {x y : ℚ
     E 0 ((P.freyCurve⁄ℚ).addX x x ((P.freyCurve⁄ℚ).slope x x y y)) := by
   have hIy : I 0 y := frey_I_y h hEx.I
   have hD : y - (P.freyCurve⁄ℚ).negY x y = x + 2 * y := by rw [frey_negY]; ring
-  have h2y : I 1 (2 * y) := by have := I_mul I_two hIy; simpa using this
-  have h2x : I 1 (2 * x) := by have := I_mul I_two hEx.I; simpa using this
+  have h2y : I 1 (2 * y) := by have := I_mul I_two hIy; exact this
+  have h2x : I 1 (2 * x) := by have := I_mul I_two hEx.I; exact this
   have hED : E 0 (x + 2 * y) := E_add_I hEx h2y (by norm_num)
   have hy : y ≠ (P.freyCurve⁄ℚ).negY x y := by
     intro hyy; apply hED.1; rw [← hD]; exact sub_eq_zero.mpr hyy
@@ -786,7 +792,7 @@ lemma frey_unit_double_nonsplit (hEA2 : E 0 (P.freyCurve⁄ℚ).a₂) {x y : ℚ
         (P.freyCurve⁄ℚ).a₁ * y) / (x + 2 * y) := by
     rw [slope_of_Y_ne rfl hy, hD]
   have hIℓ : I 0 ((P.freyCurve⁄ℚ).slope x x y y) := by
-    rw [hslope]; have := I_div_E hN hED; simpa using this
+    rw [hslope]; have := I_div_E hN hED; exact this
   have hrw : (P.freyCurve⁄ℚ).addX x x ((P.freyCurve⁄ℚ).slope x x y y) =
       -(P.freyCurve⁄ℚ).a₂ + ((P.freyCurve⁄ℚ).slope x x y y *
         ((P.freyCurve⁄ℚ).slope x x y y + 1) - 2 * x) := by
@@ -917,7 +923,7 @@ theorem frey_E_D (Q : (P.freyCurve⁄ℚ).Point) (hQ : addOrderOf Q = P.p) {x y 
     E_mul hunit (E_pow_two hEx)
   have h3 : I (2 + (e + (e + e))) (4 * x ^ 3) := by
     have := I_mul E_four.I (I_mul hEx.I (I_pow_two hEx.I))
-    rw [← pow_succ'] at this; simpa using this
+    rw [← pow_succ'] at this; exact this
   have h1 : I (2 + gam P + e) (4 * (P.freyCurve⁄ℚ).a₄ * x) :=
     I_mul (I_mul E_four.I (frey_E_a₄' P).I) hEx.I
   have hE2 : E (e + e) ((x + 2 * y) ^ 2) := by

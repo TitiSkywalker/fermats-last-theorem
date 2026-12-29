@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueFibre
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueFibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option maxHeartbeats 200000
 
@@ -82,7 +88,7 @@ theorem q_ξY (n : N) (j : Fin 2) (hU : ξ j ∈ C.U n) : C.q n (C.ξY ξ hξ n 
   rw [ξY, ← Scheme.Hom.comp_apply, C.j_q]
   exact Subtype.ext (by
     have h2 := congrArg (fun φ => φ.base ⟨ξ j, hU, hξ j⟩) (X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n))
-    simpa using h2)
+    exact h2)
 
 theorem edgePt'_mem_support_compG_inl (n : N) (j : Fin 2) (d₀ : Fin (C.thick n))
     (hU : ξ j ∈ C.U n) (hxcl : C.xU n ∈ closure ({⟨ξ j, hU⟩} : Set ↥(C.U n)))
@@ -222,7 +228,7 @@ theorem support_subset_preimage_vertex (L : (C.Res n).IdealSheafData)
   have h : ((C.S n).fromSpecResidueField (C.vertex n)).base (t.base z) ∈
       Set.range ((C.S n).fromSpecResidueField (C.vertex n)).base := Set.mem_range_self _
   rw [Scheme.range_fromSpecResidueField] at h
-  simpa using h
+  exact h
 
 theorem comap_ιY_vanishingIdeal_closure_exPt
     (hfib : IsIso ((C.f n).fiberToSpecResidueField (C.vertex n)))
@@ -322,7 +328,7 @@ theorem chainPos'_zero (n : N) : C.chainPos' n 0 = Sum.inl 0 := by simp [chainPo
 
 theorem chainPos'_succ (n : N) (k : Fin (C.thick n - 1)) : C.chainPos' n ((k : ℕ) + 1) = Sum.inr ⟨n, k⟩ := by
   have h1 : (k : ℕ) + 1 < C.thick n := by omega
-  simp only [chainPos', Nat.add_one_ne_zero, ↓reduceDIte, h1, Nat.add_sub_cancel, Fin.eta]
+  simp only [chainPos', Nat.add_one_ne_zero, ↓reduceDIte, h1, Nat.add_sub_cancel]
 
 theorem chainPos'_of_le (n : N) (d : ℕ) (h : C.thick n ≤ d) : C.chainPos' n d = Sum.inl 1 := by
   have h0 : d ≠ 0 := by have := C.one_le_thick n; omega
@@ -534,14 +540,14 @@ theorem edgePt'_exhaust
     obtain ⟨d, hyd, h1, h2⟩ := caseA j m k' hv hw
     refine ⟨m, d, hyd, ?_⟩
     rcases fin_two_eq_zero_or_one j with rfl | rfl
-    · left; exact ⟨by simpa using h1, by simpa using h2⟩
-    · right; exact ⟨by simpa using h2, by simpa using h1⟩
+    · left; exact ⟨h1, h2⟩
+    · right; exact ⟨h2, h1⟩
   ·
     obtain ⟨d, hyd, h1, h2⟩ := caseA j' n k hw hv
     refine ⟨n, d, hyd, ?_⟩
     rcases fin_two_eq_zero_or_one j' with rfl | rfl
-    · right; exact ⟨by simpa using h1, by simpa using h2⟩
-    · left; exact ⟨by simpa using h2, by simpa using h1⟩
+    · right; exact ⟨h1, h2⟩
+    · left; exact ⟨h2, h1⟩
   ·
     have hyn : C.toGlueInput.toDR y = C.x n := by
       rw [ηG_inr] at hv; exact C.toDR_eq_of_mem_closure_exPt n (hRF n) (hx n) _ _ hv

@@ -1,14 +1,19 @@
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.Morphisms.Finite
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.Topology.KrullDimension
-import Mathlib.Algebra.DualNumber
-import Mathlib.LinearAlgebra.Trace
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.AlgebraicGeometry.Morphisms.Finite
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.Topology.KrullDimension
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.LinearAlgebra.Trace
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_powerSeries_isElliptic_variableChange_smul_map_eq_and_map_j_ne_C
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem isUnit_curveB_Δ (π : 𝒪 →+* k) [IsLocalHom π] (h2 : (2 : k) ≠ 0
     IsUnit (curveB (𝒪 := 𝒪)).Δ := by
   apply isUnit_of_apply_constantCoeff_ne_zero π
   rw [curveB_Δ]
-  simp only [map_sub, map_mul, map_pow, constantCoeff_X, map_ofNat]
+  simp only [map_sub, map_pow, constantCoeff_X, map_ofNat]
   norm_num
   intro h
   apply h2
@@ -79,7 +85,7 @@ theorem curveB_j_ne (π : 𝒪 →+* k) (h2 : (2 : k) ≠ 0) (hE : (curveB (𝒪
   have key' : φc ((Polynomial.C 16 * Polynomial.X ^ 2 - Polynomial.C 64) * Polynomial.C c) =
       φc ((Polynomial.C 16 * Polynomial.X ^ 2 - Polynomial.C 48) ^ 3) := by
     simp only [hφc, map_mul, map_sub, map_pow, Polynomial.coeToPowerSeries.ringHom_apply,
-      Polynomial.coe_C, Polynomial.coe_X, map_ofNat]
+      Polynomial.coe_C, Polynomial.coe_X]
     exact key
   have hpoly : ((Polynomial.C 16 * Polynomial.X ^ 2 - Polynomial.C 64) * Polynomial.C c : Polynomial k) =
       (Polynomial.C 16 * Polynomial.X ^ 2 - Polynomial.C 48) ^ 3 := Polynomial.coe_injective k key'
@@ -117,7 +123,7 @@ theorem isUnit_curveC_Δ (π : 𝒪 →+* k) [IsLocalHom π] (h3 : (3 : k) ≠ 0
     IsUnit (curveC (𝒪 := 𝒪)).Δ := by
   apply isUnit_of_apply_constantCoeff_ne_zero π
   rw [curveC_Δ]
-  simp only [map_sub, map_pow, constantCoeff_X, map_ofNat]
+  simp only [map_sub, constantCoeff_X, map_ofNat]
   norm_num
   intro h
   apply h3
@@ -134,7 +140,7 @@ theorem curveC_j_ne (π : 𝒪 →+* k) (hE : (curveC (𝒪 := 𝒪)).IsElliptic
   have key' : φc ((Polynomial.X ^ 3 - Polynomial.C 27) * Polynomial.C c) =
       φc ((Polynomial.X ^ 4 - Polynomial.C 24 * Polynomial.X ^ 1) ^ 3) := by
     simp only [hφc, map_mul, map_sub, map_pow, Polynomial.coeToPowerSeries.ringHom_apply,
-      Polynomial.coe_C, Polynomial.coe_X, map_ofNat, pow_one]
+      Polynomial.coe_C, Polynomial.coe_X, pow_one]
     exact key
   have hpoly : ((Polynomial.X ^ 3 - Polynomial.C 27) * Polynomial.C c : Polynomial k) =
       (Polynomial.X ^ 4 - Polynomial.C 24 * Polynomial.X ^ 1) ^ 3 := Polynomial.coe_injective k key'

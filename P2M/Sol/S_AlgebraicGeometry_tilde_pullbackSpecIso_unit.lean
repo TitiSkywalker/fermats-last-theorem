@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_tilde_pullbackSpecIso_unit
 
 set_option autoImplicit false
@@ -26,11 +32,10 @@ theorem solution {R S : CommRingCat.{u}} (φ : R ⟶ S)
       ((((ModuleCat.extendRestrictScalarsAdj φ.hom).comp (tilde.adjunction (R := S))).ofNatIsoRight
         (Scheme.Modules.pushforwardSpecCompΓIso φ).symm).unit.app M) :=
     Adjunction.unit_leftAdjointUniq_hom_app _ _ M
-  simp only [Adjunction.ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app,
-    Iso.symm_hom] at h
+  simp only [Adjunction.ofNatIsoRight_unit, NatTrans.comp_app, Iso.symm_hom] at h
   rw [Adjunction.comp_unit_app (ModuleCat.extendRestrictScalarsAdj φ.hom)] at h
   have h2 := congrArg (· ≫ (Scheme.Modules.pushforwardSpecCompΓIso φ).hom.app
     ((ModuleCat.extendScalars φ.hom ⋙ tilde.functor S).obj M)) h
-  simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id] at h2
+  simp only [Category.assoc, Category.comp_id] at h2
   exact h2
 

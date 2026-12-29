@@ -1,18 +1,23 @@
-import Mathlib
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_WLight_exists_twist_of_flat
-import Theorems.Thm_WLight_span_inter_rational_of_twist_stable
-import Theorems.Thm_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
-import Theorems.Thm_WLight_isZeroAtImInfty_mul_disc_iff_qExpansion_coeff_le
-import Theorems.Thm_CuspForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+public import Theorems.Thm_WLight_exists_twist_of_flat
+public import Theorems.Thm_WLight_span_inter_rational_of_twist_stable
+public import Theorems.Thm_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
+public import Theorems.Thm_WLight_isZeroAtImInfty_mul_disc_iff_qExpansion_coeff_le
+public import Theorems.Thm_CuspForm_exists_mul_E4_pow_mul_E6_pow_eq_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_span_frickeRational_E4_pow_E6_pow_eq_top
 
 set_option autoImplicit false
@@ -37,17 +42,17 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
     (hv : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) v) (huv : ∀ τ : ℍ, u τ * v τ = 0) {τ₀ : ℍ} (hv0 : v τ₀ ≠ 0) :
     u = 0 := by
   have hvc : ContinuousAt (v ∘ ofComplex) (τ₀ : ℂ) := (differentiableAt_comp_ofComplex hv τ₀).continuousAt
-  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp, ofComplex_apply] using hv0
+  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [ofComplex_apply] using hv0
   have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hvc.eventually_ne hv0'] with z hz
     have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
+    simp only [Pi.zero_apply] at hz ⊢
     exact (mul_eq_zero.1 this).resolve_right hz
   have hEq := ((UpperHalfPlane.mdifferentiable_iff.1 hu).analyticOnNhd
     isOpen_upperHalfPlaneSet).eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_halfSpace_im_gt 0).isPreconnected τ₀.im_pos hu0
   funext τ
-  simpa [Function.comp, ofComplex_apply] using hEq τ.im_pos
+  simpa [ofComplex_apply] using hEq τ.im_pos
 
 theorem mdifferentiable_disc : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Δ : ℍ → ℂ) := CuspForm.discriminant.holo'
 
@@ -81,14 +86,14 @@ theorem mdifferentiable_inv {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) �
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ => (g τ)⁻¹) := by
   rw [UpperHalfPlane.mdifferentiable_iff]
   have h1 := UpperHalfPlane.mdifferentiable_iff.1 hg
-  exact (h1.inv fun z _ => h0 _).congr fun z _ => by simp [comp_apply]
+  exact (h1.inv fun z _ => h0 _).congr fun z _ => by simp
 
 theorem mdifferentiable_div_disc_pow {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g) (r : ℕ) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ => g τ / Δ τ ^ r) := by
   have := hg.mul (mdifferentiable_inv (mdifferentiable_disc.pow r) fun τ => pow_ne_zero _ (disc_ne_zero τ))
   first
-    | simpa [div_eq_mul_inv] using this
-    | (simpa [div_eq_mul_inv] using (this :))
+    | simpa using this
+    | (simpa using (this :))
     | (simpa [Function.comp_def] using this)
     | exact this
     | (have h__ := this; (try simp [div_eq_mul_inv] at h__); (try simp [div_eq_mul_inv]); exact h__)
@@ -128,7 +133,7 @@ theorem evK_mul (R S : MvPolynomial (Idx N) K) : evK fricke jf K (R * S) = evK f
 
 theorem evK_C (c : K) : evK fricke jf K (MvPolynomial.C c) = fun _ => (c : ℂ) := by
   funext τ
-  simp only [evK, MvPolynomial.map_C, MvPolynomial.aeval_C, Pi.algebraMap_apply, Algebra.algebraMap_self,
+  simp only [evK, MvPolynomial.map_C, MvPolynomial.aeval_C, Algebra.algebraMap_self,
     RingHom.id_apply]
   rfl
 
@@ -137,7 +142,7 @@ theorem evK_one : evK fricke jf K 1 = 1 := by simp [evK]
 theorem evK_zero : evK fricke jf K 0 = 0 := by simp [evK]
 
 theorem evK_X (o : Idx N) : evK fricke jf K (MvPolynomial.X o) = gen fricke jf o := by
-  simp [evK, MvPolynomial.map_X]
+  simp [evK]
 
 def redN (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
   (γ : Matrix (Fin 2) (Fin 2) ℤ).map ((↑) : ℤ → ZMod N)
@@ -220,13 +225,13 @@ theorem disc_smul (A : SL(2, ℤ)) (τ : ℍ) :
 theorem exists_E₄_ne_zero : ∃ τ : ℍ, E₄ τ ≠ 0 := by
   by_contra h
   push Not at h
-  have : (E₄ : ModularForm 𝒮ℒ 4) = 0 := DFunLike.ext _ _ fun τ => by simpa using h τ
+  have : (E₄ : ModularForm 𝒮ℒ 4) = 0 := DFunLike.ext _ _ fun τ => h τ
   exact EisensteinSeries.E_ne_zero (by norm_num) ⟨2, rfl⟩ this
 
 theorem exists_E₆_ne_zero : ∃ τ : ℍ, E₆ τ ≠ 0 := by
   by_contra h
   push Not at h
-  have : (E₆ : ModularForm 𝒮ℒ 6) = 0 := DFunLike.ext _ _ fun τ => by simpa using h τ
+  have : (E₆ : ModularForm 𝒮ℒ 6) = 0 := DFunLike.ext _ _ fun τ => h τ
   exact EisensteinSeries.E_ne_zero (by norm_num) ⟨3, rfl⟩ this
 
 include hjf in
@@ -308,7 +313,7 @@ theorem mdifferentiable_gen (o : Idx N) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (g
 theorem cw_aeval {ι : Type} (g : ι → ℍ → ℂ) (R : MvPolynomial ι ℂ) (α : SL(2, ℤ)) :
     cw (MvPolynomial.aeval g R) α = MvPolynomial.aeval (fun i => cw (g i) α) R := by
   have := MvPolynomial.comp_aeval g (cwAlgHom α)
-  simpa using congrArg (fun F => F R) this
+  exact congrArg (fun F => F R) this
 
 include hL hW hfricke hjf in
 
@@ -406,7 +411,7 @@ theorem IsFQ.smul {G : ℍ → ℂ} (h : IsFQ fricke jf K G) (c : K) : IsFQ fric
   obtain ⟨hG, P, Q, hQ, hGQ⟩ := h
   refine ⟨hG.const_smul _, MvPolynomial.C c * P, Q, hQ, ?_⟩
   rw [evK_mul, evK_C, smul_mul_assoc, hGQ]
-  funext τ; simp [smul_eq_mul]
+  funext τ; simp
 
 theorem isFQ_zero : IsFQ fricke jf K (0 : ℍ → ℂ) :=
   ⟨mdifferentiable_const, 0, 1, by rw [evK_one]; exact one_ne_zero, by rw [evK_zero, zero_mul]⟩
@@ -455,7 +460,7 @@ theorem IsFQ.sub {G G' : ℍ → ℂ} (h : IsFQ fricke jf K G) (h' : IsFQ fricke
 include hL hW hfricke hjf in
 theorem IsFQ.pow {G : ℍ → ℂ} (h : IsFQ fricke jf K G) (n : ℕ) : IsFQ fricke jf K (G ^ n) := by
   induction n with
-  | zero => simpa using isFQ_one L hL W hW fricke hfricke jf hjf K
+  | zero => exact isFQ_one L hL W hW fricke hfricke jf hjf K
   | succ n ih => rw [pow_succ]; exact ih.mul L hL W hW fricke hfricke jf hjf K h
 
 include hL hW hfricke hjf in
@@ -523,7 +528,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 theorem qExpansion_coeff_widthN {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g)
@@ -569,7 +574,7 @@ theorem qExpansion_disc_rat_one (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (Δ : ℍ
   have hfun : (Δ : ℍ → ℂ) = ⇑((1728 : ℂ)⁻¹ • (A - B)) := by
     funext z
     rw [discriminant_eq_E₄_cube_sub_E₆_sq, IsGLPos.smul_apply, sub_apply]
-    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply, smul_eq_mul]
+    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply]
     ring
   obtain ⟨p4, hp4⟩ : ∃ p : PowerSeries ℚ, p.map (algebraMap ℚ ℂ) = qExpansion 1 (E₄ : ℍ → ℂ) := by
     choose r hr using qExpansion_E₄_rat
@@ -654,7 +659,7 @@ theorem Nice.sum {m : ℕ} {ι : Type*} (s : Finset ι) {g : ι → ℍ → ℂ}
     (c : ι → ℂ) : Nice N m (∑ i ∈ s, c i • g i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using nice_zero m
+  | empty => exact nice_zero m
   | insert a s ha ih =>
       rw [Finset.sum_insert ha]
       exact ((h a (Finset.mem_insert_self a s)).smul (c a)).add
@@ -685,7 +690,7 @@ theorem RatAt.succ {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K (
 theorem RatAt.of_le {m m' : ℕ} (hm : m ≤ m') {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K m' g := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact (ih (Nat.le_add_right m d)).succ
 
 theorem coeff_map_mem (R : MvPolynomial (Idx N) K) (mo : Idx N →₀ ℕ) :
@@ -959,7 +964,7 @@ theorem bdd_of_mul_tendsto_one {h e : ℍ → ℂ} (hhe : IsBoundedAtImInfty (h 
 
 theorem bdd_pow {f : ℍ → ℂ} (hf : IsBoundedAtImInfty f) (n : ℕ) : IsBoundedAtImInfty (f ^ n) := by
   induction n with
-  | zero => first | simpa using Filter.const_boundedAtFilter atImInfty (1 : ℂ) | (simp only [pow_zero]; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ)) | (simp; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ))
+  | zero => first | exact Filter.const_boundedAtFilter atImInfty (1 : ℂ) | (simp only [pow_zero]; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ)) | (simp; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ))
   | succ n ih => rw [pow_succ]; exact ih.mul hf
 
 theorem periodic_of_Gamma_invariant {N : ℕ} [NeZero N] {u : ℍ → ℂ}
@@ -976,7 +981,7 @@ theorem periodic_of_Gamma_invariant {N : ℕ} [NeZero N] {u : ℍ → ℂ}
     rw [modular_T_zpow_smul] at this
     convert this using 2 <;> try with_reducible_and_instances rfl
     ext
-    simp [add_comm, UpperHalfPlane.coe_vadd]
+    simp [add_comm]
   · push Not at hw
     have : im (w + N) ≤ 0 := by simpa using hw
     simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
@@ -1033,10 +1038,10 @@ theorem transport_pow_div (m p q : ℕ) (E J : ℍ → ℂ) (_hEhol : MDifferent
         show cw (J ^ q) γ = (cw J γ) ^ q from rfl, isFQ_Gamma_smul L hL W hW fricke hfricke jf hjf K hJM hγ] at h1
       have := congrFun h1 τ
       have h2 := congrFun hvWfun τ
-      simp only [Pi.mul_apply, Pi.pow_apply, Pi.sub_apply, cw_apply] at this h2 ⊢
+      simp only [Pi.mul_apply, Pi.pow_apply, Pi.sub_apply] at this h2 ⊢
       linear_combination h2 - this
     obtain ⟨τ₀, hτ₀⟩ := hJ0
-    have hJq : (J ^ q) τ₀ ≠ 0 := by simpa using pow_ne_zero q hτ₀
+    have hJq : (J ^ q) τ₀ ≠ 0 := pow_ne_zero q hτ₀
     have := eq_zero_of_mul_eq_zero ((mdifferentiable_cw hW₁hol γ).sub hW₁hol) (hJM.1.pow q) hzero hJq
     intro τ
     have := congrFun this τ
@@ -1060,7 +1065,7 @@ theorem transport_pow_div (m p q : ℕ) (E J : ℍ → ℂ) (_hEhol : MDifferent
     have hE' : Tendsto (fun τ => E τ ^ (p * q)) atImInfty (𝓝 1) := by simpa using hE1.pow (p * q)
     have := bdd_of_mul_tendsto_one hb hE'
     convert this using 1 <;> try with_reducible_and_instances rfl
-    funext τ; simp [pow_mul, cw_apply]
+    funext τ; simp [pow_mul]
   have hW₁span : W₁ ∈ 𝕊 := mem_span_M L hL W hW fricke hfricke jf hjf K hK hW₁hol hW₁inv hW₁pb
 
   have hJq_mem : J ^ q ∈ 𝕄 := IsFQ.pow L hL W hW fricke hfricke jf hjf K hJM q
@@ -1088,11 +1093,11 @@ theorem isZero_Tw {u : ℍ → ℂ} (hu : u ∈ 𝕊) (r : ℕ) (hz : IsZeroAtIm
       MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F ∧ Periodic (F ∘ ofComplex) N ∧
         IsBoundedAtImInfty (F * Δ ^ (m₀ + 1)) ∧ F * Δ = w * Δ ^ r ∧ F * Δ ^ (m₀ + 1) = w * Δ ^ (r + m₀) := by
     intro w hw hwinv F
-    have hFeq : F = w * fun τ => Δ τ ^ r / Δ τ := by funext τ; simp only [F, Pi.mul_apply]; ring
+    have hFeq : F = w * fun τ => Δ τ ^ r / Δ τ := by funext τ; simp only [Pi.mul_apply]; ring
     have hF1 : F * Δ = w * Δ ^ r := by
       funext τ; have hΔτ := hΔ τ; simp only [F, Pi.mul_apply, Pi.pow_apply]; field_simp
     have hF2 : F * Δ ^ (m₀ + 1) = w * Δ ^ (r + m₀) := by
-      funext τ; have hΔτ := hΔ τ; simp only [F, Pi.mul_apply, Pi.pow_apply, pow_add, pow_one]; field_simp
+      funext τ; have hΔτ := hΔ τ; simp only [F, Pi.mul_apply, Pi.pow_apply, pow_add]; field_simp
     refine ⟨?_, ?_, ?_, hF1, hF2⟩
     · have hq : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ : ℍ => Δ τ ^ r / Δ τ) := by
         have h' : (fun τ : ℍ => Δ τ ^ r / Δ τ) = (fun τ => (Δ ^ r : ℍ → ℂ) τ / Δ τ ^ 1) := by
@@ -1226,7 +1231,7 @@ theorem exists_Efun_ne_zero : ∃ τ : ℍ, E₄ τ ^ a * E₆ τ ^ b ≠ 0 := b
     rcases hprod τ with h0 | h0 <;> simp [h0]
   have := eq_zero_of_mul_eq_zero mdifferentiable_E₆ mdifferentiable_E₄ hmul h₄
   obtain ⟨τ₆, h₆⟩ := exists_E₆_ne_zero
-  exact h₆ (by simpa using congrFun this τ₆)
+  exact h₆ (congrFun this τ₆)
 
 theorem Φ_injective : Function.Injective (Φ Γ k a b m) := by
   intro f g hfg
@@ -1237,8 +1242,8 @@ theorem Φ_injective : Function.Injective (Φ Γ k a b m) := by
     simp only [CuspForm.sub_apply, sub_mul, this, sub_self]
   obtain ⟨τ₀, hτ₀⟩ := exists_Efun_ne_zero a b
   have hz := eq_zero_of_mul_eq_zero (f - g).holo' ((mdifferentiable_E₄.pow a).mul (mdifferentiable_E₆.pow b))
-    (fun τ => by simpa using h τ) (τ₀ := τ₀) (by simpa using hτ₀)
-  have : f - g = 0 := DFunLike.ext _ _ fun τ => by simpa using congrFun hz τ
+    (fun τ => h τ) (τ₀ := τ₀) (hτ₀)
+  have : f - g = 0 := DFunLike.ext _ _ fun τ => congrFun hz τ
   exact sub_eq_zero.1 this
 
 include L hL W hW hfricke hjf hΓ hk hK in

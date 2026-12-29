@@ -1,69 +1,60 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_MeasureTheory_ContractionDecay
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_SiegelVolume
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.ENNReal.BigOperators
-import Mathlib.Data.Int.Interval
-import Mathlib.Data.Real.Sqrt
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Definitions.Def_NumberField_PlaceTransport
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.ENNReal.BigOperators
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import Mathlib.MeasureTheory.Group.MeasurableEquiv
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrableOn_iUnion_centreCutSiegelSet_setIntegral_mul_finsum_borel_centralElliptic
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -1260,7 +1251,7 @@ private theorem exists_sum_mul_pow_apply_ne_zero {σ : L ≃ₐ[F] L} (hgen : �
   have hzero : ∑ i : Fin (Module.finrank F L), C i • ⇑(g i) = (0 : L → L) := by
     funext q
     rw [Finset.sum_apply]
-    simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Pi.smul_apply, smul_eq_mul]
     have hq := h' q
     rw [sum_range] at hq
     exact hq
@@ -1289,7 +1280,7 @@ private theorem sigmaNormPow_apply_zero_one_eq_zero_of_central {σ : L ≃ₐ[F]
       GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = algebraMap F L c • (1 : Matrix (Fin 2) (Fin 2) L) := by
     ext i j
     rw [Matrix.GeneralLinearGroup.map_apply, hrep]
-    simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [Matrix.smul_apply, Matrix.one_apply, mul_ite, mul_one, mul_zero]
     split_ifs <;> simp
 
   have hN : LT.TwistedNorm.sigmaNormPow (Matrix.GeneralLinearGroup.map (σ : L →+* L)) (Module.finrank F L) δ
@@ -1350,7 +1341,7 @@ private theorem ncard_le_of_injOn {n : ℕ} {N : ℤ} (_ : 0 ≤ N) (s : Set α)
   classical
   have hsub : ψ '' s ⊆ (Fintype.piFinset fun _ : Fin n => Finset.Icc (-N) N : Finset (Fin n → ℤ)) := by
     rintro _ ⟨a, ha, rfl⟩
-    simp only [Fintype.coe_piFinset, Set.mem_pi, Set.mem_univ, Finset.coe_Icc, Set.mem_Icc, forall_const]
+    simp only [Fintype.coe_piFinset, Set.mem_pi, Set.mem_univ, Finset.coe_Icc, forall_const]
     intro k
     exact abs_le.mp (hbound a ha k)
   refine ⟨Set.Finite.of_finite_image ((Finset.finite_toSet _).subset hsub) hψ, ?_⟩
@@ -1507,7 +1498,7 @@ private theorem _root_.SubspaceBallCount.exists_forall_ncard_le (V : Submodule �
         congr 1
     _ ≤ ((2 * (G * C₁) + 1) * (1 + R)) ^ n := by
         refine pow_le_pow_left₀ (by positivity) ?_ n
-        nlinarith [mul_nonneg hG0 hC₁0]
+        linarith [mul_nonneg hG0 hC₁0]
     _ = (2 * (G * C₁) + 1) ^ n * (1 + R) ^ n := mul_pow _ _ _
     _ ≤ (2 * (G * C₁) + 1) ^ n * (1 + R) ^ finrank ℚ V := by
         refine mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) hn) (by positivity)
@@ -1554,14 +1545,14 @@ private theorem norm_coe_inv_apply_le (y : GL (Fin 2) K) {A D m : ℝ} (hm : 0 <
     rw [norm_mul, norm_inv, div_eq_inv_mul]
     exact mul_le_mul (inv_anti₀ hm hdet) he (norm_nonneg _) (inv_nonneg.mpr hm.le)
   rw [hinv]
-  simp only [Matrix.smul_apply, Matrix.adjugate_fin_two, smul_eq_mul]
+  simp only [Matrix.adjugate_fin_two, smul_eq_mul]
   refine ⟨fun a => ?_, fun a => ?_⟩
   · fin_cases a
-    · simpa using hscale ((y : Matrix (Fin 2) (Fin 2) K) 1 1) D (hbot 1)
-    · simpa using hscale (-(y : Matrix (Fin 2) (Fin 2) K) 1 0) D (by rw [norm_neg]; exact hbot 0)
+    · exact hscale ((y : Matrix (Fin 2) (Fin 2) K) 1 1) D (hbot 1)
+    · exact hscale (-(y : Matrix (Fin 2) (Fin 2) K) 1 0) D (by rw [norm_neg]; exact hbot 0)
   · fin_cases a
-    · simpa using hscale (-(y : Matrix (Fin 2) (Fin 2) K) 0 1) A (by rw [norm_neg]; exact htop 1)
-    · simpa using hscale ((y : Matrix (Fin 2) (Fin 2) K) 0 0) A (htop 0)
+    · exact hscale (-(y : Matrix (Fin 2) (Fin 2) K) 0 1) A (by rw [norm_neg]; exact htop 1)
+    · exact hscale ((y : Matrix (Fin 2) (Fin 2) K) 0 0) A (htop 0)
 
 private theorem norm_mul_mul_inv_apply_le (y k y' : GL (Fin 2) K) {A D m M : ℝ} (hA : 0 ≤ A) (hD : 0 ≤ D)
     (hm : 0 < m) (hM : 0 ≤ M)
@@ -1794,7 +1785,7 @@ private theorem exists_forall_ncard_le_of_diag {σ : L ≃ₐ[K] L} (hgen : ∀ 
         exact_mod_cast hcount
     _ ≤ C * (1 + Ms * ρ) ^ finrank ℚ V := hYcard
     _ ≤ max C 0 * ((1 + Ms) * (1 + ρ)) ^ (finrank ℚ L - 1) := by
-        have hle : 1 + Ms * ρ ≤ (1 + Ms) * (1 + ρ) := by nlinarith
+        have hle : 1 + Ms * ρ ≤ (1 + Ms) * (1 + ρ) := by linarith
         have h1 : (1 + Ms * ρ) ^ finrank ℚ V ≤ ((1 + Ms) * (1 + ρ)) ^ finrank ℚ V :=
           pow_le_pow_left₀ (by positivity) hle _
         have h2 : ((1 + Ms) * (1 + ρ)) ^ finrank ℚ V ≤ ((1 + Ms) * (1 + ρ)) ^ (finrank ℚ L - 1) :=
@@ -3683,7 +3674,7 @@ private theorem weight_bound {h c r e : ℝ} (hh : 0 ≤ h) (hc : 0 ≤ c) (hr :
     (hk : h ≤ r ^ (k + 1) * c) : (1 + h) ^ e ≤ (1 + c) ^ e * (r ^ e) ^ (k + 1) := by
   have hr0 : 0 ≤ r := zero_le_one.trans hr
   have h1 : 1 ≤ r ^ (k + 1) := one_le_pow₀ hr
-  have h2 : 1 + h ≤ (1 + c) * r ^ (k + 1) := by nlinarith
+  have h2 : 1 + h ≤ (1 + c) * r ^ (k + 1) := by linarith
   have hc1 : (0 : ℝ) ≤ 1 + c := by linarith
   calc (1 + h) ^ e ≤ ((1 + c) * r ^ (k + 1)) ^ e := Real.rpow_le_rpow (by linarith) h2 he
     _ = (1 + c) ^ e * (r ^ (k + 1)) ^ e := Real.mul_rpow hc1 (pow_nonneg hr0 _)
@@ -3921,7 +3912,7 @@ private theorem integrableOn_iUnion_image_mul_of_norm_le (μ : Measure (AdelicGL
   rw [integrableOn_finset_iUnion]
   intro y hy
   have himg : (· * y) '' centreCutSiegelSet L c u d₁ d₂ = (· * y⁻¹) ⁻¹' centreCutSiegelSet L c u d₁ d₂ := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [himg]
   haveI : (Measure.map (· * y⁻¹) μ).IsMulLeftInvariant := isMulLeftInvariant_map_mul_right _
   haveI : IsFiniteMeasureOnCompacts (Measure.map (· * y⁻¹) μ) :=
@@ -3944,7 +3935,7 @@ private theorem integrableOn_iUnion_image_mul_of_norm_le_abs_add_one (μ : Measu
     (hbound : ∀ y ∈ tset, ∀ s ∈ centreCutSiegelSet L c (|u| + 1) d₁ d₂, ‖F (s * y)‖ ≤ C * weight θ s) :
     IntegrableOn F (⋃ y ∈ tset, (· * y) '' centreCutSiegelSet L c u d₁ d₂) μ := by
   have hu : |u| + 1 ≠ 0 := by positivity
-  have hsq : u ^ 2 ≤ (|u| + 1) ^ 2 := by nlinarith [abs_nonneg u, sq_abs u]
+  have hsq : u ^ 2 ≤ (|u| + 1) ^ 2 := by linarith [abs_nonneg u, sq_abs u]
   refine (integrableOn_iUnion_image_mul_of_norm_le μ hθ0 hθ1 hc hu hd₁ d₂ tset hF C hbound).mono_set ?_
   exact Set.iUnion₂_mono fun y _ => Set.image_mono (centreCutSiegelSet_mono_window hsq)
 

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_PlaceDepth
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_pow_of_isInftySide
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_PlaceDepth
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_pow_of_isInftySide
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IntermediateField_isDomain_tensorProduct_of_le_laurentSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
 set_option autoImplicit false

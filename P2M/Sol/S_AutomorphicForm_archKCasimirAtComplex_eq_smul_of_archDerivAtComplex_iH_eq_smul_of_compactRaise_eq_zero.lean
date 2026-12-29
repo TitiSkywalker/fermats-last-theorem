@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archKCasimirAtComplex_eq_smul_of_archDerivAtComplex_iH_eq_smul_of_compactRaise_eq_zero
 
 set_option autoImplicit false
@@ -60,7 +65,7 @@ theorem solution
   replace hFJ := congrFun hFJ g
   replace hiEJ := congrFun hiEJ g
   replace hiFJ := congrFun hiFJ g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul] at h6 h7 h14 h15 hEJ hFJ hiEJ hiFJ ⊢
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply] at h6 h7 h14 h15 hEJ hFJ hiEJ hiFJ ⊢
   linear_combination -(hEJ - hFJ + Complex.I * hiEJ + Complex.I * hiFJ) + Complex.I * h14 + Complex.I * h6
     + Complex.I * h7 - Complex.I * h15
     + (2 * (n : ℂ) * φ g + (n : ℂ) ^ 2 * φ g

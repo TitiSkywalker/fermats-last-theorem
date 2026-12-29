@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_isEquiv_of_residual_isAbsolutelyIrreducible_of_trace_eq
+module
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_isEquiv_of_residual_isAbsolutelyIrreducible_of_trace_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRepAdic.isEquiv_of_residual_isAbsolutelyIrreducible_of_trace_eq
     {A : Type} [CommRing A] [IsLocalRing A] (ρ₁ ρ₂ : GaloisRepAdic A)

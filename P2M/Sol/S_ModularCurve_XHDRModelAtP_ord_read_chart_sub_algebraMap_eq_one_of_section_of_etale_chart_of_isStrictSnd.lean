@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
-import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_algebraMap_eq_one_of_maximalIdeal_eq_span
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_algebraMap_eq_one_of_maximalIdeal_eq_span
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_ord_read_chart_sub_algebraMap_eq_one_of_section_of_etale_chart_of_isStrictSnd
 
 set_option autoImplicit false
@@ -155,8 +159,7 @@ theorem solution
     rw [← Scheme.Hom.comp_apply, hχ] at hfs
 
     have key : (PrimeSpectrum.comap χ (IsLocalRing.closedPoint ↥A)).asIdeal =
-        (PrimeSpectrum.comap (Polynomial.evalRingHom (0 : ↥A)) (IsLocalRing.closedPoint ↥A)).asIdeal := by
-      exact congrArg PrimeSpectrum.asIdeal hfs
+        (PrimeSpectrum.comap (Polynomial.evalRingHom (0 : ↥A)) (IsLocalRing.closedPoint ↥A)).asIdeal := congrArg PrimeSpectrum.asIdeal hfs
     have hX0 : Polynomial.X ∈ (PrimeSpectrum.comap (Polynomial.evalRingHom (0 : ↥A)) (IsLocalRing.closedPoint ↥A)).asIdeal := by
       show Polynomial.evalRingHom (0 : ↥A) Polynomial.X ∈ maximalIdeal ↥A
       simp
@@ -219,7 +222,7 @@ theorem solution
     intro R' S' g r
     have := Scheme.ΓSpecIso_inv_naturality g
     have h := congrArg (fun k => k.hom r) this
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [CommRingCat.hom_comp] at h
     exact h.symm
   have hD3 : s.appTop t₀ = (Scheme.ΓSpecIso (CommRingCat.of ↥A)).inv c := by
     show s.appTop (f.appTop (φT Polynomial.X)) = _

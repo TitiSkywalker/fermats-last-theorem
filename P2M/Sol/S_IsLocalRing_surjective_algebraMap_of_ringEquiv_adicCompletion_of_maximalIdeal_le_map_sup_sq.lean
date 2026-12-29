@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_comap_map_adicCompletion_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_surjective_algebraMap_of_ringEquiv_adicCompletion_of_maximalIdeal_le_map_sup_sq
 
 set_option autoImplicit false

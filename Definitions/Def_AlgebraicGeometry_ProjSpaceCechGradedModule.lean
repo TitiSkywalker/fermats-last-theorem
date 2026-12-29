@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -499,7 +505,7 @@ theorem GradedModule.free_monMul_apply (a : Fin (n + 1) → ℕ)
       ((GradedModule.free R n).xMul j ^ k) q = X j ^ k * q := by
     intro j k q
     induction k with
-    | zero => simp only [pow_zero, Module.End.one_apply]; exact (one_mul q).symm
+    | zero => simp only [pow_zero]; exact (one_mul q).symm
     | succ k' ihk =>
       rw [pow_succ', pow_succ', Module.End.mul_apply, ihk]
       exact (mul_assoc (X j) (X j ^ k') q).symm
@@ -509,7 +515,7 @@ theorem GradedModule.free_monMul_apply (a : Fin (n + 1) → ℕ)
   | insert j s hj ih =>
     intro hc
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Finset.prod_insert hj,
-      Module.End.mul_apply, ih (hc.mono (by simp [Finset.subset_insert])), hpow]
+      Module.End.mul_apply, ih (hc.mono (by simp)), hpow]
     exact (mul_assoc (X j ^ a j) (∏ i ∈ s, X i ^ a i) p).symm
 
 theorem GradedModule.free_monMul_injective (a : Fin (n + 1) → ℕ) :
@@ -598,7 +604,7 @@ theorem GradedModule.Hom.map_monMul (φ : GradedModule.Hom D₁ D₂) (a : Fin (
     have hih := ih (hc₁.mono (by simp [Finset.subset_insert]))
       (hc₂.mono (by simp [Finset.subset_insert]))
     induction a j with
-    | zero => simpa using hih
+    | zero => exact hih
     | succ p ihp =>
       rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply,
         ← LinearMap.comp_apply, φ.xMul_comm j, LinearMap.comp_apply, ihp]
@@ -634,8 +640,7 @@ theorem GradedModule.Hom.cochainMap_comm (φ : GradedModule.Hom D₁ D₂) (i : 
       = (GradedModule.Hom.cochainMap φ (i + 1)).comp (GradedModule.d D₁ i) := by
   refine LinearMap.ext fun f => funext fun s => ?_
   simp only [LinearMap.comp_apply, GradedModule.Hom.cochainMap, LinearMap.pi_apply,
-    LinearMap.proj_apply, GradedModule.d_apply, map_sum, map_smul,
-    GradedModule.faceRes]
+    LinearMap.proj_apply, GradedModule.d_apply, map_sum, map_smul]
   exact Finset.sum_congr rfl fun j _ => congrArg (((-1 : R) ^ (j : ℕ)) • ·)
     (LinearMap.congr_fun
       (GradedModule.Hom.secMap_incl φ (Idx.img_face_subset n s j))

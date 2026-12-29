@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_mem_and_isClosedImmersion_pullbackMap_opens_of_isFinite_morphismRestrict_of_isIso_fiberToSpecResidueField
 
 set_option autoImplicit false
@@ -211,7 +217,7 @@ theorem solution
     have e2 : h.base (((m ⁻¹ᵁ ((pullback.fst q V.ι) ⁻¹ᵁ (U x₀ hx₀))).ι ≫ pullback.fst p V.ι).base z) =
         (pullback.fst q V.ι).base ((((pullback.fst q V.ι) ⁻¹ᵁ (U x₀ hx₀)).ι).base
           ((m ∣_ ((pullback.fst q V.ι) ⁻¹ᵁ (U x₀ hx₀))).base z)) := by
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e1 ⊢
+      simp only [TopCat.comp_app] at e1 ⊢
       exact e1
     rw [e2]
     exact (((m ∣_ ((pullback.fst q V.ι) ⁻¹ᵁ (U x₀ hx₀))).base z)).2

@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_NumberField_AdeleRing_measurePreserving_mul_algebraMap
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdeleRing_measurePreserving_mul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField
 theorem NumberField.AdeleRing.measurePreserving_mul_algebraMap (F : Type) [Field F] [NumberField F]

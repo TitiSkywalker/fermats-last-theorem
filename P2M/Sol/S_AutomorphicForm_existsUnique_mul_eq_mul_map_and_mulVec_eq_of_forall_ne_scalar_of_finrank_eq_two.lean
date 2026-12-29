@@ -1,5 +1,10 @@
-import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -64,15 +69,15 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] (σ : L ≃ₐ[K] L)
 
 theorem map_sigma_add (x y : Matrix (Fin 2) (Fin 2) L) : (x + y).map σ = x.map σ + y.map σ := by
   ext i j
-  simp [Matrix.map_apply]
+  simp
 
 theorem map_sigma_smul (a : L) (x : Matrix (Fin 2) (Fin 2) L) : (a • x).map σ = σ a • x.map σ := by
   ext i j
-  simp [Matrix.map_apply, smul_eq_mul]
+  simp [Matrix.map_apply]
 
 theorem map_sigma_smulK (k : K) (x : Matrix (Fin 2) (Fin 2) L) : (k • x).map σ = k • x.map σ := by
   ext i j
-  simp [Matrix.map_apply]
+  simp
 
 theorem map_sigma_mul (x y : Matrix (Fin 2) (Fin 2) L) : (x * y).map σ = x.map σ * y.map σ :=
   Matrix.map_mul
@@ -137,9 +142,9 @@ theorem sigma_data (hσσ : ∀ l : L, σ (σ l) = l) (z : Lˣ)
       have := congrArg (fun M : Matrix (Fin 2) (Fin 2) L => M.map σ) hz
       rw [map_sigma_mul, hsc, map_sigma_smul] at this
       rw [show ((dd).map σ).map σ = dd from by
-        rw [Matrix.map_map]; ext i j; simp [Matrix.map_apply, hσσ]] at this
+        rw [Matrix.map_map]; ext i j; simp [hσσ]] at this
       rw [this, show (1 : Matrix (Fin 2) (Fin 2) L).map σ = 1 from by
-        ext i j; simp [Matrix.map_apply, Matrix.one_apply, apply_ite σ]]
+        ext i j; simp [Matrix.map_apply, Matrix.one_apply]]
     have h := hA.symm.trans hB
     have h00 := congrFun (congrFun h 0) 0
     simpa using h00.symm
@@ -147,7 +152,7 @@ theorem sigma_data (hσσ : ∀ l : L, σ (σ l) = l) (z : Lˣ)
 
   have h3 : (di).map σ * ((z : L) • di) = 1 := by
     rw [← h1, ← map_sigma_mul, di_mul_dd]
-    ext i j; simp [Matrix.map_apply, Matrix.one_apply, apply_ite σ]
+    ext i j; simp [Matrix.one_apply, apply_ite σ]
   have hz0 : (z : L) ≠ 0 := z.ne_zero
   calc (di).map σ = (di).map σ * ((z : L) • di) * (((z : L)⁻¹) • dd) := by
           rw [mul_assoc, smul_mul_smul_comm, mul_inv_cancel₀ hz0, one_smul, di_mul_dd, mul_one]
@@ -162,7 +167,7 @@ theorem smul_add_smul_theta_mem (hσσ : ∀ l : L, σ (σ l) = l) (z : Lˣ)
   rw [mem_Dsub]
 
   have hyσσ : (y.map σ).map σ = y := by
-    rw [Matrix.map_map]; ext i j; simp [Matrix.map_apply, hσσ]
+    rw [Matrix.map_map]; ext i j; simp [hσσ]
   have key : dd * (theta K L σ δ₀ y).map σ = y * dd := by
     unfold theta
     rw [map_sigma_mul, map_sigma_mul, h1, hyσσ, h3]
@@ -338,7 +343,7 @@ theorem normString_two (h2 : Module.finrank K L = 2) (δ : GL (Fin 2) (L ⊗[K] 
     AutomorphicForm.normString K L K σ δ = δ * AutomorphicForm.sigmaGL K L K σ δ := by
   unfold AutomorphicForm.normString
   rw [h2]
-  simp [List.range_succ, Function.iterate_zero]
+  simp [Function.iterate_zero]
 
 theorem isUnit_of_mem (h2 : Module.finrank K L = 2) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (δ₀ : GL (Fin 2) L)
@@ -450,7 +455,7 @@ theorem main (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L)
   have hM : Module.finrank K (Matrix (Fin 2) (Fin 2) L) = 4 * Module.finrank K L := by
     rw [Module.finrank_matrix]; simp
   have hV : Module.finrank K (Fin 2 → L) = 2 * Module.finrank K L := by
-    rw [Module.finrank_pi_fintype]; simp [Finset.sum_const, two_mul]
+    rw [Module.finrank_pi_fintype]; simp [Finset.sum_const]
   have hle := finrank_matrix_le_two_mul K L σ δ₀ hσσ hℓ z hzmat
   have hge : Module.finrank K (Fin 2 → L) ≤ Module.finrank K (Dsub K L σ (δ₀ : Matrix (Fin 2) (Fin 2) L)) := by
     rw [hV]; rw [hM] at hle; omega

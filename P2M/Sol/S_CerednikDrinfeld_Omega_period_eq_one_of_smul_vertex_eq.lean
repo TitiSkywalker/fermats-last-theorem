@@ -1,22 +1,22 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_eq_theta
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_isUnit_coe_eq_thetaMer_apply_smul_eq_period_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_mul_theta_eq_theta
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_isUnit_coe_eq_thetaMer_apply_smul_eq_period_mul
+public import Theorems.Thm_CerednikDrinfeld_Omega_eq_zero_of_mem_holOn_affinoid_of_forall_v_sub_lt_imp_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDomain_holRing
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
+public import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
+public import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_period_eq_one_of_smul_vertex_eq
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 
@@ -62,7 +62,7 @@ theorem theta_pow
   induction k with
   | zero =>
     rw [pow_zero, pow_zero, map_one]
-    have : pmoebius K₀ (1 : PGL(2, K₀)) a = a := by simp [pmoebius]
+    have : pmoebius K₀ (1 : PGL(2, K₀)) a = a := by simp
     rw [this, theta_same ρ hz hz₀]
   | succ k ih =>
     have hka : pmoebius K₀ (ρ (α ^ k)) a ∈ upperHalfPlane K₀ K := pmoebius_mem_upperHalfPlane K₀ ha _
@@ -168,7 +168,7 @@ theorem hfinK₀
     _ = q ^ N * q := by
         rw [mul_one, show 2 * N + 1 = N + (N + 1) by ring, pow_add, mul_comm (q ^ N) (q ^ (N + 1)), mul_assoc,
           mul_inv_cancel₀ (pow_ne_zero N hq0), mul_one, pow_succ]
-    _ < q ^ N * 1 := by exact mul_lt_mul_of_pos_left hq1 (pow_pos (zero_lt_iff.2 hq0) N)
+    _ < q ^ N * 1 := mul_lt_mul_of_pos_left hq1 (pow_pos (zero_lt_iff.2 hq0) N)
     _ = q ^ N := mul_one _
     _ ≤ q₁ ^ n := hN
 
@@ -220,7 +220,7 @@ theorem solution
   have τc : ∀ (γ : G) (gl : GL (Fin 2) K₀), τ ((c γ * gl) • (LT.LatticeTree.stdVertex R K₀)) = τ (gl • (LT.LatticeTree.stdVertex R K₀)) := by
     intro γ gl; rw [← actv, hτ]
   have hinv : ∀ (p : PGL(2, K₀)) {y : K}, y ∈ upperHalfPlane K₀ K → pmoebius K₀ p⁻¹ (pmoebius K₀ p y) = y := by
-    intro p y hy; rw [← pmoebius_mul K₀ hy, inv_mul_cancel]; simp [pmoebius]
+    intro p y hy; rw [← pmoebius_mul K₀ hy, inv_mul_cancel]; simp
   have hz₀a : ∀ γ : G, pmoebius K₀ (ρ γ) a ≠ z₀ := by
     intro γ h
     rw [ha_def, actp γ gₐ hΩₐ] at h
@@ -255,7 +255,7 @@ theorem solution
     intro z hz
     have hz' : ∀ γ : G, pmoebius K₀ (ρ γ) a ≠ (z : K) := fun γ h => hz ⟨γ, h⟩
     rw [hUtheta z hz, Law3W4.theta_pow ρ hΘ ha hz₀ z.2 hz' hz₀a α n, hαn, map_one]
-    have : pmoebius K₀ (1 : PGL(2, K₀)) a = a := by simp [pmoebius]
+    have : pmoebius K₀ (1 : PGL(2, K₀)) a = a := by simp
     rw [this]
     exact Law3W4.theta_same ρ hz' hz₀a
 
@@ -325,4 +325,4 @@ theorem solution
     apply hUunit.ne_zero
     rw [hr, h0, map_zero]
   have := mul_right_cancel₀ hr0 (haut.symm.trans (one_mul r).symm)
-  simpa [ha_def, hz₀_def] using this
+  simpa [hz₀_def] using this

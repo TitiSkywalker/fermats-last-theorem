@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_AlgFunctor_fibre_descent_of_fixed_fst
+module
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_AlgFunctor_fibre_descent_of_fixed_fst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

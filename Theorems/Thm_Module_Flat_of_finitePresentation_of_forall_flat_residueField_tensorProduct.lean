@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Module.Flat.of_finitePresentation_of_forall_flat_residueField_tensorProduct
     {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]

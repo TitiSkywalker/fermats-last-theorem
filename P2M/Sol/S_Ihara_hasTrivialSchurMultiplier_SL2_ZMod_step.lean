@@ -1,24 +1,29 @@
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Ring
-import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.ZMod.Units
-import Mathlib.Tactic.Module
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import P2M.Util
+module
+public import Definitions.Def_SchurMultiplierTrivial
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Ring
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Tactic.Module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_step
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_P2B_StemDescent
 
@@ -64,7 +69,7 @@ theorem mul_pow_eq_of_commutator_comm {a b z : E} (hza : z * a = a * z) (hzb : z
       _ = z ^ (n + 1).choose 2 * a ^ (n + 1) * b ^ (n + 1) := by
         have hc : (n + 1).choose 2 = n.choose 2 + n := by
           have := Nat.choose_succ_succ' n 1
-          simpa [Nat.choose_one_right, add_comm] using this
+          simpa [add_comm] using this
         rw [hc]
 
 theorem pow_mul_mul_pow_inv_eq_of_comm {a b z : E} (hza : z * a = a * z)
@@ -114,13 +119,13 @@ theorem comap_le_commutator_of_stem (π : E →* G) (hπ : Function.Surjective �
     exact commutator_le_right (H₁ := ⊤) (H₂ := W) hx
   let ρ' : E ⧸ D →* G ⧸ K := QuotientGroup.lift D ρ hDle
   have hρ' : ∀ x : E, ρ' (x : E ⧸ D) = 1 ↔ x ∈ W := fun x => by
-    simp only [ρ', QuotientGroup.lift_mk]
+    simp only [ρ']
     exact hρ x
   have hsurj : Function.Surjective ρ' := by
     intro y
     obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective y
     obtain ⟨e, rfl⟩ := hπ g
-    exact ⟨(e : E ⧸ D), by simp only [ρ', QuotientGroup.lift_mk]; rfl⟩
+    exact ⟨(e : E ⧸ D), by simp only [ρ']; rfl⟩
 
   have hcent' : ρ'.ker ≤ center (E ⧸ D) := by
     intro x hx
@@ -364,7 +369,7 @@ theorem one_add_smul_pow (m : ℕ) (x : R) (A : Matrix (Fin 2) (Fin 2) R) :
     refine ⟨(l : R) • (A * A) + B + x • (B * A), ?_⟩
     rw [pow_succ, hB]
     simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc,
-      mul_smul_comm, smul_add, smul_smul]
+      mul_smul_comm, smul_smul]
     module
 
 end CongruenceKernelExponent
@@ -545,7 +550,7 @@ theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [SpecialLinearGroup.map_apply_coe, Matrix.map_apply]
       using ‹_›
 
 end Lifting
@@ -572,16 +577,16 @@ theorem one_add_smul_pow_three (n : ℕ) (c : R) (A : Matrix (Fin 2) (Fin 2) R) 
   induction n with
   | zero =>
     refine ⟨0, ?_⟩
-    simp [Nat.choose_eq_zero_of_lt (show 0 < 2 from Nat.zero_lt_two)]
+    simp
   | succ l ih =>
     obtain ⟨B, hB⟩ := ih
     refine ⟨((l.choose 2 : ℕ) : R) • (A * A * A) + B + c • (B * A), ?_⟩
     have hc2 : (l + 1).choose 2 = l.choose 2 + l := by
       have := Nat.choose_succ_succ' l 1
-      simpa [Nat.choose_one_right, add_comm] using this
+      simpa [add_comm] using this
     rw [pow_succ, hB, hc2]
     simp only [Nat.cast_add, Nat.cast_succ, add_mul, mul_add, one_mul, mul_one, smul_mul_assoc,
-      mul_smul_comm, smul_add, smul_smul]
+      mul_smul_comm, smul_smul]
     module
 
 end ThreeTermBinomial
@@ -627,6 +632,7 @@ section Inl_P2B_Filtration
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace Ihara
 p2m_export "Ihara" "HasTrivialSchurMultiplier"
@@ -696,7 +702,7 @@ scoped instance congFilt_normal (a : ℕ) : (congFilt q m a).Normal where
 
 theorem congFilt_of_self_le {a : ℕ} (ha : m ≤ a) : congFilt q m a = ⊥ := by
   ext g
-  simp only [mem_congFilt_iff, Subgroup.mem_bot]
+  simp only [Subgroup.mem_bot]
   constructor
   · rintro ⟨A, hA⟩
     have hq0 : ((q : ZMod (q ^ m)) ^ a) = 0 := by
@@ -899,7 +905,7 @@ theorem det_one_add_smul_fin_two {R : Type*} [CommRing R] (c : R)
     (1 + c • X).det = 1 + c * Matrix.trace X + c ^ 2 * X.det := by
   rw [Matrix.one_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   ring
 
@@ -939,7 +945,7 @@ theorem congFilt_exists_pow_q (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m) [NeZ
     have hdetZ : Z.det = X.det + qm * a * X 1 1 := by
       rw [hZ, Matrix.det_fin_two, Matrix.det_fin_two, hY]
       simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.empty_val', mul_zero, add_zero]
       ring
     rw [htrZ, hdetZ]

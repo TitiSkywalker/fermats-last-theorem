@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_isUnramifiedOutside_of_forall_ramificationIdx_eq_one
 
 set_option autoImplicit false

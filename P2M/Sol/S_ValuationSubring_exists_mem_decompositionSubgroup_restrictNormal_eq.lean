@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
 
 open scoped Pointwise
@@ -264,7 +270,7 @@ theorem exists_poly_unit_coeff [Algebra.IsAlgebraic M L] (A₀ : ValuationSubrin
     rw [this, hp', hg', Polynomial.eval_map, ← Polynomial.aeval_def, hgx]
   · have := congrArg (fun q : L[X] => q.coeff j) hp'
     simp only [Polynomial.coeff_map, hg', hgj, map_one, Subring.coe_subtype] at this
-    exact Subtype.ext (by simpa using this)
+    exact Subtype.ext (this)
 
 theorem eq_of_center_eq [Algebra.IsAlgebraic M L] {V V' : ValuationSubring L}
     (hV : LiesOverVal V A₀) (hV' : LiesOverVal V' A₀)
@@ -558,8 +564,7 @@ theorem solution
         mul_inv_cancel, AlgEquiv.one_apply]
     rw [this]
     have hτ' := congrArg (fun S : ValuationSubring M => m ∈ S) hτ
-    simp only [eq_iff_iff, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def,
-      ValuationSubring.mem_comap] at hτ'
+    simp only [eq_iff_iff, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def] at hτ'
     exact hτ'
   have h2 : LiesOverVal A (A.comap (algebraMap M L)) := rfl
   obtain ⟨ρ, hρ⟩ := exists_smul_eq_of_liesOverVal h1 h2
@@ -569,7 +574,7 @@ theorem solution
     rw [mul_smul]
     have : (ρ.restrictScalars K) • (σ₀ • A) = ρ • (σ₀ • A) := by
       ext x
-      simp only [ValuationSubring.mem_smul_pointwise_iff_exists, AlgEquiv.smul_def]
+      simp only [ValuationSubring.mem_smul_pointwise_iff_exists]
       rfl
     rw [this, hρ]
   ·

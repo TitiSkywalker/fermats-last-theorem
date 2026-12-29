@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem sum_divisors_mul_ite (N p k : ℕ) (hN : 0 < N) (g : ℕ → R) :
     obtain ⟨⟨hdk, hk⟩, hpd⟩ := hd
     exact ⟨⟨Nat.mul_dvd_mul_left N hdk, Nat.mul_ne_zero hN.ne' hk⟩, Nat.mul_dvd_mul_left N hpd⟩
   · intro d hd
-    simp only [Finset.mem_filter, Nat.mem_divisors] at hd
+    simp only [Finset.mem_filter] at hd
     obtain ⟨-, ⟨t, rfl⟩⟩ := hd
     show N * (N * p * t / N) = N * p * t
     rw [mul_assoc, Nat.mul_div_cancel_left _ hN]
@@ -74,7 +79,7 @@ theorem sum_divisors_mul_ite (N p k : ℕ) (hN : 0 < N) (g : ℕ → R) :
     show N * d / N = d
     exact Nat.mul_div_cancel_left d hN
   · intro d hd
-    simp only [Finset.mem_filter, Nat.mem_divisors] at hd
+    simp only [Finset.mem_filter] at hd
     obtain ⟨-, ⟨t, rfl⟩⟩ := hd
     show g (N * k / (N * p * t)) = g (k / (N * p * t / N))
     rw [mul_assoc, Nat.mul_div_cancel_left _ hN, Nat.mul_div_mul_left _ _ hN]
@@ -171,8 +176,8 @@ theorem slotSubst_eq_subst_map (p : ℕ) (c : Kˣ) (j : ℕ) (h : MvPowerSeries.
 theorem expand_slotFamily (p N : ℕ) (hN : N ≠ 0) (c : Kˣ) (j : ℕ) (i : Fin 2) :
     PowerSeries.expand N hN (slotFamily K p c j i) = slotFamily K (N * p) c (N * j) i := by
   fin_cases i
-  · simp [slotFamily, PowerSeries.expand_C, map_mul, map_pow, PowerSeries.expand_X, ← pow_mul]
-  · simp [slotFamily, PowerSeries.expand_C, map_mul, map_pow, PowerSeries.expand_X, ← pow_mul, mul_tsub]
+  · simp [slotFamily, PowerSeries.expand_C, map_pow, PowerSeries.expand_X, ← pow_mul]
+  · simp [slotFamily, PowerSeries.expand_C, map_pow, PowerSeries.expand_X, ← pow_mul, mul_tsub]
 
 theorem slotSubst_mul (p N : ℕ) [NeZero N] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
     (f : MvPowerSeries (Fin 2) ℤ) :

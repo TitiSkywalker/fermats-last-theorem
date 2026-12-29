@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_germToFunctionField_eq_zero_of_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ord_placeOfPoint_ffEquiv_symm_germToFunctionField_eq_zero_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_ord_placeOn_germ_eq_zero_of_isUnit_section
 
 set_option autoImplicit false
@@ -84,7 +87,7 @@ theorem solution
     intro i x
     have e := congrArg (fun f => f.base x)
       (IsIso.inv_hom_id_assoc (𝔛.efib A hA ρ hρ) (𝔛.comp A hA ρ hρ i ≫ bcMap (ΓM M H) hj ρ (IsLocalRing.residue ↥A) rfl))
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e ⊢
+    simp only [TopCat.comp_app] at e ⊢
     exact e
   have key : (𝔛.comp A hA ρ hρ 1 ≫ bcMap (ΓM M H) hj ρ (IsLocalRing.residue ↥A) rfl).base
       ((pullback.snd (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1)).base n) =
@@ -94,7 +97,7 @@ theorem solution
       (show pullback.snd (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1) ≫ 𝔛.comp A hA ρ hρ 1 ≫ bcMap (ΓM M H) hj ρ (IsLocalRing.residue ↥A) rfl =
           pullback.fst (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1) ≫ 𝔛.comp A hA ρ hρ 0 ≫ bcMap (ΓM M H) hj ρ (IsLocalRing.residue ↥A) rfl from by
         rw [← Category.assoc, ← pullback.condition, Category.assoc])
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at e ⊢
+    simp only [TopCat.comp_app] at e ⊢
     exact e
   have hx1 : (𝔛.efib A hA ρ hρ ≫ 𝔛.comp A hA ρ hρ 1 ≫ bcMap (ΓM M H) hj ρ (IsLocalRing.residue ↥A) rfl).base
       ((inv (𝔛.efib A hA ρ hρ)).base ((pullback.snd (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1)).base n)) ∈ U' := by

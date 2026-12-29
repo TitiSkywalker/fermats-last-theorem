@@ -1,25 +1,24 @@
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Theorems.Thm_ModularCurve_exists_finset_place_eq_of_ord_jqModC_sub_pos
-import Theorems.Thm_ModularCurve_modularFunctionFieldBar_eq_modularFunctionFieldC
-import Theorems.Thm_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_evalEval_ne_zero
-import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_Polynomial_exists_root_reducing_to_simple_root
-import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_ord_jBar_sub_eq_one_of_ne_zero_of_ne
-import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_finrank
-import Theorems.Thm_ModularCurve_CompEq_finrank_adjoin_jBar_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
-import Theorems.Thm_ModularCurve_minpoly_jqNModC_eq
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Theorems.Thm_ModularCurve_exists_finset_place_eq_of_ord_jqModC_sub_pos
+public import Theorems.Thm_ModularCurve_modularFunctionFieldBar_eq_modularFunctionFieldC
+public import Theorems.Thm_ModularCurve_finite_setOf_ord_jGeomGen_sub_pos
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+public import Theorems.Thm_Polynomial_exists_root_reducing_to_simple_root
+public import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
+public import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_ord_jBar_sub_eq_one_of_ne_zero_of_ne
+public import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_finrank
+public import Theorems.Thm_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
+public import Theorems.Thm_ModularCurve_minpoly_jqNModC_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_finset_forall_exists_sp_eq_forall_inertia_smul_eq
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.B3.instIsElliptic_goodModel
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_nodeEquivOfPlaces_apply ModularCurve.widthOfPlaces_mk ModularCurve.smulNodePairEmb_apply ModularCurve.card_nodePairsOfPlaces ModularCurve.smulNodePair_snd ModularCurve.smulNodePair_fst ModularCurve.coe_nodeEquivOfPlaces_symm_apply ModularCurve.gamma0PairMap_gen ModularCurve.moduliPointMapRingHom_mk ModularCurve.Gamma0Pair.mk.injEq ModularCurve.ModuliPoint.j_mk ModularCurve.Gamma0Pair.mk.sizeOf_spec ModularCurve.gamma0PairMap_toCurve WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero WeierstrassCurve.ratPointHom_apply WeierstrassCurve.ratPointMap_zero AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some
@@ -30,6 +29,7 @@ attribute [-simp] HahnSeries.coeff_hahnTwist ModularCurve.HahnSpecialise.coe_spe
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -314,7 +314,7 @@ theorem exists_pow_red_eq_one (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp hi
     have hu : IsUnit (q : ℤ) := (isPrimitive_iff_isUnit_of_C_dvd.mp hprim) _ hdvd
     have hq1 : (q : ℤ).natAbs = 1 := Int.isUnit_iff_natAbs_eq.mp hu
-    exact (Fact.out : q.Prime).one_lt.ne' (by simpa using hq1)
+    exact (Fact.out : q.Prime).one_lt.ne' (hq1)
 
   have h1 : aeval a₀ p₁ = 0 := by
     apply Subtype.val_injective
@@ -353,7 +353,7 @@ theorem exists_pow_red_eq_one (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+
     omega
   · have := FiniteField.pow_card_sub_one_eq_one x hx0
     have := congrArg (fun z : E => (z : k)) this
-    simpa [hx] using this
+    simpa using this
 
 theorem exists_teichmuller (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k) (a₀ : A) :
     ∃ a : A, red a = red a₀ ∧ ∀ σ ∈ A.inertiaSubgroupIn ℚ, σ (a : L) = a := by
@@ -365,7 +365,7 @@ theorem exists_teichmuller (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k
   have hmk : (m : k) ≠ 0 := fun h => hqm ((CharP.cast_eq_zero_iff k q m).mp h)
   have hmonic : (Polynomial.X ^ m - Polynomial.C (1 : A)).Monic := monic_X_pow_sub_C (1 : A) hm0
   have hmap : (Polynomial.X ^ m - Polynomial.C (1 : A)).map red = Polynomial.X ^ m - Polynomial.C 1 := by
-    simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C, map_one, Polynomial.map_one]
+    simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, map_one, Polynomial.map_one]
   have hroot : ((Polynomial.X ^ m - Polynomial.C (1 : A)).map red).IsRoot (red a₀) := by
     rw [hmap, IsRoot.def, eval_sub, eval_pow, eval_X, eval_C, hm, sub_self]
   have hsimple : ¬ (derivative ((Polynomial.X ^ m - Polynomial.C (1 : A)).map red)).IsRoot (red a₀) := by
@@ -379,7 +379,7 @@ theorem exists_teichmuller (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k
     have h := hζroot
     rw [IsRoot.def, eval_sub, eval_pow, eval_X, eval_C, sub_eq_zero] at h
     have := congrArg (fun z : A => (z : L)) h
-    simpa using this
+    exact this
   exact ValuationSubring.smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one A (Fact.out : q.Prime)
     (liesOverPrime_of_red q red) hσ hqm hζm
 
@@ -498,7 +498,7 @@ theorem exists_centre_B (dataN : ModularPolynomialData N) (u : Place L (modularF
 theorem dedekindPsi_pos : 0 < dedekindPsi N := by
   unfold dedekindPsi
   have h1 : (1 : ℕ) ∈ N.divisors.filter Squarefree := by
-    simp [Nat.mem_divisors, NeZero.ne N, squarefree_one]
+    simp [Nat.mem_divisors, NeZero.ne N]
   calc 0 < N / 1 := by rw [Nat.div_one]; exact Nat.pos_of_ne_zero (NeZero.ne N)
     _ ≤ ∑ d ∈ N.divisors with Squarefree d, N / d :=
         Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1

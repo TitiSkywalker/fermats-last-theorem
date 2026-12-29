@@ -1,28 +1,33 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Theorems.Thm_ModularForm_weierstrassP_torsion_qExpansion_package
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Adjoin.PowerBasis
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.LinearDisjoint
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Theorems.Thm_ModularForm_weierstrassP_torsion_qExpansion_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_frickeFunction_modularity_package
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ def smulLatticeEquiv (a : ℂ) (ha : a ≠ 0) (L : PeriodPair) :
 theorem weierstrassP_smulPeriodPair (a : ℂ) (ha : a ≠ 0) (L : PeriodPair) (z : ℂ) :
     weierstrassP (smulPeriodPair a ha L) (a * z) = a⁻¹ ^ 2 * weierstrassP L z := by
   have key : ∀ u : ℂ, 1 / (a * u) ^ 2 = a⁻¹ ^ 2 * (1 / u ^ 2) := fun u => by
-    simp [one_div, mul_pow, inv_pow, mul_comm]
+    simp [mul_pow, inv_pow, mul_comm]
   simp only [weierstrassP]
   rw [← (smulLatticeEquiv a ha L).tsum_eq, ← tsum_mul_left]
   congr with l
@@ -259,7 +264,7 @@ theorem span_SL2_basis_change {a b c d : ℤ} (hdet : a * d - b * c = 1) (ω₁ 
   have hdetC : (a : ℂ) * d - b * c = 1 := by exact_mod_cast hdet
   refine le_antisymm (Submodule.span_le.mpr ?_) (Submodule.span_le.mpr ?_)
   · rw [Set.insert_subset_iff, Set.singleton_subset_iff]
-    exact ⟨Submodule.mem_span_pair.mpr ⟨a, b, by simp [zsmul_eq_mul]⟩,
+    exact ⟨Submodule.mem_span_pair.mpr ⟨a, b, by simp⟩,
            Submodule.mem_span_pair.mpr ⟨c, d, by simp [zsmul_eq_mul]⟩⟩
   · rw [Set.insert_subset_iff, Set.singleton_subset_iff]
     refine ⟨Submodule.mem_span_pair.mpr ⟨d, -b, ?_⟩,
@@ -376,7 +381,7 @@ def vecMulSL (N : ℕ) (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : Fin 2 → ZMod
 
 lemma vecMulSL_apply (N : ℕ) (a : Fin 2 → ZMod N) (γ : SL(2, ℤ)) (j : Fin 2) :
     vecMulSL N a γ j = a 0 * (γ 0 j : ℤ) + a 1 * (γ 1 j : ℤ) := by
-  simp [vecMulSL, Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+  simp [vecMulSL, Matrix.vecMul, Fin.sum_univ_two, Matrix.map_apply]
 
 theorem weierstrassP_frickeTorsionPt_slash {N : ℕ} [NeZero N] (a : Fin 2 → ZMod N)
     (γ : SL(2, ℤ)) (τ : ℍ) :
@@ -416,7 +421,7 @@ lemma weierstrassP_frickeTorsionPt_neg {N : ℕ} [NeZero N] (a : Fin 2 → ZMod 
   have h := weierstrassP_torsionPt_lift_irrel (N := N) (-a) τ
       (-((a 0).val : ℤ)) (-((a 1).val : ℤ))
       (by push_cast; simp [ZMod.natCast_val, ZMod.cast_id])
-      (by push_cast; simp [ZMod.natCast_val, ZMod.cast_id])
+      (by push_cast; simp [ZMod.cast_id])
   rw [← h, ← (periodPairOfTau τ).weierstrassP_neg]
   congr 1
   unfold frickeTorsionPt
@@ -827,7 +832,7 @@ theorem solution (N : ℕ) [NeZero N]
     have hshape : (f a * ModularForm.discriminant : ℍ → ℂ) =
         (-(1 / 2592) : ℂ) • frickeH N (a 0).val (a 1).val := by
       funext τ
-      simp only [Pi.mul_apply, Pi.smul_apply, smul_eq_mul, hfeq a τ]
+      simp only [Pi.mul_apply, Pi.smul_apply, hfeq a τ]
       rw [show ModularForm.discriminant τ = (⇑CuspForm.discriminant) τ from
         (congrFun CuspForm.coe_discriminant τ).symm, frickeF_mul_discriminant]
       ring
@@ -868,8 +873,8 @@ theorem solution (N : ℕ) [NeZero N]
     have ha' : (![a 0, (s : ZMod N) * a 1] : Fin 2 → ZMod N) ≠ 0 := by
       intro h00
       apply ha
-      have e0 : a 0 = 0 := by simpa using congrFun h00 0
-      have e1 : (s : ZMod N) * a 1 = 0 := by simpa using congrFun h00 1
+      have e0 : a 0 = 0 := congrFun h00 0
+      have e1 : (s : ZMod N) * a 1 = 0 := congrFun h00 1
       have e1' : a 1 = 0 := (hsu.mul_right_eq_zero).mp e1
       funext j
       fin_cases j <;> simp [e0, e1']

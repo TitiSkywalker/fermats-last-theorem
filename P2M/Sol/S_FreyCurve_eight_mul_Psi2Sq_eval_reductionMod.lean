@@ -1,8 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_FreyPackage
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Theorems.Thm_FreyPackage_freyCurveInt_map
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Theorems.Thm_FreyPackage_freyCurveInt_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyCurve_eight_mul_Psi2Sq_eval_reductionMod
 
 open Polynomial WeierstrassCurve

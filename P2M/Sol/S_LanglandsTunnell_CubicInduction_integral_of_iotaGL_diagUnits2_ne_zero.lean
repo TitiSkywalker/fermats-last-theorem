@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_of_iotaGL_diagUnits2_ne_zero
 
@@ -17,7 +23,7 @@ private theorem valued_ratPrimeAt_lt_one : Valued.v (ratPrimeAt v) < 1 := by
   have h1 : v.valuation ℚ (Ideal.absNorm v.asIdeal : ℚ) < 1 := by
     have h := (IsDedekindDomain.HeightOneSpectrum.valuation_lt_one_iff_mem (K := ℚ) v
       (Ideal.absNorm v.asIdeal : 𝓞 ℚ)).mpr (Ideal.absNorm_mem v.asIdeal)
-    simpa using h
+    exact h
   have h2 := IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' (K := ℚ) v
     (Ideal.absNorm v.asIdeal : ℚ)
   have h3 := map_natCast (algebraMap ℚ (v.adicCompletion ℚ)) (Ideal.absNorm v.asIdeal)
@@ -35,7 +41,7 @@ private theorem iotaGL_diagUnits2_mul_upperUnipotent3 (t₁ t₂ : (v.adicComple
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, upperUnipotent3]
+    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
   field_simp
 
 private theorem mem_integers_of_forall_psi_mul_eq_one (ψv : AddChar (v.adicCompletion ℚ) ℂ)

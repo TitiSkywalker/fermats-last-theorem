@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PrimeSpectrum_exists_locallyConstant_forall_apply_eq_iff
 
 set_option autoImplicit false
@@ -33,6 +39,6 @@ theorem solution
 
   refine (IsLocallyConstant.iff_isOpen_fiber).mpr fun i => ?_
   have : g ⁻¹' {i} = (basicOpen (e i) : Set (PrimeSpectrum R)) := by
-    ext x; simpa using hchar i x
+    ext x; exact hchar i x
   rw [this]
   exact (basicOpen (e i)).isOpen

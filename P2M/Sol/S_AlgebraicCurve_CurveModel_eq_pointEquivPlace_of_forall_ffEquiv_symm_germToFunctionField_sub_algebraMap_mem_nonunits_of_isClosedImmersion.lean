@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_eq_pointEquivPlace_of_forall_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_of_isClosedImmersion
 
 set_option autoImplicit false
@@ -92,8 +98,7 @@ theorem ev_eq_stalkClosedPointTo {X : Scheme.{u}} (z : Spec (CommRingCat.of K) �
   have h2 := congrArg (fun φ => φ.hom t) H
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
   rw [h2]
-  simp only [ev, RingHom.comp_apply, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, CommRingCat.hom_comp,
-    Scheme.Hom.appLE]
+  simp only [ev, RingHom.comp_apply, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, CommRingCat.hom_comp]
   congr 3
 
 theorem ev_chart {X : Scheme.{u}} {Y : Scheme.{u}} (f : X ⟶ Y) {B : Type u} [CommRing B]
@@ -128,7 +133,7 @@ theorem ev_chart {X : Scheme.{u}} {Y : Scheme.{u}} (f : X ⟶ Y) {B : Type u} [C
     rw [h1, h2, Category.assoc, h3', h4, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
       Category.assoc, Iso.inv_hom_id, Category.comp_id]
   have := congrArg (fun φ : CommRingCat.of B ⟶ CommRingCat.of K => φ.hom b) hcomp
-  simpa using this
+  exact this
 
 noncomputable def cst {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of K)) (U : X.Opens) (c : K) : Γ(X, U) :=
   (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom
@@ -157,7 +162,7 @@ theorem ev_cst {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of K)) (z : Spec (C
       rfl
     rw [← Category.assoc (Scheme.Hom.appTop g), this, Category.id_comp, Iso.inv_hom_id]
   have := congrArg (fun φ : CommRingCat.of K ⟶ CommRingCat.of K => φ.hom c) hcomp
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at this
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.id_apply] at this
   exact this
 
 theorem ffEquiv_symm_germToFunctionField_cst {L : Type v} [Field L] [Algebra K L] (N : CurveModel K L)
@@ -213,7 +218,7 @@ theorem solution
   subst hf
 
   have hzf : z.1 ≫ (h ≫ pullback.fst _ _) = Spec.map (CommRingCat.ofHom β) ≫ ι := by
-    simpa only [Category.assoc] using hz
+    simpa only using hz
   have hpt : z.1.base (IsLocalRing.closedPoint K) ∈ (h ≫ pullback.fst _ _) ⁻¹ᵁ (ι ''ᵁ ⊤) := by
     show (z.1 ≫ (h ≫ pullback.fst _ _)).base (IsLocalRing.closedPoint K) ∈ ι ''ᵁ ⊤
     rw [hzf, Scheme.Hom.image_top_eq_opensRange]
@@ -277,7 +282,7 @@ theorem solution
     subst hU
     have h0 : κ'.appLE (κ' ''ᵁ ⊤) ⊤ e' = (κ'.appIso ⊤).hom := (Scheme.Hom.appIso_hom' κ' ⊤).symm
     have h1 := congrArg (fun ψ => ψ.hom s) (κ'.appIso ⊤).hom_inv_id
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at h1
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id] at h1
     rw [h0, h1]
     simp
   have hle : (⊤ : (Spec (CommRingCat.of (B ⊗[R₀] K))).Opens) ≤ κ' ⁻¹ᵁ ((pullback.fst g (Spec.map (CommRingCat.ofHom toK))) ⁻¹ᵁ (ι ''ᵁ ⊤)) := by
@@ -350,7 +355,7 @@ theorem solution
       rw [h4]
       have h5 := congrArg (fun χ => χ.hom c) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom
           ((Algebra.TensorProduct.includeRight : K →ₐ[R₀] B ⊗[R₀] K).toRingHom)))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h5
+      simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h5
       exact h5.symm
     simp only [ΘP, RingHom.comp_apply]
     show _ = cst (pullback.snd g (Spec.map (CommRingCat.ofHom toK))) ((pullback.fst g (Spec.map (CommRingCat.ofHom toK))) ⁻¹ᵁ (ι ''ᵁ ⊤)) c
@@ -425,7 +430,7 @@ theorem solution
     | tmul b c =>
       have : b ⊗ₜ[R₀] c = Algebra.TensorProduct.includeLeftRingHom b *
           (Algebra.TensorProduct.includeRight : K →ₐ[R₀] B ⊗[R₀] K) c := by
-        simp [Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.includeRight_apply,
+        simp [Algebra.TensorProduct.includeRight_apply,
           Algebra.TensorProduct.tmul_mul_tmul]
       rw [this, map_mul]
       exact good_mul _ _ (good_left b) (good_right c)
@@ -458,7 +463,7 @@ theorem solution
       have := valuation_eq_one_of_add (good_all t') hval_c
       simpa using this
     have hst' := congrArg φ hst
-    simp only [map_mul, TopCat.Presheaf.stalk_open_algebraMap] at hst'
+    simp only [map_mul] at hst'
 
     have hφgerm : ∀ u : Γ(N.C, ((h ≫ pullback.fst _ _) ⁻¹ᵁ (ι ''ᵁ ⊤))), φ ((N.C.presheaf.germ ((h ≫ pullback.fst _ _) ⁻¹ᵁ (ι ''ᵁ ⊤)) _ hpt).hom u) = rd u := by
       intro u

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import P2M.Util
-import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_contentHom_eq_finprod_and_mem_sup_unitIdelesOutside_iff
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import P2M.Util
+public import P2M.Sol.S_IsDedekindDomain_FiniteAdeleRing_exists_contentHom_eq_finprod_and_mem_sup_unitIdelesOutside_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsDedekindDomain

@@ -1,13 +1,14 @@
-import Definitions.Def_ModularCurve_JZeroNaiveHeight
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import Theorems.Thm_ModularCurve_JZero_ptsum_pointHt_le_divNaiveHeight
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_JZeroNaiveHeight
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+public import Theorems.Thm_ModularCurve_JZero_ptsum_pointHt_le_divNaiveHeight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_heightForm_le
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.jqNModC_one ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong
@@ -16,6 +17,7 @@ attribute [-simp] ModularCurve.eisensteinNumerator_eleven ModularCurve.eisenstei
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 attribute [local instance] AlgebraicCurve.finiteDimensional_adjoin_range
 
@@ -57,7 +59,7 @@ private theorem mwb1Minor_coeff_le {M : Type*} [Field M] {r : ℕ}
     v (MvPolynomial.coeff e (mwb1Minor M r a)) ≤ 1 := by
   unfold mwb1Minor
   simp only [MvPolynomial.coeff_sub, MvPolynomial.coeff_X']
-  split_ifs <;> simp [v.map_one]
+  split_ifs <;> simp
 
 private theorem mwb1Minor_support_card {M : Type*} [Field M] {r : ℕ} (a : Fin r × Fin r) :
     (mwb1Minor M r a).support.card ≤ 2 := by
@@ -67,7 +69,7 @@ private theorem mwb1Minor_support_card {M : Type*} [Field M] {r : ℕ} (a : Fin 
     unfold mwb1Minor
     refine Finset.Subset.trans (MvPolynomial.support_sub ..) ?_
     refine Finset.union_subset ?_ ?_ <;>
-      simp [MvPolynomial.support_X, Finset.singleton_subset_iff]
+      simp [MvPolynomial.support_X]
   have h2 : ({Finsupp.single ((a.1 : Fin r), (a.2 : Fin r)) 1,
       Finsupp.single ((a.2 : Fin r), (a.1 : Fin r)) 1} :
       Finset ((Fin r × Fin r) →₀ ℕ)).card ≤ 2 := by
@@ -81,7 +83,7 @@ private theorem mwb1Minor_sum_le {M : Type*} [Field M] {r : ℕ}
   calc ((AddMonoidAlgebra.coeff (mwb1Minor M r a)).sum fun _ c => v c)
       ≤ ∑ _e ∈ (mwb1Minor M r a).support, (1 : ℝ) :=
         Finset.sum_le_sum fun e _ => mwb1Minor_coeff_le v a e
-    _ = ((mwb1Minor M r a).support.card : ℝ) := by simp [MvPolynomial.support]
+    _ = ((mwb1Minor M r a).support.card : ℝ) := by simp
     _ ≤ 2 := by exact_mod_cast mwb1Minor_support_card a
 
 private theorem mwb1_prod_map_le_pow {ι : Type*} (s : Multiset ι) (f : ι → ℝ)
@@ -578,7 +580,7 @@ private theorem mwb1_erase_deg_le (N : ℕ) [NeZero N]
   have hsum : (D.sum fun _ n => n) = (g' : ℤ) := by
     have hunfold : Divisor.degree (K := AlgebraicClosure ℚ)
         (F := ↥(modularFunctionFieldBar N)) D = D.sum fun v n => n * v.deg := by
-      simp [Divisor.degree, Finsupp.liftAddHom_apply]
+      simp [Divisor.degree]
     rw [hunfold] at hdegD
     rw [← hdegD]
     exact Finsupp.sum_congr fun v _ => by rw [hdeg1, Nat.cast_one, mul_one]

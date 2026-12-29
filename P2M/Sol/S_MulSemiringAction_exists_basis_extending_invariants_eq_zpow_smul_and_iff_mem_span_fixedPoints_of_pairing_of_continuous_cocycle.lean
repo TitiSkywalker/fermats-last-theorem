@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MulSemiringAction_exists_basis_extending_invariants_eq_zpow_smul_and_iff_mem_span_fixedPoints_of_pairing_of_continuous_cocycle
 
 set_option autoImplicit false
@@ -159,7 +165,7 @@ theorem solution
         intro k
         have h := congrArg (fun x => Φ x k) hg
         simp only [map_add, map_sum, map_smul, map_zero, smul_eq_mul, hΦ, LinearMap.add_apply,
-          LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.zero_apply, horth, huB, mul_zero,
+          LinearMap.sum_apply, LinearMap.smul_apply, horth, huB, mul_zero,
           Finset.sum_const_zero, zero_add, mul_ite, mul_one] at h
         rwa [Finset.sum_ite_eq, if_pos (Finset.mem_univ k)] at h
       have hg' : ∑ i, g (Sum.inl i) • v i = 0 := by
@@ -422,7 +428,7 @@ theorem solution
         b.ext fun x => by rw [LinearMap.flip_apply, hbas, LinearMap.zero_apply]
       intro w
       have := congrArg (fun f => f w) hzero
-      simpa using this
+      exact this
     rw [hw'eq]
     exact sum_smul_mem_span_fixedPoints v' d hdfix
 

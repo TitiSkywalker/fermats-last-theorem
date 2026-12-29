@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Definitions.Def_NumberField_PrimeNormSums
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import Definitions.Def_FrobeniusDensity_PrimeSums
+public import Definitions.Def_NumberField_PrimeNormSums
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
 
 set_option autoImplicit false
@@ -323,7 +329,7 @@ theorem term_LSeries_eq (s : ℝ) (n : ℕ) :
 
 theorem rayClassLSeries_eq_tsum (h𝔣 : 𝔣 ≠ ⊥) {s : ℝ} (hs : 1 < s) :
     M4aTorus.rayClassLSeries K 𝔣 χ s = ∑' I : Ideal (𝓞 K), term χ s I := by
-  rw [rayClassLSeries_eq_LSeries χ h𝔣 (by simpa using hs), LSeries]
+  rw [rayClassLSeries_eq_LSeries χ h𝔣 (hs), LSeries]
   have hfib := (summable_term χ h𝔣 hs).hasSum.tsum_fiberwise Ideal.absNorm
   rw [← hfib.tsum_eq]
   refine tsum_congr fun n => ?_
@@ -477,14 +483,14 @@ theorem finite_absNorm_le (N : ℕ) : {v : HeightOneSpectrum (𝓞 K) | Ideal.ab
   refine (Set.Finite.biUnion (Set.finite_Iic N) fun n _ => Ideal.finite_setOf_absNorm_eq (S := 𝓞 K) n).subset ?_
   rintro _ ⟨v, hv, rfl⟩
   simp only [Set.mem_setOf_eq] at hv
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_Iic]
+  simp only [Set.mem_iUnion, Set.mem_Iic]
   exact ⟨_, hv, rfl⟩
 
 theorem finite_ideal_absNorm_le (N : ℕ) : {I : Ideal (𝓞 K) | Ideal.absNorm I ≤ N}.Finite := by
   refine (Set.Finite.biUnion (Set.finite_Iic N) fun n _ => Ideal.finite_setOf_absNorm_eq (S := 𝓞 K) n).subset ?_
   intro I hI
   simp only [Set.mem_setOf_eq] at hI
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_Iic]
+  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
   exact ⟨_, hI, rfl⟩
 
 def TN (N : ℕ) : Finset (HeightOneSpectrum (𝓞 K)) := (finite_absNorm_le (K := K) N).toFinset
@@ -543,8 +549,7 @@ theorem tendsto_tsum_Fac (h𝔣 : 𝔣 ≠ ⊥) {s : ℝ} (hs : 1 < s) :
     tsum_of_norm_bounded ((hwt.subtype _).hasSum) fun I => norm_term_le χ h𝔣 s _
   refine h1.trans ?_
   set B : Set (Ideal (𝓞 K)) := {I | I ∉ SN (K := K) N} with hB
-  have hR : (∑' I : {I // I ∉ SN (K := K) N}, wt s (I : Ideal (𝓞 K))) = ∑' I, B.indicator (wt s) I := by
-    exact tsum_subtype B (wt s)
+  have hR : (∑' I : {I // I ∉ SN (K := K) N}, wt s (I : Ideal (𝓞 K))) = ∑' I, B.indicator (wt s) I := tsum_subtype B (wt s)
   rw [tsum_subtype ((Fac (TN N))ᶜ) (wt s), hR]
   refine Summable.tsum_le_tsum (fun I => ?_) (hwt.indicator _) (hwt.indicator _)
   by_cases hI0 : I = ⊥

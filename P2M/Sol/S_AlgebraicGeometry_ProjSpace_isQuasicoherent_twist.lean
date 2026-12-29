@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_isQuasicoherent_twist
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem restrictFun_mul_pow_eq {V : X.Opens} (s : Γ(X, V)) (z : Γ(X, X.basicOp
     (h : restrictFun (X.basicOpen_le s) a = z * restrictFun (X.basicOpen_le s) (s ^ n)) {n' : ℕ} (hn : n ≤ n') :
     restrictFun (X.basicOpen_le s) (s ^ (n' - n) * a) = z * restrictFun (X.basicOpen_le s) (s ^ n') := by
   rw [map_mul, h, show n' = n + (n' - n) by omega, Nat.add_sub_cancel_left]
-  simp only [map_pow, map_mul, pow_add]
+  simp only [map_pow, map_mul]
   ring
 
 section Pieces
@@ -109,7 +115,7 @@ theorem torsion [IsSeparated π] [IsAffineHom φ] (y : (twist π φ m).obj U.1) 
     intro j
     have h1 : restrictFun (inf_le_inf_right (pullbackChart φ j) (X.basicOpen_le f)) ((y : twistObj π φ m U.1).val j) = 0 := by
       have := congrArg (fun g : twistObj π φ m (X.basicOpen f) => g.val j) hy
-      simp only [twist_res_val, twistObj.zero_val, Pi.zero_apply] at this
+      simp only [twist_res_val, Pi.zero_apply] at this
       exact this
     have h2 := congrArg (restrictFun (basicOpen_fV_le_inf φ U f j)) h1
     rw [restrictFun_restrictFun, map_zero] at h2

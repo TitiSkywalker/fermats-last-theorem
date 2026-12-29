@@ -1,6 +1,12 @@
-import Mathlib.SetTheory.Cardinal.Finite
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularForm_HeckeOperator
+module
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularForm_HeckeOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

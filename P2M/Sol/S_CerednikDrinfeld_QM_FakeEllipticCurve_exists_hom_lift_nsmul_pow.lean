@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_natural_forall_eq_nsmul_pow_of_isFormalCoordinates
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_spec_comp_eq_of_natural
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_span_eq_top_and_forall_exists_lift_away_of_isNilpotent
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_natural_forall_eq_nsmul_pow_of_isFormalCoordinates
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_hom_lift_nsmul_pow
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ theorem map_nilEval {σ : Type} [Fintype σ] [DecidableEq σ] {B' B'' : Type} [C
 theorem constantCoeff_nthSeries {g : ℕ} (F : MvFormalGroup g B) (m : ℕ) (i : Fin g) :
     MvPowerSeries.constantCoeff (F.nthSeries m i) = 0 := by
   induction m generalizing i with
-  | zero => simp [MvFormalGroup.nthSeries_zero]
+  | zero => simp
   | succ m ih =>
       rw [MvFormalGroup.nthSeries_succ]
       have h0 : ∀ j : Fin g ⊕ Fin g, MvPowerSeries.constantCoeff (Sum.elim (F.nthSeries m) (fun j => MvPowerSeries.X j) j) = 0 := by
@@ -159,7 +164,7 @@ theorem nilEval_nthSeries_of_mem {g : ℕ} (F : MvFormalGroup g B) {B' : Type} [
   induction m with
   | zero =>
       refine ⟨fun i => by simp, fun i => ?_⟩
-      simp [MvFormalGroup.nthSeries_zero, MvFormalGroup.nilEval]
+      simp [MvFormalGroup.nilEval]
   | succ m ih =>
       obtain ⟨ihmem, iheq⟩ := ih
       have hmem : ∀ j : Fin g ⊕ Fin g, Sum.elim ((fun t : Fin g → B' => F.nilMul k t u)^[m] 0) u j ∈ J := by
@@ -495,7 +500,7 @@ theorem solution
           change Spec.map (CommRingCat.ofHom mki) ≫ Spec.map (CommRingCat.ofHom (algebraMap B Ci)) =
             Spec.map (CommRingCat.ofHom qmi) ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker (algebraMap B B₀)).map (algebraMap B C)))) ≫
               Spec.map (CommRingCat.ofHom (algebraMap B C))
-          simp only [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+          simp only [← Spec.map_comp]
           rfl
         · rw [schemeHomOverComp_coe, schemeHomOverComp_coe]; exact hxil
         · rw [schemeHomOverComp_coe, schemeHomOverComp_coe]; exact hyil

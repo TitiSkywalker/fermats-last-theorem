@@ -1,6 +1,11 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeProj
-import P2M.Util
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_HeckeProj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeProj_surjective
 p2m_open "ModularCurve P2MW.S_ModularCurve_heckeProj_surjective.ModularCurve"
 

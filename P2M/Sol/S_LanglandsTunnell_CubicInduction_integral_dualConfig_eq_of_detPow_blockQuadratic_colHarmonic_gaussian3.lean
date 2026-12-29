@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_detPow_blockQuadratic_colHarmonic_gaussian3
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ variable (E : Matrix (Fin 2) (Fin 2) ℝ) (a₁ a₂ : ℝ) (v : Fin 2 → ℝ)
 def MD (a₁ a₂ : ℝ) (v : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 3) ℝ := !![v 0 / a₁, 0, 1; v 1 / a₁, a₂⁻¹, 0]
 
 theorem mul_MD_zero (i : Fin 2) : (E * MD a₁ a₂ v) i 0 = (E.mulVec v) i / a₁ := by
-  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct] <;> ring
+  fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec] <;> ring
 
 theorem mul_MD_one (i : Fin 2) : (E * MD a₁ a₂ v) i 1 = E i 1 * a₂⁻¹ := by
   fin_cases i <;> simp [MD, Matrix.mul_apply, Fin.sum_univ_two]
@@ -123,14 +128,14 @@ noncomputable def D (k : ℕ) (x : ℝ) : ℂ := iteratedDeriv k Gc x
 theorem contDiff_Gc : ContDiff ℝ (⊤ : ℕ∞) Gc := by
   have h1 : ContDiff ℝ (⊤ : ℕ∞) (fun x : ℝ => (x : ℂ)) := Complex.ofRealCLM.contDiff
   have : Gc = fun x : ℝ => Complex.exp (-((Real.pi : ℂ) * (x : ℂ) ^ 2)) := by
-    funext x; simp [Gc, Complex.ofReal_exp]
+    funext x; simp [Gc]
   rw [this]
   exact Complex.contDiff_exp.comp ((contDiff_const.mul (h1.pow 2)).neg)
 
 theorem hasDerivAt_Gc (x : ℝ) : HasDerivAt Gc (-(2 * Real.pi * x) * Gc x) x := by
   have h1 : HasDerivAt (fun y : ℝ => -(Real.pi * y ^ 2)) (-(Real.pi * (2 * x))) x := by
     have := ((hasDerivAt_pow 2 x).const_mul Real.pi).neg
-    simp [pow_one] at this
+    simp at this
     exact this
   have h2 := (Real.hasDerivAt_exp _).comp x h1
   have h3 := h2.ofReal_comp
@@ -153,7 +158,7 @@ noncomputable def ech (ξ x : ℝ) : ℂ := Complex.exp (-(2 * Real.pi * Complex
 theorem norm_ech (ξ x : ℝ) : ‖ech ξ x‖ = 1 := by
   rw [ech, Complex.norm_exp]
   have : (-(2 * Real.pi * Complex.I * (ξ : ℂ) * (x : ℂ))).re = 0 := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_re]
   rw [this, Real.exp_zero]
 
 theorem continuous_ech (ξ : ℝ) : Continuous (ech ξ) := by
@@ -201,8 +206,7 @@ theorem integral_term (k : ℕ) (ξ : ℝ) : ∫ x, term k ξ x = cst ^ k * D k 
 
 theorem deriv_D (k : ℕ) (x : ℝ) : deriv (D k) x = D (k + 1) x := (hasDerivAt_D k x).deriv
 
-theorem hasDerivAt_ofReal' (x : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 x := by
-  simpa using (hasDerivAt_id x).ofReal_comp
+theorem hasDerivAt_ofReal' (x : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 x := (hasDerivAt_id x).ofReal_comp
 
 theorem D_one (x : ℝ) : D 1 x = -(2 * (Real.pi : ℂ) * (x : ℂ)) * Gc x := by
   rw [show D 1 x = deriv (D 0) x from (deriv_D 0 x).symm, show D 0 = Gc from funext D_zero]
@@ -291,7 +295,7 @@ theorem solution
     intro v
     have h : (E⁻¹.mulVec (E.mulVec v)) 1 = v 1 := by
       rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdetU, Matrix.one_mulVec]
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
+    simpa [Matrix.mulVec, dotProduct] using h
   set ξ : Fin 2 → ℝ := ![(a : ℝ) * a₁ * ρ₀, (a : ℝ) * a₁ * ρ₁] with hξ
   set Cst : ℂ := (((E 0 0 : ℝ) : ℂ) - Complex.I * ((E 1 0 : ℝ) : ℂ)) ^ n *
       (Real.exp (-(Real.pi * (a₂⁻¹ ^ 2 * (E 0 1 ^ 2 + E 1 1 ^ 2) + (E 0 0 ^ 2 + E 1 0 ^ 2)))) : ℂ) with hCst
@@ -309,7 +313,7 @@ theorem solution
     intro v
     rw [psiInf_ofReal a psiInf hpsiInf, ech, ech, ← Complex.exp_add]
     congr 1
-    simp only [hξ, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [hξ, Matrix.cons_val_zero]
     have : (a : ℝ) * -(v 1) = -((a : ℝ) * a₁ * ρ₀ * ((E.mulVec v) 0 / a₁) + (a : ℝ) * a₁ * ρ₁ * ((E.mulVec v) 1 / a₁)) := by
       rw [← hrow v]; field_simp; try ring
     rw [this]
@@ -336,10 +340,10 @@ theorem solution
       rw [hS]
       beta_reduce
       rw [hg, hchar]
-      simp only [mul_MD_zero, mul_MD_one, mul_MD_two, hCst, hQ, hκ, T, term, pow_zero, pow_one, one_mul]
+      simp only [mul_MD_zero, mul_MD_one, mul_MD_two, hCst, hQ, hκ, T, term, pow_zero, one_mul]
       push_cast
       ring_nf
-      simp only [Complex.I_sq, hI3, hI4]
+      simp only [Complex.I_sq, hI4]
       ring_nf
     have hQint : Integrable Q := by
       rw [hQ]
@@ -377,7 +381,7 @@ theorem solution
             push_cast
             field_simp
             ring_nf
-            simp only [Complex.I_sq, hI3, hI4, hI5, hI6]
+            simp only [Complex.I_sq, hI3, hI4, hI5]
             ring_nf
   ·
     set Q : (Fin 2 → ℝ) → ℂ := fun u =>
@@ -389,10 +393,10 @@ theorem solution
       rw [hS]
       beta_reduce
       rw [hg, hchar]
-      simp only [mul_MD_zero, mul_MD_one, mul_MD_two, hCst, hQ, hκ, hl0, hl1, T, term, pow_zero, pow_one, one_mul]
+      simp only [mul_MD_zero, mul_MD_one, mul_MD_two, hCst, hQ, hκ, hl0, hl1, T, term, pow_zero, pow_one]
       push_cast
       ring_nf
-      simp only [Complex.I_sq, hI3, hI4]
+      simp only [Complex.I_sq, hI4]
       ring_nf
     have i30 := (integrable_T 3 0 ξ).const_mul l0
     have i21 := (integrable_T 2 1 ξ).const_mul (2 * Complex.I * l0 + l1)
@@ -424,7 +428,7 @@ theorem solution
             rw [hQval]
             simp only [D_zero, D_one, D_two, D_three, cst_eq]
             rw [hCst, hκ, hl0, hl1]
-            simp only [hξ, Matrix.cons_val_zero, Matrix.cons_val_one, hρ₀, hρ₁, hEdef, Matrix.of_apply, Gc, pow_zero, pow_one,
+            simp only [hξ, Matrix.cons_val_zero, Matrix.cons_val_one, hρ₀, hρ₁, hEdef, Matrix.of_apply, Gc, pow_one,
               Nat.cast_one]
             have hdet' : (((|(Matrix.of e).det| : ℝ)) : ℂ) ≠ 0 := by exact_mod_cast (abs_ne_zero.mpr he)
             have hexp : Real.exp (-(Real.pi * ((a : ℝ) * a₁ * (Matrix.of e)⁻¹ 1 0) ^ 2)) * Real.exp (-(Real.pi * ((a : ℝ) * a₁ * (Matrix.of e)⁻¹ 1 1) ^ 2)) =
@@ -434,5 +438,5 @@ theorem solution
             push_cast
             field_simp
             ring_nf
-            simp only [Complex.I_sq, hI3, hI4, hI5, hI6]
+            simp only [Complex.I_sq, hI3, hI4, hI6]
             ring_nf

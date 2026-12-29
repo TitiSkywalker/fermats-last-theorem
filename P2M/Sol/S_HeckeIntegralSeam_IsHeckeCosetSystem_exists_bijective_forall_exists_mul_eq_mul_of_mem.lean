@@ -1,5 +1,11 @@
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeIntegralSeam_IsHeckeCosetSystem_exists_bijective_forall_exists_mul_eq_mul_of_mem
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem exists_mul_reps_eq (hsys : IsHeckeCosetSystem U g reps) {u : G} (hu : u 
   rw [QuotientGroup.eq] at h
   refine ⟨(reps (leftPerm hsys hu i))⁻¹ * (u * reps i), ?_, by group⟩
   have := U.inv_mem h
-  simpa [mul_inv_rev] using this
+  simpa using this
 
 theorem leftPerm_injective (hsys : IsHeckeCosetSystem U g reps) {u : G} (hu : u ∈ U) :
     Function.Injective (leftPerm hsys hu) := by
@@ -44,7 +50,7 @@ theorem leftPerm_injective (hsys : IsHeckeCosetSystem U g reps) {u : G} (hu : u 
   apply hsys.mk_injective
   change (QuotientGroup.mk (reps i) : G ⧸ U) = QuotientGroup.mk (reps j)
   rw [QuotientGroup.eq] at hmk ⊢
-  simpa [mul_inv_rev, mul_assoc] using hmk
+  simpa [mul_inv_rev] using hmk
 
 theorem leftPerm_surjective (hsys : IsHeckeCosetSystem U g reps) {u : G} (hu : u ∈ U) :
     Function.Surjective (leftPerm hsys hu) := by
@@ -56,7 +62,7 @@ theorem leftPerm_surjective (hsys : IsHeckeCosetSystem U g reps) {u : G} (hu : u
   rw [← mk_mul_eq_mk_leftPerm hsys hu i]
   rw [QuotientGroup.eq] at hi ⊢
   have := U.inv_mem hi
-  simpa [mul_inv_rev, mul_assoc] using this
+  simpa [mul_assoc] using this
 
 end KcPermR1
 end IsHeckeCosetSystem

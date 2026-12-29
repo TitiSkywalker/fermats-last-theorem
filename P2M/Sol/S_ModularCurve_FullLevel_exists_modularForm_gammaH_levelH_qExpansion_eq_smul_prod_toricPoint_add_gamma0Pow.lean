@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import Theorems.Thm_ModularCurve_toricPoint_level_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+public import Theorems.Thm_ModularCurve_toricPoint_level_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_modularForm_gammaH_levelH_qExpansion_eq_smul_prod_toricPoint_add_gamma0Pow
 
 set_option autoImplicit false
@@ -125,7 +130,7 @@ theorem heckeDiagMatrix_mul_mapGL (hN : N ≠ 0) (γ : SL(2, ℤ)) (e : ℤ) (he
   have he' : ((γ 1 0 : ℤ) : ℝ) = (N : ℝ) * (e : ℝ) := by exact_mod_cast he
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [hN, Matrix.mul_apply, Fin.sum_univ_two, conjUp, he'] <;> ring
+    simp [hN, Matrix.mul_apply, Fin.sum_univ_two, he'] <;> ring
 
 def diagQ (hN : N ≠ 0) : GL (Fin 2) ℚ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(N : ℚ), 0; 0, 1]
@@ -179,7 +184,7 @@ theorem exists_conjUp_mem [NeZero N] (γ : SL(2, ℤ))
     exact h
   refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
   · rw [Gamma1_mem]
-    refine ⟨by simpa using ha, by simpa using hd, ?_⟩
+    refine ⟨ha, hd, ?_⟩
     rw [conjUp_apply_one_zero]
     push_cast
     rw [mul_comm (N : ZMod N) (M : ZMod N), ZMod.natCast_self, mul_zero, zero_mul]

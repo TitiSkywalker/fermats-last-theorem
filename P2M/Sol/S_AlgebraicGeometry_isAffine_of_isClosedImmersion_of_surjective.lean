@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_isNilpotent_ker
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_le_isNilpotent_mem_ideal_of_le_nilradical
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isAffine_of_isClosedImmersion_of_surjective
 
 set_option autoImplicit false
@@ -72,7 +77,7 @@ theorem cone_app_comp_subschemeι (s : Cone (diagram I)) (J : NilpIdeal I) :
       @CategoryStruct.comp Scheme _ s.pt (⊥ : NilpIdeal I).1.subscheme X (s.π.app (op ⊥))
         (⊥ : NilpIdeal I).1.subschemeι := by
   have w := s.w ((homOfLE (bot_le : (⊥ : NilpIdeal I) ≤ J)).op)
-  dsimp only [Functor.const_obj_obj, diagram, Opposite.unop_op] at w
+  dsimp only [diagram, Opposite.unop_op] at w
   rw [← Scheme.IdealSheafData.inclusion_subschemeι (bot_le : (⊥ : NilpIdeal I).1 ≤ J.1),
     ← Category.assoc]
   exact congrArg (fun φ => φ ≫ (⊥ : NilpIdeal I).1.subschemeι) w

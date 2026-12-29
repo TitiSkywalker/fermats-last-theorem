@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Submodule_iInf_sup_pow_smul_top_eq_of_le_jacobson
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

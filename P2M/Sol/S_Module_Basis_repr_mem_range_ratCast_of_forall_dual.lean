@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Basis_repr_mem_range_ratCast_of_forall_dual
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem exists_sum_smul_eq_of_algebraMap {K : Type*} [Field K] [Algebra K ℂ]
   rw [Submodule.restrictScalars_mem] at h3
   have h4 : Φ '' s = Set.range (fun m : s => (algebraMap K ℂ) ∘ (m : E → K)) := by
     ext y
-    simp only [Set.mem_image, Set.mem_range, Subtype.exists, exists_prop]
+    simp only [Set.mem_range, Subtype.exists, exists_prop]
     constructor
     · rintro ⟨z, hz, rfl⟩; exact ⟨z, hz, rfl⟩
     · rintro ⟨z, hz, rfl⟩; exact ⟨z, hz, rfl⟩
@@ -104,14 +110,14 @@ theorem main
       eq_ratCast, col, β, hq, hr]
     rw [haOf e.2]
     conv_rhs => rw [hsum]
-    simp [map_sum, map_smul, smul_eq_mul]
+    simp [map_sum, map_smul]
   obtain ⟨x, hx⟩ := exists_sum_smul_eq_of_algebraMap col β c hc
 
   let h' : V := ∑ i, ((x i : ℚ) : ℂ) • b i
   have hval : ∀ e : s, (e : V →ₗ[ℂ] ℂ) h' = (e : V →ₗ[ℂ] ℂ) h := by
     intro e
     have hxe := congrFun hx e
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, col, β] at hxe
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, β] at hxe
 
     have hxeC : ∑ i, ((x i : ℚ) : ℂ) * (q (aOf e.2) i : ℂ) = (r (aOf e.2) : ℂ) := by
       have := congrArg (fun t : ℚ => (t : ℂ)) hxe
@@ -119,7 +125,7 @@ theorem main
       exact this
     simp only [hq, hr] at hxeC
     rw [← haOf e.2]
-    simp only [h', map_sum, map_smul, smul_eq_mul]
+    simp only [h', map_sum, map_smul]
     exact hxeC
   have heq : h' = h := by
     have h0 : h' - h = 0 := hs_sep _ fun ψ hψ => by
@@ -128,7 +134,7 @@ theorem main
     exact sub_eq_zero.mp h0
   have hcoord : b.repr h i = ((x i : ℚ) : ℂ) := by
     rw [← heq]
-    simp [h', map_sum, map_smul, Module.Basis.repr_self, Finsupp.single_apply]
+    simp [h', map_smul, Module.Basis.repr_self, Finsupp.single_apply]
   exact ⟨x i, hcoord.symm⟩
 
 end RatCoords

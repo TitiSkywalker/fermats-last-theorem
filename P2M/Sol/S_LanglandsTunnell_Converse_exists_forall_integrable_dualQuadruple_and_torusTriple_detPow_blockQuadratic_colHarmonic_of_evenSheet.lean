@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_blockQuadratic_colHarmonic_of_evenSheet
 
 set_option autoImplicit false
@@ -143,7 +148,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -179,7 +184,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -252,8 +257,8 @@ theorem measurable_quasiChar (u : ℂ) (e : ZMod 2) : Measurable (ArchR.quasiCha
   unfold ArchR.quasiChar
   refine ((Complex.measurable_ofReal.comp measurable_abs).pow_const _).mul ?_
   by_cases h : e = 0
-  · simp only [h, if_true]; exact measurable_const
-  · simp only [h, if_false]; exact measurable_sign_coe
+  · simp only [h]; exact measurable_const
+  · simp only [h]; exact measurable_sign_coe
 
 end K7RA5c
 
@@ -328,7 +333,7 @@ theorem ae_snd_ne_zero : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.2.1 ≠ 0 := by
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have hB : ∀ᵐ p : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Ioi 0))), p.1 ≠ 0 :=
     (Measure.quasiMeasurePreserving_fst).ae h0
   exact (Measure.quasiMeasurePreserving_snd).ae hB
@@ -827,7 +832,7 @@ theorem solution
   simp only [Pi.add_apply]
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   have hsplit : ‖((ArchR.quasiChar 0 sP (-t) * ArchR.quasiChar 0 a₀ (-t) * ArchR.quasiChar 0 1 t * ArchR.quasiChar 0 (n : ZMod 2) y₁ * ArchR.quasiChar 0 a₀ y₁) * (W (-t) * (((((y₂ : ℝ) : ℂ) * ArchR.quasiChar 0 1 t) * ((a : ℂ) ^ 2 * ArchR.quasiChar 0 1 t * (((y₂ * y₁)⁻¹ : ℝ) : ℂ)) ^ δ) * (-(((t : ℝ) : ℂ) ^ 2 * ((y₂ : ℝ) : ℂ) ^ 2) + (a : ℂ) ^ 2 * ((y₂⁻¹ : ℝ) : ℂ) ^ 2 + 1 / (2 * (Real.pi : ℂ)) - (a : ℂ) ^ 2 * ((y₁⁻¹ : ℝ) : ℂ) ^ 2 + 2 * (a : ℂ) * ((|t| : ℝ) : ℂ) * ((y₂ : ℝ) : ℂ) * ((y₁⁻¹ : ℝ) : ℂ))) * D.W (ArchR.diagOne (a * |t| * y₂ / y₁))) * ((((|t| : ℝ) : ℂ) ^ (s - 5 / 2 - cP - P₂.centralExponent)) * (((|y₁| : ℝ) : ℂ) ^ (u₀ + n)) * (((y₂ : ℝ) : ℂ) ^ (u₀ - P₂.centralExponent - 3))) * ((Real.exp (-(Real.pi * t ^ 2 * y₂ ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / y₂ ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / y₁ ^ 2)) : ℂ)))‖ = ‖((ArchR.quasiChar 0 sP (-t) * ArchR.quasiChar 0 a₀ (-t) * ArchR.quasiChar 0 1 t * ArchR.quasiChar 0 (n : ZMod 2) y₁ * ArchR.quasiChar 0 a₀ y₁) * (W (-t) * ((((y₂ : ℝ) : ℂ) * ArchR.quasiChar 0 1 t) * ((a : ℂ) ^ 2 * ArchR.quasiChar 0 1 t * (((y₂ * y₁)⁻¹ : ℝ) : ℂ)) ^ δ) * D.W (ArchR.diagOne (a * |t| * y₂ / y₁))) * ((((|t| : ℝ) : ℂ) ^ (s - 5 / 2 - cP - P₂.centralExponent)) * (((|y₁| : ℝ) : ℂ) ^ (u₀ + n)) * (((y₂ : ℝ) : ℂ) ^ (u₀ - P₂.centralExponent - 3))) * ((Real.exp (-(Real.pi * t ^ 2 * y₂ ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / y₂ ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / y₁ ^ 2)) : ℂ)))‖ * ‖(-(((t : ℝ) : ℂ) ^ 2 * ((y₂ : ℝ) : ℂ) ^ 2) + (a : ℂ) ^ 2 * ((y₂⁻¹ : ℝ) : ℂ) ^ 2 + 1 / (2 * (Real.pi : ℂ)) - (a : ℂ) ^ 2 * ((y₁⁻¹ : ℝ) : ℂ) ^ 2 + 2 * (a : ℂ) * ((|t| : ℝ) : ℂ) * ((y₂ : ℝ) : ℂ) * ((y₁⁻¹ : ℝ) : ℂ))‖ := by
-    simp only [norm_mul, norm_pow]; ring
+    simp only [norm_mul]; ring
   have hMpos : 0 ≤ (a ^ 2) ^ δ * M' W (Fp D) a α (β - (δ : ℝ)) (γ + 1 - (δ : ℝ)) (t, y₁, y₂) := by simp only [M']; positivity
   rw [hsplit, ← mul_assoc, B1 t y₁ y₂ ht hy₁ hy₂]
   refine (mul_le_mul_of_nonneg_left (nBQ t y₁ y₂ ht hy₁ hy₂) hMpos).trans (le_of_eq ?_)

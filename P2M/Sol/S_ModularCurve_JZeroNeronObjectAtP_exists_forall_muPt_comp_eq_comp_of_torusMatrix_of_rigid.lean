@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_forall_muPt_comp_eq_comp_of_torusMatrix_of_rigid
 
 set_option autoImplicit false
@@ -246,7 +251,7 @@ theorem exists_redHom_forall_muPt_comp_eq
     congr 2
     apply AddMonoidAlgebra.ringHom_ext
     · intro b
-      simp [AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain_single]
+      simp [AddMonoidAlgebra.mapDomainRingHom_apply]
     · intro g
       simp only [RingHom.comp_apply, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain_single]
       congr 1

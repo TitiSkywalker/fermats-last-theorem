@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicClosure_exists_monoidHom_zmod_units_frobenius_eq_unitOfCoprime
 
 set_option autoImplicit false

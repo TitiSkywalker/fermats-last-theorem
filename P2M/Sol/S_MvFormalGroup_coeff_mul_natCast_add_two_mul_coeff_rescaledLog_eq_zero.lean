@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_mul_natCast_add_two_mul_coeff_rescaledLog_eq_zero
 
 set_option autoImplicit false
@@ -268,7 +274,7 @@ theorem coeff_muJ_XY_mul_XY (j a b : Fin d) :
   classical
   have hX : ∀ x : Fin d ⊕ Fin d, (X x : MvPowerSeries (Fin d ⊕ Fin d) 𝓞) = monomial (Finsupp.single x 1) 1 :=
     fun x => rfl
-  simp only [hX, add_mul, mul_add, monomial_mul_monomial, one_mul, map_add, coeff_monomial]
+  simp only [hX, add_mul, mul_add, monomial_mul_monomial, map_add, coeff_monomial]
 
   have hev : ∀ (x y z : Fin d ⊕ Fin d), ((Finsupp.single x 1 + Finsupp.single y 1 : (Fin d ⊕ Fin d) →₀ ℕ) z) =
       (if x = z then 1 else 0) + (if y = z then 1 else 0) := fun x y z => by
@@ -308,7 +314,7 @@ theorem coeff_muJ_XY_mul_XY (j a b : Fin d) :
   · subst ha; subst hb; simp; norm_num
   · simp [ha, hb]
   · simp [ha, hb]
-  · simp [ha, hb]
+  · simp [ha]
 
 theorem coeff_muJ_prod_XY_pow' (j : Fin d) (m : Fin d →₀ ℕ) (hm : m.degree = 2) :
     coeff (muJ j) (m.prod fun s e => ((X (Sum.inl s) + X (Sum.inr s) : MvPowerSeries (Fin d ⊕ Fin d) 𝓞)) ^ e) =

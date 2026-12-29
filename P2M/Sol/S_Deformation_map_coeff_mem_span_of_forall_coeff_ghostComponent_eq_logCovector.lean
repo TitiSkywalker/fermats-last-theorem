@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import Theorems.Thm_MvFormalGroup_coeff_mem_span_sup_pow_of_forall_coeff_ghostComponent_eq_logCovector_of_slope
-import Theorems.Thm_MvFormalGroup_exists_coeff_mem_span_pow_sub_log_of_isNilpotent_hasseWitt
-import Theorems.Thm_MvFormalGroup_isNilpotent_hasseWittMatrix_nthSeries_of_isLocalRing_cartierDual
-import Theorems.Thm_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
-import Definitions.Def_MvFormalGroup_EndRingV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
+public import Theorems.Thm_MvFormalGroup_coeff_mem_span_sup_pow_of_forall_coeff_ghostComponent_eq_logCovector_of_slope
+public import Theorems.Thm_MvFormalGroup_exists_coeff_mem_span_pow_sub_log_of_isNilpotent_hasseWitt
+public import Theorems.Thm_MvFormalGroup_isNilpotent_hasseWittMatrix_nthSeries_of_isLocalRing_cartierDual
+public import Theorems.Thm_WittVector_coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_map_coeff_mem_span_of_forall_coeff_ghostComponent_eq_logCovector
 
 set_option autoImplicit false
@@ -241,7 +245,7 @@ theorem main
         exact isReduced_of_injective e e.injective
       have key := WittVector.coeff_mem_span_of_ghostComponent_mem_span_pow_of_isReduced p hp hred𝓞
         (WittVector.map (constantCoeff : MvPowerSeries (Fin d) 𝓞 →+* 𝓞) ℓ) M ?_ (M - 1 - n) (by omega)
-      · simpa [WittVector.map_coeff] using key
+      · simpa using key
       · rw [ghostComponent_map]
         have h0 : constantCoeff (WittVector.ghostComponent (M - 1) ℓ) = 0 := by
           rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hℓ (M - 1) (by omega) 0, smul_zero,

@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
-import Theorems.Thm_Complex_eq_zero_of_summable_norm_mul_zpow_of_forall_tsum_mul_zpow_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
+public import Theorems.Thm_Complex_eq_zero_of_summable_norm_mul_zpow_of_forall_tsum_mul_zpow_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_finset_forall_rsLocalIntegral_finsum_mul_eq_sum_cpow_of_forall_lt_cleared_laurent_of_torusShell
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add LocalGL2.swapUnit_val
@@ -109,13 +112,13 @@ theorem val_det_scalarPi :
     ((Matrix.GeneralLinearGroup.det (scalarPi (algebraMap _ (HeightOneSpectrum.adicCompletion ℚ p) ϖ) hπ) : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : (HeightOneSpectrum.adicCompletion ℚ p))
       = algebraMap _ (HeightOneSpectrum.adicCompletion ℚ p) ϖ * algebraMap _ (HeightOneSpectrum.adicCompletion ℚ p) ϖ := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [scalarPi, Matrix.det_fin_two]
+  simp [scalarPi]
 
 theorem val_det_diagZ (d : ℤ) :
     ((Matrix.GeneralLinearGroup.det (diagZ (algebraMap _ (HeightOneSpectrum.adicCompletion ℚ p) ϖ) hπ d) : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : (HeightOneSpectrum.adicCompletion ℚ p))
       = algebraMap _ (HeightOneSpectrum.adicCompletion ℚ p) ϖ ^ d := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [diagZ, Matrix.det_fin_two]
+  simp [diagZ]
 
 theorem val_det_rep (dn : ℤ × ℤ) :
     ((Matrix.GeneralLinearGroup.det (rep p ϖ hπ dn) : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : (HeightOneSpectrum.adicCompletion ℚ p))
@@ -210,7 +213,7 @@ theorem exists_eq_unipotent {x : (GL (Fin 2) (HeightOneSpectrum.adicCompletion �
 theorem det_unipotent (y : (HeightOneSpectrum.adicCompletion ℚ p)) : Matrix.GeneralLinearGroup.det (unipotent y : (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))) = 1 := by
   refine Units.ext ?_
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [unipotent, Matrix.det_fin_two]
+  simp [unipotent]
 
 theorem fS_unip (hAB : ∀ (x : (HeightOneSpectrum.adicCompletion ℚ p)) (g : (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))), A (unipotent x * g) * B (unipotent x * g) = A g * B g) (s : ℂ) :
     ∀ x ∈ (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion ℚ p)).range, ∀ g : (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p)),
@@ -890,7 +893,7 @@ theorem eYQ_eq_piCoeff (u : ℝ) (P : Polynomial ℂ) (mP : ℤ) (σ : ℝ)
       rw [lt_div_iff₀ hlogq]
       have h2 : Real.log ‖z‖ < Real.log r₂ := Real.log_lt_log hnz hz2
       rw [hr₂, Real.log_rpow hqpos] at h2
-      nlinarith
+      linarith
     have h1s := hasSum_eYQ p ϖ hπ hϖ F B hF hB hFB hFfin L hcutL μ₂ μN₂ SQ q Y sC (hint sC hre)
     have h2s := hasSum_piCoeff (Ideal.absNorm p.asIdeal) hq P mP sC
     have hLau2 : (qC p) ^ ((mP : ℂ) * sC) * P.eval ((qC p) ^ (-sC)) =

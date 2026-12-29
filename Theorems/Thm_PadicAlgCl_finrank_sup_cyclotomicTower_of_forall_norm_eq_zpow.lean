@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import P2M.Util
-import P2M.Sol.S_PadicAlgCl_finrank_sup_cyclotomicTower_of_forall_norm_eq_zpow
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import P2M.Util
+public import P2M.Sol.S_PadicAlgCl_finrank_sup_cyclotomicTower_of_forall_norm_eq_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

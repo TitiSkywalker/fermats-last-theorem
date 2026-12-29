@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_heckeT_eq_self_of_jDeg_one_eq_zero_of_jDeg_eq_zero
 
 set_option autoImplicit false
@@ -343,7 +349,7 @@ theorem mul_apply' (x y : SL(2, ℤ)) (i j : Fin 2) :
 theorem inv_apply' (x : SL(2, ℤ)) :
     (x⁻¹ : SL(2, ℤ)) 0 0 = x 1 1 ∧ (x⁻¹ : SL(2, ℤ)) 0 1 = -x 0 1 ∧
       (x⁻¹ : SL(2, ℤ)) 1 0 = -x 1 0 ∧ (x⁻¹ : SL(2, ℤ)) 1 1 = x 0 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp [Matrix.adjugate_fin_two]
 
 @[scoped simp] theorem wMat_00 : (wMat (M := M) (q := q) u v huv) 0 0 = u := rfl
 @[scoped simp] theorem wMat_01 : (wMat (M := M) (q := q) u v huv) 0 1 = -v := rfl
@@ -570,7 +576,7 @@ theorem char_conjL_eq (φ : H1 (M * q) ⊤ A) :
         (stabSub (iotaDeg M (M * q) ⊤ ⊤ 1 h1).range (wElt u v huv))
         (mem_GammaHUpper_iff_eOne_mem_stabSub u v huv h1 hq')) := by
   ext k
-  simp only [MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply]
+  simp only [MonoidHom.comp_apply]
 
   show Multiplicative.ofAdd (φ (Additive.ofMul (conjL (M * q) ⊤ q k))) =
     Multiplicative.ofAdd ((P u v huv h1 hq' φ) (Additive.ofMul ((eOne h1).symm
@@ -595,7 +601,7 @@ theorem jDeg_one_P (φ : H1 (M * q) ⊤ A) :
       = χq.comp (restrictEquiv (eHat u v huv) _ _
           (mem_range_one_iff_eHat_mem_range_q u v huv h1 hq')) := by
     ext y
-    simp only [MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply, hχq]
+    simp only [MonoidHom.comp_apply, hχq]
     show Multiplicative.ofAdd ((P u v huv h1 hq' φ) (Additive.ofMul ((eOne h1).symm y))) =
       Multiplicative.ofAdd (φ (Additive.ofMul ((eQ hq').symm
         (restrictEquiv (eHat u v huv) _ _ (mem_range_one_iff_eHat_mem_range_q u v huv h1 hq') y))))

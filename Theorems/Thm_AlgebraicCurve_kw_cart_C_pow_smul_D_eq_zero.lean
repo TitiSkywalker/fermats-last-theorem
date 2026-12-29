@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_kw_cart_C_pow_smul_D_eq_zero
+module
+public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_kw_cart_C_pow_smul_D_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AlgebraicCurve.KwCfx.kw_cfx_tau_coe AlgebraicCurve.kw_hwcd_dlog_zero AlgebraicCurve.kw_hwcd_mem_regularDifferentials_iff AlgebraicCurve.kw_hwcd_dlog_one
 
 theorem AlgebraicCurve.kw_cart_C_pow_smul_D_eq_zero {K F : Type*} [Field K] [Field F]

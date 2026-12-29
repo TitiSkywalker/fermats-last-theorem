@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TransferHecke
-import Theorems.Thm_HeckeCohomology_heckeH1_natural
-import Theorems.Thm_HeckeCohomology_heckeH1_delta0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import Theorems.Thm_HeckeCohomology_heckeH1_natural
+public import Theorems.Thm_HeckeCohomology_heckeH1_delta0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_exists_eigenvector_H1_or_forall_eq_of_eigenvector_H1_of_shortExact
 
 set_option autoImplicit false

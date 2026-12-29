@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIso_of_isIso_of_isPullback_specMap_of_surjective_of_isNilpotent_of_flat_left
 
 set_option autoImplicit false
@@ -177,7 +183,7 @@ include hiX in
 theorem strMap_comp_stalkMap_apply (x' : X') (i : P) :
     (iX.stalkMap x') (strMap fX (iX.base x') i) = strMap fX' x' (π i) := by
   have h := congrArg (fun k => (k : CommRingCat.of P ⟶ _) i) (strMap_comp_stalkMap₂ π fX fX' iX hiX x')
-  simpa using h
+  exact h
 
 include hiX in
 
@@ -261,7 +267,7 @@ theorem ker_stalkMap_le_map [IsClosedImmersion iX] (x' : X') :
   have k1' : (Scheme.stalkClosedPointTo z).hom ((iX.stalkMap (z.base (IsLocalRing.closedPoint ((X.presheaf.stalk x) ⧸ J)))).hom
       ((X.presheaf.germ U _ hU').hom s)) = qJ.hom ((X.presheaf.germ U x hxU).hom s) := by
     have h := congrArg (fun k => k.hom s) k1
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [RingHom.comp_apply] at h
     exact h
 
   have hvan : ∀ (w : X') (hw : iX.base w ∈ U), w = x' →
@@ -328,7 +334,7 @@ theorem isIso_stalkMap [IsClosedImmersion iX] [IsClosedImmersion iY] (x' : X') :
       (u'.stalkMap x').hom ((iY.stalkMap (u'.base x')).hom (c.hom.hom s)) := by
     intro s
     have h := congrArg (fun k => k.hom s) sq
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h
+    simp only [RingHom.comp_apply] at h
     exact h
 
   have hcσ : strMap fY (u.base (iX.base x')) ≫ c.hom = strMap fY (iY.base (u'.base x')) :=

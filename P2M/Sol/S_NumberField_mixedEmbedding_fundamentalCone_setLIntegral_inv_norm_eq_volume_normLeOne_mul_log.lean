@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_fundamentalCone_setLIntegral_inv_norm_eq_volume_normLeOne_mul_log
 
 set_option autoImplicit false
@@ -110,7 +116,7 @@ theorem volume_slab_inter_norm_lt {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) {t : 
     have hset : fundamentalCone K ∩ {x | mixedEmbedding.norm x ∈ Set.Icc a b} ∩
         {x | mixedEmbedding.norm x < t⁻¹} = ∅ := by
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_Icc, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨⟨-, hax, -⟩, hlt⟩
       linarith
     have hle : min b t⁻¹ - a ≤ 0 := by
@@ -126,7 +132,7 @@ theorem volume_slab_inter_norm_lt {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) {t : 
         (fundamentalCone K ∩ {x | mixedEmbedding.norm x ≤ b} ∩ {x | mixedEmbedding.norm x < t⁻¹}) \
           (fundamentalCone K ∩ {x | mixedEmbedding.norm x < a}) := by
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_Icc, Set.mem_diff, not_and, not_lt]
+      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_diff, not_and, not_lt]
       constructor
       · rintro ⟨⟨hx, hax, hxb⟩, hlt⟩
         exact ⟨⟨⟨hx, hxb⟩, hlt⟩, fun _ => hax⟩

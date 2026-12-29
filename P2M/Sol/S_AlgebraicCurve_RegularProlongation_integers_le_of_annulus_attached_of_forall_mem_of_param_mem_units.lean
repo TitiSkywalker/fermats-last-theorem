@@ -1,9 +1,14 @@
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_integers_le_of_annulus_attached_of_forall_mem_of_param_mem_units
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -62,7 +67,7 @@ theorem evalAt_sub (v : Place K F) (hv : v.IsRational) {f g : F}
 theorem evalAt_pow (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
     (n : ℕ) : v.evalAt (f ^ n) = v.evalAt f ^ n := by
   induction n with
-  | zero => simp [Place.evalAt_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, v.evalAt_mul hv (pow_mem hf n) hf, ih]
 
 theorem ord_prod {ι : Type*} (v : Place K F) (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
@@ -89,7 +94,7 @@ theorem prod_mem_and_inv_mem {ι : Type*} (V : ValuationSubring F) (s : Finset �
     (∏ i ∈ s, f i) ∈ V ∧ (∏ i ∈ s, f i)⁻¹ ∈ V := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [one_mem]
+  | empty => simp
   | insert a s ha ih =>
     have h1 := hf a (Finset.mem_insert_self a s)
     have h2 := ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
@@ -102,7 +107,7 @@ theorem inv_mem_of_isUnit (V : ValuationSubring F) {u : F} (hu : u ∈ V) (h : I
     u⁻¹ ∈ V := by
   obtain ⟨w, hw⟩ := h.exists_right_inv
   have hw' : u * (w : F) = 1 := by
-    have := congrArg Subtype.val hw; simpa using this
+    have := congrArg Subtype.val hw; exact this
   have : u⁻¹ = (w : F) := inv_eq_of_mul_eq_one_right hw'
   rw [this]; exact w.2
 
@@ -157,7 +162,7 @@ theorem solution
       rw [← R.algebraMap_mem_iff]
       obtain ⟨w, hw⟩ := hunit.exists_right_inv
       have hwval : (c • g₀) * (w : F) = 1 := by
-        have := congrArg Subtype.val hw; simpa using this
+        have := congrArg Subtype.val hw; exact this
       have : algebraMap L F c⁻¹ = g₀ * (w : F) := by
         rw [Algebra.smul_def, mul_assoc] at hwval
         rw [map_inv₀]
@@ -267,7 +272,7 @@ theorem solution
     rw [show g' = g * w⁻¹ from rfl, P.ord_mul hgne (inv_ne_zero hwne), Place.ord_inv,
       ord_prod P S _ (fun Q hQ => zpow_ne_zero _ (hene Q (hS Q hQ).1))]
     rw [Finset.sum_congr rfl (fun Q hQ => by rw [Place.ord_zpow, horde P hP Q (hS Q hQ).1])]
-    simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq']
+    simp only [mul_ite, mul_zero, Finset.sum_ite_eq']
     by_cases hPS : P ∈ S
     · rw [if_pos hPS]; ring
     · rw [if_neg hPS, hS' P hP hPS]; ring

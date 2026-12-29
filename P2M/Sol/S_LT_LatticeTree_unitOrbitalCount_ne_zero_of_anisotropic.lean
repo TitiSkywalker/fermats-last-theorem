@@ -1,48 +1,46 @@
-import Definitions.Def_LatticeTreeOrbital
-import Definitions.Def_LatticeTreeBaseChange
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.FinCases
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.WittVector.Complete
-import Mathlib.RingTheory.WittVector.DiscreteValuationRing
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.Data.Complex.Basic
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.GroupTheory.Index
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Ideal.Quotient.Defs
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.RingTheory.Nakayama
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.Filtration
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Definitions.Def_TwistedNormClasses
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeOrbital
+public import Definitions.Def_LatticeTreeBaseChange
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.FinCases
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.RingTheory.WittVector.Complete
+public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.GroupTheory.Index
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Definitions.Def_TwistedNormClasses
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_unitOrbitalCount_ne_zero_of_anisotropic
 
 set_option autoImplicit false
@@ -921,7 +919,7 @@ private theorem mulVec_mem_stdLattice_of_isInteger {X : Matrix (Fin 2) (Fin 2) K
     X *ᵥ w ∈ stdLattice R K := by
   intro i
   have hcoord : (X *ᵥ w) i = X i 0 * w 0 + X i 1 * w 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   rw [hcoord]
   exact IsLocalization.isInteger_add (IsLocalization.isInteger_mul (hX i 0) (hw 0))
     (IsLocalization.isInteger_mul (hX i 1) (hw 1))

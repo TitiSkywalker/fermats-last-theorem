@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsGamma0PowAt_zmultiples_eq_zmultiples_of_isRoot_of_addOrderOf_eq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -124,7 +129,7 @@ theorem solution
         rw [hexp, Finset.mul_sum, Polynomial.eval_finsetSum]
         refine Finset.sum_congr rfl (fun i hi => ?_)
         rw [Finset.mem_range] at hi
-        simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, hf, div_pow]
+        simp only [Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, hf]
         have hsplit : (W.ΨSq a).eval x₁ ^ d = (W.ΨSq a).eval x₁ ^ i * (W.ΨSq a).eval x₁ ^ (d - i) := by
           rw [← pow_add, Nat.add_sub_cancel' (Nat.lt_succ_iff.mp hi)]
         have hui : (W.ΨSq a).eval x₁ ^ i ≠ 0 := pow_ne_zero i hu
@@ -197,7 +202,7 @@ theorem solution
     have hT'card : T'.card = Nat.totient (p ^ k) := by
       rw [hT', Nat.totient_eq_card_coprime]
       congr 1; ext a
-      simp only [Finset.mem_filter, Finset.mem_range, and_congr_right_iff]
+      simp only [Finset.mem_filter, and_congr_right_iff]
       intro _
       rw [Nat.coprime_pow_left_iff (Nat.pos_of_ne_zero hk0), hpp.coprime_iff_not_dvd]
     set R : Finset F := h.roots.toFinset with hR

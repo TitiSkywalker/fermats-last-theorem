@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ProjectiveLineMatrixAction
+module
+public import Mathlib
+public import Definitions.Def_ProjectiveLineMatrixAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace HeckeEis
 
@@ -14,7 +20,7 @@ theorem eval_smul_of_isHomogeneous {σ : Type*} {R : Type*} [CommRing R] {φ : M
   refine Finset.sum_congr rfl fun d hd => ?_
   have hdeg : ∑ i ∈ d.support, d i = n := by
     have h := hφ (MvPolynomial.mem_support_iff.mp hd)
-    simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination, Finsupp.lsum] using h
+    simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination] using h
   simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, hdeg]
   ring
 
@@ -46,7 +52,7 @@ theorem binarySubst_mul (M M' : Matrix (Fin 2) (Fin 2) ℤ) :
   refine MvPolynomial.algHom_ext fun j => ?_
   rw [AlgHom.comp_apply, binarySubst_X, binarySubst_X]
   simp only [Fin.sum_univ_two, Matrix.mul_apply, map_add, map_mul, binarySubst_C, binarySubst_X,
-    Int.cast_add, Int.cast_mul, C_mul]
+    Int.cast_add, Int.cast_mul]
   ring
 
 theorem binarySubst_mem {n : ℕ} (M : Matrix (Fin 2) (Fin 2) ℤ) {F : MvPolynomial (Fin 2) K}
@@ -107,7 +113,7 @@ theorem evalRow_eq_of_unit_mul {F : MvPolynomial (Fin 2) K} (hF : F ∈ BinaryFo
       = (ZMod.castHom (dvd_refl p) K (u : ZMod p)) •
           ![ZMod.castHom (dvd_refl p) K v.1.1, ZMod.castHom (dvd_refl p) K v.1.2] := by
     funext i
-    fin_cases i <;> simp [← h1, ← h2, map_mul]
+    fin_cases i <;> simp [← h1, ← h2]
   unfold evalRow
   rw [hvec, eval_smul_of_isHomogeneous ((MvPolynomial.mem_homogeneousSubmodule _ _).mp hF), hu, one_mul]
 

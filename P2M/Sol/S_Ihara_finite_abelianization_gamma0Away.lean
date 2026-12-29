@@ -1,13 +1,13 @@
-import Definitions.Def_Gamma0Away
-import Mathlib.GroupTheory.Abelianization.Defs
-import Theorems.Thm_Ihara_gamma0Away_hom_factor
-import Theorems.Thm_Ihara_amalgamToGamma0Away_surjective
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
+module
+public import Definitions.Def_Gamma0Away
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Theorems.Thm_Ihara_gamma0Away_hom_factor
+public import Mathlib.GroupTheory.Finiteness
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_finite_abelianization_gamma0Away
 attribute [-instance] Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
@@ -71,7 +71,7 @@ private theorem addHom_int_eq_zero {N q : ℕ} (hq : q.Prime) (hqN : N.Coprime q
       exact this
     rcases mul_eq_zero.1 h' with h'' | h''
     · exact absurd (by exact_mod_cast h'' : Fintype.card (ZMod N)ˣ = 0) hcard
-    · exact Multiplicative.toAdd.injective (by simpa using h'')
+    · exact Multiplicative.toAdd.injective (h'')
 
   have hsurj : Function.Surjective (Abelianization.of : ↥(Ihara.Gamma0Away N q) →* _) :=
     fun x => QuotientGroup.induction_on x fun g => ⟨g, rfl⟩

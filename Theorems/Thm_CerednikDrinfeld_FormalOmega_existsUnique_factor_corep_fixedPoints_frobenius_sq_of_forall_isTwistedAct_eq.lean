@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_existsUnique_factor_corep_fixedPoints_frobenius_sq_of_forall_isTwistedAct_eq
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_existsUnique_factor_corep_fixedPoints_frobenius_sq_of_forall_isTwistedAct_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

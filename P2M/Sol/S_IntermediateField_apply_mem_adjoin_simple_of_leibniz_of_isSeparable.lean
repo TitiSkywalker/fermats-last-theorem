@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_apply_mem_adjoin_simple_of_leibniz_of_isSeparable
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -77,8 +83,7 @@ theorem apply_gen_mem (F : IntermediateField K L) (hF : ∀ x : L, x ∈ F → D
     rw [aeval_def, eval₂_eq_eval_map, eval_eq_sum_range' (n := d + 1) (p := (derivative m).map (algebraMap F L))
       (lt_of_le_of_lt natDegree_map_le (lt_of_le_of_lt (natDegree_derivative_le m) (by omega)))]
     rw [Finset.sum_range_succ' (fun i => c i * i * α ^ (i - 1))]
-    simp only [coeff_map, coeff_derivative, Nat.cast_zero, mul_zero, zero_mul, add_zero, hc, map_mul,
-      Nat.add_sub_cancel]
+    simp only [coeff_map, coeff_derivative, Nat.cast_zero, mul_zero, zero_mul, add_zero, hc, Nat.add_sub_cancel]
     have hlast : m.coeff (d + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
     rw [Finset.sum_range_succ]
     simp [hlast]

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_KeystoneVocab
-import Theorems.Thm_TateCurve_ks17_D2_exports
-import Theorems.Thm_TateCurve_symAdd_sum_regional
-import Theorems.Thm_TateCurve_diffHyp_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
+public import Theorems.Thm_TateCurve_ks17_D2_exports
+public import Theorems.Thm_TateCurve_symAdd_sum_regional
+public import Theorems.Thm_TateCurve_diffHyp_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_symAdd_sum_allParams_unconditional
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
 

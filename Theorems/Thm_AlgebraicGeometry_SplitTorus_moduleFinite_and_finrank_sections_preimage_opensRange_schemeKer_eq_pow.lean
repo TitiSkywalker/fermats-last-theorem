@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_SplitTorus_moduleFinite_and_finrank_sections_preimage_opensRange_schemeKer_eq_pow
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_SplitTorus_moduleFinite_and_finrank_sections_preimage_opensRange_schemeKer_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

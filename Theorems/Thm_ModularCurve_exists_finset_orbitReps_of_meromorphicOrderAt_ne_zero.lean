@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_finset_orbitReps_of_meromorphicOrderAt_ne_zero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import P2M.Sol.S_ModularCurve_exists_finset_orbitReps_of_meromorphicOrderAt_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions
 
 open UpperHalfPlane

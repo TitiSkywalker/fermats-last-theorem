@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
-import Theorems.Thm_AlgebraicGeometry_bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
+public import Theorems.Thm_AlgebraicGeometry_bijective_rTensor_residueField_appLE_of_isIso_pullbackMap_fromSpecResidueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_mem_and_isIso_morphismRestrict_of_isClosedImmersion_pullbackMap_opens_of_isIso_pullbackMap_fromSpecResidueField
 
 set_option autoImplicit false
@@ -129,13 +134,13 @@ theorem solution
   haveI : 𝔭.IsPrime := RingHom.ker_isPrime _
   have hK : RingHom.ker (algebraMap Γ(Y, W) (Y.residueField (q.base x))) = 𝔭.comap (algebraMap Γ(Y, W) Γ(X, U)) := by
     ext r
-    simp only [RingHom.mem_ker, Ideal.mem_comap]
+    simp only [Ideal.mem_comap]
     show (Y.evaluation W (q.base x) hyW).hom r = 0 ↔
       (X.evaluation U x hxU).hom ((q.appLE W U hUW).hom r) = 0
     have hev : (X.evaluation U x hxU).hom ((q.appLE W U hUW).hom r) =
         (q.residueFieldMap x).hom ((Y.evaluation W (q.base x) hyW).hom r) := by
       rw [Scheme.evaluation_naturality_apply]
-      simp only [Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
+      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
       show (X.presheaf.map (homOfLE hUW).op ≫ X.evaluation U x hxU).hom ((q.app W).hom r) = _
       congr 2
       rw [← Scheme.germ_residue, ← Scheme.germ_residue, ← Category.assoc, TopCat.Presheaf.germ_res]
@@ -143,7 +148,7 @@ theorem solution
   have hinj : Function.Injective ((Ideal.Quotient.mkₐ Γ(Y, W) J).toLinearMap.rTensor (Y.residueField (q.base x))) := by
     have hfac : φ.toLinearMap = e.toAlgHom.toLinearMap ∘ₗ (Ideal.Quotient.mkₐ Γ(Y, W) J).toLinearMap := by
       ext a
-      simp only [LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply, Ideal.Quotient.mkₐ_eq_mk, e]
+      simp only [Function.comp_apply, AlgHom.toLinearMap_apply, Ideal.Quotient.mkₐ_eq_mk, e]
       rfl
     have h1 := hbij.1
     rw [hfac, LinearMap.rTensor_comp, LinearMap.coe_comp] at h1

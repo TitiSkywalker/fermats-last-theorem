@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_LanglandsTunnell_C8Character
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinFieldCore
 
 namespace Deep
@@ -539,7 +545,7 @@ private theorem norm_int_cast_eq_one_of_sub_one_mem {α : 𝓞 K}
       : Matrix (Module.Free.ChooseBasisIndex ℤ (𝓞 K))
         (Module.Free.ChooseBasisIndex ℤ (𝓞 K)) (ZMod q)) = 0 := by
     ext i j
-    simp [Matrix.smul_apply, nsmul_eq_mul]
+    simp [Matrix.smul_apply]
   rw [h1, hαeq, map_add, map_one, map_nsmul, map_add, map_one, map_nsmul, h0, add_zero,
     Matrix.det_one]
 
@@ -653,7 +659,7 @@ private theorem raySymbol_normClass_coe {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     ((raySymbol K (normClass K q) (I : FractionalIdeal ((𝓞 K)⁰) K) : (ZMod q)ˣ) : ZMod q)
       = (Ideal.absNorm I : ZMod q) := by
   classical
-  have hI0 : I ≠ 0 := by simpa using hI
+  have hI0 : I ≠ 0 := hI
   have hvcop : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I →
       Nat.Coprime (Ideal.absNorm v.asIdeal) q := by
     intro v hvI
@@ -878,7 +884,7 @@ private theorem intNorm_sub_one_mem_of_sub_one_mem (𝔠 : Ideal (𝓞 k)) (y : 
     have h1 : embO σ (y - 1) ∈ (𝔠.map (algebraMap (𝓞 k) (𝓞 E))).map (embO σ) :=
       Ideal.mem_map_of_mem (embO σ) hy
     rw [Ideal.map_map, embO_comp σ] at h1
-    simpa [map_sub] using h1
+    simpa using h1
   have hPsub : (∏ σ : E →ₐ[k] AlgebraicClosure k, embO σ y) - 1
       ∈ 𝔠.map (algebraMap (𝓞 k) (𝓞 (NCl k E))) :=
     prod_sub_one_mem _ _ _ fun σ _ => hmem σ
@@ -1080,8 +1086,7 @@ private theorem relNormCTM_primeUnit {𝔠 : Ideal (𝓞 k)} {w : HeightOneSpect
     ((relNormCTM k E 𝔠 ⟨primeUnit E w, primeUnit_mem_coprimeToModulus E hw⟩
         : ↥(coprimeToModulus k 𝔠)) : (FractionalIdeal ((𝓞 k)⁰) k)ˣ)
       = primeUnit k (placeUnder' k E w)
-          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := by
-  exact fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
+          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
 
 end HeckeCharacter
 p2m_reactivate "P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinFieldCore.LanglandsTunnell P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinFieldCore.LanglandsTunnell.P2 P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinFieldCore.LanglandsTunnell.P2.Artin P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinFieldCore.M4aP2"
@@ -1250,7 +1255,7 @@ private theorem ker_eq_and_surjective_of_le_of_index_eq_card [Finite T] (φ : A 
 
   have hcard : Nat.card φ.range = Nat.card T := by
     rw [← hkidx, hkerN, hidx]
-  have : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (by simpa using hcard)
+  have : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (hcard)
   exact MonoidHom.range_eq_top.mp this
 
 end LanglandsTunnell.P2.Artin.Count
@@ -1667,7 +1672,7 @@ private theorem artinSymbol_ker_eq_and_surjective_of_family
     simp only [N', ω', dif_pos hp, MonoidHom.comp_apply]
     exact hcompat _ _
   · intro p hp x hx
-    simp only [N', ω', dif_pos hp, MonoidHom.comp_apply] at hx ⊢
+    simp only [N', ω', dif_pos hp] at hx ⊢
     exact hker _ _ hx
   · intro p hp
     simp only [N', P', dif_pos hp, MonoidHom.comp_apply, Pi.evalMonoidHom_apply, Pi.mulSingle_eq_same]

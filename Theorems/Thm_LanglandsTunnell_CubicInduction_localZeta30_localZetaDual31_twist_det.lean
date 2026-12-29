@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_localZeta30_localZetaDual31_twist_det
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_localZeta30_localZetaDual31_twist_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

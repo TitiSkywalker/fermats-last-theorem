@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_OmegaTubes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_OmegaTubes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_natCard_dvd_of_isUnit_of_forall_apply_smul_eq_of_v_apply_eq_mul_zpow
 
 set_option autoImplicit false
@@ -493,7 +499,7 @@ theorem apply_eq_self_of_iterate_eq_self (F : K → K) (S : Set K) (hS : ∀ u �
   have htotal : ∑ k ∈ Finset.range n, (F (F^[k] z) - F^[k] z) =
       (n : K) * (F (F^[k₀] z) - F^[k₀] z) +
         ∑ k ∈ Finset.range n, ((F (F^[k] z) - F^[k] z) - (F (F^[k₀] z) - F^[k₀] z)) := by
-    simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul]; ring
+    simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range]; ring
   have hv1 : Valued.v ((n : K) * (F (F^[k₀] z) - F^[k₀] z)) = Valued.v (F (F^[k₀] z) - F^[k₀] z) := by
     rw [map_mul, hvn, one_mul]
   have : Valued.v (∑ k ∈ Finset.range n, (F (F^[k] z) - F^[k] z)) = Valued.v (F (F^[k₀] z) - F^[k₀] z) := by
@@ -571,7 +577,7 @@ theorem mk_eq_one_of_forall_moebius_eq [IsAlgClosed K] (hunif : IsUnif ϖ) (g : 
   have hg : g = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 (g 0 0) ha) := by
     apply Matrix.GeneralLinearGroup.ext
     intro i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, hb', hc', hda']
+    fin_cases i <;> fin_cases j <;> simp [hb', hc', hda']
   rw [hg, Matrix.ProjGenLinGroup.mk_scalar]
 
 end Tame
@@ -1525,7 +1531,7 @@ theorem solution
     intro z
     obtain ⟨g, hg⟩ := hf.exists_right_inv
     have := congrArg (fun u : ↥(holRing ϖ) => (u : ↥(upperHalfPlane K₀ K) → K) z) hg
-    simp only [Subring.coe_mul, Subring.coe_one, Pi.mul_apply, Pi.one_apply] at this
+    simp only [Subring.coe_mul, Pi.mul_apply, Pi.one_apply] at this
     exact left_ne_zero_of_mul_eq_one this
 
   obtain ⟨h₀, μ, α, β, γ, δ, hh₀, -, hμ, hdet, hφ, honto, hrot⟩ :=
@@ -1573,7 +1579,7 @@ theorem solution
     obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (hlim (Units.mk0 _ hm0))
     refine ⟨N, fun k hk z hz => (v_lt_iff_vRestrict_lt K _ _).2 ?_⟩
     have h__af := hN k hk ⟨z, hz⟩
-    simp only [Units.val_mk0] at h__af
+    simp only at h__af
     exact h__af
 
   obtain ⟨s, hs⟩ := IsAlgClosed.exists_eq_mul_self p

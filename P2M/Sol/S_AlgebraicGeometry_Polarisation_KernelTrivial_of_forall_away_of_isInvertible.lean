@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_KernelTrivial_of_forall_away_of_isInvertible
 
 set_option autoImplicit false
@@ -189,7 +194,7 @@ theorem solution
     intro i
     have hc : (ψ i).comp (algebraMap S (Localization.Away (r i))) = (algebraMap R (Localization.Away (s i))).comp φ := by
       ext a
-      simp [s, ψ, Localization.awayMap, IsLocalization.Away.map, IsLocalization.map_eq]
+      simp [s, ψ, Localization.awayMap, IsLocalization.Away.map]
     calc t' i ≫ ι i = Spec.map (CommRingCat.ofHom ((ψ i).comp (algebraMap S (Localization.Away (r i))))) := by
           rw [CommRingCat.ofHom_comp, Spec.map_comp]
       _ = Spec.map (CommRingCat.ofHom ((algebraMap R (Localization.Away (s i))).comp φ)) := by rw [hc]

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_exists_addMonoidHom_finPts_eq_ptsSp_symm_fibreMap_abqFibre
 
 set_option autoImplicit false
@@ -159,7 +164,7 @@ theorem nsmul_clsHom_eq_zero (hΛ : Λ.IsJacobian) (O : JZeroNeronObjectAtP N₀
   have hmx : m • x = 0 := by
     apply Subtype.ext
     show m • (x : JZero (N₀ * p)) = 0
-    have h2 : ((m : ℤ)) • (x : JZero (N₀ * p)) = 0 := by simpa using hx
+    have h2 : ((m : ℤ)) • (x : JZero (N₀ * p)) = 0 := hx
     simpa [natCast_zsmul] using h2
   rw [← map_nsmul, hmx, map_zero]
 

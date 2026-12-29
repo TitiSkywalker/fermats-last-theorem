@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isOpenImmersion_of_isIso_stalkMap_of_locallyOfFiniteType
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem solution
   haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
 
   obtain ⟨V, hV, g, hg1, hg2⟩ := spread_out_of_isGermInjective (sX := 𝟙 Y) (sY := f) (x := f x) (y := x)
-    rfl (inv (f.stalkMap x)) (by simp [TopCat.Presheaf.stalkSpecializes_refl])
+    rfl (inv (f.stalkMap x)) (by simp)
   rw [Category.comp_id] at hg2
 
   let W₀ : X.Opens := f ⁻¹ᵁ V

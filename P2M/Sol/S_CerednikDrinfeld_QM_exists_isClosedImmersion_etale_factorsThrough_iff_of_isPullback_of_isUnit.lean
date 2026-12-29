@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_finite_flat_closedSubgroupScheme_of_torsion_genericFibre
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_factor_of_flat_of_genericFibre_iso
-import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_schemeNsmul_of_isUnit
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isReduced_schemeKer_of_flat_schemeNsmul_of_isUnit
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_pullback_snd_of_isClosedImmersion_of_nsmul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_finite_flat_closedSubgroupScheme_of_torsion_genericFibre
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_factor_of_flat_of_genericFibre_iso
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_schemeNsmul_of_isUnit
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isReduced_schemeKer_of_flat_schemeNsmul_of_isUnit
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_pullback_snd_of_isClosedImmersion_of_nsmul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_isClosedImmersion_etale_factorsThrough_iff_of_isPullback_of_isUnit
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -145,7 +147,7 @@ theorem push_injective {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) :
     Function.Injective (fun z : SchemeHomOver t (lev₀ ≫ fP) => push lev₀ z) := by
   intro x y h
   have h' := congrArg Subtype.val h
-  simp only [push_coe] at h'
+  simp only at h'
   exact Subtype.ext ((cancel_mono lev₀).1 h')
 
 omit [Mono lev₀] in
@@ -289,7 +291,7 @@ theorem main (L : RelativeGroupLaw R f) (hc : L.IsCommutative) (h𝒜 : AbelianS
   haveI : LocallyOfFiniteType fP := by haveI := hP.smooth; infer_instance
   haveI : IsReduced (LP.schemeKer N) :=
     RelativeGroupLaw.isReduced_schemeKer_of_flat_schemeNsmul_of_isUnit (R := K) (K := K)
-      (by intro a b h; simpa using h) LP (fun t x y => hcP t x y) N hNK
+      (by intro a b h; exact h) LP (fun t x y => hcP t x y) N hNK
 
   have htaut : FactorsThrough lev₀ (levPt lev₀ (fP := fP)) := ⟨𝟙 C₀, Category.id_comp _⟩
   have htorsK : LP.nsmul (lev₀ ≫ fP) N (levPt lev₀) = LP.one (lev₀ ≫ fP) := by

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_exists_maximalCompactAway_subset_of_mem_nhds_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_exists_maximalCompactAway_subset_of_mem_nhds_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_mul_eq_of_isKfSmooth_of_forall_placeEmbed_of_mem_maximalCompactAway
 
 set_option autoImplicit false
@@ -205,5 +209,4 @@ theorem solution
       ∀ (kv : GL (Fin 2) (v.adicCompletionIntegers K)) (g : AdelicGL2 (𝓞 K) K),
         φ (g * UnramifiedWhittaker.placeEmbed K v
           (Matrix.GeneralLinearGroup.map (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K)) kv)) = φ g) :
-    ∀ k ∈ maximalCompactAway K S, ∀ g : AdelicGL2 (𝓞 K) K, φ (g * k) = φ g := by
-  exact RS22.apply_mul_eq_of_mem_maximalCompactAway K S φ _hφ _hsph
+    ∀ k ∈ maximalCompactAway K S, ∀ g : AdelicGL2 (𝓞 K) K, φ (g * k) = φ g := RS22.apply_mul_eq_of_mem_maximalCompactAway K S φ _hφ _hsph

@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_linearMap_principalSeries2_of_jacquet_ne_top
 
@@ -231,7 +234,7 @@ theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
 
@@ -250,7 +253,7 @@ theorem unipotent_eq (x : F) : (UnramifiedWhittaker.unipotent x : G) = upperUnip
 
 @[scoped simp] theorem diagonal2_one : diagonal2 p 1 = 1 := by
   ext i j
-  simp [diagonal2, Matrix.one_apply]
+  simp [Matrix.one_apply]
 
 theorem diagonal2_coe' (a : Fin 2 → Fˣ) :
     ((diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F) = !![(a 0 : F), 0; 0, (a 1 : F)] := by
@@ -261,7 +264,7 @@ theorem diagonal2_mul_upperUnipotent2 (a : Fin 2 → Fˣ) (t : F) :
     diagonal2 p a * upperUnipotent2 p t
       = upperUnipotent2 p ((a 0 : F) * t * (((a 1)⁻¹ : Fˣ) : F)) * diagonal2 p a := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_apply]
 
 theorem coe_upper_diag_lower (x : F) (a : Fin 2 → Fˣ) (y : F) :
     ((upperUnipotent2 p x * diagonal2 p a * lowerUnip p y : G) : Matrix (Fin 2) (Fin 2) F)
@@ -678,7 +681,7 @@ theorem exists_eigenfunctional (hJ : ¬ cyc p w₀ ≤ diff p w₀) :
   obtain ⟨lam, hlamM, hlam1⟩ := LinearMap.exists_extend_of_notMem (0 : ↥M →ₗ[ℂ] ℂ) hv₁M (1 : ℂ)
   have hlam0 : ∀ m ∈ M, lam m = 0 := fun m hm => by
     have := LinearMap.congr_fun hlamM ⟨m, hm⟩
-    simpa using this
+    exact this
   refine ⟨lam, ω, v₁, hv₁V, hlam1, fun d hd => hlam0 d (hDM hd), fun v hv a => ?_⟩
 
   have hmem : ρ (diagonal2 p a) v - ω a • v ∈ M := by
@@ -755,7 +758,7 @@ theorem main (hirr : ∀ w ∈ cyc p w₀, w ≠ 0 → w₀ ∈ cyc p w) (hJ : �
         simp only [map_add, Pi.add_apply]
       map_smul' := fun r f => by
         funext g
-        simp only [map_smul, Pi.smul_apply, RingHom.id_apply, smul_eq_mul] }
+        simp only [map_smul, Pi.smul_apply, RingHom.id_apply] }
   have hΦ : ∀ (f : G → ℂ) (g : G), Φ f g = lam (ρ g f) := fun f g => rfl
 
   have hequiv : ∀ (w : G → ℂ) (h : G), Φ (ρ h w) = fun g => Φ w (g * h) := by

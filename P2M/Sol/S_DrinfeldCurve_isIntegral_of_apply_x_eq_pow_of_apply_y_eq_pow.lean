@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_isIntegral_of_apply_x_eq_pow_of_apply_y_eq_pow
 
 set_option autoImplicit false

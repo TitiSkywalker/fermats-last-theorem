@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_tensorProduct_of_algHom_retraction_of_isLocalHom
 
 open scoped TensorProduct
@@ -63,7 +69,7 @@ theorem solution
     exact h1 N hN (Ideal.mem_map_of_mem _ ho)
 
   have e1 : ∀ o : O, algebraMap O (O ⊗[R] A) o = o ⊗ₜ[R] 1 := fun o => by
-    simp [Algebra.TensorProduct.algebraMap_apply]
+    simp
   have h4 : ∀ x : O ⊗[R] A, ∃ o : O,
       x - algebraMap O (O ⊗[R] A) o ∈ (⊥ : Ideal (O ⊗[R] A)).jacobson := by
     intro x

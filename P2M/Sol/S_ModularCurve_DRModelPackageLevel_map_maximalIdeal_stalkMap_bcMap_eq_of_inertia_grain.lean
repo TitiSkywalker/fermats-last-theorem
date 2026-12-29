@@ -1,35 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_ModularCurve_DRResolvedModelChartsLevelRam
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+public import Definitions.Def_ModularCurve_DRResolvedModelChartsLevelRam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_map_maximalIdeal_stalkMap_bcMap_eq_of_inertia_grain
 
 set_option autoImplicit false
@@ -77,7 +68,7 @@ private theorem eq_map_of_comap_eq
       have hmem : (algebraMap O B o - b) ∈ 𝔭 := by
         rw [← neg_sub]; exact 𝔭.neg_mem hbo
       have : (algebraMap O B o - b) ⊗ₜ[O] c = ι (algebraMap O B o - b) * ((1 : B) ⊗ₜ[O] c) := by
-        rw [hι]; simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul]
+        rw [hι]; simp [Algebra.TensorProduct.tmul_mul_tmul]
       rw [this]
       exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem ι hmem)
     | add s t hs ht =>
@@ -168,7 +159,7 @@ private theorem mapsMaxOnto_SpecMap_includeLeft
       (CommRingCat.ofHom (Localization.localRingHom 𝔭.asIdeal 𝔓.asIdeal ι rfl)) := by
     unfold MapsMaxOnto
     exact map_maximalIdeal_eq_of_comap_eq 𝔭.asIdeal hrat 𝔓.asIdeal rfl (Localization.AtPrime 𝔭.asIdeal)
-      (Localization.AtPrime 𝔓.asIdeal) _ (by ext b; simp [Localization.localRingHom_to_map, hι, Algebra.TensorProduct.includeLeft_apply])
+      (Localization.AtPrime 𝔓.asIdeal) _ (by ext b; simp [hι, Algebra.TensorProduct.includeLeft_apply])
   refine mapsMaxOnto_of_arrow_iso _ _ (Arrow.isoMk' _ ((Spec.map (CommRingCat.ofHom ι)).stalkMap 𝔓)
     (StructureSheaf.stalkIso B 𝔭).toCommRingCatIso (StructureSheaf.stalkIso (B ⊗[O] k) 𝔓).toCommRingCatIso ?_) hloc
 
@@ -396,7 +387,7 @@ theorem solution
         ((pullback.fst (𝔓.comp (ResidueField ↥A) (toκ.comp ρO) 0) (𝔓.comp (ResidueField ↥A) (toκ.comp ρO) 1)).base n) := by
     have := congrArg (fun h : pullback (𝔓.comp (ResidueField ↥A) (toκ.comp ρO) 0) (𝔓.comp (ResidueField ↥A) (toκ.comp ρO) 1) ⟶ _ => h.base n)
       (pullback.condition (f := 𝔓.comp (ResidueField ↥A) (toκ.comp ρO) 0) (g := 𝔓.comp (ResidueField ↥A) (toκ.comp ρO) 1))
-    simpa using this.symm
+    exact this.symm
   have hrat₂ := hrat
   rw [← hpt] at hrat₂
   exact E4HunrAlg.mapsMaxOnto_stalkMap_of_isPullback toκ _ _ _ H _ hrat₂

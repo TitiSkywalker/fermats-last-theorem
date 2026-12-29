@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_exists_comp_eq_of_isLocalHom_of_forall_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_spec_glued_charts
 
 set_option autoImplicit false
@@ -60,10 +65,10 @@ theorem solution
     constructor
     · rintro rfl
       obtain ⟨s', hs'⟩ := hspec s
-      refine ⟨⟨s', ?_⟩, Subtype.ext (by simpa using hs')⟩
+      refine ⟨⟨s', ?_⟩, Subtype.ext (hs')⟩
       rw [← hef (spec s), ← Category.assoc, hs', s.2]
     · rintro ⟨a, ha⟩
-      exact hspec_eq s φ ⟨a.1, by simpa using congrArg Subtype.val ha⟩
+      exact hspec_eq s φ ⟨a.1, congrArg Subtype.val ha⟩
   refine ⟨spec, hchar, ?_, ?_⟩
   ·
     intro s s'

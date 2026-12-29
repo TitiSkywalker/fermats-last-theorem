@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
 
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasProd_inv_eval_inducedEulerPoly_of_hasProd
-import P2M.Util
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_hasProd_inv_eval_inducedEulerPoly_of_hasProd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_ne_zero_of_hasProd_inducedEulerPoly_eval_inv
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem eval_inducedEulerPoly_twist (c : HeightOneSpectrum (𝓞 K) → ℂ) (a 
   refine finprod_mem_congr rfl fun 𝔓 h𝔓 => ?_
   rw [mem_primeFibre] at h𝔓
   simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Polynomial.coe_evalRingHom, inducedFactor,
-    Polynomial.eval_sub, Polynomial.eval_C, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, h𝔓, mul_pow]
+    Polynomial.eval_sub, Polynomial.eval_C, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, h𝔓]
   ring
 
 theorem norm_inducedCoeff_le (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hμ : IsAdmissibleTwist K μ) (𝔓 : HeightOneSpectrum (𝓞 K)) :

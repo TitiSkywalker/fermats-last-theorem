@@ -1,26 +1,17 @@
-import Theorems.Thm_RibetIrr_exists_dickson_eval_eq_of_span_ne_top
-import Theorems.Thm_CuspForm_exists_isNewform_point_factor
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import Theorems.Thm_RibetIrr_card_primes_apLarge_isBigO
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_Representation_span_range_baseChange_eq_top_iff
-import Theorems.Thm_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
-import Theorems.Thm_Representation_isIrreducible_of_span_range_eq_top
-import Theorems.Thm_Representation_span_range_eq_top_of_isAbsolutelyIrreducible
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Mathlib.NumberTheory.SumPrimeReciprocals
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import P2M.Util
+module
+public import Theorems.Thm_RibetIrr_exists_dickson_eval_eq_of_span_ne_top
+public import Theorems.Thm_CuspForm_exists_isNewform_point_factor
+public import Theorems.Thm_RibetIrr_card_primes_apLarge_isBigO
+public import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible
+public import Theorems.Thm_Representation_isIrreducible_of_span_range_eq_top
+public import Mathlib.NumberTheory.SumPrimeReciprocals
+public import Mathlib.Analysis.SpecificLimits.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetIrr_span_range_baseChange_eq_top_of_companion
 attribute [-instance] AlgebraicClosure.Rat.isGalois HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-instance] ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions
@@ -54,8 +45,8 @@ variable {R : Type*} [CommRing R]
 
 theorem dickson_one_eval_add (a x y : R) (h : x * y = a) :
     ∀ n : ℕ, (dickson 1 a n).eval (x + y) = x ^ n + y ^ n
-  | 0 => by simp [dickson_zero]; norm_num
-  | 1 => by simp [dickson_one]
+  | 0 => by simp; norm_num
+  | 1 => by simp
   | n + 2 => by
     have h₁ := dickson_one_eval_add a x y h (n + 1)
     have h₀ := dickson_one_eval_add a x y h n
@@ -78,7 +69,7 @@ theorem sub_one_le_norm_of_dickson_eval_eq (ℓ : ℝ) (hℓ : 0 ≤ ℓ) (M : �
       rw [this]; norm_num
     obtain ⟨α, hα⟩ := Complex.exists_root hdeg
     have hα' : α ^ 2 - a * α + ℓ = 0 := by
-      simpa [IsRoot.def, eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C] using hα
+      simpa [eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C] using hα
     exact ⟨α, a - α, by ring, by linear_combination -hα'⟩
   have hD : α ^ M + β ^ M = (ℓ : ℂ) ^ M + 1 := by
     rw [← dickson_one_eval_add (ℓ : ℂ) α β hprod M, hsum, h]
@@ -309,7 +300,7 @@ theorem false_of_dickson_eval_eq_hecke
   have h3 : (dickson 1 ((ℓ : ℂ)) m).eval
       (chig (CuspForm.heckeAlgebra.T hℓp hℓMg hℓS)) = (ℓ : ℂ) ^ m + 1 := by
     have := dickson_one_eval_map (chig.range.subtype) (ℓ : ↥chig.range) _ m h2
-    simpa [Subring.coe_subtype, RingHom.coe_rangeRestrict, map_natCast] using this
+    simpa [Subring.coe_subtype, map_natCast] using this
   rw [hchig ℓ hℓp hℓMg hℓS] at h3
   exact sub_one_le_norm_of_dickson_eval_eq (ℓ : ℝ) (Nat.cast_nonneg ℓ) m hm _
     (by push_cast at h3 ⊢; exact h3)
@@ -479,7 +470,7 @@ theorem exists_genericFibre_equiv {A : Type} [CommRing A] [IsLocalRing A] {B : T
     intro σ x
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | add x y hx hy => simp [map_add, hx, hy]
+    | add x y hx hy => simp [hx, hy]
     | tmul l y =>
       induction y using TensorProduct.induction_on with
       | zero => simp
@@ -487,7 +478,7 @@ theorem exists_genericFibre_equiv {A : Type} [CommRing A] [IsLocalRing A] {B : T
         simp only [LinearMap.baseChange_tmul] at hx hy ⊢
         simp only [map_add, TensorProduct.tmul_add, hx, hy]
       | tmul b v =>
-        simp [e, LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+        simp [e, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
   exact ⟨e, key⟩
 
 theorem span_range_eq_top_of_equiv {R : Type} [CommRing R] {V W G : Type} [AddCommGroup V]
@@ -512,7 +503,7 @@ theorem exists_cancel_equiv (A K L V : Type) [CommRing A] [Field K] [Field L] [A
   refine ⟨e, fun f x => ?_⟩
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | add x y hx hy => simp [map_add, hx, hy]
+  | add x y hx hy => simp [hx, hy]
   | tmul l y =>
     induction y using TensorProduct.induction_on with
     | zero => simp
@@ -520,7 +511,7 @@ theorem exists_cancel_equiv (A K L V : Type) [CommRing A] [Field K] [Field L] [A
       simp only [LinearMap.baseChange_tmul] at hx hy ⊢
       simp only [map_add, TensorProduct.tmul_add, hx, hy]
     | tmul b v =>
-      simp [e, LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+      simp [e, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
 
 theorem charpoly_baseChangeAlong {A : Type} [CommRing A] [IsLocalRing A] {B : Type}
     [CommRing B] [IsLocalRing B] (φ : A →+* B) (hφ : IsLocalHom φ) (τ : GaloisRepAdic A)
@@ -570,7 +561,7 @@ theorem span_range_baseChange_eq_top_of_companion
   have hout : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ S ∪ N.primeFactors → ¬ ℓ ∣ N ∧ ℓ ∉ (↑S : Set ℕ) := by
     intro ℓ hℓ h
     simp only [Finset.mem_union, not_or] at h
-    exact ⟨fun hd => h.2 (Nat.mem_primeFactors.mpr ⟨hℓ, hd, NeZero.ne N⟩), by simpa using h.1⟩
+    exact ⟨fun hd => h.2 (Nat.mem_primeFactors.mpr ⟨hℓ, hd, NeZero.ne N⟩), h.1⟩
 
   have hχtop : Submodule.span K''
       (Set.range fun σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ =>
@@ -599,7 +590,7 @@ theorem span_range_baseChange_eq_top_of_companion
     simp only [Finset.mem_union, not_or] at hℓE
     have h1 := hE ℓ hℓ hℓE.1
     rw [ha ℓ hℓ hℓN hℓS] at h1
-    simpa using h1
+    exact h1
 
   have hch : ∀ σ, LinearMap.charpoly ((ρ.baseChangeAlong φ hφ).ρ σ) =
       LinearMap.charpoly (ρχ.ρ σ) := by
@@ -607,7 +598,7 @@ theorem span_range_baseChange_eq_top_of_companion
     intro ℓ hℓ hℓE B τ hB hτ
     obtain ⟨hℓN, hℓS⟩ := hout ℓ hℓ hℓE
     rw [charpoly_baseChangeAlong, hfrob ℓ hℓ hℓN hℓS B hB τ hτ, hfrobχ ℓ hℓ hℓN hℓS B hB τ hτ]
-    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+    simp [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
 
   have hfr1 : Module.finrank K'' (K'' ⊗[𝒪''] (ρ.baseChangeAlong φ hφ).V) = 2 := by
     rw [Module.finrank_baseChange, (ρ.baseChangeAlong φ hφ).finrank_eq]

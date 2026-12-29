@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_pullback_action_slice_mono_and_equivalence_of_preimage_eq
 
 set_option autoImplicit false
@@ -265,7 +271,7 @@ theorem mono {T : Scheme.{u}} (x y : T ⟶ (q₁ L i j ⁻¹ᵁ V).toScheme)
   rw [← cancel_mono (q₁ L i j ⁻¹ᵁ V).ι]
   apply pullback.hom_ext
   · apply pullback.hom_ext
-    · simpa only [Category.assoc] using hn
+    · simpa only using hn
     · simpa only [Category.assoc] using h₁'
   · simpa only [Category.assoc] using h₂'
 
@@ -309,13 +315,13 @@ theorem equivalence (T : Scheme.{u}) :
     have htψ : (ψ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j ≫ f = t := by
       rw [hψ, ← legs_over L i j V hV φ]; simpa only [Category.assoc] using ht
     obtain ⟨n', -, rel'⟩ := rel_of_point L i LN hi j V hV ψ t htψ
-    refine exists_point L i LN hi j V hV t (LN.mul t n' n) _ _ (by simpa only [Category.assoc] using ht) ?_
+    refine exists_point L i LN hi j V hV t (LN.mul t n' n) _ _ (by simpa only using ht) ?_
     letI := L.pointGroup t
     rw [ipt_mul L i LN hi, L.mul_assoc]
     have e1 : L.mul t (ipt i n) ⟨(φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht⟩ =
         ⟨(ψ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using htψ⟩ := by
       apply Subtype.ext; rw [rel]; show (φ ≫ r₂ L i j V hV) ≫ V.ι ≫ j = (ψ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j; rw [hψ]
-    have e0 : (⟨((φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι) ≫ j, by rw [Category.assoc]; simpa only [Category.assoc] using ht⟩ : SchemeHomOver t f) =
+    have e0 : (⟨((φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι) ≫ j, by rw [Category.assoc]; simpa only using ht⟩ : SchemeHomOver t f) =
         ⟨(φ ≫ (q₁ L i j ∣_ V)) ≫ V.ι ≫ j, by rw [Category.assoc, Category.assoc]; simpa only [Category.assoc] using ht⟩ :=
       Subtype.ext (Category.assoc _ _ _)
     rw [e0, e1, rel']

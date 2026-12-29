@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_linearMap_components_of_fixedSubmodule_of_range_eq_span
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_heckeTLinH_eq_qCoeff_smul_of_components_of_isNewform
-import Theorems.Thm_CuspForm_exists_linearEquiv_gamma_inf_gamma0_gammaH_slash_heckeDiagMatrix_and_periodOf_eq
-import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
-import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU_add_slash
-import Theorems.Thm_ModularCurve_eq_zero_of_forall_re_periodOf_eq_zero
-import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
-import Theorems.Thm_CuspForm_stableT
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_linearMap_components_of_fixedSubmodule_of_range_eq_span
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_heckeTLinH_eq_qCoeff_smul_of_components_of_isNewform
+public import Theorems.Thm_CuspForm_exists_linearEquiv_gamma_inf_gamma0_gammaH_slash_heckeDiagMatrix_and_periodOf_eq
+public import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
+public import Theorems.Thm_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU_add_slash
+public import Theorems.Thm_ModularCurve_eq_zero_of_forall_re_periodOf_eq_zero
+public import Theorems.Thm_ModularCurve_periodMapOf_apply_eq_periodOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_linearMap_fixedSubmodule_H1_gammaH_laws_of_isCuspidalOfType
 attribute [-instance] HeckeIntegralSeam.finite_padicInt_quotient_span_p HeckeEis.instFiniteIndexHeckeUpper
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -217,7 +219,7 @@ theorem conjLowerMat_mem_GamF {A : SL(2, ℤ)} (hA : A ∈ GamH q M') :
     simp only [Int.cast_sub, Int.cast_mul, Int.cast_one, hc, h11, mul_one, mul_zero, sub_zero] at this
     exact this
   rw [mem_GamF_iff, Gamma_mem]
-  simp only [conjLowerMat_apply_00, conjLowerMat_apply_01, conjLowerMat_apply_10, conjLowerMat_apply_11]
+  simp only [conjLowerMat_apply_00, conjLowerMat_apply_10, conjLowerMat_apply_11]
   refine ⟨⟨ha, ?_, ?_, h11⟩, ?_⟩
   · push_cast; simp
   · rw [hquot, ZMod.intCast_zmod_eq_zero_iff_dvd]; push_cast; exact Dvd.intro ((M' : ℤ) * t) (by ring)
@@ -234,7 +236,7 @@ theorem conjUpperMat_mem_GamH (hqM' : ¬ q ∣ M') {A : SL(2, ℤ)} (hA : A ∈ 
     exact (Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd (Fact.out : q.Prime)).mpr hqM')).symm
   have hqM : (q : ℤ) * M' ∣ A 1 0 := hcop.mul_dvd hqc hMc
   rw [mem_GamH_iff]
-  simp only [CohCarrier.conjUpperMat_apply_10, CohCarrier.conjUpperMat_apply_11]
+  simp only [CohCarrier.conjUpperMat_apply_10]
   refine ⟨?_, h11⟩
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
   push_cast
@@ -290,8 +292,7 @@ theorem coe_conjLowerMat (A : SL(2, ℤ)) (h : (q : ℤ) ∣ A 1 0) :
   have hdiv : (((A 1 0 / (q : ℤ) : ℤ)) : ℝ) = (A 1 0 : ℝ) / (q : ℝ) := by
     rw [Int.cast_div h hqR', Int.cast_natCast]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hq0, CohCarrier.conjLowerMat,
-      Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, hdiv] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hq0, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, hdiv] <;>
     (first
       | ring1
       | (rw [mul_comm (q : ℝ), mul_inv_cancel_right₀ hqR])
@@ -312,8 +313,7 @@ theorem coe_conjUpperMat (A : SL(2, ℤ)) (h : (q : ℤ) ∣ A 0 1) :
   have hdiv : (((A 0 1 / (q : ℤ) : ℤ)) : ℝ) = (A 0 1 : ℝ) / (q : ℝ) := by
     rw [Int.cast_div h hqR', Int.cast_natCast]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hq0, CohCarrier.conjUpperMat,
-      Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, hdiv] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hq0, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, hdiv] <;>
     (first
       | ring1
       | (rw [mul_comm (q : ℝ), mul_inv_cancel_right₀ hqR])
@@ -415,7 +415,7 @@ theorem K2_conj_equivariance
     apply Matrix.SpecialLinearGroup.ext
     intro i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, coe_up_apply, conjLowerMat_apply_00,
+      simp only [Fin.zero_eta, Fin.mk_one, coe_up_apply, conjLowerMat_apply_00,
         conjLowerMat_apply_01, conjLowerMat_apply_10, conjLowerMat_apply_11]
     · exact h00
     · rw [mul_comm]; exact h01
@@ -430,7 +430,7 @@ theorem K2_conj_equivariance
     apply Matrix.SpecialLinearGroup.ext
     intro i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, coe_down_apply, conjUpperMat_apply_00,
+      simp only [Fin.zero_eta, Fin.mk_one, coe_down_apply, conjUpperMat_apply_00,
         conjUpperMat_apply_01, CohCarrier.conjUpperMat_apply_10, CohCarrier.conjUpperMat_apply_11]
     · rw [hεx]; exact h00.symm
     · rw [hεx]; exact Int.ediv_eq_of_eq_mul_right hq0 h01.symm

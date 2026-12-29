@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem arcIcc_eq (R : RadialRegion) (k : Fin R.N) :
 theorem loop_re (R : RadialRegion) (s : ℝ) : (R.loop s).re = R.q.re + R.r s * Real.cos s := by
   show (R.q + (R.r s : ℂ) * Complex.exp ((s : ℂ) * Complex.I)).re = _
   simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero]
+    Complex.exp_ofReal_mul_I_re, zero_mul, sub_zero]
 
 theorem loop_im (R : RadialRegion) (s : ℝ) : (R.loop s).im = R.q.im + R.r s * Real.sin s := by
   show (R.q + (R.r s : ℂ) * Complex.exp ((s : ℂ) * Complex.I)).im = _
@@ -81,7 +87,7 @@ theorem cot_lt_cot {u u' : ℝ} (h0 : 0 < u) (hπ : u' < π) (huu : u < u') :
   have h1 : 0 < Real.sin (u' - u) :=
     Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
   rw [Real.sin_sub] at h1
-  nlinarith
+  linarith
 
 theorem cot_sub_pi (t : ℝ) : Real.cos t / Real.sin t = Real.cos (t - π) / Real.sin (t - π) := by
   rw [Real.cos_sub_pi, Real.sin_sub_pi, neg_div_neg_eq]
@@ -500,5 +506,4 @@ theorem solution :
       R.loop (R.φs k.succ) = R'.loop (R'.φs k'.castSucc) →
       ∃ ψ : ℝ → ℝ, StrictAntiOn ψ (R'.arcIcc k') ∧ ContDiffOn ℝ 1 ψ (R'.arcIcc k') ∧
         ψ (R'.φs k'.castSucc) = R.φs k.succ ∧ ψ (R'.φs k'.succ) = R.φs k.castSucc ∧
-        ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t)) := by
-  exact SegmentReparam.exists_reparam_across_edge
+        ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t)) := SegmentReparam.exists_reparam_across_edge

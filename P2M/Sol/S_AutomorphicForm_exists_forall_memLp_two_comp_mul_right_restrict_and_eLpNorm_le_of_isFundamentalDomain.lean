@@ -1,14 +1,17 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_memLp_two_comp_mul_right_restrict_and_eLpNorm_le_of_isFundamentalDomain
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -82,9 +85,9 @@ private theorem isFundamentalDomain_image_mul_right (Γ : Subgroup G) (μ : Meas
     rw [← hTT']
     exact (measurePreserving_mul_right μ g⁻¹).restrict_preimage_emb (measurableEmbedding_mulRight g⁻¹) T
   have h := hS.image_of_equiv (ν := μ.restrict T') (Equiv.mulRight g)
-    (by simpa using hmp.quasiMeasurePreserving) (Equiv.refl _)
+    (hmp.quasiMeasurePreserving) (Equiv.refl _)
     (fun γ w => show (γ : G) * w * g = (γ : G) * (w * g) from mul_assoc _ _ _)
-  simpa using h
+  exact h
 
 private theorem isFundamentalDomain_image_mul_left (Γ : Subgroup G) (μ : Measure G)
     [μ.IsMulLeftInvariant] {S T T' : Set G} (hS : IsFundamentalDomain ↥Γ S (μ.restrict T))
@@ -95,9 +98,9 @@ private theorem isFundamentalDomain_image_mul_left (Γ : Subgroup G) (μ : Measu
     rw [← hTT']
     exact (measurePreserving_mul_left μ z⁻¹).restrict_preimage_emb (measurableEmbedding_mulLeft z⁻¹) T
   have h := hS.image_of_equiv (ν := μ.restrict T') (Equiv.mulLeft z)
-    (by simpa using hmp.quasiMeasurePreserving) (Equiv.refl _)
+    (hmp.quasiMeasurePreserving) (Equiv.refl _)
     (fun γ w => show z * ((γ : G) * w) = (γ : G) * (z * w) by rw [← mul_assoc, hz γ, mul_assoc])
-  simpa using h
+  exact h
 
 private theorem setIntegral_mul_right_eq_of_isFundamentalDomain
     (Γ : Subgroup G) [Countable ↥Γ] [MeasurableConstSMul ↥Γ G] (μ : Measure G)

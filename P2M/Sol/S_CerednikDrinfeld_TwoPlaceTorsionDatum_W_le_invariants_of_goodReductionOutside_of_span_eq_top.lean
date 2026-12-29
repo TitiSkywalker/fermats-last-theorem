@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Theorems.Thm_ModularCurve_exists_blrDecomposition_heckeTorsion_of_span_eq_top_of_frobeniusQuadratic_of_dense
-import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Theorems.Thm_ModularCurve_exists_blrDecomposition_heckeTorsion_of_span_eq_top_of_frobeniusQuadratic_of_dense
+public import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_TwoPlaceTorsionDatum_W_le_invariants_of_goodReductionOutside_of_span_eq_top
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -170,7 +174,7 @@ theorem main (hp2 : p ≠ 2) [Fact p.Prime]
       (AddSubgroup.mem_iInf.mp ((AddSubgroup.mem_iInf.mp ht) x)) hx
     exact (AddMonoidHom.mem_ker).mp hx'
   simp only [JPrimeTorsionDatum.invariants, AddSubgroup.mem_iInf, AddMonoidHom.mem_ker, AddMonoidHom.sub_apply,
-    AddMonoidHom.id_apply, AddEquiv.coe_toAddMonoidHom, sub_eq_zero]
+    AddMonoidHom.id_apply, sub_eq_zero]
   intro σ hσ
   have hρσ : ρ' σ = 1 := by
     show (RingHom.mapMatrix ι) (ρ σ) = 1

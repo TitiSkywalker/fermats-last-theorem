@@ -1,23 +1,15 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_DefectLines
-import Definitions.Def_NumberTheory_DivisorConvolution
-import Definitions.Def_TateCurve_KeystoneVocab
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
 
-import Theorems.Thm_TateCurve_ks17_B_exports
-import Theorems.Thm_TateCurve_ks17_C2_exports
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import Theorems.Thm_TateCurve_pointX_zpow_mul
-import Theorems.Thm_TateCurve_defectCoeff_one
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Theorems.Thm_TateCurve_pointY_q_mul
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
-import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
-import P2M.Util
+public import Theorems.Thm_TateCurve_ks17_B_exports
+public import Theorems.Thm_TateCurve_ks17_C2_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_ks17_C3_exports
 
 open scoped NNReal

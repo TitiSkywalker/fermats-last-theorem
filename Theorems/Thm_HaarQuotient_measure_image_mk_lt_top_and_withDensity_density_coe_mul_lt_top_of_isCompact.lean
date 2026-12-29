@@ -1,7 +1,13 @@
-import Definitions.Def_HaarQuotient
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import P2M.Util
-import P2M.Sol.S_HaarQuotient_measure_image_mk_lt_top_and_withDensity_density_coe_mul_lt_top_of_isCompact
+module
+public import Definitions.Def_HaarQuotient
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import P2M.Util
+public import P2M.Sol.S_HaarQuotient_measure_image_mk_lt_top_and_withDensity_density_coe_mul_lt_top_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

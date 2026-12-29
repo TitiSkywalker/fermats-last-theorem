@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem key (ν : Fin 3 → ℂ) (c d : Fin 3) (P : R9) : act ν c d (D * P) = D
   have hc : c = 0 ∨ c = 1 ∨ c = 2 := by fin_cases c <;> simp
   have hd : d = 0 ∨ d = 1 ∨ d = 2 := by fin_cases d <;> simp
   rcases hc with rfl | rfl | rfl <;> rcases hd with rfl | rfl | rfl <;>
-  · simp only [act, D_eq, Fin.sum_univ_three, lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false,
+  · simp only [act, D_eq, Fin.sum_univ_three, lt01, lt12, nlt10, nlt20, nlt21, lt_self_iff_false,
       if_true, if_false, pderiv_mul, map_add, map_sub, pdX, ne01, ne10, ne02, ne20, ne12, ne21,
       and_true, and_false, true_and, false_and, if_true, if_false, mul_one, mul_zero, zero_mul,
       add_zero, zero_add, sub_zero, zero_sub]
@@ -96,5 +102,4 @@ theorem solution
               else (0 : MvPolynomial (Fin 3 × Fin 3) ℂ)) * MvPolynomial.X (m, j)) *
             MvPolynomial.pderiv (i, j) p
     act ν c d ((Matrix.of fun i j : Fin 3 => (MvPolynomial.X (i, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)).det * P) =
-      (Matrix.of fun i j : Fin 3 => (MvPolynomial.X (i, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)).det * act ν c d P := by
-  exact WsC.DC.main ν c d P
+      (Matrix.of fun i j : Fin 3 => (MvPolynomial.X (i, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)).det * act ν c d P := WsC.DC.main ν c d P

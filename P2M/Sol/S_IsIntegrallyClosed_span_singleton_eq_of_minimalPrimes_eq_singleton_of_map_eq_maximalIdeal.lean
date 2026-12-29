@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_mem_minimalPrimes_of_mem_associatedPrimes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_span_singleton_eq_of_minimalPrimes_eq_singleton_of_map_eq_maximalIdeal
 
 set_option autoImplicit false
@@ -60,7 +65,7 @@ theorem main
     IsLocalization.injective (Localization.AtPrime P) P.primeCompl_le_nonZeroDivisors
   have hys : y * (s : A) = i := by
     apply hinj
-    simpa [map_mul] using hs
+    simpa using hs
   have hsy_mem : (s : A) * y ∈ Ideal.span {x} := by
     rw [mul_comm, hys]; exact hi
 

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_finset_forall_coeff_mem_valuationSubring
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_finset_forall_coeff_mem_valuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve
 theorem ModularCurve.exists_finset_forall_coeff_mem_valuationSubring (N : ℕ) [NeZero N] {r : ℕ}

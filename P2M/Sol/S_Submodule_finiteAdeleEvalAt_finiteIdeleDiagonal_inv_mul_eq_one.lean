@@ -1,5 +1,11 @@
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
+module
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_finiteAdeleEvalAt_finiteIdeleDiagonal_inv_mul_eq_one
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_subring_ringEquiv_stalk_of_iso_pullback
 
 set_option autoImplicit false
@@ -81,8 +87,7 @@ theorem solution
     intro a
     have h2 := congrArg (fun ψ => ψ.appTop ((Scheme.ΓSpecIso (CommRingCat.of A₀)).inv a)) hw
     have h3 := congrArg (fun ψ => ψ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom ι₀))
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply,
-      CommRingCat.hom_ofHom] at h2 h3
+    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2 h3
     erw [Scheme.Hom.germ_stalkMap_apply, h2, ← h3]
     rfl
   have hconst : ∀ a : A₀, ψ ((X₀.presheaf.germ ⊤ (pr.base x) trivial).hom

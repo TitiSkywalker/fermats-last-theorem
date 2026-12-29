@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Etale_existsUnique_comp_eq_of_isNilpotent_ker
-import Theorems.Thm_AlgebraicGeometry_Etale_exists_opens_etale_isPullback_of_isClosedImmersion
-import Theorems.Thm_AlgebraicGeometry_isPullback_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Etale_existsUnique_comp_eq_of_isNilpotent_ker
+public import Theorems.Thm_AlgebraicGeometry_Etale_exists_opens_etale_isPullback_of_isClosedImmersion
+public import Theorems.Thm_AlgebraicGeometry_isPullback_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_etale_isPullback_forall_existsUnique_comp_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -502,7 +507,7 @@ theorem F_map_j_apply {V' V : Idx C J f q₀} (h : V' ⟶ V) (y : (V'.1 : Scheme
 theorem jg_apply (V : Idx C J f q₀) (y : Y₀) (hy : y ∈ V.1) :
     jg C J f q₀ hJ y = colimit.ι (F C J f q₀ hJ) V ((piece C J f q₀ V).j ⟨y, hy⟩) := by
   have h := congrArg (fun φ : (V.1 : Scheme.{0}) ⟶ Yg C J f q₀ hJ => φ ⟨y, hy⟩) (ι_jg C J f q₀ hJ V)
-  simp only [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply] at h
+  simp only [Scheme.Opens.ι_apply] at h
   exact h
 
 theorem preimage_jg_opensRange (V : Idx C J f q₀) :

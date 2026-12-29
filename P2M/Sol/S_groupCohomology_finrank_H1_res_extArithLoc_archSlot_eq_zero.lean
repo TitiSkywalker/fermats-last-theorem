@@ -1,5 +1,11 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_H1_res_extArithLoc_archSlot_eq_zero
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ private theorem twnumInf_aux_finrank_h1_add_finrank
         (LinearMap.range (A.applyAsHom g - 𝟙 A).hom.toLinearMap) := by
     ext x
     have h__af := groupCohomologyπOdd_eq_zero_iff A g hg 1 odd_one x
-    simp [LinearMap.mem_ker] at h__af
+    simp at h__af
     exact h__af
 
   have hrange_le : LinearMap.range (A.applyAsHom g - 𝟙 A).hom.toLinearMap

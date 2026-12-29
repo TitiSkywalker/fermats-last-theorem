@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
-import P2M.Sol.S_PadicAlgCl_exists_kummer_datum_of_triangular_package
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+public import P2M.Sol.S_PadicAlgCl_exists_kummer_datum_of_triangular_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity
 

@@ -1,14 +1,16 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_forall_norm_le_and_eq_mul_prod_GammaReal_mul_tprod_of_isUnitaryChar
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Mathlib.Analysis.Complex.PhragmenLindelof
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_forall_norm_le_and_eq_mul_prod_GammaReal_mul_tprod_of_isUnitaryChar
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_forall_norm_le_mul_of_differentiable_of_eq_partialEulerProduct_of_re_mem_Icc
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero LanglandsTunnell.signShift_zero LanglandsTunnell.RealArchParam.twist_zero LanglandsTunnell.RealArchParam.discrete.sizeOf_spec LanglandsTunnell.RealArchParam.principal.injEq LanglandsTunnell.ComplexArchParam.dual_dual LanglandsTunnell.ComplexArchParam.mk.sizeOf_spec LanglandsTunnell.RealArchParam.dual_dual LanglandsTunnell.RealArchParam.discrete.injEq LanglandsTunnell.ComplexArchParam.twist_zero LanglandsTunnell.RealArchParam.principal.sizeOf_spec LanglandsTunnell.signShift_one LanglandsTunnell.ComplexArchParam.mk.injEq LanglandsTunnell.TateLocal.conductorExponentAt_one NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.LDatum.mk.sizeOf_spec LanglandsTunnell.LDatum.badFactor_zero LanglandsTunnell.LDatum.mk.injEq M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -105,7 +107,7 @@ private theorem exists_forall_norm_le_mul_pow (F : ℂ → ℂ) (hF : Differenti
       refine (closure_minimal (preimage_mono Ioo_subset_Icc_self)
         (isClosed_Icc.preimage Complex.continuous_re)).trans ?_
       intro z hz
-      simp only [mem_preimage, mem_Icc] at hz
+      simp only [mem_preimage] at hz
       simp only [mem_setOf_eq]
       rw [hc_def]
       linarith [hz.1]
@@ -144,7 +146,7 @@ private theorem exists_forall_norm_le_mul_pow (F : ℂ → ℂ) (hF : Differenti
     refine ⟨κ, hκlt, |D| + |C| * (4 / κ ^ 2) * Real.exp (κ * (1 + M)), ?_⟩
     refine Asymptotics.IsBigO.of_bound 1
       (Filter.eventually_inf_principal.2 (Filter.Eventually.of_forall fun z hz => ?_))
-    simp only [mem_preimage, mem_Ioo] at hz
+    simp only [mem_preimage] at hz
     obtain ⟨h1c, -, -, -⟩ := hgeo z hz.1.le hz.2.le
     rw [one_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
 
@@ -328,8 +330,7 @@ private theorem exists_forall_norm_tprod_le (K : Type) [Field K] [NumberField K]
   have h1g : ∀ v : HeightOneSpectrum (𝓞 K),
       1 ≤ (1 - ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-σ₀))⁻¹ :=
     fun v => one_le_inv_one_sub_rpow K v σ₀ hσ₀
-  have h1B : 1 ≤ ‖NumberField.dedekindZeta K (σ₀ : ℂ)‖ := by
-    simpa using prod_le_of_hasProd_of_one_le hP h1g ∅
+  have h1B : 1 ≤ ‖NumberField.dedekindZeta K (σ₀ : ℂ)‖ := prod_le_of_hasProd_of_one_le hP h1g ∅
   refine ⟨‖NumberField.dedekindZeta K (σ₀ : ℂ)‖, fun w hw => ?_⟩
   set f : {v : HeightOneSpectrum (𝓞 K) // v ∉ T} → ℂ :=
     fun v => (1 - a v.1 * (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-w)))⁻¹ with hf_def
@@ -1016,5 +1017,4 @@ theorem solution
         L s = ∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ T},
           (1 - (if IsUnramifiedCharAt χ v.1 then ((χ (uniformizerIdele K v.1) : ℂˣ) : ℂ) else 0) *
             (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹) :
-    ∃ (A : ℝ) (N : ℕ), ∀ w : ℂ, σ₁ ≤ w.re → w.re ≤ σ₂ → ‖L w‖ ≤ A * (1 + |w.im|) ^ N := by
-  exact HeckeCharacterConvexity.main K χ _hχ _hχc _hχu _hχ1 T σ₁ σ₂ L _hL _hLE
+    ∃ (A : ℝ) (N : ℕ), ∀ w : ℂ, σ₁ ≤ w.re → w.re ≤ σ₂ → ‖L w‖ ≤ A * (1 + |w.im|) ^ N := HeckeCharacterConvexity.main K χ _hχ _hχc _hχu _hχ1 T σ₁ σ₂ L _hL _hLE

@@ -1,17 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_natCard_setOf_exists_quotientMk_stabilizer_localBox_eq_eq_succ
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_natCard_setOf_exists_quotientMk_stabilizer_localBox_eq_eq_succ
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_QuaternionAlgebra_primeHeckeSet_eq_doubleCoset_finiteIdeleStabilizer
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -228,7 +228,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -521,7 +521,7 @@ def residue : 𝓞v →+* ZMod q :=
 
 theorem residue_natCast (n : ℕ) : residue q hq (n : 𝓞v) = n := by
   haveI : Fact q.Prime := ⟨hq⟩
-  simp [residue]
+  simp
 
 theorem residue_eq_zero_iff (c : 𝓞v) :
     residue q hq c = 0 ↔ ∃ y : 𝓞v, c = ((q : ℕ) : 𝓞v) * y := by
@@ -549,7 +549,7 @@ theorem q_inv_mul_mem_integers_iff (c : 𝕂) (hc : c ∈ 𝓞v) :
     rw [← mul_assoc, mul_inv_cancel₀ (q_ne_zero' q hq), one_mul]
   · rintro ⟨y, hy⟩
     have : c = ((q : ℕ) : 𝕂) * (y : 𝕂) := by
-      have := congrArg Subtype.val hy; simpa using this
+      have := congrArg Subtype.val hy; exact this
     rw [this, ← mul_assoc, inv_mul_cancel₀ (q_ne_zero' q hq), one_mul]
     exact y.2
 
@@ -627,7 +627,7 @@ theorem rep_mul_repInv (o : Option (Fin q)) : rep q hq o * repInv q hq o = 1 := 
       simp [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ hq0]
   | some t =>
     ext i j : 1; fin_cases i <;> fin_cases j <;>
-      simp [rep, repInv, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ hq0]
+      simp [rep, repInv, Matrix.mul_apply, mul_inv_cancel₀ hq0]
     ring_nf
     rw [mul_inv_cancel_right₀ hq0, sub_self]
 
@@ -791,10 +791,10 @@ theorem exists_rep (X Y : M₂) (hX : X ∈ intMat q hq) (hY : Y ∈ intMat q hq
         exact ht j
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hX 0 0
-      · simpa using hX 0 1
-      · simpa using hrow 0
-      · simpa using hrow 1
+      · exact hX 0 0
+      · exact hX 0 1
+      · exact hrow 0
+      · exact hrow 1
     · rw [smul_mul_rep_some]
       have hT : red q hq ((t.val : ℕ) : 𝕂) = t := red_natCast_val q hq t
       have hcol : ∀ i, ϖ⁻¹ * (Y i 0 + ((t.val : ℕ) : 𝕂) * Y i 1) ∈ 𝓞v := fun i => by
@@ -804,10 +804,10 @@ theorem exists_rep (X Y : M₂) (hX : X ∈ intMat q hq) (hY : Y ∈ intMat q hq
         exact hty i
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hcol 0
-      · simpa using hY 0 1
-      · simpa using hcol 1
-      · simpa using hY 1 1
+      · exact hcol 0
+      · exact hY 0 1
+      · exact hcol 1
+      · exact hY 1 1
   ·
     refine ⟨none, ?_, ?_⟩
     · rw [repInv_none_mul]
@@ -815,19 +815,19 @@ theorem exists_rep (X Y : M₂) (hX : X ∈ intMat q hq) (hY : Y ∈ intMat q hq
         rw [q_inv_mul_mem_iff_red q hq (hX 0 j)]; exact hx0 j
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hrow 0
-      · simpa using hrow 1
-      · simpa using hX 1 0
-      · simpa using hX 1 1
+      · exact hrow 0
+      · exact hrow 1
+      · exact hX 1 0
+      · exact hX 1 1
     · rw [smul_mul_rep_none]
       have hcol : ∀ i, ϖ⁻¹ * Y i 1 ∈ 𝓞v := fun i => by
         rw [q_inv_mul_mem_iff_red q hq (hY i 1)]; exact hy1 i
       intro i j
       fin_cases i <;> fin_cases j
-      · simpa using hY 0 0
-      · simpa using hcol 0
-      · simpa using hY 1 0
-      · simpa using hcol 1
+      · exact hY 0 0
+      · exact hcol 0
+      · exact hY 1 0
+      · exact hcol 1
 
 end Local
 
@@ -1017,7 +1017,7 @@ theorem exists_rep_eq_mul_rep_none_mul (o : Option (Fin q)) :
     refine ⟨!![0, 1; 1, ((t : ℕ) : 𝕂)], !![-(((t : ℕ) : 𝕂)), 1; 1, 0], !![0, 1; 1, 0], !![0, 1; 1, 0],
       ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · rw [mem_intMat_iff]; intro i j; fin_cases i <;> fin_cases j <;> simp [h0, h1, ht]
-    · rw [mem_intMat_iff]; intro i j; fin_cases i <;> fin_cases j <;> simp [h0, h1, ht, neg_mem]
+    · rw [mem_intMat_iff]; intro i j; fin_cases i <;> fin_cases j <;> simp [h0, h1, ht]
     · rw [mem_intMat_iff]; intro i j; fin_cases i <;> fin_cases j <;> simp [h0, h1]
     · rw [mem_intMat_iff]; intro i j; fin_cases i <;> fin_cases j <;> simp [h0, h1]
     · ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]

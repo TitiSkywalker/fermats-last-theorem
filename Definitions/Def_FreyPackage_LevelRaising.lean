@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Ideal.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Definitions.Def_FLTPrelim_ModularRep
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Ideal.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Definitions.Def_FLTPrelim_ModularRep
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

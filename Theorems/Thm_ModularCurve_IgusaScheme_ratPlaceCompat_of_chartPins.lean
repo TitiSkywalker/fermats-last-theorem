@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
-import P2M.Sol.S_ModularCurve_IgusaScheme_ratPlaceCompat_of_chartPins
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_IgusaScheme_ratPlaceCompat_of_chartPins
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

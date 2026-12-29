@@ -1,13 +1,18 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Theorems.Thm_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact
-import Theorems.Thm_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_exists_forall_norm_fourierIntegral_cpow_rad_mul_le_polyDecay_of_isCompact
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kR_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
 
 open Set MeasureTheory
@@ -58,7 +63,7 @@ private theorem norm_F (k : ℤ) (w : ℂ) (t x : ℝ) : ‖F k w t x‖ = (1 + 
 
 private theorem norm_F_le (k : ℤ) {σ : ℝ} {w : ℂ} (hw : σ ≤ w.re) (t x : ℝ) : ‖F k w t x‖ ≤ (1 + x ^ 2) ^ (-σ) := by
   rw [norm_F]
-  exact Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg x]) (neg_le_neg hw)
+  exact Real.rpow_le_rpow_of_exponent_le (by linarith [sq_nonneg x]) (neg_le_neg hw)
 
 private theorem integrable_dom {σ : ℝ} (hσ : 1 / 2 < σ) : Integrable (fun x : ℝ => (1 + x ^ 2) ^ (-σ)) := by
   have h := integrable_rpow_neg_one_add_norm_sq (E := ℝ) (μ := volume) (r := 2 * σ)
@@ -133,7 +138,7 @@ private theorem continuous_logterm : Continuous (fun x : ℝ => -((Real.log (1 +
     fun x => (one_add_sq_pos x).ne')).neg
 
 private theorem norm_logterm (x : ℝ) : ‖-((Real.log (1 + x ^ 2) : ℝ) : ℂ)‖ = Real.log (1 + x ^ 2) := by
-  rw [norm_neg, Complex.norm_real, Real.norm_of_nonneg (Real.log_nonneg (by nlinarith [sq_nonneg x]))]
+  rw [norm_neg, Complex.norm_real, Real.norm_of_nonneg (Real.log_nonneg (by linarith [sq_nonneg x]))]
 
 private theorem clause_ii (k : ℤ) (t : ℝ) : DifferentiableOn ℂ (fun w : ℂ => ∫ x : ℝ, F k w t x) {w : ℂ | 1 / 2 < w.re} := by
   intro w₀ hw₀
@@ -162,7 +167,7 @@ private theorem clause_ii (k : ℤ) (t : ℝ) : DifferentiableOn ℂ (fun w : �
     rw [norm_mul, norm_logterm]
     calc ‖F k w t x‖ * Real.log (1 + x ^ 2)
         ≤ (1 + x ^ 2) ^ (-σ₂) * ((1 + x ^ 2) ^ δ / δ) :=
-          mul_le_mul (norm_F_le k hw'.le t x) (Real.log_le_rpow_div hb hδ) (Real.log_nonneg (by nlinarith [sq_nonneg x]))
+          mul_le_mul (norm_F_le k hw'.le t x) (Real.log_le_rpow_div hb hδ) (Real.log_nonneg (by linarith [sq_nonneg x]))
             (Real.rpow_nonneg hb _)
       _ = δ⁻¹ * (1 + x ^ 2) ^ (-σ₁) := by
           rw [mul_div_assoc', ← Real.rpow_add (one_add_sq_pos x), show -σ₂ + δ = -σ₁ by rw [hδdef]; ring]
@@ -308,7 +313,7 @@ private theorem clause_iii (k : ℤ) (K : Set ℂ) (hK : IsCompact K) (hKs : K �
       (by
         rintro _ ⟨w, hw, rfl⟩
         have := hKs hw
-        simp only [Set.mem_setOf_eq, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero] at this ⊢
+        simp only [Set.mem_setOf_eq, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul] at this ⊢
         linarith)
       (fun (_ : Matrix (Fin 2) (Fin 2) ℝ) (x : ℝ) => amp k x) (fun _ _ => (tame_amp k).1) hPB
       (ContinuousLinearMap.mul ℝ ℝ) one_pos

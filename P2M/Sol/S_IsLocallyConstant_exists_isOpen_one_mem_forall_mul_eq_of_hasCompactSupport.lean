@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -37,13 +43,13 @@ theorem right (Φ : G → M) (hlc : IsLocallyConstant Φ) (hcs : HasCompactSuppo
   · simp only [mem_iInter, mem_inter_iff, mem_preimage, inv_one]
     exact fun g _ => ⟨hV1 g, hV1 g⟩
   intro h w hw
-  simp only [mem_iInter, mem_inter_iff, mem_preimage] at hw
+  simp only [mem_iInter, mem_preimage] at hw
 
   have key : ∀ g ∈ t, ∀ x v : G, g⁻¹ * x ∈ V g → v ∈ V g → Φ (x * v) = Φ g := by
     intro g hg x v hx hv
     have hmem : g⁻¹ * x * v ∈ V g * V g := Set.mul_mem_mul hx hv
     have := hVV g hmem
-    simp only [mem_preimage, mem_singleton_iff] at this
+    simp only [mem_preimage] at this
     rw [← this]
     congr 1
     group
@@ -73,7 +79,7 @@ theorem both (Φ : G → M) (hlc : IsLocallyConstant Φ) (hcs : HasCompactSuppor
   have hΨcs : HasCompactSupport Ψ := hcs.comp_homeomorph MulOpposite.opHomeomorph.symm
   obtain ⟨W₂, hW₂o, hW₂1, hW₂⟩ := right Ψ hΨlc hΨcs
   refine ⟨W₁ ∩ MulOpposite.op ⁻¹' W₂, hW₁o.inter (hW₂o.preimage MulOpposite.continuous_op),
-    ⟨hW₁1, by simpa using hW₂1⟩, fun g w hw => ⟨hW₁ g w hw.1, ?_⟩⟩
+    ⟨hW₁1, hW₂1⟩, fun g w hw => ⟨hW₁ g w hw.1, ?_⟩⟩
   have := hW₂ (MulOpposite.op g) (MulOpposite.op w) hw.2
   simpa [Ψ] using this
 

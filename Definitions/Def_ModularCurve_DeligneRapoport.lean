@@ -1,6 +1,12 @@
-import Mathlib.Algebra.Module.Submodule.Lattice
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.GroupTheory.GroupAction.Defs
+module
+public import Mathlib.Algebra.Module.Submodule.Lattice
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.GroupTheory.GroupAction.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

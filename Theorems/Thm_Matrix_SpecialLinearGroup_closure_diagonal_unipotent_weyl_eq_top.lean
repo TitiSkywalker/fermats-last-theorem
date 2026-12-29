@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import P2M.Util
-import P2M.Sol.S_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top
+module
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import P2M.Util
+public import P2M.Sol.S_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 theorem Matrix.SpecialLinearGroup.closure_diagonal_unipotent_weyl_eq_top

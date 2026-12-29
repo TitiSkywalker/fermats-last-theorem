@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Theorems.Thm_AlgebraicGeometry_Scheme_AffineZariskiSite_isFinite_toBase_relativeGluingData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_AffineZariskiSite_isFinite_toBase_relativeGluingData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_unit_cochain_linearMap_comp_eq_d_of_isProper
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ set_option backward.isDefEq.respectTransparency false in
 
 lemma coequifibered (hq : F.IsQuasicoherent) : (α F).Coequifibered := by
   refine coequifibered_iff_forall_isLocalizationAway.mpr fun U f ↦ ?_
-  simp only [α_app, CommRingCat.hom_ofHom]
+  simp only [CommRingCat.hom_ofHom]
   letI inst : Algebra (T F U.1) (T F (P.basicOpen f)) := (ρ F (P.basicOpen_le f)).toAlgebra
   change IsLocalization.Away (algebraMap Γ(P, U.1) (T F U.1) f) (T F (P.basicOpen f))
   have hΓ : IsLocalization.Away f Γ(P, P.basicOpen f) := U.2.isLocalization_basicOpen f
@@ -168,7 +173,7 @@ abbrev p : Y hq ⟶ P := (D hq).toBase
 def ιU (U : P.AffineZariskiSite) : Spec (CommRingCat.of (T F U.1)) ⟶ Y hq := colimit.ι (D hq).functor U
 
 lemma D_cover_f (U : P.AffineZariskiSite) : (D hq).cover.f U = ιU hq U := by
-  simp [D, ιU]
+  simp [ιU]
 
 scoped instance ιU_isOpenImmersion (U : P.AffineZariskiSite) : IsOpenImmersion (ιU hq U) := by
   rw [← D_cover_f]; exact (D hq).cover.map_prop U

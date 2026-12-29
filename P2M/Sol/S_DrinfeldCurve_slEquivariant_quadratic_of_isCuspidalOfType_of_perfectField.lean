@@ -1,18 +1,20 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Invariants
-import Theorems.Thm_DrinfeldCurve_intertwiningMap_twist_eq_zero_of_isCuspidalOfType_of_perfectField
-import Theorems.Thm_CuspidalType_IsCuspidalOfType_baseChange
-import Theorems.Thm_DrinfeldCurve_exists_linearEquiv_rationalTateModule_baseChange_comp_eq
-import Theorems.Thm_CuspidalType_IsCuspidalOfType_forall_apply_pow_eq_one_and_exists_apply_sq_ne_one
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Invariants
+public import Theorems.Thm_DrinfeldCurve_intertwiningMap_twist_eq_zero_of_isCuspidalOfType_of_perfectField
+public import Theorems.Thm_CuspidalType_IsCuspidalOfType_baseChange
+public import Theorems.Thm_DrinfeldCurve_exists_linearEquiv_rationalTateModule_baseChange_comp_eq
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_slEquivariant_quadratic_of_isCuspidalOfType_of_perfectField
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η
 attribute [-instance] PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg
@@ -58,7 +60,7 @@ private theorem exists_mem_hSubgroup (q : ℕ) [Fact q.Prime] (α : (GaloisField
         (Algebra.norm (ZMod q) ((α⁻¹ : (GaloisField q 2)ˣ) : GaloisField q 2)) =
       ((α⁻¹ : (GaloisField q 2)ˣ) : GaloisField q 2) ^ (q + 1) := by
     rw [FiniteField.algebraMap_norm_eq_pow_sum, GaloisField.finrank q two_ne_zero]
-    simp [Finset.sum_range_succ, add_comm]
+    simp [add_comm]
   rw [hdet, hnorm, Units.val_inv_eq_inv_val, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ α.ne_zero)]
 
 end DrinfeldCurve
@@ -107,7 +109,7 @@ private theorem conj_one (v : W →ₗ[F] V) : conj q σ ρ 1 v = v := by
 
 private theorem conj_mul (h₁ h₂ : hSubgroup q) (v : W →ₗ[F] V) :
     conj q σ ρ (h₁ * h₂) v = conj q σ ρ h₁ (conj q σ ρ h₂ v) := by
-  simp [conj, mul_inv_rev, Module.End.mul_eq_comp, LinearMap.comp_assoc]
+  simp [conj, Module.End.mul_eq_comp, LinearMap.comp_assoc]
 
 private theorem conjEnd_pow_apply (h : hSubgroup q) (m : ℕ) (v : W →ₗ[F] V) :
     (conjEnd q σ ρ h ^ m) v = conj q σ ρ (h ^ m) v := by
@@ -184,7 +186,7 @@ private theorem eq_zero_of_forall_conj_eq_smul (θ ψ : (GaloisField q 2)ˣ →*
         (hSubgroup q).subtype) ρ :=
     { toLinearMap := v ∘ₗ (TensorProduct.rid F W).toLinearMap
       isIntertwining' := fun h => TensorProduct.ext' fun w c => by
-        simp only [LinearMap.comp_apply, MonoidHom.comp_apply, Subgroup.coe_subtype, Representation.tprod_apply,
+        simp only [LinearMap.comp_apply, MonoidHom.comp_apply, Representation.tprod_apply,
           TensorProduct.map_tmul, LinearEquiv.coe_coe, TensorProduct.rid_tmul, map_smul, key, smul_smul]
         simp [mul_comm] }
   have hΦ : Φ = 0 := hvan ψ hψ hψ' Φ
@@ -280,7 +282,7 @@ private theorem aeval_quad_apply {M : Type*} [AddCommGroup M] [Module F M] (T : 
     (y : M) : aeval T ((X ^ m - C a) * (X ^ m - C b)) y =
       (T ^ m) ((T ^ m) y) - (a + b) • (T ^ m) y + (a * b) • y := by
   simp only [map_mul, map_sub, map_pow, aeval_X, aeval_C, Module.End.mul_apply, LinearMap.sub_apply,
-    Module.algebraMap_end_apply, map_sub, map_smul, add_smul, smul_sub, mul_smul]
+    Module.algebraMap_end_apply, map_sub, map_smul, add_smul, smul_sub]
   module
 
 private theorem aeval_eq_zero_of_dvd {M : Type*} [AddCommGroup M] [Module F M] (T : Module.End F M) {p r : F[X]}
@@ -349,10 +351,10 @@ private theorem aeval_quad_conjEnd_eq_zero (θ : (GaloisField q 2)ˣ →* Fˣ)
     have hζun : Units.mk0 ζ hζ0 ^ Nat.card (GaloisField q 2)ˣ = 1 := Units.ext (by simp [hζn])
     have hψ1 : charOf q (Units.mk0 ζ hζ0) hζun ≠ θ := fun h => hζc (by
       have h1 := congrArg (fun χ : (GaloisField q 2)ˣ →* Fˣ => ((χ (gen q) : Fˣ) : F)) h
-      simpa [charOf_gen, hc] using h1)
+      simpa [charOf_gen] using h1)
     have hψ2 : charOf q (Units.mk0 ζ hζ0) hζun ≠ θ⁻¹ := fun h => hζc' (by
       have h1 := congrArg (fun χ : (GaloisField q 2)ˣ →* Fˣ => ((χ (gen q) : Fˣ) : F)) h
-      simpa [charOf_gen, hc] using h1)
+      simpa [charOf_gen] using h1)
     refine eq_zero_of_forall_conj_eq_smul q σ ρ θ _ hvan hψ1 hψ2 fun h => ?_
     obtain ⟨j, hj⟩ := exists_pow_gen_eq q h.1.2
     have hTj : ∀ i : ℕ, (conjEnd q σ ρ h₀ ^ i) x = (ζ ^ i) • x := by

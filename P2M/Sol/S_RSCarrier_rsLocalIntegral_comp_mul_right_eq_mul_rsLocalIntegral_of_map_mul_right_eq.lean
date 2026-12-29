@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RSCarrier_rsLocalIntegral_comp_mul_right_eq_mul_rsLocalIntegral_of_map_mul_right_eq
 
 set_option autoImplicit false
@@ -161,7 +166,7 @@ theorem solution
 
   have hΦ₁eq : ∀ g : G, Φ₁ g = c * Φ (g * h) := by
     intro g
-    simp only [hΦ₁, hΦ, hc, mul_inv_cancel_right]
+    simp only [hΦ, hc, mul_inv_cancel_right]
     rw [mul_left_comm, cpow_inv_mul_cpow_mul hδpos hδmul g h]
   have hΦ₁eq' : Φ₁ = fun g => c * Φ (g * h) := funext hΦ₁eq
 
@@ -171,7 +176,7 @@ theorem solution
     rw [hν, lintegral_withDensity_eq_lintegral_mul μ hDm (show Measurable (fun g : G => f (g * h)) from
         hf.comp (measurable_mul_const h)),
       lintegral_withDensity_eq_lintegral_mul μ hDm hf]
-    simp only [Pi.mul_apply, hD]
+    simp only [Pi.mul_apply]
     exact HaarQuotient.lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq μ H hH μH f hf hfH h hμh
 
   have hnorm : ∫⁻ g, ‖Φ (g * h)‖ₑ ∂ν = ∫⁻ g, ‖Φ g‖ₑ ∂ν :=

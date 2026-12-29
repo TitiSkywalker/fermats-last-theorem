@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_subsingleton_H1_specialLinearGroup_fin_two_traceZero_algebra_of_charP_three
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_subsingleton_H1_specialLinearGroup_fin_two_traceZero_algebra_of_charP_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_subsingleton_H1_dual_traceZero_of_toMatrix_eq_conj_specialLinearGroup_map
 
 set_option autoImplicit false
@@ -94,7 +99,7 @@ section Nondeg
 variable {k : Type} [Field k] [Finite k] [CharP k 3] {V : Type} [AddCommGroup V] [Module k V]
 
 omit [Finite k] in
-lemma three_eq_zero : (3 : k) = 0 := by simpa using CharP.cast_eq_zero k 3
+lemma three_eq_zero : (3 : k) = 0 := CharP.cast_eq_zero k 3
 
 omit [Finite k] in
 lemma two_ne_zero' : (2 : k) â‰  0 := by
@@ -122,14 +127,14 @@ lemma eq_zero_of_forall_trace_mul (b : Module.Basis (Fin 2) k V) (h2 : (2 : k) â
     rw [LinearMap.trace_eq_matrix_trace k b, LinearMap.toMatrix_mul, LinearEquiv.apply_symm_apply] at this
     exact this
   have h10 : Xm 1 0 = 0 := by
-    have := key !![0, 1; 0, 0] (by simp [Matrix.trace_fin_two])
-    simpa [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := key !![0, 1; 0, 0] (by simp)
+    simpa [Matrix.trace_fin_two, Matrix.mul_apply] using this
   have h01 : Xm 0 1 = 0 := by
-    have := key !![0, 0; 1, 0] (by simp [Matrix.trace_fin_two])
+    have := key !![0, 0; 1, 0] (by simp)
     simpa [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] using this
   have h00 : Xm 0 0 = 0 := by
-    have := key !![1, 0; 0, -1] (by simp [Matrix.trace_fin_two])
-    simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] at this
+    have := key !![1, 0; 0, -1] (by simp)
+    simp [Matrix.trace_fin_two, Matrix.mul_apply] at this
     have h2X : (2 : k) * Xm 0 0 = 0 := by linear_combination this + htr
     exact (mul_eq_zero.1 h2X).resolve_left h2
   have h11 : Xm 1 1 = 0 := by linear_combination htr - h00

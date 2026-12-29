@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_weightOne_cuspForm_of_isCusp_viaCompactCuspNotion
+module
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_weightOne_cuspForm_of_isCusp_viaCompactCuspNotion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
 open CongruenceSubgroup EisensteinWeightOne

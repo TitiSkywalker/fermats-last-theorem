@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import Definitions.Def_ModularCurve_QExpansionDiff
-import P2M.Util
-import P2M.Sol.S_ModularCurve_coeff_qExpansionDiffAlong_kw_cart_C_pow
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_coeff_qExpansionDiffAlong_kw_cart_C_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve.KwCart AlgebraicCurve.KwPke
 set_option synthInstance.maxHeartbeats 200000 in

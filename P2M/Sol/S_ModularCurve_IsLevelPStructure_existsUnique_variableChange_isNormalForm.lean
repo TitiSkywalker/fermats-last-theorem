@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelNormalForm
-import Theorems.Thm_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_LevelNormalForm
+public import Theorems.Thm_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsLevelPStructure_existsUnique_variableChange_isNormalForm
 attribute [-instance] WeierstrassCurve.Generic.isElliptic_curve WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] WeierstrassCurve.Generic.poly_map_classify WeierstrassCurve.Generic.poly_a₆ WeierstrassCurve.Generic.poly_a₁ WeierstrassCurve.Generic.classify_X WeierstrassCurve.Generic.coeffs_two WeierstrassCurve.Generic.coeffs_one WeierstrassCurve.Generic.curve_a₄ WeierstrassCurve.Generic.coeffs_three WeierstrassCurve.Generic.poly_a₄ WeierstrassCurve.Generic.poly_a₃ WeierstrassCurve.Generic.poly_a₂ WeierstrassCurve.Generic.coeffs_zero WeierstrassCurve.Generic.curve_a₂ WeierstrassCurve.Generic.coeffs_four WeierstrassCurve.Generic.curve_a₆ WeierstrassCurve.Generic.curve_a₁ WeierstrassCurve.Generic.curve_a₃ WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one
@@ -75,7 +80,7 @@ theorem isUnit_sub_of_isUnit_indepElt (W : WeierstrassCurve T) {ℓ : ℕ} (hℓ
   have h1 : 1 ∈ Finset.Icc 1 ((ℓ - 1) / 2) := Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
   rw [← Finset.mul_prod_erase _ _ h1] at h
   have h' := isUnit_of_mul_isUnit_left h
-  simpa [WeierstrassCurve.ΨSq_one, WeierstrassCurve.Φ_one] using h'
+  simpa [WeierstrassCurve.ΨSq_one] using h'
 
 theorem isUnit_y_of_deuring (W : WeierstrassCurve T) {x y : T} (h2 : W.a₂ = 0) (h4 : W.a₄ = 0)
     (h6 : W.a₆ = 0) (heq : W.toAffine.Equation x y) (hx : IsUnit x) : IsUnit y := by
@@ -135,7 +140,7 @@ theorem eval_Ψ₃_eq (W : WeierstrassCurve T) (D : LevelPData T) (heq : W.toAff
   obtain ⟨h4, h6, -, -, h2, h3, -, -⟩ :=
     coeffs W D heq ⟨1, D.xP, σ, D.yP⟩ rfl rfl hs
   have h := eval_Ψ₃_variableChange W ⟨1, D.xP, σ, D.yP⟩ D.xP
-  simp only [inv_one, Units.val_one, one_pow, one_mul, sub_self, mul_zero] at h h2 h3
+  simp only [inv_one, Units.val_one, one_pow, one_mul, sub_self] at h h2 h3
   rw [← h, eval_Ψ₃]
   simp only [WeierstrassCurve.b₈, h4, h6, h2, h3]
   ring

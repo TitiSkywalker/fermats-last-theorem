@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_cartierDual_points_of_galoisCyclotomic
 
 set_option autoImplicit false
@@ -310,7 +316,7 @@ theorem dedekind [Fintype (WithConv (H →ₐ[R] K))] (a : WithConv (H →ₐ[R]
   have key : ∑ f, a f • ((fun g : H →* K => (g : H → K)) ∘ emb) f = 0 := by
     funext x
     rw [Finset.sum_apply, Pi.zero_apply]
-    simp only [Function.comp_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply, smul_eq_mul]
     show ∑ f, a f * f x = 0
     have hx : ∀ f : WithConv (H →ₐ[R] K), f x = ∑ i, bd b i x • f (b i) :=
       fun f => linearMap_apply_eq_sum b (lin f) x
@@ -489,7 +495,7 @@ theorem solution
   let χ : P' → P → K := fun ψ f => pair b (lin ψ) (lin f)
   have hdefect : ∀ ψ : P', defect b (lin ψ) = 0 := by
     intro ψ; funext i j
-    simp only [defect, lin_apply, Pi.zero_apply]
+    simp only [defect, Pi.zero_apply]
     rw [sub_eq_zero]
     exact map_mul (WithConv.ofConv ψ) _ _
   have χ_mul_right : ∀ (ψ : P') (f g : P), χ ψ (f * g) = χ ψ f * χ ψ g := by
@@ -572,7 +578,7 @@ theorem solution
         intro i; rw [← bCD_apply]; exact bCD.constr_basis R c i
       have hpair : ∀ f : P, pair b ψ₀ (lin f) = χ' f := by
         intro f
-        simp only [pair, hψ₀, lin_apply]
+        simp only [pair, hψ₀]
         exact hc f
       have hdef : defect b ψ₀ = 0 := by
         apply coeff_eq_zero₂ b hcardP
@@ -583,7 +589,7 @@ theorem solution
       have hmul_bd : ∀ i j, ψ₀ (bd b i * bd b j) = ψ₀ (bd b i) * ψ₀ (bd b j) := by
         intro i j
         have := congrFun (congrFun hdef i) j
-        simp only [defect, Pi.zero_apply] at this
+        simp only [Pi.zero_apply] at this
         exact sub_eq_zero.mp this
       have hmul : ∀ φ φ' : CartierDual R H, ψ₀ (φ * φ') = ψ₀ φ * ψ₀ φ' := by
         intro φ φ'

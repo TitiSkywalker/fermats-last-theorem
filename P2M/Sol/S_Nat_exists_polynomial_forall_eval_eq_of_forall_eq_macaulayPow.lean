@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Nat_exists_polynomial_forall_eval_eq_of_forall_eq_macaulayPow
 
 set_option autoImplicit false
@@ -146,7 +152,7 @@ def tail : ℕ → ℕ → ℕ → ℕ
   | d + 1, r, j => G d r j
 
 theorem rem_G : ∀ (d a j : ℕ), rem (d + j) (G d a j) = tail d (rem d a) j
-  | 0, a, 0 => by simp [tail, G_zero, rem_zero_left]
+  | 0, a, 0 => by simp [tail, rem_zero_left]
   | 0, a, j + 1 => by
       rw [G_succ, show 0 + (j + 1) = (0 + j) + 1 from rfl, rem_macaulayPow, rem_G 0 a j]
       simp [tail, macaulayPow_zero_right]

@@ -1,25 +1,27 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAt_of_isTangentCoordsOfPairAt
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_comp_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_eq_of_isTangentCoordsOfPairAt_of_isTangentCoordsOfPairAt
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_isTangentCoordsOfPairAt
+public import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_restrict_comp_eq_of_isTangentCoordsOfPairAt_of_d_eq_zero_bare
 
 set_option autoImplicit false
@@ -77,7 +79,7 @@ theorem surjective_specMap : Surjective (Spec.map (CommRingCat.ofHom (algebraMap
     obtain ⟨n, hn⟩ := hker
     have hxn : x ^ n ∈ (RingHom.ker (algebraMap B B₁)) ^ n := Ideal.pow_mem_pow hx n
     rw [hn] at hxn
-    have : x ^ n = 0 := by simpa using hxn
+    have : x ^ n = 0 := hxn
     exact p.isPrime.mem_of_pow_mem n (by rw [this]; exact p.asIdeal.zero_mem)
   obtain ⟨q, hq⟩ := hp
   exact ⟨q, hq⟩
@@ -310,7 +312,7 @@ theorem specMk_isoSpecInv_ρ (r : 𝒰.Idx 2) (ℓ : Fin 3) :
       rw [Scheme.Opens.range_ι]
       show D₀.g.base (L.base x) ∈ (𝒰.inter (𝒰.face r ℓ) : Set D₀.A)
       rw [← Scheme.Hom.comp_apply, hL]
-      simp only [Scheme.Hom.comp_apply]
+      simp only
       exact Subtype.property _
     refine ⟨IsOpenImmersion.lift _ L hrange, ?_⟩
     rw [← cancel_mono (𝒰.inter (𝒰.face r ℓ)).ι, Category.assoc, morphismRestrict_ι, IsOpenImmersion.lift_fac_assoc, hL,
@@ -553,7 +555,7 @@ theorem cocycle_coords (r : 𝒰.Idx 2)
   funext a
   apply LinearMap.ext
   intro ξ
-  simp only [Pi.add_apply, LinearMap.add_apply, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply]
+  simp only [Pi.add_apply, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply]
   have h0 : (OModulePresheaf.unit (pullback.snd π (specMap R A))).d (𝒰.baseChange π A) 1 (γ a ξ) r = 0 := by
     have := hγ a ξ
     rw [LinearMap.mem_ker] at this

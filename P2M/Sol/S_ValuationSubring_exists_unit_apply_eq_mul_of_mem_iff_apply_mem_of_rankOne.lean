@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_unit_apply_eq_mul_of_mem_iff_apply_mem_of_rankOne
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem valuation_apply_le (π : A) (hπ : π ∈ maximalIdeal A) (hπ0 : π ≠
   rw [not_le] at hlt
   set v := A.valuation with hv
   have hπL : (π : L) ≠ 0 := fun h => hπ0 (Subtype.ext h)
-  have hvπ0 : v (π : L) ≠ 0 := by simpa [hv] using hπL
+  have hvπ0 : v (π : L) ≠ 0 := by simpa using hπL
   have hvπpos : 0 < v (π : L) := zero_lt_iff.mpr hvπ0
   have hvπ1 : v (π : L) < 1 := (A.valuation_lt_one_iff π).mp hπ
   have hσa : σ a ≠ 0 := by simpa using ha

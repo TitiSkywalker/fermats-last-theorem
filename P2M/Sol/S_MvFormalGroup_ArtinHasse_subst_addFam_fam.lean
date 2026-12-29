@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_ArtinHasse_subst_addFam_fam
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem one_add_X_mul_deriv_log : (1 + X : A⟦X⟧) * d⁄dX A (log A) = 1 := b
   rw [deriv_log]
   ext n
   rcases n with _ | n
-  · simp [coeff_zero_eq_constantCoeff]
+  · simp
   · rw [add_mul, one_mul, map_add, coeff_succ_X_mul, coeff_mk, coeff_mk, coeff_one,
       if_neg (Nat.succ_ne_zero _), ← RingHom.map_add,
       show ((-1 : ℚ) ^ (n + 1) + (-1) ^ n : ℚ) = 0 from by ring]
@@ -106,7 +111,7 @@ theorem cancel_unit_left {u a b : A⟦X⟧} (hu : IsUnit u) (h : u * a = u * b) 
     a = b := by
   obtain ⟨v, rfl⟩ := hu
   have := congr_arg (fun x => (↑v⁻¹ : A⟦X⟧) * x) h
-  simpa [← mul_assoc] using this
+  simpa using this
 
 theorem logOf_mul_of_constantCoeff_one {f g : A⟦X⟧}
     (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
@@ -438,7 +443,7 @@ theorem coeff_prodSeries_SO_eq (n : ℕ) {k : ℕ} (hk : k < p ^ (n + 1)) :
   change ((incl p : MvPolynomial (Fin 2 × ℕ) ℤ_[p] →+* MvPolynomial (Fin 2 × ℕ) ℚ_[p]) (coeff k _)) =
     ((incl p : MvPolynomial (Fin 2 × ℕ) ℤ_[p] →+* MvPolynomial (Fin 2 × ℕ) ℚ_[p]) (coeff k _))
   rw [← coeff_map, ← coeff_map, map_mul, map_prodSeries, map_prodSeries, map_prodSeries]
-  simp only [RingHom.coe_coe, incl_SO, incl_X]
+  simp only [incl_SO, incl_X]
   exact coeff_prodSeries_SQ_eq p n hk
 
 theorem trunc_scaled_eq_one {A : Type*} [CommRing A] [Algebra ℤ_[p] A] (z : A) {k m : ℕ}
@@ -529,7 +534,7 @@ theorem pairFam_fam (b : Fin 2) (m : ℕ) :
   have hblk : WittLaw.blk (R := R) b = fun m' =>
       ((MvPolynomial.X (b, m') : MvPolynomial (Fin 2 × ℕ) R) : MvPowerSeries (Fin 2 × ℕ) R) := by
     funext m'
-    simp [WittLaw.blk, MvPolynomial.coe_X]
+    simp [MvPolynomial.coe_X]
   rw [hblk, MvPowerSeries.subst_coe, aeval_coe_eq_coe_bind₁]
 
 theorem subst_addFam_fam (n : ℕ) :

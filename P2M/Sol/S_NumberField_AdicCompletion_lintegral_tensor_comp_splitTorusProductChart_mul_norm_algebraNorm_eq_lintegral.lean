@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_AdicCompletion_lintegral_tensor_comp_splitTorusProductChart_mul_norm_algebraNorm_eq_lintegral
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -169,7 +173,7 @@ theorem measure_submodule_eq_zero (W : Submodule F E) (hW : W ≠ ⊤) : ν W = 
     haveI : T2Space (E ⧸ W) := IsModuleTopology.t2Space F
     have hc : Continuous (W.mkQ : E → E ⧸ W) := IsModuleTopology.continuous_of_linearMap W.mkQ
     have : (W : Set E) = W.mkQ ⁻¹' {0} := by
-      ext x; simp [Submodule.Quotient.mk_eq_zero]
+      ext x; simp
     rw [this]
     exact isClosed_singleton.preimage hc
   haveI : ν.Regular := inferInstance
@@ -382,7 +386,7 @@ theorem GA_eq (q : P) :
       ENNReal.ofReal ‖Algebra.norm F (q 0 * q 3)‖ := by
   have hcomp : BB (BC (BA q)) = ![q 0 + q 0 * q 1 * q 2, q 0 * q 1, q 3 * q 2, q 3] := by
     funext j
-    fin_cases j <;> simp [BA, BB, BC, mul_assoc]
+    fin_cases j <;> simp [BA, BB, BC]
   have h3 : (BC (BA q)) 3 = q 3 := by simp [BA, BC]
   simp only [GA, GC, GB, hcomp, h3]
   rw [mul_assoc]

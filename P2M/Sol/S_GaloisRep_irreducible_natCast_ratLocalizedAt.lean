@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_irreducible_natCast_ratLocalizedAt
 
 set_option autoImplicit false

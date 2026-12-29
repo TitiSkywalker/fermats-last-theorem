@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_natCard_H2_trivial_int
 
 set_option autoImplicit false
@@ -29,12 +35,12 @@ theorem solution
   have hN : ∀ x : ℤ, (S.f.hom x : ℤ) = (Fintype.card G : ℤ) * x := fun x => by
     change ((Rep.trivial ℤ G ℤ).norm).hom x = _
     rw [Rep.norm_apply]
-    simp [Representation.norm, Finset.card_univ]
+    simp [Representation.norm]
   let e : LinearMap.ker S.g.hom ≃ₗ[ℤ] ℤ := LinearEquiv.ofTop _ hker
   have hmap : (LinearMap.range S.moduleCatToCycles).map (e : LinearMap.ker S.g.hom →ₗ[ℤ] ℤ)
       = Ideal.span {(Fintype.card G : ℤ)} := by
     ext y
-    simp only [Submodule.mem_map, LinearMap.mem_range, Ideal.mem_span_singleton']
+    simp only [LinearMap.mem_range, Ideal.mem_span_singleton']
     constructor
     · rintro ⟨z, ⟨x, rfl⟩, rfl⟩
       refine ⟨x, ?_⟩

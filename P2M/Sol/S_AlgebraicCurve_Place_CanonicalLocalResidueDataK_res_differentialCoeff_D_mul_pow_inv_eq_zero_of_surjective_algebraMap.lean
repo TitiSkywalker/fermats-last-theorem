@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_LocalResidue
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_LocalResidue
 
-import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
-import P2M.Util
+public import Definitions.Def_AlgebraicCurve_CanonicalLocalResidueInstanceV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_CanonicalLocalResidueDataK_res_differentialCoeff_D_mul_pow_inv_eq_zero_of_surjective_algebraMap
 
 set_option autoImplicit false
@@ -605,7 +611,7 @@ theorem p0n22_cpf_exists_laurent_expansion_one
   refine ⟨insert (0 : ℤ) ((Finset.range N).image fun j : ℕ => -((j : ℤ) + 1)),
     fun t => if t = 0 then d else c0 (-(t + 1)).toNat, r, hr, ?_⟩
   have h0not : (0 : ℤ) ∉ (Finset.range N).image (fun j : ℕ => -((j : ℤ) + 1)) := by
-    simp only [Finset.mem_image, Finset.mem_range]
+    simp only [Finset.mem_image]
     rintro ⟨j, _, hj⟩
     omega
   have hinj : ∀ x ∈ Finset.range N, ∀ y ∈ Finset.range N,

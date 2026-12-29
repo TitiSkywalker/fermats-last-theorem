@@ -1,14 +1,20 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Equiv
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
-import Mathlib.Algebra.Category.Grp.Limits
-import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
-import Mathlib.CategoryTheory.Abelian.FunctorCategory
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.Bialgebra.Equiv
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
+public import Mathlib.Algebra.Category.Grp.Limits
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_prox_smul_smul
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem iSup_minor_smul {r : ℕ} (x v : Fin r → K) (c d : K) :
   · simp
   · rw [Real.mul_iSup_of_nonneg (mul_nonneg (μ.nonneg c) (μ.nonneg d))]
     congr 1; funext p
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     rw [← map_mul, ← map_mul]; congr 1; ring
 
 theorem iSup_pos_of_ne_zero {ι : Type*} [Fintype ι] (f : ι → ℝ) (hf : ∀ i, 0 ≤ f i) (h : (⨆ i, f i) ≠ 0) :

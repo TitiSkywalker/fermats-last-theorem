@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bijective_evalPoints_hopfKer_of_bijective_evalPoints
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem solution
     intro ν
     have h0 : (WithConv.ofConv (s (res ν))).comp C.val = (WithConv.ofConv ν).comp C.val := by
       have := hs (res ν)
-      simpa [res] using congrArg WithConv.ofConv this
+      simpa using congrArg WithConv.ofConv this
     obtain ⟨w, hwW, hw⟩ := (hker₂ (s (res ν)) ν).mp h0
     refine ⟨⟨w, hwW⟩, hw, ?_⟩
     rintro ⟨w', hw'W⟩ hw'
@@ -129,7 +135,7 @@ theorem solution
     refine Prod.ext hrc ?_
 
     have hu := (hfib (s c * (w : WithConv (A →ₐ[K] Ω)))).choose_spec.2 w (by rw [hrc])
-    simpa using hu.symm
+    exact hu.symm
 
   have hWpos : 0 < Nat.card ↥W := Nat.card_pos_iff.mpr ⟨⟨⟨1, W.one_mem⟩⟩, inferInstance⟩
   have hrankC : Module.finrank K ↥C = Nat.card (WithConv (↥C →ₐ[K] Ω)) := by

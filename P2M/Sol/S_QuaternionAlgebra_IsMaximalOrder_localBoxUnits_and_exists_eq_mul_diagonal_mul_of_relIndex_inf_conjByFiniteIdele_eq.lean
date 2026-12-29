@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
-import Theorems.Thm_QuaternionAlgebra_relIndex_eq_pow_of_forall_mem_iff_conj_diagonal_integral
-import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_localBox_inf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_eq_smul_mul_diagonal_mul_of_valuationSubring
+public import Theorems.Thm_QuaternionAlgebra_relIndex_eq_pow_of_forall_mem_iff_conj_diagonal_integral
+public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_localBox_iff_generalLinearGroup_conj_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_normForm_eq_zero
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_Submodule_localBox_inf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -95,7 +97,7 @@ theorem isInt_scalar {r : K} (hr : r ∈ O) : IsInt O (Matrix.scalar (Fin 2) r) 
 
 theorem isInt_diagonal {x y : K} (hx : x ∈ O) (hy : y ∈ O) : IsInt O (Matrix.diagonal ![x, y]) := by
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hx, hy, O.zero_mem]
+  fin_cases i <;> fin_cases j <;> simp [hx, hy, O.zero_mem]
 
 theorem diag_mul_diag (x y : K) :
     Matrix.diagonal ![(1 : K), x] * Matrix.diagonal ![(1 : K), y] = Matrix.diagonal ![(1 : K), x * y] := by
@@ -340,11 +342,11 @@ theorem scalar_inv_mul_scalar (s : K) (hs : s ≠ 0) :
 
 theorem diag_mul_diag_inv' (x : K) (hx : x ≠ 0) :
     Matrix.diagonal ![(1 : K), x] * Matrix.diagonal ![(1 : K), x⁻¹] = 1 := by
-  rw [diag_mul_diag, mul_inv_cancel₀ hx]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  rw [diag_mul_diag, mul_inv_cancel₀ hx]; ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem diag_inv_mul_diag' (x : K) (hx : x ≠ 0) :
     Matrix.diagonal ![(1 : K), x⁻¹] * Matrix.diagonal ![(1 : K), x] = 1 := by
-  rw [diag_mul_diag, inv_mul_cancel₀ hx]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  rw [diag_mul_diag, inv_mul_cancel₀ hx]; ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem comm_of_val_eq_scalar (S g : GL (Fin 2) K) (s : K) (hS : (S : Matrix (Fin 2) (Fin 2) K) = Matrix.scalar (Fin 2) s) :
     S * g = g * S := by

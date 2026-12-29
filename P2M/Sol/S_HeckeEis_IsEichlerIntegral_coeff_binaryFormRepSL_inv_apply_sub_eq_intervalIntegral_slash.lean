@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
-import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_slash
+public import Theorems.Thm_HeckeEis_coeff_single_one_eq_eval_of_mem_binaryForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_coeff_binaryFormRepSL_inv_apply_sub_eq_intervalIntegral_slash
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem eval_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (x : Fin 2 → ℂ) (P
   change MvPolynomial.eval (fun i => MvPolynomial.eval x _) P = _
   congr 2
   funext j
-  simp [Fin.sum_univ_two, mul_comm]
+  simp [mul_comm]
 
 noncomputable def top (P : V n) : ℂ := MvPolynomial.coeff (Finsupp.single 1 n) (P : MvPolynomial (Fin 2) ℂ)
 
@@ -44,7 +49,7 @@ theorem top_T_zpow (m : ℤ) (P : V n) : top n (R n (ModularGroup.T ^ m) P) = to
   have h : (fun j : Fin 2 => ∑ i : Fin 2, (![0, 1] : Fin 2 → ℂ) i * (((!![1, m; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ℂ))
       = ![0, 1] := by
     funext j
-    fin_cases j <;> simp [Fin.sum_univ_two]
+    fin_cases j <;> simp
   rw [h]
 
 theorem top_linePow (τ : ℂ) : top n (linePow n τ) = 1 := by
@@ -84,8 +89,7 @@ theorem main {f : ℍ → ℂ} (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) {F :
     rw [show MvPolynomial.coeff (Finsupp.single 1 n) ((linePow n (((t : ℝ) +ᵥ τ₀ : ℍ) : ℂ) : V n) : MvPolynomial (Fin 2) ℂ)
       = 1 from top_linePow n _, mul_one] at hE
 
-    have hline : HasDerivAt (fun s : ℝ => (s : ℂ) + (τ₀ : ℂ)) 1 t := by
-      simpa using ((hasDerivAt_id (t : ℂ)).add_const (τ₀ : ℂ)).comp_ofReal
+    have hline : HasDerivAt (fun s : ℝ => (s : ℂ) + (τ₀ : ℂ)) 1 t := ((hasDerivAt_id (t : ℂ)).add_const (τ₀ : ℂ)).comp_ofReal
     have hE' : HasDerivAt (fun z : ℂ => MvPolynomial.coeff (Finsupp.single 1 n) ((G (ofComplex z) : V n) : MvPolynomial (Fin 2) ℂ))
         (g ((t : ℝ) +ᵥ τ₀)) ((t : ℂ) + (τ₀ : ℂ)) := by
       have : ((((t : ℝ) +ᵥ τ₀ : ℍ)) : ℂ) = (t : ℂ) + (τ₀ : ℂ) := coe_vadd _ _

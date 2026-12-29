@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_exists_unit_map_eq_of_forall_apply_eq_padicAlgCl
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -63,12 +68,12 @@ theorem exists_map_eq_padicInt (q : ℕ) [Fact q.Prime] {L : Type*} [NormedField
       have hb : ∀ n : ℕ, ‖((x.appr n : ℕ) : ℤ_[q]) - x‖ ≤ ((q : ℝ)⁻¹) ^ n := fun n => by
         rw [norm_sub_rev]
         have := (PadicInt.norm_le_pow_iff_mem_span_pow _ n).mpr (PadicInt.appr_spec n x)
-        simpa [zpow_neg, zpow_natCast, inv_pow] using this
+        simpa [zpow_natCast, inv_pow] using this
       refine squeeze_zero (fun n => norm_nonneg _) hb ?_
       have hq1 : (1 : ℝ) < q := by exact_mod_cast (Fact.out : q.Prime).one_lt
       exact tendsto_pow_atTop_nhds_zero_of_lt_one (inv_nonneg.mpr (Nat.cast_nonneg _)) (inv_lt_one_of_one_lt₀ hq1)
     have h2 := (((continuous_algebraMap ℚ_[q] (PadicAlgCl q)).comp continuous_subtype_val).tendsto x).comp h1
-    simpa [Function.comp_def, map_natCast] using h2
+    simpa [Function.comp_def] using h2
   exact tendsto_nhds_unique hΦ hx
 
 theorem algebraMap_mem_fieldRange (q : ℕ) [Fact q.Prime] {L : Type*} [NormedField L] [CompleteSpace L]

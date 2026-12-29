@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_semiLocalIntegers_iff_forall_mem_and_semiLocalWeight_eq_sum_weight_of_algEquiv_pi
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem exists_apply_single_one_eq_one : ∃ w, χ (Pi.single w 1) = 1 := by
     fun w => (apply_single_one_eq_zero_or_one χ w).resolve_right (h w)
   have hsum : (∑ w, (Pi.single w (1 : B w) : Π w, B w)) = 1 := by
     have := Finset.univ_sum_single (1 : Π w, B w)
-    simpa using this
+    exact this
   have h1 := congrArg χ hsum
   rw [map_sum, map_one] at h1
   simp only [h0, Finset.sum_const_zero] at h1

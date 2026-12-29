@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isReduced_of_isReduced_stalk_one_of_isAlgClosed
 
 set_option autoImplicit false
@@ -59,12 +65,12 @@ theorem solution
   let x' : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶ Over.mk g := Over.homMk _ ((pointEquivClosedPoint g).symm ⟨x, hx⟩).2
   let α := (GrpObj.mulRight (A := Over.mk g) e').symm ≪≫ (GrpObj.mulRight (A := Over.mk g) x')
   have hα : e' ≫ α.hom = x' := by
-    dsimp only [Iso.trans_hom, Iso.symm_hom, α]
+    dsimp only [Iso.trans_hom, α]
     rw [← Category.assoc, ← Iso.eq_comp_inv]
     simp [comp_lift_assoc]
   have hα' : α.hom.left ((L.one (𝟙 (Spec (CommRingCat.of k)))).1 (IsLocalRing.closedPoint k)) = x := by
     have h1 := congr(($hα).left (IsLocalRing.closedPoint k))
-    simp only [e', x', Over.comp_left, Over.homMk_left, Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at h1
+    simp only [e', Over.comp_left, Over.homMk_left, Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at h1
     refine h1.trans ?_
     exact pointOfClosedPoint_apply g x hx _
 

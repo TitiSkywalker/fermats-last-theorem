@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_isClosedImmersion_forall_iff_locIsoOnBase_sliceAt_mumfordBundle_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_isClosedImmersion_forall_iff_locIsoOnBase_sliceAt_mumfordBundle_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_kernelTrivial_of_kernelTrivial_of_pullback_iso_of_surjective_of_ker_mul_maximalIdeal_of_isNoetherianRing
 attribute [-instance] TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans
@@ -420,7 +421,7 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
       have h1 : Spec.preimage b = CommRingCat.ofHom φ ≫ CommRingCat.ofHom χ₀ := by
         ext r
         have := congrArg (fun g => g r) hχ₀
-        simpa using this.symm
+        exact this.symm
       rw [← Spec.map_preimage b, h1, Spec.map_comp]
       rfl
     let y : SchemeHomOver (s ≫ ψ) f₁ := ⟨ρ ≫ ι, by rw [Category.assoc, ← hb]⟩
@@ -428,11 +429,11 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
     have hy : y = L₁.one (s ≫ ψ) := step1 _ s y Hy
     have hval : ρ ≫ ι = (s ≫ ψ) ≫ e₁ := by
       have := congrArg Subtype.val hy
-      simpa [y, he₁, one_val_eq_comp L₁ (s ≫ ψ)] using this
+      simpa [y, one_val_eq_comp L₁ (s ≫ ψ)] using this
     have hk : ι.base k = (ρ ≫ ι).base (default : Spec (K.residueField k)) := by
-      simp [ρ, Scheme.Hom.comp_apply]
+      simp [ρ]
     rw [hk, hval]
-    simp only [Scheme.Hom.comp_apply]
+    simp only
     exact hVall _
   let ι' : K ⟶ V := IsOpenImmersion.lift V.ι ι hrange
   have hι' : ι' ≫ V.ι = ι := IsOpenImmersion.lift_fac _ _ _
@@ -459,7 +460,7 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
   have hret : ∀ r, aug (σ r) = r := by
     intro r
     have := congrArg (fun g => (CommRingCat.Hom.hom g) r) hret'
-    simpa [σ, aug] using this
+    simpa [σ] using this
 
   let I : Ideal R₁ := RingHom.ker φ
   let IB : Ideal Γ(K, ⊤) := I.map σ
@@ -467,7 +468,7 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
   let π : Γ(K, ⊤) →+* C := Ideal.Quotient.mk IB
   have hπσ : RingHom.ker φ ≤ RingHom.ker (π.comp σ) := by
     intro i hi
-    simp only [RingHom.mem_ker, RingHom.coe_comp, Function.comp_apply, π]
+    simp only [RingHom.coe_comp, Function.comp_apply, π]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_map_of_mem σ hi)
   let τ : R₀ →+* C := φ.liftOfRightInverse (Function.surjInv hφ) (Function.rightInverse_surjInv hφ) ⟨π.comp σ, hπσ⟩
   have hτ : τ.comp φ = π.comp σ := φ.liftOfRightInverse_comp _ _ ⟨π.comp σ, hπσ⟩
@@ -482,7 +483,7 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
   have hyval : Spec.map π' ≫ ιB = Spec.map (σ' ≫ π') ≫ Spec.map aug' ≫ ιB := by
     have h1 : Spec.map π' ≫ ιB = (s ≫ ψ) ≫ e₁ := by
       have := congrArg Subtype.val hy
-      simpa [y, he₁, one_val_eq_comp L₁ (s ≫ ψ)] using this
+      simpa [y, one_val_eq_comp L₁ (s ≫ ψ)] using this
     rw [h1, hεB, ← hbase, ← hσ', ← Spec.map_comp]
   have hππ : π' = aug' ≫ σ' ≫ π' := by
     apply Spec.map_injective
@@ -490,7 +491,7 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
   have hdiff : ∀ bb : Γ(K, ⊤), bb - σ (aug bb) ∈ I.map σ := by
     intro bb
     have := congrArg (fun g => (CommRingCat.Hom.hom g) bb) hππ
-    have h2 : π bb = π (σ (aug bb)) := by simpa [π', σ, aug] using this
+    have h2 : π bb = π (σ (aug bb)) := by simpa [π', aug] using this
     rw [← Ideal.Quotient.mk_eq_mk_iff_sub_mem]
     exact h2
 
@@ -498,7 +499,7 @@ theorem kernelTrivial_of_kernelTrivial_pullback [IsNoetherianRing R₁] (hA₁ :
     apply_aug_eq_self σ aug hret I (ker_mul_ker_eq_bot φ hsmall) hdiff
   have hsec' : aug' ≫ σ' = 𝟙 _ := by
     ext bb
-    simpa [σ, aug] using hsec bb
+    simpa [σ] using hsec bb
 
   intro R _ t' x H
   obtain ⟨k, hk⟩ := (hK R t' x).mpr H

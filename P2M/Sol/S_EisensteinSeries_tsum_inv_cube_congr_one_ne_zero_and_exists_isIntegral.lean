@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ZMod_tsum_intCast_pow_inv_eq_sum_bernoulliFun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem one_sub_mul_sum_pow_mul (w : ℂ) (N : ℕ) (hw : w ^ N = 1) (f : ℕ �
   have h2 : (∑ r ∈ range N, w ^ (r + 1) * f (r + 1)) = (∑ r ∈ range N, w ^ r * f r) - f 0 + f N := by
     have h3 := sum_range_succ' (fun r => w ^ r * f r) N
     have h4 := sum_range_succ (fun r => w ^ r * f r) N
-    simp only [pow_zero, one_mul] at h3
+    simp only [pow_zero] at h3
     rw [hw, one_mul] at h4
     linear_combination h4 - h3
   rw [h1, h2]; ring
@@ -45,8 +50,8 @@ theorem key_identity (w : ℂ) (N : ℕ) (hw : w ^ N = 1) (hw1 : w ≠ 1) :
   set f₃ : ℕ → ℂ := fun r => (r : ℂ) * (2 * r - N) * (r - N) with hf₃
   set g₂ : ℕ → ℂ := fun r => 6 * (r : ℂ) ^ 2 + 6 * r + 2 - 6 * N * r - 3 * N + (N : ℂ) ^ 2 with hg₂
   set g₁ : ℕ → ℂ := fun r => 12 * (r : ℂ) + 12 - 6 * N with hg₁
-  have hΔ₃ : ∀ r : ℕ, f₃ (r + 1) - f₃ r = g₂ r := fun r => by simp only [hf₃, hg₂]; push_cast; ring
-  have hΔ₂ : ∀ r : ℕ, g₂ (r + 1) - g₂ r = g₁ r := fun r => by simp only [hg₂, hg₁]; push_cast; ring
+  have hΔ₃ : ∀ r : ℕ, f₃ (r + 1) - f₃ r = g₂ r := fun r => by simp only [hf₃]; push_cast; ring
+  have hΔ₂ : ∀ r : ℕ, g₂ (r + 1) - g₂ r = g₁ r := fun r => by simp only [hg₂]; push_cast; ring
   have hΔ₁ : ∀ r : ℕ, g₁ (r + 1) - g₁ r = 12 := fun r => by simp only [hg₁]; push_cast; ring
   have hS₀ : ∑ r ∈ range N, w ^ r = 0 := by
     have h := geom_sum_mul w N
@@ -94,7 +99,7 @@ theorem bernoulliFun_three (t : ℝ) : bernoulliFun 3 t = t ^ 3 - 3 / 2 * t ^ 2 
   have hb3 : bernoulli 3 = 0 := by
     rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num)]; exact bernoulli'_three
   simp [bernoulliFun, Polynomial.bernoulli_def, Finset.sum_range_succ, hb3, bernoulli_two, bernoulli_one,
-    bernoulli_zero, Nat.choose]
+    bernoulli_zero]
   ring
 
 theorem mem_integralClosure_of_pow_eq_one {w : ℂ} {N : ℕ} (hN : 0 < N) (hw : w ^ N = 1) :
@@ -165,7 +170,7 @@ theorem solution
   set S₃ := ∑ r ∈ range N, w ^ r * ((r : ℂ) * (2 * r - N) * (r - N)) with hS₃
   have hS' : S₃ = -6 * N * w * (1 + w) / (1 - w) ^ 3 := by
     rw [eq_div_iff (pow_ne_zero 3 hne), mul_comm]; exact hS
-  have hπ : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  have hπ : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
 
   have hx : 2 / (2 * Real.pi * Complex.I) ^ 3 * ∑' d : {d : ℤ // (d : ZMod N) = 1}, ((d : ℂ) ^ 3)⁻¹ =
       w * (1 + w) / ((N : ℂ) ^ 3 * (1 - w) ^ 3) := by
@@ -183,8 +188,7 @@ theorem solution
     Subalgebra.sum_mem _ fun i _ => Subalgebra.sum_mem _ fun l _ => Subalgebra.pow_mem _ hwint l
   have hc'int : c' ∈ integralClosure ℤ ℂ :=
     Subalgebra.sum_mem _ fun i _ => Subalgebra.sum_mem _ fun l _ => Subalgebra.pow_mem _ (Subalgebra.pow_mem _ hwint 2) l
-  have hNint : (N : ℂ) ∈ integralClosure ℤ ℂ := by
-    exact Subalgebra.natCast_mem _ N
+  have hNint : (N : ℂ) ∈ integralClosure ℤ ℂ := Subalgebra.natCast_mem _ N
   have hc0 : c ≠ 0 := fun h => by rw [h, mul_zero] at hc; exact hN0 hc
   refine ⟨?_, 6, ?_, ?_⟩
   ·

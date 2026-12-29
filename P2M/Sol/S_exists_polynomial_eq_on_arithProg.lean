@@ -1,11 +1,17 @@
-import Mathlib.Combinatorics.HalesJewett
-import Mathlib.Algebra.Group.ForwardDiff
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.Combinatorics.HalesJewett
+public import Mathlib.Algebra.Group.ForwardDiff
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_polynomial_eq_on_arithProg
 
 set_option autoImplicit false
@@ -18,14 +24,14 @@ theorem fwdDiff_iter_natCast (Q : ℂ[X]) (N j : ℕ) :
     (Δ_[1]^[N] fun m : ℕ => Q.eval (m : ℂ)) j = (Δ_[(1 : ℂ)]^[N] Q.eval) (j : ℂ) := by
   rw [fwdDiff_iter_eq_sum_shift, fwdDiff_iter_eq_sum_shift]
   refine sum_congr rfl fun k _ => ?_
-  simp [Nat.cast_add]
+  simp
 
 theorem fwdDiff_iter_intCast (y : ℕ → ℤ) (N j : ℕ) :
     (((Δ_[1]^[N] y) j : ℤ) : ℂ) = (Δ_[1]^[N] fun m : ℕ => ((y m : ℤ) : ℂ)) j := by
   rw [fwdDiff_iter_eq_sum_shift, fwdDiff_iter_eq_sum_shift]
   push_cast
   refine sum_congr rfl fun k _ => ?_
-  simp [zsmul_eq_mul]
+  simp
 
 theorem norm_fwdDiff_iter_lt (e : ℕ → ℂ) (N j : ℕ) {ε : ℝ}
     (he : ∀ k, k ≤ N → ‖e (j + k)‖ < ε) : ‖(Δ_[1]^[N] e) j‖ < 2 ^ N * ε := by
@@ -124,7 +130,7 @@ theorem exists_polynomial_eq_on_arithProg {n w L m₀ D : ℕ} (hD : 0 < D) (μ 
   set e : ℕ → ℂ := fun j => (x (mj j) : ℂ) - (P c).eval (μ * (mj j : ℕ)) with he
   have hsplit : (fun j : ℕ => ((y j : ℤ) : ℂ)) = (D : ℂ) • e + fun j : ℕ => Q.eval (j : ℂ) := by
     funext j
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, he, hQeval]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hQeval]
     have : (((D : ℚ) * x (mj j) : ℚ) : ℂ) = ((y j : ℤ) : ℂ) := by rw [hy j]; norm_cast
     push_cast at this
     rw [← this]
@@ -147,7 +153,7 @@ theorem exists_polynomial_eq_on_arithProg {n w L m₀ D : ℕ} (hD : 0 < D) (μ 
     have h0 := shift_eq_sum_fwdDiff_iter (1 : ℕ) y j 0
     rw [zero_add, smul_eq_mul, mul_one] at h0
     rw [h0]
-    simp only [hd, nsmul_eq_mul]
+    simp only [nsmul_eq_mul]
     apply sum_range_eq_sum_range
     · intro k hk
       rw [Nat.choose_eq_zero_of_lt (Nat.lt_of_succ_le hk), Nat.cast_zero, zero_mul]

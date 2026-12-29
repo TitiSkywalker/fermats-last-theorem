@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import Theorems.Thm_HopfAlgebra_hopfKer_eq_of_surjective_of_ker_eq_span
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+public import Theorems.Thm_HopfAlgebra_hopfKer_eq_of_surjective_of_ker_eq_span
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_eq_finrank_quotient_map_ker_counit_mul_finrank_range
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -29,7 +34,7 @@ private theorem map_ker_counit_eq_span {k : Type u} [Field k]
   congr 1
   ext x
   simp only [Set.mem_image, SetLike.mem_coe, RingHom.mem_ker, Bialgebra.counitAlgHom_apply,
-    Set.mem_setOf_eq, AlgHom.mem_range]
+    Set.mem_setOf_eq]
   constructor
   · rintro ⟨a, ha, rfl⟩
     refine ⟨⟨a, rfl⟩, ?_⟩

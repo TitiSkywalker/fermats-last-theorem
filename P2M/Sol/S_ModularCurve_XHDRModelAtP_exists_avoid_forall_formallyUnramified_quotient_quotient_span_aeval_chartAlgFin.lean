@@ -1,23 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_ratAlgEquiv_atkinLehner_gammaH_qExpand_diamondAutHBar
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_ogg_unit_pair_chartAlgFin_gammaH
-import Theorems.Thm_ModularCurve_chartAlgFin_iff_and_comap_ne_and_aeval_mem_comap_of_algEquiv_map_j_eq_qExpand
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_zmod_pair_chartAlgFin_gammaH
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_ne_zero_of_cast_natAbs_ne_zero_divisorClassGroup
-import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_exists_ratAlgEquiv_atkinLehner_gammaH_qExpand_diamondAutHBar
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_ogg_unit_pair_chartAlgFin_gammaH
+public import Theorems.Thm_ModularCurve_chartAlgFin_iff_and_comap_ne_and_aeval_mem_comap_of_algEquiv_map_j_eq_qExpand
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_ringHom_laurentSeries_zmod_pair_chartAlgFin_gammaH
+public import Theorems.Thm_IntermediateField_exists_algEquiv_adjoin_simple_ratFunc_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_ne_zero_of_cast_natAbs_ne_zero_divisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_avoid_forall_formallyUnramified_quotient_quotient_span_aeval_chartAlgFin
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -334,7 +331,7 @@ private theorem transcendental_coord (u : A) {m : ℤ} (hm : MonicAt (θ u) m) (
     Transcendental k (coord P u) := by
   have hT : Transcendental k (iota P θ hθ (coord P u)) := by rw [iota_coord]; exact hm.transcendental hm0
   exact Transcendental.of_ringHom_of_comp_eq (RingHom.id k) (iota P θ hθ) hT (RingHom.id k).injective
-    (RingHom.ext fun c => by simpa using (iota_algebraMap_k P θ hθ c).symm)
+    (RingHom.ext fun c => (iota_algebraMap_k P θ hθ c).symm)
 
 private def wval : Valuation E (WithZero (Multiplicative ℤ)) := (Valued.v : Valuation L (WithZero (Multiplicative ℤ))).comap (iota P θ hθ)
 
@@ -347,7 +344,7 @@ private theorem wval_algebraMap_le (c : k) : wval P θ hθ (algebraMap k E c) �
   rw [wval_apply, iota_algebraMap_k, ModularCurve.algebraMap_laurentSeries_eq_single]
   have : Valued.v (HahnSeries.single (0 : ℤ) c : L) ≤ WithZero.exp (-(0 : ℤ)) :=
     (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (ZMod q)).mpr fun n hn => HahnSeries.coeff_single_of_ne hn.ne
-  simpa using this
+  exact this
 
 private def place (u : A) {m : ℤ} (hm : MonicAt (θ u) m) (hm0 : m < 0) : AlgebraicCurve.Place k E where
   toValuationSubring := (wval P θ hθ).valuationSubring
@@ -1025,7 +1022,7 @@ private theorem exists_theta_H (v : 𝒜)
   have hw₀0 : (w₀ : FM) ≠ 0 := by
     intro h0
     have := congrArg (fun x : FM => (x : LaurentSeries ℚ)) h0
-    simp only [hw₀, ZeroMemClass.coe_zero] at this
+    simp only [hw₀] at this
     have hpL : (p : LaurentSeries ℚ) ≠ 0 := by
       rw [← map_natCast (HahnSeries.C : ℚ →+* LaurentSeries ℚ) p, Ne, map_eq_zero_iff _ HahnSeries.C_injective]
       exact_mod_cast hp.ne_zero

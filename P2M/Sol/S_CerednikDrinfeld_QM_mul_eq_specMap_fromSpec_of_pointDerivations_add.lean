@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_mul_eq_specMap_fromSpec_of_pointDerivations_add
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem fstHom_comp_ι₁ : (TrivSqZeroExt.fstHom κ κ (κ × κ)).toRingHom.co
 theorem fstHom_comp_ι₂ : (TrivSqZeroExt.fstHom κ κ (κ × κ)).toRingHom.comp (ι₂ κ) = (TrivSqZeroExt.fstHom κ κ κ).toRingHom := by
   apply RingHom.ext; intro s; simp
 theorem fstHom_comp_algebraMap_B : (TrivSqZeroExt.fstHom κ κ (κ × κ)).toRingHom.comp (algebraMap κ (B κ)) = RingHom.id κ := by
-  apply RingHom.ext; intro s; simp [TrivSqZeroExt.algebraMap_eq_inl]
+  apply RingHom.ext; intro s; simp
 scoped instance : IsLocalRing (B κ) := by
   apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self
   intro x
@@ -160,7 +166,7 @@ theorem solution
   have happ : (e₁ ≫ U.ι).appLE U ⊤ hι = U.topIso.inv ≫ e₁.appTop := by
     rw [← Scheme.Hom.appLE_comp_appLE e₁ U.ι U ⊤ ⊤ (by rw [Scheme.Opens.ι_preimage_self]) le_top]
     congr 1
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    simp only [Scheme.Opens.ι_appLE]
     rfl
   have hev_hom : CommRingCat.ofHom ev = (e₁ ≫ U.ι).appLE U ⊤ hι ≫ (Scheme.ΓSpecIso (CommRingCat.of κ)).hom := by
     rw [happ, Category.assoc, hev_def]; rfl

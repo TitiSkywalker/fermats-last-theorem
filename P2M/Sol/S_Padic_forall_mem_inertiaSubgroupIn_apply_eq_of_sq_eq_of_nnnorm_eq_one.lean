@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_forall_mem_inertiaSubgroupIn_apply_eq_of_sq_eq_of_nnnorm_eq_one
 
 open scoped NNReal Pointwise
@@ -22,7 +28,7 @@ theorem apply_mem_and_sub_mem_nonunits_of_mem_inertiaSubgroupIn {K L : Type*} [F
   have hker := (MonoidHom.mem_ker).mp hg
   have hres : IsLocalRing.residue A (g • (⟨a, ha⟩ : A)) = IsLocalRing.residue A ⟨a, ha⟩ := by
     have h1 := congrArg (fun φ => φ (IsLocalRing.residue A ⟨a, ha⟩)) hker
-    simpa using h1
+    exact h1
   have hsub : g • (⟨a, ha⟩ : A) - ⟨a, ha⟩ ∈ IsLocalRing.maximalIdeal A :=
     (Ideal.Quotient.mk_eq_mk_iff_sub_mem _ _).mp hres
   have hcoe : ((g • (⟨a, ha⟩ : A) - ⟨a, ha⟩ : A) : L) = (g : L ≃ₐ[K] L) a - a := rfl

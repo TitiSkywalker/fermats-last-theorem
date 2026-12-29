@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
-import Theorems.Thm_LanglandsTunnell_CubicInduction_absoluteJacquetIntegral_lt_top_and_unipotent_and_diagonal2_and_bounded_of_mem_principalSeries2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
+public import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_absoluteJacquetIntegral_lt_top_and_unipotent_and_diagonal2_and_bounded_of_mem_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_whittaker_iotaGL_mul_principalSeries2_antidiagonal_of_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -239,13 +240,13 @@ theorem diagU_inv (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     (diagU v a b)⁻¹ = diagU v a⁻¹ b⁻¹ := by
   refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
   change ((diagU v a b : G) : Mat) * ((diagU v a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagU_mul (a b a' b' : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     diagU v a b * diagU v a' b' = diagU v (a * a') (b * b') := by
   refine Units.ext ?_
   change ((diagU v a b : G) : Mat) * ((diagU v a' b' : G) : Mat) = ((diagU v (a * a') (b * b') : G) : Mat)
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def diagUHom : (HeightOneSpectrum.adicCompletion ℚ v)ˣ × (HeightOneSpectrum.adicCompletion ℚ v)ˣ →* G where
   toFun p := diagU v p.1 p.2
@@ -277,7 +278,7 @@ theorem scalarPi_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) :
     scalarPi (algebraMap (O) (F) ϖ) hπ = diagU v (piUnit hπ) (piUnit hπ) := by
   refine Units.ext ?_
   rw [coe_diagU]
-  simp [scalarPi, piUnit]
+  simp [scalarPi]
 
 theorem diagZ_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (d : ℤ) :
     diagZ (algebraMap (O) (F) ϖ) hπ d = diagU v (piUnit hπ ^ d) 1 := by
@@ -356,7 +357,7 @@ theorem coe_unipotentGL2Hom (z : Multiplicative (HeightOneSpectrum.adicCompletio
 theorem coe_unip_eq :
     ((unip v : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -388,7 +389,7 @@ theorem coe_diagU_inv_mul_unipotent_mul_diagU (a b a' b' : (HeightOneSpectrum.ad
           ((a⁻¹ : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : F) * z.toAdd * b';
         0, ((b⁻¹ * b' : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : F)] := by
   rw [diagU_inv, Units.val_mul, Units.val_mul, coe_diagU, coe_diagU, coe_unipotentGL2Hom]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem piUnit_conj_entry (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) (z : F) :
     (((piUnit hπ ^ (dn.2 + dn.1))⁻¹ : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : F) * z *
@@ -423,9 +424,9 @@ theorem unipotentGL2Hom_mem_kzero_iff (z : Multiplicative (HeightOneSpectrum.adi
     have hz' : z.toAdd ∈ (O) := (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr hz
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · rw [coe_unipotentGL2Hom]
-      fin_cases i <;> fin_cases j <;> simp [hz', one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [hz', zero_mem]
     · rw [hinv]
-      fin_cases i <;> fin_cases j <;> simp [hz', one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [hz', zero_mem]
 
 theorem shellSlice_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
     {x : ↥(unip v) |
@@ -492,7 +493,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      simp only [coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
         Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hc _ _
   · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
@@ -500,7 +501,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
 theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
@@ -559,7 +560,7 @@ theorem unip_eq_unipotentGL2 (n : unip v) : (n : G) = unipotentGL2 (((n : G) : M
   obtain ⟨z, hz⟩ := n.2
   rw [← hz]
   change (unipotentGL2 z.toAdd : G) = unipotentGL2 (((unipotentGL2 z.toAdd : G) : Mat) 0 1)
-  have h01 : (((unipotentGL2 z.toAdd : G) : Mat) 0 1) = z.toAdd := by simp [unipotentGL2_coe]
+  have h01 : (((unipotentGL2 z.toAdd : G) : Mat) 0 1) = z.toAdd := by simp
   rw [h01]
 
 theorem unip_comm (m n : unip v) : m * n = n * m := by
@@ -1112,7 +1113,7 @@ theorem solution
         (fun q : MulAction.orbitRel.Quotient (↥(unip p)) (GL (Fin 2) (p.adicCompletion ℚ)) =>
           ∫⁻ x : ↥(unip p), ‖phi p W f w₀ s ((x : GL (Fin 2) _) * q.out)‖ₑ ∂μN) (Quotient.mk'' g) = φ g := by
       intro g
-      simp only [hφdef]
+      simp only
       have hrel : @Setoid.r _ (MulAction.orbitRel (↥(unip p)) (GL (Fin 2) (p.adicCompletion ℚ)))
           ((Quotient.mk'' g : MulAction.orbitRel.Quotient (↥(unip p)) (GL (Fin 2) (p.adicCompletion ℚ))).out) g :=
         Quotient.mk_out' g
@@ -1152,7 +1153,7 @@ theorem solution
         ∫⁻ y, ‖phi p W f w₀ s (unipotentGL2 y * (scalarPi (algebraMap _ (p.adicCompletion ℚ) ϖO) hπ ^ dn.2 *
           diagZ (algebraMap _ (p.adicCompletion ℚ) ϖO) hπ dn.1 * k))‖ₑ ∂ν := by
     intro dn k _
-    simp only [hφdef, hμN]
+    simp only [hφdef]
     rw [lintegral_unip_eq]
     rfl
 

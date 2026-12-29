@@ -1,31 +1,37 @@
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Comap
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Bilinear
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.MeasureTheory.Measure.Regular
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Algebra.Constructions
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Comap
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Measure.Regular
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_det_sq_inv
 
 set_option autoImplicit false
@@ -314,8 +320,7 @@ private theorem gl2MulRightLM_def (T : Matrix (Fin 2) (Fin 2) ℝ) :
 
 private theorem gl2MulRightLM_apply (T A : Matrix (Fin 2) (Fin 2) ℝ) : gl2MulRightLM T A = A * T := by
   funext i k
-  simp [gl2MulRightLM, LinearMap.pi_apply, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
-    Matrix.mul_apply, Matrix.transpose_apply, mul_comm]
+  simp [gl2MulRightLM, LinearMap.pi_apply, Matrix.toLin'_apply, Matrix.mulVec, Matrix.mul_apply, Matrix.transpose_apply, mul_comm]
 
 private theorem gl2MulRightLM_det (T : Matrix (Fin 2) (Fin 2) ℝ) :
     (gl2MulRightLM T).det = T.det ^ 2 := by
@@ -422,7 +427,7 @@ private theorem gl2DetSqMatrixMeasure_map_eq
     _ = gl2MatrixLebesgue.withDensity gl2DetSqDensity := by
         congr 1
         funext B
-        simpa using hpt B
+        exact hpt B
     _ = gl2DetSqMatrixMeasure := rfl
 
 private theorem gl2_jacobian_const_ne_top (g : GL (Fin 2) ℝ) :
@@ -708,7 +713,7 @@ private theorem gl2_det_ge_of_mem_matrixClosedBox {A : Matrix (Fin 2) (Fin 2) �
       _ = |A 0 1| * |A 1 0| := abs_mul _ _
       _ ≤ (8 : ℝ)⁻¹ * (8 : ℝ)⁻¹ := mul_le_mul h01 h10 (abs_nonneg _) (by norm_num)
   rw [Matrix.det_fin_two]
-  nlinarith [h1, h2]
+  linarith [h1, h2]
 
 private theorem gl2_matrixClosedBox_subset_unitLocus :
     gl2MatrixClosedBox ⊆ {A : Matrix (Fin 2) (Fin 2) ℝ | IsUnit A} := by

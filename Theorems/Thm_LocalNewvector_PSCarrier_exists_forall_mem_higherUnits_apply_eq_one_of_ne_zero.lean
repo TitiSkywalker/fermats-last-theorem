@@ -1,7 +1,13 @@
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
-import P2M.Sol.S_LocalNewvector_PSCarrier_exists_forall_mem_higherUnits_apply_eq_one_of_ne_zero
+module
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+public import P2M.Sol.S_LocalNewvector_PSCarrier_exists_forall_mem_higherUnits_apply_eq_one_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

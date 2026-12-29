@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
-import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_eval_of_coeff_hasseInvariant_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
+public import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_eval_of_coeff_hasseInvariant_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_eval_of_eq_three
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -187,7 +192,7 @@ theorem solution
 
   have hPexp : P = Polynomial.X ^ 6 + Polynomial.C (2 * q₁) * Polynomial.X ^ 4 + Polynomial.C (2 * q₀) * Polynomial.X ^ 3
       + Polynomial.C (q₁ ^ 2) * Polynomial.X ^ 2 + Polynomial.C (2 * q₁ * q₀) * Polynomial.X ^ 1 + Polynomial.C (q₀ ^ 2) * Polynomial.X ^ 0 := by
-    rw [hP, hQ]; simp only [map_mul, map_pow, map_ofNat, pow_zero, mul_one, pow_one]; ring
+    rw [hP, hQ]; simp only [map_mul, map_pow, map_ofNat, mul_one, pow_one]; ring
   have hcoeff : ∀ i, P.coeff i = if i = 6 then 1 else if i = 4 then 2 * q₁ else if i = 3 then 2 * q₀ else if i = 2 then q₁ ^ 2
       else if i = 1 then 2 * q₁ * q₀ else if i = 0 then q₀ ^ 2 else 0 := by
     intro i

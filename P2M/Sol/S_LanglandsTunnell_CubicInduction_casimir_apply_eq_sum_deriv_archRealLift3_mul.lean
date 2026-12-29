@@ -1,11 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_deriv_archRealLift3_mul_and_linear_and_bracket
-import Theorems.Thm_Matrix_sum_apply_conj_single_eq_sum_apply_single
-import Theorems.Thm_deriv_deriv_comm_of_contDiffOn
-import Theorems.Thm_deriv_deriv_deriv_reverse_of_contDiffOn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_deriv_archRealLift3_mul_and_linear_and_bracket
+public import Theorems.Thm_Matrix_sum_apply_conj_single_eq_sum_apply_single
+public import Theorems.Thm_deriv_deriv_comm_of_contDiffOn
+public import Theorems.Thm_deriv_deriv_deriv_reverse_of_contDiffOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_casimir_apply_eq_sum_deriv_archRealLift3_mul
 
 set_option autoImplicit false
@@ -106,7 +111,7 @@ theorem contDiffOn_word2 {φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hφ : Whittak
     have hmaps : ∀ p ∈ {p : ℝ × ℝ | (Matrix.of (dirE A p.1)).det ≠ 0 ∧ (Matrix.of (dirE B p.2)).det ≠ 0},
         γ p ∈ {e : Fin 3 → Fin 3 → ℝ | (Matrix.of e).det ≠ 0} := by
       intro p hp
-      simp only [Set.mem_setOf_eq, hγ]
+      simp only [Set.mem_setOf_eq]
       rw [show Matrix.of (fun a b => (Matrix.of (dirE A p.1) * Matrix.of (dirE B p.2)) a b) = Matrix.of (dirE A p.1) * Matrix.of (dirE B p.2) from rfl,
         Matrix.det_mul]
       exact mul_ne_zero hp.1 hp.2
@@ -140,7 +145,7 @@ theorem contDiffOn_word3 {φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hφ : Whittak
     have hmaps : ∀ p ∈ {p : ℝ × ℝ × ℝ | (Matrix.of (dirE A p.1)).det ≠ 0 ∧ (Matrix.of (dirE B p.2.1)).det ≠ 0 ∧ (Matrix.of (dirE D p.2.2)).det ≠ 0},
         γ p ∈ {e : Fin 3 → Fin 3 → ℝ | (Matrix.of e).det ≠ 0} := by
       intro p hp
-      simp only [Set.mem_setOf_eq, hγ]
+      simp only [Set.mem_setOf_eq]
       rw [show Matrix.of (fun a b => (Matrix.of (dirE A p.1) * Matrix.of (dirE B p.2.1) * Matrix.of (dirE D p.2.2)) a b)
           = Matrix.of (dirE A p.1) * Matrix.of (dirE B p.2.1) * Matrix.of (dirE D p.2.2) from rfl, Matrix.det_mul, Matrix.det_mul]
       exact mul_ne_zero (mul_ne_zero hp.1 hp.2.1) hp.2.2

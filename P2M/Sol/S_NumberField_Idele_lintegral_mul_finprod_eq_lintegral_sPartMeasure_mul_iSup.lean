@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_lintegral_mul_finprod_eq_lintegral_sPartMeasure_mul_iSup
 
 set_option autoImplicit false
@@ -222,7 +228,7 @@ theorem measurable_prodOrd (φ : HeightOneSpectrum (𝓞 F) → ℤ → ℝ≥0�
   induction L with
   | nil => simp
   | cons v L' IH =>
-    simp only [List.map_cons, List.prod_cons]
+    simp only [List.map_cons]
     exact ((measurable_from_top (f := φ v)).comp (measurable_ord F v)).mul IH
 
 theorem key_translate (S : Finset (HeightOneSpectrum (𝓞 F))) (f : (AdeleRing (𝓞 F) F)ˣ → ℝ≥0∞)
@@ -276,7 +282,7 @@ theorem setLIntegral_eq_lintegral_sPartMeasure_mul_prod (S : Finset (HeightOneSp
       · exact hvL' h
     have hset : (↑S ∪ {w | w ∈ v :: L'} : Set (HeightOneSpectrum (𝓞 F))) = insert v (↑S ∪ {w | w ∈ L'}) := by
       ext w
-      simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff]
+      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff]
       tauto
     rw [hset, ← iUnion_image_uniformizerIdele_zpow_mul F _ hv']
     have hme : ∀ n : ℤ, MeasurableEmbedding
@@ -357,7 +363,7 @@ theorem solution
     show a ∈ (NumberField.AdeleRing.unitIdelesOutside (𝓞 F) F _ : Set _) ↔ _
     rw [SetLike.mem_coe, mem_unitIdelesOutside_iff_ord]
     refine forall_congr' fun w => ?_
-    simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, Finset.mem_toList, not_or]
+    simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, Finset.mem_toList]
     tauto
   have hUmono : Monotone U := by
     intro M N hMN a ha
@@ -407,7 +413,7 @@ theorem solution
     rw [hfp]
     refine finprod_mem_eq_prod_of_inter_mulSupport_eq _ ?_
     ext v
-    simp only [Set.mem_inter_iff, Set.mem_compl_iff, Finset.mem_coe, Function.mem_mulSupport, ne_eq]
+    simp only [Set.mem_inter_iff, Set.mem_compl_iff, Finset.mem_coe, Function.mem_mulSupport]
     constructor
     · rintro ⟨hvS, hne⟩
       refine ⟨?_, hne⟩

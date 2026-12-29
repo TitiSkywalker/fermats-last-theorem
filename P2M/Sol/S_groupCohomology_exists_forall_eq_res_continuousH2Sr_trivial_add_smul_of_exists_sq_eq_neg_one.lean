@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_GaloisSUnits
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import Theorems.Thm_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
-import Theorems.Thm_groupCohomology_exists_levelCocyclesSr2_sub_pow_mem_levelCoboundariesSr2_of_zsmul_mem
-import Theorems.Thm_groupCohomology_mem_levelCoboundaries2_of_pow_mem_and_exists_pow_sub_mem_of_zsmul_mem
-import Theorems.Thm_groupCohomology_exists_mem_levelCocyclesSr2_res_sub_mem_levelCoboundariesSr2_of_isUnit_index
-import Theorems.Thm_groupCohomology_exists_forall_eq_res_continuousH2Sr_galoisSUnitsRep_add_zsmul_of_sq_eq_neg_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_GaloisSUnits
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+public import Theorems.Thm_groupCohomology_continuousH2Map_res_injective_of_isUnit_index
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
+public import Theorems.Thm_groupCohomology_exists_levelCocyclesSr2_sub_pow_mem_levelCoboundariesSr2_of_zsmul_mem
+public import Theorems.Thm_groupCohomology_mem_levelCoboundaries2_of_pow_mem_and_exists_pow_sub_mem_of_zsmul_mem
+public import Theorems.Thm_groupCohomology_exists_mem_levelCocyclesSr2_res_sub_mem_levelCoboundariesSr2_of_isUnit_index
+public import Theorems.Thm_groupCohomology_exists_forall_eq_res_continuousH2Sr_galoisSUnitsRep_add_zsmul_of_sq_eq_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_forall_eq_res_continuousH2Sr_trivial_add_smul_of_exists_sq_eq_neg_one
 attribute [-instance] NumberField.LevelArith.instCommGroupUnitsModPow AlgebraicClosure.Rat.isGalois IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed
 attribute [-instance] RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion M4aHerbrand.Bridge.instT2SpaceAdeleRing M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN
@@ -52,7 +56,7 @@ lemma exists_prim : ∃ ζ : ℚbˣ, IsPrimitiveRoot ζ p := by
   obtain ⟨x, hx⟩ := IsAlgClosed.exists_root _ hdeg
   have hprim : IsPrimitiveRoot x p := (Polynomial.isRoot_cyclotomic_iff).1 hx
   have hx0 : x ≠ 0 := hprim.ne_zero hp.out.ne_zero
-  exact ⟨Units.mk0 x hx0, IsPrimitiveRoot.coe_units_iff.1 (by simpa using hprim)⟩
+  exact ⟨Units.mk0 x hx0, IsPrimitiveRoot.coe_units_iff.1 (hprim)⟩
 
 def zeta : ℚbˣ := (exists_prim p).choose
 
@@ -265,7 +269,7 @@ lemma conjPull_inner (b : ↥A) (ψ : ↥A →* ↥A) (hψb : ∀ a, ψ a = b⁻
     refine ⟨F'', hF'', fun a s hs => ?_⟩
     have hs' : A.subtype s ∈ F'.fixingSubgroup := hle hs
     have hcs : A.subtype (γ * s * γ⁻¹) ∈ F'.fixingSubgroup := by
-      simp only [Subgroup.coe_subtype, Subgroup.coe_mul, Subgroup.coe_inv]
+      simp only [Subgroup.coe_subtype, Subgroup.coe_mul]
       exact hle (hN.conj_mem _ hs _)
     have e1 : γ * (a * s) * γ⁻¹ = γ * a * γ⁻¹ * (γ * s * γ⁻¹) := by group
     simp only
@@ -278,7 +282,7 @@ lemma conjPull_inner (b : ↥A) (ψ : ↥A →* ↥A) (hψb : ∀ a, ψ a = b⁻
     rw [this]
   · ext ⟨a, a'⟩
     rw [d₁₂_hom_apply]
-    simp only [Representation.trivial_apply, Submodule.coe_sub, Pi.sub_apply]
+    simp only [Representation.trivial_apply, Pi.sub_apply]
     change _ = (y : ↥A × ↥A → k) (ψ a, ψ a') - (y : ↥A × ↥A → k) (a, a')
     have ha : ψ a = γ * a * γ⁻¹ := by rw [hψb, hγ, inv_inv]
     have ha' : ψ a' = γ * a' * γ⁻¹ := by rw [hψb, hγ, inv_inv]
@@ -403,7 +407,7 @@ lemma conjPullS_inner (b : ↥A) (ψ : ↥A →* ↥A) (hψb : ∀ a, ψ a = b�
     rw [this]
   · ext ⟨a, a'⟩
     rw [d₁₂_hom_apply]
-    simp only [Representation.trivial_apply, Submodule.coe_sub, Pi.sub_apply]
+    simp only [Representation.trivial_apply, Submodule.coe_sub]
     change _ = (y : ↥A × ↥A → k) (ψ a, ψ a') - (y : ↥A × ↥A → k) (a, a')
     have ha : ψ a = γ * a * γ⁻¹ := by rw [hψb, hγ, inv_inv]
     have ha' : ψ a' = γ * a' * γ⁻¹ := by rw [hψb, hγ, inv_inv]
@@ -1027,14 +1031,14 @@ lemma cLoc_loc' (u : ↥U) (x' : H' p S F) : cLoc p S F γ hγ u (loc' p S F γ 
     conjPullS_inner k S ⟨(ω' p S F γ hγ q u t')⁻¹, Subgroup.inv_mem _ (ω'_mem p S F γ hγ q u t')⟩ ι (fun a => ?_) hι]
   apply Subtype.ext
   dsimp only [ι]
-  simp only [coe_cj, inv_inv, Subgroup.coe_mul, Subgroup.coe_inv]
+  simp only [coe_cj, Subgroup.coe_mul, Subgroup.coe_inv]
 
 lemma cH_mul (u v : ↥U) (x' : H' p S F) : cH p S F (u * v) x' = cH p S F u (cH p S F v x') := by
   simp only [cH]
   rw [conjPullS_conjPullS k S _ _ _ _ ((isConj_cj _ _ _).comp' (isConj_cj _ _ _))]
   refine conjPullS_congr k S _ _ _ _ (fun a => ?_) x'
   apply Subtype.ext
-  simp only [coe_cj, MonoidHom.comp_apply, Subgroup.coe_mul, mul_inv_rev]
+  simp only [coe_cj, MonoidHom.comp_apply, Subgroup.coe_mul]
   group
 
 lemma cH_of_mem (u : ↥U) (hu : (u : Γ) ∈ U') (x' : H' p S F) : cH p S F u x' = x' :=
@@ -1105,7 +1109,7 @@ lemma conjPull_φh_injective (q : ↥S) (t' : T'[q]) (s : T[q]) (h : π p S F q 
     rw [conjPull_conjPull k _ _ _ _ (he.comp' he'),
       conjPull_congr k _ (MonoidHom.id _) _ ⟨1, fun a => by simp⟩ (fun a => ?_), conjPull_id]
     apply Subtype.ext
-    simp only [MonoidHom.comp_apply, MonoidHom.id_apply]
+    simp only [MonoidHom.id_apply]
     change (uu p S F γ hγ q t' : Γ)⁻¹ * ((uu p S F γ hγ q t' : Γ) * a * (uu p S F γ hγ q t' : Γ)⁻¹) * uu p S F γ hγ q t' = a
     group
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_coeff_mem_of_sum_aeval_mul_mem_of_unique_pi_residue_repr
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem solution
   obtain ⟨s₀, hs₀S, hs₀max⟩ :=
     S.exists_max_image (fun s => A.valuation ((r s.1).coeff s.2)) hSne
   set c₀ : L := (r s₀.1).coeff s₀.2 with hc₀def
-  have hc₀ne : c₀ ≠ 0 := (hS_mem s₀.1 s₀.2).mp (by simpa using hs₀S)
+  have hc₀ne : c₀ ≠ 0 := (hS_mem s₀.1 s₀.2).mp (hs₀S)
 
   have hscale : ∀ τ j, (r τ).coeff j * c₀⁻¹ ∈ A := by
     intro τ j

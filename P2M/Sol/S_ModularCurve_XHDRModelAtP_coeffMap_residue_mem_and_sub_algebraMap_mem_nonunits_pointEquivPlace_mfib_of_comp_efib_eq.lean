@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
-import Theorems.Thm_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffMap_of_mfib
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_app_iotaInf_eq_coeffMap_of_mfib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_coeffMap_residue_mem_and_sub_algebraMap_mem_nonunits_pointEquivPlace_mfib_of_comp_efib_eq
 
 set_option autoImplicit false
@@ -22,7 +25,7 @@ theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] {f : R →+* 
   ext k
   apply hf
   have := congrArg (fun z => HahnSeries.coeff z k) h
-  simpa [coeffMap_coeff] using this
+  simpa using this
 
 end MfibCentre
 
@@ -79,7 +82,7 @@ theorem solution
     haveI := 𝔛.Mfib_chart_nonempty A hA ρ hρ
     have hy' : y.1 ≫ (𝔛.efib A hA ρ hρ ≫ pullback.fst (toBase p (ΓN p M H hpM) hj) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue ↥A).comp ρ)))) =
         Spec.map (CommRingCat.ofHom β) ≫ ιFin p (ΓN p M H hpM) hj := by
-      simpa only [Category.assoc] using hy
+      simpa only using hy
     have hval := AlgebraicCurve.CurveModel.ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
       (𝔛.Mfib A hA ρ hρ) (𝔛.efib A hA ρ hρ ≫ pullback.fst (toBase p (ΓN p M H hpM) hj) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue ↥A).comp ρ))))
       (ιFin p (ΓN p M H hpM) hj) y β hy' b
@@ -117,7 +120,7 @@ theorem solution
     haveI := hne
     have hy' : y.1 ≫ (𝔛.efib A hA ρ hρ ≫ pullback.fst (toBase p (ΓN p M H hpM) hj) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue ↥A).comp ρ)))) =
         Spec.map (CommRingCat.ofHom β) ≫ ιInf p (ΓN p M H hpM) hj := by
-      simpa only [Category.assoc] using hy
+      simpa only using hy
     have hval := AlgebraicCurve.CurveModel.ffEquiv_symm_germToFunctionField_sub_algebraMap_mem_nonunits_pointEquivPlace_of_comp_eq_specMap_comp
       (𝔛.Mfib A hA ρ hρ) (𝔛.efib A hA ρ hρ ≫ pullback.fst (toBase p (ΓN p M H hpM) hj) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue ↥A).comp ρ))))
       (ιInf p (ΓN p M H hpM) hj) y β hy' b

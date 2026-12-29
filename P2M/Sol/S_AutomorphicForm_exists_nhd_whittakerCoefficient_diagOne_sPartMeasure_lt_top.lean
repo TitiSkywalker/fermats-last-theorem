@@ -1,19 +1,16 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhd_whittakerCoefficient_diagOne_sPartMeasure_lt_top
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -74,7 +71,7 @@ theorem solution
       ((diagOne a : GL (Fin 2) (AdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [diagOne_coe_apply] <;>
+      simp <;>
       first | exact Units.continuous_val | exact continuous_const
   have hdiag : Continuous (fun a : (AdeleRing (𝓞 F) F)ˣ => (diagOne a : GL (Fin 2) (AdeleRing (𝓞 F) F))) := by
     refine Units.continuous_iff.mpr ⟨hval, ?_⟩
@@ -149,7 +146,7 @@ theorem solution
     rw [Measure.map_apply (NumberField.Idele.measurable_partAt F S) hΩm.compl]
     have hempty : NumberField.Idele.partAt F S ⁻¹' {a | NumberField.Idele.partAt F S a = a}ᶜ = ∅ := by
       ext a
-      simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_not]
+      simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_not]
       exact hidem a
     rw [hempty, measure_empty]
 

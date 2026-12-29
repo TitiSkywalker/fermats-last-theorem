@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qDecimate_inv_mul_qEuler_eq_inv_mul_qEuler_coeffMap_frobenius
 
 set_option autoImplicit false
@@ -61,7 +66,7 @@ theorem deriv_add_mul_add_pow {n : ℕ} (hp : (n + 1).Prime) (f g : LaurentSerie
     rw [← choose_div_mul_succ hp hm, ← choose_div_mul_sub hp hm]
     have hcd : ModularCurve.qEuler K ((((n + 1).choose (m + 1) / (n + 1) : ℕ) : LaurentSeries K)) = 0 := (ModularCurve.qEuler K).map_natCast _
     rw [(ModularCurve.qEuler K).leibniz, hcd, smul_zero, add_zero, (ModularCurve.qEuler K).leibniz, (ModularCurve.qEuler K).leibniz_pow, (ModularCurve.qEuler K).leibniz_pow, hnm]
-    simp only [smul_eq_mul, nsmul_eq_mul, Nat.add_sub_cancel, pow_succ]
+    simp only [smul_eq_mul, Nat.add_sub_cancel, pow_succ]
     push_cast
     ring
   rw [map_sum, sum_congr rfl key, sum_add_distrib, add_pow, mul_sum]

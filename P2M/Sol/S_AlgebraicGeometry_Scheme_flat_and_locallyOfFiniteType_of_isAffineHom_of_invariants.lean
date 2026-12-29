@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_flat_and_locallyOfFiniteType_of_isAffineHom_of_invariants
 
 set_option autoImplicit false
@@ -95,7 +101,7 @@ theorem appLE_apply_of_eq_id {f : M ⟶ M} (hf : f = 𝟙 M) (W : M.Opens) (e : 
     (s : Γ(M, W)) : f.appLE W W e s = s := by
   subst hf
   have h1 : (homOfLE e).op = 𝟙 (Opposite.op W) := Subsingleton.elim _ _
-  simp only [Scheme.Hom.appLE, Scheme.Hom.id_app, h1]
+  simp only [Scheme.Hom.appLE, h1]
   erw [M.presheaf.map_id]
   rfl
 
@@ -141,12 +147,12 @@ theorem key {M X : Scheme.{0}} (πX : X ⟶ Spec (CommRingCat.of B₀))
   haveI : IsIso ι := inferInstance
   have hflat' : RingHom.Flat ((π.app V).hom.comp ((πX.appLE ⊤ V le_top).hom.comp ι.hom)) := by
     have := (RingHom.Flat.respectsIso.cancel_left_isIso ι (πX.appLE ⊤ V le_top ≫ π.app V)).mpr
-      (by simpa [CommRingCat.hom_comp] using hflatU)
-    simpa [CommRingCat.hom_comp, RingHom.comp_assoc] using this
+      (by simpa using hflatU)
+    simpa [RingHom.comp_assoc] using this
   have hlft' : RingHom.FiniteType ((π.app V).hom.comp ((πX.appLE ⊤ V le_top).hom.comp ι.hom)) := by
     have := (RingHom.finiteType_respectsIso.cancel_left_isIso ι (πX.appLE ⊤ V le_top ≫ π.app V)).mpr
-      (by simpa [CommRingCat.hom_comp] using hlftU)
-    simpa [CommRingCat.hom_comp, RingHom.comp_assoc] using this
+      (by simpa using hlftU)
+    simpa [RingHom.comp_assoc] using this
 
   let σ : H → Γ(M, π ⁻¹ᵁ (V : X.Opens)) →+* Γ(M, π ⁻¹ᵁ (V : X.Opens)) := fun h ↦
     ((ρ h).hom.appLE (π ⁻¹ᵁ (V : X.Opens)) (π ⁻¹ᵁ (V : X.Opens)) (hWle h)).hom

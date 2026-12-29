@@ -1,40 +1,31 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_exists_smoothCuspRealizationAt_productionPinsGeneral_toFun_eq_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_centreCutSiegelSetAmple_of_isIsotypicCuspFormAt_of_coversModCentre
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
-import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
-import Theorems.Thm_LanglandsTunnell_Converse_continuous_archW_and_isArchSmoothAt_and_archCasimirAt_eq_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_exists_archOccursInClassOf_archCasimirAt_laplaceEigenvalue_of_whittakerCoefficient_fibre_eq
-import Theorems.Thm_AutomorphicForm_IsIsotypicCuspFormAt_exists_smoothCuspRealizationAt_toFun_eq_of_ne_bot
-import Theorems.Thm_AutomorphicForm_exists_isIsotypicCuspFormAt_hasArchCharacterAt_whittakerCoefficient_eq_of_whittakerCoefficient_mul_archIncl_eq
-import Theorems.Thm_AutomorphicForm_exists_forall_archCasimirAt_eq_smul_of_mem_isotypicCuspSubmodule_of_mem_archCutSubmodule_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_AutomorphicForm_exists_smoothCuspRealizationAt_productionPinsGeneral_toFun_eq_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_centreCutSiegelSetAmple_of_isIsotypicCuspFormAt_of_coversModCentre
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_mul_diag_eq_neg_one_pow_mul_of_principal_of_archWeightChar_zero_of_isCasimirEigen
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_coversModCentre_productionPinsGeneral_D_rat
+public import Theorems.Thm_LanglandsTunnell_exists_archOccursInClassOf_archCasimirAt_laplaceEigenvalue_of_whittakerCoefficient_fibre_eq
+public import Theorems.Thm_AutomorphicForm_exists_isIsotypicCuspFormAt_hasArchCharacterAt_whittakerCoefficient_eq_of_whittakerCoefficient_mul_archIncl_eq
+public import Theorems.Thm_AutomorphicForm_exists_forall_archCasimirAt_eq_smul_of_mem_isotypicCuspSubmodule_of_mem_archCutSubmodule_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_archOccursInClassOf_archWeightChar_zero_archCasimirAt_apply_mul_J_eq_neg_one_pow_of_whittakerCoefficient_fibre_eq_archW_of_isCasimirEigen
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply
@@ -101,8 +92,7 @@ theorem exists_archTypeFamily_mem (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (hφ :
 
 private theorem _root_.Ws47.SIGN.mem_isotypicCuspSubmodule (ξ : (productionPinsGeneral ℚ).Z →* ℂˣ) (N : Ideal (𝓞 ℚ)) (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
     (Ψ : HeckeEigensystem ℚ ℂ) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (hφ : IsIsotypicCuspFormAt ℚ (productionPinsGeneral ℚ) ξ N S Ψ φ) :
-    φ ∈ isotypicCuspSubmodule ℚ (productionPinsGeneral ℚ) ξ N S Ψ := by
-  exact hφ.mem_isotypicCuspSubmodule
+    φ ∈ isotypicCuspSubmodule ℚ (productionPinsGeneral ℚ) ξ N S Ψ := hφ.mem_isotypicCuspSubmodule
 
 p2m_export "Ws47.SIGN" "mem_isotypicCuspSubmodule"
 
@@ -338,7 +328,7 @@ private theorem tensor_add (fa fb : GL (Fin 2) (InfiniteAdeleRing K) → ℂ)
 private theorem tensor_smul (c : ℂ) (fa : GL (Fin 2) (InfiniteAdeleRing K) → ℂ)
     (ff : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K) → ℂ) : tensor (c • fa) ff = c • tensor fa ff := by
   funext g
-  simp only [tensor, Pi.smul_apply, smul_eq_mul]
+  simp only [tensor, Pi.smul_apply]
   ring
 
 private theorem isFactorizableTestFn_tensor {fa : GL (Fin 2) (InfiniteAdeleRing K) → ℂ}
@@ -602,7 +592,7 @@ theorem isIsotypicCuspFormAt_Jsym (ξ : (productionPinsGeneral ℚ).Z →* ℂˣ
         ∈ isotypicCuspSubmodule ℚ (productionPinsGeneral ℚ) ξ N S Ψ := by
       have hsum : (fun g => φ g + ε * φ (g * archRealGLAt Rat.isReal_infinitePlace UpperHalfPlane.J))
           = φ + ε • (fun g => φ (g * archRealGLAt Rat.isReal_infinitePlace UpperHalfPlane.J)) := by
-        funext g; simp [smul_eq_mul]
+        funext g; simp
       rw [hsum]
       exact Submodule.add_mem _ hφ.mem_isotypicCuspSubmodule (Submodule.smul_mem _ ε hJiso.mem_isotypicCuspSubmodule)
     exact AutomorphicForm.isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule ℚ _ _ _ ξ N S Ψ _ hmem hs
@@ -655,7 +645,7 @@ theorem mul_adelicArchGLInclAt_mem_iUnion_image_mul_centreCutSiegelSet {F : Type
     (w : InfinitePlace F) {g : AdelicGL2 (𝓞 F) F}
     (hg : g ∈ ⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂) (κ : rowIsometrySubgroup₀ w.Completion) :
     g * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion) ∈ ⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂ := by
-  simp only [Set.mem_iUnion, Set.mem_image] at hg ⊢
+  simp only [Set.mem_iUnion] at hg ⊢
   obtain ⟨x, hxT, s, hs, rfl⟩ := hg
   refine ⟨x, hxT, s * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion),
     mul_adelicArchGLInclAt_mem_centreCutSiegelSet hs κ, ?_⟩
@@ -753,7 +743,7 @@ theorem measurableSet_stdWindow :
   refine Finset.measurableSet_biUnion _ fun x _ => ?_
   have himage : (· * x) '' centreCutSiegelSet ℚ (1/2 : ℝ) 1 (1/2) 2 = (· * x⁻¹) ⁻¹' centreCutSiegelSet ℚ (1/2 : ℝ) 1 (1/2) 2 := by
     ext g
-    simp only [Set.mem_image, Set.mem_preimage]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨s, hs, rfl⟩; simpa using hs
     · intro h; exact ⟨g * x⁻¹, h, by simp⟩
@@ -879,14 +869,14 @@ theorem fibre_weight_zero_and_J
 theorem dz_archRealGLAt_J_mul_J :
     archRealGLAt Rat.isReal_infinitePlace UpperHalfPlane.J * archRealGLAt Rat.isReal_infinitePlace UpperHalfPlane.J = 1 := by
   rw [← map_mul]; convert map_one (archRealGLAt Rat.isReal_infinitePlace)
-  ext i j; fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.J, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem dz_isRowIsometry_J_w :
     IsRowIsometry (glEquivOfRingEquiv (ringEquivRealOfIsReal Rat.isReal_infinitePlace).symm UpperHalfPlane.J :
       GL (Fin 2) (Rat.infinitePlace).Completion) := by
   refine ⟨dz_norm_det_J_w, fun x y => ?_⟩
   simp only [glEquivOfRingEquiv_apply_entry, UpperHalfPlane.val_J, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, map_neg, map_one, map_zero, mul_neg, mul_one,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, map_neg, map_one, map_zero, mul_neg, mul_one,
     mul_zero, add_zero, zero_add, norm_neg]
 
 noncomputable def dz_conjJ (κ : rowIsometrySubgroup₀ (Rat.infinitePlace).Completion) : rowIsometrySubgroup₀ (Rat.infinitePlace).Completion :=
@@ -934,7 +924,7 @@ theorem whittakerCoefficient_window_eq_general (c u d₁ d₂ : ℝ) (T : Finset
 
 theorem archRealGLAt_J_mul_J : archRealGLAt Rat.isReal_infinitePlace UpperHalfPlane.J * archRealGLAt Rat.isReal_infinitePlace UpperHalfPlane.J = 1 := by
   rw [← map_mul]; convert map_one (archRealGLAt Rat.isReal_infinitePlace)
-  ext i j; fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.J, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 end Ws47.SIGN
 

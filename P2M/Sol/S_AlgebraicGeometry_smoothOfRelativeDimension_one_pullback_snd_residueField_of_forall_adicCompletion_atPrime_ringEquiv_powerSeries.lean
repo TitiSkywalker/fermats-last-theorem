@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_one_of_forall_nonempty_adicCompletion_stalk_ringEquiv_powerSeries
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_quotient_map_adicCompletion_quotient
-import Theorems.Thm_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_one_of_forall_nonempty_adicCompletion_stalk_ringEquiv_powerSeries
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_quotient_map_adicCompletion_quotient
+public import Theorems.Thm_IsLocalization_AtPrime_exists_ringEquiv_adicCompletion_maximalIdeal
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_one_pullback_snd_residueField_of_forall_adicCompletion_atPrime_ringEquiv_powerSeries
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -31,7 +36,7 @@ theorem ker_powerSeries_map_mk {A : Type*} [CommRing A] (I : Ideal A) (hI : I.FG
       have := hc n
       rw [← hs, Ideal.span, Submodule.mem_span_finset] at this
       obtain ⟨c, -, hsum⟩ := this
-      exact ⟨c, by simpa [smul_eq_mul] using hsum⟩
+      exact ⟨c, by simpa using hsum⟩
     choose c hcsum using hc'
     have hF' : F = ∑ m ∈ s, PowerSeries.C m * PowerSeries.mk (fun n => c n m) := by
       ext n

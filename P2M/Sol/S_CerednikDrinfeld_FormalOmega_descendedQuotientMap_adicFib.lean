@@ -1,17 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
-import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_frobTwo_frobTwo_and_exists_generator
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_algHom_eq_or_eq_comp_frobTwo_of_isLocalRing
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_exists_adicPoint_forall_q_eq_of_isLocalRing_of_finite_stabilizer
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_IsAdicFrame_isAdicComplete_and_exists_valuationRing_isFractionRing_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_IsAdicFrame_isLocalRing_and_nontrivial_modPow
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_exists_isTwistedAct_iff_exists_eq_act
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_action_scalarGL
+public import Definitions.Def_CerednikDrinfeld_FormalQuotientDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_frobTwo_frobTwo_and_exists_generator
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_algHom_eq_or_eq_comp_frobTwo_of_isLocalRing
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordTower_exists_adicPoint_forall_q_eq_of_isLocalRing_of_finite_stabilizer
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_IsAdicFrame_isAdicComplete_and_exists_valuationRing_isFractionRing_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_IsAdicFrame_isLocalRing_and_nontrivial_modPow
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_exists_isTwistedAct_iff_exists_eq_act
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_descendedQuotientMap_adicFib
 
 set_option autoImplicit false
@@ -53,7 +57,7 @@ theorem isPullback_trans (g₁ g₂ : Matrix.GeneralLinearGroup (Fin 2) K) (d d'
 
 theorem scalarGL_eq_scalar (c : Kˣ) : scalarGL c = Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
   apply Units.ext
-  simp [scalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.smul_one_eq_diagonal, Matrix.scalar_apply]
+  simp [Matrix.GeneralLinearGroup.scalar, Matrix.smul_one_eq_diagonal, Matrix.scalar_apply]
 
 theorem act_of_mem_center (z : Matrix.GeneralLinearGroup (Fin 2) K) (hz : z ∈ Subgroup.center (Matrix.GeneralLinearGroup (Fin 2) K))
     (d : (Omega K π).obj B) : (Omega.action K π).act B z d = d := by
@@ -337,12 +341,12 @@ theorem solution
         rw [← Category.assoc, ← hεr, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp] at e1
         have e2 := Spec.map_injective e1
         have e3 := congrArg CommRingCat.Hom.hom e2
-        simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at e3
+        simp only [CommRingCat.hom_ofHom] at e3
         rw [← hqm n, ← RingHom.comp_assoc]
         exact e3
       let ε : (↥O₂ ⧸ I₂ n) →ₐ[𝒪] modPow π R n :=
         { toRingHom := εr.hom, commutes' := fun c => by
-            have := congrArg (fun φ : 𝒪 →+* modPow π R n => φ c) hεO; simpa using this }
+            have := congrArg (fun φ : 𝒪 →+* modPow π R n => φ c) hεO; exact this }
       exact ⟨ε, by rw [← hεr]; rfl⟩
     obtain ⟨xf, hxfp, hxfc, hxf0⟩ : ∃ xf : ∀ n : ℕ, Spec (CommRingCat.of (modPow π R n)) ⟶ X n,
         (∀ n : ℕ, xf n ≫ DQ.p n = η n) ∧

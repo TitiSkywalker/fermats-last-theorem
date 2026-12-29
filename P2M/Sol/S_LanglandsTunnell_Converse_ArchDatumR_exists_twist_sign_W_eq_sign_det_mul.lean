@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_twist_sign_W_eq_sign_det_mul
 
 set_option autoImplicit false
@@ -45,13 +50,13 @@ theorem twist_twist' (P : RealArchParam) (u : ℂ) (a : ZMod 2) : (P.twist 0 1).
   rw [RealArchParam.twist_twist, zero_add, add_comm]
 
 theorem det_unip (x : ℝ) : (unip x).det = 1 := by
-  simp [unip, Matrix.det_fin_two_of]
+  simp [unip]
 
 theorem det_weyl : weyl.det = 1 := by
-  simp [weyl, Matrix.det_fin_two_of]
+  simp [weyl]
 
 theorem det_diagOne (y : ℝ) : (diagOne y).det = y := by
-  simp [diagOne, Matrix.det_fin_two_of]
+  simp [diagOne]
 
 theorem det_smul_two (z : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) : (z • g).det = z ^ 2 * g.det := by
   rw [Matrix.det_smul, Fintype.card_fin]
@@ -161,7 +166,7 @@ theorem zetaIntegrand_W' (g : Matrix (Fin 2) (Fin 2) ℝ) (u : ℂ) (a : ZMod 2)
 theorem zetaIntegrand_W'_ae (g : Matrix (Fin 2) (Fin 2) ℝ) (u : ℂ) (a : ZMod 2) (s : ℂ) :
     (zetaIntegrand (W' D) g u a s) =ᵐ[volume] fun y => sg g * zetaIntegrand D.W g u (a + 1) s y := by
   have h0 : ∀ᵐ y : ℝ ∂volume, y ≠ 0 := by
-    simp only [ne_eq, ae_iff, not_not, Set.setOf_eq_eq_singleton, measure_singleton]
+    simp only [ae_iff, not_not, Set.setOf_eq_eq_singleton, measure_singleton]
   filter_upwards [h0] with y hy
   exact zetaIntegrand_W' D g u a s hy
 
@@ -197,11 +202,11 @@ theorem matrixFlowDeriv_sg_mul (d : ArchDir) (Φ : Matrix (Fin 2) (Fin 2) ℝ �
   have hdet : ∀ s : ℝ, ((archFlowMatrix d s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := fun s => by
     cases d
     · show ((splitTorusGL2 s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-      simp [splitTorusGL2, Matrix.det_fin_two_of, ← Real.exp_add]
+      simp [splitTorusGL2, ← Real.exp_add]
     · show ((unipotentGL2 s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-      simp [unipotentGL2, Matrix.det_fin_two_of]
+      simp [Matrix.det_fin_two_of]
     · show ((lowerUnipotentGL2 s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-      simp [lowerUnipotentGL2, Matrix.det_fin_two_of]
+      simp [lowerUnipotentGL2]
   have e : (fun s : ℝ => sg (x * (archFlowMatrix d s : Matrix (Fin 2) (Fin 2) ℝ)) *
       Φ (x * (archFlowMatrix d s : Matrix (Fin 2) (Fin 2) ℝ))) =
       fun s => sg x * Φ (x * (archFlowMatrix d s : Matrix (Fin 2) (Fin 2) ℝ)) := by
@@ -215,7 +220,7 @@ theorem isCasimirEigen_W' (h : IsCasimirEigen D) :
   have e : matrixCasimir (W' D) = fun g => sg g * matrixCasimir D.W g := by
     funext g
     rw [hW]
-    simp only [matrixCasimir, matrixFlowDeriv_sg_mul, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [matrixCasimir, matrixFlowDeriv_sg_mul, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     ring
   rw [e, laplaceEigenvalue_twist]
   simp only [W', h x hx]

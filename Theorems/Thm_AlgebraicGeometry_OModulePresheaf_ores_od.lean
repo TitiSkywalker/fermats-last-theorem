@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_ores_od
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_ores_od
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

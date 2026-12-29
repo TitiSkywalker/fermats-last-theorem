@@ -1,9 +1,15 @@
-import Definitions.Def_CohCarrier_Lower
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Group
-import Mathlib.Data.Nat.Prime.Int
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Group
+public import Mathlib.Data.Nat.Prime.Int
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_diamondRaw_comm
 
 set_option autoImplicit false
@@ -210,7 +216,7 @@ def sigmaLow (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)
 theorem gamma0Units_sigmaLow (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)) 1 0) :
     CohCarrier.gamma0Units M (sigmaLow M ℓ σ hσ) = CohCarrier.gamma0Units M σ := by
   apply Units.ext
-  simp [CohCarrier.gamma0Units, Gamma0Map, sigmaLow, CohCarrier.conjLowerMat]
+  simp [Gamma0Map, sigmaLow, CohCarrier.conjLowerMat]
 
 def gDiaSL (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)) 1 0) (t : ↥(CohCarrier.GammaH M H)) : SL(2, ℤ) :=
   ((sigmaLow M ℓ σ hσ : Gamma0 M) : SL(2, ℤ)) * (t : SL(2, ℤ)) * ((σ : SL(2, ℤ)))⁻¹

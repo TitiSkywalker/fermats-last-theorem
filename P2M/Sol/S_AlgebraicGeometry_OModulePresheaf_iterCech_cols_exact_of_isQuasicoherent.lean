@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Definitions.Def_AlgebraicGeometry_IterCech
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_restrict
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ker_d_succ_le_range_d_of_isQuasicoherent
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_ofModules_eq_zero_iff_existsUnique
-import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_rows_exact_of_augmentation
-import Theorems.Thm_DoubleComplex_nonempty_HTot_transpose_equiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Definitions.Def_AlgebraicGeometry_IterCech
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ofModules_restrict
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ker_d_succ_le_range_d_of_isQuasicoherent
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_zero_ofModules_eq_zero_iff_existsUnique
+public import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_rows_exact_of_augmentation
+public import Theorems.Thm_DoubleComplex_nonempty_HTot_transpose_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_iterCech_cols_exact_of_isQuasicoherent
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx
 attribute [-simp] AlgebraicGeometry.Scheme.OrderedAffineCover.toCoverOf_U AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCoverOf.mk.injEq AlgebraicGeometry.Scheme.OrderedAffineCover.restrict_U
@@ -405,7 +410,7 @@ theorem ker_dV_zero_eq_range_ε [IsSeparated π] (hC : GoodOpen 𝔅 C) (m : ℕ
     have : ∀ j : Fin 2, (FZ).res (BiCech.inter_inf_le_right 𝔄 (𝔘) s t j) (ε π N 𝔄 𝔅 C m g (s, (𝔘).face t j))
         = (FZ).res ((OB_le 𝔄 𝔅 C s 1 t).trans inf_le_right) (g s) := fun j => by
       rw [ε_apply, OModulePresheaf.res_res]
-    simp [Fin.sum_univ_two, this]
+    simp [this]
 
 include haff hcov in
 

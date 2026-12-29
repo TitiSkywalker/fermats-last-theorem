@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_act_eq_comp_act_of_isIsogenyPair_of_isPullback_prod_of_forall_exists_eq
+module
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_act_eq_comp_act_of_isIsogenyPair_of_isPullback_prod_of_forall_exists_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

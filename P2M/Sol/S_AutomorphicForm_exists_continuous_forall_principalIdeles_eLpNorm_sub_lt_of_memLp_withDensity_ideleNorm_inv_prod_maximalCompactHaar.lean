@@ -1,29 +1,28 @@
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Mathlib
-import Theorems.Thm_NumberField_Idele_t2Space_and_secondCountable_and_locallyCompact_and_exists_isHaarMeasure_map_mk_restrict_of_isFundamentalDomain
-import Theorems.Thm_NumberField_AdeleRing_polishSpace_units
-import Theorems.Thm_NumberField_AdeleRing_exists_isOpen_inter_principalIdeles_eq_singleton
-import Theorems.Thm_NumberField_Idele_aestronglyMeasurable_of_continuous_prod_maximalCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Theorems.Thm_NumberField_Idele_t2Space_and_secondCountable_and_locallyCompact_and_exists_isHaarMeasure_map_mk_restrict_of_isFundamentalDomain
+public import Theorems.Thm_NumberField_AdeleRing_polishSpace_units
+public import Theorems.Thm_NumberField_Idele_aestronglyMeasurable_of_continuous_prod_maximalCompact
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_forall_principalIdeles_eLpNorm_sub_lt_of_memLp_withDensity_ideleNorm_inv_prod_maximalCompactHaar
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -289,7 +288,7 @@ theorem exists_continuous_invariant_eLpNorm_sub_le (D : Set (I F)) (hDm : Measur
       rw [ae_iff]
       refine measure_mono_null ?_ hρBad
       intro p hp
-      simp only [Set.mem_setOf_eq, not_iff] at hp
+      simp only [not_iff] at hp
       simp only [Set.mem_prod, Set.mem_univ, and_true]
 
       by_cases hpD : p.1 ∈ D
@@ -316,7 +315,7 @@ theorem exists_continuous_invariant_eLpNorm_sub_le (D : Set (I F)) (hDm : Measur
       ext p
       constructor
       · rintro ⟨p', hp'S, hpp'⟩
-        have h1 : π F p'.1 = π F p.1 := by simpa using congrArg Prod.fst hpp'
+        have h1 : π F p'.1 = π F p.1 := congrArg Prod.fst hpp'
         have h2 : p'.2 = p.2 := by simpa using congrArg Prod.snd hpp'
 
         have hrel : (p.1)⁻¹ * p'.1 ∈ Pr F := QuotientGroup.eq.mp h1.symm
@@ -387,7 +386,7 @@ theorem solution
             (fun t : (AdeleRing (𝓞 F) F)ˣ => ENNReal.ofReal ((NumberField.TateGlobal.ideleNorm F t)⁻¹))).prod
           (maximalCompactHaar F)) < ENNReal.ofReal δ := by
   have hδ2 : (ENNReal.ofReal (δ / 2)) ≠ 0 := by
-    simpa [ENNReal.ofReal_eq_zero, not_le] using half_pos hδ
+    simpa [not_le] using half_pos hδ
   obtain ⟨G, hGc, hGinv, hG⟩ :=
     Ws31.S1a.exists_continuous_invariant_eLpNorm_sub_le F D hDm hDF f hfinv hf2 (ENNReal.ofReal (δ / 2)) hδ2
   refine ⟨G, hGc, hGinv, lt_of_le_of_lt hG ?_⟩

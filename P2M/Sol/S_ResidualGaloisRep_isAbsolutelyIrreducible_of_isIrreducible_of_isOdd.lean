@@ -1,23 +1,29 @@
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.FieldTheory.Normal.Defs
-import Mathlib.Algebra.Algebra.Hom.Rat
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.GroupTheory.Index
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Module
-import Mathlib.Algebra.CharP.LinearMaps
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.FieldTheory.Normal.Defs
+public import Mathlib.Algebra.Algebra.Hom.Rat
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.GroupTheory.Index
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.Module
+public import Mathlib.Algebra.CharP.LinearMaps
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
 
 set_option autoImplicit false
@@ -226,7 +232,7 @@ theorem exists_complexConjugation :
     have him : (algebraMap (AlgebraicClosure ℚ) ℂ i).im = 0 := Complex.conj_eq_iff_im.mp hreal
     have hre := congrArg Complex.re hz
     rw [Complex.mul_re, him, mul_zero, sub_zero, Complex.neg_re, Complex.one_re] at hre
-    nlinarith [mul_self_nonneg (algebraMap (AlgebraicClosure ℚ) ℂ i).re]
+    linarith [mul_self_nonneg (algebraMap (AlgebraicClosure ℚ) ℂ i).re]
 
 end AlgebraicClosure
 p2m_reactivate "P2MW.S_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd.W5GSol.AlgebraicClosure"

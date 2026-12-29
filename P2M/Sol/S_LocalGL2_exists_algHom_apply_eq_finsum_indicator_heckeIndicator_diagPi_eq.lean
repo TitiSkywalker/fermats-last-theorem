@@ -1,7 +1,11 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_exists_algHom_apply_eq_finsum_indicator_heckeIndicator_diagPi_eq
 
 set_option autoImplicit false
@@ -215,7 +219,7 @@ private theorem exists_mem_slice [IsDomain R] [IsDiscreteValuationRing R] [IsFra
   let dR : GL (Fin 2) R :=
     ⟨!![((u₁⁻¹ : Rˣ) : R), 0; 0, ((u₂⁻¹ : Rˣ) : R)], !![(u₁ : R), 0; 0, (u₂ : R)],
       by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two],
-      by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩
+      by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩
   have hdR : (dR : Matrix (Fin 2) (Fin 2) R) = !![((u₁⁻¹ : Rˣ) : R), 0; 0, ((u₂⁻¹ : Rˣ) : R)] := rfl
   let D : GL (Fin 2) K := Matrix.GeneralLinearGroup.map (algebraMap R K) dR
   have hDmem : D ∈ integralSubgroup R K := ⟨dR, rfl⟩
@@ -225,7 +229,7 @@ private theorem exists_mem_slice [IsDomain R] [IsDiscreteValuationRing R] [IsFra
       !![(algebraMap R K (u₁ : R))⁻¹, 0; 0, (algebraMap R K (u₂ : R))⁻¹] := by
     ext i j
     rw [hDij, hdR]
-    fin_cases i <;> fin_cases j <;> simp [map_units_inv]
+    fin_cases i <;> fin_cases j <;> simp
 
   have hval : ((g * k⁻¹ * D : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
       !![(1 : K), z; 0, 1] * !![(a₁ : K), 0; 0, (a₂ : K)] * (D : Matrix (Fin 2) (Fin 2) K) := by
@@ -303,7 +307,7 @@ private theorem ct_add (ϖ : R) (f g : HeckeAlgebra (integralSubgroup R K) R₀)
   rw [← finsum_add_distrib (finite_support_indicator (R := R) ϖ p.1 p.2 (finite_cosets f))
     (finite_support_indicator (R := R) ϖ p.1 p.2 (finite_cosets g))]
   refine finsum_congr fun c => ?_
-  simp only [Set.indicator_apply, coe_apply_add]
+  simp only [Set.indicator_apply]
   split_ifs <;> simp
 
 private theorem ct_smul (ϖ : R) (r : R₀) (f : HeckeAlgebra (integralSubgroup R K) R₀) (p : ℤ × ℤ) :
@@ -599,12 +603,12 @@ variable (ϖ : R) (hϖ0 : algebraMap R K ϖ ≠ 0)
 private theorem mk_localRepSome_mem_slice (b : R) :
     (QuotientGroup.mk (localRepSome ϖ hϖ0 b) : GL (Fin 2) K ⧸ integralSubgroup R K) ∈
       slice (R := R) (K := K) ϖ 1 0 :=
-  ⟨localRepSome ϖ hϖ0 b, rfl, by simp [coe_localRepSome], by simp [coe_localRepSome], by simp [coe_localRepSome]⟩
+  ⟨localRepSome ϖ hϖ0 b, rfl, by simp, by simp [coe_localRepSome], by simp⟩
 
 private theorem mk_localRepInf_mem_slice :
     (QuotientGroup.mk (localRepInf ϖ hϖ0) : GL (Fin 2) K ⧸ integralSubgroup R K) ∈
       slice (R := R) (K := K) ϖ 0 1 :=
-  ⟨localRepInf ϖ hϖ0, rfl, by simp [coe_localRepInf], by simp [coe_localRepInf], by simp [coe_localRepInf]⟩
+  ⟨localRepInf ϖ hϖ0, rfl, by simp [coe_localRepInf], by simp, by simp [coe_localRepInf]⟩
 
 private theorem coe_diagPi_mul_localRepInf :
     ((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
@@ -623,7 +627,7 @@ private theorem mul_diagPi_mul_localRepInf_comm (g : GL (Fin 2) K) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0), coe_diagPi_mul_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 private theorem ct_heckeIndicator_diagPi [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
     (hϖ : Irreducible ϖ) [Finite (R ⧸ Ideal.span {ϖ})] (p : ℤ × ℤ) :

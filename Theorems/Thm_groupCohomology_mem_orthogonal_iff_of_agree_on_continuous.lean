@@ -1,7 +1,13 @@
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_GroupCohomology_Selmer
-import P2M.Util
-import P2M.Sol.S_groupCohomology_mem_orthogonal_iff_of_agree_on_continuous
+module
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_Selmer
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_mem_orthogonal_iff_of_agree_on_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open Module
 universe u

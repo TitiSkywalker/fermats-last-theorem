@@ -1,20 +1,18 @@
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_geometricallyIntegral_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_igusaTo_of_smooth_fiber
-import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_IgusaScheme_flat_igusaTo
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral
-import Theorems.Thm_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_descendsAlong_surjective_inf_flat_inf_quasiCompact
-import Theorems.Thm_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_pullback_residue
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_curveModel_genericFibre_iso_and_galoisCompat
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_ModularCurve_IgusaScheme_isProper_igusaTo
+public import Theorems.Thm_ModularCurve_IgusaScheme_geometricallyIntegral_igusaTo
+public import Theorems.Thm_ModularCurve_IgusaScheme_smoothOfRelativeDimension_one_igusaTo_of_smooth_fiber
+public import Theorems.Thm_ModularCurve_IgusaScheme_flat_igusaTo
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegral
+public import Theorems.Thm_AlgebraicGeometry_Smooth_descendsAlong_surjective_inf_flat_inf_quasiCompact
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_curveModel_genericFibre_iso_and_galoisCompat
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isProper_and_smooth_and_geometricallyIntegral
 attribute [-instance] AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower
 attribute [-instance] TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK
@@ -105,11 +103,11 @@ theorem ringHom_ratLocalizedAt_ext {A : Type*} [Ring A] (f g : ℤℓ →+* A) :
   set dinv : ℤℓ := ⟨(q.den : ℚ)⁻¹, hmem⟩ with hdinv
   have hx : (⟨q, hq⟩ : ℤℓ) = (q.num : ℤℓ) * dinv := by
     apply Subtype.ext
-    simp only [Subring.coe_mul, Subring.coe_intCast, hdinv]
+    simp only [Subring.coe_mul, Subring.coe_intCast]
     rw [← div_eq_mul_inv, Rat.num_div_den]
   have hd1 : (q.den : ℤℓ) * dinv = 1 := by
     apply Subtype.ext
-    simp only [Subring.coe_mul, Subring.coe_natCast, Subring.coe_one, hdinv]
+    simp only [Subring.coe_natCast, Subring.coe_one, hdinv]
     exact mul_inv_cancel₀ hden0
   have hd2 : dinv * (q.den : ℤℓ) = 1 := by rw [mul_comm]; exact hd1
   have hf : f dinv = g dinv := by
@@ -258,7 +256,7 @@ theorem smooth_fiberToSpecResidueField (hℓN : ¬ ℓ ∣ N)
             exact hcop
           have h1 : (p : ℤℓ) * ⟨(p : ℚ)⁻¹, hmem⟩ = 1 := by
             apply Subtype.ext
-            simp only [Subring.coe_mul, Subring.coe_natCast, Subring.coe_one]
+            simp only [Subring.coe_natCast, Subring.coe_one]
             exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr hprime.ne_zero)
           have h2 : ψ (p : ℤℓ) * ψ ⟨(p : ℚ)⁻¹, hmem⟩ = 1 := by rw [← map_mul, h1, map_one]
           rw [map_natCast, hp0, zero_mul] at h2
@@ -315,7 +313,7 @@ theorem smoothOfRelativeDimension_one_genericOpen (hℓN : ¬ ℓ ∣ N) :
   have : SmoothOfRelativeDimension (0 + (1 + 0))
       ((IsOpenImmersion.isoOfRangeEq (genericOpen N ℓ).ι (pullback.fst (igusaTo N ℓ) g) hrange).hom ≫
         pullback.snd (igusaTo N ℓ) g ≫ g) := inferInstance
-  simpa using this
+  exact this
 
 theorem isProper_and_smooth_and_geometricallyIntegral (hℓN : ¬ ℓ ∣ N) :
     IsProper (igusaTo N ℓ) ∧ SmoothOfRelativeDimension 1 (igusaTo N ℓ) ∧

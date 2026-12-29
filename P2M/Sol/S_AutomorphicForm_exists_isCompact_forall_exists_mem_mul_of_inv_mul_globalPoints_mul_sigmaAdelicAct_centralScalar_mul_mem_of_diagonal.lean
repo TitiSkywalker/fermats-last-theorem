@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_isCompact_forall_exists_unitsAct_eq_and_eq_mul_of_unitsAct_mul_inv_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_isCompact_forall_exists_unitsAct_eq_and_eq_mul_of_unitsAct_mul_inv_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_exists_mem_mul_of_inv_mul_globalPoints_mul_sigmaAdelicAct_centralScalar_mul_mem_of_diagonal
 attribute [-instance] HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass
 attribute [-instance] SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
@@ -259,20 +262,20 @@ theorem continuous_matrix_two {X : Type*} [TopologicalSpace X] {f : X → Matrix
 theorem continuous_diag2_one : Continuous fun c : Aˣ => (diag2 c 1 : GL (Fin 2) A) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · show Continuous fun c : Aˣ => !![(c : A), 0; 0, ((1 : Aˣ) : A)]
-    exact continuous_matrix_two (by simpa using Units.continuous_val) (by simpa using continuous_const)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (Units.continuous_val) (by simpa using continuous_const)
+      (continuous_const) (continuous_const)
   · show Continuous fun c : Aˣ => !![((c⁻¹ : Aˣ) : A), 0; 0, (((1 : Aˣ)⁻¹ : Aˣ) : A)]
-    exact continuous_matrix_two (by simpa using Units.continuous_coe_inv) (by simpa using continuous_const)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (Units.continuous_coe_inv) (continuous_const)
+      (by simpa using continuous_const) (continuous_const)
 
 theorem continuous_unipotentGL2' : Continuous fun x : A => (unipotentGL2 x : GL (Fin 2) A) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · show Continuous fun x : A => !![(1 : A), x; 0, 1]
     exact continuous_matrix_two (by simpa using continuous_const) (by simp; exact continuous_id)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+      (by simpa using continuous_const) (continuous_const)
   · show Continuous fun x : A => !![(1 : A), -x; 0, 1]
-    exact continuous_matrix_two (by simpa using continuous_const) (by simpa using continuous_neg)
-      (by simpa using continuous_const) (by simpa using continuous_const)
+    exact continuous_matrix_two (by simpa using continuous_const) (continuous_neg)
+      (by simpa using continuous_const) (continuous_const)
 
 theorem continuous_val_apply (i j : Fin 2) :
     Continuous fun g : GL (Fin 2) A => (g : Matrix (Fin 2) (Fin 2) A) i j :=
@@ -511,7 +514,7 @@ theorem properness
   rw [iterate_θ_finrank D σ hgen] at hiter
   set g : (AdeleRing (𝓞 L) L)ˣ := q * p⁻¹ with hg
   have hlam_eq : lamu = d2u * d1u⁻¹ * (θu g * g⁻¹) := by
-    simp only [hlamu, he1u, he2u, hg, map_mul, map_inv, mul_inv_rev, inv_inv]
+    simp only [hlamu, he1u, he2u, hg, map_mul, map_inv, inv_inv]
     mul_abel
   have hm : mcoef D σ (lamu : AdeleRing (𝓞 L) L) n =
       algebraMap L (AdeleRing (𝓞 L) L) (algebraMap K L ν') := by
@@ -530,7 +533,7 @@ theorem properness
   have hfΩ : θu f * f⁻¹ ∈ Ω := by
     refine ⟨lamu, hlam, ?_⟩
     rw [hlam_eq, hf, hg]
-    simp only [map_mul, map_inv, mul_inv_rev, inv_inv]
+    simp only [map_mul, map_inv, inv_inv]
     mul_abel
   obtain ⟨f₀, c₀, hf₀, hc₀, hfeq⟩ := hcob f hfΩ
 

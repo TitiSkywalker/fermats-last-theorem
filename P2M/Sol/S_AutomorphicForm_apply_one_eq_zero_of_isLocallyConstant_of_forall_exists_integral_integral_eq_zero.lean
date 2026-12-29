@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_one_eq_zero_of_isLocallyConstant_of_forall_exists_integral_integral_eq_zero
 
 set_option autoImplicit false
@@ -37,10 +43,10 @@ def AB (a b : F) : Matrix (Fin 2) (Fin 2) F := !![a, b; 0, -a]
 @[scoped simp] theorem AB_apply_11 (a b : F) : AB a b 1 1 = -a := rfl
 
 theorem Y_eq_E10_add_AB (lam a b : F) : Y lam a b = E10 ((lam - a ^ 2) / b) + AB a b := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Y, E10, AB]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Y, AB]
 
 theorem Y_sub_Y (lam lam' a b : F) : Y lam a b - Y lam' a b = E10 ((lam - lam') / b) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Y, E10] ; ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [E10] ; ring
 
 theorem one_add_Y_eq (lam a b : F) : (1 : Matrix (Fin 2) (Fin 2) F) + Y lam a b =
     (1 + E10 ((lam - a ^ 2) / b)) + AB a b := by
@@ -74,12 +80,12 @@ theorem EntryLE.sub {M N : Matrix (Fin 2) (Fin 2) F} {δ : ℝ} (hM : EntryLE M 
 
 omit [IsUltrametricDist F] in
 theorem entryLE_E10 {x : F} {δ : ℝ} (hδ : 0 ≤ δ) (hx : ‖x‖ ≤ δ) : EntryLE (E10 x) δ := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [E10, hδ, hx]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [hδ, hx]
 
 omit [IsUltrametricDist F] in
 theorem entryLE_AB {a b : F} {δ : ℝ} (ha : ‖a‖ ≤ δ) (hb : ‖b‖ ≤ δ) : EntryLE (AB a b) δ := by
   have hδ : 0 ≤ δ := (norm_nonneg _).trans ha
-  intro i j; fin_cases i <;> fin_cases j <;> simp [AB, hδ, ha, hb]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [hδ, ha, hb]
 
 end Bounds
 
@@ -270,7 +276,7 @@ theorem isCompact_units_annulus [ProperSpace F] {r₁ : ℝ} (r₂ : ℝ) (hr₁
   have himg : ((↑) : Fˣ → F) '' {b : Fˣ | r₁ ≤ ‖(b : F)‖ ∧ ‖(b : F)‖ ≤ r₂} =
       {x : F | r₁ ≤ ‖x‖} ∩ Metric.closedBall (0 : F) r₂ := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
     constructor
     · rintro ⟨b, ⟨h1, h2⟩, rfl⟩; exact ⟨h1, h2⟩
     · rintro ⟨h1, h2⟩
@@ -296,8 +302,8 @@ theorem support_chartFn {Θ : Matrix (Fin 2) (Fin 2) F → ℂ} {B : ℝ} (hB : 
     ‖a‖ ≤ B ∧ ‖ϖ * r ^ 2‖ / B ≤ ‖(b : F)‖ ∧ ‖(b : F)‖ ≤ B := by
   have hE := entryLE_of_entryLE_one_add hB (hsupp _ h)
   have hB0 : 0 < B := one_pos.trans_le hB
-  refine ⟨by simpa using hE 0 0, ?_, by simpa using hE 0 1⟩
-  have h10 : ‖(ϖ * r ^ 2 - a ^ 2) / (b : F)‖ ≤ B := by simpa using hE 1 0
+  refine ⟨hE 0 0, ?_, hE 0 1⟩
+  have h10 : ‖(ϖ * r ^ 2 - a ^ 2) / (b : F)‖ ≤ B := hE 1 0
   rw [norm_div, div_le_iff₀ (norm_pos_iff.2 b.ne_zero)] at h10
   rw [div_le_iff₀ hB0]
   calc ‖ϖ * r ^ 2‖ ≤ ‖ϖ * r ^ 2 - a ^ 2‖ := le_norm_lam_sub_sq hϖ hr a
@@ -449,7 +455,7 @@ theorem integral_chartFn_eq_of_vanish_near_one {Ψ : Matrix (Fin 2) (Fin 2) F �
   set ρ : ℝ := ‖lam‖ / δ with hρdef
   have hρ : 0 < ρ := div_pos hlam hδ
   have hρδ : ρ ≤ δ := by
-    rw [hρdef, div_le_iff₀ hδ]; nlinarith [h1]
+    rw [hρdef, div_le_iff₀ hδ]; linarith [h1]
   have hle : ‖lam'‖ ≤ ‖lam‖ := norm_lam_le_of_norm_le ϖ hrr'
   have h2' : ‖lam'‖ * B ≤ δ ^ 3 := (mul_le_mul_of_nonneg_right hle (zero_le_one.trans hB)).trans h2
 
@@ -458,7 +464,7 @@ theorem integral_chartFn_eq_of_vanish_near_one {Ψ : Matrix (Fin 2) (Fin 2) F �
     continuous_norm.comp (Units.continuous_val.comp continuous_fst)
   have hR₁m : MeasurableSet R₁ := (isClosed_le continuous_const hcont1).measurableSet
   have hR₁c : R₁ᶜ = {b : Fˣ | ‖(b : F)‖ < ρ} ×ˢ (Set.univ : Set F) := by
-    ext p; simp [hR₁, not_le]
+    ext p; simp [hR₁]
   have hint : Integrable (chartFn Ψ lam) (ν.prod μ) := integrable_chartFn μ ν hB hsupp hbdd hϖ hr hmeas
   have hint' : Integrable (chartFn Ψ lam') (ν.prod μ) := integrable_chartFn μ ν hB hsupp hbdd hϖ hr' hmeas'
   rw [← integral_add_compl hR₁m hint, ← integral_add_compl hR₁m hint']
@@ -498,11 +504,11 @@ theorem integral_chartFn_eq_of_vanish_near_one {Ψ : Matrix (Fin 2) (Fin 2) F �
         by_contra hne
         have hE := entryLE_of_entryLE_one_add hB (by
           have := hsupp _ hne; rwa [add_assoc] at this)
-        exact hzero_of (by simpa [E10, AB] using hE 1 0)
+        exact hzero_of (by simpa [E10] using hE 1 0)
       have hr0 : ψ ((ϖ * s ^ 2 - a ^ 2) / (b : F)) = 0 := by
         by_contra hne
         have hE := entryLE_of_entryLE_one_add hB (hsupp _ hne)
-        exact hzero_of (by simpa [E10] using hE 1 0)
+        exact hzero_of (by simpa using hE 1 0)
       rw [hl, hr0]
 
   have hiter : ∀ {s : F} (hs : s ≠ 0), ‖ϖ * s ^ 2‖ * B ≤ δ ^ 3 → ‖ϖ * s ^ 2‖ ≤ ‖lam‖ →
@@ -554,10 +560,10 @@ def boxOne (δ : ℝ) : Set (Matrix (Fin 2) (Fin 2) F) := {M | EntryLE (M - 1) �
 def chi (δ : ℝ) : Matrix (Fin 2) (Fin 2) F → ℂ := (boxOne δ).indicator fun _ => 1
 
 theorem chi_of_mem {δ : ℝ} {M : Matrix (Fin 2) (Fin 2) F} (h : EntryLE (M - 1) δ) : chi δ M = 1 :=
-  Set.indicator_of_mem (by exact h) _
+  Set.indicator_of_mem (h) _
 
 theorem chi_of_not_mem {δ : ℝ} {M : Matrix (Fin 2) (Fin 2) F} (h : ¬ EntryLE (M - 1) δ) : chi δ M = 0 :=
-  Set.indicator_of_notMem (by exact h) _
+  Set.indicator_of_notMem (h) _
 
 theorem norm_chi_le (δ : ℝ) (M : Matrix (Fin 2) (Fin 2) F) : ‖chi δ M‖ ≤ 1 := by
   by_cases h : EntryLE (M - 1) δ
@@ -593,12 +599,12 @@ def Rset (δ : ℝ) (lam : F) : Set (Fˣ × F) :=
 theorem entryLE_Y_iff (δ : ℝ) (lam a : F) (b : F) :
     EntryLE (Y lam a b) δ ↔ ‖a‖ ≤ δ ∧ ‖b‖ ≤ δ ∧ ‖(lam - a ^ 2) / b‖ ≤ δ := by
   constructor
-  · intro h; exact ⟨by simpa using h 0 0, by simpa using h 0 1, by simpa using h 1 0⟩
+  · intro h; exact ⟨h 0 0, h 0 1, h 1 0⟩
   · rintro ⟨ha, hb, hc⟩ i j
     fin_cases i <;> fin_cases j
-    · simpa using ha
-    · simpa using hb
-    · simpa using hc
+    · exact ha
+    · exact hb
+    · exact hc
     · simpa using ha
 
 theorem chartFn_chi (δ : ℝ) (lam : F) :
@@ -621,7 +627,7 @@ theorem isClosed_Rset (δ : ℝ) (lam : F) : IsClosed (Rset δ lam) := by
     refine continuous_norm.comp ?_
     convert h using 1
     funext p
-    simp [Matrix.add_apply, Y]
+    simp [Matrix.add_apply]
   exact (isClosed_le h1 continuous_const).inter
     ((isClosed_le h2 continuous_const).inter (isClosed_le h3 continuous_const))
 
@@ -693,7 +699,7 @@ theorem measure_Rset_lt {δ : ℝ} {d : F} (hd : d ≠ 0) (hdδ : ‖d‖ = δ) 
   set P : Set (Fˣ × F) := {b : Fˣ | ‖(b : F)‖ = ‖lam'‖ / δ} ×ˢ Metric.closedBall (0 : F) η with hP
   have hPsub : P ⊆ Rset δ lam' := by
     rintro ⟨b, a⟩ ⟨hb, ha⟩
-    simp only [Set.mem_setOf_eq] at hb
+    simp only at hb
     simp only [Metric.mem_closedBall, dist_zero_right] at ha
     have ha2 : ‖a‖ ^ 2 ≤ ‖lam'‖ := by
       calc ‖a‖ ^ 2 ≤ η ^ 2 := pow_le_pow_left₀ (norm_nonneg _) ha 2
@@ -701,13 +707,13 @@ theorem measure_Rset_lt {δ : ℝ} {d : F} (hd : d ≠ 0) (hdδ : ‖d‖ = δ) 
         _ ≤ ‖lam'‖ ^ 1 := pow_le_pow_of_le_one hlam'0.le (hle.trans h3) one_le_two
         _ = ‖lam'‖ := pow_one _
     refine ⟨ha.trans (min_le_left _ _), ?_, ?_⟩
-    · rw [hb, div_le_iff₀ hδ]; nlinarith [hle.trans h1]
+    · rw [hb, div_le_iff₀ hδ]; linarith [hle.trans h1]
     · rw [norm_div, hb, norm_lam_sub_sq hϖ hr', max_eq_left ha2, div_div_eq_mul_div, mul_div_assoc,
         mul_div_cancel₀ _ hlam'0.ne']
   have hPdisj : Disjoint (Rset δ lam) P := by
     rw [Set.disjoint_left]
     rintro ⟨b, a⟩ ⟨-, -, hc⟩ ⟨hb, -⟩
-    simp only [Set.mem_setOf_eq] at hb
+    simp only at hb
     rw [norm_div, hb, div_le_iff₀ (div_pos hlam'0 hδ)] at hc
     have : ‖lam‖ ≤ ‖lam - a ^ 2‖ := le_norm_lam_sub_sq hϖ hr a
     have h4 : ‖lam‖ ≤ ‖lam'‖ := by
@@ -731,8 +737,7 @@ theorem measure_Rset_lt {δ : ℝ} {d : F} (hd : d ≠ 0) (hdδ : ‖d‖ = δ) 
       simp only [Set.mem_setOf_eq, Units.val_mk0, norm_div, hdδ]
     exact (hopen.measure_pos ν hne).ne'
   calc (ν.prod μ) (Rset δ lam)
-      < (ν.prod μ) (Rset δ lam) + (ν.prod μ) P := by
-        exact ENNReal.lt_add_right (measure_Rset_lt_top μ ν hδ hϖ hr).ne hPpos.ne'
+      < (ν.prod μ) (Rset δ lam) + (ν.prod μ) P := ENNReal.lt_add_right (measure_Rset_lt_top μ ν hδ hϖ hr).ne hPpos.ne'
     _ = (ν.prod μ) (Rset δ lam ∪ P) := (measure_union hPdisj hPmeas).symm
     _ ≤ (ν.prod μ) (Rset δ lam') :=
         measure_mono (Set.union_subset (Rset_subset δ hϖ hr' hrr'.le) hPsub)

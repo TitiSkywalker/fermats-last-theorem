@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal
 
 set_option autoImplicit false
@@ -119,8 +125,8 @@ theorem solution
     intro g
     have h := (Matrix.GeneralLinearGroup.det g).ne_zero
     rwa [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two] at h
-  have had : a * d ≠ 0 := by simpa [ha, hd, ht.1, ht.2] using hdet t
-  have had' : a' * d' ≠ 0 := by simpa [ha', hd', ht'.1, ht'.2] using hdet t'
+  have had : a * d ≠ 0 := by simpa [ha, ht.1, ht.2] using hdet t
+  have had' : a' * d' ≠ 0 := by simpa [hd', ht'.1, ht'.2] using hdet t'
   have ha0 : a ≠ 0 := left_ne_zero_of_mul had
   have hd0 : d ≠ 0 := right_ne_zero_of_mul had
   have ha'0 : a' ≠ 0 := left_ne_zero_of_mul had'
@@ -156,10 +162,10 @@ theorem solution
     obtain ⟨v₀, hv₀, e₀⟩ := h90 ha0 h0
     obtain ⟨v₁, hv₁, e₁⟩ := h90 hd0 h1
     refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![v₀, 0; 0, v₁]
-      (by simp [Matrix.det_fin_two, hv₀, hv₁]), ?_, ?_⟩
-    · simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      (by simp [hv₀, hv₁]), ?_, ?_⟩
+    · simp
     · rw [eq_inv_mul_mul_map_iff σ _ t t' ht ht']
-      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, ← ha, ← hd, ← ha', ← hd', e₀, e₁]
+      simp [← ha, ← hd, ← ha', ← hd', e₀, e₁]
 
   have normOfUpper : ∀ g : GL (Fin 2) L, (g : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 →
       t' = g⁻¹ * t * Matrix.GeneralLinearGroup.map (σ : L →+* L) g →
@@ -190,6 +196,6 @@ theorem solution
     · obtain ⟨v₀, hv₀, e₀⟩ := h90 hd0 h0
       obtain ⟨v₁, hv₁, e₁⟩ := h90 ha0 h1
       refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, v₁; v₀, 0]
-        (by simp [Matrix.det_fin_two, hv₀, hv₁]), ?_⟩
+        (by simp [hv₀, hv₁]), ?_⟩
       rw [eq_inv_mul_mul_map_iff σ _ t t' ht ht']
-      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, ← ha, ← hd, ← ha', ← hd', e₀, e₁]
+      simp [← ha, ← hd, ← ha', ← hd', e₀, e₁]

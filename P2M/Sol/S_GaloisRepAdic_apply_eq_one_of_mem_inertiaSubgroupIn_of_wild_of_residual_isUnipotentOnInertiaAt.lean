@@ -1,16 +1,19 @@
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
-import Mathlib.RingTheory.Filtration
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Int.GCD
+public import Mathlib.FieldTheory.Normal.Closure
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Quotient
+public import Mathlib.RingTheory.Filtration
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_wild_of_residual_isUnipotentOnInertiaAt
 
 set_option autoImplicit false
@@ -29,7 +32,7 @@ private theorem inertia_smul_top_le_comap {R : Type} [CommRing R] {V : Type} [Ad
   intro x hx
   rw [Submodule.mem_comap]
   have h := inertia_map_smul_top_le f I ⊤ (by simp) ⟨x, hx, rfl⟩
-  simpa [Ideal.mul_top] using h
+  simpa using h
 
 private theorem inertia_range_pow_sub_one_le {R : Type} [CommRing R] {V : Type} [AddCommGroup V] [Module R V]
     (g : Module.End R V) (𝔪 I : Ideal R) (p : ℕ) (hp : (p : R) ∈ 𝔪)
@@ -101,7 +104,7 @@ private theorem inertia_range_sub_one_le_of_coprime_pows {R : Type} [CommRing R]
   rintro _ ⟨v, rfl⟩
   have hv : fq (Submodule.Quotient.mk v) = Submodule.Quotient.mk v := by rw [h1, Module.End.one_apply]
   rw [Submodule.mapQ_apply, Submodule.Quotient.eq] at hv
-  simpa using hv
+  exact hv
 
 private theorem inertia_pow_eq_one_of_charpoly {k : Type} [Field k] {V : Type} [AddCommGroup V] [Module k V]
     [Module.Finite k V] (g : Module.End k V) {p : ℕ} (hpk : (p : k) = 0)
@@ -138,7 +141,7 @@ private theorem inertia_range_sub_one_le_of_residual_eq_one {R : Type} [CommRing
   have h := congrArg (TensorProduct.quotTensorEquivQuotSMul ρ.V (maximalIdeal R)) hv'
   rw [LinearEquiv.map_zero, TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul,
     Submodule.Quotient.mk_eq_zero] at h
-  simpa using h
+  exact h
 
 private theorem inertia_exists_range_pow_sub_one_le {R : Type} [CommRing R] [IsLocalRing R]
     (ρ : GaloisRepAdic R) {q : ℕ} (hq : q.Prime) (P : ValuationSubring (AlgebraicClosure ℚ))

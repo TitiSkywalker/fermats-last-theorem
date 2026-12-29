@@ -1,21 +1,25 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant.Basic
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_pureTensor_eq
-import Theorems.Thm_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
-import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
-import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_fourierIntegral_finiteAdeleRing
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_fourierIntegral_finiteAdeleRing_eq
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
-import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_pureTensor_eq
+public import Theorems.Thm_VectorFourier_fourierIntegral_flip_fourierIntegral_eq
+public import Theorems.Thm_SchwartzMap_exists_coe_eq_vectorFourierIntegral
+public import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_fourierIntegral_finiteAdeleRing
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_fourierIntegral_finiteAdeleRing_eq
+public import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_fourierIntegral_eq_of_mem_pureTensorSet_of_apply_eq_fourierChar_trace
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox AutomorphicForm IsDedekindDomain MeasureTheory
@@ -90,7 +94,7 @@ theorem solution
     have hM : (Matrix.of fun i j => Bt (mixedEmbedding.latticeBasis F i) (mixedEmbedding.latticeBasis F j))
         = (algebraMap ℚ ℝ).mapMatrix (Algebra.traceMatrix ℚ (integralBasis F)) := by
       ext i j
-      simp only [Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply, Algebra.traceMatrix_apply,
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Algebra.traceMatrix_apply,
         Algebra.traceForm_apply, mixedEmbedding.latticeBasis_apply, eq_ratCast]
       show Algebra.trace ℝ V (mixedEmbedding F _ * mixedEmbedding F _) = _
       rw [← map_mul, mixedEmbedding.trace_mixedEmbedding]

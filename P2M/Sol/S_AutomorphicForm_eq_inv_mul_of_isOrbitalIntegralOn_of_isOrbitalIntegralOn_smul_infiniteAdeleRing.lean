@@ -1,8 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_inv_mul_of_isOrbitalIntegralOn_of_isOrbitalIntegralOn_smul_infiniteAdeleRing
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Omega_apply_mem_map_of_forall_exists_pmoebius_eq_pmoebius
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Omega_apply_mem_map_of_forall_exists_pmoebius_eq_pmoebius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

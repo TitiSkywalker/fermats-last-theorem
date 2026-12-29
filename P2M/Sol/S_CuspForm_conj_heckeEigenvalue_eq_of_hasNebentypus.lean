@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_PeterssonOn
-import Theorems.Thm_CuspForm_peterssonOn_hecke_eq_conj_mul_of_hasNebentypus
-import Theorems.Thm_CuspForm_peterssonOn_add_smul_conj
-import Theorems.Thm_CuspForm_peterssonOn_self_re_nonneg_im_eq_zero_eq_zero_iff
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_PeterssonOn
+public import Theorems.Thm_CuspForm_peterssonOn_hecke_eq_conj_mul_of_hasNebentypus
+public import Theorems.Thm_CuspForm_peterssonOn_add_smul_conj
+public import Theorems.Thm_CuspForm_peterssonOn_self_re_nonneg_im_eq_zero_eq_zero_iff
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_conj_heckeEigenvalue_eq_of_hasNebentypus
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -31,7 +36,7 @@ section Phi
 variable {M : ℕ} {k : ℤ} {p : ℕ}
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_pow_mem_Gamma1 (N n : ℕ) : ModularGroup.T ^ n ∈ Gamma1 N :=
   pow_mem (T_mem_Gamma1 N) n
@@ -112,14 +117,14 @@ theorem periodic_add_smul {F G : ℍ → ℂ} (hF : Periodic (F ∘ ofComplex) 1
   intro w
   have h1 := hF w
   have h2 := hG w
-  simp only [comp_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h1 h2 ⊢
+  simp only [comp_apply, Pi.add_apply, Pi.smul_apply] at h1 h2 ⊢
   rw [h1, h2]
 
 theorem periodic_smul {G : ℍ → ℂ} (hG : Periodic (G ∘ ofComplex) 1) (c : ℂ) :
     Periodic ((c • G) ∘ ofComplex) 1 := by
   intro w
   have h2 := hG w
-  simp only [comp_apply, Pi.smul_apply, smul_eq_mul] at h2 ⊢
+  simp only [comp_apply, Pi.smul_apply] at h2 ⊢
   rw [h2]
 
 def phi (k : ℤ) (p : ℕ) (c : ℂ) (F : ℍ → ℂ) : ℍ → ℂ :=

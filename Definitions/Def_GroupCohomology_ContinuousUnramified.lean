@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Definitions.Def_GroupCohomology_PoitouTate
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Definitions.Def_GroupCohomology_PoitouTate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 400000
@@ -142,7 +148,7 @@ def continuousH1S : Submodule k (H1 M) :=
 
 lemma mem_continuousH1S_iff (x : H1 M) :
     x ∈ continuousH1S S M ↔ ∃ c : cocycles₁ M, IsLevelConstantS₁ S c ∧ (H1π M).hom c = x := by
-  simp only [continuousH1S, Submodule.mem_map, levelCocyclesS₁, Submodule.mem_comap]; rfl
+  simp only [Submodule.mem_map, levelCocyclesS₁, Submodule.mem_comap]; rfl
 
 lemma continuousH1S_le_continuousH1 : continuousH1S S M ≤ continuousH1 (MonoidHom.id _) M := by
   rintro x hx
@@ -186,7 +192,7 @@ lemma continuousH2Sπ_eq_zero_iff (f : ↥(levelCocyclesS₂ S M)) :
     continuousH2Sπ S M f = 0 ↔
       (f : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) × (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → M)
         ∈ levelCoboundariesS₂ S M := by
-  simp [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap]
+  simp [Submodule.Quotient.mk_eq_zero]
 
 def levelCocyclesS₂ToLevelCocycles₂ : ↥(levelCocyclesS₂ S M) →ₗ[k] ↥(levelCocycles₂ (MonoidHom.id _) M) :=
   Submodule.inclusion (levelCocyclesS₂_le_levelCocycles₂ S M)

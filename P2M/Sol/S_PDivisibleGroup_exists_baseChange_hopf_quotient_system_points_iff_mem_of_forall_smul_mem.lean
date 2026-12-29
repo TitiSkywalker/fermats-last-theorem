@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Definitions.Def_HopfAlgebra_HopfIdealQuotient
-import Theorems.Thm_HopfAlgebra_lift_liftPoint_bijective_of_forall_exists_comp_eq
-import Theorems.Thm_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
-import Theorems.Thm_HopfAlgebra_tensorProduct_pointQuot_eq_zero_of_forall_evalPair_eq_zero_of_bijective_evalQuot
-import Theorems.Thm_PadicAlgCl_mem_range_algebraMap_of_forall_algEquiv_ringOfIntegers_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Definitions.Def_HopfAlgebra_HopfIdealQuotient
+public import Theorems.Thm_HopfAlgebra_lift_liftPoint_bijective_of_forall_exists_comp_eq
+public import Theorems.Thm_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
+public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import Theorems.Thm_Algebra_Etale_finite_and_bijective_lift_pi_algHom_of_isAlgClosed
+public import Theorems.Thm_HopfAlgebra_tensorProduct_pointQuot_eq_zero_of_forall_evalPair_eq_zero_of_bijective_evalQuot
+public import Theorems.Thm_PadicAlgCl_mem_range_algebraMap_of_forall_algEquiv_ringOfIntegers_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_baseChange_hopf_quotient_system_points_iff_mem_of_forall_smul_mem
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ noncomputable def dict : (B →ₐ[O] Ω) ≃ (K' ⊗[O] B →ₐ[K'] Ω) where
     · ext b; simp [Algebra.TensorProduct.includeRight_apply]
 
 theorem dict_apply_one_tmul (ν : B →ₐ[O] Ω) (b : B) : dict K' Ω ν ((1 : K') ⊗ₜ[O] b) = ν b := by
-  simp [dict, Algebra.ofId_apply]
+  simp [dict]
 end Dict
 
 section Wanted
@@ -58,7 +63,7 @@ theorem toConv_dict_mul (ν₁ ν₂ : WithConv (B →ₐ[O] Ω)) :
     rw [TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, Algebra.TensorProduct.lift_tmul,
       Algebra.TensorProduct.lift_tmul]
     simp only [dict, Equiv.coe_fn_mk, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.smul_def,
-      map_one, one_mul]
+      map_one]
     ring
   | add x y hx hy => rw [TensorProduct.tmul_add, map_add, map_add, map_add, smul_add, hx, hy]
 
@@ -122,8 +127,7 @@ theorem coe_smul_succ (x : TateModule p (G.Points L)) (v : ℕ) :
 theorem pointsMkAdd_comp_transition (v : ℕ) (g : G.Point L v) :
     G.pointsMkAdd L (v + 1) (Additive.ofMul
       (PDivisibleGroup.Point.ofAlgHom ((PDivisibleGroup.Point.toAlgHom g).comp (G.transition v)) : G.Point L (v + 1))) =
-      G.pointsMkAdd L v (Additive.ofMul g) := by
-  exact G.pointsMkAdd_pointIncl v g
+      G.pointsMkAdd L v (Additive.ofMul g) := G.pointsMkAdd_pointIncl v g
 
 theorem tateModuleRep_apply_eq_pointsMkAdd (τ : L ≃ₐ[R] L) (x : TateModule p (G.Points L)) (v : ℕ) (g : G.Point L v)
     (hg : (x : ℕ → G.Points L) v = G.pointsMkAdd L v (Additive.ofMul g)) :
@@ -153,13 +157,13 @@ theorem exists_eq_evalAlgHom {ι : Type*} [Finite ι] (χ : (ι → L) →ₐ[L]
 
   have hidem : ∀ i, χ (Pi.single i 1) = 0 ∨ χ (Pi.single i 1) = 1 := fun i => by
     have h2 : χ (Pi.single i 1) * χ (Pi.single i 1) = χ (Pi.single i 1) := by
-      rw [← map_mul]; congr 1; ext j; by_cases hj : j = i <;> simp [hj, Pi.single_apply]
+      rw [← map_mul]; congr 1; ext j; by_cases hj : j = i <;> simp [hj]
     rcases mul_eq_zero.mp (show χ (Pi.single i 1) * (χ (Pi.single i 1) - 1) = 0 by rw [mul_sub, h2, mul_one, sub_self]) with h | h
     · exact Or.inl h
     · exact Or.inr (sub_eq_zero.mp h)
   have hsum : ∑ i, χ (Pi.single i 1) = 1 := by
     have h1 : (∑ i, Pi.single i (1 : L) : ι → L) = 1 := by
-      ext j; simp [Finset.sum_apply, Pi.single_apply]
+      ext j; simp [Finset.sum_apply]
     rw [← map_sum, h1, map_one]
 
   obtain ⟨i, hi⟩ : ∃ i, χ (Pi.single i 1) = 1 := by
@@ -172,7 +176,7 @@ theorem exists_eq_evalAlgHom {ι : Type*} [Finite ι] (χ : (ι → L) →ₐ[L]
   have hf : f = f i • Pi.single i (1 : L) + (f - f i • Pi.single i 1) := by abel
   have hkill : χ (f - f i • Pi.single i 1) = 0 := by
     have h1 : (f - f i • Pi.single i (1 : L)) * Pi.single i 1 = 0 := by
-      ext j; by_cases hj : j = i <;> simp [hj, Pi.single_apply]
+      ext j; by_cases hj : j = i <;> simp [hj]
     have h2 := congrArg χ h1
     rw [map_mul, hi, mul_one, map_zero] at h2
     exact h2
@@ -192,7 +196,7 @@ theorem exists_eq_liftPoint (S : Submonoid (WithConv (A →ₐ[F] L))) [Finite �
   apply AlgHom.ext
   intro a
   have h1 : ψ (Ideal.Quotient.mk _ a) = ψL ((1 : L) ⊗ₜ[F] Ideal.Quotient.mk _ a) := by
-    simp [ψL, Algebra.ofId_apply]
+    simp [ψL]
   have h2 : ψL ((1 : L) ⊗ₜ[F] Ideal.Quotient.mk _ a) =
       (ψL.comp (e.symm : (↥S → L) →ₐ[L] L ⊗[F] pointQuot S)) (e ((1 : L) ⊗ₜ[F] Ideal.Quotient.mk _ a)) := by
     rw [AlgHom.comp_apply, AlgEquiv.coe_algHom, AlgEquiv.symm_apply_apply]
@@ -211,10 +215,10 @@ theorem vanishingIdealOfPoints_image_ofConv (S : Submonoid (WithConv (A →ₐ[K
       vanishingIdealOfPoints (ptSet S) := by
   congr 1
   ext ν
-  simp only [Set.mem_image, SetLike.mem_coe, mem_ptSet_iff]
+  simp only [Set.mem_image, SetLike.mem_coe]
   constructor
   · rintro ⟨w, hw, rfl⟩
-    simpa using hw
+    exact hw
   · intro h
     exact ⟨WithConv.toConv ν, h, rfl⟩
 
@@ -230,7 +234,7 @@ theorem evalQuot_bijective (D : Subgroup (L ≃ₐ[K] L)) (hD : IntermediateFiel
     Function.Bijective (evalQuot S) := by
   classical
   have h23 := HopfAlgebra.lift_liftPoint_bijective_of_forall_exists_comp_eq D hD
-    (fun ν : WithConv (A →ₐ[K] L) => WithConv.ofConv ν) (fun _ _ h => by simpa using congrArg WithConv.toConv h)
+    (fun ν : WithConv (A →ₐ[K] L) => WithConv.ofConv ν) (fun _ _ h => congrArg WithConv.toConv h)
     hev (S : Set (WithConv (A →ₐ[K] L))) hstab
   have hI := vanishingIdealOfPoints_image_ofConv (K := K) (L := L) S
   let e : (A ⧸ vanishingIdealOfPoints ((fun ν : WithConv (A →ₐ[K] L) => WithConv.ofConv ν) ''
@@ -271,7 +275,7 @@ theorem evalQuot_bijective (D : Subgroup (L ≃ₐ[K] L)) (hD : IntermediateFiel
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.includeRight_apply, Ideal.Quotient.mkₐ_eq_mk,
         AlgHom.coe_restrictScalars']
       rw [evalQuot_tmul, one_mul]
-      simp [mapE, e, Ideal.quotientEquivAlgOfEq_symm, Algebra.ofId_apply, liftPoint_mk]
+      simp [mapE, e, Algebra.ofId_apply, liftPoint_mk]
   rw [show (evalQuot S : L ⊗[K] pointQuot S → (↥S → L)) =
     (Algebra.TensorProduct.lift (Algebra.ofId L (↥(S : Set (WithConv (A →ₐ[K] L))) → L))
         (Pi.algHom K _ fun s : ↥(S : Set (WithConv (A →ₐ[K] L))) =>

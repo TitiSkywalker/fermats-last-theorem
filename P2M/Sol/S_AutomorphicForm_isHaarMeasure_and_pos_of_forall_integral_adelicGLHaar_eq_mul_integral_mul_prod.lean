@@ -1,8 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isHaarMeasure_and_pos_of_forall_integral_adelicGLHaar_eq_mul_integral_mul_prod
 
 set_option autoImplicit false
@@ -171,7 +174,7 @@ theorem key (νA : Measure G∞) (cG : ℝ)
   · rw [integral_indicator_const _ hW, integral_indicator_const _ hE, Measure.real, Measure.real,
       ← cyl_apply K hE] at h
     have h' : ((cyl K E).toReal : ℂ) = ((cG * (νA E).toReal : ℝ) : ℂ) := by
-      simpa [Complex.real_smul] using h
+      simpa using h
     exact_mod_cast h'
   · by_cases hgE : glArch (𝓞 K) K g ∈ E
     · rw [indicator_of_mem (show g ∈ W from ⟨hgE, hg⟩), indicator_of_mem hgE]

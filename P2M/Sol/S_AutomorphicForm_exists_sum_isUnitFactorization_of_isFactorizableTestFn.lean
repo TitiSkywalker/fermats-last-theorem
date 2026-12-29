@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_IsFinTestFactor_exists_isCompact_isOpen_forall_mul_eq
-import Theorems.Thm_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
-import Theorems.Thm_AutomorphicForm_exists_continuous_hasCompactSupport_isUnitFactorization_and_union_of_isArchTestFactor_of_isLocalTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_IsFinTestFactor_exists_isCompact_isOpen_forall_mul_eq
+public import Theorems.Thm_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
+public import Theorems.Thm_AutomorphicForm_exists_continuous_hasCompactSupport_isUnitFactorization_and_union_of_isArchTestFactor_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_sum_isUnitFactorization_of_isFactorizableTestFn
 
 set_option autoImplicit false
@@ -163,7 +167,7 @@ theorem coe_congFin (T : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) :
       unitFinSet K ∩ ⋂ v ∈ T, AdelicLevel.finComponent (𝓞 K) K v ⁻¹'
         (localCong K v n : Set (GL (Fin 2) (v.adicCompletion K))) := by
   ext k
-  simp only [SetLike.mem_coe, mem_congFin_iff, unitFinSet, Set.mem_inter_iff, Set.mem_setOf_eq,
+  simp only [mem_congFin_iff, unitFinSet, Set.mem_inter_iff, Set.mem_setOf_eq,
     Set.mem_iInter, Set.mem_preimage]
   exact ⟨fun h => ⟨fun v => (h v).1, fun v hv => (h v).2 hv⟩, fun h v => ⟨h.1 v, fun hv => h.2 v hv⟩⟩
 
@@ -217,8 +221,8 @@ theorem finite_setOf_finComponent_not_mem (r : GL (Fin 2) (FiniteAdeleRing (𝓞
       (hfin (((r⁻¹ : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
         Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j)))).subset ?_
   intro v hv
-  simp only [Set.mem_setOf_eq, mem_localIntegralSet, not_and_or, not_forall] at hv
-  simp only [Set.mem_iUnion, Set.mem_union, Set.mem_setOf_eq]
+  simp only [mem_localIntegralSet, not_and_or, not_forall] at hv
+  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
   rcases hv with ⟨i, j, h⟩ | ⟨i, j, h⟩
   · exact ⟨i, j, Or.inl h⟩
   · refine ⟨i, j, Or.inr ?_⟩
@@ -238,7 +242,7 @@ theorem isOpen_localWindow (v : HeightOneSpectrum (𝓞 K)) : IsOpen (localWindo
   by_cases hv : v ∈ T
   · have : localWindow K T n v = (localCong K v n : Set (GL (Fin 2) (v.adicCompletion K))) := by
       ext y
-      simp only [localWindow, Set.mem_setOf_eq, SetLike.mem_coe]
+      simp only [localWindow, SetLike.mem_coe]
       exact ⟨fun h => h.2 hv, fun h => ⟨h.1, fun _ => h⟩⟩
     rw [this]; exact isOpen_localCong K v n
   · have : localWindow K T n v = localIntegralSet K v := by
@@ -252,12 +256,12 @@ theorem isCompact_localWindow (v : HeightOneSpectrum (𝓞 K)) : IsCompact (loca
   · have : localWindow K T n v =
         localIntegralSet K v ∩ (localCong K v n : Set (GL (Fin 2) (v.adicCompletion K))) := by
       ext y
-      simp only [localWindow, Set.mem_setOf_eq, Set.mem_inter_iff, SetLike.mem_coe]
+      simp only [localWindow, Set.mem_setOf_eq, SetLike.mem_coe]
       exact ⟨fun h => ⟨h.1, h.2 hv⟩, fun h => ⟨h.1, fun _ => h.2⟩⟩
     rw [this]; exact (isCompact_localIntegralSet K v).inter_right (isClosed_localCong K v n)
   · have : localWindow K T n v = localIntegralSet K v := by
       ext y
-      simp only [localWindow, Set.mem_setOf_eq]
+      simp only [localWindow]
       exact ⟨fun h => h.1, fun h => ⟨h, fun h' => absurd h' hv⟩⟩
     rw [this]; exact isCompact_localIntegralSet K v
 
@@ -334,7 +338,7 @@ theorem main (S : Finset (HeightOneSpectrum (𝓞 K)))
       (fun h => x⁻¹ * h) ⁻¹' (Kf : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))))
     (fun x => hKo.preimage (continuous_const_mul x⁻¹))
     (fun h _ => Set.mem_iUnion.2 ⟨h, by
-      simp only [Set.mem_preimage, inv_mul_cancel, SetLike.mem_coe]
+      simp only [Set.mem_preimage, inv_mul_cancel]
       exact Kf.one_mem⟩)
 
   set Q : Finset (GL (Fin 2) (FiniteAdeleRing (𝓞 K) K) ⧸ Kf) :=
@@ -376,7 +380,7 @@ theorem main (S : Finset (HeightOneSpectrum (𝓞 K)))
       by_contra hne
       have hsupp : h ∈ tsupport ff := subset_tsupport _ (Function.mem_support.2 (Ne.symm hne ∘ Eq.symm))
       have := ht hsupp
-      simp only [Set.mem_iUnion, Set.mem_preimage, SetLike.mem_coe] at this
+      simp only [Set.mem_iUnion, Set.mem_preimage] at this
       obtain ⟨x, hx, hxh⟩ := this
       apply hmem
       have : (QuotientGroup.mk x : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K) ⧸ Kf) = QuotientGroup.mk h :=

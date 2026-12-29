@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
 
 set_option autoImplicit false
@@ -96,7 +102,7 @@ theorem hasDerivAt_fl_apply (d : ArchDirComplex) (i j : Fin 2) :
     exact h__af
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [fl, X, archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact hasDerivAt_const _ _
@@ -139,7 +145,7 @@ theorem lift_oneE {w : InfinitePlace F} (hw : w.IsComplex) : archComplexLiftAt h
   rw [archComplexLiftAt_of_det_ne_zero hw oneE_mem_U, ← map_one (archComplexGLAt hw)]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero, oneE]
+  simp [oneE]
 
 theorem lift_mul_GLAt {w : InfinitePlace F} (hw : w.IsComplex) {e : E8} (he : e ∈ U) (m : GL (Fin 2) ℂ) :
     archComplexLiftAt hw e * archComplexGLAt hw m =
@@ -154,7 +160,7 @@ theorem lift_mul_GLAt {w : InfinitePlace F} (hw : w.IsComplex) {e : E8} (he : e 
   rw [archComplexLiftAt_of_det_ne_zero hw he, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero, mulR, Matrix.mul_apply]
+  simp [mulR, Matrix.mul_apply]
 
 theorem lift_mul_flow {w : InfinitePlace F} (hw : w.IsComplex) {e : E8} (he : e ∈ U) (d : ArchDirComplex) (t : ℝ) :
     archComplexLiftAt hw e * archFlowAtComplex hw d t = archComplexLiftAt hw (mulR e (fl d t)) := by
@@ -244,7 +250,7 @@ theorem archDerivAtComplex_archDerivAtComplex_apply {φ : AdelicGL2 (𝓞 F) F �
   have hline : (fun t : ℝ => ψ (g * archFlowAtComplex hw d t)) =
       (fun e : E8 => A e (mulR e (X d'))) ∘ fl d := by
     funext t
-    simp only [Function.comp_apply, hψ, ← lift_fl hw d t]
+    simp only [hψ, ← lift_fl hw d t]
     exact archDerivAtComplex_apply_lift hw hφ d' g (det_fl_ne_zero d t)
 
   have hAd : DifferentiableAt ℝ A oneE := by
@@ -260,7 +266,7 @@ theorem archDerivAtComplex_archDerivAtComplex_apply {φ : AdelicGL2 (𝓞 F) F �
   show deriv (fun t : ℝ => ψ (g * archFlowAtComplex hw d t)) 0 = _
   rw [hline, hcomp.deriv]
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, mulRCLM_apply,
-    ContinuousLinearMap.flip_apply, mulR_oneE_left, hA]
+    ContinuousLinearMap.flip_apply, mulR_oneE_left]
 
 theorem comm_apply {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (d d' : ArchDirComplex)
     (g : AdelicGL2 (𝓞 F) F) :
@@ -364,18 +370,18 @@ theorem solution
     fun φ ψ hφ hψ d => archDerivAtComplex_add hw hφ hψ d,
     fun c φ d => archDerivAtComplex_smul' hw c φ d, fun φ hφ => ?_⟩
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simpa using comm_of_bracket_eq_smul hw hφ br_HE
+  · exact comm_of_bracket_eq_smul hw hφ br_HE
   · simpa using comm_of_bracket_eq_smul hw hφ br_HF
   · simpa using comm_of_bracket_eq_smul hw hφ br_EF
   · exact comm_of_bracket_eq_zero hw hφ br_HiH
-  · simpa using comm_of_bracket_eq_smul hw hφ br_HiE
+  · exact comm_of_bracket_eq_smul hw hφ br_HiE
   · simpa using comm_of_bracket_eq_smul hw hφ br_HiF
   · simpa using comm_of_bracket_eq_smul hw hφ br_EiH
   · exact comm_of_bracket_eq_zero hw hφ br_EiE
   · simpa using comm_of_bracket_eq_smul hw hφ br_EiF
-  · simpa using comm_of_bracket_eq_smul hw hφ br_FiH
+  · exact comm_of_bracket_eq_smul hw hφ br_FiH
   · simpa using comm_of_bracket_eq_smul hw hφ br_FiE
   · exact comm_of_bracket_eq_zero hw hφ br_FiF
   · simpa using comm_of_bracket_eq_smul hw hφ br_iHiE
-  · simpa using comm_of_bracket_eq_smul hw hφ br_iHiF
+  · exact comm_of_bracket_eq_smul hw hφ br_iHiF
   · simpa using comm_of_bracket_eq_smul hw hφ br_iEiF

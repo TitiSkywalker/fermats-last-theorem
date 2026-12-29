@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsFinIntegral_eq_const_of_ideleNorm_det_eq_one_of_nonneg
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem solution
     rw [integral_pos_iff_support_of_nonneg_ae (Filter.Eventually.of_forall fun g => (hre g).2) hintR]
     have hsupp : Function.support (fun g => (W g * F g).re) = {g | W g * F g ≠ 0} := by
       ext g
-      simp only [Function.mem_support, ne_eq, Set.mem_setOf_eq]
+      simp only [Function.mem_support, Set.mem_setOf_eq]
       constructor
       · intro h h0; exact h (by rw [h0, Complex.zero_re])
       · intro h h0; exact h (by rw [hreal g, h0, Complex.ofReal_zero])

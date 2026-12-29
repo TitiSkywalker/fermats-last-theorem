@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
-import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
+public import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isRegularSemisimple_normString
 
 set_option autoImplicit false
@@ -220,7 +225,7 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 private theorem coe_glMap (e : R →+* S) (g : GL (Fin 2) R) :
     ((Matrix.GeneralLinearGroup.map e g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
       (g : Matrix (Fin 2) (Fin 2) R).map e :=
-  Matrix.ext fun i j => by simp [Matrix.GeneralLinearGroup.map_apply]
+  Matrix.ext fun i j => by simp
 
 private theorem isRegularSemisimple_glMap (e : R →+* S) {g : GL (Fin 2) R}
     (hg : AutomorphicForm.IsRegularSemisimple g) :
@@ -241,11 +246,11 @@ private theorem isRegularSemisimple_glMap (e : R →+* S) {g : GL (Fin 2) R}
 
 private theorem glMap_eq_self_of_forall_eq {τ : R →+* R} (hτ : ∀ a, τ a = a) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.map τ g = g :=
-  Units.ext (Matrix.ext fun i j => by simp [Matrix.GeneralLinearGroup.map_apply, hτ])
+  Units.ext (Matrix.ext fun i j => by simp [hτ])
 
 private theorem glMap_glMap_eq_self_of_forall_eq {τ : R →+* R} (hτ : ∀ a, τ (τ a) = a) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.map τ (Matrix.GeneralLinearGroup.map τ g) = g :=
-  Units.ext (Matrix.ext fun i j => by simp [Matrix.GeneralLinearGroup.map_apply, hτ])
+  Units.ext (Matrix.ext fun i j => by simp [hτ])
 
 end RegularTransport
 
@@ -327,7 +332,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -335,7 +340,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 

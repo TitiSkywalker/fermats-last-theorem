@@ -1,9 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_preservesLevel_of_isAtkinLehnerQuotientVia_comp_eq_of_preservesLevel
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_preservesLevel_of_isAtkinLehnerQuotientVia_comp_eq_of_preservesLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
 set_option autoImplicit false

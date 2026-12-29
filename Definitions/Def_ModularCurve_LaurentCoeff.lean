@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+module
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,7 +46,7 @@ theorem coeffMap_single (f : R →+* S) (k : ℤ) (r : R) :
     coeffMap f (HahnSeries.single k r) = HahnSeries.single k (f r) := by
   ext m
   rcases eq_or_ne m k with rfl | hm
-  · simp [HahnSeries.coeff_single_same]
+  · simp
   · simp [HahnSeries.coeff_single_of_ne hm]
 
 theorem coeffMap_coeffMap (g : S →+* T) (f : R →+* S) (x : LaurentSeries R) :

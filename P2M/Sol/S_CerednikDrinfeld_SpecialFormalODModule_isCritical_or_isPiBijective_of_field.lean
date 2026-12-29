@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
-import Definitions.Def_CerednikDrinfeld_CartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierLMapFibre
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective_and_tangent_eq_zero_iff_exists_verschiebung_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
+public import Definitions.Def_CerednikDrinfeld_CartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierLMapFibre
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
+public import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective_and_tangent_eq_zero_iff_exists_verschiebung_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_isCritical_or_isPiBijective_of_field
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -68,7 +73,7 @@ theorem exists_generator (U : Submodule k E) [Module.Invertible k U] :
   obtain ⟨v, hv, hgen⟩ := finrank_eq_one_iff'.1 h1
   refine ⟨v, v.2, fun h => hv (Subtype.ext h), fun w hw => ?_⟩
   obtain ⟨c, hc⟩ := hgen ⟨w, hw⟩
-  exact ⟨c, by simpa using congrArg Subtype.val hc⟩
+  exact ⟨c, congrArg Subtype.val hc⟩
 
 theorem zero_or_bijOn (U W : Submodule k E) [Module.Invertible k U] [Module.Invertible k W]
     (T : E →ₗ[k] E) (hT : ∀ u ∈ U, T u ∈ W) :

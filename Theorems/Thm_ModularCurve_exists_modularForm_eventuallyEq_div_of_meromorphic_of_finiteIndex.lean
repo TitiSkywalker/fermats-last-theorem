@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Basic
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic_of_finiteIndex
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.Analysis.Meromorphic.Basic
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic_of_finiteIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open UpperHalfPlane
 open scoped MatrixGroups Topology

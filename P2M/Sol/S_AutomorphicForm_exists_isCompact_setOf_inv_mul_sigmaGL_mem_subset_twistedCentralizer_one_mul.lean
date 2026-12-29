@@ -1,12 +1,13 @@
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_inv_mul_sigmaAdelicAct_mem_center_of_mem_center_mul
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_eq_inv_mul_unitsAct_of_prod_unitsAct_pow_eq_one
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_isCompact_forall_exists_unitsAct_eq_and_eq_mul_of_unitsAct_mul_inv_mem
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_exists_inv_mul_sigmaAdelicAct_mem_center_of_mem_center_mul
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_eq_inv_mul_unitsAct_of_prod_unitsAct_pow_eq_one
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_isCompact_forall_exists_unitsAct_eq_and_eq_mul_of_unitsAct_mul_inv_mem
+public import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_setOf_inv_mul_sigmaGL_mem_subset_twistedCentralizer_one_mul
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply M4aHerbrand.IdeleGaloisDescent.sClassAct_mk M4aHerbrand.SIdeleClassGroup.ofLE_mk M4aHerbrand.repHomOfMulEquivariant_hom_apply M4aHerbrand.coe_finPart_apply M4aHerbrand.SIdeleClassGroup.ofLE_toSIdeleClass M4aHerbrand.IdeleGaloisDescent.sClassAct_toSIdeleClass M4aHerbrand.coe_infPart_apply M4aHerbrand.toSIdeleClass_mk M4aHerbrand.IdeleGaloisDescent.classAct_mk GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply NumberField.SIdele.fibre_inr NumberField.SIdele.toFinite_hom_apply NumberField.SIdele.fibre_inl NumberField.SIdele.toArch_hom_apply NumberField.SUnits.coe_unitOfValuedEqOne NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl NumberField.SUnits.val_zsmul NumberField.SUnits.val_add Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk
@@ -74,7 +75,7 @@ theorem isClosedEmbedding_centralScalar :
     have := congrArg (fun g : AutomorphicForm.AdelicGL2 (𝓞 K) K =>
       (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0) h
     refine Units.ext ?_
-    simpa [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using this
+    simpa [AutomorphicForm.centralScalar, Matrix.scalar_apply] using this
   refine ⟨⟨hind, hinj⟩, ?_⟩
 
   have hrange : Set.range (AutomorphicForm.centralScalar (𝓞 K) K) =
@@ -87,15 +88,15 @@ theorem isClosedEmbedding_centralScalar :
     constructor
     · rintro ⟨u, rfl⟩
       refine ⟨?_, ?_, ?_⟩ <;>
-        simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
+        simp [AutomorphicForm.centralScalar, Matrix.scalar_apply]
     · rintro ⟨h01, h10, h00⟩
       set a : AdeleRing (𝓞 K) K := (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 with ha
       have hg : (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = Matrix.diagonal fun _ => a := by
         ext i j
         fin_cases i <;> fin_cases j
         · simp [ha]
-        · simpa using h01
-        · simpa using h10
+        · exact h01
+        · exact h10
         · simp only [Matrix.diagonal_apply_eq]
           exact h00.symm.trans ha
       have hdet : Matrix.det (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = a * a := by
@@ -106,8 +107,7 @@ theorem isClosedEmbedding_centralScalar :
       refine ⟨ha.unit, Units.ext ?_⟩
       rw [hg]
       ext i j
-      simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply,
-        Matrix.diagonal_apply]
+      simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
   rw [hrange]
   refine IsClosed.inter (isClosed_eq (Units.continuous_val.matrix_elem 0 1)
     continuous_const) (IsClosed.inter (isClosed_eq (Units.continuous_val.matrix_elem 1 0)
@@ -142,7 +142,7 @@ theorem sigmaAdelicAct_centralScalar (τ : L ≃ₐ[K] L) (u : (AdeleRing (𝓞 
     ((AutomorphicForm.centralScalar (𝓞 L) L (D.unitsAct τ u) : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j
   simp only [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply,
-    Matrix.diagonal_apply, coe_unitsAct]
+    Matrix.diagonal_apply]
   split_ifs
   · rfl
   · exact map_zero _

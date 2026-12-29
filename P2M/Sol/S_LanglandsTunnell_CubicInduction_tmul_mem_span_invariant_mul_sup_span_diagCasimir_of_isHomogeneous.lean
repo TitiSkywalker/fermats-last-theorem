@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_LinearAlgebra_exists_eigenvector_add_image_sum_sq_of_skew_of_posDef_hermitian
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_span_invariant_mul_of_diagCasimir_add_two_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearAlgebra_exists_eigenvector_add_image_sum_sq_of_skew_of_posDef_hermitian
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_posDef_hermitian_skew_diagAction_tensor_homogeneous_and_casimir_tmul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_span_invariant_mul_of_diagCasimir_add_two_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_tmul_mem_span_invariant_mul_sup_span_diagCasimir_of_isHomogeneous
 attribute [-instance] NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra LanglandsTunnell.CubicInduction.countable_GL2 LanglandsTunnell.CubicInduction.countable_mirabolicIndex
 attribute [-simp] LanglandsTunnell.CubicInduction.gl3AmbientRightTranslate_apply LanglandsTunnell.CubicInduction.CubicInductionForm.mk.injEq LanglandsTunnell.CubicInduction.CubicInductionForm.mk.sizeOf_spec LanglandsTunnell.CubicInduction.upperUnipotent3_zero LanglandsTunnell.CubicInduction.radicalP21_coe LanglandsTunnell.CubicInduction.coe_iotaGL LanglandsTunnell.CubicInduction.radicalP12_coe LanglandsTunnell.CubicInduction.radicalP12_zero LanglandsTunnell.CubicInduction.radicalP21_zero LanglandsTunnell.CubicInduction.upperUnipotent3_coe AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero LanglandsTunnell.signShift_zero LanglandsTunnell.RealArchParam.twist_zero LanglandsTunnell.RealArchParam.discrete.sizeOf_spec LanglandsTunnell.RealArchParam.principal.injEq LanglandsTunnell.ComplexArchParam.dual_dual LanglandsTunnell.ComplexArchParam.mk.sizeOf_spec LanglandsTunnell.RealArchParam.dual_dual LanglandsTunnell.RealArchParam.discrete.injEq
@@ -52,7 +57,7 @@ def span₂ (n : ℕ) : Submodule ℂ (P ⊗[ℂ] W) :=
 
 theorem θ_tmul (i j : Fin 3) (q : P) (w : W) :
     θ ρ i j (q ⊗ₜ[ℂ] w) = q ⊗ₜ[ℂ] (ρ i j w) - (D i j q) ⊗ₜ[ℂ] w := by
-  simp only [θ, LinearMap.sub_apply, TensorProduct.map_tmul, LinearMap.id_apply]
+  simp only [θ, TensorProduct.map_tmul, LinearMap.id_apply]
   rfl
 
 theorem θθ_tmul (i j : Fin 3) (q : P) (w : W) :
@@ -161,30 +166,29 @@ theorem solution
       (by
         intro i; fin_cases i
         · have h__af := hθS' 0 1
-          simp only [Matrix.cons_val_zero] at h__af ⊢
+          simp only at h__af ⊢
           exact h__af
         · have h__af := hθS' 0 2
-          simp only [Matrix.cons_val_one, Matrix.head_cons] at h__af ⊢
+          simp only [Matrix.head_cons] at h__af ⊢
           exact h__af
         · have h__af := hθS' 1 2
-          simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at h__af ⊢
+          simp only [Matrix.cons_val_two, Matrix.tail_cons] at h__af ⊢
           exact h__af)
       (by
         intro i; fin_cases i
         · have h__af := hskew'' 0 1
-          simp only [Matrix.cons_val_zero] at h__af ⊢
+          simp only at h__af ⊢
           exact h__af
         · have h__af := hskew'' 0 2
-          simp only [Matrix.cons_val_one, Matrix.head_cons] at h__af ⊢
+          simp only [Matrix.cons_val_one] at h__af ⊢
           exact h__af
         · have h__af := hskew'' 1 2
-          simp only [Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at h__af ⊢
+          simp only [Matrix.tail_cons, Matrix.head_cons] at h__af ⊢
           exact h__af)
       (-2) (p ⊗ₜ[ℂ] v) hpS
   have hΩ : (∑ i : Fin 3, (![WsC.SplitAsm.θ ρ 0 1, WsC.SplitAsm.θ ρ 0 2, WsC.SplitAsm.θ ρ 1 2] i) *
       (![WsC.SplitAsm.θ ρ 0 1, WsC.SplitAsm.θ ρ 0 2, WsC.SplitAsm.θ ρ 1 2] i)) = WsC.SplitAsm.Ωd ρ := by
-    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, WsC.SplitAsm.Ωd,
-      Module.End.mul_eq_comp]
+    simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, WsC.SplitAsm.Ωd]
     rfl
   rw [hΩ] at hkeig hsplit
   refine WsC.SplitAsm.tmul_mem_sup ρ hcas n p hp v ⟨k, hk, x, hx, ?_, ?_⟩ ?_

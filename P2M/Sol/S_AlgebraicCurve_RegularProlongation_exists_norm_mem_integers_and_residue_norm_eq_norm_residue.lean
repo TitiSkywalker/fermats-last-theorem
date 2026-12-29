@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_norm_mem_integers_and_residue_norm_eq_norm_residue
 
 set_option autoImplicit false
@@ -101,7 +107,7 @@ theorem solution
       have h0 : ∑ i, ι (R.residue ⟨c i / c j, he i⟩) • bbar i = 0 := by rw [← hresSum, hres0]
 
       have h0' : ∑ i, (R.residue ⟨c i / c j, he i⟩) • bbar i = 0 := by
-        simp only [Algebra.smul_def, hι] at h0
+        simp only [Algebra.smul_def] at h0
         exact h0
       intro i
       have := Fintype.linearIndependent_iff.mp hindep (fun i => R.residue ⟨c i / c j, he i⟩) h0' i

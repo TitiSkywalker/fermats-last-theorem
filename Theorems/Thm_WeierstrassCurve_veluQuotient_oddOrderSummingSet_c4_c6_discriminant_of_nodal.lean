@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open WeierstrassCurve WeierstrassCurve.Affine
 theorem WeierstrassCurve.veluQuotient_oddOrderSummingSet_c4_c6_discriminant_of_nodal
     {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F)

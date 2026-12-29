@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_gram_map_of_ringEquiv_of_exists_gram
 
 set_option autoImplicit false
@@ -276,7 +282,7 @@ theorem solution
   ·
     rw [coe_span_map E hEr, hsp₂]
     ext X'
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨X, hX, rfl⟩
       have := congrArg (fun M : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) => M.map E) hX

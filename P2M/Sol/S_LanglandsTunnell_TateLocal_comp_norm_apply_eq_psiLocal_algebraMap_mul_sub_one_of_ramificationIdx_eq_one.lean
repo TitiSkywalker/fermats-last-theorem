@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_comp_norm_apply_eq_psiLocal_algebraMap_mul_sub_one_of_ramificationIdx_eq_one
 
 p2m_open "IsDedekindDomain NumberField LanglandsTunnell.TateLocal P2MW.S_LanglandsTunnell_TateLocal_comp_norm_apply_eq_psiLocal_algebraMap_mul_sub_one_of_ramificationIdx_eq_one.LanglandsTunnell.TateLocal"
@@ -34,7 +39,7 @@ private theorem isIntegral_of_valued_le_one (x : w.1.adicCompletion K) (hx : Val
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have h := hint.map (IsScalarTower.toAlgHom (v.adicCompletionIntegers ℚ) (w.1.adicCompletionIntegers K)
     (w.1.adicCompletion K))
-  simpa using h
+  exact h
 
 private theorem valued_le_one_of_isIntegral (q : v.adicCompletion ℚ)
     (hq : IsIntegral (v.adicCompletionIntegers ℚ) q) : Valued.v q ≤ 1 :=

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_monic_natDegree_eq_mul_of_map_eq_mul_X_pow
 
 set_option autoImplicit false
@@ -63,7 +69,7 @@ theorem solution
     have h1 := H.natDegree_eq_toNat_order_map_of_ne_top hmtop
     have h2 : (g.map (Ideal.Quotient.mk (maximalIdeal A))).order = N := by rw [← hm, ← hgq]; exact hgq_order
     rw [h2] at h1
-    simpa using h1
+    exact h1
   refine ⟨f, h, H.isDistinguishedAt.monic, hdeg, ?_, H.isUnit, H.eq_mul⟩
   intro i hi
   exact H.isDistinguishedAt.mem (by rw [hdeg]; exact hi)

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZeroMatrixGlue
-import Definitions.Def_Deformations_TaylorWilesLocal
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZeroMatrixGlue
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Module TaylorWiles
 theorem ResidualGaloisRep.finrank_ker_adZeroRep_sub_one_eq_one_of_charpoly_eq

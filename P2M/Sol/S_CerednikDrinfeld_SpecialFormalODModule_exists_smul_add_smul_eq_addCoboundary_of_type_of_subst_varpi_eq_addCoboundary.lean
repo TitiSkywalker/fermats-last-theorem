@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvFormalGroup_eq_zero_of_addCoboundary_eq_zero_of_finrank_quotient_span_nthSeries_eq_pow
-import Theorems.Thm_MvFormalGroup_exists_eq_subst_and_eq_addCoboundary_of_subst_eq_addCoboundary_of_mem_span
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_not_and
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSymmTwoCocycle_subst_act_and_subst_act_add
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_eq_addCoboundary_of_subst_varpi_eq_addCoboundary_of_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvFormalGroup_eq_zero_of_addCoboundary_eq_zero_of_finrank_quotient_span_nthSeries_eq_pow
+public import Theorems.Thm_MvFormalGroup_exists_eq_subst_and_eq_addCoboundary_of_subst_eq_addCoboundary_of_mem_span
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem_of_not_and
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSymmTwoCocycle_subst_act_and_subst_act_add
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_eq_addCoboundary_of_subst_varpi_eq_addCoboundary_of_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_eq_addCoboundary_of_type_of_subst_varpi_eq_addCoboundary
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -283,7 +288,7 @@ theorem IsSymmTwoCocycle.add' {Γ Γ' : MvPowerSeries (Fin g ⊕ Fin g) R} (hΓ 
   symm := by
     have hswap : HasSubst (Sum.elim
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R)) fun j => X (Sum.inl j)) :=
-      hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X])
+      hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp)
     rw [subst_add hswap, hΓ.symm, hΓ'.symm]
   cocycle := by
     have hB12 : HasSubst (Sum.elim (B1 (g := g) (R := R)) B2) := hasSubst_elim cB1 cB2
@@ -306,7 +311,7 @@ theorem IsSymmTwoCocycle.smul' (c : R) {Γ : MvPowerSeries (Fin g ⊕ Fin g) R} 
   symm := by
     have hswap : HasSubst (Sum.elim
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R)) fun j => X (Sum.inl j)) :=
-      hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X])
+      hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp)
     rw [subst_smul hswap, hΓ.symm]
   cocycle := by
     have hB12 : HasSubst (Sum.elim (B1 (g := g) (R := R)) B2) := hasSubst_elim cB1 cB2
@@ -417,7 +422,7 @@ theorem mem_span_range_X_of_constantCoeff [Fintype σ] {f : MvPowerSeries σ R}
   have h := mem_span_X_image (R := R) (Finset.univ : Finset σ) f (fun d hd => by
     have hd0 : d = 0 := Finsupp.ext fun s => hd s (Finset.mem_univ s)
     rw [hd0, coeff_zero_eq_constantCoeff_apply, hf])
-  simpa [Set.image_univ] using h
+  simpa using h
 
 theorem subst_mem_span_of_constantCoeff [Fintype σ] {τ : Type*} {a : σ → MvPowerSeries τ R}
     (ha : HasSubst a) {f : MvPowerSeries σ R} (hf : constantCoeff f = 0) :
@@ -479,7 +484,7 @@ theorem smooth_case {q : ℕ} [Fact q.Prime] {k : Type u} [Field k] [CharP k q] 
     obtain ⟨-, -, hdeg⟩ := X₀.hasHeight
     have h1 := hdeg k (RingHom.id k)
     have e : (X₀.act (q : Zp2 q)).map (RingHom.id k) = X₀.F.nthSeries q := by
-      rw [← X₀.act_natCast]; funext i; simp [Series.map]
+      rw [← X₀.act_natCast]; funext i; simp
     rw [e] at h1
     exact h1
 
@@ -671,7 +676,7 @@ theorem exists_natCast_of_pow_eq {K : Type*} [Field K] [CharP K q] (a : K) (ha :
   have hq1 : 1 < q := hq.out.one_lt
   have hPdeg : P.natDegree = q := by
     rw [hP, Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;>
-      simp [Polynomial.natDegree_X_pow, Polynomial.natDegree_X, hq1]
+      simp [Polynomial.natDegree_X, hq1]
   have hP0 : P ≠ 0 := by
     intro h; rw [h, Polynomial.natDegree_zero] at hPdeg; exact hq.out.ne_zero hPdeg.symm
   have hroot : ∀ b : K, b ^ q = b → b ∈ P.roots := by
@@ -923,11 +928,11 @@ theorem dep_of_roweig (μ : Zp2 q → k) {w w' : Fin 2 → k}
     have hv' : ∀ i, MvFormalGroup.linearPart (X₀.act a) i 0 * v 0 +
         MvFormalGroup.linearPart (X₀.act a) i 1 * v 1 = ν * v i := fun i => by
       have := congrFun hv i
-      simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+      simpa [Matrix.mulVec, Fin.sum_univ_two] using this
     have hu' : ∀ m, u 0 * MvFormalGroup.linearPart (X₀.act a) 0 m +
         u 1 * MvFormalGroup.linearPart (X₀.act a) 1 m = μ a * u m := fun m => by
       have := hu m
-      simpa [Fin.sum_univ_two] using this
+      simpa using this
     linear_combination (u 0) * hv' 0 + (u 1) * hv' 1 - (v 0) * hu' 0 - (v 1) * hu' 1
   obtain ⟨z, hz⟩ := C1cKit.exists_isUnit_sub_frobenius q
   have hzne : j₀ z ≠ j₀ (WittVector.frobenius z) := by
@@ -971,7 +976,7 @@ theorem roweig_of_type (hlam : MvFormalGroup.linearPart X₀.varpi = 0) (χ : Zp
       (e1.symm.trans e2)
   have e4 := congrArg (coeff (Finsupp.single m 1)) e3
   rw [lin_subst (act_cc X₀ a), map_add, MvPowerSeries.coeff_smul, lin_subst (varpi_cc X₀)] at e4
-  simp only [hlam, Matrix.zero_apply, mul_zero, Finset.sum_const_zero, add_zero, smul_eq_mul] at e4
+  simp only [hlam, Matrix.zero_apply, mul_zero, Finset.sum_const_zero, add_zero] at e4
   exact e4
 
 theorem node_case [IsAlgClosed k]
@@ -999,7 +1004,7 @@ theorem node_case [IsAlgClosed k]
       add_zero]
   have hGlin : ∀ m, coeff (Finsupp.single m 1) (c • g + c' • g') = 0 := fun m => by
     have := congrFun hdep m
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    simp only [Pi.add_apply, smul_eq_mul, Pi.zero_apply] at this
     rw [map_add, MvPowerSeries.coeff_smul, MvPowerSeries.coeff_smul]
     exact this
   have hcoc : X₀.F.IsSymmTwoCocycle (c • Γ + c' • Γ') :=

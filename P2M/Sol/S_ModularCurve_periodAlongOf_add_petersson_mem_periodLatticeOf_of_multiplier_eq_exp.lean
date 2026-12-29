@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_ModularCurve_exists_chain_periodAlongOf_add_petersson_eq_zero_of_multiplier_eq_exp
-import Theorems.Thm_ModularCurve_sum_periodAlongOf_mem_periodLatticeOf_of_boundary_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_ModularCurve_exists_chain_periodAlongOf_add_petersson_eq_zero_of_multiplier_eq_exp
+public import Theorems.Thm_ModularCurve_sum_periodAlongOf_mem_periodLatticeOf_of_boundary_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodAlongOf_add_petersson_mem_periodLatticeOf_of_multiplier_eq_exp
 attribute [-instance] FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -68,7 +73,7 @@ theorem bdry_add (Z W : (ℍ × ℍ) →₀ ℤ) (τ : ℍ) : bdry Γ (Z + W) τ
 theorem bdry_neg (Z : (ℍ × ℍ) →₀ ℤ) (τ : ℍ) : bdry Γ (-Z) τ = -bdry Γ Z τ := by
   unfold bdry
   rw [Finsupp.sum_neg_index (fun _ => by ring)]
-  simp only [neg_mul, Finsupp.sum]
+  simp only [Finsupp.sum]
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun e _ => by ring
 

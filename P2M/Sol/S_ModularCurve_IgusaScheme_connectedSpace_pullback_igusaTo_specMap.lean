@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Theorems.Thm_TwoChartCech_Cover_exists_overlap_eq_sub_mem_span_of_H1_torsion_stable
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf
-import Theorems.Thm_ModularCurve_IgusaScheme_moduleFinite_chartAlgMid_quotient_range_inclFin_sup_range_inclInf
-import Theorems.Thm_ModularCurve_IgusaScheme_nonempty_schemeHomOver_id_igusaTo
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_TwoChartCech_Cover_exists_overlap_eq_sub_mem_span_of_H1_torsion_stable
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf
+public import Theorems.Thm_ModularCurve_IgusaScheme_moduleFinite_chartAlgMid_quotient_range_inclFin_sup_range_inclInf
+public import Theorems.Thm_ModularCurve_IgusaScheme_nonempty_schemeHomOver_id_igusaTo
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_connectedSpace_pullback_igusaTo_specMap
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero
@@ -300,7 +302,7 @@ theorem mem_of_θ_eq_zero (hπ : Function.Surjective π) (hker : ∀ r : R', π 
   | zero => rw [map_zero]; exact Ideal.zero_mem _
   | tmul k a =>
     obtain ⟨k, hk⟩ := k
-    have hk' : k ∈ Ideal.span {ϖ} := hker k (by simpa using hk)
+    have hk' : k ∈ Ideal.span {ϖ} := hker k (hk)
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hk'
     rw [LinearMap.rTensor_tmul, Submodule.subtype_apply]
     change (c * ϖ) ⊗ₜ[R] a ∈ _
@@ -470,7 +472,7 @@ theorem compat
       ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 2
     ext l
-    simp [Algebra.TensorProduct.map_tmul]
+    simp
 
 include hh0 hh1 in
 

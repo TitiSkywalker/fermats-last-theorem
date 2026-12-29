@@ -1,40 +1,46 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_KFinite3
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.FreeAlgebra
-import Mathlib.Algebra.Module.Submodule.Basic
-import Mathlib.Algebra.MvPolynomial.Derivation
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.Finsupp.Multiset
-import Mathlib.Data.Matrix.Basis
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
-import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Algebra.Lie.UniversalEnveloping
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_KFinite3
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.FreeAlgebra
+public import Mathlib.Algebra.Module.Submodule.Basic
+public import Mathlib.Algebra.MvPolynomial.Derivation
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Complex.BigOperators
+public import Mathlib.Data.Finsupp.Multiset
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Algebra.Lie.UniversalEnveloping
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_invariants_gKSpan_of_isCentreFinite
 
 set_option autoImplicit false
@@ -108,13 +114,13 @@ private theorem derM_gen {e : Fin 3 → Fin 3 → A} (he : admRel e) (a b : Fin 
     derM e a b (admgen e) = admgen e * admunit a b - admunit a b * admgen e := by
   ext i j
   have h := he i j a b
-  simp only [derM, Matrix.of_apply, admder, admgen, Matrix.sub_apply, admunit]
+  simp only [derM, Matrix.of_apply, admder, admgen, admunit]
   rw [h]
   congr 1
   · by_cases hj : j = a
     · subst hj
       simp
-    · simp [hj, Matrix.mul_single_apply_of_ne _ _ _ _ _ hj]
+    · simp [hj]
   · by_cases hi : i = b
     · subst hi
       simp
@@ -127,7 +133,7 @@ private theorem derM_gen_pow {e : Fin 3 → Fin 3 → A} (he : admRel e) (a b : 
   induction n with
   | zero =>
     ext i j
-    simp only [pow_zero, mul_one, one_mul, sub_self, derM, admder, Matrix.of_apply, Matrix.zero_apply,
+    simp only [pow_zero, one_mul, sub_self, derM, admder, Matrix.of_apply, Matrix.zero_apply,
         Matrix.one_apply]
     split_ifs <;> simp
   | succ n ih =>
@@ -162,7 +168,7 @@ private theorem commute_gen_pow_entry (e : Fin 3 → Fin 3 → A) {x : A} (hx : 
 
 private theorem commute_cas_of_commute_gen (e : Fin 3 → Fin 3 → A) {x : A} (hx : ∀ a b, x * e a b = e a b * x)
     (n : ℕ) : x * cas e n = cas e n * x := by
-  simp only [cas, Matrix.trace, Matrix.diag_apply, Finset.mul_sum, Finset.sum_mul]
+  simp only [cas, Matrix.trace, Finset.mul_sum, Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ => commute_gen_pow_entry e hx n i i
 
 private theorem cas_mul_cas {e : Fin 3 → Fin 3 → A} (he : admRel e) (m n : ℕ) : cas e m * cas e n = cas e n * cas e m
@@ -316,7 +322,7 @@ private theorem D_Y_jj (hij : i ≠ j) : admD i j (admY j j) = -(2 * admY i j) :
 
 private theorem D_Y_ij (hij : i ≠ j) : admD i j (admY i j) = admY j j - admY i i := by
   rw [D_Y_eq]
-  simp only [if_true, hij, if_false, Ne.symm hij]
+  simp only [if_true, hij, Ne.symm hij]
   ring
 
 private theorem D_Y_ik (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) : admD i j (admY i k) = admY j k := by
@@ -337,7 +343,7 @@ private theorem D_C_mul (c : ℂ) (x : admP) : admD i j (C c * x) = C c * admD i
   rw [← smul_eq_C_mul, ← smul_eq_C_mul, Derivation.map_smul]
 
 private theorem C2I_mul_C2I : (C (2 * Complex.I) : admP) * C (2 * Complex.I) = -4 := by
-  rw [← C_mul, show (2 * Complex.I) * (2 * Complex.I) = (-4 : ℂ) by ring_nf; simp [Complex.I_sq]]
+  rw [← C_mul, show (2 * Complex.I) * (2 * Complex.I) = (-4 : ℂ) by ring_nf; simp]
   simp only [map_neg, map_ofNat]
 
 private theorem CI_mul_CI : (C Complex.I : admP) * C Complex.I = -1 := by
@@ -438,27 +444,26 @@ private theorem Y_mem_range (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (a b
 
   have hii : admY i i ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (1 / 2) * (X 0 + C (1 / 2) * (X 1 + X 2)), ?_⟩
-    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val_zero,
+    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linear_combination (C (1 / 2 : ℂ) * (admY i i - admY j j) + admY i i) * r1
   have hjj : admY j j ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (1 / 2) * (X 0 - C (1 / 2) * (X 1 + X 2)), ?_⟩
-    simp only [map_mul (Φ i j k), map_add (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
+    simp only [map_mul (Φ i j k), map_add (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linear_combination (-(C (1 / 2 : ℂ) * (admY i i - admY j j)) + admY j j) * r1
   have hkk : admY k k ∈ (Φ i j k).range := (AlgHom.mem_range (Φ i j k)).2 ⟨X 3, by rw [Φ_X]; rfl⟩
   have hij' : admY i j ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (-Complex.I / 4) * (X 1 - X 2), ?_⟩
-    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val_zero,
+    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
     linear_combination (admY i j) * r3
   have hik' : admY i k ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (1 / 2) * (X 4 + X 5), ?_⟩
-    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val]
+    simp only [map_mul (Φ i j k), map_add (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val]
     linear_combination (admY i k) * r1
   have hjk' : admY j k ∈ (Φ i j k).range := by
     refine (AlgHom.mem_range (Φ i j k)).2 ⟨C (-Complex.I / 2) * (X 4 - X 5), ?_⟩
-    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Fin.isValue, Matrix.cons_val]
+    simp only [map_mul (Φ i j k), map_sub (Φ i j k), Φ_C, Φ_X, eig, Matrix.cons_val]
     linear_combination (admY j k) * r4
   rcases tri a with rfl | rfl | rfl <;> rcases tri b with rfl | rfl | rfl
   · exact hii
@@ -532,7 +537,7 @@ private theorem Ψ_Φ_X (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) (n : Fin
     rcases Ψ_Y' i j k j k with h | h <;> rw [h] <;> simp [ψval, hjk, Ne.symm hjk, Ne.symm hij, Ne.symm hik]
   rw [Φ_X]
   fin_cases n <;>
-    simp only [eig, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [eig, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons]
   · rw [map_add, vii, vjj]
     linear_combination (X 0 : admQ) * r1
@@ -602,7 +607,7 @@ private theorem wsum_eq_zero_of_mem_support {f : admQ} (hf : admE f = 0) {m : Fi
 private theorem balanced_of_wsum_eq_zero {m : Fin 6 →₀ ℕ} (h : wsum m = 0) : 2 * m 2 + m 5 = 2 * m 1 + m 4 := by
   unfold wsum at h
   rw [Fin.sum_univ_six] at h
-  simp only [wtv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
+  simp only [wtv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
     Matrix.tail_cons, mul_zero, zero_add] at h
   have h' : ((2 * m 2 + m 5 : ℕ) : ℂ) * Complex.I = ((2 * m 1 + m 4 : ℕ) : ℂ) * Complex.I := by
     push_cast
@@ -636,7 +641,7 @@ private theorem restrictDiag_comp_Φ (hij : i ≠ j) (hik : i ≠ k) (hjk : j �
   refine algHom_ext fun n => ?_
   rw [AlgHom.comp_apply, Φ_X, ρ, aeval_X]
   fin_cases n <;>
-    simp only [eig, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [eig, Fin.mk_one, Fin.isValue, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons, map_add, map_sub, map_mul,
       restrictDiag_Y, restrictDiag_C, if_true, hij, hik, hjk, if_false, mul_zero, add_zero, sub_zero]
 
@@ -644,7 +649,7 @@ private theorem rename_swap_ρ_monomial (hik : i ≠ k) (hjk : j ≠ k) (m : Fin
     (hm : 2 * m 2 + m 5 = 2 * m 1 + m 4) :
     rename (Equiv.swap i j) (ρ i j k (monomial m r)) = ρ i j k (monomial m r) := by
   rw [ρ, aeval_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _), Fin.prod_univ_six]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val, Matrix.head_cons,
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
     Matrix.tail_cons, map_mul, map_pow, map_add, map_sub, rename_X, Equiv.swap_apply_left, Equiv.swap_apply_right,
     Equiv.swap_apply_of_ne_of_ne (Ne.symm hik) (Ne.symm hjk), map_zero, AlgHom.commutes]
   by_cases h45 : m 4 = 0 ∧ m 5 = 0
@@ -740,7 +745,7 @@ private theorem zidx_eq_of_ge {a b : Fin 3} (hab : b ≤ a) (hne : a ≠ b) : zi
 
 private theorem D_expand (i j : Fin 3) (q : admP) : admD i j q = ∑ v : admIdx, admD i j (X v) * pderiv v q := by
   induction q using MvPolynomial.induction_on with
-  | C a => simp [derivation_C]
+  | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq, mul_add, Finset.sum_add_distrib]
   | mul_X p v hp =>
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, hp]
@@ -851,7 +856,7 @@ private theorem emb_restrictDiag (q : admP) : admemb (restrictDiag q) = killOff 
   by_cases h : a = b
   · subst h
     simp [admemb, restrictDiag, killOff]
-  · simp [admemb, restrictDiag, killOff, h]
+  · simp [restrictDiag, killOff, h]
 
 private theorem weight_eq_zero_iff (m : admIdx →₀ ℕ) :
     Finsupp.weight wt m = 0 ↔ ∀ v ∈ m.support, v.1.1 = v.1.2 := by
@@ -965,7 +970,7 @@ private theorem restrictDiag_trace_pow (m : ℕ) : restrictDiag ((admY ^ m).trac
   have h1 : (admY ^ m).map restrictDiag = (admY.map restrictDiag) ^ m := by
     simpa only [AlgHom.mapMatrix_apply] using map_pow restrictDiag.mapMatrix admY m
   rw [Y_map_restrictDiag, Matrix.diagonal_pow] at h1
-  simp only [Matrix.trace, Matrix.diag, map_sum, psum]
+  simp only [Matrix.trace, map_sum, psum]
   refine Finset.sum_congr rfl fun a _ => ?_
   have := congrFun (congrFun h1 a) a
   rw [Matrix.map_apply, Matrix.diagonal_apply_eq] at this
@@ -1182,7 +1187,7 @@ private theorem wordSym_eq_monomial (l : List ι) :
     wordSym l = MvPolynomial.monomial (Multiset.toFinsupp (l : Multiset ι)) (1 : ℂ) := by
   induction l with
   | nil =>
-    simp [wordSym, MvPolynomial.monomial_zero']
+    simp [wordSym]
   | cons x l ih =>
     have hX : (MvPolynomial.X x : MvPolynomial ι ℂ) = MvPolynomial.monomial (Finsupp.single x 1) 1 := rfl
     rw [wordSym, List.map_cons, List.prod_cons, ← wordSym, ih, hX, MvPolynomial.monomial_mul, one_mul,
@@ -1312,7 +1317,7 @@ private def admL : MvPolynomial ι ℂ →ₗ[ℂ] FreeAlgebra ℂ ι :=
 
 private theorem L_monomial (μ : ι →₀ ℕ) (c : ℂ) : admL (MvPolynomial.monomial μ c) = c • fword (reprWord μ) := by
   have h1 : (MvPolynomial.monomial μ c : MvPolynomial ι ℂ) = c • MvPolynomial.basisMonomials ι ℂ μ := by
-    simp [MvPolynomial.coe_basisMonomials, MvPolynomial.smul_monomial]
+    simp [MvPolynomial.smul_monomial]
   rw [h1, map_smul, admL]
   erw [Module.Basis.constr_basis]
 
@@ -1485,7 +1490,7 @@ private theorem map_cas {A B : Type*} [Ring A] [Ring B] (φ : A →+* B) (e : Fi
     rw [h]
     congr 1
   unfold cas
-  simp only [Matrix.trace, Matrix.diag, map_sum]
+  simp only [Matrix.trace, map_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
   have := congrFun (congrFun h1 a) a
   rw [Matrix.map_apply] at this
@@ -1551,7 +1556,7 @@ private theorem isHomogeneous_sym_fe (i j : Fin 3) : (sym (admfe i j)).IsHomogen
   rw [admfe, map_add, map_smul, sym_ι, sym_ι]
   refine (isHomogeneous_X ℂ _).add ?_
   rw [smul_eq_C_mul]
-  simpa using (isHomogeneous_C Letter (2⁻¹ : ℂ)).mul (isHomogeneous_X ℂ (Sum.inr (i, j) : Letter))
+  exact (isHomogeneous_C Letter (2⁻¹ : ℂ)).mul (isHomogeneous_X ℂ (Sum.inr (i, j) : Letter))
 
 private theorem isHomogeneous_pow_entry {σ : Type*} (M : Matrix (Fin 3) (Fin 3) (MvPolynomial σ ℂ))
     (hM : ∀ i j, (M i j).IsHomogeneous 1) (k : ℕ) (a b : Fin 3) : ((M ^ k) a b).IsHomogeneous k := by
@@ -1791,7 +1796,7 @@ omit hg hF in
 private theorem admpow_apply_mem {Z : Submodule ℂ V} {T : Module.End ℂ V} (hT : ∀ z ∈ Z, T z ∈ Z) (j : ℕ) {z : V}
     (hz : z ∈ Z) : (T ^ j) z ∈ Z := by
   induction j with
-  | zero => simpa using hz
+  | zero => exact hz
   | succ j ih =>
     rw [pow_succ', Module.End.mul_apply]
     exact hT _ ih
@@ -2118,9 +2123,9 @@ private theorem form_monomial (γ β : σ →₀ ℕ) (c d : ℂ) :
   rw [form_eq_sum hS]
   by_cases hγβ : γ = β
   · subst hγβ
-    simp [coeff_monomial]
+    simp
   · rw [Finset.sum_pair hγβ, if_neg hγβ]
-    simp [coeff_monomial, hγβ, Ne.symm hγβ]
+    simp [hγβ, Ne.symm hγβ]
 
 end Form
 
@@ -2251,7 +2256,7 @@ private theorem form_der_monomial {A : σ → σ → ℂ} (hA : ∀ i j, star (A
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   have hk := ite_weight_swap α β j i
-  simp only [star_mul', star_natCast, neg_mul, neg_neg]
+  simp only [star_mul', star_natCast, neg_mul]
   split_ifs at hk ⊢ with h₁ h₂ h₃
   · rw [← h₂]
     linear_combination (A j i * c * star d) * hk
@@ -2355,12 +2360,12 @@ private theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W →
         funext i
         have h := hlin 1 x x.2 y y.2 (b i) (hNM (b i).2)
         rw [one_smul, one_mul] at h
-        simpa using h
+        exact h
       map_smul' := fun z x => by
         funext i
         have h := hlin z x x.2 0 M₀.zero_mem (b i) (hNM (b i).2)
         rw [add_zero, form_zero_left M₀ B hlin (hNM (b i).2), add_zero] at h
-        simpa using h }
+        exact h }
 
   have hker : ∀ x : M₀, φ x = 0 → (x : W) ∈ orthoIn M₀ N B hlin hNM := by
     intro x hx
@@ -2553,7 +2558,7 @@ private theorem exists_eigen_decomposition :
     have h := hy.apply_eq_smul
     have h' := congrArg Subtype.val h
     rw [LinearMap.restrict_apply] at h'
-    simpa using h'
+    exact h'
   have hy0 : (y : W) ≠ 0 := fun h => hy.2 (Subtype.ext h)
 
   set N : Submodule ℂ W := Submodule.span ℂ {(y : W)} with hNdef
@@ -2660,7 +2665,7 @@ private theorem D9_X (i j : Fin 3) (x : Fin 3 × Fin 3) :
 
 private theorem admder_mul {τ : Type*} [Fintype τ] (A : τ → τ → ℂ) (p q : MvPolynomial τ ℂ) :
     FischerForm.admder A (p * q) = p * FischerForm.admder A q + q * FischerForm.admder A p := by
-  simp only [der_apply, Derivation.leibniz, smul_eq_mul, smul_eq_C_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+  simp only [der_apply, Derivation.leibniz, smul_eq_C_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun a _ => ?_
   refine Finset.sum_congr rfl fun b _ => ?_
   ring
@@ -2934,8 +2939,7 @@ private def IsFin (C : Module.End ℂ V) (v : V) : Prop := (admorbit C v).FG
 private theorem pow_apply_mem_orbit (C : Module.End ℂ V) (v : V) (k : ℕ) : (C ^ k) v ∈ admorbit C v :=
   subset_span ⟨k, rfl⟩
 
-private theorem self_mem_orbit (C : Module.End ℂ V) (v : V) : v ∈ admorbit C v := by
-  simpa using pow_apply_mem_orbit C v 0
+private theorem self_mem_orbit (C : Module.End ℂ V) (v : V) : v ∈ admorbit C v := pow_apply_mem_orbit C v 0
 
 private theorem pow_mul_comm {C admD : Module.End ℂ V} (hCD : C * admD = admD * C) (k : ℕ) : C ^ k * admD = admD * C ^
     k := by
@@ -2956,7 +2960,7 @@ private theorem isFin_zero (C : Module.End ℂ V) : IsFin C (0 : V) := by
 private theorem orbit_add_le (C : Module.End ℂ V) (v w : V) : admorbit C (v + w) ≤ admorbit C v ⊔ admorbit C w := by
   refine span_le.2 ?_
   rintro _ ⟨k, rfl⟩
-  simp only [SetLike.mem_coe, map_add]
+  simp only [map_add]
   exact add_mem_sup (pow_apply_mem_orbit C v k) (pow_apply_mem_orbit C w k)
 
 private theorem isFin_add (C : Module.End ℂ V) {v w : V} (hv : IsFin C v) (hw : IsFin C w) : IsFin C (v + w) :=
@@ -2965,7 +2969,7 @@ private theorem isFin_add (C : Module.End ℂ V) {v w : V} (hv : IsFin C v) (hw 
 private theorem orbit_smul_le (C : Module.End ℂ V) (z : ℂ) (v : V) : admorbit C (z • v) ≤ admorbit C v := by
   refine span_le.2 ?_
   rintro _ ⟨k, rfl⟩
-  simp only [SetLike.mem_coe, map_smul]
+  simp only [map_smul]
   exact smul_mem _ _ (pow_apply_mem_orbit C v k)
 
 private theorem isFin_smul (C : Module.End ℂ V) (z : ℂ) {v : V} (hv : IsFin C v) : IsFin C (z • v) :=
@@ -3073,7 +3077,7 @@ private theorem isFin_of_mem_orbitSpan {C admD : Module.End ℂ V} (hCD : admD *
   rintro _ ⟨w, hw, k, rfl⟩
   rw [SetLike.mem_coe, mem_finVectors]
   induction k with
-  | zero => simpa using hW w hw
+  | zero => exact hW w hw
   | succ k ih =>
     rw [pow_succ', Module.End.mul_apply]
     exact isFin_apply hCD ih
@@ -3113,13 +3117,13 @@ private theorem pow_apply_mem_span_of_monic (C : Module.End ℂ V) {N : ℕ} {a 
   have hv : v ∈ S := by
     rcases Nat.eq_zero_or_pos N with hN | hN
     · subst hN
-      have ha' : a 0 = 1 := by simpa using ha
+      have ha' : a 0 = 1 := ha
       rw [Fin.sum_univ_castSucc] at hrel
       simp [ha'] at hrel
       rw [hrel]
       exact zero_mem _
     · have h0 : (C ^ (((⟨0, hN⟩ : Fin N) : ℕ))) v ∈ S := subset_span ⟨⟨0, hN⟩, rfl⟩
-      simpa using h0
+      exact h0
   induction k with
   | zero => simpa using hv
   | succ k ih =>
@@ -3198,7 +3202,7 @@ variable {e F}
 
 private theorem mem_Inv {x : V} : x ∈ admInv e F ↔ x ∈ Qall e F ∧ ∀ ij : Fin 3 × Fin 3, letters e (Sum.inr ij) x = 0
     := by
-  simp [admInv, Submodule.mem_iInf, LinearMap.mem_ker]
+  simp [admInv, LinearMap.mem_ker]
 
 private theorem letter_apply_mem_QF (x : Letter) {n : ℕ} {y : V} (hy : y ∈ QF e F n) :
     letters e x y ∈ QF e F (n + 1) := by
@@ -3263,7 +3267,7 @@ private theorem eq_zero_of_sum_sq_apply_eq_zero {ι : Type*} (s : Finset ι) (T 
   have hre : ∑ i ∈ s, (B (T i x) (T i x)).re = 0 := by
     have h := congrArg Complex.re hsum
     rw [Complex.re_sum, Finset.sum_congr rfl fun i hi => by rw [hterm i hi]] at h
-    simpa [Finset.sum_neg_distrib] using h
+    simpa using h
   have hnn : ∀ i ∈ s, 0 ≤ (B (T i x) (T i x)).re := by
     intro i hi
     by_cases hz : T i x = 0
@@ -3414,7 +3418,7 @@ private theorem act_apply_mem_Qall (X : Matrix (Fin 3) (Fin 3) ℂ) {F : Submodu
     conv_lhs => rw [Matrix.matrix_eq_sum_single X]
     simp only [Matrix.smul_single, smul_eq_mul, mul_one]
   rw [hX]
-  simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
+  simp only [map_sum, map_smul, LinearMap.sum_apply]
   exact Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ =>
     (Qall _ _).smul_mem _ (agen_apply_mem_Qall i j hy)
 

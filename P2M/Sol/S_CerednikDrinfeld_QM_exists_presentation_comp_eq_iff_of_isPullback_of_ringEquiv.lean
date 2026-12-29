@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_presentation_comp_eq_iff_of_isPullback_of_ringEquiv
 
 set_option autoImplicit false
@@ -49,12 +55,12 @@ theorem map_comp_algebraMap (K : Type) [Field K] (c : K) :
     (TrivSqZeroExt.map (R' := K) (c • (LinearMap.id : K →ₗ[K] K))).toRingHom.comp
         ((algebraMap K (DualNumber K)).comp (RingHom.id K)) =
       (algebraMap K (DualNumber K)).comp (RingHom.id K) := by
-  ext a <;> simp [TrivSqZeroExt.algebraMap_eq_inl]
+  ext a <;> simp
 
 theorem fstHom_comp_algebraMap (K : Type) [Field K] :
     (TrivSqZeroExt.fstHom K K K).toRingHom.comp ((algebraMap K (DualNumber K)).comp (RingHom.id K)) =
       RingHom.id K := by
-  ext a; simp [TrivSqZeroExt.fstHom, TrivSqZeroExt.algebraMap_eq_inl]
+  ext a; simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 end ringlevel
 

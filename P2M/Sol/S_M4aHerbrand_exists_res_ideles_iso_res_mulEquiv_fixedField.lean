@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_M4aHerbrand_ideleGaloisDescent_restrict_intermediateField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_M4aHerbrand_ideleGaloisDescent_restrict_intermediateField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_exists_res_ideles_iso_res_mulEquiv_fixedField
 
 set_option autoImplicit false

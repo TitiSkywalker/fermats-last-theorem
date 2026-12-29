@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_coeff_eq_zero_of_coeff_subst_pow_eq_zero
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem coeff_prod_esymmFam_eq_zero (e : ℕ →₀ ℕ) {s : Fin N →₀ ℕ}
   rw [Finsupp.prod, Finsupp.weight_apply, Finsupp.sum]
   apply MvPolynomial.IsHomogeneous.prod
   intro m _
-  simpa [smul_eq_mul, mul_comm] using (isHomogeneous_esymm N R (m + 1)).pow (e m)
+  simpa [mul_comm] using (isHomogeneous_esymm N R (m + 1)).pow (e m)
 
 def gFam : Fin N → MvPowerSeries (Fin N) R :=
   fun i => ((MvPolynomial.esymm (Fin N) R (i.val + 1) : MvPolynomial (Fin N) R) : MvPowerSeries (Fin N) R)
@@ -105,7 +111,7 @@ theorem isHomogeneous_prod_esymm (f : Fin N →₀ ℕ) :
   rw [Finsupp.prod, Finsupp.weight_apply, Finsupp.sum]
   apply MvPolynomial.IsHomogeneous.prod
   intro m _
-  simpa [smul_eq_mul, mul_comm] using (isHomogeneous_esymm N R (m.val + 1)).pow (f m)
+  simpa [mul_comm] using (isHomogeneous_esymm N R (m.val + 1)).pow (f m)
 
 section UpTo
 
@@ -505,7 +511,7 @@ theorem coeff_ext_eq_zero_of_coeff_subst_esymmFam_eq_zero (Q : MvPowerSeries ℕ
       have : g.degree ≤ Finsupp.weight (fwt M) g := by
         rw [Finsupp.degree_eq_weight_one, Finsupp.weight_apply, Finsupp.weight_apply]
         exact Finsupp.sum_le_sum fun i _ => by
-          simp only [fwt, smul_eq_mul, mul_one]
+          simp only [smul_eq_mul, mul_one]
           exact Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
       omega
     · rw [Finset.mem_finsuppAntidiag]

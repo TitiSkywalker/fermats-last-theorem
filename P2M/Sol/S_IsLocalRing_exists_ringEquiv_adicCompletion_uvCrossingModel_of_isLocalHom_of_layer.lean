@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
-import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
+public import Theorems.Thm_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_mul_eq_pow_mul_unit
+public import Theorems.Thm_IsLocalRing_two_le_ringKrullDim_adicCompletion_of_two_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringEquiv_adicCompletion_uvCrossingModel_of_isLocalHom_of_layer
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -37,7 +42,7 @@ theorem exists_mul_eq_one_of_sub_mem (τ : W) (P Z : MvPowerSeries (Fin 2) W)
   obtain ⟨Q, hQ⟩ := h
   have := congrArg MvPowerSeries.constantCoeff hQ
   simp only [map_sub, map_mul, hP, zero_mul, map_one, MvPowerSeries.constantCoeff_X,
-    MvPowerSeries.constantCoeff_C, mul_zero, zero_sub] at this
+    MvPowerSeries.constantCoeff_C, mul_zero] at this
   refine ⟨MvPowerSeries.constantCoeff Q, ?_⟩
   linear_combination this
 
@@ -73,7 +78,7 @@ theorem not_isUnit_const [IsDomain W] {π : W} (hπ : Irreducible π) {E : ℕ} 
   obtain ⟨Q, hQ⟩ := h1
   have := congrArg MvPowerSeries.constantCoeff hQ
   simp only [map_sub, map_mul, map_one, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C,
-    zero_mul, zero_sub] at this
+    zero_sub] at this
   apply hπ.not_isUnit
   refine isUnit_iff_exists_inv.mpr ⟨MvPowerSeries.constantCoeff Z + π ^ (E - 1) * MvPowerSeries.constantCoeff Q, ?_⟩
   have hE' : π ^ E = π * π ^ (E - 1) := by rw [← pow_succ']; congr 1; omega
@@ -465,7 +470,7 @@ theorem solution
       rw [Ideal.map_span]
       congr 1
       ext w
-      simp only [Set.image_insert_eq, Set.image_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
+      simp only [Set.image_insert_eq, Set.image_singleton, Set.mem_singleton_iff]
       rw [RingHom.coe_coe, hιsymm_const, hσπ']
     rw [← hmap]
     exact Ideal.mem_map_of_mem _ hmem

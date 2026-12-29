@@ -1,5 +1,11 @@
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_exists_variableChange_kleinCurve_eq_rsMember
 
 open RubinSilverberg
@@ -55,7 +61,7 @@ theorem solution {K : Type*} [Field K] [CharZero K] {a b u₀ : K} (hd : IsKlein
       linear_combination (-12 * kleinHHom (rsNum u₀ l t) (rsDen u₀ l t)) * hrel
     · rw [WeierstrassCurve.variableChange_a₆, hu]
       simp only [kleinCurve, rsMember, rsFamilyB, mul_zero, zero_mul, sub_zero, add_zero,
-        zero_pow two_ne_zero, zero_pow three_ne_zero]
+        zero_pow three_ne_zero]
       rw [S05.kleinT_div _ hden, show (k * rsDen u₀ l t ^ 5) ^ 6 = (k ^ 2) ^ 3 * rsDen u₀ l t ^ 30 by ring,
         hk]
       field_simp

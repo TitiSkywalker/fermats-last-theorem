@@ -1,12 +1,18 @@
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_isIcoSymmetry_icoT
 
 open RubinSilverberg
 
 theorem solution {K : Type*} [Field K] [CharZero K] : IsIcoSymmetry (icoT : Matrix (Fin 2) (Fin 2) K) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simp [icoT, Matrix.det_fin_two_of]
+  · simp [icoT]
   · intro n d; simp [icoT, kleinVHom]; ring
   · intro n d; simp [icoT, kleinHHom]; ring
   · intro n d; simp [icoT, kleinTHom]; ring
@@ -31,7 +37,7 @@ theorem solution {K : Type*} [Field K] [CharZero K] : IsIcoSymmetry (icoT : Matr
       field_simp; ring
     rw [hm, hd]
     simp only [icoT, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one]
+      Matrix.cons_val_fin_one]
     unfold rsBeta rsGamma
     rw [hT, hfi, hG, hΓ]
     constructor

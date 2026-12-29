@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ClassicalModularPolynomials
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Theorems.Thm_ModularCurve_coeff_jNum_le_twelve
-import Theorems.Thm_ModularCurve_eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
-import Theorems.Thm_ModularCurve_PhiGen_splits_prime_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_ClassicalModularPolynomials
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Theorems.Thm_ModularCurve_coeff_jNum_le_twelve
+public import Theorems.Thm_ModularCurve_eq_zero_of_natDegree_le_of_coeff_evalAtJ_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
+public import Theorems.Thm_ModularCurve_PhiGen_splits_prime_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_phi_eq_phiThree
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -521,7 +526,7 @@ theorem ModularPolynomialData.phi_eq_phiThree' (data : ModularPolynomialData 3) 
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C', coeff_two_mul, coeff_three_mul, coeff_six_mul,
-            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
+            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
           norm_num [Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
       · rw [p1, e1]
         refine mul_left_cancel₀ (show (6 : K3) ≠ 0 by norm_num) ?_
@@ -529,7 +534,7 @@ theorem ModularPolynomialData.phi_eq_phiThree' (data : ModularPolynomialData 3) 
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C', coeff_two_mul, coeff_three_mul, coeff_six_mul,
-            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
+            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
           norm_num [Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
       · rw [p2, e2]
         refine mul_left_cancel₀ (show (2 : K3) ≠ 0 by norm_num) ?_
@@ -537,13 +542,13 @@ theorem ModularPolynomialData.phi_eq_phiThree' (data : ModularPolynomialData 3) 
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C', coeff_two_mul, coeff_three_mul, coeff_six_mul,
-            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
+            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
           norm_num [Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
       · rw [p3, e3, show ModularCurve.qExpand K3 3 (evalK (data.Φ.coeff 3)) = Φq data 3 from rfl, h3]
         interval_cases m <;>
         · simp only [Int.reduceMul, Int.reduceNeg, Int.reduceAdd, Int.reduceSub, Int.reduceToNat, Int.reduceLE,
             HahnSeries.coeff_neg, HahnSeries.coeff_add, HahnSeries.coeff_sub, coeff_C_mul', coeff_C', coeff_two_mul, coeff_three_mul, coeff_six_mul,
-            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_m3, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
+            cA_m12, cA_m9, cA_m6, cA_m3, cA_0, cP1_m12, cP1_m9, cP1_m6, cP1_m3, cP1_0, cP2_m12, cP2_m9, cP2_m6, cP2_m3, cP2_0, cP3_m12, cP3_m9, cP3_m6, cP3_m3, cP3_0, cAP1_m12, cAP1_m9, cAP1_m6, cAP1_m3, cAP1_0, cP1sq_m12, cP1sq_m9, cP1sq_m6, cP1sq_m3, cP1sq_0, cP1cu_m12, cP1cu_m9, cP1cu_m6, cP1cu_m3, cP1cu_0, cP1P2_m12, cP1P2_m9, cP1P2_m6, cP1P2_m3, cP1P2_0, cAP1sq_m12, cAP1sq_m9, cAP1sq_m6, cAP1sq_m3, cAP1sq_0, cAP2_m12, cAP2_m9, cAP2_m6, cAP2_0, cAP1cu_m12, cAP1cu_m9, cAP1cu_m6, cAP1cu_m3, cAP1cu_0, cAP1P2_m12, cAP1P2_m9, cAP1P2_m6, cAP1P2_m3, cAP1P2_0, cAP3_m12, cAP3_m9, cAP3_m6, cAP3_m3, cAP3_0, cQ_m12, cQ_m9, cQ_m6, cQ_m3, cQ_0, cQ2_m12, cQ2_m9, cQ2_m6, cQ2_m3, cQ2_0, cQ3_m12, cQ3_m9, cQ3_m6, cQ3_m3, cQ3_0, cQ4_m12, cQ4_m9, cQ4_m6, cQ4_m3, cQ4_0]
           norm_num [Int.reduceToNat, Int.reduceSub, Int.reduceNeg]
   ·
     rcases Nat.lt_or_ge k 5 with hk5 | hk5

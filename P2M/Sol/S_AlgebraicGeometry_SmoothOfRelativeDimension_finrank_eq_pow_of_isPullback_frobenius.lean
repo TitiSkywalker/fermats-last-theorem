@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_RingHom_Etale_isPushout_frobenius
-import Theorems.Thm_MvPolynomial_finite_and_flat_and_finrank_expand_eq_pow
-import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingHom_Etale_isPushout_frobenius
+public import Theorems.Thm_MvPolynomial_finite_and_flat_and_finrank_expand_eq_pow
+public import Theorems.Thm_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_finrank_eq_pow_of_isPullback_frobenius
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem main (k : Type u) [Field k] [PerfectField k] (p : ℕ) [Fact p.Prime] [C
     intro x
     haveI := hchar x
     have := hFrob (Γ(X, V x)) (hV x).fromSpec
-    simpa only [hΦdef] using this
+    simpa only using this
 
   have hmem : ∀ x : X, x ∈ Set.range (hV x).fromSpec := fun x => by
     rw [(hV x).range_fromSpec]; exact hxV x

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_quotientScalar_sq_sub_one_mem_maximalIdeal_of_residual_isStrictOrdinaryAt
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem forall_sub_smul_mem_span_iff {R V : Type} [CommRing R] [AddCommGroup V] 
       · simp [h0]
       · simp [h1]
     have := LinearMap.congr_fun key v
-    simpa using this
+    exact this
 
 theorem basis_repr_baseChange_apply {A B V : Type} [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup V] [Module A V] (b : Module.Basis (Fin 2) A V) (M : Module.End A V)

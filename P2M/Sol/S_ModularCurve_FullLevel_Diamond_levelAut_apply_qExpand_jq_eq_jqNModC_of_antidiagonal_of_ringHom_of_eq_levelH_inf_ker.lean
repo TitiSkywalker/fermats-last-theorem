@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_levelAut_apply_qExpand_jq_eq_jqNModC_of_antidiagonal_of_ringHom_of_eq_levelH_inf_ker
 
 open scoped MatrixGroups ModularForm
@@ -38,9 +41,9 @@ abbrev Dr : GL (Fin 2) ℝ := ModularForm.heckeDiagMatrix m
 
 theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr m * conjElemN m γ = (γ : GL (Fin 2) ℝ) * Dr m := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
+    simp [Matrix.mul_apply, mul_div_assoc', mul_div_cancel_left₀ _ (mne m), mul_comm]
 
 theorem conjElemN_eq (γ : SL(2, ℤ)) : conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by
   rw [mul_assoc, ← Dr_mul_conjElem, inv_mul_cancel_left]
@@ -68,7 +71,7 @@ theorem det_upMat (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : (upMat (m := m)
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -81,7 +84,7 @@ theorem upSL_coe (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, upSL, upMat, hc, h1] <;> ring
+    simp [Matrix.mul_apply, upSL, upMat, hc, h1] <;> ring
 
 section Two
 variable (q : ℕ) [NeZero q] (M' : ℕ) (H : Subgroup (ZMod (q ^ 2 * M'))ˣ)
@@ -125,8 +128,7 @@ theorem det_scalarGL_val (r : ℝ) (hr : r ≠ 0) : ((scalarGL r hr).det : ℝ) 
 theorem scalarGL_smul (r : ℝ) (hr : 0 < r) (τ : UpperHalfPlane) : scalarGL r hr.ne' • τ = τ := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos (by rw [det_scalarGL_val]; positivity)]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL_coe, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul,
+  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Complex.ofReal_zero, zero_mul,
     add_zero, zero_add]
   have : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   field_simp
@@ -137,7 +139,7 @@ theorem slash_scalarGL (k : ℤ) (r : ℝ) (hr : 0 < r) (f : UpperHalfPlane → 
   have hr0 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
   have hdet : 0 < ((scalarGL r hr.ne').det : ℝ) := by rw [det_scalarGL_val]; positivity
   have hden : UpperHalfPlane.denom (scalarGL r hr.ne') τ = r := by
-    simp [UpperHalfPlane.denom, scalarGL_coe]
+    simp [UpperHalfPlane.denom]
   have key : ((r : ℂ) ^ (2 : ℕ)) ^ (k - 1) * (r : ℂ) ^ (-k) = (r : ℂ) ^ (k - 2) := by
     rw [← zpow_natCast, ← _root_.zpow_mul, ← zpow_add₀ hr0]
     congr 1; push_cast; ring
@@ -192,9 +194,9 @@ theorem Dr_mul_conjElemN_eq₂ (d : ℕ) [NeZero d] (δ : SL(2, ℤ)) (c₁ : �
   have hq' : (q : ℝ) ≠ 0 := mne q
   have hd' : (d : ℝ) ≠ 0 := mne d
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe, sigma₂_coeGL]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, sigma₂_coeGL]
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two, h10]; try (field_simp; try ring))
+    (simp [Matrix.mul_apply, h10]; try (field_simp; try ring))
 
 theorem Dr_mul_conjElemN_eq₁ (d : ℕ) [NeZero d] (δ : SL(2, ℤ)) (a₁ c₁ : ℤ) (ha : δ 0 0 = q * a₁)
     (hc : δ 1 0 = d * c₁) :
@@ -207,9 +209,9 @@ theorem Dr_mul_conjElemN_eq₁ (d : ℕ) [NeZero d] (δ : SL(2, ℤ)) (a₁ c₁
   have hq' : (q : ℝ) ≠ 0 := mne q
   have hd' : (d : ℝ) ≠ 0 := mne d
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, conjElemN_coe, sigma₁_coeGL, scalarGL_coe]
+  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe, sigma₁_coeGL, scalarGL_coe]
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.mul_apply, Fin.sum_univ_two, h00, h10]; try (field_simp; try ring))
+    (simp [Matrix.mul_apply, h00, h10]; try (field_simp; try ring))
 
 end Two
 
@@ -329,7 +331,7 @@ abbrev ιB : LaurentSeries L →+* LaurentSeries ℂ := coeffMap ι₀
 theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
-    simpa using this))
+    exact this))
 
 theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x := by
   rw [coeffEmb, coeffMap_coeffMap]
@@ -342,7 +344,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 end Emb
 

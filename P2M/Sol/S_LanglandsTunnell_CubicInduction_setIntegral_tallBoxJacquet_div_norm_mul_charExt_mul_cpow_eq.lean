@@ -1,16 +1,16 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_setIntegral_tallBoxJacquet_div_norm_mul_charExt_mul_cpow_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -121,7 +121,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -769,7 +769,7 @@ private theorem integral_indicator_tallBox_torusIntegrand (a : (v.adicCompletion
     rw [Set.indicator_apply]
     simp only [tallBox, Set.mem_setOf_eq, torusIntegrand]
     by_cases hx : Valued.v x ≤ WithZero.exp c <;> by_cases hy : Valued.v y ≤ WithZero.exp c <;>
-      by_cases hz : Valued.v z ≤ WithZero.exp (2 * c') <;> simp [hx, hy, hz]
+      by_cases hz : Valued.v z ≤ WithZero.exp (2 * c') <;> simp [hy, hz]
   simp_rw [hpt]
   rw [integral_const_mul]
   congr 1
@@ -833,7 +833,7 @@ private theorem integral_quotient_step (a : (v.adicCompletion ℚ)ˣ) (c' : ℤ)
   beta_reduce
   by_cases hr : r = 0
   · subst hr
-    simp [torusPrefactor]
+    simp
   rw [div_div_cancel₀ ha]
   unfold torusPrefactor
   rw [div_div_cancel₀ ha, norm_div]
@@ -902,7 +902,7 @@ private theorem selfDualHaarAt_singleton_zero : selfDualHaarAt ℚ v {(0 : Kv)} 
     intro x
     have hpre : (fun y : Kv => y + -x) ⁻¹' {0} = {x} := by
       ext y
-      simp [← sub_eq_add_neg, sub_eq_zero]
+      simp [sub_eq_zero]
     rw [← hpre, measure_preimage_add_right]
 
   have hnat : ∀ n : ℕ, Valued.v ((n : Kv)) ≤ 1 := by
@@ -928,7 +928,7 @@ private theorem selfDualHaarAt_singleton_zero : selfDualHaarAt ℚ v {(0 : Kv)} 
 
 private theorem ae_ne_zero_selfDualHaarAt : ∀ᵐ x ∂(selfDualHaarAt ℚ v), x ≠ 0 := by
   rw [ae_iff]
-  simpa only [ne_eq, not_not, Set.setOf_eq_eq_singleton] using selfDualHaarAt_singleton_zero v
+  simpa only [not_not, Set.setOf_eq_eq_singleton] using selfDualHaarAt_singleton_zero v
 
 private theorem integral_eq_integral_norm_mul_mulMeasure' (f : Kv → ℂ) :
     ∫ x, f x ∂(selfDualHaarAt ℚ v) = ∫ x, (‖x‖ : ℂ) * f x ∂dmul := by
@@ -1077,7 +1077,7 @@ private theorem integral_integral_integral_swap_scale
       rw [Measure.prod_prod, prod_mulMeasure_axes v, zero_mul]
     filter_upwards [compl_mem_ae_iff.mpr hN] with q hq
     simpa only [Set.mem_compl_iff, Set.mem_union, Set.mem_prod, Set.mem_singleton_iff, Set.mem_univ, and_true,
-      true_and, not_or, ne_eq] using hq
+      true_and, not_or] using hq
 
   have hae : (fun q => Φ₂ (skewEquiv v q).2 (skewEquiv v q).1) =ᵐ[Measure.prod (Measure.prod dmul dmul) dmul] T := by
     filter_upwards [hq] with q hq

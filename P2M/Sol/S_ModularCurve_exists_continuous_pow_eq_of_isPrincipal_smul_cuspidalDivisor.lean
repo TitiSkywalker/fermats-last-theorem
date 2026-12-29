@@ -1,38 +1,31 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Theorems.Thm_ModularForm_logEta_specialLinearGroup_smul
-import Theorems.Thm_ModularForm_exp_logEta
-import Theorems.Thm_ModularForm_continuous_logEta
-import Theorems.Thm_ModularForm_logEta_add_intCast
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
-import Theorems.Thm_ModularCurve_smul_cuspidalDivisor_apply_eq_ord
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_E4_cube_div_discriminant_smul
-import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Theorems.Thm_ModularForm_logEta_specialLinearGroup_smul
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
+public import Theorems.Thm_ModularCurve_smul_cuspidalDivisor_apply_eq_ord
+public import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_continuous_pow_eq_of_isPrincipal_smul_cuspidalDivisor
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom
@@ -74,7 +67,7 @@ theorem logEta_smul (γ : SL(2, ℤ)) (hc : 0 < (γ 1 0 : ℤ)) (z : ℍ) :
 lemma norm_eta_q (n : ℕ) (z : ℂ) : ‖ModularForm.eta_q n z‖ = Real.exp (-(2 * π * (n + 1) * z.im)) := by
   rw [ModularForm.eta_q_eq_cexp, norm_exp]
   congr 1
-  simp [mul_re, mul_im]
+  simp [mul_re]
 
 lemma norm_eta_q_lt_one (n : ℕ) {z : ℂ} (hz : 0 < z.im) : ‖ModularForm.eta_q n z‖ < 1 := by
   rw [norm_eta_q, Real.exp_lt_one_iff]
@@ -106,7 +99,7 @@ lemma differentiableOn_logEta {δ : ℝ} (hδ : 0 < δ) : DifferentiableOn ℂ l
   refine differentiableOn_tsum_of_summable_norm (u := fun n : ℕ => C * r ^ (n + 1)) ?_ (fun n => ?_)
     hopen ?_
   · exact (summable_geometric_of_lt_one hr0.le hr1).mul_left C |>.comp_injective (add_left_injective 1)
-      |>.congr fun n => by simp [Function.comp, pow_succ]
+      |>.congr fun n => by simp [pow_succ]
   · have h1 : DifferentiableOn ℂ (fun z : ℂ => 1 - ModularForm.eta_q n z) {z : ℂ | δ < z.im} := by
       apply Differentiable.differentiableOn
       simp only [ModularForm.eta_q_eq_cexp]
@@ -215,7 +208,7 @@ lemma companion (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 ℓ) :
     rw [hc']; ring
   · apply UpperHalfPlane.ext
     rw [coe_D_smul, coe_specialLinearGroup_apply, coe_specialLinearGroup_apply, coe_D_smul]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, eq_intCast]
     have hden : ((γ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((γ 1 1 : ℤ) : ℂ) ≠ 0 := by
       simpa [ModularGroup.denom_apply] using UpperHalfPlane.denom_ne_zero (γ : GL (Fin 2) ℝ) τ
@@ -399,7 +392,7 @@ lemma congr {A' : LaurentSeries ℂ} {F' : ℍ → ℂ} (hA : RealL A F) (h1 : A
     RealL A' F' := fun τ => by rw [← h1, ← h2]; exact hA τ
 
 lemma pow (hA : RealL A F) : ∀ n : ℕ, RealL (A ^ n) (F ^ n)
-  | 0 => by simpa using one
+  | 0 => one
   | n + 1 => by simpa [pow_succ] using (pow hA n).mul hA
 
 lemma unique (hA : RealL A F) (hB : RealL A G) (τ : ℍ) : F τ = G τ := (hA τ).unique (hB τ)
@@ -411,7 +404,7 @@ lemma eq_zero (hA : RealL A fun _ => 0) : A = 0 :=
 lemma qParam_D_smul (ℓ : ℕ) [NeZero ℓ] (τ : ℍ) :
     𝕢 1 ((ModularForm.heckeDiagMatrix ℓ • τ : ℍ) : ℂ) = 𝕢 1 (τ : ℂ) ^ ℓ := by
   rw [coe_D_smul]
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, div_one]
   rw [← Complex.exp_nat_mul]; congr 1; ring
 
 lemma qExpand (ℓ : ℕ) [NeZero ℓ] (hA : RealL A F) :
@@ -664,9 +657,9 @@ theorem exists_realized_identity (m : ℕ)
     have := RealL.eq_zero hZ0
     exact hz0 ((map_eq_zero_iff _ (fun a b h => by
       ext k; have := congrArg (fun s => HahnSeries.coeff s k) h
-      exact sigmaC.injective (by simpa [ModularCurve.coeffMap_coeff] using this))).1 this)
+      exact sigmaC.injective (by simpa using this))).1 this)
   · have := RealL.unique hR1 hR2 τ
-    simpa [u, mul_assoc] using this
+    simpa [mul_assoc] using this
 
 theorem exists_continuous_pow_eq_of_isPrincipal_smul_cuspidalDivisor (m : ℕ) (hm : 0 < m)
     (hP : Divisor.IsPrincipal ((m : ℤ) • cuspidalDivisor ℓ)) :
@@ -701,8 +694,8 @@ theorem exists_continuous_pow_eq_of_isPrincipal_smul_cuspidalDivisor (m : ℕ) (
   obtain ⟨μ, hμ, hμz⟩ := exists_eqOn_zero_of_prod_eq_zero (Polynomial.nthRootsFinset N (1 : ℂ))
     (fun μ z => (Y (ofComplex z) - μ * (ν * H (ofComplex z) * Z (ofComplex z))))
     (fun μ _ => (hY.sub ((hHhol.mul hZ).const_mul ν |>.const_mul μ)).congr (fun z _ => by
-      simp [Function.comp, mul_assoc]))
-    (fun z hz => by simpa using hprod (ofComplex z))
+      simp [mul_assoc]))
+    (fun z hz => hprod (ofComplex z))
   have hYeq : ∀ τ : ℍ, Y τ = μ * (ν * H τ * Z τ) := fun τ => by
     have := hμz (τ : ℂ) τ.im_pos
     rw [ofComplex_apply] at this

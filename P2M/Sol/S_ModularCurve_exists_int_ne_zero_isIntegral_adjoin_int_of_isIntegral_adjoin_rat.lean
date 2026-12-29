@@ -1,12 +1,18 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.RingTheory.Polynomial.Subring
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.Data.Complex.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.RingTheory.Polynomial.Subring
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+public import Mathlib.Data.Complex.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat
 
 set_option autoImplicit false
@@ -71,7 +77,7 @@ theorem solution (t x : LaurentSeries ℚ) (hx : IsIntegral (Algebra.adjoin ℚ 
   have hrm : r.Monic := (monic_scaleRoots_iff _).mpr hqm
   have hr0 : r.eval ((Dall : LaurentSeries ℚ) * x) = 0 := by
     have := scaleRoots_eval₂_eq_zero (RingHom.id (LaurentSeries ℚ)) (r := x) (s := (Dall : LaurentSeries ℚ))
-      (by simpa [eval₂_id] using hq0)
+      (by simpa using hq0)
     simpa [eval₂_id] using this
   have hrcoef : ∀ i, r.coeff i ∈ Algebra.adjoin ℤ ({t} : Set (LaurentSeries ℚ)) := by
     intro i

@@ -1,5 +1,11 @@
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Ring.Defs
+module
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Ring.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

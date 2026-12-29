@@ -1,14 +1,20 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
-import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
-import Theorems.Thm_HopfAlgebra_antipode_finitePartIdempotent
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_comul_finitePartIdempotent_mul
+public import Theorems.Thm_HopfAlgebra_counit_finitePartIdempotent
+public import Theorems.Thm_HopfAlgebra_antipode_finitePartIdempotent
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_span_one_sub_of_finitePartIdempotent
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 

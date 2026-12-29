@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_basis_tateOort_two
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_basis_tateOort_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem HopfAlgebra.exists_basis_tateOort_two {R : Type u} [CommRing R] {H : Type v} [CommRing H] [HopfAlgebra R H]

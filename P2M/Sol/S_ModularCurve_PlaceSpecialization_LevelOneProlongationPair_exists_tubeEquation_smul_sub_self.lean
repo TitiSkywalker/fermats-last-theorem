@@ -1,24 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_NodeLocalized
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_hasValue_nodeCoord_of_centred
-import Theorems.Thm_ModularCurve_NodeLocalized_existsUnique_place_centred_hasValue_nodeCoord
-import Theorems.Thm_ModularCurve_NodeLocalized_ord_nodeCoord_sub_eq_one_of_centred
-import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ModularCurve_existsUnique_qExpand_sub_pow_eq_natCast_mul
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeAlphaBar_one
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeBetaBar_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_hasValue_nodeCoord_of_centred
+public import Theorems.Thm_ModularCurve_NodeLocalized_existsUnique_place_centred_hasValue_nodeCoord
+public import Theorems.Thm_ModularCurve_NodeLocalized_ord_nodeCoord_sub_eq_one_of_centred
+public import Theorems.Thm_ValuationSubring_exists_units_mul_eq_and_residue_eq_tameCharacter_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_coeffEmb
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeAlphaBar_one
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeBetaBar_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_tubeEquation_smul_sub_self
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁
@@ -245,7 +241,7 @@ theorem coe_YP (c d : A) (hcd : c * d = ((q : ℕ) : A)) :
   have hq0 : ((q : ℕ) : AlgebraicClosure ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero
   have hcd' : (c : AlgebraicClosure ℚ) * (d : AlgebraicClosure ℚ) = ((q : ℕ) : AlgebraicClosure ℚ) := by
     have := congrArg (fun z : A => (z : AlgebraicClosure ℚ)) hcd
-    simpa using this
+    exact this
   have hc0 : (c : AlgebraicClosure ℚ) ≠ 0 := by
     intro h; rw [h, zero_mul] at hcd'; exact hq0 hcd'.symm
   have hCc : HahnSeries.C (c : AlgebraicClosure ℚ) ≠ (0 : LaurentSeries (AlgebraicClosure ℚ)) :=
@@ -350,7 +346,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
   have hvF : (v : ↥(modularFunctionFieldBar (1 * q))) = ((Hx : ↥(modularFunctionFieldBar (1 * q))))⁻¹ := by
     apply eq_inv_of_mul_eq_one_right
     have := congrArg (fun z : R.R₁.integers => (z : ↥(modularFunctionFieldBar (1 * q)))) hxv
-    simpa using this
+    exact this
 
   have hwt : frickeInvolutionBar (1 * q) t = ((Hs * v : R.R₁.integers) : ↥(modularFunctionFieldBar (1 * q))) := by
     rw [ht, map_mul, map_inv₀, ModularCurve.TubeEqFricke.frickeInvolutionBar_G_sub,
@@ -417,7 +413,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
   have hvF : (v : ↥(modularFunctionFieldBar (1 * q))) = ((Y₂ : ↥(modularFunctionFieldBar (1 * q))))⁻¹ := by
     apply eq_inv_of_mul_eq_one_right
     have := congrArg (fun z : R.R₁.integers => (z : ↥(modularFunctionFieldBar (1 * q)))) hxv
-    simpa using this
+    exact this
   have hresv : R.R₁.residue v = 1 := by
     have := congrArg R.R₁.residue hxv
     rwa [map_mul, hres₂, one_mul, map_one] at this
@@ -425,7 +421,7 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
   have hq0 : ((q : ℕ) : AlgebraicClosure ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero
   have hxd' : ((x : A) : AlgebraicClosure ℚ) * ((dx : A) : AlgebraicClosure ℚ) = ((q : ℕ) : AlgebraicClosure ℚ) := by
     have := congrArg (fun z : A => (z : AlgebraicClosure ℚ)) hxd
-    simpa using this
+    exact this
   have hx0 : ((x : A) : AlgebraicClosure ℚ) ≠ 0 := by
     intro h0
     rw [h0, zero_mul] at hxd'

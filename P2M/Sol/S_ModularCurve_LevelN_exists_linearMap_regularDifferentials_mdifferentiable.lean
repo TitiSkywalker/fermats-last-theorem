@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_linearMap_regularDifferentials_mdifferentiable
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem coe_mem_𝕌 (τ : ℍ) : (τ : ℂ) ∈ 𝕌 := τ.im_pos
 def up (F : ℍ → ℂ) : ℂ → ℂ := F ∘ ofComplex
 
 theorem up_apply_coe (F : ℍ → ℂ) (τ : ℍ) : up F τ = F τ := by
-  simp [up, ofComplex_apply]
+  simp [up]
 
 theorem up_apply_of_mem (F : ℍ → ℂ) {z : ℂ} (hz : z ∈ 𝕌) : up F z = F ⟨z, hz⟩ := by
   simp [up, ofComplex_apply_of_im_pos hz]
@@ -214,7 +219,7 @@ theorem cross_mul_eq {a b a' b' : ring N} (hb : (b : ℍ → ℂ) ≠ 0) (hb' : 
   rw [div_eq_div_iff (algebraMap_ne_zero N K hb) (algebraMap_ne_zero N K hb'), ← map_mul,
     ← map_mul] at h
   have := algebraMap_injective N K h
-  simpa using congrArg Subtype.val this
+  exact congrArg Subtype.val this
 
 theorem real_eventuallyEq {k : K} {a b : ring N} (hb : (b : ℍ → ℂ) ≠ 0)
     (h : algebraMap (ring N) K a / algebraMap (ring N) K b = k) :
@@ -237,7 +242,7 @@ theorem real_const (c : ℂ) : real N K (algebraMap ℂ K c) =ᶠ[𝓕] fun _ =>
   rw [IsScalarTower.algebraMap_apply ℂ (ring N) K]
   filter_upwards [real_algebraMap N K (algebraMap ℂ (ring N) c)] with z hz
   rw [hz]
-  simp [up, Algebra.algebraMap_eq_smul_one]
+  simp [up]
 
 theorem real_mul (k l : K) : real N K (k * l) =ᶠ[𝓕] fun z => real N K k z * real N K l z := by
   have hb := mul_ne_zero_of_mem N (den N K k).2 (den N K l).2 (den_ne_zero N K k)
@@ -448,7 +453,7 @@ def jSub : ring N := jGen N - algebraMap ℂ (ring N) (jAnalytic τ₀)
 
 theorem coe_jSub : ((jSub N τ₀ : ring N) : ℍ → ℂ) = fun τ => jAnalytic τ - jAnalytic τ₀ := by
   funext τ
-  simp [jSub, jGen, Algebra.algebraMap_eq_smul_one]
+  simp [jSub, jGen]
 
 theorem jSub_ne_zero : ((jSub N τ₀ : ring N) : ℍ → ℂ) ≠ 0 := by
   intro h'
@@ -760,7 +765,7 @@ theorem Ψ_injective : Function.Injective (Ψ N K) := by
     simp [hH, zero_pow (Nat.one_le_iff_ne_zero.mp hm1)]
   have hordH : analyticOrderAt H x₀ = m := by
     rw [hHa.analyticOrderAt_eq_natCast]
-    exact ⟨g, hg, hg0, Filter.Eventually.of_forall fun z => by simp [hH, smul_eq_mul]⟩
+    exact ⟨g, hg, hg0, Filter.Eventually.of_forall fun z => by simp [hH]⟩
   have h := hHa.analyticOrderAt_deriv_add_one
   simp only [hH0, sub_zero] at h
   rw [htop, hordH] at h

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_eisenstein4_cube_sub_mk_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_isWeightedHomogeneous_aeval_eq_map_qExpansion_levelOne
 
 open scoped MatrixGroups
@@ -24,7 +28,7 @@ local notation "e4" => ModularCurve.eisenstein4
 local notation "ι" => Int.castRingHom ℂ
 
 lemma constantCoeff_e6 : PowerSeries.constantCoeff e6 = 1 := by
-  simp [e6, ← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk]
+  simp [e6, PowerSeries.coeff_mk]
 
 lemma map_int_injective : Function.Injective (PowerSeries.map ι) :=
   PowerSeries.map_injective _ (RingHom.injective_int _)
@@ -142,7 +146,7 @@ lemma ev_X1 : ev ℓ (MvPolynomial.X 1) = PowerSeries.map ρ e6 := by
   simp [ev]
 
 lemma ev_C (r : ZMod ℓ) : ev ℓ (MvPolynomial.C r) = PowerSeries.C r := by
-  simp [ev]
+  simp
 
 lemma ev_monomial (t : ℤ) (a b : ℕ) :
     ev ℓ (MvPolynomial.C (ρ t) * (MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ b)) =
@@ -235,7 +239,7 @@ lemma claim_step (hℓ : ℓ.Prime) (h5 : 5 ≤ ℓ) {k : ℕ} (hk4 : 4 ≤ k) {
       hT₁def, map_sub, map_mul, PowerSeries.map_C, PowerSeries.smul_eq_C_mul]
     simp
   have hT₁0 : PowerSeries.constantCoeff T₁ = 0 := by
-    simp [hT₁def, ht₀, ModularCurve.constantCoeff_eisenstein4, constantCoeff_e6]
+    simp [hT₁def, ht₀, constantCoeff_e6]
   have hcusp : PowerSeries.coeff 0 (qExpansion 1 ⇑f₁) = 0 := by
     rw [← hT₁, PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff_apply, hT₁0, map_zero]
 

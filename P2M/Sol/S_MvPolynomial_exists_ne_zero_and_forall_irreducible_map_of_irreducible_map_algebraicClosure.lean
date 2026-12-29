@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_exists_ne_zero_and_forall_irreducible_map_of_irreducible_map_algebraicClosure
 
 set_option autoImplicit false
@@ -160,7 +166,7 @@ lemma exists_hom_of_factor {E : Type w} [CommRing E] (φ : R →+* E) (F : MvPol
     rw [SetLike.mem_coe, RingHom.mem_ker, ← coeff_map, map_genRel, hG, hH, eval₂Hom_comp_C, hgh,
       sub_self, coeff_zero]
   · intro p hp
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hp
+    simp only [Set.mem_insert_iff] at hp
     rw [SetLike.mem_coe, RingHom.mem_ker]
     rcases hp with rfl | rfl
     · rw [map_sub, map_mul, map_one]

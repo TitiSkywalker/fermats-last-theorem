@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_Matrix_exists_det_eq_one_unipotent_forall_mul_mem_of_ne_bot_of_ne_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_Matrix_exists_det_eq_one_unipotent_forall_mul_mem_of_ne_bot_of_ne_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_nrd_eq_forall_mul_mem_of_levelModule
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -41,7 +46,7 @@ def nsub (n : ℕ) (X : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a
 
 theorem mem_nsub {n : ℕ} {X : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b]} :
     x ∈ nsub n X ↔ ∃ y ∈ X, (n : ℤ) • y = x := by
-  simp [nsub, Submodule.mem_map]
+  simp [nsub]
 
 theorem nsub_mono {n : ℕ} {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) : nsub n X ≤ nsub n Y :=
   Submodule.map_mono h
@@ -61,7 +66,7 @@ theorem relIndex_nsub_nsub {n : ℕ} (hn : n ≠ 0) (X Y : Submodule ℤ ℍ[ℚ
   simp only [nsub, Submodule.map_toAddSubgroup]
   refine AddSubgroup.relIndex_map_map_of_injective _ _ ?_
   intro x y hxy
-  have : (n : ℤ) • x = (n : ℤ) • y := by simpa using hxy
+  have : (n : ℤ) • x = (n : ℤ) • y := hxy
   exact zsmul_right_cancel (Int.natCast_ne_zero.mpr hn) this
 
 theorem not_dvd_of_squarefree {N p m : ℕ} (hN : Squarefree N) (hp : p.Prime) (h : N = p * m) : ¬ p ∣ m := by
@@ -293,7 +298,7 @@ theorem local_step {N q q' : ℕ} [NeZero N] [Fact q.Prime] [Fact q'.Prime]
     have hch : g * g = (t : ZMod p) • g - (n : ZMod p) • 1 := by
       have e1 : φ ⟨(c : ℍ[ℚ, a, b]) * c, hmem⟩ = g * g := by rw [hφmul c c hmem, hc]
       have e2 : (⟨(c : ℍ[ℚ, a, b]) * c, hmem⟩ : ↥Λ) = t • c - n • ⟨1, hΛo.one_mem⟩ :=
-        Subtype.ext (by simpa using hsq)
+        Subtype.ext (hsq)
       rw [← e1, e2, map_sub, map_zsmul, map_zsmul, hc, hφ1, ← Int.cast_smul_eq_zsmul (ZMod p) t,
         ← Int.cast_smul_eq_zsmul (ZMod p) n]
     have hn1 := cast_eq_one_of_unipotent hg2 hg1 hch

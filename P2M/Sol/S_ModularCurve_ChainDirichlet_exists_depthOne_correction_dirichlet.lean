@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ChainDirichlet_exists_depthOne_correction_dirichlet
 set_option autoImplicit false
 
@@ -41,7 +47,7 @@ theorem chainRec_corr (r : ℕ → ℤ) (ν : ℤ) (d : ℕ) :
   | more d ih0 ih1 =>
     rw [chainRec_succ_succ, chainRec_succ_succ, ih0, ih1]
     rcases Nat.eq_zero_or_pos d with rfl | hdp
-    · simp [chainRec_zero, chainRec_one, corr]; ring
+    · simp [chainRec_zero, corr]; ring
     · have hc : corr r ν (d + 1) = r (d + 1) := by
         unfold corr; rw [if_neg (by omega)]
       rw [hc]

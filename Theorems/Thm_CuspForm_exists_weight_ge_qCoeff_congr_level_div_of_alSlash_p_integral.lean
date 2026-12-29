@@ -1,7 +1,13 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_weight_ge_qCoeff_congr_level_div_of_alSlash_p_integral
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_weight_ge_qCoeff_congr_level_div_of_alSlash_p_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply
 set_option autoImplicit false
 open ModularFormClass

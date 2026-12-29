@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_heckePS_heckePS_comm
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem heckePS_comm (k : ℤ) {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' : ℓ'
   by_cases hn' : ℓ' ∣ n <;> by_cases hn : ℓ ∣ n
   ·
     obtain ⟨a, rfl⟩ := hn
-    have hn'' : ℓ' ∣ a := (hcop.symm.dvd_mul_left).1 (by simpa [mul_comm] using hn')
+    have hn'' : ℓ' ∣ a := (hcop.symm.dvd_mul_left).1 (by simpa using hn')
     obtain ⟨b, rfl⟩ := hn''
     have d1 : ℓ * (ℓ' * b) * ℓ / ℓ' = ℓ * b * ℓ := by
       rw [show ℓ * (ℓ' * b) * ℓ = (ℓ * b * ℓ) * ℓ' by ring, Nat.mul_div_cancel _ (Nat.pos_of_ne_zero hℓ')]

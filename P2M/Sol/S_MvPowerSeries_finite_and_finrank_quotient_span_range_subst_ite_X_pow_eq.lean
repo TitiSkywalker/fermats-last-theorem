@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_ite_X_pow_eq
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -73,7 +78,7 @@ theorem boxCoeff_surjective : Function.Surjective (boxCoeff (k := k) (T := T) (q
   congr 1
   funext jj
   ext
-  simp [toExp_apply, jj.2]
+  simp [jj.2]
 
 def bad (m : Fin d →₀ ℕ) (j : Fin d) : Prop := w T q j ≤ m j
 

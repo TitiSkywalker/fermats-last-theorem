@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_of_etale_adicCompletion_tensorProduct
-import Theorems.Thm_IsLocalRing_etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_of_etale_adicCompletion_tensorProduct
+public import Theorems.Thm_IsLocalRing_etale_adicCompletion_tensorProduct_of_finite_of_finrank_eq_finrank_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_etale_of_finite_of_finrank_eq_finrank_residueField
 
 set_option autoImplicit false

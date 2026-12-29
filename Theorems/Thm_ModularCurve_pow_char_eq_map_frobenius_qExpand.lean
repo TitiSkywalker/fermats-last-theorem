@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
-import P2M.Sol.S_ModularCurve_pow_char_eq_map_frobenius_qExpand
+module
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_pow_char_eq_map_frobenius_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 theorem ModularCurve.pow_char_eq_map_frobenius_qExpand {R : Type*} [CommRing R] (p : ℕ) [Fact p.Prime] [CharP R p]

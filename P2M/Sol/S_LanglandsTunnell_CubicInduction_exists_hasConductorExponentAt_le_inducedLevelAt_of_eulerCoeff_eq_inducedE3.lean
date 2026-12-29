@@ -1,13 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finite_setOf_isBadPlace_of_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isAdmissibleTwist_eulerCoeff_eq_inducedE3_of_finrank_eq_three
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_LanglandsTunnell_Converse_hasConductorExponentAt_localChar_zero_of_isUnramifiedCharAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineBeta
+public import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finite_setOf_isBadPlace_of_continuous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isAdmissibleTwist_eulerCoeff_eq_inducedE3_of_finrank_eq_three
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Theorems.Thm_LanglandsTunnell_Converse_hasConductorExponentAt_localChar_zero_of_isUnramifiedCharAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_hasConductorExponentAt_le_inducedLevelAt_of_eulerCoeff_eq_inducedE3
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal
 attribute [-instance] LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar
@@ -163,7 +167,7 @@ private theorem exists_higherUnitsAt_subset_of_mem_nhds_one
   rw [Units.embedProduct_apply, inv_one, Units.val_one, mem_nhds_prod_iff] at ht
   obtain ⟨A, hA, B, hB, hAB⟩ := ht
   have hB' : (fun y : v.adicCompletion K => MulOpposite.op y) ⁻¹' B ∈ nhds (1 : v.adicCompletion K) :=
-    MulOpposite.continuous_op.continuousAt.preimage_mem_nhds (by simpa using hB)
+    MulOpposite.continuous_op.continuousAt.preimage_mem_nhds (hB)
   obtain ⟨n₁, hn₁⟩ := exists_nat_setOf_valued_sub_le_subset_of_mem_nhds K v hA
   obtain ⟨n₂, hn₂⟩ := exists_nat_setOf_valued_sub_le_subset_of_mem_nhds K v hB'
   refine ⟨max n₁ n₂ + 1, fun u hu => hts ?_⟩
@@ -391,7 +395,7 @@ private theorem exists_admitsModulus_of_continuous (K : Type) [Field K] [NumberF
   obtain ⟨A, hA, B, hB, hAB⟩ := ht
   have hB' : (fun y : NumberField.AdeleRing (NumberField.RingOfIntegers K) K => MulOpposite.op y) ⁻¹' B ∈
       nhds (1 : NumberField.AdeleRing (NumberField.RingOfIntegers K) K) :=
-    MulOpposite.continuous_op.continuousAt.preimage_mem_nhds (by simpa using hB)
+    MulOpposite.continuous_op.continuousAt.preimage_mem_nhds (hB)
 
   have key : ∀ W : Set (NumberField.AdeleRing (NumberField.RingOfIntegers K) K),
       W ∈ nhds (1 : NumberField.AdeleRing (NumberField.RingOfIntegers K) K) →
@@ -589,7 +593,7 @@ open IsDedekindDomain.HeightOneSpectrum NumberField.AdelicLevel Polynomial in
 private theorem coeff_inducedFactor {R : Type*} [CommRing R] (a : R) {d : ℕ} (hd : 1 ≤ d) :
     (C 1 - C a * X ^ d).coeff d = -a := by
   have hd' : d ≠ 0 := by omega
-  simp [coeff_one, coeff_C_mul, coeff_X_pow, hd']
+  simp [coeff_one, coeff_X_pow, hd']
 
 variable (K : Type) [Field K] [NumberField K]
 
@@ -728,7 +732,7 @@ private theorem finiteConorm_localUnit (v : HeightOneSpectrum (𝓞 ℚ)) (t : (
   by_cases hu : u.under (𝓞 ℚ) = v
   · subst hu
     rw [localUnit_apply_self, Finset.prod_eq_single ⟨u, rfl⟩]
-    · simp only [Subtype.coe_mk, localUnit_apply_self, Units.coe_map, MonoidHom.coe_coe]
+    · simp only [Subtype.coe_mk, localUnit_apply_self, MonoidHom.coe_coe]
       rfl
     · intro w _ hw
       rw [localUnit_apply_of_ne]

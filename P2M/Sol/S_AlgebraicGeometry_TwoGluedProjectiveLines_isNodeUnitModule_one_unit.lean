@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedProjectiveLinesNodeUnitModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_isNodeUnitModule_one_unit
 
 set_option autoImplicit false
@@ -482,7 +488,7 @@ theorem range_nodePt (i : Fin s) :
     Set.range (nodePt M₁ i₁ a i).base =
       {i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint κ (a i : κ))).1} := by
   ext y
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_singleton_iff]
   constructor
   · rintro ⟨t, rfl⟩
     obtain rfl : t = IsLocalRing.closedPoint κ := Subsingleton.elim _ _
@@ -548,7 +554,7 @@ theorem ker_sup_ker_eq_iInf
       rintro _ ⟨z, rfl⟩
       have hz : i₁.base ((pullback.fst i₁ i₂).base z) = i₂.base ((pullback.snd i₁ i₂).base z) := by
         have := congrArg (fun f : pullback i₁ i₂ ⟶ X => f.base z) (pullback.condition (f := i₁) (g := i₂))
-        simpa using this
+        exact this
       obtain ⟨i, hp, -⟩ := hinter _ _ hz
       have : g.base z ∈ (Closeds.closure (Set.range (nodePt M₁ i₁ a i).base) : Set X) := by
         apply subset_closure
@@ -769,7 +775,7 @@ theorem local_affine [IsReduced X]
   refine ⟨hinj, ?_⟩
   refine hrange.trans ?_
   ext ⟨f, g⟩
-  simp only [Set.mem_setOf_eq, nodeCondition_one_iff]
+  simp only [nodeCondition_one_iff]
   rfl
 
 end OverT

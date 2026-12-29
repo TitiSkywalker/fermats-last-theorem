@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import Theorems.Thm_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_X_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_eq_of_pow_of_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_span_range_eq
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+public import Theorems.Thm_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_X_pow
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_eq_of_pow_of_pow
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_span_range_eq
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_eq_and_add_eq_add_of_hasKernelOfDegree_of_comp_act_pow_eq_comp
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -32,7 +37,7 @@ theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {M :
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx M
     rw [hM] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f M, fun m => by
     by_cases hm : m ≤ M
     · exact hf hm
@@ -135,7 +140,7 @@ theorem constantCoeff_act (Y : FormalODModule r D) (a : Zp2 r) (i : Fin 2) :
 theorem hkd_act_pow [IsNoetherianRing D] (Y : FormalODModule r D)
     (hY : FormalODModule.HasKernelOfDegree (Y.act (r : Zp2 r)) (r ^ 4)) :
     ∀ e : ℕ, FormalODModule.HasKernelOfDegree (Y.act ((r : Zp2 r) ^ (e + 1))) (r ^ (4 * (e + 1)))
-  | 0 => by simpa only [zero_add, pow_one, mul_one] using hY
+  | 0 => by simpa only [zero_add, pow_one] using hY
   | e + 1 => by
     have ih := hkd_act_pow Y hY e
     rw [pow_succ, Y.act_mul]
@@ -274,7 +279,6 @@ theorem solution
     (hρ'A : ρ' = A'.comp (fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) D) ^ (r ^ j')))
     (e₁ e₂ : ℕ)
     (hanchor : (Y'.act ((r : Zp2 r) ^ (e₁ + 1))).comp A' = u.comp ((Y.act ((r : Zp2 r) ^ (e₂ + 1))).comp A)) :
-    j' = j ∧ n' + e₁ = n + e₂ := by
-  exact XD.bookkeeping Y Y' hY hY' ρ ρ' hρ0 hρ'0 n n' hρ hρ' u v hu0 hv0 hvu A A' hA0 hA'0 j j' hj hj' hρA hρ'A e₁ e₂ hanchor
+    j' = j ∧ n' + e₁ = n + e₂ := XD.bookkeeping Y Y' hY hY' ρ ρ' hρ0 hρ'0 n n' hρ hρ' u v hu0 hv0 hvu A A' hA0 hA'0 j j' hj hj' hρA hρ'A e₁ e₂ hanchor
 
 end

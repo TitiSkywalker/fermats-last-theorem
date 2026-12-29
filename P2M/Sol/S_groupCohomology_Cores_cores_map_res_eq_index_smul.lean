@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Corestriction2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Corestriction2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_Cores_cores_map_res_eq_index_smul
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem index_smul_sub_cor₂_res {f : G × G → A} (hf : f ∈ cocycles₂ A) 
     rw [← Module.End.mul_apply, ← map_mul, hx, mul_inv_cancel, map_one, Module.End.one_apply]
   rw [show x * (g₁ * g₂) = x * g₁ * g₂ from (mul_assoc _ _ _).symm, hab, inv_mul_cancel_left, hq'', ← Module.End.mul_apply, hgσ,
     Module.End.mul_apply, ← hxσ]
-  simp only [Subgroup.coe_mul, ← hA₁, ← hB₂, ← map_add, ← map_sub]
+  simp only [Subgroup.coe_mul, ← hA₁, ← map_add, ← map_sub]
   congr 1
 
   have C1 := hf x g₁ g₂

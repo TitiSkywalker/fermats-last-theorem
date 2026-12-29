@@ -1,9 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isSectionFnOn_adeleRing_of_isRegularSemisimple
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -29,13 +32,13 @@ private def _root_.P2mAdelicSectionA.comp (t d : A) : Matrix (Fin 2) (Fin 2) A :
 p2m_export "P2mAdelicSectionA" "comp"
 theorem det_cyc (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     (cyc M a b).det = M 1 0 * a ^ 2 + (M 1 1 - M 0 0) * a * b - M 0 1 * b ^ 2 := by
-  simp [cyc, Matrix.det_fin_two]; ring
+  simp [cyc]; ring
 
 theorem mul_cyc (M : Matrix (Fin 2) (Fin 2) A) (a b : A) :
     M * cyc M a b = cyc M a b * comp M.trace M.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cyc, comp, Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+    simp [cyc, comp, Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
 
 theorem discr_eq (M : Matrix (Fin 2) (Fin 2) A) :
     M.trace ^ 2 - 4 * M.det = (M 0 0 - M 1 1) ^ 2 + 4 * M 0 1 * M 1 0 := by
@@ -118,7 +121,7 @@ theorem selectable_pi : Selectable (Π i, F i) := by
   · rw [Pi.isUnit_iff]
     intro i
     have hi := congr_fun h i
-    simp only [Pi.add_apply, Pi.mul_apply, Pi.one_apply] at hi
+    simp only [Pi.add_apply, Pi.mul_apply] at hi
     rw [isUnit_iff_ne_zero]
     simp only [Pi.add_apply, Pi.mul_apply]
     by_cases ha : a i = 0
@@ -138,13 +141,13 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 theorem selectable_prod (hA : Selectable A) (hB : Selectable B) : Selectable (A × B) := by
   intro a b c r s t h
   obtain ⟨e₁, e₂, e₃, h11, h22, h33, h12, h13, h23, hu⟩ :=
-    hA a.1 b.1 c.1 r.1 s.1 t.1 (by simpa using congrArg Prod.fst h)
+    hA a.1 b.1 c.1 r.1 s.1 t.1 (congrArg Prod.fst h)
   obtain ⟨f₁, f₂, f₃, g11, g22, g33, g12, g13, g23, gu⟩ :=
-    hB a.2 b.2 c.2 r.2 s.2 t.2 (by simpa using congrArg Prod.snd h)
+    hB a.2 b.2 c.2 r.2 s.2 t.2 (congrArg Prod.snd h)
   refine ⟨(e₁, f₁), (e₂, f₂), (e₃, f₃), ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     try (ext <;> simp [*])
   rw [Prod.isUnit_iff]
-  exact ⟨by simpa using hu, by simpa using gu⟩
+  exact ⟨hu, gu⟩
 
 end Prod
 
@@ -189,7 +192,7 @@ theorem ind_mul_ind_eq_zero {p q : HeightOneSpectrum R → Prop} (h : ∀ v, p v
   ext v
   rw [fa_mul_apply, ind_apply, ind_apply, fa_zero_apply]
   by_cases hp : p v
-  · simp [hp, h v hp]
+  · simp [h v hp]
   · simp [hp]
 
 theorem valued_mul_le_right {v : HeightOneSpectrum R} {r a : v.adicCompletion K}
@@ -415,7 +418,7 @@ theorem exists_isCompact_subset_centralizer_mul [TopologicalSpace A] [IsTopologi
     exact hz
   obtain ⟨x, hxt, n, hn, hnz⟩ : ∃ x ∈ t, ∃ n ∈ interior (N x), n • y₀ = z⁻¹ • y₀ := by
     have := ht hzK
-    simp only [mem_iUnion, mem_image, exists_prop] at this
+    simp only [mem_iUnion, exists_prop] at this
     obtain ⟨x, hxt, n, hn, hnz⟩ := this
     exact ⟨x, hxt, n, hn, hnz⟩
   have hval : n * γ * n⁻¹ = z⁻¹ * γ * z⁻¹⁻¹ := by
@@ -463,9 +466,9 @@ theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.I
     rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
     linear_combination hu
   have hsX : (s : Matrix (Fin 2) (Fin 2) A) * g = g * s := by
-    simpa [hg] using congrArg Units.val hs
+    simpa using congrArg Units.val hs
   have htX : (t : Matrix (Fin 2) (Fin 2) A) * g = g * t := by
-    simpa [hg] using congrArg Units.val ht
+    simpa using congrArg Units.val ht
   obtain ⟨a1, a2, a3⟩ := entries_of_commute g s hsX u hu'
   obtain ⟨b1, b2, b3⟩ := entries_of_commute g t htX u hu'
   set X : Matrix (Fin 2) (Fin 2) A := (s : Matrix (Fin 2) (Fin 2) A)

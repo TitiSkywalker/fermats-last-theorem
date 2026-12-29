@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_existsUnique_apply_eq_of_completeOrthogonalIdempotents_of_corner_denominators
 
 namespace P2mCornerHom
@@ -65,7 +71,7 @@ theorem isLocalization_B (a : ι) : IsLocalization.Away ((d a : ℤ)) (B χ a) :
     refine ⟨1, ?_⟩
     have : ((x : ℚ)) = x' := by
       have := congrArg (fun z : B χ a => (z : ℚ)) hxx'
-      simpa using this
+      exact this
     simp only [OneMemClass.coe_one, one_mul]
     exact_mod_cast this
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_existsUnique_tmul_one_eq_of_map_frobenius_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_eq_of_specMap_includeLeft_comp_eq_of_isNilpotent
 
 set_option autoImplicit false
@@ -73,7 +78,7 @@ theorem comap_includeLeft_surjective (B : Type) [CommRing B] [Algebra 𝒪 B] [A
   have hnat : ψ.toRingHom.comp (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) =
       (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr).comp (algebraMap B K) := by
     ext b
-    simp [ψ, Algebra.TensorProduct.includeLeftRingHom_apply]
+    simp [ψ]
   rw [Ideal.comap_comap, hnat, ← Ideal.comap_comap]
   have hbot : M.comap (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr) = ⊥ := by
     rcases Ideal.eq_bot_or_top (M.comap (Algebra.TensorProduct.includeLeftRingHom : K →+* K ⊗[↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr))] Onr)) with h | h
@@ -178,7 +183,7 @@ theorem solution
       (Algebra.TensorProduct.map (IsScalarTower.toAlgHom ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) B Bb) (AlgHom.id ↥(AlgHom.equalizer ((Fr ^ (m : ℤ) : Onr ≃ₐ[𝒪] Onr) : Onr →ₐ[𝒪] Onr) (AlgHom.id 𝒪 Onr)) Onr)).toRingHom
     have hsq : ιb.comp jb = mapj.comp ι := by
       ext x
-      simp [ιb, jb, mapj, ι, Algebra.TensorProduct.includeLeftRingHom_apply]
+      simp [ιb, jb, mapj, ι]
 
     have hkey : Spec.map (CommRingCat.ofHom ιb) ≫ k₁ = Spec.map (CommRingCat.ofHom ιb) ≫ k₂ := by
       rw [← cancel_mono (Scheme.Opens.ι W), Category.assoc, Category.assoc, hk₁, hk₂, ← Category.assoc, ← Category.assoc,

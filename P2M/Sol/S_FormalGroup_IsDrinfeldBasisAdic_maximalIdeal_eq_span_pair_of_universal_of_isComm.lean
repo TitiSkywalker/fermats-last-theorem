@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_natCast_mem_pow
-import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_map_of_isBaseChange
-import Theorems.Thm_FormalGroup_exists_isBaseChange
-import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_exists_lawIso_trivial_of_sq_maximalIdeal_eq_bot_of_isComm
-import Theorems.Thm_FormalGroup_IsBaseChange_isComm
-import Theorems.Thm_FormalGroup_LawHom_appAdic_zero
-import Theorems.Thm_FormalGroup_exists_lawIso_refl_appAdic_eq_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
+public import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_natCast_mem_pow
+public import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_map_of_isBaseChange
+public import Theorems.Thm_FormalGroup_exists_isBaseChange
+public import Theorems.Thm_FormalGroup_IsDrinfeldBasisAdic_exists_lawIso_trivial_of_sq_maximalIdeal_eq_bot_of_isComm
+public import Theorems.Thm_FormalGroup_IsBaseChange_isComm
+public import Theorems.Thm_FormalGroup_LawHom_appAdic_zero
+public import Theorems.Thm_FormalGroup_exists_lawIso_refl_appAdic_eq_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsDrinfeldBasisAdic_maximalIdeal_eq_span_pair_of_universal_of_isComm
 attribute [-instance] MvFormalGroup.instIsCommOfFormalGroup MvFormalGroup.instIsCommAddMv MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid
 attribute [-simp] MvFormalGroup.e3_one MvFormalGroup.e3_zero MvFormalGroup.e3_two MvFormalGroup.e2_one MvFormalGroup.e2_zero FormalGroup.LawHom.ofMvHom_series MvFormalGroup.e1_apply FormalGroup.LawHom.toMvHom_toPowerSeries MvFormalGroup.mk.injEq MvFormalGroup.nthSeries_zero MvFormalGroup.Hom.mk.sizeOf_spec MvFormalGroup.Hom.mk.injEq MvFormalGroup.mk.sizeOf_spec MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast
@@ -81,13 +86,13 @@ theorem solution
     rw [Ideal.span_le]; rintro z hz
     rcases hz with rfl | rfl
     · exact hx₀
-    · simpa using hx₁
+    · exact hx₁
 
   suffices hsuff : maximalIdeal R ≤ J ⊔ (maximalIdeal R) ^ 2 by
     refine le_antisymm ?_ hJle
     have hfg : (maximalIdeal R).FG := IsNoetherian.noetherian _
     refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg (IsLocalRing.maximalIdeal_le_jacobson ⊥) ?_
-    simpa [pow_two, Ideal.smul_eq_mul] using hsuff
+    simpa [pow_two] using hsuff
 
   set J' : Ideal R := J ⊔ (maximalIdeal R) ^ 2 with hJ'def
   have hJ'le : J' ≤ maximalIdeal R := sup_le hJle (Ideal.pow_le_self two_ne_zero)
@@ -127,7 +132,7 @@ theorem solution
     intro w hw
     rw [hker₀, hW₀] at hw
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hw
-    simp only [RingHom.comp_apply, map_mul, map_natCast]
+    simp only [map_mul, map_natCast]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (J'.mul_mem_left _ hqmem)
   let e₀ : (W₀ ⧸ RingHom.ker res₀) ≃+* k := RingHom.quotientKerEquivOfSurjective hres₀
   let s : k →+* T := (Ideal.Quotient.lift (RingHom.ker res₀) (π.comp (algebraMap W₀ R)) hker₀le).comp e₀.symm.toRingHom
@@ -135,8 +140,8 @@ theorem solution
     intro w
     have he : e₀.symm (res₀ w) = Ideal.Quotient.mk _ w := by
       apply e₀.symm_apply_eq.mpr
-      simp [e₀, RingHom.quotientKerEquivOfSurjective, RingHom.kerLift_mk]
-    simp only [s, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, he, Ideal.Quotient.lift_mk,
+      simp [e₀, RingHom.kerLift_mk]
+    simp only [s, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, he, Ideal.Quotient.lift_mk,
       RingHom.comp_apply]
   have hresT_s : ∀ a : k, resT (s a) = a := by
     intro a; obtain ⟨w, rfl⟩ := hres₀ a; rw [hs, hresT_mk, hresR₀]

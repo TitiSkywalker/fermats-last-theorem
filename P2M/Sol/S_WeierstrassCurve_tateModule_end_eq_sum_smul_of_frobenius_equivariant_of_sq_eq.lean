@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_trace_frobenius_tateModule_eq_card_add_one_sub
-import Theorems.Thm_WeierstrassCurve_det_frobenius_tateModule_eq_card
-import Theorems.Thm_WeierstrassCurve_exists_anticommuting_pair_mem_rationalHomSet_of_frobenius_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_trace_frobenius_tateModule_eq_card_add_one_sub
+public import Theorems.Thm_WeierstrassCurve_exists_anticommuting_pair_mem_rationalHomSet_of_frobenius_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_tateModule_end_eq_sum_smul_of_frobenius_equivariant_of_sq_eq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
@@ -224,7 +227,7 @@ theorem apply_eq_zero_of_mapT_eq_zero
     TateModule.proj_surjective hc n P ((Submodule.mem_torsionBy_iff _ _).mpr hP)
   have h := congrArg (fun Ψ : TateModule p M →ₗ[ℤ_[p]] TateModule p M' =>
     ((Ψ x : TateModule p M') : ℕ → M') n) hβ
-  simp only [mapT_apply, LinearMap.zero_apply, TateModule.coe_zero, Pi.zero_apply] at h
+  simp only [mapT_apply, TateModule.coe_zero, Pi.zero_apply] at h
   rw [TateModule.proj_apply] at hx
   rw [← hx]
   exact h
@@ -343,7 +346,7 @@ theorem finite_setOf_equation (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -357,11 +360,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in
@@ -423,7 +426,7 @@ theorem finite_preimage {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A �
     intro b hb
     refine ⟨b - a, ?_, by simp⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff] at hb
-    simp [map_sub, hb]
+    simp [hb]
   · refine Set.finite_empty.subset ?_
     intro b hb
     exact ht ⟨b, hb⟩
@@ -466,7 +469,7 @@ theorem neg_mem_rationalHomSet {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rat
         ((Affine.nonsingular_neg ..).mpr h') := by
     rw [AddMonoidHom.neg_apply, hP]; rfl
   refine exists_some_of_eq W₂ hneg rfl ?_
-  simp only [Affine.negY, map_sub, map_neg, map_mul, bc_CC]
+  simp only [map_sub, map_neg, map_mul, bc_CC]
   change -(bc x y nY / bc x y dY) - algebraMap F k W₂.a₁ * (bc x y nX / bc x y dX)
       - algebraMap F k W₂.a₃ = _
   field_simp
@@ -560,7 +563,7 @@ theorem matrix_sq_sub_eq_zero_fin_two (A : Matrix (Fin 2) (Fin 2) R) (a : R)
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply,
-      Matrix.one_apply, Matrix.zero_apply, smul_eq_mul, Fin.isValue, Fin.zero_eta, Fin.mk_one,
+      Matrix.one_apply, Matrix.zero_apply, Fin.isValue, Fin.zero_eta, Fin.mk_one,
       if_true, if_false, one_ne_zero, zero_ne_one, mul_one, mul_zero,
       sub_zero]
   · linear_combination A 0 0 * htr - hdet
@@ -826,7 +829,7 @@ theorem solution {F : Type*} [Field F] [Fintype F] {k : Type} [Field k] [Decidab
     omega
   obtain ⟨g, hg, i0, hi0⟩ := Fintype.not_linearIndependent_iff.mp hdep
   simp only [Fin.sum_univ_five, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.cons_val_four] at hg
+    Matrix.cons_val_two, Matrix.cons_val_three] at hg
   have hg4 : g 4 ≠ 0 := by
     intro hg4
     rw [hg4, zero_smul, add_zero] at hg

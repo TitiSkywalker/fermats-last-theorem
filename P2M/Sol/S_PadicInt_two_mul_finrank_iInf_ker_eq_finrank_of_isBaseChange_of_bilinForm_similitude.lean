@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_BilinForm_orthogonal_le_of_similitude_of_forall_map_sub_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_BilinForm_orthogonal_le_of_similitude_of_forall_map_sub_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_two_mul_finrank_iInf_ker_eq_finrank_of_isBaseChange_of_bilinForm_similitude
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem main {ι : Type*} {P : Type*} [AddCommGroup P] [Module ℤ_[p] P]
   let bV : Basis κ ℚ_[p] V := (Algebra.TensorProduct.basis ℚ_[p] bP).map hj.equiv
   have hbV : ∀ i, bV i = j (bP i) := by
     intro i
-    simp [bV, Algebra.TensorProduct.basis_apply, IsBaseChange.equiv_tmul]
+    simp [bV, Algebra.TensorProduct.basis_apply]
   haveI : FiniteDimensional ℚ_[p] V := Module.Finite.of_basis bV
   have hdimV : Module.finrank ℚ_[p] V = Module.finrank ℤ_[p] P := by
     rw [Module.finrank_eq_card_basis bV, Module.finrank_eq_card_basis bP]
@@ -70,10 +75,10 @@ theorem main {ι : Type*} {P : Type*} [AddCommGroup P] [Module ℤ_[p] P]
     intro x i
     rw [hjcoord, map_sum]
     simp only [map_smul, Basis.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul,
-      Pi.smul_apply, smul_eq_mul]
+      smul_eq_mul]
     rw [Finset.sum_eq_single i (fun k _ hki => by simp [hki])
       (fun hi => absurd (Finset.mem_univ i) hi)]
-    simp [Finsupp.single_eq_same]
+    simp
   have hjinj : Function.Injective j := by
     intro x y hxy
     apply bP.repr.injective
@@ -235,7 +240,7 @@ theorem main {ι : Type*} {P : Type*} [AddCommGroup P] [Module ℤ_[p] P]
     have hzero : ∑ i, r i • (bW i : P) = 0 := hjinj (by rw [hsum, map_zero])
     have hzeroW : ∑ i, r i • bW i = 0 := by
       apply Subtype.ext
-      simpa [Submodule.coe_sum] using hzero
+      simpa using hzero
     have hr0 : ∀ i, r i = 0 := Fintype.linearIndependent_iff.mp bW.linearIndependent r hzeroW
     have hdk : (d : ℤ_[p]) • c k = 0 := by rw [← hr k, hr0 k, map_zero]
     have hd0 : ((d : ℤ_[p]) : ℤ_[p]) ≠ 0 := nonZeroDivisors.coe_ne_zero d
@@ -283,5 +288,4 @@ theorem solution
     (g : V' →ₗ[ℚ_[p]] V') (hg : ∀ x : P, g (jV (j x)) = jV (j (s i₀ x)))
     (hsim : ∀ x y : V', B (g x) (g y) = algebraMap ℤ_[p] ℚ_[p] (a i₀) * B x y) :
     2 * Module.finrank ℤ_[p] ↥(⨅ j, LinearMap.ker (s j - a j • LinearMap.id)) =
-      Module.finrank ℤ_[p] P := by
-  exact MRgalRANK.main s a i₀ hW₀ hi₀ hu₀ j hj jV hjV e he hrange B halt hB hadj g hg hsim
+      Module.finrank ℤ_[p] P := MRgalRANK.main s a i₀ hW₀ hi₀ hu₀ j hj jV hjV e he hrange B halt hB hadj g hg hsim

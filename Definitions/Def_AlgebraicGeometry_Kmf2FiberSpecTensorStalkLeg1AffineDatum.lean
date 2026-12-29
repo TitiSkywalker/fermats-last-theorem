@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -30,7 +36,7 @@ theorem kmf2_fiberSpecTensorIso_hom_includeRight
           (Algebra.TensorProduct.includeRight
             (R := R) (A := p.asIdeal.ResidueField) (B := S)))) =
       (Spec.map (CommRingCat.ofHom (algebraMap R S))).fiberι p := by
-  simp only [kmf2_fiberSpecTensorIso, Scheme.Hom.fiberι, Iso.trans_hom, asIso_hom,
+  simp only [kmf2_fiberSpecTensorIso, Iso.trans_hom, asIso_hom,
     pullback.congrHom_hom, Category.assoc, pullbackSpecIso_hom_snd,
     pullback.lift_snd, Category.comp_id]
   exact pullbackSymmetry_hom_comp_snd _ _

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_heightOneSpectrum_asIdeal_eq_and_eq_valuationSubring_of_forall_mem_iff_valuation_lt_one
 
 set_option autoImplicit false
@@ -21,8 +26,7 @@ theorem solution
     intro htop
     obtain ⟨q, hqQ, hq0⟩ := Q.ne_bot_iff.1 hQ0
     have hlt : A.valuation (algebraMap (𝓞 L) L q) < 1 := (hQ q).1 hqQ
-    have hq0' : (algebraMap (𝓞 L) L q) ≠ 0 := by
-      simpa using (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 L) L)).2 hq0
+    have hq0' : (algebraMap (𝓞 L) L q) ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 L) L)).2 hq0
 
     have hmem : (algebraMap (𝓞 L) L q)⁻¹ ∈ A := by rw [htop]; trivial
     have h1 : A.valuation (algebraMap (𝓞 L) L q)⁻¹ ≤ 1 := (A.valuation_le_one_iff _).2 hmem

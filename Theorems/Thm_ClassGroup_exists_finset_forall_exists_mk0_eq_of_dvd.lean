@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped nonZeroDivisors

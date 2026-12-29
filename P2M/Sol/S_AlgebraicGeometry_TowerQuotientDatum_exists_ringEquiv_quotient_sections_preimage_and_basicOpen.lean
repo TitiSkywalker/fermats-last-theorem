@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_exists_ringEquiv_quotient_sections_preimage_and_basicOpen
 
 set_option autoImplicit false
@@ -170,7 +176,7 @@ theorem levelIso
   have hu_inr : ∀ t, u.hom ((yb'.appLE ⊤ (r ⁻¹ᵁ V) le_top).hom t) = inr' t := by
     intro t
     have := congrArg (fun φ => φ.hom t) (key.inr_desc (CommRingCat.ofHom (S := (A ⊗[𝒪] S) ⧸ I) inl') (CommRingCat.ofHom (S := (A ⊗[𝒪] S) ⧸ I) inr') hw)
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
     exact this
   have hleft : ∀ z : A ⊗[𝒪] S, u.hom (ψ z) = Ideal.Quotient.mk I z := by
     intro z

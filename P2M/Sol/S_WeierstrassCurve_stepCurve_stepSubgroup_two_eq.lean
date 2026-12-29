@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_stepCurve_stepSubgroup_two_eq
 
 open WeierstrassCurve WeierstrassCurve.Affine
@@ -36,7 +41,7 @@ theorem mem_zmultiples_of_nsmul_eq_zero {G : Type*} [AddCommGroup G] (H : AddSub
     exact Subtype.ext (by rw [AddSubgroup.coe_nsmul]; exact hP0)
   rw [← hZeqT, hZ, Set.mem_toFinset] at hPT
   obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.1 hPT
-  exact AddSubgroup.mem_zmultiples_iff.2 ⟨k, by simpa using congrArg Subtype.val hk⟩
+  exact AddSubgroup.mem_zmultiples_iff.2 ⟨k, congrArg Subtype.val hk⟩
 
 section Setup
 
@@ -101,7 +106,7 @@ theorem some_mem_zmultiples_iff {x y : L} (h : E.toAffine.Nonsingular x y) :
 include hQH hgy in
 theorem kernelXSet_eq : E.kernelXSet H 2 = {x₀} := by
   ext x
-  simp only [kernelXSet, Set.mem_image, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_singleton_iff]
   constructor
   · rintro ⟨P, ⟨hP, hne, hP0⟩, rfl⟩
     have hmem := mem_zmultiples_of_nsmul_eq_zero H Nat.prime_two hQH (addOrderOf_Q E hns hgy) hP hP0
@@ -145,7 +150,7 @@ theorem coKernelXSet_eq :
     E.coKernelXSet H 2 = {x | ∃ (x' y' : L) (h : E.toAffine.Nonsingular x' y'),
       Affine.Point.some x' y' h ∈ H ∧ x' ≠ x₀ ∧ x' = x} := by
   ext x
-  simp only [coKernelXSet, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨P, ⟨hP, hP0⟩, rfl⟩
     rcases P with _ | ⟨x', y', h⟩

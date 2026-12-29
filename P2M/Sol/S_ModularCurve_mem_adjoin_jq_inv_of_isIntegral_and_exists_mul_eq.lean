@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ModularCurve_transcendental_jq
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_adjoin_jq_inv_of_isIntegral_and_exists_mul_eq
 
 set_option linter.unusedSectionVars false

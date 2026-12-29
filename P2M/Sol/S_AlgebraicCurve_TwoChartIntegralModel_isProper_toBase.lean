@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.AlgebraicGeometry.ValuativeCriterion
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Mathlib.AlgebraicGeometry.ValuativeCriterion
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isProper_toBase
 
 set_option autoImplicit false

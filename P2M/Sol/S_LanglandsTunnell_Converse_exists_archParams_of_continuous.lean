@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_archParams_of_continuous
 
 set_option autoImplicit false
@@ -237,10 +243,10 @@ private theorem l9_exists_complexUnits (χ : ℂˣ →* ℂˣ) (hχ : Continuous
   have htu : Continuous (Circle.toUnits : Circle → ℂˣ) := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
     · show Continuous fun ζ : Circle => ((Circle.toUnits ζ : ℂˣ) : ℂ)
-      simp only [Circle.toUnits_apply, Units.val_mk0]
+      simp only [Circle.toUnits_apply]
       exact continuous_subtype_val
     · show Continuous fun ζ : Circle => (((Circle.toUnits ζ)⁻¹ : ℂˣ) : ℂ)
-      simp only [Units.val_inv_eq_inv_val, Circle.toUnits_apply, Units.val_mk0]
+      simp only [Circle.toUnits_apply, Units.val_mk0]
       exact continuous_subtype_val.inv₀ fun ζ => Circle.coe_ne_zero ζ
   have hχc : Continuous fun ζ => ((χc ζ : ℂˣ) : ℂ) := hχ.comp htu
   obtain ⟨k, hk⟩ := l9_exists_circle_eq_zpow χc hχc

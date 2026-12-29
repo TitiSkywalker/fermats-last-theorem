@@ -1,11 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_exists_meromorphicRealization_of_periodMap_of_analyticAt_evalAt_of_two_mul_dvd
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_exists_meromorphicRealization_of_periodMap_of_analyticAt_evalAt_of_two_mul_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

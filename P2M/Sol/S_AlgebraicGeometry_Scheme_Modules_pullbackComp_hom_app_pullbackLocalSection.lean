@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
 
 set_option autoImplicit false
@@ -33,14 +39,14 @@ theorem pullbackComp_hom_app_pullbackLocalSection {X Z : Scheme.{u}} (f : X ⟶ 
     (pullbackPushforwardAdjunction (f ≫ g)) (pullbackComp f g).inv M
   rw [conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at h
   have h' := congr(Scheme.Modules.Hom.app $(h) U s)
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, pushforward_map_app,
+  simp only [Scheme.Modules.Hom.comp_app, pushforward_map_app,
     pushforwardComp_hom_app_app] at h'
 
   rw [pullbackLocalSection_def f, pullbackLocalSection_def g, pullbackLocalSection_def (f ≫ g)]
   erw [h']
   have hid := congr(Scheme.Modules.Hom.app $((pullbackComp f g).inv_hom_id_app M) ((f ≫ g) ⁻¹ᵁ U)
     (((pullbackPushforwardAdjunction (f ≫ g)).unit.app M).app U s))
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
+  simp only [CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
     CategoryTheory.id_apply] at hid
   exact hid
 
@@ -56,5 +62,4 @@ theorem solution
         (AlgebraicGeometry.Scheme.Modules.pullbackLocalSection f
           (AlgebraicGeometry.Scheme.Modules.pullbackLocalSection g s)) =
       (AlgebraicGeometry.Scheme.Modules.pullbackLocalSection (f ≫ g) s :
-        Γ((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).obj M, f ⁻¹ᵁ (g ⁻¹ᵁ U))) := by
-  exact AlgebraicGeometry.Scheme.Modules.PullbackCompSection.pullbackComp_hom_app_pullbackLocalSection f g M U s
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ g)).obj M, f ⁻¹ᵁ (g ⁻¹ᵁ U))) := AlgebraicGeometry.Scheme.Modules.PullbackCompSection.pullbackComp_hom_app_pullbackLocalSection f g M U s

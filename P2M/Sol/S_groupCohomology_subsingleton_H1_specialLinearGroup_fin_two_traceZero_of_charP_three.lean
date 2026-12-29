@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_subsingleton_H1_specialLinearGroup_fin_two_traceZero_of_charP_three
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ def tor (s : Fˣ) : SL(2, F) :=
 lemma uni_add (a b : F) : uni (a + b) = uni a * uni b := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]; try ring)
+    (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
 
 lemma uni_zero : uni (0 : F) = 1 := by
   ext i j
@@ -39,7 +45,7 @@ lemma uni_inv (a : F) : (uni a)⁻¹ = uni (-a) :=
 lemma tor_mul (s s' : Fˣ) : tor (s * s') = tor s * tor s' := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]; try ring)
+    (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
 
 lemma tor_one : tor (1 : Fˣ) = 1 := by
   ext i j
@@ -52,7 +58,7 @@ lemma tor_mul_uni (s : Fˣ) (a : F) : tor s * uni a = uni ((s : F) ^ 2 * a) * to
   have hs : (s : F) * (s : F)⁻¹ = 1 := mul_inv_cancel₀ s.ne_zero
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
+    simp [Matrix.mul_apply, Fin.sum_univ_two,
       Units.val_inv_eq_inv_val]
   linear_combination (-(a * (s : F))) * hs
 
@@ -62,7 +68,7 @@ lemma conj_uni (a : F) (X : Matrix (Fin 2) (Fin 2) F) :
          X 1 0, X 1 1 - a * X 1 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct] <;> ring
+    simp [Matrix.mul_apply, Matrix.vecMul, dotProduct] <;> ring
 
 lemma conj_tor (s t : F) (X : Matrix (Fin 2) (Fin 2) F) :
     (!![s, 0; 0, t] : Matrix (Fin 2) (Fin 2) F) * X * !![t, 0; 0, s] =
@@ -143,7 +149,7 @@ theorem key [CharP F 3] (f : F → Matrix (Fin 2) (Fin 2) F)
     have h := hadd a b
     rw [hfa (a + b), hfa b, hfa a, conj_uni] at h
     obtain ⟨-, -, h10, -⟩ := entries_eq h
-    simpa using h10
+    exact h10
 
   have T00 : ∀ s a : F, s ≠ 0 → β (s ^ 2 * a) = β a := fun s a hs => by
     have h := htor s a hs
@@ -155,7 +161,7 @@ theorem key [CharP F 3] (f : F → Matrix (Fin 2) (Fin 2) F)
     have h := htor s a hs
     rw [hfa (s ^ 2 * a), hfa a, conj_tor] at h
     obtain ⟨-, h01, -, -⟩ := entries_eq h
-    simpa using h01
+    exact h01
   have T10 : ∀ s a : F, s ≠ 0 → s ^ 2 * γ (s ^ 2 * a) = γ a := fun s a hs => by
     have h := htor s a hs
     rw [hfa (s ^ 2 * a), hfa a, conj_tor] at h
@@ -321,7 +327,7 @@ lemma exists_eq_mul_uni (p r : SL(2, F))
     (p : Matrix (Fin 2) (Fin 2) F) 0 1 * (r : Matrix (Fin 2) (Fin 2) F) 1 1, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply]
   · linear_combination -h0
   · linear_combination (-(r : Matrix (Fin 2) (Fin 2) F) 0 1) * hp +
       (p : Matrix (Fin 2) (Fin 2) F) 0 1 * hr +
@@ -347,9 +353,9 @@ lemma exists_mul_sec (h : SL(2, F)) {v : Fin 2 → F} (hv : v ≠ 0) :
   obtain ⟨hd0, hd1⟩ := sec_col hhv
   apply exists_eq_mul_uni
   · rw [hd0, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hc0, hc1]
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   · rw [hd1, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hc0, hc1]
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
 
 section Rep
 
@@ -402,7 +408,7 @@ lemma coboundary_of_vanish_uni [Finite F] {c : SL(2, F) → A} (hc : IsCoc A c)
     intro v
     by_cases hv : v = 0
     · subst hv
-      simp [sec_zero, c_one, Matrix.mulVec_zero]
+      simp [sec_zero, c_one]
     · rw [if_neg hv, add_zero]
       obtain ⟨a, ha⟩ := exists_mul_sec g hv
       have h : c (g * sec v) = c (sec ((g : Matrix (Fin 2) (Fin 2) F) *ᵥ v) * uni a) := by

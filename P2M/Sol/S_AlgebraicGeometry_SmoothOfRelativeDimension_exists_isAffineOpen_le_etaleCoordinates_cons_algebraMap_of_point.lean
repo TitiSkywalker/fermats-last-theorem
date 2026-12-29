@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsLocalization_AtPrime_exists_notMem_forall_isDomain_away_of_isReduced
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_IsLocalization_AtPrime_exists_notMem_forall_isDomain_away_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_le_etaleCoordinates_cons_algebraMap_of_point
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -22,7 +26,7 @@ theorem smul_mkQ_eq (σ₀ : S →ₐ[k] k) (s : S)
     (q : M ⧸ ((RingHom.ker σ₀.toRingHom) • (⊤ : Submodule S M))) : s • q = σ₀ s • q := by
   obtain ⟨m, rfl⟩ := Submodule.mkQ_surjective _ q
   have hmem : s - algebraMap k S (σ₀ s) ∈ RingHom.ker σ₀.toRingHom := by
-    simp [RingHom.mem_ker]
+    simp
   have h0 : Submodule.mkQ ((RingHom.ker σ₀.toRingHom) • (⊤ : Submodule S M))
       ((s - algebraMap k S (σ₀ s)) • m) = 0 := by
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
@@ -313,7 +317,7 @@ theorem eval_algebraMap {k : Type} [CommRing k] {X : Scheme.{0}} (π : X ⟶ Spe
       (Scheme.ΓSpecIso (CommRingCat.of k)).hom = 𝟙 _ := by
     rw [h1]; simp
   have := congrArg (fun φ => φ.hom z) h3
-  simpa using this
+  exact this
 
 theorem eval_comp_algebraMap {k A : Type} [CommRing k] [CommRing A] {X : Scheme.{0}}
     (π : X ⟶ Spec (CommRingCat.of A)) (σ : A →+* k)
@@ -332,7 +336,7 @@ theorem eval_comp_algebraMap {k A : Type} [CommRing k] [CommRing A] {X : Scheme.
     rw [h1, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc, Iso.inv_hom_id,
       Category.comp_id]
   have := congrArg (fun φ => φ.hom a) h2
-  simpa using this
+  exact this
 
 end SchemeSide
 
@@ -503,7 +507,7 @@ theorem solution
           rw [RingHom.mem_ker] at hm ⊢
           change χ₀ (algebraMap Sc Γ(G, G.basicOpen d) m) = 0
           rw [hχ₀Sc]
-          simpa using hm
+          exact hm
         · intro x y hx hy
           rw [map_add]
           exact Submodule.add_mem _ hx hy

@@ -1,43 +1,38 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
-import Definitions.Def_ModularCurve_KatzLevelPClassifyingMaps
-import Definitions.Def_ModularCurve_KatzLevelPYoneda
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_KatzLevelPForm_eq_zero_of_dependsOnlyOnSndLine_of_evalCusp_eq_zero
-import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_mazurCusp_of_five_le
-import Theorems.Thm_ModularCurve_cuspData_map_coeffMap
-import Theorems.Thm_ModularCurve_LevelP_flat_univBasisRing_vcRing_borelRing
-import Theorems.Thm_WeierstrassCurve_eval_prePsi_Phi_div_PsiSq_eq_zero_of_eval_prePsi_eq_zero
-import Definitions.Def_ModularCurve_KatzLevelPQuotient
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_c4_tateLaurent
-import Theorems.Thm_ModularCurve_c6_tatePowerSeries
-import Theorems.Thm_ModularCurve_delta_tateLaurent
-import Theorems.Thm_ModularCurve_j_tateLaurent
-import Theorems.Thm_ModularCurve_j_map_qExpand_tateLaurent
-import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqNModC_jqModC
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_LevelP_BasisRing_flat
-import Theorems.Thm_ModularCurve_transcendental_jqNModC
-import Theorems.Thm_ModularCurve_LevelP_BasisRing_etale
-import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
-import Theorems.Thm_ModularCurve_LevelP_isLevelPStructure_borelDataPrime
-import Theorems.Thm_ModularCurve_LevelP_isUnit_discriminant_quotientByLine
-import Theorems.Thm_ModularCurve_LevelP_quotientByLine_eq_of_inLine
-import Theorems.Thm_ModularCurve_LevelP_quotientByLine_tateBase_nonToricPoint_fst
-import Theorems.Thm_ModularCurve_LevelP_quotientByLine_variableChange
-import Theorems.Thm_ModularForm_exists_mvPolynomial_levelOne_relation_qExpansion_gamma0_of_weight_two
-import Theorems.Thm_ModularCurve_LevelP_isDomain_and_isIntegrallyClosed_univBase
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+public import Definitions.Def_ModularCurve_KatzLevelPClassifyingMaps
+public import Definitions.Def_ModularCurve_KatzLevelPYoneda
+public import Theorems.Thm_ModularCurve_KatzLevelPForm_eq_zero_of_dependsOnlyOnSndLine_of_evalCusp_eq_zero
+public import Theorems.Thm_ModularCurve_isLevelPStructure_tateBase_cuspData_mazurCusp_of_five_le
+public import Definitions.Def_ModularCurve_KatzLevelPQuotient
+public import Theorems.Thm_ModularCurve_c4_tateLaurent
+public import Theorems.Thm_ModularCurve_c6_tatePowerSeries
+public import Theorems.Thm_ModularCurve_delta_tateLaurent
+public import Theorems.Thm_ModularCurve_j_map_qExpand_tateLaurent
+public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqNModC_jqModC
+public import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+public import Theorems.Thm_ModularCurve_LevelP_BasisRing_flat
+public import Theorems.Thm_ModularCurve_transcendental_jqNModC
+public import Theorems.Thm_ModularCurve_LevelP_BasisRing_etale
+public import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
+public import Theorems.Thm_ModularCurve_LevelP_isUnit_discriminant_quotientByLine
+public import Theorems.Thm_ModularCurve_LevelP_quotientByLine_eq_of_inLine
+public import Theorems.Thm_ModularCurve_LevelP_quotientByLine_tateBase_nonToricPoint_fst
+public import Theorems.Thm_ModularCurve_LevelP_quotientByLine_variableChange
+public import Theorems.Thm_ModularForm_exists_mvPolynomial_levelOne_relation_qExpansion_gamma0_of_weight_two
+public import Theorems.Thm_ModularCurve_LevelP_isDomain_and_isIntegrallyClosed_univBase
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_katzGamma0Form_evalCusp_eq_of_five_le
 attribute [-instance] WeierstrassCurve.Generic.isElliptic_curve instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
@@ -202,7 +197,7 @@ theorem coeffMap_ofPowerSeries_mk_map (b : ℕ → ℤ) :
   rw [coeffMap_ofPowerSeries]
   congr 1
   ext n
-  simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, eq_intCast, map_intCast]
+  simp only [PowerSeries.coeff_map, eq_intCast, map_intCast]
 
 end Naturality
 
@@ -366,7 +361,7 @@ theorem eq_zero_of_transfer (hp5 : 5 ≤ p) (k : ℤ) (s : UnivBasisRing p)
 
   let f : Localization.Away (p : ℤ) →+* UnivBasisRing p :=
     IsLocalization.Away.lift (p : ℤ) (g := Int.castRingHom (UnivBasisRing p))
-      (by simpa using isUnit_natCast_univBasisRing p)
+      (isUnit_natCast_univBasisRing p)
   letI : Algebra (Localization.Away (p : ℤ)) (UnivBasisRing p) := f.toAlgebra
   have hp : IsUnit ((p : ℕ) : Localization.Away (p : ℤ)) := by
     have := IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (p : ℤ)) (p : ℤ)
@@ -424,7 +419,7 @@ theorem cyclRing_natCast_mul_cancel [Fact p.Prime] {n : ℕ} (hn : n ≠ 0)
   have hreg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := cyclRing Zp p)
     (mem_nonZeroDivisors_of_ne_zero hnz)
   apply hreg
-  simp only [Algebra.smul_def, map_natCast]
+  simp only [Algebra.smul_def]
   exact h
 
 theorem natCast_mul_cancel_laurent {R : Type*} [CommRing R] {n : ℕ}
@@ -1164,7 +1159,7 @@ def numForm : ModularForm (Gamma0 p) ((2 : ℤ) + 12) :=
 
 theorem coe_numForm :
     (numForm p h : ℍ → ℂ) = (h : ℍ → ℂ) * (ModularForm.discriminant : ℍ → ℂ) := by
-  simp only [numForm, ModularForm.coe_mul, coe_restrictSL, coe_cuspToMod]
+  simp only [numForm, coe_restrictSL, coe_cuspToMod]
   rfl
 
 def eisDenomForm' : ModularForm (Gamma0 p) ((2 : ℤ) + 12) :=
@@ -1180,11 +1175,10 @@ theorem one_mem_strictPeriods_Gamma0 :
     (1 : ℝ) ∈ (Gamma0 p : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, ?_, ?_⟩
-  · exact CongruenceSubgroup.Gamma0_mem.mpr (by simp [ModularGroup.T])
+  · exact CongruenceSubgroup.Gamma0_mem.mpr (by simp)
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom_apply,
-        Matrix.SpecialLinearGroup.mapGL]
+      simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom_apply]
 
 theorem eisDenomForm'_ne_zero [Fact (Nat.Prime p)] : eisDenomForm' p ≠ 0 := by
   have hone := one_mem_strictPeriods_Gamma0 p
@@ -1209,7 +1203,7 @@ theorem eisDenomForm'_ne_zero [Fact (Nat.Prime p)] : eisDenomForm' p ≠ 0 := by
 theorem qExp_h_eq (b : ℕ → ℤ) (hb : ∀ n : ℕ, (b n : ℂ) = ModularFormClass.qCoeff h n) :
     qExpansion 1 (h : ℍ → ℂ) = (PowerSeries.mk b).map (Int.castRingHom ℂ) := by
   ext n
-  simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, Int.coe_castRingHom]
+  simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk]
   exact (hb n).symm
 
 theorem qExp_numForm_eq :
@@ -1479,7 +1473,7 @@ theorem isIntegrallyClosedIn_of_isPushout
     have h := Algebra.TensorProduct.includeLeft_injective (R := R) (S := R) (A := S) (B := K) hRK
     intro x y hxy
     apply h
-    simpa [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.includeLeft_apply] using hxy
+    simpa [Algebra.TensorProduct.algebraMap_apply] using hxy
   · intro x hx
     obtain ⟨y, hy⟩ := (TensorProduct.toIntegralClosure_bijective_of_smooth (R := R) (S := S)
       (B := K)).2 ⟨x, hx⟩
@@ -1658,10 +1652,10 @@ theorem SI_ofBase_aeval_weighted (P : MvPolynomial (Fin 2) ℤ) (m : ℕ)
   refine SI.sum _ _ _ fun d hd => ?_
   rw [MvPolynomial.aeval_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _), Fin.prod_univ_two,
     eq_intCast]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   have hw : d 0 * 4 + d 1 * 6 = m := by
     have := hP (MvPolynomial.mem_support_iff.mp hd)
-    simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two] using this
+    simpa [Finsupp.weight_apply, Finsupp.sum_fintype] using this
   have h1 := (((SI_c₄ (p := p)).pow (d 0)).mul ((SI_c₆ (p := p)).neg.pow (d 1))).intCast_mul
     (MvPolynomial.coeff d P)
   refine h1.congr_weight ?_

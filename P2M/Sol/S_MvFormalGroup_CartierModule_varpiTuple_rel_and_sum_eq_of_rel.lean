@@ -1,14 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_varpiTuple_rel_and_sum_eq_of_rel
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem iterV_sum {ι : Type} (s : Finset ι) (K : ℕ) (F : ι → CartierModul
     V^[K] (∑ i ∈ s, F i) = ∑ i ∈ s, V^[K] (F i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [iterV_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, iterV_add, ih]
 
 theorem iterV_nsmul (K n : ℕ) (x : CartierModule p Φ) : V^[K] (n • x) = n • V^[K] x := by
@@ -100,7 +106,7 @@ theorem ModV.sum {ι : Type} (s : Finset ι) {K : ℕ} {F G : ι → CartierModu
     (h : ∀ i ∈ s, ModV K (F i) (G i)) : ModV K (∑ i ∈ s, F i) (∑ i ∈ s, G i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using ModV.refl K 0
+  | empty => exact ModV.refl K 0
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -319,5 +325,4 @@ theorem solution
     (∀ (N : ℕ) (i : Fin 2), ∃ s : MvFormalGroup.CartierModule p Φ,
       (∑ m ∈ Finset.range N, (⇑(MvFormalGroup.CartierModule.verschiebungInt (p := p) (Φ := Φ)))^[m]
         (MvFormalGroup.CartierModule.homothety (a m i) (g (CerednikDrinfeld.FormalODModule.piIndex m i)))) +
-      (⇑(MvFormalGroup.CartierModule.verschiebungInt (p := p) (Φ := Φ)))^[N] s = p • f i) := by
-  exact FormalPi.main p a ha Φ f hrel g r hg
+      (⇑(MvFormalGroup.CartierModule.verschiebungInt (p := p) (Φ := Φ)))^[N] s = p • f i) := FormalPi.main p a ha Φ f hrel g r hg

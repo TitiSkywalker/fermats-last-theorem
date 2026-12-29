@@ -1,5 +1,11 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdelicDock_isCompact_localLevelOne
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem solution
       = (Units.embedProduct (Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) ⁻¹' (C ×ˢ (MulOpposite.op '' C)) := by
     ext g
     rw [SetLike.mem_coe, AdelicDock.mem_localLevelOne_iff]
-    simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image, hC_def, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image, Set.mem_setOf_eq]
     constructor
     · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩
     · rintro ⟨h1, m, hm, hm'⟩

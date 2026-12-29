@@ -1,12 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_torsionOrbit_bot_eq_two
-import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_mul_jWidthChar
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_mul_heq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_torsionOrbit_bot_eq_two
+public import Theorems.Thm_WeierstrassCurve_natCard_stabilizer_variableChange_eq_two_mul_jWidthChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_torsionOrbit_bot_variableChange_eq_jWidthChar
 
 set_option autoImplicit false
@@ -153,7 +154,7 @@ theorem levelSet_eq (hM : 2 ≤ M) (P : E.toAffine.Point) (hP : addOrderOf P = M
     {T : E.toAffine.Point | ∃ u : (ZMod M)ˣ, u ∈ (⊥ : Subgroup (ZMod M)ˣ) ⊔ Subgroup.zpowers (-1) ∧
       T = (u : ZMod M).val • P} = {P, -P} := by
   ext T
-  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff, mem_units_iff]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, mem_units_iff]
   constructor
   · rintro ⟨u, hu | hu, rfl⟩
     · left; subst hu; exact one_val_smul E M hM P

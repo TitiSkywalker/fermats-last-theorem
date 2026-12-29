@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_algEquiv_centralizer_forall_map_le_iff_apply_one_zero_eq_zero_of_squarefree
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ noncomputable def epsE : (Matrix (Fin 2) (Fin 2) (ZMod N)) ≃ₗ[(ZMod N)] (Fin
 @[scoped simp] theorem epsE_apply (a : (Matrix (Fin 2) (Fin 2) (ZMod N))) : epsE α v₀ hv₀ a = α a v₀ := rfl
 
 theorem epsE_mul (b a : (Matrix (Fin 2) (Fin 2) (ZMod N))) : epsE α v₀ hv₀ (b * a) = α b (epsE α v₀ hv₀ a) := by
-  simp [map_mul]
+  simp
 
 theorem epsE_one : epsE α v₀ hv₀ 1 = v₀ := by simp
 
@@ -83,7 +89,7 @@ theorem βOf_mem (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : βOf α v₀ hv₀ c 
   obtain ⟨a, rfl⟩ := (epsE α v₀ hv₀).surjective w
   show α b (βOf α v₀ hv₀ c (epsE α v₀ hv₀ a)) = βOf α v₀ hv₀ c (α b (epsE α v₀ hv₀ a))
   simp only [βOf, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
-    LinearMap.mulRight_apply, ← epsE_mul, LinearEquiv.symm_apply_apply, mul_assoc]
+    LinearMap.mulRight_apply, ← epsE_mul, mul_assoc]
 
 theorem cOf_βOf (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : cOf α v₀ hv₀ (βOf α v₀ hv₀ c) = c := by
   apply (epsE α v₀ hv₀).injective
@@ -139,7 +145,7 @@ theorem single_mul_eq_rowEmb (k i : Fin 2) (x : Matrix (Fin 2) (Fin 2) (ZMod N))
   fin_cases a <;> fin_cases k <;> fin_cases i <;> simp [rowEmb, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_row (x c : Matrix (Fin 2) (Fin 2) (ZMod N)) (i : Fin 2) : (x * c) i = x i ᵥ* c := by
-  ext j; simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
+  ext j; simp [Matrix.mul_apply, Matrix.vecMul]
 
 theorem rowEmb_mul (k : Fin 2) (r : Fin 2 → ZMod N) (c : Matrix (Fin 2) (Fin 2) (ZMod N)) :
     rowEmb k r * c = rowEmb k (r ᵥ* c) := by
@@ -151,7 +157,7 @@ theorem rowEmb_mul (k : Fin 2) (r : Fin 2 → ZMod N) (c : Matrix (Fin 2) (Fin 2
 
 theorem vecMul_two (x : Fin 2 → ZMod N) (P : Matrix (Fin 2) (Fin 2) (ZMod N)) :
     x ᵥ* P = x 0 • P 0 + x 1 • P 1 := by
-  ext j; simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  ext j; simp [Matrix.vecMul, Fin.sum_univ_two]
 
 theorem single_vecMul (k : Fin 2) (P : Matrix (Fin 2) (Fin 2) (ZMod N)) :
     (Pi.single k 1 : Fin 2 → ZMod N) ᵥ* P = P k := by
@@ -275,7 +281,7 @@ theorem exists_basis (hN : Squarefree N) (L : Submodule (ZMod N) (Fin 2 → ZMod
       refine ⟨(n : ZMod N), ?_⟩
       have := congrArg Subtype.val hn
       rw [Int.cast_smul_eq_zsmul]
-      simpa using this
+      exact this
     · rw [Submodule.span_singleton_le_iff_mem]; exact u₀.2
   have hcardV : Nat.card (Fin 2 → ZMod N) = N * N := by
     rw [Nat.card_eq_fintype_card, Fintype.card_pi, Fin.prod_univ_two, ZMod.card]
@@ -326,7 +332,7 @@ theorem vecMul_mem_span_iff (u v : Fin 2 → ZMod N) (P Q : Matrix (Fin 2) (Fin 
       have := congrArg (fun x => x ᵥ* Q) h0
       simpa only [Matrix.vecMul_vecMul, hPQ, Matrix.vecMul_one, Matrix.zero_vecMul] using this
     have := congrFun this 1
-    simpa using this
+    exact this
   · intro h; exact ⟨M 0 0, by rw [h, zero_smul, add_zero]⟩
 
 end Basis

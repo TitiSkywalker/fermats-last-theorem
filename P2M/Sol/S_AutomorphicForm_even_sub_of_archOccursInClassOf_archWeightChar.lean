@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_even_sub_of_archOccursInClassOf_archWeightChar
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   have h : Real.cos θ * Real.cos θ + Real.sin θ * Real.sin θ = 1 := by
     rw [← sq, ← sq]; exact Real.cos_sq_add_sin_sq θ
-  simp [rotMat, Matrix.det_fin_two]
+  simp [rotMat]
   linarith
 
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
@@ -55,8 +60,7 @@ theorem archWeightOneℝ_rotSO_eq_exp (θ : ℝ) :
     ((archWeightOneℝ (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (θ * Complex.I) := by
   rw [archWeightOneℝ_rotSO, Complex.exp_mul_I]
   apply Complex.ext <;>
-    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im,
-      Complex.sin_ofReal_im]
+    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.sin_ofReal_im]
 
 theorem archWeightCharℝ_rotSO_eq_exp (k : ℤ) (θ : ℝ) :
     ((archWeightCharℝ k (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (Complex.I * k * θ) := by
@@ -225,7 +229,7 @@ theorem rotGL_pi_eq_scalarGL : rotGL Real.pi = scalarGL (-1) (by norm_num) := by
   rw [rotGL_coe, scalarGL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rotMat, Real.cos_pi, Real.sin_pi, Matrix.smul_apply]
+    simp [rotMat, Real.cos_pi, Real.sin_pi]
 
 def negOneAt (w : InfinitePlace F) (hw : w.IsReal) : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) :=
   ⟨scalarIdele w hw (-1) (by norm_num), trivial⟩

@@ -1,12 +1,15 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
-import Theorems.Thm_MeasureTheory_Measure_sqrt_abs_det_gram_smul_map_volume_image_pi_Ico_eq_of_span_eq
-import Theorems.Thm_AutomorphicForm_linearIndependent_and_coe_span_map_tmul_integralBasis_eq_setOf_mul_eq_mul_map_sigmaTensor
-import Theorems.Thm_AutomorphicForm_sqrt_det_gram_smul_map_volume_image_parallelepiped_tmul_integralBasis_eq_sqrt_discr_pow_mul_norm_det
-import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
+public import Theorems.Thm_MeasureTheory_Measure_sqrt_abs_det_gram_smul_map_volume_image_pi_Ico_eq_of_span_eq
+public import Theorems.Thm_AutomorphicForm_linearIndependent_and_coe_span_map_tmul_integralBasis_eq_setOf_mul_eq_mul_map_sigmaTensor
+public import Theorems.Thm_AutomorphicForm_sqrt_det_gram_smul_map_volume_image_parallelepiped_tmul_integralBasis_eq_sqrt_discr_pow_mul_norm_det
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isAddHaarMeasure_pi_infiniteBox_eq_one_and_sqrt_det_gram_mul_lintegral_archIdent_eq_sqrt_discr_pow_mul_norm_det_mul_lintegral_sum_map_tmul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -53,13 +56,13 @@ theorem gram_mul_lintegral_eq_measure_image_mul_lintegral
   have hF : (fun a : Fin N → ℝ => ∑ i, a i • f' i) =
       (fun t : P → ℝ => ∑ p, t p • f p) ∘ (fun a : Fin N → ℝ => a ∘ σ) := by
     funext a
-    simp only [Function.comp_apply, f']
+    simp only [Function.comp_apply]
     exact (Fintype.sum_equiv σ (fun p => a (σ p) • f p) (fun i => a i • f (σ.symm i))
       (fun p => by simp only [Equiv.symm_apply_apply])).symm
   have hbox : (fun a : Fin N → ℝ => a ∘ σ) '' Set.pi Set.univ (fun _ => Set.Ico (0 : ℝ) 1) =
       Set.pi Set.univ (fun _ => Set.Ico (0 : ℝ) 1) := by
     ext t
-    simp only [Set.mem_image, Set.mem_univ_pi]
+    simp only [Set.mem_image]
     constructor
     · rintro ⟨a, ha, rfl⟩
       exact fun p => ha (σ p)
@@ -195,7 +198,7 @@ theorem map_LamM_piInfiniteBox (hcont : Continuous (algebraMap ℝ (InfiniteAdel
   have hpre : (LamM K halgK ι hcont) ⁻¹' {a : ι → InfiniteAdeleRing K | ∀ k, a k ∈ infiniteBox K} =
       Set.pi Set.univ (fun _ => Set.Ico (0 : ℝ) 1) := by
     ext t
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_univ_pi]
+    simp only [Set.mem_setOf_eq, Set.mem_univ_pi]
     constructor
     · intro h q
       exact (key t q.2).1 (h q.2) q.1

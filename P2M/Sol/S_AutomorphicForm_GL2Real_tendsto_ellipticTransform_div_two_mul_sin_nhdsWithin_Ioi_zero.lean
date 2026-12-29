@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_tendsto_ellipticTransform_div_two_mul_sin_nhdsWithin_Ioi_zero
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem conj_ellipticElt_eq (f : GL (Fin 2) ℝ → ℂ) (r θ x y : ℝ) (hr : 
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [upperHalfPlaneElt, ellipticElt, Mm, Matrix.mul_apply, Fin.sum_univ_two,
-        Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Real.sin_neg, Real.cos_neg] <;> field_simp <;> ring
+        Real.sin_neg, Real.cos_neg] <;> field_simp <;> ring
 
 def Ψ (s : ℝ) (q : ℝ × ℝ) : ℝ × ℝ := (s / q.1, q.2 / q.1)
 
@@ -104,7 +110,7 @@ theorem injOn_Ψ (s : ℝ) (hs : 0 < s) : InjOn (Ψ s) (Ioi (0 : ℝ) ×ˢ univ)
   obtain ⟨h₁, h₂⟩ := h
   have : u = u' := by
     have := congrArg (fun t => s / t) h₁
-    simpa [div_div_cancel₀, hs.ne', hu0.ne', hu0'.ne'] using this
+    simpa [div_div_cancel₀, hs.ne', hu0'.ne'] using this
   subst this
   have : v = v' := by
     have := congrArg (fun t => t * u) h₂
@@ -132,7 +138,7 @@ theorem continuous_chartP (r θ : ℝ) (hr : 0 < r) :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp] <;>
+      simp [Mp] <;>
       fun_prop (disch := exact hne)
   · simp only [Matrix.coe_units_inv, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.inv_def, hdet,
       Ring.inverse_eq_inv']
@@ -151,13 +157,13 @@ theorem continuous_chartM (r θ : ℝ) (hr : 0 < r) :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mm] <;>
+      simp [Mm] <;>
       fun_prop (disch := exact hne)
   · simp only [Matrix.coe_units_inv, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.inv_def, hdet,
       Ring.inverse_eq_inv']
     refine continuous_const.fun_smul (continuous_matrix fun i j => ?_)
     fin_cases i <;> fin_cases j <;>
-      simp [Mm, Matrix.adjugate_fin_two_of] <;>
+      simp [Mm] <;>
       fun_prop (disch := exact hne)
 
 theorem continuousOn_G (f : GL (Fin 2) ℝ → ℂ) (hf : Continuous f) (r θ : ℝ) (hr : 0 < r) :
@@ -203,8 +209,7 @@ theorem exists_box (f : GL (Fin 2) ℝ → ℂ) (hfc : HasCompactSupport f) (r �
     by_cases hP : f (Matrix.GeneralLinearGroup.mkOfDetNeZero (Mp r θ (u, v))
         (by rw [det_Mp _ _ _ hu.ne']; positivity)) ≠ 0
     · refine ⟨_, subset_tsupport _ hP, ?_, ?_⟩ <;>
-        simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp, abs_of_pos hr, abs_of_pos hu, abs_mul,
-          abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ Real.sin θ ^ 2 + v ^ 2)]
+        simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp, abs_of_pos hr, abs_of_pos hu, abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ Real.sin θ ^ 2 + v ^ 2)]
     · push Not at hP
       rw [hP, zero_add] at hN
       refine ⟨_, subset_tsupport _ hN, ?_, ?_⟩ <;>
@@ -218,7 +223,7 @@ theorem exists_box (f : GL (Fin 2) ℝ → ℂ) (hfc : HasCompactSupport f) (r �
   have i2' : r * (Real.sin θ ^ 2 + v ^ 2) ≤ B * u := by
     rw [mul_div_assoc'] at i2
     rwa [div_le_iff₀ hu] at i2
-  simp only [mem_prod, mem_Icc]
+  simp only [mem_prod]
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · rw [div_le_iff₀ hB0]
     nlinarith [sq_nonneg v]
@@ -359,13 +364,12 @@ theorem continuous_chartP₂ (r : ℝ) (hr : 0 < r) :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp] <;>
+      simp [Mp] <;>
       fun_prop (disch := exact hne)
-  · simp only [Matrix.coe_units_inv, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.inv_def, hdet,
-      Ring.inverse_eq_inv']
+  · simp only [Matrix.coe_units_inv, Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Matrix.inv_def, hdet]
     refine continuous_const.fun_smul (continuous_matrix fun i j => ?_)
     fin_cases i <;> fin_cases j <;>
-      simp [Mp, Matrix.adjugate_fin_two_of] <;>
+      simp [Mp] <;>
       fun_prop (disch := exact hne)
 
 theorem continuous_chartM₂ (r : ℝ) (hr : 0 < r) :
@@ -432,12 +436,11 @@ theorem support_bound (f : GL (Fin 2) ℝ → ℂ) (hfc : HasCompactSupport f) (
     by_cases hP : f (Matrix.GeneralLinearGroup.mkOfDetNeZero (Mp r θ (u, v))
         (by rw [det_Mp _ _ _ hu.ne']; positivity)) ≠ 0
     · refine ⟨_, subset_tsupport _ hP, ?_, ?_⟩ <;>
-        simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp, abs_of_pos hr, abs_of_pos hu, abs_mul,
-          abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ Real.sin θ ^ 2 + v ^ 2)]
+        simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mp, abs_of_pos hr, abs_of_pos hu, abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ Real.sin θ ^ 2 + v ^ 2)]
     · push Not at hP
       rw [hP, zero_add] at hN
       refine ⟨_, subset_tsupport _ hN, ?_, ?_⟩ <;>
-        simp [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, Mm, abs_of_pos hr, abs_of_pos hu, abs_mul,
+        simp [Mm, abs_of_pos hr, abs_of_pos hu, abs_mul,
           abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ Real.sin θ ^ 2 + v ^ 2)]
   obtain ⟨g, hgK, hg10, hg01⟩ := key
   have i1 : r * u ≤ B := by

@@ -1,9 +1,15 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_ModularCurve_LevelOneChartFst
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
+public import Definitions.Def_ModularCurve_LevelOneChartFst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option maxHeartbeats 200000
 set_option synthInstance.maxHeartbeats 20000

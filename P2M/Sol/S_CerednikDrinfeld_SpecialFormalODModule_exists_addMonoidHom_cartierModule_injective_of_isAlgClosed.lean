@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_endAct_varpiEnd_eq_verschiebung_of_isAlgClosed
-import Theorems.Thm_MvFormalGroup_CartierModule_map_injective_of_finite_quotient
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebung_iterate_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_endAct_varpiEnd_eq_verschiebung_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_addMonoidHom_cartierModule_injective_of_isAlgClosed
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -222,12 +225,12 @@ theorem eq_zero_of_forall_exists_iterate (f : CartierModule p X.F)
   have h0 : ∀ N : ℕ, ∃ t : CartierModule p X.F, (0 : CartierModule p X.F) =
       (∑ m ∈ Finset.range N, (⇑(verschiebung (p := p) (Φ := X.F)))^[m] (0 : CartierModule p X.F)) +
         (⇑(verschiebung (p := p) (Φ := X.F)))^[N] t := fun N =>
-    ⟨0, by simp [iterate_map_zero]⟩
+    ⟨0, by simp⟩
   have hf' : ∀ N : ℕ, ∃ t : CartierModule p X.F, f =
       (∑ m ∈ Finset.range N, (⇑(verschiebung (p := p) (Φ := X.F)))^[m] (0 : CartierModule p X.F)) +
         (⇑(verschiebung (p := p) (Φ := X.F)))^[N] t := fun N => by
     obtain ⟨t, ht⟩ := hf N
-    exact ⟨t, by simpa [iterate_map_zero] using ht⟩
+    exact ⟨t, by simpa using ht⟩
   rw [huniq f hf', ← huniq 0 h0]
 
 theorem eq_zero_of_forall_pow_smul (f : CartierModule p X.F)

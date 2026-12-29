@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_PDivisibleGroup_Basic
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_le_finrank_primitives_of_finrank_eq_pow_of_nsmulAlgHom_eq
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_PDivisibleGroup_Basic
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_le_finrank_primitives_of_finrank_eq_pow_of_nsmulAlgHom_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

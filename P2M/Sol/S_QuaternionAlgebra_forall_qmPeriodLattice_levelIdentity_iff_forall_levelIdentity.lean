@@ -1,8 +1,14 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_forall_qmPeriodLattice_levelIdentity_iff_forall_levelIdentity
 
 set_option autoImplicit false

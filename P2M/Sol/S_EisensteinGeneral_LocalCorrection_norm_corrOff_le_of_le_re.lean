@@ -1,6 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Definitions.Def_EisensteinGeneral_LocalCorrection
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Definitions.Def_EisensteinGeneral_LocalCorrection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_LocalCorrection_norm_corrOff_le_of_le_re
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem norm_cpow_neg_two_mul_le {N : ℕ} (hN : 1 ≤ N) {σ₁ : ℝ} {s : ℂ
   rw [Complex.norm_natCast_cpow_of_pos hN]
   refine Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hN) ?_
   have h' := le_max_right 0 (-σ₁)
-  simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero]
+  simp only [Complex.neg_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero]
   linarith
 
 theorem geomSum_norm_le {χϖ : ℂ} (hχ : ‖χϖ‖ = 1) {N : ℕ} (hN : 1 ≤ N) (M : ℕ) {σ₁ : ℝ} {s : ℂ}

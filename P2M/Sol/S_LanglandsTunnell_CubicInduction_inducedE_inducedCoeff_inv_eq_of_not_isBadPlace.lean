@@ -1,14 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedE_inducedCoeff_inv_eq_of_not_isBadPlace
 
 set_option autoImplicit false
@@ -224,7 +222,7 @@ theorem solution
   have hcoeff0 : (inducedEulerPoly ℚ (inducedCoeff K μ) v).coeff 0 = 1 := by
     rw [hP, coeff_zero_prod]
     exact Finset.prod_eq_one fun w hw => by
-      simp [coeff_sub, coeff_C, coeff_one, coeff_X_pow, Ne.symm (hfne w hw)]
+      simp [coeff_sub, coeff_C, coeff_X_pow, Ne.symm (hfne w hw)]
   have hcoeff3 : (inducedEulerPoly ℚ (inducedCoeff K μ) v).coeff 3 =
       ∏ w ∈ hfin.toFinset, -(inducedCoeff K μ w) := by
     have h30 : (reflect 3 (inducedEulerPoly ℚ (inducedCoeff K μ) v)).coeff 0 =
@@ -233,7 +231,7 @@ theorem solution
     rw [← h30, hrefl, coeff_zero_prod]
     refine Finset.prod_congr rfl fun w hw => ?_
     rw [coeff_reflect, revAt_le (Nat.zero_le _), Nat.sub_zero]
-    simp [coeff_sub, coeff_one, coeff_C_mul, coeff_X_pow, hfne w hw]
+    simp [coeff_sub, coeff_one, coeff_X_pow, hfne w hw]
 
   have hbound : ∀ k, ‖(inducedEulerPoly ℚ (inducedCoeff K μ) v).coeff k‖ ≤ (Nat.choose 3 k : ℝ) := by
     intro k

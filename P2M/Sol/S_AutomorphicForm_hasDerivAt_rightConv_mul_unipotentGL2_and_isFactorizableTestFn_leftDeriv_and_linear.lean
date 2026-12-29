@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasDerivAt_rightConv_mul_unipotentGL2_and_isFactorizableTestFn_leftDeriv_and_linear
 
 set_option autoImplicit false
@@ -82,7 +87,7 @@ theorem continuous_eA_symm : Continuous (eA K).symm := by
       have hy : eA K ((eA K).symm z) = z := RingEquiv.apply_symm_apply _ _
       have h1 : InfinitePlace.Completion.extensionEmbeddingOfIsReal hw ((eA K).symm z w) = z.1 ⟨w, hw⟩ := by
         have := congrArg (fun p : MS K => p.1 ⟨w, hw⟩) hy
-        simpa [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] using this
+        simpa using this
       apply (InfinitePlace.Completion.isometryEquivRealOfIsReal hw).injective
       rw [IsometryEquiv.apply_symm_apply]
       exact h1
@@ -95,7 +100,7 @@ theorem continuous_eA_symm : Continuous (eA K).symm := by
       have hy : eA K ((eA K).symm z) = z := RingEquiv.apply_symm_apply _ _
       have h1 : InfinitePlace.Completion.extensionEmbedding w ((eA K).symm z w) = z.2 ⟨w, hw'⟩ := by
         have := congrArg (fun p : MS K => p.2 ⟨w, hw'⟩) hy
-        simpa [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] using this
+        simpa using this
       apply (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hw').injective
       rw [IsometryEquiv.apply_symm_apply]
       exact h1
@@ -157,9 +162,9 @@ theorem archEntries_unipotent_mul (s : MS K) (z : GL (Fin 2) (InfiniteAdeleRing 
   have h10 : (!![(1 : InfiniteAdeleRing K), e.symm s; 0, 1] : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 0 = 0 := rfl
   have h11 : (!![(1 : InfiniteAdeleRing K), e.symm s; 0, 1] : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 1 = 1 := rfl
   fin_cases i
-  · simp only [Fin.zero_eta, Fin.isValue, map_add, map_mul, ↓reduceIte]
+  · simp only [Fin.zero_eta, map_add, map_mul, ↓reduceIte]
     rw [h00, h01, map_one, one_mul, RingEquiv.apply_symm_apply]
-  · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, add_zero]
+  · simp only [Fin.mk_one, one_ne_zero, ↓reduceIte, add_zero]
     rw [h10, h11, zero_mul, one_mul, zero_add]
 
 section Curve
@@ -384,5 +389,5 @@ theorem solution
     beta_reduce
     rw [hL v y, Lf_zero]
   · rw [hL, hL, hL, Lf_zero, Lf_zero, Lf_zero]
-    simp only [Φv, N_add_smul, neg_add, map_add, map_neg, map_smul, Complex.real_smul]
+    simp only [Φv, N_add_smul, map_add, map_neg, map_smul, Complex.real_smul]
     ring

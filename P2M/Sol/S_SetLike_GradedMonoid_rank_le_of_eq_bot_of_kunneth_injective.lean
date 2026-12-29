@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SetLike_GradedMonoid_rank_le_of_eq_bot_of_kunneth_injective
 
 set_option autoImplicit false

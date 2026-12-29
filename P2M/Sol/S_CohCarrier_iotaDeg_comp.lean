@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_iotaDeg_comp
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem solution {M₁ M₂ M₃ d₁ d₂ : ℕ} {H₁ : Subgroup (ZMod M₁)ˣ
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Fin.isValue]
+      Matrix.cons_val_one]
   · rfl
   · push_cast; ring
   · push_cast

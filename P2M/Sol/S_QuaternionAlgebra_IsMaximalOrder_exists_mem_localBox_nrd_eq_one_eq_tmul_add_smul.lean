@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_BaseChange
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_nrd_eq_det_of_ringEquiv
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_mem_localBox_iff_of_isIndefiniteRamifiedExactlyAt_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_BaseChange
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_nrd_eq_det_of_ringEquiv
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_mem_localBox_iff_of_isIndefiniteRamifiedExactlyAt_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_mem_localBox_nrd_eq_one_eq_tmul_add_smul
 
 set_option autoImplicit false
@@ -126,11 +130,11 @@ theorem solution
       field_simp
       rw [hd]; ring
     ext i j : 1
-    fin_cases i <;> fin_cases j <;> simp [hD, hF, Matrix.diagonal, Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> simp [hD, hF, Matrix.one_apply]
     linear_combination h00
   have hSdet : (C * D).det = 1 := by
     rw [Matrix.det_mul, hCdet, hD, Matrix.det_diagonal]
-    simp [Fin.prod_univ_two, hd0]
+    simp [hd0]
   have hSint : ∀ i j, (C * D) i j ∈ v.adicCompletionIntegers ℚ := by
     intro i j
     rw [hD, Matrix.mul_diagonal]
@@ -141,7 +145,7 @@ theorem solution
     intro i j
     rw [hF, Matrix.mul_diagonal]
     fin_cases j
-    · simpa using mul_mem (hCint i 0) (mul_mem (neg_mem hkO) hdinvO)
+    · exact mul_mem (hCint i 0) (mul_mem (neg_mem hkO) hdinvO)
     · simp
   set s := φ.symm (C * D) with hs
   have hφs : φ s = C * D := φ.apply_symm_apply _

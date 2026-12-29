@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_list_prod_elementary_tmul_one_mul_eq_of_mem_asIdeal
 
 set_option autoImplicit false
@@ -28,9 +34,9 @@ def W (l : List (Bool × A)) : Matrix (Fin 2) (Fin 2) A := (l.map E).prod
   simp [W]
 
 theorem W_append (l l' : List (Bool × A)) : W (l ++ l') = W l * W l' := by
-  simp [W, List.map_append, List.prod_append]
+  simp [W, List.prod_append]
 
-theorem W_singleton (e : Bool × A) : W [e] = E e := by simp [W]
+theorem W_singleton (e : Bool × A) : W [e] = E e := by simp
 
 theorem fin_two_eq {a b c d a' b' c' d' : A} (h₁ : a = a') (h₂ : b = b') (h₃ : c = c') (h₄ : d = d') :
     !![a, b; c, d] = !![a', b'; c', d'] := by
@@ -98,8 +104,7 @@ theorem mul_mem_localBox (hmul : ∀ x ∈ Λ, ∀ y ∈ Λ, x * y ∈ Λ) {x y 
     have hle : Submodule.localBox Λ v ≤ (Submodule.localBox Λ v).comap (AddMonoidHom.mulRight (z' ⊗ₜ[ℚ] c')) := by
       rw [Submodule.localBox, AddSubgroup.closure_le]
       rintro _ ⟨z, hz, c, hc, rfl⟩
-      simp only [AddSubgroup.coe_comap, Set.mem_preimage, AddMonoidHom.coe_mulRight, SetLike.mem_coe,
-        Algebra.TensorProduct.tmul_mul_tmul]
+      simp only [AddSubgroup.coe_comap, Set.mem_preimage, AddMonoidHom.coe_mulRight, Algebra.TensorProduct.tmul_mul_tmul]
       exact tmul_mem_localBox Λ v (hmul z hz z' hz') ((v.adicCompletionIntegers ℚ).toSubring.mul_mem hc hc')
     exact hle hx
   have hle : Submodule.localBox Λ v ≤ (Submodule.localBox Λ v).comap (AddMonoidHom.mulLeft x) := by
@@ -200,10 +205,10 @@ omit hone hmul in
 theorem E_eq_one_add_single (b : Bool) (t : Dv) :
     E (b, t) = 1 + Matrix.single (if b then (0 : Fin 2) else 1) (if b then (1 : Fin 2) else 0) t := by
   cases b
-  · simp only [E, Bool.false_eq_true, ↓reduceIte, one_eq]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single_apply]
+  · simp only [E, Bool.false_eq_true, ↓reduceIte]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
   · simp only [E, ↓reduceIte, one_eq]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.single_apply]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
 
 omit hone hmul in
 theorem mul_single_mul_apply (P Q : Matrix (Fin 2) (Fin 2) Dv) (i₀ j₀ : Fin 2) (t : Dv) (i j : Fin 2) :

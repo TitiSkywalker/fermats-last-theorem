@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_sheaf_smallFppfTopology_specInt_sectionsEquiv_algHom
 
 set_option autoImplicit false
@@ -237,7 +243,7 @@ theorem homOfRingHom_ringHomOfHom {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X 
 
 theorem ringHomOfHom_comp {X Y : Scheme.{u}} (g : Y ⟶ X) {R : CommRingCat.{u}}
     (f : X ⟶ Spec R) : ringHomOfHom (g ≫ f) = ringHomOfHom f ≫ Scheme.Γ.map g.op := by
-  simp only [ringHomOfHom, Scheme.Γ_map_op, Category.assoc]
+  simp only [Scheme.Γ_map_op, Category.assoc]
   rfl
 
 end Geometry

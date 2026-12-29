@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_eq_map_comap_includeLeft_of_forall_map_eq_of_sum_mul_smul_eq
 
 set_option autoImplicit false
@@ -17,12 +23,12 @@ private noncomputable def g (γ : Γ) : S ⊗[W] W' →ₐ[S] S ⊗[W] W' :=
 
 omit [Fintype Γ] in
 private theorem g_tmul (γ : Γ) (a : S) (w : W') : g S γ (a ⊗ₜ[W] w) = a ⊗ₜ[W] (γ • w) := by
-  simp [g, Algebra.TensorProduct.map_tmul]
+  simp [g]
 
 private noncomputable def Tr (m : S ⊗[W] W') : S ⊗[W] W' := ∑ γ : Γ, g S γ m
 
 private theorem Tr_add (m₁ m₂ : S ⊗[W] W') : Tr (Γ := Γ) S (m₁ + m₂) = Tr (Γ := Γ) S m₁ + Tr (Γ := Γ) S m₂ := by
-  simp [Tr, map_add, Finset.sum_add_distrib]
+  simp [Tr, Finset.sum_add_distrib]
 
 private theorem Tr_zero : Tr (Γ := Γ) S (0 : S ⊗[W] W') = 0 := by simp [Tr]
 

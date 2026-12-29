@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Theorems.Thm_ModularCurve_coe_qExpansion_normalizedDerivOfComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Theorems.Thm_ModularCurve_coe_qExpansion_normalizedDerivOfComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_rankinCohen_one_qExpansion_eq
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber
@@ -23,7 +28,7 @@ p2m_open "ModularForm"
 
 theorem det_coe_SL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
   have := Matrix.SpecialLinearGroup.det_coe (γ.map (Int.castRingHom ℝ))
-  simpa using this
+  exact this
 
 theorem denom_SL (γ : SL(2, ℤ)) (z : ℂ) :
     denom (γ : GL (Fin 2) ℝ) z = ((γ 1 0 : ℤ) : ℂ) * z + ((γ 1 1 : ℤ) : ℂ) := by
@@ -42,7 +47,7 @@ theorem hasDerivAt_comp_smul {F : ℍ → ℂ} (hF : MDiff F) (γ : SL(2, ℤ)) 
   convert this using 1 <;> first
     | with_reducible_and_instances rfl
     | rfl
-    | (ext z; simp only [Function.comp_apply, ofComplex_apply]; done)
+    | (ext z; simp only [Function.comp_apply]; done)
     | (ext z; simp only [Function.comp_apply, ofComplex_apply]; rfl)
     | (rw [det_coe_SL]; push_cast; ring)
 
@@ -223,8 +228,7 @@ section
 variable (h1 : (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods)
 include h1
 
-theorem periodic_coe {k : ℤ} (f : ModularForm Γ k) : Function.Periodic (⇑f ∘ ofComplex) 1 := by
-  simpa using SlashInvariantFormClass.periodic_comp_ofComplex f h1
+theorem periodic_coe {k : ℤ} (f : ModularForm Γ k) : Function.Periodic (⇑f ∘ ofComplex) 1 := SlashInvariantFormClass.periodic_comp_ofComplex f h1
 
 theorem analyticAt_cuspFunction {k : ℤ} (f : ModularForm Γ k) :
     AnalyticAt ℂ (cuspFunction 1 (f : ℍ → ℂ)) 0 :=
@@ -233,7 +237,7 @@ theorem analyticAt_cuspFunction {k : ℤ} (f : ModularForm Γ k) :
 theorem analyticAt_cuspFunction_D [Γ.FiniteIndex] {k : ℤ} (f : ModularForm Γ k) :
     AnalyticAt ℂ (cuspFunction 1 (D (f : ℍ → ℂ))) 0 := by
   have := analyticAt_cuspFunction_zero (h := 1) (f := D (f : ℍ → ℂ)) one_pos
-    (by simpa using periodic_D (periodic_coe h1 f))
+    (periodic_D (periodic_coe h1 f))
     (Derivative.normalizedDerivOfComplex_mdifferentiable (ModularFormClass.holo f))
     (isBoundedAtImInfty_D (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f))
   exact this
@@ -241,7 +245,7 @@ theorem analyticAt_cuspFunction_D [Γ.FiniteIndex] {k : ℤ} (f : ModularForm Γ
 theorem qExpansion_D_coe [Γ.FiniteIndex] {k : ℤ} (f : ModularForm Γ k) :
     qExpansion 1 (D (f : ℍ → ℂ)) =
       PowerSeries.mk fun n : ℕ => (n : ℂ) * (qExpansion 1 (f : ℍ → ℂ)).coeff n :=
-  qExpansion_D (by simpa using periodic_coe h1 f) (ModularFormClass.holo f)
+  qExpansion_D (periodic_coe h1 f) (ModularFormClass.holo f)
     (ModularFormClass.bdd_at_infty f)
 
 theorem qExpansion_rankinCohen [Γ.FiniteIndex] (g : ModularForm Γ k₁) (h : ModularForm Γ k₂) :

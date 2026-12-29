@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Theorems.Thm_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Theorems.Thm_AutomorphicForm_WindingDatum_exists_forall_summable_norm_fibreTerm_and_norm_fibreCoeff_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindingDatum_sum_mul_coeff_eq_tsum_mul_tsum
 
 set_option autoImplicit false

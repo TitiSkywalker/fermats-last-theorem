@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_order_ffEquiv_symm_nonneg_of_placeOfPoint_eq_cuspInftyFull
 set_option autoImplicit false
 noncomputable section

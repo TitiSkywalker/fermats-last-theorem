@@ -1,28 +1,29 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Theorems.Thm_HopfAlgebra_evalQuot_bijective_of_forall_exists_comp_eq
-import Theorems.Thm_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
-import Theorems.Thm_HopfOrder_finite_and_comul_mem_and_antipode_mem_and_counit_mem_range_comp_includeRight
-import Theorems.Thm_HopfOrder_isHopfOrder_comap_hopfKer
-import Theorems.Thm_HopfOrder_isHopfOrder_map
-import Theorems.Thm_HopfOrder_finrank_eq_finrank
-import Theorems.Thm_HopfOrder_finrank_eq_finrank_comap_hopfKer_mul_finrank_map
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Theorems.Thm_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
-import Theorems.Thm_HopfOrder_exists_equiv_algHom_apply_eq_and_toConv_mul
-import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
-import Theorems.Thm_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import Theorems.Thm_HopfAlgebra_evalQuot_bijective_of_forall_exists_comp_eq
+public import Theorems.Thm_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
+public import Theorems.Thm_HopfOrder_finite_and_comul_mem_and_antipode_mem_and_counit_mem_range_comp_includeRight
+public import Theorems.Thm_HopfOrder_isHopfOrder_comap_hopfKer
+public import Theorems.Thm_HopfOrder_isHopfOrder_map
+public import Theorems.Thm_HopfOrder_finrank_eq_finrank
+public import Theorems.Thm_HopfOrder_finrank_eq_finrank_comap_hopfKer_mul_finrank_map
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+public import Theorems.Thm_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf
+public import Theorems.Thm_HopfOrder_exists_equiv_algHom_apply_eq_and_toConv_mul
+public import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+public import Theorems.Thm_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
+public import Theorems.Thm_AlgHom_exists_eq_comp_evalAlgHom_of_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_model_points_genericFibre_of_finite_flat_of_inertiaStable_step
 
 set_option autoImplicit false
@@ -125,7 +126,7 @@ theorem toConv_mem_of_forall_mem_vanishingIdeal [Finite ↥S] (hbij : Function.B
   let ψ : (↥S → L) →ₐ[L] L := μt.comp (E.symm : (↥S → L) →ₐ[L] L ⊗[F] pointQuot S)
   obtain ⟨s, φ₀, hψ⟩ :=
     AlgHom.exists_eq_comp_evalAlgHom_of_isDomain (K := L) (Ω := L) (A := fun _ : ↥S => L) ψ
-  have hφ₀ : ∀ x : L, φ₀ x = x := fun x => by simpa using φ₀.commutes x
+  have hφ₀ : ∀ x : L, φ₀ x = x := fun x => φ₀.commutes x
   have key : ∀ a : A₀, μ a = (ofConv s.1) a := by
     intro a
     have h1 : μ a = μt ((1 : L) ⊗ₜ[F] Ideal.Quotient.mk (vanishingIdealOfPoints (ptSet S)) a) := by
@@ -840,7 +841,7 @@ theorem toConv_comp_comp_hopfKer_val_eq_one [Coalgebra.IsCocomm F A'] [Module.Fl
   congr 1
   apply AlgHom.ext
   intro s
-  simp only [AlgHom.coe_comp, Function.comp_apply, Subalgebra.coe_val, Bialgebra.counitAlgHom_apply,
+  simp only [AlgHom.coe_comp, Subalgebra.coe_val, Bialgebra.counitAlgHom_apply,
     HopfAlgebra.HopfKerHopf.counit_coe]
   change χ (ρ (s : A')) = algebraMap F L (Coalgebra.counit (R := F) (s : A'))
   rw [map_eq_algebraMap_counit_of_mem_hopfKer ρ s.2, AlgHom.commutes]
@@ -1465,7 +1466,7 @@ theorem coe_ratLocalizedAt_mem (hp : p.Prime) (hirr : Irreducible ((p : ℕ) : �
   have hcoe : ((↑(u⁻¹ : (↥P)ˣ) : ↥P) : AlgebraicClosure ℚ) = ((((x : ℚ).den : ℕ) : AlgebraicClosure ℚ))⁻¹ := by
     apply eq_inv_of_mul_eq_one_left
     have h := congrArg (fun z : ↥P => (z : AlgebraicClosure ℚ)) u.inv_mul
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one, hu] at h
+    simp only [MulMemClass.coe_mul, hu] at h
     exact h
   rw [hx, ← hcoe]
   exact P.mul_mem _ _ (intCast_mem P _) (SetLike.coe_mem _)

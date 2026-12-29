@@ -1,21 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_units_nrd_eq_prime_forall_mem_localBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_det_ringEquiv_tmul_one_eq_algebraMap_nrd
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_mem_finiteIdeleStabilizer_forall_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_and_eq_finiteIdeleDiagonal_mul_mul_of_forall_nrd_eq_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_units_nrd_eq_prime_forall_mem_localBox
+public import Theorems.Thm_QuaternionAlgebra_det_ringEquiv_tmul_one_eq_algebraMap_nrd
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CerednikDrinfeld_exists_units_finiteIdele_primeHeckeSet_meetOrder_eq_tmul_one_of_not_dvd
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
@@ -65,7 +61,7 @@ theorem natCast_not_mem_of_ne {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p
   intro hqv
   have hcop : IsCoprime (p : 𝓞 ℚ) (q : 𝓞 ℚ) := by
     have := (Nat.isCoprime_iff_coprime.mpr ((Nat.coprime_primes hp hq).mpr hpq) : IsCoprime (p : ℤ) (q : ℤ))
-    simpa using this.map (Int.castRingHom (𝓞 ℚ))
+    exact this.map (Int.castRingHom (𝓞 ℚ))
   obtain ⟨x, y, hxy⟩ := hcop
   apply v.isPrime.ne_top
   rw [Ideal.eq_top_iff_one, ← hxy]

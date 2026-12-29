@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_ArchWeightOne_central_eq_coe_of_forall_mdifferentiable
-import Theorems.Thm_AutomorphicForm_ArchWeightOne_intervalIntegral_exp_neg_mul_translate_rotation_eq
-import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_ArchWeightOne_central_eq_coe_of_forall_mdifferentiable
+public import Theorems.Thm_AutomorphicForm_ArchWeightOne_intervalIntegral_exp_neg_mul_translate_rotation_eq
+public import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_isArchHolomorphicAt_of_forall_exists_setLIntegral_sub_sum_holomorphic_translate_sq_lt
@@ -121,7 +126,7 @@ theorem rotAB_mem (a b : ℝ) (hab : a ^ 2 + b ^ 2 = 1) : rotAB a b hab ∈ rowI
   rw [mem_rowIsometrySubgroup₀_iff]
   have hdet : ((rotAB a b hab : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     show Matrix.det !![a, b; -b, a] = 1
-    rw [Matrix.det_fin_two_of]; nlinarith [hab]
+    rw [Matrix.det_fin_two_of]; linarith [hab]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
@@ -141,7 +146,7 @@ theorem archWeightOneAt_toW_rotAB (a b : ℝ) (hab : a ^ 2 + b ^ 2 = 1) :
     ((archWeightOneAt hw ⟨toW hw (rotAB a b hab), toW_rotAB_mem hw a b hab⟩ : ℂˣ) : ℂ)
       = ⟨a, b⟩ := by
   show firstRowℂ _ = _
-  simp only [firstRowℂ, rowIsometrySubgroup₀Map, MonoidHom.coe_mk, OneHom.coe_mk,
+  simp only [firstRowℂ, MonoidHom.coe_mk, OneHom.coe_mk,
     glEquivOfRingEquiv_apply_entry]
   apply Complex.ext
   · show (eR hw) ((toW hw (rotAB a b hab) : Matrix (Fin 2) (Fin 2) w.Completion) 0 0) = a
@@ -412,17 +417,17 @@ theorem continuous_iwasawaSectionGL : Continuous (fun z : UpperHalfPlane => iwas
     fin_cases i <;> fin_cases j
     · simpa [iwasawaSectionGL] using UpperHalfPlane.continuous_im
     · simpa [iwasawaSectionGL] using UpperHalfPlane.continuous_re
-    · simp [iwasawaSectionGL]; exact continuous_const
-    · simp [iwasawaSectionGL]; exact continuous_const
+    · simp; exact continuous_const
+    · simp; exact continuous_const
   · have hinv : ∀ z : UpperHalfPlane, (((iwasawaSectionGL z)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
         = !![(z.im : ℝ)⁻¹, -(z.re : ℝ) * (z.im : ℝ)⁻¹; 0, 1] := by
       intro z
       have hdet : (!![(z.im : ℝ), (z.re : ℝ); 0, 1] : Matrix (Fin 2) (Fin 2) ℝ).det = z.im := by
-        simp [Matrix.det_fin_two_of]
+        simp
       rw [Matrix.coe_units_inv]
       show (!![(z.im : ℝ), (z.re : ℝ); 0, 1] : Matrix (Fin 2) (Fin 2) ℝ)⁻¹ = _
       rw [Matrix.inv_def, hdet, Matrix.adjugate_fin_two_of, Ring.inverse_eq_inv']
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply] <;> field_simp
+      ext i j; fin_cases i <;> fin_cases j <;> simp <;> field_simp
     simp_rw [hinv]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j
@@ -461,7 +466,7 @@ theorem continuous_coeff : Continuous coeff := by
       have h1 : (m 1 1 : ℝ) = -(m 0 0 : ℝ) := by linarith
       have h2 : (m 1 0 : ℝ) = (m 0 1 : ℝ) := by linarith
       rw [h1, h2] at hm
-      nlinarith [sq_nonneg (m 0 0 : ℝ), sq_nonneg (m 0 1 : ℝ)]
+      linarith [sq_nonneg (m 0 0 : ℝ), sq_nonneg (m 0 1 : ℝ)]
     have hnum : Continuous fun m : GL (Fin 2) ℝ =>
         (2 * (((Matrix.GeneralLinearGroup.det m : ℝˣ) : ℝ) : ℂ)) :=
       continuous_const.mul (Complex.continuous_ofReal.comp hdet)
@@ -502,8 +507,8 @@ theorem continuous_rot : Continuous rot := by
       show (!![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] : Matrix (Fin 2) (Fin 2) ℝ) *
         !![Real.cos (-θ), Real.sin (-θ); -Real.sin (-θ), Real.cos (-θ)] = 1
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_neg, Real.sin_neg] <;>
-        nlinarith [Real.cos_sq_add_sin_sq θ]
+        simp [Matrix.mul_apply, Real.cos_neg, Real.sin_neg] <;>
+        linarith [Real.cos_sq_add_sin_sq θ]
     simp_rw [hinv]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
@@ -520,7 +525,7 @@ theorem Pint_of_weightOne {f : AdelicGL2 (𝓞 K) K → ℂ}
       ← mul_assoc]
     have : Complex.exp (-(θ * Complex.I)) * (⟨Real.cos θ, Real.sin θ⟩ : ℂ) = 1 := by
       rw [show (⟨Real.cos θ, Real.sin θ⟩ : ℂ) = Complex.exp (θ * Complex.I) by
-        apply Complex.ext <;> simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]]
+        apply Complex.ext <;> simp [Complex.exp_ofReal_mul_I_im]]
       rw [← Complex.exp_add]; simp
     rw [this, one_mul]
   simp_rw [hint]
@@ -588,7 +593,7 @@ theorem enorm_conv_le {V₀ C : Set (AdelicGL2 (𝓞 K) K)} (hV₀ : IsCompact V
           (∫⁻ y in V₀, ‖(α y : ℂ)‖ₑ ^ (2 : ℝ) ∂μK K) ^ (1 / 2 : ℝ) := by
         have := ENNReal.lintegral_mul_le_Lp_mul_Lq ((μK K).restrict V₀)
           Real.HolderConjugate.two_two hFm hαm
-        simpa using this
+        exact this
     _ ≤ _ := by
         refine mul_le_mul_left (ENNReal.rpow_le_rpow ?_ (by norm_num)) _
 
@@ -613,7 +618,7 @@ theorem exists_nhds_norm_conv_sub_le {V₀ C : Set (AdelicGL2 (𝓞 K) K)} (hV�
   obtain ⟨u, v, hu, hv, hCu, h1v, huv⟩ := generalized_tube_lemma hC (isCompact_singleton (x := (1 :
     AdelicGL2 (𝓞 K) K))) (n := {p : AdelicGL2 (𝓞 K) K × AdelicGL2 (𝓞 K) K | ‖f (p.1 * p.2) - f p.1‖ < ε})
     (isOpen_lt ((hf.comp continuous_mul).sub (hf.comp continuous_fst)).norm continuous_const)
-    (by rintro ⟨x, y⟩ ⟨hx, hy⟩; simp only [Set.mem_singleton_iff] at hy; subst hy; simpa using hε)
+    (by rintro ⟨x, y⟩ ⟨hx, hy⟩; simp only at hy; subst hy; simpa using hε)
   refine ⟨v, hv.mem_nhds (h1v rfl), fun α hαc hα0 hαv hαV hα1 x hx => ?_⟩
   have hV₀m : MeasurableSet V₀ := hV₀.isClosed.measurableSet
   have hint : IntegrableOn (fun y => f (x * y) * (α y : ℂ)) V₀ (μK K) :=
@@ -687,7 +692,7 @@ theorem Pint_conv_translate {V₀ : Set (AdelicGL2 (𝓞 K) K)} (hV₀ : IsCompa
       have hsub : {p : ℝ × AdelicGL2 (𝓞 K) K | ¬p ∈ Set.Ioc (0 : ℝ) (2 * Real.pi) ×ˢ V₀}
           ⊆ (Set.Ioc (0 : ℝ) (2 * Real.pi))ᶜ ×ˢ Set.univ ∪ Set.univ ×ˢ V₀ᶜ := by
         intro p hp
-        simp only [Set.mem_prod, not_and_or, Set.mem_setOf_eq] at hp
+        simp only [Set.mem_prod, not_and_or] at hp
         rcases hp with hp | hp
         · exact Or.inl ⟨hp, trivial⟩
         · exact Or.inr ⟨trivial, hp⟩
@@ -878,7 +883,7 @@ theorem norm_slice_sub_le {f₁ f₂ : AdelicGL2 (𝓞 K) K → ℂ} {x : Adelic
     (hδ : ∀ θ : ℝ, θ ∈ Set.Icc 0 (2 * Real.pi) → ‖f₁ (x * iotaR hw (rot θ)) - f₂ (x * iotaR hw (rot θ))‖ ≤ δ) :
     dist (c * Pint hw f₁ x) (c * Pint hw f₂ x) ≤ M * (δ * (2 * Real.pi)) := by
   rw [dist_eq_norm, ← mul_sub, norm_mul, ← Pint_sub hw h₁ h₂]
-  have hP := norm_Pint_le hw (f := f₁ - f₂) (x := x) (ε := δ) (fun θ hθ => by simpa using hδ θ hθ)
+  have hP := norm_Pint_le hw (f := f₁ - f₂) (x := x) (ε := δ) (fun θ hθ => hδ θ hθ)
   have hδ0 : 0 ≤ δ * (2 * Real.pi) :=
     le_trans (norm_nonneg _) hP
   exact mul_le_mul hc hP (norm_nonneg _) ((norm_nonneg c).trans hc)
@@ -896,7 +901,7 @@ theorem final_arith {M ε : ℝ} (hM : 0 ≤ M) (hε : 0 < ε) :
   rw [show M * (ε / (2 * (M * (2 * Real.pi) + 1)) * (2 * Real.pi))
       = ε * ((M * (2 * Real.pi)) / (2 * (M * (2 * Real.pi) + 1))) by field_simp]
   have h1 : (M * (2 * Real.pi)) / (2 * (M * (2 * Real.pi) + 1)) < 1 := by
-    rw [div_lt_one hden]; nlinarith
+    rw [div_lt_one hden]; linarith
   calc ε * ((M * (2 * Real.pi)) / (2 * (M * (2 * Real.pi) + 1))) < ε * 1 :=
         mul_lt_mul_of_pos_left h1 hε
     _ = ε := mul_one ε
@@ -952,7 +957,7 @@ theorem differentiableOn_sl_conv (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (�
     isLsXi_sub_sum (fun i => (hψ n i).2.1) hLs' (xs n)
   have hFn_D : ∀ n, ∫⁻ y in ⋃ x ∈ T, (· * x) '' centreCutSiegelSet K c u d₁ d₂,
       ‖Fn n y‖ₑ ^ (2 : ℝ) ∂μK K < ((n : ℝ≥0∞) + 1)⁻¹ := fun n => by
-    simpa [hFn, hhfun, enorm_eq_nnnorm] using hsl n
+    simpa [hhfun, enorm_eq_nnnorm] using hsl n
 
   have hdiffn : ∀ n, DifferentiableOn ℂ (sl hw (conv K V₀ (hfun n) α.1) g) {z : ℂ | 0 < z.im} := by
     intro n
@@ -1008,14 +1013,14 @@ theorem differentiableOn_sl_conv (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (�
       have h1 : Filter.Tendsto (fun n : ℕ => ((n : ℝ≥0∞) + 1)⁻¹) Filter.atTop (nhds 0) := by
         have := ENNReal.tendsto_inv_nat_nhds_zero.comp (Filter.tendsto_add_atTop_nat 1)
         refine this.congr fun n => ?_
-        simp [Function.comp]
+        simp
       have h2 : Filter.Tendsto (fun n : ℕ => ENNReal.ofReal N * ((n : ℝ≥0∞) + 1)⁻¹) Filter.atTop
           (nhds 0) := by
         simpa using ENNReal.Tendsto.const_mul h1 (Or.inr ENNReal.ofReal_ne_top)
       have h3 : Filter.Tendsto (fun n : ℕ => (ENNReal.ofReal N * ((n : ℝ≥0∞) + 1)⁻¹) ^ (1 / 2 : ℝ))
           Filter.atTop (nhds 0) := by
         have := ((ENNReal.continuous_rpow_const (y := (1 / 2 : ℝ))).tendsto 0).comp h2
-        simp [ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 1 / 2)] at this ⊢
+        simp at this ⊢
         exact this
       simpa [he] using ENNReal.Tendsto.mul_const h3 (Or.inr hAα)
     set δ := ε / (2 * (M * (2 * Real.pi) + 1)) with hδdef
@@ -1030,7 +1035,7 @@ theorem differentiableOn_sl_conv (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (�
       have h2 : ∫⁻ y in C' * V₀, ‖Fn n y‖ₑ ^ (2 : ℝ) ∂μK K ≤ ENNReal.ofReal N * ((n : ℝ≥0∞) + 1)⁻¹ := by
         have h := hN (Fn n) (hFn_Ls n) (hFn_cont n)
         have hD := (hFn_D n).le
-        simp only [enorm_eq_nnnorm, ENNReal.rpow_ofNat] at hD ⊢
+        simp only [ENNReal.rpow_ofNat] at hD ⊢
         exact h.trans (mul_le_mul' le_rfl hD)
       have h3 : ‖conv K V₀ (Fn n) α.1 x'‖ₑ < ENNReal.ofReal δ := by
         refine lt_of_le_of_lt (h1.trans ?_) hn

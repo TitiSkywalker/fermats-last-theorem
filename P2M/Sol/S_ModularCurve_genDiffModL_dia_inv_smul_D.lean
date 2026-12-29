@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_genDiffModL_dia_inv_smul_D
 
 set_option autoImplicit false

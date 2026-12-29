@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
 
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_conjBlock_of_mulConvGaussian_profile
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_conjBlock_of_mulConvGaussian_profile
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integral_postGaussian_torusTriple_conjBlock_eq_mul_prod_GammaR_of_twoSheetProfile
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem injOn_div {y : ℝ} (hy : 0 < y) : InjOn (fun t : ℝ => y / t) (Ioi 0) 
   have ha0 : (a : ℝ) ≠ 0 := ne_of_gt ha
   have hb0 : (b : ℝ) ≠ 0 := ne_of_gt hb
   field_simp at hab
-  nlinarith [hab]
+  linarith [hab]
 
 theorem G_swap (p q : ℂ) {t : ℝ} (ht : 0 < t) :
     (∫ r in Ioi (0:ℝ), ((r : ℂ) ^ p * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
@@ -268,8 +273,7 @@ theorem pointwiseW (χ f W : ℝ → ℂ) (cC cE u₀ cP ρ GQA GQB GA GB b₀ b
       ((Real.exp (-(Real.pi / y₁ ^ 2)) : ℝ) : ℂ) * ((Real.exp (-(Real.pi / y₂ ^ 2)) : ℝ) : ℂ) := by
     rw [← Complex.ofReal_mul, ← Real.exp_add]; congr 2; ring
   rw [hEt1, hEt2, hEt3, hEt4, hE12, hE12']
-  simp only [abs_neg, abs_inv, abs_mul, abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, neg_sq, inv_neg,
-    one_pow, mul_one]
+  simp only [abs_neg, abs_inv, abs_mul, abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, neg_sq, one_pow, mul_one]
   have hIn : ∀ x : ℂ, x * (-Complex.I * ((-1 : ℝ) : ℂ)) ^ n * (-Complex.I * ((y₂ : ℝ) : ℂ)) ^ n =
       x * ((y₂ : ℝ) : ℂ) ^ n := by
     intro x
@@ -517,11 +521,11 @@ theorem assembleW (p₁ p₂ q₁ q₂ u₀ cP cE ρ : ℂ) (a₀ : ZMod 2) (n :
   have hbal2 : (-u₀ - 1) - (-u₀ - cP - 2 * s - 2) = 2 * (s - 1 / 2) + 2 + p₁ + p₂ := by rw [hcP]; ring
   have hK8pp := LanglandsTunnell.integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
     p₁ p₂ (q₁) (q₂ + 1) (s - 1 / 2) (-u₀ - 1) (-u₀ - cP - 2 * s - 2) hbal2
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
   have hbal1 : (-u₀ - 1) - (-u₀ - cP - 2 * s - 3) = 2 * (s - 1 / 2) + 2 + (p₁ + 1) + p₂ := by rw [hcP]; ring
   have hK8p := LanglandsTunnell.integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
     (p₁ + 1) p₂ (q₁ + 1) (q₂) (s - 1 / 2) (-u₀ - 1) (-u₀ - cP - 2 * s - 3) hbal1
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith) (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re]; linarith)
   have eA1 : Complex.Gammaℝ (s - 1 / 2 - (-u₀ - 1) + p₁ + 1) = Complex.Gammaℝ (s + 1 / 2 + ((p₁ + u₀) + 1)) := by
     congr 1; ring
   have eA1' : Complex.Gammaℝ (s - 1 / 2 - (-u₀ - 1) + (p₁ + 1)) = Complex.Gammaℝ (s + 1 / 2 + ((p₁ + u₀) + 1)) := by
@@ -567,7 +571,7 @@ theorem assembleW (p₁ p₂ q₁ q₂ u₀ cP cE ρ : ℂ) (a₀ : ZMod 2) (n :
   have hwre : 0 < (cP + cE + 2 * s + n + 1).re := by
     rw [hce, hn]
     simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re,
-      Nat.cast_zero, Complex.zero_re, zero_mul, sub_zero]
+      Nat.cast_zero, Complex.zero_re, sub_zero]
     linarith
   have hw0 : (cP + cE + 2 * s + n + 1) ≠ 0 := by
     intro h; rw [h, Complex.zero_re] at hwre; exact lt_irrefl _ hwre
@@ -601,7 +605,7 @@ theorem quasiChar_neg (u : ℂ) (a : ZMod 2) (x : ℝ) (hx : x ≠ 0) :
   rcases ha with h | h
   · subst h; simp
   · subst h
-    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg, SignType.coe_neg]
+    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg]
     push_cast
     ring
 
@@ -812,7 +816,7 @@ theorem solution
     have hWA : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ a₀.val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₁ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
       have h := hW a₀ t ht
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_c1c1, add_zero] at h
       exact h
     have hWB : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ (a₀ + 1).val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₂ + 1) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
@@ -823,19 +827,19 @@ theorem solution
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₁ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₂) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ a₀ τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_c1c1, add_zero] at h
       exact h
     have hfB : ∀ τ : ℝ, 0 < τ → D.W (ArchR.diagOne τ) + (-1 : ℂ) ^ (a₀ + 1).val * D.W (ArchR.diagOne (-τ)) =
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₂ + 1) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ (a₀ + 1) τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_cc1, add_zero] at h
       exact h
     obtain ⟨σ, hσ⟩ := coreW ν₁ ν₂ (a₀ + 1) a₀ W hWc hW ν₁ ν₂ a₀ hWA hWB D μ₁ μ₂ (by rw [hP₂]; rfl) ρ hfA hfB a ha1 u₀ cP
       hcP n hn
     refine ⟨σ, fun s hs => ?_⟩
     rw [hσ s hs]
-    simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, neg_one_pow_val_succ]
+    simp only [ss_c1c, ss_cc, ss_cc1, neg_one_pow_val_succ]
     all_goals ring
   ·
     have h2' := h2.symm
@@ -845,7 +849,7 @@ theorem solution
     have hWA : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ a₀.val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₁ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
       have h := hW a₀ t ht
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_c1c1, add_zero] at h
       exact h
     have hWB : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ (a₀ + 1).val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₂ + 1) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
@@ -863,14 +867,14 @@ theorem solution
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₂) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₁ + 1) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ (a₀ + 1) τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_cc, ss_c1c1, ss_cc1, add_zero] at h
       rw [G_swap _ _ hτ] at h
       exact h
     obtain ⟨σ, hσ⟩ := coreW ν₁ ν₂ (a₀ + 1) a₀ W hWc hW ν₁ ν₂ a₀ hWA hWB D μ₂ μ₁ (by rw [hP₂]; show μ₁ + μ₂ = μ₂ + μ₁; rw [add_comm]) ρ hfA hfB a ha1 u₀ cP
       hcP n hn
     refine ⟨σ, fun s hs => ?_⟩
     rw [hσ s hs]
-    simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, neg_one_pow_val_succ]
+    simp only [ss_c1c, ss_cc, ss_cc1, neg_one_pow_val_succ]
     all_goals ring
   ·
     have h1' := h1.symm
@@ -880,32 +884,32 @@ theorem solution
     have hWA : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ a₀.val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₂ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
       have h := hW a₀ t ht
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_cc1, add_zero] at h
       rw [G_swap _ _ ht] at h
       exact h
     have hWB : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ (a₀ + 1).val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₁ + 1) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
       have h := hW (a₀ + 1) t ht
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_cc1, add_zero] at h
       rw [G_swap _ _ ht] at h
       exact h
     have hfA : ∀ τ : ℝ, 0 < τ → D.W (ArchR.diagOne τ) + (-1 : ℂ) ^ a₀.val * D.W (ArchR.diagOne (-τ)) =
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₁ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₂) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ a₀ τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_cc1, add_zero] at h
       exact h
     have hfB : ∀ τ : ℝ, 0 < τ → D.W (ArchR.diagOne τ) + (-1 : ℂ) ^ (a₀ + 1).val * D.W (ArchR.diagOne (-τ)) =
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₁) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₂ + 1) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ (a₀ + 1) τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_cc1, add_zero] at h
       exact h
     obtain ⟨σ, hσ⟩ := coreW ν₁ ν₂ a₀ (a₀ + 1) W hWc hW ν₂ ν₁ a₀ hWA hWB D μ₁ μ₂ (by rw [hP₂]; rfl) ρ hfA hfB a ha1 u₀ cP
       (by rw [hcP, add_comm]) n hn
     refine ⟨σ, fun s hs => ?_⟩
     rw [hσ s hs]
-    simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, neg_one_pow_val_succ]
+    simp only [ss_c1c, ss_cc, ss_cc1, neg_one_pow_val_succ]
     all_goals ring
   ·
     have h1' := h1.symm
@@ -915,34 +919,34 @@ theorem solution
     have hWA : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ a₀.val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₂ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₁) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
       have h := hW a₀ t ht
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_cc1, add_zero] at h
       rw [G_swap _ _ ht] at h
       exact h
     have hWB : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ (a₀ + 1).val * W (-t) = (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (ν₂) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * ((((t) / r : ℝ) : ℂ) ^ (ν₁ + 1) * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro t ht
       have h := hW (a₀ + 1) t ht
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_cc, ss_c1c1, ss_cc1, add_zero] at h
       rw [G_swap _ _ ht] at h
       exact h
     have hfA : ∀ τ : ℝ, 0 < τ → D.W (ArchR.diagOne τ) + (-1 : ℂ) ^ a₀.val * D.W (ArchR.diagOne (-τ)) =
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₂ + 1) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₁) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ a₀ τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_c1c, ss_cc, ss_c1c1, add_zero] at h
       rw [G_swap _ _ hτ] at h
       exact h
     have hfB : ∀ τ : ℝ, 0 < τ → D.W (ArchR.diagOne τ) + (-1 : ℂ) ^ (a₀ + 1).val * D.W (ArchR.diagOne (-τ)) =
         ρ * (τ : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ), ((r : ℂ) ^ (μ₂) * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) * (((τ / r : ℝ) : ℂ) ^ (μ₁ + 1) * (Real.exp (-(Real.pi * (τ / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
       intro τ hτ
       have h := hρ (a₀ + 1) τ hτ
-      simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, add_zero] at h
+      simp only [ss_cc, ss_c1c1, ss_cc1, add_zero] at h
       rw [G_swap _ _ hτ] at h
       exact h
     obtain ⟨σ, hσ⟩ := coreW ν₁ ν₂ a₀ (a₀ + 1) W hWc hW ν₂ ν₁ a₀ hWA hWB D μ₂ μ₁ (by rw [hP₂]; show μ₁ + μ₂ = μ₂ + μ₁; rw [add_comm]) ρ hfA hfB a ha1 u₀ cP
       (by rw [hcP, add_comm]) n hn
     refine ⟨σ, fun s hs => ?_⟩
     rw [hσ s hs]
-    simp only [ss_c1c, ss_cc, ss_c1c1, ss_cc1, neg_one_pow_val_succ]
+    simp only [ss_c1c, ss_cc, ss_cc1, neg_one_pow_val_succ]
     all_goals ring
 
 end

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_denseRange_algebraMap_infiniteAdeleRing_prod_adicCompletion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_denseRange_algebraMap_infiniteAdeleRing_prod_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_eq_one_of_isIdeleClassChar_of_continuous_of_forall_localChar_eq_one
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem supportedProd_snd (t : (v : HeightOneSpectrum (𝓞 F)) → (v.adicCompl
       rw [localUnit_apply_self]
       simp [hv]
     · rw [localUnit_apply_of_ne (𝓞 F) F v (t v) hw, one_mul]
-      simp [Finset.mem_insert, hw]
+      simp [hw]
 
 theorem apply_supportedProd (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (t : (v : HeightOneSpectrum (𝓞 F)) → (v.adicCompletion F)ˣ)
     (T : Finset (HeightOneSpectrum (𝓞 F))) (hT : ∀ v ∈ T, localChar χ v = 1) :
@@ -263,7 +268,7 @@ private theorem _root_.Units.tendsto_of_val_of_inv {α M : Type*} [Monoid M] [To
     {f : α → Mˣ} {u : Mˣ} (h1 : Tendsto (fun a => (f a : M)) l (𝓝 (u : M)))
     (h2 : Tendsto (fun a => (((f a)⁻¹ : Mˣ) : M)) l (𝓝 ((u⁻¹ : Mˣ) : M))) : Tendsto f l (𝓝 u) := by
   rw [Units.isInducing_embedProduct.tendsto_nhds_iff]
-  simp only [Function.comp_def, Units.embedProduct_apply]
+  simp only [Function.comp_def]
   exact h1.prodMk_nhds (MulOpposite.continuous_op.continuousAt.tendsto.comp h2)
 
 p2m_alias "P2MW.S_NumberField_TateGlobal_eq_one_of_isIdeleClassChar_of_continuous_of_forall_localChar_eq_one.Units.tendsto_of_val_of_inv" "Units.tendsto_of_val_of_inv"

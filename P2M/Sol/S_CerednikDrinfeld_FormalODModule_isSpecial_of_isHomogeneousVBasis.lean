@@ -1,14 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isSpecial_of_isHomogeneousVBasis
 
 set_option autoImplicit false
@@ -174,7 +180,7 @@ theorem solution
       intro N
       obtain ⟨w, hw⟩ := hdiv N a
       rw [SModEq.zero, Ideal.span_singleton_pow, smul_eq_mul, Ideal.mul_top, hw]
-      exact Ideal.mem_span_singleton.2 ⟨w k, by simp [Pi.smul_apply, smul_eq_mul]⟩
+      exact Ideal.mem_span_singleton.2 ⟨w k, by simp [smul_eq_mul]⟩
     exact sub_eq_zero.1 hDa
 
   have h0 : ∀ a : Zp2 p, (Λ a).mulVec (t 0) = j a • t 0 :=
@@ -196,7 +202,7 @@ theorem solution
       have hvζ := (Submodule.mem_iInf _).1 hv (teichmuller p ζ)
       rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, hΛ,
         Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, hE 0, hE 1, sub_eq_zero] at hvζ
-      simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, smul_add, smul_smul] at hvζ
+      simp only [Fin.val_one, pow_zero, pow_one, smul_add, smul_smul] at hvζ
 
       have hcoef := sub_eq_zero.2 hvζ
       rw [add_sub_add_comm, ← sub_smul, ← sub_smul] at hcoef
@@ -215,7 +221,7 @@ theorem solution
       have hvζ := (Submodule.mem_iInf _).1 hv (teichmuller p ζ)
       rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, hΛ,
         Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, hE 0, hE 1, hfrob_t, map_pow, sub_eq_zero] at hvζ
-      simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, smul_add, smul_smul] at hvζ
+      simp only [Fin.val_zero, Fin.val_one, pow_zero, smul_add, smul_smul] at hvζ
       have hcoef := sub_eq_zero.2 hvζ
       rw [add_sub_add_comm, ← sub_smul, ← sub_smul] at hcoef
       have h2 := (hpair _ _ hcoef).1

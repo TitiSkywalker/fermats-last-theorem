@@ -1,10 +1,16 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_eq_span_singleton_of_card_eq_sq
 
 theorem solution {p : ℕ} [Fact p.Prime] {V : Type*} [AddCommGroup V] [Module (ZMod p) V]

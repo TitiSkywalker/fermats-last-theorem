@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mul_eq_of_mem_integers_nodeResidueSnd_ne_zero
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mul_eq_of_mem_integers_nodeResidueSnd_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option autoImplicit false

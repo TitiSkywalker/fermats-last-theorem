@@ -1,26 +1,31 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_forall_mem_etaPiece_zero_iff_eq_nMk_sum_smul_of_isCritical_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_forall_mem_etaPiece_one_iff_eq_nMk_sum_smul_of_isCritical_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_of_isHomogeneousVBasis
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_CritChart_isCritical_iff_le_ker_lieVarpi_of_isSpecial
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsHomogeneousVBasis_tangent_mem_and_existsUnique_smul_of_isNilpotent
-import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebungInt_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_forall_mem_etaPiece_zero_iff_eq_nMk_sum_smul_of_isCritical_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_forall_mem_etaPiece_one_iff_eq_nMk_sum_smul_of_isCritical_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_of_isHomogeneousVBasis
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_CritChart_isCritical_iff_le_ker_lieVarpi_of_isSpecial
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsHomogeneousVBasis_tangent_mem_and_existsUnique_smul_of_isNilpotent
+public import Theorems.Thm_MvFormalGroup_CartierModule_tangent_eq_zero_iff_exists_verschiebungInt_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_nMk_mem_etaPiece_tangent_eq_smul_forall_dvd_of_isAlgClosed
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec
@@ -82,13 +87,13 @@ theorem exists_eq_nsmul_of_mem_invariants_of_tangent_eq_zero
     CerednikDrinfeld.FormalODModule.existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
       p j Y hLie γ hγ ((i₀ : ℕ) + 1) 1 g hg
   have hidx1 : (⟨((i₀ : ℕ) + 1 + 0) % 2, Nat.mod_lt _ two_pos⟩ : Fin 2) = FormalODModule.piIndex 0 i₀ :=
-    Fin.ext (by simp [FormalODModule.piIndex, Nat.add_comm])
+    Fin.ext (by simp [Nat.add_comm])
   simp only [Fin.sum_univ_one, Function.iterate_one, Fin.val_zero, Function.iterate_zero, id] at hgexp
   rw [hidx1] at hgexp
 
   obtain ⟨h', hPγ⟩ := ha (FormalODModule.piIndex 0 i₀) 1
   have hidx2 : FormalODModule.piIndex 0 (FormalODModule.piIndex 0 i₀) = i₀ :=
-    Fin.ext (by simp [FormalODModule.piIndex]; omega)
+    Fin.ext (by simp; omega)
   simp only [Fin.sum_univ_one, Function.iterate_one, Fin.val_zero, Function.iterate_zero, id] at hPγ
   rw [hidx2, hV] at hPγ
 
@@ -96,7 +101,7 @@ theorem exists_eq_nsmul_of_mem_invariants_of_tangent_eq_zero
     have h2 := congrArg tangent hPg
     rw [hgexp] at h2
     simp only [map_add, endAct_homothety, endAct_verschiebung, hPγ, tangent_verschiebung, tangent_homothety,
-      add_zero, smul_add, smul_zero, smul_smul] at h2
+      add_zero, smul_zero, smul_smul] at h2
     have := (smul_eq_zero.mp h2).resolve_right hγne
     exact (mul_eq_zero.mp this).resolve_right ha1
   have hgV : g = verschiebung h := by rw [hgexp, hd0, homothety_zero_left, zero_add]
@@ -105,7 +110,7 @@ theorem exists_eq_nsmul_of_mem_invariants_of_tangent_eq_zero
     rw [← endAct_verschiebung, ← hgV, hPg, hgV]
   have hh₀ : h ∈ Y.gradedPiece j (i₀ : ℕ) := by
     rw [← gradedPiece_add_two Y j (i₀ : ℕ)]
-    simpa [Nat.add_assoc] using hh
+    simpa using hh
   refine ⟨h, ⟨hh₀, hPh⟩, ?_⟩
   calc m = verschiebung (verschiebung h) := by rw [hmV, hgV]
     _ = verschiebung (endAct Y.varpiEnd h) := by rw [hPh]
@@ -228,7 +233,7 @@ theorem core (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] [IsAlgClo
   refine ⟨e 0, e 1, y 0, y 1, hmem 0, hmem 1, hy 0, hy 1, ?_⟩
 
   intro c₁ c₂ hsum
-  have hsum' : (c₁ : K) * y 0 + (c₂ : K) * y 1 = 0 := by simpa [zsmul_eq_mul] using hsum
+  have hsum' : (c₁ : K) * y 0 + (c₂ : K) * y 1 = 0 := by simpa using hsum
   set f : CartierModule p Y.F := c₁ • e 0 + c₂ • e 1 with hf
   have hfinv : f ∈ FormalODModule.CritChart.invariants Y j (i₀ : ℕ) :=
     add_mem (zsmul_mem (he_inv 0) c₁) (zsmul_mem (he_inv 1) c₂)
@@ -259,7 +264,7 @@ theorem solution
   have hp0 : (p : κ) = 0 := CharP.cast_eq_zero κ p
   have hsep : IsHausdorff (Ideal.span {(p : κ)}) κ := by
     rw [hp0, Ideal.span_singleton_eq_bot.mpr rfl]
-    exact ⟨fun x hx => by simpa [SModEq.bot] using hx 1⟩
+    exact ⟨fun x hx => by simpa using hx 1⟩
   have hYsp : Y.IsSpecial j := CerednikDrinfeld.FormalODModule.isSpecial_of_isHomogeneousVBasis p j hsep Y γ hγ
   have hnil : IsNilpotent (p : κ) := ⟨1, by rw [pow_one, hp0]⟩
   obtain ⟨-, hu0, hu1, -⟩ :=

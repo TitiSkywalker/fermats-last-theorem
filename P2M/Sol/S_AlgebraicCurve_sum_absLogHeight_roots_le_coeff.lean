@@ -1,14 +1,19 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.RingTheory.Polynomial.GaussNorm
-import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Mathlib.RingTheory.Polynomial.GaussNorm
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 attribute [local instance] AlgebraicCurve.finiteDimensional_adjoin_range
 
@@ -211,7 +216,7 @@ private lemma mwb1_arch_prod_le {M : Type*} [Field M] [NumberField M] {ι : Type
     have hcoe : ‖(p.map φ).coeff i‖ = w (p.coeff i) := by
       rw [Polynomial.coeff_map, w.norm_embedding_eq]
     calc (norm ∘ (p.map φ).coeff) i = w (p.coeff i) := by
-          simpa [Function.comp_apply] using hcoe
+          simpa using hcoe
       _ ≤ ⨆ k : Fin (n + 1), w (p.coeff ↑k) :=
           Finite.le_ciSup (fun k : Fin (n + 1) ↦ w (p.coeff ↑k)) ⟨i, hin⟩
 

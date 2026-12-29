@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import Theorems.Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
-import Theorems.Thm_IsDiscreteValuationRing_exists_ringEquiv_forall_apply_eq_comp_of_forall_exists_sub_mem_maximalIdeal
-import Theorems.Thm_DrinfeldCurve_LocalChart_ringEquiv_apply_mk_X_mem_span_of_comp_eq_of_isUnit_det_one_sub
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_linearPart_conj_ringEquiv_of_apply_mk_X_mem_span
-import Theorems.Thm_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
-import Theorems.Thm_Matrix_exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+public import Theorems.Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
+public import Theorems.Thm_IsDiscreteValuationRing_exists_ringEquiv_forall_apply_eq_comp_of_forall_exists_sub_mem_maximalIdeal
+public import Theorems.Thm_DrinfeldCurve_LocalChart_ringEquiv_apply_mk_X_mem_span_of_comp_eq_of_isUnit_det_one_sub
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_linearPart_conj_ringEquiv_of_apply_mk_X_mem_span
+public import Theorems.Thm_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
+public import Theorems.Thm_Matrix_exists_eq_smul_one_of_forall_specialLinearGroup_mul_eq_smul_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_semilinear_linearPart_transport_of_forall_specialLinearGroup_of_dense
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem mem_spanX_iff (g : MvPowerSeries (Fin 2) W) :
   constructor
   · intro H
     have := H 0 (by simp)
-    simpa [coeff_zero_eq_constantCoeff_apply] using this
+    simpa using this
   · intro H n hn
     have hn0 : n = 0 := by
       ext i; fin_cases i <;> simp <;> omega
@@ -44,8 +49,7 @@ theorem constantCoeff_eq_zero_of_sub_drinfeldForm_mem (q : ℕ) [Fact q.Prime] (
     Ideal.pow_le_self (by omega) hf
   rw [mem_spanX_iff, map_sub] at h1
   have : constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W) = 0 := by
-    simp [DrinfeldCurve.LocalChart.drinfeldForm, map_sub, map_mul, map_pow, constantCoeff_X,
-      (Fact.out : q.Prime).ne_zero]
+    simp [DrinfeldCurve.LocalChart.drinfeldForm, map_sub, map_mul, map_pow, (Fact.out : q.Prime).ne_zero]
   rw [this, sub_zero] at h1
   exact h1
 
@@ -281,7 +285,7 @@ theorem solution
       (by ext d; simp only [RingHom.comp_apply, RingHom.coe_coe, hβψ, hθψ, hθ₀ψ])
     intro s
     have := congrArg (fun φ : S₀ →+* S => φ s) key
-    simpa using this.symm
+    exact this.symm
 
   set g₀ : SL(2, ZMod q) := -1 with hg₀
   have hG₀ : ∀ ii jj : Fin 2, ((G g₀ ii jj : ℤ) : ZMod q) = (-1 : Matrix (Fin 2) (Fin 2) (ZMod q)) ii jj := by
@@ -351,7 +355,7 @@ theorem solution
     have hdiff : mk (∑ ii : Fin 2, C (P ii jj - Q ii jj) * X ii) ∈ J ^ 2 := by
       have : mk (∑ ii : Fin 2, C (P ii jj - Q ii jj) * X ii) =
           (θx - mk (∑ ii : Fin 2, C (Q ii jj) * X ii)) - (θx - mk (∑ ii : Fin 2, C (P ii jj) * X ii)) := by
-        simp only [map_sum, map_mul, map_sub, sub_mul, Finset.sum_sub_distrib]; ring
+        simp only [map_mul, map_sub, sub_mul, Finset.sum_sub_distrib]; ring
       rw [this]; exact Ideal.sub_mem _ hQ hP
     exact DrinfeldCurve.LocalChart.mem_of_mk_sum_C_mul_X_mem_span_sq q W (IsLocalRing.maximalIdeal W) (σ t) hσt
       f u v hf (fun ii => P ii jj - Q ii jj) hdiff
@@ -364,7 +368,7 @@ theorem solution
     obtain ⟨Bg, B'g, M', hBg, hBB', -, hlinM', hconj⟩ :=
       DrinfeldCurve.LocalChart.exists_linearPart_conj_ringEquiv_of_apply_mk_X_mem_span q
         W₀ (σ₀ t) hσ₀t f₀ u₀ v₀ hf₀ W (σ t) hσt f u v hf β βW hβW' hβJ hβJ' (θ₀g g) (RingEquiv.refl W₀)
-        (fun w => by simp) (fun w => by simpa using hθ₀W g w) (M₀g g) (hlin₀g g)
+        (fun w => by simp) (fun w => hθ₀W g w) (M₀g g) (hlin₀g g)
     refine ⟨Bg, B'g, hBg, ?_, ?_⟩
     · rw [← map_one r.mapMatrix]; exact hR _ _ hBB'
     ·
@@ -386,7 +390,7 @@ theorem solution
 
   set Gbar : SL(2, ZMod q) → Matrix (Fin 2) (Fin 2) κ := fun g => r.mapMatrix ((G g).map (Int.cast : ℤ → W)) with hGbar
   have hRMg : ∀ g, r.mapMatrix (Mg g) = Gbar g := by
-    intro g; rw [hGbar]; exact hR _ _ (fun ii jj => by simpa [Matrix.map_apply] using hMG g ii jj)
+    intro g; rw [hGbar]; exact hR _ _ (fun ii jj => by simpa using hMG g ii jj)
   have hRM₀g : ∀ g, r.mapMatrix ((M₀g g).map βW) = Gbar g := by
     intro g; rw [hGbar]
     exact hR _ _ (fun ii jj => by
@@ -455,7 +459,7 @@ theorem solution
     have h1 : r.mapMatrix M = r.mapMatrix (BI * M₀.map βW * B'I.map βW) := hR _ _ hconjM
     rw [h1, map_mul, map_mul, hPI, hQI, hRM₀, ha]
     ext ii jj
-    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, Matrix.smul_apply]
+    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
     rw [mul_comm (r (βW ct₀)) a, ← mul_assoc, inv_mul_cancel₀ ha0, one_mul]
   refine ⟨β.symm.trans (θ₀.trans β), βW.symm.trans (σW₀.trans βW), βW ct₀, M, ?_, ?_, ?_, hsemi, hlinM, ?_, ?_⟩
   · intro dd

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_KatzLevelP
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_KatzLevelP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -125,7 +131,7 @@ theorem qTwist_qExpand_of_pow_eq_one (p : ℕ) [NeZero p] (ζ : Rˣ) (hζ : ζ ^
 
 theorem tateBase_map_qTwist (p : ℕ) [NeZero p] (ζ : Rˣ) (hζ : ζ ^ p = 1) :
     (tateBase R p).map (qTwist ζ) = tateBase R p := by
-  simp only [tateBase, tateLaurent, WeierstrassCurve.map, qTwist_qExpand_of_pow_eq_one p ζ hζ]
+  simp only [tateBase, WeierstrassCurve.map, qTwist_qExpand_of_pow_eq_one p ζ hζ]
 
 end Twist
 

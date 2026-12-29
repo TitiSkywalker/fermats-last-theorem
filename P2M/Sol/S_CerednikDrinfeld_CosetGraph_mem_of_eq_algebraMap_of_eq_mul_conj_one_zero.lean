@@ -1,15 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_BaseChange
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_BaseChange
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBox_eq_localBox_of_forall_isUnit
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_mem_of_eq_algebraMap_of_eq_mul_conj_one_zero
 
 set_option autoImplicit false
@@ -74,7 +76,7 @@ theorem mem_awayUnits_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlg
     (γ : (ℍ[ℚ, a, b])ˣ) :
     γ ∈ awayUnits R v ↔ ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → toLoc w γ ∈ Submodule.localBoxUnits R w := by
   have hcl : ∀ w, Subgroup.closure (Submodule.localBoxUnits R w) = localUnits hR w := fun w => (localUnits hR w).closure_eq
-  simp only [awayUnits, Subgroup.mem_iInf, Subgroup.mem_comap, hcl]
+  simp only [awayUnits, Subgroup.mem_iInf, hcl]
   rfl
 
 end Scalar21
@@ -98,7 +100,7 @@ theorem coord_formula (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) (r
         ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b]) := by
   show QuaternionAlgebra.baseChangeRight _ _ _ (z ⊗ₜ[ℚ] r) = _
   rw [QuaternionAlgebra.baseChangeRight_tmul]
-  ext <;> simp [smul_eq_mul]
+  ext <;> simp
 
 def locNrd (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : w.adicCompletion ℚ :=
   QuaternionAlgebra.nrd (coord w x)
@@ -140,12 +142,12 @@ theorem cayley_hamilton_two {v : HeightOneSpectrum (𝓞 ℚ)} (X : Matrix (Fin 
   ext i j : 1
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+    simp [Matrix.mul_apply, Matrix.one_apply] <;> ring
 
 theorem mul_self_eq' {K : Type*} [CommRing K] {a' b' : K} (x : ℍ[K, a', b']) :
     x * x = (QuaternionAlgebra.trd x) • x - (QuaternionAlgebra.nrd x) • (1 : ℍ[K, a', b']) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
+  ext <;> simp [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.trd] <;> ring
 
 section LocalDetNrd
 
@@ -195,7 +197,7 @@ theorem det_eq_nrd (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
   by_cases hs : QuaternionAlgebra.trd ξ - (φ x).trace = 0
   · rw [hs, zero_smul] at hdiff
     have h00 := congrFun (congrFun hdiff 0) 0
-    simp only [Matrix.zero_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at h00
+    simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at h00
     exact (sub_eq_zero.mp h00.symm).symm
   ·
     have hXs : φ x = ((QuaternionAlgebra.trd ξ - (φ x).trace)⁻¹ * (QuaternionAlgebra.nrd ξ - (φ x).det)) •

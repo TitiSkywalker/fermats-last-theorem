@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
 
 set_option autoImplicit false
@@ -179,7 +185,7 @@ theorem walkCycle_map_smulHom_apply [DecidableEq (QuotEdge ↥H 𝒯)] {E : Type
     (g : P) {u v : W} (w : 𝒯.Walk u v) (e : E) :
     walkCycle 𝒯 orb (w.map (smulHom (𝒯 := 𝒯) g)) e = (w.darts.map fun d => dartIndex 𝒯 (orb e) (g • d)).sum := by
   induction w with
-  | nil => simp [walkCycle]
+  | nil => simp
   | cons h p ih =>
     rw [SimpleGraph.Walk.map_cons, walkCycle_cons, ih, SimpleGraph.Walk.darts_cons, List.map_cons, List.sum_cons]
     rfl
@@ -320,7 +326,7 @@ theorem solution
       have hdart : ∀ d : 𝒯.Dart, dartIndex 𝒯 ((eE' e).1) d = dartIndex 𝒯 (orbH e) (p • d) := by
         intro d
         have h1 : ((eE' e).1 : QuotEdge ↥Γ' 𝒯) = θE (orbH e) := rfl
-        simp only [dartIndex, h1]
+        simp only [dartIndex]
         congr 1
         · exact if_congr ((eq_comm.trans (orbitEquiv_eq_iff H p G₂ Γ' hΓ' hHG₂ (orbH e) d)).trans eq_comm) rfl rfl
         · exact if_congr ((eq_comm.trans (orbitEquiv_eq_iff H p G₂ Γ' hΓ' hHG₂ (orbH e) d.symm)).trans

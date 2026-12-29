@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_windowed_section_localCentralizer_toTensorGL_of_diagonal
 
 set_option autoImplicit false
@@ -228,7 +234,7 @@ theorem BetaWin.offdiag_of_mem_localCentralizer (a b : v.adicCompletion K) (hab 
   simp only [Units.val_mul, hγ] at hM
   have h01 := congrFun (congrFun hM 0) 1
   have h10 := congrFun (congrFun hM 1) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
+  simp [Matrix.mul_apply] at h01 h10
   refine ⟨?_, ?_⟩
   · have : ((s : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1) * (a - b) = 0 := by
       linear_combination (-1 : v.adicCompletion K) * h01

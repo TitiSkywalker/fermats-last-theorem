@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_contDiff_integral_mul_log_normSq_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_contDiff_integral_mul_log_normSq_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_integral_integral_mul_log_normSq_clm_add_normSq_eq_add_normSq_mul_log_mul_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -197,7 +202,7 @@ theorem integrableOn_log_normSq_add_sq (R c : ℝ) :
     · have := Real.abs_log_mul_self_lt ‖z‖ hpos h1
       rw [abs_mul, abs_of_pos hpos] at this
       have : 0 ≤ (R + 1) ^ 2 := sq_nonneg _
-      nlinarith
+      linarith
     · push Not at h1
       have hl : |Real.log ‖z‖| = Real.log ‖z‖ := abs_of_pos (Real.log_pos h1)
       rw [hl]

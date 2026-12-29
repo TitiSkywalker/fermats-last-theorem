@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_mk_sphericalTorusValue_mul_coe_eq_one_and_hasSum
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem coe_eq (P : ℂ[X]) (hP3 : P.natDegree ≤ 3) :
       PowerSeries.C (P.coeff 0) + PowerSeries.C (P.coeff 1) * PowerSeries.X +
         PowerSeries.C (P.coeff 2) * PowerSeries.X ^ 2 + PowerSeries.C (P.coeff 3) * PowerSeries.X ^ 3 := by
   conv_lhs => rw [Polynomial.as_sum_range' P 4 (by omega)]
-  simp [Finset.sum_range_succ, Polynomial.coe_add, ← Polynomial.C_mul_X_pow_eq_monomial]
+  simp [Finset.sum_range_succ, ← Polynomial.C_mul_X_pow_eq_monomial]
 
 theorem coeff_mul_C_mul_X_pow (φ : PowerSeries ℂ) (c : ℂ) (k d : ℕ) :
     PowerSeries.coeff d (φ * (PowerSeries.C c * PowerSeries.X ^ k)) =
@@ -59,8 +65,8 @@ theorem norm_le_pow (e₁ e₂ e₃ : ℂ) (n : ℕ) :
   set M := max 1 (‖e₁‖ + ‖e₂‖ + ‖e₃‖) with hM
   have hM1 : 1 ≤ M := le_max_left _ _
   have hM0 : 0 ≤ M := le_trans zero_le_one hM1
-  have he₁ : ‖e₁‖ ≤ M := le_trans (by nlinarith [norm_nonneg e₂, norm_nonneg e₃]) (le_max_right _ _)
-  have he₂ : ‖e₂‖ ≤ M := le_trans (by nlinarith [norm_nonneg e₁, norm_nonneg e₃]) (le_max_right _ _)
+  have he₁ : ‖e₁‖ ≤ M := le_trans (by linarith [norm_nonneg e₂, norm_nonneg e₃]) (le_max_right _ _)
+  have he₂ : ‖e₂‖ ≤ M := le_trans (by linarith [norm_nonneg e₁, norm_nonneg e₃]) (le_max_right _ _)
   have hsum : ‖e₁‖ + ‖e₂‖ + ‖e₃‖ ≤ M := le_max_right _ _
 
   have key : ∀ m : ℕ, ‖sphericalTorusValue e₁ e₂ e₃ m‖ ≤ M ^ m ∧
@@ -72,7 +78,7 @@ theorem norm_le_pow (e₁ e₂ e₃ : ℂ) (n : ℕ) :
       refine ⟨?_, ?_, ?_⟩
       · simp [sphericalTorusValue]
       · simpa [sphericalTorusValue] using he₁
-      · simp only [sphericalTorusValue, zero_add]
+      · simp only [sphericalTorusValue]
         calc ‖e₁ ^ 2 - e₂‖ ≤ ‖e₁ ^ 2‖ + ‖e₂‖ := norm_sub_le _ _
           _ = ‖e₁‖ * ‖e₁‖ + ‖e₂‖ := by rw [norm_pow, pow_two]
           _ ≤ ‖e₁‖ * M + ‖e₂‖ * M := by
@@ -82,7 +88,7 @@ theorem norm_le_pow (e₁ e₂ e₃ : ℂ) (n : ℕ) :
           _ = M ^ (0 + 2) := by ring
     | succ m ih =>
       obtain ⟨h0, h1, h2⟩ := ih
-      refine ⟨h1, by simpa [add_assoc] using h2, ?_⟩
+      refine ⟨h1, by simpa using h2, ?_⟩
       have h3 : m + 1 + 2 = m + 3 := by ring
       rw [h3, rec3]
       calc ‖e₁ * sphericalTorusValue e₁ e₂ e₃ (m + 2) - e₂ * sphericalTorusValue e₁ e₂ e₃ (m + 1) +

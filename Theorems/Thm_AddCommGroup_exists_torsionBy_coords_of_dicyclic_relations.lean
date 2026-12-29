@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AddCommGroup_exists_torsionBy_coords_of_dicyclic_relations
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AddCommGroup_exists_torsionBy_coords_of_dicyclic_relations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AddCommGroup.exists_torsionBy_coords_of_dicyclic_relations
     (M : ℕ) [NeZero M] (hM : ¬ 3 ∣ M) {A : Type*} [AddCommGroup A]

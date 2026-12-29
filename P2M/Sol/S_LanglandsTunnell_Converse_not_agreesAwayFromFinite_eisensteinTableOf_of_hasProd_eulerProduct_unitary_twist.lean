@@ -1,15 +1,20 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.NumberTheory.EulerProduct.ExpLog
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Mathlib.NumberTheory.EulerProduct.ExpLog
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_not_agreesAwayFromFinite_eisensteinTableOf_of_hasProd_eulerProduct_unitary_twist
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent
@@ -92,7 +97,7 @@ private theorem summable_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
   · exact Summable.of_finite
   · simp_rw [hfib, tsum_fiber_const, nsmul_eq_mul]
     have hL : Summable fun n => ‖LSeries.term (fun n => (idealCount K n : ℂ)) σ n‖ :=
-      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (by simpa using hσ))
+      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (hσ))
     refine hL.congr fun n => ?_
     rw [LSeries.norm_term_eq]
     split_ifs with h0
@@ -138,7 +143,7 @@ private def primeSet (T : Finset (Primes K)) : Set (Ideal (𝓞 K)) :=
 
 private theorem primeSet_empty : primeSet K ∅ = {⊤} := by
   ext I
-  simp only [primeSet, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
   constructor
   · rintro ⟨hI0, hprime⟩
     by_contra hne
@@ -582,9 +587,9 @@ private theorem hasProd_compl_of_hasProd_compl_union {ι : Type} [DecidableEq ι
   have hE' : HasProd (({v : ι | v ∉ S ∪ S₁} : Set ι).mulIndicator f) E :=
     (hasProd_subtype_iff_mulIndicator (s := {v : ι | v ∉ S ∪ S₁})).1 hE
   have h1 : ∀ b ∉ S₁ \ S, (↑(S₁ \ S) : Set ι).mulIndicator f b = 1 := fun b hb =>
-    Set.mulIndicator_of_notMem (by simpa using hb) f
+    Set.mulIndicator_of_notMem (hb) f
   have h2 : ∏ b ∈ S₁ \ S, (↑(S₁ \ S) : Set ι).mulIndicator f b = ∏ b ∈ S₁ \ S, f b :=
-    Finset.prod_congr rfl fun b hb => Set.mulIndicator_of_mem (by simpa using hb) f
+    Finset.prod_congr rfl fun b hb => Set.mulIndicator_of_mem (hb) f
   have hG : HasProd ((↑(S₁ \ S) : Set ι).mulIndicator f) (∏ v ∈ S₁ \ S, f v) := by
     have h : HasProd ((↑(S₁ \ S) : Set ι).mulIndicator f)
         (∏ b ∈ S₁ \ S, (↑(S₁ \ S) : Set ι).mulIndicator f b) := hasProd_prod_of_ne_finset_one h1
@@ -592,11 +597,11 @@ private theorem hasProd_compl_of_hasProd_compl_union {ι : Type} [DecidableEq ι
   have hdisj : Disjoint (↑(S₁ \ S) : Set ι) {v : ι | v ∉ S ∪ S₁} := by
     rw [Set.disjoint_left]
     intro v hv hv'
-    simp only [Finset.coe_sdiff, Set.mem_diff, Finset.mem_coe] at hv
+    simp only [Finset.coe_sdiff, Finset.mem_coe] at hv
     exact hv' (Finset.mem_union_right S hv.1)
   have hunion : (↑(S₁ \ S) : Set ι) ∪ {v : ι | v ∉ S ∪ S₁} = {v : ι | v ∉ S} := by
     ext v
-    simp only [Set.mem_union, Finset.coe_sdiff, Set.mem_diff, Finset.mem_coe, Set.mem_setOf_eq, Finset.mem_union,
+    simp only [Set.mem_union, Finset.coe_sdiff, Set.mem_diff, Set.mem_setOf_eq, Finset.mem_union,
       not_or]
     constructor
     · rintro (⟨_, h⟩ | ⟨h, _⟩)
@@ -1004,7 +1009,7 @@ private theorem core (Pi : HeckeEigensystem K ℂ)
     have hvχ : v ∉ Sχ := fun h => hvT (Finset.mem_union_left _ (Finset.mem_union_right _ h))
     obtain ⟨ha, hb⟩ := hSA v hvA
     have h := hentGatedFactor_eq K Pi N hN μ₁ μ₂ ν₁ ν₂ σ₁ σ₂ v (hSχ v hvχ) ha hb (hμ₁ v) (hμ₂ v) s
-    simp only [hfdef, hgdef, hcνdef, gatedPoly, nC, one_mul]
+    simp only [hfdef, hgdef, gatedPoly, nC, one_mul]
     rw [h, mul_inv]
   set E : ℂ → ℂ := fun s =>
     cexp (logSum (S₁ ∪ T) (fun _ => (1 : ℂ)) (s + σ₁)) * cexp (logSum (S₁ ∪ T) cν (s + σ₂)) with hEdef
@@ -1040,7 +1045,7 @@ private theorem core (Pi : HeckeEigensystem K ℂ)
       hasProd_compl_of_hasProd_compl_union (f s) S₁ T (E s) hE'
     have hΛeq : Λ s = (∏ v ∈ T \ S₁, f s v) * E s := hL.unique hL'
     have hPf : P s * ∏ v ∈ T \ S₁, f s v = 1 := by
-      simp only [hPdef, hfdef]
+      simp only [hfdef]
       rw [← Finset.prod_mul_distrib]
       exact Finset.prod_eq_one fun v hv => mul_inv_cancel₀ (hR₀ s hsR₀ v hv)
     calc E s = (P s * ∏ v ∈ T \ S₁, f s v) * E s := by rw [hPf, one_mul]

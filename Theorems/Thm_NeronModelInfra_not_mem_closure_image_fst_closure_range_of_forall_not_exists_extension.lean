@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_not_mem_closure_image_fst_closure_range_of_forall_not_exists_extension
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_not_mem_closure_image_fst_closure_range_of_forall_not_exists_extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp
 
 set_option autoImplicit false

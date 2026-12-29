@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_IsShiftBy
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import Theorems.Thm_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
-import Theorems.Thm_MvFormalGroup_mem_firstOrderCoboundaries_iff
-import Theorems.Thm_MvFormalGroup_Deformation_isShiftBy_zero_and_isShiftBy_add
-import Theorems.Thm_IsLocalRing_existsUnique_forall_eq_sum_smul_of_forall_coeff_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_IsShiftBy
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+public import Theorems.Thm_MvPowerSeries_smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero
+public import Theorems.Thm_MvFormalGroup_mem_firstOrderCoboundaries_iff
+public import Theorems.Thm_MvFormalGroup_Deformation_isShiftBy_zero_and_isShiftBy_add
+public import Theorems.Thm_IsLocalRing_existsUnique_forall_eq_sum_smul_of_forall_coeff_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Deformation_isShiftBy_of_isIso_of_isIso
 attribute [-instance] MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing
 attribute [-simp] MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg'
@@ -140,7 +145,7 @@ theorem core (D D' : Deformation (F.map (algebraMap B B₁)) B) (φ : D.F.Hom D'
     have h0 : ∑ i, ι (b i) * MvPowerSeries.constantCoeff (ηl q i) = 0 := by
       have := congrArg MvPowerSeries.constantCoeff (hφq q)
       rw [φ.constantCoeff_eq_zero, map_add, MvPowerSeries.constantCoeff_X, zero_add, map_sum] at this
-      simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_smul] at this ⊢
+      simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply] at this ⊢
       exact this.symm
     rw [hφq q]
     congr 1

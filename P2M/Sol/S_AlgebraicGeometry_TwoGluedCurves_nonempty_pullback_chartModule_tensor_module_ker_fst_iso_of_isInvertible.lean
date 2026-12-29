@@ -1,21 +1,25 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_mul_module_iso_tensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_nonempty_pullback_chartModule_tensor_module_ker_fst_iso_of_isInvertible
 
 set_option autoImplicit false
@@ -30,7 +34,7 @@ theorem isInvertible_prod {X : Scheme.{u}} {ι : Type*} (s : Finset ι) (I : ι 
     (h : ∀ i ∈ s, (I i).IsInvertible) : (∏ i ∈ s, I i).IsInvertible := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using Scheme.IdealSheafData.isInvertible_top
+  | empty => exact Scheme.IdealSheafData.isInvertible_top
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -39,7 +43,7 @@ theorem comap_prod {X Y : Scheme.{u}} (φ : Y ⟶ X) {ι : Type*} (s : Finset ι
     (∏ i ∈ s, I i).comap φ = ∏ i ∈ s, (I i).comap φ := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Scheme.IdealSheafData.comap_top]
+  | empty => simp
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, Scheme.IdealSheafData.comap_mul, ih]
 
 theorem comap_pow {X Y : Scheme.{u}} (φ : Y ⟶ X) (I : X.IdealSheafData) (n : ℕ) :
@@ -68,7 +72,7 @@ theorem comap_ker_eq_top_of_disjoint {T C X : Scheme.{u}} (f : C ⟶ X) (p : T �
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, Scheme.Hom.ker_eq_top_iff_isEmpty]
   refine ⟨fun z => h ((pullback.snd f p).base z) ⟨(pullback.fst f p).base z, ?_⟩⟩
   have := congrArg (fun g => g.base z) (pullback.condition (f := f) (g := p))
-  simpa [Scheme.Hom.comp_base] using this
+  simpa using this
 
 theorem isClosedImmersion_of_section {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
     (p : Spec (CommRingCat.of k) ⟶ X) (hp : p ≫ x = 𝟙 _) : IsClosedImmersion p :=

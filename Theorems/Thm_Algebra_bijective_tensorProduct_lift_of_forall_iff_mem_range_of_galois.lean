@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

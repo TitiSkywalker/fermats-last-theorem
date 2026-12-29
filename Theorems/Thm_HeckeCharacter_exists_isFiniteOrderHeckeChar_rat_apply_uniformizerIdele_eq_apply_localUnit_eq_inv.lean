@@ -1,9 +1,15 @@
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
-import P2M.Util
-import P2M.Sol.S_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
+module
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import P2M.Util
+public import P2M.Sol.S_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

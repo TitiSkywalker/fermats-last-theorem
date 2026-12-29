@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpand_mem_x1x0FunctionFieldC_mul_of_mem
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -60,24 +65,24 @@ theorem entry (N t p : ℕ) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma1 N ⊓ Gamma0 
   · rw [Gamma1_mem]
     refine ⟨?_, ?_, ?_⟩
     · show (((!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod N) = 1
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact ha
     · show (((!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod N) = 1
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact hd
     · show (((!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod N) = 0
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+      simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
       rw [Int.cast_mul, Int.cast_natCast, Nat.cast_mul, ZMod.natCast_self, zero_mul, zero_mul]
   · rw [Gamma0_mem]
     show (((!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod (N * t)) = 0
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+    simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
     rw [Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul]
   · show (!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = γ 0 0
     simp
   · show (!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = (p : ℤ) * γ 0 1
     simp
   · show (p : ℤ) * (!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = γ 1 0
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+    simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
     exact hc.symm
   · show (!![γ 0 0, (p : ℤ) * γ 0 1; ((N * t : ℕ) : ℤ) * m, γ 1 1] : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = γ 1 1
     simp

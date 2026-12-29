@@ -1,15 +1,16 @@
-import Theorems.Thm_RegularSingular_exists_transferMatrix_expLogExpansion_rescale_expTwist
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Sequences
-import Mathlib.Algebra.Order.Floor.Defs
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Theorems.Thm_RegularSingular_exists_transferMatrix_expLogExpansion_rescale_expTwist
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Sequences
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Algebra.Order.Floor.Ring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_exists_twoLevel_coeff_of_transport_of_slice_expansion
 
 set_option autoImplicit false
@@ -257,7 +258,7 @@ private theorem norm_twoPiI_mul_div_le (n₁ nB lam lam₀ : ℝ) (hn : |n₁| �
     calc 2 * Real.pi * |n₁| / lam ≤ 2 * Real.pi * nB / lam := div_le_div_of_nonneg_right h1 hlam_pos.le
       _ ≤ 2 * Real.pi * nB / lam₀ := div_le_div_of_nonneg_left (by positivity) hlam₀ hlam
   · rw [Complex.div_ofReal_re]
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_im]
 
 private theorem norm_sum_mul_sub_le {ι : Type*} [Fintype ι] (L : ι → ℂ) (Lb : ℝ) (hL : ∀ s, ‖L s‖ ≤ Lb)
     (f g : ι → ℂ) (Cx : ℝ) (h : ∀ s, ‖f s - g s‖ ≤ Cx) :
@@ -814,7 +815,7 @@ theorem solution
       rw [Subtype.isCompact_iff]
       convert (isCompact_Icc (a := b⁻¹) (b := b)).prod hK using 1
       ext q
-      simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_prod, Subtype.exists, Prod.exists]
+      simp only [Set.mem_image, Set.mem_setOf_eq, Subtype.exists, Prod.exists]
       constructor
       · rintro ⟨y, g, hy, ⟨hI, hg⟩, rfl⟩
         exact ⟨hI, hg⟩

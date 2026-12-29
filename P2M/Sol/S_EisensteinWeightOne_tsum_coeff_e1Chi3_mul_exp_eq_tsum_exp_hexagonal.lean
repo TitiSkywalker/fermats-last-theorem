@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal
 
 namespace S17E1
@@ -127,7 +133,7 @@ def hexForm (v : ℤ × ℤ) : ℤ :=
 lemma hexForm_nonneg (v : ℤ × ℤ) : 0 ≤ hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
-  nlinarith [sq_nonneg (a + b), sq_nonneg a, sq_nonneg b]
+  linarith [sq_nonneg (a + b), sq_nonneg a, sq_nonneg b]
 
 lemma hexForm_eq_zero_iff (v : ℤ × ℤ) : hexForm v = 0 ↔ v = (0, 0) := by
   obtain ⟨a, b⟩ := v
@@ -141,7 +147,7 @@ lemma sq_add_sq_le_two_mul_hexForm (v : ℤ × ℤ) :
     v.1 ^ 2 + v.2 ^ 2 ≤ 2 * hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
-  nlinarith [sq_nonneg (a + b)]
+  linarith [sq_nonneg (a + b)]
 
 def hexFormNat (v : ℤ × ℤ) : ℕ :=
   (hexForm v).toNat
@@ -272,7 +278,7 @@ theorem four_mul_hexForm (x y : ℤ) :
   unfold hexForm; ring
 
 theorem hexForm_nonneg (x y : ℤ) : 0 ≤ hexForm x y := by
-  nlinarith [four_mul_hexForm x y, sq_nonneg (2 * x + y), sq_nonneg y]
+  linarith [four_mul_hexForm x y, sq_nonneg (2 * x + y), sq_nonneg y]
 
 theorem hexForm_eq_zero_iff {x y : ℤ} : hexForm x y = 0 ↔ x = 0 ∧ y = 0 := by
   constructor
@@ -300,7 +306,7 @@ theorem snd_abs_le_of_hexForm_eq {x y : ℤ} {n : ℕ} (h : hexForm x y = (n : �
     -(n : ℤ) ≤ y ∧ y ≤ (n : ℤ) := by
   have h4 : (2 * x + y) ^ 2 + 3 * y ^ 2 = 4 * (n : ℤ) := by
     rw [← four_mul_hexForm, h]
-  have h3 : 3 * y ^ 2 ≤ 4 * (n : ℤ) := by nlinarith [sq_nonneg (2 * x + y)]
+  have h3 : 3 * y ^ 2 ≤ 4 * (n : ℤ) := by linarith [sq_nonneg (2 * x + y)]
   have hn : (0 : ℤ) ≤ (n : ℤ) := Int.natCast_nonneg n
   constructor
   · nlinarith [sq_nonneg (y + (n : ℤ)), sq_nonneg y]
@@ -858,7 +864,7 @@ theorem norm_mod_lt (x : HexInt) {y : HexInt} (hy : y ≠ 0) : (x % y).norm < y.
     have h3 : (0 : ℤ) ≤ (y.norm - 2 * A) * (y.norm + 2 * B) := by nlinarith
     have h4 : (0 : ℤ) ≤ (y.norm + 2 * A) * (y.norm - 2 * B) := by nlinarith
     simp only [hexForm]
-    nlinarith
+    linarith
 
   have hprod : hexForm A B = (x % y).norm * y.norm := by
     rw [hA_def, hB_def]
@@ -921,7 +927,7 @@ private theorem exists_nat_prime_dvd_of_dvd_natCast {π : HexInt} (hπ : Prime �
   | _ k ih =>
     intro hk0 hπk
     rcases eq_or_ne k 1 with rfl | hk1
-    · exact absurd (isUnit_of_dvd_one (by simpa using hπk)) hπ.not_unit
+    · exact absurd (isUnit_of_dvd_one (hπk)) hπ.not_unit
     have hkp : k.minFac.Prime := Nat.minFac_prime hk1
     have hkd : k.minFac ∣ k := Nat.minFac_dvd k
     have hsplit : (k : HexInt) = (k.minFac : HexInt) * ((k / k.minFac : ℕ) : HexInt) := by
@@ -1092,10 +1098,10 @@ theorem dvd_of_mul_eq_mul {α β α' β' : HexInt} {m n : ℕ} (hmn : Nat.Coprim
     have hd2 : d.norm ∣ (n : ℤ) := hβ' ▸ norm_dvd_norm (EuclideanDomain.gcd_dvd_right α β')
     have hdnat1 : d.norm.natAbs ∣ m := by
       have := Int.natAbs_dvd_natAbs.mpr hd1
-      simpa using this
+      exact this
     have hdnat2 : d.norm.natAbs ∣ n := by
       have := Int.natAbs_dvd_natAbs.mpr hd2
-      simpa using this
+      exact this
     have hd1' : d.norm.natAbs = 1 := Nat.eq_one_of_dvd_one (hmn ▸ Nat.dvd_gcd hdnat1 hdnat2)
     refine isUnit_iff_norm_eq_one.mpr ?_
     have := norm_nonneg d
@@ -1412,13 +1418,13 @@ theorem exists_hexForm_eq_prime {p : ℕ} (hp : p.Prime) (h1 : p % 3 = 1) :
     mul_nonneg (by omega) (by omega)
   have hlt : hexForm x y < 3 * (p : ℤ) := by
     simp only [hexForm]
-    nlinarith
+    linarith
 
   obtain ⟨m, hm⟩ := hdvd
   have hppos : (0 : ℤ) < (p : ℤ) := by exact_mod_cast hp.pos
   have hm1 : 0 < m := by
     rcases lt_trichotomy m 0 with h | h | h
-    · nlinarith [mul_neg_of_pos_of_neg hppos h]
+    · linarith [mul_neg_of_pos_of_neg hppos h]
     · subst h
       rw [mul_zero] at hm
       omega
@@ -1439,7 +1445,7 @@ theorem exists_hexForm_eq_prime {p : ℕ} (hp : p.Prime) (h1 : p % 3 = 1) :
     have h2p : ((2 : ℕ) : ℤ) ∣ (p : ℤ) := by
       refine ⟨hexForm x' y', ?_⟩
       push_cast at hm ⊢
-      nlinarith [hm]
+      linarith [hm]
     have hpeq : p = 2 :=
       ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp (by exact_mod_cast h2p)).symm
     omega

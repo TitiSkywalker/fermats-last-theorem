@@ -1,6 +1,12 @@
-import Definitions.Def_SwdAlgebra
-import Definitions.Def_CuspForm_ModPForms
-import P2M.Util
+module
+public import Definitions.Def_SwdAlgebra
+public import Definitions.Def_CuspForm_ModPForms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_thetaPS_not_mem_of_sub_smul_mem
 
 set_option autoImplicit false

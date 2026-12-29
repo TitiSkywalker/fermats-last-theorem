@@ -1,12 +1,18 @@
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import P2M.Util
+module
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_HeckeChar_exists_heckeCharOfRayClassChar
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 section Fold_FadContent
 
@@ -72,7 +78,7 @@ theorem finite_support_placeOrd (u : (FiniteAdeleRing (𝓞 K) K)ˣ) :
   rw [Set.mem_setOf_eq]
   intro hval
   exact hv ((placeOrd_eq_zero_iff K u v).mpr (by
-    simp [RestrictedProduct.unitsEquiv_apply] at hval
+    simp at hval
     exact hval))
 
 def fadContentHom : (FiniteAdeleRing (𝓞 K) K)ˣ →* (FractionalIdeal ((𝓞 K)⁰) K)ˣ where
@@ -396,7 +402,7 @@ theorem isAdjuster_principal_self (𝔣 : Ideal (𝓞 K)) (α : Kˣ) :
     IsAdjuster K 𝔣 (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α := by
   refine ⟨fun v _ => ?_, fun τ => ?_⟩
   · have h1 : adjFinV K (Units.map (algebraMap K (AdeleRing (𝓞 K) K)) α) α v = 1 := by
-      unfold adjFinV; simp only [mul_inv_cancel, Units.val_one]
+      unfold adjFinV; simp only [mul_inv_cancel]
       exact fad_one_apply K v
     show Valued.v (adjFinV K _ α v) = 1 ∧ Valued.v (adjFinV K _ α v - 1) ≤ _
     rw [h1]
@@ -430,7 +436,7 @@ theorem adjFinV_ratio (u : (AdeleRing (𝓞 K) K)ˣ) (α α' : Kˣ) (v : HeightO
     ((x : FiniteAdeleRing (𝓞 K) K) : FiniteAdeleRing (𝓞 K) K) v)
     (congrArg (projFin K) (adj_adele_ratio K u α α'))
   rw [map_mul, map_inv, projFin_principal] at hkey
-  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply, projFin_val] at hkey
+  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply] at hkey
   rw [show ((FiniteAdeleRing.unitEmbedding (𝓞 K) K (α * α'⁻¹) : (FiniteAdeleRing (𝓞 K) K)ˣ) :
       FiniteAdeleRing (𝓞 K) K) v = (((α * α'⁻¹ : Kˣ) : K) : v.adicCompletion K) from by
     rw [FiniteAdeleRing.unitEmbedding_apply]; exact FiniteAdeleRing.algebraMap_apply ..] at hkey
@@ -445,7 +451,7 @@ theorem valuation_ratio_sub_one_le {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞
   have hcoe : ((((α * α'⁻¹ : Kˣ) : K) - 1 : K) : v.adicCompletion K)
       = (((α * α'⁻¹ : Kˣ) : K) : v.adicCompletion K) - 1 := by
     apply (IsDedekindDomain.HeightOneSpectrum.adicCompletion.equiv (K := K) (v := v)).injective
-    simp [map_sub, map_one, UniformSpace.Completion.coe_sub, UniformSpace.Completion.coe_one]
+    simp [map_sub, UniformSpace.Completion.coe_sub, UniformSpace.Completion.coe_one]
   rw [hcoe, adjFinV_ratio K u α α']
   exact unit_cong_div K (hα'.cong v hv).2 (hα.cong v hv).1 (hα.cong v hv).2
 
@@ -721,7 +727,7 @@ theorem denseRange_algebraMap_pi_mixedAbs (S : Finset (HeightOneSpectrum (𝓞 K
     by_cases hw : u = w
     · rw [← hw, Pi.single_eq_same]
       have : mixedAbs K S u (a u)⁻¹ < 1 := by
-        simpa [← inv_pow, inv_lt_one_iff₀] using .inr (hx u).1
+        simpa [inv_lt_one_iff₀] using .inr (hx u).1
       simpa using (WithAbs.tendsto_one_div_one_add_pow_nhds_one this).mul_const (z u)
     · rw [Pi.single_eq_of_ne (M := fun i ↦ WithAbs (mixedAbs K S i)) hw (z w)]
       have haw0 : a w ≠ 0 := fun ha => by
@@ -826,8 +832,7 @@ theorem cong_of_completion_close {v : HeightOneSpectrum (𝓞 K)} {α : K} {U : 
   · have hfac : U * αv⁻¹ - 1 = (U - αv) * αv⁻¹ := by
       field_simp
     rw [hfac, norm_mul, norm_inv, hαeq, norm_sub_rev]
-    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := by
-          exact mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
+    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
       _ = δ := by field_simp
 
 theorem adjCompEq (u : (AdeleRing (𝓞 K) K)ˣ) (α : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
@@ -997,7 +1002,7 @@ theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥) (u : (A
     have hclose : (placeOf K τ) (α - archTgt (placeOf K τ)) < (placeOf K τ) (archTgt (placeOf K τ)) := by
       rw [habs_tgt]
       have := hα_at (Sum.inl (placeOf K τ))
-      simp only [hz, Sum.elim_inl, NumberField.mixedAbs] at this
+      simp only [hz, Sum.elim_inl] at this
       exact this.trans hr1
     have hsign_iff := sign_eq_of_withAbs_dist_lt K τ α (archTgt (placeOf K τ))
       (harchTgt_ne _) hclose

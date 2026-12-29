@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_flat_of_iso_generic
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem genericToSpecTensor_comp_includeRight (A : Type) [CommRing A] [Algebra R
       (Algebra.TensorProduct.includeRight.toRingHom : A →+* K ⊗[R] A) =
         (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] K) := by
     ext a
-    simp [Algebra.TensorProduct.includeLeftRingHom]
+    simp
   rw [h]
   exact pullbackSpecIso_hom_fst R A K
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_pointEquivPlace_eq_restrictAlong_of_chartPin
 
 set_option autoImplicit false
@@ -119,7 +124,7 @@ theorem AlgebraicGeometry.Scheme.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [← Functor.map_comp]
   rfl
 
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme" in
@@ -134,8 +139,8 @@ theorem AlgebraicGeometry.Scheme.map_app_eq_of_eq_comp_comp {X Y Z T : Scheme.{u
   have nat := CategoryTheory.ConcreteCategory.congr_hom ((e ≫ g).naturality (homOfLE hV).op) ((f.app W).hom t)
   simp only [CategoryTheory.comp_apply] at nat
   rw [nat]
-  simp only [Scheme.Hom.comp_app, CategoryTheory.comp_apply]
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [CategoryTheory.comp_apply]
+  simp only [← CategoryTheory.comp_apply]
   rfl
 
 namespace AlgebraicCurve
@@ -358,7 +363,7 @@ theorem chartFin_baseChange (R : Type u) [CommRing R] (F : Type u) [Field F] [Al
     rw [e1, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs1, Set.image_univ,
       Scheme.Pullback.range_snd]
     ext x
-    simp only [Set.mem_preimage, Set.mem_range]
+    simp only [Set.mem_range]
     constructor
     · rintro ⟨y, hy⟩; exact ⟨y, trivial, hy⟩
     · rintro ⟨y, -, hy⟩; exact ⟨y, hy⟩
@@ -608,7 +613,7 @@ theorem core
     simp only [Scheme.Hom.comp_apply] at e
     have hx' : πX.base ((pullback.fst (toBase R F' j') (Spec.map (CommRingCat.ofHom (algebraMap R K)))).base (e₂.base x)) ∈ V₀ := by
       apply hVV₀
-      simp only [Scheme.Hom.comp_apply] at hx ⊢
+      simp only at hx ⊢
       exact hx
     rw [← e] at hx'
     exact hx'
@@ -796,7 +801,7 @@ theorem main
   have hpt : πM.base (pointEquivClosedPoint C₂.toBase y).1 = (pointEquivClosedPoint C₁.toBase x).1 := by
     show πM.base (y.1.base (IsLocalRing.closedPoint K)) = x.1.base (IsLocalRing.closedPoint K)
     have e := congrArg (fun f : Spec (CommRingCat.of K) ⟶ C₁.C => f.base (IsLocalRing.closedPoint K)) hxy
-    simpa using e
+    exact e
   have r₁ := C₁.range_stalk_eq (pointEquivClosedPoint C₁.toBase x)
   have r₂ := C₂.range_stalk_eq (pointEquivClosedPoint C₂.toBase y)
 

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_tensorProduct_eq_zero_of_forall_lift_points_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_tensorProduct_eq_zero_of_forall_lift_points_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_forall_comp_eq_of_equivariant_of_bijective_evalPoints
 
 set_option autoImplicit false
@@ -60,11 +65,10 @@ theorem exists_eq_includeRight_of_forall_τ_eq [Module.Finite F′ A]
     | zero => simp
     | tmul c m =>
       rw [τ_tmul]
-      simp only [B, Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, Finsupp.mapRange_apply,
-        smul_eq_mul, map_mul]
+      simp only [B, Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, smul_eq_mul, map_mul]
       congr 1
       exact ((IntermediateField.mem_fixedField_iff _ _).mp (b.repr m i).2 σ hσ).symm
-    | add y z hy hz => simp [map_add, hy, hz]
+    | add y z hy hz => simp [hy, hz]
 
   have hfix : ∀ i, B.repr x i ∈ IntermediateField.fixedField D := by
     intro i
@@ -126,12 +130,12 @@ theorem E_τ (σ : Qb ≃ₐ[ℚ] Qb) (hσ : σ ∈ D) (x : Qb ⊗[F′] A) :
   | tmul c a =>
     funext ν
     rw [τ_tmul, E_apply, E_apply, L_tmul]
-    simp only [galFun, L_tmul, map_mul, galPt_apply]
+    simp only [galFun, L_tmul, map_mul]
     congr 1
     exact (σ.apply_symm_apply _).symm
   | add x y hx hy =>
     funext ν
-    simp only [map_add, hx, hy, Pi.add_apply, galFun, map_add]
+    simp only [hx, hy, Pi.add_apply, galFun, map_add]
 
 theorem U_galFun (phi : Pt →* Pt)
     (hphi : ∀ σ : Qb ≃ₐ[ℚ] Qb, σ ∈ D → ∀ ν ν' : Pt,
@@ -308,7 +312,7 @@ theorem map_comp_comul_u (phi : Pt →* Pt)
       (Bialgebra.comulAlgHom F′ A).comp (u D A hev phi hphi) := by
   apply AlgHom.ext
   intro a
-  simp only [AlgHom.coe_comp, Function.comp_apply, Bialgebra.comulAlgHom_apply]
+  simp only [AlgHom.coe_comp, Function.comp_apply]
   symm
   rw [← sub_eq_zero]
   apply HopfAlgebra.tensorProduct_eq_zero_of_forall_lift_points_eq_zero D A hev

@@ -1,18 +1,22 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
 
-import Theorems.Thm_CerednikDrinfeld_QM_exists_flat_family_lift_of_formallyEtale_of_locallyOfFiniteType
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuliT_exists_flat_family_isPullback_of_cerednikDrinfeld_uniformization_fine_eq
-import Theorems.Thm_AlgebraicGeometry_existsUnique_forall_specMap_comp_eq_of_flat_of_forall_exists_comap_eq
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuliT_apply_eq_apply_of_isPullback_of_frobTwist_eq_of_invariant
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_flat_family_lift_of_formallyEtale_of_locallyOfFiniteType
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuliT_exists_flat_family_isPullback_of_cerednikDrinfeld_uniformization_fine_eq
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_forall_specMap_comp_eq_of_flat_of_forall_exists_comap_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuliT_apply_eq_apply_of_isPullback_of_frobTwist_eq_of_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuliT_existsUnique_factor_of_cerednikDrinfeld_uniformization_fine
 attribute [-instance] CerednikDrinfeld.Omega.HolRingOf.instSMulCommClass CerednikDrinfeld.Omega.holRingAction CerednikDrinfeld.Omega.holRingSMulCommClass CerednikDrinfeld.Omega.HolRingOf.instAlgebra CerednikDrinfeld.Omega.HolRingOf.instCommRing CerednikDrinfeld.Omega.HolRingOf.instMulSemiringAction CerednikDrinfeld.Omega.holRingAlgebra CerednikDrinfeld.Omega.IsometricAut.instGroup CerednikDrinfeld.Omega.pglOmegaAction CerednikDrinfeld.Mumford.AmbientSemilinearAut.instGroup CerednikDrinfeld.Mumford.invariantFieldAlgebra CerednikDrinfeld.Mumford.invariantFieldOfAlgebra CerednikDrinfeld.FormalOmega.edgeQuot.instCommRing CerednikDrinfeld.FormalOmega.edgeQuot.instAlgebra CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 attribute [-simp] CerednikDrinfeld.Mumford.vertexType_self CerednikDrinfeld.Mumford.mem_typePreserving_iff
@@ -36,7 +40,7 @@ theorem eq_of_forall_specMap_comp_eq {B : Type} [CommRing B] {k : ℕ} (B' : Fin
       (Algebra.TensorProduct.includeRight : B' j →ₐ[B] B' i ⊗[B] B' j).toRingHom.comp (algebraMap B (B' j)) := by
     intro i j
     ext b
-    simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul,
+    simp [Algebra.TensorProduct.includeLeftRingHom, TensorProduct.smul_tmul,
       Algebra.TensorProduct.one_def]
   obtain ⟨φ, -, huniq⟩ := AlgebraicGeometry.existsUnique_forall_specMap_comp_eq_of_flat_of_forall_exists_comap_eq
     B' hcov (T := T) (fun i => Spec.map (CommRingCat.ofHom (algebraMap B (B' i))) ≫ φ₁) (fun i j => by

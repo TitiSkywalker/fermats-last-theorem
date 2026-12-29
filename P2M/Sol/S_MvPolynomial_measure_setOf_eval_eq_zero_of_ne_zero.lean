@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_measure_setOf_eval_eq_zero_of_ne_zero
 
 set_option autoImplicit false
@@ -80,7 +86,7 @@ theorem pi_fin (F : Type) [Field F] [TopologicalSpace F] [IsTopologicalRing F] [
     intro x hx
     simp only [Set.mem_preimage, hSdef, Set.mem_setOf_eq, hsymm] at hx
     rw [MvPolynomial.eval_eq_eval_mv_eval', ← hP] at hx
-    simp only [Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots hQ, Polynomial.IsRoot]
+    simp only [Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots hQ]
     exact hx
 
 theorem nullset (F : Type) [Field F] [TopologicalSpace F] [IsTopologicalRing F] [LocallyCompactSpace F]
@@ -103,7 +109,7 @@ theorem nullset (F : Type) [Field F] [TopologicalSpace F] [IsTopologicalRing F] 
       ((MeasurableEquiv.piCongrLeft (fun _ : ι => F) σ.symm) g : ι → F) = g ∘ σ := by
     intro g
     funext i
-    simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft, Equiv.piCongrLeft']
+    simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft]
   have hpre : (MeasurableEquiv.piCongrLeft (fun _ : ι => F) σ.symm) ⁻¹' {x : ι → F | MvPolynomial.eval x p = 0} =
       {g : Fin (Fintype.card ι) → F | MvPolynomial.eval g (MvPolynomial.rename σ p) = 0} := by
     ext g

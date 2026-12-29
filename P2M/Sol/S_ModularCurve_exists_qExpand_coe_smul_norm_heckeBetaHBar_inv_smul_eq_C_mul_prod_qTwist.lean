@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_and_finrankAlong_eq_add_one_of_coe_eq_qExpand
-import Theorems.Thm_ModularCurve_atkinLehner_qExpand_pin_of_pin
-import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
-import Theorems.Thm_ModularCurve_diamondAutHBar_eq_refl_of_mem_or_neg_mem
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar_pos_and_le_relIndex
-import Theorems.Thm_ModularCurve_Gamma0_index
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_and_finrankAlong_eq_add_one_of_coe_eq_qExpand
+public import Theorems.Thm_ModularCurve_atkinLehner_qExpand_pin_of_pin
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsHAll
+public import Theorems.Thm_ModularCurve_diamondAutHBar_eq_refl_of_mem_or_neg_mem
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar_pos_and_le_relIndex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpand_coe_smul_norm_heckeBetaHBar_inv_smul_eq_C_mul_prod_qTwist
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine
 attribute [-instance] ModularCurve.unimodularRowSetoid
@@ -87,10 +90,10 @@ theorem constantCoeff_P6 : PowerSeries.constantCoeff P6 = 1 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, P6, PowerSeries.coeff_mk]; simp
 
 theorem coeff_one_P4 : PowerSeries.coeff 1 P4 = 240 := by
-  rw [P4, PowerSeries.coeff_mk]; simp [ArithmeticFunction.sigma_one]
+  rw [P4, PowerSeries.coeff_mk]; simp
 
 theorem coeff_one_P6 : PowerSeries.coeff 1 P6 = -504 := by
-  rw [P6, PowerSeries.coeff_mk]; simp [ArithmeticFunction.sigma_one]
+  rw [P6, PowerSeries.coeff_mk]; simp
 
 def A4Q : PowerSeries ℚ := (P4 ^ 3).map (Int.castRingHom ℚ)
 
@@ -129,7 +132,7 @@ theorem coeff_one_XQ : PowerSeries.coeff 1 XQ = -1728 := by
   rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero,
     Finset.sum_singleton] at h1
   simp only [zero_add, PowerSeries.coeff_zero_eq_constantCoeff_apply, h0, one_mul, coeff_one_A4Q,
-    constantCoeff_A4Q, mul_one, coeff_one_B6Q] at h1
+    constantCoeff_A4Q, coeff_one_B6Q] at h1
   linarith
 
 def xq : LaurentSeries ℚ := intSeriesC ℚ (P6 ^ 2) / intSeriesC ℚ (P4 ^ 3)

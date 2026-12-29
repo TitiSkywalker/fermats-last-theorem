@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_units_eq_sigmaTensor_mul_inv_of_prod_iterate_sigmaTensor_eq_one_infiniteAdeleRing
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_units_eq_sigmaTensor_mul_inv_of_prod_iterate_sigmaTensor_eq_one_infiniteAdeleRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

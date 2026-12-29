@@ -1,16 +1,19 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_IntegralLattice
-import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_apply_one_eq
-import Theorems.Thm_CuspForm_intLattice_fg
-import Theorems.Thm_CuspForm_hasIntegralBasis_iff_hasIntegralStructure_two
-import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
-import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFree_heckeAlgebra
-import Theorems.Thm_CuspForm_HasIntegralStructure_eq_zero_of_forall_mem_intLattice
-import Theorems.Thm_CuspForm_mem_intLattice_of_mem_heckeAlgebra
-import Theorems.Thm_CuspForm_mem_intLattice_iff
-import Theorems.Thm_CuspForm_linearIndependent_of_mem_intLattice
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_IntegralLattice
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Theorems.Thm_CuspForm_exists_mem_heckeAlgebra_qCoeff_apply_one_eq
+public import Theorems.Thm_CuspForm_intLattice_fg
+public import Theorems.Thm_CuspForm_hasIntegralBasis_iff_hasIntegralStructure_two
+public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFinite_heckeAlgebra
+public import Theorems.Thm_CuspForm_HasIntegralStructure_moduleFree_heckeAlgebra
+public import Theorems.Thm_CuspForm_mem_intLattice_iff
+public import Theorems.Thm_CuspForm_linearIndependent_of_mem_intLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qIntegral_qCoeff_apply_one_eq_of_hasIntegralBasis
 set_option autoImplicit false
 noncomputable section
@@ -66,7 +69,7 @@ private lemma form_ext_zero {N : ℕ} {f : SF N} (h : ∀ n, qCoeff ⇑f n = 0) 
     (qExpansion_eq_zero_iff one_pos hper (ModularFormClass.holo f)
       (ModularFormClass.bdd_at_infty f)).mp hzero
   ext τ
-  simpa using congrFun hcoe τ
+  exact congrFun hcoe τ
 
 open Classical in
 
@@ -234,7 +237,7 @@ private lemma exists_int_lift (hIS : CuspForm.HasIntegralStructure p 2) {m : ℕ
     show ((ψ (bT i) : ℤ) : ZMod m) = φ (bT i)
     rw [hψval i]
     push_cast
-    simp [ZMod.natCast_val, ZMod.cast_id]
+    simp [ZMod.natCast_val]
   exact ⟨ψ, fun t => LinearMap.congr_fun hF t⟩
 
 private lemma exists_realizing_form (hIS : CuspForm.HasIntegralStructure p 2)

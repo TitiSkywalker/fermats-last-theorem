@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_edgeRegion_subset_affinoid_and_exists_mem_edgeRegion
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem aff_mul_edgeFlip {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [
   apply Units.ext
   show (!![(c : K₀), a; 0, 1] : Matrix (Fin 2) (Fin 2) K₀) * Matrix.diagonal ![ϖ.ϖ, (1 : K₀)] = !![(c : K₀) * ϖ.ϖ, a; 0, 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 section Core
 

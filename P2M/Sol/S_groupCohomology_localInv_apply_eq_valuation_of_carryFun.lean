@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Theorems.Thm_groupCohomology_isLocalInv_localInv_and_bijective
-import Theorems.Thm_groupCohomology_exists_levelCocycles2_ofChar_cycloChar_isLocalInv_witness
-import Theorems.Thm_IntermediateField_exists_norm_eq_of_nnnorm_eq_one_adjoin_rootsOfUnity_padic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Theorems.Thm_groupCohomology_isLocalInv_localInv_and_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_localInv_apply_eq_valuation_of_carryFun
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity ExtCitation.LocalLevel.coe_smul_OO WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply groupCohomology.cochainsPullPush₁_apply groupCohomology.cochainsPullPush₂_apply groupCohomology.coe_levelCocycles₂Map groupCohomology.continuousH2Map_continuousH2π IsLocalRing.principalUnits_zero
@@ -125,7 +128,7 @@ lemma sum_range_orderOf_eq_sum_univ [Fintype G] (f : G → A) :
     rw [orderOf_eq_card_of_forall_mem_zpowers hs, Nat.card_eq_fintype_card]
   have hinj : Set.InjOn (fun j : ℕ => s ^ j) ↑(Finset.range (orderOf s)) := by
     intro a ha b hb hab
-    simp only [Finset.coe_range, Set.mem_Iio] at ha hb
+    simp only [Finset.coe_range] at ha hb
     have := (pow_inj_mod).mp hab
     rwa [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at this
   have himg : Finset.image (fun j : ℕ => s ^ j) (Finset.range (orderOf s)) = Finset.univ := by
@@ -216,7 +219,7 @@ lemma unitsInflate₂_d₁₂ (b : (L ≃ₐ[ℚ_[q]] L) → Additive (L)ˣ) :
       (Additive.ofMul (σ • Additive.toMul (unitsInflate₁ L b τ)) - unitsInflate₁ L b (σ * τ) +
         unitsInflate₁ L b σ : Additive (PadicAlgCl q)ˣ)
   simp only [map_mul, toMul_sub, toMul_add, toMul_ofMul, ofMul_mul, unitsInflate₁_apply,
-    div_eq_mul_inv, map_inv, ofMul_inv, RingHom.toMonoidHom_eq_coe]
+    div_eq_mul_inv, ofMul_inv, RingHom.toMonoidHom_eq_coe]
   congr 3
   apply Units.ext
   rw [Units.coe_map, AlgEquiv.smul_units_def, AlgEquiv.smul_units_def, Units.coe_map, Units.coe_map,

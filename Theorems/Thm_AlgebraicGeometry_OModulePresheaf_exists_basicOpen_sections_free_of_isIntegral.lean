@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

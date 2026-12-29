@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_genericPoint_eq_and_isIso_stalkMap_of_injective_points_of_smoothOfRelativeDimension_one
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_genericPoint_eq_and_isIso_stalkMap_of_injective_points_of_smoothOfRelativeDimension_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

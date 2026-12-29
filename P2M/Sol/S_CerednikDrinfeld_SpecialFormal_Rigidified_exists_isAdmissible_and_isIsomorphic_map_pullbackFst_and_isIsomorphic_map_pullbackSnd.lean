@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_map_pullbackFst_eq_and_isIso_map_pullbackSnd_of_isIso
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_of_isSpecial_map_of_surjective_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_map_of_surjective_of_isNilpotent_ker
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_mk_and_act_pow_comp_map_eq_of_map_eq_of_surjective_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isIsomorphic_of_isODHom_of_comp_map_eq_of_surjective_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_isNoetherianRing_pullbackRing_of_surjective
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_map_pullbackFst_eq_and_isIso_map_pullbackSnd_of_isIso
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_of_isSpecial_map_of_surjective_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_map_of_surjective_of_isNilpotent_ker
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_mk_and_act_pow_comp_map_eq_of_map_eq_of_surjective_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_isIsomorphic_of_isODHom_of_comp_map_eq_of_surjective_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_isNoetherianRing_pullbackRing_of_surjective
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_Rigidified_IsAdmissible_map_ringHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_and_isIsomorphic_map_pullbackFst_and_isIsomorphic_map_pullbackSnd
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -66,7 +71,7 @@ theorem ker_fst_isNilpotent (hn'' : IsNilpotent (RingHom.ker φ'')) : IsNilpoten
     (Ideal.le_comap_pow _ (N + 1)) (Ideal.pow_right_mono hfst_snd (N + 1) hq)
   rw [hN1] at h2
   rw [RingHom.mem_ker] at h1
-  have h2' : snd q = 0 := by simpa [Ideal.mem_comap] using h2
+  have h2' : snd q = 0 := by simpa using h2
   exact (Ideal.mem_bot).mpr (pullback_ext φ' φ'' (h1.trans (map_zero _).symm) (h2'.trans (map_zero _).symm))
 
 end Pullback

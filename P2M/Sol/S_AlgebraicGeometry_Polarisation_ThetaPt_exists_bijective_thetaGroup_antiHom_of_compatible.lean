@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_mul_act
-import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_mul_act
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_bijective_thetaGroup_antiHom_of_compatible
 
 set_option autoImplicit false
@@ -56,7 +60,7 @@ theorem actOf_eq (a : X ⟶ X) (φ : (Scheme.Modules.pullback a).obj M ≅ M) (s
 theorem actOf_reflIso_trans (e : X ≅ X) (h : e.hom = 𝟙 X) (α : M ≅ M) (s : Γ(M, ⊤)) :
     actOf M e.hom (Scheme.Modules.fibration.reflIso M e h ≪≫ α) s = α.hom.app ⊤ s := by
   rw [actOf_eq]
-  simp only [Scheme.Modules.fibration.reflIso, Iso.trans_hom, Iso.app_hom, Category.assoc]
+  simp only [Scheme.Modules.fibration.reflIso, Iso.trans_hom, Iso.app_hom]
   change α.hom.app ⊤ ((((Scheme.Modules.pullbackId X).hom.app M).app ⊤
     ((((Scheme.Modules.pullbackCongr h).hom.app M).app ⊤
       (Scheme.Modules.pullbackLocalSection e.hom s : Γ((Scheme.Modules.pullback e.hom).obj M, ⊤)))))) = _
@@ -115,7 +119,7 @@ theorem mono_mapComp_inv_app {X Y Z : Pseudofunctor.CoGrothendieck Scheme.Module
 theorem isSplitMono_fiber {X Y : Pseudofunctor.CoGrothendieck Scheme.Modules.fibration} (g : X ≅ Y) :
     IsSplitMono g.hom.fiber := by
   have e1 := Hom.congr g.hom_inv_id
-  simp only [categoryStruct_comp_fiber, categoryStruct_id_fiber] at e1
+  simp only [categoryStruct_comp_fiber] at e1
   obtain ⟨p, e1'⟩ : ∃ p : (Scheme.Modules.fibration.map (Hom.base (𝟙 X)).op.toLoc).toFunctor.obj X.fiber =
       (Scheme.Modules.fibration.map (g.inv.base.op.toLoc ≫ g.hom.base.op.toLoc)).toFunctor.obj X.fiber,
       g.hom.fiber ≫ (Scheme.Modules.fibration.map g.hom.base.op.toLoc).toFunctor.map g.inv.fiber ≫
@@ -127,7 +131,7 @@ theorem isSplitMono_fiber {X Y : Pseudofunctor.CoGrothendieck Scheme.Modules.fib
 theorem isIso_fiber {X Y : Pseudofunctor.CoGrothendieck Scheme.Modules.fibration} (g : X ≅ Y) :
     IsIso g.hom.fiber := by
   have e1 := Hom.congr g.hom_inv_id
-  simp only [categoryStruct_comp_fiber, categoryStruct_id_fiber] at e1
+  simp only [categoryStruct_id_fiber] at e1
   haveI : IsSplitMono g.inv.fiber := isSplitMono_fiber g.symm
   have m1 : Mono ((Scheme.Modules.fibration.map g.hom.base.op.toLoc).toFunctor.map g.inv.fiber) := inferInstance
   have m2 : Mono ((Scheme.Modules.fibration.mapComp g.inv.base.op.toLoc g.hom.base.op.toLoc).inv.toNatTrans.app X.fiber) :=
@@ -284,7 +288,7 @@ theorem Φ_surjective : Function.Surjective (Φ f L 𝓛 t L' hc' hL') := by
     apply Iso.ext
     refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ hb ?_
     show ψ.inv = a.hom.fiber ≫ eqToHom _
-    simp only [ψ, e, Iso.trans_inv, Iso.symm_inv, asIso_hom, Iso.app_inv,
+    simp only [ψ, e, Iso.trans_inv, Iso.symm_inv, Iso.app_inv,
       Scheme.Modules.fibration.pullbackCongr_inv_app_eq_eqToHom]
     rfl
   · show Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (L := L') (hc := hc') (ptK f t (ofPtK f t P))) = m

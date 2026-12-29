@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_map_mk_comul_eq_zero_and_counit_eq_zero_and_antipode_mem_of_mem_vanishingIdealOfPoints_ptSet
 set_option autoImplicit false
 open scoped TensorProduct
@@ -32,8 +38,8 @@ theorem comul_clause (S : Submonoid (WithConv (A →ₐ[F] L)))
         (Ideal.Quotient.mkₐ F (vanishingIdealOfPoints (ptSet S)))) =
       (Algebra.TensorProduct.lmul' F (S := L)).comp (Algebra.TensorProduct.map ν ν') := by
     ext x
-    · simp [evalPair, Ideal.Quotient.mkₐ_eq_mk, liftPoint_mk]
-    · simp [evalPair, Ideal.Quotient.mkₐ_eq_mk, liftPoint_mk]
+    · simp [evalPair, Ideal.Quotient.mkₐ_eq_mk]
+    · simp [evalPair, Ideal.Quotient.mkₐ_eq_mk]
   have happ := congrArg (fun φ : A ⊗[F] A →ₐ[F] L => φ (Coalgebra.comul (R := F) a)) key
   simp only [AlgHom.comp_apply] at happ
   rw [happ]
@@ -43,7 +49,7 @@ theorem comul_clause (S : Submonoid (WithConv (A →ₐ[F] L)))
     rw [mem_ptSet_iff]; exact hmem
   have h0 : (toConv ν * toConv ν').ofConv a = 0 := (mem_vanishingIdealOfPoints_iff _ _).mp ha _ hpt
   rw [AlgHom.convMul_def] at h0
-  simpa [Bialgebra.comulAlgHom_apply] using h0
+  simpa using h0
 
 theorem counit_clause (S : Submonoid (WithConv (A →ₐ[F] L)))
     (a : A) (ha : a ∈ vanishingIdealOfPoints (ptSet S)) :

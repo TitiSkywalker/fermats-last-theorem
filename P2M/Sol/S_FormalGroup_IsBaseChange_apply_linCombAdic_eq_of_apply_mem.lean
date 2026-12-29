@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsBaseChange_apply_linCombAdic_eq_of_apply_mem
 
 set_option autoImplicit false
@@ -28,8 +33,8 @@ theorem constantCoeff_pair {f g : MvPowerSeries (Fin 2) T} (hf : constantCoeff f
     (hg : constantCoeff g = 0) : ∀ s : Fin 2, constantCoeff ((![f, g] : Fin 2 → MvPowerSeries (Fin 2) T) s) = 0 := by
   intro s
   fin_cases s
-  · simpa using hf
-  · simpa using hg
+  · exact hf
+  · exact hg
 
 theorem hasSubst_pair {f g : MvPowerSeries (Fin 2) T} (hf : constantCoeff f = 0)
     (hg : constantCoeff g = 0) : HasSubst (![f, g] : Fin 2 → MvPowerSeries (Fin 2) T) :=
@@ -155,7 +160,7 @@ theorem adicEval_algebra_eq_adicEval_map {σ : Type*} [Finite σ] (y : σ → B)
   rw [adicEval_eq_tsum J y hy (map χ f)]
   letI : Algebra A B := χ.toAlgebra
   rw [adicEval_eq_tsum J y hy f]
-  simp only [coeff_map, Algebra.algebraMap_self, RingHom.id_apply]
+  simp only [Algebra.algebraMap_self, RingHom.id_apply]
   rfl
 
 theorem apply_adicEval {σ : Type*} [Finite σ] (x : σ → A) (hx : ∀ s, x s ∈ I) (hχ : ∀ s, χ (x s) ∈ J)

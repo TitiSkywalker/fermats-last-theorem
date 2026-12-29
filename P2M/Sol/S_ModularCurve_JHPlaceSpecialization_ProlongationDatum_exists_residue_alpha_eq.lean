@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
 
 set_option autoImplicit false
@@ -33,7 +37,7 @@ theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (φ : R �
 
 theorem map_map_intCast {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (p : PowerSeries ℤ) :
     (p.map (Int.castRingHom R)).map φ = p.map (Int.castRingHom S) := by
-  ext n; simp [PowerSeries.coeff_map]
+  ext n; simp
 
 variable {L : Type*} [Field L] (A : ValuationSubring L)
 
@@ -157,7 +161,7 @@ theorem exists_inv_mem_residue_eq {x : F₂} (hx : x ∈ R.integers) (h0 : R.res
     have h1 : ((u⁻¹ : (R.integers)ˣ) : R.integers) * (u : R.integers) = 1 := Units.inv_mul u
     rw [hu] at h1
     have h2 := congrArg (fun z : R.integers => (z : F₂)) h1
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h2
+    simp only [OneMemClass.coe_one] at h2
     exact h2
   have hinv : (((u⁻¹ : (R.integers)ˣ) : R.integers) : F₂) = x⁻¹ := eq_inv_of_mul_eq_one_left hmul
   have h' : x⁻¹ ∈ R.integers := hinv ▸ ((u⁻¹ : (R.integers)ˣ) : R.integers).2
@@ -166,7 +170,7 @@ theorem exists_inv_mem_residue_eq {x : F₂} (hx : x ∈ R.integers) (h0 : R.res
     rw [← map_mul]
     have : (⟨x⁻¹, h'⟩ : R.integers) * ⟨x, hx⟩ = 1 := by
       apply Subtype.ext
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one]
+      simp only [MulMemClass.coe_mul]
       rw [← hinv]
       exact hmul
     rw [this, map_one]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_algHom_away_apply_ratio_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isIntegral
 
 set_option autoImplicit false
@@ -232,8 +237,7 @@ lemma Uo_nonempty : ((D.Uo : X.Opens) : Set X).Nonempty := by
     (by simp only [Finset.mem_image, Finset.mem_univ, true_and, forall_exists_index,
           forall_apply_eq_imp_iff, Set.univ_inter]
         exact fun k => D.hne k)
-  simp only [Set.univ_inter, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-    Set.sInter_range] at this
+  simp only [Set.univ_inter, Finset.coe_image, Finset.coe_univ, Set.image_univ] at this
   obtain ⟨x, hx⟩ := this
   exact ⟨x, D.mem_Uo.mpr (by simpa using hx)⟩
 
@@ -328,7 +332,7 @@ theorem ak_eq_bk (k : Fin D.m) : D.ak k = D.bk k := by
 lemma pr_ιι_apply (k : Fin D.m) (x : D.X') (hx : x ∈ D.V k) :
     D.pr k (D.ιι x) = D.ι k (D.πk k ⟨x, hx⟩) := by
   have := congrArg (fun h => h ⟨x, hx⟩) (D.ak_eq_bk k)
-  simp only [ak, bk, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply,
+  simp only [ak, bk, Scheme.Hom.comp_base, Function.comp_apply,
     Scheme.Opens.ι_apply] at this
   exact this.symm
 
@@ -432,9 +436,9 @@ lemma tk'_comp (k : Fin D.m) :
     D.tk' k ≫ pullback.mapDesc (D.c k) (D.rk k) (D.ik k) ≫
       (pullback.congrHom (D.c_ik k) (D.rk_ik k)).hom = D.tk k := by
   apply pullback.hom_ext
-  · simp only [tk', tk, pullback.mapDesc, Category.assoc, pullback.congrHom_hom,
+  · simp only [tk', tk, Category.assoc, pullback.congrHom_hom,
       pullback.lift_fst, Category.comp_id]
-  · simp only [tk', tk, pullback.mapDesc, Category.assoc, pullback.congrHom_hom,
+  · simp only [tk', tk, Category.assoc, pullback.congrHom_hom,
       pullback.lift_snd, Category.comp_id]
 
 scoped instance (k : Fin D.m) : IsClosedImmersion (D.tk' k) := by

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NarrowRayClassGroup
-import P2M.Util
-import P2M.Sol.S_NumberField_exists_sq_eq_one_and_raySymbol_span_singleton_eq_prod_of_forall_pos
+module
+public import Mathlib
+public import Definitions.Def_NarrowRayClassGroup
+public import P2M.Util
+public import P2M.Sol.S_NumberField_exists_sq_eq_one_and_raySymbol_span_singleton_eq_prod_of_forall_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

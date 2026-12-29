@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
 
 set_option autoImplicit false
@@ -398,7 +404,7 @@ theorem bijective_baseChangeSections_top [CompactSpace X] [QuasiSeparatedSpace X
       res A (XA k X A) _ (baseChangeSections k X A (U ij.1) (eP (a ⊗ₜ p) ij.1)) -
         res A (XA k X A) _ (baseChangeSections k X A (U ij.2) (eP (a ⊗ₜ p) ij.2))
     rw [res_baseChangeSections, res_baseChangeSections]
-    simp only [eP, eQ, TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul]
+    simp only [eP, TensorProduct.piRight_apply, TensorProduct.piRightHom_tmul]
     change baseChangeSections k X A _ (a ⊗ₜ (res k X _ (p ij.1) - res k X _ (p ij.2))) = _
     rw [TensorProduct.tmul_sub, map_sub]
     rfl

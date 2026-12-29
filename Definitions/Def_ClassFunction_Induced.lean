@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -101,7 +107,7 @@ theorem induced_induced [CharZero K] (H : Subgroup G) [Fintype H] [DecidablePred
     intro y
     constructor
     · rintro ⟨z, hz, rfl⟩
-      exact ⟨z.2, by simpa using hz⟩
+      exact ⟨z.2, hz⟩
     · rintro ⟨hy, hL⟩
       exact ⟨⟨y, hy⟩, hL, rfl⟩
   have hL'H : L' ≤ H := by

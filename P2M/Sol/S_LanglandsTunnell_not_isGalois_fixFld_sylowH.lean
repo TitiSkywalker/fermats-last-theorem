@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_QuatH
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_not_isGalois_fixFld_sylowH
 
 set_option autoImplicit false
@@ -15,10 +21,10 @@ private def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 private theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 private theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
-  ext i j; simp [Matrix.map_apply, red_eq_redc]
+  ext i j; simp [red_eq_redc]
 
 private def tU : Matrix.GeneralLinearGroup (Fin 2) (ZMod 3) :=
   ⟨tbar, !![-1, -1; 1, -1], by decide, by decide⟩

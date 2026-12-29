@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_lawIso_series_eq_of_isUnit_coeff_one
 
 set_option autoImplicit false
@@ -102,7 +108,7 @@ theorem coeff_single_one_subst_fin_two {τ : Type} [DecidableEq τ] (i : τ) (a 
       smul_eq_mul]
   · intro d hd
     rw [Function.mem_support] at hd
-    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff]
+    simp only [Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff]
     by_contra hnot
     push Not at hnot
     apply hd
@@ -291,7 +297,7 @@ theorem coeff_single_one_substX (i s : Fin 2) (φ : PowerSeries R) :
   rw [PowerSeries.coeff_subst_single]
   by_cases h : i = s
   · subst h
-    simp [Finsupp.single_eq_same]
+    simp
   · have h1 : (Finsupp.single i 1 : Fin 2 →₀ ℕ) s = 0 := by simp [h]
     rw [h1, if_neg, if_neg h]
     rw [Finsupp.single_zero]

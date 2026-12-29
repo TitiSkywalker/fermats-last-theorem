@@ -1,6 +1,12 @@
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_exists_isKleinDatum
 
 namespace RubinSilverberg
@@ -35,7 +41,7 @@ theorem natDegree_kleinH_X_le [Nontrivial R] : (kleinH (X : R[X])).natDegree ≤
 
 theorem coeff_kleinH_X [Nontrivial R] : (kleinH (X : R[X])).coeff 20 = 1 := by
   unfold kleinH
-  simp [coeff_X_pow, coeff_one, ← C_ofNat, coeff_C_mul]
+  simp [coeff_X_pow, coeff_one, coeff_C_mul]
 
 theorem natDegree_kleinV_X_le [Nontrivial R] : (kleinV (X : R[X])).natDegree ≤ 11 := by
   unfold kleinV

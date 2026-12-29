@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_absLogHeight_coeff_le_sum_roots
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_absLogHeight_coeff_le_sum_roots
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.absLogHeight_coeff_le_sum_roots {ι : Type*} (t : Finset ι)
     (α : ι → AlgebraicClosure ℚ) (m : ι → ℕ) {n : ℕ} (hdeg : ∑ i ∈ t, m i ≤ n) :

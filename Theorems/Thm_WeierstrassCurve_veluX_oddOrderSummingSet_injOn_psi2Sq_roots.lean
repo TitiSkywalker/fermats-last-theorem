@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_veluX_oddOrderSummingSet_injOn_psi2Sq_roots
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_veluX_oddOrderSummingSet_injOn_psi2Sq_roots
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve
 theorem WeierstrassCurve.veluX_oddOrderSummingSet_injOn_psi2Sq_roots

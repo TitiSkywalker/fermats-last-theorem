@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ variable {M : ℕ} [NeZero M]
 abbrev V (M : ℕ) : Type := ZMod M × ZMod M
 
 theorem nsmul_V (n : ℕ) (v : V M) : n • v = ((n : ZMod M) * v.1, (n : ZMod M) * v.2) := by
-  ext <;> simp [nsmul_eq_mul]
+  ext <;> simp
 
 theorem val_nsmul_V (u : ZMod M) (v : V M) : u.val • v = (u * v.1, u * v.2) := by
   rw [nsmul_V, ZMod.natCast_zmod_val]
@@ -99,7 +104,7 @@ theorem det_row (a : SL(2, ℤ)) : ent M a 0 0 * ent M a 1 1 - ent M a 0 1 * ent
   rw [Matrix.det_fin_two] at hdet
   have h := congrArg (fun z : ℤ => (z : ZMod M)) hdet
   simp only [Int.cast_sub, Int.cast_mul, Int.cast_one] at h
-  simpa [ent, mul_comm] using h
+  simpa [mul_comm] using h
 
 theorem addOrderOf_eq_of_combination (v : V M) (x y : ZMod M) (h : x * v.1 + y * v.2 = 1) :
     addOrderOf v = M := by
@@ -171,7 +176,7 @@ theorem exists_row_eq (v : V M) (hv : addOrderOf v = M) :
   have hent : ∀ i j, ((a i j : ℤ) : ZMod M) = (A' : Matrix (Fin 2) (Fin 2) (ZMod M)) i j := by
     intro i j
     have h := congrArg (fun g : SL(2, ZMod M) => (g : Matrix (Fin 2) (Fin 2) (ZMod M)) i j) ha
-    simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
+    simp only [Matrix.SpecialLinearGroup.map_apply_coe, Matrix.map_apply,
       eq_intCast] at h
     exact h
   refine ⟨a, ?_, ?_⟩

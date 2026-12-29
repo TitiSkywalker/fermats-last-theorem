@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_correspondence_single_of_forall_restrictAlong_eq
 
 open AlgebraicCurve AlgebraicCurve.SemilinearAut

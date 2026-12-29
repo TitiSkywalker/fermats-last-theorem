@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Theorems.Thm_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
-import Theorems.Thm_ModularCurve_cayleyHamilton_forall_of_frobeniusQuadratic_of_dense
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Theorems.Thm_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
+public import Theorems.Thm_ModularCurve_cayleyHamilton_forall_of_frobeniusQuadratic_of_dense
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_blrBlock_of_frobeniusQuadratic_of_dense
 
 set_option autoImplicit false

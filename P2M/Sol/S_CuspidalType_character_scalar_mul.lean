@@ -1,6 +1,12 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Character
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Character
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_character_scalar_mul
 
 set_option autoImplicit false

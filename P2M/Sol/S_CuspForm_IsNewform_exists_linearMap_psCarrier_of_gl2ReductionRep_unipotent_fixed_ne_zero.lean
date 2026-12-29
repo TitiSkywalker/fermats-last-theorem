@@ -1,15 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+public import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_finite_fixedSubmodule_gl2CongruenceSubgroup_inf_span_range_padic_smul_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_linearMap_psCarrier_of_gl2ReductionRep_unipotent_fixed_ne_zero
 
 set_option autoImplicit false
@@ -43,7 +47,7 @@ private theorem torus_mul_unip (a₁ a₂ : ℚ_[p]ˣ) (x : ℚ_[p]) :
     borelElem p a₁ a₂ 0 * borelElem p 1 1 x
       = borelElem p 1 1 ((a₁ : ℚ_[p]) * x * ((a₂⁻¹ : ℚ_[p]ˣ) : ℚ_[p])) * borelElem p a₁ a₂ 0 := by
   rw [borelElem_mul, borelElem_mul]
-  simp [mul_assoc]
+  simp
 
 variable [SMulCommClass (GL (Fin 2) ℚ_[p]) ℂ V]
 
@@ -132,7 +136,7 @@ private theorem qinv_le_one : (q : ℝ)⁻¹ ≤ 1 := by
 
 private theorem norm_natCast_le_one (n : ℕ) : ‖(n : ℚ_[q])‖ ≤ 1 := by
   have h : ‖((n : ℤ) : ℚ_[q])‖ ≤ 1 := Padic.norm_int_le_one _
-  simpa using h
+  exact h
 
 private theorem norm_natCast_eq_one {n : ℕ} (h0 : 0 < n) (hn : n < q) : ‖(n : ℚ_[q])‖ = 1 :=
   Padic.norm_natCast_eq_one_iff.mpr
@@ -143,7 +147,7 @@ private theorem exists_digit (z : ℚ_[q]) (hz : ‖z‖ ≤ 1) :
   obtain ⟨c, hc, hmem⟩ := PadicInt.exists_mem_range (⟨z, hz⟩ : ℤ_[q])
   refine ⟨c, hc, ?_⟩
   rw [IsLocalRing.mem_maximalIdeal, PadicInt.mem_nonunits, PadicInt.norm_def] at hmem
-  have hlt : ‖z - (c : ℚ_[q])‖ < 1 := by simpa using hmem
+  have hlt : ‖z - (c : ℚ_[q])‖ < 1 := hmem
   have h := (Padic.norm_le_pow_iff_norm_lt_pow_add_one (z - (c : ℚ_[q])) (-1)).mpr (by simpa using hlt)
   simpa using h
 
@@ -223,15 +227,13 @@ private theorem weyl_mul_unip_mul_weyl_of_unit (u : ℚ_[q]ˣ) :
       = unip q ((u⁻¹ : ℚ_[q]ˣ) : ℚ_[q]) * weyl q * borelElem q u (-u⁻¹) 1 := by
   have hu : (u : ℚ_[q]) ≠ 0 := u.ne_zero
   apply Units.ext
-  simp only [Units.val_mul, coe_weyl, coe_unip, coe_borelElem, Units.val_neg, Units.val_inv_eq_inv_val,
-    Matrix.mul_fin_two]
+  simp only [Units.val_mul, coe_weyl, coe_unip, coe_borelElem, Units.val_neg, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [hu]
 
 private theorem borelElem_ϖ_one (x : ℚ_[q]) : borelElem q (ϖ q) 1 x = unip q x * weyl q * atkinLehner q := by
   apply Units.ext
-  simp only [Units.val_mul, coe_weyl, coe_unip, coe_borelElem, coe_atkinLehner, coe_ϖ, Units.val_one,
-    Matrix.mul_fin_two]
+  simp only [Units.val_mul, coe_weyl, coe_unip, coe_borelElem, coe_atkinLehner, coe_ϖ, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -244,7 +246,7 @@ private theorem borelElem_mul_atkinLehner (a₁ a₂ : ℚ_[q]ˣ) (y : ℚ_[q]) 
     Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [h1, mul_comm]
+  · simp [mul_comm]
   · simp
   · simp [mul_comm]
   · simp
@@ -319,19 +321,19 @@ private theorem borelElem_mem_iwahori {a₁ a₂ : ℚ_[q]ˣ} (h1 : ‖(a₁ : �
   · intro i j
     rw [coe_borelElem]
     fin_cases i <;> fin_cases j
-    · simpa using h1.le
-    · simpa using hy
+    · exact h1.le
+    · exact hy
     · simp
-    · simpa using h2.le
+    · exact h2.le
   · rw [coe_borelElem]
     simp [qinv_nonneg q]
   · intro i j
     rw [coe_borelElem_inv]
     fin_cases i <;> fin_cases j
-    · simpa using h1'.le
-    · simpa using hprod
+    · exact h1'.le
+    · exact hprod
     · simp
-    · simpa using h2'.le
+    · exact h2'.le
   · rw [coe_borelElem_inv]
     simp [qinv_nonneg q]
 
@@ -346,19 +348,19 @@ private theorem lowerUnip_mem_iwahori {x : ℚ_[q]} (hx : ‖x‖ ≤ (q : ℝ)�
     fin_cases i <;> fin_cases j
     · simp
     · simp
-    · simpa using hx1
+    · exact hx1
     · simp
   · rw [coe_lowerUnip]
-    simpa using hx
+    exact hx
   · intro i j
     rw [coe_lowerUnip_inv]
     fin_cases i <;> fin_cases j
     · simp
     · simp
-    · simpa using hx1'
+    · exact hx1'
     · simp
   · rw [coe_lowerUnip_inv]
-    simpa using hx'
+    exact hx'
 
 section Action
 
@@ -542,7 +544,7 @@ private theorem radius_one_eq : (q : ℝ) ^ (-((1 : ℕ) : ℤ)) = (q : ℝ)⁻�
 
 private theorem radius_one_le_one : (q : ℝ) ^ (-((1 : ℕ) : ℤ)) ≤ 1 := by
   have h := radius_antitone q (Nat.zero_le 1)
-  simpa using h
+  exact h
 
 private theorem radius_one_lt_one : (q : ℝ) ^ (-((1 : ℕ) : ℤ)) < 1 := by
   rw [radius_one_eq]
@@ -551,7 +553,7 @@ private theorem radius_one_lt_one : (q : ℝ) ^ (-((1 : ℕ) : ℤ)) < 1 := by
 
 private theorem norm_nat_le_one (n : ℕ) : ‖(n : ℚ_[q])‖ ≤ 1 := by
   have h : ‖((n : ℤ) : ℚ_[q])‖ ≤ 1 := Padic.norm_int_le_one _
-  simpa using h
+  exact h
 
 private theorem norm_q_le_radius : ‖(q : ℚ_[q])‖ ≤ (q : ℝ) ^ (-((1 : ℕ) : ℤ)) := by
   rw [radius_one_eq]
@@ -771,7 +773,7 @@ private theorem coe_conj_borel (k : GL (Fin 2) ℚ_[q]) (x x' : ℚ_[q]) :
   have hq0 : (q : ℚ_[q]) ≠ 0 := q_ne_zero q
   rw [Units.val_mul, Units.val_mul, coe_borelElem_inv, coe_borelElem]
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two, coe_ϖ] <;>
+  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, coe_ϖ] <;>
     (try field_simp) <;> (try ring)
 
 private theorem exists_mem_padicK1_mul_borel {k : GL (Fin 2) ℚ_[q]} (hk : k ∈ padicK1 q 1) (i : Fin q) :
@@ -840,14 +842,14 @@ private theorem coe_crossRep (y : ℚ_[q]) (j : Fin q) :
       = !![1, y; (q : ℚ_[q]) * ((j : ℕ) : ℚ_[q]), (q : ℚ_[q]) * ((j : ℕ) : ℚ_[q]) * y + 1] := by
   rw [crossRep, Units.val_mul, coe_lowerUnip, coe_borelElem]
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply]
 
 private theorem coe_crossRep_inv (y : ℚ_[q]) (j : Fin q) :
     (((crossRep q y j)⁻¹ : GL (Fin 2) ℚ_[q]) : Mat2)
       = !![1 + (q : ℚ_[q]) * ((j : ℕ) : ℚ_[q]) * y, -y; -((q : ℚ_[q]) * ((j : ℕ) : ℚ_[q])), 1] := by
   rw [crossRep, mul_inv_rev, Units.val_mul, coe_lowerUnip_inv, coe_borelElem_inv]
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply]
   ring
 
 private theorem coe_conj_cross (u : ℚ_[q]ˣ) (y : ℚ_[q]) (j j' : Fin q) :
@@ -884,7 +886,7 @@ private theorem exists_cross_perm {u : ℚ_[q]ˣ} (hu : ‖(u : ℚ_[q])‖ = 1)
             ring
         _ = uZ - 1 := by rw [hι', mul_one]
     have h' := congrArg (fun z : ℤ_[q] => (z : ℚ_[q])) h
-    simpa [ιZ, uZ] using h'
+    simpa [uZ] using h'
 
   have hy : (q : ℚ_[q]) * (ι * (q : ℚ_[q])⁻¹) = ι := by
     rw [mul_comm ι, ← mul_assoc, mul_inv_cancel₀ hq0, one_mul]
@@ -953,7 +955,7 @@ private theorem inv_diag_mul_borel (x : ℚ_[q]) :
   apply Units.ext
   rw [Units.val_mul, coe_borelElem_inv, coe_borelElem, coe_borelElem]
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two, coe_ϖ, hq0]
+  fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, coe_ϖ, hq0]
   field_simp
 
 private theorem row_smul_U (w : V) (j : Fin q) :
@@ -1058,7 +1060,7 @@ private theorem exists_factor_of_iwahori {k : GL (Fin 2) ℚ_[q]} (hk : IwahoriB
           (k : Mat2) 1 0, 1] := by
     rw [Units.val_mul, coe_borelElem_inv]
     ext a b
-    fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hδ0]
+    fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, hδ0]
   have hinv1 : ‖((k : Mat2) 1 1)⁻¹‖ ≤ 1 := by
     rw [norm_inv, hδ, inv_one]
   refine mem_padicK1_of_literal q hmat (h1 0 0) (padic_norm_mul_le_of_le_of_le_one q (h1 0 1) hinv1)
@@ -1274,7 +1276,7 @@ private theorem U_Uj (j : ℕ) (v : V) : U p (Uj p j v) = Uj p (j + 1) v := by
   rw [← mul_smul, borelElem_mul, ← pow_succ', mul_one]
   have hentry : ((varpi p : ℚ_[p])) * (((y : ℕ) : ℚ_[p])) + ((i : ℕ) : ℚ_[p]) * ((1 : ℚ_[p]ˣ) : ℚ_[p])
       = (((finProdFinEquiv (y, i) : Fin (p ^ j * p)) : ℕ) : ℚ_[p]) := by
-    simp only [finProdFinEquiv_apply_val, varpi, Units.val_mk0, Units.val_one, mul_one]
+    simp only [finProdFinEquiv_apply_val, varpi, Units.val_mk0, mul_one]
     push_cast
     ring
   rw [hentry]
@@ -1608,7 +1610,7 @@ private theorem q_mul_radius_succ (m : ℕ) :
 
 private theorem _root_.LocalNewvector.UOperator.norm_nat_le_one (n : ℕ) : ‖(n : ℚ_[q])‖ ≤ 1 := by
   have h : ‖((n : ℤ) : ℚ_[q])‖ ≤ 1 := Padic.norm_int_le_one _
-  simpa using h
+  exact h
 
 p2m_export "LocalNewvector.UOperator" "norm_nat_le_one"
 private theorem norm_q_pow_le_one (n : ℕ) : ‖((q : ℚ_[q]) ^ n)‖ ≤ 1 := by
@@ -1642,9 +1644,9 @@ private theorem exists_digit (z : ℚ_[q]) (hz : ‖z‖ ≤ 1) :
   obtain ⟨c, hc, hmem⟩ := PadicInt.exists_mem_range (⟨z, hz⟩ : ℤ_[q])
   refine ⟨c, hc, ?_⟩
   rw [IsLocalRing.mem_maximalIdeal, PadicInt.mem_nonunits, PadicInt.norm_def] at hmem
-  have hlt : ‖z - c‖ < 1 := by simpa using hmem
+  have hlt : ‖z - c‖ < 1 := hmem
   rw [Padic.norm_le_pow_iff_norm_lt_pow_add_one]
-  simpa using hlt
+  exact hlt
 
 private def _root_.LocalNewvector.UOperator.ϖ : ℚ_[q]ˣ := Units.mk0 (q : ℚ_[q]) (q_ne_zero q)
 
@@ -1737,7 +1739,7 @@ private theorem exists_digit_forall_mul_rep {m : ℕ} (hm : 1 ≤ m) {k : GL (Fi
             γ * ((q : ℚ_[q]) ^ m * i) + (δ - 1)] := by
     rw [coe_rep_inv, coe_rep, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.one_fin_two]
     ext a b
-    fin_cases a <;> fin_cases b <;> simp [Matrix.sub_apply] <;> (try rw [hdiv]) <;> (try field_simp) <;>
+    fin_cases a <;> fin_cases b <;> simp <;> (try rw [hdiv]) <;> (try field_simp) <;>
       (try ring)
   have b00 : ‖(α - 1) - (q : ℚ_[q]) ^ m * (((i + c) % q : ℕ) : ℚ_[q]) * γ‖
       ≤ (q : ℝ) ^ (-(m : ℤ)) := by
@@ -2148,7 +2150,7 @@ private theorem exists_isMaximal_smul_top_ne_top (A : Type) [CommRing A] [Algebr
   have hP : P • (⊤ : Submodule A N) = ⊤ := prod_smul_top_eq_top h S hSmax
   have hPJ : P ≤ (⊥ : Ideal A).jacobson := by
     intro x hx
-    simp only [Ideal.jacobson, Ideal.mem_sInf, Set.mem_setOf_eq]
+    simp only [Ideal.jacobson, Ideal.mem_sInf]
     intro J hJ
     have hJS : J ∈ S := (Set.Finite.mem_toFinset _).mpr hJ.2
     exact (Ideal.prod_le_inf.trans (Finset.inf_le (f := fun I : Ideal A => I) hJS)) hx
@@ -2182,7 +2184,7 @@ private theorem exists_eigenfunctional (A : Type) [CommRing A] [Algebra ℂ A] [
     intro a
     rw [← Ideal.Quotient.eq]
     have h1 : Ideal.Quotient.mk 𝔪 (algebraMap ℂ A (χ a)) = e (χ a) := by
-      simp only [e, AlgEquiv.ofBijective_apply, Algebra.ofId_apply]
+      simp only [e, AlgEquiv.ofBijective_apply]
       exact (IsScalarTower.algebraMap_apply ℂ A (A ⧸ 𝔪) (χ a)).symm
     rw [h1]
     simp only [χ, AlgHom.comp_apply, AlgEquiv.coe_algHom, Ideal.Quotient.mkₐ_eq_mk, AlgEquiv.apply_symm_apply]
@@ -2295,18 +2297,18 @@ private theorem exists_torus_eigenfunctional
       map_add' := by
         intro s t
         refine LinearMap.ext fun w => Subtype.ext ?_
-        simp [LinearMap.coe_restrict_apply]
+        simp
       map_smul' := by
         intro c s
         refine LinearMap.ext fun w => Subtype.ext ?_
-        simp [LinearMap.coe_restrict_apply] }
+        simp }
   have hψ : Function.Injective ψ := by
     have key : ∀ s, ψ s = 0 → s = 0 := by
       intro s hs
       have hsW : ∀ w ∈ W, (s : Module.End ℂ (Jacquet p V)) w = 0 := by
         intro w hw
         have h1 := congrArg Subtype.val (LinearMap.congr_fun hs ⟨w, hw⟩)
-        simpa [ψ, LinearMap.coe_restrict_apply] using h1
+        simpa [ψ] using h1
       have hker : Submodule.span ℂ {y : Jacquet p V | ∃ h ∈ H, ∃ w ∈ W, y = h w}
           ≤ LinearMap.ker (s : Module.End ℂ (Jacquet p V)) := by
         refine Submodule.span_le.mpr ?_
@@ -2543,7 +2545,7 @@ private theorem unip_mul_weyl_mul_unip_mul_weyl_of_unit (u : ℚ_[q]ˣ) (x : ℚ
   simp only [Units.val_mul, coe_weyl, coe_unip, coe_borelElem, Units.val_neg, Units.val_inv_eq_inv_val,
     Matrix.mul_fin_two]
   ext i j
-  fin_cases i <;> fin_cases j <;> (try simp [hu]) <;> (try field_simp) <;> (try ring)
+  fin_cases i <;> fin_cases j <;> (try simp) <;> (try field_simp) <;> (try ring)
 
 section ProUnipAction
 
@@ -2775,21 +2777,21 @@ private theorem fixed_of_forall_mem_of_forall_borelElem {v : V}
     intro i j
     rw [Matrix.sub_apply, hM]
     fin_cases i <;> fin_cases j
-    · simp only [Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    · simp only [Fin.zero_eta, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.one_apply_eq]
       rw [sub_right_comm]
       exact K1Digits.norm_sub_le_of_le q ha (padic_norm_mul_le_of_le_one_of_le q (h1 0 1) hc)
-    · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+    · simp only [Fin.zero_eta, Fin.mk_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
         Matrix.cons_val_zero, Matrix.empty_val', Matrix.cons_val_fin_one, ne_eq, zero_ne_one,
         not_false_eq_true, Matrix.one_apply_ne, sub_zero]
       rw [show (k : Mat2) 0 1 - (k : Mat2) 0 1 * (k : Mat2) 1 1 = (k : Mat2) 0 1 * (1 - (k : Mat2) 1 1) by ring]
       refine padic_norm_mul_le_of_le_one_of_le q (h1 0 1) ?_
       rwa [norm_sub_rev]
-    · simp only [Fin.mk_one, Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    · simp only [Fin.mk_one, Fin.zero_eta, Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.cons_val_one, ne_eq, one_ne_zero,
         not_false_eq_true, Matrix.one_apply_ne, sub_zero]
       exact hc
-    · simp only [Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+    · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val', Matrix.cons_val_one,
         Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.one_apply_eq]
       exact hd
   have hfac : k = borelElem q 1 1 ((k : Mat2) 0 1) * (borelElem q 1 1 (-(k : Mat2) 0 1) * k) := by

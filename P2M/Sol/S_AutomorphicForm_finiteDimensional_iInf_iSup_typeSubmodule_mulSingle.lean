@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finiteDimensional_iInf_iSup_typeSubmodule_mulSingle
 
 set_option autoImplicit false
@@ -180,7 +186,7 @@ theorem coeff_mem_MC (w : Pl) (i : ι w) (l : Module.Dual ℂ (W w i)) (u : W w 
   have hfun : (fun k => l (ρ w i k u)) =
       ∑ q, ∑ p, (B.repr u q * l (B p)) • entryFn ρ w ⟨i, (p, q)⟩ := by
     funext k
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Finset.sum_apply, smul_eq_mul]
     have h1 : l (ρ w i k u) = ∑ q, B.repr u q * l (ρ w i k (B q)) := by
       conv_lhs => rw [← B.sum_repr u]
       simp only [map_sum, map_smul, smul_eq_mul]
@@ -271,7 +277,7 @@ theorem step (w : Pl) {v : Gp K → ℂ} (hv : v ∈ V ρ) :
       congrArg Subtype.val hval
     rw [Submodule.coe_sum] at hcoe
     have h := congrFun hcoe x
-    simp only [Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, rt_apply] at h
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, rt_apply] at h
     exact h.symm
 
 def restrictTo (S : Finset Pl) (κ : Gp K) : Gp K := fun w => if w ∈ S then κ w else 1

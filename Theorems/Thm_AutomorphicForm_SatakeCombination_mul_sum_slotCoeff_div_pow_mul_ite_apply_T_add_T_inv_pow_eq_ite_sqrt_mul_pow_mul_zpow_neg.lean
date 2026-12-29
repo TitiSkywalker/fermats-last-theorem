@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_SatakeCombination_mul_sum_slotCoeff_div_pow_mul_ite_apply_T_add_T_inv_pow_eq_ite_sqrt_mul_pow_mul_zpow_neg
+module
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_SatakeCombination_mul_sum_slotCoeff_div_pow_mul_ite_apply_T_add_T_inv_pow_eq_ite_sqrt_mul_pow_mul_zpow_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

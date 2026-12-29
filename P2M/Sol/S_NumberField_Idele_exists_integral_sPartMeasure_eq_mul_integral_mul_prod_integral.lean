@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Integral.Pi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_integral_sPartMeasure_eq_mul_integral_mul_prod_integral
 
 set_option autoImplicit false
@@ -306,7 +312,7 @@ theorem kerSet_subset_preimage :
   intro k hk
   obtain ⟨h1, -, h3⟩ := hk
   rw [mem_unitIdelesOutside_empty_iff] at h3
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   refine ⟨⟨congrArg Units.val h1, fun w => (h3 w).1⟩, ⟨((k⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F),
     ⟨?_, fun w => (h3 w).2⟩, rfl⟩⟩
   have : M4aHerbrand.infPart k⁻¹ = 1 := by rw [map_inv, h1, inv_one]

@@ -1,15 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_le_archTypeSubmoduleAt_of_isSimple_of_le_iSup
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_inf_iSup_archTypeSubmoduleAt_le_iSup_inf_of_continuous
-import Theorems.Thm_AutomorphicForm_exists_eq_archWeightCharReal_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_le_archTypeSubmoduleAt_of_isSimple_of_le_iSup
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_inf_iSup_archTypeSubmoduleAt_le_iSup_inf_of_continuous
+public import Theorems.Thm_AutomorphicForm_exists_eq_archWeightCharReal_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_eq_sum_hasArchCharacterAtZero_mem_span_rightTranslate_of_mem_archCutSubmodule
@@ -105,7 +107,7 @@ theorem exists_char_of_isIrreducible (hcomm : ∀ a b : H, a * b = b * a) {n : �
     obtain ⟨c, hc⟩ := (Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed (ρ := ρ)).2 T
     refine ⟨c, fun v => ?_⟩
     have := congrArg (fun f : Representation.IntertwiningMap ρ ρ => f v) hc
-    simp only [Representation.IntertwiningMap.algebraMap_apply, Representation.IntertwiningMap.smul_apply] at this
+    simp only [Representation.IntertwiningMap.algebraMap_apply] at this
     have hT : T v = ρ k v := rfl
     rw [hT] at this
     rw [← this]
@@ -141,7 +143,7 @@ theorem typeSubmodule_le_of_forall_eq_smul {G : Type*} [Group G] (ι : H →* G)
   refine mem_typeSubmodule_charRep fun k x => ?_
   have := hT k v x
   rw [hρ k v, map_smul] at this
-  simpa using this.symm
+  exact this.symm
 
 end OneDim
 

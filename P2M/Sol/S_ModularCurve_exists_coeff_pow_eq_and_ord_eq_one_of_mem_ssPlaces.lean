@@ -1,16 +1,19 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC
+public import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_coeff_pow_eq_and_ord_eq_one_of_mem_ssPlaces
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆
@@ -232,7 +235,7 @@ private theorem exists_irreducible_map_of_comap_ne_bot {C F : Type*} [CommRing C
     have : ψ ((u⁻¹ : (Localization.AtPrime P)ˣ) : Localization.AtPrime P) * ψ (u : Localization.AtPrime P) = 1 := by
       rw [← map_mul, Units.inv_mul, map_one]
     have := congrArg (fun t : ↥V => (t : F)) this
-    simpa using this
+    exact this
   have hψu0 : ∀ u : (Localization.AtPrime P)ˣ, ((ψ (u : Localization.AtPrime P) : ↥V) : F) ≠ 0 := fun u h =>
     (u.isUnit.map ψ).ne_zero (Subtype.ext h)
 
@@ -650,7 +653,7 @@ theorem solution
   haveI hk₀ac : IsAlgClosed ↥k₀ := (algebraicClosure.isAlgClosure (ZMod q) k).isAlgClosed
   have hNq : (N : ZMod q) ≠ 0 := (CharP.cast_eq_zero_iff (ZMod q) q N).not.mpr hqN
   have hNk : (N : k) ≠ 0 := (CharP.cast_eq_zero_iff k q N).not.mpr hqN
-  have hNk₀ : (N : ↥k₀) ≠ 0 := fun h => hNk (by simpa using congrArg (algebraMap ↥k₀ k) h)
+  have hNk₀ : (N : ↥k₀) ≠ 0 := fun h => hNk (congrArg (algebraMap ↥k₀ k) h)
 
   let ι₀₁ := fcMap (algebraMap (ZMod q) ↥k₀) N
   let ι₁₂ := fcMap (algebraMap ↥k₀ k) N

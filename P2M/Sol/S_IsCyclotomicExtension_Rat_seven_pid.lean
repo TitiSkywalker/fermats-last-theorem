@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.NormNum.Prime
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.PID
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.NormNum.Prime
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_Rat_seven_pid
 
 namespace SevenPidPort
@@ -40,7 +46,7 @@ theorem floor_M_seven : ⌊(M K)⌋₊ = 4 := by
   rw [discr_prime 7 K, IsCyclotomicExtension.finrank (n := 7) K
     (irreducible_rat (by norm_num)), nrComplexPlaces_eq_totient_div_two 7, totient_prime
       (by norm_num)]
-  simp only [Nat.add_one_sub_one, reduceDiv, cast_ofNat, Int.reduceNeg, Int.reducePow,
+  simp only [reduceDiv, cast_ofNat, Int.reduceNeg, Int.reducePow,
     reduceSub, neg_mul, one_mul, Int.cast_neg, Int.cast_ofNat, abs_neg, abs_ofNat]
   exact floor_minkowskiBound_seven
 

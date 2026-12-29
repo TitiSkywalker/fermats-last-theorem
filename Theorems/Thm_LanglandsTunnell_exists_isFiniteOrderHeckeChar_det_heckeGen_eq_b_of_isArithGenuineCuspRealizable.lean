@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_exists_isFiniteOrderHeckeChar_det_heckeGen_eq_b_of_isArithGenuineCuspRealizable
+module
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_exists_isFiniteOrderHeckeChar_det_heckeGen_eq_b_of_isArithGenuineCuspRealizable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

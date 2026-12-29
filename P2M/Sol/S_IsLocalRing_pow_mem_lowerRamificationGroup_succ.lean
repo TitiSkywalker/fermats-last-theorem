@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_pow_mem_lowerRamificationGroup_succ
 
 set_option autoImplicit false

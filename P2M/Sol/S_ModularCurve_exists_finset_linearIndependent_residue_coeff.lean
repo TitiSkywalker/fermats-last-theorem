@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_finset_linearIndependent_residue_coeff
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ p2m_open "ModularCurve"
 theorem exists_det_ne_zero_of_linearIndependent {K : Type*} [Field K] {ι : Type*} :
     ∀ {r : ℕ} (v : Fin r → ι → K), LinearIndependent K v →
       ∃ J : Fin r → ι, (Matrix.of fun i j => v i (J j)).det ≠ 0
-  | 0, v, _ => ⟨Fin.elim0, by simp [Matrix.det_fin_zero]⟩
+  | 0, v, _ => ⟨Fin.elim0, by simp⟩
   | (r + 1), v, hv => by
     classical
 
@@ -101,7 +107,7 @@ theorem isUnit_of_aeval_eq_zero {A : ValuationSubring (AlgebraicClosure ℚ)} {�
       rfl
     rw [h2] at h1
     push_cast
-    simpa using h1
+    exact h1
   have hc0 : ((q.coeff 0 : ℤ) : A) ∈ IsLocalRing.maximalIdeal A := by
     have : ((q.coeff 0 : ℤ) : A) = -(μ * aeval μ q.divX) := eq_neg_of_add_eq_zero_right hrel
     rw [this]

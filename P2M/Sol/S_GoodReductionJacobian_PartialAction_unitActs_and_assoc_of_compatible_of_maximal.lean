@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_PartialAction_unitActs_and_assoc_of_compatible_of_maximal
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem pair_comp {T' T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     (γ : SchemeHomOver t f) (x : SchemeHomOver t p) :
     pair (schemeHomOverComp ψ hψ γ) (schemeHomOverComp ψ hψ x) = ψ ≫ pair γ x := by
   apply pullback.hom_ext <;>
-    simp only [pair, schemeHomOverComp_coe, pullback.lift_fst, pullback.lift_snd, Category.assoc]
+    simp only [schemeHomOverComp_coe, pullback.lift_fst, pullback.lift_snd, Category.assoc]
 
 theorem defined_comp {T' T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     {t' : T' ⟶ Spec (CommRingCat.of k)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
@@ -116,7 +121,7 @@ def zGP (f : G ⟶ Spec (CommRingCat.of k)) (p : P ⟶ Spec (CommRingCat.of k)) 
 
 theorem pair_wGP_zGP : pair (wGP f p) (zGP f p) = 𝟙 _ := by
   apply pullback.hom_ext <;>
-    simp only [pair, wGP_coe, zGP_coe, pullback.lift_fst, pullback.lift_snd, Category.id_comp]
+    simp only [wGP_coe, zGP_coe, pullback.lift_fst, pullback.lift_snd, Category.id_comp]
 
 abbrev tD : (a.dom : Scheme.{u}) ⟶ Spec (CommRingCat.of k) := a.dom.ι ≫ q f p
 
@@ -373,7 +378,7 @@ def transl (p : P ⟶ Spec (CommRingCat.of k)) (g : SchemeHomOver (𝟙 (Spec (C
 
 theorem transl_q (g : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
     transl L p g ≫ q f p = q f p := by
-  simp only [transl, pair, q, pullback.lift_fst_assoc]
+  simp only [transl, q, pullback.lift_fst_assoc]
   exact (L.mul (q f p) (const (q f p) g) (wGP f p)).2
 
 theorem comp_transl_wGP (g : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :

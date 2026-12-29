@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_maximalIdeal_le_span_sup_sq_sup_map_of_forall_algHom_dualNumber
 
 set_option autoImplicit false
@@ -193,7 +199,7 @@ lemma D_mul (hres : Function.Surjective (⇑(residue R) ∘ ⇑(algebraMap Λ R)
   rw [← residue_algebraMap_sec hres s, ← cls_smul, ← cls_smul, ← cls_add]
   congr 1
   refine Subtype.ext ?_
-  simp only [map_mul, AddMemClass.coe_add, SetLike.val_smul, smul_eq_mul]
+  simp only [map_mul, AddMemClass.coe_add, SetLike.val_smul]
   ring
 
 lemma D_of_mem (hres : Function.Surjective (⇑(residue R) ∘ ⇑(algebraMap Λ R))) {r : R}
@@ -380,7 +386,7 @@ theorem solution
   have h3 : c' * (x : R) ∈ Ideal.span {(x : R)} :=
     Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self (x : R))
   have hm' : m = c' * (x : R) + ((⟨m, hm⟩ - c' • x : maximalIdeal R) : R) := by
-    simp only [AddSubgroupClass.coe_sub, SetLike.val_smul, smul_eq_mul]
+    simp only [AddSubgroupClass.coe_sub, SetLike.val_smul]
     ring
   rw [hm', sup_assoc]
   exact Submodule.add_mem_sup h3 h2

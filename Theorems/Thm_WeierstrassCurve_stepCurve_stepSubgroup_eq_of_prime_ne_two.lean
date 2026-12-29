@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_stepCurve_stepSubgroup_eq_of_prime_ne_two
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_stepCurve_stepSubgroup_eq_of_prime_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve
 

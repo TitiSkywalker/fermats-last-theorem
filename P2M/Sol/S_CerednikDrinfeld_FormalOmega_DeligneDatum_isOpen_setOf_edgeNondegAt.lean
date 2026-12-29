@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_isOpen_setOf_edgeNondegAt
 
 set_option autoImplicit false
@@ -107,7 +113,7 @@ theorem solution
   ·
     have : {𝔭 : PrimeSpectrum B | d.EdgeNondegAt π 𝔭.asIdeal M' M} = ∅ := by
       ext 𝔭
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_empty_iff_false, iff_false]
       intro h
       exact h12 ⟨h.1, h.2.1⟩
     rw [this]; exact isOpen_empty
@@ -120,7 +126,7 @@ theorem solution
       (1 : B) ⊗ₜ[𝒪] v' ∉ d.line M' ⊔ (𝔭.asIdeal • ⊤ : Submodule B (latticeBaseChange 𝒪 K B M'))}
   have hset : {𝔭 : PrimeSpectrum B | d.EdgeNondegAt π 𝔭.asIdeal M' M} = S₃ ∩ S₄ := by
     ext 𝔭
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, S₃, S₄, DeligneDatum.EdgeNondegAt]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, S₃, S₄]
     exact ⟨fun h => ⟨h.2.2.1, h.2.2.2⟩, fun h => ⟨h1, h2, h.1, h.2⟩⟩
   rw [hset]
   have hπ𝔭 : ∀ 𝔭 : PrimeSpectrum B, algebraMap 𝒪 B π ∈ 𝔭.asIdeal := algebraMap_mem_of_isNilpotent hB
@@ -134,7 +140,7 @@ theorem solution
     have hS : S₃ = ⋂ t ∈ {t ∈ T | (t : Fin 2 → K) ∉ M'.1},
         {𝔭 : PrimeSpectrum B | (1 : B) ⊗ₜ[𝒪] t ∉ d.line M ⊔ (𝔭.asIdeal • ⊤ : Submodule B (latticeBaseChange 𝒪 K B M))} := by
       ext 𝔭
-      simp only [S₃, Set.mem_setOf_eq, Set.mem_iInter, and_imp]
+      simp only [Set.mem_setOf_eq, Set.mem_iInter, and_imp]
       constructor
       · intro h t _ ht
         exact h t ht
@@ -154,7 +160,7 @@ theorem solution
     have hS : S₄ = ⋂ t ∈ {t ∈ T' | ¬ ∃ w : ↥M.1, (t : Fin 2 → K) = (algebraMap 𝒪 K π) • (w : Fin 2 → K)},
         {𝔭 : PrimeSpectrum B | (1 : B) ⊗ₜ[𝒪] t ∉ d.line M' ⊔ (𝔭.asIdeal • ⊤ : Submodule B (latticeBaseChange 𝒪 K B M'))} := by
       ext 𝔭
-      simp only [S₄, Set.mem_setOf_eq, Set.mem_iInter, and_imp]
+      simp only [Set.mem_setOf_eq, Set.mem_iInter, and_imp]
       constructor
       · intro h t _ ht
         exact h t ht

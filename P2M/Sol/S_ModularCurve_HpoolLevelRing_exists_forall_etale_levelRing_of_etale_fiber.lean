@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HpoolLevelRing
-import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HpoolLevelRing
+public import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_HpoolLevelRing_exists_forall_etale_levelRing_of_etale_fiber
 
 set_option autoImplicit false
@@ -291,7 +296,7 @@ theorem solution
         (Submonoid.subset_closure (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl))) : ((f : ℤ) : (levelRing p p u g)) ∈ N₀)
       simp only [map_intCast, map_natCast, Int.cast_natCast] at hp' ha' hf'
       intro y hy
-      simp only [Algebra.algebraMapSubmonoid, Submonoid.mem_map] at hy
+      simp only [Algebra.algebraMapSubmonoid] at hy
       obtain ⟨r, ⟨z, hz, rfl⟩, rfl⟩ := hy
       induction hz using Submonoid.closure_induction with
       | mem x hx =>
@@ -307,7 +312,7 @@ theorem solution
       | mul x y _ _ hx hy => simp only [map_mul]; exact mul_mem hx hy
     ·
       have hcS' := congrArg (algebraMap (levelRing p p u g) (Localization.Away (algebraMap (Localization.Away (p : ℤ)) (levelRing p p u g) c))) hcSzero
-      simp only [map_mul, map_pow, map_intCast, Int.cast_natCast] at hcS'
+      simp only [map_mul, map_intCast, Int.cast_natCast] at hcS'
       intro y hy
       obtain ⟨s, hs, rfl⟩ := Submonoid.mem_map.mp hy
       clear hy
@@ -317,12 +322,12 @@ theorem solution
         · refine ⟨_, Submonoid.mem_map_of_mem _ (Submonoid.mem_map_of_mem _
             (Submonoid.subset_closure (Set.mem_insert ((p : ℤ) * a) ({f} : Set ℤ)))), ?_⟩
           subst hx
-          simp only [eq_intCast, Int.cast_mul, Int.cast_natCast, map_mul, map_natCast, map_intCast]
+          simp only [eq_intCast, Int.cast_mul, Int.cast_natCast, map_mul, map_intCast]
           exact (Dvd.intro _ hcS').trans (dvd_mul_left _ _)
         · refine ⟨_, Submonoid.mem_map_of_mem _ (Submonoid.mem_map_of_mem _
             (Submonoid.subset_closure (Set.mem_insert ((p : ℤ) * a) ({f} : Set ℤ)))), ?_⟩
           subst hx
-          simp only [eq_intCast, Int.cast_mul, Int.cast_natCast, map_mul, map_natCast, map_intCast]
+          simp only [eq_intCast, Int.cast_mul, map_mul, map_natCast, map_intCast]
           exact dvd_mul_right _ _
         · refine ⟨_, Submonoid.mem_map_of_mem _ (Submonoid.mem_map_of_mem _
             (Submonoid.subset_closure (Set.mem_insert ((p : ℤ) * a) ({f} : Set ℤ)))), ?_⟩

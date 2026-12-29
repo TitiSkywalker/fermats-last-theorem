@@ -1,8 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_FinitePlace_exists_abs_log_le_mul_neg_log_of_coe_eq
 
 set_option autoImplicit false
@@ -18,10 +24,9 @@ private theorem apply_le_one_of_isIntegral {x : ↥L} (hx : IsIntegral ℤ x) : 
   exact FinitePlace.norm_le_one (↥L) ν.maximalIdeal (⟨x, hx⟩ : 𝓞 ↥L)
 
 private theorem apply_intCast_le_one (u : ℤ) : ν (u : ↥L) ≤ 1 :=
-  apply_le_one_of_isIntegral ν (by simpa using isIntegral_algebraMap (R := ℤ) (A := ↥L) (x := u))
+  apply_le_one_of_isIntegral ν (isIntegral_algebraMap (R := ℤ) (A := ↥L) (x := u))
 
-private theorem apply_natCast_le_one (n : ℕ) : ν (n : ↥L) ≤ 1 := by
-  simpa using apply_intCast_le_one ν (n : ℤ)
+private theorem apply_natCast_le_one (n : ℕ) : ν (n : ↥L) ≤ 1 := apply_intCast_le_one ν (n : ℤ)
 
 private theorem apply_natCast_eq_one_of_not_dvd {p : ℕ} (hp : p.Prime) (hν : ν (p : ↥L) < 1) {n : ℕ}
     (hn : ¬ p ∣ n) : ν (n : ↥L) = 1 := by

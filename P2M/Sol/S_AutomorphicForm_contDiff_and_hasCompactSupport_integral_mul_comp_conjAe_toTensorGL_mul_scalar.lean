@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_contDiff_and_hasCompactSupport_integral_mul_comp_conjAe_toTensorGL_mul_scalar
 
 set_option autoImplicit false
@@ -196,7 +201,7 @@ theorem entries_eq_bil (d : ℝˣ) (x : GLCR) (g : GL (Fin 2) ℝ) :
       Matrix (Fin 2) (Fin 2) ℂ) i j) = bil (d : ℝ) (cc x) (fun i j => (g : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
   funext i j
   rw [map_mul, map_mul, rGL_ιGL, Units.val_mul, Units.val_mul, Matrix.mul_apply]
-  simp only [bil, cc]
+  simp only [bil]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [Matrix.mul_apply]
   congr 1
@@ -339,5 +344,4 @@ theorem solution
               (@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
                 (Algebra.TensorProduct.rid ℝ ℝ ℂ)).toRingHom (x⁻¹ * toTensorGL ℝ ℂ ℝ (s * Matrix.GeneralLinearGroup.scalar (Fin 2) d) * sigmaGL ℝ ℂ ℝ Complex.conjAe x) : GL (Fin 2) ℂ) ∂μL) :
     (∃ Ψ : (Fin 2 → Fin 2 → ℝ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) Ψ ∧
-        ∀ g, ψ g = Ψ (fun i j => (g : Matrix (Fin 2) (Fin 2) ℝ) i j)) ∧ HasCompactSupport ψ := by
-  exact P2mSmoothPsi.main μL hμL φ hφ d α hαc hαs ψ hψ
+        ∀ g, ψ g = Ψ (fun i j => (g : Matrix (Fin 2) (Fin 2) ℝ) i j)) ∧ HasCompactSupport ψ := P2mSmoothPsi.main μL hμL φ hφ d α hαc hαs ψ hψ

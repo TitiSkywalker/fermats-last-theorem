@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FGSubalgebra
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FGSubalgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FGSubalgebra_nonempty_isColimit_cocone
 
 set_option autoImplicit false

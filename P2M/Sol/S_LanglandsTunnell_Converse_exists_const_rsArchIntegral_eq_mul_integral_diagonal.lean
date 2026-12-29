@@ -1,24 +1,27 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Topology.Compactness.SigmaCompact
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_iwasawa
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Compactness.SigmaCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_const_rsArchIntegral_eq_mul_integral_diagonal
 
 set_option autoImplicit false
@@ -138,10 +141,10 @@ private theorem abs_le_one_of_mem_rowIsometryEntries {A : Fin 2 → Fin 2 → �
     (i j : Fin 2) : A i j ∈ Set.Icc (-1 : ℝ) 1 := by
   have h10 := hA.2 1 0
   have h01 := hA.2 0 1
-  simp only [one_mul, zero_mul, add_zero, zero_add, Real.norm_eq_abs, sq_abs, norm_one, norm_zero,
+  simp only [one_mul, zero_mul, add_zero, zero_add, Real.norm_eq_abs, sq_abs, norm_zero,
     one_pow] at h10 h01
   rw [Set.mem_Icc]
-  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
+  fin_cases i <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one] <;>
     constructor <;> nlinarith [sq_nonneg (A 0 0), sq_nonneg (A 0 1), sq_nonneg (A 1 0), sq_nonneg (A 1 1),
       sq_nonneg (A 0 0 + 1), sq_nonneg (A 0 0 - 1), sq_nonneg (A 0 1 + 1), sq_nonneg (A 0 1 - 1),
       sq_nonneg (A 1 0 + 1), sq_nonneg (A 1 0 - 1), sq_nonneg (A 1 1 + 1), sq_nonneg (A 1 1 - 1)]
@@ -243,7 +246,7 @@ end Generic
 private def unipCoord (g : GL (Fin 2) ℝ) : ℝ := ((g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1
 
 private theorem unipCoord_unipotentGL2 (x : ℝ) : unipCoord (unipotentGL2 x) = x := by
-  simp [unipCoord, unipotentGL2]
+  simp [unipCoord]
 
 private theorem continuous_unipCoord : Continuous unipCoord := by
   unfold unipCoord
@@ -296,7 +299,7 @@ private theorem unipHomeo_unipCoord (n : realUnipotent) : unipHomeo (unipCoord n
 
 private theorem preimage_unitCell : unipHomeo ⁻¹' unitCell = Set.Icc (0 : ℝ) 1 := by
   ext x
-  simp [unitCell, unipotentGL2]
+  simp [unitCell]
 
 private theorem isCompact_unitCell : IsCompact unitCell := by
   have h : unitCell = unipHomeo '' Set.Icc (0 : ℝ) 1 := by
@@ -583,7 +586,7 @@ private theorem unipotentGL2_mem_realUnipotent (x : ℝ) : unipotentGL2 x ∈ re
   ⟨Multiplicative.ofAdd x, rfl⟩
 
 private theorem det_unipotentGL2 (x : ℝ) : ((unipotentGL2 x : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
-  simp [Matrix.det_fin_two]
+  simp
 
 private theorem abs_det_unipotentGL2_mul (x : ℝ) (g : GL (Fin 2) ℝ) :
     |(Matrix.GeneralLinearGroup.det (unipotentGL2 x * g) : ℝ)| = |(Matrix.GeneralLinearGroup.det g : ℝ)| := by
@@ -616,14 +619,14 @@ private theorem upperUnit_eq_unipotentGL2_mul_diag (x y t : ℝ) (hty : t * y �
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    simp [Units.val_mul, Matrix.mul_apply, mul_comm]
 
 private theorem upperUnit_mul_diagReflection (a t : ℝ) (ha : a ≠ 0) (ht : t ≠ 0) :
     upperUnit a 0 t ha ht * diagReflection = upperUnit a 0 (-t) ha (neg_ne_zero.2 ht) := by
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Units.val_mul, Matrix.mul_apply]
 
 private theorem upperUnit_neg_mul_neg_one (a t : ℝ) (ha : a ≠ 0) (ht : t ≠ 0) :
     upperUnit a 0 (-t) ha (neg_ne_zero.2 ht) * (-1 : GL (Fin 2) ℝ) =
@@ -636,18 +639,18 @@ private theorem upperUnit_neg_mul_neg_one (a t : ℝ) (ha : a ≠ 0) (ht : t ≠
 private theorem neg_one_mem_rowIsometrySubgroup : (-1 : GL (Fin 2) ℝ) ∈ rowIsometrySubgroup ℝ := by
   rw [mem_rowIsometrySubgroup_iff]
   refine ⟨?_, fun x y => ?_⟩
-  · simp [Units.val_neg, Units.val_one, Matrix.det_neg, Fintype.card_fin]
-  · simp [Units.val_neg, Units.val_one, norm_neg]
+  · simp [Units.val_one, Matrix.det_neg, Fintype.card_fin]
+  · simp [Units.val_neg, Units.val_one]
 
 private theorem diagReflection_mem_rowIsometrySubgroup : diagReflection ∈ rowIsometrySubgroup ℝ := by
   rw [mem_rowIsometrySubgroup_iff]
   refine ⟨?_, fun x y => ?_⟩
-  · simp [diagReflection, upperUnit, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two_of]
-  · simp [norm_neg]
+  · simp [diagReflection, upperUnit, Matrix.det_fin_two_of]
+  · simp
 
 private theorem det_neg_one_eq_one : Matrix.GeneralLinearGroup.det (-1 : GL (Fin 2) ℝ) = 1 := by
   apply Units.ext
-  simp [Units.val_neg, Units.val_one, Matrix.det_neg, Fintype.card_fin]
+  simp [Units.val_neg, Matrix.det_neg, Fintype.card_fin]
 
 private theorem det_neg_one_mul (k : GL (Fin 2) ℝ) :
     Matrix.GeneralLinearGroup.det (-1 * k) = Matrix.GeneralLinearGroup.det k := by
@@ -690,7 +693,7 @@ private theorem det_val_eq_one_or_neg_one_of_mem {k : GL (Fin 2) ℝ} (hk : k �
   exact abs_eq (zero_le_one) |>.1 h
 
 private theorem det_val_diagReflection : (diagReflection : Matrix (Fin 2) (Fin 2) ℝ).det = -1 := by
-  simp [diagReflection, Matrix.det_fin_two]
+  simp [Matrix.det_fin_two]
 
 private abbrev reflectionO2 : rowIsometrySubgroup ℝ := ⟨diagReflection, diagReflection_mem_rowIsometrySubgroup⟩
 
@@ -729,7 +732,7 @@ private theorem integral_rowIsometrySubgroup_eq_of_right_invariant
       have hrr : (reflectionO2 : GL (Fin 2) ℝ) * (reflectionO2 : GL (Fin 2) ℝ) = 1 := by
         apply Units.ext
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+        fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply]
       calc f (g * (k : GL (Fin 2) ℝ))
           = f (g * diagReflection * ((reflectionO2 * k : rowIsometrySubgroup ℝ) : GL (Fin 2) ℝ)) := by
             rw [Subgroup.coe_mul, ← mul_assoc, mul_assoc g,
@@ -758,7 +761,7 @@ private theorem isOpen_detOneSet : IsOpen detOneSet := by
     isClosed_eq continuous_detVal continuous_const
   convert hc.isOpen_compl using 1
   ext k
-  simp only [detOneSet, Set.mem_setOf_eq, Set.mem_compl_iff]
+  simp only [Set.mem_setOf_eq, Set.mem_compl_iff]
   constructor
   · intro h1 h2
     rw [h1] at h2
@@ -852,12 +855,12 @@ private theorem torus_fold (s : ℂ) (W F : GL (Fin 2) ℝ → ℂ)
 
 private theorem iwasawaChart_eq (x y t : ℝ) (k : rowIsometrySubgroup ℝ) (hy : 0 < y) (ht : 0 < t) :
     iwasawaChart ((x, y, t), k) = unipotentGL2 x * (iwasawaChart ((0, y, t), 1) * (k : GL (Fin 2) ℝ)) := by
-  simp only [iwasawaChart, hy, ht, and_self, dite_true, OneMemClass.coe_one, mul_one]
+  simp only [iwasawaChart, hy, ht, dite_true, OneMemClass.coe_one, mul_one]
   rw [← mul_assoc]
   congr 1
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, mul_comm]
 
 private theorem integral_x (μN : Measure realUnipotent) [μN.IsHaarMeasure] (s : ℂ) (W F : GL (Fin 2) ℝ → ℂ)
     (hN : ∀ n ∈ realUnipotent, ∀ g : GL (Fin 2) ℝ, W (n * g) * F (n * g) = W g * F g) (g₀ : GL (Fin 2) ℝ) :
@@ -896,7 +899,7 @@ private theorem ae_integrableOn_cosetFn [archMeasure.IsHaarMeasure] (μN : Measu
 private theorem diagReflection_mul_self : diagReflection * diagReflection = 1 := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem integrableOn_cosetFn_one (s : ℂ) {W F : GL (Fin 2) ℝ → ℂ}
     (hK : ∀ k ∈ rowIsometrySubgroup ℝ, Matrix.GeneralLinearGroup.det k = 1 →
@@ -1006,7 +1009,7 @@ private theorem integrable_torusIntegrand_of_slices (s : ℂ) (W F : GL (Fin 2) 
       have hy : (0 : ℝ) < y := hy
       have hty : t * y ≠ 0 := (mul_pos ht hy).ne'
       simp only [cosetFn, iwasawaChart_zero_one y t hy ht, hψ, hφ_def, torusValue, dif_pos (neg_ne_zero.2 hty),
-        weighted_mul_diagReflection s W F hK (t * y) t hty ht.ne', neg_sq]
+        weighted_mul_diagReflection s W F hK (t * y) t hty ht.ne']
       push_cast
       field_simp
     simpa only [mul_zero] using (integrableOn_Ioi_comp_mul_left_iff (fun a : ℝ => ψ (-a)) 0 ht).1 h1

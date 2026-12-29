@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Grassmannian_exists_chart_equiv_linearMap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Grassmannian_exists_chart_equiv_linearMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq
 
 open scoped TensorProduct
@@ -181,6 +186,6 @@ theorem solution
   intro s _
   have hs : (T'.val) (σ.hom s) = s := by
     have := congrArg (fun f : CommRingCat.of S ⟶ CommRingCat.of S => f.hom s) hcomp
-    simpa using this
+    exact this
   rw [← hs]
   exact (σ.hom s).2

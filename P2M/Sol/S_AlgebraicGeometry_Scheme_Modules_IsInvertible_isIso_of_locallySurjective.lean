@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Mathlib.CategoryTheory.Sites.LocallyBijective
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Mathlib.CategoryTheory.Sites.LocallyBijective
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem lbF_unitEndo_isIso_of_locallySurjective (ψ : 𝒪[W] ⟶ 𝒪[W])
     fun U V i ↦ by
     have nat := congrArg (fun g ↦ lbF_ofSec V (g (lbF_toSec U 1))) (ψ.mapPresheaf.naturality (homOfLE i).op)
 
-    simp only [Modules.mapPresheaf_app, Opposite.unop_op] at nat
+    simp only [Modules.mapPresheaf_app] at nat
     change lbF_ofSec V (ψ.app V ((𝒪[W]).presheaf.map (homOfLE i).op (lbF_toSec U 1))) =
       lbF_ofSec V ((𝒪[W]).presheaf.map (homOfLE i).op (ψ.app U (lbF_toSec U 1))) at nat
     rw [lbF_ofSec_map] at nat
@@ -197,7 +203,7 @@ theorem IsInvertible.isIso_of_locallySurjective' {L L' : X.Modules}
   have ha : ∀ (U' : Wx.toScheme.Opens) (m : Γ(L.restrict Wx.ι, U')),
       a.inv.app U' (a.hom.app U' m) = m := fun U' m ↦ by
     have := congrArg (fun g ↦ Hom.app g U' m) a.hom_inv_id
-    simp only [Hom.comp_app, Hom.id_app] at this
+    simp only [Hom.comp_app] at this
     exact this
   have hb : ∀ (U' : Wx.toScheme.Opens) (m : Γ(lbF_unitModule Wx.toScheme, U')),
       b.hom.app U' (b.inv.app U' m) = m := fun U' m ↦ by
@@ -227,7 +233,7 @@ theorem IsInvertible.isIso_of_locallySurjective' {L L' : X.Modules}
     rw [ha]
 
     have nat := congrArg (fun g ↦ g t₀) (φ.mapPresheaf.naturality (homOfLE hle).op)
-    simp only [mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
+    simp only [Opposite.unop_op, ConcreteCategory.comp_apply] at nat
     change b.hom.app V' (φ.app (Wx.ι ''ᵁ V') (L.presheaf.map (homOfLE hle).op t₀)) = _
     erw [nat, ht₀]
 

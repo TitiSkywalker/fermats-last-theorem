@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma1_mul_qCoeff_eq_ite_dvd_of_qCoeff_mul
 
 set_option autoImplicit false
@@ -86,14 +91,14 @@ lemma exists_cocycle_diag {N q : ℕ} (hq : q ≠ 0) {γ : SL(2, ℤ)} (hγ : γ
     linear_combination hdet - this
   refine ⟨⟨_, hdetδ⟩, ?_, ?_⟩
   · rw [Gamma1_mem]
-    simp only [of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+    simp only [of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
     exact ⟨(intCast_zmod_eq_one_iff_dvd _ _).mpr (hN_Nq.trans hNq_a),
       (intCast_zmod_eq_one_iff_dvd _ _).mpr (hN_Nq.trans hNq_d),
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hN_c'⟩
   · unfold diagMatInt
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha', ← hb', ← hc', ← hd', hcc'] <;> ring
+      simp [Matrix.mul_apply, ← ha', ← hb', ← hc', ← hd', hcc'] <;> ring
 
 lemma exists_cocycle_diagGL {N q : ℕ} (hq : q ≠ 0) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 (N * q)) :
     ∃ δ : SL(2, ℤ), δ ∈ Gamma1 N ∧

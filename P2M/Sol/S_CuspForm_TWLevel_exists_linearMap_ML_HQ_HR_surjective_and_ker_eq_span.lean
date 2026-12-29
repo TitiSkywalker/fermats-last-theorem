@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
-import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd
-import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+public import Theorems.Thm_CohCarrier_surjective_jDeg_one_and_jDeg_eq_zero_iff_of_four_le
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_flat
+public import Theorems.Thm_CohCarrier_jDeg_heckeT_comm_of_dvd
+public import Theorems.Thm_CohCarrier_jDeg_diamondRaw_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_exists_linearMap_ML_HQ_HR_surjective_and_ker_eq_span
 
 set_option autoImplicit false

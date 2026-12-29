@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_finset_card_eq_finrank_forall_eq_zero_of_forall_exists_apply_ne_zero
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ def K (f : ∀ i, V →ₗ[k] W i) (D : Submodule k V) (Q : Finset ι) : Submodu
 
 lemma mem_K {f : ∀ i, V →ₗ[k] W i} {D : Submodule k V} {Q : Finset ι} {ψ : V} :
     ψ ∈ K f D Q ↔ ψ ∈ D ∧ ∀ i ∈ Q, f i ψ = 0 := by
-  simp [K, Submodule.mem_inf, Submodule.mem_iInf, LinearMap.mem_ker]
+  simp [K, Submodule.mem_inf, Submodule.mem_iInf]
 
 lemma K_le (f : ∀ i, V →ₗ[k] W i) (D : Submodule k V) (Q : Finset ι) : K f D Q ≤ D :=
   inf_le_left

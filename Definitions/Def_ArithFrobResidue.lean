@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Frobenius
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.RamificationInertia.Galois
+module
+public import Mathlib.RingTheory.Frobenius
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Pointwise
 

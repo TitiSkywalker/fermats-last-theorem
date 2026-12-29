@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_of_v_sub_lt_of_mem_holOn
 
 set_option autoImplicit false
@@ -206,7 +212,7 @@ theorem exists_generic (B : Multiset K) : ∃ y : K, v y ≤ 1 ∧ ∀ b ∈ B, 
   have hprod : (L.map fun b => y - b).prod = -1 := by
     have h := hy
     rw [IsRoot, eval_add, eval_one, eval_multiset_prod, Multiset.map_map, add_eq_zero_iff_eq_neg] at h
-    simpa [Function.comp_def] using h
+    simpa using h
   have hvprod : (L.map fun b => v (y - b)).prod = 1 := by
     have := congrArg (Valued.v (R := K) (Γ₀ := Γ₀)) hprod
     rwa [map_multiset_prod, Multiset.map_map, Valuation.map_neg, map_one] at this
@@ -311,10 +317,10 @@ theorem T_comp_C_mul_X (P Q : K[X]) (δ : K) (h0 : Q.coeff 0 ≠ 0) (m : ℕ) :
 def aff (c π : K) (r : RatPair K) : RatPair K := ⟨r.num.comp (C π * X + C c), r.den.comp (C π * X + C c)⟩
 
 theorem aff_den_eval (c π : K) (r : RatPair K) (y : K) : (aff c π r).den.eval y = r.den.eval (π * y + c) := by
-  simp [aff, eval_comp]
+  simp [aff]
 
 theorem aff_num_eval (c π : K) (r : RatPair K) (y : K) : (aff c π r).num.eval y = r.num.eval (π * y + c) := by
-  simp [aff, eval_comp]
+  simp [aff]
 
 theorem aff_evalAt (c π : K) (r : RatPair K) (y : K) : (aff c π r).evalAt y = r.evalAt (π * y + c) := by
   rw [RatPair.evalAt, RatPair.evalAt, aff_den_eval, aff_num_eval]

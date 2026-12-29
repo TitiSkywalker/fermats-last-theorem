@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_NumberField_AdicCompletion_map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_norm_inv_mul_torusSection_mul_eq_of_forall_mul_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -202,10 +206,10 @@ theorem mem_centralizer_diagUnits2_iff (a b : Fˣ) (hab : a ≠ b) (g : GL (Fin 
   · intro hg
     have hcomm := hg _ (Set.mem_singleton _)
     have hM := congrArg (fun x : GL (Fin 2) F => ((x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)) hcomm
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2] at hM
+    simp only [Units.val_mul] at hM
     have e01 := congrFun (congrFun hM 0) 1
     have e10 := congrFun (congrFun hM 1) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
+    simp [Matrix.mul_apply] at e01 e10
     constructor
     · have : ((a : F) - (b : F)) * ((g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 1 = 0 := by
         linear_combination e01
@@ -216,9 +220,9 @@ theorem mem_centralizer_diagUnits2_iff (a b : Fˣ) (hab : a ≠ b) (g : GL (Fin 
   · rintro ⟨h01, h10⟩ h hh
     rw [Set.mem_singleton_iff.1 hh]
     apply Units.ext
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp only [Units.val_mul]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h01, h10, mul_comm]
 
 theorem isInvInvariant_of_comm {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
     [LocallyCompactSpace Γ] [SecondCountableTopology Γ] [T2Space Γ]
@@ -314,7 +318,7 @@ theorem solution
   have hmul : ∀ s t : T, e₀ (s * t) = e₀ s * e₀ t ∧ e₁ (s * t) = e₁ s * e₁ t := by
     intro s t
     simp only [e₀, e₁, Subgroup.coe_mul, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, (hdiag s).1, (hdiag s).2,
-      (hdiag t).1, (hdiag t).2, mul_zero, zero_mul, add_zero, zero_add]
+      (hdiag t).1, mul_zero, zero_mul, add_zero, zero_add]
     exact ⟨trivial, trivial⟩
   have hone : e₀ 1 = 1 ∧ e₁ 1 = 1 := by
     simp only [e₀, e₁, Subgroup.coe_one, Units.val_one, Matrix.one_apply_eq]; exact ⟨trivial, trivial⟩
@@ -333,7 +337,7 @@ theorem solution
     ext i j
     have hs := hdiag s; have ht := hdiag t
     fin_cases i <;> fin_cases j <;>
-      simp [Subgroup.coe_mul, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hs.1, hs.2, ht.1, ht.2, mul_comm]
+      simp [Subgroup.coe_mul, Units.val_mul, Matrix.mul_apply, hs.1, hs.2, ht.1, ht.2, mul_comm]
   haveI : τ'.IsInvInvariant := SwKit.isInvInvariant_of_comm T hTcl hcomm τ'
 
   have he₀c : Continuous e₀ := (Units.continuous_val.comp continuous_subtype_val).matrix_elem 0 0

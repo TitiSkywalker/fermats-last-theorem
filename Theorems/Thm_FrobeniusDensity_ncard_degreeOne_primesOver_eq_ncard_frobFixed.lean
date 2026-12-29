@@ -1,9 +1,14 @@
-import Definitions.Def_TaylorWiles_Primes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Fixed
-import Mathlib.GroupTheory.GroupAction.Quotient
-import P2M.Util
-import P2M.Sol.S_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import Mathlib.FieldTheory.Fixed
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import P2M.Util
+public import P2M.Sol.S_FrobeniusDensity_ncard_degreeOne_primesOver_eq_ncard_frobFixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField Ideal
 theorem FrobeniusDensity.ncard_degreeOne_primesOver_eq_ncard_frobFixed

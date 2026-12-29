@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesProjectionMorphism
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isIso_projectionMorphism_of_iso_free
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesProjectionMorphism
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_isIso_projectionMorphism_of_iso_free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

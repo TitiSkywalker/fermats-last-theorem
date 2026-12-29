@@ -1,8 +1,11 @@
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
 
 set_option autoImplicit false

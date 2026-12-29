@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -247,7 +253,7 @@ private theorem lift_antipode_id_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (antipodeAlgHom R H) (.id R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp
   · simp [Ideal.Quotient.mkₐ_eq_mk]
 
 private theorem lift_id_antipode_comp_map :

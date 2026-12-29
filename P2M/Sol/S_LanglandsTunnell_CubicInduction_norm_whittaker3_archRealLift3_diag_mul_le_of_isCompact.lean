@@ -1,12 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -100,7 +101,7 @@ private theorem matrix_ext_of_arch_fin {M N : Matrix (Fin 3) (Fin 3) (AdeleRing 
     simp [Matrix.map_apply] at h
     exact h
   · have h := congrFun (congrFun hfin i) j
-    simp [Matrix.map_apply] at h
+    simp at h
     exact h
 
 private theorem map_adeleArch_archMatrixInclN (X : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
@@ -111,7 +112,7 @@ private theorem map_adeleArch_archMatrixInclN (X : Matrix (Fin 3) (Fin 3) (Infin
 private theorem map_adeleFin_archMatrixInclN (X : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (archMatrixInclN (Fin 3) ℚ X).map (AdelicLevel.adeleFin (𝓞 ℚ) ℚ) = 1 := by
   ext i j
-  simp [Matrix.map_apply, adeleFin_archMatrixInclN, Matrix.one_apply]
+  simp [Matrix.map_apply, adeleFin_archMatrixInclN]
 
 private def adArray (k : AdelicGL 3 (𝓞 ℚ) ℚ) (e : Fin 3 → Fin 3 → ℝ) : Fin 3 → Fin 3 → ℝ :=
   fun a b => (realMat (archComponent3 (𝓞 ℚ) ℚ k)⁻¹ * Matrix.of e * realMat (archComponent3 (𝓞 ℚ) ℚ k)) a b
@@ -324,7 +325,7 @@ private theorem matrixSize_mul_le (k l : GL (Fin 3) L) :
     _ ≤ ∑ _i : Fin 3, ∑ _j : Fin 3, 6 * (matrixSize k * matrixSize l) :=
         Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hterm i j
     _ = 54 * (matrixSize k * matrixSize l) := by
-        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, Nat.cast_ofNat]
         ring
 
 private theorem continuous_matrixSize : Continuous (matrixSize (L := L)) := by
@@ -414,7 +415,7 @@ private theorem matrixSupSize_mul_of_forall_nnnorm_le_one (g k : GL (Fin 3) L)
     (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) i j‖₊ ≤ 1) :
     matrixSupSize (g * k) = matrixSupSize g := by
   refine le_antisymm (matrixSupSize_mul_le_of_forall_nnnorm_le_one g k hk hk') ?_
-  have h := matrixSupSize_mul_le_of_forall_nnnorm_le_one (g * k) k⁻¹ (by simpa using hk') (by simpa using hk)
+  have h := matrixSupSize_mul_le_of_forall_nnnorm_le_one (g * k) k⁻¹ (hk') (hk)
   simpa using h
 
 private theorem matrixSupSize_one_mul_of_forall_nnnorm_le_one (k g : GL (Fin 3) L)
@@ -422,7 +423,7 @@ private theorem matrixSupSize_one_mul_of_forall_nnnorm_le_one (k g : GL (Fin 3) 
     (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) i j‖₊ ≤ 1) :
     matrixSupSize (k * g) = matrixSupSize g := by
   refine le_antisymm (matrixSupSize_one_mul_le_of_forall_nnnorm_le_one k g hk hk') ?_
-  have h := matrixSupSize_one_mul_le_of_forall_nnnorm_le_one k⁻¹ (k * g) (by simpa using hk') (by simpa using hk)
+  have h := matrixSupSize_one_mul_le_of_forall_nnnorm_le_one k⁻¹ (k * g) (hk') (hk)
   simpa using h
 
 end SizeFinite
@@ -454,14 +455,14 @@ private theorem archGauge3_mul_le (g h : AdelicGL 3 (𝓞 ℚ) ℚ) :
       Finset.single_le_sum (f := fun w' => matrixSize (archPlaceComponent3 ℚ w' h))
         (fun _ _ => matrixSize_nonneg _) (Finset.mem_univ w)
     have h3 : 0 ≤ matrixSize (archPlaceComponent3 ℚ w g) := matrixSize_nonneg _
-    nlinarith [mul_le_mul_of_nonneg_left h2 h3]
+    linarith [mul_le_mul_of_nonneg_left h2 h3]
   have hsum : ∑ w : InfinitePlace ℚ, matrixSize (archPlaceComponent3 ℚ w (g * h)) ≤
       54 * M * ∑ w : InfinitePlace ℚ, matrixSize (archPlaceComponent3 ℚ w g) := by
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun w _ => hterm w
   unfold archGauge3 archTranslateConst
   rw [← hM]
-  nlinarith [hsum, hM0, hX0, mul_nonneg hM0 hX0]
+  linarith [hsum, hM0, hX0, mul_nonneg hM0 hX0]
 
 private theorem continuous_glMap3 {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A]
     [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B] (f : A →+* B) (hf : Continuous f) :
@@ -595,7 +596,7 @@ private theorem one_mem_integralSet : (1 : AdelicGL 3 (𝓞 ℚ) ℚ) ∈ integr
       exact (1 : v.adicCompletionIntegers ℚ).2
     · simp only [Units.val_one, Matrix.one_apply_ne hij]
       exact (0 : v.adicCompletionIntegers ℚ).2
-  exact ⟨h1, by simpa using h1⟩
+  exact ⟨h1, h1⟩
 
 private theorem isOpen_integralSet : IsOpen integralSet := by
   have hI := AdelicBox.isOpen_integralFiniteAdeles ℚ
@@ -1066,7 +1067,7 @@ private theorem continuousOn_archRealLift3_diagArray {d : ℝ → Fin 3 → ℝ}
       exact coe_archRealLift3 (diagArray_mem_invertibleSet fun i => by simpa using hne t t.2 i)
     refine (congrArg Continuous h).mpr ?_
     refine continuous_archRealMat3_comp fun i j => ?_
-    simp only [diagArray, Pi.inv_apply]
+    simp only [diagArray]
     split_ifs
     · exact (hd' i).inv₀ fun t => hne t t.2 i
     · exact continuous_const
@@ -1130,7 +1131,7 @@ private theorem smul_path₁_deriv (y₂ t : ℝ) :
     (fun a b : Fin 3 => if b = (0 : Fin 3) then diagArray ![t * y₂, y₂, 1] a 0 else 0) =
       t • diagArray ![y₂, 0, 0] := by
   funext a b
-  simp only [diagArray, Pi.smul_apply, smul_eq_mul]
+  simp only [diagArray, Pi.smul_apply]
   fin_cases a <;> fin_cases b <;> simp
 
 private theorem smul_path₂_deriv (y₁ t : ℝ) :
@@ -1138,7 +1139,7 @@ private theorem smul_path₂_deriv (y₁ t : ℝ) :
         (fun a b : Fin 3 => if b = (1 : Fin 3) then diagArray ![y₁ * t, t, 1] a 1 else 0) =
       t • diagArray ![y₁, 1, 0] := by
   funext a b
-  simp only [diagArray, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [diagArray, Pi.add_apply, Pi.smul_apply]
   fin_cases a <;> fin_cases b <;> simp
   ring
 
@@ -1419,8 +1420,8 @@ private theorem abs_torus_entry_le {y₁ y₂ : ℝ} (hy₁ : 0 < y₁) (hy₂ :
           mul_le_mul (mul_le_mul (mul_le_mul m1 m2 zero_le_one (by linarith)) m3 zero_le_one (by positivity)) h4
             hy₂i.le (by positivity)
   have hinv : (y₁ * y₂)⁻¹ = y₁⁻¹ * y₂⁻¹ := mul_inv y₁ y₂
-  simp only [diagArray, Pi.inv_apply]
-  fin_cases i <;> fin_cases j <;> simp [abs_of_pos, hy₁, hy₂, mul_pos hy₁ hy₂, hy₁i, hy₂i, hinv, mul_pos hy₁i hy₂i] <;>
+  simp only [diagArray]
+  fin_cases i <;> fin_cases j <;> simp [abs_of_pos, hy₁, hy₂, hy₁i, hy₂i, hinv, mul_pos hy₁i hy₂i] <;>
     first
     | exact hP
     | exact e1
@@ -1476,7 +1477,7 @@ private theorem translateConst_torus_le {y₁ y₂ : ℝ} (hy₁ : 0 < y₁) (hy
         matrixSize (archPlaceComponent3 ℚ w (archRealLift3 (diagArray ![y₁ * y₂, y₂, 1])))
       ≤ 1 + 54 * ((Fintype.card (InfinitePlace ℚ) : ℝ) * (18 * P)) := by linarith
     _ = 1 + 54 * (Fintype.card (InfinitePlace ℚ) : ℝ) * 18 * P := by ring
-    _ ≤ (1 + 54 * (Fintype.card (InfinitePlace ℚ) : ℝ) * 18) * P := by nlinarith [hP, hcard]
+    _ ≤ (1 + 54 * (Fintype.card (InfinitePlace ℚ) : ℝ) * 18) * P := by linarith [hP, hcard]
 
 end APriori
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_norm_whittaker3_archRealLift3_diag_mul_le_of_isCompact.LanglandsTunnell.CubicInduction.ArchCalculus"
@@ -1519,7 +1520,7 @@ theorem solution
   set c₀ : ℝ := 1 + 54 * (Fintype.card (InfinitePlace ℚ) : ℝ) * 18 with hc₀
   have hc₀1 : 1 ≤ c₀ := by
     have : (0 : ℝ) ≤ (Fintype.card (InfinitePlace ℚ) : ℝ) := Nat.cast_nonneg _
-    rw [hc₀]; nlinarith
+    rw [hc₀]; linarith
   refine ⟨|Cu| * ((|tK| + 1) * c₀ * cn) ^ N * |Bψ|, fun k hk y₁ y₂ hy₁ hy₂ => ?_⟩
   set P : ℝ := max y₁ 1 * max y₂ 1 * max y₁⁻¹ 1 * max y₂⁻¹ 1 with hPdef
   have hP : 1 ≤ P := one_le_torusParam y₁ y₂

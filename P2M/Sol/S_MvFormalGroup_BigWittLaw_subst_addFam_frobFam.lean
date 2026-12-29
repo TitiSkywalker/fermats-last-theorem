@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_CartierModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_frobFam
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem eq_gh {f g : A⟦X⟧} (hf : constantCoeff f = 1) (h : f * g = X * d⁄d
 
 @[scoped simp] theorem gh_one : gh (1 : A⟦X⟧) = 0 := by
   symm; apply eq_gh (by simp)
-  simp [Derivation.map_one_eq_zero]
+  simp
 
 theorem gh_mul {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) :
     gh (f * g) = gh f + gh g := by
@@ -219,7 +225,7 @@ theorem coeff_gh_geomSeries (c : A) {e : ℕ} (he : e ≠ 0) (m : ℕ) :
       rw [show e * r + e = e * (r + 1) by ring, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero he),
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero he), pow_succ]
       ring
-    · have hd' : ¬ (e ∣ m' + e) := fun h => hd (by simpa using (Nat.dvd_add_right (dvd_refl e)).mp (by rwa [add_comm] at h))
+    · have hd' : ¬ (e ∣ m' + e) := fun h => hd ((Nat.dvd_add_right (dvd_refl e)).mp (by rwa [add_comm] at h))
       rw [if_neg hd, if_neg (fun h => hd' h.1), mul_zero]
   · rw [coeff_X_pow_mul', if_neg hem, mul_zero, if_neg]
     rintro ⟨⟨r, rfl⟩, h0⟩
@@ -237,7 +243,7 @@ theorem coeff_gh_genSeries (m : ℕ) (hm : m ≠ 0) :
     gh_prod _ _ (fun k _ => constantCoeff_geomSeries _ _), map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [coeff_gh_geomSeries _ (Nat.succ_ne_zero k)]
-  simp only [hm, ne_eq, not_false_eq_true, and_true, Nat.cast_succ]
+  simp only [hm, ne_eq, not_false_eq_true, and_true]
 
 variable (n : ℕ)
 
@@ -370,7 +376,7 @@ theorem map_coadd_genSeries :
   change aeval (fun m => addPoly m) (X m : MvPolynomial ℕ ℤ) = _
   rw [aeval_X]
   rw [aeval_addPoly]
-  simp [addPoly, PowerSeries.coeff_map, coeff_genSeries_succ, rename_X]
+  simp [addPoly, PowerSeries.coeff_map, rename_X]
 
 variable {n : ℕ} (hn : 0 < n)
 
@@ -410,7 +416,7 @@ theorem aeval_addPoly_frobPoly (m : ℕ) :
         im.1 im.2 := by
     funext im
     rcases im with ⟨i, j⟩
-    fin_cases i <;> simp [PowerSeries.coeff_map, coeff_frobSeries_succ]
+    fin_cases i <;> simp [coeff_frobSeries_succ]
   rw [hF]
   exact this
 
@@ -435,7 +441,7 @@ theorem subst_blk_toFam (i : Fin 2) (P : MvPolynomial ℕ ℤ) :
   have hψ : ψ₁ = ψ₂ := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
     · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp C) (ψ₂.comp C)) r
-    · simp [ψ₁, ψ₂, WittLaw.blk]
+    · simp [ψ₁, ψ₂]
   exact RingHom.congr_fun hψ P
 
 theorem subst_addFam_toFam (P : MvPolynomial ℕ ℤ) :

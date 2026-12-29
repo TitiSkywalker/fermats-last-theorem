@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_LaurentDescent
-import Mathlib.RingTheory.Polynomial.IsIntegral
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_LaurentDescent
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -167,7 +173,7 @@ theorem coe_levelGen₁ : (levelGen₁ F₀ g E : LaurentSeries E) = coeffEmb E 
 
 theorem range_levelGen_singleton : Set.range (levelGen F₀ ({g} : Set F₀) E) = {levelGen₁ F₀ g E} := by
   ext y
-  simp only [Set.mem_range, Set.mem_singleton_iff, levelGen₁]
+  simp only [Set.mem_range, Set.mem_singleton_iff]
   constructor
   · rintro ⟨⟨g', hg'⟩, rfl⟩
     rw [Set.mem_singleton_iff] at hg'
@@ -199,7 +205,7 @@ theorem levelBaseRing_singleton_eq_range : levelBaseRing 𝒪 F₀ {g} = (levelE
         rw [pow_succ, ← mul_assoc, map_mul, levelEval_X]
         refine mul_mem ?_ ?_
         · rw [map_mul, map_pow, levelEval_C, levelEval_X]
-          exact mul_mem (levelConst_mem _ _ _ _) (pow_mem (by exact levelGen_mem 𝒪 F₀ {g} ⟨g, rfl⟩) _)
+          exact mul_mem (levelConst_mem _ _ _ _) (pow_mem (levelGen_mem 𝒪 F₀ {g} ⟨g, rfl⟩) _)
         · exact levelGen_mem 𝒪 F₀ {g} ⟨g, rfl⟩
 
 theorem levelEval_injective (hx : Transcendental E (levelGen₁ F₀ g E)) : Function.Injective (levelEval 𝒪 F₀ g) := by

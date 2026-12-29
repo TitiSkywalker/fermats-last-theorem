@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import Theorems.Thm_HopfAlgebra_signTwist_coassoc_linearTerm_padicInt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+public import Theorems.Thm_HopfAlgebra_signTwist_coassoc_linearTerm_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_signTwist_comul_coassoc_padicInt
 
 open scoped TensorProduct
@@ -66,16 +71,16 @@ theorem solution
 
   have hrTadd : ∀ (f g : H →ₗ[ℤ_[p]] H⊗[ℤ_[p]]H),
       LinearMap.rTensor H (f + g) = LinearMap.rTensor H f + LinearMap.rTensor H g := by
-    intro f g; ext x y; simp [LinearMap.rTensor_tmul]
+    intro f g; ext x y; simp
   have hrTsmul : ∀ (c : ℤ_[p]) (f : H →ₗ[ℤ_[p]] H⊗[ℤ_[p]]H),
       LinearMap.rTensor H (c • f) = c • LinearMap.rTensor H f := by
     intro c f; ext x y; simp [LinearMap.rTensor_tmul]
   have hlTadd : ∀ (f g : H →ₗ[ℤ_[p]] H⊗[ℤ_[p]]H),
       LinearMap.lTensor H (f + g) = LinearMap.lTensor H f + LinearMap.lTensor H g := by
-    intro f g; ext x y; simp [LinearMap.lTensor_tmul]
+    intro f g; ext x y; simp
   have hlTsmul : ∀ (c : ℤ_[p]) (f : H →ₗ[ℤ_[p]] H⊗[ℤ_[p]]H),
       LinearMap.lTensor H (c • f) = c • LinearMap.lTensor H f := by
-    intro c f; ext x y; simp [LinearMap.lTensor_tmul]
+    intro c f; ext x y; simp
 
   have hI1 : ∀ a : H,
       A ((LinearMap.rTensor H (Q.comp Δ)) (Δ a)) + A ((LinearMap.rTensor H Δ) (Q (Δ a)))

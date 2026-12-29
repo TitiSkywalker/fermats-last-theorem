@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_nhds_lintegral_sum_cpow_log_sq_le_of_lintegral_torus_whittaker3_sq_le
 
 set_option autoImplicit false
@@ -234,7 +238,7 @@ theorem measurable_Tinv : Measurable Tinv := by
   unfold Tinv
   refine measurable_pi_iff.mpr fun i => ?_
   fin_cases i
-  · simpa using measurable_pi_apply 2
+  · exact measurable_pi_apply 2
   · simp
     exact (measurable_pi_apply 1).div (measurable_pi_apply 2)
   · simp
@@ -425,7 +429,7 @@ theorem continuousOn_msum {n J : ℕ} (e : Fin n → ℂ) (c : Fin n → Fin J �
       refine ContinuousOn.prodMk (continuous_apply 1).continuousOn ?_
       refine ContinuousOn.mul ?_ continuousOn_const
       exact continuousOn_zc.comp (continuous_apply 0).continuousOn fun v hv => hv.1
-    exact (hcont i j).comp hg fun v hv => by simpa using hv.2.1
+    exact (hcont i j).comp hg fun v hv => hv.2.1
   · intro v hv
     have hc2 : ContinuousAt (fun p : Fin 3 → ℝ => p 2) v := (continuous_apply 2).continuousAt
     exact (ContinuousAt.comp (f := fun p : Fin 3 → ℝ => p 2) (x := v)
@@ -578,7 +582,7 @@ theorem torusBox_main
       refine setLIntegral_congr_fun measurableSet_Icc fun z hz => ?_
       refine setLIntegral_congr_fun measurableSet_Icc fun y hy => ?_
       refine setLIntegral_congr_fun measurableSet_Ioc fun x hx => ?_
-      rw [hFm_eq _ (mem_pi3.mpr ⟨by simpa using hz, by simpa using hy, by simpa using hx⟩)]
+      rw [hFm_eq _ (mem_pi3.mpr ⟨hz, hy, hx⟩)]
       simp
 
     set g : (Fin 3 → ℝ) → ℝ≥0∞ := fun a => Fm (Tinv a) * ENNReal.ofReal ((a 2 ^ 2 * (a 1 / a 2))⁻¹) with hg
@@ -613,8 +617,8 @@ theorem torusBox_main
       have hφ : φ₀ ≤ φv := by
         refine hΦ k (hNB hk) (T v) ?_ ?_ ?_
         · intro i; fin_cases i <;> simp <;> positivity
-        · simpa using hz.1
-        · simpa using hz.2
+        · exact hz.1
+        · exact hz.2
       have hφvpos : 0 < φv := lt_of_lt_of_le hφ₀ hφ
 
       have hxτ : 0 ≤ v 2 ^ τ := Real.rpow_nonneg h2.le _
@@ -643,7 +647,7 @@ theorem torusBox_main
         rw [hwσT, hM₁]
         have e2 : (v 2 * v 1 * v 0) ^ (σ - 3) * (v 1 * v 0) ^ (σ - 1) * v 0 ^ (σ + 1) =
             (v 2 * v 1 * v 0) ^ (σ - 3) * (v 1 * v 0) ^ (σ - 1) * v 0 ^ (σ + 1) := rfl
-        simpa only [mul_comm (v 1) (v 0), mul_comm (v 0 ^ 2) (v 1)] using h
+        simpa only [mul_comm (v 0 ^ 2) (v 1)] using h
 
       rw [hgTv]
       have hφv0 : 0 ≤ φv := le_of_lt hφvpos
@@ -666,7 +670,7 @@ theorem torusBox_main
     have hTS_sub : T '' S ⊆ Set.pi Set.univ (fun _ : Fin 3 => Set.Ioi (0 : ℝ)) := by
       rintro a ⟨v, hv, rfl⟩
       obtain ⟨h0, h1, h2, -, -, -⟩ := hSpos v hv
-      simp only [Set.mem_univ_pi, Set.mem_Ioi]
+      simp only [Set.mem_univ_pi]
       intro i; fin_cases i <;> simp <;> positivity
     have h5 : ∫⁻ a in T '' S, g a ≤ ENNReal.ofReal M₁ * (∫⁻ a in Set.pi Set.univ (fun _ : Fin 3 => Set.Ioi (0 : ℝ)), Hz k a) +
         ∫⁻ a in T '' S, Q a := by

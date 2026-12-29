@@ -1,6 +1,12 @@
-import Definitions.Def_Gamma0AwayUnitsChar
-import P2M.Util
-import P2M.Sol.S_Ihara_gamma0Away_hom_factor
+module
+public import Definitions.Def_Gamma0AwayUnitsChar
+public import P2M.Util
+public import P2M.Sol.S_Ihara_gamma0Away_hom_factor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway
 attribute [-simp] Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
 

@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_Analysis_HalfLineIntercept
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
+module
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_Analysis_HalfLineIntercept
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

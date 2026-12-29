@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne
 set_option autoImplicit false
 
@@ -29,10 +35,10 @@ theorem map_swapBivar (Φ : Polynomial (Polynomial ℤ)) :
       = (swapK k).comp (Polynomial.mapRingHom (Polynomial.mapRingHom (Int.castRingHom k))) := by
     refine Polynomial.ringHom_ext' ?_ ?_
     · refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-      simp [swapBivar_C_X]
+      simp
     · simp [swapBivar_X]
   have := congrArg (fun f => f Φ) h
-  simpa using this
+  exact this
 
 theorem reduce (ℓ : ℕ) [Fact ℓ.Prime] [CharP k ℓ] (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data) :
     data.Φ.map (Polynomial.mapRingHom (Int.castRingHom k))
@@ -41,7 +47,7 @@ theorem reduce (ℓ : ℕ) [Fact ℓ.Prime] [CharP k ℓ] (data : ModularPolynom
     RingHom.ext_int _ _
   rw [hfac, ← Polynomial.mapRingHom_comp, ← Polynomial.map_map,
     show data.Φ.map (Polynomial.mapRingHom (Int.castRingHom (ZMod ℓ))) = reduceModBivar ℓ data.Φ from rfl, hKr]
-  simp [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow]
+  simp [Polynomial.map_sub, Polynomial.map_pow]
 
 end KroneckerDeriv
 p2m_reactivate "P2MW.S_ModularCurve_derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne.KroneckerDeriv"
@@ -61,7 +67,7 @@ theorem solution
   · rw [hred]
     simp only [Polynomial.evalEval, Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_pow,
       Polynomial.derivative_C, Polynomial.derivative_X, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
-      Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_neg,
+      Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_neg,
       Polynomial.eval_one, mul_zero, sub_zero, zero_sub, mul_one]
     rw [hbq]
     intro h
@@ -71,7 +77,7 @@ theorem solution
     simp only [map_mul, map_sub, map_pow, swapK_X, swapK_C, Polynomial.aeval_X, Polynomial.evalEval,
       Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_pow, Polynomial.derivative_C,
       Polynomial.derivative_X, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_pow,
-      Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_natCast, Polynomial.eval_neg, Polynomial.eval_one,
+      Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_neg, Polynomial.eval_one,
       mul_zero, sub_zero, zero_sub, mul_one, hℓ]
     rw [hbq]
     intro h

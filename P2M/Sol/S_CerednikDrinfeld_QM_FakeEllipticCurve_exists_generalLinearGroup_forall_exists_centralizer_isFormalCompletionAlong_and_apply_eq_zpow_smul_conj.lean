@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_centralizer_isFormalCompletionAlong_of_isFormalModuleVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_generalLinearGroup_forall_apply_eq_smul_conj_of_isFormalCompletionAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFormalCompletionAlong_id_and_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_centralizer_isFormalCompletionAlong_of_isFormalModuleVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_generalLinearGroup_forall_apply_eq_smul_conj_of_isFormalCompletionAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_generalLinearGroup_forall_exists_centralizer_isFormalCompletionAlong_and_apply_eq_zpow_smul_conj
 
 set_option autoImplicit false
@@ -35,7 +39,7 @@ theorem isAdicComplete_of_pow_eq_bot {C : Type*} [CommRing C] (J : Ideal C) {M :
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx M
     rw [hM] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f M, fun m => by
     by_cases hm : m ≤ M
     · exact hf hm
@@ -170,7 +174,7 @@ theorem pushPt_act_congr (E : FakeEllipticCurve Λ N B) {x y : ↥Λ} (hxy : x =
 theorem pushPt_act_natCast (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (E : FakeEllipticCurve Λ N B)
     {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B)) (n : ℕ) (P : SchemeHomOver t E.f) :
     pushPt (E.act ⟨(((n : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (E.act_over _) P = nsmulPt E.L t n P := by
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
   induction n with
   | zero =>
 
@@ -189,7 +193,7 @@ theorem pushPt_act_natCast (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) �
     rw [pushPt_act_congr E hsum P, E.act_add zn z1 t P, ih, pushPt_act_congr E hone P]
     have hid : pushPt (E.act ⟨1, h1⟩) (E.act_over _) P = P := by
       apply Subtype.ext
-      simp only [pushPt, mapPt_coe, E.act_one h1, Category.comp_id]
+      simp only [mapPt_coe, E.act_one h1, Category.comp_id]
     rw [hid]
     rfl
 

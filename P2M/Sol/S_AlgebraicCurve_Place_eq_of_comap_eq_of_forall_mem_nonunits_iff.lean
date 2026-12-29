@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_separable_minpoly
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_ValuationSubring_mem_adjoin_singleton_of_isIntegral_of_separable_minpoly
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_eq_of_comap_eq_of_forall_mem_nonunits_iff
 
 set_option autoImplicit false
@@ -173,7 +178,7 @@ theorem mem_iff_mem_of_mem_adjoin_simple [Algebra.IsAlgebraic κ κ'] [Algebra.I
     intro h; apply hπ.ne_zero; exact Subtype.ext h
   have hπm : (π : F) ∈ 𝒪.nonunits := by
     rw [ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal]
-    exact ⟨π.2, by simpa using hπ.not_isUnit⟩
+    exact ⟨π.2, hπ.not_isUnit⟩
   have hπA : ∀ W : Place κ' F', W.toValuationSubring.comap (algebraMap F F') = 𝒪 →
       (algebraMap F L (π : F) : L) ∈ (A W).nonunits := by
     intro W hW

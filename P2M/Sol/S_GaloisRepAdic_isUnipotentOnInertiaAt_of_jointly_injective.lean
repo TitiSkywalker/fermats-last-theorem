@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isUnipotentOnInertiaAt_of_jointly_injective
 
 namespace LCMazur

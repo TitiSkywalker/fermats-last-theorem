@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_valuationSubring_ringHom_laurentSeries_qExpFunctionFieldC_of_liesOverPrime
 
 set_option autoImplicit false
@@ -86,7 +90,7 @@ theorem intSeriesC_rat_ne_zero {p : PowerSeries ℤ} (h : intSeriesC (ResidueFie
     have := congrArg (fun x : LaurentSeries ℚ => x.coeff (n : ℤ)) h0
     simp only [HahnSeries.coeff_zero] at this
     rw [← intSeries_eq_intSeriesC, coeff_intSeries, if_neg (by omega), Int.natAbs_natCast, Int.cast_eq_zero] at this
-    simpa using this
+    exact this
   rw [hp]
   exact intSeriesC_zero _
 

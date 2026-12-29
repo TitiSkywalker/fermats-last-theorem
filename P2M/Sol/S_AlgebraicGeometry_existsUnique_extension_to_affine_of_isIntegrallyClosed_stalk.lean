@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_forall_height_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_existsUnique_extension_to_affine_of_isIntegrallyClosed_stalk
 
 set_option autoImplicit false
@@ -208,7 +213,7 @@ theorem exists_isDomain_away {B : Type*} [CommRing B] [IsNoetherianRing B] [_roo
     have hnil : f * b ∈ nilradical B := by
       rw [nilradical, ← Ideal.sInf_minimalPrimes]
       exact Ideal.mem_sInf.mpr fun q hq => hmem q hq
-    simpa [nilradical_eq_zero, Ideal.zero_eq_bot, Ideal.mem_bot] using hnil
+    simpa [nilradical_eq_zero, Ideal.zero_eq_bot] using hnil
   refine ⟨f, hfp, fun C _ _ _ => ?_⟩
 
   have hunit : ∀ y : Submonoid.powers f, IsUnit (algebraMap B Bp y) := by

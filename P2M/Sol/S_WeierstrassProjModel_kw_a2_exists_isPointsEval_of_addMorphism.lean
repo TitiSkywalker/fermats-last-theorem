@@ -1,8 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_map_mul_of_delta_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_map_mul_of_delta_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_exists_isPointsEval_of_addMorphism
 
 set_option autoImplicit false
@@ -91,7 +96,7 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
   funext i
   fin_cases i <;>
     simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons]
+      Matrix.tail_cons]
 
 end PointDictionary
 
@@ -752,7 +757,7 @@ theorem kw_lrApt_WF_map_σ (σ : L ≃ₐ[K] L) :
     (W_L).map σ.toAlgHom.toRingHom = W_L := by
   have h : ∀ r : R, σ.toAlgHom.toRingHom (algebraMap R L r) = algebraMap R L r := fun r => by
     show σ _ = _; rw [IsScalarTower.algebraMap_apply R K L]; exact σ.commutes _
-  ext <;> simp only [WeierstrassCurve.map, WeierstrassCurve.baseChange, kw_lrApt_WF] <;>
+  ext <;> simp only [WeierstrassCurve.baseChange, kw_lrApt_WF] <;>
     exact h _
 
 theorem kw_lrApt_nonsingular_map_σ (σ : L ≃ₐ[K] L) (P : Fin 3 → L) :
@@ -774,12 +779,12 @@ theorem kw_lrApt_toAffine_map_comp (σ : L ≃ₐ[K] L) (P : Fin 3 → L)
         (show (σ ∘ P) 2 = 0 by simp only [Function.comp_apply, hz, map_zero]),
       (Affine.Point.map σ.toAlgHom).map_zero]
   · have hz' : (σ ∘ P) 2 ≠ 0 :=
-      fun h => hz (hσinj (by simpa using h.trans (map_zero σ).symm))
+      fun h => hz (hσinj (h.trans (map_zero σ).symm))
     have hPσ : (W_L).Nonsingular (σ ∘ P) := (kw_lrApt_nonsingular_map_σ W L σ P).mpr hP
     have hx : (σ ∘ P) 0 / (σ ∘ P) 2 = σ.toAlgHom (P 0 / P 2) := by
-      simp only [Function.comp_apply, map_div₀]; rfl
+      simp only [map_div₀]; rfl
     have hy : (σ ∘ P) 1 / (σ ∘ P) 2 = σ.toAlgHom (P 1 / P 2) := by
-      simp only [Function.comp_apply, map_div₀]; rfl
+      simp only [map_div₀]; rfl
     rw [Projective.Point.toAffine_of_Z_ne_zero hP hz,
       Projective.Point.toAffine_of_Z_ne_zero hPσ hz',
       Affine.Point.map_some]

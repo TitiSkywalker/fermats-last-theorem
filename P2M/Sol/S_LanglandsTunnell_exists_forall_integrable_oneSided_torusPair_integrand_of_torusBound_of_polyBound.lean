@@ -1,10 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_forall_integrable_oneSided_torusPair_integrand_of_torusBound_of_polyBound
 
 set_option autoImplicit false
@@ -518,7 +524,7 @@ theorem solution
           (Cg * (1 + t ^ (-σg) * |y| ^ (-σg) * w ^ σg)) *
           (CB * (1 + |y|⁻¹) ^ N * (1 + w⁻¹) ^ N * (1 + t * |y|) ^ N * (1 + |z|) ^ N *
             Real.exp (-(Real.pi * z ^ 2))) := by
-      simp only [hG, hG', hΦ, hΨ, hZ, ha, hb, hc]
+      simp only [hG, hG', hΦ, hΨ, ha, hb, hc]
       rw [r2, r3, r4]
       ring
     rw [hG, r5, ← r1]

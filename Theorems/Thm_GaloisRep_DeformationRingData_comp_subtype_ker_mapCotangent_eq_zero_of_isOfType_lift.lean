@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationRingData
-import P2M.Util
-import P2M.Sol.S_GaloisRep_DeformationRingData_comp_subtype_ker_mapCotangent_eq_zero_of_isOfType_lift
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_DeformationRingData_comp_subtype_ker_mapCotangent_eq_zero_of_isOfType_lift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem GaloisRep.DeformationRingData.comp_subtype_ker_mapCotangent_eq_zero_of_isOfType_lift

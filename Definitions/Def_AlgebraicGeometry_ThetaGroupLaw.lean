@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupAction
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,12 +18,12 @@ namespace AlgebraicGeometry.Scheme.Modules.fibration
 
 theorem mapComp_inv_app {X Y Z : Scheme.{0}} (a : X ⟶ Y) (b : Y ⟶ Z) (M : Z.Modules) :
     (fibration.mapComp b.op.toLoc a.op.toLoc).inv.toNatTrans.app M = (pullbackComp a b).hom.app M := by
-  simp [fibration, Pseudofunctor.comp_mapComp]
+  simp [fibration]
   exact Category.id_comp _
 
 theorem mapId_inv_app (X : Scheme.{0}) (N : X.Modules) :
     (fibration.mapId ⟨Opposite.op X⟩).inv.toNatTrans.app N = (pullbackId X).inv.app N := by
-  simp [fibration, Pseudofunctor.comp_mapId]
+  simp [fibration]
   exact Category.id_comp _
 
 theorem pullbackCongr_hom_app_eq_eqToHom {X Y : Scheme.{0}} {a b : X ⟶ Y} (h : a = b) (M : Y.Modules) :
@@ -50,9 +56,8 @@ theorem autOfIso_trans (e₁ e₂ e₁₂ : X ≅ X) (h : e₁₂.hom = e₁.hom
   apply Iso.ext
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ h ?_
   simp only [Iso.trans_hom, Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, autOfIso_hom_fiber,
-    autOfIso_hom_base, RiemannForm.modulePair_fiber, fibration_map_toFunctor, mapComp_inv_app]
-  simp only [transIso, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, Category.assoc,
-    pullbackCongr_inv_app_eq_eqToHom]
+    autOfIso_hom_base, fibration_map_toFunctor, mapComp_inv_app]
+  simp only [transIso, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom, pullbackCongr_inv_app_eq_eqToHom]
   rfl
 
 def reflIso (e : X ≅ X) (h : e.hom = 𝟙 X) : (Scheme.Modules.pullback e.hom).obj M ≅ M :=
@@ -62,7 +67,7 @@ theorem autOfIso_refl (e : X ≅ X) (h : e.hom = 𝟙 X) : autOfIso M e (reflIso
   apply Iso.ext
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ h ?_
   simp only [Iso.refl_hom, Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, autOfIso_hom_fiber,
-    RiemannForm.modulePair_fiber, RiemannForm.modulePair_base, mapId_inv_app]
+    RiemannForm.modulePair_base, mapId_inv_app]
   simp only [reflIso, Iso.trans_inv, Iso.app_inv, pullbackCongr_inv_app_eq_eqToHom]
   rfl
 
@@ -83,7 +88,7 @@ theorem autOfIso_symm_trans (e e' : X ≅ X) (h : e'.hom ≫ e.hom = 𝟙 X) (φ
 theorem autOfIso_injective (e : X ≅ X) (φ φ' : (Scheme.Modules.pullback e.hom).obj M ≅ M)
     (h : autOfIso M e φ = autOfIso M e φ') : φ = φ' := by
   have h1 := Pseudofunctor.CoGrothendieck.Hom.congr (congrArg Iso.hom h)
-  simp only [autOfIso_hom_fiber, autOfIso_hom_base, eqToHom_refl, Category.comp_id] at h1
+  simp only [autOfIso_hom_fiber, autOfIso_hom_base, Category.comp_id] at h1
   have h2 : φ.symm = φ'.symm := Iso.ext h1
   simpa using congrArg Iso.symm h2
 

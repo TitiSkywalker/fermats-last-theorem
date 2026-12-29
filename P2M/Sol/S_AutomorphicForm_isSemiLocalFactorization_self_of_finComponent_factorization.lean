@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_isSemiLocalTestFn_sum_indicator_semiLocalIntegralSet_word
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_isSemiLocalTestFn_sum_indicator_semiLocalIntegralSet_word
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isSemiLocalFactorization_self_of_finComponent_factorization
 
 set_option autoImplicit false

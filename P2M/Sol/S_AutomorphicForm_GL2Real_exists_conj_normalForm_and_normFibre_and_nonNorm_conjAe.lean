@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_conj_normalForm_and_normFibre_and_nonNorm_conjAe
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ private theorem sigmaGL_toTensorGL (m : GL (Fin 2) ℝ) :
 
 private theorem normString_two (δ : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
     normString ℝ ℂ ℝ Complex.conjAe δ = δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by
-  simp [normString, Complex.finrank_real_complex, List.range_succ]
+  simp [normString, Complex.finrank_real_complex]
 
 private theorem eq_mul_sigma_of_isNormConjugator_one {γ : GL (Fin 2) ℝ} {δ : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)}
     (h : IsNormConjugator ℝ ℂ ℝ Complex.conjAe γ δ 1) :
@@ -177,7 +183,7 @@ private theorem exists_twist (z : ℂ) (s : ℝ) (hz : Complex.normSq z = s ^ 2)
       apply h
       have h1 : starRingEnd ℂ z = -s := by linear_combination h0
       have h2 := congrArg (starRingEnd ℂ) h1
-      simpa [Complex.conj_ofReal] using h2
+      simpa using h2
     · have hzz : starRingEnd ℂ z * z = ((s ^ 2 : ℝ) : ℂ) := by rw [← Complex.normSq_eq_conj_mul_self, hz]
       simp only [map_add, Complex.conj_ofReal, Complex.conj_conj]
       push_cast at hzz
@@ -237,7 +243,7 @@ private theorem split_fibre (a₁ a₂ : ℝ) (h : a₁ * a₂ ≠ 0) (hne : a�
     have e1 : glC (toTensorGL ℝ ℂ ℝ (upperTriangular a₁ a₂ 0 h)) = glC δ₁ * conjGL (glC δ₁) := by
       rw [hN, map_mul, glC_sigmaGL]
     have e2 := congrArg (fun g : GL (Fin 2) ℂ => (g : Matrix (Fin 2) (Fin 2) ℂ)) e1
-    simp only [Units.val_mul, conjGL_val, glC_toTensorGL_upper] at e2
+    simp only [conjGL_val, glC_toTensorGL_upper] at e2
     rw [hDdef]
     exact e2.symm
   obtain ⟨D01, D10, n1, n2⟩ := split_core hne hD
@@ -273,7 +279,7 @@ private theorem split_fibre (a₁ a₂ : ℝ) (h : a₁ * a₂ ≠ 0) (hne : a�
     rw [glC_glR, glC_glR, htCval, hdCval, ← hDdef]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, cj_apply, D01, D10, hu₁z, hu₂z]
+      simp [Matrix.mul_apply, cj_apply, D01, D10, hu₁z, hu₂z]
   ·
     intro s hs
     apply comm_of_glC
@@ -298,12 +304,12 @@ private theorem split_fibre (a₁ a₂ : ℝ) (h : a₁ * a₂ ≠ 0) (hne : a�
       have h2 : Complex.normSq (S 1 0) * (a₂ - a₁) = 0 := by linear_combination -h1
       exact Complex.normSq_eq_zero.mp ((mul_eq_zero.mp h2).resolve_right hne')
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, S01, S10, mul_comm]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, S01, S10, mul_comm]
 
 private theorem cmat_mul (α β α' β' : ℂ) :
     cmat α β * cmat α' β' = cmat (α * α' - β * β') (α * β' + β * α') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [cmat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [cmat, Matrix.mul_apply] <;> ring
 
 private theorem cj_cmat (α β : ℂ) : cj (cmat α β) = cmat (starRingEnd ℂ α) (starRingEnd ℂ β) := by
   ext i j
@@ -395,7 +401,7 @@ private theorem elliptic_fibre (r θ : ℝ) (hr : 0 < r) (hθ : Real.sin θ ≠ 
     have e1 : glC (toTensorGL ℝ ℂ ℝ (ellipticElt r θ hr)) = glC δ₁ * conjGL (glC δ₁) := by
       rw [hN, map_mul, glC_sigmaGL]
     have e2 := congrArg (fun g : GL (Fin 2) ℂ => (g : Matrix (Fin 2) (Fin 2) ℂ)) e1
-    simp only [Units.val_mul, conjGL_val, glC_toTensorGL_elliptic] at e2
+    simp only [Units.val_mul, glC_toTensorGL_elliptic] at e2
     rw [hDdef, hA, hB]
     exact e2.symm
   have hGr : cj (cmat A B) = cmat A B := by rw [cj_cmat, hA, hB, Complex.conj_ofReal, Complex.conj_ofReal]
@@ -445,7 +451,7 @@ private theorem elliptic_fibre (r θ : ℝ) (hr : 0 < r) (hθ : Real.sin θ ≠ 
     have h1 : A + Complex.I * B = 0 := by rw [← hP₀sq, h0]; ring
     have h2 := congrArg Complex.im h1
     simp only [hA, hB, Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.I_re, Complex.I_im,
-      Complex.ofReal_re, Complex.zero_im, zero_mul, one_mul, zero_add] at h2
+      Complex.zero_im, zero_mul, one_mul, zero_add] at h2
     exact (mul_ne_zero hr.ne' hθ) h2
   have hPQ' : P * Qc = P₀ ^ 2 := hPQ.trans hP₀sq.symm
   have hPne : P ≠ 0 := by
@@ -532,7 +538,7 @@ private theorem mul_cyc (M : Matrix (Fin 2) (Fin 2) ℝ) (v : Fin 2 → ℝ) :
     M * cyc M v = cyc M v * companion (M 0 0 + M 1 1) (Matrix.det M) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cyc, companion, Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;> ring
+    simp [cyc, companion, Matrix.mul_apply, Matrix.det_fin_two] <;> ring
 
 private theorem det_cyc (M : Matrix (Fin 2) (Fin 2) ℝ) (v : Fin 2 → ℝ) :
     Matrix.det (cyc M v) = v 0 * (M 1 0 * v 0 + M 1 1 * v 1) - (M 0 0 * v 0 + M 0 1 * v 1) * v 1 := by
@@ -605,12 +611,12 @@ private theorem normal_form (γ : GL (Fin 2) ℝ) (hγ : IsRegularSemisimple γ)
     ring
   rcases lt_or_gt_of_ne hdisc with hneg | hpos
   ·
-    have hdpos : 0 < d := by nlinarith [sq_nonneg τ]
+    have hdpos : 0 < d := by linarith [sq_nonneg τ]
     set r : ℝ := Real.sqrt d
     have hrpos : 0 < r := Real.sqrt_pos.mpr hdpos
     have hr2 : r ^ 2 = d := Real.sq_sqrt hdpos.le
     have h2r : 0 < 2 * r := by positivity
-    have hτ2 : τ ^ 2 < (2 * r) ^ 2 := by nlinarith [hneg, hr2]
+    have hτ2 : τ ^ 2 < (2 * r) ^ 2 := by linarith [hneg, hr2]
     obtain ⟨hlo, hhi⟩ := abs_lt_of_sq_lt_sq' hτ2 h2r.le
     set c : ℝ := τ / (2 * r) with hc
     have hc1 : -1 < c := by rw [hc, lt_div_iff₀ h2r]; linarith
@@ -720,16 +726,16 @@ private theorem ellipticElt_sqrt_sq {r : ℝ} (θ : ℝ) (hr : 0 < r) (hr' : 0 <
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, ellipticElt_val, ellipticElt_val]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     rw [hc2]
     linear_combination (Real.cos (θ / 2) ^ 2 - Real.sin (θ / 2) ^ 2) * hrr
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     rw [hs2]
     linear_combination (2 * Real.sin (θ / 2) * Real.cos (θ / 2)) * hrr
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     rw [hs2]
     linear_combination (-(2 * Real.sin (θ / 2) * Real.cos (θ / 2))) * hrr
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     rw [hc2]
     linear_combination (Real.cos (θ / 2) ^ 2 - Real.sin (θ / 2) ^ 2) * hrr
 

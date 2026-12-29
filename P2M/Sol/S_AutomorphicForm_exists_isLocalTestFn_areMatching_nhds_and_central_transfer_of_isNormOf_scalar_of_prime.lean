@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_areMatchingLocal_and_central_of_not_isRegularSemisimple_normString_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_areMatchingLocal_and_central_of_not_isRegularSemisimple_normString_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isLocalTestFn_areMatching_nhds_and_central_transfer_of_isNormOf_scalar_of_prime
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -299,7 +304,7 @@ private theorem modFun_eq_one_of_comm (ν : @Measure (GL (Fin 2) (v.adicCompleti
   have h := measure_preimage_mul_right_localIntegralSet_eq ν hν z
   have hset : (· * z) ⁻¹' localIntegralSet K v = (fun g => z * g) ⁻¹' localIntegralSet K v := by
     ext g
-    simp only [Set.mem_preimage, hz]
+    simp only [hz]
   rw [hset, measure_preimage_mul ν z (localIntegralSet K v)] at h
   have h' : ((1 : NNReal) : ENNReal) * ν (localIntegralSet K v) =
       (modFun ν hν z : ENNReal) * ν (localIntegralSet K v) := by
@@ -556,7 +561,7 @@ private theorem modFun_eq_one (g : GL (Fin 2) (v.adicCompletion K)) : modFun ν 
           show Matrix.TransvectionStruct.toMatrix ⟨0, 1, hij, c⟩ = !![1, c; 0, 1]
           rw [Matrix.TransvectionStruct.toMatrix_mk, Matrix.transvection]
           ext a b
-          fin_cases a <;> fin_cases b <;> simp [Matrix.single]
+          fin_cases a <;> fin_cases b <;> simp
         rw [heq]
         exact modFun_upperGL ν hν c
       · have heq : Matrix.GeneralLinearGroup.mkOfDetNeZero _ h = lowerGL c := by
@@ -564,7 +569,7 @@ private theorem modFun_eq_one (g : GL (Fin 2) (v.adicCompletion K)) : modFun ν 
           show Matrix.TransvectionStruct.toMatrix ⟨1, 0, hij, c⟩ = !![1, 0; c, 1]
           rw [Matrix.TransvectionStruct.toMatrix_mk, Matrix.transvection]
           ext a b
-          fin_cases a <;> fin_cases b <;> simp [Matrix.single]
+          fin_cases a <;> fin_cases b <;> simp
         rw [heq]
         exact modFun_lowerGL ν hν c
       · exact absurd rfl hij
@@ -750,13 +755,13 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] 
 
 private theorem sigmaTensor_includeRight (a : A) :
     sigmaTensor K L A σ (Algebra.TensorProduct.includeRight a) = Algebra.TensorProduct.includeRight a := by
-  simp [sigmaTensor, Algebra.TensorProduct.includeRight_apply]
+  simp [sigmaTensor]
 
 private theorem sigmaGL_toTensorGL (g : GL (Fin 2) A) :
     sigmaGL K L A σ (toTensorGL K L A g) = toTensorGL K L A g := by
   apply Units.ext
   ext i j
-  simp only [sigmaGL, toTensorGL, Matrix.GeneralLinearGroup.map_apply]
+  simp only [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
   exact sigmaTensor_includeRight K L A σ _
 
 private theorem sigmaGL_iterate_apply (n : ℕ) (t : GL (Fin 2) (L ⊗[K] A)) (i j : Fin 2) :
@@ -771,7 +776,7 @@ private theorem sigmaTensor_iterate (n : ℕ) (x : L ⊗[K] A) :
     (⇑(sigmaTensor K L A σ))^[n] x = Algebra.TensorProduct.map (σ ^ n).toAlgHom (AlgHom.id K A) x := by
   induction n generalizing x with
   | zero =>
-    simp only [Function.iterate_zero, id_eq, pow_zero]
+    simp only [Function.iterate_zero, id_eq]
     exact (congrArg (fun f : L ⊗[K] A →ₐ[K] L ⊗[K] A => f x) Algebra.TensorProduct.map_id).symm
   | succ n ih =>
     rw [Function.iterate_succ_apply', ih]
@@ -998,11 +1003,11 @@ private theorem exists_toTensorGL_of_sigmaGL_eq [FiniteDimensional K L] [IsGaloi
   choose S' hS' using hentry t⁻¹ hinv
   have hM : f.mapMatrix (Matrix.of S) = (t : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, hS]
+    simp only [Matrix.map_apply, Matrix.of_apply, hS]
     rfl
   have hM' : f.mapMatrix (Matrix.of S') = ((t⁻¹ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, hS']
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, hS']
     rfl
   have hinj : Function.Injective (f.mapMatrix : Matrix (Fin 2) (Fin 2) A →+* Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
     Matrix.map_injective (includeRight_injective K L A)
@@ -1667,7 +1672,7 @@ private theorem exists_shape_of_mul_companion_eq (t d : F) (x : Matrix (Fin 2) (
   refine ⟨x 0 0, x 1 0, ?_⟩
   have h00 := congrFun (congrFun hx 0) 0
   have h10 := congrFun (congrFun hx 1) 0
-  simp [companion, Matrix.mul_apply, Fin.sum_univ_two] at h00 h10
+  simp [companion, Matrix.mul_apply] at h00 h10
   ext i j
   fin_cases i <;> fin_cases j
   · simp
@@ -1681,7 +1686,7 @@ private theorem shape_mul_comm (t d α β α' β' : F) :
     !![α, -(d * β); β, α + t * β] * !![α', -(d * β'); β', α' + t * β'] =
       !![α', -(d * β'); β', α' + t * β'] * !![α, -(d * β); β, α + t * β] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem mul_comm_of_mul_companion_eq (t d : F) (x y : Matrix (Fin 2) (Fin 2) F)
     (hx : x * companion t d = companion t d * x) (hy : y * companion t d = companion t d * y) :

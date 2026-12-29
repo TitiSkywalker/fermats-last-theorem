@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicAlgCl_exists_forall_exists_polynomial_aeval_eq_of_norm_le_one
-import Theorems.Thm_PadicAlgCl_norm_apply_sub_le_norm_apply_sub_of_mem_cyclotomicTower
-import Theorems.Thm_PadicAlgCl_norm_apply_sub_self_eq_of_isPrimitiveRoot_of_mem_fixingSubgroup
-import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicAlgCl_exists_forall_exists_polynomial_aeval_eq_of_norm_le_one
+public import Theorems.Thm_PadicAlgCl_norm_apply_sub_le_norm_apply_sub_of_mem_cyclotomicTower
+public import Theorems.Thm_PadicAlgCl_norm_apply_sub_self_eq_of_isPrimitiveRoot_of_mem_fixingSubgroup
+public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_forall_rpow_neg_lt_norm_algEquiv_sub_of_mem_sup_cyclotomicTower
 
 set_option autoImplicit false
@@ -898,7 +903,7 @@ theorem le_Pi {y : Ω} (hy : MGen p M y) {x : LL p M n} (hx : IsGen p (LL p M n)
   have hAcard : A.card ≤ (dd p y - 1) * (fs p N).card := by
     change (Finset.univ \ fs p N).card ≤ _
     rw [Finset.card_univ_diff, Nat.sub_one_mul]
-    exact Nat.sub_le_sub_right (by simpa using card_univ_le p hy (n := n)) _
+    exact Nat.sub_le_sub_right (card_univ_le p hy (n := n)) _
   have hpartA : gam p y ^ (dd p y - 1) ≤ ∏ g ∈ A, D p x g := by
     have key : (gam p y ^ (dd p y - 1)) ^ (fs p N).card ≤ (∏ g ∈ A, D p x g) ^ (fs p N).card := by
       calc (gam p y ^ (dd p y - 1)) ^ (fs p N).card = gam p y ^ ((dd p y - 1) * (fs p N).card) := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_isClopen_preimage_sigmaInj_and_existsUnique_lift_of_hom_sigma
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem range_subset (i : σ) :
   have hx : (x.1 : T) ∈ (u ⁻¹ᵁ (Sigma.ι H i).opensRange : Set T) := x.2
   have hx' : u.base x.1 ∈ Set.range (Sigma.ι H i).base := by
     rw [← Scheme.Hom.coe_opensRange]; exact hx
-  simpa using hx'
+  exact hx'
 
 private theorem _root_.CoprodPtsA.lift (i : σ) : ∃! v : ((u ⁻¹ᵁ (Sigma.ι H i).opensRange : T.Opens) : Scheme.{u}) ⟶ H i,
       v ≫ Sigma.ι H i = (u ⁻¹ᵁ (Sigma.ι H i).opensRange).ι ≫ u := by
@@ -63,7 +69,7 @@ theorem finite [CompactSpace T] :
     (by
       intro x _
       have hx : x ∈ ((⨆ i, u ⁻¹ᵁ (Sigma.ι H i).opensRange : T.Opens) : Set T) := by rw [cover]; trivial
-      simpa [Opens.coe_iSup] using hx)
+      simpa using hx)
   refine t.finite_toSet.subset ?_
   rintro j ⟨x, hx⟩
   obtain ⟨i, hi, hxi⟩ : ∃ i ∈ t, x ∈ ((u ⁻¹ᵁ (Sigma.ι H i).opensRange : T.Opens) : Set T) := by

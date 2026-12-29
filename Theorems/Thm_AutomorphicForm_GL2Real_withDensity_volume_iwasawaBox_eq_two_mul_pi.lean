@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_GL2Real_withDensity_volume_iwasawaBox_eq_two_mul_pi
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_GL2Real_withDensity_volume_iwasawaBox_eq_two_mul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

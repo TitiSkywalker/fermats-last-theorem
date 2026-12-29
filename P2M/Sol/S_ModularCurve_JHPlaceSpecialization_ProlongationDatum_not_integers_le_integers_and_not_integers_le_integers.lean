@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
+module
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
 
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
-import P2M.Util
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_exists_residue_alpha_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_not_integers_le_integers_and_not_integers_le_integers
 
 set_option autoImplicit false
@@ -26,7 +30,7 @@ theorem isUnit_mk_iff {K : Type*} [Field K] (S : ValuationSubring K) {y : K} (hy
     obtain ⟨b, hb⟩ := h.exists_right_inv
     have hb' : y * (b : K) = 1 := by
       have := congrArg (fun t : S => (t : K)) hb
-      simpa using this
+      exact this
     have : (b : K) = y⁻¹ := eq_inv_of_mul_eq_one_right hb'
     rw [← this]; exact b.2
   · intro h

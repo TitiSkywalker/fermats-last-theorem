@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_detPow_blockQuadratic_colHarmonicTwo_of_mulConvGaussian_sheet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_detPow_blockQuadratic_colHarmonicTwo_of_mulConvGaussian_sheet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integral_postGaussian_torusTriple_detPow_blockQuadratic_colHarmonicTwo_eq_mul_prod_GammaR_of_weightZeroProfile
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem quasiChar_neg (u : ℂ) (a : ZMod 2) (x : ℝ) (hx : x ≠ 0) :
   rcases ha with h | h
   · subst h; simp
   · subst h
-    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg, SignType.coe_neg]
+    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg]
     push_cast
     ring
 
@@ -109,10 +114,10 @@ theorem pointwise00 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   subst ha1 hb hd
 
   obtain rfl : c = 1 := by rw [hc]; decide
-  simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hδpar
+  simp only [Nat.cast_zero, Nat.cast_one] at hδpar
   obtain rfl := (by decide : ∀ x : ZMod 2, (0 : ZMod 2) = x + 0 → x = 0) a₀ hδpar
   subst hP₂
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
+  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one, Nat.cast_zero] at hDpar hWt hWm ⊢
   have eτ : 0 < t * y₁ / y₂ := by positivity
   rw [show (-1 : ℝ) * t * y₁ / y₂ = -(t * y₁ / y₂) by ring,
     show (-1 : ℝ) * -t * y₁ / y₂ = t * y₁ / y₂ by ring,
@@ -121,7 +126,7 @@ theorem pointwise00 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   rw [hDpar _ eτ, hρ _ eτ, hWm]
   rw [show (-y₁) * y₂ = -(y₁ * y₂) by ring, inv_neg,
     quasiChar_neg _ _ _ (by positivity), quasiChar_of_pos _ _ (by positivity : (0:ℝ) < (y₁ * y₂)⁻¹)]
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one]
+  simp only [ZMod.val_zero, pow_zero, pow_one]
   have hcc : ArchR.centralChar (RealArchParam.principal μ₁ 1 μ₂ 1) y₂ = ((y₂ : ℝ) : ℂ) ^ (μ₁ + μ₂) := by
     unfold ArchR.centralChar; rw [quasiChar_of_pos _ _ hy₂]; rfl
   have hce : (RealArchParam.principal μ₁ 1 μ₂ 1).centralExponent = μ₁ + μ₂ := rfl
@@ -290,10 +295,10 @@ theorem pointwise01 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   subst ha1 hb hd
 
   obtain rfl : c = 1 := by rw [hc]; decide
-  simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hδpar
+  simp only [Nat.cast_one, Nat.cast_ofNat] at hδpar
   obtain rfl := (by decide : ∀ x : ZMod 2, (1 : ZMod 2) = x + 0 → x = 1) a₀ hδpar
   subst hP₂
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
+  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
   have eτ : 0 < t * y₁ / y₂ := by positivity
   rw [show (-1 : ℝ) * t * y₁ / y₂ = -(t * y₁ / y₂) by ring,
     show (-1 : ℝ) * -t * y₁ / y₂ = t * y₁ / y₂ by ring,
@@ -302,7 +307,7 @@ theorem pointwise01 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   rw [hDpar _ eτ, hρ _ eτ, hWm]
   rw [show (-y₁) * y₂ = -(y₁ * y₂) by ring, inv_neg,
     quasiChar_neg _ _ _ (by positivity), quasiChar_of_pos _ _ (by positivity : (0:ℝ) < (y₁ * y₂)⁻¹)]
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one]
+  simp only [ZMod.val_zero, ZMod.val_one, pow_one]
   rw [Complex.ofReal_neg ((y₁ * y₂)⁻¹)]
   have hcc : ArchR.centralChar (RealArchParam.principal μ₁ 1 μ₂ 1) y₂ = ((y₂ : ℝ) : ℂ) ^ (μ₁ + μ₂) := by
     unfold ArchR.centralChar; rw [quasiChar_of_pos _ _ hy₂]; rfl
@@ -472,10 +477,10 @@ theorem pointwise10 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   subst ha1 hb hd
 
   obtain rfl : c = 0 := by rw [hc]; decide
-  simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hδpar
+  simp only [Nat.cast_zero, Nat.cast_ofNat] at hδpar
   obtain rfl := (by decide : ∀ x : ZMod 2, (0 : ZMod 2) = x + 1 → x = 1) a₀ hδpar
   subst hP₂
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
+  simp only [ZMod.val_zero, ZMod.val_one, pow_one, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
   have eτ : 0 < t * y₁ / y₂ := by positivity
   rw [show (-1 : ℝ) * t * y₁ / y₂ = -(t * y₁ / y₂) by ring,
     show (-1 : ℝ) * -t * y₁ / y₂ = t * y₁ / y₂ by ring,
@@ -484,7 +489,7 @@ theorem pointwise10 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   rw [hDpar _ eτ, hρ _ eτ, hWm]
   rw [show (-y₁) * y₂ = -(y₁ * y₂) by ring, inv_neg,
     quasiChar_neg _ _ _ (by positivity), quasiChar_of_pos _ _ (by positivity : (0:ℝ) < (y₁ * y₂)⁻¹)]
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one]
+  simp only [ZMod.val_zero, ZMod.val_one, pow_zero]
   have hcc : ArchR.centralChar (RealArchParam.principal μ₁ 0 μ₂ 0) y₂ = ((y₂ : ℝ) : ℂ) ^ (μ₁ + μ₂) := by
     unfold ArchR.centralChar; rw [quasiChar_of_pos _ _ hy₂]; rfl
   have hce : (RealArchParam.principal μ₁ 0 μ₂ 0).centralExponent = μ₁ + μ₂ := rfl
@@ -653,10 +658,10 @@ theorem pointwise11 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   subst ha1 hb hd
 
   obtain rfl : c = 0 := by rw [hc]; decide
-  simp only [Nat.cast_zero, Nat.cast_one, Nat.cast_ofNat] at hδpar
+  simp only [Nat.cast_one, Nat.cast_ofNat] at hδpar
   obtain rfl := (by decide : ∀ x : ZMod 2, (1 : ZMod 2) = x + 1 → x = 0) a₀ hδpar
   subst hP₂
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
+  simp only [ZMod.val_one, pow_zero, pow_one, Nat.cast_zero, Nat.cast_one] at hDpar hWt hWm ⊢
   have eτ : 0 < t * y₁ / y₂ := by positivity
   rw [show (-1 : ℝ) * t * y₁ / y₂ = -(t * y₁ / y₂) by ring,
     show (-1 : ℝ) * -t * y₁ / y₂ = t * y₁ / y₂ by ring,
@@ -665,7 +670,7 @@ theorem pointwise11 (ν₁ ν₂ : ℂ) (b c : ZMod 2) (hc : c = b + 1)
   rw [hDpar _ eτ, hρ _ eτ, hWm]
   rw [show (-y₁) * y₂ = -(y₁ * y₂) by ring, inv_neg,
     quasiChar_neg _ _ _ (by positivity), quasiChar_of_pos _ _ (by positivity : (0:ℝ) < (y₁ * y₂)⁻¹)]
-  simp only [ZMod.val_zero, ZMod.val_one, pow_zero, pow_one]
+  simp only [ZMod.val_zero, pow_zero, pow_one]
   rw [Complex.ofReal_neg ((y₁ * y₂)⁻¹)]
   have hcc : ArchR.centralChar (RealArchParam.principal μ₁ 0 μ₂ 0) y₂ = ((y₂ : ℝ) : ℂ) ^ (μ₁ + μ₂) := by
     unfold ArchR.centralChar; rw [quasiChar_of_pos _ _ hy₂]; rfl
@@ -1013,7 +1018,7 @@ theorem solution
     (by simp only [Complex.add_re, Complex.one_re, Complex.div_ofNat_re]; linarith)
   have hwre : 0 < (cP + P₂.centralExponent + 2 * s + 2 + 1).re := by
     rw [hce]
-    simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, zero_mul, sub_zero]
+    simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re, sub_zero]
     linarith
   have hΓne : Complex.Gammaℝ (cP + P₂.centralExponent + 2 * s + 2 + 1) ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos hwre
 

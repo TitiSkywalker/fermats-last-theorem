@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_iso_tensorUnit_of_pullback_three_slices_monoidalV2
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_iso_tensorUnit_of_pullback_three_slices_monoidalV2
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_isIntegral_of_field
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_nonempty_pullback_addMorProd_iso_tensor_of_birigidified
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup
 attribute [-instance] CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
@@ -68,7 +71,7 @@ theorem slice₁_raw :
     (lift (toUnit (AO f ⊗ AO f) ≫ pt f x₀) (𝟙 (AO f ⊗ AO f)) : AO f ⊗ AO f ⟶ AO f ⊗ AO f ⊗ AO f).left ≫ (frameIso f).inv =
       pullback.lift (𝟙 (pullback f f)) ((pullback.fst f f ≫ f) ≫ x₀.1)
         (by rw [Category.id_comp, Category.assoc, x₀.2, Category.comp_id]) := by
-  apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  apply pullback.hom_ext <;> simp [frameIso, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
 
 theorem slice₂_raw :
     (lift (fst (AO f) (AO f)) (lift (toUnit (AO f ⊗ AO f) ≫ pt f x₀) (snd (AO f) (AO f))) :
@@ -77,8 +80,8 @@ theorem slice₂_raw :
           (by rw [Category.assoc, x₀.2, Category.comp_id, pullback.condition]))
         (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, Category.assoc, x₀.2, Category.comp_id]) := by
   apply pullback.hom_ext
-  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
-  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
+  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
 
 theorem slice₃_raw :
     (lift (fst (AO f) (AO f)) (lift (snd (AO f) (AO f)) (toUnit (AO f ⊗ AO f) ≫ pt f x₀)) :
@@ -87,8 +90,8 @@ theorem slice₃_raw :
           (by rw [Category.assoc, x₀.2, Category.comp_id, pullback.condition]))
         (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, pullback.condition]) := by
   apply pullback.hom_ext
-  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
-  · simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  · apply pullback.hom_ext <;> simp [frameIso, pt, pullback.lift_fst, pullback.lift_snd, pullback.lift_snd_assoc]
+  · simp [frameIso, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
 
 variable {f}
 
@@ -275,11 +278,11 @@ theorem solution
       (pullback.fst f f) (by rw [← Category.assoc, pullback.lift_fst, pullback.condition])
 
   have c1m : s₁ ≫ m13 = addMor f L ≫ z := by
-    apply pullback.hom_ext <;> simp [s₁, z, hm13, pullback.lift_fst, pullback.lift_snd, addMor_over, pullback.lift_fst_assoc, pullback.lift_snd_assoc] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
+    apply pullback.hom_ext <;> simp [s₁, z, hm13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
   have c1p : s₁ ≫ p13 = pullback.fst f f ≫ z := by
-    apply pullback.hom_ext <;> simp [s₁, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [s₁, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have c1q : s₁ ≫ p23 = pullback.snd f f ≫ z := by
-    apply pullback.hom_ext <;> simp [s₁, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.condition]
+    apply pullback.hom_ext <;> simp [s₁, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.condition]
   have c2m : s₂ ≫ m13 = (pullbackSymmetry f f).hom := by
     apply pullback.hom_ext
     · rw [pullbackSymmetry_hom_comp_fst, Category.assoc, hm13, pullback.lift_fst, ← Category.assoc]
@@ -287,7 +290,7 @@ theorem solution
       exact E2
     · rw [pullbackSymmetry_hom_comp_snd, Category.assoc, hm13, pullback.lift_snd]; simp [s₂, pullback.lift_snd]
   have c2p : s₂ ≫ p13 = pullback.fst f f ≫ z ≫ (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₂, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
+    apply pullback.hom_ext <;> simp [s₂, z, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
   have c2q : s₂ ≫ p23 = (pullbackSymmetry f f).hom := by
     apply pullback.hom_ext <;> simp [s₂, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
   have c3m : s₃ ≫ m13 = (pullbackSymmetry f f).hom := by
@@ -297,9 +300,9 @@ theorem solution
       exact E3
     · rw [pullbackSymmetry_hom_comp_snd, Category.assoc, hm13, pullback.lift_snd]; simp [s₃, pullback.lift_snd]
   have c3p : s₃ ≫ p13 = (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₃, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+    apply pullback.hom_ext <;> simp [s₃, hp13, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc]
   have c3q : s₃ ≫ p23 = pullback.fst f f ≫ z ≫ (pullbackSymmetry f f).hom := by
-    apply pullback.hom_ext <;> simp [s₃, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.lift_snd_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
+    apply pullback.hom_ext <;> simp [s₃, z, hp23, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc, pullback.condition] <;> first | rfl | (rw [← Category.assoc, ← Category.assoc, addMor_over]) | (rw [← Category.assoc, ← Category.assoc, ← pullback.condition]) | skip
 
   set X := (Scheme.Modules.pullback m13).obj 𝓟 with hX
   set Y := (Scheme.Modules.pullback p13).obj 𝓟 with hY

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Theorems.Thm_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
-import Theorems.Thm_MvFormalGroup_exists_eq_subst_of_subst_toPowerSeries_sub_mem_span_of_X_pow_mem_span_of_isLocalRing
-import Theorems.Thm_MvPowerSeries_subst_injective_of_finite_projective_quotient_of_X_pow_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Theorems.Thm_MvPowerSeries_exists_eq_sum_subst_mul_of_span_quotient_eq_top
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_tensorProduct_quotient_span_map_of_X_pow_mem
+public import Theorems.Thm_MvFormalGroup_exists_eq_subst_of_subst_toPowerSeries_sub_mem_span_of_X_pow_mem_span_of_isLocalRing
+public import Theorems.Thm_MvPowerSeries_subst_injective_of_finite_projective_quotient_of_X_pow_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_eq_subst_of_subst_toPowerSeries_sub_mem_span_of_X_pow_mem_span
 attribute [-instance] MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid CerednikDrinfeld.FormalODModule.isComm instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast CerednikDrinfeld.SpecialFormal.Rigidified.mk.injEq CerednikDrinfeld.FormalODModule.actRingHom_apply CerednikDrinfeld.SpecialFormalODModule.mk.sizeOf_spec CerednikDrinfeld.FormalODModule.Hom.mk.injEq CerednikDrinfeld.FormalODModule.map_id CerednikDrinfeld.SpecialFormal.Series.map_id CerednikDrinfeld.SpecialFormal.Rigidified.mk.sizeOf_spec CerednikDrinfeld.SpecialFormal.ModuliPackage.twist_obj CerednikDrinfeld.SpecialFormalODModule.mk.injEq CerednikDrinfeld.FormalODModule.map_varpi CerednikDrinfeld.FormalODModule.map_act CerednikDrinfeld.SpecialFormal.ModuliPackage.mk.injEq CerednikDrinfeld.FormalODModule.mk.injEq CerednikDrinfeld.FormalODModule.Hom.mk.sizeOf_spec CerednikDrinfeld.SpecialFormal.ModuliPackage.mk.sizeOf_spec CerednikDrinfeld.FormalODModule.map_F CerednikDrinfeld.SpecialFormal.Rigidified.map_n
@@ -100,7 +104,7 @@ theorem pow_span_X_le_of_X_pow_mem {N : ℕ}
   obtain ⟨L, hL⟩ := h𝔫
   refine ⟨L + 1, Nat.succ_pos _, ?_⟩
   have hmap : (Ideal.span (Set.range (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) B))).map mk = 𝔫 := by
-    rw [Ideal.map_span]; congr 1; ext y; simp [Set.mem_range]
+    rw [Ideal.map_span]; congr 1; ext y; simp
   have h : (Ideal.span (Set.range (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) B)) ^ (L + 1)).map mk = ⊥ := by
     rw [Ideal.map_pow, hmap, pow_succ, hL, zero_mul, Ideal.zero_eq_bot]
   rwa [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker] at h
@@ -191,7 +195,7 @@ theorem exists_forall_mem_pow_of_subst_mem_pow [IsNoetherianRing B]
   · rw [Nat.sub_eq_zero_of_le hjc.le, pow_zero, Ideal.one_eq_top]; exact Submodule.mem_top
   push Not at hjc
 
-  have h1 : H • toV ρ hρ0 1 = toV ρ hρ0 (MvPowerSeries.subst ρ H) := by rw [smul_def ρ hρ0]; simp [toV]
+  have h1 : H • toV ρ hρ0 1 = toV ρ hρ0 (MvPowerSeries.subst ρ H) := by rw [smul_def ρ hρ0]; simp
   have hmemN : H • toV ρ hρ0 1 ∈ Nsub := Submodule.smul_mem _ _ (Submodule.subset_span rfl)
   have hmemI : H • toV ρ hρ0 1 ∈ I ^ j • (⊤ : Submodule (MvPowerSeries (Fin n) B) (ViaRho ρ hρ0)) := by
     rw [h1]
@@ -208,7 +212,7 @@ theorem exists_forall_mem_pow_of_subst_mem_pow [IsNoetherianRing B]
   obtain ⟨c', hc', hc'eq⟩ := hmem2
   have : MvPowerSeries.subst ρ c' = MvPowerSeries.subst ρ H := by
     apply (toV ρ hρ0).injective
-    rw [← h1, ← hc'eq, smul_def ρ hρ0]; simp [toV]
+    rw [← h1, ← hc'eq, smul_def ρ hρ0]; simp
   rw [← hinj _ _ this]
   exact hc'
 
@@ -224,7 +228,7 @@ variable {B : Type} [CommRing B] {n : ℕ}
 noncomputable abbrev bnd (n M : ℕ) : Fin n →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => M
 
 theorem le_bnd_iff (M : ℕ) (m : Fin n →₀ ℕ) : m ≤ bnd n M ↔ ∀ i, m i ≤ M := by
-  simp [bnd, Finsupp.le_def]
+  simp [Finsupp.le_def]
 
 theorem le_bnd_of_degree_lt {M : ℕ} {e : Fin n →₀ ℕ} (he : e.degree < M) : e ≤ bnd n M := by
   classical
@@ -561,7 +565,7 @@ theorem solution
     have : MvPowerSeries.subst ρ (Hs (j + 1)) - MvPowerSeries.subst ρ (Hs j) =
         (G - MvPowerSeries.subst ρ (Hs j)) - (G - MvPowerSeries.subst ρ (Hs (j + 1))) := by ring
     rw [this]
-    exact Ideal.sub_mem _ (hHs j) (Ideal.pow_le_pow_right (by nlinarith) (hHs (j + 1)))
+    exact Ideal.sub_mem _ (hHs j) (Ideal.pow_le_pow_right (by linarith) (hHs (j + 1)))
 
   let f : ℕ → MvPowerSeries (Fin n) B := fun k => Hs (k + c)
   have hf : ∀ k, f (k + 1) - f k ∈ I ^ k := fun k => by

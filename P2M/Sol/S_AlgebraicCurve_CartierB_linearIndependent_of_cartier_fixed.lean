@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Mathlib.FieldTheory.Perfect
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CartierB_linearIndependent_of_cartier_fixed
 
 set_option autoImplicit false
@@ -34,9 +40,9 @@ private theorem exists_natCast_eq_of_pow_char_eq {K : Type*} [Field K] (p : ℕ)
       y ∈ (Polynomial.X ^ p - Polynomial.X : Polynomial K).roots := by
     intro y hy
     rw [Polynomial.mem_roots']
-    exact ⟨hq0, by simp [Polynomial.IsRoot, hy]⟩
+    exact ⟨hq0, by simp [hy]⟩
   have hxS : x ∉ (Finset.range p).image (Nat.cast : ℕ → K) := by
-    simp only [Finset.mem_image, Finset.mem_range]
+    simp only [Finset.mem_image]
     rintro ⟨m, -, hm⟩
     exact hcon m hm
   have himg : ((Finset.range p).image (Nat.cast : ℕ → K)).card = p := by

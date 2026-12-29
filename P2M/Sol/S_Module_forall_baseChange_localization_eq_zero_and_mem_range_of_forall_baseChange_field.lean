@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_forall_eq_zero_and_mem_range_of_forall_baseChange_residueField_of_finite_free
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_forall_eq_zero_and_mem_range_of_forall_baseChange_residueField_of_finite_free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_forall_baseChange_localization_eq_zero_and_mem_range_of_forall_baseChange_field
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem solution
       induction y using TensorProduct.induction_on with
       | zero => rw [TensorProduct.tmul_zero, LinearMap.map_zero, AddEquiv.map_zero, AddEquiv.map_zero, LinearMap.map_zero]
       | tmul r k =>
-        simp [e, LinearMap.baseChange_tmul, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+        simp [e, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
       | add a b ha hb =>
         rw [TensorProduct.tmul_add, LinearMap.map_add, AddEquiv.map_add, ha, hb, AddEquiv.map_add,
           LinearMap.map_add]

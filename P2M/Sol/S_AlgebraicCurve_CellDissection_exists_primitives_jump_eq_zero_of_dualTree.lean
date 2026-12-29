@@ -1,17 +1,17 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_Complex_integral_radial_loop_eq_two_pi_I_mul_sum_residue
-import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
-import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_isOpen_starConvex_subset
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_Complex_integral_radial_loop_eq_two_pi_I_mul_sum_residue
+public import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
+public import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_isOpen_starConvex_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_exists_primitives_jump_eq_zero_of_dualTree
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
@@ -800,7 +800,7 @@ theorem edge_pair (C C' : AlgebraicCurve.Cell F) (k : Fin C.R.N) (k' : Fin C'.R.
   rw [uIoc_of_le hab.le] at hsI
   have hs : s ∈ Ioo a b := ⟨hsI.1, lt_of_le_of_ne hsI.2 hsb⟩
   have hDs : Ψ (C.R.loop s) - Ψ' (ζ' (C.bdry s)) = D s₀ := hDconst s hs s₀ hs₀I
-  simp only [hG, Pi.mul_apply]
+  simp only [Pi.mul_apply]
   rw [← hDs]
   ring
 
@@ -1205,7 +1205,7 @@ omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]
 theorem primData_add_const {𝒟 : AlgebraicCurve.CellDissection F} {η : κ → Ω[F⁄ℂ]} {V : 𝒟.ιC → Set ℂ}
     {Ψ : κ → 𝒟.ιC → ℂ → ℂ} (hP : PrimData 𝒟 η V Ψ) (c : 𝒟.ιC → κ → ℂ) :
     PrimData 𝒟 η V (fun i C w => Ψ i C w + c C i) :=
-  ⟨hP.hVo, hP.hKV, hP.hVt, fun i C w hw => by simpa using (hP.hΨ i C w hw).add_const (c C i),
+  ⟨hP.hVo, hP.hKV, hP.hVt, fun i C w hw => (hP.hΨ i C w hw).add_const (c C i),
     hP.hη⟩
 
 omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]

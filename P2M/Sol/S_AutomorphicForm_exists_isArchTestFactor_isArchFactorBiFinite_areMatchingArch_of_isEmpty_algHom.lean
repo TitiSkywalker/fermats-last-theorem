@@ -1,21 +1,17 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_forall_exists_isTwistedOrbitalIntegralOn_of_isEmpty_algHom
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.RingTheory.TensorProduct.Pi
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.Analysis.Normed.Group.Bounded
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_forall_exists_isTwistedOrbitalIntegralOn_of_isEmpty_algHom
+public import Mathlib.RingTheory.TensorProduct.Pi
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_areMatchingArch_of_isEmpty_algHom
 
 set_option autoImplicit false
@@ -214,7 +210,7 @@ private theorem coe_archIdentGL (g : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) 
     ((archIdentGL K L g : GL (Fin 2) (InfiniteAdeleRing L)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L))
       = (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K)).map (archIdent K L) := by
   ext i j
-  simp [archIdentGL, Matrix.GeneralLinearGroup.map_apply]
+  simp [archIdentGL]
 
 private noncomputable def archIdentGLInv :
     GL (Fin 2) (InfiniteAdeleRing L) →* GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K) :=
@@ -225,7 +221,7 @@ private theorem coe_archIdentGLInv (h : GL (Fin 2) (InfiniteAdeleRing L)) :
         Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K))
       = (h : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)).map (archIdentEquiv K L).symm := by
   ext i j
-  simp [archIdentGLInv, Matrix.GeneralLinearGroup.map_apply]
+  simp [archIdentGLInv]
 
 private theorem archIdentGLInv_archIdentGL (g : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) :
     archIdentGLInv K L (archIdentGL K L g) = g := by

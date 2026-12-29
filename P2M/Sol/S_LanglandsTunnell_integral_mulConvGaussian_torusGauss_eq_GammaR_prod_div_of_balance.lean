@@ -1,7 +1,11 @@
-import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
-import Theorems.Thm_Complex_integral_Ioi_integral_Ioi_cpow_mul_one_add_cpow_neg_mul_one_add_add_cpow_neg_of_balance
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_Complex_integrableOn_and_integral_Ioi_cpow_mul_one_add_cpow_neg_eq_Gamma_mul_Gamma_div
+public import Theorems.Thm_Complex_integral_Ioi_integral_Ioi_cpow_mul_one_add_cpow_neg_mul_one_add_add_cpow_neg_of_balance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
 
 set_option autoImplicit false
@@ -197,7 +201,7 @@ def SR (K c : ℝ) (u s : ℝ) : ℝ :=
 theorem norm_SC (K c : ℂ) (u : ℝ) {s : ℝ} (hs : 0 < s) : ‖SC K c u s‖ = SR K.re c.re u s := by
   simp only [SC, SR, norm_mul, norm_ofReal_cpow hs, norm_E, sub_re, one_re]
   rw [norm_ofReal_cpow (by positivity)]
-  simp [neg_div, neg_re, div_ofNat_re]
+  simp [neg_re, div_ofNat_re]
 
 theorem measurable_SR (K c : ℝ) (u : ℝ) : Measurable (SR K c u) := by
   unfold SR
@@ -283,7 +287,7 @@ theorem norm_Cco_mul_gauss (e₁ e₂ d : ℂ) {u s : ℝ} (hu : 0 < u) (hs : 0 
   set k : ℝ := e₁.re - e₂.re - 1 with hk
   have hus : 0 < u * s := mul_pos hu hs
   have hK : (e₁ + d + 1).re = k + c + 1 := by
-    rw [hc', hk]; simp only [add_re, one_re]; ring
+    rw [hc', hk]; simp only [add_re]; ring
   have hM : (Real.pi * Mco u s) ^ r = Real.pi ^ r * ((1 + s ^ 2) ^ r * (u ^ c * s ^ c)) := by
     rw [Real.mul_rpow pi_pos.le (Mco_pos hu hs).le, Mco_eq hu hs, Real.div_rpow (by positivity) (by positivity),
       show u ^ 2 * s ^ 2 = (u * s) ^ 2 by ring, show ((u * s) ^ 2 : ℝ) = (u * s) ^ (2:ℝ) by rw [Real.rpow_two],
@@ -649,7 +653,7 @@ theorem norm_χ (K₁ c₁ K₂ c₂ D : ℂ) {w : ℝ × ℝ} (h1 : 0 < w.1) (h
     ‖χ K₁ c₁ K₂ c₂ D w‖ = χR K₁.re c₁.re K₂.re c₂.re D.re w := by
   simp only [χ, χR, norm_mul, norm_ofReal_cpow h1, norm_ofReal_cpow h2, sub_re, one_re]
   rw [norm_ofReal_cpow (by positivity), norm_ofReal_cpow (by positivity), norm_ofReal_cpow (by positivity)]
-  simp only [neg_div, neg_re, div_ofNat_re]
+  simp only [neg_re, div_ofNat_re]
 
 theorem integrableOn_rpow_mul_one_add_sq_rpow {K e : ℝ} (hK : 0 < K) (hKe : K < e) :
     Integrable (fun s : ℝ => s ^ (K - 1) * (1 + s ^ 2) ^ (-e / 2)) μ0 := by
@@ -669,7 +673,7 @@ theorem integrableOn_rpow_mul_one_add_sq_rpow {K e : ℝ} (hK : 0 < K) (hKe : K 
   have h3 : IntegrableOn (fun s : ℝ => (2:ℝ) * (s ^ (K - 1) * (1 + s ^ 2) ^ (-e / 2))) (Ioi 0) := by
     refine h2.congr_fun (fun s hs => ?_) measurableSet_Ioi
     have hs' : (0:ℝ) < s := hs
-    simp only [smul_eq_mul]
+    simp only
     rw [show (2:ℝ) - 1 = 1 by norm_num, Real.rpow_one, ← Real.rpow_mul hs'.le, Real.rpow_two,
       abs_of_pos two_pos]
     have : s * s ^ (2 * (K / 2 - 1)) = s ^ (K - 1) := by
@@ -742,7 +746,7 @@ theorem integral_norm_ψ (K₁ c₁ K₂ c₂ D : ℂ) (hD : 0 < D.re) {w : ℝ 
   rw [e, integral_const_mul, integral_norm_gaussC D hD hM]
   simp only [norm_mul, norm_ofReal_cpow h1, norm_ofReal_cpow h2, sub_re, one_re, χR]
   rw [norm_ofReal_cpow (by positivity), norm_ofReal_cpow (by positivity), Real.mul_rpow pi_pos.le hM.le]
-  simp only [neg_div, neg_re, div_ofNat_re]
+  simp only [neg_re, div_ofNat_re]
   ring
 
 theorem integrable_ψ {K₁ c₁ K₂ c₂ D : ℂ} {θ : ℝ} (hK₁ : 0 < K₁.re) (hK₂ : 0 < K₂.re) (hD : 0 < D.re)
@@ -907,7 +911,7 @@ theorem assemble (p₁ p₂ q₁ q₂ α β γ : ℂ)
   obtain ⟨θ, hθ0, hθ1, hθa, hθb⟩ := theta_exists (Z := D.re) (X := α.re + 1 + p₂.re + q₁.re)
     (Y := α.re + 1 + p₁.re + q₂.re) hD0 (by linarith) (by linarith) (by rw [hDR]; linarith)
   have hc1 : A1.re < a.re + θ * D.re := by rw [hA1R, haR]; rw [hDR] at hθa ⊢; linarith
-  have hc2 : B1.re < b.re + (1 - θ) * D.re := by rw [hB1R, hbR]; rw [hDR] at hθb ⊢; nlinarith
+  have hc2 : B1.re < b.re + (1 - θ) * D.re := by rw [hB1R, hbR]; rw [hDR] at hθb ⊢; linarith
 
   have hm := integrable_marginal (K₁ := A1) (c₁ := a) (K₂ := B1) (c₂ := b) (D := D) hA0 hB0 hD0 hθ0 hθ1 hc1 hc2
   have hm' : Integrable (fun u : ℝ => u ^ (A1.re + (B1.re + (β + γ + 1).re)) * Real.exp (-(Real.pi * u ^ 2)) *
@@ -945,7 +949,7 @@ theorem assemble (p₁ p₂ q₁ q₂ α β γ : ℂ)
     congr 1; rw [hb_def]; linear_combination (-1 : ℂ) * hbal
   have hΓb : Complex.Gamma (b / 2) ≠ 0 := Complex.Gamma_ne_zero_of_re_pos (by rw [div_ofNat_re]; positivity)
   have hqR : 0 < ((β - γ + q₁ + q₂) / 2).re := by
-    rw [div_ofNat_re]; simp only [add_re, sub_re]; nlinarith
+    rw [div_ofNat_re]; simp only [add_re, sub_re]; linarith
   have hΓq : Complex.Gamma ((β - γ + q₁ + q₂) / 2) ≠ 0 := Complex.Gamma_ne_zero_of_re_pos hqR
   have hπq : (Real.pi : ℂ) ^ (-(β - γ + q₁ + q₂) / 2) ≠ 0 := by
     rw [Ne, cpow_eq_zero_iff, not_and_or]; exact Or.inl hπ

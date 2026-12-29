@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_BiCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedOpenFamily_exists_orderedAffineCover_inter_image_eq_inf
 
 set_option autoImplicit false

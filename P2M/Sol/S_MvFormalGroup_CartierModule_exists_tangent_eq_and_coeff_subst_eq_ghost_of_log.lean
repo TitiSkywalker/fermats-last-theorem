@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Theorems.Thm_MvFormalGroup_WittLaw_subst_addFam_eq_add_of_coeff_eq_ghost
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Theorems.Thm_MvFormalGroup_WittLaw_subst_addFam_eq_add_of_coeff_eq_ghost
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_tangent_eq_and_coeff_subst_eq_ghost_of_log
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem constantCoeff_ghostS (c : ℕ → 𝓞) : constantCoeff (ghostS p c) = 0
   rw [← coeff_zero_eq_constantCoeff_apply]
   refine coeff_ghostS_of_ne p c 0 fun k n h => ?_
   have := congrArg (fun e : ℕ →₀ ℕ => e k) h
-  simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_eq_same] at this
+  simp only [Pi.zero_apply, Finsupp.single_eq_same] at this
   exact absurd this.symm (pow_ne_zero _ hp.out.ne_zero)
 
 variable {d : ℕ} (Φ : MvFormalGroup d 𝓞) [Φ.IsComm]

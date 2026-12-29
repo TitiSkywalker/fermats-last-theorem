@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_ValuationSubring_exists_valuation_pow_eq_valuation_zpow_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_valuation_pow_eq_valuation_pow_of_mul_eq_pow_of_lt_one
 
 set_option autoImplicit false

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
 
 set_option autoImplicit false

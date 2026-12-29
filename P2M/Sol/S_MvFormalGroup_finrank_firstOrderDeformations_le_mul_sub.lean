@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_Deformation
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvFormalGroup_exists_deformations_dualNumber_span_of_finrank_quotient_span_nthSeries_eq_pow
-import Theorems.Thm_MvFormalGroup_exists_hom_toPowerSeries_eq_add_sum_smul_of_mul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_Deformation
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvFormalGroup_exists_deformations_dualNumber_span_of_finrank_quotient_span_nthSeries_eq_pow
+public import Theorems.Thm_MvFormalGroup_exists_hom_toPowerSeries_eq_add_sum_smul_of_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_finrank_firstOrderDeformations_le_mul_sub
 attribute [-instance] MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq Deformation.DieudonneDatum.mk.sizeOf_spec Deformation.HondaSystem.mk.injEq Deformation.DieudonneDatum.mk.injEq Deformation.HondaSystem.mk.sizeOf_spec CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul
@@ -90,7 +95,7 @@ theorem epart_add (S S' : MvPowerSeries σ (DualNumber k)) : epart (S + S') = ep
   ext n; simp [coeff_epart]
 
 theorem epart_sub (S S' : MvPowerSeries σ (DualNumber k)) : epart (S - S') = epart S - epart S' := by
-  ext n; simp [coeff_epart]
+  ext n; simp
 
 theorem epart_sum {ι : Type} (s : Finset ι) (S : ι → MvPowerSeries σ (DualNumber k)) :
     epart (∑ j ∈ s, S j) = ∑ j ∈ s, epart (S j) := by
@@ -99,7 +104,7 @@ theorem epart_sum {ι : Type} (s : Finset ι) (S : ι → MvPowerSeries σ (Dual
   exact map_sum (TrivSqZeroExt.sndHom k k) _ _
 
 theorem epart_map_inl (P : MvPowerSeries σ k) : epart (map (TrivSqZeroExt.inlHom k k) P) = 0 := by
-  ext n; simp [coeff_epart, coeff_map]
+  ext n; simp [coeff_map]
 
 theorem epart_smul (c : k) (S : MvPowerSeries σ (DualNumber k)) : epart (c • S) = c • epart S := by
   ext n; simp [coeff_epart]
@@ -107,12 +112,12 @@ theorem epart_smul (c : k) (S : MvPowerSeries σ (DualNumber k)) : epart (c • 
 theorem epart_eps_smul (S : MvPowerSeries σ (DualNumber k)) :
     epart ((DualNumber.eps : DualNumber k) • S) = map (TrivSqZeroExt.fstHom k k k).toRingHom S := by
   ext n
-  simp [coeff_epart, coeff_map, TrivSqZeroExt.snd_mul]
+  simp [coeff_epart, TrivSqZeroExt.snd_mul]
 
 theorem map_fst_eps_smul (S : MvPowerSeries σ (DualNumber k)) :
     map (TrivSqZeroExt.fstHom k k k).toRingHom ((DualNumber.eps : DualNumber k) • S) = 0 := by
   ext n
-  simp [coeff_map, TrivSqZeroExt.fst_mul]
+  simp [TrivSqZeroExt.fst_mul]
 
 theorem map_fst_map_inl (P : MvPowerSeries σ k) :
     map (TrivSqZeroExt.fstHom k k k).toRingHom (map (TrivSqZeroExt.inlHom k k) P) = P := by
@@ -120,13 +125,13 @@ theorem map_fst_map_inl (P : MvPowerSeries σ k) :
 
 theorem map_fst_smul (c : k) (S : MvPowerSeries σ (DualNumber k)) :
     map (TrivSqZeroExt.fstHom k k k).toRingHom (c • S) = c • map (TrivSqZeroExt.fstHom k k k).toRingHom S := by
-  ext n; simp [coeff_map]
+  ext n; simp
 
 theorem eq_map_inl_add_eps_smul (S : MvPowerSeries σ (DualNumber k)) :
     S = map (TrivSqZeroExt.inlHom k k) (map (TrivSqZeroExt.fstHom k k k).toRingHom S) +
       (DualNumber.eps : DualNumber k) • map (TrivSqZeroExt.inlHom k k) (epart S) := by
   ext n
-  all_goals simp [coeff_map, TrivSqZeroExt.fst_mul, TrivSqZeroExt.snd_mul, MvPowerSeries.coeff_smul]
+  all_goals simp [coeff_map, TrivSqZeroExt.fst_mul, TrivSqZeroExt.snd_mul]
 
 theorem constantCoeff_epart (S : MvPowerSeries σ (DualNumber k)) (h : constantCoeff S = 0) : constantCoeff (epart S) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply] at h ⊢
@@ -178,8 +183,7 @@ theorem map_fst_W (Fl : MvFormalGroup d (DualNumber k)) (ηt : Fin d → MvPower
         + ∑ i, subst (fun m => (X (Sum.inr m) : MvPowerSeries (Fin d ⊕ Fin d) k)) (map (TrivSqZeroExt.fstHom k k k).toRingHom (ηt i)) *
             pderivLin (Sum.inr i) ((Fl.map (TrivSqZeroExt.fstHom k k k).toRingHom).toPowerSeries l)
         - subst (Fl.map (TrivSqZeroExt.fstHom k k k).toRingHom).toPowerSeries (map (TrivSqZeroExt.fstHom k k k).toRingHom (ηt l)) := by
-  simp only [map_sub, map_add, map_sum, map_mul, map_pderiv, map_toPowerSeries,
-    map_subst (hasSubst_XL (R := DualNumber k) (d := d)), map_subst (hasSubst_XR (R := DualNumber k) (d := d)),
+  simp only [map_sub, map_add, map_sum, map_mul, map_pderiv, map_subst (hasSubst_XL (R := DualNumber k) (d := d)), map_subst (hasSubst_XR (R := DualNumber k) (d := d)),
     map_subst Fl.hasSubst_toPowerSeries, XL, XR, map_X]
   rfl
 

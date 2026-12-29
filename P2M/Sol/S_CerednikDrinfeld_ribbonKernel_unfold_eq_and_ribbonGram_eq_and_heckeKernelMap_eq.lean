@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_Ribbon
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ribbonKernel_unfold_eq_and_ribbonGram_eq_and_heckeKernelMap_eq
 
 set_option autoImplicit false
@@ -83,4 +89,4 @@ theorem solution
   ·
     rw [ribbonGram_apply, ribbonGram_apply]
   ·
-    simp only [heckeKernelMap, LinearMap.coe_restrict_apply, Matrix.mulVecLin_apply, hT ℓ]
+    simp only [heckeKernelMap, LinearMap.coe_restrict_apply, hT ℓ]

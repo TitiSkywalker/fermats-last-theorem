@@ -1,18 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqModC_qExpansion_div_of_forall_isBoundedUnder
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jqModC_qExpansion_div_of_forall_isBoundedUnder
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
+public import Theorems.Thm_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_sub_algebraMap_le_one_laurentBaseChange_qExpFunctionFieldC_of_ne_zero_of_ne_1728
 attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄
 
@@ -44,7 +47,7 @@ theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 abbrev qL {k : ℤ} (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) : LaurentSeries ℂ :=
   ((qExpansion 1 (f : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ)
@@ -90,7 +93,7 @@ theorem eventually_ne_zero {k : ℤ} (f : ModularForm (Γ : Subgroup (GL (Fin 2)
     (hf : f ≠ 0) (τ : ℍ) : ∀ᶠ w in 𝓝[≠] τ, (f : ℍ → ℂ) w ≠ 0 := by
   by_contra hcon
   have hfr : ∃ᶠ w in 𝓝[≠] τ, (f : ℍ → ℂ) w = 0 := by
-    simpa [Filter.not_eventually] using hcon
+    simpa using hcon
   exact hf ((coe_eq_zero_iff f).mp (eq_zero_of_frequently (ModularFormClass.holo f) hfr))
 
 theorem eventually_ne_zero_ofComplex {k : ℤ} (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
@@ -109,7 +112,7 @@ theorem qL_ne_zero (hT : ModularGroup.T ∈ Γ) {k : ℤ} (f : ModularForm (Γ :
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods hT)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
+  simpa using h
 
 theorem ne_zero_of_qL_ne_zero {k : ℤ} (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
     (hf : qL f ≠ 0) : f ≠ 0 := by
@@ -150,7 +153,7 @@ theorem mul_ne_zero_of_ne_zero {a b : ℤ} (f : ModularForm (Γ : Subgroup (GL (
 theorem one_ne_zero' : (1 : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 0) ≠ 0 := by
   intro h
   have := congrArg (fun F : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 0 => (F : ℍ → ℂ) UpperHalfPlane.I) h
-  simp [ModularForm.one_coe_eq_one] at this
+  simp at this
 
 theorem algebraMap_laurentSeries_eq_C (c : ℂ) :
     algebraMap ℂ (LaurentSeries ℂ) c = HahnSeries.C c := by
@@ -270,7 +273,7 @@ theorem realizeG_eq_div {k : ℤ} (g h : ModularForm (Γ : Subgroup (GL (Fin 2) 
   have hτeq : (g' : ℍ → ℂ) τ * (h : ℍ → ℂ) τ = (g : ℍ → ℂ) τ * (h' : ℍ → ℂ) τ := by
     have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) (k' + k) => (f : ℍ → ℂ) τ)
       hAB
-    simpa [ModularForm.coe_mul, ModularForm.coe_mcast] using this
+    simpa [ModularForm.coe_mcast] using this
   rw [div_eq_div_iff hτ' hτ, hτeq]
 
 include hT in
@@ -585,18 +588,18 @@ theorem jf_apply (τ : ℍ) : jf τ = (E₄ : ℍ → ℂ) τ ^ 3 / ModularForm.
 lemma E₄_smul (γ : SL(2, ℤ)) (τ : ℍ) : E₄ (γ • τ) = denom γ τ ^ (4 : ℤ) * E₄ τ := by
   have h := SlashInvariantForm.slash_action_eqn'' (Γ := 𝒮ℒ) (k := (4 : ℤ)) E₄
     (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb] using h
+  simpa using h
 
 lemma E₆_smul (γ : SL(2, ℤ)) (τ : ℍ) : E₆ (γ • τ) = denom γ τ ^ (6 : ℤ) * E₆ τ := by
   have h := SlashInvariantForm.slash_action_eqn'' (Γ := 𝒮ℒ) (k := (6 : ℤ)) E₆
     (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb] using h
+  simpa using h
 
 lemma Δ_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     ModularForm.discriminant (γ • τ) = denom γ τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
   have h := SlashInvariantForm.slash_action_eqn'' (Γ := 𝒮ℒ) (k := (12 : ℤ)) CuspForm.discriminant
     (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb, CuspForm.coe_discriminant] using h
+  simpa [CuspForm.coe_discriminant] using h
 
 lemma jf_smul (γ : SL(2, ℤ)) (τ : ℍ) : jf (γ • τ) = jf τ := by
   simp only [jf]
@@ -749,7 +752,7 @@ theorem HH_apply_ne_zero (z : ℍ) : (HH : ModularForm (Γ : Subgroup (GL (Fin 2
 theorem HH_ne_zero : (HH : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) ≠ 0 := by
   intro h
   have := congrArg (fun f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 => (f : ℍ → ℂ) I) h
-  exact HH_apply_ne_zero (Γ := Γ) I (by simpa using this)
+  exact HH_apply_ne_zero (Γ := Γ) I (this)
 
 theorem GG_div_HH (z : ℍ) :
     (GG : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) z / (HH : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12) z
@@ -937,7 +940,7 @@ theorem isIntegral_of_forall_mem_pt (x : CF Γ) (hx : ∀ τ : ℍ, x ∈ (pt hT
   rw [hxeq, ← hy] at hint
   have := AlgebraicCurve.isIntegral_adjoin_intermediateField_mk
     (laurentBaseChange ℂ (qExpFunctionFieldC ℚ Γ)) y.2 x.2 hint
-  simpa using this
+  exact this
 
 open AlgebraicCurve in
 open scoped nonZeroDivisors in

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_tsum_one_div_add_int_pow_three
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem natCast_pow_two_eq (n : ℕ) :
   have h2N : (n + 2).choose 2 * 2 = (n + 1) * (n + 2) := by
     have h := Nat.descFactorial_eq_factorial_mul_choose (n + 2) 2
     have hd : (n + 2).descFactorial 2 = (n + 2) * (n + 1) := by
-      simp [Nat.descFactorial_zero]
+      simp
       ring
     have hf : (2 : ℕ).factorial = 2 := rfl
     rw [hd, hf] at h
@@ -54,7 +60,7 @@ theorem hasSum_pow_two_mul_geometric {r : ℂ} (hr : ‖r‖ < 1) :
   · rfl
   · funext n
     rw [natCast_pow_two_eq n]
-    simp only [Nat.add_zero, Nat.choose_zero_right, Nat.cast_one]
+    simp only [Nat.choose_zero_right, Nat.cast_one]
     ring
   · rw [← geom_value_identity hr1]
 
@@ -127,7 +133,7 @@ theorem differentiableAt_F {w₀ : ℂ} (hw₀ : w₀ ∈ integerComplement) : D
       have hle : ‖w₀ + n‖ ^ 3 ≤ 8 * ‖w + n‖ ^ 3 := by
         have := hlow n w hw
         have h0 : 0 ≤ ‖w₀ + (n : ℂ)‖ := norm_nonneg _
-        nlinarith [pow_le_pow_left₀ (by positivity) this 3]
+        linarith [pow_le_pow_left₀ (by positivity) this 3]
       have ha : 0 < ‖w₀ + (n : ℂ)‖ ^ 3 := pow_pos (hpos n) 3
       have hb : 0 < ‖w + (n : ℂ)‖ ^ 3 := pow_pos hwn 3
       show 1 / ‖w + (n : ℂ)‖ ^ 3 ≤ 8 * (1 / ‖w₀ + (n : ℂ)‖ ^ 3)
@@ -142,7 +148,7 @@ theorem differentiableOn_F : DifferentiableOn ℂ F integerComplement :=
 theorem cexp_ne_one {w : ℂ} (hw : w ∈ integerComplement) : cexp (2 * π * I * w) ≠ 1 := by
   intro h
   obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h
-  have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
+  have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
   have h3 : w * (2 * π * I) = n * (2 * π * I) := by rw [mul_comm]; exact hn
   exact hw ⟨n, (mul_right_cancel₀ h2 h3).symm⟩
 

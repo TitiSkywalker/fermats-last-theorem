@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_IdeleBox
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_NumberField_IdeleBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem restrictedProduct_isCompact_box {ι : Type*} {R : ι → Type*} [∀ i, 
     rw [RestrictedProduct.isEmbedding_coe_of_principal.isCompact_iff]
     have : ((⇑) : Πʳ i, [R i, B i]_[𝓟 Sc] → ∀ i, R i) '' box' = Set.pi univ F := by
       ext z
-      simp only [mem_image, mem_univ_pi]
+      simp only [mem_univ_pi]
       constructor
       · rintro ⟨y, hy, rfl⟩
         exact hy
@@ -61,13 +67,13 @@ theorem isCompact_finBox (S : Finset (HeightOneSpectrum (𝓞 K)))
   have hF : ∀ v, IsCompact (F v) := by
     intro v
     by_cases hv : v ∈ S
-    · simp only [F, hv, if_true]; exact hG v hv
-    · simp only [F, hv, if_false]
+    · simp only [F, hv]; exact hG v hv
+    · simp only [F, hv]
       exact isCompact_iff_compactSpace.mpr (NumberField.AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 K) K v)
   have hFB : ∀ v, v ∉ (↑S : Set (HeightOneSpectrum (𝓞 K))) → F v ⊆ (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
     intro v hv
     rw [Finset.mem_coe] at hv
-    simp only [F, hv, if_false]
+    simp only [F, hv]
     exact Subset.rfl
   have hbox := restrictedProduct_isCompact_box (R := fun v : HeightOneSpectrum (𝓞 K) => v.adicCompletion K)
     (B := fun v : HeightOneSpectrum (𝓞 K) => v.adicCompletionIntegers K) _ S.finite_toSet F hF hFB
@@ -78,8 +84,8 @@ theorem isCompact_finBox (S : Finset (HeightOneSpectrum (𝓞 K)))
     constructor
     · rintro ⟨h1, h2⟩ v
       by_cases hv : v ∈ S
-      · simp only [F, hv, if_true]; exact h1 v hv
-      · simp only [F, hv, if_false]; exact h2 v hv
+      · simp only [F, hv]; exact h1 v hv
+      · simp only [F, hv]; exact h2 v hv
     · intro h
       refine ⟨fun v hv => ?_, fun v hv => ?_⟩
       · have := h v; simp only [F, hv, if_true] at this; exact this
@@ -144,7 +150,7 @@ theorem solution
            (fun z : (AdeleRing (𝓞 K) K)ˣ => (((↑z⁻¹ : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v)) ⁻¹'
               (v.adicCompletionIntegers K : Set (v.adicCompletion K))) := by
       ext z
-      simp only [SetLike.mem_coe, mem_iInter, mem_inter_iff, mem_preimage, mem_compl_iff]
+      simp only [SetLike.mem_coe, mem_iInter, mem_inter_iff, mem_preimage]
       exact Iff.rfl
     rw [e]
     exact isClosed_biInter fun v _ =>
@@ -164,7 +170,7 @@ theorem solution
   have hc' : ∀ v ∉ S, (((z : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v) ∈ v.adicCompletionIntegers K ∧
       (((↑z⁻¹ : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v) ∈ v.adicCompletionIntegers K :=
     fun v hv => hc v (by rwa [Finset.mem_coe])
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply]
   refine ⟨⟨⟨_, ha, rfl⟩, fun v hv => hb v hv, fun v hv => (hc' v hv).1⟩,
     ⟨((↑z⁻¹ : AdeleRing (𝓞 K) K)), ⟨⟨_, ha, rfl⟩, fun v hv => ?_, fun v hv => (hc' v hv).2⟩, rfl⟩⟩
   exact ⟨_, hb v hv, (inv_snd_apply K z v).symm⟩

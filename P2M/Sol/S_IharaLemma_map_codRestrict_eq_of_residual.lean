@@ -1,14 +1,20 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Torsion.Free
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.Module.Torsion.Free
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_map_codRestrict_eq_of_residual
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ private theorem Saturated.eq_of_le_of_finrank_le [IsDomain R]
     exact hax
   have hmem : a • (⟨q, hq⟩ : Q) ∈ P' := (Submodule.Quotient.mk_eq_zero P').mp hax'
   have hmem' : a • q ∈ P := by
-    simpa [hP', Submodule.mem_comap] using hmem
+    simpa [hP'] using hmem
   exact hP a q ha0 hmem'
 
 private theorem saturated_range_of_residual [IsDomain R] [IsDiscreteValuationRing R]
@@ -135,4 +141,4 @@ theorem solution {𝒪 : Type} [CommRing 𝒪] {B : Type}
   · intro v z h
     refine hres v (z : W) ?_
     have := congrArg Subtype.val h
-    simpa using this
+    exact this

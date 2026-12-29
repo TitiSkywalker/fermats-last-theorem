@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import P2M.Util
-import P2M.Sol.S_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_DeformationRingData_algHom_eq_of_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.DeformationRingData.algHom_eq_of_isEquiv
     {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]

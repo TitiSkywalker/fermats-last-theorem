@@ -1,30 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_abqFibre_one_comp_baseChange_hecke_U_eq_comp_relFrobenius_comp_abqFibre_one_of_not_sq_dvd
-import Theorems.Thm_AlgebraicGeometry_isClosedImmersion_pullbackLift_of_isClosedImmersion_pullbackLift_of_isPullback
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_specMap_nsmulAlgHom_comp_eq_comp_schemeNsmul_of_forall_point_mul
-import Theorems.Thm_HopfAlgebra_exists_forall_pow_pow_eq_algebraMap_counit_of_isLocalRing_zmodp
-import Theorems.Thm_AlgebraicGeometry_specMap_comp_pullbackLift_eq_pullbackLift_comp_pullbackMap_of_comp_eq_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_GluedPic0SliceOps
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_AlgebraicGeometry_SchemeFrobenius
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_abqFibre_one_comp_baseChange_hecke_U_eq_comp_relFrobenius_comp_abqFibre_one_of_not_sq_dvd
+public import Theorems.Thm_AlgebraicGeometry_isClosedImmersion_pullbackLift_of_isClosedImmersion_pullbackLift_of_isPullback
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_specMap_nsmulAlgHom_comp_eq_comp_schemeNsmul_of_forall_point_mul
+public import Theorems.Thm_HopfAlgebra_exists_forall_pow_pow_eq_algebraMap_counit_of_isLocalRing_zmodp
+public import Theorems.Thm_AlgebraicGeometry_specMap_comp_pullbackLift_eq_pullbackLift_comp_pullbackMap_of_comp_eq_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_mono_lift_and_exists_specMap_qc_comp_baseChange_comp_lift_eq_comp_pullbackFst_abqFibre_of_ordinaryIdempotent_of_bridge
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.DRModelPackageLevel.Mfib_chart_nonempty ModularCurve.DRModelPackageLevel.eeta_iso ModularCurve.DRModelPackageLevel.efib_iso ModularCurve.DRModelPackageLevel.smoothLocus_relDim AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve
@@ -233,7 +233,7 @@ theorem kill (p : ℕ) [hp : Fact p.Prime]
         intro x
         induction x using TensorProduct.induction_on with
         | zero => simp
-        | tmul c b => simp [pow_succ, AlgHom.mul_apply]
+        | tmul c b => simp [AlgHom.mul_apply]
         | add x y hx hy => simp only [map_add, hx, hy]
       rw [specMap_of_eq_comp h1, Category.assoc, hU, ← Category.assoc, ih, Category.assoc, npow_succ]
 
@@ -330,7 +330,7 @@ theorem kill (p : ℕ) [hp : Fact p.Prime]
     | zero => simp
     | tmul c b =>
       simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, RingHom.coe_comp, Function.comp_apply,
-        Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, frobAlgHom_apply, hN,
+        Algebra.TensorProduct.map_tmul, AlgHom.coe_id, frobAlgHom_apply, hN,
         Algebra.TensorProduct.lift_tmul, AlgHom.coe_comp, Algebra.ofId_apply, Bialgebra.counitAlgHom_apply,
         Algebra.TensorProduct.includeLeftRingHom_apply]
       rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one, TensorProduct.smul_tmul]
@@ -743,14 +743,14 @@ y'.1 ≫ 𝔛.eeta ≫ pullback.fst _ _ ≫ 𝔛.w.hom = y.1 ≫ 𝔛.eeta ≫ p
 
     have hwuε1 : ∀ b : (ZMod p ⊗[Rh] 𝒢.level v), (Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (w v)) ((Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (u v)) ((Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (ε v)) b)) = (Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (ε v)) b := by
       intro b
-      have h0 : ∀ x, w v (u v (ε v x)) = ε v x := fun x => by simpa using DFunLike.congr_fun (hwuε v) x
+      have h0 : ∀ x, w v (u v (ε v x)) = ε v x := fun x => DFunLike.congr_fun (hwuε v) x
       induction b using TensorProduct.induction_on with
       | zero => simp
       | tmul c x => simp [h0]
       | add x y hx hy => simp only [map_add, hx, hy]
     have hεu1 : ∀ b : (ZMod p ⊗[Rh] 𝒢.level v), (Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (ε v)) ((Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (u v)) b) = (Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (u v)) ((Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (ε v)) b) := by
       intro b
-      have h0 : ∀ x, ε v (u v x) = u v (ε v x) := fun x => by simpa using DFunLike.congr_fun (hεu v) x
+      have h0 : ∀ x, ε v (u v x) = u v (ε v x) := fun x => DFunLike.congr_fun (hεu v) x
       induction b using TensorProduct.induction_on with
       | zero => simp
       | tmul c x => simp [h0]
@@ -766,7 +766,7 @@ y'.1 ≫ 𝔛.eeta ≫ pullback.fst _ _ ≫ 𝔛.w.hom = y.1 ≫ 𝔛.eeta ≫ p
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply,
         Algebra.TensorProduct.lift_tmul, AlgHom.coe_id, id_eq, AlgHom.coe_comp, Function.comp_apply, Algebra.ofId_apply,
         Bialgebra.counitAlgHom_apply, TensorProduct.counit_tmul, CommSemiring.counit_apply,
-        PDivisibleGroup.Hopf.nsmulAlgHom_zero_apply, Bialgebra.counit_algebraMap, one_mul, map_one]
+        PDivisibleGroup.Hopf.nsmulAlgHom_zero_apply, Bialgebra.counit_algebraMap, one_mul]
       rw [Algebra.smul_def, mul_one, ← IsScalarTower.algebraMap_apply]
     have hψ : (Spec.map (CommRingCat.ofHom ((algebraMap Rh (ResidueField ↥Pl)).comp ((Bialgebra.counitAlgHom Rh (𝒢.level v)).toRingHom))) ≫ ι v) ≫ O.g =
         𝟙 _ ≫ (resPt Pl ≫ Λ.σA) := by

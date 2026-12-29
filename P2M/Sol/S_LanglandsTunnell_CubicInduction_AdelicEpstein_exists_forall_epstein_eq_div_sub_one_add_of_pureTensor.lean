@@ -1,25 +1,23 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
-import Theorems.Thm_RationalLattice_abs_det_eq_measure_div_of_squeeze
-import Theorems.Thm_RationalLattice_integral_comp_vecMul_eq_inv_ideleNorm_mul
-import Theorems.Thm_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
+public import Theorems.Thm_RationalLattice_abs_det_eq_measure_div_of_squeeze
+public import Theorems.Thm_RationalLattice_integral_comp_vecMul_eq_inv_ideleNorm_mul
+public import Theorems.Thm_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_exists_forall_epstein_eq_div_sub_one_add_of_pureTensor
 
 set_option autoImplicit false
@@ -42,9 +40,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 private theorem map_volume_eq (A : V ≃L[ℝ] V) :
     Measure.map A (volume : Measure V) =
       ENNReal.ofReal |(LinearMap.det (A : V →ₗ[ℝ] V))⁻¹| • (volume : Measure V) := by
-  have hdet : LinearMap.det (A : V →ₗ[ℝ] V) ≠ 0 := by
-    exact (LinearEquiv.isUnit_det' A.toLinearEquiv).ne_zero
-  simpa using Measure.map_linearMap_addHaar_eq_smul_addHaar (volume : Measure V) hdet
+  have hdet : LinearMap.det (A : V →ₗ[ℝ] V) ≠ 0 := (LinearEquiv.isUnit_det' A.toLinearEquiv).ne_zero
+  exact Measure.map_linearMap_addHaar_eq_smul_addHaar (volume : Measure V) hdet
 
 private theorem _root_.FourierLinearChange.integral_comp (A : V ≃L[ℝ] V) (g : V → ℂ) :
     ∫ v, g (A v) = ((|(LinearMap.det (A : V →ₗ[ℝ] V))⁻¹| : ℝ) : ℂ) * ∫ u, g u := by
@@ -131,7 +128,7 @@ private theorem fourier_comp_matrix (B : Matrix (Fin 3) (Fin 3) ℝ) (hB : B.det
     𝓕 (fun v => f (Matrix.toEuclideanLin B v)) w =
       ((|B.det|⁻¹ : ℝ) : ℂ) * 𝓕 f (Matrix.toEuclideanLin B⁻¹ᵀ w) := by
   have h := fourier_comp (matrixEquiv B hB) f w
-  simp only [matrixEquiv_apply, det_matrixEquiv, adjoint_symm_matrixEquiv, matrixMap_apply, abs_inv] at h
+  simp only [matrixEquiv_apply, det_matrixEquiv, adjoint_symm_matrixEquiv, abs_inv] at h
   exact h
 
 end FourierLinearChange
@@ -159,7 +156,7 @@ private theorem abs_apply_le_norm (x : V3) (i : Fin 3) : |x i| ≤ ‖x‖ := by
   rw [h]
   apply Real.abs_le_sqrt
   exact Finset.single_le_sum (f := fun j => ‖x j‖ ^ 2) (fun j _ => by positivity) (Finset.mem_univ i)
-    |>.trans_eq' (by simp [Real.norm_eq_abs, sq_abs])
+    |>.trans_eq' (by simp [sq_abs])
 
 private theorem norm_le_sqrt_three_mul (x : V3) (h : ℝ) (hx : ∀ i, |x i| ≤ h) : ‖x‖ ≤ Real.sqrt 3 * h := by
   have h0 : 0 ≤ h := (abs_nonneg _).trans (hx 0)
@@ -185,7 +182,7 @@ private theorem mem_cube_of_norm_le {w : Fin 3 → ℝ} {r : ℝ} {n : Fin 3 →
   intro i
   have hi : |(n i : ℝ) - w i| ≤ r := by
     have := abs_apply_le_norm (zvec n - WithLp.toLp 2 w) i
-    simpa using this.trans hn
+    exact this.trans hn
   rw [abs_le] at hi
   rw [Finset.mem_Icc, Int.ceil_le, Int.le_floor]
   constructor <;> linarith [hi.1, hi.2]
@@ -246,7 +243,7 @@ private theorem shellTerm_le (k : ℕ) : (2 * (k : ℝ) + 3) ^ 3 / (1 + (k : ℝ
   have h1 : 2 * (k : ℝ) + 3 ≤ 3 * (1 + k) := by linarith
   have h2 : (2 * (k : ℝ) + 3) ^ 3 ≤ (3 * (1 + k)) ^ 3 := by gcongr
   have h3 := mul_le_mul_of_nonneg_right h2 (by positivity : (0 : ℝ) ≤ ((k : ℝ) + 1) ^ 2)
-  nlinarith [h3]
+  linarith [h3]
 
 private theorem summable_shellTerm : Summable fun k : ℕ => (2 * (k : ℝ) + 3) ^ 3 / (1 + (k : ℝ)) ^ 5 := by
   refine Summable.of_nonneg_of_le shellTerm_nonneg shellTerm_le ?_
@@ -282,7 +279,7 @@ private theorem mem_cube_of_norm_lt (hA : A'.comp A = ContinuousLinearMap.id ℝ
   have e3 : zvec n - WithLp.toLp 2 (fun i => -(B' ξ₀) i) = B' (ξ₀ + B (zvec n)) := by
     rw [e2]
     ext i
-    simp [add_comm, sub_eq_add_neg]
+    simp [add_comm]
   rw [e3]
   calc ‖B' (ξ₀ + B (zvec n))‖ ≤ ‖B'‖ * ‖ξ₀ + B (zvec n)‖ := B'.le_opNorm _
     _ = ‖B'‖ * ‖A' (A (ξ₀ + B (zvec n)))‖ := by rw [e1]
@@ -314,14 +311,14 @@ private theorem sum_inv_pow_five_le (hA : A'.comp A = ContinuousLinearMap.id ℝ
         have := Nat.lt_floor_add_one ‖A (ξ₀ + B (zvec n))‖
         rw [← hk] at this
         exact this.le
-      simpa [hc, mul_assoc] using mem_cube_of_norm_lt hA hB ξ₀ hlt
+      simpa [hc] using mem_cube_of_norm_lt hA hB ξ₀ hlt
     calc (((T.filter fun n => kf n = k).card : ℝ))
         ≤ ((cube (fun i => -(B' ξ₀) i) (c * ((k : ℝ) + 1))).card : ℝ) := by
           exact_mod_cast Finset.card_le_card hsub
       _ ≤ (2 * (c * ((k : ℝ) + 1)) + 1) ^ 3 := card_cube_le _ (by positivity)
       _ ≤ ((1 + c) * (2 * (k : ℝ) + 3)) ^ 3 := by
           have hb : 2 * (c * ((k : ℝ) + 1)) + 1 ≤ (1 + c) * (2 * (k : ℝ) + 3) := by
-            nlinarith [hc0, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+            linarith [hc0, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
           gcongr
       _ = (1 + c) ^ 3 * (2 * (k : ℝ) + 3) ^ 3 := by ring
   calc ∑ n ∈ T, ((1 + ‖A (ξ₀ + B (zvec n))‖) ^ 5)⁻¹
@@ -466,7 +463,7 @@ private theorem exists_finset_cosetPts_mem_closedBall (R ρ : ℝ) (hR : 0 ≤ R
   have hh1 : 1 ≤ h := by
     rw [hh, le_div_iff₀ (by positivity)]
     rw [le_div_iff₀ (by positivity)] at ht₀
-    nlinarith [ht₀]
+    linarith [ht₀]
   set y₀ : V3 := B' (t⁻¹ • A' x₀ - ξ₀) with hy₀
   refine ⟨cube (fun i => y₀ i) h, ?_, ?_⟩
   · intro n hn
@@ -474,7 +471,7 @@ private theorem exists_finset_cosetPts_mem_closedBall (R ρ : ℝ) (hR : 0 ≤ R
       apply norm_le_sqrt_three_mul
       intro i
       have := mem_cube_of_abs_le hn i
-      simpa using this
+      exact this
     have eAy : A (ξ₀ + B y₀) = t⁻¹ • x₀ := by
       rw [hy₀]
       have e1 : B (B' (t⁻¹ • A' x₀ - ξ₀)) = t⁻¹ • A' x₀ - ξ₀ := by
@@ -943,7 +940,7 @@ private theorem cutSum_eq (Φ : 𝓢(ℝ³, ℂ)) {k : ℕ} (ξ : Fin k → ℝ�
     funext n
     split_ifs <;> simp
 
-  simp only [cutSum, cutOut, dualTail, poleMass]
+  simp only [cutSum, dualTail, poleMass]
   rw [Finset.sum_congr rfl fun i _ => by rw [hsplit i]]
   simp only [mul_sub, Finset.sum_sub_distrib]
   rw [Finset.sum_congr rfl fun i _ => by rw [(tsum_coset_dilated Φ (ξ i) B₀ g hB₀ hg ht).2.2]]
@@ -975,7 +972,7 @@ private theorem norm_matrixMap_transpose (B : Matrix (Fin 3) (Fin 3) ℝ) : ‖m
 private theorem one_le_norm_zvec {m : Fin 3 → ℤ} (hm : m ≠ 0) : 1 ≤ ‖zvec m‖ := by
   obtain ⟨i, hi⟩ : ∃ i, m i ≠ 0 := by
     by_contra h
-    simp only [not_exists, ne_eq, not_not] at h
+    simp only [not_exists, not_not] at h
     exact hm (funext h)
   have h1 : (1 : ℝ) ≤ |(m i : ℝ)| := by
     rw [← Int.cast_abs]
@@ -1289,8 +1286,8 @@ private theorem cutOut_bound (Φ : 𝓢(ℝ³, ℂ)) :
     have h1 : 1 + δ ≤ 2 * s := by linarith
     have h2 : 1 + ‖matrixMap B₀⁻¹‖ ≤ 2 * s := by linarith
     have h3 : (1 + δ) ^ 5 * (K * (1 + ‖matrixMap B₀⁻¹‖) ^ 3) ≤ (2 * s) ^ 5 * (K * (2 * s) ^ 3) := by gcongr
-    have h4 : (1 : ℝ) ≤ 256 * s ^ 8 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3) hs3 8]
-    nlinarith [h3, h4, hK0, pow_nonneg (by linarith : (0 : ℝ) ≤ s) 8]
+    have h4 : (1 : ℝ) ≤ 256 * s ^ 8 := by linarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3) hs3 8]
+    linarith [h3, h4, hK0, pow_nonneg (by linarith : (0 : ℝ) ≤ s) 8]
 
   calc ‖cutOut Φ ξ c B₀ g δ t‖
       ≤ ∑ i, ‖c i‖ * (C₀ * (1 + (1 + δ) ^ 5 * (K * (1 + ‖matrixMap B₀⁻¹‖) ^ 3))) := by
@@ -1337,7 +1334,7 @@ private theorem
       calc m * ‖v‖ ≤ (a / ‖matrixMap g⁻¹‖) * (‖matrixMap g⁻¹‖ * ‖matrixMap g v‖) := by gcongr
         _ = a * ‖matrixMap g v‖ := by field_simp
         _ ≤ t * ‖matrixMap g v‖ := by gcongr
-    nlinarith [norm_nonneg v]
+    linarith [norm_nonneg v]
   have hpos : 0 < m * (1 + ‖v‖) := by positivity
   calc C₀ * (1 + ‖t • matrixMap g v‖) ^ (-((0 : ℕ) + 5 : ℝ))
       ≤ C₀ * (m * (1 + ‖v‖)) ^ (-((0 : ℕ) + 5 : ℝ)) := by
@@ -1477,7 +1474,7 @@ private theorem mellin_cutSum_eq_residue_div_add (Φ : 𝓢(ℝ³, ℂ)) :
       calc K₅ = C₅ * W * s ^ M₅ := rfl
         _ ≤ |C₅| * W * s ^ M₅ := by gcongr; exact le_abs_self C₅
         _ ≤ |C₅| * W * s ^ N := mul_le_mul_of_nonneg_left (hpow M₅ (le_max_right _ _)) (mul_nonneg (abs_nonneg _) hW0)
-    nlinarith [e₂, e₄, e₅]
+    linarith [e₂, e₄, e₅]
 
   set F : ℝ → ℝ → ℂ := fun σ t => cutSum Φ ξ c B₀ g δ t * ((t ^ (3 * σ) : ℝ) : ℂ) / (t : ℂ) with hF
   set P : ℝ → ℝ → ℂ := fun σ t => poleMass Φ c B₀ g * ((t ^ (3 * σ - 3) / t : ℝ) : ℂ) with hP
@@ -2087,7 +2084,7 @@ private theorem dual_squeeze (B : Matrix (Fin 3) (Fin 3) ℝ) (hB : B.det ≠ 0)
 
     have hk : B.transpose.mulVec (fun j => (N' : ℝ) * n j) = fun i => ((∑ j, c i j * n j : ℤ) : ℝ) := by
       funext i
-      simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, hBe, Int.cast_sum, Int.cast_mul]
+      simp only [Matrix.mulVec, Matrix.transpose_apply, hBe, Int.cast_sum, Int.cast_mul]
       refine Finset.sum_congr rfl fun j _ => ?_
       field_simp
     rw [← hk, Matrix.mulVec_mulVec, Matrix.transpose_nonsing_inv, Matrix.nonsing_inv_mul _
@@ -2295,7 +2292,7 @@ private theorem
     obtain ⟨W, hWo, hW0, hWW⟩ := exists_open_nhds_zero_add_subset hA
     refine ⟨W, hWo, hW0, fun v hv w hw => ?_⟩
     have : v + w ∈ (fun v : G => y + v) ⁻¹' {x | Φ x = Φ y} := hWW (Set.add_mem_add hv hw)
-    simpa using this
+    exact this
   choose W hWo hW0 hWeq using hW
 
   obtain ⟨t, -, htcov⟩ := hcs.elim_nhds_subcover (fun y => (fun v => y + v) '' W y) fun y _ => by
@@ -2604,7 +2601,7 @@ private theorem coordProd_coord_decay (f : Fin 3 → 𝓢(ℝ, ℂ)) (i : Fin 3)
 
 private theorem norm_le_sum_abs (x : ℝ³) : ‖x‖ ≤ |x 0| + |x 1| + |x 2| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_three, Real.sqrt_le_iff]
-  simp only [Real.norm_eq_abs, sq_abs]
+  simp only [Real.norm_eq_abs]
   refine ⟨by positivity, ?_⟩
   nlinarith [abs_nonneg (x 0), abs_nonneg (x 1), abs_nonneg (x 2), mul_nonneg (abs_nonneg (x 0)) (abs_nonneg (x 1)),
     mul_nonneg (abs_nonneg (x 0)) (abs_nonneg (x 2)), mul_nonneg (abs_nonneg (x 1)) (abs_nonneg (x 2)),
@@ -3229,7 +3226,7 @@ private theorem measure_levelCube_ne_top [MeasurableSpace (Fin 3 → F)] (ν : M
 private theorem levelCube_eq_iInter (hN : 0 < N) :
     levelCube N = ⋂ j : Fin 3, (fun w : Fin 3 → F => algebraMap ℚ F ((N : ℚ)⁻¹) * w j) ⁻¹' Ẑ := by
   ext w
-  simp only [levelCube, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
+  simp only [levelCube, Set.mem_iInter, Set.mem_preimage]
   refine forall_congr' fun j => ⟨?_, fun h => ⟨_, h, ?_⟩⟩
   · rintro ⟨z, hz, e⟩
     rw [e, ← mul_assoc, mul_comm (algebraMap ℚ F _) (N : F), natCast_mul_algebraMap_inv hN, one_mul]
@@ -3244,7 +3241,7 @@ private theorem isOpen_levelCube (hN : 0 < N) : IsOpen (levelCube N) := by
 private theorem coset_eq_preimage (i : Fin 3 → Fin (N * N')) :
     coset N N' i = (fun y : Fin 3 → F => -rep N N' i + y) ⁻¹' levelCube N := by
   ext y
-  simp only [coset, levelCube, Set.mem_setOf_eq, Set.mem_preimage, Pi.add_apply, Pi.neg_apply]
+  simp only [levelCube, Set.mem_setOf_eq, Set.mem_preimage, Pi.add_apply, Pi.neg_apply]
   refine forall_congr' fun j => ⟨?_, ?_⟩
   · rintro ⟨z, hz, e⟩
     exact ⟨z, hz, by rw [e, neg_add_cancel_left]⟩
@@ -3446,7 +3443,7 @@ private theorem entrySum_transpose (B : Matrix (Fin 3) (Fin 3) ℝ) : entrySum B
 
 private theorem entrySum_smul_one (c : ℝ) : entrySum (c • (1 : Matrix (Fin 3) (Fin 3) ℝ)) = 3 * |c| := by
   simp only [entrySum, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Fin.sum_univ_three, Fin.isValue, Fin.reduceEq,
-    if_true, if_false, mul_one, mul_zero, abs_zero]
+    if_true, if_false, mul_one, mul_zero]
   ring
 
 private theorem abs_mulVec_apply_le (B : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) (i : Fin 3) :
@@ -3515,7 +3512,7 @@ private theorem dataSize_le (N N' : ℕ) (hN : 0 < N) (hN' : 0 < N') (g : Matrix
   set T : ℝ := (1 + entrySum g + entrySum g⁻¹) ^ 3 with hT
   have hb := one_add_mul_le_pow (show (-2 : ℝ) ≤ entrySum g + entrySum g⁻¹ by linarith) 3
   have hT1 : 1 + 2 * entrySum g + 2 * entrySum g⁻¹ ≤ T := by
-    rw [hT]; push_cast at hb; nlinarith [hb, hE, hE']
+    rw [hT]; push_cast at hb; linarith [hb, hE, hE']
   have hTE' : entrySum g⁻¹ ^ 3 ≤ T := by
     rw [hT]; exact pow_le_pow_left₀ hE' (by linarith) 3
   have hTpos : 1 ≤ T := by linarith
@@ -3548,7 +3545,7 @@ private theorem dataSize_le (N N' : ℕ) (hN : 0 < N) (hN' : 0 < N') (g : Matrix
   rw [h6]
   have hN6 := mul_le_mul_of_nonneg_left hTpos (by positivity : (0 : ℝ) ≤ 6 * N)
   have hN'T := mul_le_mul_of_nonneg_left hTpos (by positivity : (0 : ℝ) ≤ N')
-  nlinarith [h1, h2, h3, h4, h5, hprod, hT1, hTE', hTpos, hN6, hN'T]
+  linarith [h1, h2, h3, h4, h5, hprod, hT1, hTE', hTpos, hN6, hN'T]
 
 end DatumSize
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_exists_forall_epstein_eq_div_sub_one_add_of_pureTensor.LatticeCosetCount P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_exists_forall_epstein_eq_div_sub_one_add_of_pureTensor.SchwartzCoordinateProduct"
@@ -3871,7 +3868,7 @@ private theorem one_add_norm_le {B : Matrix (Fin 3) (Fin 3) ℝ} (hB : B.det ≠
   have h' : ‖matrixMap B⁻¹‖ / t * ‖t • matrixMap B v‖ ≤
       max 1 (‖matrixMap B⁻¹‖ / t) * ‖t • matrixMap B v‖ :=
     mul_le_mul_of_nonneg_right hK2 (norm_nonneg _)
-  nlinarith [h, h', hK1, norm_nonneg (t • matrixMap B v)]
+  linarith [h, h', hK1, norm_nonneg (t • matrixMap B v)]
 
 private theorem exists_decay_bound_comp (Φ : 𝓢(ℝ³, ℂ)) {B : Matrix (Fin 3) (Fin 3) ℝ} (hB : B.det ≠ 0) {t : ℝ}
     (ht : 0 < t) :
@@ -4123,7 +4120,7 @@ include hmeas in
 
 private theorem measurable_point_apply (ξ : Fin 3 → ℚ) (i : Fin 3) :
     Measurable fun p : (AdelicGL 3 (𝓞 ℚ) ℚ × ℝ) × Ẑˣ => point p.1.2 p.2 p.1.1 ξ i := by
-  simp only [point, Units.val_mul]
+  simp only [point]
   exact ((measurable_coe_archIdele.comp measurable_fst.snd).mul (hmeas.comp measurable_snd)).mul
     ((continuous_vecMul_coe ξ i).measurable.comp measurable_fst.fst)
 
@@ -4331,7 +4328,7 @@ private theorem tsum_ne_zero_eq_sum_tsum (hN : 0 < N) (hN' : 0 < N') (f : (Fin 3
     ·
       intro h
       have hp := p.2
-      simp only [Function.mem_support, ne_eq, hF] at hp
+      simp only [ne_eq, hF] at hp
       rw [ratPoint_eq_zero_iff hN hN'] at h
       exact hp (by simp [h])
     · intro p q hpq
@@ -4351,7 +4348,7 @@ private theorem tsum_ne_zero_eq_sum_tsum (hN : 0 < N) (hN' : 0 < N') (f : (Fin 3
       exact ⟨⟨p, hF0⟩, Subtype.ext hp⟩
     · intro p
       have hp := p.2
-      simp only [Function.mem_support, ne_eq, hF] at hp
+      simp only [ne_eq, hF] at hp
       have hne : ¬ ((∀ j, ((p.1 : _).1 j : ℕ) = 0) ∧ (p.1 : _).2 = 0) := fun h => hp (by simp [h])
       simp [hF, hne]
 
@@ -4711,7 +4708,7 @@ private theorem measure_levelCube_toReal [MeasurableSpace (Fin 3 → 𝔽)]
       neg_mem' := by
         intro a ha j
         obtain ⟨s, hs, hsa⟩ := ha j
-        exact ⟨0 - s, LevelClasses.sub_mem (by simpa using LevelClasses.intCast_mem 0) hs,
+        exact ⟨0 - s, LevelClasses.sub_mem (LevelClasses.intCast_mem 0) hs,
           by rw [Pi.neg_apply, hsa]; ring⟩ }
   have hU : (U : Set (Fin 3 → 𝔽)) = LevelClasses.levelCube K := rfl
   have hlow : ∀ z : Fin 3 → 𝔽,
@@ -5115,7 +5112,7 @@ theorem solution
         push_cast
         have h6 := mul_le_mul_of_nonneg_left hDG (by positivity : (0 : ℝ) ≤ 6 * N)
         have h7 := mul_le_mul_of_nonneg_left hDG (by positivity : (0 : ℝ) ≤ N')
-        nlinarith [hG1, h6, h7]
+        linarith [hG1, h6, h7]
       have h3 : (1 + DatumSize.entrySum (archMatrix g) + DatumSize.entrySum (archMatrix g)⁻¹) ^ 3 ≤
           8 * gauge3 ℚ g ^ 3 := by
         calc (1 + DatumSize.entrySum (archMatrix g) + DatumSize.entrySum (archMatrix g)⁻¹) ^ 3

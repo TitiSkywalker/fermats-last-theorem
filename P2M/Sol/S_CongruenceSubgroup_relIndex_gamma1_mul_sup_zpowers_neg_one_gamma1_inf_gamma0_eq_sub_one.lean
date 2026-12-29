@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_relIndex_gamma1_mul_sup_zpowers_neg_one_gamma1_inf_gamma0_eq_sub_one
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem neg_one_notMem_gamma1 (M : ℕ) (hM : 3 ≤ M) : (-1 : SL(2, ℤ)) ∉ G
   intro h
   rw [Gamma1_mem] at h
   have h00 : ((((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod M) = -1 := by
-    simp [Matrix.SpecialLinearGroup.coe_neg]
+    simp
   have h2 : ((2 : ℤ) : ZMod M) = 0 := by
     have e : (-1 : ZMod M) = 1 := h00.symm.trans h.1
     have e2 : (2 : ZMod M) = 1 - (-1) := by ring

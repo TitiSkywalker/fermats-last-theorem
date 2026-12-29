@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eval_rotationCasimir_det_pow_mul_columnRealisation_eq_of_harmonic
 
 set_option autoImplicit false
@@ -102,7 +107,7 @@ theorem cR_zero (c d : Fin 3) (hcd : c ≠ d) (o : Fin 3 → Fin 3 → ℝ) : cR
 theorem cR_cR (c d : Fin 3) (hcd : c ≠ d) (o : Fin 3 → Fin 3 → ℝ) (t s : ℝ) :
     cR c d (cR c d o t) s = cR c d o (t + s) := by
   funext a j
-  simp only [cR, if_pos rfl, if_neg (Ne.symm hcd), if_neg hcd, Real.cos_add, Real.sin_add]
+  simp only [cR, if_neg (Ne.symm hcd), if_neg hcd, Real.cos_add, Real.sin_add]
   split_ifs with h1 h2
   · ring
   · ring
@@ -116,9 +121,9 @@ theorem hasDerivAt_cR (c d : Fin 3) (hcd : c ≠ d) (o : Fin 3 → Fin 3 → ℝ
   simp only [cR]
   split_ifs with h1 h2
   · have := ((Real.hasDerivAt_cos t₀).mul_const (o a c)).fun_sub ((Real.hasDerivAt_sin t₀).mul_const (o a d))
-    simpa using this
+    exact this
   · have := ((Real.hasDerivAt_sin t₀).mul_const (o a c)).fun_add ((Real.hasDerivAt_cos t₀).mul_const (o a d))
-    simpa [sub_eq_add_neg, neg_mul] using this
+    simpa [sub_eq_add_neg] using this
   · exact hasDerivAt_const t₀ (o a j)
 
 theorem cR_orth01 (o : Fin 3 → Fin 3 → ℝ) (ho : orth o) (t : ℝ) : orth (cR 0 1 o t) := by
@@ -126,7 +131,7 @@ theorem cR_orth01 (o : Fin 3 → Fin 3 → ℝ) (ho : orth o) (t : ℝ) : orth (
   simp only [Fin.sum_univ_three] at h
   have h00 := h 0 0; have h01 := h 0 1; have h02 := h 0 2; have h10 := h 1 0; have h11 := h 1 1
   have h12 := h 1 2; have h20 := h 2 0; have h21 := h 2 1; have h22 := h 2 2
-  simp only [f01, f02, f10, f12, f20, f21, if_true, if_false] at h00 h01 h02 h10 h11 h12 h20 h21 h22
+  simp only [f01, f02, f12, f20, f21, if_true, if_false] at h00 h01 h02 h10 h11 h12 h20 h21 h22
   have hT := Real.sin_sq_add_cos_sq t
   intro i j
   rcases fin3_cases i with hi | hi | hi <;> rcases fin3_cases j with hj | hj | hj <;> subst hi hj <;>
@@ -166,7 +171,7 @@ theorem cR_orth12 (o : Fin 3 → Fin 3 → ℝ) (ho : orth o) (t : ℝ) : orth (
   simp only [Fin.sum_univ_three] at h
   have h00 := h 0 0; have h01 := h 0 1; have h02 := h 0 2; have h10 := h 1 0; have h11 := h 1 1
   have h12 := h 1 2; have h20 := h 2 0; have h21 := h 2 1; have h22 := h 2 2
-  simp only [f01, f02, f10, f12, f20, f21, if_true, if_false] at h00 h01 h02 h10 h11 h12 h20 h21 h22
+  simp only [f01, f02, f10, f12, f20, if_true, if_false] at h00 h01 h02 h10 h11 h12 h20 h21 h22
   have hT := Real.sin_sq_add_cos_sq t
   intro i j
   rcases fin3_cases i with hi | hi | hi <;> rcases fin3_cases j with hj | hj | hj <;> subst hi hj <;>
@@ -188,8 +193,8 @@ theorem bridge01 (ν : Fin 3 → ℂ) (H : R9) (o : Fin 3 → Fin 3 → ℝ) (ho
   have hC := orthC ho
   have hC00 := hC 0 0; have hC01 := hC 0 1; have hC02 := hC 0 2; have hC10 := hC 1 0; have hC11 := hC 1 1
   have hC12 := hC 1 2; have hC20 := hC 2 0; have hC21 := hC 2 1; have hC22 := hC 2 2
-  simp only [f01, f02, f10, f12, f20, f21, if_true, if_false] at hC00 hC01 hC02 hC10 hC11 hC12 hC20 hC21 hC22
-  simp only [Lop, act, Fin.sum_univ_three, map_add, map_sub, map_mul, map_sum, map_neg, map_zero, eval_X, eval_C,
+  simp only [f01, f02, f10, f12, f20, if_true, if_false] at hC00 hC01 hC02 hC10 hC11 hC12 hC20 hC21 hC22
+  simp only [Lop, act, Fin.sum_univ_three, map_add, map_sub, map_mul, map_neg, map_zero, eval_X, eval_C,
     lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false]
   simp only [pt]
   linear_combination eval (pt o) (pderiv (0, 0) H) * ((↑(o 0 0) : ℂ) * hC10 - (↑(o 0 1) : ℂ) * hC00) +
@@ -230,8 +235,8 @@ theorem bridge12 (ν : Fin 3 → ℂ) (H : R9) (o : Fin 3 → Fin 3 → ℝ) (ho
   have hC := orthC ho
   have hC00 := hC 0 0; have hC01 := hC 0 1; have hC02 := hC 0 2; have hC10 := hC 1 0; have hC11 := hC 1 1
   have hC12 := hC 1 2; have hC20 := hC 2 0; have hC21 := hC 2 1; have hC22 := hC 2 2
-  simp only [f01, f02, f10, f12, f20, f21, if_true, if_false] at hC00 hC01 hC02 hC10 hC11 hC12 hC20 hC21 hC22
-  simp only [Lop, act, Fin.sum_univ_three, map_add, map_sub, map_mul, map_sum, map_neg, map_zero, eval_X, eval_C,
+  simp only [f01, f10, f12, f20, f21, if_true, if_false] at hC00 hC01 hC02 hC10 hC11 hC12 hC20 hC21 hC22
+  simp only [Lop, act, Fin.sum_univ_three, map_add, map_sub, map_mul, map_neg, map_zero, eval_X, eval_C,
     lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false]
   simp only [pt]
   linear_combination eval (pt o) (pderiv (0, 0) H) * ((↑(o 0 1) : ℂ) * hC20 - (↑(o 0 2) : ℂ) * hC10) +
@@ -397,7 +402,7 @@ theorem rowOrthC {o : Fin 3 → Fin 3 → ℝ} (ho : orth o) (m k : Fin 3) :
   have h1 : (Matrix.of o).transpose * Matrix.of o = 1 := by
     ext i j
     rw [Matrix.mul_apply, Matrix.one_apply]
-    simpa [Matrix.transpose_apply] using ho i j
+    simpa using ho i j
   have h2 : Matrix.of o * (Matrix.of o).transpose = 1 := mul_eq_one_comm.1 h1
   have h3 := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M m k) h2
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.one_apply, Fin.sum_univ_three] at h3
@@ -433,7 +438,7 @@ theorem core (ν : Fin 3 → ℂ) (ℓ : ℕ) (p : R3) (hp : p.IsHomogeneous ℓ
     have E2 := fun k : Fin 3 => euler1 (hp.pderiv (i := k)) (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ))
     have Hm := congrArg (eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ))) hharm
     simp only [Fin.sum_univ_three, map_add, map_zero] at E1 E2 Hm
-    simp only [g₂, vel, acc, cR_zero 0 1 ne01, cR_zero 0 2 ne02, cR_zero 1 2 ne12, f01, f02, f10, f12, f20, f21,
+    simp only [g₂, vel, acc, cR_zero 0 1 ne01, cR_zero 0 2 ne02, cR_zero 1 2 ne12, f01, f02, f10, f20, f21,
       if_true, if_false, Fin.sum_univ_three, Real.sin_zero, Real.cos_zero, pt]
     push_cast
     linear_combination eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 0 (pderiv 0 p)) * R00 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 0 (pderiv 1 p)) * R01 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 0 (pderiv 2 p)) * R02 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 1 (pderiv 0 p)) * R10 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 1 (pderiv 1 p)) * R11 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 1 (pderiv 2 p)) * R12 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 2 (pderiv 0 p)) * R20 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 2 (pderiv 1 p)) * R21 + eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) (pderiv 2 (pderiv 2 p)) * R22 + Hm - ((o 0 0 : ℝ) : ℂ) * E2 0 - ((o 1 0 : ℝ) : ℂ) * E2 1 - ((o 2 0 : ℝ) : ℂ) * E2 2 - ((((ℓ - 1 : ℕ) : ℂ)) + 2) * E1 - eval (fun a : Fin 3 => ((o a 0 : ℝ) : ℂ)) p * hcast
@@ -441,7 +446,7 @@ theorem core (ν : Fin 3 → ℂ) (ℓ : ℕ) (p : R3) (hp : p.IsHomogeneous ℓ
     have E2 := fun k : Fin 3 => euler1 (hp.pderiv (i := k)) (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ))
     have Hm := congrArg (eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ))) hharm
     simp only [Fin.sum_univ_three, map_add, map_zero] at E1 E2 Hm
-    simp only [g₂, vel, acc, cR_zero 0 1 ne01, cR_zero 0 2 ne02, cR_zero 1 2 ne12, f01, f02, f10, f12, f20, f21,
+    simp only [g₂, vel, acc, cR_zero 0 1 ne01, cR_zero 0 2 ne02, cR_zero 1 2 ne12, f02, f10, f12, f20, f21,
       if_true, if_false, Fin.sum_univ_three, Real.sin_zero, Real.cos_zero, pt]
     push_cast
     linear_combination eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 0 (pderiv 0 p)) * R00 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 0 (pderiv 1 p)) * R01 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 0 (pderiv 2 p)) * R02 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 1 (pderiv 0 p)) * R10 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 1 (pderiv 1 p)) * R11 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 1 (pderiv 2 p)) * R12 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 2 (pderiv 0 p)) * R20 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 2 (pderiv 1 p)) * R21 + eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) (pderiv 2 (pderiv 2 p)) * R22 + Hm - ((o 0 1 : ℝ) : ℂ) * E2 0 - ((o 1 1 : ℝ) : ℂ) * E2 1 - ((o 2 1 : ℝ) : ℂ) * E2 2 - ((((ℓ - 1 : ℕ) : ℂ)) + 2) * E1 - eval (fun a : Fin 3 => ((o a 1 : ℝ) : ℂ)) p * hcast
@@ -449,7 +454,7 @@ theorem core (ν : Fin 3 → ℂ) (ℓ : ℕ) (p : R3) (hp : p.IsHomogeneous ℓ
     have E2 := fun k : Fin 3 => euler1 (hp.pderiv (i := k)) (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ))
     have Hm := congrArg (eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ))) hharm
     simp only [Fin.sum_univ_three, map_add, map_zero] at E1 E2 Hm
-    simp only [g₂, vel, acc, cR_zero 0 1 ne01, cR_zero 0 2 ne02, cR_zero 1 2 ne12, f01, f02, f10, f12, f20, f21,
+    simp only [g₂, vel, acc, cR_zero 0 1 ne01, cR_zero 0 2 ne02, cR_zero 1 2 ne12, f02, f10, f12, f20, f21,
       if_true, if_false, Fin.sum_univ_three, Real.sin_zero, Real.cos_zero, pt]
     push_cast
     linear_combination eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 0 (pderiv 0 p)) * R00 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 0 (pderiv 1 p)) * R01 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 0 (pderiv 2 p)) * R02 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 1 (pderiv 0 p)) * R10 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 1 (pderiv 1 p)) * R11 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 1 (pderiv 2 p)) * R12 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 2 (pderiv 0 p)) * R20 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 2 (pderiv 1 p)) * R21 + eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) (pderiv 2 (pderiv 2 p)) * R22 + Hm - ((o 0 2 : ℝ) : ℂ) * E2 0 - ((o 1 2 : ℝ) : ℂ) * E2 1 - ((o 2 2 : ℝ) : ℂ) * E2 2 - ((((ℓ - 1 : ℕ) : ℂ)) + 2) * E1 - eval (fun a : Fin 3 => ((o a 2 : ℝ) : ℂ)) p * hcast

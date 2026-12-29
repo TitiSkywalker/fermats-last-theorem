@@ -1,9 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
-import Theorems.Thm_NumberField_denseRange_algebraMap_finiteAdeleRing_and_ringHom_ext
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_NumberField_AdelicLevel_finiteIdeleClassNumberOne_rat
+public import Theorems.Thm_NumberField_denseRange_algebraMap_finiteAdeleRing_and_ringHom_ext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_componentAt3_mul_mem_localMaximalCompact3
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ private theorem valued_mul_le_one {a b : v.adicCompletion ℚ} (ha : Valued.v a 
 private theorem upperUnipotent3_mul_upperUnipotent3 {A : Type*} [CommRing A] (a b c x y z : A) :
     upperUnipotent3 a b c * upperUnipotent3 x y z = upperUnipotent3 (a + x) (b + y) (c + z + a * y) := by
   ext i j
-  simp only [Units.val_mul, upperUnipotent3_coe]
+  simp only [Units.val_mul]
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem upperUnipotent3_zero_eq_one {A : Type*} [CommRing A] :
@@ -58,10 +63,10 @@ private theorem upperUnipotent3_mem (x y z : v.adicCompletion ℚ)
     valued_sub_le_one v (valued_mul_le_one v hx hy) hz
   rw [mem_localMaximalCompact3_iff, upperUnipotent3_inv, upperUnipotent3_coe, upperUnipotent3_coe]
   refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val',
       Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> assumption
-  · fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · fin_cases i <;> fin_cases j <;> simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Matrix.empty_val',
       Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> assumption
 
@@ -207,9 +212,9 @@ private theorem exists_forall_componentAt3_mul_mem (g : AdelicGL 3 (𝓞 ℚ) �
       !![d v 0, x v * d v 1, z v * d v 2; 0, d v 1, y v * d v 2; 0, 0, d v 2] := by
     intro v
     rw [hb]
-    simp only [Units.val_mul, upperUnipotent3_coe, ht v]
+    simp only [Units.val_mul, ht v]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_diagonal]
+    fin_cases i <;> fin_cases j <;> simp
   have hbinv_diag : ∀ v i, (((b v)⁻¹ : GL (Fin 3) (v.adicCompletion ℚ)) :
       Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i i = (d v i)⁻¹ := by
     intro v i
@@ -231,7 +236,7 @@ private theorem exists_forall_componentAt3_mul_mem (g : AdelicGL 3 (𝓞 ℚ) �
     refine ⟨fun i => ?_, fun i => ?_, ?_, ?_, ?_⟩
     · have := hv.1 i i
       rw [hb_apply v] at this
-      fin_cases i <;> simpa using this
+      fin_cases i <;> exact this
     · have := hv.2 i i
       rwa [hbinv_diag v i] at this
     · simpa [hb_apply v] using hv.1 0 1

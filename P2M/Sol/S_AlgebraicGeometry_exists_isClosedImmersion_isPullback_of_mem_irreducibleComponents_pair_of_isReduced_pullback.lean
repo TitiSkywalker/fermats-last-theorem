@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isIntegral_subscheme_vanishingIdeal
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_flat_of_isReduced_pullback_of_isFractionRing
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isClosedImmersion_isPullback_of_mem_irreducibleComponents_pair_of_isReduced_pullback
 
 set_option autoImplicit false
@@ -186,7 +191,7 @@ theorem solution
 
   set W : Set ↥(pullback f b) := Set.range i.base with hW
   have hWirr : IsIrreducible W := by
-    simpa [Set.image_univ] using (IrreducibleSpace.isIrreducible_univ (↥C)).image _ i.continuous.continuousOn
+    simpa using (IrreducibleSpace.isIrreducible_univ (↥C)).image _ i.continuous.continuousOn
   have hWc : IsClosed W := i.isClosedEmbedding.isClosed_range
   obtain ⟨Z, Z', hZ, hZ', hnZZ', hWZ, hFZ'⟩ :=
     exists_pair_of_image_subset π.base π.continuous π.surjective Z₀ Z₁ hZ₀ hZ₁ hne hall W F hWirr hF hcover

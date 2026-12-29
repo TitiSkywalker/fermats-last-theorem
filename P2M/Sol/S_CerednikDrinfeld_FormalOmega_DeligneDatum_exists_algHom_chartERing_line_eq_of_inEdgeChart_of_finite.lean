@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_line_eq_of_inEdgeChart_of_finite
 
 set_option autoImplicit false
@@ -124,7 +130,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -308,8 +314,8 @@ theorem solution
     intro i
     fin_cases i
     · obtain ⟨a, ha⟩ := hw 0
-      exact ⟨π * a, by simp [← ha, map_mul]⟩
-    · simpa using hw 1
+      exact ⟨π * a, by simp [← ha]⟩
+    · exact hw 1
 
   have hnotM₁ : ∀ (a : 𝒪), ¬ π ∣ a → ∀ v : ↥(stdFullLattice (𝒪 := 𝒪) K).1, (v : Fin 2 → K) 0 = algebraMap 𝒪 K a →
       (v : Fin 2 → K) ∉ (FullLattice.act g (stdFullLattice (𝒪 := 𝒪) K)).1 := by
@@ -320,7 +326,7 @@ theorem solution
     rw [hgv, hv0] at h0
     apply ha
     refine ⟨c, IsFractionRing.injective 𝒪 K ?_⟩
-    rw [map_mul, hc]; simpa using h0.symm
+    rw [map_mul, hc]; exact h0.symm
 
   have hnotπM₀ : ∀ (b : 𝒪), ¬ π ∣ b → ∀ v : ↥(stdFullLattice (𝒪 := 𝒪) K).1, (v : Fin 2 → K) 1 = algebraMap 𝒪 K b →
       ¬ ∃ w : ↥(stdFullLattice (𝒪 := 𝒪) K).1, ((latticeMapEquiv g (stdFullLattice (𝒪 := 𝒪) K).1 v : ↥(FullLattice.act g (stdFullLattice (𝒪 := 𝒪) K)).1) : Fin 2 → K) =

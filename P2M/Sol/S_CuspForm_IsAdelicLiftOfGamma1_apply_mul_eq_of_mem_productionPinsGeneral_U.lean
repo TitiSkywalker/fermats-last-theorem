@@ -1,9 +1,15 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_apply_mul_eq_of_mem_productionPinsGeneral_U
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem finEmbed_glFin_of_glArch_eq_one (u : AdelicGL2 (𝓞 ℚ) ℚ) (hu : glA
       have h : (glArch (𝓞 ℚ) ℚ u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ)) i j
           = (1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ)) i j := by rw [hu, Units.val_one]
       rw [glArch_apply] at h
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
+      simp only [RingHom.mapMatrix_apply, Matrix.map_apply]
       exact h.symm
     · rw [mapMatrix_fin_finMat]
       ext i j

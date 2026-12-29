@@ -1,12 +1,18 @@
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import Theorems.Thm_RibetLevelLowering_finrank_span_torsion_eq_finrank_quotient_of_characterDuality
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_ToricMonodromyPart
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import Theorems.Thm_RibetLevelLowering_finrank_span_torsion_eq_finrank_quotient_of_characterDuality
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_span_toricMonodromyPart_le_finrank_quotient_add_of_anchor_of_ker_le_range
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 open ModularCurve
 
 namespace ToricTorsionBound
@@ -198,7 +204,7 @@ private theorem prime_smul_eps (s : ↥(inTor 𝒯 𝔪)) (x : ↥(characterLatt
   have h2 : ε₁ (p • toT 𝒯 𝔪 s) = 0 := by rw [h1, map_zero]
   rw [map_nsmul] at h2
   have h3 := congrArg (fun g : ↥(characterLattice ι₁) →+ Additive kˣ => g x) h2
-  simpa using h3
+  exact h3
 
 private noncomputable def resMu (s : ↥(inTor 𝒯 𝔪)) : ↥(characterLattice ι₁) →+ Mu k p where
   toFun x := Mu.mk (ε₁ (toT 𝒯 𝔪 s) x) (prime_smul_eps 𝒯 p 𝔪 ε₁ hpm s x)
@@ -383,7 +389,7 @@ private theorem main [Fact p.Prime] [𝔪.IsMaximal] [IsAlgClosed k]
     obtain ⟨z, rfl⟩ := hker x hx
     have hw : ((ε₁ (w : ↥𝒯) : ↥(characterLattice ι₁) →+ Additive kˣ)).comp φ = 0 := w.2
     have h := congrArg (fun g : Q →+ Additive kˣ => g z) hw
-    simpa using h
+    exact h
   have hkf : ∀ s : ↥(LinearMap.ker f), toT 𝒯 𝔪 (s : ↥(inTor 𝒯 𝔪)) ∈ K := by
     intro s
     have hs := s.2

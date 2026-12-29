@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import P2M.Util
-import P2M.Sol.S_ModularCurve_tendsto_integral_mul_smoothedFundamental_mul_finsum_translate
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_tendsto_integral_mul_smoothedFundamental_mul_finsum_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions
 
 open UpperHalfPlane MeasureTheory Filter

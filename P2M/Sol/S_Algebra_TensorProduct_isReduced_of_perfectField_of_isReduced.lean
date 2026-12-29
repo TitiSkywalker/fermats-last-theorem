@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
 
 set_option autoImplicit false
@@ -157,7 +163,7 @@ theorem liftFrac_injective : Function.Injective (liftFrac k K ι) := by
   intro z hz
   obtain ⟨s, hs, w, hw⟩ := exists_denom k K ι z
   have h1 : liftFrac k K ι (inclPoly k K ι w) = 0 := by rw [← hw, map_mul, hz, mul_zero]
-  have hw0 : w = 0 := liftFrac_inclPoly_injective k K ι (by simpa using h1)
+  have hw0 : w = 0 := liftFrac_inclPoly_injective k K ι (h1)
   rw [hw0, map_zero] at hw
 
   have hsF : algebraMap (MvPolynomial ι k) (FractionRing (MvPolynomial ι k)) s ≠ 0 :=
@@ -290,5 +296,4 @@ p2m_reactivate "P2MW.S_Algebra_TensorProduct_isReduced_of_perfectField_of_isRedu
 theorem solution
     (k : Type u) [Field k] [PerfectField k] (A : Type v) [CommRing A] [Algebra k A] [Algebra.FiniteType k A] [IsReduced A]
     (K : Type w) [Field K] [Algebra k K] :
-    IsReduced (K ⊗[k] A) := by
-  exact F1.main k A K
+    IsReduced (K ⊗[k] A) := F1.main k A K

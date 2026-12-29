@@ -1,37 +1,33 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_NumberField_NormPowChar
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_NumberField_NormPowChar
 
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_AutomorphicForm_exists_finiteDimensional_biInvariant_levelTypeOrbitSubmodule_maximalCompact_detOne
-import Theorems.Thm_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem
-import Theorems.Thm_AutomorphicForm_exists_continuous_forall_typeSubmodule_le_iSup_and_range_eq_span_translates
-import Theorems.Thm_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_exists_finiteDimensional_biInvariant_levelTypeOrbitSubmodule_maximalCompact_detOne
+public import Theorems.Thm_AutomorphicForm_exists_continuous_convolution_idempotent_forall_integral_mul_apply_eq_of_finiteDimensional_of_star_mem
+public import Theorems.Thm_AutomorphicForm_exists_continuous_forall_typeSubmodule_le_iSup_and_range_eq_span_translates
+public import Theorems.Thm_MeasureTheory_Measure_isMulRightInvariant_of_forall_exists_eq_mul_of_isCompact
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_AutomorphicForm_isCompact_rowIsometrySubgroup_detOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_idempotent_kernel_maximalCompact_comm_rowIsometry_levelTypeAverage_eq_self_and_mem_archCutSubmodule
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv
@@ -77,7 +73,7 @@ theorem continuous_detAt (w : InfinitePlace K) : Continuous (detAt K w) := by
         ((archComponent K w (NumberField.AdelicLevel.glArch (𝓞 K) K g) : GL (Fin 2) w.Completion) :
           Matrix (Fin 2) (Fin 2) w.Completion) :=
       Units.continuous_val.comp ((continuous_archComponent K w).comp (NumberField.AdelicLevel.continuous_glArch (𝓞 K) K))
-    simpa [detAt, Function.comp_def, Matrix.GeneralLinearGroup.val_det_apply] using h1.matrix_det
+    simpa [detAt, Function.comp_def] using h1.matrix_det
   · have h1 : Continuous fun g : G =>
         ((archComponent K w (NumberField.AdelicLevel.glArch (𝓞 K) K g⁻¹) : GL (Fin 2) w.Completion) :
           Matrix (Fin 2) (Fin 2) w.Completion) :=
@@ -216,7 +212,7 @@ theorem isOpen_Kp : IsOpen (Kp K : Set 𝐊) := by
   have h : (Kp K : Set 𝐊) = ⋂ w : {w : InfinitePlace K // w.IsReal},
       (fun k : 𝐊 => (((detAt K w.1 (k : G)) : (w.1.Completion)ˣ) : w.1.Completion)) ⁻¹' {-1}ᶜ := by
     ext k
-    simp only [SetLike.mem_coe, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff,
+    simp only [SetLike.mem_coe, Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff,
       Subtype.forall]
     rw [mem_Kp_iff]
     refine forall_congr' fun w => forall_congr' fun hw => ?_
@@ -318,7 +314,7 @@ theorem unit_conj_eq (E' : Submodule ℂ (Kp K → ℂ)) (e : Kp K → ℂ)
     have h := hE'r k₀⁻¹ _ (hE'l k₀ _ hw')
     have heq : (fun y => e (k₀ * y⁻¹ * k₀⁻¹)) =
         (fun x => (fun x' => (fun k => e k⁻¹) (k₀ * x')) (x * k₀⁻¹)) := by
-      funext y; simp only [mul_inv_rev, inv_inv, mul_assoc]
+      funext y; simp only [mul_inv_rev, inv_inv]
     rw [heq]; exact h
 
   have I1 := heleft _ hu x⁻¹
@@ -420,7 +416,7 @@ theorem average_mem_span {φ : G → ℂ} (hφc : Continuous φ) (c : ℂ) (S : 
     exact h.2
   induction hu using Submodule.span_induction with
   | mem s hs =>
-    exact ⟨hSc s hs, Submodule.subset_span (by simpa using Finset.mem_image_of_mem Ψ hs)⟩
+    exact ⟨hSc s hs, Submodule.subset_span (Finset.mem_image_of_mem Ψ hs)⟩
   | zero =>
     refine ⟨continuous_const, ?_⟩
     have : Ψ 0 = 0 := by funext x; simp [hΨ]
@@ -704,7 +700,7 @@ theorem solution
       w (u⁻¹ * y) = w y := by
     intro u hu y
     have h := hEU _ (hEstar w hwE) y⁻¹ u hu
-    simp only [mul_inv_rev, inv_inv] at h
+    simp only [inv_inv] at h
     have h' := congrArg conj h
     simpa using h'
   have hsymm : ∀ k, κ k⁻¹ = conj (κ k) := by
@@ -713,7 +709,7 @@ theorem solution
     · obtain ⟨k', rfl⟩ : ∃ k' : Kp K, (k' : adelicMaximalCompact K) = k := ⟨⟨k, hk⟩, rfl⟩
       rw [show (k' : adelicMaximalCompact K)⁻¹ = ((k'⁻¹ : Kp K) : adelicMaximalCompact K) from rfl, hκKp, hκKp,
         map_mul, Complex.conj_ofReal, hesymm]
-    · have hk' : k⁻¹ ∉ Kp K := fun h => hk (by simpa using (Kp K).inv_mem h)
+    · have hk' : k⁻¹ ∉ Kp K := fun h => hk ((Kp K).inv_mem h)
       rw [hκ0 _ hk', hκ0 _ hk, map_zero]
   have hconv : ∀ k, ∫ k', κ k' * κ (k'⁻¹ * k) ∂(maximalCompactHaar K) = κ k := by
     intro k

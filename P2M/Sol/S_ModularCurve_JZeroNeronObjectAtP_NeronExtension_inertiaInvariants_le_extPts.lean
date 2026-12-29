@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
-import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_exists_section_comp_eq
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_specMap_fixedField_comp_eq_of_forall_comp_eq
+public import Theorems.Thm_NeronModelInfra_NeronModelPropertyBundle_exists_section_comp_eq
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_inertiaInvariants_le_extPts
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -66,7 +71,7 @@ theorem solution
     intro σ hσ
     have hlift : Spec.map (CommRingCat.ofHom (σ : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ)) ≫
         (Λ.shGenLift (O.pts x)).1 = (Λ.shGenLift (O.pts (σ • x))).1 := by
-      simp only [LevelData.shGenLift, RelativeGroupLaw.baseChangePointOfBase, castOver]
+      simp only [LevelData.shGenLift, RelativeGroupLaw.baseChangePointOfBase]
       apply pullback.hom_ext
       · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst]
         exact (O.pts_galois σ x).symm
@@ -98,7 +103,7 @@ theorem solution
       intro r
       apply (algebraMap ↥(invField A) (AlgebraicClosure ℚ)).injective
       have := congrArg (fun f => (CommRingCat.Hom.hom f) r) h3
-      simpa using this
+      exact this
     rw [← h1, h4]
 
   obtain ⟨s, hs⟩ := NeronModelInfra.NeronModelPropertyBundle.exists_section_comp_eq F.hN y₀ hy₀_over

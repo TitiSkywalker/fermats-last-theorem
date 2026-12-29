@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf_of_range_eq_lSpaceOn
 
 set_option autoImplicit false
@@ -85,7 +89,7 @@ theorem germToFunctionField_algebraMap' (U : X.Opens) [Nonempty U] (r : K) :
     (X.germToFunctionField U).hom ((Scheme.TwoAffineOpenCover.algebraOfHom x U).algebraMap r)
       = baseToFunctionField x r := by
   rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom]
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change (x.appLE ⊤ U le_top ≫ X.germToFunctionField U).hom _
     = (x.appTop ≫ X.presheaf.germ ⊤ (genericPoint X) trivial).hom _
   congr 2

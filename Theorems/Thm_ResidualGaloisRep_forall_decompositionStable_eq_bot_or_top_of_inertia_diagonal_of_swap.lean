@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_forall_decompositionStable_eq_bot_or_top_of_inertia_diagonal_of_swap
+module
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_forall_decompositionStable_eq_bot_or_top_of_inertia_diagonal_of_swap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 
 theorem ResidualGaloisRep.forall_decompositionStable_eq_bot_or_top_of_inertia_diagonal_of_swap

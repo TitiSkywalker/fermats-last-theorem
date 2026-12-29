@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
-import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_spPic0_apply
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import P2M.Sol.S_ModularCurve_CharPModel_FibreModel_spPic0_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.CharPModel.FibreModel.spPic0_apply (N : ℕ) [NeZero N]
     (A : ValuationSubring (AlgebraicClosure ℚ)) (ℓ : ℕ) [Fact ℓ.Prime] (k : Type*)

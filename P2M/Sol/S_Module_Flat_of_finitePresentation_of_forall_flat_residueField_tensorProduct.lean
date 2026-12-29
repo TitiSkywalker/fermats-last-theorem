@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map
+public import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
 
 open TensorProduct
@@ -40,7 +45,7 @@ theorem flat_localization_of_ringEquiv {R R' B B' : Type*} [CommRing R] [CommRin
     Module.Flat R' (Localization.AtPrime P') := by
   have H : (P.primeCompl).map e.toMonoidHom = P'.primeCompl := by
     ext x
-    simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
+    simp only [Ideal.mem_primeCompl_iff]
     constructor
     · rintro ⟨y, hy, rfl⟩
       simpa [hP, Ideal.mem_comap] using hy
@@ -129,7 +134,7 @@ lemma isPushout_quot_fibre : Algebra.IsPushout R_[p] κ_[p] R_[P] T_[p, P] := by
     (Algebra.TensorProduct.quotIdealMapEquivQuotTensor R_[P]
       (IsLocalRing.maximalIdeal R_[p])).symm ?_
   ext s
-  simp only [RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp]
   change (Algebra.TensorProduct.quotIdealMapEquivQuotTensor R_[P]
       (IsLocalRing.maximalIdeal R_[p])).symm ((1 : _) ⊗ₜ s) = _
   rw [AlgEquiv.symm_apply_eq]
@@ -672,7 +677,7 @@ theorem flat_localization_of_model₀ {R₀ A₀ B₀ : Type} {R A B : Type*} [C
       (Q.under (R₁ ⊗[R₀] B₀)) ?_
     · change Algebra.TensorProduct.congr (e₁.symm : R₁s ≃ₐ[R₀] R₁) (AlgEquiv.refl : B₀ ≃ₐ[R₀] B₀)
         (r ⊗ₜ (1 : B₀)) = (e₁.symm r) ⊗ₜ (1 : B₀)
-      simp [Algebra.TensorProduct.congr_apply]
+      simp
     · change Ideal.comap _ (Ideal.comap _ Q) = Ideal.comap _ (Ideal.comap _ Q)
       rw [Ideal.comap_comap, Ideal.comap_comap]
       congr 1
@@ -685,7 +690,7 @@ theorem flat_localization_of_model₀ {R₀ A₀ B₀ : Type} {R A B : Type*} [C
       intro r b
       simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
         Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-        AlgEquiv.coe_algHom, Algebra.TensorProduct.congr_apply, AlgEquiv.coe_refl]
+        AlgEquiv.coe_algHom, Algebra.TensorProduct.congr_apply]
       rw [hχB, show eB' (R₁s.val r ⊗ₜ[R₀] b) = algebraMap R B (R₁s.val r) * algebraMap B₀ B b from
         Algebra.IsPushout.equiv_tmul .., IsScalarTower.algebraMap_apply R₁ R B]
       congr 2

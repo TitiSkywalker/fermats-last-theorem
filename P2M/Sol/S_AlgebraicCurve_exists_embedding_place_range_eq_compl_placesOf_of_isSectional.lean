@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
-import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
-import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverSectional
+public import Theorems.Thm_AlgebraicCurve_exists_place_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_exists_closedPoint_range_stalk_eq
+public import Theorems.Thm_AlgebraicCurve_eq_of_range_stalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_embedding_place_range_eq_compl_placesOf_of_isSectional
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem solution
 
   have hrange : ∀ i, Set.range (σ i).base = {(σ i).base (IsLocalRing.closedPoint k)} := fun i => by
     ext y
-    simp only [Set.mem_range, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro ⟨x, rfl⟩; rw [Subsingleton.elim x (IsLocalRing.closedPoint k)]
     · rintro rfl; exact ⟨_, rfl⟩
@@ -59,7 +64,7 @@ theorem solution
     exact hdis rfl
   refine ⟨⟨p, hinj⟩, ?_, fun i => hp i⟩
   ext v
-  simp only [Set.mem_range, Function.Embedding.coeFn_mk, Set.mem_compl_iff]
+  simp only [Set.mem_range, Function.Embedding.coeFn_mk]
   constructor
   · rintro ⟨i, rfl⟩ ⟨y, hyU, hycl, hy⟩
     have : y = (σ i).base (IsLocalRing.closedPoint k) :=

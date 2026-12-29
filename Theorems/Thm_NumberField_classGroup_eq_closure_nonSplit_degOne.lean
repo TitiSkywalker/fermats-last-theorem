@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_IsSplitPrime
-import P2M.Util
-import P2M.Sol.S_NumberField_classGroup_eq_closure_nonSplit_degOne
+module
+public import Definitions.Def_NumberField_IsSplitPrime
+public import P2M.Util
+public import P2M.Sol.S_NumberField_classGroup_eq_closure_nonSplit_degOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 namespace NumberField
 open scoped NumberField nonZeroDivisors

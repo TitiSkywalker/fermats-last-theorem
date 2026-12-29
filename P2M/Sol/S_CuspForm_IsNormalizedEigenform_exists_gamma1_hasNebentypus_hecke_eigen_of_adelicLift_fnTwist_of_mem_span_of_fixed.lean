@@ -1,15 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_fnTwist_of_fixed
-import Theorems.Thm_CuspForm_HasNebentypus_qCoeff_hecke_eq_of_isAdelicLiftOfGamma1_of_sum_apply_padicToAdelic_eq
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_sum_apply_padicToAdelic_eq_mul_of_mem_span_fnTwist
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_exists_hasNebentypus_isAdelicLiftOfGamma1_of_mem_span_fnTwist_of_fixed
+public import Theorems.Thm_CuspForm_HasNebentypus_qCoeff_hecke_eq_of_isAdelicLiftOfGamma1_of_sum_apply_padicToAdelic_eq
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_sum_apply_padicToAdelic_eq_mul_of_mem_span_fnTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_gamma1_hasNebentypus_hecke_eigen_of_adelicLift_fnTwist_of_mem_span_of_fixed
@@ -266,7 +270,7 @@ private theorem apply_map_archHom_eq_one (hη : IsFiniteOrderHeckeChar ℚ η) (
     rw [Units.val_pow_eq_pow_val, Units.val_mk0, Real.rpow_inv_natCast_pow hu.le hn.ne']
   have h1 : η (Units.map archHom (Units.mk0 _ hs.ne')) ^ n = 1 := by
     have h2 := congrArg (fun χ : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ => χ (Units.map archHom (Units.mk0 _ hs.ne'))) hηn
-    simpa using h2
+    exact h2
   rw [hu', map_pow, map_pow, h1]
 
 private theorem det_eq_map_archHom {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : glFin (𝓞 ℚ) ℚ h = 1) :
@@ -316,7 +320,7 @@ private theorem det_padicToAdelic (p : ℕ) [Fact p.Prime] (k : GL (Fin 2) ℚ_[
   have harch : ((padicToAdelic p k).det : AdeleRing (𝓞 ℚ) ℚ).1 = 1 := by
     have e1 : glArch (𝓞 ℚ) ℚ (padicToAdelic p k) = 1 := glArch_finEmbed _ _ _
     have e2 := congrArg (fun g : GL (Fin 2) (InfiniteAdeleRing ℚ) => (g.det : InfiniteAdeleRing ℚ)) e1
-    simp only [glArch, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one, Units.val_one] at e2
+    simp only [glArch, Matrix.GeneralLinearGroup.map_det, map_one, Units.val_one] at e2
     exact e2
   ext1
   refine Prod.ext ?_ ?_
@@ -330,7 +334,7 @@ private theorem det_padicToAdelic (p : ℕ) [Fact p.Prime] (k : GL (Fin 2) ℚ_[
     by_cases hw : w = padicPlace p
     · subst hw
       rw [finComponent_padicToFinAdelic_self, localUnit_apply_self]
-      simp only [padicGL, Matrix.GeneralLinearGroup.map_det, Units.coe_map]
+      simp only [padicGL, Matrix.GeneralLinearGroup.map_det]
       rfl
     · rw [finComponent_padicToFinAdelic_of_ne p k hw, localUnit_apply_of_ne _ _ _ _ hw, map_one, Units.val_one]
 

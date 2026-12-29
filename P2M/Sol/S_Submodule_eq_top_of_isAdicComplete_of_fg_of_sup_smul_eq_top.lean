@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
 set_option autoImplicit false
 
@@ -75,7 +81,7 @@ theorem solution
       (fun {m n} hmn => by
         rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, ← neg_sub, Ideal.neg_mem_iff]
         exact hS i m n hmn)
-    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL n⟩
+    exact ⟨L, fun n => by simpa [SModEq.sub_mem, Ideal.mul_top] using hL n⟩
   choose L hL using hL
 
   suffices hx : x - φ L = 0 by rw [sub_eq_zero.mp hx]; exact hφN L

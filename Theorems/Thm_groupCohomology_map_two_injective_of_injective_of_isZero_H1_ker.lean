@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import P2M.Util
-import P2M.Sol.S_groupCohomology_map_two_injective_of_injective_of_isZero_H1_ker
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationModuleRes
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_map_two_injective_of_injective_of_isZero_H1_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory

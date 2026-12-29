@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Theorems.Thm_Rep_exact_tateHneg1Map_tateDeltaNeg1
-import Theorems.Thm_Rep_exact_tateDeltaNeg1_tateH0Map
-import Theorems.Thm_Rep_exact_tateH0Map_tateDelta0
-import Theorems.Thm_Rep_exact_tateDelta0_map
-import Theorems.Thm_Rep_exact_tateDeltaNeg2_tateHneg1Map
-import Theorems.Thm_Rep_exact_map_tateDeltaNeg2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Theorems.Thm_Rep_exact_tateHneg1Map_tateDeltaNeg1
+public import Theorems.Thm_Rep_exact_tateDeltaNeg1_tateH0Map
+public import Theorems.Thm_Rep_exact_tateH0Map_tateDelta0
+public import Theorems.Thm_Rep_exact_tateDelta0_map
+public import Theorems.Thm_Rep_exact_tateDeltaNeg2_tateHneg1Map
+public import Theorems.Thm_Rep_exact_map_tateDeltaNeg2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tateCohomology_iso_of_shortExact_of_isZero
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ variable {k : Type u} [CommRing k]
 
 lemma eq_zero_of_isZero {M : ModuleCat.{u} k} (h : CategoryTheory.Limits.IsZero M) (x : M) : x = 0 := by
   have := congrArg (fun φ : M ⟶ M => φ.hom x) (h.eq_of_src (𝟙 M) 0)
-  simpa using this
+  exact this
 
 lemma injective_of_exact {M N P : Type*} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
     [Module k M] [Module k N] [Module k P] {f : M →ₗ[k] N} {g : N →ₗ[k] P}

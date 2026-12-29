@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+module
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

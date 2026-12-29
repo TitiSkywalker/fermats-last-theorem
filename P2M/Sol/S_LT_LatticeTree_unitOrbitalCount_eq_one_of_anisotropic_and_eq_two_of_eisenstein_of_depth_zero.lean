@@ -1,48 +1,46 @@
-import Definitions.Def_LatticeTreeOrbital
-import Definitions.Def_LatticeTreeBaseChange
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.FinCases
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.WittVector.Complete
-import Mathlib.RingTheory.WittVector.DiscreteValuationRing
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.Data.Complex.Basic
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.GroupTheory.Index
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Ideal.Quotient.Defs
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.RingTheory.Nakayama
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.Filtration
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Definitions.Def_TwistedNormClasses
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeOrbital
+public import Definitions.Def_LatticeTreeBaseChange
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.FinCases
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.RingTheory.WittVector.Complete
+public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.GroupTheory.Index
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Definitions.Def_TwistedNormClasses
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_unitOrbitalCount_eq_one_of_anisotropic_and_eq_two_of_eisenstein_of_depth_zero
 
 set_option autoImplicit false
@@ -886,7 +884,7 @@ private theorem mulVec_mem_stdLattice_of_isInteger {X : Matrix (Fin 2) (Fin 2) K
     X *ᵥ w ∈ stdLattice R K := by
   intro i
   have hcoord : (X *ᵥ w) i = X i 0 * w 0 + X i 1 * w 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   rw [hcoord]
   exact IsLocalization.isInteger_add (IsLocalization.isInteger_mul (hX i 0) (hw 0))
     (IsLocalization.isInteger_mul (hX i 1) (hw 1))
@@ -910,7 +908,7 @@ private theorem congr_inv_of_congr (δ : Matrix.GeneralLinearGroup (Fin 2) R) (l
     abel
   intro i j
   have hij := congrArg (fun M : Matrix (Fin 2) (Fin 2) R => M i j) h2
-  simp only [Matrix.sub_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul] at hij
+  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at hij
   rw [Matrix.smul_apply, smul_eq_mul, hij]
   refine (Dvd.dvd.mul_left ?_ _).neg_right
   rw [Matrix.mul_apply]
@@ -3353,7 +3351,7 @@ private theorem mul_self_eq_fin_two (Y : Matrix (Fin 2) (Fin 2) R) :
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta,
         Fin.mk_one,
-      Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
+      Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
       Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)] <;> ring
 
 private
@@ -3406,7 +3404,7 @@ theorem det_companion_of_eisenstein (hdet : Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0 = ϖ *
   rw [Matrix.det_fin_two]
   simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide :
       (0 : Fin 2) ≠ 1),
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_zero, sub_zero, mul_one]
+    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_zero, mul_one]
   linear_combination (t' ^ 2) * hdet - t' * (w : R) * htr
 
 private noncomputable def companionGL (Y : Matrix (Fin 2) (Fin 2) R) (w : Rˣ) (t' : R)
@@ -3621,7 +3619,7 @@ private theorem map_mulVec_map_mulVec (v : Fin 2 → K) :
   fin_cases i <;>
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, Pi.sub_apply, Pi.smul_apply,
         smul_eq_mul, map_add, map_sub,
-      map_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> ring
+      map_mul, Fin.zero_eta, Fin.mk_one] <;> ring
 
 omit [IsFractionRing R K] [IsDomain R] in
 
@@ -3634,7 +3632,7 @@ theorem map_mulVec_of_entry_eq (δ Z : Matrix (Fin 2) (Fin 2) R) (c e : R) (hδ 
   fin_cases i <;>
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, hδ, Pi.add_apply, Pi.smul_apply,
         smul_eq_mul, map_add,
-      map_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin
+      map_mul, Fin.zero_eta, Fin.mk_one, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin
           2) ≠ 1),
       Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_one, map_zero] <;> ring
 
@@ -3673,7 +3671,7 @@ private theorem inv_entry_eq {d : ℕ} (γ : Matrix.GeneralLinearGroup (Fin 2) R
     rw [Matrix.adjugate_fin_two, Matrix.adjugate_fin_two]
     ext a b
     fin_cases a <;> fin_cases b <;>
-      simp only [hY, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [hY, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val_fin_one,
         Matrix.empty_val', Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue,
         Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 :
@@ -3693,7 +3691,7 @@ theorem adjugate_map_mulVec_mem {L : Submodule R (Fin 2 → K)} (hZL : ∀ v ∈
     rw [Matrix.adjugate_fin_two]
     ext a b
     fin_cases a <;> fin_cases b <;>
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val_fin_one, Matrix.empty_val',
         Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq,
         Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)] <;> ring
@@ -3798,7 +3796,7 @@ theorem fixedVertexSet_map_eq_edgeTube [IsNoetherianRing R] (hϖ : Irreducible �
   have hvec : ∀ {L : Submodule R (Fin 2 → K)}, latticeMap g L ≤ L → ∀ v ∈ L, Y.map (algebraMap R K) *ᵥ v ∈ L :=
     fun hL v hv => hL (mulVec_mem_latticeMap hv)
   ext v
-  simp only [mem_fixedVertexSet, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · intro hfix
     change IsFixedVertex γK v at hfix
@@ -3871,7 +3869,7 @@ private theorem descSet_zero (hϖ : Irreducible ϖ) (hmax : (Ideal.span {ϖ}).Is
         (stdLattice R K)} := by
   have hL1 := latticeMap_toGLK_stdLattice_mem_strictInterval (K := K) hϖ hdet htr
   ext M
-  simp only [descSet, Set.mem_setOf_eq, Set.mem_singleton_iff, sphereSet_zero, mem_strictInterval_iff]
+  simp only [descSet, Set.mem_setOf_eq, Set.mem_singleton_iff, sphereSet_zero]
   constructor
   · rintro ⟨⟨h1, h2⟩, hle⟩
     rcases eq_or_eq_of_mem_strictInterval_stdLattice hϖ hmax (show M ∈ strictInterval (K := K) hϖ.ne_zero (stdLattice
@@ -4139,8 +4137,8 @@ theorem D0.exists_unit (R K : Type) [CommRing R] [Field K] [Algebra R K]
   rw [hu]
   ext i j
   by_cases hij : i = j
-  · subst hij; simp [Matrix.map_apply, Matrix.smul_apply, map_add, map_mul, Algebra.algebraMap_eq_smul_one]
-  · simp [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply_ne hij, hij]
+  · subst hij; simp [Matrix.map_apply, map_add, map_mul, Algebra.algebraMap_eq_smul_one]
+  · simp [Matrix.map_apply, Matrix.smul_apply, hij]
 
 theorem solution
     (R K : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
@@ -4162,7 +4160,7 @@ theorem solution
         ((1 : Rˣ) : R) * (1 : Matrix (Fin 2) (Fin 2) R) i j + ϖ ^ 0 * ((b - 1) • (1 : Matrix (Fin 2) (Fin 2) R) + Y) i j := by
       intro i j
       rw [hu]
-      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Units.val_one, pow_zero, one_mul]
+      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Units.val_one, one_mul]
       ring
     have hanis' : ∀ (a : R ⧸ Ideal.span {ϖ}) (v : Fin 2 → R ⧸ Ideal.span {ϖ}),
         (((b - 1) • (1 : Matrix (Fin 2) (Fin 2) R) + Y).map
@@ -4175,8 +4173,8 @@ theorem solution
             + Y.map (Ideal.Quotient.mk (Ideal.span {ϖ}) : R →+* R ⧸ Ideal.span {ϖ}) := by
         ext i j
         by_cases hij : i = j
-        · subst hij; simp [Matrix.map_apply, Matrix.smul_apply]
-        · simp [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply_ne hij]
+        · subst hij; simp [Matrix.map_apply]
+        · simp [Matrix.map_apply, Matrix.one_apply_ne hij]
       rw [e, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec] at hv
       rw [sub_smul, ← hv, add_sub_cancel_left]
     have h := (QA.LT.LatticeTree.fixedVertexSet_map_eq_ball_of_anisotropic_quotient (K := K) hϖ

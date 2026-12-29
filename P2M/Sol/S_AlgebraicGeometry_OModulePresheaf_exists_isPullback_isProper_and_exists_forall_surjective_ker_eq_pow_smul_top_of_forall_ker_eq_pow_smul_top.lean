@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
-import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafIdealFiltration
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafCechPushforward
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_isPullback_isProper_and_exists_forall_surjective_ker_eq_pow_smul_top_of_forall_ker_eq_pow_smul_top
 
 set_option autoImplicit false
@@ -465,12 +471,12 @@ theorem isScalarTower_BRD :
   have hsq := congrArg (fun φ => CommRingCat.Hom.hom φ b) (isPushout_sections p W R V h).w
   have k1 : algebraMap Γ(P, W.1) R b = (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom ((iBR' W R).hom b) := by
     have := congrArg (fun φ => CommRingCat.Hom.hom φ b) (iBR'_ΓSpecIso W R)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at this
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
     exact this.symm
   have k3 : ∀ x, (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom x) = x :=
     fun x => by
       have := congrArg (fun φ => CommRingCat.Hom.hom φ x) (Scheme.ΓSpecIso (CommRingCat.of R)).hom_inv_id
-      simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.comp_apply, RingHom.id_apply] at this
+      simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.comp_apply] at this
       exact this
   show ((tY p W R).app V.1).hom ((p.appLE W.1 V.1 h).hom b) =
     (iR'D p W R V).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (algebraMap Γ(P, W.1) R b))
@@ -489,7 +495,7 @@ theorem algebra_isPushout :
     (Scheme.ΓSpecIso (CommRingCat.of R)) (Iso.refl _) ?_ ?_ ?_ ?_
   · simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]; rfl
   · rw [Iso.refl_hom, Category.id_comp, iBR'_ΓSpecIso]
-  · simp only [Iso.refl_hom, Category.id_comp, iCD_eq]; rfl
+  · simp only [Iso.refl_hom, iCD_eq]; rfl
   · rw [algebraMap_R_D]
     ext x
     change (iR'D p W R V).hom x =

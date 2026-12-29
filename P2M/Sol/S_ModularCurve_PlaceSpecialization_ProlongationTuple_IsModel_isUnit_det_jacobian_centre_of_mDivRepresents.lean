@@ -1,35 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_IncidenceSystem
-import Definitions.Def_MDivRepresents
-import Theorems.Thm_IncidenceSystem_Data_isUnit_det_jacobian_iff
-import Theorems.Thm_ModularCurve_eq_zero_of_forall_sum_mul_taylorCoeff_mul_pow_eq_zero_of_generalPosition
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jNFun_sub_jNQFun_sub
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Mathlib
-import Definitions.Def_IncidenceSystem
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Theorems.Thm_PowerSeries_coeff_eq_coeff_of_forall_coeff_eval_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_aeval
-import Theorems.Thm_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_eq_taylorCoeff_inv_of_forall_sum_antidiagonal_eq
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_add
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_smul
-import Theorems.Thm_AlgebraicCurve_Place_taylorCoeff_mul
-import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_eq_C_add_X
-import Theorems.Thm_AlgebraicCurve_Place_forall_lt_taylorCoeff_eq_zero_iff_le_ord
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_IncidenceSystem
+public import Definitions.Def_MDivRepresents
+public import Theorems.Thm_IncidenceSystem_Data_isUnit_det_jacobian_iff
+public import Theorems.Thm_ModularCurve_eq_zero_of_forall_sum_mul_taylorCoeff_mul_pow_eq_zero_of_generalPosition
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jNFun_sub_jNQFun_sub
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_PowerSeries_coeff_eq_coeff_of_forall_coeff_eval_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Place_mk_taylorCoeff_aeval
+public import Theorems.Thm_MvPolynomial_coeff_aeval_optionElim_C_add_X_sum_monomial_eq
+public import Theorems.Thm_AlgebraicCurve_Place_eq_taylorCoeff_inv_of_forall_sum_antidiagonal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_isUnit_det_jacobian_centre_of_mDivRepresents
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -236,7 +228,7 @@ theorem jet_eq_taylorCoeff_of_branch_snd {K F : Type*} [Field K] [Field F] [Alge
   set Y : PowerSeries K := PowerSeries.mk fun n => if h : n < m then w 1 ⟨n, h⟩ else 0 with hYdef
   have hYcoeff : ∀ j (i : Fin m), PowerSeries.coeff (i : ℕ) (![Y₁, Y] j) = w j i := by
     intro j i
-    fin_cases j <;> simp [hYdef, hY₁def, PowerSeries.coeff_mk, i.2]
+    fin_cases j <;> simp [hYdef, hY₁def, PowerSeries.coeff_mk]
   have hcand : ∀ r, r < m → PowerSeries.coeff r (f.eval Y) = 0 := by
     intro r hr
     rw [hf, hiso]
@@ -247,7 +239,7 @@ theorem jet_eq_taylorCoeff_of_branch_snd {K F : Type*} [Field K] [Field F] [Alge
     · rcases o with _ | j
       · rw [Function.update_of_ne (by simp), hSer]; simp only [Option.elim]; rw [hz]
       · fin_cases j
-        · simp only [Fin.zero_eta, Fin.isValue, ne_eq, Option.some.injEq, zero_ne_one, not_false_eq_true,
+        · simp only [Fin.zero_eta, ne_eq, Option.some.injEq, zero_ne_one, not_false_eq_true,
             Function.update_of_ne, Option.elim, Matrix.cons_val_zero]
           rw [hSer, PowerSeries.coeff_mk, hY₁def, PowerSeries.coeff_mk, dif_pos hr']
           exact (hw₀ ⟨r', hr'⟩).symm

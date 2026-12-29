@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_squarefree_aeval_heckeTL_eq_zero_of_complex
 
 set_option autoImplicit false
@@ -125,5 +130,5 @@ theorem solution
   have hgg : g.map (algebraMap ℚ ℚ) = g := by ext k; simp
   rw [hgg, hg0, LinearMap.zero_apply] at hnat
   have h5 := congrArg (fun ψ : H1 M H ℚ => ψ γ) hnat
-  simp only [AddMonoidHom.zero_apply, AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe] at h5
+  simp only [AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe] at h5
   exact h5.symm

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_mem_iff_apply_mem_valuationSubring_of_isLevelAutAt_of_stabilizes_centre_of_least_prime_of_dvd
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem apply_mem_maximalIdeal_of_least {A F : Type*} [CommRing A] [Field F] [Al
 
     set c : ↥C := algebraMap A ↥C ϖ with hc
     have hcval : ((algebraMap A ↥B ϖ : ↥B) : F) = (c : F) := by
-      simp [hc, Subalgebra.coe_algebraMap]
+      simp [hc]
     have hρc : ρ (c : F) ∈ C := hρC _ c.2
     have hcy : (⟨ρ (c : F), hρc⟩ : ↥C) ∈ y := (hfix c hρc).mp hϖy
     obtain ⟨hb, hbm⟩ := (hcen ⟨ρ (c : F), hρc⟩).mp hcy
@@ -173,10 +178,10 @@ theorem solution
     rw [hστinv, inv_mul_cancel]
   have hτσ : ∀ x : ↥K, τ (σ x) = x := fun x => by
     have := congrArg (fun e : ↥K ≃ₐ[L] ↥K => e x) h3
-    simpa [AlgEquiv.mul_apply] using this
+    simpa using this
   have hστ : ∀ x : ↥K, σ (τ x) = x := fun x => by
     have := congrArg (fun e : ↥K ≃ₐ[L] ↥K => e x) h3'
-    simpa [AlgEquiv.mul_apply] using this
+    simpa using this
 
   have hσC : ∀ a : ↥K, a ∈ chartAlgFin A (↥K) j → σ a ∈ chartAlgFin A (↥K) j := hpres γ⁻¹ hγ' σ hσ
   have hσB : ∀ f : ↥K, f ∈ B → σ f ∈ B := hstab γ⁻¹ hγ' σ hσ

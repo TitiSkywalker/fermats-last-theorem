@@ -1,14 +1,17 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_crossingPresentation_nodeIntegersOver_of_orderLawFixed_of_saturated
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_nodeResidue_saturated_of_orderLawFixed_of_isNoetherianRing
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_ringEquiv_adicCompletion_nodeIntegersOver_uvCrossingModel_of_isMaximal
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_two_le_ringKrullDim_adicCompletion_nodeIntegersOver
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_nonempty_nodeCoordinates_bot_of_ord_sub_pow_sq_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_sub_pow_sq_eq_one_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_crossingPresentation_nodeIntegersOver_of_orderLawFixed_of_saturated
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_nodeResidue_saturated_of_orderLawFixed_of_isNoetherianRing
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_ringEquiv_adicCompletion_nodeIntegersOver_uvCrossingModel_of_isMaximal
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_two_le_ringKrullDim_adicCompletion_nodeIntegersOver
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_nonempty_nodeCoordinates_bot_of_ord_sub_pow_sq_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_sub_pow_sq_eq_one_of_mem_ssPlaces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_exponent_ringEquiv_adicCompletion_nodeIntegersOver_uvCrossingModel
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
 attribute [-instance] AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin
@@ -160,7 +163,7 @@ private theorem factorPow_comp_proj {m n : ℕ} (hle : m ≤ n) :
   rw [Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
   have hf := f.property hle
   rw [SModEq.sub_mem] at hf
-  have hf' : (f m : R) - f n ∈ I ^ m := by simpa [Ideal.mul_top] using hf
+  have hf' : (f m : R) - f n ∈ I ^ m := by simpa using hf
   simpa using (I ^ m).neg_mem hf'
 
 private theorem forall_isNilpotent_values (g h : R) (hg : g ∈ I) (hh : h ∈ I) (n : ℕ) :
@@ -187,7 +190,7 @@ private theorem family_compat (σ : W →+* AdicCompletion I R) (g h : R) (hg : 
   refine levelHom_congr ?_ ?_
   · rw [← RingHom.comp_assoc, factorPow_comp_proj]
   · funext i
-    fin_cases i <;> simp [Ideal.Quotient.factor_mk]
+    fin_cases i <;> simp
 
 private noncomputable def theta (σ : W →+* AdicCompletion I R) (g h : R) (hg : g ∈ I) (hh : h ∈ I) :
     MvPowerSeries (Fin 2) W →+* AdicCompletion I R :=
@@ -246,7 +249,7 @@ private theorem proj_comp_apply {R : Type*} [CommRing R] {W : Type*} [CommRing W
 
 private theorem proj_algebraMap {R : Type*} [CommRing R] (I : Ideal R) (n : ℕ) (x : R) :
     proj I n (algebraMap R (AdicCompletion I R) x) = Ideal.Quotient.mk (I ^ n) x := by
-  simp only [proj, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes]
+  simp only [proj, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
   rfl
 
 private theorem proj_sigma_pi {R : Type*} [CommRing R] {W : Type*} [CommRing W] (I : Ideal R)
@@ -285,7 +288,7 @@ private theorem mk_pow_mul_prod_eq_zero (I : Ideal R) (ϖ : R) (hϖ : ϖ ∈ I) 
   intro s
   fin_cases s
   · simpa using hg
-  · simpa using hh
+  · exact hh
 
 private theorem values_prod_eq_mk (I : Ideal R) (g h : R) (n : ℕ) (d : Fin 2 →₀ ℕ) :
     (d.prod fun s e => (![Ideal.Quotient.mk (I ^ n) g, Ideal.Quotient.mk (I ^ n) h] s) ^ e)
@@ -516,7 +519,7 @@ private theorem approx_add {n : ℕ} {d₁ d₂ : R} {Q₁ Q₂ : MvPolynomial (
   have key : evalLevel I σ g h m (Q₁ + Q₂) - Ideal.Quotient.mk (I ^ m) (d₁ + d₂) =
       (evalLevel I σ g h m Q₁ - Ideal.Quotient.mk (I ^ m) d₁) +
         (evalLevel I σ g h m Q₂ - Ideal.Quotient.mk (I ^ m) d₂) := by
-    simp only [evalLevel, MvPolynomial.eval₂_add, map_add]
+    simp only [MvPolynomial.eval₂_add, map_add]
     ring
   rw [key]
   exact add_mem (h₁ m) (h₂ m)
@@ -538,7 +541,7 @@ private theorem exists_approx_term
   have hI₂ : I * I ^ (n + 1) = I ^ (n + 1 + 1) := by ring
   have hev : evalLevel I σ g h m (MvPolynomial.C o * Qy * Q') =
       (proj I m).comp σ o * Ideal.Quotient.mk (I ^ m) y * evalLevel I σ g h m Q' := by
-    simp only [evalLevel, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C]
+    simp only [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C]
     rw [← hQy m]
   have key : evalLevel I σ g h m (MvPolynomial.C o * Qy * Q') - Ideal.Quotient.mk (I ^ m) (r * y * x) =
       ((proj I m).comp σ o - Ideal.Quotient.mk (I ^ m) r) * Ideal.Quotient.mk (I ^ m) y *
@@ -560,14 +563,14 @@ private theorem exists_approx_term
 
 private theorem evalLevel_C_pi (π : W) (ϖ : R) (hσπ : σ π = algebraMap R (AdicCompletion I R) ϖ) (m : ℕ) :
     evalLevel I σ g h m (MvPolynomial.C π) = Ideal.Quotient.mk (I ^ m) ϖ := by
-  simp only [evalLevel, MvPolynomial.eval₂_C]
+  simp only [MvPolynomial.eval₂_C]
   exact proj_sigma_pi I σ π ϖ hσπ m
 
 private theorem evalLevel_X_zero (m : ℕ) : evalLevel I σ g h m (MvPolynomial.X 0) = Ideal.Quotient.mk (I ^ m) g := by
-  simp [evalLevel, MvPolynomial.eval₂_X]
+  simp [MvPolynomial.eval₂_X]
 
 private theorem evalLevel_X_one (m : ℕ) : evalLevel I σ g h m (MvPolynomial.X 1) = Ideal.Quotient.mk (I ^ m) h := by
-  simp [evalLevel, MvPolynomial.eval₂_X]
+  simp [MvPolynomial.eval₂_X]
 
 private theorem exists_div_and_approx (π : W) (ϖ : R) (hσπ : σ π = algebraMap R (AdicCompletion I R) ϖ)
     (hm : I = Ideal.span {ϖ, g, h})

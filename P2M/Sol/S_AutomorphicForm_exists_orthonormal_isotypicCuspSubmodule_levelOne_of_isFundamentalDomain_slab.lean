@@ -1,29 +1,19 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_eq_zero_of_toCarrier_eq_zero
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isAutomorphicFnAt_of_continuous
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_idempotent_cutProjector_of_isCompact
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_isCuspConstituent_forall_mem_iff_toCuspSubcarrier_mem_of_isIrreducibleCuspSubrep
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_isClosedCuspSubrep_topologicalClosure_map_toCuspSubcarrier_of_isCuspSubrep
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_ne_zero_mem_cuspKFiniteSubmodule_toCuspSubcarrier_mem_of_isClosedCuspSubrep_of_ne_bot
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_orthogonal_isIrreducibleCuspSubrep_sum_eq_of_apply_eq_smul
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_isArchBiFinite_flat_isCompactOperator_lift_rightConv_apply_ne_zero
-import Theorems.Thm_AutomorphicForm_isAutomorphicFnAt_of_isFundamentalDomain_of_isAutomorphicFnAt_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_cuspKFiniteSubmodule_le_cuspMemberSubmodule
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_AutomorphicForm_le_iSup_isotypicCuspSubmodule_inf_archCutSubmodule_of_finiteDimensional_of_forall_heckeCosetSum_mem
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_and_pairing_rightTranslate_eq_of_ideleNorm_det_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_eq_zero_of_toCarrier_eq_zero
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_le_iSup_isotypicCuspSubmodule_inf_archCutSubmodule_of_finiteDimensional_of_forall_heckeCosetSum_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_orthonormal_isotypicCuspSubmodule_levelOne_of_isFundamentalDomain_slab
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
@@ -61,14 +51,14 @@ private theorem weyl_diagPi_weyl_diagPi (ϖ : v.adicCompletionIntegers L)
     (weylR : GL (Fin 2) (v.adicCompletion L)) * diagPi ϖ hϖ0 * weylR * diagPi ϖ hϖ0
       = piScalar L v ϖ hϖ0 := by
   apply Units.ext
-  simp only [Units.val_mul, coe_diagPi]
+  simp only [Units.val_mul]
   show !![(0 : v.adicCompletion L), 1; 1, 0]
         * !![algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ, 0; 0, 1]
         * !![(0 : v.adicCompletion L), 1; 1, 0]
         * !![algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ, 0; 0, 1]
       = Matrix.diagonal fun _ => algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem diagPi_inv_eq (ϖ : v.adicCompletionIntegers L)
     (hϖ0 : algebraMap (v.adicCompletionIntegers L) (v.adicCompletion L) ϖ ≠ 0) :
@@ -265,8 +255,7 @@ private theorem isSlabFundamentalDomain_of_binders (hα : 0 < α) (hαβ : α < 
     (hΦ : IsFundamentalDomain (globalPoints (𝓞 K) K).range Φ
       ((adelicGLHaar (Fin 2) (𝓞 K) K).restrict
         {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β})) :
-    IsSlabFundamentalDomain K α β Φ := by
-  exact ⟨hα, hαβ, hΦs, hΦ⟩
+    IsSlabFundamentalDomain K α β Φ := ⟨hα, hαβ, hΦs, hΦ⟩
 
 private theorem pairing_zero_eq_slabPairing (a b : AdelicGL2 (𝓞 K) K → ℂ) :
     pairing K Φ 0 a b = slabPairing K Φ a b := by
@@ -384,7 +373,7 @@ private theorem exists_forall_slabPairing_rightTranslate_eq (hΦ₀ : IsSlabFund
     rw [hya g, inv_mul_cancel_left₀ hc0]
   have hrb : rightTranslate K y⁻¹ b = c⁻¹ • rightTranslate K r⁻¹ b := by
     funext g
-    simp only [Pi.smul_apply, smul_eq_mul, rightTranslate_apply]
+    simp only [Pi.smul_apply, smul_eq_mul]
     exact hyb g
   have hrb' : rightTranslate K r⁻¹ b = c • rightTranslate K y⁻¹ b := by
     funext g
@@ -453,7 +442,7 @@ private theorem exists_forall_mul_slabPairing_eq (hΦ₀ : IsSlabFundamentalDoma
       (fun i => (hκ (reps i) a b ha hb).1) b hb
     have hfun : (fun g => ∑ i, rightTranslate K (reps i) a g) = A • a := by
       funext g
-      simp only [rightTranslate_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [rightTranslate_apply, smul_eq_mul]
       exact haE g
     rw [hfun, slabPairing_smul_left] at hsum
     rw [hsum, Finset.sum_mul]
@@ -461,7 +450,7 @@ private theorem exists_forall_mul_slabPairing_eq (hΦ₀ : IsSlabFundamentalDoma
     obtain ⟨u, hu, u', hu', hrep⟩ := HeckePair.mem_doubleCoset_iff.1 (hsys.mem_doubleCoset i)
     have hinv : rightTranslate K (reps i)⁻¹ b = w • rightTranslate K (u'⁻¹ * u₁) (rightTranslate K gv b) := by
       funext g
-      simp only [Pi.smul_apply, smul_eq_mul, rightTranslate_apply]
+      simp only [Pi.smul_apply, rightTranslate_apply]
       have hg : g * (reps i)⁻¹ = centralScalar (𝓞 K) K z * (g * (u'⁻¹ * u₁) * gv) * (u₂ * u⁻¹) := by
         rw [← hrep, mul_inv_rev, mul_inv_rev, hgv]
         simp only [mul_assoc]
@@ -475,7 +464,7 @@ private theorem exists_forall_mul_slabPairing_eq (hΦ₀ : IsSlabFundamentalDoma
       (fun i => (hκ (reps i) b b hb hb).1)
     have hfun : (fun g => ∑ i, rightTranslate K (reps i) b g) = B • b := by
       funext g
-      simp only [rightTranslate_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [rightTranslate_apply, Pi.smul_apply]
       exact hbE g
     rw [hfun, slabPairing_smul_right] at hsum
     rw [hsum]
@@ -499,14 +488,12 @@ private theorem exists_forall_mul_slabPairing_eq (hΦ₀ : IsSlabFundamentalDoma
 private theorem mem_contMemberSubmodule_of_isIsotypicCuspFormAt
     (ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ) (N : Ideal (𝓞 K)) (S : Finset (HeightOneSpectrum (𝓞 K)))
     {π : HeckeEigensystem K ℂ} {a : AdelicGL2 (𝓞 K) K → ℂ} (ha : IsIsotypicCuspFormAt K (slabPins K Φ) ξ N S π a) :
-    a ∈ contMemberSubmodule K Φ ξ := by
-  exact ⟨(mem_memberSubmodule_iff K Φ ξ a).2 ha.smoothCusp.1.1, ha.continuous⟩
+    a ∈ contMemberSubmodule K Φ ξ := ⟨(mem_memberSubmodule_iff K Φ ξ a).2 ha.smoothCusp.1.1, ha.continuous⟩
 
 private theorem isotypicCuspSubmodule_le_contMemberSubmodule
     (ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ) (N : Ideal (𝓞 K)) (S : Finset (HeightOneSpectrum (𝓞 K)))
     (π : HeckeEigensystem K ℂ) :
-    isotypicCuspSubmodule K (slabPins K Φ) ξ N S π ≤ contMemberSubmodule K Φ ξ := by
-  exact Submodule.span_le.2 fun a ha => mem_contMemberSubmodule_of_isIsotypicCuspFormAt ξ N S ha
+    isotypicCuspSubmodule K (slabPins K Φ) ξ N S π ≤ contMemberSubmodule K Φ ξ := Submodule.span_le.2 fun a ha => mem_contMemberSubmodule_of_isIsotypicCuspFormAt ξ N S ha
 
 private theorem toRawCentral_b_eq_of_mem_cuspClasses (ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ)
     (N : Ideal (𝓞 K)) (S : Finset (HeightOneSpectrum (𝓞 K))) {π : HeckeEigensystem K ℂ}
@@ -1111,7 +1098,7 @@ private theorem toCarrier_mem_topologicalClosure_map_span_range (K : Type) [Fiel
         (toCarrier K hΦ₀ σ ξ)).topologicalClosure := by
     rintro _ ⟨_, ⟨ψ, hψW, rfl⟩, rfl⟩
     refine Submodule.le_topologicalClosure _ ?_
-    simp only [ContinuousLinearMap.coe_coe, Submodule.subtypeL_apply, toCuspSubcarrier_apply_coe]
+    simp only [ContinuousLinearMap.coe_coe, toCuspSubcarrier_apply_coe]
     exact Submodule.mem_map_of_mem (f := toCarrier K hΦ₀ σ ξ)
       (show (⟨(ψ : AdelicGL2 (𝓞 K) K → ℂ), ψ.2.1.1.1⟩ : ↥(memberSubmodule K Φ ξ)) ∈
         (Submodule.span ℂ (Set.range b)).comap (memberSubmodule K Φ ξ).subtype from hψW)

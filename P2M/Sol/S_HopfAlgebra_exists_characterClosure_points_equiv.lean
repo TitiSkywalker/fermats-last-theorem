@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_FiniteFlat_SchematicClosure
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
-import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_FiniteFlat_SchematicClosure
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
+public import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_characterClosure_points_equiv
 
 set_option autoImplicit false
@@ -68,8 +73,7 @@ theorem evalPair_map_mk (S : Set (A →ₐ[F] L)) (ν ν' : A →ₐ[F] L) (hν 
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul a b =>
-    simp only [evalPair, AlgHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.map_tmul,
-      Ideal.Quotient.mkₐ_eq_mk]
+    simp only [evalPair, AlgHom.coe_comp, Function.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
     rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
@@ -113,7 +117,7 @@ theorem dualDistrib_tmul_eq_comp_map (I : Ideal A) (θ θ' : Module.Dual F A)
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul a b =>
-    simp only [TensorProduct.dualDistrib_apply, Algebra.TensorProduct.map_tmul, Ideal.Quotient.mkₐ_eq_mk]
+    simp only [TensorProduct.dualDistrib_apply, Algebra.TensorProduct.map_tmul]
     rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
@@ -159,7 +163,7 @@ private abbrev _root_.P2MMultE.ptSet (S : Submonoid (WithConv (A →ₐ[F] L))) 
 p2m_export "P2MMultE" "ptSet"
 theorem mem_ptSet {S : Submonoid (WithConv (A →ₐ[F] L))} (ν : ↥S) : WithConv.ofConv ν.1 ∈ ptSet S := by
   show WithConv.toConv (WithConv.ofConv ν.1) ∈ S
-  simpa using ν.2
+  exact ν.2
 
 abbrev QS (S : Submonoid (WithConv (A →ₐ[F] L))) : Type _ := HopfAlgebra.pointQuot S
 
@@ -298,7 +302,7 @@ theorem mul'_map_ptQL_distribBaseChange (ν ν' : ↥S) (c : L) (t : QS S ⊗[F]
   | tmul q₁ q₂ =>
     rw [TensorProduct.AlgebraTensorModule.distribBaseChange_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply,
       TensorProduct.map_tmul, LinearMap.mul'_apply]
-    simp only [AlgHom.toLinearMap_apply, ptQL_tmul, one_mul]
+    simp only [AlgHom.toLinearMap_apply, ptQL_tmul]
     ring
   | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, mul_add, hx, hy]
 
@@ -390,7 +394,7 @@ theorem dualBC_tmul_tmul (c : L) (φ : Module.Dual F (QS S)) (c' : L) (q : QS S)
     simp [dualBC, LinearMap.ringLmapEquivSelf_symm_apply]
   rw [h1, LinearMap.smul_apply, smul_eq_mul]
   congr 1
-  simp [Module.Dual.baseChange, Algebra.smul_def, mul_comm]
+  simp [Algebra.smul_def, mul_comm]
 
 end DualSide
 
@@ -569,7 +573,7 @@ theorem evalBasis_apply [Finite ↥S] (hev : Function.Bijective (evQ S)) (ν : �
   classical
   apply LinearMap.ext; intro x
   simp only [evalBasis, Module.Basis.map_apply, LinearEquiv.dualMap_apply, Module.Basis.dualBasis_apply,
-    Pi.basisFun_repr, AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply]
+    AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply]
   rw [← evQ_eq_ptQL]
   rfl
 
@@ -1039,7 +1043,7 @@ theorem pairing_map_jL_comul (h : IPtHyp S) (z : L ⊗[O] ↥(ES h)) (x y : L �
       | tmul c₂ a' =>
         trans ∑ i ∈ rr.index, jL h ((1 : L) ⊗ₜ[O] rr.left i) (c₁ ⊗ₜ[O] a) * jL h (c ⊗ₜ[O] rr.right i) (c₂ ⊗ₜ[O] a')
         · rw [hco, map_sum]
-          simp only [TensorProduct.map_tmul, AlgHom.toLinearMap_apply]
+          simp only [TensorProduct.map_tmul]
           erw [map_sum]
           rw [map_sum, LinearMap.sum_apply]
           refine Finset.sum_congr rfl fun i _ => ?_

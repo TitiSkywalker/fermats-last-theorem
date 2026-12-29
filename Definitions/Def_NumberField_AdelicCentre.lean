@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory
 open scoped Pointwise

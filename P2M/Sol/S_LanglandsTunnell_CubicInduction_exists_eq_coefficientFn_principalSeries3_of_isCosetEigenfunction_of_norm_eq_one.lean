@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_spherical_mem_principalSeries3_isCosetEigenfunction
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittakerFunctional3_spherical_ne_zero_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn_of_apply_one_eq_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_spherical_mem_principalSeries3_isCosetEigenfunction
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittakerFunctional3_spherical_ne_zero_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_ne_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn_of_apply_one_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_coefficientFn_principalSeries3_of_isCosetEigenfunction_of_norm_eq_one
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -93,7 +98,7 @@ theorem coefficientFn_apply (Λ : ↥(principalSeries3 v χ) →ₗ[ℂ] ℂ) (f
     coefficientFn Λ f g = Λ (Rsub g f) := rfl
 
 theorem Rsub_one (f : ↥(principalSeries3 v χ)) : Rsub 1 f = f := by
-  apply Subtype.ext; funext x; simp [gl3AmbientRightTranslate_apply]
+  apply Subtype.ext; funext x; simp
 
 theorem Rsub_mul (a b : LocalGL3 v) (f : ↥(principalSeries3 v χ)) : Rsub (a * b) f = Rsub a (Rsub b f) := by
   apply Subtype.ext; exact gl3AmbientRightTranslate_mul_apply a b f
@@ -126,7 +131,7 @@ theorem isRightInvariant_coefficientFn (Λ : ↥(principalSeries3 v χ) →ₗ[�
   congr 1
   apply Subtype.ext
   funext x
-  simp only [coe_Rsub, gl3AmbientRightTranslate_apply]
+  simp only [coe_Rsub]
   exact hf _ u hu
 
 theorem isCosetEigenfunction_coefficientFn (Λ : ↥(principalSeries3 v χ) →ₗ[ℂ] ℂ) (f : ↥(principalSeries3 v χ))
@@ -139,7 +144,7 @@ theorem isCosetEigenfunction_coefficientFn (Λ : ↥(principalSeries3 v χ) →�
     apply Subtype.ext
     rw [Submodule.coe_sum, Submodule.coe_smul]
     funext x
-    simp only [Finset.sum_apply, coe_Rsub, gl3AmbientRightTranslate_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Finset.sum_apply, gl3AmbientRightTranslate_apply, Pi.smul_apply, smul_eq_mul]
     have := hf ι reps hreps (x * g)
     simp only [cosetSum, mul_assoc] at this ⊢
     exact this
@@ -155,7 +160,7 @@ theorem centralGen_mul_comm (x : LocalGL3 v) : centralGen v * x = x * centralGen
   have hd : (Matrix.diagonal ![varpi v, varpi v, varpi v] : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       varpi v • (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp
   rw [hc, hd, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
 
 theorem central_coefficientFn (Λ : ↥(principalSeries3 v χ) →ₗ[ℂ] ℂ) (f : ↥(principalSeries3 v χ)) (e : ℂ)
@@ -201,7 +206,7 @@ theorem central_sub_smul (e : ℂ) (h : ∀ g : LocalGL3 v, W (centralGen v * g)
 theorem isGL3PsiWhittakerFn_sub_smul (h : IsGL3PsiWhittakerFn ψv W) (h' : IsGL3PsiWhittakerFn ψv W') :
     IsGL3PsiWhittakerFn ψv (W - c • W') := by
   intro x y z g
-  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, h x y z g, h' x y z g]
+  simp only [Pi.sub_apply, Pi.smul_apply, h x y z g, h' x y z g]
   ring
 
 end Closure
@@ -283,7 +288,7 @@ theorem solution
         · rw [upperUnipotent3_coe]
           fin_cases i <;> fin_cases j <;> simp [hx]
         · rw [hinv]
-          fin_cases i <;> fin_cases j <;> simp [hx, Valuation.map_neg]
+          fin_cases i <;> fin_cases j <;> simp [hx]
       have h2 := hU 1 _ hmem
       rw [one_mul] at h2
       rw [h2] at h
@@ -293,7 +298,7 @@ theorem solution
     obtain ⟨f, hf1, hfK, hfT₁, hfT₂, hfZ⟩ := LanglandsTunnell.CubicInduction.exists_spherical_mem_principalSeries3_isCosetEigenfunction v χ hχunr
     simp only [hχϖ] at hfT₁ hfT₂ hfZ
     obtain ⟨Λ, hΛne, hΛ⟩ := LanglandsTunnell.CubicInduction.exists_isWhittakerFunctional3_ne_zero v χ hχlc ψv
-      ⟨0, fun x hx => hψ0 x (by simpa using hx)⟩
+      ⟨0, fun x hx => hψ0 x (hx)⟩
     have hΛf : Λ f ≠ 0 := LanglandsTunnell.CubicInduction.whittakerFunctional3_spherical_ne_zero_of_norm_eq_one v χ hχunr hχu f hf1 hfK ψv hψ0 hψ1 Λ hΛ hΛne
 
     set W' : LocalGL3 v → ℂ := coefficientFn Λ f with hW'

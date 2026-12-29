@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_locallyIntegrable_log_modulus
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_locallyIntegrable_log_modulus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_forall_integrableOn_and_setIntegral_one_add_abs_log_norm_le_of_surjective
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -38,7 +43,7 @@ theorem oneDim [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicComplet
 
   have hball1 : {z : (v.adicCompletion K) | ‖z‖ ≤ 1} = (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
     ext z
-    simp only [Set.mem_setOf_eq, SetLike.mem_coe, HeightOneSpectrum.mem_adicCompletionIntegers]
+    simp only [Set.mem_setOf_eq, SetLike.mem_coe]
     exact Valued.toNormedField.norm_le_one_iff
   have hball1c : IsCompact {z : (v.adicCompletion K) | ‖z‖ ≤ 1} := by
     rw [hball1]; exact isCompact_iff_compactSpace.2 (NumberField.AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 K) K v)
@@ -140,7 +145,7 @@ theorem oneDim [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicComplet
         have hL : 0 ≤ |Real.log R| := abs_nonneg _
         have hP : 0 ≤ |Real.log ‖ϖ‖| := abs_nonneg _
         have hX : (1 + |Real.log R| + |Real.log ‖ϖ‖|) * m₁ + Φ₁ ≤ (m₁ * (1 + |Real.log ‖ϖ‖|) + Φ₁) * (1 + |Real.log R|) := by
-          nlinarith [mul_nonneg hm₁0 (mul_nonneg hP hL), mul_nonneg hΦ₁0 hL]
+          linarith [mul_nonneg hm₁0 (mul_nonneg hP hL), mul_nonneg hΦ₁0 hL]
         have hX0 : 0 ≤ (1 + |Real.log R| + |Real.log ‖ϖ‖|) * m₁ + Φ₁ := by positivity
         exact mul_le_mul hrR.le hX hX0 (by positivity)
     _ = (m₁ * (1 + |Real.log ‖ϖ‖|) + Φ₁) * ‖ϖ‖⁻¹ * R * (1 + |Real.log R|) := by ring
@@ -171,7 +176,7 @@ theorem solution
   let m : ℕ := Module.finrank (v.adicCompletion K) W
   let bW := Module.finBasis (v.adicCompletion K) W
   have hπmem : ∀ z : E, z - lam z • e₀ ∈ W := fun z => by
-    simp [W, LinearMap.mem_ker, map_sub, map_smul, he₀]
+    simp [W, LinearMap.mem_ker, map_smul, he₀]
   let π : E →ₗ[(v.adicCompletion K)] W := LinearMap.codRestrict W (LinearMap.id - (LinearMap.toSpanSingleton (v.adicCompletion K) E e₀).comp lam) (fun z => hπmem z)
   let P := (v.adicCompletion K) × (Fin m → (v.adicCompletion K))
   let f : E →ₗ[(v.adicCompletion K)] P := LinearMap.prod lam (bW.equivFun.toLinearMap.comp π)
@@ -239,7 +244,7 @@ theorem solution
     have h2 : IntegrableOn (fun _ : Fin m → (v.adicCompletion K) => (1 : ℝ)) Y μQ := integrableOn_const hYfin
     have := Integrable.mul_prod h1 h2
     rw [Measure.prod_restrict] at this
-    simp [F] at this
+    simp at this
     exact this
   have hrs : (c • μP).restrict (Bx ×ˢ Y) = (c : ENNReal) • μP.restrict (Bx ×ˢ Y) := by
     rw [Measure.restrict_smul]; rfl

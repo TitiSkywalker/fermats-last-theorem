@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_ModularCurve_siegelFun_specialLinearGroup_smul
-import Theorems.Thm_ModularCurve_SiegelUnit_siegelFun_add_level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Theorems.Thm_ModularCurve_siegelFun_specialLinearGroup_smul
+public import Theorems.Thm_ModularCurve_SiegelUnit_siegelFun_add_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
 
 set_option autoImplicit false

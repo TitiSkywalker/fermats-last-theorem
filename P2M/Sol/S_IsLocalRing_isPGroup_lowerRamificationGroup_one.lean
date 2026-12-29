@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
-import Theorems.Thm_IsLocalRing_pow_mem_lowerRamificationGroup_succ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroupDepth
+public import Theorems.Thm_IsLocalRing_pow_mem_lowerRamificationGroup_succ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isPGroup_lowerRamificationGroup_one
 
 set_option autoImplicit false
@@ -25,4 +30,4 @@ theorem solution
       exact IsLocalRing.pow_mem_lowerRamificationGroup_succ hp (Nat.succ_le_succ (Nat.zero_le k)) ih
   have h := key N
   rw [hN (N + 1) (Nat.le_succ N), Subgroup.mem_bot] at h
-  exact Subtype.ext (by simpa using h)
+  exact Subtype.ext (h)

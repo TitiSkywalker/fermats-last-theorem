@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_eq_of_baseAut_eq_of_forall_smul_place_eq
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_eq_of_baseAut_eq_of_forall_smul_place_eq
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_diamondAutHBar_apply_eq_self_of_coe_eq_coeffEmb_of_mem_gamma0
+public import Theorems.Thm_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_atkinLehner_swap_and_exists_coe_eq_modularUnitSeries_and_isInftySide_smul_iff_isZeroSide_of_wgen
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
@@ -41,7 +41,7 @@ theorem hasValue_iff_ord (v : Place K F) (g : F) (a : K) :
     have hmem : g - algebraMap K F a ∈ v.toValuationSubring := sub_mem hg (v.algebraMap_mem' a)
     have hres : residue v.toValuationSubring ⟨g - algebraMap K F a, hmem⟩ = 0 := by
       have hx : (⟨g - algebraMap K F a, hmem⟩ : v.toValuationSubring) = ⟨g, hg⟩ - algebraMap K v.toValuationSubring a := by
-        apply Subtype.ext; simp [Place.coe_algebraMap]
+        apply Subtype.ext; simp
       rw [hx, map_sub, hr, Place.residue_algebraMap, sub_self]
     have hmax : (⟨g - algebraMap K F a, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
       rw [← IsLocalRing.residue_eq_zero_iff]; exact hres
@@ -58,7 +58,7 @@ theorem hasValue_iff_ord (v : Place K F) (g : F) (a : K) :
       rw [this]; exact add_mem hmem (v.algebraMap_mem' a)
     refine ⟨hg, ?_⟩
     have hx : (⟨g, hg⟩ : v.toValuationSubring) = ⟨g - algebraMap K F a, hmem⟩ + algebraMap K v.toValuationSubring a := by
-      apply Subtype.ext; simp [Place.coe_algebraMap]
+      apply Subtype.ext; simp
     rw [hx, map_add, (IsLocalRing.residue_eq_zero_iff _).mpr hmax, zero_add, Place.residue_algebraMap]
 
 theorem ord_algEquiv_smul (σ : F ≃ₐ[K] F) (P : Place K F) (g : F) : (σ • P).ord g = P.ord (σ.symm g) := by
@@ -114,13 +114,13 @@ theorem smul_smul_smul_place_eq
   have h₁ : toX 𝔛 y₁ = toX 𝔛 y₂ ≫ 𝔛.w.hom := toX_push 𝔛 _ _ _
   have h₀ : toX 𝔛 y = toX 𝔛 y₁ ≫ 𝔛.w.hom := toX_push 𝔛 _ _ _
   have e₂ : 𝔛.Meta.pointEquivPlace y₂ = SemilinearAut.ofAlgAut θ • 𝔛.Meta.pointEquivPlace y₁ :=
-    hwgen y₁ y₂ (by simpa only [toX, Category.assoc] using h₁.symm)
+    hwgen y₁ y₂ (by simpa only [Category.assoc] using h₁.symm)
   have e₁ : 𝔛.Meta.pointEquivPlace y₁ = SemilinearAut.ofAlgAut θ • 𝔛.Meta.pointEquivPlace y :=
-    hwgen y y₁ (by simpa only [toX, Category.assoc] using h₀.symm)
+    hwgen y y₁ (by simpa only [Category.assoc] using h₀.symm)
   have hyd : toX 𝔛 y = toX 𝔛 y₂ ≫ (𝔛.dia d).hom := by
     rw [h₀, h₁, Category.assoc, 𝔛.w_sq d hd]
   have e₀ : 𝔛.Meta.pointEquivPlace y = SemilinearAut.ofAlgAut (diamondAutHBar M H d) • 𝔛.Meta.pointEquivPlace y₂ :=
-    𝔛.dia_generic d y₂ y (by simpa only [toX, Category.assoc] using hyd)
+    𝔛.dia_generic d y₂ y (by simpa only [Category.assoc] using hyd)
   rw [← e₀, ← e₁, ← e₂]
 
 theorem apply_apply_diamond_eq

@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
+public import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isUnit_map_residue_nthSeries_eq_mul_X_pow_of_isDrinfeldBasisAdic_zero
 
 set_option autoImplicit false
@@ -89,8 +91,8 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hbX.symm
-    · simpa using hb0.symm
+    · exact hbX.symm
+    · exact hb0.symm
   · have ha : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R₀) :=
       MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
         fin_cases s
@@ -101,8 +103,8 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hb0.symm
-    · simpa using hbX.symm
+    · exact hb0.symm
+    · exact hbX.symm
 
 end Values
 

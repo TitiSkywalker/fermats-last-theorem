@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_natCard_dvd_finrank_of_forall_exists_comp_algEquiv_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem kerPt_injective : Function.Injective (kerPt (k := k) (B := B)) := by
   have hker : RingHom.ker φ.toRingHom = RingHom.ker ψ.toRingHom := congrArg PrimeSpectrum.asIdeal h
   apply AlgHom.ext
   intro x
-  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp [RingHom.mem_ker]
+  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp
   rw [hker] at h1
   simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, AlgHom.commutes] at h1
   exact (sub_eq_zero.1 h1).symm

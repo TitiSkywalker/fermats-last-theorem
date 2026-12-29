@@ -1,14 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_integral_conj_diagUnits2_mul_unipotentGL2_eq_of_isCompact
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -105,7 +105,7 @@ theorem coe_theta3 (a t : (Kinf)ˣ) (x : Kinf) :
     ((theta3 K a t x : GA) : Matrix (Fin 2) (Fin 2) Kinf) = !![(a : Kinf), (a : Kinf) * x; 0, (a : Kinf) * t] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [theta3, diagUnits2, unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [theta3, unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem conjM_archEntries3 (k : GA) (a t : (Kinf)ˣ) (x : Kinf) :
     conjM K (archEntries K k) (archEntries K k⁻¹)
@@ -221,7 +221,7 @@ theorem inv_entries_of_upper {g : GA} (hg : (g : Matrix (Fin 2) (Fin 2) Kinf) 1 
     obtain ⟨a, ha⟩ := h00u
     rw [← ha] at e10
     have := congrArg (· * (a⁻¹ : (Kinf)ˣ).val) e10
-    simpa [mul_assoc] using this
+    simpa using this
   refine ⟨?_, ?_⟩
   · have h := congrFun (congrFun h1 0) 0
     rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg, mul_zero, add_zero, Matrix.one_apply_eq] at h
@@ -295,7 +295,7 @@ theorem Lam3_mem_U3 {g : GA} (hg : (g : Matrix (Fin 2) (Fin 2) Kinf) 1 0 = 0) : 
     simp only [Lam3, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
     exact h11u.mul hi00
   · show IsUnit ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (Lam3 K g 1))
-    simp only [Lam3, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
+    simp only [Lam3, Matrix.cons_val_one, Matrix.cons_val_zero, RingEquiv.symm_apply_apply]
     exact h00u
 
 theorem continuous_archEntries' : Continuous (archEntries K : GA → Fin 2 → Fin 2 → MS) :=
@@ -425,7 +425,7 @@ theorem main_aux3
       have h1 : χp ![InfiniteAdeleRing.ringEquiv_mixedSpace K (t : Kinf), InfiniteAdeleRing.ringEquiv_mixedSpace K (a : Kinf), InfiniteAdeleRing.ringEquiv_mixedSpace K x] = 1 :=
         hχp1 _ ⟨_, hT, Lam3_theta3 K a t x⟩
       rw [h1]
-      simp only [mul_one, Complex.ofReal_one, one_mul]
+      simp only [Complex.ofReal_one, one_mul]
   have hGval : ∀ (a t : (Kinf)ˣ) (x : Kinf),
       G ![InfiniteAdeleRing.ringEquiv_mixedSpace K (t : Kinf), InfiniteAdeleRing.ringEquiv_mixedSpace K (a : Kinf), InfiniteAdeleRing.ringEquiv_mixedSpace K x] =
         ∫ k : Kc, fa ((k : GA)⁻¹ * (diagUnits2 a (a * t) * unipotentGL2 x) * (k : GA)) ∂κ := by

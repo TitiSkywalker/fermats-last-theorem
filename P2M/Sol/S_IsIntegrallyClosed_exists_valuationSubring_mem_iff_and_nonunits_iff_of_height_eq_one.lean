@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem solution
         have h2 := Ideal.height_add_one_le_of_lt_of_isPrime hqlt
         rw [hP] at h2
         rw [Ideal.height_bot, zero_add] at h1
-        have h3 : (1 : ℕ∞) + 1 ≤ 1 := (add_le_add_left h1 1).trans (by simpa [add_comm] using h2)
+        have h3 : (1 : ℕ∞) + 1 ≤ 1 := (add_le_add_left h1 1).trans (by simpa using h2)
         exact absurd h3 (by decide)
       apply hQ0
       rw [← hQq, hqbot, Ideal.map_bot]
@@ -147,7 +153,7 @@ theorem solution
       obtain ⟨g, hg⟩ := Ideal.mem_span_singleton'.mp hfm
       refine ⟨(g : K), g.2, ?_⟩
       have := congrArg (fun z : ↥D => (z : K)) hg
-      simp only [MulMemClass.coe_mul] at this
+      simp only at this
       rw [← this, mul_comm]
       rfl
   ·

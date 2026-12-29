@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_closure_genericFibre_iso_of_isClosedImmersion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_closure_genericFibre_iso_of_isClosedImmersion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_finite_flat_closedSubgroupScheme_of_torsion_genericFibre
 
 universe u
@@ -71,8 +75,7 @@ theorem solution
     Subtype.ext (Category.id_comp _)
   rw [hx] at hNu
   have hNu' := congrArg (fun p => (RelativeGroupLaw.baseChangePointToBase (specGenericFibreInclusion R K) p).1) hNu
-  simp only [nsmul_bc, RelativeGroupLaw.baseChangePointToBase_one, nsmul_coe,
-    RelativeGroupLaw.baseChangePointToBase_coe] at hNu'
+  simp only [nsmul_bc, RelativeGroupLaw.baseChangePointToBase_one, nsmul_coe] at hNu'
   rw [one_coe (gK ≫ specGenericFibreInclusion R K)] at hNu'
 
   haveI : IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by

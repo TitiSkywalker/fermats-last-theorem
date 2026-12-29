@@ -1,29 +1,26 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
-import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_exists_eq_XYIdeal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
-import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_PeriodPair_exists_differentiable_toPoint_comp_eq_pointMapOfPushforward_toPoint
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
+public import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_isMaximal
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_XYIdeal_ne_bot
+public import Theorems.Thm_WeierstrassCurve_Affine_hasPrincipalDivisors_functionField
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_PeriodPair_exists_differentiable_toPoint_comp_eq_pointMapOfPushforward_toPoint
+public import Theorems.Thm_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_natCard_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_scale_lattice_subset_and_sublatticeIndex_eq_and_isAddCyclic_sublatticeQuotient
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-simp] WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff
@@ -357,7 +354,7 @@ private theorem _root_.PeriodPair.exists_smul_mem_and_apply_eq_of_forall_sub_mem
       ring
     intro z
     have h := is_const_of_deriv_eq_zero hG hG' z 0
-    simp only [mul_zero, sub_zero] at h
+    simp only [mul_zero] at h
     linear_combination h
 
   refine ⟨α, fun l hl => ?_, haffine⟩
@@ -378,8 +375,7 @@ private def mulLeftR (a : ℂ) : ℂ →ₗ[ℝ] ℂ := Algebra.lmul ℝ ℂ a
 @[scoped simp] private theorem mulLeftR_apply (a z : ℂ) : mulLeftR a z = a * z := rfl
 
 private theorem mulLeftR_injective {a : ℂ} (ha : a ≠ 0) :
-    Function.Injective (mulLeftR a) := fun _ _ h => by
-  simpa using mul_left_cancel₀ ha h
+    Function.Injective (mulLeftR a) := fun _ _ h => mul_left_cancel₀ ha h
 
 private def mulLeftZ (a : ℂ) : ℂ →ₗ[ℤ] ℂ := (mulLeftR a).restrictScalars ℤ
 
@@ -1303,7 +1299,7 @@ theorem kw_surgehgf4_kqe_map_fst (φ : ZMod N × ZMod N →+ ZMod N) (x : ZMod N
     φ (x, 0) = x * φ (1, 0) := by
   have _ := kw_surgehgf4_kqe_axiomAnchor
   have hx : ((x, 0) : ZMod N × ZMod N) = x.val • ((1, 0) : ZMod N × ZMod N) := by
-    simp [Prod.smul_mk, nsmul_eq_mul, ZMod.natCast_val]
+    simp [Prod.smul_mk, ZMod.natCast_val]
   rw [hx, map_nsmul, nsmul_eq_mul, ZMod.natCast_val, ZMod.cast_id']
   rfl
 
@@ -1311,7 +1307,7 @@ theorem kw_surgehgf4_kqe_map_snd (φ : ZMod N × ZMod N →+ ZMod N) (y : ZMod N
     φ (0, y) = y * φ (0, 1) := by
   have _ := kw_surgehgf4_kqe_axiomAnchor
   have hy : ((0, y) : ZMod N × ZMod N) = y.val • ((0, 1) : ZMod N × ZMod N) := by
-    simp [Prod.smul_mk, nsmul_eq_mul, ZMod.natCast_val]
+    simp [nsmul_eq_mul, ZMod.natCast_val]
   rw [hy, map_nsmul, nsmul_eq_mul, ZMod.natCast_val, ZMod.cast_id']
   rfl
 
@@ -1448,7 +1444,7 @@ theorem kw_surgehgf4_kqe_ker_toZModSq :
     have heq : (⟨(l : ℂ), l.2⟩ : M.lattice) = (N : ℤ) • M.latticeEquivProd.symm (a, b) := by
       apply M.latticeEquivProd.injective
       rw [map_zsmul, LinearEquiv.apply_symm_apply, ← hpdef]
-      ext <;> simp [ha, hb, mul_comm]
+      ext <;> simp [ha, hb]
     have hcoe : (l : ℂ) = (N : ℂ) * (M.latticeEquivProd.symm (a, b) : ℂ) := by
       have := congrArg Subtype.val heq
       simp only [SetLike.val_smul, zsmul_eq_mul, Int.cast_natCast] at this
@@ -1539,7 +1535,7 @@ theorem kw_surgehgf4_kqe_ker_Psi :
   · rintro ⟨v, hv, hav⟩
     refine ⟨v, hv, ?_⟩
     have hav' : (α : ℂ) * (l : ℂ) = (N : ℂ) * v := by
-      have := hav; simpa [Units.val_mk0] using this
+      have := hav; simpa using this
     rw [kw_surgehgf4_hID_dualUnit_val, hcard,
       show (l : ℂ) = (α : ℂ)⁻¹ * ((α : ℂ) * (l : ℂ)) from
         (inv_mul_cancel_left₀ α.ne_zero _).symm,

@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_of_det_eq_mul_zpow
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
-import Theorems.Thm_CerednikDrinfeld_Mumford_fg_of_finite_stabilizer_of_finite_quotVert_of_finite_quotEdge
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_mem_typePreserving_iff_even_of_det_eq_mul_zpow
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_quotEdge_of_finite_quotVert
+public import Theorems.Thm_CerednikDrinfeld_Mumford_fg_of_finite_stabilizer_of_finite_quotVert_of_finite_quotEdge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_treeLattice_facts_map_evenPart
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 
@@ -32,7 +35,7 @@ theorem relIndex_ne_zero_of_even {G : Type} [Group G] (χ : G →* Multiplicativ
     change Multiplicative.ofAdd (((Multiplicative.toAdd (χ (x : G))) : ℤ) : ZMod 2) = 1 ↔ _
     rw [ofAdd_eq_one]
     have h := ZMod.intCast_zmod_eq_zero_iff_dvd (Multiplicative.toAdd (χ (x : G))) 2
-    simpa using h
+    exact h
   have hker : ψ.ker = Γ'.subgroupOf Γ := by
     ext x
     rw [MonoidHom.mem_ker, Subgroup.mem_subgroupOf, hΓ', hψ]

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_HeckeU
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_HeckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -43,6 +49,6 @@ noncomputable def heckeT (R : Type*) [CommRing R] (ℓ : ℕ) (hℓ : 0 < ℓ) (
 theorem coeff_heckeT (R : Type*) [CommRing R] (ℓ : ℕ) (hℓ : 0 < ℓ) (k : ℕ) (f : LaurentSeries R) (n : ℤ) :
     (heckeT R ℓ hℓ k f).coeff n =
       f.coeff (ℓ * n) + (ℓ : R) ^ (k - 1) * (if (ℓ : ℤ) ∣ n then f.coeff (n / ℓ) else 0) := by
-  simp [heckeT, coeff_heckeU, coeff_heckeV]
+  simp [heckeT, coeff_heckeV]
 
 end LaurentSeries

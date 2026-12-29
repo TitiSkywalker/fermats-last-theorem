@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_normOneTorus_hopfIdeal_quotient_of_powerPair
 
 set_option maxHeartbeats 24000000
@@ -78,7 +84,7 @@ theorem solution
   have hSeq2 : S₀ P * Q + S₀ Q * P = 0 := by
     have h := hSax Q
     rw [show Δ₀ Q = P ⊗ₜ[K] Q + Q ⊗ₜ[K] P from hcQ] at h
-    simp only [map_add, LinearMap.rTensor_tmul, LinearMap.mul'_apply] at h
+    simp only [map_add, LinearMap.rTensor_tmul] at h
     rw [show (ε₀ Q : K) = 0 from hεQ, map_zero] at h
     exact h
   have hSP : S₀ P = P := by

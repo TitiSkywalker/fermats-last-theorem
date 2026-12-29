@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensor_hom_ext_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensor_hom_ext_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_hasValue_tensor
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -79,7 +84,7 @@ theorem scalarEnd_tensor (r r' : Γ(X, ⊤)) (P Q : X.Modules) :
   rw [AlgebraicGeometry.Scheme.Modules.tensorHom_app_tensorSections_monoidalV2, scalarEnd_app, scalarEnd_app, scalarEnd_app,
     Scheme.Modules.tensorSections_smul_left, Scheme.Modules.tensorSections_smul_right, smul_smul]
   congr 1
-  simp only [resTop, map_mul]
+  simp only [map_mul]
 
 theorem isBaseScalar_conj (f : X ⟶ Spec (CommRingCat.of R)) {P Q : X.Modules} (e : Q ≅ P) {σ : P ⟶ P} {c : R}
     (h : IsBaseScalar f σ c) : IsBaseScalar f (e.hom ≫ σ ≫ e.inv) c := by
@@ -90,7 +95,7 @@ theorem isBaseScalar_tensor (f : X ⟶ Spec (CommRingCat.of R)) {P Q : X.Modules
     (hσ : IsBaseScalar f σ c) (hτ : IsBaseScalar f τ c') : IsBaseScalar f (σ ⊗ₘ τ) (c * c') := by
   rw [eq_scalarEnd f hσ, eq_scalarEnd f hτ, scalarEnd_tensor]
   have : bconst f c * bconst f c' = bconst f (c * c') := by
-    simp only [bconst, ← map_mul]
+    simp only [← map_mul]
   rw [this]
   exact isBaseScalar_scalarEnd f (c * c') _
 
@@ -112,7 +117,7 @@ theorem transportIso_tensorObj {T : X ⟶ X} {q : X ⟶ Y} (h : T ≫ q = q) (M 
   unfold transportIso
   rw [AlgebraicGeometry.Scheme.Modules.pullbackComp_app_tensorObj T q M M', pullbackCongr_app_tensorObj h M M']
   ext
-  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, tensorIso_hom, Category.assoc, Iso.inv_hom_id_assoc,
+  simp only [Iso.trans_hom, Iso.symm_hom, tensorIso_hom, Category.assoc, Iso.inv_hom_id_assoc,
     tensorHom_comp_tensorHom_assoc]
 
 theorem pullback_map_tensorHom (T : X ⟶ X) {A B A' B' : X.Modules} (φ : A ⟶ B) (ψ : A' ⟶ B') :
@@ -133,10 +138,10 @@ theorem discrepancy_tensor {T : X ⟶ X} {q : X ⟶ Y} (h : T ≫ q = q) {N M N'
       (Scheme.Modules.pullbackTensorObjIso q M M').hom ≫ ((discrepancy h β).hom ⊗ₘ (discrepancy h β').hom) ≫
         (Scheme.Modules.pullbackTensorObjIso q M M').inv := by
   simp only [discrepancy, translateIso, transportIso_tensorObj, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv,
-    Functor.mapIso_hom, Functor.mapIso_inv, tensorIso_hom, tensorIso_inv, Iso.trans_assoc, Category.assoc,
+    Functor.mapIso_hom, Functor.mapIso_inv, tensorIso_hom, tensorIso_inv, Category.assoc,
     Functor.map_comp, pullback_map_tensorHom]
-  simp only [Iso.inv_hom_id_assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id]
-  simp only [CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_assoc, Category.assoc, tensorHom_comp_tensorHom_assoc,
+  simp only [← Functor.map_comp_assoc, Iso.inv_hom_id]
+  simp only [CategoryTheory.Functor.map_id, Category.id_comp, Iso.inv_hom_id_assoc, tensorHom_comp_tensorHom_assoc,
     tensorHom_comp_tensorHom]
 
 end TV22

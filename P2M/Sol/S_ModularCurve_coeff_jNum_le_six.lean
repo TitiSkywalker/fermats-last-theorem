@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_jNum_le_six
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem LowCoeffs.invOfUnit {u : R⟦X⟧} {L V : List R} (hu : LowCoeffs u L) (
   have huw : u * w = 1 := PowerSeries.mul_invOfUnit u 1 (by rw [hc]; rfl)
 
   set Vp : R⟦X⟧ := PowerSeries.mk fun i => V.getD i 0 with hVp
-  have hVpL : LowCoeffs Vp V := fun i _ => by simp [hVp, coeff_mk]
+  have hVpL : LowCoeffs Vp V := fun i _ => by simp [hVp]
   have h1 : LowCoeffs (u * Vp) (1 :: List.replicate (L.length - 1) 0) :=
     (hu.mul hVpL).congr (by rw [hconv])
   have h1' : LowCoeffs (1 : R⟦X⟧) (1 :: List.replicate (L.length - 1) 0) := LowCoeffs.one _
@@ -174,7 +180,7 @@ theorem lowCoeffs_etaProd : LowCoeffs etaProd [1, -1, -1, 0, 0, 1, 0] := by
   intro i hi
   simp only [List.length_cons, List.length_nil] at hi
   rw [coeff_etaProd_eq_coeff_prod_range 7 i (by omega)]
-  exact hP i (by simpa using hi)
+  exact hP i (hi)
 
 theorem lowCoeffs_dedekindEtaUnit : LowCoeffs dedekindEtaUnit [1, -24, 252, -1472, 4830, -6048, -16744] := by
   have e1 := lowCoeffs_etaProd

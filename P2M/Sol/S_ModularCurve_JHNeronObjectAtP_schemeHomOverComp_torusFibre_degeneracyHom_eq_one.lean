@@ -1,6 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+import all Mathlib.Data.Finsupp.Defs
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_schemeHomOverComp_torusFibre_degeneracyHom_eq_one
 
 set_option autoImplicit false
@@ -180,7 +187,7 @@ theorem torusKappaPt_degeneracyHom_eq_one (hpM2 : ¬ p ^ 2 ∣ M) [NeZero (M / p
     smul_zero (A := Pic0 (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)))
       (SemilinearAut.ofAlgAut ((diamondActionModL (ResidueField ↥A) (M / p) (infSubgroup p M H hpM))
         (CuspForm.gammaLift (M / p) ē)))
-  simp only [e0, e1, hz, map_zero, hsm, add_zero] at hsp
+  simp only [e0, e1, hz, map_zero, hsm] at hsp
 
   have key : ∀ j : Fin 2,
       Λ.ptsSp.symm (NeronModelInfra.schemeHomOverComp (torusKappaPt O x hx) (O.degeneracyHom j)) = 0 := by

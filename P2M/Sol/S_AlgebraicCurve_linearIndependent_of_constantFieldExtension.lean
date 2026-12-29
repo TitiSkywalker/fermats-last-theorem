@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
 
 open Polynomial
@@ -100,7 +106,7 @@ theorem exists_factorisation_of_factorisation_map (m : K[X][X])
   have hcoeffI : ∀ j n : ℕ, evc ((D.coeff j).coeff n) = 0 := by
     intro j n
     have := congrArg (fun P : K'[X][X] => (P.coeff j).coeff n) hDc
-    simpa [coeff_map] using this
+    simpa using this
 
   have hker : RingHom.ker evc ≠ ⊤ := RingHom.ker_ne_top evc
   obtain ⟨𝔪, h𝔪, hle⟩ := Ideal.exists_le_maximal _ hker
@@ -114,7 +120,7 @@ theorem exists_factorisation_of_factorisation_map (m : K[X][X])
     exact (MvPolynomial.mem_vanishingIdeal_singleton_iff a _).mp hmem
   have hDa : D.map (mapRingHom eva) = 0 := by
     ext j n
-    simp [coeff_map, heva]
+    simp [heva]
   refine ⟨G.map (mapRingHom eva), H.map (mapRingHom eva), ?_, ?_, ?_, ?_, ?_⟩
   · rw [genericPoly_map]; exact genericPoly_monic _ _ _
   · rw [genericPoly_map]; exact genericPoly_monic _ _ _
@@ -169,7 +175,7 @@ theorem irreducible_map_of_isAlgClosed (m : K[X][X]) (hm : m.Monic) (hirr : Irre
     have hdh₁ : h₁.natDegree = h.natDegree := natDegree_C_mul hlg
     have hfac : m' = g₁ * h₁ := by
       rw [hgh]
-      simp only [g₁, h₁]
+      simp only [h₁]
       calc g * h = C (g.leadingCoeff * h.leadingCoeff) * (g * h) := by rw [hlc, C_1, one_mul]
         _ = C h.leadingCoeff * g * (C g.leadingCoeff * h) := by rw [C_mul]; ring
     obtain ⟨g₀, h₀, hg₀, hh₀, hdg₀, hdh₀, hm0⟩ :=
@@ -408,7 +414,7 @@ theorem linearIndependent_pow_algebraMap [IsAlgClosed K] {x : F}
       rw [mapEquiv_apply, Polynomial.map_map, Polynomial.map_map, hM]
       congr 1
       refine RingHom.ext fun g => ?_
-      simp only [ψ, RingHom.coe_comp, Function.comp_apply, coe_mapRingHom, RingHom.coe_coe,
+      simp only [ψ, Function.comp_apply, coe_mapRingHom, RingHom.coe_coe,
         AlgHom.toRingHom_eq_coe]
       exact RatFunc.algEquivOfTranscendental_algebraMap x₁ hx₁ _
     rw [h3] at h2
@@ -530,7 +536,7 @@ theorem linearIndependent_algebraMap_of_fintype [IsAlgClosed K] [CharZero K] {x 
     intro i
     have h1 := congrArg (Submodule.subtype W) (bW.sum_repr ⟨a i, ha i⟩)
     rw [map_sum] at h1
-    simp only [map_smul, Submodule.subtype_apply] at h1
+    simp only [Submodule.subtype_apply] at h1
     exact h1.symm
   let f : Fin (Module.finrank K W) → F := fun k => ∑ i, μ i k • b i
   have hf : ∀ k, f k = 0 := by

@@ -1,10 +1,16 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.Gamma
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Complex.Exponential
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.Gamma
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.Complex.Exponential
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mellinConvergent_and_mellin_gaussTorusTransform_eq_Gamma_mul_Jintegral
 
 set_option autoImplicit false
@@ -146,7 +152,7 @@ theorem ψ_le_sq {w r : ℝ} (hw : 0 < w) (hr : 0 < r) : ψ w r ≤ (w * r) ^ 2 
   rw [inv_le_iff_one_le_mul₀ (by positivity)]
   have : 0 < (w * r) ^ 2 := by positivity
   field_simp
-  nlinarith
+  linarith
 
 theorem integrable_ψΦ (a p q κ Z : ℝ) (ha : a ≠ 0) (hZ : 0 ≤ Z) (hpqZ : -1 < p - q - 1 + 2 * Z) :
     Integrable (fun v : ℝ × ℝ => ψ v.1 v.2 ^ Z * Φ a p q κ v.1 v.2) ((μ0).prod (μ0)) := by
@@ -381,9 +387,9 @@ theorem integrable_Jc (a : ℝ) (ha : a ≠ 0) (p q κ z : ℂ) (hzq : -1 < (z +
   have hZ : 0 ≤ ((z + q + 1) / 2).re := by
     simp only [Complex.div_re, Complex.add_re, Complex.one_re, Complex.add_im, Complex.one_im]
     norm_num
-    nlinarith
+    linarith
   have hZ' : ((z + q + 1) / 2).re = (z.re + q.re + 1) / 2 := by
-    simp [Complex.add_re]
+    simp
   have hpqZ : -1 < p.re - q.re - 1 + 2 * ((z + q + 1) / 2).re := by rw [hZ']; linarith
   have hI := integrable_ψΦ a p.re q.re κ.re (((z + q + 1) / 2).re) ha hZ hpqZ
   refine Integrable.mono' hI (measurable_Jc a p q κ z).aestronglyMeasurable ?_

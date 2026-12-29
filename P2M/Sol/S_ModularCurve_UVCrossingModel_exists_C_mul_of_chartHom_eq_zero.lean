@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_C_mul_of_chartHom_eq_zero
 
 noncomputable section

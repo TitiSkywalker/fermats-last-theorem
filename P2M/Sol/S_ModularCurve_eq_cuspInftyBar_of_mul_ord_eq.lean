@@ -1,16 +1,14 @@
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
-import Theorems.Thm_ModularCurve_order_qExpand
-import Theorems.Thm_ModularCurve_isCusp_iff_ord_neg
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin_pair
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Mathlib.Tactic.LinearCombination
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_cuspInftyBar_of_mul_ord_eq
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -18,6 +16,7 @@ attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisenst
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "AlgebraicCurve ModularCurve P2MW.S_ModularCurve_eq_cuspInftyBar_of_mul_ord_eq.ModularCurve"
 
@@ -143,7 +142,7 @@ theorem solution (N : ℕ) [NeZero N]
   obtain ⟨ζ₀, hζ₀⟩ := (HasEnoughRootsOfUnity.prim : ∃ ζ : AlgebraicClosure ℚ, IsPrimitiveRoot ζ d)
   have hζu : IsUnit ζ₀ := hζ₀.isUnit hd0
   obtain ⟨a, b, haN, hb, -, hane, ι, hιj, hιjN, hord⟩ :=
-    ModularCurve.exists_slot_of_isCusp (AlgebraicClosure ℚ) d hζu.unit (by simpa using hζ₀) u hc
+    ModularCurve.exists_slot_of_isCusp (AlgebraicClosure ℚ) d hζu.unit (hζ₀) u hc
   haveI := hane
 
   have hj : (coeffEmb (AlgebraicClosure ℚ) jq).order = -1 := order_coeffEmb_jq (AlgebraicClosure ℚ)

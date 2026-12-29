@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_exists_ringHom_heckeAlg_end_of_sectionsEquiv
 
 set_option autoImplicit false
@@ -21,7 +25,7 @@ local notation "bK" => Spec.map (CommRingCat.ofHom (algebraMap R K))
 theorem range_specMap_eq (hinj : Function.Injective (algebraMap R K)) :
     Set.range (bK).base = {(⟨⊥, Ideal.bot_prime⟩ : PrimeSpectrum R)} := by
   ext p
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_singleton_iff]
   constructor
   · rintro ⟨q, rfl⟩
     rw [Spec.map_base]

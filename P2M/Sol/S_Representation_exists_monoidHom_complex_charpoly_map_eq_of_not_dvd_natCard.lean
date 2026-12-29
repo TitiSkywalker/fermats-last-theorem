@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_monoidHom_complex_charpoly_map_eq_of_not_dvd_natCard
 
 set_option autoImplicit false
@@ -77,12 +83,12 @@ private theorem _root_.BrauerLiftSqZero.exists_lift (hπ : Function.Surjective �
   set ε : G → G → A := fun g h => ((s g * s h * (s (g * h))⁻¹ : Aˣ) : A) - 1 with hε
   have hπs : ∀ g, π (s g : A) = (ρbar g : B) := fun g => by
     have := congrArg (fun v : Bˣ => (v : B)) (hs g)
-    simpa using this
+    exact this
   have hπsinv : ∀ g, π ((s g)⁻¹ : Aˣ) = ((ρbar g)⁻¹ : Bˣ) := fun g => by
     have := congrArg (fun v : Bˣ => ((v⁻¹ : Bˣ) : B)) (hs g)
     simpa [Units.coe_map_inv] using this
   have hπε : ∀ g h, π (ε g h) = 0 := fun g h => by
-    simp only [hε, map_sub, map_one, Units.val_mul, map_mul, hπs, hπsinv, map_mul ρbar]
+    simp only [hε, map_sub, map_one, Units.val_mul, map_mul, hπs, hπsinv]
     rw [← Units.val_mul, ← Units.val_mul]
     simp
 
@@ -137,9 +143,9 @@ private theorem _root_.BrauerLiftSqZero.exists_lift (hπ : Function.Surjective �
     have reidx : ∑ t, ε g (h * t) = ∑ t, ε g t :=
       Fintype.sum_bijective (fun t => h * t) (Group.mulLeft_bijective h) _ _ fun _ => rfl
     rw [reidx, ← hκsum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum
-    simpa [hSε, hc] using hsum
+    simpa [hSε] using hsum
   have hπS : ∀ g, π (Sε g) = 0 := fun g => by
-    simp [hSε, map_sum, hπε]
+    simp [hSε, hπε]
 
   set δ : G → A := fun g => -(cinv * Sε g) with hδ
   have hπδ : ∀ g, π (δ g) = 0 := fun g => by simp [hδ, hπS]
@@ -165,7 +171,7 @@ private theorem _root_.BrauerLiftSqZero.exists_lift (hπ : Function.Surjective �
   let ρf : G → Aˣ := fun g => oneAdd (δ g) (hδδ g) * s g
   have hmul : ∀ g h, ρf (g * h) = ρf g * ρf h := fun g h => by
     ext
-    simp only [ρf, Units.val_mul, val_oneAdd]
+    simp only [Units.val_mul, val_oneAdd]
     symm
     calc (1 + δ g) * (s g : A) * ((1 + δ h) * s h)
         = (1 + δ g) * ((s g : A) * (1 + δ h)) * s h := by noncomm_ring
@@ -273,7 +279,7 @@ theorem seq_succ_apply (hG : IsUnit ((Nat.card G : ℕ) : R)) (ρ0 : G →* GL n
     (g : G) (a b : n) :
     trans I i ((seq I hG ρ0 (i + 1) g).val a b) = (seq I hG ρ0 i g).val a b := by
   have := congrArg (fun φ : G →* GL n (R ⧸ I ^ (i + 1)) => (φ g).val a b) (seq_succ I hG ρ0 i)
-  simpa using this
+  exact this
 
 section limit
 
@@ -369,8 +375,7 @@ theorem exists_lift (hG : IsUnit ((Nat.card G : ℕ) : R)) (ρbar : G →* GL n 
       inv_val := by rw [← hmul, inv_mul_cancel, hone] }
   refine ⟨MonoidHom.mk' U fun g h => Units.ext (hmul g h), ?_⟩
   ext g a b
-  simp only [MonoidHom.coe_comp, Function.comp_apply, MonoidHom.mk'_apply,
-    Matrix.GeneralLinearGroup.map_apply]
+  simp only [MonoidHom.coe_comp, Function.comp_apply, MonoidHom.mk'_apply]
 
   have h0 : Ideal.Quotient.mk (I ^ 1) (M g a b) = Ideal.Quotient.factor h01 ((ρbar g).val a b) := by
     have := congrFun (congrFun (hM 0 g) a) b
@@ -476,7 +481,7 @@ theorem mk_witt [Finite k] : #(𝕎 k) = 𝔠 := by
       right_inv := fun f => by rfl }
   haveI := Fintype.ofFinite k
   rw [Cardinal.mk_congr e]
-  simp only [mk_pi, prod_const, mk_fintype, lift_natCast, lift_aleph0, Cardinal.mk_eq_aleph0]
+  simp only [mk_pi, prod_const, mk_fintype, lift_natCast, lift_aleph0]
   exact nat_power_aleph0 Fintype.one_lt_card
 
 theorem exists_embedding [Finite k] [CharP k p] (m : ℕ) (hm : 0 < m) (x : k) (hx : IsPrimitiveRoot x m) (ζ : ℂ)
@@ -630,7 +635,7 @@ theorem main (G : Type) [Group G] [Finite G]
   have hpow : (A.map ι) ^ m = 1 := by
     have : ((Matrix.GeneralLinearGroup.map ι).comp ρW g) ^ m = 1 := by rw [← map_pow, hGm, map_one]
     have := congrArg (fun u : GL (Fin n) ℂ => (u : Matrix (Fin n) (Fin n) ℂ)) this
-    simpa [Units.val_pow_eq_pow_val] using this
+    simpa using this
 
   set rts := (A.map ι).charpoly.roots with hrts
   have hexp : ∀ r ∈ rts, ∃ i : ℕ, ζ ^ i = r := fun r hr => by

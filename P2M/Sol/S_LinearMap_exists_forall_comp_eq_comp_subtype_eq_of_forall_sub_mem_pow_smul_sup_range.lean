@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_forall_comp_eq_comp_subtype_eq_of_forall_sub_mem_pow_smul_sup_range
 
 set_option autoImplicit false
@@ -163,7 +169,7 @@ theorem solution
   have hLφ' : ∀ n, L (φ' n) = L (y (n + 1 + c)) := by
     intro n
     induction n with
-    | zero => simp only [φ', Finset.range_zero, Finset.sum_empty, add_zero, Nat.zero_add]
+    | zero => simp only [φ', Finset.range_zero, Finset.sum_empty, add_zero]
     | succ n ih =>
         rw [hφ'succ, map_add, ih, hzL, map_sub, show n + 2 + c = n + 1 + 1 + c from by omega]
         abel

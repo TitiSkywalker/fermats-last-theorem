@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_upperTriangular_equivariant_and_signIsotypic_signProjection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_quantisedMinor_annihilates_lowest_of_matched
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_ne_zero_forall_whittaker3_archDeriv_archDeriv_diag_eq_mul_and_whittaker3_archDeriv_corner_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_archFlow_eq_eval_inducedPicture_act_of_upperTriangular_equivariant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_upperTriangular_equivariant_and_signIsotypic_signProjection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_quantisedMinor_annihilates_lowest_of_matched
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedPicture_act_det_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_ne_zero_forall_whittaker3_archDeriv_archDeriv_diag_eq_mul_and_whittaker3_archDeriv_corner_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eq_zero_of_read_signProjection_of_separating_stable_submodule
 attribute [-instance] WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
 attribute [-simp] LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply
@@ -292,7 +296,7 @@ theorem exists_linear_of_isHomogeneous_one (p : R3) (hp : p.IsHomogeneous 1) :
   refine ⟨fun a => (MvPolynomial.pderiv a p).coeff 0, ?_⟩
   have hE := hp.sum_X_mul_pderiv
   have hc : ∀ a : Fin 3, MvPolynomial.pderiv a p = MvPolynomial.C ((MvPolynomial.pderiv a p).coeff 0) :=
-    fun a => eq_C_of_isHomogeneous_zero _ (by simpa using (hp.pderiv (i := a)))
+    fun a => eq_C_of_isHomogeneous_zero _ ((hp.pderiv (i := a)))
   calc p = (1 : ℕ) • p := by simp
     _ = ∑ a : Fin 3, MvPolynomial.X a * MvPolynomial.pderiv a p := hE.symm
     _ = _ := Finset.sum_congr rfl (fun a _ => by rw [← hc a])
@@ -314,10 +318,10 @@ theorem componentAt3_lift (f : E33) (h : (Matrix.of f).det ≠ 0) (q : HeightOne
 theorem colOrth_iff (o : E33) :
     (∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0) ↔ (Matrix.of o).transpose * Matrix.of o = 1 := by
   constructor
-  · intro h; ext i j; rw [Matrix.mul_apply, Matrix.one_apply]; simpa [Matrix.transpose_apply] using h i j
+  · intro h; ext i j; rw [Matrix.mul_apply, Matrix.one_apply]; simpa using h i j
   · intro h i j
     have := congrFun (congrFun h i) j
-    simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
 
 theorem archComponent3_lift_mem_orth3 (f : E33) (h : (Matrix.of f).det ≠ 0)
     (horth : (Matrix.of f).transpose * Matrix.of f = 1) :
@@ -346,7 +350,7 @@ theorem colOrth_mul (o r : E33)
 theorem msig_colOrth (τ : Fin 3 → Fin 2) :
     ∀ i j : Fin 3, ∑ a : Fin 3, msig τ a i * msig τ a j = if i = j then 1 else 0 := by
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [msig_apply, Fin.sum_univ_three, sg_mul_self]
+  fin_cases i <;> fin_cases j <;> simp [msig_apply, sg_mul_self]
 
 def chi (ε τ : Fin 3 → Fin 2) : ℂ := (-1 : ℂ) ^ (∑ a : Fin 3, (ε a : ℕ) * (τ a : ℕ))
 
@@ -374,7 +378,7 @@ theorem piF_sub (ε : Fin 3 → Fin 2) (F G : G3 → ℂ) (g : G3) : piF ε (F -
   simp only [piF, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
 
 theorem piF_smul (ε : Fin 3 → Fin 2) (c : ℂ) (F : G3 → ℂ) (g : G3) : piF ε (c • F) g = c * piF ε F g := by
-  simp only [piF, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [piF, Pi.smul_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun τ _ => by ring)
 
 theorem reads_archDeriv (ν : Fin 3 → ℂ) (M : Submodule ℂ (G3 → ℂ))
@@ -418,7 +422,7 @@ theorem reads_archDeriv (ν : Fin 3 → ℂ) (M : Submodule ℂ (G3 → ℂ))
     have hs := HasDerivAt.sum (u := Finset.univ) (fun τ (_ : τ ∈ Finset.univ) => hτ τ)
     have hs' := hs.const_mul (1 / 8 : ℂ)
     convert hs' using 2
-    all_goals first | (ext s; simp only [Finset.sum_apply]) | simp only [Finset.sum_apply] | rfl
+    all_goals first | (ext s; simp only) | simp only [Finset.sum_apply] | rfl
   have := hcurve.unique hind
   rw [this]
   rfl
@@ -454,7 +458,7 @@ theorem act_add (ν : Fin 3 → ℂ) (c d : Fin 3) (P Q : R9) : act ν c d (P + 
 
 open MvPolynomial in
 theorem act_C_mul (ν : Fin 3 → ℂ) (c d : Fin 3) (r : ℂ) (P : R9) : act ν c d (C r * P) = C r * act ν c d P := by
-  simp only [act, Derivation.leibniz, MvPolynomial.pderiv_C, smul_zero, add_zero, smul_eq_mul, mul_add,
+  simp only [act, Derivation.leibniz, MvPolynomial.pderiv_C, add_zero, smul_eq_mul, mul_add,
     Finset.mul_sum]
   congr 1
   · ring
@@ -552,7 +556,7 @@ theorem pin (ε : Fin 3 → Fin 2) (k₁ : G3) (F : G3 → ℂ)
     intro b; rw [hmo]; simp only [msig_mul_col0]; push_cast; ring
   have hsum1 : (∑ b : Fin 3, ((mo b 0 : ℝ) : ℂ) * c b) = - c a := by
     simp only [hcol, perm_col0]
-    simp [hτ, sg, Finset.sum_ite_eq', apply_ite]
+    simp [hτ, sg, apply_ite]
   have hsum2 : (∑ b : Fin 3, ((perm a b 0 : ℝ) : ℂ) * c b) = c a := by
     rw [Finset.sum_eq_single a]
     · simp [perm_col0]
@@ -563,7 +567,7 @@ theorem pin (ε : Fin 3 → Fin 2) (k₁ : G3) (F : G3 → ℂ)
   have hchi : chi ε τ = (-1 : ℂ) ^ (ε a : ℕ) := by
     simp only [chi, hτ]
     congr 1
-    simp [Finset.sum_ite_eq', apply_ite]
+    simp [apply_ite]
   rw [hsum1, hsum2, hdet, hchi, neg_pow] at h3
 
   have hd : detC (perm a) ^ α ≠ 0 := pow_ne_zero _ (detC_ne_zero _ (perm_colOrth a))
@@ -671,7 +675,7 @@ theorem parity_obstruction (ε : Fin 3 → Fin 2) (b₀ c₀ : Fin 3)
     (-1 : ℂ) ^ ((1 + ∑ b : Fin 3, (ε b : ℕ)) % 2 + 1) ≠ (-1 : ℂ) ^ (ε a : ℕ) := by
   rcases hcase with ⟨hb, hc⟩ | ⟨hb, hc⟩ <;> subst hb hc <;>
     rcases fin2_cases (ε 0) with e0 | e0 <;> rcases fin2_cases (ε 1) with e1 | e1 <;>
-    rcases fin2_cases (ε 2) with e2 | e2 <;> simp only [e0, e1, e2] at hε1 hε2 <;>
+    rcases fin2_cases (ε 2) with e2 | e2 <;> simp only [e1, e2] at hε1 hε2 <;>
     fin_cases a <;> simp_all [Fin.sum_univ_three] <;> norm_num
 
 end WsB.T2
@@ -880,7 +884,7 @@ theorem solution
     · subst hℓ
       obtain ⟨c, hpc⟩ := exists_linear_of_isHomogeneous_one p hp
       have hevalp : ∀ x : Fin 3 → ℂ, MvPolynomial.eval x p = ∑ b : Fin 3, x b * c b := by
-        intro x; rw [hpc]; simp [map_sum]
+        intro x; rw [hpc]; simp
       have hreadc : ∀ o : E33, ColOrth o → piF ε (Λ ⟨v', hv'M⟩) (WhittakerBlock.archRealLift3 o * k₁) =
           detC o ^ α * ∑ b : Fin 3, ((o b 0 : ℝ) : ℂ) * c b := by
         intro o ho; rw [hreadv o ho, eval_realise0, hevalp]; rfl
@@ -978,7 +982,7 @@ theorem solution
           | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, dl_add, ih, ← mul_assoc, ← map_mul, dl_C_mul]
         exact this _
       rw [hPw, dl_C_mul, dl_detX_pow_mul, hL]
-      simp only [map_mul, map_add, map_sum, map_pow, MvPolynomial.eval_C, hkill1 (pt o) hro, hkillX (pt o) hro,
+      simp only [map_mul, map_add, map_sum, MvPolynomial.eval_C, hkill1 (pt o) hro, hkillX (pt o) hro,
         mul_zero, Finset.sum_const_zero, add_zero]
     have hu0 : u = 0 := hsep u hu (fun o ho => by
       have := hread_u o ho
@@ -994,7 +998,7 @@ theorem solution
       fun y₁ y₂ hy₁ hy₂ => whittaker_torus_eq_zero_of_minor_eq_zero k₁ hk₁ w h1w.1 h1w.2.2.1 h1w.2.2.2
         h1w11.1 h1w11.2.2.1 h1w11.2.2.2 c' (fun g => by
           have := congrFun hu0 g
-          simpa [hu_def, smul_eq_mul] using this) y₁ y₂ hy₁ hy₂
+          simpa [hu_def] using this) y₁ y₂ hy₁ hy₂
 
     obtain ⟨N, hN⟩ := h13 w hwM
     obtain ⟨cw, hc1, hc2, cw', hc'1, hc'2, -⟩ := (hexp N w h1w.2.2.1 h1w.2.2.2 (h12 w hwM) h1w.1

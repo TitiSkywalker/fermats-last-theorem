@@ -1,66 +1,64 @@
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Finiteness.Nakayama
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.FieldTheory.Finiteness
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Ideal.Span
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.Flat.Stability
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.RingTheory.FiniteType
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.RingTheory.Polynomial.Subring
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Algebra.Pi
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.Algebra.Module.Defs
-import Mathlib.GroupTheory.FiniteAbelian.Duality
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
-import Theorems.Thm_FinFlatHopf_not_isLocalRing_dual_of_isLocalRing
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import Theorems.Thm_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia
-import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.Algebra.Ring.Subring.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.FieldTheory.Finiteness
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Ideal.Span
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.Flat.Stability
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Coalgebra.Convolution
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.RingTheory.Polynomial.Subring
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Algebra.Algebra.Pi
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.Algebra.Module.Defs
+public import Mathlib.GroupTheory.FiniteAbelian.Duality
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain
+public import Theorems.Thm_FinFlatHopf_not_isLocalRing_dual_of_isLocalRing
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+public import Theorems.Thm_FinFlatHopf_inertiaFixed_valuationSubring_dvr_fixer_le_inertia
+public import Theorems.Thm_FinFlatHopf_dualPoints_equiv_monoidHom
+public import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic
 
 namespace FinFlatHopf p2m_export "FinFlatHopf" "not_isLocalRing_dual_of_isLocalRing inertiaFixed_valuationSubring_dvr_fixer_le_inertia dualPoints_equiv_monoidHom" end FinFlatHopf
@@ -549,7 +547,7 @@ theorem exists_submodule_card_eq_residue
     obtain ⟨m, hm⟩ := hM
     have : m ∈ (⊥ : Submodule R M) := by
       rw [← hk₀, h0, pow_zero, Ideal.one_eq_top, Submodule.top_smul]; exact Submodule.mem_top
-    exact hm (by simpa using this)
+    exact hm (this)
   obtain ⟨j, hj⟩ := Nat.exists_eq_succ_of_ne_zero hk₀pos.ne'
   have hjne : 𝔪 ^ j • (⊤ : Submodule R M) ≠ ⊥ :=
     Nat.find_min hex (hj.symm ▸ j.lt_succ_self : j < Nat.find hex)
@@ -566,7 +564,7 @@ theorem exists_submodule_card_eq_residue
   refine ⟨Submodule.span R {x}, ?_⟩
   have hker : LinearMap.ker (LinearMap.toSpanSingleton R M x) = 𝔪 := by
     ext r
-    simp only [LinearMap.mem_ker, LinearMap.toSpanSingleton_apply]
+    simp only [LinearMap.mem_ker]
     refine ⟨fun hrx => ?_, hkillx r⟩
     by_contra hr
     exact hxne (unit_smul_eq_zero (IsLocalRing.notMem_maximalIdeal.mp hr) hrx)
@@ -664,7 +662,7 @@ theorem isPrincipalIdealRing_of_uniformizer (p : B)
     obtain ⟨k, u, rfl⟩ := hDVR x hx0
     refine ⟨k, ?_⟩
     have := I.smul_mem ((↑u⁻¹ : B)) hxI
-    simpa [← mul_assoc] using this
+    simpa using this
   refine ⟨p ^ Nat.find hEx, le_antisymm (fun y hy => ?_)
     (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr (Nat.find_spec hEx)))⟩
   rcases eq_or_ne y 0 with rfl | hy0
@@ -672,7 +670,7 @@ theorem isPrincipalIdealRing_of_uniformizer (p : B)
   obtain ⟨j, v, rfl⟩ := hDVR y hy0
   have hpj : p ^ j ∈ I := by
     have := I.smul_mem ((↑v⁻¹ : B)) hy
-    simpa [← mul_assoc] using this
+    simpa using this
   have hjk : Nat.find hEx ≤ j := Nat.find_le hpj
   rw [Ideal.mem_span_singleton]
   exact ⟨v * p ^ (j - Nat.find hEx), by
@@ -1832,6 +1830,7 @@ p2m_reactivate "P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cycl
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -1874,6 +1873,7 @@ p2m_reactivate "P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cycl
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -2409,8 +2409,7 @@ theorem solution (p : ℕ) [Fact p.Prime]
       (fun k => (k : M)) Subtype.val_injective ?_ ?_
     · exact fun f => coe_quotPtsEquiv (πf 0) e_B K (hπs 0) hfacK f
     · exact fun r k => coe_smulK R M u IP hu K hKIP r k
-  have hq : ∀ k : ↥K, (p ^ n) • k = 0 := fun k => Subtype.ext (by
-    simpa using hT k.1 k.2)
+  have hq : ∀ k : ↥K, (p ^ n) • k = 0 := fun k => Subtype.ext (hT k.1 k.2)
   have hS7' := hS7_of_scalar p n ↥B IP hIP (Bf 0) ↥K eC heC hq eW3 hequivW3
     (Scal R M u IP) hScalRes hscal
 

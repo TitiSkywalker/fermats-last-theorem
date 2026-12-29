@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_whiskerRight_and_whiskerLeft_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_translation_comp_schemeNsmul_of_nsmul_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_whiskerRight_and_whiskerLeft_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_of_isLevelPairingValue_pushPt_of_iso_pullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -240,7 +245,7 @@ theorem assoc_app {W X Y Z : Scheme.{0}} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ 
           (Scheme.Modules.pullbackComp (f ≫ g) h).hom.app M =
       (Scheme.Modules.pullbackCongr (Category.assoc f g h).symm).hom.app M := by
   have := congrArg (fun τ => NatTrans.app τ M) (Scheme.Modules.pseudofunctor_associativity f g h)
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app] at this
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.associator_hom_app] at this
   erw [Category.id_comp] at this
   exact this
 
@@ -251,11 +256,11 @@ theorem D_assoc {W X Y Z : Scheme.{0}} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z)
       (D f g fg hfg).hom.app ((Scheme.Modules.pullback h).obj M) ≫ (D fg h fgh h1).hom.app M := by
   subst hfg hgh h1
   simp only [D, Iso.trans_hom, NatTrans.comp_app, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
-    NatTrans.id_app, Category.comp_id, Functor.map_comp]
+    NatTrans.id_app, Category.comp_id]
   have := assoc_app f g h M
   simp only [Scheme.Modules.pullbackCongr] at this
   rw [← this]
-  simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
+  simp only [Iso.hom_inv_id_app_assoc]
   erw [← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp]
 
 def sq {X Y Y' Z : Scheme.{0}} {u : X ⟶ Y} {v : Y ⟶ Z} {u' : X ⟶ Y'} {v' : Y' ⟶ Z} (h : u ≫ v = u' ≫ v') :
@@ -351,7 +356,7 @@ theorem sig_conj_hom {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ M' M₀' : A.Mod
       (Scheme.Modules.pullback F).map γ₀.hom ≫ (sig hx β).hom ≫ (Scheme.Modules.pullback F).map γ₀.inv := by
   have n1 := (tr hx).inv.naturality γ.inv
   have n2 := (tr hx).hom.naturality γ₀.inv
-  dsimp only [Functor.comp_obj, Functor.comp_map] at n1 n2
+  dsimp only [Functor.comp_map] at n1 n2
   simp only [sig_hom, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Functor.mapIso_hom,
     Functor.mapIso_inv, Functor.map_comp, Category.assoc]
   dsimp only [Functor.comp_obj]
@@ -379,11 +384,11 @@ theorem sig_pullback_hom {B : Scheme.{0}} (ψ : A ⟶ B) {TA nA : A ⟶ A} {TB n
     (sig hxA ((sq sN).app M ≪≫ (Scheme.Modules.pullback ψ).mapIso β ≪≫ ((sq sN).app M₀).symm)).hom =
       (sq sN).hom.app M₀ ≫ (Scheme.Modules.pullback ψ).map (sig hxB β).hom ≫ (sq sN).inv.app M₀ := by
   simp only [sig_hom, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Functor.mapIso_hom,
-    Functor.mapIso_inv, Iso.app_hom, Iso.app_inv, Functor.map_comp, Category.assoc]
+    Functor.mapIso_inv, Iso.app_hom, Iso.app_inv, Functor.map_comp]
   rw [tr_inv_app_pullback hxA hxB sN sT M, tr_hom_app_pullback hxA hxB sN sT M₀]
   try simp only [Category.assoc]
   have n3 := (sq sT).hom.naturality β.hom
-  dsimp only [Functor.comp_obj, Functor.comp_map] at n3
+  dsimp only [Functor.comp_map] at n3
   have c1 : ∀ {Z' : A.Modules} (t : _ ⟶ Z'),
       (sq sN).inv.app M ≫ (sq sN).hom.app M ≫ t = t := fun t => Iso.inv_hom_id_app_assoc (sq sN) M t
   have c2 : ∀ (X : B.Modules) {Z' : A.Modules} (t : _ ⟶ Z'),
@@ -444,8 +449,7 @@ theorem sig_tensor_hom {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}
     (β : (Scheme.Modules.pullback F).obj M ≅ (Scheme.Modules.pullback F).obj M₀) (K : A.Modules) :
     (sig hx (tensorBeta F β K)).hom = (dd F M₀ K).hom ≫ ((sig hx β).hom ▷ _) ≫ (dd F M₀ K).inv := by
   simp only [sig_hom, tensorBeta, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, tensorIso_hom,
-    tensorIso_inv, Iso.refl_hom, Iso.refl_inv, Functor.map_comp, Category.assoc,
-    tr_inv_app_tensor hx M K, tr_hom_app_tensor hx M₀ K]
+    tensorIso_inv, Iso.refl_hom, Iso.refl_inv, Functor.map_comp, tr_inv_app_tensor hx M K, tr_hom_app_tensor hx M₀ K]
   dsimp only [Functor.comp_obj]
   try simp only [Category.assoc]
   try simp only [Iso.inv_hom_id_assoc, Iso.map_inv_hom_id_assoc]
@@ -453,13 +457,13 @@ theorem sig_tensor_hom {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}
       (Scheme.Modules.pullback T).map (β.hom ⊗ₘ 𝟙 _) ≫
         (dd T ((Scheme.Modules.pullback F).obj M₀) ((Scheme.Modules.pullback F).obj K)).hom =
       ((Scheme.Modules.pullback T).map β.hom ⊗ₘ 𝟙 _) := by
-    simp only [dd, Scheme.Modules.pullbackTensorObjIso, Iso.symm_inv, Iso.symm_hom, μIso_hom, μIso_inv]
+    simp only [dd, Scheme.Modules.pullbackTensorObjIso, Iso.symm_inv, Iso.symm_hom, μIso_hom]
     rw [← reassoc_of% (μ_natural (Scheme.Modules.pullback T) β.hom
       (𝟙 ((Scheme.Modules.pullback F).obj K)))]
     simp
   erw [reassoc_of% nat]
   simp only [← tensorHom_id]
-  simp only [tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom, Category.id_comp, Category.comp_id]
+  simp only [tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom, Category.id_comp]
   erw [Iso.inv_hom_id_app]
 
 theorem isConstScalar_sig_tensor (f : A ⟶ Spec (CommRingCat.of k)) {T F : A ⟶ A} (hx : T ≫ F = F) {M M₀ : A.Modules}

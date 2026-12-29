@@ -1,20 +1,25 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Convolution
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.FiniteType
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Field.ZMod
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.Algebra.CharP.Two
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_HopfAlgebra_nonempty_algEquiv_pi_or_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_irreducible
-import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
-import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two
-import Theorems.Thm_ModularCurve_exists_natCard_fppfCohomology_one_of_not_finite_of_sectionsEquiv_algHom_two
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Field.ZMod
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Algebra.CharP.Two
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_HopfAlgebra_nonempty_algEquiv_pi_or_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_irreducible
+public import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_constantZMod_of_algEquiv_pi_two
+public import Theorems.Thm_AlgebraicGeometry_exists_sectionsEquiv_algHom_muP_of_bialgEquiv_monoidAlgebra_two
+public import Theorems.Thm_ModularCurve_exists_natCard_fppfCohomology_one_of_not_finite_of_sectionsEquiv_algHom_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_iso_restriction_or_natCard_fppfCohomology_of_sectionsEquiv_algHom_two
 attribute [-instance] EtaleCohomologyLES.instAdditiveSheafSchemeFppfTopologyAbEtaleTopologyFppfSheafToEtaleSheaf EtaleCohomologyLES.instFullSheafSchemeFppfTopologyAbEtaleTopologyFppfSheafToEtaleSheaf EtaleCohomologyLES.constSchemeOpAdditive EtaleCohomologyLES.instFaithfulSheafSchemeFppfTopologyAbEtaleTopologyFppfSheafToEtaleSheaf AlgebraicGeometry.Scheme.instAdditiveSheafFppfSmallFppfTopologyAbFppfCohomologyFunctor EtaleCohomologyLES.idIsContinuousEtaleFppf EtaleCohomologyLES.constantSheafEtaleAdditive EtaleCohomologyLES.constantSheafFppfAdditive EtaleCohomologyLES.etaleTopologySubcanonical EtaleCohomologyLES.etaleSheavesIsGrothendieckAbelian
 attribute [-simp] FppfCohomologyLES.cohomologyDimensionShiftEquiv_apply EtaleCohomologyLES.sheafInclusionOfLe_obj_obj FppfCohomologyLES.homPostcompAddEquiv_apply EtaleCohomologyLES.fppfSheafToEtaleSheaf_obj_obj AlgebraicGeometry.Scheme.fppfCohomologyZeroNatIso_inv_app_apply FppfCohomologyLES.homPostcompAddEquiv_symm_apply AlgebraicGeometry.Scheme.fppfCohomologyZeroNatIso_hom_app_apply EtaleCohomologyLES.sheafInclusionOfLe_map_hom EtaleCohomologyLES.fppfSheafToEtaleSheaf_map_hom Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
@@ -94,13 +99,13 @@ theorem natCard_algHom_pi_fin_two_eq_two (B : Type*) [CommRing B] [IsDomain B] :
       Pi.single_eq_of_ne one_ne_zero, map_one, map_zero] at this
     exact zero_ne_one this
   · ext φ
-    simp only [Set.mem_univ, Set.mem_insert_iff, Set.mem_singleton_iff, iff_true]
+    simp only [Set.mem_univ, Set.mem_singleton_iff, iff_true]
     rcases hidem φ with h0 | h1
     · left; ext x
       simp only [hdet φ x, h0, mul_zero, add_zero, hχ, AlgHom.coe_comp, Function.comp_apply,
         Pi.evalAlgHom_apply, eq_intCast]
     · right; ext x
-      simp only [hdet φ x, h1, mul_one, hχ, AlgHom.coe_comp, Function.comp_apply,
+      simp only [hdet φ x, h1, hχ, AlgHom.coe_comp, Function.comp_apply,
         Pi.evalAlgHom_apply, eq_intCast]
       ring
 

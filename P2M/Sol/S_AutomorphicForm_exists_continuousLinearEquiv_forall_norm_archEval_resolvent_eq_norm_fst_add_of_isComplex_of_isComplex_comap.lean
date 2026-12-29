@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_archEval_archIdent_sigmaTensor_eq_mapRingHom_and_ringEquiv_mixedSpace_fst_eq_and_snd_eq_or_eq_conj
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_AutomorphicForm_sigmaTensor_twistedResolvent_sub_mul_eq_one_sub_norm_smul_and_twistedResolvent_sigmaTensor_sub_mul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_archEval_archIdent_sigmaTensor_eq_mapRingHom_and_ringEquiv_mixedSpace_fst_eq_and_snd_eq_or_eq_conj
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+public import Theorems.Thm_AutomorphicForm_sigmaTensor_twistedResolvent_sub_mul_eq_one_sub_norm_smul_and_twistedResolvent_sigmaTensor_sub_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuousLinearEquiv_forall_norm_archEval_resolvent_eq_norm_fst_add_of_isComplex_of_isComplex_comap
 
 set_option autoImplicit false
@@ -136,7 +137,7 @@ theorem resolvent_unique (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ
     intro a z
     rw [hsmul, hsmul, map_mul]
     congr 1
-    simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.map_tmul]
+    simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.algebraMap_apply]
   have hT : AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ M₀y - r * M₀y = (c : InfiniteAdeleRing K) • y := by
     rw [hM₀y, hC1, ← hc, hsmul]
 
@@ -319,7 +320,7 @@ theorem solution
 
   have hℓ : 1 ≤ Module.finrank K L := Module.finrank_pos
   rw [show Module.finrank K L = (Module.finrank K L - 1) + 1 by omega, Finset.sum_range_succ']
-  simp only [Finset.range_zero, Finset.prod_empty, one_mul, zero_add]
+  simp only [Finset.range_zero, Finset.prod_empty, one_mul]
 
   have h0 : coordC K L (wk 1) y =
       (e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y))).1 := by
@@ -331,7 +332,7 @@ theorem solution
         (∏ i ∈ Finset.range (j + 1), Tw (i + 1) (coordC K L (wk (i + 1)) r)) *
           Tw (j + 1 + 1) (coordC K L (wk (j + 1 + 1)) y)) := by
     simp only [Λ, F, ContinuousLinearMap.compL_apply, ContinuousLinearMap.coe_comp', Function.comp_apply,
-      ContinuousLinearMap.coe_sum', ContinuousLinearMap.coe_smul', Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      ContinuousLinearMap.coe_sum', ContinuousLinearMap.coe_smul', Finset.sum_apply, Pi.smul_apply]
     congr 1
     refine Finset.sum_congr rfl fun j hj => ?_
     have hj' : j < Module.finrank K L - 1 := Finset.mem_range.mp hj

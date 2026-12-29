@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Theorems.Thm_GaloisRepAdic_isStrictOrdinaryAt_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_baseChangeAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Theorems.Thm_GaloisRepAdic_isStrictOrdinaryAt_baseChangeAlong
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
+public import Theorems.Thm_GaloisRepAdic_isUnramifiedAt_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_strictOrdinaryCondition_baseChangeAlong
 
 set_option autoImplicit false

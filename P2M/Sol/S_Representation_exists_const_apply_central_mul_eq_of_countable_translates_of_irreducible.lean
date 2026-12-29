@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_const_apply_central_mul_eq_of_countable_translates_of_irreducible
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ end Central
 
 theorem pow_R_mem_cyc (z : G) {w u : G → ℂ} (n : ℕ) (hu : u ∈ cyc w) : (R z ^ n) u ∈ cyc w := by
   induction n with
-  | zero => simpa using hu
+  | zero => exact hu
   | succ n ih => rw [pow_succ', Module.End.mul_apply]; exact R_mem_cyc_of_mem z ih
 
 theorem aeval_mem_cyc (z : G) (P : ℂ[X]) {w u : G → ℂ} (hu : u ∈ cyc w) : aeval (R z) P u ∈ cyc w := by

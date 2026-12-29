@@ -1,7 +1,13 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_differentiableOn_smul_span_eq_qmPeriodLattice_of_latticeFrame
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem main
 
   set e₀ : Fin 2 → ℂ := ![((τ₀ : UpperHalfPlane) : ℂ), 1] with he₀
   have hper1 : qmPeriodMap ι τ₀ 1 = e₀ := by
-    simp [qmPeriodMap_apply, he₀]
+    simp [he₀]
   have he₀mem : e₀ ∈ c₀ • Submodule.span ℤ (Set.range fun i : Fin 4 => v i z₀) := by
     rw [h₀, ← hper1]; exact Submodule.mem_map_of_mem hO.one_mem
   obtain ⟨w₀, hw₀L, hw₀⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp he₀mem
@@ -104,9 +110,9 @@ theorem main
   set m : ℍ[ℚ, a, b] → Fin 4 → ℤ := fun lam i => ∑ j, A lam i j * n j with hm
   have hmw : ∀ z ∈ D, ∀ lam ∈ Λ, (Mι ι lam).mulVec (w z) = ∑ i, (m lam i : ℂ) • v i z := by
     intro z hz lam hlam
-    simp only [hw, hm]
+    simp only [hm]
     rw [Mι_mulVec_sum_smul]
-    simp only [Mι, hA z hz lam hlam, Finset.smul_sum, smul_smul, Int.cast_sum, Int.cast_mul, Finset.sum_smul]
+    simp only [hA z hz lam hlam, Finset.smul_sum, smul_smul, Int.cast_sum, Int.cast_mul, Finset.sum_smul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring_nf
@@ -140,7 +146,7 @@ theorem main
     intro z hz i
     rw [hmw z hz (y i) (hyΛ i)]
     simp only [hmy i]
-    simp [Finset.sum_ite_eq', ite_smul]
+    simp [ite_smul]
 
   have hreal : ∀ z ∈ D, ∀ cc : ℂ, ∃ α β : ℝ, cc = (α : ℂ) * w z 0 + (β : ℂ) * w z 1 := by
     intro z hz cc
@@ -156,7 +162,7 @@ theorem main
     rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hb₀ i, ← hvy z hz i]
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Mι, Complex.real_smul]
+    simp [Matrix.mulVec, Fin.sum_univ_two, Mι, Complex.real_smul]
     ring
   have hw1 : ∀ z ∈ D, w z 1 ≠ 0 := fun z hz => (ne_zero_and_im_ne_zero _ _ (hreal z hz)).1
   have him : ∀ z ∈ D, (w z 0 / w z 1).im ≠ 0 := fun z hz => (ne_zero_and_im_ne_zero _ _ (hreal z hz)).2
@@ -164,7 +170,7 @@ theorem main
   have hwdiff : ∀ k : Fin 2, DifferentiableOn ℂ (fun z => w z k) D := by
     intro k
     have : (fun z => w z k) = fun z => ∑ i, (n i : ℂ) * v i z k := by
-      funext z; simp [hw, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      funext z; simp [hw, Finset.sum_apply, smul_eq_mul]
     rw [this]
     refine DifferentiableOn.fun_sum fun i _ => ?_
     exact ((differentiableOn_pi.mp (hv i)) k).const_mul _

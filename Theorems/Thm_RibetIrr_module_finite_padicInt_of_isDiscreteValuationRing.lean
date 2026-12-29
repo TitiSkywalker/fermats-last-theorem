@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Finiteness.Defs
-import P2M.Util
-import P2M.Sol.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
+module
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.RingTheory.Finiteness.Defs
+public import P2M.Util
+public import P2M.Sol.S_RibetIrr_module_finite_padicInt_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

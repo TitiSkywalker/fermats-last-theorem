@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularCurve_ChainDirichlet_exists_depthOne_correction_dirichlet
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_ChainDirichlet_exists_depthOne_correction_dirichlet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.ChainDirichlet.exists_depthOne_correction_dirichlet {ι : Type*} [Finite ι] (n : ι → ℕ) (hn : ∀ i, 1 ≤ n i)
     (r : ι → ℕ → ℤ) :

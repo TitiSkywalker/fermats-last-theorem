@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_unique_extension_algEquiv_adicCompletion_of_isField_tensor
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_ramificationIdx_eq_one_and_inertiaDeg_dvd_of_baseChange_of_unramified
-import Theorems.Thm_LanglandsTunnell_TateLocal_mem_range_unitsMap_norm_iff_inertiaDeg_dvd_of_ramificationIdx_eq_one
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_tensor_adicCompletion_algEquiv_of_baseChange
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_valued_eq_exp_inertiaDeg_mul_of_valued_norm_eq_of_baseChange
-import Theorems.Thm_exists_isIdempotentElem_mul_iterate_eq_zero_sum_iterate_eq_one_of_not_isField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_unique_extension_algEquiv_adicCompletion_of_isField_tensor
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_ramificationIdx_eq_one_and_inertiaDeg_dvd_of_baseChange_of_unramified
+public import Theorems.Thm_LanglandsTunnell_TateLocal_mem_range_unitsMap_norm_iff_inertiaDeg_dvd_of_ramificationIdx_eq_one
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_tensor_adicCompletion_algEquiv_of_baseChange
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_valued_eq_exp_inertiaDeg_mul_of_valued_norm_eq_of_baseChange
+public import Theorems.Thm_exists_isIdempotentElem_mul_iterate_eq_zero_sum_iterate_eq_one_of_not_isField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_units_prod_tensor_map_iterate_eq_tmul_one_of_finrank_dvd_valuation_norm
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem exact_linearMap_sub (hfix : ∀ m : M, τ m = m → m ∈ Set.range (alg
     Function.Exact (Algebra.linearMap F M) (τ.toLinearMap - LinearMap.id : M →ₗ[F] M) := by
   intro y
   simp only [LinearMap.sub_apply, LinearMap.id_apply, AlgHom.toLinearMap_apply, sub_eq_zero,
-    Set.mem_range, Algebra.linearMap_apply]
+    Set.mem_range]
   constructor
   · intro h
     obtain ⟨k, hk⟩ := hfix y h
@@ -36,7 +41,7 @@ theorem lTensor_sub_apply (z : E ⊗[F] M) :
       Algebra.TensorProduct.map (AlgHom.id F E) τ z - z := by
   induction z with
   | zero => simp
-  | tmul x b => simp [LinearMap.lTensor_tmul]
+  | tmul x b => simp
   | add x y hx hy =>
     rw [map_add, hx, hy, map_add]
     abel
@@ -51,14 +56,14 @@ theorem range_lTensor_linearMap :
     | zero => exact ⟨0, by simp⟩
     | tmul b k =>
       refine ⟨k • b, ?_⟩
-      simp [LinearMap.lTensor_tmul, Algebra.TensorProduct.includeLeft_apply,
+      simp [Algebra.TensorProduct.includeLeft_apply,
         Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul]
     | add x y hx hy =>
       obtain ⟨b, hb⟩ := hx
       obtain ⟨c, hc⟩ := hy
       exact ⟨b + c, by rw [map_add, hb, hc, map_add]⟩
   · rintro ⟨b, rfl⟩
-    exact ⟨b ⊗ₜ 1, by simp [LinearMap.lTensor_tmul, Algebra.TensorProduct.includeLeft_apply]⟩
+    exact ⟨b ⊗ₜ 1, by simp [LinearMap.lTensor_tmul]⟩
 
 theorem iff (hfix : ∀ m : M, τ m = m ↔ m ∈ Set.range (algebraMap F M)) (z : E ⊗[F] M) :
     Algebra.TensorProduct.map (AlgHom.id F E) τ z = z ↔
@@ -189,7 +194,7 @@ theorem Algebra.TensorProduct.algebraMap_norm_eq_prod_iterate_map_of_isDomain
     Algebra.TensorProduct.congr (AlgEquiv.refl : E ≃ₐ[E] E) (τ ^ i)
   have hσ_tmul : ∀ (i : ℕ) (e : E) (m : M), σ i (e ⊗ₜ[F] m) = e ⊗ₜ[F] (τ ^ i) m := by
     intro i e m
-    simp [σ, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+    simp [σ, Algebra.TensorProduct.congr_apply]
   have hσ_iter : ∀ (i : ℕ) (x : E ⊗[F] M),
       σ i x = (⇑(Algebra.TensorProduct.map (AlgHom.id F E) (τ : M →ₐ[F] M)))^[i] x := by
     intro i
@@ -261,7 +266,7 @@ theorem iterate_map_id_apply {R A C : Type*} [CommSemiring R] [Semiring A] [Alge
   | succ i ih =>
     have hc : (g : C →ₐ[R] C).comp ((g ^ i : C ≃ₐ[R] C) : C →ₐ[R] C) =
         ((g ^ (i + 1) : C ≃ₐ[R] C) : C →ₐ[R] C) := by
-      ext y; simp [pow_succ', AlgEquiv.mul_apply]
+      ext y; simp [pow_succ']
     rw [Function.iterate_succ_apply', ih, ← AlgHom.comp_apply, ← Algebra.TensorProduct.map_comp,
       AlgHom.id_comp, hc]
 
@@ -396,7 +401,7 @@ theorem solution
         K' M 𝔳.1 𝔴 he𝔴 (Units.mk0 x hx)).mpr ⟨k, hk⟩
     have hy' : Algebra.norm (𝔳.1.adicCompletion K') (y : 𝔴.1.adicCompletion M) = x := by
       have h := congrArg Units.val hy
-      simpa only [Units.coe_map, Units.val_mk0, MonoidHom.coe_coe] using h
+      simpa only [Units.coe_map, Units.val_mk0] using h
 
     have hunit : IsUnit (Φ.symm (y : 𝔴.1.adicCompletion M)) := (Units.isUnit y).map Φ.symm
     refine ⟨hunit.unit, ?_⟩

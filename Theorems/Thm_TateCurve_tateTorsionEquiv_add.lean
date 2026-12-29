@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_TateCurve_TorsionParametrization
-import P2M.Util
-import P2M.Sol.S_TateCurve_tateTorsionEquiv_add
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import P2M.Sol.S_TateCurve_tateTorsionEquiv_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NNReal
 open scoped WeierstrassCurve.Affine in

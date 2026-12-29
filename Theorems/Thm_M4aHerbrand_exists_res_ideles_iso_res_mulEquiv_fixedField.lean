@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_exists_res_ideles_iso_res_mulEquiv_fixedField
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_exists_res_ideles_iso_res_mulEquiv_fixedField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open NumberField M4aHerbrand CategoryTheory

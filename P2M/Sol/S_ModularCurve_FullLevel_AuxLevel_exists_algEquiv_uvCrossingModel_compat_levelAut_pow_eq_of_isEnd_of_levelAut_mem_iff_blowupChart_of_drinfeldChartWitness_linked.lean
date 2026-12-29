@@ -1,25 +1,27 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_IsLocalRing_exists_branchReadings_of_ringEquiv_adicCompletion_uvCrossingModel_pow
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringHom_isDiscreteValuationRing_U_mem_isUnit_V_of_uniformizer_pow
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import Theorems.Thm_ModularCurve_UVCrossingModel_nontrivial_of_not_isUnit
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_IsLocalRing_exists_branchReadings_of_ringEquiv_adicCompletion_uvCrossingModel_pow
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringHom_isDiscreteValuationRing_U_mem_isUnit_V_of_uniformizer_pow
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_map_of_ringEquiv
+public import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_map_maximalIdeal_sup_span_pair
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_algEquiv_uvCrossingModel_compat_levelAut_pow_eq_of_isEnd_of_levelAut_mem_iff_blowupChart_of_drinfeldChartWitness_linked
 
 set_option autoImplicit false
@@ -522,7 +524,7 @@ theorem solution
       obtain ⟨w, hw⟩ := hu.exists_right_inv
       have hw' : x * (w : ↥K) = 1 := by
         have := congrArg (fun z : ↥V => (z : ↥K)) hw
-        simpa using this
+        exact this
       have hx0 : x ≠ 0 := fun h0 => by rw [h0, zero_mul] at hw'; exact zero_ne_one hw'
       refine ⟨hx0, ?_⟩
       have : (w : ↥K) = x⁻¹ := eq_inv_of_mul_eq_one_right hw'
@@ -572,7 +574,7 @@ theorem solution
     intro k; induction k with
     | zero => intro w; simp only [pow_zero, RingAut.one_apply']
     | succ k ih => intro w; simp only [pow_succ', RingAut.mul_apply', ih, hθι]
-  have hτA : ∀ a : A, τ₀ (algebraMap A ↥K a) = algebraMap A ↥K a := fun a => by simpa using hτkA 1 a
+  have hτA : ∀ a : A, τ₀ (algebraMap A ↥K a) = algebraMap A ↥K a := fun a => hτkA 1 a
   have hτWmax : ∀ (x : ↥K) (hx : x ∈ W) (hx' : τ₀ x ∈ W),
       (⟨x, hx⟩ : ↥W) ∈ maximalIdeal ↥W ↔ (⟨τ₀ x, hx'⟩ : ↥W) ∈ maximalIdeal ↥W := by
     intro x hx hx'
@@ -618,7 +620,7 @@ theorem solution
       rw [hsp, ← Ideal.neg_mem_iff, neg_sub]
       exact ha
     · intro a
-      simp only [RingHom.comp_apply, UVCrossingModel.constHom_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+      simp only [UVCrossingModel.constHom_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
       exact hθcA a
   let θ₀ : (UVCrossingModel (AdicCompletion (maximalIdeal A) A) ((algebraMap A (AdicCompletion (maximalIdeal A) A) ϖ) ^ m)) ≃ₐ[(AdicCompletion (maximalIdeal A) A)] (UVCrossingModel (AdicCompletion (maximalIdeal A) A) ((algebraMap A (AdicCompletion (maximalIdeal A) A) ϖ) ^ m)) := AlgEquiv.ofRingEquiv (f := θ₀r) (fun w => hθc w)
   have hθ₀ : ∀ x, θ₀ x = θ₀r x := fun _ => rfl

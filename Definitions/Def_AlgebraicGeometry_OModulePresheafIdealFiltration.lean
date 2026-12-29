@@ -1,7 +1,13 @@
-import Mathlib
+module
+public import Mathlib
 
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Mathlib.Algebra.Module.Submodule.RestrictScalars
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Mathlib.Algebra.Module.Submodule.RestrictScalars
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

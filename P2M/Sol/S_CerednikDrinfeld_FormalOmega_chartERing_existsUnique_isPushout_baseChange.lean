@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_chartERing_existsUnique_isPushout_baseChange
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem solution
         { toRingHom := g
           commutes' := fun r => by
             have := congrArg (fun f : R →+* T => f r) hg
-            simp only [RingHom.coe_comp, Function.comp_apply] at this
+            simp only [RingHom.coe_comp] at this
             exact this }
       let x : (chartE R π q).obj T := chartERing.corepEquiv R π q T ga
       let k : chartERing S (algebraMap R S π) q →ₐ[S] T := chartERing.lift (toSPoint R π q S T x)
@@ -103,7 +108,7 @@ theorem solution
       { toRingHom := φ'
         commutes' := fun r => by
           have := congrArg (fun f : R →+* chartERing S (algebraMap R S π) q => f r) h1
-          simp only [RingHom.coe_comp, Function.comp_apply] at this
+          simp only [RingHom.coe_comp] at this
           exact this }
     have : φ'a = φa := algHom_ext R π q φ'a φa (h2.trans hφξ.symm) (h3.trans hφη.symm)
     exact congrArg AlgHom.toRingHom this

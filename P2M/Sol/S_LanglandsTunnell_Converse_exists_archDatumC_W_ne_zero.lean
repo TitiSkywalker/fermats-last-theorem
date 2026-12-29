@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
-import Theorems.Thm_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_complex_eq_nnnorm_sq
-import Theorems.Thm_LanglandsTunnell_ArchPlace_tateFourier_complexTestFun_zero_self
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_complex_eq_nnnorm_sq
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_tateFourier_complexTestFun_zero_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_archDatumC_W_ne_zero
 
 set_option autoImplicit false
@@ -269,7 +274,7 @@ private theorem exists_pd_lower {α₁ α₂ γr : ℝ} (h₁ : 0 < α₁) (h₂
     have : 0 ≤ ((α₁ - lam) * (α₂ - lam) - γr ^ 2) * t ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
     positivity
   have : 0 ≤ (α₁ - lam) * x ^ 2 + (α₂ - lam) * t ^ 2 - 2 * γr * x * t := (mul_nonneg_iff_of_pos_left ha).mp key
-  nlinarith [this]
+  linarith [this]
 
 end W3
 
@@ -881,7 +886,7 @@ private theorem integrable_of_radial_bound {F : ℂ → ℂ} {G : ℝ → ℝ} (
     refine lt_of_le_of_lt (lintegral_mono_ae ?_) this
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with r hr
     rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (le_of_lt hr) (hG0 r hr))]
-  · simp [Real.volume_Ioo]
+  · simp
 
 private theorem norm_kerC {z : ℂ} (hz : z ≠ 0) (k : ℤ) (w : ℂ) : ‖kerC k w z‖ = (‖z‖ ^ 2) ^ (w.re - 1) := by
   have hn : 0 < ‖z‖ := norm_pos_iff.2 hz
@@ -904,7 +909,7 @@ private theorem norm_gaussPolyC_le (p : MvPolynomial (Fin 2) ℂ) (α : ℝ) (β
     refine Real.exp_le_exp.2 ?_
     have h1 : (-(2 * Real.pi * (α : ℂ) * ((‖z‖ : ℝ) : ℂ) ^ 2) + 2 * Real.pi * (β₁ * z + β₂ * starRingEnd ℂ z)).re
         = -(2 * Real.pi * α * ‖z‖ ^ 2) + 2 * Real.pi * (β₁ * z + β₂ * starRingEnd ℂ z).re := by
-      simp [Complex.mul_re, Complex.add_re, pow_two]
+      simp [Complex.mul_re, pow_two]
     rw [h1]
     have h2 : (β₁ * z + β₂ * starRingEnd ℂ z).re ≤ (‖β₁‖ + ‖β₂‖) * ‖z‖ := by
       refine (Complex.re_le_norm _).trans ?_
@@ -940,7 +945,7 @@ private theorem integrableOn_radial_term {b : ℝ} (hb : 0 < b) (K : ℝ) (n : �
       have hKr : K * r = 2 * (r * Real.sqrt (b / 2)) * (K / (2 * Real.sqrt (b / 2))) := by
         field_simp
       rw [hKr]
-      nlinarith [hsq]
+      linarith [hsq]
     calc r * (r ^ n * (r ^ 2) ^ a * Real.exp (-b * r ^ 2 + K * r))
         = r * (r ^ n * (r ^ 2) ^ a) * Real.exp (-b * r ^ 2 + K * r) := by ring
       _ ≤ r ^ ((n : ℝ) + 1 + 2 * a) * (C * Real.exp (-(b / 2) * r ^ 2)) := by
@@ -1307,7 +1312,7 @@ private theorem conj_line_one (ξ : ℂ) (t : ℝ) : starRingEnd ℂ (ξ + (t : 
   simp [Complex.conj_ofReal]
 
 private theorem conj_line_I (ξ : ℂ) (t : ℝ) : starRingEnd ℂ (ξ + (t : ℂ) * I) = starRingEnd ℂ ξ + (t : ℂ) * (-I) := by
-  simp [Complex.conj_ofReal]
+  simp
 
 private theorem deriv_FC_conj_line_I
     {f : ℂ → ℂ} (hf : Integrable f) (hvf : Integrable fun v : ℂ => ‖v‖ * ‖f v‖) (ξ : ℂ) :
@@ -1552,7 +1557,7 @@ private theorem ae_modulus_inv_lt_top_C : ∀ᵐ z ∂(volume : Measure ℂ), ((
   filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0 : ℂ))] with z hz
   have hz0 : z ≠ 0 := hz
   rw [modulus_complex_eq_nnnorm_sq]
-  exact ENNReal.inv_lt_top.mpr (by simpa using ENNReal.pow_pos (ENNReal.coe_pos.2 (nnnorm_pos.2 hz0)) 2)
+  exact ENNReal.inv_lt_top.mpr (ENNReal.pow_pos (ENNReal.coe_pos.2 (nnnorm_pos.2 hz0)) 2)
 
 private theorem modulus_inv_toReal_C (z : ℂ) : (((modulus z : ℝ≥0∞))⁻¹).toReal = (‖z‖ ^ 2)⁻¹ := by
   rw [modulus_complex_eq_nnnorm_sq, ENNReal.toReal_inv]; simp
@@ -2181,7 +2186,7 @@ private theorem AdmC.transformed {α₁ α₂ : ℝ} {γr γi : ℂ} (h : AdmC �
   have hpd := h.hpd
   refine ⟨by positivity, ?_, ?_, ?_⟩
   · rw [sub_pos, div_lt_iff₀ h₁]
-    nlinarith [sq_nonneg ‖γi‖]
+    linarith [sq_nonneg ‖γi‖]
   · rw [div_mul_div_comm, mul_neg, mul_comm γi γr, h.hγ, neg_zero, zero_div]
   · have key : 1 / α₁ * (α₂ - (‖γr‖ ^ 2 - ‖γi‖ ^ 2) / α₁) - ‖γi / α₁‖ ^ 2 = (α₁ * α₂ - ‖γr‖ ^ 2) / α₁ ^ 2 := by
       rw [norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos h₁]
@@ -2650,7 +2655,7 @@ private theorem ClsC.bound' {Ψ : ℂ → ℂ → ℂ} (h : ClsC Ψ) :
     rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have e : 1 / δ = 1 / (2 * δ) + 1 / (2 * δ) := by field_simp; ring
-    nlinarith [hamz, hamt, e]
+    linarith [hamz, hamt, e]
   calc ‖Ψ z t‖ ≤ C * (1 + ‖z‖ + ‖t‖) ^ N * Real.exp (-δ * (‖z‖ ^ 2 + ‖t‖ ^ 2)) := hb z t
     _ ≤ C * (N.factorial * Real.exp (1 + ‖z‖ + ‖t‖)) * Real.exp (-δ * (‖z‖ ^ 2 + ‖t‖ ^ 2)) := by gcongr
     _ = C * N.factorial * (Real.exp (1 + ‖z‖ + ‖t‖) * Real.exp (-δ * (‖z‖ ^ 2 + ‖t‖ ^ 2))) := by ring
@@ -3036,12 +3041,12 @@ private theorem ClsC.exists_dominatorD {Ψ : ℂ → ℂ → ℂ} (h : ClsC Ψ) 
     have e2 : ‖kerC k₁ (l₁ * w + c₁) p.1‖ * (‖kerC k₂ (l₂ * w + c₂) p.2‖ * |Real.log (‖p.2‖ ^ 2)|)
         ≤ profC σlo σhi p.1 * logprofC σlo σhi p.2 := mul_le_mul hk₁ hkl₂ (by positivity) hp₁
     have e3 : logprofC σlo σhi p.1 * profC σlo σhi p.2 ≤ bigprofC σlo σhi p.1 * bigprofC σlo σhi p.2 := by
-      unfold bigprofC; nlinarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
+      unfold bigprofC; linarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
     have e4 : profC σlo σhi p.1 * logprofC σlo σhi p.2 ≤ bigprofC σlo σhi p.1 * bigprofC σlo σhi p.2 := by
-      unfold bigprofC; nlinarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
+      unfold bigprofC; linarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
     have f1 := mul_le_mul_of_nonneg_left (e1.trans e3) (norm_nonneg l₁)
     have f2 := mul_le_mul_of_nonneg_left (e2.trans e4) (norm_nonneg l₂)
-    nlinarith [f1, f2]
+    linarith [f1, f2]
   have hB₁ := bigprofC_nonneg hlo σhi p.1
   have hB₂ := bigprofC_nonneg hlo σhi p.2
   have hsq : Real.sqrt (C * (‖l₁‖ + ‖l₂‖)) * Real.sqrt (C * (‖l₁‖ + ‖l₂‖)) = C * (‖l₁‖ + ‖l₂‖) :=
@@ -3488,7 +3493,7 @@ private theorem ClsC.exists_EC_strip_bound {Ψ : ℂ → ℂ → ℂ} (h : ClsC 
       ≤ 4 * A' * Real.exp (B₀ * (‖c₁‖ + ‖c₂‖)) * Real.exp (2 * B₀ * |w.im|) := by
     rw [mul_assoc (4 * A'), ← Real.exp_add]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
-    nlinarith [mul_le_mul_of_nonneg_left (add_le_add iu₁ iu₂) hB₀0]
+    linarith [mul_le_mul_of_nonneg_left (add_le_add iu₁ iu₂) hB₀0]
   refine le_trans ?_ tail
   have S0 : 0 ≤ |u₁.im| + |u₂.im| := by positivity
   have wA₁ : A₁ ≤ A' := by rw [hA']; linarith
@@ -3861,7 +3866,7 @@ private theorem det_smul_two (z : ℂ) (g : Matrix (Fin 2) (Fin 2) ℂ) : (z •
 
 private theorem weyl_mul_entries (g : Matrix (Fin 2) (Fin 2) ℂ) :
     (weyl * g) 0 0 = g 1 0 ∧ (weyl * g) 0 1 = g 1 1 ∧ (weyl * g) 1 0 = -g 0 0 ∧ (weyl * g) 1 1 = -g 0 1 := by
-  simp [weyl, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [weyl, Matrix.mul_apply]
 
 private theorem unip_mul_entries (x : ℂ) (g : Matrix (Fin 2) (Fin 2) ℂ) :
     (unip x * g) 0 0 = g 0 0 + x * g 1 0 ∧ (unip x * g) 0 1 = g 0 1 + x * g 1 1
@@ -4660,7 +4665,7 @@ private theorem hasFDerivAt_m {P : X₄ℂ → ℂ → ℂ → ℂ} (h : IsPoly 
         exact const 0
     · refine ((hasFDerivAt_conjCoord 0 j₀ m).const_mul (conj Y)).congr_fderiv ?_
       refine ContinuousLinearMap.ext fun v => ?_
-      fin_cases j₀ <;> simp [sumForm_apply, Fin.sum_univ_two]
+      fin_cases j₀ <;> simp [sumForm_apply]
   | varX =>
     exact ⟨fun _ _ _ _ _ => 0, fun _ _ _ _ _ => 0, fun _ _ => const 0, fun _ _ => const 0,
       fun m x Y => hconst x m⟩
@@ -4758,7 +4763,7 @@ private theorem hasFDerivAt_x_phiFam {P : X₄ℂ → ℂ → ℂ → ℂ} (h : 
   show HasFDerivAt (fun x => P m x Y * gaussW m x Y) _ x
   refine ((hdP m x Y).mul hg).congr_fderiv ?_
   refine ContinuousLinearMap.ext fun v => ?_
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, wirt_apply, smul_eq_mul, phiFam]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, wirt_apply, phiFam]
   ring
 
 private theorem hasFDerivAt_m_phiFam {P : X₄ℂ → ℂ → ℂ → ℂ} (h : IsPoly P) :
@@ -4860,7 +4865,7 @@ private theorem hasFDerivAt {R : X₄ℂ → ℂ} (h : IsEntryPoly R) :
         exact const 0
     · refine (hasFDerivAt_coord i₀ j₀ m).congr_fderiv ?_
       refine ContinuousLinearMap.ext fun v => ?_
-      fin_cases i₀ <;> fin_cases j₀ <;> simp [sumForm_apply, Fin.sum_univ_two]
+      fin_cases i₀ <;> fin_cases j₀ <;> simp [sumForm_apply]
   | entryBar i₀ j₀ =>
     refine ⟨fun _ _ _ => 0, fun i j _ => if i = i₀ ∧ j = j₀ then (1 : ℂ) else 0, fun _ _ => const 0, fun i j => ?_,
       fun m => ?_⟩
@@ -5019,7 +5024,7 @@ private theorem norm_detC_le (m : X₄ℂ) : ‖detC m‖ ≤ frobC m / 2 := by
     calc ‖detC m‖ ≤ ‖m 0 0 * m 1 1‖ + ‖m 0 1 * m 1 0‖ := norm_sub_le _ _
       _ = ‖m 0 0‖ * ‖m 1 1‖ + ‖m 0 1‖ * ‖m 1 0‖ := by rw [norm_mul, norm_mul]
   unfold frobC
-  nlinarith [h1, sq_nonneg (‖m 0 0‖ - ‖m 1 1‖), sq_nonneg (‖m 0 1‖ - ‖m 1 0‖)]
+  linarith [h1, sq_nonneg (‖m 0 0‖ - ‖m 1 1‖), sq_nonneg (‖m 0 1‖ - ‖m 1 0‖)]
 
 private theorem frobC_pos_of_detC_ne_zero {m : X₄ℂ} (hm : detC m ≠ 0) : 0 < frobC m := by
   have h1 : 0 < ‖detC m‖ := norm_pos_iff.mpr hm
@@ -5031,10 +5036,10 @@ private theorem norm_sq_sub_mul_le (a b c d : ℂ) :
     calc ‖a * c - b * d‖ ≤ ‖a * c‖ + ‖b * d‖ := norm_sub_le _ _
       _ = ‖a‖ * ‖c‖ + ‖b‖ * ‖d‖ := by rw [norm_mul, norm_mul]
   have h2 : (‖a‖ * ‖c‖ + ‖b‖ * ‖d‖) ^ 2 ≤ (‖a‖ ^ 2 + ‖b‖ ^ 2) * (‖c‖ ^ 2 + ‖d‖ ^ 2) := by
-    nlinarith [sq_nonneg (‖a‖ * ‖d‖ - ‖b‖ * ‖c‖)]
+    linarith [sq_nonneg (‖a‖ * ‖d‖ - ‖b‖ * ‖c‖)]
   have h3 : ‖a * c - b * d‖ * ‖a * c - b * d‖ ≤ (‖a‖ * ‖c‖ + ‖b‖ * ‖d‖) * (‖a‖ * ‖c‖ + ‖b‖ * ‖d‖) :=
     mul_le_mul h1 h1 (norm_nonneg _) (by positivity)
-  nlinarith [h2, h3]
+  linarith [h2, h3]
 
 private theorem norm_detC_sq_mul_le (m : X₄ℂ) (x Y : ℂ) :
     ‖detC m‖ ^ 2 * (‖x‖ ^ 2 + ‖Y‖ ^ 2) ≤ qForm m x Y * frobC m := by
@@ -5049,7 +5054,7 @@ private theorem norm_detC_sq_mul_le (m : X₄ℂ) (x Y : ℂ) :
   have hx := norm_sq_sub_mul_le (Y * m 0 1 + x * m 1 1) (Y * m 0 0 + x * m 1 0) (m 0 0) (m 0 1)
   rw [← ex, norm_mul, mul_pow] at hx
   unfold qForm frobC
-  nlinarith [hY, hx]
+  linarith [hY, hx]
 
 private theorem eventually_qForm_ge {m₀ : X₄ℂ} (hm₀ : detC m₀ ≠ 0) :
     ∃ σ : ℝ, 0 < σ ∧ ∀ᶠ m in nhds m₀, ∀ x Y : ℂ, σ * (‖x‖ ^ 2 + ‖Y‖ ^ 2) ≤ qForm m x Y := by
@@ -5066,7 +5071,7 @@ private theorem eventually_qForm_ge {m₀ : X₄ℂ} (hm₀ : detC m₀ ≠ 0) :
   have hdm : detC m ≠ 0 := by
     intro h0
     rw [h0, norm_zero] at hm1
-    nlinarith [hm1, hd]
+    linarith [hm1, hd]
   have hfm : 0 < frobC m := frobC_pos_of_detC_ne_zero hdm
   have hσ : ‖detC m₀‖ ^ 2 / (4 * frobC m₀) * frobC m ≤ ‖detC m‖ ^ 2 := by
     have hσ0 : 0 ≤ ‖detC m₀‖ ^ 2 / (4 * frobC m₀) := by positivity
@@ -5115,10 +5120,10 @@ private theorem one_add_pow_le_exp (d : ℕ) {c : ℝ} (hc : 0 < c) :
     exact Real.pow_div_factorial_le_exp _ (by positivity) d
   rw [mul_pow, div_le_iff₀ (by positivity), mul_add, mul_one, Real.exp_add] at h
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
-  nlinarith [h]
+  linarith [h]
 
 private theorem one_add_norm_add_norm_le (x Y : ℂ) : 1 + ‖x‖ + ‖Y‖ ≤ 2 * (1 + (‖x‖ ^ 2 + ‖Y‖ ^ 2)) := by
-  nlinarith [sq_nonneg (‖x‖ - 1 / 2), sq_nonneg (‖Y‖ - 1 / 2), norm_nonneg x, norm_nonneg Y]
+  linarith [sq_nonneg (‖x‖ - 1 / 2), sq_nonneg (‖Y‖ - 1 / 2), norm_nonneg x, norm_nonneg Y]
 
 private theorem entry_norm_le_norm (m : X₄ℂ) (i j : Fin 2) : ‖m i j‖ ≤ ‖m‖ :=
   (norm_le_pi_norm (m i) j).trans (norm_le_pi_norm m i)
@@ -5130,7 +5135,7 @@ private theorem exp_mul_exp_half (c s : ℝ) :
   ring
 
 private theorem one_add_add_le (a b : ℝ) : 1 + a + b ≤ 2 * (1 + (a ^ 2 + b ^ 2)) := by
-  nlinarith [sq_nonneg (a - 1 / 4), sq_nonneg (b - 1 / 4)]
+  linarith [sq_nonneg (a - 1 / 4), sq_nonneg (b - 1 / 4)]
 
 namespace IsPoly
 
@@ -5358,7 +5363,7 @@ private theorem norm_iteratedFDeriv_x_phiFam_le {Q : X₄ℂ → ℂ → ℂ →
       have f₂ := mul_le_mul_of_nonneg_left e₂ hw₂
       rw [List.map_append, List.sum_append]
       refine h1.trans ?_
-      nlinarith [f₁, f₂, mul_nonneg (mul_nonneg hw₁ hC₁) hS₂, mul_nonneg (mul_nonneg hw₂ hC₂) hS₁]
+      linarith [f₁, f₂, mul_nonneg (mul_nonneg hw₁ hC₁) hS₂, mul_nonneg (mul_nonneg hw₂ hC₂) hS₁]
 
 open MeasureTheory in
 
@@ -5427,7 +5432,7 @@ private theorem
     simp only [List.map_cons, List.sum_cons]
     have e₁ := h₁ m hm hq x t
     have e₂ := h₂ m hm hq x t
-    nlinarith [e₁, e₂]
+    linarith [e₁, e₂]
 
 private theorem list_gate_bound (L : List (X₄ℂ → ℂ → ℂ → ℂ)) (hL : ∀ Q' ∈ L, IsPoly Q') :
     ∃ (K : ℝ) (d : ℕ), 0 ≤ K ∧ ∀ (m : X₄ℂ) (ρ : ℝ), (∀ j, ‖m 1 j‖ ≤ 1) → (∀ j, ‖m 0 j‖ ≤ ρ) →
@@ -5544,7 +5549,7 @@ private theorem
     rw [Finset.sum_range_succ]
     have e₁ := h₁ m hm hq t
     have e₂ := h₂ m hm hq t
-    nlinarith [e₁, e₂]
+    linarith [e₁, e₂]
 
 open MeasureTheory in
 
@@ -5739,7 +5744,7 @@ private theorem
   ring
 
 private theorem norm_pow_le_one_add_pow (r : ℝ) (hr : 0 ≤ r) (k : ℕ) : r ^ k ≤ (1 + r ^ 2) ^ k := by
-  have h : r ≤ 1 + r ^ 2 := by nlinarith [sq_nonneg (r - 1)]
+  have h : r ≤ 1 + r ^ 2 := by linarith [sq_nonneg (r - 1)]
   exact pow_le_pow_left₀ hr h k
 
 open MeasureTheory in
@@ -5767,8 +5772,7 @@ private theorem integrable_one_add_norm_pow_mul_exp {c : ℝ} (hc : 0 < c) (k : 
 
 open MeasureTheory in
 private theorem ae_ne_zero_C : ∀ᵐ t : ℂ, t ≠ 0 := by
-  have h : ∀ᵐ t : ℂ, t ∈ ({0}ᶜ : Set ℂ) := by
-    exact compl_mem_ae_iff.mpr (measure_singleton 0)
+  have h : ∀ᵐ t : ℂ, t ∈ ({0}ᶜ : Set ℂ) := compl_mem_ae_iff.mpr (measure_singleton 0)
   exact h.mono fun t ht => Set.mem_compl_singleton_iff.mp ht
 
 open MeasureTheory in
@@ -6288,7 +6292,7 @@ private theorem hasFDerivAt_detNormPow :
   refine ContinuousLinearMap.ext fun v => ?_
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply,
     Complex.real_smul,
-    ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply, smul_eq_mul]
+    ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply]
   ring
 
 private inductive InClsC (F : Freq) (χ : ℂ → ℂ) : (X₄ℂ → ℂ) → Prop
@@ -6332,7 +6336,7 @@ private theorem sumFormClosed (hχ : Measurable χ) {A : ℕ} (hχA : ∀ t : �
     refine (((hE' m).mul (hdpow β m (hdet m hm))).mul (hQ' m (hdet m hm))).congr_fderiv ?_
     refine ContinuousLinearMap.ext fun v => ?_
     simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, sumForm_apply, Fin.sum_univ_two,
-      smul_eq_mul, Pi.mul_apply]
+      Pi.mul_apply]
     ring
   | add _ _ ihf ihg =>
     obtain ⟨Df, Df', hDf, hDf', hf'⟩ := ihf
@@ -6373,8 +6377,8 @@ private theorem entries_le_rho (h : IsGatePt ρ m) (hρ : 1 ≤ ρ) (i j : Fin 2
 
 private theorem entries_le_one (h : IsGatePt ρ m) (hρ : ρ ≤ 1) (i j : Fin 2) : ‖m i j‖ ≤ 1 := by
   fin_cases i
-  · simpa using (h.top j).trans hρ
-  · simpa using h.bot j
+  · exact (h.top j).trans hρ
+  · exact h.bot j
 
 private theorem norm_detNormPow (h : IsGatePt ρ m) (β : ℂ) : ‖detNormPow β m‖ = (ρ ^ 2) ^ β.re := by
   have hpos : 0 < ‖detC m‖ ^ 2 := pow_pos (norm_pos_iff.mpr h.detC_ne) 2
@@ -6715,7 +6719,7 @@ private theorem isK_rows {k : Matrix (Fin 2) (Fin 2) ℂ} (hk : IsK k) :
   have h01 := congrFun (congrFun h 0) 1
   have h10 := congrFun (congrFun h 1) 0
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Matrix.one_apply_eq,
-    Matrix.one_apply_ne (zero_ne_one : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (one_ne_zero : (1 : Fin 2) ≠ 0)]
+    Matrix.one_apply_ne (zero_ne_one : (0 : Fin 2) ≠ 1)]
     at h00 h11 h01 h10
   exact ⟨h00, h11, h01, h10⟩
 

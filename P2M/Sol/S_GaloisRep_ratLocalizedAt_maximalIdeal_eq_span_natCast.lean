@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
 open NumberField
 open scoped NumberField
@@ -10,6 +15,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 theorem solution (ℓ : ℕ) (hℓ : ℓ.Prime)
     [IsLocalRing (GaloisRep.ratLocalizedAt ℓ)] :

@@ -1,18 +1,21 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_MellinParseval_setIntegral_Ioi_inv_mul_cpow_neg_mul_lineIntegral_eq_two_pi_mul
-import Theorems.Thm_MellinParseval_integrableOn_Ioi_rpow_mul_lineIntegral_of_differentiableOn_of_norm_le
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_MellinParseval_setIntegral_Ioi_inv_mul_cpow_neg_mul_lineIntegral_eq_two_pi_mul
+public import Theorems.Thm_MellinParseval_integrableOn_Ioi_rpow_mul_lineIntegral_of_differentiableOn_of_norm_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrable_and_setIntegral_inv_ideleNorm_smul_integral_lineIntegral_mul_conj_eq_of_isInducedSection_of_eq_mul_normPowChar
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -80,8 +83,7 @@ theorem lineIntegral_eq_lineIntegral (F : ℂ → ℂ) (hF : Differentiable ℂ 
       _ < ε := by
           have h1 : |σ₂ - σ₁| / (|σ₂ - σ₁| + 1) < 1 := by
             rw [div_lt_one (by positivity)]; linarith
-          calc ε * (|σ₂ - σ₁| / (|σ₂ - σ₁| + 1)) < ε * 1 := by
-                exact mul_lt_mul_of_pos_left h1 hε
+          calc ε * (|σ₂ - σ₁| / (|σ₂ - σ₁| + 1)) < ε * 1 := mul_lt_mul_of_pos_left h1 hε
             _ = ε := mul_one ε
   have hzero : Complex.I * (L₂ - L₁) = 0 := tendsto_nhds_unique hlim₁ hlim₂
   have hI : Complex.I ≠ 0 := Complex.I_ne_zero
@@ -101,7 +103,7 @@ theorem norm_exp_ofReal_mul_ofReal_mul_I (u t : ℝ) :
   rw [this, Complex.norm_exp_ofReal_mul_I]
 
 theorem re_ofReal_mul_add_mul_I (u x R : ℝ) : ((u : ℂ) * ((x : ℂ) + (R : ℂ) * Complex.I)).re = u * x := by
-  simp [Complex.mul_re, Complex.add_re, Complex.add_im, Complex.mul_im]
+  simp [Complex.mul_re, Complex.add_re, Complex.add_im]
 
 theorem abs_le_one_of_mem_uIcc {σ x : ℝ} (hσ : |σ| ≤ 1) (hx : x ∈ Set.uIcc 0 σ) : |x| ≤ 1 := by
   rw [abs_le] at hσ ⊢
@@ -158,7 +160,7 @@ theorem prof_eq (f : ℂ → X → ℂ) (C : Set X)
         exact hb₁ x hx1 R g hg
       have h3 : Real.exp |u| * B₁ ≤ ε * (1 + |R|) := by
         have := (div_le_iff₀ hε).1 hR
-        nlinarith [Real.exp_pos |u|, abs_nonneg R]
+        linarith [Real.exp_pos |u|, abs_nonneg R]
       calc Real.exp (u * x) * ‖f ((x : ℂ) + (R : ℂ) * Complex.I) g‖
           ≤ Real.exp |u| * (B₁ / (1 + |R|)) :=
             mul_le_mul h1 h2 (norm_nonneg _) (Real.exp_pos _).le
@@ -275,19 +277,19 @@ theorem continuous_diagOne :
     simp_rw [hval]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using Units.continuous_val
-    · simp [Matrix.diagonal_apply_ne]; exact continuous_const
-    · simp [Matrix.diagonal_apply_ne]; exact continuous_const
-    · simpa using continuous_const
+    · exact Units.continuous_val
+    · simp; exact continuous_const
+    · simp; exact continuous_const
+    · exact continuous_const
   · show Continuous fun y : (AdeleRing (𝓞 K) K)ˣ =>
       (((diagOne y : AdelicGL2 (𝓞 K) K)⁻¹ : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
     simp_rw [hinv]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using Units.continuous_coe_inv
-    · simp [Matrix.diagonal_apply_ne]; exact continuous_const
-    · simp [Matrix.diagonal_apply_ne]; exact continuous_const
-    · simpa using continuous_const
+    · exact Units.continuous_coe_inv
+    · simp; exact continuous_const
+    · simp; exact continuous_const
+    · exact continuous_const
 
 end Torus
 

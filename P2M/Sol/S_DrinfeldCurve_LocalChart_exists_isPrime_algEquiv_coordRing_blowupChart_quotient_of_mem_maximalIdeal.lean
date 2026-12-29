@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_exists_forall_coeff_mul_eq_pow_mul_and_residue_eq_coeff_mul_of_weightedInitialForm_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_exists_forall_coeff_mul_eq_pow_mul_and_residue_eq_coeff_mul_of_weightedInitialForm_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_isPrime_algEquiv_coordRing_blowupChart_quotient_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -122,8 +127,8 @@ theorem mem_span_X_of_constantCoeff_eq_zero (g : MvPowerSeries (Fin 2) O) (hg : 
     split_ifs with hm0
     · have : m = 0 := by
         ext i; fin_cases i
-        · simpa using hm0
-        · simpa using hm1
+        · exact hm0
+        · exact hm1
       rw [this, coeff_zero_eq_constantCoeff_apply, hg]
     · rfl
   have h0 : (X 0 : MvPowerSeries (Fin 2) O) ∣ (g - g₁) := by
@@ -420,7 +425,7 @@ theorem main :
       have : ι (mkS pr.f) = ι (mkS pr.f) * ι (mkS pr.u) * ι (mkS uinv) := by
         rw [mul_assoc, huu', mul_one]
       rw [this, ← map_mul, ← hrelS, hgdef]
-      simp only [map_pow, map_mul, hϖLdef, hϖSdef]
+      simp only [map_pow, map_mul, hϖLdef]
       ring
     have hform : ι (mkS (drinfeldForm q O)) = ϖL ^ (q + 1) * (x₀ * x₁ ^ q - x₀ ^ q * x₁) := by
       have e0 : ι (mkS (X 0)) = ϖL * x₀ := congrArg Subtype.val hψX0
@@ -707,8 +712,8 @@ theorem main :
     have hψcoe : ψ.comp (MvPolynomial.coeToMvPowerSeries.ringHom : MvPolynomial (Fin 2) O →+* _) =
         MvPolynomial.eval₂Hom (ψ.comp (C : O →+* _)) (fun i => ψ (X i)) := by
       apply MvPolynomial.ringHom_ext
-      · intro a; simp [MvPolynomial.coeToMvPowerSeries.ringHom_apply, MvPolynomial.coe_C]
-      · intro i; simp [MvPolynomial.coeToMvPowerSeries.ringHom_apply, MvPolynomial.coe_X]
+      · intro a; simp [MvPolynomial.coe_C]
+      · intro i; simp [MvPolynomial.coeToMvPowerSeries.ringHom_apply]
     have hψXi : ∀ i, ψ (X i) = ϖR * xR i := by
       intro i; fin_cases i
       · exact hψX0
@@ -886,7 +891,7 @@ theorem main :
         _ = _ := by rw [hsum, mul_comm]
     have hscεdP : scε (drinfeldPoly q κ) = MvPolynomial.C (εbar ^ (q + 1)) * drinfeldPoly q κ := by
       rw [hscε, drinfeldPoly]
-      simp only [map_sub, map_mul, map_pow, MvPolynomial.aeval_X, map_pow MvPolynomial.C]
+      simp only [map_sub, map_mul, map_pow, MvPolynomial.aeval_X]
       ring
     have hscερ : scε ρbar = MvPolynomial.C (εbar ^ (q + 1)) *
         (MvPolynomial.C (residue O v0) - MvPolynomial.C (residue O u0) * drinfeldPoly q κ) := by
@@ -919,10 +924,10 @@ theorem main :
         rw [map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X, MvPolynomial.algebraMap_eq, ← mul_assoc,
           ← MvPolynomial.C_mul, inv_mul_cancel₀ hc0, MvPolynomial.C_1, one_mul]
       have := congrArg (fun φ => φ p) hcomp
-      simp only [AlgHom.comp_apply, AlgHom.id_apply] at this
+      simp only [AlgHom.comp_apply] at this
       exact this
     have hsccdP : scc (drinfeldPoly q κ) = MvPolynomial.C (c ^ (q + 1)) * drinfeldPoly q κ := by
-      simp only [scc, drinfeldPoly, map_sub, map_mul, map_pow, MvPolynomial.aeval_X, map_pow MvPolynomial.C]
+      simp only [scc, drinfeldPoly, map_sub, map_mul, map_pow, MvPolynomial.aeval_X]
       ring
     have hpmem : p ∈ drinfeldIdeal q κ := by
       rw [Ideal.mem_span_singleton'] at hp₁mem

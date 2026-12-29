@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 
 namespace EsbG2bPrufer
@@ -39,8 +45,7 @@ theorem val_le_one_of_isIntegral (O : ValuationSubring E) (O' : ValuationSubring
           gcongr
           exact O'.valuation_le_one ⟨_, (hO _).mpr (p.coeff i).2⟩
       _ = O'.valuation b ^ i := one_mul _
-      _ < O'.valuation b ^ p.natDegree := by
-          exact pow_lt_pow_right₀ hgt (Finset.mem_range.mp hi)
+      _ < O'.valuation b ^ p.natDegree := pow_lt_pow_right₀ hgt (Finset.mem_range.mp hi)
   rw [← map_pow, hbn, Valuation.map_neg] at hlt
   exact lt_irrefl _ hlt
 

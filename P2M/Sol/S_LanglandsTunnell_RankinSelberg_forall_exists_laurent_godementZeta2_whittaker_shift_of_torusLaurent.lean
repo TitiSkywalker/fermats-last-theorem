@@ -1,42 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Mathlib.Analysis.Matrix.Normed
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_integrable_godementZeta2_whittaker_shift
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_godementZeta2_eq_mul_rsLocalIntegral_rowSlice
-import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_rowSlice_shell_profile_of_isLocallyConstant_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_localLevelOne_rowSlice_whittaker_shell_eq_zero_of_le
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Mathlib.Analysis.Matrix.Normed
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_exists_integrable_godementZeta2_whittaker_shift
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_godementZeta2_eq_mul_rsLocalIntegral_rowSlice
+public import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_rowSlice_shell_profile_of_isLocallyConstant_of_hasCompactSupport
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_localLevelOne_rowSlice_whittaker_shell_eq_zero_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_laurent_godementZeta2_whittaker_shift_of_torusLaurent
 attribute [-simp] LanglandsTunnell.CubicInduction.halfModulus2_one LanglandsTunnell.CubicInduction.unipotentHom2_ofAdd LanglandsTunnell.CubicInduction.diagonal2_coe LanglandsTunnell.CubicInduction.upperUnipotent2_coe LanglandsTunnell.CubicInduction.torusChar2_one LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -64,7 +50,7 @@ theorem level_zero :
   have hk : ∃ k : ℤ, ∀ x : Qp, Valued.v x ≤ WithZero.exp k → NumberField.StandardAddChar.psiLocal ℚ p x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -276,7 +262,7 @@ theorem isLocallyConstant_psiLocal : IsLocallyConstant (fun t : F => (psiLocal �
   have hopen : IsOpen ((fun y : F => y - x) ⁻¹' (p.adicCompletionIntegers ℚ : Set F)) :=
     (Valued.isOpen_valuationSubring _).preimage (continuous_id.sub continuous_const)
   have hmem : x ∈ (fun y : F => y - x) ⁻¹' (p.adicCompletionIntegers ℚ : Set F) := by
-    simp only [Set.mem_preimage, sub_self, SetLike.mem_coe]; exact zero_mem _
+    simp only [Set.mem_preimage, sub_self]; exact zero_mem _
   filter_upwards [hopen.mem_nhds hmem] with y hy
   have h1 : psiLocal ℚ p (y - x) = 1 := by
     apply (E3ReduceSupplyF.level_zero p).1
@@ -337,15 +323,14 @@ theorem continuous_unipotentGL2 : Continuous fun x : F => (unipotentGL2 x : G2) 
     refine continuous_matrix ?_
     intro i j
     fin_cases i <;> fin_cases j
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    · simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact continuous_const
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    · simp only [Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Matrix.cons_val_zero]
       exact continuous_id
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one]
+    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       exact continuous_const
-    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    · simp only [unipotentGL2_coe, Matrix.cons_val', Matrix.cons_val_fin_one]
       exact continuous_const
   rw [Units.continuous_iff]
   refine ⟨hval, ?_⟩
@@ -478,7 +463,7 @@ theorem exists_uniformizer : ∃ ϖ : p.adicCompletionIntegers ℚ,
     first
       | (rw [h1]; exact h2)
       | (simp only [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', HeightOneSpectrum.valuedAdicCompletion_eq_valuation,
-           Valued.valuedCompletion_apply, HeightOneSpectrum.adicValued_apply] at h1 ⊢
+           Valued.valuedCompletion_apply] at h1 ⊢
          first | exact h2 | (rw [h1]; exact h2) | simpa using h2)
   have hmem : ((π : 𝓞 ℚ) : p.adicCompletion ℚ) ∈ p.adicCompletionIntegers ℚ := by
     rw [HeightOneSpectrum.mem_adicCompletionIntegers, hv, ← WithZero.exp_zero]
@@ -823,7 +808,7 @@ theorem solution
     intro n₁
     apply Units.ext
     rw [mul_one]
-    simp [diagZ, diagUnitGL2, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_zpow_eq_zpow_val]
+    simp [diagZ, diagUnitGL2, Units.val_zpow_eq_zpow_val]
   have hmodshell : ∀ (n₁ n₂ : ℤ), ∀ k ∈ (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))),
       ((modulus ((Matrix.GeneralLinearGroup.det
         (scalarPi (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) hπ ^ n₂ *

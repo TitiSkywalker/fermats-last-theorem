@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -33,7 +39,7 @@ theorem kmfloorsGlue_one_tmul_eq_zero_of_mem_map
           rw [IsScalarTower.algebraMap_apply A p.ResidueField (p.Fiber B), h0, map_zero]
   have hker := hle hw
   rw [RingHom.mem_ker] at hker
-  simpa using hker
+  exact hker
 
 theorem kmfloorsGlue_isUnit_algebraMap_fiber_of_notMem
     (r : A) (hr : r ∉ p) : IsUnit (algebraMap A (p.Fiber B) r) := by

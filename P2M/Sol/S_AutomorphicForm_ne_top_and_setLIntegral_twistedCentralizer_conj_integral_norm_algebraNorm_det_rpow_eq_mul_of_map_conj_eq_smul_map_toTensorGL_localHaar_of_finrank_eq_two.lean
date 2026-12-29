@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_lintegral_comp_conj_twistedCentralizer_eq_mul_inv_one_sub_mul_inv_one_sub_of_map_eq_smul_map_toTensorGL_localHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_lintegral_comp_conj_twistedCentralizer_eq_mul_inv_one_sub_mul_inv_one_sub_of_map_eq_smul_map_toTensorGL_localHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ne_top_and_setLIntegral_twistedCentralizer_conj_integral_norm_algebraNorm_det_rpow_eq_mul_of_map_conj_eq_smul_map_toTensorGL_localHaar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -84,7 +89,7 @@ theorem isClosed_Sint : IsClosed (Sint K L v) := by
 theorem toTensorGL_mem_Sint_iff (g : GL (Fin 2) F) :
     AutomorphicForm.toTensorGL K L F g ∈ Sint K L v ↔
       ∀ i j, (g : Matrix (Fin 2) (Fin 2) F) i j ∈ v.adicCompletionIntegers K := by
-  simp only [Sint, Set.mem_setOf_eq, val_toTensorGL, Matrix.map_apply]
+  simp only [Sint, val_toTensorGL, Matrix.map_apply]
   constructor
   · intro h i j
     obtain ⟨a, ha, hEq⟩ := h i j

@@ -1,33 +1,32 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
 
-import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_two_mul_eq
-import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_lt
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_map_algEquiv_mul_weight_eq_integral_unipotentGL2_of_biInvariant
-import Theorems.Thm_AutomorphicForm_measureReal_norm_eq_and_norm_algEquiv_sub_mul_eq_of_prod_eq_of_ramificationIdx_eq_one
-import Theorems.Thm_AutomorphicForm_norm_algEquiv_sub_mul_eq_norm_mul_max_of_norm_ne_one
-import Theorems.Thm_AutomorphicForm_exists_algEquiv_mulEquiv_semiLocalComponent_localEmbed_eq_of_subsingleton_extension
+public import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_two_mul_eq
+public import Theorems.Thm_AutomorphicForm_SatakeCombination_sum_twistedShell_heckeWord_eq_mul_sum_shell_baseChange_of_lt
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_map_algEquiv_mul_weight_eq_integral_unipotentGL2_of_biInvariant
+public import Theorems.Thm_AutomorphicForm_measureReal_norm_eq_and_norm_algEquiv_sub_mul_eq_of_prod_eq_of_ramificationIdx_eq_one
+public import Theorems.Thm_AutomorphicForm_norm_algEquiv_sub_mul_eq_norm_mul_max_of_norm_ne_one
+public import Theorems.Thm_AutomorphicForm_exists_algEquiv_mulEquiv_semiLocalComponent_localEmbed_eq_of_subsingleton_extension
 
-import Theorems.Thm_AutomorphicForm_integral_heckeWord_twistedConj_mul_weight_eq_two_mul_log_mul_twistedShellValue
-import Theorems.Thm_AutomorphicForm_eq_two_mul_log_mul_shellValue_of_isWeightedOrbitalIntegral_baseChange_heckeWord
-import Theorems.Thm_AutomorphicForm_exists_norm_eq_zpow_and_norm_eq_zpow_of_prod_algEquiv_pow_eq
-import Theorems.Thm_AutomorphicForm_exists_norm_one_sub_mul_inv_eq_zpow_neg_of_ne
-import Theorems.Thm_AutomorphicForm_SatakeCombination_twistedShellValue_eq_mul_shellValue
+public import Theorems.Thm_AutomorphicForm_integral_heckeWord_twistedConj_mul_weight_eq_two_mul_log_mul_twistedShellValue
+public import Theorems.Thm_AutomorphicForm_eq_two_mul_log_mul_shellValue_of_isWeightedOrbitalIntegral_baseChange_heckeWord
+public import Theorems.Thm_AutomorphicForm_exists_norm_eq_zpow_and_norm_eq_zpow_of_prod_algEquiv_pow_eq
+public import Theorems.Thm_AutomorphicForm_exists_norm_one_sub_mul_inv_eq_zpow_neg_of_ne
+public import Theorems.Thm_AutomorphicForm_SatakeCombination_twistedShellValue_eq_mul_shellValue
 
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
 
-import Theorems.Thm_LocalGL2_sum_indicator_word_inv_mul_scalar_mul_unipotentGL2_mem_localIntegralSet_eq_walkCount
+public import Theorems.Thm_LocalGL2_sum_indicator_word_inv_mul_scalar_mul_unipotentGL2_mem_localIntegralSet_eq_walkCount
 
-import Theorems.Thm_AutomorphicForm_eq_two_mul_log_mul_sum_of_isWeightedOrbitalIntegral_diagUnits2_of_biInvariant
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_prime
-import Theorems.Thm_LocalGL2_mem_doubleCoset_diagPi_zpow_mul_localRepInf_zpow_iff_of_upperTriangular
-import Theorems.Thm_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedWeighted_eq_finrank_mul_weighted_heckeWord_of_inertiaDeg_eq_finrank
 
 set_option autoImplicit false
@@ -107,7 +106,7 @@ theorem sigmaGL_diagUnits2 (x y : (L ⊗[K] A)ˣ) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   change AutomorphicForm.sigmaTensor K L A σ ((diagUnits2 x y : GL (Fin 2) (L ⊗[K] A)) i j) = _
   fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp
 
 theorem sigmaGL_iterate_diagUnits2 (i : ℕ) (x y : (L ⊗[K] A)ˣ) :
     (⇑(AutomorphicForm.sigmaGL K L A σ))^[i] (diagUnits2 x y) =
@@ -127,7 +126,7 @@ theorem diagUnits2_mul (x y x' y' : (L ⊗[K] A)ˣ) :
 
 theorem diagUnits2_one : (diagUnits2 1 1 : GL (Fin 2) (L ⊗[K] A)) = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem list_prod_map_diagUnits2 (n : ℕ) (f g : ℕ → (L ⊗[K] A)ˣ) :
     ((List.range n).map fun i => diagUnits2 (f i) (g i)).prod =
@@ -182,7 +181,7 @@ theorem diagUnits2_injective {x y x' y' : (L ⊗[K] A)ˣ} (h : diagUnits2 x y = 
     x = x' ∧ y = y' := by
   have h00 := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 0) h
   have h11 := congrArg (fun g : GL (Fin 2) (L ⊗[K] A) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 1) h
-  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val',
+  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
   exact ⟨Units.ext h00, Units.ext h11⟩
 
@@ -508,7 +507,7 @@ theorem solution
 
   have hD := AutomorphicForm.SatakeCombination.twistedShellValue_eq_mul_shellValue
     q ℓ (Nat.one_le_iff_ne_zero.2 (Ideal.absNorm_eq_zero_iff.not.2 v.ne_bot |> fun h => by
-        simpa [hq] using h))
+        simpa using h))
       (hℓ ▸ Module.finrank_pos) Wq (P2mWInert.walk_zero_zero _) (P2mWInert.walk_zero_succ _)
       (P2mWInert.walk_succ_zero _) (P2mWInert.walk_succ_succ _)
     WQ (P2mWInert.walk_zero_zero _) (P2mWInert.walk_zero_succ _) (P2mWInert.walk_succ_zero _)

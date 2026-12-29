@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_QExpansionDiff
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_WeightDivisor
-import Definitions.Def_ModularCurve_SSCarrier
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import Definitions.Def_ModularCurve_WeightDivisor
+public import Definitions.Def_ModularCurve_SSCarrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

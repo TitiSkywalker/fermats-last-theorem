@@ -1,10 +1,12 @@
-import Theorems.Thm_ModularCurve_closure_elemSet_eq_top
-import Definitions.Def_ModularCurve_SL2Elementary
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_closure_elemSet_eq_top
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic.Group
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SerreImage_contains_SL2
 
 set_option autoImplicit false
@@ -101,11 +103,11 @@ lemma funext_fin_two {α : Type*} {f g : Fin 2 → α} (h0 : f 0 = g 0) (h1 : f 
 
 lemma mulVec_e0 (M : Matrix (Fin 2) (Fin 2) F) : M.mulVec ![1, 0] = ![M 0 0, M 1 0] := by
   funext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 lemma mulVec_e1 (M : Matrix (Fin 2) (Fin 2) F) : M.mulVec ![0, 1] = ![M 0 1, M 1 1] := by
   funext i
-  fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 lemma exists_fixed_vec {M : Matrix (Fin 2) (Fin 2) F} (h : (M - 1) ^ 2 = 0) :
     ∃ v : Fin 2 → F, v ≠ 0 ∧ M.mulVec v = v := by

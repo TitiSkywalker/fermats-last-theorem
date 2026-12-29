@@ -1,7 +1,13 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_subsingleton_H2_of_isUnit_card
 
 universe u

@@ -1,8 +1,14 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
-import P2M.Sol.S_IharaLemma_IdempotentSplitting_free_cornerRing
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import P2M.Util
+public import P2M.Sol.S_IharaLemma_IdempotentSplitting_free_cornerRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

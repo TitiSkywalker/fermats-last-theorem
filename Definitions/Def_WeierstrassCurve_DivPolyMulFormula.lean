@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_AddFormula
-import Definitions.Def_NetPairing_Basic
-import Definitions.Def_TateCurve_XMultAlignment
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_AddFormula
+public import Definitions.Def_NetPairing_Basic
+public import Definitions.Def_TateCurve_XMultAlignment
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -220,7 +226,7 @@ lemma preΨ'_six_eq :
     W.preΨ' 6 = W.Ψ₃ * (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 - W.preΨ₄ ^ 2) := by
   rw [show (6 : ℕ) = 2 * (0 + 3) by rfl, preΨ'_even]
   simp only [Nat.reduceAdd, preΨ'_one, preΨ'_two, preΨ'_three, preΨ'_four, W.preΨ'_five_eq,
-    one_pow, one_mul]
+    one_pow]
   ring
 
 lemma ΨSq_five_eq : W.ΨSq 5 = (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) ^ 2 := by
@@ -1169,7 +1175,7 @@ theorem mfred_double_succ {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Non
     rw [show n + 2 = (n + 1) + 1 by ring, succ_nsmul, haeq]
   have hbid : W.toAffine.addX xa x (W.toAffine.slope xa x ya y) = xb := by
     rw [Point.add_of_X_ne hax] at hbdec
-    simpa using congrArg Point.xOrZero (hbdec.symm.trans hbeq)
+    exact congrArg Point.xOrZero (hbdec.symm.trans hbeq)
   have hadec : ((n + 1) • (Point.some x y h : W.toAffine.Point)) =
       Point.some xb yb hb + -(Point.some x y h) := by
     have h0 : ((n + 2) • (Point.some x y h : W.toAffine.Point)) =
@@ -1179,7 +1185,7 @@ theorem mfred_double_succ {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Non
     abel
   have haid : W.toAffine.addX xb x (W.toAffine.slope xb x yb (W.toAffine.negY x y)) = xa := by
     rw [Point.neg_some, Point.add_of_X_ne hbx] at hadec
-    simpa using congrArg Point.xOrZero (hadec.symm.trans haeq)
+    exact congrArg Point.xOrZero (hadec.symm.trans haeq)
   have hxdec : (Point.some x y h : W.toAffine.Point) =
       Point.some xb yb hb + -(Point.some xa ya ha) := by
     have h0 : (Point.some x y h : W.toAffine.Point) =
@@ -1190,7 +1196,7 @@ theorem mfred_double_succ {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Non
     rw [h0, hbeq, haeq, sub_eq_add_neg]
   have hxid : W.toAffine.addX xb xa (W.toAffine.slope xb xa yb (W.toAffine.negY xa ya)) = x := by
     rw [Point.neg_some, Point.add_of_X_ne hba] at hxdec
-    simpa using congrArg Point.xOrZero hxdec.symm
+    exact congrArg Point.xOrZero hxdec.symm
 
   have hg3 := addX_add_addX_negY_mul_sq' (W := W) ha.left h.left hax
   rw [hbid] at hg3
@@ -1335,13 +1341,13 @@ theorem mfred_double {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Nonsingu
     rw [show n + 2 = (n + 1) + 1 by ring, succ_nsmul, haeq]
   have hbid : W.toAffine.addX xa x (W.toAffine.slope xa x ya y) = xb := by
     rw [Point.add_of_X_ne hax] at hbdec
-    simpa using congrArg Point.xOrZero (hbdec.symm.trans hbeq)
+    exact congrArg Point.xOrZero (hbdec.symm.trans hbeq)
   have hgdec : (n • (Point.some x y h : W.toAffine.Point)) =
       Point.some xa ya ha + -(Point.some x y h) := by
     rw [← haeq, succ_nsmul, add_neg_cancel_right]
   have hgid : W.toAffine.addX xa x (W.toAffine.slope xa x ya (W.toAffine.negY x y)) = xg := by
     rw [Point.neg_some, Point.add_of_X_ne hax] at hgdec
-    simpa using congrArg Point.xOrZero (hgdec.symm.trans hgeq)
+    exact congrArg Point.xOrZero (hgdec.symm.trans hgeq)
   have h2dec_pair : ((2 : ℕ) • (Point.some x y h : W.toAffine.Point)) =
       Point.some xb yb hb + -(Point.some xg yg hgc) := by
     have h0 : ((2 : ℕ) • (Point.some x y h : W.toAffine.Point)) =
@@ -1353,12 +1359,12 @@ theorem mfred_double {n : ℕ} (hn : 1 ≤ n) {x y : F} (h : W.toAffine.Nonsingu
   have hx2id_pair : W.toAffine.addX xb xg (W.toAffine.slope xb xg yb (W.toAffine.negY xg yg)) =
       x2 := by
     rw [Point.neg_some, Point.add_of_X_ne hbg] at h2dec_pair
-    simpa using congrArg Point.xOrZero (h2dec_pair.symm.trans h2eq)
+    exact congrArg Point.xOrZero (h2dec_pair.symm.trans h2eq)
   have h2dec_dup : ((2 : ℕ) • (Point.some x y h : W.toAffine.Point)) =
       Point.some x y h + Point.some x y h := two_nsmul _
   have hx2id_dup : W.toAffine.addX x x (W.toAffine.slope x x y y) = x2 := by
     rw [Point.add_self_of_Y_ne hy2] at h2dec_dup
-    simpa using congrArg Point.xOrZero (h2dec_dup.symm.trans h2eq)
+    exact congrArg Point.xOrZero (h2dec_dup.symm.trans h2eq)
 
   have hg3 := addX_add_addX_negY_mul_sq' (W := W) ha.left h.left hax
   rw [hbid, hgid] at hg3

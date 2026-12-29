@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_CuspForm_stableT
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_CuspForm_stableT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_sum_slash_map_inv_slash_heckeDiagMatrix_eq_coe_heckeTLinH
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ def scalarGL (u : ℝˣ) : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.scalar (F
 @[scoped simp] theorem val_scalarGL (u : ℝˣ) :
     ((scalarGL u : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(u : ℝ), 0; 0, u] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarGL, Matrix.GeneralLinearGroup.scalar]
+  fin_cases i <;> fin_cases j <;> simp [scalarGL]
 
 theorem scalarGL_inv (u : ℝˣ) : (scalarGL u)⁻¹ = scalarGL u⁻¹ := by
   rw [scalarGL, scalarGL, map_inv]

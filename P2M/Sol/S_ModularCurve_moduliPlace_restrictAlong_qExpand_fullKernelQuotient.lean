@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Theorems.Thm_ModularCurve_ModuliPoint_mk_eq_mk_iff_step
-import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_discriminant_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_map_eq_fullKernelQuotient_map_residue_eq_fullKernelQuotient_reduceHom
-import Theorems.Thm_WeierstrassCurve_heq_reduceHom_fullKernelHom_of_map_eq_fullKernelQuotient
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_variableChange_vcInvFun
-import Theorems.Thm_WeierstrassCurve_heq_fullKernelHom_vcInvFun
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_fullKernelQuotient_eq_of_fullKernelHom
-import Theorems.Thm_WeierstrassCurve_cyclicQuotientJ_zmultiples_eq_fullKernelQuotient_j
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Theorems.Thm_ModularCurve_ModuliPoint_mk_eq_mk_iff_step
+public import Theorems.Thm_WeierstrassCurve_exists_fullKernelHom
+public import Theorems.Thm_WeierstrassCurve_exists_map_eq_fullKernelQuotient_map_residue_eq_fullKernelQuotient_reduceHom
+public import Theorems.Thm_WeierstrassCurve_heq_reduceHom_fullKernelHom_of_map_eq_fullKernelQuotient
+public import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_variableChange_vcInvFun
+public import Theorems.Thm_WeierstrassCurve_heq_fullKernelHom_vcInvFun
+public import Theorems.Thm_WeierstrassCurve_fullKernelQuotient_fullKernelQuotient_eq_of_fullKernelHom
+public import Theorems.Thm_WeierstrassCurve_cyclicQuotientJ_zmultiples_eq_fullKernelQuotient_j
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_moduliPlace_restrictAlong_qExpand_fullKernelQuotient
 attribute [-instance] WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-simp] WeierstrassCurve.veluX_empty WeierstrassCurve.veluY_empty WeierstrassCurve.Affine.IsogenyEndDatum.mk.injEq WeierstrassCurve.Affine.IsogenyHomDatum.mk.sizeOf_spec WeierstrassCurve.Affine.IsogenyHomDatum.mk.injEq WeierstrassCurve.Affine.IsogenyEndDatum.mk.sizeOf_spec AlgebraicCurve.Pic0.coe_pushforwardAlongDegZero WeierstrassCurve.Affine.pointMapOfPushforward_apply WeierstrassCurve.Affine.pointClass_zero WeierstrassCurve.Affine.pic0ToPoint_pointClass WeierstrassCurve.Affine.deg_placeOfPoint WeierstrassCurve.Affine.coe_pointDivisor WeierstrassCurve.Affine.pointEquivPlace_symm_placeOfPoint WeierstrassCurve.Affine.pointEquivPlace_apply WeierstrassCurve.Affine.genusOnePic0Equiv_symm_apply WeierstrassCurve.Affine.pointDivisor_zero WeierstrassCurve.Affine.pic0ToPoint_mk WeierstrassCurve.Affine.divisorSum_single WeierstrassCurve.Affine.genusOnePic0Equiv_apply WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y WeierstrassCurve.Affine.placeOf_asIdeal AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero
@@ -72,7 +75,7 @@ theorem exists_generator_of_isAddCyclic {G : Type*} [AddGroup G] (C : AddSubgrou
     obtain ⟨z, hz⟩ := AddSubgroup.mem_zmultiples_iff.mp (hgen ⟨x, hx⟩)
     refine AddSubgroup.mem_zmultiples_iff.mpr ⟨z, ?_⟩
     have := congrArg Subtype.val hz
-    simpa using this
+    exact this
   refine ⟨g, ?_, hC'⟩
   rw [← Nat.card_zmultiples, hC', hC.2]
 
@@ -600,7 +603,7 @@ theorem isModuliPlaceOf_restrictAlong (hMs : ((M * s : ℕ) : K) ≠ 0)
 
     rw [ModuliPoint.map_mk] at hx ⊢
     obtain ⟨γ, e₀, k, hk, hheq⟩ := (ModuliPoint.mk_eq_mk_iff_step _ _).mp hx
-    simp only [Gamma0Pair.map_toCurve, Gamma0Pair.map_gen] at e₀ hheq
+    simp only [Gamma0Pair.map_toCurve] at e₀ hheq
 
     set X₀ : WeierstrassCurve K := (D.curve.map (residue D.W.toValuationSubring)).map D.res with hX₀
     set gr : X₀.toAffine.Point := mapPoint D.res (reduceHom D.map_Δ_ne_zero gen) with hgr

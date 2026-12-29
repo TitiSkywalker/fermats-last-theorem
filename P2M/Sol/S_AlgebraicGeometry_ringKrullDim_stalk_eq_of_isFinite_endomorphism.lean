@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
-import Theorems.Thm_AlgHom_injective_of_finite_of_isFractionRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_height_eq_height_under_of_finiteType_of_isIntegral
+public import Theorems.Thm_AlgHom_injective_of_finite_of_isFractionRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_of_isFinite_endomorphism
 
 set_option autoImplicit false

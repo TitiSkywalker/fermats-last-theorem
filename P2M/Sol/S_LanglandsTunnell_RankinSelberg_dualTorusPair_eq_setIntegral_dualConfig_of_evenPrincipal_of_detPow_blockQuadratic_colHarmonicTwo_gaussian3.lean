@@ -1,21 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_longWeyl3_transposeInv3_iota_upperUnit_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_detPow_blockQuadratic_colHarmonic_gaussian3
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_longWeyl3_transposeInv3_iota_upperUnit_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_detPow_blockQuadratic_colHarmonic_gaussian3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_setIntegral_dualConfig_of_evenPrincipal_of_detPow_blockQuadratic_colHarmonicTwo_gaussian3
 
 set_option autoImplicit false
@@ -33,7 +36,7 @@ theorem volume_fin2_fst_eq_zero : (volume : Measure (Fin 2 → ℝ)) {r | r 0 = 
   have h := (volume_preserving_finTwoArrow ℝ).measure_preimage
     (s := ({0} : Set ℝ) ×ˢ (univ : Set ℝ)) ((measurableSet_singleton 0).prod MeasurableSet.univ).nullMeasurableSet
   have hset : (⇑(MeasurableEquiv.finTwoArrow (α := ℝ))) ⁻¹' (({0} : Set ℝ) ×ˢ univ) = {r : Fin 2 → ℝ | r 0 = 0} := by
-    ext r; simp [MeasurableEquiv.finTwoArrow_apply]
+    ext r; simp
   rw [hset] at h
   rw [h, Measure.volume_eq_prod, Measure.prod_prod, measure_singleton, zero_mul]
 
@@ -45,7 +48,7 @@ theorem volume_fin2_line_eq_zero (c d : ℝ) (hc : c ≠ 0) :
     (s := {z : ℝ × ℝ | c * z.2 - d * z.1 = 0}) hmeas.nullMeasurableSet
   have hset : (⇑(MeasurableEquiv.finTwoArrow (α := ℝ))) ⁻¹' {z : ℝ × ℝ | c * z.2 - d * z.1 = 0} =
       {r : Fin 2 → ℝ | c * r 1 - d * r 0 = 0} := by
-    ext r; simp [MeasurableEquiv.finTwoArrow_apply]
+    ext r; simp
   rw [hset] at h
   rw [h, Measure.volume_eq_prod, Measure.measure_prod_null hmeas]
   refine Filter.Eventually.of_forall fun x => ?_
@@ -66,7 +69,7 @@ theorem volume_setOf_det_eq_zero :
   have hset : (⇑(MeasurableEquiv.finTwoArrow (α := Fin 2 → ℝ))) ⁻¹'
       {z : (Fin 2 → ℝ) × (Fin 2 → ℝ) | z.1 0 * z.2 1 - z.1 1 * z.2 0 = 0} =
       {e : Fin 2 → Fin 2 → ℝ | (Matrix.of e).det = 0} := by
-    ext e; simp [MeasurableEquiv.finTwoArrow_apply, Matrix.det_fin_two]
+    ext e; simp [Matrix.det_fin_two]
   rw [hset] at h
   rw [h, Measure.volume_eq_prod, Measure.measure_prod_null hmeasT]
   have hae : ∀ᵐ r ∂(volume : Measure (Fin 2 → ℝ)), r 0 ≠ 0 := by

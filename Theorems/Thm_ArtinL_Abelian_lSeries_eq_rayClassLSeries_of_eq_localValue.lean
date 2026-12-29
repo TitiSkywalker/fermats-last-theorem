@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_NumberField_CompletedRayL
-import P2M.Util
-import P2M.Sol.S_ArtinL_Abelian_lSeries_eq_rayClassLSeries_of_eq_localValue
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_NumberField_CompletedRayL
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_Abelian_lSeries_eq_rayClassLSeries_of_eq_localValue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

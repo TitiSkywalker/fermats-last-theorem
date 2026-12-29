@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_IsLocalRing_finrank_invariants_linHom_units_modPow_eq
-import Theorems.Thm_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_IsLocalRing_finrank_invariants_linHom_units_modPow_eq
+public import Theorems.Thm_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_finrank_invariants_linHom_fieldUnits_modPow_eq
 
 set_option autoImplicit false
@@ -192,7 +196,7 @@ private theorem delta₀_eq (c : tor C p) (a : A) (ha : (QuotientAddGroup.mk a :
   have hdiff : -Quotient.out (c : C) + a ∈ B := by
     rw [← QuotientAddGroup.eq, QuotientAddGroup.out_eq', ha]
   refine ⟨⟨-Quotient.out (c : C) + a, hdiff⟩, Subtype.ext ?_⟩
-  simp [smul_add]
+  simp
 
 private noncomputable def delta : tor C p →ₗ[ZMod p] (B ⧸ pmul B p) :=
   AddMonoidHom.toZModLinearMap p
@@ -243,7 +247,7 @@ private theorem exact_Tq_delta : Function.Exact (Tq (p := p) B) (delta (p := p) 
 
     have hb' : p • ((b : B) : A) = p • Quotient.out (c : C) := by
       have := congrArg (fun z : B => (z : A)) hb
-      simpa using this
+      exact this
     refine ⟨⟨Quotient.out (c : C) - b, mem_tor.mpr ?_⟩, Subtype.ext ?_⟩
     · rw [smul_sub, ← hb', sub_self]
     · show (QuotientAddGroup.mk (Quotient.out (c : C) - (b : A)) : C) = c
@@ -370,7 +374,7 @@ private theorem exists_postComp_eq (f : VA →ₗ[k] VB) (hf : ∀ d, f ∘ₗ P
   refine ⟨⟨(N.linHom PA).averageMap χ, (N.linHom PA).averageMap_invariant χ⟩, Subtype.ext ?_⟩
   show f ∘ₗ (N.linHom PA).averageMap χ = (φ : VN →ₗ[k] VB)
   have hexp : (N.linHom PA).averageMap χ = ⅟(Fintype.card Δ : k) • ∑ d : Δ, (N.linHom PA) d χ := by
-    simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
+    simp [GroupAlgebra.average, map_sum, LinearMap.sum_apply]
   have hterm : ∀ d : Δ, f ∘ₗ ((N.linHom PA) d χ) = (φ : VN →ₗ[k] VB) := by
     intro d
     apply LinearMap.ext
@@ -878,7 +882,7 @@ theorem solution
   have hunit : IsUnit ((Fintype.card Δ : ZMod q)) := isUnit_of_invertible _
   have hqR : (q : Rs) ≠ 0 := fun h => hqF (by
     have := congrArg (fun x : Rs => (x : F)) h
-    simpa using this)
+    exact this)
 
   have hinvF : ∀ (d : Δ) (x : F), actF d⁻¹ (actF d x) = x := fun d x => by
     have h := RingEquiv.congr_fun (map_mul actF d⁻¹ d) x
@@ -965,7 +969,7 @@ theorem solution
       obtain ⟨w, rfl⟩ : ∃ w, Additive.ofMul w = a' := ⟨Additive.toMul a', rfl⟩
       refine ⟨w, ha', ?_⟩
       have := congrArg (fun x : Bm => Additive.toMul (x : Additive Rsˣ)) h
-      simpa using this
+      exact this
     · rintro ⟨w, hw, hwu⟩
       refine ⟨⟨Additive.ofMul w, hw⟩, Subtype.ext ?_⟩
       show q • Additive.ofMul w = Additive.ofMul u
@@ -991,7 +995,7 @@ theorem solution
       obtain ⟨u, rfl⟩ : ∃ u, Additive.ofMul u = a := ⟨Additive.toMul a, rfl⟩
       have hq1 : u ^ q = 1 := by
         have := congrArg (fun x : Bm => Additive.toMul (x : Additive Rsˣ)) (mem_tor.mp hz)
-        simpa using this
+        exact this
       have := hnotors u ha hq1
       subst this
       rfl

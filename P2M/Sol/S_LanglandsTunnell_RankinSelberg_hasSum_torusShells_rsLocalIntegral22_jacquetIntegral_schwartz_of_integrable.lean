@@ -1,35 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_hasSum_torusShells_rsLocalIntegral22_jacquetIntegral_schwartz_of_integrable
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -89,10 +83,10 @@ def varpiO (hϖ : Valued.v (ϖ : F) = WithZero.exp (-1 : ℤ)) : p.adicCompletio
   ⟨(ϖ : F), (Valuation.mem_valuationSubring_iff _ _).mpr (varpi_le_one p ϖ hϖ)⟩
 
 theorem unipotentGL2_eq_upperUnipotent2 (x : F) : (unipotentGL2 x : G₂) = upperUnipotent2 p x :=
-  Units.ext (by simp [unipotentGL2_coe, upperUnipotent2_coe])
+  Units.ext (by simp [unipotentGL2_coe])
 
 theorem unipotent_eq_upperUnipotent2 (x : F) : (UnramifiedWhittaker.unipotent x : G₂) = upperUnipotent2 p x :=
-  Units.ext (by simp [UnramifiedWhittaker.unipotent, Matrix.GeneralLinearGroup.mkOfDetNeZero, upperUnipotent2_coe])
+  Units.ext (by simp [UnramifiedWhittaker.unipotent, upperUnipotent2_coe])
 
 theorem exists_eq_upperUnipotent2_of_mem_range {x : G₂}
     (hx : x ∈ (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion ℚ p)).range) :
@@ -102,7 +96,7 @@ theorem exists_eq_upperUnipotent2_of_mem_range {x : G₂}
 
 theorem coe_scalar (z : Fˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) z : G₂) : Matrix (Fin 2) (Fin 2) F) = (z : F) • (1 : Matrix (Fin 2) (Fin 2) F) := by
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
+  simp [Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
 
 theorem scalar_mul_comm (z : Fˣ) (g : G₂) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) z * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) z :=
@@ -112,7 +106,7 @@ theorem scalarPi_eq_scalar :
     scalarPi (ϖ : F) ϖ.ne_zero = Matrix.GeneralLinearGroup.scalar (Fin 2) ϖ := by
   refine Units.ext ?_
   rw [coe_scalar]
-  simp only [scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp only [scalarPi]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -127,12 +121,12 @@ theorem scalar_eq_diagonal2 (z : Fˣ) :
 
 theorem coe_diagZ (m : ℤ) :
     ((diagZ (ϖ : F) ϖ.ne_zero m : G₂) : Matrix (Fin 2) (Fin 2) F) = !![(ϖ : F) ^ m, 0; 0, 1] := by
-  simp [diagZ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [diagZ]
 
 theorem diagZ_mul_apply_one (m : ℤ) (k : G₂) (j : Fin 2) :
     ((diagZ (ϖ : F) ϖ.ne_zero m * k : G₂) : Matrix (Fin 2) (Fin 2) F) 1 j = (k : Matrix (Fin 2) (Fin 2) F) 1 j := by
   rw [Units.val_mul, coe_diagZ, Matrix.mul_apply]
-  simp [Fin.sum_univ_two]
+  simp
 
 theorem scalar_mul_apply (z : Fˣ) (g : G₂) (i j : Fin 2) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) z * g : G₂) : Matrix (Fin 2) (Fin 2) F) i j
@@ -142,19 +136,19 @@ theorem scalar_mul_apply (z : Fˣ) (g : G₂) (i j : Fin 2) :
 theorem upperUnipotent2_mul_apply_one (x : F) (g : G₂) (j : Fin 2) :
     ((upperUnipotent2 p x * g : G₂) : Matrix (Fin 2) (Fin 2) F) 1 j = (g : Matrix (Fin 2) (Fin 2) F) 1 j := by
   rw [Units.val_mul, upperUnipotent2_coe, Matrix.mul_apply]
-  simp [Fin.sum_univ_two]
+  simp
 
 theorem det_upperUnipotent2_mul (x : F) (g : G₂) :
     Matrix.GeneralLinearGroup.det (upperUnipotent2 p x * g) = Matrix.GeneralLinearGroup.det g := by
   rw [map_mul]
   have : Matrix.GeneralLinearGroup.det (upperUnipotent2 p x) = 1 :=
-    Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent2_coe, Matrix.det_fin_two_of])
+    Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent2_coe])
   rw [this, one_mul]
 
 theorem coe_det_scalar (z : Fˣ) :
     ((Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.scalar (Fin 2) z) : Fˣ) : F) = (z : F) * z := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, coe_scalar]
-  simp [Matrix.det_smul, Fintype.card_fin, pow_two]
+  simp [Matrix.det_smul, pow_two]
 
 theorem coe_det_diagZ (m : ℤ) :
     ((Matrix.GeneralLinearGroup.det (diagZ (ϖ : F) ϖ.ne_zero m) : Fˣ) : F) = (ϖ : F) ^ m := by
@@ -170,11 +164,11 @@ theorem coe_diagZ_inv_mul_unipotent_mul_diagZ (d : ℤ) (t : F) :
     rw [Units.val_mul, coe_diagZ, coe_diagZ, Units.val_one]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_neg, mul_inv_cancel₀ (zpow_ne_zero d ϖ.ne_zero)]
+      simp [Matrix.mul_apply, zpow_neg, mul_inv_cancel₀ (zpow_ne_zero d ϖ.ne_zero)]
   rw [hinv, Units.val_mul, Units.val_mul, coe_diagZ, coe_diagZ, upperUnipotent2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_neg, inv_mul_cancel₀ (zpow_ne_zero d ϖ.ne_zero)]
+    simp [Matrix.mul_apply, zpow_neg, inv_mul_cancel₀ (zpow_ne_zero d ϖ.ne_zero)]
 
 end
 
@@ -235,10 +229,10 @@ theorem phi_scalar_mul {μ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)
   obtain ⟨-, -, ht⟩ := mem_principalSeries2_iff.mp hφ
   rw [scalar_eq_diagonal2, ht]
   have h1 : torusChar2 p μ (fun _ => z) = ((μ 0 z : ℂˣ) : ℂ) * ((μ 1 z : ℂˣ) : ℂ) := by
-    simp [torusChar2, Fin.prod_univ_two]
+    simp [torusChar2]
   have hz : ‖(z : F)‖ ≠ 0 := norm_ne_zero_iff.mpr z.ne_zero
   have h2 : halfModulus2 p (fun _ => z) = 1 := by
-    simp [halfModulus2, div_self hz]
+    simp [halfModulus2]
   rw [h1, h2]; ring
 
 theorem Wp_scalar_mul {μ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} {φ : G₂ → ℂ}
@@ -296,13 +290,13 @@ theorem wProps_of_mem_span (θ₀ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ �
     · refine ⟨(AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N).comap (MulAut.conj h⁻¹).toMonoidHom, ?_, ?_⟩
       · have : ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N).comap (MulAut.conj h⁻¹).toMonoidHom : Set G₂)
             = (fun u : G₂ => h⁻¹ * u * h⁻¹⁻¹) ⁻¹' (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N : Set G₂) := by
-          ext u; simp [Subgroup.coe_comap, MulAut.conj_apply]
+          ext u; simp [MulAut.conj_apply]
         rw [this]
         exact ((AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN).2).preimage
           ((continuous_const.mul continuous_id).mul continuous_const)
       · intro k hk g
         have hk' : h⁻¹ * k * h ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N := by
-          simpa [Subgroup.mem_comap, MulAut.conj_apply] using hk
+          simpa [Subgroup.mem_comap] using hk
         show w₂base (g * k * h) = w₂base (g * h)
         have : g * k * h = g * h * (h⁻¹ * k * h) := by group
         rw [this, hw₂K _ hk']
@@ -318,9 +312,9 @@ theorem wProps_of_mem_span (θ₀ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ �
   | smul a x hx ihx =>
     obtain ⟨hx1, hx2, Ux, hUx, hx3⟩ := ihx
     refine ⟨fun t g => ?_, fun z g => ?_, Ux, hUx, fun k hk g => ?_⟩
-    · simp only [Pi.smul_apply, smul_eq_mul, hx1]; ring
+    · simp only [Pi.smul_apply, hx1]; ring
     · simp only [Pi.smul_apply, smul_eq_mul, hx2]; ring
-    · simp only [Pi.smul_apply, smul_eq_mul, hx3 k hk]
+    · simp only [Pi.smul_apply, hx3 k hk]
 
 end
 
@@ -368,12 +362,12 @@ theorem isLocalLevelOne_top_unipotent_iff (u : F) :
   · intro hu
     refine ⟨fun i j => ?_, ?_, ?_⟩
     · fin_cases i <;> fin_cases j
-      · simpa using one_mem (p.adicCompletionIntegers ℚ)
+      · exact one_mem (p.adicCompletionIntegers ℚ)
       · have h__ := (Valuation.mem_valuationSubring_iff _ _).mpr hu
         try simp at h__
         try simp
         exact h__
-      · simpa using zero_mem (p.adicCompletionIntegers ℚ)
+      · exact zero_mem (p.adicCompletionIntegers ℚ)
       · simpa using one_mem (p.adicCompletionIntegers ℚ)
     · simp
     · simp
@@ -403,7 +397,7 @@ theorem slice_eq (dn : ℤ × ℤ) :
   ext x
   obtain ⟨t, ht⟩ := exists_eq_upperUnipotent2_of_mem_range p x.2
   simp only [Set.mem_setOf_eq, Set.mem_preimage, ht, upperUnipotent2_coe, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
   have hconj : (rep p ϖ dn)⁻¹ * upperUnipotent2 p t * rep p ϖ dn
       = upperUnipotent2 p ((ϖ : F) ^ (-dn.1) * t) := by
     rw [rep_eq]
@@ -546,7 +540,7 @@ theorem fS_rep_mul {μ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ �
       = Matrix.GeneralLinearGroup.scalar (Fin 2) (ϖ ^ dn.2) * (diagZ (ϖ : F) ϖ.ne_zero dn.1 * k) := mul_assoc _ _ _
   rw [rep_eq, hsplit, Wp_scalar_mul p hφ, hw2, scalar_mul_apply, scalar_mul_apply,
     diagZ_mul_apply_one, diagZ_mul_apply_one]
-  simp only [map_zpow, Units.val_zpow_eq_zpow_val, mul_zpow]
+  simp only [map_zpow, mul_zpow]
   push_cast
   ring
 

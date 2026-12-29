@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_forall_pointUnder_eq_and_isOpen_setOf_mem_of_span_eq_top
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem solution
       ⋃ i, PrimeSpectrum.comap (algebraMap B (Localization.Away (f i))) ''
         {y : PrimeSpectrum (Localization.Away (f i)) | v ∈ N i y} := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image]
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion]
     constructor
     · intro hv
       exact ⟨ι x, υ x, hv, by rw [← pointUnder_toAlgHom (𝒪 := 𝒪)]; exact hιυ x⟩

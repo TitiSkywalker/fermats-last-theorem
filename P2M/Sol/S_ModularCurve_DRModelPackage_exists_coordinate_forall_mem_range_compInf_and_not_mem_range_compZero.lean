@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_HpoolLevelRing
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_ModularCurve_HpoolLevelRing_exists_minimalPrimes_pair_modularUnitSeries
-import Theorems.Thm_ModularCurve_DRModelPackage_exists_index_forall_mem_range_compInf_of_not_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_HpoolLevelRing
+public import Theorems.Thm_ModularCurve_HpoolLevelRing_exists_minimalPrimes_pair_modularUnitSeries
+public import Theorems.Thm_ModularCurve_DRModelPackage_exists_index_forall_mem_range_compInf_of_not_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_exists_coordinate_forall_mem_range_compInf_and_not_mem_range_compZero
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
@@ -37,9 +41,8 @@ theorem solution
     intro i; fin_cases i
     · simpa using hP₀
     · simpa using hP₁
-  have hmin' : (Ideal.span {(p : HpoolLevelRing.Afin p)}).minimalPrimes = {![P₀, P₁] 0, ![P₀, P₁] 1} := by
-    simpa using hmin
-  have hne' : ![P₀, P₁] 0 ≠ ![P₀, P₁] 1 := by simpa using hne
+  have hmin' : (Ideal.span {(p : HpoolLevelRing.Afin p)}).minimalPrimes = {![P₀, P₁] 0, ![P₀, P₁] 1} := hmin
+  have hne' : ![P₀, P₁] 0 ≠ ![P₀, P₁] 1 := hne
   obtain ⟨i, hi⟩ :=
     ModularCurve.DRModelPackage.exists_index_forall_mem_range_compInf_of_not_le p 𝔛 ![P₀, P₁] hP hmin' hne'
 
@@ -48,9 +51,9 @@ theorem solution
     refine ⟨u, Or.inl hu, fun k _ _ _ y 𝔮 hy hu𝔮 => hi k y 𝔮 hy fun j hj hle => ?_⟩
     fin_cases j
     · exact hj rfl
-    · exact hu𝔮 (hle (by simpa using huP₁))
+    · exact hu𝔮 (hle (huP₁))
   ·
     refine ⟨v, Or.inr hv, fun k _ _ _ y 𝔮 hy hv𝔮 => hi k y 𝔮 hy fun j hj hle => ?_⟩
     fin_cases j
-    · exact hv𝔮 (hle (by simpa using hvP₀))
+    · exact hv𝔮 (hle (hvP₀))
     · exact hj rfl

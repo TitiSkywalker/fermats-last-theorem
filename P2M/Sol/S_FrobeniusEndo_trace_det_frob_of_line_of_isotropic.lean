@@ -1,10 +1,15 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.FieldTheory.Finiteness
-import Theorems.Thm_FrobeniusEndo_dvd_kerDeg_of_det_frobPencilEnd_eq_zero
-import Theorems.Thm_FrobeniusEndo_det_frobPencilEnd_eq_zero_iff_dvd_kerDeg
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.FieldTheory.Finiteness
+public import Theorems.Thm_FrobeniusEndo_dvd_kerDeg_of_det_frobPencilEnd_eq_zero
+public import Theorems.Thm_FrobeniusEndo_det_frobPencilEnd_eq_zero_iff_dvd_kerDeg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_trace_det_frob_of_line_of_isotropic.FrobeniusEndo"
@@ -22,7 +27,7 @@ theorem matrix_det_smul_one_sub_smul_fin_two (a c : R) (M : Matrix (Fin 2) (Fin 
       = a ^ 2 - a * c * M.trace + c ^ 2 * M.det := by
   simp only [Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.sub_apply, Matrix.smul_apply,
     Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), smul_eq_mul, mul_zero, mul_one]
+    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_zero, mul_one]
   ring
 
 variable {M : Type*} [AddCommGroup M] [Module R M]

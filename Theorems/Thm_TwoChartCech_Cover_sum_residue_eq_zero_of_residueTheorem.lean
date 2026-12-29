@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_Cover_sum_residue_eq_zero_of_residueTheorem
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechLaurentChart
+public import Definitions.Def_AlgebraicCurve_WeilOfKaehler
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_Cover_sum_residue_eq_zero_of_residueTheorem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

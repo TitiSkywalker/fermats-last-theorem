@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop_fiberToSpecResidueField
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -63,7 +68,7 @@ theorem solution
   let e : pullback (q.fiberToSpecResidueField y) (Spec.map φ) ≅ pullback q k :=
     pullbackLeftPullbackSndIso q (Y.fromSpecResidueField y) (Spec.map φ) ≪≫ pullback.congrHom rfl hk
   have he : e.hom ≫ pullback.snd q k = pullback.snd (q.fiberToSpecResidueField y) (Spec.map φ) := by
-    simp only [e, Iso.trans_hom, pullback.congrHom_hom, Category.assoc]
+    simp only [e, Iso.trans_hom, Category.assoc]
     erw [pullback.lift_snd, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd]
     rfl
   exact FibreIdentGC3.bijective_appTop_of_iso_over e.symm _ _ (by rw [Iso.symm_hom, Iso.inv_comp_eq, he]) h2

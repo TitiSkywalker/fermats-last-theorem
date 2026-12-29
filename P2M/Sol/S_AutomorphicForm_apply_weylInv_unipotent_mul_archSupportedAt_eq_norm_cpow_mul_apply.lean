@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_apply_weylInv_unipotent_mul_archSupportedAt_eq_norm_cpow_mul_apply
@@ -45,7 +49,7 @@ private theorem coe_weylInv_mul_unipotent (x : AdeleRing (𝓞 F) F) :
     change algebraMap F (AdeleRing (𝓞 F) F) ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) F) i j) = _
     fin_cases i <;> fin_cases j <;> simp
   rw [hw]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 section Beta
 
@@ -57,12 +61,12 @@ private def βlocInv : Matrix (Fin 2) (Fin 2) w.Completion := !![t₁⁻¹, -c *
 include h₁ h₂ in
 private theorem βloc_mul : βloc F w t₁ c t₂ * βlocInv F w t₁ c t₂ = 1 := by
   unfold βloc βlocInv
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h₁, h₂] <;> field_simp <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h₁, h₂] <;> field_simp <;> ring
 
 include h₁ h₂ in
 private theorem βlocInv_mul : βlocInv F w t₁ c t₂ * βloc F w t₁ c t₂ = 1 := by
   unfold βloc βlocInv
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h₁, h₂] <;> field_simp <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h₁, h₂] <;> field_simp <;> ring
 
 private def BM : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F) :=
   Matrix.of fun i j => ((fun w' : InfinitePlace F => if h : w' = w then (h ▸ βloc F w t₁ c t₂ i j : w'.Completion)

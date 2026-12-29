@@ -1,10 +1,16 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsNormalizedEigenform_isEigenformWith_one_of_coe_eq
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsNormalizedEigenform_isEigenformWith_one_of_coe_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

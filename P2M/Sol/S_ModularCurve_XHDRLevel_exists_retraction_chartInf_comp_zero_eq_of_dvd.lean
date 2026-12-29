@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_exists_retraction_chartInf_comp_zero_eq_of_dvd
 
 set_option autoImplicit false
@@ -304,7 +309,7 @@ theorem solution
     { τ with
       commutes' := fun r => by
         have := RingHom.congr_fun hτleft r
-        simpa [Algebra.TensorProduct.algebraMap_apply] using this }
+        simpa using this }
   have hσ₀ : σ₀.toRingHom = τ := rfl
   refine ⟨σ₀, ?_, ?_⟩
   ·

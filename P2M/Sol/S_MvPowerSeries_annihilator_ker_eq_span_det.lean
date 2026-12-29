@@ -1,13 +1,18 @@
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Ideal.Colon
-import Theorems.Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Ideal.Colon
+public import Theorems.Thm_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_annihilator_ker_eq_span_det
 
 universe u v w x
@@ -184,7 +189,7 @@ theorem main (n : ℕ) (g : Matrix (Fin n) (Fin n) (MvPowerSeries (Fin n) 𝒪))
   classical
   have hπ' : ∀ q, π (Ideal.Quotient.mk _ q) = MvPowerSeries.constantCoeff q := fun q => by
     have := RingHom.congr_fun hπ q
-    simpa using this
+    exact this
 
   have hJI : Ideal.span (Set.range f) ≤
       Ideal.span (Set.range (MvPowerSeries.X : Fin n → MvPowerSeries (Fin n) 𝒪)) := by

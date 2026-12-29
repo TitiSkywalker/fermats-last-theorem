@@ -1,9 +1,12 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_CartanDecomposition
-import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
-import Theorems.Thm_LocalGL2_cartanDiag_cartanRel_iff
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LocalGL2_exists_cartanRel_cartanDiag
+public import Theorems.Thm_LocalGL2_cartanDiag_cartanRel_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_finite_image_integralSubgroup_mul_singleton
 
 set_option autoImplicit false
@@ -32,7 +35,7 @@ theorem diag_two_pow (x y : K) (n : ℕ) :
   | succ n ih =>
     rw [pow_succ, ih]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, pow_succ]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, pow_succ]
 
 theorem commute_diagPi_localRepInf : Commute (diagPi ϖ hϖ0) (localRepInf ϖ hϖ0) := by
   apply Units.ext
@@ -40,7 +43,7 @@ theorem commute_diagPi_localRepInf : Commute (diagPi ϖ hϖ0) (localRepInf ϖ h�
     = (localRepInf ϖ hϖ0 : Matrix (Fin 2) (Fin 2) K) * (diagPi ϖ hϖ0 : Matrix (Fin 2) (Fin 2) K)
   rw [coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem coe_diagPi_zpow_mul_localRepInf_zpow (a b : ℕ) :
     ((diagPi ϖ hϖ0 ^ (a : ℤ) * localRepInf ϖ hϖ0 ^ (b : ℤ) : GL (Fin 2) K) :
@@ -50,7 +53,7 @@ theorem coe_diagPi_zpow_mul_localRepInf_zpow (a b : ℕ) :
     Units.val_pow_eq_pow_val, coe_diagPi, coe_localRepInf, diag_two_pow, diag_two_pow,
     one_pow, one_pow]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, cartanDiag, map_pow]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, cartanDiag]
 
 theorem coe_map_algebraMap (k : GL (Fin 2) R) :
     ((Matrix.GeneralLinearGroup.map (algebraMap R K) k : GL (Fin 2) K) :
@@ -62,7 +65,7 @@ theorem coe_diagPi_mul_coe_localRepInf'' :
       = algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K) := by
   rw [coe_diagPi, coe_localRepInf]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagPi_mul_localRepInf_mem_center'' :
     diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 ∈ Subgroup.center (GL (Fin 2) K) := by
@@ -293,5 +296,4 @@ theorem solution
     {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
     {ϖ : R} (hϖ : Irreducible ϖ) [Finite (R ⧸ Ideal.span {ϖ})] (g : GL (Fin 2) K) :
     (QuotientGroup.mk '' ((integralSubgroup R K : Set (GL (Fin 2) K)) * {g}) :
-      Set (GL (Fin 2) K ⧸ integralSubgroup R K)).Finite := by
-  exact LocalGL2.finite_image_integralSubgroup_mul_singleton_impl hϖ g
+      Set (GL (Fin 2) K ⧸ integralSubgroup R K)).Finite := LocalGL2.finite_image_integralSubgroup_mul_singleton_impl hϖ g

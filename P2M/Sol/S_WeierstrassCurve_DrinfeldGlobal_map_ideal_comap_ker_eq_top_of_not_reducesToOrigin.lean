@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_map_ideal_comap_ker_eq_top_of_not_reducesToOrigin
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem solution
   obtain ⟨y, hy⟩ := hrangeP
 
   have hsect : χ₀.comp ((fromZeroRingHom (projModelGradingCR W) _).comp (algebraMap T ((projModelGradingCR W) 0))) =
-      RingHom.id T := RingHom.ext fun t => by simpa using hsc₀ t
+      RingHom.id T := RingHom.ext fun t => hsc₀ t
   have hstr₀ : Spec.map (CommRingCat.ofHom χ₀) ≫ originChartι W ≫ projModelStrCR W = 𝟙 _ := by
     simp only [originChartι, projModelStrCR, Category.assoc]
     rw [← Category.assoc (Proj.awayι ..), Proj.awayι_toSpecZero, ← Spec.map_comp, ← Spec.map_comp,

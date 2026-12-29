@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_CuspForm_exists_isPrimitiveForm_of_hasNebentypus_qCoeff_hecke_eigen
-import Theorems.Thm_CuspForm_IsEigenformWith_dvd_and_qCoeff_eq_or_not_dvd_and_qCoeff_sq_sub_eq_zero_of_isPrimitiveForm_of_not_sq_dvd
-import Theorems.Thm_CuspForm_IsPrimitiveForm_exists_galoisRepAdic_linearIndependent_inertia_apply_eq_smul_of_dvd_of_not_sq_dvd_of_dvd_conductor
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_GaloisRepAdic_residual_baseChangeAlong_isEquiv
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_GaloisRepAdic_isEquiv_of_residual_isAbsolutelyIrreducible_of_trace_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_CuspForm_exists_isPrimitiveForm_of_hasNebentypus_qCoeff_hecke_eigen
+public import Theorems.Thm_CuspForm_IsEigenformWith_dvd_and_qCoeff_eq_or_not_dvd_and_qCoeff_sq_sub_eq_zero_of_isPrimitiveForm_of_not_sq_dvd
+public import Theorems.Thm_CuspForm_IsPrimitiveForm_exists_galoisRepAdic_linearIndependent_inertia_apply_eq_smul_of_dvd_of_not_sq_dvd_of_dvd_conductor
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_GaloisRepAdic_residual_baseChangeAlong_isEquiv
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_GaloisRepAdic_isEquiv_of_residual_isAbsolutelyIrreducible_of_trace_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsEigenformWith_exists_linearIndependent_inertia_apply_eq_smul_of_dvd_of_not_sq_dvd_of_dvd_conductor_of_residual_isAbsolutelyIrreducible
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam TateModule.instModule TateModule.instSMul AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC
@@ -120,9 +122,9 @@ theorem apply_eq_smul_of_baseChange_scalar (bV : Module.Basis (Fin 2) O V)
   let bw : Module.Basis (Fin 2) K (K ⊗[O] V) :=
     basisOfLinearIndependentOfCardEqFinrank hw (by rw [hfin, Fintype.card_fin])
   have hbw0 : bw 0 = w₀ := by
-    simp [bw, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [bw]
   have hbw1 : bw 1 = w₁ := by
-    simp [bw, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [bw]
   have hscal : f.baseChange K = algebraMap O K a • LinearMap.id := by
     apply bw.ext
     intro i
@@ -195,7 +197,7 @@ theorem exists_one_tmul_eq_smul (bV : Module.Basis (Fin 2) O V)
   let bw : Module.Basis (Fin 2) K (K ⊗[O] V) :=
     basisOfLinearIndependentOfCardEqFinrank hw (by rw [hfin, Fintype.card_fin])
   have hbw0 : bw 0 = w₀ := by
-    simp [bw, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [bw]
   have hbw1 : bw 1 = w₁ := by
     simp [bw, coe_basisOfLinearIndependentOfCardEqFinrank]
 
@@ -208,7 +210,7 @@ theorem exists_one_tmul_eq_smul (bV : Module.Basis (Fin 2) O V)
 
   have hw1ne : w₁ ≠ 0 := by
     have := hw.ne_zero 1
-    simpa using this
+    exact this
   have hdetK : LinearMap.det (g.baseChange K) = 0 := by
     by_contra hne
     have hunit : IsUnit (g.baseChange K) :=
@@ -240,7 +242,7 @@ theorem exists_one_tmul_eq_smul (bV : Module.Basis (Fin 2) O V)
       ← sub_smul (algebraMap O K μ₀) (algebraMap O K μ₁) w₀, smul_smul] at h
     have hw0ne : w₀ ≠ 0 := by
       have := hw.ne_zero 0
-      simpa using this
+      exact this
     exact (smul_eq_zero.mp h).resolve_right hw0ne
   have hμK : algebraMap O K μ₀ - algebraMap O K μ₁ ≠ 0 := by
     rw [sub_ne_zero]
@@ -266,11 +268,11 @@ theorem linearIndependent_one_tmul (bV : Module.Basis (Fin 2) O V)
   have hmulvec : ∀ (B : Matrix (Fin 2) (Fin 2) O) (c : Fin 2 → O) (i : Fin 2),
       B.mulVec c i = B i 0 * c 0 + B i 1 * c 1 := by
     intro B c i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   have hmulvecK : ∀ (B : Matrix (Fin 2) (Fin 2) K) (c : Fin 2 → K) (i : Fin 2),
       B.mulVec c i = B i 0 * c 0 + B i 1 * c 1 := by
     intro B c i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   have hmul : ∀ c : Fin 2 → O, A.mulVec c = 0 → bV.repr (c 0 • v₀ + c 1 • v₁) = 0 := by
     intro c h
     ext i
@@ -278,7 +280,7 @@ theorem linearIndependent_one_tmul (bV : Module.Basis (Fin 2) O V)
     rw [hmulvec, Pi.zero_apply] at hi
     simp only [A, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at hi
     simp only [map_add, map_smul, Finsupp.coe_add, Finsupp.coe_smul, Pi.add_apply,
-      Pi.smul_apply, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply]
+      Pi.smul_apply, Finsupp.coe_zero, Pi.zero_apply]
     linear_combination hi
   have hdet : A.det ≠ 0 := by
     intro hdet
@@ -303,7 +305,7 @@ theorem linearIndependent_one_tmul (bV : Module.Basis (Fin 2) O V)
       Finsupp.coe_zero] at hrepr
     ext i
     have hi := congrFun hrepr i
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply,
+    simp only [Pi.add_apply, Pi.smul_apply, Pi.zero_apply,
       basis_repr_one_tmul] at hi
     rw [hmulvecK, Pi.zero_apply]
     simp only [AK, A, c, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val_zero,
@@ -712,7 +714,7 @@ theorem main
       rw [Module.finrank_baseChange, ρ.finrank_eq]
     let bw : Module.Basis (Fin 2) Kb (Kb ⊗[O'] ρ.V) :=
       basisOfLinearIndependentOfCardEqFinrank hw (by rw [hfin, Fintype.card_fin])
-    have hbw0 : bw 0 = w₀ := by simp [bw, coe_basisOfLinearIndependentOfCardEqFinrank]
+    have hbw0 : bw 0 = w₀ := by simp [bw]
     have hbw1 : bw 1 = w₁ := by simp [bw, coe_basisOfLinearIndependentOfCardEqFinrank]
     have htrace : LinearMap.trace Kb _ ((ρ.ρ τ).baseChange Kb) =
         algebraMap O'' Kb c + algebraMap O' Kb (φ (b q)) :=

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
 
 set_option autoImplicit false
@@ -303,7 +308,7 @@ theorem nontrivial_Cκ : Nontrivial (Cκ π 𝔭) := by
       ((Bialgebra.counitAlgHom R A).comp (hopfKer π).val)
   refine ⟨⟨1, 0, fun h10 => ?_⟩⟩
   have h := congrArg (fun x => Algebra.TensorProduct.rid R (κ 𝔭) (κ 𝔭) (e x)) h10
-  simp only [map_one, map_zero] at h
+  simp only [map_one] at h
   exact one_ne_zero h
 
 end Fibre

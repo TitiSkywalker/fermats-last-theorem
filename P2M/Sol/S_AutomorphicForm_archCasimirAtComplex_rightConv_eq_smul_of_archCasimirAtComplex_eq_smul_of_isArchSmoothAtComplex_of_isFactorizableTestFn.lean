@@ -1,16 +1,17 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAtComplex_and_archDerivAtComplex_eq_tensor
-import Theorems.Thm_AutomorphicForm_leftCasimirComplex_eq_archCasimirAtComplex_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_IsFactorizableTestFn_isArchSmoothAtComplex_and_archDerivAtComplex_eq_tensor
+public import Theorems.Thm_AutomorphicForm_leftCasimirComplex_eq_archCasimirAtComplex_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAtComplex_rightConv_eq_smul_of_archCasimirAtComplex_eq_smul_of_isArchSmoothAtComplex_of_isFactorizableTestFn
 
 set_option autoImplicit false
@@ -71,7 +72,7 @@ theorem casimir_apply_eq_sum {φ : G2 → ℂ} (hφ : IsArchSmoothAtComplex hw �
   rw [archDerivAtComplex_smul, archDerivAtComplex_smul, archDerivAtComplex_smul, archDerivAtComplex_smul,
     archDerivAtComplex_sub_smul hw sH siH, archDerivAtComplex_sub_smul hw sH siH,
     archDerivAtComplex_sub_smul hw sFm siFm, archDerivAtComplex_sub_smul hw sFm siFm]
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, word, coef, Fin.sum_univ_succ,
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, word, coef, Fin.sum_univ_succ,
     Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
   linear_combination (-(1 / 16 : ℂ) * archDerivAtComplex hw .iH (archDerivAtComplex hw .iH φ) y -
     (1 / 4 : ℂ) * archDerivAtComplex hw .iE (archDerivAtComplex hw .iFm φ) y) * Complex.I_mul_I
@@ -92,7 +93,7 @@ theorem casimirBar_apply_eq_sum {φ : G2 → ℂ} (hφ : IsArchSmoothAtComplex h
   rw [archDerivAtComplex_smul, archDerivAtComplex_smul, archDerivAtComplex_smul, archDerivAtComplex_smul,
     archDerivAtComplex_add_smul hw sH siH, archDerivAtComplex_add_smul hw sH siH,
     archDerivAtComplex_add_smul hw sFm siFm, archDerivAtComplex_add_smul hw sFm siFm]
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, word, coef, Fin.sum_univ_succ,
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, word, coef, Fin.sum_univ_succ,
     Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
   linear_combination (-(1 / 16 : ℂ) * archDerivAtComplex hw .iH (archDerivAtComplex hw .iH φ) y -
     (1 / 4 : ℂ) * archDerivAtComplex hw .iE (archDerivAtComplex hw .iFm φ) y) * Complex.I_mul_I
@@ -205,11 +206,11 @@ theorem main (x : G2 → ℂ) (hxc : Continuous x) (hxs : IsArchSmoothAtComplex 
 
   have hwordL : ∀ k : Fin 10, word (archDerivAtComplex hw) (rightConv F x α) k = rightConv F x (word (Lf hw) α k) := by
     intro k
-    fin_cases k <;> simp only [word, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.zero_eta, Fin.mk_one, Fin.isValue,
+    fin_cases k <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.zero_eta, Fin.mk_one, Fin.isValue,
       Matrix.cons_val] <;> first | exact hDDconv _ _ | exact hDconv _
   have hLreg : ∀ k : Fin 10, Continuous (word (Lf hw) α k) ∧ HasCompactSupport (word (Lf hw) α k) := by
     intro k
-    fin_cases k <;> simp only [word, Matrix.cons_val_zero, Matrix.cons_val_succ] <;> first
+    fin_cases k <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_succ] <;> first
       | exact reg (hLLfact _ _) | exact reg (hLfact _)
 
   have hIBP : ∀ (d : ArchDirComplex) {φ γ : G2 → ℂ}, Continuous φ → IsArchSmoothAtComplex hw φ →
@@ -239,10 +240,10 @@ theorem main (x : G2 → ℂ) (hxc : Continuous x) (hxs : IsArchSmoothAtComplex 
     fin_cases k <;> simp [word, wordR, sgn, e1, e2]
   have hxreg : ∀ k : Fin 10, Continuous (word (archDerivAtComplex hw) x k) := by
     intro k
-    fin_cases k <;> simp only [word, Matrix.cons_val_zero, Matrix.cons_val_succ] <;> first | exact hD2 _ _ | exact hD1 _
+    fin_cases k <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_succ] <;> first | exact hD2 _ _ | exact hD1 _
   have hRreg : ∀ k : Fin 10, Continuous (wordR (archDerivAtComplex hw) α k) ∧ HasCompactSupport (wordR (archDerivAtComplex hw) α k) := by
     intro k
-    fin_cases k <;> simp only [wordR, Matrix.cons_val_zero, Matrix.cons_val_succ] <;> first
+    fin_cases k <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_succ] <;> first
       | exact hDDα1 _ _ | exact hDα1 _
 
   obtain ⟨-, -, cEF, -, -, cEiF, ciEF, -, -, -, -, ciEiF, cHiH, -, -⟩ :=
@@ -255,7 +256,7 @@ theorem main (x : G2 → ℂ) (hxc : Continuous x) (hxs : IsArchSmoothAtComplex 
     have b3 := congrFun ciEF y
     have b4 := congrFun ciEiF y
     have b5 := congrFun cHiH y
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at b1 b2 b3 b4 b5
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at b1 b2 b3 b4 b5
     simp only [word, wordR, coef, sgn, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
     linear_combination (1 / 4 : ℂ) * b1 + (c / 4) * b2 + (c / 4) * b3 + (-(1 / 4 : ℂ)) * b4
 
@@ -283,7 +284,7 @@ theorem main (x : G2 → ℂ) (hxc : Continuous x) (hxs : IsArchSmoothAtComplex 
         funext y; refine Finset.sum_congr rfl fun k _ => ?_; ring
       rw [hfun, rightConv_sum_right hxc _ (fun k => (hRreg k).1) (fun k => (hRreg k).2)]
       refine Finset.sum_congr rfl fun k _ => ?_
-      rw [hwordR]; simp only [Pi.smul_apply, smul_eq_mul]; ring
+      rw [hwordR]; simp only [Pi.smul_apply]; ring
     rw [s1, s2]
 
   have hcent := AutomorphicForm.leftCasimirComplex_eq_archCasimirAtComplex_of_isArchSmoothAtComplex F w hw α hαs
@@ -295,7 +296,7 @@ theorem main (x : G2 → ℂ) (hxc : Continuous x) (hxs : IsArchSmoothAtComplex 
   have hleftBar : ∀ y, (∑ k : Fin 10, coef Complex.I k * word (Lf hw) α k y) = archCasimirBarAtComplex hw α y := by
     intro y
     rw [← (hcent y).2]
-    simp only [word, coef, Lf, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
+    simp only [word, coef, Lf, Fin.sum_univ_succ, Matrix.cons_val_zero, Matrix.cons_val_succ]
     ring
   exact ⟨key (-Complex.I) (archCasimirAtComplex hw) (fun φ hφ y => casimir_apply_eq_sum hw hφ y) hleft,
     key Complex.I (archCasimirBarAtComplex hw) (fun φ hφ y => casimirBar_apply_eq_sum hw hφ y) hleftBar⟩

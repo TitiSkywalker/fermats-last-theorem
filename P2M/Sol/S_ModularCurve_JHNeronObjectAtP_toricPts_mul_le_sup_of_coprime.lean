@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_toricPts_mul_le_sup_of_coprime
 
 set_option autoImplicit false
@@ -155,7 +160,7 @@ theorem natCard_algHom_le : Nat.card (AddMonoidAlgebra S (Fin t → ZMod m) →�
   calc Nat.card (AddMonoidAlgebra S (Fin t → ZMod m) →ₐ[S] L)
       ≤ Nat.card (Fin t → rootsOfUnity m L) := Nat.card_le_card_of_injective _ (rootsOf_injective S L t m)
     _ = Nat.card (rootsOfUnity m L) ^ t := by rw [Nat.card_fun, Nat.card_eq_fintype_card (α := Fin t), Fintype.card_fin]
-    _ ≤ m ^ t := Nat.pow_le_pow_left (by haveI := Fintype.ofFinite (rootsOfUnity m L); simpa [Nat.card_eq_fintype_card] using card_rootsOfUnity L m) t
+    _ ≤ m ^ t := Nat.pow_le_pow_left (by haveI := Fintype.ofFinite (rootsOfUnity m L); simpa using card_rootsOfUnity L m) t
 
 theorem finite_algHom : Finite (AddMonoidAlgebra S (Fin t → ZMod m) →ₐ[S] L) := by
   classical

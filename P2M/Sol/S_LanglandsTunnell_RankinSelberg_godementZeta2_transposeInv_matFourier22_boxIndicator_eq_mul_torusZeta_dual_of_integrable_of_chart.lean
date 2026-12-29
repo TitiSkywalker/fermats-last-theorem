@@ -1,40 +1,34 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Theorems.Thm_LanglandsTunnell_TateLocal_addHaar_ball_eq_and_setIntegral_psiLocal_inv_mul_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_integers_mul_real_setOf_valued_le_exp_addCharLevel
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addHaar_ball_eq_and_setIntegral_psiLocal_inv_mul_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_integers_mul_real_setOf_valued_le_exp_addCharLevel
+public import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_godementZeta2_transposeInv_matFourier22_boxIndicator_eq_mul_torusZeta_dual_of_integrable_of_chart
 
@@ -96,7 +90,7 @@ theorem coe_chart (x : F) (a₁ a₂ : Fˣ) (y : F) :
       !![(a₁ : F) + x * (a₂ : F) * y, x * (a₂ : F); (a₂ : F) * y, (a₂ : F)] := by
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, coe_diagUnits2]
   show !![(1 : F), x; 0, 1] * !![(a₁ : F), 0; 0, (a₂ : F)] * !![(1 : F), 0; y, 1] = _
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem det_chart (x : F) (a₁ a₂ : Fˣ) (y : F) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 x * diagUnits2 a₁ a₂ * lowerUnipotentGL2 y : G) = a₁ * a₂ := by
@@ -114,7 +108,7 @@ theorem coe_unipotent (x : F) : ((unipotent x : G) : M2) = !![(1 : F), x; 0, 1] 
 theorem coe_scalar (a : Fˣ) : ((Matrix.GeneralLinearGroup.scalar (Fin 2) a : G) : M2) = !![(a : F), 0; 0, (a : F)] := by
   rw [show ((Matrix.GeneralLinearGroup.scalar (Fin 2) a : G) : M2) = Matrix.scalar (Fin 2) (a : F) from rfl,
     Matrix.scalar_apply]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem det_wJ (wJ : G) (hwJ : (wJ : M2) = !![0, 1; -1, 0]) : Matrix.GeneralLinearGroup.det wJ = 1 :=
   Units.ext (by rw [Matrix.GeneralLinearGroup.val_det_apply, hwJ, Matrix.det_fin_two_of, Units.val_one]; ring)
@@ -144,7 +138,7 @@ theorem transposeInvN_wJ_chart (wJ : G) (hwJ : (wJ : M2) = !![0, 1; -1, 0]) (x :
   simp only [Units.val_inv_eq_inv_val, Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.one_apply] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;> field_simp <;> ring
 
 theorem diagOne_mul_wJ_eq (wJ : G) (hwJ : (wJ : M2) = !![0, 1; -1, 0]) (α β : Fˣ) :
     (diagOne (α * β⁻¹) * wJ : G) = Matrix.GeneralLinearGroup.scalar (Fin 2) β⁻¹ * (diagOne α * wJ * diagOne β) := by
@@ -153,7 +147,7 @@ theorem diagOne_mul_wJ_eq (wJ : G) (hwJ : (wJ : M2) = !![0, 1; -1, 0]) (α β : 
   have hβ : (β : F) ≠ 0 := β.ne_zero
   simp only [Units.val_inv_eq_inv_val, Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
 
 section Setup
 
@@ -210,7 +204,7 @@ theorem isOpen_vball (m : ℤ) : IsOpen {x : F | Valued.v x ≤ WithZero.exp m} 
       (fun x => ϖ ^ m * x) ⁻¹' (HeightOneSpectrum.adicCompletionIntegers ℚ p : Set F) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow p hϖ, WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow p hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m := mul_le_mul_right h _
@@ -303,7 +297,7 @@ theorem continuous_diagOne : Continuous fun a : Fˣ => (diagOne a : G) := by
     refine continuous_matrix ?_
     intro i j
     fin_cases i <;> fin_cases j
-    · simpa using (Units.continuous_coe_inv : Continuous fun a : Fˣ => ((a⁻¹ : Fˣ) : F))
+    · exact (Units.continuous_coe_inv : Continuous fun a : Fˣ => ((a⁻¹ : Fˣ) : F))
     all_goals (simp; exact continuous_const)
 
 end Factors
@@ -337,17 +331,17 @@ theorem continuous_diagUnits2' : Continuous (fun ab : Fˣ × Fˣ => (diagUnits2 
   · show Continuous fun ab : Fˣ × Fˣ => (!![((ab.1 : Fˣ) : F), 0; 0, ((ab.2 : Fˣ) : F)] : M2)
     refine continuous_matrix ?_
     intro i j; fin_cases i <;> fin_cases j
-    · simpa using h1
-    · simpa using continuous_const (y := (0 : F))
-    · simpa using continuous_const (y := (0 : F))
-    · simpa using h2
+    · exact h1
+    · exact continuous_const (y := (0 : F))
+    · exact continuous_const (y := (0 : F))
+    · exact h2
   · show Continuous fun ab : Fˣ × Fˣ => (!![(((ab.1)⁻¹ : Fˣ) : F), 0; 0, (((ab.2)⁻¹ : Fˣ) : F)] : M2)
     refine continuous_matrix ?_
     intro i j; fin_cases i <;> fin_cases j
-    · simpa using h1'
-    · simpa using continuous_const (y := (0 : F))
-    · simpa using continuous_const (y := (0 : F))
-    · simpa using h2'
+    · exact h1'
+    · exact continuous_const (y := (0 : F))
+    · exact continuous_const (y := (0 : F))
+    · exact h2'
 
 theorem continuous_chart :
     Continuous (fun q : F × Fˣ × Fˣ × F => (unipotentGL2 q.1 * diagUnits2 q.2.2.1 q.2.1 * lowerUnipotentGL2 q.2.2.2 : G)) := by
@@ -425,7 +419,7 @@ theorem Φb_eq_prod (L Mb Mc Md : ℤ) :
   simp only [Φb, boxSet, indBall, indBall1, Set.indicator_apply, Set.mem_setOf_eq]
   by_cases h1 : Valued.v (X 0 0) ≤ WithZero.exp L <;> by_cases h2 : Valued.v (X 0 1) ≤ WithZero.exp (-Mb) <;>
     by_cases h3 : Valued.v (X 1 0) ≤ WithZero.exp (-Mc) <;> by_cases h4 : Valued.v (X 1 1 - 1) ≤ WithZero.exp (-Md) <;>
-    simp only [h1, h2, h3, h4, ite_true, ite_false, and_true, and_self, true_and, and_false, false_and,
+    simp only [h1, h2, h3, h4, ite_true, ite_false, and_true, and_self, true_and, false_and,
       mul_one, mul_zero, one_mul, zero_mul, not_true, not_false_eq_true, if_true, if_false]
 
 def Φhat (L Mb Mc Md : ℤ) (X : M2) : ℂ :=
@@ -476,7 +470,7 @@ theorem matFourier22_Φb (L Mb Mc Md : ℤ) : matFourier22 p ψp (Φb p L Mb Mc 
       (![![indBall p L, indBall p (-Mb)], ![indBall p (-Mc), indBall1 p (-Md)]] : Fin 2 → Fin 2 → (F → ℂ)) i j (X i j) := by
     rw [Φb_eq_prod]
     funext X
-    simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
   funext Y
   rw [hφ, matFourier22_prod_eq_prod_tateFourier]
@@ -525,7 +519,7 @@ theorem bx_level_zero :
   have hk : ∃ k : ℤ, ∀ x : F, Valued.v x ≤ WithZero.exp k → ψp x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p ψp hk
     (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -747,7 +741,7 @@ theorem x_integral {L Mc Md : ℤ} (hL : Md ≤ L) (hMc : 0 ≤ Mc) (hMd : 1 ≤
       exact integral_const_mul _ _
     have hone : (1 - ψp t₀) * ∫ x, f x ∂νa = 0 := by rw [sub_mul, one_mul, ← hI, sub_self]
     have := (mul_eq_zero.1 hone).resolve_left (sub_ne_zero.2 (Ne.symm ht₀))
-    simpa only [hf] using this
+    simpa only using this
 
 end BlockX
 
@@ -904,7 +898,7 @@ theorem integral_x_J (w : G → ℂ) (θ₀ χ : Fˣ →* ℂˣ) (U : Subgroup G
         have hmα0 : ((modulus (α : F) : ℝ) : ℂ) ≠ 0 := by
           have : (0 : ℝ) < (modulus (α : F) : ℝ) := by rw [coe_modulus_eq_norm]; exact norm_pos_iff.2 α.ne_zero
           exact_mod_cast this.ne'
-        simp only [R, Tor, hm1, hm2, hw, hiL, hiMb, hχ', NNReal.coe_inv, Complex.ofReal_inv, mul_one]
+        simp only [R, Tor, hm1, hm2, hw, hiL, hiMb, hχ', NNReal.coe_inv, mul_one]
         rw [show s + 3 / 2 = (1 / 2 + s) + 1 by ring, Complex.cpow_add _ _ hmα0, Complex.cpow_one]
         push_cast
         field_simp

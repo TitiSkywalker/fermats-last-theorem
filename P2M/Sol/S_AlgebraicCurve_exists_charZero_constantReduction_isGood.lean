@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_and_nonempty_pic0_addEquiv_of_algebraMap_eq_comp
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_algEquiv
-import Theorems.Thm_AlgebraicCurve_exists_riemannRochSpace_nsmul_poleDivisor_normalForm
-import Theorems.Thm_AlgebraicCurve_exists_wittVector_lift_of_normalFormOrder
-import Theorems.Thm_AlgebraicCurve_exists_constantReduction_isGood_of_wittVector_normalFormOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_and_nonempty_pic0_addEquiv_of_algebraMap_eq_comp
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_algEquiv
+public import Theorems.Thm_AlgebraicCurve_exists_riemannRochSpace_nsmul_poleDivisor_normalForm
+public import Theorems.Thm_AlgebraicCurve_exists_wittVector_lift_of_normalFormOrder
+public import Theorems.Thm_AlgebraicCurve_exists_constantReduction_isGood_of_wittVector_normalFormOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_charZero_constantReduction_isGood
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -341,7 +346,7 @@ theorem mem_toValuationSubring_of_adicValuation_le_one (v : Place K F) {f : F}
     apply hmem
     have hwF : (f⁻¹ : F) * (w : F) = 1 := by
       have := congrArg (fun z : v.toValuationSubring => (z : F)) hw
-      simpa using this
+      exact this
     have hwf : (w : F) = f := by
       have h2 := congrArg (fun z => f * z) hwF
       simp only [← mul_assoc, mul_inv_cancel₀ hf0, one_mul, mul_one] at h2
@@ -467,7 +472,7 @@ theorem exists_charZero_constantReduction_isGood_of_charP (p : ℕ) [Fact p.Prim
     intro c hc i
     have hcF : ∑ i, Polynomial.aeval x (c i) * e i = 0 := by
       have := congrArg (fun z : B => (z : F)) hc
-      simpa [vB, hsmul] using this
+      simpa [hsmul] using this
     exact congrFun (hind c hcF) i
   have hsp : ⊤ ≤ Submodule.span K[X] (Set.range vB) := by
     rintro ⟨f, hf⟩ -
@@ -508,7 +513,7 @@ theorem exists_charZero_constantReduction_isGood_of_charP (p : ℕ) [Fact p.Prim
   haveI : Algebra.IsIntegral K[X] B := Algebra.IsIntegral.of_finite K[X] B
 
   haveI : IsFractionRing B F := by
-    refine ⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, by rw [show a = b from Subtype.ext (by simpa using h)]⟩⟩
+    refine ⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, by rw [show a = b from Subtype.ext (h)]⟩⟩
     · have hy0 : ((y : B) : F) ≠ 0 := by
         intro h
         have : (y : B) = 0 := Subtype.ext h

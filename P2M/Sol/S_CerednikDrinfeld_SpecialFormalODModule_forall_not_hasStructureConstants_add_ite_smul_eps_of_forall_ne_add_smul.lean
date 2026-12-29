@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_eq_sum_verschiebungInt_iterate_homothety_baseChange_of_baseChangeEq_eq
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasStructureConstants_dualNumber_apply_eq_of_eq_sum_verschiebungInt_iterate_homothety
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_frobenius_eq_verschiebungInt_of_hasStructureConstants_of_apply_zero_eq_zero
-import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_eq_sum_verschiebungInt_iterate_homothety_baseChange_of_baseChangeEq_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasStructureConstants_dualNumber_apply_eq_of_eq_sum_verschiebungInt_iterate_homothety
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_frobenius_eq_verschiebungInt_of_hasStructureConstants_of_apply_zero_eq_zero
+public import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_forall_not_hasStructureConstants_add_ite_smul_eps_of_forall_ne_add_smul
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -166,7 +171,7 @@ theorem solution
     conv_lhs => rw [hexp i]
     rw [Fin.sum_univ_three]
     simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Function.iterate_zero, Function.iterate_one, id_eq,
-      zero_add, VersalAsm.piIndex_one, VersalAsm.piIndex_three]
+      zero_add, VersalAsm.piIndex_one]
     rw [show FormalODModule.piIndex (1 + 1) i = FormalODModule.piIndex 0 i from VersalAsm.piIndex_two i,
       show FormalODModule.piIndex (2 + 1) i = i from VersalAsm.piIndex_three i,
       ← hc0' i, ← hc1' i, ← hc2' i]
@@ -191,13 +196,12 @@ theorem solution
   rw [sub_eq_add_neg, ← neg_smul] at h2'
   have e3 := VersalAsm.eq_of_algebraMap_add_smul_eps_eq h2'
   simp only [VersalAsm.piIndex_zero_piIndex_zero, hne, and_false, and_true, ite_false, ite_true, true_and, false_and,
-    eq_self_iff_true, one_ne_zero, zero_ne_one, Nat.zero_ne_one, OfNat.ofNat_ne_one, OfNat.one_ne_ofNat, ha0, ne_eq,
+    eq_self_iff_true, one_ne_zero, Nat.zero_ne_one, OfNat.ofNat_ne_one, OfNat.one_ne_ofNat, ha0, ne_eq,
     zero_pow (Fact.out : q.Prime).ne_zero, zero_mul, mul_zero, sub_zero] at e0 e1 e2 e3
 
   have hss : TrivSqZeroExt.snd (c (FormalODModule.piIndex 0 i₀) 0) = TrivSqZeroExt.snd (c i₀ 0) := by
     have : (TrivSqZeroExt.snd (c (FormalODModule.piIndex 0 i₀) 0) - TrivSqZeroExt.snd (c i₀ 0)) *
-        a 0 (FormalODModule.piIndex 0 i₀) = 0 := by
-      exact e0.symm
+        a 0 (FormalODModule.piIndex 0 i₀) = 0 := e0.symm
     rcases mul_eq_zero.mp this with h | h
     · exact sub_eq_zero.mp h
     · exact absurd h hu

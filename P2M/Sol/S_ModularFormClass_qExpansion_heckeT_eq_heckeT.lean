@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularFormClass_qExpansion_heckeT_eq_heckeT
 
 theorem solution {F : Type*} [FunLike F UpperHalfPlane ℂ]

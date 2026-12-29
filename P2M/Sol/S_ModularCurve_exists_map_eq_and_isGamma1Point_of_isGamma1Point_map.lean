@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Theorems.Thm_WeierstrassCurve_mem_range_algebraMap_of_equation_of_eval_prePsi_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Theorems.Thm_WeierstrassCurve_mem_range_algebraMap_of_equation_of_eval_prePsi_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_map_eq_and_isGamma1Point_of_isGamma1Point_map
 
 set_option autoImplicit false
@@ -23,10 +28,10 @@ theorem solution
     WeierstrassCurve.mem_range_algebraMap_of_equation_of_eval_prePsi_eq_zero W₀ ℓ hℓ D'.xP D'.yP hD'.equation_P hD'.preΨ_P
   refine ⟨⟨x₀, y₀, x₀, y₀⟩, ?_, ?_⟩
   · ext
-    · simp [LevelPData.map, hx₀]
-    · simp [LevelPData.map, hy₀]
-    · simp [LevelPData.map, hx₀, hD'.xQ_eq]
-    · simp [LevelPData.map, hy₀, hD'.yQ_eq]
+    · simp [hx₀]
+    · simp [hy₀]
+    · simp [hx₀, hD'.xQ_eq]
+    · simp [hy₀, hD'.yQ_eq]
   · refine ⟨?_, ?_, rfl, rfl⟩
     ·
       have h := hD'.equation_P

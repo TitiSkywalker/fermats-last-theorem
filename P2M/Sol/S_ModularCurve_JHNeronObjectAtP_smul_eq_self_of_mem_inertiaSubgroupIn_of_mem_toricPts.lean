@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
 
-import Theorems.Thm_ValuationSubring_exists_apply_eq_pow_and_apply_eq_self_of_mem_inertiaSubgroupIn_and_exists_mem_inertiaSubgroupIn_of_not_dvd
-import P2M.Util
+public import Theorems.Thm_ValuationSubring_exists_apply_eq_pow_and_apply_eq_self_of_mem_inertiaSubgroupIn_and_exists_mem_inertiaSubgroupIn_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_smul_eq_self_of_mem_inertiaSubgroupIn_of_mem_toricPts
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_StrictOrdinary
-import P2M.Util
-import P2M.Sol.S_GaloisRep_isDeformationCondition_strictOrdinaryCondition_and_isUnipotentOnInertiaAt
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_isDeformationCondition_strictOrdinaryCondition_and_isUnipotentOnInertiaAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec
 

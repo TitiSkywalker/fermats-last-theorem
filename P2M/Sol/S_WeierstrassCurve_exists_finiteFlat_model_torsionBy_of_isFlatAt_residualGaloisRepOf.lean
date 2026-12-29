@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_finiteFlat_model_torsionBy_of_isFlatAt_residualGaloisRepOf
 
 set_option autoImplicit false

@@ -1,11 +1,15 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Theorems.Thm_HeckeEis_coresHom_eq_transfer
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_heckeT_of_coe_eq_heckeU
 
 set_option autoImplicit false
@@ -89,7 +93,7 @@ theorem hasDerivAt_comp_smul (β : GL (Fin 2) ℝ) (hβ : 0 < β.det.val) {F : �
   set d : ℂ := ((β 1 1 : ℝ) : ℂ)
   set moeb : ℂ → ℂ := fun w => (a * w + b) / (c * w + d) with hmoeb
   have hdet : a * d - b * c = ((β.det.val : ℝ) : ℂ) := by
-    simp only [a, b, c, d, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+    simp only [a, c, d, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
     push_cast; ring
   have hden : ∀ z : ℂ, 0 < z.im → c * z + d ≠ 0 := by
     intro z hz
@@ -175,7 +179,7 @@ theorem periodMapOf_eq_heckeT_of_apply_eq_sum (f g : CuspForm (GammaH M H) 2)
 
   have hbdet : ∀ c : ↥(GammaH M H) ⧸ GammaHUpper M H q, 0 < (beta M H q c).det.val := by
     intro c
-    simp only [beta, map_mul, Units.val_mul]
+    simp only [beta, map_mul]
     refine mul_pos (ModularForm.det_heckeMatrix_pos q 0) ?_
     have : ((Matrix.GeneralLinearGroup.det
         (Matrix.SpecialLinearGroup.mapGL ℝ (((c.out : ↥(GammaH M H)) : SL(2, ℤ))⁻¹))).val : ℝ) = 1 := by
@@ -257,7 +261,7 @@ theorem bijective_transl (hqM : q ∣ M) :
     rw [QuotientGroup.eq] at hij
     rw [Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv, coe_transl, coe_transl, ← zpow_neg, ← zpow_add,
       mem_Gamma0Upper, ModularGroup.coe_T_zpow] at hij
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.cons_val_zero] at hij
 
     apply Fin.ext

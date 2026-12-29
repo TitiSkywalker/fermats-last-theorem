@@ -1,16 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Theorems.Thm_CerednikDrinfeld_Omega_v_period_eq_zpow_neg_sum_stabWidth_mul_pathCycle_mul_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_monoidHom_eq_period
-import Theorems.Thm_CerednikDrinfeld_Omega_period_symm
-import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_MonoidHom_exists_subfield_units_coe_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_period_eq_zpow_neg_sum_stabWidth_mul_pathCycle_mul_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_monoidHom_eq_period
+public import Theorems.Thm_CerednikDrinfeld_Omega_thetaMultipliable_of_isDiscrete_of_isExhausted
+public import Theorems.Thm_MonoidHom_exists_subfield_units_coe_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_monoidHom_monoidHom_symm_mul_period_eq_one_v_eq_zpow_stabWidth
 attribute [-simp] CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val
 
@@ -68,7 +70,7 @@ theorem solution
   have hinv : ∀ (p : PGL(2, K₀)) {y : K}, y ∈ upperHalfPlane K₀ K → pmoebius K₀ p⁻¹ (pmoebius K₀ p y) = y := by
     intro p y hy
     rw [← pmoebius_mul K₀ hy, inv_mul_cancel]
-    simp [pmoebius]
+    simp
 
   set sh : ℕ → K := fun n => w₀ + algebraMap K₀ K (ϖ₁.ϖ ^ (n + 1)) with hsh_def
   have hsh_mem : ∀ n, sh n ∈ affinoid ϖ₁ 0 := by

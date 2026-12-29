@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import Theorems.Thm_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
-import Theorems.Thm_AlgebraicGeometry_isDomain_tensorProduct_sections_of_geometricallyIntegral
-import Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_injective_aeval_tensor_of_twoChartPoleDatum
-import Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import Theorems.Thm_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
+public import Theorems.Thm_AlgebraicGeometry_isDomain_tensorProduct_sections_of_geometricallyIntegral
+public import Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_injective_aeval_tensor_of_twoChartPoleDatum
+public import Theorems.Thm_AlgebraicGeometry_SmoothProperCurve_nontrivial_tensor_sections_of_twoChartPoleDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_finrank_levelSet_field_of_twoChartPoleDatum
 
 set_option autoImplicit false
@@ -127,14 +132,14 @@ theorem finrank_quotient_tmul {R : Type u} [CommRing R] [Nontrivial R] {B : Type
       ext z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul l b => simp [θ, Algebra.TensorProduct.map_tmul]
+      | tmul l b => simp [θ]
       | add z w hz hw => simp only [map_add, hz, hw]
     rw [this]
     exact LinearMap.lTensor_surjective L hq
   have hker : RingHom.ker θ.toRingHom = Ideal.span {(1 : L) ⊗ₜ[R] g} := by
     have h1 : RingHom.ker θ.toRingHom = RingHom.ker (Algebra.TensorProduct.map (AlgHom.id R L) q) := by
       ext z
-      simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
+      simp only [RingHom.mem_ker, AlgHom.coe_toRingHom]
       try rfl
     rw [h1, Algebra.TensorProduct.lTensor_ker q hq]
     have hkq : RingHom.ker q = Ideal.span {g} := Ideal.mk_ker

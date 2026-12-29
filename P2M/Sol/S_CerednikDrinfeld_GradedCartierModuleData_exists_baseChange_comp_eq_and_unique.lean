@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_eq_of_map_smul_of_map_verschiebung_of_forall_apply_basis_eq
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_exists_map_smul_map_verschiebung_apply_basis_eq_of_baseChange
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_baseChange_of_map_smul_of_map_verschiebung_of_isHomogeneousVBasis
-import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_isHomogeneousVBasis_map_of_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_eq_of_map_smul_of_map_verschiebung_of_forall_apply_basis_eq
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_exists_map_smul_map_verschiebung_apply_basis_eq_of_baseChange
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_baseChange_of_map_smul_of_map_verschiebung_of_isHomogeneousVBasis
+public import Theorems.Thm_CerednikDrinfeld_GradedCartierModuleData_isHomogeneousVBasis_map_of_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_baseChange_comp_eq_and_unique
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem solution
         (∀ x : DS.M, h' (g x) = k x) → h' = h := by
   classical
   have wmap : ∀ (w : WittVector p S), WittVector.map q (WittVector.map i w) = WittVector.map (q.comp i) w := by
-    intro w; ext n; simp [WittVector.map_coeff]
+    intro w; ext n; simp
 
   obtain ⟨γ, hγ, hgγ⟩ := hg.2.2.2.2.2
 

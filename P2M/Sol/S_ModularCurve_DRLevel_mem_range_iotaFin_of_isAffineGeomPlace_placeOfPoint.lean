@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRLevel_mem_range_iotaFin_of_isAffineGeomPlace_placeOfPoint
 
 set_option autoImplicit false
@@ -172,7 +177,7 @@ theorem appTop_sI : (fInf N ℓ).appTop (sI N ℓ) =
     (Scheme.ΓSpecIso (CommRingCat.of (chartAlgMid N ℓ))).inv (inclInf N ℓ (jInvChartInf N ℓ)) := by
   have h := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (inclInf N ℓ).toRingHom)
   have h' := congrArg (fun φ => φ.hom (jInvChartInf N ℓ)) h
-  simp only [CommRingCat.comp_apply] at h'
+  simp only at h'
   exact h'.symm
 
 theorem res_f_mul_res_g :

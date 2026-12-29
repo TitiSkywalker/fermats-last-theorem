@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_two_cocycle_coind_apply_one_eq
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution
     apply Quotient.sound
     show QuotientGroup.rightRel S ((s : G) * x) x
     rw [QuotientGroup.rightRel_apply]
-    simpa [mul_assoc] using S.inv_mem s.2
+    simpa using S.inv_mem s.2
   let τ : G := o 1
   have hτ : τ ∈ S := by simpa using ho 1
   let t : G → G := fun x => τ⁻¹ * o x
@@ -118,7 +124,7 @@ theorem solution
       ext i; fin_cases i <;> simp [Fin.contractNth]
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, add_zero,
       f0, f1, f2, Fin.val_zero, Fin.val_one, Fin.val_two,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Pi.zero_apply] at hcd
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hcd
     have htail : (fun i : Fin 2 => ![d x (g 0), d (x * g 0) (g 1), d (x * g 0 * g 1) (g 2)] i.succ)
         = ![d (x * g 0) (g 1), d (x * g 0 * g 1) (g 2)] := by
       funext i; fin_cases i <;> rfl
@@ -127,7 +133,7 @@ theorem solution
     rw [Submodule.coe_add, Pi.add_apply, hρ, Submodule.coe_sum, Finset.sum_apply]
     simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, add_zero,
       Submodule.coe_smul, Pi.smul_apply, e0, e1, e2, Fin.val_zero, Fin.val_one,
-      Fin.val_two, hF1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      Fin.val_two, hF1, Matrix.cons_val_zero, Matrix.cons_val_one]
 
     rw [hsf_mul x (g 0), map_mul, hd_mul x (g 0) (g 1), hd_mul (x * g 0) (g 1) (g 2), Module.End.mul_apply,
       show x * (g 0 * g 1) = x * g 0 * g 1 from (mul_assoc _ _ _).symm]

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_sub_evalAt_eq_one
 
 set_option autoImplicit false
@@ -230,13 +236,13 @@ theorem isUnit_R₁_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : IsUnit (⟨(g :
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
   exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memR₁ H w⟩, Subtype.ext (by
     have h' := congrArg Subtype.val hw
-    simpa using h')⟩
+    exact h')⟩
 
 theorem isUnit_R₂_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : IsUnit (⟨(g : F), memR₂ H g⟩ : R₂.integers) := by
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
   exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memR₂ H w⟩, Subtype.ext (by
     have h' := congrArg Subtype.val hw
-    simpa using h')⟩
+    exact h')⟩
 
 theorem not_isUnit_x : ¬ IsUnit x := fun h =>
   chart_residue_ne_zero_of_isUnit R₁ (isUnit_R₁_of_isUnit H h) H.x_fst
@@ -252,7 +258,7 @@ theorem isUnit_evalAt_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) {P : Place L F}
   refine ⟨hgA, isUnit_iff_exists_inv.mpr ⟨⟨_, hwA⟩, Subtype.ext ?_⟩⟩
   show P.evalAt (g : F) * P.evalAt (w : F) = 1
   rw [← P.evalAt_mul_of_mem (H.hrat P hP) (memP H g hP) (memP H w hP), ← Subring.coe_mul, hw]
-  simp [Place.evalAt_one]
+  simp
 
 theorem evalAt_mem_maximalIdeal_of_not_isUnit {g : ↥𝒩₀} (hg : ¬ IsUnit g) {P : Place L F} (hP : P ∈ S) :
     ∃ h : P.evalAt (g : F) ∈ A, (⟨_, h⟩ : ↥A) ∈ maximalIdeal ↥A :=
@@ -327,7 +333,7 @@ theorem admissible_evalAt_y {P : Place L F} (hP : P ∈ S) :
   have hwv : ((w⁻¹ : (↥A)ˣ) : ↥A) * (⟨P.evalAt (u : F), huA⟩ : ↥A) = 1 := by rw [← hw, Units.inv_mul]
   have hwv' : (((w⁻¹ : (↥A)ˣ) : ↥A) : L) * P.evalAt (u : F) = 1 := by
     have := congrArg Subtype.val hwv
-    simpa using this
+    exact this
   rw [MulMemClass.coe_mul]
   calc (ϖL ^ E₀ : L) = ϖL ^ E₀ * ((((w⁻¹ : (↥A)ˣ) : ↥A) : L) * P.evalAt (u : F)) := by rw [hwv', mul_one]
     _ = (P.evalAt (x : F) * P.evalAt (y : F)) * (((w⁻¹ : (↥A)ˣ) : ↥A) : L) := by rw [h]; ring
@@ -488,7 +494,7 @@ omit H in
 
 theorem setOf_eq_inter_support (T : Set (Place L F)) (f : Place L F → ℤ) :
     {P : Place L F | P ∈ T ∧ f P ≠ 0} = T ∩ Function.support f := by
-  ext P; simp [Function.mem_support]
+  ext P; simp
 
 omit H in
 
@@ -498,7 +504,7 @@ theorem finsum_mem_neg' (f : Place L F → ℤ) (T : Set (Place L F)) : ∑ᶠ P
 
 theorem adm_root {c d : ↥A} (hc : Adm A ϖL E₀ c) {n : ℕ} (hn1 : 1 ≤ n) (hdn : (d : L) ^ n = (c : L)) :
     Adm A ϖL E₀ d := by
-  have hdn' : d ^ n = c := Subtype.ext (by simpa using hdn)
+  have hdn' : d ^ n = c := Subtype.ext (hdn)
   have hd : d ∈ maximalIdeal ↥A := by
     have : d ^ n ∈ maximalIdeal ↥A := hdn' ▸ hc.mem
     exact (IsLocalRing.maximalIdeal.isMaximal ↥A).isPrime.mem_of_pow_mem n this
@@ -527,7 +533,7 @@ theorem relation {c d : ↥A} (hc : Adm A ϖL E₀ c) {n : ℕ} (hn : 2 ≤ n) (
       have : (c : L) ^ k * (c : L) = 1 * (c : L) := by rw [one_mul, ← pow_succ, ← hk, hdn]
       exact mul_right_cancel₀ hc.ne0 this
     have hcu : IsUnit (c : ↥A) := by
-      have h1' : c ^ k = 1 := Subtype.ext (by simpa using h1)
+      have h1' : c ^ k = 1 := Subtype.ext (h1)
       exact IsUnit.of_pow_eq_one h1' (by omega)
     exact (IsLocalRing.mem_maximalIdeal _).mp hc.mem hcu
 

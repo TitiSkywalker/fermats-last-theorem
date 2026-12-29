@@ -1,31 +1,32 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_AttachmentConcrete
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_CuspForm_IsNewform_exists_eigenPlane_tateModule_jZero
-import Theorems.Thm_W54_exists_galoisRepAdic_of_eigenPiece
-import Theorems.Thm_W54_jZeroPPowTorsion_frobeniusQuadratic
-import Theorems.Thm_W54_jZeroPPowTorsion_unramifiedOutside
-import Theorems.Thm_W54_jZeroPPowTorsion_factorsThroughFiniteLevel
-import Theorems.Thm_ModularCurve_jZeroTorsionFinite
-import Theorems.Thm_W54_finite_free_tateModule
-import Theorems.Thm_W54_tateModule_frobeniusQuadratic
-import Theorems.Thm_W54_tateModule_unramified
-import Theorems.Thm_W54_tateModule_adicContinuity
-import Theorems.Thm_CuspForm_exists_isAdelicLiftOf
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_ne_zero
-import Theorems.Thm_CuspForm_IsNewform_exists_mem_higherUnits_apply_ne_one_of_linearMap_psCarrier_ne_zero_of_sq_dvd
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_isIrreducible
-import Theorems.Thm_CuspForm_IsNewform_exists_charpoly_inertia_eq_principalSeries_supercuspidal_of_galoisRepAdic_of_two_laws_of_irreducible_odd_of_ne_two_of_factorization_eq_two
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Definitions.Def_ModularCurve_AttachmentConcrete
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Theorems.Thm_CuspForm_IsNewform_exists_eigenPlane_tateModule_jZero
+public import Theorems.Thm_W54_exists_galoisRepAdic_of_eigenPiece
+public import Theorems.Thm_W54_jZeroPPowTorsion_frobeniusQuadratic
+public import Theorems.Thm_W54_jZeroPPowTorsion_unramifiedOutside
+public import Theorems.Thm_W54_jZeroPPowTorsion_factorsThroughFiniteLevel
+public import Theorems.Thm_ModularCurve_jZeroTorsionFinite
+public import Theorems.Thm_W54_finite_free_tateModule
+public import Theorems.Thm_W54_tateModule_frobeniusQuadratic
+public import Theorems.Thm_W54_tateModule_unramified
+public import Theorems.Thm_W54_tateModule_adicContinuity
+public import Theorems.Thm_CuspForm_exists_isAdelicLiftOf
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_ne_zero
+public import Theorems.Thm_CuspForm_IsNewform_exists_mem_higherUnits_apply_ne_one_of_linearMap_psCarrier_ne_zero_of_sq_dvd
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_isIrreducible
+public import Theorems.Thm_CuspForm_IsNewform_exists_charpoly_inertia_eq_principalSeries_supercuspidal_of_galoisRepAdic_of_two_laws_of_irreducible_odd_of_ne_two_of_factorization_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_galoisRepAdic_not_isUnipotentOnInertiaAt_of_factorization_eq_two_of_absIrred_odd_of_ne_two
 attribute [-instance] TateModule.instModule TateModule.instSMul AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-instance] ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsScalarTowerJAdjoin HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par
@@ -518,7 +519,7 @@ private theorem exists_eigenplane_data
     have h := congrFun (hT1 ℓ hℓ (hNp ℓ hℓ hℓN hℓp) A hA σ hσ x.2)
     apply Subtype.ext
     funext n
-    simpa [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, Submodule.coe_smul_of_tower] using h n
+    simpa [Pi.add_apply, Pi.smul_apply, Submodule.coe_smul_of_tower] using h n
   ·
     intro q hq hqN hqp P hP σ hσ
     exact unram_baseChange hsmul O'' σ fun x =>
@@ -546,7 +547,7 @@ private theorem eq_one_of_charpoly_eq {O R : Type} [CommRing O] [CommRing R] [Is
   subst hf
   have h1 : ((1 : R) - ((a : Rˣ) : R)) * ((1 : R) - ((a⁻¹ : Rˣ) : R)) = 0 := by
     have h2 := congrArg (eval (1 : R)) h
-    simpa [Polynomial.map_pow, Polynomial.map_sub] using h2.symm
+    simpa [Polynomial.map_pow] using h2.symm
   rcases mul_eq_zero.mp h1 with h2 | h2
   · exact Units.val_eq_one.mp (sub_eq_zero.mp h2).symm
   · exact inv_eq_one.mp (Units.val_eq_one.mp (sub_eq_zero.mp h2).symm)
@@ -621,12 +622,12 @@ private theorem main
     ((algebraMap O' O'').comp (iota.comp chig.rangeRestrict)) hES hquad hunr hcont
 
   obtain ⟨habs, hoddρ⟩ := hres O'' hinj ρ
-    (fun ℓ hℓ _ hℓM hℓS A hA σ hσ => by simpa using hchar ℓ hℓ hℓM hℓS A hA σ hσ)
+    (fun ℓ hℓ _ hℓM hℓS A hA σ hσ => hchar ℓ hℓ hℓM hℓS A hA σ hσ)
 
   have hirrρ : ρ.residual.IsIrreducible := habs.isIrreducible
   refine ⟨O'', inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, hinj, ρ,
-    fun ℓ hℓ hℓM hℓS A hA σ hσ => by simpa using hchar ℓ hℓ hℓM hℓS A hA σ hσ, ?_⟩
+    fun ℓ hℓ hℓM hℓS A hA σ hσ => hchar ℓ hℓ hℓM hℓS A hA σ hσ, ?_⟩
 
   intro q hq hqlam hfac
   have hq2 : q ^ 2 ∣ M := (hq.pow_dvd_iff_le_factorization (NeZero.ne M)).mpr hfac.ge

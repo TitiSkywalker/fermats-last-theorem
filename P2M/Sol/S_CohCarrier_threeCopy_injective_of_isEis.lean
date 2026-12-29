@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Tower
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Tower
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_threeCopy_injective_of_isEis
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ theorem threeCopy_injective_of_core_of_lemma25
     rw [map_add]; exact ht'
   obtain ⟨w, hw₁, hw₂⟩ := H25 _ _ hrel
 
-  obtain ⟨hF₁0, hw0⟩ := loc_core S gV (c ∘ₗ rL) b EV hEV HC2 EU hEU (by simpa using hw₂)
+  obtain ⟨hF₁0, hw0⟩ := loc_core S gV (c ∘ₗ rL) b EV hEV HC2 EU hEU (hw₂)
 
   have hw₁' : rL (F₂ - w) + d F₃ ∈ EL := by
     have : rL (F₂ - w) + d F₃ = rL F₂ + d F₃ - rL w := by rw [map_sub]; abel

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_PeterssonOn
-import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PeterssonOn
+public import Definitions.Def_AutomorphicForm_FundamentalDomainVolume
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_peterssonOn_add_smul_conj
 
 set_option autoImplicit false

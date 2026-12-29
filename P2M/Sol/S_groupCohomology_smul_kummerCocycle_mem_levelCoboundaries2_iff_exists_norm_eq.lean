@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_Kummer
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_smul_kummerCocycle_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_continuousH2Map_kummerRep_injective_and_range_iff_smul_eq_zero
-import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_Kummer
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_groupCohomology_smul_kummerCocycle_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_continuousH2Map_kummerRep_injective_and_range_iff_smul_eq_zero
+public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_mem_coboundaries2_of_unitsInflate2_mem_levelCoboundaries2
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_smul_kummerCocycle_mem_levelCoboundaries2_iff_exists_norm_eq
 
 set_option autoImplicit false
@@ -179,7 +184,7 @@ theorem solution
       rw [← ofAdd_add, ← Int.cast_add]
       congr 1
       rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
-      simpa using hχ σ τ
+      exact hχ σ τ
   have hker : ∀ σ, χb σ = 1 ↔ σ ∈ Kχ.fixingSubgroup := by
     intro σ
     rw [hKχ, hχb, ← ofAdd_zero, Multiplicative.ofAdd.apply_eq_iff_eq, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -270,7 +275,7 @@ theorem solution
       have hinj : Function.Injective (fun x : Rep.ofAlgebraAutOnUnits K Kχ => Additive.toMul (valHomL x)) :=
         fun x y h => (Additive.toMul (α := (Kχ)ˣ)).injective (Units.ext h)
       apply hinj
-      simp only [map_sum, toMul_sum, toMul_valHomL_ρ]
+      simp only [map_sum, toMul_valHomL_ρ]
       show (∏ j ∈ Finset.range (orderOf s), (s ^ j) w) = _
       rw [hnormprod, hw]
       rfl

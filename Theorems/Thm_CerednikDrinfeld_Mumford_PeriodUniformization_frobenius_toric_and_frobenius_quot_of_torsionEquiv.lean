@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_MumfordUniformization
-import Definitions.Def_CerednikDrinfeld_ToricUniformization
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodUniformization_frobenius_toric_and_frobenius_quot_of_torsionEquiv
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordUniformization
+public import Definitions.Def_CerednikDrinfeld_ToricUniformization
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodUniformization_frobenius_toric_and_frobenius_quot_of_torsionEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

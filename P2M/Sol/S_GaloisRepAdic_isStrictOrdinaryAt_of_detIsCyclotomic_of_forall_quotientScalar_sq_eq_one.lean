@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isStrictOrdinaryAt_of_detIsCyclotomic_of_forall_quotientScalar_sq_eq_one
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem exists_lineScalar_quotientScalar_det_eq {A V : Type} [CommRing A] [AddCo
         exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
     intro v
     have := LinearMap.congr_fun key v
-    simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.smul_apply,
+    simp only [LinearMap.comp_apply, LinearMap.smul_apply,
       LinearMap.id_apply, Submodule.mkQ_apply, LinearMap.zero_apply,
       Submodule.Quotient.mk_eq_zero] at this
     exact this

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ideal_residueField_pullback_algEquiv_fractionRing_tensorProduct_stalk_quotient
 
 set_option autoImplicit false
@@ -93,7 +99,7 @@ theorem iso_hom_comp_fstLeg :
       = ((fst c A) ∣_ U) ≫ hU.isoSpec.hom := by
   letI := algebraOfHom c U
   rw [pullbackAffineOpenIsoSpecTensor, ← pullbackSpecIso_inv_fst R Γ(X, U) A]
-  simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
+  simp only [Iso.trans_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
     pullback.lift_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc]
   rfl
 
@@ -348,7 +354,7 @@ theorem isLocalization_baseChange :
     IsLocalization.tensor (R := B) (S := B ⊗[R] k) S M
   have hM : Algebra.algebraMapSubmonoid (B ⊗[R] k) M
       = M.map (Algebra.TensorProduct.includeLeft : B →ₐ[B] B ⊗[R] k) := by
-    ext x; simp [Algebra.algebraMapSubmonoid, Submonoid.mem_map, Algebra.TensorProduct.algebraMap_apply,
+    ext x; simp [Algebra.algebraMapSubmonoid, Algebra.TensorProduct.algebraMap_apply,
       Algebra.TensorProduct.includeLeft_apply]
   rw [← hM]
 

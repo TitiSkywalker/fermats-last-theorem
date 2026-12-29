@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_LanglandsTunnell_DeltaLift
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_DeltaLift
 
-import Theorems.Thm_SchwartzMap_exists_euclideanSpace_apply_eq_exp_neg_pi_mul_norm_sq
-import Mathlib
-import P2M.Util
+public import Theorems.Thm_SchwartzMap_exists_euclideanSpace_apply_eq_exp_neg_pi_mul_norm_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat2_apply_bottomRowVec_eq_gaussian_mul_indicator_rat
 
 set_option autoImplicit false
@@ -34,7 +38,7 @@ def coordEquiv : mixedEmbedding.mixedSpace ℚ ≃ₗ[ℝ] ℝ :=
 theorem coordEquiv_apply (y : mixedEmbedding.mixedSpace ℚ) :
     coordEquiv y = y.1 ⟨default, IsTotallyReal.isReal _⟩ := by
   have h : (default : {w : InfinitePlace ℚ // w.IsReal}) = ⟨default, IsTotallyReal.isReal _⟩ := Subsingleton.elim _ _
-  simp [coordEquiv, LinearEquiv.prodUnique, LinearEquiv.funUnique, h]
+  simp [coordEquiv, LinearEquiv.prodUnique, h]
 
 def pairEquiv : (Fin 2 → mixedEmbedding.mixedSpace ℚ) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ((LinearEquiv.piCongrRight fun _ : Fin 2 => coordEquiv).trans
@@ -42,7 +46,7 @@ def pairEquiv : (Fin 2 → mixedEmbedding.mixedSpace ℚ) ≃L[ℝ] EuclideanSpa
 
 theorem pairEquiv_apply (y : Fin 2 → mixedEmbedding.mixedSpace ℚ) (i : Fin 2) :
     (pairEquiv y).ofLp i = (y i).1 ⟨default, IsTotallyReal.isReal _⟩ := by
-  simp [pairEquiv, LinearEquiv.piCongrRight, coordEquiv_apply]
+  simp [pairEquiv, coordEquiv_apply]
 
 theorem exists_schwartz_gaussian :
     ∃ ga : SchwartzMap (Fin 2 → mixedEmbedding.mixedSpace ℚ) ℂ, ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
@@ -56,7 +60,7 @@ theorem exists_schwartz_gaussian :
   congr 1
   congr 1; congr 1; congr 1
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => by positivity), Fin.sum_univ_two]
-  simp only [Real.norm_eq_abs, sq_abs, pairEquiv_apply, InfiniteAdeleRing.ringEquiv_mixedSpace_apply]
+  simp only [Real.norm_eq_abs, sq_abs, InfiniteAdeleRing.ringEquiv_mixedSpace_apply]
   rfl
 
 variable (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (m : HeightOneSpectrum (𝓞 ℚ) → ℕ)
@@ -83,7 +87,7 @@ theorem isClopen_ball (p : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
     exact WithZero.coe_ne_zero this
   have hset : {x : p.adicCompletion ℚ | Valued.v x ≤ WithZero.exp (-(n : ℤ))} =
       {x | Valued.v.restrict x ≤ Valued.v.restrict a} := by
-    ext x; simp only [Set.mem_setOf_eq, Valuation.restrict_le_iff, hva]
+    ext x; simp only [Valuation.restrict_le_iff, hva]
   rw [hset]
   exact Valued.isClopen_closedBall _ ha0
 
@@ -105,7 +109,7 @@ theorem isClopen_boxProp : IsClopen {z : Fin 2 → FiniteAdeleRing (𝓞 ℚ) �
             ⋂ p ∈ (Sᶜ : Set (HeightOneSpectrum (𝓞 ℚ))), (fun z : Fin 2 → FiniteAdeleRing (𝓞 ℚ) ℚ => (z j) p) ⁻¹'
               (p.adicCompletionIntegers ℚ : Set (p.adicCompletion ℚ)) := by
           ext z
-          simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff, Finset.mem_coe, SetLike.mem_coe]
+          simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff, SetLike.mem_coe]
           rfl
         rw [this]
         exact isClosed_biInter fun p _ => (hOc p).preimage (hev j p)
@@ -117,7 +121,7 @@ theorem isClopen_boxProp : IsClopen {z : Fin 2 → FiniteAdeleRing (𝓞 ℚ) �
     have : {z : Fin 2 → FiniteAdeleRing (𝓞 ℚ) ℚ | ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S → ∀ j : Fin 2, Valued.v ((z j) p) ≤ 1} =
         ⋂ j : Fin 2, {z | ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S → (z j).1 p ∈ (p.adicCompletionIntegers ℚ : Set (p.adicCompletion ℚ))} := by
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_iInter, SetLike.mem_coe, IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers]
+      simp only [Set.mem_setOf_eq, Set.mem_iInter, SetLike.mem_coe]
       exact ⟨fun h j p hp => h p hp j, fun h p hp j => h j p hp⟩
     rw [this]
     exact isClopen_iInter_of_finite hO

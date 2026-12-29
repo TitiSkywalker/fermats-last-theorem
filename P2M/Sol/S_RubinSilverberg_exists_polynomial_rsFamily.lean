@@ -1,16 +1,22 @@
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.Algebra.Polynomial.Roots
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Algebra.Polynomial.Roots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_exists_polynomial_rsFamily
 
 set_option autoImplicit false
@@ -397,7 +403,7 @@ theorem eval_PhiMinusB (j : ℕ) (x : ℤ) : (PhiMinusB j).eval x =
       (j : ℤ) := by
   unfold PhiMinusB
   rw [← coe_evalRingHom, map_sideMinusB]
-  simp [map_hornerC, map_natCast]
+  simp [map_hornerC]
 
 theorem eval_PhiA (j s : ℕ) (hj : j < 21) (hs : s < 197) : (PhiPlusA j - PhiMinusA j).eval (s : ℤ) = 0 := by
   rw [eval_sub, eval_PhiPlusA, eval_PhiMinusA, sub_eq_zero]
@@ -475,7 +481,7 @@ theorem hornerG_map_eq_sum {ι : Type*} (L : List ι) (g : ι → S) (t : S) (d�
   | cons a L ih =>
     simp only [hornerG, List.map_cons, List.foldr_cons] at ih ⊢
     rw [ih, List.length_cons, sum_range_succ', List.getD_cons_zero, pow_zero, mul_one, mul_sum]
-    simp only [List.getD_cons_succ, pow_succ]
+    simp only [List.getD_cons_succ]
     rw [add_comm]
     exact congrArg₂ (· + ·) (sum_congr rfl fun k _ => by ring) rfl
 
@@ -583,7 +589,7 @@ theorem map_kleinHHom {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n
 
 theorem map_kleinTHom {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n m : R) :
     f (kleinTHom n m) = kleinTHom (f n) (f m) := by
-  unfold kleinTHom; simp [map_sub, map_add, map_mul, map_pow, map_ofNat]
+  unfold kleinTHom; simp [map_sub, map_add, map_pow, map_ofNat]
 
 end LhsAlgebra
 
@@ -757,7 +763,7 @@ theorem natDegree_paPoly_le (n : ℕ) (A : K) (cA : ℕ → K) (l : K) : (paPoly
 
 theorem map_paPoly {K' : Type*} [Field K'] (f : K →+* K') (n : ℕ) (A : K) (cA : ℕ → K) (l : K) :
     (paPoly n A cA l).map f = paPoly n (f A) (fun k => f (cA k)) (f l) := by
-  simp [paPoly, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_pow]
+  simp [paPoly, Polynomial.map_sum, Polynomial.map_pow]
 
 theorem paPoly_shift (n : ℕ) (A : K) (cA : ℕ → K) (l t : K) (hc : 1 + l * t ≠ 0) :
     (1 + l * t) ^ n * (paPoly n A cA 0).eval (t / (1 + l * t)) = (paPoly n A cA l).eval t := by

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_monoidHom_algEquiv_fixedField_eq_adjoin
 
 set_option autoImplicit false
@@ -111,7 +115,7 @@ theorem jAnalytic_smul (γ : SL(2, ℤ)) (τ : ℍ) : jAnalytic (γ • τ) = jA
   have h12 : ModularForm.discriminant ((γ : GL (Fin 2) ℝ) • τ) =
       denom (γ : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
-    simpa using this
+    exact this
   have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
   have hΔ : ModularForm.discriminant τ ≠ 0 := ModularForm.discriminant_ne_zero τ
   rw [jAnalytic, jAnalytic, ModularGroup.sl_moeb, h4, h12]
@@ -350,7 +354,7 @@ theorem fixedField_eq :
         simp only [ZeroMemClass.coe_zero] at h1
         funext τ
         have := congrFun h1 (γ⁻¹ • τ)
-        simp only [coe_ρHom_apply, Pi.zero_apply, inv_inv, smul_inv_smul] at this
+        simp only [coe_ρHom_apply, inv_inv, smul_inv_smul] at this
         exact this
     obtain ⟨p, q, hq, hpq⟩ := invariant_fraction N a b a.2 b.2 hb0 hinv
 

@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_isUnit_of_mul_map_sigmaTensor_eq_mul_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_isCompact_forall_twistedCentralizer_sigmaConj_mul_mem_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem exists_leftInverse :
   have hinj : Function.Injective (algebraMap A (L ⊗[K] A)) := (algebraMap A (L ⊗[K] A)).injective
   obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap A (L ⊗[K] A))
     (LinearMap.ker_eq_bot.mpr hinj)
-  exact ⟨g, fun a => by simpa using LinearMap.congr_fun hg a⟩
+  exact ⟨g, fun a => LinearMap.congr_fun hg a⟩
 
 def pr : (L ⊗[K] A) →ₗ[A] A := Classical.choose (exists_leftInverse K L A)
 
@@ -532,8 +537,7 @@ theorem main
     ext i j
     rw [hgdef, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
       algebraMap_eq_tmul]
-    simp only [Z, toTensorGL_apply, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply,
-      haU, Units.val_mk0]
+    simp only [Z, toTensorGL_apply, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, haU, Units.val_mk0]
     fin_cases i <;> simp
   have hYY₀ : (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) ∈ Y₀ := by
     rw [hcoe]
@@ -556,7 +560,7 @@ theorem main
             rw [e2]; group
     have hM' := congrArg (fun q : GL (Fin 2) (L ⊗[K] v.adicCompletion K) =>
       (q : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) hG'
-    simp only [Units.val_mul, coe_sigmaGL] at hM'
+    simp only [Units.val_mul] at hM'
     rw [hRel]
     simp only [sub_eq_zero]
     exact hM'

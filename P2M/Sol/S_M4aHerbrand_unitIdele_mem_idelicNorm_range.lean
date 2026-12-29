@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Theorems.Thm_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_adeleBaseChange_local_rigidity
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range
@@ -214,7 +218,7 @@ private theorem ker_prodTateCompare :
     (prodTateCompare P Q).ker =
       (P.prod Q).norm.range.addSubgroupOf (P.prod Q).derive.ker := by
   ext x
-  simp only [AddMonoidHom.mem_ker, AddSubgroup.mem_addSubgroupOf]
+  simp only [AddSubgroup.mem_addSubgroupOf]
   constructor
   · intro h
     have h1 : (QuotientAddGroup.mk ⟨x.1.1, fst_mem_ker_of_mem_ker_prod P Q x.2⟩ :
@@ -408,7 +412,7 @@ private theorem tate₁_mk_eq_mk {a a' : A} (ha : a ∈ T.P.norm.ker) (ha' : a' 
   constructor
   · intro h
     have := T.P.derive.range.neg_mem h
-    simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
+    simpa [sub_eq_add_neg, add_comm] using this
   · intro h
     have := T.P.derive.range.neg_mem h
     simpa [neg_sub, sub_eq_neg_add] using this
@@ -458,7 +462,7 @@ private theorem tateQuot_mk_eq_mk {α : Type*} [AddCommGroup α] {K S : AddSubgr
   constructor
   · intro h
     have := S.neg_mem h
-    simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
+    simpa [sub_eq_add_neg, add_comm] using this
   · intro h
     have := S.neg_mem h
     simpa [neg_sub, sub_eq_neg_add] using this
@@ -523,7 +527,7 @@ private theorem reduceModN_ker (n : ℕ) (_hn : n ≠ 0) :
   ext ⟨x, hx⟩
   simp only [AddMonoidHom.mem_ker, reduceModN, AddMonoidHom.coe_comp,
     Function.comp_apply, AddSubgroup.coe_subtype, Int.coe_castAddHom,
-    AddSubgroup.mem_addSubgroupOf, AddMonoidHom.mem_range]
+    AddSubgroup.mem_addSubgroupOf]
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
   constructor
   · rintro ⟨a, ha⟩
@@ -700,7 +704,7 @@ private theorem ordModN_ker (hσ : σ ^ n = 1) (hord : ∀ b, ord (σ b) = ord b
       = (ofAddAut σ n hσ).norm.range.addSubgroupOf (ofAddAut σ n hσ).derive.ker := by
   ext ⟨b, hb⟩
   simp only [AddMonoidHom.mem_ker, ordModN_apply, AddSubgroup.mem_addSubgroupOf,
-    AddMonoidHom.mem_range, ZMod.intCast_zmod_eq_zero_iff_dvd]
+    ZMod.intCast_zmod_eq_zero_iff_dvd]
   constructor
   ·
     rintro ⟨k, hk⟩
@@ -1169,7 +1173,7 @@ variable {L : Type*} [Field L] [Valued L ℤᵐ⁰]
 theorem expI_lt_expI {a b : ℤ} (h : a < b) : expI a < expI b := by
   refine lt_of_le_of_ne (expI_le_expI.mpr h.le) fun hc => ?_
   rw [expI, expI, WithZero.coe_inj] at hc
-  have : a = b := by simpa using congrArg Multiplicative.toAdd hc
+  have : a = b := congrArg Multiplicative.toAdd hc
   omega
 
 theorem expI_neg (a : ℤ) : expI (-a) = (expI a)⁻¹ := by
@@ -1273,8 +1277,8 @@ omit [Valued L ℤᵐ⁰] in
 theorem smulTop_pow_eq (k : ℕ) :
     ((maximalIdeal ↥O ^ k • ⊤ : Ideal ↥O)) = maximalIdeal ↥O ^ k := by
   refine le_antisymm (Submodule.smul_le.mpr fun r hr n _ => ?_) fun x hx => ?_
-  · simpa [smul_eq_mul] using Ideal.mul_mem_right n _ hr
-  · simpa [smul_eq_mul] using Submodule.smul_mem_smul hx (Submodule.mem_top (x := (1 : ↥O)))
+  · simpa using Ideal.mul_mem_right n _ hr
+  · simpa using Submodule.smul_mem_smul hx (Submodule.mem_top (x := (1 : ↥O)))
 
 end Bridges
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation"
@@ -1452,7 +1456,7 @@ theorem isInIdeal_choose (hq : q.Prime) (hv : Valued.v (q : L) = expI (-(e : ℤ
   rw [hc, Nat.cast_mul]
   have h0 : IsInIdeal 0 (c : L) := by
     rw [isInIdeal_def]
-    simpa using v_natCast_le_one (L := L) c
+    exact v_natCast_le_one (L := L) c
   simpa using isInIdeal_mul (isInIdeal_natCast_of_v hv) h0
 
 omit [Valued L ℤᵐ⁰] in
@@ -1684,14 +1688,14 @@ theorem exists_pow_eq_of_depth (E : ℕ → ℕ) (hcomp : FiltrationComplete (hi
     rw [h, Valuation.map_zero] at hu1
     exact zero_ne_one hu1
   obtain ⟨c, hc, hcu⟩ := exists_powN_eq E hcomp n hn hv 0 (Additive.ofMul (Units.mk0 u hu0))
-    ((mem_higherUnits_iff L).mpr ⟨by simpa using hu1, by simpa using hu⟩)
+    ((mem_higherUnits_iff L).mpr ⟨hu1, by simpa using hu⟩)
   obtain ⟨_, hc2⟩ := (mem_higherUnits_iff L).mp hc
   refine ⟨((c.toMul : Lˣ) : L), ?_, ?_⟩
   · refine lt_of_le_of_lt hc2 ?_
     rw [← expI_zero, expI_lt_expI]
     norm_num
   · have h := congrArg (fun z : Additive Lˣ => ((z.toMul : Lˣ) : L)) hcu
-    simpa [toMul_powN, Units.val_pow_eq_pow_val] using h
+    simpa [toMul_powN] using h
 
 end Generic
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation"
@@ -2100,8 +2104,7 @@ theorem inertiaSubgroup_loc_eq_bot (hI : w.1.asIdeal.inertia (L ≃ₐ[K] L) = �
   intro s hs
   rw [Subgroup.mem_bot]
   obtain ⟨τ, hτs⟩ : ∃ τ : Dec K L v w, extHom K L v w τ = s.1 := extHom_bijective.2 s.1
-  have hs1 : ∀ r : IsLocalRing.ResidueField (w.1.adicCompletionIntegers L), s • r = r := fun r => by
-    simpa using RingEquiv.congr_fun (MonoidHom.mem_ker.mp hs) r
+  have hs1 : ∀ r : IsLocalRing.ResidueField (w.1.adicCompletionIntegers L), s • r = r := fun r => RingEquiv.congr_fun (MonoidHom.mem_ker.mp hs) r
 
   have hτI : (τ : L ≃ₐ[K] L) ∈ w.1.asIdeal.inertia (L ≃ₐ[K] L) := by
     intro x
@@ -2787,6 +2790,5 @@ theorem solution
     (harch : ∀ (w : InfinitePlace K) (hw : w.IsReal), ¬ w.IsUnramifiedIn L →
       0 < InfinitePlace.Completion.extensionEmbeddingOfIsReal hw
         (((u : AdeleRing (𝓞 K) K).1 : InfiniteAdeleRing K) w)) :
-    u ∈ B.idelicNorm.range := by
-  exact M4aHerbrand.A3Asm.a3 B u hunit hcong harch
+    u ∈ B.idelicNorm.range := M4aHerbrand.A3Asm.a3 B u hunit hcong harch
 

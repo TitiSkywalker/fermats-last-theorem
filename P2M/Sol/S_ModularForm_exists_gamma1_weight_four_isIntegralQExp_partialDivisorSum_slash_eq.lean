@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_EisensteinSeries_EisensteinG
-import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
-import Theorems.Thm_EisensteinSeries_sum_eisensteinG_vecCons_eq_mul_tsum_divisorSum_mul_cexp_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
+public import Theorems.Thm_EisensteinSeries_sum_eisensteinG_vecCons_eq_mul_tsum_divisorSum_mul_cexp_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
 
 set_option autoImplicit false
@@ -175,8 +180,7 @@ theorem solution
     intro c e γ
     ext i
     fin_cases i <;>
-      simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.SpecialLinearGroup.map_apply_coe,
-        RingHom.mapMatrix_apply, Matrix.map_apply]
+      simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, RingHom.mapMatrix_apply, Matrix.map_apply]
   have hrow_slash : ∀ (c : ZMod M) (γ : SL(2, ℤ)), γ ∈ CongruenceSubgroup.Gamma0 M →
       S c ∣[(4 : ℤ)] γ = S (c * ((γ 0 0 : ℤ) : ZMod M)) := by
     intro c γ hγ

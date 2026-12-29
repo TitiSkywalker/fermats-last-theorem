@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
-import P2M.Sol.S_CohCarrier_heckeT_iDeg_q_eq_smul_r
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_heckeT_iDeg_q_eq_smul_r
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

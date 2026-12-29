@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Theorems.Thm_AutomorphicForm_archIdent_tmul_apply
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_archIdent_tmul_apply
+import all Mathlib.NumberTheory.NumberField.Completion.LiesOverInstances
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archEval_archIdent_sigmaTensor_eq_mapRingHom_and_ringEquiv_mixedSpace_fst_eq_and_snd_eq_or_eq_conj
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem algebraMap_completion_eq (w : NumberField.InfinitePlace L) (v : NumberFi
     (algebraMap v.Completion w.Completion : v.Completion →+* w.Completion) =
       ((NumberField.InfinitePlace.Completion.equiv w).symm.toRingHom.comp
         (NumberField.InfinitePlace.LiesOver.isometry_algebraMap w v).mapRingHom).comp
-        (NumberField.InfinitePlace.Completion.equiv v).toRingHom := rfl
+        (NumberField.InfinitePlace.Completion.equiv v).toRingHom := (rfl)
 
 theorem algebraMap_withAbs_apply (w : NumberField.InfinitePlace L) (v : NumberField.InfinitePlace K) [w.1.LiesOver v.1]
     (x : WithAbs v.1) :
@@ -223,7 +228,7 @@ theorem solution
       rw [NumberField.AdelicLevel.archEval_apply, NumberField.AdelicLevel.archEval_apply] at e
       rw [TwPT.ringEquiv_mixedSpace_snd, TwPT.ringEquiv_mixedSpace_snd, e]
       have := congrArg (fun φ : ℂ →+* ℂ => φ (C2 (AutomorphicForm.archIdent K L y (w'.comap (g : L →+* L))))) hid
-      simp only [ψ, RingHom.coe_comp, Function.comp_apply, RingHom.id_apply, RingEquiv.toRingHom_eq_coe,
+      simp only [ψ, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
         RingEquiv.coe_toRingHom, RingEquiv.symm_apply_apply] at this
       exact this
     · right

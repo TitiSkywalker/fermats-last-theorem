@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import P2M.Util
-import P2M.Sol.S_ModularFormClass_qExpansion_heckeT_eq_heckeT
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import P2M.Util
+public import P2M.Sol.S_ModularFormClass_qExpansion_heckeT_eq_heckeT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularFormClass.qExpansion_heckeT_eq_heckeT {F : Type*} [FunLike F UpperHalfPlane ℂ]
     {Γ : Subgroup (Matrix.GeneralLinearGroup (Fin 2) ℝ)} {k : ℕ} [ModularFormClass F Γ k] (f : F)

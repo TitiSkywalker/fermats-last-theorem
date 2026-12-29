@@ -1,12 +1,16 @@
-import Mathlib
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
-import Theorems.Thm_minpoly_natDegree_eq_orderOf_of_isPrimitiveRoot
-import Theorems.Thm_ExtCitation_LocalLevel_residue_injOn_rootsOfUnity
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
+public import Theorems.Thm_minpoly_natDegree_eq_orderOf_of_isPrimitiveRoot
+public import Theorems.Thm_ExtCitation_LocalLevel_residue_injOn_rootsOfUnity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_exists_eq_pow_card_pow_of_mem_rootSet
 
 set_option autoImplicit false
@@ -42,7 +46,7 @@ theorem solution (q : ℕ) [Fact q.Prime]
     have hset : {ζ : PadicAlgCl q | ζ ^ m = 1} = (X ^ m - 1 : (↥K)[X]).rootSet (PadicAlgCl q) := by
       ext ζ
       rw [Polynomial.mem_rootSet]
-      simp only [Set.mem_setOf_eq, map_sub, map_pow, aeval_X, map_one, sub_eq_zero]
+      simp only [map_sub, map_pow, aeval_X, map_one, sub_eq_zero]
       exact ⟨fun h => ⟨Polynomial.X_pow_sub_C_ne_zero hm0 1, h⟩, fun h => h.2⟩
     haveI : IsSplittingField K (IntermediateField.adjoin K ((X ^ m - 1 : (↥K)[X]).rootSet (PadicAlgCl q))) (X ^ m - 1) :=
       IntermediateField.adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)

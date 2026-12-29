@@ -1,42 +1,31 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_ModularCurve_ModularUnit
-import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redSnd_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_placeInfty_of_forall_ord_le_zero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_sp_eq_placeInfty_of_forall_ord_le_zero
-import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceEquiv_placeInfty
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
-import Theorems.Thm_ModularCurve_finrank_adjoin_coeffEmb_modularUnitSeries_inv
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_isCusp_iff_ord_neg
-import Theorems.Thm_ModularCurve_eq_cuspInftyBar_or_eq_cuspZeroBar
-import Theorems.Thm_ModularCurve_isCusp_cuspInftyBar
-import Theorems.Thm_ModularCurve_isCusp_cuspZeroBar
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_ord_cuspZeroBar_coeffEmb_modularUnitSeries
-import Theorems.Thm_ModularCurve_ord_coeffEmb_modularUnitSeries_of_not_isCusp
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_jq
-import Theorems.Thm_ModularCurve_ord_cuspInftyBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_JWidth
-import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
-import Theorems.Thm_ModularCurve_delta_pow_mul_prod_jqModC_sub_pow_eq_one
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
-import Theorems.Thm_ModularCurve_ssJSet_finite
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_coeffEmb_modularUnitSeries_mem_integersFst
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Theorems.Thm_ModularCurve_modularUnitSeries_mem_modularFunctionFieldFull
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_charLGeomPlaceOfPoint_of_ord_pos
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redSnd_eq_charLGeomPlaceOfPoint_of_ord_pos
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_placeInfty_of_forall_ord_le_zero
+public import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceEquiv_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
+public import Theorems.Thm_ModularCurve_finrank_adjoin_coeffEmb_modularUnitSeries_inv
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_ord_coeffEmb_modularUnitSeries_of_not_isCusp
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_frickeInvolutionBar
+public import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
+public import Definitions.Def_ModularCurve_JWidth
+public import Theorems.Thm_ModularCurve_delta_pow_mul_prod_jqModC_sub_pow_eq_one
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_of_lt_five
+public import Theorems.Thm_ModularCurve_ssJSet_finite
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_coeffEmb_modularUnitSeries_mem_integersFst
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_isIntegral_and_residue_eq_of_isIntegral_adjoin_residue_modularUnitSeries_inv
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver
@@ -124,8 +113,7 @@ theorem deltaBar_ne_zero (K : Type*) [CommRing K] [Nontrivial K] :
   rw [← coeffMap_deltaSeriesZ]
   intro h
   have h1 := congrArg (fun s : LaurentSeries K => s.coeff 1) h
-  simp only [coeffMap_coeff, deltaSeriesZ, HahnSeries.coeff_single_mul, one_mul, sub_self,
-    HahnSeries.coeff_zero] at h1
+  simp only [coeffMap_coeff, deltaSeriesZ, HahnSeries.coeff_single_mul, one_mul, sub_self] at h1
   rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff,
     PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_dedekindEtaUnit, map_one] at h1
   exact one_ne_zero h1
@@ -266,7 +254,7 @@ theorem natDegree_le_of_deltaBar_pow_inv_eq_aeval (q : ℕ) (K : Type*) [Field K
     HahnSeries.single_pow, one_pow, ← map_pow, map_mul, coeffMap_single, map_one, coeffMap_ofPowerSeries,
     HahnSeries.coeff_single_mul, one_mul, ofPowerSeries_coeff_of_neg] at hc
   · exact zero_ne_one hc
-  · simp only [smul_neg, nsmul_eq_mul, mul_one]
+  · simp only [nsmul_eq_mul, mul_one]
     omega
 
 end ModularCurve.N1Glue
@@ -329,12 +317,12 @@ theorem exists_eq_pow_mul_of_aeval_inv (P : K[X]) (hP : P ≠ 0) (r : RatFunc K)
     refine (Nat.add_le_add (natDegree_clearCoeff_le P d (b i)) natDegree_pow_le).trans ?_
     have : n - i = m i + 1 := by have := hm i; omega
     rw [this]
-    nlinarith
+    linarith
 
   have hs_eq : s ^ n + ∑ i : Fin n, ι (a i) * s ^ (i : ℕ) = 0 := by
     have key : ∀ i : Fin n, ι (a i) * s ^ (i : ℕ) = ι P ^ (d * n) * (aeval (ι P)⁻¹ (b i) * r ^ (i : ℕ)) := by
       intro i
-      simp only [a, hs]
+      simp only [hs]
       rw [map_mul, ← aeval_inv_mul_pow_eq_clearCoeff P hP d (b i) (hb i), map_pow, mul_pow, ← pow_mul]
       have e : d * n = d + d * m i + d * (i : ℕ) := by
         conv_lhs => rw [hm i]
@@ -376,7 +364,7 @@ theorem exists_eq_pow_mul_of_aeval_inv (P : K[X]) (hP : P ≠ 0) (r : RatFunc K)
     have h1 : d * k * P.natDegree = k * e := by rw [he]; ring
     rw [h1]
     have h2 : k * e + (i : ℕ) * D + 1 ≤ (k + (i : ℕ)) * D := by
-      nlinarith [Nat.mul_le_mul_left k (Nat.succ_le_of_lt hlt), hk]
+      linarith [Nat.mul_le_mul_left k (Nat.succ_le_of_lt hlt), hk]
     rw [hn'] at h2
     omega
   have hnD : 1 ≤ n * D := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero hn.ne' (by omega))
@@ -399,7 +387,7 @@ p2m_open "ModularCurve~coeffMap_injective"
 private theorem pinN_ratFuncEquivCharLOneC_X (k : Type*) [Field k] :
     ratFuncEquivCharLOneC k RatFunc.X = ⟨jqModC k, jqModC_mem k 1⟩ := by
   apply Subtype.ext
-  simp only [ratFuncEquivCharLOneC, AlgEquiv.trans_apply]
+  simp only [ratFuncEquivCharLOneC]
   exact RatFunc.algEquivOfTranscendental_X (f := jqModC k) (h := transcendental_jqModC k)
 
 private theorem pinN_ord_charLGeomPlaceEquiv (k : Type*) [Field k] (v₀ : Place k (RatFunc k)) (f : RatFunc k) :
@@ -566,7 +554,7 @@ theorem n1N_modularFunctionFieldFullC_one (K : Type*) [Field K] :
 theorem n1N_ratFuncEquivCharLOneC_X (K : Type*) [Field K] :
     ratFuncEquivCharLOneC K RatFunc.X = ⟨jqModC K, jqModC_mem K 1⟩ := by
   apply Subtype.ext
-  simp only [ratFuncEquivCharLOneC, AlgEquiv.trans_apply]
+  simp only [ratFuncEquivCharLOneC]
   exact RatFunc.algEquivOfTranscendental_X (f := jqModC K) (h := transcendental_jqModC K)
 
 noncomputable def n1N_inclC (K : Type*) [Field K] : ↥(modularFunctionFieldC K 1) ≃ₐ[K] ↥(modularFunctionFieldFullC K 1) :=
@@ -687,7 +675,7 @@ theorem n1N_isIntegral_adjoin_uInv_jFun_pow_mul (i d : ℕ) (hid : i ≤ d * (q 
       have : ((q - 1 : ℕ) : ℤ) = (q : ℤ) - 1 := by omega
       rw [← this]; exact_mod_cast hid
     push_cast
-    nlinarith
+    linarith
 
 private noncomputable def _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.n1N_constHom : A →+* R.R₁.integers :=
   RingHom.codRestrict ((algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))).comp A.subtype)

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
-import P2M.Sol.S_Deformation_wittHomMap_eq_zero_iff_forall_coeff_mem_hopfKer
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+public import P2M.Sol.S_Deformation_wittHomMap_eq_zero_iff_forall_coeff_mem_hopfKer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 

@@ -1,13 +1,13 @@
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFactorizableTestFn_isBiInvariantUnder_forall_archCasimirAtComplex_convOp_eq_convOp_of_isComplex
 
 set_option autoImplicit false
@@ -258,7 +258,7 @@ theorem solution
       ⟨(continuous_const.mul hc1).add (continuous_const.mul hc21), hs1.mul_left.add hs21.mul_left⟩
     rw [archCasimirAtComplex, hD1, hD11, hD2, hD21]
     funext z
-    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     rw [show convOp K β x z = convOp K (fun y => (-(1 / 4 : ℂ)) * ldel hw .H (ldel hw .H f) y +
         (1 : ℂ) * ((1 / 2 : ℂ) * ldel hw .H f y + (-1 : ℂ) * ldel hw .E (ldel hw .Fm f) y)) x z from rfl,
       convOp_lin_apply x hx _ _ _ _ hc11 hs11 hin.1 hin.2 z,
@@ -278,7 +278,7 @@ theorem solution
       ⟨(continuous_const.mul hc1).add (continuous_const.mul hc21), hs1.mul_left.add hs21.mul_left⟩
     rw [archCasimirBarAtComplex, hD1, hD11, hD2, hD21]
     funext z
-    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     rw [show convOp K βb x z = convOp K (fun y => (-(1 / 4 : ℂ)) * ldelBar hw .H (ldelBar hw .H f) y +
         (1 : ℂ) * ((1 / 2 : ℂ) * ldelBar hw .H f y + (-1 : ℂ) * ldelBar hw .E (ldelBar hw .Fm f) y)) x z from rfl,
       convOp_lin_apply x hx _ _ _ _ hc11 hs11 hin.1 hin.2 z,

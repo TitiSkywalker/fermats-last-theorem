@@ -1,25 +1,30 @@
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.LinearAlgebra.Semisimple
-import Mathlib.FieldTheory.Perfect
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
-import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
-import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.LinearAlgebra.Semisimple
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_IsLocalRing_of_isDomain_of_moduleFinite_of_isAdicComplete
+public import Theorems.Thm_CuspForm_isReduced_heckeAlgebra_of_primeFactors_subset
+public import Theorems.Thm_CuspForm_moduleFinite_heckeAlgebra_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HeckeGaloisRepDatum_exists_points_jointly_injective
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
@@ -180,7 +185,7 @@ theorem eq_zero_or_eq_zero_of_smul_eq_zero_of_free {x : 𝒪} {t : T} (h : x •
       ext i
       have hi := DFunLike.congr_fun hrepr i
       rw [Finsupp.smul_apply, smul_eq_mul] at hi
-      simpa using (mul_eq_zero.mp hi).resolve_left hx
+      exact (mul_eq_zero.mp hi).resolve_left hx
     exact b.repr.map_eq_zero_iff.mp ht
 
 theorem algebraMap_quotient_injective_of_mem_minimalPrimes

@@ -1,15 +1,15 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
-import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
+public import Theorems.Thm_AlgebraicCurve_coeffIn_local_calculus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CellDissection_exists_loop_pathIntegral_eq_sum_cycle_mul_edgeInt
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
@@ -249,7 +249,7 @@ theorem hasDerivAt_γ {a b : ℝ} (hab : a < b) (hC : ContDiffOn ℝ 2 r (Icc a 
     have h : HasDerivAt (fun x : ℝ => (x : ℂ) * I) (1 * I) φ :=
       (hasDerivAt_id φ).ofReal_comp.mul_const I
     have h__af := ((Complex.hasDerivAt_exp ((φ : ℂ) * I)).comp φ h)
-    simp [one_mul] at h__af
+    simp at h__af
     exact h__af
   have := (hr.mul he).const_add c
   refine this.congr_deriv ?_
@@ -528,7 +528,7 @@ theorem isPrimitiveAlong_const_refl {θ : Ω[F⁄ℂ]} {P : Place ℂ F} {g : un
   obtain ⟨Φ, hΦ, -⟩ := hg t₀
   refine ⟨fun z => Φ z - Φ (extChartAt 𝓘(ℂ, ℂ) P P) + c, ?_, ?_⟩
   · filter_upwards [hΦ] with z hz
-    simpa using (hz.sub_const (Φ (extChartAt 𝓘(ℂ, ℂ) P P))).add_const c
+    exact (hz.sub_const (Φ (extChartAt 𝓘(ℂ, ℂ) P P))).add_const c
   · exact Filter.Eventually.of_forall fun t => by simp
 
 theorem pathIntegral_refl {θ : Ω[F⁄ℂ]} {P : Place ℂ F} (h : ∃ g, IsPrimitiveAlong θ (Path.refl P) g) :
@@ -692,13 +692,13 @@ theorem arcParam_mem (R : AlgebraicCurve.RadialRegion) (k : Fin R.N) (t : unitIn
     arcParam R k t ∈ R.arcIcc k := by
   have hab := arc_lt R k
   obtain ⟨ht0, ht1⟩ := t.2
-  simp only [arcParam, AlgebraicCurve.RadialRegion.arcIcc, mem_Icc]
+  simp only [arcParam, mem_Icc]
   constructor <;> nlinarith
 
 theorem arcParam_mem_Ioo (R : AlgebraicCurve.RadialRegion) (k : Fin R.N) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     arcParam R k t ∈ Ioo (R.φs k.castSucc) (R.φs k.succ) := by
   have hab := arc_lt R k
-  simp only [arcParam, mem_Ioo]
+  simp only [arcParam]
   constructor <;> nlinarith [ht.1, ht.2]
 
 theorem hasDerivAt_arcParam (R : AlgebraicCurve.RadialRegion) (k : Fin R.N) (t : ℝ) :
@@ -726,7 +726,7 @@ theorem vert_fst_eq (𝒟 : AlgebraicCurve.CellDissection F) (e : 𝒟.ιE) :
       ((𝒟.cell (arcOf 𝒟 (e, true)).1).R.φs (arcOf 𝒟 (e, true)).2.castSucc) := by
   have h := (𝒟.arc_ends (arcOf 𝒟 (e, true)).1 (arcOf 𝒟 (e, true)).2).1
   rw [side_arcOf] at h
-  simp only [if_true] at h
+  simp only at h
   exact h.symm
 
 theorem vert_snd_eq (𝒟 : AlgebraicCurve.CellDissection F) (e : 𝒟.ιE) :

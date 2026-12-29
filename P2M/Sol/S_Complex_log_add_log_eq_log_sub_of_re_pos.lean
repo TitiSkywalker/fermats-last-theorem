@@ -1,5 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_log_add_log_eq_log_sub_of_re_pos
 
 set_option autoImplicit false

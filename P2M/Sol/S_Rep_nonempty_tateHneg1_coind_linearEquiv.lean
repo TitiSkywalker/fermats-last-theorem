@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tateHneg1_coind_linearEquiv
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ lemma coindV_apply_mul (f : coindV S.subtype ρ) (s : S) (x : G) : (f : G → B)
 lemma apply_eq_apply_one (f : coindV S.subtype ρ) (hf : f ∈ (Representation.coind S.subtype ρ).invariants) (x : G) :
     (f : G → B) x = (f : G → B) 1 := by
   have := congrArg (fun h : coindV S.subtype ρ => (h : G → B) 1) ((mem_invariants _ _).1 hf x)
-  simpa [coind_apply_apply] using this
+  simpa using this
 
 def const (b : ρ.invariants) : coindV S.subtype ρ :=
   ⟨fun _ => (b : B), fun s x => ((mem_invariants _ _).1 b.2 s).symm⟩
@@ -270,7 +276,7 @@ theorem solution {k G : Type*} [CommRing k] [Group G] [Fintype G]
     rw [← P2mS26C4.ev1_normBar, hz, map_zero]
   · intro y hy
     refine ⟨(P2mS26C4.coinvEquiv S B.ρ).symm y, ?_, LinearEquiv.apply_symm_apply _ _⟩
-    simp only [SetLike.mem_coe, LinearMap.mem_ker] at hy ⊢
+    simp only [LinearMap.mem_ker] at hy ⊢
     apply (P2mS26C4.ev1 S B.ρ).injective
     rw [P2mS26C4.ev1_normBar, map_zero]
     show B.ρ.normBar (P2mS26C4.coinvEquiv S B.ρ ((P2mS26C4.coinvEquiv S B.ρ).symm y)) = 0

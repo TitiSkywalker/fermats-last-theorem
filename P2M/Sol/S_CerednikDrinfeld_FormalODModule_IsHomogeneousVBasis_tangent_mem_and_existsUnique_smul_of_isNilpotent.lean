@@ -1,14 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_IsHomogeneousVBasis_tangent_mem_and_existsUnique_smul_of_isNilpotent
 
 set_option autoImplicit false
@@ -159,7 +165,7 @@ theorem solution
 
   have vecMul2 : ∀ b : Fin 2 → B, b ᵥ* T = b 0 • T 0 + b 1 • T 1 := fun b => by
     ext k
-    simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.vecMul, Fin.sum_univ_two]
   have hspan : ∀ v : Fin 2 → B, v = (v ᵥ* T⁻¹) 0 • T 0 + (v ᵥ* T⁻¹) 1 • T 1 := fun v => by
     rw [← vecMul2, Matrix.vecMul_vecMul, Matrix.nonsing_inv_mul T hT, Matrix.vecMul_one]
   have huniq : ∀ x0 x1 y0 y1 : B, x0 • T 0 + x1 • T 1 = y0 • T 0 + y1 • T 1 →
@@ -170,7 +176,7 @@ theorem solution
     have h' : ![x0, x1] ᵥ* T ᵥ* T⁻¹ = ![y0, y1] ᵥ* T ᵥ* T⁻¹ := by rw [e1, e2, h]
     rw [Matrix.vecMul_vecMul, Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv T hT, Matrix.vecMul_one,
       Matrix.vecMul_one] at h'
-    exact ⟨by simpa using congrFun h' 0, by simpa using congrFun h' 1⟩
+    exact ⟨congrFun h' 0, congrFun h' 1⟩
 
   have cl2 : ∀ v ∈ X.lieZero j, ∃! b : B, v = b • T 0 := by
     intro v hv

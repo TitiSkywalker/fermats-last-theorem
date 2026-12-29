@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
 
 set_option autoImplicit false
@@ -702,9 +708,9 @@ theorem kw_hjoint_quatSplit_of_sq {a b : F} (hb : b ≠ 0) {c : F} (hc : c ≠ 0
     intro z hz
     obtain ⟨z0, z1, z2, z3⟩ := z
     rw [kw_hjoint_sqBasis_liftHom_apply] at hz
-    have h00 : z0 + c * z1 = 0 := by simpa using congrFun (congrFun hz 0) 0
-    have h01 : z2 + c * z3 = 0 := by simpa using congrFun (congrFun hz 0) 1
-    have h10 : b * z2 - b * c * z3 = 0 := by simpa using congrFun (congrFun hz 1) 0
+    have h00 : z0 + c * z1 = 0 := congrFun (congrFun hz 0) 0
+    have h01 : z2 + c * z3 = 0 := congrFun (congrFun hz 0) 1
+    have h10 : b * z2 - b * c * z3 = 0 := congrFun (congrFun hz 1) 0
     have h11 : z0 - c * z1 = 0 := by simpa using congrFun (congrFun hz 1) 1
     have h2 : (2 : F) ≠ 0 := two_ne_zero
     have e0 : z0 = 0 := by
@@ -737,11 +743,10 @@ theorem kw_hjoint_quatSplit_of_norm {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     intro z hz
     obtain ⟨z0, z1, z2, z3⟩ := z
     rw [kw_hjoint_normBasis_liftHom_apply] at hz
-    have h00 : z0 + u * z2 + a * v * z3 = 0 := by simpa using congrFun (congrFun hz 0) 0
-    have h01 : a * z1 - a * v * z2 - a * u * z3 = 0 := by
-      simpa using congrFun (congrFun hz 0) 1
-    have h10 : z1 + v * z2 + u * z3 = 0 := by simpa using congrFun (congrFun hz 1) 0
-    have h11 : z0 - u * z2 - a * v * z3 = 0 := by simpa using congrFun (congrFun hz 1) 1
+    have h00 : z0 + u * z2 + a * v * z3 = 0 := congrFun (congrFun hz 0) 0
+    have h01 : a * z1 - a * v * z2 - a * u * z3 = 0 := congrFun (congrFun hz 0) 1
+    have h10 : z1 + v * z2 + u * z3 = 0 := congrFun (congrFun hz 1) 0
+    have h11 : z0 - u * z2 - a * v * z3 = 0 := congrFun (congrFun hz 1) 1
     have h2 : (2 : F) ≠ 0 := two_ne_zero
     have e0 : z0 = 0 := by
       have : (2 : F) * z0 = 0 := by linear_combination h00 + h11
@@ -848,13 +853,13 @@ theorem kw_hjoint_ternaryIsotropic_of_quatSplit {a b : F} (ha : a ≠ 0) (hb : b
 
   have h_a : t * t + s * u = a := by
     have := congrFun (congrFun hI2 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
   have h_b : p * p + q * r = b := by
     have := congrFun (congrFun hJ2 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
   have h_anti : p * t + q * u = -(t * p + s * r) := by
     have := congrFun (congrFun hanti 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
 
   have hu : u ≠ 0 := fun hu0 ↦ hsq ⟨t, by rw [← h_a, hu0, mul_zero, add_zero]⟩
 
@@ -890,7 +895,7 @@ theorem kw_hjoint_padic_norm_ratCast_eq_one {p : ℕ} [Fact p.Prime] {q : ℚ}
       (not_lt.mp (mt (PadicInt.norm_int_lt_one_iff_dvd k).mp hk'))
   rw [show ((q : ℚ) : ℚ_[p]) = ((q.num : ℤ) : ℚ_[p]) / ((q.den : ℤ) : ℚ_[p]) by
       push_cast; exact_mod_cast (Rat.num_div_den q).symm,
-    norm_div, hint q.num hnum, hint (q.den : ℤ) (by simpa using hden), div_one]
+    norm_div, hint q.num hnum, hint (q.den : ℤ) (hden), div_one]
 
 abbrev kw_hjoint_padic_ternaryIsotropic_atom : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 → ∀ (a b : ℚ_[p]), ‖a‖ = 1 → ‖b‖ = 1 →
@@ -1013,7 +1018,7 @@ theorem kw_hjoint_isSplitAtPlace_of_units
   have heq : z * z = ((a : ℚ) : v.adicCompletion ℚ) * (x * x)
       + ((b : ℚ) : v.adicCompletion ℚ) * (y * y) := by
     have h := congrArg φ.symm heq'
-    simp only [map_add, map_mul, map_ratCast, x, y, z] at h
+    simp only [map_add, map_mul, map_ratCast, x, z] at h
     exact h
   have hnt : ¬ (x = 0 ∧ y = 0 ∧ z = 0) := fun ⟨hx, hy, hz⟩ ↦ hnt'
     ⟨φ.symm.injective (hx.trans (_root_.map_zero φ.symm).symm),
@@ -1145,7 +1150,7 @@ theorem gmk6_hil_pair_symm (e : ℤˣ) (x y : gmk6_hil_SquareClass) :
   have _pin := Classical.em True
   unfold gmk6_hil_pair
   rw [mul_comm x.valParity y.valParity]
-  simp [mul_comm, mul_left_comm, mul_assoc]
+  simp [mul_comm, mul_left_comm]
 
 theorem gmk6_hil_pair_one_left (e : ℤˣ) (y : gmk6_hil_SquareClass) :
     gmk6_hil_pair e 1 y = 1 := by
@@ -2534,8 +2539,7 @@ theorem jpd4r15t3_sqrtOfOneModEight (m : ℤ) (hm : (2 : ℤ) ^ 3 ∣ 1 - m) :
     norm_num
   have h8 := (PadicInt.norm_int_le_pow_iff_dvd (p := 2) (k := 1 - m) (n := 3)).mpr
     (by exact_mod_cast hm)
-  have h2norm : ‖(2 : ℤ_[2])‖ = (2 : ℝ)⁻¹ := by
-    simpa using PadicInt.norm_p (p := 2)
+  have h2norm : ‖(2 : ℤ_[2])‖ = (2 : ℝ)⁻¹ := PadicInt.norm_p (p := 2)
   have hlt : ‖(Polynomial.X ^ 2 - Polynomial.C (m : ℤ_[2])).aeval (1 : ℤ_[2])‖
       < ‖(Polynomial.X ^ 2
           - Polynomial.C (m : ℤ_[2])).derivative.aeval (1 : ℤ_[2])‖ ^ 2 := by
@@ -5454,7 +5458,7 @@ theorem kw_hpG_allPlacesProduct_mul_left {a a' b : ℤ} (ha : a ≠ 0)
     haveI : Fact p.Prime := ⟨(hSp p hp).1⟩
     exact kw_hpG_oddLocalFactor_mul_left (hSp p hp).2 ha ha' hb
   rw [Finset.prod_congr rfl hodd, Finset.prod_mul_distrib]
-  simp only [mul_comm, mul_left_comm, mul_assoc]
+  simp only [mul_left_comm, mul_assoc]
 
 theorem kw_hpG_pairTwoZ_symm (α : ZMod 2) (u : ℤ) (β : ZMod 2) (v : ℤ) :
     jpd4r14t3_pairTwoZ α u β v = jpd4r14t3_pairTwoZ β v α u := by
@@ -5919,14 +5923,14 @@ theorem kw_hp_ord2_odd2_decomp {c : ℤ} (hc : c ≠ 0) :
   have hdvd : (2 : ℤ) ^ padicValNat 2 c.natAbs ∣ c := by
     have h := Int.natCast_dvd_natCast.mpr
       (pow_padicValNat_dvd : (2:ℕ) ^ padicValNat 2 c.natAbs ∣ c.natAbs)
-    simpa using h.trans (Int.natAbs_dvd.mpr dvd_rfl)
+    exact h.trans (Int.natAbs_dvd.mpr dvd_rfl)
   refine ⟨(Int.mul_ediv_cancel' hdvd).symm, ?_⟩
   rcases Int.even_or_odd (c / 2 ^ padicValNat 2 c.natAbs) with ⟨k, hk⟩ | ⟨k, hk⟩
   · exfalso
     have hsucc : (2 : ℤ) ^ (padicValNat 2 c.natAbs + 1) ∣ c :=
       ⟨k, by rw [pow_succ, mul_assoc, two_mul, ← hk, Int.mul_ediv_cancel' hdvd]⟩
     have habs : (2 : ℕ) ^ (padicValNat 2 c.natAbs + 1) ∣ c.natAbs :=
-      Int.natCast_dvd_natCast.mp (by simpa using Int.dvd_natAbs.mpr hsucc)
+      Int.natCast_dvd_natCast.mp (Int.dvd_natAbs.mpr hsucc)
     exact absurd ((padicValNat_dvd_iff_le (Int.natAbs_ne_zero.mpr hc)).mp habs)
       (by omega)
   · rw [hk]; omega
@@ -6000,7 +6004,7 @@ theorem kw_hp_F2_decomp_match {c : ℤ} (hc : c ≠ 0)
         show ((2 : ℤ) : ZMod 2) = 0 from by decide, zero_mul, add_zero]
     rw [show ((kw_hpOrd2 c : ℕ) : ZMod 2) = ((kw_hpOrd2 c : ℤ) : ZMod 2) by
         push_cast; ring, h1]
-    simp [ZMod.natCast_val]
+    simp
   ·
     have hunit : (kw_hpOdd2 c : ℚ_[2])
         = (m : ℚ_[2]) * ((t : ℤ_[2]) : ℚ_[2]) ^ 2 := by
@@ -6113,7 +6117,7 @@ noncomputable def kw_hp_vTwo : HeightOneSpectrum (𝓞 ℚ) :=
 theorem kw_hp_vTwo_primesEquiv :
     (Rat.HeightOneSpectrum.primesEquiv kw_hp_vTwo : ℕ) = 2 := by
   have _pin := Classical.em True
-  simp [kw_hp_vTwo, Equiv.apply_symm_apply]
+  simp [kw_hp_vTwo]
 
 theorem kw_hp_pairTwoZ_eq_solvSign
     (hTwo : kw_hpSolvAt_iff_jpd4_two) (hF2 : kw_HSCluster_C_F_two)
@@ -6156,7 +6160,7 @@ theorem kw_hp_W_parityStep_proved : kw_hp_W_parityStep := by
     have h2 : b.num.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr (Rat.num_ne_zero.mpr hb)
     positivity
   have hNeq : 2 * a'.natAbs * b'.natAbs = N := by
-    simp only [ha'd, hb'd, Int.natAbs_mul, Int.natAbs_natCast, hNd]; ring
+    simp only [ha'd, hb'd, Int.natAbs_mul, Int.natAbs_natCast]; ring
   have h2N : 2 ∈ N.primeFactors :=
     Nat.mem_primeFactors.mpr ⟨Nat.prime_two,
       ⟨a.num.natAbs * a.den * (b.num.natAbs * b.den), hNd⟩, hNne⟩
@@ -6192,7 +6196,7 @@ theorem kw_hp_W_parityStep_proved : kw_hp_W_parityStep := by
         = jpd4r14t3_pairTwoZ ((kw_hpOrd2 a' : ℕ) : ZMod 2) (kw_hpOdd2 a')
           ((kw_hpOrd2 b' : ℕ) : ZMod 2) (kw_hpOdd2 b') := by
       rw [ha'd, hb'd, kw_hp_pairTwoZ_eq_solvSign hTwo hF2 a b ha hb]
-      simp only [σ, emb]; rfl
+      simp only [σ]; rfl
 
     have hσodd : ∀ pp ∈ N.primeFactors.attach.erase ⟨2, h2N⟩,
         σ pp = kw_hpFsymbOdd a' b' ha' hb'
@@ -6383,7 +6387,7 @@ theorem kw_hg1fc_legendre_normTransfer {a b b' t : ℤ} (hb : b ≠ 0) (hb' : b'
     ·
 
       subst hy
-      simp only [mul_zero, add_zero] at heq
+      simp only [mul_zero] at heq
       have hx : x ≠ 0 := by
         intro hx0
         refine hnt ⟨hx0, rfl, mul_self_eq_zero.mp ?_⟩
@@ -6532,7 +6536,7 @@ theorem kw_hg1fc_int_sq_mul_squarefree {n : ℤ} (hn : n ≠ 0) :
   have hm0 : m ≠ 0 := fun h ↦ hn (by rw [← hmul, h, zero_mul])
   have habs : m.natAbs * u₀ ^ 2 = n.natAbs := by
     have h := congrArg Int.natAbs hmul
-    simpa [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast] using h
+    simpa [Int.natAbs_mul, Int.natAbs_natCast] using h
   have hu2 : 0 < u₀ ^ 2 := by positivity
   have hmabs : m.natAbs = m₀ :=
     Nat.eq_of_mul_eq_mul_right hu2 (habs.trans (by linarith [heq]))
@@ -6610,7 +6614,7 @@ theorem kw_hg1fc_legendre_descent (hQR : kw_hg1fc_hpSolvAt_implies_sqrtMod) :
       rintro ⟨haneg, hb₂neg⟩
       have hbpos : 0 < b := (lt_or_gt_of_ne hb).resolve_left (fun h ↦ hsgn ⟨haneg, h⟩)
       have hb₁pos : 0 < b₁ := by
-        have hprod : 0 < b * b₁ := by rw [hbb₁]; nlinarith [sq_nonneg t]
+        have hprod : 0 < b * b₁ := by rw [hbb₁]; linarith [sq_nonneg t]
         exact (mul_pos_iff_of_pos_left hbpos).mp hprod
       exact absurd (hb₂pos hb₁pos) (not_lt_of_gt hb₂neg)
 
@@ -7135,7 +7139,7 @@ theorem kw_hg1fc_sqAp_localRep {p : ℕ} [hp : Fact p.Prime] {τ : ℚ_[p]} (hτ
   have hplt : (p : ℝ)⁻¹ ^ 3 < ‖(2 : ℚ_[p])‖ ^ 2 := by
     rcases eq_or_ne p 2 with hp2 | hp2
     · subst hp2
-      have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := by simpa using Padic.norm_p (p := 2)
+      have h2 : ‖(2 : ℚ_[2])‖ = 2⁻¹ := Padic.norm_p (p := 2)
       rw [h2]; norm_num
     · have h2u : ‖(2 : ℚ_[p])‖ = 1 := by
         rw [show ‖(2 : ℚ_[p])‖ = ‖(2 : ℤ_[p])‖ from rfl]
@@ -7244,9 +7248,9 @@ theorem kw_hg1fc_sqClass_weakApprox_proved : kw_hg1fc_sqClass_weakApprox := by
   have hσσ' : 0 < σ * (σ' : ℝ) := by
     rcases lt_or_gt_of_ne hσ with h | h
     · have : σ' = -1 := by rw [hσ'_def]; simp [not_lt.mpr h.le]
-      rw [this]; push_cast; nlinarith
+      rw [this]; push_cast; linarith
     · have : σ' = 1 := by rw [hσ'_def]; simp [h]
-      rw [this]; push_cast; nlinarith
+      rw [this]; push_cast; linarith
   let P : ℕ := ∏ vv : T, pr vv ^ e vv
   have hP0 : 0 < P := Finset.prod_pos fun vv _ ↦ Nat.pow_pos (hpr_pos vv)
   let cN : T → ℕ := fun vv ↦ ∏ w ∈ Finset.univ.erase vv, pr w ^ e w
@@ -7294,7 +7298,7 @@ theorem kw_hg1fc_sqClass_weakApprox_proved : kw_hg1fc_sqClass_weakApprox := by
     absurd (h ▸ hqN) (not_lt.mpr (Finset.le_sup (Finset.mem_univ vv)))
   let qv : HeightOneSpectrum (𝓞 ℚ) := Rat.HeightOneSpectrum.primesEquiv.symm ⟨q, hqp⟩
   have hqv_pr : (Rat.HeightOneSpectrum.primesEquiv qv : ℕ) = q := by
-    simp [qv, Equiv.apply_symm_apply]
+    simp [qv]
   have hqvT : qv ∉ T := fun h ↦ hqT' ⟨qv, h⟩ hqv_pr.symm
 
   set d : ℚ := ((σ' * q * P : ℤ) : ℚ) with hd_def
@@ -7583,8 +7587,7 @@ section IntCastHelpers
 variable {p : ℕ} [Fact p.Prime]
 
 theorem kw_hg1fc_s24c_intCast_padic_ne_zero {a : ℤ} (hpa : ¬ (p : ℤ) ∣ a) :
-    (a : ℚ_[p]) ≠ 0 := by
-  exact Int.cast_ne_zero.mpr fun h ↦ hpa (h ▸ dvd_zero _)
+    (a : ℚ_[p]) ≠ 0 := Int.cast_ne_zero.mpr fun h ↦ hpa (h ▸ dvd_zero _)
 
 theorem kw_hg1fc_s24c_norm_intCast_eq_one {a : ℤ} (hpa : ¬ (p : ℤ) ∣ a) :
     ‖(a : ℤ_[p])‖ = 1 := by

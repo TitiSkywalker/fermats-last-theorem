@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Real_tsum_comp_add_intCast_eq_tsum_integral_mul_cexp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_hasSum_translate_intCast_fst_eq_tsum_integral_fourierIntegral_of_summable
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem iUnion_cube : (⋃ k : d → ℤ, cube k) = Set.univ :=
 
 theorem volume_cube (k : d → ℤ) : volume (cube k) = 1 := by
   rw [cube, volume_pi, Measure.pi_pi]
-  simp [Real.volume_Ico]
+  simp
 
 theorem eqOn_cube (M : (d → ℤ) → ℝ) (k : d → ℤ) :
     Set.EqOn (fun w : d → ℝ => M (fun i => ⌊w i⌋)) (fun _ => M k) (cube k) := by
@@ -157,7 +162,7 @@ lemma hnorm_slice (f : (Fin a → ℝ) × (Fin b → ℝ) → ℂ) (hfc : Contin
   apply (ContinuousMap.norm_le _ (Finset.sum_nonneg fun x _ => hMnn x n)).2
   rintro ⟨x', hx'⟩
   have hx'' := hcover hx'
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop] at hx''
+  simp only [Set.mem_iUnion, exists_prop] at hx''
   obtain ⟨x, hxt, hx'U⟩ := hx''
   have h1 : ‖f ((x', z) + (fun i => (n i : ℝ), 0))‖ ≤ M x n := hM x (x', z) hx'U n
   have h2 : ((slice f hfc z).comp (ContinuousMap.addRight (fun i => (n i : ℝ)))).restrict K ⟨x', hx'⟩ =
@@ -192,11 +197,11 @@ lemma continuous_pF (f : (Fin a → ℝ) × (Fin b → ℝ) → ℂ) (hfc : Cont
   have hdom : ∀ z ∈ ⋂ u ∈ t, B u, ∀ w : Fin a → ℝ, ‖f (w, z)‖ ≤ ∑ u ∈ t, M u (fun i => ⌊w i⌋) := by
     intro z hz w
     have hvC : (fun i => w i - (⌊w i⌋ : ℝ)) ∈ Set.pi Set.univ (fun _ : Fin a => Set.Icc (0 : ℝ) 1) := by
-      simp only [Set.mem_univ_pi, Set.mem_Icc]
+      simp only [Set.mem_univ_pi]
       intro i
       exact ⟨sub_nonneg.2 (Int.floor_le _), by linarith [Int.lt_floor_add_one (w i)]⟩
     have hcov := hcover hvC
-    simp only [Set.mem_iUnion, exists_prop] at hcov
+    simp only [Set.mem_iUnion] at hcov
     obtain ⟨u, hut, hvu⟩ := hcov
     have hzB : z ∈ B u := (Set.mem_iInter₂.1 hz) u hut
     have h1 := hM u _ hvu z hzB (fun i => ⌊w i⌋)
@@ -337,7 +342,7 @@ theorem main (f : (Fin a → ℝ) × (Fin b → ℝ) → ℂ) (hfc : Continuous 
     have : f (y + (fun i => (n i : ℝ), 0)) =
         ((slice f hfc y.2).comp (ContinuousMap.addRight (fun i => (n i : ℝ)))).restrict
           (⟨{y.1}, isCompact_singleton⟩ : Compacts (Fin a → ℝ)) ⟨y.1, Set.mem_singleton _⟩ := by
-      simp [slice, ContinuousMap.restrict_apply, ContinuousMap.comp_apply, ContinuousMap.coe_addRight]
+      simp [slice, ContinuousMap.comp_apply, ContinuousMap.coe_addRight]
       congr 1; ext <;> simp
     rw [this]
     exact ContinuousMap.norm_coe_le_norm _ _

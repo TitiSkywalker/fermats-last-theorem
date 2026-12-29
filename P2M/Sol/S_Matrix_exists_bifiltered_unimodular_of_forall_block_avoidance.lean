@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
-import Theorems.Thm_Matrix_isUnit_and_padicValRat_inv_nonneg_of_not_dvd_det
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
+public import Theorems.Thm_Matrix_isUnit_and_padicValRat_inv_nonneg_of_not_dvd_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_bifiltered_unimodular_of_forall_block_avoidance
 
 set_option autoImplicit false
@@ -55,11 +60,11 @@ def Lz : Matrix (Fin r) (Fin r) ℤ := fun i j => (p : ℤ) ^ (max 0 ((n j : ℤ
 theorem Uz_map_cast : (Uz p n d).map (Int.cast : ℤ → ZMod p) = fun i j => if n i ≤ n j then d i j else 0 := by
   ext i j
   simp only [Uz, Matrix.map_apply, Int.cast_mul, Int.cast_pow, Int.cast_natCast, ZMod.natCast_val,
-    ZMod.cast_id', id_eq]
+    id_eq]
   by_cases h : n i ≤ n j
   · have : (max 0 ((n i : ℤ) - (n j : ℤ))).toNat = 0 := by
       rw [max_eq_left (by omega), Int.toNat_zero]
-    simp [h, this]
+    simp [h]
   · have : 0 < (max 0 ((n i : ℤ) - (n j : ℤ))).toNat := by
       rw [max_eq_right (by omega)]; omega
     rw [if_neg h, ZMod.natCast_self, zero_pow this.ne', zero_mul]
@@ -67,11 +72,11 @@ theorem Uz_map_cast : (Uz p n d).map (Int.cast : ℤ → ZMod p) = fun i j => if
 theorem Lz_map_cast : (Lz p n d).map (Int.cast : ℤ → ZMod p) = fun i j => if n j ≤ n i then d i j else 0 := by
   ext i j
   simp only [Lz, Matrix.map_apply, Int.cast_mul, Int.cast_pow, Int.cast_natCast, ZMod.natCast_val,
-    ZMod.cast_id', id_eq]
+    id_eq]
   by_cases h : n j ≤ n i
   · have : (max 0 ((n j : ℤ) - (n i : ℤ))).toNat = 0 := by
       rw [max_eq_left (by omega), Int.toNat_zero]
-    simp [h, this]
+    simp [h]
   · have : 0 < (max 0 ((n j : ℤ) - (n i : ℤ))).toNat := by
       rw [max_eq_right (by omega)]; omega
     rw [if_neg h, ZMod.natCast_self, zero_pow this.ne', zero_mul]
@@ -166,11 +171,11 @@ theorem N'_mul_N : N' p n * N p n = 1 := by
 
 theorem U_apply (i j : Fin r) :
     U p n d i j = (p : ℚ) ^ (max 0 ((n i : ℤ) - (n j : ℤ))).toNat * ((d i j).val : ℚ) := by
-  simp [Uz, Matrix.map_apply]
+  simp [Uz]
 
 theorem L_apply (i j : Fin r) :
     L p n d i j = (p : ℚ) ^ (max 0 ((n j : ℤ) - (n i : ℤ))).toNat * ((d i j).val : ℚ) := by
-  simp [Lz, Matrix.map_apply]
+  simp [Lz]
 
 theorem zpow_conj (a b : ℕ) :
     ((p : ℚ) ^ a)⁻¹ * (p : ℚ) ^ (max 0 ((a : ℤ) - (b : ℤ))).toNat * (p : ℚ) ^ b
@@ -378,7 +383,7 @@ theorem exists_digits (hn0 : ∀ i : Fin r, (i : ℕ) = 0 → n i = 0)
         exact ⟨y, by simpa [ψ, hi] using hw⟩
   haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   have hm' : ∀ i : Fin r, Fintype.card (ι i ⊕ Unit) < Fintype.card (ZMod p) := fun i => by
-    simpa [ZMod.card] using hm i
+    simpa using hm i
   obtain ⟨x, hx⟩ := FiniteField.exists_forall_affineMap_apply_ne_zero_of_forall_lt (s := r) (n := fun _ => r)
     (V := fun i (_ : ι i ⊕ Unit) => ZMod p) ψ hdep hψ hm'
   refine ⟨fix0 p x, fun i hi => by simp [fix0, hi], fun i hi j => ?_, fun i hi => ?_, fun i => ?_⟩
@@ -391,7 +396,7 @@ theorem exists_digits (hn0 : ∀ i : Fin r, (i : ℕ) = 0 → n i = 0)
     rw [this] at h
     rw [h, map_zero]
   · have := hx i (Sum.inr ())
-    simp only [ψ, hi, ↓reduceIte, Sum.elim_inr, AffineMap.coe_comp, Function.comp_apply,
+    simp only [ψ, hi, ↓reduceIte, AffineMap.coe_comp, Function.comp_apply,
       LinearMap.coe_toAffineMap] at this
     have hxi : fix0 p x i = x i := by simp [fix0, hi]
     rw [fc_fix0, hxi]
@@ -473,7 +478,7 @@ theorem solution
     BIF.U_apply p n dg, fun c => ?_, havoid⟩
   ·
     rw [BIF.U_apply, h0 i hi, hn0 i hi]
-    simp only [BIF.e₀, Nat.cast_zero, zero_sub]
+    simp only [BIF.e₀, zero_sub]
     rw [max_eq_left (by omega), Int.toNat_zero, pow_zero, one_mul]
     split_ifs with hj <;> simp [ZMod.val_one]
   · exact hD c

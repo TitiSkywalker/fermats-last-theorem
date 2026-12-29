@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_UVCrossingModel
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_UVCrossingModel
 
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_chart_baseChange_comp_spec_eq_morphismRestrict_comp_and_etale_of_chart
-import Theorems.Thm_AlgebraicGeometry_stalkMap_germ_app_appIso_inv_appTop_eq_germ_appTop_of_comp_spec_map_eq_isoOfEq_hom_comp_morphismRestrict_comp
-import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_residueFieldMap_of_isIso_residueFieldMap
-import Theorems.Thm_MvPolynomial_CrossingQuotient_surjective_residueFieldMap_specMap_algebraMap_of_U_mem_of_V_mem
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_stalkMap_maximalIdeal_eq_of_etale_restrict
-import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
-import P2M.Util
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_chart_baseChange_comp_spec_eq_morphismRestrict_comp_and_etale_of_chart
+public import Theorems.Thm_AlgebraicGeometry_stalkMap_germ_app_appIso_inv_appTop_eq_germ_appTop_of_comp_spec_map_eq_isoOfEq_hom_comp_morphismRestrict_comp
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_residueFieldMap_of_isIso_residueFieldMap
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_surjective_residueFieldMap_specMap_algebraMap_of_U_mem_of_V_mem
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_map_stalkMap_maximalIdeal_eq_of_etale_restrict
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_chart_baseChange_mem_and_flat_and_map_maximalIdeal_eq_and_isIso_residueFieldMap_and_germ_eq_of_chart
 
 set_option autoImplicit false
@@ -191,7 +194,7 @@ theorem solution
     have hbcprσ : bc' ≫ prσ = bcMap (ΓM M H) hj ρO toκ htoκ := by
       apply pullback.hom_ext
       · simp only [hprσdef, hbc'def, bcMap, pullback.map, Category.assoc, pullback.lift_fst, Category.comp_id]
-      · simp only [hprσdef, hbc'def, bcMap, pullback.map, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc,
+      · simp only [hprσdef, hbc'def, bcMap, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc,
           Category.comp_id]
         rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, htoκeq]
     have hprσ : prσ.base xn' = (pullback.fst (𝔛.comp A hA ρ hρ 0) (𝔛.comp A hA ρ hρ 1) ≫ 𝔛.comp A hA ρ hρ 0 ≫

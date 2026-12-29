@@ -1,11 +1,12 @@
-import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_integralWindowedSiegelSet_of_coversModCentre
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_AutomorphicForm_exists_finset_globalPoints_mul_mul_centralScalar_mem_of_coversModCentre_of_ideleNorm_det_mem_Icc
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_integralWindowedSiegelSet_of_coversModCentre
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_AutomorphicForm_exists_finset_globalPoints_mul_mul_centralScalar_mem_of_coversModCentre_of_ideleNorm_det_mem_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measure_lintegral_translate_eq_mul_and_setLIntegral_le_mul_of_coversModCentre_of_finite
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -516,7 +517,7 @@ theorem exists_bounds_ω {φ₀ : 𝔾 → ℂ} {g₀ : 𝔾} (h : Good ξ φ₀
           rw [mul_one] at this
           have hp := ideleNorm_pos (F := F) 1
           field_simp at this
-          nlinarith [this, hp]
+          linarith [this, hp]
         rw [h2] at h1
         field_simp
         linarith
@@ -850,7 +851,7 @@ theorem card_translates_le (c u d₁ d₂ : ℝ) (T : Finset 𝔾)
       _ = T.card * S.card := smul_eq_mul _ _
   · rw [Finset.mem_biUnion]
     have hγ' : (γ : 𝔾)⁻¹ * y ∈ ⋃ x ∈ T, (· * x) '' 𝔖 := hγ
-    simp only [Set.mem_iUnion, Set.mem_image, exists_prop] at hγ'
+    simp only [Set.mem_iUnion, Set.mem_image] at hγ'
     obtain ⟨x, hxT, s, hs, hsx'⟩ := hγ'
     refine ⟨x, hxT, hmem x γ ?_⟩
     rw [← hsx', mul_inv_cancel_right]
@@ -999,7 +1000,7 @@ theorem main_good (c u d₁ d₂ : ℝ) (T : Finset 𝔾) (hc : 0 < c) (hd₁ : 
   have hDX : D ⊆ X := by
     intro y hy
     rw [hDdef] at hy
-    simp only [Set.mem_iUnion, Set.mem_image, exists_prop] at hy
+    simp only [Set.mem_iUnion, Set.mem_image] at hy
     obtain ⟨x, hxT, s, hs, rfl⟩ := hy
     have hs' := ideleNorm_det_siegel (F := F) hd₁ hs
     have hx1 : m₁ ≤ NT x := Finset.inf'_le NT hxT

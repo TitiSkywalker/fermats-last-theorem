@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_constantCoeff_ne_one_of_weight_two_zmod_eight
 
 noncomputable section
@@ -36,7 +42,7 @@ theorem toFun_map (F : KatzModularForm (ZMod 8) 2) {A B : Type} [CommRing A] [Co
     [Algebra (ZMod 8) A] [Algebra (ZMod 8) B] (f : A →+* B) (W : WeierstrassCurve A)
     (hW : IsUnit W.Δ) (hW' : IsUnit (W.map f).Δ) :
     F.toFun (W.map f) hW' = f (F.toFun W hW) := by
-  have h := F.map_toFun (toAlgHom8 f) W hW (by simpa using hW')
+  have h := F.map_toFun (toAlgHom8 f) W hW (hW')
   simp at h
   exact h
 
@@ -160,7 +166,7 @@ theorem normalForm_eq [Algebra (ZMod 8) A] (W : WeierstrassCurve A) (ι : A) (h�
   ext
   · simp only [variableChange_a₁, CB_u, CA_u, C₁_u_inv, inv_one, Units.val_one, CB_s, CA_s, C₁_s]
     linear_combination hι
-  · simp only [variableChange_a₂, variableChange_a₁, CB_u, CA_u, C₁_u_inv, inv_one, Units.val_one,
+  · simp only [variableChange_a₂, CB_u, CA_u, C₁_u_inv, inv_one, Units.val_one,
       CB_s, CA_s, C₁_s, CB_r, CA_r, C₁_r, α, nfA2]
     ring
   · simp only [variableChange_a₃, variableChange_a₁, CB_u, CA_u, C₁_u_inv, inv_one, Units.val_one,
@@ -168,7 +174,7 @@ theorem normalForm_eq [Algebra (ZMod 8) A] (W : WeierstrassCurve A) (ι : A) (h�
     generalize nfT W ι = T
     generalize W.a₁ = a₁ at *
     generalize W.a₃ = a₃ at *
-    grind
+    aesop
   · simp only [variableChange_a₄, variableChange_a₃, variableChange_a₂, variableChange_a₁, CB_u, CA_u,
       C₁_u_inv, inv_one, Units.val_one, CB_s, CA_s, C₁_s, CB_r, CA_r, C₁_r, CB_t, CA_t, C₁_t]
     simp only [nfT, nfA4, nfA2, nfR]
@@ -180,7 +186,7 @@ theorem normalForm_eq [Algebra (ZMod 8) A] (W : WeierstrassCurve A) (ι : A) (h�
   · simp only [variableChange_a₆, variableChange_a₄, variableChange_a₃, variableChange_a₂,
       variableChange_a₁, CB_u, CA_u, C₁_u_inv, inv_one, Units.val_one, CA_s, C₁_s, CB_r, CA_r,
       C₁_r, CB_t, CA_t, C₁_t]
-    simp only [nfA6', nfA6, nfT, nfA4, nfA2, nfR]
+    simp only [nfA6', nfA6, nfA4, nfA2, nfR]
     generalize W.a₁ = a₁ at *
     generalize W.a₂ = a₂ at *
     generalize W.a₃ = a₃ at *
@@ -225,7 +231,7 @@ theorem rInv_normalForm {A : Type} [CommRing A] [Algebra (ZMod 8) A] (W : Weiers
   set J := Junit W 1 δ hι hδ with hJdef
   set φ : U →+* A := LaurentPolynomial.eval₂ (aeval W.a₂).toRingHom J with hφdef
   have hφC : ∀ p : P1, φ (LaurentPolynomial.C p) = aeval W.a₂ p := fun p => by
-    simp [hφdef, LaurentPolynomial.eval₂_C]
+    simp [hφdef]
   have hφX : φ (LaurentPolynomial.C Polynomial.X) = W.a₂ := by rw [hφC]; simp
   have hφT : φ (LaurentPolynomial.T (-1)) = W.Δ := by
     rw [hφdef, LaurentPolynomial.eval₂_T, zpow_neg_one, hJdef, val_inv_Junit]; ring
@@ -233,10 +239,10 @@ theorem rInv_normalForm {A : Type} [CommRing A] [Algebra (ZMod 8) A] (W : Weiers
     simp only [Δ, b₂, b₄, b₆, b₈, h1, h3, h4]; ring
   have hmap : NU.map φ = W := by
     ext
-    · simp [NU, WeierstrassCurve.map, h1]
-    · simp [NU, WeierstrassCurve.map, hφX]
-    · simp [NU, WeierstrassCurve.map, h3]
-    · simp [NU, WeierstrassCurve.map, h4]
+    · simp [NU, h1]
+    · simp [NU, hφX]
+    · simp [NU, h3]
+    · simp [NU, h4]
     · simp only [NU, WeierstrassCurve.map, map_neg, map_mul, map_add, map_one, map_ofNat, hφX, hφT,
         hΔW]
       generalize W.a₂ = a₂
@@ -314,7 +320,7 @@ def Tunit : (LaurentPolynomial R)ˣ := ⟨LaurentPolynomial.T 1, LaurentPolynomi
 
 theorem Tunit_zpow (b : ℤ) : ((Tunit R ^ b : (LaurentPolynomial R)ˣ) : LaurentPolynomial R) = LaurentPolynomial.T b := by
   rcases b with n | n
-  · simp [Tunit, LaurentPolynomial.T_pow]
+  · simp [Tunit]
   · rw [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val]
     show LaurentPolynomial.T (-1) ^ (n + 1) = _
     rw [LaurentPolynomial.T_pow, Int.negSucc_eq]; congr 1; push_cast; ring
@@ -468,13 +474,13 @@ theorem Cs_WB_a₁ : (Cs • WB).a₁ = 1 := by
   simp only [variableChange_a₁, Cs, WB, us, Units.inv_mk]
   have h8 := eight_eq_zero B
   rw [show (LaurentPolynomial.C (1 - 2 * sv + 4 * sv ^ 2) : B) * (1 + 2 * LaurentPolynomial.C sv) = LaurentPolynomial.C ((1 - 2 * sv + 4 * sv ^ 2) *
-    (1 + 2 * sv)) by simp [map_mul, map_add, map_ofNat]]
+    (1 + 2 * sv)) by simp [map_add, map_ofNat]]
   rw [show (1 - 2 * sv + 4 * sv ^ 2) * (1 + 2 * sv) = 1 + 8 * sv ^ 3 by ring]
   rw [map_add, map_one, map_mul, map_ofNat, h8, zero_mul, add_zero]
 
 theorem Cs_WB_a₂ : (Cs • WB).a₂ = LaurentPolynomial.C Xsub := by
   simp only [variableChange_a₂, Cs, WB, us, Units.inv_mk, Xsub]
-  simp [map_mul, map_sub, map_add, map_pow, map_ofNat]
+  simp [map_mul, map_sub, map_pow, map_ofNat]
 
 theorem Cs_WB_a₃ : (Cs • WB).a₃ = 0 := by
   simp [variableChange_a₃, Cs, WB]
@@ -655,8 +661,7 @@ theorem tate_Δ_eq : ∃ u : PowerSeries ℤ, PowerSeries.constantCoeff u = 1 �
     ring
   have hc0 : PowerSeries.constantCoeff tatePowerSeries.Δ = 0 := by
     rw [hΔeq]
-    simp only [map_add, map_sub, map_neg, map_mul, map_pow, PowerSeries.constantCoeff_C,
-      constantCoeff_tateA4, constantCoeff_tateA6]
+    simp only [map_add, map_sub, map_neg, map_mul, map_pow, constantCoeff_tateA4, constantCoeff_tateA6]
     ring
   have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
       PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +
@@ -710,10 +715,10 @@ theorem support_le_zero_and_cst_zero (g : PowerSeries R8)
     rw [hWdef, tateLaurent, WeierstrassCurve.map_Δ, hXu, map_mul, laurentOfInt_apply, laurentOfInt_apply,
       PowerSeries.map_X, HahnSeries.ofPowerSeries_X, hωD, IsUnit.unit_spec]
 
-  have ha1 : W.a₁ = 1 := by simp [hWdef, tateLaurent, tatePowerSeries, WeierstrassCurve.map]
-  have ha3 : W.a₃ = 0 := by simp [hWdef, tateLaurent, tatePowerSeries, WeierstrassCurve.map]
+  have ha1 : W.a₁ = 1 := by simp [hWdef, tateLaurent, WeierstrassCurve.map]
+  have ha3 : W.a₃ = 0 := by simp [hWdef, tateLaurent, tatePowerSeries]
   have hb2 : W.b₂ = 1 := by
-    simp [hWdef, tateLaurent, tatePowerSeries, WeierstrassCurve.map, WeierstrassCurve.b₂]
+    simp [hWdef, tateLaurent, tatePowerSeries, WeierstrassCurve.b₂]
   have hι : (1 : L8) * W.a₁ = 1 := by rw [ha1, one_mul]
   have hβ : (1 : L8) * W.b₂ = 1 := by rw [hb2, one_mul]
   set δ : L8 := HahnSeries.single (-1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ R8 ↑ωD⁻¹ with hδdef
@@ -814,10 +819,10 @@ def EL : WeierstrassCurve L8 := EP.map (HahnSeries.ofPowerSeries ℤ R8)
 theorem isUnit_EL_Δ : IsUnit EL.Δ := KatzModularForm.isUnit_Δ_map _ isUnit_EP_Δ
 
 theorem EL_a₁ : EL.a₁ = HahnSeries.single (1 : ℤ) 1 := by
-  simp [EL, EP, WeierstrassCurve.map]
-theorem EL_a₂ : EL.a₂ = 0 := by simp [EL, EP, WeierstrassCurve.map]
-theorem EL_a₃ : EL.a₃ = 1 := by simp [EL, EP, WeierstrassCurve.map]
-theorem EL_a₄ : EL.a₄ = 0 := by simp [EL, EP, WeierstrassCurve.map]
+  simp [EL, EP]
+theorem EL_a₂ : EL.a₂ = 0 := by simp [EL, EP]
+theorem EL_a₃ : EL.a₃ = 1 := by simp [EL, EP]
+theorem EL_a₄ : EL.a₄ = 0 := by simp [EL, EP]
 
 theorem twelve_ne_zero_zmod8 : (12 : R8) ≠ 0 := by decide
 

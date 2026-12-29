@@ -1,12 +1,17 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic
 
 open UpperHalfPlane
@@ -28,7 +33,7 @@ lemma natDegree_prod_linear_le (s : Finset ι) (a b : ι → ℂ) :
     refine le_trans (Polynomial.natDegree_mul_le) ?_
     have hfac : (C (a j) - C (b j) * X).natDegree ≤ 1 := by
       refine le_trans (Polynomial.natDegree_sub_le _ _) (max_le ?_ ?_)
-      · simp [Polynomial.natDegree_C]
+      · simp
       · exact le_trans (Polynomial.natDegree_C_mul_le _ _) Polynomial.natDegree_X_le
     omega
 
@@ -104,7 +109,7 @@ lemma quotientFunc_sub_smul [𝒢.HasDetOne] (c : ℂ) {w : ℤ} (g₁ h₁ : Mo
     rw [quotientFunc_mk, quotientFunc_mk, quotientFunc_mk, ModularForm.coe_sub,
       ModularForm.IsGLPos.coe_smul, sub_eq_add_neg, SlashAction.add_slash,
       SlashAction.neg_slash, ModularForm.smul_slash, sigma_eq_id hA]
-    simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply]
     ring
 
 lemma norm_apply_eq {w : ℤ} [𝒢.IsArithmetic] (f : ModularForm 𝒢 w) (τ : ℍ)

@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularForm_HeckeOperator
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularForm_HeckeOperator
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -45,7 +51,7 @@ def unitOfPrimeNotDvd {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) : (Z
 theorem gammaLift_apply_11 {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
     ((((gammaLift M (unitOfPrimeNotDvd hℓ hℓM) : Gamma0 M) : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) = ℓ := by
   have := congrArg (fun u : (ZMod M)ˣ => (u : ZMod M)) (gamma0Units_gammaLift (unitOfPrimeNotDvd hℓ hℓM))
-  simp [unitOfPrimeNotDvd, CohCarrier.val_gamma0Units] at this
+  simp [CohCarrier.val_gamma0Units] at this
   exact this
 
 theorem mul_inv_mem_GammaH_of_gamma0Units_eq (ρ σ : Gamma0 M)

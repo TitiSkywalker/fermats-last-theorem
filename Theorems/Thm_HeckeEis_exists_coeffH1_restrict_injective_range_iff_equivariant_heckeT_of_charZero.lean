@@ -1,8 +1,14 @@
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
-import P2M.Sol.S_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
+module
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

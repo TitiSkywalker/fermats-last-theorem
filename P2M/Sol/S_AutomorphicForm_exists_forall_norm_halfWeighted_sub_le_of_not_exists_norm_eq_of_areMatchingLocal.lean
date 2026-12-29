@@ -1,27 +1,22 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_locallyIntegrable_log_modulus
-import Theorems.Thm_AutomorphicForm_LocalWeightedOrbital_splitOrbital_eq_zero_of_not_exists_norm_eq_of_areMatchingLocal
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_IsLocallyConstant_exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_locallyIntegrable_log_modulus
+public import Theorems.Thm_AutomorphicForm_LocalWeightedOrbital_splitOrbital_eq_zero_of_not_exists_norm_eq_of_areMatchingLocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_halfWeighted_sub_le_of_not_exists_norm_eq_of_areMatchingLocal
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -41,7 +36,7 @@ variable (K : Type) [Field K] [NumberField K] (v : IsDedekindDomain.HeightOneSpe
 theorem scalar_mul_comm (u : (v.adicCompletion K)ˣ) (g : GL (Fin 2) (v.adicCompletion K)) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) u * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
   refine Units.ext ?_
-  simp only [Matrix.GeneralLinearGroup.scalar, Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [Matrix.GeneralLinearGroup.scalar, Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, Matrix.scalar_apply]
   exact (Matrix.scalar_commute (u : (v.adicCompletion K)) (fun _ => Commute.all _ _) _).eq
 
@@ -56,7 +51,7 @@ theorem diag_mul_unipotent (a t a' t' : (v.adicCompletion K)ˣ) (x : (v.adicComp
   have ht' : (t' : (v.adicCompletion K)) ≠ 0 := t'.ne_zero
   simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe,
     Matrix.GeneralLinearGroup.scalar, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe,
-    Units.val_inv_eq_inv_val, mul_inv, inv_inv, Units.val_one]
+    Units.val_inv_eq_inv_val, inv_inv, Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.one_apply] <;> field_simp <;> ring
@@ -168,7 +163,7 @@ theorem solution
     intro φ ψ hφ hψ
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, Matrix.head_fin_const] <;>
       first | exact continuous_const | exact Units.continuous_val.comp hφ | exact Units.continuous_val.comp hψ
   have hinvd : ∀ x y : (v.adicCompletion K)ˣ, (diagUnits2 x y)⁻¹ = diagUnits2 x⁻¹ y⁻¹ := fun x y => Units.ext rfl
@@ -274,7 +269,7 @@ theorem solution
             rw [← mul_eq_one_iff_inv_eq, ← AutomorphicForm.unipotentGL2_add, add_neg_cancel, AutomorphicForm.unipotentGL2_zero]
           simp only [this]
           refine continuous_matrix fun i j => ?_
-          fin_cases i <;> fin_cases j <;> simp [AutomorphicForm.unipotentGL2_coe] <;> first | exact continuous_const | exact continuous_neg
+          fin_cases i <;> fin_cases j <;> simp <;> first | exact continuous_const | exact continuous_neg
       exact hu.comp continuous_fst
     exact (hF.stronglyMeasurable).integral_prod_right'
 
@@ -294,7 +289,7 @@ theorem solution
       show k * (k⁻¹ * (diagUnits2 a a * AutomorphicForm.unipotentGL2 y) * k) * k⁻¹ = _
       group
     have h01 : ((diagUnits2 a a * AutomorphicForm.unipotentGL2 y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1 = (a : (v.adicCompletion K)) * y := by
-      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply]
     have hb : ‖((diagUnits2 a a * AutomorphicForm.unipotentGL2 y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1‖ ≤ B := hB ⟨_, hMx, rfl⟩
     rw [h01, norm_mul] at hb
     rw [le_div_iff₀ (norm_pos_iff.mpr a.ne_zero), mul_comm]; exact hb
@@ -303,8 +298,8 @@ theorem solution
     refine Metric.isCompact_of_isClosed_isBounded (isClosed_le continuous_norm continuous_const) ?_
     exact (Metric.isBounded_closedBall (x := (0 : (v.adicCompletion K))) (r := Ba)).subset fun y hy => by
       first
-        | simpa [Metric.mem_closedBall, dist_zero_right] using hy
-        | (have h' := hy; simp [Metric.mem_closedBall, dist_zero_right] at h' ⊢; exact h')
+        | simpa [Metric.mem_closedBall] using hy
+        | (have h' := hy; simp [Metric.mem_closedBall] at h' ⊢; exact h')
         | (have h' := hy; simp [Metric.mem_closedBall, dist_zero_right] at h'; exact h')
         | exact hy
         | (simpa [Metric.mem_closedBall, dist_zero_right, Function.comp_def] using hy)
@@ -357,7 +352,7 @@ theorem solution
   set A : Set (v.adicCompletion K) := {y | R < ‖y‖} with hA
   set Bs : Set (v.adicCompletion K) := {y | ‖y‖ ≤ R} with hBs
   have hBm : MeasurableSet Bs := (isClosed_le continuous_norm continuous_const).measurableSet
-  have hAc : Aᶜ = Bs := by ext y; simp [hA, hBs, not_lt]
+  have hAc : Aᶜ = Bs := by ext y; simp [hA, hBs]
   let G : (v.adicCompletion K) → ℂ := fun y => S a y * ((Real.log ‖y‖ - Real.log R : ℝ) : ℂ)
   have hGeq : ∀ y, G y = S a y * (Real.log ‖y‖ : ℂ) - (Real.log R : ℂ) * S a y := by
     intro y; simp only [G]; push_cast; ring
@@ -417,7 +412,7 @@ theorem solution
     have hecoe : (⇑e : (v.adicCompletion K) → (v.adicCompletion K)) = fun z => z * r := rfl
     have step : ∫ y in Bs, |Real.log ‖y‖| ∂μ = R * ∫ z in {z : (v.adicCompletion K) | ‖z‖ ≤ 1}, |Real.log ‖z * r‖| ∂μ := by
       conv_lhs => rw [hμeq, Measure.restrict_smul, integral_smul_nnreal_measure, ← hecoe, setIntegral_map_equiv]
-      simp only [hecoe, hpreB, norm_mul, hrn, NNReal.smul_def, coe_nnnorm, smul_eq_mul]
+      simp only [hecoe, hpreB, hrn, NNReal.smul_def, coe_nnnorm, smul_eq_mul]
     rw [step]
     refine mul_le_mul_of_nonneg_left ?_ hR0.le
     have hbound : ∀ z : (v.adicCompletion K), |Real.log ‖z * r‖| ≤ |Real.log ‖z‖| + |Real.log R| := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_finiteDimensional_le_forall_mem_of_algEquiv
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ theorem solution
     let K'' : IntermediateField (↥k₀) E :=
       (K'.toSubfield.comap τ.toRingEquiv.toRingHom).toIntermediateField (fun c => by
         show τ (algebraMap (↥k₀) E c) ∈ K'
-        exact K'.toSubalgebra.algebraMap_mem' ⟨τ (c : E), hk₀ _ c.2⟩ |> fun h => by simpa using h)
+        exact K'.toSubalgebra.algebraMap_mem' ⟨τ (c : E), hk₀ _ c.2⟩ |> fun h => h)
     have hle : K' ≤ K'' := by
       change IntermediateField.adjoin (↥k₀) T ≤ K''
       rw [IntermediateField.adjoin_le_iff]

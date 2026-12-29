@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

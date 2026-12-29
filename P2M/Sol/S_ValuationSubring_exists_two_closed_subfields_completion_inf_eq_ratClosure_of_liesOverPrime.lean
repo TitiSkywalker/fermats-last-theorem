@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import Theorems.Thm_Valued_isClosed_submodule_of_finiteDimensional_of_isClosed_subfield
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
+public import Theorems.Thm_Valued_isClosed_submodule_of_finiteDimensional_of_isClosed_subfield
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_two_closed_subfields_completion_inf_eq_ratClosure_of_liesOverPrime
 
 set_option autoImplicit false
@@ -185,7 +190,7 @@ theorem pk_irreducible (hr : r.Prime) (hA : A.LiesOverPrime r) {k : ℕ} (hk2 : 
     Polynomial.eval_X, Polynomial.eval_C, sub_eq_zero] at hy
   have : (y : A.valuation.Completion) ^ k = (r : A.valuation.Completion) := by
     have := congrArg (Subtype.val : ↥(ratClosure A) → A.valuation.Completion) hy
-    simpa using this
+    exact this
   exact pow_ne_natCast_of_mem_ratClosure A hr hA hk2 y.2 this
 
 set_option synthInstance.maxHeartbeats 1600000 in

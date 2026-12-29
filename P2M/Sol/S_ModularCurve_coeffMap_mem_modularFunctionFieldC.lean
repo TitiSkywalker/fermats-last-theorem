@@ -1,18 +1,21 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_le
-import Theorems.Thm_ModularCurve_exists_phiIrreducible
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
-import Theorems.Thm_ModularCurve_order_jqModC
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.FieldTheory.Extension
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeffMap_injective
+public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_le
+public import Theorems.Thm_ModularCurve_exists_phiIrreducible
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
+public import Theorems.Thm_ModularCurve_order_jqModC
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Mathlib.RingTheory.Valuation.ValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeffMap_mem_modularFunctionFieldC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -590,7 +593,7 @@ private theorem swap_identity {F : Type*} [Field F] (N : ℕ) [NeZero N]
             * (⟨jqNModC F N, jqNModC_mem F N⟩ : modularFunctionFieldC F N) ^ (i : ℕ) := by
     refine Subtype.ext ?_
     simp only [MulMemClass.coe_mul, AddSubmonoidClass.coe_finsetSum,
-      SubmonoidClass.coe_pow, hval]
+      hval]
     exact hid
   have haev : ∀ P : Polynomial F,
       φ (Polynomial.aeval (⟨jqModC F, jqModC_mem F N⟩ : modularFunctionFieldC F N) P)
@@ -607,7 +610,7 @@ private theorem swap_identity {F : Type*} [Field F] (N : ℕ) [NeZero N]
     Finset.sum_congr rfl fun i _ => by rw [map_mul, map_pow, haev (AL i), hφ2]] at h2
   have h4 := congrArg Subtype.val h2
   simp only [MulMemClass.coe_mul, AddSubmonoidClass.coe_finsetSum,
-    SubmonoidClass.coe_pow, hval] at h4
+    hval] at h4
   exact h4
 
 private theorem jqNModC_congr' {K : Type*} [Field K] {n m : ℕ} [NeZero n] [NeZero m]

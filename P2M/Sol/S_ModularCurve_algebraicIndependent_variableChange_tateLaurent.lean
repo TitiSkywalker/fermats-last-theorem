@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_WeierstrassCurve_Generic
-import Theorems.Thm_ModularCurve_j_tateLaurent
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_WeierstrassCurve_Generic
+public import Theorems.Thm_ModularCurve_j_tateLaurent
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_algebraicIndependent_variableChange_tateLaurent
 
 set_option autoImplicit false
@@ -154,8 +158,7 @@ variable {B : Type*} [CommRing B] (i : κ →+* B) (j v r s t : B) (hj : IsUnit 
 include hj hj' hv in
 theorem isUnit_eval_D5 : IsUnit (eval₂ i ![j, v, r, s, t] (D5 κ)) := by
   change IsUnit (eval₂Hom i ![j, v, r, s, t] (D5 κ))
-  simp only [D5, map_mul, map_sub, map_ofNat, coe_eval₂Hom, eval₂_X, Matrix.cons_val_zero,
-    Matrix.cons_val_one]
+  simp only [D5, map_mul, map_sub, map_ofNat, coe_eval₂Hom, eval₂_X, Matrix.cons_val_zero]
   exact (hj.mul hj').mul hv
 
 def spec5 : Λ₅ κ →+* B := specAway (D5 κ) i ![j, v, r, s, t] (isUnit_eval_D5 i j v r s t hj hj' hv)
@@ -198,7 +201,7 @@ theorem D5_ne_zero : D5 κ ≠ 0 := by
   have h2 : (X 0 : P5 κ) - 1728 ≠ 0 := by
     intro h
     have e := congrArg (MvPolynomial.eval (fun _ => (1729 : κ))) h
-    simp only [map_sub, map_ofNat, eval_X, map_zero] at e
+    simp only [map_sub, eval_X, map_zero] at e
     norm_num at e
   exact mul_ne_zero (mul_ne_zero (X_ne_zero 0) h2) (X_ne_zero 1)
 

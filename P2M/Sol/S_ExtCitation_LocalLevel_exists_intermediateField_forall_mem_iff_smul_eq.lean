@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_exists_intermediateField_forall_mem_iff_smul_eq
 
 set_option autoImplicit false

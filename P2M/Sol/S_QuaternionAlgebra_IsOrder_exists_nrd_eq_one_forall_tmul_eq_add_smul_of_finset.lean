@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_tensorProduct_forall_one_tmul_of_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_nrd_eq_one_forall_tmul_eq_add_smul_of_finset
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -46,28 +51,26 @@ theorem nrd_add (x y : ℍ[K, a', b']) :
 theorem polar_smul_right (x y : ℍ[K, a', b']) (s : K) : polar x (s • y) = s * polar x y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [polar, QuaternionAlgebra.smul_mk, QuaternionAlgebra.mk_add_mk, QuaternionAlgebra.nrd_mk,
-    smul_eq_mul]
+  simp only [polar, QuaternionAlgebra.smul_mk, QuaternionAlgebra.mk_add_mk, QuaternionAlgebra.nrd_mk]
   ring
 
 theorem polar_smul_left (x y : ℍ[K, a', b']) (s : K) : polar (s • x) y = s * polar x y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [polar, QuaternionAlgebra.smul_mk, QuaternionAlgebra.mk_add_mk, QuaternionAlgebra.nrd_mk,
-    smul_eq_mul]
+  simp only [polar, QuaternionAlgebra.smul_mk, QuaternionAlgebra.mk_add_mk, QuaternionAlgebra.nrd_mk]
   ring
 
 theorem sq_eq_trd_smul_sub (y : ℍ[K, a', b']) :
     y * y = QuaternionAlgebra.trd y • y - QuaternionAlgebra.nrd y • (1 : ℍ[K, a', b']) := by
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  ext <;> simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
+  ext <;> simp [QuaternionAlgebra.nrd] <;> ring
 
 theorem trd_eq (y : ℍ[K, a', b']) : QuaternionAlgebra.trd y = 2 * y.re := rfl
 
 theorem nrd_one_add (y : ℍ[K, a', b']) :
     QuaternionAlgebra.nrd (1 + y) = 1 + QuaternionAlgebra.trd y + QuaternionAlgebra.nrd y := by
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd]
+  simp [QuaternionAlgebra.nrd]
   ring
 
 theorem nrd_one_sub (y : ℍ[K, a', b']) :
@@ -107,7 +110,7 @@ theorem cay_one_sub {y : ℍ[K, a', b']} (hy : QuaternionAlgebra.nrd y = 1)
 theorem cay_i (ha : a' ≠ 0) : cay (⟨0, 1, 0, 0⟩ : ℍ[K, a', b']) = -1 := by
   rw [cay]
   have hn : QuaternionAlgebra.nrd (⟨0, 1, 0, 0⟩ : ℍ[K, a', b']) = -a' := by
-    simp [QuaternionAlgebra.nrd]
+    simp
   rw [hn]
   ext <;> simp <;> field_simp
 
@@ -145,7 +148,7 @@ theorem IsInt.mul {A : ℕ} (hA : (A : K) * a' ∈ 𝒪) (hB : (A : K) * b' ∈ 
   have hAA : (A : K) ∈ 𝒪 := natCast_mem' A
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
     simp only [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.smul_mk, smul_eq_mul, zero_mul,
-      mul_zero, add_zero, sub_zero]
+      add_zero, sub_zero]
   · have e : (A : K) ^ 2 * (q₀ * r₀ + a' * q₁ * r₁ + b' * q₂ * r₂ - a' * b' * q₃ * r₃)
         = (A : K) * (A : K) * (q₀ * r₀) + (A : K) * ((A : K) * a') * (q₁ * r₁)
           + (A : K) * ((A : K) * b') * (q₂ * r₂) - ((A : K) * a') * ((A : K) * b') * (q₃ * r₃) := by ring
@@ -256,13 +259,13 @@ theorem cay_estimate {A : ℕ} (hA : (A : K) * a' ∈ 𝒪) (hB : (A : K) * b' �
         + (n₀⁻¹ * c' * (d : K)⁻¹ * L) • (X₀ * r) + (n₀⁻¹ * c' * L * (d : K)⁻¹) • (r * X₀)
         + (n₀⁻¹ * c' * L * L) • (r * r) := by
     rw [cay, cay, hninv, ← hn₀def, hx₀X]
-    simp only [mul_add, add_mul, smul_mul_smul_comm, smul_add, smul_smul]
+    simp only [mul_add, add_mul, smul_mul_smul_comm, smul_add]
     module
   have rhs : M' • (α • (((A : K) ^ 2) • (X₀ * X₀)) + β • D')
       = (M' * α * (A : K) ^ 2) • (X₀ * X₀) + (M' * β * (A : K) ^ 2) • (X₀ * r)
         + (M' * β * (A : K) ^ 2) • (r * X₀) + (M' * β * ((d : K) * L) * (A : K) ^ 2) • (r * r) := by
     rw [hD']
-    simp only [smul_add, smul_smul]
+    simp only [smul_smul]
     module
   rw [lhs, rhs]
   apply lin4
@@ -295,7 +298,7 @@ theorem asIdeal_eq_span_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
   have h1 : w.asIdeal = (w.asIdeal.map e).comap e := (Ideal.comap_map_of_bijective e e.bijective).symm
   rw [h1, ← h, ← Ideal.map_symm, Ideal.map_span, Set.image_singleton]
   congr 2
-  simp [e]
+  simp
 
 theorem valuation_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.valuation ℚ ((pgen w : ℕ) : ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -428,19 +431,19 @@ theorem hatQ_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℍ[ℚ, a, b]) :
     hatQ w (x * y) = hatQ w x * hatQ w y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  ext <;> simp [hatQ, map_add, map_sub, map_mul]
+  ext <;> simp [map_add, map_sub, map_mul]
 
 theorem hatQ_neg (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (-x) = -hatQ w x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [hatQ, map_neg]
+  ext <;> simp [hatQ]
 
 theorem hatQ_smul (w : HeightOneSpectrum (𝓞 ℚ)) (q : ℚ) (x : ℍ[ℚ, a, b]) :
     hatQ w (q • x) = cst w q • hatQ w x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [hatQ, map_mul]
+  ext <;> simp [map_mul]
 
 theorem hatQ_one (w : HeightOneSpectrum (𝓞 ℚ)) : hatQ w (1 : ℍ[ℚ, a, b]) = 1 := by
-  ext <;> simp [hatQ]
+  ext <;> simp
 
 theorem hatQ_mk (w : HeightOneSpectrum (𝓞 ℚ)) (x₀ x₁ x₂ x₃ : ℚ) :
     hatQ w (⟨x₀, x₁, x₂, x₃⟩ : ℍ[ℚ, a, b]) = ⟨cst w x₀, cst w x₁, cst w x₂, cst w x₃⟩ := rfl
@@ -448,7 +451,7 @@ theorem hatQ_mk (w : HeightOneSpectrum (𝓞 ℚ)) (x₀ x₁ x₂ x₃ : ℚ) :
 theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul, map_pow]
+  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul]
 
 noncomputable def cayQ (x : ℍ[ℚ, a, b]) : ℍ[ℚ, a, b] := (QuaternionAlgebra.nrd x)⁻¹ • (x * x)
 
@@ -719,9 +722,9 @@ theorem exists_mem_localBox_map_eq (hφ : IsCoord a b w φ) {O : Submodule ℤ �
       AddSubgroup.subset_closure ⟨y, hy, c, hc, rfl⟩
     exact AddSubgroup.add_mem _ (AddSubgroup.add_mem _ (AddSubgroup.add_mem _ (gen h1 hQ.1) (gen hi hQ.2.1))
       (gen hj hQ.2.2.1)) (gen hk hQ.2.2.2)
-  · simp only [RingEquiv.map_add, hφ.tmul, hatQ_smul, hatQ_mk]
+  · simp only [RingEquiv.map_add, hφ.tmul, hatQ_mk]
     obtain ⟨Q₀, Q₁, Q₂, Q₃⟩ := Q
-    ext <;> simp [cst] <;> ring
+    ext <;> simp <;> ring
 
 theorem prod_pos {K : Type*} [Field K] {𝒪 : Subring K} {c₁ c₃ : K} {A : ℕ}
     (hA : (A : K) * c₁ ∈ 𝒪) (hB : (A : K) * c₃ ∈ 𝒪) (M N N₁ : ℕ)
@@ -734,7 +737,7 @@ theorem prod_pos {K : Type*} [Field K] {𝒪 : Subring K} {c₁ c₃ : K} {A : �
   · exact ((hq.natCast_smul _).sub (hσ.mul hA hB hq')).sub ((hq.mul hA hB hq').natCast_smul _)
   · push_cast
     simp only [mul_add, add_mul, mul_neg, neg_mul, mul_one, one_mul, neg_neg, smul_mul_assoc, mul_smul_comm,
-      smul_sub, smul_add, smul_neg, smul_smul, neg_add_rev]
+      smul_sub, smul_add, smul_neg, smul_smul]
     module
 
 theorem prod_neg {K : Type*} [Field K] {𝒪 : Subring K} {c₁ c₃ : K} {A : ℕ}
@@ -748,7 +751,7 @@ theorem prod_neg {K : Type*} [Field K] {𝒪 : Subring K} {c₁ c₃ : K} {A : �
   · exact (((hq'.natCast_smul _).neg).add (hq.mul hA hB hσ)).sub ((hq.mul hA hB hq').natCast_smul _)
   · push_cast
     simp only [mul_add, add_mul, mul_neg, neg_mul, mul_one, one_mul, neg_neg, smul_mul_assoc, mul_smul_comm,
-      smul_sub, smul_add, smul_neg, smul_smul, neg_add_rev]
+      smul_sub, smul_add, smul_neg, smul_smul]
     module
 
 theorem four_ne_zero' (w : HeightOneSpectrum (𝓞 ℚ)) : (4 : w.adicCompletion ℚ) ≠ 0 := by

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_isUnit_and_padicValRat_inv_nonneg_of_not_dvd_det
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ theorem solution {m : Type*} [Fintype m] [DecidableEq m]
   have hdet : (M.map (Int.cast : ℤ → ℚ)).det = (M.det : ℚ) := by
     have h := RingHom.map_det (Int.castRingHom ℚ) M
     rw [RingHom.mapMatrix_apply] at h
-    simpa using h.symm
+    exact h.symm
   have hdet0 : M.det ≠ 0 := fun h => hM (h ▸ dvd_zero _)
   have hQdet0 : (M.map (Int.cast : ℤ → ℚ)).det ≠ 0 := by
     rw [hdet]; exact_mod_cast hdet0
@@ -22,7 +28,7 @@ theorem solution {m : Type*} [Fintype m] [DecidableEq m]
   have hadj : (M.map (Int.cast : ℤ → ℚ)).adjugate = M.adjugate.map (Int.cast : ℤ → ℚ) := by
     have h := (Int.castRingHom ℚ).map_adjugate M
     rw [RingHom.mapMatrix_apply, RingHom.mapMatrix_apply] at h
-    simpa using h.symm
+    exact h.symm
   rw [Matrix.inv_def, Matrix.smul_apply, smul_eq_mul, Ring.inverse_eq_inv', hadj, Matrix.map_apply,
     hdet]
   by_cases hz : M.adjugate i j = 0

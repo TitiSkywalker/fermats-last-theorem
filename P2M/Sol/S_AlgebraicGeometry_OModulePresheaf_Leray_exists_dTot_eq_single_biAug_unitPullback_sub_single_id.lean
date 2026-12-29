@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_oext
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_od_oext
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_oext
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_ores_ounitPullback_oext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
 
 set_option autoImplicit false
@@ -54,12 +59,12 @@ theorem oface_cat_left {a b n : ℕ} (σ : 𝔓.Idx (a + 1)) (τ : 𝒲.Idx b) (
     rw [cat_apply_lt _ _ _ _ _ _ _ _ h1]
     refine congrArg σ.1 (Fin.ext ?_)
     have hv2 := val_succAbove j ⟨(k : ℕ), hk⟩
-    simp only [Fin.val_mk] at hv2 ⊢
+    simp only at hv2 ⊢
     split_ifs at hv hv2 <;> omega
   · have h1 : ¬ ((⟨j, hj⟩ : Fin (n + 3)).succAbove k : ℕ) < a + 1 + 1 := by rw [hv]; split_ifs <;> omega
     rw [cat_apply_ge _ _ _ _ _ _ _ _ hk, cat_apply_ge _ _ _ _ _ _ _ _ h1]
     refine congrArg lam (congrArg τ.1 (Fin.ext ?_))
-    simp only [Fin.val_mk]
+    simp only
     split_ifs at hv <;> omega
 
 theorem oface_cat_right {a b n : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx (b + 1)) (hm : a + (b + 1) + 2 = n + 3)
@@ -206,7 +211,7 @@ theorem solution
       rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
     funext i
     obtain ⟨⟨p, q⟩, hpq⟩ := i
-    have hpq' : p + q = n + 1 := by simpa using hpq
+    have hpq' : p + q = n + 1 := hpq
     funext στ
     change BiIdx 𝔓 𝒲 p q at στ
     obtain ⟨σ', τ'⟩ := στ

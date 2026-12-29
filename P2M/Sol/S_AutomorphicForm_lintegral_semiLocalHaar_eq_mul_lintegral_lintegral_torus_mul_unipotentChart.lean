@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdicCompletion_lintegral_tensor_comp_splitTorusProductChart_mul_norm_algebraNorm_eq_lintegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_NumberField_AdicCompletion_lintegral_tensor_comp_splitTorusProductChart_mul_norm_algebraNorm_eq_lintegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_semiLocalHaar_eq_mul_lintegral_lintegral_torus_mul_unipotentChart
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -268,7 +272,7 @@ theorem measurable_chart : Measurable (chart : P → G) := by
   · have : (goodᶜ : Set P).domRestrict (chart : P → G) = fun _ => 1 := by
       funext x
       have hx : ¬ IsUnit (mat (x : P)).det := x.2
-      simp [Set.domRestrict_apply, chart, hx]
+      simp [chart, hx]
     rw [this]; exact measurable_const
 
 end Meas
@@ -276,7 +280,7 @@ end Meas
 def tm (p : Q) : Matrix (Fin 2) (Fin 2) E := !![p.1, 0; 0, p.2]
 
 theorem det_tm (p : Q) : (tm p).det = p.1 * p.2 := by
-  simp [tm, Matrix.det_fin_two_of]
+  simp [tm]
 
 def ι4 (p : Q) : P := ![p.1, 0, 0, p.2]
 
@@ -324,13 +328,13 @@ def sm (q : Q) : Matrix (Fin 2) (Fin 2) E := !![1 + q.1 * q.2, q.1; q.2, 1]
 def smi (q : Q) : Matrix (Fin 2) (Fin 2) E := !![1, -q.1; -q.2, 1 + q.1 * q.2]
 
 theorem det_sm (q : Q) : (sm q).det = 1 := by
-  simp [sm, Matrix.det_fin_two_of]
+  simp [sm]
 
 theorem sm_mul_smi (q : Q) : sm q * smi q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [sm, smi, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem smi_mul_sm (q : Q) : smi q * sm q = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [sm, smi, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [sm, smi, Matrix.mul_apply] <;> ring
 
 def sGL (q : Q) : G := ⟨sm q, smi q, sm_mul_smi q, smi_mul_sm q⟩
 
@@ -439,7 +443,7 @@ def pJ (q : P) : ℝ≥0∞ := ENNReal.ofReal ‖Algebra.norm F (q 0 * q 3)‖
 theorem mat_pm (q : P) : mat (pm q) = tm (q 0, q 3) * sm (q 1, q 2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mat, pm, tm, sm, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [mat, pm, tm, sm, Matrix.mul_apply] <;> ring
 
 theorem det_mat_pm (q : P) : (mat (pm q)).det = q 0 * q 3 := by
   rw [mat_pm, Matrix.det_mul, det_tm, det_sm, mul_one]
@@ -472,15 +476,15 @@ theorem measurePreserving_e4 : MeasurePreserving (e4 : P → Q × Q) π ((ν²).
     rw [MeasurableEquiv.map_apply]
     have hpre : ((e4 : P ≃ᵐ Q × Q).symm) ⁻¹' (Set.pi univ s) = (s 1 ×ˢ s 2) ×ˢ (s 0 ×ˢ s 3) := by
       ext z
-      simp only [Set.mem_preimage, Set.mem_univ_pi, e4_symm_apply, Set.mem_prod]
+      simp only [Set.mem_preimage, Set.mem_univ_pi, e4_symm_apply]
       constructor
       · intro h
-        exact ⟨⟨by simpa using h 1, by simpa using h 2⟩, by simpa using h 0, by simpa using h 3⟩
+        exact ⟨⟨h 1, h 2⟩, h 0, h 3⟩
       · rintro ⟨⟨h1, h2⟩, h0, h3⟩ i
         fin_cases i
         · simpa using h0
-        · simpa using h1
-        · simpa using h2
+        · exact h1
+        · exact h2
         · simpa using h3
     rw [hpre, Measure.prod_prod, Measure.prod_prod, Measure.prod_prod, Fin.prod_univ_four]
     ring

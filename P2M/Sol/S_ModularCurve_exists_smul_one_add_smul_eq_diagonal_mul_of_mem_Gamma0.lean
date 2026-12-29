@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.LinearAlgebra.Matrix.Notation
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_smul_one_add_smul_eq_diagonal_mul_of_mem_Gamma0
 
 set_option autoImplicit false
@@ -99,10 +105,10 @@ private theorem a2form_exists_eq_one {A B C : ℤ} (hA : 0 < A)
     · have h1 := Int.emod_emod_of_dvd (B0 + m) (dvd_refl (2 * (m : ℤ)))
       have h2 := Int.emod_add_mul_ediv (B0 + m) (2 * m)
       have h3 := Int.emod_nonneg (B0 + m) (by positivity : (2 * (m : ℤ)) ≠ 0)
-      nlinarith
+      linarith
     · have h2 := Int.emod_add_mul_ediv (B0 + m) (2 * m)
       have h3 := Int.emod_lt_of_pos (B0 + m) (by positivity : (0 : ℤ) < 2 * m)
-      nlinarith
+      linarith
   set r := r0 + k * p with hr
   set w := w0 + k * q with hw
   have hdet : p * w - q * r = 1 := by rw [hr, hw]; linear_combination hdet0
@@ -173,5 +179,5 @@ theorem solution (M s : ℕ)
   · rw [Matrix.SpecialLinearGroup.coe_mk]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] <;>
+      simp only [Matrix.add_apply, Matrix.smul_apply] <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, ← ha, ← hb, ← hd, hc'] <;> ring

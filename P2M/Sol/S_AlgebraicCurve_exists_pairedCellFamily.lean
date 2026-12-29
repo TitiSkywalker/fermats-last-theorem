@@ -1,28 +1,30 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_sum_fiber_ord_eq_finrank
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramification_evalAt_eq
-import Theorems.Thm_AlgebraicCurve_CellDissection_euler_count_grid
-import Theorems.Thm_AlgebraicCurve_Place_analyticCoord_of_center
-import Theorems.Thm_AlgebraicCurve_Place_analyticCoord_of_agree
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_rect_sixArcs
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_recip
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_pow_pullback_laps
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_window_perimeter
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_same_side
-import Theorems.Thm_AlgebraicCurve_exists_dissectionScaleData
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_grid_geometry
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_sum_fiber_ord_eq_finrank
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramification_evalAt_eq
+public import Theorems.Thm_AlgebraicCurve_CellDissection_euler_count_grid
+public import Theorems.Thm_AlgebraicCurve_Place_analyticCoord_of_center
+public import Theorems.Thm_AlgebraicCurve_Place_analyticCoord_of_agree
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_rect_sixArcs
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_recip
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_pow_pullback_laps
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_window_perimeter
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_across_edge
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_reparam_same_side
+public import Theorems.Thm_AlgebraicCurve_exists_dissectionScaleData
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_grid_geometry
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_pairedCellFamily
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
@@ -31,6 +33,7 @@ attribute [-simp] AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.S
 attribute [-simp] AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.Place.kw_ffgc_adicCompletionComapIntegers_coe AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.sizeOf_spec AlgebraicCurve.Place.mem_simplePoleSubmodule AlgebraicCurve.Place.coe_uniformizerSubring ModularCurve.Lg37.Lg37CompletionSection.mk.injEq AlgebraicCurve.Place.CoefficientFieldSection.mk.injEq AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.injEq ModularCurve.Lg37.Lg37CompletionSection.mk.sizeOf_spec AlgebraicCurve.Place.CoefficientFieldSection.mk.sizeOf_spec AlgebraicCurve.Place.poleSubmodule_one AlgebraicCurve.Place.mem_poleSubmodule AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Part_D1Scale
 
@@ -1029,7 +1032,7 @@ theorem norm_sub_le_of_mem_gridSquare {p : ℤ × ℤ} {z w : ℂ}
     unfold sy sy' at hz hw
     constructor <;> linarith [hz.2.1, hz.2.2, hw.2.1, hw.2.2]
   calc ‖z - w‖ ≤ |(z - w).re| + |(z - w).im| := Complex.norm_le_abs_re_add_abs_im _
-    _ = |z.re - w.re| + |z.im - w.im| := by simp [Complex.sub_re, Complex.sub_im]
+    _ = |z.re - w.re| + |z.im - w.im| := by simp [Complex.sub_im]
     _ ≤ 2 * M.hm := by linarith
 
 omit [Planar] in
@@ -1037,7 +1040,7 @@ theorem zero_mem_window :
     (M.sx (M.jlo, M.klo) < 0 ∧ 0 < M.sx' (M.jhi, M.khi)) ∧
       (M.sy (M.jlo, M.klo) < 0 ∧ 0 < M.sy' (M.jhi, M.khi)) := by
   have h := M.hwin 0 (by rw [norm_zero]; linarith [M.hRw])
-  simp only [Complex.zero_re, Complex.zero_im] at h
+  simp only [Complex.zero_im] at h
   exact ⟨⟨h.1.1, h.1.2⟩, h.2.1, h.2.2⟩
 
 def cy (p : ℤ × ℤ) : ℝ := (M.ctr p).im
@@ -1413,7 +1416,7 @@ theorem carrier_cap (Q : (M.toAssembly hF hrat).caps_finite.toFinset)
   simp only [hbd]
   rw [symm_image_eq (M.capRegion_K_subset hb hsome hw.1 hw.2), M.capRegion_eq he]
   ext P
-  simp only [mem_setOf_eq, efold_mem_K_iff, base_q, base_K]
+  simp only [efold_mem_K_iff, base_q, base_K]
   have hctr : M.ctr Q.1 = b := by simp [ctr, hsome]
   rw [hctr]
   constructor
@@ -1450,7 +1453,7 @@ theorem carrier_inf (w : (M.toAssembly hF hrat).FibInf) :
   show (M.infζ w.1).symm '' (M.infRegion w.1).K = _
   rw [symm_image_eq (M.infRegion_K_subset hw), M.infRegion_eq he]
   ext P
-  simp only [mem_setOf_eq, efold_mem_K_iff, infBase_q, zero_add]
+  simp only [efold_mem_K_iff, infBase_q, zero_add]
   constructor
   · rintro ⟨hP, hz⟩
     refine ⟨hP, ?_⟩
@@ -1713,7 +1716,7 @@ theorem interior_cap (Q : (M.toAssembly hF hrat).caps_finite.toFinset)
   rw [symm_image_eq ((Kint_subset_K _).trans (M.capRegion_K_subset hb hsome hw.1 hw.2)),
     M.capRegion_eq he]
   ext P
-  simp only [mem_setOf_eq, efold_mem_Kint_iff, base_q, base_Kint]
+  simp only [efold_mem_Kint_iff, base_q, base_Kint]
   have hctr : M.ctr Q.1 = b := by simp [ctr, hsome]
   rw [hctr]
   constructor
@@ -1804,7 +1807,7 @@ theorem marked_centred (v : Place ℂ F) (hv : v ∈ insert P₀ (S : Set (Place
       · show M.sheet (M.sq t) i v = (M.base (M.sq t)).q
         rw [base_q, (hfam.forward i v hi).2]
         show t = M.ctr (M.sq t)
-        simp only [ctr, hnone', Option.getD_none]
+        simp only [ctr, hnone']
         exact hcen.symm
   ·
     have hchart := M.hinfchart v hxv
@@ -2061,11 +2064,9 @@ def V₀ (A : AssemblyData F) : ℕ := (J A + 1) * (K A + 1) + J A * K A + K A
 
 def Nperim (A : AssemblyData F) : ℕ := 2 * J A + 4 * K A
 
-theorem card_Icc_J (A : AssemblyData F) : (Finset.Icc A.jlo A.jhi).card = J A := by
-  exact (Int.card_Icc _ _).trans (congrArg Int.toNat (by ring))
+theorem card_Icc_J (A : AssemblyData F) : (Finset.Icc A.jlo A.jhi).card = J A := (Int.card_Icc _ _).trans (congrArg Int.toNat (by ring))
 
-theorem card_Icc_K (A : AssemblyData F) : (Finset.Icc A.klo A.khi).card = K A := by
-  exact (Int.card_Icc _ _).trans (congrArg Int.toNat (by ring))
+theorem card_Icc_K (A : AssemblyData F) : (Finset.Icc A.klo A.khi).card = K A := (Int.card_Icc _ _).trans (congrArg Int.toNat (by ring))
 
 theorem win_toFinset (A : AssemblyData F) :
     A.win_finite.toFinset = Finset.Icc A.jlo A.jhi ×ˢ Finset.Icc A.klo A.khi := by
@@ -2159,7 +2160,7 @@ theorem euler (A : AssemblyData F) (E : EdgeData A) (g : ℤ)
         (∑ Q : A.caps_finite.toFinset, ∑ w : A.Fib (A.capVal Q), 6 * ecap Q w) +
         ∑ w : A.FibInf, einf w * (2 * J A + 4 * K A) := by
     rw [card_arcIdx_eq_sum A, sum_idxC]
-    simp only [hN_plain, hN_cap, hN_inf, Nperim, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Fintype.card_coe, smul_eq_mul]; ring1
+    simp only [hN_plain, hN_cap, hN_inf, Nperim, Finset.sum_const, Finset.card_univ, Fintype.card_fin, Fintype.card_coe]; ring1
   have hA : (Fintype.card A.ArcIdx : ℤ) =
       (6 * A.n * A.plain_finite.toFinset.card : ℤ) +
         (∑ Q : A.caps_finite.toFinset, ∑ w : A.Fib (A.capVal Q), (6 * ecap Q w : ℤ)) +
@@ -2291,7 +2292,7 @@ theorem endpoints_of_image_mono {m c a b x y : ℝ} (hm : 0 < m) (hxy : x ≤ y)
     (h : Icc a b = (fun t : ℝ => m * t + c) '' Icc x y) : a = m * x + c ∧ b = m * y + c := by
   have himg : (fun t : ℝ => m * t + c) '' Icc x y = Icc (m * x + c) (m * y + c) := by
     ext s
-    simp only [mem_image, mem_Icc]
+    simp only [mem_image]
     constructor
     · rintro ⟨t, ⟨h1, h2⟩, rfl⟩
       exact ⟨by nlinarith, by nlinarith⟩
@@ -2313,7 +2314,7 @@ theorem endpoints_of_image_anti {m c a b x y : ℝ} (hm : m < 0) (hxy : x ≤ y)
     (h : Icc a b = (fun t : ℝ => m * t + c) '' Icc x y) : a = m * y + c ∧ b = m * x + c := by
   have himg : (fun t : ℝ => m * t + c) '' Icc x y = Icc (m * y + c) (m * x + c) := by
     ext s
-    simp only [mem_image, mem_Icc]
+    simp only [mem_image]
     constructor
     · rintro ⟨t, ⟨h1, h2⟩, rfl⟩
       exact ⟨by nlinarith, by nlinarith⟩

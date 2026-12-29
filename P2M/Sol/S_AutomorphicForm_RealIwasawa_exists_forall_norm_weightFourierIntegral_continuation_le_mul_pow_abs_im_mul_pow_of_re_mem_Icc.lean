@@ -1,14 +1,19 @@
-import Mathlib
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RealIwasawa_exists_forall_norm_weightFourierIntegral_continuation_le_mul_pow_abs_im_mul_pow_of_re_mem_Icc
 
 open Set MeasureTheory
@@ -110,7 +115,7 @@ theorem norm_F (k : ℤ) (w : ℂ) (t x : ℝ) : ‖F k w t x‖ = (1 + x ^ 2) ^
 
 theorem norm_F_le (k : ℤ) {σ : ℝ} {w : ℂ} (hw : σ ≤ w.re) (t x : ℝ) : ‖F k w t x‖ ≤ (1 + x ^ 2) ^ (-σ) := by
   rw [norm_F]
-  exact Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg x]) (neg_le_neg hw)
+  exact Real.rpow_le_rpow_of_exponent_le (by linarith [sq_nonneg x]) (neg_le_neg hw)
 
 theorem integrable_dom {σ : ℝ} (hσ : 1 / 2 < σ) : Integrable (fun x : ℝ => (1 + x ^ 2) ^ (-σ)) := by
   have h := integrable_rpow_neg_one_add_norm_sq (E := ℝ) (μ := volume) (r := 2 * σ)
@@ -154,7 +159,7 @@ theorem tendsto_norm_F (k : ℤ) {w : ℂ} (hw : 0 < w.re) (t : ℝ) :
     have h := Filter.tendsto_atTop_add_const_left Filter.atBot (1 : ℝ)
       ((Filter.tendsto_pow_atTop two_ne_zero).comp Filter.tendsto_abs_atBot_atTop)
     refine h.congr' (Filter.Eventually.of_forall fun x => ?_)
-    simp [sq_abs]
+    simp
   constructor
   · rw [tendsto_zero_iff_norm_tendsto_zero]
     simp_rw [norm_F]
@@ -176,8 +181,7 @@ theorem hasDerivAt_S (x : ℝ) : HasDerivAt S (((x : ℝ) : ℂ) / S x) x := by
   field_simp
 
 theorem hasDerivAt_u (x : ℝ) : HasDerivAt u (Complex.I * u x / B x) x := by
-  have h0 : HasDerivAt (fun y : ℝ => ((y : ℝ) : ℂ)) 1 x := by
-    simpa using (hasDerivAt_id x).ofReal_comp
+  have h0 : HasDerivAt (fun y : ℝ => ((y : ℝ) : ℂ)) 1 x := (hasDerivAt_id x).ofReal_comp
   have h := (h0.sub_const Complex.I).div (hasDerivAt_S x) (S_ne_zero x)
   show HasDerivAt (fun y : ℝ => (((y : ℝ) : ℂ) - Complex.I) / S y) _ x
   convert h using 1 <;> try with_reducible_and_instances rfl
@@ -254,7 +258,7 @@ theorem recur (k : ℤ) {w : ℂ} (hw : 1 / 2 < w.re) (t : ℝ) :
   have hw1 : 1 / 2 < (w + 1).re := by simp only [Complex.add_re, Complex.one_re]; linarith
   have hw2 : 1 / 2 < (w + 1 / 2).re := by
     have h : ((1 : ℂ) / 2).re = 1 / 2 := by norm_num
-    simp only [Complex.add_re, h]; linarith
+    simp only [Complex.add_re]; linarith
   have hGE' : Integrable ((fun y => u y ^ k * B y ^ (-w)) * fun y => E t y * (-cI t)) := by
     have e : ((fun y => u y ^ k * B y ^ (-w)) * fun y => E t y * (-cI t)) = fun y => F k w t y * (-cI t) := by
       funext y; simp only [Pi.mul_apply, F]; ring

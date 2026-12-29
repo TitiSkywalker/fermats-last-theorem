@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_IharaIota
-import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
-import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_IharaIota
+public import Theorems.Thm_Int_exists_modEq_and_modEq_and_isCoprime
+public import Theorems.Thm_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_mem_coeffParabolicCocycles_forall_apply_infty_eq
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem projLineAct_infty_eq_infty_iff (p : ℕ) (g : SL(2, ℤ)) :
   constructor
   · intro h
     obtain ⟨w, h1, -⟩ := Quotient.exact h
-    simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add] at h1
+    simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul] at h1
 
     have h0 : redMat p (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 0 := by
       have := congrArg (fun t => (↑w⁻¹ : ZMod p) * t) h1
@@ -144,10 +149,10 @@ theorem exists_gamma0_projLineAct_infty_eq (N p : ℕ) [NeZero p] (hNp : Nat.Cop
         exact this
       rw [mul_assoc, this, mul_one]
     refine ⟨1, ?_, ?_⟩
-    · simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add, Units.val_one, redMat_apply]
+    · simp only [ProjectiveLine.vecMulRow_fst, zero_mul, one_mul, zero_add, Units.val_one]
       show (((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ZMod p) = x
       rw [show ((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = c' from rfl, hcp]
-    · simp only [ProjectiveLine.vecMulRow_snd, zero_mul, one_mul, zero_add, Units.val_one, redMat_apply]
+    · simp only [ProjectiveLine.vecMulRow_snd, zero_mul, one_mul, zero_add, Units.val_one]
       show (((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ZMod p) = y
       rw [show ((sl2OfCoprime m n c' d' hmn : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = d' from rfl, hdp]
 

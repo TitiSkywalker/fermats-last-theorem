@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_AdicThickening
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_AdicThickening
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_bijective_smul_res_of_affHom_pushforward_adicThickening_of_le_asIdeal
 
 set_option autoImplicit false
@@ -171,7 +176,7 @@ theorem surjective_and_ker_eq_of_isPushout (h : IsPushout f q inl inr) (hq : Fun
   let k : B ⟶ CommRingCat.of (C ⧸ J) := CommRingCat.ofHom k₀
   have w : f ≫ toQ = q ≫ k := by
     refine CommRingCat.hom_ext (RingHom.ext fun a => ?_)
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, toQ, k, CommRingCat.hom_ofHom]
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, toQ, k]
     exact (hk₀ a).symm
   let d : P ⟶ CommRingCat.of (C ⧸ J) := h.desc toQ k w
   have hd : inl ≫ d = toQ := h.inl_desc toQ k w
@@ -180,7 +185,7 @@ theorem surjective_and_ker_eq_of_isPushout (h : IsPushout f q inl inr) (hq : Fun
   let u : CommRingCat.of (C ⧸ J) ⟶ P := CommRingCat.ofHom u₀
   have hu : toQ ≫ u = inl := by
     refine CommRingCat.hom_ext (RingHom.ext fun c => ?_)
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, toQ, u, CommRingCat.hom_ofHom]
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, toQ, u]
     exact hu₀ c
   have hdu : d ≫ u = 𝟙 P := by
     apply h.hom_ext
@@ -191,7 +196,7 @@ theorem surjective_and_ker_eq_of_isPushout (h : IsPushout f q inl inr) (hq : Fun
       simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, k, u, CommRingCat.hom_ofHom]
       rw [hk₀ a, hu₀]
       have hw := congrArg (fun φ : A ⟶ P => φ.hom a) h.w
-      simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hw
+      simp only [CommRingCat.hom_comp, RingHom.coe_comp] at hw
       exact hw
   have hud : u ≫ d = 𝟙 _ := by
     refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
@@ -200,13 +205,13 @@ theorem surjective_and_ker_eq_of_isPushout (h : IsPushout f q inl inr) (hq : Fun
       u, CommRingCat.hom_ofHom]
     rw [hu₀]
     have := congrArg (fun φ : C ⟶ _ => φ.hom c) hd
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, toQ, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
     exact this
   have hu_surj : Function.Surjective u.hom := by
     intro p
     refine ⟨d.hom p, ?_⟩
     have := congrArg (fun φ : P ⟶ P => φ.hom p) hdu
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at this
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, RingHom.id_apply] at this
     exact this
   have hu_inj : Function.Injective u.hom := by
     intro x y hxy

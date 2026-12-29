@@ -1,10 +1,13 @@
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_isOrdinaryAt
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_detIsCyclotomic
-import Definitions.Def_GaloisRep_DeligneOrdinaryShape
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_isOrdinaryAt
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_detIsCyclotomic
+public import Definitions.Def_GaloisRep_DeligneOrdinaryShape
+public import Mathlib.RingTheory.TensorProduct.Free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_deligneOrdinaryShape_residualGaloisRepOf_of_ordinary_or_multiplicative
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y
@@ -69,13 +72,13 @@ private theorem shape_of_isOrdinaryAt_of_detIsCyclotomic (p : ℕ) [Fact p.Prime
     intro σ hσ
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp
       (hstab σ hσ (b₀ 0) (Submodule.mem_span_singleton_self _))
-    simp [hNdef, LinearMap.toMatrix_apply, ← hc, Module.Basis.repr_self]
+    simp [hNdef, LinearMap.toMatrix_apply, ← hc]
   have hN11 : ∀ σ ∈ P.inertiaSubgroupIn ℚ, N σ 1 1 = 1 := by
     intro σ hσ
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp (hinert σ hσ (b₀ 1))
     have h : (GaloisRepAdic.ofResidualGaloisRep ρ₀).ρ σ (b₀ 1) = c • b₀ 0 + b₀ 1 := by
       rw [hc, sub_add_cancel]
-    simp [hNdef, LinearMap.toMatrix_apply, h, Module.Basis.repr_self]
+    simp [hNdef, LinearMap.toMatrix_apply, h]
   have hNdet : ∀ σ, (N σ).det = LinearMap.det ((GaloisRepAdic.ofResidualGaloisRep ρ₀).ρ σ) :=
     fun σ => LinearMap.det_toMatrix b₀ _
 

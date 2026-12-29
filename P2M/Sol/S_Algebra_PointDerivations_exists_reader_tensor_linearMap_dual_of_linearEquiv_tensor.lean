@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PointDerivations_exists_reader_tensor_linearMap_dual_of_linearEquiv_tensor
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem solution
     intro w
     obtain ⟨s, hs⟩ := LinearMap.exists_rightInverse_of_surjective cls₁ (LinearMap.range_eq_top.2 hcls₁)
     have hs' : ∀ y : H₁, cls₁ (s y) = y := fun y => by
-      have := LinearMap.congr_fun hs y; simpa using this
+      have := LinearMap.congr_fun hs y; exact this
     let S : (Module.Dual κ V →ₗ[κ] H₁) →ₗ[κ] (Module.Dual κ V →ₗ[κ] ↥(LinearMap.ker d₁)) :=
       LinearMap.llcomp κ (Module.Dual κ V) H₁ ↥(LinearMap.ker d₁) s
     have hLS : L ∘ₗ S = LinearMap.id := by

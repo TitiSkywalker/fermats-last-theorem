@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_meromorphic_logDeriv_eq_of_int_residue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_meromorphic_smul_eq_mul_of_slashInvariant_residue
 
 open scoped MatrixGroups Topology ModularForm
@@ -242,7 +247,7 @@ theorem GSpec.countable_zeroSet : {z : ℂ | 0 < z.im ∧ G z = 0}.Countable := 
       rw [div_le_iff₀ (by positivity)]
       have h1 : 1 / z.im ≤ n := (le_max_left _ _).trans hn
       rw [div_le_iff₀ hz] at h1
-      nlinarith
+      linarith
     · rw [mem_closedBall, dist_zero_right]
       exact ((le_max_right _ _).trans hn).trans (by linarith)
   exact (countable_iUnion fun n => (hfin n).countable).mono hcover
@@ -289,7 +294,7 @@ theorem isPreconnected_upperHalfPlane_diff {S : Set ℂ} (hS : S.Countable) :
   intro w₁ w₂ h
   have hre := congrArg Complex.re h
   have him := congrArg Complex.im h
-  simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+  simp only [Complex.add_re, Complex.mul_re, Complex.I_re, Complex.I_im,
     Complex.ofReal_im, mul_zero, mul_one, sub_zero, add_zero, Complex.add_im, Complex.mul_im,
     zero_add] at hre him
   exact Complex.ext hre (Real.exp_eq_exp.mp him)
@@ -491,12 +496,12 @@ theorem exists_primitive_halfPlane {f : ℂ → ℂ} {A : ℝ}
     rw [mem_ball, Complex.dist_eq]
     have h1 : z.re ^ 2 + y ^ 2 < 2 * y * (n + 1) := by
       rw [div_lt_iff₀ (by positivity)] at hn
-      nlinarith
+      linarith
     have hr : (0 : ℝ) ≤ r n := by simp only [r]; positivity
     rw [← sq_lt_sq₀ (norm_nonneg _) hr, Complex.sq_norm, Complex.normSq_apply, Complex.sub_re,
       Complex.sub_im, hc_re, hc_im]
-    simp only [r, sub_zero]
-    nlinarith
+    simp only [r]
+    linarith
 
   have hprim : ∀ n, ∃ g : ℂ → ℂ, g (c 0) = 0 ∧ ∀ z ∈ ball (c n) (r n), HasDerivAt g (f z) z :=
     fun n => (hf.mono (hsub n)).isExactOn_ball.with_val_at (c 0) 0
@@ -757,7 +762,7 @@ theorem GSpec.exists_limit_cusp (σ : SL(2, ℤ))
       have := (him.const_mul_atTop hb.δ_pos)
       have h2 := tendsto_neg_atTop_atBot.comp this
       refine h2.congr fun τ => ?_
-      simp [neg_mul]
+      simp
     have h3 := (Real.tendsto_exp_atBot.comp h1).const_mul M
     rw [mul_zero] at h3
     exact h3

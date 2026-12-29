@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing
-import Theorems.Thm_IsRegularLocalRing_of_etale_of_moduleFinite
-import Theorems.Thm_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
-import Theorems.Thm_HenselianLocalRing_of_moduleFinite_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import Theorems.Thm_Algebra_Etale_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalRing
+public import Theorems.Thm_IsRegularLocalRing_of_etale_of_moduleFinite
+public import Theorems.Thm_IsRegularLocalRing_adjoinRoot_X_pow_sub_C_of_notMem_sq
+public import Theorems.Thm_HenselianLocalRing_of_moduleFinite_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_exists_isUnit_pow_eq_mul_of_baseChange
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -77,7 +82,7 @@ theorem exists_lift (hinj : Function.Injective (algebraMap A B)) :
       rw [← RingHom.ker_eq_comap_bot, (RingHom.injective_iff_ker_eq_bot _).mp hinj]
       exact bot_le
     obtain ⟨Q, -, hQp, hQ⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p.last.asIdeal ⊥ hbot
-    exact ⟨RelSeries.singleton _ ⟨Q, hQp⟩, rfl, by simpa using hQ⟩
+    exact ⟨RelSeries.singleton _ ⟨Q, hQp⟩, rfl, hQ⟩
   | succ n ih =>
     intro p hp
     have hpos : p.length ≠ 0 := by omega
@@ -341,7 +346,7 @@ theorem exists_prime_comap_span_eq_span
     have key : ∀ (s : Multiset B), (∀ q ∈ s, Prime q) → s.prod ∈ Q → ∃ q ∈ s, q ∈ Q := by
       intro s
       induction s using Multiset.induction_on with
-      | empty => intro _ h; exact absurd (Ideal.eq_top_of_isUnit_mem _ (by simpa using h) isUnit_one) hQp.ne_top
+      | empty => intro _ h; exact absurd (Ideal.eq_top_of_isUnit_mem _ (h) isUnit_one) hQp.ne_top
       | cons a s ih =>
         intro hs hprod
         rw [Multiset.prod_cons] at hprod

@@ -1,14 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_dualTorusPair_iwasawa_fibre_eq_const_mul_integral_torusQuadruple_blockHarmonic
 
 set_option autoImplicit false
@@ -29,7 +33,7 @@ theorem quasiChar_neg (u : ℂ) (a : ZMod 2) (y : ℝ) :
   rw [abs_neg, Left.sign_neg]
   rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a with rfl | rfl
   · simp
-  · simp only [show (1 : ZMod 2) ≠ 0 from by decide, if_false, show (1 : ZMod 2).val = 1 from rfl, pow_one]
+  · simp only [show (1 : ZMod 2) ≠ 0 from by decide, show (1 : ZMod 2).val = 1 from rfl, pow_one]
     push_cast; ring
 
 theorem pos_cpow {x : ℝ} (hx : 0 < x) (z : ℂ) : ((x : ℝ) : ℂ) ^ z = Complex.exp (z * (Real.log x : ℝ)) := by
@@ -96,7 +100,7 @@ theorem integrable_pow_mul_G_mul (k : ℕ) (ξ : ℝ) :
     (ae_of_all _ fun u => ?_)
   rw [Complex.norm_exp]
   have : (2 * (Real.pi : ℂ) * Complex.I * (ξ : ℂ) * (u : ℂ)).re = 0 := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_re]
   rw [this, Real.exp_zero]
 
 theorem x_moment (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) :
@@ -421,16 +425,16 @@ theorem alg_pp {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a
   have n7 := Ws23K7pt.pos_cpow_ne_zero hA cP; have n8 := Ws23K7pt.pos_cpow_ne_zero ha₂ cP
   have n9 := Ws23K7pt.pos_cpow_ne_zero hA P₂.centralExponent; have n10 := Ws23K7pt.pos_cpow_ne_zero ha₂ P₂.centralExponent
   have n11 := Ws23K7pt.pos_cpow_ne_zero hp P₂.centralExponent
-  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, div_neg, mul_inv, inv_inv, even_two, Even.neg_pow,
+  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, div_neg, mul_inv, inv_inv, Even.neg_pow,
     abs_mul, abs_inv, abs_div, abs_of_pos hA, abs_of_pos ha₂, abs_of_pos hQ, abs_of_pos hp]
   simp (disch := positivity) only [Ws23K7pt.quasiChar_neg, Ws23K7pt.quasiChar_pos, ArchR.centralChar,
-    Complex.cpow_zero, mul_one, one_mul, neg_neg]
+    Complex.cpow_zero, mul_one, neg_neg]
   simp (disch := positivity) only [mul_cpow_pos, inv_cpow_pos, div_cpow_pos]
   simp only [Complex.cpow_add _ _ z1, Complex.cpow_add _ _ z2, Complex.cpow_add _ _ z3, Complex.cpow_add _ _ z4,
-    Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z3, Complex.cpow_sub _ _ z4,
+    Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z4,
     Complex.cpow_one, Complex.cpow_ofNat]
   rcases Ws23K7pt.zmod2_cases a₀ with rfl | rfl <;> rcases Ws23K7pt.zmod2_cases sP with rfl | rfl <;>
-    simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, zpow_zero, zpow_one] <;>
+    simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, zpow_zero] <;>
     (push_cast; field_simp; try ring)
 
 theorem alg_np {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a : ℝ) (u₀ cP : ℂ) (a₀ sP : ZMod 2) (k : ℤ) (s : ℂ)
@@ -484,7 +488,7 @@ theorem alg_np {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a
   have n7 := Ws23K7pt.pos_cpow_ne_zero hA cP; have n8 := Ws23K7pt.pos_cpow_ne_zero ha₂ cP
   have n9 := Ws23K7pt.pos_cpow_ne_zero hA P₂.centralExponent; have n10 := Ws23K7pt.pos_cpow_ne_zero ha₂ P₂.centralExponent
   have n11 := Ws23K7pt.pos_cpow_ne_zero hp P₂.centralExponent
-  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, div_neg, mul_inv, inv_inv, even_two, Even.neg_pow,
+  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, mul_inv, inv_inv, even_two, Even.neg_pow,
     abs_mul, abs_inv, abs_div, abs_of_pos hA, abs_of_pos ha₂, abs_of_pos hQ, abs_of_pos hp]
   simp (disch := positivity) only [Ws23K7pt.quasiChar_neg, Ws23K7pt.quasiChar_pos, ArchR.centralChar,
     Complex.cpow_zero, mul_one, one_mul, neg_neg]
@@ -493,7 +497,7 @@ theorem alg_np {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a
     Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z3, Complex.cpow_sub _ _ z4,
     Complex.cpow_one, Complex.cpow_ofNat]
   rcases Ws23K7pt.zmod2_cases a₀ with rfl | rfl <;> rcases Ws23K7pt.zmod2_cases sP with rfl | rfl <;>
-    simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, zpow_zero, zpow_one] <;>
+    simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, zpow_zero] <;>
     (push_cast; field_simp; try ring)
 
 theorem alg_pn {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a : ℝ) (u₀ cP : ℂ) (a₀ sP : ZMod 2) (k : ℤ) (s : ℂ)
@@ -547,16 +551,16 @@ theorem alg_pn {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a
   have n7 := Ws23K7pt.pos_cpow_ne_zero hA cP; have n8 := Ws23K7pt.pos_cpow_ne_zero ha₂ cP
   have n9 := Ws23K7pt.pos_cpow_ne_zero hA P₂.centralExponent; have n10 := Ws23K7pt.pos_cpow_ne_zero ha₂ P₂.centralExponent
   have n11 := Ws23K7pt.pos_cpow_ne_zero hp P₂.centralExponent
-  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, div_neg, mul_inv, inv_inv, even_two, Even.neg_pow,
+  simp only [neg_mul, mul_neg, neg_neg, abs_neg, neg_div, div_neg, mul_inv, inv_inv, even_two, Even.neg_pow,
     abs_mul, abs_inv, abs_div, abs_of_pos hA, abs_of_pos ha₂, abs_of_pos hQ, abs_of_pos hp]
   simp (disch := positivity) only [Ws23K7pt.quasiChar_neg, Ws23K7pt.quasiChar_pos, ArchR.centralChar,
-    Complex.cpow_zero, mul_one, one_mul, neg_neg]
+    Complex.cpow_zero, mul_one, one_mul]
   simp (disch := positivity) only [mul_cpow_pos, inv_cpow_pos, div_cpow_pos]
   simp only [Complex.cpow_add _ _ z1, Complex.cpow_add _ _ z2, Complex.cpow_add _ _ z3, Complex.cpow_add _ _ z4,
-    Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z3, Complex.cpow_sub _ _ z4,
+    Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z4,
     Complex.cpow_one, Complex.cpow_ofNat]
   rcases Ws23K7pt.zmod2_cases a₀ with rfl | rfl <;> rcases Ws23K7pt.zmod2_cases sP with rfl | rfl <;>
-    simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, zpow_zero, zpow_one] <;>
+    simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_one, zpow_zero, zpow_one] <;>
     (push_cast; field_simp; try ring)
 
 theorem alg_nn {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a : ℝ) (u₀ cP : ℂ) (a₀ sP : ZMod 2) (k : ℤ) (s : ℂ)
@@ -610,13 +614,13 @@ theorem alg_nn {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a
   have n7 := Ws23K7pt.pos_cpow_ne_zero hA cP; have n8 := Ws23K7pt.pos_cpow_ne_zero ha₂ cP
   have n9 := Ws23K7pt.pos_cpow_ne_zero hA P₂.centralExponent; have n10 := Ws23K7pt.pos_cpow_ne_zero ha₂ P₂.centralExponent
   have n11 := Ws23K7pt.pos_cpow_ne_zero hp P₂.centralExponent
-  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, div_neg, mul_inv, inv_inv, even_two, Even.neg_pow,
+  simp only [neg_mul, mul_neg, neg_neg, inv_neg, abs_neg, neg_div, mul_inv, inv_inv, even_two, Even.neg_pow,
     abs_mul, abs_inv, abs_div, abs_of_pos hA, abs_of_pos ha₂, abs_of_pos hQ, abs_of_pos hp]
   simp (disch := positivity) only [Ws23K7pt.quasiChar_neg, Ws23K7pt.quasiChar_pos, ArchR.centralChar,
-    Complex.cpow_zero, mul_one, one_mul, neg_neg]
+    Complex.cpow_zero, mul_one, neg_neg]
   simp (disch := positivity) only [mul_cpow_pos, inv_cpow_pos, div_cpow_pos]
   simp only [Complex.cpow_add _ _ z1, Complex.cpow_add _ _ z2, Complex.cpow_add _ _ z3, Complex.cpow_add _ _ z4,
-    Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z3, Complex.cpow_sub _ _ z4,
+    Complex.cpow_sub _ _ z1, Complex.cpow_sub _ _ z2, Complex.cpow_sub _ _ z4,
     Complex.cpow_one, Complex.cpow_ofNat]
   rcases Ws23K7pt.zmod2_cases a₀ with rfl | rfl <;> rcases Ws23K7pt.zmod2_cases sP with rfl | rfl <;>
     simp only [show (0 : ZMod 2).val = 0 from rfl, show (1 : ZMod 2).val = 1 from rfl, pow_zero, pow_one, zpow_zero, zpow_one] <;>

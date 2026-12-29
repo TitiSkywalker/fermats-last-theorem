@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_functionField_germToFunctionField_eq_of_isIso
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem solution
     rw [hgen]
     exact ((genericPoint_spec Y).mem_open_set_iff V.isOpen).mpr (by simpa using ‹Nonempty (V : Scheme.{u})›)
   change (e₁ ≪≫ e₂).hom (Y.presheaf.germ V (genericPoint Y) _ t) = X.presheaf.germ (f ⁻¹ᵁ V) (genericPoint X) _ (f.app V t)
-  simp only [Iso.trans_hom, CommRingCat.comp_apply, e₁, e₂, asIso_hom]
+  simp only [Iso.trans_hom, CommRingCat.comp_apply, e₂, asIso_hom]
   have h1 : (Y.presheaf.stalkCongr (.of_eq hgen.symm)).hom (Y.presheaf.germ V (genericPoint Y)
       (((genericPoint_spec Y).mem_open_set_iff V.isOpen).mpr (by simpa using ‹Nonempty (V : Scheme.{u})›)) t) =
       Y.presheaf.germ V (f.base (genericPoint X)) hmem t := by

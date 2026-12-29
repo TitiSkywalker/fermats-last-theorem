@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isIntegral_trace_of_finiteDimensional
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open Polynomial Matrix
 
@@ -61,7 +68,7 @@ theorem solution
 
   rw [htr, ← isIntegral_algebraMap_iff (algebraMap K Kb).injective]
   have htrmap : algebraMap K Kb M.trace = Mb.trace := by
-    simp [Matrix.trace, hMbdef, map_sum]
+    simp [Matrix.trace, hMbdef]
   rw [htrmap, Matrix.trace_eq_sum_roots_charpoly]
   refine IsIntegral.multiset_sum fun μ hμ => ?_
   have hroot : Mb.charpoly.IsRoot μ := (mem_roots (Matrix.charpoly_monic Mb).ne_zero).mp hμ
@@ -73,7 +80,7 @@ theorem solution
     rw [Matrix.sub_mulVec, sub_eq_zero] at hv
     rw [← hv]
     ext i
-    simp [Matrix.scalar_apply, Matrix.mulVec_diagonal]
+    simp [Matrix.mulVec_diagonal]
 
   have heval : (p.map (algebraMap R Kb)).eval μ = 0 := by
     have h1 := aeval_mulVec_of_mulVec_eq_smul Mb μ v hev (p.map (algebraMap R Kb))

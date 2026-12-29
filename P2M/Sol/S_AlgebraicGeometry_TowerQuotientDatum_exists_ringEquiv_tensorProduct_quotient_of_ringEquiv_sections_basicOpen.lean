@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_exists_ringEquiv_tensorProduct_quotient_of_ringEquiv_sections_basicOpen
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem appLE_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (U : Y.Op
 theorem appTop_ΓSpecIso_inv {R S : CommRingCat.{u}} (φ : R ⟶ S) (x : R) :
     (Spec.map φ).appTop.hom ((Scheme.ΓSpecIso R).inv.hom x) = (Scheme.ΓSpecIso S).inv.hom (φ.hom x) := by
   have := congrArg (fun ψ => ψ.hom x) (Scheme.ΓSpecIso_inv_naturality φ)
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp] at this
   exact this.symm
 
 theorem map_appLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V V' : X.Opens) (e : V ≤ f ⁻¹ᵁ U) (h : V' ≤ V)
@@ -333,7 +339,7 @@ theorem laws
       ← appLE_appLE_apply (q n) (a n g⁻¹).hom _ ((D.p n) ⁻¹ᵁ (V n)) _ (hpVa g) (hWq n).le, hlvl_smul]
   ·
     intro g hle z
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]
     (try simp only [app_apply_eq_appLE])
     rw [appLE_appLE_apply (a' n g⁻¹).hom (p' n) _ _ _ _ hle (by rw [hp'_inv]), appLE_congr_hom (hp'_inv n g⁻¹)]
   ·

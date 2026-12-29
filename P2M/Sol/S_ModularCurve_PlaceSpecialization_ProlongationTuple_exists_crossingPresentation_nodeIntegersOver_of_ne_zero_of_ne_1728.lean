@@ -1,13 +1,17 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_nodeCoordinates_levelOneNodeCoord
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_nodeCoordinates_levelOneNodeCoord
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_forall_redRestrict_eq_zero_iff_and_natCast_eq_pow_mul
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_crossingPresentation_nodeIntegersOver_of_ne_zero_of_ne_1728
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero
@@ -60,7 +64,7 @@ private theorem span_triple_eq_ker
   have hχy : χ y = 0 := by rw [← he₂, hy₂, he₂0]
   apply le_antisymm
   · rw [Ideal.span_le]
-    rintro g (rfl | rfl | rfl) <;> simpa [RingHom.mem_ker]
+    rintro g (rfl | rfl | rfl) <;> simpa
   · intro g hg
     rw [RingHom.mem_ker] at hg
 
@@ -115,7 +119,7 @@ private theorem span_pair_eq_ker_fst
     Ideal.span ({ϖ, x} : Set B) = RingHom.ker ρ₁ := by
   apply le_antisymm
   · rw [Ideal.span_le]
-    rintro g (rfl | rfl) <;> simpa [RingHom.mem_ker]
+    rintro g (rfl | rfl) <;> simpa
   · intro g hg
     rw [RingHom.mem_ker] at hg
     have hχ : χ g = 0 := by rw [← he₁, RingHom.comp_apply, hg, map_zero]
@@ -137,7 +141,7 @@ private theorem span_pair_eq_ker_snd
     Ideal.span ({ϖ, y} : Set B) = RingHom.ker ρ₂ := by
   apply le_antisymm
   · rw [Ideal.span_le]
-    rintro g (rfl | rfl) <;> simpa [RingHom.mem_ker]
+    rintro g (rfl | rfl) <;> simpa
   · intro g hg
     rw [RingHom.mem_ker] at hg
     have hχ : χ g = 0 := by rw [← he₂, hg, he₂0]
@@ -199,7 +203,7 @@ private theorem ord_pos_of_hasValue_zero {K F : Type*} [Field K] [Field F] [Alge
     obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
     obtain ⟨m, hm⟩ : ∃ m : ℕ, v.ord f = -((m : ℤ) + 1) :=
       ⟨(-v.ord f - 1).toNat, by have := Int.toNat_of_nonneg (show (0 : ℤ) ≤ -v.ord f - 1 by omega); omega⟩
-    have hπF : (π : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    have hπF : (π : F) ≠ 0 := by simpa [ne_eq] using hπ.ne_zero
 
     have hkey : ((u : v.toValuationSubring) : F) = f * (π : F) ^ (m + 1) := by
       rw [hu, hm, zpow_neg, mul_assoc, ← zpow_natCast, Nat.cast_succ, inv_mul_cancel₀ (zpow_ne_zero _ hπF), mul_one]
@@ -1358,5 +1362,4 @@ theorem solution
       (Ideal.span {R.nodeConst K w ϖ, c.x, c.y}).IsMaximal ∧
       (∀ M : Ideal ↥(R.nodeIntegersOver K w), M.IsMaximal → M = Ideal.span {R.nodeConst K w ϖ, c.x, c.y}) ∧
       (Ideal.span {R.nodeConst K w ϖ, c.x}).IsPrime ∧ (Ideal.span {R.nodeConst K w ϖ, c.y}).IsPrime ∧
-      c.y ∉ Ideal.span {R.nodeConst K w ϖ, c.x} ∧ c.x ∉ Ideal.span {R.nodeConst K w ϖ, c.y} := by
-  exact NodeCrossingAux.exists_crossingPresentation_nodeIntegersOver_of_ne_zero_of_ne_1728 R hqN hq K w hw hfix h0 h1728 hsp₁ hsp₂ hsat₁ hsat₂ c₀ ϖ hϖ
+      c.y ∉ Ideal.span {R.nodeConst K w ϖ, c.x} ∧ c.x ∉ Ideal.span {R.nodeConst K w ϖ, c.y} := NodeCrossingAux.exists_crossingPresentation_nodeIntegersOver_of_ne_zero_of_ne_1728 R hqN hq K w hw hfix h0 h1728 hsp₁ hsp₂ hsat₁ hsat₂ c₀ ϖ hϖ

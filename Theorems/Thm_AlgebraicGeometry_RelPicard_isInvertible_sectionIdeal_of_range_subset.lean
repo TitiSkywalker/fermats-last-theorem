@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelPicard_isInvertible_sectionIdeal_of_range_subset
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import P2M.Sol.S_AlgebraicGeometry_RelPicard_isInvertible_sectionIdeal_of_range_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

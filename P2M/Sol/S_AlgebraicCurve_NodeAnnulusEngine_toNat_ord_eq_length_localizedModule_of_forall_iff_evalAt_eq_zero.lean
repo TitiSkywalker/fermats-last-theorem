@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension
-import Theorems.Thm_IsLocalRing_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_IsLocalRing_isReduced_quotient_map_of_flat_of_locallyPrincipalOverring
-import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_of_linearDisjoint_of_transcendental
-import Theorems.Thm_IsDiscreteValuationRing_exists_finite_locallyPrincipalOverring
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_forgetConstants_eq_one_of_isConstantFieldExtension
+public import Theorems.Thm_IsLocalRing_exists_notMem_and_mul_eq_of_mem_valuationSubring_of_ringEquiv_adicCompletion_uvCrossingModel
+public import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
+public import Theorems.Thm_IsLocalRing_isReduced_quotient_map_of_flat_of_locallyPrincipalOverring
+public import Theorems.Thm_IntermediateField_finiteDimensional_adjoin_of_linearDisjoint_of_transcendental
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finite_locallyPrincipalOverring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_toNat_ord_eq_length_localizedModule_of_forall_iff_evalAt_eq_zero
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul
@@ -556,7 +559,7 @@ theorem mem_range_of_isAlgebraic [IsAlgClosed L] (hCmem : ∀ c : L, c ∈ C →
   have hnotli : ¬ LinearIndependent C (![c, -1] : Fin 2 → L) := by
     intro hli
     have := hld 2 ![c, -1] ![b, a] hli hrel 0
-    exact hb (by simpa using this)
+    exact hb (this)
   rw [LinearIndependent.pair_iff] at hnotli
   push Not at hnotli
   obtain ⟨s, t, hst, hst0⟩ := hnotli
@@ -676,13 +679,12 @@ theorem ringKrullDim_uvCrossingModel_le_two (W : Type*) [CommRing W] [IsDomain W
       rw [this] at key
       exact absurd (WithBot.coe_le_coe.mp key) (by simp)
     | coe n =>
-      have key' : ((n + 1 : ℕ) : WithBot ℕ∞) ≤ ((2 + 1 : ℕ) : WithBot ℕ∞) := by
-        simpa using key
+      have key' : ((n + 1 : ℕ) : WithBot ℕ∞) ≤ ((2 + 1 : ℕ) : WithBot ℕ∞) := key
       have : n + 1 ≤ 2 + 1 := by exact_mod_cast key'
       have hn : n ≤ 2 := by omega
       have hn' : ((n : ℕ∞) : WithBot ℕ∞) ≤ ((2 : ℕ∞) : WithBot ℕ∞) :=
         WithBot.coe_le_coe.mpr (by exact_mod_cast hn)
-      simpa using hn'
+      exact hn'
 
 end Dimension
 
@@ -708,7 +710,7 @@ theorem exists_sub_of_mem_map (x : AdicCompletion I A) :
     · have h1 : a n - a 1 ∈ I := by
         have := (AdicCompletion.AdicCauchySequence.mk_eq_mk (I := I) hn a)
         rw [Submodule.Quotient.eq] at this
-        simpa [pow_one] using this
+        simpa using this
       have : Submodule.mkQ (I : Submodule A A) (a n - a 1) = 0 := by
         rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
         exact h1
@@ -824,7 +826,7 @@ end Frame
 theorem three_le_ringKrullDim_of_chain {R : Type*} [CommRing R] (p₀ p₁ p₂ p₃ : PrimeSpectrum R)
     (h₀₁ : p₀ < p₁) (h₁₂ : p₁ < p₂) (h₂₃ : p₂ < p₃) : (3 : WithBot ℕ∞) ≤ ringKrullDim R := by
   let s : LTSeries (PrimeSpectrum R) :=
-    (((RelSeries.singleton _ p₀).snoc p₁ (by simpa using h₀₁)).snoc p₂ (by simpa using h₁₂)).snoc p₃
+    (((RelSeries.singleton _ p₀).snoc p₁ (h₀₁)).snoc p₂ (by simpa using h₁₂)).snoc p₃
       (by simpa using h₂₃)
   have hs : s.length = 3 := by simp [s]
   have := Order.LTSeries.length_le_krullDim s
@@ -955,7 +957,7 @@ theorem linearIndependent_coe_of_hld (C : Subring L) (N : Subring F)
     intro i
     have h1 := e.sum_repr ⟨g i, hgV i⟩
     have h2 := congrArg (fun v : V => algebraMap L F (v : L)) h1
-    simp only [Submodule.coe_sum, Submodule.coe_smul, map_sum] at h2
+    simp only [Submodule.coe_sum, map_sum] at h2
     rw [← h2]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [hco', he']
@@ -1084,7 +1086,7 @@ theorem isUnit_restricted_iff (x : O₀) : IsUnit x ↔ IsUnit (⟨((x : F₀) :
   constructor
   · rintro ⟨u, hu⟩
     have h1 := congrArg (fun z : O₀ => ((z : F₀) : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [OneMemClass.coe_one] at h1
     rw [hu] at h1
     refine IsUnit.of_mul_eq_one (b := ⟨((((u⁻¹ : O₀ˣ) : O₀) : F₀) : F), (hO₀ _).mp ((u⁻¹ : O₀ˣ) : O₀).2⟩) (Subtype.ext ?_)
     exact h1
@@ -1100,7 +1102,7 @@ theorem isUnit_restricted_iff (x : O₀) : IsUnit x ↔ IsUnit (⟨((x : F₀) :
         exact (eq_inv_of_mul_eq_one_right h0)
       rw [← h1]; exact SetLike.coe_mem _
     have hinvF₀ : ((x : F₀))⁻¹ ∈ O₀ := by
-      rw [hO₀]; simpa using hinv
+      rw [hO₀]; exact hinv
     refine IsUnit.of_mul_eq_one (b := ⟨(x : F₀)⁻¹, hinvF₀⟩) (Subtype.ext (Subtype.ext ?_))
     show ((x : F₀) : F) * (((x : F₀))⁻¹ : F₀) = 1
     rw [Subfield.coe_inv, mul_inv_cancel₀ hx0]

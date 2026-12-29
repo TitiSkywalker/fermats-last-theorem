@@ -1,27 +1,23 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Theorems.Thm_ModularCurve_sub_mul_sub_mem_span_natCast_of_jqModC_mem_of_jqNModC_mem
-import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff
-import Mathlib
-import Theorems.Thm_ModularCurve_FullLevel_exists_qExpand_mem_chartAlgFin_and_forall_mem_closure_levelAutBar_exists_algEquiv_levelField_of_eq_three
-import Theorems.Thm_ModularCurve_FullLevel_exists_qExpand_forall_mem_chartAlgInf_exists_mul_mem_levelField_of_eq_three
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_bijective_primes_chartAlgInf_localization_iff_of_algEquiv_apply_eq
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_bijective_primes_chartAlgFin_localization_iff_of_forall_mem_iff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_sub_mul_sub_mem_span_natCast_of_jqModC_mem_of_jqNModC_mem
+public import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff
+public import Theorems.Thm_ModularCurve_FullLevel_exists_qExpand_mem_chartAlgFin_and_forall_mem_closure_levelAutBar_exists_algEquiv_levelField_of_eq_three
+public import Theorems.Thm_ModularCurve_FullLevel_exists_qExpand_forall_mem_chartAlgInf_exists_mul_mem_levelField_of_eq_three
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_bijective_primes_chartAlgInf_localization_iff_of_algEquiv_apply_eq
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_bijective_primes_chartAlgFin_localization_iff_of_forall_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_reads_resAut_smul_and_centred_iff_of_mem_closure_levelAutBar_twoChartIntegralModel_of_eq_three
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.ProjectiveLine.map_mk ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
@@ -435,7 +431,7 @@ theorem specializes_iff_forall_inStalk (x z : ↥(AlgebraicCurve.TwoChartIntegra
         ∃ g h : ↥(chartAlgFin R F j), h ∉ y₂.asIdeal ∧ j⁻¹ * (h : F) = (g : F)) ∧
       (∀ y' : ↥(XInf R F j), (ιInf R F j).base y' = (ιInf R F j).base yz →
         ∃ g h : ↥(chartAlgInf R F j), h ∉ y'.asIdeal ∧ j⁻¹ * (h : F) = (g : F))) := (inStalk_iff_inf' R F j yz j⁻¹).mpr ⟨jInvChartInf R F j, 1, fun h1 => yz.isPrime.ne_top
-          ((Ideal.eq_top_iff_one _).mpr h1), by simp [coe_jInvChartInf]⟩
+          ((Ideal.eq_top_iff_one _).mpr h1), by simp⟩
         obtain ⟨g, k, hk, e⟩ := (inStalk_iff_fin R F j yx j⁻¹).mp (h j⁻¹ hjz)
         apply hk
         have : k = jChartFin R F j * g := Subtype.ext (by
@@ -564,7 +560,7 @@ theorem toBase_eq_closedPoint_iff [IsLocalRing R] (x : ↥(AlgebraicCurve.TwoCha
     · intro hm
       exact ⟨algebraMap R _ r, 1, fun h1 => y.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr h1), hm, by simp⟩
     · rintro ⟨g, h, hh, hg, e⟩
-      have : algebraMap R ↥(chartAlgFin R F j) r * h = g := Subtype.ext (by simpa using e)
+      have : algebraMap R ↥(chartAlgFin R F j) r * h = g := Subtype.ext (e)
       exact (y.isPrime.mem_or_mem (this ▸ hg)).resolve_right hh
   · have hb : (AlgebraicCurve.TwoChartIntegralModel.toBase R F j).base ((ιInf R F j).base y) =
         PrimeSpectrum.comap (algebraMap R ↥(chartAlgInf R F j)) y := by
@@ -578,7 +574,7 @@ theorem toBase_eq_closedPoint_iff [IsLocalRing R] (x : ↥(AlgebraicCurve.TwoCha
     · intro hm
       exact ⟨algebraMap R _ r, 1, fun h1 => y.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr h1), hm, by simp⟩
     · rintro ⟨g, h, hh, hg, e⟩
-      have : algebraMap R ↥(chartAlgInf R F j) r * h = g := Subtype.ext (by simpa using e)
+      have : algebraMap R ↥(chartAlgInf R F j) r * h = g := Subtype.ext (e)
       exact (y.isPrime.mem_or_mem (this ▸ hg)).resolve_right hh
 
 end ClosedTransport
@@ -644,7 +640,7 @@ theorem mem_ssJSet_iff_of_kronecker
   have hjC : ι j = jqModC (AlgebraicClosure ℚ) := by
     rw [hj]; exact ModularCurve.coeffSemilinearAut.coeffMap_jqModC (algebraMap ℚ (AlgebraicClosure ℚ))
   have hNq : jqNModC (AlgebraicClosure ℚ) (1 * q) = jqNModC (AlgebraicClosure ℚ) q := by
-    simp only [jqNModC, one_mul]
+    simp only [one_mul]
   have hj'C : ι j' = jqNModC (AlgebraicClosure ℚ) (1 * q) := by
     rw [hj', hNq]; exact ModularCurve.coeffSemilinearAut.coeffMap_jqNModC (algebraMap ℚ (AlgebraicClosure ℚ)) q
 
@@ -662,7 +658,7 @@ theorem mem_ssJSet_iff_of_kronecker
   have E : (jF ^ q - j'F) * (jF - j'F ^ q) = ⟨c', hc'B⟩ * (q : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A T j)) := by
     apply hψinj
     have h := congrArg Subtype.val hc
-    simp only [Subring.coe_mul, Subring.coe_natCast, SubmonoidClass.coe_pow, AddSubgroupClass.coe_sub] at h
+    simp only [Subring.coe_mul, SubmonoidClass.coe_pow, AddSubgroupClass.coe_sub] at h
     simp only [map_mul, map_sub, map_pow, map_natCast, RingHom.coe_comp, Function.comp_apply]
     rw [show algebraMap ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A T j) T jF = j from rfl, show algebraMap ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A T j) T j'F = j' from rfl,
       show algebraMap ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A T j) T ⟨c', hc'B⟩ = c' from rfl, hjC, hj'C, hc']

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateOrigin
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KroneckerTransport
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateOrigin
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KroneckerTransport
 
-import Theorems.Thm_ModularCurve_toricPoint_equation
-import Theorems.Thm_ModularCurve_equation_tateBase_iff
-import P2M.Util
+public import Theorems.Thm_ModularCurve_toricPoint_equation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateOrigin_equation
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -156,7 +160,7 @@ theorem cT_sq_div_cube : cT ^ 2 / (1 - cT) ^ 3 = -(single (-3 : ℤ) (1 : ℚ)) 
 theorem coeff_cT_pow (e : ℕ) (n : ℤ) :
     (cT ^ e).coeff n = if n < 0 then 0 else ((e.choose n.natAbs : ℕ) : ℚ) := by
   rw [cT_eq, ← map_pow, show ((1 : PowerSeries ℚ) + PowerSeries.X) ^ e = (((1 + Polynomial.X) ^ e : Polynomial ℚ) : PowerSeries ℚ) by
-    simp [Polynomial.coe_add, Polynomial.coe_pow, Polynomial.coe_one, Polynomial.coe_X], PowerSeries.coeff_coe]
+    simp [Polynomial.coe_add, Polynomial.coe_pow, Polynomial.coe_one], PowerSeries.coeff_coe]
   split_ifs with h
   · rfl
   · rw [Polynomial.coeff_coe, Polynomial.coeff_one_add_X_pow]
@@ -214,7 +218,7 @@ theorem map_px (k : ℕ) : PowerSeries.map φ (px K k) = px K' k := by
 
 theorem map_py (k : ℕ) : PowerSeries.map φ (py K k) = py K' k := by
   ext M; simp only [py, PowerSeries.coeff_map, PowerSeries.coeff_mk]
-  split_ifs <;> simp [map_ofNat]
+  split_ifs <;> simp
 
 theorem laurentMap_tateOriginX : laurentMap (PowerSeries.map φ) (tateOriginX K) = tateOriginX K' := by
   apply HahnSeries.ext; funext n
@@ -353,7 +357,7 @@ theorem swap_tateOriginX : swap ℚ (tateOriginX ℚ) = Xc := by
     congr 1 <;> split_ifs <;> simp
   · rw [coeff_Xc_pos hM]
     have h1 : PowerSeries.coeff M (if n = -2 then (1 : PowerSeries ℚ) else 0) = 0 := by
-      split_ifs <;> simp [PowerSeries.coeff_one, hM]
+      split_ifs <;> simp [hM]
     have h2 : PowerSeries.coeff M (if n = -1 then (1 : PowerSeries ℚ) else 0) = 0 := by
       split_ifs <;> simp [PowerSeries.coeff_one, hM]
     rw [h1, h2, zero_add, zero_add]
@@ -374,21 +378,21 @@ theorem swap_tateOriginY : swap ℚ (tateOriginY ℚ) = Yc := by
       · rw [py, PowerSeries.coeff_mk, if_pos rfl]
     rw [h3, add_zero]
     by_cases ha : n = -3
-    · subst ha; simp [map_neg, map_ofNat]
+    · subst ha; simp [map_neg]
     by_cases hb : n = -2
     · subst hb; simp [map_neg, map_ofNat]
     by_cases hc : n = -1
-    · subst hc; simp [map_neg, map_ofNat]
+    · subst hc; simp [map_neg]
     simp [ha, hb, hc]
   · rw [coeff_Yc_pos hM]
     have h1 : PowerSeries.coeff M (if n = -3 then (-1 : PowerSeries ℚ) else 0) = 0 := by
-      split_ifs <;> simp [PowerSeries.coeff_one, hM]
+      split_ifs <;> simp [hM]
     have h2 : PowerSeries.coeff M (if n = -2 then (-2 : PowerSeries ℚ) else 0) = 0 := by
       split_ifs with h
       · rw [show (-2 : PowerSeries ℚ) = PowerSeries.C (-2 : ℚ) by simp [map_neg, map_ofNat], PowerSeries.coeff_C, if_neg hM]
       · simp
     have h3 : PowerSeries.coeff M (if n = -1 then (-1 : PowerSeries ℚ) else 0) = 0 := by
-      split_ifs <;> simp [PowerSeries.coeff_one, hM]
+      split_ifs <;> simp [hM]
     rw [h1, h2, h3, zero_add, zero_add, zero_add]
     split_ifs <;> simp
 

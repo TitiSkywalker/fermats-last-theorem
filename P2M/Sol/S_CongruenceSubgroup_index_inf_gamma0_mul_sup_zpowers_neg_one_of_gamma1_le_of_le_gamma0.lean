@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_CongruenceSubgroup_relIndex_gamma0_mul_of_prime_of_not_dvd
-import Theorems.Thm_CongruenceSubgroup_relIndex_gamma1_inf_gamma0_mul_of_dvd
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CongruenceSubgroup_relIndex_gamma0_mul_of_prime_of_not_dvd
+public import Theorems.Thm_CongruenceSubgroup_relIndex_gamma1_inf_gamma0_mul_of_dvd
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_index_inf_gamma0_mul_sup_zpowers_neg_one_of_gamma1_le_of_le_gamma0
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.Affine.Point.instFinite instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward
 attribute [-instance] AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -95,7 +100,7 @@ theorem transitive_of_not_dvd (L ℓ : ℕ) [NeZero L] (hℓ : ℓ.Prime) (hℓL
     intro i j
     have h1 : (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod (L * ℓ)) = (t : Matrix (Fin 2) (Fin 2) (ZMod (L * ℓ))) i j := by
       have := congrArg (fun s : SL(2, ZMod (L * ℓ)) => (s : Matrix (Fin 2) (Fin 2) (ZMod (L * ℓ))) i j) hγ
-      simpa using this
+      exact this
     have h2 := congrArg Prod.fst (ht i j)
     rw [← h1] at h2
 
@@ -108,7 +113,7 @@ theorem transitive_of_not_dvd (L ℓ : ℕ) [NeZero L] (hℓ : ℓ.Prime) (hℓL
     intro i j
     have h1 : (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod (L * ℓ)) = (t : Matrix (Fin 2) (Fin 2) (ZMod (L * ℓ))) i j := by
       have := congrArg (fun s : SL(2, ZMod (L * ℓ)) => (s : Matrix (Fin 2) (Fin 2) (ZMod (L * ℓ))) i j) hγ
-      simpa using this
+      exact this
     have h2 := congrArg Prod.snd (ht i j)
     rw [← h1] at h2
     have h3 : (e ((((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod (L * ℓ)))).2 =
@@ -170,7 +175,7 @@ theorem transitive_of_dvd (L ℓ : ℕ) [NeZero L] (hℓ : ℓ.Prime) (hℓL : �
   have hγh : γ * h = g := by
     ext i j'
     fin_cases i <;> fin_cases j' <;>
-      simp [γ, h, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      simp [γ, h, Matrix.mul_apply] <;> ring
   refine ⟨γ, ?_, ?_⟩
   · rw [Gamma1_mem]
     refine ⟨?_, ?_, ?_⟩ <;> simp [γ]

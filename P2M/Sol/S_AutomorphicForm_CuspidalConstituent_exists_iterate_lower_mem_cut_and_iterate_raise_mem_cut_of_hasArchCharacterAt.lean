@@ -1,16 +1,14 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Mathlib
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_eq_rightConv_of_mem_cut
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_rightConv_mem_archCutSubmodule_of_isArchBiFinite
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_eq_rightConv_of_mem_cut
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_iterate_lower_mem_cut_and_iterate_raise_mem_cut_of_hasArchCharacterAt
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -546,7 +544,7 @@ private theorem kr_inv_coe (hw : w.IsReal) (k : rowIsometrySubgroup₀ w.Complet
   refine Matrix.inv_eq_left_inv ?_
   conv_lhs => rw [kr_coe hw k]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith [hab]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> linarith [hab]
 
 private theorem twDir_eq (hw : w.IsReal) (k : rowIsometrySubgroup₀ w.Completion) :
     twDir hw k .H = ((((kr hw k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 0) ^ 2 - (((kr hw k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1) ^ 2) • g5Dir .H +
@@ -1242,9 +1240,9 @@ private theorem step_gen (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 K) K
           else ![(⟨n₁ v hv, π₁ v hv⟩ : ArchRepAt K v), ⟨n₂ v hv, π₂ v hv⟩]) i)
       by_cases hv : v.IsReal
       · rw [dif_pos hv]
-        exact Submodule.mem_iSup_of_mem (0 : Fin 2) (by simpa using hβLmem v hv)
+        exact Submodule.mem_iSup_of_mem (0 : Fin 2) (hβLmem v hv)
       · rw [dif_neg hv]
-        exact Submodule.mem_iSup_of_mem (0 : Fin 2) (by simpa using hπ₁ v hv)
+        exact Submodule.mem_iSup_of_mem (0 : Fin 2) (hπ₁ v hv)
     · show β ∈ ⨆ i : Fin 2, archDualTypeSubmoduleAt K v
         ((if hv : v.IsReal then ![ArchRepAt.ofChar K (χ' v), ArchRepAt.ofChar K (χ v)]
           else ![(⟨n₁ v hv, π₁ v hv⟩ : ArchRepAt K v), ⟨n₂ v hv, π₂ v hv⟩]) i)
@@ -1253,7 +1251,7 @@ private theorem step_gen (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 K) K
         exact Submodule.mem_iSup_of_mem (1 : Fin 2)
           (by simpa using (mem_archDualTypeSubmoduleAt_ofChar_iff K v (χ v) β).mpr (hβR v hv))
       · rw [dif_neg hv]
-        exact Submodule.mem_iSup_of_mem (1 : Fin 2) (by simpa using hπ₂ v hv)
+        exact Submodule.mem_iSup_of_mem (1 : Fin 2) (hπ₂ v hv)
 
   rw [hop]
   have hmemV : rightConv K y' β ∈ V := hV.1.rightConv_mem β tysβ hβf hβb y' hy'V

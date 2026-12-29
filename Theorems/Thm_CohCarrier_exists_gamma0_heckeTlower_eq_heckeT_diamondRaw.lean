@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_gamma0_heckeTlower_eq_heckeT_diamondRaw
+module
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_gamma0_heckeTlower_eq_heckeT_diamondRaw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
 set_option autoImplicit false

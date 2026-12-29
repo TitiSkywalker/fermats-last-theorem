@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
-import Theorems.Thm_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddMonoidHom_natCard_le_pow_finrank_of_apply_eq_self_of_map_pow_smul
+public import Theorems.Thm_Submodule_span_fixedPoints_eq_top_of_frobenius_semilinear_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_natCard_setOf_apply_eq_frobeniusSemilinear_eq_pow_finrank_iInf_range_pow
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem solution
   have hUWsurj : Function.Surjective UW := by
     rintro ⟨w, hw⟩
     obtain ⟨w', hw', h⟩ := hUsurj w hw
-    exact ⟨⟨w', hw'⟩, Subtype.ext (by simpa [UW, LinearMap.restrict_apply] using h)⟩
+    exact ⟨⟨w', hw'⟩, Subtype.ext (by simpa [UW] using h)⟩
   have hUWinj : Function.Injective UW :=
     (LinearMap.injective_iff_surjective (f := UW)).mpr hUWsurj
   set UWe : W ≃ₗ[k] W := LinearEquiv.ofBijective UW ⟨hUWinj, hUWsurj⟩ with hUWe

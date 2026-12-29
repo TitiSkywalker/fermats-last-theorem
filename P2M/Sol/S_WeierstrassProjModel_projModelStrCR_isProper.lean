@@ -1,8 +1,14 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.RingTheory.FiniteType
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_isProper
 
 set_option autoImplicit false
@@ -32,8 +38,7 @@ private theorem finiteType_gradeZero_quotient_of_mk_mem
   have ha : a ∈ Algebra.adjoin (𝒜 0) (s : Set A) := hs.ge Algebra.mem_top
   induction ha using Algebra.adjoin_induction with
   | mem y hy =>
-      exact Algebra.subset_adjoin (by
-        simpa using Finset.mem_image_of_mem (Ideal.Quotient.mk I) hy)
+      exact Algebra.subset_adjoin (Finset.mem_image_of_mem (Ideal.Quotient.mk I) hy)
   | algebraMap r =>
       have hr : Ideal.Quotient.mk I (algebraMap (𝒜 0) A r) ∈ ℬ 0 := hmem0 _ r.2
       exact Subalgebra.algebraMap_mem _ (⟨_, hr⟩ : ℬ 0)
@@ -153,7 +158,7 @@ private theorem gradeZeroQuotAlgHom_injective_iff :
       rw [Ideal.Quotient.eq_zero_iff_mem.mpr haI]
       rfl
     have h2 : (⟨a, ha⟩ : 𝒜 0) = 0 := hinj h1
-    simpa using congrArg Subtype.val h2
+    exact congrArg Subtype.val h2
   · intro h x y hxy
     have hval : Ideal.Quotient.mk I (x : A) = Ideal.Quotient.mk I (y : A) :=
       congrArg Subtype.val hxy
@@ -227,7 +232,7 @@ variable {σ R : Type*} [CommSemiring R]
 private theorem constantCoeff_eq_zero_of_isHomogeneous_of_ne_zero {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) (hn : n ≠ 0) :
     constantCoeff p = 0 :=
-  hp.coeff_eq_zero (by simpa using hn.symm)
+  hp.coeff_eq_zero (hn.symm)
 
 private theorem span_le_ker_constantCoeff_of_forall_constantCoeff_eq_zero
     {S : Set (MvPolynomial σ R)} (h : ∀ p ∈ S, constantCoeff p = 0) :

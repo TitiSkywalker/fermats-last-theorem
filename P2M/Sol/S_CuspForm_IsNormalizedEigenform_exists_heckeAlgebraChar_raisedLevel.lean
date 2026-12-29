@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_EigenformCoefficientRing
-import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_EigenformCoefficientRing
+public import Definitions.Def_FreyPackage_ModMCarrier_OldSublattice
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_primeCoeffsIntegral_of_neZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_exists_heckeAlgebraChar_raisedLevel
 attribute [-simp] PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 

@@ -1,19 +1,24 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Definitions.Def_Algebra_PatchingDatum
-import Theorems.Thm_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
-import Theorems.Thm_MvPowerSeries_isRegular_C_cons_X
-import Theorems.Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import P2M.Util
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Definitions.Def_Algebra_PatchingDatum
+public import Theorems.Thm_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_isRegular_C_cons_X
+public import Theorems.Thm_MvPowerSeries_ofList_C_cons_X_eq_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PatchingLevel_free_and_ker_eq_span
 
 namespace PDescent

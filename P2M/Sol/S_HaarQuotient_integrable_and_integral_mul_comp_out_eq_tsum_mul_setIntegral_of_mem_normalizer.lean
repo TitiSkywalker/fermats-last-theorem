@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_mul_comp_out_eq_tsum_zpow_mul_setLIntegral_of_mem_normalizer
-import Theorems.Thm_HaarQuotient_lintegral_comp_inv_mul_out_eq_mul_lintegral_of_mem_normalizer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_mul_comp_out_eq_tsum_zpow_mul_setLIntegral_of_mem_normalizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_integrable_and_integral_mul_comp_out_eq_tsum_mul_setIntegral_of_mem_normalizer
 
 set_option autoImplicit false
@@ -186,7 +190,7 @@ theorem solution
     ext q; simp [hA_def]
   have hAsucc : ∀ n, A (n + 1) = T.symm ⁻¹' (A n) := by
     intro n; ext q
-    simp only [hA_def, Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [hA_def, Set.mem_setOf_eq]
     have := hmT (T.symm q)
     rw [MeasurableEquiv.apply_symm_apply] at this
     rw [this]; exact add_left_inj 1
@@ -198,7 +202,7 @@ theorem solution
 
   have hΦ' : Summable fun n : ℤ => D ^ n * ‖Φ n‖₊ := by
     rw [← NNReal.summable_coe]
-    simpa using hΦ
+    exact hΦ
   have htsum : (∑' n : ℤ, (D : ℝ≥0∞) ^ n * ‖Φ n‖ₑ) ≠ ∞ := by
     have : ∀ n : ℤ, ((D ^ n * ‖Φ n‖₊ : ℝ≥0) : ℝ≥0∞) = (D : ℝ≥0∞) ^ n * ‖Φ n‖ₑ := fun n => by
       rw [ENNReal.coe_mul, ENNReal.coe_zpow hD₀]
@@ -257,5 +261,5 @@ theorem solution
   rw [hsplit, ← tsum_mul_right]
   refine tsum_congr fun n => ?_
   rw [hI n]
-  simp only [hI_def, hA_def]
+  simp only [hI_def]
   ring

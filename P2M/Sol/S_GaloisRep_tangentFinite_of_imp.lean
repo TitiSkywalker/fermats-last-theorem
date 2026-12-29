@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_tangentFinite_of_imp
 
 open IsLocalRing

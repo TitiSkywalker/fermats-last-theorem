@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_groupCohomology_locRes_extArithLoc_apply_mem_continuousH1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_groupCohomology_locRes_extArithLoc_apply_mem_continuousH1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_locRes_mem_continuousH1_of_mem_continuousH1S
 
 set_option autoImplicit false

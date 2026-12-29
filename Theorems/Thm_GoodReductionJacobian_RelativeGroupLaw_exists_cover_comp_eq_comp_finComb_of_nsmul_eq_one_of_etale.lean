@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_cover_comp_eq_comp_finComb_of_nsmul_eq_one_of_etale
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
+public import P2M.Sol.S_GoodReductionJacobian_RelativeGroupLaw_exists_cover_comp_eq_comp_finComb_of_nsmul_eq_one_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

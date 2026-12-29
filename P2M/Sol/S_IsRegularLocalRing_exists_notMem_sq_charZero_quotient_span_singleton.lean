@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularRing_uniqueFactorizationMonoid_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_exists_notMem_sq_charZero_quotient_span_singleton
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -54,7 +59,7 @@ theorem solution
     · rcases Finset.mem_insert.mp hi with rfl | hi
       · exact absurd rfl hia
       · exact (hTfin.mem_toFinset.mp hi).1.1
-  simp only [Set.mem_iUnion, exists_prop, not_exists, not_and, Finset.coe_insert, Set.mem_insert_iff,
+  simp only [Set.mem_iUnion, exists_prop, not_exists, Finset.coe_insert, Set.mem_insert_iff,
     Set.Finite.coe_toFinset] at hxU
   have hx2 : x ∉ maximalIdeal R ^ 2 := fun h => by
     have := hxU (maximalIdeal R ^ 2)

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_valuationSubring_isDiscreteValuationRing_dominates
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem exists_dvr_of_height_le_one (S : Subring K) [IsNoetherianRing S] [IsFrac
     apply hP0
     rw [← h2]
     ext s
-    simp only [Ideal.under, Ideal.mem_comap, Ideal.mem_bot]
+    simp only [Ideal.mem_comap, Ideal.mem_bot]
     have hinj : Function.Injective (algebraMap (↥S) (↥R₁)) :=
       IsLocalization.injective (↥R₁) P.primeCompl_le_nonZeroDivisors
     exact ⟨fun h => hinj (h.trans (map_zero _).symm), fun h => by rw [h, map_zero]⟩

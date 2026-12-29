@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -80,7 +86,7 @@ def psi : L ⊗[K] A →ₐ[K] (Fin (Module.finrank K L) → A) :=
 
 @[simp] theorem psi_tmul (x : L) (a : A) (i : Fin (Module.finrank K L)) :
     psi K L A σ ι (x ⊗ₜ a) i = ι ((σ ^ (i : ℕ)) x) * a := by
-  simp [psi, Algebra.TensorProduct.lift_tmul]
+  simp [psi]
 
 theorem psi_one_tmul (a : A) : psi K L A σ ι (1 ⊗ₜ a) = fun _ => a := by
   funext i; simp
@@ -91,7 +97,7 @@ theorem psi_smul (a : A) (z : L ⊗[K] A) : psi K L A σ ι (a • z) = a • ps
   | tmul x b =>
       have h : a • (x ⊗ₜ[K] b) = x ⊗ₜ[K] (a * b) := by
         rw [TensorProduct.RightActions.smul_def]
-        simp [TensorProduct.smul_tmul', smul_eq_mul]
+        simp [TensorProduct.smul_tmul']
       rw [h]
       funext i
       simp only [psi_tmul, Pi.smul_apply, smul_eq_mul]
@@ -117,7 +123,7 @@ def aBasis : Module.Basis (Fin (Module.finrank K L)) A (L ⊗[K] A) :=
 
 theorem aBasis_apply (j : Fin (Module.finrank K L)) :
     aBasis K L A j = (Module.finBasis K L j) ⊗ₜ[K] (1 : A) := by
-  simp [aBasis, TensorProduct.RightActions.Algebra.TensorProduct.basis, Algebra.TensorProduct.basis_apply]
+  simp [aBasis, TensorProduct.RightActions.Algebra.TensorProduct.basis]
 
 def dedekindMatrix : Matrix (Fin (Module.finrank K L)) (Fin (Module.finrank K L)) L :=
   Matrix.of fun i j => (σ ^ (i : ℕ)) (Module.finBasis K L j)
@@ -140,8 +146,8 @@ theorem det_dedekindMatrix_ne_zero (hdeg : (Module.finrank K L).Prime) (hσ : σ
   apply (Module.finBasis K L).ext
   intro j
   have hj := congrFun hc j
-  simp only [Matrix.vecMul, dotProduct, dedekindMatrix_apply, Pi.zero_apply] at hj
-  simpa [LinearMap.sum_apply, LinearMap.smul_apply] using hj
+  simp only [Matrix.vecMul, dotProduct, Pi.zero_apply] at hj
+  simpa [LinearMap.sum_apply] using hj
 
 theorem toMatrix_psiLinear :
     LinearMap.toMatrix (aBasis K L A) (Pi.basisFun A (Fin (Module.finrank K L))) (psiLinear K L A σ ι) =

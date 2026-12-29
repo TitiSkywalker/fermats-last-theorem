@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois
 
 set_option autoImplicit false
@@ -450,7 +456,7 @@ theorem mem_inertiaSubgroupIn_iff_forall {K L : Type*} [Field K] [Field L] [Alge
     · have hker : MulSemiringAction.toRingAut (A.decompositionSubgroup K) (IsLocalRing.ResidueField A) d = 1 := hd
       have h1 : d • IsLocalRing.residue A ⟨a, ha⟩ = IsLocalRing.residue A ⟨a, ha⟩ := by
         have := RingEquiv.congr_fun hker (IsLocalRing.residue A ⟨a, ha⟩)
-        simpa using this
+        exact this
       rw [← IsLocalRing.ResidueField.residue_smul] at h1
       rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff] at h1
       have h2 := ValuationSubring.coe_mem_nonunits_iff.mpr h1
@@ -769,7 +775,7 @@ theorem exists_lift_valuation_sub_lt_one_of_mem_inertia (τ : L ≃ₐ[F] L)
         Ideal.Quotient.mk 𝔔 (rshF σ₁ • b) := by
     intro b
     have h := congrArg (fun e => e (Ideal.Quotient.mk 𝔔 b)) ht
-    simp only [Ideal.Quotient.stabilizerHom_apply, hφ] at h
+    simp only [hφ] at h
     exact h
 
   have hσG : rshF ((rshLF (t : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ))⁻¹ * σ₁) =

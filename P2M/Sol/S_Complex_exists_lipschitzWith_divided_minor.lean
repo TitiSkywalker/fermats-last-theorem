@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_lipschitzWith_divided_minor
 
 open Metric
@@ -97,7 +103,7 @@ theorem solution {r : ℕ} {φ : ℂ → Fin r → ℂ} {c : ℂ} {R : ℝ} (hR 
     have h1 := sub_smul_dslope (f p.2) w z
     have h2 := sub_smul_dslope (f p.1) w z
     simp only [smul_eq_mul] at h1 h2
-    simp only [hD, hf] at h1 h2 ⊢
+    simp only [hD] at h1 h2 ⊢
     linear_combination -(φ w p.1) * h1 + φ w p.2 * h2
   · intro w _ p
     simp only [hD, hf, dslope_same]

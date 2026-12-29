@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_finite_and_finsum_ord_eq_finsum_finrank_mul_length_of_ringEquiv_uvCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup
-import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_normalForm
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_neg_sSup_dominantIndices_of_ringEquiv_uvCrossingModel
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_sInf_dominantIndices_of_ringEquiv_uvCrossingModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_finite_and_finsum_ord_eq_finsum_finrank_mul_length_of_ringEquiv_uvCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup
+public import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_normalForm
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_neg_sSup_dominantIndices_of_ringEquiv_uvCrossingModel
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_sInf_dominantIndices_of_ringEquiv_uvCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_residue_nonneg_and_finsum_ord_eq_ord_residue_add_of_ringEquiv_uvCrossingModel_layers
 attribute [-instance] AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Pic.baseChange_mk AlgebraicCurve.Place.forgetConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_symm_apply AlgebraicCurve.Place.ord_forgetConstants AlgebraicCurve.Place.extendConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_apply_toValuationSubring AlgebraicCurve.Place.mem_fiberConstants AlgebraicCurve.Place.restrictConstants_toValuationSubring AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk
@@ -53,13 +58,13 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
   cases n with
   | ofNat i =>
     rw [Int.ofNat_eq_natCast, nfExponent_natCast, nfCoeff_natCast, coeff_inU_add_inV]
-    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, if_true]
+    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, if_false, if_true]
     by_cases hi : i = 0
     · subst hi; simp [hb]
     · simp [hi]
   | negSucc j =>
     rw [nfExponent_negSucc, nfCoeff_negSucc, coeff_inU_add_inV]
-    simp [Finsupp.single_apply]
+    simp
 
 theorem termOrder_natCast (v : W → ℕ∞) (E t : ℕ) (ab : PowerSeries W × PowerSeries W) (i : ℕ) :
     termOrder v E t ab (i : ℤ) = v (PowerSeries.coeff i ab.1) + ((i * t : ℕ) : ℕ∞) := by
@@ -154,12 +159,12 @@ theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]
@@ -242,7 +247,7 @@ theorem le_of_mem_dominantIndices_succ (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t
   have h2 : d ≤ c := by have := hnle m; rw [hd, hc] at this; exact_mod_cast this
   have h1z : (a : ℤ) ≤ b := by exact_mod_cast h1
   have h2z : (d : ℤ) ≤ c := by exact_mod_cast h2
-  simp only [Nat.cast_one, one_mul] at hcz hdz
+  simp only [Nat.cast_one] at hcz hdz
   linarith
 
 theorem sSup_dominantIndices_le_sInf (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E : ℕ) (hE : 1 ≤ E)
@@ -630,7 +635,7 @@ theorem slope_law_layer
       exact finsum_mem_congr rfl fun P hP => by rw [hordf P]; ring
     have hneg : ∑ᶠ P ∈ S, -P.ord (b : F) = -∑ᶠ P ∈ S, P.ord (b : F) := by
       have := (negAddMonoidHom : ℤ →+ ℤ).map_finsum_mem' hsuppB'
-      simpa using this.symm
+      exact this.symm
     rw [hsplit, hneg, hsumA, hsumB, key₁, key₂, EA₁, EB₁, EA₂, EB₂]
     ring
 
@@ -804,7 +809,7 @@ theorem layer_hgen (𝒩₀ : Λ → Subring F) (l₀ l : Λ) (hmono : 𝒩₀ l
       (b : F) ≠ 0 ∧ f * (b : F) = ∑ i, c i • ((a i : ↥(𝒩₀ l)) : F) := by
   intro f
   obtain ⟨n, c, a, b, hb, hf⟩ := hgen₀ f
-  exact ⟨n, c, fun i => ⟨(a i : F), hmono (a i).2⟩, ⟨(b : F), hmono b.2⟩, hb, by simpa using hf⟩
+  exact ⟨n, c, fun i => ⟨(a i : F), hmono (a i).2⟩, ⟨(b : F), hmono b.2⟩, hb, hf⟩
 
 end Layers
 p2m_reactivate "P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_residue_nonneg_and_finsum_ord_eq_ord_residue_add_of_ringEquiv_uvCrossingModel_layers.ModularCurve P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_residue_nonneg_and_finsum_ord_eq_ord_residue_add_of_ringEquiv_uvCrossingModel_layers.ModularCurve.UVCrossingModel"

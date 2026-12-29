@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddCommGroup_exists_mem_torsionBy_smul_eq_of_card_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_exists_basis_smul_eq_of_card_torsionBy
 
 set_option autoImplicit false
@@ -110,14 +115,14 @@ theorem natCard_ker_mulBy (D : LiftData M ℓ r m V V') {j : ℕ} (hj : j ≤ m 
     rw [LinearMap.mem_ker, mulBy_apply] at hw
     rw [mem_torsionBy_iff, natCast_zsmul, ← map_nsmul, hw, map_zero]
   · intro x y h
-    exact Subtype.ext (D.P'.hι (by simpa using congrArg Subtype.val h))
+    exact Subtype.ext (D.P'.hι (congrArg Subtype.val h))
   · rintro ⟨y, hy⟩
     rw [mem_torsionBy_iff, natCast_zsmul] at hy
     have hy' : ℓ ^ (m + 1) • y = 0 := by
       obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le hj
       rw [hk, pow_add, mul_comm, mul_smul, hy, smul_zero]
     obtain ⟨w, hw⟩ := D.P'.exists_eq hy'
-    refine ⟨⟨w, ?_⟩, Subtype.ext (by simpa using hw)⟩
+    refine ⟨⟨w, ?_⟩, Subtype.ext (hw)⟩
     rw [LinearMap.mem_ker, mulBy_apply]
     apply D.P'.hι
     rw [map_nsmul, hw, hy, map_zero]

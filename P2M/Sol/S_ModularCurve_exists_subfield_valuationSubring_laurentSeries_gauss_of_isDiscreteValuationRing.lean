@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing
 
 namespace G4Gauss
@@ -250,7 +256,7 @@ private lemma _root_.G4Gauss.mem_nonunits_iff (hdvr : IsDiscreteValuationRing �
       have hg1 : f * (g : ↥(L₂ A₀)) = 1 := congrArg Subtype.val hg
       have hg2 : (f : LaurentSeries L) * ((g : ↥(L₂ A₀)) : LaurentSeries L) = 1 := by
         have h2 := congrArg (fun w : ↥(L₂ A₀) => (w : LaurentSeries L)) hg1
-        simpa using h2
+        exact h2
       obtain ⟨x', y', hy', h'⟩ := (mem_W₂_iff A₀ hdvr _).mp g.2
       have hyy : y * y' = x * x' := φ_injective A₀ (by
         rw [map_mul, map_mul, ← h, ← h']

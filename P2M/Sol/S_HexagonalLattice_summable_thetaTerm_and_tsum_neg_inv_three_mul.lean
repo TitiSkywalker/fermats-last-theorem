@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ lemma norm_hexThetaTerm (σ : ℂ) (p : ℤ × ℤ) :
 
 lemma sq_add_sq_le_two_mul_form (x y : ℝ) :
     x ^ 2 + y ^ 2 ≤ 2 * (x ^ 2 + x * y + y ^ 2) := by
-  nlinarith [sq_nonneg (x + y)]
+  linarith [sq_nonneg (x + y)]
 
 lemma summable_norm_cexp_neg_quadratic {a : ℂ} (ha : 0 < a.re) (b : ℂ) :
     Summable fun n : ℤ => ‖cexp (-π * a * (n : ℂ) ^ 2 + 2 * π * b * (n : ℂ))‖ := by
@@ -51,7 +57,7 @@ lemma summable_norm_cexp_neg_quadratic {a : ℂ} (ha : 0 < a.re) (b : ℂ) :
       =O[Filter.cocompact ℝ] fun x : ℝ => |x| ^ (-2 : ℝ) :=
     (cexp_neg_quadratic_isLittleO_abs_rpow_cocompact hre (2 * π * b) (-2)).isBigO
   have hZ := hO.comp_tendsto Int.tendsto_coe_cofinite
-  simp only [Function.comp_def, Complex.ofReal_intCast] at hZ
+  simp only [Function.comp_def] at hZ
   exact summable_of_isBigO (Real.summable_abs_int_rpow one_lt_two) hZ
 
 lemma summable_rexp_neg_mul_int_sq {c : ℝ} (hc : 0 < c) :
@@ -97,7 +103,7 @@ lemma re_neg_three_I_mul_div_two {σ : ℂ} (hσ : 0 < σ.im) : 0 < (-3 * I * σ
 lemma im_neg_one_div_three_mul_pos {σ : ℂ} (hσ : 0 < σ.im) : 0 < (-1 / (3 * σ)).im := by
   have h3σ : (3 : ℂ) * σ ≠ 0 := mul_ne_zero (by norm_num) (ne_zero_of_im_pos hσ)
   have him : ((3 : ℂ) * σ).im = 3 * σ.im := by
-    simp [Complex.mul_im]
+    simp
   rw [show (-1 / (3 * σ) : ℂ) = -((3 : ℂ) * σ)⁻¹ by rw [neg_div, one_div]]
   rw [Complex.neg_im, Complex.inv_im, neg_div, neg_neg, him]
   exact div_pos (by linarith) (Complex.normSq_pos.mpr h3σ)

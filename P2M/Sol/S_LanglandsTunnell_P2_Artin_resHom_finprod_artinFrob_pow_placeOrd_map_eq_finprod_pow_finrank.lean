@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_FiniteConorm
-import Theorems.Thm_LanglandsTunnell_P2_Artin_resHom_artinFrob_eq_artinFrob_pow_inertiaDeg
-import Theorems.Thm_M4aHerbrand_Bridge_valued_finiteConorm_apply_and_finprod_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_LanglandsTunnell_P2_Artin_resHom_artinFrob_eq_artinFrob_pow_inertiaDeg
+public import Theorems.Thm_M4aHerbrand_Bridge_valued_finiteConorm_apply_and_finprod_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_P2_Artin_resHom_finprod_artinFrob_pow_placeOrd_map_eq_finprod_pow_finrank
 
 set_option autoImplicit false
@@ -123,7 +127,7 @@ theorem LanglandsTunnell.P2.Artin.resHom_finprod_artinFrob_pow_ramificationIdx_m
 
   have hfib : T.filter (fun w => placeUnder' E F w = v) = (finite_placesOver E F v).toFinset := by
     ext w
-    simp only [Finset.mem_filter, hTdef, Set.Finite.mem_toFinset, Set.mem_setOf_eq, Set.mem_preimage, Function.mem_support]
+    simp only [Finset.mem_filter, hTdef, Set.Finite.mem_toFinset, Set.mem_setOf_eq, Set.mem_preimage]
     constructor
     · exact fun h => h.2
     · intro h; exact ⟨by rw [h]; exact (hmemS v).mp hv, h⟩

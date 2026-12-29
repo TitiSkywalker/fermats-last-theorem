@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
-import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_colFourier23_comm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_colFourier23
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_colFourier23_colFourier23_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_colFourier22_colFourier22_comm
 
 set_option autoImplicit false
@@ -78,7 +83,7 @@ theorem isSchwartzBruhat_lift (φ : M22 → ℂ) (hφ : IsSchwartzBruhat φ) : I
     split_ifs <;> fun_prop
   have hAR : ∀ Y : M23, A (cut v Y, (Y 0 2, Y 1 2)) = Y := by
     intro Y; ext i k
-    simp only [A, cut, Matrix.of_apply]
+    simp only [A, Matrix.of_apply]
     by_cases hk : (k : ℕ) < 2
     · rw [dif_pos hk]; congr 1
     · rw [dif_neg hk]
@@ -115,7 +120,7 @@ theorem colFourier23_lift (η : AddChar F ℂ) (φ : M22 → ℂ) (j : Fin 2) (Y
   rw [colFourier23_apply, lift, colFourier22_apply, ← integral_mul_const]
   congr 1; funext u
   rw [lift, cut_setCol23, setCol23_two, setCol23_two]
-  simp only [cut, Matrix.of_apply, Fin.castSucc]
+  simp only [cut, Matrix.of_apply]
   ring_nf
 
 end CS22

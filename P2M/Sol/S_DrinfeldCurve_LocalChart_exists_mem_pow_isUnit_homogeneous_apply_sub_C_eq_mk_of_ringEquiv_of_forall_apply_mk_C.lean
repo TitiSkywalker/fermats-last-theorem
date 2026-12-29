@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import Theorems.Thm_DrinfeldCurve_LocalChart_coeff_mem_span_of_eq_add_rel_mul_of_forall_coeff_eq_zero
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_apply_mk_X_eq_mk_linearPart_rational_of_ringEquiv_of_forall_apply_mk_C
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+public import Theorems.Thm_DrinfeldCurve_LocalChart_coeff_mem_span_of_eq_add_rel_mul_of_forall_coeff_eq_zero
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_apply_mk_X_eq_mk_linearPart_rational_of_ringEquiv_of_forall_apply_mk_C
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_mem_pow_isUnit_homogeneous_apply_sub_C_eq_mk_of_ringEquiv_of_forall_apply_mk_C
 
 set_option autoImplicit false
@@ -25,15 +30,15 @@ noncomputable abbrev nd (e i : ℕ) : Fin 2 →₀ ℕ :=
   Finsupp.single (0 : Fin 2) i + Finsupp.single (1 : Fin 2) (e - i)
 
 omit W in
-@[scoped simp] theorem nd_zero (e i : ℕ) : nd e i 0 = i := by simp [nd]
+@[scoped simp] theorem nd_zero (e i : ℕ) : nd e i 0 = i := by simp
 
 omit W in
-@[scoped simp] theorem nd_one (e i : ℕ) : nd e i 1 = e - i := by simp [nd]
+@[scoped simp] theorem nd_one (e i : ℕ) : nd e i 1 = e - i := by simp
 
 omit W in
 theorem eq_nd (n : Fin 2 →₀ ℕ) : n = nd (n 0 + n 1) (n 0) := by
   ext j
-  fin_cases j <;> simp [nd]
+  fin_cases j <;> simp
 
 omit W in
 theorem nd_injOn (e : ℕ) : Set.InjOn (nd e) ↑(Finset.range (e + 1)) := by

@@ -1,9 +1,13 @@
-import Mathlib
-import Theorems.Thm_Matrix_exists_eigenvalues_of_henselianLocalRing
-import Theorems.Thm_TaylorWiles_exists_isEigenIdempotent_of_isUnit
-import Theorems.Thm_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
-import Definitions.Def_Deformations_LocalSplitting
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_exists_eigenvalues_of_henselianLocalRing
+public import Theorems.Thm_TaylorWiles_exists_isEigenIdempotent_of_isUnit
+public import Theorems.Thm_Matrix_exists_mulVec_eq_and_isUnit_det_of_isIdempotentElem_of_trace_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq
 
 set_option autoImplicit false
@@ -25,18 +29,18 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R] [HenselianLocalRing R
 
   have hcp : M.charpoly = X ^ 2 - C M.trace * X + C M.det := Matrix.charpoly_fin_two M
   have hmap : (M.charpoly).map (residue R) = X ^ 2 - C (residue R M.trace) * X + C (residue R M.det) := by
-    rw [hcp]; simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+    rw [hcp]; simp [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
   have hprod : (X - C α) * (X - C β) = X ^ 2 - C (α + β) * X + C (α * β) := by
     simp only [map_add, map_mul]; ring
   have heq : X ^ 2 - C (residue R M.trace) * X + C (residue R M.det)
       = X ^ 2 - C (α + β) * X + C (α * β) := by rw [← hmap, hchar, hprod]
   have htr : residue R M.trace = α + β := by
     have h := congrArg (fun P : (ResidueField R)[X] => P.coeff 1) heq
-    simp [coeff_X, coeff_C] at h
+    simp [coeff_X] at h
     linear_combination -h
   have hdet : residue R M.det = α * β := by
     have h := congrArg (fun P : (ResidueField R)[X] => P.coeff 0) heq
-    simpa [coeff_X, coeff_C] using h
+    simpa [coeff_C] using h
 
   obtain ⟨a, d, hadM, hmul, hu, ha, hd⟩ := Matrix.exists_eigenvalues_of_henselianLocalRing M hαβ htr hdet
   obtain ⟨e, he⟩ := TaylorWiles.exists_isEigenIdempotent_of_isUnit hadM hmul hu
@@ -74,7 +78,7 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R] [HenselianLocalRing R
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       ring_nf
     rw [this, key]
-    simp [Finset.smul_sum, smul_smul, Pi.smul_apply]
+    simp [Finset.smul_sum, smul_smul]
   · have hcol : (fun j => Pm j 1) = ww := by ext j; simp [hPm]
     have key : M.mulVec (fun j => Pm j 1) = d • (fun j => Pm j 1) := by rw [hcol, hMw]
     rw [Module.Basis.map_apply, hE, Matrix.toLin_self]
@@ -87,4 +91,4 @@ theorem solution {R : Type u} [CommRing R] [IsLocalRing R] [HenselianLocalRing R
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       ring_nf
     rw [this, key]
-    simp [Finset.smul_sum, smul_smul, Pi.smul_apply]
+    simp [smul_smul, Pi.smul_apply]

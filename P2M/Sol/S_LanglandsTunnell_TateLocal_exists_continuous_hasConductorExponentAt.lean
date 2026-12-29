@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Mathlib.Algebra.Module.CharacterModule
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_continuous_hasConductorExponentAt
 
 set_option autoImplicit false
@@ -139,7 +145,7 @@ theorem solution
     obtain ⟨n, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hx
     rw [AddMonoidHom.mem_ker, ← toMul_eq_one, hφ]
     ext
-    simp only [Units.val_mk0, Units.val_one, zsmul_one, Rat.cast_intCast]
+    simp only [Units.val_one, zsmul_one, Rat.cast_intCast]
     exact Complex.exp_eq_one_iff.mpr ⟨n, by ring⟩
   obtain ⟨e, he_mk⟩ : ∃ e : AddCircle (1 : ℚ) →+ Additive ℂˣ,
       ∀ q : ℚ, e (q : AddCircle (1 : ℚ)) = φ q :=
@@ -151,7 +157,7 @@ theorem solution
     have h1 : Additive.toMul (φ q) = 1 := toMul_eq_one.mpr hq
     rw [hφ] at h1
     have h2 := congrArg Units.val h1
-    simp only [Units.val_mk0, Units.val_one] at h2
+    simp only [Units.val_mk0] at h2
     obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h2
     have h3 : (2 * (Real.pi : ℂ) * Complex.I) * (q : ℂ)
         = (2 * (Real.pi : ℂ) * Complex.I) * (n : ℂ) := by

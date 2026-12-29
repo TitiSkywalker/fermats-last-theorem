@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.FieldTheory.RatFunc.IntermediateField
-import P2M.Util
+module
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.FieldTheory.RatFunc.IntermediateField
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RatFunc_exists_algEquiv_apply_X_eq_moebius
 
 open Polynomial IntermediateField
@@ -18,7 +24,7 @@ theorem moebius_aux (a b c d : K) (hdet : a * d - b * c ≠ 0) :
   have hden : (C c * X + C d : RatFunc K) ≠ 0 := by
     intro h
     have h1 : (C c * X + C d : RatFunc K) = algebraMap K[X] (RatFunc K) (Polynomial.C c * Polynomial.X + Polynomial.C d) := by
-      simp [map_add, map_mul]
+      simp [map_mul]
     rw [h1, map_eq_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))] at h
     have hc : c = 0 := by simpa using congrArg (fun p : K[X] ↦ p.coeff 1) h
     have hd : d = 0 := by simpa using congrArg (fun p : K[X] ↦ p.coeff 0) h
@@ -58,7 +64,7 @@ theorem moebius_aux (a b c d : K) (hdet : a * d - b * c ≠ 0) :
     rw [eq_top_iff, ← RatFunc.adjoin_X (K := K), adjoin_simple_le_iff]
     exact hXmem
   refine ⟨(algEquivOfTranscendental f htr).trans ((equivOfEq htop).trans topEquiv), ?_⟩
-  simp [algEquivOfTranscendental_X]
+  simp
 
 end RatFunc
 

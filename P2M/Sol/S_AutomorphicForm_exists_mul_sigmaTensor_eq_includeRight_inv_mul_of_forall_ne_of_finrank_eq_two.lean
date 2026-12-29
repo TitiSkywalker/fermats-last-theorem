@@ -1,11 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_NumberField_PlaceDecomp_card_tateH0_units_eq_card_and_subsingleton_tateHneg1
-import Theorems.Thm_NumberField_PlaceDecomp_card_over_mul_card_decomp_above
-import Theorems.Thm_NumberField_PlaceDecomp_smul_algebraMap
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Theorems.Thm_NumberField_PlaceDecomp_card_tateH0_units_eq_card_and_subsingleton_tateHneg1
+public import Theorems.Thm_NumberField_PlaceDecomp_card_over_mul_card_decomp_above
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mul_sigmaTensor_eq_includeRight_inv_mul_of_forall_ne_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -247,7 +251,7 @@ theorem nonsplit [Algebra.IsQuadraticExtension K L] (w₁ : HeightOneSpectrum (�
     obtain ⟨y, hy⟩ := exists_prod_smul_eq_of_cls_eq_zero w₁ t ht
     rw [huniv', Finset.prod_pair h1, one_smul] at hy
     have hyv := congrArg (fun u : (w₁.adicCompletion L)ˣ => (u : w₁.adicCompletion L)) hy
-    simp only [Units.val_mul, PlaceDecomp.coe_smul_units, coe_unitIota] at hyv
+    simp only [Units.val_mul, coe_unitIota] at hyv
     obtain ⟨e, he⟩ := psi_w0_surjective (K := K) w₁ (y : w₁.adicCompletion L)
     refine ⟨e, psi_w0_injective w₁ hone ?_⟩
     rw [map_mul, Pi.mul_apply, psi_sigmaTensor, he, psi_includeRight_w0]

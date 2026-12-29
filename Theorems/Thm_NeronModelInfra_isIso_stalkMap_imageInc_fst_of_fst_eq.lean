@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_isIso_stalkMap_imageInc_fst_of_fst_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_isIso_stalkMap_imageInc_fst_of_fst_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

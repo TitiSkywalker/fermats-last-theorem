@@ -1,26 +1,28 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAtComplex_and_continuous_foldr_archDerivAtComplex_of_mem_cut
-import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_peterssonIntegral_self_ne_zero_of_isFundamentalDomain_of_continuous
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_setIntegral_archCasimirAtComplex_mul_conj_eq_and_archDelAt_adjoint_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAtComplex_mul_conj_add_eq_zero_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_archDelAt_Fm_archDelAt_E_add_archDelBarAt_E_archDelBarAt_Fm_eq_of_archDerivAtComplex_iH_eq_smul
-import Theorems.Thm_AutomorphicForm_apply_mul_archComplexGLAt_eq_of_forall_archDerivAtComplex_eq_zero
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_archKCasimirAtComplex_eq_smul_of_archDerivAtComplex_iH_eq_smul_of_compactRaise_eq_zero
-import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_add_archCasimirBarAtComplex_eq_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_norm_foldr_archDerivAtComplex_le_of_mem_cut
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_iH_eq_zero_and_Fm_eq_E_and_iFm_eq_neg_iE_of_hasArchCharacterAtZero_one
-import Theorems.Thm_AutomorphicForm_archDelAt_E_archDelAt_Fm_add_archDelBarAt_Fm_archDelBarAt_E_eq_of_archDerivAtComplex_iH_eq_smul
-import P2M.Util
-import P2M.Derive.D_AutomorphicForm_ArchDirComplex_DecidableEq
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_isArchSmoothAtComplex_and_continuous_foldr_archDerivAtComplex_of_mem_cut
+public import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_peterssonIntegral_self_ne_zero_of_isFundamentalDomain_of_continuous
+public import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_setIntegral_archCasimirAtComplex_mul_conj_eq_and_archDelAt_adjoint_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_archDelAt_Fm_archDelAt_E_add_archDelBarAt_E_archDelBarAt_Fm_eq_of_archDerivAtComplex_iH_eq_smul
+public import Theorems.Thm_AutomorphicForm_apply_mul_archComplexGLAt_eq_of_forall_archDerivAtComplex_eq_zero
+public import Theorems.Thm_AutomorphicForm_archKCasimirAtComplex_eq_smul_of_archDerivAtComplex_iH_eq_smul_of_compactRaise_eq_zero
+public import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_add_archCasimirBarAtComplex_eq_of_isArchSmoothAtComplex
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_exists_forall_norm_foldr_archDerivAtComplex_le_of_mem_cut
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_iH_eq_zero_and_Fm_eq_E_and_iFm_eq_neg_iE_of_hasArchCharacterAtZero_one
+public import Theorems.Thm_AutomorphicForm_archDelAt_E_archDelAt_Fm_add_archDelBarAt_Fm_archDelBarAt_E_eq_of_archDerivAtComplex_iH_eq_smul
+public import P2M.Derive.D_AutomorphicForm_ArchDirComplex_DecidableEq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_neg_le_casimir_re_of_highestWeight_of_isCuspConstituent_of_isComplex
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.whittakerCoefficient_zero NumberField.StandardAddChar.ratArchLine_apply
@@ -387,7 +389,7 @@ theorem pkg2 {x : AdelicGL2 (𝓞 K) K → ℂ}
           add_le_add (mul_le_mul hα (h1 _) (norm_nonneg _) (by norm_num))
             (mul_le_mul hβ (h1 _) (norm_nonneg _) (by norm_num))
       _ = 2 * B := by ring
-  · rw [hD d]; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  · rw [hD d]; simp only [Pi.add_apply, Pi.smul_apply]
     calc ‖α * Dc d (Dc a x) g + β * Dc d (Dc b x) g‖
           ≤ ‖α‖ * ‖Dc d (Dc a x) g‖ + ‖β‖ * ‖Dc d (Dc b x) g‖ := by
           refine (norm_add_le _ _).trans (add_le_add ?_ ?_) <;> rw [norm_mul]
@@ -567,7 +569,7 @@ theorem solution
     have step := integral_congr_ae (μ := (adelicGLHaar (Fin 2) (𝓞 K) K).restrict 𝓕) (Filter.Eventually.of_forall hRpt)
     rw [step, integral_add' ((((i1.sub i2).sub i3).sub i4).sub i5) i6, integral_sub' (((i1.sub i2).sub i3).sub i4) i5,
       integral_sub' ((i1.sub i2).sub i3) i4, integral_sub' (i1.sub i2) i3, integral_sub' i1 i2]
-    simp only [hf1, hf2, hf3, hf4, hf5, hf6]
+    simp only [hf2, hf3, hf4, hf5, hf6]
     rw [integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul,
       integral_const_mul, U6C.setIntegral_mul_conj_self_eq, ← hr, qH]
     linear_combination (-(1 / 8 : ℂ)) * qU - (1 / 8 : ℂ) * qV
@@ -585,13 +587,13 @@ theorem solution
   rw [hcast] at hint
   have hre := congrArg Complex.re hint
   simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im,
-    mul_zero, sub_zero, Complex.add_im] at hre
+    sub_zero, Complex.add_im] at hre
   norm_num at hre
 
   by_contra hneg
   push_neg at hneg
   have h1 : (lam.re + ((n : ℝ) ^ 2 + 2 * (n : ℝ)) / 16) * r < 0 := mul_neg_of_neg_of_pos (by linarith) hrpos
-  nlinarith [hre, hrH0, hrU0, hrV0, h1]
+  linarith [hre, hrH0, hrU0, hrV0, h1]
 
 end
 p2m_reactivate "P2MW.S_AutomorphicForm_CuspidalConstituent_neg_le_casimir_re_of_highestWeight_of_isCuspConstituent_of_isComplex.U6C"

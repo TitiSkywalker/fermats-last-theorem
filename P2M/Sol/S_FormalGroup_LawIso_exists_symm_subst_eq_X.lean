@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_LawIso_exists_symm_subst_eq_X
 
 set_option autoImplicit false
@@ -76,8 +82,7 @@ theorem solution
     rw [hvec]
     have e' : G.toPowerSeries =
         PowerSeries.subst (MvPowerSeries.subst
-          (fun t : Fin 2 => LawHom.substX t (PowerSeries.substInvOfIsUnit ψ.series hu)) F.toPowerSeries) ψ.series := by
-      simpa using e.symm
+          (fun t : Fin 2 => LawHom.substX t (PowerSeries.substInvOfIsUnit ψ.series hu)) F.toPowerSeries) ψ.series := e.symm
     rw [e', ← PowerSeries.subst_comp_subst_apply hsP hMvF, hleft, PowerSeries.subst_X hMvF]
   ·
     show IsUnit (PowerSeries.coeff 1 (PowerSeries.substInvOfIsUnit ψ.series hu))

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_OccurrenceStatement_three_dvd_natCast_sub_chiNegThree_cast
 
 open EisensteinWeightOne

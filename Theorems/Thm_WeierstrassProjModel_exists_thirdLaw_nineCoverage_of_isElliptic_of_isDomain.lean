@@ -1,7 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.Noetherian.Defs
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_exists_thirdLaw_nineCoverage_of_isElliptic_of_isDomain
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Mathlib.RingTheory.Noetherian.Defs
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_exists_thirdLaw_nineCoverage_of_isElliptic_of_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] WeierstrassProjModel.kw_lrThird_substHom_X
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel

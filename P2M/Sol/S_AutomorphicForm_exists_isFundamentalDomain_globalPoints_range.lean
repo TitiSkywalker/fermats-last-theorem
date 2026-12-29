@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -108,7 +111,7 @@ private theorem measurableSet_detSlab (F : Type) [Field F] [NumberField F] (a b 
       {g : AdelicGL2 (𝓞 F) F | ideleNorm F (Matrix.GeneralLinearGroup.det g) ∈ Icc a b} \
         {g : AdelicGL2 (𝓞 F) F | ideleNorm F (Matrix.GeneralLinearGroup.det g) ∈ Icc b b} := by
     ext g
-    simp only [detSlab, mem_setOf_eq, mem_diff, mem_Ico, mem_Icc]
+    simp only [detSlab, mem_setOf_eq, mem_diff, mem_Ico]
     constructor
     · rintro ⟨h₁, h₂⟩
       exact ⟨⟨h₁, h₂.le⟩, fun h => absurd h.1 (not_le.2 h₂)⟩
@@ -136,7 +139,7 @@ private theorem detSlab_dyadic_disjoint (F : Type) [Field F] [NumberField F] (k 
     (x : AdelicGL2 (𝓞 F) F) (hk : x ∈ detSlab F ((2 : ℝ) ^ k) ((2 : ℝ) ^ (k + 1))) :
     x ∉ detSlab F ((2 : ℝ) ^ l) ((2 : ℝ) ^ (l + 1)) := by
   intro hl
-  simp only [detSlab, mem_setOf_eq, mem_Ico] at hk hl
+  simp only [detSlab, mem_setOf_eq] at hk hl
   rcases hkl.lt_or_gt with h | h
   · have : (2 : ℝ) ^ (k + 1) ≤ (2 : ℝ) ^ l := zpow_le_zpow_right₀ one_le_two (by omega)
     linarith [hk.2, hl.1]

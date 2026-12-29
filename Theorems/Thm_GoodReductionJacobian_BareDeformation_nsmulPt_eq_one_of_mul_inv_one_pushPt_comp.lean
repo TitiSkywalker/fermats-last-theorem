@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_BareDeformation_nsmulPt_eq_one_of_mul_inv_one_pushPt_comp
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_BareDeformation_nsmulPt_eq_one_of_mul_inv_one_pushPt_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

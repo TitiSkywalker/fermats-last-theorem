@@ -1,7 +1,13 @@
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import P2M.Util
+module
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedPicture_quantisedMinor_annihilates_lowest_of_matched
 
 set_option autoImplicit false
@@ -963,8 +969,7 @@ private theorem block_nu12_one
       MvPolynomial.eval k (MvPolynomial.pderiv (2, 1) (act ν₁₂ 1 1 (1 : MvPolynomial (Fin 3 × Fin 3) ℂ))) =
         -2*k (2, 1) + 2*I*k (2, 1)*(τ₃ : ℂ) := by
     simp only [act, ν₁₂, Fin.sum_univ_three, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, map_neg,
-      MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
+      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
       MvPolynomial.pderiv_C, Derivation.map_one_eq_zero, Pi.single_apply, Prod.mk.injEq,
       smul_eq_mul, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero,
       Fin.reduceEq, Fin.reduceLT, lt_self_iff_false, Fin.zero_lt_one, if_true, if_false, and_true]
@@ -983,7 +988,7 @@ private theorem block_nu12_one
   simp only [act, ν₁₂, Fin.sum_univ_three, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_sub, map_mul, map_neg,
     MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.map_one_eq_zero, map_one, map_zero,
-    mul_one, mul_zero, zero_mul, add_zero, zero_add, Fin.reduceLT, lt_self_iff_false,
+    mul_zero, zero_mul, add_zero, zero_add, Fin.reduceLT, lt_self_iff_false,
     Fin.zero_lt_one, if_true, if_false, c', eA, eB, eA00, eA01, eA02, eA10, eA11, eA12, eA20, eA21,
     eA22, eB00, eB01, eB02, eB10, eB11, eB12, eB20, eB21, eB22]
   linear_combination kill_nu12_one (τ : ℂ) (τ₃ : ℂ) k hk
@@ -1096,7 +1101,7 @@ private theorem block_nu12_x20
       Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, map_neg,
       MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
       MvPolynomial.pderiv_C, Derivation.map_one_eq_zero, Pi.single_apply, Prod.mk.injEq,
-      smul_eq_mul, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero,
+      smul_eq_mul, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero,
       Fin.reduceEq, Fin.reduceLT, lt_self_iff_false, Fin.zero_lt_one, if_true, if_false, and_self,
       and_true, and_false]
     ring
@@ -1104,8 +1109,7 @@ private theorem block_nu12_x20
       MvPolynomial.eval k (MvPolynomial.pderiv (2, 1) (act ν₁₂ 1 2 (MvPolynomial.X (2, 0)))) =
         k (0, 0)*k (0, 2) + k (1, 0)*k (1, 2) - k (2, 0)*k (2, 2) + I*k (2, 0)*k (2, 2)*(τ₃ : ℂ) := by
     simp only [act, ν₁₂, Fin.sum_univ_three, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, map_neg,
-      MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
+      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
       MvPolynomial.pderiv_C, Derivation.map_one_eq_zero, Pi.single_apply, Prod.mk.injEq,
       smul_eq_mul, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero,
       Fin.reduceEq, Fin.reduceLT, lt_self_iff_false, Fin.zero_lt_one, if_true, if_false, and_self,
@@ -1115,8 +1119,7 @@ private theorem block_nu12_x20
       MvPolynomial.eval k (MvPolynomial.pderiv (2, 2) (act ν₁₂ 1 2 (MvPolynomial.X (2, 0)))) =
         -k (2, 0)*k (2, 1) + I*k (2, 0)*k (2, 1)*(τ₃ : ℂ) := by
     simp only [act, ν₁₂, Fin.sum_univ_three, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, map_neg,
-      MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
+      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
       MvPolynomial.pderiv_C, Derivation.map_one_eq_zero, Pi.single_apply, Prod.mk.injEq,
       smul_eq_mul, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero,
       Fin.reduceEq, Fin.reduceLT, lt_self_iff_false, Fin.zero_lt_one, if_true, if_false, and_self,
@@ -1148,7 +1151,7 @@ private theorem block_nu12_x20
       MvPolynomial.eval k (MvPolynomial.pderiv (0, 1) (act ν₁₂ 1 1 (MvPolynomial.X (2, 0)))) =
         k (0, 0)*k (2, 1) + k (0, 1)*k (2, 0) + 2*I*k (0, 1)*k (2, 0)*(τ : ℂ) := by
     simp only [act, ν₁₂, Fin.sum_univ_three, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, map_neg,
+      Matrix.cons_val_two, Matrix.tail_cons, map_add, map_mul, map_neg,
       MvPolynomial.eval_X, MvPolynomial.eval_C, Derivation.leibniz, MvPolynomial.pderiv_X,
       MvPolynomial.pderiv_C, Derivation.map_one_eq_zero, Pi.single_apply, Prod.mk.injEq,
       smul_eq_mul, map_one, map_zero, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero,

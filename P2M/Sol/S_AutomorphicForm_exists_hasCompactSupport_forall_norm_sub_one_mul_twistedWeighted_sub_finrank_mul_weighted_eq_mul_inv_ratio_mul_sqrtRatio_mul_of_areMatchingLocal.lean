@@ -1,26 +1,20 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_AutomorphicForm_exists_hasCompactSupport_forall_norm_sub_le_forall_ratio_mul_sqrtRatio_mul_twistedWeighted_sub_finrank_mul_weighted_eq_of_areMatchingLocal
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_eq_of_norm_sub_le_mul_norm_one_sub_forall_ratio_mul_sqrtRatio_mul_twistedWeighted_sub_finrank_mul_weighted_eq_of_areMatchingLocal
-import Theorems.Thm_AutomorphicForm_exists_eq_diagUnits2_of_normString_eq_toTensorGL_diagUnits2
-import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_exists_hasCompactSupport_forall_norm_sub_le_forall_ratio_mul_sqrtRatio_mul_twistedWeighted_sub_finrank_mul_weighted_eq_of_areMatchingLocal
+public import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_hasCompactSupport_forall_norm_sub_one_mul_twistedWeighted_sub_finrank_mul_weighted_eq_mul_inv_ratio_mul_sqrtRatio_mul_of_areMatchingLocal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
@@ -110,7 +104,7 @@ theorem isOpen_annulus {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) (hc₂ : 0 < c₂) :
     exact (IsUltrametricDist.isClosed_ball (0 : F) c₁).isOpen_compl
   have h2 : IsOpen {x : F | ‖x‖ ≤ c₂} := by
     have : {x : F | ‖x‖ ≤ c₂} = closedBall (0 : F) c₂ := by
-      ext x; simp [mem_closedBall, dist_zero_right]
+      ext x; simp [dist_zero_right]
     rw [this]
     exact IsUltrametricDist.isOpen_closedBall (0 : F) hc₂.ne'
   exact (h1.preimage Units.continuous_val).inter (h2.preimage Units.continuous_val)
@@ -147,7 +141,7 @@ theorem patch (ΨR ΨL : Fˣ × Fˣ → ℂ) (U : Set Fˣ) (hU : U ∈ 𝓝 (1 :
   have hr₁1 : r₁ < 1 := lt_of_le_of_lt hr₁h (by norm_num)
   set U₁ : Set Fˣ := (Units.val : Fˣ → F) ⁻¹' closedBall (1 : F) r₁ with hU₁def
   have memU₁ : ∀ t : Fˣ, t ∈ U₁ ↔ ‖(t : F) - 1‖ ≤ r₁ := fun t => by
-    simp [hU₁def, mem_closedBall, dist_eq_norm]
+    simp [hU₁def, dist_eq_norm]
   have hU₁U : U₁ ⊆ U := fun t ht => hr₁U t ((memU₁ t).1 ht)
   have h1U₁ : (1 : Fˣ) ∈ U₁ := (memU₁ 1).2 (by simp [hr₁.le])
   have hU₁open : IsOpen U₁ := (IsUltrametricDist.isOpen_closedBall (1 : F) hr₁.ne').preimage Units.continuous_val
@@ -486,7 +480,7 @@ theorem solution
     apply Units.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.mul_apply, Fin.sum_univ_two]
   have hElem : ∀ uv zv : (v.adicCompletion K)ˣ,
       (uv : v.adicCompletion K) = ((((Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v →
       (zv : v.adicCompletion K) = (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v →
@@ -496,7 +490,7 @@ theorem solution
     rw [AutomorphicForm.coe_finComponent_glFin_centralScalar_mul_diagUnits2]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, huv, hzv, h1v, h1v', Matrix.mul_apply,
+      simp [diagUnits2, Matrix.GeneralLinearGroup.scalar, huv, hzv, h1v, h1v', Matrix.mul_apply,
         Fin.sum_univ_two]
   have huv : ((Units.map (AutomorphicForm.adelePlaceAlgHom K v).toRingHom.toMonoidHom (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) : (v.adicCompletion K)ˣ) : v.adicCompletion K) =
       ((((Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v := by

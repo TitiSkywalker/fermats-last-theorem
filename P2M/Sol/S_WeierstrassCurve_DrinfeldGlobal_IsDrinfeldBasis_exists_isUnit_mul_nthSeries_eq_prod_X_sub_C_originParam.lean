@@ -1,21 +1,25 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_map_ideal_comap_ker_eq_ker
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_map_ker_eq_span_X_sub_C_originParam
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_map_ideal_comap_ker_eq_top_of_not_reducesToOrigin
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_map_ideal_comap_torsionIdeal_eq_span_nthSeries
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comap_ker_graphOver_toPullbackId
-import Theorems.Thm_PowerSeries_exists_isUnit_mul_eq_prod_X_sub_C_of_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_IsOriginChartSection_map_ideal_comap_ker_eq_ker
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_map_ker_eq_span_X_sub_C_originParam
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_map_ideal_comap_ker_eq_top_of_not_reducesToOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_map_ideal_comap_torsionIdeal_eq_span_nthSeries
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comap_ker_graphOver_toPullbackId
+public import Theorems.Thm_PowerSeries_exists_isUnit_mul_eq_prod_X_sub_C_of_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_exists_isUnit_mul_nthSeries_eq_prod_X_sub_C_originParam
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv MvFormalGroup.instIsCommOfFormalGroup
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq WeierstrassProjModel.kw_lrThird_substHom_X MvFormalGroup.Hom.toPowerSeries_sub MvFormalGroup.linearPartHom_intCast MvFormalGroup.constantCoeff_negSeries MvFormalGroup.toPowerSeries_invHom MvFormalGroup.linearPartHom_neg MvFormalGroup.End.toPowerSeries_sub MvFormalGroup.End.toPowerSeries_neg MvFormalGroup.constantCoeff_invSeries MvFormalGroup.negApprox_zero MvFormalGroup.Hom.toPowerSeries_neg MvFormalGroup.Hom.toPowerSeries_neg' MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast MvFormalGroup.mk.injEq MvFormalGroup.nthSeries_zero MvFormalGroup.Hom.mk.sizeOf_spec MvFormalGroup.Hom.mk.injEq MvFormalGroup.mk.sizeOf_spec MvFormalGroup.e3_one MvFormalGroup.e3_zero MvFormalGroup.e3_two
@@ -32,7 +36,7 @@ namespace DivisorAtOAux
 theorem prod_fin_divMod {M : Type*} [CommMonoid M] (q : ℕ) (g : ℕ × ℕ → M) :
     ∏ i : Fin (q * q), g (i.val / q, i.val % q) = ∏ ab ∈ Finset.range q ×ˢ Finset.range q, g ab := by
   rw [Fintype.prod_equiv finProdFinEquiv.symm (fun i : Fin (q * q) => g (i.val / q, i.val % q))
-    (fun x : Fin q × Fin q => g ((x.1 : ℕ), (x.2 : ℕ))) (fun i => by simp [finProdFinEquiv_symm_apply]),
+    (fun x : Fin q × Fin q => g ((x.1 : ℕ), (x.2 : ℕ))) (fun i => by simp),
     Fintype.prod_prod_type, Finset.prod_product]
   rw [← Fin.prod_univ_eq_prod_range (fun a => ∏ b ∈ Finset.range q, g (a, b)) q]
   refine Finset.prod_congr rfl fun a _ => ?_

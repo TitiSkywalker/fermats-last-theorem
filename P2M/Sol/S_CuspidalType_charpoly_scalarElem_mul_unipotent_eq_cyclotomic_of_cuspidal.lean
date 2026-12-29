@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_charpoly_scalarElem_mul_unipotent_eq_cyclotomic_of_cuspidal
 
 set_option autoImplicit false
@@ -18,13 +24,13 @@ theorem unipotent_add (s t : ZMod q) :
     unipotent q (s + t) = unipotent q s * unipotent q t := by
   apply Units.ext
   ext i j
-  simp only [Units.val_mul, unipotent_val]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  simp only [Units.val_mul]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
   apply Units.ext
   ext i j
-  simp only [unipotent_val, Units.val_one]
+  simp only [Units.val_one]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem unipotent_nsmul (n : ℕ) (t : ZMod q) :
@@ -40,8 +46,8 @@ theorem diagElem_mul_unipotent (a : (ZMod q)ˣ) (t : ZMod q) :
     diagElem q a * unipotent q t = unipotent q ((a : ZMod q) * t) * diagElem q a := by
   apply Units.ext
   ext i j
-  simp only [Units.val_mul, unipotent_val, diagElem_val]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Units.val_mul, diagElem_val]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem unipotent_units_mul (a : (ZMod q)ˣ) (t : ZMod q) :
     unipotent q ((a : ZMod q) * t) = diagElem q a * unipotent q t * (diagElem q a)⁻¹ := by

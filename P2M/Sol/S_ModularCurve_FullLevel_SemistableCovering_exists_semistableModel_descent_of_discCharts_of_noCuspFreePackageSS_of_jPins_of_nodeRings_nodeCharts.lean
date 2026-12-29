@@ -1,31 +1,19 @@
-import Theorems.Thm_ModularCurve_FullLevel_exists_semistableScheme_descent_of_valuationSubrings_and_smoothLocus_iff_of_isUnit_width_jDich
-import Theorems.Thm_AlgebraicCurve_existsUnique_point_localRing_eq_and_specializes_closedPoint_and_forall_eq_of_isProper_of_isIntegrallyClosed
-import Theorems.Thm_AlgebraicCurve_exists_smoothPointRing_mem_iff_and_locality_and_residue_surjective_of_mem_smoothLocus_of_isProper
-import Theorems.Thm_AlgebraicCurve_exists_nodeRing_coords_and_branch_unique_and_residue_surjective_of_ringEquiv_adicCompletion_stalk_of_isUnit_of_isIntegrallyClosed
-import Theorems.Thm_AlgebraicCurve_exists_smoothCentre_of_isResidueDisc_of_reads_smooth
-import Theorems.Thm_ModularCurve_ssPlaces_nonempty
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_eq_of_specializes_of_forall_residue_mem_valuationSubring_of_isCurveOver_residue
-import Theorems.Thm_ModularCurve_FullLevel_SemistableCovering_exists_node_forall_mem_annulus_dom_iff_of_charts_eq_smoothFibres_of_annulusFibre_of_nodeFibre
-import Theorems.Thm_AlgebraicCurve_Place_forall_localSubring_iff_forall_localization
-import Theorems.Thm_AlgebraicGeometry_mem_localRing_node_iff_exists_mul_eq_of_nodeChart_of_forall_not_dominates
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringNaturality
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringGuards
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Theorems.Thm_AlgebraicCurve_exists_smoothPointPackage_localRing_of_mem_smoothLocus_of_isProper
-import Theorems.Thm_AlgebraicCurve_exists_closedPoint_specializes_reads_and_unique_of_isProper
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_FullLevel_exists_semistableScheme_descent_of_valuationSubrings_and_smoothLocus_iff_of_isUnit_width_jDich
+public import Theorems.Thm_AlgebraicCurve_existsUnique_point_localRing_eq_and_specializes_closedPoint_and_forall_eq_of_isProper_of_isIntegrallyClosed
+public import Theorems.Thm_AlgebraicCurve_exists_smoothPointRing_mem_iff_and_locality_and_residue_surjective_of_mem_smoothLocus_of_isProper
+public import Theorems.Thm_AlgebraicCurve_exists_nodeRing_coords_and_branch_unique_and_residue_surjective_of_ringEquiv_adicCompletion_stalk_of_isUnit_of_isIntegrallyClosed
+public import Theorems.Thm_AlgebraicCurve_exists_smoothCentre_of_isResidueDisc_of_reads_smooth
+public import Theorems.Thm_AlgebraicCurve_eq_of_specializes_of_forall_residue_mem_valuationSubring_of_isCurveOver_residue
+public import Theorems.Thm_ModularCurve_FullLevel_SemistableCovering_exists_node_forall_mem_annulus_dom_iff_of_charts_eq_smoothFibres_of_annulusFibre_of_nodeFibre
+public import Theorems.Thm_AlgebraicCurve_Place_forall_localSubring_iff_forall_localization
+public import Theorems.Thm_AlgebraicGeometry_mem_localRing_node_iff_exists_mul_eq_of_nodeChart_of_forall_not_dominates
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_SemistableCovering_exists_semistableModel_descent_of_discCharts_of_noCuspFreePackageSS_of_jPins_of_nodeRings_nodeCharts
 attribute [-instance] AlgebraicClosure.Rat.isGalois AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime
 attribute [-instance] AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid CuspForm.GammaH_finiteIndex ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -83,8 +71,8 @@ theorem exists_mul_mem_valuationSubring {L : Type*} [Field L] (A : ValuationSubr
   rcases ValuationSubring.mem_or_inv_mem A c with h | h
   · exact ⟨1, by simp, by simpa using h⟩
   · by_cases hc : c = 0
-    · exact ⟨1, by simp, by simp [hc, A.zero_mem]⟩
-    · exact ⟨⟨c⁻¹, h⟩, by simp [hc], by simp [mul_inv_cancel₀ hc, A.one_mem]⟩
+    · exact ⟨1, by simp, by simp [hc]⟩
+    · exact ⟨⟨c⁻¹, h⟩, by simp [hc], by simp [mul_inv_cancel₀ hc]⟩
 
 theorem exists_frac_of_span {L F : Type*} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
     (N₀ : Subring F) (T : Subring F)
@@ -166,7 +154,7 @@ theorem mem_of_package_of_mem_or_inv_mem {L : Type*} [Field L] {A : ValuationSub
       obtain ⟨w, hw⟩ := hunit.exists_right_inv
       have h1 : (g⁻¹ : F) * (w : F) = 1 := by
         have := congrArg Subtype.val hw
-        simpa using this
+        exact this
       have hw' : (w : F) = g := by
         calc (w : F) = g * (g⁻¹ * (w : F)) := by rw [← mul_assoc, mul_inv_cancel₀ hg0, one_mul]
           _ = g := by rw [h1, mul_one]
@@ -239,7 +227,7 @@ theorem false_of_residue_eq_zero_of_mul_eq_one {L : Type*} [Field L] {A : Valuat
     [Algebra L F] {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
     (R : RegularProlongation A F Fbar) (t g : F) (ht : t ∈ R.integers) (hg : g ∈ R.integers)
     (h0 : R.residue ⟨t, ht⟩ = 0) (h1 : t * g = 1) : False := by
-  have hmul : (⟨t, ht⟩ : R.integers) * ⟨g, hg⟩ = 1 := Subtype.ext (by simpa using h1)
+  have hmul : (⟨t, ht⟩ : R.integers) * ⟨g, hg⟩ = 1 := Subtype.ext (h1)
   have hu : IsUnit (⟨t, ht⟩ : R.integers) := IsUnit.of_mul_eq_one _ hmul
   exact R.residue_ne_zero_of_isUnit hu h0
 
@@ -259,7 +247,7 @@ theorem exists_mul_eq_one_of_isUnit {F : Type*} [Field F] (N : Subring F) (u : N
   refine ⟨((v⁻¹ : Nˣ) : N), ((v⁻¹ : Nˣ) : N).2, ?_⟩
   have := congrArg Subtype.val v.mul_inv
   rw [hv] at this
-  simpa using this
+  exact this
 
 theorem residue_ne_zero_of_ord_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) (g : F)
     (h : v.ord g = 1) : g ≠ 0 := by
@@ -292,7 +280,7 @@ theorem integers_eq_of_le {L : Type*} [Field L] {A : ValuationSubring L} {F : Ty
   have hvinv : (((v⁻¹ : R₁.integersˣ) : R₁.integers) : F) = (c • f⁻¹)⁻¹ := by
     have h1 := congrArg Subtype.val v.mul_inv
     rw [hv] at h1
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [MulMemClass.coe_mul] at h1
     exact ((mul_eq_one_iff_inv_eq₀ (by
       intro h0; rw [h0, zero_mul] at h1; exact zero_ne_one h1)).mp h1).symm
   have hcR2 : algebraMap L F c ∈ R₂.integers := by
@@ -628,14 +616,14 @@ theorem false_of_chart_dominates_nodeRing
     exact (maximalIdeal ↥A).mul_mem_right _ hgm
   have hPdom : P ∈ dom := hmem P ⟨fun f hf => (key f hf).1, fun f hfnu => by
     obtain ⟨-, h, hm⟩ := key (f : F) f.2
-    exact ⟨h, hm f.2 (by simpa using hfnu)⟩⟩
+    exact ⟨h, hm f.2 (hfnu)⟩⟩
   exact hdisj P Q hQN hP hPdom
 
 theorem finite_setOf_ord_ne_zero' {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F]
     (t : F) (ht : t ≠ 0) : {w : Place K F | w.ord t ≠ 0}.Finite := by
   obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) t ht
   refine D.finite_support.subset (fun w hw => ?_)
-  simp only [Function.mem_support, Set.mem_setOf_eq] at hw ⊢
+  simp only [Function.mem_support] at hw ⊢
   rwa [hD w]
 
 theorem mem_and_not_isUnit_of_ord_pos {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
@@ -1059,7 +1047,7 @@ theorem solution
       congrArg Subtype.val hmn
     have h2 : (((m : ↥A)) : AlgebraicClosure ℚ) = (((n : ↥A)) : AlgebraicClosure ℚ) := by
       have := congrArg (fun z : ↥A => (z : AlgebraicClosure ℚ)) h1
-      simpa using this
+      exact this
     exact_mod_cast h2
   have hpr_closed : ∀ x : X, toBase.base x = closedPoint ↥A → toBase₀.base (pr.base x) = closedPoint A₀ := by
     intro x hx

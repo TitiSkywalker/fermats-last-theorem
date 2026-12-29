@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
-import Theorems.Thm_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_isPreconnected_genericFibre
+public import Theorems.Thm_AlgebraicGeometry_exists_specializes_closedFibre_of_smooth_of_isPreconnected
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIntegral_pullback_and_exists_generic_closedFibre_of_isLocalization_atPrime
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem solution
   have hc : ∀ y : ↥(pullback g ιR), g.base ((pullback.fst g ιR).base y) = ιR.base ((pullback.snd g ιR).base y) := by
     intro y
     have := congrArg (fun k : pullback g ιR ⟶ Spec (CommRingCat.of ℤ) => k.base y) (pullback.condition (f := g) (g := ιR))
-    simpa [Scheme.Hom.comp_base, TopCat.comp_app] using this
+    simpa [TopCat.comp_app] using this
 
   have hfib : ∀ s : ↥(Spec (CommRingCat.of R)),
       (pullback.fst g ιR).base '' {y | (pullback.snd g ιR).base y = s} = g.base ⁻¹' {ιR.base s} := by
@@ -54,7 +59,7 @@ theorem solution
   have hge : ∀ t : ↥(Spec (CommRingCat.of ℤ)), g.base (e.base t) = t := by
     intro t
     have := congrArg (fun k : Spec (CommRingCat.of ℤ) ⟶ Spec (CommRingCat.of ℤ) => k.base t) he
-    simpa [Scheme.Hom.comp_base, TopCat.comp_app] using this
+    simpa [TopCat.comp_app] using this
   have hsec : ∀ s : ↥(Spec (CommRingCat.of R)), ∃ y : ↥(pullback g ιR), (pullback.snd g ιR).base y = s := by
     intro s
     obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback (f := g) (g := ιR) (e.base (ιR.base s)) s
@@ -78,7 +83,7 @@ theorem solution
       {y | (pullback.snd g ιR).base y = (⊥ : PrimeSpectrum R)} := by
     rw [Scheme.Pullback.range_fst]
     ext y
-    simp only [Set.mem_preimage, Set.mem_range, Set.mem_setOf_eq]
+    simp only [Set.mem_range, Set.mem_setOf_eq]
     constructor
     · rintro ⟨q, hq⟩; rw [← hq, hKpt]
     · intro hy; exact ⟨(⊥ : PrimeSpectrum ℚ), by rw [hKpt]; exact hy.symm⟩

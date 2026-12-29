@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
-import P2M.Sol.S_ValuationRing_exists_algHom_apply_eq_pow_digitSum_mul_of_forall_pow_eq_mul
+module
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import P2M.Util
+public import P2M.Sol.S_ValuationRing_exists_algHom_apply_eq_pow_digitSum_mul_of_forall_pow_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

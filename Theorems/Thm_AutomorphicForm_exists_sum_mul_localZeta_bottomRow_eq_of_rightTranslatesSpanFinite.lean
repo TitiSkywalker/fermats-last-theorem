@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_sum_mul_localZeta_bottomRow_eq_of_rightTranslatesSpanFinite
+module
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_sum_mul_localZeta_bottomRow_eq_of_rightTranslatesSpanFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

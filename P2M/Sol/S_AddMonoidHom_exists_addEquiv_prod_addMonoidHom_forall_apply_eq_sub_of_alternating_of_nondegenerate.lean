@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidHom_exists_addEquiv_prod_addMonoidHom_forall_apply_eq_sub_of_alternating_of_nondegenerate
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem exists_partner (hnd : ∀ a, (∀ b, B a b = 0) → a = 0) (a : K) :
     have hx : (⟨B a x, ⟨x, rfl⟩⟩ : (B a).range) ∈ zmultiples (⟨B a b, ⟨b, rfl⟩⟩ : (B a).range) := hgen _
     rw [mem_zmultiples_iff] at hx ⊢
     obtain ⟨k, hk⟩ := hx
-    exact ⟨k, by simpa using congrArg Subtype.val hk⟩
+    exact ⟨k, congrArg Subtype.val hk⟩
   refine ⟨b, hmul, ?_⟩
   apply Nat.dvd_antisymm
   · rw [addOrderOf_dvd_iff_nsmul_eq_zero, ← nsmul_left, addOrderOf_nsmul_eq_zero, map_zero,
@@ -64,8 +70,7 @@ theorem mem_zmultiples_of_nsmul_eq_zero [NeZero d] (u y : ZMod d) (hy : addOrder
     rw [zmultiples_le, hT]
     exact addOrderOf_nsmul_eq_zero u
   have hexp : AddMonoid.exponent T ∣ addOrderOf u :=
-    AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero fun g => Subtype.ext (by
-      simpa using (hT g.1).mp g.2)
+    AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero fun g => Subtype.ext ((hT g.1).mp g.2)
   have hcard : Nat.card T ≤ Nat.card (zmultiples u) := by
     rw [Nat.card_zmultiples, ← IsAddCyclic.exponent_eq_card]
     exact Nat.le_of_dvd (addOrderOf_pos u) hexp
@@ -397,5 +402,4 @@ theorem solution
     {d : ℕ} [NeZero d] (K : Type) [AddCommGroup K] [Finite K]
     (B : K →+ K →+ ZMod d) (halt : ∀ a : K, B a a = 0) (hnd : ∀ a : K, (∀ b : K, B a b = 0) → a = 0) :
     ∃ (L : Type) (_ : AddCommGroup L) (_ : Fintype L) (α : L × (L →+ ZMod d) ≃+ K),
-      ∀ (x x' : L) (c c' : L →+ ZMod d), B (α (x, c)) (α (x', c')) = c x' - c' x := by
-  exact SympStd.exists_lagrangian (Nat.card K) K rfl B halt hnd
+      ∀ (x x' : L) (c c' : L →+ ZMod d), B (α (x, c)) (α (x', c')) = c x' - c' x := SympStd.exists_lagrangian (Nat.card K) K rfl B halt hnd

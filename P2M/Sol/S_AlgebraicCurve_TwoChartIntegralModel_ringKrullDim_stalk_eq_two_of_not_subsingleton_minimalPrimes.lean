@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_ringKrullDim_stalk_eq_two_of_not_subsingleton_minimalPrimes
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem two_le_ringKrullDim_of_not_subsingleton_minimalPrimes
     simpa [one_add_one_eq_two] using this
   have h2' : (2 : WithBot ℕ∞) ≤ (Order.height m : WithBot ℕ∞) := by
     have h3 : ((2 : ℕ∞) : WithBot ℕ∞) ≤ (Order.height m : WithBot ℕ∞) := WithBot.coe_le_coe.mpr h2
-    simpa using h3
+    exact h3
   exact h2'.trans (Order.height_le_krullDim m)
 
 section chart

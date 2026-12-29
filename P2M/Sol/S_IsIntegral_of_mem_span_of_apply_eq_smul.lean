@@ -1,7 +1,13 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import P2M.Util
+module
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegral_of_mem_span_of_apply_eq_smul
 
 namespace W3A

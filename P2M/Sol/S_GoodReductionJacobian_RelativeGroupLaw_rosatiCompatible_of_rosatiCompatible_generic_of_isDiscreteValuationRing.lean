@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_comp_eq_of_isPullback_of_iso
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_of_nonempty_pullback_iso_of_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicGeometry_Polarisation_locIsoOnBase_iff_nonempty_iso_of_field
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_pullback_dual_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_pullback_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_LocIsoOnBase_equivalence
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_geomFibreH0Finrank_comp_eq_of_isPullback_of_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_of_nonempty_pullback_iso_of_isDiscreteValuationRing
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_locIsoOnBase_iff_nonempty_iso_of_field
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_tensor_monoidalV2
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_baseChange_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_rosatiCompatible_of_rosatiCompatible_generic_of_isDiscreteValuationRing
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst
 
@@ -196,12 +198,12 @@ theorem solution
     pullback.lift (q₁ ≫ ιK (star b)) q₂ (by rw [Category.assoc, hιK]; exact pullback.condition)
   have hm : m' ≫ pp = pp ≫ m := by
     apply pullback.hom_ext
-    · simp only [m, m', pp, p₁, p₂, q₁, q₂, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
-    · simp only [m, m', pp, p₁, p₂, q₁, q₂, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, hgι]
+    · simp only [m, m', pp, p₁, q₁, q₂, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
+    · simp only [m, m', pp, p₂, q₁, q₂, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, hgι]
   have hn : n' ≫ pp = pp ≫ n := by
     apply pullback.hom_ext
-    · simp only [n, n', pp, p₁, p₂, q₁, q₂, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, hgι]
-    · simp only [n, n', pp, p₁, p₂, q₁, q₂, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
+    · simp only [n, n', pp, p₁, q₁, q₂, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, hgι]
+    · simp only [n, n', pp, p₂, q₁, q₂, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
 
   have hΛ : Scheme.Modules.IsInvertible Λ := GenToModelHelpers.isInvertible_mumfordBundle f L h𝓛
   have hgK𝓛 : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback gK).obj 𝓛) := h𝓛.pullback gK

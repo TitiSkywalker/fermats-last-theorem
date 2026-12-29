@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_chartERing_exists_ringEquiv_quotient_level_zero_span_ofPoly_X_localizationAway
 
 set_option autoImplicit false
@@ -32,12 +38,12 @@ noncomputable def pt (hr : 1 < r) (i : Fin 2) : (chartE 𝒪 π r).obj (Localiza
 
 theorem evalPoly_pt_X_self (hr : 1 < r) (i : Fin 2) :
     chartERing.evalPoly (pt 𝒪 π r hr i) (MvPolynomial.X i) = 0 := by
-  fin_cases i <;> simp [chartERing.evalPoly, pt, MvPolynomial.aeval_X]
+  fin_cases i <;> simp [pt, MvPolynomial.aeval_X]
 
 theorem evalPoly_pt_X_other (hr : 1 < r) (i : Fin 2) :
     chartERing.evalPoly (pt 𝒪 π r hr i) (MvPolynomial.X (1 - i)) =
       algebraMap (MvPolynomial Unit (𝒪 ⧸ Ideal.span {π ^ (0 + 1)})) (Localization.Away ((MvPolynomial.X () : MvPolynomial Unit (𝒪 ⧸ Ideal.span {π ^ (0 + 1)})) ^ (r - 1) - 1)) (MvPolynomial.X ()) := by
-  fin_cases i <;> simp [chartERing.evalPoly, pt, MvPolynomial.aeval_X]
+  fin_cases i <;> simp [pt, MvPolynomial.aeval_X]
 
 noncomputable def F₀ (hr : 1 < r) (i : Fin 2) : chartERing 𝒪 π r →ₐ[𝒪] (Localization.Away ((MvPolynomial.X () : MvPolynomial Unit (𝒪 ⧸ Ideal.span {π ^ (0 + 1)})) ^ (r - 1) - 1)) := chartERing.lift (pt 𝒪 π r hr i)
 

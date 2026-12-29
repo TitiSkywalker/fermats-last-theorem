@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isReduced_tensorProduct_of_perfectField
 
 open scoped TensorProduct
@@ -43,7 +49,7 @@ theorem isDomain_tensorProduct_of_isFractionRing [IsDomain (P ⊗[k] L)] :
   apply hx0
   apply hinj
   rw [map_zero]
-  simpa [Algebra.TensorProduct.algebraMap_apply] using h
+  simpa using h
 
 end PurelyTranscendental
 

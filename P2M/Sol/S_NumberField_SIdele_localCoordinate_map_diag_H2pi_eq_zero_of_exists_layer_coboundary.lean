@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_NumberField_PlaceDecomp_exists_fundamentalClass_units_adicCompletion
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import Theorems.Thm_groupCohomology_H2inf_injective_of_subsingleton_H1_res
-import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_fundamentalClass_units_adicCompletion
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+public import Theorems.Thm_groupCohomology_H2inf_injective_of_subsingleton_H1_res
+public import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_SIdele_localCoordinate_map_diag_H2pi_eq_zero_of_exists_layer_coboundary
 attribute [-instance] ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
@@ -43,7 +48,7 @@ private theorem H2π_quotientToInvariants_eq_zero_of_forall_eq_sub_add
   obtain ⟨g, h⟩ := gh
   have := hy g h
   first
-    | simpa [coe_mapCocycles₂, cochainsMap₂] using this.symm
+    | simpa [coe_mapCocycles₂] using this.symm
     | (simp [coe_mapCocycles₂, cochainsMap₂] at this ⊢; exact this.symm)
     | exact this.symm
 
@@ -108,7 +113,7 @@ private theorem H2π_eq_zero_of_surjective_of_forall_eq_sub_add
   apply hj
   have hu' := congrFun hu ((g₁ : G ⧸ N), (g₂ : G ⧸ N))
   have hu'' := congrArg (fun s : A.quotientToInvariants N => (s : A)) hu'
-  simp only [d₁₂_hom_apply, Submodule.coe_add, Submodule.coe_sub, hFρ] at hu''
+  simp only [Submodule.coe_add, Submodule.coe_sub, hFρ] at hu''
   simp only [d₁₂_hom_apply, map_add, map_sub, hjρ, hv, hs₁, hs₂, hs₁₂]
   exact hu''
 
@@ -167,7 +172,7 @@ private theorem H2π_eq_zero_of_exists_coboundary_above (p : HeightOneSpectrum (
   · intro σ b
     apply Additive.toMul.injective
     apply Units.ext
-    simp only [j, Rep.ofMulDistribMulAction_ρ_apply_apply, RingHom.toMonoidHom_eq_coe]
+    simp only [j, RingHom.toMonoidHom_eq_coe]
     exact hsemi σ _
   · intro a ha
     obtain ⟨z, hz⟩ := (forall_smul_eq_iff_mem_range_adicCompletionSemialgHom K K'' w''
@@ -175,7 +180,7 @@ private theorem H2π_eq_zero_of_exists_coboundary_above (p : HeightOneSpectrum (
       obtain ⟨σ, hσ, hσ1⟩ := hlift τ
       have h1 := ha σ hσ1
       have h2 := congrArg (fun t => ((Additive.toMul t : (w''.adicCompletion K'')ˣ) : w''.adicCompletion K'')) h1
-      simp only [Rep.ofMulDistribMulAction_ρ_apply_apply, toMul_ofMul, coe_smul_units] at h2
+      simp only [Rep.ofMulDistribMulAction_ρ_apply_apply, toMul_ofMul] at h2
       rw [smul_eq_smul_of_coe_eq E K K'' w'' τ σ hσ]
       exact h2)
     have hz0 : z ≠ 0 := by
@@ -185,7 +190,7 @@ private theorem H2π_eq_zero_of_exists_coboundary_above (p : HeightOneSpectrum (
     apply Additive.toMul.injective
     apply Units.ext
     first
-      | simpa [j, AddMonoidHom.coe_toIntLinearMap, MonoidHom.toAdditive_apply_apply, Units.coe_map, toMul_ofMul, Units.val_mk0] using hz
+      | simpa [AddMonoidHom.coe_toIntLinearMap, MonoidHom.toAdditive_apply_apply, Units.coe_map, toMul_ofMul, Units.val_mk0] using hz
       | (simp [j]; exact hz)
   · intro g h
     exact hy g h (r g) (r h) (hrcoe g) (hrcoe h)
@@ -237,7 +242,7 @@ theorem solution
       ((groupCohomology.map (MonoidHom.id (K ≃ₐ[E] K)) (NumberField.SIdele.diag E K S) 2).hom
         (H2π (SUnits.sUnitsRep E K S) f)) = H2π _ F := by
     rw [coindIso_hom_eq_map_subtype_comp_map_eval_one _ 2 ev hev]
-    simp only [F, ModuleCat.hom_comp, LinearMap.comp_apply, H2π_comp_map_apply]
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, H2π_comp_map_apply]
     rfl
   rw [hcoord]
 
@@ -253,5 +258,5 @@ theorem solution
   rw [← hy g h, hF, ha, hb, toMul_ofMul]
   congr 1
   ext1
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, SUnits.loc]
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, SUnits.loc]
   exact (HeightOneSpectrum.Extension.adicCompletionSemialgHom_coe K K'' _ _)

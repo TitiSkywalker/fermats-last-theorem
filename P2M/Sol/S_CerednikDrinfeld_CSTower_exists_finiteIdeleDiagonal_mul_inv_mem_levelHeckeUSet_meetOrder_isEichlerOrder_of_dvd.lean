@@ -1,21 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_eq_inf_relIndex_eq_of_squarefree
-import Theorems.Thm_QuaternionAlgebra_exists_conjByFiniteIdele_eq_mem_finiteAdeleBox_smul_inv_mem_of_relIndex_eq
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_eq_inf_relIndex_eq_of_squarefree
+public import Theorems.Thm_QuaternionAlgebra_exists_conjByFiniteIdele_eq_mem_finiteAdeleBox_smul_inv_mem_of_relIndex_eq
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CerednikDrinfeld_CSTower_exists_finiteIdeleDiagonal_mul_inv_mem_levelHeckeUSet_meetOrder_isEichlerOrder_of_dvd
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
@@ -136,7 +130,7 @@ def residue : 𝓞v →+* ZMod p :=
 
 theorem residue_natCast (n : ℕ) : residue p hp (n : 𝓞v) = n := by
   haveI : Fact p.Prime := ⟨hp⟩
-  simp [residue]
+  simp
 
 theorem residue_eq_zero_iff (c : 𝓞v) :
     residue p hp c = 0 ↔ ∃ y : 𝓞v, c = ((p : ℕ) : 𝓞v) * y := by
@@ -164,7 +158,7 @@ theorem q_inv_mul_mem_integers_iff (c : 𝕂) (hc : c ∈ 𝓞v) :
     rw [← mul_assoc, mul_inv_cancel₀ (q_ne_zero' p hp), one_mul]
   · rintro ⟨y, hy⟩
     have : c = ((p : ℕ) : 𝕂) * (y : 𝕂) := by
-      have := congrArg Subtype.val hy; simpa using this
+      have := congrArg Subtype.val hy; exact this
     rw [this, ← mul_assoc, inv_mul_cancel₀ (q_ne_zero' p hp), one_mul]
     exact y.2
 
@@ -323,7 +317,7 @@ theorem exists_basis : ∃ (n : ℕ) (B : Module.Basis (Fin n) ℚ ℍ[ℚ, a, b
   have hliQ : LinearIndependent ℚ f := (LinearIndependent.iff_fractionRing ℤ ℚ).1 hli
   have hspanZ : Submodule.span ℤ (Set.range f) = Λ := by
     have : Set.range f = Λ.subtype '' Set.range e := by
-      ext x; simp [f, Set.mem_range, Set.mem_image]
+      ext x; simp [f, Set.mem_image]
     rw [this, ← Submodule.map_span, e.span_eq, Submodule.map_top, Submodule.range_subtype]
   have hspanQ : ⊤ ≤ Submodule.span ℚ (Set.range f) := by
     rw [← hΛ.spanTop]
@@ -499,7 +493,7 @@ def diM : M₂ := !![1, 0; 0, ((p : ℕ) : 𝕂)⁻¹]
 omit φ g in
 theorem dM_mul_diM : dM p hp * diM p hp = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [dM, diM, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ (q_ne_zero' p hp)]
+    simp [dM, diM, Matrix.mul_apply, mul_inv_cancel₀ (q_ne_zero' p hp)]
 
 omit φ g in
 theorem diM_mul_dM : diM p hp * dM p hp = 1 := by
@@ -508,7 +502,7 @@ theorem diM_mul_dM : diM p hp * dM p hp = 1 := by
 
 omit φ g in
 theorem dM_mem_intMat : dM p hp ∈ intMat p hp := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [dM, one_mem, zero_mem, q_mem_integers p hp]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [dM, zero_mem, q_mem_integers p hp]
 
 omit φ g in
 
@@ -537,10 +531,10 @@ theorem diM_conj_mem_intMat_iff (m : M₂) (hm : m ∈ intMat p hp) :
   · intro h; simpa using h 1 0
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using hm 0 0
-    · simpa using mul_mem (q_mem_integers p hp) (hm 0 1)
-    · simpa using h
-    · simpa using hm 1 1
+    · exact hm 0 0
+    · exact mul_mem (q_mem_integers p hp) (hm 0 1)
+    · exact h
+    · exact hm 1 1
 
 omit φ g in
 theorem diM_mul_mul_dM_one_zero (m : M₂) : (diM p hp * m * dM p hp) 1 0 = ((p : ℕ) : 𝕂)⁻¹ * m 1 0 := by
@@ -555,7 +549,7 @@ omit φ g in
 
 theorem smul_diM_mem_intMat : ((p : ℕ) : 𝕂) • diM p hp ∈ intMat p hp := by
   intro i j; fin_cases i <;> fin_cases j <;>
-    simp [diM, one_mem, zero_mem, q_mem_integers p hp, mul_inv_cancel₀ (q_ne_zero' p hp)]
+    simp [diM, zero_mem, q_mem_integers p hp, mul_inv_cancel₀ (q_ne_zero' p hp)]
 
 omit φ g in
 theorem diM_mul_smul_diM_mul_dM : diM p hp * (((p : ℕ) : 𝕂) • diM p hp) * dM p hp = ((p : ℕ) : 𝕂) • diM p hp := by
@@ -686,7 +680,7 @@ theorem exists_approx (O : Submodule ℤ ℍ[ℚ, a, b]) (hO : QuaternionAlgebra
     fun i => exists_nat_approx p hp ⟨f i, hf i⟩ K
   choose m c hmc using happ
   have hmc' : ∀ i, f i = (m i : 𝕂) + ((p : ℕ) : 𝕂) ^ K * (c i : 𝕂) := fun i => by
-    have := congrArg Subtype.val (hmc i); simpa using this
+    have := congrArg Subtype.val (hmc i); exact this
   refine ⟨∑ i, ((m i : ℕ) : ℤ) • B i, Submodule.sum_mem _ fun i _ => O.smul_mem _ (hB ▸ Submodule.subset_span ⟨i, rfl⟩),
     ∑ i, B i ⊗ₜ[ℚ] (c i : 𝕂), AddSubgroup.sum_mem _ fun i _ =>
       tmul_mem_localBox O _ (hB ▸ Submodule.subset_span ⟨i, rfl⟩) (c i).2, ?_⟩
@@ -962,7 +956,7 @@ theorem h_mem_primeHeckeSet : h ∈ QuaternionAlgebra.primeHeckeSet S' p := by
     rw [evalAt_h_inv p hp φ g s hsv h hhi, hS'v, hRv, coord_ratCast_smul p hp φ hφ, coord_sU,
       map_inv₀, algebraMap_natCast] at this
     have h00 := this.1 0 0
-    simp only [Matrix.smul_apply, dM, smul_eq_mul] at h00
+    simp only [Matrix.smul_apply, dM] at h00
     simp at h00
     exact q_inv_notMem_integers p hp h00
   ·
@@ -1162,7 +1156,7 @@ theorem diagonal_eq_dM (p : ℕ) (hp : p.Prime) :
     Matrix.diagonal ![(1 : HeightOneSpectrum.adicCompletion ℚ (place p hp)),
       ((p : ℕ) : HeightOneSpectrum.adicCompletion ℚ (place p hp)) ^ 1] = dM p hp := by
   rw [pow_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [dM, Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [dM]
 
 def ellHat (a b : ℚ) (ℓ : ℕ) [Fact ℓ.Prime] : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ :=
   Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b]

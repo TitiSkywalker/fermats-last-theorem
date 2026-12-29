@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_finrank_adjoin_residue_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_finrank_span_pi_residue_eq_finrank_of_sum_finrank_eq
 
 set_option autoImplicit false
@@ -282,7 +287,7 @@ theorem exists_adapted {V : Type*} [AddCommGroup V] [Module L V] {J : Type*} [Fi
       rintro ⟨a, ha⟩; exact hc'ne a ha
     · intro a; refine Fin.cases ?_ (fun a => ?_) a
       · simpa using hb₀W
-      · simpa using hb'W a
+      · exact hb'W a
     · intro a j; refine Fin.cases ?_ (fun a => ?_) a
       · simp only [Fin.cons_zero]; rw [hℓb₀]
         exact A.sub_mem (hw'A j)
@@ -346,8 +351,7 @@ theorem linearIndependent_pow_of_transcendental {K B : Type*} [Field K] [Ring B]
   rw [linearIndependent_iff]
   intro l hl
   have := transcendental_iff.mp hx ⟨.ofCoeff l⟩ (by
-    simp only [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.sum_def,
-      Polynomial.support_ofFinsupp, Polynomial.coeff_ofFinsupp, AddMonoidAlgebra.coeff_ofCoeff] at *
+    simp only [Polynomial.aeval_def, Polynomial.eval₂_eq_sum, Polynomial.support_ofFinsupp, Polynomial.coeff_ofFinsupp, AddMonoidAlgebra.coeff_ofCoeff] at *
     rw [Finsupp.linearCombination_apply, Finsupp.sum] at hl
     simp only [Algebra.smul_def] at hl; exact hl)
   exact AddMonoidAlgebra.ofCoeff_eq_zero.mp (Polynomial.ofFinsupp_eq_zero.mp this)
@@ -540,7 +544,7 @@ theorem exists_joint_normalize_aeval (q : Polynomial L) (hq : q ≠ 0) :
   · rw [Polynomial.aeval_eq_sum_range, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j hj => ?_
     have hjt : j ∈ t := hj
-    simp only [Algebra.smul_def, a, dif_pos hjt, map_mul, map_inv₀]
+    simp only [Algebra.smul_def, a, dif_pos hjt, map_mul]
     ring
 
 include hR htr hyb hzi hzl heq in
@@ -600,7 +604,7 @@ theorem exists_joint_unit_mul_mem_span (V : Submodule L F) [FiniteDimensional L 
   intro v hv
   have hvsum : v = ∑ a, bV.repr ⟨v, hv⟩ a • ((bV a : V) : F) := by
     have h := congrArg (fun w : V => (w : F)) (bV.sum_repr ⟨v, hv⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h; exact h.symm
+    simp only [Submodule.coe_sum] at h; exact h.symm
   rw [hvsum, Finset.mul_sum]
   exact S.sum_mem fun a _ => by rw [mul_smul_comm]; exact S.smul_mem _ (hbasis a)
 
@@ -640,8 +644,7 @@ theorem exists_jointResidue_linearIndependent (W : Submodule L F)
   let aA : Fin m → J → A := fun a j => ⟨ℓ j (b a), hbA a j⟩
   have haA : ∀ a j, ((aA a j : A) : L) = ℓ j (b a) := fun a j => rfl
   have hwexp : ∀ a, ((b a : Submodule.span L (Set.range E)) : F) =
-      ∑ j, ((aA a j : A) : L) • E j := fun a => by
-    exact hexp (b a)
+      ∑ j, ((aA a j : A) : L) • E j := fun a => hexp (b a)
   refine ⟨fun a => (b a : F), fun a i => ?_, fun a => (hbW a), ?_⟩
   · show ((b a : Submodule.span L (Set.range E)) : F) ∈ (R i).integers
     rw [hwexp a]; exact sum_smul_mem R E hEmem Finset.univ (aA a) i
@@ -652,7 +655,7 @@ theorem exists_jointResidue_linearIndependent (W : Submodule L F)
     have hκ' : ∀ i, ∑ a, κ a • (R i).residue ⟨(b a : F), by
         rw [hwexp a]; exact sum_smul_mem R E hEmem Finset.univ (aA a) i⟩ = 0 := by
       intro i; have := congrFun hκ i
-      simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, jointRes] at this; exact this
+      simp only [Finset.sum_apply, Pi.zero_apply, jointRes] at this; exact this
     have hswap : ∀ j, ∑ a, κ a • IsLocalRing.residue A (aA a j) = 0 := by
       intro j
       have hsum2 : ∑ j', (∑ a, κ a • IsLocalRing.residue A (aA a j')) • jointRes R E hEmem j' = 0 := by
@@ -755,7 +758,7 @@ theorem solution
         · have hmem' : (ĉ : L) • ux ∈ (R i).integers := by
             rw [Algebra.smul_def]; exact mul_mem ((R i).algebraMap_mem_iff _ |>.mpr ĉ.2) (hux i)
           have e : (⟨(ĉ : L) • ux, hmem'⟩ : (R i).integers) = constHom (R i) ĉ * ⟨ux, hux i⟩ := by
-            refine Subtype.ext ?_; simp only [MulMemClass.coe_mul, coe_constHom]
+            refine Subtype.ext ?_; simp only [MulMemClass.coe_mul]
             exact Algebra.smul_def (ĉ : L) ux
           rw [show (⟨(ĉ : L) • ux, _⟩ : (R i).integers) = ⟨(ĉ : L) • ux, hmem'⟩ from rfl,
             e, map_mul, residue_constHom, hĉ, huxR i, Pi.smul_apply]

@@ -1,26 +1,31 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Theorems.Thm_ModularCurve_LevelRelabelling_exists_natural_zsmul_gamma1Point
-import Theorems.Thm_WeierstrassCurve_Affine_Point_some_variableChange_eq_or_eq_neg_of_smul_eq_self_of_mod_twelve_of_charP
-import Theorems.Thm_ModularCurve_IsGamma1Point_variableChange_eq_one_of_smul_eq_of_variableChange_eq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_eval_prePsi_eq_zero_iff_smul_eq_zero_and_two_smul_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Theorems.Thm_ModularCurve_LevelRelabelling_exists_natural_zsmul_gamma1Point
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_some_variableChange_eq_or_eq_neg_of_smul_eq_self_of_mod_twelve_of_charP
+public import Theorems.Thm_ModularCurve_IsGamma1Point_variableChange_eq_one_of_smul_eq_of_variableChange_eq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_eval_prePsi_eq_zero_iff_smul_eq_zero_and_two_smul_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_u_pow_sub_one_mem_and_of_act_mapRing_eq_relabel_rigidDataH1Pow_of_mem_ssJSet
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth instDecEqAlgebraicClosureRat
 attribute [-instance] WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Generic.isElliptic_curve
@@ -106,8 +111,7 @@ theorem PenRt1Guard.kguard
   have hDN : D.variableChange N = ⟨D.xP, W.toAffine.negY D.xP D.yP, D.xP, W.toAffine.negY D.xP D.yP⟩ := by
     apply ModularCurve.LevelPData.ext <;>
       simp [N, ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_yP,
-        ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ, hD.xQ_eq, hD.yQ_eq,
-        WeierstrassCurve.Affine.negY] <;> ring
+        ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ, hD.xQ_eq, hD.yQ_eq] <;> ring
 
   have vc_mul : ∀ (C₁ C₂ : WeierstrassCurve.VariableChange k) (D₀ : ModularCurve.LevelPData k),
       (D₀.variableChange C₁).variableChange C₂ = D₀.variableChange (C₂ * C₁) := by
@@ -115,12 +119,11 @@ theorem PenRt1Guard.kguard
     apply ModularCurve.LevelPData.ext <;>
       simp [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_yP,
         ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ,
-        WeierstrassCurve.VariableChange.mul_def, mul_pow, Units.val_mul, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
+        WeierstrassCurve.VariableChange.mul_def, Units.val_mul, Units.val_inv_eq_inv_val] <;> field_simp <;> ring
   have vc_one : ∀ (D₀ : ModularCurve.LevelPData k), D₀.variableChange 1 = D₀ := by
     intro D₀
     apply ModularCurve.LevelPData.ext <;>
-      simp [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_yP,
-        ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ, WeierstrassCurve.VariableChange.one_def]
+      simp [ModularCurve.LevelPData.variableChange_xP, ModularCurve.LevelPData.variableChange_xQ, ModularCurve.LevelPData.variableChange_yQ, WeierstrassCurve.VariableChange.one_def]
 
   have plus : WeierstrassCurve.Affine.Point.some _ _ h' = WeierstrassCurve.Affine.Point.some D.xP D.yP hP → C = 1 := by
     intro hfix
@@ -129,8 +132,8 @@ theorem PenRt1Guard.kguard
       apply ModularCurve.LevelPData.ext
       · simpa [ModularCurve.LevelPData.variableChange_xP] using hc.1
       · simpa [ModularCurve.LevelPData.variableChange_yP] using hc.2
-      · rw [ModularCurve.LevelPData.variableChange_xQ, hD.xQ_eq]; simpa using hc.1
-      · rw [ModularCurve.LevelPData.variableChange_yQ, hD.xQ_eq, hD.yQ_eq]; simpa using hc.2
+      · rw [ModularCurve.LevelPData.variableChange_xQ, hD.xQ_eq]; exact hc.1
+      · rw [ModularCurve.LevelPData.variableChange_yQ, hD.xQ_eq, hD.yQ_eq]; exact hc.2
     exact ModularCurve.IsGamma1Point.variableChange_eq_one_of_smul_eq_of_variableChange_eq ℓ hℓ5 hℓu W hΔ D hD C hCW hCD
 
   have minus : WeierstrassCurve.Affine.Point.some _ _ h' = -WeierstrassCurve.Affine.Point.some D.xP D.yP hP → C = N := by
@@ -142,8 +145,8 @@ theorem PenRt1Guard.kguard
       apply ModularCurve.LevelPData.ext
       · simpa [ModularCurve.LevelPData.variableChange_xP] using hc.1
       · simpa [ModularCurve.LevelPData.variableChange_yP] using hc.2
-      · rw [ModularCurve.LevelPData.variableChange_xQ, hD.xQ_eq]; simpa using hc.1
-      · rw [ModularCurve.LevelPData.variableChange_yQ, hD.xQ_eq, hD.yQ_eq]; simpa using hc.2
+      · rw [ModularCurve.LevelPData.variableChange_xQ, hD.xQ_eq]; exact hc.1
+      · rw [ModularCurve.LevelPData.variableChange_yQ, hD.xQ_eq, hD.yQ_eq]; exact hc.2
     have hM : D.variableChange (N⁻¹ * C) = D := by
       rw [← vc_mul, hCD, vc_mul, inv_mul_cancel, vc_one]
     have hMW : (N⁻¹ * C) • W = W := by rw [mul_smul, hCW, ← hNW, smul_smul, inv_mul_cancel, one_smul, hNW]
@@ -184,10 +187,10 @@ namespace LinScalars
 theorem levelPData_map_injective {T T' : Type} [CommRing T] [CommRing T'] (f : T →+* T') (hf : Function.Injective f)
     {D D' : ModularCurve.LevelPData T} (h : D.map f = D'.map f) : D = D' := by
   apply ModularCurve.LevelPData.ext
-  · exact hf (by simpa using congrArg ModularCurve.LevelPData.xP h)
-  · exact hf (by simpa using congrArg ModularCurve.LevelPData.yP h)
+  · exact hf (congrArg ModularCurve.LevelPData.xP h)
+  · exact hf (congrArg ModularCurve.LevelPData.yP h)
   · exact hf (by simpa using congrArg ModularCurve.LevelPData.xQ h)
-  · exact hf (by simpa using congrArg ModularCurve.LevelPData.yQ h)
+  · exact hf (congrArg ModularCurve.LevelPData.yQ h)
 
 end LinScalars
 
@@ -359,13 +362,12 @@ theorem solution
   haveI : Eb.IsElliptic := ⟨hEb⟩
   have hDb : ModularCurve.IsGamma1Point Eb ℓg Db := hDlev.map resR
   have hVbu : ((Vb.u : kˣ) : k) = resR ((V.u : Rˣ) : R) := by
-    simp [Vb, WeierstrassCurve.VariableChange.map]
+    simp [Vb]
   have hred21 : x'.level.2.1.map resR = Db.variableChange Vb := by
     rw [h21', ModularCurve.LevelPData.map_variableChange, ModularCurve.LevelPData.map_map, hresθ]
 
   have h10 : ((g 1 0 : ℤ) : ZMod ℓg) = 0 := by
-    have hM0 : ((g 1 0 : ℤ) : ZMod M') = 0 := by
-      simpa using (CongruenceSubgroup.Gamma0_mem.mp hγ)
+    have hM0 : ((g 1 0 : ℤ) : ZMod M') = 0 := (CongruenceSubgroup.Gamma0_mem.mp hγ)
     rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hM0 ⊢
     exact dvd_trans (Int.natCast_dvd_natCast.mpr hℓgM') hM0
   have hdet : ((g 0 0 : ℤ) : ZMod ℓg) * ((g 1 1 : ℤ) : ZMod ℓg) = 1 := by

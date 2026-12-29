@@ -1,22 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_ell_sub_ell_le_degree_sub_degree
-import Theorems.Thm_AlgebraicCurve_constantFieldDegreeFormula_of_isConstantFieldExtension_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_exists_forgetConstants_restrict_eq_of_isConstantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_ell_sub_ell_le_degree_sub_degree
+public import Theorems.Thm_AlgebraicCurve_constantFieldDegreeFormula_of_isConstantFieldExtension_of_isCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_finite_of_isAlgClosed
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X
@@ -131,7 +130,7 @@ theorem mem_lSpace_of_algebraMap_mem
         ≤ ((Place.forgetConstants (K := K) w).ramificationIndex F : ℤ)
           * (-D (Place.restrictConstants F (K := K) w) - 1) :=
     mul_le_mul_of_nonneg_left (by omega) h2.le
-  nlinarith
+  linarith
 
 theorem ell_le_ell_pullbackConstants
     (hLD : ∀ (n : ℕ) (b : Fin n → F), LinearIndependent K b →
@@ -147,7 +146,7 @@ theorem ell_le_ell_pullbackConstants
     fun i => ⟨algebraMap F F' (b i), algebraMap_mem_lSpace_pullbackConstants (b i).2⟩
   have hc : LinearIndependent K' c :=
     LinearIndependent.of_comp (LSpace (Divisor.pullbackConstants K' F' D)).subtype hb'
-  simpa [ell] using hc.fintype_card_le_finrank
+  simpa using hc.fintype_card_le_finrank
 
 theorem pullbackConstants_apply_smul {g : SemilinearAut K' F'}
     (hg : ∀ y : F, g • algebraMap F F' y = algebraMap F F' y) (D : Divisor K F)
@@ -328,7 +327,7 @@ theorem ell_pullbackConstants_le_ell [PerfectField K] [IsAlgClosed K']
       ≤ Module.finrank K' (Submodule.span K' s) :=
         Submodule.finrank_mono ((lSpace_pullbackConstants_le_span hgen hsurj hAut D).trans hle)
     _ ≤ Fintype.card (Fin (Module.finrank K (LSpace D))) := finrank_range_le_card _
-    _ = ell D := by simp [ell]
+    _ = ell D := by simp
 
 theorem exists_le_pullbackConstants (D' : Divisor K' F') :
     ∃ D : Divisor K F, D' ≤ Divisor.pullbackConstants K' F' D := by
@@ -338,7 +337,7 @@ theorem exists_le_pullbackConstants (D' : Divisor K' F') :
   have hnn : ∀ (x : Place K' F') (v : Place K F),
       0 ≤ (Finsupp.single (Place.restrictConstants F (K := K) x) |D' x| : Divisor K F) v :=
     fun x v => by
-      rw [Finsupp.single_apply]; split_ifs <;> simp [abs_nonneg]
+      rw [Finsupp.single_apply]; split_ifs <;> simp
   have hD0 : ∀ v, 0 ≤ D v := fun v => by
     simp only [D, Finsupp.finsetSum_apply]
     exact Finset.sum_nonneg fun x _ => hnn x v
@@ -795,7 +794,7 @@ theorem linearDisjoint_AA_BB
   have hcoe : ∀ j, ((AA (k := k) (F₀ := F₀) (F := F)).val ∘ a) j = algebraMap F₀ F (b₀ j) := by
     intro j
     show ((a j : AA (k := k) (F₀ := F₀) (F := F)) : F) = _
-    simp only [a, Module.Basis.map_apply]
+    simp only [a]
     rfl
   choose ω hω using fun j => (g j).2
 
@@ -974,7 +973,7 @@ theorem isIntegral_adjoin_ψ {t y : F₀}
     have h := Polynomial.hom_eval₂ p (algebraMap (IntermediateField.adjoin k ({t} : Set F₀)) F₀)
       (ψ F Ω).toRingHom y
     rw [hpy, map_zero] at h
-    simpa using h.symm
+    exact h.symm
 
   have hle : (IntermediateField.adjoin k ({t} : Set F₀)).map (ψ F Ω)
       ≤ (IntermediateField.adjoin Ω ({ψ F Ω t} : Set (FΩ (k := k) (F₀ := F₀) (F := F) Ω))).restrictScalars k := by
@@ -1026,7 +1025,7 @@ theorem transcendental_ψ [IsAlgClosed K] {t : F₀} (ht : Transcendental k t) :
 
   have h1 : IsAlgebraic Ω (algebraMap F₀ F t) := by
     have := halg.algHom (IsScalarTower.toAlgHom Ω (FΩ (k := k) (F₀ := F₀) (F := F) Ω) F)
-    simpa using this
+    exact this
   have h2 : IsAlgebraic K (algebraMap F₀ F t) := h1.tower_top K
   obtain ⟨a, ha⟩ := mem_range_of_isAlgebraic (k := k) φ hφ h2
   rw [← ha]

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_mul_pow_inv_mem_of_finiteDimensional_adjoin
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_mul_pow_inv_mem_of_finiteDimensional_adjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_mul_pow_inv_mem_of_finiteDimensional_adjoin
     {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F]

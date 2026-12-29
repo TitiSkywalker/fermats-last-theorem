@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_genericPoint_notMem_support_zeroSchemeIdeal
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ theorem map_app_unit (φ : 𝟙_ X.Modules ⟶ M) {U V : X.Opens} (i : U ⟶ V)
     M.presheaf.map i.op (φ.app V m) = φ.app U ((𝟙_ X.Modules).presheaf.map i.op m) := by
   have h := (Scheme.Modules.Hom.mapPresheaf φ).naturality i.op
   have h2 := ConcreteCategory.congr_hom h m
-  simp only [Scheme.Modules.mapPresheaf_app, ConcreteCategory.comp_apply] at h2
+  simp only [Scheme.Modules.mapPresheaf_app] at h2
   exact h2.symm
 
 theorem map_toUnitSection_one {U V : X.Opens} (i : U ⟶ V) :

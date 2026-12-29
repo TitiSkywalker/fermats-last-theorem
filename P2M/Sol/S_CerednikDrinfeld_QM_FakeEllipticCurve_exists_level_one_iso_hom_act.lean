@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_level_one_iso_hom_act
 
 set_option autoImplicit false
@@ -97,6 +103,6 @@ theorem solution
         rw [h1, h1, h1, E.L.one_mul] }, Iso.refl _, Category.id_comp _, ?_, ?_⟩
   · intro T t P Q
     have hid : ∀ R : SchemeHomOver t E.f, mapPt (Iso.refl E.A).hom (Category.id_comp E.f) R = R := by
-      intro R; apply Subtype.ext; simp [mapPt]
+      intro R; apply Subtype.ext; simp
     rw [hid, hid, hid]
   · intro x; simp

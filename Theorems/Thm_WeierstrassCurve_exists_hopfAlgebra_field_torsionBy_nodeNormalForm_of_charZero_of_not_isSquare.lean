@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_hopfAlgebra_field_torsionBy_nodeNormalForm_of_charZero_of_not_isSquare
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_hopfAlgebra_field_torsionBy_nodeNormalForm_of_charZero_of_not_isSquare
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped WeierstrassCurve.Affine in
 open WeierstrassCurve WeierstrassCurve.Affine.Point in

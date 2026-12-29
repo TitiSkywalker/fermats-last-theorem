@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsStandardEtale_exists_isStandardEtale_tensorProduct_algEquiv_of_surjective
 
 set_option autoImplicit false
@@ -53,9 +59,9 @@ theorem solution
     Algebra.TensorProduct.lift (Algebra.ofId C₀ S₀) (P.lift P₀.x h1) (fun _ _ => .all _ _)
   let G : S₀ →ₐ[C₀] C₀ ⊗[C] P.Ring := (P₀.lift ((1 : C₀) ⊗ₜ[C] P.X) h2).comp P₀.equivRing.toAlgHom
   have hF : F ((1 : C₀) ⊗ₜ[C] P.X) = P₀.x := by
-    simp [F, Algebra.TensorProduct.lift_tmul, StandardEtalePair.lift_X]
+    simp [F, StandardEtalePair.lift_X]
   have hG : G P₀.x = (1 : C₀) ⊗ₜ[C] P.X := by
-    simp [G, StandardEtalePresentation.equivRing_x, StandardEtalePair.lift_X]
+    simp [G, StandardEtalePair.lift_X]
   refine ⟨P.Ring, inferInstance, inferInstance, inferInstance, ⟨AlgEquiv.ofAlgHom F G ?_ ?_⟩⟩
   · apply P₀.hom_ext
     simp only [AlgHom.comp_apply, AlgHom.id_apply, hG, hF]

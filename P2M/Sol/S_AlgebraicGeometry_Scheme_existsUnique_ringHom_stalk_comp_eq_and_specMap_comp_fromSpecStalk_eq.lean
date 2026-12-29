@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_ringHom_stalk_comp_eq_and_specMap_comp_fromSpecStalk_eq
 
 set_option autoImplicit false
@@ -35,24 +41,24 @@ theorem toHom_comp {X : Scheme.{u}} {x : X} {A B : Type u} [CommRing A] [CommRin
 theorem eq_of_toHom_eq {X : Scheme.{u}} {x : X} {A : Type u} [CommRing A] [IsLocalRing A]
     (ψ₁ ψ₂ : X.presheaf.stalk x →+* A) [IsLocalHom ψ₁] [IsLocalHom ψ₂]
     (h : toHom X x ψ₁ = toHom X x ψ₂) : ψ₁ = ψ₂ := by
-  have h1 : IsLocalHom (CommRingCat.ofHom ψ₁).hom := by simpa using (inferInstance : IsLocalHom ψ₁)
-  have h2 : IsLocalHom (CommRingCat.ofHom ψ₂).hom := by simpa using (inferInstance : IsLocalHom ψ₂)
+  have h1 : IsLocalHom (CommRingCat.ofHom ψ₁).hom := (inferInstance : IsLocalHom ψ₁)
+  have h2 : IsLocalHom (CommRingCat.ofHom ψ₂).hom := (inferInstance : IsLocalHom ψ₂)
   have key : (SpecToEquivOfLocalRing X (CommRingCat.of A)).symm ⟨x, CommRingCat.ofHom ψ₁, h1⟩ =
       (SpecToEquivOfLocalRing X (CommRingCat.of A)).symm ⟨x, CommRingCat.ofHom ψ₂, h2⟩ := by
-    simp [SpecToEquivOfLocalRing, toHom] at h
+    simp [toHom] at h
     exact h
   have key2 := (SpecToEquivOfLocalRing X (CommRingCat.of A)).symm.injective key
   obtain ⟨hxx, e⟩ := SpecToEquivOfLocalRing_eq_iff.mp key2
   have e' : CommRingCat.ofHom ψ₁ = CommRingCat.ofHom ψ₂ := by
-    simp [TopCat.Presheaf.stalkCongr] at e
+    simp at e
     exact e
   have := congrArg (fun φ => φ.hom) e'
-  simpa using this
+  exact this
 
 theorem toHom_closedPoint {X : Scheme.{u}} {x : X} {A : Type u} [CommRing A] [IsLocalRing A]
     (ψ : X.presheaf.stalk x →+* A) [IsLocalHom ψ] :
     toHom X x ψ (closedPoint (CommRingCat.of A)) = x := by
-  have h1 : IsLocalHom (CommRingCat.ofHom ψ).hom := by simpa using (inferInstance : IsLocalHom ψ)
+  have h1 : IsLocalHom (CommRingCat.ofHom ψ).hom := (inferInstance : IsLocalHom ψ)
   simp only [toHom, Scheme.Hom.comp_apply]
   rw [Spec_closedPoint (f := CommRingCat.ofHom ψ), Scheme.fromSpecStalk_closedPoint]
 
@@ -62,7 +68,7 @@ theorem exists_toHom_eq {X : Scheme.{u}} {x : X} {A : Type u} [CommRing A] [IsLo
   subst hg
   refine ⟨(Scheme.stalkClosedPointTo g).hom, ?_, ?_⟩
   · exact Scheme.isLocalHom_stalkClosedPointTo' g
-  · simp only [toHom, CommRingCat.ofHom_hom]
+  · simp only [CommRingCat.ofHom_hom]
     exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk g
 
 theorem isLocalHom_of_comp_eq {X : Scheme.{u}} {x : X} {K : Type u} [Field K]
@@ -108,7 +114,7 @@ theorem exists_comp_eq_and_toHom_eq {X : Scheme.{u}} {x : X} {K : Type u} [Field
     rw [← ker_eq_maximalIdeal_of_surjective resA hresA, RingHom.mem_ker] at hmem
     exact ha.ne_zero hmem
   haveI hxb : IsLocalHom xbar := isLocalHom_of_ker_eq xbar hxbar
-  have hres' : IsLocalHom (CommRingCat.ofHom resA).hom := by simpa using hres
+  have hres' : IsLocalHom (CommRingCat.ofHom resA).hom := hres
 
   have hclosed : g (closedPoint (CommRingCat.of A)) = x := by
     have h1 : Spec.map (CommRingCat.ofHom resA) (closedPoint (CommRingCat.of K)) =

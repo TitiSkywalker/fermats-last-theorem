@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GroupCohomology_TangentSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_detIsCyclotomic_iff_forall_trace_dualLiftToCochain_eq_zero
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ theorem solution
     intro σ
     refine ⟨(modularCyclotomicCharacter.toFun p σ.toRingEquiv).val, fun μ hμ => ?_⟩
     have h := modularCyclotomicCharacter.toFun_spec' σ.toRingEquiv (rootsOfUnity.mkOfPowEq μ hμ).2
-    simpa using h
+    exact h
 
   have hunit : ∀ σ, IsUnit (LinearMap.det (ρbar.ρ σ)) := fun σ =>
     (ρbar.ρ.toHomUnits σ).isUnit.map LinearMap.det
@@ -69,7 +75,7 @@ theorem solution
     have h1 := H 1 σ a (fun μ hμ => ha μ (by rwa [pow_one] at hμ))
     rw [hspan 1 one_pos, Ideal.mem_bot, sub_eq_zero, hdetf σ] at h1
     have h2 := congrArg TrivSqZeroExt.snd h1
-    simp only [snd_add, snd_inl, snd_inr, zero_add, snd_natCast] at h2
+    simp only [snd_add, snd_inl, snd_inr, zero_add] at h2
     exact (mul_eq_zero.mp h2).resolve_left (hunit σ).ne_zero
   · intro htr
     refine ⟨by rw [hpA]; exact Ideal.zero_mem _, fun n σ a ha => ?_⟩

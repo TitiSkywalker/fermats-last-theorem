@@ -1,10 +1,16 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.Calculus.MeanValue
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.Calculus.MeanValue
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mellin_whittakerProfile_eq_GammaC_of_lowering_eq_zero
 
 set_option autoImplicit false
@@ -209,7 +215,7 @@ theorem solution (e : ℂ) (k₀ : ℤ) (W : ℂ → ℂ)
         rw [hw]
         ring
       rw [Complex.cpow_one] at hpow
-      try simp only [mul_zero, add_zero]
+      try simp only [mul_zero]
       rw [div_eq_iff ht0]
       linear_combination
         ((t : ℂ) ^ ((e + 1) / 2) * (t : ℂ) ^ ((k₀ : ℂ) / 2) * Complex.exp (-(2 * π * (t : ℂ))))

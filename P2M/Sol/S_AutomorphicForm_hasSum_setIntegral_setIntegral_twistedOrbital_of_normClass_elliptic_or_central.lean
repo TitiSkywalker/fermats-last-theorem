@@ -1,12 +1,15 @@
-import Theorems.Thm_AutomorphicForm_hasSum_setIntegral_sigmaCentralizer_of_lintegral_tsum_enorm_lt_top
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_hasSum_setIntegral_sigmaCentralizer_of_lintegral_tsum_enorm_lt_top
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_NumberField_TateGlobalZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasSum_setIntegral_setIntegral_twistedOrbital_of_normClass_elliptic_or_central
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -59,8 +62,7 @@ theorem sigmaAdelicAct_centralScalar (σ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 
       AutomorphicForm.centralScalar (𝓞 L) L
         (Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* _) z) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
-    Matrix.GeneralLinearGroup.map_apply]
+  simp only [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.map_apply]
   change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
       (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
     Matrix.scalar (Fin 2) (((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom) (z : AdeleRing (𝓞 L) L)) i j
@@ -90,8 +92,8 @@ theorem continuous_centralScalar :
   have hsc : Continuous (Matrix.scalar (Fin 2) : AdeleRing (𝓞 L) L → Matrix (Fin 2) (Fin 2) _) := by
     refine continuous_matrix fun i j => ?_
     by_cases hij : i = j
-    · subst hij; (simp [Matrix.scalar_apply]; exact continuous_id)
-    · simpa [Matrix.scalar_apply, hij] using continuous_const
+    · subst hij; (simp; exact continuous_id)
+    · simpa [hij] using continuous_const
   exact Continuous.units_map _ hsc
 
 end Algebra
@@ -185,7 +187,7 @@ theorem finite_setOf_exists_apply_ne_zero {N : Set (AutomorphicForm.AdelicGL2 (�
   have hfin := AutomorphicForm.adelicKernelLocalFiniteness L _ hC 1 1
   refine hfin.subset fun δ hδ => ?_
   obtain ⟨p, hp, hne⟩ := hδ
-  simp only [Set.mem_setOf_eq, inv_one, one_mul, mul_one]
+  simp only [inv_one, one_mul, mul_one]
   refine ⟨⟨p, _⟩, ⟨hp, subset_tsupport _ (Function.mem_support.2 hne)⟩, ?_⟩
   simp only [hF]
   exact (globalPoints_eq_of_eq K L D σ p.1 p.2 δ).symm
@@ -393,7 +395,7 @@ theorem main
   have hGcm : ∀ c, AEStronglyMeasurable (Gc c) (νZ.restrict Ω) := fun c =>
     (((hcont (rep c)).stronglyMeasurable).integral_prod_left' (μ := μ.restrict (Ψ c))).aestronglyMeasurable
   have hGb : ∀ c, ∀ᵐ z ∂νZ.restrict Ω, ‖Gc c z‖ ≤ bound c z := fun c => Eventually.of_forall fun z => by
-    simp only [hGc, hbound]
+    simp only [hbound]
     refine (norm_integral_le_lintegral_norm _).trans (le_of_eq ?_)
     simp only [ofReal_norm]
   have hbs : ∀ᵐ z ∂νZ.restrict Ω, Summable fun c => bound c z := hae.mono fun z hz => by
@@ -401,7 +403,7 @@ theorem main
     rw [(G1 z hz).1]; exact hz.ne
   have hbi : Integrable (fun z => ∑' c, bound c z) (νZ.restrict Ω) := by
     have hcongr : (fun z => (T z).toReal) =ᵐ[νZ.restrict Ω] fun z => ∑' c, bound c z := hae.mono fun z hz => by
-      simp only [hbound]
+      simp only
       rw [← (G1 z hz).1, ENNReal.tsum_toReal_eq]
       intro c hc
       exact hz.ne ((G1 z hz).1 ▸ ENNReal.tsum_eq_top_of_eq_top ⟨c, hc⟩)

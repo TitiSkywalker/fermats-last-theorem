@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_finite_etale_forall_existsUnique_comp_eq
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem solution
         apply hwCu
         intro j
         have := hw' j.succ
-        simp only [Fin.cases_succ] at this
+        simp only at this
         rw [AlgHom.comp_assoc]; exact this
       apply Algebra.TensorProduct.ext'
       intro c b

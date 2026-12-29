@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Fin_exists_chain_append
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Fin_exists_chain_append
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Fin.exists_chain_append {α : Type*} (S : α → α → Prop) {a b c : α}
     (h₁ : ∃ (n : ℕ) (f : Fin (n + 1) → α), f 0 = a ∧ f (Fin.last n) = b ∧

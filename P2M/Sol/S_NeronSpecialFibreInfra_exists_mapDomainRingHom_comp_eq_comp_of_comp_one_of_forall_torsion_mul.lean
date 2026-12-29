@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_addMonoidAlgebra_pi_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronSpecialFibreInfra_exists_mapDomainRingHom_comp_eq_comp_of_comp_one_of_forall_torsion_mul
 
 set_option autoImplicit false
@@ -127,7 +132,7 @@ theorem eq_zero_of_forall_torsLift_eq_zero (h : HasEnoughTorsChars κ G) (d : Ad
   rw [Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.zero_apply]
   have := hd F.1 F.2
   rw [AddMonoidAlgebra.lift_apply, Finsupp.sum] at this
-  simpa [evHomTors, evHom, smul_eq_mul, mul_comm] using this
+  simpa [evHomTors, evHom, smul_eq_mul] using this
 
 theorem hasEnoughTorsChars_prod {G H : Type*} [AddCommGroup G] [AddCommGroup H]
     (hG : HasEnoughTorsChars κ G) (hH : HasEnoughTorsChars κ H) : HasEnoughTorsChars κ (G × H) := by
@@ -299,7 +304,7 @@ theorem torusPt_injective : Function.Injective (torusPt S t) := by
   have h1 := congrArg Subtype.val h
   change Spec.map (CommRingCat.ofHom χ.toRingHom) = Spec.map (CommRingCat.ofHom χ'.toRingHom) at h1
   have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  simp only [CommRingCat.hom_ofHom] at h2
+  simp only at h2
   exact AlgHom.ext fun x ↦ congrFun (congrArg DFunLike.coe h2) x
 
 theorem torusPt_comp_specMap (t₀ : ℕ) (χ : torusCoord S t →ₐ[S] S) (E : torusCoord S t₀ →ₐ[S] torusCoord S t)
@@ -352,9 +357,9 @@ def IsTorsPt (χ : AddMonoidAlgebra S G →ₐ[S] S) : Prop :=
 
 theorem isTorsPt_lift_iff (F : Multiplicative G →* S) :
     IsTorsPt (AddMonoidAlgebra.lift S S G F) ↔ ToricHeckeAlg.IsTorsChar S F := by
-  simp only [IsTorsPt, ToricHeckeAlg.IsTorsChar, ToricHeckeAlg.lift_single_one]
+  simp only [IsTorsPt, ToricHeckeAlg.lift_single_one]
   constructor
-  · rintro ⟨m, hm, h⟩; exact ⟨m, hm, fun v ↦ by simpa using h (Multiplicative.toAdd v)⟩
+  · rintro ⟨m, hm, h⟩; exact ⟨m, hm, fun v ↦ h (Multiplicative.toAdd v)⟩
   · rintro ⟨m, hm, h⟩; exact ⟨m, hm, fun v ↦ h _⟩
 
 end conv
@@ -469,7 +474,7 @@ theorem exists_addMonoidHom_specMap_mapDomain_eq
     apply Subtype.ext
     haveI := hτ₀
     have h1 := congrArg Subtype.val h
-    simp only [NeronModelInfra.schemeHomOverComp_coe] at h1
+    simp only at h1
     exact (cancel_mono τ₀.1).mp h1
 
   have hcompE : ∀ ξ : torusCoord κ t →ₐ[κ] κ,

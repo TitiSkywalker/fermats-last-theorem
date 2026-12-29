@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Mathlib.Algebra.Group.Submonoid.Membership
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Mathlib.Algebra.Group.Submonoid.Membership
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ExplicitLift_map_red_injOn_closure
 
 set_option autoImplicit false
@@ -155,7 +161,7 @@ def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
   ext i j; simp [Matrix.map_apply, red_eq_redc]
@@ -180,5 +186,4 @@ theorem LanglandsTunnell.ExplicitLift.map_red_injOn_closure_impl :
 theorem solution :
     Set.InjOn (fun M : Matrix (Fin 2) (Fin 2) (ℤ√(-2)) => M.map FLT.ExplicitLift.red)
       (Submonoid.closure
-        ({FLT.ExplicitLift.Slift, FLT.ExplicitLift.Tlift} : Set (Matrix (Fin 2) (Fin 2) (ℤ√(-2))))) := by
-  exact LanglandsTunnell.ExplicitLift.map_red_injOn_closure_impl
+        ({FLT.ExplicitLift.Slift, FLT.ExplicitLift.Tlift} : Set (Matrix (Fin 2) (Fin 2) (ℤ√(-2))))) := LanglandsTunnell.ExplicitLift.map_red_injOn_closure_impl

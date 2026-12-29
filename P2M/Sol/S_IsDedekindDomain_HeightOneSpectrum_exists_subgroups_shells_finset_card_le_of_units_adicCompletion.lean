@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_exists_subgroups_shells_finset_card_le_of_units_adicCompletion
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem exists_norm_eq_q : ∃ u : F, ‖u‖ = q K v := by
       WithZeroMulInt.toNNReal_neg_apply _ WithZero.coe_ne_zero, WithZero.unzero_coe]
     unfold q
     push_cast
-    simp [zpow_neg, zpow_one]
+    simp [zpow_one]
   refine ⟨((π : K) : F)⁻¹, ?_⟩
   rw [norm_inv, hn, inv_inv]
 
@@ -81,7 +87,7 @@ theorem norm_eq_one_of_mem_ballSub {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) {t : F
 
 theorem isOpen_ballSub {r : ℝ} (hr0 : 0 ≤ r) (hr0' : 0 < r) (hr : r < 1) : IsOpen (ballSub K v r hr0 hr : Set Fˣ) := by
   have : (ballSub K v r hr0 hr : Set Fˣ) = (Units.val : Fˣ → F) ⁻¹' Metric.closedBall (1 : F) r := by
-    ext t; simp [mem_ballSub_iff, Metric.mem_closedBall, dist_eq_norm]
+    ext t; simp [mem_ballSub_iff, dist_eq_norm]
   rw [this]
   exact (IsUltrametricDist.isOpen_closedBall (1 : F) hr0'.ne').preimage Units.continuous_val
 
@@ -94,7 +100,7 @@ theorem isCompact_preimage_val {C : Set F} (hC : IsCompact C) (h0 : (0 : F) ∉ 
 
 theorem isCompact_ballSub {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) : IsCompact (ballSub K v r hr0 hr : Set Fˣ) := by
   have : (ballSub K v r hr0 hr : Set Fˣ) = (Units.val : Fˣ → F) ⁻¹' Metric.closedBall (1 : F) r := by
-    ext t; simp [mem_ballSub_iff, Metric.mem_closedBall, dist_eq_norm]
+    ext t; simp [mem_ballSub_iff, dist_eq_norm]
   rw [this]
   refine isCompact_preimage_val K v (isCompact_closedBall _ _) (fun h => ?_)
   rw [Metric.mem_closedBall, dist_eq_norm, zero_sub, norm_neg, norm_one] at h
@@ -333,7 +339,7 @@ theorem solution
     rw [heq] at h1
     have h12 : (s τ)⁻¹ * s τ' ∈ V 0 := by
       have := (V 0).mul_mem h1 ((V 0).inv_mem h2)
-      simpa [mul_assoc] using this
+      simpa using this
     have hnorm : ‖((s τ' : (v.adicCompletion K)ˣ) : v.adicCompletion K) - ((s τ : (v.adicCompletion K)ˣ) : v.adicCompletion K)‖ ≤
         qv ^ (-((0 + n₀ + c : ℕ) : ℤ)) :=
       (inv_mul_mem_ballSub_iff K v (hV 0).1 (hV 0).2.2 (hs_one τ hτs)).mp h12

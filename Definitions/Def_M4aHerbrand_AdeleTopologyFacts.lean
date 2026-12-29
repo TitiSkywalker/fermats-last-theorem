@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_M4aHerbrand_OpenMappingBridge
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_M4aHerbrand_OpenMappingBridge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace M4aHerbrand.Bridge
 

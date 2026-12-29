@@ -1,12 +1,17 @@
-import Definitions.Def_LanglandsTunnell_C4Character
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_LanglandsTunnell_Lift48
-import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_C4Character
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_liftTraceSeed_quatH_table_eq_artinValue4
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open NumberField IsDedekindDomain AutomorphicForm
 open LanglandsTunnell LanglandsTunnell.P2 LanglandsTunnell.Lift48 FLT.ExplicitLift FrobeniusDensity
@@ -18,7 +23,7 @@ private def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 private theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 private theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
   ext i j; simp [Matrix.map_apply, red_eq_redc]
@@ -321,7 +326,7 @@ private theorem finite_guarded (ℓ : ℕ) :
   · exact (finite_setOf_mem ℓ hℓ).subset fun w hw => hw.2
   · convert Set.finite_empty
     ext w
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_empty_iff_false, iff_false]
     exact fun h => hℓ h.1
 
 private theorem finite_bad (T : Finset ℕ) :
@@ -329,7 +334,7 @@ private theorem finite_bad (T : Finset ℕ) :
   have hsub : {w : HeightOneSpectrum (𝓞 K) | ∃ ℓ ∈ T, ℓ.Prime ∧ ((ℓ : ℕ) : 𝓞 K) ∈ w.asIdeal}
       ⊆ ⋃ ℓ ∈ T, {w : HeightOneSpectrum (𝓞 K) | ℓ.Prime ∧ ((ℓ : ℕ) : 𝓞 K) ∈ w.asIdeal} := fun w hw => by
     obtain ⟨ℓ, hℓT, hℓ, hw⟩ := hw
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨ℓ, hℓT, hℓ, hw⟩
   exact Set.Finite.subset (Set.Finite.biUnion T.finite_toSet fun ℓ _ => finite_guarded ℓ) hsub
 
@@ -766,7 +771,7 @@ theorem solution
             exact (relDeg_spec (quatH e) _).2
           have hc : (σ : L ≃ₐ[ℚ] L) * (arithFrobAt ℤ (L ≃ₐ[ℚ] L) (primeOver (c4H e) 𝔓₁) ^ m)⁻¹ ∈ c4H e :=
             mul_mem_c4H_of_not_mem e hσH ((quatH e).inv_mem hmemH) hσC
-              (fun h => hg (by simpa using (c4H e).inv_mem h))
+              (fun h => hg ((c4H e).inv_mem h))
           have hfix : (arithFrobAt ℤ (L ≃ₐ[ℚ] L) (primeOver (c4H e) 𝔓₁) ^ m) • primeOver (c4H e) 𝔓₁
               = primeOver (c4H e) 𝔓₁ := pow_arithFrobAt_smul _ m
           have hfix' : (arithFrobAt ℤ (L ≃ₐ[ℚ] L) (primeOver (c4H e) 𝔓₁) ^ m)⁻¹ • primeOver (c4H e) 𝔓₁

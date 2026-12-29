@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TrivSqZeroExt_isArtinianRing_and_exists_linearMap_range_eq_ker_fstHom_dualNumber
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem mem_ker_mulEps_iff (x : DualNumber k) : x ∈ LinearMap.ker (mulEps k) �
   constructor
   · intro h
     have := congrArg TrivSqZeroExt.snd h
-    simpa using this
+    exact this
   · intro h
     rw [h, TrivSqZeroExt.inr_zero]
 

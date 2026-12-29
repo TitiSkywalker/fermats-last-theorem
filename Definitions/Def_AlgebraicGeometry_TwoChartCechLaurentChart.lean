@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +25,7 @@ theorem derivative_single_one_mul (n : ℤ) (x : LaurentSeries R) :
     derivative R (HahnSeries.single n (1 : R) * x) =
       HahnSeries.single (n - 1) (n : R) * x + HahnSeries.single n (1 : R) * derivative R x := by
   ext m
-  simp only [HahnSeries.coeff_add, derivative_coeff, HahnSeries.coeff_single_mul, one_mul, zsmul_eq_mul]
+  simp only [HahnSeries.coeff_add, derivative_coeff, HahnSeries.coeff_single_mul, one_mul]
   rw [show m - (n - 1) = m - n + 1 by ring, show m + 1 - n = m - n + 1 by ring]
   push_cast
   ring

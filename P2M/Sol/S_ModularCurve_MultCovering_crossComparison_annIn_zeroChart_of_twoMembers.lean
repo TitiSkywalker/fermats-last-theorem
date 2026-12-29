@@ -1,34 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringLink
-import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_mul_eq_of_isAttached_both_ends_of_forall_abv_ne
-import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_eq_of_isAttached_both_ends_of_forall_abv_lt
-import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends
-import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_le_pow_hasseExp_of_mem_zeroChart_dom
-import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_eq_abv_evalAt_param_of_ord_residue_eq_one_of_forall_ord_eq_zero
-import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_lt_one_of_mem_annIn_dom
-import Theorems.Thm_ModularCurve_MultCovering_AnnCtx_exists_mem_dom_abv_evalAt_param_ne
-import Theorems.Thm_ModularCurve_MultCovering_hasseExp_le_modulusExp
-import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
-import Theorems.Thm_ModularCurve_MultCovering_goodFamily_zero_eq_one
-import Theorems.Thm_ModularCurve_MultCovering_infChart_goodFamily_residue_ne_zero
-import Theorems.Thm_ModularCurve_MultCovering_zeroChart_residue_goodFamilyZero_ne_zero
-import Theorems.Thm_ModularCurve_MultCovering_linkMatrixInv_mul
-import Theorems.Thm_ModularCurve_MultCovering_linkMatrix_mul_inv
-import Theorems.Thm_ModularCurve_MultCovering_eq_sum_linkMatrix_smul_goodFamily
-import Theorems.Thm_ModularCurve_MultCovering_linkBudget_spec
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_exists_evalVec_eq_smul_mulVec_of_eq_sum_smul
-import Theorems.Thm_AlgebraicCurve_prox_smul_smul
-import Theorems.Thm_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringLink
+public import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_mul_eq_of_isAttached_both_ends_of_forall_abv_ne
+public import Theorems.Thm_AlgebraicCurve_Annulus_residue_evalAt_mul_zpow_param_eq_of_isAttached_both_ends_of_forall_abv_lt
+public import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_le_pow_hasseExp_of_mem_zeroChart_dom
+public import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_eq_abv_evalAt_param_of_ord_residue_eq_one_of_forall_ord_eq_zero
+public import Theorems.Thm_ModularCurve_MultCovering_abv_evalAt_goodFamily_lt_one_of_mem_annIn_dom
+public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_le_modulusExp
+public import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
+public import Theorems.Thm_ModularCurve_MultCovering_goodFamily_zero_eq_one
+public import Theorems.Thm_ModularCurve_MultCovering_linkMatrixInv_mul
+public import Theorems.Thm_ModularCurve_MultCovering_linkMatrix_mul_inv
+public import Theorems.Thm_ModularCurve_MultCovering_eq_sum_linkMatrix_smul_goodFamily
+public import Theorems.Thm_ModularCurve_MultCovering_linkBudget_spec
+public import Theorems.Thm_AlgebraicCurve_exists_evalVec_eq_smul_mulVec_of_eq_sum_smul
+public import Theorems.Thm_AlgebraicCurve_prox_smul_smul
+public import Theorems.Thm_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
+import all Definitions.Def_AlgebraicCurve_GluedPic0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_crossComparison_annIn_zeroChart_of_twoMembers
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure ValuationSubring.instIsAlgClosedResidueField
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom
@@ -82,7 +78,7 @@ private theorem abv_eq_one_of_isUnit_vs {L : Type*} [Field L] {A : ValuationSubr
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2
@@ -218,7 +214,7 @@ private theorem Place.ord_algebraMap' {K F : Type*} [Field K] [Field F] [Algebra
     rw [← map_inv₀]; exact v.algebraMap_mem' _
   have h1 : 0 ≤ v.ord (algebraMap K F c) := by
     rcases (v.adicValuation_le_one_iff).1 (v.adicValuation_le_one_of_mem hmem) with h | h
-    · simp [h]
+    · simp
     · exact h
   have h2 : 0 ≤ v.ord (algebraMap K F c)⁻¹ := by
     rcases (v.adicValuation_le_one_iff).1 (v.adicValuation_le_one_of_mem hmem') with h | h
@@ -279,7 +275,7 @@ private theorem inv_mem_of_isUnit' {F : Type*} [Field F] {O : ValuationSubring F
     exact u.ne_zero this
   have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
     have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [MulMemClass.coe_mul] at h1
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
@@ -908,7 +904,7 @@ theorem solution (p : ℕ) [Fact p.Prime]
       rw [Δ.modulus_eq e]; norm_cast
     have hm := (Δ.annIn e).modulus_mem
     have hlt : μ ((p : (AlgebraicClosure ℚ)) ^ jWidth (ssValue Γ e)) < 1 := by
-      rw [← hπ]; exact abv_lt_one_of_mem_maximalIdeal_vs μ hμA ((Δ.annIn e).modulus).2 (by simpa using hm)
+      rw [← hπ]; exact abv_lt_one_of_mem_maximalIdeal_vs μ hμA ((Δ.annIn e).modulus).2 (hm)
     rw [map_pow] at hlt
     by_contra hge; push_neg at hge
     exact absurd hlt (not_lt.2 (one_le_pow₀ hge))
@@ -1140,4 +1136,4 @@ theorem solution (p : ℕ) [Fact p.Prime]
     _ ≤ compConst Φ s hs * (-Real.log (μ (p : (AlgebraicClosure ℚ)))) := by
         rw [compConst_eq, hB]
         have hme : (0 : ℝ) ≤ modulusExp := by positivity
-        nlinarith
+        linarith

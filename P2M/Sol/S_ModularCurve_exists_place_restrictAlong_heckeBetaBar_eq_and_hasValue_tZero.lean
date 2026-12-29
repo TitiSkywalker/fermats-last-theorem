@@ -1,16 +1,19 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
-import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
-import Theorems.Thm_ModularCurve_minpoly_heckeAlphaBar_along_heckeBetaBar
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_all
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_mul_dedekindPsi_sub
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
+public import Theorems.Thm_ModularCurve_minpoly_heckeAlphaBar_along_heckeBetaBar
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_all
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_mul_dedekindPsi_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_place_restrictAlong_heckeBetaBar_eq_and_hasValue_tZero
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
 
@@ -153,7 +156,7 @@ private theorem red_eq_zero_of_mem_nonunits (hq : q.Prime) (r : A →+* k) (m : 
         rw [Polynomial.C_dvd_iff_dvd_coeff]
         intro i
         have hi := congrArg (fun Q : Polynomial (ZMod q) => Q.coeff i) h0
-        simp only [Polynomial.coeff_map, Polynomial.coeff_zero, algebraMap_int_eq, eq_intCast] at hi
+        simp only [Polynomial.coeff_map, Polynomial.coeff_zero, algebraMap_int_eq] at hi
         exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp hi
       rcases Int.isUnit_iff.mp (hprim (q : ℤ) hdvd) with h1 | h1 <;> omega
     refine IsAlgebraic.isIntegral ⟨p₁.map (algebraMap ℤ (ZMod q)), hred, ?_⟩
@@ -350,7 +353,7 @@ private theorem coeff_q_q_modEq (hq : q.Prime) (hKr : KroneckerCongruence q data
   have h1 : q ≠ 1 := hq.one_lt.ne'
   have e : (C (X : Polynomial (ZMod q)) ^ q - X) * (C X - X ^ q)
       = C (X ^ (q + 1)) - C (X ^ q) * X ^ q - C X * X ^ 1 + X ^ (q + 1) := by
-    simp only [map_pow, pow_one]
+    simp only [map_pow]
     ring
   rw [e, Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_sub, Polynomial.coeff_C,
     if_neg h0, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, if_pos rfl, Polynomial.coeff_C_mul,
@@ -493,8 +496,7 @@ private theorem jBar_ne_algebraMap (c : AlgebraicClosure ℚ) :
       = jqModC (AlgebraicClosure ℚ) :=
     map_jqModC (K := ℚ) (algebraMap ℚ (AlgebraicClosure ℚ))
   have e2 : ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) c : modularFunctionFieldBar N) :
-      LaurentSeries (AlgebraicClosure ℚ)) = HahnSeries.single 0 c := by
-    exact ModularCurve.algebraMap_laurentSeries_eq_single (AlgebraicClosure ℚ) c
+      LaurentSeries (AlgebraicClosure ℚ)) = HahnSeries.single 0 c := ModularCurve.algebraMap_laurentSeries_eq_single (AlgebraicClosure ℚ) c
   have hL : ((jBar N : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ)).coeff (-1) = 1 := by
     rw [e1]
     exact coeff_jqModC_neg_one (AlgebraicClosure ℚ)

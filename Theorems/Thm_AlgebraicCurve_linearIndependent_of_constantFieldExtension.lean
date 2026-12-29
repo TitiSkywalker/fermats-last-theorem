@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.linearIndependent_of_constantFieldExtension (K F K' F' : Type*)
     [Field K] [Field F] [Field K'] [Field F'] [Algebra K F] [Algebra K' F']

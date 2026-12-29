@@ -1,11 +1,15 @@
-import Definitions.Def_CohCarrier_Tower
-import Theorems.Thm_CohCarrier_threeCopy_injective_of_isEis
-import Theorems.Thm_IharaLemma_resInj_of_reduction
-import Theorems.Thm_IharaLemma_resKer_localized
-import Theorems.Thm_IharaLemma_square_localized
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Tower
+public import Theorems.Thm_CohCarrier_threeCopy_injective_of_isEis
+public import Theorems.Thm_IharaLemma_resInj_of_reduction
+public import Theorems.Thm_IharaLemma_resKer_localized
+public import Theorems.Thm_IharaLemma_square_localized
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_injective_and_residual_of_isEis
 
 set_option autoImplicit false
@@ -60,7 +64,7 @@ theorem exists_eq_smul_of_comp (g : A →ₗ[R] B) (ϖ : R)
     ∃ ψ : H1 M H A, φ = ϖ • ψ := by
   have hx : ∀ x, ∃ a₁, φ x = ϖ • a₁ := fun x => hker _ (by
     have := congrArg (fun F => F x) h
-    simpa using this)
+    exact this)
   choose c hc using hx
   have hsub : ∀ a b : A, ϖ • a = ϖ • b → a = b := fun a b hab =>
     sub_eq_zero.mp (hreg _ (by rw [smul_sub, hab, sub_self]))

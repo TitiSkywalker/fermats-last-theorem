@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import Theorems.Thm_AdicCompletion_exists_ringHom_comp_algebraMap_eq_of_forall_exists_pow_le_comap
-import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+public import Theorems.Thm_AdicCompletion_exists_ringHom_comp_algebraMap_eq_of_forall_exists_pow_le_comap
+public import Theorems.Thm_AdjoinRoot_exists_isLocalRing_etale_residueField_algEquiv_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_ringHom_ringEquiv_adjoinRoot_of_etale_of_isMaximal
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -29,7 +34,7 @@ theorem root_unique {S : Type*} [CommRing S] [IsLocalRing S]
     exact (IsLocalRing.mem_maximalIdeal _).mp this hder
   have hxy0 : x - y = 0 := by
     have := congrArg (· * hu.unit⁻¹.val) h
-    simpa [mul_assoc, IsUnit.mul_val_inv] using this
+    simpa [mul_assoc] using this
   exact sub_eq_zero.mp hxy0
 
 theorem ringHom_ext_of_dense {S T : Type*} [CommRing S] [CommRing T] (I : Ideal T) [IsHausdorff I T]
@@ -180,7 +185,7 @@ theorem solution
   haveI : Fact (Irreducible m) := ⟨hmirr⟩
 
   set lam0 : AdjoinRoot m →ₐ[R₀ ⧸ P] (B ⧸ q) := AdjoinRoot.liftAlgHom m (Algebra.ofId (R₀ ⧸ P) (B ⧸ q)) α
-    (by exact minpoly.aeval (R₀ ⧸ P) α) with hlam0
+    (minpoly.aeval (R₀ ⧸ P) α) with hlam0
   have hlam0root : lam0 (AdjoinRoot.root m) = α := AdjoinRoot.liftAlgHom_root _ _ _ _
   have hlam0bij : Function.Bijective lam0 := by
     refine ⟨lam0.toRingHom.injective, ?_⟩
@@ -201,7 +206,7 @@ theorem solution
   haveI : Algebra.IsSeparable (ResidueField Rh) (AdjoinRoot fb) := by
     refine Algebra.IsSeparable.of_equiv_equiv (A₁ := R₀ ⧸ P) (B₁ := AdjoinRoot m) eκ.symm e₂ ?_
     ext r
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+    simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom]
     rw [AdjoinRoot.algebraMap_eq, AdjoinRoot.algebraMap_eq,
       show (AdjoinRoot.of m) (Ideal.Quotient.mk P r) = AdjoinRoot.mk m (C (Ideal.Quotient.mk P r)) from (AdjoinRoot.mk_C _).symm,
       show (AdjoinRoot.of fb) (eκ.symm (Ideal.Quotient.mk P r)) = AdjoinRoot.mk fb (C (eκ.symm (Ideal.Quotient.mk P r)))

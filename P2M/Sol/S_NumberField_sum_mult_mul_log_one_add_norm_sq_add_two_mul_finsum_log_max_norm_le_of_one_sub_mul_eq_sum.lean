@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_finsum_posLog_inv_norm_one_sub_add_sum_mult_mul_posLog_inv_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_finsum_posLog_inv_norm_one_sub_add_sum_mult_mul_posLog_inv_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_sum_mult_mul_log_one_add_norm_sq_add_two_mul_finsum_log_max_norm_le_of_one_sub_mul_eq_sum
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem posLog_pow_of_one_le {t : ℝ} (ht : 1 ≤ t) (n : ℕ) : Real.posLog (t
 
 theorem posLog_natCast (n : ℕ) : Real.posLog (n : ℝ) = Real.log n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [Real.posLog_def]
+  · simp
   · exact posLog_of_one_le (by exact_mod_cast hn)
 
 theorem log_one_add_sq_le (t : ℝ) (ht : 0 ≤ t) : Real.log (1 + t ^ 2) ≤ Real.log 2 + 2 * Real.posLog t := by

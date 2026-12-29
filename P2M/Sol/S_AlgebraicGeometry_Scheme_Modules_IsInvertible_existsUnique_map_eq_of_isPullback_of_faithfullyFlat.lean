@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_existsUnique_map_eq_of_isPullback_of_faithfullyFlat
 
 set_option autoImplicit false
@@ -143,7 +148,7 @@ theorem H0_of_hα {T T' T'' : Scheme.{u}} (p : T' ⟶ T) (q₁ q₂ : T'' ⟶ T'
         (FF.map q₂.op.toLoc).toFunctor.map α := by
   rw [ofObj_hom_eq, ofObj_hom_eq]
   have h := hα
-  simp only [Iso.app_hom, Iso.app_inv] at h
+  simp only [Iso.app_hom] at h
   exact h
 
 theorem descend_hom {T T' T'' : Scheme.{u}} (p : T' ⟶ T) [IsAffineHom p] [Flat p] [Surjective p]

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_awayToSection_mk_mem_span_iff_exists_X_pow_mul_mem
-import Theorems.Thm_MvPolynomial_exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_forall_awayToSection_mk_X_pow_mul_mem_ideal_of_mem_ideal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_awayToSection_mk_mem_span_iff_exists_X_pow_mul_mem
+public import Theorems.Thm_MvPolynomial_exists_finset_sum_mul_eq_of_isHomogeneous_of_mem_span
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_forall_awayToSection_mk_X_pow_mul_mem_ideal_of_mem_ideal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_eq_ker_of_ideal_basicOpen_eq_span_of_isClosedImmersion
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem val_sum {ι' : Type} (s : Finset ι') (i : Fin (n + 1)) (g : ι' → Awa
     (∑ k ∈ s, g k).val = ∑ k ∈ s, (g k).val := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [HomogeneousLocalization.val_zero]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, HomogeneousLocalization.val_add, ih]
 
 theorem mk_sum {ι' : Type} (s : Finset ι') (i : Fin (n + 1)) (d : ℕ) (g : ι' → S) :

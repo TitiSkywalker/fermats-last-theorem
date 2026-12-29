@@ -1,41 +1,34 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isRightInvariant_and_isCosetEigenfunction_translateRight_smoothingOperator
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_cuspFunctions_toL2_eq_and_norm_le_of_mem_cuspidalSubspace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_one_le_and_lintegral_quotientMeasure_eq_mul_whittakerBlock
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_tendsto_sub_one_mul_and_whittakerBlock_one_mul_eq_of_whittakerBlock_le
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_adelicGLHaar_siegelSet_inter_setOf_ideleNorm_det_mem_Icc_lt_top
-import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_integrable_and_tendsto_sub_one_mul_integral_epstein_of_pureTensor
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_pos_lt_top_lintegral_slab_eq_mul_pow_three_mul_lintegral_quotientMeasure
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isCompactOperator_cuspidalSubspace_smoothingOperator
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_compact
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_inner_toL2_translateRight_ne_zero_of_forall_whittakerBlock_one_mul_eq
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.Finsupp.Interval
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isRightInvariant_and_isCosetEigenfunction_translateRight_smoothingOperator
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_cuspFunctions_toL2_eq_and_norm_le_of_mem_cuspidalSubspace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_whittaker3_mul_iotaGL_zpow_eq_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_one_le_and_lintegral_quotientMeasure_eq_mul_whittakerBlock
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_tendsto_sub_one_mul_and_whittakerBlock_one_mul_eq_of_whittakerBlock_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_integrable_and_tendsto_sub_one_mul_integral_epstein_of_pureTensor
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_pos_lt_top_lintegral_slab_eq_mul_pow_three_mul_lintegral_quotientMeasure
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isCompactOperator_cuspidalSubspace_smoothingOperator
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_inner_toL2_translateRight_ne_zero_of_forall_whittakerBlock_one_mul_eq
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.Finsupp.Interval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_exists_isSmoothingKernel_leftOrthFinite_setIntegral_compl_le
@@ -170,7 +163,7 @@ private theorem continuous_upperUnipotent3 :
       (upperUnipotent3 q.1 q.2.1 q.2.2 : AdelicGL 3 (𝓞 ℚ) ℚ) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    simp only [Function.comp_apply, upperUnipotent3_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     simp only [upperUnipotent3_inv_coe]
@@ -360,12 +353,12 @@ private def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) : Matr
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat3, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat3, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 private theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -459,8 +452,7 @@ private theorem isCompact_preimage_archEntries3 {T : Set (Fin 3 → Fin 3 → �
   have hof : Continuous fun x : T => Matrix.of x.1 := continuous_subtype_val
   have hinv : Continuous fun x : T => (Matrix.of x.1)⁻¹ := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt (hdet x).unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt (hdet x).unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1) hof.continuousAt
   have hj : Continuous j := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -734,7 +726,7 @@ private theorem inner_toL2_translateRight_smoothingOperator (ω : (AdeleRing (�
   have hslice : ∀ k, Integrable (fun x => f x k) μ := fun k => by
     have h := (hYm.integrable_mul (hWm k)).const_mul (φ k)
     refine h.congr (Filter.Eventually.of_forall fun x => ?_)
-    simp only [hf, Pi.mul_apply]
+    simp only [Pi.mul_apply]
     ring
   have hbound : ∀ k, ∫ x, ‖f x k‖ ∂μ ≤ ‖φ k‖ * (‖Y‖ * ‖toL2 ω a b Φ₀ ⟨F, hF.1⟩‖) := fun k => by
     have hk : ∫ x, ‖f x k‖ ∂μ = ‖φ k‖ * ∫ x, ‖(starRingEnd ℂ) (Y x)‖ * ‖F (x * (g * k))‖ ∂μ := by
@@ -764,7 +756,7 @@ private theorem inner_toL2_translateRight_smoothingOperator (ω : (AdeleRing (�
   have hL : ⟪Y, toL2 ω a b Φ₀ ⟨translateRight g (smoothingOperator φ F), hg⟩⟫_ℂ = ∫ x, ∫ k, f x k ∂η ∂μ := by
     rw [inner_toL2_eq_integral]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [translateRight_apply, smoothingOperator_apply, hf, mul_assoc]
+    simp only [translateRight_apply, smoothingOperator_apply, mul_assoc]
     rw [integral_const_mul]
   have hR : (∫ k, φ k * ⟪Y, toL2 ω a b Φ₀ ⟨translateRight (g * k) F, hFm (g * k)⟩⟫_ℂ ∂η) =
       ∫ k, ∫ x, f x k ∂μ ∂η := by
@@ -772,7 +764,7 @@ private theorem inner_toL2_translateRight_smoothingOperator (ω : (AdeleRing (�
     dsimp only
     rw [inner_toL2_eq_integral, ← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [hf, translateRight_apply]
+    simp only [translateRight_apply]
     ring
   rw [hL, hR]
   exact integral_integral_swap hint
@@ -780,8 +772,7 @@ private theorem inner_toL2_translateRight_smoothingOperator (ω : (AdeleRing (�
 private theorem add_mul_mem_cuspFunctions (ω : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (a b : ℝ)
     (Φ₀ : Set (AdelicGL 3 (𝓞 ℚ) ℚ)) (F F' : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hF : F ∈ cuspFunctions ω a b Φ₀)
     (hF' : F' ∈ cuspFunctions ω a b Φ₀) (c : ℂ) :
-    (fun x => F x + c * F' x) ∈ cuspFunctions ω a b Φ₀ := by
-  exact add_smul_mem_cuspFunctions ω a b Φ₀ hF hF' c
+    (fun x => F x + c * F' x) ∈ cuspFunctions ω a b Φ₀ := add_smul_mem_cuspFunctions ω a b Φ₀ hF hF' c
 
 private theorem rigid_step0_twoSided
     (ω : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (hω : ∀ z : (AdeleRing (𝓞 ℚ) ℚ)ˣ, ‖(ω z : ℂ)‖ = 1)
@@ -1032,7 +1023,7 @@ private theorem isCosetEigenfunction_sum_translate {p : HeightOneSpectrum (𝓞 
     intro j i
     obtain ⟨y, hy⟩ := exists_eq_localToAdelic3_of_mem_doubleCoset (hreps.mem_doubleCoset j)
     rw [hy, mul_assoc, ← mul_localToAdelic3_comm_of_componentAt3_eq_one (ht i) y, ← mul_assoc]
-  simp only [cosetSum] at hf ⊢
+  simp only at hf ⊢
   calc (∑ j, ∑ i, c i * f (x * reps j * t i))
       = ∑ i, c i * ∑ j, f (x * t i * reps j) := by
         rw [Finset.sum_comm]
@@ -1388,7 +1379,7 @@ private theorem entryPolySpace_le_comap_funLeft (d : ℕ) (k : Fin 3 → Fin 3 �
   have key : LinearMap.funLeft ℝ ℝ (entryLeftMul k) (entryMonomial i) =
       ∑ c : Fin j → Fin 3, (∏ t, k (i t).1 (c t)) • (entryMonomial (fun t => (c t, (i t).2))) := by
     funext m
-    simp only [LinearMap.funLeft_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [LinearMap.funLeft_apply, Finset.sum_apply, smul_eq_mul]
     exact entryMonomial_entryLeftMul i k m
   rw [key]
   exact Submodule.sum_mem _ fun c _ =>
@@ -1590,16 +1581,16 @@ private theorem exists_localSubgroups (T : Finset (HeightOneSpectrum (𝓞 ℚ))
   refine ⟨fun p => if p ∈ T then K p else localMaximalCompact3 (𝓞 ℚ) ℚ p, fun p => ?_, ?_, fun p => ?_,
     fun p hp => ?_⟩
   · by_cases hp : p ∈ T
-    · simp only [hp, if_true]; exact ⟨hKo p, hKc p⟩
+    · simp only [hp]; exact ⟨hKo p, hKc p⟩
     · simp only [hp, if_false]; exact ⟨hopen p, hcpt p⟩
   · rw [Filter.eventually_cofinite]
     refine T.finite_toSet.subset fun p hp => ?_
     by_contra hpT
-    exact hp (if_neg (by simpa using hpT))
+    exact hp (if_neg (hpT))
   · by_cases hp : p ∈ T
-    · simp only [hp, if_true]; exact hKle p
-    · simp only [hp, if_false]; exact le_rfl
-  · simp only [hp, if_true]; exact hKV p
+    · simp only [hp]; exact hKle p
+    · simp only [hp]; exact le_rfl
+  · simp only [hp]; exact hKV p
 
 end KernelFamily
 
@@ -1664,7 +1655,7 @@ private theorem exists_mem_entryPolySpace_of_mem_coordSubalgebra {g : C(Fin 3 �
     refine ⟨0, ?_⟩
     have h : ⇑(algebraMap ℝ C(Fin 3 → Fin 3 → ℝ, ℝ) r) = fun _ => r := by
       funext m
-      simp [Algebra.algebraMap_eq_smul_one]
+      simp
     rw [h]
     exact const_mem_entryPolySpace r 0
   | add x y _ _ hx hy =>
@@ -1686,7 +1677,7 @@ private theorem exists_entryPoly_near (ψ : C(Fin 3 → Fin 3 → ℝ, ℝ)) {K 
   obtain ⟨g, hg, h⟩ := ContinuousMap.exists_mem_subalgebra_near_continuous_of_isCompact_of_separatesPoints
     coordSubalgebra_separatesPoints ψ hK hε
   obtain ⟨d, hd⟩ := exists_mem_entryPolySpace_of_mem_coordSubalgebra hg
-  exact ⟨d, g, hd, fun x hx => by simpa [Real.norm_eq_abs] using h x hx⟩
+  exact ⟨d, g, hd, fun x hx => by simpa using h x hx⟩
 
 end PolynomialDensity
 
@@ -1763,10 +1754,10 @@ private theorem exists_smoothingOperator_apply_ne_zero (ω : (AdeleRing (𝓞 �
       exact hVn
     rw [norm_smul, Complex.norm_of_nonneg hZpos.le] at h1
     have h2 : 0 < ‖e₀‖ := norm_pos_iff.2 hF0
-    nlinarith [mul_pos hZpos h2]
+    linarith [mul_pos hZpos h2]
 
   by_contra hall
-  simp only [not_exists, ne_eq, not_not] at hall
+  simp only [not_exists, not_not] at hall
   apply hne
   have hz : (⟨smoothingOperator (fun k => (t k : ℂ)) F, hθF⟩ : ↥(automorphicSubmodule ω a b Φ₀)) = 0 := by
     apply Subtype.ext
@@ -2677,10 +2668,10 @@ private theorem localEntries_mem_nhds_one (p : HeightOneSpectrum (𝓞 ℚ))
     fun i j => Units.continuous_coe_inv.matrix_elem i j
   have h1 : ∀ i j : Fin 3, {g : LocalGL3 p | (g : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) i j ∈ O i j} ∈
       𝓝 (1 : LocalGL3 p) := fun i j =>
-    (hent i j).continuousAt.preimage_mem_nhds (by simpa using hO i j)
+    (hent i j).continuousAt.preimage_mem_nhds (hO i j)
   have h2 : ∀ i j : Fin 3, {g : LocalGL3 p | ((g⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) i j ∈
       O' i j} ∈ 𝓝 (1 : LocalGL3 p) := fun i j =>
-    (hinv i j).continuousAt.preimage_mem_nhds (by simpa using hO' i j)
+    (hinv i j).continuousAt.preimage_mem_nhds (hO' i j)
   have hA : {g : LocalGL3 p | ∀ i j, (g : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) i j ∈ O i j} ∈
       𝓝 (1 : LocalGL3 p) := by
     have := Filter.iInter_mem.2 fun i : Fin 3 => Filter.iInter_mem.2 fun j : Fin 3 => h1 i j
@@ -2726,7 +2717,7 @@ private theorem exists_nhds_archEntries_finset_of_nhds_one {U : Set (AdelicGL 3 
         (∀ p, p ∉ T → componentAt3 (𝓞 ℚ) ℚ p k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ p) → k ∈ U := by
   classical
   obtain ⟨W, hW, hWU⟩ := exists_nhds_one_of_nhds_one_units hU
-  obtain ⟨N, hN, hNW⟩ := exists_entry_nhds_of_mem_nhds (m := 1) (by simpa using hW)
+  obtain ⟨N, hN, hNW⟩ := exists_entry_nhds_of_mem_nhds (m := 1) (hW)
   choose A hA Fs hFs hAFs using fun i j => exists_arch_fin_nhds_of_mem_nhds (hN i j)
   have hint : ∀ i j : Fin 3, ∀ p : HeightOneSpectrum (𝓞 ℚ),
       ((1 : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j).2 p ∈ p.adicCompletionIntegers ℚ := by
@@ -3063,8 +3054,8 @@ theorem AP.exists_level (T : Finset (HeightOneSpectrum (𝓞 ℚ))) (V : ∀ p :
   choose Kp hKle hKo hKc hKV using fun p => LanglandsTunnell.CubicInduction.exists_openCompactSubgroup_le_subset p (hV p)
   refine ⟨fun p => if p ∈ T then Kp p else localMaximalCompact3 (𝓞 ℚ) ℚ p, fun p => ?_, ?_, fun p => ?_, fun p hp => ?_⟩
   · by_cases hp : p ∈ T
-    · simp only [hp, if_true]; exact ⟨hKo p, hKc p⟩
-    · simp only [hp, if_false]
+    · simp only [hp]; exact ⟨hKo p, hKc p⟩
+    · simp only [hp]
       exact ⟨LanglandsTunnell.CubicInduction.isOpen_localMaximalCompact3 p,
         LanglandsTunnell.CubicInduction.isCompact_localMaximalCompact3 p⟩
   · rw [Filter.eventually_cofinite]
@@ -3073,9 +3064,9 @@ theorem AP.exists_level (T : Finset (HeightOneSpectrum (𝓞 ℚ))) (V : ∀ p :
       have hpT' : p ∉ T := fun h => hpT (Finset.mem_coe.2 h)
       exact hp (by simp only [hpT', if_false])
   · by_cases hp : p ∈ T
-    · simp only [hp, if_true]; exact hKle p
-    · simp only [hp, if_false]; exact le_rfl
-  · simp only [hp, if_true]; exact hKV p
+    · simp only [hp]; exact hKle p
+    · simp only [hp]; exact le_rfl
+  · simp only [hp]; exact hKV p
 
 theorem AP.gram_orth_mul (K : Matrix (Fin 3) (Fin 3) ℝ) (hK : Kᵀ * K = 1) (E : Fin 3 → Fin 3 → ℝ) :
     AP.gram (fun a b => (Kᵀ * Matrix.of E) a b) = AP.gram E := by
@@ -3159,7 +3150,7 @@ theorem AP.leftFinite (ε : ℝ) (hε : 0 < ε) (n : ℕ) (c : ℝ)
     have hρ : AP.rho ε hε (AP.gram (archEntries (k⁻¹ * g))) = AP.rho ε hε (AP.gram (archEntries g)) := by
       rw [hE, AP.gram_orth_mul K hKorth]
     rw [AP.ker, AP.kerR, AP.alphaR, hρ, hw, hind, MvPolynomial.eval_eq']
-    simp only [hbasis, smul_eq_mul, hindC]
+    simp only [hbasis, hindC]
     push_cast
     rw [Finset.sum_div, Finset.mul_sum, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
@@ -3199,7 +3190,7 @@ theorem AP.gram_close_of_close {η : ℝ} (hη1 : η ≤ 1 / 3) {E : Fin 3 → F
     calc ∑ c : Fin 3, |(E c a - AP.idA c a) * (E c b - AP.idA c b)| ≤ ∑ _c : Fin 3, η * η :=
           Finset.sum_le_sum fun c _ => by
             rw [abs_mul]; exact mul_le_mul (h c a).le (h c b).le (abs_nonneg _) hη0.le
-      _ = 3 * (η * η) := by simp [Finset.sum_const, Finset.card_univ]
+      _ = 3 * (η * η) := by simp [Finset.card_univ]
   calc |E a b - AP.idA a b + (E b a - AP.idA b a) + ∑ c : Fin 3, (E c a - AP.idA c a) * (E c b - AP.idA c b)|
       ≤ |E a b - AP.idA a b| + |E b a - AP.idA b a| + |∑ c : Fin 3, (E c a - AP.idA c a) * (E c b - AP.idA c b)| :=
         (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
@@ -3339,7 +3330,7 @@ theorem AP.main : ∃ C : Set GA, IsCompact C ∧ ∀ U ∈ nhds (1 : GA), ∀ �
     have hρ : AP.rho ε₁ hε₁ (AP.gram (archEntries g)) = 1 :=
       AP.rho_eq_one hε₁ fun a b => (hNgram g hg a b).trans (by linarith)
     have hmem : g ∈ AP.Lev K₁ := fun p => hK'le p (hg.1 p)
-    simp only [hφ₁def, AP.ker, AP.kerR, AP.alphaR, hρ, Set.indicator_of_mem hmem, one_mul, mul_one]
+    simp only [hφ₁def, AP.ker, AP.kerR, AP.alphaR, hρ, Set.indicator_of_mem hmem, mul_one]
     norm_num
 
   have hCfin : μG C < ⊤ := hCc.measure_lt_top
@@ -3396,7 +3387,7 @@ theorem AP.main : ∃ C : Set GA, IsCompact C ∧ ∀ U ∈ nhds (1 : GA), ∀ �
       have hρ : AP.rho ε₁ hε₁ (AP.gram (archEntries g)) = 1 :=
         AP.rho_eq_one hε₁ fun a b => (hgram a b).le.trans hεε₁
       have hmem₁ : g ∈ AP.Lev K₁ := fun p => hK'le p (hmem p)
-      simp only [hφ₁def, AP.ker, AP.kerR, AP.alphaR, hρ, Set.indicator_of_mem hmem₁, one_mul, mul_one]
+      simp only [hφ₁def, AP.ker, AP.kerR, AP.alphaR, hρ, Set.indicator_of_mem hmem₁, one_mul]
       norm_num
     rw [Set.indicator_of_mem hC1, mul_one, AP.kerR, Set.indicator_of_mem hmem, mul_one, AP.alphaR]
     calc AP.rho ε hε (AP.gram (archEntries g)) * AP.w (archEntries g) ^ (2 * n)
@@ -3459,7 +3450,7 @@ theorem AP.main : ∃ C : Set GA, IsCompact C ∧ ∀ U ∈ nhds (1 : GA), ∀ �
     have hρ : AP.rho ε₁ hε₁ (AP.gram (archEntries g)) = 1 :=
       AP.rho_eq_one hε₁ fun a b => (hgram a b).le.trans hεε₁
     have hmem₁ : g ∈ AP.Lev K₁ := fun p => hK'le p (hmem p)
-    simp only [hφ₁def, AP.ker, AP.kerR, AP.alphaR, hρ, Set.indicator_of_mem hmem₁, one_mul, mul_one]
+    simp only [hφ₁def, AP.ker, AP.kerR, AP.alphaR, hρ, Set.indicator_of_mem hmem₁, mul_one]
     norm_num
   ·
     simp only [hφdef, AP.ker]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_hom_spec_dualNumber_fst_eq_and_snd_eq_sub
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem ΓSpecIso_appLE_appLE_ΓSpecIso_inv {R B : Type u} [CommRing R] [CommRin
       (Scheme.ΓSpecIso (CommRingCat.of B)).hom = CommRingCat.ofHom (algebraMap R B) := by
     rw [Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
   have key' := congrArg (fun m : CommRingCat.of R ⟶ CommRingCat.of B => m.hom r) key
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at key'
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at key'
   rw [e1, appLE_hom_eq_of_eq hT ⊤ ⊤ _ le_top, appLE_top_hom_eq]
   exact key'
 
@@ -198,7 +204,7 @@ theorem snd_ΓSpecIso_appLE_basicOpen {k : Type u} [Field k] {X : Scheme.{u}} {U
         ← appLE_hom_eq_appLE_hom_map Q (X.basicOpen_le r) hQU₀ hQV, hDev, snd_diffHom, RingHom.comp_apply,
         RingHom.comp_apply]
   have hfin := congrArg (fun φ : Γ(X, X.basicOpen r) →+* DualNumber k => (φ g').snd) hρ
-  simp only [RingHom.comp_apply, snd_diffHom] at hfin
+  simp only [snd_diffHom] at hfin
   exact hfin
 
 end AlgebraicGeometry.S3TangentDiff

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_algHom_chartERing_chartVRing_isLocalization_away
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem ringHom_ext_E {T : Type} [CommRing T] {g₁ g₂ : chartERing 𝒪 π r 
   let a₁ : chartERing 𝒪 π r →ₐ[𝒪] T := ⟨g₁, fun _ => rfl⟩
   let a₂ : chartERing 𝒪 π r →ₐ[𝒪] T := ⟨g₂, fun x => (RingHom.congr_fun h x).symm⟩
   have h12 : a₁ = a₂ :=
-    (chartERing.corepEquiv 𝒪 π r T).injective (Subtype.ext (Prod.ext (by exact hξ) (by exact hη)))
+    (chartERing.corepEquiv 𝒪 π r T).injective (Subtype.ext (Prod.ext (by exact hξ) (hη)))
   exact RingHom.ext fun z => AlgHom.congr_fun h12 z
 
 theorem ringHom_ext_V {T : Type} [CommRing T] {g₁ g₂ : chartVRing 𝒪 r →+* T}
@@ -31,7 +37,7 @@ theorem ringHom_ext_V {T : Type} [CommRing T] {g₁ g₂ : chartVRing 𝒪 r →
   let a₁ : chartVRing 𝒪 r →ₐ[𝒪] T := ⟨g₁, fun _ => rfl⟩
   let a₂ : chartVRing 𝒪 r →ₐ[𝒪] T := ⟨g₂, fun x => (RingHom.congr_fun h x).symm⟩
   have h12 : a₁ = a₂ :=
-    (chartVRing.corepEquiv 𝒪 r T).injective (Subtype.ext (by exact hζ))
+    (chartVRing.corepEquiv 𝒪 r T).injective (Subtype.ext (hζ))
   exact RingHom.ext fun z => AlgHom.congr_fun h12 z
 
 abbrev IE : Ideal (chartERing 𝒪 π r) := Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}

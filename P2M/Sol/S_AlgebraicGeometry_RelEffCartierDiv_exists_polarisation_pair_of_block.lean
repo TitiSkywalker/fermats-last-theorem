@@ -1,27 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
-import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_SheafOfModules_Monoidal
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSupportedIn
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
+public import Definitions.Def_AlgebraicGeometry_RelPicardThetaBundle
+public import Definitions.Def_AlgebraicGeometry_RelPicardChartSections
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
 
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
 
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_ker_lift_and_supportedIn_of_finite_etale
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_supportedIn_I_eq_mul_of_supportedIn
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_nonempty_pullback_lineBundle_pullbackAlong_iso_of_supportedIn
-import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_supportedIn_ofPoint
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_I_eq_ker_lift_and_supportedIn_of_finite_etale
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_exists_supportedIn_I_eq_mul_of_supportedIn
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I_of_supportedIn
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_nonempty_pullback_lineBundle_pullbackAlong_iso_of_supportedIn
+public import Theorems.Thm_AlgebraicGeometry_RelEffCartierDiv_supportedIn_ofPoint
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelEffCartierDiv_exists_polarisation_pair_of_block
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
@@ -113,7 +112,7 @@ theorem exists_sectionIdeal_pow_mul_pow {R : Type u} [CommRing R] {C : Scheme.{u
 theorem comap_pow {X Y : Scheme.{u}} (φ : Y ⟶ X) (I : X.IdealSheafData) (n : ℕ) :
     (I ^ n).comap φ = (I.comap φ) ^ n := by
   induction n with
-  | zero => simp [Scheme.IdealSheafData.comap_top]
+  | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, Scheme.IdealSheafData.comap_mul, ih]
 
 section Compat
@@ -265,12 +264,12 @@ theorem solution
   haveI hxci : IsClosedImmersion x := inferInstance
   have hx_fst : x ≫ pullback.fst c (specMap R A) =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B₀)).toRingHom) ≫ z₀ := by
-    simp only [x, e, i2, Iso.trans_hom, Iso.symm_hom, Category.assoc]
+    simp only [x, e, Iso.trans_hom, Iso.symm_hom, Category.assoc]
     rw [← pullback.condition, pullbackRightPullbackFstIso_inv_fst_assoc, pullbackSymmetry_inv_comp_fst_assoc,
       pullback.congrHom_inv, pullback.lift_snd_assoc, Category.comp_id, pullbackSpecIso_inv_snd_assoc]
     rfl
   have hx_snd : x ≫ baseChange R c A = Spec.map (CommRingCat.ofHom (algebraMap A (TensorProduct R A B₀))) := by
-    simp only [x, e, i2, Iso.trans_hom, Iso.symm_hom, Category.assoc]
+    simp only [x, e, Iso.trans_hom, Iso.symm_hom, Category.assoc]
     rw [show baseChange R c A = pullback.snd c (specMap R A) from rfl, pullbackRightPullbackFstIso_inv_snd_snd,
       pullbackSymmetry_inv_comp_snd, pullback.congrHom_inv, pullback.lift_fst, Category.comp_id,
       pullbackSpecIso_inv_fst']

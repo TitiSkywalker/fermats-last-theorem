@@ -1,11 +1,16 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_NodeDescentTower
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
-import Theorems.Thm_ModularCurve_linearIndependent_coeffMap
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_arithFrobC_pow_smul_residueFst_eq_of_isFrobeniusAt_of_coe_mem_fieldOver
-import Theorems.Thm_ValuationSubring_exists_forall_apply_eq_and_isFrobeniusAt_natCard_of_liesOverPrime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_NodeDescentTower
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffMap
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_arithFrobC_pow_smul_residueFst_eq_of_isFrobeniusAt_of_coe_mem_fieldOver
+public import Theorems.Thm_ValuationSubring_exists_forall_apply_eq_and_isFrobeniusAt_natCard_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_nodeResidue_mem_closure_redRestrict
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -193,7 +198,7 @@ theorem mem_modularFunctionFieldC_of_coeffMap_mem {k₀ k : Type*} [Field k₀] 
     intro hdis
     exact hdep (linearIndependent_sum.mpr ⟨hahind, hbind, hdis⟩)
   rw [Submodule.disjoint_def] at hndis
-  simp only [not_forall, exists_prop] at hndis
+  simp only [not_forall] at hndis
   obtain ⟨x, hx1, hx2, hx0⟩ := hndis
 
   have hwx : ∀ y ∈ Submodule.span k₀ (Set.range fun i => a i * h),
@@ -336,7 +341,7 @@ theorem mem_range_redRestrict_of_pow_eq
     have h := FiniteField.pow_card (⟨x, hx⟩ : ↥Rg)
     rw [hcardF] at h
     have h' := congrArg Subtype.val h
-    simpa using h'
+    exact h'
 
   have hTcard : T.card ≤ q ^ d := by
     calc T.card ≤ Multiset.card ((Polynomial.X ^ (q ^ d) - Polynomial.X : Polynomial k).roots) :=
@@ -489,7 +494,7 @@ theorem solution
     have heq : Set.range (NodeLocalized.redRestrict red K)
         = R.redBar '' (Set.range fun a : {a : ↥A // (a : AlgebraicClosure ℚ) ∈ K} => IsLocalRing.residue ↥A a.1) := by
       ext c
-      simp only [Set.mem_range, Set.mem_image]
+      simp only [Set.mem_range]
       constructor
       · rintro ⟨x, rfl⟩
         exact ⟨_, ⟨⟨⟨(x : AlgebraicClosure ℚ), x.2.1⟩, x.2.2⟩, rfl⟩, R.redBar_residue _⟩

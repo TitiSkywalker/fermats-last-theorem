@@ -1,12 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_setOf_dist_le
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_setOf_dist_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_pos_forall_mem_stabilizer_pow_eq_one
 
 set_option autoImplicit false
@@ -118,7 +121,7 @@ theorem solution
       have h := orderOf_dvd_natCard (⟨γ, hγ⟩ : MulAction.stabilizer ↥Δ w)
       rw [orderOf_dvd_iff_pow_eq_one] at h
       have h' := congrArg (fun z : MulAction.stabilizer ↥Δ w => (z : ↥Δ)) h
-      simpa using h'
+      exact h'
 
     have hrep : ∃ g : ↥Δ, g • w = (Quotient.mk (MulAction.orbitRel ↥Δ _) w : Mumford.QuotVert ↥Δ _).out :=
       MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 (Quotient.mk_out w))

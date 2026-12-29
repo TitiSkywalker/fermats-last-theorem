@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
-import P2M.Sol.S_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

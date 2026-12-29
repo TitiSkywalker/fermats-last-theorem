@@ -1,15 +1,21 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Basis.Defs
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.RingTheory.MvPolynomial.Groebner
-import Mathlib.Data.Finsupp.MonomialOrder.DegLex
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import P2M.Util
+module
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.RingTheory.MvPolynomial.Groebner
+public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CyclicPowerRelations_presentation
 
 universe u v
@@ -153,7 +159,7 @@ private theorem exists_basis_digit [Nontrivial R] (hrank : Module.finrank R A = 
   · rw [hrank]
     simp
   · intro d
-    simp [coe_basisOfTopLeSpanOfCardEqFinrank, digitMonomial]
+    simp [digitMonomial]
 
 include hp hrel hgen in
 
@@ -162,7 +168,7 @@ private theorem ker_aeval_eq_span [Nontrivial R] (hrank : Module.finrank R A = p
   classical
   obtain ⟨b, hb⟩ := exists_basis_digit (p := p) (r := r) hp (Xv := Xv) (δ := δ) hrel hgen hrank
   refine le_antisymm (fun f hf => ?_) ?_
-  · have hf0 : aeval Xv f = 0 := by simpa [RingHom.mem_ker] using hf
+  · have hf0 : aeval Xv f = 0 := by simpa using hf
     obtain ⟨g, rem, hfeq, -, hrem⟩ :=
       MonomialOrder.degLex.div (b := rel p r δ) (fun i => degLex_leadingCoeff_rel (p := p) (r := r) hp (δ := δ) i) f
     have hcp : ∀ c ∈ rem.support, ∀ i, c i < p := by
@@ -196,7 +202,7 @@ private theorem ker_aeval_eq_span [Nontrivial R] (hrank : Module.finrank R A = p
     exact hcomb
   · rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
-    simpa [RingHom.mem_ker] using aeval_rel (p := p) (r := r) (Xv := Xv) (δ := δ) hrel i
+    simpa using aeval_rel (p := p) (r := r) (Xv := Xv) (δ := δ) hrel i
 
 include hp hrel hgen in
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_cuspForm_petersson_eq_gammaH
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ theorem eq_zero_of_B_self_eq_zero (f : S2 Γ) (h : B f f = 0) : f = 0 := by
     fun_prop
   have hφ_int : Integrable φ (volume.restrict (FS Γ)) := by
     refine (integrable_petersson f f).norm.congr (ae_of_all _ fun τ => ?_)
-    simp only [hφ_def]
+    simp only
     rw [petersson_two_self_apply, Complex.norm_of_nonneg (by positivity)]
 
   have hint0 : ∫ τ in FS Γ, φ τ = 0 := by

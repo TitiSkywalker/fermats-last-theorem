@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_entire_weightFourierIntegral_norm_le_rpow_neg_mul_polyDecay
 
 set_option autoImplicit false
@@ -155,7 +160,7 @@ private theorem Lamp_apply (a b : ℕ) (w z v : ℂ) :
   have hP0 := PC_ne_zero z
   have e1 : PC z ^ (-(w + 1)) = PC z ^ (-w - 1) := by rw [neg_add']
   simp only [Lamp, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_comp',
-    Function.comp_apply, mulL_apply, conjL_apply, LP_apply, smul_eq_mul, ampC, e1, pow_succ]
+    Function.comp_apply, mulL_apply, conjL_apply, LP_apply, smul_eq_mul, ampC, e1]
   ring
 
 private noncomputable def MC (ζ : ℂ) : ℂ →L[ℝ] ℂ :=
@@ -468,7 +473,7 @@ private theorem TC_continuousOn {G : ℕ → ℕ → ℂ → ℂ → ℂ} {D : �
       ContinuousOn (fun p : ℂ × ℂ => G a' b' (p.1 + 1) p.2) S := by
     intro a' b' hab
     refine (h a' b').comp ((continuous_fst.add continuous_const).prodMk continuous_snd).continuousOn fun p hp => ?_
-    simp only [hS, mem_prod, mem_setOf_eq, Pi.add_apply, re_add_one, hab] at hp ⊢
+    simp only [hS, mem_prod, mem_setOf_eq, Pi.add_apply, re_add_one] at hp ⊢
     exact ⟨by linarith [hp.1], hp.2⟩
   have hC := hshift a (b + 1) (thr_add_one a b)
   have hD := hshift (a + 1) b (thr_add_one' a b)
@@ -524,7 +529,7 @@ private theorem TC_boundOn {G : ℕ → ℕ → ℂ → ℂ → ℂ} {D : ℝ} {
   have hK1sub : ∀ a' b', thr a' b' = thr a b + 1 / 2 → (fun w : ℂ => w + 1) '' K ⊆ {w : ℂ | thr a' b' - D < w.re} := by
     rintro a' b' hab _ ⟨w, hw, rfl⟩
     have := hKsub' w hw
-    simp only [mem_setOf_eq, re_add_one, hab]
+    simp only [mem_setOf_eq, re_add_one]
     linarith
   obtain ⟨R, hR⟩ := hK.exists_bound_of_continuousOn continuousOn_id
 
@@ -588,7 +593,7 @@ private theorem TC_boundOn {G : ℕ → ℕ → ℂ → ℂ → ℂ} {D : ℝ} {
       (w * conj ζ * G a (b + 1) (w + 1) ζ)
     have e'' := norm_add_le ((a : ℂ) * conj ζ * G (a - 1) b w ζ) (b * ζ * G a (b - 1) w ζ)
     have hextra : 0 ≤ C₃ * ‖ζ‖ * X ζ := by positivity
-    nlinarith [hB₁ w hw ζ hζ, hB₂ w hw ζ hζ, hB₃ w hw ζ hζ, hB₄ w hw ζ hζ, e, e', e'', hextra]
+    linarith [hB₁ w hw ζ hζ, hB₂ w hw ζ hζ, hB₃ w hw ζ hζ, hB₄ w hw ζ hζ, e, e', e'', hextra]
   simp only [TC]
   rw [norm_mul]
   have hexp : (-(1 : ℝ)) + (-(m : ℝ)) = -((m + 1 : ℕ) : ℝ) := by push_cast; ring

@@ -1,20 +1,26 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_Bialgebra_exists_eq_comp_of_comp_eq_counit_of_ker_eq_map
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_Bialgebra_exists_eq_comp_of_comp_eq_counit_of_ker_eq_map
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_PDivisibleGroup_Hopf_exists_verschiebung_algHom_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_cartierDualMap_pow_eq_frobenius_conv_verschiebung_of_multiplicative_sub_of_verschiebung_sub_frobenius_quotient
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -199,7 +205,7 @@ theorem map_toLinearMap_convMul [Coalgebra.IsCocomm R B] [Module.Finite R B] [Mo
         (Coalgebra.comul (R := R) b) := by
     intro Z
     induction Z using TensorProduct.induction_on with
-    | zero => simp only [map_zero, LinearMap.zero_apply]; rfl
+    | zero => simp only [map_zero]; rfl
     | tmul χ₁ χ₂ => rw [LinearMap.mul'_apply, CartierDual.mul_apply]; rfl
     | add a c ha hc =>
       rw [map_add, map_add, map_add, LinearMap.add_apply, ← ha, ← hc]

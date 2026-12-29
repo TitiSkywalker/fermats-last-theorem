@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_cover_pullback_map_inEdgeChart_stdEdge_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_isBaseChangeAlong_of_isLocalization
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_map_of_isBaseChangeAlong
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_pullback_of_isTranslateEven
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_pullback_of_isTranslateOdd
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_isTranslateEven_or_exists_isTranslateOdd
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_exists_mul_eq_and_map_eq_of_isBaseChange_of_inEdgeChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_cover_pullback_map_inEdgeChart_stdEdge_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_isBaseChangeAlong_of_isLocalization
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_map_of_isBaseChangeAlong
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_pullback_of_isTranslateEven
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_pullback_of_isTranslateOdd
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_isTranslateEven_or_exists_isTranslateOdd
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_exists_mul_eq_and_map_eq_of_isBaseChange_of_inEdgeChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_exists_cover_forall_exists_mul_eq_and_map_eq_of_isBaseChange
 
 set_option autoImplicit false
@@ -293,10 +296,8 @@ theorem solution
       ⟨c, Qh, ⟨Wt⟩⟩ | ⟨c₀, c₁, Qh, ⟨Wo⟩⟩
     · have hQh : Qh.IsQuadrupleOf dLh :=
         CerednikDrinfeld.FormalOmega.DrinfeldDatum.IsQuadrupleOf.pullback_of_isTranslateEven h c hQL ⟨Wt⟩
-      have hf₀ : ∀ t : Qh.T₀, ∃! b : Lr, t = b • Wt.τ₀ eL₀ := by
-        exact transfer Wt.τ₀ eL₀ heL₀
-      have hf₁ : ∀ t : Qh.T₁, ∃! b : Lr, t = b • Wt.τ₁ eL₁ := by
-        exact transfer Wt.τ₁ eL₁ heL₁
+      have hf₀ : ∀ t : Qh.T₀, ∃! b : Lr, t = b • Wt.τ₀ eL₀ := transfer Wt.τ₀ eL₀ heL₀
+      have hf₁ : ∀ t : Qh.T₁, ∃! b : Lr, t = b • Wt.τ₁ eL₁ := transfer Wt.τ₁ eL₁ heL₁
       have hpa : Qh.Pi₀ (Wt.τ₀ eL₀) = algebraMap B Lr α • Wt.τ₁ eL₁ := by rw [← Wt.τ₁_Pi₀, hαL, map_smul]
       have hpb : Qh.Pi₁ (Wt.τ₁ eL₁) = algebraMap B Lr β • Wt.τ₀ eL₀ := by rw [← Wt.τ₀_Pi₁, hβL, map_smul]
       obtain ⟨a', b', ha', hb', hab'⟩ :=
@@ -308,8 +309,7 @@ theorem solution
         CerednikDrinfeld.FormalOmega.DrinfeldDatum.IsQuadrupleOf.pullback_of_isTranslateOdd h c₀ c₁ hQL ⟨Wo⟩
       have hf₀ : ∀ t : Qh.T₀, ∃! b : Lr, t = b • Wo.σ₀ eL₁ := by
         exact transfer Wo.σ₀ eL₁ heL₁
-      have hf₁ : ∀ t : Qh.T₁, ∃! b : Lr, t = b • Wo.σ₁ eL₀ := by
-        exact transfer Wo.σ₁ eL₀ heL₀
+      have hf₁ : ∀ t : Qh.T₁, ∃! b : Lr, t = b • Wo.σ₁ eL₀ := transfer Wo.σ₁ eL₀ heL₀
       have hpa : Qh.Pi₀ (Wo.σ₀ eL₁) = algebraMap B Lr β • Wo.σ₁ eL₀ := by rw [← Wo.σ₁_Pi₁, hβL, map_smul]
       have hpb : Qh.Pi₁ (Wo.σ₁ eL₀) = algebraMap B Lr α • Wo.σ₀ eL₁ := by rw [← Wo.σ₀_Pi₀, hαL, map_smul]
       obtain ⟨a', b', ha', hb', hab'⟩ :=

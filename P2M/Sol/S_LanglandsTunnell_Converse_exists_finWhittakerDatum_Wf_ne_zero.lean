@@ -1,23 +1,18 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_finWhittakerDatum_Wf_ne_zero
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one
@@ -57,7 +52,7 @@ private theorem coe_scalarPi (π : F) (hπ : π ≠ 0) :
 private theorem scalarPi_eq (π : F) (hπ : π ≠ 0) :
     scalarPi π hπ = Units.map (Matrix.scalar (Fin 2)).toMonoidHom (Units.mk0 π hπ) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, Matrix.scalar_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [scalarPi, Matrix.scalar_apply]
 
 private theorem coe_scalarPi_zpow (π : F) (hπ : π ≠ 0) (n : ℤ) :
     ((scalarPi π hπ ^ n : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = Matrix.scalar (Fin 2) (π ^ n) := by
@@ -103,18 +98,17 @@ private theorem exists_iwasawa (v : Valuation F ℤᵐ⁰) (π : F) (hπ0 : π �
         exact hdet2 (by rw [h0, hcd]; ring)
       set t : F := A 1 1 / A 1 0 with ht
       have htI : t ∈ v.integer := by
-        rw [Valuation.mem_integer_iff, ht, map_div₀, div_le_one₀ (by simpa using (Valuation.pos_iff v).mpr hc)]
+        rw [Valuation.mem_integer_iff, ht, map_div₀, div_le_one₀ ((Valuation.pos_iff v).mpr hc)]
         exact hcd
       obtain ⟨k₀, hk₀⟩ : ∃ k₀ : GL (Fin 2) v.integer,
           (k₀ : Matrix (Fin 2) (Fin 2) v.integer) = !![-⟨t, htI⟩, 1; 1, 0] :=
         ⟨⟨!![-⟨t, htI⟩, 1; 1, 0], !![0, 1; 1, ⟨t, htI⟩],
-          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two],
-          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩, rfl⟩
-      refine ⟨k₀, -(A 0 0 * A 1 1 - A 0 1 * A 1 0) / A 1 0, A 0 0, A 1 0, by
-        exact div_ne_zero (neg_ne_zero.mpr hdet2) hc, hc, ?_⟩
+          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply],
+          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩, rfl⟩
+      refine ⟨k₀, -(A 0 0 * A 1 1 - A 0 1 * A 1 0) / A 1 0, A 0 0, A 1 0, div_ne_zero (neg_ne_zero.mpr hdet2) hc, hc, ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [GeneralLinearGroup.map, Units.coe_map, RingHom.mapMatrix_apply, hk₀, Units.val_mul, Matrix.mul_apply,
+        simp [GeneralLinearGroup.map, Units.coe_map, hk₀, Units.val_mul, Matrix.mul_apply,
           Fin.sum_univ_two, ht] <;>
         (try field_simp) <;> (try ring)
     ·
@@ -125,17 +119,17 @@ private theorem exists_iwasawa (v : Valuation F ℤᵐ⁰) (π : F) (hπ0 : π �
         exact absurd hcd (not_lt.mpr zero_le')
       set s : F := A 1 0 / A 1 1 with hs
       have hsI : s ∈ v.integer := by
-        rw [Valuation.mem_integer_iff, hs, map_div₀, div_le_one₀ (by simpa using (Valuation.pos_iff v).mpr hd)]
+        rw [Valuation.mem_integer_iff, hs, map_div₀, div_le_one₀ ((Valuation.pos_iff v).mpr hd)]
         exact hcd.le
       obtain ⟨k₀, hk₀⟩ : ∃ k₀ : GL (Fin 2) v.integer,
           (k₀ : Matrix (Fin 2) (Fin 2) v.integer) = !![1, 0; -⟨s, hsI⟩, 1] :=
         ⟨⟨!![1, 0; -⟨s, hsI⟩, 1], !![1, 0; ⟨s, hsI⟩, 1],
-          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two],
-          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩, rfl⟩
+          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply],
+          by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩, rfl⟩
       refine ⟨k₀, (A 0 0 * A 1 1 - A 0 1 * A 1 0) / A 1 1, A 0 1, A 1 1, div_ne_zero hdet2 hd, hd, ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [GeneralLinearGroup.map, Units.coe_map, RingHom.mapMatrix_apply, hk₀, Units.val_mul, Matrix.mul_apply,
+        simp [Units.coe_map, RingHom.mapMatrix_apply, hk₀, Units.val_mul, Matrix.mul_apply,
           Fin.sum_univ_two, hs] <;>
         (try field_simp) <;> (try ring)
 
@@ -151,21 +145,21 @@ private theorem exists_iwasawa (v : Valuation F ℤᵐ⁰) (π : F) (hπ0 : π �
          0, ((integerUnit v u₂ hu₂ : (v.integer)ˣ) : v.integer)],
       !![(((integerUnit v u₁ hu₁)⁻¹ : (v.integer)ˣ) : v.integer), 0;
          0, (((integerUnit v u₂ hu₂)⁻¹ : (v.integer)ˣ) : v.integer)],
-      by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two],
-      by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩, rfl⟩
+      by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply],
+      by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]⟩, rfl⟩
   refine ⟨b' / (π ^ n * u₂), j - n, n, D * k₀⁻¹, ?_⟩
   rw [map_mul, map_inv, ← mul_assoc, eq_mul_inv_iff_mul_eq]
   have hD : ((GeneralLinearGroup.map v.integer.subtype D : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       = !![u₁, 0; 0, u₂] := by
     ext a b
     fin_cases a <;> fin_cases b <;>
-      simp [GeneralLinearGroup.map, Units.coe_map, RingHom.mapMatrix_apply, hDval, Matrix.map_apply, integerUnit]
+      simp [Units.coe_map, RingHom.mapMatrix_apply, hDval, Matrix.map_apply, integerUnit]
   have hπn : π ^ n ≠ 0 := zpow_ne_zero n hπ0
   ext i j'
   rw [hgk]
   simp only [Units.val_mul, coe_unipotent, coe_diagZ, coe_scalarPi_zpow, scalar_fin_two, hD]
   fin_cases i <;> fin_cases j' <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, zpow_sub₀ hπ0, hu₁0] <;>
+    simp [Matrix.mul_apply, zpow_sub₀ hπ0, hu₁0] <;>
     (try field_simp)
 
 section Invariants
@@ -220,7 +214,7 @@ private theorem localW_diagZ (ψ : F → ℂ) (hψ0 : ψ 0 = 1) (c : ℤ → ℂ
     simp [bottomVal, coe_diagZ]
   simp only [localW, unipCoord, hcol, coe_diagZ, torusIndex, detOrd, bottomOrd, hbv]
   rw [Matrix.det_fin_two_of]
-  simp [hψ0, map_zpow₀, hπ, ← WithZero.exp_zsmul]
+  simp [hψ0, map_zpow₀, hπ]
 
 end Invariants
 
@@ -236,7 +230,7 @@ private theorem localW_unipotent_mul (hψ : ∀ a b : F, ψ (a + b) = ψ a * ψ 
            (g : Matrix (Fin 2) (Fin 2) F) 0 1 + y * (g : Matrix (Fin 2) (Fin 2) F) 1 1;
            (g : Matrix (Fin 2) (Fin 2) F) 1 0, (g : Matrix (Fin 2) (Fin 2) F) 1 1] := by
     rw [Units.val_mul, coe_unipotent]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hcol : chosenCol v (unipotent y * g) = chosenCol v g := by
     simp only [chosenCol, hmat]; rfl
   have hbv : bottomVal v (unipotent y * g) = bottomVal v g := by
@@ -259,7 +253,7 @@ private theorem localW_scalarPi_mul (hom : om ≠ 0) (π : F) (hπ0 : π ≠ 0) 
   have hmat : ((scalarPi π hπ0 * g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)
       = !![π * A 0 0, π * A 0 1; π * A 1 0, π * A 1 1] := by
     rw [Units.val_mul, coe_scalarPi]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hA]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hA]
   have hvπ : v π ≠ 0 := by rw [hπ]; exact WithZero.exp_ne_zero
   have hle : ∀ a b : F, v (π * a) ≤ v (π * b) ↔ v a ≤ v b := by
     intro a b
@@ -268,7 +262,7 @@ private theorem localW_scalarPi_mul (hom : om ≠ 0) (π : F) (hπ0 : π ≠ 0) 
   have hcol : chosenCol v (scalarPi π hπ0 * g) = chosenCol v g := by
     simp only [chosenCol, hmat, hA, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero, hle]
   have hbv : bottomVal v (scalarPi π hπ0 * g) = v π * bottomVal v g := by
-    simp only [bottomVal, hmat, hA, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero]
+    simp only [bottomVal, hmat, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero]
     rcases le_total (v (A 1 0)) (v (A 1 1)) with h | h
     · rw [max_eq_right h, max_eq_right ((hle _ _).mpr h), map_mul]
     · rw [max_eq_left h, max_eq_left ((hle _ _).mpr h), map_mul]
@@ -302,7 +296,7 @@ private theorem isIntegral_map (k : GL (Fin 2) v.integer) :
   intro i j
   have : ((GeneralLinearGroup.map v.integer.subtype k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j
       = ((k : Matrix (Fin 2) (Fin 2) v.integer) i j : F) := by
-    simp [GeneralLinearGroup.map, Units.coe_map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [Units.coe_map, RingHom.mapMatrix_apply, Matrix.map_apply]
   rw [this]
   exact ((k : Matrix (Fin 2) (Fin 2) v.integer) i j).2
 
@@ -452,14 +446,14 @@ private theorem torusElt_mul_repSome (y : F) (m n : ℤ) (β : F) :
   ext i j
   rw [Units.val_mul, coe_torusElt, coe_torusElt]
   fin_cases i <;> fin_cases j <;>
-    simp [repSome, Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ0] <;> ring
+    simp [repSome, Matrix.mul_apply, zpow_add_one₀ hπ0] <;> ring
 
 private theorem torusElt_mul_repInf (y : F) (m n : ℤ) :
     torusElt π hπ0 y m n * repInf π hπ0 = torusElt π hπ0 y (m - 1) (n + 1) := by
   ext i j
   rw [Units.val_mul, coe_torusElt, coe_torusElt]
   fin_cases i <;> fin_cases j <;>
-    simp [repInf, Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ0, zpow_sub_one₀ hπ0] <;>
+    simp [repInf, Matrix.mul_apply, zpow_add_one₀ hπ0, zpow_sub_one₀ hπ0] <;>
     field_simp
 
 variable (hπ : v π = WithZero.exp (-1 : ℤ))
@@ -713,7 +707,7 @@ private theorem isHeckeCosetSystem_mul_left (hsys : HeckeIntegralSeam.IsHeckeCos
     apply hsys.mk_injective
     simp only at hij ⊢
     rw [QuotientGroup.eq] at hij ⊢
-    simpa [mul_assoc] using hij
+    simpa using hij
 
 private theorem isHeckeCosetSystem_comp_equiv (hsys : HeckeIntegralSeam.IsHeckeCosetSystem U g reps) {κ : Type*}
     (e : κ ≃ ι) : HeckeIntegralSeam.IsHeckeCosetSystem U g (fun i => reps (e i)) where
@@ -945,7 +939,7 @@ private theorem factor_placeEmbed_mul_eq_update (v : HeightOneSpectrum (𝓞 K))
   by_cases hw : w = v
   · subst hw
     rw [Function.update_self]
-    simp only [factor, hv, if_false, map_mul, compAt_placeEmbed_self]
+    simp only [factor, hv, map_mul, compAt_placeEmbed_self]
     exact hval
   · rw [Function.update_of_ne hw, factor_placeEmbed_mul S Pi v h g hw]
 
@@ -967,7 +961,7 @@ private theorem WfFun_integral_right (v : HeightOneSpectrum (𝓞 K)) (hv : v �
   refine finprod_congr fun w => ?_
   by_cases hw : w = v
   · subst hw
-    simp only [factor, hv, if_false, map_mul, compAt_placeEmbed_self]
+    simp only [factor, hv, map_mul, compAt_placeEmbed_self]
     refine Wloc_mul_of_isIntegral Pi w ?_ ?_ _
     · intro i j
       exact (k.val i j).2
@@ -1106,7 +1100,7 @@ private theorem valued_ι_le_of_mem (v : HeightOneSpectrum (𝓞 K)) {d : 𝓞 K
     exact (valuedAdicCompletion_eq_valuation v d).trans (valuation_of_algebraMap v d)
   rw [h1]
   have h2 := (v.intValuation_le_pow_iff_dvd d 1).mpr (by rw [pow_one]; exact Ideal.dvd_span_singleton.mpr hd)
-  simpa using h2
+  exact h2
 
 private theorem ι_injective (v : HeightOneSpectrum (𝓞 K)) : Function.Injective (ι v) := by
   intro d d' h
@@ -1236,7 +1230,7 @@ private theorem torusElt_eq (v : HeightOneSpectrum (𝓞 K)) (x : v.adicCompleti
   rw [Units.val_mul, Units.val_mul, LocalWhittaker.coe_scalarPi_zpow, LocalWhittaker.coe_unipotent,
     LocalWhittaker.coe_diagZ, LocalWhittaker.coe_torusElt]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
 private theorem local_hecke (Pi : HeckeEigensystem K ℂ) (v : HeightOneSpectrum (𝓞 K)) (hb : Pi.b v ≠ 0)
     (x : v.adicCompletion K) (m n : ℤ) :

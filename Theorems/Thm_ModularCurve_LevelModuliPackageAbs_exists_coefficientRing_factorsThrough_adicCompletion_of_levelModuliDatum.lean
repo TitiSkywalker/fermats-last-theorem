@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import P2M.Util
-import P2M.Sol.S_ModularCurve_LevelModuliPackageAbs_exists_coefficientRing_factorsThrough_adicCompletion_of_levelModuliDatum
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_LevelModuliPackageAbs_exists_coefficientRing_factorsThrough_adicCompletion_of_levelModuliDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero FormalGroup.DrinfeldLevel.mk.sizeOf_spec FormalGroup.DrinfeldLevel.mk.injEq
 

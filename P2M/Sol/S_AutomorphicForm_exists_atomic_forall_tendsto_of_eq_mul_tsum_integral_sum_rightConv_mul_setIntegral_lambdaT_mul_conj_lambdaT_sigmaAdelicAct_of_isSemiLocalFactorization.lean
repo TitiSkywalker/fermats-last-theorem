@@ -1,22 +1,21 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_lambdaT_sigmaAdelicAct_eq_maassSelberg_cases_slab_of_flat
-import Theorems.Thm_AutomorphicForm_integral_mul_conj_weylIntertwiningIntegral_sigmaAdelicAct_eq_of_sigmaInvariant_and_of_sigmaReversed_of_principalLevel_of_ne_bot
-import Theorems.Thm_AutomorphicForm_exists_summable_dominant_rightConv_axis_family_sigma_maassSelberg_pairings_of_isSemiLocalFactorization_lipschitz
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_apply_unitsAct_det_heckeGen_eq_apply_det_heckeGen_of_asIdeal_eq_smul_of_isUnramifiedCharAt
-import Theorems.Thm_AutomorphicForm_apply_det_heckeGen_add_eq_and_mul_eq_and_cNorm_eq_of_under_eq_of_sigmaInvariant_or_sigmaReversed
-import Theorems.Thm_AutomorphicForm_rightConv_eq_prod_pow_mul_pow_mul_rightConv_of_isInducedSection_of_isSemiLocalFactorization
-import Theorems.Thm_AutomorphicForm_exists_continuous_hasCompactSupport_isSemiLocalFactorization_and_union_of_isArchTestFactor_of_isSemiLocalTestFn
-import Theorems.Thm_AutomorphicForm_exists_atomic_forall_tendsto_tsum_integral_prod_pow_mul_affine_oscillatory_sub_mul_of_placewise_bound_of_sum_lipschitz
-import Theorems.Thm_AutomorphicForm_table_axis_mem_setOf_xiBox_of_isUnitaryChar_of_mul_mul_rpow_eq
-import Theorems.Thm_AutomorphicForm_exists_eisensteinTableOf_eq_table_of_isUnitaryChar_of_isUnramifiedCharAt
-import Theorems.Thm_AutomorphicForm_isUnramifiedCharAt_of_isInducedSection_etaFst_etaSnd_of_ne_zero_of_principalLevel
-import Theorems.Thm_AutomorphicForm_isUnramifiedCharAt_mul_cpowChar_of_isUnramifiedCharAt
-import Theorems.Thm_AutomorphicForm_isInducedSection_mul_cpowChar_and_continuous_and_maximalCompactAway_of_isInducedSection_of_principalLevel
-import Theorems.Thm_AutomorphicForm_HeckeEigensystem_cNorm_eq_of_asIdeal_eq_smul
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_eq_normPowChar_of_forall_mem_normOneIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_lambdaT_sigmaAdelicAct_eq_maassSelberg_cases_slab_of_flat
+public import Theorems.Thm_AutomorphicForm_integral_mul_conj_weylIntertwiningIntegral_sigmaAdelicAct_eq_of_sigmaInvariant_and_of_sigmaReversed_of_principalLevel_of_ne_bot
+public import Theorems.Thm_AutomorphicForm_exists_summable_dominant_rightConv_axis_family_sigma_maassSelberg_pairings_of_isSemiLocalFactorization_lipschitz
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_apply_unitsAct_det_heckeGen_eq_apply_det_heckeGen_of_asIdeal_eq_smul_of_isUnramifiedCharAt
+public import Theorems.Thm_AutomorphicForm_apply_det_heckeGen_add_eq_and_mul_eq_and_cNorm_eq_of_under_eq_of_sigmaInvariant_or_sigmaReversed
+public import Theorems.Thm_AutomorphicForm_rightConv_eq_prod_pow_mul_pow_mul_rightConv_of_isInducedSection_of_isSemiLocalFactorization
+public import Theorems.Thm_AutomorphicForm_exists_continuous_hasCompactSupport_isSemiLocalFactorization_and_union_of_isArchTestFactor_of_isSemiLocalTestFn
+public import Theorems.Thm_AutomorphicForm_exists_atomic_forall_tendsto_tsum_integral_prod_pow_mul_affine_oscillatory_sub_mul_of_placewise_bound_of_sum_lipschitz
+public import Theorems.Thm_AutomorphicForm_table_axis_mem_setOf_xiBox_of_isUnitaryChar_of_mul_mul_rpow_eq
+public import Theorems.Thm_AutomorphicForm_exists_eisensteinTableOf_eq_table_of_isUnitaryChar_of_isUnramifiedCharAt
+public import Theorems.Thm_AutomorphicForm_isUnramifiedCharAt_mul_cpowChar_of_isUnramifiedCharAt
+public import Theorems.Thm_AutomorphicForm_isInducedSection_mul_cpowChar_and_continuous_and_maximalCompactAway_of_isInducedSection_of_principalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_atomic_forall_tendsto_of_eq_mul_tsum_integral_sum_rightConv_mul_setIntegral_lambdaT_mul_conj_lambdaT_sigmaAdelicAct_of_isSemiLocalFactorization
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite
@@ -100,7 +99,7 @@ theorem ideleNorm_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
     rw [hmap]
     congr 1
     ext a
-    simp only [Set.mem_preimage, Set.mem_image]
+    simp only [Set.mem_preimage]
     constructor
     · rintro ⟨b, hb, rfl⟩
       rwa [θ.symm_apply_apply]
@@ -312,7 +311,7 @@ theorem integral_comp_sub' (f : ℝ → ℂ) (c : ℝ) : ∫ t, f t = ∫ u, f (
 theorem under_smul_ideal {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
     (σ : L ≃ₐ[K] L) (I : Ideal (𝓞 L)) : (σ • I).under (𝓞 K) = I.under (𝓞 K) := by
   ext x
-  simp only [Ideal.under, Ideal.mem_comap]
+  simp only [Ideal.mem_comap]
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem]
   have : σ⁻¹ • (algebraMap (𝓞 K) (𝓞 L) x) = algebraMap (𝓞 K) (𝓞 L) x := by
     apply Subtype.ext
@@ -358,18 +357,18 @@ theorem isCompact_tableBox (SL : Finset (HeightOneSpectrum (𝓞 L))) (ξv : Hei
           ‖(x w).1‖ ≤ ((Ideal.absNorm w.asIdeal : ℝ) + 1) * Real.sqrt ‖ξv w‖ ∧
           conj (x w).1 = conj (x w).2 / ((‖(x w).2‖ : ℝ) : ℂ) * (x w).1} = Set.univ.pi C := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_univ_pi]
+    simp only [Set.mem_univ_pi]
     constructor
     · rintro ⟨h0, h1⟩ w
       by_cases hw : w ∈ SL
-      · simp only [C, if_pos hw, Set.mem_singleton_iff]; exact h0 w hw
-      · simp only [C, if_neg hw, Set.mem_setOf_eq]
+      · simp only [C, if_pos hw]; exact h0 w hw
+      · simp only [C, if_neg hw]
         obtain ⟨h2, h3, h4⟩ := h1 w hw
         refine ⟨h2, h3, ?_⟩
         rw [show cst w = (x w).2 from h2.symm]; exact h4
     · intro h
       refine ⟨fun w hw => ?_, fun w hw => ?_⟩
-      · have := h w; simp only [C, if_pos hw, Set.mem_singleton_iff] at this; exact this
+      · have := h w; simp only [C, if_pos hw] at this; exact this
       · have := h w
         simp only [C, if_neg hw, Set.mem_setOf_eq] at this
         obtain ⟨h2, h3, h4⟩ := this
@@ -680,7 +679,7 @@ theorem solution
             (hnotinv e) (hnoC e))
         simp only [hG, mul_zero, Finset.sum_const_zero, integral_zero, tsum_zero]
       refine ⟨by simpa using summable_zero, ?_⟩
-      simp only [ContinuousLinearMap.zero_apply, mul_zero, zero_add, add_zero]
+      simp only [mul_zero, zero_add, add_zero]
       apply tendsto_const_nhds.congr'
       filter_upwards [Filter.eventually_ge_atTop (max R₂ R₁)] with R hR
       rw [hzero R hR]; simp
@@ -1025,18 +1024,18 @@ theorem solution
   have haQ' : ∀ (e : Sset) i j, Integrable (fun t => aP e i j t * QP e i j t) := by
     intro e i j
     by_cases h : invA e
-    · simp only [aP, QP, if_pos h]; exact (haQ e i j).comp_sub_right (sh e)
-    · simp only [aP, QP, if_neg h, mul_zero]; exact integrable_zero _ _ _
+    · simp only [QP, if_pos h]; exact (haQ e i j).comp_sub_right (sh e)
+    · simp only [QP, if_neg h, mul_zero]; exact integrable_zero _ _ _
   have haU' : ∀ (e : Sset) i j, Integrable (fun t => aP e i j t * UP e i j t) := by
     intro e i j
     by_cases h : dg e ∨ isC e
-    · simp only [aP, UP, if_pos h]; exact (haU e i j).comp_sub_right (sh e)
-    · simp only [aP, UP, if_neg h, mul_zero]; exact integrable_zero _ _ _
+    · simp only [UP, if_pos h]; exact (haU e i j).comp_sub_right (sh e)
+    · simp only [UP, if_neg h, mul_zero]; exact integrable_zero _ _ _
   have haV' : ∀ (e : Sset) i j, Integrable (fun t => aP e i j t * VP e i j t) := by
     intro e i j
     by_cases h : dg e ∨ isC e
-    · simp only [aP, VP, if_pos h]; exact (haV e i j).comp_sub_right (sh e)
-    · simp only [aP, VP, if_neg h, mul_zero]; exact integrable_zero _ _ _
+    · simp only [VP, if_pos h]; exact (haV e i j).comp_sub_right (sh e)
+    · simp only [VP, if_neg h, mul_zero]; exact integrable_zero _ _ _
   have hUV0σ : ∀ (e : ιE) (i j : Fin (nE e)), (dg e ∨ isC e) → Uσ e i j (0 - sh e) = Vσ e i j (0 - sh e) := by
     intro e i j h
     have HA := HADJ (μE e) (νE e) (_hμ e) (_hν e) (_hμic e) (_hνic e) (_hμc e) (_hνc e)
@@ -1045,7 +1044,7 @@ theorem solution
       (OE e i) (EE e i) (NE e i) (_hEE e i) (OE e j) (EE e j) (NE e j) (_hEE e j)
     by_cases hd : dg e
     · have h1 := HA.1 hd.1.1 hd.1.2 (θA e) (hθA e hd)
-      simp only [sh, if_pos hd, zero_sub, Uσ, Vσ]
+      simp only [sh, if_pos hd, zero_sub, Uσ]
       exact h1
     · have hc : isC e := h.resolve_left hd
       obtain ⟨hn, -⟩ := id hc
@@ -1053,7 +1052,7 @@ theorem solution
           μE e (D.unitsAct σ.symm z) ≠ μE e z ∨ νE e (D.unitsAct σ.symm z) ≠ νE e z := by
         by_contra hcon; push Not at hcon; exact hn ⟨fun z => (hcon z).1, fun z => (hcon z).2⟩
       have h1 := HA.2 (τC e) (hτC e hc).1 (hτC e hc).2 hninv
-      simp only [sh, if_neg hd, if_pos hc, zero_sub, Uσ, Vσ]
+      simp only [sh, if_neg hd, if_pos hc, zero_sub, Vσ]
       exact h1
   have hUV0 : ∀ (e : Sset) i j, UP e i j 0 = VP e i j 0 := by
     intro e i j
@@ -1074,18 +1073,18 @@ theorem solution
     refine MeasureTheory.integral_mono_of_nonneg (Filter.Eventually.of_forall fun t => by positivity)
       (hfull_int.comp_sub_right (sh e)) (Filter.Eventually.of_forall fun t => ?_)
     have h1 : ‖aP e i j t‖ * (1 + ‖PP e i j t‖) ≤ ‖a e i j (t - sh e)‖ * (1 + ‖Pσ e i j‖) := by
-      simp only [aP, PP]
+      simp only [PP]
       by_cases h : invA e
       · simp only [if_pos h]; exact le_refl _
       · simp only [if_neg h, norm_zero, add_zero, mul_one]
         exact le_mul_of_one_le_right (norm_nonneg _) (le_add_of_nonneg_right (norm_nonneg _))
     have h2 : ‖aP e i j t * QP e i j t‖ ≤ ‖a e i j (t - sh e) * Qσ e i j (t - sh e)‖ := by
-      simp only [aP, QP]
+      simp only [QP]
       by_cases h : invA e
       · simp only [if_pos h]; exact le_refl _
       · simp only [if_neg h, mul_zero, norm_zero]; exact norm_nonneg _
     have h3 : ‖aP e i j t * UP e i j t‖ ≤ ‖a e i j (t - sh e) * Uσ e i j (t - sh e)‖ := by
-      simp only [aP, UP]
+      simp only [UP]
       by_cases h : dg e ∨ isC e
       · simp only [if_pos h]; exact le_refl _
       · simp only [if_neg h, mul_zero, norm_zero]; exact norm_nonneg _
@@ -1098,7 +1097,7 @@ theorem solution
   have hL0' : ∀ e : Sset, ∑ i : Fin (nE e), ∑ j : Fin (nE e), ‖aP e i j 0‖ * (‖UP e i j 0‖ + ‖VP e i j 0‖) ≤ Lb e := by
     intro e
     refine le_trans (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_) (hL0 e (0 - sh e))
-    simp only [aP, UP, VP]
+    simp only [UP, VP]
     by_cases h : dg e ∨ isC e
     · simp only [if_pos h]; exact le_refl _
     · simp only [if_neg h, norm_zero, add_zero, mul_zero]; positivity
@@ -1112,12 +1111,12 @@ theorem solution
     rw [habs] at hl1 hl2
     constructor
     · refine le_trans (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_) hl1
-      simp only [aP, UP, VP]
+      simp only [UP, VP]
       by_cases h : dg e ∨ isC e
       · simp only [if_pos h]; exact le_refl _
       · simp only [if_neg h, add_zero, mul_zero, sub_zero, norm_zero]; exact norm_nonneg _
     · refine le_trans (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_) hl2
-      simp only [aP, UP, VP]
+      simp only [UP, VP]
       by_cases h : dg e ∨ isC e
       · simp only [if_pos h]
         have h0 : a e i j (0 - sh e) * (Uσ e i j (0 - sh e) - Vσ e i j (0 - sh e)) = 0 := by
@@ -1144,7 +1143,7 @@ theorem solution
       obtain ⟨hsum', hprod', hq⟩ :=
         AutomorphicForm.apply_det_heckeGen_add_eq_and_mul_eq_and_cNorm_eq_of_under_eq_of_sigmaInvariant_or_sigmaReversed
           K L D σ hgen SL hSL (μ₀ e * cpowChar αm hαm (((w / 2 : ℝ) : ℂ))) (ν₀ e * cpowChar αm hαm (((w / 2 : ℝ) : ℂ))) (fun q hq => hur₀ e i₀ q hq) (hrel e he) pl pl' hpl hpl' hunder
-      simp only [AP, BP, Complex.ofReal_zero, zero_mul, neg_zero, Complex.cpow_zero, mul_one]
+      simp only [AP, Complex.ofReal_zero, zero_mul, neg_zero, Complex.cpow_zero, mul_one]
       refine Prod.ext ?_ ?_
       · show _ * (_ + _) = _ * (_ + _)
         rw [hq, hsum']
@@ -1155,7 +1154,7 @@ theorem solution
           (hμ₀u e) (hν₀u e) (hμ₀ic e) (hν₀ic e) (hμ₀c e) (hν₀c e) (fun q hq => hur₀' e i₀ q hq)
       refine ⟨M, hM, χ₁, χ₂, h1c, h1t, h2c, h2t, fun pl hpl => ?_⟩
       rw [htn, hτ e 0 pl hpl, ← htabM pl hpl]
-      simp only [AP, BP, Complex.ofReal_zero, zero_mul, neg_zero, Complex.cpow_zero, mul_one]
+      simp only [BP, Complex.ofReal_zero, zero_mul, neg_zero, Complex.cpow_zero, mul_one]
       rfl
 
   · intro T hTd hT2 hTSL ws w' hw' ϖs hirr hϖs0 ns rTs hcos zs hzs
@@ -1379,7 +1378,7 @@ theorem solution
               simp only [τP, if_neg (hw'SL v hv)]
               rw [hq, ← hUμ, ← hUν, ht, hsh]
               obtain ⟨h1, h2⟩ := hinv_fwd e hAe (Matrix.GeneralLinearGroup.det (heckeGen (𝓞 L) L (w' v)))
-              simp only [μ₀, ν₀, if_neg hd, if_neg hnc, MonoidHom.mul_apply, Units.val_mul, hcpσ, h1, h2, sub_zero]
+              simp only [μ₀, ν₀, if_neg hd, if_neg hnc, MonoidHom.mul_apply, hcpσ, h1, h2, sub_zero]
             rw [if_pos hAe, if_pos hAe, if_neg hndc, if_neg hndc]
             rw [hT, ht, hsh, sub_zero]
             ring

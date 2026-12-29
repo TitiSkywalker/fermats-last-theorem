@@ -1,15 +1,16 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_family_eq_of_isInducedSection
-import Theorems.Thm_AutomorphicForm_exists_isOpen_forall_exists_apply_eq_sum_of_isArchKFinite_of_continuous
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_family_eq_of_isInducedSection
+public import Theorems.Thm_AutomorphicForm_exists_isOpen_forall_exists_apply_eq_sum_of_isArchKFinite_of_continuous
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_flat_isInducedSection_sum_eq_of_differentiable_family
 attribute [-instance] instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add LocalGL2.swapUnit_val
@@ -45,13 +46,13 @@ private theorem exists_det_evalMatrix_ne_zero :
           = Matrix.of fun (i : Fin n) (j' : Fin n) => v (j.succAbove j') (x' i) := by
       intro y j
       ext i j'
-      simp [evalMatrix, Matrix.submatrix, Fin.cons_succ]
+      simp [evalMatrix, Fin.cons_succ]
     have hexp : ∀ y : X, (evalMatrix v (Fin.cons y x')).det = ∑ j, e j * v j y := by
       intro y
       rw [Matrix.det_succ_row_zero]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [hminor y j]
-      simp only [e, evalMatrix_apply, Fin.cons_zero]
+      simp only [evalMatrix_apply, Fin.cons_zero]
       ring
     have he0 : e 0 ≠ 0 := by
       have h0 : (Matrix.of fun (i : Fin n) (j' : Fin n) => v ((0 : Fin (n + 1)).succAbove j') (x' i))
@@ -70,7 +71,7 @@ private theorem exists_det_evalMatrix_ne_zero :
         funext y
         have := hexp y
         rw [hzero y] at this
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+        simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply]
         exact this.symm
       exact he0 (Fintype.linearIndependent_iff.mp hv e hsum 0)
 
@@ -94,8 +95,7 @@ private theorem eq_sum_inv_evalMatrix_mulVec_smul {n : ℕ} (v : Fin n → X →
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun (R := 𝕜)).mp hg
   have hvals : (fun i => (∑ j, c j • v j) (x i)) = (evalMatrix v x).mulVec c := by
     funext i
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct,
-      evalMatrix_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, evalMatrix_apply]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
   have hinv : (evalMatrix v x)⁻¹.mulVec ((evalMatrix v x).mulVec c) = c := by
     rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hx), Matrix.one_mulVec]
@@ -222,7 +222,7 @@ theorem solution
     obtain ⟨c, hc⟩ := hspan s hs
     refine (Submodule.mem_span_range_iff_exists_fun (R := ℂ)).2 ⟨c, ?_⟩
     funext k
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, restr]
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact (hc k.1 k.2.1 k.2.2).symm
 
   obtain ⟨m, ι, hind, hspan'⟩ := exists_linearIndependent_subfamily (fun i => restr F (φ (σ i)))

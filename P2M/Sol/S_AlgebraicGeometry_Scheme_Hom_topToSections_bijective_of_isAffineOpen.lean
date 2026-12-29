@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Theorems.Thm_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top
-import Theorems.Thm_IsLocalizedModule_of_forall_apply_iotaMulti_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Theorems.Thm_IsLocalizedModule_existsUnique_forall_eq_of_span_range_eq_top
+public import Theorems.Thm_IsLocalizedModule_of_forall_apply_iotaMulti_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_kaehlerToSections_bijective_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
 
 set_option autoImplicit false
@@ -202,8 +207,7 @@ theorem glue {W : X.Opens} (hW : IsAffineOpen W) {ι : Type u} [Finite ι] (t : 
     refine IsScalarTower.of_algebraMap_eq fun a => ?_
     have := f.constToPresheaf.naturality (homOfLE (X.basicOpen_le g)).op
     have h := congrArg (fun φ => φ.hom a) this
-    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, CommRingCat.hom_comp,
-      Function.comp_apply] at h
+    simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.id_comp, Function.comp_apply] at h
     exact h
   haveI := tower
   haveI hloc : ∀ g : Γ(X, W), IsLocalization.Away g Γ(X, X.basicOpen g) := fun g => hW.isLocalization_basicOpen g

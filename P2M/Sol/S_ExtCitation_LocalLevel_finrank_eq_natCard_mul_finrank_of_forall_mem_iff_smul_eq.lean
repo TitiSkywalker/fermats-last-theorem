@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_finrank_eq_natCard_mul_finrank_of_forall_mem_iff_smul_eq
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ theorem solution (q : ℕ) [Fact q.Prime]
       ⟨{ toFun := fun x => ⟨⟨(x : PadicAlgCl q), hKL x.2⟩, (hmemE _).mpr ((hK ⟨(x : PadicAlgCl q), hKL x.2⟩).mp x.2)⟩
          map_add' := fun x y => Subtype.ext (Subtype.ext rfl)
          map_smul' := fun c x => Subtype.ext (Subtype.ext (by
-           simp only [RingHom.id_apply]
+           simp only
            rw [IntermediateField.coe_smul, IntermediateField.coe_smul]
            rfl)) },
        fun _ => rfl⟩

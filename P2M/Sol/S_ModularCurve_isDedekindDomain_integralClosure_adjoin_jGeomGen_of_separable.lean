@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_ModularCurve_SpecializationMap
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Definitions.Def_ModularCurve_SpecializationMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isDedekindDomain_integralClosure_adjoin_jGeomGen_of_separable
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -44,7 +49,7 @@ private theorem laurentMap_injective {f : R →+* S} (hf : Function.Injective f)
     (h : x.map f = y.map f) : x = y := by
   ext g
   have hg := congrArg (fun z : LaurentSeries S => z.coeff g) h
-  simpa only [HahnSeries.map_coeff] using hf hg
+  simpa only using hf hg
 
 private theorem map_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) (f : R →+* S) (u v : LaurentSeries R)
     :
@@ -149,7 +154,7 @@ private theorem transcendental_subtype {K L : Type*} [Field K] [Field L] [Algebr
   refine ⟨p, hp0, ?_⟩
   have h2 := congrArg S.val hp
   rw [map_zero, ← Polynomial.aeval_algHom_apply] at h2
-  simpa using h2
+  exact h2
 
 private theorem tjq_pow (K : Type*) [CommRing K] (n : ℕ) :
     (jqModC K) ^ n = HahnSeries.single (-(n : ℤ)) 1 *
@@ -208,7 +213,7 @@ private theorem coeffEmb_jq_eq_jqModC :
   have hmap : jNumQ.map (algebraMap ℚ (AlgebraicClosure ℚ))
       = jNum.map (Int.castRingHom (AlgebraicClosure ℚ)) := by
     ext n
-    simp [jNumQ, PowerSeries.coeff_map]
+    simp [jNumQ]
   rw [jq, jqModC, map_mul]
   congr 1
   · ext k
@@ -295,7 +300,7 @@ private theorem rf_finite_residueField (w : AlgebraicCurve.Place K₀ F₀') :
       fun i : s => (residue w.toValuationSubring (x i) : w.ResidueField) := by
     simpa only [hx] using hs
   have := rf_linearIndependent_lift (F₀ := F₀) w x hs'
-  simpa [Fintype.card_coe] using this.fintype_card_le_finrank
+  simpa using this.fintype_card_le_finrank
 
 end ResidueFieldInline
 p2m_reactivate "P2MW.S_ModularCurve_isDedekindDomain_integralClosure_adjoin_jGeomGen_of_separable.ModularCurve.CharPModel P2MW.S_ModularCurve_isDedekindDomain_integralClosure_adjoin_jGeomGen_of_separable.ModularCurve"
@@ -339,7 +344,7 @@ private theorem fibreEval_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqNModC k N, jqNModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEval_eq_zero N data k
-  simpa using h0
+  exact h0
 
 private theorem adjoin_pair_subtype_eq_top {K L : Type*} [Field K] [Field L] [Algebra K L]
     (x y : L) :
@@ -423,7 +428,7 @@ private theorem barEval_subtype (N : ℕ) [NeZero N] (data : ModularPolynomialDa
       (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) (jBar N)).toRingHom (jNBar N)) = 0 := by
     rw [h, hcomp]
     exact barEval_laurent N data
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 800000 in

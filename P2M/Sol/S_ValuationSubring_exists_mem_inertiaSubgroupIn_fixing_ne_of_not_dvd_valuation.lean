@@ -1,17 +1,22 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.RingTheory.Invariant.Profinite
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Localization.AsSubring
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.Extension
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Ideal.GoingUp
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import Mathlib.RingTheory.Invariant.Profinite
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Localization.AsSubring
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.Extension
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_fixing_ne_of_not_dvd_valuation
 
 open NumberField IsDedekindDomain
@@ -175,7 +180,7 @@ theorem multiplicity_map_span_eq {R S : Type*} [CommRing R] [IsDedekindDomain R]
         multiplicity w.asIdeal (Ideal.map (algebraMap R S) v.asIdeal) := by
   set m := multiplicity v.asIdeal (Ideal.span {a}) with hm
   have hspan : Ideal.span {a} ≠ (⊥ : Ideal R) := by
-    simpa [Ideal.span_singleton_eq_bot] using ha
+    simpa using ha
   obtain ⟨J, hJ⟩ := pow_multiplicity_dvd v.asIdeal (Ideal.span {a})
   have hJ0 : J ≠ 0 := by
     rintro rfl

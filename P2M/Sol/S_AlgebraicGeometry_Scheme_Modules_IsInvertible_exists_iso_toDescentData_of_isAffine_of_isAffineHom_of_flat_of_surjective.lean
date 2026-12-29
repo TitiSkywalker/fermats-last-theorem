@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
-import Definitions.Def_Algebra_DescentCofaces
-import Theorems.Thm_AlgebraicGeometry_tilde_pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom
-import Theorems.Thm_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_tilde_of_projective_rankOne
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finite_sections_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finrank_baseChange_sections_eq_one_of_locallyTrivial
-import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
+public import Definitions.Def_Algebra_DescentCofaces
+public import Theorems.Thm_AlgebraicGeometry_tilde_pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom
+public import Theorems.Thm_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_tilde_of_projective_rankOne
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_projective_sections_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_finrank_baseChange_sections_eq_one_of_locallyTrivial
+public import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_toDescentData_of_isAffine_of_isAffineHom_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -155,7 +159,7 @@ theorem Mod_mapComp'_hom_app (fg : X ⟶ Z) (h : f ≫ g = fg) (L : Z.Modules) :
     (MOD.mapComp' g.op.toLoc f.op.toLoc fg.op.toLoc (by rw [← h]; rfl)).hom.toNatTrans.app L =
     (pullbackCongr h.symm).hom.app L ≫ (pullbackComp f g).inv.app L := by
   subst h
-  simp only [pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp]
+  simp only [pullbackCongr, eqToIso_refl, NatTrans.id_app, Category.id_comp]
   exact Mod_mapComp'_hom_app_aux g.op.toLoc f.op.toLoc L
 
 theorem Mod_mapComp'_inv_app (fg : X ⟶ Z) (h : f ≫ g = fg) (L : Z.Modules) :
@@ -518,7 +522,7 @@ theorem comm_of_square (N : ModuleCat.{u} (CommRingCat.of B)) (M : ModuleCat.{u}
   have C₂ := tilde.pullback_map_pullbackSpecIso_hom_comp_pullbackSpecIso_hom (alg A B) (i₂ A B) M
   have N₁ := tilde.pullbackSpecIso_hom_naturality (i₁ A B) θ
   have N₂ := tilde.pullbackSpecIso_hom_naturality (i₂ A B) θ
-  dsimp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at C₁ C₂ N₁ N₂ ⊢
+  dsimp only [CommRingCat.hom_ofHom] at C₁ C₂ N₁ N₂ ⊢
   simp only [tilde.functor_map] at C₁ C₂ N₁ N₂
   dsimp only [Algebra.DescentCofaces.canonical] at hsq
   have e : alg A B ≫ i₁ A B = alg A B ≫ i₂ A B := algebraMap_i₁_eq_i₂ A B

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_qExpFunctionFieldC_le_of_valuationSubring
 
 set_option autoImplicit false
@@ -298,7 +303,7 @@ theorem card_le_finrank_of_linearIndependent (A : ValuationSubring L) (π : A �
       (ι L (c i) / ι L (e i)) = 0 := by
     have h := congrArg (fun z : FL L Γ => (z : LaurentSeries L)) hrel
     simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-      SubalgebraClass.coe_algebraMap, ZeroMemClass.coe_zero, hVcoe] at h
+      ZeroMemClass.coe_zero, hVcoe] at h
     exact h
 
   simp only [← ι_apply] at hX hx he heL hbk hbL hyv

@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_DrinfeldCurve_placesAtInfinity_census
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_DrinfeldCurve_affinePlaces_census
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+public import Theorems.Thm_DrinfeldCurve_placesAtInfinity_census
+public import Theorems.Thm_DrinfeldCurve_affinePlaces_census
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_natCard_place_restrictAlong_eq_hFunctionFieldAction_smul
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen
@@ -645,13 +648,13 @@ theorem hAction_y (p : hSubgroup q) :
 theorem hFunctionFieldAction_xF (p : hSubgroup q) :
     hFunctionFieldAction q k p (xF q k) =
       algebraMap k _ (sc q k p * ent q k p 0 0) * xF q k + algebraMap k _ (sc q k p * ent q k p 1 0) * yF q k := by
-  simp only [xF, yF, hFunctionFieldAction_algebraMap, hAction_x, map_add, map_mul,
+  simp only [yF, hFunctionFieldAction_algebraMap, hAction_x, map_add, map_mul,
     ← IsScalarTower.algebraMap_apply k (CoordRing q k) (drinfeldFunctionField q k)]
 
 theorem hFunctionFieldAction_yF (p : hSubgroup q) :
     hFunctionFieldAction q k p (yF q k) =
       algebraMap k _ (sc q k p * ent q k p 0 1) * xF q k + algebraMap k _ (sc q k p * ent q k p 1 1) * yF q k := by
-  simp only [xF, yF, hFunctionFieldAction_algebraMap, hAction_y, map_add, map_mul,
+  simp only [xF, hFunctionFieldAction_algebraMap, hAction_y, map_add, map_mul,
     ← IsScalarTower.algebraMap_apply k (CoordRing q k) (drinfeldFunctionField q k)]
 
 theorem hFunctionFieldAction_symm (p : hSubgroup q) :
@@ -902,7 +905,7 @@ theorem det_ne_zero : ent q k p⁻¹ 0 0 * ent q k p⁻¹ 1 1 - ent q k p⁻¹ 0
       rw [hM, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.isUnit _
     exact this.ne_zero
   rw [Matrix.det_fin_two] at hdet
-  simpa [ent, Matrix.map_apply, hM] using hdet
+  simpa [ent, hM] using hdet
 
 theorem forms_ne_zero (a : k) (h1 : ent q k p⁻¹ 0 0 * a + ent q k p⁻¹ 1 0 = 0)
     (h2 : ent q k p⁻¹ 0 1 * a + ent q k p⁻¹ 1 1 = 0) : False := by
@@ -1018,7 +1021,7 @@ theorem hmx_apply : hmx q p 0 0 = ((gm q p).det)⁻¹ * gm q p 1 1 ∧ hmx q p 0
     hmx q p 1 0 = -(((gm q p).det)⁻¹ * gm q p 1 0) ∧ hmx q p 1 1 = ((gm q p).det)⁻¹ * gm q p 0 0 := by
   have hD := det_gm_ne_zero q p
   rw [hmx_eq, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Matrix.smul_apply] <;> ring
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp <;> ring
 
 theorem eqn_iff (t : ZMod q) :
     hmx q p 0 0 * t + hmx q p 1 0 = t * (hmx q p 0 1 * t + hmx q p 1 1) ↔
@@ -1099,7 +1102,7 @@ theorem rel_iff_of_hasVal {w : Place k (drinfeldFunctionField q k)} {t : ZMod q}
   have hFr := hasVal_restrictAlong_uFF q k φ hφi hφx hφy ht
 
   have hforms : ∀ i, ent q k p⁻¹ 0 i * ofZMod q k t + ent q k p⁻¹ 1 i = ofZMod q k (hmx q p 0 i * t + hmx q p 1 i) := by
-    intro i; simp [ent_inv_eq, map_add, map_mul]
+    intro i; simp [map_add, map_mul]
   constructor
   · intro hR
     rw [Rel] at hR
@@ -1215,9 +1218,9 @@ theorem iterate_eq {a b : k} (hab : (a, b) ∈ S q k p) (n : ℕ) :
         ← pow_mul a, ← pow_mul b, ← pow_succ'] at fa fb
       ext i
       fin_cases i
-      · simp [Mp, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, map_mul]
+      · simp [Mp, Matrix.mulVec, dotProduct, Matrix.map_apply, map_mul]
         linear_combination -fa
-      · simp [Mp, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, map_mul]
+      · simp [Mp, Matrix.mulVec, dotProduct, Matrix.map_apply, map_mul]
         linear_combination -fb
     rw [ih, step, Matrix.mulVec_mulVec, ← Matrix.map_mul, ← pow_succ]
 
@@ -1225,7 +1228,7 @@ theorem det_Mp_ne_zero : (Mp q p).det ≠ 0 := by
   have hc : c0 q p ≠ 0 := Units.ne_zero _
   have hg : (gm q p).det ≠ 0 := det_gm_ne_zero q p
   rw [Matrix.det_fin_two] at hg ⊢
-  simp only [Mp, g0, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Mp, g0, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val']
   intro h
   apply hg
@@ -1257,7 +1260,7 @@ theorem S_finite : (S q k p).Finite := by
   rintro ⟨a, b⟩ hab
   have h := iterate_eq q k p hab m
   rw [hUm, Matrix.map_one (algebraMap (GaloisField q 2) k) (map_zero _) (map_one _), Matrix.one_mulVec] at h
-  have ha : a = a ^ N := by simpa using congr_fun h 0
+  have ha : a = a ^ N := congr_fun h 0
   have hb : b = b ^ N := by simpa using congr_fun h 1
   exact ⟨hroot a ha.symm, hroot b hb.symm⟩
 

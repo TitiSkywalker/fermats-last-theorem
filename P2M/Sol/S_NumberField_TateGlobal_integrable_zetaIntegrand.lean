@@ -1,21 +1,19 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_DedekindDomain_AdicValuation_InlineSpecific
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
-import Definitions.Def_Mathlib_Topology_Algebra_Valued_WithZeroMulInt
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_integrable_zetaIntegrand
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 section Fold_TateSDecomp
 
@@ -109,6 +107,7 @@ end Fold_TateSDecomp
 section Fold_ValuationOrd
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -307,7 +306,7 @@ theorem ord_eq_zero_iff (x : Lˣ) :
         from Subtype.ext rfl]
       rw [span_singleton_eq_top.mpr u.isUnit, pow_zero, one_eq_top]
     have := ord_ofMul_of_mem A hmem hspan
-    simpa using this
+    exact this
 
 end ValuationOrd
 
@@ -1317,8 +1316,7 @@ theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion F)]
       = (Nat.card (ResidueField (v.adicCompletionIntegers F)) : ℝ≥0∞)
         * μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
-  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   have hTopen : IsOpen (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
       (v.adicCompletionIntegers F : Set (v.adicCompletion F))) :=
     (NumberField.isOpenAdicCompletionIntegers F v).smul₀ hϖ0
@@ -1437,8 +1435,7 @@ theorem distribHaarChar_adicCompletion (x : (v.adicCompletion F)ˣ) :
       = ((Ideal.absNorm v.asIdeal : ℝ≥0))
           ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (v.adicCompletionIntegers F)
-  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   set w : (v.adicCompletion F)ˣ := Units.mk0 _ h0 with hw
   set k : ℤ := ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x) with hk
   set y : (v.adicCompletion F)ˣ := x * w ^ (-k) with hy
@@ -1755,7 +1752,7 @@ theorem isOpen_smul_set {c : v.adicCompletion F} (hc : c ≠ 0)
     IsOpen (c • S) := by
   have h : c • S = (Homeomorph.mulLeft₀ c hc) '' S := by
     ext x
-    simp [Homeomorph.coe_mulLeft₀, Set.mem_smul_set, smul_eq_mul, Set.mem_image]
+    simp [Set.mem_smul_set, smul_eq_mul, Set.mem_image]
   rw [h]
   exact (Homeomorph.mulLeft₀ c hc).isOpenMap _ hS
 
@@ -1974,7 +1971,7 @@ theorem isMulLeftInvariant_mulHaar (hϖ : Irreducible ϖ) :
   intro g A hA
   have hpre : (fun h => g * h) ⁻¹' A = g⁻¹ • A := by
     ext a
-    simp [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul]
+    simp [Set.mem_smul_set_iff_inv_smul_mem]
   have hApre : MeasurableSet ((fun h => g * h) ⁻¹' A) :=
     hA.preimage (measurable_const_mul g)
   rw [hpre] at hApre ⊢
@@ -2297,7 +2294,7 @@ theorem distribHaarChar_completion_of_isReal (hv : w.IsReal) (t : (w.Completion)
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarReal.distribHaarChar_real, pow_one]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact nnnorm_ringEquivReal hv _
 
 theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Completion)ˣ) :
@@ -2311,7 +2308,7 @@ theorem distribHaarChar_completion_of_isComplex (hv : w.IsComplex) (t : (w.Compl
     (B := Metric.ball 0 1) measurableSet_ball
     ((Metric.isOpen_ball.measure_pos volume (Metric.nonempty_ball.mpr one_pos)).ne')
     measure_ball_lt_top.ne t, ArchMulHaarComplex.distribHaarChar_complex]
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   exact congrArg (fun a => a ^ 2) (nnnorm_ringEquivComplex hv _)
 
 omit [MeasurableSpace w.Completion] [BorelSpace w.Completion] in
@@ -2675,20 +2672,17 @@ theorem exists_irreducible_valued :
     have hane : (a : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, zero_mul]
     have hbne : (b : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, mul_zero]
     have hmul : Valued.v ((a : v.adicCompletion F)) * Valued.v ((b : v.adicCompletion F))
         = WithZero.exp (-1 : ℤ) := by
       rw [← map_mul]
-      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := by
-        simpa using (congrArg Subtype.val hab).symm
+      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := (congrArg Subtype.val hab).symm
       rw [this, hy]
     have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := by
       exact valued_ne_zero_of_ne_zero hane
@@ -2763,8 +2757,7 @@ theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
         = (c : v.adicCompletion F) from rfl] at this
     have hcoe : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
         = ((π₀ : v.adicCompletionIntegers F) : v.adicCompletion F)
-          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-      simpa using congrArg Subtype.val hc
+          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := congrArg Subtype.val hc
     rw [hcoe, map_mul, hv₀, h1, mul_one]
 
 theorem valued_coe_units_eq_exp_neg_ord (x : (v.adicCompletion F)ˣ) :

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

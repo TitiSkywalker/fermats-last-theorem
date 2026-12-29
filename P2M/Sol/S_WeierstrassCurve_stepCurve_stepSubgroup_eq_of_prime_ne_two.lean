@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_CyclicQuotientJ
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_stepCurve_stepSubgroup_eq_of_prime_ne_two
 
 open WeierstrassCurve WeierstrassCurve.Affine
@@ -46,7 +51,7 @@ theorem mem_zmultiples_of_nsmul_eq_zero {G : Type*} [AddCommGroup G] (H : AddSub
     exact Subtype.ext (by rw [AddSubgroup.coe_nsmul]; exact hP0)
   rw [← hZeqT, hZ, Set.mem_toFinset] at hPT
   obtain ⟨k, hk⟩ := AddSubgroup.mem_zmultiples_iff.1 hPT
-  exact AddSubgroup.mem_zmultiples_iff.2 ⟨k, by simpa using congrArg Subtype.val hk⟩
+  exact AddSubgroup.mem_zmultiples_iff.2 ⟨k, congrArg Subtype.val hk⟩
 
 theorem nsmul_eq_zero_of_mem_zmultiples {G : Type*} [AddCommGroup G] {ℓ : ℕ} {Q : G}
     (hQ : addOrderOf Q = ℓ) {P : G} (hP : P ∈ AddSubgroup.zmultiples Q) : ℓ • P = 0 := by
@@ -94,7 +99,7 @@ theorem exists_mem_S_of_zsmul (k : ℤ) (hk : (k • Q) ≠ 0) :
 include hℓ hQH hQ in
 theorem kernelXSet_eq : E.kernelXSet H ℓ = ((S).image Prod.fst : Finset L) := by
   ext x
-  simp only [kernelXSet, Set.mem_image, Set.mem_setOf_eq, Finset.coe_image, Finset.mem_coe]
+  simp only [Set.mem_image, Set.mem_setOf_eq, Finset.coe_image, Finset.mem_coe]
   constructor
   · rintro ⟨P, ⟨hP, hne, hP0⟩, rfl⟩
     obtain ⟨k, rfl⟩ := AddSubgroup.mem_zmultiples_iff.1
@@ -150,7 +155,7 @@ include hℓ hQH hQ in
 theorem coKernelXSet_eq :
     E.coKernelXSet H ℓ = {x | ∃ P ∈ H, P ∉ AddSubgroup.zmultiples Q ∧ P.coordsOrZero.1 = x} := by
   ext x
-  simp only [coKernelXSet, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨P, ⟨hP, hP0⟩, rfl⟩
     exact ⟨P, hP, fun h => hP0 (nsmul_eq_zero_of_mem_zmultiples hQ h), rfl⟩

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_eq_toValuationSubring
-import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_of_ne_top
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap_eq_mul_ord_of_constant_extension
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_eq_toValuationSubring
+public import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_of_ne_top
+public import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap_eq_mul_ord_of_constant_extension
+public import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_place_comap_eq_and_ord_eq_mul_ord_of_forall_smul_maximalIdeal_map_eq_pow
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.Pic.baseChange_mk AlgebraicCurve.Place.forgetConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_symm_apply AlgebraicCurve.Place.ord_forgetConstants AlgebraicCurve.Place.extendConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_apply_toValuationSubring AlgebraicCurve.Place.mem_fiberConstants AlgebraicCurve.Place.restrictConstants_toValuationSubring AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring
@@ -101,7 +106,7 @@ theorem solution
   have hϖbinv : ((ϖb : ↥(FixedPoints.subfield G F)) : F)⁻¹ ∉ P := by
     intro hinv
     apply hϖb.not_isUnit
-    have hinvb : ((ϖb : ↥(FixedPoints.subfield G F))⁻¹ : ↥(FixedPoints.subfield G F)) ∈ Pb := by rw [hPbmem]; simpa using hinv
+    have hinvb : ((ϖb : ↥(FixedPoints.subfield G F))⁻¹ : ↥(FixedPoints.subfield G F)) ∈ Pb := by rw [hPbmem]; exact hinv
     refine isUnit_iff_exists_inv.2 ⟨⟨_, hinvb⟩, Subtype.ext ?_⟩
     simp only [Subring.coe_mul, OneMemClass.coe_one]
     exact mul_inv_cancel₀ (fun h => hϖb0 (by rw [h]; rfl))
@@ -109,7 +114,7 @@ theorem solution
     intro htop
     have : ((ϖb : ↥(FixedPoints.subfield G F))⁻¹ : ↥(FixedPoints.subfield G F)).1 ∈ x'.toValuationSubring.comap φ := by rw [htop]; trivial
     rw [hQE] at this
-    exact hϖbinv (by simpa using this)
+    exact hϖbinv (this)
   obtain ⟨x, hx⟩ := AlgebraicCurve.Place.exists_toValuationSubring_eq_comap_of_ne_top (K := κ) φ x' hQκ hQne
 
   obtain ⟨g, hg⟩ := htrans x.toValuationSubring x.ne_top' (fun e => by rw [hx]; exact hQE e)
@@ -130,7 +135,7 @@ theorem solution
     have hmemtop : ((ϖb : ↥(FixedPoints.subfield G F))⁻¹ : ↥(FixedPoints.subfield G F)) ∈ (⊤ : ValuationSubring ↥(FixedPoints.subfield G F)) :=
       ValuationSubring.mem_top _
     rw [← htop, hPbmem] at hmemtop
-    exact hϖbinv (by simpa using hmemtop)
+    exact hϖbinv (hmemtop)
   let y : AlgebraicCurve.Place κ ↥(FixedPoints.subfield G F) :=
     ⟨Pb, fun c => by rw [hPbmem, hκE]; exact hκP c, hPbtop, inferInstance⟩
   have hu : y.ord ((ϖb : ↥Pb) : ↥(FixedPoints.subfield G F)) = 1 := y.ord_coe_irreducible hϖb

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_GluedPic0_nodeUnit_eq_zero_iff_of_constantsAreBase
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_GluedPic0_nodeUnit_eq_zero_iff_of_constantsAreBase
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_GluedPic0_eq_zero_of_mem_range_nodeUnit_of_pow_char_smul_eq_zero
 
 set_option autoImplicit false

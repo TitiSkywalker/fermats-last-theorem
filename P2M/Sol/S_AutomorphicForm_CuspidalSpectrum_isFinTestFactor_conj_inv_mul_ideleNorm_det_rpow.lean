@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_isFinTestFactor_conj_inv_mul_ideleNorm_det_rpow
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -54,6 +58,6 @@ theorem solution
     · exact hNlc.comp (fun r : ℝ => ((r ^ (-σ) : ℝ) : ℂ))
   · refine HasCompactSupport.intro hK.inv ?_
     intro b hb
-    have hb' : b⁻¹ ∉ tsupport ff := fun h => hb (by simpa using Set.inv_mem_inv.mpr h)
+    have hb' : b⁻¹ ∉ tsupport ff := fun h => hb (Set.inv_mem_inv.mpr h)
     show conj (ff b⁻¹) * _ = 0
     rw [image_eq_zero_of_notMem_tsupport hb', map_zero, zero_mul]

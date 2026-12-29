@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_exists_disc_sections_locality_of_henselSections_of_weierstrassPreparation
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_exists_disc_sections_locality_of_henselSections_of_weierstrassPreparation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

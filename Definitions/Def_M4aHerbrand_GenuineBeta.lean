@@ -1,5 +1,11 @@
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Definitions.Def_M4aHerbrand_FiniteConorm
+module
+public import Definitions.Def_M4aHerbrand_ArchSemilocal
+public import Definitions.Def_M4aHerbrand_FiniteConorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

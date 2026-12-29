@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
-import Theorems.Thm_ValuationSubring_exists_valuation_mul_eq_one_of_finrank_le_card
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_exists_sub_mem_nonunits_of_finrank_le_card
+public import Theorems.Thm_ValuationSubring_exists_valuation_mul_eq_one_of_finrank_le_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_prolongation_of_card_roots_eq
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem natCast_ne_zero_F : (q : F) ≠ 0 := by
   have h := (isUnit_natCast R f S hS hSf).ne_zero
   intro h0
   apply h
-  exact Subtype.ext (by simpa using h0)
+  exact Subtype.ext (h0)
 
 end Numerics
 

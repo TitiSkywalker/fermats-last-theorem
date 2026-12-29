@@ -1,31 +1,26 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_CerednikDrinfeld_Omega_isCurveOver_invariantFieldOf_inf_typePreserving_of_exists_relIndex_ne_zero_of_exists_not_mem_range
-import Theorems.Thm_AlgebraicCurve_isCurveOver_and_essFiniteType_intermediateField_of_transcendental_mem
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_place_invariantFieldOf_mem_iff_and_evalAt_eq_div_of_map_le_typePreserving
-import Theorems.Thm_CerednikDrinfeld_Omega_surjective_place_invariantFieldOf_of_mem_iff_of_map_le_typePreserving_of_isCurveOver_of_exists_v_le
-import Theorems.Thm_CerednikDrinfeld_Omega_place_invariantFieldOf_eq_iff_exists_eq_smul_of_map_le_typePreserving_of_exists_v_le_of_v_card_stabilizer_eq_one
-import Theorems.Thm_AlgebraicCurve_surjective_algebraMap_of_injective_restrict_place_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_finite_intermediateField_of_transcendental_mem
-import Theorems.Thm_AlgebraicGeometry_eq_of_stalk_le_valuationSubring_of_maximalIdeal_le_of_isSeparated
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_treeLattice_facts_map_evenPart
-import Theorems.Thm_CerednikDrinfeld_map_evenPart_le_typePreserving_and_graphAction_and_finite_of_cerednikDrinfeld_group
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_holRing_mul_eq_mul_and_apply_eq_of_holOn_disc
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_forall_v_sub_lt_of_finite_residueField
-import Theorems.Thm_CerednikDrinfeld_finite_affinoid_toOmega_of_not_le_preimage_of_cerednikDrinfeld_quotient_of_smooth
-import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
-import Theorems.Thm_CerednikDrinfeld_exists_invariant_chartwiseMeromorphic_pullback_of_cerednikDrinfeld_quotient_of_eval_of_smooth
-import Theorems.Thm_CerednikDrinfeld_exists_functionField_ne_const_of_cerednikDrinfeld_quotient
-import Theorems.Thm_AlgebraicGeometry_eq_of_base_closedPoint_eq_and_exists_base_closedPoint_eq_and_isClosed_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_act
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_CerednikDrinfeld_Omega_isCurveOver_invariantFieldOf_inf_typePreserving_of_exists_relIndex_ne_zero_of_exists_not_mem_range
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_and_essFiniteType_intermediateField_of_transcendental_mem
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_place_invariantFieldOf_mem_iff_and_evalAt_eq_div_of_map_le_typePreserving
+public import Theorems.Thm_CerednikDrinfeld_Omega_surjective_place_invariantFieldOf_of_mem_iff_of_map_le_typePreserving_of_isCurveOver_of_exists_v_le
+public import Theorems.Thm_CerednikDrinfeld_Omega_place_invariantFieldOf_eq_iff_exists_eq_smul_of_map_le_typePreserving_of_exists_v_le_of_v_card_stabilizer_eq_one
+public import Theorems.Thm_AlgebraicCurve_surjective_algebraMap_of_injective_restrict_place_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_finite_intermediateField_of_transcendental_mem
+public import Theorems.Thm_AlgebraicGeometry_eq_of_stalk_le_valuationSubring_of_maximalIdeal_le_of_isSeparated
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_treeLattice_facts_map_evenPart
+public import Theorems.Thm_CerednikDrinfeld_map_evenPart_le_typePreserving_and_graphAction_and_finite_of_cerednikDrinfeld_group
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_holRing_mul_eq_mul_and_apply_eq_of_holOn_disc
+public import Theorems.Thm_CerednikDrinfeld_finite_affinoid_toOmega_of_not_le_preimage_of_cerednikDrinfeld_quotient_of_smooth
+public import Theorems.Thm_CerednikDrinfeld_exists_invariant_chartwiseMeromorphic_pullback_of_cerednikDrinfeld_quotient_of_eval_of_smooth
+public import Theorems.Thm_CerednikDrinfeld_exists_functionField_ne_const_of_cerednikDrinfeld_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_surjective_ringHom_functionField_invariantFieldOf_of_eval_of_tame_of_cerednikDrinfeld_quotient_of_virtuallyTorsionFree_of_smooth
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free CerednikDrinfeld.FormalOmega.edgeQuot.instCommRing CerednikDrinfeld.FormalOmega.edgeQuot.instAlgebra AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU
 attribute [-instance] AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid
@@ -636,7 +631,7 @@ theorem solution
         ↥(IntermediateField.adjoin C ({e s₀} : Set ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ'))))
     have hc' : algebraMap C ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ') c = e s₀ := by
       have h2 := congrArg (Subtype.val : ↥(IntermediateField.adjoin C ({e s₀} : Set ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ'))) → _) hc
-      simpa using h2
+      exact h2
     apply hs₀ c
     apply heinj
     rw [← hc', he₀ c]
@@ -699,7 +694,7 @@ theorem solution
         ϖ hF ψ₀ hrk hval hex Φ hΦ sC hsC U hU m
       apply hF'.subset
       intro w hw
-      simp only [Set.mem_setOf_eq, not_exists, not_and] at hw
+      simp only [not_exists, not_and] at hw
       obtain ⟨x, -, hx⟩ := AdicPoint.toOmega_surjOn (C := C) ϖ hF (Omega.affinoid_subset_upperHalfPlane ϖ m w.2)
       obtain ⟨q, hqf, hqs⟩ := cpt x
       refine ⟨x, hx.symm, q, hqf, hqs, ?_⟩
@@ -734,7 +729,7 @@ theorem solution
       rw [hgerm]
       have key := ESURJ.mem_place_and_nonunit_of_germ K₀ C hrk ϖ hex hfin₀ G ρ Γ' ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ') (AlgEquiv.refl) pt hpt1 hpt2
         q U s hqU (IsLocalRing.closedPoint C) (e (((Limits.pullback f sC).presheaf.germ U (genericPoint ((Limits.pullback f sC) : Scheme.{0})) hU).hom s)) a b hb
-        (by simpa using hab) z
+        (hab) z
         (fun ζ => ∃ x' : AdicPoint K₀ π R, (ζ : C) = x'.toOmega C ∧
           ∃ q' : Spec (CommRingCat.of C) ⟶ (Limits.pullback f sC), q' ≫ Limits.pullback.fst f sC = Spec.map (CommRingCat.ofHom (algebraMap R C)) ≫ (Φ x').1 ∧
             q' ≫ Limits.pullback.snd f sC = 𝟙 (Spec (CommRingCat.of C)) ∧ (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ q' ⁻¹ᵁ U)
@@ -755,7 +750,7 @@ theorem solution
       simp only [Place.restrict_toValuationSubring] at this
       have h1 : y ∈ (pt z₁).toValuationSubring.comap (algebraMap ↥E ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ')) ↔ y ∈ (pt z₂).toValuationSubring.comap (algebraMap ↥E ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ')) := by
         rw [this]
-      simpa [ValuationSubring.mem_comap] using h1
+      simpa using h1
     have hwEnu : ∀ y : ↥E, ((y : ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ')) ∈ (pt z₁).toValuationSubring.nonunits ↔ (y : ↥(Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ')) ∈ (pt z₂).toValuationSubring.nonunits) := by
       intro y
       rw [ESURJ.mem_nonunits_iff_mem_and, ESURJ.mem_nonunits_iff_mem_and, hwE y]

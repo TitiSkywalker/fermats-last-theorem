@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
 
 namespace HilbertRecipDyadicTwoMulPort
@@ -59,7 +65,7 @@ theorem r_eq_zero_iff (x : ℤ_[2]) : r x = 0 ↔ ‖x‖ ≤ (2 : ℝ) ^ (-3 : 
 
 theorem norm_two : ‖(2 : ℤ_[2])‖ = 2⁻¹ := by
   have := PadicInt.norm_p (p := 2)
-  simpa using this
+  exact this
 
 theorem r_mul_self_of_norm_eq_one {x : ℤ_[2]} (hx : ‖x‖ = 1) : r x * r x = 1 := by
   obtain ⟨y, hy⟩ := IsUnit.exists_right_inv (PadicInt.isUnit_iff.mpr hx)
@@ -120,7 +126,7 @@ theorem two_mul_iff (a b : ℚ_[2]) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
       linear_combination hZ
     have hred : r Z * r Z - 2 * r A * (r X * r X) - r B * (r Y * r Y) = 0 := by
       have := congrArg r hrel
-      simpa [map_sub, map_mul, map_pow, sq, map_ofNat] using this
+      simpa [map_mul, map_pow, sq, map_ofNat] using this
     have hprim' : r Z * r Z = 1 ∨ r X * r X = 1 ∨ r Y * r Y = 1 := by
       rcases hprim with h1 | h1 | h1
       · exact Or.inl (r_mul_self_of_norm_eq_one h1)

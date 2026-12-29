@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algEquiv_kerAlgebra_apply_mk_eq_nilEval_of_isFormalCoordinates_of_forall_isInfinitesimal
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ variable {C : Type} [CommRing C] [Algebra B C]
 noncomputable abbrev bnd (σ : Type) [Fintype σ] [DecidableEq σ] (n : ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => n
 
 theorem le_bnd_iff (n : ℕ) (m : σ →₀ ℕ) : m ≤ bnd σ n ↔ ∀ i, m i ≤ n := by
-  simp [bnd, Finsupp.le_def]
+  simp [Finsupp.le_def]
 
 theorem prod_pow_eq_zero (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (m : σ →₀ ℕ) (hm : ¬ m ≤ bnd σ n) : (m.prod fun i k => a i ^ k) = 0 := by
@@ -86,7 +91,7 @@ theorem nilEval_add (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
   rw [nilEval_def, nilEval_def, nilEval_def, ← map_add]
   congr 1
   ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_add, map_add]
+  simp only [coeff_trunc', map_add]
 
 theorem nilEval_C (n : ℕ) (a : σ → C) (b : B) :
     MvFormalGroup.nilEval n (MvPowerSeries.C b) a = algebraMap B C b := by
@@ -148,7 +153,7 @@ theorem nilEval_mem (J : Ideal C) (n : ℕ) (a : σ → C) (ha : ∀ i, a i ∈ 
     rw [hφ, map_zero, zero_mul]; exact J.zero_mem
   · apply Ideal.mul_mem_left
     obtain ⟨i, hi⟩ : ∃ i, m i ≠ 0 := by
-      by_contra h; push Not at h; exact hm (Finsupp.ext fun i => by simpa using h i)
+      by_contra h; push Not at h; exact hm (Finsupp.ext fun i => h i)
     rw [← Finsupp.prod, Finsupp.prod]
     have hi' : i ∈ m.support := Finsupp.mem_support_iff.mpr hi
     rw [← Finset.prod_erase_mul _ _ hi']

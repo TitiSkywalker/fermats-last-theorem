@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_LevelOneGlueData
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_ProlongationTuple
+module
+public import Definitions.Def_ModularCurve_LevelOneGlueData
+public import Definitions.Def_ModularCurve_NodeDepth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 noncomputable section

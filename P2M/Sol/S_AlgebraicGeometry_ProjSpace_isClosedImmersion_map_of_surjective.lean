@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
 
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_isClosedImmersion_map_of_surjective
 
 set_option autoImplicit false

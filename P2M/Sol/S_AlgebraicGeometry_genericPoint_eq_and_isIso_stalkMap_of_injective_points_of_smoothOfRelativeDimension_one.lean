@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
+public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+public import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_genericPoint_eq_and_isIso_stalkMap_of_injective_points_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false
@@ -69,10 +74,10 @@ theorem localHom_eq_of_comp_eq_id {A : CommRingCat.{0}} [IsLocalRing A] {K : Typ
   ext a
   have e1 : g₁.hom (ι.hom (g₁.hom a)) = g₁.hom a := by
     have := congrArg (fun φ : CommRingCat.of K ⟶ CommRingCat.of K => φ.hom (g₁.hom a)) h₁
-    simpa using this
+    exact this
   have e3 : g₂.hom (ι.hom (g₁.hom a)) = g₁.hom a := by
     have := congrArg (fun φ : CommRingCat.of K ⟶ CommRingCat.of K => φ.hom (g₁.hom a)) h₂
-    simpa using this
+    exact this
   have hm : a - ι.hom (g₁.hom a) ∈ IsLocalRing.maximalIdeal A := by
     rw [← hk g₁, map_sub, e1, sub_self]
   have e2 : g₂.hom (a - ι.hom (g₁.hom a)) = 0 := (hk g₂ _).mpr hm
@@ -114,8 +119,8 @@ theorem eq_of_isClosed_of_base_eq {K : Type} [Field K] [IsAlgClosed K] {Y X : Sc
     (he : h.base y₁ = h.base y₂) : y₁ = y₂ := by
   obtain ⟨z₁, hz₁⟩ := exists_over_hom_base_closedPoint_eq_of_isClosed_singleton K gY y₁ hy₁
   obtain ⟨z₂, hz₂⟩ := exists_over_hom_base_closedPoint_eq_of_isClosed_singleton K gY y₂ hy₂
-  have w₁ : z₁.left ≫ gY = 𝟙 _ := by simpa using Over.w z₁
-  have w₂ : z₂.left ≫ gY = 𝟙 _ := by simpa using Over.w z₂
+  have w₁ : z₁.left ≫ gY = 𝟙 _ := Over.w z₁
+  have w₂ : z₂.left ≫ gY = 𝟙 _ := Over.w z₂
   let P₁ : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) gY := ⟨z₁.left, w₁⟩
   let P₂ : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) gY := ⟨z₂.left, w₂⟩
   have hc : P₁.1 ≫ h = P₂.1 ≫ h := by

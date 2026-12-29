@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Theorems.Thm_Rep_IsTateCupProduct_cup_neg_one_mk
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Theorems.Thm_Rep_IsTateCupProduct_cup_neg_one_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_IsTateCupProduct_injective_cupEv_negOne_characterDual
 
 set_option autoImplicit false
@@ -147,7 +152,7 @@ theorem solution {G : Type} [Group G] [Fintype G]
   rw [← sub_eq_zero]
   refine key (x₁ - x₂) fun b => ?_
   have h1 := LinearMap.congr_fun h (Submodule.Quotient.mk b)
-  simp only [LinearMap.coe_comp, Function.comp_apply] at h1
+  simp only [Function.comp_apply] at h1
   change (Rep.tateMap _ (-1)).hom (cup M _ (-1) 0 (-1) _ (x₁ - x₂) (Submodule.Quotient.mk b)) = 0
   rw [map_sub, LinearMap.sub_apply, map_sub]
   exact sub_eq_zero.2 h1

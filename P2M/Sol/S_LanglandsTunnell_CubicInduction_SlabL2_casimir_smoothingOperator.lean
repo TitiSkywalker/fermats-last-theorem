@@ -1,12 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_translateRight
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Group.Integral
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_and_isCompact_setOf_forall_componentAt3_finEmbedN_mem
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_translateRight
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Group.Integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_casimir_smoothingOperator
 
 set_option autoImplicit false
@@ -249,8 +254,7 @@ private theorem isCompact_preimage_archEntries3 {T : Set (Fin 3 → Fin 3 → �
   have hof : Continuous fun x : T => Matrix.of x.1 := continuous_subtype_val
   have hinv : Continuous fun x : T => (Matrix.of x.1)⁻¹ := by
     refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt (hdet x).unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt (hdet x).unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1) hof.continuousAt
   have hj : Continuous j := by
     refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -997,7 +1001,7 @@ private theorem SmoothingDeriv.abs_sigma'_le {i j : Fin 3} {s : ℝ} (hs : |s| �
     simp only [hij, if_true]
     rw [abs_div, abs_neg, abs_one, abs_of_pos (by positivity), div_le_iff₀ (by positivity)]
     nlinarith
-  · simp only [hij, if_false, add_zero, one_pow, div_one, abs_neg, abs_one]
+  · simp only [hij, if_false, one_pow, div_one, abs_neg, abs_one]
     norm_num
 
 private def SmoothingDeriv.direction (i j : Fin 3) (m : Fin 3 → Fin 3 → ℝ) : Fin 3 → Fin 3 → ℝ :=
@@ -1197,7 +1201,7 @@ private theorem CentreConj.foldr_archDeriv_coe_comb (n : List (Fin 3 × Fin 3)) 
 private theorem CentreConj.continuous_conjEntries_coeff (hc : Continuous archEntries) (e : Fin 3 → Fin 3 → ℝ)
     (a b : Fin 3) :
     Continuous fun y : AdelicGL 3 (𝓞 ℚ) ℚ => CentreConj.conjEntries y e a b := by
-  simp only [CentreConj.conjEntries, CentreConj.conjMat, CentreConj.realMatrix, Matrix.mul_apply, Matrix.of_apply]
+  simp only [CentreConj.conjEntries, CentreConj.conjMat, Matrix.mul_apply, Matrix.of_apply]
   refine continuous_finsetSum _ fun d _ => Continuous.mul (continuous_finsetSum _ fun c _ => Continuous.mul ?_
     continuous_const) ?_
   · exact (continuous_apply c).comp ((continuous_apply a).comp (hc.comp continuous_inv))
@@ -1247,9 +1251,9 @@ private theorem SmoothingDeriv.contDiff_eArr (i j : Fin 3) : ContDiff ℝ (⊤ :
   refine contDiff_pi.2 fun a => contDiff_pi.2 fun b => ?_
   simp only [SmoothingDeriv.eArr]
   by_cases h : a = i ∧ b = j
-  · simp only [h, and_self, if_true]
+  · simp only [h, if_true]
     exact contDiff_const.add contDiff_id
-  · simp only [h, if_false, add_zero]
+  · simp only [h, if_false]
     exact contDiff_const
 
 private theorem SmoothingDeriv.setOf_det_mem_nhds (i j : Fin 3) {s : ℝ} (hs : 1 + (if i = j then s else 0) ≠ 0) :
@@ -1676,5 +1680,4 @@ theorem solution
     (hreg : ∀ l : List (Fin 3 × Fin 3), Continuous (l.foldr (fun p G => WhittakerBlock.archDeriv p.1 p.2 G) H)) :
     WhittakerBlock.casimir1 (smoothingOperator φ H) = smoothingOperator φ (WhittakerBlock.casimir1 H) ∧
       WhittakerBlock.casimir2 (smoothingOperator φ H) = smoothingOperator φ (WhittakerBlock.casimir2 H) ∧
-        WhittakerBlock.casimir3 (smoothingOperator φ H) = smoothingOperator φ (WhittakerBlock.casimir3 H) := by
-  exact SmoothingDeriv.casimir_smoothingOperator_of_forall hφ hH hreg (WhittakerBlock.casimir_translateRight H hH)
+        WhittakerBlock.casimir3 (smoothingOperator φ H) = smoothingOperator φ (WhittakerBlock.casimir3 H) := SmoothingDeriv.casimir_smoothingOperator_of_forall hφ hH hreg (WhittakerBlock.casimir_translateRight H hH)

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import Theorems.Thm_IsRegularLocalRing_isDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem solution
   have hmin : ∀ p ∈ minimalPrimes R, i ϖ ∉ p := by
     intro p hp hxp
     have hle : p ≤ ⊥ := hp.2 ⟨Ideal.bot_prime, le_rfl⟩ bot_le
-    exact hx0 (by simpa using hle hxp)
+    exact hx0 (hle hxp)
 
   haveI : Nontrivial (R ⧸ Ideal.span {i ϖ}) :=
     Ideal.Quotient.nontrivial_iff.mpr (Ideal.span_singleton_ne_top (fun hu => hϖ.not_isUnit (hxs ▸ hu.map s)))

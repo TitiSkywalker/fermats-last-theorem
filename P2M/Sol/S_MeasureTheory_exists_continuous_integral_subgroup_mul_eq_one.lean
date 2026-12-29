@@ -1,13 +1,19 @@
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Order.Compact
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.Order.Compact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_continuous_integral_subgroup_mul_eq_one
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_zero_of_odd_gamma0
 
 set_option autoImplicit false
@@ -9,9 +15,9 @@ theorem solution (N : ℕ) (k : ℤ) (hk : Odd k)
     (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) : f = 0 := by
   have hΓ : (-1 : GL (Fin 2) ℝ) ∈ (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)) := by
     refine ⟨-1, ?_, ?_⟩
-    · simp [CongruenceSubgroup.Gamma0_mem]
+    · simp
     · ext i j
-      simp [Matrix.SpecialLinearGroup.coe_int_neg]
+      simp
   ext z
   have hf := SlashInvariantForm.slash_action_eqn'' f hΓ z
   rw [UpperHalfPlane.neg_smul, one_smul, UpperHalfPlane.denom_neg, UpperHalfPlane.denom_one,

@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_isElliptic_map_veluQuotient_j
+module
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_isElliptic_map_veluQuotient_j
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.exists_isElliptic_map_veluQuotient_j {R R' : Type*} [Field R] [Field R']
     [DecidableEq R'] (W : WeierstrassCurve R) (f : R →+* R') (S : Finset (R × R))

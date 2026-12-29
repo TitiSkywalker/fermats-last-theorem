@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_finrank_invariants_adRep_eq_of_dualTwist
 
 set_option autoImplicit false
@@ -51,7 +54,7 @@ theorem solution
     rw [hT, ResidualGaloisRep.adRep_apply, ResidualGaloisRep.adRep_apply, Module.End.mul_apply,
       Module.End.mul_apply, hχ', LinearMap.smul_apply, LinearMap.comp_apply, hT, LinearMap.comp_apply,
       hχ', inv_inv]
-    simp only [LinearMap.smul_comp, LinearMap.comp_apply, LinearMap.smul_apply, Module.End.mul_apply,
+    simp only [LinearMap.comp_apply, LinearMap.smul_apply, Module.End.mul_apply,
       smul_smul, hχmul, one_smul]
 
   have hTinj : Function.Injective T := by

@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_norm_mulConvGaussian_le_rpow_max_mul_exp
 
 set_option autoImplicit false
@@ -29,13 +35,13 @@ private theorem mellinConvergent_exp_neg_mul_sq (r : ℝ) (hr : 0 < r) (w : ℂ)
     rw [this]
     exact half_pos hw
   refine (Complex.GammaIntegral_convergent hz).congr_fun (fun x _ => ?_) measurableSet_Ioi
-  simp only [smul_eq_mul]
+  simp only
   push_cast
   ring
 
 private theorem integrableOn_majorant (r c : ℝ) (hr : 0 < r) (hc : 0 < c) :
     IntegrableOn (fun t : ℝ => ‖(t : ℂ) ^ ((c : ℂ) - 1) • (Real.exp (-(r * t ^ 2)) : ℂ)‖) (Ioi 0) :=
-  (mellinConvergent_exp_neg_mul_sq r hr (c : ℂ) (by simpa using hc)).norm
+  (mellinConvergent_exp_neg_mul_sq r hr (c : ℂ) (hc)).norm
 
 private theorem norm_majorant (r c t : ℝ) (ht : 0 < t) :
     ‖(t : ℂ) ^ ((c : ℂ) - 1) • (Real.exp (-(r * t ^ 2)) : ℂ)‖ = t ^ (c - 1) * Real.exp (-(r * t ^ 2)) := by
@@ -49,7 +55,7 @@ private theorem exists_rpow_mul_exp_le (s r : ℝ) (hs : 0 ≤ s) (hr : 0 < r) :
   rcases le_or_gt x 1 with hx1 | hx1
   · refine le_trans ?_ (le_max_left _ _)
     have hp : x ^ s ≤ 1 := Real.rpow_le_one hx.le hx1 hs
-    have he : Real.exp (-(r * x)) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [mul_pos hr hx])
+    have he : Real.exp (-(r * x)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith [mul_pos hr hx])
     nlinarith [Real.exp_pos (-(r * x)), Real.rpow_nonneg hx.le s]
   · refine le_trans ?_ (le_max_right _ _)
     have h1 : x ^ s ≤ x ^ ((Nat.ceil s : ℕ) : ℝ) :=
@@ -64,7 +70,7 @@ private theorem exists_rpow_mul_exp_le (s r : ℝ) (hs : 0 ≤ s) (hr : 0 < r) :
       _ = x ^ Nat.ceil s * (Real.exp (r * x))⁻¹ := by rw [Real.rpow_natCast, Real.exp_neg]
       _ ≤ (Nat.ceil s).factorial / r ^ Nat.ceil s := by
           rw [← div_eq_mul_inv, div_le_div_iff₀ hex hrn]
-          nlinarith [h2]
+          linarith [h2]
 
 private theorem norm_integrand (α β : ℂ) (y t : ℝ) (hy : 0 < y) (ht : 0 < t) :
     ‖((t : ℂ) ^ α * (Real.exp (-(π * t ^ 2)) : ℂ)) *
@@ -141,7 +147,7 @@ theorem solution (u₁ : ℂ) (a₁ : ZMod 2) (u₂ : ℂ)
       have hty : t * (y / t) = y := by
         field_simp
       have h2y : 2 * y ≤ t ^ 2 + (y / t) ^ 2 := by
-        nlinarith [sq_nonneg (t - y / t), hty]
+        linarith [sq_nonneg (t - y / t), hty]
       nlinarith [Real.pi_pos, h2y]
     have htool := exp_neg_mul_div_sq_le (π / 2) δ K hK y t hy ht'
     have hTb : t ^ β.re ≠ 0 := (Real.rpow_pos_of_pos ht' _).ne'

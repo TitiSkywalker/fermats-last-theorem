@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_disc_of_mem_holOn
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_disc_of_mem_holOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_holRing_forall_finite_eq_of_forall_exists_mem_holOn_eq
 
 set_option autoImplicit false

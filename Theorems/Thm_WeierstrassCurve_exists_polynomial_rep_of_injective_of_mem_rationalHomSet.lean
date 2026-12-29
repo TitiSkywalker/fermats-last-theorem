@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.exists_polynomial_rep_of_injective_of_mem_rationalHomSet
     {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [IsAlgClosed k] [DecidableEq k]

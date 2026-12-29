@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_RingHom_Flat_of_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
-import Theorems.Thm_Algebra_FinitePresentation_of_surjective_of_isNilpotent_ker_of_flat_of_finitePresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_RingHom_Flat_of_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
+public import Theorems.Thm_Algebra_FinitePresentation_of_surjective_of_isNilpotent_ker_of_flat_of_finitePresentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingHom_exists_pullbackRing_isPushout_flat_of_isPushout_of_flat_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ theorem surjective_of_isPushout (φ : B₁ →+* B) (a₁ : B₁ →+* A₁) (a�
     (hφ : Function.Surjective φ) : Function.Surjective g := by
   have hw : ∀ b, a₀ (φ b) = g (a₁ b) := fun b => by
     have := congrArg (fun f => CommRingCat.Hom.hom f b) H.w
-    simpa using this
+    exact this
   let S : Subring A₀ := g.range
   have hS : ∀ b, a₀ b ∈ S := fun b => by
     obtain ⟨b₁, rfl⟩ := hφ b
@@ -38,7 +43,7 @@ theorem surjective_of_isPushout (φ : B₁ →+* B) (a₁ : B₁ →+* A₁) (a�
   intro y
   have hy : S.subtype (w.hom y) = y := by
     have := congrArg (fun f => CommRingCat.Hom.hom f y) hid
-    simpa using this
+    exact this
   rw [← hy]
   exact (w.hom y).2
 
@@ -47,7 +52,7 @@ theorem ker_le_map_of_isPushout (φ : B₁ →+* B) (a₁ : B₁ →+* A₁) (a�
     (hφ : Function.Surjective φ) : RingHom.ker g ≤ (RingHom.ker φ).map a₁ := by
   have hw : ∀ b, a₀ (φ b) = g (a₁ b) := fun b => by
     have := congrArg (fun f => CommRingCat.Hom.hom f b) H.w
-    simpa using this
+    exact this
   set J : Ideal A₁ := (RingHom.ker φ).map a₁ with hJ
 
   let e : (B₁ ⧸ RingHom.ker φ) ≃+* B :=
@@ -159,7 +164,7 @@ theorem isPushout_fst
           have hL : (r', r) ∈ pullbackRing g' g'' := show g' r' = g'' r from hr'
           have hm' : ((0 : A'), r • y) ∈ pullbackRing g' g'' := by
             have := (pullbackRing g' g'').mul_mem hL hm
-            simpa [smul_eq_mul] using this
+            simpa using this
           refine ⟨hm', ?_⟩
           have : (⟨((0 : A'), r • y), hm'⟩ : pullbackRing g' g'') = ⟨(r', r), hL⟩ * ⟨((0 : A'), y), hm⟩ := by
             apply Subtype.ext; apply Prod.ext
@@ -306,7 +311,7 @@ theorem isPushout_snd
           have hL : (r, r'') ∈ pullbackRing g' g'' := show g' r = g'' r'' from hr''.symm
           have hm' : (r • y, (0 : A'')) ∈ pullbackRing g' g'' := by
             have := (pullbackRing g' g'').mul_mem hL hm
-            simpa [smul_eq_mul] using this
+            simpa using this
           refine ⟨hm', ?_⟩
           have : (⟨(r • y, (0 : A'')), hm'⟩ : pullbackRing g' g'') = ⟨(r, r''), hL⟩ * ⟨(y, (0 : A'')), hm⟩ := by
             apply Subtype.ext; apply Prod.ext
@@ -396,7 +401,7 @@ theorem solution
       a.Flat ∧ (a'.FinitePresentation → a''.FinitePresentation → a.FinitePresentation) := by
   have hw' : ∀ b, a₀ (φ' b) = g' (a' b) := fun b => by
     have := congrArg (fun f => CommRingCat.Hom.hom f b) H'.w
-    simpa using this
+    exact this
   have hw'' : ∀ b, a₀ (φ'' b) = g'' (a'' b) := fun b => by
     have := congrArg (fun f => CommRingCat.Hom.hom f b) H''.w
     simpa using this

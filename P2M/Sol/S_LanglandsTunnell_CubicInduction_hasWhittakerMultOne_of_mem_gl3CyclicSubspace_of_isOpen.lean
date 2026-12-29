@@ -1,9 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Isomorphisms
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_mem_gl3CyclicSubspace_of_isOpen
 
 set_option autoImplicit false
@@ -66,10 +72,10 @@ private theorem continuous_upperUnipotent3 :
       (upperUnipotent3 p.1 p.2.1 p.2.2 : LocalGL3 v) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · simp only [upperUnipotent3_inv_eq]
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 private theorem continuous_rootX : Continuous (rootX v) :=
   (continuous_upperUnipotent3 v).comp

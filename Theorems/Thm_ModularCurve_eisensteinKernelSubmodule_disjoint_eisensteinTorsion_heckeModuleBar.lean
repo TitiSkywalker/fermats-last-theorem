@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
-import P2M.Util
-import P2M.Sol.S_ModularCurve_eisensteinKernelSubmodule_disjoint_eisensteinTorsion_heckeModuleBar
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_eisensteinKernelSubmodule_disjoint_eisensteinTorsion_heckeModuleBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.eisensteinKernelSubmodule_disjoint_eisensteinTorsion_heckeModuleBar (p : ℕ)
     [Fact p.Prime] (hcomm : HeckeOperatorsCommuteBar p) :

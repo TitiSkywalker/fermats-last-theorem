@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +29,7 @@ theorem teichmuller_coeff_zero_isPoly :
   intro S _ x
   funext n
   cases n with
-  | zero => simp [WittVector.teichmuller_coeff_zero]
+  | zero => simp
   | succ n => simp [WittVector.teichmuller_coeff_pos p _ _ (Nat.succ_pos n)]
 
 theorem teichmuller_coeff_zero_pow_isPoly :

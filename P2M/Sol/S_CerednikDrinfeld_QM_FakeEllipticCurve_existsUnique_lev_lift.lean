@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_opens_schemeKer_iso_of_isClosedImmersion_of_nsmulPt_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_opens_schemeKer_iso_of_isClosedImmersion_of_nsmulPt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_lev_lift
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
 
@@ -257,7 +262,7 @@ theorem solution
   have hact : ∀ (x : ↥Λ) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B₀)) (P : SchemeHomOver t E₀.f),
       gPt (algebraMap B B₀) g hgw (pushPt (E₀.act x) (E₀.act_over x) P) =
         pushPt (E.act x) (E.act_over x) (gPt (algebraMap B B₀) g hgw P) := by
-    intro x T t P; apply Subtype.ext; simp [gPt, mapPt, hg_act x]
+    intro x T t P; apply Subtype.ext; simp [mapPt, hg_act x]
 
   have hlift : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B₀))
       (Q : SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom (algebraMap B B₀))) E.f),
@@ -271,12 +276,12 @@ theorem solution
     have h1 := coe_comp_schemeNsmul E.L _ N (gPt (algebraMap B B₀) g hgw (RelativeGroupLaw.idPoint (f := E₀.f)))
     have h2 := gPt_nsmulPt (algebraMap B B₀) E.L E₀.L g hgw hmul E₀.f N (RelativeGroupLaw.idPoint (f := E₀.f))
     rw [← h2] at h1
-    simpa [gPt, RelativeGroupLaw.idPoint, RelativeGroupLaw.schemeNsmul, nsmulPt_eq_nsmul] using h1
+    simpa [RelativeGroupLaw.idPoint, RelativeGroupLaw.schemeNsmul, nsmulPt_eq_nsmul] using h1
   have hge : eB₀ ≫ g = Spec.map (CommRingCat.ofHom (algebraMap B B₀)) ≫ eB := by
     have h1 := gPt_one (algebraMap B B₀) E.L E₀.L g hgw hmul (𝟙 _)
     have h2 := congrArg Subtype.val h1
     rw [one_coe_eq E.L] at h2
-    simpa [gPt] using h2
+    simpa using h2
 
   set V : Set ↥E.A := g.base '' (ιK₀.base '' (U₀ : Set ↥(E₀.L.schemeKer N))) with hV
 
@@ -312,9 +317,9 @@ theorem solution
     obtain ⟨s₀, rfl⟩ := hφsurj.1 s
     refine ⟨s₀, hginj ?_⟩
     have h1 : g.base (eB₀.base s₀) = eB.base ((Spec.map (CommRingCat.ofHom (algebraMap B B₀))).base s₀) := by
-      have := congrArg (fun h => h.base s₀) hge; simpa using this
+      have := congrArg (fun h => h.base s₀) hge; exact this
     have h2 : g.base ((E₀.L.schemeNsmul N).base x₀) = (E.L.schemeNsmul N).base (g.base x₀) := by
-      have := congrArg (fun h => h.base x₀) hgN; simpa using this.symm
+      have := congrArg (fun h => h.base x₀) hgN; exact this.symm
     rw [h1, h2]; exact hs
 
   have hVcl : IsClosed V := by
@@ -471,7 +476,7 @@ theorem solution
     intro x T t P hP
     obtain ⟨P₁, hP₁, hlP₁⟩ := resLift t P hP
     refine goodOfRes t _ (pushPt (E₀.act x) (E₀.act_over x) P₁) ?_ (E₀.lev_stable x _ P₁ hlP₁) ?_
-    · rw [hact, hP₁]; apply Subtype.ext; simp [pushPt, mapPt, schemeHomOverComp]
+    · rw [hact, hP₁]; apply Subtype.ext; simp [pushPt, schemeHomOverComp]
     · rw [← pushPt_nsmulPt E.L (E.act x) (E.act_over x) (E.act_hom x), hP.1]
       exact pushPt_nsmulPt E.L (E.act x) (E.act_over x) (E.act_hom x) t 0 P
 
@@ -576,7 +581,7 @@ theorem solution
       obtain ⟨n, hn⟩ := hker
       have hxn : x ^ n ∈ (RingHom.ker (algebraMap B B₀)) ^ n := Ideal.pow_mem_pow hx n
       rw [hn] at hxn
-      have hx0 : x ^ n = 0 := by simpa using hxn
+      have hx0 : x ^ n = 0 := hxn
       have : IsNilpotent (sk x) := ⟨n, by rw [← map_pow, hx0, map_zero]⟩
       exact (RingHom.mem_ker).2 this.eq_zero
     let sk₀ : B₀ →+* k :=
@@ -585,7 +590,7 @@ theorem solution
       ext x
       have h1 : (RingHom.quotientKerEquivOfSurjective hπ).symm (algebraMap B B₀ x) = Ideal.Quotient.mk _ x := by
         rw [RingEquiv.symm_apply_eq, RingHom.quotientKerEquivOfSurjective_apply_mk]
-      simp [sk₀, h1]
+      simp [sk₀]
     have ht : geomPoint k sk = geomPoint k sk₀ ≫ sφ := by
       show Spec.map _ = Spec.map _ ≫ Spec.map _
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hsk]
@@ -670,7 +675,7 @@ theorem solution
         FactorsThrough (E''.lev ≫ e''.hom) Q → nsmulPt E.L t N Q = E.L.one t := by
       intro T t Q hQ
       set Q'' : SchemeHomOver t E''.f := mapPt e''.inv (by rw [Iso.inv_comp_eq, he'']) Q with hQ''
-      have hQe : mapPt e''.hom he'' Q'' = Q := Subtype.ext (by simp [hQ'', mapPt])
+      have hQe : mapPt e''.hom he'' Q'' = Q := Subtype.ext (by simp [hQ''])
       have h1 := E''.lev_torsion t Q'' ((hback t Q).1 hQ)
       rw [← hQe, ← mapPt_nsmulPt E''.L E.L e''.hom he'' hmul'', h1]
       exact mapPt_nsmulPt E''.L E.L e''.hom he'' hmul'' t 0 Q''

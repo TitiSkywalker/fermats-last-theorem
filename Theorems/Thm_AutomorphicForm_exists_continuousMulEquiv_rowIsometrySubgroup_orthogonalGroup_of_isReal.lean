@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
+module
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

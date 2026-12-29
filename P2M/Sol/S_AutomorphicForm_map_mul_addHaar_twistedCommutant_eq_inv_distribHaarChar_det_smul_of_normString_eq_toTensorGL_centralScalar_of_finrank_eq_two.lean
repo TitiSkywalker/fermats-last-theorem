@@ -1,11 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HaarMeasure_HaarChar_AddEquiv
-import Theorems.Thm_NumberField_AdelicFourier_addHaar_image_vecMul_eq_ideleNorm_det_mul_and_fourierTransform2_comp_vecMul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HaarMeasure_HaarChar_AddEquiv
+public import Theorems.Thm_NumberField_AdelicFourier_addHaar_image_vecMul_eq_ideleNorm_det_mul_and_fourierTransform2_comp_vecMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_map_mul_addHaar_twistedCommutant_eq_inv_distribHaarChar_det_smul_of_normString_eq_toTensorGL_centralScalar_of_finrank_eq_two
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.preimage_mulLeft_smul
@@ -55,7 +58,7 @@ theorem map_add_sT (X Y : MA K L A) :
 theorem map_smul_sT (r : L ⊗[K] A) (X : MA K L A) :
     (r • X).map (sT K L A σ) = sT K L A σ r • X.map (sT K L A σ) := by
   ext i j
-  simp [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul]
+  simp [Matrix.map_apply, Matrix.smul_apply, map_mul]
 
 theorem map_one_sT : (1 : MA K L A).map (sT K L A σ) = 1 :=
   Matrix.map_one _ (map_zero _) (map_one _)
@@ -76,7 +79,7 @@ theorem theta_add (X Y : MA K L A) :
   simp only [theta, map_add_sT, mul_add, add_mul]
 
 theorem theta_zero : theta K L A σ δ 0 = 0 := by
-  simp [theta, Matrix.map_zero _ (map_zero _)]
+  simp [theta]
 
 theorem theta_neg (X : MA K L A) : theta K L A σ δ (-X) = -theta K L A σ δ X := by
   have h : theta K L A σ δ (-X) + theta K L A σ δ X = 0 := by
@@ -145,7 +148,7 @@ theorem theta_theta (hs2 : ∀ x : L ⊗[K] A, sT K L A σ (sT K L A σ x) = x)
     (X : MA K L A) : theta K L A σ δ (theta K L A σ δ X) = X := by
 
   have hmap2 : (X.map (sT K L A σ)).map (sT K L A σ) = X := by
-    ext i j; simp [Matrix.map_apply, hs2]
+    ext i j; simp [hs2]
   have hσδ : ((sigmaGL K L A σ δ : GL (Fin 2) (L ⊗[K] A)) : MA K L A) = (δ : MA K L A).map (sT K L A σ) :=
     coe_sigmaGL δ
   have hσδinv : ((sigmaGL K L A σ δ)⁻¹ : GL (Fin 2) (L ⊗[K] A)) =
@@ -493,7 +496,7 @@ theorem psi_rhoM (g : GL (Fin 2) (L ⊗[K] AK)) (X : MK K L) :
   show baseChangeEquiv K L ((X * (g : MK K L)) i j) =
     Matrix.vecMul (fun k => baseChangeEquiv K L (X i k))
       ((baseChangeGL K L g : GL (Fin 2) AL) : Matrix (Fin 2) (Fin 2) AL) j
-  simp only [Matrix.mul_apply, map_sum, map_mul, Matrix.vecMul, dotProduct]
+  simp only [Matrix.mul_apply, map_sum, map_mul, Matrix.vecMul]
   rfl
 
 theorem addEquivAddHaarChar_rhoM [MeasurableSpace (MK K L)] [BorelSpace (MK K L)]
@@ -604,14 +607,14 @@ theorem exists_sigma_ne (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L)
 
 omit [NumberField L] [FiniteDimensional K L] [IsGalois K L] in
 theorem sT_tmul (σ : L ≃ₐ[K] L) (l : L) (a : AK) : sT K L AK σ (l ⊗ₜ[K] a) = σ l ⊗ₜ[K] a := by
-  simp [sT, sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sT, sigmaTensor]
 
 omit [NumberField L] [FiniteDimensional K L] [IsGalois K L] in
 
 theorem normString_two (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] AK)) :
     normString K L AK σ δ = δ * sigmaGL K L AK σ δ := by
   rw [normString, h2]
-  simp [List.range_succ]
+  simp
 
 omit [NumberField L] [FiniteDimensional K L] [IsGalois K L] in
 theorem coe_toTensorGL_centralScalar (u : AKˣ) :
@@ -623,7 +626,7 @@ theorem coe_toTensorGL_centralScalar (u : AKˣ) :
   rw [Matrix.smul_apply, Matrix.one_apply]
   simp only [Matrix.GeneralLinearGroup.scalar, Units.coe_map, MonoidHom.coe_coe,
     RingHom.toMonoidHom_eq_coe, Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp [Algebra.TensorProduct.includeRight_apply]
+  split_ifs <;> simp
 
 variable (K L) in
 

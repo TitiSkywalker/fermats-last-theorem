@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_inv
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_sixteenth_sub
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import Theorems.Thm_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_inv
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_sixteenth_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_anharmonic_mulSemiringAction_lambdaFieldOver
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv
 attribute [-instance] WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -52,11 +55,11 @@ def jexpr (t : F) : F := (256 * t ^ 2 - 16 * t + 1) ^ 3 / (t ^ 2 * (16 * t - 1) 
 
 theorem map_anh {F' φ : Type*} [Field F'] [FunLike φ F F'] [RingHomClass φ F F']
     (f : φ) (i : Fin 6) (t : F) : f (anh i t) = anh i (f t) := by
-  fin_cases i <;> simp [anh, map_sub, map_inv₀, map_mul, map_ofNat, map_one]
+  fin_cases i <;> simp [anh, map_inv₀, map_mul, map_ofNat, map_one]
 
 theorem map_jexpr {F' φ : Type*} [Field F'] [FunLike φ F F'] [RingHomClass φ F F']
     (f : φ) (t : F) : f (jexpr t) = jexpr (f t) := by
-  simp [jexpr, map_sub, map_div₀, map_mul, map_ofNat, map_one, map_pow, map_add]
+  simp [jexpr, map_sub, map_div₀, map_ofNat, map_one, map_pow, map_add]
 
 variable [CharZero F] {t : F}
 

@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_basis_iSup_range_sub_one_eq_span_of_isOrdinaryAt_of_detIsCyclotomic
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem solution
   refine ⟨b, le_antisymm ?_ ?_, key⟩
   · refine iSup₂_le fun σ hσ => ?_
     rintro _ ⟨v, rfl⟩
-    simpa using hI σ hσ v
+    exact hI σ hσ v
   · have h2p : 2 < p := lt_of_le_of_ne hp.two_le (Ne.symm hp2)
     have hcop : Nat.Coprime 2 (p ^ 1) := by
       rw [pow_one]; exact (Nat.coprime_primes Nat.prime_two hp).mpr (ne_of_lt h2p)

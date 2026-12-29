@@ -1,11 +1,16 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import P2M.Util
+module
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RepTheory_IsometricRep_exists_finiteDimensional_inf_fixedVectors_of_isCompactOperator
 
 set_option autoImplicit false
@@ -410,5 +415,4 @@ theorem solution
     ∃ X : Submodule ℂ H, (∀ (g : G) (x : H), x ∈ X → ρ g x ∈ X) ∧
       (∀ K : Subgroup G, IsCompact (K : Set G) → IsOpen (K : Set G) →
         FiniteDimensional ℂ ↥(X ⊓ fixedVectors ρ K)) ∧
-      ∃ K₀ : Subgroup G, IsCompact (K₀ : Set G) ∧ IsOpen (K₀ : Set G) ∧ X ⊓ fixedVectors ρ K₀ ≠ ⊥ := by
-  exact AdmissibleGerm.exists_stable_finiteDimensional_of_isCompactOperator hρ T hT hTc hTx
+      ∃ K₀ : Subgroup G, IsCompact (K₀ : Set G) ∧ IsOpen (K₀ : Set G) ∧ X ⊓ fixedVectors ρ K₀ ≠ ⊥ := AdmissibleGerm.exists_stable_finiteDimensional_of_isCompactOperator hρ T hT hTc hTx

@@ -1,85 +1,89 @@
-import Mathlib.Algebra.Algebra.Equiv
-import Mathlib.Algebra.Algebra.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.Algebra.GroupWithZero.Action.Pi
-import Mathlib.Algebra.GroupWithZero.Idempotent
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Torsion.Pi
-import Mathlib.Algebra.Module.Torsion.Prod
-import Mathlib.Algebra.Polynomial.Module.AEval
-import Mathlib.Algebra.Ring.Aut
-import Mathlib.Algebra.Ring.Equiv
-import Mathlib.Algebra.Ring.Idempotent
-import Mathlib.Algebra.Ring.Pi
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.Logic.Function.Iterate
-import Mathlib.NumberTheory.Divisors
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Pi
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_monoidHom_units_classGroup_surjective_ker_eq
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
-import Theorems.Thm_M4aHerbrand_finSIdele_tateCard_eq_localDegreeProd
-import Theorems.Thm_M4aHerbrand_infiniteIdele_tateCard_eq_localDegreeProd
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib.Algebra.Algebra.Equiv
+public import Mathlib.Algebra.Algebra.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.GroupWithZero.Action.Pi
+public import Mathlib.Algebra.GroupWithZero.Idempotent
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.Module.Torsion.Pi
+public import Mathlib.Algebra.Module.Torsion.Prod
+public import Mathlib.Algebra.Polynomial.Module.AEval
+public import Mathlib.Algebra.Ring.Aut
+public import Mathlib.Algebra.Ring.Equiv
+public import Mathlib.Algebra.Ring.Idempotent
+public import Mathlib.Algebra.Ring.Pi
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.Dynamics.PeriodicPts.Defs
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Torsion
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Idempotents
+public import Mathlib.RingTheory.Norm.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Pi
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_M4aHerbrand_GenuineTensorEquiv
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_monoidHom_units_classGroup_surjective_ker_eq
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd
+public import Theorems.Thm_M4aHerbrand_finSIdele_tateCard_eq_localDegreeProd
+public import Theorems.Thm_M4aHerbrand_infiniteIdele_tateCard_eq_localDegreeProd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd
@@ -634,10 +638,10 @@ private theorem tate₁_mk_eq_mk {a a' : A} (ha : a ∈ T.P.norm.ker) (ha' : a' 
   constructor
   · intro h
     have := T.P.derive.range.neg_mem h
-    simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
+    simpa [sub_eq_add_neg, add_comm] using this
   · intro h
     have := T.P.derive.range.neg_mem h
-    simpa [neg_sub, sub_eq_neg_add] using this
+    simpa [sub_eq_neg_add] using this
 
 private noncomputable def connectingHom :
     (T.R.derive.ker : AddSubgroup C) →+
@@ -698,7 +702,7 @@ private theorem tateQuot_mk_eq_mk {α : Type*} [AddCommGroup α] {K S : AddSubgr
     simpa [neg_add_rev, sub_eq_add_neg, add_comm] using this
   · intro h
     have := S.neg_mem h
-    simpa [neg_sub, sub_eq_neg_add] using this
+    simpa [sub_eq_neg_add] using this
 
 private theorem tateQuot_mk_eq_zero {α : Type*} [AddCommGroup α] {K S : AddSubgroup α}
     (x : K) :
@@ -874,7 +878,7 @@ theorem intCyclicPair_norm_apply (n : ℕ) (a : ℤ) :
     (intCyclicPair n).norm a = (n : ℤ) * a := by
   show (HerbrandPair.ofAddAut (1 : AddAut ℤ) n (one_pow n)).norm a = (n : ℤ) * a
   rw [HerbrandPair.ofAddAut_norm_apply]
-  simp [Finset.sum_const, Finset.card_range]
+  simp [Finset.card_range]
 
 private noncomputable def reduceModN (n : ℕ) :
     (intCyclicPair n).derive.ker →+ ZMod n :=
@@ -893,7 +897,7 @@ private theorem reduceModN_ker (n : ℕ) (_hn : n ≠ 0) :
   ext ⟨x, hx⟩
   simp only [AddMonoidHom.mem_ker, reduceModN, AddMonoidHom.coe_comp,
     Function.comp_apply, AddSubgroup.coe_subtype, Int.coe_castAddHom,
-    AddSubgroup.mem_addSubgroupOf, AddMonoidHom.mem_range]
+    AddSubgroup.mem_addSubgroupOf]
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
   constructor
   · rintro ⟨a, ha⟩
@@ -1522,7 +1526,7 @@ theorem tateCard₁_congr (P : HerbrandPair A) (Q : HerbrandPair B) (Φ : A ≃+
     P.tateCard₁ = Q.tateCard₁ := by
 
   have := tateCard₀_congr P.swap Q.swap Φ hn hd
-  simp only [HerbrandPair.tateCard₀, HerbrandPair.tateCard₁, HerbrandPair.swap] at this ⊢
+  simp only [HerbrandPair.tateCard₁, HerbrandPair.swap] at this ⊢
   exact this
 
 theorem semiconj_pow (α : AddAut A) (β : AddAut B) (Φ : A ≃+ B) (h : ∀ a, Φ (α a) = β (Φ a)) (k : ℕ) (a : A) :
@@ -2305,7 +2309,7 @@ theorem nsmul_mem_range_derive_of_mem_ker_norm (a : A)
     n • a ∈ (HerbrandPair.ofAddAut σ n h).derive.range := by
   have hid : n • a = ∑ i ∈ range n, (a - (σ ^ i) a) + (HerbrandPair.ofAddAut σ n h).norm a := by
     rw [HerbrandPair.ofAddAut_norm_apply, ← Finset.sum_add_distrib]
-    simp [Finset.sum_const, card_range]
+    simp [Finset.sum_const]
   rw [hid, AddMonoidHom.mem_ker.mp ha, add_zero]
   refine sum_mem fun i _ => ?_
   rw [show a - (σ ^ i) a = -((σ ^ i) a - a) from (neg_sub _ _).symm]
@@ -2421,7 +2425,7 @@ theorem algebraMap_tensor_injective [FiniteDimensional K L] [Algebra.IsSeparable
   let r : A ⊗[K] L →ₗ[A] A := (TensorProduct.AlgebraTensorModule.rid K A A).toLinearMap ∘ₗ (ε.baseChange A)
   intro a b hab
   have h := congrArg r hab
-  simpa [r, Algebra.TensorProduct.algebraMap_apply, LinearMap.baseChange_tmul, hε] using h
+  simpa [r, Algebra.TensorProduct.algebraMap_apply, hε] using h
 
 section Transport
 
@@ -2448,7 +2452,7 @@ theorem forall_actT_eq_self_iff (x : A ⊗[K] L) :
 
     let P : L →ₗ[K] L := (Algebra.linearMap K L) ∘ₗ (Algebra.trace K L) ∘ₗ (LinearMap.mulLeft K d)
     have hP : ∀ l : L, P l = ∑ σ : L ≃ₐ[K] L, σ (d * l) := fun l => by
-      simp only [P, LinearMap.coe_comp, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
+      simp only [P, Function.comp_apply, LinearMap.mulLeft_apply, Algebra.linearMap_apply]
       exact trace_eq_sum_automorphisms (d * l)
     let Q : A ⊗[K] L →ₗ[A] A ⊗[K] L := P.baseChange A
 
@@ -3413,7 +3417,7 @@ theorem classPair_norm (D : IdeleGaloisDescent R E F) (σ : F ≃ₐ[E] F) (hσ 
   refine Finset.prod_bij (fun i _ => σ ^ i) (fun i _ => Finset.mem_univ _) ?_ ?_ (fun i _ => rfl)
   · intro i hi j hj hij
     exact pow_injOn_Iio_orderOf (by simpa using Finset.mem_range.mp hi)
-      (by simpa using Finset.mem_range.mp hj) hij
+      (Finset.mem_range.mp hj) hij
   · intro s _
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp
       ((mem_zpowers_iff_mem_range_orderOf (x := σ) (y := s)).mp (hσ s))
@@ -4216,7 +4220,7 @@ noncomputable def splitHom : L ⊗[K] L →ₐ[L] ((L ≃ₐ[K] L) → L) :=
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem splitHom_tmul (l m : L) : splitHom K L (l ⊗ₜ m) = fun σ : L ≃ₐ[K] L => l * σ m := by
   ext σ
-  simp [splitHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp [splitHom, Algebra.ofId_apply]
 
 omit [IsGalois K L] in
 set_option maxHeartbeats 4000000 in
@@ -4279,7 +4283,7 @@ theorem splitEquivOver_tmul (c : C) (m : L) :
   classical
   ext σ
   simp [splitEquivOver, Algebra.TensorProduct.cancelBaseChange_symm_tmul, splitEquiv_tmul,
-    Algebra.TensorProduct.piRight_tmul, Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_comm]
+    Algebra.TensorProduct.rid_tmul, Algebra.smul_def, mul_comm]
 
 end SplitOver
 p2m_reactivate "P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.AtomCycle P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_exists_adeleBaseChange_normCoset_index_ne_zero_and_finrank_dvd.M4aHerbrand.Fibre"

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_isRegularLocalRing_of_isLocalization_atPrime_chartAlgInf_of_algEquiv_apply_eq_xH_of_eq_two
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem transport {A B : Type} [CommRing A] [CommRing B] [Algebra A B] (e : B �
   have key := IsLocalization.isLocalization_of_base_ringEquiv P.primeCompl Bm (e.symm : B ≃ₐ[A] B).toRingEquiv
   have hmap : P.primeCompl.map (e.symm : B ≃ₐ[A] B).toRingEquiv = 𝔫.primeCompl := by
     ext b
-    simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff]
+    simp only [Ideal.mem_primeCompl_iff]
     constructor
     · rintro ⟨c, hc, rfl⟩
       intro hb

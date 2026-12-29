@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_norm_one_sub_inv_exp_and_sq_mul_log_eq_and_contDiff
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_norm_one_sub_inv_exp_and_sq_mul_log_eq_and_contDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

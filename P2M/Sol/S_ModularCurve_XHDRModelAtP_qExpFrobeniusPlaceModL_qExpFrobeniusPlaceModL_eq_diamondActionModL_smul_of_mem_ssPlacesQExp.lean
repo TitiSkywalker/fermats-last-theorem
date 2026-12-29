@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_qExpFrobeniusPlaceModL_qExpFrobeniusPlaceModL_eq_diamondActionModL_smul_of_mem_ssPlacesQExp
 
 set_option autoImplicit false
@@ -21,9 +26,9 @@ theorem fibreMap_comp_fibreMap {p : ℕ} {Γ : Subgroup SL(2, ℤ)}
       XHDRLevel.fibreMap (Γ := Γ) (Γ' := Γ) (hj := hj) ⟨φ.1 ≫ ψ.1, by rw [Category.assoc, ψ.2, φ.2]⟩ toκ := by
   apply pullback.hom_ext
   · simp only [XHDRLevel.fibreMap, pullback.map, Category.assoc, pullback.lift_fst,
-      pullback.lift_fst_assoc, Category.comp_id]
+      pullback.lift_fst_assoc]
   · simp only [XHDRLevel.fibreMap, pullback.map, Category.assoc, pullback.lift_snd,
-      pullback.lift_snd_assoc, Category.comp_id]
+      Category.comp_id]
 
 theorem fibreMap_congr {p : ℕ} {Γ Γ' : Subgroup SL(2, ℤ)}
     {hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ))}

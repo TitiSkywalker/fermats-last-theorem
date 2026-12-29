@@ -1,10 +1,12 @@
-import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.LinearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_trace_eq_of_sq_sub_smul_add_eq_zero_of_det_eq
 
 open Polynomial
@@ -21,7 +23,7 @@ theorem solution {R : Type*} {M : Type*} [CommRing R] [IsDomain R] [AddCommGroup
   have hCH : f * f - (LinearMap.trace R M f) • f + d • (1 : M →ₗ[R] M) = 0 := by
     have h1 := LinearMap.aeval_self_charpoly f
     rw [LinearMap.charpoly_of_finrank_eq_two h f, hdet] at h1
-    simpa [pow_two, map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C,
+    simpa [pow_two, map_add, map_mul, map_pow, aeval_X, aeval_C,
       Module.algebraMap_end_eq_smul_id, smul_mul_assoc, ← Module.End.one_eq_id] using h1
   have hf0 : f ≠ 0 := by
     intro hf'

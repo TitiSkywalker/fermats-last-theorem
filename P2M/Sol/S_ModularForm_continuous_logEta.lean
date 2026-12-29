@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_continuous_logEta
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ def logEta (z : ℂ) : ℂ := π * I * z / 12 + ∑' n : ℕ, log (1 - ModularFo
 lemma norm_eta_q (n : ℕ) (z : ℂ) : ‖ModularForm.eta_q n z‖ = Real.exp (-(2 * π * (n + 1) * z.im)) := by
   rw [ModularForm.eta_q_eq_cexp, norm_exp]
   congr 1
-  simp [mul_re, mul_im]
+  simp [mul_im]
 
 lemma norm_eta_q_lt_one (n : ℕ) {z : ℂ} (hz : 0 < z.im) : ‖ModularForm.eta_q n z‖ < 1 := by
   rw [norm_eta_q, Real.exp_lt_one_iff]
@@ -60,7 +66,7 @@ lemma continuousOn_logEta {δ : ℝ} (hδ : 0 < δ) : ContinuousOn logEta {z : �
       fun_prop
     exact h1.clog fun z hz => one_sub_eta_q_mem_slitPlane n (hδ.trans hz)
   · exact (summable_geometric_of_lt_one hr0.le hr1).mul_left C |>.comp_injective (add_left_injective 1)
-      |>.congr fun n => by simp [Function.comp, pow_succ]
+      |>.congr fun n => by simp [pow_succ]
   · intro n z hz
     have hx1 : ‖ModularForm.eta_q n z‖ < 1 := norm_eta_q_lt_one n (hδ.trans hz)
     have hxr : ‖ModularForm.eta_q n z‖ ≤ r := by

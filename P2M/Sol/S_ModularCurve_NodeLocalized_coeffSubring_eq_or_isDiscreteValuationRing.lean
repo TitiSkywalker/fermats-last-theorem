@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Theorems.Thm_ValuationSubring_exists_eq_valuationSubringAtPrime_of_forall_algebraMap_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
 
 set_option autoImplicit false

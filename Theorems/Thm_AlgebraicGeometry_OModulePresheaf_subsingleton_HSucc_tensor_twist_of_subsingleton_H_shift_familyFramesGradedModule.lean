@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafTensor
-import Definitions.Def_AlgebraicGeometry_OModulePresheafFamilyFramesGradedModule
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafTensor
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafFamilyFramesGradedModule
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_subsingleton_HSucc_tensor_twist_of_subsingleton_H_shift_familyFramesGradedModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_hasArchType0_archWeightCharFamily_two
 
 set_option autoImplicit false
@@ -88,13 +92,13 @@ theorem slash_mul_SO2_apply_I (f : UpperHalfPlane → ℂ) (A k : GL (Fin 2) ℝ
     intro h0
     have h1 := congrArg Complex.normSq h0
     rw [Complex.normSq_mk, map_zero] at h1
-    nlinarith
+    linarith
   have hden : UpperHalfPlane.denom k (UpperHalfPlane.I : ℂ) = ⟨a, -b⟩ := by
     rw [UpperHalfPlane.denom, hc, hd]
     apply Complex.ext <;> simp [UpperHalfPlane.I]
   have hnum : UpperHalfPlane.num k (UpperHalfPlane.I : ℂ) = ⟨b, a⟩ := by
     rw [UpperHalfPlane.num, ← ha_def, ← hb_def]
-    apply Complex.ext <;> simp [UpperHalfPlane.I]
+    apply Complex.ext <;> simp
   have hsmul : k • UpperHalfPlane.I = UpperHalfPlane.I := by
     apply UpperHalfPlane.ext
     rw [UpperHalfPlane.coe_smul, hσ, hnum, hden, UpperHalfPlane.coe_I]
@@ -106,20 +110,20 @@ theorem slash_mul_SO2_apply_I (f : UpperHalfPlane → ℂ) (A k : GL (Fin 2) ℝ
   have hinv : (⟨a, -b⟩ : ℂ)⁻¹ = ⟨a, b⟩ := by
     rw [Complex.inv_def, show (starRingEnd ℂ) ⟨a, -b⟩ = ⟨a, b⟩ from by apply Complex.ext <;> simp,
       Complex.normSq_mk]
-    have : a * a + -b * -b = 1 := by nlinarith
+    have : a * a + -b * -b = 1 := by linarith
     rw [this]; simp
   have h2 : (⟨a, -b⟩ : ℂ) ^ (-2 : ℤ) = (firstRowℂ k) ^ 2 := by
     rw [show (-2 : ℤ) = -(2 : ℕ) from rfl, zpow_neg, zpow_natCast, ← inv_pow, hinv]
     rfl
   rw [h2]
-  simp only [abs_one, Complex.ofReal_one, one_zpow, mul_one, one_mul]
+  simp only [abs_one, Complex.ofReal_one, one_zpow, mul_one]
   ring
 
 theorem archWeightCharFamily_two_apply {w : InfinitePlace ℚ} (hw : w.IsReal)
     (k : rowIsometrySubgroup₀ w.Completion) :
     ((archWeightCharFamily ℚ 2 w k : ℂˣ) : ℂ) = (firstRowℂ (kReal hw k)) ^ 2 := by
   rw [archWeightCharFamily_apply_of_isReal ℚ 2 hw]
-  simp only [archWeightCharAt, archWeightOneAt, MonoidHom.comp_apply, zpowGroupHom_apply]
+  simp only [archWeightCharAt, MonoidHom.comp_apply, zpowGroupHom_apply]
   rw [Units.val_zpow_eq_zpow_val]
   rw [show (2 : ℤ) = (2 : ℕ) from rfl, zpow_natCast, kReal_eq_glEquiv]
   rfl
@@ -192,5 +196,4 @@ open ArchWeightTwo in
 theorem solution
     {M : ℕ} [NeZero M] {h : CuspForm (CongruenceSubgroup.Gamma1 M) 2}
     (Φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (hΦ : CuspForm.IsAdelicLiftOfGamma1 h Φ) :
-    HasArchType₀ ℚ (archWeightCharFamily ℚ 2) Φ := by
-  exact hasArchType0_two_of_clauses M (NeZero.ne M) (⇑h) Φ hΦ.left_inv hΦ.level_inv (fun x hx hp => hΦ.apply_eq x hx hp)
+    HasArchType₀ ℚ (archWeightCharFamily ℚ 2) Φ := hasArchType0_two_of_clauses M (NeZero.ne M) (⇑h) Φ hΦ.left_inv hΦ.level_inv (fun x hx hp => hΦ.apply_eq x hx hp)

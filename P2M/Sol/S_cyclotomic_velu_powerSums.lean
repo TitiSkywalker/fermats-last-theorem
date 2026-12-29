@@ -1,10 +1,17 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_cyclotomic_velu_powerSums
 open WeierstrassCurve
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace PsumsCyc
 
@@ -129,8 +136,7 @@ private lemma prod_one_sub_pow (hu : IsPrimitiveRoot u n) (hn : 0 < n) :
     have h := geom_sum_mul (X : K[X]) n
     linear_combination h
   have hcancel : ∏ k ∈ Ico 1 n, (X - C (u ^ k)) = ∑ i ∈ range n, X ^ i := by
-    have hX1 : (X - 1 : K[X]) ≠ 0 := by
-      simpa using X_sub_C_ne_zero (1 : K)
+    have hX1 : (X - 1 : K[X]) ≠ 0 := X_sub_C_ne_zero (1 : K)
     apply mul_left_cancel₀ hX1
     rw [hsplit, hstep1, hgeom]
 
@@ -299,7 +305,7 @@ private lemma star (hu : IsPrimitiveRoot u n) (hn : Odd n) :
         (C (tau u n l) * X ^ 2 + C (-(tau u n l)) * X + C 1 : K[X]).natDegree = 2 :=
       fun l hl => natDegree_quadratic (hfac_ne l hl)
     rw [Finset.sum_congr rfl h8, Finset.sum_const, Nat.card_Icc]
-    simpa using hm2
+    exact hm2
   have hPcoeff :
       (∏ l ∈ Icc 1 (n / 2), (1 + C (tau u n l) * (X ^ 2 - X)) : K[X]).coeff (n - 1)
         = (n : K) := by
@@ -403,7 +409,7 @@ private lemma sub_one_pow_coeff (j i : ℕ) :
       ring
     rw [h1, add_pow]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [map_mul, map_pow, map_neg, map_one, map_natCast]
+    simp only [map_mul, map_pow, map_one, map_natCast]
     ring
   rw [hexp, finsetSum_coeff]
   have h4 : ∀ k ∈ range (j + 1),

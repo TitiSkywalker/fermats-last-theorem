@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_NumberField_Idele_integrable_and_contDiff_integral_mul_comp_ringEquiv_mixedSpace_mul_prod_map_partAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Theorems.Thm_NumberField_Idele_integrable_and_contDiff_integral_mul_comp_ringEquiv_mixedSpace_mul_prod_map_partAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_integral_mul_kinkWindow_prod_map_partAt_eq_add_sum_real_add_sum_complex_of_isCompact
 
 namespace NumberField
@@ -58,8 +62,8 @@ theorem contDiff_vecCons_two {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   refine hB.comp ?_
   refine contDiff_pi.2 fun i => ?_
   fin_cases i
-  · simpa using contDiff_fst
-  · simpa using contDiff_snd
+  · exact contDiff_fst
+  · exact contDiff_snd
 
 theorem hasCompactSupport_vecCons_two {E : Type*} [TopologicalSpace E]
     {B : (Fin 2 → E) → ℂ} (hB : HasCompactSupport B) :
@@ -132,7 +136,7 @@ theorem solution
     (fun q : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K => B ![q.1, q.2])
     (NumberField.Idele.KinkFoldAux.contDiff_vecCons_two hB.1) (NumberField.Idele.KinkFoldAux.hasCompactSupport_vecCons_two hB.2)
     Ca hCa (fun x y h => by
-      simpa only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_fin_one, RingEquiv.symm_apply_apply] using
+      simpa only [Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_fin_one, RingEquiv.symm_apply_apply] using
         h0 ![x, InfiniteAdeleRing.ringEquiv_mixedSpace K y] (Or.inl h)) Φf hΦf b).1 x
   have hIC : ∀ w : NumberField.InfinitePlace K, Integrable (fun zS : (AdeleRing (𝓞 K) K)ˣ =>
       ((ξ ⟨zS, Subgroup.mem_top zS⟩ : ℂˣ) : ℂ) * (C w ![x, InfiniteAdeleRing.ringEquiv_mixedSpace K ((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1] * ∏ v ∈ S, Φf v (b v, (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v))) (Measure.map (NumberField.Idele.partAt K S)
@@ -141,7 +145,7 @@ theorem solution
       (fun q : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K => C w ![q.1, q.2])
       (NumberField.Idele.KinkFoldAux.contDiff_vecCons_two (hC w).1) (NumberField.Idele.KinkFoldAux.hasCompactSupport_vecCons_two (hC w).2)
       Ca hCa (fun x y h => by
-      simpa only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_fin_one, RingEquiv.symm_apply_apply] using
+      simpa only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, RingEquiv.symm_apply_apply] using
         h0 ![x, InfiniteAdeleRing.ringEquiv_mixedSpace K y] (Or.inr ⟨w, Or.inl h⟩)) Φf hΦf b).1 x
   have hIE : ∀ w : NumberField.InfinitePlace K, Integrable (fun zS : (AdeleRing (𝓞 K) K)ˣ =>
       ((ξ ⟨zS, Subgroup.mem_top zS⟩ : ℂˣ) : ℂ) * (E w ![x, InfiniteAdeleRing.ringEquiv_mixedSpace K ((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1] * ∏ v ∈ S, Φf v (b v, (((zS : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v))) (Measure.map (NumberField.Idele.partAt K S)
@@ -150,7 +154,7 @@ theorem solution
       (fun q : mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K => E w ![q.1, q.2])
       (NumberField.Idele.KinkFoldAux.contDiff_vecCons_two (hE w).1) (NumberField.Idele.KinkFoldAux.hasCompactSupport_vecCons_two (hE w).2)
       Ca hCa (fun x y h => by
-      simpa only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, Matrix.cons_val_fin_one, RingEquiv.symm_apply_apply] using
+      simpa only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, RingEquiv.symm_apply_apply] using
         h0 ![x, InfiniteAdeleRing.ringEquiv_mixedSpace K y] (Or.inr ⟨w, Or.inr h⟩)) Φf hΦf b).1 x
   simp only [Matrix.cons_val_zero]
   exact NumberField.Idele.KinkFoldAux.integral_mul_add_sum_add_sum_mul (Measure.map (NumberField.Idele.partAt K S)

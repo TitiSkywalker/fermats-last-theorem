@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.RingTheory.Complex
-import P2M.Util
-import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedSpace_apply
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.RingTheory.Complex
+public import P2M.Util
+public import P2M.Sol.S_NumberField_mixedEmbedding_trace_mixedSpace_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

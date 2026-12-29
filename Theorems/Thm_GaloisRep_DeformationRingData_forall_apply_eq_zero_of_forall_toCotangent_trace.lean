@@ -1,9 +1,14 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.Ideal.Cotangent
-import P2M.Util
-import P2M.Sol.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Pointwise
 

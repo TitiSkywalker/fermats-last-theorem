@@ -1,9 +1,15 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
 
 set_option autoImplicit false
@@ -58,11 +64,11 @@ private theorem exists_eq_prod_of_forall_map_add_left [T2Space G] (μ : Measure 
   let σ : Measure Y := (μ K₀)⁻¹ • (ρ.restrict (K₀ ×ˢ Set.univ)).map Prod.snd
   have hσ : ∀ B : Set Y, MeasurableSet B → σ B = (μ K₀)⁻¹ * ρ (K₀ ×ˢ B) := by
     intro B hB
-    simp only [σ, Measure.smul_apply, smul_eq_mul]
+    simp only [σ, Measure.smul_apply]
     rw [Measure.map_apply measurable_snd hB, Measure.restrict_apply (measurable_snd hB)]
     congr 2
     ext ⟨g, y⟩
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true]
+    simp only [Set.mem_inter_iff, Set.mem_prod, Set.mem_univ, and_true]
     exact and_comm
   have hσfin : IsFiniteMeasure σ := by
     refine ⟨?_⟩
@@ -266,7 +272,7 @@ private theorem incl_sub (T : Finset (HeightOneSpectrum (𝓞 F))) (x y : Stratu
 
 private theorem split_add_symm (T : Finset (HeightOneSpectrum (𝓞 F))) (a : GT F T) (p : GT F T × YT F T) :
     split F T ((split F T).symm (a, 0) + (split F T).symm p) = (a + p.1, p.2) := by
-  simp only [split_apply, split_symm_apply]
+  simp only [split_symm_apply]
   refine Prod.ext (funext fun i => ?_) (funext fun i => Subtype.ext ?_)
   · show (splitInv F T (a, 0) + splitInv F T p) i.1 = a i + p.1 i
     rw [RestrictedProduct.add_apply, splitInv_apply, splitInv_apply, glue_of_mem T _ i.2, glue_of_mem T _ i.2]
@@ -354,7 +360,7 @@ private theorem rhoT_map_add_left (T : Finset (HeightOneSpectrum (𝓞 F))) (a :
   have hconj : (fun p : GT F T × YT F T => (a + p.1, p.2)) ∘ (split F T).toMeasurableEquiv
       = (split F T).toMeasurableEquiv ∘ fun x => (split F T).symm (a, 0) + x := by
     funext x
-    simp only [Function.comp_apply, Homeomorph.toMeasurableEquiv_coe]
+    simp only [Homeomorph.toMeasurableEquiv_coe]
     have h := split_add_symm F T a (split F T x)
     rw [Homeomorph.symm_apply_apply] at h
     exact h.symm
@@ -392,12 +398,10 @@ private theorem exists_rhoT_eq_prod (T : Finset (HeightOneSpectrum (𝓞 F)))
         exact fun v _ => hy v
       obtain ⟨x, rfl⟩ := hy'
       refine ⟨x, ?_, rfl⟩
-      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, split_apply,
-        splitFun_fst]
+      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, split_apply]
       exact fun i => hy i.1
     · rintro ⟨x, hx, rfl⟩ v
-      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, split_apply,
-        splitFun_fst] at hx
+      simp only [Set.mem_preimage, Set.mem_prod, Set.mem_univ, and_true, Set.mem_univ_pi, splitFun_fst] at hx
       by_cases hv : v ∈ T
       · exact hx ⟨v, hv⟩
       · exact mem_of_not_mem x hv
@@ -858,6 +862,5 @@ theorem solution
           * ∫ x, ∏ᶠ v : HeightOneSpectrum (𝓞 F), h v (x v) ∂ν
         = ∏' v : HeightOneSpectrum (𝓞 F),
             (((μ v).real (v.adicCompletionIntegers F : Set (v.adicCompletion F)) : ℂ)⁻¹
-              * ∫ y, h v y ∂(μ v)) := by
-  exact FiniteAdelicFactorization.integrable_finprod_and_inv_measure_mul_integral_eq_tprod F ν S μ h h₁ hint hsum
+              * ∫ y, h v y ∂(μ v)) := FiniteAdelicFactorization.integrable_finprod_and_inv_measure_mul_integral_eq_tprod F ν S μ h h₁ hint hsum
 

@@ -1,9 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

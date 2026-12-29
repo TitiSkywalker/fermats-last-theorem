@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
-import P2M.Sol.S_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+public import P2M.Sol.S_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
 

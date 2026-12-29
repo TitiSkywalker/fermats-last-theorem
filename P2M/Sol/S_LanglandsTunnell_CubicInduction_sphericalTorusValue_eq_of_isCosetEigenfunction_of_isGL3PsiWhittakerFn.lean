@@ -1,9 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_SphericalValues
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isHeckeCosetSystem_heckeGen1_cosetSum_twoRowPointLocal
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isHeckeCosetSystem_heckeGen2_cosetSum_twoRowPointLocal
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SphericalValues
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isHeckeCosetSystem_heckeGen1_cosetSum_twoRowPointLocal
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isHeckeCosetSystem_heckeGen2_cosetSum_twoRowPointLocal
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ private theorem absNorm_span_natCast_ratIntegers (n : ℕ) : Ideal.absNorm (Idea
   have h : Ideal.absNorm (Ideal.span {((n : ℤ) : 𝓞 ℚ)}) = (n : ℤ).natAbs := by
     rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) (n : ℤ), Algebra.norm_algebraMap,
       RingOfIntegers.rank, Module.finrank_self, pow_one]
-  simpa using h
+  exact h
 
 private theorem intValuation_absNorm_eq :
     v.intValuation ((Ideal.absNorm v.asIdeal : ℕ) : 𝓞 ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -227,7 +232,7 @@ private theorem point_eq_zero_of_lt (hinv : IsRightInvariant (localMaximalCompac
     (hψ : IsGL3PsiWhittakerFn ψv W) (hψ1 : ∃ x : v.adicCompletion ℚ, Valued.v x ≤ 1 ∧ ψv ((varpi v)⁻¹ * x) ≠ 1)
     {k₁ k₂ : ℕ} (h : k₁ < k₂) : W (twoRowPointLocal v k₁ k₂) = 0 :=
   eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn v ψv W hinv hψ hψ1 _ _ (coe_twoRowPoint v k₁ k₂)
-    (Or.inl (by simpa using valued_ratPrime_pow_lt v h))
+    (Or.inl (valued_ratPrime_pow_lt v h))
 
 private theorem corner_eq_zero_right (hinv : IsRightInvariant (localMaximalCompact3 (𝓞 ℚ) ℚ v) W)
     (hψ : IsGL3PsiWhittakerFn ψv W) (hψ1 : ∃ x : v.adicCompletion ℚ, Valued.v x ≤ 1 ∧ ψv ((varpi v)⁻¹ * x) ≠ 1)
@@ -240,7 +245,7 @@ private theorem corner_eq_zero_left (hinv : IsRightInvariant (localMaximalCompac
     (j : ℕ) : W (twoRowPointLocal v 0 (j + 1) * (centralGen v * (heckeGen2 v)⁻¹)) = 0 :=
   eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn v ψv W hinv hψ hψ1 _ _
     (coe_point_mul_corner v 0 (j + 1))
-    (Or.inl (by simpa using valued_ratPrime_pow_lt v (show 0 < j + 1 by omega)))
+    (Or.inl (valued_ratPrime_pow_lt v (show 0 < j + 1 by omega)))
 
 private theorem corner_value (hinv : IsRightInvariant (localMaximalCompact3 (𝓞 ℚ) ℚ v) W)
     (hcen : ∀ g : LocalGL3 v, W (centralGen v * g) = e₃ * W g) (hψ : IsGL3PsiWhittakerFn ψv W)

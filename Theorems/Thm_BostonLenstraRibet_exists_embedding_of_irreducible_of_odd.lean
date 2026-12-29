@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_BostonLenstraRibet_exists_embedding_of_irreducible_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem BostonLenstraRibet.exists_embedding_of_irreducible_of_odd {k : Type*} [Field k] {G : Type*} [Group G]
     {V : Type*} [AddCommGroup V] [Module k V]

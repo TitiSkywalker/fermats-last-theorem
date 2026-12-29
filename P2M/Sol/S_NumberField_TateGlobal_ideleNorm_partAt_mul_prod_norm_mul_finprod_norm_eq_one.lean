@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_ideleNorm_partAt_mul_prod_norm_mul_finprod_norm_eq_one
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -72,14 +77,14 @@ theorem solution
   set s : Finset (HeightOneSpectrum (𝓞 K)) := hfin.toFinset ∪ (S ∪ T) with hs
   have hfs : Function.mulSupport f ⊆ ↑s := by
     intro v hv
-    simp only [hs, Finset.coe_union, Set.Finite.coe_toFinset, Set.mem_union]
+    simp only [hs, Finset.coe_union, Set.Finite.coe_toFinset]
     exact Or.inl hv
   set g₁ : HeightOneSpectrum (𝓞 K) → ℝ := fun v => if v ∈ S then f v else 1 with hg₁
   set g₂ : HeightOneSpectrum (𝓞 K) → ℝ := fun v => if v ∈ S ∪ T then 1 else f v with hg₂
   have hg₁s : Function.mulSupport g₁ ⊆ ↑s := by
     intro v hv
-    simp only [Function.mem_mulSupport, hg₁] at hv
-    simp only [hs, Finset.coe_union, Set.mem_union, Finset.mem_coe]
+    simp only [hg₁] at hv
+    simp only [hs, Finset.coe_union, Set.mem_union]
     by_cases h : v ∈ S
     · exact Or.inr (Or.inl h)
     · exact absurd (if_neg h) hv
@@ -119,7 +124,7 @@ theorem solution
   have hsplit : ∏ v ∈ s, f v = (∏ v ∈ s, g₁ v) * (∏ v ∈ T, f v) * ∏ v ∈ s, g₂ v := by
     rw [hT, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun v _ => ?_
-    simp only [hg₁, hg₂, Finset.mem_union]
+    simp only [hg₁, hg₂]
     by_cases h1 : v ∈ S
     · have h2 : v ∉ T := fun h => Finset.disjoint_left.mp hTS h h1
       simp [h1, h2]

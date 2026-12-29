@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem solution
           (((Scheme.stalkClosedPointTo l).hom s : V) : X.functionField) := by
       intro s
       have happ := congrArg (fun g => (CommRingCat.Hom.hom g) s) hfac
-      simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
+      simp only [CommRingCat.hom_ofHom, RingHom.coe_comp,
         Function.comp_apply] at happ
       rw [RingHom.algebraMap_toAlgebra]
       change (X.presheaf.stalkSpecializes _).hom s = _

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem solution
     show (i.app U).hom ((f.app ⊤ ≫ X.presheaf.map (homOfLE le_top).op).hom ((Scheme.ΓSpecIso (CommRingCat.of B₁)).inv.hom b)) =
       (fk.app ⊤ ≫ Xk.presheaf.map (homOfLE le_top).op).hom
         ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField B₁))).inv.hom (residue B₁ b))
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+    simp only [CommRingCat.hom_comp]
     refine (app_res_top i U _).trans ?_
     have h2 : (i.appTop).hom ((f.app ⊤).hom ((Scheme.ΓSpecIso (CommRingCat.of B₁)).inv.hom b)) =
         (fk.app ⊤).hom ((Scheme.ΓSpecIso (CommRingCat.of (ResidueField B₁))).inv.hom (residue B₁ b)) := by

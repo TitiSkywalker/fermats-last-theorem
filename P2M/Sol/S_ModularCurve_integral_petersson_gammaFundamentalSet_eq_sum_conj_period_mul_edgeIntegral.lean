@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_AutomorphicForm_Gamma0ExactVolume
-import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
-import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
-import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_AutomorphicForm_Gamma0ExactVolume
+public import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+public import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
+public import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
+public import Theorems.Thm_ModularCurve_period_apply_eq_sub_of_hasEquivariantPrimitive
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_integral_petersson_gammaFundamentalSet_eq_sum_conj_period_mul_edgeIntegral
 
 noncomputable section
@@ -167,7 +172,7 @@ theorem decay_weaken {φ : ℂ → ℂ} {a c δ C : ℝ} (hC : 0 ≤ C) (hδ : �
   intro z hz
   refine (h z hz).trans ?_
   gcongr
-  nlinarith [ha.trans hz]
+  linarith [ha.trans hz]
 
 theorem deriv_slashC_decay {a : ℝ} (ha : 0 < a) :
     ∃ c > 0, ∃ C, 0 ≤ C ∧ ∀ z : ℂ, a ≤ z.im →
@@ -273,7 +278,7 @@ theorem continuous_D : Continuous fun p : ℂ × ℂ => D p.1 p.2 :=
   (continuous_fst.smul continuous_const).add (continuous_snd.smul continuous_const)
 
 theorem I_smul_D_sub (a b : ℂ) : Complex.I • D a b 1 - D a b Complex.I = 2 * Complex.I * b := by
-  simp only [D_apply, smul_eq_mul, map_one, Complex.conj_I]
+  simp only [D_apply, map_one, Complex.conj_I]
   ring
 
 theorem hasFDerivAt_conj_mul {V₀ G : ℂ → ℂ} {z K G' : ℂ} (hV : HasDerivAt V₀ K z)
@@ -286,7 +291,7 @@ theorem hasFDerivAt_conj_mul {V₀ G : ℂ → ℂ} {z K G' : ℂ} (hV : HasDeri
   have h2 : HasFDerivAt G ((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) G').restrictScalars ℝ)
       z := hG.hasFDerivAt.restrictScalars ℝ
   refine (h1.mul h2).congr_fderiv (ContinuousLinearMap.ext fun v => ?_)
-  simp [D, mul_comm, mul_left_comm, mul_assoc]
+  simp [mul_comm, mul_left_comm, mul_assoc]
 
 end Primitive
 
@@ -470,12 +475,12 @@ def cχ (N : ℕ) [NeZero N] (k : CuspForm (CongruenceSubgroup.Gamma0 N) 2) (γ 
   if h : γ ∈ CongruenceSubgroup.Gamma0 N then conj (ModularCurve.period N ⟨γ, h⟩ k) else 0
 
 theorem cχ_coe (γ : CongruenceSubgroup.Gamma0 N) : cχ N k γ = conj (ModularCurve.period N γ k) := by
-  simp [cχ, γ.2]
+  simp [cχ]
 
 theorem g_smul {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) (τ : ℍ) :
     g (γ • τ) = denom (γ : GL (Fin 2) ℝ) τ ^ 2 * g τ := by
   have := SlashInvariantForm.slash_action_eqn_SL'' g hγ τ
-  simpa using this
+  exact this
 
 variable (hU : ModularCurve.HasEquivariantPrimitive N k U)
 include hU
@@ -549,8 +554,7 @@ theorem measurableSet_fd : MeasurableSet ModularGroup.fd :=
 
 theorem preimage_fdC : UpperHalfPlane.coe ⁻¹' fdC = ModularGroup.fd := by
   ext τ
-  simp only [fdC, Set.mem_preimage, Set.mem_setOf_eq, ModularGroup.fd, UpperHalfPlane.coe_im,
-    UpperHalfPlane.coe_re]
+  simp only [fdC, Set.mem_preimage, Set.mem_setOf_eq, ModularGroup.fd, UpperHalfPlane.coe_re]
   rw [Complex.normSq_eq_norm_sq, one_le_sq_iff₀ (norm_nonneg _)]
   exact ⟨fun h => ⟨h.2.1, h.1⟩, fun h => ⟨h.2, h.1, τ.im_pos⟩⟩
 

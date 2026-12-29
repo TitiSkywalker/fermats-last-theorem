@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_ringHom_comp_algebraMap_eq_of_forall_exists_pow_le_comap
 
 set_option autoImplicit false
@@ -41,13 +47,13 @@ theorem solution
     induction x using AdicCompletion.induction_on with
     | _ a =>
       simp only [f, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, evalₐ_mk,
-        Ideal.quotientMap_mk, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+        Ideal.quotientMap_mk, Ideal.Quotient.factor_mk]
 
       rw [Ideal.Quotient.eq, ← map_sub]
       apply hN m
       have h := AdicCauchySequence.mk_eq_mk (hNmono hle) a
       rw [Submodule.Quotient.eq] at h
-      simpa [smul_eq_mul, Ideal.mul_top] using h
+      simpa [smul_eq_mul] using h
   refine ⟨IsAdicComplete.liftRingHom J f hf, ?_⟩
   apply RingHom.ext
   intro b

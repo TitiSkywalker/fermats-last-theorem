@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_mem_awayUnits_mul_ne_mul_of_isDefiniteRamifiedExactlyAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_mem_awayUnits_mul_ne_mul_of_isDefiniteRamifiedExactlyAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_span_val_image_awayUnits_eq_top_of_isDefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -27,7 +32,7 @@ open QuaternionAlgebra
 theorem sq_eq_trd_smul_sub (x : ℍ[ℚ, a, b]) :
     x * x = (trd x) • x - (nrd x) • (1 : ℍ[ℚ, a, b]) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [QuaternionAlgebra.trd, QuaternionAlgebra.nrd] <;> ring
+  ext <;> simp [QuaternionAlgebra.trd] <;> ring
 
 theorem nrd_mul' (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x

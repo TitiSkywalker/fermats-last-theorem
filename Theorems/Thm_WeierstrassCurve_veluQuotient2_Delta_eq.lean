@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_veluQuotient2_Delta_eq
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_veluQuotient2_Delta_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace WeierstrassCurve
 variable {R : Type*} [CommRing R] {W : WeierstrassCurve R}

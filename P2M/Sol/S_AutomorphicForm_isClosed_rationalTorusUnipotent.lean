@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isClosed_rationalTorusUnipotent
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ def torusUnipotentSet : Set (AdelicGL2 (𝓞 K) K) :=
 theorem isClosed_torusUnipotentSet : IsClosed (torusUnipotentSet K) := by
   have hent : ∀ i j : Fin 2, Continuous fun g : AdelicGL2 (𝓞 K) K => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j :=
     fun i j => (Units.continuous_val (M := Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))).matrix_elem i j
-  simp only [torusUnipotentSet, Set.setOf_and]
+  simp only [torusUnipotentSet]
   refine (isClosed_eq (hent 1 0) continuous_const).inter (IsClosed.inter ?_ ?_)
   · exact (isClosed_range_algebraMap_adeleRing K).preimage (hent 0 0)
   · exact (isClosed_range_algebraMap_adeleRing K).preimage (hent 1 1)
@@ -71,13 +76,13 @@ theorem globalPoints_scalar_mem (a : Kˣ) :
       torusUnipotentSet K := by
   refine ⟨?_, ⟨(a : K), ?_⟩, ⟨(a : K), ?_⟩⟩ <;>
     change _ = _ <;>
-    simp [globalPoints, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.scalar_apply]
+    simp [globalPoints, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.scalar_apply]
 
 theorem globalPoints_diagOne_mem (a : Kˣ) :
     globalPoints (𝓞 K) K (diagOne a) ∈ torusUnipotentSet K := by
   refine ⟨?_, ⟨(a : K), ?_⟩, ⟨1, ?_⟩⟩ <;>
     change _ = _ <;>
-    simp [globalPoints, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, diagOne_coe_apply]
+    simp [globalPoints, RingHom.mapMatrix_apply, Matrix.map_apply, diagOne_coe_apply]
 
 theorem unipotentGL2_mem (x : AdeleRing (𝓞 K) K) :
     (unipotentGL2 x : AdelicGL2 (𝓞 K) K) ∈ torusUnipotentSet K := by

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_algEquiv_apply_X_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_span_singleton_isPrime_of_sub_linear_mem_sq
 
 set_option autoImplicit false
@@ -164,7 +169,7 @@ theorem coeff_eq_zero_of_mem_sq (p : MvPowerSeries (Fin 2) κ)
     have : Ideal.span {(X 0 : MvPowerSeries (Fin 2) κ), X 1} ≤ RingHom.ker constantCoeff := by
       rw [Ideal.span_le]
       rintro x hx
-      rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, constantCoeff_X]
+      rcases hx with rfl | rfl <;> simp [constantCoeff_X]
     exact this hr
   rw [pow_two] at hp
   revert d hd
@@ -217,11 +222,11 @@ theorem solution
     have h0 := coeff_eq_zero_of_mem_sq h' hh'
     refine ⟨?_, ?_, ?_⟩
     · rw [← coeff_zero_eq_constantCoeff_apply, map_add, h0 0 (by simp)]
-      simp [coeff_C_mul, coeff_zero_X]
+      simp [coeff_C_mul]
     · rw [map_add, h0 _ (by simp)]
-      simp [coeff_C_mul, coeff_index_single_X]
+      simp [coeff_index_single_X]
     · rw [map_add, h0 _ (by simp)]
-      simp [coeff_C_mul, coeff_index_single_X]
+      simp [coeff_index_single_X]
   have hℓeq : ℓ = C a * X 0 + C b * X 1 + (ℓ - (C a * X 0 + C b * X 1)) := by ring
   obtain ⟨hℓ0, hℓa, hℓb⟩ : constantCoeff ℓ = 0 ∧ coeff (Finsupp.single 0 1) ℓ = a ∧
       coeff (Finsupp.single 1 1) ℓ = b := by
@@ -232,16 +237,16 @@ theorem solution
     by_cases hb : b = 0
     · have ha : a ≠ 0 := hab.resolve_right (not_not.mpr hb)
       obtain ⟨e, he⟩ := MvPowerSeries.exists_algEquiv_apply_X_eq ![X 1, ℓ]
-        (by intro i; fin_cases i <;> simp [constantCoeff_X, hℓ0])
+        (by intro i; fin_cases i <;> simp [hℓ0])
         (by
           rw [Matrix.det_fin_two]
-          simp [Matrix.of_apply, coeff_index_single_X, hℓa, hℓb, ha])
+          simp [coeff_index_single_X, hℓa, hℓb, ha])
       exact ⟨e, he 1⟩
     · obtain ⟨e, he⟩ := MvPowerSeries.exists_algEquiv_apply_X_eq ![X 0, ℓ]
-        (by intro i; fin_cases i <;> simp [constantCoeff_X, hℓ0])
+        (by intro i; fin_cases i <;> simp [hℓ0])
         (by
           rw [Matrix.det_fin_two]
-          simp [Matrix.of_apply, coeff_index_single_X, hℓa, hℓb, hb])
+          simp [coeff_index_single_X, hℓa, hℓb, hb])
       exact ⟨e, he 1⟩
   have hmap : Ideal.map e (Ideal.span {(X 1 : MvPowerSeries (Fin 2) κ)}) = Ideal.span {ℓ} := by
     rw [Ideal.map_span, Set.image_singleton, he1]

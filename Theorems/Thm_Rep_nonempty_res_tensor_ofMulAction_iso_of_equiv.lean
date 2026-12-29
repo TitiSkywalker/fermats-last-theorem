@@ -1,7 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Rep_nonempty_res_tensor_ofMulAction_iso_of_equiv
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Rep_nonempty_res_tensor_ofMulAction_iso_of_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

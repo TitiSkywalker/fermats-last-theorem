@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_eq_qExpArithFrobC_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_eq_qExpArithFrobC_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_sp_smul_eq_of_mem_inertiaSubgroupIn_and_sp_smul_eq_qExpFrobeniusPlaceModL_of_isFrobeniusAt
 attribute [-simp] ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut
 
@@ -191,7 +196,7 @@ theorem solution
     have hd1 : ∀ x : ResidueField ↥A, d • x = RingHom.id (ResidueField ↥A) x := by
       intro x
       have h := RingEquiv.congr_fun (MonoidHom.mem_ker.mp hdI) x
-      simpa using h
+      exact h
     have key := main d (RingHom.id _) hd1 1 (fun y => by rw [one_smul, coeffMap_id]) w
     rw [one_smul] at key
     exact key

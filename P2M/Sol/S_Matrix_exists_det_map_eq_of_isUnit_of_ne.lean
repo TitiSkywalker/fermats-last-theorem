@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_det_map_eq_of_isUnit_of_ne
 
 set_option autoImplicit false
@@ -29,5 +35,5 @@ theorem solution
       simp [Matrix.det_fin_two]
     rw [hdet, ZMod.isUnit_iff_coprime]
     exact Nat.Coprime.mul_right hcoq hcoℓ
-  · simp [Matrix.det_fin_two, hdℓ']
-  · simp [Matrix.det_fin_two, hdq']
+  · simp [hdℓ']
+  · simp [hdq']

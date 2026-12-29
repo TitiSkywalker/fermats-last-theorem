@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isNormOf_scalar_tensorPlace_of_normString_eq_toTensorGL_centralScalar
 
 set_option autoImplicit false
@@ -47,10 +51,9 @@ theorem solution
     ext i j
     by_cases hij : i = j
     · subst hij
-      simp [AdelicLevel.finComponent, AdelicLevel.glFin, AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar,
-        AdelicLevel.finAdeleEval, AdelicLevel.adeleFin]
+      simp [AdelicLevel.finComponent, AdelicLevel.glFin, AutomorphicForm.centralScalar, AdelicLevel.finAdeleEval, AdelicLevel.adeleFin]
     · simp [AdelicLevel.finComponent, AdelicLevel.glFin, AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar,
-        AdelicLevel.finAdeleEval, AdelicLevel.adeleFin, hij]
+        AdelicLevel.adeleFin, hij]
       rfl
   rw [hns, hN, AutomorphicForm.tensorPlace_toTensorGL, hsc]
 

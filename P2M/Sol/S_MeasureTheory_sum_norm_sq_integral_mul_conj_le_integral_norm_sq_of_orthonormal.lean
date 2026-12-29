@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_sum_norm_sq_integral_mul_conj_le_integral_norm_sq_of_orthonormal
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem solution
   have hI2 : ∀ j, Integrable (fun x => conj (a j) * (w x * conj (e j x))) μ := fun j => (hwe j).const_mul _
   have hIc : ∀ j, Integrable (fun x => conj (w x * conj (e j x))) μ := fun j => by
     have := Complex.conjCLE.toContinuousLinearMap.integrable_comp (hwe j)
-    simpa using this
+    exact this
   have hI3 : ∀ j, Integrable (fun x => a j * conj (w x * conj (e j x))) μ := fun j => (hIc j).const_mul _
   have hI4 : ∀ i j, Integrable (fun x => a i * conj (a j) * (e i x * conj (e j x))) μ :=
     fun i j => (hint i j).const_mul _
@@ -100,4 +106,4 @@ theorem solution
     push_cast at this
     exact_mod_cast this
   have : ∑ j, ‖a j‖ ^ 2 ≤ ∫ x, ‖w x‖ ^ 2 ∂μ := by linarith
-  simpa only [ha] using this
+  simpa only using this

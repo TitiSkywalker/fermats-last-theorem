@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_comul_antipode
 
 set_option autoImplicit false
@@ -24,8 +30,7 @@ theorem toConv_includeLeft_comp_antipode_mul_toConv_includeLeft :
         * toConv (Algebra.TensorProduct.includeLeft : A →ₐ[R] A ⊗[R] A).toLinearMap
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeLeft_apply,
@@ -38,8 +43,7 @@ theorem toConv_includeRight_comp_antipode_mul_toConv_includeRight :
         * toConv (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toLinearMap
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeRight_apply,
@@ -52,7 +56,7 @@ theorem toConv_includeLeft_mul_toConv_includeRight :
         * toConv (Algebra.TensorProduct.includeRight : A →ₐ[R] A ⊗[R] A).toLinearMap
       = toConv (comul : A →ₗ[R] A ⊗[R] A) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, WithConv.ofConv_toConv, LinearMap.comp_apply]
+  simp only [LinearMap.convMul_def, LinearMap.comp_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, AlgHom.toLinearMap_apply,
     Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
@@ -65,7 +69,7 @@ theorem toConv_includeRight_comp_antipode_mul_toConv_includeLeft_comp_antipode :
       = toConv ((TensorProduct.comm R A A).toLinearMap
           ∘ₗ TensorProduct.map (antipode R) (antipode R) ∘ₗ comul) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, WithConv.ofConv_toConv, LinearMap.comp_apply]
+  simp only [LinearMap.convMul_def, LinearMap.comp_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     AlgHom.toLinearMap_apply, Algebra.TensorProduct.includeLeft_apply,
@@ -89,8 +93,7 @@ theorem toConv_comul_mul_toConv_comul_comp_antipode :
         * toConv (comul ∘ₗ antipode R : A →ₗ[R] A ⊗[R] A)
       = (1 : WithConv (A →ₗ[R] A ⊗[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
-    LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.convMul_def, LinearMap.convOne_def, LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply,
     ← Bialgebra.comul_mul]

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_pullback_baseChangeSnd
 
 set_option autoImplicit false
@@ -529,7 +534,7 @@ lemma isClosed_nodePt [IsClosedImmersion i₁.1] (i : ι) : IsClosed ({nodePt x 
   haveI : IsClosedImmersion (p₁ i).1 := isClosedImmersion_of_comp_eq_id c₁ _ (p₁ i).2
   have hr : Set.range ((p₁ i).1 ≫ i₁.1).base = {nodePt x i₁ p₁ i} := by
     ext y
-    simp only [Set.mem_range, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro ⟨t, rfl⟩
       obtain rfl : t = IsLocalRing.closedPoint κ := Subsingleton.elim _ _
@@ -598,7 +603,7 @@ theorem exists_unit_pair [IsClosedImmersion i₁.1] (hinj : Function.Injective f
   let V : X.Opens := ⟨Sᶜ, hS.isOpen_compl⟩
   have hx₀V : x₀ ∈ V := by
     change x₀ ∉ S
-    simp only [S, Set.mem_iUnion, Set.mem_singleton_iff, Set.mem_setOf_eq, not_exists]
+    simp only [S, Set.mem_iUnion, Set.mem_singleton_iff, not_exists]
     exact fun k hk e => hk e.symm
   have hV : ∀ k, nodePt x i₁ p₁ k ∈ V → nodePt x i₁ p₁ k = x₀ := by
     intro k hk

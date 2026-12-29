@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_WLight_levelN_structure_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_exists_place_analyticOrderAt_eq_mul_ord
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ private abbrev _root_.ModularCurve.LevelN.AnalyticOrderPlace.ext (F : ℍ → �
 
 p2m_export "ModularCurve.LevelN.AnalyticOrderPlace" "ext"
 theorem ext_apply_coe (F : ℍ → ℂ) (τ : ℍ) : ext F τ = F τ := by
-  simp [ext, ofComplex_apply]
+  simp [ofComplex_apply]
 
 theorem analyticOnNhd_ext {F : ℍ → ℂ} (hF : F ∈ ring N) :
     AnalyticOnNhd ℂ (ext F) upperHalfPlaneSet := by
@@ -98,7 +103,7 @@ theorem ordAt_one (τ₀ : ℍ) : ordAt τ₀ (1 : ℍ → ℂ) = 0 := by
   have : analyticOrderAt (ext (1 : ℍ → ℂ)) τ₀ = 0 := by
     rw [analyticOrderAt_eq_zero]
     right
-    simp [ext]
+    simp
   rw [this]
   rfl
 
@@ -201,7 +206,7 @@ def jSub (τ₀ : ℍ) : ring N := jGen N - algebraMap ℂ (ring N) (jAnalytic �
 
 theorem coe_jSub (τ₀ : ℍ) : ((jSub N τ₀ : ring N) : ℍ → ℂ) = fun τ => jAnalytic τ - jAnalytic τ₀ := by
   funext τ
-  simp [jSub, jGen, Algebra.algebraMap_eq_smul_one]
+  simp [jSub, jGen]
 
 theorem jSub_ne_zero (τ₀ : ℍ) : (jSub N τ₀ : ring N) ≠ 0 := by
   intro h
@@ -253,7 +258,7 @@ theorem nontrivial_valueGroup (τ₀ : ℍ) :
   · exact MonoidWithZeroHom.mem_valueGroup _ ⟨_, rfl⟩
   · intro h
     have h' := congrArg (fun u : (WithZero (Multiplicative ℤ))ˣ => (u : WithZero (Multiplicative ℤ))) h
-    simp only [Units.val_mk0, Units.val_one] at h'
+    simp only [Units.val_one] at h'
     exact (ordValuationK_jSub_lt_one N K τ₀).ne h'
 
 def analyticPlace (τ₀ : ℍ) : AlgebraicCurve.Place ℂ K :=
@@ -323,7 +328,7 @@ theorem exists_pos_neg_log_eq_mul_ord (τ₀ : ℍ) :
   obtain ⟨u, hux⟩ := W.exists_unit_mul_zpow hx0 hπ
 
   have hu0 : ((u : W.toValuationSubring) : K) ≠ 0 := by
-    simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    simp [ne_eq]
   have hvu : v ((u : W.toValuationSubring) : K) = 1 := by
     apply le_antisymm ((hmem _).mp (u : W.toValuationSubring).2)
     have hinv : v (((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring) : K) ≤ 1 :=
@@ -359,7 +364,7 @@ theorem exists_place_ordAt_eq_mul_ord (τ₀ : ℍ) :
     have : (⟨F, hF⟩ : ring N) = 0 := (IsFractionRing.injective (ring N) K) (by rw [h, map_zero])
     exact hF0 (congrArg Subtype.val this)
   have h := hlog _ hne
-  rw [ordValuationK_algebraMap, ordFun_of_ne_zero N τ₀ (by exact hF0), WithZero.log_exp, neg_neg] at h
+  rw [ordValuationK_algebraMap, ordFun_of_ne_zero N τ₀ (hF0), WithZero.log_exp, neg_neg] at h
   rw [← h]
   rfl
 

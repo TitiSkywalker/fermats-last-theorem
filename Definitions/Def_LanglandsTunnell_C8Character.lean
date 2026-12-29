@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_LanglandsTunnell_Lift48
+module
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_LanglandsTunnell_Lift48
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

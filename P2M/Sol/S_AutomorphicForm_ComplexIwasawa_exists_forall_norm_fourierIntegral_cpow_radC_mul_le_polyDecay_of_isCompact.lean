@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_forall_bound_iteratedFDeriv_cpow_neg_radC_of_isCompact
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_exists_forall_integrable_integral_rpow_neg_radC_le_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_forall_bound_iteratedFDeriv_cpow_neg_radC_of_isCompact
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_exists_forall_integrable_integral_rpow_neg_radC_le_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_forall_norm_fourierIntegral_cpow_radC_mul_le_polyDecay_of_isCompact
 
 set_option autoImplicit false
@@ -101,8 +106,8 @@ theorem solution
     (Finset.sum_nonneg fun j _ => mul_nonneg (hD0 j) hJ0.le)
   refine ⟨(M0' * 2 ^ N + MN' * (2 / c) ^ N) + 1, by positivity, fun g hg u hu ξ => ?_⟩
 
-  have huR : ‖u‖ ≤ R := by simpa using hR u hu
-  have hure : κ₀ ≤ u.re := by have := hu₀ hu; simpa [hκ₀] using this
+  have huR : ‖u‖ ≤ R := hR u hu
+  have hure : κ₀ ≤ u.re := by have := hu₀ hu; simpa using this
   have hure1 : u.re ≤ κ₁ := ((Complex.re_le_norm u).trans huR).trans (le_max_right _ _)
   have hrad0 : ∀ z : ℂ, 0 ≤ radC g z := fun z => Real.sqrt_nonneg _
   set f : ℂ → ℂ := fun z => ((radC g z : ℂ) ^ (-u)) * P g z with hfdef

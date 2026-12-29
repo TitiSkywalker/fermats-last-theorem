@@ -1,33 +1,37 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Complex.PhragmenLindelof
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Fourier.AddCircle
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.MulAction
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Topology.Algebra.Module.Cardinality
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Complex.PhragmenLindelof
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.MulAction
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumC_norm_iteratedFDerivWithin_diagOne_le
 
 set_option autoImplicit false
@@ -190,7 +194,7 @@ private theorem fderivWithin_invCoords {p : Fin 2 → Fin 2 → 𝕜} (hp : p �
   have hzero := (uniqueDiffOn_invertibleCoords p hp).eq hprod hconst
   ext w : 1
   have hw := congrArg (fun L => L w) hzero
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.precompR_apply, ContinuousLinearMap.precompL_apply,
+  simp only [ContinuousLinearMap.precompR_apply, ContinuousLinearMap.precompL_apply,
     id, ContinuousLinearMap.zero_apply] at hw
   have hkey : mulCoords 𝕜 (f' w) p = -(mulCoords 𝕜 (invCoords p) w) := by
     rw [eq_neg_iff_add_eq_zero, add_comm]; exact hw
@@ -552,7 +556,7 @@ private def coordR (ij : Fin 2 × Fin 2) : (Fin 2 → Fin 2 → ℝ) →L[ℝ] �
 
 private theorem coordR_spec (v : Fin 2 → Fin 2 → ℝ) : v = ∑ ij, coordR ij v • Matrix.of.symm (lettersR ij) := by
   ext a b
-  simp [coordR, lettersR, Fintype.sum_prod_type, Finset.sum_apply]
+  simp [coordR, lettersR, Fintype.sum_prod_type]
   fin_cases a <;> fin_cases b <;> simp
 
 private def lettersC (x : Fin 2 × Fin 2 × Fin 2) : Matrix (Fin 2) (Fin 2) ℂ :=
@@ -1212,7 +1216,7 @@ private theorem isK_weyl : ArchC.IsK ArchC.weyl := by
   rw [isK_iff]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ArchC.weyl, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two]
+    simp [ArchC.weyl, Matrix.mul_apply, Fin.sum_univ_two]
 
 private theorem diagOne_eq_radial_mul_angular {z : ℂ} (hz : z ≠ 0) :
     ArchC.diagOne z = ArchC.diagOne ((‖z‖ : ℝ) : ℂ) * ArchC.diagOne (z / ((‖z‖ : ℝ) : ℂ)) := by
@@ -1340,7 +1344,7 @@ private theorem rot_mul_conjTranspose (g : Matrix (Fin 2) (Fin 2) ℂ) :
   rw [rowSq_eq]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rot, Matrix.mul_apply, Matrix.conjTranspose_apply, Fin.sum_univ_two] <;> ring
+    simp [rot, Matrix.mul_apply, Matrix.conjTranspose_apply] <;> ring
 
 private theorem isK_kPart {g : Matrix (Fin 2) (Fin 2) ℂ} (hg : g.det ≠ 0) : ArchC.IsK (kPart g) := by
   rw [isK_iff]
@@ -1711,7 +1715,7 @@ private def E00 : Matrix (Fin 2) (Fin 2) ℂ := Matrix.single 0 0 (1 : ℂ)
 
 private theorem diagOne_eq_add_smul (z : ℂ) : ArchC.diagOne z = ArchC.diagOne 0 + z • E00 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ArchC.diagOne, E00, Matrix.single]
+  fin_cases i <;> fin_cases j <;> simp [ArchC.diagOne, E00]
 
 private theorem diagOne_mul_eq (z : ℂ) (k : Matrix (Fin 2) (Fin 2) ℂ) :
     ArchC.diagOne z * k = ArchC.diagOne 0 * k + z • (E00 * k) := by
@@ -1726,11 +1730,11 @@ private theorem diagOne_inv {y : ℂ} (hy : y ≠ 0) : (ArchC.diagOne y)⁻¹ = 
 
 private theorem diagOne_mul_smul_E00 (y c : ℂ) : ArchC.diagOne y * (c • E00) = (y * c) • E00 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ArchC.diagOne, E00, Matrix.single, Matrix.mul_apply]
+  fin_cases i <;> fin_cases j <;> simp [ArchC.diagOne, E00, Matrix.mul_apply]
 
 private theorem conjTranspose_mul_smul_E00_mul (k : Matrix (Fin 2) (Fin 2) ℂ) (c : ℂ) (i j : Fin 2) :
     (kᴴ * (c • E00) * k) i j = conj (k 0 i) * c * k 0 j := by
-  simp [E00, Matrix.mul_apply, Fin.sum_univ_two, Matrix.single, Matrix.conjTranspose_apply]
+  simp [E00, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply]
 
 private theorem norm_conjTranspose_mul_smul_E00_mul_le {k : Matrix (Fin 2) (Fin 2) ℂ} (hk : ArchC.IsK k) {c : ℂ}
     (hc : ‖c‖ ≤ 1) (i j : Fin 2) : ‖(kᴴ * (c • E00) * k) i j‖ ≤ 1 := by
@@ -1762,7 +1766,7 @@ private theorem hasDerivAt_orbit_path (W : Matrix (Fin 2) (Fin 2) ℂ → ℂ)
     · have e1 : ∀ t : ℝ, Matrix.of.symm (ArchC.diagOne (z t) * k) 0 j = z t * k 0 j := fun t =>
         diagOne_mul_apply_zero (z t) k j
       have e2 : Matrix.of.symm (z' • (E00 * k)) 0 j = z' * k 0 j := by
-        simp [E00, Matrix.mul_apply, Matrix.single]
+        simp [E00, Matrix.mul_apply]
       show HasDerivAt (fun t : ℝ => Matrix.of.symm (ArchC.diagOne (z t) * k) 0 j)
         (Matrix.of.symm (z' • (E00 * k)) 0 j) τ
       simp_rw [e1, e2]
@@ -2935,7 +2939,7 @@ private theorem norm_add_natCast_le {s : ℂ} {R : ℝ} (j : ℕ) (hR : |s.re + 
   have him : (s + j).im = s.im := by simp
   rw [re_add_natCast, him] at h1
   have hR0 : 0 ≤ R := (abs_nonneg _).trans hR
-  nlinarith [abs_nonneg s.im, mul_nonneg hR0 (abs_nonneg s.im)]
+  linarith [abs_nonneg s.im, mul_nonneg hR0 (abs_nonneg s.im)]
 
 private theorem norm_Gamma_half_sq (y : ℝ) :
     ‖Gamma (1 / 2 + y * I)‖ ^ 2 = π / Real.cosh (π * y) := by
@@ -2962,7 +2966,7 @@ private theorem exp_le_norm_Gamma_half (y : ℝ) :
     rwa [abs_mul, abs_of_pos Real.pi_pos] at h
   have hsq : Real.exp (-(π / 2 * |y|)) ^ 2 ≤ ‖Gamma (1 / 2 + y * I)‖ ^ 2 := by
     rw [norm_Gamma_half_sq, exp_sq_eq, inv_eq_one_div, div_le_div_iff₀ hE hc]
-    nlinarith [Real.two_le_pi, mul_nonneg (sub_nonneg.2 Real.two_le_pi) hE.le]
+    linarith [Real.two_le_pi, mul_nonneg (sub_nonneg.2 Real.two_le_pi) hE.le]
   exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (norm_nonneg _) two_ne_zero).1 hsq
 
 private theorem norm_GammaSeq (s : ℂ) {n : ℕ} (hn : 0 < n) :
@@ -3005,7 +3009,7 @@ private theorem factor_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (y : ℝ) :
   have h2 : (0 : ℝ) ≤ a ^ 2 + y ^ 2 := by positivity
   refine (pow_le_pow_iff_left₀ (by positivity) (by positivity) two_ne_zero).1 ?_
   rw [mul_pow, mul_pow, Real.sq_sqrt h1, Real.sq_sqrt h2]
-  nlinarith [mul_nonneg (sub_nonneg.2 (mul_le_mul hab hab ha.le hb.le)) (sq_nonneg y)]
+  linarith [mul_nonneg (sub_nonneg.2 (mul_le_mul hab hab ha.le hb.le)) (sq_nonneg y)]
 
 private theorem norm_GammaSeq_mul_le {x₁ x₂ : ℝ} (hx₁ : 0 < x₁) (hx : x₁ ≤ x₂) (y : ℝ) {n : ℕ}
     (hn : 0 < n) :
@@ -3227,13 +3231,13 @@ private theorem one_add_pow_le_exp (N : ℕ) {u : ℝ} (hu : 0 ≤ u) :
     have h := Real.add_one_le_exp (u / (N + 1))
     have h' : u / (N + 1) ≤ Real.exp (u / (N + 1)) - 1 := by linarith
     rw [div_le_iff₀ hN] at h'
-    nlinarith [h', hN0]
+    linarith [h', hN0]
   have h2 : Real.exp (u / (N + 1)) ^ N ≤ Real.exp (π / 2 * u) := by
     rw [← Real.exp_nat_mul, Real.exp_le_exp]
     have h3 : (N : ℝ) * (u / (N + 1)) ≤ u := by
       rw [← mul_div_assoc, div_le_iff₀ hN]
-      nlinarith [hu, hN0]
-    nlinarith [h3, mul_le_mul_of_nonneg_right Real.one_le_pi_div_two hu]
+      linarith [hu, hN0]
+    linarith [h3, mul_le_mul_of_nonneg_right Real.one_le_pi_div_two hu]
   calc (1 + u) ^ N ≤ (((N : ℝ) + 1) * Real.exp (u / (N + 1))) ^ N :=
         pow_le_pow_left₀ (by positivity) h1 N
     _ = ((N : ℝ) + 1) ^ N * Real.exp (u / (N + 1)) ^ N := mul_pow _ _ _
@@ -3290,7 +3294,7 @@ private theorem norm_add_le_mul {a b : ℝ} (hab : a < b) {s : ℂ} (hs : a ≤ 
   have h4 : (s + ((1 - a : ℝ) : ℂ)).re = s.re + (1 - a) := by
     rw [Complex.add_re, Complex.ofReal_re]
   rw [h3, h4, abs_of_pos (by linarith)] at h1
-  nlinarith [abs_nonneg s.im, mul_nonneg (sub_pos.2 hab).le (abs_nonneg s.im)]
+  linarith [abs_nonneg s.im, mul_nonneg (sub_pos.2 hab).le (abs_nonneg s.im)]
 
 private theorem norm_pow_add_pos {a : ℝ} {s : ℂ} (hs : a ≤ s.re) (N : ℕ) :
     0 < ‖(s + ((1 - a : ℝ) : ℂ)) ^ N‖ := by
@@ -3830,7 +3834,7 @@ private theorem le_norm_of_re_of_im {w : ℂ} {ρ b T : ℝ} (hρ : 0 < ρ) (hre
   have hD : 0 < ρ + 2 * b + 2 := by positivity
   rw [div_mul_eq_mul_div, div_le_iff₀ hD]
   rcases le_or_gt T (ρ + 2 * b + 1) with hcase | hcase
-  · nlinarith [mul_nonneg hρ.le (sub_nonneg.2 hcase), mul_nonneg hD.le (sub_nonneg.2 h1)]
+  · linarith [mul_nonneg hρ.le (sub_nonneg.2 hcase), mul_nonneg hD.le (sub_nonneg.2 h1)]
   · have h2b : (0 : ℝ) ≤ 2 * b + 2 := by positivity
     nlinarith [mul_nonneg hD.le (sub_nonneg.2 h2), mul_nonneg (sub_nonneg.2 hcase.le) h2b, mul_nonneg hb hρ.le,
       mul_nonneg hb hb]
@@ -3838,7 +3842,7 @@ private theorem le_norm_of_re_of_im {w : ℂ} {ρ b T : ℝ} (hρ : 0 < ρ) (hre
 private theorem abs_im_sub_le {s μ : ℂ} : |s.im| - |μ.im| ≤ |(s + μ).im| := by
   have h := abs_sub_abs_le_abs_sub s.im (-μ.im)
   rw [abs_neg, sub_neg_eq_add] at h
-  simpa using h
+  exact h
 
 private theorem norm_two_pi : ‖(2 * (π : ℂ))‖ = 2 * π := by
   rw [norm_mul, Complex.norm_ofNat, Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le]
@@ -4605,7 +4609,7 @@ private theorem one_add_abs_le_mul (n c : ℝ) : 1 + |n| ≤ (1 + |c|) * (1 + |n
   have h₁ : |n| ≤ |n + c| + |c| := by
     have := abs_add_le (n + c) (-c)
     simpa [abs_neg] using this
-  nlinarith [abs_nonneg c, abs_nonneg (n + c), mul_nonneg (abs_nonneg c) (abs_nonneg (n + c))]
+  linarith [abs_nonneg c, abs_nonneg (n + c), mul_nonneg (abs_nonneg c) (abs_nonneg (n + c))]
 
 private theorem inv_mode_pow_le (n c : ℝ) (m : ℕ) :
     1 / (1 + |n + c|) ^ m ≤ (1 + |c|) ^ m / (1 + |n|) ^ m := by
@@ -4832,7 +4836,7 @@ private theorem strip_decay {P : ComplexArchParam} (d : ArchDatumC P) (hZ : Edge
           linarith [Nat.cast_nonneg (α := ℝ) P.k₁.natAbs]
       have key' : n.natAbs ≤ N₀ := by exact_mod_cast key
       omega
-    have hCn : Cm n ≤ Bd := hBd ⟨n, by simpa using hnN₀, rfl⟩
+    have hCn : Cm n ≤ Bd := hBd ⟨n, hnN₀, rfl⟩
     have hn_le : |(n : ℝ)| ≤ (N₀ : ℝ) := by
       rw [Finset.mem_Icc] at hnN₀
       rw [abs_le]
@@ -6184,7 +6188,7 @@ private theorem dq_strip (d : ArchDatumC P) {g : Matrix (Fin 2) (Fin 2) ℂ} (hg
     have hε'pos : 0 < ε' := div_pos hε (by linarith)
     have hKε : K * ε' ≤ ε := by
       rw [hε', mul_div_assoc']
-      rw [div_le_iff₀ (by linarith)]; nlinarith
+      rw [div_le_iff₀ (by linarith)]; linarith
     obtain ⟨δ₁, hδ₁, hR⟩ := hRmod (ε' / 2) (by positivity)
     obtain ⟨δ₂, hδ₂, hL⟩ := hLmod (ε' / 2 * ‖Q.epsilonFactor‖) (by positivity)
     refine ⟨min (min δ₁ δ₂) t₁, lt_min (lt_min hδ₁ hδ₂) ht₁, fun h h' hh hhδ hh' hh'δ s hsA hsB => ?_⟩
@@ -6274,7 +6278,7 @@ private theorem dq_strip (d : ArchDatumC P) {g : Matrix (Fin 2) (Fin 2) ℂ} (hg
         ((le_max_right _ _).trans (le_max_left _ _))
     have := hPL (dq d g X u ℓ h) M (le_max_right _ _) (differentiable_dq d g X u ℓ h) (dq_finiteOrder d g X u ℓ h A B)
       hright hleft s (hAA''.le.trans hsA) (hsB.trans hBB'')
-    simpa [hM, mul_assoc] using this
+    simpa [mul_assoc] using this
 
 private def hseq (j : ℕ) : ℝ := 1 / ((j : ℝ) + 1)
 
@@ -6498,7 +6502,7 @@ private theorem mem_strip_line {c σ : ℝ} {a : ℝ} (hca : c ≤ a) (haσ : a 
   simp [strip, hca, haσ]
 
 private theorem one_add_sq_le (y : ℝ) : 1 + y ^ 2 ≤ (1 + |y|) ^ 2 := by
-  nlinarith [abs_nonneg y, sq_abs y]
+  linarith [abs_nonneg y, sq_abs y]
 
 private theorem div_pow_le_mul_inv {B : ℝ} (hB : 0 ≤ B) (y : ℝ) : B / (1 + |y|) ^ 2 ≤ B * (1 + y ^ 2)⁻¹ := by
   rw [← div_eq_mul_inv]
@@ -6915,7 +6919,7 @@ private theorem summable_modes : Summable fun n : ℤ => 1 / (1 + |(n : ℝ)|) ^
   have hN : Summable fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 2 := by
     have h := (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 2) 1).mpr
       (Real.summable_one_div_nat_pow.mpr one_lt_two)
-    simpa [Nat.cast_add, Nat.cast_one] using h
+    simpa [Nat.cast_one] using h
   refine summable_int_iff_summable_nat_and_neg.mpr ⟨?_, ?_⟩
   · refine hN.congr fun n => ?_
     simp only [Int.cast_natCast, Nat.abs_cast, add_comm]

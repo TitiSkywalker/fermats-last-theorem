@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import P2M.Util
-import P2M.Sol.S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
+module
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v x
 theorem AlgHom.existsUnique_lift_trivSqZeroExt_of_cotangent_linearMap

@@ -1,13 +1,18 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import Theorems.Thm_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+public import Theorems.Thm_AlgebraicCurve_sum_absLogHeight_roots_le_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_absLogHeight_root_le_coeff
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 attribute [local instance] AlgebraicCurve.finiteDimensional_adjoin_range
 

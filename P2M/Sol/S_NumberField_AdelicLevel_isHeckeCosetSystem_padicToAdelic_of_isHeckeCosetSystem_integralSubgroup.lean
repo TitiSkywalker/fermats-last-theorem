@@ -1,7 +1,13 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_PadicHeckeCosetSystem
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_isHeckeCosetSystem_padicToAdelic_of_isHeckeCosetSystem_integralSubgroup
 
 set_option autoImplicit false
@@ -257,7 +263,7 @@ theorem padicToAdelic_padicDiagP :
         (HeckeIntegralSeam.algebraMap_natCast_p_ne_zero ℓ) : Matrix (Fin 2) (Fin 2) ℚ_[ℓ]) i j) = _
       rw [LocalGL2.coe_diagPi]
       fin_cases i <;> fin_cases j
-      · simp [map_natCast]
+      · simp
       · simp
       · simp
       · simp

@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ValuationSubring_ResidueValuationSubring
-import Theorems.Thm_WittVector_exists_valuationSubring_residueField_equiv_of_isAlgebraic
-import Theorems.Thm_ValuationSubring_ringKrullDim_le_ringKrullDim_comap_add_trdeg
-import Theorems.Thm_ValuationSubring_ringKrullDim_eq_ringKrullDim_residueValuationSubring_add
-import Theorems.Thm_AlgebraicCurve_exists_regularProlongation_of_transcendental
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_genusFF_le_of_sum_finrank_eq_of_krullDimLE_one
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_and_nonempty_pic0_addEquiv_of_algebraMap_eq_comp
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_exists_placeMap_mapDomain_eq_ord_of_good_constantReduction
-import Theorems.Thm_AlgebraicCurve_finrank_adjoin_eq_card_of_mul_mem_span_of_fractions
-import Theorems.Thm_AlgebraicCurve_genusFF_le_of_normalForm
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_algEquiv_apply_eq_residue_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ValuationSubring_ResidueValuationSubring
+public import Theorems.Thm_WittVector_exists_valuationSubring_residueField_equiv_of_isAlgebraic
+public import Theorems.Thm_ValuationSubring_ringKrullDim_le_ringKrullDim_comap_add_trdeg
+public import Theorems.Thm_ValuationSubring_ringKrullDim_eq_ringKrullDim_residueValuationSubring_add
+public import Theorems.Thm_AlgebraicCurve_exists_regularProlongation_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_sum_genusFF_le_of_sum_finrank_eq_of_krullDimLE_one
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_and_nonempty_pic0_addEquiv_of_algebraMap_eq_comp
+public import Theorems.Thm_AlgebraicCurve_exists_placeMap_mapDomain_eq_ord_of_good_constantReduction
+public import Theorems.Thm_AlgebraicCurve_finrank_adjoin_eq_card_of_mul_mem_span_of_fractions
+public import Theorems.Thm_AlgebraicCurve_genusFF_le_of_normalForm
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_algEquiv_apply_eq_residue_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_constantReduction_isGood_of_wittVector_normalFormOrder
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence
@@ -129,7 +133,7 @@ theorem krullDimLE_one_of_wittVector
   rw [Ring.krullDimLE_iff]
   have h := ValuationSubring.ringKrullDim_le_ringKrullDim_comap_add_trdeg (K := K₀) (L := L) V
   rw [trdeg_eq_zero, map_zero] at h
-  simpa using h.trans (by simpa using hV₀dim)
+  exact h.trans (by simpa using hV₀dim)
 
 end Rank
 
@@ -234,7 +238,7 @@ theorem solution
     have hzero : ∀ i, (bA.repr d i).map V.subtype = 0 := by
       have := bL.repr_sum_self fun i => (bA.repr d i).map V.subtype
       rw [huw, map_zero] at this
-      exact fun i => by simpa using (congrFun this i).symm
+      exact fun i => (congrFun this i).symm
     rw [hd]
     refine Finset.sum_eq_zero fun i _ => ?_
     have : bA.repr d i = 0 :=
@@ -321,7 +325,7 @@ theorem solution
     have hi := congrFun this i
     simp only [Pi.zero_apply] at hi
     have hn := congrArg (fun q : K[X] => q.coeff n) hi
-    simp only [Polynomial.coeff_map, Polynomial.coeff_zero, RingHom.coe_comp, Function.comp_apply] at hn
+    simp only [Polynomial.coeff_map, Polynomial.coeff_zero, RingHom.coe_comp] at hn
     rw [← IsLocalRing.residue_eq_zero_iff]
     exact e.injective (by rw [map_zero]; exact hn)
 
@@ -372,7 +376,7 @@ theorem solution
       have := congrFun (hψind _ h0) i₁
       simp only [Pi.zero_apply] at this
       have hcoef := congrArg (fun q : K[X] => q.coeff n₁) this
-      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, RingHom.coe_comp, Function.comp_apply] at hcoef
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, Function.comp_apply] at hcoef
       have h1 : ((c i₁).coeff n₁ : L) = 1 := by
         have := congrArg (fun q : L[X] => q.coeff n₁) (hc i₁)
         simp only [Polynomial.coeff_map, Polynomial.coeff_smul, smul_eq_mul] at this
@@ -440,14 +444,14 @@ theorem solution
     have := bL.repr_sum_self d
     rw [hd', LinearEquiv.map_zero] at this
     funext i
-    simpa using (congrFun this i).symm
+    exact (congrFun this i).symm
   have hy'tr : Transcendental L y' := by
     rw [transcendental_iff]
     intro q hq
     have h := hindF' (Pi.single 0 q) (by
       rw [Fin.sum_univ_succ, hs0]
       simp [hq])
-    simpa using congrFun h 0
+    exact congrFun h 0
   have hfracF' : ∀ z : F', ∃ cu cv : Fin (n + 1) → L[X],
       ∑ i, Polynomial.aeval y' (cv i) * s i ≠ 0 ∧
         z * ∑ i, Polynomial.aeval y' (cv i) * s i = ∑ i, Polynomial.aeval y' (cu i) * s i := by
@@ -589,7 +593,7 @@ theorem solution
     have h := hψind (Pi.single 0 q) (by
       rw [Fin.sum_univ_succ, hψbt0]
       simp [hq])
-    simpa using congrFun h 0
+    exact congrFun h 0
   have haevalk : ∀ r : k[X], Polynomial.aeval xb r = Polynomial.aeval xb (r.map e.toRingHom) := by
     intro r
     rw [Polynomial.aeval_def, Polynomial.aeval_def, Polynomial.eval₂_map, ← halgkF]

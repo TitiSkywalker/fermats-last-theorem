@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_exists_riemannConstant_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_riemannConstant_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeBetaBar_of_prime
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_spRoof_pullbackAlong_restrictAlong_compat_of_exists_placeMap_fullC_v2
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -364,7 +367,7 @@ theorem defect_eq [HasPrincipalDivisors L F₁]
     have h := congrArg (fun E : Divisor (ResidueField A) C₂ => E Y) hkill
     rw [hdecomp, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply,
       defectHom_single_apply, defectHom_single_apply] at h
-    simpa using h
+    exact h
   have hbd : |defectHom φ hφ φb hφb r₁ r Dp Y| ≤ C * Divisor.degree Dp :=
     abs_defectHom_apply_le φ hφ φb hφb r₁ r h1F₁ h1F₂ B hB0 hB hDp Y
 
@@ -382,7 +385,7 @@ theorem defect_eq [HasPrincipalDivisors L F₁]
       mul_le_mul_of_nonneg_left hP1bd.1 hdegDp0
     have h2 : Divisor.degree Dp * C ≤ ((g' : ℤ) + 1) * C :=
       mul_le_mul_of_nonneg_right hdegDple hC0
-    nlinarith
+    linarith
 
   have hkey : Df v * (defect φ hφ φb hφb r₁ r v Y - defect φ hφ φb hφb r₁ r P₁ Y)
       = Divisor.degree Dp * defect φ hφ φb hφb r₁ r P₁ Y
@@ -398,13 +401,13 @@ theorem defect_eq [HasPrincipalDivisors L F₁]
     have : Df v * (defect φ hφ φb hφb r₁ r v Y - defect φ hφ φb hφb r₁ r P₁ Y)
         ≤ Df v * (-1) := mul_le_mul_of_nonneg_left hle hDfv0
     rw [hkey] at this
-    nlinarith
+    linarith
   · have hge : 1 ≤ defect φ hφ φb hφb r₁ r v Y - defect φ hφ φb hφb r₁ r P₁ Y := by omega
     have : Df v * 1
         ≤ Df v * (defect φ hφ φb hφb r₁ r v Y - defect φ hφ φb hφb r₁ r P₁ Y) :=
       mul_le_mul_of_nonneg_left hge hDfv0
     rw [hkey] at this
-    nlinarith
+    linarith
 
 theorem exists_apply_ne [HasPrincipalDivisors L F₁]
     (R₁ : RegularProlongation A F₁ C₁)

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine_principal
-import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine_principal
+public import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite_principal
 
 set_option autoImplicit false
@@ -32,7 +36,7 @@ theorem det_heckeGen (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum
       = Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v (uniformizerUnit K v)) := by
   show Matrix.GeneralLinearGroup.det (heckeGenAt (𝓞 K) K v (uniformizerUnit K v)) = _
   unfold heckeGenAt
-  simp only [MonoidHom.coe_comp, Function.comp_apply]
+  simp only [MonoidHom.coe_comp]
   exact det_diagOne _
 
 theorem isLsXiFunction_of_realization {F : Type} [Field F] [NumberField F] (pins : CarrierPins F)
@@ -100,7 +104,7 @@ theorem solution
       obtain ⟨⟨hv0, hv1⟩, hv2⟩ := hv
       apply Units.ext
       rw [← CCEE4.det_heckeGen]
-      simp only [MonoidHom.coe_comp, Function.comp_apply]
+      simp only [MonoidHom.coe_comp]
       have e1 := CCEE4.centralChar_det_gen K D Θ.toRawCentral R v hv1
       have e2 := CCEE4.centralChar_det_gen K D Θ'.toRawCentral R' v hv2
       have e3 : Θ.toRawCentral.b v = Θ'.toRawCentral.b v := (hS₀ v hv0).2

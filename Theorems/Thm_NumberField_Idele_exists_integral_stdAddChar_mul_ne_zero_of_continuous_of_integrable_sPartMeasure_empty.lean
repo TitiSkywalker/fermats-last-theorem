@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_AdelicTraceFin
-import P2M.Util
-import P2M.Sol.S_NumberField_Idele_exists_integral_stdAddChar_mul_ne_zero_of_continuous_of_integrable_sPartMeasure_empty
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Idele_exists_integral_stdAddChar_mul_ne_zero_of_continuous_of_integrable_sPartMeasure_empty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

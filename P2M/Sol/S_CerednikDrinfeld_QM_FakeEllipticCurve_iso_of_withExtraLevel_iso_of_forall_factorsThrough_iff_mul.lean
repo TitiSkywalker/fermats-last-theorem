@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_withExtraLevel_iso_of_forall_factorsThrough_iff_mul
 
 set_option autoImplicit false
@@ -236,7 +242,7 @@ theorem solution
     simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, he₂, he, he₁']
   have hf : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (X : SchemeHomOver t E₁.f),
       mapPt (e₁.symm ≪≫ e ≪≫ e₂).hom hE X = mapPt (e₁.inv ≫ e.hom ≫ e₂.hom) hcomp X := by
-    intro T t X; apply Subtype.ext; simp only [mapPt_coe, Iso.trans_hom, Iso.symm_hom, Category.assoc]
+    intro T t X; apply Subtype.ext; simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc]
   have hf3 : ∀ {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (X : SchemeHomOver t E₁.f),
       mapPt (e₁.inv ≫ e.hom ≫ e₂.hom) hcomp X = mapPt e₂.hom he₂ (mapPt e.hom he (mapPt e₁.inv he₁' X)) := by
     intro T t X; apply Subtype.ext; simp only [mapPt_coe, Category.assoc]

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Submodule_finrank_baseChange_eq_finrank_of_isCompl_of_eq_span_image
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Submodule_finrank_baseChange_eq_finrank_of_isCompl_of_eq_span_image
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

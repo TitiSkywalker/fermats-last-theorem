@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qParam_coeff_unique
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ lemma hasFPowerSeriesOnBall_update (hh : 0 < h)
     · lift r to NNReal using hr.ne_top
       letI : FiniteDimensional ℝ ℂ := basisOneI.finiteDimensional_of_finite
       apply FormalMultilinearSeries.le_radius_of_summable
-      simpa [norm_mul, mul_comm] using
+      simpa [norm_mul] using
         (hasSum_cuspFunction_punctured hh hF (q := r) (by simpa using hr)
           (mod_cast hr')).summable.norm
   · simp

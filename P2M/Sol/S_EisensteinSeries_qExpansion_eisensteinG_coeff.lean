@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_EisensteinG
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_qExpansion_eisensteinG_coeff
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem eisensteinG_tendstoLocallyUniformly (hk : 3 ≤ k) (a : Fin 2 → ZMod N
   obtain ⟨A, B, hB, HABK⟩ := subset_verticalStrip_of_isCompact hK
   refine (tendstoUniformlyOn_tsum (hu := p_sum.mul_left <| r ⟨⟨A, B⟩, hB⟩ ^ (-k : ℝ))
     (fun p z hz => ?_)).mono HABK
-  simpa only [eisSummand, one_div, ← zpow_neg, norm_zpow, ← Real.rpow_intCast,
+  simpa only [eisSummand, one_div, norm_zpow, ← Real.rpow_intCast,
     Int.cast_neg] using summand_bound_of_mem_verticalStrip (by positivity) p hB hz
 
 lemma eisensteinG_tendstoLocallyUniformlyOn (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
@@ -130,8 +136,7 @@ lemma periodic_eisensteinG (k : ℤ) (a : Fin 2 → ZMod N) :
     Function.Periodic (EisensteinSeries.eisensteinG N k a ∘ ofComplex) (N : ℝ) := by
   have hT : EisensteinSeries.eisensteinG N k a ∣[k] (ModularGroup.T ^ (N : ℤ)) =
       EisensteinSeries.eisensteinG N k a := by
-    have hmem : ModularGroup.T ^ (N : ℤ) ∈ Γ(N) := by
-      simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+    have hmem : ModularGroup.T ^ (N : ℤ) ∈ Γ(N) := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
     have := SlashInvariantForm.slash_action_eqn (eisensteinGSIF N k a)
       (Matrix.SpecialLinearGroup.mapGL ℝ (ModularGroup.T ^ (N : ℤ))) ⟨_, hmem, rfl⟩
     simp [ModularForm.SL_slash, Matrix.SpecialLinearGroup.mapGL] at this ⊢
@@ -248,7 +253,7 @@ lemma tsum_int_eq (hk : 2 ≤ k) (b : ZMod N) (bv : ℕ) (hbv : (bv : ZMod N) = 
     intro j
     rw [one_div, ← mul_inv, ← mul_pow]
     congr 2
-    simp only [wpt, UpperHalfPlane.coe_mk]
+    simp only [wpt]
     field_simp
     ring
   simp_rw [hfac]
@@ -265,7 +270,7 @@ lemma tsum_int_eq (hk : 2 ≤ k) (b : ZMod N) (bv : ℕ) (hbv : (bv : ZMod N) = 
   rw [stdAddChar_mul_natCast b bv hbv, Function.Periodic.qParam, ← Complex.exp_nat_mul,
     ← Complex.exp_nat_mul, ← Complex.exp_add]
   congr 1
-  simp only [wpt, UpperHalfPlane.coe_mk]
+  simp only [wpt]
   push_cast
   field_simp
   ring

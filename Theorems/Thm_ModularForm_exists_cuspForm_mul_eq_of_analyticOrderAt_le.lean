@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_cuspForm_mul_eq_of_analyticOrderAt_le
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_cuspForm_mul_eq_of_analyticOrderAt_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups ModularForm
 theorem ModularForm.exists_cuspForm_mul_eq_of_analyticOrderAt_le (N : ℕ) {a b : ℤ} (c : ℤ) (habc : b + c = a)

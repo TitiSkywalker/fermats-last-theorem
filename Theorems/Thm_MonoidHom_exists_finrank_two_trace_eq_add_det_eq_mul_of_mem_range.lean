@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MonoidHom_exists_finrank_two_trace_eq_add_det_eq_mul_of_mem_range
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MonoidHom_exists_finrank_two_trace_eq_add_det_eq_mul_of_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MonoidHom.exists_finrank_two_trace_eq_add_det_eq_mul_of_mem_range
     {G : Type*} [Group G] {k Ω : Type} [Field k] [Finite k] [Field Ω]

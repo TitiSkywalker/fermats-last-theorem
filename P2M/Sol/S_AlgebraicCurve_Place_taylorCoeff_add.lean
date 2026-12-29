@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_AlgebraicCurve_Place_taylorRem_mem_toValuationSubring
-import Theorems.Thm_AlgebraicCurve_Place_taylorRem_add
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceTaylorCoeff
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_Place_taylorRem_mem_toValuationSubring
+public import Theorems.Thm_AlgebraicCurve_Place_taylorRem_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_taylorCoeff_add
 
 set_option autoImplicit false

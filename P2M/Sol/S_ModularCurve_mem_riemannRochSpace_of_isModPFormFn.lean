@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_ModPFormFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_riemannRochSpace_of_isModPFormFn
 
 set_option autoImplicit false
@@ -220,7 +224,7 @@ theorem solution
       have h2 : (0 : ℤ) < 2 := by norm_num
       rw [neg_le, Int.le_ediv_iff_mul_le h2]
       push_cast at h0
-      nlinarith
+      linarith
     · rw [if_neg hsub]
       simp only [add_zero, neg_zero]
       have hsub0 : 0 ≤ w.ord (j - algebraMap K _ 1728) :=
@@ -241,4 +245,4 @@ theorem solution
     have h3 : (0 : ℤ) < 3 := by norm_num
     rw [neg_le, Int.le_ediv_iff_mul_le h3]
     push_cast at h0
-    nlinarith
+    linarith

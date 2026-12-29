@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ENat_sum_toNat_eq_sum_depth_and_finsum_eq_sum_depth
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ENat_sum_toNat_eq_sum_depth_and_finsum_eq_sum_depth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem ENat.sum_toNat_eq_sum_depth_and_finsum_eq_sum_depth

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_of_forall_algebraMap_mem_of_isSeparable
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem isUnit_iff_inv_mem (V : ValuationSubring L) (x : V) (hx0 : (x : L) ≠ 0
   · obtain ⟨y, hy⟩ := hx.exists_left_inv
     have hyx : (y : L) * (x : L) = 1 := by
       have := congrArg (Subtype.val) hy
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left hyx]
     exact y.2
   · exact isUnit_iff_exists_inv.mpr ⟨⟨_, hx⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩

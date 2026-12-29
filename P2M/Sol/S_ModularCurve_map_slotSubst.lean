@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_map_slotSubst
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem slotSubst_eq_subst_map {K : Type*} [CommRing K] (p : ℕ) (c : Kˣ) (j :
 
 theorem map_slotFamily {A B : Type*} [CommRing A] [CommRing B] (g : A →+* B) (p : ℕ) (c : Aˣ) (j : ℕ)
     (i : Fin 2) : PowerSeries.map g (slotFamily A p c j i) = slotFamily B p (Units.map (g : A →* B) c) j i := by
-  fin_cases i <;> simp [slotFamily, map_mul, map_pow, PowerSeries.map_C, PowerSeries.map_X, Units.coe_map,
+  fin_cases i <;> simp [slotFamily, map_mul, PowerSeries.map_C, PowerSeries.map_X, Units.coe_map,
     Units.coe_map_inv]
 
 end SlotSubstMapAux

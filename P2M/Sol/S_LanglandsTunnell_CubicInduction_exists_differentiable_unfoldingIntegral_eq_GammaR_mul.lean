@@ -1,175 +1,160 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_norm_zetaEntire_le_mul_pow_mul_exp_and_continuousOn
-import Theorems.Thm_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_zetaEntire_diagOne_mul
-import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Group.Action.Defs
-import Mathlib.Algebra.Group.AddChar
-import Mathlib.Algebra.Group.Basic
-import Mathlib.Algebra.Group.Defs
-import Mathlib.Algebra.Group.Hom.Defs
-import Mathlib.Algebra.Group.Units.Defs
-import Mathlib.Algebra.GroupWithZero.Basic
-import Mathlib.Algebra.GroupWithZero.Defs
-import Mathlib.Algebra.GroupWithZero.NeZero
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Algebra.NeZero
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
-import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs
-import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Algebra.Order.Ring.Unbundled.Basic
-import Mathlib.Algebra.Order.ZeroLEOne
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Ring.Commute
-import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Ring.Hom.Defs
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Analysis.Calculus.FDeriv.Defs
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Complex.Norm
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Analysis.Normed.Group.Defs
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Ring.Basic
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.PolarCoord
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Data.ENNReal.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Finset.Defs
-import Mathlib.Data.Finset.Insert
-import Mathlib.Data.Finset.NatAntidiagonal
-import Mathlib.Data.Finsupp.Single
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Defs
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.Nat.Cast.Defs
-import Mathlib.Data.Nat.Cast.Order.Ring
-import Mathlib.Data.Rat.Cast.CharZero
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sign
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Data.Set.Basic
-import Mathlib.Data.Set.Defs
-import Mathlib.Data.Set.Image
-import Mathlib.Data.Set.Insert
-import Mathlib.Data.Set.Operations
-import Mathlib.Data.Set.Prod
-import Mathlib.Data.Sign.Basic
-import Mathlib.Data.Sign.Defs
-import Mathlib.Data.ZMod.Defs
-import Mathlib.Dynamics.Ergodic.MeasurePreserving
-import Mathlib.GroupTheory.GroupAction.Hom
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Defs
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Logic.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.MeasurableSpace.Basic
-import Mathlib.MeasureTheory.MeasurableSpace.Constructions
-import Mathlib.MeasureTheory.MeasurableSpace.Defs
-import Mathlib.MeasureTheory.MeasurableSpace.Embedding
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Measure.Restrict
-import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
-import Mathlib.MeasureTheory.OuterMeasure.AE
-import Mathlib.MeasureTheory.OuterMeasure.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
-import Mathlib.Order.BooleanAlgebra.Set
-import Mathlib.Order.Defs.LinearOrder
-import Mathlib.Order.Defs.PartialOrder
-import Mathlib.Order.Defs.Unbundled
-import Mathlib.Order.Filter.AtTopBot.Defs
-import Mathlib.Order.Filter.Basic
-import Mathlib.Order.Filter.Defs
-import Mathlib.Order.Interval.Set.Defs
-import Mathlib.Order.Interval.Set.LinearOrder
-import Mathlib.Order.MinMax
-import Mathlib.Order.RelClasses
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Tactic.Ring.Basic
-import Mathlib.Tactic.Ring.Common
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Continuous
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Defs.Basic
-import Mathlib.Topology.Defs.Filter
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Topology.NhdsWithin
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.UniformSpace.Cauchy
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_norm_zetaEntire_le_mul_pow_mul_exp_and_continuousOn
+public import Theorems.Thm_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_zetaEntire_diagOne_mul
+public import Mathlib.Algebra.Algebra.Defs
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Group.Action.Defs
+public import Mathlib.Algebra.Group.AddChar
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Group.Hom.Defs
+public import Mathlib.Algebra.Group.Units.Defs
+public import Mathlib.Algebra.GroupWithZero.Basic
+public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.GroupWithZero.NeZero
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Algebra.NeZero
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+public import Mathlib.Algebra.Order.ZeroLEOne
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Ring.Commute
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Hom.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Complex.BigOperators
+public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Finset.Defs
+public import Mathlib.Data.Finset.Insert
+public import Mathlib.Data.Finset.NatAntidiagonal
+public import Mathlib.Data.Finsupp.Single
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Defs
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Nat.Cast.Defs
+public import Mathlib.Data.Nat.Cast.Order.Ring
+public import Mathlib.Data.Rat.Cast.CharZero
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Image
+public import Mathlib.Data.Set.Insert
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Prod
+public import Mathlib.Data.Sign.Defs
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.Dynamics.Ergodic.MeasurePreserving
+public import Mathlib.GroupTheory.GroupAction.Hom
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Defs
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Logic.Basic
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.MeasurableSpace.Basic
+public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
+public import Mathlib.MeasureTheory.MeasurableSpace.Defs
+public import Mathlib.MeasureTheory.MeasurableSpace.Embedding
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.MeasureSpaceDef
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Measure.Restrict
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
+public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
+public import Mathlib.MeasureTheory.OuterMeasure.AE
+public import Mathlib.MeasureTheory.OuterMeasure.Basic
+public import Mathlib.NumberTheory.NumberField.InfiniteAdeleRing
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.Order.BooleanAlgebra.Set
+public import Mathlib.Order.Defs.LinearOrder
+public import Mathlib.Order.Defs.PartialOrder
+public import Mathlib.Order.Defs.Unbundled
+public import Mathlib.Order.Filter.AtTopBot.Defs
+public import Mathlib.Order.Filter.Basic
+public import Mathlib.Order.Filter.Defs
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Order.Interval.Set.LinearOrder
+public import Mathlib.Order.MinMax
+public import Mathlib.Order.RelClasses
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.Tactic.Ring.Basic
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Continuous
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Defs.Basic
+public import Mathlib.Topology.Defs.Filter
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.UniformSpace.Cauchy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_differentiable_unfoldingIntegral_eq_GammaR_mul
 
 set_option autoImplicit false
@@ -912,7 +897,7 @@ private theorem of_polarArray (ρ θ : ℝ) (w : ℝ × ℝ) :
     Matrix.of (ColumnPolar.polarArray (ρ, θ) w) = unitArray θ w * diagOne ρ := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ColumnPolar.polarArray, unitArray, diagOne, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    simp [ColumnPolar.polarArray, unitArray, diagOne, Matrix.mul_apply, mul_comm]
 
 private theorem unitArray_slice (θ : ℝ) (w : ℝ × ℝ) : unitArray θ w 0 0 ^ 2 + unitArray θ w 1 0 ^ 2 = 1 := by
   simp [unitArray, Real.cos_sq_add_sin_sq]
@@ -1004,7 +989,7 @@ private lemma integrable_gk {b : ℝ} (hb : 0 < b) (c : ℂ) (k : ℕ) : Integra
       positivity
     have hexp : Real.exp (-b * y ^ 2 + c.re * y) ≤ Real.exp (c.re ^ 2 / (2 * b)) * Real.exp (-(b / 2) * y ^ 2) := by
       rw [← Real.exp_add]
-      exact Real.exp_le_exp.2 (by nlinarith [hlin])
+      exact Real.exp_le_exp.2 (by linarith [hlin])
     calc |y| ^ k * Real.exp (-b * y ^ 2 + c.re * y)
         ≤ |y| ^ k * (Real.exp (c.re ^ 2 / (2 * b)) * Real.exp (-(b / 2) * y ^ 2)) :=
           mul_le_mul_of_nonneg_left hexp (by positivity)
@@ -1272,11 +1257,11 @@ private theorem gauge_pow_nonneg (x : Arr) (N : ℕ) : 0 ≤ gauge x ^ N := pow_
 
 private theorem abs_le_one_of_sq_add_sq (t s : ℝ) (h : t ^ 2 + s ^ 2 = 1) : |t| ≤ 1 := by
   rw [abs_le]
-  constructor <;> nlinarith [sq_nonneg s, sq_nonneg (t + 1), sq_nonneg (t - 1)]
+  constructor <;> linarith [sq_nonneg s, sq_nonneg (t + 1), sq_nonneg (t - 1)]
 
 private theorem abs_le_one_add_sq_add_sq (t s : ℝ) : |t| ≤ 1 + (t ^ 2 + s ^ 2) := by
   rw [abs_le]
-  constructor <;> nlinarith [sq_nonneg s, sq_nonneg (t + 1), sq_nonneg (t - 1)]
+  constructor <;> linarith [sq_nonneg s, sq_nonneg (t + 1), sq_nonneg (t - 1)]
 
 private theorem abs_col0_le_gauge {x : Arr} (hx : x 0 0 ^ 2 + x 1 0 ^ 2 = 1) (i : Fin 2) : |x i 0| ≤ gauge x := by
   have h1 : |x i 0| ≤ 1 := by
@@ -1646,7 +1631,7 @@ private theorem re_identity (hm : m.det ≠ 0) (a : ℝ) (x : Arr) (ρ : ℝ) :
   have hn : nm2 m ≠ 0 := (nm2_pos m hm).ne'
   have hpi : Real.pi ≠ 0 := Real.pi_pos.ne'
   simp only [alpha, beta, bb, qv, entries_apply, Aconst, Bfun, Cconst, REfree, Fin.sum_univ_two, Fin.sum_univ_three]
-  simp only [nm2, Fin.sum_univ_three] at hn ⊢
+  simp only [nm2] at hn ⊢
   field_simp
   ring
 
@@ -1829,7 +1814,7 @@ private theorem Aconst_pos (hm : m.det ≠ 0) : 0 < Aconst m := by
     exact hpos
   by_contra hcon
   have hcon' := not_lt.1 hcon
-  nlinarith [mul_le_mul_of_nonneg_right hcon' hn.le]
+  linarith [mul_le_mul_of_nonneg_right hcon' hn.le]
 
 private theorem gram_identity (hm : m.det ≠ 0) : (Aconst m * Cconst m - kconst m ^ 2) * nm2 m = m.det ^ 2 := by
   have hn : nm2 m ≠ 0 := (nm2_pos m hm).ne'
@@ -1849,7 +1834,7 @@ private theorem delta_pos (hm : m.det ≠ 0) : 0 < delta m := by
   have h1 : 0 < Aconst m * Cconst m - kconst m ^ 2 := by
     by_contra hcon
     have hcon' := not_lt.1 hcon
-    nlinarith [mul_le_mul_of_nonneg_right hcon' hn.le]
+    linarith [mul_le_mul_of_nonneg_right hcon' hn.le]
   unfold delta
   rw [sub_pos, div_lt_iff₀ hA]
   linarith
@@ -1882,7 +1867,7 @@ private theorem exists_poly_le_exp {ε : ℝ} (hε : 0 < ε) (M : ℕ) :
     rw [mul_pow, div_le_iff₀ (by positivity)] at h
     have hεM : 0 < ε ^ M := by positivity
     rw [div_mul_eq_mul_div, le_div_iff₀ hεM]
-    nlinarith [h]
+    linarith [h]
   have h1s : (1 + s) ^ M ≤ 2 ^ M * (1 + s ^ M) := by
     have hmax : 1 + s ≤ 2 * max 1 s := by
       have := le_max_left 1 s; have := le_max_right 1 s; linarith
@@ -2150,7 +2135,7 @@ private theorem exists_radial_profile
           mul_le_mul_of_nonneg_right hκ1 hW
         have e2 : κ * (x.det ^ 2)⁻¹ ≤ Real.pi * a ^ 2 / nm2 m / 2 * (x.det ^ 2)⁻¹ :=
           mul_le_mul_of_nonneg_right hκ2 hs
-        nlinarith [e1, e2]
+        linarith [e1, e2]
       calc ‖c x j‖ * Real.exp (Real.pi * Bfun m x ^ 2 / Aconst m)
           ≤ ((|x.det|⁻¹ * Real.exp (REfree m a x)) * (max K₀ 0 * gauge x ^ N)) *
               Real.exp (Real.pi * (Cconst m - delta m) * (x 0 1 ^ 2 + x 1 1 ^ 2)) :=
@@ -2219,7 +2204,7 @@ private theorem abs_det_inv_inv (θ : ℝ) (w : ℝ × ℝ) : |((unitArray θ w)
   rw [Matrix.det_nonsing_inv, Ring.inverse_eq_inv', abs_inv, inv_inv]
 
 private theorem abs_le_one_add_sq (x : ℝ) : |x| ≤ 1 + x ^ 2 := by
-  nlinarith [abs_nonneg x, sq_abs x, sq_nonneg (|x| - 1)]
+  linarith [abs_nonneg x, sq_abs x, sq_nonneg (|x| - 1)]
 
 private theorem bracket_le (θ : ℝ) (w : ℝ × ℝ) :
     1 + |(unitArray θ w)⁻¹ 0 0| + |(unitArray θ w)⁻¹ 0 1| + |(unitArray θ w)⁻¹ 1 0| + |(unitArray θ w)⁻¹ 1 1| +
@@ -2253,7 +2238,7 @@ private theorem bracket_le (θ : ℝ) (w : ℝ × ℝ) :
   have hc1 : |Real.cos θ| ≤ 1 := Real.abs_cos_le_one θ
   have hw1 : |w.1| ≤ 1 + w.1 ^ 2 := abs_le_one_add_sq w.1
   have hw2 : |w.2| ≤ 1 + w.2 ^ 2 := abs_le_one_add_sq w.2
-  have hS : |w.1| + |w.2| + 2 ≤ 4 * (1 + (w.1 ^ 2 + w.2 ^ 2)) := by nlinarith [sq_nonneg w.1, sq_nonneg w.2]
+  have hS : |w.1| + |w.2| + 2 ≤ 4 * (1 + (w.1 ^ 2 + w.2 ^ 2)) := by linarith [sq_nonneg w.1, sq_nonneg w.2]
   nlinarith [mul_nonneg he (sub_nonneg.2 hs1), mul_nonneg he (sub_nonneg.2 hc1), mul_nonneg he (sub_nonneg.2 hS),
     abs_nonneg w.1, abs_nonneg w.2]
 
@@ -3109,7 +3094,7 @@ private theorem chart_bound
       _ = |M₂| * |(u₃ + t).im| + |M₂| * |s.im| := by ring
   have hBK : 1 + |B' x₀| ≤ (1 + |K|) * (1 + Q) := by
     have : |B' x₀| ≤ |K| * (1 + Q) := hB.trans (by gcongr; exact le_abs_self K)
-    nlinarith [abs_nonneg K]
+    linarith [abs_nonneg K]
   have hsum : (∑ j : Fin (n + 1), ‖c x₀ j‖) * Real.exp (Real.pi * B' x₀ ^ 2 / A') ≤
       ((n : ℝ) + 1) * (|K| * (1 + Q) ^ N₀ * Real.exp (-(κ₀ * Q)) * Real.exp (-(κ₀ / x₀.det ^ 2))) := by
     rw [Finset.sum_mul]

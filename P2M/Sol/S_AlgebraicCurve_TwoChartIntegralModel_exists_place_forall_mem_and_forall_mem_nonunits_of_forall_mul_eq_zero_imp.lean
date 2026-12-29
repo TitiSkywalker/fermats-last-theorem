@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_and_mem_nonunits_iff_not_isUnit_of_isLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_mem_and_mem_nonunits_iff_not_isUnit_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_place_forall_mem_and_forall_mem_nonunits_of_forall_mul_eq_zero_imp
 
 set_option autoImplicit false
@@ -116,7 +121,7 @@ theorem solution
       obtain ⟨u, hu⟩ := isUnit_iff_exists_inv.mp (hDunit _ (hRP s hs0))
       have : (algebraMap R F s)⁻¹ = ((u : ↥D) : F) := by
         have h1 := congrArg (fun z : ↥D => (z : F)) hu
-        simp only [Subring.coe_mul, halgAD, OneMemClass.coe_one] at h1
+        simp only [halgAD, OneMemClass.coe_one] at h1
 
         have h2 : algebraMap R F (s : R) * (u : F) = 1 := h1
         exact (eq_inv_of_mul_eq_one_right h2).symm ▸ rfl

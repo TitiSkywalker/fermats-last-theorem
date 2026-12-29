@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.LinearAlgebra.FreeModule.PID
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_PeriodDatum_U_divisible
 
 set_option autoImplicit false

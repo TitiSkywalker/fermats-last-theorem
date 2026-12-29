@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_BaseChange
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_QuaternionAlgebra_BaseChange
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_linearMap_matrix_span_eq_top_forall_exists_algHom_of_isAlgClosed
 
 set_option autoImplicit false
@@ -270,7 +273,7 @@ theorem charZero_case :
   have h₃ : algebraMap ℚ k b = (b : k) := by simp
   let jB : ℍ[ℚ, a, b] →ₐ[ℚ] ℍ[k, (a : k), (b : k)] := QuaternionAlgebra.mapOfAlgebraMapEq h₁ h₂ h₃
   have jB_apply : ∀ x : ℍ[ℚ, a, b], jB x = ⟨(x.re : k), (x.imI : k), (x.imJ : k), (x.imK : k)⟩ := fun x => by
-    simp [jB, QuaternionAlgebra.mapOfAlgebraMapEq_apply]
+    simp [jB]
   obtain ⟨x₀, hx₀, hx₀u⟩ := exists_ne_zero_not_isUnit k (a : k) (b : k) hak
   obtain ⟨e⟩ := QuaternionAlgebra.nonempty_algEquiv_matrix_of_ne_zero_of_not_isUnit hak hbk x₀ hx₀ hx₀u
 

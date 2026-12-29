@@ -1,51 +1,28 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
-import Theorems.Thm_AutomorphicForm_archHeight_glArch_centralScalar_mul
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_nonneg_and_tsupport_subset_and_conj_invariant_and_flat
-import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_exists_mem_cuspClasses_levelOne_of_mem_cuspClasses_principalLevel
-import Theorems.Thm_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_AutomorphicForm_isCuspidalFn_rightConv
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
-import Theorems.Thm_AutomorphicForm_norm_tsum_sub_average_le_mul_inv_archHeight_pow_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_NumberField_SiegelVolume
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
+public import Theorems.Thm_AutomorphicForm_archHeight_glArch_centralScalar_mul
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_exists_isArchTestFactor_nonneg_and_tsupport_subset_and_conj_invariant_and_flat
+public import Theorems.Thm_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_exists_mem_cuspClasses_levelOne_of_mem_cuspClasses_principalLevel
+public import Theorems.Thm_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
+public import Theorems.Thm_AutomorphicForm_isCuspidalFn_rightConv
+public import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_level_isArithGenuineCuspRealizable_of_continuous_cuspidal_heckeEigen_rat
@@ -438,7 +415,7 @@ attribute [local instance] NumberField.AdelicHaar.glBorel NumberField.AdelicHaar
 private theorem exists_ne_zero_of_unipotentAverage_ne_zero {f : AdelicGL2 (𝓞 ℚ) ℚ → ℂ} {x y : AdelicGL2 (𝓞 ℚ) ℚ}
     (h : unipotentAverage f x y ≠ 0) : ∃ t : AdeleRing (𝓞 ℚ) ℚ, f (x⁻¹ * unipotentGL2 t * y) ≠ 0 := by
   by_contra hcon
-  simp only [not_exists, ne_eq, not_not] at hcon
+  simp only [not_exists, not_not] at hcon
   apply h
   simp only [unipotentAverage, hcon, integral_zero, mul_zero]
 
@@ -497,7 +474,7 @@ private theorem continuous_unipotentGL2 :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+      simp <;> first | exact continuous_const | exact continuous_id
   · have h : ∀ t : AdeleRing (𝓞 ℚ) ℚ,
         (((unipotentGL2 t)⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) =
           !![1, -t; 0, 1] :=
@@ -642,7 +619,7 @@ private theorem ideleNorm_det_unipotentGL2 (t : AdeleRing (𝓞 ℚ) ℚ) :
   have h : Matrix.GeneralLinearGroup.det (unipotentGL2 t) = 1 := by
     apply Units.ext
     show Matrix.det !![(1 : AdeleRing (𝓞 ℚ) ℚ), t; 0, 1] = 1
-    simp [Matrix.det_fin_two_of]
+    simp
   rw [h, ideleNorm_one']
 
 private theorem mul_mem_detSlab_iff (e₁ e₂ : ℝ) {g : AdelicGL2 (𝓞 ℚ) ℚ}
@@ -769,7 +746,7 @@ private theorem globalPoints_unipotentGL2 (β : ℚ) :
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [globalPoints, Matrix.GeneralLinearGroup.map_apply]
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipotentGL2_mul_comm (t s : AdeleRing (𝓞 ℚ) ℚ) :
     unipotentGL2 t * unipotentGL2 s = unipotentGL2 s * unipotentGL2 t := by
@@ -806,7 +783,7 @@ private theorem injective_globalPoints_comp_unipotentGL2Hom :
   haveI : Nontrivial (InfiniteAdeleRing ℚ) := inferInstanceAs (Nontrivial ((v : InfinitePlace ℚ) → v.Completion))
   haveI : Nontrivial (AdeleRing (𝓞 ℚ) ℚ) :=
     inferInstanceAs (Nontrivial (InfiniteAdeleRing ℚ × FiniteAdeleRing (𝓞 ℚ) ℚ))
-  exact Multiplicative.toAdd.injective ((algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)).injective (by simpa using h2))
+  exact Multiplicative.toAdd.injective ((algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)).injective (h2))
 
 private noncomputable def rationalUnipotentEquiv :
     ℚ ≃ ((globalPoints (𝓞 ℚ) ℚ).comp (unipotentGL2Hom (R := ℚ))).range :=
@@ -1050,7 +1027,7 @@ private theorem norm_entry_mul_norm_entry_le_rowNormSq (A : Matrix (Fin 2) (Fin 
   unfold rowNormSq
   have h0 := norm_nonneg (A 1 0)
   have h1 := norm_nonneg (A 1 1)
-  fin_cases k <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
+  fin_cases k <;> fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one] <;>
     nlinarith [sq_nonneg (‖A 1 0‖ - ‖A 1 1‖)]
 
 private theorem exists_norm_inv_entry_eq (g : GL (Fin 2) K) (i : Fin 2) :
@@ -1058,8 +1035,8 @@ private theorem exists_norm_inv_entry_eq (g : GL (Fin 2) K) (i : Fin 2) :
       = ‖(g : Matrix (Fin 2) (Fin 2) K).det‖⁻¹ * ‖(g : Matrix (Fin 2) (Fin 2) K) 1 k‖ := by
   rw [Matrix.coe_units_inv]
   fin_cases i
-  · exact ⟨1, by simp [Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv', norm_mul, norm_inv]⟩
-  · exact ⟨0, by simp [Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv', norm_mul, norm_inv]⟩
+  · exact ⟨1, by simp [Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv', norm_mul]⟩
+  · exact ⟨0, by simp [Matrix.inv_def, Matrix.adjugate_fin_two, norm_mul, norm_inv]⟩
 
 private theorem norm_inv_entry_mul_entry_le (g : GL (Fin 2) K) (i j : Fin 2) :
     ‖((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i 0 * (g : Matrix (Fin 2) (Fin 2) K) 1 j‖
@@ -1169,7 +1146,7 @@ theorem conjMatrix_mul_self (x : AdelicGL2 (𝓞 ℚ) ℚ) (t : AdeleRing (𝓞 
           = (1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) 1 0 := by
       rw [Units.mul_inv]
     rw [Matrix.mul_apply] at h
-    simpa [dotProduct, Matrix.one_apply] using h
+    simpa [Matrix.one_apply] using h
   unfold conjMatrix
   rw [Matrix.smul_mul, Matrix.mul_smul, Matrix.vecMulVec_mul_vecMulVec, hdot, zero_smul]
   ext i j
@@ -1184,7 +1161,7 @@ private theorem coe_inv_mul_unipotentGL2_mul (x : AdelicGL2 (𝓞 ℚ) ℚ) (t :
   ext i j
   fin_cases i <;> fin_cases j
   · have e := congrFun (congrFun hinv 0) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e
+    simp [Matrix.mul_apply] at e
     simp [Matrix.mul_apply, Fin.sum_univ_two, conjMatrix_apply]
     linear_combination e
   · have e := congrFun (congrFun hinv 0) 1
@@ -1196,8 +1173,8 @@ private theorem coe_inv_mul_unipotentGL2_mul (x : AdelicGL2 (𝓞 ℚ) ℚ) (t :
     simp [Matrix.mul_apply, Fin.sum_univ_two, conjMatrix_apply]
     linear_combination e
   · have e := congrFun (congrFun hinv 1) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e
-    simp [Matrix.mul_apply, Fin.sum_univ_two, conjMatrix_apply]
+    simp [Matrix.mul_apply] at e
+    simp [Matrix.mul_apply, conjMatrix_apply]
     linear_combination e
 
 private theorem archComponent_glArch_apply (x : AdelicGL2 (𝓞 ℚ) ℚ) (v : InfinitePlace ℚ) (i j : Fin 2) :
@@ -1928,7 +1905,7 @@ private theorem componentAt_mem_integralSubgroup_of_mem_levelOne {N : Ideal (�
     componentAt F v x ∈ integralSubgroup (v.adicCompletionIntegers F) (v.adicCompletion F) := by
   have hx' : glFin (𝓞 F) F x ∈ finiteLevelOne (𝓞 F) F N := hx
   refine mem_integralSubgroup_of_entries F v _ (fun i j => ?_) (fun i j => ?_)
-  · simp only [componentAt, MonoidHom.comp_apply, finComponent_apply]
+  · simp only [componentAt, finComponent_apply]
     exact hx'.1.integral i j v
   · have hinv : ((componentAt F v x)⁻¹ : GL (Fin 2) (v.adicCompletion F)) =
         finComponent (𝓞 F) F v ((glFin (𝓞 F) F x)⁻¹) := by
@@ -2396,9 +2373,9 @@ private theorem glBox_mem_nhds_one (A : Fin 2 → Fin 2 → Set R)
     (hA : ∀ i j, A i j ∈ 𝓝 ((1 : Matrix (Fin 2) (Fin 2) R) i j)) :
     {g : GL (Fin 2) R | ∀ i j, g.val i j ∈ A i j ∧ (g⁻¹).val i j ∈ A i j} ∈ 𝓝 (1 : GL (Fin 2) R) := by
   have hval : ∀ i j, ∀ᶠ g : GL (Fin 2) R in 𝓝 1, g.val i j ∈ A i j := fun i j =>
-    (Units.continuous_val.matrix_elem i j).continuousAt.preimage_mem_nhds (by simpa using hA i j)
+    (Units.continuous_val.matrix_elem i j).continuousAt.preimage_mem_nhds (hA i j)
   have hinv : ∀ i j, ∀ᶠ g : GL (Fin 2) R in 𝓝 1, (g⁻¹).val i j ∈ A i j := fun i j =>
-    (Units.continuous_coe_inv.matrix_elem i j).continuousAt.preimage_mem_nhds (by simpa using hA i j)
+    (Units.continuous_coe_inv.matrix_elem i j).continuousAt.preimage_mem_nhds (hA i j)
   exact eventually_all.2 fun i => eventually_all.2 fun j => (hval i j).and (hinv i j)
 
 end Generic
@@ -2624,8 +2601,7 @@ private theorem congruenceSet_eq_preimage :
     congruenceSet K v N = (Units.embedProduct (Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) ⁻¹'
       (congruentMatrices K v N ×ˢ (MulOpposite.op '' congruentMatrices K v N)) := by
   ext g
-  simp only [congruenceSet, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
-    Set.mem_image]
+  simp only [congruenceSet, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   constructor
   · rintro ⟨h1, h2⟩
     exact ⟨h1, _, h2, rfl⟩
@@ -2853,7 +2829,7 @@ private theorem commute_embedAt_of_componentAt_eq_one {z : AdelicGL2 (𝓞 F) F}
   · intro w
     by_cases hw : w = v
     · rw [hw]
-      simp only [h1, map_mul, hz, componentAt_embedAt, one_mul, mul_one]
+      simp only [h1, map_mul, hz, one_mul, mul_one]
     · simp only [map_mul, finComponent_glFin_embedAt_of_ne F v (hw := hw), one_mul, mul_one]
 
 private def stripAt (x : AdelicGL2 (𝓞 F) F) : AdelicGL2 (𝓞 F) F := x * (embedAt F v (componentAt F v x))⁻¹
@@ -2902,7 +2878,7 @@ private theorem weylLocal_mem : weylLocal F v ∈ integralSubgroup (v.adicComple
 
 private theorem coe_weylLocal : (weylLocal F v : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) = !![0, 1; 1, 0] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [weylLocal, weylIntegral, Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp [weylLocal, weylIntegral]
 
 private theorem componentAt_weyl : componentAt F v (weyl (𝓞 F) F) = weylLocal F v := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
@@ -2993,7 +2969,7 @@ private theorem coe_weylLocal_inv :
       !![0, 1; 1, 0] := by
   rw [weylLocal, ← map_inv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [weylIntegral, Matrix.GeneralLinearGroup.map]
+  fin_cases i <;> fin_cases j <;> simp [weylIntegral]
 
 private theorem coe_weylLocal_inv_mul_mul_weylLocal (c : GL (Fin 2) (v.adicCompletion F)) (i j : Fin 2) :
     (((weylLocal F v)⁻¹ * c * weylLocal F v : GL (Fin 2) (v.adicCompletion F)) :
@@ -3016,13 +2992,13 @@ private theorem coe_componentAt_mem_congruentMatrices_of_mem_principalLevel {N :
     rw [hy', map_mul, map_mul, map_inv, componentAt_weyl]
   obtain ⟨h01, h00⟩ := componentAt_lower_of_mem_levelOne F v hy
   rw [hc, coe_weylLocal_inv_mul_mul_weylLocal] at h01 h00
-  simp only [sub_self, sub_zero] at h01 h00
+  simp only [sub_self] at h01 h00
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using h00
-  · simpa using h01
-  · simpa using h10
-  · simpa using h11
+  · exact h00
+  · exact h01
+  · exact h10
+  · exact h11
 
 private theorem componentAt_mem_congruenceSet_of_mem_principalLevel {N : Ideal (𝓞 F)} {x : AdelicGL2 (𝓞 F) F}
     (hx : x ∈ principalLevel (𝓞 F) F N) : componentAt F v x ∈ congruenceSet F v N := by
@@ -3254,7 +3230,7 @@ private theorem glArch_stripAt (v : HeightOneSpectrum (𝓞 F)) (y : AdelicGL2 (
 private theorem componentAt_stripAt_of_ne (v : HeightOneSpectrum (𝓞 F)) (y : AdelicGL2 (𝓞 F) F)
     {w : HeightOneSpectrum (𝓞 F)} (hw : w ≠ v) : componentAt F w (stripAt F v y) = componentAt F w y := by
   have h1 : componentAt F w (embedAt F v (componentAt F v y)) = 1 := by
-    simp only [componentAt, MonoidHom.comp_apply]
+    simp only [componentAt]
     exact finComponent_glFin_embedAt_of_ne F v _ hw
   rw [stripAt, map_mul, map_inv, h1, inv_one, mul_one]
 
@@ -3337,7 +3313,7 @@ private theorem rightConv_ne_zero_of_forall_norm_sub_lt {h f : AdelicGL2 (𝓞 F
   intro hzero
   rw [hzero, zero_sub, norm_neg, norm_mul, Complex.norm_of_nonneg hc.le] at hnorm
   have hpos : 0 < ‖h g₀‖ := norm_pos_iff.mpr hg₀
-  nlinarith [hnorm, mul_pos hpos hc]
+  linarith [hnorm, mul_pos hpos hc]
 
 variable (F)
 
@@ -3368,7 +3344,7 @@ private theorem exists_level_exists_isUnitFactorizableAt_rightConv_ne_zero (S₁
   refine rightConv_ne_zero_of_forall_norm_sub_lt hcont hfc hfs hfreal hfpos hg₀ fun y hy => ?_
   obtain ⟨hyarch, hyunit, hycong⟩ := hfsupp y hy
   have hyint : ∀ v, componentAt F v y ∈ localIntegralSet F v := fun v => by
-    simp only [componentAt, MonoidHom.comp_apply]
+    simp only [componentAt]
     exact hyunit v
 
   obtain ⟨y', hy', harch, hone, hsame⟩ := exists_strip hsph g₀ (T \ S₁) (fun v hv => (Finset.mem_sdiff.mp hv).2) y

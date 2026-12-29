@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_smooth_pullbackFst_comp_of_forall_iff_exists_torus_of_flat
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_smooth_pullbackFst_comp_of_forall_iff_exists_torus_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

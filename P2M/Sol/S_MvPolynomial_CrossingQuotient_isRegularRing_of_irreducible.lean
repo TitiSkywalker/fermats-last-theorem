@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingQuotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_isRegularRing_of_irreducible
 
 set_option autoImplicit false
@@ -105,7 +111,7 @@ theorem isRegularLocalRing_of_mem_of_ker_eq_span [IsDomain A] {D : Type*} [CommR
   by_cases hPz : P = Ideal.span {z}
   ·
     have hreg := isRegularLocalRing_of_span_eq (Ideal.span {z}) {z} (by simp)
-      (by simpa using one_le_height_of_bot_lt (Ideal.span {z}) hbot)
+      (one_le_height_of_bot_lt (Ideal.span {z}) hbot)
     subst hPz
     exact hreg
   ·
@@ -160,7 +166,7 @@ theorem exists_normalForm (f : CrossingQuotient R t) :
         conv_lhs => rw [← Polynomial.X_mul_divX_add Q]
         simp only [map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C]
       rw [map_mul, hPQ]
-      simp only [Fin.zero_eta, Fin.isValue, map_add, map_mul, Polynomial.aeval_X,
+      simp only [Fin.zero_eta, map_add, map_mul, Polynomial.aeval_X,
         Polynomial.aeval_C]
       rw [hQ]
       linear_combination (Polynomial.aeval 𝔶 Q.divX * 𝔶 + (algebraMap R _ (Q.coeff 0))) * hxy
@@ -253,10 +259,10 @@ theorem ker_branchY : RingHom.ker (branchY t) = Ideal.span {𝔵} := by
     have hq : q.map (algebraMap R (Resid t)) = 0 := by
       ext n
       have := congrArg (fun g => Polynomial.coeff g (n+1)) hf
-      simpa [Polynomial.coeff_C, Polynomial.coeff_X_mul] using this
+      simpa [Polynomial.coeff_X_mul] using this
     have hp0 : algebraMap R (Resid t) (p.coeff 0) = 0 := by
       have := congrArg (fun g => Polynomial.coeff g 0) hf
-      simpa [hq] using this
+      simpa using this
     rw [Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem,
       Ideal.mem_span_singleton'] at hp0
     obtain ⟨a, ha⟩ := hp0

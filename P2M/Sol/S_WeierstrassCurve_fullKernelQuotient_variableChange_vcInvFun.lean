@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_fullKernelQuotient_variableChange_vcInvFun
 
 set_option autoImplicit false
@@ -178,11 +183,10 @@ theorem main :
   · rfl
   · rfl
   · simp only [veluQuotientOfSums, variableChange_a₄, variableChange_a₁, variableChange_a₂,
-      variableChange_a₃, Units.val_inv_eq_inv_val]
+      variableChange_a₃]
     ring
   · simp only [veluQuotientOfSums, variableChange_a₆, variableChange_a₁, variableChange_a₂,
-      variableChange_a₃, variableChange_a₄, WeierstrassCurve.b₂,
-      Units.val_inv_eq_inv_val]
+      variableChange_a₃, variableChange_a₄, WeierstrassCurve.b₂]
     ring
 
 end Sums

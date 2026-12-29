@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Theorems.Thm_ModularCurve_relfinrank_x1HeckeCompositum_eq_mul
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
-import Theorems.Thm_AlgebraicCurve_Pic0_correspondence_correspondence_comm
-import Theorems.Thm_AlgebraicCurve_finrankAlong_eq_relfinrank_fieldRange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Theorems.Thm_ModularCurve_relfinrank_x1HeckeCompositum_eq_mul
+public import Theorems.Thm_AlgebraicCurve_hasPrincipalDivisors_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
+public import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
+public import Theorems.Thm_AlgebraicCurve_Pic0_correspondence_correspondence_comm
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_eq_relfinrank_fieldRange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeOperatorOneBar_comm
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularCurve.JH.torsionGaloisRep_apply CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one
@@ -325,7 +328,7 @@ section Groups
 variable (M : ℕ)
 
 theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_mem_Gamma1_inf_Gamma0 (t : ℕ) : ModularGroup.T ∈ Gamma1 M ⊓ Gamma0 t := by
   refine ⟨T_mem_Gamma1 M, ?_⟩
@@ -956,5 +959,5 @@ theorem solution (M : ℕ) [NeZero M] (ℓ ℓ' : Nat.Primes) :
     · exact Or.inl h
     · exact Or.inr ((Nat.coprime_primes ℓ.2 ℓ'.2).mpr h)
   refine LinearMap.ext fun x => ?_
-  simp only [Module.End.mul_apply, ModularCurve.heckeOperatorOneBar_apply]
+  simp only [Module.End.mul_apply]
   exact X1HeckeCommMain.heckeOperatorOneAlong_comm (AlgebraicClosure ℚ) M ℓ ℓ' hℓ x

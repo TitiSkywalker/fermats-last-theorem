@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_DegeneracyTower
-import Theorems.Thm_ModularCurve_heckeDivBar_heckeDivBar_of_heckeExchangeAt
-import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_congr
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_DegeneracyTower
+public import Theorems.Thm_ModularCurve_heckeDivBar_heckeDivBar_of_heckeExchangeAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeDivBar_comm_of_heckeExchangeAt
 
 set_option autoImplicit false

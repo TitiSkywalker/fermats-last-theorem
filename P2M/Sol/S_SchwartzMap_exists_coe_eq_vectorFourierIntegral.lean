@@ -1,16 +1,22 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import P2M.Util
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.Fourier.Inversion
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SchwartzMap_exists_coe_eq_vectorFourierIntegral
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem exists_schwartz_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) :
     SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)).symm g'
   refine ⟨g, fun ξ => ?_⟩
   rw [piFourierIntegral_eq_fourier_euclidean]
-  simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+  simp only [g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
   rfl
 
 end PiFourier
@@ -96,9 +102,9 @@ theorem vectorFourierIntegral_eq_smul_piFourierIntegral
         ZSpan.map_fundamentalDomain]
       congr 1
       ext i j
-      simp [Module.Basis.map_apply, Pi.basisFun_apply, Pi.single_apply, eq_comm]
+      simp [Module.Basis.map_apply, Pi.single_apply, eq_comm]
     rw [this, ZSpan.fundamentalDomain_pi_basisFun]
-    simp [volume_pi, Measure.pi_pi, Real.volume_Ico]
+    simp [volume_pi, Real.volume_Ico]
   have hμF : μ.real (ZSpan.fundamentalDomain b) = c := by
     rw [Measure.real, hμν, Measure.smul_apply, hνF, ENNReal.smul_def, smul_eq_mul, mul_one,
       ENNReal.coe_toReal]
@@ -144,7 +150,7 @@ theorem solution
 
   let h : SchwartzMap (ι → ℝ) ℂ := SchwartzMap.compCLMOfContinuousLinearEquiv ℝ A f
   have hh : ∀ v, h v = f (b.equivFun.symm v) := fun v => by
-    simp only [h, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+    simp only [h, Function.comp_apply]
     rfl
   obtain ⟨g₀, hg₀⟩ := exists_schwartz_piFourierIntegral h
   refine ⟨((μ.real (ZSpan.fundamentalDomain b) : ℝ) : ℂ)

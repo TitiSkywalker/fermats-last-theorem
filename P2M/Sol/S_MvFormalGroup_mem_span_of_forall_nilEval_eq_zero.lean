@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
 
 set_option autoImplicit false

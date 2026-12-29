@@ -1,10 +1,16 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_nonempty_tateModule_basis_of_abelJacobiCard
 
 set_option Elab.async false
+set_option Elab.async true
 
 namespace H2
 
@@ -76,7 +82,7 @@ private theorem exists_indep_tuple_torsionBy_one [Fact p.Prime]
   obtain ⟨v, hv⟩ := exists_tuple_of_card_eq_pow (p := p) h1
   refine ⟨fun i => (v i : M), fun i => (v i).2, fun a ha => hv a (Subtype.ext ?_)⟩
   rw [AddSubmonoidClass.coe_finsetSum]
-  simp only [coe_smul_of_tower, Submodule.coe_zero]
+  simp only [Submodule.coe_zero]
   exact ha
 
 private theorem exists_tuple' [Fact p.Prime]

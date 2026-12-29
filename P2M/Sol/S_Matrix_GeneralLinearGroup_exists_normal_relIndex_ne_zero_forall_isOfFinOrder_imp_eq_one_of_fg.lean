@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero
-import Theorems.Thm_Matrix_GeneralLinearGroup_eq_one_of_isOfFinOrder_of_forall_sub_one_mem_of_ne
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FiniteType_exists_isMaximal_natCast_mem_of_ne_of_charZero
+public import Theorems.Thm_Matrix_GeneralLinearGroup_eq_one_of_isOfFinOrder_of_forall_sub_one_mem_of_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_normal_relIndex_ne_zero_forall_isOfFinOrder_imp_eq_one_of_fg
 
 set_option autoImplicit false

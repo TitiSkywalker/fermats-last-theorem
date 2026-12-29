@@ -1,50 +1,38 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
 
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_finite_subgroup_forall_mem_iff_exists_isLevelAutAt_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_of_mem_gamma0_of_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_coeffEmb_jq_mem_and_mem_chartAlgFin_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand_of_one_lt
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_coeffEmb_mem_maximalIdeal_iff_residue_eq_zero_of_forall_aeval_jqNModC_mem
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_coeffEmb_mem_chartAlgFin_of_mem_integers_of_cuspRegular_of_not_dvd
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_mem_and_apply_eq_of_isLevelAutAt_of_mem_Gamma_of_exists_ringHom
-import Theorems.Thm_ModularCurve_qExpand_coeffEmb_mem_laurentBaseChange_xHFunctionField_of_mem_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
-import Theorems.Thm_ModularCurve_FullLevel_pernodeConclusion_of_pernodeHyps_of_rigidDescentHyps
-import Theorems.Thm_Subring_exists_forall_algEquiv_apply_eq_and_forall_mem_and_not_mem_valuationSubring
-import Theorems.Thm_ModularCurve_FullLevel_levelLaws_trace_of_igusaBranch_of_rigidChart
-import Theorems.Thm_ModularCurve_FullLevel_exists_residuallyTranscendental_trace_of_igusaBranch_of_rigidChart
-import Theorems.Thm_ModularCurve_FullLevel_exists_invariant_notMem_of_endChartPole_of_rigidChart
-import Definitions.Def_AdicCompletionLocalRing
-import Definitions.Def_ModularCurve_RigidDescentHyps
-import Definitions.Def_ModularCurve_PernodeHyps
-import Definitions.Def_ModularCurve_PernodeConclusion
-import P2M.Util
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isLevelAutAt_unique_mul_one_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_finite_subgroup_forall_mem_iff_exists_isLevelAutAt_of_exists_ringHom
+public import Theorems.Thm_ModularCurve_FullLevel_qExpand_coeffEmb_jq_mem_and_mem_chartAlgFin_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_mem_chartAlgFin_and_forall_mem_chartAlgInf_exists_mul_mem_of_coe_eq_coeffEmb_jq_qExpand_of_one_lt
+public import Theorems.Thm_Algebra_IsInvariant_moduleFinite_and_finiteType_of_finiteType
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+public import Theorems.Thm_ValuationSubring_forall_monic_aeval_not_mem_maximalIdeal_iff_of_isIntegral_adjoin
+public import Theorems.Thm_ModularCurve_FullLevel_qExpand_coeffEmb_mem_maximalIdeal_iff_residue_eq_zero_of_forall_aeval_jqNModC_mem
+public import Theorems.Thm_ModularCurve_FullLevel_qExpand_coeffEmb_mem_chartAlgFin_of_mem_integers_of_cuspRegular_of_not_dvd
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
+public import Theorems.Thm_ModularCurve_FullLevel_map_mem_chartAlgFin_of_isLevelAutAt_of_mem_Gamma0
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_finiteDimensional_adjoin_simple_of_transcendental_of_essFiniteType
+public import Theorems.Thm_ModularCurve_FullLevel_pernodeConclusion_of_pernodeHyps_of_rigidDescentHyps
+public import Theorems.Thm_Subring_exists_forall_algEquiv_apply_eq_and_forall_mem_and_not_mem_valuationSubring
+public import Theorems.Thm_ModularCurve_FullLevel_levelLaws_trace_of_igusaBranch_of_rigidChart
+public import Theorems.Thm_ModularCurve_FullLevel_exists_residuallyTranscendental_trace_of_igusaBranch_of_rigidChart
+public import Theorems.Thm_ModularCurve_FullLevel_exists_invariant_notMem_of_endChartPole_of_rigidChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_pernodeConclusion_traces_of_rigidDescentHyps
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField
 attribute [-instance] AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -102,7 +90,7 @@ theorem isUnit_mk_iff {K : Type} [Field K] (O : Subring K) (x : K) (hx : x ∈ O
     refine ⟨((u⁻¹ : (↥O)ˣ) : ↥O), ((u⁻¹ : (↥O)ˣ) : ↥O).2, ?_⟩
     have h := congrArg (fun z : ↥O => (z : K)) u.mul_inv
     rw [hu] at h
-    simpa using h
+    exact h
   · rintro ⟨y, hy, hxy⟩
     exact IsUnit.of_mul_eq_one (b := (⟨y, hy⟩ : ↥O)) (Subtype.ext hxy)
 
@@ -384,7 +372,7 @@ theorem exists_invariant_split {k K : Type} [Field k] [Field K] [Algebra k K]
     rw [map_prod]
     refine Fintype.prod_equiv (Equiv.mulLeft (⟨ρ, hρ⟩ : ↥G)) _ _ ?_
     intro σ
-    simp [AlgEquiv.mul_apply]
+    simp
   · intro hfW
     rw [mem_maximalIdeal_iff_lt, map_prod]
 
@@ -396,7 +384,7 @@ theorem exists_invariant_split {k K : Type} [Field k] [Field K] [Algebra k K]
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ (1 : ↥G))]
     have hrest : ∏ σ ∈ Finset.univ.erase (1 : ↥G), W.valuation ((σ : K ≃ₐ[k] K) b₀) ≤ 1 :=
       Finset.prod_le_one' fun σ _ => hle1 σ
-    have h1 : W.valuation (((1 : ↥G) : K ≃ₐ[k] K) b₀) < 1 := by simpa using hb1
+    have h1 : W.valuation (((1 : ↥G) : K ≃ₐ[k] K) b₀) < 1 := hb1
     rw [mul_comm]
     exact mul_lt_one_of_lt_of_le h1 hrest
   · intro hfX hm
@@ -536,7 +524,7 @@ theorem exists_invariant_cosplit {k K : Type} [Field k] [Field K] [Algebra k K]
       have hyy1 : (σ : K ≃ₐ[k] K) h * ((((u⁻¹ : (↥W)ˣ) : ↥W)) : K) = 1 := by
         have e := congrArg (fun z : ↥W => (z : K)) u.mul_inv
         rw [hu] at e
-        simpa using e
+        exact e
       set yy : K := ((((u⁻¹ : (↥W)ˣ) : ↥W)) : K) with hyydef
       have : (σ : K ≃ₐ[k] K) f = (σ : K ≃ₐ[k] K) g * yy := by
         have e : (σ : K ≃ₐ[k] K) f * (σ : K ≃ₐ[k] K) h = (σ : K ≃ₐ[k] K) g := by rw [← map_mul, hfh]
@@ -582,7 +570,7 @@ theorem exists_invariant_cosplit {k K : Type} [Field k] [Field K] [Algebra k K]
     rw [map_prod]
     refine Fintype.prod_equiv (Equiv.mulLeft (⟨ρ, hρ⟩ : ↥G)) _ _ ?_
     intro σ
-    simp [AlgEquiv.mul_apply]
+    simp
   · intro hu
     have hbu : ¬ IsUnit (⟨b₀, hBO _ b.2⟩ : ↥O) := (hmem𝔮 b).mp hb𝔮
     apply hbu
@@ -740,7 +728,7 @@ theorem completion_pack
     have hprod : ((q : ℕ) : AlgebraicClosure ℚ) * ((((u⁻¹ : (↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))))ˣ) : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) : ↥k₀) : AlgebraicClosure ℚ) = 1 := by
       have e := congrArg (fun z : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) => ((z : ↥k₀) : AlgebraicClosure ℚ)) u.mul_inv
       rw [hu] at e
-      simpa using e
+      exact e
     have h2 : A.valuation ((((u⁻¹ : (↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))))ˣ) : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) : ↥k₀) : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr hinvA
     have := mul_lt_one_of_lt_of_le hq1 h2
     rw [← map_mul, hprod, map_one] at this
@@ -810,7 +798,7 @@ theorem exists_frac_invariants {k K : Type} [Field k] [Field K] [Algebra k K]
   have hDfix : ∀ ρ : K ≃ₐ[k] K, ρ ∈ G → ρ D = D := by
     intro ρ hρ
     rw [hD, map_prod]
-    exact Fintype.prod_equiv (Equiv.mulLeft (⟨ρ, hρ⟩ : ↥G)) _ _ (fun σ => by simp [AlgEquiv.mul_apply])
+    exact Fintype.prod_equiv (Equiv.mulLeft (⟨ρ, hρ⟩ : ↥G)) _ _ (fun σ => by simp)
 
   have hsplit : D = h * ∏ σ ∈ (Finset.univ.erase (1 : ↥G)), (σ : K ≃ₐ[k] K) h := by
     rw [hD, ← Finset.mul_prod_erase Finset.univ (fun σ : ↥G => (σ : K ≃ₐ[k] K) h) (Finset.mem_univ (1 : ↥G))]
@@ -1247,7 +1235,7 @@ theorem solution
     obtain ⟨⟨a, b⟩, hab⟩ := hob13
     refine ⟨(a : ↥Kℓ), (b : ↥Kℓ), hCO a, hCO b, ?_, ?_⟩
     · exact fun h0 => (mem_nonZeroDivisors_iff_ne_zero.mp b.2) (Subtype.ext h0)
-    · simpa using hab
+    · exact hab
   have hN4frac := fun (Bx : Subalgebra ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) ↥Kℓ) (hBxG : ∀ σ : ↥Kℓ ≃ₐ[↥k₀] ↥Kℓ, σ ∈ G → ∀ f : ↥Kℓ, f ∈ Bx → σ f ∈ Bx)
       (hBxO : ∀ f : ↥Kℓ, f ∈ Bx → f ∈ Õ) hloc =>
     S3C4Glue.exists_frac_invariants G hGfin' K₀ hK₀ Bx.toSubring (fun σ hσ f hf => hBxG σ hσ f hf) Õ hBxO hloc hfracO

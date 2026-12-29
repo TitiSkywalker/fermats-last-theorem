@@ -1,20 +1,15 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_finsum_borel_div_mem_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
-import Theorems.Thm_NumberField_TateGlobal_exists_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_mul_log
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_apply_eq_ideleNorm_rpow_of_continuous_of_trivial
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_finsum_borel_div_mem_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
+public import Theorems.Thm_NumberField_TateGlobal_exists_measure_fundamentalDomain_inter_ideleNorm_Icc_eq_mul_log
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_apply_eq_ideleNorm_rpow_of_continuous_of_trivial
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_sigmaAdelicAct
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_norm_setIntegral_mul_finsum_borel_div_mem_sub_constantTerm_centralScalar_mul_le_inv_adelicHeight_pow
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 
@@ -54,7 +49,7 @@ theorem det_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
 theorem det_unipotentGL2 (t : AdeleRing (𝓞 L) L) :
     Matrix.GeneralLinearGroup.det (AutomorphicForm.unipotentGL2 t) = 1 := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+  simp [Matrix.GeneralLinearGroup.val_det_apply]
 
 theorem ideleNorm_det_arg (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
     (x y : AutomorphicForm.AdelicGL2 (𝓞 L) L) (γ : GL (Fin 2) L) :
@@ -232,7 +227,7 @@ theorem main
       by_contra hne
       exact key _ hne (ideleNorm_det_diag D σ x γ z)
     · rw [hCTf]
-      simp only [AutomorphicForm.constantTerm, AutomorphicForm.constantTermIntegrand]
+      simp only [AutomorphicForm.constantTerm]
       refine integral_eq_zero_of_ae (ae_of_all _ fun t => ?_)
       refine finsum_mem_of_eqOn_zero fun γ _ => ?_
       by_contra hne

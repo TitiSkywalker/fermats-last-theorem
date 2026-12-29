@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -132,7 +138,7 @@ theorem euclidStep_injOn (N : ℕ) :
   obtain ⟨h1, h2, h3, h4⟩ :
       x.1 - x.2.2.1 = y.1 - y.2.2.1 ∧ x.2.1 = y.2.1 ∧ x.2.2.1 = y.2.2.1 ∧
         x.2.1 + x.2.2.2 = y.2.1 + y.2.2.2 := by
-    simpa [euclidStep, Prod.ext_iff] using h
+    simpa [euclidStep] using h
   have hx1 : x.1 = y.1 := by omega
   have hx2 : x.2.2.2 = y.2.2.2 := by omega
   have e2 : x.2.2 = y.2.2 := Prod.ext h3 hx2

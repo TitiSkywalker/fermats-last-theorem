@@ -1,9 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_comp_eq_of_frobTwist_neg_one_sections
 
 set_option autoImplicit false
@@ -80,12 +86,12 @@ theorem solution
       FakeEllipticCurve.Rigidification.residueLeg π ψ := by
     apply Ideal.Quotient.ringHom_ext
     ext x
-    simp only [RingHom.comp_apply, FakeEllipticCurve.Rigidification.residueLeg, Ideal.quotientMap_mk, frobenius_def,
+    simp only [RingHom.comp_apply, Ideal.quotientMap_mk, frobenius_def,
       RingHom.coe_coe]
     rw [← map_pow, Ideal.Quotient.eq]
 
     have hy : Fr ((frobTwist Onr Fr (-1) (AlgHom.id 𝒪 Onr)) x) = x := by
-      simp [frobTwist, zpow_neg, zpow_one]
+      simp [frobTwist, zpow_neg]
     obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.1 (hFr ((frobTwist Onr Fr (-1) (AlgHom.id 𝒪 Onr)) x))
     have hfx : (frobTwist Onr Fr (-1) ψ) x = ψ ((frobTwist Onr Fr (-1) (AlgHom.id 𝒪 Onr)) x) := by
       simp [frobTwist]

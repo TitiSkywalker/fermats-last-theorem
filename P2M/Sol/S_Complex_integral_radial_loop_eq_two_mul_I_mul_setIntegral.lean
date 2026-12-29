@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_radial_loop_eq_two_mul_I_mul_setIntegral
 
 namespace RadialGreen
@@ -56,14 +62,14 @@ theorem continuous_ub : Continuous ub := by unfold ub; fun_prop
 theorem hasDerivAt_u (φ : ℝ) : HasDerivAt u (u φ * I) φ := by
   have h : HasDerivAt (fun x : ℝ => (x : ℂ) * I) (1 * I) φ := (hasDerivAt_id φ).ofReal_comp.mul_const I
   have := (Complex.hasDerivAt_exp ((φ : ℂ) * I)).comp φ h
-  simp [u, one_mul] at this
+  simp [one_mul] at this
   exact this
 
 theorem hasDerivAt_ub (φ : ℝ) : HasDerivAt ub (ub φ * (-I)) φ := by
   have h : HasDerivAt (fun x : ℝ => -((x : ℂ) * I)) (-(1 * I)) φ :=
     ((hasDerivAt_id φ).ofReal_comp.mul_const I).neg
   have := (Complex.hasDerivAt_exp (-((φ : ℂ) * I))).comp φ h
-  simp [ub, one_mul] at this ⊢
+  simp [one_mul] at this ⊢
   exact this
 
 theorem u_add_two_pi (φ : ℝ) : u (φ + 2 * π) = u φ := by
@@ -555,7 +561,7 @@ theorem isCompact_K : IsCompact {z : ℂ | ‖z - c‖ ≤ r (arg (z - c))} := b
   have hK : {z : ℂ | ‖z - c‖ ≤ r (arg (z - c))} =
       (fun p : ℝ × ℝ => Ψ c r p.1 p.2) '' (Icc 0 (2 * π) ×ˢ Icc (0 : ℝ) 1) := by
     ext z
-    simp only [mem_setOf_eq, mem_image, mem_prod, mem_Icc, Prod.exists]
+    simp only [mem_image, mem_prod, mem_Icc, Prod.exists]
     constructor
     · intro hz
       by_cases hzc : z = c
@@ -676,7 +682,7 @@ theorem area_integral_eq :
         Complex.norm_of_nonneg hp1.le, periodic_apply_arg hper hp1]
     rw [hsymm]
     simp only [F, indicator_apply, hmem]
-    split_ifs <;> simp [real_smul]
+    split_ifs <;> simp
 
   have hmeasF : Measurable (F c r P Q) := by
     unfold F

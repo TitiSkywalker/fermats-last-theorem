@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mem_adelicBorel_mul_eq
 
 noncomputable section
@@ -51,7 +56,7 @@ private theorem isRowIsometry_rotMatN {r t : L} (h : 0 < ‖r‖ ^ 2 + ‖t‖ ^
   refine ⟨by rw [GeneralLinearGroup.val_mkOfDetNeZero, rotMatN_det h, norm_one], fun x y => ?_⟩
   have hc : ‖(((Real.sqrt (‖r‖ ^ 2 + ‖t‖ ^ 2))⁻¹ : ℝ) : L)‖ ^ 2 = (‖r‖ ^ 2 + ‖t‖ ^ 2)⁻¹ := by
     rw [RCLike.norm_ofReal, abs_inv, abs_of_nonneg (Real.sqrt_nonneg _), inv_pow, Real.sq_sqrt h.le]
-  simp only [GeneralLinearGroup.val_mkOfDetNeZero, rotMatN_apply, rotMat, of_apply, cons_val', cons_val_zero,
+  simp only [GeneralLinearGroup.val_mkOfDetNeZero, rotMatN_apply, rotMat, of_apply, cons_val_zero,
     cons_val_one, empty_val', cons_val_fin_one]
   set c : L := (((Real.sqrt (‖r‖ ^ 2 + ‖t‖ ^ 2))⁻¹ : ℝ) : L) with hcdef
   calc ‖x * (c * t) + y * (c * -r)‖ ^ 2 + ‖x * (c * conj r) + y * (c * conj t)‖ ^ 2
@@ -89,7 +94,7 @@ private theorem exists_iwasawa_rclike (g : GL (Fin 2) L) :
   show ((g : Matrix (Fin 2) (Fin 2) L) * (m : Matrix (Fin 2) (Fin 2) L)) 1 0 = 0
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   simp only [m, GeneralLinearGroup.val_mkOfDetNeZero, rotMatN_apply, rotMat, of_apply, cons_val', cons_val_zero,
-    cons_val_one, empty_val', cons_val_fin_one, ← hr, ← ht]
+    cons_val_one, empty_val', ← hr, ← ht]
   ring
 
 end RCLike

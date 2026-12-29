@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularForm_isIntegral_adjoin_qExpansion_div_discriminant_pow_of_isArithmetic
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isIntegral_adjoin_jqModC_qExpansion_div_of_forall_isBoundedUnder_of_finiteIndex
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
@@ -141,7 +146,7 @@ section CuspGrowth
 variable {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ}
 
 theorem norm_qParam_lt_one' {h : ℝ} (hh : 0 < h) (τ : ℍ) : ‖Periodic.qParam h (τ : ℂ)‖ < 1 := by
-  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (by simpa using τ.im_pos)
+  have := (Periodic.norm_qParam_lt_iff hh 0 (τ : ℂ)).mpr (τ.im_pos)
   simpa using this
 
 theorem exists_qParam_pow_le {h : ℝ} (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriods)
@@ -165,7 +170,7 @@ theorem exists_qParam_pow_le {h : ℝ} (hh : 0 < h) (hΓ : h ∈ Γ.strictPeriod
       simpa using norm_qParam_lt_one' hh τ
     have := hz hq
     rw [eq_cuspFunction τ hh.ne' hper] at this
-    simpa using this
+    exact this
   obtain ⟨n, φ, hφ, hφ0, hev⟩ := hΦ.exists_eventuallyEq_pow_smul_nonzero_iff.mpr hne
   refine ⟨n, ‖φ 0‖ / 2, by positivity, ?_⟩
   have hlow : ∀ᶠ q in 𝓝 (0 : ℂ), ‖φ 0‖ / 2 < ‖φ q‖ :=
@@ -268,7 +273,7 @@ theorem wd_mem_strictPeriods :
   refine ⟨ModularGroup.T ^ ((wd Γ : ℕ) : ℤ), hmem, ?_⟩
   rw [ModularGroup.coe_T_zpow]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem exists_qParam_pow_le_slash [Γ.FiniteIndex] (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
     (hh : h ≠ 0) (A : SL(2, ℤ)) :
@@ -360,7 +365,7 @@ theorem one_mem_strictPeriods :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 theorem le_SL : ((Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒮ℒ :=
   Subgroup.map_le_range _ _
@@ -451,7 +456,7 @@ theorem coe_liftForm [Γ.FiniteIndex] {k : ℤ} (g h : ModularForm (Γ : Subgrou
     (⇑(liftForm Γ g h hh F₀ hF₀ hF m hm)) * ⇑h = ⇑g * ⇑((Δ₀ Γ).pow m) := by
   rw [coe_liftForm']
   funext τ
-  simp only [Pi.mul_apply, ModularForm.coe_pow, Pi.pow_apply, coe_Δ₀, coe_Δ₁]
+  simp only [Pi.mul_apply, ModularForm.coe_pow, coe_Δ₀, coe_Δ₁]
   rw [mul_right_comm, hF]
 
 include hT in
@@ -467,7 +472,7 @@ theorem qL_liftForm_mul [Γ.FiniteIndex] {k : ℤ} (g h : ModularForm (Γ : Subg
     g ((Δ₀ Γ).pow m)
   have h3 := ModularForm.qExpansion_pow one_pos (one_mem_strictPeriods Γ hT) (Δ₀ Γ) m
   rw [coe_liftForm] at h1
-  simp only [qL, ← PowerSeries.coe_mul, ← PowerSeries.coe_pow, ← h1, h2, h3, coe_Δ₀]
+  simp only [← PowerSeries.coe_mul, ← PowerSeries.coe_pow, ← h1, h2, h3, coe_Δ₀]
 
 include hT in
 theorem qL_ne_zero {k : ℤ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) (hh : h ≠ 0) :
@@ -476,7 +481,7 @@ theorem qL_ne_zero {k : ℤ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k
   apply hh
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods Γ hT)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using e
+  simpa using e
 
 theorem T_mem_SL : ModularGroup.T ∈ (⊤ : Subgroup SL(2, ℤ)) := Subgroup.mem_top _
 
@@ -484,7 +489,7 @@ theorem Δ₀_ne_zero : Δ₀ (⊤ : Subgroup SL(2, ℤ)) ≠ 0 := by
   intro e
   have := congrArg (fun f : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 12 =>
     (f : ℍ → ℂ) I) e
-  exact ModularForm.discriminant_ne_zero I (by simpa using this)
+  exact ModularForm.discriminant_ne_zero I (this)
 
 theorem qL_discriminant_ne_zero : qL ModularForm.discriminant ≠ 0 := by
   rw [← coe_Δ₀ (⊤ : Subgroup SL(2, ℤ))]

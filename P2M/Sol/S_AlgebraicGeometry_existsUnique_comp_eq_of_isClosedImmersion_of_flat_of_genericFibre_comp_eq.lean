@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_existsUnique_comp_eq_of_isClosedImmersion_of_flat_of_genericFibre_comp_eq
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
       exact (i1.comp (IsFractionRing.injective R K)).comp i2
     rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]
     apply Scheme.IdealSheafData.ext_of_isAffine
-    simp [Scheme.IdealSheafData.ideal_bot]
+    simp
   haveI : IsSchemeTheoreticallyDominant
       (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R K)))) := inferInstance
 

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_map_short_of_isUnit_two_three
-import Theorems.Thm_WeierstrassCurve_discr_dvd_pow_of_jOfUnit_mem_range_short
-import Theorems.Thm_IsDiscreteValuationRing_exists_dvr_extension_pow_eq
-import Theorems.Thm_WeierstrassCurve_mem_range_algebraMap_of_equation_of_eval_prePsi_eq_zero
-import Theorems.Thm_WeierstrassCurve_isUnit_two_mul_add_a1_mul_add_a3_of_eval_prePsi_eq_zero_of_odd
-import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
-import Theorems.Thm_ModularCurve_exists_map_eq_and_isLevelPStructure_of_isLevelPStructure_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_map_short_of_isUnit_two_three
+public import Theorems.Thm_WeierstrassCurve_discr_dvd_pow_of_jOfUnit_mem_range_short
+public import Theorems.Thm_IsDiscreteValuationRing_exists_dvr_extension_pow_eq
+public import Theorems.Thm_WeierstrassCurve_mem_range_algebraMap_of_equation_of_eval_prePsi_eq_zero
+public import Theorems.Thm_WeierstrassCurve_isUnit_two_mul_add_a1_mul_add_a3_of_eval_prePsi_eq_zero_of_odd
+public import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
+public import Theorems.Thm_ModularCurve_exists_map_eq_and_isLevelPStructure_of_isLevelPStructure_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_map_of_isLevelPStructure_of_jOfUnit_mem_range
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some
@@ -48,7 +53,7 @@ theorem isUnit_sub_of_isUnit_indepElt {T : Type*} [CommRing T] (W : WeierstrassC
   have h1 : 1 ∈ Finset.Icc 1 ((ℓ - 1) / 2) := Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
   rw [← Finset.mul_prod_erase _ _ h1] at h
   have h' := isUnit_of_mul_isUnit_left h
-  simpa [WeierstrassCurve.ΨSq_one, WeierstrassCurve.Φ_one] using h'
+  simpa [WeierstrassCurve.ΨSq_one] using h'
 
 theorem jOfUnit_eq_of_eq_smul {K : Type*} [CommRing K] (W V : WeierstrassCurve K) (C : WeierstrassCurve.VariableChange K)
     (hV : V = C • W) (hW : IsUnit W.Δ) (hV' : IsUnit V.Δ) : V.jOfUnit hV' = W.jOfUnit hW := by
@@ -67,7 +72,7 @@ theorem mul_eq_of_pow_eq_pow_mul_unit {R₀ : Type*} [CommRing R₀] [IsDomain R
 
 theorem Δ_short {R : Type*} [CommRing R] (a b : R) :
     (⟨0, 0, 0, a, b⟩ : WeierstrassCurve R).Δ = -64 * a ^ 3 - 432 * b ^ 2 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   ring
 
 theorem smul_short_eq_of_eq_pow_mul {L : Type*} [Field L] (ϖ : L) (hϖ : ϖ ≠ 0) (n : ℕ) (a b a' b' : L)
@@ -80,7 +85,7 @@ theorem smul_short_eq_of_eq_pow_mul {L : Type*} [Field L] (ϖ : L) (hϖ : ϖ ≠
   · simp [WeierstrassCurve.variableChange_a₂]
   · simp [WeierstrassCurve.variableChange_a₃]
   · rw [WeierstrassCurve.variableChange_a₄]
-    simp only [mul_zero, zero_mul, sub_zero, add_zero, Units.val_inv_eq_inv_val, Units.val_mk0, ha]
+    simp only [mul_zero, zero_mul, sub_zero, Units.val_inv_eq_inv_val, Units.val_mk0, ha]
     field_simp
     ring
   · rw [WeierstrassCurve.variableChange_a₆]
@@ -181,7 +186,7 @@ theorem solution
   rw [WeierstrassCurve.map_map] at hD₁'
   have hcurve : ((⟨0, 0, 0, a, b⟩ : WeierstrassCurve R₀).map ((algebraMap K K').comp (algebraMap R₀ K))) =
       (⟨0, 0, 0, algebraMap A' K' (f a), algebraMap A' K' (f b)⟩ : WeierstrassCurve K') := by
-    ext <;> simp [WeierstrassCurve.map, hfK']
+    ext <;> simp [hfK']
   rw [hcurve] at hD₁'
   have hsmul := WeierstrassCurve.GoodModel.smul_short_eq_of_eq_pow_mul (algebraMap A' K' ϖ) hιϖ0 n
     (algebraMap A' K' (f a)) (algebraMap A' K' (f b)) (algebraMap A' K' a') (algebraMap A' K' b')
@@ -191,7 +196,7 @@ theorem solution
   rw [hsmul] at hD'
   have hW'map : (⟨0, 0, 0, algebraMap A' K' a', algebraMap A' K' b'⟩ : WeierstrassCurve K') =
       (⟨0, 0, 0, a', b'⟩ : WeierstrassCurve A').map (algebraMap A' K') := by
-    ext <;> simp [WeierstrassCurve.map]
+    ext <;> simp
   rw [hW'map] at hD'
 
   have hℓ' : IsUnit ((ℓ : ℕ) : A') := by simpa using hℓ.map f
@@ -202,31 +207,31 @@ theorem solution
   have hyunit : IsUnit D₀.yP := by
     have h := WeierstrassCurve.isUnit_two_mul_add_a1_mul_add_a3_of_eval_prePsi_eq_zero_of_odd _ hΔ'u hℓodd
       hD₀.equation_P hD₀.preΨ_P
-    simp only [mul_zero, zero_mul, add_zero] at h
+    simp only [zero_mul, add_zero] at h
     exact isUnit_of_mul_isUnit_right h
 
   have hyP : algebraMap A' K' D₀.yP =
       ((Units.mk0 ((algebraMap A' K' ϖ) ^ n) (pow_ne_zero _ hιϖ0))⁻¹ : K'ˣ) ^ 3 *
         (algebraMap K K' (D.variableChange C₁).yP - 0 * (algebraMap K K' (D.variableChange C₁).xP - 0) - 0) := by
     have := congrArg ModularCurve.LevelPData.yP hD₀map
-    simpa [ModularCurve.LevelPData.map_yP, ModularCurve.LevelPData.variableChange_yP] using this
+    simpa [ModularCurve.LevelPData.map_yP] using this
   have hxP : algebraMap A' K' D₀.xP =
       ((Units.mk0 ((algebraMap A' K' ϖ) ^ n) (pow_ne_zero _ hιϖ0))⁻¹ : K'ˣ) ^ 2 *
         (algebraMap K K' (D.variableChange C₁).xP - 0) := by
     have := congrArg ModularCurve.LevelPData.xP hD₀map
-    simpa [ModularCurve.LevelPData.map_xP, ModularCurve.LevelPData.variableChange_xP] using this
+    simpa [ModularCurve.LevelPData.map_xP] using this
   have hxQ : algebraMap A' K' D₀.xQ =
       ((Units.mk0 ((algebraMap A' K' ϖ) ^ n) (pow_ne_zero _ hιϖ0))⁻¹ : K'ˣ) ^ 2 *
         (algebraMap K K' (D.variableChange C₁).xQ - 0) := by
     have := congrArg ModularCurve.LevelPData.xQ hD₀map
-    simpa [ModularCurve.LevelPData.map_xQ, ModularCurve.LevelPData.variableChange_xQ] using this
+    simpa [ModularCurve.LevelPData.map_xQ] using this
   set y₁ : K := (D.variableChange C₁).yP with hy₁
   set d₁ : K := (D.variableChange C₁).xQ - (D.variableChange C₁).xP with hd₁
   have hy₁' : algebraMap K K' y₁ = (algebraMap A' K' ϖ) ^ (3 * n) * algebraMap A' K' D₀.yP := by
-    rw [hyP]; simp only [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, Units.val_mk0]; field_simp; ring
+    rw [hyP]; simp only [Units.val_inv_eq_inv_val, Units.val_mk0]; field_simp; ring
   have hd₁' : algebraMap K K' d₁ = (algebraMap A' K' ϖ) ^ (2 * n) * algebraMap A' K' (D₀.xQ - D₀.xP) := by
     rw [map_sub (algebraMap A' K'), hxP, hxQ, hd₁, map_sub]
-    simp only [Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, Units.val_mk0]; field_simp; ring
+    simp only [Units.val_inv_eq_inv_val, Units.val_mk0]; field_simp; ring
   have hπK0 : algebraMap R₀ K π ≠ 0 := (map_ne_zero_iff _ hinj).mpr hπ.ne_zero
 
   obtain ⟨ry, hry⟩ := WeierstrassCurve.GoodModel.exists_unit_of_trace hinj hinj' hA'K
@@ -276,9 +281,9 @@ theorem solution
     by rw [hΔ₀]; exact Units.isUnit ε, ?_⟩
   rw [mul_smul, hC₁]
   have hmapW₁ : ((⟨0, 0, 0, a, b⟩ : WeierstrassCurve R₀).map (algebraMap R₀ K)) =
-      ⟨0, 0, 0, algebraMap R₀ K a, algebraMap R₀ K b⟩ := by ext <;> simp [WeierstrassCurve.map]
+      ⟨0, 0, 0, algebraMap R₀ K a, algebraMap R₀ K b⟩ := by ext <;> simp
   have hmapW₀ : ((⟨0, 0, 0, a₀, b₀⟩ : WeierstrassCurve R₀).map (algebraMap R₀ K)) =
-      ⟨0, 0, 0, algebraMap R₀ K a₀, algebraMap R₀ K b₀⟩ := by ext <;> simp [WeierstrassCurve.map]
+      ⟨0, 0, 0, algebraMap R₀ K a₀, algebraMap R₀ K b₀⟩ := by ext <;> simp
   rw [hmapW₁, hmapW₀]
   exact WeierstrassCurve.GoodModel.smul_short_eq_of_eq_pow_mul _ hπK0 m _ _ _ _
     (by rw [ha₀, map_mul, map_pow]) (by rw [hb₀, map_mul, map_pow])

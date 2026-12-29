@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_of_orderMap
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
     | top =>
       induction b with
       | top => simp [w_top]
-      | coe b => simp [w_top, w_coe]
+      | coe b => simp [w_top]
     | coe a =>
       induction b with
       | top => simp [w_top, w_coe]
@@ -101,7 +107,7 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
 
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible P.toValuationSubring
   have hϖ0 : (ϖ : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hϖ.ne_zero
+    simpa [ne_eq] using hϖ.ne_zero
   have hϖtop : μ (ϖ : F) ≠ ⊤ := by rwa [ne_eq, h_top]
   have hϖmem : 0 ≤ μ (ϖ : F) := (mem_iff _).mp ϖ.2
 

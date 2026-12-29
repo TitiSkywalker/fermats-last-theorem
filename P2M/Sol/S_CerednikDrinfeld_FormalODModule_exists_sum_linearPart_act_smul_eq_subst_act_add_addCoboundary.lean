@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_act_smul_eq_subst_act_add_addCoboundary
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem isComm_map (F : MvFormalGroup g R) [F.IsComm] (f : R →+* S) : (F.map f
   have hz : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-    rintro (j | j) <;> simp [constantCoeff_X]
+    rintro (j | j) <;> simp
   have key := congrArg (MvPowerSeries.map f) (MvFormalGroup.IsComm.comm (F := F) i)
   rw [map_subst (hasSubst_of_constantCoeff_zero hz)] at key
   have hfam : (fun s => MvPowerSeries.map f ((Sum.elim

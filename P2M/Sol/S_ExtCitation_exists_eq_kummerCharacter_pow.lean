@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_InertiaKummerCharacter
-import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
-import Theorems.Thm_ExtCitation_exists_tame_generator_at_level
-import Theorems.Thm_ExtCitation_exists_kummerCharacter_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_InertiaKummerCharacter
+public import Theorems.Thm_ExtCitation_exists_isFrobeniusAt_apply_primeLocalToGlobal
+public import Theorems.Thm_ExtCitation_exists_tame_generator_at_level
+public import Theorems.Thm_ExtCitation_exists_kummerCharacter_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_eq_kummerCharacter_pow
 attribute [-instance] instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO
@@ -107,7 +112,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (q : Nat.Primes) (hqp : (q : ℕ) ≠ 
       rw [← map_pow]
       apply hψ
       rw [Subgroup.mem_comap] at hb
-      simpa using hb
+      exact hb
     have hdecomp : i = ⟨t, htI⟩ ^ a * ⟨(t ^ a)⁻¹ * i, hwI⟩ := by
       apply Subtype.ext
       simp [mul_inv_cancel_left]

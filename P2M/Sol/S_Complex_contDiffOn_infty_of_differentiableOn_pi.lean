@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_contDiffOn_infty_of_differentiableOn_pi
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem differentiableOn_fderiv_apply {n : ℕ} {E : Type*} [NormedAddCommGroup 
   have hv0 : 0 < ‖v‖ + 1 := by positivity
   have hR0 : 0 < R := by rw [hR]; positivity
   have hRv : R * ‖v‖ ≤ r := by
-    rw [hR, div_mul_eq_mul_div, div_le_iff₀ hv0]; nlinarith [norm_nonneg v]
+    rw [hR, div_mul_eq_mul_div, div_le_iff₀ hv0]; linarith [norm_nonneg v]
   obtain ⟨M, hM⟩ := (isCompact_closedBall z₀ ρ).exists_bound_of_continuousOn (hDc.mono hρU)
   have hmem : ∀ z ∈ ball z₀ r, ∀ w : ℂ, ‖w‖ ≤ 2 * R → z + w • v ∈ closedBall z₀ ρ := by
     intro z hz w hw
@@ -33,7 +38,7 @@ theorem differentiableOn_fderiv_apply {n : ℕ} {E : Type*} [NormedAddCommGroup 
     calc ‖z + w • v - z₀‖ = ‖(z - z₀) + w • v‖ := by congr 1; abel
       _ ≤ ‖z - z₀‖ + ‖w • v‖ := norm_add_le _ _
       _ ≤ r + 2 * R * ‖v‖ := by rw [norm_smul]; gcongr
-      _ ≤ r + 2 * r := by nlinarith
+      _ ≤ r + 2 * r := by linarith
       _ = ρ := by rw [hr]; ring
   have hmemU : ∀ z ∈ ball z₀ r, ∀ w : ℂ, ‖w‖ ≤ 2 * R → z + w • v ∈ U := fun z hz w hw => hρU (hmem z hz w hw)
   have hdiffAt : ∀ z ∈ ball z₀ r, ∀ w : ℂ, ‖w‖ ≤ 2 * R → HasFDerivAt f (fderiv ℂ f (z + w • v)) (z + w • v) :=
@@ -71,7 +76,7 @@ theorem differentiableOn_fderiv_apply {n : ℕ} {E : Type*} [NormedAddCommGroup 
   have hKn : ∀ θ, ‖K θ‖ = R⁻¹ := by
     intro θ
     rw [hK]
-    simp only [norm_mul, deriv_circleMap, Complex.norm_I, mul_one, sub_zero, norm_pow, norm_div, norm_one, norm_inv,
+    simp only [norm_mul, deriv_circleMap, Complex.norm_I, sub_zero, norm_pow, norm_div, norm_one, norm_inv,
       norm_circleMap_zero, abs_of_pos hR0]
     field_simp
   have hcR : ∀ θ : ℝ, ‖circleMap 0 R θ‖ ≤ 2 * R := fun θ => by rw [norm_circleMap_zero, abs_of_pos hR0]; linarith
@@ -80,7 +85,7 @@ theorem differentiableOn_fderiv_apply {n : ℕ} {E : Type*} [NormedAddCommGroup 
     intro z
     rw [circleIntegral, intervalIntegral.integral_of_le (by positivity)]
     refine setIntegral_congr_fun measurableSet_Ioc fun θ _ => ?_
-    simp only [hF, hK, smul_smul, mul_assoc]
+    simp only [hF, hK, smul_smul]
   have hFc : ∀ z ∈ ball z₀ r, Continuous (F z) := by
     intro z hz
     rw [hF]
@@ -109,7 +114,7 @@ theorem differentiableOn_fderiv_apply {n : ℕ} {E : Type*} [NormedAddCommGroup 
         simp at this
         exact this
       have h3 := h2.const_smul (K θ)
-      simp only [hF, hF']
+      simp only [hF']
       exact h3
   have hev : ∀ᶠ z in 𝓝 z₀, fderiv ℂ f z v = (2 * π * Complex.I : ℂ)⁻¹ • ∫ θ in Ioc 0 (2 * π), F z θ :=
     eventually_of_mem (ball_mem_nhds z₀ hr0) fun z hz => by rw [hslice z hz, hcirc]

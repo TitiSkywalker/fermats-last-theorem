@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Finiteness.Defs
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
-import P2M.Sol.S_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
+module
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+public import P2M.Sol.S_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

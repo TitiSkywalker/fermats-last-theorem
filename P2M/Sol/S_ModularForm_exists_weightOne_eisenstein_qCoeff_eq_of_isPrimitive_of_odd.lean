@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_EisensteinSeries_WeierstrassZeta
-import Theorems.Thm_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
-import Theorems.Thm_EisensteinSeries_isBoundedAtImInfty_eisensteinG1_and_hasSum_eisensteinG1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_EisensteinSeries_WeierstrassZeta
+public import Theorems.Thm_EisensteinSeries_eisensteinG1_apply_smul_and_eisensteinG1_add
+public import Theorems.Thm_EisensteinSeries_isBoundedAtImInfty_eisensteinG1_and_hasSum_eisensteinG1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
 
 set_option autoImplicit false
@@ -72,7 +77,7 @@ lemma gaussSum_ne_zero_of_isPrimitive (φ : DirichletCharacter ℂ L) (hφ : φ.
   have h2 := ZMod.dft_dft (⇑φ)
   rw [h1, map_zero] at h2
   have h3 := congr_fun h2 (-1)
-  simp only [Pi.zero_apply, neg_neg, map_one, smul_eq_mul, mul_one] at h3
+  simp only [neg_neg, map_one, smul_eq_mul, mul_one] at h3
   exact (NeZero.ne (L : ℂ)) h3.symm
 
 lemma gs_ne_zero (χ : DirichletCharacter ℂ L) (hχ : χ.IsPrimitive) : gs χ ≠ 0 :=
@@ -231,7 +236,7 @@ lemma vb_vecMul_eq (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 L) 
   · show (vb L b ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ)) 1 =
       vb L (b * ((γ 1 1 : ℤ) : ZMod L)) 1 + (L : ℤ) * (![w0, w1] : Fin 2 → ℤ) 1
     simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_two, vb, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, zero_mul, zero_add]
+      Matrix.cons_val_one, zero_mul, zero_add]
     linear_combination hw1
 
 theorem E0_smul (hL : 3 ≤ L) (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 L) (τ : ℍ) :
@@ -303,7 +308,7 @@ theorem isBoundedAtImInfty_E0_slash (hL : 3 ≤ L) (A : SL(2, ℤ)) :
   rw [E0_slash]
   have : (fun τ => ∑ b : ZMod L, χ⁻¹ b * eisensteinG1 L (vb L b ᵥ* (A : Matrix (Fin 2) (Fin 2) ℤ)) τ)
       = ∑ b : ZMod L, fun τ => χ⁻¹ b * eisensteinG1 L (vb L b ᵥ* (A : Matrix (Fin 2) (Fin 2) ℤ)) τ := by
-    funext τ; simp [Finset.sum_apply]
+    funext τ; simp
   rw [this]
   refine Finset.sum_induction _ (fun f : ℍ → ℂ => IsBoundedAtImInfty f)
     (fun f g hf hg => hf.add hg) ?_ ?_
@@ -383,7 +388,7 @@ def cst (χ : DirichletCharacter ℂ L) : ℂ := -(4 * π * I) * gs χ / L
 lemma cst_ne_zero (hχ : χ.IsPrimitive) : cst χ ≠ 0 := by
   have hL : (L : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne L
   have hg := gs_ne_zero χ hχ
-  simp [cst, hL, hg, Real.pi_ne_zero, I_ne_zero]
+  simp [cst, hL, hg, I_ne_zero]
 
 theorem A_of_ne_zero (hχ : χ.IsPrimitive) (hodd : χ.Odd) {n : ℕ} (hn : n ≠ 0) :
     A χ n = cst χ * ∑ d ∈ n.divisors, χ (d : ZMod L) := by
@@ -520,7 +525,7 @@ lemma differentiableOn_qseries (a : ℕ → ℂ) (K C : ℝ) (ha : ∀ n, ‖a n
     have h1 : ‖cexp (2 * π * I * w)‖ ≤ r := by
       rw [Complex.norm_exp]
       have : (2 * π * I * w).re = -2 * π * w.im := by
-        simp [Complex.mul_re, Complex.mul_im]
+        simp [Complex.mul_re]
       rw [this, hr]
       apply Real.exp_le_exp.mpr
       nlinarith [Real.pi_pos]
@@ -618,7 +623,7 @@ lemma periodic_E1MF (hL : 3 ≤ L) : Function.Periodic (⇑(E1MF L χ hL) ∘ of
     simp only [Function.comp_apply]
     rw [ofComplex_apply_of_im_pos hw', ofComplex_apply_of_im_pos hw]
     have h1 : (⟨w + ((1 : ℝ) : ℂ), hw'⟩ : ℍ) = ((1 : ℝ)) +ᵥ (⟨w, hw⟩ : ℍ) := by
-      apply UpperHalfPlane.ext; simp [UpperHalfPlane.coe_vadd, add_comm]
+      apply UpperHalfPlane.ext; simp [add_comm]
     have h2 := congr_fun hT ⟨w, hw⟩
     rw [ModularForm.SL_slash_apply, UpperHalfPlane.modular_T_smul, ModularGroup.denom_apply] at h2
     simp [ModularGroup.coe_T] at h2
@@ -632,7 +637,7 @@ theorem hasSum_E1 (hL : 3 ≤ L) (τ : ℍ) :
       (E1MF L χ hL τ) := by
   rw [E1MF_apply, E1]
   refine ((hasSum_E0 χ hL τ).mul_left (cst χ)⁻¹).congr_fun fun n => ?_
-  simp only [Function.Periodic.qParam, smul_eq_mul, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
   ring
 
 theorem qExpansion_coeff_E1MF (hL : 3 ≤ L) (n : ℕ) :

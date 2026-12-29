@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeRingLayers_isMaximal_and_exists_isNoetherianRing_isLocalRing_localization_closure_union_layer
 
 set_option autoImplicit false
@@ -53,10 +59,10 @@ theorem solution
 
   let j : ↥C' →+* ↥N₀ :=
     { toFun := fun c => ⟨ι (c : L), hC'N₀ _ c.2⟩
-      map_one' := Subtype.ext (by simp [hιdef])
-      map_mul' := fun a b => Subtype.ext (by simp [hιdef])
-      map_zero' := Subtype.ext (by simp [hιdef])
-      map_add' := fun a b => Subtype.ext (by simp [hιdef]) }
+      map_one' := Subtype.ext (by simp)
+      map_mul' := fun a b => Subtype.ext (by simp)
+      map_zero' := Subtype.ext (by simp)
+      map_add' := fun a b => Subtype.ext (by simp) }
   have hj : ∀ c : ↥C', ((j c : ↥N₀) : F) = ι (c : L) := fun _ => rfl
 
   obtain ⟨v, hvC, hvinv, hϖv⟩ := hϖe
@@ -81,7 +87,7 @@ theorem solution
   have hsumR : ∀ r : ↥R, (r : L) = ∑ i, ((bR.repr r i : ↥C') : L) * ((bR i : ↥R) : L) := by
     intro r
     have h := congrArg (fun x : ↥R => (x : L)) (bR.sum_repr r)
-    simp only [AddSubmonoidClass.coe_finsetSum, Algebra.smul_def, Subring.coe_mul] at h
+    simp only [AddSubmonoidClass.coe_finsetSum, Subring.coe_mul] at h
     exact h.symm
 
   set R' : Subring F := Subring.closure ((N₀ : Set F) ∪ {f : F | ∃ r : L, r ∈ R ∧ f = ι r}) with hR'def
@@ -224,7 +230,7 @@ theorem solution
   have hμnu : ∀ g : ↥N₀, ¬ IsUnit g → μ g = 0 := by
     intro g hg
     show Ideal.Quotient.lift (RingHom.ker jbar) resC'' hreskill (e₀.symm (Ideal.Quotient.mk _ g)) = 0
-    rw [Ideal.Quotient.eq_zero_iff_mem.mpr (by exact hg), map_zero, map_zero]
+    rw [Ideal.Quotient.eq_zero_iff_mem.mpr (hg), map_zero, map_zero]
 
   letI modk : Module ↥N₀ (ResidueField ↥C'') := Module.compHom _ μ
   have hsmulk : ∀ (n : ↥N₀) (x : ResidueField ↥C''), n • x = μ n * x := fun _ _ => rfl
@@ -239,7 +245,7 @@ theorem solution
     intro r
     apply Subtype.ext
     rw [AddSubmonoidClass.coe_finsetSum]
-    simp only [Subring.coe_mul, hincl'']
+    simp only [hincl'']
     exact hsumR r
   have hθιr : ∀ r : ↥R, θₗ ⟨ι (r : L), hιR' _ r.2⟩ = IsLocalRing.residue ↥C'' (incl'' r) := by
     intro r
@@ -382,7 +388,7 @@ theorem solution
     rintro t (⟨f, hfu, htf⟩ | htϖ)
     · have : t = ⟨(f : F), hN₀T'' f.2⟩ := Subtype.ext htf
       rw [SetLike.mem_coe, RingHom.mem_ker, this, hΘN₀ _ f.2]
-      exact hμnu _ (by simpa using hfu)
+      exact hμnu _ (hfu)
     · have : t = ⟨_, hϖ''T''⟩ := Subtype.ext htϖ
       rw [SetLike.mem_coe, RingHom.mem_ker, this, hΘϖ'']
 
@@ -548,7 +554,7 @@ theorem solution
       rw [this, zero_mul] at hcbi; exact zero_ne_one hcbi
     have hcbi' : (cbi : L) = cb⁻¹ := by
       have := congrArg Subtype.val hcbi
-      simp only [Subring.coe_mul, Subring.coe_one] at this
+      simp only [Subring.coe_one] at this
       exact (eq_inv_of_mul_eq_one_right this)
     have hnum : a - b * ⟨ι (o : L), hoT⟩ ∈ 𝔐 := by
       have : a - b * ⟨ι (o : L), hoT⟩ =

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_forall_res_basicOpen_eq
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eq_zero_of_forall_res_basicOpen_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_forall_res_basicOpen_eq
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_eq_zero_of_forall_res_basicOpen_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem d_zero_apply (H : OModulePresheaf π) (K : V.OrderedAffineCover) (c : H.
     H.d K 0 c t = H.res (K.inter_le_inter_face t 0) (c (K.face t 0)) -
       H.res (K.inter_le_inter_face t 1) (c (K.face t 1)) := by
   rw [OModulePresheaf.d_apply, Fin.sum_univ_two]
-  simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, one_smul]
+  simp only [Fin.val_zero, pow_zero, Fin.val_one, pow_one, neg_smul, one_smul]
   rw [sub_eq_add_neg]
 
 theorem d_zero_res_eq_zero (H : OModulePresheaf π) (K : V.OrderedAffineCover) (x : H.obj ⊤) :

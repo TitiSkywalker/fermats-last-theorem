@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_map_ellipticProduct_neg
 set_option autoImplicit false
 open MeasureTheory
@@ -61,7 +67,7 @@ private theorem upperTriangular_one_neg_one_inv :
       upperTriangular 1 (-1) 0 (mul_ne_zero one_ne_zero (neg_ne_zero.2 one_ne_zero)) := by
   refine inv_eq_of_mul_eq_one_right ?_
   exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [upperTriangular, Matrix.mul_apply]
 
 private theorem det_coe_upperTriangular (a₁ a₂ u : ℝ) (h : a₁ * a₂ ≠ 0) :
     ((upperTriangular a₁ a₂ u h : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = a₁ * a₂ := by
@@ -117,8 +123,7 @@ private theorem ellipticProductNeg_eq_entries (p : Fin 2 → Fin 2 → ℝ) (hp 
   rw [Equiv.symm_apply_eq, mul_inv_rev, upperTriangular_one_neg_one_inv, upperHalfPlaneElt_inv]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [upperHalfPlaneElt, upperTriangular, ellipticElt, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two,
-      ellipticProductNegEntries] <;> ring
+    simp [upperHalfPlaneElt, upperTriangular, ellipticElt, Units.val_mul, Matrix.mul_apply, ellipticProductNegEntries] <;> ring
 
 private theorem ellipticProductNeg_eventuallyEq_entries (p : Fin 2 → Fin 2 → ℝ) (hp : 0 < p 0 0 ∧ 0 < p 1 0) :
     ellipticProductNeg =ᶠ[nhds p] ellipticProductNegEntries :=
@@ -339,7 +344,7 @@ private theorem exists_polar (A B : ℝ) (hB : B ≠ 0) :
     ⟨Real.sqrt (A ^ 2 + B ^ 2), Real.sqrt_pos.2 (by positivity), Real.sq_sqrt (by positivity)⟩
   have hr' : r ≠ 0 := hr.ne'
   obtain ⟨φ, h0, h2, hπ, hc, hs⟩ :=
-    exists_angle_of_sin_ne_zero (A / r) (B / r) (by field_simp; nlinarith [hr2]) (div_ne_zero hB hr')
+    exists_angle_of_sin_ne_zero (A / r) (B / r) (by field_simp; linarith [hr2]) (div_ne_zero hB hr')
   refine ⟨r, φ, hr, h0, h2, hπ, ?_, ?_⟩
   · rw [hc]; field_simp
   · rw [hs]; field_simp
@@ -381,7 +386,7 @@ private theorem image_ellipticProductNeg :
   rw [ellipticProductNeg_eq_entries ![![ρ, φ], ![y, x]] ⟨hρ, hy⟩]
   funext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [ellipticProductNegEntries, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.cons_val_zero,
+    simp only [ellipticProductNegEntries, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero,
       Matrix.cons_val_one]
   exacts [e00, e01, e10, e11]
 

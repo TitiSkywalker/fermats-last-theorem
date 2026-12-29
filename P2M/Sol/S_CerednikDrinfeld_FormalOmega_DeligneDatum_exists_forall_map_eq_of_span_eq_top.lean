@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_Module_Invertible_of_isLocalizedModule_of_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Theorems.Thm_Module_Invertible_of_isLocalizedModule_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_forall_map_eq_of_span_eq_top
 
 set_option autoImplicit false
@@ -74,7 +79,7 @@ noncomputable def glueLine (M : FullLattice 𝒪 K) : Submodule B (latticeBaseCh
 
 theorem mem_glueLine (M : FullLattice 𝒪 K) (y : latticeBaseChange 𝒪 K B M) :
     y ∈ glueLine (B := B) L π x M ↔ ∀ i, bcMap (L i) M y ∈ (x i).line M := by
-  simp [glueLine, Submodule.mem_iInf]
+  simp [glueLine]
 
 theorem bcMap_mem_of_mem_glueLine {M : FullLattice 𝒪 K} {y : latticeBaseChange 𝒪 K B M}
     (hy : y ∈ glueLine (B := B) L π x M) (i : Fin n) : bcMap (L i) M y ∈ (x i).line M :=

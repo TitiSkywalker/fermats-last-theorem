@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_tsum_coeff_taylorShift_mul_pow_eq
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem solution {L : Type*} [NontriviallyNormedField L] [CompleteSpace L] [IsUl
 
   have hdom : ∀ p : ℕ × ℕ, ‖T p‖ ≤ M * ((‖b‖ / ρ) ^ p.1 * (‖a‖ / ρ) ^ p.2) := by
     rintro ⟨n, k⟩
-    simp only [hT]
+    simp only
     rw [norm_mul, norm_pow]
     have h1 := l1_norm_shift_term_le F hρ hF a ha n k
     have hρn : 0 < ρ ^ n := pow_pos hρ n

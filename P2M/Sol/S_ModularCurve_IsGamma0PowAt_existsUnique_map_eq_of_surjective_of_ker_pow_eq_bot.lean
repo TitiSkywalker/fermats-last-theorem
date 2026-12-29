@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_Polynomial_existsUnique_monic_map_eq_dvd_of_isCoprime_of_ker_pow_eq_bot
-import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
-import Theorems.Thm_WeierstrassCurve_eval_Phi_div_PsiSq_eq_zero_of_prePsi_pow_eq_mul_of_eval_eq_zero
-import Theorems.Thm_WeierstrassCurve_prePsi_dvd_prePsi_of_dvd
-import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit_of_even
-import Theorems.Thm_WeierstrassCurve_IsTwoKernel_existsUnique_map_eq_of_surjective_of_ker_pow_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_Polynomial_existsUnique_monic_map_eq_dvd_of_isCoprime_of_ker_pow_eq_bot
+public import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
+public import Theorems.Thm_WeierstrassCurve_eval_Phi_div_PsiSq_eq_zero_of_prePsi_pow_eq_mul_of_eval_eq_zero
+public import Theorems.Thm_WeierstrassCurve_IsTwoKernel_existsUnique_map_eq_of_surjective_of_ker_pow_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsGamma0PowAt_existsUnique_map_eq_of_surjective_of_ker_pow_eq_bot
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Generic.isElliptic_curve
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Generic.poly_map_classify WeierstrassCurve.Generic.poly_a₆ WeierstrassCurve.Generic.poly_a₁ WeierstrassCurve.Generic.classify_X WeierstrassCurve.Generic.coeffs_two WeierstrassCurve.Generic.coeffs_one WeierstrassCurve.Generic.curve_a₄
@@ -28,9 +31,9 @@ theorem isNilpotent_of_map_eq_zero (hnil : ∃ n : ℕ, RingHom.ker π ^ n = ⊥
     (ha : π a = 0) : IsNilpotent a := by
   obtain ⟨n, hn⟩ := hnil
   refine ⟨n, ?_⟩
-  have h : a ^ n ∈ RingHom.ker π ^ n := Ideal.pow_mem_pow (by simpa [RingHom.mem_ker] using ha) n
+  have h : a ^ n ∈ RingHom.ker π ^ n := Ideal.pow_mem_pow (by simpa using ha) n
   rw [hn] at h
-  simpa using h
+  exact h
 
 theorem map_eq_zero_iff_mem (p : T[X]) :
     p.map π = 0 ↔ p ∈ (RingHom.ker π).map (C : T →+* T[X]) := by
@@ -43,7 +46,7 @@ theorem isNilpotent_poly_of_map_eq_zero (hnil : ∃ n : ℕ, RingHom.ker π ^ n 
   have hmem : p ∈ (RingHom.ker π).map (C : T →+* T[X]) := (map_eq_zero_iff_mem π p).mp hp
   have h : p ^ n ∈ ((RingHom.ker π).map (C : T →+* T[X])) ^ n := Ideal.pow_mem_pow hmem n
   rw [← Ideal.map_pow, hn, Ideal.map_bot] at h
-  simpa using h
+  exact h
 
 theorem isCoprime_of_isCoprime_map (hπ : Function.Surjective π)
     (hnil : ∃ n : ℕ, RingHom.ker π ^ n = ⊥) {p q : T[X]}

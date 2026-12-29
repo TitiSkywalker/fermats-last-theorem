@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronAtPData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_of_pos
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_le_finPts
-import Theorems.Thm_ModularCurve_eq_zero_of_reductionModL_eq_zero_of_nsmul_eq_zero
-import Theorems.Thm_ModularCurve_reductionInputsModL_of_not_dvd
-import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_isTorsionPoint_of_comp_residue_eq
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JZeroNeronAtPData
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+public import Theorems.Thm_ValuationSubring_addMonoidAlgebra_algHom_apply_mem_of_isOfFinAddOrder
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_of_pos
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_toricPts_le_finPts
+public import Theorems.Thm_ModularCurve_eq_zero_of_reductionModL_eq_zero_of_nsmul_eq_zero
+public import Theorems.Thm_ModularCurve_reductionInputsModL_of_not_dvd
+public import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_isTorsionPoint_of_comp_residue_eq
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_mem_finPts_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_abq_eq_zero_iff_mem_toricPts_of_forall_reductionModL_eq
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent
 attribute [-instance] ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -183,7 +188,7 @@ theorem redChar_single (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A] ↥A) (g
     redChar A t m χA (AddMonoidAlgebra.single g 1) = residue ↥A (χA (AddMonoidAlgebra.single g 1)) := by
   rw [redChar]
   erw [AddMonoidAlgebra.lift_single]
-  simp [AddMonoidAlgebra.of_apply]
+  simp
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem redChar_comp_mapRingHom (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A] ↥A) :
@@ -194,7 +199,7 @@ theorem redChar_comp_mapRingHom (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A]
     simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     have h1 : AddMonoidAlgebra.mapRingHom (Fin t → ZMod m) (residue ↥A) (AddMonoidAlgebra.single 0 b) =
         AddMonoidAlgebra.single 0 (residue ↥A b) := by
-      simp [AddMonoidAlgebra.mapRingHom]
+      simp
     have h2 : (AddMonoidAlgebra.single (0 : Fin t → ZMod m) (residue ↥A b) : muCoord (ResidueField ↥A) t m) =
         algebraMap (ResidueField ↥A) _ (residue ↥A b) := rfl
     have h3 : (AddMonoidAlgebra.single (0 : Fin t → ZMod m) b : muCoord ↥A t m) = algebraMap ↥A _ b := rfl
@@ -204,7 +209,7 @@ theorem redChar_comp_mapRingHom (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A]
     simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     have h1 : AddMonoidAlgebra.mapRingHom (Fin t → ZMod m) (residue ↥A) (AddMonoidAlgebra.single g 1) =
         AddMonoidAlgebra.single g 1 := by
-      simp [AddMonoidAlgebra.mapRingHom]
+      simp
     rw [h1, redChar_single]
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
@@ -321,7 +326,7 @@ theorem abq_eq_zero_of_mem_toricPts (hΛ : Λ.IsJacobian) {m : ℕ} (hm : m.Copr
 
   suffices H : ∀ y ∈ AddSubgroup.closure (Set.range (O.toricPoint m hm0)), ∀ hy : y ∈ O.finPts m, abq m hm ⟨y, hy⟩ = 0 by
     have := H x hx x.2
-    simpa using this
+    exact this
   intro y hy
   induction hy using AddSubgroup.closure_induction with
   | mem z hz =>
@@ -353,13 +358,13 @@ theorem convMul_single {S K : Type} [CommRing S] [CommRing K] [Algebra S K] {G :
     (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) =
       χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
   rw [AlgHom.convMul_def]
-  simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+  simp [Algebra.TensorProduct.lmul'_apply_tmul]
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem convOne_single {S K : Type} [CommRing S] [CommRing K] [Algebra S K] {G : Type} [AddCommGroup G] (g : G) :
     (1 : WithConv (AddMonoidAlgebra S G →ₐ[S] K)).ofConv (AddMonoidAlgebra.single g 1) = 1 := by
   rw [AlgHom.convOne_def]
-  simp [AddMonoidAlgebra.counit_single]
+  simp
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem convPow_single {S K : Type} [CommRing S] [CommRing K] [Algebra S K] {G : Type} [AddCommGroup G]
@@ -562,7 +567,7 @@ theorem exists_eq_torusPt (y : SchemeHomOver (𝟙 _) (torusStr (ResidueField �
     rw [← Spec.map_comp, ← Spec.map_id] at h2
     have h3 := Spec.map_injective h2
     exact congrArg (fun g => g.hom) h3
-  refine ⟨{ r.hom with commutes' := fun a => by simpa using congr($hcomm a) }, Subtype.ext ?_⟩
+  refine ⟨{ r.hom with commutes' := fun a => congr($hcomm a) }, Subtype.ext ?_⟩
   rw [← hr]
   rfl
 
@@ -574,7 +579,7 @@ abbrev piMod (t m : ℕ) : (Fin t → ℤ) →+ (Fin t → ZMod m) :=
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem piMod_single (t m : ℕ) (j : Fin t) : piMod t m (Pi.single j 1) = Pi.single j 1 := by
   ext i
-  simp only [piMod, AddMonoidHom.pi_apply, AddMonoidHom.coe_comp, Function.comp_apply, Pi.evalAddMonoidHom_apply,
+  simp only [AddMonoidHom.pi_apply, AddMonoidHom.coe_comp, Function.comp_apply, Pi.evalAddMonoidHom_apply,
     Int.coe_castAddHom, Pi.single_apply]
   split_ifs <;> simp
 

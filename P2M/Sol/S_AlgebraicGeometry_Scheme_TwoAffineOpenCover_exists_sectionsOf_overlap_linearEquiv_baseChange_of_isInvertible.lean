@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_sectionsOf_overlap_linearEquiv_baseChange_of_isInvertible
 
 set_option autoImplicit false
@@ -122,7 +127,7 @@ theorem exists_pow_mul_eq_algebraMap {U V : X.Opens} (hU : IsAffineOpen U) (hV :
   obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, hab⟩ :=
     IsLocalization.surj (Submonoid.powers h) (X.presheaf.map (homOfLE hDV).op b)
 
-  simp only [algebraMap_basicOpen_apply, map_pow] at hab
+  simp only [map_pow] at hab
 
   set w : Γ(X, V) := k ^ n * b - algebraMap Γ(X, U) Γ(X, V) a with hw
   have hwD : X.presheaf.map (homOfLE hDV).op w = 0 := by

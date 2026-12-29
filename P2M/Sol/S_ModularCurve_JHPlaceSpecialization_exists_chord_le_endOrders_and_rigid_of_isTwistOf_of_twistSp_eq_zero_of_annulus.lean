@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_JHNodeDepth
-import Definitions.Def_ModularCurve_JHNodeDepthInf
-import Definitions.Def_ModularCurve_JHTwistType
-import Definitions.Def_ModularCurve_JHTwistedDatum
-import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_den_twistCircleDeg_eq_one_of_inertiaStable_of_annulus
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_JHNodeDepth
+public import Definitions.Def_ModularCurve_JHNodeDepthInf
+public import Definitions.Def_ModularCurve_JHTwistType
+public import Definitions.Def_ModularCurve_JHTwistedDatum
+public import Theorems.Thm_ModularCurve_qExpFrobeniusPlaceModL_bijective
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_den_twistCircleDeg_eq_one_of_inertiaStable_of_annulus
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
+public import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_exists_chord_le_endOrders_and_rigid_of_isTwistOf_of_twistSp_eq_zero_of_annulus
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -145,7 +149,7 @@ theorem twistPosMoment_eq (he : 1 ≤ e s)
     calc (X V : ℚ) * pos s V = (X V : ℚ) * ∑ d ∈ Finset.range (e s + 1), (d : ℚ) * AnnulusSlope.tent (pos s V) d := by rw [this]
       _ = _ := by rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro d _; ring
   rw [hswap, Finset.sum_range_succ, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < e s)]
-  simp only [Nat.cast_zero, zero_mul, zero_add]
+  simp only [Nat.cast_zero, zero_mul]
   have hmid : ∑ d ∈ Finset.Ico 1 (e s), (d : ℚ) * twistCircleDeg SS An pos X s d =
       ∑ d ∈ Finset.Ico 1 (e s), (d : ℚ) * -((twistChainVal SS e a s (d - 1) - 2 * twistChainVal SS e a s d + twistChainVal SS e a s (d + 1) : ℤ) : ℚ) :=
     Finset.sum_congr rfl (fun d hd => by rw [Finset.mem_Ico] at hd; rw [hcirc d hd.1 hd.2])
@@ -201,7 +205,7 @@ theorem mul_twistAnnulusDeg_sub_twistPosMoment_eq (he : 1 ≤ e s)
         rw [Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.mul_sum]
         apply Finset.sum_congr rfl; intro d _; ring
   rw [hswap, Finset.sum_range_succ, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega : 0 < e s)]
-  simp only [Nat.cast_zero, sub_zero, sub_self, zero_mul, add_zero, zero_add]
+  simp only [Nat.cast_zero, sub_zero, sub_self, zero_mul, add_zero]
   have hmid : ∑ d ∈ Finset.Ico 1 (e s), ((e s : ℚ) - d) * twistCircleDeg SS An pos X s d =
       ∑ d ∈ Finset.Ico 1 (e s), ((e s : ℚ) - d) * -((twistChainVal SS e a s (d - 1) - 2 * twistChainVal SS e a s d + twistChainVal SS e a s (d + 1) : ℤ) : ℚ) :=
     Finset.sum_congr rfl (fun d hd => by rw [Finset.mem_Ico] at hd; rw [hcirc d hd.1 hd.2])
@@ -1187,7 +1191,7 @@ theorem solution
     have h3 := hTW1 s
     have h4 := (hEpos s).2
     push_cast at h1 h2 h3 h4 ⊢
-    nlinarith [h1, h2, h3, h4]
+    linarith [h1, h2, h3, h4]
   ·
     intro c h hres s
     rw [hO₂ c h hres s]

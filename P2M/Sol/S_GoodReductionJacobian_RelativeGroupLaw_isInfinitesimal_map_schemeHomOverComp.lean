@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_isInfinitesimal_map_schemeHomOverComp
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
       (schemeHomOverComp (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mkₐ B J).toRingHom))
         (Scheme.specMap_algHom_comp_specOver (Ideal.Quotient.mkₐ B J)) Q) := by
     apply Subtype.ext
-    simp only [schemeHomOverComp_coe, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    simp only [schemeHomOverComp_coe, ← Category.assoc, ← Spec.map_comp]
     rfl
   rw [key, hQ]
   exact L.one_natural _ _ _ _

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField
 open Deep.NTSupply LanglandsTunnell.P2.Artin

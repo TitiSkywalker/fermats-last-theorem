@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_existsUnique_forall_intCast_eq_trd_mul_of_isIndefiniteRamifiedExactlyAt
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem eq_of_forall_trd_mul_eq (ha : a ≠ 0) (hb : b ≠ 0) {S : Set ℍ[ℚ, 
     {c c' : ℍ[ℚ, a, b]} (h : ∀ x ∈ S, trd (c * x) = trd (c' * x)) : c = c' := by
   apply pairing_injective ha hb
   refine LinearMap.ext_on hS fun x hx => ?_
-  simpa using h x hx
+  exact h x hx
 
 theorem prime_natCast_ringOfIntegers {p : ℕ} (hp : p.Prime) : _root_.Prime (p : 𝓞 ℚ) := by
   have e : 𝓞 ℚ ≃+* ℤ := Rat.ringOfIntegersEquiv
@@ -103,7 +108,7 @@ theorem span_range_mk_eq_top {Λ : Submodule ℤ ℍ[ℚ, a, b]} (B : Module.Bas
   conv_rhs => rw [← hspan]
   congr 1
   ext y
-  simp only [Set.mem_image, Set.mem_range, Submodule.subtype_apply]
+  simp only [Set.mem_range, Submodule.subtype_apply]
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
   · rintro ⟨i, rfl⟩; exact ⟨⟨B i, hBΛ i⟩, ⟨i, rfl⟩, rfl⟩

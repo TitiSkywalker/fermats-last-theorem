@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_isCuspidalFn_weightOneLift
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_isCuspidalFn_weightOneLift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
 

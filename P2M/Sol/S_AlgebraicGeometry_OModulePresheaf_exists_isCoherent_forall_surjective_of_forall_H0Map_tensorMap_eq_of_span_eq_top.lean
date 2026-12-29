@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafTensorMap
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
-import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_twistObj_of_le_pullbackChart
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isQuasicoherent_twist
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ker
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafTensorMap
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafInternalHom
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_twistObj_of_le_pullbackChart
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isQuasicoherent_twist
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_ker
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_isCoherent_forall_surjective_of_forall_H0Map_tensorMap_eq_of_span_eq_top
 
 set_option autoImplicit false
@@ -540,7 +545,7 @@ theorem span_eq_top_of_span_image_eq_top (k : ℕ) (U : P.affineOpens) {n : ℕ}
       rw [hSp, Submodule.map_span]
       congr 1
       ext z
-      simp only [Set.mem_image, Set.mem_range, AffHom.appSections_apply]
+      simp only [Set.mem_range, AffHom.appSections_apply]
       constructor
       · rintro ⟨_, ⟨a, rfl⟩, rfl⟩; exact ⟨a, (hφt a).symm⟩
       · rintro ⟨a, rfl⟩; exact ⟨t' a, ⟨a, rfl⟩, hφt a⟩

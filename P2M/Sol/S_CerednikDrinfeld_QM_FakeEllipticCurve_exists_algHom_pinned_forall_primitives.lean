@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_Dieudonne_ModpRealization
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_Dieudonne_ModpRealization
 
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_algHom_forall_equiv_comp_eq_comp_of_torsion_points_equiv
-import P2M.Util
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_algHom_forall_equiv_comp_eq_comp_of_torsion_points_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_algHom_pinned_forall_primitives
 
 set_option autoImplicit false
@@ -86,11 +91,11 @@ theorem solution
       rw [← hconv, WithConv.ofConv_toConv]
     have hv' : Coalgebra.comul (R := k) v = v ⊗ₜ[k] 1 + 1 ⊗ₜ[k] v := by
       have h0 := hv
-      simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.flip_apply, TensorProduct.mk_apply] at h0
+      simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, TensorProduct.mk_apply] at h0
       rw [sub_sub, sub_eq_zero] at h0
       exact h0
     rw [hΦ]
-    simp only [AlgHom.convMul_def, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, WithConv.ofConv_toConv]
+    simp only [AlgHom.convMul_def, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
     rw [hv', map_add, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, map_one, map_one, map_add,
       Algebra.TensorProduct.lmul'_apply_tmul, Algebra.TensorProduct.lmul'_apply_tmul, mul_one, one_mul]
   ·

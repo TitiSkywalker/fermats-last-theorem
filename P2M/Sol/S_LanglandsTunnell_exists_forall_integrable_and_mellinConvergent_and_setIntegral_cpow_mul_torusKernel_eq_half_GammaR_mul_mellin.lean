@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_forall_integrable_and_mellinConvergent_and_setIntegral_cpow_mul_torusKernel_eq_half_GammaR_mul_mellin
 
 set_option autoImplicit false
@@ -252,7 +258,7 @@ theorem measurable_F3 (hgm : Measurable g) (hKm : Measurable K) (s : ℂ) : Meas
 theorem C_nonneg (hg : ∀ t : ℝ, 0 < t → ‖g t‖ ≤ C * (1 + t ^ (-σ))) : 0 ≤ C := by
   have h := hg 1 one_pos
   rw [Real.one_rpow] at h
-  nlinarith [norm_nonneg (g 1)]
+  linarith [norm_nonneg (g 1)]
 
 theorem norm_g_mul_le (hg : ∀ t : ℝ, 0 < t → ‖g t‖ ≤ C * (1 + t ^ (-σ))) {α : ℝ} {t E : ℝ} (ht : 0 < t) (hE : 0 ≤ E) :
     t ^ α * E * ‖g t‖ ≤ C * (t ^ α * E + t ^ (α - σ) * E) := by

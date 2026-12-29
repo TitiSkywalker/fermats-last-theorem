@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_AttachmentConcrete
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Definitions.Def_ModularCurve_AttachmentConcrete
+public import Definitions.Def_ModularCurve_HeckeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_W54_tateModule_frobeniusQuadratic
 
 open ModularCurve AlgebraicCurve
@@ -19,4 +23,4 @@ theorem solution (M p : ℕ) [NeZero M] :
   letI := ModularCurve.heckeModuleBar M
   intro h ℓ hℓ hℓMp A hA σ hσ x hx
   funext n
-  simpa using h ℓ hℓ hℓMp A hA σ hσ (x n) ⟨n, TateModule.pow_smul_apply hx n⟩
+  exact h ℓ hℓ hℓMp A hA σ hσ (x n) ⟨n, TateModule.pow_smul_apply hx n⟩

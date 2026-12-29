@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory
 theorem MeasureTheory.Measure.exists_eq_prod_of_forall_map_add_left

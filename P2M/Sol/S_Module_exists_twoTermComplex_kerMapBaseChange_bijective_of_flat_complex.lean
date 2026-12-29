@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex
 
 set_option autoImplicit false
@@ -72,8 +78,7 @@ theorem eq_zero_of_fst_snd_baseChange {M N : Type u} [AddCommGroup M] [Module R 
     simp
   have h := congrArg (fun f : (M × N) →ₗ[R] (M × N) => f.baseChange A z) hid
   simp only [LinearMap.baseChange_add, LinearMap.baseChange_comp, LinearMap.baseChange_id,
-    LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply, h1, h2, map_zero,
-    add_zero] at h
+    LinearMap.add_apply, LinearMap.comp_apply, LinearMap.id_apply, h1, h2, add_zero] at h
   exact h.symm
 
 theorem inl_baseChange_injective (M N : Type u) [AddCommGroup M] [Module R M]

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import Theorems.Thm_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+public import Theorems.Thm_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_archTermDerived_le_log_abs_discr
 
 set_option autoImplicit false
@@ -560,7 +565,7 @@ theorem gapsw80_t60_re_logDeriv_Gammaℂ_critical_line (t : ℝ) :
       have h2 := (hasStrictDerivAt_const_cpow (x := 2 * (Real.pi : ℂ)) (y := -s)
         (Or.inl h2π)).hasDerivAt
       have := h2.comp s h1
-      simp [mul_comm, mul_neg, neg_mul] at this ⊢
+      simp [mul_neg, neg_mul] at this ⊢
       exact this
     rw [logDeriv_apply, hd.deriv]
     field_simp
@@ -899,7 +904,7 @@ theorem gapsw80_t65_series_eq_K1 (t : ℝ) :
     apply div_le_div_of_nonneg_left (sq_nonneg t) (by positivity)
     have : ((n:ℝ) + 1/2)^3 = ((n:ℝ) + 1/2) * ((n:ℝ) + 1/2)^2 := by ring
     rw [this]
-    exact mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg t]) hp.le
+    exact mul_le_mul_of_nonneg_left (by linarith [sq_nonneg t]) hp.le
 
   set f : ℕ → ℝ → ℝ :=
     fun n x => Real.exp (-(((n:ℝ)+1/2) * x)) * (1 - Real.cos (t * x)) with hf_def
@@ -2544,8 +2549,7 @@ theorem gapsw80_t29_dedekindZeta_nat_eulerProduct (K : Type) [Field K]
   have hf1 : LSeries.term
       (fun k ↦ (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = k} : ℂ))
       s 1 = 1 := by
-    simp [LSeries.term_of_ne_zero one_ne_zero,
-      gapsw80_t29_card_absNorm_eq_one K]
+    simp [gapsw80_t29_card_absNorm_eq_one K]
   have hf0 : LSeries.term
       (fun k ↦ (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = k} : ℂ))
       s 0 = 0 := LSeries.term_zero _ _
@@ -4122,7 +4126,7 @@ private theorem gapsw80_t68_poisson_Fhat {F : ℝ → ℝ}
       * (∫ x : ℝ, F x * Real.cos (t * x))) := by
     have hbd : ∀ t : ℝ, a / (a^2+t^2) ≤ 1/a := fun t => by
       have hden : (0:ℝ) < a^2+t^2 := by positivity
-      rw [div_le_div_iff₀ hden ha]; nlinarith [sq_nonneg t]
+      rw [div_le_div_iff₀ hden ha]; linarith [sq_nonneg t]
     apply Integrable.mono' (hFh_int.const_mul (1/a))
     · exact ((continuous_const.div (by continuity)
         (fun t => by positivity)).mul (gapsw80_t64_continuous_Fhat hF))
@@ -4130,8 +4134,7 @@ private theorem gapsw80_t68_poisson_Fhat {F : ℝ → ℝ}
     · filter_upwards with t
       simp only [Real.norm_eq_abs, abs_mul,
         abs_of_nonneg (hFh_nn t),
-        abs_of_nonneg (show (0:ℝ) ≤ a/(a^2+t^2) from by positivity),
-        abs_of_nonneg (show (0:ℝ) ≤ 1/a from by positivity)]
+        abs_of_nonneg (show (0:ℝ) ≤ a/(a^2+t^2) from by positivity)]
       exact mul_le_mul_of_nonneg_right (hbd t) (hFh_nn t)
   refine ⟨hint, ?_⟩
 
@@ -4360,15 +4363,13 @@ private theorem gapsw80_t68_prime_side_eval {F : ℝ → ℝ}
     have hN0 := hNp0 q.1
     have hw_re : (-((q.2:ℂ)+1)*((σ:ℂ)+(t:ℂ)*I)).re = -(((q.2:ℝ)+1)*σ) := by
       simp only [Complex.neg_re, Complex.mul_re, Complex.add_re, Complex.ofReal_re,
-        Complex.ofReal_im, Complex.I_re, mul_zero, Complex.I_im, zero_mul, sub_zero,
-        add_zero, Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im,
+        Complex.ofReal_im, Complex.I_re, mul_zero, Complex.I_im, zero_mul, add_zero, Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im,
         Complex.add_im, Complex.mul_im, mul_one, zero_add, Complex.neg_im, Complex.sub_im,
         Complex.sub_re, _root_.neg_zero]
       push_cast; ring
     have hw_im : (-((q.2:ℂ)+1)*((σ:ℂ)+(t:ℂ)*I)).im = -(((q.2:ℝ)+1)*t) := by
       simp only [Complex.neg_im, Complex.mul_im, Complex.add_re, Complex.ofReal_re,
-        Complex.ofReal_im, Complex.I_re, mul_zero, Complex.I_im, zero_mul, sub_zero,
-        add_zero, Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im,
+        Complex.ofReal_im, Complex.I_re, mul_zero, Complex.I_im, zero_mul, add_zero, Complex.natCast_re, Complex.natCast_im, Complex.one_re, Complex.one_im,
         Complex.add_im, Complex.mul_re, mul_one, zero_add, Complex.neg_re, Complex.sub_im,
         Complex.sub_re, _root_.neg_zero]
       push_cast; ring
@@ -4424,8 +4425,7 @@ private theorem gapsw80_t68_prime_side_eval {F : ℝ → ℝ}
     apply (hFh_int.const_mul (∑' q, vM q)).mono'
       (hcont_re.mul (gapsw80_t64_continuous_Fhat hF)).aestronglyMeasurable
     filter_upwards with t
-    simp only [Pi.mul_apply, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hFh_nn t),
-      abs_of_nonneg (tsum_nonneg hvM_nn)]
+    simp only [Pi.mul_apply, Real.norm_eq_abs, abs_mul, abs_of_nonneg (hFh_nn t)]
     apply mul_le_mul_of_nonneg_right _ (hFh_nn t)
     calc |(logDeriv (dedekindZeta K) ((σ:ℂ)+(t:ℂ)*I)).re|
         ≤ ‖logDeriv (dedekindZeta K) ((σ:ℂ)+(t:ℂ)*I)‖ := Complex.abs_re_le_norm _
@@ -4767,7 +4767,7 @@ private theorem gapsw80_t70_summable_hadamard_term {ρ : ℕ → ℂ}
   have hβ2 : (ρ j).re^2 < 1 := by nlinarith [(hstrip j).1, (hstrip j).2]
   have hγbig : (2*(‖s‖+1))^2 ≤ (ρ j).im^2 := by
     have h : 4*(‖s‖+1)^2 + 1 ≤ (ρ j).re^2 + (ρ j).im^2 := hns ▸ hj
-    nlinarith
+    linarith
   have hγabs : 2*(‖s‖+1) ≤ |(ρ j).im| := by
     have h1 : (0:ℝ) ≤ 2*(‖s‖+1) := by positivity
     have h2 := sq_abs (ρ j).im
@@ -4786,7 +4786,7 @@ private theorem gapsw80_t70_summable_hadamard_term {ρ : ℕ → ℂ}
         _ ≤ ‖ρ j‖ * ‖ρ j - s‖ :=
             mul_le_mul hnρ hnρs (by positivity) (norm_nonneg _)
     have h2 : Complex.normSq (ρ j) ≤ 2 * |(ρ j).im|^2 := by
-      rw [hns, sq_abs]; nlinarith [sq_nonneg ‖s‖, norm_nonneg s]
+      rw [hns, sq_abs]; linarith [sq_nonneg ‖s‖, norm_nonneg s]
     linarith
   rw [norm_div, norm_mul, show ‖s - ρ j‖ = ‖ρ j - s‖ from norm_sub_rev s (ρ j)]
   calc ‖s‖ / (‖ρ j‖ * ‖ρ j - s‖)
@@ -4927,10 +4927,9 @@ private theorem gapsw80_t70_poisson_shifted {F : ℝ → ℝ}
         (fun t => by positivity)).mul hFh_cont).aestronglyMeasurable
     · filter_upwards with t
       simp only [Real.norm_eq_abs, abs_mul, abs_of_nonneg (hFh_nn' t),
-        abs_of_nonneg (show (0:ℝ) ≤ a/(a^2+(t-γ)^2) from by positivity),
-        abs_of_nonneg (show (0:ℝ) ≤ 1/a from by positivity)]
+        abs_of_nonneg (show (0:ℝ) ≤ a/(a^2+(t-γ)^2) from by positivity)]
       refine mul_le_mul_of_nonneg_right ?_ (hFh_nn' t)
-      rw [div_le_div_iff₀ (by positivity) ha]; nlinarith [sq_nonneg (t-γ)]
+      rw [div_le_div_iff₀ (by positivity) ha]; linarith [sq_nonneg (t-γ)]
   refine ⟨hint, ?_⟩
 
   have hexp_int : IntegrableOn (fun x => Real.exp (-(a*x))) (Set.Ioi (0:ℝ)) := by
@@ -5237,7 +5236,7 @@ private theorem gapsw80_t70_zeroSide_ibp_bound {F : ℝ → ℝ}
       (hHcont.mul hsin_c |>.div_const γ).continuousWithinAt
     have hFTC := integral_Ioi_of_hasDerivAt_of_tendsto hucont
       (fun x _ => hud x) hu_int hu_tend
-    simp only [hu_def, mul_zero, Real.sin_zero, zero_div, sub_zero] at hFTC
+    simp only [hu_def, mul_zero, Real.sin_zero, zero_div] at hFTC
     have hc1 : IntegrableOn (fun x => (1/γ) * (H' x * Real.sin (γ*x))) (Set.Ioi 0) :=
       hH'sin.const_mul (1/γ)
     rw [integral_add hc1 hHcos, integral_const_mul] at hFTC
@@ -5326,7 +5325,7 @@ private theorem gapsw80_t70_zeroSide_ibp_bound {F : ℝ → ℝ}
           _ ≤ 8*c*σ^2 / ε :=
               div_le_div_of_nonneg_left (by positivity) hε (by linarith)
           _ ≤ 9*c*σ^2/ε := by
-              gcongr; nlinarith [hc.le, sq_nonneg σ]
+              gcongr; linarith [hc.le, sq_nonneg σ]
     _ = (2*σ-1) + 9*c*σ^2/ε := by ring
 
 set_option maxHeartbeats 6400000 in
@@ -5625,7 +5624,7 @@ theorem gapsw80_t70_zero_eval_at_sigma
             +(t-(-(ρ j).im))^2)) * Fh t) := by
       rw [← integral_add (hp1 j).1 (hp2 j).1, ← integral_const_mul]
       exact integral_congr_ae (Filter.Eventually.of_forall fun t => by
-        simp only [hfj_def, hFh_def]; ring)
+        simp only [hfj_def]; ring)
     have hZsplit : gapsw80_t70_zeroSideTerm F (ρ j) σ
         = (∫ x in Set.Ioi (0:ℝ), F x * Real.exp (-((σ-(ρ j).re)*x))
             * Real.cos ((ρ j).im*x))
@@ -5677,7 +5676,7 @@ theorem gapsw80_t70_zero_eval_at_sigma
       Complex.sub_im, Complex.add_re, Complex.add_im,
       Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
       Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im,
-      mul_zero, mul_one, zero_mul, zero_add, add_zero, zero_sub, sub_zero]
+      mul_one, zero_mul, zero_add, add_zero, zero_sub, sub_zero]
     ring_nf
 
   have hswap : ∫ t, ∑' j, fⱼ j t = ∑' j, ∫ t, fⱼ j t :=
@@ -6013,7 +6012,7 @@ private theorem gapsw80_t71_laplace_analytic {F : ℝ → ℝ} (hF : Continuous 
         ((hasDerivAt_id s).mul_const (x:ℂ)).neg.congr_deriv (by ring)
       have := h1.cexp
       convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | ring
-    simp only [fd, fd']
+    simp only [fd]
     exact (he.const_mul (F x : ℂ)).mul_const (Real.cos (γ*x) : ℂ)
   have ⟨_, hdA⟩ := hasDerivAt_integral_of_dominated_loc_of_deriv_le
     (Metric.ball_mem_nhds s₀ hr) hF_meas hF_int hF'_meas h_bound bound_integrable h_diff
@@ -6209,7 +6208,7 @@ private theorem gapsw80_t71_psi_im_bound {σ t : ℝ} (hσ : 0 < σ) :
   have hser_im : HasSum (fun n : ℕ => (1/((n:ℂ)+1) - 1/((n:ℂ)+s)).im)
       (logDeriv Complex.Gamma s).im := by
     have h := (Complex.imCLM.hasSum hser)
-    simpa [Complex.add_im, Complex.ofReal_im] using h
+    simpa [Complex.add_im] using h
 
   have hterm : ∀ n : ℕ, (1/((n:ℂ)+1) - 1/((n:ℂ)+s)).im
       = t / (((n:ℝ)+σ)^2 + t^2) := by
@@ -6252,7 +6251,7 @@ private theorem gapsw80_t71_psi_im_bound {σ t : ℝ} (hσ : 0 < σ) :
 
     have h0 : |t| / (σ^2 + t^2) ≤ 1/(2*σ) := by
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith [sq_nonneg (σ - |t|), sq_abs t]
+      linarith [sq_nonneg (σ - |t|), sq_abs t]
 
     set f : ℝ → ℝ := fun x => |t| / ((x+σ)^2 + t^2) with hf_def
     set g : ℝ → ℝ := fun x => Real.arctan ((x+σ)/|t|) with hg_def
@@ -6545,7 +6544,7 @@ private theorem gapsw80_t71_arch_integral_analytic {F : ℝ → ℝ}
   have hF_int_2 : Integrable (fd (2:ℂ)) :=
     (gapsw80_t71_arch_integrable_C_at_two hF hint2).congr
       (Filter.Eventually.of_forall fun t => by
-        simp only [hfd_def, hFh_def]; norm_cast)
+        simp only [hfd_def]; norm_cast)
   have h2b : (2:ℂ) ∈ Metric.ball (2:ℂ) r := Metric.mem_ball_self hr
   have hF_int_all : ∀ s₀ ∈ Metric.ball (2:ℂ) r, Integrable (fd s₀) := by
     intro s₀ hs₀
@@ -6864,7 +6863,7 @@ private theorem gapsw80_t71_zeroSide_ibp_bound_ext {F : ℝ → ℝ}
       have htr : HasDerivAt (fun y:ℝ => (Real.sin (γ*y):ℂ))
           ((γ*Real.cos (γ*x):ℝ):ℂ) x := by
         have h := ((hasDerivAt_id x).const_mul γ).sin
-        simp only [id_eq, mul_one] at h
+        simp only [id_eq] at h
         have h2 := h.ofReal_comp
         convert h2 using 1 <;> first | (with_reducible_and_instances rfl) | rfl | (push_cast; ring)
       have h := ((hHd x).mul htr).div_const (γ:ℂ)
@@ -6897,7 +6896,7 @@ private theorem gapsw80_t71_zeroSide_ibp_bound_ext {F : ℝ → ℝ}
       have htr : HasDerivAt (fun y:ℝ => (Real.cos (γ*y):ℂ))
           ((-(γ*Real.sin (γ*x)):ℝ):ℂ) x := by
         have h := ((hasDerivAt_id x).const_mul γ).cos
-        simp only [id_eq, mul_one] at h
+        simp only [id_eq] at h
         have h2 := h.ofReal_comp
         convert h2 using 1 <;> first | (with_reducible_and_instances rfl) | rfl | (push_cast; ring)
       have h := (((hH'd x).mul htr).neg).div_const (γ:ℂ)
@@ -6931,7 +6930,7 @@ private theorem gapsw80_t71_zeroSide_ibp_bound_ext {F : ℝ → ℝ}
       rw [heq, _root_.neg_zero] at h; linarith
     have hF0 : F 0 = 1 := hF.2.2.1
     simp only [hH'_def, hE_def, hE'_def, Complex.ofReal_zero, mul_zero, _root_.neg_zero,
-      Complex.exp_zero, hF'0, Complex.ofReal_zero, zero_mul, zero_add,
+      Complex.exp_zero, hF'0, zero_mul, zero_add,
       hF0, Complex.ofReal_one, one_mul]
     rw [ha₁_def, ha₂_def]; push_cast; ring
 
@@ -7232,7 +7231,7 @@ private theorem gapsw80_t71_primeSum_analytic {F : ℝ → ℝ}
     simp only [fℂ, norm_mul, Complex.norm_real, Real.norm_eq_abs,
       Complex.norm_exp, Complex.neg_re, Complex.mul_re, Complex.mul_im,
       Complex.ofReal_re, Complex.ofReal_im, Complex.add_re, Complex.add_im,
-      Complex.one_re, Complex.one_im, Complex.natCast_re, Complex.natCast_im,
+      Complex.one_re, Complex.one_im, Complex.natCast_im,
       mul_zero, zero_mul, sub_zero, add_zero, _root_.neg_zero, abs_mul, ← hlN_def]
     rw [abs_of_pos hlN]
 
@@ -7555,7 +7554,7 @@ theorem gapsw80_t71_analyticExtensionIdentityC2 :
       analyticOnNhd_const isPreconnected_Ioo hW2 hfg
     exact heqOn hWhalf
 
-  simp only [H, Aσ, Zσ, Ptσ, Psσ] at hsec3
+  simp only [H, Aσ, Ptσ, Psσ] at hsec3
 
   have hAhalf := gapsw80_t71_arch_at_half hF hc' n
 

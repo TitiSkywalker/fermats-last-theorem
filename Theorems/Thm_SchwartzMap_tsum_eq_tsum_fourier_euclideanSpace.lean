@@ -1,7 +1,13 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import P2M.Util
-import P2M.Sol.S_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
+module
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import P2M.Util
+public import P2M.Sol.S_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped FourierTransform InnerProductSpace SchwartzMap
 theorem SchwartzMap.tsum_eq_tsum_fourier_euclideanSpace

@@ -1,5 +1,11 @@
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+module
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

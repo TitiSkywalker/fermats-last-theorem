@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_CartierDual_algHom_comp_map_eq_of_comp_eq_comp_of_bijective_tensorProduct_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import Theorems.Thm_CartierDual_dualBaseChangeLin_lTensor_map_eq_map_baseChange_dualBaseChangeLin
-import Theorems.Thm_PDivisibleGroup_Hopf_map_id_nsmulAlgHom_eq_nsmulAlgHom_baseChange
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_CartierDual_algHom_comp_map_eq_of_comp_eq_comp_of_bijective_tensorProduct_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_lTensor_map_eq_map_baseChange_dualBaseChangeLin
+public import Theorems.Thm_PDivisibleGroup_Hopf_map_id_nsmulAlgHom_eq_nsmulAlgHom_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_forall_point_valuation_cartierTranspose_sub_pow_lt_one_of_comp_eq_comp_verschiebung_of_bijective_tensorProduct_zmodp
 
 set_option autoImplicit false
@@ -34,7 +37,7 @@ theorem nsmulAlgHom_pow_eq_of_surjective {p : ℕ} [Fact p.Prime] {Rh : Type} [C
         Algebra.ofId_apply, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one,
         Algebra.algebraMap_eq_smul_one, ← TensorProduct.smul_tmul]
       congr 1
-      simp [Algebra.smul_def, mul_comm]
+      simp [Algebra.smul_def]
     | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
   refine AlgHom.ext fun y => ?_
   obtain ⟨b, rfl⟩ := hπe y

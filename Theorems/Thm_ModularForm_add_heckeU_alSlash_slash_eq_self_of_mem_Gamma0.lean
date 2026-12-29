@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
-import P2M.Sol.S_ModularForm_add_heckeU_alSlash_slash_eq_self_of_mem_Gamma0
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_add_heckeU_alSlash_slash_eq_self_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularForm.add_heckeU_alSlash_slash_eq_self_of_mem_Gamma0 {M q : ℕ} [NeZero M]
     (W : ModularForm.AtkinLehnerDatum M q) (hq : q.Prime) {f : UpperHalfPlane → ℂ}

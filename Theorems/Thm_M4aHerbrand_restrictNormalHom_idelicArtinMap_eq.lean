@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import P2M.Util
-import P2M.Sol.S_M4aHerbrand_restrictNormalHom_idelicArtinMap_eq
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import P2M.Util
+public import P2M.Sol.S_M4aHerbrand_restrictNormalHom_idelicArtinMap_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open NumberField IsDedekindDomain M4aHerbrand M4aHerbrand.GenuineDescent HeckeCharacter LanglandsTunnell.P2.Artin
 open scoped IsMulCommutative NumberField.PlaceDecomp

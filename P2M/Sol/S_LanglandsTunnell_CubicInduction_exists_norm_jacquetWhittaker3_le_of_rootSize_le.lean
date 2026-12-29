@@ -1,18 +1,20 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_fixedPoints_principalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_localMaximalCompact3_eq_mul_of_level_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_integrableOn_and_jacquetTruncated3_eq_of_cellSectionOf
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rootSize_bound_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_finiteDimensional_fixedPoints_principalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_localMaximalCompact3_eq_mul_of_level_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_le_integrableOn_and_jacquetTruncated3_eq_of_cellSectionOf
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_norm_jacquetWhittaker3_le_of_rootSize_le
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -426,7 +428,7 @@ private theorem isStable_smul (a : ℂ) {u : LocalGL3 v → ℂ} (hu : HasStable
         psiLocal ℚ v (-(p.1 + p.2.1)) * (a • u) (antidiagonal3 v * upperUnipotent3 p.1 p.2.1 p.2.2)) =
         fun p => a * (psiLocal ℚ v (-(p.1 + p.2.1)) * u (antidiagonal3 v * upperUnipotent3 p.1 p.2.1 p.2.2)) := by
       funext p
-      simp only [Pi.smul_apply, smul_eq_mul]
+      simp only [Pi.smul_apply]
       ring
     rw [hsc]
     exact (h c hc).1.const_mul a
@@ -460,7 +462,7 @@ private theorem jacquetValue_add {u u' : LocalGL3 v → ℂ} (hu : HasStableInte
 
 private theorem jacquetValue_smul (a : ℂ) (u : LocalGL3 v → ℂ) : jacquetValue v (a • u) = a * jacquetValue v u := by
   rcases eq_or_ne a 0 with rfl | ha
-  · simp only [zero_smul, zero_mul]
+  · simp only [zero_mul]
     have h__ := jacquetTruncated3_smul v (jacquetLevel v (0 : LocalGL3 v → ℂ)) (0 : ℂ) 0
     try simp at h__
     try simp
@@ -469,7 +471,7 @@ private theorem jacquetValue_smul (a : ℂ) (u : LocalGL3 v → ℂ) : jacquetVa
       unfold jacquetLevel
       congr 1
       ext c₀
-      simp only [Set.mem_setOf_eq, jacquetTruncated3_smul]
+      simp only [jacquetTruncated3_smul]
       exact forall₂_congr fun c _ => mul_right_inj' ha
     unfold jacquetValue
     rw [hlevel, jacquetTruncated3_smul]
@@ -528,12 +530,12 @@ private theorem whittakerOf_add {u u' : LocalGL3 v → ℂ} (hu : HasStableTrans
     (hu' : HasStableTranslates v u') :
     whittakerOf v (u + u') = whittakerOf v u + whittakerOf v u' := by
   funext g
-  simp only [whittakerOf, Pi.add_apply, map_add]
+  simp only [Pi.add_apply, map_add]
   exact jacquetValue_add v (hu g) (hu' g)
 
 private theorem whittakerOf_smul (a : ℂ) (u : LocalGL3 v → ℂ) : whittakerOf v (a • u) = a • whittakerOf v u := by
   funext g
-  simp only [whittakerOf, Pi.smul_apply, map_smul, smul_eq_mul]
+  simp only [whittakerOf, map_smul, smul_eq_mul]
   exact jacquetValue_smul v a _
 
 private def whittakerLinear : stableSubspace v →ₗ[ℂ] (LocalGL3 v → ℂ) where
@@ -555,7 +557,7 @@ private theorem jacquetValue_zero : jacquetValue v (0 : LocalGL3 v → ℂ) = 0 
 
 private theorem whittakerOf_zero : whittakerOf v (0 : LocalGL3 v → ℂ) = 0 := by
   funext g
-  simp only [whittakerOf, map_zero, Pi.zero_apply]
+  simp only [whittakerOf, Pi.zero_apply]
   exact jacquetValue_zero v
 
 private theorem whittakerOf_sum {ι : Type*} (S : Finset ι) (f : ι → LocalGL3 v → ℂ)
@@ -636,7 +638,7 @@ private theorem exists_levelSubgroup3_le_of_isOpen (Uv : Subgroup (LocalGL3 v)) 
     have h : (1 : LocalGL3 v) ∈ Units.embedProduct _ ⁻¹' T := by
       rw [hTU]
       exact Uv.one_mem
-    simpa using h
+    exact h
   obtain ⟨A, B, hA, hB, h1A, h1B, hAB⟩ := isOpen_prod_iff.mp hT _ _ h1T
   obtain ⟨nA, hnA⟩ := exists_forall_mem_of_isOpen v hA h1A
   obtain ⟨nB, hnB⟩ := exists_forall_mem_of_isOpen v (hB.preimage MulOpposite.continuous_op) h1B
@@ -746,7 +748,7 @@ private theorem exists_finset_forall_mem_cyclic_imp_mem_span (χ : Fin 3 → ((v
             ≤ WithZero.exp (-(n : ℤ))},
         LinearMap.ker (gl3AmbientRightTranslate (R := ℂ) k - LinearMap.id)) := by
     refine Submodule.mem_inf.2 ⟨levelAvg_mem_principalSeries3 v S hGPS, ?_⟩
-    simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_apply, sub_eq_zero]
+    simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero]
     intro k hk
     funext g
     rw [gl3AmbientRightTranslate_apply]
@@ -1061,7 +1063,7 @@ private theorem jacquetTruncated3_rightTranslate_upperUnipotent3 (c : ℤ) (F : 
               (antidiagonal3 v * upperUnipotent3 p.1 p.2.1 p.2.2)
         = psiLocal ℚ v (p₀.1 + p₀.2.1) * G (unipotentShift v p₀ p) := by
     intro p
-    simp only [hG, gl3AmbientRightTranslate_apply, unipotentShift_apply, mul_assoc,
+    simp only [gl3AmbientRightTranslate_apply, unipotentShift_apply, mul_assoc,
       upperUnipotent3_mul_upperUnipotent3]
     rw [← mul_assoc (psiLocal ℚ v (p₀.1 + p₀.2.1)), ← AddChar.map_add_eq_mul]
     congr 2
@@ -1234,7 +1236,7 @@ private theorem stabilises_sum {ι : Type*} (s : Finset ι) (f : ι → LocalGL3
     Stabilises v (∑ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using stabilises_zero v
+  | empty => exact stabilises_zero v
   | @insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact stabilises_add v (hf a (Finset.mem_insert_self a s))
@@ -1247,7 +1249,7 @@ private theorem jacquetValue_sum {ι : Type*} (s : Finset ι) (f : ι → LocalG
     jacquetValue v (∑ i ∈ s, f i) = ∑ i ∈ s, jacquetValue v (f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using jacquetValue_zero v
+  | empty => exact jacquetValue_zero v
   | @insert a s ha ih =>
     have hf' : ∀ i ∈ s, JacquetIntegrable v (f i) := fun i hi => hf i (Finset.mem_insert_of_mem hi)
     have hs' : ∀ i ∈ s, Stabilises v (f i) := fun i hi => hs i (Finset.mem_insert_of_mem hi)
@@ -1529,7 +1531,7 @@ private theorem converseCongruenceSet3_inv_mem {a : ℕ} {k : LocalGL3 v} (hk : 
   refine ⟨inv_mem hkK, ?_, ?_, ?_⟩ <;>
     rw [hinv, Matrix.smul_apply, smul_eq_mul] <;> refine hL hdinv ?_ <;>
     simp only [Matrix.adjugate_fin_three, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.empty_val',
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val',
       Matrix.cons_val_fin_one]
   ·
     refine Valuation.map_add_le _ ?_ (le_trans (hL (hi 0 2) h21) h2a)
@@ -2018,7 +2020,7 @@ private theorem valued_mul_le_exp_of_le_one_left {x y : v.adicCompletion ℚ} {m
 private theorem valued_mul_le_one {x y : v.adicCompletion ℚ} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ 1) :
     Valued.v (x * y) ≤ 1 := by
   rw [map_mul]
-  simpa using mul_le_mul' hx hy
+  exact mul_le_mul' hx hy
 
 private theorem valued_one_add_eq_one_of_le_exp {w : v.adicCompletion ℚ} {m : ℤ} (hm : m ≤ -1)
     (hw : Valued.v w ≤ WithZero.exp m) : Valued.v (1 + w) = 1 := by
@@ -2591,12 +2593,12 @@ private theorem coe_mul_antidiagonal3_apply_zero (k : LocalGL3 v) (i : Fin 3) :
 private theorem coe_mul_antidiagonal3_apply_one (k : LocalGL3 v) (i : Fin 3) :
     ((k * antidiagonal3 v : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i 1 =
       (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i 1 := by
-  simp [Units.val_mul, antidiagonal3_coe, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [antidiagonal3_coe, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem coe_mul_antidiagonal3_apply_two (k : LocalGL3 v) (i : Fin 3) :
     ((k * antidiagonal3 v : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i 2 =
       (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i 0 := by
-  simp [Units.val_mul, antidiagonal3_coe, Matrix.mul_apply, Fin.sum_univ_three]
+  simp [antidiagonal3_coe, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem lastRowSup_mul_antidiagonal3 (k : LocalGL3 v) : lastRowSup (k * antidiagonal3 v) = lastRowSup k := by
   simp only [lastRowSup, coe_mul_antidiagonal3_apply_zero, coe_mul_antidiagonal3_apply_one,

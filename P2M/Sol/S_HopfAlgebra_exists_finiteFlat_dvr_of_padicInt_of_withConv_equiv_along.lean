@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_padicInt_of_withConv_equiv
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_dvr_of_ratLocalizedAt_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_ratLocalizedAt_of_padicInt_of_withConv_equiv
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_dvr_of_ratLocalizedAt_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_dvr_of_padicInt_of_withConv_equiv_along
 
 set_option maxHeartbeats 3200000

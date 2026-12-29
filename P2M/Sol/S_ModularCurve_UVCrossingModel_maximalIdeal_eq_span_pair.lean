@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_maximalIdeal_eq_span_pair
 
 noncomputable section
@@ -41,8 +46,8 @@ theorem mem_span_X_pair_of_constantCoeff_eq_zero {W : Type u} [CommRing W]
       have hmz : m = 0 := by
         ext i
         fin_cases i
-        · simpa using hm0
-        · simpa using hm
+        · exact hm0
+        · exact hm
       rw [hmz, MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
       exact hf
     · rw [if_neg hm0]
@@ -89,7 +94,7 @@ theorem maximalIdeal_mvPowerSeries_fin_two {W : Type u} [CommRing W] [IsLocalRin
   ·
     rw [Ideal.span_le]
     rintro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     have hϖ : ¬IsUnit ϖ := by
       have hϖm : ϖ ∈ maximalIdeal W := by
         rw [hW]

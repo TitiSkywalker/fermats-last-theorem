@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_eq_zero_of_odd_gamma0
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CuspForm_eq_zero_of_odd_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeAlgebra_subsingleton_of_odd
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_frobenius_over_zmodp
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ theorem main (p : ℕ) [hp : Fact p.Prime] {X : Scheme.{0}} (f : X ⟶ Spec (Com
     refine Scheme.Cover.hom_ext (𝒰.pullback₁ x) _ _ fun j => ?_
     change pullback.fst x (ιj j) ≫ _ = pullback.fst x (ιj j) ≫ _
     exact Scheme.Cover.hom_ext (pullback x (ιj j)).affineCover _ _ fun k =>
-      by have h__af := key j ((pullback x (ιj j)).affineCover.f k); simp only [Category.assoc] at h__af; exact h__af
+      by have h__af := key j ((pullback x (ιj j)).affineCover.f k); simp only at h__af; exact h__af
 
 end Ws23.FrobExists
 

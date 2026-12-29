@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_app_strip_eq_sum_of_box_zigzag_of_d_comap_slice_eq
 
 set_option autoImplicit false
@@ -131,7 +137,7 @@ theorem solution
   simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, neg_smul] at hD
 
   rw [Fin.sum_univ_two]
-  simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, neg_smul, map_sub,
+  simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, one_smul, map_sub,
     res_appLE, res_res, app_eq_appLE']
   dsimp only [Scheme.OrderedAffineCover.comap_face] at hE hC hD ⊢
   linear_combination hE + hC + hD

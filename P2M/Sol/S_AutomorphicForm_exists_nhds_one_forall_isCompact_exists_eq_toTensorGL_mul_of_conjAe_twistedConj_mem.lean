@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_isCompact_forall_exists_map_star_eq_and_eq_mul_of_inv_mul_map_star_mem
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_isCompact_forall_exists_map_star_eq_and_eq_mul_of_inv_mul_map_star_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_one_forall_isCompact_exists_eq_toTensorGL_mul_of_conjAe_twistedConj_mem
 
 set_option autoImplicit false
@@ -64,8 +69,8 @@ theorem exists_ι_eq_of_map_star_eq (m : GL (Fin 2) ℂ) (hm : (m : M2).map (sta
   have hre : mr.map Complex.ofRealHom = (m : M2) := by
     ext i j
     have h := congrFun (congrFun hm i) j
-    simp only [Matrix.map_apply, starRingEnd_apply] at h
-    simp only [Matrix.map_apply, hmr, Complex.ofRealHom_eq_coe]
+    simp only [Matrix.map_apply] at h
+    simp only [hmr, Complex.ofRealHom_eq_coe]
     exact (Complex.conj_eq_iff_re.1 h)
   have hdet : Matrix.det mr ≠ 0 := by
     intro h0
@@ -181,7 +186,7 @@ def ρr : TT ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
-  simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
+  simp [ρr, Algebra.TensorProduct.rid_tmul]
 
 theorem ρr_symm_apply (z : ℂ) : ρr.symm z = z ⊗ₜ 1 := by
   simp [ρr]
@@ -240,9 +245,8 @@ theorem ρr_sigma (e : TT) :
   | zero => simp
   | tmul z s =>
       rw [AutomorphicForm.sigmaTensor]
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-        ρr_tmul]
-      simp [Complex.conj_ofReal]
+      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, ρr_tmul]
+      simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem ρ_sigmaGL (x : GL (Fin 2) TT) : ρ (AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe x) = cjGL (ρ x) := by

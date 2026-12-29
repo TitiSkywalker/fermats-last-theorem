@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_integral_cpow_mul_godementInner3_mulShift_eq_mul_Gamma_of_blockPoly_mul_colHarmonic_gaussian3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_integral_cpow_mul_godementInner3_mulShift_eq_mul_Gamma_of_blockPoly_mul_colHarmonic_gaussian3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

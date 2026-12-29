@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_groupCohomology_H1pi_dualTwist_adjointTraceZero_eq_zero_of_finite_range
-import Theorems.Thm_ResidualGaloisRep_eq_zero_of_forall_map_adZeroRep_eq_smul
-import Theorems.Thm_Rep_dualTwist_of_invariants_eq_bot_of_forall_linearMap_eq_zero
-import Theorems.Thm_ResidualGaloisRep_baseChange_submodule_eq_bot_or_eq_top_of_forall_apply_eq_self
-import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_Selmer
+public import Definitions.Def_ExtCitation_KummerBridge
+public import Theorems.Thm_groupCohomology_H1pi_dualTwist_adjointTraceZero_eq_zero_of_finite_range
+public import Theorems.Thm_ResidualGaloisRep_eq_zero_of_forall_map_adZeroRep_eq_smul
+public import Theorems.Thm_Rep_dualTwist_of_invariants_eq_bot_of_forall_linearMap_eq_zero
+public import Theorems.Thm_ResidualGaloisRep_baseChange_submodule_eq_bot_or_eq_top_of_forall_apply_eq_self
+public import Theorems.Thm_ExtCitation_cycloChar_eq_one_of_apply_eq_self_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_apply_eq_self_and_adZeroRep_eq_one_and_cocycles_apply_ne_zero
 attribute [-simp] ModularCurve.upperElem_zero ModularCurve.lowerElem_coe ModularCurve.lowerElem_zero ModularCurve.upperElem_coe ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq
 
@@ -271,8 +276,8 @@ lemma irreducible_ker_cycloChar {k : Type} [Field k] {p : ℕ} [Fact p.Prime] (h
       ρbar.ρ σ (TensorProduct.lid k ρbar.V x)
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul a v => simp [LinearMap.baseChange_tmul]
-    | add x y hx hy => simp [map_add, hx, hy]
+    | tmul a v => simp
+    | add x y hx hy => simp [hx, hy]
   have hW' : ∀ σ : Γ, σ ξ = ξ → ∀ x ∈ W', (ρbar.baseChange k).ρ σ x ∈ W' := by
     intro σ hσ x hx
     rw [Submodule.mem_map_equiv] at hx ⊢

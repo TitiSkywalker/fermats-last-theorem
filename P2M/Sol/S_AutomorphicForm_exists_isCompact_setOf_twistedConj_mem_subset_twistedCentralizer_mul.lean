@@ -1,8 +1,11 @@
-import Theorems.Thm_AutomorphicForm_exists_isSectionFnOn_adeleRing_of_isRegularSemisimple
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_exists_isCompact_setOf_mem_centralizer_normString_twistedConj_mem_subset_twistedCentralizer_mul
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFnOn_adeleRing_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_setOf_mem_centralizer_normString_twistedConj_mem_subset_twistedCentralizer_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_setOf_twistedConj_mem_subset_twistedCentralizer_mul
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -46,15 +49,14 @@ theorem sigmaTensor_iterate (k : ℕ) (y : L ⊗[K] A) :
       simp only [Function.iterate_zero, id_eq, pow_zero]
       induction y using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.map_tmul]
+      | tmul a b => simp
       | add x y hx hy => rw [map_add, ← hx, ← hy]
   | succ k ih =>
       rw [Function.iterate_succ_apply', ih]
       induction y using TensorProduct.induction_on with
       | zero => simp
       | tmul a b =>
-          simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul, pow_succ',
-            AlgEquiv.mul_apply]
+          simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul, pow_succ']
       | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
 theorem sigmaGL_iterate_finrank (hσ : σ ^ Module.finrank K L = 1) (x : GL (Fin 2) (L ⊗[K] A)) :
@@ -74,7 +76,7 @@ theorem sigmaGL_iterate_finrank (hσ : σ ^ Module.finrank K L = 1) (x : GL (Fin
   rw [hentry, sigmaTensor_iterate, hσ]
   induction (x i j) using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
+  | tmul a b => simp
   | add x y hx hy => rw [map_add, hx, hy]
 
 theorem sigmaGL_iterate_mul (k : ℕ) (x y : GL (Fin 2) (L ⊗[K] A)) :
@@ -98,7 +100,7 @@ theorem pnorm_zero (y : GL (Fin 2) (L ⊗[K] A)) : pnorm K L A σ 0 y = 1 := by
 
 theorem pnorm_succ (k : ℕ) (y : GL (Fin 2) (L ⊗[K] A)) :
     pnorm K L A σ (k + 1) y = pnorm K L A σ k y * (AutomorphicForm.sigmaGL K L A σ)^[k] y := by
-  simp [pnorm, List.range_succ, List.map_append, List.prod_append]
+  simp [pnorm, List.range_succ, List.prod_append]
 
 theorem normString_eq_pnorm (y : GL (Fin 2) (L ⊗[K] A)) :
     AutomorphicForm.normString K L A σ y = pnorm K L A σ (Module.finrank K L) y := rfl

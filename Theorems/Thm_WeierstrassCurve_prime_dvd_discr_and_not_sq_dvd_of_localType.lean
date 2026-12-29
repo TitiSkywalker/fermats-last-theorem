@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_prime_dvd_discr_and_not_sq_dvd_of_localType
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_prime_dvd_discr_and_not_sq_dvd_of_localType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open Polynomial

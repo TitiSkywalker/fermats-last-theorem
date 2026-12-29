@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem discriminant_div_discriminant_heckeDiagMatrix_smul' (N : ℕ) [NeZero N]
       = UpperHalfPlane.denom (γ : Matrix.GeneralLinearGroup (Fin 2) ℝ) (τ : ℂ) ^ (12 : ℤ)
         * ModularForm.discriminant τ := by
     have h := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hγSL τ
-    simp [CuspForm.coe_discriminant] at h
+    simp at h
     exact h
   have hΔγ' : ModularForm.discriminant (γ' • ModularForm.heckeDiagMatrix N • τ)
       = UpperHalfPlane.denom (γ' : Matrix.GeneralLinearGroup (Fin 2) ℝ)
@@ -40,7 +45,7 @@ theorem discriminant_div_discriminant_heckeDiagMatrix_smul' (N : ℕ) [NeZero N]
         * ModularForm.discriminant (ModularForm.heckeDiagMatrix N • τ) := by
     have h := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hγ'SL
         (ModularForm.heckeDiagMatrix N • τ)
-    simp [CuspForm.coe_discriminant] at h
+    simp at h
     exact h
   rw [hact τ, hΔγ, hΔγ', hden τ,
     mul_div_mul_left _ _ (zpow_ne_zero 12 (UpperHalfPlane.denom_ne_zero _ _))]

@@ -1,62 +1,52 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
 
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
 
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_and_integral_maximalCompactHaar_eq_mul_prod_semiLocalHaar
-import Theorems.Thm_NumberField_Idele_exists_forall_lintegral_and_integral_eq_mul_prod_semiLocalIdele_of_isHaarMeasure
-import Theorems.Thm_AutomorphicForm_TransversalMeasure_exists_forall_lintegral_and_integral_eq_mul_prod_of_forall_prod_archSemiLocalIdele
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_ae_mem_structuredBox_of_transversal
-import Theorems.Thm_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_twist_eq_of_mem_integralUnits
-import Theorems.Thm_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_eq_integral_mul_setIntegral
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_ringEquiv_prod_forall_act_eq_ed2
-import Theorems.Thm_AutomorphicForm_baseChangeAlgEquiv_semiLocalComponent_localEmbed_and_mem_semiLocalIntegers_iff_and_semiLocalComponent_mem_of_mem_adelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_semiLocalEval_act_eq_congr_and_semiLocalIdele_unitsAct_and_semiLocalComponent_sigmaAdelicAct
-import Theorems.Thm_AutomorphicForm_mem_and_inv_mem_of_upperTriangular_mem_integralUnitsSet
-import Theorems.Thm_AutomorphicForm_semiLocalComponent_glFin_inv_mul_unipotentGL2_mul_diagOne_mul_centralScalar_mul_sigmaAdelicAct
-import Theorems.Thm_NumberField_Idele_exists_finset_forall_semiLocalCharacter_eq_one_and_eq_mul_prod_semiLocalCharacter_of_continuous
-import Theorems.Thm_TwistedUnipotentTerm_isLocallyConstant_integral_setIntegral_integral_semiLocalCharacter_mul_twist_and_hasCompactSupport
-import Theorems.Thm_TwistedUnipotentTerm_isLocallyConstant_unipotentOrbitalFn_and_hasCompactSupport
-import Theorems.Thm_TwistedUnipotentTerm_semiLocalCharacter_congr_eq_of_forall_unitsAct_eq
-import Theorems.Thm_TwistedUnipotentTerm_continuous_semiLocalCharacter_of_continuous
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_unipotentTwist_traceFibre_bound_and_eq_zero_unram
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_mem_of_mem_smul_normOneUnits_of_congr_mul_inv_mem
-import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
-import Theorems.Thm_AutomorphicForm_isLocallyConstant_and_hasCompactSupport_indicator_prod_semiLocalEval
-import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
-import Theorems.Thm_TwistedUnipotentTerm_isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_and_integral_maximalCompactHaar_eq_mul_prod_semiLocalHaar
+public import Theorems.Thm_NumberField_Idele_exists_forall_lintegral_and_integral_eq_mul_prod_semiLocalIdele_of_isHaarMeasure
+public import Theorems.Thm_AutomorphicForm_TransversalMeasure_exists_forall_lintegral_and_integral_eq_mul_prod_of_forall_prod_archSemiLocalIdele
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_ae_mem_structuredBox_of_transversal
+public import Theorems.Thm_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_twist_eq_of_mem_integralUnits
+public import Theorems.Thm_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_eq_integral_mul_setIntegral
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_ringEquiv_prod_forall_act_eq_ed2
+public import Theorems.Thm_AutomorphicForm_baseChangeAlgEquiv_semiLocalComponent_localEmbed_and_mem_semiLocalIntegers_iff_and_semiLocalComponent_mem_of_mem_adelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_semiLocalEval_act_eq_congr_and_semiLocalIdele_unitsAct_and_semiLocalComponent_sigmaAdelicAct
+public import Theorems.Thm_AutomorphicForm_mem_and_inv_mem_of_upperTriangular_mem_integralUnitsSet
+public import Theorems.Thm_AutomorphicForm_semiLocalComponent_glFin_inv_mul_unipotentGL2_mul_diagOne_mul_centralScalar_mul_sigmaAdelicAct
+public import Theorems.Thm_NumberField_Idele_exists_finset_forall_semiLocalCharacter_eq_one_and_eq_mul_prod_semiLocalCharacter_of_continuous
+public import Theorems.Thm_TwistedUnipotentTerm_isLocallyConstant_integral_setIntegral_integral_semiLocalCharacter_mul_twist_and_hasCompactSupport
+public import Theorems.Thm_TwistedUnipotentTerm_isLocallyConstant_unipotentOrbitalFn_and_hasCompactSupport
+public import Theorems.Thm_TwistedUnipotentTerm_semiLocalCharacter_congr_eq_of_forall_unitsAct_eq
+public import Theorems.Thm_TwistedUnipotentTerm_continuous_semiLocalCharacter_of_continuous
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_unipotentTwist_traceFibre_bound_and_eq_zero_unram
+public import Theorems.Thm_AutomorphicForm_isLocallyConstant_and_hasCompactSupport_indicator_prod_semiLocalEval
+public import Theorems.Thm_contDiff_top_and_hasCompactSupport_integral_comp_affine
 
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_archWord_eq_zero_of_not_mem
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_mem_of_forall_archFibre_mem_archNormOneUnits_of_map_mul_inv_mem
-import Theorems.Thm_AutomorphicForm_TwistedBruhat_continuous_and_hasCompactSupport_and_contDiff_integral_archWord
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_continuousMulEquiv_units_pi_forall_apply_eq_archFibre
-import Theorems.Thm_AutomorphicForm_TransversalMeasure_archSemiLocalIdele_unitsAct_eq_placeEquivAlg_congr_symm
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_archWord_eq_zero_of_not_mem
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_mem_of_forall_archFibre_mem_archNormOneUnits_of_map_mul_inv_mem
+public import Theorems.Thm_AutomorphicForm_TwistedBruhat_continuous_and_hasCompactSupport_and_contDiff_integral_archWord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_exists_forall_integral_transversal_eq_indicator_mul_prod_unipotentOrbitalFn_unram
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.adeleArchAlgHom_apply AutomorphicForm.tensorPlaceHom_tmul AutomorphicForm.tensorArchHom_tmul AutomorphicForm.adelePlaceAlgHom_apply
@@ -251,7 +241,7 @@ theorem mapEquiv_congr_symm (σ : L ≃ₐ[K] L) (u : (L ⊗[K] v.adicCompletion
   induction (u : L ⊗[K] v.adicCompletion K) using TensorProduct.induction_on with
   | zero => simp
   | add a b ha hb => rw [map_add, map_add, ha, hb]
-  | tmul a b => simp [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
 
 theorem unipotent_mem {y : L ⊗[K] v.adicCompletion K} (hy : y ∈ AutomorphicForm.semiLocalIntegers K L v) :
     TwistedUnipotentTerm.semiLocalUnipotent K L v y ∈ AutomorphicForm.semiLocalIntegralSet K L v := by
@@ -283,11 +273,11 @@ theorem central_mem {c : (L ⊗[K] v.adicCompletion K)ˣ} (hc : c ∈ Automorphi
   have h0 := AutomorphicForm.zero_mem_semiLocalIntegers K L v
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · show (Matrix.scalar (Fin 2) (c : L ⊗[K] v.adicCompletion K)) i j ∈ _
-    fin_cases i <;> fin_cases j <;> simp [h0, hc.1, Matrix.scalar]
+    fin_cases i <;> fin_cases j <;> simp [h0, hc.1]
   · rw [show (TwistedUnipotentTerm.semiLocalCentral K L v c)⁻¹ = TwistedUnipotentTerm.semiLocalCentral K L v c⁻¹ from
       (map_inv (Units.map (Matrix.scalar (Fin 2) : L ⊗[K] v.adicCompletion K →+* _).toMonoidHom) c).symm]
     show (Matrix.scalar (Fin 2) ((c⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K)) i j ∈ _
-    fin_cases i <;> fin_cases j <;> simp [h0, hc.2, Matrix.scalar]
+    fin_cases i <;> fin_cases j <;> simp [h0, hc.2]
 
 theorem W_entries (y : L ⊗[K] v.adicCompletion K) (a c : (L ⊗[K] v.adicCompletion K)ˣ) :
     ((TwistedUnipotentTerm.semiLocalUnipotent K L v y * NumberField.AdelicLevel.diagOne a *
@@ -308,7 +298,7 @@ theorem W_entries (y : L ⊗[K] v.adicCompletion K) (a c : (L ⊗[K] v.adicCompl
   have hs : ((TwistedUnipotentTerm.semiLocalCentral K L v c : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
       Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) = !![(c : L ⊗[K] v.adicCompletion K), 0; 0, (c : _)] := by
     ext i j; show Matrix.scalar (Fin 2) (c : L ⊗[K] v.adicCompletion K) i j = _
-    fin_cases i <;> fin_cases j <;> simp [Matrix.scalar]
+    fin_cases i <;> fin_cases j <;> simp
   have hn : ((TwistedUnipotentTerm.semiLocalUnipotent K L v y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
       Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) = !![1, y; 0, 1] := rfl
   rw [Units.val_mul, Units.val_mul, hn, hd, hs]
@@ -1314,17 +1304,17 @@ theorem entries_ndc (x : L ⊗[K] v.adicCompletion K) (d c : (L ⊗[K] v.adicCom
       Matrix.scalar (Fin 2) (e : L ⊗[K] v.adicCompletion K) := fun e => rfl
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [Units.val_mul, Units.val_mul, hn, hd, hc]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, Matrix.of_apply,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.of_apply,
       Matrix.vecHead, Matrix.vecTail]
   · rw [Units.val_mul, Units.val_mul, hn, hd, hc]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, Matrix.of_apply,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.of_apply,
       Matrix.vecHead, Matrix.vecTail]
   · rw [mul_inv_rev, mul_inv_rev, semiLocalCentral_inv, ← map_inv NumberField.AdelicLevel.diagOne d, Units.val_mul,
       Units.val_mul, hni, hd, hc]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, Matrix.of_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply]
   · rw [mul_inv_rev, mul_inv_rev, semiLocalCentral_inv, ← map_inv NumberField.AdelicLevel.diagOne d, Units.val_mul,
       Units.val_mul, hni, hd, hc]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, Matrix.of_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.of_apply]
 
 theorem exists_isCompact_forall_sig_mul_inv_mem (χ : (L ⊗[K] v.adicCompletion K)ˣ → ℂ)
     (Ψ : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ) (hΨs : HasCompactSupport Ψ)
@@ -1428,7 +1418,7 @@ theorem integrable_setIntegral_integral_F_of_normOne [IsGalois K L]
   have hsupp : ∀ u : TransversalMeasure.normOneUnits K L v,
       u ∉ Subtype.val ⁻¹' ((fun x => π⁻¹ * x) '' B) → (f ∘ (fun x => π * x) ∘ Subtype.val) u = 0 := by
     intro u hu
-    simp only [Function.comp_apply, hf]
+    simp only [hf]
     apply setIntegral_integral_F_eq_zero
     intro κ hκ b
     by_contra hne
@@ -1500,7 +1490,7 @@ theorem continuous_unipotentGL2 {R : Type*} [CommRing R] [TopologicalSpace R] [I
     Continuous (unipotentGL2 : R → GL (Fin 2) R) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ x : R, ((unipotentGL2 x)⁻¹ : GL (Fin 2) R) = unipotentGL2 (-x) := fun x => by
       apply inv_eq_of_mul_eq_one_right
       rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero]
@@ -1631,14 +1621,13 @@ theorem exists_isCompact_ratio_mem_and_mem
   have h00 : ((n₁ * d₁ * s₁ : GL (Fin 2) (InfiniteAdeleRing L)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) 0 0 =
       ((Units.map A.toRingHom.toMonoidHom t * t⁻¹ * Units.map A.toRingHom.toMonoidHom ζ : (InfiniteAdeleRing L)ˣ) :
         InfiniteAdeleRing L) := by
-    simp [hn₁, hd₁, hs₁, Matrix.mul_apply, diagOne, Matrix.GeneralLinearGroup.scalar,
-      Matrix.diagonal, Matrix.vecHead, Matrix.vecTail]
+    simp [hn₁, hd₁, hs₁, Matrix.mul_apply, diagOne, Matrix.diagonal, Matrix.vecHead, Matrix.vecTail]
   have h00' : (((n₁ * d₁ * s₁)⁻¹ : GL (Fin 2) (InfiniteAdeleRing L)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) 0 0 =
       (((Units.map A.toRingHom.toMonoidHom t * t⁻¹ * Units.map A.toRingHom.toMonoidHom ζ)⁻¹ : (InfiniteAdeleRing L)ˣ) :
         InfiniteAdeleRing L) := by
     rw [mul_inv_rev, mul_inv_rev, hninv, hd₁, hs₁, ← map_inv, ← map_inv]
     simp [Matrix.mul_apply, diagOne, Matrix.GeneralLinearGroup.scalar,
-      Matrix.diagonal, Matrix.vecHead, Matrix.vecTail]
+      Matrix.diagonal, Matrix.vecTail]
   have h11 : ((n₁ * d₁ * s₁ : GL (Fin 2) (InfiniteAdeleRing L)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) 1 1 =
       ((Units.map A.toRingHom.toMonoidHom ζ : (InfiniteAdeleRing L)ˣ) : InfiniteAdeleRing L) := by
     simp [hn₁, hd₁, hs₁, Matrix.mul_apply, diagOne, Matrix.GeneralLinearGroup.scalar,
@@ -1647,7 +1636,7 @@ theorem exists_isCompact_ratio_mem_and_mem
       (((Units.map A.toRingHom.toMonoidHom ζ)⁻¹ : (InfiniteAdeleRing L)ˣ) : InfiniteAdeleRing L) := by
     rw [mul_inv_rev, mul_inv_rev, hninv, hd₁, hs₁, ← map_inv, ← map_inv]
     simp [Matrix.mul_apply, diagOne, Matrix.GeneralLinearGroup.scalar,
-      Matrix.diagonal, Matrix.vecHead, Matrix.vecTail]
+      Matrix.diagonal, Matrix.vecTail]
   have hz1 : Units.map A.toRingHom.toMonoidHom ζ ∈ Units.embedProduct (InfiniteAdeleRing L) ⁻¹' (π 1 '' C1) := by
     refine ⟨n₁ * d₁ * s₁, hMmem, ?_⟩
     simp only [π, Units.embedProduct_apply, h11, h11']
@@ -1751,12 +1740,12 @@ theorem ae_mem_archNormOneUnits_and_box_lt_top
         {t | AutomorphicForm.TransversalMeasure.archFibre K L v₀ t ∈
           AutomorphicForm.TransversalMeasure.archNormOneUnits K L v₀}ᶜ := by
       ext t
-      simp only [Set.mem_setOf_eq, Set.mem_compl_iff]
+      simp only [Set.mem_setOf_eq]
       constructor
       · intro h; have := h v₀; simp only [D, dif_pos rfl] at this; exact this
       · intro h v
         by_cases hv : v = v₀
-        · subst hv; simp only [D, dif_pos rfl]; exact h
+        · subst hv; simp only [D]; exact h
         · simp only [D, dif_neg hv]; exact Set.mem_univ _
     rw [h3] at h1
     rw [ae_iff, ← h1]
@@ -1980,7 +1969,7 @@ theorem W_entries' (y : L ⊗[K] v.adicCompletion K) (a c : (L ⊗[K] v.adicComp
   have hs : ((TwistedUnipotentTerm.semiLocalCentral K L v c : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
       Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) = !![(c : L ⊗[K] v.adicCompletion K), 0; 0, (c : _)] := by
     ext i j; show Matrix.scalar (Fin 2) (c : L ⊗[K] v.adicCompletion K) i j = _
-    fin_cases i <;> fin_cases j <;> simp [Matrix.scalar]
+    fin_cases i <;> fin_cases j <;> simp
   have hn : ((TwistedUnipotentTerm.semiLocalUnipotent K L v y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
       Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) = !![1, y; 0, 1] := rfl
   rw [Units.val_mul, Units.val_mul, hn, hd, hs]
@@ -2006,7 +1995,7 @@ theorem isClosed_normOneUnits :
       (fun u : (L ⊗[K] v.adicCompletion K)ˣ =>
         Valued.v (Algebra.norm (v.adicCompletion K) (u : L ⊗[K] v.adicCompletion K))) ⁻¹' {1} := by
     ext u
-    simp only [AutomorphicForm.TransversalMeasure.normOneUnits, SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_preimage,
+    simp only [SetLike.mem_coe, MonoidHom.mem_ker, Set.mem_preimage,
       Set.mem_singleton_iff]
     rfl
   rw [this]
@@ -2727,7 +2716,7 @@ theorem solution
       ·
         obtain ⟨μN, hμN, hτN⟩ := hbad j v hvτ
         haveI := hμN
-        simpa only [finInt, sigT] using W1gHB.reg_bad K L v σ hgen ξL (νf v) (Φ v) hΦ (πs j v) μN (τfin j v) hτN
+        simpa only [sigT] using W1gHB.reg_bad K L v σ hgen ξL (νf v) (Φ v) hΦ (πs j v) μN (τfin j v) hτN
       · obtain ⟨hU0, hU1⟩ := hgood' j v hvτ
         obtain ⟨hUc, hUo, -⟩ :=
           TwistedUnipotentTerm.isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one K L v
@@ -2901,7 +2890,7 @@ theorem solution
             have hvS : v ∉ S := fun h => hv (Finset.mem_union_left T h)
             simp only [Φ', Φ, if_neg hvT, if_neg hvS]
           intro t k ζ ht
-          simp only [archInt, ξinf, Aunit, finInt, sigT]
+          simp only [archInt, ξinf, Aunit, sigT]
           exact KBX.hfactor_lemma K L D σ Aσ Bσ hAB S T Sx hSTx' φ φa φf _ hfac Φ' hΦ'1 hΦ'2 ξL Rξ hRξx hξfac x t k ζ ht
 
         have hfubini :
@@ -3260,7 +3249,7 @@ theorem solution
                         TwistedUnipotentTerm.semiLocalUnipotent K L v (AutomorphicForm.semiLocalEval K L v x.2))
                     ∂(AutomorphicForm.semiLocalHaar K L v) ∂(νf v) := by
             intro t ht
-            simp only [finInt, hΦ', sigT]
+            simp only [hΦ', sigT]
             rw [TwistedUnipotentTerm.setIntegral_integral_semiLocalCharacter_mul_wordIndicator_twist_eq_of_mem_integralUnits
               K L σ ξL v (ws v) (ns v) (rTs v) (zs v) (νf v) hξσv t ht (ks v) (js v)
               (AutomorphicForm.semiLocalEval K L v x.2),
@@ -3304,7 +3293,7 @@ theorem solution
             by_cases hy1 : y = 1
             · subst hy1
               convert hUo using 1
-              ext x; by_cases hx : x ∈ semiLocalIntegralSet K L v <;> simp [hx]
+              ext x; by_cases hx : x ∈ semiLocalIntegralSet K L v <;> simp
             · by_cases hy0 : y = 0
               · subst hy0
                 convert hUc.isClosed.isOpen_compl using 1
@@ -3320,6 +3309,6 @@ theorem solution
           by_cases hvT : v ∈ T
           · simp only [if_pos hvT]
             exact hT_loc v hvT
-          · simp only [if_neg hvT, Fv, if_pos (hΦtest v hv hvT)]
+          · simp only [Fv, if_pos (hΦtest v hv hvT)]
             simp only [Φ', if_neg hvT]
         · simp

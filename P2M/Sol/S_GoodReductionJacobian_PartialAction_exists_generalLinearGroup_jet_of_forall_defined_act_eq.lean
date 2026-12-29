@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
-import Theorems.Thm_IsLocalRing_moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective
-import Theorems.Thm_AlgebraicGeometry_exists_comp_specMap_quotient_maximalIdeal_pow_eq_of_section_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
+public import Theorems.Thm_IsLocalRing_moduleFinite_quotient_maximalIdeal_pow_of_residueField_map_surjective
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_specMap_quotient_maximalIdeal_pow_eq_of_section_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_PartialAction_exists_generalLinearGroup_jet_of_forall_defined_act_eq
 
 set_option autoImplicit false
@@ -173,16 +178,14 @@ theorem coords_bijective {Y : Scheme.{u}} (y : Y ⟶ Spec (CommRingCat.of k))
     intro a
     have h := IsPushout.inl_isoIsPushout_hom _ _ (CommRingCat.isPushout_tensorProduct k A ΓY) H
     have h' := congr($(h).hom a)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
-      Function.comp_apply] at h'
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp] at h'
     exact h'
   have hεr' : ∀ s : ΓY, εr (1 ⊗ₜ s) =
       (pullback.fst y (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop.hom s := by
     intro s
     have h := IsPushout.inr_isoIsPushout_hom _ _ (CommRingCat.isPushout_tensorProduct k A ΓY) H
     have h' := congr($(h).hom s)
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp,
-      Function.comp_apply] at h'
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp] at h'
     exact h'
 
   let bY : Module.Basis ι ΓY (ΓY ⊗[k] A) := Algebra.TensorProduct.basis ΓY b
@@ -244,8 +247,8 @@ theorem pair_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {t' : 
     pair (GoodReductionJacobian.schemeHomOverComp ψ hψ γ) (GoodReductionJacobian.schemeHomOverComp ψ hψ z) =
       ψ ≫ pair γ z := by
   apply pullback.hom_ext
-  · simp only [pair, pullback.lift_fst, Category.assoc, GoodReductionJacobian.schemeHomOverComp_coe]
-  · simp only [pair, pullback.lift_snd, Category.assoc, GoodReductionJacobian.schemeHomOverComp_coe]
+  · simp only [pullback.lift_fst, Category.assoc, GoodReductionJacobian.schemeHomOverComp_coe]
+  · simp only [pullback.lift_snd, Category.assoc, GoodReductionJacobian.schemeHomOverComp_coe]
 
 end Precomp
 
@@ -550,8 +553,8 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     intro T t γ βT hβT
     refine defined_of_pair_eq a uA zA hdA γ _ (pullback.lift γ.1 βT (hθw γ βT hβT)) ?_
     apply pullback.hom_ext
-    · simp only [pair, Category.assoc, pullback.lift_fst, huA]
-    · simp only [pair, Category.assoc, pullback.lift_snd, hzA]
+    · simp only [Category.assoc, pullback.lift_fst, huA]
+    · simp only [pair, Category.assoc, pullback.lift_snd]
       rw [← Category.assoc, pullback.lift_snd]
   have S2 : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (γ : SchemeHomOver t f)
       (βT : T ⟶ Spec (CommRingCat.of A)) (hβT : βT ≫ sA = t)
@@ -560,8 +563,8 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     intro T t γ βT hβT hd
     have hpair : pair γ ⟨βT ≫ jA, hzw βT hβT⟩ = pullback.lift γ.1 βT (hθw γ βT hβT) ≫ pair uA zA := by
       apply pullback.hom_ext
-      · simp only [pair, Category.assoc, pullback.lift_fst, huA]
-      · simp only [pair, Category.assoc, pullback.lift_snd, hzA]
+      · simp only [Category.assoc, pullback.lift_fst, huA]
+      · simp only [Category.assoc, pullback.lift_snd, hzA]
         rw [← Category.assoc, pullback.lift_snd]
     rw [act_coe_of_pair_eq a uA zA hdA γ _ (pullback.lift γ.1 βT (hθw γ βT hβT)) hpair hd, ← hα, ← hβ,
       Category.assoc]
@@ -732,7 +735,7 @@ theorem main_pos {G : Scheme.{u}} (f : G ⟶ Spec (CommRingCat.of k))
     obtain rfl : jn = jA := hjn.trans hjA.symm
     have hCx : c.map x.1.appTop.hom = 1 := by
       have h2 := congrArg (fun U : GL (Fin dA) Γ(T, ⊤) => U.val.transpose) h1
-      simp only [hρval, Matrix.transpose_transpose, Units.val_one, Matrix.transpose_one] at h2
+      simp only [hρval, Units.val_one, Matrix.transpose_one] at h2
       exact h2
     have hβT : pullback.snd t (jn ≫ p) ≫ sA = pullback.fst t (jn ≫ p) ≫ t :=
       ((pullback.condition (f := t) (g := jn ≫ p)).trans (pullback.snd t (jn ≫ p) ≫= hjs)).symm

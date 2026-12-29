@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_formallySmooth_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem solution
   haveI h𝔭 : 𝔭.IsPrime := Ideal.comap_isPrime _ _
   have hM : Submonoid.comap (algebraMap ↥S₀ S) (IsUnit.submonoid S) = 𝔭.primeCompl := by
     ext x
-    simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff, Ideal.primeCompl, 𝔭]
+    simp only [IsUnit.mem_submonoid_iff, Ideal.primeCompl, 𝔭]
     show IsUnit (algebraMap ↥S₀ S x) ↔ x ∉ (maximalIdeal S).comap (algebraMap ↥S₀ S)
     rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]
   haveI hAt : IsLocalization.AtPrime S 𝔭 := by

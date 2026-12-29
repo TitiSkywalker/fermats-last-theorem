@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isUnitFactorization_comp_centralScalar_mul
 
 set_option autoImplicit false
@@ -112,7 +116,7 @@ theorem exists_finset_scalar_mem (z : (AdeleRing (𝓞 K) K)ˣ) :
     exact hv (hfin.mem_toFinset.mpr hcon)
   have hsc : AdelicLevel.finComponent (𝓞 K) K v (AdelicLevel.glFin (𝓞 K) K (centralScalar (𝓞 K) K z)) =
       Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (AdelicLevel.finAdeleEval (𝓞 K) K v).toMonoidHom zf) := by
-    simp only [AdelicLevel.finComponent, AdelicLevel.glFin, centralScalar, hzf]
+    simp only [AdelicLevel.finComponent, AdelicLevel.glFin, centralScalar]
     rw [map_scalar, map_scalar]
   rw [hsc]
   refine scalar_mem_localIntegralSet K v _ ?_ ?_

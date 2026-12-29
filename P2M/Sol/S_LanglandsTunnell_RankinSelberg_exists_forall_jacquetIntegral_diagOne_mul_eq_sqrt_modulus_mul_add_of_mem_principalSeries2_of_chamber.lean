@@ -1,35 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_apply_antidiagonal_mul_unipotentGL2_mul_addChar_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_integrableOn_charExt_mul_norm_inv_and_exists_forall_setIntegral_psiLocal_mul_eq_add_mul_inv_of_lt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_apply_antidiagonal_mul_unipotentGL2_mul_addChar_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integrableOn_charExt_mul_norm_inv_and_exists_forall_setIntegral_psiLocal_mul_eq_add_mul_inv_of_lt_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_jacquetIntegral_diagOne_mul_eq_sqrt_modulus_mul_add_of_mem_principalSeries2_of_chamber
 
@@ -148,9 +141,9 @@ theorem smul_set_eq_preimage {c : F} (hc : c ≠ 0) (T : Set F) :
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [smul_eq_mul, inv_mul_cancel_left₀ hc] using hy
+    simpa [inv_mul_cancel_left₀ hc] using hy
   · intro hx
-    exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
+    exact ⟨c⁻¹ * x, hx, by simp [mul_inv_cancel_left₀ hc]⟩
 
 theorem map_mul_left_eq_smul [MeasurableSpace F] [BorelSpace F] (ν : Measure F) [ν.IsAddHaarMeasure] (u : (F)ˣ) :
     ν.map (fun x : F => (u : F) * x) = ((modulus (u : F) : ℝ≥0∞))⁻¹ • ν := by
@@ -212,10 +205,10 @@ theorem weyl_unip_diagOne (x : F) (y : (F)ˣ) (k : G2) :
       diagonal2 p ![1, y] * (antidiagonal2 p * upperUnipotent2 p (x * ((y : F))⁻¹)) := by
     rw [diagOne_eq_diagonal2]
     apply Units.ext
-    simp only [Units.val_mul, upperUnipotent2_coe, antidiagonal2_coe, diagonal2_coe']
+    simp only [Units.val_mul, antidiagonal2_coe, diagonal2_coe']
     have hy : (y : F) ≠ 0 := y.ne_zero
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hy] <;> field_simp
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hy] <;> field_simp
   calc antidiagonal2 p * upperUnipotent2 p x * (diagOne y * k)
       = (antidiagonal2 p * upperUnipotent2 p x * diagOne y) * k := by simp only [mul_assoc]
     _ = _ := by rw [key, mul_assoc]
@@ -225,21 +218,21 @@ theorem weyl_unip_eq (t : (F)ˣ) :
       upperUnipotent2 p ((t : F))⁻¹ * diagonal2 p ![-t⁻¹, t] *
         (antidiagonal2 p * upperUnipotent2 p ((t : F))⁻¹ * antidiagonal2 p) := by
   apply Units.ext
-  simp only [Units.val_mul, upperUnipotent2_coe, antidiagonal2_coe, diagonal2_coe', Units.val_neg,
+  simp only [Units.val_mul, antidiagonal2_coe, diagonal2_coe', Units.val_neg,
     Units.val_inv_eq_inv_val, Matrix.cons_val_zero, Matrix.cons_val_one]
   have ht : (t : F) ≠ 0 := t.ne_zero
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ht] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ht] <;> field_simp
 
 theorem antidiagonal2_mul_self : antidiagonal2 p * antidiagonal2 p = 1 := by
   apply Units.ext
   simp only [Units.val_mul, antidiagonal2_coe, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem upperUnipotent2_zero : upperUnipotent2 p (0 : F) = 1 := by
   apply Units.ext
-  simp only [upperUnipotent2_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -250,7 +243,7 @@ theorem continuous_upperUnipotent2 : Continuous fun x : F => (upperUnipotent2 p 
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2_coe] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : (fun x : F => (((upperUnipotent2 p x : G2)⁻¹ : G2) : Matrix (Fin 2) (Fin 2) F)) =
         fun x : F => !![1, -x; 0, 1] := by
       funext x; rfl
@@ -264,8 +257,7 @@ theorem ps_diag_one_left {φ : G2 → ℂ} (hφ : φ ∈ principalSeries2 p μ) 
     φ (diagonal2 p ![1, y] * g) = ((μ 1 y : ℂˣ) : ℂ) * (((Real.sqrt ‖(y : F)‖ : ℝ) : ℂ))⁻¹ * φ g := by
   rw [hφ.2.2]
   congr 1
-  simp only [torusChar2, halfModulus2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    map_one, Units.val_one, one_mul, norm_one, one_div, Real.sqrt_inv]
+  simp only [torusChar2, halfModulus2, Fin.prod_univ_two, Matrix.cons_val_zero, map_one, Units.val_one, one_mul, norm_one, one_div, Real.sqrt_inv]
   push_cast
   ring
 
@@ -293,7 +285,7 @@ theorem exists_forall_apply_lowerUnipotent_mul_eq {φ : G2 → ℂ} (hφ : φ �
     have h2 : IsLocallyConstant (fun q : G2 × G2 => φ q.2) := hlc.comp_continuous continuous_snd
     have hS' : S = ⋃ c : ℂ, ((fun q : G2 × G2 => φ (q.1 * q.2)) ⁻¹' {c} ∩ (fun q : G2 × G2 => φ q.2) ⁻¹' {c}) := by
       ext q
-      simp only [hS, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [hS, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff]
       exact ⟨fun h => ⟨φ q.2, h, rfl⟩, fun ⟨c, h1, h2⟩ => h1.trans h2.symm⟩
     rw [hS']
     exact isOpen_iUnion fun c => (h1.isOpen_fiber c).inter (h2.isOpen_fiber c)
@@ -337,7 +329,7 @@ theorem exists_forall_apply_weyl_unip_eq_tail {φ : G2 → ℂ} (hφ : φ ∈ pr
   rw [hut] at e1
   rw [e1, hm k hk _ hinv, charExt_of_ne_zero _ ht0]
   rw [show Units.mk0 t ht0 = u from rfl, show (-u⁻¹ : (F)ˣ) = -1 * u⁻¹ from (neg_one_mul _).symm]
-  simp only [MonoidHom.mul_apply, MonoidHom.inv_apply, map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val]
+  simp only [MonoidHom.mul_apply, MonoidHom.inv_apply, map_mul, map_inv, Units.val_mul]
   ring
 
 theorem exists_forall_higherUnitsAt_eq_one (χ : (F)ˣ →* ℂˣ) (hχ : IsLocallyConstant χ) :
@@ -348,7 +340,7 @@ theorem exists_forall_higherUnitsAt_eq_one (χ : (F)ˣ →* ℂˣ) (hχ : IsLoca
     refine hU.mem_nhds ?_
     have h1 : (1 : (F)ˣ) ∈ Units.val ⁻¹' U := by
       rw [hUO]; simp
-    simpa using h1
+    exact h1
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 h1U
   obtain ⟨m, hm⟩ := exists_nat_zpow_neg_lt p hε
   refine ⟨m + 1, fun u hu => ?_⟩

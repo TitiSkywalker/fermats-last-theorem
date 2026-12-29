@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Theorems.Thm_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Theorems.Thm_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneDatum_exists_free_cover_of_isNilpotent_V
 
 universe u v
@@ -149,13 +154,13 @@ private theorem etale_cover (M : DieudonneDatum ℓ D) (hF : Function.Bijective 
   · exact hπ₀.comp Prod.fst_surjective
   · apply LinearMap.ext
     rintro ⟨x, y⟩
-    simp only [LinearMap.coe_comp, comp_apply, LinearMap.fst_apply, LinearEquiv.coe_coe]
+    simp only [comp_apply, LinearMap.fst_apply, LinearEquiv.coe_coe]
     show π₀ (E (x, y)).1 = M.F (π₀ x)
     rw [blockEquiv_apply]
     simp only [map_add, map_sub, hGx, hG'x, hFe, sub_self, add_zero]
   · apply LinearMap.ext
     rintro ⟨x, y⟩
-    simp only [LinearMap.coe_comp, comp_apply, LinearMap.fst_apply, LinearMap.smul_apply,
+    simp only [comp_apply, LinearMap.fst_apply, LinearMap.smul_apply,
       LinearEquiv.coe_coe]
     show π₀ (ℓ • E.symm (x, y)).1 = M.V (π₀ x)
     rw [blockEquiv_symm_apply, hVF]
@@ -234,7 +239,7 @@ theorem solution
     apply LinearMap.ext
     rintro ⟨x, hx⟩
     refine Subtype.ext ?_
-    simp [LinearMap.restrict_apply, hm]
+    simp [hm]
   have hbij : Function.Bijective Mq.F := by
     constructor
     · rw [injective_iff_map_eq_zero]

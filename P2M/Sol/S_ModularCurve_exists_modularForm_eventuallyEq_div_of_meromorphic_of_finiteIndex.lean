@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic_of_finiteIndex
 
 set_option autoImplicit false
@@ -78,7 +84,7 @@ theorem D_ne_zero (τ : ℍ) : D τ ≠ 0 := by
 def P (t : ℍ) : ModularForm 𝒮ℒ 12 := (D t) • A₀ - (A₀ t) • D
 
 theorem P_apply (t τ : ℍ) : P t τ = D t * A₀ τ - A₀ t * D τ := by
-  simp [P, sub_apply, smul_eq_mul]
+  simp [P, sub_apply]
 
 theorem P_self (t : ℍ) : P t t = 0 := by
   rw [P_apply]; ring
@@ -112,7 +118,7 @@ theorem levelOne_smul {k : ℤ} (f : ModularForm 𝒮ℒ k) (g : SL(2, ℤ)) (τ
     f (g • τ) = denom (g : GL (Fin 2) ℝ) τ ^ k * f τ := by
   have := SlashInvariantForm.slash_action_eqn'' f (γ := (g : GL (Fin 2) ℝ))
     (MonoidHom.mem_range.mpr ⟨g, rfl⟩) τ
-  simpa using this
+  exact this
 
 theorem P_smul_self (t : ℍ) (g : SL(2, ℤ)) : P t (g • t) = 0 := by
   rw [levelOne_smul, P_self, mul_zero]
@@ -142,7 +148,7 @@ theorem analyticAt_comp_ofComplex {k : ℤ} (f : ModularForm 𝒮ℒ k) (τ : �
 theorem coe_eq_zero_iff {k : ℤ} (f : ModularForm 𝒮ℒ k) : (f : ℍ → ℂ) = 0 ↔ f = 0 := by
   constructor
   · intro h
-    exact DFunLike.coe_injective (by simpa using h)
+    exact DFunLike.coe_injective (h)
   · rintro rfl
     rfl
 
@@ -161,7 +167,7 @@ theorem D_bound : ∃ cD AD : ℝ, 0 ≤ cD ∧
   obtain ⟨A, hA⟩ := (atImInfty_mem _).mp hc
   refine ⟨max c 0, A, le_max_right _ _, fun z hz => ?_⟩
   have h1 := hA z hz
-  simp only [Set.mem_setOf_eq, Real.norm_eq_abs, Real.abs_exp, div_one] at h1
+  simp only [Real.norm_eq_abs, Real.abs_exp, div_one] at h1
   have hDz : D z = CuspForm.discriminant z := by simp [D]
   rw [hDz]
   calc ‖CuspForm.discriminant z‖ ≤ c * Real.exp (-2 * Real.pi * z.im) := h1
@@ -278,7 +284,7 @@ theorem ord_smul_nonneg (σ : SL(2, ℤ)) (τ : ℍ) (hτ : X.A σ < τ.im) : 0 
     (isOpen_lt continuous_const Complex.continuous_im).inter
       (isOpen_lt Complex.continuous_im continuous_const)
   have hev : ∀ᶠ z : ℂ in 𝓝[≠] (τ : ℂ), X.A σ < z.im ∧ z.im < τ.im + 1 :=
-    mem_nhdsWithin_of_mem_nhds (hopen.mem_nhds ⟨by simpa using hτ, by simp⟩)
+    mem_nhdsWithin_of_mem_nhds (hopen.mem_nhds ⟨hτ, by simp⟩)
   refine ⟨X.c σ * Real.exp (X.C σ * (τ.im + 1)), ?_⟩
   rw [Filter.eventually_map]
   filter_upwards [hev] with z hz
@@ -506,7 +512,7 @@ theorem g₀_continuous : Continuous X.g₀ := X.g₀_mdifferentiable.continuous
 theorem g₀_eventuallyEq (τ : ℍ) : ∀ᶠ w in 𝓝[≠] τ, X.g₀ w = X.F w * X.Φ w := by
   have h := (tendsto_coe_nhdsNE τ).eventually (X.G_eventuallyEq τ)
   filter_upwards [h] with w hw
-  simpa [g₀, g₁, ofComplex_apply] using hw
+  simpa [g₀, g₁] using hw
 
 theorem g₀_slash (γ : SL(2, ℤ)) (hγ : γ ∈ Γ) (τ : ℍ) :
     X.g₀ (γ • τ) * denom (γ : GL (Fin 2) ℝ) τ ^ (-X.k) = X.g₀ τ := by

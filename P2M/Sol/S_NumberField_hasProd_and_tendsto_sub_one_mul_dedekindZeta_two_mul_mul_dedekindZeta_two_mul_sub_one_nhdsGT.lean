@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_differentiable_eq_sub_one_mul_dedekindZeta_and_apply_neg_two_mul_add_one_eq_zero
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_hasProd_and_tendsto_sub_one_mul_dedekindZeta_two_mul_mul_dedekindZeta_two_mul_sub_one_nhdsGT
 
 set_option autoImplicit false
@@ -22,14 +27,14 @@ theorem continuousAt_dedekindZeta {s : ℂ} (hs : 1 < s.re) : ContinuousAt (dede
       intro h
       have : z.re = 1 := by
         have := congrArg Complex.re (sub_eq_zero.mp h)
-        simpa using this
+        exact this
       exact absurd hz (by simp [Set.mem_setOf_eq, this])
     rw [hR z hz, mul_div_cancel_left₀ _ hz1]
   have hs1 : (s : ℂ) - 1 ≠ 0 := by
     intro h
     have : s.re = 1 := by
       have := congrArg Complex.re (sub_eq_zero.mp h)
-      simpa using this
+      exact this
     linarith
   have hc : ContinuousAt (fun z => R z / (z - 1)) s :=
     (hRd.continuous.continuousAt).div (continuousAt_id.sub continuousAt_const) hs1

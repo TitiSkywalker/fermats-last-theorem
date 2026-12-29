@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidHom_exists_addOrderOf_apply_eq_forall_apply_mem_zmultiples_of_ker_eq_zmultiples
 
 set_option autoImplicit false
@@ -39,10 +45,10 @@ theorem exists_compl {N : ℕ} [NeZero N] (v : ZMod N × ZMod N) (hv : addOrderO
   set u : ZMod N × ZMod N := ((a' : ZMod N), (b' : ZMod N)) with hu
   set w : ZMod N × ZMod N := (((-t : ℤ) : ZMod N), ((s : ℤ) : ZMod N)) with hw
   have hvu : v = (g : ℤ) • u := by
-    ext <;> simp [hu, hv1, hv2, zsmul_eq_mul]
+    ext <;> simp [hu, hv1, hv2]
 
   have hNu : N • u = 0 := by
-    ext <;> simp [hu, nsmul_eq_mul]
+    ext <;> simp [hu]
   have hle : AddSubgroup.zmultiples v ≤ AddSubgroup.zmultiples u :=
     AddSubgroup.zmultiples_le_of_mem (hvu ▸ AddSubgroup.zsmul_mem _ (AddSubgroup.mem_zmultiples u) _)
   have hcard : Nat.card (AddSubgroup.zmultiples u) ≤ Nat.card (AddSubgroup.zmultiples v) := by

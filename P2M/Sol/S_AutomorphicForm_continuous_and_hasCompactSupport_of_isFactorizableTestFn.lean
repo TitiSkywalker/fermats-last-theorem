@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
 
 set_option autoImplicit false
@@ -118,5 +124,4 @@ p2m_open "NumberField NumberField.InfinitePlace.NumberField IsDedekindDomain"
 
 theorem solution (F : Type) [Field F] [NumberField F]
     (f : GL (Fin 2) (AdeleRing (𝓞 F) F) → ℂ) (hf : AutomorphicForm.IsFactorizableTestFn F f) :
-    Continuous f ∧ HasCompactSupport f := by
-  exact M4aP3B.Rows.TestFnTop.continuous_and_hasCompactSupport_of_isFactorizableTestFn_impl F f hf
+    Continuous f ∧ HasCompactSupport f := M4aP3B.Rows.TestFnTop.continuous_and_hasCompactSupport_of_isFactorizableTestFn_impl F f hf

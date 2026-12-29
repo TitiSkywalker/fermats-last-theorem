@@ -1,32 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_ModuliPoint
-import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_sum_neg_ord_jBar_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_ord_jBar_dvd_three
-import Theorems.Thm_ModularCurve_ord_jBar_sub_1728_dvd_two
-import Theorems.Thm_ModularCurve_card_eq_cuspCount_of_forall_mem_iff_ord_jBar_neg
-import Theorems.Thm_ModularCurve_natCard_ord_jBar_sub_1728_eq_one_eq_nuTwo
-import Theorems.Thm_ModularCurve_natCard_ord_jBar_eq_one_eq_nuThree
-import Theorems.Thm_ModularCurve_card_eq_natCard_moduliPoint_j_eq_of_EMD
-import Theorems.Thm_ModularCurve_emd_holds
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Definitions.Def_ModularCurve_EMD
+public import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_sum_neg_ord_jBar_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_ord_jBar_dvd_three
+public import Theorems.Thm_ModularCurve_ord_jBar_sub_1728_dvd_two
+public import Theorems.Thm_ModularCurve_card_eq_cuspCount_of_forall_mem_iff_ord_jBar_neg
+public import Theorems.Thm_ModularCurve_natCard_ord_jBar_sub_1728_eq_one_eq_nuTwo
+public import Theorems.Thm_ModularCurve_natCard_ord_jBar_eq_one_eq_nuThree
+public import Theorems.Thm_ModularCurve_card_eq_natCard_moduliPoint_j_eq_of_EMD
+public import Theorems.Thm_ModularCurve_emd_holds
+public import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_ord_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_divisor_degree_weight_and_isIntegral_of_mem_riemannRochSpace
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel
 attribute [-simp] ModularCurve.jqNModC_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero
@@ -222,7 +217,7 @@ theorem exists_weightDivisor (hm : 1 ≤ m) :
     rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum]
     have hsupp : D.support ⊆ S := Finsupp.support_onFinset_subset
     rw [Finset.sum_subset hsupp (fun v _ hv => by
-      have : D v = 0 := by simpa [Finsupp.mem_support_iff] using hv
+      have : D v = 0 := by simpa using hv
       rw [this]; simp)]
     refine Finset.sum_congr rfl (fun v _ => ?_)
     rw [AddMonoidHom.mulRight_apply, hdeg v, Nat.cast_one, mul_one, hD]
@@ -235,7 +230,7 @@ theorem exists_weightDivisor (hm : 1 ≤ m) :
         + 2 * (m : ℤ) * ((dedekindPsi N : ℤ) - ((S0.filter fun v => v.ord (jBar N) = 1).card : ℤ)) := by
     have hψ₀ : ∑ v ∈ S0, v.ord (jBar N) = (dedekindPsi N : ℤ) := by
       have h := sum_ord_jBar_sub_eq_dedekindPsi N 0 hdeg S0 (fun v => by rw [hS0, map_zero, sub_zero])
-      simpa [map_zero, sub_zero] using h
+      simpa [map_zero] using h
 
     have hcase : ∀ v ∈ S0, (v.ord (jBar N) = 1 ∧ recipe N m v = ((2 * m / 3 : ℕ) : ℤ)) ∨
         (v.ord (jBar N) = 3 ∧ recipe N m v = 2 * (m : ℤ)) := by
@@ -383,7 +378,7 @@ theorem exists_weightDivisor (hm : 1 ≤ m) :
     simpa only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_ofNat, Int.cast_natCast] using h
   have cI : (AI : ℚ) = -(m : ℚ) * (dedekindPsi N : ℚ) - (cuspCount N : ℚ) := by
     have h := congrArg (fun z : ℤ => (z : ℚ)) hsumI
-    simpa only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_ofNat, Int.cast_natCast] using h
+    simpa only [Int.cast_mul, Int.cast_sub, Int.cast_neg, Int.cast_ofNat, Int.cast_natCast] using h
   have eD : (D.degree : ℚ) = (A0 : ℚ) + (A1 : ℚ) + (AI : ℚ) := by
     rw [hdegsum, hsplit]; push_cast; ring
   unfold genusFormula
@@ -571,7 +566,7 @@ theorem isIntegral_pair_of_mem_riemannRochSpace (m : ℕ)
     have h2 := six_mul_ediv_two_le ((m : ℤ) * v.ord (J - c1728))
     have h3 := six_mul_ediv_three_le (2 * (m : ℤ) * v.ord J)
     push_cast
-    nlinarith
+    linarith
   ·
     have htr' : Transcendental (AlgebraicClosure ℚ) J⁻¹ := by
       intro halg
@@ -606,7 +601,7 @@ theorem isIntegral_pair_of_mem_riemannRochSpace (m : ℕ)
       push_cast
 
       have hx1 : 1 - (m : ℤ) * v.ord J ≤ v.ord x := by linarith
-      nlinarith [mul_le_mul_of_nonneg_left hx1 (by positivity : (0 : ℤ) ≤ 2 * (ψ : ℤ))]
+      linarith [mul_le_mul_of_nonneg_left hx1 (by positivity : (0 : ℤ) ≤ 2 * (ψ : ℤ))]
     ·
       have ha := hordJsub_nonneg v hzero.ge
       have hD := hDfin v hzero.ge

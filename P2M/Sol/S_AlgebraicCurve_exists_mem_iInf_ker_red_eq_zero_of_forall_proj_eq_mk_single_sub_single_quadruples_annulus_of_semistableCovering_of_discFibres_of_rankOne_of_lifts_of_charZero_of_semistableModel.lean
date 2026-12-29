@@ -1,14 +1,18 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicCurve_mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
-import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_ne_zero_ord_eq_single_sub_single_mapDomain_placeMap_mem_principal_of_valuation_eq_of_rankOne
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
-import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicCurve_mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
+public import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_ne_zero_ord_eq_single_sub_single_mapDomain_placeMap_mem_principal_of_valuation_eq_of_rankOne
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_smul_smul_eq_baseAut_evalAt
+public import Theorems.Thm_ValuationSubring_residue_injOn_pow_eq_one_and_exists_residue_eq_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_mem_iInf_ker_red_eq_zero_of_forall_proj_eq_mk_single_sub_single_quadruples_annulus_of_semistableCovering_of_discFibres_of_rankOne_of_lifts_of_charZero_of_semistableModel
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
@@ -233,7 +237,7 @@ theorem smul_proj_eq
   obtain ⟨u, hu⟩ := hw
   have hmodL : (((An e).modulus : A) : L) = ((u : A) : L) * (π : L) ^ w := by
     rw [hu]; push_cast; rfl
-  obtain ⟨Q, ⟨hQdom, hQval⟩, -⟩ := (An e).existsUnique_evalAt_eq ⟨c, hcA⟩ hcm (by exact hc0)
+  obtain ⟨Q, ⟨hQdom, hQval⟩, -⟩ := (An e).existsUnique_evalAt_eq ⟨c, hcA⟩ hcm (hc0)
     ⟨⟨c, hcA⟩, hcm, by push_cast; rw [← hc, pow_two]⟩
   have hc'A : ξ k * c ∈ A := mul_mem hξA hcA
   have hc'm : (⟨ξ k * c, hc'A⟩ : A) ∈ IsLocalRing.maximalIdeal A := by
@@ -351,7 +355,7 @@ theorem smul_proj_eq
         ∑ j, nq j • (Finsupp.single (Qq j 0) 1 + Finsupp.single (Qq j 1) 1 - Finsupp.single (Qq j 2) 1 - Finsupp.single (Qq j 3) 1 : Divisor L F) : Divisor L F) =
       ∑ i, G i + ∑ j, NQ j • (Finsupp.single (QQ j 0) 1 + Finsupp.single (QQ j 1) 1 - Finsupp.single (QQ j 2) 1 - Finsupp.single (QQ j 3) 1 : Divisor L F) := by
     rw [hsD1, hG, hNQ, hQQ, Finset.sum_sub_distrib, Fintype.sum_sum_type]
-    simp only [Sum.elim_inl, Sum.elim_inr, neg_smul, Finset.sum_neg_distrib]
+    simp only [Sum.elim_inr, neg_smul, Finset.sum_neg_distrib]
     abel
   set X₁ : Divisor.degZero (K := L) (F := F) :=
     SemilinearAut.degZeroSMulHom s ⟨_, hdegD Di hDipush nq Qq Q Q'⟩ with hX₁
@@ -384,7 +388,7 @@ namespace VCToricA
 
 theorem tate_eq_zero_of_forall_proj {p : ℕ} {M : Type} [AddCommGroup M] (y : TateModule p M)
     (h : ∀ k, TateModule.proj p M k y = 0) : y = 0 :=
-  Subtype.ext (funext fun k => by simpa using h k)
+  Subtype.ext (funext fun k => h k)
 
 theorem tate_eq_zero_of_pow_nsmul_eq_zero {p : ℕ} [Fact p.Prime] {M : Type} [AddCommGroup M]
     (y : TateModule p M) (r : ℕ) (h : (p ^ r) • y = 0) : y = 0 := by
@@ -393,7 +397,7 @@ theorem tate_eq_zero_of_pow_nsmul_eq_zero {p : ℕ} [Fact p.Prime] {M : Type} [A
   have hk : (y : ℕ → M) k = ((p ^ r : ℕ) : ℤ) • (y : ℕ → M) (k + r) := (TateModule.compat_pow y k r).symm
   have h' : ((p ^ r) • y : TateModule p M) = 0 := h
   have h'' := congrArg (fun z : TateModule p M => (z : ℕ → M) (k + r)) h'
-  simp only [AddSubgroupClass.coe_nsmul, Pi.smul_apply, ZeroMemClass.coe_zero, Pi.zero_apply] at h''
+  simp only [AddSubgroupClass.coe_nsmul, Pi.smul_apply, Pi.zero_apply] at h''
   rw [hk, natCast_zsmul, h'']
   rfl
 
@@ -563,7 +567,7 @@ theorem solution
       rw [Nat.cast_pow]; exact hℓ.pow k
     exact AlgebraicCurve.mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
       A π hπ hπ0 hrk F Fbar hratBar C hratF An An' src tgt xs xt w hpair hw hatt hnodes hcover hdisc
-      (by simpa [Fintype.card_fin] using hgenus) M D (ℓ ^ k) hk G hGdom hGpush
+      (by simpa using hgenus) M D (ℓ ^ k) hk G hGdom hGpush
       eq nq Qq hQdom hrad hbal hkG
 
   have hfix : ∀ s ∈ S, TateModule.rep ℓ (Pic0 L F) (SemilinearAut L F) s (x e) = x e := by

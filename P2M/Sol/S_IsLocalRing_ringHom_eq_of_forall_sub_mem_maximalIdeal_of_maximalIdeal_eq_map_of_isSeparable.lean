@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_ringHom_eq_of_forall_sub_mem_maximalIdeal_of_maximalIdeal_eq_map_of_isSeparable
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ lemma top_le_adjoin_sup_pow_smul
     intro w
     change w ∈ Algebra.adjoin A₀ ({α} : Set W₀) ↔ _
     rw [Algebra.adjoin_singleton_eq_range_aeval]
-    simp [AlgHom.mem_range]
+    simp
 
   have hbase : (⊤ : Submodule A₀ W₀) ≤ E ⊔ (maximalIdeal A₀) • ⊤ := by
     intro w _

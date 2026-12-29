@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_IsIsotypicCuspFormAt_of_le_of_subset
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_IsIsotypicCuspFormAt_of_le_of_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option autoImplicit false

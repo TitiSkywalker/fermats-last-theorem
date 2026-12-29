@@ -1,7 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_over_of_forall_schemeHomOver
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_hom_over_of_forall_schemeHomOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_monoidHom_aut_forall_pt_act_eq_of_isFineModuli
 
 set_option autoImplicit false

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_tensorProduct_apply_U_and_apply_V
-import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_exists_algEquiv_tensorProduct_apply_U_and_apply_V
+public import Theorems.Thm_ValuationSubring_eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_orientedCrossingChart_valuationSubring_of_chart
 
 set_option autoImplicit false
@@ -371,7 +376,7 @@ theorem solution
       apply PrimeSpectrum.ext
       show Ideal.comap ((IsLocalRing.residue ↥A).comp ι) _ = IsLocalRing.maximalIdeal O
       have : ((pullback.snd (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue ↥A).comp ρ)))).base w).asIdeal = ⊥ := by
-        ext x; simp only [Ideal.mem_bot]; constructor
+        ext x; simp only; constructor
         · intro hx; by_contra h0; exact (PrimeSpectrum.isPrime _).ne_top (Ideal.eq_top_of_isUnit_mem _ hx (IsUnit.mk0 x h0))
         · rintro rfl; exact Ideal.zero_mem _
       rw [this, ← RingHom.ker_eq_comap_bot]

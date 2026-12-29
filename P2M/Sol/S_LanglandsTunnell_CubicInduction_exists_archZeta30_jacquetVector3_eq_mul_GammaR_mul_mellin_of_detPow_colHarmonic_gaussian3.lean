@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_of_detPow_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_mellinConvergent_and_setIntegral_cpow_mul_torusKernel_eq_half_GammaR_mul_mellin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_integrable_majorant_jacquetIntegrand3_and_aestronglyMeasurable_prod
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_one_eq_integral_of_detPow_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_mellinConvergent_and_setIntegral_cpow_mul_torusKernel_eq_half_GammaR_mul_mellin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archZeta30_jacquetVector3_eq_mul_GammaR_mul_mellin_of_detPow_colHarmonic_gaussian3
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -328,7 +333,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -364,7 +369,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -485,7 +490,7 @@ def Tg (g : ℝ → ℂ) (p q : ℂ) (y : ℝ) (w : ℝ × ℝ) : ℂ :=
 
 variable {a P₂}
 
-theorem e₁_neg (y y₁ : ℝ) : e₁ a (-y) y₁ = e₁ a y y₁ := by simp [e₁, neg_sq]
+theorem e₁_neg (y y₁ : ℝ) : e₁ a (-y) y₁ = e₁ a y y₁ := by simp [e₁]
 theorem exp_split (y y₁ y₂ : ℝ) :
     (rexp (-(π * ((y₁ ^ 2)⁻¹ + (y₂ ^ 2)⁻¹ + (a : ℝ) ^ 2 * y₂ ^ 2 + (a : ℝ) ^ 2 * y ^ 2 * y₁ ^ 2))) : ℂ) =
       e₁ a y y₁ * E₂ a y₂ := by
@@ -495,7 +500,7 @@ theorem exp_split (y y₁ y₂ : ℝ) :
 
 theorem Tg_eq (g : ℝ → ℂ) (p q : ℂ) (Y : ℝ) (y₁ y₂ : ℝ) :
     Tg a P₂ g p q Y (y₁, y₂) = (y₁ : ℂ) ^ p * (Ω P₂ y₂ * (y₂ : ℂ) ^ q * E₂ a y₂) * e₁ a Y y₁ * g (Y * y₁ / y₂) := by
-  simp only [Tg, Kq, Ω, E₂, mul_assoc]
+  simp only [Tg, Kq, Ω, E₂]
 
 theorem cpow_p_id {x : ℂ} (hx : x ≠ 0) (u₃ : ℂ) (δ : ℕ) :
     x ^ (-u₃ - 2 - (δ : ℂ)) = x ^ (-(u₃ + 2)) * (x ^ δ)⁻¹ := by
@@ -793,7 +798,7 @@ theorem detPowSection_mem_polyGauss3 (n δ : ℕ) (S : Matrix (Fin 2) (Fin 3) �
   refine ⟨(MvPolynomial.X (0, 0) * MvPolynomial.X (1, 1) - MvPolynomial.X (0, 1) * MvPolynomial.X (1, 0)) ^ δ *
     (MvPolynomial.X (0, 2) - MvPolynomial.C Complex.I * MvPolynomial.X (1, 2)) ^ n, ?_⟩
   funext M
-  simp only [hS, map_mul, map_sub, map_add, map_pow, MvPolynomial.eval_X, MvPolynomial.eval_C, Complex.ofReal_mul,
+  simp only [hS, map_mul, map_sub, map_pow, MvPolynomial.eval_X, MvPolynomial.eval_C, Complex.ofReal_mul,
     Complex.ofReal_sub]
 
 end Z00

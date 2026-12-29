@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
-import Theorems.Thm_Fin_exists_chain_append
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Theorems.Thm_Representation_exists_ne_zero_forall_apply_eq_self_or_eq_char_smul
+public import Theorems.Thm_Fin_exists_chain_append
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_exists_chain_card_quotient_eq_forall_sub_mem_or_sub_smul_mem
 
 set_option autoImplicit false
@@ -251,7 +256,7 @@ theorem main_aux (B : AddSubgroup M) (hB : ∀ g : Γ, ∀ x ∈ B, φ g x ∈ B
     intro i
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
-    simpa using hSAL
+    exact hSAL
 
 end P2mWs11Chain
 

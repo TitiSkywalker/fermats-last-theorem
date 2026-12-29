@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_le_index
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero
@@ -40,7 +45,7 @@ theorem linearIndependent_map {ι : Type*} {v : ι → LaurentSeries K} (hv : Li
     have h1 := b.sum_repr ⟨c j, hcW j⟩
     have h2 := congrArg (Submodule.subtype W) h1
     rw [map_sum] at h2
-    simp only [Submodule.subtype_apply, Submodule.coe_smul] at h2
+    simp only [Submodule.subtype_apply] at h2
     exact h2.symm
   have hcoeff : ∀ n : ℤ, ∑ j ∈ s, c j * algebraMap K L ((v j).coeff n) = 0 := by
     intro n
@@ -64,7 +69,7 @@ theorem linearIndependent_map {ι : Type*} {v : ι → LaurentSeries K} (hv : Li
       rw [Algebra.smul_def, Algebra.smul_def, map_mul]; ring
     have := Fintype.linearIndependent_iff.mp hbi (fun l' => ∑ j : s, a j l' * (v j).coeff n) h1 l
     rw [HahnSeries.coeff_sum]
-    simpa [HahnSeries.coeff_smul] using this
+    simpa using this
   have ha : ∀ (j : s) l, a j l = 0 := fun j l =>
     Fintype.linearIndependent_iff.mp hv' (fun j => a j l) (hrel l) j
   rw [show c i = c (⟨i, hi⟩ : s) from rfl, hca]
@@ -161,7 +166,7 @@ theorem qExpansion_mem_monomialSpan (m : ℕ) :
   induction m with
   | zero =>
     intro k hk h
-    simp only [Nat.cast_zero, mul_zero] at hk
+    simp only [Nat.cast_zero] at hk
     subst hk
     obtain ⟨c, hc⟩ := ModularFormClass.levelOne_weight_zero_const h
     have hh : h = c • (1 : ModularForm 𝒮ℒ 0) := by
@@ -246,7 +251,7 @@ theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) : (1 : ℝ) ∈ (Γ :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 section Linear
 
@@ -451,7 +456,7 @@ theorem sum_qExpansion_coeffForm_mul_pow_eq_zero :
     (coeffForm f g i : ℍ → ℂ) * (f : ℍ → ℂ) ^ i * (g : ℍ → ℂ) ^ (Nat.card (Cos Γ) - i) with hR
   have hR0 : R = 0 := by
     funext τ
-    simp only [hR, Finset.sum_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply]
+    simp only [hR, Finset.sum_apply, Pi.mul_apply, Pi.pow_apply]
     exact sum_coeffForm_mul_pow_eq_zero f g τ
   have hnice : ∀ i ∈ Finset.range (Nat.card (Cos Γ) + 1),
       Nice ((coeffForm f g i : ℍ → ℂ) * (f : ℍ → ℂ) ^ i * (g : ℍ → ℂ) ^ (Nat.card (Cos Γ) - i)) :=
@@ -474,7 +479,7 @@ theorem qExpansion_coeffForm_card_ne_zero (hg : g ≠ 0) :
   intro h
   rw [ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_SL] at h
   exact ModularForm.norm_ne_zero 𝒮ℒ (f := g) (by
-    intro h0; exact hg (DFunLike.coe_injective (by simpa using h0))) h
+    intro h0; exact hg (DFunLike.coe_injective (h0))) h
 
 end Linear
 
@@ -589,7 +594,7 @@ omit [Γ.FiniteIndex] in
 theorem intSeriesC_PΔ_ne_zero (K : Type*) [Field K] : intSeriesC K PΔ ≠ 0 := by
   intro h
   have h1 := congrArg (fun z : LaurentSeries K => z.coeff 1) h
-  simp only [intSeriesC, HahnSeries.coeff_zero] at h1
+  simp only [intSeriesC] at h1
   have h2 : (HahnSeries.ofPowerSeries ℤ K
       ((PowerSeries.X * dedekindEtaUnit).map (Int.castRingHom K))).coeff ((1 : ℕ) : ℤ) = 1 := by
     rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
@@ -897,7 +902,7 @@ theorem exists_rat_relation {k : ℤ} (f g : ModularForm (Γ : Subgroup (GL (Fin
     rfl
   have hdep : ¬ LinearIndependent ℂ (fun ib => HahnSeries.map (v ib) (algebraMap ℚ ℂ)) := by
     rw [Fintype.not_linearIndependent_iff]
-    refine ⟨fun ib => c ib.1 ib.2, ?_, ⟨(Fin.last μ, b₀), by simpa using hb₀⟩⟩
+    refine ⟨fun ib => c ib.1 ib.2, ?_, ⟨(Fin.last μ, b₀), hb₀⟩⟩
     simp_rw [hvmap]
     exact hsum
   have hdepQ : ¬ LinearIndependent ℚ v := fun h => hdep (FIdxAlg.linearIndependent_map h)
@@ -976,9 +981,9 @@ theorem finrank_adjoin_wq_le :
     have hr0 : r ≠ 0 := by
       intro hr
       have := congrArg (fun q : ℚ[X] => q.coeff ib₀.2) hr
-      simp only [r, finsetSum_coeff, coeff_monomial, Polynomial.coeff_zero] at this
+      simp only [r, finsetSum_coeff, coeff_monomial] at this
       rw [Finset.sum_eq_single_of_mem ib₀.2 (Finset.mem_univ _)] at this
-      · simp only [↓reduceIte] at this; exact hib₀ this
+      · simp only at this; exact hib₀ this
       · intro j _ hji; rw [if_neg]; exact fun h => hji (Fin.ext h)
     refine ⟨r, hr0, ?_⟩
     have h2 : (((coef ib₀.1 : K₀) : F) : LaurentSeries ℚ) = 0 := by rw [h1]; rfl

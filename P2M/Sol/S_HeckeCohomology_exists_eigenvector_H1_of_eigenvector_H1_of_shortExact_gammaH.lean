@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_TransferHecke
-import Theorems.Thm_CohCarrier_subsingleton_H2_GammaH
-import Theorems.Thm_HeckeCohomology_heckeH1_natural
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import Theorems.Thm_CohCarrier_subsingleton_H2_GammaH
+public import Theorems.Thm_HeckeCohomology_heckeH1_natural
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_exists_eigenvector_H1_of_eigenvector_H1_of_shortExact_gammaH
 
 set_option autoImplicit false
@@ -142,11 +147,11 @@ theorem exists_common_eigenvector {M : Type*} [AddCommGroup M] [Module F M] [Fin
     · exact (Commute.one_left _).smul_left _
     · exact ((Commute.refl (1 : M →ₗ[F] M)).smul_right _).smul_left _
   have hTP' : ∀ i x, T' i x ∈ P := fun i x => by
-    simpa [T', LinearMap.sub_apply, LinearMap.smul_apply] using hTP i x
+    simpa [T', LinearMap.smul_apply] using hTP i x
   obtain ⟨v, hv, hTv⟩ := exists_common_ker_of_range_le _ T' hT' P hP hTP' rfl
   refine ⟨v, hv, fun i => ?_⟩
   have := hTv i
-  simp only [T', LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at this
+  simp only [T', LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
   exact this
 
 end LinAlg

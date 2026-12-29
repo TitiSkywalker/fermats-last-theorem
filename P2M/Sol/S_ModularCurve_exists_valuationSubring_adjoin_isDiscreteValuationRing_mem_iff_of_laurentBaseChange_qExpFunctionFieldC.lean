@@ -1,9 +1,14 @@
-import Mathlib
+module
+public import Mathlib
 
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import P2M.Util
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_valuationSubring_adjoin_isDiscreteValuationRing_mem_iff_of_laurentBaseChange_qExpFunctionFieldC
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
 
@@ -38,7 +43,7 @@ theorem exists_eq_C_pow_mul {ϖ : A} (hirr : Irreducible ϖ) (P : A[X]) (hP : P 
     obtain ⟨n, hn⟩ : ∃ n, P.coeff n ≠ 0 := by
       by_contra h
       push Not at h
-      exact hP (Polynomial.ext fun n => by simpa using h n)
+      exact hP (Polynomial.ext fun n => h n)
     obtain ⟨m, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hn hirr
     refine ⟨m + 1, fun hdvd => ?_⟩
     rw [Polynomial.C_dvd_iff_dvd_coeff] at hdvd
@@ -387,7 +392,7 @@ theorem irreducible_ofA {ϖ : A} (hirr : Irreducible ϖ) : Irreducible (ofA j W�
     have hxyK : ((x : ↥(IntermediateField.adjoin L ({j} : Set ↥K))) : ↥K) * ((y : ↥(IntermediateField.adjoin L ({j} : Set ↥K))) : ↥K)
         = algebraMap A ↥K ϖ := by
       have := congrArg (fun z : ↥(OE j W₀) => ((z : ↥(IntermediateField.adjoin L ({j} : Set ↥K))) : ↥K)) hxy
-      simpa using this.symm
+      exact this.symm
 
     have hQx0 : Polynomial.aeval j Qx ≠ 0 := aeval_ne_zero j htr Qx (fun h0 => hQx (by rw [h0, Polynomial.map_zero]))
     have hQy0 : Polynomial.aeval j Qy ≠ 0 := aeval_ne_zero j htr Qy (fun h0 => hQy (by rw [h0, Polynomial.map_zero]))

@@ -1,10 +1,13 @@
-import Mathlib
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_not_dvd
-import Theorems.Thm_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_not_dvd
+public import Theorems.Thm_Matrix_exists_forall_existsUnique_eq_apply_of_squarefree_of_card_eq
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_forall_commute_and_forall_exists_eq_blk_and_blk_eq_zero_iff_of_centraliser_of_isMaximalOrder
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -44,7 +47,7 @@ noncomputable def epsE : (Matrix (Fin 2) (Fin 2) (ZMod N)) ≃ₗ[(ZMod N)] V :=
 @[scoped simp] theorem epsE_apply (a : (Matrix (Fin 2) (Fin 2) (ZMod N))) : epsE α v₀ hv₀ a = α a v₀ := rfl
 
 theorem epsE_mul (b a : (Matrix (Fin 2) (Fin 2) (ZMod N))) : epsE α v₀ hv₀ (b * a) = α b (epsE α v₀ hv₀ a) := by
-  simp [map_mul]
+  simp
 
 theorem epsE_one : epsE α v₀ hv₀ 1 = v₀ := by simp
 
@@ -69,8 +72,7 @@ theorem βOf_mem (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : βOf α v₀ hv₀ c 
   apply LinearMap.ext; intro w
   obtain ⟨a, rfl⟩ := (epsE α v₀ hv₀).surjective w
   show α b (βOf α v₀ hv₀ c (epsE α v₀ hv₀ a)) = βOf α v₀ hv₀ c (α b (epsE α v₀ hv₀ a))
-  simp only [βOf, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
-    LinearMap.mulRight_apply, ← epsE_mul, LinearEquiv.symm_apply_apply, mul_assoc]
+  simp only [βOf, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearMap.mulRight_apply, ← epsE_mul, LinearEquiv.symm_apply_apply, mul_assoc]
 
 theorem cOf_βOf (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : cOf α v₀ hv₀ (βOf α v₀ hv₀ c) = c := by
   apply (epsE α v₀ hv₀).injective
@@ -235,7 +237,7 @@ theorem blk_eq_zero_iff (y : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) :
     rw [blk_apply] at this
     simp only [LinearMap.zero_apply, Pi.zero_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct,
       Pi.add_apply] at this
-    fin_cases l <;> fin_cases q <;> simpa [Fin.sum_univ_two] using this
+    fin_cases l <;> fin_cases q <;> simpa using this
   · exact blk_congr_zero O μ y
 
 end Blk2
@@ -530,7 +532,7 @@ theorem main
     rw [hKdef]
     have : ((fun y : ℍ[ℚ, a₁, b₁] => (N : ℤ) • y) '' (R : Set ℍ[ℚ, a₁, b₁])) =
         (R.map ((N : ℤ) • (LinearMap.id : ℍ[ℚ, a₁, b₁] →ₗ[ℤ] ℍ[ℚ, a₁, b₁])) : Set ℍ[ℚ, a₁, b₁]) := by
-      ext z; simp [Submodule.map_coe]
+      ext z; simp
     rw [this, Submodule.span_eq]
   have hKmem : ∀ z : ℍ[ℚ, a₁, b₁], z ∈ K ↔ ∃ y ∈ R, z = (N : ℚ) • y := by
     intro z

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relrank_adjoin_qExpansion_div_le_relIndex
 
 set_option linter.unusedSectionVars false
@@ -164,7 +170,7 @@ theorem sum_coeffForm_mul_pow_eq_zero (τ : ℍ) :
   simp_rw [coeffForm_apply]
   rw [← eval_homogenize_eq_sum]
   have hcard : Nat.card (Cos Γ Γ') = ∑ _q ∈ (Finset.univ : Finset (Cos Γ Γ')), 1 := by
-    simp [Nat.card_eq_fintype_card]
+    simp
   rw [charPolyAt, hcard, homogenize_finsetProd (fun q _ => natDegree_linear_le _ _), map_prod]
   simp_rw [eval_homogenize_linear]
   refine Finset.prod_eq_zero (Finset.mem_univ (QuotientGroup.mk (1 : ↥(HH Γ)) : Cos Γ Γ')) ?_
@@ -244,7 +250,7 @@ theorem sum_qExpansion_coeffForm_mul_pow_eq_zero :
     (coeffForm Γ f g i : ℍ → ℂ) * (f : ℍ → ℂ) ^ i * (g : ℍ → ℂ) ^ (Nat.card (Cos Γ Γ') - i) with hR
   have hR0 : R = 0 := by
     funext τ
-    simp only [hR, Finset.sum_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply]
+    simp only [hR, Finset.sum_apply, Pi.pow_apply, Pi.zero_apply]
     exact sum_coeffForm_mul_pow_eq_zero Γ f g τ
   have hnice : ∀ i ∈ Finset.range (Nat.card (Cos Γ Γ') + 1),
       Nice ((coeffForm Γ f g i : ℍ → ℂ) * (f : ℍ → ℂ) ^ i * (g : ℍ → ℂ) ^ (Nat.card (Cos Γ Γ') - i)) :=
@@ -418,11 +424,11 @@ theorem exists_polynomial (f g : ModularForm (GG Γ') k) (hg : qExpansion 1 (⇑
   ·
     intro h0
     have h1 := congrArg (fun p : (adjoin ℂ (ratioSet Γ))[X] => p.coeff μ) h0
-    simp only [finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at h1
+    simp only [finsetSum_coeff, coeff_C_mul_X_pow] at h1
     rw [Finset.sum_eq_single μ (fun j _ hj => if_neg (Ne.symm hj))
       (fun h => absurd (Finset.mem_range.mpr (Nat.lt_succ_self μ)) h), if_pos rfl] at h1
     have h2 := congrArg (fun z : adjoin ℂ (ratioSet Γ) => (z : LaurentSeries ℂ)) h1
-    simp only [hc, ZeroMemClass.coe_zero] at h2
+    simp only [hc] at h2
     exact absurd h2 (div_ne_zero hqeμ hqeμ)
   · refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun i hi => ?_
     exact (natDegree_C_mul_X_pow_le _ _).trans (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))

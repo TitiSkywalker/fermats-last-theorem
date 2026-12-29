@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_slash_eq_self_of_mem_Gamma_of_mul_eq
 
 set_option autoImplicit false
@@ -49,7 +53,7 @@ theorem jAnalytic_smul (γ : SL(2, ℤ)) (τ : ℍ) : jAnalytic (γ • τ) = jA
   have h12 : ModularForm.discriminant ((γ : GL (Fin 2) ℝ) • τ) =
       denom (γ : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
-    simpa using this
+    exact this
   have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
   have hΔ : ModularForm.discriminant τ ≠ 0 := ModularForm.discriminant_ne_zero τ
   rw [jAnalytic, jAnalytic, ModularGroup.sl_moeb, h4, h12]
@@ -90,7 +94,7 @@ theorem coe_mem_𝕌 (τ : ℍ) : (τ : ℂ) ∈ 𝕌 := τ.im_pos
 def up (F : ℍ → ℂ) : ℂ → ℂ := F ∘ ofComplex
 
 theorem up_apply_coe (F : ℍ → ℂ) (τ : ℍ) : up F τ = F τ := by
-  simp [up, ofComplex_apply]
+  simp [up]
 
 theorem analyticOnNhd_up_of_mdifferentiable {F : ℍ → ℂ} (hF : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F) :
     AnalyticOnNhd ℂ (up F) 𝕌 := by
@@ -146,7 +150,7 @@ theorem eq_zero_of_mul_eq_zero {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(ℂ)
 def moeb (g : SL(2, ℤ)) (z : ℂ) : ℂ := ((g • ofComplex z : ℍ) : ℂ)
 
 theorem moeb_coe (g : SL(2, ℤ)) (τ : ℍ) : moeb g τ = ((g • τ : ℍ) : ℂ) := by
-  simp [moeb, ofComplex_apply]
+  simp [moeb]
 
 theorem hasDerivAt_moeb (γ : SL(2, ℤ)) (τ : ℍ) :
     HasDerivAt (moeb γ) (denom (Matrix.SpecialLinearGroup.mapGL ℝ γ) ↑τ ^ (-2 : ℤ)) ↑τ := by

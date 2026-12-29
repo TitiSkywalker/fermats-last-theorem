@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Artin_eq_one_or_eq_commutator_of_det_eq_one
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Artin_eq_one_or_eq_commutator_of_det_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_isUniformization_toPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_forall_apply_toPoint_eq_toPoint_mul_of_mem_rationalHomSet
 
 set_option autoImplicit false
@@ -39,7 +43,7 @@ theorem addMonoidHom_eq_zero_of_ball {A : Type*} [AddCommGroup A] (φ : ℂ →+
     (hr : 0 < r) (h : ∀ z ∈ Metric.ball c r, φ z = 0) : φ = 0 := by
   have h0 : ∀ w : ℂ, ‖w‖ < r → φ w = 0 := by
     intro w hw
-    have h1 := h (c + w) (by simpa [Metric.mem_ball, dist_eq_norm] using hw)
+    have h1 := h (c + w) (by simpa [Metric.mem_ball] using hw)
     have h2 := h c (Metric.mem_ball_self hr)
     rw [map_add, h2, zero_add] at h1
     exact h1
@@ -440,7 +444,7 @@ theorem linear_of_local_lift (F : ℂ → ℂ) {z₀ : ℂ}
       rw [Pi.zero_apply, hd.deriv, (hballδ x hx).2, sub_self]
     have key := Metric.isOpen_ball.is_const_of_deriv_eq_zero (convex_ball (0 : ℂ) δ).isPreconnected
       hdo hder hh (Metric.mem_ball_self hδ)
-    simp only [f0, mul_zero, sub_zero] at key
+    simp only [f0, sub_zero] at key
     linear_combination key
 
   obtain ⟨δ₅, hδ₅, hball₅⟩ := Metric.eventually_nhds_iff_ball.mp E5

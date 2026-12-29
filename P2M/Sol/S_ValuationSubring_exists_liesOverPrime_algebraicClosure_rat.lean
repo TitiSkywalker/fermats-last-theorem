@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
 
 theorem solution (p : Nat.Primes) :
@@ -14,7 +20,7 @@ theorem solution (p : Nat.Primes) :
     rintro ⟨y, hy⟩
     have hy' : ((p : ℕ) : AlgebraicClosure ℚ) * (y : AlgebraicClosure ℚ) = 1 := by
       have := congrArg (R.subtype) hy
-      simpa using this
+      exact this
     obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.2
     rw [← hn] at hy'
     have hqn : ((p : ℕ) : ℤ) * n = 1 := by

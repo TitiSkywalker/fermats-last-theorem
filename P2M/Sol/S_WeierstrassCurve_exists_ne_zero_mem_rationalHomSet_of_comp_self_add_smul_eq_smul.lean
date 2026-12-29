@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_PeriodPair_Uniformization
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import Theorems.Thm_PeriodPair_exists_variableChange_smul_weierstrassCurve_eq
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange
-import Theorems.Thm_PeriodPair_exists_forall_apply_toPoint_eq_toPoint_mul_of_mem_rationalHomSet
-import Theorems.Thm_PeriodPair_exists_mem_rationalHomSet_forall_apply_toPoint_eq_toPoint_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_PeriodPair_Uniformization
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_PeriodPair_isUniformization_toPoint
+public import Theorems.Thm_PeriodPair_exists_variableChange_smul_weierstrassCurve_eq
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange
+public import Theorems.Thm_PeriodPair_exists_forall_apply_toPoint_eq_toPoint_mul_of_mem_rationalHomSet
+public import Theorems.Thm_PeriodPair_exists_mem_rationalHomSet_forall_apply_toPoint_eq_toPoint_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_ne_zero_mem_rationalHomSet_of_comp_self_add_smul_eq_smul
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] AddMonoid.End.dualEndDataOfSurjective_trace AddMonoid.End.dualEndDataOfSurjective_norm compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero
@@ -182,7 +185,7 @@ theorem neg_mem_rationalHomSet {W₁ W₂ : WeierstrassCurve F} {α : Pt k W₁ 
   obtain ⟨h', hP⟩ := hrep x y h hx
   refine ⟨?_, ?_⟩
   · have := ((W₂.baseChange k).toAffine.nonsingular_neg _ _).mpr h'
-    simpa [Affine.negY] using this
+    simpa using this
   · rw [AddMonoidHom.neg_apply, hP, Affine.Point.neg_some]
     congr 1
 
@@ -225,7 +228,7 @@ theorem finite_zeros_of_ne_zero [IsAlgClosed k] [CharZero k] {W₁ W₂ : Weiers
     rw [Int.toNat_of_nonneg hn.le]
     have := hdual.comp_left P
     rw [hP, _root_.map_zero] at this
-    simpa using this.symm
+    exact this.symm
   refine Set.Finite.subset ?_ hsub
   have hn0 : ((n.toNat : ℕ) : k) ≠ 0 := by
     have : n.toNat ≠ 0 := by omega
@@ -398,7 +401,7 @@ theorem latticeCurve_case (L₁ L₂ : PeriodPair) (h₁Δ : L₁.DiscriminantNe
     rw [← T_eq_zero_iff L hL]
     have hz : α (α (T L hL z)) + q • T L hL z = t • α (T L hL z) := by
       have := congrArg (fun φ : L.weierstrassCurve.toAffine.Point →+ _ => φ (T L hL z)) hrel
-      simpa using this
+      exact this
     rw [T_apply, ha, ha] at hz
     have e : (a ^ 2 - t * a + q) * z = a * (a * z) + q * z - t * (a * z) := by ring
     rw [e, map_sub, map_add, T_intCast_mul, T_intCast_mul]
@@ -504,7 +507,7 @@ theorem complex_case (X₁ X₂ : WeierstrassCurve ℂ) [X₁.IsElliptic] [X₂.
         (vcFrom_mem_rationalHomSet C _)
     · have key : ∀ P, α (α P) + q • P = t • α P := fun P => by
         have := congrArg (fun φ : (C • L.weierstrassCurve).toAffine.Point →+ _ => φ P) hrel
-        simpa using this
+        exact this
       ext P
       have hk := congrArg (vcFrom C L.weierstrassCurve) (key (vcTo C L.weierstrassCurve P))
       rw [map_add, map_zsmul, map_zsmul, vcFrom_vcTo] at hk

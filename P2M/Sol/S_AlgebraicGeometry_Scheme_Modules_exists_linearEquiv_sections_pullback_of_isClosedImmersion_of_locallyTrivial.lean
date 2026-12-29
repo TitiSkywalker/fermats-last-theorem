@@ -1,14 +1,19 @@
-import Mathlib.AlgebraicGeometry.Modules.Tilde
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
-import Mathlib.CategoryTheory.Limits.Final
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Basic
-import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.CategoryTheory.Limits.Final
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem unit_app_comp (g : Z ⟶ Y) (f : Y ⟶ X) (M : X.Modules) (U : X.Opens) 
     (pullbackPushforwardAdjunction (g ≫ f)) (pullbackComp g f).inv M
   rw [conjugateEquiv_pullbackComp_inv] at h
   have h' := congrArg (fun t => Hom.app t U) h
-  simp only [Hom.comp_app, Adjunction.comp_unit_app, pushforward_map_app, pushforwardComp_hom_app_app,
+  simp only [Hom.comp_app, pushforward_map_app, pushforwardComp_hom_app_app,
     Functor.comp_obj] at h'
   erw [Category.comp_id] at h'
   exact h'.symm
@@ -88,7 +93,7 @@ theorem unit_app_congr_res {p₁ p₂ : Z ⟶ X} (h : p₁ = p₂) (M : X.Module
       ((pullbackPushforwardAdjunction p₂).unit.app M).app U ≫
         ((Scheme.Modules.pullback p₂).obj M).presheaf.map (homOfLE hW₂).op := by
   subst h
-  simp only [pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Hom.id_app]
+  simp only [pullbackCongr, eqToIso_refl, NatTrans.id_app, Hom.id_app]
   erw [Category.id_comp]
 
 theorem bijective_unit_app_of_isOpenImmersion (j : Y ⟶ X) [IsOpenImmersion j] (N : X.Modules)
@@ -102,7 +107,7 @@ theorem bijective_unit_app_of_isOpenImmersion (j : Y ⟶ X) [IsOpenImmersion j] 
   have h2 : (homOfLE (j.image_preimage_le V)).op = eqToHom (congrArg op heq.symm) := Subsingleton.elim _ _
   have hiso1 : IsIso (N.presheaf.map (homOfLE (j.image_preimage_le V)).op) := by
     rw [h2]
-    exact ⟨N.presheaf.map (eqToHom (congrArg op heq)), by simp [eqToHom_map], by simp [eqToHom_map]⟩
+    exact ⟨N.presheaf.map (eqToHom (congrArg op heq)), by simp, by simp [eqToHom_map]⟩
   have hiso2 : IsIso ((((restrictAdjunction j).leftAdjointUniq (pullbackPushforwardAdjunction j)).hom.app N).app
       (j ⁻¹ᵁ V)) := inferInstance
   have hiso := @IsIso.comp_isIso _ _ _ _ _ _ _ hiso1 hiso2

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_exists_ringHom_comp_eq_val_of_fg_of_directedSystem
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ theorem exists_comp_eq_of_finitePresentation
   let σ : MvPolynomial (Fin n) ℤ →+* S I := MvPolynomial.eval₂Hom (Int.castRingHom (S I)) y
   have hσ : (c I).comp σ = u.comp π.toRingHom := by
     apply MvPolynomial.ringHom_ext
-    · intro z; simp [σ]
+    · intro z; simp
     · intro k; simp [σ, hy]
 
   obtain ⟨J, hIJ, hJ⟩ := exists_forall_t_eq t ht₂ c hcker (s.image σ) (by

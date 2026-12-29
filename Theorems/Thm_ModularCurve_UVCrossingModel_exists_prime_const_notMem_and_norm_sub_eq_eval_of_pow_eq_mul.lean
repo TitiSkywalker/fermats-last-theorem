@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_prime_const_notMem_and_norm_sub_eq_eval_of_pow_eq_mul
+module
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_UVCrossingModel_exists_prime_const_notMem_and_norm_sub_eq_eval_of_pow_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 set_option autoImplicit false
 

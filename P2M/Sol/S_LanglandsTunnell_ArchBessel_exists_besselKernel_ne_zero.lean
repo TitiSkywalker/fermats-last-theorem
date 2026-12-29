@@ -1,7 +1,12 @@
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_mellin_besselKernel_eq_mul_Gamma_mul_Gamma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_exists_besselKernel_ne_zero
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem solution (ν : ℂ) :
     rw [Ne, Complex.cpow_eq_zero_iff, not_and_or]
     exact Or.inl two_ne_zero
   have hre1 : 0 < ((s + ν) / 2).re := by
-    have : ((s + ν) / 2).re = (s.re + ν.re) / 2 := by simp [Complex.add_re]
+    have : ((s + ν) / 2).re = (s.re + ν.re) / 2 := by simp
     rw [this, hsre]; linarith
   have hre2 : 0 < ((s - ν) / 2).re := by
     have : ((s - ν) / 2).re = (s.re - ν.re) / 2 := by simp [Complex.sub_re]

@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_GluedPic0_nodeUnit_eq_zero_iff_of_constantsAreBase
 
 set_option autoImplicit false
@@ -15,8 +21,8 @@ private theorem aux_unglue {K F : Type*} [Field K] [Field F] [Algebra K F]
   constructor
   · rw [nodeUnit_apply, mk_eq_zero_iff]
     rintro ⟨g₁, g₂, a, b, hg₁, hg₂, h₁, h₂, hv, hw⟩
-    obtain ⟨c₁, hc₁⟩ := hconst g₁ hg₁ fun v => by simpa using (h₁ v).symm
-    obtain ⟨c₂, hc₂⟩ := hconst g₂ hg₂ fun v => by simpa using (h₂ v).symm
+    obtain ⟨c₁, hc₁⟩ := hconst g₁ hg₁ fun v => (h₁ v).symm
+    obtain ⟨c₂, hc₂⟩ := hconst g₂ hg₂ fun v => (h₂ v).symm
     have hc₁0 : c₁ ≠ 0 := by
       rintro rfl
       exact hg₁ (by rw [← hc₁, map_zero])
@@ -52,4 +58,4 @@ theorem solution
     exact Or.inr fun v => by simp [hgord v]
   rw [heq] at hmem
   obtain ⟨c, hc⟩ := LinearMap.mem_range.mp hmem
-  exact ⟨c, by simpa [Algebra.linearMap_apply] using hc⟩
+  exact ⟨c, by simpa using hc⟩

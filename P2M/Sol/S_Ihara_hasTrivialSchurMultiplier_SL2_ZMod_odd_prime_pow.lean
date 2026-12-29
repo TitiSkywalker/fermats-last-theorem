@@ -1,33 +1,38 @@
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Tactic.LinearCombination
-import Mathlib.RingTheory.ZMod.UnitsCyclic
-import Mathlib.Data.Nat.Totient
-import Mathlib.Tactic.Module
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.ZMod.QuotientGroup
-import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic.Group
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Tactic.Module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Definitions.Def_SchurMultiplierTrivial
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Tactic.Ring
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_odd_prime_pow
 
 section Inl_P2B_TransferSubgroup
@@ -529,7 +534,7 @@ theorem one_add_smul_pow (m : ℕ) (x : R) (A : Matrix (Fin 2) (Fin 2) R) :
     refine ⟨(l : R) • (A * A) + B + x • (B * A), ?_⟩
     rw [pow_succ, hB]
     simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc,
-      mul_smul_comm, smul_add, smul_smul]
+      mul_smul_comm, smul_smul]
     module
 
 end CongruenceKernelExponent
@@ -715,7 +720,7 @@ theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply]
       using ‹_›
 
 end Lifting
@@ -745,7 +750,7 @@ theorem one_add_smul_pow_three (n : ℕ) (c : R) (A : Matrix (Fin 2) (Fin 2) R) 
   induction n with
   | zero =>
     refine ⟨0, ?_⟩
-    simp [Nat.choose_eq_zero_of_lt (show 0 < 2 from Nat.zero_lt_two)]
+    simp
   | succ l ih =>
     obtain ⟨B, hB⟩ := ih
     refine ⟨((l.choose 2 : ℕ) : R) • (A * A * A) + B + c • (B * A), ?_⟩
@@ -754,7 +759,7 @@ theorem one_add_smul_pow_three (n : ℕ) (c : R) (A : Matrix (Fin 2) (Fin 2) R) 
       simpa [Nat.choose_one_right, add_comm] using this
     rw [pow_succ, hB, hc2]
     simp only [Nat.cast_add, Nat.cast_succ, add_mul, mul_add, one_mul, mul_one, smul_mul_assoc,
-      mul_smul_comm, smul_add, smul_smul]
+      mul_smul_comm, smul_smul]
     module
 
 end ThreeTermBinomial
@@ -803,6 +808,7 @@ section Inl_P2B_Filtration
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace Ihara
 p2m_export "Ihara" "HasTrivialSchurMultiplier hasTrivialSchurMultiplier_of_subsingleton exists_pow_prime_pow_eq_one_of_sl2_stem"
@@ -1086,7 +1092,7 @@ theorem det_one_add_smul_fin_two {R : Type*} [CommRing R] (c : R)
     (1 + c • X).det = 1 + c * Matrix.trace X + c ^ 2 * X.det := by
   rw [Matrix.one_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   ring
 
@@ -1127,7 +1133,7 @@ theorem congFilt_exists_pow_q (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m) [NeZ
       rw [hZ, Matrix.det_fin_two, Matrix.det_fin_two, hY]
       simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
         Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one, Matrix.empty_val', mul_zero, add_zero]
+        Matrix.empty_val', mul_zero, add_zero]
       ring
     rw [htrZ, hdetZ]
 
@@ -1240,7 +1246,7 @@ omit [NeZero q] in
 theorem kE_mem : kE q ∈ congFilt q 2 1 :=
   (mem_congFilt_iff q 2).mpr ⟨!![0, 1; 0, 0], by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [kE, uElt, pow_one, Matrix.one_fin_two]⟩
+      simp [kE, pow_one, Matrix.one_fin_two]⟩
 
 omit [NeZero q] in
 theorem kF_mem : kF q ∈ congFilt q 2 1 :=
@@ -1282,7 +1288,7 @@ theorem uElt_pow {R : Type*} [CommRing R] (b : R) (n : ℕ) :
   induction n with
   | zero =>
     apply Matrix.SpecialLinearGroup.ext; intro i j
-    simp [uElt, Matrix.one_fin_two]
+    simp [Matrix.one_fin_two]
   | succ k ih =>
     rw [_root_.pow_succ, ih, ← uElt_add, Nat.cast_succ, add_mul, one_mul]
 
@@ -1308,7 +1314,7 @@ theorem weyl2_conj_kE :
   rw [weyl2_inv, SL2_inv_expl]
   simp only [sl2coe_mul', kE_coe, kF_coe, weyl2]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
 omit [NeZero q] in
 
@@ -1481,7 +1487,7 @@ theorem comap_congFilt_one_commute (π : E →* SL(2, ZMod (q ^ 2)))
   set K := congFilt q 2 1 with hKdef
   set W := K.comap π with hW
   have hKW : ∀ a ∈ K, ∃ x ∈ W, π x = a := fun a ha => by
-    obtain ⟨x, hx⟩ := hsurj a; exact ⟨x, by simp [hW, Subgroup.mem_comap, hx, ha], hx⟩
+    obtain ⟨x, hx⟩ := hsurj a; exact ⟨x, by simp [hW, hx, ha], hx⟩
   have hβcen : ∀ x ∈ W, ∀ y ∈ W, ⁅x, y⁆ ∈ Subgroup.center E := fun x hx y hy => by
     apply hcen
     rw [MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_commute]
@@ -1746,7 +1752,7 @@ theorem comap_le_commutator_of_stem (π : E →* G) (hπ : Function.Surjective �
     exact commutator_le_right (H₁ := ⊤) (H₂ := W) hx
   let ρ' : E ⧸ D →* G ⧸ K := QuotientGroup.lift D ρ hDle
   have hρ' : ∀ x : E, ρ' (x : E ⧸ D) = 1 ↔ x ∈ W := fun x => by
-    simp only [ρ', QuotientGroup.lift_mk]
+    simp only [ρ']
     exact hρ x
   have hsurj : Function.Surjective ρ' := by
     intro y
@@ -2074,7 +2080,7 @@ theorem u_mul_lay (hm : 2 ≤ m) :
       : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j
     = ((lay q m hm (-1) 1 1 * uElt 1 : SL(2, ZMod (q ^ m))) : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j
   rw [sl2coe_mul_L, sl2coe_mul_L, lay_coe, lay_coe, uElt_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem u_mul_layH (hm : 2 ≤ m) :
     uElt (1 : ZMod (q ^ m)) * lay q m hm 0 1 0 = lay q m hm (-2) 1 0 * uElt 1 := by
@@ -2243,7 +2249,7 @@ private lemma det_GL_two_surjective :
   have hmul : ∀ x y : F, !![x, 0; 0, 1] * !![y, 0; 0, 1] = !![x * y, 0; 0, 1] := by
     intro x y
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hone : (1 : Matrix (Fin 2) (Fin 2) F) = !![1, 0; 0, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp
@@ -2407,7 +2413,7 @@ theorem hasTrivialSchurMultiplier_SL2_ZMod_prime_pow_of (q : ℕ) (hq : q.Prime)
     · obtain rfl : n = 1 := by omega
       exact hM2
     · exact hasTrivialSchurMultiplier_SL2_ZMod_step q (n + 1) hq hq2 (by omega)
-        (by simpa using ih')
+        (ih')
 
 end Ihara
 p2m_reactivate "P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_odd_prime_pow.Ihara"
@@ -2439,7 +2445,7 @@ theorem slReduceLevel_unipU2 :
     slReduceLevel q 2 1 (by omega) (unipU2 q) = unipU (q ^ 1) := by
   ext i j
   simp only [slReduceLevel, SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply,
-    Matrix.map_apply, unipU2, uElt_coe, unipU]
+    Matrix.map_apply, unipU2, unipU]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem congFilt_one_commute_unipU2_mem_zpowers (hq : q.Prime) (hq2 : q ≠ 2) :
@@ -2453,9 +2459,7 @@ theorem congFilt_one_commute_unipU2_mem_zpowers (hq : q.Prime) (hq2 : q ≠ 2) :
       (!![(1:ZMod (q^2)),1;0,1] * X - X * !![1,1;0,1]) = 0 := by
     have hcoe := congrArg
       (fun g => ((g : SL(2, ZMod (q^2))) : Matrix (Fin 2) (Fin 2) (ZMod (q^2)))) hcomm
-    simp only [sl2coe_mul'', hX,
-      show ((unipU2 q : SL(2, ZMod (q^2))) : Matrix _ _ _)
-        = !![(1:ZMod (q^2)),1;0,1] from rfl] at hcoe
+    simp only [sl2coe_mul'', hX] at hcoe
     rw [mul_add, mul_one, add_mul, one_mul, Matrix.mul_smul, Matrix.smul_mul] at hcoe
     rw [smul_sub, sub_eq_zero]; exact add_left_cancel hcoe
 
@@ -2464,15 +2468,13 @@ theorem congFilt_one_commute_unipU2_mem_zpowers (hq : q.Prime) (hq2 : q ≠ 2) :
     have h00 := hmat' 0 0
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sub_apply, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.zero_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.empty_val'] at h00
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] at h00
     linear_combination h00
   have hqXdd : (q : ZMod (q^2)) * (X 1 1 - X 0 0) = 0 := by
     have h01 := hmat' 0 1
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sub_apply, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.zero_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.empty_val'] at h01
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] at h01
     linear_combination h01
 
   have hq2z : ((q : ZMod (q^2)) ^ 2 : ZMod (q^2)) = 0 := by

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
           (((List.ofFn fun i => rT (ι i)).prod * z ^ j)⁻¹ * x)) := by
     intro s
     induction s using Finset.induction_on with
-    | empty => simpa using AutomorphicForm.isLocalTestFn_zero K v
+    | empty => exact AutomorphicForm.isLocalTestFn_zero K v
     | insert a s ha ih =>
       simp only [Finset.sum_insert ha]
       exact hadd (hmul _ (AutomorphicForm.isLocalTestFn_indicator_localIntegralSet K v)) ih

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_exists_measure_lintegral_translate_eq_mul_and_setLIntegral_le_mul_of_coversModCentre_of_finite
-import Theorems.Thm_InnerProductSpace_exists_mem_norm_sub_lt_of_exists_mem_span_orbit_of_average
-import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_exists_measure_lintegral_translate_eq_mul_and_setLIntegral_le_mul_of_coversModCentre_of_finite
+public import Theorems.Thm_InnerProductSpace_exists_mem_norm_sub_lt_of_exists_mem_span_orbit_of_average
+public import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_levelInvariant_finTranslateSum_ne_zero_and_dense_of_isInTranslateSpanOn_of_finite
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport
@@ -124,9 +129,9 @@ theorem mem_stabU_iff (f : 𝔾 → ℂ) (k : U) : k ∈ stabU U f ↔ ∀ y, f 
   constructor
   · intro h y
     have := congrArg (fun φ => RightTranslationFn.toFun φ y) h
-    simpa using this
+    exact this
   · intro h
-    exact RightTranslationFn.ext fun y => by simpa using h y
+    exact RightTranslationFn.ext fun y => h y
 
 variable (U)
 
@@ -234,7 +239,7 @@ theorem levelAvg_lincomb (a b : ℂ) {f g : 𝔾 → ℂ} [Fintype (U ⧸ (stabU
     intro y
     have h1 := (mem_stabU_iff f k).mp hk.1 y
     have h2 := (mem_stabU_iff g k).mp hk.2 y
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, h1, h2]
+    simp only [Pi.add_apply, Pi.smul_apply, h1, h2]
   rw [levelAvg_eq_avg hle, levelAvg_eq_avg (inf_le_left : stabU U f ⊓ stabU U g ≤ _),
     levelAvg_eq_avg (inf_le_right : stabU U f ⊓ stabU U g ≤ _)]
   rw [avg_eq_sum, avg_eq_sum, avg_eq_sum]
@@ -311,7 +316,7 @@ theorem isOpen_stabU_of_isKfSmooth {N : Ideal (𝓞 F)} {f : 𝔾 → ℂ} (hf :
       = incl ⁻¹' ((MulAction.stabilizer (finiteAdelicGL2Subgroup F)
           (RightTranslationFn.mk f : RightTranslationFn 𝔾 ℂ) : Subgroup _) : Set _) := by
     ext k
-    simp only [SetLike.mem_coe, Set.mem_preimage, MulAction.mem_stabilizer_iff, Subgroup.smul_def]
+    simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff, Subgroup.smul_def]
     rfl
   rw [hset]
   exact hf.preimage hincl
@@ -345,7 +350,7 @@ theorem memLp_of_lintegral_sq_lt_top {f : α → ℂ} (hf : AEStronglyMeasurable
 theorem norm_toLp_sq {f : α → ℂ} (hf : MemLp f 2 μ) :
     ‖hf.toLp f‖ ^ 2 = (∫⁻ y, (‖f y‖₊ : ℝ≥0∞) ^ 2 ∂μ).toReal := by
   rw [Lp.norm_toLp, eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
-  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two, one_div]
+  simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   rw [← ENNReal.toReal_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
   rfl
@@ -410,7 +415,7 @@ theorem isLsXi_add {f g : 𝔾 → ℂ} (hf : IsLsXiFunction (𝓞 F) F ⊤ C.ξ
 theorem isLsXi_smul (a : ℂ) {f : 𝔾 → ℂ} (hf : IsLsXiFunction (𝓞 F) F ⊤ C.ξ f) :
     IsLsXiFunction (𝓞 F) F ⊤ C.ξ (a • f) :=
   ⟨fun γ y => by simp only [Pi.smul_apply, hf.left_invariant],
-   fun z y => by simp only [Pi.smul_apply, hf.central_transform, smul_eq_mul]; ring⟩
+   fun z y => by simp only [Pi.smul_apply, hf.central_transform]; ring⟩
 
 theorem isLsXi_rt (x : 𝔾) {f : 𝔾 → ℂ} (hf : IsLsXiFunction (𝓞 F) F ⊤ C.ξ f) :
     IsLsXiFunction (𝓞 F) F ⊤ C.ξ (rt F x f) :=
@@ -581,12 +586,12 @@ theorem isKfSmooth_rt (x : 𝔾) {f : 𝔾 → ℂ} (hf : IsKfSmooth F f) : IsKf
     · intro h
       refine RightTranslationFn.ext fun y => ?_
       have := congrArg (fun φ => RightTranslationFn.toFun φ (y * x⁻¹)) h
-      simp only [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk, rt_apply] at this ⊢
+      simp only [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk] at this ⊢
       simpa [cj, mul_assoc] using this
     · intro h
       refine RightTranslationFn.ext fun y => ?_
       have := congrArg (fun φ => RightTranslationFn.toFun φ (y * x)) h
-      simp only [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk, rt_apply] at this ⊢
+      simp only [RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk] at this ⊢
       simpa [cj, mul_assoc] using this
   rw [hset]
   exact hf.preimage hcont

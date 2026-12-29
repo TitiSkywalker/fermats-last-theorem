@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_flat_of_comap_maximalIdeal_rTensor_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_exists_fg_subalgebra_flat_localization_tensorProduct
 
 open TensorProduct LinearMap
@@ -71,7 +76,7 @@ theorem mem_span_of_mapRange_baseChange_eq_zero (J : Ideal A) (ι : Type*)
     | zero => simp
     | tmul m z =>
       ext i
-      simp [e₁, e₂, TensorProduct.finsuppRight_apply_tmul_apply]
+      simp [e₁, e₂]
     | add x y hx hy => simp [map_add, hx, hy]
   have hcomp : ∀ i, e₁ w i ∈ torKer D J := by
     intro i
@@ -156,7 +161,7 @@ theorem exists_generators_of_ker_baseChange (J : Ideal A) (S : Submonoid D)
     apply hf
     rw [LinearMap.comp_apply, hu_apply]
     have : v x = 0 := x.2
-    simp [this]
+    simp
 
   let e := FreeCover.equiv A N₂
   let mr : (N₂ →₀ J) →ₗ[A] (N₂ →₀ A) := Finsupp.mapRange.linearMap (Submodule.subtype J)
@@ -172,7 +177,7 @@ theorem exists_generators_of_ker_baseChange (J : Ideal A) (S : Submonoid D)
     rw [Finsupp.sum_mapRange_index (fun _ => by simp), map_finsuppSum]
     apply Finset.sum_eq_zero
     intro n _
-    simp only [id_eq, Submodule.coe_subtype, map_smul]
+    simp only [id_eq, map_smul]
     exact hN (a := ⟨_, (z n).2⟩)
   let κ' : (N₂ →₀ J) →ₗ[A] L := LinearMap.codRestrict L κ hκv
   have hκκ' : κ = L.subtype ∘ₗ κ' := (LinearMap.subtype_comp_codRestrict _ _ _).symm
@@ -360,7 +365,7 @@ def Φ (Q : Type*) [AddCommGroup Q] [Module A Q] [Module R₀ Q] [IsScalarTower 
 
 theorem Φ_tmul {Q : Type*} [AddCommGroup Q] [Module A Q] [Module R₀ Q] [IsScalarTower R₀ A Q]
     (a : A) (b : B₀) (q : Q) : Φ B₀ A Q ((a ⊗ₜ[R₀] b) ⊗ₜ[A] q) = (a • q) ⊗ₜ[R₀] b := by
-  simp [Φ, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+  simp [Φ]
 
 theorem rel_torsion [p₀.IsPrime] {Q₁ Q₂ : Type*} [AddCommGroup Q₁] [AddCommGroup Q₂]
     [Module A Q₁] [Module A Q₂] (g : Q₁ →ₗ[A] Q₂) (hg : Function.Injective g)
@@ -496,7 +501,7 @@ def ρ : (A ⊗[R₀] B₀) ⊗[A] ↥(J p₀ A) →ₗ[A ⊗[R₀] B₀] A ⊗[
   simp [ρ, TensorProduct.AlgebraTensorModule.rid_tmul]
 
 theorem mem_T_iff (x : (A ⊗[R₀] B₀) ⊗[A] ↥(J p₀ A)) : x ∈ T B₀ p₀ A ↔ ρ B₀ p₀ A x = 0 := by
-  simp only [T, torKer, LinearMap.mem_ker, ρ, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [torKer, LinearMap.mem_ker, ρ, LinearMap.comp_apply, LinearEquiv.coe_coe,
     LinearEquiv.map_eq_zero_iff]
 
 theorem ρ_ξ (h : A →ₐ[R₀] A') (x : (A ⊗[R₀] B₀) ⊗[A] ↥(J p₀ A)) :
@@ -645,7 +650,7 @@ theorem claim [p₀.IsPrime] (h : A →ₐ[R₀] A') (x : (A' ⊗[R₀] B₀) �
   have hfg : Function.Exact f g := by
     intro a'
     simp only [g, AlgHom.toLinearMap_apply, Ideal.Quotient.mkₐ_eq_mk,
-      Ideal.Quotient.eq_zero_iff_mem, Set.mem_range]
+      Ideal.Quotient.eq_zero_iff_mem]
     constructor
     · intro ha'
       exact ⟨⟨a', ha'⟩, rfl⟩
@@ -997,7 +1002,7 @@ theorem cancelBaseChange_lTensor_baseChange {A D M' : Type*} [CommRing A] [CommR
   | tmul m y =>
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul d n => simp [TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
+    | tmul d n => simp
     | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
   | add x y hx hy => simp only [map_add, hx, hy]
 

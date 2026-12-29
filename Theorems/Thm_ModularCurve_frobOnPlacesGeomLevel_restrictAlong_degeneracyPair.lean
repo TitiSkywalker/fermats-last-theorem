@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
-import P2M.Sol.S_ModularCurve_frobOnPlacesGeomLevel_restrictAlong_degeneracyPair
+module
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import P2M.Sol.S_ModularCurve_frobOnPlacesGeomLevel_restrictAlong_degeneracyPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option Elab.async false
+set_option Elab.async true
 open AlgebraicCurve ModularCurve
 
 theorem ModularCurve.frobOnPlacesGeomLevel_restrictAlong_degeneracyPair

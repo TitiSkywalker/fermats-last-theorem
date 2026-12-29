@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_forall_decompositionStable_eq_bot_or_top_of_isEquiv_baseChangeAlong
 
 open scoped TensorProduct

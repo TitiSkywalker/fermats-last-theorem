@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH_of_charZero
 
 set_option autoImplicit false
@@ -189,8 +194,7 @@ section Translate
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} {w : ℤ}
 
 theorem smul_SL_slash (k : ℤ) (γ : SL(2, ℤ)) (F : ℍ → ℂ) (c : ℂ) :
-    (c • F) ∣[k] γ = c • (F ∣[k] γ) := by
-  exact ModularForm.SL_smul_slash k γ F c
+    (c • F) ∣[k] γ = c • (F ∣[k] γ) := ModularForm.SL_smul_slash k γ F c
 
 theorem slash_invariant_of_invariant (F : ℍ → ℂ) (k : ℤ)
     (hinv : ∀ h : SL(2, ℤ), h ∈ CohCarrier.GammaH M H → F ∣[k] h = F)
@@ -409,7 +413,7 @@ theorem tRed_add (D E : IDatum M H w) (γ : SL(2, ℤ)) (hγ : γ ∈ Congruence
     push_cast
     rw [mul_comm ((texp E γ hγ : ℤ) : ℂ)]
   rw [tRed_eq_of (D + E) γ hγ _ (mul_ne_zero (texp_ne_zero D γ hγ) (texp_ne_zero E γ hγ)) T hT]
-  simp only [T, IDatum.add_p', IDatum.zsmul_p', intSeriesC_add, intSeriesC_zsmul, tRed, smul_add, smul_smul]
+  simp only [T, IDatum.add_p', IDatum.zsmul_p', intSeriesC_add, intSeriesC_zsmul, smul_add, smul_smul]
   push_cast
   have hMa : ((texp D γ hγ : ℤ) : K) ≠ 0 := Int.cast_ne_zero.mpr (texp_ne_zero D γ hγ)
   have hMb : ((texp E γ hγ : ℤ) : K) ≠ 0 := Int.cast_ne_zero.mpr (texp_ne_zero E γ hγ)
@@ -524,7 +528,7 @@ theorem coeff_finset_sum {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries 
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert a s ha ih => simp [Finset.sum_insert ha, ih]
+  | insert a s ha ih => simp [Finset.sum_insert ha]
 
 theorem bot_smul_eq_mul (r : (⊥ : Subfield K)) (x : K) : r • x = (r : K) * x := rfl
 
@@ -547,7 +551,7 @@ theorem sum_smul_tRed_eq_zero (s : Finset (IDatum M H w)) (c : IDatum M H w → 
 
     have hr : ∀ D : IDatum M H w, ∃ r : F, (r : K) = (intSeriesC K D.p).coeff n := fun D => by
       obtain ⟨zz, hzz⟩ := exists_intCast_eq_coeff_intSeriesC (K := K) D.p n
-      exact ⟨⟨(zz : K), by simp [F]⟩, hzz.symm⟩
+      exact ⟨⟨(zz : K), by simp⟩, hzz.symm⟩
     choose r hr using hr
 
     have h1 : ∑ D ∈ s, r D • c D = 0 := by
@@ -778,8 +782,7 @@ def oneD : IDatum M H 0 :=
 @[scoped simp] theorem oneD_f : (⇑(oneD : IDatum M H 0).f : ℍ → ℂ) = 1 := ModularForm.one_coe_eq_one
 
 omit [NeZero M] in
-theorem C_eq_algebraMap' (c : K) : HahnSeries.C c = algebraMap K (LaurentSeries K) c := by
-  exact (HahnSeries.ofPowerSeries_C (Γ := ℤ) (R := K) c).symm
+theorem C_eq_algebraMap' (c : K) : HahnSeries.C c = algebraMap K (LaurentSeries K) c := (HahnSeries.ofPowerSeries_C (Γ := ℤ) (R := K) c).symm
 
 @[scoped simp] theorem ev_single_oneD (c : K) : ev K 0 (Finsupp.single (oneD : IDatum M H 0) c) = algebraMap K _ c := by
   rw [ev_single, oneD_p, intSeriesC_one, ← HahnSeries.C_mul_eq_smul, mul_one, C_eq_algebraMap']
@@ -787,7 +790,7 @@ theorem C_eq_algebraMap' (c : K) : HahnSeries.C c = algebraMap K (LaurentSeries 
 theorem tRed_oneD (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) :
     tRed K (oneD : IDatum M H 0) γ hγ = 1 := by
   rw [tRed_eq_of oneD γ hγ 1 one_ne_zero oneD (by rw [Int.cast_one, one_smul, oneD_f, ModularForm.is_invariant_one])]
-  simp [intSeriesC_one]
+  simp
 
 @[scoped simp] theorem evT_single_oneD (c : K) (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M) :
     evT K 0 γ hγ (Finsupp.single (oneD : IDatum M H 0) c) = algebraMap K _ c := by
@@ -1158,7 +1161,7 @@ theorem rho_apply_generator (γ : CongruenceSubgroup.Gamma0 M) {k : ℤ}
       ((texp Dg γ.1 γ.2 : ℤ) : ℂ) • (⇑(g₁.mul (trans Df γ.1 γ.2).f) : ℍ → ℂ) := by
     rw [ModularForm.coe_mul, ModularForm.coe_mul, trans_f, trans_f, ef, eg]
     funext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Df, Dg, ModularForm.SL_slash]
+    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Dg, ModularForm.SL_slash]
     ring
   have hZ := smul_eq_smul_of_coe _ _ (isIntegralQExp_mul hf₁ (trans Dg γ.1 γ.2).hp)
     (isIntegralQExp_mul hg₁ (trans Df γ.1 γ.2).hp) _ _ hfun

@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_finset_span_mod_unipotentCoinvariants_of_irreducible_admissible
-import Theorems.Thm_AutomorphicForm_WhittakerModel_eq_zero_of_forall_apply_diagOne_eq_zero_of_mem_span_of_localLevelOne
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_localLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_finset_span_mod_unipotentCoinvariants_of_irreducible_admissible
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_eq_zero_of_forall_apply_diagOne_eq_zero_of_mem_span_of_localLevelOne
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_mem_span_forall_diagOne_eq_of_shell_window_of_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_apply_mul_apply_eq_apply_mul_apply_of_forall_diagOne_eq_smul_of_transcendental
 
 set_option autoImplicit false
@@ -66,7 +69,7 @@ theorem law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → 
     rw [ih₁, ih₂, mul_add]
   | smul a W' _ ih =>
     intro x g
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     rw [ih]
     ring
 
@@ -83,7 +86,7 @@ theorem smooth_of_mem_cyc (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpen
     · rw [Subgroup.coe_comap]
       refine hK₀.preimage ?_
       show Continuous fun k : G => (MulAut.conj h⁻¹) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       fun_prop
     · intro k hk g
       rw [Subgroup.mem_comap] at hk
@@ -118,7 +121,7 @@ theorem unipotent_add (x y : F) : unipotent (x + y) = unipotent x * unipotent y 
   apply Units.ext
   simp only [Units.val_mul, unipotent_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] ; ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] ; ring
 
 theorem unipotent_zero : (unipotent (0 : F)) = 1 := by
   apply Units.ext
@@ -139,7 +142,7 @@ theorem diagOne_mul_unipotent (y : Fˣ) (x : F) :
   apply Units.ext
   simp only [Units.val_mul, unipotent_val, diagOne_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 variable [TopologicalSpace F] [IsTopologicalRing F]
 
@@ -162,11 +165,11 @@ theorem continuous_diagOne : Continuous (diagOne : Fˣ → GL (Fin 2) F) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![(t : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![((t⁻¹ : Fˣ) : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact (Units.continuous_val.inv₀ fun a => a.ne_zero)
@@ -210,7 +213,7 @@ theorem psiLocal_eq_one_iff (s : F) :
 
     have h1 : (a : ℂ) / (((primesEquiv p : Nat.Primes) : ℕ) : ℂ) ^ k = -(n : ℂ) := by
       have h2 : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
-        simp [Real.pi_ne_zero, Complex.I_ne_zero]
+        simp [Real.pi_ne_zero]
       have h3 : (2 * (Real.pi : ℂ) * Complex.I) * ((a : ℂ) / (((primesEquiv p : Nat.Primes) : ℕ) : ℂ) ^ k) =
           (2 * (Real.pi : ℂ) * Complex.I) * (-(n : ℂ)) := by
         linear_combination -hn
@@ -371,7 +374,7 @@ theorem isCompact_window (n₁ n₀ : ℤ) : IsCompact (window p n₁ n₀) := b
   have himg : Units.val '' window p n₁ n₀ =
       {x : F | WithZero.exp (-n₀) ≤ Valued.v x ∧ Valued.v x ≤ WithZero.exp (-n₁)} := by
     ext x
-    simp only [Set.mem_image, window, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_setOf_eq]
     constructor
     · rintro ⟨u, hu, rfl⟩; exact hu
     · intro hx
@@ -509,7 +512,7 @@ theorem NearZero.add {w w' : G₂ → ℂ} (hw : NearZero p w) (hw' : NearZero p
 
 theorem NearZero.smul {w : G₂ → ℂ} (a : ℂ) (hw : NearZero p w) : NearZero p (a • w) := by
   obtain ⟨n, hn⟩ := hw
-  exact ⟨n, fun y hy => by simp [Pi.smul_apply, hn y hy]⟩
+  exact ⟨n, fun y hy => by simp [hn y hy]⟩
 
 theorem NearZero.translate {w : G₂ → ℂ} (hw : NearZero p w) (a : Fˣ) :
     NearZero p (fun g => w (g * diagOne a)) := by
@@ -698,8 +701,8 @@ theorem apply_eq_zero_of_transcendental
   let Φ' : V →ₗ[ℂ] 𝕂 := Φ.comp V.subtype
   have hker : Vc' ≤ LinearMap.ker Φ' := by
     intro x hx
-    simp only [Vc', Submodule.mem_comap, Submodule.subtype_apply] at hx
-    simp only [LinearMap.mem_ker, Φ', LinearMap.comp_apply, Submodule.subtype_apply]
+    simp only [Vc', Submodule.subtype_apply] at hx
+    simp only [Φ', LinearMap.comp_apply, Submodule.subtype_apply]
     exact hΦ0 _ hx
   let Φq : (V ⧸ Vc') →ₗ[ℂ] 𝕂 := Vc'.liftQ Φ' hker
   have hΦq_mk : ∀ x : V, Φq (Submodule.Quotient.mk x) = Φ (x : E) := fun x => rfl
@@ -722,7 +725,7 @@ theorem apply_eq_zero_of_transcendental
       have hbV : b ∈ V := hBV' hb
       have hq : (Submodule.Quotient.mk x : V ⧸ Vc') = Submodule.Quotient.mk ⟨b, hbV⟩ := by
         rw [Submodule.Quotient.eq]
-        simp only [Vc', Submodule.mem_comap, map_sub, Submodule.subtype_apply]
+        simp only [Vc', map_sub, Submodule.subtype_apply]
         exact hxb
       rw [hq]
 
@@ -731,7 +734,7 @@ theorem apply_eq_zero_of_transcendental
         rw [← Submodule.apply_mem_span_image_iff_mem_span hinj]
         have himg : (V.subtype) '' (Set.range fun b' : B => (⟨(b' : E), hBV b'.2⟩ : V)) = (B : Set E) := by
           ext e
-          simp only [Set.mem_image, Set.mem_range, Submodule.subtype_apply]
+          simp only [Set.mem_range, Submodule.subtype_apply]
           constructor
           · rintro ⟨y, ⟨b', rfl⟩, rfl⟩
             exact b'.2

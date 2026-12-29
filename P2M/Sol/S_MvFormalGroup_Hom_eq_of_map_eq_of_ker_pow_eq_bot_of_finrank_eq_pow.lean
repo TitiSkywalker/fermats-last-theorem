@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
-import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
-import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
+public import Theorems.Thm_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
+public import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Hom_eq_of_map_eq_of_ker_pow_eq_bot_of_finrank_eq_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -22,7 +27,7 @@ theorem nthSeries_map (F : MvFormalGroup g R) (f : R →+* S) (n : ℕ) :
   induction n with
   | zero =>
     funext i
-    simp [MvFormalGroup.nthSeries_zero]
+    simp
   | succ n ih =>
     funext i
     rw [MvFormalGroup.nthSeries_succ, MvFormalGroup.nthSeries_succ, ih]
@@ -264,13 +269,13 @@ theorem subst_injective_of_subst_map_injective (I : Ideal R) [I.IsMaximal] (μ :
         have hsuppJ : (Function.support fun d => c d • y d) ⊆
             Function.support fun d => coeff d D • c d := by
           intro d hd
-          simp only [Function.mem_support, ne_eq] at hd ⊢
+          simp only [Function.mem_support] at hd ⊢
           intro hzero
           apply hd
           apply Subtype.ext
           show ((c d • y d : ↥(I ^ j)) : R) = 0
           rw [Submodule.coe_smul, smul_eq_mul, mul_comm]
-          simpa [smul_eq_mul] using hzero
+          simpa using hzero
         have hfinJ : (Function.support fun d => c d • y d).Finite := hfinR.subset hsuppJ
         have hsumR : ((∑ᶠ d, c d • y d : ↥(I ^ j)) : R) = coeff e (subst g D) := by
           rw [coeff_subst hsg]
@@ -345,7 +350,7 @@ theorem subst_nthSeries_injective {R k : Type u} [CommRing R] [Field k] (π : R 
     have hz : ∀ s : Fin m ⊕ Fin m, ((Sum.elim
         (fun j => (X (Sum.inr j) : MvPowerSeries (Fin m ⊕ Fin m) R))
         fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-      rintro (j | j) <;> simp [constantCoeff_X]
+      rintro (j | j) <;> simp
     have key := congrArg (MvPowerSeries.map π) (MvFormalGroup.IsComm.comm (F := F) i)
     rw [map_subst (hasSubst_of_constantCoeff_zero hz)] at key
     have hfam : (fun s => MvPowerSeries.map π ((Sum.elim

@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_IntermediateField_exists_finrank_adjoin_rootsOfUnity_padic_eq
-import Theorems.Thm_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
-import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
-import Theorems.Thm_IntermediateField_exists_uniformiser_padic
-import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
-import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_IntermediateField_exists_finrank_adjoin_rootsOfUnity_padic_eq
+public import Theorems.Thm_IntermediateField_finiteDimensional_normal_adjoin_rootsOfUnity_padic
+public import Theorems.Thm_IntermediateField_exists_uniformiser_padic
+public import Theorems.Thm_IntermediateField_exists_norm_eq_adjoin_rootsOfUnity_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_exists_unramified_layer_frobenius_uniformiser
 
 set_option autoImplicit false
@@ -24,7 +27,7 @@ lemma norm_lt_one_of_mem_nonunits {y : PadicAlgCl q} (hy : y ∈ (padicIntegers 
   rw [ValuationSubring.mem_nonunits_iff, ← (Valuation.isEquiv_valuation_valuationSubring _).lt_one_iff_lt_one] at hy
   change Valued.v y < 1 at hy
   have : (‖y‖₊ : ℝ) < 1 := by exact_mod_cast hy
-  simpa using this
+  exact this
 
 lemma norm_natCast_eq_one {m : ℕ} (hm : ¬ q ∣ m) : ‖(m : PadicAlgCl q)‖ = 1 := by
   rw [← map_natCast (algebraMap ℚ_[q] (PadicAlgCl q)) m]
@@ -138,8 +141,8 @@ theorem solution (q : ℕ) [Fact q.Prime]
   have hζ₀ne : ζ₀ ≠ 0 := hζ₀.ne_zero hMpos.ne'
   set z : E := ⟨ζ₀, hζ₀E⟩ with hz
   have hσζ : (σ : GG q) ζ₀ = ζ₀ ^ Q := by
-    have := hσroot ⟨ζ₀, hζ₀int⟩ (q ^ N - 1) hM (Subtype.ext (by simpa using hζ₀.pow_eq_one))
-    simpa using this
+    have := hσroot ⟨ζ₀, hζ₀int⟩ (q ^ N - 1) hM (Subtype.ext (hζ₀.pow_eq_one))
+    exact this
   have hφz : φ z = z ^ Q := by
     apply Subtype.ext
     rw [hφ]

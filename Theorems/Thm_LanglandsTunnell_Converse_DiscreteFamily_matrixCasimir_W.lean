@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_DiscreteFamily_matrixCasimir_W
+module
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_DiscreteFamily_matrixCasimir_W
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

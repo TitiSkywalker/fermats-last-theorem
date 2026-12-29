@@ -1,12 +1,17 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import Theorems.Thm_IsAdicComplete_of_finite_of_isNoetherianRing
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import Theorems.Thm_IsAdicComplete_exists_isUnit_prod_iterate_eq_of_forall_isUnit_exists_sub_mem_span_singleton
-import Theorems.Thm_Finite_exists_isUnit_prod_pow_apply_eq_of_isReduced_of_prime
-import Theorems.Thm_Finite_exists_sum_pow_apply_eq_of_isReduced_of_prime
-import Theorems.Thm_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+public import Theorems.Thm_IsAdicComplete_of_finite_of_isNoetherianRing
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+public import Theorems.Thm_IsAdicComplete_exists_isUnit_prod_iterate_eq_of_forall_isUnit_exists_sub_mem_span_singleton
+public import Theorems.Thm_Finite_exists_isUnit_prod_pow_apply_eq_of_isReduced_of_prime
+public import Theorems.Thm_Finite_exists_sum_pow_apply_eq_of_isReduced_of_prime
+public import Theorems.Thm_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_normString_eq_toTensorGL_of_mem_localIntegralSet_of_ramificationIdx_eq_one_of_prime
 
 set_option autoImplicit false
@@ -214,7 +219,7 @@ theorem monic_fO : (fO K L v t n).Monic := by
 abbrev Dq := AdjoinRoot (fO K L v t n)
 
 theorem map_sO_fO : (fO K L v t n).map (sO K L v σ) = fO K L v t n := by
-  simp [fO, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, sO_ιv]
+  simp [fO, Polynomial.map_sub, Polynomial.map_add, sO_ιv]
 
 def τ : Dq K L v t n →+* Dq K L v t n :=
   AdjoinRoot.lift ((AdjoinRoot.of _).comp (sO K L v σ)) (AdjoinRoot.root _) (by
@@ -258,7 +263,7 @@ def τEquiv (m : ℕ) (hm : 0 < m) (hσm : σ ^ m = 1) : Dq K L v t n ≃+* Dq K
 theorem root_mul : AdjoinRoot.root (fO K L v t n) * (AdjoinRoot.of _ (ιv K L v t) - AdjoinRoot.root _) =
     AdjoinRoot.of _ (ιv K L v n) := by
   have h := AdjoinRoot.eval₂_root (fO K L v t n)
-  simp only [fO, eval₂_add, eval₂_sub, eval₂_pow, eval₂_X, eval₂_mul, eval₂_C] at h
+  simp only [eval₂_add, eval₂_sub, eval₂_pow, eval₂_X, eval₂_mul, eval₂_C] at h
   linear_combination -h
 
 theorem isUnit_root (hn : IsUnit n) : IsUnit (AdjoinRoot.root (fO K L v t n)) := by
@@ -277,7 +282,7 @@ theorem cayley_hamilton_two {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2)
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply] <;> ring
+    simp [Matrix.mul_apply, Matrix.scalar_apply] <;> ring
 
 theorem list_prod_range_eq {M : Type*} [CommMonoid M] (f : ℕ → M) (n : ℕ) :
     ((List.range n).map f).prod = ∏ i ∈ Finset.range n, f i := by
@@ -381,7 +386,7 @@ theorem ev_τ (z : Dq K L v (tγ K v γ hγ) (nγ K v γ hγ)) :
       ext i j
       rw [Matrix.algebraMap_matrix_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
         Matrix.algebraMap_matrix_apply]
-      split_ifs <;> simp [Algebra.algebraMap_self]
+      split_ifs <;> simp
     · rw [RingHom.comp_apply, RingHom.comp_apply, τ_root, ev_root, γO_map_sO]
   exact RingHom.congr_fun h z
 
@@ -579,7 +584,7 @@ theorem ϖD_mem_nonZeroDivisors (hϖ : ϖ ≠ 0) : ϖD K L v t n ϖ ∈ nonZeroD
   rw [map_zero]
   ext i
   have hi := congrArg (fun f => f i) hrepr
-  simp only [Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul] at hi
+  simp only [Finsupp.smul_apply, Finsupp.coe_zero, smul_eq_mul] at hi
   exact ιv_mul_eq_zero K L v hϖ hi
 
 end Complete
@@ -742,7 +747,7 @@ theorem isReduced_Dbar (hdisc : IsUnit (t ^ 2 - 4 * n)) : IsReduced (Dbar K L v 
     have := (hdisc.map (ιv K L v)).map π
     simpa [map_ofNat] using this
   have hmap : (fO K L v t n).map π = X ^ 2 - C (π (ιv K L v t)) * X + C (π (ιv K L v n)) := by
-    simp [fO, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
+    simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
 
   let e₁ : Dbar K L v t n ϖ ≃+* Dq K L v t n ⧸ (Ideal.span {ιv K L v ϖ}).map (AdjoinRoot.of (fO K L v t n)) :=
     Ideal.quotEquivOfEq (span_ϖD_eq_map K L v t n ϖ)

@@ -1,8 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Theorems.Thm_WeierstrassProjModel_kw_lrAdd_Z_aeval_right_infty
-import Theorems.Thm_WeierstrassProjModel_kwYChartEval_gen_eq
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_lrAdd_Z_aeval_right_infty
+public import Theorems.Thm_WeierstrassProjModel_kwYChartEval_gen_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lrSixU_addZ_ychartR_partialEval
 
 set_option autoImplicit false

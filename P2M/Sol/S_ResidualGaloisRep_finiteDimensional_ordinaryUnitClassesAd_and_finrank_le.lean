@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_GaloisRep_OrdinaryUnitClasses
-import Theorems.Thm_PadicAlgCl_finrank_span_addChar_inertia_eq_zero_finiteLevel_le_one
-import Theorems.Thm_groupCohomology_finrank_span_H1_unitRootInertia_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_GaloisRep_OrdinaryUnitClasses
+public import Theorems.Thm_PadicAlgCl_finrank_span_addChar_inertia_eq_zero_finiteLevel_le_one
+public import Theorems.Thm_groupCohomology_finrank_span_H1_unitRootInertia_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_finiteDimensional_ordinaryUnitClassesAd_and_finrank_le
 attribute [-instance] instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity groupCohomology.continuousH2ToH2_mk ExtCitation.LocalLevel.coe_smul_OO groupCohomology.cochainsPullPush₁_apply groupCohomology.cochainsPullPush₂_apply groupCohomology.coe_levelCocycles₂Map groupCohomology.continuousH2Map_continuousH2π groupCohomology.cup_apply groupCohomology.cupCochain_apply groupCohomology.H1desc_H1π IsLocalRing.principalUnits_zero groupCohomology.unitsInflate₁_apply groupCohomology.unitsInflate₂_apply
@@ -50,12 +53,12 @@ theorem fd_and_finrank_le_of_map_le_of_inf_ker_le
 
 theorem mat2_mul_apply (P Q : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) :
     (P * Q) i j = P i 0 * Q 0 j + P i 1 * Q 1 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem mat2_mul3_apply (P M Q : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) :
     (P * M * Q) i j = P i 0 * M 0 0 * Q 0 j + P i 0 * M 0 1 * Q 1 j
       + P i 1 * M 1 0 * Q 0 j + P i 1 * M 1 1 * Q 1 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 theorem mat2_conj_upper (P M Q : Matrix (Fin 2) (Fin 2) K) (hPQ : P * Q = 1)
@@ -63,10 +66,9 @@ theorem mat2_conj_upper (P M Q : Matrix (Fin 2) (Fin 2) K) (hPQ : P * Q = 1)
     (P * M * Q) 0 0 = M 0 0 ∧ (P * M * Q) 1 1 = M 1 1 ∧ (P * M * Q) 1 0 = 0 := by
   have h00 := congrFun (congrFun hPQ 0) 0
   have h11 := congrFun (congrFun hPQ 1) 1
-  simp only [mat2_mul_apply, Matrix.one_apply_eq, hP, hQ, mul_zero, zero_mul, add_zero,
-    zero_add] at h00 h11
+  simp only [mat2_mul_apply, Matrix.one_apply_eq, hP, hQ, mul_zero, zero_mul, add_zero] at h00 h11
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp only [mat2_mul3_apply, hP, hQ, hM, mul_zero, zero_mul, add_zero, zero_add]
+    simp only [mat2_mul3_apply, hP, hQ, hM, mul_zero, zero_mul, zero_add]
   · linear_combination (M 0 0) * h00
   · linear_combination (M 1 1) * h11
 
@@ -173,7 +175,7 @@ theorem nilp_iff (f : Module.End K V) :
 
 theorem three_le_finrank_borel : 3 ≤ Module.finrank K (borel V₁) := by
   haveI : FiniteDimensional K V := b.finiteDimensional_of_finite
-  have hV2 : Module.finrank K V = 2 := by simpa using Module.finrank_eq_card_basis b
+  have hV2 : Module.finrank K V = 2 := Module.finrank_eq_card_basis b
   have hker : borel V₁ = LinearMap.ker (entry b 1 0) := by
     ext f
     rw [mem_borel_iff, LinearMap.mem_ker, entry_apply, borel_iff b V₁ hV]
@@ -555,7 +557,7 @@ theorem finLevelUnit_N_fd_and_le [Finite k] [CharP k p] (hp2 : p ≠ 2)
     rw [Nρ_apply_coe, Submodule.coe_smul, AdL_ρ_apply]
     obtain ⟨hm1, hm2⟩ := (toNilp p ρbar V₁ hstab m).2
     ext v
-    simp only [Module.End.mul_apply, LinearMap.smul_apply]
+    simp only [Module.End.mul_apply]
     have h1 : (toNilp p ρbar V₁ hstab m : Module.End k ρbar.V) ((ρL p ρbar σ⁻¹) v) =
         (toNilp p ρbar V₁ hstab m : Module.End k ρbar.V) v := by
       rw [← sub_eq_zero, ← map_sub]

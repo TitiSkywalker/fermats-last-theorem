@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fibrePower_represents_tuples
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_isClosed_iInf_preimage_and_quasiCompact
-import Theorems.Thm_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated
-import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_diagonal_of_locallyOfFiniteType
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isHomOnPoints_baseChange_comp
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_liftComp_baseChange_and_isHomOnPoints
-import Theorems.Thm_AlgebraicGeometry_exists_hom_fibrePower_homScheme_of_naturalOperation
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_prod_zpow_baseChange_and_isHomOnPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_fibrePower_represents_tuples
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_isClosed_iInf_preimage_and_quasiCompact
+public import Theorems.Thm_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated
+public import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_diagonal_of_locallyOfFiniteType
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isHomOnPoints_baseChange_comp
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_liftComp_baseChange_and_isHomOnPoints
+public import Theorems.Thm_AlgebraicGeometry_exists_hom_fibrePower_homScheme_of_naturalOperation
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_prod_zpow_baseChange_and_isHomOnPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_tableScheme_of_represents_homScheme
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ theorem solution
               ⟨pullback.lift P.1 t' P.2 ≫ pullback.fst f s, by rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.lift_snd]⟩
               ⟨pullback.lift Q.1 t' Q.2 ≫ pullback.fst f s, by rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.lift_snd]⟩).1) := by
       intro T t' P Q
-      simp only [pullback.lift_fst, Subtype.coe_eta]
+      simp only [pullback.lift_fst]
     constructor
     · rintro ⟨z, hz⟩
       have hzP : (z.1 ≫ m) ≫ πP = s := by rw [Category.assoc]; exact z.2

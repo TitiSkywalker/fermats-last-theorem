@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection_of_operators_surjective
 
 noncomputable section
@@ -81,7 +87,7 @@ private lemma repr_gact {ι : Type} (b : Module.Basis ι k V) (σ : K ≃ₐ[k] 
   | tmul c v =>
       rw [gact_tmul, Module.Basis.baseChange_repr_tmul, Module.Basis.baseChange_repr_tmul,
         Algebra.smul_def, Algebra.smul_def, map_mul, AlgEquiv.commutes]
-  | add x y hx hy => simp [map_add, Finsupp.add_apply, hx, hy]
+  | add x y hx hy => simp [map_add, hx, hy]
 
 private lemma exists_eq_one_tmul_of_fixed {ι : Type} (b : Module.Basis ι k V)
     (hfix : ∀ c : K, (∀ σ : K ≃ₐ[k] K, σ c = c) → c ∈ Set.range (algebraMap k K))
@@ -190,7 +196,7 @@ private lemma image_orbitFinset {ι : Type} (b : Module.Basis ι k W) (σ : K �
     (finite_orbit b x).toFinset.image (gactA σ) = (finite_orbit b x).toFinset := by
   classical
   ext y
-  simp only [Finset.mem_image, Set.Finite.mem_toFinset, Set.mem_range]
+  simp only [Finset.mem_image, Set.Finite.mem_toFinset]
   constructor
   · rintro ⟨z, ⟨τ, rfl⟩, rfl⟩
     exact ⟨σ * τ, (gactA_comp σ τ x).symm⟩
@@ -408,7 +414,7 @@ private lemma evQ_injective (S : Finset (A →ₐ[K] K)) : Function.Injective (e
     rw [mem_kerInf_iff]
     intro s hs
     have := congrFun hx ⟨s, hs⟩
-    simpa [evS_apply] using this
+    simpa using this
   rw [Ideal.Quotient.mkₐ_eq_mk]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hm
 
@@ -1256,7 +1262,7 @@ private theorem Spts_mul :
     exact ⟨nφ + nψ, by rw [map_add, hnφ, hnψ]⟩
   · intro a
     have h := congrArg (fun Ψ => Ψ.ofConv a) (hconv φ ψ)
-    simp only [ptEquivW_apply, ofConv_toConv] at h
+    simp only [ptEquivW_apply] at h
     rw [h, AlgHom.convMul_apply, ofConv_toConv, ofConv_toConv]
     generalize (Coalgebra.comul (R := K) a) = z
     induction z with
@@ -1354,7 +1360,7 @@ private theorem ptEquivW_convMul (φ ψ : WithConv (G →ₐ[R] K)) :
   apply WithConv.ofConv_injective
   apply Algebra.TensorProduct.ext'
   intro c v
-  simp only [FFS.ptEquivW_apply, WithConv.ofConv_toConv]
+  simp only [FFS.ptEquivW_apply]
 
   have hcomp : ∀ χ : WithConv (G →ₐ[R] K),
       ((((FFBridge.ptEquiv (k := k) χ.ofConv).restrictScalars k).comp
@@ -1406,7 +1412,7 @@ private theorem ptEquivW_convMul (φ ψ : WithConv (G →ₐ[R] K)) :
           Ξ (q • x) = q • Ξ x := by
         intro Ξ x
         have h := map_smul (Ξ.toLinearMap.restrictScalars k) q x
-        simp only [LinearMap.coe_restrictScalars, AlgHom.toLinearMap_apply] at h
+        simp only [LinearMap.coe_restrictScalars] at h
         exact h
       rw [hq, hsm, hsm, hcore g]
   | add v₁ v₂ h₁ h₂ =>

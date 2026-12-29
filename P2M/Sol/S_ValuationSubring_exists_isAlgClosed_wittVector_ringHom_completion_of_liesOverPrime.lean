@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ValuationSubring_CompletionRatClosure
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ValuationSubring_CompletionRatClosure
+public import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_isAlgClosed_wittVector_ringHom_completion_of_liesOverPrime
 
 set_option autoImplicit false
@@ -331,7 +336,7 @@ theorem isAlgClosed_residueField : IsAlgClosed (IsLocalRing.ResidueField ↥(OA 
   have hRC : (α' : CA A) ^ d + ∑ i ∈ Finset.range d, ((a i : AlgebraicClosure ℚ) : CA A) * (α' : CA A) ^ i = 0 := by
     have := congrArg (J A) hαeval
     rw [map_zero, map_add, map_pow, map_sum] at this
-    simp only [map_mul, map_pow, J_apply] at this
+    simp only [map_mul, map_pow] at this
     exact this
   have hdiff : ((Polynomial.eval α' Q : ↥(OA A)) : CA A) =
       ∑ i ∈ Finset.range d, (((Q.coeff i : ↥(OA A)) : CA A) - ((a i : AlgebraicClosure ℚ) : CA A)) *
@@ -434,7 +439,7 @@ theorem residue_pow_eq (x : IsLocalRing.ResidueField ↥(OA A)) : ∃ n : ℕ, 0
   have h := FiniteField.pow_card (⟨res A z, hmem⟩ : ↥F)
   rw [hcard] at h
   have h' := congrArg (fun y : ↥F => (y : IsLocalRing.ResidueField ↥(OA A))) h
-  simpa using h'
+  exact h'
 
 scoped instance perfectRing_residueField : PerfectRing (IsLocalRing.ResidueField ↥(OA A)) p := by
   haveI := isAlgClosed_residueField A

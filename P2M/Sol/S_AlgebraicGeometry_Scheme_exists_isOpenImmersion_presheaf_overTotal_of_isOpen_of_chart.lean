@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ lemma algebra_ext_of_strMap_eq {A : Type} [CommRing A] (i₁ i₂ : Algebra R A)
   apply Algebra.algebra_ext
   intro r
   have h' := congrArg (fun f => (CommRingCat.Hom.hom f) r) (Spec.map_injective h)
-  simpa using h'
+  exact h'
 
 noncomputable def algHomOfSpec {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (a : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A)) (ha : a ≫ strMap R A = strMap R B) :

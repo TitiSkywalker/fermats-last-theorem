@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_exists_isCompact_subset_normOneIdeles_forall_mem_exists_eq_map_algebraMap_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_countable_family_isUnitaryChar_isIdeleClassChar_forall_exists_eqOn_normOneIdeles
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -23,7 +28,7 @@ theorem norm_sub_one_sq (z : ℂ) (hz : ‖z‖ = 1) : ‖z - 1‖ ^ 2 = 2 - 2 *
     rw [← Complex.normSq_apply, ← Complex.sq_norm, hz, one_pow]
   rw [Complex.sq_norm, Complex.normSq_apply]
   simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im]
-  nlinarith [hx]
+  linarith [hx]
 
 theorem norm_sq_sub_one_sq (z : ℂ) (hz : ‖z‖ = 1) :
     ‖z ^ 2 - 1‖ ^ 2 = ‖z - 1‖ ^ 2 * (4 - ‖z - 1‖ ^ 2) := by
@@ -33,7 +38,7 @@ theorem norm_sq_sub_one_sq (z : ℂ) (hz : ‖z‖ = 1) :
   rw [norm_sub_one_sq (z ^ 2) hz2, norm_sub_one_sq z hz]
   have hre : (z ^ 2).re = z.re * z.re - z.im * z.im := by rw [pow_two, Complex.mul_re]
   rw [hre]
-  nlinarith [hx]
+  linarith [hx]
 
 theorem exists_pow_one_le_norm_sub_one (z : ℂ) (hz : ‖z‖ = 1) (hz1 : z ≠ 1) :
     ∃ n : ℕ, 1 ≤ ‖z ^ n - 1‖ := by
@@ -57,7 +62,7 @@ theorem exists_pow_one_le_norm_sub_one (z : ℂ) (hz : ‖z‖ = 1) (hz1 : z ≠
       have h3k : (3 : ℝ) ^ (k + 1) = 3 ^ k * 3 := pow_succ 3 k
       have hb : 0 ≤ ‖z ^ 2 ^ k - 1‖ ^ 2 * (1 - ‖z ^ 2 ^ k - 1‖ ^ 2) := mul_nonneg hnn (sub_nonneg.mpr hlt.le)
       rw [h3k]
-      nlinarith [ih, hlt, hnn, hb]
+      linarith [ih, hlt, hnn, hb]
   obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (‖z - 1‖ ^ 2)⁻¹ (by norm_num : (1 : ℝ) < 3)
   have hpos : 0 < ‖z - 1‖ ^ 2 := by positivity
   have h1 : 1 ≤ 3 ^ k * ‖z - 1‖ ^ 2 := by

@@ -1,18 +1,21 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
-import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
-import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_mul_setIntegral_integralOffSet_finprod_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Theorems.Thm_NumberField_AdelicBox_inv_measure_adelicBox_mul_integral_pureTensor_eq
+public import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
+public import Theorems.Thm_EisensteinGeneral_Factorization_inv_measure_mul_setIntegral_integralOffSet_finprod_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_globalZeta31_eq_mul_integral_sPart_mul_of_hasProd_localZeta31_of_integrable
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -48,20 +51,20 @@ private theorem finite_setOf_le_of_summable_rpow_neg {N : ι → ℕ} (hN : ∀ 
     have hev := hs.tendsto_cofinite_zero.eventually (gt_mem_nhds (zero_lt_one' ℝ))
     rw [Filter.eventually_cofinite] at hev
     refine hev.subset fun i _ => ?_
-    simp only [Set.mem_setOf_eq, not_lt]
+    simp only [not_lt]
     have h1 : (1 : ℝ) ≤ N i := by exact_mod_cast hN i
     exact Real.one_le_rpow h1 (neg_nonneg.mpr hσ)
   · rcases Nat.eq_zero_or_pos n with rfl | hn
     · refine Set.finite_empty.subset fun i hi => ?_
       have := hN i
-      simp only [Set.mem_setOf_eq, nonpos_iff_eq_zero] at hi
+      simp only [Set.mem_setOf_eq] at hi
       omega
     have hnpos : (0 : ℝ) < n := by exact_mod_cast hn
     have hε : (0 : ℝ) < (n : ℝ) ^ (-σ) := Real.rpow_pos_of_pos hnpos _
     have hev := hs.tendsto_cofinite_zero.eventually (gt_mem_nhds hε)
     rw [Filter.eventually_cofinite] at hev
     refine hev.subset fun i hi => ?_
-    simp only [Set.mem_setOf_eq, not_lt]
+    simp only [not_lt]
     have hNi : (0 : ℝ) < N i := by exact_mod_cast (hN i)
     have hle : ((N i : ℕ) : ℝ) ≤ n := by exact_mod_cast hi
     exact Real.rpow_le_rpow_of_nonpos hNi hle (neg_nonpos.mpr hσ.le)
@@ -198,14 +201,14 @@ private theorem coe_iotaGL_diagUnitGL2 {A : Type*} [CommRing A] (u : Aˣ) :
     ((iotaGL (diagUnitGL2 u) : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) = Matrix.diagonal ![(u : A), 1, 1] := by
   rw [coe_iotaGL, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem coe_iotaGL_diagUnitGL2_inv {A : Type*} [CommRing A] (u : Aˣ) :
     (((iotaGL (diagUnitGL2 u))⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
       Matrix.diagonal ![((u⁻¹ : Aˣ) : A), 1, 1] := by
   show embedMat2 !![((u⁻¹ : Aˣ) : A), 0; 0, 1] = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem valued_diagonal_entry_le_one {a : v.adicCompletion ℚ} (ha : Valued.v a ≤ 1) (i j : Fin 3) :
     Valued.v (Matrix.diagonal ![a, 1, 1] i j) ≤ 1 := by
@@ -213,7 +216,7 @@ private theorem valued_diagonal_entry_le_one {a : v.adicCompletion ℚ} (ha : Va
   split_ifs with hij
   · subst hij
     fin_cases i
-    · simpa using ha
+    · exact ha
     · simp
     · simp
   · simp
@@ -267,8 +270,8 @@ private theorem map_iotaGL_diagUnitGL2 {A B : Type*} [CommRing A] [CommRing B] (
   ext i j
   by_cases hij : i = j
   · subst hij
-    fin_cases i <;> simp [RingHom.mapMatrix_apply, Matrix.map_apply]
-  · simp [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.diagonal_apply_ne _ hij]
+    fin_cases i <;> simp [RingHom.mapMatrix_apply]
+  · simp [RingHom.mapMatrix_apply, Matrix.diagonal_apply_ne _ hij]
 
 private theorem componentAt3_iotaGL_diagUnitGL2_mul (v : HeightOneSpectrum (𝓞 ℚ)) (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ)
     (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -302,14 +305,14 @@ private theorem componentAt3_lowerUnipotent21 (v : HeightOneSpectrum (𝓞 ℚ))
   simp only [Matrix.GeneralLinearGroup.map, Units.coe_map]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotent21, evalAt, AdelicLevel.finAdeleEval_apply, AdelicLevel.adeleFin_apply] <;> rfl
+    simp [evalAt, AdelicLevel.finAdeleEval_apply, AdelicLevel.adeleFin_apply] <;> rfl
 
 private theorem archComponent3_lowerUnipotent21 (x : AdeleRing (𝓞 ℚ) ℚ) :
     archComponent3 (𝓞 ℚ) ℚ (lowerUnipotent21 x) = lowerUnipotent21 x.1 := by
   apply Units.ext
-  simp only [archComponent3, archComponentN, Matrix.GeneralLinearGroup.map, Units.coe_map]
+  simp only [archComponent3, Matrix.GeneralLinearGroup.map, Units.coe_map]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [lowerUnipotent21, AdelicLevel.adeleArch_apply] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [AdelicLevel.adeleArch_apply] <;> rfl
 
 end Unipotent
 
@@ -406,7 +409,7 @@ private theorem iotaGL_diagUnitGL2_evalUnits_mem_of_mem_unitIdeles (w : HeightOn
     IsDedekindDomain.FiniteAdeleRing.mem_unitIdelesOutside_iff] at hu
   obtain ⟨h1, h2⟩ := hu w (Set.notMem_empty w)
   refine iotaGL_diagUnitGL2_units_map_mem w u ?_ ?_
-  · simpa using h1
+  · exact h1
   · first
       | exact h2
       | (simp [AdeleRing.finitePartUnits] at h2; exact h2)
@@ -419,7 +422,7 @@ private theorem iotaGL_diagUnitGL2_evalUnits_mem_of_mem_unitIdelesOutside (T : S
     IsDedekindDomain.FiniteAdeleRing.mem_unitIdelesOutside_iff] at ha
   obtain ⟨h1, h2⟩ := ha w hw
   refine iotaGL_diagUnitGL2_units_map_mem w a ?_ ?_
-  · simpa using h1
+  · exact h1
   · first
       | exact h2
       | (simp [AdeleRing.finitePartUnits] at h2; exact h2)
@@ -557,7 +560,7 @@ private theorem iotaGL_diagUnitGL2_mem_of_valued_eq_one {ε : (v.adicCompletion 
   iotaGL_diagUnitGL2_mem v hε.le (valued_inv_le_one_of_eq_one v hε)
 
 private theorem norm_eq_one_of_valued_eq_one {ε : v.adicCompletion ℚ} (hε : Valued.v ε = 1) : ‖ε‖ = 1 := by
-  have h := ofReal_norm_eq_of_valued_eq v (a := 0) (by simpa using hε)
+  have h := ofReal_norm_eq_of_valued_eq v (a := 0) (hε)
   simpa using h
 
 private theorem distribHaarChar_eq_one {ε : (v.adicCompletion ℚ)ˣ} (hε : Valued.v (ε : v.adicCompletion ℚ) = 1) :
@@ -611,7 +614,7 @@ private theorem iotaGL_diagUnitGL2_mul_lowerUnipotent21 {A : Type*} [CommRing A]
   apply Units.ext
   simp only [Units.val_mul, coe_iotaGL_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [lowerUnipotent21, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [lowerUnipotent21, Fin.sum_univ_three, mul_comm]
 
 private theorem componentAt3_iotaGL_diagUnitGL2 (v : HeightOneSpectrum (𝓞 ℚ)) (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     componentAt3 (𝓞 ℚ) ℚ v (iotaGL (diagUnitGL2 a)) = iotaGL (diagUnitGL2 (evalUnits v a)) := by
@@ -1258,7 +1261,7 @@ private theorem mulMeasure_setOf_valued_eq_exp (m : ℤ) :
 private theorem range_units_val :
     Set.range (Units.val : (v.adicCompletion ℚ)ˣ → v.adicCompletion ℚ) = {0}ᶜ := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_range, Set.mem_compl_iff]
   constructor
   · rintro ⟨u, rfl⟩
     exact u.ne_zero
@@ -1275,7 +1278,7 @@ private theorem measurableSet_image_units_val {A : Set (v.adicCompletion ℚ)ˣ}
 private theorem shell_eq_preimage (m : ℤ) :
     ordU v ⁻¹' {m} = Units.val ⁻¹' {x : v.adicCompletion ℚ | Valued.v x = WithZero.exp (-m)} := by
   ext a
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, Set.mem_setOf_eq]
   constructor
   · rintro rfl
     exact valued_eq_exp_neg_ordU v a
@@ -1292,7 +1295,7 @@ private theorem image_val_shell (m : ℤ) :
     Units.val '' (ordU v ⁻¹' {m}) = {x : v.adicCompletion ℚ | Valued.v x = WithZero.exp (-m)} := by
   rw [shell_eq_preimage, Set.image_preimage_eq_inter_range, range_units_val]
   ext x
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_singleton_iff, and_iff_left_iff_imp]
+  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff, and_iff_left_iff_imp]
   intro hx hx0
   rw [hx0, map_zero] at hx
   exact WithZero.exp_ne_zero hx.symm
@@ -1506,7 +1509,7 @@ private theorem localZeta31_eq_tsum_phiSh
       exact NNReal.summable_coe.mp (by simpa only [coe_nnnorm] using h)
     refine ⟨(measurable_of_countable _).aestronglyMeasurable, ?_⟩
     rw [hasFiniteIntegral_iff_enorm, lintegral_countable']
-    simp only [map_ordU_singleton v, enorm_eq_nnnorm]
+    simp only [map_ordU_singleton v]
     rw [ENNReal.tsum_mul_right]
     exact ENNReal.mul_lt_top (ENNReal.tsum_coe_ne_top_iff_summable.mpr hnorm).lt_top
       (selfDualHaarAt_unitSphere_lt_top v)
@@ -1591,9 +1594,9 @@ private theorem summable_of_integrableOn (f : (AdeleRing (𝓞 ℚ) ℚ)ˣ → �
       · simp [ψ, hv, hm]
   have hrnn : ∀ M : Finset ℤ, ∀ v, 0 ≤ r M v := fun M v => by
     by_cases hv : v = v₀
-    · simp only [r, hv, if_true]
+    · simp only [r, hv]
       exact Finset.sum_nonneg fun m _ => norm_nonneg _
-    · simp only [r, hv, if_false]
+    · simp only [r, hv]
       exact norm_nonneg _
   have hfn : Integrable (fun a => ((‖f a‖ : ℝ) : ℂ)) Hν.νS := hf.norm.ofReal
   have hI : 0 < ∫ a, ‖f a‖ ∂Hν.νS := lt_of_le_of_ne (integral_nonneg fun a => norm_nonneg _) (Ne.symm hf0)
@@ -1676,14 +1679,14 @@ private theorem ae_eq_zero_of_integral_norm_eq_zero (f : (AdeleRing (𝓞 ℚ) �
   rw [integral_complex_ofReal, Complex.ofReal_eq_zero] at hEq
   have hGint : Integrable G ((NumberField.Idele.idelicHaar ℚ).restrict
       (NumberField.AdeleRing.unitIdelesOutside (𝓞 ℚ) ℚ (↑S ∪ {v | v ∈ L}) : Set (AdeleRing (𝓞 ℚ) ℚ)ˣ)) :=
-    by simpa using hI.re
+    hI.re
   have hGnn : 0 ≤ G := fun a => by
     rw [hG]
     exact mul_nonneg (norm_nonneg _) (hGpos a).le
   have hG0 := (integral_eq_zero_iff_of_nonneg hGnn hGint).1 hEq
   filter_upwards [hG0] with a ha
   rw [hG] at ha
-  simp only [Pi.zero_apply] at ha
+  simp only at ha
   rcases mul_eq_zero.mp ha with h | h
   · exact norm_eq_zero.mp h
   · exact absurd h (hGpos a).ne'
@@ -1961,7 +1964,7 @@ private theorem integral_zetaFn_eq (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (
     refine (h.image Subtype.val).subset ?_
     rintro v ⟨hvS, hv0⟩
     refine ⟨⟨v, hvS⟩, ?_, rfl⟩
-    simp only [Set.mem_setOf_eq, dist_zero_right, hv0, zero_sub, norm_neg, norm_one, not_lt]
+    simp only [Set.mem_setOf_eq, dist_zero_right, hv0, zero_sub, norm_neg, norm_one]
     norm_num
 
   set Nw : HeightOneSpectrum (𝓞 ℚ) → ℕ := fun v => if v ∈ hEfin.toFinset then 1 else Ideal.absNorm v.asIdeal

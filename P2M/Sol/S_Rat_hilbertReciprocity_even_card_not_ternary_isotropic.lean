@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Padic_exists_ternary_isotropic_of_norm_eq_one_of_ne_two
+public import Theorems.Thm_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
+public import Theorems.Thm_Padic_exists_ternary_isotropic_iff_of_norm_eq_one_two
+public import Theorems.Thm_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
 
 open ZMod NumberTheorySymbols
@@ -98,8 +103,7 @@ theorem ord_unt_mul {p : ℕ} (hp : p.Prime) {a b : ℤ} (ha : a ≠ 0) (hb : b 
   · exact hua h
   · exact hub h
 
-theorem unt_odd {a : ℤ} (ha : a ≠ 0) : ¬ (2 : ℤ) ∣ unt 2 a := by
-  simpa using (decomp Nat.prime_two ha).2
+theorem unt_odd {a : ℤ} (ha : a ≠ 0) : ¬ (2 : ℤ) ∣ unt 2 a := (decomp Nat.prime_two ha).2
 
 def sgn4 (u v : ℤ) : ℤ := if χ₄ v = -1 then χ₄ u else 1
 
@@ -256,7 +260,7 @@ theorem pf_mul_right {a b b' : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) (hb' : b' ≠ 
   pf_symm (mul_ne_zero hb hb') ha (pf_mul_left hb hb' (pf_symm ha hb h) (pf_symm ha hb' h'))
 
 theorem not_natCast_dvd_one {p : ℕ} (hp : p.Prime) : ¬ (p : ℤ) ∣ 1 := fun h ↦
-  hp.ne_one (Nat.dvd_one.mp (by simpa using Int.natCast_dvd.mp h))
+  hp.ne_one (Nat.dvd_one.mp (Int.natCast_dvd.mp h))
 
 theorem not_natCast_dvd_neg_one {p : ℕ} (hp : p.Prime) : ¬ (p : ℤ) ∣ -1 := fun h ↦
   not_natCast_dvd_one hp ((dvd_neg).mp h)
@@ -334,11 +338,11 @@ theorem pf_one_left (b : ℤ) : PF 1 b := by
   have hp' := hs p hp
   unfold sym symOdd symTwo
   rw [(ou_one hp').1, (ou_one hp').2, (ou_one Nat.prime_two).1, (ou_one Nat.prime_two).2]
-  simp [sgn4_one_left, jacobiSym.one_left]
+  simp [sgn4_one_left]
 
 theorem pf_neg_one_neg_one : PF (-1) (-1) := by
   refine pf_of_one {2} (by simp [Nat.prime_two]) (fun p hp hd ↦ ?_) ?_
-  · have := cover_aux hp (Or.inl rfl) (Or.inl rfl) (by simpa using cover_int hd)
+  · have := cover_aux hp (Or.inl rfl) (Or.inl rfl) (cover_int hd)
     rcases this with rfl | rfl | rfl <;> first | exact absurd hp Nat.not_prime_one | simp
   · rw [Finset.prod_singleton]
     unfold sym symTwo sgnInf
@@ -348,7 +352,7 @@ theorem pf_neg_one_neg_one : PF (-1) (-1) := by
 
 theorem pf_neg_one_two : PF (-1) 2 := by
   refine pf_of_one {2} (by simp [Nat.prime_two]) (fun p hp hd ↦ ?_) ?_
-  · have := cover_aux hp (Or.inl rfl) (Or.inr Nat.prime_two) (by simpa using cover_int hd)
+  · have := cover_aux hp (Or.inl rfl) (Or.inr Nat.prime_two) (cover_int hd)
     rcases this with rfl | rfl | rfl <;> first | exact absurd hp Nat.not_prime_one | simp
   · rw [Finset.prod_singleton]
     unfold sym symTwo sgnInf
@@ -362,7 +366,7 @@ theorem pf_neg_one_prime {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) : PF (-1) q :=
   have hqodd := odd_of_prime_ne_two hq hq2
   refine pf_of_one {2, q} ?_ (fun p hp hd ↦ ?_) ?_
   · simp [Nat.prime_two, hq]
-  · have := cover_aux hp (Or.inl rfl) (Or.inr hq) (by simpa using cover_int hd)
+  · have := cover_aux hp (Or.inl rfl) (Or.inr hq) (cover_int hd)
     rcases this with rfl | rfl | rfl <;> first | exact absurd hp Nat.not_prime_one | simp
   · rw [Finset.prod_pair (Ne.symm hq2)]
     unfold sym symTwo symOdd sgnInf
@@ -377,7 +381,7 @@ theorem pf_neg_one_prime {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) : PF (-1) q :=
 theorem pf_two_two : PF 2 2 := by
   refine pf_of_one {2} (by simp [Nat.prime_two]) (fun p hp hd ↦ ?_) ?_
   · have := cover_aux hp (Or.inr Nat.prime_two) (Or.inr Nat.prime_two)
-      (by simpa using cover_int hd)
+      (cover_int hd)
     rcases this with rfl | rfl | rfl <;> simp
   · rw [Finset.prod_singleton]
     unfold sym symTwo sgnInf
@@ -390,7 +394,7 @@ theorem pf_prime_self {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) : PF q q := by
   have hqodd := odd_of_prime_ne_two hq hq2
   refine pf_of_one {2, q} ?_ (fun p hp hd ↦ ?_) ?_
   · simp [Nat.prime_two, hq]
-  · have := cover_aux hp (Or.inr hq) (Or.inr hq) (by simpa using cover_int hd)
+  · have := cover_aux hp (Or.inr hq) (Or.inr hq) (cover_int hd)
     rcases this with rfl | rfl | rfl <;> first | exact absurd hp Nat.not_prime_one | simp
   · rw [Finset.prod_pair (Ne.symm hq2)]
     unfold sym symTwo symOdd sgnInf
@@ -406,7 +410,7 @@ theorem pf_two_prime {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) : PF 2 q := by
   have hqodd := odd_of_prime_ne_two hq hq2
   refine pf_of_one {2, q} ?_ (fun p hp hd ↦ ?_) ?_
   · simp [Nat.prime_two, hq]
-  · have := cover_aux hp (Or.inr Nat.prime_two) (Or.inr hq) (by simpa using cover_int hd)
+  · have := cover_aux hp (Or.inr Nat.prime_two) (Or.inr hq) (cover_int hd)
     rcases this with rfl | rfl | rfl <;> first | exact absurd hp Nat.not_prime_one | simp
   · rw [Finset.prod_pair (Ne.symm hq2)]
     unfold sym symTwo symOdd sgnInf
@@ -428,7 +432,7 @@ theorem pf_prime_prime {q q' : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (hq' : q'.Pri
   have hqodd' := odd_of_prime_ne_two hq' hq2'
   refine pf_of_one {2, q, q'} ?_ (fun p hp hd ↦ ?_) ?_
   · simp [Nat.prime_two, hq, hq']
-  · have := cover_aux hp (Or.inr hq) (Or.inr hq') (by simpa using cover_int hd)
+  · have := cover_aux hp (Or.inr hq) (Or.inr hq') (cover_int hd)
     rcases this with rfl | rfl | rfl <;> first | exact absurd hp Nat.not_prime_one | simp
   · rw [Finset.prod_insert (by simp [Ne.symm hq2, Ne.symm hq2']), Finset.prod_pair hqq]
     unfold sym symTwo symOdd sgnInf
@@ -439,7 +443,7 @@ theorem pf_prime_prime {q q' : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (hq' : q'.Pri
       (ou_self hq).1, (ou_self hq).2, (ou_other hq hq' hqq).1, (ou_other hq hq' hqq).2,
       (ou_other hq' hq (Ne.symm hqq)).1, (ou_other hq' hq (Ne.symm hqq)).2,
       (ou_self hq').1, (ou_self hq').2]
-    simp only [pow_zero, mul_one, pow_one, jacobiSym.one_left, one_mul, mul_zero]
+    simp only [pow_zero, mul_one, pow_one, jacobiSym.one_left, one_mul]
     rw [if_neg (by omega)]
 
     have hQR := jacobiSym.quadratic_reciprocity (natOdd_of_prime_ne_two hq hq2)
@@ -573,7 +577,7 @@ theorem exists_sq_eq_of_toZMod_eq_sq (hp2 : p ≠ 2) {c : ℤ_[p]} {s : ZMod p} 
   have htwo : ‖(2 : ℤ_[p])‖ = 1 := by
     have h := (PadicInt.norm_natCast_eq_one_iff (p := p) (n := 2)).mpr
       ((Nat.coprime_primes hp.out Nat.prime_two).mpr hp2)
-    simpa using h
+    exact h
   set F : ℤ_[p][X] := X ^ 2 - C c with hF
   have hFeval : aeval sl F = sl ^ 2 - c := by simp [hF]
   have hF'eval : aeval sl (derivative F) = 2 * sl := by

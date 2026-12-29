@@ -1,6 +1,12 @@
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_exists_eq_smul_one_of_pow_eq_smul_one_of_eq_one_add_smul
+module
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_exists_eq_smul_one_of_pow_eq_smul_one_of_eq_one_add_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star
 
 set_option autoImplicit false

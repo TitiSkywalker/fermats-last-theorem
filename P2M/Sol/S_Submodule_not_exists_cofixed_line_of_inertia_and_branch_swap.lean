@@ -1,14 +1,20 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Module.Submodule.Lattice
-import Mathlib.Algebra.Module.Submodule.Basic
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.LinearAlgebra.Quotient.Card
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Finite.Card
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Abel
-import P2M.Util
+module
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.Submodule.Lattice
+public import Mathlib.Algebra.Module.Submodule.Basic
+public import Mathlib.Algebra.Module.Submodule.LinearMap
+public import Mathlib.LinearAlgebra.Quotient.Card
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Finite.Card
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Abel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_not_exists_cofixed_line_of_inertia_and_branch_swap
 
 namespace Submodule p2m_export "Submodule" "mem_bot subtype_injective smul_mem_iff one card_eq_card_quotient_mul_card module eq_bot_of_subsingleton" end Submodule
@@ -54,7 +60,7 @@ theorem solution
     obtain ⟨k, hk, hkN⟩ := (Nat.dvd_prime_pow hp).mp hdvd
     interval_cases k
     · exact absurd
-        (have := (Nat.card_eq_one_iff_unique.mp (by simpa using hkN)).1
+        (have := (Nat.card_eq_one_iff_unique.mp (hkN)).1
          Submodule.eq_bot_of_subsingleton) hLbot
     · simpa using hkN
     · exact absurd (Submodule.eq_top_of_card_eq' (hkN.trans hcard.symm)) hLtop

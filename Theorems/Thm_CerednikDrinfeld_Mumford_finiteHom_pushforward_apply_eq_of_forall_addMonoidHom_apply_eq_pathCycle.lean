@@ -1,9 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.Transfer
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
+module
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.Transfer
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

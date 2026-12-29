@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_CompletionBridge
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_exists_local_triangular_package_of_ordinaryLine_padicPlace
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_exists_local_triangular_package_of_ordinaryLine_padicPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem GaloisRepAdic.exists_local_triangular_package_of_ordinaryLine_padicPlace

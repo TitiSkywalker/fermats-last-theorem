@@ -1,14 +1,19 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Theorems.Thm_CuspForm_finiteDimensional_cuspForm
-import Theorems.Thm_CuspForm_heckeTLin_comm
-import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
-import Theorems.Thm_CuspForm_heckeULin_comm
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import Theorems.Thm_CuspForm_finiteDimensional_cuspForm
+public import Theorems.Thm_CuspForm_heckeTLin_comm
+public import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
+public import Theorems.Thm_CuspForm_heckeULin_comm
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_CuspForm_qCoeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_normalized_eigenvector
 
 set_option autoImplicit false
@@ -92,7 +97,7 @@ private lemma exists_common_eigenvector {ι : Type} :
         have hco := congrArg Subtype.val hν
         simp only [g, dif_pos his] at hco
         rw [show ((f i).restrict (hstab i his) v : V) = f i (v : V) from rfl] at hco
-        simpa using hco
+        exact hco
 
 private lemma qCoeff_smul {N : ℕ} {k : ℤ} (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) (e : ℂ) (n : ℕ) :
     qCoeff (⇑(e • f)) n = e * qCoeff (⇑f) n := by

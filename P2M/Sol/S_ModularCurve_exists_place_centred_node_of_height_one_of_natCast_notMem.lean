@@ -1,23 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_NodeDescentTower
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_place_fieldOver_mem_iff_of_height_one
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_place_bar_restrict_fieldOver_eq
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_ringHom_ker_eq_centred_of_height_one_of_natCast_notMem
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgHom_exists_algEquiv_comp_eq_of_isAlgClosed
-import Theorems.Thm_ModularCurve_NodeLocalized_jqModC_mem_jIntegralClosure_and_jqNModC_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_NodeDescentTower
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_place_fieldOver_mem_iff_of_height_one
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_place_bar_restrict_fieldOver_eq
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_ringHom_ker_eq_centred_of_height_one_of_natCast_notMem
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_isSeparable
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_AlgHom_exists_algEquiv_comp_eq_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_NodeLocalized_jqModC_mem_jIntegralClosure_and_jqNModC_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_place_centred_node_of_height_one_of_natCast_notMem
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply
@@ -142,7 +144,7 @@ theorem ker_evalHom_eq (W : Place Qbar ↥(modularFunctionFieldBar (1 * q))) (hW
       have hval : (((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring) : ↥(modularFunctionFieldBar (1 * q))) =
           (ιC K c)⁻¹ := by
         have h1 := congrArg (fun z : W.toValuationSubring => (z : ↥(modularFunctionFieldBar (1 * q)))) u.mul_inv
-        simp only [Subring.coe_mul, hu, OneMemClass.coe_one] at h1
+        simp only [Subring.coe_mul, hu] at h1
         exact eq_inv_of_mul_eq_one_right h1
       rw [← hval]
       exact ((u⁻¹ : W.toValuationSubringˣ) : W.toValuationSubring).2
@@ -257,7 +259,7 @@ theorem ord_sub_algebraMap_pos (W : Place Qbar ↥(modularFunctionFieldBar (1 * 
         ((ϖ : ↥(modularFunctionFieldBar (1 * q)))) ^ (n : ℤ) := by
       rw [zpow_natCast]
       have := congrArg Subtype.val hu
-      simpa using this
+      exact this
     rw [this, W.ord_unit_smul_zpow u hϖ]
     exact Int.natCast_nonneg n
   rcases hnn.lt_or_eq with h | h
@@ -303,7 +305,7 @@ theorem constSeries_notMem_of_natCast_notMem (red : A →+* k)
   have hq0 : ((q : ℕ) : ↥(coeffSubring A K)) ≠ 0 := by
     intro h
     have := congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) h
-    simp only [Nat.cast_eq_zero, ZeroMemClass.coe_zero] at this
+    simp only [ZeroMemClass.coe_zero] at this
     exact (Fact.out : q.Prime).ne_zero (by exact_mod_cast this)
 
   have hDVR : IsDiscreteValuationRing ↥(coeffSubring A K) := by

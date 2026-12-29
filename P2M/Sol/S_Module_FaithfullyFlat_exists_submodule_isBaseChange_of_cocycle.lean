@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Algebra_DescentCofaces
-import Theorems.Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Algebra_DescentCofaces
+public import Theorems.Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_exists_submodule_isBaseChange_of_cocycle
 
 set_option autoImplicit false
@@ -730,7 +735,7 @@ theorem liftBaseChange_bijective [Module.FaithfullyFlat A B] (hφ : Function.Inj
     | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul b m =>
-      simp only [θ, κ, LinearMap.liftBaseChange_tmul, LinearMap.lTensor_tmul, Submodule.subtype_apply]
+      simp only [θ, κ, LinearMap.liftBaseChange_tmul, LinearMap.lTensor_tmul]
       exact δt_smul_of_mem N φ' m.2 b
   have hκ : Function.Injective κ :=
     Module.Flat.lTensor_preserves_injective_linearMap _ M.injective_subtype

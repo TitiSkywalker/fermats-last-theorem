@@ -1,23 +1,28 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_of_algHom_coordinateRing_triangular
-import Theorems.Thm_WeierstrassProjModel_hom_ext_of_zChartIota_comp_eq
-import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
-import Theorems.Thm_WeierstrassProjModel_coeff_laurent_zChart_of_iso_of_kwZeroSect_comp_eq
-import Theorems.Thm_WeierstrassProjModel_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota_of_isVariableChangeHom
-import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartRing_of_iso_of_kwZeroSect_comp_eq
-import Theorems.Thm_WeierstrassProjModel_exists_laurent_zChartRing_filtration
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_of_algHom_coordinateRing_triangular
+public import Theorems.Thm_WeierstrassProjModel_hom_ext_of_zChartIota_comp_eq
+public import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_powerSeries
+public import Theorems.Thm_WeierstrassProjModel_coeff_laurent_zChart_of_iso_of_kwZeroSect_comp_eq
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota_of_isVariableChangeHom
+public import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartRing_of_iso_of_kwZeroSect_comp_eq
+public import Theorems.Thm_WeierstrassProjModel_exists_laurent_zChartRing_filtration
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_variableChange_smul_eq_and_projMap_eq_inv_of_iso_of_kwZeroSect_comp_eq_of_isArtinianRing
 
 set_option autoImplicit false
@@ -47,15 +52,15 @@ theorem zChart_ringHom_ext {T : Type} [CommRing T] (V : WeierstrassCurve.Project
     apply e.injective
     rw [RingEquiv.apply_symm_apply]
     have := hmk 1 (MvPolynomial.X 0)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 0))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_zero] at this
+      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (MvPolynomial.isHomogeneous_X T 0))
+    simp only [MvPolynomial.aeval_X] at this
     exact this.symm
   have hy' : e.symm (Ideal.Quotient.mk _ Polynomial.X) = yOverZ V := by
     apply e.injective
     rw [RingEquiv.apply_symm_apply]
     have := hmk 1 (MvPolynomial.X 1)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 1))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_one, Matrix.head_cons] at this
+      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (MvPolynomial.isHomogeneous_X T 1))
+    simp only [MvPolynomial.aeval_X, Matrix.cons_val_one] at this
     exact this.symm
   have hr : ∀ r : T, e.symm (Ideal.Quotient.mk _ (Polynomial.C (Polynomial.C r))) = ((fromZeroRingHom (projModelGradingCR V) _).comp (algebraMap T (projModelGradingCR V 0))) r := by
     intro r
@@ -177,7 +182,7 @@ theorem exists_zChart_to_coordinateRing (V : WeierstrassCurve T) :
     · show Ideal.Quotient.mk _ _ = Ideal.Quotient.mk _ _
       congr 1
       simp [MvPolynomial.aeval_X]
-  · have := hval 1 (MvPolynomial.X 1) (by simpa using MvPolynomial.isHomogeneous_X T 1)
+  · have := hval 1 (MvPolynomial.X 1) (MvPolynomial.isHomogeneous_X T 1)
     refine (Eq.trans ?_ this).trans ?_
     · rfl
     · show Ideal.Quotient.mk _ _ = Ideal.Quotient.mk _ _

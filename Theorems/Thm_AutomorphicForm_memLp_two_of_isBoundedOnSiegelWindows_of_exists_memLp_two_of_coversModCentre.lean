@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField NumberField.AdelicHaar MeasureTheory AutomorphicForm
 open AutomorphicForm.WindowedSiegel AutomorphicForm.SiegelCovering

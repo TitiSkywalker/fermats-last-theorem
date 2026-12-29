@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Nat_macaulayPow_lt_macaulayPow_of_lt
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem macaulayPow_zero_right (d : ℕ) : macaulayPow d 0 = 0 := by
   induction d with
   | zero => rfl
   | succ d ih =>
-    have ht : top d 0 = d := top_eq (by simp [Nat.choose_succ_self]) (by simp)
+    have ht : top d 0 = d := top_eq (by simp) (by simp)
     rw [macaulayPow_succ, ht, Nat.choose_succ_self, Nat.choose_succ_self, Nat.sub_zero, ih]
 
 theorem macaulayPow_succ_choose (d K : ℕ) (hK : d ≤ K) :

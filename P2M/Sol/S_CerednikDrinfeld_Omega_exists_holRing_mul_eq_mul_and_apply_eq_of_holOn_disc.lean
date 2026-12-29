@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_holRing_mul_eq_mul_and_apply_eq_of_holOn_disc
 
 set_option autoImplicit false
@@ -207,7 +212,7 @@ theorem solution
         intro w' hw'
         have h1 := hall w'
         rw [hA, hB₁] at h1
-        simp only [ZeroMemClass.coe_zero, Pi.zero_apply, zero_mul, Subring.coe_mul, Subring.coe_pow, Pi.mul_apply,
+        simp only [ZeroMemClass.coe_zero, Pi.zero_apply, zero_mul, Subring.coe_mul, Pi.mul_apply,
           Pi.pow_apply, Omega.coordSub_apply] at h1
         rw [mul_assoc] at h1
         exact (mul_eq_zero.1 h1).resolve_left (pow_ne_zero _ (sub_ne_zero.2 hw'))
@@ -229,7 +234,7 @@ theorem solution
       intro w
       have h1 := hall w
       rw [hB₁, hA₁] at h1
-      simp only [Subring.coe_mul, Subring.coe_pow, Pi.mul_apply, Pi.pow_apply, Omega.coordSub_apply] at h1
+      simp only [Subring.coe_mul, Pi.mul_apply, Pi.pow_apply, Omega.coordSub_apply] at h1
       rw [mul_assoc, mul_assoc] at h1
       exact h1
     have hnm : n ≤ m := by

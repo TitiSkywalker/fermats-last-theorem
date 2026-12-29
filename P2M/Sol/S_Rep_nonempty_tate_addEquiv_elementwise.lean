@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_tate_addEquiv_elementwise
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ include hN in
 lemma norm_apply (w : Rep.ofMulDistribMulAction G M) :
     (Rep.ofMulDistribMulAction G M).ρ.norm w = Additive.ofMul (N (Additive.toMul (α := M) w)) := by
   rw [hN, ofMul_prod]
-  simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply, rho_apply]
+  simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply]
   rfl
 
 omit [Fintype G] in
@@ -126,7 +132,7 @@ lemma chi_surjective : Function.Surjective (chi N hN) := by
   have hNv : (Rep.ofMulDistribMulAction G M).ρ.norm v = 0 := by
     have h := (Multiplicative.toAdd y).2
     rw [LinearMap.mem_ker, ← hv, Representation.normBar_mk] at h
-    simpa using congrArg Subtype.val h
+    exact congrArg Subtype.val h
   have hmem : Additive.toMul v ∈ N.ker := by
     rw [norm_apply N hN] at hNv
     exact hNv

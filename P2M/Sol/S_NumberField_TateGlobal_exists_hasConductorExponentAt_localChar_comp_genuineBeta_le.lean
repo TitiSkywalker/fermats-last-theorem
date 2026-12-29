@@ -1,10 +1,16 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_M4aHerbrand_GenuineBeta
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_M4aHerbrand_GenuineBeta
 
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import P2M.Util
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_hasConductorExponentAt_localChar_comp_genuineBeta_le
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ private theorem map_genuineβ_map_finIncl_localUnit (p : HeightOneSpectrum (𝓞
     simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, M4aHerbrand.Bridge.genuineβ_fst,
       NumberField.AdelicLevel.finIncl_apply_fst, _root_.map_one, Finset.prod_const_one]
   · rw [hsnd]
-    simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, M4aHerbrand.Bridge.genuineβ_snd,
+    simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, M4aHerbrand.Bridge.genuineβ_snd,
       NumberField.AdelicLevel.finIncl_apply_snd]
     refine Subtype.ext (funext fun 𝔔 => ?_)
     have hcomp : ∀ (s : Finset (HeightOneSpectrum (𝓞 K))) (g : HeightOneSpectrum (𝓞 K) → FiniteAdeleRing (𝓞 K) K),

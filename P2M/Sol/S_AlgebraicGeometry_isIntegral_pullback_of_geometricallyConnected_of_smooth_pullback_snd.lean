@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-import Theorems.Thm_AlgebraicGeometry_pullback_snd_specMap_comp_of_isStableUnderBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
+public import Theorems.Thm_AlgebraicGeometry_pullback_snd_specMap_comp_of_isStableUnderBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIntegral_pullback_of_geometricallyConnected_of_smooth_pullback_snd
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 

@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_trace_eq_of_isPullback_of_smoothOfRelativeDimension_two_of_mem_maximalIdeal
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_trace_eq_of_isPullback_of_smoothOfRelativeDimension_two_of_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
 set_option autoImplicit false

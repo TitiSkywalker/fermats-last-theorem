@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import P2M.Util
-import P2M.Sol.S_NumberField_InfiniteAdeleRing_exists_continuousMulEquiv_units_pi_forall_apply_eq_archFibre
+module
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import P2M.Util
+public import P2M.Sol.S_NumberField_InfiniteAdeleRing_exists_continuousMulEquiv_units_pi_forall_apply_eq_archFibre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

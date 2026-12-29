@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_norm_le_mul_rpow_of_torus_system_of_casimir_ne_of_re_eq
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem rowsum (n : ℕ) (κ lam lam' : ℂ) (f : ℕ → ℝ → ℂ) (y : ℝ)
         (χ n (i + 1) * uC n κ i * (αC κ lam lam' * G n f (i + 2) y + βC n κ lam lam' (i + 1) * G n f i y) +
           χ n (i - 1) * vC n κ i *
             (αC κ lam lam' * G n f (i - 1 + 1) y + βC n κ lam lam' (i - 1) * G n f (i - 1 - 1) y)) := by
-  simp only [Bn, if_neg h, add_mul, mul_add, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum, sum_delta]
+  simp only [Bn, if_neg h, add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum, sum_delta]
 
 theorem rowsum_mid (n : ℕ) (κ lam lam' : ℂ) (f : ℕ → ℝ → ℂ) (y : ℝ) (i : ℕ) (h : 2 * i = n) :
     ∑ j ∈ range (n + 1), Bn n κ lam lam' y i j * G n f j y = 0 := by
@@ -220,7 +225,7 @@ theorem aC_re (hre : lam.re = lam'.re) (i : ℕ) : 1 ≤ (aC n lam lam' i).re :=
   unfold aC
   split_ifs with h
   · simp
-  · have h2 : (2 * (lam - lam')).re = 0 := by simp [Complex.mul_re, hre]
+  · have h2 : (2 * (lam - lam')).re = 0 := by simp [hre]
     rw [Complex.sub_re, Complex.one_re, Complex.div_ofReal_re, h2, zero_div, sub_zero]
 
 theorem norm_mul_le_of_norm_le_one_right (a d : ℂ) (h : ‖d‖ ≤ 1) : ‖a * d‖ ≤ ‖a‖ := by

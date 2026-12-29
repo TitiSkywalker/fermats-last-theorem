@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_subst_injective_of_finite_kerAlgebra_of_field
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ local notation "A" => MvPowerSeries (Fin 2) R
 def pw (φ : Fin 2 → A) (β : Fin 2 →₀ ℕ) : A := φ 0 ^ β 0 * φ 1 ^ β 1
 
 theorem pw_add (φ : Fin 2 → A) (β γ : Fin 2 →₀ ℕ) : pw φ (β + γ) = pw φ β * pw φ γ := by
-  simp only [pw, Finsupp.add_apply, pow_add]; ring
+  simp only [pw, Finsupp.add_apply]; ring
 
 theorem pw_zero (φ : Fin 2 → A) : pw φ 0 = 1 := by simp [pw]
 
@@ -106,7 +112,7 @@ theorem pw_mem_J {φ : Fin 2 → A} (hφ : ∀ i, φ i ∈ J (Fin 2) R 1) (β : 
 theorem prod_eq_pw (φ : Fin 2 → A) (β : Fin 2 →₀ ℕ) :
     (β.prod fun i k => φ i ^ k) = pw φ β := by
   rw [Finsupp.prod_of_support_subset β (Finset.subset_univ _) (fun i k => φ i ^ k) (fun i _ => pow_zero _)]
-  simp [pw, Fin.prod_univ_two]
+  simp [pw]
 
 theorem subst_monomial_eq (φ : Fin 2 → A) (hφ : HasSubst φ) (β : Fin 2 →₀ ℕ) (a : R) :
     subst φ (monomial β a) = C a * pw φ β := by
@@ -116,7 +122,7 @@ def XI : Ideal A := Ideal.span {X 0, X 1}
 
 theorem XI_le_J_one : (XI : Ideal A) ≤ J (Fin 2) R 1 := by
   rw [XI, Ideal.span_le]
-  rintro f (rfl | rfl) <;> simp [SetLike.mem_coe, mem_J_one_iff]
+  rintro f (rfl | rfl) <;> simp [mem_J_one_iff]
 
 theorem J_succ_le_XI_mul (n : ℕ) : J (Fin 2) R (n + 1) ≤ XI * J (Fin 2) R n := by
   intro f hf
@@ -126,12 +132,12 @@ theorem J_succ_le_XI_mul (n : ℕ) : J (Fin 2) R (n + 1) ≤ XI * J (Fin 2) R n 
   have hg₀ : g₀ ∈ J (Fin 2) R n := by
     rw [mem_J]; intro d hd
     show coeff (d + Finsupp.single 0 1) f = 0
-    apply hf; simp [degree_fin_two] at hd ⊢; omega
+    apply hf; simp at hd ⊢; omega
   have hg₁ : g₁ ∈ J (Fin 2) R n := by
     rw [mem_J]; intro d hd
     show (if d 0 = 0 then coeff (d + Finsupp.single 1 1) f else 0) = 0
     split_ifs with h
-    · apply hf; simp [degree_fin_two] at hd ⊢; omega
+    · apply hf; simp at hd ⊢; omega
     · rfl
   have hdec : f = X 0 * g₀ + X 1 * g₁ := by
     ext d
@@ -213,7 +219,7 @@ theorem exists_J_le_I {φ : Fin 2 → 𝔸} (hφ : ∀ i, constantCoeff (φ i) =
     rw [Ideal.map_pow, eq_bot_iff]
     have := Ideal.pow_right_mono hmap r
     rw [hr] at this
-    simpa using this
+    exact this
   rw [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker] at hpow
   exact ⟨r, le_trans (J_le_XI_pow r) (le_trans (Ideal.pow_right_mono XI_le_J_one r) hpow)⟩
 
@@ -492,14 +498,14 @@ theorem card_G_le (β₀ : Fin 2 →₀ ℕ) (n : ℕ) : (G β₀ n).card ≤ (�
     have : β 0 < a ∨ β 1 < b := by
       by_contra h
       push Not at h
-      exact hβ.2 (fun i => by fin_cases i <;> simp [a, b] at h ⊢ <;> omega)
+      exact hβ.2 (fun i => by fin_cases i <;> simp [a] at h ⊢ <;> omega)
     simp only [Finset.mem_union, Finset.mem_product, Finset.mem_range]
     omega
   calc (G β₀ n).card ≤ (((Finset.range a ×ˢ Finset.range n) ∪ (Finset.range n ×ˢ Finset.range b)).image toF).card :=
         Finset.card_le_card hsub
     _ ≤ ((Finset.range a ×ˢ Finset.range n) ∪ (Finset.range n ×ˢ Finset.range b)).card := Finset.card_image_le
     _ ≤ (Finset.range a ×ˢ Finset.range n).card + (Finset.range n ×ˢ Finset.range b).card := Finset.card_union_le _ _
-    _ = (β₀ 0 + β₀ 1) * n := by simp [a, b]; ring
+    _ = (β₀ 0 + β₀ 1) * n := by simp [b]; ring
 
 def window (n' : ℕ) : 𝔸 →ₗ[κ] (Fin n' × Fin n' → κ) :=
   LinearMap.pi fun p => coeff (toF (p.1.val, p.2.val))
@@ -562,7 +568,7 @@ theorem field_case (φ : Fin 2 → 𝔸) (hφ0 : ∀ i, constantCoeff (φ i) = 0
 
   have hup : Module.finrank κ (𝔸 ⧸ Jn) ≤ (G β₀ n ×ˢ box r).card := by
     rw [← finrank_top, ← hspan]
-    exact (finrank_range_le_card _).trans (by simp [Fintype.card_coe])
+    exact (finrank_range_le_card _).trans (by simp)
 
   have hlow : n' * n' ≤ Module.finrank κ (𝔸 ⧸ Jn) := by
     have hker : Jn ≤ LinearMap.ker (window n') := J_le_ker_window n'

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
 
 set_option autoImplicit false
@@ -1034,8 +1040,7 @@ theorem commZ₀_formal {X₀ X₁ X₂ S : Scheme.{u}} (p₁ : X₀ ⟶ X₁) (
       ((Scheme.Modules.pullbackCongr w₁.symm).hom.app G ≫ (Scheme.Modules.pullbackComp p₁ ι₁).inv.app G))).mp ?_
   refine (cancel_mono ((restrictFunctorIsoPullback p₂).inv.app M₂)).mp ?_
   simp only [Functor.comp_obj, Functor.map_comp, pullback_map_eq,
-    Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app, Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app,
-    Category.comp_id, Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app, eqToHom_trans_assoc, eqToHom_refl,
+    Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app, Iso.inv_hom_id_app_assoc, Category.comp_id, Scheme.Modules.pullbackCongr, eqToIso.hom, eqToHom_app, eqToHom_trans_assoc, eqToHom_refl,
     Category.id_comp, reassoc_of% c0] at cs ⊢
   exact cs
 

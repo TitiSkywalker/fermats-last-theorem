@@ -1,23 +1,26 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_FullLevel_qExpand_coe_mem_fieldBar_of_mem
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_coe_eq_qExpand
-import Theorems.Thm_ModularCurve_qExpand_linearIndependent_pow
-import Theorems.Thm_ModularCurve_FullLevel_laurentBaseChange_gamma0_le_fieldBar
-import Theorems.Thm_ModularCurve_FullLevel_dvd_of_redQ_smul_lineInfty_eq
-import Theorems.Thm_ModularCurve_qExpand_mem_qExpFunctionFieldC_of_charP
-import Theorems.Thm_ModularCurve_FullLevel_exists_regularProlongation_fieldBar_integers_eq
-import Theorems.Thm_ModularCurve_FullLevel_exists_jInvariant_mem_integers
-import Theorems.Thm_ModularCurve_eq_zero_of_sum_mul_eisensteinRatio_pow_eq_zero_of_mem_x1FunctionFieldC
-import Theorems.Thm_ModularCurve_FullLevel_relfinrank_adjoin_qExpand_image_laurentBaseChange_gamma0_fieldBar_le
-import Theorems.Thm_ModularCurve_FullLevel_relfinrank_adjoin_qExpand_image_laurentBaseChange_gamma0_fieldBar_ne_zero
-import Theorems.Thm_ModularCurve_FullLevel_residue_mem_qExpFunctionFieldC_gamma0_and_surj
-import Theorems.Thm_ModularCurve_exists_mem_qExpFunctionFieldC_gamma0_and_eq_qExpand_of_qExpand_mul_coeffMap_eq
-import Theorems.Thm_ModularCurve_FullLevel_exists_family_liftIndep_gamma0
-import Theorems.Thm_ModularCurve_FullLevel_exists_mem_qExpFunctionFieldC_gamma0_and_residue_eq_qExpand_of_coe_eq_qExpand
-import Theorems.Thm_ModularCurve_exists_gaussFracForm_mem_laurentBaseChange_qExpFunctionFieldC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_FullLevel_qExpand_coe_mem_fieldBar_of_mem
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_coe_eq_qExpand
+public import Theorems.Thm_ModularCurve_qExpand_linearIndependent_pow
+public import Theorems.Thm_ModularCurve_FullLevel_laurentBaseChange_gamma0_le_fieldBar
+public import Theorems.Thm_ModularCurve_FullLevel_dvd_of_redQ_smul_lineInfty_eq
+public import Theorems.Thm_ModularCurve_qExpand_mem_qExpFunctionFieldC_of_charP
+public import Theorems.Thm_ModularCurve_FullLevel_exists_regularProlongation_fieldBar_integers_eq
+public import Theorems.Thm_ModularCurve_FullLevel_exists_jInvariant_mem_integers
+public import Theorems.Thm_ModularCurve_eq_zero_of_sum_mul_eisensteinRatio_pow_eq_zero_of_mem_x1FunctionFieldC
+public import Theorems.Thm_ModularCurve_FullLevel_relfinrank_adjoin_qExpand_image_laurentBaseChange_gamma0_fieldBar_le
+public import Theorems.Thm_ModularCurve_FullLevel_relfinrank_adjoin_qExpand_image_laurentBaseChange_gamma0_fieldBar_ne_zero
+public import Theorems.Thm_ModularCurve_FullLevel_residue_mem_qExpFunctionFieldC_gamma0_and_surj
+public import Theorems.Thm_ModularCurve_exists_mem_qExpFunctionFieldC_gamma0_and_eq_qExpand_of_qExpand_mul_coeffMap_eq
+public import Theorems.Thm_ModularCurve_FullLevel_exists_family_liftIndep_gamma0
+public import Theorems.Thm_ModularCurve_FullLevel_exists_mem_qExpFunctionFieldC_gamma0_and_residue_eq_qExpand_of_coe_eq_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_comap_levelAutBar_eq_of_redQ_smul_lineInfty_eq
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.Gamma0Pair.isElliptic CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent
@@ -737,7 +740,7 @@ private def KB : IntermediateField (AlgebraicClosure ℚ) (LaurentSeries (Algebr
 omit [NeZero M'] in
 private theorem mem_KB_iff (x : LaurentSeries (AlgebraicClosure ℚ)) :
     x ∈ KB q M' ↔ ∃ g ∈ Kone q M', qExpand (AlgebraicClosure ℚ) q g = x := by
-  simp [KB, IntermediateField.mem_map]
+  simp [KB]
 
 private theorem _root_.ModularCurve.FullLevel.BorelGauss.qExpand_coe_mem_fieldBar_of_mem (hqM' : ¬ q ∣ M')
     (g : LaurentSeries (AlgebraicClosure ℚ)) (hg : g ∈ Kone q M') :
@@ -850,8 +853,7 @@ private theorem exists_regularProlongation_integers_eq
         ∃ hOy : (⟨coeffMap A.subtype y, hy⟩ : fieldBar q M') ∈ R.integers,
           ((R.residue ⟨_, hOy⟩ : qExpFunctionFieldC (ResidueField A)
               (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))) : LaurentSeries (ResidueField A)) =
-            coeffMap (IsLocalRing.residue A) y := by
-  exact ModularCurve.FullLevel.exists_regularProlongation_fieldBar_integers_eq q M' A O hO
+            coeffMap (IsLocalRing.residue A) y := ModularCurve.FullLevel.exists_regularProlongation_fieldBar_integers_eq q M' A O hO
 
 variable (R : RegularProlongation A (fieldBar q M')
   (qExpFunctionFieldC (ResidueField A) (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))))
@@ -894,7 +896,7 @@ private theorem residue_mul_eq_of_fracForm
   have hinv : (⟨coeffMap A.subtype x, hxF⟩ : FF) * (((u⁻¹ : (Rg.integers)ˣ) : Rg.integers) : FF) = 1 := by
     have h2 := congrArg (fun z : Rg.integers => (z : FF)) u.mul_inv
     rw [hu] at h2
-    simpa using h2
+    exact h2
   have hgO : algebraMap LL FF c ∈ Rg.integers := by
     have h1 : algebraMap LL FF c = f * ⟨coeffMap A.subtype y, hyF⟩ * (((u⁻¹ : (Rg.integers)ˣ) : Rg.integers) : FF) := by
       rw [hid, mul_assoc, hinv, mul_one]
@@ -1041,8 +1043,7 @@ private theorem exists_family_liftIndep_Kzero (hq : 5 ≤ q) (hA : A.LiesOverPri
             coeffMap (IsLocalRing.residue A) y) :
     ∃ (a : ℕ) (u : Fin a → fieldBar q M'), (∀ i, u i ∈ R.integers) ∧ q - 1 < 4 * a ∧
       ∀ d : Fin a → fieldBar q M', (∀ i, d i ∈ R.integers ∧ (d i : LaurentSeries (AlgebraicClosure ℚ)) ∈ Kzero M') →
-        R.integers.valuation (∑ i, d i * u i) < 1 → ∀ i, R.integers.valuation (d i) < 1 := by
-  exact ModularCurve.FullLevel.exists_family_liftIndep_gamma0 q M' A R hq hqM.out hA hR hpin
+        R.integers.valuation (∑ i, d i * u i) < 1 → ∀ i, R.integers.valuation (d i) < 1 := ModularCurve.FullLevel.exists_family_liftIndep_gamma0 q M' A R hq hqM.out hA hR hpin
 
 end Family
 
@@ -1271,7 +1272,7 @@ theorem solution
     have h1 : q * (q - 1) < q * (4 * a) := (Nat.mul_lt_mul_left hq0).mpr hIG
     have h2 : q * (q - 1) < 2 * Fintype.card (Fin a × Fin q) * 2 := by
       calc q * (q - 1) < q * (4 * a) := h1
-        _ = 2 * Fintype.card (Fin a × Fin q) * 2 := by simp [Fintype.card_prod, Fintype.card_fin]; ring
+        _ = 2 * Fintype.card (Fin a × Fin q) * 2 := by simp [Fintype.card_fin]; ring
     exact (Nat.div_lt_iff_lt_mul two_pos).mpr h2
 
 end

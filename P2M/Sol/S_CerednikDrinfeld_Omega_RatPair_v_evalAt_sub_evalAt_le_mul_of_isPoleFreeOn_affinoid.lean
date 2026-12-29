@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
-import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
+public import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_RatPair_v_evalAt_sub_evalAt_le_mul_of_isPoleFreeOn_affinoid
 
 set_option autoImplicit false
@@ -1044,8 +1049,7 @@ theorem osc_base (m n : ℕ) (hnm : n ≤ m) (T : Finset K₀)
     have h1 := v_le_of_mem_affinoid ϖ n hw
     have h2 : (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ n ≤ (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ m :=
       pow_le_pow_right₀ ((one_le_inv₀ ϖ.pos).2 ϖ.lt_one.le) hnm
-    calc Valued.v p ^ m * Valued.v w ≤ Valued.v p ^ m * (Valued.v p)⁻¹ ^ m := by
-          exact mul_le_mul_right (h1.trans h2) _
+    calc Valued.v p ^ m * Valued.v w ≤ Valued.v p ^ m * (Valued.v p)⁻¹ ^ m := mul_le_mul_right (h1.trans h2) _
       _ = 1 := by rw [← mul_pow, mul_inv_cancel₀ hvp, one_pow]
   obtain ⟨hDy, hDy₀, hest⟩ :=
     IdAnn.v_div_sub_div_le_of_one_lt_roots Ntil Dtil hD0 hDroots (hvy hz) (hvy hz₀)

@@ -1,10 +1,14 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.NumberTheory.Modular
-import Theorems.Thm_ModularForm_eta_specialLinearGroup_smul
-import Theorems.Thm_ModularForm_eta_add_intCast
-import Theorems.Thm_rademacher_phi_level_congruence
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.NumberTheory.Modular
+public import Theorems.Thm_ModularForm_eta_specialLinearGroup_smul
+public import Theorems.Thm_rademacher_phi_level_congruence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sharpUnitInvariant
 
 set_option autoImplicit false
@@ -95,7 +99,7 @@ lemma companion (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 ℓ) :
     rw [hc']; ring
   · apply UpperHalfPlane.ext
     rw [coe_D_smul, coe_specialLinearGroup_apply, coe_specialLinearGroup_apply, coe_D_smul]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, eq_intCast]
     have hden : ((γ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((γ 1 1 : ℤ) : ℂ) ≠ 0 := by
       simpa [ModularGroup.denom_apply] using UpperHalfPlane.denom_ne_zero (γ : GL (Fin 2) ℝ) τ

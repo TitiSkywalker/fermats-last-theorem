@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_isHopfGalois_and_faithfullyFlat_and_finiteType_hopfKer_of_surjective
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_sectionsEquiv_of_shortExact_of_range_eq_hopfKer_of_isHopfGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_and_faithfullyFlat_and_finiteType_hopfKer_of_surjective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_sectionsEquiv_of_shortExact_of_range_eq_hopfKer_of_isHopfGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_hopfAlgebra_range_eq_hopfKer_sectionsEquiv
 
 set_option autoImplicit false
@@ -211,9 +216,7 @@ theorem flag_incl_sections (i : Fin flag.n) (qc : flag.G i.succ →ₐc[ℤ] fla
   have h1 := flag.F_sectionsCompat i.succ U ((flag.incl i).1.app (op U) s) h
   have h2 := flag.F_sectionsCompat i.castSucc U s h
   have hι : (flag.ι i.succ).1.app (op U) ((flag.incl i).1.app (op U) s) =
-      (flag.ι i.castSucc).1.app (op U) s := by
-    simpa using
-      ConcreteCategory.congr_hom (congrArg (fun η => η.1.app (op U)) (flag.incl_ι i)) s
+      (flag.ι i.castSucc).1.app (op U) s := ConcreteCategory.congr_hom (congrArg (fun η => η.1.app (op U)) (flag.incl_ι i)) s
   have hq : flag.quot i (flag.π i.succ h) = flag.π i.castSucc h :=
     congrArg (fun φ : C.H m →ₐ[ℤ] flag.G i.castSucc => φ h) (flag.quot_π i)
   change WithConv.ofConv (Additive.toMul (flag.F_sectionsEquiv i.succ U

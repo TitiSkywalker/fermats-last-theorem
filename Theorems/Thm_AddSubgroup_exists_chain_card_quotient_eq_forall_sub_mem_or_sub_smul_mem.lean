@@ -1,7 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AddSubgroup_exists_chain_card_quotient_eq_forall_sub_mem_or_sub_smul_mem
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AddSubgroup_exists_chain_card_quotient_eq_forall_sub_mem_or_sub_smul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AddSubgroup.exists_chain_card_quotient_eq_forall_sub_mem_or_sub_smul_mem
     {Γ M : Type*} [Group Γ] [AddCommGroup M] (φ : Γ →* AddAut M) {q : ℕ} (hq : q.Prime)

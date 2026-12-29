@@ -1,7 +1,13 @@
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 
 set_option autoImplicit false

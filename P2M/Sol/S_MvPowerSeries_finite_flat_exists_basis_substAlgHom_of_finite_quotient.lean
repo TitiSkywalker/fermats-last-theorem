@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
-import Theorems.Thm_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Finite_of_isAdicComplete_of_isHausdorff_of_quotient
+public import Theorems.Thm_Module_Flat_of_finite_of_isLocalHom_of_isRegularLocalRing_of_ringKrullDim_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_finite_flat_exists_basis_substAlgHom_of_finite_quotient
 
 set_option autoImplicit false
@@ -25,9 +30,9 @@ private theorem Finsupp.sumElim_injective2 :
     Function.Injective2 (Finsupp.sumElim : (α →₀ ℕ) → (β →₀ ℕ) → (α ⊕ β →₀ ℕ)) := by
   intro a a' b b' h
   constructor
-  · simpa [Finsupp.comapDomain_inl_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inl d Sum.inl_injective.injOn) h
-  · simpa [Finsupp.comapDomain_inr_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inr d Sum.inr_injective.injOn) h
 
 private theorem Finsupp.sumElim_eq_zero_iff {a : α →₀ ℕ} {b : β →₀ ℕ} :
@@ -287,7 +292,7 @@ private noncomputable def quotSpanXEquiv : (R⟦X⟧ ⧸ Ideal.span {(X : R⟦X�
 @[scoped simp]
 private lemma quotSpanXEquiv_mk (f : R⟦X⟧) :
     quotSpanXEquiv (Ideal.Quotient.mk _ f) = constantCoeff f := by
-  simp only [quotSpanXEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq]
+  simp only [quotSpanXEquiv, RingEquiv.trans_apply]
   rfl
 
 private lemma smul_top_eq_span_X :
@@ -676,7 +681,7 @@ theorem solution
           (x - ∑ j, (MvPowerSeries.C (c j) : MvPowerSeries (Fin d) k) • e.symm (t j)) = 0 :=
         (Submodule.Quotient.mk_eq_zero _).mpr hdiff'
       rw [map_sub, map_sum] at h0
-      simp only [map_smul, Submodule.mkQ_apply] at h0
+      simp only [Submodule.mkQ_apply] at h0
       exact sub_eq_zero.mp h0
     rw [hquot]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)

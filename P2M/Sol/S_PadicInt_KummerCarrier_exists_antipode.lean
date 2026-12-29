@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicInt_KummerCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicInt_KummerCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_KummerCarrier_exists_antipode
 
 open scoped TensorProduct
@@ -24,7 +30,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
       ← map_pow, ← pow_mul, Algebra.smul_def, ← map_mul]
     congr 1
     rcases eq_or_ne k 0 with rfl | hk
-    · simp [sfac, ZMod.val_zero]
+    · simp [sfac]
     · haveI : NeZero k := ⟨hk⟩
       have hkv : (-k).val = p - k.val := ZMod.val_neg_of_ne_zero k
       have hklt : k.val < p := k.val_lt
@@ -46,7 +52,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
   let σ : ∀ k : ZMod p, A p u (-k) →ₐ[ℤ_[p]] A p u k := fun k =>
     AdjoinRoot.liftAlgHom (kpoly p u (-k)) (Algebra.ofId ℤ_[p] (A p u k))
       (sfac k • z p u k ^ (p-1))
-      (by simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
+      (by simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
           exact (hσobl k).trans rfl)
   have hσ_root : ∀ k, σ k (z p u (-k)) = sfac k • z p u k ^ (p-1) := fun k => by
     show AdjoinRoot.liftAlgHom _ _ _ _ (AdjoinRoot.root _) = _
@@ -61,7 +67,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
     intro k
     unfold PadicInt.KummerCarrier.cfac
     rcases eq_or_ne k 0 with rfl | hk
-    · simp [sfac, ZMod.val_zero]
+    · simp [sfac]
     · haveI : NeZero k := ⟨hk⟩
       have hkv : (-k).val = p - k.val := ZMod.val_neg_of_ne_zero k
       have hklt : k.val < p := k.val_lt
@@ -152,7 +158,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
         Nat.sub_add_cancel hp, z_pow_p, Algebra.algebraMap_eq_smul_one, smul_smul, smul_smul,
         mul_assoc, hkey, one_smul, hεlift'_root, map_one]
     apply AlgHom.ext; intro h
-    simp only [AlgHom.comp_apply, Algebra.ofId_apply]
+    simp only [AlgHom.comp_apply]
     rw [hμ_apply, hε_at_j (-k+k) (hnkval k) h]
     exact DFunLike.congr_fun hGR (h (-k+k))
   have hpercomp_l : ∀ k : ZMod p,
@@ -193,7 +199,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (u : ℤ_[p]ˣ) :
         Nat.sub_add_cancel hp, z_pow_p, Algebra.algebraMap_eq_smul_one, smul_smul, smul_smul,
         ← hcfac_symm, mul_assoc, hkey, one_smul, hεlift'_root, map_one]
     apply AlgHom.ext; intro h
-    simp only [AlgHom.comp_apply, Algebra.ofId_apply]
+    simp only [AlgHom.comp_apply]
     rw [hμ_apply, hε_at_j (k+(-k)) (hnkval' k) h]
     exact DFunLike.congr_fun hGR (h (k+(-k)))
   refine ⟨S.toLinearMap, ?_, ?_⟩

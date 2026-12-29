@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat2_apply_bottomRowVec_eq_gaussian_mul_indicator_rat
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_DeltaLift
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_exists_mem_schwartzBruhat2_apply_bottomRowVec_eq_gaussian_mul_indicator_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

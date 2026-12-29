@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ConductorLevel
-import Definitions.Def_WeierstrassCurve_ModularityLiftingConductor
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_isModularModelOfExactConductorLevel_of_level_conductorLevel
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ConductorLevel
+public import Definitions.Def_WeierstrassCurve_ModularityLiftingConductor
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_isModularModelOfExactConductorLevel_of_level_conductorLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem WeierstrassCurve.isModularModelOfExactConductorLevel_of_level_conductorLevel

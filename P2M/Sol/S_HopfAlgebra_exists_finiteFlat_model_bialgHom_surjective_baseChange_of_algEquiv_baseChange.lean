@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_model_bialgHom_surjective_baseChange_of_algEquiv_baseChange
 
 set_option autoImplicit false
@@ -105,7 +111,7 @@ theorem lift_antipode_id_comp_comulAlgHom :
   refine AlgHom.ext fun x => ?_
   rw [AlgHom.comp_apply, lift_antipode_id_apply, Bialgebra.comulAlgHom_apply,
     HopfAlgebra.mul_antipode_rTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 theorem lift_id_antipode_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (AlgHom.id R A) (antipodeAlgHom R A)
@@ -114,7 +120,7 @@ theorem lift_id_antipode_comp_comulAlgHom :
   refine AlgHom.ext fun x => ?_
   rw [AlgHom.comp_apply, lift_id_antipode_apply, Bialgebra.comulAlgHom_apply,
     HopfAlgebra.mul_antipode_lTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 theorem convMul_comp_antipodeAlgHom {T : Type*} [CommSemiring T] [Algebra R T]
     (φ : A →ₐ[R] T) :
@@ -144,8 +150,8 @@ theorem comp_antipodeAlgHom_convMul {T : Type*} [CommSemiring T] [Algebra R T]
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul x y => simp [LinearMap.rTensor_tmul]
-    | add x y hx hy => simp [map_add, hx, hy]
+    | tmul x y => simp
+    | add x y hx hy => simp [hx, hy]
   rw [this, HopfAlgebra.mul_antipode_rTensor_comul_apply, AlgHom.commutes]
 
 theorem bialgHom_comp_antipodeAlgHom {B : Type*} [CommRing B] [HopfAlgebra R B]
@@ -529,7 +535,7 @@ theorem comul_one_tmul (h : H) {ιℛ : Type*} (ℛ : Coalgebra.Repr R h ιℛ) 
     Coalgebra.comul (R := K) ((1 : K) ⊗ₜ[R] h) =
       ∑ i ∈ ℛ.index, ((1 : K) ⊗ₜ[R] ℛ.left i) ⊗ₜ[K] ((1 : K) ⊗ₜ[R] ℛ.right i) := by
   rw [TensorProduct.comul_tmul, CommSemiring.comul_apply, ← ℛ.eq]
-  simp [TensorProduct.tmul_sum, map_sum, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
+  simp [TensorProduct.tmul_sum, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
 
 theorem counit_one_tmul (h : H) :
     Coalgebra.counit (R := K) ((1 : K) ⊗ₜ[R] h) = algebraMap R K (Coalgebra.counit h) := by
@@ -655,7 +661,7 @@ theorem lam_antipode (x : K ⊗[R] H₀) :
     lam (HopfAlgebra.antipode K x) = HopfAlgebra.antipode K (lam x) := by
   have h := bialgHom_comp_antipodeAlgHom (lamB K lam hlam_comul hlam_counit)
   have := DFunLike.congr_fun h x
-  simpa using this
+  exact this
 
 include hlam_counit in
 
@@ -712,8 +718,7 @@ theorem theta_comul_mulMap :
       AlgHom.coe_restrictScalars', Bialgebra.comulAlgHom_apply, mulMap_one_tmul]
     rw [TensorProduct.comul_tmul, Bialgebra.comul_one, Algebra.TensorProduct.one_def, ← ℛ.eq,
       comul_one_tmul K h ℛ]
-    simp [TensorProduct.tmul_sum, map_sum, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul,
-      theta_tmul, mulMap_one_tmul]
+    simp [TensorProduct.tmul_sum, map_sum, theta_tmul, mulMap_one_tmul]
 
 include hlam_comul hlam_counit in
 
@@ -722,19 +727,17 @@ theorem isHopfIdeal_kerI : IsHopfIdeal' R (kerI K lam) where
     apply IsFractionRing.injective R K
     have := DFunLike.congr_fun (counit_mulMap K lam hlam_counit) x
     simp only [AlgHom.coe_comp, Function.comp_apply, Bialgebra.counitAlgHom_apply,
-      AlgHom.coe_restrictScalars', Algebra.ofId_apply] at this
+      Algebra.ofId_apply] at this
     rw [this, (mem_kerI K lam x).mp hx, map_zero, map_zero]
   map_comul_eq_zero x hx := by
     apply theta_injective K lam
     have := DFunLike.congr_fun (theta_comul_mulMap K lam hlam_comul) x
-    simp only [AlgHom.coe_comp, Function.comp_apply, Bialgebra.comulAlgHom_apply,
-      AlgHom.coe_restrictScalars'] at this
+    simp only [AlgHom.coe_comp, Function.comp_apply, Bialgebra.comulAlgHom_apply] at this
     rw [map_zero, this, (mem_kerI K lam x).mp hx, map_zero]
   antipode_mem x hx := by
     rw [mem_kerI]
     have := DFunLike.congr_fun (antipode_mulMap K lam hlam_comul hlam_counit) x
-    simp only [AlgHom.coe_comp, Function.comp_apply, antipodeAlgHom_apply,
-      AlgHom.coe_restrictScalars'] at this
+    simp only [AlgHom.coe_comp, Function.comp_apply, antipodeAlgHom_apply] at this
     rw [this, (mem_kerI K lam x).mp hx, map_zero]
 
 include hlam_comul hlam_counit in

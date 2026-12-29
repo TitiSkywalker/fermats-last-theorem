@@ -1,15 +1,15 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_eq_diagUnits2_of_normString_eq_toTensorGL_diagUnits2
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_exists_nhds_nhds_forall_apply_inv_mul_diagUnits2_mul_toTensorGL_diagUnits2_mul_sigmaGL_eq_of_isSemiLocalTestFn
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_eq_of_isTwistedWeightedOrbitalIntegral_of_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_diagonal
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_exists_isTwistedWeightedOrbitalIntegral_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_eq_diagUnits2_of_normString_eq_toTensorGL_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_nhds_nhds_forall_apply_inv_mul_diagUnits2_mul_toTensorGL_diagUnits2_mul_sigmaGL_eq_of_isSemiLocalTestFn
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_nhds_eq_isCompact_forall_isTwistedWeightedOrbitalIntegral_diagUnits2_eq_of_isSemiLocalTestFn
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.adeleArchAlgHom_apply AutomorphicForm.tensorPlaceHom_tmul AutomorphicForm.tensorArchHom_tmul AutomorphicForm.adelePlaceAlgHom_apply M4aHerbrand.AdeleBaseChange.mk.sizeOf_spec M4aHerbrand.AdeleBaseChange.mk.injEq M4aHerbrand.Bridge.prodTensorAlgEquiv_tmul M4aHerbrand.Bridge.genuineβ_fst M4aHerbrand.Bridge.genuineβ_snd M4aHerbrand.Bridge.finiteConorm_apply M4aHerbrand.Bridge.tensorAdeleRingEquiv_apply M4aHerbrand.Bridge.flattenPlaces_apply M4aHerbrand.Bridge.congrPlaces_apply M4aHerbrand.Bridge.integralTensorRingEquiv_tmul M4aHerbrand.Bridge.moduleStructureBridge_apply RestrictedProduct.lTensorEquivLeft_tmul RestrictedProduct.lTensorEquiv_tmul RestrictedProduct.lTensorLeft_tmul RestrictedProduct.lTensor_tmul IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply
@@ -76,7 +76,7 @@ theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpec
     show IsUnit _
     rw [hγ₀val, Matrix.trace_fin_two, Matrix.det_fin_two]
     simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.empty_val']
+      Matrix.cons_val_fin_one]
     have : ((a : v.adicCompletion K) + 1) ^ 2 - 4 * ((a : v.adicCompletion K) * 1 - 0 * 0) =
         ((a : v.adicCompletion K) - 1) ^ 2 := by ring
     rw [this]
@@ -86,7 +86,7 @@ theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpec
       nhds (1 : GL (Fin 2) (v.adicCompletion K)) := by
     have hc : Continuous fun g : GL (Fin 2) (v.adicCompletion K) => (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 :=
       Units.continuous_val.matrix_elem 0 0
-    exact hc.continuousAt.preimage_mem_nhds (by simpa using hV)
+    exact hc.continuousAt.preimage_mem_nhds (hV)
   obtain ⟨W₂, hW₂, hroot⟩ :=
     AutomorphicForm.exists_nhds_forall_exists_pow_eq_of_isRegularSemisimple K v γ₀ hreg 1 n hn _ hV'
 
@@ -105,7 +105,7 @@ theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpec
     hsc.continuousAt.preimage_mem_nhds (by simpa only [map_one] using hW₂)
   rw [Units.isEmbedding_val₀.nhds_eq_comap, Filter.mem_comap] at hW₁
   obtain ⟨W, hW, hWsub⟩ := hW₁
-  refine ⟨W, by simpa using hW, fun ε hε => ?_⟩
+  refine ⟨W, hW, fun ε hε => ?_⟩
   have hεW : Matrix.GeneralLinearGroup.scalar (Fin 2) ε ∈ W₂ := hWsub hε
   have hcent : Matrix.GeneralLinearGroup.scalar (Fin 2) ε ∈ localCentralizer K v γ₀ := by
     rw [Subgroup.mem_centralizer_iff]
@@ -165,7 +165,7 @@ theorem toTensorGL_diagUnits2_iotaU (a b : (v.adicCompletion K)ˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2,
+    simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2,
       coe_iotaU]
 
 theorem diagUnits2_mul' (x y x' y' : (L ⊗[K] v.adicCompletion K)ˣ) :
@@ -189,7 +189,7 @@ theorem sigmaGL_diagUnits2 (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.sigmaGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [AutomorphicForm.sigmaGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 theorem sigmaGL_iterate_diagUnits2 (i : ℕ) (x y : (L ⊗[K] v.adicCompletion K)ˣ) :
     (AutomorphicForm.sigmaGL K L (v.adicCompletion K) σ)^[i] (diagUnits2 x y) =
@@ -235,7 +235,7 @@ theorem prod_iterate_mul_fixed (f : (L ⊗[K] v.adicCompletion K)ˣ →* (L ⊗[
   | zero => simp
   | succ n ih =>
     rw [List.prod_range_succ, List.prod_range_succ, ih, hit, pow_succ]
-    simp only [mul_assoc, mul_left_comm ((⇑f)^[n] x) (c ^ n) c, mul_comm ((⇑f)^[n] x) (c ^ n)]
+    simp only [mul_assoc, mul_left_comm ((⇑f)^[n] x) (c ^ n) c]
 
 theorem diagUnits2_inj {x y x' y' : (L ⊗[K] v.adicCompletion K)ˣ} (h : diagUnits2 x y = diagUnits2 x' y') : x = x' ∧ y = y' := by
   have hv := congrArg (fun g : GL (Fin 2) (L ⊗[K] v.adicCompletion K) => (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) h
@@ -443,8 +443,7 @@ theorem diag_eq_scalar_mul (a t : Rˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply,
-      Fin.sum_univ_two]
+    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.GeneralLinearGroup.scalar, Fin.sum_univ_two]
 
 theorem diag_offdiag (a b : Rˣ) :
     ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 = 0 ∧
@@ -454,7 +453,7 @@ theorem diag_offdiag (a b : Rˣ) :
 theorem trace_sq_sub_four_det_diag (a b : Rˣ) :
     Matrix.trace ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) ^ 2 -
       4 * Matrix.det ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = ((a : R) - (b : R)) ^ 2 := by
-  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.trace_fin_two, Matrix.det_fin_two]
+  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.trace_fin_two]
   ring
 
 end algebra
@@ -684,7 +683,7 @@ theorem continuous_P [TopologicalSpace A] [IsTopologicalRing A] [FiniteDimension
     | zero => exact continuous_id
     | succ k ih => simp only [Function.iterate_succ_apply']; exact hσ.comp ih
   induction n with
-  | zero => simp only [P, List.range_zero, List.map_nil, List.prod_nil]; exact continuous_const
+  | zero => simp only [P, List.range_zero, List.map_nil]; exact continuous_const
   | succ n ih => simp only [P_succ]; exact ih.mul (hit n)
 
 end sigma
@@ -769,7 +768,7 @@ theorem isCompact_annulus {c₁ c₂ : ℝ} (hc₁ : 0 < c₁) :
 
 theorem det_diagUnits2 {R : Type*} [CommRing R] (a b : Rˣ) :
     ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det = (a : R) * (b : R) := by
-  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.det_fin_two]
+  simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 theorem det_inv_diagUnits2 {R : Type*} [CommRing R] (a b : Rˣ) :
     (((diagUnits2 a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det = ((a⁻¹ : Rˣ) : R) * ((b⁻¹ : Rˣ) : R) := by

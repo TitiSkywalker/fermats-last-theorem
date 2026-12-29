@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_memLp_two_and_sum_integral_norm_sq_le_of_forall_norm_sum_integral_conj_scaledKernelAverage_mul_le
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem measurable_avgW (ρ : ℝ → ℝ) (hρ : Measurable ρ) (u : ℝ → �
   exact (hm.stronglyMeasurable.integral_prod_right' (ν := volume)).measurable
 
 theorem one_add_sq_le (t : ℝ) : 1 + t ^ 2 ≤ (1 + |t|) ^ 2 := by
-  rw [← sq_abs t]; nlinarith [abs_nonneg t]
+  rw [← sq_abs t]; linarith [abs_nonneg t]
 
 end Ws48.DL2
 
@@ -229,7 +235,7 @@ theorem solution
     have hae : ∀ᵐ t : ℝ, t ≠ R ∧ t ≠ -R := by
       have h0 : volume ({R, -R} : Set ℝ) = 0 := (Set.toFinite {R, -R}).measure_zero volume
       filter_upwards [compl_mem_ae_iff.2 h0] with t ht
-      simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at ht
+      simp only [Set.mem_compl_iff, Set.mem_insert_iff, not_or] at ht
       exact ht
     have hC0n : 0 ≤ ∫ w, |ρ w| := integral_nonneg fun w => abs_nonneg _
     have hCmn : ∀ m : ℕ, 0 ≤ ∫ w : ℝ, |w| ^ m * |ρ w| := fun m =>

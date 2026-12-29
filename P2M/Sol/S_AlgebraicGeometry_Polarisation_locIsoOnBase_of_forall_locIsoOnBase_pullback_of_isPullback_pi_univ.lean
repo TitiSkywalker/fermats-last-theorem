@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_locIsoOnBase_of_forall_locIsoOnBase_pullback_of_isPullback_pi_univ
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem solution
     rw [← (hv i).isoPullback_hom_fst]; infer_instance
   have hsq : ∀ w, σ i (gi i w) = g (v i w) := fun w => by
     have := congrArg (fun φ => φ w) (hv i).w
-    simp only [Scheme.Hom.comp_apply] at this
+    simp only at this
     exact this.symm
 
   have hrange : Set.range (g ⁻¹ᵁ U).ι = Set.range (((gi i) ⁻¹ᵁ Ui).ι ≫ v i) := by

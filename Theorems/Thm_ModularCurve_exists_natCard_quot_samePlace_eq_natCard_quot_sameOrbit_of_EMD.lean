@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_natCard_quot_samePlace_eq_natCard_quot_sameOrbit_of_EMD
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_natCard_quot_samePlace_eq_natCard_quot_sameOrbit_of_EMD
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.exists_natCard_quot_samePlace_eq_natCard_quot_sameOrbit_of_EMD (N : ℕ) [NeZero N]
     (j₀ : AlgebraicClosure ℚ) (hEMD : ModularCurve.EMD N j₀) :

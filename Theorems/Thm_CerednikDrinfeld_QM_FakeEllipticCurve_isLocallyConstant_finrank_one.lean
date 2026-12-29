@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_isLocallyConstant_finrank_one
+module
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_FakeEllipticCurve_isLocallyConstant_finrank_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

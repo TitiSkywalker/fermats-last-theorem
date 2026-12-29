@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_Presentation_subsingleton_H_of_ses
 
 set_option autoImplicit false
@@ -157,7 +162,7 @@ theorem GradedModule.ker_delta0_le (i : ℕ) :
   classical
   intro z hz
 
-  simp only [GradedModule.delta0, LinearMap.mem_ker, LinearMap.coe_mk, AddHom.coe_mk] at hz
+  simp only [LinearMap.mem_ker, LinearMap.coe_mk, AddHom.coe_mk] at hz
 
   obtain ⟨h', hh'⟩ := (Submodule.Quotient.mk_eq_zero _).mp hz
   simp only [Submodule.coe_subtype] at hh'

@@ -1,13 +1,16 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
-import Theorems.Thm_ModularCurve_StarBank_hassePolyDescent
-import Theorems.Thm_ModularCurve_StarBank_eisInt_series
-import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_pow_char_eq_qExpand_of_coeff_fixed
+public import Theorems.Thm_ModularCurve_StarBank_hassePolyDescent
+public import Theorems.Thm_ModularCurve_StarBank_eisInt_series
+public import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.CharP.Lemmas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_natDegree_eq_sub_one_and_modularUnit_intCast_eq_aeval_jqModC_of_charP
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
@@ -80,7 +83,7 @@ private theorem desc_eisenstein4_map (q : ℕ) [Fact q.Prime] [CharP k q] (h : q
     ModularCurve.eisenstein4.map (Int.castRingHom k) = 1 := by
   have h240 : (240 : k) = 0 := by
     have := (CharP.cast_eq_zero_iff k q 240).2 h
-    simpa using this
+    exact this
   ext n
   rw [PowerSeries.coeff_map]
   simp only [ModularCurve.eisenstein4, PowerSeries.coeff_mk, PowerSeries.coeff_one]
@@ -224,7 +227,7 @@ private theorem hasse_input {ℓ : ℕ} [Fact ℓ.Prime] (hℓ5 : 5 ≤ ℓ) :
   have hdvd12 : ∀ m, 1 ≤ m → (ℓ : ℤ) ∣ (T ^ 12).coeff m := by
     intro m hm
     have h1 := congrArg (fun u : PowerSeries (ZMod ℓ) => PowerSeries.coeff m u) hmapZ12
-    simp only [PowerSeries.coeff_map, PowerSeries.coeff_C] at h1
+    simp only [PowerSeries.coeff_C] at h1
     rw [if_neg (by omega : ¬ m = 0)] at h1
     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp h1
 
@@ -284,7 +287,7 @@ private theorem desc_engine (k : Type*) [Field k] (q : ℕ) [Fact q.Prime] [Char
   refine ⟨Polynomial.C (((cT : ℤ) : k)⁻¹) * G₀.map (Int.castRingHom k), ?_, ?_⟩
   · have hdegK : (G₀.map (Int.castRingHom k)).natDegree = q - 1 := by
       refine Polynomial.natDegree_map_of_leadingCoeff_ne_zero _ ?_ |>.trans hGdeg
-      rw [Polynomial.leadingCoeff, hGdeg, hGcoeff]; simpa using hcTK
+      rw [Polynomial.leadingCoeff, hGdeg, hGcoeff]; exact hcTK
     rw [Polynomial.natDegree_C_mul (inv_ne_zero hcTK), hdegK]
   · rw [map_mul (Polynomial.aeval (ModularCurve.jqModC k)), Polynomial.aeval_C, mul_assoc,
       ← hmap, ← hcTdef, HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq,

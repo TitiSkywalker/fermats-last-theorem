@@ -1,17 +1,19 @@
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_lift_of_pointDerivations_coboundary
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_d_eq_obstruction_cocycle_sub_of_local_lifts_hom
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_exists_pointDerivations_isTangentCoordsOfPairAt_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
-import P2M.Util
+module
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_lift_of_pointDerivations_coboundary
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_d_eq_obstruction_cocycle_sub_of_local_lifts_hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_lift_iff_forall_mem_range_d_of_local_lifts
 
 set_option autoImplicit false
@@ -38,7 +40,7 @@ theorem exists_linear_section {k : Type*} [Field k] {M N : Type*} [AddCommGroup 
   refine ⟨G, fun y hy => ?_⟩
   have h1 : p y = ⟨y, hy⟩ := by
     have h := LinearMap.congr_fun hp ⟨y, hy⟩
-    simpa using h
+    exact h
   have h2 : d.rangeRestrict (G y) = p y := LinearMap.congr_fun hG y
   have h3 := congrArg Subtype.val (h2.trans h1)
   exact h3

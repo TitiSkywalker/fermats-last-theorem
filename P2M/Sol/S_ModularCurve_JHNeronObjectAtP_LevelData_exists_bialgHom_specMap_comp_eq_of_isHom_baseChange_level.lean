@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_LevelData_exists_bialgHom_specMap_comp_eq_of_isHom_baseChange_level
 
 set_option autoImplicit false
@@ -25,7 +28,7 @@ theorem ringHom_eq_of_specMap_comp_eq {A B : Type} [CommRing A] [CommRing B] {Y 
     (ι : Spec (CommRingCat.of A) ⟶ Y) [Mono ι] (f g : A →+* B)
     (h : Spec.map (CommRingCat.ofHom f) ≫ ι = Spec.map (CommRingCat.ofHom g) ≫ ι) : f = g := by
   rw [cancel_mono] at h
-  simpa using congr_arg CommRingCat.Hom.hom (Spec.map_injective h)
+  exact congr_arg CommRingCat.Hom.hom (Spec.map_injective h)
 
 theorem specMap_ofHom_comp {X Y Z : Type} [CommRing X] [CommRing Y] [CommRing Z] (f : X →+* Y) (g : Y →+* Z) :
     Spec.map (CommRingCat.ofHom (g.comp f)) = Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) := by
@@ -200,7 +203,7 @@ theorem toAlgHom_includeLeft_comp_mul_includeRight_comp {p' h' : ℕ} (G' : PDiv
   congr 1
   apply Algebra.TensorProduct.ext'
   intro x y
-  simp [Algebra.TensorProduct.lift_tmul]
+  simp
 
 end CONV
 
@@ -264,13 +267,13 @@ theorem solution
 
   let ρr : (𝒜.baseChange (ZMod p)).level v →+* (𝒢.baseChange (ZMod p)).level v := (Spec.preimage ρsch).hom
   have hρr : Spec.map (CommRingCat.ofHom ρr) = ρsch := by
-    simp only [ρr, CommRingCat.ofHom_hom]; exact Spec.map_preimage ρsch
+    simp only [ρr]; exact Spec.map_preimage ρsch
   have hcomm : ρr.comp (algebraMap (ZMod p) ((𝒜.baseChange (ZMod p)).level v)) = algebraMap (ZMod p) ((𝒢.baseChange (ZMod p)).level v) := by
     have key : Spec.map (CommRingCat.ofHom (ρr.comp (algebraMap (ZMod p) ((𝒜.baseChange (ZMod p)).level v)))) =
         Spec.map (CommRingCat.ofHom (algebraMap (ZMod p) ((𝒢.baseChange (ZMod p)).level v))) := by
       rw [N1a.specMap_ofHom_comp, hρr, ← hι'base v, ← Category.assoc, hρsch]
       exact hφbase
-    simpa using congr_arg CommRingCat.Hom.hom (Spec.map_injective key)
+    exact congr_arg CommRingCat.Hom.hom (Spec.map_injective key)
   let ρa : (𝒜.baseChange (ZMod p)).level v →ₐ[ZMod p] (𝒢.baseChange (ZMod p)).level v :=
     { ρr with commutes' := fun r => RingHom.congr_fun hcomm r }
   have hρa : (ρa : (𝒜.baseChange (ZMod p)).level v →+* (𝒢.baseChange (ZMod p)).level v) = ρr := rfl

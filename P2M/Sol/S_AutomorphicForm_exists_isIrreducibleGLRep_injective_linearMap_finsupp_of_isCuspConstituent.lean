@@ -1,18 +1,21 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_eq_zero_of_toCarrier_eq_zero
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_isLift_rightTranslate
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_isSlabFundamentalDomain
-import Theorems.Thm_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import Theorems.Thm_AutomorphicForm_isAutomorphicFnAt_of_isFundamentalDomain_of_isAutomorphicFnAt_of_coversModCentre
-import Theorems.Thm_LocalNewvector_exists_injective_linearMap_finsupp_of_isIrreducibleGLRep_of_iSup_range_eq_top
-import Theorems.Thm_NumberField_AdelicHaar_exists_integral_glArch_mul_glFin_eq_mul_integral_mul_integral
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_eq_zero_of_toCarrier_eq_zero
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_hasModulus_of_isCuspConstituent
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_isLift_rightTranslate
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_exists_isSlabFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
+public import Theorems.Thm_LocalNewvector_exists_injective_linearMap_finsupp_of_isIrreducibleGLRep_of_iSup_range_eq_top
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isIrreducibleGLRep_injective_linearMap_finsupp_of_isCuspConstituent
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff
@@ -595,7 +598,7 @@ private theorem exists_irreducible_stable_le_of_subtype (q : ℕ) [Fact q.Prime]
     apply hw0
     have hf : (w : AdelicFnCarrier ℚ).toFn ∈ W₀ := (memW₀ _).mpr ⟨w, hw, rfl⟩
     rw [hbot, Submodule.mem_bot] at hf
-    exact Subtype.ext (toFn_injective (by simpa using hf))
+    exact Subtype.ext (toFn_injective (hf))
   · intro x ψ hψ
     obtain ⟨w, hw, hwψ⟩ := (memW₀ _).mp hψ
     have hψw : ψ = (w : AdelicFnCarrier ℚ) := toFn_injective hwψ.symm
@@ -1624,7 +1627,7 @@ private theorem adelicArchGLIncl_entry (a : Matrix.GeneralLinearGroup (Fin 2) (I
   have h₂ := congrArg (fun g : Matrix.GeneralLinearGroup (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ) =>
     (g : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)) i j)
     (AutomorphicForm.glFin_adelicArchGLIncl ℚ a)
-  simp only [AdelicLevel.glArch, AdelicLevel.glFin, Matrix.GeneralLinearGroup.map_apply, AdelicLevel.adeleArch_apply,
+  simp only [AdelicLevel.glFin, Matrix.GeneralLinearGroup.map_apply, AdelicLevel.adeleArch_apply,
     AdelicLevel.adeleFin_apply] at h₁ h₂
   exact Prod.ext h₁ h₂
 
@@ -2474,8 +2477,7 @@ private theorem toFn_smul_mem_of_isCuspConstituent (c u d₁ d₂ : ℝ) (T : Fi
     (ξ : (windowPins c u d₁ d₂ T).Z →* ℂˣ) (V : Submodule ℂ (AdelicGL2 (𝓞 ℚ) ℚ → ℂ))
     (hV : IsCuspConstituent ℚ (windowPins c u d₁ d₂ T) ξ V) (q : ℕ) [Fact q.Prime]
     (x : GL (Fin 2) ℚ_[q]) (ψ : LocalNewvector.AdelicFnCarrier ℚ) (hψ : ψ.toFn ∈ V) :
-    (x • ψ).toFn ∈ V := by
-  exact LocalNewvector.Members.toFn_smul_mem_of_isCuspConstituent _ ξ V hV q x ψ hψ
+    (x • ψ).toFn ∈ V := LocalNewvector.Members.toFn_smul_mem_of_isCuspConstituent _ ξ V hV q x ψ hψ
 
 open _root_.LocalNewvector _root_.P2MW.S_AutomorphicForm_exists_isIrreducibleGLRep_injective_linearMap_finsupp_of_isCuspConstituent.LocalNewvector LocalNewvector.AwayCarrier AutomorphicForm.CuspidalSpectrum in
 
@@ -2667,7 +2669,7 @@ private theorem exists_injective_equivariant_of_span_images (q : ℕ) [Fact q.Pr
         refine (Submodule.eq_bot_iff p).mpr fun z hz => ?_
         have hz' : z.1.toFn ∈ W' := ⟨z.1, ⟨z, hz, rfl⟩, rfl⟩
         rw [h, Submodule.mem_bot] at hz'
-        exact Subtype.ext (toFn_injective (by simpa using hz'))
+        exact Subtype.ext (toFn_injective (hz'))
       · right
         refine eq_top_iff.mpr fun z _ => ?_
         have hz : z.1.toFn ∈ W' := h ▸ z.2

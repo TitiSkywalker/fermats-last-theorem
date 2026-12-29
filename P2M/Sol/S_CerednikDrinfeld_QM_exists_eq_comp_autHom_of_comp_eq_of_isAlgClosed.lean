@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_Algebra_IsInvariant_exists_ringHom_eq_comp_toRingHom_of_comp_algebraMap_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_Algebra_IsInvariant_exists_ringHom_eq_comp_toRingHom_of_comp_algebraMap_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_eq_comp_autHom_of_comp_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -61,7 +66,7 @@ theorem solution
       rw [appLE_eq_of_eq (f₂ := 𝟙 M) (by rw [inv_one, map_one]; rfl) U U _ le_rfl]
       have hmap : ∀ e : U ≤ U, M.presheaf.map (homOfLE e).op = 𝟙 _ := fun e => by
         rw [show homOfLE e = 𝟙 U from Subsingleton.elim _ _, op_id, CategoryTheory.Functor.map_id]
-      simp only [Scheme.Hom.appLE, Scheme.Hom.id_app, Category.id_comp]
+      simp only [Scheme.Hom.appLE, Category.id_comp]
       first | exact hmap _ | (rw [Category.id_comp]; exact hmap _)
     show ((ρ (1 : G)⁻¹).hom.appLE U U (hρU 1⁻¹)).hom s = s
     rw [this]; rfl

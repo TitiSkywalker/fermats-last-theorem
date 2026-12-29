@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_adjoin_exp_of_even
-import Theorems.Thm_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import Theorems.Thm_WLight_exists_mdifferentiable_div_of_monicRel
-import Theorems.Thm_IsAlgClosed_exists_algEquiv_apply_ne_of_notMem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_CuspForm_exists_basis_gamma1_qCoeff_mem_adjoin_exp_of_even
+public import Theorems.Thm_ModularCurve_exists_gamma1_eisenstein_isIntegralQExp_and_slash_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_basis_gamma1_qCoeff_mem_adjoin_exp
 
 set_option autoImplicit false
@@ -180,11 +182,11 @@ theorem stab_of_basis {n : ℕ} (b : Module.Basis (Fin n) ℂ (CuspForm (Γ₁�
       qExpansion 1 (⇑(∑ i, s i • b i)) = ∑ i, s i • qExpansion 1 (⇑(b i)) := by
     intro s
     change qExpLin N k (∑ i, s i • b i) = ∑ i, s i • qExpLin N k (b i)
-    simp [map_sum, map_smul]
+    simp [map_smul]
   conv_rhs => rw [hf]
   rw [key, key]
   ext m
-  simp only [map_sum, map_smul, smul_eq_mul, PowerSeries.coeff_map, RingHom.coe_coe, map_mul]
+  simp only [map_sum, map_smul, smul_eq_mul, PowerSeries.coeff_map, map_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 1
   exact (algEquiv_apply_of_mem K σ (hb i m)).symm
@@ -204,7 +206,7 @@ theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(�
   have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
     filter_upwards [hne] with z hz
     have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
+    simp only [Pi.zero_apply] at hz ⊢
     exact (mul_eq_zero.1 this).resolve_right hz
   have hana : AnalyticOnNhd ℂ (u ∘ ofComplex) {z : ℂ | 0 < z.im} :=
     (UpperHalfPlane.mdifferentiable_iff.1 hu).analyticOnNhd isOpen_upperHalfPlaneSet
@@ -253,7 +255,7 @@ theorem stab_of_anchor {w : ℤ} (E : ModularForm (Γ₁ℝ N) w) (hE : E ≠ 0)
     have hfun := coe_eq_of_qExpansion_eq _ _ hq
     intro τ
     have hτ := congrFun hfun τ
-    simpa [coe_mulModularForm, coe_modularForm, mul_assoc] using hτ
+    simpa [coe_mulModularForm, coe_modularForm] using hτ
 
   have hEfun : (⇑E : ℍ → ℂ) ≠ 0 := by
     intro h0
@@ -316,7 +318,7 @@ theorem stab_of_anchor {w : ℤ} (E : ModularForm (Γ₁ℝ N) w) (hE : E ≠ 0)
       exact h₁.sub hφhol
     have := eq_zero_of_mul_eq_zero hdiff hEhol hzero hτ₀
     funext τ
-    exact sub_eq_zero.mp (by simpa using congrFun this τ)
+    exact sub_eq_zero.mp (congrFun this τ)
 
   have hcusp : ∀ A : SL(2, ℤ), IsZeroAtImInfty (φ ∣[k] A) := by
     intro A
@@ -399,7 +401,7 @@ theorem neg_one_mem_Gamma1 (hN : N ∣ 2) : (-1 : SL(2, ℤ)) ∈ Gamma1 N := by
     push_cast
     linear_combination -h11
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [Matrix.SpecialLinearGroup.coe_neg, hneg]
+    simp [hneg]
 
 theorem neg_one_mem_Gamma1GL (hN : N ∣ 2) : (-1 : GL (Fin 2) ℝ) ∈ Γ₁ℝ N := by
   refine Subgroup.mem_map.mpr ⟨-1, neg_one_mem_Gamma1 N hN, ?_⟩

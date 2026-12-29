@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_length_piece_quotient_eq_of_isHomogeneousVBasis_of_comm_verschiebung
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem length_quot_eq_add (A B C : Submodule R M) (hCB : C ≤ B) (hBA : B ≤ 
     · rintro ⟨y, hy⟩
       obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ y
       rw [Submodule.mapQ_apply, Submodule.Quotient.eq] at hy
-      have hba : ((b : ↥B) : M) - (a : M) ∈ C := by simpa using hy
+      have hba : ((b : ↥B) : M) - (a : M) ∈ C := hy
       have hb : ((b : ↥B) : M) ∈ B := b.2
       have : (a : M) = (b : M) - (((b : ↥B) : M) - (a : M)) := by abel
       rw [Submodule.coe_subtype, this]
@@ -169,7 +175,7 @@ theorem not_exists_verschiebung_eq (D : GradedCartierModuleData p K j)
   intro h
   obtain ⟨cy, -, huniq⟩ := hγ.2 (γ 1)
   have h1 : ((fun i => if i = 1 then (1 : K) else 0), (0 : D.M)) = cy :=
-    huniq _ (by simp [Fin.sum_univ_two])
+    huniq _ (by simp)
   have h2 : ((fun _ => (0 : K)), y) = cy :=
     huniq _ (by simp [h])
   have := congrArg (fun q => q.1 1) (h1.trans h2.symm)
@@ -198,7 +204,7 @@ theorem solution
   set R : Submodule (WittVector p K) D'.M := vImg D' (Submodule.map f (D.piece 0)) with hR
   have hR' : R = Submodule.map f (vImg D (D.piece 0)) := by
     ext z
-    simp only [hR, mem_vImg_iff, Submodule.mem_map]
+    simp only [hR, Submodule.mem_map]
     constructor
     · rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩
       exact ⟨D.verschiebung a, ⟨a, ha, rfl⟩, hfV a⟩

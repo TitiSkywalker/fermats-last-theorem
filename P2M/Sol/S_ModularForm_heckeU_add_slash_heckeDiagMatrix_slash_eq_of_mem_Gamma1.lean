@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeU_add_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem heckeMatrix_mul_of_eq (g : SL(2, ℤ)) (j j' : ℕ) (e : ℤ)
     linear_combination hdet + (g 1 0) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -55,7 +61,7 @@ theorem heckeMatrix_mul_of_eq' (g : SL(2, ℤ)) (j : ℕ) (e : ℤ)
     linear_combination hdet - (g 1 1) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -71,7 +77,7 @@ theorem heckeDiagMatrix_mul_of_eq (g : SL(2, ℤ)) (j' : ℕ) (e : ℤ)
     linear_combination hdet - (g 0 0) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -86,7 +92,7 @@ theorem heckeDiagMatrix_mul_of_eq' (g : SL(2, ℤ)) (e : ℤ) (he : g 1 0 = p * 
     linear_combination hdet + (g 0 1) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [hp, Matrix.mul_apply]
     all_goals first
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination -this)
@@ -177,9 +183,9 @@ theorem heckeRep_mul {N : ℕ} (hpN : ¬ p ∣ N) (g : SL(2, ℤ)) (hg : g ∈ C
       heckeRep p x * mapGL ℝ g = mapGL ℝ g' * heckeRep p (redMatrix p g • x) := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   obtain ⟨hgA, hgD, hgC⟩ := (CongruenceSubgroup.Gamma1_mem N g).mp hg
-  have hgN : (N : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (by simpa using hgC)
-  have hgD' : ((g 1 1 : ℤ) : ZMod N) = 1 := by simpa using hgD
-  have hgC' : ((g 1 0 : ℤ) : ZMod N) = 0 := by simpa using hgC
+  have hgN : (N : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (hgC)
+  have hgD' : ((g 1 1 : ℤ) : ZMod N) = 1 := hgD
+  have hgC' : ((g 1 0 : ℤ) : ZMod N) = 0 := hgC
   induction x using OnePoint.rec with
   | infty =>
     rw [OnePoint.smul_infty_eq_ite]
@@ -288,7 +294,7 @@ theorem d_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ CongruenceSubgroup.Ga
 
 theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using CongruenceSubgroup.Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := CongruenceSubgroup.Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
   push_cast at this
   rw [hc] at this
@@ -299,7 +305,7 @@ theorem mem_Gamma1_of_d_eq_one {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgrou
   rw [CongruenceSubgroup.Gamma1_mem]
   have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
     have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-  exact ⟨by simpa using ha, by simpa using hd, by simpa using CongruenceSubgroup.Gamma0_mem.mp hγ⟩
+  exact ⟨ha, hd, CongruenceSubgroup.Gamma0_mem.mp hγ⟩
 
 theorem sum_slash_mapGL (hpN : ¬ p ∣ N) (f : ℍ → ℂ)
     (hf : ∀ γ ∈ (CongruenceSubgroup.Gamma1 N : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f)

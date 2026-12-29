@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SetLike_GradedMonoid_eq_zero_of_mem_two_of_map_eq_add_of_kunneth_injective
 
 set_option autoImplicit false
@@ -150,10 +155,10 @@ theorem expansion (p₁ p₂ : H →ₐ[k] H') {n : ℕ} (x : Fin n → H)
     have hii : p₂ (x 0) * (σ * (A * B)) = (-1) ^ cntT c * σ * (A * (p₂ (x 0) * B)) := by
       rw [← mul_assoc, ← (Int.cast_commute (sgn n c) (p₂ (x 0))).eq, mul_assoc, ← mul_assoc (p₂ (x 0)),
         hsw]
-      simp only [σ, mul_assoc]
+      simp only [mul_assoc]
       rw [← mul_assoc, ← ((Commute.neg_one_left _).pow_left _).eq, mul_assoc]
     rw [add_mul, hi, hii]
-    simp only [σ, ↓reduceIte, Bool.true_eq_false, Bool.false_eq_true, one_mul, mul_assoc, Int.cast_mul,
+    simp only [σ, ↓reduceIte, Bool.true_eq_false, Bool.false_eq_true, one_mul, Int.cast_mul,
       Int.cast_pow, Int.cast_neg, Int.cast_one]
 
 def δ {n : ℕ} (j : Fin n) : Fin n → Bool := fun i => decide (i ≠ j)
@@ -295,7 +300,7 @@ theorem sel_τ_true {M : Type*} [Monoid M] {n : ℕ} (a : Fin n → M) {i j : Fi
       have : (List.ofFn fun l : Fin n => if τ (0 : Fin (n + 1)) j'.succ l.succ = true then a l.succ else 1) =
           List.ofFn fun l : Fin n => if l = j' then (Fin.tail a) l else 1 := by
         refine congrArg List.ofFn (funext fun l => ?_)
-        have : (τ (0 : Fin (n + 1)) j'.succ l.succ = true) ↔ l = j' := by simp [τ, Fin.succ_ne_zero, Fin.succ_inj]
+        have : (τ (0 : Fin (n + 1)) j'.succ l.succ = true) ↔ l = j' := by simp [τ, Fin.succ_inj]
         by_cases h : l = j'
         · rw [if_pos (this.mpr h), if_pos h]; rfl
         · rw [if_neg (mt this.mp h), if_neg h]
@@ -310,7 +315,7 @@ theorem sel_τ_true {M : Type*} [Monoid M] {n : ℕ} (a : Fin n → M) {i j : Fi
       have : (List.ofFn fun l : Fin n => if τ i'.succ j'.succ l.succ = true then a l.succ else 1) =
           List.ofFn fun l : Fin n => if τ i' j' l = true then (Fin.tail a) l else 1 := by
         refine congrArg List.ofFn (funext fun l => ?_)
-        have : (τ i'.succ j'.succ l.succ = true) ↔ (τ i' j' l = true) := by simp [τ, Fin.succ_inj]
+        have : (τ i'.succ j'.succ l.succ = true) ↔ (τ i' j' l = true) := by simp [τ]
         by_cases h : τ i' j' l = true
         · rw [if_pos (this.mpr h), if_pos h]; rfl
         · rw [if_neg (mt this.mp h), if_neg h]
@@ -349,7 +354,7 @@ theorem exists_dual_eq_one {V : Type*} [AddCommGroup V] [Module k V] (v : V) (hv
     ∃ φ : V →ₗ[k] k, φ v = 1 := by
   classical
   obtain ⟨ψ, hψ⟩ := exists_dual_family (fun _ : Unit => v) ((linearIndependent_unique_iff (R := k) (v := fun _ : Unit => v)).mpr hv)
-  exact ⟨ψ (), by simpa using hψ () ()⟩
+  exact ⟨ψ (), hψ () ()⟩
 
 end PB2
 
@@ -420,7 +425,7 @@ theorem solution
     rw [← h1]
     simp only [U, map_sum, map_add, DirectSum.toModule_lof]
     refine Finset.sum_congr rfl fun c _ => ?_
-    simp only [e₁, e₂, map_smul, kunnethMap, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.mul'_apply,
+    simp only [e₁, e₂, map_smul, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.mul'_apply,
       AlgHom.toLinearMap_apply, Submodule.subtype_apply]
     rw [← smul_add, Algebra.smul_def, map_intCast]
   have hU0 : U = 0 := hK (by rw [hU, map_zero])
@@ -454,7 +459,7 @@ theorem solution
       ∑ q : PT, ((sgn n (τ q.1.1 q.1.2) : ℤ) : k) •
         ((⟨a' q.1.1 * a' q.1.2, SetLike.mul_mem_graded (ha' q.1.1) (ha' q.1.2)⟩ : ↥(𝒜 2)) ⊗ₜ[k]
           (⟨x * sel a' (τ q.1.1 q.1.2) false, hmemn q⟩ : ↥(𝒜 n))) := by
-    simp only [U]
+    simp only
     rw [DirectSum.apply_eq_component k, map_sum]
     simp only [map_add, ← DirectSum.apply_eq_component]
     rw [Finset.sum_add_distrib]
@@ -505,7 +510,7 @@ theorem solution
   have hPne : (⟨(List.ofFn a').prod, hprod_mem⟩ : ↥(𝒜 n)) ≠ 0 := fun h => hP (congrArg Subtype.val h)
   obtain ⟨φ, hφ⟩ := exists_dual_eq_one (k := k) _ hPne
   have h2 := congrArg (fun t => TensorProduct.rid k ↥(𝒜 2) (LinearMap.lTensor ↥(𝒜 2) φ t)) hcomp
-  simp only [map_add, map_sum, map_smul, LinearMap.lTensor_tmul, TensorProduct.rid_tmul, map_zero, hφ, one_smul] at h2
+  simp only [map_add, map_sum, map_smul, LinearMap.lTensor_tmul, TensorProduct.rid_tmul, hφ, one_smul] at h2
 
   set s₀ : k := ((sgn n (fun _ : Fin n => false) : ℤ) : k) with hs₀
   have hs₀ne : s₀ ≠ 0 := cast_sgn_ne_zero _
@@ -516,10 +521,10 @@ theorem solution
       eq_neg_of_add_eq_zero_left h2.symm
     rw [← inv_smul_smul₀ hs₀ne (⟨x, hx⟩ : ↥(𝒜 2)), h3, smul_neg, Finset.smul_sum, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun q _ => ?_
-    simp only [κ, smul_smul]; rw [← neg_smul]
+    simp only [smul_smul]; rw [← neg_smul]
   have hxsum : x = ∑ q : PT, κ q • (a' q.1.1 * a' q.1.2) := by
     have := congrArg Subtype.val hX
-    simpa [Submodule.coe_sum, Submodule.coe_smul] using this
+    simpa [Submodule.coe_sum] using this
 
   let D : ↥(𝒜 1) ⊗[k] ↥(𝒜 1) := ∑ q : PT, κ q •
     (((⟨a' q.1.1, ha' q.1.1⟩ : ↥(𝒜 1)) ⊗ₜ[k] (⟨a' q.1.2, ha' q.1.2⟩ : ↥(𝒜 1))) -
@@ -542,15 +547,15 @@ theorem solution
   have hD0 : D = 0 := by
     have h := hK (by rw [hD, map_zero] : _ = DirectSum.toModule k (ℕ × ℕ) H' (fun p => kunnethMap 𝒜 p₁ p₂ p) 0)
     have := congrArg (fun W => W (1, 1)) h
-    simpa [DirectSum.lof_apply] using this
+    simpa using this
 
   have hli1 : LinearIndependent k (fun l : Fin n => (⟨a' l, ha' l⟩ : ↥(𝒜 1))) :=
-    LinearIndependent.of_comp (𝒜 1).subtype (by exact hli')
+    LinearIndependent.of_comp (𝒜 1).subtype (hli')
   obtain ⟨ψ, hψ⟩ := exists_dual_family _ hli1
   have hκ : ∀ q : PT, κ q = 0 := by
     intro q
     have h := congrArg (fun t => LinearMap.mul' k k (TensorProduct.map (ψ q.1.1) (ψ q.1.2) t)) hD0
-    simp only [D, map_sum, map_smul, map_sub, TensorProduct.map_tmul, LinearMap.mul'_apply, map_zero, hψ] at h
+    simp only [D, map_sum, map_smul, map_sub, TensorProduct.map_tmul, LinearMap.mul'_apply, hψ] at h
     rw [Finset.sum_eq_single q] at h
     · have hne : q.1.2 ≠ q.1.1 := ne_of_gt q.2
       simp only [if_true, if_neg hne, if_neg hne.symm, mul_one, mul_zero, sub_zero, smul_eq_mul] at h
@@ -565,7 +570,7 @@ theorem solution
       · have e2 : ¬ q'.1.2 = q.1.2 := fun e2 => h1 ⟨e1, e2⟩
         by_cases e3 : q'.1.2 = q.1.1
         · have e4 : ¬ q'.1.1 = q.1.2 := fun e4 => h2 ⟨e3, e4⟩
-          simp [e1, e2, e3, e4]
+          simp [e1, e3, e4]
         · simp [e1, e2, e3]
       · by_cases e3 : q'.1.2 = q.1.1
         · have e4 : ¬ q'.1.1 = q.1.2 := fun e4 => h2 ⟨e3, e4⟩

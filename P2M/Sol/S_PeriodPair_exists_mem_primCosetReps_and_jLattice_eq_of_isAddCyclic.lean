@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Definitions.Def_PeriodPair_Uniformization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Definitions.Def_PeriodPair_Uniformization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_mem_primCosetReps_and_jLattice_eq_of_isAddCyclic
 
 set_option autoImplicit false
@@ -47,8 +53,7 @@ variable (α : ℂˣ)
 private def mulLeftR (a : ℂ) : ℂ →ₗ[ℝ] ℂ := Algebra.lmul ℝ ℂ a
 
 private theorem mulLeftR_injective {a : ℂ} (ha : a ≠ 0) :
-    Function.Injective (mulLeftR a) := fun _ _ h => by
-  simpa using mul_left_cancel₀ ha h
+    Function.Injective (mulLeftR a) := fun _ _ h => mul_left_cancel₀ ha h
 
 private def mulLeftZ (a : ℂ) : ℂ →ₗ[ℤ] ℂ := (mulLeftR a).restrictScalars ℤ
 
@@ -189,7 +194,7 @@ p2m_open "PeriodPair"
 
 theorem kw_im_div_ne_zero (L : PeriodPair) : (L.ω₁ / L.ω₂).im ≠ 0 := by
   have hω₂ : L.ω₂ ≠ 0 := by
-    have := L.indep.ne_zero 1; simpa using this
+    have := L.indep.ne_zero 1; exact this
   intro him
 
   have hdiv : (L.ω₁ / L.ω₂ : ℂ) = ((L.ω₁ / L.ω₂).re : ℂ) :=
@@ -352,7 +357,7 @@ theorem aOf_bOf_mem : (((aOf H : ℕ) : ℤ), bOf H) ∈ H := by
 
   have hd : ((0 : ℤ), ((dOf H : ℕ) : ℤ) * (y0 / ((dOf H : ℕ) : ℤ))) ∈ H := by
     have := H.zsmul_mem (zero_dOf_mem H) (y0 / ((dOf H : ℕ) : ℤ))
-    simpa [Prod.smul_mk, smul_eq_mul, mul_comm] using this
+    simpa [Prod.smul_mk, mul_comm] using this
   have hmem := H.sub_mem h0 hd
   have heq : (((aOf H : ℕ) : ℤ), y0) - ((0 : ℤ), ((dOf H : ℕ) : ℤ) * (y0 / ((dOf H : ℕ) : ℤ)))
       = (((aOf H : ℕ) : ℤ), bOf H) := by
@@ -384,7 +389,7 @@ theorem latticeOf_canonical_eq : latticeOf (aOf H) (dOf H) (bOf H) = H := by
 
     have hsub : (((aOf H : ℕ) : ℤ) * m, m * bOf H) ∈ H := by
       have := H.zsmul_mem (aOf_bOf_mem H) m
-      simpa [Prod.smul_mk, smul_eq_mul, mul_comm] using this
+      simpa [smul_eq_mul, mul_comm] using this
     have hfiber : ((0 : ℤ), y - m * bOf H) ∈ H := by
       have := H.sub_mem hxy hsub
       simpa using this
@@ -455,7 +460,7 @@ theorem kwSublatticeIndex_scale (L L' : PeriodPair) (α : ℂˣ) :
 
 theorem kw_exists_scale_ofTau_lattice_eq (L : PeriodPair) :
     ∃ (α : ℂˣ) (τ : ℍ), (L.scale α).lattice = (ofTau τ).lattice := by
-  have hω₂ : L.ω₂ ≠ 0 := by have := L.indep.ne_zero 1; simpa using this
+  have hω₂ : L.ω₂ ≠ 0 := by have := L.indep.ne_zero 1; exact this
   set α : ℂˣ := (Units.mk0 L.ω₂ hω₂)⁻¹
   have hα : (α : ℂ) = (L.ω₂)⁻¹ := by simp only [α, Units.val_inv_eq_inv_val, Units.val_mk0]
   have hlat : (L.scale α).lattice = Submodule.span ℤ {L.ω₁ / L.ω₂, 1} := by
@@ -500,7 +505,7 @@ theorem kw_phiTau_apply (τ : ℍ) (p : ℤ × ℤ) :
 theorem kw_phiTau_range (τ : ℍ) :
     (kw_phiTau τ).range = (ofTau τ).lattice.toAddSubgroup := by
   ext z
-  simp only [AddMonoidHom.mem_range, Submodule.mem_toAddSubgroup]
+  simp only [AddMonoidHom.mem_range]
   refine ⟨?_, fun hz => ⟨(ofTau τ).latticeEquivProd ⟨z, hz⟩, ?_⟩⟩
   · rintro ⟨p, rfl⟩; exact ((ofTau τ).latticeEquivProd.symm p).2
   · change ((ofTau τ).latticeEquivProd.symm ((ofTau τ).latticeEquivProd ⟨z, hz⟩) : ℂ) = z
@@ -589,7 +594,7 @@ theorem kw_surgehgf4_hu5c_not_isAddCyclic_zmod_prod {p : ℕ} (hp : 1 < p) :
   have hord : addOrderOf g ∣ p := by
     rw [addOrderOf_dvd_iff_nsmul_eq_zero]
     show ((p • g.1, p • g.2) : ZMod p × ZMod p) = 0
-    simp [nsmul_eq_mul]
+    simp
   have hcard : Nat.card (ZMod p × ZMod p) = p * p := by
     simp only [Nat.card_prod, Nat.card_zmod]
   have htop : AddSubgroup.zmultiples g = ⊤ := by

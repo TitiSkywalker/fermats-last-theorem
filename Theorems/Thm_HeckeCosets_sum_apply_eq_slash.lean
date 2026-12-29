@@ -1,8 +1,14 @@
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_HeckeCosets_sum_apply_eq_slash
+module
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_HeckeCosets_sum_apply_eq_slash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

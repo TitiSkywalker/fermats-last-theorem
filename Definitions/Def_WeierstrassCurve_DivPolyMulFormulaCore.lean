@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_AddFormula
-import Definitions.Def_NetPairing_Basic
-import Theorems.Thm_WeierstrassCurve_ellipticNet_three
-import Theorems.Thm_WeierstrassCurve_ellipticNet_four
-import Definitions.Def_WeierstrassCurve_DivPolyMulFormula
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_AddFormula
+public import Definitions.Def_NetPairing_Basic
+public import Theorems.Thm_WeierstrassCurve_ellipticNet_three
+public import Theorems.Thm_WeierstrassCurve_ellipticNet_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subring_exists_isLocalRing_ringEquiv_adicCompletion_of_forall_mem_iff_exists_mul_eq_of_isMaximal
 
 set_option autoImplicit false
@@ -205,7 +211,7 @@ theorem solution
   have hge : ∀ n : ℕ, (maximalIdeal ↥O ^ n).comap φ ≤ P ^ n := fun n b hb => by
     rw [Ideal.mem_comap, ← hmap, ← Ideal.map_pow] at hb
     obtain ⟨⟨⟨a, ha⟩, ⟨s, hs⟩⟩, h⟩ := (IsLocalization.mem_map_algebraMap_iff P.primeCompl ↥O).1 hb
-    simp only [halg] at h
+    simp only at h
     have hbs : b * s = a := by
       apply hφ_inj
       rw [map_mul]

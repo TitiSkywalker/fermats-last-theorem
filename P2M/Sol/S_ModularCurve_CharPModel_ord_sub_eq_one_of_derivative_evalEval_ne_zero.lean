@@ -1,18 +1,22 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.RingTheory.Etale.StandardEtale
-import Mathlib.RingTheory.Unramified.LocalRing
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Localization.Submodule
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.FiniteType
-import Mathlib.Algebra.Polynomial.Bivariate
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.RingTheory.Etale.StandardEtale
+public import Mathlib.RingTheory.Unramified.LocalRing
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.Localization.Submodule
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.FiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_ord_sub_eq_one_of_derivative_evalEval_ne_zero
 
 set_option autoImplicit false
@@ -40,7 +44,7 @@ theorem exists_isUnit_mul_pow_eq_of_maximalIdeal_eq_span
       simp only [Submodule.mem_iInf, Ideal.smul_eq_mul, Ideal.mul_top]
       exact h
     rw [hKrull] at hmem
-    simpa using hmem
+    exact hmem
   have hn : a ∉ maximalIdeal T ^ Nat.find hex := Nat.find_spec hex
   have hn0 : Nat.find hex ≠ 0 := by
     intro h0
@@ -56,7 +60,7 @@ theorem exists_isUnit_mul_pow_eq_of_maximalIdeal_eq_span
   refine ⟨m, c, ?_, by rw [hc, mul_comm]⟩
   by_contra hcu
   have hcm : c ∈ maximalIdeal T := by
-    simpa [mem_maximalIdeal, mem_nonunits_iff] using hcu
+    simpa [mem_nonunits_iff] using hcu
   apply hn
   rw [hm, ht, Ideal.span_singleton_pow, Ideal.mem_span_singleton, hc]
   rw [ht, Ideal.mem_span_singleton] at hcm
@@ -165,7 +169,7 @@ theorem sub_CC_evalEval_mem_span (F : k[X][Y]) (a b : k) :
   have h1 : Y - CC b ∣ F - C (F.eval (C b)) := X_sub_C_dvd_sub_C_eval
   have h2 : C (X - C a) ∣ C (F.eval (C b)) - CC (F.evalEval a b) := by
     have h := map_dvd (C : k[X] →+* k[X][Y]) (X_sub_C_dvd_sub_C_eval (p := F.eval (C b)) (a := a))
-    simpa [CC, evalEval, map_sub] using h
+    simpa [CC, map_sub] using h
   have hsplit : F - CC (F.evalEval a b) =
       (F - C (F.eval (C b))) + (C (F.eval (C b)) - CC (F.evalEval a b)) := by ring
   rw [hsplit]
@@ -228,7 +232,7 @@ theorem isDVR_and_maximalIdeal_eq_span
     · rw [SetLike.mem_coe, RingHom.mem_ker, hev]
       simp [evalEval]
     · rw [SetLike.mem_coe, RingHom.mem_ker, hev]
-      simp [evalEval, CC]
+      simp [CC]
   have hd : AdjoinRoot.mk P (derivative P) ∉ 𝔪 := fun h ↦ hder (by
     have h' := hker h
     rwa [RingHom.mem_ker, hev] at h')
@@ -327,7 +331,7 @@ private def ψ (k : Type*) [Field k] (N : ℕ) [NeZero N] :
 variable {k : Type*} [Field k] (N : ℕ) [NeZero N]
 
 @[scoped simp] private theorem ψ_CC (c : k) : ψ k N (CC c) = algebraMap k (M k N) c := by
-  simp [ψ, CC]
+  simp [ψ]
 
 @[scoped simp] private theorem ψ_C_X : ψ k N (C X) = Jel k N := by
   simp [ψ]
@@ -370,7 +374,7 @@ private theorem lmap_eval₂ {K K' : Type*} [CommRing K] [CommRing K'] (f : K �
   congr 1
   apply Polynomial.ringHom_ext
   · intro a
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_intCast,
+    simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, map_intCast,
       eq_intCast]
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       Polynomial.aeval_X]
@@ -437,8 +441,7 @@ private theorem ψ_map_Φ (data : ModularPolynomialData N) :
     apply Polynomial.ringHom_ext
     · intro a
       simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C,
-        coe_eval₂RingHom, Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-        map_intCast, eq_intCast]
+        coe_eval₂RingHom, Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, map_intCast, eq_intCast]
     · simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X,
         coe_eval₂RingHom, Polynomial.eval₂_X, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X]
@@ -514,7 +517,7 @@ private theorem coe_ψv (s t : k)
     (hvjN : 0 < v.ord (JNel k N - algebraMap k (M k N) t)) (c : k) :
     ψv N v s t hvj hvjN (CC c)
       = (algebraMap k (M k N)).codRestrict _ (fun a => v.algebraMap_mem' a) c := by
-  simp [ψv, CC]
+  simp [ψv]
 
 set_option maxHeartbeats 4000000 in
 @[scoped simp] private theorem ψv_C_X (s t : k)
@@ -531,14 +534,14 @@ set_option maxHeartbeats 4000000 in
   simp [ψv]
 
 @[scoped simp] private theorem evalEval_CC' (s t c : k) : (CC c).evalEval s t = c := by
-  simp [CC, Polynomial.evalEval]
+  simp [CC]
 
 @[scoped simp] private theorem evalEval_C_X' (s t : k) : (C X : Polynomial (Polynomial k)).evalEval s t = s := by
   simp [Polynomial.evalEval]
 
 @[scoped simp] private theorem evalEval_Y' (s t : k) :
     (Polynomial.X (R := Polynomial k)).evalEval s t = t := by
-  simp [Polynomial.evalEval]
+  simp
 
 private def ctr (s t : k)
     (hvj : 0 < v.ord (Jel k N - algebraMap k (M k N) s))
@@ -663,7 +666,7 @@ private theorem ord_pos_of_mem_ctr (s t : k)
       v.mem_of_ord_nonneg (inv_ne_zero hx0) (by rw [v.ord_inv]; omega)
     have hux : IsUnit x := by
       refine isUnit_iff_exists_inv.mpr ⟨⟨(x : M k N)⁻¹, hinv⟩, ?_⟩
-      exact Subtype.ext (by simpa using mul_inv_cancel₀ hx0)
+      exact Subtype.ext (mul_inv_cancel₀ hx0)
     exact (IsLocalRing.mem_maximalIdeal _).mp hmax hux
 
 private theorem ord_algebraMap_eq_zero (c : k) :
@@ -722,10 +725,10 @@ private lemma ker_evalEvalRingHom {k : Type*} [Field k] (a b : k) :
       (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert _ _)))
       (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
   · rintro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl
-    · simp [RingHom.mem_ker]
-    · simp [RingHom.mem_ker]
+    · simp
+    · simp
 
 private theorem isMaximal_span_residue {k : Type*} [Field k] (P : k[X][Y]) (a b : k)
     (hroot : P.evalEval a b = 0) :

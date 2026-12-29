@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_CuspidalSpectrum_isFinTestFactor_conj_inv_mul_ideleNorm_det_rpow
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_CuspidalSpectrum_isFinTestFactor_conj_inv_mul_ideleNorm_det_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 set_option autoImplicit false

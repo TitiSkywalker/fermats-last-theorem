@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_qExpansion_coeff_comp_smul_mem_adjoin_exp_of_gamma1_mul
+public import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_atkinLehnerSlash_gamma1_mul
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_coeff_atkinLehnerSlash_mem_adjoin_exp_gamma1_mul_of_even
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ p2m_export "ALRATEVEN" "ratCast_mem"
 theorem qParam_heckeDiagMatrix_smul {p : ℕ} (hp : p ≠ 0) (τ : ℍ) :
     Function.Periodic.qParam (p : ℝ) ((ModularForm.heckeDiagMatrix p • τ : ℍ) : ℂ) = Function.Periodic.qParam 1 (τ : ℂ) := by
   rw [ModularForm.coe_heckeDiagMatrix_smul hp]
-  simp only [Function.Periodic.qParam, ofReal_natCast, ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, ofReal_natCast, ofReal_one]
   congr 1
   have : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hp
   field_simp
@@ -69,7 +74,7 @@ variable {N : ℕ} {k : ℤ}
 
 abbrev Γ1 (N : ℕ) : Subgroup (GL (Fin 2) ℝ) := ((CongruenceSubgroup.Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
-theorem one_mem_strictPeriods_Γ1 : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by simp [Γ1]
+theorem one_mem_strictPeriods_Γ1 : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by simp
 
 theorem coe_mem_SL (α : SL(2, ℤ)) : (α : GL (Fin 2) ℝ) ∈ (𝒮ℒ : Subgroup (GL (Fin 2) ℝ)) := ⟨α, rfl⟩
 
@@ -90,7 +95,7 @@ theorem G_smul_mul (hkw : k + (w : ℤ) = 12 * (m : ℤ)) (α : SL(2, ℤ)) (τ 
     SlashInvariantForm.slash_action_eqn'' (ModularForm.E hw) (coe_mem_SL α) τ
   have hD : ModularForm.discriminant (α • τ) = denom (α : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant (coe_mem_SL α) τ
-    simpa [CuspForm.coe_discriminant] using this
+    simpa using this
   rw [G, apply_smul_eq_slash_mul k (⇑f) α τ, hE, hD]
   set d := denom (α : GL (Fin 2) ℝ) τ with hdd
   have hpow : d ^ k * d ^ (w : ℤ) = (d ^ (12 : ℕ)) ^ m := by
@@ -114,13 +119,13 @@ theorem G_inv (hkw : k + (w : ℤ) = 12 * (m : ℤ)) (g : SL(2, ℤ)) (hg : g �
 theorem G_comp_mul_eq (hkw : k + (w : ℤ) = 12 * (m : ℤ)) (α : SL(2, ℤ)) :
     (fun τ : ℍ => G f hw m (α • τ)) * ModularForm.discriminant ^ m = ((⇑f : ℍ → ℂ) ∣[k] α) * ⇑(ModularForm.E hw) := by
   ext τ
-  simp only [Pi.mul_apply, Pi.pow_apply]
+  simp only [Pi.mul_apply]
   exact G_smul_mul f hw m hkw α τ
 
 theorem G_mul_eq (hkw : k + (w : ℤ) = 12 * (m : ℤ)) :
     G f hw m * ModularForm.discriminant ^ m = (⇑f : ℍ → ℂ) * ⇑(ModularForm.E hw) := by
   have := G_comp_mul_eq f hw m hkw 1
-  simpa [SlashAction.slash_one] using this
+  simpa using this
 
 theorem G_bdd (hkw : k + (w : ℤ) = 12 * (m : ℤ)) (α : SL(2, ℤ)) :
     IsBoundedAtImInfty ((fun τ : ℍ => G f hw m (α • τ)) * ModularForm.discriminant ^ m) := by
@@ -160,7 +165,7 @@ theorem p_mem_strictPeriods_conj (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgr
     rw [Matrix.det_fin_two_of]; ring⟩
   have hmem : δ' ∈ CongruenceSubgroup.Gamma1 (M * p) := by
     rw [CongruenceSubgroup.Gamma1_mem]
-    simp only [δ', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [δ', Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     refine ⟨?_, ?_, ?_⟩
     · rw [show (1 - (p : ℤ) * γ 0 0 * γ 1 0 : ℤ) = 1 + (M * p : ℕ) * (-(γ 0 0 * c')) by rw [hc']; push_cast; ring]
@@ -168,7 +173,7 @@ theorem p_mem_strictPeriods_conj (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgr
     · rw [show (1 + (p : ℤ) * γ 0 0 * γ 1 0 : ℤ) = 1 + (M * p : ℕ) * (γ 0 0 * c') by rw [hc']; push_cast; ring]
       simp only [Int.cast_add, Int.cast_one, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero]
     · rw [show (-((p : ℤ) * γ 1 0 * γ 1 0) : ℤ) = (M * p : ℕ) * (-(c' * γ 1 0)) by rw [hc']; push_cast; ring]
-      simp only [Int.cast_mul, Int.cast_natCast, Int.cast_neg, ZMod.natCast_self, zero_mul]
+      simp only [Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul]
   have hdetR : ((γ 0 0 : ℤ) : ℝ) * (γ 1 1 : ℤ) - (γ 0 1 : ℤ) * (γ 1 0 : ℤ) = 1 := by exact_mod_cast hdet
   have hconj : (γ : GL (Fin 2) ℝ) * Matrix.GeneralLinearGroup.upperRightHom (p : ℝ)
       = (δ' : GL (Fin 2) ℝ) * (γ : GL (Fin 2) ℝ) := by
@@ -177,7 +182,7 @@ theorem p_mem_strictPeriods_conj (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgr
     simp only [Units.val_mul]
     fin_cases i <;> fin_cases j <;>
       simp [δ', Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.upperRightHom,
-        Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map] <;> push_cast <;>
+        Matrix.SpecialLinearGroup.map] <;> push_cast <;>
       first | ring1 | linear_combination (-(((γ 0 0 : ℤ) : ℝ) * (p : ℝ))) * hdetR
             | linear_combination (-(((γ 1 0 : ℤ) : ℝ) * (p : ℝ))) * hdetR
   rw [show (γ : GL (Fin 2) ℝ) * Matrix.GeneralLinearGroup.upperRightHom (p : ℝ) * (γ : GL (Fin 2) ℝ)⁻¹ = (δ' : GL (Fin 2) ℝ)
@@ -191,7 +196,7 @@ theorem Γ1_le_conj_heckeDiagMatrix : Γ1 (M * p) ≤ toConjAct (ModularForm.hec
   rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, inv_inv, toConjAct_smul]
   obtain ⟨-, -, hκ⟩ := (CongruenceSubgroup.Gamma1_mem _ _).mp hδ
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hκ
-  obtain ⟨c', hc'⟩ := (Dvd.dvd.trans (by exact ⟨M, by push_cast; ring⟩ : (p : ℤ) ∣ ((M * p : ℕ) : ℤ)) hκ)
+  obtain ⟨c', hc'⟩ := (Dvd.dvd.trans (⟨M, by push_cast; ring⟩ : (p : ℤ) ∣ ((M * p : ℕ) : ℤ)) hκ)
   have hdet : δ 0 0 * δ 1 1 - δ 0 1 * δ 1 0 = 1 := by
     have h := δ.det_coe; rw [Matrix.det_fin_two] at h; exact h
   let δ'' : SL(2, ℤ) := ⟨!![δ 0 0, p * δ 0 1; c', δ 1 1], by
@@ -204,7 +209,7 @@ theorem Γ1_le_conj_heckeDiagMatrix : Γ1 (M * p) ≤ toConjAct (ModularForm.hec
     simp only [Units.val_mul]
     fin_cases i <;> fin_cases j <;>
       simp [δ'', Matrix.mul_apply, Fin.sum_univ_two, ModularForm.val_heckeDiagMatrix hp0,
-        Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, hcR] <;> ring
+        Matrix.SpecialLinearGroup.map, hcR] <;> ring
   rw [show ModularForm.heckeDiagMatrix p * (Matrix.SpecialLinearGroup.mapGL ℝ δ : GL (Fin 2) ℝ) * (ModularForm.heckeDiagMatrix p)⁻¹
     = (δ'' : GL (Fin 2) ℝ) from by rw [mul_inv_eq_iff_eq_mul]; exact hconj]
   exact ⟨δ'', rfl⟩

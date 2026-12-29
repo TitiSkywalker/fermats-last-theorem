@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_forall_withConv_point
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ theorem solution
     rw [← hr, ← Spec.map_comp] at h2
     have h3 := Spec.map_injective h2
     exact congrArg (fun g => g.hom) h3
-  let χ : H →ₐ[R] Kbar := { r.hom with commutes' := fun a => by simpa using congr($hcomm a) }
+  let χ : H →ₐ[R] Kbar := { r.hom with commutes' := fun a => congr($hcomm a) }
   have hx : x.1 = Spec.map (CommRingCat.ofHom χ.toRingHom) := by rw [← hr]; rfl
 
   have e1 : x.1 ≫ (L.nsmul (Spec.map (CommRingCat.ofHom (algebraMap R H))) m u).1 =

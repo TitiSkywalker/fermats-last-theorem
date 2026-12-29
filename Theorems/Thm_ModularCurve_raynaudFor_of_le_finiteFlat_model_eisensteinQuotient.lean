@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_StepThreeDoorPredicates
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_ModularCurve_raynaudFor_of_le_finiteFlat_model_eisensteinQuotient
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_StepThreeDoorPredicates
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_raynaudFor_of_le_finiteFlat_model_eisensteinQuotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 theorem ModularCurve.raynaudFor_of_le_finiteFlat_model_eisensteinQuotient

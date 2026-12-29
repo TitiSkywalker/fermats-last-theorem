@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_RingTheory_AffineDilatation
-import Theorems.Thm_Algebra_Etale_of_basis_eq_D
-import Theorems.Thm_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
-import Theorems.Thm_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RingTheory_AffineDilatation
+public import Theorems.Thm_Algebra_Etale_of_basis_eq_D
+public import Theorems.Thm_AffineDilatation_nonempty_algEquiv_mvPolynomial_sum
+public import Theorems.Thm_AffineDilatation_nonempty_algEquiv_tensorProduct_of_flat_of_map_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AffineDilatation_exists_basis_kaehlerDifferential_of_smooth_of_basis
 
 set_option autoImplicit false

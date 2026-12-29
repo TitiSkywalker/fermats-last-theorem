@@ -1,8 +1,13 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_rescaleLin
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ private theorem qCoeff_coe_smul {R : ℕ} (k : ℤ) (c : ℂ) (f : CuspForm (Gam
   have han := ModularFormClass.analyticAt_cuspFunction_zero f one_pos hΓ
   unfold ModularFormClass.qCoeff
   rw [CuspForm.IsGLPos.coe_smul, UpperHalfPlane.qExpansion_smul han c]
-  simp [smul_eq_mul]
+  simp
 
 private theorem main {d R M : ℕ} [NeZero M] (hdRM : d * R ∣ M) (k : ℤ)
     (f : CuspForm (Gamma0 R) k) (n : ℕ) :

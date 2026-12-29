@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eval_sum_act_quadric_realise_rot_pderiv_eq_half_eval_realise_lowerOne
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem pderiv_comm (i j : Fin 3) (p : R3) :
     split_ifs <;> simp
   have h2 := congrArg (fun D : Derivation ℂ R3 R3 => D p) h
   simp only [Derivation.commutator_apply] at h2
-  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
+  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := h2
   exact sub_eq_zero.mp h3
 
 theorem sort10 (q : R3) : pderiv 0 (pderiv 1 q) = pderiv 1 (pderiv 0 q) := pderiv_comm 0 1 q
@@ -163,7 +169,7 @@ theorem eval_act (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (c d i c' i' 
       + k (i, c') * k (i', d') *
           ∑ l : Fin 3, eval k (Vf c d l j) * eval (fun a => k (a, j)) (pderiv l q) := by
   rw [act_eq, Dop_mul, Dop_mul, Dop_X, Dop_X, Dop_realise]
-  simp only [map_add, map_mul, eval_X, eval_realise, map_sum, Finset.mul_sum]
+  simp only [map_add, map_mul, eval_X, eval_realise, map_sum]
   ring
 
 def G (k : Fin 3 × Fin 3 → ℂ) (r s : Fin 3) : ℂ := ∑ a : Fin 3, k (r, a) * k (s, a)
@@ -289,8 +295,7 @@ theorem main (ν : Fin 3 → ℂ) (j : Fin 3) (p : MvPolynomial (Fin 3) ℂ)
   simp only [← Finset.mul_sum, Finset.sum_add_distrib, contr_AB, contr_BA, contr_AB', contr_BA']
   rw [eval_realise]
   simp only [rot, lower1, Fin.sum_univ_three, hG, ne01, ne10, ne02, ne20, ne12, ne21,
-    lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false, rho0, rho1, rho2,
-    Xi_diag, Xi_off ν p 0 1 ne01, Xi_off ν p 0 2 ne02, Xi_off ν p 1 0 ne10, Xi_off ν p 1 2 ne12,
+    lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false, rho0, rho1, Xi_diag, Xi_off ν p 0 1 ne01, Xi_off ν p 0 2 ne02, Xi_off ν p 1 0 ne10, Xi_off ν p 1 2 ne12,
     Xi_off ν p 2 0 ne20, Xi_off ν p 2 1 ne21, max01, max10, max02, max20, max12, max21, min01, min10, min02, min20, min12, min21,
     map_add, map_sub, map_neg, map_mul, map_zero, pderiv_mul, pderiv_C, pderiv_one,
     Derivation.map_one_eq_zero, pderiv_X_self,
@@ -345,5 +350,4 @@ theorem solution
              act ν b a (MvPolynomial.C (1 / 2 : ℂ) *
                 (MvPolynomial.X (i, a) * MvPolynomial.X (i', b) + MvPolynomial.X (i, b) * MvPolynomial.X (i', a)) *
                 realise (rot i' (MvPolynomial.pderiv i p))))) =
-      MvPolynomial.eval k (MvPolynomial.C (1 / 2 : ℂ) * realise (lower₁ (Ξ ν p))) := by
-  exact WsB.L1.main ν j p k hk
+      MvPolynomial.eval k (MvPolynomial.C (1 / 2 : ℂ) * realise (lower₁ (Ξ ν p))) := WsB.L1.main ν j p k hk

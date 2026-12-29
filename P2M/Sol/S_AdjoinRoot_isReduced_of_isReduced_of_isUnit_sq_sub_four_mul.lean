@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem isCoprime_quad_of_isUnit (t n : R) (h : IsUnit (t ^ 2 - 4 * n)) :
   obtain ⟨d, hd⟩ := h
   have hder : derivative (X ^ 2 - C t * X + C n : R[X]) = C 2 * X - C t := by
     simp only [derivative_add, derivative_sub, derivative_X_pow, derivative_C_mul_X, derivative_C]
-    simp [C_ofNat]
+    simp
   rw [hder]
   refine ⟨C (-4 * (↑d⁻¹ : R)), C (↑d⁻¹ : R) * (C 2 * X - C t), ?_⟩
   have key : (C 2 * X - C t : R[X]) * (C 2 * X - C t) - 4 * (X ^ 2 - C t * X + C n) =
@@ -79,7 +85,7 @@ theorem isReduced_of_isReduced [IsReduced R] (t n : R) (h : IsUnit (t ^ 2 - 4 * 
     let π : R →+* Fq := algebraMap R Fq
     set fq : Fq[X] := X ^ 2 - C (π t) * X + C (π n) with hfq
     have hmap : (X ^ 2 - C t * X + C n : R[X]).map π = fq := by
-      simp [hfq, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+      simp [hfq, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
 
     let φ : AdjoinRoot (X ^ 2 - C t * X + C n : R[X]) →+* AdjoinRoot fq :=
       AdjoinRoot.lift ((AdjoinRoot.of fq).comp π) (AdjoinRoot.root fq) (by
@@ -89,7 +95,7 @@ theorem isReduced_of_isReduced [IsReduced R] (t n : R) (h : IsUnit (t ^ 2 - 4 * 
       change AdjoinRoot.lift _ _ _ (AdjoinRoot.mk _ _) = _
       rw [AdjoinRoot.lift_mk, ← Polynomial.eval₂_map, ← AdjoinRoot.aeval_eq, Polynomial.aeval_def]
       congr 1
-      simp [Polynomial.map_add, Polynomial.map_mul]
+      simp [Polynomial.map_add]
     have hunit : IsUnit (π t ^ 2 - 4 * π n) := by
       have h4 : π (t ^ 2 - 4 * n) = π t ^ 2 - 4 * π n := by
         rw [map_sub, map_pow, map_mul, map_ofNat]

@@ -1,7 +1,11 @@
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_eq_zero_of_coprime_of_forall_heckeTLin_eq_smul_of_qCoeff_one_eq_zero
 
 set_option autoImplicit false

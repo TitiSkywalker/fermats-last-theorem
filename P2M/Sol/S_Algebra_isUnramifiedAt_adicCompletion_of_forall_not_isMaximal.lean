@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionTensorRing
-import Definitions.Def_SemilocalAdicCompletion
-import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionTensorRing
+public import Definitions.Def_SemilocalAdicCompletion
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isUnramifiedAt_adicCompletion_of_forall_not_isMaximal
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 

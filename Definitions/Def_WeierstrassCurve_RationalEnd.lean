@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -51,11 +57,11 @@ theorem isRationallyRepresented_map_of_pow (W : WeierstrassCurve F) (σ : k →�
     IsRationallyRepresented k W W (Affine.Point.map (W' := W) σ) := by
   refine ⟨C (X ^ q), 1, X ^ q, 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
   have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   have e1 : evalEvalBC k (C (X ^ q) : F[X][Y]) x y / evalEvalBC k (1 : F[X][Y]) x y = σ x := by
     simp [evalEvalBC, Polynomial.evalEval, hσ]
   have e2 : evalEvalBC k (X ^ q : F[X][Y]) x y / evalEvalBC k (1 : F[X][Y]) x y = σ y := by
-    simp [evalEvalBC, Polynomial.evalEval, hσ]
+    simp [evalEvalBC, hσ]
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   suffices H : ∀ a b : k, a = σ x → b = σ y →
       ∃ h', Affine.Point.map (W' := W) σ (.some x y h) = .some a b h' from H _ _ e1 e2

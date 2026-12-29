@@ -1,12 +1,16 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_eq_zero_of_isCuspidalFn_of_forall_apply_mul_archRealGLAt_eq
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
@@ -88,7 +92,7 @@ theorem archRealGLAt_mul (h : GL (Fin 2) ℝ) (y : AdelicGL2 (𝓞 F) F) :
       simp only [archComponent_archRealGLAt_self, symm_apply_archRealProjAt]
       rw [mul_assoc, mul_inv_cancel_left]
     · simp only [archComponent_archRealGLAt_of_ne hw hv, inv_one, one_mul, mul_one]
-  · simp only [map_mul, map_inv, glFin_archRealGLAt, inv_one, one_mul, mul_one]
+  · simp only [map_mul, glFin_archRealGLAt, inv_one, one_mul, mul_one]
 
 omit [NumberField F] in
 theorem det_conj_eq_one (h a : GL (Fin 2) ℝ) (hh : Matrix.GeneralLinearGroup.det h = 1) :
@@ -184,7 +188,7 @@ theorem whittakerCoefficient_archRealGLAt_unipotent_mul {w : InfinitePlace F} (h
   refine hinv _ _ (det_conj_eq_one _ _ ?_)
 
   refine Units.ext ?_
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+  simp [Matrix.GeneralLinearGroup.val_det_apply]
 
 theorem slice_periodic (φ : AdelicGL2 (𝓞 F) F → ℂ)
     (hleft : ∀ (γ : GL (Fin 2) F) (g : AdelicGL2 (𝓞 F) F), φ (globalPoints (𝓞 F) F γ * g) = φ g)

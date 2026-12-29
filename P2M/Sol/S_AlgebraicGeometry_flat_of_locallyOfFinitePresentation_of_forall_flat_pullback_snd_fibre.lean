@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_of_finitePresentation_of_forall_flat_residueField_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_flat_of_locallyOfFinitePresentation_of_forall_flat_pullback_snd_fibre
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ lemma map_id_toAlgHom_toRingHom_eq {R A B K : Type u} [CommRing R] [CommRing A] 
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul k a =>
-      simp [Algebra.TensorProduct.includeRight_apply, Algebra.algebraMap_eq_smul_one]
+      simp [Algebra.algebraMap_eq_smul_one]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 lemma flat_map_of_flat_pullback_snd {R A B K : Type u} [CommRing R] [CommRing A] [CommRing B]

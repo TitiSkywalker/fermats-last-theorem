@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_Matrix_isCompl_range_mulVecLin_and_invertible_of_trace_eq_one_of_det_eq_zero
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import Theorems.Thm_MvPowerSeries_finite_free_finrank_quotient_span_eq_of_isArtinianRing_of_finite_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_Matrix_isCompl_range_mulVecLin_and_invertible_of_trace_eq_one_of_det_eq_zero
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+public import Theorems.Thm_MvPowerSeries_finite_free_finrank_quotient_span_eq_of_isArtinianRing_of_finite_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -314,7 +319,7 @@ theorem trace_eq_one_and_det_eq_zero (M : Matrix (Fin 2) (Fin 2) B) (hM : M * M 
     rw [h2]; abel
   have hd_eq : M.det = ν * M 0 0 := by
     have := congrFun (congrFun hkey 0) 0
-    simpa [Matrix.smul_apply, Matrix.one_apply] using this
+    simpa [Matrix.smul_apply] using this
   have hdnil : IsNilpotent M.det := by
     rw [hd_eq]; exact Commute.isNilpotent_mul_right (Commute.all _ _) hν
   have hdet : M.det = 0 := by
@@ -571,7 +576,7 @@ theorem natCast_eq_zero_of_hasHeight {k : Type} [Field k] (Y : FormalODModule q 
     { (MvPowerSeries.constantCoeff : MvPowerSeries (Fin 2) k →+* k) with
       commutes' := fun r => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
-          MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, MvPowerSeries.constantCoeff_C] }
+          MvPowerSeries.algebraMap_apply, RingHom.id_apply, MvPowerSeries.constantCoeff_C] }
   have hccs : Function.Surjective cc := fun r => ⟨MvPowerSeries.C r, MvPowerSeries.constantCoeff_C r⟩
   have hker : Ideal.span (Set.range ψ) = RingHom.ker cc := by
     rw [hI, MvPowerSeries.span_range_X_eq_ker_constantCoeff]; rfl

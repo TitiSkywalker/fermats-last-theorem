@@ -1,35 +1,34 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_LevelArith_exists_le_unitsMap_genuineBaseChange_mem_sup_of_pow_mem
-import Theorems.Thm_groupCohomology_exists_pow_smul_sub_d_mem_of_isPGroup_of_d_mem
-import Theorems.Thm_NumberField_LevelArith_unitsMap_genuineBaseChange_mem_unitIdelesOutside_of_le
-import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_comp_res_apply
-import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_comp_apply
-import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_d_apply
-import Theorems.Thm_M4aHerbrand_exists_hom_res_ideles_and_ideleClassGroup_injective_range_eq_invariants_of_isScalarTower
-import Theorems.Thm_NumberField_SIdele_exists_hom_classObj_ideleClassGroup_injective_range_eq
-import Theorems.Thm_M4aHerbrand_nonempty_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_mulDistribMulAction_smul_eq_classAct
-import Theorems.Thm_NumberField_LevelArith_isGalois_levelField
-import Theorems.Thm_NumberField_AdeleRing_finiteIndex_principalIdeles_sup_unitIdelesOutside
-import Theorems.Thm_NumberField_AdeleRing_principalIdeles_inf_unitIdelesOutside_eq_map_unit
-import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
-import Theorems.Thm_NumberField_LevelArith_isPGroup_levelGal_of_isPGroup_quotient
-import Theorems.Thm_NumberField_SIdele_exists_hom_ideles_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_LevelArith_exists_le_unitsMap_genuineBaseChange_mem_sup_of_pow_mem
+public import Theorems.Thm_groupCohomology_exists_pow_smul_sub_d_mem_of_isPGroup_of_d_mem
+public import Theorems.Thm_NumberField_LevelArith_unitsMap_genuineBaseChange_mem_unitIdelesOutside_of_le
+public import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_comp_res_apply
+public import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_comp_apply
+public import Theorems.Thm_groupCohomology_inhomogeneousCochains_d_d_apply
+public import Theorems.Thm_M4aHerbrand_exists_hom_res_ideles_and_ideleClassGroup_injective_range_eq_invariants_of_isScalarTower
+public import Theorems.Thm_NumberField_SIdele_exists_hom_classObj_ideleClassGroup_injective_range_eq
+public import Theorems.Thm_M4aHerbrand_nonempty_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_exists_mulDistribMulAction_smul_eq_classAct
+public import Theorems.Thm_NumberField_LevelArith_isGalois_levelField
+public import Theorems.Thm_NumberField_AdeleRing_finiteIndex_principalIdeles_sup_unitIdelesOutside
+public import Theorems.Thm_NumberField_LevelArith_isPGroup_levelGal_of_isPGroup_quotient
+public import Theorems.Thm_NumberField_SIdele_exists_hom_ideles_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_level_sUnitsRep_val_d_eq_of_sIdele_coboundary_of_map_eq_add_d
 attribute [-instance] NumberField.LevelArith.instCommGroupUnitsModPow instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] groupCohomology.coe_continuousH1SrMap_apply groupCohomology.continuousH2SrMap_continuousH2Srπ groupCohomology.coe_levelCocyclesSr₂Map NumberField.LevelArith.smul_mk NumberField.LevelArith.selmerRepInt_ρ_apply NumberField.LevelArith.selmerRepField_ρ_apply NumberField.LevelArith.unitsModPowMap_mk
@@ -190,7 +189,7 @@ theorem solution
     refine ⟨c, ?_⟩
     have : (Additive.toMul (Φ (u g)) : (AdeleRing (𝓞 ↥(levelField L F hLF)) ↥(levelField L F hLF))ˣ) = z * ((Additive.toMul (ξ g) : (AdeleRing (𝓞 ↥(levelField L F hLF)) ↥(levelField L F hLF))ˣ) * (Additive.toMul (((inhomogeneousCochains (Rep.ofMulDistribMulAction (↥(levelField L F hLF) ≃ₐ[↥L] ↥(levelField L F hLF)) (AdeleRing (𝓞 ↥(levelField L F hLF)) ↥(levelField L F hLF))ˣ)).d 1 2).hom νt g) : (AdeleRing (𝓞 ↥(levelField L F hLF)) ↥(levelField L F hLF))ˣ)) := by
       apply Additive.ofMul.injective
-      simp only [hzdef, ofMul_mul, ofMul_toMul, ← hΦR]
+      simp only [hzdef, ofMul_mul, ofMul_toMul]
       abel
     rw [this, ← hc, mul_comm]
   choose a ha using hker
@@ -285,7 +284,7 @@ theorem solution
         (fun h x => hJρ h x) 1 (fun g₁ => νt g₁ - ((inhomogeneousCochains (Rep.ofMulDistribMulAction (↥(levelField L F hLF) ≃ₐ[↥L] ↥(levelField L F hLF)) (AdeleRing (𝓞 ↥(levelField L F hLF)) ↥(levelField L F hLF))ˣ)).d 0 1).hom m g₁)) g
     rw [hnat, hdm, hT]
     have h1 := congrArg Additive.ofMul (ha (rN ∘ g))
-    simp only [ofMul_mul, ofMul_toMul] at h1
+    simp only [ofMul_toMul] at h1
 
     rw [← map_add, ← map_add]
     congr 1

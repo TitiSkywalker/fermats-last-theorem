@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace WeierstrassCurve
 theorem exists_variableChange_map_of_j_eq_of_sq_factored

@@ -1,10 +1,15 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_gl_conj_fuchsianGroup_iff_of_forall_mem_iff_conj_mem
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem solution
     exact_mod_cast hwpos
   ·
     intro γ
-    simp only [fuchsianGroup, Subgroup.mem_inf, Subgroup.mem_map, MonoidHom.mem_ker]
+    simp only [fuchsianGroup, Subgroup.mem_inf, MonoidHom.mem_ker]
     constructor
     · rintro ⟨⟨u, hu, huγ⟩, hγdet⟩
       refine ⟨⟨w * u * w⁻¹, hUG u hu, ?_⟩, ?_⟩

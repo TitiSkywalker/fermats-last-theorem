@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
 
 set_option autoImplicit false
@@ -407,7 +413,7 @@ theorem ker_le_vanishingIdeal_closure_range {T Y : Scheme.{u}} (f : T ⟶ Y) :
   rw [Scheme.IdealSheafData.map_vanishingIdeal]
   congr 1
   ext1
-  simp only [Closeds.coe_closure, Closeds.coe_top, Set.image_univ]
+  simp only [Closeds.coe_top, Set.image_univ]
 
 section Setting
 
@@ -432,7 +438,7 @@ theorem nodePt_base_closedPoint (i : ι) :
 theorem range_nodePt (i : ι) :
     Set.range (nodePt x i₁ p₁ i).base = {i₁.1.base ((p₁ i).1.base (IsLocalRing.closedPoint κ))} := by
   ext y
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_singleton_iff]
   constructor
   · rintro ⟨t, rfl⟩
     obtain rfl : t = IsLocalRing.closedPoint κ := Subsingleton.elim _ _
@@ -493,7 +499,7 @@ theorem ker_sup_ker_eq_iInf
       rintro _ ⟨z, rfl⟩
       have hz : i₁.1.base ((pullback.fst i₁.1 i₂.1).base z) = i₂.1.base ((pullback.snd i₁.1 i₂.1).base z) := by
         have := congrArg (fun f : pullback i₁.1 i₂.1 ⟶ X => f.base z) (pullback.condition (f := i₁.1) (g := i₂.1))
-        simpa using this
+        exact this
       obtain ⟨i, hp, -⟩ := hinter _ _ hz
       have : g.base z ∈ (Closeds.closure (Set.range (nodePt x i₁ p₁ i).base) : Set X) := by
         apply subset_closure
@@ -537,7 +543,7 @@ theorem injective_and_range_pair_eq {R S₁ S₂ : Type u} [CommRing R] [CommRin
     · rw [RingHom.mem_ker, map_sub, hrr'.1, sub_self]
     · rw [RingHom.mem_ker, map_sub, hrr'.2, sub_self]
   · ext ⟨f, g⟩
-    simp only [Set.mem_range, Prod.mk.injEq, Set.mem_setOf_eq]
+    simp only [Set.mem_range, Prod.mk.injEq]
     constructor
     · rintro ⟨r, rfl, rfl⟩ i
       exact congrArg (fun φ : R →+* E i => φ r) (he i)
@@ -709,7 +715,7 @@ theorem local_affine [IsReduced X]
   refine ⟨hinj, ?_⟩
   refine hrange.trans ?_
   ext ⟨f, g⟩
-  simp only [Set.mem_setOf_eq, nodeCondition_one_iff]
+  simp only [nodeCondition_one_iff]
   rfl
 
 end OverT

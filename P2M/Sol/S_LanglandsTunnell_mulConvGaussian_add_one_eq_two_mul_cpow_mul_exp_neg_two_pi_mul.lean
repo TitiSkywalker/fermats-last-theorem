@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mulConvGaussian_add_one_eq_two_mul_cpow_mul_exp_neg_two_pi_mul
 
 set_option autoImplicit false
@@ -73,7 +79,7 @@ theorem injOn_div {y : ℝ} (hy : 0 < y) : InjOn (fun t : ℝ => y / t) (Ioi 0) 
   have ha0 : (a : ℝ) ≠ 0 := ne_of_gt ha
   have hb0 : (b : ℝ) ≠ 0 := ne_of_gt hb
   field_simp at hab
-  nlinarith [hab]
+  linarith [hab]
 
 theorem integral_W {y : ℝ} (hy : 0 < y) : ∫ t in Ioi (0:ℝ), (1 + y / t ^ 2) * E y t = 1 := by
   have h := MeasureTheory.integral_image_eq_integral_abs_deriv_smul (s := Ioi (0:ℝ))
@@ -101,7 +107,7 @@ theorem integral_E_eq {y : ℝ} (hy : 0 < y) :
   refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
   have ht0 : (t : ℝ) ≠ 0 := ne_of_gt ht
   have hpos : 0 ≤ y / t ^ 2 := by positivity
-  simp only [smul_eq_mul, abs_neg, abs_of_nonneg hpos, E]
+  simp only [abs_neg, abs_of_nonneg hpos, E]
   congr 2
   rw [div_div_cancel₀ hy.ne']
   ring
@@ -120,7 +126,7 @@ theorem integral_P {y : ℝ} (hy : 0 < y) : ∫ t in Ioi (0:ℝ), y / t ^ 2 * E 
     have h1 : 0 ≤ y / t ^ 2 := by positivity
     have h2 : 0 < E y t := E_pos y t
     rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg h1 h2.le)]
-    nlinarith
+    linarith
   have hEint : IntegrableOn (E y) (Ioi 0) := by
     refine Integrable.mono' hWint hmeasE (Filter.Eventually.of_forall fun t => ?_)
     have h1 : 0 ≤ y / t ^ 2 := by positivity

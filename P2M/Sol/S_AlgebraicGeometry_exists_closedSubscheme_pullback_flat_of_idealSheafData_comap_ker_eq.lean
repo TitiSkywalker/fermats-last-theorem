@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
-import Theorems.Thm_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_AlgebraicGeometry_IdealSheafData_flat_and_locallyOfFinitePresentation_subschemeInclusion_comp_of_forall_affineOpens_comap_eq_ker
+public import Theorems.Thm_AlgebraicGeometry_IdealSheafData_comap_pullbackMap_eq_ker_of_forall_affineOpens_comap_eq_ker_of_forall_spec_point
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_closedSubscheme_pullback_flat_of_idealSheafData_comap_ker_eq
 
 set_option autoImplicit false
@@ -18,9 +22,9 @@ theorem isPullback_map {X B W W' : Scheme.{u}} (f : X ⟶ B) (t : W ⟶ B) (d : 
     (h : t' ≫ 𝟙 B = d ≫ t) :
     IsPullback (pullback.map f t' f t (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h)
       (pullback.snd f t') (pullback.snd f t) d := by
-  refine IsPullback.of_right ?_ (by simp [pullback.map]) (IsPullback.of_hasPullback f t)
+  refine IsPullback.of_right ?_ (by simp) (IsPullback.of_hasPullback f t)
   have e : pullback.map f t' f t (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h ≫ pullback.fst f t =
-      pullback.fst f t' := by simp [pullback.map]
+      pullback.fst f t' := by simp
   rw [e, ← hd]
   exact IsPullback.of_hasPullback f t'
 
@@ -107,7 +111,7 @@ theorem solution
   let i : Z ≅ pullback (pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2])) I₀.subschemeι :=
     asIso (IsClosedImmersion.lift _ ιZ hker.le) ≪≫ I₀.comapIso _
   have hi₁ : i.hom ≫ pullback.fst _ _ = ιZ := by
-    simp [i, Scheme.IdealSheafData.comapIso_hom_fst]
+    simp [i]
   have hcomm : ιZ ≫ pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]) = (i.hom ≫ pullback.snd _ _) ≫ I₀.subschemeι := by
     have h0 : (i.hom ≫ pullback.fst _ _) ≫ pullback.map f s f πH (𝟙 X) (pt S' s Z ιZ hι hfl hfp).1 (𝟙 _) (by rw [Category.comp_id, Category.id_comp]) (by rw [Category.comp_id, (pt S' s Z ιZ hι hfl hfp).2]) = (i.hom ≫ pullback.snd _ _) ≫ I₀.subschemeι := by
       rw [Category.assoc, Category.assoc, pullback.condition]

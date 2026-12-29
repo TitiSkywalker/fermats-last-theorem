@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_restrictFun_app_app_awayToSection_eq_app_awayToSection_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_sigma_eq_toProj_eq_comp_map_of_algebraMap
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem solution
       (ProjSpace.map_preimage_basicOpen_X R A N i).symm.le
     have key := AlgebraicGeometry.ProjSpace.restrictFun_app_app_awayToSection_eq_app_awayToSection_map
       (𝟙 _) A (𝟙 _) (ProjSpace.map R A N) (by simp) 1 (MvPolynomial.X j) (MvPolynomial.isHomogeneous_X R j) i
-      (by simpa using hle)
+      (hle)
     refine CompBaseSol.smul_map_eq_of_eq M ((Opens.map 𝔓.toProj.base).map (homOfLE hle)) (hpre i) (𝔓.σ i) (𝔓.σ j) _ ?_
 
     convert 𝔓.app_ratio_smul i j using 2
@@ -81,6 +86,6 @@ theorem solution
         | (erw [CategoryTheory.id_apply]
            congr 1
            apply HomogeneousLocalization.val_injective
-           simp [ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.val_mk, MvPolynomial.map_X])
+           simp [ProjSpace.ratio, HomogeneousLocalization.val_mk, MvPolynomial.map_X])
     rw [← key']
     exact CategoryTheory.ConcreteCategory.congr_hom e1 (Proj.awayToSection _ (MvPolynomial.X i) (ProjSpace.ratio R N i j))

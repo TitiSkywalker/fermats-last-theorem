@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_AlgebraicGeometry_isPushout_of_flat_of_isPullback_specMap_pullbackFst_pullbackSnd
-import Theorems.Thm_AlgebraicGeometry_isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_AlgebraicGeometry_isPushout_of_flat_of_isPullback_specMap_pullbackFst_pullbackSnd
+public import Theorems.Thm_AlgebraicGeometry_isPullback_pullbackMap_fst_comp_of_isPullback_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_mul_assoc_comm_and_act_identities_of_forall_comp_eq_of_isPushout_of_isPullbackVia
 
 set_option autoImplicit false
@@ -137,7 +142,7 @@ theorem leg_act_add (x y : ↥Λ) :
   rw [← Category.assoc, ← h, ← hact₁]
   congr 1
   have := congrArg Subtype.val (E₁.act_add x y E₁.f (idPt E₁))
-  simp only [pushPt, mapPt_coe, idPt_coe, Category.id_comp] at this
+  simp only [mapPt_coe, idPt_coe, Category.id_comp] at this
   exact this
 
 theorem K₂_comp_m : K₂ ≫ m = (E₁.L.mul _ (p₁ E₁) (p₂ E₁)).1 ≫ k :=

@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Theorems.Thm_PDivisibleGroup_Hopf_map_id_nsmulAlgHom_eq_nsmulAlgHom_baseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Theorems.Thm_PDivisibleGroup_Hopf_map_id_nsmulAlgHom_eq_nsmulAlgHom_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_surjective_and_finrank_and_ker_tensorProduct_map_transition
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 universe u v w
 
@@ -64,8 +70,7 @@ theorem torsionIdeal_baseChange (n : ℕ) :
 
 theorem ker_map_id (B : Type*) [CommRing B] [Bialgebra R B] (t : A →ₐc[R] B) (ht : Function.Surjective t) :
     RingHom.ker (Bialgebra.TensorProduct.map (BialgHom.id S S) t) =
-      (RingHom.ker t).map (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A) := by
-  exact Algebra.TensorProduct.lTensor_ker (A := S) (t : A →ₐ[R] B) ht
+      (RingHom.ker t).map (Algebra.TensorProduct.includeRight : A →ₐ[R] S ⊗[R] A) := Algebra.TensorProduct.lTensor_ker (A := S) (t : A →ₐ[R] B) ht
 
 theorem map_id_surjective (B : Type*) [CommRing B] [Bialgebra R B] (t : A →ₐc[R] B) (ht : Function.Surjective t) :
     Function.Surjective (Bialgebra.TensorProduct.map (BialgHom.id S S) t) := by

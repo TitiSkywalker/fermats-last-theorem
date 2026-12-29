@@ -1,15 +1,20 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
-import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff_of_neZero
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_ModularForm_alSlash_mul
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Theorems.Thm_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
+public import Theorems.Thm_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff_of_neZero
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_ModularForm_alSlash_mul
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_CuspForm_exists_coe_eq_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_mem_intLattice_four_qCoeff_congr_heckeU_three_of_alSlash_integral
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ private lemma alGL_eq [NeZero M] :
   change _ = ((gam0 A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) * _
   rw [gam0_coe, ModularForm.AtkinLehnerDatum.mat]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private lemma alSlash_level_apply [NeZero M] {L : ℕ} (hL : L ∣ A.R) {k : ℤ}
     (E : ModularForm (CongruenceSubgroup.Gamma0 L) k) (τ : UpperHalfPlane) :
@@ -96,8 +101,7 @@ private lemma coeff_qExpansion_alSlash_level [NeZero M] {L : ℕ} [NeZero L] (hL
   all_goals first
     | rfl
     | (ext m
-       simp only [Function.comp_apply, Nat.mul_div_cancel_left _ hqpos, dvd_mul_right, if_true, pow_mul,
-         smul_eq_mul]
+       simp only [Function.comp_apply, Nat.mul_div_cancel_left _ hqpos, dvd_mul_right, if_true, pow_mul]
        ring)
 
 end al

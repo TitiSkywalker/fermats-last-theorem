@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ noncomputable def mulHom : D ⊗[S] D →ₐ[D] D :=
   Algebra.TensorProduct.lift (AlgHom.id D D) (IsScalarTower.toAlgHom S D D) (fun x y => Commute.all x y)
 
 @[scoped simp] theorem mulHom_tmul (x y : D) : mulHom S D (x ⊗ₜ y) = x * y := by
-  simp [mulHom, Algebra.TensorProduct.lift_tmul]
+  simp [mulHom]
 
 theorem ker_mulHom_eq : RingHom.ker (mulHom S D) = KaehlerDifferential.ideal S D := by
   ext x

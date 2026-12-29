@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ringHom_integralClosure_int_complex_apply_natCast_eq_zero
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ theorem nonempty_ringHom (K : Type*) [Field K] [IsAlgClosed K] (p : ℕ) [hp : F
     have h1 : (p : ℤ) ∈ Q.comap (algebraMap ℤ ↥(integralClosure ℤ ℂ)) := by
       rw [hQ]; exact Ideal.mem_span_singleton_self _
     rw [Ideal.mem_comap] at h1
-    simpa using h1
+    exact h1
 
   have hp0 : ((p : ↥(integralClosure ℤ ℂ) ⧸ Q)) = 0 := by
     rw [← map_natCast (Ideal.Quotient.mk Q) p]

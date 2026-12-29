@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_aeval_mem_integers
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_coe_minpoly_adjoin_coeff_mem_integers
-import Theorems.Thm_Polynomial_natDegree_aeval_symm_minpoly_adjoin_coeff_le_of_transcendental
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_transcendental_of_residue_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_aeval_mem_integers
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_coe_minpoly_adjoin_coeff_mem_integers
+public import Theorems.Thm_Polynomial_natDegree_aeval_symm_minpoly_adjoin_coeff_le_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_monic_coeff_natDegree_le_of_forall_valuationSubring
 
 set_option autoImplicit false
@@ -96,7 +100,7 @@ theorem solution
     ext i
     simp only [lift, Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C,
       Polynomial.map_pow, Polynomial.map_X, Polynomial.finset_sum_coeff,
-      Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, mul_ite, mul_one, mul_zero]
+      Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, mul_ite, mul_zero]
     rw [Finset.sum_ite_eq _ i]
     by_cases hi : i ∈ (e.symm (q.coeff j)).support
     · simp [hi]
@@ -158,8 +162,7 @@ theorem solution
               * f ^ j) := by
           simp only [p, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
             Polynomial.eval₂_pow, Polynomial.eval₂_X]
-      _ = q.support.sum (fun j => (q.coeff j : F) * f ^ j) := by
-          exact Finset.sum_congr rfl (fun j _ => by rw [hinner j])
+      _ = q.support.sum (fun j => (q.coeff j : F) * f ^ j) := Finset.sum_congr rfl (fun j _ => by rw [hinner j])
       _ = Polynomial.aeval f q := by
           rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum_range,
             ← Finset.sum_subset (Polynomial.supp_subset_range_natDegree_succ (p := q))]

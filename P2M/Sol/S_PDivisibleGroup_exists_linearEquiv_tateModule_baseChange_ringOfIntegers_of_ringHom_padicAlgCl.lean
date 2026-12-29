@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_linearEquiv_tateModule_baseChange_ringOfIntegers_of_ringHom_padicAlgCl
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lrThird_nineCoverage_of_isElliptic
 
 open MvPolynomial WeierstrassCurve HomogeneousLocalization WeierstrassProjModel
@@ -7,6 +13,7 @@ open scoped TensorProduct WeierstrassCurve.Projective
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 set_option maxHeartbeats 6400000
 
 noncomputable section
@@ -36,8 +43,7 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
   have hx : P 0 = 0 := WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero (W' := V) hP hPz
   funext i
   fin_cases i <;>
-    simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons]
 
 end PointDictionary
 
@@ -80,8 +86,7 @@ theorem kw_lrBihom_isWeightedHomogeneous_Xr (k : Fin 3) :
   isWeightedHomogeneous_X R kw_lrBihom_wR _
 
 theorem kw_lrBihom_isWeightedHomogeneous_Xl_pow (k : Fin 3) (n : ℕ) :
-    (X (Sum.inl k) ^ n : MvPolynomial (Fin 3 ⊕ Fin 3) R).IsWeightedHomogeneous kw_lrBihom_wR 0 := by
-  simpa using (kw_lrBihom_isWeightedHomogeneous_Xl (R := R) k).pow n
+    (X (Sum.inl k) ^ n : MvPolynomial (Fin 3 ⊕ Fin 3) R).IsWeightedHomogeneous kw_lrBihom_wR 0 := (kw_lrBihom_isWeightedHomogeneous_Xl (R := R) k).pow n
 
 theorem kw_lrBihom_isWeightedHomogeneous_Xr_pow (k : Fin 3) (n : ℕ) :
     (X (Sum.inr k) ^ n : MvPolynomial (Fin 3 ⊕ Fin 3) R).IsWeightedHomogeneous kw_lrBihom_wR n := by
@@ -263,7 +268,7 @@ local macro "simp_N3" : tactic =>
 theorem kw_lrNineCov_aeval_dblZ {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblZ W) = (W_F).dblZ P := by
   have heq := (Projective.equation_iff P).mp hP
-  simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
+  simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₃,
     kw_lrNineCov_WF_a₄, kw_lrNineCov_WF_a₆] at heq
   linear_combination (norm := (simp_N3; ring1))
     (-(3:F) * P 0 * (algebraMap R F W.a₁) - (6:F) * P 1
@@ -273,7 +278,7 @@ theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblX W) = (W_F).dblX P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
-    kw_lrNineCov_WF_a₄, kw_lrNineCov_WF_a₆] at heq
+    kw_lrNineCov_WF_a₄] at heq
   linear_combination (norm := (simp_N3; ring1))
     ((P 0 * (algebraMap R F W.a₁)^3 + (4:F) * P 0 * (algebraMap R F W.a₁) * (algebraMap R F W.a₂)
       + (9:F) * P 0 * (algebraMap R F W.a₃) + (2:F) * P 1 * (algebraMap R F W.a₁)^2
@@ -284,7 +289,7 @@ theorem kw_lrNineCov_aeval_dblY {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblY W) = (W_F).dblY P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
-    kw_lrNineCov_WF_a₄, kw_lrNineCov_WF_a₆] at heq
+    kw_lrNineCov_WF_a₆] at heq
   rw [show (W_F).dblY P
       = -(W_F).negDblY P - (W_F).a₁ * (W_F).dblX P - (W_F).a₃ * (W_F).dblZ P from
     (W_F).negY_eq _ _ _]
@@ -325,7 +330,7 @@ theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Alg
   have hsum : ∑ i ∈ d.support, d i * w i = n := by
     have h := hφ (mem_support_iff.mp hd)
     rw [Finsupp.weight_apply] at h
-    simpa [Finsupp.sum, smul_eq_mul, nsmul_eq_mul] using h
+    simpa [Finsupp.sum, nsmul_eq_mul] using h
   have hprod : (∏ i ∈ d.support, (t ^ w i * x i) ^ d i)
       = t ^ n * ∏ i ∈ d.support, x i ^ d i := by
     rw [← hsum, ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
@@ -341,8 +346,8 @@ theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) 
     · exact kw_lrThirdBihom_Y_wR W
     · exact kw_lrThirdBihom_Z_wR W
   have h := kw_lrNineCov_aeval_weighted_scaling (R := R) kw_lrBihom_wR hwR u (Sum.elim P P)
-  simp only [kw_lrBihom_wR, Sum.elim_inl, Sum.elim_inr, pow_one, pow_zero, one_mul] at h
-  rw [← h]; congr 1; ext m; cases m <;> simp [Pi.smul_apply, smul_eq_mul]
+  simp only [kw_lrBihom_wR, Sum.elim_inr, pow_one, pow_zero, one_mul] at h
+  rw [← h]; congr 1; ext m; cases m <;> simp [smul_eq_mul]
 
 end S
 
@@ -352,7 +357,7 @@ theorem kw_lrNineCov_aeval_diag (P : Fin 3 → F) :
     (aeval (Sum.elim P P) : MvPolynomial (Fin 3 ⊕ Fin 3) R →ₐ[R] F)
       = (aeval P).comp (aeval (Sum.elim X X)) := by
   refine MvPolynomial.algHom_ext fun m => ?_
-  cases m <;> simp [aeval_X, Sum.elim_inl, Sum.elim_inr]
+  cases m <;> simp [aeval_X, Sum.elim_inl]
 
 theorem kw_lrNineCov_aeval_lrThird_diag (P : Fin 3 → F) (k : Fin 3) :
     aeval (Sum.elim P P) (kw_lrThird_vec W k)

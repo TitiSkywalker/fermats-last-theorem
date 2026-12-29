@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AutomorphicForm_GaussTwist
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_fnTwist_gaussSumFn_isSmoothCuspData
+module
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_AutomorphicForm_GaussTwist
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_fnTwist_gaussSumFn_isSmoothCuspData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open NumberField AutomorphicForm
 
 theorem LanglandsTunnell.fnTwist_gaussSumFn_isSmoothCuspData

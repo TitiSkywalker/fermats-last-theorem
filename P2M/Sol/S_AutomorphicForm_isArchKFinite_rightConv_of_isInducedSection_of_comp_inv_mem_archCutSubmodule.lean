@@ -1,10 +1,13 @@
-import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_CuspidalConstituent_finiteDimensional_span_rightTranslate_of_mem_iSup_archTypeSubmoduleAt
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchKFinite_rightConv_of_isInducedSection_of_comp_inv_mem_archCutSubmodule
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -169,7 +172,7 @@ theorem isRowIsometry_diagGL {L : Type*} [NormedField L] (a d : L) (ha : ‖a‖
     show ‖x * (!![a, 0; 0, d] : Matrix (Fin 2) (Fin 2) L) 0 0 + y * (!![a, 0; 0, d] : Matrix (Fin 2) (Fin 2) L) 1 0‖ ^ 2
         + ‖x * (!![a, 0; 0, d] : Matrix (Fin 2) (Fin 2) L) 0 1 + y * (!![a, 0; 0, d] : Matrix (Fin 2) (Fin 2) L) 1 1‖ ^ 2
       = ‖x‖ ^ 2 + ‖y‖ ^ 2
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, mul_zero, add_zero, zero_add, norm_mul, ha, hd, mul_one]
 
 theorem det_diagGL {L : Type*} [Field L] (a d : L) (ha : a ≠ 0) (hd : d ≠ 0) :
@@ -240,7 +243,7 @@ theorem centralScalar_commute (u : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (�
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, centralScalar_val]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem rightConv_mul_centralScalar (χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (φ : AdelicGL2 (𝓞 F) F → ℂ)
     (hφ : IsInducedSection (𝓞 F) F χ₁ χ₂ φ) (h : AdelicGL2 (𝓞 F) F → ℂ)
@@ -340,7 +343,7 @@ theorem solution
         rw [hεdef]
         apply Units.ext
         show (!![(-1 : w.Completion), 0; 0, 1] : Matrix (Fin 2) (Fin 2) w.Completion) * !![(-1 : w.Completion), 0; 0, 1] = 1
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
       obtain ⟨k₁, hk₁def⟩ : ∃ k₁ : GL (Fin 2) w.Completion, k₁ = ε * k' := ⟨_, rfl⟩
       have hk₁' : k₁ ∈ rowIsometrySubgroup₀ w.Completion := by rw [hk₁def]; exact hk₁
       have hk'eq : k' = ε * k₁ := by rw [hk₁def, ← mul_assoc, hεε, one_mul]

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_ball_eq_integral_smul_circleMap
-import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_ball_eq_integral_smul_circleMap
+public import Theorems.Thm_Complex_integrableOn_ball_iff_integrableOn_smul_circleMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_ball_eq_integral_smul_intervalIntegral_circleMap
 
 open MeasureTheory Metric Real Set

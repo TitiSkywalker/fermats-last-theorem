@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_fin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_ringHom_forall_apply_eq_mk_C_of_apply_eq_mk_C_of_forall_pow_pow_eq
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ lemma tdeg_eq_zero_iff (e : Fin 2 →₀ ℕ) : tdeg e = 0 ↔ e = 0 := by
   · intro h
     ext i
     fin_cases i <;> simp only [tdeg] at h <;> simp <;> omega
-  · rintro rfl; simp [tdeg]
+  · rintro rfl; simp
 
 noncomputable abbrev 𝔫 (W : Type*) [CommRing W] : Ideal (MvPowerSeries (Fin 2) W) :=
   Ideal.span {(X 0 : MvPowerSeries (Fin 2) W), X 1}
@@ -36,7 +41,7 @@ lemma coeff_zero_of_mem_𝔫 {φ : MvPowerSeries (Fin 2) W} (hφ : φ ∈ 𝔫 W
   rw [Ideal.mem_span_pair] at hφ
   obtain ⟨a, b, rfl⟩ := hφ
   classical
-  simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_X]
+  simp [constantCoeff_X]
 
 lemma coeff_eq_zero_of_mem_pow (n : ℕ) {φ : MvPowerSeries (Fin 2) W} (hφ : φ ∈ 𝔫 W ^ n)
     (e : Fin 2 →₀ ℕ) (he : tdeg e < n) : coeff e φ = 0 := by
@@ -72,7 +77,7 @@ variable (q : ℕ) [Fact q.Prime] {W : Type} [CommRing W]
 
 lemma constantCoeff_drinfeldForm : constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W) = 0 := by
   have hq : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  simp [DrinfeldCurve.LocalChart.drinfeldForm, constantCoeff_X, hq]
+  simp [DrinfeldCurve.LocalChart.drinfeldForm, hq]
 
 lemma coeff_drinfeldForm_key :
     coeff (Finsupp.single 0 1 + Finsupp.single 1 q) (DrinfeldCurve.LocalChart.drinfeldForm q W) = 1 := by

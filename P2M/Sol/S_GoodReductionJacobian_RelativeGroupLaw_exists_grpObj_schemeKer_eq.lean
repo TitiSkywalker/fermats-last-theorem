@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawGrpObj
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_schemeKer_eq
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.CartesianMonoidalCategory NeronModelInfra GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_grpObj_schemeKer_eq.GoodReductionJacobian"
@@ -40,7 +46,7 @@ variable {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.nsmul_coe_eq (x : SchemeHomOver t f) :
     (L.nsmul t n x).1 = x.1 ≫ L.schemeNsmul n := by
   have hid : schemeHomOverComp x.1 x.2 (idPoint : SchemeHomOver f f) = x := by
-    apply Subtype.ext; simp [schemeHomOverComp]
+    apply Subtype.ext; simp
   have h := L.nsmul_natural f t x.1 x.2 n idPoint
   rw [hid] at h; rw [← h]; rfl
 
@@ -244,5 +250,5 @@ theorem solution
       schemeHomOverComp ψ hψ (L.ptsEquiv n t (overHomToSchemeHomOver a)).1
     have hcomp : overHomToSchemeHomOver (Over.homMk (U := Over.mk t') (V := Over.mk t) ψ hψ ≫ a) =
         schemeHomOverComp ψ hψ (overHomToSchemeHomOver a) := by
-      apply Subtype.ext; simp [overHomToSchemeHomOver, schemeHomOverComp]
+      apply Subtype.ext; simp [overHomToSchemeHomOver]
     rw [hcomp, L.ptsEquiv_natural n t t' ψ hψ]

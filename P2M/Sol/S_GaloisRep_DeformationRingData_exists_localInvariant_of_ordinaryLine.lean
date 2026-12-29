@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.LinearAlgebra.BilinearMap
-import Theorems.Thm_GaloisRep_DeformationRingData_comp_subtype_ker_mapCotangent_eq_zero_of_isOfType_lift
-import Theorems.Thm_ValuationSubring_exists_kummer_decomposition_of_inertia_cocycle
-import Theorems.Thm_ValuationSubring_sub_one_mul_sum_smul_eq_zero_of_corner_decomposition
-import Theorems.Thm_IsDiscreteValuationRing_mem_maximalIdeal_pow_sub_of_mul_mem_of_not_mem
-import Theorems.Thm_ValuationSubring_exists_eq_prime_pow_mul_of_forall_mem_inertiaSubgroupIn_apply_eq
-import Theorems.Thm_GaloisRepAdic_isFlatAt_of_ordinary_of_unitKummer_decomposition
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_GaloisRepAdic_exists_level_forall_baseChangeAlong_apply_eq_one
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Theorems.Thm_GaloisRep_DeformationRingData_comp_subtype_ker_mapCotangent_eq_zero_of_isOfType_lift
+public import Theorems.Thm_ValuationSubring_exists_kummer_decomposition_of_inertia_cocycle
+public import Theorems.Thm_ValuationSubring_sub_one_mul_sum_smul_eq_zero_of_corner_decomposition
+public import Theorems.Thm_IsDiscreteValuationRing_mem_maximalIdeal_pow_sub_of_mul_mem_of_not_mem
+public import Theorems.Thm_ValuationSubring_exists_eq_prime_pow_mul_of_forall_mem_inertiaSubgroupIn_apply_eq
+public import Theorems.Thm_GaloisRepAdic_isFlatAt_of_ordinary_of_unitKummer_decomposition
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_GaloisRepAdic_exists_level_forall_baseChangeAlong_apply_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_exists_localInvariant_of_ordinaryLine
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity AlgebraicClosure.Rat.isGalois instIsScalarTowerTensorProduct_definitions
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -58,7 +61,7 @@ theorem δ_add (r s : B) : δ x (r + s) = δ x r + δ x s := by
   ext; simp only [coe_δ, map_add, AddMemClass.coe_add]; ring
 
 theorem δ_algebraMap (c : 𝒪) : δ x (algebraMap 𝒪 B c) = 0 := by
-  ext; simp [coe_δ, AlgHom.commutes]
+  ext; simp [coe_δ]
 
 theorem δ_one : δ x 1 = 0 := by
   have := δ_algebraMap x 1; rwa [map_one] at this
@@ -782,9 +785,9 @@ theorem map_inl_mul_map_inr (A B : Matrix (Fin 2) (Fin 2) R) :
       (A * B).map (inr : R → TrivSqZeroExt R R) := by
   ext i j
   · rw [Matrix.map_apply, fst_inr, Matrix.mul_apply, fst_sum]
-    simp [Matrix.map_apply, fst_mul]
+    simp [Matrix.map_apply]
   · rw [Matrix.map_apply, snd_inr, Matrix.mul_apply, snd_sum, Matrix.mul_apply]
-    simp [Matrix.map_apply, snd_mul]
+    simp [snd_mul]
     ring
 
 theorem map_inr_mul_map_inl (A B : Matrix (Fin 2) (Fin 2) R) :
@@ -792,9 +795,9 @@ theorem map_inr_mul_map_inl (A B : Matrix (Fin 2) (Fin 2) R) :
       (A * B).map (inr : R → TrivSqZeroExt R R) := by
   ext i j
   · rw [Matrix.map_apply, fst_inr, Matrix.mul_apply, fst_sum]
-    simp [Matrix.map_apply, fst_mul]
+    simp [fst_mul]
   · rw [Matrix.map_apply, snd_inr, Matrix.mul_apply, snd_sum, Matrix.mul_apply]
-    simp [Matrix.map_apply, snd_mul, mul_comm]
+    simp [Matrix.map_apply, snd_mul]
 
 theorem conj_pair_eq (U U' F L : Matrix (Fin 2) (Fin 2) R) :
     U'.map (inl : R → TrivSqZeroExt R R) * (F.map inl + L.map inr) * U.map inl =
@@ -823,7 +826,7 @@ theorem map_inl_mul_map_inr' (A B : Matrix (Fin 2) (Fin 2) R) :
       (A * B).map (inr : R → TrivSqZeroExt R R) := by
   ext i j
   · rw [Matrix.map_apply, fst_inr, Matrix.mul_apply, fst_sum]
-    simp [Matrix.map_apply, fst_mul]
+    simp [fst_mul]
   · rw [Matrix.map_apply, snd_inr, Matrix.mul_apply, snd_sum, Matrix.mul_apply]
     simp [Matrix.map_apply, snd_mul]
     ring
@@ -835,15 +838,15 @@ theorem map_inr_mul_map_inl' (A B : Matrix (Fin 2) (Fin 2) R) :
   · rw [Matrix.map_apply, fst_inr, Matrix.mul_apply, fst_sum]
     simp [Matrix.map_apply, fst_mul]
   · rw [Matrix.map_apply, snd_inr, Matrix.mul_apply, snd_sum, Matrix.mul_apply]
-    simp [Matrix.map_apply, snd_mul, mul_comm]
+    simp [Matrix.map_apply, mul_comm]
 
 theorem map_inr_mul_map_inr' (A B : Matrix (Fin 2) (Fin 2) R) :
     A.map (inr : R → TrivSqZeroExt R R) * B.map (inr : R → TrivSqZeroExt R R) = 0 := by
   ext i j
   · rw [Matrix.mul_apply, fst_sum]
-    simp [Matrix.map_apply]
+    simp
   · rw [Matrix.mul_apply, snd_sum]
-    simp [Matrix.map_apply]
+    simp
 
 theorem map_inr_add (A B : Matrix (Fin 2) (Fin 2) R) :
     (A + B).map (inr : R → TrivSqZeroExt R R) = A.map inr + B.map inr :=
@@ -1061,10 +1064,10 @@ theorem toMatrix_dualNumber_eq :
     (xOfCotangentHom (xPrime D₀ D' θ x₀) φ : D'.R →+* Am 𝒪 m) _ D'.ρ (bD D') g).trans ?_
   ext i j
   · simp only [Matrix.map_apply, Matrix.add_apply, TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_inl,
-      TrivSqZeroExt.fst_inr, add_zero, Mof]
+      TrivSqZeroExt.fst_inr, add_zero]
     rfl
   · simp only [Matrix.map_apply, Matrix.add_apply, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl,
-      TrivSqZeroExt.snd_inr, zero_add]
+      zero_add]
     rfl
 
 end PRungL2.Obj
@@ -1330,7 +1333,7 @@ theorem entry10 (F L : Matrix (Fin 2) (Fin 2) R) (w : R) :
 theorem entry11 (F L : Matrix (Fin 2) (Fin 2) R) (w : R) :
     (L + F * Matrix.of ![![0, 0], ![w, 0]] - Matrix.of ![![0, 0], ![w, 0]] * F) 1 1 =
       L 1 1 - w * F 0 1 := by
-  simp [Matrix.add_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+  simp [Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
   try ring
 
 end PRungNmat
@@ -1678,13 +1681,13 @@ theorem fst_shape_of_sub_mem (v : V) (hF10 : F 1 0 = 0) (hu : IsUnit (F 0 0 - 1)
     have h := congrArg (fun x => (cA.repr x 0).fst) ha₁
     simp only [repr_smul, map_sub, Finsupp.coe_sub, Pi.sub_apply, repr_apply_basis cA f F Λ hf,
       Module.Basis.repr_self, Finsupp.single_eq_same, fst_mul, fst_sub, fst_add, fst_inl, fst_inr,
-      fst_one, add_zero] at h
+      add_zero] at h
     exact h
   have e11 : a₁.fst * (cA.repr v 1).fst = 0 := by
     have h := congrArg (fun x => (cA.repr x 1).fst) ha₁
     simp only [repr_smul, map_sub, Finsupp.coe_sub, Pi.sub_apply, repr_apply_basis cA f F Λ hf,
       Module.Basis.repr_self, Finsupp.single_eq_of_ne (show (1 : Fin 2) ≠ 0 from one_ne_zero), fst_mul,
-      fst_add, fst_inl, fst_inr, add_zero, sub_zero, hF10] at h
+      fst_add, fst_inr, add_zero, sub_zero, hF10] at h
     exact h
   have hprod : IsUnit (a₁.fst * (cA.repr v 0).fst) := e10 ▸ hu
   exact ⟨((isUnit_of_mul_isUnit_left hprod).mul_right_eq_zero).mp e11, isUnit_of_mul_isUnit_right hprod⟩
@@ -1704,7 +1707,7 @@ theorem lowerLeft_rel_of_mem (v : V) (hF10 : F 1 0 = 0) (hb0 : (cA.repr v 1).fst
   have h1 : μ.fst * (cA.repr v 1).snd = (cA.repr v 0).fst * Λ 1 0 + F 1 1 * (cA.repr v 1).snd := by
     have h := congrArg (fun x => (cA.repr x 1).snd) hμ
     simp only [repr_smul, repr_apply cA f F Λ hf, snd_mul, snd_add, fst_add, fst_inl, snd_inl,
-      fst_inr, snd_inr, op_smul_eq_smul, smul_eq_mul, hb0, hF10, zero_add, add_zero, zero_mul] at h
+      fst_inr, snd_inr, op_smul_eq_smul, smul_eq_mul, hb0, hF10, zero_add, zero_mul] at h
     linear_combination h
   rw [hμ0] at h1
   linear_combination -h1
@@ -1718,8 +1721,7 @@ theorem diag_rel_of_sub_mem (v : V) (hb0 : (cA.repr v 1).fst = 0)
   have f0 : a'.fst * (cA.repr v 0).fst = F 0 1 := by
     have h := congrArg (fun x => (cA.repr x 0).fst) ha'
     simp only [repr_smul, map_sub, Finsupp.coe_sub, Pi.sub_apply, repr_apply_basis cA f F Λ hf,
-      Module.Basis.repr_self, Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 from zero_ne_one), fst_mul,
-      fst_add, fst_inl, fst_inr, add_zero, sub_zero] at h
+      Module.Basis.repr_self, Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 from zero_ne_one), fst_add, fst_inl, fst_inr, add_zero, sub_zero] at h
     exact h
   have f1 : a'.fst * (cA.repr v 1).snd = Λ 1 1 := by
     have h := congrArg (fun x => (cA.repr x 1).snd) ha'
@@ -2016,7 +2018,7 @@ theorem tsze_comap_fst_pow_eq_zero {R : Type} [CommRing R] (I : Ideal R) (k : �
         · have h := Ideal.mul_mem_mul hn1 hy2
           rw [← pow_succ'] at h
           have h' : n.fst * y.snd ∈ I ^ j := Ideal.pow_le_pow_right (by omega) h
-          simp only [snd_mul, op_smul_eq_smul, smul_eq_mul, Nat.add_sub_cancel]
+          simp only [snd_mul, op_smul_eq_smul, Nat.add_sub_cancel]
           exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ hy1) h'
       · exact ⟨by rw [fst_add]; exact Ideal.add_mem _ hx.1 hy.1,
           by rw [snd_add]; exact Ideal.add_mem _ hx.2 hy.2⟩
@@ -2106,7 +2108,7 @@ theorem entry_eq_of_det_sub_mem (T : Matrix (Fin 2) (Fin 2) A) (a c : A) (hc : c
 
 theorem corner_comm_correction (Λ F : Matrix (Fin 2) (Fin 2) A) (w : A) :
     (Λ + F * Matrix.of ![![0, 0], ![w, 0]] - Matrix.of ![![0, 0], ![w, 0]] * F) 0 1 = Λ 0 1 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+  simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
 
 end Mat
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_exists_localInvariant_of_ordinaryLine.PRungD P2MW.S_GaloisRep_DeformationRingData_exists_localInvariant_of_ordinaryLine.PRungInvDict"

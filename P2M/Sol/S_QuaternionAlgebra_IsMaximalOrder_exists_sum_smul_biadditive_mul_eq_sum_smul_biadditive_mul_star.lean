@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_sum_smul_biadditive_mul_eq_sum_smul_biadditive_mul_star
 
 set_option autoImplicit false
@@ -60,7 +64,7 @@ theorem re_eq_zero_of_mul_self {μ : ℍ[ℚ, a, b]} {s : ℚ} (hs : s < 0) (hμ
     have : m₀ * m₂ * 2 = 0 := by linarith
     simpa [h] using this
   have h3 : m₃ = 0 := by
-    have : m₀ * m₃ * 2 = 0 := by nlinarith
+    have : m₀ * m₃ * 2 = 0 := by linarith
     simpa [h] using this
   subst h1 h2 h3
   have : m₀ * m₀ = s := by simpa using hR
@@ -475,8 +479,7 @@ theorem sq_of_combination (α₁ α₂ α₃ : ℚ) :
     rw [← mul_assoc, hνμ, neg_mul, mul_assoc, hνν, mul_smul_comm, mul_one, neg_smul]
   have h32 : m * ν * ν = (dd hB hΛ μ hμ) • m := by rw [mul_assoc, hνν, mul_smul_comm, mul_one]
   have h33 : m * ν * (m * ν) = (sS q q' * dd hB hΛ μ hμ) • (1 : ℍ[ℚ, a, b]) := mu_nu_sq hB hΛ μ hμ
-  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, hμμ, hνν, hνμ, h13, h31, h23, h32, h33, smul_neg,
-    smul_smul, neg_smul]
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, hμμ, hνν, hνμ, h13, h31, h23, h32, h33, smul_smul, neg_smul]
   module
 
 include hB in
@@ -491,7 +494,7 @@ theorem dd_pos : 0 < dd hB hΛ μ hμ := by
       have hexp := expansion hB hΛ μ hμ x
       rw [Fin.sum_univ_four] at hexp
       have h0 : form (q := q) (q' := q') μ x (W hB hΛ μ hμ 0) = 0 := by
-        simp only [W, Matrix.cons_val_zero, form, sigma_one μ hμ, mul_one]
+        simp only [W, Matrix.cons_val_zero, form, sigma_one μ hμ]
         simpa [trd] using hx
       rw [h0, zero_div, zero_smul, zero_add] at hexp
       simp only [W, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons,
@@ -664,7 +667,7 @@ theorem solution
         (N : ℕ) • (⟨y, hy⟩ : ↥Λ) = ∑ j, cc j • (⟨W hB hO μ hμ j, W_mem hB hO μ hμ j⟩ : ↥Λ) := by
       intro y hy cc hcc
       apply Subtype.ext
-      simp only [AddSubmonoidClass.coe_nsmul, AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul_of_tower, Submodule.coe_mk]
+      simp only [AddSubmonoidClass.coe_nsmul, AddSubmonoidClass.coe_finset_sum, Submodule.coe_smul_of_tower]
       conv_lhs => rw [expansion' hB hO μ hμ y]
       rw [Finset.smul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PadicComplex_TateTrace
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import Theorems.Thm_PadicComplex_exists_isTateTrace_cyclotomicTower
-import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
-import Theorems.Thm_PadicComplex_bijOn_towerClosure_smul_sub_mul_of_isTateTrace
-import Theorems.Thm_PadicComplex_exists_eq_smul_sub_of_continuous_cocycle_fixingSubgroup_sup_cyclotomicTower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PadicComplex_TateTrace
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
+public import Theorems.Thm_PadicComplex_exists_isTateTrace_cyclotomicTower
+public import Theorems.Thm_PadicComplex_forall_smul_eq_self_iff_mem_closure
+public import Theorems.Thm_PadicComplex_bijOn_towerClosure_smul_sub_mul_of_isTateTrace
+public import Theorems.Thm_PadicComplex_exists_eq_smul_sub_of_continuous_cocycle_fixingSubgroup_sup_cyclotomicTower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle
 
 set_option autoImplicit false
@@ -292,7 +297,7 @@ variable {p}
 
 lemma isGen_pow {m : ℕ} {σ : Γ} (hσ : IsGen p m σ) (j : ℕ) : IsGen p (m + j) (σ ^ (p ^ j)) := by
   induction j with
-  | zero => simpa using hσ
+  | zero => exact hσ
   | succ j ih =>
       have h := hcyc p (m + j) _ ih.1 ih.2
       refine ⟨?_, ?_⟩
@@ -411,7 +416,7 @@ lemma exists_pow_inv_mul_mem_add {m : ℕ} {σ : Γ} (hσ : IsGen p m σ) {τ : 
     (hτ : τ ∈ (Fm p m).fixingSubgroup) (n : ℕ) :
     ∃ i : ℕ, (σ ^ i)⁻¹ * τ ∈ (Fm p (m + n)).fixingSubgroup := by
   induction n with
-  | zero => exact ⟨0, by simpa using hτ⟩
+  | zero => exact ⟨0, hτ⟩
   | succ n ih =>
       obtain ⟨i, hi⟩ := ih
       have hg : IsGen p (m + n) (σ ^ (p ^ n)) := isGen_pow hσ n
@@ -495,7 +500,7 @@ lemma coe_XF_eq_closure : (XF p : Set ℂ_[p]) = closure (SF p : Set ℂ_[p]) :=
 
 lemma coe_SF : (SF p : Set ℂ_[p]) = ⋃ m, Set.range fun k : Fm p m => ((k : Ω) : ℂ_[p]) := by
   ext x
-  simp only [SF, Subfield.coe_map, Set.mem_image, SetLike.mem_coe, Set.mem_iUnion, Set.mem_range]
+  simp only [Subfield.coe_map, Set.mem_image, SetLike.mem_coe, Set.mem_iUnion, Set.mem_range]
   constructor
   · rintro ⟨y, hy, rfl⟩
     have hy' : y ∈ (Finf p : Set Ω) := hy
@@ -512,7 +517,7 @@ lemma coe_XF' : (XF p : Set ℂ_[p]) = closure (Set.range fun k : Finf p => ((k 
   rw [coe_XF_eq_closure]
   congr 1
   ext x
-  simp only [SF, Subfield.coe_map, Set.mem_image, SetLike.mem_coe, Set.mem_range]
+  simp only [Subfield.coe_map, Set.mem_image, SetLike.mem_coe, Set.mem_range]
   constructor
   · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y, hy⟩, rfl⟩
   · rintro ⟨k, rfl⟩; exact ⟨k, k.2, rfl⟩
@@ -653,7 +658,7 @@ lemma vanish_of_gen (hc : IsCoc p K.fixingSubgroup k c) (hcont : Continuous c)
       ‖c τ‖ = ‖c ρ‖ := by
     intro n
     obtain ⟨i, hi⟩ := exists_pow_inv_mul_mem_add hσ₀ hτ n
-    refine ⟨(σ₀ ^ i)⁻¹ * τ, by simpa using hi, ?_⟩
+    refine ⟨(σ₀ ^ i)⁻¹ * τ, hi, ?_⟩
     have h1 : τ = σ₀ ^ i * ((σ₀ ^ i)⁻¹ * τ) := by group
     conv_lhs => rw [h1]
     exact hc.norm_apply_mul_of_left (hc.apply_pow h0 i) _

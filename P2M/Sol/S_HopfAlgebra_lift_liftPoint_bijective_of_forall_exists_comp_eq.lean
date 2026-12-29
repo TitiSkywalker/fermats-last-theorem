@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_lift_liftPoint_bijective_of_forall_exists_comp_eq
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem ev_tmul (c : L) (a : A) (p : P) : ev pt (c ⊗ₜ[K] a) p = c * pt p a :
 
 theorem evS_tmul (c : L) (a : A) (s : ↥S) :
     evS pt S (c ⊗ₜ[K] Ideal.Quotient.mk _ a) s = c * pt s.1 a := by
-  simp only [evS, Algebra.TensorProduct.lift_tmul, Pi.mul_apply, Pi.algHom_apply]
+  simp only [evS, Algebra.TensorProduct.lift_tmul, Pi.mul_apply]
   rw [Algebra.ofId_apply, Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
   rfl
 

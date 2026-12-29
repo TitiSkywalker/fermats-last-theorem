@@ -1,8 +1,13 @@
-import Theorems.Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import P2M.Util
+module
+public import Theorems.Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_bijective_compr2_mul_of_finite
 
 universe u

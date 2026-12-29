@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtCitation_KummerBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem solution
   have hιξ : IsPrimitiveRoot (padicEmbedding q ξ) p :=
     hξ.map_of_injective (padicEmbedding q : AlgebraicClosure ℚ →+* PadicAlgCl q).injective
   have hιξu : IsUnit (padicEmbedding q ξ) := hιξ.isUnit hp0
-  refine ⟨hιξu.unit, IsPrimitiveRoot.coe_units_iff.mp (by simpa using hιξ), fun g => ?_⟩
+  refine ⟨hιξu.unit, IsPrimitiveRoot.coe_units_iff.mp (hιξ), fun g => ?_⟩
   ext
 
   rw [Units.val_pow_eq_pow_val, IsUnit.unit_spec]
@@ -31,5 +37,5 @@ theorem solution
     rw [mem_rootsOfUnity]; ext; rw [Units.val_pow_eq_pow_val, IsUnit.unit_spec, hξ.pow_eq_one, Units.val_one]
   have := modularCyclotomicCharacter.spec (AlgebraicClosure ℚ) (card_rootsOfUnity_eq_self p)
     (localGaloisToGlobal q g : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) hmem
-  simp [IsUnit.unit_spec] at this
+  simp at this
   exact this

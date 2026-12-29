@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_forall_le_setIntegral_units_mul_zpow_eq_zero_of_mellin_eq_cpow_mul_eval_of_re_lt
 
 set_option autoImplicit false
@@ -305,7 +307,7 @@ theorem wbJF_L
     have := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
     rw [hq]
     have h' : (1 : ℝ) < ((Ideal.absNorm p.asIdeal : ℝ≥0) : ℝ) := by exact_mod_cast this
-    simpa using h'
+    exact h'
   have hq0 : 0 < q := one_pos.trans hq1
   have hqC : ((Ideal.absNorm p.asIdeal : ℂ)) = (q : ℂ) := by rw [hq]; push_cast; rfl
   set J : ℤ → ℂ := fun n => ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : (p.adicCompletion ℚ)) = 1},

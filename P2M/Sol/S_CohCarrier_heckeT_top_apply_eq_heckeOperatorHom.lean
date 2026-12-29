@@ -1,7 +1,12 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Theorems.Thm_HeckeEis_coresHom_eq_transfer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_top_apply_eq_heckeOperatorHom
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_finrank_rat_tensorProduct_eq_four_and_forall_isUnit_and_forall_comm_mem_range
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem includeRight_injective [Module.Free ℤ O] :
   have h2 : Function.Injective (TensorProduct.lid ℤ O).symm := (TensorProduct.lid ℤ O).symm.injective
   have heq : ∀ o : O, (Algebra.TensorProduct.includeRight : O →ₐ[ℤ] ℚ ⊗[ℤ] O) o =
       ((Algebra.linearMap ℤ ℚ).rTensor O) ((TensorProduct.lid ℤ O).symm o) := fun o => by
-    simp [Algebra.TensorProduct.includeRight_apply, LinearMap.rTensor_tmul]
+    simp [Algebra.TensorProduct.includeRight_apply]
   intro x y hxy
   rw [heq, heq] at hxy
   exact h2 (h1 hxy)
@@ -127,7 +133,7 @@ theorem center_subset_range [IsDomain O] [Module.Free ℤ O] [Module.Finite ℤ 
           rw [key, hsm]
           exact Z.neg_mem (SetLike.coe_mem _)
       have hcard : Fintype.card (Fin 2) = Module.finrank ↥Z (ℚ ⊗[ℤ] O) :=
-        le_antisymm (by simpa using hli.fintype_card_le_finrank) (by simpa using h2)
+        le_antisymm (hli.fintype_card_le_finrank) (h2)
       let bs := basisOfLinearIndependentOfCardEqFinrank hli hcard
       obtain ⟨c, hc⟩ : ∃ c : Fin 2 → ↥Z, y = ∑ i, c i • ![(1 : ℚ ⊗[ℤ] O), x] i :=
         ⟨fun i => bs.repr y i, by

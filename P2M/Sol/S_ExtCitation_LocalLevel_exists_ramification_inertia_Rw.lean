@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_mem_Rw_iff_isIntegral
-import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_ExtCitation_LocalLevel_mem_Rw_iff_isIntegral
+public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
 
 set_option autoImplicit false
@@ -133,7 +138,7 @@ theorem solution (q : ℕ) [Fact q.Prime]
 
   have hfs : IsDedekindDomain.primesOverFinset p (Rw q Kw) = {P} := by
     ext Q
-    simp only [Finset.mem_singleton, IsDedekindDomain.primesOverFinset, Multiset.mem_toFinset]
+    simp only [Finset.mem_singleton, Multiset.mem_toFinset]
     constructor
     · intro hQ
       have hQp : Prime Q := UniqueFactorizationMonoid.prime_of_factor Q hQ

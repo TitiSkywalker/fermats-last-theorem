@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +40,7 @@ theorem isLocalRing_of_faithfullyFlat [Module.FaithfullyFlat A B] [IsLocalRing B
       ⟨m, hm.isPrime⟩
     have hPm : P.asIdeal.comap (algebraMap A B) = m := by
       have := congrArg PrimeSpectrum.asIdeal hcomap
-      simpa using this
+      exact this
     have hle : m ≤ (maximalIdeal B).comap (algebraMap A B) := by
       rw [← hPm]
       exact Ideal.comap_mono (IsLocalRing.le_maximalIdeal P.isPrime.ne_top)
@@ -66,7 +72,7 @@ theorem exists_span_image_eq_span_singleton [IsDomain B] [ValuationRing B]
         (Ideal.span {algebraMap A B a}) (Ideal.span {algebraMap A B x})
       have himg : (algebraMap A B) '' (insert a t : Finset A) =
           insert (algebraMap A B a) ((algebraMap A B) '' t) := by
-        simp [Finset.coe_insert, Set.image_insert_eq]
+        simp [Set.image_insert_eq]
       rcases htot with hle | hle
       · refine ⟨x, by simp [hxt], ?_⟩
         rw [himg, Ideal.span_insert, hx, sup_eq_right.mpr hle]
@@ -74,7 +80,7 @@ theorem exists_span_image_eq_span_singleton [IsDomain B] [ValuationRing B]
         rw [himg, Ideal.span_insert, hx, sup_eq_left.mpr hle]
     · rw [Finset.not_nonempty_iff_eq_empty] at ht
       subst ht
-      exact ⟨a, by simp, by simp [Set.image_singleton]⟩
+      exact ⟨a, by simp, by simp⟩
 
 theorem maximalIdeal_isPrincipal_of_faithfullyFlat [Module.FaithfullyFlat A B]
     [IsNoetherianRing A] [IsLocalRing A] [IsDomain B] [ValuationRing B] :

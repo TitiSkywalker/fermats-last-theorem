@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.FreeModule.PID
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_W54_finite_free_tateModule
 
 open ModularCurve
@@ -58,7 +64,7 @@ lemma isTorsionFree_tateModule : Module.IsTorsionFree ℤ_[p] (TateModule p J) :
   apply Subtype.ext
   have h2 : p ^ r.valuation • (x : ℕ → J) = 0 := by
     have := congrArg (fun y : TateModule p J => (y : ℕ → J)) h1
-    simpa using this
+    exact this
   exact TateModule.eq_zero_of_pow_smul_eq_zero x.2 h2
 
 omit [Fact p.Prime] [Module ℤ_[p] (TateModule p J)] hsmul in

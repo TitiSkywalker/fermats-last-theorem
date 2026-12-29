@@ -1,37 +1,32 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Probability.ConditionalProbability
-import Mathlib.MeasureTheory.Integral.Marginal
-import Mathlib.MeasureTheory.Group.LIntegral
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.MeasureTheory.Constructions.Pi
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Mathlib.MeasureTheory.Group.Prod
-import Mathlib.Tactic.Group
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isFundamentalDomain_boxSheet_rationalUnipotent3
-import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
-import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
-import Theorems.Thm_NumberField_AdelicHaar_measurePreserving_mul_algebraMap_adelicAddHaar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isFundamentalDomain_mirabolic_and_lintegral_domainMeasure_eq_mul_lintegral
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalP21_eq_tsum_norm_sq_radicalCoefficient
-import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.MeasureTheory.Integral.Marginal
+public import Mathlib.MeasureTheory.Group.LIntegral
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Group.Prod
+public import Mathlib.Tactic.Group
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_radicalCoefficient_eq_radicalCoefficient_psi_neg_iotaGL_globalPoints_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+public import Theorems.Thm_HaarQuotient_setLIntegral_eq_lintegral_setLIntegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isFundamentalDomain_boxSheet_rationalUnipotent3
+public import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
+public import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isFundamentalDomain_mirabolic_and_lintegral_domainMeasure_eq_mul_lintegral
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalP21_eq_tsum_norm_sq_radicalCoefficient
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_lintegral_box_norm_sq_radicalCoefficient_eq_tsum_norm_sq_whittaker3_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_pos_lt_top_lintegral_slab_eq_mul_pow_three_mul_lintegral_quotientMeasure
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent
@@ -163,7 +158,7 @@ private theorem norm_psiPadicFun {p : ℕ} [Fact p.Prime] (x : ℚ_[p]) : ‖psi
   have hpowre : ∀ k : ℕ, ((p : ℂ) ^ k).re = (p : ℝ) ^ k := fun k => by
     rw [← Complex.ofReal_natCast, ← Complex.ofReal_pow, Complex.ofReal_re]
   rw [psiPadicFun, Complex.norm_exp]
-  simp [Complex.mul_re, Complex.mul_im, Complex.div_re, Complex.div_im, hpow, hpowre]
+  simp [Complex.mul_re, Complex.mul_im, Complex.div_im, hpow, hpowre]
 
 private scoped instance factPrimeOfPrimes (q : Nat.Primes) : Fact q.1.Prime := ⟨q.2⟩
 
@@ -293,9 +288,9 @@ private theorem measurePreserving_mulVec_transvection_list (L : List (Transvecti
       by_cases hk : k = t.i
       · subst hk
         simp [Matrix.mulVec, dotProduct, Matrix.one_apply, Matrix.single, Matrix.map_apply,
-          apply_ite (algebraMap ℚ A), add_mul, ite_mul, Finset.sum_add_distrib, Finset.sum_ite_eq]
+          apply_ite (algebraMap ℚ A), add_mul, ite_mul, Finset.sum_add_distrib]
       · simp [Matrix.mulVec, dotProduct, Matrix.one_apply, Matrix.single, Matrix.map_apply,
-          apply_ite (algebraMap ℚ A), ite_mul, Finset.sum_ite_eq, hk, Ne.symm hk]
+          ite_mul, Finset.sum_ite_eq, hk, Ne.symm hk]
     have hcomp : (fun v : n → A => (((t :: L).map TransvectionStruct.toMatrix).prod.map (algebraMap ℚ A)) *ᵥ v) =
         (fun v : n → A => Function.update v t.i (v t.i + algebraMap ℚ A t.c * v t.j)) ∘
           (fun v : n → A => ((L.map TransvectionStruct.toMatrix).prod.map (algebraMap ℚ A)) *ᵥ v) := by
@@ -383,9 +378,9 @@ variable {A : Type*} [CommRing A]
 private theorem lastRow_entries {δ : Matrix (Fin 3) (Fin 3) A} (hδ : (fun j : Fin 3 => δ 2 j) = Pi.single 2 1) :
     δ 2 0 = 0 ∧ δ 2 1 = 0 ∧ δ 2 2 = 1 := by
   refine ⟨?_, ?_, ?_⟩
-  · simpa using congrFun hδ 0
+  · exact congrFun hδ 0
   · simpa using congrFun hδ 1
-  · simpa using congrFun hδ 2
+  · exact congrFun hδ 2
 
 private theorem mul_radicalP21_eq (δ : GL (Fin 3) A)
     (hδ : (fun j : Fin 3 => (δ : Matrix (Fin 3) (Fin 3) A) 2 j) = Pi.single 2 1) (v : Fin 2 → A) :
@@ -393,10 +388,10 @@ private theorem mul_radicalP21_eq (δ : GL (Fin 3) A)
       radicalP21 ((Matrix.of fun i j : Fin 2 => (δ : Matrix (Fin 3) (Fin 3) A) i.castSucc j.castSucc) *ᵥ v) * δ := by
   obtain ⟨h20, h21, h22⟩ := lastRow_entries hδ
   apply Units.ext
-  simp only [Units.val_mul, radicalP21_coe]
+  simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.mulVec, dotProduct, Fin.sum_univ_two, h20, h21, h22] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.mulVec, Fin.sum_univ_two, h20, h21, h22] <;>
     ring
 
 private def conjugationMatrix (δ : Matrix (Fin 3) (Fin 3) A) : Matrix (Fin 3) (Fin 3) A :=
@@ -459,7 +454,7 @@ private theorem _root_.MeasureTheory.IsFundamentalDomain.ae_unique' {M α : Type
     exact h2
   rw [MeasureTheory.ae_iff]
   refine MeasureTheory.measure_mono_null (fun x hx => ?_) h0
-  simp only [Set.mem_setOf_eq, Classical.not_imp] at hx
+  simp only [Classical.not_imp] at hx
   obtain ⟨ha, hb, -⟩ := hx
   refine ⟨ha, ?_⟩
   show a • x ∈ (a * b⁻¹) • s
@@ -612,10 +607,10 @@ private theorem setLIntegral_setLIntegral_comp_mul_eq_measure_mul_setLIntegral_o
     replace hγ₀ : (γ₀ : G) * (φ p.1 * p.2) ∈ Ω := by simpa [Subgroup.smul_def, smul_eq_mul] using hγ₀
     replace hl₀ : (l₀ : H) + α _ γ₀.2 p.1 ∈ T := by simpa [AddSubgroup.vadd_def, vadd_eq_add] using hl₀
     replace huΩ : ∀ a b : Γ, (a : G) * (φ p.1 * p.2) ∈ Ω → (b : G) * (φ p.1 * p.2) ∈ Ω → a = b :=
-      fun a b ha' hb' => huΩ a b (by simpa [Subgroup.smul_def, smul_eq_mul] using ha')
-        (by simpa [Subgroup.smul_def, smul_eq_mul] using hb')
+      fun a b ha' hb' => huΩ a b (by simpa [Subgroup.smul_def] using ha')
+        (by simpa [Subgroup.smul_def] using hb')
     replace huT : ∀ a b : Λ, (a : H) + α _ γ₀.2 p.1 ∈ T → (b : H) + α _ γ₀.2 p.1 ∈ T → a = b :=
-      fun a b ha' hb' => huT a b (by simpa [AddSubgroup.vadd_def, vadd_eq_add] using ha')
+      fun a b ha' hb' => huT a b (by simpa [AddSubgroup.vadd_def] using ha')
         (by simpa [AddSubgroup.vadd_def, vadd_eq_add] using hb')
 
     have hmem : ∀ d : Λ × Γ, A d p ∈ E₂ ↔
@@ -683,7 +678,7 @@ private theorem setLIntegral_setLIntegral_comp_mul_eq_measure_mul_setLIntegral_o
     replace huΩ : ∀ a : Γ, ((a : G))⁻¹ * q.2 ∈ Ω → a = γ₂ := by
       intro a ha'
       have h' : a⁻¹ = γ₁ :=
-        huΩ a⁻¹ γ₁ (by simpa [Subgroup.smul_def, smul_eq_mul] using ha')
+        huΩ a⁻¹ γ₁ (by simpa [Subgroup.smul_def] using ha')
           (by simpa [hγ₂, Subgroup.smul_def, smul_eq_mul] using hγ₁)
       rw [hγ₂, ← h', inv_inv]
     replace hl₁ : (l₁ : H) + (α _ γ₂.2).symm q.1 ∈ T := by
@@ -1139,8 +1134,7 @@ private theorem measurable_slabWeight (Φ : (Fin 3 → AdeleRing (𝓞 ℚ) ℚ)
   unfold slabWeight
   exact (hΦ.comp measurable_rowTwo).nnnorm.coe_nnreal_ennreal.mul (measurable_ofReal_ideleNorm_det_rpow σ)
 
-private theorem countable_mirabolicRat : Countable mirabolicRat := by
-  exact countable_of_le_range _ inf_le_right
+private theorem countable_mirabolicRat : Countable mirabolicRat := countable_of_le_range _ inf_le_right
 
 private theorem countable_pi_principalSubgroup :
     Countable (AddSubgroup.pi Set.univ fun _ : Fin 2 => (NumberField.AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)) := by
@@ -1174,19 +1168,19 @@ private theorem rows_of_mem_closure {δ : AdelicGL 3 (𝓞 ℚ) ℚ}
     have g20 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0 := by simpa using congrFun hg2 0
     have g21 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0 := by simpa using congrFun hg2 1
     have g22 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1 := by simpa using congrFun hg2 2
-    have h20 : (h : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0 := by simpa using congrFun hh2 0
-    have h21 : (h : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0 := by simpa using congrFun hh2 1
+    have h20 : (h : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0 := congrFun hh2 0
+    have h21 : (h : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0 := congrFun hh2 1
     have h22 : (h : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1 := by simpa using congrFun hh2 2
     refine ⟨?_, ?_, ?_⟩
     · funext j
       fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, g20, g21, g22, h20, h21, h22]
-    · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, hg10, hg11, hh10, h20]
+    · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, hg10, hh10, h20]
     · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, hg10, hg11, hh11, h21]
   | inv g _ hg =>
     obtain ⟨hg2, hg10, hg11⟩ := hg
-    have g20 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0 := by simpa using congrFun hg2 0
+    have g20 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0 := congrFun hg2 0
     have g21 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0 := by simpa using congrFun hg2 1
-    have g22 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1 := by simpa using congrFun hg2 2
+    have g22 : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1 := congrFun hg2 2
 
     have hmul : (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * ((g⁻¹ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin
         3) (AdeleRing (𝓞 ℚ) ℚ)) = 1 := by
@@ -1199,7 +1193,7 @@ private theorem rows_of_mem_closure {δ : AdelicGL 3 (𝓞 ℚ) ℚ}
     have e11 := e 1 1
     simp only [Matrix.mul_apply, Fin.sum_univ_three, g20, g21, g22, hg10, hg11, Matrix.one_apply, zero_mul,
       one_mul, zero_add, add_zero] at e20 e21 e22 e10 e11
-    simp only [Fin.isValue, Fin.reduceEq, if_false, if_true] at e20 e21 e22 e10 e11
+    simp only [Fin.isValue, Fin.reduceEq, if_false] at e20 e21 e22 e10 e11
     refine ⟨?_, ?_, ?_⟩
     · funext j
       fin_cases j <;> simp [e20, e21, e22]
@@ -1227,12 +1221,12 @@ private theorem exists_bottomRow_eq (v : {v : Fin 2 → ℚ // v ≠ 0}) :
       fin_cases i
       · exact h0
       · exact h1
-    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; v.1 0, v.1 1] (by simp [Matrix.det_fin_two, h1]), ?_⟩
+    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; v.1 0, v.1 1] (by simp [h1]), ?_⟩
     funext j
-    fin_cases j <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
-  · refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; v.1 0, v.1 1] (by simp [Matrix.det_fin_two, h0]), ?_⟩
+    fin_cases j <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, dotProduct, Fin.sum_univ_two]
+  · refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; v.1 0, v.1 1] (by simp [h0]), ?_⟩
     funext j
-    fin_cases j <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+    fin_cases j <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.vecMul, Fin.sum_univ_two]
 
 private theorem iotaGL_globalPointsGL (γ : Matrix.GeneralLinearGroup (Fin 2) ℚ) :
     iotaGL (globalPointsGL 2 (𝓞 ℚ) ℚ γ) = globalPointsGL 3 (𝓞 ℚ) ℚ (iotaGL γ) := by
@@ -1274,16 +1268,16 @@ private theorem slabWeight_globalPointsGL_mul (Φ : (Fin 3 → AdeleRing (𝓞 �
         ℚ) ℚ)) 2 j) = Pi.single 2 1) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     slabWeight Φ σ (globalPointsGL 3 (𝓞 ℚ) ℚ γ * g) = slabWeight Φ σ g := by
   have h20 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0
-      := by simpa using congrFun hγ 0
+      := congrFun hγ 0
   have h21 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0
-      := by simpa using congrFun hγ 1
+      := congrFun hγ 1
   have h22 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1
-      := by simpa using congrFun hγ 2
+      := congrFun hγ 2
   have hrow : (fun j : Fin 3 => ((globalPointsGL 3 (𝓞 ℚ) ℚ γ * g : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3)
       (AdeleRing (𝓞 ℚ) ℚ)) 2 j) =
       fun j : Fin 3 => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 j := by
     funext j
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, h20, h21, h22]
+    simp [Matrix.mul_apply, Fin.sum_univ_three, h20, h21, h22]
   rw [slabWeight, slabWeight, hrow, ideleNorm_det_globalPointsGL_mul]
 
 private theorem slabWeight_levelOneRep_mul (Φ : (Fin 3 → AdeleRing (𝓞 ℚ) ℚ) → ℂ) (σ : ℝ) (v : {v : Fin 2 → ℚ // v ≠ 0})
@@ -1321,11 +1315,11 @@ private theorem lastRow_rat {γ : Matrix.GeneralLinearGroup (Fin 3) ℚ}
       (γ : Matrix (Fin 3) (Fin 3) ℚ) 2 2 = 1 := by
   refine ⟨inj ?_, inj ?_, inj ?_⟩
   · rw [← globalPointsGL_apply, map_zero]
-    simpa using congrFun h 0
+    exact congrFun h 0
   · rw [← globalPointsGL_apply, map_zero]
-    simpa using congrFun h 1
+    exact congrFun h 1
   · rw [← globalPointsGL_apply, map_one]
-    simpa using congrFun h 2
+    exact congrFun h 2
 
 private def block (γ : Matrix.GeneralLinearGroup (Fin 3) ℚ) : Matrix (Fin 2) (Fin 2) ℚ :=
   Matrix.of fun i j : Fin 2 => (γ : Matrix (Fin 3) (Fin 3) ℚ) i.castSucc j.castSucc
@@ -1351,20 +1345,20 @@ private theorem iotaGL_mul_mem_iff (ρ : Matrix.GeneralLinearGroup (Fin 2) ℚ) 
       algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (Matrix.vecMul (fun j : Fin 2 => (ρ : Matrix (Fin 2) (Fin 2) ℚ) 1 j) (block γ)
           0) := by
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two, embedMat2, globalPointsGL,
-      Matrix.vecMul, dotProduct, block]
+      Matrix.vecMul, block]
   have e11 : ((iotaGL (globalPointsGL 2 (𝓞 ℚ) ℚ ρ) * globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin
       3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 1 1 =
       algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (Matrix.vecMul (fun j : Fin 2 => (ρ : Matrix (Fin 2) (Fin 2) ℚ) 1 j) (block γ)
           1) := by
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, Fin.sum_univ_two, embedMat2, globalPointsGL,
-      Matrix.vecMul, dotProduct, block]
+      Matrix.vecMul, block]
   have e2 : (fun j : Fin 3 => ((iotaGL (globalPointsGL 2 (𝓞 ℚ) ℚ ρ) * globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ)
       ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 j) = Pi.single 2 1 := by
     funext j
     have := congrFun h j
     beta_reduce at this
-    fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2] <;>
-      simpa using this
+    fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2] <;>
+      exact this
   constructor
   · intro hmem
     obtain ⟨-, h10, h11⟩ := rows_of_mem_secondRowStabilizerRat hmem
@@ -1441,11 +1435,11 @@ private theorem levelTwoRep_mul_mem_iff (α : ℚˣ) (γ : Matrix.GeneralLinearG
     levelTwoRep α * globalPointsGL 3 (𝓞 ℚ) ℚ γ ∈ unipotentRat ↔ (α : ℚ) * (γ : Matrix (Fin 3) (Fin 3) ℚ) 0 0 = 1 := by
   obtain ⟨hrow, h10, h11⟩ := h
   have h20 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0
-      := by simpa using congrFun hrow 0
+      := congrFun hrow 0
   have h21 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0
-      := by simpa using congrFun hrow 1
+      := congrFun hrow 1
   have h22 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1
-      := by simpa using congrFun hrow 2
+      := congrFun hrow 2
   have hrange : levelTwoRep α * globalPointsGL 3 (𝓞 ℚ) ℚ γ ∈ (globalPointsGL 3 (𝓞 ℚ) ℚ).range := by
     rw [levelTwoRep, diagUnitGL2_map, iotaGL_globalPointsGL, ← map_mul]
     exact ⟨_, rfl⟩
@@ -1466,7 +1460,7 @@ private theorem levelTwoRep_mul_mem_iff (α : ℚˣ) (γ : Matrix.GeneralLinearG
     · simp [levelTwoRep, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2, h22]
     · simp [levelTwoRep, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2, h10]
     · simp [levelTwoRep, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2, h20]
-    · simp [levelTwoRep, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, embedMat2, h21]
+    · simp [levelTwoRep, Matrix.mul_apply, Fin.sum_univ_three, embedMat2, h21]
 
 private theorem existsUnique_levelTwoRep_mul_mem (δ : AdelicGL 3 (𝓞 ℚ) ℚ) (hδ : δ ∈ secondRowStabilizerRat) :
     ∃! α : ℚˣ, levelTwoRep α * δ ∈ unipotentRat := by
@@ -1477,7 +1471,7 @@ private theorem existsUnique_levelTwoRep_mul_mem (δ : AdelicGL 3 (𝓞 ℚ) ℚ
   · simp [ha]
   · have h1 := (levelTwoRep_mul_mem_iff _ _ hrows).1 hα
     apply Units.ext
-    simp only [Units.val_inv_eq_inv_val, Units.val_mk0]
+    simp only [Units.val_inv_eq_inv_val]
     exact eq_inv_of_mul_eq_one_left h1
 
 end
@@ -1516,7 +1510,7 @@ private theorem radicalP21_algebraMap (c : Fin 2 → ℚ) :
         (radicalP21 c) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [radicalP21, upperUnipotent3, globalPointsGL]
+  fin_cases i <;> fin_cases j <;> simp [radicalP21, globalPointsGL]
 
 private theorem radicalP21_mul_comm (v w : Fin 2 → AdeleRing (𝓞 ℚ) ℚ) :
     (radicalP21 v : AdelicGL 3 (𝓞 ℚ) ℚ) * radicalP21 w = radicalP21 w * radicalP21 v := by
@@ -1569,7 +1563,7 @@ private theorem exists_eq_iotaGL_mul_radicalP21 {δ : AdelicGL 3 (𝓞 ℚ) ℚ}
     apply Units.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, embedMat2, radicalP21, upperUnipotent3, Matrix.mul_apply,
+      simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, embedMat2, radicalP21, Matrix.mul_apply,
         Fin.sum_univ_three, hBm, h10', h11', h20, h21, h22, hw0', hw1']
   refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero Bm hB, c, ?_, ?_⟩
   · funext j
@@ -1714,7 +1708,7 @@ private theorem upperUnipotent3_eq_radicalP21_mul (x y z : AdeleRing (𝓞 ℚ) 
     (upperUnipotent3 x y z : AdelicGL 3 (𝓞 ℚ) ℚ) = radicalP21 ![z, y] * upperUnipotent3 x 0 0 := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [radicalP21, upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [radicalP21, Matrix.mul_apply, Fin.sum_univ_three]
 
 end
 
@@ -1743,7 +1737,7 @@ private theorem measurable_pair_vec : Measurable fun p : ((AdelicGL 3 (𝓞 ℚ)
   refine measurable_pi_lambda _ fun i => ?_
   fin_cases i
   · simpa using measurable_fst.snd
-  · simpa using measurable_snd
+  · exact measurable_snd
 
 private theorem measurable_boxIntegrand (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hF : Measurable F) (c₀ c₁ : AdeleRing (𝓞 ℚ) ℚ) :
     Measurable fun p : ((AdelicGL 3 (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ) × AdeleRing (𝓞 ℚ) ℚ) =>
@@ -1784,7 +1778,7 @@ private theorem measurable_upperUnipotent3_mul :
       => (![p.1.1.2, 0] : Fin 2 → AdeleRing (𝓞 ℚ) ℚ) := by
     refine measurable_pi_lambda _ fun i => ?_
     fin_cases i
-    · simpa using measurable_fst.fst.snd
+    · exact measurable_fst.fst.snd
     · simp
   exact (measurable_radicalP21.comp hv1).mul ((measurable_radicalP12.comp hv2).mul measurable_fst.fst.fst)
 
@@ -1845,8 +1839,7 @@ private theorem isFundamentalDomain_iUnion_rep {ι : Type} [Countable ι] (Γ' �
     (Ω : Set (AdelicGL 3 (𝓞 ℚ) ℚ)) (hΩ : IsFundamentalDomain Γ Ω (NumberField.AdelicHaar.adelicGLHaar (Fin 3) (𝓞 ℚ)
         ℚ)) (ρ : ι → AdelicGL 3 (𝓞 ℚ) ℚ) (hρ : ∀ i, ρ i ∈ Γ)
     (huniq : ∀ γ ∈ Γ, ∃! i, ρ i * γ ∈ Γ') :
-    IsFundamentalDomain Γ' (⋃ i, ρ i • Ω) (NumberField.AdelicHaar.adelicGLHaar (Fin 3) (𝓞 ℚ) ℚ) := by
-  exact isFundamentalDomain_iUnion_smul_of_le hle hΩ ρ hρ huniq
+    IsFundamentalDomain Γ' (⋃ i, ρ i • Ω) (NumberField.AdelicHaar.adelicGLHaar (Fin 3) (𝓞 ℚ) ℚ) := isFundamentalDomain_iUnion_smul_of_le hle hΩ ρ hρ huniq
 
 private theorem setLIntegral_tsum_rep_eq {ι : Type} [Countable ι] (Γ' Γ : Subgroup (AdelicGL 3 (𝓞 ℚ) ℚ))
     (Ω : Set (AdelicGL 3 (𝓞 ℚ) ℚ)) (hΩ : IsFundamentalDomain Γ Ω (NumberField.AdelicHaar.adelicGLHaar (Fin 3) (𝓞 ℚ)
@@ -1896,8 +1889,7 @@ private theorem slabWeight_radicalP21_mul (Φ : (Fin 3 → AdeleRing (𝓞 ℚ) 
 
 private theorem slabWeight_radicalP12_mul (Φ : (Fin 3 → AdeleRing (𝓞 ℚ) ℚ) → ℂ) (σ : ℝ) (v : Fin 2 → AdeleRing (𝓞 ℚ)
     ℚ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
-    slabWeight Φ σ (radicalP12 v * g) = slabWeight Φ σ g := by
-  exact slabWeight_unipotent_mul Φ σ ((WhittakerBlock.mem_unipotentSubgroup3_iff _).2 ⟨v 0, 0, v 1, rfl⟩) g
+    slabWeight Φ σ (radicalP12 v * g) = slabWeight Φ σ g := slabWeight_unipotent_mul Φ σ ((WhittakerBlock.mem_unipotentSubgroup3_iff _).2 ⟨v 0, 0, v 1, rfl⟩) g
 
 end
 
@@ -1963,8 +1955,8 @@ private theorem radicalP21_injective : Function.Injective fun v : Fin 2 → Adel
   have h1 := congrArg (fun u : AdelicGL 3 (𝓞 ℚ) ℚ => (u : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 1 2) h
   simp only [radicalP21_coe] at h0 h1
   fin_cases i
-  · simpa using h0
-  · simpa using h1
+  · exact h0
+  · exact h1
 
 private theorem radicalP21_mem_mirabolicRat {l : Fin 2 → AdeleRing (𝓞 ℚ) ℚ}
     (hl : l ∈ AddSubgroup.pi Set.univ fun _ : Fin 2 => (NumberField.AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)) :
@@ -2106,7 +2098,7 @@ private theorem setLIntegral_eq_setLIntegral_boxAverage_radical (ω : (AdeleRing
     have hk : Measurable fun x : (Fin 2 → AdeleRing (𝓞 ℚ) ℚ) => (‖F (radicalP21 x * g)‖₊ : ℝ≥0∞) ^ 2 :=
       ((hFm.comp (measurable_radicalP21_mul g)).nnnorm.coe_nnreal_ennreal.pow_const 2)
     rw [hiter _ hk]
-    simp only [boxMeasure, ProbabilityTheory.cond, lintegral_smul_measure, smul_eq_mul]
+    simp only [ProbabilityTheory.cond, lintegral_smul_measure, smul_eq_mul]
     rw [lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hV0), ← mul_assoc, ← ENNReal.mul_inv (Or.inl hV0) (Or.inl
         hVtop),
       ← pow_two]
@@ -2163,7 +2155,7 @@ private theorem radicalP12_injective : Function.Injective fun v : Fin 2 → Adel
   simp only [radicalP12_coe] at h0 h1
   fin_cases i
   · simpa using h0
-  · simpa using h1
+  · exact h1
 
 private theorem radicalP12_mem_secondRowStabilizerRat {l : Fin 2 → AdeleRing (𝓞 ℚ) ℚ} (hl : l ∈ (AddSubgroup.pi
     Set.univ fun _ : Fin 2 => ((NumberField.AdeleRing.principalSubgroup (𝓞 ℚ) ℚ)))) :
@@ -2173,11 +2165,11 @@ private theorem radicalP12_mem_secondRowStabilizerRat {l : Fin 2 → AdeleRing (
   refine ⟨Subgroup.subset_closure ⟨?_, ?_, ?_⟩, ⟨radicalP12 q, ?_⟩⟩
   · funext j
     fin_cases j <;> simp [radicalP12_coe]
-  · simp [radicalP12_coe]
-  · simp [radicalP12_coe]
+  · simp
+  · simp
   · apply Units.ext
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [globalPointsGL, radicalP12_coe, hq]
+    fin_cases i <;> fin_cases j <;> simp [globalPointsGL, hq]
 
 private def conjMatrix (γ : Matrix.GeneralLinearGroup (Fin 3) ℚ) : Matrix (Fin 2) (Fin 2) ℚ :=
   !![(γ : Matrix (Fin 3) (Fin 3) ℚ) 0 0, 0;
@@ -2198,15 +2190,15 @@ private theorem mul_radicalP12_eq (γ : Matrix.GeneralLinearGroup (Fin 3) ℚ)
   have h20 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 0 = 0
       := by
     have := congrFun hrow 0
-    simpa using this
+    exact this
   have h21 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 1 = 0
       := by
     have := congrFun hrow 1
-    simpa using this
+    exact this
   have h22 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 2 2 = 1
       := by
     have := congrFun hrow 2
-    simpa using this
+    exact this
   have h00 : ((globalPointsGL 3 (𝓞 ℚ) ℚ γ : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 0 0 =
       algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) ((γ : Matrix (Fin 3) (Fin 3) ℚ) 0 0) :=
     globalPointsGL_apply γ 0 0
@@ -2216,7 +2208,7 @@ private theorem mul_radicalP12_eq (γ : Matrix.GeneralLinearGroup (Fin 3) ℚ)
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, radicalP12_coe, conjMatrix, h10, h11, h20, h21, h22,
+    simp [Matrix.mul_apply, Fin.sum_univ_three, radicalP12_coe, conjMatrix, h10, h11, h20, h21, h22,
         h00,
       h12] <;>
     ring
@@ -2303,7 +2295,7 @@ private theorem setLIntegral_eq_setLIntegral_boxAverage_unipotent (ω : (AdeleRi
   have hνT : (Measure.pi fun _ : Fin 2 => (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ)) (Set.univ.pi fun _ : Fin 2
       => (AdelicBox.adelicBox ℚ)) = (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ) ^ 2 := by
     rw [Measure.pi_pi]
-    simp [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    simp [Finset.card_univ, Fintype.card_fin]
 
   have hconst : ∀ (g : AdelicGL 3 (𝓞 ℚ) ℚ) (x z : AdeleRing (𝓞 ℚ) ℚ), levelOneIntegrand F Φ σ (radicalP12 ![x, z] *
       g) =
@@ -2402,7 +2394,7 @@ private theorem unipotentRat_le_secondRowStabilizerRat : unipotentRat ≤ second
   obtain ⟨x, y, z, rfl⟩ := (WhittakerBlock.mem_unipotentSubgroup3_iff δ).1 hδ.1
   refine ⟨Subgroup.subset_closure ⟨?_, ?_, ?_⟩, hδ.2⟩
   · funext j
-    fin_cases j <;> simp [upperUnipotent3_coe]
+    fin_cases j <;> simp
   · simp [upperUnipotent3_coe]
   · simp [upperUnipotent3_coe]
 

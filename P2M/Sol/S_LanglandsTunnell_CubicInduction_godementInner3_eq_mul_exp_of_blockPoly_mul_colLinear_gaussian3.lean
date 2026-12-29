@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_colHarmonic_pow_mul_gaussian_mul_fourierChar_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_godementInner3_eq_mul_exp_of_blockPoly_mul_colLinear_gaussian3
 
 set_option autoImplicit false
@@ -60,13 +65,13 @@ def N23 (v : Fin 2 → ℝ) : Matrix (Fin 2) (Fin 3) ℝ :=
               fun b => (1 : Matrix (Fin 3) (Fin 3) ℝ) 1 b + v 1 * (1 : Matrix (Fin 3) (Fin 3) ℝ) 2 b]
 
 theorem mul_N23_zero (i : Fin 2) : (E * N23 v) i 0 = E i 0 := by
-  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  simp [N23, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_N23_one (i : Fin 2) : (E * N23 v) i 1 = E i 1 := by
-  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  simp [N23, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem mul_N23_two (i : Fin 2) : (E * N23 v) i 2 = (E.mulVec v) i := by
-  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.mulVec, dotProduct]
+  simp [N23, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct]
 
 theorem mul_N23_castSucc (i j : Fin 2) : (E * N23 v) i (Fin.castSucc j) = E i j := by
   fin_cases j
@@ -127,11 +132,11 @@ theorem fourier_linear (c₀ c₁ : ℂ) (ξ : Fin 2 → ℝ) :
           (Real.exp (-(Real.pi * ∑ i : Fin 2, u i ^ 2)) : ℂ) *
           Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i : Fin 2, ξ i * u i : ℝ) : ℂ)))) := by
     funext u
-    simp only [hα, hβ, Complex.ofReal_one, Complex.ofReal_neg]
+    simp only [hα, Complex.ofReal_one, Complex.ofReal_neg]
     linear_combination (c₁ * ((u 1 : ℝ) : ℂ) * (Real.exp (-(Real.pi * ∑ i : Fin 2, u i ^ 2)) : ℂ) *
       Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i : Fin 2, ξ i * u i : ℝ) : ℂ)))) * Complex.I_sq
   rw [hsplit, integral_add (ip.const_mul α) (im.const_mul β), integral_const_mul, integral_const_mul, ep, em]
-  simp only [hα, hβ, Complex.ofReal_one, Complex.ofReal_neg]
+  simp only [hα, Complex.ofReal_one, Complex.ofReal_neg]
   linear_combination (Complex.I * c₁ * ((ξ 1 : ℝ) : ℂ) * (Real.exp (-(Real.pi * ∑ i : Fin 2, ξ i ^ 2)) : ℂ)) * Complex.I_sq
 
 private theorem _root_.Ws23TateMLin.ofReal_one : ofReal (1 : ℝ) = 1 := (ofRealHom_apply 1).symm.trans (map_one ofRealHom)
@@ -171,7 +176,7 @@ theorem solution
     intro v
     have h : (E⁻¹.mulVec (E.mulVec v)) 1 = v 1 := by
       rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdetU, Matrix.one_mulVec]
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
+    simpa [Matrix.mulVec, dotProduct] using h
   set c₀ : ℂ := MvPolynomial.eval (fun v : Fin 2 × Fin 2 => ((E v.1 v.2 : ℝ) : ℂ)) p₀ with hc₀
   set c₁ : ℂ := MvPolynomial.eval (fun v : Fin 2 × Fin 2 => ((E v.1 v.2 : ℝ) : ℂ)) p₁ with hc₁
   set ξ : Fin 2 → ℝ := ![(a : ℝ) * ρ₀, (a : ℝ) * ρ₁] with hξ

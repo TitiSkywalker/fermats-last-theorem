@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_crossingSwap_chartHom
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_crossingSwap_chartHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_le_fixedSubring
 
 open ModularCurve ModularCurve.UVCrossingModel in

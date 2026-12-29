@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Mathlib.LinearAlgebra.Quotient.Pi
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_nonempty_E2I_equiv
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ theorem colB_eq_pi (a b : ℕ) :
     exact funext fun σ => (Submodule.mem_bot R).mp (hy σ (Set.mem_univ σ))
   · ext y
     simp only [Submodule.mem_map, DoubleComplex.colB, Submodule.mem_comap, Submodule.coe_subtype,
-      LinearMap.mem_range, Submodule.mem_pi, Set.mem_univ, true_implies, relAltHB, LinearEquiv.coe_toLinearMap]
+      LinearMap.mem_range, Submodule.mem_pi, Set.mem_univ, true_implies, LinearEquiv.coe_toLinearMap]
     have hptw : ∀ (z : LinearMap.ker ((D).dV a (b' + 1))), ker_dV_equiv p πZ K K' a (b' + 1) z = y →
         ∀ σ, biC_uncurry p πZ K K' a (b' + 1) z.1 σ = (y σ).1 :=
       fun z hzy σ => (ker_dV_equiv_apply_coe p πZ K K' a (b' + 1) z σ).symm.trans (congrArg (fun f => (f σ).1) hzy)
@@ -88,7 +94,7 @@ theorem colH_iso_intertwine (a b : ℕ) :
       = (relHPresheaf p πZ K' b).d K a ∘ₗ (colH_iso p πZ K K' a b).toLinearMap := by
   letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   refine LinearMap.ext fun z => z.inductionOn' fun x => funext fun σ => ?_
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, OModulePresheaf.d_apply]
+  simp only [LinearMap.comp_apply, OModulePresheaf.d_apply]
   refine (congrArg (Submodule.mkQ (relAltHB p πZ K' (K.inter σ) b))
       (Subtype.ext (a2 := (∑ j : Fin (a + 2), ((-1 : ℤ) ^ (j : ℕ)) •
         relResKer p πZ K' (K.inter_le_inter_face σ j) b (ker_dV_equiv p πZ K K' a b x (K.face σ j))))
@@ -127,8 +133,7 @@ theorem E2IB_map_eq (a b : ℕ) :
       = (relHPresheaf p πZ K' b).d K a' (colH_iso p πZ K K' a' b x) :=
     fun a' x => LinearMap.congr_fun (colH_iso_intertwine p πZ K K' a' b) x
   ext g
-  simp only [Submodule.mem_map, DoubleComplex.E₂IB, Submodule.mem_comap, Submodule.coe_subtype, LinearMap.mem_range,
-    LinearEquiv.coe_toLinearMap]
+  simp only [Submodule.mem_map, DoubleComplex.E₂IB, Submodule.mem_comap, Submodule.coe_subtype, LinearEquiv.coe_toLinearMap]
   constructor
   · rintro ⟨z, ⟨y, hy⟩, rfl⟩
     refine ⟨colH_iso p πZ K K' a b y, ?_⟩

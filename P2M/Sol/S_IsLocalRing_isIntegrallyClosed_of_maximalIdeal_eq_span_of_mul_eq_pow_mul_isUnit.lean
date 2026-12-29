@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot_of_isPrecomplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot_of_isPrecomplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isIntegrallyClosed_of_maximalIdeal_eq_span_of_mul_eq_pow_mul_isUnit
 
 set_option autoImplicit false
@@ -266,8 +270,7 @@ theorem liftOfIsAdicCompleteAux_compat (J : Ideal S) (θ : A →+* S) (x : S) (h
     (Ideal.Quotient.factorPow J hle).comp (liftOfIsAdicCompleteAux J θ x hx n) =
       liftOfIsAdicCompleteAux J θ x hx m := by
   ext F
-  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factorPow,
-    Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
+  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
   exact liftOfIsAdicComplete_sum_range_sub_sum_range_mem J θ x hx F hle
 
 end PowerSeries

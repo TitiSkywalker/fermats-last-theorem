@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_linearIndependent_coeffMap_of_linearIndependent
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem main (κ₀ K : Type) [Field κ₀] [Field K] (φ : κ₀ →+* K)
     intro i
     have h := congrArg Subtype.val (b.sum_repr ⟨c i, hcmem i⟩)
     rw [Submodule.coe_sum] at h
-    simp only [Submodule.coe_smul, hsmul] at h
+    simp only [hsmul] at h
     exact h.symm
 
   have hb : LinearIndependent κ₀ (fun k => (b k : K)) :=
@@ -53,7 +59,7 @@ theorem main (κ₀ K : Type) [Field κ₀] [Field K] (φ : κ₀ →+* K)
     have hrel : ∑ j, a j k • x j = 0 := by
       ext n
       rw [HahnSeries.coeff_sum, HahnSeries.coeff_zero]
-      simp only [HahnSeries.coeff_smul, smul_eq_mul]
+      simp only [HahnSeries.coeff_smul]
       exact hβ n k
     exact Fintype.linearIndependent_iff.mp hx (fun j => a j k) hrel i
   intro i

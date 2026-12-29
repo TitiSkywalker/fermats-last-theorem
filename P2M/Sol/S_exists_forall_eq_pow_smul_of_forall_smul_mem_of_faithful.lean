@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_forall_eq_pow_smul_of_forall_smul_mem_of_faithful
 
 set_option maxHeartbeats 1600000
@@ -77,7 +83,7 @@ theorem solution
   have hy_add : ∀ x x' : M, y (x + x') = y x + y x' := by
     intro x x'
     apply hinj
-    simp only [smul_add, ← hy, smul_add]
+    simp only [smul_add, ← hy]
   have hy_smul : ∀ (r : R) (x : M), y (r • x) = r • y x := by
     intro r x
     apply hinj

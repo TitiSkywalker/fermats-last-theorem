@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_forall_mem_nonunits_mem_asIdeal_of_mem_toBase
 
 set_option autoImplicit false
@@ -238,8 +243,8 @@ theorem exists_valuationSubring_branch (htj : Transcendental R j)
     have hsep' : Algebra.IsSeparable ↥(IntermediateField.adjoin K₀ ({j⁻¹} : Set F)) F := by rw [hadj]; exact hsep
     obtain ⟨V, hdvr, hsubI, hcen, hϖV, hG'⟩ :=
       exists_valuationSubring_of_mem R K₀ F j⁻¹ htj' hFD' hsep' ϖ hϖ y₀.asIdeal hyϖ
-    have hjiV : j⁻¹ ∈ V := by simpa [Polynomial.aeval_def] using (hG' Polynomial.X hX).1
-    have hjV : j ∈ V := by simpa [Polynomial.aeval_def] using (hG' Polynomial.X hX).2
+    have hjiV : j⁻¹ ∈ V := by simpa using (hG' Polynomial.X hX).1
+    have hjV : j ∈ V := by simpa using (hG' Polynomial.X hX).2
     have hsub : ∀ f : ↥(chartAlgFin R F j), (f : F) ∈ V := fun f =>
       chartAlg_singleton_le_valuationSubring (RingHom.id F) V j hjV (hRV' V hsubI) f f.2
     refine ⟨V, hdvr, hsub, hsubI, hϖV, gauss_inv V ϖ j hj0 hjV hjiV hG', ?_, ?_⟩

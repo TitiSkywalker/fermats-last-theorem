@@ -1,26 +1,30 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_add
-import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_finrank_span_residue_eq_finrank
-import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
-import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Theorems.Thm_AlgebraicCurve_Divisor_degree_eq_finrank_adjoin_of_eq_max_neg_ord
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_monic_coeff_natDegree_le_of_forall_valuationSubring
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_mul_min_ord_residue_le_of_monic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_add
+public import Theorems.Thm_AlgebraicCurve_RiemannGenusReachedAt_eq_of_ge
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_finrank_span_residue_eq_finrank
+public import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
+public import Theorems.Thm_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
+public import Theorems.Thm_AlgebraicCurve_Divisor_degree_eq_finrank_adjoin_of_eq_max_neg_ord
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_monic_coeff_natDegree_le_of_forall_valuationSubring
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_mul_min_ord_residue_le_of_monic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_residue_integralClosure_surjective_of_genusFF_eq
 attribute [-instance] AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.SemilinearAut.toRingAut_mul AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul
@@ -137,7 +141,7 @@ theorem mem_valuationSubring_of_mem_lSpace (x : F)
     refine (v.mem_iff_ord_nonneg hne).mpr ?_
     rw [v.ord_mul hf0 (inv_ne_zero (pow_ne_zero _ hx0)), v.ord_inv, ← zpow_natCast,
       v.ord_zpow]
-    nlinarith
+    linarith
 
 theorem exists_poleDivisor [HasPrincipalDivisors K F] {x : F} (hx : x ≠ 0) :
     ∃ D : Divisor K F, (∀ v : Place K F, D v = max 0 (-v.ord x)) ∧ ∀ v : Place K F, 0 ≤ D v := by
@@ -231,7 +235,7 @@ theorem exists_forall_degree_nsmul_sub_ell_eq [IsCurveOver K F] [Nonempty (Place
   obtain ⟨P, hP, hP0⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
   have hle : D₀ - P ≤ m • D := fun v => by
     have := (mem_lSpace_iff_ord.mp hfmem).resolve_left hf0 v
-    simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.coe_smul, Pi.smul_apply] at this ⊢
+    simp only [Finsupp.coe_sub, Pi.sub_apply, Pi.smul_apply] at this ⊢
     rw [hP v]
     linarith
   have h' : RiemannGenusReachedAt γ (D₀ - P) :=
@@ -314,7 +318,7 @@ theorem mem_of_mem_span (R : RegularProlongation A F Fbar) (V : Submodule L F) {
   | add h₁ h₂ _ _ ih₁ ih₂ =>
     obtain ⟨f₁, hf₁, rfl⟩ := ih₁
     obtain ⟨f₂, hf₂, rfl⟩ := ih₂
-    exact ⟨f₁ + f₂, by simpa using V.add_mem hf₁ hf₂, map_add _ _ _⟩
+    exact ⟨f₁ + f₂, V.add_mem hf₁ hf₂, map_add _ _ _⟩
   | smul κ h _ ih =>
     obtain ⟨f, hf, rfl⟩ := ih
     obtain ⟨α, hα⟩ := Ideal.Quotient.mk_surjective (I := maximalIdeal A) κ
@@ -455,7 +459,7 @@ theorem chart (R : RegularProlongation A F Fbar) (x : R.integers)
     exact mem_of_mem_span R _ hgS
 
   rcases eq_or_ne h 0 with rfl | hh0
-  · exact ⟨0, by simpa using isIntegral_zero, map_zero _⟩
+  · exact ⟨0, isIntegral_zero, map_zero _⟩
   let m₀ : ℕ := Db.support.sup fun w => (-(w.ord h)).toNat
   have hmem : h ∈ LSpace ((max m₀ m₁) • Db) := by
     refine mem_lSpace_iff_ord.mpr (Or.inr fun w => ?_)
@@ -478,7 +482,7 @@ theorem chart (R : RegularProlongation A F Fbar) (x : R.integers)
       have h3 : (m₀ : ℤ) ≤ ((max m₀ m₁ : ℕ) : ℤ) := by exact_mod_cast le_max_left _ _
       have h4 : (1 : ℤ) ≤ Db w := by rw [hDbw]; omega
       have h5 : (0 : ℤ) ≤ ((max m₀ m₁ : ℕ) : ℤ) := by positivity
-      nlinarith [mul_le_mul_of_nonneg_left h4 h5]
+      linarith [mul_le_mul_of_nonneg_left h4 h5]
   obtain ⟨f, hf, hfh⟩ := key (max m₀ m₁) (le_max_right _ _) h hmem
   exact ⟨f, isIntegral_adjoin_of_forall_valuationSubring (x : F) (f : F) fun V hV hxV =>
     (mem_valuationSubring_of_mem_lSpace (x : F) D hD _ hf V hV).1 hxV, hfh⟩

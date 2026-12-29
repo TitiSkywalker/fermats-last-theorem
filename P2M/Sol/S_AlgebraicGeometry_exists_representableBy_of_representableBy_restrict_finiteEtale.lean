@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_DescentAction
-import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_DescentAction
+public import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_representableBy_of_representableBy_restrict_finiteEtale
 
 set_option autoImplicit false

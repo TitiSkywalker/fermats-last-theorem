@@ -1,9 +1,15 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import P2M.Util
-import P2M.Sol.S_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
+module
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import P2M.Util
+public import P2M.Sol.S_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

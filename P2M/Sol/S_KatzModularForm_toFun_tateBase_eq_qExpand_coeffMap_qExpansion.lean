@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KatzModularForm_toFun_tateBase_eq_qExpand_coeffMap_qExpansion
 
 set_option autoImplicit false

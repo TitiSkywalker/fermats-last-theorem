@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_algHom_dualNumber_snd_ne_zero_of_sq_ne
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem solution
     rw [hf, hf, hf]
     apply TrivSqZeroExt.ext
     · simp [map_mul]
-    · simp [hleib, TrivSqZeroExt.snd_mul, smul_eq_mul]
+    · simp [hleib, TrivSqZeroExt.snd_mul]
       ring
   let φT : T →ₐ[Ω] DualNumber Ω := AlgHom.ofLinearMap f hf1 hfmul
   refine ⟨φT.comp πT, m₀, ?_⟩

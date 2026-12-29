@@ -1,7 +1,12 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_AdelicLevel
+public import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_unitIdele_over_idelicNorm_eq_one_and_apply_ne_one_of_ne
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -135,7 +140,7 @@ private theorem exists_valued_eq_one_pow_ne_one [CharZero F] (v : HeightOneSpect
   intro m hm hpow
   have h : x₀ ^ m = 1 := by
     have := congrArg (fun u : (v.adicCompletion F)ˣ => (u : v.adicCompletion F)) hpow
-    simpa using this
+    exact this
   rw [hx₀, ← map_pow, ← (algebraMap F (v.adicCompletion F)).map_one] at h
   have h' : a ^ m = 1 := (algebraMap F (v.adicCompletion F)).injective h
   rw [ha, ← Nat.cast_pow, Nat.cast_eq_one] at h'

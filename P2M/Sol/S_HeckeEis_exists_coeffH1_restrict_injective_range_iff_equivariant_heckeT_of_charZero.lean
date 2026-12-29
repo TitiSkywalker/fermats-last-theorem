@@ -1,12 +1,17 @@
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
-import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import P2M.Util
+module
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
+public import Theorems.Thm_HeckeEis_coresHom_eq_transfer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ private theorem exists_isCoprime_add_mul (a c m : ℤ) (n : ℕ) (hn : n ≠ 0) 
   have hkx' : (k : ℤ) ∣ x := Int.natCast_dvd.mpr hkx
   have hkP : (k : ℤ) ∣ c * m * ∏ p ∈ P, (p : ℤ) ↔ (k : ℤ) ∣ a := by
     rw [hx] at hkx'
-    exact ⟨fun h => by simpa using (Int.dvd_add_right h).mp (by rwa [add_comm] at hkx'),
+    exact ⟨fun h => (Int.dvd_add_right h).mp (by rwa [add_comm] at hkx'),
       fun h => (Int.dvd_add_right h).mp hkx'⟩
   have hkprime : Prime (k : ℤ) := Nat.prime_iff_prime_int.mp hk
   by_cases hka : (k : ℤ) ∣ a
@@ -156,7 +161,7 @@ private theorem exists_coeffCocycles_restrict_eq (ρ : Representation K Γ V) (�
       induction c using QuotientGroup.induction_on with
       | H r =>
         rw [MulAction.Quotient.smul_mk, QuotientGroup.eq, smul_eq_mul, mul_inv_rev]
-        simpa only [inv_inv, mul_assoc] using Subgroup.Normal.conj_mem inferInstance _ (Γ'.inv_mem x.2) r⁻¹
+        simpa only [inv_inv] using Subgroup.Normal.conj_mem inferInstance _ (Γ'.inv_mem x.2) r⁻¹
     have hterm : ∀ c : Γ ⧸ Γ',
         ρ ((x : Γ) • c).out (f (Additive.ofMul (HeckeEis.transferAux Γ' x c))) = f (Additive.ofMul x) := by
       intro c
@@ -468,7 +473,7 @@ private theorem exists_mem_ker_mk_eq (ℓ : ℕ) [NeZero ℓ] (hℓ : Nat.Coprim
     have hE : ((ρ * (⟨k₁, hk₁Γ⟩ * ⟨k₂, hk₂Γ⟩) : CongruenceSubgroup.Gamma0 N) :
         Matrix.SpecialLinearGroup (Fin 2) ℤ) 0 1 = (a + b * m * y₀) * (m * (-(u * b))) + b := by
       simp only [Subgroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
-      simp [k₁, k₂, Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
+      simp [k₁, k₂, Matrix.mul_apply, Fin.sum_univ_two, ha]
       ring
     rw [hE]
     exact Dvd.intro (b * v) (by linear_combination b * huv)
@@ -542,7 +547,7 @@ private theorem coeffHeckeFun_apply_eq (K : Type) [Field K] {Wc : Type} [AddComm
         obtain ⟨x₀, rfl⟩ : ∃ x₀ : ↥red.ker, e x₀ = g := ⟨e.symm g, e.apply_symm_apply g⟩
         refine ⟨QuotientGroup.mk (x₀ : Gamma0 N), ?_⟩
         rw [hβc, QuotientGroup.eq, ← map_inv, ← map_mul, hU]
-        simp only [Subgroup.coe_mul, Subgroup.coe_inv]
+        simp only [Subgroup.coe_mul]
         exact QuotientGroup.eq.mp (hys _)
   set Β := Equiv.ofBijective β hβ_bij with hΒdef
   have hΒc : ∀ c, Β c = β c := fun c => rfl
@@ -574,7 +579,7 @@ private theorem coeffHeckeFun_apply_eq (K : Type) [Field K] {Wc : Type} [AddComm
     hs (fun g c => mul_inv_cancel_left _ _) z.2
   obtain ⟨v, hv⟩ := (HeckeEis.mem_coeffCoboundaries_iff (W.comp red) _).mp hcob
   have hvy := congrFun hv (y : Gamma0 N)
-  simp only [Pi.sub_apply, hρ _ y.2, Module.End.one_apply, sub_self] at hvy
+  simp only [hρ _ y.2, Module.End.one_apply, sub_self] at hvy
   have hL : HeckeEis.coeffHeckeFun N ℓ (W.comp red) a z y =
       a (∑ c : Gamma0 N ⧸ HeckeEis.heckeUpper N ℓ, (z : Gamma0 N → Wc) (HeckeEis.heckeConj N ℓ
         ⟨((st ((y : Gamma0 N) • c) : ↥red.ker) : Gamma0 N)⁻¹ * (y * (st c : ↥red.ker)), ht_mem y c⟩)) := by

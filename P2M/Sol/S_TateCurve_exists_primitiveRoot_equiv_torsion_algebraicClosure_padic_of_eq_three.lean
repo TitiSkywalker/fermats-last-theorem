@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
-import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
+public import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_exists_primitiveRoot_equiv_torsion_algebraicClosure_padic_of_eq_three
 attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
 
@@ -603,7 +606,7 @@ variable {K₂ : Type*} [NontriviallyNormedField K₂] [IsUltrametricDist K₂]
 theorem map_tsum_of_summable₂ {ι : Type*} (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {f : ι → K₁}
     (hf : Summable f) : σ (∑' i, f i) = ∑' i, σ (f i) := by
   have h := hf.hasSum.map σ hσ.continuous
-  simpa [Function.comp] using h.tsum_eq.symm
+  simpa using h.tsum_eq.symm
 
 theorem map_term₂ (σ : K₁ →+* K₂) (q : K₁) (c : ℕ → ℕ) (n : ℕ) :
     σ (term c q n) = term c (σ q) n := by
@@ -624,7 +627,7 @@ theorem map_curve₂ (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {q : K₁} (h
   have h6 : σ (a₆ q) = a₆ (σ q) := by
     simp only [a₆, map_neg]
     exact congrArg Neg.neg (map_coeffSum₂ σ hσ hq _)
-  ext <;> simp [curve, WeierstrassCurve.map, h4, h6]
+  ext <;> simp [curve, h4, h6]
 
 end MapCurve
 
@@ -757,7 +760,7 @@ theorem exists_primitiveRoot_equiv_torsion_algebraicClosure_padic_of_eq_three
   let zm : (ZMod p × ZMod p) ≃+ (Fin p × Fin p) :=
     { toFun := fun a => (⟨a.1.val, a.1.val_lt⟩, ⟨a.2.val, a.2.val_lt⟩)
       invFun := fun i => ((i.1 : ZMod p), (i.2 : ZMod p))
-      left_inv := fun a => by ext <;> simp [ZMod.natCast_val, ZMod.cast_id']
+      left_inv := fun a => by ext <;> simp [ZMod.cast_id']
       right_inv := fun i => by
         ext <;> simp only [ZMod.val_natCast_of_lt (Fin.isLt _)]
       map_add' := fun a b => by
@@ -831,7 +834,7 @@ theorem exists_primitiveRoot_equiv_torsion_algebraicClosure_padic_of_eq_three
     have hnsmul_val : ∀ (n : ℕ) (x : ZMod p), (n • x).val = (n * x.val) % p := by
       intro n x
       induction n with
-      | zero => simp [Nat.zero_mod]
+      | zero => simp
       | succ m ih =>
         rw [succ_nsmul, ZMod.val_add, ih, Nat.succ_mul, Nat.mod_add_mod]
     have hval : (e • i + c • j).val = (e * i.val + c * j.val) % p := by

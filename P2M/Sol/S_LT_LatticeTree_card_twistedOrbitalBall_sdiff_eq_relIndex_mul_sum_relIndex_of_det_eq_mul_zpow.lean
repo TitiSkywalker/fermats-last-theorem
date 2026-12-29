@@ -1,19 +1,22 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_LatticeTreeBaseChange
-import Mathlib.Algebra.Group.Pointwise.Set.Basic
-import Definitions.Def_LatticeTreeOrbital
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Group.Subgroup.Actions
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.RingTheory.Ideal.Quotient.Index
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_LatticeTreeBaseChange
+public import Mathlib.Algebra.Group.Pointwise.Set.Basic
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Group.Subgroup.Actions
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.RingTheory.Ideal.Quotient.Index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_card_twistedOrbitalBall_sdiff_eq_relIndex_mul_sum_relIndex_of_det_eq_mul_zpow
 
 set_option autoImplicit false
@@ -30,7 +33,7 @@ variable {G V : Type} [Group G] [MulAction G V]
 private theorem unitCount_stabilizer_eq_subgroupOf (T : Subgroup G) (v : V) :
     stabilizer T v = (stabilizer G v).subgroupOf T := by
   ext t
-  simp only [mem_stabilizer_iff, Subgroup.mem_subgroupOf]
+  simp only [Subgroup.mem_subgroupOf]
   exact Iff.rfl
 
 private theorem unitCount_ncard_orbit (T : Subgroup G) (v : V) :
@@ -145,7 +148,7 @@ variable {G : Type} [Group G]
 private theorem unitCount_subgroupOf_inf_of_le {P T B : Subgroup G} (hB : B ≤ T) :
     (P ⊓ T).subgroupOf B = P.subgroupOf B := by
   ext x
-  simp only [Subgroup.mem_subgroupOf, Subgroup.mem_inf]
+  simp only [Subgroup.mem_subgroupOf]
   exact ⟨fun h => h.1, fun h => ⟨h, hB x.2⟩⟩
 
 private theorem unitCount_relIndex_eq_of_split {P Tc B : Subgroup G} (hTcB : Tc ≤ B)
@@ -1362,13 +1365,13 @@ private theorem mem_latticeMap_diagFst_stdLattice {x : Kˣ} {v : Fin 2 → K} :
   constructor
   · rintro ⟨w, hw, rfl⟩
     rw [diagFst_mulVec]
-    exact ⟨⟨w 0, hw 0, by simp⟩, by simpa using hw 1⟩
+    exact ⟨⟨w 0, hw 0, by simp⟩, hw 1⟩
   · rintro ⟨⟨w0, hw0, hw0'⟩, h1⟩
     refine ⟨![w0, v 1], ?_, ?_⟩
     · intro i
       fin_cases i
-      · simpa using hw0
-      · simpa using h1
+      · exact hw0
+      · exact h1
     · rw [diagFst_mulVec]
       funext i
       fin_cases i
@@ -1382,7 +1385,7 @@ private theorem single_one_mem_latticeMap_diagFst (x : Kˣ) :
   rw [mem_latticeMap_diagFst_stdLattice]
   refine ⟨⟨0, h0, ?_⟩, ?_⟩
   · simp
-  · simpa using h1
+  · exact h1
 
 private theorem act_scalarGL_eq (x : Kˣ) (v : Vertex R K) : Vertex.act (scalarGL x) v = v :=
   isFixedVertex_scalarGL x v
@@ -1433,7 +1436,7 @@ private theorem pow_smul_single_zero_mem_latticeMap_diagFst {ϖ : R} (hϖ : ϖ �
   have h1 : IsLocalization.IsInteger R (1 : K) := IsLocalization.isInteger_one
   rw [mem_latticeMap_diagFst_stdLattice]
   refine ⟨⟨1, h1, ?_⟩, ?_⟩
-  · simp [Algebra.smul_def, unitOfNeZero_coe]
+  · simp [Algebra.smul_def]
   · simpa using h0
 
 private theorem exists_zpow_mul_unitsMap {ϖ : R} (hϖ : Irreducible ϖ)
@@ -1480,8 +1483,8 @@ private theorem dl_eq_scalarGL_mul_diagFst {ϖ : R} (hϖ : Irreducible ϖ) (b : 
   congr 1
   funext i
   fin_cases i
-  · simp [zpow_add₀ hπ, Units.val_zpow_eq_zpow_val, unitOfNeZero_coe]
-  · simp [Units.val_zpow_eq_zpow_val, unitOfNeZero_coe]
+  · simp [zpow_add₀ hπ, Units.val_zpow_eq_zpow_val]
+  · simp [Units.val_zpow_eq_zpow_val]
 
 variable [IsDomain R]
 
@@ -1549,8 +1552,8 @@ private theorem latticeWithin_diagFst {ϖ : R} (hϖ : ϖ ≠ 0) (n : ℕ) :
     exact IsLocalization.isInteger_mul hc hw
   intro i
   fin_cases i
-  · simpa using h0
-  · simpa using h1
+  · exact h0
+  · exact h1
 
 private theorem isWithin_act_diagFst {ϖ : R} (hϖ : ϖ ≠ 0) (n : ℕ) :
     Vertex.IsWithin (unitOfNeZero (K := K) hϖ) n (stdVertex R K)
@@ -1677,16 +1680,16 @@ private theorem exists_latticeMap_eq_of_mem_primSandwich {ϖ : R} (hϖ : Irreduc
         simpa using hr.neg
       · intro i
         fin_cases i
-        · simpa using hri
-        · simpa using hd
+        · exact hri
+        · exact hd
     · obtain ⟨a, ha⟩ := (hxstd 0 : IsLocalization.IsInteger R (x 0))
       refine ⟨Matrix.of ![![1, a], ![0, r]], ?_, ?_⟩
       · rw [Matrix.det_fin_two_of]
         simpa using hr
       · intro i
         fin_cases i
-        · simpa using ha
-        · simpa using hri
+        · exact ha
+        · exact hri
   obtain ⟨u₀, rfl⟩ := (Matrix.isUnit_iff_isUnit_det A).mpr hAdet
   obtain ⟨u, huR, hustd, hux⟩ : ∃ u : Matrix.GeneralLinearGroup (Fin 2) K,
       u ∈ (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range ∧

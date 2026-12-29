@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_powerSeries_subst_eq_zero_of_sub_drinfeld_mem_pow
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ theorem VB.mul {n n' : ℕ} {x y : PowerSeries k} (hx : VB n x) (hy : VB n' y) :
     rw [hy p.2 h2, mul_zero]
 
 theorem VB.pow {n : ℕ} {x : PowerSeries k} (hx : VB n x) : ∀ j : ℕ, VB (n * j) (x ^ j)
-  | 0 => by simpa using (VB.zero_le (x := (1 : PowerSeries k)))
+  | 0 => (VB.zero_le (x := (1 : PowerSeries k)))
   | j + 1 => by
     rw [pow_succ, Nat.mul_succ]
     exact VB.mul (VB.pow hx j) hx
@@ -150,8 +156,8 @@ theorem VB.subst_of_le_order {N : ℕ} {f : MvPowerSeries (Fin 2) k} (hf : (N : 
   have h1 : (1 : ℕ∞) ≤ ⨅ i, MvPowerSeries.order (Sb ψ i) := by
     refine le_iInf (fun i => ?_)
     refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun l => l.elim0) j) i
-    · simpa [Sb] using hX
-    · simpa [Sb] using hψ1
+    · simpa using hX
+    · simpa using hψ1
   have hord : (N : ℕ∞) ≤ MvPowerSeries.order (Φ f ψ) := by
     refine le_trans ?_ (le_order_subst (hasSubst_Sb hψ) f)
     calc (N : ℕ∞) ≤ f.order := hf
@@ -198,7 +204,7 @@ theorem VB.perturb {f : MvPowerSeries (Fin 2) k}
   haveI : CharP (PowerSeries k) q := by
     refine charP_of_injective_algebraMap (R := k) (A := PowerSeries k) (fun a b h => ?_) q
     have := congrArg PowerSeries.constantCoeff h
-    simpa using this
+    exact this
   have hfrob : φ' ^ q = φ ^ q + (PowerSeries.C δ * PowerSeries.X ^ n) ^ q := by
     rw [hφ'def]; exact add_pow_char _ _ q
   have key : Φ f φ' - Φ f φ + PowerSeries.C δ * PowerSeries.X ^ (n + q) =

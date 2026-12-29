@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_factored
 
 namespace WeierstrassCurve
@@ -10,7 +16,7 @@ p2m_open "WeierstrassCurve.VariableChange"
 
 private lemma toShortNF_u' {R : Type*} [CommRing R] [Invertible (2:R)] [Invertible (3:R)]
     (W : WeierstrassCurve R) : W.toShortNF.u = 1 := by
-  simp [toShortNF, toCharNeTwoNF, VariableChange.mul_def]
+  simp [toShortNF, VariableChange.mul_def]
 
 private lemma j_eq_1728_of_c₆_eq_zero' {F : Type*} [Field F] (E : WeierstrassCurve F)
     [E.IsElliptic] (h : E.c₆ = 0) : E.j = 1728 := by
@@ -130,19 +136,19 @@ theorem _root_.P2MW.S_WeierstrassCurve_exists_variableChange_map_of_j_eq_of_sq_f
     refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
     · simp only [variableChange_a₁, map_a₁, ES.a₁_of_isShortNF, ES'.a₁_of_isShortNF, map_zero]
       ring
-    · simp only [variableChange_a₂, map_a₂, map_a₁, ES.a₂_of_isShortNF, ES'.a₂_of_isShortNF,
+    · simp only [variableChange_a₂, map_a₂, ES.a₂_of_isShortNF, ES'.a₂_of_isShortNF,
         ES.a₁_of_isShortNF, map_zero]
       ring
     · simp only [variableChange_a₃, map_a₃, map_a₁, ES.a₃_of_isShortNF, ES'.a₃_of_isShortNF,
-        ES.a₁_of_isShortNF, map_zero]
+        map_zero]
       ring
     · simp only [variableChange_a₄, map_a₄, map_a₃, map_a₂, map_a₁, ES.a₃_of_isShortNF,
-        ES.a₂_of_isShortNF, ES.a₁_of_isShortNF, map_zero, Units.val_inv_eq_inv_val,
+        ES.a₂_of_isShortNF, ES.a₁_of_isShortNF, Units.val_inv_eq_inv_val,
         Units.val_mk0, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
       ring_nf
       rw [← hu4, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hs0, one_pow, one_mul]
     · simp only [variableChange_a₆, map_a₆, map_a₄, map_a₃, map_a₂, map_a₁, ES.a₃_of_isShortNF,
-        ES.a₂_of_isShortNF, ES.a₁_of_isShortNF, map_zero, Units.val_inv_eq_inv_val,
+        ES.a₂_of_isShortNF, ES.a₁_of_isShortNF, Units.val_inv_eq_inv_val,
         Units.val_mk0, mul_zero, zero_mul, sub_zero, add_zero, zero_add]
       ring_nf
       rw [← hu6, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ hs0, one_pow, one_mul]

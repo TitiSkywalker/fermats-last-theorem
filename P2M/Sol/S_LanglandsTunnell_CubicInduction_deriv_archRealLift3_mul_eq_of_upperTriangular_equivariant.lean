@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_deriv_archRealLift3_mul_eq_of_upperTriangular_equivariant
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem solution
     rw [hcast]
     have h1 : HasDerivAt (fun w : ℂ => (1 : ℂ) + w) 1 ((0 : ℝ) : ℂ) := (hasDerivAt_id _).const_add 1
     have h2 : HasDerivAt (fun w : ℂ => ((1 : ℂ) + w) ^ z) (z * ((1 : ℂ) + ((0 : ℝ) : ℂ)) ^ (z - 1) * 1) ((0 : ℝ) : ℂ) :=
-      h1.cpow_const (by simp [Complex.one_mem_slitPlane])
+      h1.cpow_const (by simp)
     have h2' : HasDerivAt (fun s : ℝ => ((1 : ℂ) + (s : ℂ)) ^ z) (z * ((1 : ℂ) + ((0 : ℝ) : ℂ)) ^ (z - 1) * 1) 0 :=
       h2.comp_ofReal
     have h3 := h2'.mul_const (F g)

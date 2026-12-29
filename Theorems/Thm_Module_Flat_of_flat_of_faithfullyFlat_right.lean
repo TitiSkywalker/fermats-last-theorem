@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import P2M.Util
-import P2M.Sol.S_Module_Flat_of_flat_of_faithfullyFlat_right
+module
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import P2M.Util
+public import P2M.Sol.S_Module_Flat_of_flat_of_faithfullyFlat_right
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

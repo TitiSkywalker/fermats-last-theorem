@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Bialgebra_counit_comp_algEquiv_of_comul_compat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Bialgebra_counit_comp_algEquiv_of_comul_compat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_antipode_comp_algEquiv_of_comul_compat
 
 open scoped TensorProduct
@@ -37,7 +42,7 @@ theorem solution
       generalize (Δ x) = y
       induction y using TensorProduct.induction_on with
       | zero => simp
-      | tmul a c => simp [TensorProduct.map_tmul, LinearMap.rTensor_tmul]
+      | tmul a c => simp [LinearMap.rTensor_tmul]
       | add u v hu hv => simp only [map_add, hu, hv]
     have hR : conv f (conv g h) x
         = μ ((μ.lTensor H₁) ((TensorProduct.map f (TensorProduct.map g h))
@@ -47,11 +52,11 @@ theorem solution
       generalize (Δ x) = y
       induction y using TensorProduct.induction_on with
       | zero => simp
-      | tmul a c => simp [TensorProduct.map_tmul, LinearMap.lTensor_tmul]
+      | tmul a c => simp [LinearMap.lTensor_tmul]
       | add u v hu hv => simp only [map_add, hu, hv]
     rw [hL, hR]
     have hcoassoc := congrFun (congrArg DFunLike.coe (Coalgebra.coassoc (R := K) (A := H₁))) x
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hcoassoc
+    simp only [LinearMap.comp_apply] at hcoassoc
     rw [show (Δ.lTensor H₁) (Δ x)
           = (TensorProduct.assoc K H₁ H₁ H₁) ((Δ.rTensor H₁) (Δ x)) from hcoassoc.symm]
     generalize ((Δ.rTensor H₁) (Δ x)) = w
@@ -69,7 +74,7 @@ theorem solution
 
   have conv_one_left : ∀ (f : H₁ →ₗ[K] H₁), conv ηε f = f := by
     intro f; ext x
-    simp only [conv, ηε, μ, Δ, LinearMap.comp_apply]
+    simp only [conv, ηε, μ, LinearMap.comp_apply]
     have hdec : (TensorProduct.map ((Algebra.linearMap K H₁).comp Coalgebra.counit) f)
           (Coalgebra.comul (R := K) x)
         = (f.lTensor H₁) (((Algebra.linearMap K H₁).rTensor H₁)
@@ -77,7 +82,7 @@ theorem solution
       generalize (Coalgebra.comul (R := K) x : H₁ ⊗[K] H₁) = y
       induction y using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [TensorProduct.map_tmul, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
+      | tmul a b => simp [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
       | add u v hu hv => simp only [map_add, hu, hv]
     rw [hdec]
     have hax := congrFun (congrArg DFunLike.coe
@@ -85,10 +90,10 @@ theorem solution
     simp only [LinearMap.comp_apply] at hax
     rw [hax]
     simp [TensorProduct.mk_apply, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul,
-          Algebra.linearMap_apply, map_one, LinearMap.mul'_apply, one_mul]
+          Algebra.linearMap_apply, LinearMap.mul'_apply, one_mul]
   have conv_one_right : ∀ (f : H₁ →ₗ[K] H₁), conv f ηε = f := by
     intro f; ext x
-    simp only [conv, ηε, μ, Δ, LinearMap.comp_apply]
+    simp only [conv, μ, Δ, LinearMap.comp_apply]
     have hdec : (TensorProduct.map f ((Algebra.linearMap K H₁).comp Coalgebra.counit))
           (Coalgebra.comul (R := K) x)
         = (f.rTensor H₁) (((Algebra.linearMap K H₁).lTensor H₁)
@@ -96,7 +101,7 @@ theorem solution
       generalize (Coalgebra.comul (R := K) x : H₁ ⊗[K] H₁) = y
       induction y using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [TensorProduct.map_tmul, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul]
+      | tmul a b => simp [TensorProduct.map_tmul, LinearMap.rTensor_tmul]
       | add u v hu hv => simp only [map_add, hu, hv]
     rw [hdec]
     have hax := congrFun (congrArg DFunLike.coe
@@ -104,10 +109,10 @@ theorem solution
     simp only [LinearMap.comp_apply] at hax
     rw [hax]
     simp [TensorProduct.mk_apply, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul,
-          Algebra.linearMap_apply, map_one, LinearMap.mul'_apply, mul_one, LinearMap.flip_apply]
+          Algebra.linearMap_apply, LinearMap.mul'_apply, mul_one, LinearMap.flip_apply]
 
   have hS₁_right : conv LinearMap.id S₁ = ηε := by
-    simp only [conv, S₁, ηε, μ, Δ]
+    simp only [conv, S₁, μ, Δ]
     rw [show TensorProduct.map LinearMap.id (HopfAlgebra.antipode K (A := H₁))
           = (HopfAlgebra.antipode K (A := H₁)).lTensor H₁ from by
         ext a b; simp [TensorProduct.map_tmul, LinearMap.lTensor_tmul]]
@@ -115,7 +120,7 @@ theorem solution
 
   have hS'_left : conv S' LinearMap.id = ηε := by
     ext x
-    simp only [conv, ηε, μ, Δ, LinearMap.comp_apply, Algebra.linearMap_apply]
+    simp only [conv, ηε, Δ, LinearMap.comp_apply, Algebra.linearMap_apply]
     apply φ.injective
     rw [φ.commutes]
 
@@ -125,7 +130,7 @@ theorem solution
       intro z
       induction z using TensorProduct.induction_on with
       | zero => simp
-      | tmul a b => simp [LinearMap.mul'_apply, TensorProduct.map_tmul, map_mul]
+      | tmul a b => simp [LinearMap.mul'_apply, TensorProduct.map_tmul]
       | add u v hu hv => simp only [map_add, hu, hv]
     rw [hφmul]
     have hcomp : ∀ z : H₁ ⊗[K] H₁,
@@ -137,7 +142,7 @@ theorem solution
       | zero => simp
       | tmul a b =>
         simp only [TensorProduct.map_tmul, LinearMap.rTensor_tmul, LinearMap.id_apply,
-                   S', S₂, LinearMap.comp_apply, AlgEquiv.toLinearMap_apply,
+                   S', LinearMap.comp_apply, AlgEquiv.toLinearMap_apply,
                    AlgEquiv.apply_symm_apply]
       | add u v hu hv => simp only [map_add, hu, hv]
     rw [hcomp, ← hφcomul x]

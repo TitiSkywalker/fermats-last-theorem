@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_free_coker_and_ker_baseChange_of_ker_le_range_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_free_coker_and_ker_baseChange_of_ker_le_range_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_ker_baseChange_field_of_subsingleton_H1_of_projective
 
 set_option autoImplicit false

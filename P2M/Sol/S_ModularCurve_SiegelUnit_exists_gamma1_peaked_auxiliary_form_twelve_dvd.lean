@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_peaked_exponent
-import Theorems.Thm_CongruenceSubgroup_mem_or_neg_mem_Gamma1_iff_and_exists_T_zpow_S_inv_iff
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
-import Theorems.Thm_ModularCurve_SiegelUnit_qExpansion_one_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
-import Theorems.Thm_ModularCurve_SiegelUnit_isIntegral_qExpansion_slash_S_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_peaked_exponent
+public import Theorems.Thm_CongruenceSubgroup_mem_or_neg_mem_Gamma1_iff_and_exists_T_zpow_S_inv_iff
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
+public import Theorems.Thm_ModularCurve_SiegelUnit_qExpansion_one_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
+public import Theorems.Thm_ModularCurve_SiegelUnit_isIntegral_qExpansion_slash_S_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_gamma1_peaked_auxiliary_form_twelve_dvd
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -120,7 +125,7 @@ theorem isIntegral_pow_mul_of_le {N : ℕ} {a b : ℕ} (hab : a ≤ b) {z : ℂ}
   have hN : IsIntegral ℤ ((N : ℂ) ^ (b - a)) := by
     have : IsIntegral ℤ (N : ℂ) := by
       have := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (N : ℤ))
-      simpa using this
+      exact this
     exact this.pow _
   have : (N : ℂ) ^ b * z = (N : ℂ) ^ (b - a) * ((N : ℂ) ^ a * z) := by
     rw [← mul_assoc, ← pow_add, Nat.sub_add_cancel hab]

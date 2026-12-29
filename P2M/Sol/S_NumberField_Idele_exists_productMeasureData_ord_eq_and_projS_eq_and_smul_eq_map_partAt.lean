@@ -1,6 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_productMeasureData_ord_eq_and_projS_eq_and_smul_eq_map_partAt
 
 set_option autoImplicit false
@@ -142,7 +147,7 @@ theorem integrableOn_and_integral_eq
       · exact hvL' h
     have hT : (↑S ∪ {w | w ∈ v :: L'} : Set (HeightOneSpectrum (𝓞 F))) = insert v (↑S ∪ {w | w ∈ L'}) := by
       ext w
-      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff, Finset.mem_coe]
+      simp only [Set.mem_union, Set.mem_setOf_eq, List.mem_cons, Set.mem_insert_iff]
       tauto
     rw [hT, ← iUnion_image_uniformizerIdele_zpow_mul F _ hv']
 

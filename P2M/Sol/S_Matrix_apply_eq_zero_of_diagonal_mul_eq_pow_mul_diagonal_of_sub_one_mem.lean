@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_apply_eq_zero_of_diagonal_mul_eq_pow_mul_diagonal_of_sub_one_mem
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem solution {A : Type u} [CommRing A] [IsLocalRing A]
     (hrel : Matrix.diagonal ![a, d] * N = N ^ q * Matrix.diagonal ![a, d]) :
     N 0 1 = 0 ∧ N 1 0 = 0 := by
   set 𝔪 := maximalIdeal A with h𝔪
-  have h00 : N 0 0 - 1 ∈ 𝔪 := by simpa using hN 0 0
+  have h00 : N 0 0 - 1 ∈ 𝔪 := hN 0 0
   have h11 : N 1 1 - 1 ∈ 𝔪 := by simpa using hN 1 1
   have h01m : N 0 1 ∈ 𝔪 := by simpa using hN 0 1
   have h10m : N 1 0 ∈ 𝔪 := by simpa using hN 1 0
@@ -87,10 +93,10 @@ theorem solution {A : Type u} [CommRing A] [IsLocalRing A]
 
     have r01 : a * N 0 1 = (N ^ q) 0 1 * d := by
       have := congrFun (congrFun hrel 0) 1
-      simpa [Matrix.diagonal_mul, Matrix.mul_diagonal] using this
+      simpa [Matrix.mul_diagonal] using this
     have r10 : d * N 1 0 = (N ^ q) 1 0 * a := by
       have := congrFun (congrFun hrel 1) 0
-      simpa [Matrix.diagonal_mul, Matrix.mul_diagonal] using this
+      simpa [Matrix.diagonal_mul] using this
     constructor
     · have key : (a - (q : A) * d) * N 0 1 = ((N ^ q) 0 1 - (q : A) * N 0 1) * d := by
         rw [sub_mul, r01]; ring

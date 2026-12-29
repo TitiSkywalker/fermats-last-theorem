@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_distribHaarChar_idelicNorm_genuineBaseChange
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_isCompact_ker_idelicNorm_subset_range_mul_of_forall_mem_zpowers
 attribute [-instance] instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.preimage_mulLeft_smul ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -73,7 +77,7 @@ theorem idelicNorm_unitsMap_algebraMap (u : Lˣ) :
       Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K)
         (Units.map (Algebra.norm K : L →* K) u) := by
   ext
-  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, Units.coe_map, MonoidHom.coe_coe]
+  simp only [Units.coe_map, MonoidHom.coe_coe]
   exact M4aHerbrand.GenuineDescent.adelicNorm_genuineBaseChange_algebraMap K L (u : L)
 
 theorem principalIdeles_le_normOneIdeles :
@@ -108,7 +112,7 @@ theorem ker_inf_principalIdeles_le_range (σ : L ≃ₐ[K] L)
         (Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L) u) = 1 := hxker
     rw [idelicNorm_unitsMap_algebraMap] at h1
     have h2 := congrArg Units.val h1
-    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_one] at h2
+    simp only [MonoidHom.coe_coe, Units.val_one] at h2
     haveI : Nontrivial (AdeleRing (𝓞 K) K) :=
       inferInstanceAs (Nontrivial (InfiniteAdeleRing K × IsDedekindDomain.FiniteAdeleRing (𝓞 K) K))
     exact (algebraMap K (AdeleRing (𝓞 K) K)).injective (h2.trans (map_one _).symm)
@@ -154,7 +158,7 @@ theorem solution
   have hMclosed : IsClosed (M : Set (AdeleRing (𝓞 L) L)ˣ) := by
     have : (M : Set (AdeleRing (𝓞 L) L)ˣ) = N ⁻¹' {1} := by
       ext z
-      simp [hM, MonoidHom.mem_ker]
+      simp [hM]
     rw [this]
     exact isClosed_singleton.preimage hNc
 

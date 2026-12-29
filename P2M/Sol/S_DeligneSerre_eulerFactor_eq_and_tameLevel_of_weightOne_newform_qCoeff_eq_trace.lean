@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_ArtinL_Conductor
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_FormalHecke_Eigensystem
-import Theorems.Thm_ArtinL_eulerFactorAt_eq_eulerFactor
-import Theorems.Thm_ArtinL_conductorExponent_add_finrank_inertiaInvariants_eq
-import Theorems.Thm_ArtinL_exists_completedLSeries_functionalEquation_of_odd
-import Theorems.Thm_DeligneSerre_eq_of_eulerProduct_completedLSeries_functionalEquation
-import Theorems.Thm_CuspForm_exists_weightOne_completedLSeries_functionalEquation_of_fricke
-import Theorems.Thm_FormalHecke_IsEigensystem_isRecursive
-import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_ArtinL_Conductor
+public import Definitions.Def_GaloisRep_GlobalUnramifiedAt
+public import Definitions.Def_FormalHecke_Eigensystem
+public import Theorems.Thm_ArtinL_eulerFactorAt_eq_eulerFactor
+public import Theorems.Thm_ArtinL_conductorExponent_add_finrank_inertiaInvariants_eq
+public import Theorems.Thm_ArtinL_exists_completedLSeries_functionalEquation_of_odd
+public import Theorems.Thm_DeligneSerre_eq_of_eulerProduct_completedLSeries_functionalEquation
+public import Theorems.Thm_CuspForm_exists_weightOne_completedLSeries_functionalEquation_of_fricke
+public import Theorems.Thm_FormalHecke_IsEigensystem_isRecursive
+public import Theorems.Thm_GlobalGaloisRep_exists_finset_forall_isUnramifiedAt_of_isOpen_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_eulerFactor_eq_and_tameLevel_of_weightOne_newform_qCoeff_eq_trace
 attribute [-instance] LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem
@@ -44,7 +47,7 @@ section PartA
 def eulerPoly (c₁ c₂ : ℂ) : ℂ[X] := 1 - C c₁ * X + C c₂ * X ^ 2
 
 @[scoped simp] theorem coeff_eulerPoly_zero (c₁ c₂ : ℂ) : (eulerPoly c₁ c₂).coeff 0 = 1 := by
-  simp [eulerPoly, coeff_one, coeff_X, coeff_C]
+  simp [eulerPoly, coeff_X, coeff_C]
 
 @[scoped simp] theorem coeff_eulerPoly_one (c₁ c₂ : ℂ) : (eulerPoly c₁ c₂).coeff 1 = -c₁ := by
   simp [eulerPoly, coeff_one, coeff_C, coeff_X_pow]
@@ -79,7 +82,7 @@ theorem eulerPoly_mul_mk_eq_one {e a : ℕ → ℂ} (h : FormalHecke.IsRecursive
   have hcoe : ((eulerPoly (a p) (e p) : ℂ[X]) : PowerSeries ℂ) =
       1 - PowerSeries.C (a p) * PowerSeries.X + PowerSeries.C (e p) * PowerSeries.X ^ 2 := by
     simp [eulerPoly, Polynomial.coe_sub, Polynomial.coe_add, Polynomial.coe_mul,
-      Polynomial.coe_one, Polynomial.coe_C, Polynomial.coe_X, Polynomial.coe_pow]
+      Polynomial.coe_one, Polynomial.coe_C, Polynomial.coe_pow]
   rw [hcoe]
   ext k
   have expand : (1 - PowerSeries.C (a p) * PowerSeries.X + PowerSeries.C (e p) * PowerSeries.X ^ 2) * F
@@ -131,7 +134,7 @@ theorem eulerFactor_mul_mk_eq_one (ρ : Γℚ →* GL (Fin n) ℂ) {p : ℕ} (hp
 theorem coeff_mul_of_coprime (ρ : Γℚ →* GL (Fin n) ℂ) {m k : ℕ} (hmk : m.Coprime k) :
     ArtinL.coeff ρ (m * k) = ArtinL.coeff ρ m * ArtinL.coeff ρ k := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · simp [(Nat.coprime_zero_left _).mp hmk]
+  · simp
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp [(Nat.coprime_zero_right _).mp hmk]
   have hm0 : m ≠ 0 := hm.ne'
@@ -184,7 +187,7 @@ theorem charpolyRev_restrict_of_eq_top {V : Type*} [AddCommGroup V] [Module ℂ 
   let e : (⊤ : Submodule ℂ V) ≃ₗ[ℂ] V := LinearEquiv.ofTop ⊤ rfl
   have hconj : e.conj (T.restrict h) = T := by
     ext v
-    simp [e, LinearEquiv.conj_apply, LinearMap.restrict_apply]
+    simp [e, LinearMap.restrict_apply]
   rw [← ArtinL.charpolyRev_conj e, hconj]
 
 theorem eulerFactorAt_eq_of_top (ρ : Γℚ →* GL (Fin n) ℂ) (A : ValuationSubring ℚbar)
@@ -400,7 +403,7 @@ theorem solution
   have heig : FormalHecke.IsEigensystem e b := by
     refine ⟨hg₁, fun ℓ hℓ n => ?_⟩
     by_cases hℓM : ℓ ∣ M
-    · simp only [he, hb, if_pos hℓM, zero_mul, add_zero]
+    · simp only [he, if_pos hℓM, zero_mul, add_zero]
       exact hU ℓ hℓ hℓM n
     · simp only [he, hb, if_neg hℓM]
       exact hT ℓ hℓ hℓM n
@@ -474,7 +477,7 @@ theorem solution
   have hG : ∀ s : ℝ, σ₁ < s → G s ≠ 0 := by
     intro s hs
     have hs0 : (0 : ℝ) < s := by linarith
-    refine mul_ne_zero ?_ (Complex.Gamma_ne_zero_of_re_pos (by simpa using hs0))
+    refine mul_ne_zero ?_ (Complex.Gamma_ne_zero_of_re_pos (hs0))
     rw [Complex.cpow_ne_zero_iff]
     left
     exact_mod_cast (inv_pos.mpr (by positivity : (0 : ℝ) < 2 * Real.pi)).ne'
@@ -507,8 +510,8 @@ theorem solution
     intro s hs
     obtain ⟨-, -, h1, h1'⟩ := hMellin s (hre s hs).1
     refine ⟨one_ne_zero, one_ne_zero, ?_, ?_⟩
-    · rw [h1, sqrt_div_two_pi_cpow]; simp only [one_mul]; ring
-    · rw [h1', hg'b, sqrt_div_two_pi_cpow]; simp only [one_mul]; ring
+    · rw [h1, sqrt_div_two_pi_cpow]; simp only; ring
+    · rw [h1', hg'b, sqrt_div_two_pi_cpow]; simp only; ring
   have hFEb : ∀ s : ℂ, Λg (1 - s) = wb * Λg' s := by
     intro s
     rw [hFEg (1 - s), sub_sub_cancel]

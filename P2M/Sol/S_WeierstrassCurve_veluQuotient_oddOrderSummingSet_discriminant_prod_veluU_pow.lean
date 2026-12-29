@@ -1,14 +1,21 @@
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Definitions.Def_WeierstrassCurve_VeluEquivariance
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Definitions.Def_WeierstrassCurve_VeluEquivariance
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_prod_veluU_pow
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_prod_veluU_pow.WeierstrassCurve"
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace N5IDAux4
 
@@ -33,7 +40,7 @@ private lemma chord_prod (ha1 : W.a₁ = 0) (ha3 : W.a₃ = 0) {x₁ y₁ x₂ y
   have e₂ := equation_b W ha1 ha3 h₂
   have hd : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx
   rw [Affine.slope_of_X_ne hx, Affine.slope_of_X_ne hx]
-  simp only [Affine.addX, Affine.negY, toAffine, ha1, ha3]
+  simp only [Affine.addX, Affine.negY, ha1, ha3]
   field_simp
   linear_combination (norm := ring_nf)
     (y₁ ^ 2 - 2 * y₂ ^ 2 - 2 * x₂ ^ 3 + 2 * x₁ * x₂ ^ 2 + 2 * x₁ ^ 2 * x₂ - x₁ ^ 3 + W.a₆
@@ -51,7 +58,7 @@ private lemma double_x (ha1 : W.a₁ = 0) (ha3 : W.a₃ = 0) {x y : F}
     simp only [Affine.negY, toAffine, ha1, ha3]
     linear_combination hc
   rw [Affine.slope_of_Y_ne rfl hy]
-  simp only [Affine.addX, Affine.negY, toAffine, ha1, ha3]
+  simp only [Affine.addX, Affine.negY, ha1, ha3]
   field_simp
   ring
 
@@ -64,7 +71,7 @@ private lemma chord_sum' {x₁ y₁ x₂ y₂ : F}
   have e₂ := (Affine.equation_iff (W := W.toAffine) x₂ y₂).mp h₂
   have hd : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx
   rw [Affine.slope_of_X_ne hx, Affine.slope_of_X_ne hx]
-  simp only [Affine.addX, Affine.negY, veluT, veluU, veluGx, veluGy, toAffine]
+  simp only [Affine.addX, Affine.negY, veluT, veluU, veluGx, veluGy]
   field_simp
   linear_combination (norm := ring_nf) 2 * e₁ - 2 * e₂
 
@@ -236,14 +243,14 @@ private lemma sum_oddOrderSummingSet_eq (hQ : addOrderOf Q = 2 * n + 1)
     ∑ P ∈ V.oddOrderSummingSet Q n, g P
       = ∑ k ∈ Finset.Icc 1 n, g ((k • Q).coordsOrZero) := by
   rw [oddOrderSummingSet, Finset.sum_image (fun k hk k' hk' h =>
-    coordsOrZero_nsmul_injOn hQ (by simpa using hk) (by simpa using hk') h)]
+    coordsOrZero_nsmul_injOn hQ (hk) (hk') h)]
 
 private lemma prod_oddOrderSummingSet_eq (hQ : addOrderOf Q = 2 * n + 1)
     {M : Type*} [CommMonoid M] (g : F × F → M) :
     ∏ P ∈ V.oddOrderSummingSet Q n, g P
       = ∏ k ∈ Finset.Icc 1 n, g ((k • Q).coordsOrZero) := by
   rw [oddOrderSummingSet, Finset.prod_image (fun k hk k' hk' h =>
-    coordsOrZero_nsmul_injOn hQ (by simpa using hk) (by simpa using hk') h)]
+    coordsOrZero_nsmul_injOn hQ (hk) (hk') h)]
 
 end Structure
 
@@ -260,7 +267,7 @@ private lemma addX_two_torsion_sub_root (ha1 : V.a₁ = 0) (ha3 : V.a₃ = 0) {e
   have hd : xT - e₁ ≠ 0 := sub_ne_zero.mpr h1
   have hd' : e₁ - xT ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
   rw [Affine.slope_of_X_ne (fun h => h1 h.symm)]
-  simp only [Affine.addX, toAffine, ha1]
+  simp only [Affine.addX, ha1]
   field_simp
   linear_combination (norm := ring_nf) (xT - e₁) * eT
     + (2 * e₁ * xT ^ 2 - 3 * e₁ ^ 2 * xT + e₁ ^ 3) * hσ1
@@ -275,7 +282,7 @@ private lemma addX_two_torsion_sub_self (ha1 : V.a₁ = 0) (ha3 : V.a₃ = 0) {e
   have hd : xT - e₁ ≠ 0 := sub_ne_zero.mpr h1
   have hd' : e₁ - xT ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
   rw [Affine.slope_of_X_ne (fun h => h1 h.symm)]
-  simp only [Affine.addX, toAffine, ha1]
+  simp only [Affine.addX, ha1]
   field_simp
   linear_combination (norm := ring_nf) (xT - e₁) * eT
     + (2 * e₁ * xT ^ 2 - 3 * e₁ ^ 2 * xT + e₁ ^ 3) * hσ1
@@ -292,7 +299,7 @@ private lemma two_mul_y_ne_zero (ha1 : V.a₁ = 0) (ha3 : V.a₃ = 0) {x y : F}
     (hy : y ≠ V.toAffine.negY x y) : (2 : F) * y ≠ 0 := by
   intro hc
   apply hy
-  simp only [Affine.negY, toAffine, ha1, ha3]
+  simp only [Affine.negY, ha1, ha3]
   linear_combination hc
 
 private lemma double_x_mul_psi2Sq (ha1 : V.a₁ = 0) (ha3 : V.a₃ = 0) {x y : F}
@@ -318,7 +325,7 @@ private lemma double_x_mul_psi2Sq (ha1 : V.a₁ = 0) (ha3 : V.a₃ = 0) {x y : F
     _ = ((3 * x ^ 2 + 2 * V.a₂ * x + V.a₄) ^ 2 - (V.a₂ + 2 * x) * ((2 : F) * y) ^ 2)
           * (4 * x ^ 3 + V.b₂ * x ^ 2 + 2 * V.b₄ * x + V.b₆) := by rw [hclear]
     _ = (x ^ 4 - V.b₄ * x ^ 2 - 2 * V.b₆ * x - V.b₈) * ((2 : F) * y) ^ 2 := by
-        simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, sub_zero, add_zero]
+        simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, add_zero]
         linear_combination (norm := ring_nf)
           (-36 * x ^ 4 - 24 * V.a₄ * x ^ 2 - 4 * V.a₄ ^ 2 - 48 * V.a₂ * x ^ 3
             - 16 * V.a₂ * V.a₄ * x - 16 * V.a₂ ^ 2 * x ^ 2) * e
@@ -367,7 +374,7 @@ private lemma pack_esymm1 :
   have hd2 : xq - e₂ ≠ 0 := sub_ne_zero.mpr h2
   have hd3 : xq - e₃ ≠ 0 := sub_ne_zero.mpr h3
   rw [t1, t2, t3]
-  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, sub_zero, add_zero] at hd
+  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, add_zero] at hd
   field_simp
   linear_combination (norm := ring_nf)
     (-1) * hd
@@ -387,7 +394,7 @@ private lemma pack_esymm2 :
   have hd2 : xq - e₂ ≠ 0 := sub_ne_zero.mpr h2
   have hd3 : xq - e₃ ≠ 0 := sub_ne_zero.mpr h3
   rw [t1, t2, t3]
-  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, sub_zero, add_zero] at hd ⊢
+  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, add_zero] at hd ⊢
   field_simp
   linear_combination (norm := ring_nf)
     (-e₃ - e₂ - e₁) * hd
@@ -412,7 +419,7 @@ private lemma pack_esymm3 :
   have hd2 : xq - e₂ ≠ 0 := sub_ne_zero.mpr h2
   have hd3 : xq - e₃ ≠ 0 := sub_ne_zero.mpr h3
   rw [t1, t2, t3]
-  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, sub_zero, add_zero] at hd ⊢
+  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, add_zero] at hd ⊢
   field_simp
   linear_combination (norm := ring_nf)
     (-e₂ * e₃ - e₁ * e₃ - e₁ * e₂) * hd
@@ -435,7 +442,7 @@ private lemma pack_esymm4 :
   have hd2 : xq - e₂ ≠ 0 := sub_ne_zero.mpr h2
   have hd3 : xq - e₃ ≠ 0 := sub_ne_zero.mpr h3
   rw [t1, t2, t3]
-  simp only [b₂, b₄, b₆, b₈, ha1, ha3, zero_mul, mul_zero, sub_zero, add_zero] at hd ⊢
+  simp only [b₂, b₄, b₆, b₈, ha1, ha3, mul_zero, sub_zero, add_zero] at hd ⊢
   field_simp
   linear_combination (norm := ring_nf)
     (-e₁ * e₂ * e₃) * hd
@@ -473,12 +480,12 @@ private lemma multiset_map_double {Q : V.toAffine.Point} {n : ℕ} (hQ : addOrde
   have hstep : ∀ k ∈ (Finset.Icc 1 n).val,
       ((2 : ℕ) • (k • Q)).coordsOrZero.1 = ((fold2 n k • Q).coordsOrZero).1 := by
     intro k hk
-    rw [coordsOrZero_fold2_smul_fst hQ (by simpa using hk), smul_smul]
+    rw [coordsOrZero_fold2_smul_fst hQ (hk), smul_smul]
   rw [Multiset.map_congr rfl hstep]
   have himg : (Finset.Icc 1 n).val.map (fold2 n) = (Finset.Icc 1 n).val := by
     have hinj : Set.InjOn (fold2 n) (Finset.Icc 1 n) := fun k hk k' hk' h => by
       have := congrArg (unfold2 n) h
-      rwa [unfold2_fold2 (by simpa using hk), unfold2_fold2 (by simpa using hk')] at this
+      rwa [unfold2_fold2 (hk), unfold2_fold2 (hk')] at this
     rw [← Finset.image_val_of_injOn hinj, image_fold2_Icc]
   calc (Finset.Icc 1 n).val.map (fun k => ((fold2 n k • Q).coordsOrZero).1)
       = ((Finset.Icc 1 n).val.map (fold2 n)).map (fun m => ((m • Q).coordsOrZero).1) := by
@@ -516,7 +523,7 @@ private lemma orbitTrace_add_right (hQ : addOrderOf Q = 2 * n + 1) (P : V.toAffi
     rw [hN, zero_nsmul]
   have hcomb := h1.symm.trans h2
   rw [hf] at hcomb
-  simpa using add_right_cancel hcomb
+  exact add_right_cancel hcomb
 
 private lemma orbitTrace_add_smul (hQ : addOrderOf Q = 2 * n + 1) (P : V.toAffine.Point) (m : ℕ) :
     orbitTrace V Q n (P + m • Q) = orbitTrace V Q n P := by
@@ -816,8 +823,7 @@ private theorem expansion_core {ι : Type*} [DecidableEq ι] (S : Finset ι) (x 
         - (2 * sc b₆ + 2 * sc b₄ * sc (d q)) * ε ^ 3 := by
     intro q hq
     have e := congrArg π (Hmr q hq)
-    simp only [map_sub, map_add, map_mul, map_pow, map_one, π_C, π_X, map_ofNat,
-      ← hεdef] at e
+    simp only [map_sub, map_add, map_mul, map_pow, map_one, π_C, π_X, ← hεdef] at e
     rw [e]
     exact trunc_num hε _ _ _ _ _
   have ERHS : (π fr * ∏ q ∈ S, π (mr q) ^ 2) * π hr ^ 2
@@ -868,7 +874,7 @@ private theorem expansion_core {ι : Type*} [DecidableEq ι] (S : Finset ι) (x 
       + C (12 * wK + 2 * c₂ * tK + c₀) * X ^ 3)
       = π (C 4 + C b₂ * X + C (2 * b₄ - 8 * tK) * X ^ 2
       + C (b₆ - 2 * b₂ * tK - 16 * wK) * X ^ 3) := by
-    simp only [map_add, map_sub, map_mul, map_pow, π_C, π_X, map_ofNat, ← hεdef]
+    simp only [map_add, map_sub, map_mul, map_pow, π_C, π_X, ← hεdef]
     exact main2
   have hdeg3 : ∀ a₀ a₁ a₂ a₃ : K,
       (C a₀ + C a₁ * X + C a₂ * X ^ 2 + C a₃ * X ^ 3 : K[X]).natDegree ≤ 3 := by
@@ -883,7 +889,7 @@ private theorem expansion_core {ι : Type*} [DecidableEq ι] (S : Finset ι) (x 
   have k1 := congrArg (fun p : K[X] => p.coeff 1) poly_eq
   have k2 := congrArg (fun p : K[X] => p.coeff 2) poly_eq
   have k3 := congrArg (fun p : K[X] => p.coeff 3) poly_eq
-  simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C] at k1 k2 k3
+  simp only [coeff_add, coeff_C_mul, coeff_X, coeff_C] at k1 k2 k3
   norm_num at k1 k2 k3
   refine ⟨k1, ?_, ?_⟩
   · linear_combination k2
@@ -1206,7 +1212,7 @@ private noncomputable abbrev spec (x₀ : K) : K[X][X] →+* K[X] := mapRingHom 
 
 omit [DecidableEq ι] in
 private theorem spec_C (x₀ : K) (p : K[X]) : spec x₀ ((C : K[X] →+* K[X][X]) p) = C (p.eval x₀) := by
-  simp [spec]
+  simp
 
 omit [DecidableEq ι] in
 private theorem spec_map_C (x₀ : K) (p : K[X]) : spec x₀ (p.map C) = p := by
@@ -1216,7 +1222,7 @@ private theorem spec_map_C (x₀ : K) (p : K[X]) : spec x₀ (p.map C) = p := by
 
 omit [DecidableEq ι] in
 private theorem spec_X (x₀ : K) : spec x₀ (X : K[X][X]) = X := by
-  simp [spec]
+  simp
 
 private theorem spec_PP (x₀ : K) : spec x₀ (PP S x t u)
     = C ((hP S x).eval x₀ ^ 2) * AP S x t u - C ((AP S x t u).eval x₀) * hP S x ^ 2 := by
@@ -1237,7 +1243,7 @@ private theorem MM_eq_PP_of_infinite (a₂ a₄ a₆ : K)
   refine eq_zero_of_infinite_isRoot _ (hinf.mono fun x₀ hx₀ => ?_)
   simp only [Set.mem_setOf_eq] at hx₀ ⊢
   have e := congrArg (fun p : K[X] => p.coeff i) hx₀
-  simp only [spec, coe_mapRingHom, coeff_map, coe_evalRingHom] at e
+  simp only [coe_mapRingHom, coeff_map, coe_evalRingHom] at e
   rw [IsRoot.def, coeff_sub, eval_sub, e, sub_self]
 
 private theorem fiber_of_MM_eq_PP (a₂ a₄ a₆ : K) (hMP : MM S x t u a₂ a₄ a₆ = PP S x t u) (e : K)
@@ -1249,7 +1255,7 @@ private theorem fiber_of_MM_eq_PP (a₂ a₄ a₆ : K) (hMP : MM S x t u a₂ a�
   have key := congrArg (spec e) hMP
   rw [spec_MM, spec_PP, prod_congr rfl hfac, prod_mul_distrib, prod_pow, ← map_prod,
     show ∏ q ∈ S, (e - x q) ^ 2 = (hP S x).eval e ^ 2 by
-      rw [hP, eval_prod, ← prod_pow]; simp [eval_sub, eval_X, eval_C]] at key
+      rw [hP, eval_prod, ← prod_pow]; simp [eval_sub, eval_C]] at key
   have he2 : C ((hP S x).eval e ^ 2) ≠ 0 := by
     rw [Ne, C_eq_zero]; exact pow_ne_zero 2 he
   refine mul_left_cancel₀ he2 ?_
@@ -1271,7 +1277,7 @@ private theorem chord_factor (x₁ x₂ tq uq a₂ a₄ a₆ τp τm : K) (hx : 
   have hp : (x₁ * x₂ - a₄) ^ 2 - 4 * a₆ * (x₁ + x₂ + a₂) = (x₁ - x₂) ^ 2 * (τp * τm) := by
     rw [hprod]; field_simp
   rw [hs, hp]
-  simp only [map_mul, map_add, map_pow, map_sub]
+  simp only [map_mul, map_add, map_sub]
   ring
 
 omit [DecidableEq ι] in
@@ -1351,7 +1357,7 @@ private theorem norm_identity' (x₀ c : K) (τp τm : ι → K)
       (monic_X_sub_C _).mul (monic_X_sub_C _)), natDegree_X_sub_C,
       natDegree_prod_of_monic _ _ fun q _ => (monic_X_sub_C _).mul (monic_X_sub_C _)]
     rw [sum_congr rfl fun q _ => (monic_X_sub_C (τp q)).natDegree_mul (monic_X_sub_C (τm q))]
-    simp only [natDegree_X_sub_C, sum_const, smul_eq_mul]
+    simp only [natDegree_X_sub_C, sum_const]
     ring
   have hA := AP_monic S x t u
   have hAdeg := natDegree_AP S x t u
@@ -1458,9 +1464,9 @@ private theorem delta_identity (ξ₁ ξ₂ : ι → K) (e₁ e₂ e₃ X₁ X�
   have G₁₂ := hG ξ₁ e₁ e₂ e₃ hL₁₂
   have G₁₃ := hG ξ₁ e₁ e₃ e₂ hL₁₃
   have G₂₃ := hG ξ₂ e₂ e₃ e₁ hL₂₃
-  simp only [← hH₁, ← hH₂, ← hH₃] at G₁₂ G₁₃ G₂₃
+  simp only [← hH₁, ← hH₃] at G₁₂ G₁₃ G₂₃
   simp only [hsq] at hA₂ hA₃ hF₁₂ hF₁₃ hF₂₃
-  simp only [← hH₂, ← hH₃] at hA₂ hA₃ hF₁₂ hF₁₃ hF₂₃
+  simp only [← hH₂] at hA₂ hA₃ hF₁₂ hF₁₃ hF₂₃
 
   have pair : ∀ (G Hj Hk Hl Xj Xk ej ek Ae : K),
       Ae = Hk ^ 2 * Xk → Ae - Xj * Hk ^ 2 = (ek - ej) * G ^ 2 → G * Hj = (ek - ej) ^ n * Hl →
@@ -1564,7 +1570,7 @@ private theorem two_torsion_chord_factor (ha1 : V.a₁ = 0) (ha3 : V.a₃ = 0) {
   have hτ : V.toAffine.addX e xq (V.toAffine.slope e xq 0 (V.toAffine.negY xq yq))
       = V.toAffine.addX e xq (V.toAffine.slope e xq 0 yq) := by
     rw [Affine.slope_of_X_ne hex, Affine.slope_of_X_ne hex]
-    simp only [Affine.addX, Affine.negY, toAffine, ha1, ha3]
+    simp only [Affine.addX, Affine.negY, ha1, ha3]
     ring
   rw [hτ] at hsum hprod
   rw [pow_two (X - C _), ← mul_assoc]
@@ -1851,7 +1857,7 @@ private theorem core_assembly {K : Type*} [Field K] [DecidableEq K] (h2K : (2 : 
     obtain ⟨h, hke⟩ := hkpt k hk
     have hx' : xco (Affine.Point.some e 0 hT) = xco (k • Q) := by rw [hke]; exact hex
     have hT2 : (Affine.Point.some e 0 hT : V.toAffine.Point) + Affine.Point.some e 0 hT = 0 :=
-      Affine.Point.add_self_of_Y_eq (by simp [Affine.negY, toAffine, ha₁, ha₃])
+      Affine.Point.add_self_of_Y_eq (by simp [toAffine, ha₁, ha₃])
     rcases eq_or_eq_neg_of_xco_eq (Affine.Point.some_ne_zero hT) (hk0 k hk) hx' with ek | ek
     · apply h2k0 k hk
       rw [two_nsmul, ← ek, hT2]
@@ -1975,7 +1981,7 @@ private theorem core_assembly {K : Type*} [Field K] [DecidableEq K] (h2K : (2 : 
       simp only [map_add, map_mul]
       ring
     rw [eL, s1, s2, s3, s4, φP, fP]
-    simp only [map_add, map_mul, map_sub, map_neg, map_pow, map_ofNat]
+    simp only [map_add, map_mul, map_neg, map_pow, map_ofNat]
     ring
 
   have hcubic := pipeline S x d t u ξ₁ ξ₂ ξ₃ V.a₂ V.a₄ V.a₆ e₁ e₂ e₃ hMP (he_ne e₁ he₁eq)
@@ -2064,7 +2070,7 @@ private theorem two_torsion_finite (ha₁ : V.a₁ = 0) (ha₃ : V.a₃ = 0) (h2
       rw [two_nsmul, Affine.Point.add_self_of_Y_ne hne] at hP
       exact Affine.Point.some_ne_zero _ hP
     have hb : b = 0 := by
-      simp only [Affine.negY, toAffine, ha₁, ha₃, zero_mul, sub_zero] at hy
+      simp only [Affine.negY, toAffine, ha₁, ha₃, sub_zero] at hy
       have h2b : (2 : K) * b = 0 := by linear_combination hy
       exact (mul_eq_zero.mp h2b).resolve_left h2K
     subst hb
@@ -2093,7 +2099,7 @@ private theorem bad_finite (ha₁ : V.a₁ = 0) (ha₃ : V.a₃ = 0) (h2K : (2 :
   have hsub : {z : V.toAffine.Point | ∃ j : ℕ, 2 • z + j • Q = 0}
       ⊆ ⋃ j ∈ Set.Iio (2 * n + 1), {z | 2 • z = -(j • Q)} := by
     rintro z ⟨j, hj⟩
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_Iio]
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
     refine ⟨j % (2 * n + 1), Nat.mod_lt _ (by omega), ?_⟩
     rw [← hQ, mod_addOrderOf_nsmul]
     exact eq_neg_of_add_eq_zero_left hj
@@ -2150,7 +2156,7 @@ private theorem char_two_a₁_zero (W : WeierstrassCurve F) (h2 : (2 : F) = 0) (
       = W.Δ ^ (2 * n + 1) := by
   have hU : ∀ P ∈ W.oddOrderSummingSet Q n, W.veluU P.1 P.2 = W.a₃ ^ 2 := by
     intro P _
-    simp only [veluU, veluGy, ha₁, zero_mul, add_zero]
+    simp only [veluU, veluGy, ha₁, add_zero]
     rw [show (2 : F) * P.2 = 0 by rw [h2, zero_mul], zero_add]
     ring
   have hprod : ∏ P ∈ W.oddOrderSummingSet Q n, W.veluU P.1 P.2 = (W.a₃ ^ 2) ^ n := by
@@ -2372,7 +2378,7 @@ private lemma addX_twoTorsion (h2 : (2 : F) = 0) (ha1 : V.a₁ = 1) (ha3 : V.a�
     V.toAffine.addX 0 x (V.toAffine.slope 0 x c y) = c / x := by
   have e := equation_ord ha1 ha3 ha4 h
   rw [Affine.slope_of_X_ne (Ne.symm hx)]
-  simp only [Affine.addX, toAffine, ha1]
+  simp only [Affine.addX, ha1]
   apply mul_left_cancel₀ (pow_ne_zero 2 hx)
   have hinv : x * x⁻¹ = 1 := mul_inv_cancel₀ hx
   linear_combination e + hc + (V.a₆ - c * (x + y)) * h2

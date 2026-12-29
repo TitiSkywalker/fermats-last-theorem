@@ -1,29 +1,34 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_iso
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_pullback_baseChangeSnd
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_tensor
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_smul_units
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isNodeUnitModule_of_pullback_curveChange_iso_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_exists_eq_mul_of_iso
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_pullback_curveChange_iso_unit
-import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_fibrewiseAlgEquivZero
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_pullback_pullback_of_rigidify_iso_unit
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullbackAlong_mul_iso
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullbackAlong_one_iso
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_AlgebraicGeometry_TwoGluedCurvesNodeUnitModule
+public import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
+public import Theorems.Thm_AlgebraicGeometry_exists_rationalPoint_enumeration_of_natCard_pullback_eq
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_isNodeUnitModule_one_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isInvertible_isNodeUnitModule
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_iso
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_pullback_baseChangeSnd
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_tensor
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_smul_units
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_exists_isNodeUnitModule_of_pullback_curveChange_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_exists_eq_mul_of_iso
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_pullback_curveChange_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_fibrewiseAlgEquivZero
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_pullback_pullback_of_rigidify_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullbackAlong_mul_iso
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullbackAlong_one_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_torus_ker_restrictPair_of_twoGluedSmoothCurves
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 set_option autoImplicit false
@@ -211,7 +216,7 @@ theorem algHom_ext_coordUnit (n : ℕ) {A : Type u} [CommRing A] [Algebra k A] (
     exact MonoidHom.toAdditiveRight.injective this
   refine AddMonoidAlgebra.algHom_ext (fun v => ?_) (Subsingleton.elim _ _)
   have := congrArg (fun f => f (Multiplicative.ofAdd v)) hmm
-  simpa [m, m', AddMonoidAlgebra.of_apply] using this
+  simpa [m, m'] using this
 
 theorem torusPt_ext (n : ℕ) (y y' : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (torusStr k n))
     (h : ∀ j : Fin n,
@@ -253,7 +258,7 @@ def unitsMonoidHom {n : ℕ} {M : Type*} [CommGroup M] (v : Fin n → M) : Multi
 theorem unitsMonoidHom_single {n : ℕ} {M : Type*} [CommGroup M] (v : Fin n → M) (j : Fin n) :
     unitsMonoidHom v (Multiplicative.ofAdd (Pi.single j 1)) = v j := by
   classical
-  simp only [unitsMonoidHom, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]
+  simp only [unitsMonoidHom, MonoidHom.coe_mk, OneHom.coe_mk]
   rw [Finset.prod_eq_single j]
   · simp
   · intro b _ hb; simp [Pi.single_eq_of_ne hb]
@@ -291,7 +296,7 @@ theorem conv_single {S T : Type u} [CommRing S] [CommRing T] [Algebra S T] {M : 
     (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) =
       χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
   rw [AlgHom.convMul_def]
-  simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+  simp [AddMonoidAlgebra.comul_single]
 
 theorem appTop_torusPtId_coordUnit (n : ℕ) (χ : torusCoord k n →ₐ[k] k) (j : Fin n) :
     (torusPtId k n χ).1.appTop ((Scheme.ΓSpecIso (CommRingCat.of (torusCoord k n))).inv
@@ -489,6 +494,6 @@ theorem solution
     subst hc1
     refine torusPt_ext (s - 1) y y' fun j => ?_
     have hj := hc ⟨j.1 + 1, by omega⟩
-    simp only [univUnits, Nat.add_one_ne_zero, dif_neg, not_false_eq_true, one_mul, Nat.add_sub_cancel,
+    simp only [Nat.add_one_ne_zero, dif_neg, not_false_eq_true, one_mul, Nat.add_sub_cancel,
       Fin.eta] at hj
     exact (congrArg Units.val hj).symm

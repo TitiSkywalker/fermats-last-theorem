@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +36,7 @@ theorem matrix_eq_of_mapMatrix_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleR
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply,
+  simp only [RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply,
     AdelicLevel.adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
@@ -71,13 +77,13 @@ theorem localMat_apply_of_ne (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) (
 theorem mapMatrix_localMat_self (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) :
     (AdelicLevel.finAdeleEval R K v).mapMatrix (localMat R K v g) = g := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply, localMat_apply_self]
+  simp [RingHom.mapMatrix_apply, AdelicLevel.finAdeleEval_apply, localMat_apply_self]
 
 theorem mapMatrix_localMat_of_ne (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))
     {w : HeightOneSpectrum R} (hw : w ≠ v) :
     (AdelicLevel.finAdeleEval R K w).mapMatrix (localMat R K v g) = 1 := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply,
+  simp [Matrix.map_apply, AdelicLevel.finAdeleEval_apply,
     localMat_apply_of_ne R K v g i j hw]
 
 theorem localMat_one : localMat R K v 1 = 1 := by
@@ -125,12 +131,12 @@ def finMat (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) : Matrix (Fin 2) (
 theorem mapMatrix_arch_finMat (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) :
     (AdelicLevel.adeleArch R K).mapMatrix (finMat R K g) = 1 := by
   ext i j
-  simp [finMat, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [finMat, RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply]
 
 theorem mapMatrix_fin_finMat (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) :
     (AdelicLevel.adeleFin R K).mapMatrix (finMat R K g) = g := by
   ext i j
-  simp [finMat, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [finMat, RingHom.mapMatrix_apply, AdelicLevel.adeleFin_apply]
 
 theorem finMat_one : finMat R K 1 = 1 :=
   matrix_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_finMat, map_one])

@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
-import Theorems.Thm_HopfAlgebra_finite_free_hopfKer_of_isPrincipalIdealRing
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
-import Theorems.Thm_HopfAlgebra_algHom_comp_hopfKer_val_eq_iff
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
-import Theorems.Thm_IsAdicComplete_exists_isIdempotentElem_apply_eq_zero_isLocalRing_quotient
-import Theorems.Thm_Algebra_TensorProduct_ker_lift_le_jacobson_of_isLocalRing
-import Theorems.Thm_Algebra_FormallyUnramified_algEquiv_apply_eq_of_mem_inertiaSubgroupIn_padicIntegers
-import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal_of_commRing
+public import Theorems.Thm_HopfAlgebra_finite_free_hopfKer_of_isPrincipalIdealRing
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
+public import Theorems.Thm_HopfAlgebra_algHom_comp_hopfKer_val_eq_iff
+public import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
+public import Theorems.Thm_IsAdicComplete_exists_isIdempotentElem_apply_eq_zero_isLocalRing_quotient
+public import Theorems.Thm_Algebra_TensorProduct_ker_lift_le_jacobson_of_isLocalRing
+public import Theorems.Thm_Algebra_FormallyUnramified_algEquiv_apply_eq_of_mem_inertiaSubgroupIn_padicIntegers
+public import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_connected_etale_sequence_padicInt
 
 set_option autoImplicit false
@@ -92,7 +96,7 @@ theorem glue_apply_eq_algebraMap_counit_of_mem_hopfKer {B : Type w} [CommRing B]
   have h2 := congrArg Φ h1
   rw [HopfAlgebra.coaction_apply, ← 𝓡.eq, map_sum, map_sum] at h2
   simp only [Φ, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lift_tmul, AlgHom.coe_comp,
-    Function.comp_apply, AlgHom.coe_id, id_eq, map_one, mul_one] at h2
+    Function.comp_apply, AlgHom.coe_id, id_eq, mul_one] at h2
   change π a = (Algebra.ofId R B) ((Bialgebra.counitAlgHom R H) a)
   rw [← h2]
   have h3 : ∀ i ∈ 𝓡.index,
@@ -183,7 +187,7 @@ theorem glue_comul_mem_span [IsLocalRing R] [Module.Finite R H] (e : H) (he : Is
       apply Algebra.TensorProduct.ext'
       intro a b
       simp only [Φ, ε', AlgHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.map_tmul,
-        Algebra.TensorProduct.lift_tmul, AlgHom.coe_id, id_eq, Ideal.Quotient.mkₐ_eq_mk, map_mul]
+        Algebra.TensorProduct.lift_tmul, AlgHom.coe_id, id_eq, Ideal.Quotient.mkₐ_eq_mk]
       congr 1
     have h1 : Φ (Ψ e) = 0 := by
       change (Φ.comp (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)))
@@ -210,7 +214,7 @@ theorem glue_mem_hopfKer [IsLocalRing R] [Module.Finite R H] {B : Type w} [CommR
           (fun _ _ => Commute.all _ _) := by
     apply Algebra.TensorProduct.ext'
     intro a b
-    simp only [Φ, ε₀, AlgHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.map_tmul,
+    simp only [Φ, AlgHom.coe_comp, Function.comp_apply, Algebra.TensorProduct.map_tmul,
       Algebra.TensorProduct.lift_tmul, AlgHom.coe_id, id_eq]
     congr 2
     change Coalgebra.counit (R := R) (π b) = Coalgebra.counit (R := R) b
@@ -223,7 +227,7 @@ theorem glue_mem_hopfKer [IsLocalRing R] [Module.Finite R H] {B : Type w} [CommR
   change (Φ.comp (Algebra.TensorProduct.map (AlgHom.id R H) (π : H →ₐ[R] B))) (Coalgebra.comul (R := R) e)
     = Φ (e ⊗ₜ[R] (1 : B))
   rw [hcomp, glue_lift_id_counit_comul]
-  simp [Φ, Algebra.TensorProduct.lift_tmul]
+  simp [Φ]
 
 theorem glue_isLocalRing_of_surjective {B : Type w} [CommRing B] (f : H →+* B) (hf : Function.Surjective f)
     (I : Ideal H) (hI : RingHom.ker f = I) (hloc : IsLocalRing (H ⧸ I)) : IsLocalRing B := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import Theorems.Thm_ValuationSubring_exists_ringHom_comp_eq_of_moduleFinite_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+public import Theorems.Thm_ValuationSubring_exists_ringHom_comp_eq_of_moduleFinite_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_forall_ringHom_apply_algebraMap_eq_of_free_of_ker_eq_span_pow
 
 set_option autoImplicit false
@@ -130,7 +135,7 @@ lemma hp_ne_zeroC : (p : ℂ_[p]) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime
 lemma mem_span_pow_V_iff (i : ℕ) (x : V p) :
     x ∈ Ideal.span {((p : V p)) ^ i} ↔ ‖(x : ℂ_[p])‖ ≤ ‖(p : ℂ_[p])‖ ^ i := by
   rw [Ideal.mem_span_singleton, dvd_V_iff p _ _ (by simp [hp_ne_zeroC p])]
-  simp [norm_pow]
+  simp
 
 lemma norm_pC_eq : ‖(p : ℂ_[p])‖ = ‖(p : PadicAlgCl p)‖ := by rw [hp_normC, hp_norm]
 

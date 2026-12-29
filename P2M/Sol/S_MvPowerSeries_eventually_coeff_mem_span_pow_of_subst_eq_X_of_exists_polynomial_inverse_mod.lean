@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_eventually_coeff_mem_span_pow_of_subst_eq_X_of_exists_polynomial_inverse_mod
 
 set_option autoImplicit false
@@ -176,10 +182,10 @@ private theorem coeff_subst_sub_mem (p : R) (i : Fin d) (φi : MvPowerSeries (Fi
   have hf2 : (Function.support f2).Finite := coeff_subst_finite hHS φi n
   let S : Finset (Fin d →₀ ℕ) := hf1.toFinset ∪ hf2.toFinset ∪ {Finsupp.single i 1}
   have hS1 : Function.support f1 ⊆ (S : Set (Fin d →₀ ℕ)) := by
-    intro m hm; simp only [S, Finset.coe_union, Finset.coe_singleton]
+    intro m hm; simp only [S, Finset.coe_union]
     exact Or.inl (Or.inl (hf1.mem_toFinset.mpr hm))
   have hS2 : Function.support f2 ⊆ (S : Set (Fin d →₀ ℕ)) := by
-    intro m hm; simp only [S, Finset.coe_union, Finset.coe_singleton]
+    intro m hm; simp only [S, Finset.coe_union]
     exact Or.inl (Or.inr (hf2.mem_toFinset.mpr hm))
   have hSi : Finsupp.single i 1 ∈ S := by simp [S]
   rw [finsum_eq_sum_of_support_subset f1 hS1, finsum_eq_sum_of_support_subset f2 hS2]
@@ -312,7 +318,7 @@ private theorem restricted_subst {p : R} {f : MvPowerSeries (Fin d) R} (hf : Res
         push Not at hcon
         have h1 : ∑ x ∈ I, (v x).degree ≤ I.card * K := by
           have := Finset.sum_le_card_nsmul I (fun x => (v x).degree) K hcon
-          simpa using this
+          exact this
         have h2 : ∑ x ∈ I, (v x).degree = n.degree := by rw [← map_sum, hsum]
         have h3 : I.card = m.degree := card_sigma_range m
         rw [h2, h3] at h1

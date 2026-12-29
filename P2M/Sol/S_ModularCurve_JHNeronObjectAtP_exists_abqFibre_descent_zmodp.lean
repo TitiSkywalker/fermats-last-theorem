@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_over_field
-import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_flat_of_isReduced_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_AlgebraicGeometry_exists_unique_eq_pullback_map_of_forall_galois_twist_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_over_field
+public import Theorems.Thm_AlgebraicGeometry_eq_of_forall_specMap_comp_eq_of_flat_of_isReduced_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_abqFibre_descent_zmodp
 
 set_option autoImplicit false
@@ -50,7 +54,7 @@ theorem algebra_isAlgebraic_zmod_residueField
       rw [Polynomial.C_dvd_iff_dvd_coeff]
       intro n
       have hn := congrArg (fun q => q.coeff n) h0
-      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, algebraMap_int_eq, Int.coe_castRingHom] at hn
+      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, Int.coe_castRingHom] at hn
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hn
     have hu := hQprim (p : ℤ) hdvd
     rw [Int.isUnit_iff] at hu

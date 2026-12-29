@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpand_jqInt_sub_pow_eq_natCast_mul
 
 set_option autoImplicit false

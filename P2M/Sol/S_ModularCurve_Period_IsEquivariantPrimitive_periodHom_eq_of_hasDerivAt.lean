@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_IsEquivariantPrimitive_periodHom_eq_of_hasDerivAt
 
 set_option autoImplicit false
@@ -58,5 +64,5 @@ theorem solution {Γ : Subgroup SL(2, ℤ)}
   obtain ⟨c, hc⟩ := sub_eq_const_of_forall_hasDerivAt hFf hGf
   refine DFunLike.ext _ _ fun γ => ?_
   show hF.period (Additive.toMul γ) = hG.period (Additive.toMul γ)
-  exact period_congr hF hG c (fun z => by simpa [ofComplex_apply] using hc z) _
+  exact period_congr hF hG c (fun z => by simpa using hc z) _
 

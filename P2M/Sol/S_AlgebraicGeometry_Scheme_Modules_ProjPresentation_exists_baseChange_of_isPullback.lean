@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_unit_app_of_bijective_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_baseChange_of_isPullback
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ lemma eta_resTop (U : X.Opens) (m : Γ(M, ⊤)) :
   have hnat := ((pullbackPushforwardAdjunction p).unit.app M).mapPresheaf.naturality
     (homOfLE (le_top : U ≤ ⊤)).op
   have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
+  simp only [mapPresheaf_app] at hx
   refine hx.trans ?_
   exact presheaf_map_congr ((Modules.pullback p).obj M).presheaf _ _ _
 
@@ -159,7 +164,7 @@ lemma map_app_ratio (i j : Fin (N + 1)) :
   have key := Proj.awayToSection_comp_appLE (𝒜 := 𝒜R) (ℬ := 𝒜A) (f := ProjSpace.mvMapGraded R A N)
     (hf := ProjSpace.irrelevant_le_map_mvMapGraded R A N) (s := MvPolynomial.X i) (ProjSpace.X_mem_one R N i)
   have hk := ConcreteCategory.congr_hom key (ProjSpace.ratio R N i j)
-  simp only [ConcreteCategory.comp_apply] at hk
+  simp only at hk
 
   rw [Scheme.Hom.appLE] at hk
   simp only [ConcreteCategory.comp_apply] at hk

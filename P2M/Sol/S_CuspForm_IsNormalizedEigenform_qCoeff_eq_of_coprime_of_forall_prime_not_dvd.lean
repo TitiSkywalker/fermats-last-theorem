@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.Data.Nat.Factorization.Induction
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.Data.Nat.Factorization.Induction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNormalizedEigenform_qCoeff_eq_of_coprime_of_forall_prime_not_dvd
 
 open ModularFormClass

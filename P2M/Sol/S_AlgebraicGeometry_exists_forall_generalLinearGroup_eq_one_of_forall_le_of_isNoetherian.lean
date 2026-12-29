@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_forall_generalLinearGroup_eq_one_of_forall_le_of_isNoetherian
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem app_res {T : Scheme.{u}} (x : T ⟶ G) (U : G.Opens) (e : Γ(G, ⊤)) :
     x.app U (res U e) = T.presheaf.map (homOfLE le_top).op (x.appTop e) := by
   have h := x.naturality (homOfLE (le_top : U ≤ ⊤)).op
   have h' := congrArg (fun φ => φ.hom e) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h'
+  simp only [RingHom.coe_comp, Function.comp_apply] at h'
   exact h'
 
 theorem eq_zero_of_forall_res_eq_zero {T : Scheme.{u}} (x : T ⟶ G) {ι : Type*} (U : ι → G.Opens)
@@ -55,14 +61,14 @@ theorem J_mono {A : ℕ → Type*} (e : ∀ n, A n → Γ(G, ⊤)) (U : G.Opens)
   intro n n' h
   apply Ideal.span_mono
   intro s hs
-  simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_range, exists_prop] at hs ⊢
+  simp only [Set.mem_iUnion, Set.mem_Iic, exists_prop] at hs ⊢
   obtain ⟨m, hm, a, ha⟩ := hs
   exact ⟨m, hm.trans h, a, ha⟩
 
 theorem res_mem_J {A : ℕ → Type*} (e : ∀ n, A n → Γ(G, ⊤)) (U : G.Opens) {m n : ℕ} (h : m ≤ n)
     (a : A m) : res U (e m a) ∈ J e U n := by
   apply Ideal.subset_span
-  simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_range, exists_prop]
+  simp only [Set.mem_iUnion, Set.mem_range, exists_prop]
   exact ⟨m, h, a, rfl⟩
 
 theorem exists_J_stable {A : ℕ → Type*} (e : ∀ n, A n → Γ(G, ⊤)) (U : G.Opens)
@@ -74,7 +80,7 @@ theorem J_le_ker {A : ℕ → Type*} (e : ∀ n, A n → Γ(G, ⊤)) (U : G.Open
     J e U n ≤ RingHom.ker (x.app U).hom := by
   apply Ideal.span_le.mpr
   intro s hs
-  simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_range, exists_prop] at hs
+  simp only [Set.mem_iUnion, Set.mem_range, exists_prop] at hs
   obtain ⟨m, hm, a, rfl⟩ := hs
   rw [SetLike.mem_coe, RingHom.mem_ker, app_res, hx m hm a, map_zero]
 

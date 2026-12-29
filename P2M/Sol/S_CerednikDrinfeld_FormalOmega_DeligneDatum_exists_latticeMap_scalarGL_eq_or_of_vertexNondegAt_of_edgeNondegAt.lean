@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_or_of_vertexNondegAt_of_edgeNondegAt
 
 set_option autoImplicit false
@@ -223,7 +229,7 @@ theorem exists_not_mem_sc_pow (hϖ : Irreducible ϖ) {M : Submodule R (Fin 2 →
     obtain ⟨r, hr⟩ : IsLocalization.IsInteger R ((((piU (K := K) hϖ ^ a : Kˣ) : K) • w) i) := hw' i
     refine ⟨r, ?_⟩
     rw [map_mul, ← piU_pow_coe hϖ, hr, ← hwv]
-    simp only [Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.smul_apply]
     ring
   have hzero : ((piU (K := K) hϖ ^ a : Kˣ) : K) • v = 0 := by
     funext i

@@ -1,16 +1,18 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.Complex.TaylorSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
-import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_sharpUnitSeries_pow_sharpIndex
-import Theorems.Thm_ModularCurve_isMonicOfOrder_sharpUnitSeries
-import Theorems.Thm_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+public import Theorems.Thm_ModularCurve_hasSum_modularUnitSeries_qParam
+public import Theorems.Thm_ModularCurve_sharpUnitSeries_pow_sharpIndex
+public import Theorems.Thm_ModularCurve_isMonicOfOrder_sharpUnitSeries
+public import Theorems.Thm_ModularCurve_discriminant_div_discriminant_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_sharpUnitSeries_qParam
 
 set_option autoImplicit false
@@ -234,7 +236,7 @@ lemma eq_of_pow_eq_pow {b s : PowerSeries ℂ} {k : ℕ} (hk : 0 < k)
     intro h0
     have := congrArg PowerSeries.constantCoeff h0
     rw [map_sum, map_zero] at this
-    simp only [map_mul, map_pow, hb, hs, one_pow, mul_one, Finset.sum_const, Finset.card_range,
+    simp only [map_mul, map_pow, hb, hs, one_pow, Finset.sum_const, Finset.card_range,
       nsmul_eq_mul, mul_one] at this
     exact (Nat.cast_ne_zero.mpr hk.ne') this
   exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left hne)
@@ -260,7 +262,7 @@ theorem B_eq_S : B ℓ = S ℓ := by
     pow_ne_zero _ (by simp)
   have hps : ((bPS ℓ ^ sharpIndex ℓ : PowerSeries ℂ) : LaurentSeries ℂ) =
       ((sPS ℓ ^ sharpIndex ℓ : PowerSeries ℂ) : LaurentSeries ℂ) := by
-    simpa [map_pow] using mul_left_cancel₀ hunit hpow
+    simpa using mul_left_cancel₀ hunit hpow
   have hbs : bPS ℓ = sPS ℓ :=
     eq_of_pow_eq_pow hk (constantCoeff_bPS ℓ) (constantCoeff_sPS ℓ)
       (HahnSeries.ofPowerSeries_injective hps)

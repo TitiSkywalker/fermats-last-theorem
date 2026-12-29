@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuThree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_map_eq_nuThree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_add_self_add_id_eq_zero_eq_nuThree
 
 set_option autoImplicit false

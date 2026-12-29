@@ -1,14 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
 
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_GammaR_mul_integral_dualTorusTriple_detPow_colHarmonic_eq_mul_prod_GammaR_of_evenPrincipal_of_weightZeroProfile
 
 set_option autoImplicit false
@@ -55,7 +58,7 @@ theorem ae_good3 : ∀ᵐ x : ℝ × ℝ × ℝ ∂((volume : Measure ℝ).prod 
   have h1 : ∀ᵐ t : ℝ ∂(volume : Measure ℝ), t ≠ 0 := by
     have : ({(0 : ℝ)}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have h3 : ∀ᵐ y : ℝ ∂((volume : Measure ℝ).restrict (Set.Ioi 0)), 0 < y := ae_restrict_mem measurableSet_Ioi
   have h23 : ∀ᵐ yz : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Set.Ioi 0))), 0 < yz.2 :=
     (Measure.quasiMeasurePreserving_snd).ae h3
@@ -138,7 +141,7 @@ theorem dual_pointwise0 (ν₁ ν₂ : ℂ) (b : ZMod 2)
     have h11 : (1 : ZMod 2) + 1 = 0 := by decide
     have hz2 : ((0 : ℕ) : ZMod 2) = 0 := Nat.cast_zero
     have hm11 : (-1 : ℂ) ^ (1 + 1) = 1 := by norm_num
-    simp only [v0, v1, hm11, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero, h11]
+    simp only [v0, v1, hm11, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero]
       at hDpar hWpar hW2 ⊢
     have eτ : 0 < t * p / q := by positivity
     have r8 : |t| = t := abs_of_pos ht
@@ -148,7 +151,7 @@ theorem dual_pointwise0 (ν₁ ν₂ : ℂ) (b : ZMod 2)
       show (-1 : ℝ) * t * p / -q = t * p / q by ring]
     rw [hDpar _ eτ, hρ _ eτ, hWpar t, hW2]
     simp only [quasiChar_neg _ _ _ ht.ne', quasiChar_neg _ _ _ hq.ne', quasiChar_zero_pos _ ht, quasiChar_zero_pos _ hq,
-      v0, v1, pow_zero, pow_one, one_mul, mul_one, neg_neg]
+      v0, v1, pow_zero, pow_one, one_mul, mul_one]
     have r5 : |q| = q := abs_of_pos hq
     have r7 : |(-q)| = q := by rw [abs_neg, r5]
     rw [r7, r5, neg_sq t, neg_sq q]
@@ -204,7 +207,7 @@ theorem dual_pointwise0 (ν₁ ν₂ : ℂ) (b : ZMod 2)
     have h11 : (1 : ZMod 2) + 1 = 0 := by decide
     have hz2 : ((0 : ℕ) : ZMod 2) = 0 := Nat.cast_zero
     have hm11 : (-1 : ℂ) ^ (1 + 1) = 1 := by norm_num
-    simp only [v0, v1, hm11, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero, h11]
+    simp only [v0, v1, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero, h11]
       at hDpar hWpar hW2 ⊢
     have eτ : 0 < t * p / q := by positivity
     have r8 : |t| = t := abs_of_pos ht
@@ -270,7 +273,7 @@ theorem dual_pointwise0 (ν₁ ν₂ : ℂ) (b : ZMod 2)
     have h11 : (1 : ZMod 2) + 1 = 0 := by decide
     have hz2 : ((0 : ℕ) : ZMod 2) = 0 := Nat.cast_zero
     have hm11 : (-1 : ℂ) ^ (1 + 1) = 1 := by norm_num
-    simp only [v0, v1, hm11, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero, h11]
+    simp only [v0, v1, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero, h11]
       at hDpar hWpar hW2 ⊢
     have eτ : 0 < t * p / q := by positivity
     have r8 : |t| = t := abs_of_pos ht
@@ -336,7 +339,7 @@ theorem dual_pointwise0 (ν₁ ν₂ : ℂ) (b : ZMod 2)
     have h11 : (1 : ZMod 2) + 1 = 0 := by decide
     have hz2 : ((0 : ℕ) : ZMod 2) = 0 := Nat.cast_zero
     have hm11 : (-1 : ℂ) ^ (1 + 1) = 1 := by norm_num
-    simp only [v0, v1, hm11, pow_zero, pow_one, neg_neg, hz2, one_mul, mul_one, zero_add, add_zero, h11]
+    simp only [v0, v1, hm11, pow_zero, pow_one, neg_neg, hz2, mul_one, zero_add, add_zero, h11]
       at hDpar hWpar hW2 ⊢
     have eτ : 0 < t * p / q := by positivity
     have r8 : |t| = t := abs_of_pos ht
@@ -679,17 +682,17 @@ theorem solution
   have hK8 := LanglandsTunnell.integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
     (ν₁ + signShift (b + b)) (ν₂ + signShift (b + b)) u₁ u₂ (s - 1 / 2 - cP - (u₁ + u₂))
     (u₀ - (u₁ + u₂) - 1 - (δ : ℂ)) (u₀ + cP + (u₁ + u₂) - 2 * s - 2 - (δ : ℂ)) hbal
-    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
-    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
-    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
-    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
-    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
-    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
+    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
+    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
+    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero, h]; linarith))
+    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
+    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
+    (by rcases hs1 with h | h <;> rcases hδre with hd | hd <;> (simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.mul_re, Complex.im_ofNat, zero_mul, sub_zero, h, hd]; linarith))
   rw [hK8]
   have hwre : 0 < (2 * s - cP - P₂.centralExponent + n + 1).re := by
     rw [hce, hnre]
     simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re,
-      Complex.zero_re, zero_mul, sub_zero, add_zero]
+      zero_mul, sub_zero, add_zero]
     linarith
   have hΓne : Complex.Gammaℝ (2 * s - cP - P₂.centralExponent + n + 1) ≠ 0 := Complex.Gammaℝ_ne_zero_of_re_pos hwre
   have e0 : Complex.Gammaℝ ((u₀ - (u₁ + u₂) - 1 - (δ : ℂ)) - (u₀ + cP + (u₁ + u₂) - 2 * s - 2 - (δ : ℂ)) + u₁ + u₂) =

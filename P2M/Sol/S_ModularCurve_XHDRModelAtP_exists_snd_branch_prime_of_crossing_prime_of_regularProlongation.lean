@@ -1,24 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Theorems.Thm_ModularCurve_XHDRLevel_mem_integers_and_residue_tmul_eq_smul_coeffMap_of_regularProlongation_gauss
-import Theorems.Thm_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical
-import Theorems.Thm_ModularCurve_XHDRModelAtP_algEquiv_ffEquiv_symm_germToFunctionField_eq_of_pointEquivPlace_eq_ofAlgAut_smul
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_exists_regularProlongation_mem_integers_iff_gauss_and_residue_coeffMap
-import Theorems.Thm_Localization_AtPrime_mem_range_of_forall_comap_eq_bot_and_valuation_dichotomy_tensorProduct_valuationSubring_of_liesOverPrime
-import Theorems.Thm_ModularCurve_XHDRModelAtP_injective_and_exists_pointEquivPlace_mem_iff_of_tmul_eq_smul_coeffEmb
-import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_XHDRLevel_flat_chartAlgFin_and_flat_chartAlgInf
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_gaussWitness_and_ffEquiv_symm_germToFunctionField_mfib_eq_of_mem_opens
-import Theorems.Thm_ModularCurve_exists_coeffMap_mem_xHFunctionFieldBar_mul_eq_of_mul_coeffMap_eq
-import Theorems.Thm_ModularCurve_XHDRModelAtP_hasValue_placeOn0_and_placeOn1_of_mul_eq_of_not_mem_crossing_prime
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_fraction_not_mem_comap_maximalIdeal_of_mem_valuationSubring_of_map_maximalIdeal_localization_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ModularCurve_XHDRLevel_mem_integers_and_residue_tmul_eq_smul_coeffMap_of_regularProlongation_gauss
+public import Theorems.Thm_ValuationSubring_eq_of_le_of_mem_nonunits_of_maximalIdeal_le_radical
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_algEquiv_ffEquiv_symm_germToFunctionField_eq_of_pointEquivPlace_eq_ofAlgAut_smul
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_exists_regularProlongation_mem_integers_iff_gauss_and_residue_coeffMap
+public import Theorems.Thm_Localization_AtPrime_mem_range_of_forall_comap_eq_bot_and_valuation_dichotomy_tensorProduct_valuationSubring_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_injective_and_exists_pointEquivPlace_mem_iff_of_tmul_eq_smul_coeffEmb
+public import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_XHDRLevel_flat_chartAlgFin_and_flat_chartAlgInf
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_pullback_specMap_and_nonempty_preimage_of_nonempty_and_isOpenImmersion
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_gaussWitness_and_ffEquiv_symm_germToFunctionField_mfib_eq_of_mem_opens
+public import Theorems.Thm_ModularCurve_exists_coeffMap_mem_xHFunctionFieldBar_mul_eq_of_mul_coeffMap_eq
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_hasValue_placeOn0_and_placeOn1_of_mul_eq_of_not_mem_crossing_prime
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_fraction_not_mem_comap_maximalIdeal_of_mem_valuationSubring_of_map_maximalIdeal_localization_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_snd_branch_prime_of_crossing_prime_of_regularProlongation
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.baseAut_x1ArithFrobC_apply ModularCurve.coe_qExpCoeffRingAut_apply ModularCurve.qExpCoeffSemilinearAutHom_apply ModularCurve.baseAut_x1x0ArithFrobC_apply ModularCurve.baseAut_qExpArithFrobC_apply ModularCurve.baseAut_qExpCoeffSemilinearAut ModularCurve.toRingAut_qExpCoeffSemilinearAut ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X
@@ -142,7 +143,7 @@ theorem gChart_comp_snd : gChart c ιB hιB e ≫ e ≫ pullback.snd _ _ =
 theorem opensRange_gChart :
     (gChart c ιB hιB e).opensRange = (e ≫ pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap R K)))) ⁻¹ᵁ (ιB ''ᵁ ⊤) := by
   ext z
-  simp only [Scheme.Hom.coe_opensRange, Set.mem_range, TopologicalSpace.Opens.map_coe, Set.mem_preimage,
+  simp only [Scheme.Hom.coe_opensRange, TopologicalSpace.Opens.map_coe, Set.mem_preimage,
     TopologicalSpace.Opens.coe_top, Scheme.Hom.coe_image, Set.image_univ]
   constructor
   · rintro ⟨t, rfl⟩
@@ -212,14 +213,14 @@ theorem φ_section (b : B) :
   rw [h2, Iso.inv_hom_id_apply]
   have h3 := congrArg (fun ψ => ψ.hom b) (Scheme.ΓSpecIso_inv_naturality
     (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := B)).toRingHom))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h3
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h3
   rw [← h3]
   rfl
 
 theorem θ_section (b : B) :
     (θ c ιB hιB e).hom (((e ≫ pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap R K)))).app (ιB ''ᵁ ⊤))
       ((ιB.appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of B)).inv b))) = (1 : K) ⊗ₜ[R] b := by
-  simp only [θ, Iso.trans_hom, asIso_hom]
+  simp only [θ, asIso_hom]
   show (Scheme.ΓSpecIso (CommRingCat.of (K ⊗[R] B))).hom (φ c ιB hιB e _) = _
   rw [φ_section c ιB hιB e b, Iso.inv_hom_id_apply]
 
@@ -238,7 +239,7 @@ theorem φ_const (cK : Y ⟶ Spec (CommRingCat.of K))
   rw [h2, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop, hcK]
   have h3 := congrArg (fun ψ => ψ.hom α) (Scheme.ΓSpecIso_inv_naturality
     (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := K) (B := B))))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h3
+  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h3
   rw [← h3]
   rfl
 
@@ -247,7 +248,7 @@ theorem θ_const (cK : Y ⟶ Spec (CommRingCat.of K))
     (α : K) :
     (θ c ιB hιB e).hom (Y.presheaf.map (homOfLE le_top).op (cK.appTop ((Scheme.ΓSpecIso (CommRingCat.of K)).inv α))) =
     α ⊗ₜ[R] (1 : B) := by
-  simp only [θ, Iso.trans_hom, asIso_hom]
+  simp only [θ, asIso_hom]
   show (Scheme.ΓSpecIso (CommRingCat.of (K ⊗[R] B))).hom (φ c ιB hιB e _) = _
   rw [φ_const c ιB hιB e cK hcK, Iso.inv_hom_id_apply]
 
@@ -325,7 +326,7 @@ theorem reader_res {X G : Scheme.{0}} [IsIntegral G] (g : G ⟶ X) {T : Type} [C
   have h1 : (g.app O').hom ((X.presheaf.map (homOfLE h).op).hom s) =
       (G.presheaf.map (homOfLE (show g ⁻¹ᵁ O' ≤ g ⁻¹ᵁ O from fun x hx => h hx)).op).hom ((g.app O).hom s) := by
     have h2 := congrArg (fun φ => φ.hom s) (g.naturality (homOfLE h).op)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
+    simp only [CommRingCat.hom_comp] at h2
     exact h2
   rw [h1]
   exact TopCat.Presheaf.germ_res_apply G.presheaf _ _ _ _
@@ -356,7 +357,7 @@ theorem appTop_specMap_ΓSpecIso_inv {R S : Type} [CommRing R] [CommRing S] (f :
     (Spec.map (CommRingCat.ofHom f)).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r) =
       (Scheme.ΓSpecIso (CommRingCat.of S)).inv (f r) := by
   have h := congrArg (fun g : CommRingCat.of R ⟶ _ => g.hom r) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom f))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h
   exact h.symm
 
 end ScalarReadAux
@@ -402,8 +403,7 @@ theorem ModularCurve.XHDRModelAtP.coe_ffEquiv_symm_germToFunctionField_app_snd_e
       ((gA.app ⊤).hom ((pullback.snd (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ρ))).appTop.hom
         ((Scheme.ΓSpecIso (CommRingCat.of ↥Pl)).inv a))) =
       (𝔛.Meta.C.presheaf.germ ⊤ (genericPoint 𝔛.Meta.C) trivial).hom
-        ((𝔛.Meta.toBase ≫ barPt Pl).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥Pl)).inv a)) := by
-    exact ScalarReadAux.germToFunctionField_app_appTop_eq_of_comp_eq gA _ _ hgA₂ _
+        ((𝔛.Meta.toBase ≫ barPt Pl).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥Pl)).inv a)) := ScalarReadAux.germToFunctionField_app_appTop_eq_of_comp_eq gA _ _ hgA₂ _
 
   have h2 : (𝔛.Meta.C.presheaf.germ ⊤ (genericPoint 𝔛.Meta.C) trivial).hom
         ((𝔛.Meta.toBase ≫ barPt Pl).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥Pl)).inv a)) =
@@ -708,13 +708,13 @@ theorem coe_residue_gamma_eq_mfib_reading
   obtain ⟨hyO, hyres⟩ := hres y' hy'
   obtain ⟨hxO, hxres⟩ := hres x' hx'
   have hmul : (⟨γ t, hγG t⟩ : ↥Rg.integers) * ⟨⟨coeffMap A.subtype y', hy'⟩, hyO⟩ = ⟨⟨coeffMap A.subtype x', hx'⟩, hxO⟩ := by
-    apply Subtype.ext; apply Subtype.ext; simpa using hfxy'
+    apply Subtype.ext; apply Subtype.ext; exact hfxy'
   have hres' : ((Rg.residue ⟨γ t, hγG t⟩ : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A)) * coeffMap (IsLocalRing.residue ↥A) y' =
       coeffMap (IsLocalRing.residue ↥A) x' := by
     have h := congrArg (fun z => ((Rg.residue z : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A))) hmul
     simp only [map_mul] at h
     rw [← hyres, ← hxres]
-    simpa using h
+    exact h
 
   have hcross : coeffMap (IsLocalRing.residue ↥A) xs * coeffMap (IsLocalRing.residue ↥A) y' =
       coeffMap (IsLocalRing.residue ↥A) x' * coeffMap (IsLocalRing.residue ↥A) ys := by
@@ -818,13 +818,13 @@ theorem coe_residue_eq_of_gauss_presentation
   obtain ⟨hyO, hyres⟩ := hres y' hy'
   obtain ⟨hxO, hxres⟩ := hres x' hx'
   have hmul : (⟨f, hf⟩ : ↥Rg.integers) * ⟨⟨coeffMap A.subtype y', hy'⟩, hyO⟩ = ⟨⟨coeffMap A.subtype x', hx'⟩, hxO⟩ := by
-    apply Subtype.ext; apply Subtype.ext; simpa using hfxy'
+    apply Subtype.ext; apply Subtype.ext; exact hfxy'
   have hres' : ((Rg.residue ⟨f, hf⟩ : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A)) * coeffMap (IsLocalRing.residue ↥A) y' =
       coeffMap (IsLocalRing.residue ↥A) x' := by
     have h := congrArg (fun z => ((Rg.residue z : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A))) hmul
     simp only [map_mul] at h
     rw [← hyres, ← hxres]
-    simpa using h
+    exact h
   have hcross : coeffMap (IsLocalRing.residue ↥A) xs * coeffMap (IsLocalRing.residue ↥A) y' =
       coeffMap (IsLocalRing.residue ↥A) x' * coeffMap (IsLocalRing.residue ↥A) ys := by
     have hA' : coeffMap A.subtype (xs * y') = coeffMap A.subtype (x' * ys) := by
@@ -836,7 +836,7 @@ theorem coe_residue_eq_of_gauss_presentation
       simp only [coeffMap_coeff] at hk
       exact hk
     have := congrArg (coeffMap (IsLocalRing.residue ↥A)) (hinj hA')
-    simpa [map_mul] using this
+    simpa using this
   apply mul_right_cancel₀ hy'0
   apply mul_right_cancel₀ hys
   calc ((Rg.residue ⟨f, hf⟩ : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A)) * coeffMap (IsLocalRing.residue ↥A) y' * coeffMap (IsLocalRing.residue ↥A) ys
@@ -1014,7 +1014,7 @@ theorem coe_residue_theta_gamma_eq_mfib_reading_one
       rw [hRr, hsec]
       have hres1 := GaussStalkLift.reader_res ((𝔛.efib A hA (algebraMap (R p) ↥A) hρ) ≫ (𝔛.comp A hA (algebraMap (R p) ↥A) hρ 1) ≫ bc) (𝔛.Mfib A hA (algebraMap (R p) ↥A) hρ).ffEquiv.symm.toRingHom ⊤ (XFinA p M H hj A) le_top
         ((pullback.snd (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) ↥A)))).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥A)).inv a))
-      simp only [GaussStalkLift.reader_apply] at hres1
+      simp only at hres1
       have hres1' := congrArg (fun z : ↥(qExpFunctionFieldC (ResidueField ↥A) (ΓN p M H hpM)) => (z : LaurentSeries (ResidueField ↥A))) hres1
       refine hres1'.trans ?_
       have hcomp : ((𝔛.efib A hA (algebraMap (R p) ↥A) hρ) ≫ (𝔛.comp A hA (algebraMap (R p) ↥A) hρ 1) ≫ bc) ≫ (pullback.snd (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) ↥A)))) = (𝔛.Mfib A hA (algebraMap (R p) ↥A) hρ).toBase ≫ Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) := by
@@ -1364,7 +1364,7 @@ theorem not_le_branch_primes
       bc.base '' Set.range (𝔛.comp A hA (algebraMap (R p) ↥A) hρ i).base := by
     intro i
     ext z
-    simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Set.mem_range, Function.comp_apply, Set.mem_image]
+    simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Set.mem_range, Set.mem_image]
     constructor
     · rintro ⟨y, rfl⟩
       exact ⟨_, ⟨_, rfl⟩, rfl⟩
@@ -2129,13 +2129,13 @@ theorem exists_snd_branch_min
     obtain ⟨hyO, hyres⟩ := hres y' hy'
     obtain ⟨hxO, hxres⟩ := hres x' hx'
     have hmul : (⟨φ t, hφG t⟩ : ↥Rg.integers) * ⟨⟨coeffMap A.subtype y', hy'⟩, hyO⟩ = ⟨⟨coeffMap A.subtype x', hx'⟩, hxO⟩ := by
-      apply Subtype.ext; apply Subtype.ext; simpa using hfxy'
+      apply Subtype.ext; apply Subtype.ext; exact hfxy'
     have hg : ((Rg.residue ⟨φ t, hφG t⟩ : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A)) * coeffMap (IsLocalRing.residue ↥A) y' =
         coeffMap (IsLocalRing.residue ↥A) x' := by
       have h := congrArg (fun z => ((Rg.residue z : (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) : LaurentSeries (ResidueField ↥A))) hmul
       simp only [map_mul] at h
       rw [← hyres, ← hxres]
-      simpa using h
+      exact h
     obtain ⟨v, hv⟩ := hval t x' y' hy'0 hfxy' _ hg
 
     have hz : Rg.residue ⟨φ t, hφG t⟩ = 0 := by

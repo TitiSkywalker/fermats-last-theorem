@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_map_eq_natCard_smul_of_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_ExtCitation_LocalLevel_map_eq_natCard_smul_of_isLocalFundamentalClass
+public import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_PlaceDecomp_exists_isLocalFundamentalClass_map_eq_natCard_ker_smul_of_tower
 attribute [-simp] IsLocalRing.principalUnits_zero
@@ -179,7 +184,7 @@ theorem solution
   have hK₀L'' : K₀ ≤ L'' := fixedBase_le L'' hqG''
   haveI hfdK₀ : FiniteDimensional ℚ_[q] ↥K₀ :=
     FiniteDimensional.of_injective (IntermediateField.inclusion hK₀L'').toLinearMap
-      (fun a b h => Subtype.ext (by simpa [IntermediateField.coe_inclusion] using congrArg Subtype.val h))
+      (fun a b h => Subtype.ext (by simpa using congrArg Subtype.val h))
   have hBase'' : IsBase q L'' (↥(decomp E M W)) K₀ :=
     ⟨hK₀L'', fun x => coe_mem_fixedBase_iff L'' hqG'' x⟩
 

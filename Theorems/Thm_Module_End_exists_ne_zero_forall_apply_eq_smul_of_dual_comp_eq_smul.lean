@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_dual_comp_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

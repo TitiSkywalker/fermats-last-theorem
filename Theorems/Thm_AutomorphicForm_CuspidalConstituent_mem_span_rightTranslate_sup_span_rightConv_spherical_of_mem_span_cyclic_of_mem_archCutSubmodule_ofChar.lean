@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_CuspidalConstituent_mem_span_rightTranslate_sup_span_rightConv_spherical_of_mem_span_cyclic_of_mem_archCutSubmodule_ofChar
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_CuspidalConstituent_mem_span_rightTranslate_sup_span_rightConv_spherical_of_mem_span_cyclic_of_mem_archCutSubmodule_ofChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

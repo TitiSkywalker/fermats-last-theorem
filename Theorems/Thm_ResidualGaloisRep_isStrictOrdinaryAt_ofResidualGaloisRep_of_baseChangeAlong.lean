@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_StrictOrdinary
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_isStrictOrdinaryAt_ofResidualGaloisRep_of_baseChangeAlong
+module
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_isStrictOrdinaryAt_ofResidualGaloisRep_of_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ResidualGaloisRep.isStrictOrdinaryAt_ofResidualGaloisRep_of_baseChangeAlong
     {k k' : Type} [Field k] [Field k'] (ψ : k →+* k') (ρ : ResidualGaloisRep k)

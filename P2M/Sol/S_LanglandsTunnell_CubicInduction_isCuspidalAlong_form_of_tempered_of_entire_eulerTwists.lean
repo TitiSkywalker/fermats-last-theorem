@@ -1,64 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
-import Theorems.Thm_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
-import Theorems.Thm_AutomorphicForm_exists_differentiable_hasProd_eulerProduct_twist_of_isArithGenuineCuspRealizable
-import Theorems.Thm_AutomorphicForm_exists_level_isArithGenuineCuspRealizable_of_continuous_cuspidal_heckeEigen_rat
-import Theorems.Thm_AutomorphicForm_apply_one_ne_zero_of_differentiable_of_hasProd_eulerProduct_twist_of_norm_eq_one_rat
-import Theorems.Thm_ContinuousMap_exists_continuous_monoidHom_forall_sum_eq_zero_of_compactSpace
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_MeasureTheory_L2_exists_convolutionCLM_isCompactOperator_of_compactSpace
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_exists_meromorphicOn_analyticAt_one_eq_partialEulerProduct_of_ne_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Instances.Complex
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.UrysohnsLemma
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_centreCutSiegelSet_coversModCentre_rat
+public import Theorems.Thm_AutomorphicForm_exists_differentiable_hasProd_eulerProduct_twist_of_isArithGenuineCuspRealizable
+public import Theorems.Thm_AutomorphicForm_exists_level_isArithGenuineCuspRealizable_of_continuous_cuspidal_heckeEigen_rat
+public import Theorems.Thm_AutomorphicForm_apply_one_ne_zero_of_differentiable_of_hasProd_eulerProduct_twist_of_norm_eq_one_rat
+public import Theorems.Thm_ContinuousMap_exists_continuous_monoidHom_forall_sum_eq_zero_of_compactSpace
+public import Theorems.Thm_NumberField_TateGlobal_exists_meromorphicOn_analyticAt_one_eq_partialEulerProduct_of_ne_one
+public import Theorems.Thm_NumberField_TateGlobal_not_tendsto_partialEulerProduct_nhds_zero_of_isUnitaryChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists
@@ -359,7 +314,7 @@ private theorem RecursionDatum.e₃_ne_zero {ψ : Idele3 K → ℂ} (hψ : Recur
     rw [mul_inv_rev, mul_inv_rev]
     rw [show slot 0 p * (slot 1 p * (slot 2 p * ((slot 2 p)⁻¹ * (slot 1 p)⁻¹ * (slot 0 p)⁻¹ * t₀)))
         = (slot 0 p * (slot 0 p)⁻¹) * ((slot 1 p * (slot 1 p)⁻¹) * ((slot 2 p * (slot 2 p)⁻¹) * t₀)) by
-      simp only [mul_assoc, mul_comm, mul_left_comm]]
+      simp only [mul_assoc, mul_left_comm]]
     rw [mul_inv_cancel, mul_inv_cancel, mul_inv_cancel, one_mul, one_mul, one_mul]
   have key := hψ.rel3 v hv ((slot 0 p * (slot 1 p * slot 2 p))⁻¹ * t₀)
   rw [hg, he, zero_mul] at key
@@ -1180,7 +1135,7 @@ private theorem main_chi {ψ : Idele3 K → ℂ} (hψT : RecursionDatum K e₁ e
     have h1 := hχR (R1 v) (Or.inl (Or.inl ⟨v, hv, rfl⟩))
     have h2 := hχR (R2 v) (Or.inl (Or.inr ⟨v, hv, rfl⟩))
     have h3 := hχR (R3 v) (Or.inr (Or.inl ⟨v, hv, rfl⟩))
-    dsimp only [R1, R2, R3, n, p] at h1 h2 h3
+    dsimp only [R1, R2, n, p] at h1 h2 h3
     rw [rel4_sum, map_one, Units.val_one, mul_one] at h1 h2
     rw [rel2_sum, map_one, Units.val_one, mul_one] at h3
     simp only [hπmk] at h1 h2 h3
@@ -3835,7 +3790,7 @@ private theorem globalPointsGL_radicalP21 (q : Fin 2 → ℚ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply,
-      radicalP21, upperUnipotent3]
+      radicalP21]
 
 private theorem globalPointsGL_radicalP12 (q : Fin 2 → ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (radicalP12 q)
@@ -3844,7 +3799,7 @@ private theorem globalPointsGL_radicalP12 (q : Fin 2 → ℚ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply,
-      radicalP12, upperUnipotent3]
+      radicalP12]
 
 section Periodic
 
@@ -3916,7 +3871,7 @@ private theorem globalPointsGL_upperUnipotent3 (q : ℚ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, upperUnipotent3]
+    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
 
 private theorem countable_ideal_of_countable {R : Type*} [CommRing R] [IsNoetherianRing R] [Countable R] :
     Countable (Ideal R) := by
@@ -4458,7 +4413,7 @@ private theorem diagUnits3_prin (α β γ : ℚˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, coe_prin]
+    simp [globalPointsGL, RingHom.mapMatrix_apply, Matrix.map_apply, coe_prin]
 
 private theorem units_conj_cancel {A : Type*} [CommRing A] (a b : Aˣ) (u : A) :
     (a : A) * (((a⁻¹ : Aˣ) : A) * u * (b : A)) * ((b⁻¹ : Aˣ) : A) = u := by
@@ -5621,7 +5576,7 @@ private theorem theta3_coe_apply {L : Type*} [CommRing L] (k : GL (Fin 3) L) (i 
     (theta3 k : Matrix (Fin 3) (Fin 3) L) i j = ((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) j.rev i.rev := by
   rw [theta3_apply, Units.val_mul, Units.val_mul, invTranspose3_coe, GL3Hermite.longWeyl3_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_three, Matrix.transpose_apply]
+    simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_three]
 
 private theorem theta3_inv_coe_apply {L : Type*} [CommRing L] (k : GL (Fin 3) L) (i j : Fin 3) :
     ((theta3 k)⁻¹ : GL (Fin 3) L).val i j = (k : Matrix (Fin 3) (Fin 3) L) j.rev i.rev := by
@@ -7028,7 +6983,7 @@ private theorem iotaGL_mul_radicalP21 (h : GL (Fin 2) A) (v : Fin 2 → A) :
   simp only [Units.val_mul, coe_iotaGL, radicalP21_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Fin.sum_univ_three]
+    simp [embedMat2, Matrix.mul_apply, Matrix.mulVec, Fin.sum_univ_two, Fin.sum_univ_three]
 
 private theorem radicalP12_mul_iotaGL' (h : GL (Fin 2) A) (v : Fin 2 → A) :
     radicalP12 v * iotaGL' h = iotaGL' h * radicalP12 (v ᵥ* (h : Matrix (Fin 2) (Fin 2) A)) := by
@@ -7138,7 +7093,7 @@ private theorem globalPointsGL_iotaGL_coe (γ : GL (Fin 2) ℚ) :
           0, 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, embedMat2]
+    simp [globalPointsGL, RingHom.mapMatrix_apply, Matrix.map_apply, embedMat2]
 
 private theorem iota_globalPoints (γ : GL (Fin 2) ℚ) :
     iota (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ) = globalPointsGL 3 (𝓞 ℚ) ℚ (iotaGL γ) := by
@@ -7146,7 +7101,7 @@ private theorem iota_globalPoints (γ : GL (Fin 2) ℚ) :
   rw [globalPointsGL_iotaGL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [iota, globalPoints, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply,
+    simp [iota, globalPoints, RingHom.mapMatrix_apply, Matrix.map_apply,
       embedMat2]
 
 private theorem radicalP21_mul_globalPointsGL_iotaGL (γ : GL (Fin 2) ℚ) (x y : AdeleRing (𝓞 ℚ) ℚ) :
@@ -7473,7 +7428,7 @@ private theorem iotaGL_map_mem_localMaximalCompact3 (y : GL (Fin 2) (v.adicCompl
       fun a b => (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ v).mp
         ((z : Matrix (Fin 2) (Fin 2) (v.adicCompletionIntegers ℚ)) a b).2
     fin_cases i <;> fin_cases j <;>
-      simp [embedMat2, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, hz]
+      simp [embedMat2, RingHom.mapMatrix_apply, Matrix.map_apply, hz]
   refine ⟨fun i j => ?_, fun i j => ?_⟩
   · rw [coe_iotaGL]
     exact hint y i j
@@ -9028,7 +8983,7 @@ private theorem matrixSize_mul_le (k k' : GL (Fin 3) L) : matrixSize (k * k') �
           + l1 ((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) * l1 (k' : Matrix (Fin 3) (Fin 3) L)) := by
     ring
   rw [e]
-  nlinarith [mul_nonneg a0 b0', mul_nonneg b0 a0']
+  linarith [mul_nonneg a0 b0', mul_nonneg b0 a0']
 
 end L1
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.ToralHecke P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.ToralHecke.Unitary P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.PartialEulerProduct P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.GL3Hermite P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LeviEmbedding P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.CentralProjection"
@@ -9054,7 +9009,7 @@ private theorem archGauge3_mul_le (g g' : AdelicGL 3 (𝓞 F) F) :
         (fun w' _ => mul_nonneg (matrixSize_nonneg _) (matrixSize_nonneg _)) (Finset.mem_univ w)
   have hA : 0 ≤ ∑ w, matrixSize (archPlaceComponent3 F w g) := Finset.sum_nonneg fun w _ => matrixSize_nonneg _
   have hB : 0 ≤ ∑ w, matrixSize (archPlaceComponent3 F w g') := Finset.sum_nonneg fun w _ => matrixSize_nonneg _
-  nlinarith [mul_nonneg hA hB]
+  linarith [mul_nonneg hA hB]
 
 end Arch
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.ToralHecke P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.ToralHecke.Unitary P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.PartialEulerProduct P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.GL3Hermite P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LeviEmbedding P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.CentralProjection"
@@ -9455,7 +9410,7 @@ private theorem l1two_inv (k : GL (Fin 2) L) :
     l1two ((k⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L)
       = ‖(k : Matrix (Fin 2) (Fin 2) L).det‖⁻¹ * l1two (k : Matrix (Fin 2) (Fin 2) L) := by
   rw [coe_inv_eq_smul]
-  simp [l1two, Matrix.smul_apply, norm_mul, norm_inv, norm_neg]
+  simp [l1two, Matrix.smul_apply, norm_mul, norm_neg]
   ring
 
 private theorem norm_le_one_add_sq (x : L) : ‖x‖ ≤ 1 + ‖x‖ ^ 2 := by nlinarith [sq_nonneg (‖x‖ - 1), norm_nonneg x]
@@ -9466,7 +9421,7 @@ private theorem l1two_le (M : Matrix (Fin 2) (Fin 2) L) : l1two M ≤ 4 + 2 * to
   have h2 := norm_le_one_add_sq (M 0 1)
   have h3 := norm_le_one_add_sq (M 1 0)
   have h4 := norm_le_one_add_sq (M 1 1)
-  nlinarith [sq_nonneg ‖M 0 0‖, sq_nonneg ‖M 0 1‖, sq_nonneg ‖M 1 0‖, sq_nonneg ‖M 1 1‖]
+  linarith [sq_nonneg ‖M 0 0‖, sq_nonneg ‖M 0 1‖, sq_nonneg ‖M 1 0‖, sq_nonneg ‖M 1 1‖]
 
 private theorem l1two_nonneg (M : Matrix (Fin 2) (Fin 2) L) : 0 ≤ l1two M := by
   unfold l1two
@@ -9536,7 +9491,7 @@ theorem matrixSize_iotaGL_le (k : GL (Fin 2) L) {c u d₁ d₂ : ℝ} (hc : 0 < 
   have e2 : 2 * d₂ * localHeight k ≤ 2 * d₂ * max 1 (localHeight k) :=
     mul_le_mul_of_nonneg_left hHM (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hd2)
   have hlinM : l1two (k : Matrix (Fin 2) (Fin 2) L)
-      ≤ (4 + 2 * (u ^ 2 * (d₂ / c)) + 2 * d₂ + 2 * (d₂ / c)) * max 1 (localHeight k) := by nlinarith
+      ≤ (4 + 2 * (u ^ 2 * (d₂ / c)) + 2 * d₂ + 2 * (d₂ / c)) * max 1 (localHeight k) := by linarith
   have hfac : 1 + ‖(k : Matrix (Fin 2) (Fin 2) L).det‖⁻¹ ≤ 1 + d₁⁻¹ := by linarith
   calc 1 + matrixSize (iotaGL k)
         = 3 + l1two (k : Matrix (Fin 2) (Fin 2) L) * (1 + ‖(k : Matrix (Fin 2) (Fin 2) L).det‖⁻¹) := by
@@ -9546,7 +9501,7 @@ theorem matrixSize_iotaGL_le (k : GL (Fin 2) L) {c u d₁ d₂ : ℝ} (hc : 0 < 
           linarith
     _ ≤ windowConst c u d₁ d₂ * max 1 (localHeight k) := by
           unfold windowConst
-          nlinarith [hM, mul_nonneg hA0 (add_nonneg zero_le_one hd1i)]
+          linarith [hM, mul_nonneg hA0 (add_nonneg zero_le_one hd1i)]
 
 end Real
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.ToralHecke P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.ToralHecke.Unitary P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.PartialEulerProduct P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.GL3Hermite P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.LeviEmbedding P2MW.S_LanglandsTunnell_CubicInduction_isCuspidalAlong_form_of_tempered_of_entire_eulerTwists.CentralProjection"
@@ -10880,7 +10835,7 @@ theorem projectionContradiction (D : Set G2) (U : Ideal (𝓞 ℚ) → Subgroup 
       first | (field_simp; done) | (field_simp; ring)
     · apply mul_left_cancel₀ hnv
       rw [← h2, ← hrel'']
-      simp only [hb, hμ]
+      simp only [hμ]
       first | (field_simp; done) | (field_simp; ring)
     · simp only [hb, hμ]
       first | (field_simp; done) | (field_simp; ring)

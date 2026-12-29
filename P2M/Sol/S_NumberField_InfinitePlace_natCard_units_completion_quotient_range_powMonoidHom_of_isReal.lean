@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfinitePlace_natCard_units_completion_quotient_range_powMonoidHom_of_isReal
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem P2mS26ArchPowR.range_powMonoidHom_real_units_eq_posSubgroup {n : ℕ} (h
   ext u
   constructor
   · rintro ⟨v, rfl⟩
-    simp only [Units.mem_posSubgroup, powMonoidHom_apply, Units.val_pow_eq_pow_val]
+    simp only [Units.mem_posSubgroup, Units.val_pow_eq_pow_val]
     exact hn.pow_pos v.ne_zero
   · intro hu
     rw [Units.mem_posSubgroup] at hu

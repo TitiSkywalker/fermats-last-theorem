@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_mapPt_iff
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_isReduced_K_of_natCast_ne_zero
-import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_P_eq_pushPt_act_and_isTwist
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_mapPt_iff
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_isReduced_K_of_natCast_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_natCard_iso_extraLevel_mul_natCard_stabilizer_inf_eq
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem pushPt_act_sectionAt_eq_of_sub_mem {m : ℕ} (E : FakeEllipticCurve Λ N
     (hxy : ∃ z : ↥Λ, (x : ℍ[ℚ, a, b]) - (y : ℍ[ℚ, a, b]) = (m : ℚ) • (z : ℍ[ℚ, a, b])) :
     pushPt (E.act x) (E.act_over x) (FakeEllipticCurve.sectionAt P.P k sk) =
       pushPt (E.act y) (E.act_over y) (FakeEllipticCurve.sectionAt P.P k sk) := by
-  have hann := (P.annihilator k sk (x - y)).mpr (by simpa using hxy)
+  have hann := (P.annihilator k sk (x - y)).mpr (hxy)
   have hx : x = (x - y) + y := (sub_add_cancel x y).symm
   conv_lhs => rw [hx]
   rw [E.act_add (x - y) y, hann, E.L.one_mul]
@@ -314,7 +319,7 @@ theorem mem_of_forall_exists (hΛ : IsOrder Λ) {m : ℕ} (hm : m ≠ 0)
     pushPt_act_pushPt_act' E _ _ (hΛ.mul_mem (hL₀ hx₀) (χ g).2),
     pushPt_act_Q0_eq_iff hΛ hm E P ℓ hℓ hℓm k (RingHom.id k)] at heq
   obtain ⟨z, hz⟩ := heq
-  simp only [Submodule.coe_mk] at hz
+  simp only at hz
   obtain ⟨w₂, hw₂⟩ := label_mul g g'⁻¹
   obtain ⟨w, hw⟩ := chi_mul_chi_inv χ label_one label_mul g'
   have e2 : (χ (g * g'⁻¹) : ℍ[ℚ, a, b]) = (χ g : ℍ[ℚ, a, b]) * (χ g'⁻¹ : ℍ[ℚ, a, b]) + (m : ℚ) • (w₂ : ℍ[ℚ, a, b]) := by
@@ -379,13 +384,13 @@ theorem exists_index_line (hΛ : IsOrder Λ) {m : ℕ}
   rw [← factorsThrough_iff_of_val_eq (K i).levK x₁ Q rfl, ← hi x₁, factorsThrough_iff_of_val_eq K'.levK x₁ Q rfl]
 
   have he' : e.inv ≫ E.f = E.f := by rw [Iso.inv_comp_eq, he]
-  have hround : mapPt e.hom he (mapPt e.inv he' Q) = Q := by apply Subtype.ext; simp [mapPt]
+  have hround : mapPt e.hom he (mapPt e.inv he' Q) = Q := by apply Subtype.ext; simp
   rw [← hround, hK', hK₀]
 
   set Pk := FakeEllipticCurve.sectionAt P.P k (RingHom.id k) with hPk
   have hcd1 : pushPt (E.act ⟨(c : ℍ[ℚ,a,b]) * (d : ℍ[ℚ,a,b]), hΛ.mul_mem c.2 d.2⟩) (E.act_over _) Pk = Pk := by
     rw [hPk, pushPt_act_sectionAt_eq_of_sub_mem E P k (RingHom.id k) ⟨_, hΛ.mul_mem c.2 d.2⟩ ⟨1, hΛ.one_mem⟩
-      (by simpa using hcd), pushPt_act_one hΛ]
+      (hcd), pushPt_act_one hΛ]
   have heP : mapPt e.hom he Pk = pushPt (E.act c) (E.act_over c) Pk := by
     conv_lhs => rw [← hcd1, ← pushPt_act_pushPt_act' E c d (hΛ.mul_mem c.2 d.2)]
     rw [mapPt_pushPt_act E E e.hom he hact, hPk, pushPt_act_sectionAt, mapPt_sectionAt E E e.hom he, hP]
@@ -582,7 +587,7 @@ theorem exists_of_iso (hΛ : IsOrder Λ) {m : ℕ}
     have h1 := pushPt_act_sub_eq_one_of_eq E u ⟨1, hΛ.one_mem⟩ _ Pk hu
     rw [hPk] at h1
     obtain ⟨y, hy⟩ := (P.annihilator k (RingHom.id k) (u - ⟨1, hΛ.one_mem⟩)).mp h1
-    exact ⟨y, by simpa using hy⟩
+    exact ⟨y, hy⟩
   refine ⟨c, c', hunit _ hcc', hunit _ hc'c, ?_, ?_⟩
   ·
     refine ⟨e, he, fun t P Q => hmul t P Q, hact, fun t P => hlev t P, ?_⟩

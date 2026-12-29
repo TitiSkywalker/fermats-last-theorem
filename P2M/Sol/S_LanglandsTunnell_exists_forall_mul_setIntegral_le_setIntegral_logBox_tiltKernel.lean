@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
-import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_setIntegral_longitudinal_compl_window_le_mul_integral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
+public import Theorems.Thm_LanglandsTunnell_exists_forall_integrable_and_setIntegral_longitudinal_compl_window_le_mul_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_forall_mul_setIntegral_le_setIntegral_logBox_tiltKernel
 
 set_option autoImplicit false
@@ -32,8 +37,8 @@ theorem exp_bump_le {lam : ℝ} (hlam : 0 < lam) (c σ : ℝ) :
     have : 0 ≤ lam * (σ - c / (2 * lam)) ^ 2 := by positivity
     have e : lam * (σ - c / (2 * lam)) ^ 2 = lam * σ ^ 2 - c * σ + c ^ 2 / (4 * lam) := by
       field_simp; ring
-    nlinarith
-  nlinarith [mul_le_mul_of_nonneg_left h hlam.le]
+    linarith
+  linarith [mul_le_mul_of_nonneg_left h hlam.le]
 
 theorem integrable_bump {lam : ℝ} (hlam : 0 < lam) (c : ℝ) :
     Integrable (fun σ : ℝ => Real.exp (c * σ - lam * (Real.cosh (2 * σ) - 1))) := by
@@ -227,7 +232,7 @@ theorem setIntegral_setIntegral_eq_toReal {f : ℝ → ℝ → ℝ} (hf : Measur
     ENNReal.measurable_ofReal.comp hf
   have hL : Measurable (fun w : ℝ => ∫⁻ r in B, ENNReal.ofReal (f w r)) := by
     have := Measurable.lintegral_prod_right' (ν := (volume : Measure ℝ).restrict B) hF
-    simpa using this
+    exact this
   have hinner : ∀ w : ℝ, (∫ r in B, f w r) = (∫⁻ r in B, ENNReal.ofReal (f w r)).toReal := by
     intro w
     have hmeas : Measurable (fun r : ℝ => f w r) := hf.comp (measurable_const.prodMk measurable_id)
@@ -272,7 +277,7 @@ private lemma log_one_add_exp_sub_le (u v : ℝ) (huv : v ≤ u) :
     have h1 : (1 : ℝ) ≤ Real.exp (2 * (u - v)) := Real.one_le_exp (by linarith)
     have h2 : Real.exp (2 * (u - v)) * Real.exp (2 * v) = Real.exp (2 * u) := by
       rw [← Real.exp_add]; ring_nf
-    nlinarith [Real.exp_pos (2 * v), h1, h2]
+    linarith [Real.exp_pos (2 * v), h1, h2]
   calc Real.log ((1 + Real.exp (2 * u)) / (1 + Real.exp (2 * v)))
       ≤ Real.log (Real.exp (2 * (u - v))) := Real.log_le_log (by positivity) hkey
     _ = 2 * (u - v) := Real.log_exp _
@@ -392,7 +397,7 @@ theorem T_shear (a : ℝ) (ha : a ≠ 0) (α β y u σ : ℝ) :
     rw [show (2:ℝ) * (u - s) = 2 * u + -(2 * s) by ring, Real.exp_add]
     ring
   rw [hquad]
-  simp only [← Real.exp_add, mul_comm (Real.log _) (-y)]
+  simp only [← Real.exp_add]
   congr 1
   rw [hs]; ring
 
@@ -420,7 +425,7 @@ theorem Zfull_eq_add (a : ℝ) (ha : a ≠ 0) (α β δ₁ u : ℝ) : Zfull a α
   have hS : MeasurableSet {σ : ℝ | |σ| ≤ δ₁} := measurableSet_le continuous_abs.measurable measurable_const
   rw [← integral_add_compl hS hI]
   congr 1
-  rw [show {σ : ℝ | |σ| ≤ δ₁}ᶜ = {σ : ℝ | δ₁ < |σ|} by ext σ; simp [not_le]]
+  rw [show {σ : ℝ | |σ| ≤ δ₁}ᶜ = {σ : ℝ | δ₁ < |σ|} by ext σ; simp]
 
 theorem Zin_nonneg (a α β δ₁ u : ℝ) : 0 ≤ Zin a α β δ₁ u := by
   unfold Zin; exact integral_nonneg (fun σ => (Real.exp_nonneg _))
@@ -643,7 +648,7 @@ theorem core (a : ℝ) (ha : a ≠ 0) (α β : ℝ) {η δ₁ : ℝ} (hη : 0 < 
 
   have hbox_int : (1 - η / 2) * (∫ u, f u) ≤ ∫ u in {u : ℝ | |u - ustar a y| ≤ δ₁}, f u := by
     have hsplit := integral_add_compl hUm hint
-    have hc : {u : ℝ | |u - ustar a y| ≤ δ₁}ᶜ = {u : ℝ | δ₁ < |u - ustar a y|} := by ext u; simp [not_le]
+    have hc : {u : ℝ | |u - ustar a y| ≤ δ₁}ᶜ = {u : ℝ | δ₁ < |u - ustar a y|} := by ext u; simp
     rw [hc] at hsplit
     have : ∫ u in {u : ℝ | δ₁ < |u - ustar a y|}, f u ≤ η / 2 * ∫ u, f u := hoff
     linarith
@@ -700,7 +705,7 @@ theorem final (a : ℝ) (ha : a ≠ 0) (α β : ℝ) (η δ : ℝ) (hη : 0 < η
   have hSw : (1/4 : ℝ) * Real.log ((1 + Real.exp (2 * ((1/3 : ℝ) * Real.log (y / (Real.pi * |a|))))) / a ^ 2)
       = S a (ustar a y) := rfl
   have hu : (1/3 : ℝ) * Real.log (y / (Real.pi * |a|)) = ustar a y := rfl
-  simp only [hSw, hu]
+  simp only [hSw]
 
   have hT : ∀ w r : ℝ, (1 + ((w * r) ^ 2)⁻¹) ^ (-y) * w ^ α * r ^ β * Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2)))
       = T a α β y w r := fun w r => rfl

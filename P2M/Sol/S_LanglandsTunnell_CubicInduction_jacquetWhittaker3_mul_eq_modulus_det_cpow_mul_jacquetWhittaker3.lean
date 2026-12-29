@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetWhittaker3_mul_eq_modulus_det_cpow_mul_jacquetWhittaker3
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ theorem jacquetValue_eq_mul_of_forall (u₁ u₂ : LocalGL3 v → ℂ) (a : ℂ)
   · have hset : {c₀ : ℕ | ∀ c : ℤ, (c₀ : ℤ) ≤ c → jacquetTruncated3 v c u₁ = jacquetTruncated3 v c₀ u₁} =
         {c₀ : ℕ | ∀ c : ℤ, (c₀ : ℤ) ≤ c → jacquetTruncated3 v c u₂ = jacquetTruncated3 v c₀ u₂} := by
       ext c₀
-      simp only [Set.mem_setOf_eq, h]
+      simp only [h]
       exact forall_congr' fun c => imp_congr_right fun _ => (mul_right_injective₀ ha).eq_iff
     have hlev : jacquetLevel v u₁ = jacquetLevel v u₂ := by
       unfold jacquetLevel

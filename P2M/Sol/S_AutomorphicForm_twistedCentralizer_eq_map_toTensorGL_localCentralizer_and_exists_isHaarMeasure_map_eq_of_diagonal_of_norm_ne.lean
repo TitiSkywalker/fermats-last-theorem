@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedCentralizer_eq_map_toTensorGL_localCentralizer_and_exists_isHaarMeasure_map_eq_of_diagonal_of_norm_ne
 
 set_option autoImplicit false
@@ -294,7 +299,7 @@ theorem subset (t : GL (Fin 2) E) (ht : t ∈ AutomorphicForm.twistedCentralizer
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [Units.val_mul, Units.val_mul]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
   · refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [toTensorGL_apply]
     fin_cases i <;> fin_cases j
@@ -324,7 +329,7 @@ theorem superset (t : GL (Fin 2) E)
   rw [Units.val_mul, Units.val_mul]
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, toTensorGL_apply, hs01, hs10,
-      LanglandsTunnell.CubicInduction.coe_diagUnits2, mul_comm]
+      mul_comm]
 
 theorem main :
     AutomorphicForm.twistedCentralizer K L A σ (diagUnits2 α β) =

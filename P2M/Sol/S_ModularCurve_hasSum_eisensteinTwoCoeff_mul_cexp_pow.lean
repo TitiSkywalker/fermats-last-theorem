@@ -1,13 +1,19 @@
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_hasSum_eisensteinTwoCoeff_mul_cexp_pow
 set_option autoImplicit false
 open Complex
@@ -20,7 +26,7 @@ private lemma summable_sigma_mul_cexp_pow (z : UpperHalfPlane) :
   apply Summable.of_norm_bounded
     (summable_norm_pow_mul_geometric_of_norm_lt_one 2 (UpperHalfPlane.norm_exp_two_pi_I_lt_one z))
   intro n
-  simp only [norm_mul, Complex.norm_natCast, norm_pow]
+  simp only [norm_mul, Complex.norm_natCast]
   gcongr
   exact_mod_cast (ArithmeticFunction.sigma_le_pow_succ 1 n).trans_eq (by norm_num)
 
@@ -140,8 +146,7 @@ private theorem ModularCurve.hasSum_eisensteinTwoCoeff_mul_cexp_pow (p : ℕ) [N
       push_cast
       ring
     · simp only [ModularCurve.eisensteinTwoCoeff_of_ne_zero p
-        (show n + 1 ≠ 0 from Nat.succ_ne_zero n), if_neg hdvd, sub_zero,
-        S09RD.sigmaPrimeTo_eq_sigma_one p (n + 1) hdvd]
+        (show n + 1 ≠ 0 from Nat.succ_ne_zero n), if_neg hdvd, S09RD.sigmaPrimeTo_eq_sigma_one p (n + 1) hdvd]
       push_cast
       ring
   · simp only [Finset.range_one, Finset.sum_singleton, pow_zero, mul_one,

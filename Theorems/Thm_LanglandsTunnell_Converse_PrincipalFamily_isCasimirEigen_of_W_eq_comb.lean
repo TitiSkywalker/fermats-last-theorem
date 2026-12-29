@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_PrincipalFamily_isCasimirEigen_of_W_eq_comb
+module
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_PrincipalFamily_isCasimirEigen_of_W_eq_comb
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.ArchPlace.complexTestFun_zero_apply LanglandsTunnell.ArchPlace.norm_anglePhase LanglandsTunnell.ArchPlace.realTestFun_zero_apply
 
 set_option autoImplicit false

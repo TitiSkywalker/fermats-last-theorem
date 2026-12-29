@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_toDescentData_map_bijective_of_isAffineHom_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_existsUnique_iso_mapIso_eq_of_hasValue_one
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem pullbackComp_comp_hom_app (T : P ⟶ P) (p : P ⟶ X) (q : X ⟶ Y) (M :
               (Scheme.Modules.pullback ((T ≫ p) ≫ q)).obj M by rw [Category.assoc]) := by
   have assoc := congrArg (fun α => NatTrans.app α M) (Scheme.Modules.pseudofunctor_associativity T p q)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app, Functor.whiskerLeft_app,
-    eqToHom_app, Functor.comp_obj, Category.id_comp] at assoc
+    eqToHom_app, Category.id_comp] at assoc
   rw [← Iso.app_inv, Iso.inv_comp_eq, ← Iso.app_inv, ← Functor.mapIso_inv, Iso.inv_comp_eq,
     ← Iso.app_hom, ← Category.assoc, ← Iso.trans_hom, ← Iso.eq_inv_comp] at assoc
   rw [assoc]
@@ -79,7 +84,7 @@ theorem mapIso_mapIso_eq (T : P ⟶ P) (p₁ : P ⟶ X) {A B : X.Modules} (β : 
   have nat := (Scheme.Modules.pullbackComp T p₁).hom.naturality β.hom
   simp only [Functor.comp_map] at nat
   dsimp only [Functor.comp_obj] at nat
-  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv]
+  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, Iso.symm_hom]
   exact ((Category.assoc _ _ _).symm.trans
     ((Iso.comp_inv_eq ((Scheme.Modules.pullbackComp T p₁).app B)).mpr nat.symm)).symm
 
@@ -97,13 +102,13 @@ theorem translateIso_transfer (T : P ⟶ P) (p₁ : P ⟶ X) (q : X ⟶ Y)
     rw [← KN]
     ext : 1
     simp only [Iso.trans_symm, Iso.symm_symm_eq, Iso.trans_assoc, Functor.mapIso_symm, Iso.trans_hom,
-      Iso.symm_hom, Functor.mapIso_inv, Iso.app_inv, Iso.app_hom]
-  simp only [translateIso, Functor.mapIso_trans, Iso.trans_assoc]
+      Iso.symm_hom, Iso.app_inv, Iso.app_hom]
+  simp only [translateIso, Functor.mapIso_trans]
   dsimp only [Functor.comp_obj]
   rw [mapIso_mapIso_eq T p₁ β]
   rw [← KM, ← KN']
   dsimp only [Functor.comp_obj]
-  simp only [Iso.trans_assoc, Functor.mapIso_symm, Iso.symm_self_id_assoc, Iso.self_symm_id_assoc]
+  simp only [Iso.trans_assoc, Functor.mapIso_symm, Iso.symm_self_id_assoc]
 
 theorem trans_canonIso_eq_of_hasValue_one {R : Type u} [CommRing R] (f : P ⟶ Spec (CommRingCat.of R))
     (T : P ⟶ P) (p₁ : P ⟶ X) (q : X ⟶ Y)
@@ -132,21 +137,21 @@ theorem trans_canonIso_eq_of_hasValue_one {R : Type u} [CommRing R] (f : P ⟶ S
       (Scheme.Modules.pullbackComp p₁ q).app M ≪≫ (uIso T p₁ q hw M).symm := by
     ext : 1
     simp only [canonIso, uIso, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, eqToIso.hom, eqToIso.inv, Iso.app_hom,
-      Iso.app_inv, Iso.symm_inv, Category.assoc]
+      Iso.symm_inv, Category.assoc]
   have canonN : canonIso q N (p₁ ≫ q) p₁ (T ≫ p₁) rfl hw =
       (Scheme.Modules.pullbackComp p₁ q).app N ≪≫ (uIso T p₁ q hw N).symm := by
     ext : 1
     simp only [canonIso, uIso, Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, eqToIso.hom, eqToIso.inv, Iso.app_hom,
-      Iso.app_inv, Iso.symm_inv, Category.assoc]
+      Iso.app_inv, Category.assoc]
   rw [canonM, canonN]
   have h2 : (Scheme.Modules.pullback (T ≫ p₁)).mapIso β = uIso T p₁ q hw N ≪≫ β' ≪≫ (uIso T p₁ q hw M).symm := by
     rw [← hinv]
     simp only [Iso.trans_assoc, Iso.self_symm_id, Iso.trans_refl, Iso.self_symm_id_assoc, Iso.symm_self_id_assoc,
-      Iso.symm_self_id, Iso.refl_trans]
+      Iso.symm_self_id]
   rw [h2, hβ'def]
   dsimp only [Functor.comp_obj]
   simp only [Iso.trans_assoc, Iso.self_symm_id, Iso.trans_refl, Iso.self_symm_id_assoc, Iso.symm_self_id_assoc,
-      Iso.symm_self_id, Iso.refl_trans]
+      Iso.symm_self_id]
 
 end modulesLevel
 
@@ -165,7 +170,7 @@ theorem mapComp'_hom_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
       eqToHom (show (Scheme.Modules.pullback fg).obj M = (Scheme.Modules.pullback (f ≫ g)).obj M by rw [hfg]) ≫
         (Scheme.Modules.pullbackComp f g).inv.app M := by
   subst hfg
-  simp only [Pseudofunctor.mapComp', PrelaxFunctor.map₂Iso_hom, eqToIso.hom, PrelaxFunctor.map₂_eqToHom,
+  simp only [Pseudofunctor.mapComp', PrelaxFunctor.map₂Iso_hom, PrelaxFunctor.map₂_eqToHom,
     Iso.trans_hom, Cat.Hom₂.comp_app, Cat.eqToHom_app, mapComp_hom_app]
   rfl
 
@@ -175,7 +180,7 @@ theorem mapComp'_inv_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
       (Scheme.Modules.pullbackComp f g).hom.app M ≫
       eqToHom (show (Scheme.Modules.pullback (f ≫ g)).obj M = (Scheme.Modules.pullback fg).obj M by rw [hfg]) := by
   subst hfg
-  simp only [Pseudofunctor.mapComp', Iso.trans_inv, PrelaxFunctor.map₂Iso_inv, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
+  simp only [Pseudofunctor.mapComp', Iso.trans_inv, PrelaxFunctor.map₂Iso_inv, PrelaxFunctor.map₂_eqToHom,
     Cat.Hom₂.comp_app, Cat.eqToHom_app, mapComp_inv_app]
   rfl
 
@@ -269,7 +274,7 @@ theorem generic_existsUnique (sq₃ : ChosenPullback₃ (gsq q p₁ p₂ w hlim)
   obtain ⟨b, hb⟩ := bijMN.2 Ψ.inv
   have ha' : (F.map q.op.toLoc).toFunctor.map a = β.hom := by
     have := congrArg (fun ψ => DescentData.Hom.hom ψ ()) ha
-    simp only [Pseudofunctor.toDescentData_map_hom, DescentData.isoMk_hom_hom, Ψ] at this
+    simp only [Pseudofunctor.toDescentData_map_hom, DescentData.isoMk_hom_hom] at this
     exact this
   have hab : a ≫ b = 𝟙 N := by
     apply bijNN.1
@@ -286,7 +291,7 @@ theorem generic_existsUnique (sq₃ : ChosenPullback₃ (gsq q p₁ p₂ w hlim)
     rw [ha]
     ext i
     cases i
-    simp only [Pseudofunctor.toDescentData_map_hom, DescentData.isoMk_hom_hom, Ψ]
+    simp only [Pseudofunctor.toDescentData_map_hom, Ψ]
     exact congrArg Iso.hom hα'
 
 end generic
@@ -343,5 +348,5 @@ theorem solution
   subst hT
   have comm := KcDescAlong.trans_canonIso_eq_of_hasValue_one f T p₁ q h hP.w.symm β hβ
   have commh := congrArg Iso.hom comm
-  simp only [Iso.trans_hom, Functor.mapIso_hom] at commh
+  simp only [Iso.trans_hom] at commh
   exact KcDescAlong.existsUnique_of_comm q p₁ (T ≫ p₁) hP hN hM β commh

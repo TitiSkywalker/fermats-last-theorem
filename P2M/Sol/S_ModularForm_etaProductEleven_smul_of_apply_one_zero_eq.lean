@@ -1,9 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularForm_etaProductEleven_pow_twelve_smul
-import Theorems.Thm_ModularForm_etaProductEleven_fricke
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularForm_etaProductEleven_pow_twelve_smul
+public import Theorems.Thm_ModularForm_etaProductEleven_fricke
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_etaProductEleven_smul_of_apply_one_zero_eq
 
 set_option autoImplicit false
@@ -27,7 +30,7 @@ noncomputable def etaProductEleven (z : ℂ) : ℂ := η z ^ 2 * η (11 * z) ^ 2
 lemma mem_upperHalfPlaneSet_eleven_mul {z : ℂ} (hz : z ∈ ℍₒ) : (11 : ℂ) * z ∈ ℍₒ := by
   have hz' : 0 < z.im := hz
   have h11 : ((11 : ℂ) * z).im = 11 * z.im := by
-    simp [Complex.mul_im]
+    simp
   show 0 < ((11 : ℂ) * z).im
   rw [h11]
   positivity
@@ -55,13 +58,13 @@ p2m_export "ModularCurve" "etaProductEleven_fricke"
 
 lemma Gamma0_one_eq_top : (Gamma0 1 : Subgroup SL(2, ℤ)) = ⊤ := by
   ext A
-  simp [CongruenceSubgroup.Gamma0_mem, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 lemma coe_Gamma0_one_eq_SL :
     ((Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
   rw [Gamma0_one_eq_top]
   ext x
-  simp [Subgroup.mem_map, MonoidHom.mem_range]
+  simp [Subgroup.mem_map]
 
 def transportCuspForm {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (h : Γ₁ = Γ₂) (f : CuspForm Γ₁ k) :
     CuspForm Γ₂ k := h ▸ f
@@ -158,7 +161,7 @@ theorem etaProduct_slash_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
   have hd : denom γ τ ^ (2 : ℤ) * (denom γ τ ^ (2 : ℤ))⁻¹ = 1 :=
     mul_inv_cancel₀ (zpow_ne_zero _ (denom_ne_zero _ τ))
   rw [SL_slash_apply]
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   rw [etaProductEleven_smul hγ τ, zpow_neg]
   linear_combination (etaMultiplier γ * etaProductEleven (τ : ℂ)) * hd
 
@@ -169,7 +172,7 @@ theorem etaMultiplier_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 11
     rw [← etaProduct_slash_eq (mul_mem h₁ h₂), SlashAction.slash_mul, etaProduct_slash_eq h₁,
       ModularForm.SL_smul_slash, etaProduct_slash_eq h₂, smul_smul]
   have h := congr_fun key UpperHalfPlane.I
-  simp only [Pi.smul_apply, smul_eq_mul] at h
+  simp only [Pi.smul_apply] at h
   exact mul_right_cancel₀ (etaProductEleven_ne_zero UpperHalfPlane.I.2) h
 
 theorem etaMultiplier_neg_one : etaMultiplier (-1) = 1 := by
@@ -180,7 +183,7 @@ theorem etaMultiplier_neg_one : etaMultiplier (-1) = 1 := by
     simp [UpperHalfPlane.denom]
   rw [hsmul, hden]
   rw [show ((-1 : ℂ) ^ (2 : ℤ)) = 1 by norm_num, one_mul, div_self]
-  exact etaProductEleven_ne_zero (by simp [UpperHalfPlane.coe_I])
+  exact etaProductEleven_ne_zero (by simp)
 
 lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
   rw [Gamma0_mem]
@@ -238,8 +241,7 @@ namespace ModularCurve
 
 private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_mul,
-    Matrix.SpecialLinearGroup.coe_one]
+  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
   exact (neg_one_mul _).symm
 
 private lemma neg_mem_Gamma0 {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : -g ∈ Gamma0 11 := by
@@ -366,7 +368,7 @@ theorem etaMultiplier_eq_one_of_apply_eq (γ : SL(2, ℤ)) (hsym : γ 1 0 = 11 *
 
   have hneg_entry : ∀ i j : Fin 2, (-γ : SL(2, ℤ)) i j = -(γ i j) := by
     intro i j
-    simp [Matrix.SpecialLinearGroup.coe_neg]
+    simp
   rcases lt_trichotomy ((γ 0 0 : ℤ)) 0 with hA | hA | hA
   ·
     have hγ : γ ∈ Gamma0 11 := by
@@ -386,7 +388,7 @@ theorem etaMultiplier_eq_one_of_apply_eq (γ : SL(2, ℤ)) (hsym : γ 1 0 = 11 *
     exfalso
     have hsq : -11 * γ 0 1 ^ 2 = 1 := by
       linear_combination hdet + γ 0 1 * hsym - γ 1 1 * hA
-    nlinarith [sq_nonneg (γ 0 1), hsq]
+    linarith [sq_nonneg (γ 0 1), hsq]
   · exact etaMultiplier_eq_one_of_apply_eq_aux γ hsym hA
 
 end Fricke

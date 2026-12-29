@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_of_fixingSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_Kummer_exists_pow_eq_iff_of_fixingSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_Kummer_exists_pow_eq_iff_forall_kummerCocycle_eq_one
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MonoidHom.exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
     {G : Type*} [Group G] {𝕜 : Type*} [Field 𝕜] (h2 : (2 : 𝕜) ≠ 0)

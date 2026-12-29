@@ -1,10 +1,16 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_nonneg_exp_tsum_mul_pow_eq_inv_eval_rsEulerPoly_self_of_norm_eq_one
 
 set_option autoImplicit false
@@ -169,7 +175,7 @@ theorem solution
   ·
     have h1 := (hu 1).1
     rw [pow_one, pow_one, hρsum, ofReal_inj] at h1
-    simp only [Nat.cast_one, div_one]
+    simp only [div_one]
     rw [← h1, hat2]; ring
   · intro m
     exact div_nonneg (by linarith [(hu m).2.1]) (Nat.cast_nonneg m)

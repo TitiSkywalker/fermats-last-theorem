@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -53,7 +59,7 @@ theorem mem_integralSubgroup_iff_entries_mem {R : Type*} [CommRing R]
       ext i j
       apply hinj
       have := congrFun (congrFun hMM' i) j
-      simpa [Matrix.map_apply] using this
+      simpa using this
     have hAB : A * B = 1 := by
       apply hmatinj
       simp only [Matrix.map_mul, Matrix.map_one (algebraMap R K) (map_zero _) (map_one _),
@@ -94,7 +100,7 @@ theorem isOpen_coe_integralSubgroup_padic (p : ℕ) [Fact p.Prime] :
             ((g⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) i j
               ∈ Set.range (algebraMap ℤ_[p] ℚ_[p])}) := by
     ext g
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_iInter]
     exact mem_integralSubgroup_iff_entries_mem hinj g
   rw [hchar]
   refine IsOpen.inter ?_ ?_

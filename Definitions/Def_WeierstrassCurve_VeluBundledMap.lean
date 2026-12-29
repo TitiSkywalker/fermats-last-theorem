@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluPointMap
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 
@@ -18,9 +24,9 @@ private lemma veluY_summand_negY (x y : F) (Q : F × F) :
         + W.veluT Q.1 Q.2 * (W.a₁ * (x - Q.1) + y - Q.2) / (x - Q.1) ^ 2
         + (W.a₁ * W.veluU Q.1 Q.2 - W.veluGx Q.1 Q.2 * W.veluGy Q.1 Q.2) / (x - Q.1) ^ 2) := by
   rcases eq_or_ne x Q.1 with h | h
-  · simp [h, sub_self]
+  · simp [h]
   · have hd : x - Q.1 ≠ 0 := sub_ne_zero.mpr h
-    simp only [veluT, veluU, veluGx, veluGy, Affine.negY]
+    simp only [veluT, veluU, veluGy, Affine.negY]
     field_simp
     ring
 

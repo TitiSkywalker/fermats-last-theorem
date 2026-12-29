@@ -1,14 +1,19 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isRigTransport_comp_frobSeries_of_isRigTransport_frobTwist_one_of_X_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_add_eq_one_and_two_mul_n_add_eq_of_isRigTransport_of_comp_frobSeries_eq_act_comp
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_parity_eq_and_n_eq_and_eta_eq_of_isRigTransport_of_isRigTransport
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_two_mul_eq_four_mul_sub_of_map_eq_pow_smul_inv_of_hasKernelOfDegree
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_isRigTransport_comp_frobSeries_of_isRigTransport_frobTwist_one_of_X_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_add_eq_one_and_two_mul_n_add_eq_of_isRigTransport_of_comp_frobSeries_eq_act_comp
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_parity_eq_and_n_eq_and_eta_eq_of_isRigTransport_of_isRigTransport
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_eq_of_frobTwist_eq_frobTwist_of_isNilpotent_of_nontrivial
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_two_mul_eq_four_mul_sub_of_map_eq_pow_smul_inv_of_hasKernelOfDegree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_n_eq_of_isRigTransport_of_isRigTransport_frobTwist_one_of_isActBy
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -166,7 +171,7 @@ theorem solution
   have hfrob : ∀ (a b : ℤ) (χ : Onr →ₐ[𝒪] B), frobTwist Onr Fr a (frobTwist Onr Fr b χ) = frobTwist Onr Fr (b + a) χ := by
     intro a b χ
     apply AlgHom.ext; intro z
-    simp only [frobTwist, AlgHom.comp_apply, zpow_add]
+    simp only [frobTwist, zpow_add]
     rfl
 
   obtain ⟨t'', ht''X, ht''0, htr'', hrel⟩ :=

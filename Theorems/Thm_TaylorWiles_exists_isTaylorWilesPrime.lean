@@ -1,6 +1,12 @@
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
-import P2M.Sol.S_TaylorWiles_exists_isTaylorWilesPrime
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+public import P2M.Sol.S_TaylorWiles_exists_isTaylorWilesPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 
 open NumberField FrobeniusDensity

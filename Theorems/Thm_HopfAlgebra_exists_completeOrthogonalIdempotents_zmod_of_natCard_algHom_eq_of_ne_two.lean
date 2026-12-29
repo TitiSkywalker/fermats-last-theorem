@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_completeOrthogonalIdempotents_zmod_of_natCard_algHom_eq_of_ne_two
     (p : ℕ) [Fact p.Prime] (q : ℕ) [Fact q.Prime] (hq2 : q ≠ 2)

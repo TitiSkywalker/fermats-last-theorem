@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicHeight
-import Theorems.Thm_AutomorphicForm_exists_upperTriangular_globalPoints_mul_mul_scalar_mul_finIdeleDiag_inv_mem_finiteIntegralGL2
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_exists_mem_valued_eq_max_and_contentHomFin_mul_sq_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NumberField_AdelicHeight
+public import Theorems.Thm_AutomorphicForm_exists_upperTriangular_globalPoints_mul_mul_scalar_mul_finIdeleDiag_inv_mem_finiteIntegralGL2
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_exists_mem_valued_eq_max_and_contentHomFin_mul_sq_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
@@ -619,7 +624,7 @@ private theorem exists_gl_bottom_row (p q : F) (h : p ≠ 0 ∨ q ≠ 0) :
     · rw [Matrix.det_fin_two_of]
       simpa using hp
     · simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
-    · simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    · simp
   · refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, 0; p, q] ?_, ?_, ?_⟩
     · rw [Matrix.det_fin_two_of]
       simpa using hq

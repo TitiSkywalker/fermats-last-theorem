@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
-import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawFibre
+public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_smoothOfRelativeDimension_of_smooth_of_isLocalRing
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_preimage_singleton_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem solution
     show f.base ((G.one (𝟙 (Spec (CommRingCat.of R)))).1.base s) = s
     have h := (G.one (𝟙 (Spec (CommRingCat.of R)))).2
     have := congrArg (fun φ => φ.base s) h
-    simpa using this
+    exact this
   let e₁ : ↥(RelativeGroupLaw.fibreScheme f s) ≃ₜ ↥(f.base ⁻¹' {s}) := f.fiberHomeo s
   let x₁ : ↥(RelativeGroupLaw.fibreScheme f s) := e₁.symm ⟨_, hx₀⟩
 

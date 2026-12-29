@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsOrderCoord_exists_mul_star_eq_and_fst_mem_span_pow_and_snd_sub_one_mem_span_pow
 
 set_option autoImplicit false

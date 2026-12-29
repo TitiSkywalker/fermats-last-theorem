@@ -1,12 +1,17 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_NumberField_Idele_exists_integral_sPartMeasure_eq_mul_integral_mul_prod_integral
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_NumberField_Idele_exists_integral_sPartMeasure_eq_mul_integral_mul_prod_integral
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_sPart_eq_arch_mul_localZeta_v_mul_badPlacesPart_archDetermined_of_isCubicInductionDataOn
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -67,7 +72,7 @@ attribute [local instance] isAddHaarMeasure_selfDualHaarAt
 theorem range_val :
     Set.range (Units.val : (w.adicCompletion ℚ)ˣ → w.adicCompletion ℚ) = ({0}ᶜ : Set (w.adicCompletion ℚ)) := by
   ext x
-  simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
   exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
 
 theorem measurableEmbedding_val :
@@ -120,7 +125,7 @@ theorem mulMeasure_preimage_mul_left (u : (w.adicCompletion ℚ)ˣ) {B : Set (w.
   have hχtop : χ ≠ ⊤ := ENNReal.coe_ne_top
   have hdens : ∀ x : w.adicCompletion ℚ, dens w x = χ * dens w (T x) := by
     intro x
-    simp only [dens, hT, TateLocal.modulus_mul, modulus_coe_units, ENNReal.coe_mul, hχ]
+    simp only [dens, hT, TateLocal.modulus_mul, modulus_coe_units, ENNReal.coe_mul]
     rw [ENNReal.mul_inv (Or.inl hχ0) (Or.inl hχtop), ← mul_assoc, ENNReal.mul_inv_cancel hχ0 hχtop, one_mul]
   have hB' : MeasurableSet (B ∩ {0}ᶜ) := hB.inter (measurableSet_singleton 0).compl
   rw [mulMeasure_apply_eq w _ (hmeas hB), mulMeasure_apply_eq w _ hB]

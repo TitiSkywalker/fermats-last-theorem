@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Theorems.Thm_groupCohomology_d_cochainCup_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Theorems.Thm_groupCohomology_d_cochainCup_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_isGradedCupProduct
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ variable {k G : Type u} [CommRing k] [Group G]
 theorem d_iCocycles (A : Rep.{u} k G) (n : ℕ) (x : cocycles A n) :
     (inhomogeneousCochains.d A n).hom ((iCocycles A n).hom x) = 0 := by
   have := congrArg (fun φ => φ.hom x) ((inhomogeneousCochains A).iCycles_d n (n + 1))
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem d_cup_eq_zero (A B : Rep.{u} k G) (p q : ℕ) (x : cocycles A p) (y : cocycles B q) :
     (inhomogeneousCochains.d (A ⊗ B) (p + q)).hom
@@ -41,13 +46,13 @@ theorem d_cast (A : Rep.{u} k G) (n m : ℕ) (h : n + 1 = m) (u : (Fin n → G) 
 theorem i_toCocycles (A : Rep.{u} k G) (i n : ℕ) (w : (inhomogeneousCochains A).X i) :
     (iCocycles A n).hom ((toCocycles A i n).hom w) = ((inhomogeneousCochains A).d i n).hom w := by
   have := congrArg (fun φ => φ.hom w) ((inhomogeneousCochains A).toCycles_i i n)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [LinearMap.comp_apply] at this
   exact this
 
 theorem π_toCocycles (A : Rep.{u} k G) (i n : ℕ) (w : (inhomogeneousCochains A).X i) :
     (groupCohomology.π A n).hom ((toCocycles A i n).hom w) = 0 := by
   have := congrArg (fun φ => φ.hom w) ((inhomogeneousCochains A).toCycles_comp_homologyπ i n)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
+  simp only [LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
   exact this
 
 theorem toCocycles_of_not_rel (A : Rep.{u} k G) (i n : ℕ) (hi : ¬ i + 1 = n) : toCocycles A i n = 0 := by
@@ -137,7 +142,7 @@ theorem cond_right (p q : ℕ) (x : cocycles A p) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro w
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply]
+  simp only [LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply]
   exact cupZ_right_boundary A B p q _ x w
 
 noncomputable def cupZH (p q : ℕ) (x : cocycles A p) : groupCohomology B q ⟶ groupCohomology (A ⊗ B) (p + q) :=
@@ -149,7 +154,7 @@ theorem π_cupZH (p q : ℕ) (x : cocycles A p) (y : cocycles B q) :
   have := congrArg (fun φ => φ.hom y)
     (Limits.CokernelCofork.IsColimit.desc' ((inhomogeneousCochains B).homologyIsCokernel _ q rfl)
       (ModuleCat.ofHom (cupZ A B p q x)) (cond_right A B p q x)).2
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, Limits.Cofork.π_ofπ] at this
+  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
   exact this
 
 noncomputable def cupZHlin (p q : ℕ) :
@@ -174,7 +179,7 @@ theorem cond_left (p q : ℕ) :
   apply LinearMap.ext
   intro b
   obtain ⟨y, rfl⟩ := π_surjective B q b
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply]
+  simp only [LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply]
   change (cupZH A B p q ((toCocycles A ((ComplexShape.up ℕ).prev p) p).hom w)).hom ((groupCohomology.π B q).hom y) = 0
   rw [π_cupZH]
   exact cupZ_left_boundary A B p q _ w y
@@ -189,7 +194,7 @@ theorem π_cupHH (p q : ℕ) (x : cocycles A p) :
   have := congrArg (fun φ => φ.hom x)
     (Limits.CokernelCofork.IsColimit.desc' ((inhomogeneousCochains A).homologyIsCokernel _ p rfl)
       (ModuleCat.ofHom (cupZHlin A B p q)) (cond_left A B p q)).2
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, Limits.Cofork.π_ofπ] at this
+  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
   exact this
 
 noncomputable def cup : GradedCupFamily A B := fun p q => (cupHH A B p q).hom

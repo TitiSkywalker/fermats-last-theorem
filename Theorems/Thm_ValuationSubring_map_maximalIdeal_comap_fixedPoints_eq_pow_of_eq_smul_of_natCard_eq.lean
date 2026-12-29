@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_maximalIdeal_pow_card_inertia
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_pow_of_eq_smul_of_natCard_eq
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_maximalIdeal_pow_card_inertia
+public import P2M.Sol.S_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_pow_of_eq_smul_of_natCard_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

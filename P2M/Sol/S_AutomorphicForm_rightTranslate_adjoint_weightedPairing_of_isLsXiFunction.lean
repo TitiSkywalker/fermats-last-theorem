@@ -1,12 +1,16 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicVolume
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_rightTranslate_adjoint_weightedPairing_of_isLsXiFunction
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -186,12 +190,12 @@ private theorem comm_left (c : (AdeleRing (𝓞 K) K)ˣ) (γ : Γ K) (x : Adelic
 private theorem preimage_right_eq (y : AdelicGL2 (𝓞 K) K) (Φ₀ : Set (AdelicGL2 (𝓞 K) K)) :
     (fun x => x * y) ⁻¹' ((· * y⁻¹) ⁻¹' Φ₀) = Φ₀ := by
   ext x
-  simp [mul_inv_cancel_right]
+  simp
 
 private theorem preimage_left_eq (z : AdelicGL2 (𝓞 K) K) (Φ₀ : Set (AdelicGL2 (𝓞 K) K)) :
     (fun x => z * x) ⁻¹' ((z⁻¹ * ·) ⁻¹' Φ₀) = Φ₀ := by
   ext x
-  simp [inv_mul_cancel_left]
+  simp
 
 private theorem emb_right (y : AdelicGL2 (𝓞 K) K) : MeasurableEmbedding (fun x : AdelicGL2 (𝓞 K) K => x * y) :=
   (MeasurableEquiv.mulRight y).measurableEmbedding

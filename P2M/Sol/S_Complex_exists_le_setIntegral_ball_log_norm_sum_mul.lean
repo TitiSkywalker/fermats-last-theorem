@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AnalyticOnNhd_integrableOn_log_norm_ball
-import Theorems.Thm_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AnalyticOnNhd_integrableOn_log_norm_ball
+public import Theorems.Thm_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_le_setIntegral_ball_log_norm_sum_mul
 
 open MeasureTheory Metric Set

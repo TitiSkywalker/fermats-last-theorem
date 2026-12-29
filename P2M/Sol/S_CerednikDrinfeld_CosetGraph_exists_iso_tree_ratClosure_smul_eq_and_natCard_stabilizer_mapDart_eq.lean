@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_iso_tree_apply_coe_eq_smul_stdVertex
-import Theorems.Thm_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_iso_tree_mulEquiv_projGenLinGroup_baseChange
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_faithfulSMul_projGenLinGroup_vertex
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_exists_iso_tree_apply_coe_eq_smul_stdVertex
+public import Theorems.Thm_ValuationSubring_exists_ringEquiv_adicCompletion_ratClosure_of_liesOverPrime
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_iso_tree_mulEquiv_projGenLinGroup_baseChange
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_faithfulSMul_projGenLinGroup_vertex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CosetGraph_exists_iso_tree_ratClosure_smul_eq_and_natCard_stabilizer_mapDart_eq
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -72,7 +77,7 @@ theorem exists_gl_matrixUnits_conj (F : Fin 2 → Fin 2 → Matrix (Fin 2) (Fin 
   have hBmul : ∀ c : Fin 2 → K, B *ᵥ c = c 0 • bv 0 + c 1 • bv 1 := by
     intro c
     ext r
-    simp [hB, Matrix.mulVec, dotProduct, Fin.sum_univ_two, mul_comm]
+    simp [hB, Matrix.mulVec, dotProduct, mul_comm]
   have hBinj : Function.Injective B.mulVec := by
     intro c c' hcc'
     have hzero : ∀ c : Fin 2 → K, B *ᵥ c = 0 → c = 0 := by
@@ -85,7 +90,7 @@ theorem exists_gl_matrixUnits_conj (F : Fin 2 → Fin 2 → Matrix (Fin 2) (Fin 
         simpa using this
       have h2 : c 1 • bv 0 = 0 := by
         have := congrArg (fun w => F 0 1 *ᵥ w) hc
-        simp only [Matrix.mulVec_add, Matrix.mulVec_smul, hFb, Matrix.mulVec_zero] at this
+        simp only [Matrix.mulVec_add, Matrix.mulVec_smul, hFb] at this
         simpa using this
       have hc0 : c 0 = 0 := by
         rcases smul_eq_zero.1 h1 with h | h
@@ -126,14 +131,14 @@ theorem exists_gl_forall_mul_eq_mul (Φ : A ≃+* Matrix (Fin 2) (Fin 2) K) (ψ 
   set F : Fin 2 → Fin 2 → Matrix (Fin 2) (Fin 2) K := fun i j => ψ (u i j) with hF
   have hmul : ∀ i j k l, F i j * F k l = if j = k then F i l else 0 := by
     intro i j k l
-    simp only [hF, hu]
+    simp only [hF]
     rw [← map_mul, ← map_mul]
     by_cases hjk : j = k
     · subst hjk
       rw [if_pos rfl, Matrix.single_mul_single_same, mul_one]
     · rw [if_neg hjk, Matrix.single_mul_single_of_ne (1 : K) i j k hjk, map_zero, map_zero]
   have hone : F 0 0 + F 1 1 = 1 := by
-    simp only [hF, hu]
+    simp only [hF]
     rw [← map_add, ← map_add]
     have : Matrix.single (0 : Fin 2) (0 : Fin 2) (1 : K) + Matrix.single 1 1 1 = 1 := by
       ext i j
@@ -209,7 +214,7 @@ theorem ker_subgroupMap_eq_ker_toPermHom [FaithfulSMul P Y] (Γ : Subgroup G) (�
   · intro h
     have h' : ρ (γ : G) = 1 := by
       have := congrArg (fun z : ↥(Γ.map ρ) => (z : P)) h
-      simpa using this
+      exact this
     ext x
     show (γ : G) • x = x
     apply e.injective
@@ -223,7 +228,7 @@ theorem ker_subgroupMap_eq_ker_toPermHom [FaithfulSMul P Y] (Γ : Subgroup G) (�
       refine FaithfulSMul.eq_of_smul_eq_smul (α := Y) fun y => ?_
       obtain ⟨x, rfl⟩ := e.surjective y
       rw [one_smul, ← he _ _ γ.2, h' x]
-    exact Subtype.ext (by simpa using hρ)
+    exact Subtype.ext (hρ)
 
 noncomputable def projIso [FaithfulSMul P Y] (Γ : Subgroup G) (ρ : G →* P) (e : X ≃ Y)
     (he : ∀ (g : G) (x : X), g ∈ Γ → e (g • x) = ρ g • e x) :

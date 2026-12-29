@@ -1,6 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Theorems.Thm_ModularForm_finiteDimensional_of_isArithmetic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
+public import Theorems.Thm_ModularForm_finiteDimensional_of_isArithmetic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_finiteDimensional_of_isArithmetic
 
 open UpperHalfPlane ModularForm SlashInvariantForm Matrix.SpecialLinearGroup ConjAct

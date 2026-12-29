@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ theorem cayley_hamilton_two (m : M2) : m * m = Matrix.trace m • m - m.det • 
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem val_eq_recover (s : G2) (htr : Matrix.trace (s : M2) ≠ 0) :
     (s : M2) = (Matrix.trace (s : M2))⁻¹ •

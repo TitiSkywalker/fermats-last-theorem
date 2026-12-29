@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaAdaptedFrame
+public import P2M.Sol.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_bijective_sum_baseScalar_smul_of_eq_pullbackLocalSection_frame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
-import Theorems.Thm_MvPolynomial_le_finrank_piece_of_forall_succ_eq_macaulayPow_of_eventually_eq
-import Theorems.Thm_MvPolynomial_finrank_piece_sup_span_singleton_succ_add_finrank_piece_eq_of_forall_mul_mem_imp
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_mem_of_forall_exists_X_pow_mul_mem_of_forall_mem_iff_app_awayToSection_eq_zero
-import Theorems.Thm_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
+public import Theorems.Thm_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
+public import Theorems.Thm_MvPolynomial_le_finrank_piece_of_forall_succ_eq_macaulayPow_of_eventually_eq
+public import Theorems.Thm_MvPolynomial_finrank_piece_sup_span_singleton_succ_add_finrank_piece_eq_of_forall_mul_mem_imp
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_mem_of_forall_exists_X_pow_mul_mem_of_forall_mem_iff_app_awayToSection_eq_zero
+public import Theorems.Thm_MvPolynomial_exists_forall_sum_C_mul_X_mul_mem_imp_of_forall_exists_X_pow_mul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_exists_forall_finrank_piece_eq_eval_of_isClosedImmersion_of_forall_mem_iff_of_eventually_eq
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem solution
     apply IsHomogeneous.sum
     intro i _
     have := (isHomogeneous_C (Fin (n + 1)) (a i)).mul (isHomogeneous_X k i)
-    simpa using this
+    exact this
 
   have ses := MvPolynomial.finrank_piece_sup_span_singleton_succ_add_finrank_piece_eq_of_forall_mul_mem_imp
     n k I hhom ℓ hℓ1 hcolon

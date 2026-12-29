@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_mvPolynomial_forall_eval_eq_norm_det_sum_smul
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem eval_lmPoly (c : Fin n → ℝ) :
   rw [evE_eq_sum, map_sum]
   ext k l
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, lmPoly, Matrix.sum_apply, map_sum,
-    MvPolynomial.eval_monomial, map_smul, Matrix.smul_apply, smul_eq_mul]
+    MvPolynomial.eval_monomial, map_smul, Matrix.smul_apply]
   refine Finset.sum_congr rfl fun s _ => ?_
   ring
 

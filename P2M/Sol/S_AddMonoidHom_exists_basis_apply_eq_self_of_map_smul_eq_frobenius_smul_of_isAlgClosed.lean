@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AddMonoidHom_exists_basis_apply_eq_self_of_map_smul_eq_pow_smul_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddMonoidHom_exists_basis_apply_eq_self_of_map_smul_eq_pow_smul_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidHom_exists_basis_apply_eq_self_of_map_smul_eq_frobenius_smul_of_isAlgClosed
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem exists_matrix_mul_frob_eq (B : Matrix (Fin n) (Fin n) k) (hB : IsUnit B)
     simp only [φ, frobMulVec_apply] at hfix
     rw [Matrix.mul_apply]
     rw [Matrix.mulVec, dotProduct] at hfix
-    simpa [Matrix.map_apply, frobenius_def] using hfix
+    simpa [frobenius_def] using hfix
 
 theorem exists_matrix_sub_mul_frob_eq (B : Matrix (Fin n) (Fin n) k) (hB : IsUnit B)
     (E : Matrix (Fin n) (Fin n) k) :
@@ -105,7 +110,7 @@ theorem exists_matrix_sub_mul_frob_eq (B : Matrix (Fin n) (Fin n) k) (hB : IsUni
   let Y : Matrix (Fin n) (Fin n) k := fun i j => y (E' i j)
   have hY : Y - Y.map (frobenius k p) = E' := by
     ext i j
-    simp [Y, Matrix.map_apply, frobenius_def, hy]
+    simp [Y, frobenius_def, hy]
   refine ⟨Q * Y, ?_⟩
   have hmap : (Q * Y).map (frobenius k p) = Q.map (frobenius k p) * Y.map (frobenius k p) :=
     Matrix.map_mul
@@ -292,7 +297,7 @@ theorem step (A : Matrix (Fin n) (Fin n) (WittVector p k)) (hA : IsUnit (resM A)
     rw [hEk, ← hd']
     have hB : ∀ l, (A i l).coeff 0 ^ p ^ (m + 1) = Bk i l := by
       intro l
-      simp [Bk, Matrix.map_apply, iterateFrobenius_def, WittVector.constantCoeff_apply]
+      simp [Bk, Matrix.map_apply, iterateFrobenius_def]
     simp only [hB, frobenius_def]
     ring
 
@@ -314,10 +319,10 @@ theorem base (A : Matrix (Fin n) (Fin n) (WittVector p k)) (hA : IsUnit (resM A)
     have ht0 : t = 0 := by omega
     subst ht0
     have h := congrFun (congrFun hBQ i) j
-    simp only [Matrix.mul_apply, Matrix.map_apply] at h
+    simp only [Matrix.mul_apply] at h
     rw [← WittVector.constantCoeff_apply, ← WittVector.constantCoeff_apply, Matrix.mul_apply, map_sum]
     simp only [map_mul, Matrix.map_apply, constantCoeff_frobenius_teichmuller, constantCoeff_teichmuller]
-    simpa [frobenius_def, WittVector.constantCoeff_apply] using h
+    simpa [frobenius_def] using h
 
 theorem exists_matrix_mul_frobM_eq (A : Matrix (Fin n) (Fin n) (WittVector p k)) (hA : IsUnit (resM A)) :
     ∃ P : Matrix (Fin n) (Fin n) (WittVector p k), IsUnit P.det ∧ A * frobM P = P := by
@@ -471,7 +476,7 @@ theorem solution
   have h := congrFun (congrFun hAP i) j
   rw [Matrix.mul_apply] at h
   rw [Matrix.mulVec, dotProduct]
-  simpa [Matrix.map_apply] using h
+  simpa using h
 
 end
 p2m_reactivate "P2MW.S_AddMonoidHom_exists_basis_apply_eq_self_of_map_smul_eq_frobenius_smul_of_isAlgClosed.P2mKcWittLang"

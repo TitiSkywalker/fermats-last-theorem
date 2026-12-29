@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.AdicCompletion.RingHom
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.AdicCompletion.RingHom
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_algHom_ext_of_apply_X_mem
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem mem_pow_span_X_of_coeff_eq_zero [Finite σ] (k : ℕ) (φ : MvPowerSerie
           refine hs m fun hsub => hm ?_
           ext j
           have : j ∉ m.support := fun hj => by simpa using hsub hj
-          simpa [Finsupp.mem_support_iff] using this
+          simpa using this
       rw [this]; exact Ideal.zero_mem _
     | insert i s hi ih =>
       intro ψ h0 hs
@@ -83,7 +89,7 @@ theorem mem_pow_span_X_of_coeff_eq_zero [Finite σ] (k : ℕ) (φ : MvPowerSerie
           split_ifs with hmi
           · refine hs m fun hsub => hm fun j hj => ?_
             rcases Finset.mem_insert.mp (hsub hj) with rfl | h
-            · exact absurd hmi (by simpa [Finsupp.mem_support_iff] using hj)
+            · exact absurd hmi (by simpa using hj)
             · exact h
           · rfl
       have : ψ = dropVar i ψ + X i * q := by rw [← hq]; ring
@@ -112,7 +118,7 @@ theorem algHom_apply_coe_eq {𝒪 : Type u} {A : Type v} [CommRing 𝒪] [CommRi
       (ψ.comp (MvPolynomial.coeToMvPowerSeries.algHom 𝒪)) := by
     refine MvPolynomial.algHom_ext fun i => ?_
     simp [h i]
-  simpa using congrArg (fun f => f P) this
+  exact congrArg (fun f => f P) this
 
 end Vars
 

@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_CellDissection
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_CellDissection_exists_polygonWord
+module
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_CellDissection_exists_polygonWord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 
 open AlgebraicCurve

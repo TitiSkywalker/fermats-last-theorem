@@ -1,19 +1,23 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdeleRing_compactSpace_quotient_principalSubgroup
-import Theorems.Thm_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.Topology.Metrizable.Urysohn
-import Mathlib.LinearAlgebra.Countable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_compactSpace_quotient_principalSubgroup
+public import Theorems.Thm_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.LinearAlgebra.Countable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasSum_whittakerCoefficient
 
 set_option autoImplicit false
@@ -540,7 +544,7 @@ theorem integral_mul_comp_mk_eq_zero (f : AdeleRing (𝓞 F) F → ℂ) (hf : Co
     intro c g
     rw [← integral_const_mul]
     exact integral_congr_ae (.of_forall fun x => by
-      simp only [ContinuousMap.smul_apply, smul_eq_mul]; ring)
+      simp only [ContinuousMap.smul_apply]; ring)
   let I : C(AQuot F, ℂ) →ₗ[ℂ] ℂ :=
     { toFun := fun g => ∫ x, f x * g (QuotientAddGroup.mk x) ∂ν
       map_add' := hIlin
@@ -851,7 +855,7 @@ theorem setIntegral_adelicBox_addChar_neg_algebraMap_mul
     refine hFD_B.image_of_equiv (Equiv.addLeft y₀)
       (measurePreserving_add_left μ (-y₀)).quasiMeasurePreserving (Equiv.refl _) ?_
     intro γ x
-    simp only [Equiv.coe_addLeft, Equiv.refl_apply, AddSubgroup.vadd_def]
+    simp only [Equiv.coe_addLeft, Equiv.refl_apply]
     exact (add_left_comm _ _ _).symm
   have hf_periodic := addChar_neg_algebraMap_mul_vadd_invariant F ψ hψ α
   have step1 : ∫ x in adelicBox F, f x ∂μ =
@@ -865,7 +869,7 @@ theorem setIntegral_adelicBox_addChar_neg_algebraMap_mul
     have heq : (Equiv.addLeft y₀) '' adelicBox F = (fun x => y₀ + x) '' adelicBox F := rfl
     rw [heq, hmp.setIntegral_image_emb hemb f (adelicBox F)]
     have hsplit : ∀ x, f (y₀ + x) = c * f x := fun x => by
-      simp only [hf, hc, α𝔸, mul_add, neg_add, ψ.map_add_eq_mul]
+      simp only [hf, hc, mul_add, neg_add, ψ.map_add_eq_mul]
     simp_rw [hsplit]
     exact integral_const_mul c _
   have hI := step1.trans step2

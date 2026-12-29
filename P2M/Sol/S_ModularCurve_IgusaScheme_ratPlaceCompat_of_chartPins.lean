@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iota0_comap
-import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iotaInf_comap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iota0_comap
+public import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iotaInf_comap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_ratPlaceCompat_of_chartPins
 
 set_option autoImplicit false
@@ -228,7 +233,7 @@ theorem comp_eq_of_forall_apply_one_tmul
       = e.toAlgHom.toRingHom.comp
         (Algebra.TensorProduct.includeRight (R := R) (A := k) (B := A)).toRingHom :=
   RingHom.ext fun a => by
-    simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+    simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.coe_toRingHom,
       Algebra.TensorProduct.includeRight_apply]
     exact hcomm a
 

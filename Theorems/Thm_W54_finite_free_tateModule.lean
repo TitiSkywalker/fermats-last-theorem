@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.FreeModule.PID
-import P2M.Util
-import P2M.Sol.S_W54_finite_free_tateModule
+module
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import P2M.Util
+public import P2M.Sol.S_W54_finite_free_tateModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 theorem W54.finite_free_tateModule {J : Type} [AddCommGroup J] [Module HeckeAlg J] {p : ℕ} [Fact p.Prime] [Module ℤ_[p] (TateModule p J)]

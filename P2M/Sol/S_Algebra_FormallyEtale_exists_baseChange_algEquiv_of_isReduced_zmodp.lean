@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallyEtale_exists_baseChange_algEquiv_of_isReduced_zmodp
 
 set_option autoImplicit false

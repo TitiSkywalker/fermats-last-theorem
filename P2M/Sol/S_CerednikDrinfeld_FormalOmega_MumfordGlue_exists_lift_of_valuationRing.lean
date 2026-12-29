@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_MumfordGlue
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordGlue_existsUnique_quotientFamily_of_chartLaw
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_isBaseChange_of_valuationRing_of_map_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_MumfordGlue
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_MumfordGlue_existsUnique_quotientFamily_of_chartLaw
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_isBaseChange_of_valuationRing_of_map_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordGlue_exists_lift_of_valuationRing
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -77,7 +82,7 @@ theorem solution
       { toRingHom := xqR
         commutes' := fun a => by
           have := congrArg (fun f : 𝒪 →+* L => f a) hcompat
-          simpa using this }
+          exact this }
     obtain ⟨d, hd1, hd2, hd3⟩ :=
       CerednikDrinfeld.FormalOmega.exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent (K := K₀) π hπ r hres g₁ hg₁ L
         ⟨n + 1, hπL⟩ (xq.comp (Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})))

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_NumberField_exists_lift_mem_inertia_integralClosure
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_ramificationIdx_under_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup
 p2m_open "NumberField P2MW.S_NumberField_ramificationIdx_under_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup.NumberField"
 
@@ -10,6 +15,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 namespace NumberField
 p2m_export "NumberField" "mk place RingOfIntegers.not_isField RingOfIntegers RingOfIntegers.algebraMap.injective exists_lift_mem_inertia_integralClosure"

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_subfield_forall_upperElem_mem_iff_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_subfield_forall_upperElem_mem_iff_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_subfield_specialLinearGroup_conj_le_of_dvd_card
 
 set_option autoImplicit false
@@ -24,11 +29,11 @@ lemma mulVec_e0 (M : 𝕄) : M *ᵥ ![1, 0] = ![M 0 0, M 1 0] := by
   funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
 
 lemma mulVec_e1 (M : 𝕄) : M *ᵥ ![0, 1] = ![M 0 1, M 1 1] := by
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [dotProduct, Fin.sum_univ_two]
 
 lemma mulVec_fin_two (M : 𝕄) (x y : K) :
     M *ᵥ ![x, y] = ![M 0 0 * x + M 0 1 * y, M 1 0 * x + M 1 1 * y] := by
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 lemma sq_sub_one_apply (M : 𝕄) :
     ((M - 1) ^ 2 : 𝕄) 0 0 = (M 0 0 - 1) * (M 0 0 - 1) + M 0 1 * M 1 0 ∧
@@ -85,7 +90,7 @@ lemma eq_one_of_fixes_two {M : 𝕄} {v w : Fin 2 → K}
     intro x y
     rw [Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, hv, hw]
   have he0 : (w 1 : K) • v + (-(v 1)) • w = D • ![1, 0] := by
-    funext i; fin_cases i <;> simp [hDdef] <;> ring
+    funext i; fin_cases i <;> simp <;> ring
   have he1 : (-(w 0) : K) • v + (v 0) • w = D • ![0, 1] := by
     funext i; fin_cases i <;> simp [hDdef] <;> ring
   have h0 : D • M *ᵥ ![1, 0] = D • ![1, 0] := by
@@ -96,10 +101,10 @@ lemma eq_one_of_fixes_two {M : 𝕄} {v w : Fin 2 → K}
   have h1' := hcancel _ _ h1
   rw [mulVec_e0] at h0'
   rw [mulVec_e1] at h1'
-  have e00 : M 0 0 = 1 := by simpa using congrFun h0' 0
+  have e00 : M 0 0 = 1 := congrFun h0' 0
   have e10 : M 1 0 = 0 := by simpa using congrFun h0' 1
-  have e01 : M 0 1 = 0 := by simpa using congrFun h1' 0
-  have e11 : M 1 1 = 1 := by simpa using congrFun h1' 1
+  have e01 : M 0 1 = 0 := congrFun h1' 0
+  have e11 : M 1 1 = 1 := congrFun h1' 1
   rw [Matrix.eta_fin_two M, e00, e10, e01, e11, ← Matrix.one_fin_two]
 
 lemma exists_smul_eq_of_cross_eq_zero {v w : Fin 2 → K} (hv : v ≠ 0)
@@ -107,7 +112,7 @@ lemma exists_smul_eq_of_cross_eq_zero {v w : Fin 2 → K} (hv : v ≠ 0)
   have hkey : v 0 * w 1 = v 1 * w 0 := sub_eq_zero.mp hD
   rcases eq_or_ne (v 0) 0 with h0 | h0
   · have hv1 : v 1 ≠ 0 := by
-      intro h1; exact hv (funext_fin_two (by simpa using h0) (by simpa using h1))
+      intro h1; exact hv (funext_fin_two (h0) (h1))
     have hw0 : w 0 = 0 := by
       have hmul : v 1 * w 0 = 0 := by rw [← hkey, h0, zero_mul]
       exact (mul_eq_zero.mp hmul).resolve_left hv1
@@ -122,8 +127,8 @@ lemma exists_smul_eq_of_cross_eq_zero {v w : Fin 2 → K} (hv : v ≠ 0)
 
 lemma coeffs_eq_zero_of_cross_ne_zero {v w : Fin 2 → K} {x y : K}
     (h : x • v + y • w = 0) (hD : v 0 * w 1 - v 1 * w 0 ≠ 0) : x = 0 ∧ y = 0 := by
-  have h0 : x * v 0 + y * w 0 = 0 := by simpa using congrFun h 0
-  have h1 : x * v 1 + y * w 1 = 0 := by simpa using congrFun h 1
+  have h0 : x * v 0 + y * w 0 = 0 := congrFun h 0
+  have h1 : x * v 1 + y * w 1 = 0 := congrFun h 1
   constructor
   · have : x * (v 0 * w 1 - v 1 * w 0) = 0 := by linear_combination w 1 * h0 - w 0 * h1
     exact (mul_eq_zero.mp this).resolve_right hD
@@ -133,7 +138,7 @@ lemma coeffs_eq_zero_of_cross_ne_zero {v w : Fin 2 → K} {x y : K}
 lemma eq_upper_of_fixes_e0 {Q : 𝕄} (hQ : (Q - 1) ^ 2 = 0)
     (hfix : Q *ᵥ ![1, 0] = ![1, 0]) : Q = !![1, Q 0 1; 0, 1] := by
   rw [mulVec_e0] at hfix
-  have e00 : Q 0 0 = 1 := by simpa using congrFun hfix 0
+  have e00 : Q 0 0 = 1 := congrFun hfix 0
   have e10 : Q 1 0 = 0 := by simpa using congrFun hfix 1
   have e11 : Q 1 1 = 1 := by
     have := trace_of_unip hQ
@@ -146,7 +151,7 @@ lemma eq_lower_of_fixes_e1 {Q : 𝕄} (hQ : (Q - 1) ^ 2 = 0)
     (hfix : Q *ᵥ ![0, 1] = ![0, 1]) : Q = !![1, 0; Q 1 0, 1] := by
   rw [mulVec_e1] at hfix
   have e01 : Q 0 1 = 0 := by simpa using congrFun hfix 0
-  have e11 : Q 1 1 = 1 := by simpa using congrFun hfix 1
+  have e11 : Q 1 1 = 1 := congrFun hfix 1
   have e00 : Q 0 0 = 1 := by
     have := trace_of_unip hQ
     rw [e11] at this
@@ -227,7 +232,7 @@ lemma eq_upper_lower_upper (s : SL(2, K)) (hc : (s : 𝕄) 1 0 ≠ 0) :
 
 lemma lowerElem_one_mul_apply_one_zero (s : SL(2, K)) :
     ((lowerElem (1 : K) * s : SL(2, K)) : 𝕄) 1 0 = (s : 𝕄) 0 0 + (s : 𝕄) 1 0 := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 lemma map_mem_of_elem_mem (G : Subgroup SL(2, K)) (F : Subfield K)
     (hU : ∀ t : K, t ∈ F → upperElem t ∈ G) (hL : ∀ t : K, t ∈ F → lowerElem t ∈ G)
@@ -255,7 +260,7 @@ lemma map_mem_of_elem_mem (G : Subgroup SL(2, K)) (F : Subfield K)
       refine key _ ?_ ?_
       · intro i j
         fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
+          simp [Matrix.mul_apply] <;>
           first
           | exact hrF 0 0
           | exact hrF 0 1
@@ -283,7 +288,7 @@ lemma upperElem_conj_upperElem (x t : K) :
 
 lemma upperElem_mulVec (t y z : K) : (upperElem t : 𝕄) *ᵥ ![y, z] = ![y + t * z, z] := by
   rw [upperElem_coe]
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 lemma conj_unip {M P Q : 𝕄} (hPQ : P * Q = 1) (hQP : Q * P = 1) (h : (M - 1) ^ 2 = 0) :
     (P * M * Q - 1) ^ 2 = 0 := by
@@ -304,14 +309,14 @@ theorem exists_rational_fixed_vec (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [Finit
   obtain ⟨v₀, hv₀, hfix⟩ := exists_fixed_vec hunip
   have hfix0 : (u : 𝕄) 0 0 * v₀ 0 + (u : 𝕄) 0 1 * v₀ 1 = v₀ 0 := by
     have := congrFun hfix 0
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using this
   have hfix1 : (u : 𝕄) 1 0 * v₀ 0 + (u : 𝕄) 1 1 * v₀ 1 = v₀ 1 := by
     have := congrFun hfix 1
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using this
   by_cases h1 : v₀ 1 = 0
   ·
     have hv00 : v₀ 0 ≠ 0 := fun h0 =>
-      hv₀ (funext_fin_two (by simpa using h0) (by simpa using h1))
+      hv₀ (funext_fin_two (by simpa using h0) (h1))
     rw [h1, mul_zero, add_zero] at hfix0 hfix1
     have e00 : (u : 𝕄) 0 0 = 1 := by
       have : ((u : 𝕄) 0 0 - 1) * v₀ 0 = 0 := by linear_combination hfix0
@@ -423,12 +428,12 @@ theorem exists_smul_map_of_rational_lines (F : Subfield K) (h : 𝕄) (hdet : h.
   rw [mulVec_e1] at h₂
   rw [mulVec_fin_two] at h₃
   simp only [mul_one] at h₃
-  have e00 : h 0 0 = c₁ * v₁ 0 := by simpa using congrFun h₁ 0
-  have e10 : h 1 0 = c₁ * v₁ 1 := by simpa using congrFun h₁ 1
-  have e01 : h 0 1 = c₂ * v₂ 0 := by simpa using congrFun h₂ 0
-  have e11 : h 1 1 = c₂ * v₂ 1 := by simpa using congrFun h₂ 1
-  have s0 : h 0 0 + h 0 1 = c₃ * v₃ 0 := by simpa using congrFun h₃ 0
-  have s1 : h 1 0 + h 1 1 = c₃ * v₃ 1 := by simpa using congrFun h₃ 1
+  have e00 : h 0 0 = c₁ * v₁ 0 := congrFun h₁ 0
+  have e10 : h 1 0 = c₁ * v₁ 1 := congrFun h₁ 1
+  have e01 : h 0 1 = c₂ * v₂ 0 := congrFun h₂ 0
+  have e11 : h 1 1 = c₂ * v₂ 1 := congrFun h₂ 1
+  have s0 : h 0 0 + h 0 1 = c₃ * v₃ 0 := congrFun h₃ 0
+  have s1 : h 1 0 + h 1 1 = c₃ * v₃ 1 := congrFun h₃ 1
 
   set δ : F := v₁ 0 * v₂ 1 - v₁ 1 * v₂ 0 with hδ
   have hdet' : h.det = c₁ * c₂ * (δ : K) := by
@@ -458,7 +463,7 @@ theorem exists_smul_map_of_rational_lines (F : Subfield K) (h : 𝕄) (hdet : h.
   have hlin : (c₁ - c₃ * α) • (fun i => (v₁ i : K)) + (c₂ - c₃ * β) • (fun i => (v₂ i : K))
       = 0 := by
     refine funext_fin_two ?_ ?_
-    · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    · simp only [Pi.add_apply, Pi.smul_apply, Pi.zero_apply]
       linear_combination s0 - e00 - e01 + c₃ * hv30
     · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
       linear_combination s1 - e10 - e11 + c₃ * hv31
@@ -484,8 +489,7 @@ theorem exists_smul_map_of_rational_lines (F : Subfield K) (h : 𝕄) (hdet : h.
   refine ⟨c₃, Matrix.GeneralLinearGroup.mkOfDetNeZero _ hmdet, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.GeneralLinearGroup.map,
-      RingHom.mapMatrix_apply, e00, e01, e10, e11, hc₁', hc₂'] <;> ring
+    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, RingHom.mapMatrix_apply, e00, e01, e10, e11, hc₁', hc₂'] <;> ring
 
 end Rational
 
@@ -514,7 +518,7 @@ lemma toGL_lowerElem_mul_diagGL (a : K) (ha : a ≠ 0) (t : K) :
   simp only [Units.val_mul, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, lowerElem_coe, diagGL,
     Matrix.GeneralLinearGroup.mkOfDetNeZero]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]; ring
 
 lemma diagGL_conj_upperElem (a : K) (ha : a ≠ 0) (s : K) :
     diagGL a ha * Matrix.SpecialLinearGroup.toGL (upperElem s) * (diagGL a ha)⁻¹ =
@@ -556,7 +560,7 @@ theorem exists_conj_standard (H : Subgroup GL₂)
     have h1 : (⟨x, hx⟩ : P) ^ p ^ k = 1 := by rw [← hcard]; exact pow_card_eq_one'
     have h2 : x ^ p ^ k = 1 := by
       have := congrArg Subtype.val h1
-      simpa using this
+      exact this
     exact unip_of_pow_prime_pow_eq_one h2
   obtain ⟨h₀, hh₀P, hh₀1⟩ := hP1
 
@@ -767,7 +771,7 @@ lemma exists_rational_image (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [Finite G]
     intro h0; apply hv0; funext i
     have := congrFun h0 i
     simp only [Pi.zero_apply, ZeroMemClass.coe_eq_zero] at this
-    simpa using this
+    exact this
   refine ⟨v, ?_⟩
   by_contra hc
   push Not at hc
@@ -781,7 +785,7 @@ lemma exists_rational_image (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [Finite G]
 
 lemma lowerElem_mulVec (t y z : K) : (lowerElem t : 𝕄) *ᵥ ![y, z] = ![y, t * y + z] := by
   rw [lowerElem_coe]
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 theorem exists_smul_map_of_normalises (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [Finite G]
     (F : Subfield K)
@@ -806,7 +810,7 @@ theorem exists_smul_map_of_normalises (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [F
     rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, upperElem_coe,
       upperElem_coe, lowerElem_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply, Fin.sum_univ_two]; try norm_num)
+    fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply]; try norm_num)
   have hTunip : (((upperElem (1 : K) * lowerElem 1 * upperElem (-1) : SL(2, K)) : 𝕄) - 1) ^ 2
       = 0 := by
     rw [hTcoe]; ext i j

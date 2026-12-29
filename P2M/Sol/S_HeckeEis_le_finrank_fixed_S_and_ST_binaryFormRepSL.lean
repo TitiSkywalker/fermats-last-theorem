@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_le_finrank_fixed_S_and_ST_binaryFormRepSL
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem tauInv_comp_tau (c₁ c₂ : ℂ) (hc : c₁ ≠ c₂) : (tauInv c₁ c�
   · simp only [AlgHom.comp_apply, AlgHom.id_apply]
     show tauInv c₁ c₂ (tau c₁ c₂ (X 0)) = X 0
     rw [tau_X0, map_add, map_mul, MvPolynomial.algHom_C, MvPolynomial.algebraMap_eq]
-    simp only [tauInv, MvPolynomial.aeval_X, Fin.isValue, ↓reduceIte, one_ne_zero]
+    simp only [tauInv, MvPolynomial.aeval_X, ↓reduceIte, one_ne_zero]
 
     have key : C ((c₂ - c₁)⁻¹) * (C c₂ * X 0 - C c₁ * X 1) + C c₁ * (C ((c₂ - c₁)⁻¹) * (X 1 - X 0))
         = C ((c₂ - c₁)⁻¹ * (c₂ - c₁)) * (X 0 : MvPolynomial (Fin 2) ℂ) := by
@@ -42,7 +48,7 @@ theorem tauInv_comp_tau (c₁ c₂ : ℂ) (hc : c₁ ≠ c₂) : (tauInv c₁ c�
   · simp only [AlgHom.comp_apply, AlgHom.id_apply]
     show tauInv c₁ c₂ (tau c₁ c₂ (X 1)) = X 1
     rw [tau_X1, map_add, map_mul, MvPolynomial.algHom_C, MvPolynomial.algebraMap_eq]
-    simp only [tauInv, MvPolynomial.aeval_X, Fin.isValue, ↓reduceIte, one_ne_zero]
+    simp only [tauInv, MvPolynomial.aeval_X, ↓reduceIte, one_ne_zero]
     have key : C ((c₂ - c₁)⁻¹) * (C c₂ * X 0 - C c₁ * X 1) + C c₂ * (C ((c₂ - c₁)⁻¹) * (X 1 - X 0))
         = C ((c₂ - c₁)⁻¹ * (c₂ - c₁)) * (X 1 : MvPolynomial (Fin 2) ℂ) := by
       simp only [map_mul, map_sub]
@@ -77,7 +83,7 @@ theorem linearIndependent_monomials {ι : Type*} (n : ℕ) (a : ι → ℕ) (ha 
     intro t t' h
     apply ha
     have := congrArg (fun f : Fin 2 →₀ ℕ => f 0) h
-    simpa [d, Finsupp.single_apply] using this
+    simpa [d] using this
   have hb := (MvPolynomial.basisMonomials (Fin 2) ℂ).linearIndependent.comp d hd
   have hmon : ∀ t, (X 0 ^ a t * X 1 ^ (n - a t) : MvPolynomial (Fin 2) ℂ) = MvPolynomial.monomial (d t) 1 := by
     intro t
@@ -95,7 +101,7 @@ theorem linearIndependent_bvec {ι : Type*} (c₁ c₂ : ℂ) (hc : c₁ ≠ c�
     (LinearMap.ker_eq_bot.mpr (tau_injective c₁ c₂ hc))
   convert h using 1
   funext t
-  simp [Function.comp_apply, bvec_eq_tau]
+  simp [bvec_eq_tau]
   rfl
   rfl
   rfl
@@ -110,7 +116,7 @@ theorem finite_binaryForm (n : ℕ) : Module.Finite ℂ ↥(HeckeEis.BinaryForm 
     refine Submodule.sum_mem _ fun d hd => ?_
     have hdeg' : ∑ i ∈ d.support, d i = n := by
       have h := hF (MvPolynomial.mem_support_iff.mp hd)
-      simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination, Finsupp.lsum] using h
+      simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination] using h
     have hdeg : d 0 + d 1 = n := by
       rw [← hdeg', ← Fin.sum_univ_two (f := fun i => d i)]
       symm
@@ -188,14 +194,14 @@ theorem le_finrank_ker (n : ℕ) (g : SL(2, ℤ)) (c₁ c₂ μ₁ μ₂ : ℂ) 
 theorem S_entries :
     ((ModularGroup.S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 0 ∧ ((ModularGroup.S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = -1 ∧
     ((ModularGroup.S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 1 ∧ ((ModularGroup.S : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = 0 := by
-  simp [ModularGroup.coe_S]
+  simp
 
 theorem ST_entries :
     ((ModularGroup.S * ModularGroup.T : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = 0 ∧
     ((ModularGroup.S * ModularGroup.T : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 1 = -1 ∧
     ((ModularGroup.S * ModularGroup.T : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = 1 ∧
     ((ModularGroup.S * ModularGroup.T : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = 1 := by
-  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T, Fin.sum_univ_two]
 
 theorem main (n : ℕ) (hn : Even n) :
     n + 1 - 2 * ((n + 2) / 4) ≤ Module.finrank ℂ ↥(LinearMap.ker (binaryFormRepSL ℂ n ModularGroup.S - 1)) ∧

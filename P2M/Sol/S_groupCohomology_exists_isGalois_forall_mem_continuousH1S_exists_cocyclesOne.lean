@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_isGalois_forall_mem_continuousH1S_exists_cocyclesOne
 
 set_option autoImplicit false

@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_const_rsArchIntegral_eq_mul_integral_diagonal
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_const_rsArchIntegral_eq_mul_integral_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_const_sum_rsArchIntegral_eq_mul_of_torus_identities
 
 set_option autoImplicit false
@@ -27,7 +30,7 @@ private scoped instance : BorelSpace (GL (Fin 2) ℝ) := ⟨rfl⟩
 private def unipCoord (g : GL (Fin 2) ℝ) : ℝ := ((g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1
 
 private theorem unipCoord_unipotentGL2 (x : ℝ) : unipCoord (unipotentGL2 x) = x := by
-  simp [unipCoord, unipotentGL2]
+  simp [unipCoord]
 
 private theorem continuous_unipCoord : Continuous unipCoord := by
   unfold unipCoord

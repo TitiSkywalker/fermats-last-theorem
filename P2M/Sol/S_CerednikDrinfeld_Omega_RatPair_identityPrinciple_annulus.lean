@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
-import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_CerednikDrinfeld_Omega_RatPair_identityPrinciple_disc
+public import Theorems.Thm_CerednikDrinfeld_Omega_gaussNorm_add_eq_max_of_separated_poles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_RatPair_identityPrinciple_annulus
 
 set_option autoImplicit false
@@ -234,7 +239,7 @@ theorem aff_den_eval (c π : K) (r : RatPair K) (y : K) : (aff c π r).den.eval 
   simp [aff, eval_comp]
 
 theorem aff_num_eval (c π : K) (r : RatPair K) (y : K) : (aff c π r).num.eval y = r.num.eval (π * y + c) := by
-  simp [aff, eval_comp]
+  simp [aff]
 
 theorem aff_evalAt (c π : K) (r : RatPair K) (y : K) : (aff c π r).evalAt y = r.evalAt (π * y + c) := by
   rw [RatPair.evalAt, RatPair.evalAt, aff_den_eval, aff_num_eval]

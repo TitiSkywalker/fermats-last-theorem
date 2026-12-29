@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_mul_eq_pow_mul_of_residue_smul_ne_zero_of_ringEquiv_uvCrossingModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_mul_eq_pow_mul_of_residue_smul_ne_zero_of_ringEquiv_uvCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_residue_eq_zero_and_ord_residue_eq_and_ord_residue_smul_eq_neg_of_eq_mul_V_pow
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -555,7 +560,7 @@ theorem solution
     intro h0; rw [h0, Place.ord_zero] at x_snd; exact zero_ne_one x_snd
   have hy0 : (⟨y, hymem⟩ : ↥𝒩₀) ≠ 0 := by
     intro h0
-    have hy0' : y = 0 := by simpa using congrArg Subtype.val h0
+    have hy0' : y = 0 := congrArg Subtype.val h0
     apply hy1
     have : (⟨y, hmem₁ y hymem⟩ : R₁.integers) = 0 := Subtype.ext hy0'
     rw [this, map_zero]
@@ -565,7 +570,7 @@ theorem solution
       obtain ⟨w', hw'⟩ := isUnit_iff_exists_inv.mp hu
       refine isUnit_iff_exists_inv.mpr ⟨⟨(w' : F), hmem₁ w' w'.2⟩, Subtype.ext ?_⟩
       have := congrArg Subtype.val hw'
-      simpa using this
+      exact this
     exact R₁.residue_ne_zero_of_isUnit hu1 x_fst
 
   have hnn₁ : ∀ (f : ↥𝒩₀), R₁.residue ⟨f, hmem₁ f f.2⟩ ≠ 0 → 0 ≤ x₁.ord (R₁.residue ⟨f, hmem₁ f f.2⟩) :=
@@ -701,7 +706,7 @@ theorem solution
     exact (IsLocalRing.residue_ne_zero_iff_isUnit uA).mpr huunit
   have hprodF : (a : F) * (a₂ : F) = algebraMap L F (ϖ : L) ^ g * (a₁ : F) := by
     have := congrArg Subtype.val hprod
-    simpa using this
+    exact this
   have hidO : (⟨HSMul.hSMul c (a : F), h⟩ : R₂.integers) * ⟨(a₂ : F), hmem₂ a₂ a₂.2⟩ =
       ⟨algebraMap L F (c * (ϖ : L) ^ g), huF⟩ * ⟨(a₁ : F), hmem₂ a₁ a₁.2⟩ := by
     apply Subtype.ext

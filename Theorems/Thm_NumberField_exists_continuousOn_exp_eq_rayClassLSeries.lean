@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import P2M.Util
-import P2M.Sol.S_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
+module
+public import Mathlib
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import P2M.Util
+public import P2M.Sol.S_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

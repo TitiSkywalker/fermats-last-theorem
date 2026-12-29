@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 

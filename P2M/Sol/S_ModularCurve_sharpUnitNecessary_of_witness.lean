@@ -1,16 +1,19 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.NumberTheory.Modular
-import Theorems.Thm_ModularForm_logEta_specialLinearGroup_smul
-import Theorems.Thm_ModularForm_exp_logEta
-import Theorems.Thm_ModularForm_continuous_logEta
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.NumberTheory.Modular
+public import Theorems.Thm_ModularForm_logEta_specialLinearGroup_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_witness
 
 set_option autoImplicit false
@@ -84,7 +87,7 @@ lemma companion (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 ℓ) :
     rw [hc']; ring
   · apply UpperHalfPlane.ext
     rw [coe_D_smul, coe_specialLinearGroup_apply, coe_specialLinearGroup_apply, coe_D_smul]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, eq_intCast]
     have hden : ((γ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((γ 1 1 : ℤ) : ℂ) ≠ 0 := by
       simpa [ModularGroup.denom_apply] using UpperHalfPlane.denom_ne_zero (γ : GL (Fin 2) ℝ) τ

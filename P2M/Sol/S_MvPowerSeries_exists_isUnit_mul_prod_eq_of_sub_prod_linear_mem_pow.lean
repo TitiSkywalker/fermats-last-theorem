@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_eq_mul_of_sub_mul_prod_linear_mem_pow_of_det_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_isUnit_mul_prod_eq_of_sub_prod_linear_mem_pow
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem aux {κ : Type u} [Field κ] (n : ℕ) :
     rw [isUnit_iff_constantCoeff]
     have hle : Ideal.span {(X 0 : MvPowerSeries (Fin 2) κ), X 1} ≤ RingHom.ker constantCoeff := by
       rw [Ideal.span_le]; rintro x hx
-      rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, constantCoeff_X]
+      rcases hx with rfl | rfl <;> simp [constantCoeff_X]
     have := hle hf
     rw [RingHom.mem_ker, map_sub, constantCoeff_one, sub_eq_zero] at this
     rw [this]; exact isUnit_one
@@ -73,7 +78,7 @@ theorem aux {κ : Type u} [Field κ] (n : ℕ) :
     refine ⟨fun i => if h : i = i₀ then L₀ else L' ⟨i, Finset.mem_erase.mpr ⟨h, Finset.mem_univ i⟩⟩, w, hw, ?_, ?_⟩
     · intro i
       by_cases h : i = i₀
-      · subst h; simp only [dif_pos]; exact hL₀
+      · subst h; simp only; exact hL₀
       · simp only [dif_neg h]; exact hL' ⟨i, _⟩
     · rw [hsplit, dif_pos rfl, hff, hf₁']
       have : ∀ i : ↥s, (if h : (i : ι) = i₀ then L₀ else L' ⟨i, Finset.mem_erase.mpr ⟨h, Finset.mem_univ (i : ι)⟩⟩) = L' i := by

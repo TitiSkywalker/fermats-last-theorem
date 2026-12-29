@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_exists_forall_pow_smul_top_inf_ker_le_pow_smul_ker_of_forall_ker_eq_pow_smul_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_forall_ker_le_map_proj_sup_pow_smul_top_and_pow_smul_top_inf_le_of_forall_ker_eq_pow_smul_top
 
 set_option autoImplicit false
@@ -103,12 +108,12 @@ variable (hu : ∀ n, π n ∘ₗ u (n + 1) = u n ∘ₗ φ n)
 include hu in
 theorem hu_apply (n : ℕ) (x : F (n + 1)) : π n (u (n + 1) x) = u n (φ n x) := by
   have := LinearMap.congr_fun (hu n) x
-  simpa using this
+  exact this
 
 include hu in
 theorem map_ker_le (n : ℕ) : (LinearMap.ker (u (n + 1))).map (φ n) ≤ LinearMap.ker (u n) := by
   rintro _ ⟨x, hx, rfl⟩
-  simp only [SetLike.mem_coe, LinearMap.mem_ker] at hx ⊢
+  simp only [LinearMap.mem_ker] at hx ⊢
   rw [← hu_apply φ π u hu, hx, map_zero]
 
 include hu in

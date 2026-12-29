@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_tensorHom
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_transportIso_tensorObj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_tensorHom
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_transportIso_tensorObj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_isLevelPairingValue_mul_of_iso_tensor
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -42,7 +47,7 @@ theorem transportIso_naturality {M M' : A.Modules} (φ : M ⟶ M') :
     (Scheme.Modules.pullback T).map ((Scheme.Modules.pullback g).map φ) ≫ (transportIso h M').hom =
       (transportIso h M).hom ≫ (Scheme.Modules.pullback g).map φ := by
   have n := (Scheme.Modules.pullbackComp T g ≪≫ Scheme.Modules.pullbackCongr h).hom.naturality φ
-  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.comp_map] at n
+  simp only [NatTrans.comp_app, Functor.comp_map] at n
   exact n
 
 theorem transportIso_naturality_inv {M M' : A.Modules} (φ : M ⟶ M') :

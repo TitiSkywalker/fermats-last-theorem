@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_WittVector_existsUnique_mvPowerSeries_coeff_single_eq_and_C_mul_add_pow_card_eq_subst
-import Theorems.Thm_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_WittVector_existsUnique_mvPowerSeries_coeff_single_eq_and_C_mul_add_pow_card_eq_subst
+public import Theorems.Thm_MvPowerSeries_free_and_finite_and_finrank_quotient_span_range_X_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_nonempty_of_charP
 
 set_option autoImplicit false
@@ -108,7 +113,7 @@ theorem eq_of_comm [Finite τ] {φ ψ : MvPowerSeries τ 𝕆}
 
 theorem constantCoeff_fvec (s : τ) : constantCoeff (fvec p τ s) = 0 := by
   have h0 : 𝔮 ≠ 0 := by have := two_le_card (p := p); omega
-  simp only [fvec, map_add, map_mul, constantCoeff_C, constantCoeff_X, mul_zero, map_pow,
+  simp only [fvec, map_add, map_mul, constantCoeff_X, mul_zero, map_pow,
     zero_pow h0, add_zero]
 
 theorem hasSubst_fvec [Finite τ] : HasSubst (fvec p τ) :=
@@ -385,7 +390,7 @@ theorem isLawHom_of_comm {φ : Series 𝕆} (h0 : ∀ i, constantCoeff (φ i) = 
     simp only [Sum.elim_inl, Sum.elim_inr, coeff_single_lawSeries]
     rw [MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _),
       MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _)]
-    simp only [coeff_index_single_X, mul_add, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero]
+    simp only [coeff_index_single_X, mul_add, Finset.sum_add_distrib, mul_one, mul_zero]
 
 def standard : FormalODModule p 𝕆 where
   F := law
@@ -477,7 +482,7 @@ theorem lieAct_apply (a : 𝕆) (m : (modB j).Lie) (i : Fin 2) :
   classical
   show (Matrix.mulVecLin (MvFormalGroup.linearPart ((modB j).act a))) m i = _
   rw [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct]
-  simp only [MvFormalGroup.linearPart, Matrix.of_apply]
+  simp only [MvFormalGroup.linearPart]
   show ∑ s, coeff (Finsupp.single s 1) (MvPowerSeries.map j ((standard (p := p)).act a i)) * m s = _
   simp only [MvPowerSeries.coeff_map, coeff_single_standard_act, apply_ite j, map_zero, ite_mul,
     zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]

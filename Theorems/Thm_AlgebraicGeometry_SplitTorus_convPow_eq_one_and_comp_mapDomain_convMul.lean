@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_SplitTorus_convPow_eq_one_and_comp_mapDomain_convMul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_SplitTorus_convPow_eq_one_and_comp_mapDomain_convMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

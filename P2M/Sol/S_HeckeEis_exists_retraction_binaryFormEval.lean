@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Theorems.Thm_HeckeEis_binaryFormEval_binaryFormRepSL
-import Theorems.Thm_HeckeEis_binaryFormEval_binaryFormAlphaAdj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Theorems.Thm_HeckeEis_binaryFormEval_binaryFormRepSL
+public import Theorems.Thm_HeckeEis_binaryFormEval_binaryFormAlphaAdj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_retraction_binaryFormEval
 
 set_option autoImplicit false
@@ -110,17 +115,17 @@ theorem projLineAct_bijective_diag (ℓ : ℕ) (hℓ : p.Coprime ℓ) :
     have hml' : ((ℓ : ℤ) : ZMod p) * (m : ZMod p) = 1 := by rw [Int.cast_natCast]; exact hml
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [redMat, Matrix.map_apply, hml, hml']
+      simp [redMat, Matrix.map_apply, hml]
   have hdet : IsUnit (redMat p !![(ℓ : ℤ), 0; 0, 1]).det := by
     have h1 : (redMat p !![(ℓ : ℤ), 0; 0, 1]).det = (ℓ : ZMod p) := by
-      simp [redMat, Matrix.det_fin_two, Matrix.map_apply]
+      simp [redMat, Matrix.det_fin_two]
     rw [h1]; exact (ZMod.isUnit_iff_coprime ℓ p).mpr hℓ.symm
   have hdet' : IsUnit (redMat p !![m, 0; 0, 1]).det := by
     have hml : (ℓ : ZMod p) * (m : ZMod p) = 1 := by
       rw [hm, Int.cast_natCast, ZMod.natCast_zmod_val,
         ← ZMod.coe_unitOfCoprime ℓ hℓ.symm, ← hu, Units.mul_inv]
     have h1 : (redMat p !![m, 0; 0, 1]).det = (m : ZMod p) := by
-      simp [redMat, Matrix.det_fin_two, Matrix.map_apply]
+      simp [redMat, Matrix.det_fin_two]
     rw [h1]
     exact ⟨⟨(m : ZMod p), (ℓ : ZMod p), by rw [mul_comm]; exact hml, hml⟩, rfl⟩
   refine Finite.injective_iff_bijective.mp (Function.LeftInverse.injective
@@ -162,7 +167,7 @@ theorem evalRow_lagr_fin (x y : ZMod p) :
     evalRow p K (lagr p K x) (rowFin p y) = if y = x then 1 else 0 := by
   have hp1 : p - 1 ≠ 0 := Nat.sub_ne_zero_of_lt (one_lt_p p)
   simp only [evalRow, rowFin, lagr, map_sub, map_pow, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_one, mul_one, one_pow]
+    Matrix.cons_val_zero, Matrix.cons_val_one, map_one, mul_one, one_pow]
   rw [← map_sub, ← map_pow]
   by_cases h : y = x
   · subst h
@@ -178,7 +183,7 @@ def lagrMap : (ProjectiveLine (ZMod p) → K) →ₗ[K] BinaryForm K (p - 1) :=
 
 theorem lagrMap_apply (f : ProjectiveLine (ZMod p) → K) :
     lagrMap p K f = ∑ x : ZMod p, f (ptFin p x) • lagrF p K x := by
-  simp [lagrMap, LinearMap.sum_apply, LinearMap.smulRight_apply]
+  simp [lagrMap, LinearMap.smulRight_apply]
 
 def sumMap : (ProjectiveLine (ZMod p) → K) →ₗ[K] K :=
   ∑ P : ProjectiveLine (ZMod p), LinearMap.proj P
@@ -249,7 +254,7 @@ theorem sum_pow_cast (i : ℕ) (hi : i ≤ p - 1) :
 theorem prod_support_eq (d : Fin 2 →₀ ℕ) (y : Fin 2 → K) :
     (∏ i ∈ d.support, y i ^ d i) = y 0 ^ d 0 * y 1 ^ d 1 := by
   rw [Finset.prod_subset (Finset.subset_univ d.support) (fun i _ hi => by
-    have h0 : d i = 0 := by simpa [Finsupp.mem_support_iff] using hi
+    have h0 : d i = 0 := by simpa using hi
     rw [h0, pow_zero]), Fin.prod_univ_two]
 
 theorem evalRow_rowFin_eq (F : MvPolynomial (Fin 2) K) (x : ZMod p) :
@@ -272,9 +277,9 @@ theorem deg_of_mem_support {F : MvPolynomial (Fin 2) K} {n : ℕ} (hF : F.IsHomo
     {d : Fin 2 →₀ ℕ} (hd : d ∈ F.support) : d 0 + d 1 = n := by
   have h := hF (MvPolynomial.mem_support_iff.mp hd)
   have hdeg : ∑ i ∈ d.support, d i = n := by
-    simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination, Finsupp.lsum] using h
+    simpa [Finsupp.degree, Finsupp.weight, Finsupp.sum, Finsupp.linearCombination] using h
   rwa [Finset.sum_subset (Finset.subset_univ d.support) (fun i _ hi => by
-    simpa [Finsupp.mem_support_iff] using hi), Fin.sum_univ_two] at hdeg
+    simpa using hi), Fin.sum_univ_two] at hdeg
 
 theorem eq_of_mem_support {F : MvPolynomial (Fin 2) K} {n : ℕ} (hF : F.IsHomogeneous n)
     {d d' : Fin 2 →₀ ℕ} (hd : d ∈ F.support) (hd' : d' ∈ F.support) (h0 : d 0 = d' 0) : d = d' := by
@@ -326,7 +331,7 @@ theorem eq_zero_of_evalRow_rowFin_eq_zero {F : MvPolynomial (Fin 2) K} (hF : F.I
   rw [MvPolynomial.coeff_zero]
   by_cases hd : d ∈ F.support
   · exact hcoeff d hd
-  · simpa [MvPolynomial.mem_support_iff] using hd
+  · simpa using hd
 
 theorem binaryFormEval_injective' : Function.Injective (binaryFormEval p K) := by
   refine (injective_iff_map_eq_zero _).mpr fun F hF => ?_

@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Theorems.Thm_IsReduced_of_finrank_le_natCard_algHom
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_IsReduced_of_finrank_le_natCard_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isReduced_C_of_natCast_ne_zero
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem finite_algHom (B : Type u) [CommRing B] [Algebra k B] [Module.Finite k B
   apply AlgHom.ext
   intro x
 
-  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp [RingHom.mem_ker]
+  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp
   rw [hker] at h1
   simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, AlgHom.commutes] at h1
   exact (sub_eq_zero.1 h1).symm
@@ -86,7 +91,7 @@ theorem natCard_algHom_ge {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) [
       have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
       have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
         ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
+      simpa using h2
     apply Subtype.ext
     have hx := Scheme.isoSpec_hom_naturality x.1
     have hy := Scheme.isoSpec_hom_naturality y.1
@@ -129,7 +134,7 @@ theorem solution
       exact this
   have hpts : N ^ 2 ≤ Nat.card (Γ(E.C, ⊤) →ₐ[k] k) := by
     have := LEVRED.natCard_algHom_ge z hfin (ZMod N × ZMod N) emb
-    simpa [Nat.card_prod, Nat.card_zmod, pow_two] using this
+    simpa [Nat.card_prod, pow_two] using this
   have hB : IsReduced Γ(E.C, ⊤) := IsReduced.of_finrank_le_natCard_algHom k _ (hrank ▸ hpts)
   haveI : IsReduced (Spec (CommRingCat.of Γ(E.C, ⊤))) := inferInstance
   exact isReduced_of_isOpenImmersion E.C.isoSpec.hom

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_piEvalRingHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_piEvalRingHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_finite_away_cover_trivial
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -59,7 +64,7 @@ theorem faithfullyFlat_pi_away {k : ℕ} (r : Fin k → S) (hr : Ideal.span (Set
           exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ha)
         · intro z w hz hw
           rw [Pi.add_apply]; exact Ideal.add_mem _ hz hw
-      simpa using key 1 h1
+      exact key 1 h1
     obtain ⟨⟨a, m⟩, ham⟩ := (IsLocalization.mem_map_algebraMap_iff (Submonoid.powers (r i)) _).mp hmap
 
     obtain ⟨p, hp⟩ := (Submonoid.mem_powers_iff _ _).mp m.2
@@ -102,7 +107,7 @@ theorem main (N : (Spec (CommRingCat.of S)).Modules) (hN : Scheme.Modules.IsInve
     rw [← PrimeSpectrum.iSup_basicOpen_eq_top_iff, eq_top_iff]
     intro x _
     obtain ⟨y, hy, hxy⟩ : ∃ y ∈ t, x ∈ (PrimeSpectrum.basicOpen (r y) : Set (PrimeSpectrum S)) := by
-      simpa [Set.mem_iUnion] using ht (Set.mem_univ x)
+      simpa using ht (Set.mem_univ x)
     refine TopologicalSpace.Opens.mem_iSup.mpr ⟨e.symm ⟨y, hy⟩, ?_⟩
     show x ∈ PrimeSpectrum.basicOpen (r (e (e.symm ⟨y, hy⟩)).1)
     rw [Equiv.apply_symm_apply]

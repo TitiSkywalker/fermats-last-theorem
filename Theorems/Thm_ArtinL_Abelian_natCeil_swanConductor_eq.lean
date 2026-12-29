@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import P2M.Util
-import P2M.Sol.S_ArtinL_Abelian_natCeil_swanConductor_eq
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import P2M.Util
+public import P2M.Sol.S_ArtinL_Abelian_natCeil_swanConductor_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf
 

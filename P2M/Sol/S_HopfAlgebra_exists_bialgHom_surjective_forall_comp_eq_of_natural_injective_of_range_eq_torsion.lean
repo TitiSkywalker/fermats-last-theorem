@@ -1,9 +1,16 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_bialgHom_surjective_forall_comp_eq_of_natural_injective_of_range_eq_torsion
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 universe u v
 
@@ -80,7 +87,7 @@ theorem isUnit_toConv {S A B : Type*} [CommRing S] [CommRing A] [HopfAlgebra S A
       simp [hSalg]
     have happ := congrArg (fun g : A ⊗[S] A →ₗ[S] B => g (Coalgebra.comul (R := S) c)) key
     simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply] at happ
-    simp only [ofConv_toConv] at happ ⊢
+    simp only at happ ⊢
     rw [happ, HopfAlgebra.mul_antipode_lTensor_comul_apply, AlgHom.commutes]
   · refine WithConv.ext (AlgHom.ext fun c => ?_)
     show (toConv (f.comp Salg) * toConv f) c = (1 : WithConv (A →ₐ[S] B)) c
@@ -91,7 +98,7 @@ theorem isUnit_toConv {S A B : Type*} [CommRing S] [CommRing A] [HopfAlgebra S A
       simp [hSalg]
     have happ := congrArg (fun g : A ⊗[S] A →ₗ[S] B => g (Coalgebra.comul (R := S) c)) key
     simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply] at happ
-    simp only [ofConv_toConv] at happ ⊢
+    simp only at happ ⊢
     rw [happ, HopfAlgebra.mul_antipode_rTensor_comul_apply, AlgHom.commutes]
 
 theorem ofConv_includeLeft_mul_includeRight {R : Type u} [CommRing R] {H : Type v} [CommRing H] [Bialgebra R H] :
@@ -104,7 +111,7 @@ theorem ofConv_includeLeft_mul_includeRight {R : Type u} [CommRing R] {H : Type 
         (Algebra.TensorProduct.includeRight : H →ₐ[R] H ⊗[R] H)) = AlgHom.id R (H ⊗[R] H) := by
     apply Algebra.TensorProduct.ext'
     intro a b
-    simp [Algebra.TensorProduct.tmul_mul_tmul]
+    simp
   rw [← AlgHom.comp_assoc, key, AlgHom.id_comp]
 
 theorem ofConv_toConv_comp_mul_toConv_comp {R : Type u} [CommRing R] {H : Type v} [CommRing H] [Bialgebra R H]
@@ -208,7 +215,7 @@ theorem solution
           (Algebra.TensorProduct.includeRight : H →ₐ[R] H ⊗[R] H)) = AlgHom.id R (H ⊗[R] H) := by
       apply Algebra.TensorProduct.ext'
       intro a b
-      simp [Algebra.TensorProduct.tmul_mul_tmul]
+      simp
     rw [key, AlgHom.id_comp] at h1
     exact h1.symm
   let π : H' →ₐc[R] H := BialgHom.ofAlgHom π₀ hcounit hcomul

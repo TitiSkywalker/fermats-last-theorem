@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.Algebra.TrivSqZeroExt.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_exists_cotangent_linearMap_of_fst_eq
 
 universe u v x

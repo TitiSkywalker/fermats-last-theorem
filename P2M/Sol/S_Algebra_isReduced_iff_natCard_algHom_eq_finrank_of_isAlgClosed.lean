@@ -1,12 +1,18 @@
-import Mathlib
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isReduced_iff_natCard_algHom_eq_finrank_of_isAlgClosed
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 

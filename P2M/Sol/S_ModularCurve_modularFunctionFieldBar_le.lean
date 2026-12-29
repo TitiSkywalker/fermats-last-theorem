@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_ModularCurve_laurentBaseChange_mono
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Theorems.Thm_ModularCurve_laurentBaseChange_mono
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_modularFunctionFieldBar_le
 
 open ModularCurve AlgebraicCurve IntermediateField HahnSeries

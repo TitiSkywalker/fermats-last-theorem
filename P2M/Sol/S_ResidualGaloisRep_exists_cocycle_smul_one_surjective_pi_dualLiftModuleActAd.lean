@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_cocycle_smul_one_surjective_pi_dualLiftModuleActAd
 
 set_option autoImplicit false
@@ -66,12 +72,12 @@ theorem solution
 
   have hsum_single : ∀ (j : ZMod ℓ) (x : ρbar.V), ∑ i, (Pi.single j x : ZMod ℓ → ρbar.V) i = x := by
     intro j x
-    rw [Finset.sum_eq_single j (fun i _ hi => by simp [Pi.single_apply, hi]) (by simp)]
+    rw [Finset.sum_eq_single j (fun i _ hi => by simp [hi]) (by simp)]
     simp
   have hsum_single' : ∀ (j : ZMod ℓ) (x : ρbar.V),
       ∑ i, ι i • (Pi.single j x : ZMod ℓ → ρbar.V) i = ι j • x := by
     intro j x
-    rw [Finset.sum_eq_single j (fun i _ hi => by simp [Pi.single_apply, hi]) (by simp)]
+    rw [Finset.sum_eq_single j (fun i _ hi => by simp [hi]) (by simp)]
     simp
   have hπ_surj : Function.Surjective π := by
     rintro ⟨v, w⟩
@@ -90,7 +96,7 @@ theorem solution
     have : ∑ i, ι i • R (F (i - s)) = ∑ j, ι (j + s) • R (F j) := by
       rw [← Equiv.sum_comp (Equiv.addRight s) (fun i => ι i • R (F (i - s)))]
       refine Finset.sum_congr rfl fun j _ => ?_
-      simp [Equiv.coe_addRight, add_sub_cancel_right]
+      simp [Equiv.coe_addRight]
     rw [this]
     simp only [map_add, add_smul, Finset.sum_add_distrib, map_sum, map_smul, Finset.smul_sum]
     rfl

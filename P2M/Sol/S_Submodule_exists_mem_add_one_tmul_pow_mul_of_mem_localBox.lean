@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem exists_basis {D : Type*} [Ring D] [Algebra ℚ D] (Λ : Submodule ℤ D)
   have hliQ : LinearIndependent ℚ f := (LinearIndependent.iff_fractionRing ℤ ℚ).1 hli
   have hspanZ : Submodule.span ℤ (Set.range f) = Λ := by
     have : Set.range f = Λ.subtype '' Set.range e := by
-      ext x; simp [f, Set.mem_range, Set.mem_image]
+      ext x; simp [f, Set.mem_range]
     rw [this, ← Submodule.map_span, e.span_eq, Submodule.map_top, Submodule.range_subtype]
   have hspanQ : ⊤ ≤ Submodule.span ℚ (Set.range f) := by
     rw [← hspan]
@@ -86,7 +91,7 @@ theorem main {D : Type*} [Ring D] [Algebra ℚ D] (Λ : Submodule ℤ D) (hfg : 
     fun i => exists_nat_approx v ⟨c i, hc i⟩ k
   choose n y hny using happ
   have hny' : ∀ i, c i = (n i : v.adicCompletion ℚ) + ((p : v.adicCompletion ℚ) ^ k) * (y i : v.adicCompletion ℚ) :=
-    fun i => by have := congrArg Subtype.val (hny i); rw [← hpr]; simpa using this
+    fun i => by have := congrArg Subtype.val (hny i); rw [← hpr]; exact this
   have hBmem : ∀ i, B i ∈ Λ := fun i => hB ▸ Submodule.subset_span ⟨i, rfl⟩
   refine ⟨∑ i, (n i : ℤ) • B i, Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hBmem i),
     ∑ i, B i ⊗ₜ[ℚ] (y i : v.adicCompletion ℚ),

@@ -1,5 +1,11 @@
-import Mathlib.Algebra.Polynomial.Roots
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Roots
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_root_reducing_to_simple_root
 
 set_option autoImplicit false
@@ -51,5 +57,4 @@ theorem exists_root_of_rootMultiplicity_map_eq_one (red : A →+* k) (s : Multis
 
 end S09RD
 
-theorem solution {A k : Type*} [CommRing A] [IsDomain A] [CommRing k] [IsDomain k] (red : A →+* k) (s : Multiset A) (b : k) (hb : ((s.map fun a => Polynomial.X - Polynomial.C a).prod.map red).rootMultiplicity b = 1) : ∃ a ∈ s, red a = b ∧ (s.map fun a => Polynomial.X - Polynomial.C a).prod.rootMultiplicity a = 1 ∧ ∀ a' ∈ s, red a' = b → a' = a := by
-  exact S09RD.exists_root_of_rootMultiplicity_map_eq_one red s b hb
+theorem solution {A k : Type*} [CommRing A] [IsDomain A] [CommRing k] [IsDomain k] (red : A →+* k) (s : Multiset A) (b : k) (hb : ((s.map fun a => Polynomial.X - Polynomial.C a).prod.map red).rootMultiplicity b = 1) : ∃ a ∈ s, red a = b ∧ (s.map fun a => Polynomial.X - Polynomial.C a).prod.rootMultiplicity a = 1 ∧ ∀ a' ∈ s, red a' = b → a' = a := S09RD.exists_root_of_rootMultiplicity_map_eq_one red s b hb

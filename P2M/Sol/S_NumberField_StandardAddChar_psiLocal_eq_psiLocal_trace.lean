@@ -1,7 +1,12 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_NumberField_AdelicTrace_traceFinHom_apply_eq_sum_trace
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_NumberField_AdelicTrace_traceFinHom_apply_eq_sum_trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
 
 set_option autoImplicit false

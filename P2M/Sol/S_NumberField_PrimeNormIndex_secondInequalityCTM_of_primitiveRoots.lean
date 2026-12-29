@@ -1,33 +1,35 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Definitions.Def_M4aHerbrand_AdeleBaseChange
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_PrimeNormIndex_AdmissibleExpAt
-import Theorems.Thm_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
-import Theorems.Thm_HeckeCharacter_fadContentHom_projFin_idelicNorm_eq_fracRelNormUnit
-import Theorems.Thm_HeckeCharacter_isAdjuster_idelicNorm_of_isAdjuster
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_finrank_adicCompletion_eq_one_of_pow_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_inertia_eq_bot_of_forall_pow_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_inertia_eq_bot_of_pow_eq
-import Theorems.Thm_KummerTheory_algEquiv_eq_one_of_forall_apply_eq_of_isSplittingField
-import Theorems.Thm_KummerTheory_isGalois_and_commute_and_pow_eq_one_of_isSplittingField_prod_X_pow_sub_C
-import Theorems.Thm_M4aHerbrand_AdeleBaseChange_ideleBox_le_range_idelicNorm
-import Theorems.Thm_NumberField_AdeleRing_principalIdeles_inf_unitIdelesOutside_eq_map_unit
-import Theorems.Thm_NumberField_AdeleRing_principalIdeles_sup_unitIdelesOutside_eq_top
-import Theorems.Thm_NumberField_AdeleRing_relIndex_ideleBox_unitIdelesOutside
-import Theorems.Thm_NumberField_exists_pow_eq_of_forall_mem_range_powMonoidHom
-import Theorems.Thm_NumberField_natCard_sUnit_quotient_range_powMonoidHom
-import Theorems.Thm_NumberField_prod_natCard_units_adicCompletion_quotient_range_powMonoidHom_mul_prod_infinitePlace_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_M4aHerbrand_AdeleBaseChange
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_PrimeNormIndex_AdmissibleExpAt
+public import Theorems.Thm_ClassGroup_exists_finset_forall_exists_mk0_eq_of_dvd
+public import Theorems.Thm_HeckeCharacter_fadContentHom_projFin_idelicNorm_eq_fracRelNormUnit
+public import Theorems.Thm_HeckeCharacter_isAdjuster_idelicNorm_of_isAdjuster
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_finrank_adicCompletion_eq_one_of_pow_eq
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_inertia_eq_bot_of_forall_pow_eq
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_inertia_eq_bot_of_pow_eq
+public import Theorems.Thm_KummerTheory_algEquiv_eq_one_of_forall_apply_eq_of_isSplittingField
+public import Theorems.Thm_KummerTheory_isGalois_and_commute_and_pow_eq_one_of_isSplittingField_prod_X_pow_sub_C
+public import Theorems.Thm_M4aHerbrand_AdeleBaseChange_ideleBox_le_range_idelicNorm
+public import Theorems.Thm_NumberField_AdeleRing_principalIdeles_inf_unitIdelesOutside_eq_map_unit
+public import Theorems.Thm_NumberField_AdeleRing_principalIdeles_sup_unitIdelesOutside_eq_top
+public import Theorems.Thm_NumberField_AdeleRing_relIndex_ideleBox_unitIdelesOutside
+public import Theorems.Thm_NumberField_exists_pow_eq_of_forall_mem_range_powMonoidHom
+public import Theorems.Thm_NumberField_natCard_sUnit_quotient_range_powMonoidHom
+public import Theorems.Thm_NumberField_prod_natCard_units_adicCompletion_quotient_range_powMonoidHom_mul_prod_infinitePlace_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_NumberField_PrimeNormIndex_secondInequalityCTM_of_primitiveRoots
@@ -495,7 +497,7 @@ private theorem adjFinV_ratio (u : (AdeleRing (𝓞 K) K)ˣ) (α α' : Kˣ) (v :
     ((x : FiniteAdeleRing (𝓞 K) K) : FiniteAdeleRing (𝓞 K) K) v)
     (congrArg (projFin K) (adj_adele_ratio K u α α'))
   rw [map_mul, map_inv, projFin_principal] at hkey
-  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply, projFin_val] at hkey
+  simp only [Units.val_mul, fad_mul_apply, fad_units_inv_apply] at hkey
   rw [show ((FiniteAdeleRing.unitEmbedding (𝓞 K) K (α * α'⁻¹) : (FiniteAdeleRing (𝓞 K) K)ˣ) :
       FiniteAdeleRing (𝓞 K) K) v = (((α * α'⁻¹ : Kˣ) : K) : v.adicCompletion K) from by
     rw [FiniteAdeleRing.unitEmbedding_apply]; exact FiniteAdeleRing.algebraMap_apply ..] at hkey
@@ -918,8 +920,7 @@ private theorem cong_of_completion_close {v : HeightOneSpectrum (𝓞 K)} {α : 
   · have hfac : U * αv⁻¹ - 1 = (U - αv) * αv⁻¹ := by
       field_simp
     rw [hfac, norm_mul, norm_inv, hαeq, norm_sub_rev]
-    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := by
-          exact mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
+    calc ‖αv - U‖ * ‖U‖⁻¹ ≤ (‖U‖ * δ) * ‖U‖⁻¹ := mul_le_mul_of_nonneg_right h.le (inv_nonneg.mpr hUpos.le)
       _ = δ := by field_simp
 
 private theorem adjCompEq (u : (AdeleRing (𝓞 K) K)ˣ) (α : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
@@ -1055,7 +1056,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hstep : ‖FinitePlace.embedding v α - fadComp K u v‖
         < ‖fadComp K u v‖ * ‖FinitePlace.embedding v (γ : K)‖ := by
       have hα_fin := hα_at (Sum.inr ⟨v, hvS⟩)
-      simp only [hz, Sum.elim_inr, NumberField.mixedAbs] at hα_fin
+      simp only [Sum.elim_inr, NumberField.mixedAbs] at hα_fin
 
       have h1 : ‖FinitePlace.embedding v α - FinitePlace.embedding v (tv v hvS)‖ < r := by
         rw [← map_sub]; exact hα_fin
@@ -1089,7 +1090,7 @@ private theorem exists_isAdjuster {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥)
     have hclose : (placeOf K τ) (α - archTgt (placeOf K τ)) < (placeOf K τ) (archTgt (placeOf K τ)) := by
       rw [habs_tgt]
       have := hα_at (Sum.inl (placeOf K τ))
-      simp only [hz, Sum.elim_inl, NumberField.mixedAbs] at this
+      simp only [hz, Sum.elim_inl] at this
       exact this.trans hr1
     have hsign_iff := sign_eq_of_withAbs_dist_lt K τ α (archTgt (placeOf K τ))
       (harchTgt_ne _) hclose
@@ -1729,10 +1730,10 @@ private theorem index_range_sq_eq_two {F : Type*} [Field F] [Finite F] (h2 : (2 
         have h := u.2
         rw [MonoidHom.mem_ker, powMonoidHom_apply] at h
         have h' := congrArg (fun w : Fˣ => (w : F)) h
-        simpa using h'
+        exact h'
       rcases sq_eq_one_iff.mp hu with h | h
       · exact Or.inl (Subtype.ext (Units.ext h))
-      · exact Or.inr (Subtype.ext (Units.ext (by simpa using h)))
+      · exact Or.inr (Subtype.ext (Units.ext (h)))
   have h1 := Subgroup.card_mul_index (powMonoidHom 2 : Fˣ →* Fˣ).range
   have h3 := Subgroup.card_mul_index (powMonoidHom 2 : Fˣ →* Fˣ).ker
   rw [Subgroup.index_ker, hker] at h3
@@ -1845,7 +1846,7 @@ private theorem ker_parityHom : (parityHom v).ker = sqRange v ⊔ unitsRange v :
       Units.val_inv_eq_inv_val, map_inv₀, WithZero.log_inv, Units.val_pow_eq_pow_val, map_pow,
       WithZero.log_pow, Units.val_zpow_eq_zpow_val, map_zpow₀, WithZero.log_zpow, hg,
       WithZero.log_exp, hm]
-    simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat, mul_one]
+    simp only [smul_eq_mul, nsmul_eq_mul, mul_one]
     ring
   · rintro _ ⟨y, rfl⟩
     rw [MonoidHom.mem_ker]
@@ -2069,7 +2070,7 @@ private theorem ker_eq_and_surjective_of_le_of_index_eq_card [Finite T] (φ : A 
 
   have hcard : Nat.card φ.range = Nat.card T := by
     rw [← hkidx, hkerN, hidx]
-  have : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (by simpa using hcard)
+  have : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (hcard)
   exact MonoidHom.range_eq_top.mp this
 
 private theorem ker_eq_of_le_of_index_eq_card [Finite T] (φ : A →* T) {N : Subgroup A}
@@ -2929,7 +2930,7 @@ private theorem norm_int_cast_eq_one_of_sub_one_mem {α : 𝓞 K}
       : Matrix (Module.Free.ChooseBasisIndex ℤ (𝓞 K))
         (Module.Free.ChooseBasisIndex ℤ (𝓞 K)) (ZMod q)) = 0 := by
     ext i j
-    simp [Matrix.smul_apply, nsmul_eq_mul]
+    simp [nsmul_eq_mul]
   rw [h1, hαeq, map_add, map_one, map_nsmul, map_add, map_one, map_nsmul, h0, add_zero,
     Matrix.det_one]
 
@@ -3043,7 +3044,7 @@ private theorem raySymbol_normClass_coe {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     ((raySymbol K (normClass K q) (I : FractionalIdeal ((𝓞 K)⁰) K) : (ZMod q)ˣ) : ZMod q)
       = (Ideal.absNorm I : ZMod q) := by
   classical
-  have hI0 : I ≠ 0 := by simpa using hI
+  have hI0 : I ≠ 0 := hI
   have hvcop : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I →
       Nat.Coprime (Ideal.absNorm v.asIdeal) q := by
     intro v hvI
@@ -3153,7 +3154,7 @@ private theorem normClassKillsRay {𝔣 : Ideal (𝓞 K)} (hq𝔣 : Ideal.span {
         ((Ideal.span {α} : Ideal (𝓞 K)) : FractionalIdeal ((𝓞 K)⁰) K) = 1 := by
   intro α hα0 hα1 hpos
   have hspan : (Ideal.span {α} : Ideal (𝓞 K)) ≠ ⊥ := by
-    simpa [Ideal.span_singleton_eq_bot] using hα0
+    simpa using hα0
   have hα1q : α - 1 ∈ Ideal.span {(q : 𝓞 K)} := Ideal.le_of_dvd hq𝔣 hα1
   have hcop : (Ideal.span {α} : Ideal (𝓞 K)) ⊔ Ideal.span {(q : 𝓞 K)} = ⊤ := by
     rw [Ideal.eq_top_iff_one]
@@ -3277,7 +3278,7 @@ private theorem intNorm_sub_one_mem_of_sub_one_mem (𝔠 : Ideal (𝓞 k)) (y : 
     have h1 : embO σ (y - 1) ∈ (𝔠.map (algebraMap (𝓞 k) (𝓞 E))).map (embO σ) :=
       Ideal.mem_map_of_mem (embO σ) hy
     rw [Ideal.map_map, embO_comp σ] at h1
-    simpa [map_sub] using h1
+    simpa using h1
   have hPsub : (∏ σ : E →ₐ[k] AlgebraicClosure k, embO σ y) - 1
       ∈ 𝔠.map (algebraMap (𝓞 k) (𝓞 (NCl k E))) :=
     prod_sub_one_mem _ _ _ fun σ _ => hmem σ
@@ -3355,7 +3356,7 @@ private theorem intNorm_totPos_of_totPos (y : 𝓞 E) (hy0 : y ≠ 0)
       rw [NumberField.ComplexEmbedding.isReal_iff]
       ext x
       have h1 := congrArg (fun ψ : E →ₐ[k] ℂ => ψ x) heq
-      simpa [NumberField.ComplexEmbedding.conjugate_coe_eq, hconjA_apply] using h1
+      simpa [hconjA_apply] using h1
     have hτpos := hpos hreal.embedding
     have hval : σ yE = ((hreal.embedding yE : ℝ) : ℂ) := (hreal.coe_embedding_apply yE).symm
     rw [hval, Complex.norm_real, Real.norm_of_nonneg hτpos.le]
@@ -3431,7 +3432,7 @@ private theorem fNC2_eq_mk_gcop (𝔠 : Ideal (𝓞 k)) (w : HeightOneSpectrum (
   classical
   unfold fNC2 gcopNC2
   split
-  · simp only [primeClass, ← map_pow]; rfl
+  · simp only [primeClass]; rfl
   · rw [map_one]
 
 private theorem coe_raySymbol_gcop_eq_fracRelNormUnit {𝔠 : Ideal (𝓞 k)} (α : 𝓞 E) (hα0 : α ≠ 0)
@@ -3609,7 +3610,7 @@ private theorem fracRelNormUnit_toPrincipalIdeal (α : Eˣ) :
   congr 1 <;>
     · rw [← toPrincipalIdeal_algebraMap k]
       exact congrArg _ (Units.ext (by
-        simp only [Units.coe_map, Units.val_mk0]
+        simp only [Units.val_mk0]
         exact Algebra.algebraMap_intNorm (K := k) (L := E) _))
 
 private theorem ideleContentHom_comp_ideleNorm (𝔠 : Ideal (𝓞 k)) (h𝔠 : 𝔠 ≠ ⊥)
@@ -5325,7 +5326,7 @@ private theorem range_relNormCTM_eq (𝔣 : Ideal (𝓞 K)) :
         primeUnit K (w.under (𝓞 K)) ^ ((w.under (𝓞 K)).asIdeal.inertiaDeg' w.asIdeal)))).subgroupOf (coprimeToModulus K 𝔣) := by
   rw [← fracRelNormUnit_eq_kummerNorm]
   ext x
-  simp only [MonoidHom.mem_range, Subgroup.mem_subgroupOf, Subgroup.mem_map]
+  simp only [Subgroup.mem_subgroupOf, Subgroup.mem_map]
   constructor
   · rintro ⟨y, rfl⟩
     exact ⟨(y : (FractionalIdeal ((𝓞 L)⁰) L)ˣ), y.2, (coe_relNormCTM K L y).symm⟩
@@ -5613,7 +5614,7 @@ private theorem exists_kummer_generator [IsGalois k E] {p : ℕ} (hp : p.Prime)
   have hx' : x ∈ Algebra.adjoin k ({α} : Set E) := by
     rw [← IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic (IsAlgebraic.of_finite k α)]
     exact hx
-  simpa using (AlgHom.mem_equalizer _ _ x).mp (hle hx')
+  exact (AlgHom.mem_equalizer _ _ x).mp (hle hx')
 
 private theorem radicand_not_pow [IsGalois k E] {p : ℕ} (hp : p.Prime) (hμ : (primitiveRoots p k).Nonempty)
     (hdeg : Module.finrank k E = p) (α : E) (a : kˣ) (hα : α ^ p = algebraMap k E (a : k))
@@ -5949,9 +5950,9 @@ private theorem relIndex_box_principal_inf {p : ℕ} (hp : p.Prime) (hμ : (prim
     · intro hbox
       have hbox' : diag x ∈ box p S T := hbox
       obtain ⟨c, hc, hcx⟩ := exists_pow_eq_of_diag_mem_box hp hμ hSp hScl hsurj x hx hbox'
-      exact ⟨⟨c, hc⟩, Subtype.ext (by simpa using hcx)⟩
+      exact ⟨⟨c, hc⟩, Subtype.ext (hcx)⟩
     · rintro ⟨⟨c, hc⟩, hcx⟩
-      have hcx' : c ^ p = x := by simpa using congrArg Subtype.val hcx
+      have hcx' : c ^ p = x := congrArg Subtype.val hcx
       show diag x ∈ box p S T
       rw [← hcx']
       exact diag_pow_mem_box p S T c hc
@@ -6019,25 +6020,23 @@ private theorem exists_radicand_basis {p : ℕ} (hp : p.Prime) (hμ : (primitive
       = Nat.card (↑S : Set (HeightOneSpectrum (𝓞 k))) + NumberField.Units.rank k + 1 := by
     apply Nat.pow_right_injective hp.two_le
     have h := (Module.natCard_eq_pow_finrank (K := ZMod p) (V := SUnitSpace (k := k) p S)).symm.trans hcardV
-    simpa [Nat.card_zmod] using h
+    simpa using h
 
   set φ : ((↑S : Set (HeightOneSpectrum (𝓞 k))).unit k) →* SUnitModPow (k := k) p S := QuotientGroup.mk' _
   set A : SUnitSpace (k := k) p S := Additive.ofMul (φ ⟨a, haS⟩) with hAdef
   have hA : A ≠ 0 := by
     intro h0
-    have h1 : φ ⟨a, haS⟩ = 1 := by
-      exact Additive.ofMul.injective (h0.trans ofMul_one.symm)
+    have h1 : φ ⟨a, haS⟩ = 1 := Additive.ofMul.injective (h0.trans ofMul_one.symm)
     obtain ⟨b, hb⟩ := MonoidHom.mem_range.mp ((QuotientGroup.eq_one_iff _).mp h1)
     apply ha (b : kˣ)
     have hb' := congrArg Subtype.val hb
-    simpa using hb'
+    exact hb'
 
   obtain ⟨W, hW⟩ := Submodule.exists_isCompl (Submodule.span (ZMod p) {A})
   have hrank : Module.finrank (ZMod p) W + 1
       = Nat.card (↑S : Set (HeightOneSpectrum (𝓞 k))) + NumberField.Units.rank k + 1 := by
     have h := Submodule.finrank_sup_add_finrank_inf_eq (Submodule.span (ZMod p) {A}) W
-    have h1 : Module.finrank (ZMod p) (Submodule.span (ZMod p) {A}) = 1 := by
-      exact finrank_span_singleton hA
+    have h1 : Module.finrank (ZMod p) (Submodule.span (ZMod p) {A}) = 1 := finrank_span_singleton hA
     rw [hW.sup_eq_top, hW.inf_eq_bot] at h
     simp only [finrank_top, finrank_bot, add_zero] at h
     omega
@@ -6077,7 +6076,7 @@ private theorem exists_radicand_basis {p : ℕ} (hp : p.Prime) (hμ : (primitive
       have h := congrArg Additive.ofMul hQ
       rw [ofMul_mul, ofMul_pow, ofMul_prod] at h
       simp only [ofMul_pow, hy, ofMul_toMul, ofMul_one] at h
-      simpa only [Nat.cast_smul_eq_nsmul, hAdef] using h
+      simpa only [Nat.cast_smul_eq_nsmul] using h
 
     have hzW : ∑ j, (e j : ZMod p) • ((bW j : W) : SUnitSpace (k := k) p S) ∈ W :=
       W.sum_mem fun j _ => W.smul_mem _ (bW j).2
@@ -6792,7 +6791,7 @@ private theorem exists_pow_eq_of_pow_div_eq_one (hpκ : p ∣ Fintype.card κ - 
   have hpow : g ^ (a * nn) = 1 := by
     rw [pow_mul, ha]
     ext
-    simp only [Units.val_pow_eq_pow_val, hyu, Units.val_mk0, Units.val_one]
+    simp only [Units.val_pow_eq_pow_val, hyu, Units.val_one]
     exact h
   have hdvd : p * nn ∣ a * nn := by rw [← hord]; exact orderOf_dvd_of_pow_eq_one hpow
   have hpa : p ∣ a := Nat.dvd_of_mul_dvd_mul_right hnnpos hdvd
@@ -7346,7 +7345,7 @@ private def imageSubmodule : Submodule (ZMod p) (Fin t → ZMod p) :=
 omit [NumberField k] [NumberField E] in
 private theorem mem_imageSubmodule_iff (w : Fin t → ZMod p) :
     w ∈ imageSubmodule E p u hζ ↔ ∃ σ, lamAux E p u hζ σ = w := by
-  simp only [imageSubmodule, AddSubgroup.mem_toZModSubmodule]
+  simp only [imageSubmodule]
   rfl
 
 omit [NumberField k] [NumberField E] in
@@ -8325,7 +8324,7 @@ private theorem exists_auxSet
       exact mul_ne_zero (pow_ne_zero _ a.ne_zero) hc hmd
     exact fun j => (hindep m e (Units.mk0 dd hdd) (by
       ext
-      simpa [Units.coe_prod, Units.val_pow_eq_pow_val] using hmd)).1 j
+      simpa [Units.val_pow_eq_pow_val] using hmd)).1 j
   have hlam : Function.Surjective (AuxField.lamAux E p u hζ) := Seam.lamAux_surjective E p u hζ hind
 
   obtain ⟨wv, hli⟩ := OntoDock.exists_frobenius_basis p u hζ honto hlam

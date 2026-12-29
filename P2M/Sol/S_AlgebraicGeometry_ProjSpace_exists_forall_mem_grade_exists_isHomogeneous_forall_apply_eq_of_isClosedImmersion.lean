@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_saturated_twistGradedModule
-import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_HMap_bijective_of_saturated
-import Theorems.Thm_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_isFG_hom_injective_saturated_twistGradedModule
+public import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_HMap_bijective_of_saturated
+public import Theorems.Thm_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
 
 set_option autoImplicit false
@@ -198,7 +202,7 @@ theorem frameUnit_pow_mul_pullAway_frac (i j : Fin (n + 1)) (N d : ℕ) (p : ↥
   rw [val_mul, val_pow, ProjSpace.ratio, HomogeneousLocalization.Away.val_mk, val_frac, val_frac,
     Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
+  simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
   ring
 
 end Main
@@ -218,7 +222,7 @@ theorem unitFam_apply_self (d : ℕ) (p : ↥(𝒜 d)) (i : Fin (n + 1)) :
     unitFam φ d p (d : ℤ) i = ProjSpace.restrictFun (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart φ i ≤ ProjSpace.pullbackChart φ i)
       (pullAway φ i (frac d p i)) := by
   have h := (AlgebraicGeometry.ProjSpace.exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq φ d).choose_spec.1 p.1 ((MvPolynomial.mem_homogeneousSubmodule d p.1).mp p.2) i
-  simp only [unitFam, ProjSpace.objToTwistFam, if_pos]
+  simp only [unitFam, ProjSpace.objToTwistFam]
   exact h
 
 theorem unitFam_apply_ne (d : ℕ) (p : ↥(𝒜 d)) (d' : ℤ) (hd : d' ≠ d) (i : Fin (n + 1)) :
@@ -296,7 +300,7 @@ theorem monMul_unitFam (a : Fin (n + 1) → ℕ) (d : ℕ) (p : ↥(𝒜 d)) :
     have ha0 : a = 0 := by
       funext j
       have := Finset.sum_eq_zero_iff.mp ha j (Finset.mem_univ j)
-      simpa using this
+      exact this
     subst ha0
     rw [ProjSpaceCech.GradedModule.monMul_zero, LinearMap.id_apply]
     exact unitFam_congr φ (by simp) _ _ (by simp)
@@ -312,7 +316,7 @@ theorem monMul_unitFam (a : Fin (n + 1) → ℕ) (d : ℕ) (p : ↥(𝒜 d)) :
     have haa : a = a' + Pi.single j 1 := by
       funext l
       by_cases hl : l = j
-      · subst hl; simp [ha', Pi.sub_apply, Pi.single_eq_same]; omega
+      · subst hl; simp [ha', Pi.sub_apply]; omega
       · simp [ha', Pi.sub_apply, Pi.single_eq_of_ne hl]
     have hsum : ∑ l, a' l = N := by
       have h1 : ∑ l, a l = ∑ l, a' l + ∑ l, (Pi.single j 1 : Fin (n + 1) → ℕ) l := by

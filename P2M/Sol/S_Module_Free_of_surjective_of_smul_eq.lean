@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.Module.Torsion.Basic
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Free_of_surjective_of_smul_eq
 
 theorem FrobChareqDock.bijective_aux {S T N : Type*} [CommRing S] [Ring T]

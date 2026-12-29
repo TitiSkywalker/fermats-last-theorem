@@ -1,22 +1,15 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_heckeDivBar_of_mem_principal_of_cuspChart
-import Theorems.Thm_ModularCurve_CharPModel_exists_fibreModel_cuspChart_integrallyClosed
-import Theorems.Thm_ModularCurve_CharPModel_exists_integral_lift_jChart_and_jInvChart
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import Theorems.Thm_ModularCurve_phiIrreducible_all
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_finChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_place_eq_of_forall_infChart_mem_nonunits_iff
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_spPlace_d0_j_pole
-import Theorems.Thm_ModularCurve_CharPModel_frobOnPlacesGeomLevel_eq_self_of_ord_jqModC_neg
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_heckeDivBar_of_mem_principal_of_cuspChart
+public import Theorems.Thm_ModularCurve_CharPModel_exists_fibreModel_cuspChart_integrallyClosed
+public import Theorems.Thm_ModularCurve_CharPModel_exists_integral_lift_jChart_and_jInvChart
+public import Theorems.Thm_ModularCurve_CharPModel_frobOnPlacesGeomLevel_eq_self_of_ord_jqModC_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_heckeDivBar_of_mem_principal
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine
 attribute [-instance] ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -88,7 +81,7 @@ theorem good_X_sub_C {B : ℤ} (r : LaurentSeries K)
   rcases Nat.lt_trichotomy i 1 with hi | rfl | hi
   · have hi0 : i = 0 := by omega
     subst hi0
-    simp only [↓reduceIte, Nat.cast_zero, zero_sub, neg_mul]
+    simp only [↓reduceIte, Nat.cast_zero, neg_mul]
     simpa using hr
   · simp
   · have h1 : (1 : ℕ) ≠ i := by omega
@@ -101,7 +94,7 @@ theorem good_prod {B : ℤ} {ι : Type*} (s : Finset ι) (r : ι → LaurentSeri
     Good B (∏ j ∈ s, (X - C (r j))) s.card := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using good_one B
+  | empty => exact good_one B
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.card_insert_of_notMem ha, Nat.add_comm]
     exact good_mul (good_X_sub_C _ (hr a (Finset.mem_insert_self a s)))
@@ -187,7 +180,7 @@ private theorem _root_.Sol637cf.DegBound.main (N : ℕ) [NeZero N] (data : Modul
   set ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / N) with hζ_def
   have hζ : IsPrimitiveRoot ζ N := Complex.isPrimitiveRoot_exp N hN0
   have hζ0 : ζ ≠ 0 := hζ.ne_zero hN0
-  have hζu : IsPrimitiveRoot ((Units.mk0 ζ hζ0 : ℂˣ) : ℂ) N := by simpa using hζ
+  have hζu : IsPrimitiveRoot ((Units.mk0 ζ hζ0 : ℂˣ) : ℂ) N := hζ
 
   have hprod := minpoly_jqN_map_eq_prod_slots (K := ℂ) N (Units.mk0 ζ hζ0) hζu
     (fun d _ _ => ⟨finrank_adjoin_jqN_eq_dedekindPsi d, modularFunctionField_eq_full d⟩)
@@ -213,10 +206,10 @@ private theorem _root_.Sol637cf.DegBound.main (N : ℕ) [NeZero N] (data : Modul
   set y : LaurentSeries ℂ := coeffEmb ℂ (qExpand ℚ N (evalAtJ c)) with hy
   have hyeq : y = (∏ x ∈ S, (X - C (r x))).coeff i := by
     rw [← hprod', coeff_map, ModularPolynomialData.toAdjoin, coeff_map, hy, hφ]
-    simp only [RingHom.coe_comp, Function.comp_apply]
+    simp only [RingHom.coe_comp]
     congr 2
     have := congrArg (fun f : Polynomial ℤ →+* LaurentSeries ℚ => f c) algebraMap_comp_evalAtJGen
-    simpa using this.symm
+    exact this.symm
 
   have hgood := good_prod (K := ℂ) (B := (N : ℤ) * N) S r fun x hx => by
     have hx1 : x.1 ∈ N.divisors := (Finset.mem_sigma.mp hx).1
@@ -233,9 +226,9 @@ private theorem _root_.Sol637cf.DegBound.main (N : ℕ) [NeZero N] (data : Modul
   have hineq := WithTop.coe_le_coe.mp (hlow.trans hup)
 
   have hNpos : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN0
-  have h1 : ((c.natDegree : ℤ)) * N ≤ ((dedekindPsi N : ℤ) - i) * N * N := by nlinarith
+  have h1 : ((c.natDegree : ℤ)) * N ≤ ((dedekindPsi N : ℤ) - i) * N * N := by linarith
   have h2 : (c.natDegree : ℤ) ≤ ((dedekindPsi N : ℤ) - i) * N :=
-    le_of_mul_le_mul_right (by nlinarith) hNpos
+    le_of_mul_le_mul_right (by linarith) hNpos
   have h3 : (c.natDegree : ℤ) ≤ ((N * (dedekindPsi N - i) : ℕ) : ℤ) := by
     push_cast [Nat.cast_sub hiψ]; linarith
   exact_mod_cast h3

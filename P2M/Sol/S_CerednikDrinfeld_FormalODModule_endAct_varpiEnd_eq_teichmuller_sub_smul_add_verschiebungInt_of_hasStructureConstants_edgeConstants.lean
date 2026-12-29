@@ -1,22 +1,27 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
-import Theorems.Thm_WittVector_exists_eq_sum_iterate_verschiebung_teichmuller_add
-import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_EdgeFamilyConstants
+public import Theorems.Thm_WittVector_exists_eq_sum_iterate_verschiebung_teichmuller_add
+public import Theorems.Thm_MvFormalGroup_CartierModule_verschiebungInt_injective_of_algebra_padicInt
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_endAct_varpiEnd_eq_teichmuller_sub_smul_add_verschiebungInt_of_hasStructureConstants_edgeConstants
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ open CerednikDrinfeld
 variable {p : ℕ} [Fact p.Prime]
 
 theorem wittDigit_zero {R : Type} [CommRing R] (n : ℕ) : EdgeFamily.wittDigit p (0 : R) n = 0 := by
-  simp [EdgeFamily.wittDigit, WittVector.teichmuller_zero]
+  simp [EdgeFamily.wittDigit]
 
 theorem exists_wittDigit_eq_mul {R : Type} [CommRing R] (η : R) (n : ℕ) :
     ∃ e : R, EdgeFamily.wittDigit p η n = η * e := by
@@ -203,7 +208,7 @@ theorem pi_mem_T (K : ℕ) {J : CartierModule p X.F} (hJ : J ∈ T (p := p) x g'
       have := homothety_iterF_eq_zero_of_mem_T (p := p) x' g (x * r) (by
         calc x * r * x' = (x * x') * r := by ring
           _ = 0 := by rw [hxx', zero_mul]) 0 hJ'
-      simpa using this
+      exact this
     obtain ⟨s1, hs1⟩ := pow_mem_span x r p (Fact.out : p.Prime).one_lt.le
     refine ⟨(⇑VV)^[k] (homothety (x * s1) g'), gen_mem_T x g' k s1,
       (⇑VV)^[k] (homothety ((x * r) ^ p ^ (K + 1)) h'), ?_⟩
@@ -211,7 +216,7 @@ theorem pi_mem_T (K : ℕ) {J : CartierModule p X.F} (hJ : J ∈ T (p := p) x g'
     rw [pi_iterV, endAct_homothety, hh', map_add, map_add, hkill, add_zero, homothety_verschiebungInt, hs1,
       homothety_iterV, iterV_add, ← Function.iterate_succ_apply' (⇑VV), ← Function.iterate_succ_apply (⇑VV),
       ← Function.iterate_add_apply, ← Function.iterate_add_apply, Nat.add_comm]
-  | zero => exact ⟨0, zero_mem _, 0, by simp [iterV_zero]⟩
+  | zero => exact ⟨0, zero_mem _, 0, by simp⟩
   | add a b _ _ ha hb =>
     obtain ⟨Ja, hJa, sa, ha⟩ := ha
     obtain ⟨Jb, hJb, sb, hb⟩ := hb
@@ -252,7 +257,7 @@ theorem key (hVinj : Function.Injective VV) (n : ℕ) :
     ∀ (K : ℕ) (c : R), c * x' = 0 →
       ∃ t : CartierModule p X.F, homothety c ((⇑FF)^[n] g') = (⇑VV)^[n] (homothety (c ^ p ^ n) g') + (⇑VV)^[K] t := by
   induction n with
-  | zero => intro K c _; exact ⟨0, by simp [iterV_zero]⟩
+  | zero => intro K c _; exact ⟨0, by simp⟩
   | succ n ih =>
     intro K c hc
 
@@ -281,7 +286,7 @@ theorem sum_form (hVinj : Function.Injective VV) (dg : ℕ → R) (hdg : ∀ n, 
         (∑ n ∈ Finset.range N, (⇑VV)^[2 * n] (homothety (dg n ^ p ^ n) g')) + (⇑VV)^[K] t := by
   intro N
   induction N with
-  | zero => exact ⟨0, by simp [iterV_zero]⟩
+  | zero => exact ⟨0, by simp⟩
   | succ N ih =>
     obtain ⟨t, ht⟩ := ih
     obtain ⟨t', ht'⟩ := key X g g' x x' hxx' hP hP' hVinj N K (dg N) (hdg N)
@@ -352,9 +357,9 @@ theorem sum_edgeConstants_0 (X : FormalODModule p R) (γ : Fin 2 → CartierModu
     rw [show 2 * (N + 1) = 2 * N + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih,
       Finset.sum_range_succ]
     have hpi0 : FormalODModule.piIndex (2 * N) (0 : Fin 2) = 1 := by
-      apply Fin.ext; simp [FormalODModule.piIndex] <;> omega
+      apply Fin.ext; simp <;> omega
     have hpi1 : FormalODModule.piIndex (2 * N + 1) (0 : Fin 2) = 0 := by
-      apply Fin.ext; simp [FormalODModule.piIndex] <;> omega
+      apply Fin.ext; simp <;> omega
     have ha0 : EdgeFamily.edgeConstants p ξ η (2 * N) 0 = EdgeFamily.wittDigit p η N ^ p ^ N := by
       simp only [EdgeFamily.edgeConstants, EdgeFamily.branchConstants]
       rcases Nat.eq_zero_or_pos N with hN | hN
@@ -372,7 +377,7 @@ theorem sum_edgeConstants_0 (X : FormalODModule p R) (γ : Fin 2 → CartierModu
         have h2 : 2 * N + 1 ≠ 1 := by omega
         have h3 : (2 * N + 1) % 2 ≠ 0 := by omega
         have h4 : N ≠ 0 := by omega
-        simp [h1, h2, h3, h4]
+        simp [h2, h3, h4]
     rw [hpi0, hpi1, ha0, ha1]
     rcases Nat.eq_zero_or_pos N with hN | hN
     · subst hN; simp [homothety_one]; abel
@@ -396,9 +401,9 @@ theorem sum_edgeConstants_1 (X : FormalODModule p R) (γ : Fin 2 → CartierModu
     rw [show 2 * (N + 1) = 2 * N + 1 + 1 by ring, Finset.sum_range_succ, Finset.sum_range_succ, ih,
       Finset.sum_range_succ]
     have hpi0 : FormalODModule.piIndex (2 * N) (1 : Fin 2) = 0 := by
-      apply Fin.ext; simp [FormalODModule.piIndex] <;> omega
+      apply Fin.ext; simp <;> omega
     have hpi1 : FormalODModule.piIndex (2 * N + 1) (1 : Fin 2) = 1 := by
-      apply Fin.ext; simp [FormalODModule.piIndex] <;> omega
+      apply Fin.ext; simp <;> omega
     have ha0 : EdgeFamily.edgeConstants p ξ η (2 * N) 1 = EdgeFamily.wittDigit p ξ N ^ p ^ N := by
       simp only [EdgeFamily.edgeConstants, EdgeFamily.branchConstants]
       rcases Nat.eq_zero_or_pos N with hN | hN
@@ -407,7 +412,7 @@ theorem sum_edgeConstants_1 (X : FormalODModule p R) (γ : Fin 2 → CartierModu
         have h2 : 2 * N ≠ 1 := by omega
         have h3 : 2 * N % 2 = 0 := by omega
         have h4 : 2 * N / 2 = N := by omega
-        simp [h1, h2, h3, h4]
+        simp [h1, h2, h4]
     have ha1 : EdgeFamily.edgeConstants p ξ η (2 * N + 1) 1 = if N = 0 then 1 else 0 := by
       simp only [EdgeFamily.edgeConstants, EdgeFamily.branchConstants]
       rcases Nat.eq_zero_or_pos N with hN | hN
@@ -416,7 +421,7 @@ theorem sum_edgeConstants_1 (X : FormalODModule p R) (γ : Fin 2 → CartierModu
         have h2 : 2 * N + 1 ≠ 1 := by omega
         have h3 : (2 * N + 1) % 2 ≠ 0 := by omega
         have h4 : N ≠ 0 := by omega
-        simp [h1, h2, h3, h4]
+        simp [h1, h3, h4]
     rw [hpi0, hpi1, ha0, ha1]
     rcases Nat.eq_zero_or_pos N with hN | hN
     · subst hN; simp [homothety_one]; abel

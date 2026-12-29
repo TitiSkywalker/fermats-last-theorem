@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_ShimuraKernel
-import Definitions.Def_ModularCurve_XHHeckeOperator
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaOneBar
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_ModularCurve_heckeInputsHAlong
-import Theorems.Thm_ModularCurve_laurentBaseChange_x1FunctionField_sup_xHTopFunctionFieldC
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
-import Theorems.Thm_ModularCurve_coe_diamondAutHBar_eq_diamondAutBar_of_coe_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_ShimuraKernel
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaOneBar
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaHBar
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_ModularCurve_heckeInputsHAlong
+public import Theorems.Thm_ModularCurve_laurentBaseChange_x1FunctionField_sup_xHTopFunctionFieldC
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
+public import Theorems.Thm_ModularCurve_coe_diamondAutHBar_eq_diamondAutBar_of_coe_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JH_pullbackAlongHom_heckeOperatorHAlong_eq_heckeOperatorOneBar_and_pullbackAlongHom_diamondHBar_eq_diamondOneBar
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.qExpandAlgHomC_apply ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ
@@ -216,7 +220,7 @@ theorem finiteAlong_of_transcendental (φ : F →ₐ[L] F') {x₀ : F} (hx₀ : 
       e.symm.toRingEquiv (RingEquiv.refl F') ?_
     refine RingHom.ext fun z => ?_
     obtain ⟨w, rfl⟩ := e.surjective z
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.refl_apply]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
     rw [show e.symm.toRingEquiv (e w) = w from e.symm_apply_apply w]
     show φ (w : F) = ((e w : L⟮φ x₀⟯) : F')
     rw [he]
@@ -256,10 +260,10 @@ theorem gamma1_le_gammaH : Gamma1 M ≤ CohCarrier.GammaH M H := by
   rw [this]; exact one_mem _
 
 theorem T_mem_Gamma1_inf_Gamma0 : ModularGroup.T ∈ Gamma1 M ⊓ Gamma0 (M * q) := by
-  refine ⟨by simp [Gamma1_mem, ModularGroup.T], ?_⟩
-  simp [Gamma0_mem, ModularGroup.T]
+  refine ⟨by simp [ModularGroup.T], ?_⟩
+  simp [ModularGroup.T]
 
-theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by simp [Gamma1_mem, ModularGroup.T]
+theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by simp [ModularGroup.T]
 
 theorem T_mem_gammaH_inf_Gamma0 : ModularGroup.T ∈ CohCarrier.GammaH M H ⊓ Gamma0 (M * q) :=
   ⟨gamma1_le_gammaH M H (T_mem_Gamma1 M), (T_mem_Gamma1_inf_Gamma0 M q).2⟩

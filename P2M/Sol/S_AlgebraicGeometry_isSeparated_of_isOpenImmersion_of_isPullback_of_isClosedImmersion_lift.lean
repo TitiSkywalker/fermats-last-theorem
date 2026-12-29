@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isSeparated_of_isOpenImmersion_of_isPullback_of_isClosedImmersion_lift
 
 set_option autoImplicit false
@@ -22,10 +28,8 @@ theorem isClosedImmersion_δ_self {P : Scheme.{u}} (j : P ⟶ Y') [Mono j]
   have h : δ f' j j = inv (pullback.diagonal j) ≫ pullback.diagonal (j ≫ f') := by
     rw [IsIso.eq_inv_comp]
     apply pullback.hom_ext
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.diagonal_fst, pullback.diagonal_fst_assoc,
-        Category.comp_id]
-    · simp only [δ, Category.assoc, pullback.lift_snd, pullback.diagonal_snd, pullback.diagonal_snd_assoc,
-        Category.comp_id]
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.diagonal_fst, pullback.diagonal_fst_assoc]
+    · simp only [δ, Category.assoc, pullback.lift_snd, pullback.diagonal_snd, pullback.diagonal_snd_assoc]
   rw [h]; infer_instance
 
 theorem isClosedImmersion_δ_of_isPullback {A B U : Scheme.{u}} (jA : A ⟶ Y') (jB : B ⟶ Y')
@@ -36,8 +40,8 @@ theorem isClosedImmersion_δ_of_isPullback {A B U : Scheme.{u}} (jA : A ⟶ Y') 
   have h1 : hsq.isoPullback.hom ≫ δ f' jA jB =
       pullback.lift uA uB (by rw [← Category.assoc, hsq.w, Category.assoc]) := by
     apply pullback.hom_ext
-    · simp only [δ, Category.assoc, pullback.lift_fst, Category.comp_id, IsPullback.isoPullback_hom_fst]
-    · simp only [δ, Category.assoc, pullback.lift_snd, Category.comp_id, IsPullback.isoPullback_hom_snd]
+    · simp only [Category.assoc, pullback.lift_fst, Category.comp_id, IsPullback.isoPullback_hom_fst]
+    · simp only [Category.assoc, pullback.lift_snd, Category.comp_id, IsPullback.isoPullback_hom_snd]
   have h2 : δ f' jA jB = hsq.isoPullback.inv ≫
       pullback.lift uA uB (by rw [← Category.assoc, hsq.w, Category.assoc]) := by
     rw [← h1, Iso.inv_hom_id_assoc]
@@ -47,10 +51,8 @@ theorem isClosedImmersion_δ_symm {A B : Scheme.{u}} (jA : A ⟶ Y') (jB : B ⟶
     [IsClosedImmersion (δ f' jA jB)] : IsClosedImmersion (δ f' jB jA) := by
   have h : δ f' jB jA = (pullbackSymmetry jB jA).hom ≫ δ f' jA jB ≫ (pullbackSymmetry (jA ≫ f') (jB ≫ f')).hom := by
     apply pullback.hom_ext
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.comp_id,
-        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_snd_assoc]
-    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, Category.comp_id,
-        pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_fst_assoc]
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_snd_assoc]
+    · simp only [δ, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullbackSymmetry_hom_comp_fst, pullbackSymmetry_hom_comp_snd, pullbackSymmetry_hom_comp_fst_assoc]
   rw [h]; infer_instance
 
 end SepGlue21

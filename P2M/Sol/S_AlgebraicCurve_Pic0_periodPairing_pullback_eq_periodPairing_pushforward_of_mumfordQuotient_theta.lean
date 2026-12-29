@@ -1,36 +1,34 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_pullback_apply_eq_apply_transfer_of_forall_apply_eq_pathCycle_of_card_stabilizer
-import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
-import Theorems.Thm_CerednikDrinfeld_Omega_eq_transfer_of_forall_eq_theta_of_forall_eq_theta_comp_subtype
-import Theorems.Thm_CerednikDrinfeld_Omega_period_pmoebius_pmoebius_of_mulEquiv_of_apply_eq_conj
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_adj_min_le_v_apply_le_max_of_isUnit
+public import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_pullback_apply_eq_apply_transfer_of_forall_apply_eq_pathCycle_of_card_stabilizer
+public import Theorems.Thm_CerednikDrinfeld_Mumford_surjective_and_apply_eq_zero_iff_mem_closure_stabilizer_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
+public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
+public import Theorems.Thm_CerednikDrinfeld_Omega_eq_transfer_of_forall_eq_theta_of_forall_eq_theta_comp_subtype
+public import Theorems.Thm_CerednikDrinfeld_Omega_period_pmoebius_pmoebius_of_mulEquiv_of_apply_eq_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_periodPairing_pullback_eq_periodPairing_pushforward_of_mumfordQuotient_theta
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
 
@@ -554,9 +552,9 @@ theorem solution
   have hHG₂ : ∀ h : PGL(2, K₀), h ∈ Γd.map ρ → (ρ g)⁻¹ * h * ρ g ∈ Γc.map ρ := by
     rintro h ⟨γ, hγ, rfl⟩
     obtain ⟨γ', hγ', hconj⟩ := Subgroup.mem_map.mp (hArr hγ)
-    refine ⟨g⁻¹ * γ * g, ?_, by simp [map_mul, map_inv]⟩
+    refine ⟨g⁻¹ * γ * g, ?_, by simp [map_inv]⟩
     have : g⁻¹ * γ * g = γ' := by
-      rw [← hconj]; simp [MulAut.conj_apply, mul_assoc]
+      rw [← hconj]; simp [mul_assoc]
     rw [this]; exact hγ'
   let Γ' : Subgroup ↥(Γc.map ρ) :=
     (Γd.map ρ).comap ((MulAut.conj (ρ g)).toMonoidHom.comp (Γc.map ρ).subtype)

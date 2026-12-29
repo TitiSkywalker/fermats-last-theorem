@@ -1,8 +1,13 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicBox_exists_denom_of_hasCompactSupport
-import Theorems.Thm_NumberField_mixedEmbedding_summable_norm_schwartzMap_ringOfIntegers_translate
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicBox_exists_denom_of_hasCompactSupport
+public import Theorems.Thm_NumberField_mixedEmbedding_summable_norm_schwartzMap_ringOfIntegers_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_summable_comp_algebraMap_of_mem_pureTensorSet
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox NumberField.mixedEmbedding
@@ -54,7 +59,7 @@ theorem solution
 
   let g' : 𝓢(mixedSpace F, ℂ) := SchwartzMap.compCLMOfContinuousLinearEquiv ℂ mulC g
   have hg' : ∀ z, g' z = g ((c : mixedSpace F) * z) := fun z => by
-    simp [g', mulC, SchwartzMap.compCLMOfContinuousLinearEquiv_apply]
+    simp [g', mulC]
 
   let e : 𝓞 F → F := fun a => (dF : F)⁻¹ * (a : F)
   have he_inj : Function.Injective e := fun a b hab =>
@@ -73,7 +78,7 @@ theorem solution
   have hc_eq : (c : mixedSpace F) = mixedEmbedding F ((dF : F)⁻¹) := by
     have : ((Units.map (mixedEmbedding F).toMonoidHom dF)⁻¹ : (mixedSpace F)ˣ)
         = Units.map (mixedEmbedding F).toMonoidHom dF⁻¹ := (map_inv _ _).symm
-    simp only [c, this, Units.coe_map, MonoidHom.coe_coe, Units.val_inv_eq_inv_val, Units.val_mk0]
+    simp only [c, this, MonoidHom.coe_coe, Units.val_inv_eq_inv_val, Units.val_mk0]
     rfl
   have hme : mixedEmbedding F (e a) = (c : mixedSpace F) * mixedEmbedding F (a : F) := by
     simp only [e, map_mul, hc_eq, Units.val_mk0]

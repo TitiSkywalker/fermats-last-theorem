@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_d_eq_of_d_comap_section_eq_of_forall_preimage_chart
 
 set_option autoImplicit false
@@ -487,5 +492,4 @@ theorem solution
     (hcs : ∃ b : (OModulePresheaf.unit πX).cochain (𝒲.comap s) 0,
       (OModulePresheaf.unit πX).d (𝒲.comap s) 0 b = fun t =>
         (X.presheaf.map (homOfLE (𝒲.comap_inter_le s t)).op).hom ((s.app (𝒲.inter t)).hom (c t))) :
-    ∃ b : (OModulePresheaf.unit (p ≫ πX)).cochain 𝒲 0, (OModulePresheaf.unit (p ≫ πX)).d 𝒲 0 b = c := by
-  exact C1Body.main πX p s 𝒲 hs hp c hc hcU hcs
+    ∃ b : (OModulePresheaf.unit (p ≫ πX)).cochain 𝒲 0, (OModulePresheaf.unit (p ≫ πX)).d 𝒲 0 b = c := C1Body.main πX p s 𝒲 hs hp c hc hcU hcs

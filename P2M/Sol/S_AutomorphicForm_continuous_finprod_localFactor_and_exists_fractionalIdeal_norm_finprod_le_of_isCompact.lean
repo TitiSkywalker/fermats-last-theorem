@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_finprod_localFactor_and_exists_fractionalIdeal_norm_finprod_le_of_isCompact
 attribute [-instance] NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion
 
@@ -58,7 +63,7 @@ private theorem exists_finite_support_valuation_bounds_of_isCompact (U : Set (Ad
       (Ideal.finite_factors (I := Ideal.span {s'}) (by simpa using hs'0))
     refine hfin.subset ?_
     intro v hv
-    simp only [Function.mem_support, ne_eq] at hv
+    simp only [Function.mem_support] at hv
     by_cases h1 : n v = 0
     · right
       exact hvan s' hs'0 n' hns' v (by omega)
@@ -153,7 +158,7 @@ private theorem T1F2_setOf_valued_eq_one_and_valued_sub_le_mem_nhds (F : Type) [
   have hA : {y : (AdeleRing (𝓞 F) F)ˣ | ∀ v : HeightOneSpectrum (𝓞 F),
       Valued.v ((((y * y₀⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2) v) = 1} ∈ 𝓝 y₀ := by
     refine Filter.mem_of_superset ((hW.preimage hm).mem_nhds ?_) ?_
-    · simp only [Set.mem_preimage, mul_inv_cancel, Set.mem_setOf_eq, inv_one, Units.val_one]
+    · simp only [Set.mem_preimage, mul_inv_cancel, inv_one, Units.val_one]
       exact ⟨fun v => (v.adicCompletionIntegers F).one_mem, fun v => (v.adicCompletionIntegers F).one_mem⟩
     · rintro y ⟨h1, h2⟩ v
       refine T1F2_valued_eq_one_of_mul_eq_one F v _ ((((y * y₀⁻¹)⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v)
@@ -215,7 +220,7 @@ private theorem T1F4_continuous_finprod (F : Type) [Field F] [NumberField F] (S 
   set w₀ : (v : HeightOneSpectrum (𝓞 F)) → v.adicCompletion F := fun v => (U₀ : AdeleRing (𝓞 F) F).2 v with hw₀
   have hw₀v : ∀ v, w₀ v = (x₀ : AdeleRing (𝓞 F) F).2 v * (y₀ : AdeleRing (𝓞 F) F).2 v := by
     intro v
-    simp only [hw₀, hU₀, Units.val_mul]
+    simp only [hw₀, Units.val_mul]
     rfl
   have hw₀ne : ∀ v, w₀ v ≠ 0 := fun v => T1F4_snd_apply_ne_zero F U₀ v
 
@@ -445,7 +450,7 @@ private theorem T1F3_finBound (F : Type) [Field F] [NumberField F] (S : Finset (
   have hNfin : (Function.support Nf).Finite := by
     refine (S.finite_toSet.union hLfin).subset fun v hv => ?_
     by_contra hv'
-    simp only [Set.mem_union, Finset.mem_coe, Function.mem_support, not_or, not_not] at hv'
+    simp only [Set.mem_union, Function.mem_support, not_or, not_not] at hv'
     exact hv (by simp only [hNf, hthr v hv'.1, hv'.2, add_zero])
   obtain ⟨I, -, hI⟩ := T1F3_exists_fractionalIdeal_ne_zero_mem_of_forall_valued_le F Nf hNfin
   obtain ⟨c₀, hc₀, hc₀I⟩ := T1F3_exists_pos_finprod_absNorm_pow_toNat_neg_le_mul_abs_norm F I
@@ -485,7 +490,7 @@ private theorem T1F3_finBound (F : Type) [Field F] [NumberField F] (S : Finset (
       (Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom (Units.mk0 (ξ : F) ξ.2) * uf)
     have hx' : (((Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom (Units.mk0 (ξ : F) ξ.2) * uf :
         (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)).2 = x := by
-      simp [hx, Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0]
+      simp [hx, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0]
     rwa [hx'] at h
   set T : Finset (HeightOneSpectrum (𝓞 F)) := S ∪ hfinx.toFinset with hT
   have hsupp : (Function.mulSupport fun v : HeightOneSpectrum (𝓞 F) => Φ j v (x v) s) ⊆ (T : Set _) := by
@@ -552,7 +557,7 @@ private theorem T1F3_finBound (F : Type) [Field F] [NumberField F] (S : Finset (
     apply hv
     have h1' : v.valuation F (ξ : F) = 1 := by
       rw [← HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v (ξ : F)]
-      simpa [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0] using h1
+      simpa [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] using h1
     show ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-(eξ v)).toNat = 1
     rw [heξ]
     simp only [h1', WithZero.log_one, neg_zero, Int.toNat_zero, pow_zero]

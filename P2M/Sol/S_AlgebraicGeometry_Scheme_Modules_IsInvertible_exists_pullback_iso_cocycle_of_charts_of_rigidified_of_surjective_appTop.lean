@@ -1,11 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_overlaps_toSpecAway_section_of_charts_of_isPullback_of_surjective_appTop
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_pullback_mapIso_eq_of_locally_of_rigidified
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_trans_eq_of_pullback_mapIso_eq_of_surjective_appTop
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_pullback_cocycle_of_cocycle_pullback_snd_fst
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullback_mapIso_eq_of_pullback_mapIso_eq
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_overlaps_toSpecAway_section_of_charts_of_isPullback_of_surjective_appTop
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_pullback_mapIso_eq_of_locally_of_rigidified
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_trans_eq_of_pullback_mapIso_eq_of_surjective_appTop
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_forall_pullback_cocycle_of_cocycle_pullback_snd_fst
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullback_mapIso_eq_of_pullback_mapIso_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_pullback_iso_cocycle_of_charts_of_rigidified_of_surjective_appTop
 attribute [-instance] AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.toUnitSection_ofUnitSection AlgebraicGeometry.Scheme.Modules.pullbackSection_def AlgebraicGeometry.Scheme.Modules.ofUnitSection_toUnitSection SheafOfModules.tensorUnit_eq AlgebraicGeometry.Scheme.Modules.tensorUnit_eq PresheafOfModules.InternalHom.presheaf_map_apply PresheafOfModules.InternalHom.curryFamily_app PresheafOfModules.InternalHom.add_app PresheafOfModules.InternalHom.smul_app PresheafOfModules.InternalHom.zero_app PresheafOfModules.ihomObj_map_val PresheafOfModules.ihomFunctor_map PresheafOfModules.InternalHom.restrict_app PresheafOfModules.InternalHom.postcomp_app PresheafOfModules.InternalHom.neg_app PresheafOfModules.curry'_app_val PresheafOfModules.InternalHom.presheaf_obj PresheafOfModules.ihomFunctor_obj PresheafOfModules.ihomObj_obj PresheafOfModules.InternalHom.sub_app PresheafOfModules.ihomMap_app_val AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_ofRelEffDivisor AlgebraicGeometry.RelEffCartierDiv.toRelEffDivisor_I AlgebraicGeometry.mapOnProdOver_fst_assoc AlgebraicGeometry.RelEffCartierDiv.mk.sizeOf_spec AlgebraicGeometry.RelEffCartierDiv.mk.injEq AlgebraicGeometry.mapOnProdOver_snd AlgebraicGeometry.mapOnProdOver_fst AlgebraicGeometry.mapOnProdOver_snd_assoc AlgebraicGeometry.mapOnProdOver_id AlgebraicCurve.RelEffDivisor.mk.sizeOf_spec AlgebraicCurve.mapOnProd_fst AlgebraicCurve.mapOnProd_fst_assoc AlgebraicCurve.mapOnProd_snd AlgebraicCurve.UnivDivisorPack.mk.injEq AlgebraicCurve.RelEffDivisor.mk.injEq AlgebraicCurve.UnivDivisorPack.mk.sizeOf_spec AlgebraicCurve.mapOnProd_snd_assoc AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero
@@ -34,7 +38,7 @@ theorem pc_assoc_hom {W X Y Z : Scheme.{u}} (a : W ⟶ X) (b : X ⟶ Y) (c : Y �
     (Scheme.Modules.pullbackComp a (b ≫ c)).hom.app N ≫
       (Scheme.Modules.pullbackCongr (Category.assoc a b c).symm).hom.app N := by
   have h := congrArg (fun t => t.app N) (Scheme.Modules.pseudofunctor_associativity a b c)
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.associator_hom_app,
     eqToHom_app] at h
   have h2 : (Scheme.Modules.pullbackCongr (Category.assoc a b c).symm).hom.app N =
       eqToHom (by rw [Category.assoc]) := by
@@ -138,7 +142,7 @@ theorem pullbackUnitIso_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
   rw [hcomp]
   have e1 : ∀ {A B : Scheme.{u}} (h : A ⟶ B),
       (Scheme.Modules.pullbackPushforwardAdjunction h).homEquiv _ _ (κ h) = η h := by
-    intro A B h; simp only [κ, η]
+    intro A B h; simp only [η]
     exact SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit h.toRingCatSheafHom
   refine Eq.trans ?_ (e1 (f ≫ g)).symm
   have H : (Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _
@@ -180,7 +184,7 @@ theorem transport_rigAlong {X B E P C : Scheme.{u}} (N : X.Modules) (ε : B ⟶ 
   subst hm
   refine Iso.ext ?_
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom, rigAlong_hom,
-    Functor.map_comp, Category.assoc, cg_hom_app_self, Category.id_comp, Functor.comp_obj]
+    Functor.map_comp, Category.assoc, cg_hom_app_self, Category.id_comp]
   try dsimp only [Functor.comp_obj]
   have s1 : (Scheme.Modules.pullback u).map (Scheme.Modules.pullbackUnitIso v).hom ≫
       (Scheme.Modules.pullbackUnitIso u).hom =
@@ -225,7 +229,7 @@ theorem nf_coherence {X B E T P P' : Scheme.{u}} (N : X.Modules) (ε : B ⟶ X)
   subst hw
   refine Iso.ext ?_
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom, rigAlong_hom,
-    Functor.map_comp, Category.assoc, Functor.comp_obj]
+    Functor.map_comp, Category.assoc]
   try dsimp only [Functor.comp_obj]
   have t1 := pc_assoc_hom' eT p q N
   have t2 := pc_assoc_hom' eT p' q' N

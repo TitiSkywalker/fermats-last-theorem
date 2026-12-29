@@ -1,11 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_exists_pow_smul_mem_of_forall_localBox_eq
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_mem_map_conj_of_mem_awayUnits_of_exists_pow_smul_star_mul_mul_eq_smul
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_mem_awayUnits_iff_exists_pow_smul_mem_of_forall_localBox_eq
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_mem_map_conj_of_mem_awayUnits_of_exists_pow_smul_star_mul_mul_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_forall_preservesExtraLevel_iff_mem_inf_map_conj_of_heckeDictionary_star_of_comp_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] LocalGL2.swapUnit_val QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -142,7 +146,7 @@ theorem pushPt_act_natCast (E : FakeEllipticCurve Λ N S) (hΛℤ : ∀ m : ℤ,
     dsimp only [pushPt] at hadd
     rw [hadd, ih n' (by rw [hn']; push_cast; rfl), nsmulPt_succ]
     have hone : E.act one' = 𝟙 E.A := by
-      have : one' = ⟨1, by simpa using hΛℤ 1⟩ := Subtype.ext (by rw [hone']; push_cast; rfl)
+      have : one' = ⟨1, hΛℤ 1⟩ := Subtype.ext (by rw [hone']; push_cast; rfl)
       rw [this]; exact E.act_one _
     show E.L.mul t _ (mapPt (E.act one') (E.act_over one') P) = _
     rw [mapPt_congr hone (E.act_over one') (Category.id_comp _), mapPt_id]
@@ -223,7 +227,7 @@ theorem nsmulPt_one' (E : FakeEllipticCurve Λ N S) {T : Scheme.{0}} (t : T ⟶ 
 omit S in
 theorem nrd_smul (c : ℚ) (x : ℍ[ℚ, a, b]) : nrd (c • x) = c ^ 2 * nrd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.nrd_mk, QuaternionAlgebra.smul_mk, smul_eq_mul]
+  simp only [QuaternionAlgebra.nrd_mk, QuaternionAlgebra.smul_mk]
   ring
 
 end FEC

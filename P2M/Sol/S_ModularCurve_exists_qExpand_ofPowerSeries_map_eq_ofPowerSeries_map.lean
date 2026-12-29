@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_qExpand_ofPowerSeries_map_eq_ofPowerSeries_map
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem coeff_ofPowerSeries {R : Type*} [CommRing R] (y : PowerSeries R) (k : �
   · apply HahnSeries.embDomain_notin_range
     rintro ⟨n, hn⟩
     apply hk
-    have : (n : ℤ) = k := by simpa using hn
+    have : (n : ℤ) = k := hn
     omega
 
 theorem qExpand_ofPowerSeries {R : Type*} [CommRing R] (N : ℕ) [NeZero N] (y : PowerSeries R) :

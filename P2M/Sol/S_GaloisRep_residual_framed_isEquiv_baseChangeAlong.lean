@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_ConditionLifts
-import Definitions.Def_Deformations_ProartinianCompact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_ConditionLifts
+public import Definitions.Def_Deformations_ProartinianCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_residual_framed_isEquiv_baseChangeAlong
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ private lemma equiv_toLin_comm {S : Type} [CommRing S] {V₁ V₂ : Type}
       = (Matrix.toLin c₂ c₂ N).comp (c₁.equiv c₂ (Equiv.refl ι)).toLinearMap := by
     apply c₁.ext
     intro j
-    simp [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, Matrix.toLin_self,
+    simp [Function.comp_apply, LinearEquiv.coe_coe, Matrix.toLin_self,
       map_sum, map_smul, Module.Basis.equiv_apply, Equiv.refl_apply]
   exact LinearMap.congr_fun h x
 

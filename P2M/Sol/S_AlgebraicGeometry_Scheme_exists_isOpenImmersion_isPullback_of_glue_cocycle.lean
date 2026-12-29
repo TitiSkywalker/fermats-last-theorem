@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicGeometry.Gluing
-import Mathlib.AlgebraicGeometry.Pullbacks
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Gluing
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_isPullback_of_glue_cocycle
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ private lemma tt'_fst (i k : ι) : tt' j t i k ≫ pullback.fst j j = pullback.f
 
 @[reassoc (attr := simp)]
 private lemma tt'_snd (i k : ι) : tt' j t i k ≫ pullback.snd j j = pullback.fst j j ≫ (t i k).hom := by
-  rw [← fst_eq_snd_of_mono_eq]; simp [tt']
+  rw [← fst_eq_snd_of_mono_eq]; simp
 
 private lemma t_hom_inv (ht_refl : ∀ i, t i i = Iso.refl U)
     (ht_trans : ∀ i k l, (t i k).hom ≫ (t k l).hom = (t i l).hom) (i k : ι) :

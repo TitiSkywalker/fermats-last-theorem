@@ -1,16 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 
-import Theorems.Thm_LanglandsTunnell_CubicInduction_twoRowTable_contragredient_eq_inv_pow_mul
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_twoRowTable_contragredient_eq_inv_pow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_dualWhittakerFn3_spherical_and_iotaTorusLocal_eq_of_torusValues
 
 set_option autoImplicit false
@@ -31,7 +28,7 @@ private theorem longWeyl3_mul_longWeyl3 : (longWeyl3 : GL (Fin 3) A) * longWeyl3
 private theorem transposeInv3_mul (g h : GL (Fin 3) A) :
     transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
   refine Units.ext ?_
-  simp [transposeInv3, _root_.mul_inv_rev, Matrix.transpose_mul]
+  simp [transposeInv3, _root_.mul_inv_rev]
 
 private theorem transposeInv3_one : transposeInv3 (1 : GL (Fin 3) A) = 1 := by
   refine Units.ext ?_
@@ -113,7 +110,7 @@ private theorem iotaGL_diagUnitGL2_eq (x : Aˣ) : iotaGL (diagUnitGL2 x) = diag3
   refine Units.ext ?_
   rw [coe_iotaGL, diag3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem iotaGL_diagUnits2_eq (x y : Aˣ) : iotaGL (diagUnits2 x y) = diag3 x y 1 := by
   refine Units.ext ?_
@@ -137,8 +134,7 @@ private theorem absNorm_span_intCast' (z : ℤ) : Ideal.absNorm (Ideal.span {(z 
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast' (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast' (n : ℤ)
+private theorem absNorm_span_natCast' (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast' (n : ℤ)
 
 private theorem intValuation_absNorm' :
     v.intValuation (Ideal.absNorm v.asIdeal : 𝓞 ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -192,7 +188,7 @@ private theorem centralGen_eq_diag3 :
   rw [diag3_coe]
   show Matrix.diagonal ![varpi v, varpi v, varpi v] = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [varpi]
+  fin_cases i <;> fin_cases j <;> simp
 
 private def corr (n : ℕ) : LocalGL3 v :=
   diag3 (piOverP v ^ n) (piOverP v ^ n) (piOverP v ^ n) * longWeyl3

@@ -1,10 +1,15 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
-import P2M.Util
+module
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_disc_coeff_ne_zero
 
 open Polynomial RubinSilverberg
@@ -24,21 +29,21 @@ theorem kleinT_ne_row {K : Type*} [Field K] [CharZero K] {a b u₀ : K} (h : IsK
 section maps
 variable {R S : Type*} [CommRing R] [CommRing S] {Φ : Type*} [FunLike Φ R S] [RingHomClass Φ R S]
 theorem map_kleinH (f : Φ) (u : R) : f (kleinH u) = kleinH (f u) := by
-  simp [kleinH, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinH, map_add, map_mul, map_pow, map_ofNat]
 theorem map_kleinT (f : Φ) (u : R) : f (kleinT u) = kleinT (f u) := by
-  simp [kleinT, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinT, map_sub, map_add, map_mul, map_ofNat]
 theorem map_kleinHHom (f : Φ) (n d : R) : f (kleinHHom n d) = kleinHHom (f n) (f d) := by
-  simp [kleinHHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinHHom, map_sub, map_add, map_mul, map_ofNat]
 theorem map_kleinTHom (f : Φ) (n d : R) : f (kleinTHom n d) = kleinTHom (f n) (f d) := by
-  simp [kleinTHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinTHom, map_sub, map_add, map_mul, map_ofNat]
 end maps
 
 section fieldmaps
 variable {K L : Type*} [Field K] [Field L] {Φ : Type*} [FunLike Φ K L] [RingHomClass Φ K L]
 theorem map_rsBeta (f : Φ) (u : K) : f (rsBeta u) = rsBeta (f u) := by
-  simp [rsBeta, map_div₀, map_sub, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
+  simp [rsBeta, map_sub, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
 theorem map_rsGamma (f : Φ) (u : K) : f (rsGamma u) = rsGamma (f u) := by
-  simp [rsGamma, map_div₀, map_sub, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
+  simp [rsGamma, map_div₀, map_add, map_mul, map_pow, map_ofNat, map_kleinT]
 end fieldmaps
 
 section aeval

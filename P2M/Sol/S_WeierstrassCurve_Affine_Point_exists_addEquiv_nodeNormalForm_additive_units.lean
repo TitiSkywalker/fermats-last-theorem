@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_exists_addEquiv_nodeNormalForm_additive_units
 
 set_option maxHeartbeats 25600000
@@ -56,14 +62,14 @@ lemma nonsing (t : Lˣ) (ht : (t : L) ≠ 1) :
   · rw [WeierstrassCurve.Affine.equation_iff']; field_simp; ring
   · by_cases h1pt : (1 + (t:L)) = 0
     · left
-      simp only [Wd_a₁, Wd_a₂, Wd_a₄, zero_mul, add_zero, zero_sub, ne_eq, neg_eq_zero]
+      simp only [Wd_a₁, Wd_a₂, Wd_a₄, zero_mul, zero_sub, ne_eq, neg_eq_zero]
       have htn1 : (t:L) = -1 := by linear_combination h1pt
       intro hc
       apply pow_ne_zero 4 hd
       have hx : 4*d^2*(t:L)/(1-(t:L))^2 = -(d^2) := by rw [htn1]; ring_nf
       rw [hx] at hc; linear_combination hc
     · right
-      simp only [Wd_a₁, Wd_a₃, zero_mul, add_zero]
+      simp only [Wd_a₁, zero_mul, add_zero]
       exact mul_ne_zero two_ne_zero (div_ne_zero
         (mul_ne_zero (mul_ne_zero (mul_ne_zero h4 (pow_ne_zero 3 hd)) t.ne_zero) h1pt)
         (pow_ne_zero 3 h1t))
@@ -152,7 +158,7 @@ theorem psi_mul (s t : Lˣ) : psi d hd (s * t) = psi d hd s + psi d hd t := by
       rw [this]; ring
     have hyne : (4*d^3*(s:L)*(1+(s:L))/(1-(s:L))^3)
         ≠ (Wd d).toAffine.negY (4*d^2*(s:L)/(1-(s:L))^2) (4*d^3*(s:L)*(1+(s:L))/(1-(s:L))^3) := by
-      simp only [negY, Wd_a₁, Wd_a₃, zero_mul, sub_zero]
+      simp only [negY, Wd_a₁, Wd_a₃, zero_mul]
       intro h
       have h2y : (2:L) * (4*d^3*(s:L)*(1+(s:L))/(1-(s:L))^3) = 0 := by linear_combination h
       exact h1ps ((mul_eq_zero.mp ((div_eq_zero_iff.mp
@@ -161,7 +167,7 @@ theorem psi_mul (s t : Lˣ) : psi d hd (s * t) = psi d hd s + psi d hd t := by
         (mul_ne_zero (mul_ne_zero h4 (pow_ne_zero 3 hd)) s.ne_zero))
     rw [add_of_Y_ne hyne, some.injEq, slope_of_Y_ne rfl hyne]
     simp only [addX, addY, negAddY, negY, Wd_a₁, Wd_a₂, Wd_a₃, Wd_a₄,
-      zero_mul, mul_zero, sub_zero, add_zero]
+      zero_mul, sub_zero, add_zero]
     push_cast
     have h2y : (2:L) * (4*d^3*(s:L)*(1+(s:L))/(1-(s:L))^3) ≠ 0 :=
       mul_ne_zero two_ne_zero (div_ne_zero
@@ -185,8 +191,7 @@ theorem psi_mul (s t : Lˣ) : psi d hd (s * t) = psi d hd s + psi d hd t := by
       · exact heq (sub_eq_zero.mp h1)
       · exact h1st h2
     rw [add_of_X_ne hxne, some.injEq, slope_of_X_ne hxne]
-    simp only [addX, addY, negAddY, negY, Wd_a₁, Wd_a₂, Wd_a₃,
-      zero_mul, mul_zero, sub_zero, add_zero]
+    simp only [addX, addY, negAddY, negY, Wd_a₁, Wd_a₂, zero_mul, mul_zero, sub_zero, add_zero]
     push_cast
     have hsmt : ((s:L) - (t:L)) ≠ 0 := sub_ne_zero.mpr heq
     have hxdiff : (4*d^2*(s:L)/(1-(s:L))^2 - 4*d^2*(t:L)/(1-(t:L))^2) ≠ 0 :=

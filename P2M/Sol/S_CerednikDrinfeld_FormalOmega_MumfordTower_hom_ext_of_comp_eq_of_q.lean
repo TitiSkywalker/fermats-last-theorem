@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_MumfordTower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_MumfordTower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_MumfordTower_hom_ext_of_comp_eq_of_q
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ namespace U1aC
 theorem ringHom_eq_of_spec_eq {R S : Type} [CommRing R] [CommRing S] (f g : R →+* S)
     (h : Spec.map (CommRingCat.ofHom f) = Spec.map (CommRingCat.ofHom g)) : f = g := by
   have := Spec.map_injective h
-  exact congrArg CommRingCat.Hom.hom this |> fun e => by simpa using e
+  exact congrArg CommRingCat.Hom.hom this |> fun e => e
 
 end U1aC
 

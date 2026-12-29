@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AddCommGroup_nonempty_basis_zmod_pow_of_card_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_nonempty_pi_zmod_addEquiv_torsionBy_of_card_torsionBy_eq_pow
 
 set_option autoImplicit false

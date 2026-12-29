@@ -1,9 +1,15 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.LocalProperties.Submodule
-import Mathlib.RingTheory.Localization.Away.Basic
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.RingTheory.LocalProperties.Submodule
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_d_zero_eq_zero_iff_existsUnique_of_isQuasicoherent
 
 set_option maxHeartbeats 6400000
@@ -52,7 +58,7 @@ theorem altImg_altFace {i : ℕ} (s : K.Idx (i + 1))
       = (altImg K s).erase (s.1 j) := by
   ext x
   simp only [altImg, Scheme.OrderedAffineCoverOf.face, Finset.mem_image, Finset.mem_univ,
-    true_and, Finset.mem_erase, Function.comp_apply]
+    true_and, Finset.mem_erase]
   constructor
   · rintro ⟨k, rfl⟩
     exact ⟨s.2.injective.ne (Fin.succAbove_ne j k), Fin.succAbove j k, rfl⟩
@@ -262,7 +268,7 @@ theorem resBasic_apply (hW : IsAffineOpen W) (f : Γ(V, W)) (q : ℕ)
     (x : cochainOf F K q)
     (σ : Scheme.OrderedAffineCoverOf.Idx (restrictBasic π K hW f) q) :
     resBasic π F K hW f q x σ = F.res (altOpen_restrictBasic_le π K hW f σ) (x σ) := by
-  simp only [resBasic, LinearMap.pi_apply, LinearMap.comp_apply]
+  simp only [resBasic, LinearMap.comp_apply]
   rfl
 
 theorem altd_resBasic (hW : IsAffineOpen W) (f : Γ(V, W)) (q : ℕ)
@@ -375,7 +381,7 @@ theorem htpy_rel₀ :
         rw [altImg_altFace, altImg_altInsert, hval0,
           altImg_deg0, altImg_deg0,
           Finset.erase_insert_of_ne hne]
-        simp only [Finset.erase_singleton, if_pos rfl, Finset.insert_empty]
+        simp only [Finset.erase_singleton, if_pos rfl]
         rfl
       rw [altC_at_eq F K z hface0 _ (hle_idx0 σ)]
       abel
@@ -438,7 +444,7 @@ theorem smul_pow_mem_rangeAug (hF : F.IsQuasicoherent) (hW : IsAffineOpen W)
     letI := moduleW_altC π F Kf 0
     rw [resBasic_augOf, ha, augOf_smulW, hw]
     funext s
-    simp only [smulW_apply, resBasic_apply, F.res_smul, map_pow, resΓ_resΓ]
+    simp only [smulW_apply, resBasic_apply, F.res_smul, resΓ_resΓ]
   have hker : ∀ s : K.Idx 0, ∃ m : ℕ,
       ((V.presheaf.map (homOfLE (K.inter_le_base s)).op).hom f ^ m) • (augOf F K a s - (f ^ n • z) s) = 0 := by
     intro s

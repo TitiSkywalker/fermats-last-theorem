@@ -1,37 +1,26 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_ModularCurve_HeckeInputsAll
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_arithFrobC_smul_mem_ssPlaces_univ
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_and_hasValue_nodeResidueFst_of_hasValue
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_and_hasValue_nodeResidueSnd_of_hasValue
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ModularCurve_arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_heckeInputsAll
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_nodeIntegersOver_of_mem_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_two
-import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_three
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_two
-import Theorems.Thm_ModularCurve_eq_zero_of_mem_ssJSet_three
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_ModularCurve_HeckeInputsAll
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_prime
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_mem_ssPlaces_univ
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_and_hasValue_nodeResidueFst_of_hasValue
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_and_hasValue_nodeResidueSnd_of_hasValue
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_heckeInputsAll
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_mem_nodeIntegersOver_of_mem_modularLocalizedAtPoint
+public import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_two
+public import Theorems.Thm_ModularCurve_exists_crossingPresentation_modularLocalizedAtPoint_coeffSubring_of_q_eq_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_crossingPresentation_nodeIntegersOver_of_orderLawFixed_of_saturated_of_lt_five
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero
@@ -107,7 +96,7 @@ private theorem span_triple_eq_ker
   have hχy : χ y = 0 := by rw [← he₂, hy₂, he₂0]
   apply le_antisymm
   · rw [Ideal.span_le]
-    rintro g (rfl | rfl | rfl) <;> simpa [RingHom.mem_ker]
+    rintro g (rfl | rfl | rfl) <;> simpa
   · intro g hg
     rw [RingHom.mem_ker] at hg
 
@@ -184,7 +173,7 @@ private theorem span_pair_eq_ker_snd
     Ideal.span ({ϖ, y} : Set B) = RingHom.ker ρ₂ := by
   apply le_antisymm
   · rw [Ideal.span_le]
-    rintro g (rfl | rfl) <;> simpa [RingHom.mem_ker]
+    rintro g (rfl | rfl) <;> simpa
   · intro g hg
     rw [RingHom.mem_ker] at hg
     have hχ : χ g = 0 := by rw [← he₂, hg, he₂0]
@@ -247,7 +236,7 @@ private theorem ord_pos_of_hasValue_zero {K F : Type*} [Field K] [Field F] [Alge
     obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
     obtain ⟨m, hm⟩ : ∃ m : ℕ, v.ord f = -((m : ℤ) + 1) :=
       ⟨(-v.ord f - 1).toNat, by have := Int.toNat_of_nonneg (show (0 : ℤ) ≤ -v.ord f - 1 by omega); omega⟩
-    have hπF : (π : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    have hπF : (π : F) ≠ 0 := by simpa [ne_eq] using hπ.ne_zero
 
     have hkey : ((u : v.toValuationSubring) : F) = f * (π : F) ^ (m + 1) := by
       rw [hu, hm, zpow_neg, mul_assoc, ← zpow_natCast, Nat.cast_succ, inv_mul_cancel₀ (zpow_ne_zero _ hπF), mul_one]
@@ -535,7 +524,7 @@ private theorem exists_pow_mul_mem_coeffSubring [FiniteDimensional ℚ K]
     have hϖ0 : ((ϖ : coeffSubring A K) : AlgebraicClosure ℚ) ≠ 0 := fun h => hirr.ne_zero (Subtype.ext h)
     have hval : (c⁻¹ : AlgebraicClosure ℚ) = (u : coeffSubring A K) * (ϖ : AlgebraicClosure ℚ) ^ e := by
       have := congrArg Subtype.val hu
-      simpa [hd] using this
+      simpa using this
     have key : (ϖ : AlgebraicClosure ℚ) ^ e * c = ((u⁻¹ : (coeffSubring A K)ˣ) : coeffSubring A K) := by
       rw [← inv_eq_of_mul_eq_one_right h1]
       have hu' : ((u : coeffSubring A K) : AlgebraicClosure ℚ) = c⁻¹ * ((ϖ : AlgebraicClosure ℚ) ^ e)⁻¹ := by
@@ -1232,7 +1221,7 @@ private theorem le_add_of_newton {e a i s : ℕ} (hae : a ≤ e) (hie : i ≤ e)
       have h2 : (e - i) * a + i * a = e * a := by
         rw [← Nat.add_mul, Nat.sub_add_cancel hie]
       have h3 : i * a ≤ i * e := Nat.mul_le_mul_left i hae
-      nlinarith
+      linarith
     exact Nat.le_of_mul_le_mul_left h1 he
 
 private theorem sum_pow_mul_eq_pow_mul_T (G H ϖ : B) (U : Bˣ) (hGH : G * H = ϖ * U)
@@ -1276,7 +1265,7 @@ private theorem pointEval_X0 {L : Type*} [CommRing L] (S : Subring L) {κ : Type
 
 private theorem pointEval_X1 {L : Type*} [CommRing L] (S : Subring L) {κ : Type*} [Field κ] (red : S →+* κ) (a b : κ) :
     NodeLocalized.pointEval S red a b (MvPolynomial.X 1) = b := by
-  simp [NodeLocalized.pointEval, Matrix.cons_val_one, Matrix.head_cons]
+  simp [NodeLocalized.pointEval, Matrix.cons_val_one]
 
 private theorem modularEval_twoVarEval (M : ℕ) [NeZero M] {L : Type*} [CommRing L] (S : Subring L)
     (P : Polynomial (Polynomial ℤ)) :
@@ -1661,7 +1650,7 @@ private theorem span_triple_eq_of_sub_mem {p x y x' y' : B}
     · exact ⟨e, 0, 1, by rw [hy']; ring⟩
   · rw [Ideal.span_le]
     intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rw [SetLike.mem_coe, mem_span_triple_iff]
     rcases hz with rfl | rfl | rfl
     · exact ⟨1, 0, 0, by ring⟩

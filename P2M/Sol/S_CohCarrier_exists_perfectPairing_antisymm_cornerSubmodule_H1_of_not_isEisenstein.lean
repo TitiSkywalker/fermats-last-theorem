@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Fricke
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_CupPairing
-import Theorems.Thm_ModularCurve_CupPairing_exists_perfectPairing_intCast_eq_pair
-import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import Theorems.Thm_CohCarrier_pair_heckeT_eq_pair_heckeTlower_and_pair_diamondRaw_and_pair_frickeH1
-import Theorems.Thm_ModularCurve_Period_exists_perfectPairing_parabolicHoms_baseChange
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
-import Theorems.Thm_CohCarrier_frickeH1_heckeTlower_eq_heckeT_frickeH1
-import Theorems.Thm_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_gammaH_of_modEq_one
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Fricke
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_CupPairing
+public import Theorems.Thm_ModularCurve_CupPairing_exists_perfectPairing_intCast_eq_pair
+public import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
+public import Theorems.Thm_CohCarrier_pair_heckeT_eq_pair_heckeTlower_and_pair_diamondRaw_and_pair_frickeH1
+public import Theorems.Thm_ModularCurve_Period_exists_perfectPairing_parabolicHoms_baseChange
+public import Theorems.Thm_CohCarrier_frickeH1_heckeTlower_eq_heckeT_frickeH1
+public import Theorems.Thm_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_gammaH_of_modEq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_perfectPairing_antisymm_cornerSubmodule_H1_of_not_isEisenstein
 attribute [-instance] HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0
 attribute [-simp] HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -253,7 +255,7 @@ theorem isCongruenceSubgroup_GammaH : IsCongruenceSubgroup (GammaH N H) := by
   refine mem_GammaH_iff.mpr ⟨h0, ?_⟩
   have : gamma0Units N ⟨A, h0⟩ = 1 := by
     apply Units.ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]; exact one_mem H
 

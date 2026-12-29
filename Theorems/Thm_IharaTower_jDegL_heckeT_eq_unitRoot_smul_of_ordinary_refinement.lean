@@ -1,7 +1,13 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.RingTheory.Noetherian.Defs
-import P2M.Util
-import P2M.Sol.S_IharaTower_jDegL_heckeT_eq_unitRoot_smul_of_ordinary_refinement
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Mathlib.RingTheory.Noetherian.Defs
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_jDegL_heckeT_eq_unitRoot_smul_of_ordinary_refinement
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

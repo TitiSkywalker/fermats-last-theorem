@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
-import P2M.Sol.S_TateCurve_torsionBy_baseChange_bijective_algebraicClosure_padic
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import P2M.Sol.S_TateCurve_torsionBy_baseChange_bijective_algebraicClosure_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero
 
 open scoped NNReal

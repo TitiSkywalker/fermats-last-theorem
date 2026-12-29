@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
 
-import Theorems.Thm_ModularCurve_linearIndependent_map_prod_of_coe_eq_coeffMap
-import P2M.Util
+public import Theorems.Thm_ModularCurve_linearIndependent_map_prod_of_coe_eq_coeffMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_simple_le_finrank_adjoin_simple_of_coe_eq_coeffMap
 
 set_option autoImplicit false

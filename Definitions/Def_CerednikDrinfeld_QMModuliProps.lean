@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Definitions.Def_CerednikDrinfeld_QMModuli
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

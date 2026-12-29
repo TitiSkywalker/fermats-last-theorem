@@ -1,7 +1,12 @@
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_exists_semilinearMap_steinberg_quotient_forall_apply_eq_and_exists_basis_eq_of_steinberg_quotient_zmod
 
 set_option autoImplicit false
@@ -251,7 +256,7 @@ theorem solution
             extFun_hc p k (Finsupp.single x (1 : ZMod p) - Finsupp.single x₀ 1) y = _
           rw [extFun_hc_apply, Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, map_sub, mul_sub]
           congr 1 <;> split_ifs <;> simp
-        simp only [key, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        simp only [key, Finset.sum_sub_distrib, Finset.sum_ite_eq', if_true]
         by_cases hy : x₀ = y
         · simp [hy, hsum]
         · simp [hy]

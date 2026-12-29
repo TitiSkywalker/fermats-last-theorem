@@ -1,24 +1,29 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Finiteness.Ideal
-import Mathlib.RingTheory.Finiteness.Finsupp
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.Data.ZMod.Basic
-import Theorems.Thm_MonoidAlgebra_isLocalRing_of_isPGroup
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.Finiteness.Ideal
+public import Mathlib.RingTheory.Finiteness.Finsupp
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import Mathlib.Data.ZMod.Basic
+public import Theorems.Thm_MonoidAlgebra_isLocalRing_of_isPGroup
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_ext_of_apply_X_mem
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidAlgebra_exists_mvPowerSeries_algHom_surjective_ker_eq
 
 set_option autoImplicit false

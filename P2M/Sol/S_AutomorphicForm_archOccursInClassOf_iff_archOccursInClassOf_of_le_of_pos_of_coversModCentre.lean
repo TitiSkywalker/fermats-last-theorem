@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite
-import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_centralChar_eq_of_agreesAwayFromFinite
+public import Theorems.Thm_AutomorphicForm_exists_forall_setLIntegral_nnnorm_sq_le_mul_setLIntegral_of_isLsXiFunction_of_isCompact_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archOccursInClassOf_iff_archOccursInClassOf_of_le_of_pos_of_coversModCentre
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -88,7 +93,7 @@ theorem archDetNorm_cS_mul (v₀ v : InfinitePlace F) (a : (v₀.Completion)ˣ) 
   congr 1
   have h := archComponent_centralScalar_archCentralUnit v₀ v a
   rw [Matrix.det_fin_two, h, h, h, h]
-  simp [norm_mul, centralEntry]
+  simp [centralEntry]
 
 theorem archDetNorm_cS_mul_self (v₀ : InfinitePlace F) (a : (v₀.Completion)ˣ) (g : AdelicGL2 (𝓞 F) F) :
     archDetNorm v₀ (centralScalar (𝓞 F) F (archCentralUnit F v₀ a) * g)
@@ -345,7 +350,7 @@ theorem subset_AQ_univ :
 
 theorem measurableSet_translate {A : Set (AdelicGL2 (𝓞 F) F)} (hA : MeasurableSet A) (x : AdelicGL2 (𝓞 F) F) :
     MeasurableSet ((· * x) '' A) := by
-  have himg : (· * x) '' A = (· * x⁻¹) ⁻¹' A := by ext g; simp [Set.mem_preimage]
+  have himg : (· * x) '' A = (· * x⁻¹) ⁻¹' A := by ext g; simp
   rw [himg]
   exact measurable_mul_const x⁻¹ hA
 
@@ -383,9 +388,9 @@ theorem shell_cover {v : InfinitePlace F} {Q : Finset (InfinitePlace F)}
       _ < r := this
   have h2v : r / ρ' ^ n ≤ d₂ := by
     rw [div_le_iff₀ hρn]
-    calc r ≤ ρ' ^ n * d₂ := by simpa using (div_le_iff₀ hd₂).mp hn2
+    calc r ≤ ρ' ^ n * d₂ := (div_le_iff₀ hd₂).mp hn2
       _ = d₂ * ρ' ^ n := by ring
-  have hbound : d₁ ≤ ρ' ^ n * d₂ := (hd v).1.trans (by simpa [hr] using (div_le_iff₀ hd₂).mp hn2)
+  have hbound : d₁ ≤ ρ' ^ n * d₂ := (hd v).1.trans (by simpa using (div_le_iff₀ hd₂).mp hn2)
   have hmemS : h' ∈ centreCutSiegelSet F c u d₁ d₂ := by
     rw [mem_centreCutSiegelSet_iff]
     refine ⟨by rw [← f1]; exact hfin, fun w => by rw [← f2 w]; exact hht w, fun w => by rw [← f3 w]; exact hxw w,
@@ -616,7 +621,7 @@ theorem exists_pos_translate (hd' : d₁' < d₂)
     apply not_ae_zero_restrict_of_continuous_of_mem_interior (μ := μH F) hcont hg₁ (mem_interior_iff_mem_nhds.mpr hKn)
     filter_upwards [hae] with g hg
     have h2 : ((‖φ g‖₊ : ℝ≥0∞) ^ 2) = 0 := hg
-    simpa [pow_eq_zero_iff, ENNReal.coe_eq_zero, nnnorm_eq_zero] using h2
+    simpa [pow_eq_zero_iff, ENNReal.coe_eq_zero] using h2
   have hD' : sqm φ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁' d₂) ≠ 0 := by
     intro h0
     rw [h0, mul_zero] at hK'
@@ -717,7 +722,7 @@ theorem solution
       have hsub' : (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂)
           ⊆ ⋃ x : T, (· * (x : AdelicGL2 (𝓞 F) F)) '' AQ c u d₁ d₁' d₂ Finset.univ := by
         intro g hg
-        simp only [Set.mem_iUnion, Set.mem_image] at hg ⊢
+        simp only [Set.mem_iUnion] at hg ⊢
         obtain ⟨x, hx, s, hs, rfl⟩ := hg
         exact ⟨⟨x, hx⟩, s, subset_AQ_univ hs, rfl⟩
       calc sqm R.toFun (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂)

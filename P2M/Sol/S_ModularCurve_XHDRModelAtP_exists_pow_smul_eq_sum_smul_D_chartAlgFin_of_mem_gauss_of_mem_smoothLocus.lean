@@ -1,21 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isFractionRing_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
-import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
-import Theorems.Thm_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
-import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_gauss_qExpFunctionFieldC
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
+public import Theorems.Thm_IsIntegrallyClosed_exists_valuationSubring_mem_iff_and_nonunits_iff_of_height_eq_one
+public import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
+public import Theorems.Thm_Ideal_height_eq_one_iff_mem_minimalPrimes_span_singleton_of_mem
+public import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
+public import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_pow_smul_eq_sum_smul_D_chartAlgFin_of_mem_gauss_of_mem_smoothLocus
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply
@@ -114,14 +112,14 @@ theorem map_ratLocalizedAtResidue_ne_zero {P : Polynomial (R p)}
   obtain ⟨i, hi⟩ : ∃ i, (P.map (IsLocalRing.residue (R p))).coeff i ≠ 0 := by
     by_contra h
     push Not at h
-    exact hP (Polynomial.ext (by simpa using h))
+    exact hP (Polynomial.ext (h))
   rw [Polynomial.coeff_map] at hi
   have hu : IsUnit (P.coeff i) := by
     by_contra hnu
     exact hi ((IsLocalRing.residue_eq_zero_iff _).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hnu))
   intro h0
   have := congrArg (fun Q => Q.coeff i) h0
-  simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
+  simp only [Polynomial.coeff_map] at this
   exact (hu.map (GaloisRep.ratLocalizedAtResidue p)).ne_zero this
 
 end BaseRing
@@ -307,8 +305,7 @@ theorem exists_frame_of_isStandardSmoothOfRelativeDimension_one
   haveI : Nontrivial C := nontrivial_of_ne (1 : C) 0 fun h10 =>
     hQ.ne_top ((Ideal.eq_top_iff_one Q).mpr (by rw [h10]; exact Q.zero_mem))
   haveI : Algebra.IsStandardSmooth R C := Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth 1
-  have hrank : Module.rank C (Ω[C⁄R]) = 1 := by
-    simpa using Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := C) 1
+  have hrank : Module.rank C (Ω[C⁄R]) = 1 := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := C) 1
   set ι := Module.Free.ChooseBasisIndex C (Ω[C⁄R])
   let e := Module.Free.chooseBasis C (Ω[C⁄R])
   have hcard : Cardinal.mk ι = 1 := by
@@ -324,7 +321,7 @@ theorem exists_frame_of_isStandardSmoothOfRelativeDimension_one
   have hspan : Ideal.span (Set.range fun b : C => e.coord i₀ (KaehlerDifferential.D R C b)) = ⊤ := by
     rw [Ideal.eq_top_iff_one]
     have h1 : e.coord i₀ (e i₀) = (1 : C) := by
-      simp [Module.Basis.coord_apply, Module.Basis.repr_self]
+      simp [Module.Basis.coord_apply]
     have hmem : e i₀ ∈ Submodule.span C (Set.range (KaehlerDifferential.D R C)) := by
       rw [KaehlerDifferential.span_range_derivation]; trivial
     have h2 := Submodule.mem_map_of_mem (f := e.coord i₀) hmem
@@ -364,7 +361,7 @@ theorem transport_frame (M : Submonoid ↥A) (hM : M ≤ 𝔭.primeCompl)
   have hunit : ∀ m : M, IsUnit ((A.val : ↥A →+* F) m) := fun m => by
     rw [isUnit_iff_ne_zero]
     intro h0
-    have : (m : ↥A) = 0 := Subtype.ext (by simpa using h0)
+    have : (m : ↥A) = 0 := Subtype.ext (h0)
     exact hM m.2 (by rw [this]; exact 𝔭.zero_mem)
   let g : C →+* F := IsLocalization.lift (M := M) hunit
   have hg_alg : ∀ a : ↥A, g (algebraMap ↥A C a) = (a : F) := fun a => IsLocalization.lift_eq hunit a
@@ -409,8 +406,8 @@ theorem transport_frame (M : Submonoid ↥A) (hM : M ≤ 𝔭.primeCompl)
 
   have hgu0 : g u ≠ 0 := by
     rw [hgu]
-    exact mul_ne_zero (fun h => ha (by rw [show a = 0 from Subtype.ext (by simpa using h)]; exact 𝔭.zero_mem))
-      (inv_ne_zero (fun h => hs (by rw [show s = 0 from Subtype.ext (by simpa using h)]; exact 𝔭.zero_mem)))
+    exact mul_ne_zero (fun h => ha (by rw [show a = 0 from Subtype.ext (h)]; exact 𝔭.zero_mem))
+      (inv_ne_zero (fun h => hs (by rw [show s = 0 from Subtype.ext (h)]; exact 𝔭.zero_mem)))
   refine ⟨(g u)⁻¹ * g c, ⟨a' * s, s' * a, ?_, ?_⟩, ?_⟩
   · exact fun h => (h𝔭.mem_or_mem h).elim hs' ha
   · rw [hgu, hgc]
@@ -480,7 +477,7 @@ theorem D_eq_smul_D_of_tower {R K F : Type*} [CommRing R] [CommRing K] [CommRing
     (h : KaehlerDifferential.D R F b = c • KaehlerDifferential.D R F t) :
     KaehlerDifferential.D K F b = c • KaehlerDifferential.D K F t := by
   have := congrArg (KaehlerDifferential.map R K F F) h
-  simpa [KaehlerDifferential.map_D, map_smul] using this
+  simpa [KaehlerDifferential.map_D] using this
 
 end BaseSwap
 
@@ -529,7 +526,7 @@ theorem exists_locally_isStandardSmoothOfRelativeDimension_away (𝔛 : XHDRMode
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
   rw [h2] at h1
   have h3 := (HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)).mp h1
-  simpa using h3
+  exact h3
 
 theorem frame (𝔛 : XHDRModelAtP p M H hpM hj) (𝔭 : PrimeSpectrum ↥(AA p (ΓM M H) hj))
     (hx : (ιFin p (ΓM M H) hj).base 𝔭 ∈ 𝔛.smoothLocus) :

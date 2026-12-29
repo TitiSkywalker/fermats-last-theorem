@@ -1,42 +1,40 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Topology.Algebra.ClopenNhdofOne
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Algebra.Algebra.ZMod
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Int.GCD
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Theorems.Thm_ValuationSubring_exists_pow_eq_of_kummer_descent
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Topology.Algebra.ClopenNhdofOne
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Polynomial.Content
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Int.GCD
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Theorems.Thm_ValuationSubring_exists_pow_eq_of_kummer_descent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_of_forall_apply_eq_of_isGalois
 
 set_option autoImplicit false
@@ -63,8 +61,7 @@ theorem eq_of_pow_eq_one_of_sub_mem {R : Type} [CommRing R] [IsLocalRing R] {m :
       simp only [map_mul, map_pow, hres]
       exact geom_sum₂_self _ _
     rw [hr]
-    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := by
-      simpa using hmu.map (IsLocalRing.residue R)
+    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := hmu.map (IsLocalRing.residue R)
     exact (h1.mul ((hyu.map (IsLocalRing.residue R)).pow (m - 1))).ne_zero
   exact sub_eq_zero.mp ((hS.mul_right_eq_zero).mp htel)
 
@@ -123,7 +120,7 @@ theorem inertia_fixes_root_of_unity (A : ValuationSubring L) {q : ℕ} (hq : A.L
     have hτker : MulSemiringAction.toRingAut (A.decompositionSubgroup K)
         (IsLocalRing.ResidueField A) τ = 1 := hτI
     have := DFunLike.congr_fun (congrArg RingEquiv.toEquiv hτker) (IsLocalRing.residue A y)
-    simpa using this
+    exact this
   have hxy : x - y ∈ IsLocalRing.maximalIdeal A := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, hres, sub_self]
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) x y hx hy hxy
@@ -152,8 +149,7 @@ theorem eq_of_pow_eq_one_of_sub_mem {R : Type} [CommRing R] [IsLocalRing R] {m :
         (m : IsLocalRing.ResidueField R) * IsLocalRing.residue R y ^ (m - 1) := by
       rw [map_sum]; simp only [map_mul, map_pow, hres]; exact geom_sum₂_self _ _
     rw [hr]
-    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := by
-      simpa using hmu.map (IsLocalRing.residue R)
+    have h1 : IsUnit (m : IsLocalRing.ResidueField R) := hmu.map (IsLocalRing.residue R)
     exact (h1.mul ((hyu.map (IsLocalRing.residue R)).pow (m - 1))).ne_zero
   exact sub_eq_zero.mp ((hS.mul_right_eq_zero).mp htel)
 
@@ -202,7 +198,7 @@ private theorem _root_.WCOTTameRp.inertia_fixes_root_of_unity (A : ValuationSubr
     have hτker : MulSemiringAction.toRingAut (A.decompositionSubgroup K)
         (IsLocalRing.ResidueField A) τ = 1 := hτI
     have := DFunLike.congr_fun (congrArg RingEquiv.toEquiv hτker) (IsLocalRing.residue A y)
-    simpa using this
+    exact this
   have hxy : x - y ∈ IsLocalRing.maximalIdeal A := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, hres, sub_self]
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) x y hx hy hxy
@@ -218,15 +214,15 @@ theorem residueRootOfUnity_pow (A : ValuationSubring L) {m : ℕ} (hm : m ≠ 0)
     (ζ : L) (hζ : ζ ^ m = 1) : (residueRootOfUnity A hm ζ hζ) ^ m = 1 := by
   rw [residueRootOfUnity, ← map_pow, ← map_one (IsLocalRing.residue A)]
   congr 1
-  exact Subtype.ext (by simpa using hζ)
+  exact Subtype.ext (hζ)
 
 theorem residueRootOfUnity_injective (A : ValuationSubring L) {m : ℕ} (hm : m ≠ 0)
     (hmu : IsUnit ((m : ℕ) : A)) (ζ ξ : L) (hζ : ζ ^ m = 1) (hξ : ξ ^ m = 1)
     (hres : residueRootOfUnity A hm ζ hζ = residueRootOfUnity A hm ξ hξ) : ζ = ξ := by
   set x : A := ⟨ζ, mem_of_pow_eq_one A hm hζ⟩
   set y : A := ⟨ξ, mem_of_pow_eq_one A hm hξ⟩
-  have hx : x ^ m = 1 := Subtype.ext (by simpa using hζ)
-  have hy : y ^ m = 1 := Subtype.ext (by simpa using hξ)
+  have hx : x ^ m = 1 := Subtype.ext (hζ)
+  have hy : y ^ m = 1 := Subtype.ext (hξ)
   have hxy : x - y ∈ IsLocalRing.maximalIdeal A := by
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]; exact hres
   exact congrArg Subtype.val (eq_of_pow_eq_one_of_sub_mem hm hmu x y hx hy hxy)
@@ -308,7 +304,7 @@ theorem isClosed_apply_mem [Algebra.IsIntegral K L] (A : ValuationSubring L) (x 
       ⋃ σ₀ ∈ {σ : L ≃ₐ[K] L | σ x ∉ A},
         σ₀ • (MulAction.stabilizer (L ≃ₐ[K] L) x : Set (L ≃ₐ[K] L)) := by
     ext σ
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [Set.mem_compl_iff, Set.mem_iUnion, exists_prop]
     constructor
     · intro h
       refine ⟨σ, h, ?_⟩
@@ -320,7 +316,7 @@ theorem isClosed_apply_mem [Algebra.IsIntegral K L] (A : ValuationSubring L) (x 
       rw [mul_smul] at hfix
       have hx : σ • x = σ₀ • x := by
         have := congrArg (σ₀ • ·) hfix
-        simpa [smul_smul] using this
+        simpa using this
       intro hA
       apply h₀
       have : σ₀ x = σ x := by simpa [AlgEquiv.smul_def] using hx.symm
@@ -341,7 +337,7 @@ theorem isClosed_decompositionSubgroup [Algebra.IsIntegral K L] (A : ValuationSu
       {σ : L ≃ₐ[K] L | ∀ x ∈ A, σ x ∈ A} ∩
         (fun σ : L ≃ₐ[K] L => σ⁻¹) ⁻¹' {σ : L ≃ₐ[K] L | ∀ x ∈ A, σ x ∈ A} := by
     ext σ
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_setOf_eq]
     constructor
     · intro hσ
       have h : σ • A = A := hσ
@@ -353,7 +349,7 @@ theorem isClosed_decompositionSubgroup [Algebra.IsIntegral K L] (A : ValuationSu
       · intro x hx
         rw [← h] at hx
         have := ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem.mp hx
-        simpa [AlgEquiv.smul_def] using this
+        simpa using this
     · rintro ⟨h₁, h₂⟩
       show σ • A = A
       ext y
@@ -361,9 +357,9 @@ theorem isClosed_decompositionSubgroup [Algebra.IsIntegral K L] (A : ValuationSu
       constructor
       · intro hy
         have := h₁ _ hy
-        simpa [AlgEquiv.smul_def, smul_inv_smul] using this
+        simpa [AlgEquiv.smul_def] using this
       · intro hy
-        simpa [AlgEquiv.smul_def] using h₂ y hy
+        simpa using h₂ y hy
   rw [hset]
   exact hS.inter (hS.preimage continuous_inv)
 
@@ -407,7 +403,7 @@ theorem fixedField_topologicalClosure_eq [Algebra.IsIntegral K L]
   have hstab : (↑H : Set (L ≃ₐ[K] L)) ⊆
       (MulAction.stabilizer (L ≃ₐ[K] L) x : Set (L ≃ₐ[K] L)) := by
     intro τ hτ
-    simpa [MulAction.mem_stabilizer_iff, AlgEquiv.smul_def] using hx τ hτ
+    simpa [MulAction.mem_stabilizer_iff] using hx τ hτ
   have hclosed : IsClosed (MulAction.stabilizer (L ≃ₐ[K] L) x : Set (L ≃ₐ[K] L)) :=
     Subgroup.isClosed_of_isOpen _ (stabilizer_isOpen_of_isIntegral (K := K) x)
   have hsub : closure (↑H : Set (L ≃ₐ[K] L)) ⊆
@@ -415,7 +411,7 @@ theorem fixedField_topologicalClosure_eq [Algebra.IsIntegral K L]
     closure_minimal hstab hclosed
   have hσ' : σ ∈ closure (↑H : Set (L ≃ₐ[K] L)) := by
     rwa [← Subgroup.topologicalClosure_coe]
-  simpa [MulAction.mem_stabilizer_iff, AlgEquiv.smul_def] using hsub hσ'
+  simpa [MulAction.mem_stabilizer_iff] using hsub hσ'
 
 theorem fixingSubgroup_fixedField_eq_topologicalClosure [IsGalois K L]
     [Algebra.IsIntegral K L] (H : Subgroup (L ≃ₐ[K] L)) :
@@ -529,7 +525,7 @@ theorem eq_one_of_forall_mem_openNormalSubgroup [IsTopologicalGroup G] [CompactS
   by_contra hne
   have hU : IsOpen ({y}ᶜ : Set G) := isClosed_singleton.isOpen_compl
   have h1 : (1 : G) ∈ ({y}ᶜ : Set G) := by
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_compl_iff]
     exact fun h => hne h.symm
   obtain ⟨N, hN⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one hU h1
   exact (hN (hy N)) rfl
@@ -669,7 +665,7 @@ theorem index_coprime_of_forall_pow_surjective
       Module.Finite.equiv (IntermediateField.equivMap K' M.val).toLinearEquiv
     obtain ⟨b₁, hb₁⟩ := hdiv (K'.map M.val) inferInstance
       (IntermediateField.equivMap K' M.val a₀)
-      (by simpa using (IntermediateField.equivMap K' M.val).injective.ne ha₀0)
+      ((IntermediateField.equivMap K' M.val).injective.ne ha₀0)
     set b₀ : ↥K' := (IntermediateField.equivMap K' M.val).symm b₁ with hb₀
     have hb₀p : b₀ ^ p = a₀ := by
       apply (IntermediateField.equivMap K' M.val).injective
@@ -739,7 +735,7 @@ theorem exists_pow_eq_one_residue [CharZero L] (P : ValuationSubring L) (q : ℕ
 
   have hqκ : (q : IsLocalRing.ResidueField P) = 0 := by
     have : IsLocalRing.residue P (q : P) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hq
-    simpa using this
+    exact this
   haveI : Fact q.Prime := ⟨hqp⟩
   haveI : CharP (IsLocalRing.ResidueField P) q := (CharP.charP_iff_prime_eq_zero hqp).mpr hqκ
   letI : Algebra (ZMod q) (IsLocalRing.ResidueField P) := ZMod.algebra _ q
@@ -947,7 +943,7 @@ theorem hdiv_Kinf [IsAlgClosed L] [CharZero L] [IsGalois k L] (halg : ∀ x : L,
     have hsA : s₀ • A = A := hD
     have := ValuationSubring.smul_mem_pointwise_smul s₀ x A hx
     rw [hsA] at this
-    simpa [AlgEquiv.smul_def, hs₀] using this
+    simpa [hs₀] using this
 
   have hroot : ∀ n : ℕ, ∃ r : K', r ^ (p ^ n) = (q : K') := by
     intro n
@@ -1005,7 +1001,7 @@ theorem exists_mem_Iner_pow_eq [IsAlgClosed L] [CharZero L] [IsGalois k L]
       hζL.pow_eq_one t ht
   let ζ : E := ⟨ζL, K0_le_Kinf A p q hζK0⟩
   have hζ : IsPrimitiveRoot ζ p :=
-    IsPrimitiveRoot.of_map_of_injective (f := algebraMap E L) (by exact hζL) (algebraMap E L).injective
+    IsPrimitiveRoot.of_map_of_injective (f := algebraMap E L) (hζL) (algebraMap E L).injective
   have hidx : ∀ N : OpenNormalSubgroup (L ≃ₐ[E] L), (N.toSubgroup.index).Coprime p :=
     fun N => WCOTTameJ.index_coprime_of_forall_pow_surjective hp hζ
       (fun K' _ a ha => hdiv_Kinf halg A hp hq' hpq hq K' a ha) N
@@ -1023,7 +1019,7 @@ theorem exists_mem_Iner_pow_eq [IsAlgClosed L] [CharZero L] [IsGalois k L]
     have : (IntermediateField.fixingSubgroupEquiv E).symm g' = ⟨g, hgE⟩ := MulEquiv.symm_apply_apply _ _
     rw [this] at hws
     have := congrArg (fun x : E.fixingSubgroup => (x : L ≃ₐ[k] L)) hws
-    simpa using this.symm
+    exact this.symm
 
 end WCOTTameGen
 

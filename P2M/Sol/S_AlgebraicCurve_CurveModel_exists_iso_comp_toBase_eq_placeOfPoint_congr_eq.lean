@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Pic0Congr
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Pic0Congr
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_of_functionField_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_iso_comp_toBase_eq_placeOfPoint_congr_eq
 
 universe u v w
@@ -115,14 +120,14 @@ theorem solution
   apply ValuationSubring.toSubring_injective
   rw [Place.congrRingEquiv_toValuationSubring, ← hr']
   ext z
-  simp only [RingHom.mem_range, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change (∃ a', M'.ffEquiv.symm _ = z) ↔ z ∈ (M.placeOfPoint ⟨x, hx⟩).toValuationSubring.comap _
   rw [ValuationSubring.mem_comap]
   change _ ↔ φ.toRingEquiv.symm z ∈ (M.placeOfPoint ⟨x, hx⟩).toValuationSubring
   have hmem : φ.toRingEquiv.symm z ∈ (M.placeOfPoint ⟨x, hx⟩).toValuationSubring ↔
       φ.toRingEquiv.symm z ∈ (M.placeOfPoint ⟨x, hx⟩).toValuationSubring.toSubring := Iff.rfl
   rw [hmem, ← hr, RingHom.mem_range]
-  simp only [RingHom.coe_comp, Function.comp_apply]
+  simp only [Function.comp_apply]
   constructor
   · rintro ⟨a', rfl⟩
     refine ⟨(e.hom.stalkMap x).hom a', ?_⟩

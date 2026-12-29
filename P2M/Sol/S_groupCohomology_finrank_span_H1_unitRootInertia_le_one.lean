@@ -1,18 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_GaloisRep_OrdinaryUnitClasses
-import Definitions.Def_ExtCitation_KummerBridge
-import Theorems.Thm_groupCohomology_finrank_cocycles_ofChar_cycloChar_level_unitRootInertia_le_two
-import Theorems.Thm_groupCohomology_finrank_cocycles_level_le_two_of_finrank_eq_one_of_not_cyclotomic
-import Theorems.Thm_ExtCitation_exists_localAut_mem_inertiaSubgroupIn_forall_pow_eq_and_not_modEq_one
-import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_GaloisRep_OrdinaryUnitClasses
+public import Theorems.Thm_groupCohomology_finrank_cocycles_ofChar_cycloChar_level_unitRootInertia_le_two
+public import Theorems.Thm_groupCohomology_finrank_cocycles_level_le_two_of_finrank_eq_one_of_not_cyclotomic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_span_H1_unitRootInertia_le_one
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity groupCohomology.continuousH2ToH2_mk ExtCitation.LocalLevel.coe_smul_OO groupCohomology.cochainsPullPush₁_apply groupCohomology.cochainsPullPush₂_apply groupCohomology.coe_levelCocycles₂Map groupCohomology.continuousH2Map_continuousH2π groupCohomology.cup_apply groupCohomology.cupCochain_apply groupCohomology.H1desc_H1π IsLocalRing.principalUnits_zero groupCohomology.unitsInflate₁_apply groupCohomology.unitsInflate₂_apply
@@ -111,7 +111,7 @@ theorem solution
             ∀ (g s : G), r s ∈ F.fixingSubgroup → y.val (g * s) = y.val g) ∧
           (∀ σ ∈ Iu, y.val σ = 0) ∧ x = (H1π N).hom y} = (H1π N).hom '' (ZX : Set (cocycles₁ N)) := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe, mem_ZX]
+    simp only [Set.mem_image, SetLike.mem_coe, mem_ZX]
     constructor
     · rintro ⟨y, hl, hv, rfl⟩; exact ⟨y, ⟨hl, hv⟩, rfl⟩
     · rintro ⟨y, ⟨hl, hv⟩, rfl⟩; exact ⟨y, hl, hv, rfl⟩
@@ -166,7 +166,7 @@ theorem solution
       have hrepr : ∀ m : N, m = crd m • bN 0 := by
         intro m
         conv_lhs => rw [← bN.sum_repr m]
-        simp [crd, Fin.sum_univ_one]
+        simp [crd]
       have hsmulk : ∀ (n : ℕ) (x : k), ((n : k) • x : k) = (n : ZMod p) • x := by
         intro n x
         rw [smul_eq_mul, Algebra.smul_def, map_natCast]

@@ -1,11 +1,14 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
 
 set_option autoImplicit false
@@ -95,7 +98,7 @@ variable {c 𝔪}
 private theorem locZero_zero : locZero c 𝔪 (0 : CuspForm (CongruenceSubgroup.Gamma0 N') k) := by
   intro m _ x y _ hxy
   rw [qCoeff_cuspForm_zero, mul_zero] at hxy
-  exact (Subtype.coe_injective (a₂ := (0 : integralClosure ℤ ℂ)) (by simpa using hxy)) ▸ 𝔪.zero_mem
+  exact (Subtype.coe_injective (a₂ := (0 : integralClosure ℤ ℂ)) (hxy)) ▸ 𝔪.zero_mem
 
 variable (h𝔪 : 𝔪.IsMaximal)
 include h𝔪
@@ -252,7 +255,7 @@ theorem solution (p : ℕ) [Fact p.Prime] (N' : ℕ) [NeZero N'] (k : ℤ) (S₀
       unfold ModularFormClass.qCoeff; rw [hG0, UpperHalfPlane.qExpansion_zero]; simp,
       mul_zero] at hxy
     exact hx ((Subtype.coe_injective (a₂ := (0 : integralClosure ℤ ℂ))
-      (by simpa using hxy)) ▸ 𝔪.zero_mem)
+      (hxy)) ▸ 𝔪.zero_mem)
 
   open RC1.EntryAux in
 
@@ -298,14 +301,14 @@ theorem solution (p : ℕ) [Fact p.Prime] (N' : ℕ) [NeZero N'] (k : ℤ) (S₀
     { carrier := {T | locZero c 𝔪 ((T : Module.End ℂ _) G)}
       add_mem' := by
         intro T₁ T₂ h₁ h₂
-        simp only [Set.mem_setOf_eq, Subalgebra.coe_add, LinearMap.add_apply] at *
+        simp only [Set.mem_setOf_eq, LinearMap.add_apply] at *
         exact locZero_add h𝔪 h₁ (hTG_int T₁) h₂ (hTG_int T₂)
       zero_mem' := by
         simp only [Set.mem_setOf_eq, Subalgebra.coe_zero, LinearMap.zero_apply]
         exact locZero_zero
       smul_mem' := by
         intro S T hT
-        simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul, Module.End.mul_apply] at *
+        simp only [smul_eq_mul, Subalgebra.coe_mul, Module.End.mul_apply] at *
         exact (hP S _ (hTG_int T)).2 hT }
 
   have h𝔪₀_ne : 𝔪₀ ≠ ⊤ := by

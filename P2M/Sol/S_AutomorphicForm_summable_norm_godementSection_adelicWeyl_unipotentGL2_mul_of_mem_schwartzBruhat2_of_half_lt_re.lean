@@ -1,15 +1,18 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Theorems.Thm_AutomorphicForm_summable_norm_godementSection_bruhat_and_norm_add_tsum_norm_le_mul_setIntegral_tsum_norm_of_lintegral_tsum_enorm_lt_top
-import Theorems.Thm_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_smul_vecMul_le_and_continuous_tsum_of_mem_schwartzBruhat2
-import Theorems.Thm_NumberField_TateGlobal_exists_measurableSet_forall_isFundamentalDomain_range_unitsMap_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Theorems.Thm_AutomorphicForm_summable_norm_godementSection_bruhat_and_norm_add_tsum_norm_le_mul_setIntegral_tsum_norm_of_lintegral_tsum_enorm_lt_top
+public import Theorems.Thm_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_smul_vecMul_le_and_continuous_tsum_of_mem_schwartzBruhat2
+public import Theorems.Thm_NumberField_TateGlobal_exists_measurableSet_forall_isFundamentalDomain_range_unitsMap_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div
+public import Theorems.Thm_NumberField_AdelicFourier_continuous_integrable_comp_vecMul_mem_and_bottomRowVec_mem_schwartzBruhat_of_mem_schwartzBruhat2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_summable_norm_godementSection_adelicWeyl_unipotentGL2_mul_of_mem_schwartzBruhat2_of_half_lt_re
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -123,7 +126,7 @@ theorem main
         rw [inv_pow, ← Real.rpow_natCast, ← Real.rpow_neg hpos.le, ← Real.rpow_add hpos]
         norm_num
         congr 1; ring
-      nlinarith [e1, e2, Real.rpow_nonneg hpos.le (2 * σ - 1)]
+      linarith [e1, e2, Real.rpow_nonneg hpos.le (2 * σ - 1)]
     calc R t = Θ Φ g t * ideleNorm F t ^ (2 * σ + 1) := rfl
       _ ≤ C * (1 + (ideleNorm F t)⁻¹ ^ 2) * min 1 ((ideleNorm F t)⁻¹ ^ N) * ideleNorm F t ^ (2 * σ + 1) :=
           mul_le_mul_of_nonneg_right (hΘle t) (Real.rpow_nonneg hpos.le _)
@@ -158,7 +161,7 @@ theorem main
       _ = 2 * C * ideleNorm F t ^ (-((N : ℝ) - 2 * σ - 1)) := by rw [e2]
 
   have hcover : Ω = (Ω ∩ {t | ideleNorm F t ≤ 1}) ∪ (Ω ∩ {t | 1 ≤ ideleNorm F t}) := by
-    ext t; simp only [Set.mem_union, Set.mem_inter_iff, Set.mem_setOf_eq]
+    ext t; simp only [Set.mem_union, Set.mem_inter_iff]
     constructor
     · intro ht; rcases le_total (ideleNorm F t) 1 with h | h
       · exact Or.inl ⟨ht, h⟩
@@ -166,7 +169,7 @@ theorem main
     · rintro (⟨ht, -⟩ | ⟨ht, -⟩) <;> exact ht
   have hintΩ : IntegrableOn R Ω ν₀ := by rw [hcover]; exact hint1.union hint2
 
-  have hre : (2 * s + 1).re = 2 * σ + 1 := by rw [hσ]; simp [Complex.add_re, Complex.mul_re]
+  have hre : (2 * s + 1).re = 2 * σ + 1 := by rw [hσ]; simp [Complex.mul_re]
   have habs : ∫⁻ t in Ω, ∑' ξ : {ξ : Fin 2 → F // ξ ≠ 0},
       ‖Φ ((t : 𝔸) • Matrix.vecMul (fun i => algebraMap F 𝔸 (ξ.1 i)) (g : Matrix (Fin 2) (Fin 2) 𝔸))
         * (((μ * ν⁻¹) t : ℂˣ) : ℂ) * ((ideleNorm F t : ℝ) : ℂ) ^ (2 * s + 1)‖ₑ ∂ν₀ < ⊤ := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_surjective_of_bijective_of_bijOn_hopfKer
 
 set_option autoImplicit false
@@ -69,7 +74,7 @@ theorem cmp_canMap
       rw [canMap_tmul, map_mul, TensorProduct.map_tmul, AlgHom.toLinearMap_apply, AlgHom.toLinearMap_apply,
         canMap_tmul, ← coaction_apply_map φ π π' ψ hcomm y]
       congr 1
-      simp [cmp]
+      simp
 
 noncomputable def gam : H' ⊗[R] H →ₗ[R] H' ⊗[R] Q' :=
   canMap π' ∘ₗ (φ : H →ₐ[R] H').toLinearMap.lTensor H'
@@ -105,7 +110,7 @@ theorem gam_surjective
 
       have h1 : (1 : H') ⊗ₜ[R] ψ (π a) = gam φ π' ((φ : H →ₐ[R] H').toLinearMap.rTensor H w) := by
         have e1 : cmp φ ψ ((1 : H) ⊗ₜ[R] π a) = (1 : H') ⊗ₜ[R] ψ (π a) := by
-          simp [cmp]
+          simp
         have e2 : ((φ : H →ₐ[R] H').toLinearMap.lTensor H') (((φ : H →ₐ[R] H').toLinearMap.rTensor H) w) =
             TensorProduct.map (φ : H →ₐ[R] H').toLinearMap (φ : H →ₐ[R] H').toLinearMap w := by
           rw [← LinearMap.comp_apply, LinearMap.lTensor_comp_rTensor]
@@ -126,9 +131,9 @@ theorem resHopfKer_bijective (hφ : Set.BijOn φ (hopfKer π) (hopfKer π')) :
     Function.Bijective (resHopfKer φ π π' hφ.mapsTo) := by
   refine ⟨fun a b hab => Subtype.ext (hφ.injOn a.2 b.2 ?_), fun y => ?_⟩
   · have := congrArg Subtype.val hab
-    simpa using this
+    exact this
   · obtain ⟨x, hx, hxy⟩ := hφ.surjOn y.2
-    exact ⟨⟨x, hx⟩, Subtype.ext (by simpa using hxy)⟩
+    exact ⟨⟨x, hx⟩, Subtype.ext (hxy)⟩
 
 noncomputable def eqvHopfKer (hφ : Set.BijOn φ (hopfKer π) (hopfKer π')) :
     ↥(hopfKer π) ≃ₐ[R] ↥(hopfKer π') :=
@@ -178,7 +183,7 @@ theorem main (φ : H →ₐc[R] H') (π : H →ₐc[R] Q) (π' : H' →ₐc[R] Q
     have hr0 : r = 0 := by
       have h1 := hr 1 Submodule.mem_top
       rw [Algebra.smul_def, mul_one] at h1
-      exact Subtype.ext (by simpa using h1)
+      exact Subtype.ext (h1)
     rw [hr0, zero_sub, neg_mem_iff] at hr1
     exact hm.ne_top ((Ideal.eq_top_iff_one m).2 hr1)
 
@@ -223,7 +228,7 @@ theorem main (φ : H →ₐc[R] H') (π : H →ₐc[R] Q) (π' : H' →ₐc[R] Q
     induction hw using Submodule.span_induction with
     | mem x hx =>
         obtain ⟨a, s, b, hs, rfl⟩ := hx
-        simp only [θH', map_sub]
+        simp only [map_sub]
         rw [sub_eq_zero, mul_comm a s]
         change ((⟨s, hs⟩ : ↥S') • a) ⊗ₜ[↥S'] b = a ⊗ₜ[↥S'] ((⟨s, hs⟩ : ↥S') • b)
         exact TensorProduct.smul_tmul _ _ _

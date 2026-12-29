@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_AlgebraicGeometry_isPushout_pullbackMap_of_isPushout_of_isPushout_of_flat
-import Theorems.Thm_AlgebraicGeometry_isIso_of_isIso_of_isPullback_specMap_of_surjective_of_isNilpotent_of_flat_left
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_AlgebraicGeometry_isPushout_pullbackMap_of_isPushout_of_isPushout_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_mapPt_mul_and_factorsThrough_iff_of_isPushout_of_comp_eq_of_comp_eq
 
 set_option autoImplicit false
@@ -127,11 +131,11 @@ theorem solution
     · rw [← Category.assoc, ← mulMor_comp_eq (pullbackFst φ' φ'') E.L E'.L k' sq' hmul', Category.assoc, hk'u,
         mulMor_comp_eq (pullbackFst φ' φ'') Et.L E'.L kt' sqt' hmult', ← Category.assoc]
       congr 1
-      apply pullback.hom_ext <;> (try simp only [Category.assoc, map_fst', map_snd', lift_fst', lift_snd', mapPt_coe, hk'u]) <;> (try simp only [← Category.assoc, map_fst', map_snd', lift_fst', lift_snd', hk'u]) <;> (try simp only [Category.assoc, hk'u])
+      apply pullback.hom_ext <;> (try simp only [Category.assoc, map_fst', map_snd', lift_fst', lift_snd', hk'u]) <;> (try simp only [← Category.assoc, map_fst', lift_fst', lift_snd', hk'u]) <;> (try simp only [Category.assoc, hk'u])
     · rw [← Category.assoc, ← mulMor_comp_eq (pullbackSnd φ' φ'') E.L E''.L k'' sq'' hmul'', Category.assoc, hk''u,
         mulMor_comp_eq (pullbackSnd φ' φ'') Et.L E''.L kt'' sqt'' hmult'', ← Category.assoc]
       congr 1
-      apply pullback.hom_ext <;> (try simp only [Category.assoc, map_fst', map_snd', lift_fst', lift_snd', mapPt_coe, hk''u]) <;> (try simp only [← Category.assoc, map_fst', map_snd', lift_fst', lift_snd', hk''u]) <;> (try simp only [Category.assoc, hk''u])
+      apply pullback.hom_ext <;> (try simp only [Category.assoc, map_fst', map_snd', lift_fst', lift_snd', hk''u]) <;> (try simp only [← Category.assoc, map_snd', lift_fst', lift_snd', hk''u]) <;> (try simp only [Category.assoc, hk''u])
 
   have hA : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of (pullbackRing φ' φ''))) (P Q : SchemeHomOver t E.f),
       mapPt u hu (E.L.mul t P Q) = Et.L.mul t (mapPt u hu P) (mapPt u hu Q) := by
@@ -139,7 +143,7 @@ theorem solution
     apply Subtype.ext
     rw [mapPt_coe, mul_val_eq E.L, mul_val_eq Et.L, Category.assoc, key, ← Category.assoc]
     congr 1
-    apply pullback.hom_ext <;> (try simp only [Category.assoc, map_fst', map_snd', lift_fst', lift_snd', mapPt_coe, hu]) <;> (try simp only [← Category.assoc, map_fst', map_snd', lift_fst', lift_snd', hu]) <;> (try simp only [Category.assoc, hu])
+    apply pullback.hom_ext <;> (try simp only [Category.assoc, map_fst', map_snd', lift_fst', lift_snd', mapPt_coe]) <;> (try simp only [← Category.assoc, map_fst', lift_fst', lift_snd', hu]) <;> (try simp only [Category.assoc, hu])
   refine ⟨hA, ?_⟩
 
   have hlev1 : ∀ {S : Type} [CommRing S] (F : FakeEllipticCurve Λ 1 S) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))

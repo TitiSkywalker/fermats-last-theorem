@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchType
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isFactorizableTestFn_hasArchCharacterAt_rightConv_ne_zero_of_hasArchCharacterAt
 
 open NumberField NumberField.AdelicLevel
@@ -483,7 +488,7 @@ theorem rightConv_ne_zero_of_bound (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : Co
   rw [hint, norm_neg, norm_mul, Complex.norm_real, Real.norm_of_nonneg hIpos.le,
     integral_const_mul] at hle
   have hc : 0 < ‖φ g₀‖ := norm_pos_iff.2 hg₀
-  nlinarith [mul_pos hc hIpos]
+  linarith [mul_pos hc hIpos]
 
 def ArchProfile.mk' {ρ : ℝ} (b : E F → ℝ) (hb : ContDiff ℝ (⊤ : ℕ∞) b) (hb0 : ∀ m, 0 ≤ b m)
     (hb1 : b (cE F) = 1) (hbρ : ∀ m, b m ≠ 0 → m ∈ Metric.ball (cE F) ρ) : ArchProfile F ρ :=
@@ -686,10 +691,10 @@ theorem rotMatrixOf_mul_transpose (k : rowIsometrySubgroup₀ w.Completion) :
 
   have r1 : κ 0 0 ^ 2 + κ 0 1 ^ 2 = 1 := h10
   have r2 : κ 1 0 ^ 2 + κ 1 1 ^ 2 = 1 := h01
-  have r3 : κ 0 0 * κ 1 0 + κ 0 1 * κ 1 1 = 0 := by nlinarith [h11, r1, r2]
+  have r3 : κ 0 0 * κ 1 0 + κ 0 1 * κ 1 1 = 0 := by linarith [h11, r1, r2]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two] <;> nlinarith [r1, r2, r3]
+    simp [Matrix.mul_apply, Matrix.transpose_apply] <;> linarith [r1, r2, r3]
 
 theorem rotMatrixOf_inv (k : rowIsometrySubgroup₀ w.Completion) :
     rotMatrixOf hw k⁻¹ = (rotMatrixOf hw k).transpose := by
@@ -752,7 +757,7 @@ theorem archEntries_snd_mul (x y : GL (Fin 2) (InfiniteAdeleRing F)) (i j : Fin 
 
 theorem archEntries_archRotOf_fst_self (k : rowIsometrySubgroup₀ w.Completion) (i j : Fin 2) :
     (archEntries F (archRotOf k) i j).1 ⟨w, hw⟩ = rotMatrixOf hw k i j := by
-  simp only [archEntries_apply, ringEquiv_mixedSpace_apply, archRotOf_coe_apply_self, rotMatrixOf_apply]
+  simp only [archEntries_apply, ringEquiv_mixedSpace_apply, archRotOf_coe_apply_self]
   rfl
 
 theorem archEntries_archRotOf_fst_of_ne (k : rowIsometrySubgroup₀ w.Completion) (i j : Fin 2)

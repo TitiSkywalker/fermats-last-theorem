@@ -1,19 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Theorems.Thm_HopfAlgebra_bialgHom_apply_eq_algebraMap_counit_of_etale_cartierDual_of_sub_mem_map_maximalIdeal
-import Theorems.Thm_CartierDual_algebraEtale_addMonoidAlgebra
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_forall_withConv_point
-import Theorems.Thm_BialgHom_exists_coe_eq_of_forall_withConv_comp
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeKerStr_of_locallyQuasiFinite_schemeNsmul
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_quasiCompact_schemeKerStr_of_quasiCompact_schemeNsmul
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Theorems.Thm_HopfAlgebra_bialgHom_apply_eq_algebraMap_counit_of_etale_cartierDual_of_sub_mem_map_maximalIdeal
+public import Theorems.Thm_CartierDual_algebraEtale_addMonoidAlgebra
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_forall_withConv_point
+public import Theorems.Thm_BialgHom_exists_coe_eq_of_forall_withConv_comp
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeKerStr_of_locallyQuasiFinite_schemeNsmul
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_quasiCompact_schemeKerStr_of_quasiCompact_schemeNsmul
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_Algebra_eq_zero_of_forall_algHom_apply_eq_zero_of_isReduced_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq_levelData
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -43,7 +47,7 @@ theorem aux_noZeroSMulDivisors_of_free {A : Type} [CommRing A] [IsDomain A] (M :
     rw [map_zero]
     ext j
     have hj := congrArg (fun y => (Module.Free.chooseBasis A M).repr y j) h
-    simp only [map_smul, Finsupp.smul_apply, map_zero, Finsupp.zero_apply, smul_eq_mul] at hj
+    simp only [map_smul, map_zero, Finsupp.zero_apply, smul_eq_mul] at hj
     exact (mul_eq_zero.mp hj).resolve_left hc
 
 theorem inv_natural {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
@@ -343,7 +347,7 @@ theorem solution
     intro a
     have hdiff : ψ₀ (φ a - algebraMap ↥A _ (Coalgebra.counit a)) = 0 := by
       have ha := congrArg (fun f : H →ₐ[↥A] Tκ => f a) h3
-      simp only [AlgHom.comp_apply, Bialgebra.counitAlgHom_apply, Algebra.ofId_apply] at ha
+      simp only [AlgHom.comp_apply, Algebra.ofId_apply] at ha
       rw [map_sub, AlgHom.commutes, sub_eq_zero]
       exact ha
     apply mem_map_of_forall_apply_mem

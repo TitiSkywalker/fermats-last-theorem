@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPUniversal
-import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
-import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPUniversal
+public import Theorems.Thm_WeierstrassCurve_separable_prePsi_of_isUnit
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_two_smul_some_eq_zero_iff
+public import Theorems.Thm_AdjoinRoot_isReduced_of_isReduced_of_isUnit_sq_sub_four_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelP_TorsionPointRing_isReduced_of_isUnit
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -102,7 +106,7 @@ theorem isUnit_eval_Ψ₂Sq_of_eval_preΨ'_eq_zero {R : Type*} [CommRing R] (W :
   have heq : W'.toAffine.Equation x₀ y₀ := by
     rw [WeierstrassCurve.Affine.equation_iff]
     have h := hy₀
-    simp only [hq, IsRoot, eval_add, eval_mul, eval_C, eval_pow, eval_X, one_mul] at h
+    simp only [hq, IsRoot, eval_add, eval_mul, eval_C, eval_pow, eval_X] at h
     linear_combination h
   have hns : W'.toAffine.Nonsingular x₀ y₀ := (WeierstrassCurve.Affine.equation_iff_nonsingular).mp heq
 
@@ -144,7 +148,7 @@ theorem solution {B : Type} [CommRing B] [IsDomain B] (W : WeierstrassCurve B) {
   have hq : torsionQuadratic W p = X ^ 2 - C t * X + C n := by
     rw [torsionQuadratic, ht, hn, ← ho, ← hxb, C_neg, C_neg]; ring
   have hdisc : t ^ 2 - 4 * n = (W.map o).Ψ₂Sq.eval xb := by
-    simp only [ht, hn, Ψ₂Sq, b₂, b₄, b₆, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, eval_add, eval_mul, eval_C,
+    simp only [hn, Ψ₂Sq, b₂, b₄, b₆, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, eval_add, eval_mul, eval_C,
       eval_pow, eval_X]
     ring
   have hx : ((W.map o).preΨ' p).eval xb = 0 := by

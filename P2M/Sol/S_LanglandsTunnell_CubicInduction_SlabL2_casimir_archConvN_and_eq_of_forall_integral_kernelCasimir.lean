@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2KernelCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_SlabL2_casimir_archConvN_and_eq_of_forall_integral_kernelCasimir
 
 set_option autoImplicit false
@@ -113,8 +119,7 @@ theorem continuous_liftE_subtype {T : Set E33} (hTloc : T ⊆ {m | (Matrix.of m)
     rw [hfun]
     refine continuous_iff_continuousAt.mpr fun x => ?_
     have hdet : IsUnit (Matrix.of x.1).det := isUnit_iff_ne_zero.mpr (hTloc x.2)
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt hdet.unit
+    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := NormedRing.inverse_continuousAt hdet.unit
     exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1)
       continuous_subtype_val.continuousAt
 
@@ -331,7 +336,7 @@ theorem hasDerivAt_invParam (i j : Fin 3) {s : ℝ} (hs : 1 + s ≠ 0) :
     · rfl
     field_simp
     ring
-  · simp only [hij, if_false]
+  · simp only [hij]
     exact (hasDerivAt_id s).neg
 
 theorem abs_invParamDeriv_le (i j : Fin 3) {s : ℝ} (hs : |s| ≤ 1 / 2) : |invParamDeriv i j s| ≤ 4 := by
@@ -343,7 +348,7 @@ theorem abs_invParamDeriv_le (i j : Fin 3) {s : ℝ} (hs : |s| ≤ 1 / 2) : |inv
       linarith
     rw [abs_div, abs_neg, abs_one, abs_of_pos (by positivity), div_le_iff₀ (by positivity)]
     nlinarith
-  · simp only [hij, if_false, abs_neg, abs_one]
+  · simp only [hij, if_false, abs_neg]
     norm_num
 
 theorem one_add_ne_zero_of_abs_le {s : ℝ} (hs : |s| ≤ 1 / 2) : 1 + s ≠ 0 := by
@@ -497,7 +502,7 @@ theorem archDeriv_archConvN (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hΦ : Cont
   rw [hev.deriv_eq, hkey.deriv, archConvN_eq]
   congr 1
   funext h
-  simp only [hFk', invParam_zero, shear_zero, invParamDeriv_zero, neg_one_smul, map_neg, leftDeriv_apply, mul_neg]
+  simp only [hFk', invParam_zero, shear_zero, invParamDeriv_zero, neg_one_smul, map_neg, leftDeriv_apply]
 
 theorem integrable_mul_kernel (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hΦ : Continuous Φ) {β : E33 → ℂ}
     (hβ : SlabL2.IsSmoothArchFactor β) (y : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -839,7 +844,7 @@ theorem eq_zero_of_forall_integral_mul_eq_zero (g : E33 → ℂ) (hg : Continuou
     rw [← this]
     congr 1
     funext x
-    simp only [hr, hβ]
+    simp only [hβ]
     rw [show g (ent x) * (star (g m₀) * ((χ (ent x) : ℝ) : ℂ)) = (star (g m₀) * g (ent x)) * ((χ (ent x) : ℝ) : ℂ)
       by ring, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
   have hnonneg : ∀ x : GL (Fin 3) (InfiniteAdeleRing ℚ), 0 ≤ r (ent x) * χ (ent x) := by
@@ -853,7 +858,7 @@ theorem eq_zero_of_forall_integral_mul_eq_zero (g : E33 → ℂ) (hg : Continuou
   have hφi : Integrable (fun x : GL (Fin 3) (InfiniteAdeleRing ℚ) => r (ent x) * χ (ent x)) muInf := by
     have := hint.re
     refine this.congr (Filter.Eventually.of_forall fun x => ?_)
-    simp only [hr, hβ, RCLike.re_to_complex]
+    simp only [hβ, RCLike.re_to_complex]
     rw [show g (ent x) * (star (g m₀) * ((χ (ent x) : ℝ) : ℂ)) = (star (g m₀) * g (ent x)) * ((χ (ent x) : ℝ) : ℂ)
       by ring, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
   have hpos : 0 < ∫ x, r (ent x) * χ (ent x) ∂muInf := by

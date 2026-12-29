@@ -1,7 +1,14 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_ThirdAddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_ThirdAddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_KwLRThirdOnCurve_lean
 set_option autoImplicit false
@@ -40,7 +47,7 @@ theorem kw_lrThirdOC_map_Y :
 
 theorem kw_lrThirdOC_map_Z :
     MvPolynomial.map f (kw_lrThird_Z W) = kw_lrThird_Z (W.map f) := by
-  simp only [kw_lrThird_Z, map_add, map_mul, map_neg, map_pow, MvPolynomial.map_C,
+  simp only [kw_lrThird_Z, map_add, map_mul, map_pow, MvPolynomial.map_C,
     MvPolynomial.map_X, map_ofNat, map_one, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
     WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, map_sub]
 
@@ -177,8 +184,7 @@ theorem kw_lrThird_substHom_isHomogeneous {p : MvPolynomial (Fin 3) R} {n : ℕ}
   hp.aeval (kw_lrThird_vec W) (kw_lrThird_vec_isHomogeneous W)
 
 theorem kw_lrThird_substHom_polynomial_mem :
-    kw_lrThird_substHom W W.toProjective.polynomial ∈ (kw_lrComul_biIdeal W).toIdeal := by
-  exact kw_lrThirdCharts_onCurve_mem_span W
+    kw_lrThird_substHom W W.toProjective.polynomial ∈ (kw_lrComul_biIdeal W).toIdeal := kw_lrThirdCharts_onCurve_mem_span W
 
 noncomputable def kw_lrThird_comulHom : (ℬ) →ₐ[R] (ℬ²) :=
   Ideal.Quotient.liftₐ (projModelHomogeneousIdealCR W.toProjective).toIdeal

@@ -1,11 +1,15 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.Algebra.Module.ZMod
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Lie.OfAssociative
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.Lie.OfAssociative
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_galoisTrace_det_eq_of_isScalarTower
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo
@@ -65,8 +69,7 @@ theorem solution {R : Type*} [CommRing R] {F : Type*} [Field F]
     apply LinearMap.ext
     intro y
     obtain ⟨x, rfl⟩ := e.surjective y
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.symm_apply_apply,
-      galoisRepModuleEnd_apply]
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearEquiv.symm_apply_apply]
     apply Subtype.ext
     show τ • ((e x : TK) : (W⁄K).Point) = ((e (σ • x) : TK) : (W⁄K).Point)
     rw [he_apply, he_apply]

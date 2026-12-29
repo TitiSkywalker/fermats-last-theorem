@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_TateGlobalZeta
+module
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_TateGlobalZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory NumberField NumberField.AdelicHaar NumberField.AdelicBox IsDedekindDomain
 

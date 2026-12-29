@@ -1,10 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UniformizedHeckeCurve_exists_transport_of_algEquiv
 
 set_option autoImplicit false
@@ -128,7 +133,7 @@ theorem mapDomain_multiset_sum_single {α : Type} (f : Place ℂ Fc → Place �
   congr 1
   apply Multiset.map_congr rfl
   intro a _
-  simp [Finsupp.mapDomain_single]
+  simp
 
 noncomputable def transport (Γ : Subgroup (GL (Fin 2) ℝ)) (e : Fc ≃ₐ[ℂ] Fc')
     (U : ModularCurve.UniformizedHeckeCurve Γ Fc) : ModularCurve.UniformizedHeckeCurve Γ Fc' where

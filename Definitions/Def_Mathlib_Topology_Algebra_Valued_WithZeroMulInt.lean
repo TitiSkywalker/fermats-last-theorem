@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Ideal_Quotient_Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -28,7 +34,7 @@ theorem mem_maximalIdeal_pow_valuation [IsDiscreteValuationRing 𝒪[K]]
   · simp [hx₀]
   · simp_rw [h.maximalIdeal_eq, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hx
     let ⟨y, hy⟩ := hx
-    simp only [hy, Subring.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow, ge_iff_le]
+    simp only [hy, Subring.coe_mul, SubmonoidClass.coe_pow, map_mul, map_pow]
     exact le_trans (mul_le_of_le_one_right' <| (Valuation.mem_integer_iff _ _).1 y.2) le_rfl
 
 lemma finite_quotient_maximalIdeal_pow_of_finite_residueField {K Γ₀ : Type*} [Field K]
@@ -84,7 +90,7 @@ theorem integer_compactSpace [CompleteSpace K] [IsDiscreteValuationRing 𝒪[K]]
     use i, hit
     rw [← (valueGroup₀_equiv_withZeroMulInt_strictMono _).lt_iff_lt,
       valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective hsurj]
-    simpa using hi
+    exact hi
 
 end Valued.WithZeroMulInt
 

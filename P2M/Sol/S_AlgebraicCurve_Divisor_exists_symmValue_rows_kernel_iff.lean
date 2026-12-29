@@ -1,27 +1,22 @@
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_neg_log_of_valuationSubring_eq
-import Theorems.Thm_AlgebraicCurve_Place_exists_gram_denominator_of_mulTable
-import Theorems.Thm_AlgebraicCurve_Place_exists_uniformizing_separating_form
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
+public import Theorems.Thm_AlgebraicCurve_Place_deg_ne_zero_of_finiteDimensional_adjoin
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_neg_log_of_valuationSubring_eq
+public import Theorems.Thm_AlgebraicCurve_Place_exists_gram_denominator_of_mulTable
+public import Theorems.Thm_AlgebraicCurve_Place_exists_uniformizing_separating_form
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_exists_symmValue_rows_kernel_iff
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X
@@ -664,7 +659,7 @@ private theorem mwALGM_exists_basis {j : F} (hj : Transcendental k j) (n : ℕ) 
     have hcli := hcl i
     rw [hr0, map_zero] at hcli
     rcases mul_eq_zero.mp hcli with h | h
-    · exact Subtype.ext (by simpa using h)
+    · exact Subtype.ext (h)
     · exact absurd h (hane (hs0 i))
   have hsp : ⊤ ≤ Submodule.span (IntermediateField.adjoin k ({j} : Set F)) (Set.range b) := by
     intro x _
@@ -674,7 +669,7 @@ private theorem mwALGM_exists_basis {j : F} (hj : Transcendental k j) (n : ℕ) 
         ((⟨Polynomial.aeval j (c i) * (Polynomial.aeval j q)⁻¹,
           mul_mem (haev (c i)) (inv_mem (haev q))⟩ :
             IntermediateField.adjoin k ({j} : Set F)) • b i) := by
-      simp only [IntermediateField.smul_def, smul_eq_mul]
+      simp only [IntermediateField.smul_def]
       calc x = (x * Polynomial.aeval j q) * (Polynomial.aeval j q)⁻¹ := by
               rw [mul_assoc, mul_inv_cancel₀ hQ, mul_one]
         _ = (∑ i : Fin n, Polynomial.aeval j (c i) * b i) * (Polynomial.aeval j q)⁻¹ := by
@@ -702,8 +697,7 @@ private theorem mwALGM_gram_denom {j : F} (hj : Transcendental k j)
       ∃ c : Fin n → Polynomial k,
         Polynomial.aeval j (Δ.map (algebraMap K₀ k)) * x
           = ∑ i : Fin n, Polynomial.aeval j (c i)
-              * (Polynomial.aeval j (d.map (algebraMap K₀ k)) * b i) := by
-  exact AlgebraicCurve.Place.exists_gram_denominator_of_mulTable hj n b hbli hbsp d hd A hmul
+              * (Polynomial.aeval j (d.map (algebraMap K₀ k)) * b i) := AlgebraicCurve.Place.exists_gram_denominator_of_mulTable hj n b hbli hbsp d hd A hmul
 
 end gstar
 
@@ -1389,7 +1383,7 @@ theorem mwALGN_ord_add_eq_of_lt (v : Place k F) {x y : F} (hx : x ≠ 0) (hy : y
     intro h
     have : y = -x := by
       have := eq_neg_of_add_eq_zero_right h
-      simpa using this
+      exact this
     rw [this, ord_neg] at hlt
     exact lt_irrefl _ hlt
   have h1 := v.min_ord_le_ord_add hx hy hxy
@@ -1681,7 +1675,7 @@ theorem mwALGN_exists_nonconst_form {j : F} (hj : Transcendental k j) {n : ℕ} 
     exact ⟨c, rfl⟩
   have hj0 : z 0 ∈ W := mwALGN_mem_of_forall_sum_pow_smul_mem W z θ hθ hall 0
   obtain ⟨c, hc⟩ := hj0
-  simp only [z, Fin.cons_zero, Algebra.linearMap_apply] at hc
+  simp only [z, Fin.cons_zero] at hc
   exact hj (hc ▸ isAlgebraic_algebraMap c)
 
 theorem mwALGN_pin_iff (v : Place k F) (x : F) (c : k) :
@@ -1756,7 +1750,7 @@ theorem mwALGN_exists_rows_of_submodule {ι : Type*} [Fintype ι] [DecidableEq �
   have hu : u = ∑ c, u c • (Pi.single c (1 : k) : ι → k) := by
     funext i
     rw [Finset.sum_apply]
-    simp only [Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_ite_eq]
     simp
   have hφu : ∀ ρ, ∑ c, φ (Pi.single c 1) ρ * u c = φ u ρ := by
@@ -1789,7 +1783,7 @@ theorem mwALGN_exists_menu {ι : Type*} [Fintype ι] [DecidableEq ι] (gmap : (�
   let W : T → Submodule k (ι → k) := fun τ => ⨅ z, (mwALGN_ordGe (plc z) (μ τ z)).comap gmap
   have hW : ∀ τ u, u ∈ W τ ↔ (gmap u = 0 ∨ ∀ z, μ τ z ≤ (plc z).ord (gmap u)) := by
     intro τ u
-    simp only [W, Submodule.mem_iInf, Submodule.mem_comap, mwALGN_mem_ordGe_iff]
+    simp only [W, Submodule.mem_iInf, Submodule.mem_comap]
     constructor
     · intro h
       by_cases h0 : gmap u = 0
@@ -2551,7 +2545,7 @@ theorem mwALGN_menu_inst {K₀ : Type*} [Field K₀] [Algebra K₀ k] {j : F} (h
     funext ⟨i, dd⟩
     have h2 := congrArg (fun p : Polynomial k => p.coeff (dd : ℕ)) (h1 i)
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-      Polynomial.coeff_zero, mul_ite, mul_one, mul_zero] at h2
+      mul_ite, mul_one, mul_zero] at h2
     rw [Finset.sum_eq_single dd (fun dd' _ hne => by rw [if_neg (fun h => hne (Fin.ext h).symm)])
       (fun h => absurd (Finset.mem_univ dd) h), if_pos rfl] at h2
     exact h2
@@ -2967,7 +2961,7 @@ private theorem mwALGC_ker {j : F}
             Polynomial.C (u col) * mwALGC_Ek a n mdeg Ms r val s i' col.1 col.2) := by
     rw [Equiv.forall_congr_left (mwALGC_heqvN a n r)]
     refine Iff.trans ?_ (mwALGC_rows_iff_dvd a n mdeg Ms r val u)
-    simp only [Equiv.apply_symm_apply, Prod.forall]
+    simp only [Equiv.apply_symm_apply]
 
   rcases eq_or_ne u 0 with hu0 | hu
   · subst hu0
@@ -3096,7 +3090,7 @@ theorem solution
         funext col
         have h := hY (ec col)
         simp only [if_neg hl1, ite_mul, one_mul, zero_mul, ← ec.eq_symm_apply,
-          Finset.sum_ite_eq, Finset.mem_univ, if_true, Equiv.symm_apply_apply] at h
+          Finset.sum_ite_eq, Finset.mem_univ, Equiv.symm_apply_apply] at h
         exact h
       · rintro (hu0 | hord)
         · subst hu0

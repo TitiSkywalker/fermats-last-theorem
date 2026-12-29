@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_tendsto_integral_sin_mul_div_mul_of_integrable_fourierIntegral
 
 set_option autoImplicit false
@@ -73,7 +79,7 @@ theorem setIntegral_fourier_Icc_eq (h : ℝ → ℂ) (hh : Integrable h) (a : �
     rw [LinearMap.flip_apply, innerₗ_apply_apply, RCLike.inner_apply, RCLike.conj_to_real,
       mul_comm u t, hg]
     by_cases hu : u ∈ Set.Icc (-a) a
-    · simp [Set.indicator_of_mem hu, Circle.smul_def, mul_comm]
+    · simp [Set.indicator_of_mem hu, Circle.smul_def]
     · simp [Set.indicator_of_notMem hu]
   rw [← hL, hflip]
   congr 1

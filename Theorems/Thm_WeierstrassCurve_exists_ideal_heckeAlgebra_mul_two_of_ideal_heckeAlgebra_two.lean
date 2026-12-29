@@ -1,7 +1,12 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_ideal_heckeAlgebra_mul_two_of_ideal_heckeAlgebra_two
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import P2M.Sol.S_WeierstrassCurve_exists_ideal_heckeAlgebra_mul_two_of_ideal_heckeAlgebra_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

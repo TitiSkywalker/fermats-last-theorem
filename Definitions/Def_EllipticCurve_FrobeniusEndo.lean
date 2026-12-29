@@ -1,5 +1,11 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 

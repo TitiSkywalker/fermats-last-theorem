@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_rect_sixArcs
-import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_refine_exact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_rect_sixArcs
+public import Theorems.Thm_AlgebraicCurve_RadialRegion_exists_refine_exact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_window_perimeter
 
 set_option autoImplicit false
@@ -286,10 +291,10 @@ theorem loop_castSucc_ne_loop_succ (hN : 2 ≤ R.N) (k : Fin R.N) :
     have hkN : k.succ = Fin.last R.N := R.hmono.injective (by rw [h2, R.hφN])
     have e0 : (k : ℕ) = 0 := by
       have e := congrArg Fin.val hk0
-      simpa using e
+      exact e
     have eN : (k : ℕ) + 1 = R.N := by
       have e := congrArg Fin.val hkN
-      simpa using e
+      exact e
     omega
   · linarith
 
@@ -1229,7 +1234,7 @@ theorem φs_mem_angles_or (i : Fin (B.R.N + 1)) : B.R.φs i ∈ D.angles ∨ B.R
 theorem breaks_eq :
     Set.range B.R.φs ∪ (D.angles : Set ℝ) = ((insert (2 * π) D.angles : Finset ℝ) : Set ℝ) := by
   ext t
-  simp only [Finset.coe_insert, Set.mem_insert_iff, Set.mem_union, Set.mem_range, Finset.mem_coe]
+  simp only [Finset.coe_insert, Set.mem_insert_iff, Set.mem_union, Set.mem_range]
   constructor
   · rintro (⟨i, rfl⟩ | ht)
     · rcases B.φs_mem_angles_or i with h | h
@@ -1824,5 +1829,4 @@ theorem solution (o hm : ℝ) (hhm : 0 < hm) (jlo jhi klo khi : ℤ)
         R.arcSet k = {z : ℂ | z.re = o + (jhi + 1) * hm ∧ z.im ∈ Icc (o + k₀ * hm) (cy (jhi, k₀))}) ∧
       (∀ k₀ : ℤ, klo ≤ k₀ → k₀ ≤ khi → ∃ k : Fin R.N,
         R.arcSet k = {z : ℂ | z.re = o + (jhi + 1) * hm ∧
-          z.im ∈ Icc (cy (jhi, k₀)) (o + (k₀ + 1) * hm)}) := by
-  exact WindowPerimeter.exists_window_perimeter (o := o) (hm := hm) (hhm := hhm) (jlo := jlo) (jhi := jhi) (klo := klo) (khi := khi) (hj := hj) (hk := hk) (cy := cy) (hcy := hcy) (hx₀ := hx₀) (hx₁ := hx₁) (hy₀ := hy₀) (hy₁ := hy₁) (hcy0 := hcy0)
+          z.im ∈ Icc (cy (jhi, k₀)) (o + (k₀ + 1) * hm)}) := WindowPerimeter.exists_window_perimeter (o := o) (hm := hm) (hhm := hhm) (jlo := jlo) (jhi := jhi) (klo := klo) (khi := khi) (hj := hj) (hk := hk) (cy := cy) (hcy := hcy) (hx₀ := hx₀) (hx₁ := hx₁) (hy₀ := hy₀) (hy₁ := hy₁) (hcy0 := hcy0)

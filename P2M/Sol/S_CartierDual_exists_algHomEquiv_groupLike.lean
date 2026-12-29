@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_exists_algHomEquiv_groupLike
 
 set_option autoImplicit false
@@ -75,11 +81,11 @@ def elemOf (L : CartierDual R H →ₗ[R] B) : B ⊗[R] H := ∑ i, L (δ R H i)
 
 theorem pairB_elemOf (L : CartierDual R H →ₗ[R] B) (φ : CartierDual R H) :
     pairB R H B φ (elemOf R H B L) = L φ := by
-  simp only [elemOf, map_sum, pairB_tmul]
+  simp only [elemOf, map_sum]
   have key : ∑ i, φ (bH R H i) • δ R H i = φ := by
     apply (CartierDual.toDual R H).injective
     rw [map_sum]
-    simp only [map_smul, toDual_δ]
+    simp only [map_smul]
     exact (bH R H).sum_dual_apply_smul_coord (CartierDual.toDual R H φ)
   calc ∑ i, φ (bH R H i) • L (δ R H i) = L (∑ i, φ (bH R H i) • δ R H i) := by
         rw [map_sum]; simp only [map_smul]

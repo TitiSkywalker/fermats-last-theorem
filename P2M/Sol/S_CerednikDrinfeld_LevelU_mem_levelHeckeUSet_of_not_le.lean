@@ -1,23 +1,19 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
-import Theorems.Thm_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
-import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
+public import Theorems.Thm_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
+public import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
+public import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_CerednikDrinfeld_LevelU_mem_levelHeckeUSet_of_not_le
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
@@ -371,11 +367,11 @@ theorem prpow_mem_integers (e : ℕ) : (ϖ ^ e : 𝕂) ∈ 𝓞v := pow_mem (pr_
 
 theorem dMi_mul_dM (e : ℕ) : dMi v e * dM v e = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [dM, dMi, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ (prpow_ne_zero v e)]
+    simp [dM, dMi, Matrix.mul_apply, inv_mul_cancel₀ (prpow_ne_zero v e)]
 theorem E00_mem : E00 v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [E00, one_mem, zero_mem]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [E00, zero_mem]
 theorem E01_mem : E01 v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [E01, one_mem, zero_mem]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [E01, one_mem]
 
 theorem dMi_mul_mul_dM (e : ℕ) (Y : M₂) :
     dMi v e * Y * dM v e = !![Y 0 0, ϖ ^ e * Y 0 1; (ϖ ^ e)⁻¹ * Y 1 0, Y 1 1] := by
@@ -389,13 +385,13 @@ theorem dMi_mul_mul_dM_mem_iff (e : ℕ) {Y : M₂} (hY : Y ∈ intMat v) :
     dMi v e * Y * dM v e ∈ intMat v ↔ (ϖ ^ e)⁻¹ * Y 1 0 ∈ 𝓞v := by
   rw [dMi_mul_mul_dM, mem_intMat_iff]
   constructor
-  · intro h; simpa using h 1 0
+  · intro h; exact h 1 0
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using hY 0 0
-    · simpa using mul_mem (prpow_mem_integers v e) (hY 0 1)
-    · simpa using h
-    · simpa using hY 1 1
+    · exact hY 0 0
+    · exact mul_mem (prpow_mem_integers v e) (hY 0 1)
+    · exact h
+    · exact hY 1 1
 
 theorem valued_mul_lt_one_of_lt {x y : 𝕂} (hx : Valued.v x < 1) (hy : Valued.v y ≤ 1) : Valued.v (x * y) < 1 := by
   rw [map_mul]
@@ -427,7 +423,7 @@ theorem inv_mul_E00_mem_of_conj_mem {η ηi K1 K1i K2 K2i : M₂}
     have : E00 v * (K1 * tM v * K2) * K2i * E00 v = E00 v * K1 * tM v * (K2 * K2i) * E00 v := by noncomm_ring
     rw [this, hKK2, mul_one]
     ext i j
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
     fin_cases i <;> fin_cases j <;> simp [E00, tM]
   have m01 : E01 v * (K1 * tM v * K2) * K2i * E00 v = (K1 1 0) • E00 v := by
     have : E01 v * (K1 * tM v * K2) * K2i * E00 v = E01 v * K1 * tM v * (K2 * K2i) * E00 v := by noncomm_ring
@@ -713,9 +709,9 @@ theorem mem_levelHeckeUSet_at {h : (𝔹)ˣ} (hhT : h ∈ primeHeckeSet Λ₁ (p
   have not3 : ¬ meetOrder Λ₁ m ≤ Submodule.conjByFiniteIdele Λ₁ h := by
     intro hle
     have hc00 := conj_mem_of_le_conj Λ₁ hΛo v φ hφ1 hφΛ m e K Ki hK hKi hKK hKK' hmv hle (E00_mem v)
-      ((dMi_mul_mul_dM_mem_iff v e (E00_mem v)).2 (by simp [E00, zero_mem]))
+      ((dMi_mul_mul_dM_mem_iff v e (E00_mem v)).2 (by simp [E00]))
     have hc01 := conj_mem_of_le_conj Λ₁ hΛo v φ hφ1 hφΛ m e K Ki hK hKi hKK hKK' hmv hle (E01_mem v)
-      ((dMi_mul_mul_dM_mem_iff v e (E01_mem v)).2 (by simp [E01, zero_mem]))
+      ((dMi_mul_mul_dM_mem_iff v e (E01_mem v)).2 (by simp [E01]))
     have h00 : ηi * E00 v ∈ intMat v := inv_mul_E00_mem_of_conj_mem v hK1 hK1i hK2i hKK1 hKK2 hcart hc00 hc01
     have hηid : ηi * dM v e ∈ intMat v := inv_mul_dM_mem_of_inv_mul_E00_mem v he hpηi h00
     exact hoff ((ofFiniteIdele_mul_le_iff hΛo x m h).2
@@ -808,7 +804,7 @@ theorem exists_frame (hab : a ≠ 0 ∧ b ≠ 0) {Λ₁ : Submodule ℤ ℍ[ℚ,
   · rw [RingEquiv.trans_apply, conjRingEquiv_apply, hm0]
     have hd : Matrix.diagonal ![(1 : v.adicCompletion ℚ), ((pr v : ℕ) : v.adicCompletion ℚ) ^ padicValNat (pr v) N] =
         dM v (padicValNat (pr v) N) := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [dM, Matrix.diagonal]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [dM]
     rw [hd]
     calc Pi * (P * dM v (padicValNat (pr v) N) * Q) * P
         = (Pi * P) * dM v (padicValNat (pr v) N) * (Q * P) := by noncomm_ring

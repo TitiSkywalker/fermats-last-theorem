@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Theorems.Thm_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
-import Theorems.Thm_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_exists_sum_prod_mul_of_rightTranslatesSpanFinite
+public import Theorems.Thm_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_rightTranslate_eq_sum_mul_of_isArchKFinite_of_isKfSmooth
 
 set_option autoImplicit false
@@ -347,7 +352,7 @@ theorem isKfSmooth_translate {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsKfSmoo
   apply RightTranslationFn.ext
   intro x
   have hhx := congrArg (fun f => RightTranslationFn.toFun f (x * kinf)) hh
-  simp only [Subgroup.smul_def, RightTranslationFn.toFun_smul] at hhx ⊢
+  simp only [Subgroup.smul_def] at hhx ⊢
   change φ (x * kinf * ↑h * finPiece F k₀) = φ (x * kinf * finPiece F k₀) at hhx
   change φ (x * ↑h * k₀) = φ (x * k₀)
   rw [hsplit, ← mul_assoc, ← mul_assoc, mul_assoc x, hcomm, ← mul_assoc]
@@ -476,7 +481,7 @@ theorem main (φ : AdelicGL2 (𝓞 F) F → ℂ)
     funext x
     show ((bW j : W) : AdelicGL2 (𝓞 F) F → ℂ) x = ∑ i, c i * φ (x * Classical.choose (g i).2)
     rw [← hg]
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Finset.sum_apply, Pi.smul_apply]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     congr 1
     exact congrFun (Classical.choose_spec (g i).2).2 x
@@ -499,7 +504,7 @@ theorem main (φ : AdelicGL2 (𝓞 F) F → ℂ)
     have hk : IsK F k := ⟨hk1, hk2⟩
     have hrepr := bW.sum_repr (⟨_, htr k hk⟩ : W)
     have h1 := congrArg (fun v : W => (v : AdelicGL2 (𝓞 F) F → ℂ) x) hrepr
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h1
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, smul_eq_mul] at h1
     show φ (x * k) = ∑ j, (if hk : IsK F k then (bW.repr ⟨_, htr k hk⟩) j else 0) * ((bW j : W) : AdelicGL2 (𝓞 F) F → ℂ) x
     simp only [dif_pos hk]
     exact h1.symm

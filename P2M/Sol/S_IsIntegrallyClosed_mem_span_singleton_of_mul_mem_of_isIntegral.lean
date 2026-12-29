@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
-import Theorems.Thm_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
+public import Theorems.Thm_Ideal_height_eq_height_under_of_isIntegrallyClosed_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
 
 open IsLocalRing

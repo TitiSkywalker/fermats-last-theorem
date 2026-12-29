@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_smoothOfRelativeDimension_one_of_forall_charP_exists_forall_existsUnique_eq_comp_of_finiteType_int
 
 set_option autoImplicit false
@@ -84,8 +90,7 @@ theorem subsingleton_and_nonempty_of_line {ι k : Type*} [Field k] (v : ι → k
       obtain ⟨c, hc, -⟩ := h (v + Pi.single i' 1)
       have h1 := congr_fun hc l
       have h2 := congr_fun hc i'
-      simp only [Pi.add_apply, Pi.single_eq_of_ne hi'.symm, add_zero, Pi.smul_apply, smul_eq_mul,
-        Pi.single_eq_same] at h1 h2
+      simp only [Pi.add_apply, Pi.single_eq_of_ne hi'.symm, add_zero, Pi.smul_apply, smul_eq_mul] at h1 h2
       have hc1 : c = 1 := by
         have : (c - 1) * v l = 0 := by rw [sub_mul, one_mul, ← h1, sub_self]
         rcases mul_eq_zero.mp this with h | h
@@ -245,7 +250,7 @@ theorem subsingleton_primeSpectrum_dualNumber (k : Type u) [Field k] :
       have hsq : x * x = 0 := by
         ext
         · simp [hx]
-        · simp [snd_mul, hx]
+        · simp [hx]
       have : x * x ∈ P.asIdeal := by rw [hsq]; exact zero_mem _
       exact (P.2.mem_or_mem this).elim id id
   ext x
@@ -264,7 +269,7 @@ noncomputable abbrev pt {B : Type u} [CommRing B] (τ : Γ(X, V) →+* B) : Spec
 theorem pt_injective {B : Type u} [CommRing B] {τ τ' : Γ(X, V) →+* B} (h : pt hV τ = pt hV τ') : τ = τ' := by
   have h1 : Spec.map (CommRingCat.ofHom τ) = Spec.map (CommRingCat.ofHom τ') := (cancel_mono hV.fromSpec).mp h
   have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  simpa using h2
+  exact h2
 
 theorem pt_comp {B C : Type u} [CommRing B] [CommRing C] (τ : Γ(X, V) →+* B) (σ : B →+* C) :
     pt hV (σ.comp τ) = Spec.map (CommRingCat.ofHom σ) ≫ pt hV τ := by

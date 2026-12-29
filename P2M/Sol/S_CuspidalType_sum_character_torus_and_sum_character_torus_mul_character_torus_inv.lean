@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_NV3Arch_sum_elliptic_eq
-import Theorems.Thm_CuspidalType_torus_unitsMap_algebraMap
-import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
-import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
-import Theorems.Thm_CuspidalType_natCard_not_mem_center_and_charpoly_eq_X_sub_C_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_NV3Arch_sum_elliptic_eq
+public import Theorems.Thm_CuspidalType_torus_unitsMap_algebraMap
+public import Theorems.Thm_CuspidalType_exists_conj_apply_one_zero_eq_zero_of_isRoot_charpoly
+public import Theorems.Thm_CuspidalType_eq_scalarElem_mul_unipotent_or_eq_unipotent_mul_scalarElem_mul_diagElem_of_apply_one_zero_eq_zero
+public import Theorems.Thm_CuspidalType_natCard_not_mem_center_and_charpoly_eq_X_sub_C_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_sum_character_torus_and_sum_character_torus_mul_character_torus_inv
 
 set_option autoImplicit false
@@ -43,12 +48,12 @@ theorem unipotent_inv (t : ZMod q) : (unipotent q t)⁻¹ = unipotent q (-t) := 
   apply Units.ext; simp [unipotent]
 
 theorem unipotent_zero : unipotent q 0 = 1 := by
-  apply Units.ext; simp [unipotent, Matrix.one_fin_two]
+  apply Units.ext; simp [Matrix.one_fin_two]
 
 theorem charpoly_scalarElem_mul_unipotent (c : (ZMod q)ˣ) (t : ZMod q) :
     ((scalarElem q c * unipotent q t : GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)).charpoly = (X - C (c : ZMod q)) ^ 2 := by
   rw [Matrix.charpoly_fin_two]
-  simp [scalarElem, unipotent, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [scalarElem, unipotent, Matrix.trace_fin_two, Matrix.det_fin_two, Fin.sum_univ_two]
   ring
 
 theorem val_split (a d : (ZMod q)ˣ) (s : ZMod q) :
@@ -59,7 +64,7 @@ theorem val_split (a d : (ZMod q)ˣ) (s : ZMod q) :
     rw [Units.val_mul]
     have hs : ((scalarElem q d : GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) = !![(d : ZMod q), 0; 0, d] := by
       show Matrix.scalar (Fin 2) (d : ZMod q) = _
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
     rw [hs, diagElem_val, Matrix.mul_fin_two]
     have hda : (d : ZMod q) * ((a * d⁻¹ : (ZMod q)ˣ) : ZMod q) = a := by
       rw [Units.val_mul, mul_comm, Units.inv_mul_cancel_right]
@@ -71,9 +76,9 @@ theorem charpoly_split (a d : (ZMod q)ˣ) (s : ZMod q) :
     ((unipotent q s * (scalarElem q d * diagElem q (a * d⁻¹)) : GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)).charpoly =
       (X - C (a : ZMod q)) * (X - C (d : ZMod q)) := by
   rw [val_split, Matrix.charpoly_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
-  simp only [map_add, map_mul, map_sub, mul_zero, sub_zero]
+  simp only [map_add, map_mul, mul_zero, sub_zero]
   ring
 
 end NormalForms

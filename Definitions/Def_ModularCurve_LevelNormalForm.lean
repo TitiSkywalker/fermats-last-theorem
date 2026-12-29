@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,8 +33,8 @@ theorem IsNormalForm.map {T T' : Type u} [CommRing T] [CommRing T'] {ℓ : ℕ} 
   unfold IsNormalForm at h ⊢
   split_ifs at h ⊢ with h3
   · obtain ⟨h1, h2, h3', h4, h5, h6⟩ := h
-    simp [WeierstrassCurve.map, LevelPData.map, h1, h2, h3', h4, h5, h6]
+    simp [LevelPData.map, h1, h2, h3', h4, h5, h6]
   · obtain ⟨h1, h2, h3', h4, h5⟩ := h
-    simp [WeierstrassCurve.map, LevelPData.map, h1, h2, h3', h4, h5]
+    simp [WeierstrassCurve.map, h1, h2, h3', h4, h5]
 
 end ModularCurve

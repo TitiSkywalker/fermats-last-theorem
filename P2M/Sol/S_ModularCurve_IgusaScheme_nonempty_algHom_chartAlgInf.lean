@@ -1,22 +1,23 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_QAdicPlace
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_nonempty_algHom_chartAlgInf
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian ModularCurve AlgebraicCurve IsLocalRing ModularCurve.IgusaScheme
@@ -193,7 +194,7 @@ theorem solution
         algebraMap ↥adj ↥F := by ext a; rfl
     have hpev' : p.eval₂ inclAdj x = 0 := by
       have hinj : Function.Injective (Subalgebra.val (chartAlgInf N ℓ)).toRingHom :=
-        fun a b h => Subtype.ext (by exact h)
+        fun a b h => Subtype.ext (h)
       apply hinj
       rw [Polynomial.hom_eval₂, map_zero, hcompAdj]
       exact hpev

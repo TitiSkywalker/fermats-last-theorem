@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_retract_kernel_zsmul_of_idempotent
 
 set_option autoImplicit false
@@ -115,7 +121,7 @@ theorem solution
     intro T t y y' h
     apply Subtype.ext
     have := congrArg Subtype.val h
-    simp only [NeronModelInfra.schemeHomOverComp_coe] at this
+    simp only at this
     exact (cancel_mono i).mp this
 
   let ιf : ∀ U : (Spec (CommRingCat.of R)).Fppf, 𝒢E.1.obj (op U) → (kernel ((n • 𝟙 𝒢 : 𝒢 ⟶ 𝒢))).1.obj (op U) :=
@@ -133,7 +139,7 @@ theorem solution
     apply (eK U).injective
     rw [hιf, heE, heK, hιf]
     apply Subtype.ext
-    simp only [NeronModelInfra.schemeHomOverComp_coe, GoodReductionJacobian.schemeHomOverComp_coe]
+    simp only [NeronModelInfra.schemeHomOverComp_coe]
     exact Category.assoc _ _ _
   let ι : 𝒢E ⟶ (kernel ((n • 𝟙 𝒢 : 𝒢 ⟶ 𝒢))) := ofSections (fun U => AddMonoidHom.mk' (ιf U.unop) (hιf_add U.unop))
     (fun {U V} g x => hιf_nat g.unop x)
@@ -174,7 +180,7 @@ theorem solution
     rw [hπf, heK, heE]
     have hV := congrArg Subtype.val (hπf V s)
     apply Subtype.ext
-    simp only [NeronModelInfra.schemeHomOverComp_coe, GoodReductionJacobian.schemeHomOverComp_coe] at hV ⊢
+    simp only [NeronModelInfra.schemeHomOverComp_coe] at hV ⊢
     calc (g.left ≫ (eK V s).1) ≫ eKm.1 = g.left ≫ ((eK V s).1 ≫ eKm.1) := Category.assoc _ _ _
       _ = g.left ≫ ((eE V (πf V s)).1 ≫ i) := congrArg (g.left ≫ ·) hV.symm
       _ = (g.left ≫ (eE V (πf V s)).1) ≫ i := (Category.assoc _ _ _).symm

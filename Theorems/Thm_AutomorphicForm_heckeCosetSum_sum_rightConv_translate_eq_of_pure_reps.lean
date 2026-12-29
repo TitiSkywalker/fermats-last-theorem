@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
+module
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_heckeCosetSum_sum_rightConv_translate_eq_of_pure_reps
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_NumberField_PlaceDecomp_decomp_eq_one_of_ramificationIdx_eq_one
-import Theorems.Thm_NumberField_PlaceDecomp_subsingleton_tate_integerUnits_of_unramified
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_add_two
-import Theorems.Thm_NumberField_PlaceDecomp_isCyclic_decomp_of_ramificationIdx_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Theorems.Thm_NumberField_PlaceDecomp_decomp_eq_one_of_ramificationIdx_eq_one
+public import Theorems.Thm_NumberField_PlaceDecomp_subsingleton_tate_integerUnits_of_unramified
+public import Theorems.Thm_Rep_nonempty_tateCohomology_iso_add_two
+public import Theorems.Thm_NumberField_PlaceDecomp_isCyclic_decomp_of_ramificationIdx_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_subsingleton_tateCohomology_integerUnits_of_ramificationIdx_eq_one
 
 set_option autoImplicit false
@@ -15,6 +20,7 @@ p2m_open_scoped "NumberField.PlaceDecomp P2MW.S_NumberField_PlaceDecomp_subsingl
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "IsDedekindDomain NumberField P2MW.S_NumberField_PlaceDecomp_subsingleton_tateCohomology_integerUnits_of_ramificationIdx_eq_one.NumberField CategoryTheory"
 
@@ -64,7 +70,7 @@ theorem solution (E K : Type) [Field E] [NumberField E]
     intro n
     induction n using Nat.twoStepInduction with
     | zero => exact hP0
-    | one => have := (hper (-1)).mp hPm1; simpa using this
+    | one => have := (hper (-1)).mp hPm1; exact this
     | more n ih _ =>
       have := (hper (n : ℤ)).mp ih
       push_cast
@@ -72,10 +78,10 @@ theorem solution (E K : Type) [Field E] [NumberField E]
   have hneg : ∀ n : ℕ, Subsingleton ((Rep.ofMulDistribMulAction (NumberField.PlaceDecomp.decomp E K w) (w.adicCompletionIntegers K)ˣ).tateCohomology (-(n : ℤ) - 1)) := by
     intro n
     induction n using Nat.twoStepInduction with
-    | zero => simpa using hPm1
+    | zero => exact hPm1
     | one =>
       have := (hper (-2)).mpr (by simpa using hP0)
-      simpa using this
+      exact this
     | more n ih _ =>
       have := (hper (-((n + 2 : ℕ) : ℤ) - 1)).mpr (by
         have e : -((n + 2 : ℕ) : ℤ) - 1 + 2 = -(n : ℤ) - 1 := by push_cast; ring

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Theorems.Thm_NeronModelInfra_TopFormOrder_topFormMap_topFormMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_topFormMap_mul_eq_of_forall_topFormMap_appLE_mul_eq
 
 set_option autoImplicit false
@@ -130,7 +135,7 @@ theorem solution
       change (Spec.map (CommRingCat.ofHom ρ) ≫ hV.fromSpec) ≫ g = _
       rw [hρ, a.2]
     have h2 := congrArg (fun f => f.hom k) (Spec.map_injective h1)
-    simpa using h2.symm
+    exact h2.symm
 
   let aF : Spec (CommRingCat.of F) ⟶ G := Spec.map (CommRingCat.ofHom (algebraMap L F)) ≫ a.1
   have haF : aF = Spec.map (CommRingCat.ofHom (algebraMap L F)) ≫ a.1 := rfl

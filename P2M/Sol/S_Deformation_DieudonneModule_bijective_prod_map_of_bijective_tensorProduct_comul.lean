@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Theorems.Thm_Deformation_DieudonneModule_exists_addEquiv_prod_apply_eq_map_of_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Theorems.Thm_Deformation_DieudonneModule_exists_addEquiv_prod_apply_eq_map_of_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_bijective_prod_map_of_bijective_tensorProduct_comul
 
 open scoped TensorProduct
@@ -15,6 +20,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 theorem solution
     (p : ℕ) [Fact p.Prime]
@@ -43,7 +49,7 @@ theorem solution
       rw [hq₁, CoalgHomClass.counit_comp_apply]
     have h := congrArg (fun f => f (Coalgebra.comul (R := ZMod p) b)) hφψ
     simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearEquiv.coe_coe,
-      BialgHom.coe_toAlgHom, Coalgebra.lTensor_counit_comul, TensorProduct.rid_tmul, one_smul] at h
+      Coalgebra.lTensor_counit_comul, TensorProduct.rid_tmul, one_smul] at h
     rw [hΘapply]
     exact h
   have key₂ : ∀ b, q₂ (Θ b) = πe b := by
@@ -59,7 +65,7 @@ theorem solution
       rw [hq₂, CoalgHomClass.counit_comp_apply]
     have h := congrArg (fun f => f (Coalgebra.comul (R := ZMod p) b)) hφψ
     simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, LinearEquiv.coe_coe,
-      BialgHom.coe_toAlgHom, Coalgebra.rTensor_counit_comul, TensorProduct.lid_tmul, one_smul] at h
+      Coalgebra.rTensor_counit_comul, TensorProduct.lid_tmul, one_smul] at h
     rw [hΘapply]
     exact h
   have hc₁ : q₁.comp Θ = qc := BialgHom.ext key₁

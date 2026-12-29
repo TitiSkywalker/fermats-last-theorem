@@ -1,23 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AlgebraicCurve_exists_subring_ringEquiv_stalk_of_iso_pullback
-import Theorems.Thm_IsLocalRing_exists_ringHom_ringEquiv_adicCompletion_uvCrossingModel_of_ringEquiv
-import Theorems.Thm_AlgebraicCurve_localRing_le_integers_and_forall_mem_toValuationSubring_and_algebraMap_mem_localRing
-import Theorems.Thm_AlgebraicCurve_mem_localRing_of_mem_integers_of_forall_mem_toValuationSubring_of_ringEquiv_adicCompletion_stalk_of_isIntegrallyClosed
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_place_isRational_forall_mem_iff_exists_residue_eq_and_ord_eq_one_and_forall_eq_of_isNoetherianRing_range
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import Theorems.Thm_AlgebraicGeometry_Scheme_isNoetherianRing_stalk_quotient_map_maximalIdeal_of_locallyOfFiniteType
-import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
-import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_eq_pow_mul_and_maximalIdeal_eq_span_of_ringEquiv_adicCompletion_pow
-import Theorems.Thm_AlgebraicCurve_ker_residue_ne_and_ne_maximalIdeal_of_iso_pullback_of_specializes_of_ne
-import Theorems.Thm_AlgebraicCurve_exists_sub_algebraMap_not_isUnit_and_exists_eq_mul_add_of_iso_pullback_of_maximalIdeal_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AlgebraicCurve_exists_subring_ringEquiv_stalk_of_iso_pullback
+public import Theorems.Thm_IsLocalRing_exists_ringHom_ringEquiv_adicCompletion_uvCrossingModel_of_ringEquiv
+public import Theorems.Thm_AlgebraicCurve_localRing_le_integers_and_forall_mem_toValuationSubring_and_algebraMap_mem_localRing
+public import Theorems.Thm_AlgebraicCurve_mem_localRing_of_mem_integers_of_forall_mem_toValuationSubring_of_ringEquiv_adicCompletion_stalk_of_isIntegrallyClosed
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_place_isRational_forall_mem_iff_exists_residue_eq_and_ord_eq_one_and_forall_eq_of_isNoetherianRing_range
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isNoetherianRing_stalk_quotient_map_maximalIdeal_of_locallyOfFiniteType
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
+public import Theorems.Thm_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_eq_pow_mul_and_maximalIdeal_eq_span_of_ringEquiv_adicCompletion_pow
+public import Theorems.Thm_AlgebraicCurve_ker_residue_ne_and_ne_maximalIdeal_of_iso_pullback_of_specializes_of_ne
+public import Theorems.Thm_AlgebraicCurve_exists_sub_algebraMap_not_isUnit_and_exists_eq_mul_add_of_iso_pullback_of_maximalIdeal_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_nodeRing_coords_and_branch_unique_and_residue_surjective_of_ringEquiv_adicCompletion_stalk_of_isUnit_of_isIntegrallyClosed
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -48,7 +51,7 @@ theorem coordAdapted
   · refine ⟨yn, xn, u, hu, by rw [mul_comm, hxy], ?_, (hp₁ yn).mpr ?_, (hp₂ xn).mpr ?_⟩
     · rw [hmax]
       apply le_antisymm <;> rw [Ideal.span_le] <;> intro z hz <;>
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz <;>
+        simp only [Set.mem_insert_iff] at hz <;>
         rcases hz with rfl | rfl | rfl <;> apply Ideal.subset_span <;> simp
     · rw [hy]; exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))
     · rw [hx]; exact Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp))
@@ -167,8 +170,7 @@ theorem solution
 
   have hirr₀ : Irreducible ϖ₀ := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ₀).mpr hϖ₀
   obtain ⟨hdom, hdvr, hcompl, hirr, -, -⟩ := IsDiscreteValuationRing.adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete A₀ ϖ₀ hirr₀
-  have hwuÂ : IsUnit ((w : ℕ) : AdicCompletion (maximalIdeal A₀) A₀) := by
-    simpa using hwu.map (algebraMap A₀ (AdicCompletion (maximalIdeal A₀) A₀))
+  have hwuÂ : IsUnit ((w : ℕ) : AdicCompletion (maximalIdeal A₀) A₀) := hwu.map (algebraMap A₀ (AdicCompletion (maximalIdeal A₀) A₀))
 
   let t : ↥𝒩₀ := ⟨algebraMap L F ((ι₀ ϖ₀ : ↥A) : L), hconst₀ ϖ₀⟩
   have hθt : θ (c₀ ϖ₀) = t := Subtype.ext (hθc ϖ₀)
@@ -235,7 +237,7 @@ theorem solution
     refine le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top hp₂)) ?_
     rw [hmax₀, Ideal.span_le]
     rintro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl | rfl
     · exact hmem
     · exact hyn₂
@@ -423,13 +425,13 @@ theorem solution
     exact ⟨hK6 f, fun h => hK7 f h.1 h.2.1 h.2.2⟩
   ·
     obtain ⟨v, hv⟩ := hu₀.exists_right_inv
-    exact ⟨(v : F), hle v.2, by have := congrArg Subtype.val hv; simpa using this⟩
+    exact ⟨(v : F), hle v.2, by have := congrArg Subtype.val hv; exact this⟩
   · intro h; have := hxn₁; rw [RingHom.mem_ker, hψ₁] at this; exact this
   · intro h; exact hord₂
   · intro h; have := hyn₂; rw [RingHom.mem_ker, hψ₂] at this; exact this
   · intro h; exact hord₁
   · have := congrArg Subtype.val hxy₀
-    simpa using this
+    exact this
   · intro Q' hQ'
     exact huniq₁ Q' (fun f => hQ' f (h𝒩R₁ f f.2) f.2)
   · intro Q' hQ'

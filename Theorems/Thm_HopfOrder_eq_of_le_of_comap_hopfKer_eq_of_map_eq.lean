@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
-import P2M.Sol.S_HopfOrder_eq_of_le_of_comap_hopfKer_eq_of_map_eq
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+public import P2M.Sol.S_HopfOrder_eq_of_le_of_comap_hopfKer_eq_of_map_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul
 
 universe u v w w'

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Theorems.Thm_ModularCurve_exists_pairing_family_pow_nsmul_eq_zero_galois_hecke_compat
-import Theorems.Thm_ModularCurve_exists_tateModule_apply_eq_of_pow_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Theorems.Thm_ModularCurve_exists_pairing_family_pow_nsmul_eq_zero_galois_hecke_compat
+public import Theorems.Thm_ModularCurve_exists_tateModule_apply_eq_of_pow_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_bilinForm_tateModule_nondegenerate_hecke_galois
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC
 attribute [-instance] AlgebraicCurve.CellDissection.decEqE ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
@@ -65,13 +70,13 @@ theorem exists_compatible_primitiveRoots :
   refine ⟨fun k => if k = 0 then 1 else (g (k - 1)).1, fun k => ?_, fun k => ?_⟩
   · rcases k with _ | k
     · simp
-    · simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.succ_sub_one]
+    · simp only [Nat.succ_ne_zero, ↓reduceIte]
       exact (g k).2
   · rcases k with _ | k
     · simp only [Nat.zero_add, one_ne_zero, ↓reduceIte, Nat.sub_self]
       have := (g 0).2.pow_eq_one
       simpa using this
-    · simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.succ_sub_one, Nat.add_sub_cancel]
+    · simp only [Nat.succ_ne_zero, ↓reduceIte, Nat.add_sub_cancel]
       exact hg k
 
 end Roots
@@ -117,7 +122,7 @@ theorem pow_dlog (hζ : IsPrimitiveRoot ζ n) {u : L} (hu : u ^ n = 1) : ζ ^ (d
   rw [← ZMod.natCast_zmod_val (dlog hζ u hu), IsPrimitiveRoot.zmodEquivZPowers_apply_coe_nat] at h
   have h' := congrArg (fun z : Additive ↥(Subgroup.zpowers (zetaUnit hζ)) =>
     ((Additive.toMul z : ↥(Subgroup.zpowers (zetaUnit hζ))) : Lˣ).val) h
-  simpa [Units.val_pow_eq_pow_val, coe_zetaUnit] using h'
+  simpa [coe_zetaUnit] using h'
 
 theorem dlog_mul (hζ : IsPrimitiveRoot ζ n) {u v : L} (hu : u ^ n = 1) (hv : v ^ n = 1) (huv : (u * v) ^ n = 1) :
     dlog hζ (u * v) huv = dlog hζ u hu + dlog hζ v hv := by

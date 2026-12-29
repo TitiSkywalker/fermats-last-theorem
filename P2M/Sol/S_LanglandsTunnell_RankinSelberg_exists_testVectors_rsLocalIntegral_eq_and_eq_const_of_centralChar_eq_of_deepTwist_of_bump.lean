@@ -1,33 +1,16 @@
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_schwartzBruhat_fourier_unitShell_pairing_ne_zero_of_deepTwist_of_conductor_le
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_integral_upperUnipotent3_translate_mem_gl3CyclicSubspace_of_congruenceK1_invariant
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_dual_longWeyl3_smoothedBump_eq_mul_setIntegral_unitShell
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_integral_iotaGL_mul_longWeyl3_mul_upperUnipotent3_eq_of_congruenceK1_of_centralChar_of_iotaGL_bump
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_congruenceK1
+module
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_schwartzBruhat_fourier_unitShell_pairing_ne_zero_of_deepTwist_of_conductor_le
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_integral_upperUnipotent3_translate_mem_gl3CyclicSubspace_of_congruenceK1_invariant
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_dual_longWeyl3_smoothedBump_eq_mul_setIntegral_unitShell
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_integral_iotaGL_mul_longWeyl3_mul_upperUnipotent3_eq_of_congruenceK1_of_centralChar_of_iotaGL_bump
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_congruenceK1
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_testVectors_rsLocalIntegral_eq_and_eq_const_of_centralChar_eq_of_deepTwist_of_bump
 attribute [-instance] LocalGL2.Kirillov.fintype_Qm LocalGL2.Kirillov.fintype_Ch LocalGL2.Kirillov.addCommGroup_Ch LocalGL2.Kirillov.finite_Qm LocalGL2.Kirillov.addCommGroup_additive_Qm LocalGL2.Kirillov.decidableEq_Ch LocalGL2.Kirillov.finite_additive_Qm instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LocalGL2.Kirillov.zG_coe LocalGL2.Kirillov.wG_coe LocalGL2.Kirillov.dg_coe LocalGL2.Kirillov.rT_apply LocalGL2.Kirillov.rT_one AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec
@@ -116,13 +99,13 @@ theorem det_upperUnipotent3 (x y z : A) : Matrix.GeneralLinearGroup.det (upperUn
 theorem law_twist (ψ : AddChar A ℂ) (η : Aˣ →* ℂˣ) (W : GL (Fin 3) A → ℂ) (hW : IsGL3PsiWhittakerFn ψ W) :
     IsGL3PsiWhittakerFn ψ (fun g => ((η (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * W g) := by
   intro x y z g
-  simp only [map_mul, det_upperUnipotent3, one_mul, hW x y z g, Units.val_one]
+  simp only [map_mul, det_upperUnipotent3, one_mul, hW x y z g]
   ring
 
 theorem det_scalar3 (t : Aˣ) :
     Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.scalar (Fin 3) t) = t ^ 3 := by
   refine Units.ext ?_
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.GeneralLinearGroup.scalar, Matrix.det_diagonal,
+  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_diagonal,
     Fin.prod_univ_three, pow_succ, mul_assoc]
 
 theorem central_twist (ω₃ η : Aˣ →* ℂˣ) (W : GL (Fin 3) A → ℂ)
@@ -133,14 +116,13 @@ theorem central_twist (ω₃ η : Aˣ →* ℂˣ) (W : GL (Fin 3) A → ℂ)
         (((ω₃ * η ^ 3) t : ℂˣ) : ℂ) *
           (fun g : GL (Fin 3) A => ((η (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * W g) h := by
   intro t h
-  simp only [map_mul, det_scalar3, map_pow, hW t h, MonoidHom.mul_apply, MonoidHom.pow_apply, Units.val_mul,
-    Units.val_pow_eq_pow_val]
+  simp only [map_mul, det_scalar3, map_pow, hW t h, MonoidHom.mul_apply, MonoidHom.pow_apply, Units.val_mul]
   ring
 
 theorem det_iotaGL (g : GL (Fin 2) A) :
     Matrix.GeneralLinearGroup.det (iotaGL g) = Matrix.GeneralLinearGroup.det g := by
   refine Units.ext ?_
-  simp [Matrix.GeneralLinearGroup.val_det_apply, coe_iotaGL, embedMat2, Matrix.det_fin_three, Matrix.det_fin_two]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, embedMat2, Matrix.det_fin_three, Matrix.det_fin_two]
 
 theorem det_transposeInv3 (x : GL (Fin 3) A) :
     Matrix.GeneralLinearGroup.det (transposeInv3 x) = (Matrix.GeneralLinearGroup.det x)⁻¹ := by
@@ -165,7 +147,7 @@ theorem det_transposeInvN2 (g : GL (Fin 2) A) :
 theorem det_w0_mul_transposeInvN (w₀p g : GL (Fin 2) A) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) A) = !![0, 1; 1, 0]) :
     Matrix.GeneralLinearGroup.det (w₀p * transposeInvN (Fin 2) g) = -(Matrix.GeneralLinearGroup.det g)⁻¹ := by
   have hw : Matrix.GeneralLinearGroup.det w₀p = -1 :=
-    Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, hw₀p, Matrix.det_fin_two])
+    Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, hw₀p])
   rw [map_mul, hw, det_transposeInvN2, neg_one_mul]
 
 end Glue
@@ -209,14 +191,14 @@ theorem scalar_mem_congruenceK1 (p : HeightOneSpectrum (𝓞 ℚ)) (f : ℕ) (u 
     intro w hw i j
     by_cases hij : i = j
     · subst hij
-      simp [Matrix.GeneralLinearGroup.scalar, hw]
-    · simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply_ne _ hij]
+      simp [hw]
+    · simp [Matrix.diagonal_apply_ne _ hij]
   refine ⟨⟨hval u hv, ?_⟩, ?_, ?_, ?_⟩
   · rw [← map_inv]
     exact hval u⁻¹ hvinv
-  · simp [Matrix.GeneralLinearGroup.scalar]
-  · simp [Matrix.GeneralLinearGroup.scalar]
-  · simpa [Matrix.GeneralLinearGroup.scalar] using hsub
+  · simp
+  · simp
+  · simpa using hsub
 
 theorem smooth_of_congruenceK1 {p : HeightOneSpectrum (𝓞 ℚ)} (f : ℕ) (W : LocalGL3 p → ℂ)
     (hK1 : ∀ k ∈ congruenceK1 (𝓞 ℚ) ℚ p f, ∀ g : LocalGL3 p, W (g * k) = W g) :
@@ -245,7 +227,7 @@ theorem scalar3_mul_comm (t : Aˣ) (g : GL (Fin 3) A) :
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul]
   ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, mul_comm]
+  simp [mul_comm]
 
 end Glue3
 
@@ -264,8 +246,8 @@ theorem valued_scalar_sub_one_le (p : HeightOneSpectrum (𝓞 ℚ)) (d : ℕ) (u
     · exact h
   by_cases hij : i = j
   · subst hij
-    simpa [Matrix.GeneralLinearGroup.scalar] using hsub
-  · simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply_ne _ hij, Matrix.one_apply_ne hij]
+    simpa using hsub
+  · simp [Matrix.diagonal_apply_ne _ hij, Matrix.one_apply_ne hij]
 
 end PSEqualIntegralsAssembly
 
@@ -469,7 +451,7 @@ theorem solution
         (((ξ (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ) * ((χ (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ)⁻¹) *
         (((ξ (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((χ (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ)⁻¹) := by
     intro x h
-    simp only [map_mul, Units.val_mul, mul_inv]
+    simp only [map_mul, Units.val_mul]
     ring
   have he_ne : ∀ x : LocalGL3 p,
       ((ξ (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ) * ((χ (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ)⁻¹ ≠ 0 :=

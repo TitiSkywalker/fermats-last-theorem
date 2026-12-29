@@ -1,9 +1,12 @@
-import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
-import Theorems.Thm_FrobeniusDensity_idealSum_ne_top
-import Theorems.Thm_FrobeniusDensity_primeSum_eq_degOneSum_add
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import P2M.Util
-import Mathlib.NumberTheory.RamificationInertia.Basic
+module
+public import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
+public import Theorems.Thm_FrobeniusDensity_primeSum_eq_degOneSum_add
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_degOneSum_add_log_isBigO
 
 set_option autoImplicit false

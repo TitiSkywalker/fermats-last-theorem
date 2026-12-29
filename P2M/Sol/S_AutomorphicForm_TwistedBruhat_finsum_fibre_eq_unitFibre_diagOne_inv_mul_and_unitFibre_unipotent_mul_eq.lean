@@ -1,12 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_finsum_fibre_eq_unitFibre_diagOne_inv_mul_and_unitFibre_unipotent_mul_eq
 
 set_option autoImplicit false
@@ -46,7 +47,7 @@ theorem diagOne_inv_mul_unipotentGL2 (u : Aˣ) (q : A) :
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Matrix.mul_apply,
     Fin.sum_univ_two, Fin.sum_univ_two, diagOne_coe_apply, diagOne_coe_apply, diagOne_coe_apply, diagOne_coe_apply,
     unipotentGL2_coe, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [mul_comm]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem diagOne_mul_mul_diagOne_apply (e f : Aˣ) (δ : GL (Fin 2) A) (i j : Fin 2) :
     ((diagOne e * δ * diagOne f : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j =
@@ -397,7 +398,7 @@ theorem isAddFundamentalDomain_smul (e : Lˣ) {X : Set (AdeleRing (𝓞 L) L)}
   rw [← hfimg]
   refine hX.image_of_equiv f ?_ (prinMul L e) fun g x => ?_
   · have hsymm : (f.symm : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = fun q => E • q := by
-      funext q; simp [hf, MulAction.toPerm_symm_apply, inv_inv]
+      funext q; simp [hf, MulAction.toPerm_symm_apply]
     rw [hsymm]
     exact (measurePreserving_smul_of_distribHaarChar_eq_one hE1).quasiMeasurePreserving
   · show E⁻¹ • ((prinMul L e g : AdeleRing (𝓞 L) L) + x) = (g : AdeleRing (𝓞 L) L) + E⁻¹ • x

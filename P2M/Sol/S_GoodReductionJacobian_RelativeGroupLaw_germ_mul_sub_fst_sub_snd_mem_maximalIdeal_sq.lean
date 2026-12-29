@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import Theorems.Thm_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+public import Theorems.Thm_AlgebraicGeometry_maximalIdeal_stalk_pullback_eq_map_stalkMap_fst_sup_map_stalkMap_snd_of_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_germ_mul_sub_fst_sub_snd_mem_maximalIdeal_sq
 
 set_option autoImplicit false
@@ -177,7 +182,7 @@ lemma germ_eq_zero_of_mem_maximalIdeal_of_field (q : Spec (CommRingCat.of k))
       (stalkClosedPointIso (CommRingCat.of k)).commRingCatIsoToRingEquiv.toMulEquiv
   rw [IsLocalRing.isField_iff_maximalIdeal_eq] at hF
   rw [hF] at hs
-  simpa using hs
+  exact hs
 
 end SpecField
 

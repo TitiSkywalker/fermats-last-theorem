@@ -1,15 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Theorems.Thm_AutomorphicForm_centralizer_secondCountableTopology_locallyCompactSpace_and_exists_glArch_finComponent_localIntegralSet_isOpen_surjective_isCompact_restrictedProduct
-import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_centralizer_secondCountableTopology_locallyCompactSpace_and_exists_glArch_finComponent_localIntegralSet_isOpen_surjective_isCompact_restrictedProduct
+public import Theorems.Thm_AutomorphicForm_glArch_centralScalar_mul_diagUnits2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_map_subtypeVal_centralizer_eq_and_map_conj_adelicWeyl_eq_of_forall_integral_eq_mul_integral_prod
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -97,7 +98,7 @@ theorem diagUnits2_mem_centralizer (γ : GL (Fin 2) A)
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h01, mul_comm]
+    simp [Matrix.mul_apply, h10, h01, mul_comm]
 
 theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 p.2 := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -105,8 +106,8 @@ theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 
     fin_cases i <;> fin_cases j
     · simp
       exact Units.continuous_val.comp continuous_fst
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
     · simp
       exact Units.continuous_val.comp continuous_snd
   · refine continuous_matrix fun i j => ?_
@@ -167,7 +168,7 @@ theorem val_centralScalar_mul_diagUnits2 (z a b : (AdeleRing (𝓞 K) K)ˣ) :
   rw [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.centralScalar, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal_apply]
+    simp [AutomorphicForm.centralScalar, Fin.sum_univ_two, Matrix.diagonal_apply]
 
 theorem gamma_entries (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ) :
     ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.centralScalar (𝓞 K) K z * diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1) : GL (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 0 = 0 ∧
@@ -176,8 +177,7 @@ theorem gamma_entries (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ) :
       ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.centralScalar (𝓞 K) K z * diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1) : GL (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) 1 1 =
       AdelicLevel.adeleArch (𝓞 K) K (z : AdeleRing (𝓞 K) K) *
         AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K) - 1) := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [glArch_apply, val_centralScalar_mul_diagUnits2, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, map_zero]
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [glArch_apply, val_centralScalar_mul_diagUnits2, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, map_zero]
   rw [← map_mul, ← map_sub, mul_sub, mul_one, Units.val_one, mul_one, Units.coe_map, MonoidHom.coe_coe]
 
 theorem isUnit_gamma_sub (u : Kˣ) (hu1 : (u : K) ≠ 1) (z : (AdeleRing (𝓞 K) K)ˣ) :
@@ -203,7 +203,7 @@ theorem diagUnits2_injective : Function.Injective (fun p : Aˣ × Aˣ => diagUni
   intro p q h
   have h00 := congrArg (fun g : GL (Fin 2) A => (g : Matrix (Fin 2) (Fin 2) A) 0 0) h
   have h11 := congrArg (fun g : GL (Fin 2) A => (g : Matrix (Fin 2) (Fin 2) A) 1 1) h
-  simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val',
+  simp only [Matrix.of_apply, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at h00 h11
   exact Prod.ext (Units.ext h00) (Units.ext h11)
 
@@ -518,7 +518,7 @@ theorem solution
       rw [mul_inv_eq_iff_eq_mul]
       apply Units.ext
       ext i j
-      simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hwval, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+      simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hwval]
       fin_cases i <;> fin_cases j <;> simp
     have hcont : Continuous fun x : GL (Fin 2) (InfiniteAdeleRing K) => w * x * w⁻¹ :=
       (continuous_const.mul continuous_id).mul continuous_const

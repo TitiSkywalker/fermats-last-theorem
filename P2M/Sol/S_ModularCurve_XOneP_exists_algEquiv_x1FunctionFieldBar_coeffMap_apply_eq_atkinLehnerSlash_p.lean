@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
 
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_qExpFunctionFieldC_coeffMap_apply_eq_of_slash_heckeDiagMatrix
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_smul_atkinLehnerSlash_gamma1_mul
-import P2M.Util
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_qExpFunctionFieldC_coeffMap_apply_eq_of_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularCurve_exists_sum_smul_eq_smul_atkinLehnerSlash_gamma1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_algEquiv_x1FunctionFieldBar_coeffMap_apply_eq_atkinLehnerSlash_p
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ModularCurve.IntegralWeightOneForm.mk.injEq ModularCurve.IntegralWeightOneForm.mk.sizeOf_spec ModularCurve.IgusaCover.IgusaDiamondData.mk.sizeOf_spec ModularCurve.IgusaCover.coe_incl ModularCurve.IgusaCover.IgusaDiamondData.mk.injEq
@@ -43,7 +48,7 @@ theorem Wfun_Wfun_of_mul_eq_scalar {p : ℕ} [NeZero p] (γ γ' : SL(2, ℤ)) (u
     (k : ℤ) (h : ℍ → ℂ) : Wfun p γ' k (Wfun p γ k h) = ((p : ℂ) ^ k)⁻¹ • h := by
   have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne p)
   have hdet : (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val = (u : ℝ) * u := by
-    simp [Matrix.GeneralLinearGroup.scalar, sq]
+    simp [sq]
   have hdetpos : 0 < (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val := by
     rw [hdet, hu]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p) |> fun h => Nat.mul_pos h h
   rw [Wfun_eq_smul_slash γ, Wfun_smul, Wfun_eq_smul_slash γ', ← SlashAction.slash_mul, hmat]
@@ -167,7 +172,7 @@ theorem solution
     rw [Matrix.GeneralLinearGroup.scalar, Units.coe_map]
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, ModularForm.val_heckeDiagMatrix hp0,
-        TBODY.pUnit, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply, hγ, hγ'] <;>
+        TBODY.pUnit, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply, hγ, hγ'] <;>
       first | ring1 | linear_combination (p : ℝ) * hrelR
   have hmat' : ((γ' : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix p) * ((γ : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix p)
       = Matrix.GeneralLinearGroup.scalar (Fin 2) (TBODY.pUnit p) := by
@@ -176,7 +181,7 @@ theorem solution
     rw [Matrix.GeneralLinearGroup.scalar, Units.coe_map]
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.scalar_apply, ModularForm.val_heckeDiagMatrix hp0,
-        TBODY.pUnit, Matrix.SpecialLinearGroup.toGL, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply, hγ, hγ'] <;>
+        TBODY.pUnit, Matrix.SpecialLinearGroup.map, Units.val_mul, Matrix.natCast_apply, hγ, hγ'] <;>
       first | ring1 | linear_combination (p : ℝ) * hrelR
   have hu : ((TBODY.pUnit p : ℝˣ) : ℝ) = p := rfl
   have hcomp : ∀ (k : ℤ) (h : UpperHalfPlane → ℂ),

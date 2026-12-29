@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le
-import Theorems.Thm_MeasureTheory_measure_setOf_exists_mem_le_mul_of_forall_closedBall
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le
+public import Theorems.Thm_MeasureTheory_measure_setOf_exists_mem_le_mul_of_forall_closedBall
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le_mul_volume
 
 open MeasureTheory Metric
@@ -15,7 +20,7 @@ theorem solution {n : ℕ} (c : ℂ → Fin n → ℂ)
 
   have hset0 : {b : Fin n → ℂ | b ∈ Metric.ball 0 1 ∧ ∃ z ∈ S, ∑ j, b j * c z j = 0}
       = {b : Fin n → ℂ | ∃ z ∈ S, b ∈ Metric.ball 0 1 ∧ ∑ j, b j * c z j = 0} := by
-    ext b; simp only [Set.mem_setOf_eq]; aesop
+    ext b; simp only [Set.mem_setOf_eq]; tauto
   rw [hset0]
   refine MeasureTheory.measure_setOf_exists_mem_le_mul_of_forall_closedBall volume volume
     (fun (b : Fin n → ℂ) (y : ℂ) => b ∈ Metric.ball 0 1 ∧ ∑ j, b j * c y j = 0) S _ ?_ ?_
@@ -39,7 +44,7 @@ theorem solution {n : ℕ} (c : ℂ → Fin n → ℂ)
 
   have hset : {b : Fin n → ℂ | ∃ y ∈ Metric.closedBall x ρ, b ∈ Metric.ball 0 1 ∧ ∑ j, b j * c y j = 0}
       = {b : Fin n → ℂ | b ∈ Metric.ball 0 1 ∧ ∃ y ∈ Metric.closedBall x ρ, ∑ j, b j * c y j = 0} := by
-    ext b; simp only [Set.mem_setOf_eq]; aesop
+    ext b; simp only [Set.mem_setOf_eq]; tauto
   rw [hset]
   refine (Complex.volume_ball_inter_exists_sum_mul_eq_zero_le c x (Metric.closedBall x ρ) hcx
     (δ := L * ρ) fun y hy => ?_).trans ?_

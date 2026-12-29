@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_inducedE3_eq_neg_one_pow_mul_finprod_of_not_isRamifiedIn_of_finrank_eq_three
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_inducedE3_eq_neg_one_pow_mul_finprod_of_not_isRamifiedIn_of_finrank_eq_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

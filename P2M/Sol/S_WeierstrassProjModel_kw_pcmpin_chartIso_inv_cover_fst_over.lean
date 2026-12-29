@@ -1,6 +1,11 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.Pullbacks
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_pcmpin_chartIso_inv_cover_fst_over
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem aux_liftAddMor_fst (i j : Fin 3) :
       = Spec.map (CommRingCat.ofHom
           (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := 𝒜 i) (B := 𝒜 j)))
           ≫ (coverE).f i := by
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
+  simp only [kwProjPullbackOpenCoverCR]
   erw [pullback.lift_fst]
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ (coverE).f i) (aux_chartIso_inv_fst W i j))

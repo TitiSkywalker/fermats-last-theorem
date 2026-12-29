@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_specializes_fst_eq_snd_eq_of_specializes_snd
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem main
       (by rw [hr, Category.comp_id]) (by rw [Category.comp_id, Category.id_comp])
     rw [h]
     ext q
-    simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq, ιa, Scheme.range_fromSpecResidueField,
+    simp only [Set.mem_preimage, Set.mem_setOf_eq, ιa, Scheme.range_fromSpecResidueField,
       Set.mem_singleton_iff]
     constructor
     · exact fun h => h.1

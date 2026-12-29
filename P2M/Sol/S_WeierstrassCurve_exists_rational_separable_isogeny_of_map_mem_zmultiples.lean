@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluQuotientMap
-import Definitions.Def_WeierstrassCurve_VeluPointMap
-import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_exists_veluPointHom_oddOrderSummingSet
-import Theorems.Thm_WeierstrassCurve_veluQuotient_oddOrderSummingSet_discriminant_ne_zero_of_addOrderOf_eq
-import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluQuotientMap
+public import Definitions.Def_WeierstrassCurve_VeluPointMap
+public import Definitions.Def_WeierstrassCurve_OddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_exists_veluPointHom_oddOrderSummingSet
+public import Theorems.Thm_WeierstrassCurve_isOddVeluSet_oddOrderSummingSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_rational_separable_isogeny_of_map_mem_zmultiples
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
@@ -216,7 +220,7 @@ theorem prod_comp_eq {M : Type*} [CommMonoid M] (g : k → M) :
 
 theorem map_D : (D Xs).map (σ : k →+* k) = D Xs := by
   rw [D, Polynomial.map_prod]
-  simp only [Polynomial.map_sub, map_X, map_C, RingHom.coe_coe]
+  simp only [Polynomial.map_sub, map_X, map_C]
   exact prod_comp_eq σ Xs hXs fun ξ => X - C ξ
 
 theorem map_E (ξ : k) : (E Xs ξ).map (σ : k →+* k) = E Xs (σ ξ) := by
@@ -268,7 +272,7 @@ def AF : F[X] :=
 
 theorem veluT_bc (ξ η : k) : (W.baseChange k).veluT ξ η = aeval ξ (tF W) := by
   rw [veluT_eq]
-  simp [tF, baseChange, b₂, b₄, map_ofNat]
+  simp [tF, baseChange, b₂, map_ofNat]
 
 theorem veluU_bc {ξ η : k} (h : (W.baseChange k).toAffine.Equation ξ η) :
     (W.baseChange k).veluU ξ η = aeval ξ W.Ψ₂Sq := by
@@ -282,7 +286,7 @@ theorem veluA_bc {ξ η : k} (h : (W.baseChange k).toAffine.Equation ξ η) :
           (W.baseChange k).veluGx ξ η * (W.baseChange k).veluGy ξ η) = aeval ξ (AF W) := by
   rw [Affine.equation_iff] at h
   simp only [baseChange, toAffine, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆] at h
-  simp [AF, veluT, veluU, veluGx, veluGy, baseChange, map_ofNat]
+  simp [AF, veluT, veluU, veluGx, veluGy, map_ofNat]
   linear_combination 2 * algebraMap F k W.a₁ * h
 
 end Curve

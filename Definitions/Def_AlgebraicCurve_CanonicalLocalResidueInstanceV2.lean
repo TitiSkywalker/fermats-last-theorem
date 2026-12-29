@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_PlaceCompletion
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_PlaceCompletion
+public import Definitions.Def_AlgebraicCurve_WeilOfKaehler
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -346,11 +352,11 @@ theorem ord_uniformizer_pow (n : ℕ) : v.ord (v.uniformizer ^ n) = (n : ℤ) :=
 
 theorem coe_poleSubmodule_zero :
     (v.poleSubmodule 0 : Set F) = (v.toValuationSubring : Set F) := by
-  ext f; simp [mem_poleSubmodule]
+  ext f; simp
 
 @[simp]
 theorem poleSubmodule_one : v.poleSubmodule 1 = v.simplePoleSubmodule := by
-  ext f; simp [mem_poleSubmodule, mem_simplePoleSubmodule]
+  ext f; simp [mem_simplePoleSubmodule]
 
 theorem mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
     f ∈ v.poleSubmodule n ↔ -(n : ℤ) ≤ v.ord f := by
@@ -1281,8 +1287,7 @@ theorem residueFieldAdjoinRootEquiv_root {ᾱ : v.ResidueField} (hint : IsIntegr
     residueFieldAdjoinRootEquiv v hint htop (AdjoinRoot.root (minpoly K ᾱ)) = ᾱ := by
   have hgen := adjoinRootEquivAdjoin_apply_root K hint
 
-  simp only [residueFieldAdjoinRootEquiv, AlgEquiv.trans_apply, hgen,
-    IntermediateField.topEquiv_apply]
+  simp only [residueFieldAdjoinRootEquiv, AlgEquiv.trans_apply, hgen]
   exact AdjoinSimple.coe_gen K ᾱ
 
 end GenericIso
@@ -1512,7 +1517,7 @@ theorem ker_residueHat (v : Place K F) :
       rw [AdicCompletion.pow_smul_top_eq_ker_eval (maximalIdeal_fg v)]
       exact LinearMap.mem_ker.mpr h3
     rw [pow_one, Ideal.smul_top_eq_map] at h6
-    simpa using h6
+    exact h6
   · rw [Ideal.map_le_iff_le_comap]
     intro a ha
     rw [Ideal.mem_comap, RingHom.mem_ker, lg37_residueHat_algebraMap]

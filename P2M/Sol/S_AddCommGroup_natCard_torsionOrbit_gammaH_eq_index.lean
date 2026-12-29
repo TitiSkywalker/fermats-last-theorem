@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_natCard_torsionOrbit_gammaH_eq_index
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ abbrev XH (A : Type*) [AddCommGroup A] (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Typ
 theorem image_orb {B : Type*} [AddCommGroup B] (m : A →+ B) (P : A) :
     m '' orb H P = orb H (m P) := by
   ext W
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image]
   constructor
   · rintro ⟨T, ⟨u, hu, rfl⟩, rfl⟩
     exact ⟨u, hu, by rw [map_nsmul]⟩

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+public import Theorems.Thm_Polynomial_log_norm_coeff_le_logMahlerMeasure_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_absLogHeight_coeff_le_sum_roots
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ lemma mwb1_mahlerMeasure_prod {ι : Type*} (t : Finset ι) (f : ι → Polynomia
     (∏ i ∈ t, f i).mahlerMeasure = ∏ i ∈ t, (f i).mahlerMeasure := by
   classical
   induction t using Finset.induction_on with
-  | empty => simp [Polynomial.mahlerMeasure_one]
+  | empty => simp
   | insert a t ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha, Polynomial.mahlerMeasure_mul, ih]
 

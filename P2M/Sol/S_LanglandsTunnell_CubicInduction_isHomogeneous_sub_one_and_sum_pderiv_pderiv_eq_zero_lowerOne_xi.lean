@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isHomogeneous_sub_one_and_sum_pderiv_pderiv_eq_zero_lowerOne_xi
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem pderiv_comm (i j : Fin 3) (p : R3) :
     split_ifs <;> simp
   have h2 := congrArg (fun D : Derivation ℂ R3 R3 => D p) h
   simp only [Derivation.commutator_apply] at h2
-  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
+  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := h2
   exact sub_eq_zero.mp h3
 
 theorem ne01 : (0 : Fin 3) ≠ 1 := by decide
@@ -71,7 +77,7 @@ theorem Lap_X_mul (c : Fin 3) (q : R3) : Lap (X c * q) = X c * Lap q + C 2 * pde
   rcases hc with rfl | rfl | rfl <;>
   · simp only [Lap_eq, pderiv_mul, pderiv_X_self, pderiv_X_of_ne ne01, pderiv_X_of_ne ne10,
       pderiv_X_of_ne ne02, pderiv_X_of_ne ne20, pderiv_X_of_ne ne12, pderiv_X_of_ne ne21,
-      map_add, map_zero, Derivation.map_one_eq_zero, pderiv_one, zero_mul, one_mul, zero_add,
+      map_add, map_zero, pderiv_one, zero_mul, one_mul, zero_add,
       add_zero, map_ofNat]
     ring
 
@@ -207,5 +213,4 @@ theorem solution
           (((d : ℕ) : ℂ) - ((a : ℕ) : ℂ)) / 2) *
           (MvPolynomial.X c * MvPolynomial.pderiv b (MvPolynomial.pderiv d (M a b)))
     (lower₁ (Ξ ν p)).IsHomogeneous (ℓ - 1) ∧
-      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i (lower₁ (Ξ ν p)))) = 0 := by
-  exact WsC.L1H.main ν ℓ p hp hharm
+      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i (lower₁ (Ξ ν p)))) = 0 := WsC.L1H.main ν ℓ p hp hharm

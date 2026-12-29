@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.Trace.Basic
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
+module
+public import Mathlib.RingTheory.Trace.Basic
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

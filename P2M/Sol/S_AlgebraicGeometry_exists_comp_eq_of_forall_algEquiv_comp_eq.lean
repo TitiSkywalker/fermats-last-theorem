@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_of_forall_algEquiv_comp_eq
 set_option autoImplicit false
 
@@ -29,7 +35,7 @@ theorem solution
   have hfix' : ∀ a, ∃ b : K, algebraMap K L b = ψ.hom a := fun a =>
     hfix _ fun σ => by
       have := congrArg (fun φ : Y.residueField x ⟶ CommRingCat.of L => φ.hom a) (hψ σ)
-      simpa using this
+      exact this
   choose q hq using hfix'
   have hinj := (algebraMap K L).injective
   let ψ₀ : Y.residueField x →+* K :=

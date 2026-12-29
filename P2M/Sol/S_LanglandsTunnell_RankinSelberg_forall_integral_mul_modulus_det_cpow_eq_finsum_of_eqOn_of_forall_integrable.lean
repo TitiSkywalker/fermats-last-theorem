@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
 
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_integral_mul_modulus_det_cpow_eq_finsum_of_eqOn_of_forall_integrable
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -23,7 +28,7 @@ theorem norm_natCast_cpow_real (n : ℕ) (hn : 0 < n) (ℓ : ℤ) (σ : ℝ) :
   have h : ((n : ℝ) : ℂ) = (n : ℂ) := by push_cast; rfl
   rw [← h, Complex.norm_cpow_eq_rpow_re_of_pos (by exact_mod_cast hn)]
   congr 1
-  simp [Complex.mul_re]
+  simp
 
 theorem eq_zero_of_forall_tsum_cpow_mul_eq_zero (n : ℕ) (hn : 1 < n) (d : ℤ → ℂ) (ℓ₀ : ℤ) (hd : ∀ ℓ : ℤ, ℓ < ℓ₀ → d ℓ = 0)
     (σ₀ : ℝ)
@@ -276,7 +281,7 @@ theorem pullDown (μ₂ : Measure G) (f : G → ℂ) (τ : ℂ) (B : ℤ)
 
   have habs : ∀ σ : ℝ, σu < σ → Summable (fun ℓ : ℤ => ‖(N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * c ℓ‖) := by
     intro σ hσ
-    have hI := hint (σ : ℂ) (by simpa using hσ)
+    have hI := hint (σ : ℂ) (hσ)
     have hIn := hI.norm
     have hparts := hasSum_integral_iUnion (μ := μ₂) (f := fun g : G =>
         ‖f g * ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ ((σ : ℂ) + τ)‖)
@@ -333,11 +338,11 @@ theorem pullDown (μ₂ : Measure G) (f : G → ℂ) (τ : ℂ) (B : ℤ)
     · have hσu : σu < σ := lt_of_le_of_lt (le_max_left _ _) hσ
       have hσ2 : σ₂ < σ := lt_of_le_of_lt (le_max_right _ _) hσ
       have h1 : ∑' ℓ : ℤ, (N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * c ℓ = ∑ᶠ i : ℤ, (N : ℂ) ^ (-(i : ℂ) * (σ : ℂ)) * a i := by
-        rw [(hsum (σ : ℂ) (by simpa using hσu)).tsum_eq]
-        exact h (σ : ℂ) (by simpa using hσ2)
+        rw [(hsum (σ : ℂ) (hσu)).tsum_eq]
+        exact h (σ : ℂ) (hσ2)
       have h2 : ∑ᶠ i : ℤ, (N : ℂ) ^ (-(i : ℂ) * (σ : ℂ)) * a i = ∑' i : ℤ, (N : ℂ) ^ (-(i : ℂ) * (σ : ℂ)) * a i :=
         (tsum_eq_finsum (hfinN (σ : ℂ))).symm
-      have hcS : Summable fun ℓ : ℤ => (N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * c ℓ := (hsum (σ : ℂ) (by simpa using hσu)).summable
+      have hcS : Summable fun ℓ : ℤ => (N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * c ℓ := (hsum (σ : ℂ) (hσu)).summable
       calc ∑' ℓ : ℤ, (N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * (c ℓ - a ℓ)
           = ∑' ℓ : ℤ, ((N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * c ℓ - (N : ℂ) ^ (-(ℓ : ℂ) * (σ : ℂ)) * a ℓ) := by
             congr 1; funext ℓ; ring

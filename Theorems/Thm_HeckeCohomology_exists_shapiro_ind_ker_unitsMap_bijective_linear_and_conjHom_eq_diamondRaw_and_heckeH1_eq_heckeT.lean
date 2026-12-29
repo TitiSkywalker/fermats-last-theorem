@@ -1,9 +1,15 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import P2M.Util
-import P2M.Sol.S_HeckeCohomology_exists_shapiro_ind_ker_unitsMap_bijective_linear_and_conjHom_eq_diamondRaw_and_heckeH1_eq_heckeT
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import P2M.Util
+public import P2M.Sol.S_HeckeCohomology_exists_shapiro_ind_ker_unitsMap_bijective_linear_and_conjHom_eq_diamondRaw_and_heckeH1_eq_heckeT
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

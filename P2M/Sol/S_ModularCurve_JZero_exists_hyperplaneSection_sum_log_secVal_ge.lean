@@ -1,99 +1,81 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_ModularCurve_JZeroNaiveHeight
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_CycleChowForm
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_RiemannRochRows
-import Definitions.Def_ModularCurve_CuspSpace
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_inv
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_map_eq_of_comap_eq
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_exists_place_laurentBaseChange_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_AlgebraicCurve_Place_ord_nonneg_of_mem
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
-import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_lSpace_mapDomain_subset_span_image_lSpace_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
-import Theorems.Thm_AnalyticOnNhd_integrableOn_log_norm_ball
-import Theorems.Thm_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
-import Theorems.Thm_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq
-import Theorems.Thm_Complex_exists_grid_reProdIm
-import Theorems.Thm_Complex_exists_lipschitzWith_divided_minor
-import Theorems.Thm_Complex_exists_mul_norm_sub_le_iSup_norm_minor_of_wedge_deriv_ne_zero
-import Theorems.Thm_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le
-import Theorems.Thm_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le_mul_volume
-import Theorems.Thm_Complex_volume_ball_inter_norm_sum_mul_le
-import Theorems.Thm_MeasureTheory_exists_mem_le_of_setAverage_chain
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_analyticAt_eventuallyEq_realize
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_pt_eq_of_mem
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_pt_eq_pt_iff
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_two_mul_ramification_eq_card_stabilizer
-import Theorems.Thm_ModularCurve_CuspSpace_conj_T_zpow_mem_Gamma0_iff
-import Theorems.Thm_ModularCurve_CuspSpace_sum_cuspWidth_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_JZero_chordVec_ne_zero_of_ne
-import Theorems.Thm_ModularCurve_JZero_sum_toNat_hyperplaneSection_eq_embDegree
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_ModularCurve_coeffMap_mem_laurentBaseChange_of_ringHom
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_essFiniteType_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_exists_algHom_slot_mul_qExpansion_slash_eq
-import Theorems.Thm_ModularCurve_exists_complexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_exists_modularForm_realize_eventuallyEq_div
-import Theorems.Thm_ModularCurve_exists_ord_add_embDivisor_eq_zero
-import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
-import Theorems.Thm_ModularCurve_functionFieldRiemannRoch_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_genus_eq_genusFF_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_hasSum_jq_qParam
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul_laurent
-import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_realize_eq_div
-import Theorems.Thm_ModularCurve_sum_neg_ord_jBar_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularGroup_exists_finset_box_or_cusp
-import Theorems.Thm_RingHom_exists_mem_forall_mem_range_of_isOpen
-import Theorems.Thm_UpperHalfPlane_cayley_smul_eq_mul_cayley
-import Theorems.Thm_UpperHalfPlane_periodic_comp_smul_of_conj_T_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_ModularCurve_JZeroNaiveHeight
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_AlgebraicCurve_CycleChowForm
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_RiemannRochRows
+public import Definitions.Def_ModularCurve_CuspSpace
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_inv
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_map_eq_of_comap_eq
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_exists_place_laurentBaseChange_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_ell_eq_zero_of_degree_neg
+public import Theorems.Thm_AlgebraicCurve_exists_D_ne_zero
+public import Theorems.Thm_AlgebraicCurve_genusFF_eq_of_constantFieldExtension_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
+public import Theorems.Thm_AnalyticOnNhd_integrableOn_log_norm_ball
+public import Theorems.Thm_AnalyticOnNhd_log_norm_sub_mul_le_setAverage_ball
+public import Theorems.Thm_Complex_exists_analyticOnNhd_comp_pow_of_forall_mul_eq
+public import Theorems.Thm_Complex_exists_grid_reProdIm
+public import Theorems.Thm_Complex_exists_lipschitzWith_divided_minor
+public import Theorems.Thm_Complex_exists_mul_norm_sub_le_iSup_norm_minor_of_wedge_deriv_ne_zero
+public import Theorems.Thm_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le
+public import Theorems.Thm_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le_mul_volume
+public import Theorems.Thm_MeasureTheory_exists_mem_le_of_setAverage_chain
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_analyticAt_eventuallyEq_realize
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_pt_eq_of_mem
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_pt_eq_pt_iff
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_two_mul_ramification_eq_card_stabilizer
+public import Theorems.Thm_ModularCurve_CuspSpace_conj_T_zpow_mem_Gamma0_iff
+public import Theorems.Thm_ModularCurve_CuspSpace_sum_cuspWidth_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_JZero_chordVec_ne_zero_of_ne
+public import Theorems.Thm_ModularCurve_JZero_sum_toNat_hyperplaneSection_eq_embDegree
+public import Theorems.Thm_ModularCurve_degree_canonicalDivisorOf_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_exists_algHom_slot_mul_qExpansion_slash_eq
+public import Theorems.Thm_ModularCurve_exists_complexPlaceDictionary
+public import Theorems.Thm_ModularCurve_exists_ord_add_embDivisor_eq_zero
+public import Theorems.Thm_ModularCurve_exists_slot_of_isCusp
+public import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_sum_neg_ord_jBar_eq_dedekindPsi
+public import Theorems.Thm_ModularGroup_exists_finset_box_or_cusp
+public import Theorems.Thm_RingHom_exists_mem_forall_mem_range_of_isOpen
+public import Theorems.Thm_UpperHalfPlane_cayley_smul_eq_mul_cayley
+public import Theorems.Thm_UpperHalfPlane_periodic_comp_smul_of_conj_T_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_hyperplaneSection_sum_log_secVal_ge
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen
@@ -5232,7 +5214,7 @@ theorem chain (h : Setup W F G k S) {δ m_lo m_hi A : ℝ} (hδ : 0 < δ) (hA : 
     show (1 / 9 : ℝ) * volume.real (ball p (3 * δ)) ≤ volume.real (ball p (3 * δ) ∩ Gl (l + 1))
     rw [hv3]
     rw [hv1] at hreal
-    nlinarith
+    linarith
   ·
     have h1 : psiC F G k S p₀ = psi F G k p₀ - S := by
       by_cases hW : p₀ ∈ W
@@ -6377,7 +6359,7 @@ theorem anchor {x : Fin r → FC N} (hx : XData D x) [(CongruenceSubgroup.Gamma0
       have h3 : (10 : ℝ) ≤ Real.exp 1 ^ 3 := by
         have h4 := Real.exp_one_gt_d9
         have h5 : (2.7182818283 : ℝ) ^ 3 ≤ Real.exp 1 ^ 3 := pow_le_pow_left₀ (by norm_num) h4.le 3
-        nlinarith
+        linarith
       calc Real.exp (-2 * Real.pi * z.im / N) ≤ Real.exp (-3) := Real.exp_le_exp.mpr h1
         _ = (Real.exp 1 ^ 3)⁻¹ := by rw [Real.exp_neg, h2]
         _ ≤ 1 / 10 := by
@@ -6417,7 +6399,7 @@ theorem anchor {x : Fin r → FC N} (hx : XData D x) [(CongruenceSubgroup.Gamma0
         _ = (1 - (l : ℝ) / 6) * ‖q₁‖ + (l : ℝ) / 6 * (1 / 2) := by
             rw [abs_of_nonneg (by linarith), abs_of_nonneg hl0]
         _ ≤ (1 - (l : ℝ) / 6) * (1 / 10) + (l : ℝ) / 6 * (1 / 2) := by nlinarith [norm_nonneg q₁]
-        _ ≤ 1 / 2 := by nlinarith
+        _ ≤ 1 / 2 := by linarith
     have hcW : ∀ l ≤ 6, Metric.closedBall (c l) (4 * (1 / 10)) ⊆ Metric.ball (0 : ℂ) 1 := by
       intro l hl q hq
       rw [Metric.mem_closedBall] at hq
@@ -6543,11 +6525,11 @@ theorem good_box {x : Fin r → FC N} (hx : XData D x) [(CongruenceSubgroup.Gamm
       rw [hC]
       have h2 : Ca * (k + 1) + L * (k * (m_hi - m_lo)) ≤ (Ca + (m + n : ℕ) * (m_hi - m_lo)) * (k + 1) := by
         have hL' : (L : ℝ) ≤ (m : ℝ) + n := by exact_mod_cast hL
-        have hko : (k : ℝ) * (m_hi - m_lo) ≤ (m_hi - m_lo) * (k + 1) := by nlinarith [hosc0, hkR]
+        have hko : (k : ℝ) * (m_hi - m_lo) ≤ (m_hi - m_lo) * (k + 1) := by linarith [hosc0, hkR]
         have h3 : (L : ℝ) * (k * (m_hi - m_lo)) ≤ ((m : ℝ) + n) * ((m_hi - m_lo) * (k + 1)) :=
           mul_le_mul hL' hko (mul_nonneg hkR hosc0) (by positivity)
         push_cast
-        nlinarith [h3]
+        linarith [h3]
       have h3 : 0 ≤ Ca * (k + 1) + L * (k * (m_hi - m_lo)) := by positivity
       have h4 : 0 ≤ (Ca + (m + n : ℕ) * (m_hi - m_lo)) * (k + 1) := by positivity
       calc (Ca * (k + 1) + L * (k * (m_hi - m_lo))) * 9 ^ L
@@ -6654,7 +6636,7 @@ theorem bad_volume_box_X {x : Fin r → FC N} (hx : XData D x) [(CongruenceSubgr
         have hnum : Real.pi * (2 * δ) ^ 2 * (C₁ * (k + 1) + k * (m_hi - m_lo))
             ≤ Real.pi * (2 * δ) ^ 2 * ((C₁ + (m_hi - m_lo)) * (k + 1)) := by
           apply mul_le_mul_of_nonneg_left _ (by positivity)
-          nlinarith [mul_nonneg hkR hosc0]
+          linarith [mul_nonneg hkR hosc0]
         have hfin : (M : ℝ) * (Real.pi * (2 * δ) ^ 2 * (C₁ * (k + 1) + k * (m_hi - m_lo)) / lam)
             ≤ (M : ℝ) * (Real.pi * (2 * δ) ^ 2) * (C₁ + (m_hi - m_lo)) * (k + 1) / lam := by
           rw [show (M : ℝ) * (Real.pi * (2 * δ) ^ 2) * (C₁ + (m_hi - m_lo)) * (k + 1) / lam
@@ -6754,7 +6736,7 @@ theorem bad_volume_cusp_X {x : Fin r → FC N} (hx : XData D x) [(CongruenceSubg
     have h1 : -2 * Real.pi * (γ⁻¹ • ph).im / n < Real.log r_a := by
       rw [div_lt_iff₀ hnR]
       rw [hY₀, div_lt_iff₀ (by positivity : (0:ℝ) < 2 * Real.pi)] at him
-      nlinarith [Real.pi_pos]
+      linarith [Real.pi_pos]
     calc Real.exp (-2 * Real.pi * (γ⁻¹ • ph).im / n) < Real.exp (Real.log r_a) := Real.exp_lt_exp.mpr h1
       _ = r_a := Real.exp_log hra0
   have hgenp : ph ∈ GenX D w := (mem_GenX_iff hw.reg ph).mpr hpgen
@@ -6815,7 +6797,7 @@ theorem bad_volume_cusp_X {x : Fin r → FC N} (hx : XData D x) [(CongruenceSubg
         rw [PLBANA.Setup.volumeReal_ball _ hρ₂0.le, hC]
         rw [show Real.pi * ρ₂ ^ 2 * (C₁ + (m_hi - m_lo)) * (k + 1) = Real.pi * ρ₂ ^ 2 * ((C₁ + (m_hi - m_lo)) * (k + 1)) by ring]
         apply mul_le_mul_of_nonneg_left _ (by positivity)
-        nlinarith [mul_nonneg hkR hosc0]
+        linarith [mul_nonneg hkR hosc0]
 
 end GOODH2
 p2m_reactivate "P2MW.S_ModularCurve_JZero_exists_hyperplaneSection_sum_log_secVal_ge.CUSPATLAS"
@@ -8188,7 +8170,7 @@ theorem random_core {ι : Type*} [Fintype ι]
     refine Metric.continuousOn_iff.2 fun z hz ε hε => ⟨ε / (L + 1), by positivity, fun z' hz' hd => ?_⟩
     rw [dist_eq_norm] at hd ⊢
     have h := hLipb z' hz' z hz
-    have h2 : L * ‖z' - z‖ ≤ (L + 1) * ‖z' - z‖ := by nlinarith [norm_nonneg (z' - z)]
+    have h2 : L * ‖z' - z‖ ≤ (L + 1) * ‖z' - z‖ := by linarith [norm_nonneg (z' - z)]
     have h3 : (L + 1) * ‖z' - z‖ < (L + 1) * (ε / (L + 1)) := mul_lt_mul_of_pos_left hd (by linarith)
     rw [mul_div_cancel₀ _ (by linarith : L + 1 ≠ 0)] at h3
     linarith
@@ -9518,7 +9500,7 @@ theorem loc_pkg (D : ComplexPlaceDictionary N) (s : Fin r → FB N) (hs : IsEmbB
           rw [div_lt_iff₀ hwN] at h2
           have e2 : (n : ℝ) = -(⌊z₀.re / N⌋ : ℝ) := by simp [n]
           rw [e1, e2]
-          constructor <;> nlinarith
+          constructor <;> linarith
         have him' : z'.im = z₀.im := by simp [z']
         have hmem : z' ∈ {z : ℂ | 0 ≤ z.re ∧ z.re ≤ N ∧ Ylo g ≤ z.im ∧ z.im ≤ Yhi g} := by
           refine ⟨hre.1, hre.2, ?_, ?_⟩
@@ -9900,7 +9882,7 @@ theorem analyticOrderAt_mob_sub (γ : SL(2, ℤ)) (z : ℍ) :
 theorem linSec_single (s : Fin r → FB N) (i : Fin r) : linSec s (Pi.single i 1) = s i := by
   classical
   unfold linSec
-  rw [Finset.sum_eq_single i (fun j _ hj => by simp [Pi.single_apply, hj])
+  rw [Finset.sum_eq_single i (fun j _ hj => by simp [hj])
     (fun h => absurd (Finset.mem_univ i) h), Pi.single_eq_same, one_smul]
 
 omit [NeZero N] in
@@ -10376,7 +10358,7 @@ theorem off_charts₂ (D : ComplexPlaceDictionary N) (s : Fin r → FB N) (hs : 
       rw [← Real.exp_log (half_pos hρe), Real.exp_le_exp, div_le_iff₀ hw]
       have h3 := hA₂Yr
       rw [hA₂, div_le_iff₀ (by positivity)] at h3
-      nlinarith [Real.pi_pos]
+      linarith [Real.pi_pos]
     refine ⟨Φe, me, Re, Ae, ρe, ρ₁e, Le, mme, Yr, ce, hRe0, hRe1, by positivity, hReA, hReZ,
       fun τ hτ => ⟨?_, hV τ ?_⟩, hce, hval, hρe, hρeR, hρ₁e, hLe, hmme, hnear, hAeYr, hexpYr,
       fun τ τ' hτ hτ' δ hδ heq => hY₀ τ τ' (hY₀Yr.trans_le hτ) (hY₀Yr.trans_le hτ') δ hδ heq⟩
@@ -11589,7 +11571,7 @@ theorem random_good_covector' (D : ComplexPlaceDictionary N) (s : Fin r → FB N
     fun i => e i - (∑ j, evalVec s v j * (evalVec s v p)⁻¹ * e j) * (if i = p then 1 else 0) with ha_def
   have hσa : ∀ i, σ (a i) = pencilCov xh p b i := by
     intro i
-    simp only [a, pencilCov, b, map_sub, map_mul, map_sum, hxh_eq]
+    simp only [a, pencilCov, b, map_sub, map_sum, hxh_eq]
     congr 1
     split_ifs <;> simp
 
@@ -11945,7 +11927,7 @@ theorem main_analytic_of_iface (hs : IsEmbBasis N s) (σ₀ : AlgebraicClosure �
     have h0 : 0 ≤ ((embDegree N : ℝ) - 1) * C₂ := mul_nonneg hd1 hC₂
     nlinarith
   have habs : 0 ≤ 2 * |(embDegree N : ℝ) - 1| * (k : ℝ) := by positivity
-  nlinarith [hsum, hmono, hC₂k, habs]
+  linarith [hsum, hmono, hC₂k, habs]
 
 end IFACE
 p2m_reactivate "P2MW.S_ModularCurve_JZero_exists_hyperplaneSection_sum_log_secVal_ge.CUSPATLAS"

@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_finite_of_isClosed_of_genericPoint_notMem
 
 set_option autoImplicit false
@@ -100,12 +106,12 @@ theorem solution {X : Scheme.{u}} [IsIntegral X]
       have lt₁ : C ⊓ ⟨z₁, hz₁⟩ < C := by
         refine lt_of_le_of_ne inf_le_left fun h => h₁ ?_
         have := congrArg (fun D : Closeds X => (D : Set X)) h
-        simp only [Closeds.coe_inf, Closeds.coe_mk] at this
+        simp only [Closeds.coe_inf] at this
         rw [← this]; exact Set.inter_subset_right
       have lt₂ : C ⊓ ⟨z₂, hz₂⟩ < C := by
         refine lt_of_le_of_ne inf_le_left fun h => h₂ ?_
         have := congrArg (fun D : Closeds X => (D : Set X)) h
-        simp only [Closeds.coe_inf, Closeds.coe_mk] at this
+        simp only [Closeds.coe_inf] at this
         rw [← this]; exact Set.inter_subset_right
       have f₁ := ih _ lt₁ (fun h => hC h.1)
       have f₂ := ih _ lt₂ (fun h => hC h.1)

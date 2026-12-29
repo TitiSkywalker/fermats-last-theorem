@@ -1,8 +1,14 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsEichlerOrder_exists_smul_eq_qmPeriodLattice_smul_and_forall_mem_imp_mem_of_mem_fuchsianGroup
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsEichlerOrder_exists_smul_eq_qmPeriodLattice_smul_and_forall_mem_imp_mem_of_mem_fuchsianGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

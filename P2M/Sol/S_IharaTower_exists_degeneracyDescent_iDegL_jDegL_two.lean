@@ -1,12 +1,16 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.BigOperators.Fin
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.BigOperators.Fin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_exists_degeneracyDescent_iDegL_jDegL_two
 
 set_option autoImplicit false
@@ -54,20 +58,19 @@ theorem solution (N q : ℕ) [NeZero N] [NeZero q]
   intro k k' m
   apply Subtype.ext
   fin_cases k <;> fin_cases k'
-  · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, DegeneracyDescent.jLeg_apply,
-      DegeneracyDescent.iLeg_apply, hnatT, hTq]
+  · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero, DegeneracyDescent.iLeg_apply, hnatT, hTq]
     change jDeg N (N * q) Hs Hs' q A hq' (iDeg' N (N * q) Hs Hs' 1 A h1 (m : H1 N Hs A)) = _
     rw [CohCarrier.jDeg_iDeg_cross_eq_index_smul_heckeT q hq' h1 (dvd_refl _) (one_mul q).symm]
   · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one,
-      DegeneracyDescent.jLeg_apply, DegeneracyDescent.iLeg_apply, hnat]
+      DegeneracyDescent.iLeg_apply, hnat]
     change jDeg N (N * q) Hs Hs' q A hq' (iDeg' N (N * q) Hs Hs' q A hq' (m : H1 N Hs A)) = _
     rw [CohCarrier.jDeg_comp_iDegP_self hq']
   · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_zero, Matrix.cons_val_one,
-      DegeneracyDescent.jLeg_apply, DegeneracyDescent.iLeg_apply, hnat]
+      DegeneracyDescent.iLeg_apply, hnat]
     change jDeg N (N * q) Hs Hs' 1 A h1 (iDeg' N (N * q) Hs Hs' 1 A h1 (m : H1 N Hs A)) = _
     rw [CohCarrier.jDeg_comp_iDegP_self h1]
   · simp only [Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero,
-      DegeneracyDescent.jLeg_apply, DegeneracyDescent.iLeg_apply, hnatT, hTl]
+      DegeneracyDescent.iLeg_apply, hnatT, hTl]
     change jDeg N (N * q) Hs Hs' 1 A h1 (iDeg' N (N * q) Hs Hs' q A hq' (m : H1 N Hs A)) = _
     rw [CohCarrier.jDeg_iDeg_cross_eq_index_smul_heckeTlower hq hqN h1 hq'
       (by push_cast; rw [one_mul]; exact dvd_mul_left _ _) (one_mul q).symm]

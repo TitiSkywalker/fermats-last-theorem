@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
-import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_real_eq_nnnorm
-import Definitions.Def_LanglandsTunnell_JLConverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_real_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_PrincipalFamily_exists_Wmem_ne_zero
 
 set_option autoImplicit false
@@ -331,7 +335,7 @@ private theorem fourier_gaussPoly (p : Polynomial ℂ) {α : ℝ} (hα : 0 < α)
   induction p using Polynomial.induction_on with
   | C c =>
     refine ⟨Polynomial.C (c * (1 / (α : ℂ) ^ (1 / 2 : ℂ)) * cexp (Real.pi * β ^ 2 / α)), ?_⟩
-    have hbase := fourier_gaussian_pi' (b := (α : ℂ)) (by simpa using hα) β
+    have hbase := fourier_gaussian_pi' (b := (α : ℂ)) (hα) β
     have hfun : gaussPoly (Polynomial.C c) α β
         = fun x : ℝ => c * cexp (-Real.pi * (α : ℂ) * x ^ 2 + 2 * Real.pi * β * x) := by
       funext x; simp [gaussPoly]
@@ -737,7 +741,7 @@ private theorem exists_pd_lower {α₁ α₂ γr : ℝ} (h₁ : 0 < α₁) (h₂
     have : 0 ≤ ((α₁ - lam) * (α₂ - lam) - γr ^ 2) * t ^ 2 := mul_nonneg (by linarith) (sq_nonneg _)
     positivity
   have : 0 ≤ (α₁ - lam) * x ^ 2 + (α₂ - lam) * t ^ 2 - 2 * γr * x * t := (mul_nonneg_iff_of_pos_left ha).mp key
-  nlinarith [this]
+  linarith [this]
 
 private theorem norm_gen_le {α₁ α₂ γr γi : ℝ} (β₁ β₂ : ℂ) (h : Adm α₁ α₂ γr γi) :
     ∃ (K δ : ℝ), 0 < δ ∧ ∀ x t : ℝ, ‖gen α₁ α₂ γr γi β₁ β₂ x t‖ ≤ Real.exp K * Real.exp (-δ * (x ^ 2 + t ^ 2)) := by
@@ -1220,7 +1224,7 @@ private theorem Adm.transformed {α₁ α₂ γr γi : ℝ} (h : Adm α₁ α₂
   have hpd := h.hpd
   refine ⟨by positivity, ?_, ?_, ?_⟩
   · rw [sub_pos, div_lt_iff₀ h₁]
-    nlinarith [sq_nonneg γi]
+    linarith [sq_nonneg γi]
   · have := h.hγ
     field_simp
     linear_combination -this
@@ -1409,7 +1413,7 @@ private theorem Cls.bound' {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) :
     rw [← Real.exp_add, ← Real.exp_add, ← Real.exp_add]
     apply Real.exp_le_exp.mpr
     have e : 1 / δ = 1 / (2 * δ) + 1 / (2 * δ) := by field_simp; ring
-    nlinarith [hamx, hamt, e]
+    linarith [hamx, hamt, e]
   calc ‖Ψ x t‖ ≤ C * (1 + |x| + |t|) ^ N * Real.exp (-δ * (x ^ 2 + t ^ 2)) := hb x t
     _ ≤ C * (N.factorial * Real.exp (1 + |x| + |t|)) * Real.exp (-δ * (x ^ 2 + t ^ 2)) := by gcongr
     _ = C * N.factorial * (Real.exp (1 + |x| + |t|) * Real.exp (-δ * (x ^ 2 + t ^ 2))) := by ring
@@ -1721,13 +1725,13 @@ private theorem Cls.exists_dominatorD {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) {�
     have e2 : ‖ker a₁ (l₁ * w + c₁) x‖ * (‖ker a₂ (l₂ * w + c₂) t‖ * |Real.log (|t|)|)
         ≤ prof σlo σhi x * logprof σlo σhi t := mul_le_mul hk₁ hkl₂ (by positivity) hp₁
     have e3 : logprof σlo σhi x * prof σlo σhi t ≤ bigprof σlo σhi x * bigprof σlo σhi t := by
-      unfold bigprof; nlinarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
+      unfold bigprof; linarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
     have e4 : prof σlo σhi x * logprof σlo σhi t ≤ bigprof σlo σhi x * bigprof σlo σhi t := by
-      unfold bigprof; nlinarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
+      unfold bigprof; linarith [mul_nonneg hp₁ hp₂, mul_nonneg hl₁ hl₂, mul_nonneg hp₁ hl₂, mul_nonneg hl₁ hp₂]
     have f1 := mul_le_mul_of_nonneg_left (e1.trans e3) (norm_nonneg l₁)
     have f2 := mul_le_mul_of_nonneg_left (e2.trans e4) (norm_nonneg l₂)
     rw [hL]
-    nlinarith [f1, f2]
+    linarith [f1, f2]
   have hB₁ := bigprof_nonneg hlo σhi x
   have hB₂ := bigprof_nonneg hlo σhi t
   have hsq : Real.sqrt K * Real.sqrt K = K := Real.mul_self_sqrt hK0
@@ -2096,7 +2100,7 @@ private theorem Cls.reflX {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ) : Cls (fun x t
   | @gen α₁ α₂ γr γi β₁ β₂ hadm =>
     refine (Cls.gen (-β₁) β₂ ⟨hadm.h₁, hadm.h₂, ?_, ?_⟩).congr (gen_reflX α₁ α₂ γr γi β₁ β₂)
     · have := hadm.hγ; linear_combination this
-    · have := hadm.hpd; nlinarith [this]
+    · have := hadm.hpd; linarith [this]
   | smul c _ ih => exact ih.smul c
   | add _ _ ih₁ ih₂ => exact ih₁.add ih₂
   | mulX _ ih =>
@@ -2243,7 +2247,7 @@ private theorem Cls.exists_E_strip_bound {Ψ : ℝ → ℝ → ℂ} (h : Cls Ψ)
       ≤ A₀ * Real.exp (B₀ * (‖c₁‖ + ‖c₂‖)) * Real.exp (2 * B₀ * |w.im|) := by
     rw [mul_assoc, ← Real.exp_add]
     refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by rw [hA₀]; positivity)
-    nlinarith [mul_le_mul_of_nonneg_left (add_le_add iu₁ iu₂) hB₀0]
+    linarith [mul_le_mul_of_nonneg_left (add_le_add iu₁ iu₂) hB₀0]
   refine le_trans ?_ tail
   have S0 : 0 ≤ |u₁.im| + |u₂.im| := by positivity
   have wA₁ : A₁ ≤ A₀ := by rw [hA₀]; linarith
@@ -2317,7 +2321,7 @@ private theorem adm_of_det_ne_zero {g : Matrix (Fin 2) (Fin 2) ℝ} (hg : g.det 
     have h01 : g 0 1 = 0 := by nlinarith [sq_nonneg (g 0 0), sq_nonneg (g 0 1)]
     exact hg (by rw [h00, h01]; ring)
   ·
-    nlinarith [hsq]
+    linarith [hsq]
 
 private theorem gauss_part_eq (g : Matrix (Fin 2) (Fin 2) ℝ) (x Y : ℝ) :
     (Real.exp (-Real.pi * (-(Y * g 0 0 + x * g 1 0)) ^ 2) : ℂ)
@@ -3285,7 +3289,7 @@ private theorem hasDerivAt_x {P : X₄ → ℝ → ℝ → ℂ} (h : IsPoly P) :
   | const c => exact ⟨fun _ _ _ => 0, const 0, fun m x Y => hasDerivAt_const x c⟩
   | rowOne j => exact ⟨fun _ _ _ => 0, const 0, fun m x Y => hasDerivAt_const x _⟩
   | rowZeroY j => exact ⟨fun _ _ _ => 0, const 0, fun m x Y => hasDerivAt_const x _⟩
-  | varX => exact ⟨fun _ _ _ => 1, const 1, fun m x Y => by simpa using (hasDerivAt_id x).ofReal_comp⟩
+  | varX => exact ⟨fun _ _ _ => 1, const 1, fun m x Y => (hasDerivAt_id x).ofReal_comp⟩
   | varY => exact ⟨fun _ _ _ => 0, const 0, fun m x Y => hasDerivAt_const x _⟩
   | @add P Q _ _ ihP ihQ =>
     obtain ⟨P', hP', hdP⟩ := ihP
@@ -3309,7 +3313,7 @@ private theorem hasFDerivAt_m {P : X₄ → ℝ → ℝ → ℂ} (h : IsPoly P) 
   | rowOne j₀ =>
     refine ⟨fun i j _ _ _ => if i = 1 ∧ j = j₀ then (1 : ℂ) else 0, fun i j => ?_, fun m x Y => ?_⟩
     · by_cases hc : i = 1 ∧ j = j₀
-      · simp only [hc, and_self, if_true]
+      · simp only [hc, if_true]
         exact const 1
       · simp only [hc, if_false]
         exact const 0
@@ -3664,10 +3668,10 @@ private theorem one_add_pow_le_exp (d : ℕ) {c : ℝ} (hc : 0 < c) :
     exact Real.pow_div_factorial_le_exp _ (by positivity) d
   rw [mul_pow, div_le_iff₀ (by positivity), mul_add, mul_one, Real.exp_add] at h
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
-  nlinarith [h]
+  linarith [h]
 
 private theorem one_add_abs_add_abs_le (x Y : ℝ) : 1 + |x| + |Y| ≤ 2 * (1 + (x ^ 2 + Y ^ 2)) := by
-  nlinarith [sq_nonneg (|x| - 1 / 2), sq_nonneg (|Y| - 1 / 2), sq_abs x, sq_abs Y, abs_nonneg x, abs_nonneg Y]
+  linarith [sq_nonneg (|x| - 1 / 2), sq_nonneg (|Y| - 1 / 2), sq_abs x, sq_abs Y, abs_nonneg x, abs_nonneg Y]
 
 private theorem entry_abs_le_norm (m : X₄) (i j : Fin 2) : |m i j| ≤ ‖m‖ := by
   rw [← Real.norm_eq_abs]
@@ -4251,7 +4255,7 @@ private theorem integrable_one_add_abs_pow_mul_exp {c : ℝ} (hc : 0 < c) (k : �
   · have hk := abs_pow_le_one_add_pow t k
     have he := Real.exp_pos (-c * t ^ 2)
     rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
-    nlinarith [mul_le_mul_of_nonneg_right hk he.le]
+    linarith [mul_le_mul_of_nonneg_right hk he.le]
 
 private theorem ae_ne_zero : ∀ᵐ t : ℝ, t ≠ 0 := by
   have h : ∀ᵐ t : ℝ, t ∈ ({0}ᶜ : Set ℝ) := compl_mem_ae_iff.2 Real.volume_singleton

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_zero_mem_ssJSet_of_lt_five
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem doubling_identity {R : Type*} [CommRing R] (W : WeierstrassCurve R) {x y
 theorem eq_zero_of_two_nsmul_eq_zero_of_char_two {K : Type*} [Field K] [DecidableEq K] [CharP K 2]
     (W : WeierstrassCurve K) [W.IsElliptic] (hj : W.j = 0) (P : W.toAffine.Point)
     (hP : 2 • P = 0) : P = 0 := by
-  have h2 : (2 : K) = 0 := by simpa using CharP.cast_eq_zero K 2
+  have h2 : (2 : K) = 0 := CharP.cast_eq_zero K 2
   have ha1 : W.a₁ = 0 := W.j_eq_zero_iff_of_char_two.mp hj
   rw [two_nsmul] at hP
   have hneg : P = -P := eq_neg_of_add_eq_zero_left hP
@@ -42,7 +48,7 @@ theorem eq_zero_of_two_nsmul_eq_zero_of_char_two {K : Type*} [Field K] [Decidabl
 theorem eq_zero_of_three_nsmul_eq_zero_of_char_three {K : Type*} [Field K] [DecidableEq K]
     [CharP K 3] (W : WeierstrassCurve K) [W.IsElliptic] (hj : W.j = 0) (P : W.toAffine.Point)
     (hP : 3 • P = 0) : P = 0 := by
-  have h3 : (3 : K) = 0 := by simpa using CharP.cast_eq_zero K 3
+  have h3 : (3 : K) = 0 := CharP.cast_eq_zero K 3
   have hb2 : W.b₂ = 0 := W.j_eq_zero_iff_of_char_three.mp hj
   have hΔ : W.Δ = W.b₄ ^ 3 := by
     rw [W.Δ_of_char_three, hb2]

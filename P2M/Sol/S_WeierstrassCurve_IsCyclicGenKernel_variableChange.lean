@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Theorems.Thm_WeierstrassCurve_eval_prePsi_variableChange
-import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
-import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Sqf
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_WeierstrassCurve_eval_prePsi_variableChange
+public import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
+public import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_IsCyclicGenKernel_variableChange
 
 set_option autoImplicit false
@@ -72,7 +77,7 @@ lemma hom_lin_pow (α β : T) (A B : T[X]) (j : ℕ) : ∀ (d : ℕ), j ≤ d �
   induction j with
   | zero =>
       intro d _
-      simp only [pow_zero, one_mul, Nat.sub_zero, hom]
+      simp only [pow_zero, one_mul, hom]
       rw [Finset.sum_eq_single 0]
       · simp
       · intro i _ hi; rw [coeff_one, if_neg hi]; simp

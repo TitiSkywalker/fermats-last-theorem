@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Topology.Compactness.Compact
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_exists_forall_bound_iteratedFDeriv_kC_apply_of_isCompact
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kC_apply
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Topology.Compactness.Compact
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_exists_forall_bound_iteratedFDeriv_kC_apply_of_isCompact
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_bound_iteratedFDeriv_kC_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_contDiff_and_exists_forall_bound_iteratedFDeriv_cpow_neg_radC_of_isCompact
 
 set_option autoImplicit false
@@ -38,9 +42,9 @@ theorem botNormSqC_pos (hg : g.det ≠ 0) : 0 < botNormSqC g := by
   · exact h
   · exfalso
     have hc : Complex.normSq (g 1 0) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     have hd : Complex.normSq (g 1 1) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     apply hg
     rw [Matrix.det_fin_two, Complex.normSq_eq_zero.1 hc, Complex.normSq_eq_zero.1 hd,
       mul_zero, mul_zero, sub_zero]
@@ -70,9 +74,9 @@ theorem radC_pos (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
   · exact h
   · exfalso
     have hP : Complex.normSq (botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hQ : Complex.normSq (botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [botP] at hP0
@@ -120,7 +124,7 @@ theorem contDiff_radC (hg : g.det ≠ 0) : ContDiff ℝ ∞ (radC g) := by
     rw [← radC_sq g z]
     exact (pow_pos (radC_pos hg z) 2).ne'
   have h := (Real.contDiffAt_sqrt hpos).comp z hinner.contDiffAt
-  simp [radC, Function.comp_def] at h
+  simp [Function.comp_def] at h
   exact h
 
 theorem continuous_botNormSqC : Continuous fun g : Matrix (Fin 2) (Fin 2) ℂ => botNormSqC g := by
@@ -188,7 +192,7 @@ theorem hasFDerivAt_radC (hg : g.det ≠ 0) (w : ℂ) :
   rw [reFun_apply_apply]
   simp only [slopeC, kC_one_zero, kC_one_one, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    innerSL_apply_apply, Complex.inner, smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat,
+    innerSL_apply_apply, Complex.inner, smul_eq_mul, Nat.cast_ofNat,
     Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re,
     Complex.conj_im, Complex.div_ofReal_re, Complex.div_ofReal_im]
   field_simp
@@ -303,12 +307,12 @@ theorem norm_iteratedFDeriv_cpow_neg_radC_le (hg : g.det ≠ 0) (u : ℂ) (n : �
   have hP : (0:ℝ) < (‖u‖ + n + 1) ^ n := pow_pos (by positivity) n
   have hrad := radC_pos hg z
   have hradm := hmle z
-  have hm2 : m / 2 < radC g z := by nlinarith
+  have hm2 : m / 2 < radC g z := by linarith
   have hrange : Set.range (radC g)
       ⊆ Set.Ioi (m / 2) := by
     rintro y ⟨w, rfl⟩
     have h1 := hmle w
-    exact Set.mem_Ioi.2 (by nlinarith [radC_pos hg w])
+    exact Set.mem_Ioi.2 (by linarith [radC_pos hg w])
   have hgOn : ContDiffOn ℝ ∞ (fun y : ℝ => ((y : ℂ)) ^ (-u))
       (Set.Ioi (m / 2)) :=
     contDiffOn_ofReal_cpow_neg (by linarith) u
@@ -375,7 +379,7 @@ theorem contDiff_cpow_neg_radC (hg : g.det ≠ 0) (u : ℂ) :
     div_pos (norm_pos_iff.2 hg) (Real.sqrt_pos.2 (botNormSqC_pos hg))
   have hrange : ∀ w : ℂ, radC g w ∈ Set.Ioi (‖g.det‖ / Real.sqrt (botNormSqC g) / 2) := by
     intro w
-    exact Set.mem_Ioi.2 (by nlinarith [norm_det_div_sqrt_le_radC hg w, radC_pos hg w])
+    exact Set.mem_Ioi.2 (by linarith [norm_det_div_sqrt_le_radC hg w, radC_pos hg w])
   have hfun : (fun w => ((radC g w : ℂ)) ^ (-u))
       = (fun y : ℝ => ((y : ℂ)) ^ (-u)) ∘ radC g := rfl
   rw [hfun]

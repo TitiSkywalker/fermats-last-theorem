@@ -1,7 +1,12 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FreyPackage_GaloisRep
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.LocalSubring
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FreyPackage_GaloisRep
+public import Mathlib.RingTheory.Valuation.LocalSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,8 +22,7 @@ lemma liesOverPrime_iff {A : ValuationSubring L} {q : ℕ} :
 
 lemma natCast_mem_maximalIdeal_of_liesOverPrime {A : ValuationSubring L} {q : ℕ}
     (h : A.LiesOverPrime q) : (q : A) ∈ IsLocalRing.maximalIdeal A := by
-  have : ((q : A) : L) ∈ A.nonunits := by
-    simpa using liesOverPrime_iff.mp h
+  have : ((q : A) : L) ∈ A.nonunits := liesOverPrime_iff.mp h
   exact A.coe_mem_nonunits_iff.mp this
 
 theorem exists_liesOverPrime [CharZero L] {q : ℕ} (hq : q.Prime) :
@@ -32,7 +36,7 @@ theorem exists_liesOverPrime [CharZero L] {q : ℕ} (hq : q.Prime) :
 
     have hy' : (q : L) * (y : L) = 1 := by
       have := congrArg (R.subtype) hy
-      simpa using this
+      exact this
 
     obtain ⟨n, hn⟩ := Subring.mem_bot.mp y.2
     rw [← hn] at hy'

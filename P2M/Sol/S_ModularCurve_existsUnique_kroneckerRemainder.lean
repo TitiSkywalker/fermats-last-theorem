@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KroneckerTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KroneckerTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_existsUnique_kroneckerRemainder
 
 p2m_open "Polynomial ModularCurve P2MW.S_ModularCurve_existsUnique_kroneckerRemainder.ModularCurve"
@@ -18,7 +24,7 @@ theorem C_C_dvd_of_reduceModBivar_eq_zero (p : ℕ) (D : Polynomial (Polynomial 
   intro j
   have h := congrArg (fun Q : Polynomial (Polynomial (ZMod p)) => (Q.coeff i).coeff j) hD
   simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map,
-    Polynomial.coeff_zero, eq_intCast] at h
+    Polynomial.coeff_zero] at h
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp h
 
 theorem main (p : ℕ) [Fact p.Prime]
@@ -30,7 +36,7 @@ theorem main (p : ℕ) [Fact p.Prime]
 
   have hred : reduceModBivar p (data.Φ - (C X ^ p - X) * (C X - X ^ p)) = 0 := by
     rw [map_sub, hK]
-    simp [map_mul, map_sub, map_pow, reduceModBivar_X, reduceModBivar_C_X]
+    simp [map_mul, map_sub, reduceModBivar_X, reduceModBivar_C_X]
   obtain ⟨R, hR⟩ := C_C_dvd_of_reduceModBivar_eq_zero p _ hred
   refine ⟨R, ?_, ?_⟩
   · show data.Φ = (C X ^ p - X) * (C X - X ^ p) + C (C (p : ℤ)) * R

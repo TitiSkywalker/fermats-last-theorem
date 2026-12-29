@@ -1,5 +1,10 @@
-import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_minpoly_jqN_eq_toAdjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_minpoly_jqN_eq
 
 open ModularCurve IntermediateField

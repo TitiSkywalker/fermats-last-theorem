@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_MvPowerSeries_exists_algHom_adicEval_forall_comp_eq_of_specialFibre_coordinates
-import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import Theorems.Thm_Algebra_TensorProduct_specialFibre_coordinates_sumElim_tmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_MvPowerSeries_exists_algHom_adicEval_forall_comp_eq_of_specialFibre_coordinates
+public import Theorems.Thm_MvFormalGroup_algHom_apply_eq_adicEval_of_forall_apply_X_mem_radical
+public import Theorems.Thm_Algebra_TensorProduct_specialFibre_coordinates_sumElim_tmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_mvFormalGroup_comul_eq_adicEval_of_specialFibre_coordinates
 
 set_option autoImplicit false
@@ -362,7 +366,7 @@ private noncomputable abbrev γ (𝓞 : Type u) [CommRing 𝓞] (d : ℕ) :
 
 omit [Bialgebra 𝓞 A] in
 private theorem hasSubst_β : HasSubst (β 𝓞 d) :=
-  hasSubst_of_constantCoeff_zero (by rintro (l | l) <;> simp [constantCoeff_X])
+  hasSubst_of_constantCoeff_zero (by rintro (l | l) <;> simp)
 
 omit [Bialgebra 𝓞 A] in
 private theorem hasSubst_γ : HasSubst (γ 𝓞 d) :=

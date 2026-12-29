@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import Theorems.Thm_ValuationSubring_coe_cyclotomicCharacter_eq_natCast_of_isFrobeniusAt
-import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_GaloisRepAdic_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
+public import Theorems.Thm_ValuationSubring_coe_cyclotomicCharacter_eq_natCast_of_isFrobeniusAt
+public import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_det_eq_of_mem_inertiaSubgroupIn_of_det_frobenius_eq_mul
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -77,7 +82,7 @@ theorem toZModPow_cycP_eq_one (p : ℕ) [Fact p.Prime] (n : ℕ) (σ : Gal)
     rw [mem_rootsOfUnity] at ht
     have ht' : (t : ℚbar) ^ (p ^ n) = 1 := by
       have := congrArg Units.val ht
-      simpa using this
+      exact this
     have hσt : σ.toRingEquiv (t : ℚbar) = t := h _ ht'
     rw [hσt]
     rcases Nat.lt_or_ge 1 (p ^ n) with hlt | hle
@@ -220,7 +225,7 @@ theorem mem_smul_top_of_forall (I : Ideal O) (w : Fin 2 → O) (hw : ∀ i, w i 
     w ∈ I • (⊤ : Submodule O (Fin 2 → O)) := by
   have : w = ∑ i, w i • (Pi.single i (1 : O) : Fin 2 → O) := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   rw [this]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (hw i) Submodule.mem_top
 

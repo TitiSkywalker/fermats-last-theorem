@@ -1,10 +1,14 @@
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_AttachmentConcrete
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_W54_tateModule_adicContinuity
+module
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Definitions.Def_ModularCurve_AttachmentConcrete
+public import Definitions.Def_ModularCurve_HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_W54_tateModule_adicContinuity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve
 theorem W54.tateModule_adicContinuity (M p : ℕ) [NeZero M] :

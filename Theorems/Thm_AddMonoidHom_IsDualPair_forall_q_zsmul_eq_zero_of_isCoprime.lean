@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DualIsogenyAPI
-import P2M.Util
-import P2M.Sol.S_AddMonoidHom_IsDualPair_forall_q_zsmul_eq_zero_of_isCoprime
+module
+public import Mathlib
+public import Definitions.Def_DualIsogenyAPI
+public import P2M.Util
+public import P2M.Sol.S_AddMonoidHom_IsDualPair_forall_q_zsmul_eq_zero_of_isCoprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AddMonoidHom.IsDualPair.forall_q_zsmul_eq_zero_of_isCoprime
     {A B : Type*} [AddCommGroup A] [AddCommGroup B]

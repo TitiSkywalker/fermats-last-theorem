@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_sum_archDeriv_rev_eq_casimir3_add_casimir1_casimir1_sub_three_smul_casimir2
 
 set_option autoImplicit false
@@ -55,7 +59,7 @@ theorem sm_sum {ι' : Type*} (s : Finset ι') (F : ι' → G3 → ℂ) (hF : ∀
 
 theorem sm_sum' {ι' : Type*} (s : Finset ι') (F : ι' → G3 → ℂ) (hF : ∀ i ∈ s, WhittakerBlock.IsArchSmooth3 (F i)) :
     WhittakerBlock.IsArchSmooth3 (∑ i ∈ s, F i) := by
-  have : (∑ i ∈ s, F i) = fun g => ∑ i ∈ s, F i g := by funext g; simp [Finset.sum_apply]
+  have : (∑ i ∈ s, F i) = fun g => ∑ i ∈ s, F i g := by funext g; simp
   rw [this]; exact sm_sum s F hF
 
 theorem archDeriv_neg {F : G3 → ℂ} (i j : Fin 3) : archDeriv i j (-F) = -archDeriv i j F := by
@@ -78,21 +82,21 @@ theorem archDeriv_sum {ι' : Type*} (s : Finset ι') (F : ι' → G3 → ℂ)
       ih fun i hi => hF i (Finset.mem_insert_of_mem hi)]
 
 theorem casimir1_eq (F : G3 → ℂ) : casimir1 F = ∑ i : Fin 3, archDeriv i i F := by
-  funext g; simp [casimir1, Finset.sum_apply]
+  funext g; simp [casimir1]
 
 theorem casimir2_eq (F : G3 → ℂ) : casimir2 F = ∑ i : Fin 3, ∑ j : Fin 3, archDeriv i j (archDeriv j i F) := by
-  funext g; simp [casimir2, Finset.sum_apply]
+  funext g; simp [casimir2]
 
 theorem casimir3_eq (F : G3 → ℂ) :
     casimir3 F = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv j k (archDeriv k i F)) := by
-  funext g; simp [casimir3, Finset.sum_apply]
+  funext g; simp [casimir3]
 
 noncomputable def cubicRev (ψ : G3 → ℂ) : G3 → ℂ :=
   fun g => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv k i (archDeriv j k ψ)) g
 
 theorem cubicRev_eq (F : G3 → ℂ) :
     cubicRev F = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv k i (archDeriv j k F)) := by
-  funext g; simp [cubicRev, Finset.sum_apply]
+  funext g; simp [cubicRev]
 
 end LanglandsTunnell.CubicInduction.JointCubicAux
 

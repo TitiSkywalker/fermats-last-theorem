@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_isUnit_nthSeries_eq_mul_prod_of_X_mul_eq_prod
 
 set_option autoImplicit false
@@ -17,8 +23,8 @@ theorem solution
   have hc : ((Polynomial.X * g : T[X]) : PowerSeries T) =
       ∏ a ∈ Finset.range q, (PowerSeries.X - PowerSeries.C (c a)) := by
     rw [h, ← Polynomial.coeToPowerSeries.ringHom_apply, map_prod]
-    simp [Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_X, Polynomial.coe_C]
+    simp [Polynomial.coe_X, Polynomial.coe_C]
   have hc' : (PowerSeries.X : PowerSeries T) * (↑g : PowerSeries T) =
       ∏ a ∈ Finset.range q, (PowerSeries.X - PowerSeries.C (c a)) := by
-    simpa [Polynomial.coe_mul, Polynomial.coe_X] using hc
+    simpa [Polynomial.coe_mul] using hc
   rw [hF, hc', mul_comm]

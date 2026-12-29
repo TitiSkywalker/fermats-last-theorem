@@ -1,16 +1,22 @@
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Degree.Units
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.MvPolynomial.Division
-import Mathlib.Algebra.Ring.Associated
-import Mathlib.RingTheory.Polynomial.UniqueFactorization
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.Tactic.ComputeDegree
-import P2M.Util
+module
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Algebra.Polynomial.Degree.Units
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.Ring.Associated
+public import Mathlib.RingTheory.Polynomial.UniqueFactorization
+public import Mathlib.RingTheory.Ideal.Maximal
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.Tactic.ComputeDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_isDomain_coordRing_of_ne_one
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ private theorem irreducible_rev (m : ℕ) :
     · exact dvd_zero y
   · rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton]
     have hc : (X ^ (m + 2) - C (y ^ (m + 2)) * X ^ (m + 1) + C y).coeff 0 = y := by
-      simp [coeff_zero_eq_eval_zero]
+      simp
     rw [hc]
     intro h
     have h1 : y * y ∣ y * 1 := by rwa [mul_one, ← sq]
@@ -93,7 +99,7 @@ private theorem irreducible_rel (m : ℕ) :
     all_goals (rw [if_neg (by omega), sub_zero]; exact hy0)
   have h0 : F.coeff 0 ≠ 0 := by
     rw [hF_def]
-    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one]
+    simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow, coeff_one]
     rw [if_neg (by omega : (0 : ℕ) ≠ m + 2)]
     simp
   refine irreducible_of_reverse h0 ?_

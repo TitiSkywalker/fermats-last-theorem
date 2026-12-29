@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_GaloisSUnits
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_GaloisSUnits
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_sup_adjoin_simple_of_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_levelCocyclesSr2_sub_pow_mem_levelCoboundariesSr2_of_zsmul_mem
 
 set_option autoImplicit false
@@ -102,7 +107,7 @@ lemma exists_chi_eq {x : SU S} (hx : (p : ℤ) • x = 0) : ∃ n : ZMod p, chi 
   haveI : NeZero p := ⟨hp.out.ne_zero⟩
   have hx' : ((val S x : ℚbˣ) : ℚb) ^ p = 1 := by
     have := congrArg (fun y => ((val S y : ℚbˣ) : ℚb)) hx
-    simp only [val_zsmul, zpow_natCast, val_zero, Units.val_pow_eq_pow_val, Units.val_one] at this
+    simp only [zpow_natCast, val_zero, Units.val_pow_eq_pow_val, Units.val_one] at this
     exact this
   obtain ⟨i, hi, hζi⟩ := (zeta_val p ζ hζ).eq_pow_of_pow_eq_one hx'
   refine ⟨(i : ZMod p), val_injective S (Units.ext ?_)⟩
@@ -114,7 +119,7 @@ include hU in
 lemma expo_mem_cocycles₂_iff (z : ↥U × ↥U → ZMod p) : expo p S U ζ hζ hζS z ∈ cocycles₂ (SUn S U) ↔ z ∈ cocycles₂ (Tr p U) := by
   refine (mem_cocycles₂_iff (A := SUn S U) (expo p S U ζ hζ hζS z)).trans ?_
   refine Iff.trans ?_ (mem_cocycles₂_iff (A := Tr p U) z).symm
-  simp only [Rep.trivial_ρ_apply, Representation.trivial_apply]
+  simp only [Representation.trivial_apply]
   constructor
   · intro h g i j
     have h' := h g i j
@@ -266,7 +271,7 @@ theorem main (hpS : (⟨p, Fact.out⟩ : Nat.Primes) ∈ S)
     apply mem_of_forall_smul_eq
     intro σ hσ
     have := congrArg (fun u : ℚbˣ => (u : ℚb)) (hYv h σ hσ)
-    simpa [AlgEquiv.smul_units_def, Units.coe_map] using this
+    simpa [Units.coe_map] using this
 
   let α : ↥U → ℚb := fun t => ((val S (root p S (Y t)) : ℚbˣ) : ℚb)
   have hαp : ∀ t, α t ^ p = ((val S (Y t) : ℚbˣ) : ℚb) := by

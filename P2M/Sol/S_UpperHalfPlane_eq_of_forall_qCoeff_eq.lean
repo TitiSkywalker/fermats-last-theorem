@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_eq_of_forall_qCoeff_eq
 
 set_option autoImplicit false

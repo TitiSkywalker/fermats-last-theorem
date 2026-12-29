@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_FVectStructure
-import Theorems.Thm_HopfAlgebra_exists_fVectStructure_normalForm_model_of_finite_flat_of_inertiaSimple_step
-import Theorems.Thm_ValuationRing_exists_algHom_apply_eq_pow_digitSum_mul_of_forall_pow_eq_mul
-import Theorems.Thm_ValuationSubring_valuation_sub_lt_one_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_HopfAlgebra_FVectStructure
+public import Theorems.Thm_HopfAlgebra_exists_fVectStructure_normalForm_model_of_finite_flat_of_inertiaSimple_step
+public import Theorems.Thm_ValuationRing_exists_algHom_apply_eq_pow_digitSum_mul_of_forall_pow_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_additive_eigenfunctional_tameCharacter_pow_of_finite_flat_of_inertiaSimple_step
 attribute [-instance] AlgebraicClosure.Rat.isGalois CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply mem_flatClosure_iff HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul
@@ -81,7 +84,7 @@ theorem act_zero_apply (x : B) : fv.act 0 x = algebraMap R' B (Coalgebra.counit 
   have h' : (fv.act 0 : B →ₐ[R'] B) = (Algebra.ofId R' B).comp (Bialgebra.counitAlgHom R' B) :=
     WithConv.toConv_injective (by rw [fv.act_zero, AlgHom.convOne_def])
   have := DFunLike.congr_fun h' x
-  simpa using this
+  exact this
 
 theorem lact_zero (b : B →ₐ[R'] ↥P) : lact P fv 0 b = eps P := by
   apply AlgHom.ext
@@ -163,7 +166,7 @@ theorem eq_eps_of_lact_eq (u : Fˣ) (hu : u ≠ 1) (b : B →ₐ[R'] ↥P)
       rw [map_pow, sub_eq_zero.mp h, map_one]
     rw [hχ] at h2
     have h3 : ((u ^ (p ^ (i : ℕ)) : Fˣ) : F) = 1 := ι₀.injective (h2.trans (map_one ι₀).symm)
-    exact units_eq_one_of_pow_prime_pow (m := (i : ℕ)) (by simpa [Units.val_pow_eq_pow_val] using h3)
+    exact units_eq_one_of_pow_prime_pow (m := (i : ℕ)) (by simpa using h3)
   · exact h
 
 end Free
@@ -200,11 +203,11 @@ theorem lact_b0_injective : Function.Injective (fun a : F => lact P fv a b₀) :
   · subst ha
     by_contra ha'
     rw [lact_zero] at h
-    exact lact_ne_eps P fv χ ι₀ hχ X h1 h5 hgen b₀ hb₀ (Units.mk0 a' (Ne.symm ha')) (by simpa using h.symm)
+    exact lact_ne_eps P fv χ ι₀ hχ X h1 h5 hgen b₀ hb₀ (Units.mk0 a' (Ne.symm ha')) (h.symm)
   by_cases ha' : a' = 0
   · subst ha'
     rw [lact_zero] at h
-    exact absurd (by simpa using h) (lact_ne_eps P fv χ ι₀ hχ X h1 h5 hgen b₀ hb₀ (Units.mk0 a ha))
+    exact absurd (h) (lact_ne_eps P fv χ ι₀ hχ X h1 h5 hgen b₀ hb₀ (Units.mk0 a ha))
 
   set u := Units.mk0 a ha
   set u' := Units.mk0 a' ha'
@@ -477,7 +480,7 @@ theorem iota_psi_eq (π' : AlgebraicClosure ℚ) (hπ' : π' ^ (p ^ s - 1) = p)
   have hpS : algebraMap R' ↥P p ∈ IsLocalRing.maximalIdeal ↥P := by
     rw [map_natCast, ValuationSubring.valuation_lt_one_iff]
     have := (ValuationSubring.mem_nonunits_iff (A := P)).mp hP
-    simpa using this
+    exact this
   have hp0 : algebraMap R' ↥P p ≠ 0 := by
     rw [map_natCast]
     exact_mod_cast hp.out.ne_zero
@@ -506,7 +509,7 @@ theorem iota_psi_eq (π' : AlgebraicClosure ℚ) (hπ' : π' ^ (p ^ s - 1) = p)
 
   have hσπ' : σ π' = (t : AlgebraicClosure ℚ) * π' := by
     have := congrArg (fun z : ↥P => (z : AlgebraicClosure ℚ)) hσπ
-    simpa using this
+    exact this
   have hdiv : σ π' / π' = (t : AlgebraicClosure ℚ) := by
     rw [hσπ', mul_div_assoc, div_self hπ'0, mul_one]
   have hmem : σ π' / π' ∈ P := by rw [hdiv]; exact t.2

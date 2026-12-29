@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RadialRegion_exists_rect_sixArcs
 
 set_option autoImplicit false
@@ -125,9 +131,9 @@ theorem core_sin (hu : 0 < u) (hv : 0 < v) {s : ℝ}
     have h1' : cornerAngle u v ≤ π - s := by linarith
     have h2' : π - s ≤ π / 2 := by linarith
     have hccos : Real.cos (π - s) = -Real.cos s := by
-      simp [Real.cos_sub, Real.cos_pi, Real.sin_pi]
+      simp [Real.cos_pi, Real.sin_pi]
     have hssin : Real.sin (π - s) = Real.sin s := by
-      simp [Real.sin_sub, Real.cos_pi, Real.sin_pi]
+      simp [Real.cos_pi, Real.sin_pi]
     have hcneg : Real.cos s < 0 :=
       Real.cos_neg_of_pi_div_two_lt_of_lt hhalf' (by linarith [pi_pos])
     rw [abs_of_neg hcneg]
@@ -279,7 +285,7 @@ theorem collapse_arc1 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
   rw [max_eq_left (le_trans (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hcos) hb.le)
     (div_nonneg hcos ha.le))]
   refine max_eq_left (max_le ?_ ?_)
-  · exact branch_le_of_mul_le hc ha (by nlinarith)
+  · exact branch_le_of_mul_le hc ha (by linarith)
   · exact le_trans (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hsin) hd.le) (div_nonneg hcos ha.le)
 
 theorem collapse_arc2 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
@@ -308,7 +314,7 @@ theorem collapse_arc2 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
       have hcos : Real.cos ψ ≤ 0 :=
         Real.cos_nonpos_of_pi_div_two_le_of_le hhalf (by linarith [Real.pi_pos])
       rw [abs_of_nonpos hcos] at hcore
-      exact branch_le_of_mul_le hb hc (by nlinarith)
+      exact branch_le_of_mul_le hb hc (by linarith)
   unfold rectRadial4
   congr 1
   rw [max_eq_left (le_trans (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hsin) hd.le)
@@ -343,14 +349,14 @@ theorem collapse_arc3 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
         (show |s| ≤ cornerAngle b c by rw [abs_of_nonpos hneg]; linarith)
       rw [abs_of_nonpos (Real.sin_nonpos_of_nonpos_of_neg_pi_le hneg
         (by linarith [Real.pi_pos]))] at hcore
-      exact branch_le_of_mul_le hc hb (by nlinarith)
+      exact branch_le_of_mul_le hc hb (by linarith)
   have hD : Real.sin s / d ≤ Real.cos s / b := by
     rcases le_total 0 s with hpos | hneg
     · have hcore := core_cos hb hd
         (show |s| ≤ cornerAngle b d by rw [abs_of_nonneg hpos]; exact hsr2)
       rw [abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi hpos
         (by linarith [Real.pi_pos]))] at hcore
-      exact branch_le_of_mul_le hd hb (by nlinarith)
+      exact branch_le_of_mul_le hd hb (by linarith)
     · have hsp : Real.sin s ≤ 0 :=
         Real.sin_nonpos_of_nonpos_of_neg_pi_le hneg (by linarith [Real.pi_pos])
       exact le_trans (div_nonpos_of_nonpos_of_nonneg hsp hd.le) (div_nonneg hcoss hb.le)
@@ -384,13 +390,13 @@ theorem collapse_arc4 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
     · have hcore := core_sin ha hd (by linarith) hsr2
       rw [abs_of_nonpos (Real.cos_nonpos_of_pi_div_two_le_of_le hhalf
         (by linarith [Real.pi_pos]))] at hcore
-      exact branch_le_of_mul_le ha hd (by nlinarith)
+      exact branch_le_of_mul_le ha hd (by linarith)
   have hB : Real.cos s / b ≤ Real.sin s / d := by
     rcases le_total s (π / 2) with hhalf | hhalf
     · have hcore := core_sin hb hd hsr1 (by linarith)
       rw [abs_of_nonneg (Real.cos_nonneg_of_mem_Icc
         ⟨by linarith [Real.pi_pos], hhalf⟩)] at hcore
-      exact branch_le_of_mul_le hb hd (by nlinarith)
+      exact branch_le_of_mul_le hb hd (by linarith)
     · have hcp : Real.cos s ≤ 0 :=
         Real.cos_nonpos_of_pi_div_two_le_of_le hhalf (by linarith [Real.pi_pos])
       exact le_trans (div_nonpos_of_nonpos_of_nonneg hcp hb.le) (div_nonneg hsins hd.le)
@@ -423,7 +429,7 @@ theorem collapse_arc5 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
     (div_nonneg hcoss ha.le))]
   refine max_eq_left (max_le ?_ ?_)
   · exact le_trans (div_nonpos_of_nonpos_of_nonneg hsins hc.le) (div_nonneg hcoss ha.le)
-  · exact branch_le_of_mul_le hd ha (by nlinarith)
+  · exact branch_le_of_mul_le hd ha (by linarith)
 
 end Collapse
 
@@ -571,7 +577,7 @@ private theorem r6_cot_lt_cot {u u' : ℝ} (h0 : 0 < u) (hπ : u' < π) (huu : u
   rw [div_lt_div_iff₀ hsu' hsu]
   have h1 : 0 < Real.sin (u' - u) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
   rw [Real.sin_sub] at h1
-  nlinarith
+  linarith
 
 private theorem r6_loop_re (R : RadialRegion) (φ : ℝ) :
     (R.loop φ).re = R.q.re + R.r φ * Real.cos φ := by

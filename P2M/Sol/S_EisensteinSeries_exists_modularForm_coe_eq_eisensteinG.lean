@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_EisensteinG
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ lemma vecMul_mem_congrSet {a : Fin 2 → ZMod N} {v : Fin 2 → ℤ} (hv : v ∈
     (γ : SL(2, ℤ)) : v ᵥ* (γ : Matrix (Fin 2) (Fin 2) ℤ) ∈ congrSet N (a ᵥ* γ) := by
   simp only [congrSet, Set.mem_setOf_eq] at hv ⊢
   have := RingHom.map_vecMul (m := Fin 2) (n := Fin 2) (Int.castRingHom (ZMod N)) γ v
-  simp only [eq_intCast, Int.coe_castRingHom] at this
+  simp only [Int.coe_castRingHom] at this
   simp_rw [Function.comp_def, this, ← hv]
   rfl
 
@@ -66,12 +72,12 @@ theorem eisensteinG_tendstoLocallyUniformly (hk : 3 ≤ k) (a : Fin 2 → ZMod N
   have hk' : (2 : ℝ) < k := by norm_cast
   have p_sum : Summable fun x : congrSet N a => ‖x.val‖ ^ (-k) :=
     mod_cast (summable_one_div_norm_rpow hk').subtype (congrSet N a)
-  simp only [tendstoLocallyUniformly_iff_forall_isCompact, eisensteinG_eq]
+  simp only [tendstoLocallyUniformly_iff_forall_isCompact]
   intro K hK
   obtain ⟨A, B, hB, HABK⟩ := subset_verticalStrip_of_isCompact hK
   refine (tendstoUniformlyOn_tsum (hu := p_sum.mul_left <| r ⟨⟨A, B⟩, hB⟩ ^ (-k : ℝ))
     (fun p z hz => ?_)).mono HABK
-  simpa only [eisSummand, one_div, ← zpow_neg, norm_zpow, ← Real.rpow_intCast,
+  simpa only [eisSummand, one_div, norm_zpow, ← Real.rpow_intCast,
     Int.cast_neg] using summand_bound_of_mem_verticalStrip (by positivity) p hB hz
 
 lemma eisensteinG_tendstoLocallyUniformlyOn (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
-import Theorems.Thm_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
+public import Theorems.Thm_Ideal_height_eq_one_of_isDiscreteValuationRing_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_height_eq_one_of_mem_associatedPrimes
 
 theorem solution

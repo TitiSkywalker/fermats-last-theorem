@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_faithfulSMul_projGenLinGroup_vertex
 
 set_option autoImplicit false
@@ -58,7 +64,7 @@ theorem colen_eq_add {N' N L : Submodule R M} (h1 : N' ≤ N) (h2 : N ≤ L) :
     constructor
     · intro hl
       refine ⟨Submodule.Quotient.mk ⟨(l : M), hl⟩, ?_⟩
-      simp only [f, Submodule.mapQ_apply]
+      simp only [f]
       congr 1
     · rintro ⟨x, hx⟩
       induction x using Submodule.Quotient.induction_on with | _ n => ?_
@@ -79,7 +85,7 @@ theorem colen_map (f : M →ₗ[R] M') (hf : Function.Injective f) (N L : Submod
   symm
   refine LinearEquiv.length_eq (Submodule.Quotient.equiv _ _ (Submodule.equivMapOfInjective f hf L) ?_)
   ext y
-  simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply]
+  simp only [Submodule.mem_comap, Submodule.subtype_apply]
   constructor
   · rintro ⟨x, hx, rfl⟩
     exact ⟨x, hx, (Submodule.coe_equivMapOfInjective_apply f hf L x).symm⟩
@@ -111,7 +117,7 @@ theorem isLattice_of_isFullLattice {L : Submodule R (Fin 2 → K)} (hL : IsFullL
 
 theorem finrank_eq_two {L : Submodule R (Fin 2 → K)} (hL : IsFullLattice L) : Module.finrank R ↥L = 2 := by
   haveI := isLattice_of_isFullLattice hL
-  simpa using Submodule.IsLattice.finrank_of_pi K L
+  exact Submodule.IsLattice.finrank_of_pi K L
 
 scoped instance free_of_isFullLattice' {L : Submodule R (Fin 2 → K)} [Submodule.IsLattice K L] : Module.Free R ↥L :=
   inferInstance
@@ -421,11 +427,11 @@ theorem pow_dvd_entries {ϖ : R} (hϖ : Irreducible ϖ) (M : Matrix.GeneralLinea
       (latticeMap_eq_self_of_forall_fixed hϖ M hfix (full c d) (interLattice_le_stdLattice _ _ _))
   refine ⟨?_, ?_, ?_⟩
   · have := key 1 0
-    simp only [mulVecPair_zero, mulVecPair_one, mul_one, mul_zero, add_zero, zero_mul, zero_sub, one_mul,
+    simp only [mulVecPair_one, mul_one, mul_zero, add_zero, zero_mul, zero_sub, one_mul,
       dvd_neg] at this
     exact this
   · have := key 0 1
-    simp only [mulVecPair_zero, mulVecPair_one, mul_one, mul_zero, zero_add, zero_mul, sub_zero, one_mul] at this
+    simp only [mulVecPair_zero, mul_one, mul_zero, zero_add, zero_mul, sub_zero, one_mul] at this
     exact this
   · have := key 1 1
     simp only [mulVecPair_zero, mulVecPair_one, mul_one, one_mul] at this

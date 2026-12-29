@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import P2M.Util
-import P2M.Sol.S_ModularCurve_SSLevelDatum_edgeHecke_apply_and_vertexHecke_apply_self
+module
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import P2M.Sol.S_ModularCurve_SSLevelDatum_edgeHecke_apply_and_vertexHecke_apply_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

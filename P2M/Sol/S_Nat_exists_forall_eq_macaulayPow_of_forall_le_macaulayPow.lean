@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Nat_exists_forall_eq_macaulayPow_of_forall_le_macaulayPow
 
 set_option autoImplicit false
@@ -180,10 +186,10 @@ theorem lex_vec_of_lt : ∀ (d : ℕ) {a b : ℕ}, a < b →
           have hb := rem_add_choose (d + 1) b
           rw [ht] at ha; omega
         obtain ⟨i, hi, hlt⟩ := lex_vec_of_lt d hrem
-        refine ⟨i + 1, fun j hj => ?_, by simpa using hlt⟩
+        refine ⟨i + 1, fun j hj => ?_, hlt⟩
         cases j with
         | zero => simp [ht]
-        | succ j => simpa using hi j (by omega)
+        | succ j => exact hi j (by omega)
       · exfalso
         have h1 := lt_choose_top_succ (d + 1) b
         have h2 : (top (d + 1) b + 1).choose (d + 1 + 1) ≤ (top (d + 1) a).choose (d + 1 + 1) :=

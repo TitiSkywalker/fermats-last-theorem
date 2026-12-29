@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_TaylorWiles_CyclotomicChar
-import Theorems.Thm_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TaylorWiles_CyclotomicChar
+public import Theorems.Thm_MonoidHom_exists_mem_trace_sq_ne_four_mul_det_of_isCyclic_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TaylorWiles_exists_mem_ker_cycloChar_hasDistinctRationalEigenvalues
 
 open NumberField

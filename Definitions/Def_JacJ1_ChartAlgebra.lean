@@ -1,14 +1,20 @@
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Valuation.Integral
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.FieldTheory.Perfect
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+module
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.FieldTheory.Perfect
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -72,7 +78,7 @@ theorem chartRing_mono {S S' : Set L} (h : S ⊆ S') : chartRing K S ≤ chartRi
   rw [mem_chartRing_iff] at hx ⊢
   have := hx.map_of_comp_eq (Subalgebra.inclusion (Algebra.adjoin_mono h)).toRingHom
     (RingHom.id L) (by ext a; rfl)
-  simpa using this
+  exact this
 
 abbrev chartIncl {S S' : Set L} (h : S ⊆ S') : chartRing K S →ₐ[K] chartRing K S' :=
   Subalgebra.inclusion (chartRing_mono K h)
@@ -164,7 +170,7 @@ theorem chartRing_le_valuationSubring (O : ValuationSubring L)
   have hxO : IsIntegral (O.toSubalgebraOfBase hK) x := by
     have := ((mem_chartRing_iff K).mp hx).map_of_comp_eq (Subalgebra.inclusion hle).toRingHom
       (RingHom.id L) (by ext a; rfl)
-    simpa using this
+    exact this
   exact O.mem_of_valuation_le_one x
     ((O.integers_toSubalgebraOfBase hK).isIntegral_iff_v_le_one.mp hxO)
 
@@ -223,7 +229,7 @@ theorem centre_ne_bot (O : ValuationSubring L) (hK : ∀ a : K, algebraMap K L a
   refine top_unique fun x _ => ?_
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := chartRing K ({s} : Set L)) x
   have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  have hbc : b ∉ centre K s O hK hs := by rw [hbot]; simpa using hb0
+  have hbc : b ∉ centre K s O hK hs := by rw [hbot]; exact hb0
   apply O.mem_of_valuation_le_one
   rw [map_div₀, show O.valuation (algebraMap _ L b) = 1 from
     valuation_eq_one_of_not_mem_centre K s O hK hs hbc, div_one]

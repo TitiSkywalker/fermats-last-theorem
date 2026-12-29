@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_mem_toricPts_mul_nsmul_eq
 
 set_option autoImplicit false
@@ -373,5 +378,4 @@ theorem solution
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
     [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
     (Λ : JHNeronObjectAtP.LevelData p M H hpM A) (O : JHNeronObjectAtP p M H hpM A hA Λ) (m d : ℕ) (hm : 0 < m) (hd : 0 < d) :
-    ∀ y ∈ O.toricPts m, ∃ z ∈ O.toricPts (m * d), d • z = y := by
-  exact DivTower.main O m d hm hd
+    ∀ y ∈ O.toricPts m, ∃ z ∈ O.toricPts (m * d), d • z = y := DivTower.main O m d hm hd

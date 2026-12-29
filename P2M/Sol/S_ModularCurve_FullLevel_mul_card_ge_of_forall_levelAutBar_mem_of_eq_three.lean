@@ -1,11 +1,12 @@
-import Theorems.Thm_ModularCurve_FullLevel_exists_igusaValuationSubrings_of_eq_three
-import Theorems.Thm_ModularCurve_FullLevel_redQ_smul_lineInfty_eq_of_comap_levelAutBar_eq_of_eq_three
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_FullLevel_exists_igusaValuationSubrings_of_eq_three
+public import Theorems.Thm_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_mul_card_ge_of_forall_levelAutBar_mem_of_eq_three
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms CuspForm.instModuleQuotientTwoCuspForms CuspForm.GammaH_finiteIndex
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero
@@ -35,12 +36,12 @@ theorem exists_mem_Gamma0_redQ_inv_smul_lineInfty_eq (q : ℕ) [Fact q.Prime] (M
         rw [Projectivization.smul_mk]
         show Projectivization.mk (ZMod q) (Matrix.mulVec !![0, (v 1)⁻¹; -(v 1), 0] v) _ = _
         congr 1
-        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, hb, ModularCurve.FullLevel.lineInfty]
+        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, hb]
       · refine ⟨⟨!![(v 0)⁻¹, 0; -(v 1), v 0], by rw [Matrix.det_fin_two_of, zero_mul, sub_zero, inv_mul_cancel₀ ha]⟩, ?_⟩
         rw [Projectivization.smul_mk]
         show Projectivization.mk (ZMod q) (Matrix.mulVec !![(v 0)⁻¹, 0; -(v 1), v 0] v) _ = _
         congr 1
-        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha, ModularCurve.FullLevel.lineInfty]; ring
+        ext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, ha]; ring
   obtain ⟨g, hg⟩ := key
   obtain ⟨γ, hγ, hmap⟩ := (CongruenceSubgroup.exists_mem_Gamma_map_eq_of_not_dvd M' q hqM').1 g
   refine ⟨γ, ?_, ?_⟩
@@ -96,7 +97,7 @@ theorem natCard_SL2 (q : ℕ) [hq : Fact q.Prime] : Nat.card (SL(2, ZMod q)) = q
   set det := (Matrix.GeneralLinearGroup.det : Matrix.GeneralLinearGroup (Fin 2) (ZMod q) →* (ZMod q)ˣ) with hdet
   have hsurj : Function.Surjective det := by
     intro u
-    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![(u : ZMod q), 0; 0, 1] (by rw [Matrix.det_fin_two_of]; simp [u.ne_zero]), ?_⟩
+    refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero !![(u : ZMod q), 0; 0, 1] (by rw [Matrix.det_fin_two_of]; simp), ?_⟩
     apply Units.ext
     show Matrix.det !![(u : ZMod q), 0; 0, 1] = (u : ZMod q)
     rw [Matrix.det_fin_two_of]; simp
@@ -183,12 +184,12 @@ theorem solution
         have := congrArg (fun x : ↥G => (x : ↥(fieldBar q M') ≃ₐ[AlgebraicClosure ℚ] ↥(fieldBar q M'))) htriv
         simp only [hρ] at this
         rw [show ((⟨δ, hδ⟩ * γ * ⟨δ, hδ⟩⁻¹ : ↥(Gamma0 M')) : SL(2, ℤ))⁻¹ = δ * (γ : SL(2, ℤ))⁻¹ * δ⁻¹ by
-          simp [mul_inv_rev, mul_assoc]] at this
+          simp [mul_assoc]] at this
         exact this
       have hmem : δ * (γ : SL(2, ℤ))⁻¹ * δ⁻¹ ∈ Gamma0 M' := mul_mem (mul_mem hδ (inv_mem γ.2)) (inv_mem hδ)
       have hcomap : (OIg (lineInfty q)).comap (levelAutBar q M' ζ (δ * (γ : SL(2, ℤ))⁻¹ * δ⁻¹)).toAlgHom.toRingHom =
           OIg (lineInfty q) := by
-        rw [htriv']; ext f; simp [ValuationSubring.mem_comap]
+        rw [htriv']; ext f; simp
       have h9 := redQ_smul_lineInfty_eq_of_comap_levelAutBar_eq_of_eq_three q hq3 M' hqM' A hA ζ (OIg (lineInfty q)) hpres _ hmem hcomap
       rw [map_mul, map_mul, map_inv, map_inv, mul_smul, mul_smul, smul_eq_iff_eq_inv_smul, hδℓ, inv_smul_eq_iff] at h9
       rw [← hσ]

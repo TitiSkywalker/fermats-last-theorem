@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Theorems.Thm_ContinuousLinearMap_exists_comp_torusEmb_eq_and_cylinder_noAtomicMass_of_box_noAtomicMass
-import Theorems.Thm_ContinuousLinearMap_apply_comp_comp_torusEmb_eq_sum_laurentCoeff_mul_of_apply_fourier_eq
-import Theorems.Thm_AutomorphicForm_isCompact_and_exists_torusEmb_and_exists_tableMap_apply_eq_of_sq_eq
-import Theorems.Thm_ContinuousLinearMap_noAtomicMass_comp_of_finite_fibres
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Theorems.Thm_ContinuousLinearMap_exists_comp_torusEmb_eq_and_cylinder_noAtomicMass_of_box_noAtomicMass
+public import Theorems.Thm_ContinuousLinearMap_apply_comp_comp_torusEmb_eq_sum_laurentCoeff_mul_of_apply_fourier_eq
+public import Theorems.Thm_AutomorphicForm_isCompact_and_exists_torusEmb_and_exists_tableMap_apply_eq_of_sq_eq
+public import Theorems.Thm_ContinuousLinearMap_noAtomicMass_comp_of_finite_fibres
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_clm_cylinder_noAtomicMass_and_apply_monomial_eq_sum_laurentCoeff_mul_of_box_noAtomicMass
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ theorem _root_.P2MW.S_AutomorphicForm_exists_clm_cylinder_noAtomicMass_and_apply
       refine hU'g g ?_ hg1
       rintro y ⟨i, -, hi⟩
       refine hg0 y ⟨(T.equivFin.symm i).1, (T.equivFin.symm i).2, ?_⟩
-      simpa [dif_pos (T.equivFin.symm i).2] using hi
+      simpa using hi
   ·
     intro ks js g hg
     show Λ (g.comp bc) = _

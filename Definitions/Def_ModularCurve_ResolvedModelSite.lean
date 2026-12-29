@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_MvPolynomial_CrossingResolutionFibrePoints
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_MvPolynomial_CrossingResolutionFibrePoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -359,14 +364,14 @@ theorem vertex_eq (n : V3Glue.Site.Node p 𝔛 κ) :
     rw [map_mul, map_natCast, CharP.cast_eq_zero, zero_mul]
   have hover : ((C p 𝔛 O κ toκ hϖ H).σ n).base (((C p 𝔛 O κ toκ hϖ H).f n).base ((C p 𝔛 O κ toκ hϖ H).xU n)) = (πX p O).base ((C p 𝔛 O κ toκ hϖ H).x n) := by
     have h := congr($((C p 𝔛 O κ toκ hϖ H).f_over n).base ((C p 𝔛 O κ toκ hϖ H).xU n))
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [TopCat.comp_app] at h
     exact h
   have hx : (πX p O).base ((C p 𝔛 O κ toκ hϖ H).x n) =
       (Spec.map (CommRingCat.ofHom toκ)).base
         ((pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))).base
           ((pullback.fst (𝔛.compInf κ) (𝔛.compZero κ) ≫ 𝔛.compInf κ).base n)) := by
     have h := congr($(bc_snd p O κ toκ).base ((pullback.fst (𝔛.compInf κ) (𝔛.compZero κ) ≫ 𝔛.compInf κ).base n))
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at h
+    simp only [TopCat.comp_app] at h
     exact h
   change w ∈ (PrimeSpectrum.comap (algebraMap O (MvPolynomial.CrossingQuotient O (((p : ℕ) : O) ^ ((C p 𝔛 O κ toκ hϖ H).thick n))))
     (((C p 𝔛 O κ toκ hϖ H).f n).base ((C p 𝔛 O κ toκ hϖ H).xU n))).asIdeal

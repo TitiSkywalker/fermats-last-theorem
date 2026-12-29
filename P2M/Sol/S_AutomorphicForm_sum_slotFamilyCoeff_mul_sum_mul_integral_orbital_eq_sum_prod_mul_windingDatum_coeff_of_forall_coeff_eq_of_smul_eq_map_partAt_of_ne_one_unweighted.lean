@@ -1,27 +1,28 @@
-import Mathlib.Algebra.Polynomial.Laurent
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+module
+public import Mathlib.Algebra.Polynomial.Laurent
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 
-import Theorems.Thm_AutomorphicForm_integral_mul_orbital_centralScalar_eq_mul_ideleNorm_mul_prod_tsum_mul_integral_of_isUnitFactorization_of_integrable
-import Theorems.Thm_AutomorphicForm_sum_slotCoeff_mul_tsum_pow_mul_eq_inv_norm_sub_one_mul_ite_of_isOrbitalIntegral_heckeWord_diagonal_zpow
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_pos_of_forall_integral_adelicGLHaar_eq_mul_integral_mul_prod
-import Theorems.Thm_AutomorphicForm_integrable_mul_orbital_mul_prod_orbital_sPart_of_isArchTestFactor_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
-import Theorems.Thm_AutomorphicForm_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul_centralUnit_mul
-import Theorems.Thm_NumberField_Idele_norm_algebraMap_adicCompletion_eq_norm_uniformizer_zpow_ord
-import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_localUnit_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_mul_prod_orbital_eq_zero_of_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_integral_mul_orbital_centralScalar_eq_mul_ideleNorm_mul_prod_tsum_mul_integral_of_isUnitFactorization_of_integrable
+public import Theorems.Thm_AutomorphicForm_sum_slotCoeff_mul_tsum_pow_mul_eq_inv_norm_sub_one_mul_ite_of_isOrbitalIntegral_heckeWord_diagonal_zpow
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_pos_of_forall_integral_adelicGLHaar_eq_mul_integral_mul_prod
+public import Theorems.Thm_AutomorphicForm_integrable_mul_orbital_mul_prod_orbital_sPart_of_isArchTestFactor_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_isLocalTestFn_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul
+public import Theorems.Thm_AutomorphicForm_sum_indicator_localIntegralSet_prod_mul_zpow_inv_mul_centralUnit_mul
+public import Theorems.Thm_NumberField_Idele_norm_algebraMap_adicCompletion_eq_norm_uniformizer_zpow_ord
+public import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_localUnit_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_mul_prod_orbital_eq_zero_of_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sum_slotFamilyCoeff_mul_sum_mul_integral_orbital_eq_sum_prod_mul_windingDatum_coeff_of_forall_coeff_eq_of_smul_eq_map_partAt_of_ne_one_unweighted
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val
@@ -613,14 +614,14 @@ theorem solution
         simp only [g, tw, ← Finset.prod_mul_distrib]
         refine Finset.prod_congr rfl fun i _ => ?_
         have hi := hall i
-        simp only [fd, ordi, vI] at hi
+        simp only [fd, ordi] at hi
         rw [if_pos hi]
       · have hl : lat u = none := by simp only [lat, if_neg hall]
         rw [hl, Option.elim_none]
         push Not at hall
         obtain ⟨i, hi⟩ := hall
         apply Finset.prod_eq_zero (Finset.mem_univ i)
-        simp only [fd, ordi, vI] at hi
+        simp only [fd, ordi] at hi
         rw [if_neg hi]
 
     have hind_iff : (∀ v : HeightOneSpectrum (𝓞 K), v ∉ SK → v ∉ T → NumberField.Idele.ord K v (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) = 0) ↔ ind u := Iff.rfl
@@ -644,7 +645,7 @@ theorem solution
         ring
       rw [Finset.sum_congr rfl e3, ← Finset.sum_mul]
       congr 1
-      simp only [A, Cst, W, disc, ι, Finset.mul_sum]
+      simp only [A, Cst, W, ι, Finset.mul_sum]
       refine Finset.sum_congr rfl fun ξ _ => ?_
       ring
     · rw [if_neg hind]
@@ -804,7 +805,7 @@ theorem solution
     rw [mul_finsum_mem]
     refine finsum_mem_congr ?_ fun u _ => ?_
     · ext u
-      simp only [Set.mem_setOf_eq, P, lat, ind, ordi, fd, vI, ι]
+      simp only [Set.mem_setOf_eq, P, lat, ind, ordi, fd, ι]
       constructor
       · rintro ⟨h1, h2, h3⟩
         refine ⟨⟨h1, h2⟩, ?_⟩
@@ -820,7 +821,7 @@ theorem solution
         rw [hq] at h5 ⊢
         rw [Int.mul_ediv_cancel_left _ (hfd i)] at h5
         rw [h5]
-    · simp only [A, Cst, tw, disc, W, ι, vI]
+    · simp only [Cst, tw, disc, W, ι, vI]
       ring
   have hmid := AutomorphicForm.WindPack.sum_mul_elim_eq_sum_mul_finsum_mem Δ box A g tw P lat hΔP hout hbox
   show _ = ∑ n ∈ box, g n * 𝒜.coeff n

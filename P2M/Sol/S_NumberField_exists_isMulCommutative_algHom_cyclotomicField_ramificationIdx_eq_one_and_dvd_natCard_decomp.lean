@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_isMulCommutative_algHom_cyclotomicField_ramificationIdx_eq_one_and_dvd_natCard_decomp
 set_option autoImplicit false
 set_option maxHeartbeats 800000
@@ -202,7 +207,7 @@ theorem eq_of_pow_eq_one_of_sub_mem {S : Type*} [CommRing S] [IsDomain S] {Q : I
       exact Q.mem_of_dvd this ht1
     have h2 : ∑ i ∈ Finset.range (k' + 1), (t ^ i - 1) ∈ Q := Q.sum_mem fun i _ => h1 i
     rw [Finset.sum_sub_distrib, h0, Finset.sum_const, Finset.card_range, zero_sub, nsmul_eq_mul, mul_one] at h2
-    simpa using Q.neg_mem_iff.1 h2
+    exact Q.neg_mem_iff.1 h2
   · rw [sub_eq_zero] at h0
     rw [← htw, h0, one_mul]
 

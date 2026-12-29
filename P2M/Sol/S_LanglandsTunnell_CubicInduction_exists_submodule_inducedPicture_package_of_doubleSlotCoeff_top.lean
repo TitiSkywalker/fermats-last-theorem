@@ -1,20 +1,23 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_archDeriv_and_comm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_doubleSlotCoeff_upperTriangular_equivariant_of_joint_expansion_top
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_translateRight
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_doubleSlotCoeff_archFlow_of_joint_expansion_archDeriv
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_coeff_eq_zero_of_forall_whittaker3_diag_mul_eq_zero
-import Theorems.Thm_Matrix_exists_upperTriangular_pos_diag_mul_orthogonal_eq_of_det_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_of_continuous_of_upperTriangular_equivariant_of_orthogonalFinite
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_comp_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_sum_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_archRealLift3_mul_of_archComponent3_eq_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_archDeriv_and_comm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_doubleSlotCoeff_upperTriangular_equivariant_of_joint_expansion_top
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_translateRight
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasDerivAt_doubleSlotCoeff_archFlow_of_joint_expansion_archDeriv
+public import Theorems.Thm_Matrix_exists_upperTriangular_pos_diag_mul_orthogonal_eq_of_det_ne_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_of_continuous_of_upperTriangular_equivariant_of_orthogonalFinite
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_comp_mul_right
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_joint_expansion_sum_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_archRealLift3_mul_of_archComponent3_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_submodule_inducedPicture_package_of_doubleSlotCoeff_top
 attribute [-instance] WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one
@@ -351,7 +354,7 @@ theorem solution
 
   have hMcont : ∀ u ∈ M, Continuous u := fun u hu => by
     have := (h1 u hu).2.2.1 []
-    simpa using this
+    exact this
 
   have huniq : ∀ (u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ), Continuous u →
       ∀ (cu du : Fin n → Fin J → ℝ → AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
@@ -419,7 +422,7 @@ theorem solution
           · rw [AsmAux.casimir2_smul, hev.2.1, smul_comm]
           · rw [AsmAux.casimir3_smul, hev.2.2, smul_comm]
         · have hb' := hsum 1 ![v] (fun l => by fin_cases l; simpa using hMcont v hv) ![cv] ![cv']
-            (fun l => by fin_cases l; simpa using hb) ![a]
+            (fun l => by fin_cases l; exact hb) ![a]
           have e1 : (fun g => ∑ l : Fin 1, (![a] : Fin 1 → ℂ) l * (![v] : Fin 1 → _) l g) = a • v := by
             funext g; simp
           have e2 : (fun i j y k => ∑ l : Fin 1, (![a] : Fin 1 → ℂ) l * (![cv] : Fin 1 → _) l i j y k) =
@@ -464,7 +467,7 @@ theorem solution
       Blk ρ δ n J e (∑ l, v l) (fun i j y k => ∑ l, cv l i j y k) (fun i j i' j' k => ∑ l, cv' l i j i' j' k) := by
     intro v hvc cv cv' hb
     have hb' := hsum 3 v hvc cv cv' hb (fun _ => 1)
-    have e1 : (fun g => ∑ l : Fin 3, (1 : ℂ) * v l g) = ∑ l, v l := by funext g; simp [Finset.sum_apply]
+    have e1 : (fun g => ∑ l : Fin 3, (1 : ℂ) * v l g) = ∑ l, v l := by funext g; simp
     have e2 : (fun i j y k => ∑ l : Fin 3, (1 : ℂ) * cv l i j y k) = fun i j y k => ∑ l, cv l i j y k := by
       funext i j y k; simp
     have e3 : (fun i j i' j' k => ∑ l : Fin 3, (1 : ℂ) * cv' l i j i' j' k) = fun i j i' j' k => ∑ l, cv' l i j i' j' k := by
@@ -579,10 +582,10 @@ theorem solution
     have hrepr : (fun g => v (g * k')) = fun g => ∑ l, a l * (bT l : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) g := by
       have h0 := congrArg Subtype.val (bT.sum_repr ⟨_, hmemT⟩)
       rw [Submodule.coe_sum] at h0
-      simp only [Submodule.coe_smul] at h0
+      simp only at h0
       funext g
       have := congrFun h0 g
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
+      simp only [Finset.sum_apply, smul_eq_mul] at this
       exact this.symm
 
     have hb1 := htr v cv cv' hb k'

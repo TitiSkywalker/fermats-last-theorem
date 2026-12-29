@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_vanishingIdeal_closure_eq_branchIdeal
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_IdealSheafData_map_germ_vanishingIdeal_closure_eq_branchIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

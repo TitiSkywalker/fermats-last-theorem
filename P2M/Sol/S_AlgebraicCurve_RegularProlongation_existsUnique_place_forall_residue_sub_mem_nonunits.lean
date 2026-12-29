@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ValuationSubring_exists_le_forall_mem_iff_apply_mem
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
-import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ValuationSubring_exists_le_forall_mem_iff_apply_mem
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_AlgebraicCurve_exists_separating_transcendental_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_Place_exists_forall_ord_eq
+public import Theorems.Thm_AlgebraicCurve_Place_mem_toValuationSubring_of_isIntegral_adjoin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_existsUnique_place_forall_residue_sub_mem_nonunits
 
 set_option autoImplicit false
@@ -194,7 +198,7 @@ theorem residue_eval₂_ne_zero (R : RegularProlongation A F Fbar) (f : R.intege
   refine ⟨b₀.map (IsLocalRing.residue A), ?_, h0⟩
   intro hzero
   have := congrArg (fun q => q.coeff i) hzero
-  simp [coeff_map, hi] at this
+  simp [hi] at this
 
 theorem transcendental_of_residue (R : RegularProlongation A F Fbar) (f : R.integers)
     (htr : Transcendental (ResidueField A) (R.residue f)) : Transcendental L (f : F) := by
@@ -230,7 +234,7 @@ theorem coeff_mem_of_aeval_mem (R : RegularProlongation A F Fbar) (f : R.integer
     apply hcA
     have hy' : (c⁻¹ : L) * y = 1 := by
       have := congrArg (fun z : A => (z : L)) hy
-      simpa using this
+      exact this
     have hyc : (y : L) = c := by
       rw [eq_inv_of_mul_eq_one_right hy', inv_inv]
     rw [← hyc]; exact y.2
@@ -274,7 +278,7 @@ theorem mem_of_forall_trace (O : ValuationSubring F) (K₀ : IntermediateField L
       apply heO
       have hz' : (e⁻¹ : F) * ((z : K₀) : F) = 1 := by
         have := congrArg (fun w : OG => ((w : K₀) : F)) hz
-        simpa using this
+        exact this
       have hze : ((z : K₀) : F) = e := by rw [eq_inv_of_mul_eq_one_right hz', inv_inv]
       rw [← hze]; exact ValuationSubring.mem_comap.mp z.2
     have h1 : ¬IsUnit ((φ.codRestrict W.toSubring hW) y) := by
@@ -449,7 +453,7 @@ theorem exists_sub_algebraMap_mem_nonunits [IsAlgClosed k] [IsCurveOver k E] (P 
     rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero, ← hc]
     exact (IsScalarTower.algebraMap_apply k P.toValuationSubring P.ResidueField c).symm
   have := ValuationSubring.coe_mem_nonunits_iff.mpr hmem
-  simpa using this
+  exact this
 
 theorem ord_nonneg_of_mem (v : Place k E) {f : E} (hf : f ∈ v.toValuationSubring) :
     0 ≤ v.ord f := by

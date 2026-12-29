@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isSheaf_ihomObj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Theorems.Thm_PresheafOfModules_isSheaf_ihomObj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
 
 set_option autoImplicit false
@@ -69,7 +74,7 @@ lemma W_whiskerRight {d₁ d₂ : PMod 𝒪} (g : d₁ ⟶ d₂) (hg : W (J := J
     exact isIso_shf_map_unit_whiskerRight 𝒪 R α d d'
   have hiso : W (J := J) 𝒪 ((inc 𝒪 R α).map ((shf 𝒪 R α).map g) ▷ d') := by
     rw [W_eq 𝒪 R α] at hg ⊢
-    simp only [MorphismProperty.inverseImage_iff, MorphismProperty.isomorphisms.iff] at hg ⊢
+    simp only [MorphismProperty.inverseImage_iff] at hg ⊢
     have : IsIso ((inc 𝒪 R α).map ((shf 𝒪 R α).map g)) := Functor.map_isIso _ _
     infer_instance
   have e := (adj 𝒪 R α).unit_naturality g

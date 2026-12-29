@@ -1,19 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_NumberField_AdelicHaar_exists_map_adelicGLHaar_eq_smul_prod
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_NumberField_AdelicHaar_exists_map_adelicGLHaar_eq_smul_prod
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_setLIntegral_zerothShell_eq_mul_lintegral_torus
@@ -22,6 +25,7 @@ attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero Au
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open IsDedekindDomain NumberField AutomorphicForm MeasureTheory
 open scoped ENNReal
@@ -1831,7 +1835,7 @@ private theorem IwasawaThree.Unipotent.diagGL_mul_unip_mul_inv (t : Fin 3 → (A
   rw [Units.val_mul, Units.val_mul, coe_diagGL, coe_diagGL_inv]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unip, upperUnipotent3, Matrix.mul_apply, Matrix.diagonal, Units.val_mul] <;>
+    simp [unip, Matrix.mul_apply, Matrix.diagonal, Units.val_mul] <;>
     ring
 
 private theorem IwasawaThree.Unipotent.diagGL_mul_mem (t : Fin 3 → (AdeleRing (𝓞 ℚ) ℚ)ˣ)
@@ -2456,7 +2460,7 @@ private theorem IwasawaThree.exists_lintegral_real_eq_mul_lintegral_iwasawa
         IwasawaThree.Real.lintegral_diagGL_eq_lintegral_diagGL_abs ν φ _ t]
     have hG : ∀ s : Fin 3 → ℝ, G (fun i => IwasawaThree.Torus.posExp (s i)) = w (x, s) * g (x, s) := by
       intro s
-      simp only [hG_def, hw_def, hg_def, hΨ_def]
+      simp only [hG_def, hw_def, hΨ_def]
       rw [lintegral_mul_const' _ _ (IwasawaThree.Real.dens_ne_top _), IwasawaThree.Real.dens_posExp, mul_comm]
       rfl
     calc _ = ∫⁻ t, G t ∂(Measure.pi fun _ : Fin 3 => tau) := rfl
@@ -2951,7 +2955,7 @@ private theorem IwasawaThree.exists_lintegral_infiniteAdele_eq_mul_lintegral_iwa
   refine lintegral_congr fun t => ?_
   rw [lintegral_map_equiv]
   refine lintegral_congr fun k => ?_
-  simp only [hψ_def, IwasawaThree.coe_distribHaarChar_infiniteAdele]
+  simp only [IwasawaThree.coe_distribHaarChar_infiniteAdele]
   rw [← hpoint x t k]
   rfl
 
@@ -3156,7 +3160,7 @@ private abbrev IwasawaThree.Unipotent.Af : Type := FiniteAdeleRing (𝓞 ℚ) �
 private theorem IwasawaThree.Unipotent.upperUnipotent3_mul' {A : Type*} [CommRing A] (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem IwasawaThree.Unipotent.coe_diagGL' {A : Type*} [CommRing A] (t : Fin 3 → Aˣ) :
@@ -3183,7 +3187,7 @@ private theorem IwasawaThree.Unipotent.diagGL_mul_upperUnipotent3' {A : Type*} [
   rw [Units.val_mul, Units.val_mul, coe_diagGL']
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnipotent3, rescale, Matrix.mul_apply, Matrix.diagonal, Units.val_mul] <;>
+    simp [rescale, Matrix.mul_apply, Matrix.diagonal, Units.val_mul] <;>
     ring_nf <;> simp only [Units.inv_mul_cancel_right]
 
 private def IwasawaThree.Unipotent.shift {A : Type*} [CommRing A] (a b c : A) (p : A × A × A) : A × A × A :=
@@ -3222,7 +3226,7 @@ private theorem IwasawaThree.Unipotent.exists_eq_upperUnipotent3_mul_diagGL (b :
   rw [Units.val_mul, coe_diagGL']
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [upperUnipotent3, Matrix.mul_apply, Matrix.diagonal, s, h10, h20, h21, e01, e02, e12, ← hB]
+    simp [Matrix.mul_apply, Matrix.diagonal, s, h10, h20, h21, e01, e02, e12, ← hB]
 
 private theorem IwasawaThree.Unipotent.continuous_upperUnipotent3' {A : Type*} [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] : Continuous (fun p : A × A × A => upperUnipotent3 p.1 p.2.1 p.2.2) := by
@@ -3884,7 +3888,7 @@ private theorem IwasawaThree.Unipotent.coe_bPart (q : (Af × Af × Af) × (Fin 3
       !![(q.2 0 : Af), q.1.1 * q.2 1, q.1.2.2 * q.2 2; 0, q.2 1, q.1.2.1 * q.2 2; 0, 0, q.2 2] := by
   rw [bPart, Units.val_mul, coe_diagGL']
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
 
 private theorem IwasawaThree.Unipotent.coe_bPart_inv (q : (Af × Af × Af) × (Fin 3 → Afˣ)) :
     (((bPart q)⁻¹ : GL (Fin 3) Af) : Matrix (Fin 3) (Fin 3) Af) =
@@ -3894,7 +3898,7 @@ private theorem IwasawaThree.Unipotent.coe_bPart_inv (q : (Af × Af × Af) × (F
         0, 0, (((q.2 2)⁻¹ : Afˣ) : Af)] := by
   rw [bPart, mul_inv_rev, Units.val_mul, coe_diagGL_inv', upperUnipotent3_inv']
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
 
 private def IwasawaThree.Unipotent.box : Set ((Af × Af × Af) × (Fin 3 → Afˣ)) :=
   (Zf ×ˢ Zf ×ˢ Zf) ×ˢ Set.pi Set.univ fun _ : Fin 3 => (IwasawaThree.intUnitsF : Set Afˣ)
@@ -3914,7 +3918,7 @@ private theorem IwasawaThree.Unipotent.bPart_mem_iff (q : (Af × Af × Af) × (F
     have ht1 : (q.2 1 : Af) ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h 1 1
     have ht2 : (q.2 2 : Af) ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h 2 2
     have ht0' : (((q.2 0)⁻¹ : Afˣ) : Af) ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h' 0 0
-    have ht1' : (((q.2 1)⁻¹ : Afˣ) : Af) ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h' 1 1
+    have ht1' : (((q.2 1)⁻¹ : Afˣ) : Af) ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := h' 1 1
     have ht2' : (((q.2 2)⁻¹ : Afˣ) : Af) ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h' 2 2
     have hx1 : q.1.1 * q.2 1 ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h 0 1
     have hz2 : q.1.2.2 * q.2 2 ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by simpa using h 0 2
@@ -3944,16 +3948,16 @@ private theorem IwasawaThree.Unipotent.bPart_mem_iff (q : (Af × Af × Af) × (F
     · simpa using NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
     · simpa using NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
     · simpa using (hu 2).1
-    · simpa using (hu 0).2
-    · simpa using NumberField.AdelicLevel.mul_mem_integralFiniteAdeles (hu 0).2 (neg_mem_Zf hx)
+    · exact (hu 0).2
+    · exact NumberField.AdelicLevel.mul_mem_integralFiniteAdeles (hu 0).2 (neg_mem_Zf hx)
     · simpa using NumberField.AdelicLevel.mul_mem_integralFiniteAdeles (hu 0).2
         (NumberField.AdelicLevel.sub_mem_integralFiniteAdeles
           (NumberField.AdelicLevel.mul_mem_integralFiniteAdeles hx hy) hz)
-    · simpa using NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
-    · simpa using (hu 1).2
-    · simpa using NumberField.AdelicLevel.mul_mem_integralFiniteAdeles (hu 1).2 (neg_mem_Zf hy)
-    · simpa using NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
-    · simpa using NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
+    · exact NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
+    · exact (hu 1).2
+    · exact NumberField.AdelicLevel.mul_mem_integralFiniteAdeles (hu 1).2 (neg_mem_Zf hy)
+    · exact NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
+    · exact NumberField.AdelicLevel.zero_mem_integralFiniteAdeles
     · simpa using (hu 2).2
 
 private theorem IwasawaThree.Unipotent.measurableSet_box [MeasurableSpace Af] [BorelSpace Af] [MeasurableSpace Afˣ]
@@ -4524,7 +4528,7 @@ private noncomputable abbrev primeHom (p : HeightOneSpectrum (𝓞 ℚ)) : Adele
 private theorem _root_.LanglandsTunnell.CubicInduction.WhittakerBlock.upperUnipotent3_mul' {B : Type*} [CommRing B] (x y z x' y' z' : B) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 p2m_export "LanglandsTunnell.CubicInduction.WhittakerBlock" "upperUnipotent3_mul'"
@@ -4540,7 +4544,7 @@ private theorem componentAt3_upperUnipotent3 (p : HeightOneSpectrum (𝓞 ℚ)) 
     componentAt3 (𝓞 ℚ) ℚ p (upperUnipotent3 x y z) =
       upperUnipotent3 (primeHom p x) (primeHom p y) (primeHom p z) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [componentAtN, Matrix.GeneralLinearGroup.map_apply, upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp [componentAtN, Matrix.GeneralLinearGroup.map_apply]
 
 private theorem coe_componentAt3_diag (p : HeightOneSpectrum (𝓞 ℚ)) (t : Fin 3 → (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     (componentAt3 (𝓞 ℚ) ℚ p (Units.map (Matrix.diagonalRingHom (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)).toMonoidHom
@@ -4582,7 +4586,7 @@ private theorem componentAt3_diag_mem_localMaximalCompact3 (p : HeightOneSpectru
     · simp
   · rw [← map_inv, diag_inv, coe_componentAt3_diag, Matrix.diagonal_apply]
     split_ifs
-    · simpa using (hu i).2
+    · exact (hu i).2
     · simp
 
 private theorem exists_out_eq_unipotent_mul (g : AdelicGL 3 (𝓞 ℚ) ℚ) :

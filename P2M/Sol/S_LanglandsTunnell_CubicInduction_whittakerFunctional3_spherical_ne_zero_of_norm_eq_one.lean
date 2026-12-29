@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_smul_of_isWhittakerFunctional3
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_smul_of_isWhittakerFunctional3
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittakerFunctional3_spherical_ne_zero_of_norm_eq_one
 
@@ -145,7 +149,7 @@ theorem isCompact_unipotentBall (c : ℤ) : IsCompact (unipotentBall v c) := by
 
 theorem unipotentBall_mono {c d : ℤ} (hcd : c ≤ d) : unipotentBall v c ⊆ unipotentBall v d := by
   intro p hp
-  simp only [unipotentBall, Set.mem_setOf_eq] at hp ⊢
+  simp only [unipotentBall] at hp ⊢
   obtain ⟨h₁, h₂, h₃⟩ := hp
   exact ⟨h₁.trans (WithZero.exp_le_exp.mpr hcd), h₂.trans (WithZero.exp_le_exp.mpr hcd),
     h₃.trans (WithZero.exp_le_exp.mpr (by omega))⟩
@@ -161,7 +165,7 @@ theorem exists_mem_unipotentBall (p : v.adicCompletion ℚ × v.adicCompletion �
   obtain ⟨b, hb⟩ := exists_valued_le_exp v p.2.1
   obtain ⟨d, hd⟩ := exists_valued_le_exp v p.2.2
   refine ⟨max (max a b) (max d 0), ?_⟩
-  simp only [unipotentBall, Set.mem_setOf_eq]
+  simp only [unipotentBall]
   exact ⟨ha.trans (WithZero.exp_le_exp.mpr (by omega)), hb.trans (WithZero.exp_le_exp.mpr (by omega)),
     hd.trans (WithZero.exp_le_exp.mpr (by omega))⟩
 
@@ -606,9 +610,9 @@ theorem iwasawa_invariants {x y z x' y' z' : v.adicCompletion ℚ} {t k : LocalG
   rw [h] at hg
   have hrow : ∀ j, d 2 * K3 2 j = !![(0 : v.adicCompletion ℚ), 0, 1; 0, 1, y; 1, x, z] 2 j := fun j => by
     rw [← bottom_row_eq htd j, hg]
-  have hr0 : d 2 * K3 2 0 = 1 := by simpa using hrow 0
-  have hr1 : d 2 * K3 2 1 = x := by simpa using hrow 1
-  have hr2 : d 2 * K3 2 2 = z := by simpa using hrow 2
+  have hr0 : d 2 * K3 2 0 = 1 := hrow 0
+  have hr1 : d 2 * K3 2 1 = x := hrow 1
+  have hr2 : d 2 * K3 2 2 = z := hrow 2
   have hm01 : d 1 * d 2 * mi01 v K3 = -1 := by
     rw [← mi01_eq htd, hg]; simp [mi01]
   have hm02 : d 1 * d 2 * mi02 v K3 = -y := by
@@ -853,7 +857,7 @@ theorem measure_ball_succ (k : ℤ) :
     rw [hcard, show (-k - -(k + 1)).toNat = 1 by omega, pow_one]
   have hcover : ball v (k + 1) = ⋃ r ∈ X, (fun t => -r + t) ⁻¹' ball v k := by
     ext t
-    simp only [Set.mem_iUnion, Set.mem_preimage, exists_prop]
+    simp only [Set.mem_iUnion, exists_prop]
     constructor
     · intro ht
       obtain ⟨r, ⟨hr, hclose⟩, -⟩ := hX' t ht
@@ -943,7 +947,7 @@ theorem integral_indicator_ball_zero_addChar (ψ : AddChar (v.adicCompletion ℚ
       simpa [ball] using ht
     · rw [Set.indicator_of_notMem ht, Set.indicator_of_notMem ht]
   rw [hpt, integral_indicator_const _ (measurableSet_ball v 0), V0]
-  simp [Complex.real_smul]
+  simp
 
 variable (v)
 
@@ -1247,7 +1251,7 @@ theorem integral_ball_addChar_mul_radial (ψ : AddChar (v.adicCompletion ℚ) �
     {y₁ : v.adicCompletion ℚ} (hy₁ : Valued.v y₁ = WithZero.exp 1) :
     ∫ y, (ball v c).indicator (fun y => ψ (-y) * g y) y ∂(μv v) = (V0 v : ℂ) * (g 0 - g y₁) := by
   have hψc : Continuous ψ :=
-    continuous_addChar_of_eq_one_on_ball v ψ 0 (fun x hx => hψ0 x (by simpa using hx))
+    continuous_addChar_of_eq_one_on_ball v ψ 0 (fun x hx => hψ0 x (hx))
   have hcont : Continuous fun y => ψ (-y) * g y := (hψc.comp continuous_neg).mul hg.continuous
   have h01 : ball v 0 ⊆ ball v 1 := ball_mono v (by norm_num)
   have h1c : ball v 1 ⊆ ball v c := ball_mono v hc
@@ -1271,7 +1275,7 @@ theorem integral_ball_addChar_mul_radial (ψ : AddChar (v.adicCompletion ℚ) �
       · have hy : Valued.v y = WithZero.exp 1 := by
           refine le_antisymm h1 ?_
           have := exp_add_one_le_of_not_le (e := Valued.v y) (n := 0) (by simpa [mem_ball_iff] using h0)
-          simpa using this
+          exact this
         have hy₁ne : y₁ ≠ 0 := by
           rintro rfl; rw [map_zero] at hy₁; exact WithZero.exp_ne_zero hy₁.symm
         have hm1 : y ∈ ball v 1 \ ball v 0 := ⟨h1, h0⟩
@@ -1471,7 +1475,7 @@ theorem whittakerDetector_eq_Dx (ψ : AddChar (v.adicCompletion ℚ) ℂ)
     (hψ0 : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ 1 → ψ x = 1) {f : LocalGL3 v → ℂ} (hf : Continuous f) (c : ℤ) :
     whittakerDetector v ψ c f = Dx v ψ f c := by
   have hψc : Continuous ψ :=
-    continuous_addChar_of_eq_one_on_ball v ψ 0 (fun x hx => hψ0 x (by simpa using hx))
+    continuous_addChar_of_eq_one_on_ball v ψ 0 (fun x hx => hψ0 x (hx))
   have hint := integrable_detectorIntegrand v hψc c hf
   rw [detectorIntegrand_eq] at hint
   unfold whittakerDetector
@@ -1617,7 +1621,7 @@ theorem corner_pointwise {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)}
   by_cases hz1 : Valued.v z ≤ WithZero.exp 1
   ·
     have hz : Valued.v z = WithZero.exp 1 :=
-      le_antisymm hz1 (by have := exp_add_one_le_of_not_le (n := 0) hz0; simpa using this)
+      le_antisymm hz1 (by have := exp_add_one_le_of_not_le (n := 0) hz0; exact this)
     obtain ⟨a1, a2, a3, a4, a5, a6⟩ := evals_R1 ht hz
     have hzB : z ∈ ball v (2 * c) := h2c (le_trans hz1 (by rw [WithZero.exp_le_exp]; norm_num))
     have hnC : z ∉ (fun s => -(t * t) + s) ⁻¹' ball v 1 := fun h => by
@@ -1648,7 +1652,7 @@ theorem corner_pointwise {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)}
     · have hC' : Valued.v (z - t * t) = WithZero.exp 2 := by
         have hn : ¬ Valued.v (-(t * t) + z) ≤ WithZero.exp 1 := hC
         rw [neg_add_eq_sub] at hn
-        refine le_antisymm ?_ (by have := exp_add_one_le_of_not_le (n := 1) hn; simpa using this)
+        refine le_antisymm ?_ (by have := exp_add_one_le_of_not_le (n := 1) hn; exact this)
         exact (Valuation.map_sub _ _ _).trans (max_le hz2 (vt2 ht).le)
       have h12 : (WithZero.exp 1 : WithZero (Multiplicative ℤ)) ≤ WithZero.exp 2 := exp_le_exp' (by norm_num)
       rw [Set.indicator_of_notMem hC, a6, hC', max_eq_right h12]
@@ -1656,7 +1660,7 @@ theorem corner_pointwise {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)}
       ring
   ·
     have hz3 : WithZero.exp 3 ≤ Valued.v z := by
-      have := exp_add_one_le_of_not_le (n := 2) hz2; simpa using this
+      have := exp_add_one_le_of_not_le (n := 2) hz2; exact this
     have hnC : z ∉ (fun s => -(t * t) + s) ⁻¹' ball v 1 := fun h => by
       have := hCsub z h; rw [this] at hz2; exact hz2 le_rfl
     rw [Set.indicator_of_notMem (s := ball v 0) hz0, Set.indicator_of_notMem (s := ball v 1 \ ball v 0) (fun h => hz1 h.1),

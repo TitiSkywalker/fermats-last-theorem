@@ -1,12 +1,16 @@
-import Definitions.Def_ModularCurve_AutomorphicField
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib
-import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
-import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
-import Theorems.Thm_UpperHalfPlane_finite_stabilizer_and_isCyclic_of_det_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_AutomorphicField
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib
+public import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq_of_det_eq_one
+public import Theorems.Thm_UpperHalfPlane_two_dvd_natCard_stabilizer_of_neg_one_mem
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_orderMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_placeDictionary_automorphicField_of_discreteTopology
 
 set_option autoImplicit false
@@ -42,8 +46,8 @@ theorem eq_zero_of_eventuallyEq_zero (f : ↥holRing) (τ : ℍ)
   apply Subtype.ext
   funext w
   have := hEq w.im_pos
-  simp only [ofComplex_apply, Pi.zero_apply] at this
-  simpa using this
+  simp only [ofComplex_apply] at this
+  exact this
 
 theorem eventually_ne_zero (f : ↥holRing) (hf : f ≠ 0) (τ : ℍ) :
     ∀ᶠ z in 𝓝[≠] (τ : ℂ), (f : ℍ → ℂ) (ofComplex z) ≠ 0 := by
@@ -97,7 +101,7 @@ theorem merRealize_eventuallyEq_div (x : (FractionRing ↥holRing)) (g h : ↥ho
   have hrel : a * h = g * s := mul_eq_mul_of_div_eq_div hs0 hh ((eq_sec_div x).symm.trans hx)
   have hpt : ∀ w : ℍ, (a : ℍ → ℂ) w * (h : ℍ → ℂ) w = (g : ℍ → ℂ) w * (s : ℍ → ℂ) w := fun w => by
     have := congrArg (fun f : ↥holRing => (f : ℍ → ℂ) w) hrel
-    simpa using this
+    exact this
   filter_upwards [eventually_ne_zero h hh τ, eventually_ne_zero s hs0 τ] with z hz hsz
   rw [merRealize_apply, div_eq_div_iff hsz hz]
   exact hpt (ofComplex z)
@@ -268,7 +272,7 @@ theorem eventually_ne_zero_of_mem_holRing {s : ℍ → ℂ} (hs : s ∈ holRing)
     ∀ᶠ z in 𝓝[≠] τ, s z ≠ 0 := by
   by_contra hcon
   have hfr : ∃ᶠ z in 𝓝[≠] τ, s z = 0 := by
-    simpa [Filter.not_eventually] using hcon
+    simpa using hcon
   exact hs0 (UpperHalfPlane.eq_zero_of_frequently hs hfr)
 
 theorem tendsto_smul_nhdsNE (γ : GL (Fin 2) ℝ) (τ : ℍ) :
@@ -283,18 +287,18 @@ theorem eventually_nhdsNE_ofComplex_iff {τ : ℍ} {P : ℍ → Prop} :
     (∀ᶠ z in 𝓝[≠] (τ : ℂ), P (ofComplex z)) ↔ ∀ᶠ w in 𝓝[≠] τ, P w := by
   rw [eventually_nhdsWithin_iff, eventually_nhdsWithin_iff, ← isOpenEmbedding_coe.map_nhds_eq,
     eventually_map]
-  simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_compl_iff]
   constructor
   · intro h
     filter_upwards [h] with w hw
     intro hne
     have := hw (fun h' => hne (UpperHalfPlane.ext h'))
-    simpa [ofComplex_apply] using this
+    simpa using this
   · intro h
     filter_upwards [h] with w hw
     intro hne
     have hne' : w ≠ τ := fun h' => hne (congrArg UpperHalfPlane.coe h')
-    simpa [ofComplex_apply] using hw hne'
+    simpa using hw hne'
 
 variable [Γ.HasDetOne]
 

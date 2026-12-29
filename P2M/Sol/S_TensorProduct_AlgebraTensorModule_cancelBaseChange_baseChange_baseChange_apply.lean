@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TensorProduct_AlgebraTensorModule_cancelBaseChange_baseChange_baseChange_apply
 
 open scoped TensorProduct
@@ -17,7 +23,7 @@ theorem solution
     induction y using TensorProduct.induction_on with
     | zero => simp
     | tmul b l =>
-      simp [LinearMap.baseChange_tmul, cancelBaseChange_tmul]
+      simp [LinearMap.baseChange_tmul]
     | add y z hy hz =>
       rw [TensorProduct.tmul_add, map_add, map_add, map_add, map_add, hy, hz]
   | add x y hx hy => rw [map_add, map_add, map_add, map_add, hx, hy]

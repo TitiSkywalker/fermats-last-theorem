@@ -1,25 +1,26 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_GaloisRep_Twist
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_finite_and_isLocalRing_and_isAdicComplete
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_galoisRepAdic_trace_frobenius_eq_T
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_basis_inertia_apply_eq_diamond_smul
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isStrictOrdinaryAt_of_dvd_level_of_not_isFlatAt
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isUnipotentOnInertiaAt_of_dvd_of_not_isUnramifiedAt
-import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isUnramifiedAt_of_not_dvd_sub_one_of_trace_frobenius_sq_ne
-import Theorems.Thm_CuspForm_TWLevel_exists_basis_ML_monoidAlgebra_and_linearMap_ML_auxLevel_of_charpoly_frobenius_eq
-import Theorems.Thm_CuspForm_AuxLevel_nontrivial_ML_of_prime_not_dvd
-import Theorems.Thm_ResidualGaloisRep_exists_prime_modEq_one_isFrobeniusAt_eval_charpoly_ne_zero_of_isAbsolutelyIrreducible
-import Theorems.Thm_CohCarrier_heckeT_comm_of_prime
-import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_GaloisRep_Twist
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_finite_and_isLocalRing_and_isAdicComplete
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_galoisRepAdic_trace_frobenius_eq_T
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_exists_basis_inertia_apply_eq_diamond_smul
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isStrictOrdinaryAt_of_dvd_level_of_not_isFlatAt
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isUnipotentOnInertiaAt_of_dvd_of_not_isUnramifiedAt
+public import Theorems.Thm_CuspForm_TWLevel_HeckeRing_isUnramifiedAt_of_not_dvd_sub_one_of_trace_frobenius_sq_ne
+public import Theorems.Thm_CuspForm_TWLevel_exists_basis_ML_monoidAlgebra_and_linearMap_ML_auxLevel_of_charpoly_frobenius_eq
+public import Theorems.Thm_CuspForm_AuxLevel_nontrivial_ML_of_prime_not_dvd
+public import Theorems.Thm_ResidualGaloisRep_exists_prime_modEq_one_isFrobeniusAt_eval_charpoly_ne_zero_of_isAbsolutelyIrreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_exists_galoisRepAdic_moduleEnd_ML_of_not_isFlatAt_strictOrdinary
 attribute [-instance] IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing TateModule.instModule TateModule.instSMul CuspForm.GammaH_finiteIndex ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion
 attribute [-instance] AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0
@@ -339,7 +340,7 @@ theorem solution
       hℓM (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem _ (Finset.mem_coe.mp h)) _)
     refine ⟨ℓ, hℓ, hℓS, hℓL, hℓ1, fun h => hev ?_⟩
     rw [hθ ℓ hℓ (not_dvd_of_not_dvd_level N r qv hℓL) hℓS A hA σ hσ, h]
-    simp only [eval_add, eval_sub, eval_pow, eval_X, eval_mul, eval_C, one_pow, mul_one]
+    simp only [eval_add, eval_sub, eval_pow, eval_X, eval_mul, eval_C, mul_one]
     ring
 
   obtain ⟨hcQ₁, hdc₁, D, hD, hsurjQ, hfinM, -, lam, hlam, -, -, -⟩ :=
@@ -489,7 +490,7 @@ theorem solution
       have e : (η σ) ^ 2 * dia (δ σ) = 1 := by
         rw [hη_apply, inv_pow, ← map_pow, hν2, inv_mul_cancel]
       have e' := congrArg (fun z : (HeckeRing N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc)ˣ => (z : HeckeRing N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc)) e
-      simp only [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_one] at e'
+      simp only [Units.val_mul, Units.val_one] at e'
       rwa [← hu', hdia' u hu] at e'
     have e : LinearMap.det (ρ.ρ σ) - (a : HeckeRing N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc) =
         ((η σ : (HeckeRing N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc)ˣ) : HeckeRing N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc) ^ 2 * (LinearMap.det (ρ'.ρ σ) - (a : HeckeRing N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc) * HeckeRing.diamond N r qv (↑S : Set ℕ) 𝒪 (HQ N r qv p fun i => πΔ (qv i)) θ α hcQ hdc u hu) := by

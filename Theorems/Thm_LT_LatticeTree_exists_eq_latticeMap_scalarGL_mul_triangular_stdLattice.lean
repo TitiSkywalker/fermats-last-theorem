@@ -1,6 +1,12 @@
-import Definitions.Def_LatticeTreeOrbital
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_exists_eq_latticeMap_scalarGL_mul_triangular_stdLattice
+module
+public import Definitions.Def_LatticeTreeOrbital
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_exists_eq_latticeMap_scalarGL_mul_triangular_stdLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import P2M.Util
-import P2M.Sol.S_AdicCompletion_isRegularLocalRing_localization_atPrime_of_not_isMaximal_of_tame
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import P2M.Util
+public import P2M.Sol.S_AdicCompletion_isRegularLocalRing_localization_atPrime_of_not_isMaximal_of_tame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
 

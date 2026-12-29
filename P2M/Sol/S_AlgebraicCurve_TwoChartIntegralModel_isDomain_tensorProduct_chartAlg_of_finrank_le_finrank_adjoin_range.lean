@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_ValuationSubring_finrank_residueField_le_and_forall_mul_inv_mem_and_forall_eq_of_gauss
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_span_singleton_isPrime_and_mem_iff_mem_nonunits_of_valuationSubring
-import Theorems.Thm_IntermediateField_isDomain_tensorProduct_of_finrank_le_finrank_adjoin_range
-import Theorems.Thm_IntermediateField_finrank_adjoin_range_le_finrank_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ValuationSubring_finrank_residueField_le_and_forall_mul_inv_mem_and_forall_eq_of_gauss
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_span_singleton_isPrime_and_mem_iff_mem_nonunits_of_valuationSubring
+public import Theorems.Thm_IntermediateField_isDomain_tensorProduct_of_finrank_le_finrank_adjoin_range
+public import Theorems.Thm_IntermediateField_finrank_adjoin_range_le_finrank_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_isDomain_tensorProduct_chartAlg_of_finrank_le_finrank_adjoin_range
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -89,7 +94,7 @@ namespace DeuringAsmH
 
 theorem transcendental_inv {R K : Type*} [CommRing R] [Field K] [Algebra R K] {x : K} (hx : Transcendental R x) :
     Transcendental R x⁻¹ := fun h =>
-  hx (by simpa using (IsAlgebraic.inv_iff (R := R) (x := x)).1 h)
+  hx ((IsAlgebraic.inv_iff (R := R) (x := x)).1 h)
 
 theorem adjoin_inv_eq {K L : Type*} [Field K] [Field L] [Algebra K L] (j : L) :
     IntermediateField.adjoin K ({j⁻¹} : Set L) = IntermediateField.adjoin K ({j} : Set L) := by

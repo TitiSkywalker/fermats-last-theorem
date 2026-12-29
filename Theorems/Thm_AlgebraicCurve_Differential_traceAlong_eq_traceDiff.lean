@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_ModularCurve_QExpansionDiff
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Differential_traceAlong_eq_traceDiff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_ModularCurve_QExpansionDiff
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Differential_traceAlong_eq_traceDiff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open AlgebraicCurve
 
 theorem AlgebraicCurve.Differential.traceAlong_eq_traceDiff

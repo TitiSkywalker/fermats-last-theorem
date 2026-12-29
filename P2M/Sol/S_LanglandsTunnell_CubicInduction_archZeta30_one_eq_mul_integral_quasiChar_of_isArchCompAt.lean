@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archZeta30_one_eq_mul_integral_quasiChar_of_isArchCompAt
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem ideleChar_section_eq_quasiChar_realCoord
   obtain ⟨h1, h2⟩ := hE z
   have h1' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).1 = (z : InfiniteAdeleRing ℚ) := by
     have h := congrArg Units.val h1
-    simp [M4aHerbrand.infPart] at h
+    simp at h
     exact h
   have h2' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).2 = 1 := by
     have h := congrArg Units.val h2
@@ -199,7 +205,7 @@ theorem solution
       · exact measurable_const
       · exact hsign
     refine (hΦ.mul hq.aestronglyMeasurable).congr (MeasureTheory.ae_of_all _ fun y => ?_)
-    simp only [hf, Pi.mul_apply]
+    simp only [Pi.mul_apply]
     ring
   have h1 : (fun z : (InfiniteAdeleRing ℚ)ˣ => W (iotaGL (diagUnitGL2 z) * 1) * (((σ.comp E) z : ℂˣ) : ℂ) *
       ((‖(z : InfiniteAdeleRing ℚ)‖ : ℝ) : ℂ) ^ (s - 1)) =

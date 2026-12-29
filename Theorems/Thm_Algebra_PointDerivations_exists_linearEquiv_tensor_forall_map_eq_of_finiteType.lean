@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
-import P2M.Sol.S_Algebra_PointDerivations_exists_linearEquiv_tensor_forall_map_eq_of_finiteType
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+public import P2M.Sol.S_Algebra_PointDerivations_exists_linearEquiv_tensor_forall_map_eq_of_finiteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

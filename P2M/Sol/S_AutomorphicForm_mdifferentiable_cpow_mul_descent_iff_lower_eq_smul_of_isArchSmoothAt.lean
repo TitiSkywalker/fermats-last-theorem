@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchLowestWeight
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchLowestWeight
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mdifferentiable_cpow_mul_descent_iff_lower_eq_smul_of_isArchSmoothAt
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem iwasawaSectionGL_I : iwasawaSectionGL UpperHalfPlane.I = 1 := by
   apply Units.ext
   rw [iwasawaSectionGL_val, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.I_im, UpperHalfPlane.I_re]
+  fin_cases i <;> fin_cases j <;> simp [UpperHalfPlane.I_im]
 
 def ptE (z : UpperHalfPlane) (t : ℝ) : UpperHalfPlane :=
   ⟨(z : ℂ) + (t * z.im : ℝ), by rw [im_coe_add_ofReal]; exact z.im_pos⟩
@@ -77,7 +83,7 @@ theorem iwasawaSectionGL_mul_unipotentGL2 (z : UpperHalfPlane) (t : ℝ) :
   rw [Units.val_mul, iwasawaSectionGL_val, iwasawaSectionGL_val, unipotentGL2_coe, ptE_re, ptE_im]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [Matrix.mul_apply] <;> ring
 
 def expUnit (s : ℝ) : ℝˣ :=
   ⟨Real.exp s, Real.exp (-s), by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero],
@@ -98,7 +104,7 @@ theorem iwasawaSectionGL_mul_splitTorusGL2 (z : UpperHalfPlane) (τ : ℝ) :
   have hn : Real.exp (-τ) * Real.exp τ = 1 := by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply]
+    simp [Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply]
   all_goals first
     | (rw [h2]
        calc (z.im : ℝ) * Real.exp τ = (Real.exp (-τ) * Real.exp τ) * (z.im * Real.exp τ) := by rw [hn, one_mul]
@@ -170,7 +176,7 @@ theorem archRealGLAt_eq_archRealLiftAt (M : GL (Fin 2) ℝ) :
   rw [archRealLiftAt_of_det_ne_zero hw hdet]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 def slice (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) : ℂ → ℂ :=
   fun ζ => φ (g * iota hw (iwasawaSectionGL (UpperHalfPlane.ofComplex ζ)))
@@ -188,7 +194,7 @@ theorem contDiff_sliceArr : ContDiff ℝ (⊤ : ℕ∞) sliceArr := by
   refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
   simp only [sliceArr_apply]
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact contDiff_const
@@ -351,7 +357,7 @@ theorem hasFDerivAt_im_cpow {ζ : ℂ} (hζ : 0 < ζ.im) (σ : ℂ) :
       Q' Complex.I = σ * (((ζ.im : ℝ) : ℂ) ^ σ / ((ζ.im : ℝ) : ℂ)) := by
   have h := (hasDerivAt_ofReal_cpow hζ σ).hasFDerivAt.comp ζ Complex.imCLM.hasFDerivAt
   refine ⟨_, h, ?_, ?_⟩ <;>
-    simp [ContinuousLinearMap.comp_apply]
+    simp
 
 theorem key {w : InfinitePlace F} (hw : w.IsReal) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hs : IsArchSmoothAt hw φ)
     (m c₀ σ : ℂ) (hm : archDerivAt hw .E φ - archDerivAt hw .Fm φ = m • φ)
@@ -381,7 +387,7 @@ theorem key {w : InfinitePlace F} (hw : w.IsReal) {φ : AdelicGL2 (𝓞 F) F →
   have hGd : HasFDerivAt G ((((((z : ℂ).im : ℝ) : ℂ) ^ σ) • fderiv ℝ (slice hw φ g) (z : ℂ)) +
       (slice hw φ g (z : ℂ)) • Q') (z : ℂ) := hQ'.mul hsl
   rw [differentiableAt_iff_of_hasFDerivAt hGd]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul, hQ'1, hQ'I, mul_zero,
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, hQ'1, hQ'I, mul_zero,
     add_zero]
 
   have hE := archDerivAt_E_slice hw hs g z
@@ -389,10 +395,10 @@ theorem key {w : InfinitePlace F} (hw : w.IsReal) {φ : AdelicGL2 (𝓞 F) F →
   have hFm : archDerivAt hw .Fm φ (g * iota hw (iwasawaSectionGL z)) =
       archDerivAt hw .E φ (g * iota hw (iwasawaSectionGL z)) - m * φ (g * iota hw (iwasawaSectionGL z)) := by
     have := congrFun hm (g * iota hw (iwasawaSectionGL z))
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at this
+    simp only [Pi.sub_apply, Pi.smul_apply] at this
     linear_combination -this
   rw [slice_apply_coe]
-  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hFm, hE, hH, UpperHalfPlane.coe_im]
+  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, hFm, hE, hH, UpperHalfPlane.coe_im]
 
   set y : ℂ := ((z.im : ℝ) : ℂ) with hy
   set h : ℂ := φ (g * iota hw (iwasawaSectionGL z)) with hh
@@ -443,7 +449,7 @@ theorem main {w : InfinitePlace F} (hw : w.IsReal)
     rw [UpperHalfPlane.mdifferentiable_iff]
     intro ζ hζ
     have hpt := congrFun hL (g * iota hw (iwasawaSectionGL (UpperHalfPlane.mk ζ hζ)))
-    simp only [Pi.smul_apply, smul_eq_mul] at hpt
+    simp only [Pi.smul_apply] at hpt
     exact ((key hw hs m c₀ σ hm hc g (UpperHalfPlane.mk ζ hζ)).mpr hpt).differentiableWithinAt
 
 end Ws23.M3core

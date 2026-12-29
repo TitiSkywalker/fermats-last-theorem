@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_integrable_factors_or_eq_zero_of_integrable_sPart
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_integrable_factors_or_eq_zero_of_integrable_sPart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,35 +1,32 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_RingTheory_DedekindDomain_AdicValuation
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
-import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_principal_eq_bot_of_dvd
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_RingTheory_DedekindDomain_AdicValuation
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_exists_whittakerCoefficient_one_ne_zero
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff_mixedSpace
+public import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
+public import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_principal_eq_bot_of_dvd
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.Algebra.GCDMonoid.Nat
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Topology.Instances.Matrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_zero_of_mem_isotypicCuspSubmodule_of_forall_det_eq_one_invariant
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id
@@ -185,7 +182,7 @@ private theorem adelicGL_ext {x y : GL (Fin 2) (AdeleRing R K)}
     (z : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j) harch
   have h₂ := congrArg (fun z : GL (Fin 2) (FiniteAdeleRing R K) =>
     (z : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) i j) hfin
-  simp only [AdelicLevel.glArch_apply, AdelicLevel.glFin_apply] at h₁ h₂
+  simp only [AdelicLevel.glArch_apply] at h₁ h₂
   exact Prod.ext h₁ h₂
 
 variable (v : HeightOneSpectrum R)
@@ -368,7 +365,7 @@ private theorem weyl_mul_self : weyl (𝓞 F) F * weyl (𝓞 F) F = 1 :=
   Units.ext (by simp [weyl, Matrix.one_fin_two])
 
 private theorem wc_mul_self (w : HeightOneSpectrum (𝓞 F)) : wc F w * wc F w = 1 := by
-  simp only [wc, ← map_mul, weyl_mul_self, map_one]
+  simp only [← map_mul, weyl_mul_self, map_one]
 
 private theorem weyl_entry_mem (w : HeightOneSpectrum (𝓞 F)) (i j : Fin 2) :
     (wc F w : Matrix (Fin 2) (Fin 2) (w.adicCompletion F)) i j ∈ w.adicCompletionIntegers F := by
@@ -387,7 +384,7 @@ private theorem wc_mem {N : Ideal (𝓞 F)} {w : HeightOneSpectrum (𝓞 F)} (hw
 private theorem comp_conj (w : HeightOneSpectrum (𝓞 F)) (h : GL (Fin 2) (AdeleRing (𝓞 F) F)) :
     finComponent (𝓞 F) F w (glFin (𝓞 F) F ((weyl (𝓞 F) F)⁻¹ * h * weyl (𝓞 F) F))
       = (wc F w)⁻¹ * finComponent (𝓞 F) F w (glFin (𝓞 F) F h) * wc F w := by
-  simp only [wc, map_mul, map_inv]
+  simp only [map_mul, map_inv]
 
 private theorem mem_P_of_components {N : Ideal (𝓞 F)} {h : GL (Fin 2) (AdeleRing (𝓞 F) F)}
     (hU : h ∈ levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F)
@@ -463,7 +460,7 @@ private theorem levelMatrixSet_eq (w : HeightOneSpectrum (𝓞 F)) (N : Ideal (�
         ∩ (fun m : Matrix (Fin 2) (Fin 2) (w.adicCompletion F) => m 1 1 - 1) ⁻¹'
             {y | Valued.v y ≤ idealBound (𝓞 F) N w} := by
   ext m
-  simp only [levelMatrixSet, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
+  simp only [levelMatrixSet, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
     SetLike.mem_coe]
   exact ⟨fun h => ⟨⟨h.integral, h.lowerLeft⟩, h.lowerRight⟩, fun h => ⟨h.1.1, h.1.2, h.2⟩⟩
 
@@ -609,7 +606,7 @@ private theorem finSet_eq {N₁ N₂ : Ideal (𝓞 F)} {S : Finset (HeightOneSpe
     finSet N₁ N₂
       = (⋂ w ∈ S, finComponent (𝓞 F) F w ⁻¹' localGroup N₁ N₂ w) ∩ unitFinSet F := by
   ext h
-  simp only [finSet, Set.mem_setOf_eq, finEmbed_mem_iff, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
+  simp only [finSet, finEmbed_mem_iff, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
     unitFinSet]
   constructor
   · intro hw
@@ -665,7 +662,7 @@ private theorem isUnitFactorizableAt_tensor {fa : GL (Fin 2) (InfiniteAdeleRing 
     intro h hint
     have hmem : h ∈ finSet N₁ N₂ ↔ ∀ w ∈ S, finComponent (𝓞 F) F w h ∈ localGroup N₁ N₂ w := by
       rw [finSet_eq hS₁ hS₂]
-      simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, unitFinSet, Set.mem_setOf_eq]
+      simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, unitFinSet]
       constructor
       · exact fun hh => hh.1
       · intro hh
@@ -755,7 +752,7 @@ private theorem entrySq_mul_of_isRowIsometry (m : Matrix (Fin 2) (Fin 2) K) {k :
 private theorem entrySq_adjugate (m : Matrix (Fin 2) (Fin 2) K) : entrySq m.adjugate = entrySq m := by
   rw [Matrix.adjugate_fin_two]
   simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, norm_neg]
+    Matrix.empty_val', norm_neg]
   ring
 
 private theorem adjugate_eq_inv_of_mem {k : GL (Fin 2) K} (hk : k ∈ rowIsometrySubgroup₀ K) :
@@ -826,7 +823,7 @@ variable {L : Type*} [NormedField L]
 private theorem localBump_map (β₁ β₂ : ℝ → ℝ) (f : K →+* L) (hf : Isometry f) (m : Matrix (Fin 2) (Fin 2) K) :
     localBump β₁ β₂ (m.map f) = localBump β₁ β₂ m := by
   have hn : ∀ x : K, ‖f x‖ = ‖x‖ := fun x => by
-    simpa [dist_eq_norm] using hf.dist_eq x 0
+    simpa using hf.dist_eq x 0
   have hdet : (m.map f).det = f m.det := by
     rw [RingHom.map_det, RingHom.mapMatrix_apply]
   simp only [localBump, entrySq, Matrix.map_apply, hn, hdet]
@@ -895,7 +892,7 @@ private theorem contDiff_localBump_of {E 𝕂 : Type*} [NormedAddCommGroup E] [N
     (hd : ContDiff ℝ (⊤ : ℕ∞) d) :
     ContDiff ℝ (⊤ : ℕ∞) fun x => localBump β₁ β₂ (Matrix.of ![![a x, b x], ![c x, d x]]) := by
   have hsq : ContDiff ℝ (⊤ : ℕ∞) fun x => entrySq (Matrix.of ![![a x, b x], ![c x, d x]]) := by
-    simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [entrySq, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     exact ((ha.norm_sq (𝕜 := 𝕂)).add (hb.norm_sq (𝕜 := 𝕂))).add
       ((hc.norm_sq (𝕜 := 𝕂)).add (hd.norm_sq (𝕜 := 𝕂)))
@@ -959,7 +956,7 @@ private theorem sq_norm_entry_le (m : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) : 
   have h01 := sq_nonneg ‖m 0 1‖
   have h10 := sq_nonneg ‖m 1 0‖
   have h11 := sq_nonneg ‖m 1 1‖
-  fin_cases i <;> fin_cases j <;> simp only [entrySq, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> linarith
+  fin_cases i <;> fin_cases j <;> simp only [entrySq, Fin.zero_eta, Fin.mk_one] <;> linarith
 
 private theorem norm_entry_le_sqrt {m : Matrix (Fin 2) (Fin 2) K} {A : ℝ} (hm : entrySq m ≤ A) (i j : Fin 2) :
     ‖m i j‖ ≤ Real.sqrt A :=
@@ -1025,7 +1022,7 @@ omit [NumberField F] in
 private theorem mem_entryBall {r : ℝ} {m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)}
     (h : ∀ (i j : Fin 2) (w : InfinitePlace F), ‖m i j w‖ ≤ r) : m ∈ entryBall F r :=
   Set.mem_univ_pi.mpr fun i => Set.mem_univ_pi.mpr fun j => Set.mem_univ_pi.mpr fun w => by
-    simpa [Metric.mem_closedBall, dist_zero_right] using h i j w
+    simpa [dist_zero_right] using h i j w
 
 omit [NumberField F] in
 private theorem isCompact_entryBall (r : ℝ) : IsCompact (entryBall F r) := by
@@ -1053,12 +1050,12 @@ private theorem isCompact_boundedSet {A a : ℝ} (ha : 0 < a) : IsCompact (bound
     · rintro ⟨g, hg, rfl⟩
       refine ⟨?_, ?_, fun w => ?_⟩
       · simp [Units.embedProduct_apply]
-      · simp [Units.embedProduct_apply]
+      · simp
       · simpa [Units.embedProduct_apply, compMat_coe] using hg w
     · rintro ⟨h₁, h₂, hw⟩
       refine ⟨⟨p.1, MulOpposite.unop p.2, h₁, h₂⟩, fun w => ?_, ?_⟩
       · simpa [← compMat_coe] using hw w
-      · simp [Units.embedProduct_apply]
+      · simp
   rw [himage]
   have hclosed : IsClosed C := by
     have h1 : IsClosed {p : M × Mᵐᵒᵖ | p.1 * MulOpposite.unop p.2 = 1} :=
@@ -1094,7 +1091,7 @@ private theorem isCompact_boundedSet {A a : ℝ} (ha : 0 < a) : IsCompact (bound
         exact (Matrix.inv_eq_right_inv hmul).symm
       have := norm_inv_entry_le ha (hw w).1 (hw w).2 i j
       rw [← hinv] at this
-      simpa [compMat, Matrix.map_apply] using this
+      simpa [compMat] using this
   exact ((isCompact_entryBall F _).prod ((isCompact_entryBall F _).image MulOpposite.continuous_op)).of_isClosed_subset
     hclosed hsub
 
@@ -1196,10 +1193,10 @@ private theorem shift_ne_zero_of_localA_ne_zero {β₁ β₂ β₃ : ℝ → ℝ
 private theorem shiftBump_map {L : Type*} [NormedField L] (β : ℝ → ℝ) (f : K →+* L) (hf : Isometry f)
     (m : Matrix (Fin 2) (Fin 2) K) : shiftBump β (m.map f) = shiftBump β m := by
   have hn : ∀ x : K, ‖f x‖ = ‖x‖ := fun x => by
-    simpa [dist_eq_norm] using hf.dist_eq x 0
+    simpa using hf.dist_eq x 0
   have h1 : m.map f - 1 = (m - 1).map f := by
     ext i j
-    simp only [Matrix.map_apply, Matrix.sub_apply, map_sub, Matrix.one_apply]
+    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply]
     split_ifs <;> simp
   unfold shiftBump
   rw [h1]
@@ -1213,9 +1210,9 @@ private theorem contDiff_shiftBump_of {E 𝕂 : Type*} [NormedAddCommGroup E] [N
       = Matrix.of ![![a x - 1, b x], ![c x, d x - 1]] := by
     intro x
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> simp
   have hsq : ContDiff ℝ (⊤ : ℕ∞) fun x => entrySq (Matrix.of ![![a x - 1, b x], ![c x, d x - 1]]) := by
-    simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [entrySq, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     exact (((ha.sub contDiff_const).norm_sq (𝕜 := 𝕂)).add (hb.norm_sq (𝕜 := 𝕂))).add
       ((hc.norm_sq (𝕜 := 𝕂)).add ((hd.sub contDiff_const).norm_sq (𝕜 := 𝕂)))
@@ -1571,7 +1568,7 @@ private theorem exists_testFn_rightConv_ne_zero
     intro x
     by_cases hx : finEmbed (𝓞 K) K (glFin (𝓞 K) K x) ∈ U
     · simp only [hf_def, tensor, hfr_def, hfar, hffn₁ _ hx, if_pos hx, mul_one]
-    · simp only [hf_def, tensor, hfr_def, hfar, hffn₀ _ hx, if_neg hx, mul_zero, Complex.ofReal_zero]
+    · simp only [hf_def, tensor, hfr_def, hffn₀ _ hx, if_neg hx, mul_zero, Complex.ofReal_zero]
   have hfr_nonneg : ∀ x, 0 ≤ fr x := fun x =>
     mul_nonneg (hr0 _) (by split_ifs <;> norm_num)
   have hfr_one : fr 1 = 1 := by
@@ -1620,7 +1617,7 @@ private theorem exists_testFn_rightConv_ne_zero
   have hfr_int : Integrable fr μ := hfrc.integrable_of_hasCompactSupport hfrs
   have hI : 0 < ∫ x, fr x ∂μ := by
     rw [integral_pos_iff_support_of_nonneg hfr_nonneg hfr_int]
-    exact (hfrc.isOpen_support).measure_pos μ ⟨1, by simp [Function.mem_support, hfr_one]⟩
+    exact (hfrc.isOpen_support).measure_pos μ ⟨1, by simp [hfr_one]⟩
   have hf_int : Integrable f μ := hfc.integrable_of_hasCompactSupport hfs
   have h1_int : Integrable (fun x => φ (g₀ * x) * f x) μ :=
     ((hφc.comp (continuous_const.mul continuous_id)).mul hfc).integrable_of_hasCompactSupport hfs.mul_left
@@ -1665,7 +1662,7 @@ private theorem adelicGL_ext {x y : GL (Fin 2) (AdeleRing R K)}
     (z : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j) harch
   have h₂ := congrArg (fun z : GL (Fin 2) (FiniteAdeleRing R K) =>
     (z : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) i j) hfin
-  simp only [AdelicLevel.glArch_apply, AdelicLevel.glFin_apply] at h₁ h₂
+  simp only [AdelicLevel.glArch_apply] at h₁ h₂
   exact Prod.ext h₁ h₂
 
 variable (v : HeightOneSpectrum R)
@@ -1711,12 +1708,12 @@ private theorem map_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A 
     Matrix.GeneralLinearGroup.map f (unipotentGL2 x) = unipotentGL2 (f x) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, unipotentGL2, RingHom.mapMatrix_apply]
+    simp [unipotentGL2, RingHom.mapMatrix_apply]
 
 private theorem det_conj_unipotentGL2 {L : Type*} [Field L] (a : GL (Fin 2) L) (t : L) :
     ((a⁻¹ * unipotentGL2 t * a : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L).det = 1 := by
   have hu : ((unipotentGL2 t : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L).det = 1 := by
-    simp [unipotentGL2, Matrix.det_fin_two]
+    simp [unipotentGL2]
   rw [Units.val_mul, Units.val_mul, Matrix.det_mul, Matrix.det_mul, hu, mul_one, ← Matrix.det_mul,
     ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.det_one]
 
@@ -1879,7 +1876,7 @@ private theorem continuous_unipotentGL2 :
   rw [Units.continuous_iff]
   constructor
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
 
@@ -1958,7 +1955,7 @@ private theorem continuous_unipotentGL2 :
   rw [Units.continuous_iff]
   constructor
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
 
@@ -2092,7 +2089,7 @@ private theorem exists_isOpen_one_mem_forall_mul_eq {G : Type*} [Group G] [Topol
   have hsub : ({(1 : G)} : Set G) ×ˢ tsupport ff
       ⊆ (fun p : G × G => (ff (p.1 * p.2), ff p.2)) ⁻¹' {q : ℂ × ℂ | q.1 = q.2} := by
     rintro ⟨w, y⟩ ⟨hw, -⟩
-    simp only [Set.mem_singleton_iff] at hw
+    simp only at hw
     subst hw
     simp only [Set.mem_preimage, Set.mem_setOf_eq, one_mul]
   obtain ⟨u, t, hu, -, h1u, hCt, hut⟩ :=
@@ -2140,7 +2137,7 @@ private theorem isKfSmooth_rightConv (u f : AdelicGL2 (𝓞 K) K → ℂ) (hf : 
     simpa using h1V
   refine Filter.mem_of_superset (hN.mem_nhds h1N) ?_
   intro k hk
-  simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]
+  simp only [SetLike.mem_coe]
   refine RightTranslationFn.ext fun g => ?_
   rw [Subgroup.smul_def, RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk]
   exact hconv k k.2 hk g
@@ -2191,7 +2188,7 @@ private theorem continuous_unipotentGL2 :
   rw [Units.continuous_iff]
   constructor
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
 
@@ -2233,7 +2230,7 @@ private theorem isCuspidalFn_rightConv (u f : AdelicGL2 (𝓞 K) K → ℂ) (hu 
   set F : AdeleRing (𝓞 K) K → AdelicGL2 (𝓞 K) K → ℂ := fun x y => u (unipotentGL2 x * g * y) * f y with hF
 
   have hFcont : Continuous (Function.uncurry F) := by
-    simp only [hF, Function.uncurry_def]
+    simp only [hF]
     exact (hu.comp ((((continuous_unipotentGL2 K).comp continuous_fst).mul continuous_const).mul
       continuous_snd)).mul (hfc.comp continuous_snd)
   obtain ⟨Cb, hCb, hBCb⟩ := exists_isCompact_adelicBox_subset K

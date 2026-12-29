@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
-import Theorems.Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk
+public import Theorems.Thm_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicGeometry_smoothOfRelativeDimension_of_irreducibleSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
 
 universe u
@@ -88,7 +93,7 @@ theorem solution {K : Type u} [Field K] {C C' : Scheme.{u}}
     rw [hVc']
     have h : SmoothOfRelativeDimension (0 + (0 + 1)) (j.isoOpensRange.inv ≫ U.ι ≫ c) :=
       inferInstance
-    simpa using h
+    exact h
   haveI : SmoothOfRelativeDimension 1 c' := smoothOfRelativeDimension_of_irreducibleSpace 1 c' V hV
   have hvalC' : ∀ y : C', ValuationRing (C'.presheaf.stalk y) :=
     valuationRing_stalk_of_smoothOfRelativeDimension_one c'

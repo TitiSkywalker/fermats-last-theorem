@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HahnSeries_isAlgClosed_rat
 
 set_option autoImplicit false
@@ -191,7 +197,7 @@ private theorem nsmul_le_nsmul_iff_withTop {j : ℕ} (hj : 1 ≤ j) {a b : WithT
       exact ⟨fun h => absurd h WithTop.coe_ne_top, fun h => absurd h WithTop.coe_ne_top⟩
   | coe p =>
     cases b with
-    | top => simp [nsmul_top_withTop hj, nsmul_coe_withTop]
+    | top => simp [nsmul_top_withTop hj]
     | coe q =>
       rw [nsmul_coe_withTop, nsmul_coe_withTop, WithTop.coe_le_coe, WithTop.coe_le_coe,
         nsmul_eq_mul, nsmul_eq_mul]

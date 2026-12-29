@@ -1,25 +1,28 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Definitions.Def_Algebra_PointDerivations
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_map_hom_obstruction_cocycle_eq_add_of_local_lifts_mul_bare
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_map_hom_obstruction_cocycle_comp_eq_add_map_tmul_of_local_lifts_bare
-import Theorems.Thm_Algebra_exists_forall_add_sub_eq_zero_of_map_mul_of_separabilityElement_tensor
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_pointDerivations_obstruction_cocycle_of_local_lifts_hom
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_d_eq_obstruction_cocycle_sub_of_local_lifts_hom
-import Theorems.Thm_AlgebraicGeometry_Scheme_OrderedAffineCover_exists_ringEquiv_tensor_sections_baseChange_inter
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Definitions.Def_Algebra_PointDerivations
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_map_hom_obstruction_cocycle_eq_add_of_local_lifts_mul_bare
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_map_hom_obstruction_cocycle_comp_eq_add_map_tmul_of_local_lifts_bare
+public import Theorems.Thm_Algebra_exists_forall_add_sub_eq_zero_of_map_mul_of_separabilityElement_tensor
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_pointDerivations_obstruction_cocycle_of_local_lifts_hom
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_d_eq_obstruction_cocycle_sub_of_local_lifts_hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_pointDerivations_forall_map_hom_obstruction_cocycle_add_sub_eq_zero_of_separabilityElement_bare
 
 set_option autoImplicit false
@@ -392,7 +395,7 @@ theorem solution
     rw [one_comp_g D₀ (𝟙 _)]
     have := congrArg Subtype.val (D₀.L.one_natural (𝟙 _) (𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap B B₁)))
       (Spec.map (CommRingCat.ofHom (algebraMap B B₁))) (by simp))
-    simpa using this
+    exact this
   have hi₀' : IsPullback jκ (pullback.snd D₀.f (specMap B (ResidueField B))) f₁ (Spec.map (CommRingCat.ofHom (residueFactor hπ hker))) := by
     have big : IsPullback (jκ ≫ D₀.g) (pullback.snd D₀.f (specMap B (ResidueField B))) D₀.f
         (Spec.map (CommRingCat.ofHom (residueFactor hπ hker)) ≫ Spec.map (CommRingCat.ofHom (algebraMap B B₁))) := by

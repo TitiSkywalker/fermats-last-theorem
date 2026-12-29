@@ -1,7 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Mathlib.Algebra.Ring.Action.Submonoid
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_isPrincipal_sub_of_isRepOf
 
 set_option autoImplicit false

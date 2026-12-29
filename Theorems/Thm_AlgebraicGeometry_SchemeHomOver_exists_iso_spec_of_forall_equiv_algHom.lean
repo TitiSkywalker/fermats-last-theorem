@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
+module
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_SchemeHomOver_exists_iso_spec_of_forall_equiv_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

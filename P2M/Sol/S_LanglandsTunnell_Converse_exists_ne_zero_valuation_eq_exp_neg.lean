@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ private theorem exists_ne_zero_intValuation_eq_exp_neg (K : Type) [Field K]
       congr 1
       simp
     have hmem : a - π v.1 ^ m v ∈ v.1.asIdeal ^ (m v + 1) := by
-      simpa [dif_pos v.2] using ha v.1 v.2
+      simpa using ha v.1 v.2
     have hlt : v.1.intValuation (a - π v.1 ^ m v) < v.1.intValuation (π v.1 ^ m v) := by
       rw [hx]
       calc v.1.intValuation (a - π v.1 ^ m v) ≤ WithZero.exp (-((m v + 1 : ℕ) : ℤ)) :=

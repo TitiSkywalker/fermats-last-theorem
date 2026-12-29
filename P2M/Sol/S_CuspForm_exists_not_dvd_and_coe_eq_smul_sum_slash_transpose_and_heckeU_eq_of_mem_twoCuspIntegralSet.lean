@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_ModularForm_heckeU_alSlash_eq_alSlash_sum_slash_transpose_of_dvd_div
-import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
-import Theorems.Thm_CuspForm_stableU
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_exists_not_dvd_and_coe_eq_smul_alSlash_diamond_and_mem_twoCuspIntegralSet_integralClosure
-import Theorems.Thm_CuspForm_twoCuspLattice_integralClosure_eq_span_twoCuspIntegralSet_bot
-import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_of_mem_twoCuspLattice
-import Theorems.Thm_CuspForm_exists_linearIndependent_forall_twoCuspLattice_eq_span
-import Theorems.Thm_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash_atkinLehnerDatum
-import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
-import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
-import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_range_of_coe_eq_sum_slash_transpose_of_mem_twoCuspIntegralSet_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_ModularForm_heckeU_alSlash_eq_alSlash_sum_slash_transpose_of_dvd_div
+public import Theorems.Thm_CuspForm_exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one
+public import Theorems.Thm_CuspForm_stableU
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_CuspForm_exists_not_dvd_and_coe_eq_smul_alSlash_diamond_and_mem_twoCuspIntegralSet_integralClosure
+public import Theorems.Thm_CuspForm_twoCuspLattice_integralClosure_eq_span_twoCuspIntegralSet_bot
+public import Theorems.Thm_CuspForm_exists_alSlash_diamondLinH_eq_diamondLinH_alSlash_atkinLehnerDatum
+public import Theorems.Thm_ModularFormClass_qExpansion_heckeU_eq_heckeU
+public import Theorems.Thm_CuspForm_mem_twoCuspIntegralSet_range_of_coe_eq_sum_slash_transpose_of_mem_twoCuspIntegralSet_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_not_dvd_and_coe_eq_smul_sum_slash_transpose_and_heckeU_eq_of_mem_twoCuspIntegralSet
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap
 attribute [-instance] AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.GammaHLower_finiteIndex
@@ -38,7 +40,7 @@ theorem S_mul_T_zpow_neg_mul_S_inv_eq_transpose (n : ℕ) :
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_transpose, ← zpow_natCast, ModularGroup.coe_T_zpow,
     ModularGroup.coe_T_zpow, ModularGroup.coe_S]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem alSlash_sum_slash_transpose_eq_heckeU_alSlash
     (M p : ℕ) [NeZero M] [Fact p.Prime] (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
@@ -74,7 +76,7 @@ theorem alGL_mul_alGL_eq {M q : ℕ} [NeZero M] (W : ModularForm.AtkinLehnerDatu
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, ModularForm.AtkinLehnerDatum.mat,
-      ModularForm.AtkinLehnerDatum.sqUnit, Matrix.GeneralLinearGroup.scalar, Matrix.map_apply,
+      ModularForm.AtkinLehnerDatum.sqUnit, Matrix.map_apply,
       Matrix.natCast_apply] <;>
     ring
 
@@ -88,7 +90,7 @@ theorem slash_two_scalar (u : ℝˣ) (hu : 0 < (u : ℝ)) (φ : UpperHalfPlane �
     rw [hdet]; exact mul_pos hu hu
   rw [UpperHalfPlane.σ, if_pos hpos, hdet]
   have hu0 : (u : ℂ) ≠ 0 := by exact_mod_cast hu.ne'
-  simp only [abs_of_pos (mul_pos hu hu), Complex.ofReal_mul]
+  simp only [abs_of_pos (mul_pos hu hu)]
   norm_num
   field_simp
 
@@ -148,11 +150,11 @@ theorem one_mem_strictPeriods (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     (1 : ℝ) ∈ ((CohCarrier.GammaH M H : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   have hT : ModularGroup.T ∈ CohCarrier.GammaH M H := by
     have hT0 : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 M := by
-      rw [CongruenceSubgroup.Gamma0_mem]; simp [ModularGroup.T]
+      rw [CongruenceSubgroup.Gamma0_mem]; simp
     rw [CohCarrier.mem_GammaH_iff]
     refine ⟨hT0, ?_⟩
     have : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
-      ext; simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, ModularGroup.T]
+      ext; simp [CongruenceSubgroup.Gamma0Map, ModularGroup.T]
     rw [this]; exact one_mem H
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]
   exact AddSubgroup.mem_zmultiples _
@@ -189,7 +191,7 @@ theorem map_heckeU {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (q :
 theorem map_natCast_smul {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (D : ℕ) (P : PowerSeries R) :
     PowerSeries.map φ ((D : R) • P) = (D : S) • PowerSeries.map φ P := by
   ext n
-  simp [PowerSeries.coeff_map]
+  simp
 
 section Frame
 

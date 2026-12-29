@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import Definitions.Def_GroupCohomology_RepCokernel
-import Definitions.Def_GroupCohomology_RepImage
-import Definitions.Def_GroupCohomology_RelationHomDefect
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationModuleRes
+public import Definitions.Def_GroupCohomology_RepCokernel
+public import Definitions.Def_GroupCohomology_RepImage
+public import Definitions.Def_GroupCohomology_RelationHomDefect
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_homSeqOne_shortExact
 
 set_option autoImplicit false

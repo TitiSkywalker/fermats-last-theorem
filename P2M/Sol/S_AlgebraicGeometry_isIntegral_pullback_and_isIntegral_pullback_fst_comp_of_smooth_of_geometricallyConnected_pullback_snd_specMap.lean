@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
+public import Theorems.Thm_AlgebraicGeometry_geometricallyIntegral_of_smooth_of_geometricallyConnected
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isIntegral_pullback_and_isIntegral_pullback_fst_comp_of_smooth_of_geometricallyConnected_pullback_snd_specMap
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -32,7 +37,7 @@ theorem range_specMap_eq {A L : Type u} [CommRing A] [IsDomain A] [Field L] [Alg
     (hinj : Function.Injective (algebraMap A L)) :
     Set.range (specMap A L).base = {eta A} := by
   ext p
-  simp only [Set.mem_range, Set.mem_singleton_iff]
+  simp only [Set.mem_singleton_iff]
   constructor
   · rintro ⟨q, rfl⟩
     show (Spec.map (CommRingCat.ofHom (algebraMap A L))).base q = _

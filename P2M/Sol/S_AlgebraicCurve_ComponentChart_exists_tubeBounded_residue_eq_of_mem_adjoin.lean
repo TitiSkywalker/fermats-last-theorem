@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_AlgebraicCurve_AffinoidCentre
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
+public import Definitions.Def_AlgebraicCurve_AffinoidCentre
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ComponentChart_exists_tubeBounded_residue_eq_of_mem_adjoin
 
 set_option autoImplicit false

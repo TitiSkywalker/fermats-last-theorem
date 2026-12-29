@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Theorems.Thm_MvFormalGroup_natCast_mul_coeff_add_single_mem_span_pow_degree_of_subst_rescale_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_rescaledLog_mem_span_of_three_le_degree
 attribute [-instance] MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid
 attribute [-simp] MvFormalGroup.linearPartHom_apply MvFormalGroup.linearPart_zero MvFormalGroup.linearPart_X MvFormalGroup.End.toPowerSeries_mul MvFormalGroup.Hom.toPowerSeries_add MvFormalGroup.End.toPowerSeries_add MvFormalGroup.End.toPowerSeries_one MvFormalGroup.End.toPowerSeries_zero MvFormalGroup.Hom.toPowerSeries_zero MvFormalGroup.linearPartHom_natCast MvFormalGroup.Hom.toPowerSeries_zero' MvFormalGroup.End.toPowerSeries_natCast
@@ -69,7 +74,7 @@ theorem main (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) {d : ℕ} (φi : MvPower
       · omega
     have hmj : m j + 1 = m' j := by
       have := congrArg (fun f => f j) hmm'
-      simpa [Finsupp.single_eq_same] using this
+      simpa using this
     have hdeg : m.degree + 1 = m'.degree := by
       rw [← hmm', map_add, Finsupp.degree_single]
     have h0 := hφint j m

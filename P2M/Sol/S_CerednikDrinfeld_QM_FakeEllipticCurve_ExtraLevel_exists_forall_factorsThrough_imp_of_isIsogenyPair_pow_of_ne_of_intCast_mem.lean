@@ -1,9 +1,14 @@
-import Mathlib.Data.Int.GCD
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
-import P2M.Util
+module
+public import Mathlib.Data.Int.GCD
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Theorems.Thm_AlgebraicGeometry_isIso_of_isClosedImmersion_of_finrank_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_forall_factorsThrough_imp_of_isIsogenyPair_pow_of_ne_of_intCast_mem
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ theorem act_natCast (h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ) (n : ℕ) (hn : ((n : ℚ
     pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩) (E.act_over _) P = nsmulPt E.L t n P := by
   have he : (⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = n • (⟨1, h1⟩ : ↥Λ) := by
     apply Subtype.ext
-    simp [nsmul_eq_mul, QuaternionAlgebra.coe_natCast]
+    simp [QuaternionAlgebra.coe_natCast]
   rw [he, act_nsmul]
   congr 1
   exact (mapPt_congr (E.act_one h1) _ (by rw [Category.id_comp]) P).trans (mapPt_id _ P)
@@ -158,8 +163,8 @@ theorem solution
           FactorsThrough K.levK P ↔ FactorsThrough K₂.levK P := by
   classical
   obtain ⟨hφ₀, hψ, hmulφ, hmulψ, hlinφ, hlinψ, hdeg⟩ := hiso
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
-  have hd : (((r ^ d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ (r ^ d : ℕ)
+  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
+  have hd : (((r ^ d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ (r ^ d : ℕ)
   obtain ⟨hφψ, hψφ⟩ := hdeg hd
   have hmulφ' : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
       mapPt φ hφ (E.L.mul t P Q) = E'.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q) := hmulφ
@@ -171,7 +176,7 @@ theorem solution
       Nat.Coprime.pow_left d ((Nat.coprime_primes hr hl).mpr (Ne.symm hℓr))
     obtain ⟨c, -, hc⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop hl.one_lt
     exact ⟨c, r ^ d * c / ℓ, by have := Nat.div_add_mod (r ^ d * c) ℓ; rw [hc] at this; rw [Nat.mul_comm c]; omega⟩
-  have hc : (((c : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ (c : ℕ)
+  have hc : (((c : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ (c : ℕ)
 
   have hψφ_pt : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (Q : SchemeHomOver t E'.f),
       mapPt φ hφ (mapPt ψ hψ Q) = nsmulPt E'.L t (r ^ d) Q := by

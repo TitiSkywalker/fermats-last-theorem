@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_Submodule_ofFiniteIdele_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_units_forall_finiteAdeleEvalAt_eq_conjByFiniteIdele_eq
 
 set_option autoImplicit false

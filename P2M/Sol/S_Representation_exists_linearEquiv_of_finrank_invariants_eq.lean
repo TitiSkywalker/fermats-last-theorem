@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Nat_eq_of_forall_dvd_sum_divisors_eq
-import Theorems.Thm_Polynomial_finrank_torsionBy_X_pow_sub_one_eq_sum_finrank_torsionBy_cyclotomic
-import Theorems.Thm_Polynomial_nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Nat_eq_of_forall_dvd_sum_divisors_eq
+public import Theorems.Thm_Polynomial_finrank_torsionBy_X_pow_sub_one_eq_sum_finrank_torsionBy_cyclotomic
+public import Theorems.Thm_Polynomial_nonempty_linearEquiv_of_finrank_torsionBy_cyclotomic_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_linearEquiv_of_finrank_invariants_eq
 
 set_option autoImplicit false

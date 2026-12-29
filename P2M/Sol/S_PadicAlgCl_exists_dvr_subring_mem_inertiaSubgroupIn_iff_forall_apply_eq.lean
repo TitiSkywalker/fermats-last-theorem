@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
-import Theorems.Thm_PadicAlgCl_fixingSubgroup_fixedField_inertiaSubgroupIn
-import Theorems.Thm_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
+public import Theorems.Thm_PadicAlgCl_fixingSubgroup_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_PadicAlgCl_finrank_adjoin_rootsOfUnity_eq_and_forall_norm_eq_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
 attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
@@ -113,7 +117,7 @@ theorem nnnorm_eq_one_of_isUnit {x : Oring p} (hu : IsUnit x) : ‖(x : PadicAlg
     ((mem_Oring_iff p _).mp ((u⁻¹ : (Oring p)ˣ) : Oring p).2).2
   have hprod : ((u : Oring p) : PadicAlgCl p) * (((u⁻¹ : (Oring p)ˣ) : Oring p) : PadicAlgCl p) = 1 := by
     have h := congrArg (fun z : Oring p => (z : PadicAlgCl p)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h
+    simp only [OneMemClass.coe_one] at h
     exact h
   have hmul : ‖((u : Oring p) : PadicAlgCl p)‖₊ * ‖(((u⁻¹ : (Oring p)ˣ) : Oring p) : PadicAlgCl p)‖₊ = 1 := by
     rw [← nnnorm_mul, hprod, nnnorm_one]
@@ -153,7 +157,7 @@ theorem irreducible_p : Irreducible (((p : ℕ) : Oring p)) := by
   · rintro ⟨a, haO⟩ ⟨b, hbO⟩ hab
     have hab' : ((p : ℕ) : PadicAlgCl p) = a * b := by
       have := congrArg (Subtype.val (p := (· ∈ Oring p))) hab
-      simpa using this
+      exact this
     have hvab : ‖((p : ℕ) : PadicAlgCl p)‖₊ = ‖a‖₊ * ‖b‖₊ := by rw [hab', nnnorm_mul]
     have ha0 : a ≠ 0 := by rintro rfl; exact hp0 (by simp [hab'])
     have hb0 : b ≠ 0 := by rintro rfl; exact hp0 (by simp [hab'])

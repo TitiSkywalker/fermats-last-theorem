@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_WittPointFamily
-import Theorems.Thm_MvFormalGroup_CartierModule_presPi_verPt_sub_sum_teichPt_frobPt_eq_presPi_frobPt_iterate
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_WittPointFamily
+public import Theorems.Thm_MvFormalGroup_CartierModule_presPi_verPt_sub_sum_teichPt_frobPt_eq_presPi_frobPt_iterate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_of_forall_le_order_presPi
 
 set_option autoImplicit false
@@ -802,7 +807,7 @@ theorem linear_step [Φ.IsComm] [CharP R p] (f : Fin d → CartierModule p Φ)
     intro j
     refine (hxH j 0).ext (IsHomog.sum _ fun l _ => (hUH 0 l).smul _).neg fun e he => ?_
     rw [map_neg, map_sum]
-    simp only [map_smul, smul_eq_mul]
+    simp only [map_smul]
     refine telescope p K (fun k l j => coeff (Finsupp.single k 1) ((f l).toPowerSeries j)) c₀
       (fun k l => coeff e (x l k)) (fun k l => coeff e (U k l)) (fun l j => ?_) (fun k i j => ?_)
       (fun l => ?_) (fun k l => ?_) j ?_

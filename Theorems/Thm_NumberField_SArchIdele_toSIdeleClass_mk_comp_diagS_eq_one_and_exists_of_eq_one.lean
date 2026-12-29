@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_SArchIdeleModule
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_SArchIdele_toSIdeleClass_mk_comp_diagS_eq_one_and_exists_of_eq_one
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_NumberField_SArchIdeleModule
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_SArchIdele_toSIdeleClass_mk_comp_diagS_eq_one_and_exists_of_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsDedekindDomain NumberField M4aHerbrand

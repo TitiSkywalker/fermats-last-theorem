@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_Kw_of_basis
-import Theorems.Thm_ExtCitation_LocalLevel_algEquiv_apply_mem_Rw_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_Kw_of_basis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_of_isGalois_intermediateField
 
 set_option autoImplicit false

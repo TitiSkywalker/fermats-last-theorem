@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WindowedSiegelSet
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindowedSiegel_sum_mult_mul_log_topNormSq_mul_rowNormSq_div_eq_neg_log_archHeight_sub_log_archHeight_weyl_mul
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem val_weyl_mul (x w' : GL (Fin 2) F) (hw : (w' : Matrix (Fin 2) (Fin 2) F)
          (x : Matrix (Fin 2) (Fin 2) F) 0 0, (x : Matrix (Fin 2) (Fin 2) F) 0 1] := by
   rw [Units.val_mul, hw]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem localHeight_mul_localHeight_weyl_mul (x w' : GL (Fin 2) F)
     (hw : (w' : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) :
@@ -39,7 +45,7 @@ theorem localHeight_mul_localHeight_weyl_mul (x w' : GL (Fin 2) F)
     rw [hx] at h
     unfold rowNormSq at h
     unfold topNormSq
-    simpa using h
+    exact h
   have hdet' : (((w' * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)).det = -(x : Matrix (Fin 2) (Fin 2) F).det := by
     rw [hx, Matrix.det_fin_two_of, Matrix.det_fin_two]
     ring
@@ -59,7 +65,7 @@ theorem val_wK : ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (�
   rw [AdelicLevel.glArch_apply]
   change (algebraMap K (AdeleRing (𝓞 K) K)
       (((AutomorphicForm.gl2Weyl : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j)).1 = _
-  fin_cases i <;> fin_cases j <;> simp [AutomorphicForm.gl2Weyl] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem val_archComponent_wK (v : InfinitePlace K) :
     ((archComponent K v (AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K)) : GL (Fin 2) v.Completion) :

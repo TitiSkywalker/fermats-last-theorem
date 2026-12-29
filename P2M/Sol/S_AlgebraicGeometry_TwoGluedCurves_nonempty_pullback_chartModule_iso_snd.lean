@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isIso_pullbackModuleComparison
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModuleMaps
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_nonempty_pullback_invModule_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_pow
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_comap_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_of_comap_of_support_subset_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TwoGluedCurves_nonempty_pullback_chartModule_iso_snd
 
 set_option autoImplicit false
@@ -132,7 +136,7 @@ theorem solution
       (∀ i ∈ s, (I i).IsInvertible) → (∏ i ∈ s, I i).IsInvertible := by
     intro Y κ s I h
     induction s using Finset.induction_on with
-    | empty => simpa using Scheme.IdealSheafData.isInvertible_top
+    | empty => exact Scheme.IdealSheafData.isInvertible_top
     | insert a s ha ih =>
         rw [Finset.prod_insert ha]
         exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -156,7 +160,7 @@ theorem solution
   have comap_pow : ∀ (I : X.IdealSheafData) (n : ℕ), (I ^ n).comap i₂.1 = (I.comap i₂.1) ^ n := by
     intro I n
     induction n with
-    | zero => simp [Scheme.IdealSheafData.comap_top]
+    | zero => simp
     | succ n ih => rw [pow_succ, pow_succ, Scheme.IdealSheafData.comap_mul, ih]
 
   have hε₀c : ε₀.1.ker.comap i₂.1 = ⊤ := comap_ker_eq_top_of_range_subset_compl' x i₂.1 ε₀ hε₀
@@ -168,7 +172,7 @@ theorem solution
       ← Scheme.IdealSheafData.one_eq_top, one_pow, one_mul]
     simp only [hqc]
     rw [Fintype.prod_prod_type, Finset.prod_comm]
-    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, Finset.prod_pow]
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
   have h4b : Bm.comap i₂.1 = ∏ j, (v₂ j).1.ker := by
     rw [hBm, Scheme.IdealSheafData.comap_mul, comap_prod, comap_prod]
     simp only [hvc, hv'c, ← Scheme.IdealSheafData.one_eq_top, Finset.prod_const_one, one_mul]

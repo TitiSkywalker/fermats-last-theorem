@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_LaurentSeries_eq_C_coeff_zero_of_isAlgebraic
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_eq_algebraMap_of_mem_chartAlgFin_of_mem_chartAlgInf
 
 open ModularCurve ModularCurve.IgusaScheme

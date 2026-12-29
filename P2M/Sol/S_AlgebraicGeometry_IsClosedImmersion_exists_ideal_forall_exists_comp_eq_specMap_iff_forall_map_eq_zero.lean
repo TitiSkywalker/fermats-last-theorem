@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_exists_ideal_forall_exists_comp_eq_specMap_iff_forall_map_eq_zero
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
     have h1 : (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (φ x) =
         (Spec.map (CommRingCat.ofHom φ)).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom x) := by
       have := congrArg (fun k => k.hom x) hnat
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+      simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
       exact this
     have h2 : (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (φ x) = 0 := by
       rw [h1, ← hy, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply, hx0, map_zero]

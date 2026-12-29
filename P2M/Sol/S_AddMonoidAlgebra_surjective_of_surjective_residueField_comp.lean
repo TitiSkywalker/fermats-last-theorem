@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidAlgebra_surjective_of_surjective_residueField_comp
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem solution
     rw [hzdef, map_sub, hπ, sub_self]
   have hcoef : ∀ m : M, z.coeff m ∈ maximalIdeal R := fun m => by
     have e := congrArg (fun w : AddMonoidAlgebra (ResidueField R) M => w.coeff m) hz0
-    simp only [AddMonoidAlgebra.coeff_mapAlgHom, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+    simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
       Pi.zero_apply] at e
     exact (IsLocalRing.residue_eq_zero_iff (z.coeff m)).mp e
   have hzmem : z ∈ maximalIdeal R • (⊤ : Submodule R (AddMonoidAlgebra R M)) := by

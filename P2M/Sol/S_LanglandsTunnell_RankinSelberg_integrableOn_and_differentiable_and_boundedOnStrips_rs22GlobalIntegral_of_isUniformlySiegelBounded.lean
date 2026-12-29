@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_HonestLDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integrableOn_and_differentiable_and_boundedOnStrips_rs22GlobalIntegral_of_isUniformlySiegelBounded
 
 set_option autoImplicit false
@@ -146,7 +152,7 @@ theorem stripBounded {c u : ℝ} (hc : 0 < c) (tset : Finset (AdelicGL2 (𝓞 F)
   refine ⟨∑ t ∈ tset, max (C t) 0 * max (C' t) 0 * max (A t) 0, fun s ha hb x hx => ?_⟩
   obtain ⟨t, ht, g, hg, rfl⟩ : ∃ t ∈ tset, ∃ g ∈ integralWindowedSiegelSet F c u, g * t = x := by
     have := h𝓕S hx
-    simp only [Set.mem_iUnion, Set.mem_image] at this
+    simp only [Set.mem_iUnion] at this
     obtain ⟨t, ht, g, hg, hgx⟩ := this
     exact ⟨t, ht, g, hg, hgx⟩
   have hpos := one_add_archHeight_pos F hc hg

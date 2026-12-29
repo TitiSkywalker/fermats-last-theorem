@@ -1,5 +1,11 @@
-import Definitions.Def_LatticeTreeBaseChange
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_Vertex_isWithin_add_of_isWithin_of_isWithin
 set_option autoImplicit false
 
@@ -31,5 +37,4 @@ theorem solution
     (v w x : LT.LatticeTree.Vertex R K) (n m : ℕ)
     (h₁ : LT.LatticeTree.Vertex.IsWithin (LT.LatticeTree.unitOfNeZero (K := K) hϖ.ne_zero) n v w)
     (h₂ : LT.LatticeTree.Vertex.IsWithin (LT.LatticeTree.unitOfNeZero (K := K) hϖ.ne_zero) m w x) :
-    LT.LatticeTree.Vertex.IsWithin (LT.LatticeTree.unitOfNeZero (K := K) hϖ.ne_zero) (n + m) v x := by
-  exact LT.LatticeTree.isWithin_add h₁ h₂
+    LT.LatticeTree.Vertex.IsWithin (LT.LatticeTree.unitOfNeZero (K := K) hϖ.ne_zero) (n + m) v x := LT.LatticeTree.isWithin_add h₁ h₂

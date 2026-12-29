@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueSnd_div_nodeResidueSnd_x_pow_of_sub_mul_U_pow_mem_of_hasValue
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValue_nodeResidueSnd_div_nodeResidueSnd_x_pow_of_sub_mul_U_pow_mem_of_hasValue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000

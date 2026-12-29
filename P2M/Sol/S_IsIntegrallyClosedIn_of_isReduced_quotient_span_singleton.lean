@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosedIn_of_isReduced_quotient_span_singleton
 
 open Polynomial
@@ -80,7 +86,7 @@ theorem solution
         IsLocalization.mk' L b' (⟨ϖ ^ m, m, rfl⟩ : Submonoid.powers ϖ) := by
       rw [IsLocalization.mk'_eq_iff_eq]
       congr 1
-      simp only [pow_succ]
+      simp only
       ring
     rw [heq] at hz ⊢
     exact ih b' hz

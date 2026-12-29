@@ -1,7 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
-import P2M.Sol.S_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open GaloisRep
 theorem GaloisRep.natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
     (q : ℕ) [Fact q.Prime]

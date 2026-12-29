@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPreconnected_preimage_closedPoint_of_isProper_of_bijective_appTop
-import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
-import Theorems.Thm_AlgebraicGeometry_finite_appTop_of_isProper_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isPreconnected_preimage_closedPoint_of_isProper_of_bijective_appTop
+public import Theorems.Thm_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
+public import Theorems.Thm_AlgebraicGeometry_finite_appTop_of_isProper_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_geometricallyConnected_of_isProper_of_bijective_appTop
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq
@@ -44,7 +49,7 @@ theorem trivialIdem_of_ker_nil (f : R →+* S)
     obtain ⟨n, hn⟩ := hker e h0
     rw [← he.pow_succ_eq n, pow_succ, hn, zero_mul]
   · right
-    have h1' : (1 - e) ∈ RingHom.ker f := by simp [RingHom.mem_ker, map_sub, h1]
+    have h1' : (1 - e) ∈ RingHom.ker f := by simp [map_sub, h1]
     obtain ⟨n, hn⟩ := hker _ h1'
     have := (he.one_sub).pow_succ_eq n
     rw [pow_succ, hn, zero_mul] at this
@@ -130,7 +135,7 @@ theorem ker_lTensor_nil {L' : Type u} [CommRing L'] [Algebra κ L'] (g : L →�
     refine ⟨n, ?_⟩
     have := Ideal.pow_mem_pow hx n
     rw [hpow] at this
-    simpa using this
+    exact this
 
 end kernil
 
@@ -512,14 +517,14 @@ theorem nonempty_ringEquiv_bc_tensor (κ : Type u) [Field κ] (ψ : A →+* κ)
   have hsq : ∀ x : κ, inl.hom (algebraMap κ F x) = inr.hom (algebraMap κ Γ(bc πX κ ψ, ⊤) x) :=
     fun x => by
     have := congrArg (fun φ : CommRingCat.of κ ⟶ S' => φ.hom x) hP.w
-    simpa [CommRingCat.hom_comp, hgalg] using this
+    simpa [hgalg] using this
   haveI : IsScalarTower κ F S' := IsScalarTower.of_algebraMap_eq (fun x => (hsq x).symm)
   have hP' : IsPushout (CommRingCat.ofHom (algebraMap κ F))
       (CommRingCat.ofHom (algebraMap κ Γ(bc πX κ ψ, ⊤)))
       (CommRingCat.ofHom (algebraMap F S')) (CommRingCat.ofHom (algebraMap Γ(bc πX κ ψ, ⊤) S')) := by
     refine hP.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) ?_
       (by simp; rfl) (by simp; rfl)
-    simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
+    simp only [Iso.refl_hom, Category.id_comp]
     ext x
     change g.hom x = algebraMap κ Γ(bc πX κ ψ, ⊤) x
     rw [hgalg]
@@ -587,7 +592,7 @@ theorem preconnectedSpace_bc_of_isAlgClosed [IsNoetherianRing A] [IsProper πX]
   let κ := IsLocalRing.ResidueField R
   let ψ : A →+* κ := (IsLocalRing.residue R).comp (algebraMap A R)
   have hunit : ∀ s : 𝔭.primeCompl, IsUnit (φ s) := fun s =>
-    isUnit_iff_ne_zero.mpr (fun h0 => s.2 (by simpa [h𝔭, RingHom.mem_ker] using h0))
+    isUnit_iff_ne_zero.mpr (fun h0 => s.2 (by simpa [h𝔭] using h0))
   let φR : R →+* k := IsLocalization.lift (M := 𝔭.primeCompl) hunit
   have hφR : ∀ a : A, φR (algebraMap A R a) = φ a := fun a => IsLocalization.lift_eq hunit a
   have hle : IsLocalRing.maximalIdeal R ≤ RingHom.ker φR := by

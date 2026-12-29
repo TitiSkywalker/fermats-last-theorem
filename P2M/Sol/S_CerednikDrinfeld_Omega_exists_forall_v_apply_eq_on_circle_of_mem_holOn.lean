@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_forall_v_apply_eq_on_circle_of_mem_holOn
 
 set_option autoImplicit false
@@ -151,7 +156,7 @@ end AlgClosed
 def scl (c R : K) (P : K[X]) : K[X] := P.comp (C c + C R * X)
 
 theorem eval_scl (c R : K) (P : K[X]) (y : K) : (scl c R P).eval y = P.eval (c + R * y) := by
-  simp [scl, eval_comp]
+  simp [scl]
 
 theorem eval_scl_hat (c : K) {R : K} (hR : R ≠ 0) (P : K[X]) (z : K) :
     (scl c R P).eval ((z - c) / R) = P.eval z := by

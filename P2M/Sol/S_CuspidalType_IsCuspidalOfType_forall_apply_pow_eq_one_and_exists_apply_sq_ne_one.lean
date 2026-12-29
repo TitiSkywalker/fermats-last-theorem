@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
-import Theorems.Thm_CuspidalType_theta_scalarUnit_eq_one_of_isCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_pow_add_one_eq_one_iff_forall_theta_scalarUnit_eq_one
+public import Theorems.Thm_CuspidalType_theta_scalarUnit_eq_one_of_isCuspidalOfType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_forall_apply_pow_eq_one_and_exists_apply_sq_ne_one
 
 set_option autoImplicit false
@@ -40,12 +44,12 @@ theorem charpoly_eq_X_pow_sub_one_of_apply_basis_eq
       invFun := fun j => ⟨j.val, j.val_lt.trans_eq hdim.symm⟩
       left_inv := fun k => by
         ext
-        simp [ZMod.val_natCast, Nat.mod_eq_of_lt (k.isLt.trans_eq hdim)]
+        simp [Nat.mod_eq_of_lt (k.isLt.trans_eq hdim)]
       right_inv := fun j => ZMod.natCast_zmod_val j }
   let c : Module.Basis (ZMod n) K (AdjoinRoot f) := pb.basis.reindex e
   have hc : ∀ j : ZMod n, c j = AdjoinRoot.root f ^ j.val := by
     intro j
-    simp only [c, Module.Basis.reindex_apply, PowerBasis.coe_basis, hgen]
+    simp only [c, Module.Basis.reindex_apply, PowerBasis.coe_basis]
     rfl
 
   have hshift : ∀ j : ZMod n, AdjoinRoot.root f * c j = c (j + 1) := by
@@ -157,7 +161,7 @@ theorem exists_algebraMap_eq_pow_succ (x : GaloisField q 2) :
   have hP0 : P ≠ 0 := by
     intro h0
     have h1 := congrArg (fun f : (GaloisField q 2)[X] => f.coeff q) h0
-    simp only [hP, coeff_sub, coeff_X_pow, if_true, coeff_X, coeff_zero] at h1
+    simp only [hP, coeff_sub, coeff_X_pow, coeff_X, coeff_zero] at h1
     rw [if_neg (hq.one_lt.ne)] at h1
     norm_num at h1
   have hdeg : P.natDegree ≤ q := by

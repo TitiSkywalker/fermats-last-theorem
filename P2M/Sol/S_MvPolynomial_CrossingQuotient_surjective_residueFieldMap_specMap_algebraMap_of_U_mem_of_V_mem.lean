@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_surjective_residueFieldMap_specMap_algebraMap_of_U_mem_of_V_mem
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
         rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_sub, MvPolynomial.coeff_C, if_pos rfl, sub_self] at hm
         exact hm rfl
       obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hm0
-      exact ⟨i, Set.mem_univ _, by simpa using hi⟩
+      exact ⟨i, Set.mem_univ _, hi⟩
     have := hspan (Ideal.mem_map_of_mem (CrossingQuotient.mk a) hmem)
     rw [map_sub, CrossingQuotient.mk_C_eq_algebraMap] at this
     exact this
@@ -53,7 +59,7 @@ theorem solution
       intro (h : f.hom c₀ ∈ q.asIdeal)
       exact s.2 (by simpa using q.asIdeal.add_mem hc₀ h)
     obtain ⟨y₁, hy₁⟩ : ∃ y₁ : q.asIdeal.primeCompl, (y₁ : CrossingQuotient O a) = f.hom c₀ :=
-      ⟨⟨f.hom c₀, by simpa using hs₀⟩, rfl⟩
+      ⟨⟨f.hom c₀, hs₀⟩, rfl⟩
     let w' : Localization.AtPrime (Ideal.comap f.hom q.asIdeal) := IsLocalization.mk' _ c ⟨c₀, hs₀⟩
     refine ⟨(Spec.stalkIso (CommRingCat.of O) (PrimeSpectrum.comap f.hom q)).inv.hom w', ?_⟩
 
@@ -67,7 +73,7 @@ theorem solution
     have happ := congrArg (fun φ : (Spec (CommRingCat.of O)).presheaf.stalk (PrimeSpectrum.comap f.hom q) ⟶
         (Spec (CommRingCat.of (CrossingQuotient O a))).presheaf.stalk q =>
           φ.hom ((Spec.stalkIso (CommRingCat.of O) (PrimeSpectrum.comap f.hom q)).inv.hom w')) Hc
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at happ
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at happ
     rw [hRinv] at happ
 
     have hT : (Spec.stalkIso (CommRingCat.of (CrossingQuotient O a)) q).hom.hom
@@ -80,7 +86,7 @@ theorem solution
       show Localization.localRingHom (Ideal.comap f.hom q.asIdeal) q.asIdeal f.hom rfl
         (IsLocalization.mk' (Localization.AtPrime (Ideal.comap f.hom q.asIdeal)) c ⟨c₀, hs₀⟩) = _
       rw [Localization.localRingHom_mk']
-      have hy : (⟨f.hom c₀, by simpa using hs₀⟩ : q.asIdeal.primeCompl) = y₁ := Subtype.ext hy₁.symm
+      have hy : (⟨f.hom c₀, hs₀⟩ : q.asIdeal.primeCompl) = y₁ := Subtype.ext hy₁.symm
       rw [← hy]
 
     have hnum : f.hom c * (s : CrossingQuotient O a) - g * (y₁ : CrossingQuotient O a) ∈ q.asIdeal := by

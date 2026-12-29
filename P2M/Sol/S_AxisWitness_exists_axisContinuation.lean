@@ -1,19 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AutomorphicForm_exists_analyticOnNhd_axis_continuation_bruhatEisenstein_weylIntertwiningIntegral_of_isArchKFinite_family
-import Theorems.Thm_AutomorphicForm_bruhatTransversal_summand_norm_summable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_constantTerm_bruhatEisenstein_eq_section_add_weylIntertwiningIntegral
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_AutomorphicForm_exists_analyticOnNhd_axis_continuation_bruhatEisenstein_weylIntertwiningIntegral_of_isArchKFinite_family
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AxisWitness_exists_axisContinuation
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra
 attribute [-instance] HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
@@ -62,8 +60,7 @@ theorem weyl_unipotent_borel_mem (b : GL (Fin 2) K) (hb : b ∈ borelSubgroup K)
   show ((_ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 = 0
   simp only [Matrix.GeneralLinearGroup.coe_mul, gl2Weyl_val, unipotentGL2_coe]
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-    hb']
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', hb']
   field_simp
   ring
 
@@ -73,7 +70,7 @@ theorem bigCell_borel_mem (γ : GL (Fin 2) K) (hc : (γ : Matrix (Fin 2) (Fin 2)
   show ((_ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 = 0
   simp only [Matrix.GeneralLinearGroup.coe_mul, gl2Weyl_val, unipotentGL2_coe]
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   field_simp
   ring
 
@@ -82,7 +79,7 @@ theorem weyl_unipotent_weyl_mem (ξ : K) (hξ : ξ ≠ 0) :
   show ((_ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 = 0
   simp only [Matrix.GeneralLinearGroup.coe_mul, gl2Weyl_val, unipotentGL2_coe]
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   field_simp
   ring
 
@@ -213,7 +210,7 @@ theorem eis_weyl_mul (g : AdelicGL2 R K) : eis φ (adelicWeyl R K * g) = eis φ 
       funext ξ
       by_cases hξ : ξ = 0
       · simp [hξ]
-      · simp only [Equiv.inv_apply, inv_eq_zero, hξ, if_false]
+      · simp only [Equiv.inv_apply, inv_eq_zero, hξ]
         exact hab ξ hξ
     rw [h1]
     exact (Equiv.inv K).tsum_eq (fun η : K => if η = 0 then 0 else fb η)
@@ -330,12 +327,11 @@ theorem weylInv_unipotent_borel (b : AdelicGL2 R K) (hb : b ∈ adelicBorel R K)
     show (((adelicWeyl R K)⁻¹ * unipotentGL2 x * b * unipotentGL2 (-y) * adelicWeyl R K : AdelicGL2 R K) :
         Matrix (Fin 2) (Fin 2) (AdeleRing R K)) = _
     rw [adelicWeyl_inv]
-    simp only [Matrix.GeneralLinearGroup.coe_mul, adelicWeyl_coe, unipotentGL2_coe, y]
+    simp only [Matrix.GeneralLinearGroup.coe_mul, adelicWeyl_coe, unipotentGL2_coe]
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-        hb', Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', hb', Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
       first
       | ring1
       | (have h2 := hainv
@@ -593,7 +589,7 @@ theorem eta_reflect (μ ν : (AdeleRing R K)ˣ →* ℂˣ) (α : (AdeleRing R K)
     ((etaFst μ α hα s d : ℂˣ) : ℂ) * ((etaSnd ν α hα s a : ℂˣ) : ℂ)
         * (((((α a : ℝˣ) : ℝ) * (((α d : ℝˣ) : ℝ))⁻¹ : ℝ)) : ℂ)
       = ((etaFst ν α hα (-s) a : ℂˣ) : ℂ) * ((etaSnd μ α hα (-s) d : ℂˣ) : ℂ) := by
-  simp only [etaFst_apply, etaSnd_apply, Units.val_mul, cpowChar_apply_val, Complex.ofReal_mul,
+  simp only [etaFst_apply, etaSnd_apply, Units.val_mul, Complex.ofReal_mul,
     Complex.ofReal_inv]
   have ha : (((α a : ℝˣ) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hα a).ne'
   have hd : (((α d : ℝˣ) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hα d).ne'
@@ -621,7 +617,7 @@ theorem eta_reflect (μ ν : (AdeleRing R K)ˣ →* ℂˣ) (α : (AdeleRing R K)
 theorem differentiable_etaFst_val (ν : (AdeleRing R K)ˣ →* ℂˣ) (α : (AdeleRing R K)ˣ →* ℝˣ)
     (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a : (AdeleRing R K)ˣ) :
     Differentiable ℂ (fun s : ℂ => ((etaFst ν α hα (-s) a : ℂˣ) : ℂ)) := by
-  simp only [etaFst_apply, Units.val_mul, cpowChar_apply_val]
+  simp only [etaFst_apply, cpowChar_apply_val]
   have ha : (((α a : ℝˣ) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hα a).ne'
   exact (differentiable_const _).mul
     ((differentiable_id.neg.add_const _).const_cpow (Or.inl ha))
@@ -629,7 +625,7 @@ theorem differentiable_etaFst_val (ν : (AdeleRing R K)ˣ →* ℂˣ) (α : (Ade
 theorem differentiable_etaSnd_val (μ : (AdeleRing R K)ˣ →* ℂˣ) (α : (AdeleRing R K)ˣ →* ℝˣ)
     (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (d : (AdeleRing R K)ˣ) :
     Differentiable ℂ (fun s : ℂ => ((etaSnd μ α hα (-s) d : ℂˣ) : ℂ)) := by
-  simp only [etaSnd_apply, Units.val_mul, cpowChar_apply_val]
+  simp only [etaSnd_apply, Units.val_mul]
   have hd : (((α d : ℝˣ) : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hα d).ne'
   exact (differentiable_const _).mul
     ((differentiable_id.neg.add_const _).neg.const_cpow (Or.inl hd))

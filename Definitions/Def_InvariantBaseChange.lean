@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Invariant.Basic
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Pi
+module
+public import Mathlib.RingTheory.Invariant.Basic
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u₁ u₂ u₃ u₄
 
@@ -76,7 +82,7 @@ theorem isInvariant_tensorProduct_of_flat
     · intro h0
       refine Algebra.IsInvariant.isInvariant (G := G) b (fun g => ?_)
       have := congrFun h0 g
-      simpa [hδ, LinearMap.pi_apply, sub_eq_zero] using this
+      simpa [hδ, sub_eq_zero] using this
     · rintro ⟨a, rfl⟩
       funext g
       simp only [hδ, LinearMap.pi_apply, LinearMap.sub_apply, AlgHom.toLinearMap_apply,

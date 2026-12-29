@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_FinitePlaceLift
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicCurve_SemistableCharts
+module
+public import Definitions.Def_ModularCurve_FinitePlaceLift
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace AlgebraicCurve.GaussReduction
 

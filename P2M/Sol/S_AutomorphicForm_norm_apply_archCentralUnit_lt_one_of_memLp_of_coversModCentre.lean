@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Theorems.Thm_AutomorphicForm_not_coversModCentre_iUnion_centreCutSiegelSet_of_eq_zero
-import Theorems.Thm_AutomorphicForm_coversModCentre_iUnion_centreCutSiegelSet_of_detWindow
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Theorems.Thm_AutomorphicForm_not_coversModCentre_iUnion_centreCutSiegelSet_of_eq_zero
+public import Theorems.Thm_AutomorphicForm_coversModCentre_iUnion_centreCutSiegelSet_of_detWindow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_norm_apply_archCentralUnit_lt_one_of_memLp_of_coversModCentre
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
@@ -223,7 +228,7 @@ theorem measurableSet_iUnion_centreCutSiegelSet (c u d₁ d₂ : ℝ) (T : Finse
   haveI := borelSpace_glBorel (Fin 2) (𝓞 F) F
   refine MeasurableSet.biUnion T.countable_toSet fun x _ => ?_
   have himg : (· * x) '' centreCutSiegelSet F c u d₁ d₂ = (· * x⁻¹) ⁻¹' centreCutSiegelSet F c u d₁ d₂ := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [himg]
   exact (measurableSet_centreCutSiegelSet c u d₁ d₂).preimage (measurable_mul_const x⁻¹)
 
@@ -364,7 +369,7 @@ theorem utAdeleVal_mul (α β α' β' : (v : InfinitePlace F) → v.Completion) 
   rw [Matrix.mul_apply, Fin.sum_univ_two]
   fin_cases i <;> fin_cases j <;>
     simp only [utAdeleVal_apply_00, utAdeleVal_apply_01, utAdeleVal_apply_10, utAdeleVal_apply_11,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue, mul_zero, add_zero, zero_mul, zero_add, mul_one]
+      Fin.zero_eta, Fin.mk_one, mul_zero, add_zero, zero_mul, zero_add, mul_one]
   · exact Prod.ext (funext fun v => rfl) (mul_one 1)
   · refine Prod.ext (funext fun v => ?_) ?_
     · show α v * β' v + β v = α v * β' v + β v
@@ -401,8 +406,7 @@ theorem glFin_liftUT (α β : (v : InfinitePlace F) → v.Completion) (hα : ∀
   show (utAdeleVal α β i j).2 = (1 : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) i j
   fin_cases i <;> fin_cases j <;>
     simp only [utAdeleVal_apply_00, utAdeleVal_apply_01, utAdeleVal_apply_10, utAdeleVal_apply_11,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq,
-      zero_ne_one, one_ne_zero, not_false_eq_true] <;> rfl
+      Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne, zero_ne_one, one_ne_zero, not_false_eq_true] <;> rfl
 
 theorem aC_liftUT (α β : (v : InfinitePlace F) → v.Completion) (hα : ∀ v, α v ≠ 0) (v : InfinitePlace F) :
     archComponent F v (glArch (𝓞 F) F (liftUT α β hα)) = ut (α v) (β v) (hα v) := by
@@ -412,7 +416,7 @@ theorem aC_liftUT (α β : (v : InfinitePlace F) → v.Completion) (hα : ∀ v,
   show (utAdeleVal α β i j).1 v = _
   fin_cases i <;> fin_cases j <;>
     simp only [utAdeleVal_apply_00, utAdeleVal_apply_01, utAdeleVal_apply_10, utAdeleVal_apply_11,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;> rfl
 
 theorem aC_liftUT_mul (α β : (v : InfinitePlace F) → v.Completion) (hα : ∀ v, α v ≠ 0) (v : InfinitePlace F)
@@ -590,7 +594,7 @@ theorem setLIntegral_enorm_sq_ne_zero {c u d₁ d₂ : ℝ} {T : Finset (AdelicG
     have h1 : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 4)) atTop (𝓝 0) := by
       have := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_add_atTop_nat 3)
       refine this.congr fun n => ?_
-      simp only [Function.comp_apply, Nat.cast_add, Nat.cast_ofNat]
+      simp only [Function.comp_apply, Nat.cast_add]
       ring
     exact h1.congr fun n => (hεr n).symm
   have hαt : ∀ v, Tendsto (fun n => α n v) atTop (𝓝 1) := fun v => by

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective_of_subsingleton_H2
-import Theorems.Thm_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index
-import Theorems.Thm_ResidualGaloisRep_exists_index_two_stable_line_of_trace_frobenius_eq_zero_of_modEq_two
-import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective_of_subsingleton_H2
+public import Theorems.Thm_CohCarrier_subsingleton_H2_gamma0_of_isUnit_index
+public import Theorems.Thm_ResidualGaloisRep_exists_index_two_stable_line_of_trace_frobenius_eq_zero_of_modEq_two
+public import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_ind_comp_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_charP_three
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -40,13 +44,13 @@ theorem diag_mul_red_heckeConj (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) 
     rw [HeckeEis.coe_heckeConj]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [HeckeEis.heckeConjMat, Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
   apply Units.ext
   have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℤ => M.map (Int.castRingHom (ZMod q))) hint
   rw [Matrix.map_mul, Matrix.map_mul] at this
   have hDm : ((D : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       (!![(ℓ : ℤ), 0; 0, 1]).map (Int.castRingHom (ZMod q)) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [hD, CuspidalType.diagElem]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [hD]
   have h1 : ∀ x : ↥(Gamma0 N), ((red N q x : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       ((x : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod q)) := fun x => rfl
   rw [Units.val_mul, Units.val_mul, hDm, h1, h1]
@@ -55,13 +59,13 @@ theorem diag_mul_red_heckeConj (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) 
 theorem diagElem_comm (a b : (ZMod q)ˣ) : CuspidalType.diagElem q a * CuspidalType.diagElem q b =
     CuspidalType.diagElem q b * CuspidalType.diagElem q a := by
   apply Units.ext
-  simp only [Units.val_mul, CuspidalType.diagElem_val]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  simp only [Units.val_mul]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem adj_compat (X : Representation κ (CuspidalType.GL2 q) W) (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) ≠ 0))
     (s : ↥(HeckeEis.heckeUpper N ℓ)) :
     adj q X ℓ ∘ₗ (X.comp (red N q)) (HeckeEis.heckeConj N ℓ s) = (X.comp (red N q)) (s : ↥(Gamma0 N)) ∘ₗ adj q X ℓ := by
-  simp only [adj, dif_pos hℓ]
+  simp only [dif_pos hℓ]
   show X _ ∘ₗ X (red N q (HeckeEis.heckeConj N ℓ s)) = X (red N q (s : ↥(Gamma0 N))) ∘ₗ X _
   rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul, ← map_mul, diag_mul_red_heckeConj N q ℓ hℓ s]
 
@@ -176,7 +180,7 @@ theorem main (N q : ℕ) [NeZero N] [Fact q.Prime] (hqN : ¬ q ∣ N) (S₀ : Se
           exact hπ' (red N q g) v
         · intro ℓ _ _ _
           apply LinearMap.ext; intro v
-          simp only [adj, LinearMap.comp_apply]
+          simp only [adj]
           split_ifs with h
           · exact hπ' _ v
           · rfl
@@ -188,7 +192,7 @@ theorem main (N q : ℕ) [NeZero N] [Fact q.Prime] (hqN : ¬ q ∣ N) (S₀ : Se
         (fun ℓ _ hℓ hℓN hℓS s => adj_compat N q (CuspidalType.ind q κ) ℓ (natCast_ne_zero_of q hℓ hℓS) s)
         ιU (fun g => LinearMap.ext fun w => hιU (red N q g) w) (fun ℓ _ _ _ => by
           apply LinearMap.ext; intro v
-          simp only [adj, LinearMap.comp_apply]
+          simp only [adj]
           split_ifs with h
           · exact hιU _ v
           · rfl)
@@ -223,7 +227,7 @@ theorem main (N q : ℕ) [NeZero N] [Fact q.Prime] (hqN : ¬ q ∣ N) (S₀ : Se
     · intro ℓ hℓ hℓS hmod
       have hℓN : ¬ ℓ ∣ N := fun h => hℓS (Or.inl (Or.inr h))
       have hℓS₀ : ℓ ∉ insert q S₀ := fun h => hℓS (Or.inl (Or.inl h))
-      have h0 : lam ℓ = 0 := hex ℓ hℓ hℓS (by rw [Nat.ModEq] at hmod; simpa using hmod)
+      have h0 : lam ℓ = 0 := hex ℓ hℓ hℓS (by rw [Nat.ModEq] at hmod; exact hmod)
       rw [hlam ℓ hℓ hℓN hℓS₀] at h0
 
       rw [CharP.intCast_eq_zero_iff κ 3] at h0

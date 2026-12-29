@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_primitives_mod_nthSeries_typed_lines_of_finrank_eq_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_primitives_mod_nthSeries_typed_lines_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_primitives_mod_nthSeries_typed_forall_subst_addVia_act_of_finrank_eq_two
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -374,12 +378,12 @@ theorem indep_of_types {g₀ g₁ : MvPowerSeries (Fin 2) k} (h₀ : HasType X�
   have h2 : (c₀ * d) • g₀ ∈ I X₀ := by
     have e : (c₀ * d) • g₀ = (c₀ • (j₀ z • g₀) + c₁ • (j₀ (WittVector.frobenius z) • g₁)) -
         j₀ (WittVector.frobenius z) • (c₀ • g₀ + c₁ • g₁) := by
-      rw [hd]; simp only [smul_add, smul_smul, sub_smul, mul_sub]; module
+      rw [hd]; simp only [smul_add, smul_smul, mul_sub]; module
     rw [e]; exact Ideal.sub_mem _ h1 (smul_mem_I X₀ _ hc)
   have h3 : (c₁ * d) • g₁ ∈ I X₀ := by
     have e : (c₁ * d) • g₁ = j₀ z • (c₀ • g₀ + c₁ • g₁) -
         (c₀ • (j₀ z • g₀) + c₁ • (j₀ (WittVector.frobenius z) • g₁)) := by
-      rw [hd]; simp only [smul_add, smul_smul, mul_sub]; module
+      rw [hd]; simp only [smul_smul, mul_sub]; module
     rw [e]; exact Ideal.sub_mem _ (smul_mem_I X₀ _ hc) h1
   constructor
   · by_contra hc0
@@ -454,7 +458,7 @@ theorem main (hdim : ∃ e e' : MvPowerSeries (Fin 2) k,
           (subst ((X₀.act β).comp X₀.varpi) (g 1) - j₀ (WittVector.frobenius β) • subst X₀.varpi (g 1)) +
           j₀ (WittVector.frobenius β) • (subst X₀.varpi (g 1) - c₁ • g 0) := by
         simp only [smul_sub, smul_smul]; abel
-      simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
+      simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
       rw [e]
       exact Ideal.add_mem _ (Ideal.add_mem _ (Ideal.add_mem _ add1 (hT1 α)) v1) (smul_mem_I X₀ _ hc₁)
 

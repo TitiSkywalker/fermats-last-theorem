@@ -1,41 +1,29 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Tactic.Module
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
-import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
-import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Tactic.Module
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
+public import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficientIntegrable_and_summable_of_isKfSmooth_of_contDiff
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_rightConv_of_isFactorizableTestFn_of_support_subset_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_exists_finTestFactor_isUnitFactorizableAboveOfType_tendsto_rightConv_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_isotypicCuspSubmodule_inf_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_isIsotypicCuspFormAt_smul_archRaise_and_whittakerCoefficient_archRaise_archLower
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.CuspidalConstituent.rightRegular_apply LocalGL2.coe_localRepSome
@@ -67,7 +55,7 @@ private theorem archRealGLAt_unipotentGL2_eq {w : InfinitePlace F} (hw : w.IsRea
     simp [unipotentGL2_coe]
   · intro v hv
     rw [archMatrixUpdate_apply_of_ne F w _ 0 1 hv]
-    simp [Matrix.one_apply]
+    simp
   · refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
     · have h1 : AdelicLevel.glArch (𝓞 F) F (archRealGLAt hw (unipotentGL2 x)) = archGLIncl F w m :=
         glArch_adelicArchGLIncl F _
@@ -81,17 +69,17 @@ private theorem archRealGLAt_unipotentGL2_eq {w : InfinitePlace F} (hw : w.IsRea
       · subst hv
         rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry]
         fin_cases i <;> fin_cases j <;>
-          simp [unipotentGL2_coe, archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry] <;> rfl
+          simp [unipotentGL2_coe, archMatrixUpdate_apply_self] <;> rfl
       · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
         fin_cases i <;> fin_cases j <;>
-          simp [unipotentGL2_coe, Matrix.one_apply,
+          simp [Matrix.one_apply,
             archMatrixUpdate_apply_of_ne F w (m : Matrix (Fin 2) (Fin 2) w.Completion) 0 1 hv] <;> rfl
     · have h2 : AdelicLevel.glFin (𝓞 F) F (archRealGLAt hw (unipotentGL2 x)) = 1 := glFin_adelicArchGLIncl F _
       rw [h2]
       apply Units.ext
       ext i j
       rw [AdelicLevel.glFin_apply]
-      fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe, Matrix.one_apply]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
 
 end RealUnipotent
 section Periodicity
@@ -102,7 +90,7 @@ private theorem globalPoints_unipotentGL2 (β : F) :
   ext i j
   change algebraMap F (AdeleRing (𝓞 F) F) ((unipotentGL2 β : Matrix (Fin 2) (Fin 2) F) i j)
     = (unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
+  fin_cases i <;> fin_cases j <;> simp
 
 variable {F}
 
@@ -310,7 +298,7 @@ private theorem isArchSmoothAt_archDerivAt_archDerivAt_apply {w : InfinitePlace 
   have hopen := isOpen_setOf_det_ne_zero
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
       {e : Fin 2 → Fin 2 → ℝ | (Matrix.of e).det ≠ 0} :=
-    (hφ g).fderiv_of_isOpen hopen (by exact WithTop.coe_le_coe.mpr (le_top : ((1 + 1 : ℕ) : ℕ∞) ≤ ⊤))
+    (hφ g).fderiv_of_isOpen hopen (WithTop.coe_le_coe.mpr (le_top : ((1 + 1 : ℕ) : ℕ∞) ≤ ⊤))
   have hΦ' : HasFDerivAt (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
       (fderiv ℝ (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
         (Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ)))
@@ -407,7 +395,7 @@ private theorem of_rotationArray (θ : ℝ) :
 
 private theorem det_of_rotationArray (θ : ℝ) : (Matrix.of (rotationArray θ)).det ≠ 0 := by
   rw [of_rotationArray, Matrix.det_fin_two_of]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 private theorem rotationArray_zero : rotationArray 0 = Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
@@ -435,7 +423,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   rw [mem_rowIsometrySubgroup₀_iff]
   have hc : ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-    simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [GL2Real.rotation]
   have h1 : Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ = 1 := by
     linear_combination Real.cos_sq_add_sin_sq θ
   refine ⟨?_, ?_, ?_⟩
@@ -444,7 +432,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   · rw [hc, Matrix.det_fin_two_of, h1, norm_one]
   · intro x y
     rw [hc]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * Real.cos_sq_add_sin_sq θ
 
@@ -510,9 +498,9 @@ private theorem hasDerivAt_rotationArray' (θ : ℝ) :
   intro j
   fin_cases i <;> fin_cases j <;> simp only [rotationArray] <;>
     first
-      | simpa using Real.hasDerivAt_cos θ
-      | simpa using Real.hasDerivAt_sin θ
-      | simpa using (Real.hasDerivAt_sin θ).fun_neg
+      | exact Real.hasDerivAt_cos θ
+      | exact Real.hasDerivAt_sin θ
+      | exact (Real.hasDerivAt_sin θ).fun_neg
       | simpa using (Real.hasDerivAt_sin θ).neg
 
 private theorem mulRightArrayCLM_E_sub_Fm_rotationArray (θ : ℝ) :
@@ -527,7 +515,7 @@ private theorem mulRightArrayCLM_E_sub_Fm_rotationArray (θ : ℝ) :
 private theorem rotation_coe (θ : ℝ) :
     ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-  simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [GL2Real.rotation]
 
 private theorem exists_rotation_eq_of_mem {m : GL (Fin 2) ℝ} (hm : m ∈ rowIsometrySubgroup₀ ℝ) :
     ∃ θ : ℝ, GL2Real.rotation θ = m := by
@@ -540,7 +528,7 @@ private theorem exists_rotation_eq_of_mem {m : GL (Fin 2) ℝ} (hm : m ∈ rowIs
   have hnorm : ‖z‖ = 1 := by
     have h2 : ‖z‖ ^ 2 = 1 := by
       rw [← Complex.normSq_eq_norm_sq, hz, Complex.normSq_mk]
-      nlinarith [hab]
+      linarith [hab]
     nlinarith [norm_nonneg z, h2]
   have hz0 : z ≠ 0 := by
     intro h
@@ -850,7 +838,7 @@ private theorem exists_tensorTestFn_rightConv_eq_self_of_isIsotypicCuspFormAt
       rightConv ℚ φ (tensorTestFn fa ff) = φ := by
   classical
 
-  have hlevel : Φ.level ≠ 0 := by simpa using Φ.level_ne_bot
+  have hlevel : Φ.level ≠ 0 := Φ.level_ne_bot
   obtain ⟨S', hNS⟩ :
       ∃ S' : Finset (HeightOneSpectrum (𝓞 ℚ)), ∀ p : HeightOneSpectrum (𝓞 ℚ), p.asIdeal ∣ Φ.level → p ∈ S' :=
     ⟨(Ideal.finite_factors hlevel).toFinset, fun _ hp => (Set.Finite.mem_toFinset _).mpr hp⟩
@@ -1070,7 +1058,7 @@ private theorem archRotDerivAt_eq_of_hasArchCharacterAt₀
     (hφ : IsArchSmoothAt hw φ) (k : ℤ) (hk : HasArchCharacterAt₀ F w (archWeightCharAt hw k) φ) :
     archRotDerivAt hw φ = ((k : ℂ) * Complex.I) • φ := by
   funext g
-  simp only [archRotDerivAt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archRotDerivAt, Pi.smul_apply, smul_eq_mul]
   exact archDerivAt_E_sub_Fm_apply_of_hasArchCharacterAt₀ hφ k hk g
 
 private theorem archRotDerivAt_archRaiseAt_eq_of_eq {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -1099,7 +1087,7 @@ private theorem apply_mul_archRealLiftAt_rotationArray_of_archRotDerivAt_eq {w :
         ← isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ .E g (det_of_rotationArray θ),
         ← isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ .Fm g (det_of_rotationArray θ)]
       have h := congrFun hW (g * archRealLiftAt hw (rotationArray θ))
-      simp only [archRotDerivAt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
       exact h
     rw [hkey] at hchain
     exact hchain

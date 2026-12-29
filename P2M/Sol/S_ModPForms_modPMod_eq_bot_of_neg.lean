@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_CuspForm_qCoeffLinear_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_CuspForm_qCoeffLinear_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_modPMod_eq_bot_of_neg
 
 set_option autoImplicit false
@@ -24,4 +29,4 @@ theorem solution (N : ℕ) [NeZero N] (k : ℤ) (hk : k < 0) (F : Type) [Field F
     rw [h0 n] at h
     exact_mod_cast h.symm
   ext n
-  simp [PowerSeries.coeff_mk, han]
+  simp [han]

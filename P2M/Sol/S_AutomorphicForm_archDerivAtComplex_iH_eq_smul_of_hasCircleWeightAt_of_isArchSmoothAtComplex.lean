@@ -1,12 +1,15 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archDerivAtComplex_iH_eq_smul_of_hasCircleWeightAt_of_isArchSmoothAtComplex
 
 set_option autoImplicit false
@@ -38,7 +41,7 @@ theorem solution
       (circleGL2 (Units.mk0 (Complex.exp ((t : ℂ) * Complex.I)) (Complex.exp_ne_zero _)) : Matrix (Fin 2) (Fin 2) ℂ)
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [splitTorusGL2Complex, circleGL2, Units.val_inv_eq_inv_val, Complex.exp_neg]
+      simp [splitTorusGL2Complex, circleGL2, Complex.exp_neg]
   have hnorm : ∀ t : ℝ, ‖((Units.mk0 (Complex.exp ((t : ℂ) * Complex.I)) (Complex.exp_ne_zero _) : ℂˣ) : ℂ)‖ = 1 :=
     fun t => by simp [Complex.norm_exp_ofReal_mul_I]
   have hfun : (fun t : ℝ => ψ (g * archFlowAtComplex hw .iH t)) =

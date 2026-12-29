@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
 
 open scoped TensorProduct
@@ -26,7 +32,7 @@ theorem isAdicComplete_of_finite_aux {R : Type u} [CommRing R] [IsNoetherianRing
     have h1 : (of I R) 1 = 1 := by
       have := (AdicCompletion.algebraMap_apply (S := R) (I := I) (1 : R)).symm
       rw [map_one] at this
-      simpa using this
+      exact this
     rw [h1, one_smul]
   rw [this]; exact e3.bijective.comp (e2.bijective.comp e1.bijective)
 
@@ -153,7 +159,7 @@ theorem isLocalRing_of_henselian {B : Type*} [CommRing B] [Nontrivial B] (J : Id
   rcases isUnit_or_isUnit_one_sub hJ (Ideal.Quotient.mk J b) with h | h
   · exact Or.inl (IsUnit.of_map (Ideal.Quotient.mk J) b h)
   · refine Or.inr (IsUnit.of_map (Ideal.Quotient.mk J) (1 - b) ?_)
-    simpa using h
+    exact h
 
 section Main
 

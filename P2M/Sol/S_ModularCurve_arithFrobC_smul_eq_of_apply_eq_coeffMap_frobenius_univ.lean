@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_algHom_ext
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_algHom_ext
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_arithFrobC_smul_eq_of_apply_eq_coeffMap_frobenius_univ
 
 set_option autoImplicit false

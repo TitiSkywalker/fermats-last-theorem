@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_exists_basis_isUnit_mulVec_eq_single_of_isNilpotent
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ private theorem exists_basis_triangular :
     have hσval_l : ∀ a : Fin c, ((σ (Sum.inl a) : Fin n) : ℕ) = a := fun a => by
       simp [σ, finSumFinEquiv_apply_left]
     have hσval_r : ∀ b : Fin m, ((σ (Sum.inr b) : Fin n) : ℕ) = c + b := fun b => by
-      simp [σ, finSumFinEquiv_apply_right]
+      simp [σ]
     refine ⟨z, (linearIndependent_equiv σ.symm).2 hz_li, ?_, ?_⟩
     ·
       have hrange : Set.range z = Set.range (Sum.elim u wv) := σ.symm.surjective.range_comp _

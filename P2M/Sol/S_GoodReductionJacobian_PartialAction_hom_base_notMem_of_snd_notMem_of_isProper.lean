@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_GoodReductionJacobian_PartialAction
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GoodReductionJacobian_PartialAction
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_PartialAction_hom_base_notMem_of_snd_notMem_of_isProper
 
 set_option autoImplicit false
@@ -165,7 +170,7 @@ theorem θd_ι : θd f L p D τ hτ ι hτι a hc ≫ a.dom.ι = (W f L p D τ h
 
 theorem θd_hom : θd f L p D τ hτ ι hτι a hc ≫ a.hom = (wW f L p D τ hτ ι hτι).1 ≫ ι ≫ D.ι := by
   have := congrArg Subtype.val (actW f L p D τ hτ ι hτι a hc)
-  simp [act_coe, modelPoint] at this
+  simp [act_coe] at this
   exact this
 
 scoped instance : IsOpenImmersion (θd f L p D τ hτ ι hτι a hc) := by
@@ -245,7 +250,7 @@ theorem θU_βU : θU f L p D τ hτ ι hτι a hc ≫ (βU f L p D τ hτ a).1 
     (vW f L p D τ hτ ι hτι).1 ≫ V.ι := by
 
   have et : θU f L p D τ hτ ι hτι a hc ≫ tU f p D a = tW f L p D τ hτ ι hτι := by
-    simp only [tU, tW, tGV, ← Category.assoc]
+    simp only [tW, tGV, ← Category.assoc]
     rw [θU_ι, θd_ι]
   let X' : SchemeHomOver (θU f L p D τ hτ ι hτι a hc ≫ tU f p D a) f :=
     schemeHomOverComp _ rfl (γU f p D a)
@@ -292,16 +297,16 @@ def σ : (V : Scheme.{u}) ⟶ GV f p D ι :=
 
 theorem σ_m₀ : σ f L p D τ hτ ι hτι ≫ (m₀ f L p D τ hτ ι hτι).1 = V.ι := by
   have et : σ f L p D τ hτ ι hτι ≫ tGV f p D ι = V.ι ≫ f := by
-    simp only [tGV, σ, σX, ← Category.assoc]
+    simp only [tGV, σ, ← Category.assoc]
     erw [pullback.lift_fst, pullback.lift_fst]
     exact (L.one (V.ι ≫ f)).2
   have h1 : (schemeHomOverComp (σ f L p D τ hτ ι hτι) rfl (m₀ f L p D τ hτ ι hτι)).1 =
       (L.mul _ (L.one (V.ι ≫ f)) (⟨V.ι, rfl⟩ : SchemeHomOver (V.ι ≫ f) f)).1 := by
     rw [m₀, L.mul_natural]
     apply mul_val_congr L et
-    · simp only [schemeHomOverComp_coe, γ₀, σ, σX]
+    · simp only [schemeHomOverComp_coe, γ₀, σ]
       erw [pullback.lift_fst_assoc, pullback.lift_fst]
-    · simp only [schemeHomOverComp_coe, vG₀, σ]
+    · simp only [schemeHomOverComp_coe, vG₀]
       erw [pullback.lift_snd_assoc, Category.id_comp]
   rw [L.one_mul] at h1
   exact h1

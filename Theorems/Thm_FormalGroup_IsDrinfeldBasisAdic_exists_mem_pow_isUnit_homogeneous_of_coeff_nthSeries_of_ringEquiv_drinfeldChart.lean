@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import P2M.Util
-import P2M.Sol.S_FormalGroup_IsDrinfeldBasisAdic_exists_mem_pow_isUnit_homogeneous_of_coeff_nthSeries_of_ringEquiv_drinfeldChart
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import P2M.Util
+public import P2M.Sol.S_FormalGroup_IsDrinfeldBasisAdic_exists_mem_pow_isUnit_homogeneous_of_coeff_nthSeries_of_ringEquiv_drinfeldChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

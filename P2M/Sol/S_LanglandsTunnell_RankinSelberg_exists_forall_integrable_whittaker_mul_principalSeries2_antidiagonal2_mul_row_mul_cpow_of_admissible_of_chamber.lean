@@ -1,40 +1,30 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_eq_mul_lintegral_prod_lintegral_unipotent_diagUnits2
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_norm_diagUnits2_mul_le_and_eq_zero_of_admissible_of_centralChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_absoluteJacquetIntegral_lt_top_and_unipotent_and_diagonal2_and_bounded_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_eq_mul_lintegral_prod_lintegral_unipotent_diagUnits2
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_norm_diagUnits2_mul_le_and_eq_zero_of_admissible_of_centralChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_absoluteJacquetIntegral_lt_top_and_unipotent_and_diagonal2_and_bounded_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_whittaker_mul_principalSeries2_antidiagonal2_mul_row_mul_cpow_of_admissible_of_chamber
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -137,7 +127,7 @@ theorem exists_forall_higherUnitsAt_eq_one (χ : Fˣ →* ℂˣ) (hχ : IsLocall
     have h1 : (1 : Fˣ) ∈ Units.val ⁻¹' U := by
       rw [hUO]
       simp only [Set.mem_setOf_eq, map_one]
-    simpa using h1
+    exact h1
   obtain ⟨j, hj⟩ := exists_setOf_valued_sub_le_subset_of_isOpen p hU h1U
   refine ⟨j.toNat + 1, fun u hu => ?_⟩
   have hu2 := hu.2
@@ -180,7 +170,7 @@ theorem unipotent_eq_unipotentGL2 (x : F) : (unipotent x : G2) = unipotentGL2 x 
 theorem diagUnits2_eq_diagonal2 (a₁ a₂ : Fˣ) : (diagUnits2 a₁ a₂ : G2) = diagonal2 p ![a₁, a₂] := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2, diagonal2, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [diagonal2, Matrix.diagonal]
 
 theorem unipotent_mul_apply_one (x : F) (g : G2) (j : Fin 2) :
     ((unipotent x * g : G2) : Matrix (Fin 2) (Fin 2) F) 1 j = (g : Matrix (Fin 2) (Fin 2) F) 1 j := by
@@ -324,7 +314,7 @@ theorem norm_eq_of_mem_shell {n : ℤ} {y : Fˣ} (hy : y ∈ shell p n) :
     LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
   have h := hmod n y hy
   rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm] at h
-  simpa using h
+  exact h
 
 theorem sigmaFinite_rho : SigmaFinite (rho p) := by
   refine Measure.sigmaFinite_of_countable (Set.countable_range (shell p)) ?_ ?_
@@ -501,10 +491,10 @@ theorem continuous_diagUnits2 : Continuous fun a : Fˣ × Fˣ => (diagUnits2 a.1
     have h2 : Continuous fun a : Fˣ × Fˣ => ((a.2⁻¹ : Fˣ) : F) :=
       Units.continuous_val.comp (continuous_inv.comp continuous_snd)
     fin_cases i <;> fin_cases j
-    · simpa using h1
+    · exact h1
     · simpa using continuous_const
     · simpa using continuous_const
-    · simpa using h2
+    · exact h2
 
 theorem exists_forall_apply_eq_zero_of_exp_lt₂ {Φ₂ : F × F → ℂ} (hΦc : HasCompactSupport Φ₂) :
     ∃ R : ℤ, ∀ r : F × F, (WithZero.exp R < Valued.v r.1 ∨ WithZero.exp R < Valued.v r.2) → Φ₂ r = 0 := by

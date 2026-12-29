@@ -1,17 +1,21 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.NumberTheory.RamificationInertia.Basic
-import Theorems.Thm_AutomorphicForm_exists_lt_one_meromorphicOn_hasProd_rsEulerPoly_self_and_meromorphicOrderAt_one_neg
-import Theorems.Thm_AutomorphicForm_exists_lt_one_meromorphicOn_hasProd_rsEulerPoly_and_agreesAwayFromFinite_of_meromorphicOrderAt_one_neg
-import Theorems.Thm_AutomorphicForm_exists_isArithGenuineCuspRealizable_rayClassChar_twist_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_HeckeEigensystem_hasProd_rsEulerPoly_contragredient_fibre_eq_prod_twist_of_isBaseChangeOf
-import Theorems.Thm_AutomorphicForm_coversModCentre_and_isArithGenuineCuspRealizable_of_le_of_lt_of_coversModCentre
-import Theorems.Thm_AutomorphicForm_not_isArithGenuineCuspRealizable_of_nonpos_of_lt_of_coversModCentre
-import Theorems.Thm_MeromorphicAt_exists_meromorphicOrderAt_neg_of_prod_eventuallyEq_mul_prod
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.NumberTheory.RamificationInertia.Basic
+public import Theorems.Thm_AutomorphicForm_exists_lt_one_meromorphicOn_hasProd_rsEulerPoly_self_and_meromorphicOrderAt_one_neg
+public import Theorems.Thm_AutomorphicForm_exists_lt_one_meromorphicOn_hasProd_rsEulerPoly_and_agreesAwayFromFinite_of_meromorphicOrderAt_one_neg
+public import Theorems.Thm_AutomorphicForm_exists_isArithGenuineCuspRealizable_rayClassChar_twist_of_coversModCentre
+public import Theorems.Thm_AutomorphicForm_HeckeEigensystem_hasProd_rsEulerPoly_contragredient_fibre_eq_prod_twist_of_isBaseChangeOf
+public import Theorems.Thm_AutomorphicForm_coversModCentre_and_isArithGenuineCuspRealizable_of_le_of_lt_of_coversModCentre
+public import Theorems.Thm_MeromorphicAt_exists_meromorphicOrderAt_neg_of_prod_eventuallyEq_mul_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_HeckeEigensystem_exists_pow_twist_of_isBaseChangeOf_of_isArithGenuineCuspRealizable
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.isScalarTower_fixFldDetKer_fixFldQuatH_L LanglandsTunnell.isScalarTower_rat_fixFldSylowH_fixFldQuatH LanglandsTunnell.detKer_normal LanglandsTunnell.isScalarTower_rat_fixFldDetKer_fixFldQuatH LanglandsTunnell.algebra_fixFldDetKer_fixFldQuatH LanglandsTunnell.isScalarTower_fixFldSylowH_fixFldQuatH_L LanglandsTunnell.algebra_fixFldSylowH_fixFldQuatH LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 AutomorphicForm.GaussTwist.instFiniteLocalGaussFactorValHeightOneSpectrumRingOfIntegersMemFinsetModulusPrimes AutomorphicForm.GaussTwist.instFintypeGaussIndex AutomorphicForm.GaussTwist.instCommGroupGaussIndex
@@ -55,7 +59,7 @@ theorem G0_d₂_pos (K : Type) [Field K] [NumberField K] (c u d₁ d₂ : ℝ) (
   by_contra hle
   push Not at hle
   obtain ⟨γ, z, hmem⟩ := hcov 1
-  simp only [Set.mem_iUnion, Set.mem_image] at hmem
+  simp only [Set.mem_iUnion] at hmem
   obtain ⟨x, -, g, hg, -⟩ := hmem
   obtain ⟨w₀⟩ := (inferInstance : Nonempty (InfinitePlace K))
   have h1 := ((mem_centreCutSiegelSet_iff).mp hg).2.2.2 w₀
@@ -102,7 +106,7 @@ theorem exists_finset_over (F E : Type) [Field F] [NumberField F] [Field E] [Num
       exact v.ne_bot
     · intro w hw
       simp only [Set.mem_setOf_eq] at hw
-      simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.mem_coe]
+      simp only [Set.mem_iUnion, Set.mem_setOf_eq]
       refine ⟨w.under (𝓞 F), hw, ?_⟩
       rw [Ideal.dvd_iff_le, Ideal.map_le_iff_le_comap]
       exact le_of_eq rfl
@@ -215,7 +219,7 @@ theorem solution
     intro i
     obtain ⟨S, hS⟩ := exists_forall_pow_b_eq_of_isBaseChangeOf F E π π' Ψ h h'
     refine ⟨S ∪ St i ∪ (Ideal.finite_factors h𝔣).toFinset, fun v hv => ?_⟩
-    simp only [Finset.mem_union, not_or, Set.Finite.mem_toFinset, Set.mem_setOf_eq] at hv
+    simp only [Finset.mem_union, not_or, Set.Finite.mem_toFinset] at hv
     obtain ⟨⟨hvS, hvSt⟩, hvf⟩ := hv
     obtain ⟨f, hf, hpow⟩ := hS v hvS
     have hn : ‖π'.b v‖ = ‖π.b v‖ := by
@@ -274,7 +278,7 @@ theorem solution
     funext v
     obtain ⟨hvSt, hvf⟩ := hStSF i v.1 v.2
     obtain ⟨ha, hb⟩ := hSt i v.1 hvSt hvf
-    simp only [rsFactor, HeckeEigensystem.twist_a, HeckeEigensystem.twist_b, chiPow, dif_pos hvf, ha, hb]
+    simp only [rsFactor, HeckeEigensystem.twist_a, HeckeEigensystem.twist_b, dif_pos hvf, ha, hb]
 
   haveI : Module.Finite F E := Module.Finite.of_restrictScalars_finite ℚ F E
   haveI : Nonempty (Fin m) := ⟨⟨0, Module.finrank_pos⟩⟩

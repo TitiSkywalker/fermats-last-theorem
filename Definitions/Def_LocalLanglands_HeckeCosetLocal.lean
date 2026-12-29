@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_AbstractHeckeOperator
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -43,7 +48,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
     (unipotentInt K b : Matrix (Fin 2) (Fin 2) K) = !![1, algebraMap R K b; 0, 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotentInt, unipotentR, Matrix.GeneralLinearGroup.map]
+    simp [unipotentInt, unipotentR]
 
 def weylInt (R K : Type*) [CommRing R] [Field K] [Algebra R K] : GL (Fin 2) K :=
   Matrix.GeneralLinearGroup.map (algebraMap R K) (weylR (R := R))
@@ -57,7 +62,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
     (weylInt R K : Matrix (Fin 2) (Fin 2) K) = !![0, 1; 1, 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [weylInt, weylR, Matrix.GeneralLinearGroup.map]
+    simp [weylInt, weylR]
 
 variable (ϖ : R)
 
@@ -93,7 +98,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
       = _
   rw [coe_unipotentInt, coe_diagPi]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 def localRepInf : GL (Fin 2) K :=
   weylInt R K * diagPi ϖ hϖ0 * weylInt R K
@@ -105,7 +110,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
       * (weylInt R K : Matrix (Fin 2) (Fin 2) K) = _
   rw [coe_weylInt, coe_diagPi]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 
@@ -114,7 +119,7 @@ lemma unipotentInt_inv (b : R) : (unipotentInt K b)⁻¹ = unipotentInt K (-b) :
   rw [Units.val_mul, coe_unipotentInt, coe_unipotentInt]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, map_neg]
+    simp [Matrix.mul_apply, map_neg]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 
@@ -124,7 +129,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
   rw [localRepSome, _root_.mul_inv_rev, Units.val_mul, coe_diagPi_inv, unipotentInt_inv,
     coe_unipotentInt]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   ring
 
 def heckeMulSet : Set (GL (Fin 2) K) :=
@@ -201,7 +206,7 @@ lemma mk_localRepSome_eq_of_dvd_sub {b b' : R} (h : ϖ ∣ b' - b) :
   rw [map_sub] at hb'
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotentR, Matrix.GeneralLinearGroup.map, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [unipotentR, Matrix.mul_apply, Fin.sum_univ_two] <;>
     field_simp
   linear_combination -hb'
 
@@ -214,7 +219,7 @@ lemma mk_localRepSome_ne_mk_localRepInf (hϖ : ¬ IsUnit ϖ) (b : R) :
   rw [QuotientGroup.eq] at h
   obtain ⟨r, hr⟩ := exists_entry_eq_of_mem_integralSubgroup h 0 0
   rw [Units.val_mul, coe_localRepSome_inv, coe_localRepInf] at hr
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at hr
+  simp only [Matrix.mul_apply] at hr
   norm_num at hr
 
   apply hϖ
@@ -256,7 +261,7 @@ lemma conj_diagPi_mem_of_dvd (z : GL (Fin 2) R)
         = (algebraMap R K).mapMatrix M from rfl]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hM, Matrix.mul_apply, Fin.sum_univ_two, RingHom.mapMatrix_apply, map_mul,
+      simp [hM, Matrix.mul_apply, Fin.sum_univ_two, map_mul,
         hz01]
     ring
 
@@ -302,7 +307,7 @@ theorem exists_rep_of_mem_heckeMulSet (hϖirr : Irreducible ϖ) {x : GL (Fin 2) 
           Matrix (Fin 2) (Fin 2) R) * (y : Matrix (Fin 2) (Fin 2) R)) 0 1 = 0
       rw [Matrix.mul_apply, Fin.sum_univ_two]
       simp only [← hd]
-      simp [mul_assoc, Units.inv_mul]
+      simp [mul_assoc]
     rw [this]
     exact dvd_zero ϖ
   ·

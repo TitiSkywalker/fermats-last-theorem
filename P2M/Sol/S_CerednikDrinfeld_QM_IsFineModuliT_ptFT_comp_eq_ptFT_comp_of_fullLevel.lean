@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_forall_factorsThrough_iff_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
-import Theorems.Thm_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_forall_factorsThrough_iff_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
+public import Theorems.Thm_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuliT_ptFT_comp_eq_ptFT_comp_of_fullLevel
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -221,7 +225,7 @@ theorem unit_form (hΛ : IsOrder Λ) {m : ℕ} {S : Type} [CommRing S] (E : Fake
   have i_add : ∀ (x y : ↥Λ) (Q : SchemeHomOver (geomPoint k sk) E.f), i (x + y) Q = i x Q * i y Q :=
     fun x y Q => E.act_add x y _ Q
   have i_one : ∀ Q : SchemeHomOver (geomPoint k sk) E.f, i ⟨1, hΛ.one_mem⟩ Q = Q := by
-    intro Q; apply Subtype.ext; simp only [i, pushPt, mapPt_coe, E.act_one hΛ.one_mem, Category.comp_id]
+    intro Q; apply Subtype.ext; simp only [i, mapPt_coe, E.act_one hΛ.one_mem, Category.comp_id]
   have i_zero : ∀ Q : SchemeHomOver (geomPoint k sk) E.f, i 0 Q = 1 := by
     intro Q
     have h : i 0 Q * i 0 Q = i 0 Q := by rw [← i_add, add_zero]
@@ -415,7 +419,7 @@ theorem solution
     apply ((hU g).2 (geomPoint k sk)).2 _ hxrange
     rw [(hequal g (geomPoint k sk))]
     have := congrArg Subtype.val hg
-    simpa only [pushPt, mapPt_coe, FakeEllipticCurve.sectionAt, GoodReductionJacobian.schemeHomOverComp_coe,
+    simpa only [mapPt_coe, FakeEllipticCurve.sectionAt, GoodReductionJacobian.schemeHomOverComp_coe,
       Category.assoc] using this
 
   obtain ⟨_, ⟨r, rfl⟩, hxr, hrU⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp PrimeSpectrum.isBasis_basic_opens) hxU
@@ -462,7 +466,7 @@ theorem solution
     · show mapPt (Iso.refl E'.A).hom (Category.id_comp E'.f) (pushPt (E'.act (χ g)) (E'.act_over (χ g)) (WFL8.liftP hgA P.P)) =
         WFL8.liftP hgA P'.P
       apply WFL8.ginj hgA
-      simp only [mapPt_coe, Iso.refl_hom, Category.comp_id, pushPt, Category.assoc, hact (χ g)]
+      simp only [mapPt_coe, Iso.refl_hom, Category.comp_id, Category.assoc, hact (χ g)]
       rw [← Category.assoc, WFL8.liftP_g, WFL8.liftP_g, Category.assoc, hloc]
 
   have h1 := hρℓtw g Sr (ι ≫ s) ⟨E', Pr⟩ ⟨E', Pr'⟩ K' K' (Iso.refl E'.A) (Category.id_comp E'.f) htw (fun t X => by

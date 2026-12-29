@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_restrict_action_quotient_clauses_morphismRestrict
 
 set_option autoImplicit false
@@ -26,10 +32,10 @@ theorem range_appLE_eq {M X : Scheme.{u}} (f : M ⟶ X) (V : X.Opens) {A : M.Ope
   subst e
   have h1 : M.presheaf.map (homOfLE h).op = 𝟙 _ := by
     rw [Subsingleton.elim (homOfLE h) (𝟙 _), op_id, M.presheaf.map_id]
-  have h2 : ∀ g, α g = β g := fun g => by simpa [h1] using hαβ g
+  have h2 : ∀ g, α g = β g := fun g => by simpa using hαβ g
   rw [Scheme.Hom.appLE_eq_app, hr]
   ext s
-  simp only [Set.mem_setOf_eq, h2]
+  simp only [h2]
 
 end QuotOpenRestrictAux
 
@@ -104,7 +110,7 @@ theorem solution
       exact hg
     · rintro ⟨g, rfl⟩
       have := congrArg (fun k => k.base u) (hπ' g)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
+      simp only [TopCat.comp_app] at this
       exact this.symm
   ·
     intro V

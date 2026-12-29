@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Prime.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.Prime.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_valuation_natCast_eq_one_of_not_dvd
 
 set_option autoImplicit false

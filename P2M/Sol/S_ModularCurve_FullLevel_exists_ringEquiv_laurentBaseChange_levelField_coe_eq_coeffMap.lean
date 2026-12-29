@@ -1,9 +1,11 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_ringEquiv_laurentBaseChange_levelField_coe_eq_coeffMap
 
 set_option autoImplicit false
@@ -30,7 +32,7 @@ theorem exists_linearIndependent_regroup {K Ω Φ : Type*} [Field K] [Field Ω] 
       intro i
       have h := congrArg W.subtype (b.sum_repr ⟨v i, hvW i⟩)
       rw [map_sum] at h
-      simp only [map_smul, Submodule.subtype_apply, Algebra.smul_def] at h
+      simp only [map_smul, Algebra.smul_def] at h
       exact h.symm
     have step : ∀ i, algebraMap Ω Φ (v i) * w i =
         ∑ k, algebraMap Ω Φ (b k : Ω) * (algebraMap Ω Φ (algebraMap K Ω (b.repr ⟨v i, hvW i⟩ k)) * w i) := by

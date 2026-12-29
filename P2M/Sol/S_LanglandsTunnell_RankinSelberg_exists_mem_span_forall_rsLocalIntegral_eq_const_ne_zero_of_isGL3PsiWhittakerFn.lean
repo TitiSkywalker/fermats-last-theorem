@@ -1,32 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump_of_isCompact_of_isOpen
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_eq_mul_of_support_subset_unipotent_mul
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump_of_isCompact_of_isOpen
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_rsLocalIntegral_eq_mul_of_support_subset_unipotent_mul
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_span_forall_rsLocalIntegral_eq_const_ne_zero_of_isGL3PsiWhittakerFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -46,14 +42,14 @@ local notation "F" => p.adicCompletion ℚ
 
 theorem unipotentGL2_eq_unipotent (x : F) : (unipotentGL2 x : GL (Fin 2) F) = unipotent x := by
   apply Units.ext
-  simp [unipotentGL2_coe, unipotent, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [unipotentGL2_coe, unipotent]
 
 theorem iotaGL_unipotent (x : F) : iotaGL (unipotent x) = upperUnipotent3 x 0 0 := by
   rw [← unipotentGL2_eq_unipotent]
   apply Units.ext
   rw [coe_iotaGL]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, upperUnipotent3, unipotentGL2_coe]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, unipotentGL2_coe]
 
 theorem whittaker_of_mem_gl3CyclicSubspace (ψ : AddChar F ℂ) (W : LocalGL3 p → ℂ) (hW : IsGL3PsiWhittakerFn ψ W)
     {W' : LocalGL3 p → ℂ} (hW' : W' ∈ gl3CyclicSubspace W) : IsGL3PsiWhittakerFn ψ W' := by
@@ -65,7 +61,7 @@ theorem whittaker_of_mem_gl3CyclicSubspace (ψ : AddChar F ℂ) (W : LocalGL3 p 
       rw [mul_assoc]; exact hW x y z (g * h)
   | zero => intro x y z g; simp
   | add f g _ _ hf hg => intro x y z h; simp only [Pi.add_apply, hf x y z h, hg x y z h]; ring
-  | smul a f _ hf => intro x y z h; simp only [Pi.smul_apply, smul_eq_mul, hf x y z h]; ring
+  | smul a f _ hf => intro x y z h; simp only [Pi.smul_apply, hf x y z h]; ring
 
 theorem v_det_le_one (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ p.adicCompletionIntegers ℚ) :
     Valued.v M.det ≤ 1 := by
@@ -165,7 +161,7 @@ theorem solution
     rw [AdelicDock.mem_localLevelOne_iff] at hx1
     have hint := hx1.1.integral 0 1
     rw [unipotentGL2_coe] at hint
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val'] at hint
     rw [AddChar.inv_apply]
     exact LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p (-x) (neg_mem hint)

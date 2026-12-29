@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronDataPrime
-import Definitions.Def_ModularCurve_EisensteinIdeal
-import Definitions.Def_ModularCurve_FppfKummerInterface
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Definitions.Def_ModularCurve_JZeroToricTorsion
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronDataPrime
+public import Definitions.Def_ModularCurve_EisensteinIdeal
+public import Definitions.Def_ModularCurve_FppfKummerInterface
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Definitions.Def_ModularCurve_JZeroToricTorsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

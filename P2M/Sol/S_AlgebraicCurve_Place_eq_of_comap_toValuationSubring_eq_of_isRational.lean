@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_eq_of_comap_toValuationSubring_eq_of_isRational
 set_option autoImplicit false
 
@@ -151,7 +157,7 @@ private theorem exists_eq_algebraMap_add_mul (V : Place K F) (hV : V.IsRational)
     ∃ a : K, ∃ g ∈ V.toValuationSubring, f = algebraMap K F a + (π : F) * g := by
   obtain ⟨a, ha⟩ := hV (IsLocalRing.residue V.toValuationSubring ⟨f, hf⟩)
   have hπ0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   by_cases hd : f - algebraMap K F a = 0
   · refine ⟨a, 0, zero_mem _, ?_⟩
     rw [mul_zero, add_zero]
@@ -237,7 +243,7 @@ private theorem unit_shape_mem (V : Place K F) {π : V.toValuationSubring} (hπ 
     (c : K') {b₁ : F'} (hb₁ : b₁ ∈ spanV K' V) :
     algebraMap K' F' c + algebraMap F F' (π : F) * b₁ ∈ v.toValuationSubring := by
   have hπ0 : algebraMap F F' (π : F) ≠ 0 :=
-    (map_ne_zero _).mpr (by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero)
+    (map_ne_zero _).mpr (by simpa [ne_eq] using hπ.ne_zero)
   exact add_mem (v.algebraMap_mem' c)
     (mul_mem (mem_of_ord_nonneg v hπ0 (ord_algebraMap_pos V hπ v hv).le) (mem_of_mem_spanV V v hv hb₁))
 
@@ -247,7 +253,7 @@ private theorem residue_unit_shape_ne_zero (V : Place K F) {π : V.toValuationSu
     (hm : algebraMap K' F' c + algebraMap F F' (π : F) * b₁ ∈ v.toValuationSubring) :
     IsLocalRing.residue v.toValuationSubring ⟨algebraMap K' F' c + algebraMap F F' (π : F) * b₁, hm⟩ ≠ 0 := by
   have hπ0 : algebraMap F F' (π : F) ≠ 0 :=
-    (map_ne_zero _).mpr (by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero)
+    (map_ne_zero _).mpr (by simpa [ne_eq] using hπ.ne_zero)
   have hm₁ : algebraMap F F' (π : F) * b₁ ∈ v.toValuationSubring :=
     mul_mem (mem_of_ord_nonneg v hπ0 (ord_algebraMap_pos V hπ v hv).le) (mem_of_mem_spanV V v hv hb₁)
   have hsplit : (⟨algebraMap K' F' c + algebraMap F F' (π : F) * b₁, hm⟩ : v.toValuationSubring)
@@ -294,7 +300,7 @@ private theorem exists_pow_mul_of_mem_spanV (V : Place K F) (hV : V.IsRational) 
     ∃ n : ℕ, ∃ c : K', c ≠ 0 ∧ ∃ b₁ ∈ spanV K' V,
       b = algebraMap F F' (π : F) ^ n * (algebraMap K' F' c + algebraMap F F' (π : F) * b₁) := by
   have hπ0 : algebraMap F F' (π : F) ≠ 0 :=
-    (map_ne_zero _).mpr (by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero)
+    (map_ne_zero _).mpr (by simpa [ne_eq] using hπ.ne_zero)
   have hπpos := ord_algebraMap_pos V hπ v hv
   suffices H : ∀ m : ℕ, ∀ b : F', b ∈ spanV K' V → b ≠ 0 → (v.ord b).toNat = m →
       ∃ n : ℕ, ∃ c : K', c ≠ 0 ∧ ∃ b₁ ∈ spanV K' V,

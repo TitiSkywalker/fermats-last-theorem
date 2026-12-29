@@ -1,9 +1,13 @@
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel
 
 set_option autoImplicit false
@@ -50,7 +54,7 @@ theorem solution
         ν * ((-(((x : ℂ)) ^ 2)⁻¹) * besselKernel ν x +
           ((x : ℂ))⁻¹ * (-besselKernel (ν + 1) x + ν / (x : ℂ) * besselKernel ν x))) x := by
     refine h4.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_)
-    simp only [hg, Pi.add_apply, Pi.neg_apply]
+    simp only [Pi.add_apply, Pi.neg_apply]
     ring
 
   have h2' := LanglandsTunnell.ArchBessel.mul_besselKernel_eq_mul_sub (ν + 1) x hx

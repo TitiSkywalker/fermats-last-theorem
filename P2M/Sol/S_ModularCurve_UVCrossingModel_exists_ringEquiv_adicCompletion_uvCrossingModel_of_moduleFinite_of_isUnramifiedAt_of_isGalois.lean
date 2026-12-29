@@ -1,24 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
-import Theorems.Thm_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
-import Theorems.Thm_Algebra_IsUnramifiedAt_baseChange_of_ne_maximalIdeal_of_map_maximalIdeal_eq
-import Theorems.Thm_Algebra_IsUnramifiedAt_isRegularLocalRing_localization_of_ne_maximalIdeal
-import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
-import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
-import Theorems.Thm_IsGalois_of_bijective_tensorProduct_lift
-import Theorems.Thm_IsFractionRing_bijective_tensorProduct_lift_of_bijective_baseChange
-import Theorems.Thm_IsLocalization_exists_algEquiv_tensorProduct_and_injective_of_bijective_baseChange
-import Theorems.Thm_Algebra_IsSeparable_isReduced_and_isSeparable_and_finite_tensorProduct
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sub_const_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
+public import Theorems.Thm_IsLocalRing_exists_adicCompletion_ringHom_finite_of_moduleFinite
+public import Theorems.Thm_Algebra_IsUnramifiedAt_baseChange_of_ne_maximalIdeal_of_map_maximalIdeal_eq
+public import Theorems.Thm_Algebra_IsUnramifiedAt_isRegularLocalRing_localization_of_ne_maximalIdeal
+public import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
+public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+public import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
+public import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+public import Theorems.Thm_IsGalois_of_bijective_tensorProduct_lift
+public import Theorems.Thm_IsFractionRing_bijective_tensorProduct_lift_of_bijective_baseChange
+public import Theorems.Thm_IsLocalization_exists_algEquiv_tensorProduct_and_injective_of_bijective_baseChange
+public import Theorems.Thm_Algebra_IsSeparable_isReduced_and_isSeparable_and_finite_tensorProduct
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_sub_const_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_adicCompletion_uvCrossingModel_of_moduleFinite_of_isUnramifiedAt_of_isGalois
 
 set_option autoImplicit false
@@ -234,7 +238,7 @@ theorem solution
   have G31_hdim : ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal S) S) ≤ (2 : WithBot ℕ∞) := by rw [IsLocalRing.ringKrullDim_adicCompletion_maximalIdeal_eq]; exact hdimS
   obtain ⟨b, hb, hreg⟩ := IsIntegrallyClosed.exists_isRegular_pair_of_two_le_ringKrullDim hdimS' t ht ht0
   have hw := hreg.toIsWeaklyRegular.of_flat (S := (AdicCompletion (IsLocalRing.maximalIdeal S) S))
-  simp only [List.map_cons, List.map_nil] at hw
+  simp only [List.map_cons] at hw
   have hloc : ∀ s : S, s ∈ IsLocalRing.maximalIdeal S → algebraMap S (AdicCompletion (IsLocalRing.maximalIdeal S) S) s ∈ IsLocalRing.maximalIdeal (AdicCompletion (IsLocalRing.maximalIdeal S) S) := by
     intro s hs
     rw [AdicCompletion.maximalIdeal_eq_map]
@@ -245,7 +249,7 @@ theorem solution
     have hle : Ideal.ofList [algebraMap S (AdicCompletion (IsLocalRing.maximalIdeal S) S) t, algebraMap S (AdicCompletion (IsLocalRing.maximalIdeal S) S) b] ≤ IsLocalRing.maximalIdeal _ := by
       rw [Ideal.ofList, Ideal.span_le]
       intro r hr
-      simp only [List.mem_cons, List.not_mem_nil, or_false, Set.mem_setOf_eq] at hr
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
       rcases hr with rfl | rfl
       · exact hloc _ ht
       · exact hloc _ hb

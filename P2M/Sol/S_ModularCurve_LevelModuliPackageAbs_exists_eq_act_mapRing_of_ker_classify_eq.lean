@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
 
-import Theorems.Thm_AlgHom_exists_rangeRestrict_factor_of_ker_eq
-import Theorems.Thm_ModularCurve_RigidWeierstrassData_exists_eq_act_of_mk_eq_mk
-import P2M.Util
+public import Theorems.Thm_AlgHom_exists_rangeRestrict_factor_of_ker_eq
+public import Theorems.Thm_ModularCurve_RigidWeierstrassData_exists_eq_act_of_mk_eq_mk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_eq_act_mapRing_of_ker_classify_eq
 
 set_option autoImplicit false

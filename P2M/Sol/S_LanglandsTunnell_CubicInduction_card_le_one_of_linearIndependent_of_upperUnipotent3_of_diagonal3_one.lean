@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_card_le_one_of_linearIndependent_of_upperUnipotent3_of_diagonal3_one
 
@@ -643,7 +648,7 @@ private theorem cornerCellPoint_mul_upperUnipotent3 (y z a b c : v.adicCompletio
       = upperUnipotent3 0 a 0 * cornerCellPoint v (y + b) (z + c - a * (y + b)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cornerCellPoint_coe, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [cornerCellPoint_coe, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem minorCellPoint_mul_upperUnipotent3 (u w a b c : v.adicCompletion ℚ) :
     minorCellPoint v u w * upperUnipotent3 a b c
@@ -954,7 +959,7 @@ private theorem cornerCellProfile_eq_zero_of_large {χ : Fin 3 → ((v.adicCompl
     rw [cornerCellProfile, ← apply_mul_eq_of_level hn
       (lowerShearA_congruent v (valued_div_le v hz0 hz2) (valued_neg_inv_le v hz1))]
     refine hZ _ ?_ ?_
-    · simp [cornerEntry, gl3Entry, Units.val_mul, cornerCellPoint_coe, lowerShearA_coe, Matrix.mul_apply,
+    · simp [cornerEntry, gl3Entry, cornerCellPoint_coe, lowerShearA_coe, Matrix.mul_apply,
         Fin.sum_univ_three]
       field_simp
       ring
@@ -993,17 +998,17 @@ private theorem openCellProfile_eq_zero_of_large {χ : Fin 3 → ((v.adicComplet
   · have hx0 : x ≠ 0 := ne_zero_of_exp_le v hx
     rw [openCellProfile, ← apply_mul_eq_of_level hn (lowerShearA_congruent v (valued_neg_inv_le v hx) h0)]
     refine hZ _ ?_
-    simp [cornerEntry, gl3Entry, lowerMinor, Units.val_mul, openCellPoint_coe, lowerShearA_coe, Matrix.mul_apply,
+    simp [cornerEntry, gl3Entry, Units.val_mul, openCellPoint_coe, lowerShearA_coe, Matrix.mul_apply,
       Fin.sum_univ_three, hx0]
   · have hy0 : y ≠ 0 := ne_zero_of_exp_le v hy
     rw [openCellProfile, ← apply_mul_eq_of_level hn (lowerShearB_congruent v (valued_neg_inv_le v hy))]
     refine hZ _ ?_
-    simp [cornerEntry, gl3Entry, lowerMinor, Units.val_mul, openCellPoint_coe, lowerShearB_coe, Matrix.mul_apply,
+    simp [cornerEntry, gl3Entry, lowerMinor, openCellPoint_coe, lowerShearB_coe, Matrix.mul_apply,
       Fin.sum_univ_three, hy0]
   · have hz0 : z ≠ 0 := ne_zero_of_exp_le v hz
     rw [openCellProfile, ← apply_mul_eq_of_level hn (lowerShearA_congruent v h0 (valued_neg_inv_le v hz))]
     refine hZ _ ?_
-    simp [cornerEntry, gl3Entry, lowerMinor, Units.val_mul, openCellPoint_coe, lowerShearA_coe, Matrix.mul_apply,
+    simp [cornerEntry, gl3Entry, Units.val_mul, openCellPoint_coe, lowerShearA_coe, Matrix.mul_apply,
       Fin.sum_univ_three, hz0]
 
 private def UpperTriangularFactors : Prop :=
@@ -1867,14 +1872,14 @@ private theorem cellRep1_eq_of_ne_zero {x : v.adicCompletion ℚ} (hx : x ≠ 0)
       (upperUnipotent3 (-x) 0 0 * lowerUnipotent10 v x⁻¹) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cellRep1_coe, lowerUnipotent10_coe, Matrix.mul_apply, Fin.sum_univ_three, hx]
+    simp [cellRep1_coe, lowerUnipotent10_coe, Fin.sum_univ_three, hx]
 
 private theorem cellRep2_eq_of_ne_zero {y : v.adicCompletion ℚ} (hy : y ≠ 0) :
     cellRep2 v y = diagonal3 v ![1, Units.mk0 (-y⁻¹) (neg_ne_zero.mpr (inv_ne_zero hy)), Units.mk0 y hy] *
       (upperUnipotent3 0 (-y) 0 * lowerUnipotent21 v y⁻¹) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [cellRep2_coe, lowerUnipotent21_coe, Matrix.mul_apply, Fin.sum_univ_three, hy]
+    simp [cellRep2_coe, lowerUnipotent21_coe, Fin.sum_univ_three, hy]
 
 private theorem exists_eq_mul_cellRep1 (g : LocalGL3 v) (h20 : cornerEntry v g = 0) (h21 : gl3Entry v g 2 1 = 0)
     (h10 : gl3Entry v g 1 0 ≠ 0) :
@@ -2556,7 +2561,7 @@ private theorem sphericalSection3_openCellPoint (x y z : v.adicCompletion ℚ) :
       = (((max (max 1 ‖y‖) ‖z - y * x‖ * max (max 1 ‖x‖) ‖z‖)⁻¹ : ℝ) : ℂ) := by
   simp only [sphericalSection3, minorNorm, bottomNorm, rightMinor, gl3Det_openCellPoint, lowerMinor, outerMinor,
     gl3Entry, openCellPoint_coe]
-  simp [one_div]
+  simp
 
 end BruhatCells
 
@@ -3155,8 +3160,7 @@ private theorem zpow_le_norm_of_le_valued {t : v.adicCompletion ℚ} {n : ℤ} (
   exact zpow_le_zpow_right₀ (one_le_residueCard_real v) h
 
 private theorem
-    norm_le_one_of_valued_le {t : v.adicCompletion ℚ} (h : Valued.v t ≤ WithZero.exp (-(0 : ℤ))) : ‖t‖ ≤ 1 := by
-  simpa using norm_le_zpow_of_valued_le v h
+    norm_le_one_of_valued_le {t : v.adicCompletion ℚ} (h : Valued.v t ≤ WithZero.exp (-(0 : ℤ))) : ‖t‖ ≤ 1 := norm_le_zpow_of_valued_le v h
 
 private theorem exp_one_le_valued_of_not_le {t : v.adicCompletion ℚ} (h : ¬ Valued.v t ≤ WithZero.exp (-(0 : ℤ))) :
     WithZero.exp (1 : ℤ) ≤ Valued.v t := by
@@ -3202,7 +3206,7 @@ private theorem one_le_norm_mul_uniformizerUnit {t : v.adicCompletion ℚ} (h : 
     rw [map_mul, AdelicLevel.valued_uniformizerUnit]
     calc WithZero.exp (0 : ℤ) = WithZero.exp (1 : ℤ) * WithZero.exp (-1 : ℤ) := by rw [← WithZero.exp_add]; norm_num
       _ ≤ Valued.v t * WithZero.exp (-1 : ℤ) := by gcongr
-  simpa using zpow_le_norm_of_le_valued v this
+  exact zpow_le_norm_of_le_valued v this
 
 private theorem
     one_le_norm_of_not_le {t : v.adicCompletion ℚ} (h : ¬ Valued.v t ≤ WithZero.exp (-(0 : ℤ))) : 1 ≤ ‖t‖ := by
@@ -3339,8 +3343,7 @@ private theorem exp_le_valued_of_not_le {t : v.adicCompletion ℚ} {n : ℤ} (h 
   omega
 
 private theorem
-    one_le_norm_of_not_le_one {t : v.adicCompletion ℚ} (h : ¬ Valued.v t ≤ WithZero.exp (-(1 : ℤ))) : 1 ≤ ‖t‖ := by
-  simpa using zpow_le_norm_of_le_valued v (exp_le_valued_of_not_le v (n := 0) (by simpa using h))
+    one_le_norm_of_not_le_one {t : v.adicCompletion ℚ} (h : ¬ Valued.v t ≤ WithZero.exp (-(1 : ℤ))) : 1 ≤ ‖t‖ := zpow_le_norm_of_le_valued v (exp_le_valued_of_not_le v (n := 0) (by simpa using h))
 
 private theorem one_le_norm_mul_residueCard_of_not_le_one {t : v.adicCompletion ℚ}
     (h : ¬ Valued.v t ≤ WithZero.exp (-(1 : ℤ))) : 1 ≤ ‖t‖ * q :=
@@ -3390,8 +3393,7 @@ private theorem minorCellProfile_word (hφ : sphericalSection3 v ∈ principalSe
           (valued_div_uniformizerUnit_le_of_le v (n := 1) (by simpa using hu2)))
       have hUqq : max (1 : ℝ) (‖u‖ * q * q) = 1 := by
         rw [← norm_div_uniformizerUnit, ← norm_div_uniformizerUnit]
-        exact max_eq_left (norm_le_one_of_valued_le v (valued_div_uniformizerUnit_le_of_le v (n := 0) (by
-          simpa using valued_div_uniformizerUnit_le_of_le v (n := 1) (by simpa using hu2))))
+        exact max_eq_left (norm_le_one_of_valued_le v (valued_div_uniformizerUnit_le_of_le v (n := 0) (valued_div_uniformizerUnit_le_of_le v (n := 1) (by simpa using hu2))))
       rw [hU1, hUq, hUqq]
       by_cases hw1 : Valued.v w ≤ WithZero.exp (-(1 : ℤ))
       · rw [ballIndicatorAt_of_le v hw1]
@@ -3404,8 +3406,7 @@ private theorem minorCellProfile_word (hφ : sphericalSection3 v ∈ principalSe
               (valued_div_uniformizerUnit_le_of_le v (n := 1) (by simpa using hw2)))
           have hWqq : max (1 : ℝ) (‖w‖ * q * q) = 1 := by
             rw [← norm_div_uniformizerUnit, ← norm_div_uniformizerUnit]
-            exact max_eq_left (norm_le_one_of_valued_le v (valued_div_uniformizerUnit_le_of_le v (n := 0) (by
-              simpa using valued_div_uniformizerUnit_le_of_le v (n := 1) (by simpa using hw2))))
+            exact max_eq_left (norm_le_one_of_valued_le v (valued_div_uniformizerUnit_le_of_le v (n := 0) (valued_div_uniformizerUnit_le_of_le v (n := 1) (by simpa using hw2))))
           rw [hW1, hWq, hWqq]
           push_cast
           ring
@@ -4215,14 +4216,12 @@ private theorem sphericalOpenValue_eq_of_max_eq {a j : ℤ} {y : v.adicCompletio
 
 private theorem max_eq_of_norm_x_eq {j : ℤ} (hj : j ≤ 0) {x z : v.adicCompletion ℚ} (hx : ‖x‖ = q ^ (-j))
     (hz : ‖z‖ ≤ q ^ (-j)) : max (max (1 : ℝ) ‖x‖) ‖z‖ = q ^ (-j) := by
-  have h1 : (1 : ℝ) ≤ q ^ (-j) := by
-    simpa using zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ -j by omega)
+  have h1 : (1 : ℝ) ≤ q ^ (-j) := zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ -j by omega)
   rw [hx, max_eq_right h1, max_eq_left hz]
 
 private theorem max_eq_of_norm_z_eq {j : ℤ} (hj : j ≤ 0) {x z : v.adicCompletion ℚ} (hx : ‖x‖ ≤ q ^ (-j))
     (hz : ‖z‖ = q ^ (-j)) : max (max (1 : ℝ) ‖x‖) ‖z‖ = q ^ (-j) := by
-  have h1 : (1 : ℝ) ≤ q ^ (-j) := by
-    simpa using zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ -j by omega)
+  have h1 : (1 : ℝ) ≤ q ^ (-j) := zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ -j by omega)
   rw [hz, max_eq_right (max_le h1 hx)]
 
 private theorem coupled_const {a : ℤ} (ha : 0 ≤ a) (N : ℕ) :
@@ -4421,7 +4420,7 @@ private theorem W_of_large {a j : ℤ} (ha : 0 < a) (hja : j + a + 1 ≤ 0) {N :
     have hmax : max (q ^ (-(j + a))) ‖x‖ = ‖x‖ := max_eq_right hbig.le
     have hone : (1 : ℝ) ≤ ‖x‖ := by
       refine le_trans ?_ hbig.le
-      simpa using zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ -(j + a) by omega)
+      exact zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ -(j + a) by omega)
     have hdist : ∀ z ∈ Z, (((max (q ^ a) ‖z - y * x‖)⁻¹ : ℝ) : ℂ) =
         (((q ^ a)⁻¹ : ℝ) : ℂ) * ((‖x‖⁻¹ : ℝ) : ℂ) := by
       intro z hz
@@ -4537,7 +4536,7 @@ private theorem sum_sum_lShell_sphericalOpenValue {a j : ℤ} (ha : 0 ≤ a) (hj
     rw [count_sub_box_eq_zpow v (by omega) (by omega) hX' (i := j + a + 1),
       count_sub_box_eq_zpow v (by omega) (by omega) hX' (i := j + a),
       sum_ballIndicatorAt_mul_inv_max_zpow_norm v (a := -(j + a)) (by omega) (by omega : j ≤ j + 1) (by omega) hX hX']
-    simp only [Complex.ofReal_inv, Complex.ofReal_zpow, Complex.ofReal_natCast, residueCardC, zpow_neg, inv_inv,
+    simp only [Complex.ofReal_inv, Complex.ofReal_zpow, Complex.ofReal_natCast, zpow_neg, inv_inv,
       zpow_sub₀ hQ, zpow_add₀ hQ, zpow_natCast, zpow_one]
     push_cast
     field_simp
@@ -4587,7 +4586,7 @@ private theorem max_eq_norm_z_of_lt {k c : ℤ} (hk : k ≤ 0) (hkc : -k < c) {x
     max (max (1 : ℝ) ‖x‖) ‖z'‖ = ‖z'‖ := by
   rw [norm_eq_zpow_of_valued_eq v hz']
   refine max_eq_right (max_le ?_ ?_)
-  · simpa using zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ c by omega)
+  · exact zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ c by omega)
   · exact (norm_le_zpow_of_valued_le v hx).trans (zpow_le_zpow_right₀ (one_le_residueCard_real v) hkc.le)
 
 private theorem sum_value_of_far {k c : ℤ} (hk : k ≤ 0) (hkc : -k < c) {N : ℕ} (hkN : k ≤ (N : ℤ))
@@ -4599,7 +4598,7 @@ private theorem sum_value_of_far {k c : ℤ} (hk : k ≤ 0) (hkc : -k < c) {N : 
     ∑ x ∈ X, sphericalOpenValue v x y z' = Q ^ ((N : ℤ) - k) * ((((q ^ c) ^ 2)⁻¹ : ℝ) : ℂ) := by
   have hone : (1 : ℝ) ≤ ‖z'‖ := by
     rw [norm_eq_zpow_of_valued_eq v hz']
-    simpa using zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ c by omega)
+    exact zpow_le_zpow_right₀ (one_le_residueCard_real v) (show (0 : ℤ) ≤ c by omega)
   have hval : ∀ x ∈ X, sphericalOpenValue v x y z' = ((((q ^ c) ^ 2)⁻¹ : ℝ) : ℂ) := by
     intro x hx
     simp only [sphericalOpenValue]
@@ -4705,8 +4704,7 @@ private theorem sum_word11_sphericalOpenValue_eq_zero_of_lt_norm {kx : ℤ} (hkx
     rw [sum_value_of_far v hkx hkc (by push_cast; omega) hX hX' hzc (hnorm0 _) (hfar X z hz0),
       sum_value_of_far v (by omega) (by omega) (by push_cast; omega) hX₁ hX₁' hz1 (hnorm0 _) (hfar X₁ _ hz1'),
       sum_value_of_far v (by omega) (by omega) (by push_cast; omega) hX₂ hX₂' hz2 (hnorm0 _) (hfar X₂ _ hz2')]
-    simp only [Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_zpow, Complex.ofReal_natCast, residueCardC,
-      zpow_sub₀ hQ, zpow_add₀ hQ, zpow_natCast, zpow_one]
+    simp only [Complex.ofReal_inv, Complex.ofReal_pow, Complex.ofReal_zpow, Complex.ofReal_natCast, zpow_sub₀ hQ, zpow_add₀ hQ, zpow_natCast, zpow_one]
     field_simp
     ring
   have hvy : Valued.v y ≠ 0 := (Valuation.ne_zero_iff _).2 hy0
@@ -4746,8 +4744,7 @@ private theorem sum_word11_sphericalOpenValue_eq_zero_of_lt_norm {kx : ℤ} (hkx
     rw [sum_value_of_near v hkx hkc hb (by omega) hX hX' hyb hzc,
       sum_value_of_near v (by omega) (by omega) hb (by omega) hX₁ hX₁' hyb hz1,
       sum_value_of_near v (by omega) (by omega) hb (by omega) hX₂ hX₂' hyb hz2]
-    simp only [Complex.ofReal_inv, Complex.ofReal_zpow, Complex.ofReal_natCast, residueCardC,
-      zpow_add₀ hQ, zpow_one]
+    simp only [Complex.ofReal_inv, Complex.ofReal_zpow, Complex.ofReal_natCast, zpow_add₀ hQ, zpow_one]
     push_cast
     field_simp
     ring
@@ -5057,14 +5054,14 @@ private theorem sum_sum_word_eq_indicator {kx ky kz : ℤ} (hkx : kx ≤ 0) (hxy
   by_cases hy0 : Valued.v y ≤ WithZero.exp (-(0 : ℤ))
   ·
     have hy1 : max (1 : ℝ) ‖y‖ = q ^ (0 : ℤ) := by
-      rw [zpow_zero]; exact max_eq_left (by simpa using norm_le_zpow_of_valued_le v hy0)
+      rw [zpow_zero]; exact max_eq_left (norm_le_zpow_of_valued_le v hy0)
     have hvyϖ : Valued.v (y * ϖ) ≤ WithZero.exp (-(0 : ℤ)) := by
       rw [map_mul, AdelicLevel.valued_uniformizerUnit]
       calc Valued.v y * WithZero.exp (-1 : ℤ) ≤ WithZero.exp (-(0 : ℤ)) * WithZero.exp (-1 : ℤ) :=
             mul_le_mul_left hy0 _
         _ ≤ WithZero.exp (-(0 : ℤ)) := by rw [← WithZero.exp_add]; exact WithZero.exp_le_exp.2 (by omega)
     have hyϖ : max (1 : ℝ) ‖y * ϖ‖ = q ^ (0 : ℤ) := by
-      rw [zpow_zero]; exact max_eq_left (by simpa using norm_le_zpow_of_valued_le v hvyϖ)
+      rw [zpow_zero]; exact max_eq_left (norm_le_zpow_of_valued_le v hvyϖ)
     rw [sum_sum_word11_eq v hkx (by omega) le_rfl (by omega) hN hy1 hX hX' hZ hZ',
       sum_sum_word11_eq v hkx (by omega) le_rfl (by omega) hN hyϖ hX hX' hZ₀ hZ₀', ballIndicatorAt_of_le v hy0]
     simp only [residueCardC, zpow_zero]
@@ -5081,7 +5078,7 @@ private theorem sum_sum_word_eq_indicator {kx ky kz : ℤ} (hkx : kx ≤ 0) (hxy
     have hmax : ∀ {t : v.adicCompletion ℚ} {e : ℤ}, 0 ≤ e → Valued.v t = WithZero.exp e → max (1 : ℝ) ‖t‖ = q ^ e := by
       intro t e he ht
       rw [norm_eq_zpow_of_valued_eq v ht]
-      exact max_eq_right (by simpa using zpow_le_zpow_right₀ (one_le_residueCard_real v) he)
+      exact max_eq_right (zpow_le_zpow_right₀ (one_le_residueCard_real v) he)
     have hyϖ : Valued.v (y * ϖ) = WithZero.exp (a - 1) := by
       rw [map_mul, hya, AdelicLevel.valued_uniformizerUnit, ← WithZero.exp_add, sub_eq_add_neg]
     rw [sum_sum_word11_eq v hkx (by omega) (by omega) (by omega) hN (hmax (by omega) hya) hX hX' hZ hZ',
@@ -5228,7 +5225,7 @@ private theorem apply_levelAvg_eq (Λ : ↥(principalSeries3 v (fun _ => 1)) →
       (S.card : ℂ)⁻¹ • ∑ s ∈ S, (⟨gl3AmbientRightTranslate (R := ℂ) s f, rightTranslate_mem_principalSeries3 f.2 s⟩ :
         ↥(principalSeries3 v (fun _ => 1))) := by
     ext g
-    simp [levelAvg_apply, Finset.sum_apply]
+    simp [levelAvg_apply]
   have hterm : ∀ s ∈ S, Λ (⟨gl3AmbientRightTranslate (R := ℂ) s f, rightTranslate_mem_principalSeries3 f.2 s⟩ :
       ↥(principalSeries3 v (fun _ => 1))) = Λ f := by
     intro s hs

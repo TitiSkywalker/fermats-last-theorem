@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_finrank_ker_sub_one_eq_finrank_ker_add_one_of_spanTop_of_quadraticAnnihilation
 
 set_option autoImplicit false
@@ -31,12 +36,11 @@ theorem smul_sq_eq_zero (x : Module.End k W) (t d t₂ : k)
     (h2 : (x ^ 2) ^ 2 - t₂ • x ^ 2 + (d ^ 2) • (1 : Module.End k W) = 0) :
     (t ^ 2 - 2 * d - t₂) • x ^ 2 = 0 := by
   have e1 : aeval x (X ^ 2 - C t * X + C d : k[X]) = 0 := by
-    simp only [map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one,
-      smul_mul_assoc, one_mul]
+    simp only [map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C, smul_mul_assoc, one_mul]
     exact h1
   have e2 : aeval x (X ^ 4 - C t₂ * X ^ 2 + C (d ^ 2) : k[X]) = 0 := by
     simp only [map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one,
-      smul_mul_assoc, one_mul, _root_.smul_pow, one_pow]
+      one_mul, _root_.smul_pow, one_pow]
     have : x ^ 4 = (x ^ 2) ^ 2 := by rw [← pow_mul]
     rw [this]
     exact h2

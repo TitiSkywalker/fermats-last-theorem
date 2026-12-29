@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_eq_of_muBaseChange_residue_comp_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_smul_toricPoint_eq_toricPoint_galoisValues_comp_mapDomainAlgHom
 attribute [-instance] MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
@@ -26,7 +29,7 @@ private def _root_.KToricStable.lift (t m : ℕ) (g : Fin t → ZMod m) : Fin t 
 p2m_export "KToricStable" "lift"
 theorem red_lift (t m : ℕ) [NeZero m] (g : Fin t → ZMod m) : red t m (lift t m g) = g := by
   funext i
-  simp [red_apply, lift, ZMod.intCast_zmod_cast]
+  simp [red_apply, lift]
 
 theorem red_map_eq_of_red_eq (t m : ℕ) (M₀ : (Fin t → ℤ) →+ (Fin t → ℤ)) (z z' : Fin t → ℤ)
     (h : red t m z = red t m z') : red t m (M₀ z) = red t m (M₀ z') := by
@@ -62,7 +65,7 @@ theorem conv_single {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {M : Ty
     (χ ψ : WithConv (AddMonoidAlgebra S M →ₐ[S] T)) (g : M) :
     (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) = χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
   rw [AlgHom.convMul_def]
-  simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+  simp [AddMonoidAlgebra.comul_single]
 
 theorem conv_comp_mapDomain {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {M N : Type} [AddCommMonoid M] [AddCommMonoid N]
     (f : M →+ N) (χ ψ : WithConv (AddMonoidAlgebra S N →ₐ[S] T)) :
@@ -72,7 +75,7 @@ theorem conv_comp_mapDomain {S T : Type} [CommRing S] [CommRing T] [Algebra S T]
   refine AddMonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro g
   rw [AlgHom.comp_apply, AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single, conv_single, conv_single]
-  simp only [WithConv.ofConv_toConv, AlgHom.comp_apply, AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
+  simp only [AlgHom.comp_apply, AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
 
 end KToricStable
 
@@ -151,7 +154,7 @@ theorem twist_conv (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) 
   refine AddMonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
   intro g
   rw [twist_single, KToricStable.conv_single, KToricStable.conv_single, map_mul]
-  simp only [WithConv.ofConv_toConv, twist_single]
+  simp only [twist_single]
 
 end LDTwist
 
@@ -299,10 +302,9 @@ theorem solution
     congr 2
     apply AddMonoidAlgebra.ringHom_ext
     · intro b
-      simp [ψP, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomainAlgHom_apply,
-        AddMonoidAlgebra.mapDomain_single]
+      simp [ψP, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain_single]
     · intro g
-      simp [ψP, AddMonoidAlgebra.mapRingHom_single, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomainAlgHom_apply,
+      simp [ψP, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomainAlgHom_apply,
         AddMonoidAlgebra.mapDomain_single]
   have hI2 : Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom κ Pb)) ≫ muToTorus κ O.toricRank m =
       muToTorus κ O.toricRank m ≫ Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom κ P₀)) := by
@@ -310,7 +312,7 @@ theorem solution
     congr 2
     apply AddMonoidAlgebra.ringHom_ext
     · intro b
-      simp [AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain_single]
+      simp [AddMonoidAlgebra.mapDomainRingHom_apply]
     · intro g
       simp only [RingHom.comp_apply, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain_single]
       congr 1

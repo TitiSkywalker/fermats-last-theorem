@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Fricke
-import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
-import Theorems.Thm_CohCarrier_frickeH1_heckeTlower_eq_heckeT_frickeH1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Fricke
+public import Theorems.Thm_CohCarrier_heckeT_apply_eq_sumEquiv
+public import Theorems.Thm_CohCarrier_frickeH1_heckeTlower_eq_heckeT_frickeH1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_gamma0_heckeTlower_eq_heckeT_diamondRaw
 
 set_option autoImplicit false
@@ -67,13 +72,13 @@ theorem sum_slip_eq_sum_of_reps (ψ : Additive S →+ V) (γ : Γ)
     ·
       intro c₁ h₁ c₂ h₂ h
       have e1 : cls S (rep S c₁) = c₁ := by simp [rep, cls]
-      have e2 : cls S (rep S c₂) = c₂ := by simp [rep, cls]
+      have e2 : cls S (rep S c₂) = c₂ := by simp [rep]
       rw [← e1, ← e2]
       apply Quotient.sound'
       have h' : QuotientGroup.rightRel S (rep S c₁ * γ) (rep S c₂ * γ) := Quotient.exact' h
       rw [QuotientGroup.rightRel_apply] at h' ⊢
-      simpa [mul_assoc] using h'
-    · exact fun c hc => by simpa using hXsurj c hc
+      simpa using h'
+    · exact fun c hc => hXsurj c hc
     · intro c _; rfl
   rw [hbij]
   abel
@@ -90,7 +95,7 @@ theorem cls_mul_eq_of_cls_eq {g g' : Γ} (h : cls S g = cls S g') (γ : Γ) : cl
   apply Quotient.sound'
   have h' : QuotientGroup.rightRel S g g' := Quotient.exact' h
   rw [QuotientGroup.rightRel_apply] at h' ⊢
-  simpa [mul_assoc] using h'
+  simpa using h'
 
 theorem cls_rep_mul (g γ : Γ) : cls S (rep S (cls S g) * γ) = cls S (g * γ) :=
   cls_mul_eq_of_cls_eq S (cls_rep S _) γ
@@ -159,7 +164,7 @@ theorem key_identity (hcop : Nat.Coprime N q) (s : SL(2, ℤ)) (hs : (q : ℤ) �
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   simp only [conjUpperMat, frickeMat, kMat, tMat, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
-    Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    Matrix.adjugate_fin_two, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   rw [hb', hc'] at *
   have e1 : (q : ℤ) * b' / q = b' := by rw [mul_comm]; exact Int.mul_ediv_cancel b' hq0
@@ -203,7 +208,7 @@ theorem kconj_frickeHom_mem (u : ↥(GammaHUpper N H q)) :
   show (((((kElt N q H hcop * frickeHom N H (u : ↥(GammaH N H)) * (kElt N q H hcop)⁻¹ : ↥(GammaH N H)) : SL(2, ℤ)) 0 1 : ℤ)) : ZMod q) = 0
   simp only [Subgroup.coe_mul, Subgroup.coe_inv, coe_kElt, coe_frickeHom, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, frickeMat, kMat,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
   have hu01 : ((u : ↥(GammaH N H)) : SL(2, ℤ)) 0 1 = q * b' := hb'
   have hu10 : ((u : ↥(GammaH N H)) : SL(2, ℤ)) 1 0 = N * c' := hc'
@@ -227,7 +232,7 @@ theorem kconj_frickeHom_mem_iff [Fact q.Prime] (x : ↥(GammaH N H)) :
     ((((x : SL(2, ℤ)) 0 1 : ℤ)) : ZMod q) = 0
   simp only [Subgroup.coe_mul, Subgroup.coe_inv, coe_kElt, coe_frickeHom, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, frickeMat, kMat,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   have hx10 : ((x : SL(2, ℤ)) : SL(2, ℤ)) 1 0 = N * c' := hc'
   simp only [hx10, e2]
   push_cast
@@ -287,7 +292,7 @@ theorem cls_mul_of_mem {Γ : Type*} [Group Γ] (S : Subgroup Γ) {u : Γ} (hu : 
     cls S (u * g) = cls S g := by
   apply Quotient.sound'
   rw [QuotientGroup.rightRel_apply]
-  simpa [mul_assoc] using S.inv_mem hu
+  simpa using S.inv_mem hu
 
 theorem main {A : Type} [AddCommGroup A] (φ : H1 N H A) :
     heckeTlower N H q A φ = heckeT N H q A (diamondRaw N H A ⟨tMat N q hcop, tMat_mem_Gamma0 N q hcop⟩ φ) := by
@@ -372,5 +377,5 @@ theorem solution
       ∀ φ : H1 N H A, heckeTlower N H q A φ = heckeT N H q A (diamondRaw N H A τ φ) := by
   haveI : Fact q.Prime := ⟨hq⟩
   have hcop : Nat.Coprime N q := ((Nat.Prime.coprime_iff_not_dvd hq).mpr hqN).symm
-  exact ⟨⟨CohCarrier.LowerSym.tMat N q hcop, CohCarrier.LowerSym.tMat_mem_Gamma0 N q hcop⟩, by simp [CohCarrier.LowerSym.tMat],
+  exact ⟨⟨CohCarrier.LowerSym.tMat N q hcop, CohCarrier.LowerSym.tMat_mem_Gamma0 N q hcop⟩, by simp,
     fun φ => CohCarrier.LowerSym.main hcop φ⟩

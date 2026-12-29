@@ -1,7 +1,12 @@
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_TaylorWiles_exists_isTaylorWilesPrime_of_statement
-import P2M.Util
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_TaylorWiles_exists_isTaylorWilesPrime_of_statement
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TaylorWiles_exists_isTaylorWilesPrime
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 

@@ -1,16 +1,16 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib
-import Theorems.Thm_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_inv_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_arithmeticGalois_mul_ofAlgAut_levelAutBar_inv_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_levelField_coeff_mem_sup_eq_top_levelAutBar_stable_linearDisjoint_of_eq_three
 
 set_option autoImplicit false
@@ -33,7 +33,7 @@ noncomputable def coeffSubfield : Subfield ↥Fb :=
 
 theorem mem_coeffSubfield_iff {f : ↥Fb} :
     f ∈ coeffSubfield ψ Fb ↔ ∃ g : LaurentSeries E, coeffMap ψ g = (f : LaurentSeries (AlgebraicClosure ℚ)) := by
-  simp only [coeffSubfield, Subfield.mem_comap, RingHom.mem_fieldRange]
+  simp only [coeffSubfield, RingHom.mem_fieldRange]
   rfl
 
 theorem algebraMap_mem_coeffSubfield (e : E) :
@@ -184,10 +184,10 @@ theorem solution
       rw [← hy]
       exact hσ' _ y.2
     have h1 := congrArg (fun g => g • f) hcomm
-    simp only [mul_smul, SemilinearAut.ofAlgAut_smul, hAf] at h1
+    simp only [mul_smul, hAf] at h1
 
     have h2 := congrArg (fun g : ↥(fieldBar q M') => (g : LaurentSeries (AlgebraicClosure ℚ)).coeff n) h1
-    simp only [coe_arithmeticGalois_smul, coeffMap_coeff] at h2
+    simp only [coe_arithmeticGalois_smul] at h2
     exact h2
   ·
     intro K' _ m c a ha hc hsum

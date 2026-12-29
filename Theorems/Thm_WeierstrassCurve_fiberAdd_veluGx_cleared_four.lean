@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_Velu
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_fiberAdd_veluGx_cleared_four
+module
+public import Definitions.Def_WeierstrassCurve_Velu
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_fiberAdd_veluGx_cleared_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.fiberAdd_veluGx_cleared_four {R : Type*} [CommRing R] (W : WeierstrassCurve R) (x y x₀ y₀ : R)
     (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀)

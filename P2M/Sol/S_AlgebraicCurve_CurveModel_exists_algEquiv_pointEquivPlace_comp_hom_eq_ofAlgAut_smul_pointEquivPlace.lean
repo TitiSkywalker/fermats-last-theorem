@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_algEquiv_pointEquivPlace_comp_hom_eq_ofAlgAut_smul_pointEquivPlace
 
 set_option autoImplicit false
@@ -93,7 +99,7 @@ theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
       (algebraMap (X.presheaf.stalk x) X.functionField).range := by
   haveI : IsIso (e.hom.stalkMap x) := inferInstance
   ext b
-  simp only [Subring.mem_map, RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+  simp only [RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   constructor
   · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
     exact ⟨e.hom.stalkMap x a, (pull_algebraMap e.hom (specializes_of_iso e) x a).symm⟩
@@ -109,7 +115,7 @@ theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
       ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) := by
   have h := congrArg (fun S : Subring X.functionField => (S : Set X.functionField))
     (map_equivOfIso_range_stalk e x)
-  simpa [Subring.coe_map] using h
+  simpa using h
 
 theorem image_equivOfIso_symm_range_stalk (e : X ≅ Y) (x : X) :
     (equivOfIso e).symm '' ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) =
@@ -123,7 +129,7 @@ theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
   subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
     X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]

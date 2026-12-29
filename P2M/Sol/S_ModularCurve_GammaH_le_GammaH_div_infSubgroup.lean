@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_GammaH_le_GammaH_div_infSubgroup
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem solution
       ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) (CohCarrier.gamma0Units M ⟨A, hA0⟩) := by
     apply Units.ext
     rw [CohCarrier.val_gamma0Units, ZMod.unitsMap_def, Units.coe_map, CohCarrier.val_gamma0Units]
-    simp [CongruenceSubgroup.Gamma0Map, ZMod.castHom_apply, ZMod.cast_intCast (Nat.div_dvd_of_dvd hpM)]
+    simp [CongruenceSubgroup.Gamma0Map, ZMod.castHom_apply]
   rw [key]
   exact unitsMap_mem_infSubgroup p M H hpM hd
 

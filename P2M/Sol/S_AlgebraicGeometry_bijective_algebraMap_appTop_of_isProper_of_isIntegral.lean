@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -28,7 +34,7 @@ theorem solution
     Spec.map (CommRingCat.ofHom (algebraMap k k[X]))
   have hψC : ψ.comp (algebraMap k k[X]) = φ := by
     ext x
-    simp [ψ, Polynomial.algebraMap_eq]
+    simp [ψ]
   have hfX : fX = X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ) := by
     have h1 := Scheme.toSpecΓ_naturality fX
     rw [← SpecMap_ΓSpecIso_hom] at h1

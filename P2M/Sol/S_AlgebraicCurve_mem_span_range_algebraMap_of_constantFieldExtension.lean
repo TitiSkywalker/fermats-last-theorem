@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_mem_span_range_algebraMap_of_constantFieldExtension
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -31,7 +35,7 @@ theorem ord_nonneg_of_mem {f : L} (hf : f ∈ w.toValuationSubring) : 0 ≤ w.or
     exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
   have hne := w.adicValuation_ne_zero hf0
   have h2 : WithZero.log (w.adicValuation f) ≤ 0 :=
-    (WithZero.log_le_iff_le_exp hne).2 (by simpa using h1)
+    (WithZero.log_le_iff_le_exp hne).2 (h1)
   simp only [Place.ord]
   omega
 
@@ -86,9 +90,9 @@ theorem ord_algebraMap_add_eq_zero {a : k} (ha : a ≠ 0) {f : L} (hf : 0 < w.or
   have hfmem : f ∈ w.toValuationSubring := mem_of_ord_nonneg w hf.le
   have hX : IsUnit (algebraMap k w.toValuationSubring a) := (IsUnit.mk0 a ha).map _
   have hY : (⟨f, hfmem⟩ : w.toValuationSubring) ∈ IsLocalRing.maximalIdeal w.toValuationSubring :=
-    mem_maximalIdeal_of_ord_pos w (by simpa using hf)
+    mem_maximalIdeal_of_ord_pos w (hf)
   have h := ord_coe_isUnit w (isUnit_add_of_mem_maximalIdeal w hX hY)
-  simpa using h
+  exact h
 
 theorem exists_sub_algebraMap_mem_maximalIdeal [IsAlgClosed k] [IsCurveOver k L]
     (X : w.toValuationSubring) :
@@ -185,7 +189,7 @@ theorem isIntegral_of_forall_mem_valuationSubring {R L : Type*} [CommRing R] [Fi
     obtain ⟨f, hf⟩ := haS
     have haw : (a : L) * w⁻¹ = 1 := by
       have := congrArg Subtype.val ha
-      simpa using this
+      exact this
 
     set n := f.natDegree with hn
     apply hni
@@ -249,7 +253,7 @@ variable {K F K' F' : Type*} [Field K] [Field F] [Field K'] [Field F'] [Algebra 
 
 theorem degree_eq_sum [IsAlgClosed K] [IsCurveOver K F] (E : Divisor K F) :
     E.degree = E.sum fun _ n => n := by
-  simp [Divisor.degree, Finsupp.liftAddHom_apply, IsCurveOver.deg_eq_one_of_isAlgClosed]
+  simp [Divisor.degree, IsCurveOver.deg_eq_one_of_isAlgClosed]
 
 theorem algebraMap_mem_adjoin_simple {x a : F}
     (ha : a ∈ IntermediateField.adjoin K ({x} : Set F)) :

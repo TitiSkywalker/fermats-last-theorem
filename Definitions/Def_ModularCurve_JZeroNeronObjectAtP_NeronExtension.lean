@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,7 +60,7 @@ theorem coe_baseToPlace (r : baseRing p) :
   rw [← Λ.specMap_baseToPlace, barPt, genPt, ← Spec.map_comp] at h1
   have := congrArg (fun f => (f : baseRing p →+* AlgebraicClosure ℚ) r)
     (congrArg CommRingCat.Hom.hom (Spec.map_injective h1))
-  simpa using this
+  exact this
 
 theorem algebraMap_baseRing_eq (r : baseRing p) :
     algebraMap (baseRing p) (AlgebraicClosure ℚ) r = algebraMap ℚ (AlgebraicClosure ℚ) (r : ℚ) := rfl

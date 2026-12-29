@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Filtration
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.Filtration
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isUnramifiedAt_of_forall_quotient
 
 open scoped TensorProduct

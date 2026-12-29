@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_exists_admitsModulus_of_continuous_of_isOfFinOrder
 
 set_option autoImplicit false

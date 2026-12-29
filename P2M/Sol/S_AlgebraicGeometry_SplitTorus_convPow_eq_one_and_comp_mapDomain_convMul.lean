@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_convPow_eq_one_and_comp_mapDomain_convMul
 
 set_option autoImplicit false
@@ -31,23 +37,23 @@ theorem solution
         χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
     intro χ ψ g
     rw [AlgHom.convMul_def]
-    simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+    simp [Algebra.TensorProduct.lmul'_apply_tmul]
   have hglT : ∀ (χ ψ : WithConv (torusCoord S t →ₐ[S] T)) (g : Fin t → ℤ),
       (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) =
         χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
     intro χ ψ g
     rw [AlgHom.convMul_def]
-    simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+    simp [Algebra.TensorProduct.lmul'_apply_tmul]
   have honeμ : ∀ g : Fin t → ZMod m,
       (1 : WithConv (muCoord S t m →ₐ[S] T)).ofConv (AddMonoidAlgebra.single g 1) = 1 := by
     intro g
     rw [AlgHom.convOne_def]
-    simp [AddMonoidAlgebra.counit_single]
+    simp
   have honeT : ∀ g : Fin t → ℤ,
       (1 : WithConv (torusCoord S t →ₐ[S] T)).ofConv (AddMonoidAlgebra.single g 1) = 1 := by
     intro g
     rw [AlgHom.convOne_def]
-    simp [AddMonoidAlgebra.counit_single]
+    simp
   have hFs : ∀ g : Fin t → ℤ, F (AddMonoidAlgebra.single g 1) =
       AddMonoidAlgebra.single ((AddMonoidHom.pi fun i => (Int.castAddHom (ZMod m)).comp
         (Pi.evalAddMonoidHom (fun _ : Fin t => ℤ) i)) g) 1 := by
@@ -80,7 +86,7 @@ theorem solution
     apply AddMonoidAlgebra.algHom_ext
     intro g
     rw [hglT, AlgHom.comp_apply, hFs, hglμ]
-    simp only [WithConv.ofConv_toConv, AlgHom.comp_apply, hFs]
+    simp only [AlgHom.comp_apply, hFs]
     exact Subsingleton.elim _ _
   ·
     apply WithConv.ofConv_injective

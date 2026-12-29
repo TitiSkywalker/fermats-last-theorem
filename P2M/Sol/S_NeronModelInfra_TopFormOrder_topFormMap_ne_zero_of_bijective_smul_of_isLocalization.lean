@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_TopFormOrder_topFormMap_ne_zero_of_bijective_smul_of_isLocalization
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem exists_smul_ιMulti_and_smul_injective {A M : Type u} [CommRing A] [AddC
       ∀ c c' : A, c • exteriorPower.ιMulti A d b = c' • exteriorPower.ιMulti A d b → c = c' := by
   classical
   let B := b.exteriorPower d
-  let s₀ : Set.powersetCard (Fin d) d := ⟨Finset.univ, by simp [Set.powersetCard]⟩
+  let s₀ : Set.powersetCard (Fin d) d := ⟨Finset.univ, by simp⟩
   have hs : ∀ s : Set.powersetCard (Fin d) d, s = s₀ := by
     intro s
     apply Subtype.ext
@@ -43,7 +49,7 @@ theorem exists_smul_ιMulti_and_smul_injective {A M : Type u} [CommRing A] [AddC
     rw [Fintype.sum_eq_single s₀ (fun s hs' => absurd (hs s) hs')]
   · rw [← hB] at hc
     have h := congrArg (fun x => B.repr x s₀) hc
-    simpa [B.repr_self] using h
+    simpa using h
 
 set_option backward.isDefEq.respectTransparency false in
 theorem main

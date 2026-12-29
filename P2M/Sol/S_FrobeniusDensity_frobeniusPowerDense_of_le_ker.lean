@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_frobeniusPowerDense_of_le_ker
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 

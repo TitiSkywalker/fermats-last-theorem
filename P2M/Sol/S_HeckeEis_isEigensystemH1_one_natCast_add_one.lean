@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import Theorems.Thm_ModularCurve_index_heckeUpper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_coeffHeckeFun_sub_coeffHeckeFun_mul_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+public import Theorems.Thm_ModularCurve_index_heckeUpper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_one_natCast_add_one
 
 set_option autoImplicit false
@@ -272,11 +277,11 @@ theorem exists_common_eigenvector {M : Type*} [AddCommGroup M] [Module F M] [Fin
     · exact (Commute.one_left _).smul_left _
     · exact ((Commute.refl (1 : M →ₗ[F] M)).smul_right _).smul_left _
   have hTP' : ∀ i x, T' i x ∈ P := fun i x => by
-    simpa [T', LinearMap.sub_apply, LinearMap.smul_apply] using hTP i x
+    simpa [T', LinearMap.sub_apply] using hTP i x
   obtain ⟨v, hv, hTv⟩ := exists_common_ker_of_range_le _ T' hT' P hP hTP' rfl
   refine ⟨v, hv, fun i => ?_⟩
   have := hTv i
-  simp only [T', LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at this
+  simp only [T', LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
   exact this
 
 end LinAlg
@@ -310,7 +315,7 @@ theorem ST_pow_three : (ModularGroup.S * ModularGroup.T) ^ 3 = (-1 : SL(2, ℤ))
   ext i j
   simp only [pow_succ, pow_zero, one_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_S, ModularGroup.coe_T]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_T]
 
 theorem neg_one_mem : (-1 : SL(2, ℤ)) ∈ Gamma0 M := by
   rw [Gamma0_mem]; simp
@@ -320,7 +325,7 @@ theorem neg_one_smul_Q (q : Q M) : (-1 : SL(2, ℤ)) • q = q := by
   | H g =>
     change (QuotientGroup.mk (-1 * g) : Q M) = QuotientGroup.mk g
     rw [QuotientGroup.eq, neg_one_mul, show (-g)⁻¹ * g = -1 by
-      rw [show (-g)⁻¹ = -g⁻¹ from by ext i j; simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two],
+      rw [show (-g)⁻¹ = -g⁻¹ from by ext i j; simp [Matrix.SpecialLinearGroup.coe_inv],
         neg_mul, inv_mul_cancel]]
     exact neg_one_mem M
 
@@ -336,8 +341,7 @@ theorem exists_hom_apply_T_eq_one (hM : 2 ≤ M) : ∃ φ : Additive (Gamma0 M) 
     rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul,
       show R * R * R = R ^ 3 by rw [pow_succ, pow_two], hR, ST_pow_three]
     funext q
-    rw [permRep_apply, show ((-1 : SL(2, ℤ)))⁻¹ = -1 from by ext i j; simp [Matrix.SpecialLinearGroup.coe_inv,
-      Matrix.adjugate_fin_two], neg_one_smul_Q]
+    rw [permRep_apply, show ((-1 : SL(2, ℤ)))⁻¹ = -1 from by ext i j; simp [Matrix.adjugate_fin_two], neg_one_smul_Q]
   have hy' : y + ρ R y + ρ R (ρ R y) = 0 := by
     rw [hy]
     simp only [map_sub]
@@ -382,7 +386,7 @@ theorem exists_hom_apply_T_eq_one (hM : 2 ≤ M) : ∃ φ : Additive (Gamma0 M) 
     rw [QuotientGroup.eq, inv_inv, Gamma0_mem] at hTS
     have h10 : ((ModularGroup.T * S : SL(2, ℤ)) 1 0 : ℤ) = 1 := by
       rw [hS, Matrix.SpecialLinearGroup.coe_mul]
-      simp [ModularGroup.coe_T, ModularGroup.coe_S]
+      simp [ModularGroup.coe_S]
     rw [h10, Int.cast_one] at hTS
     haveI : Fact (1 < M) := ⟨hM⟩
     exact one_ne_zero hTS
@@ -415,7 +419,7 @@ theorem heckeOperatorHom_apply_section (φ : Additive (Gamma0 M) →+ κ) (g : G
       = (k (g • q))⁻¹ * transferAux (heckeUpper M ℓ) g q * k q := by
     intro q
     refine Subtype.ext ?_
-    simp only [hkdef, Subgroup.coe_mul, Subgroup.coe_inv, coe_transferAux, mul_inv_rev, inv_inv]
+    simp only [hkdef, Subgroup.coe_mul, Subgroup.coe_inv, coe_transferAux, inv_inv]
     group
   have hsum : ∀ q, ψ ⟨(s (g • q))⁻¹ * (g * s q), hmem q⟩
       = ψ (transferAux (heckeUpper M ℓ) g q) + ψ (k q) - ψ (k (g • q)) := by
@@ -428,10 +432,10 @@ theorem heckeOperatorHom_apply_section (φ : Additive (Gamma0 M) →+ κ) (g : G
     fun q => rfl]
   ring
 
-theorem T_apply_zero_zero : ((ModularGroup.T : SL(2, ℤ)) 0 0 : ℤ) = 1 := by simp [ModularGroup.coe_T]
-theorem T_apply_zero_one : ((ModularGroup.T : SL(2, ℤ)) 0 1 : ℤ) = 1 := by simp [ModularGroup.coe_T]
-theorem T_apply_one_zero : ((ModularGroup.T : SL(2, ℤ)) 1 0 : ℤ) = 0 := by simp [ModularGroup.coe_T]
-theorem T_apply_one_one : ((ModularGroup.T : SL(2, ℤ)) 1 1 : ℤ) = 1 := by simp [ModularGroup.coe_T]
+theorem T_apply_zero_zero : ((ModularGroup.T : SL(2, ℤ)) 0 0 : ℤ) = 1 := by simp
+theorem T_apply_zero_one : ((ModularGroup.T : SL(2, ℤ)) 0 1 : ℤ) = 1 := by simp
+theorem T_apply_one_zero : ((ModularGroup.T : SL(2, ℤ)) 1 0 : ℤ) = 0 := by simp
+theorem T_apply_one_one : ((ModularGroup.T : SL(2, ℤ)) 1 1 : ℤ) = 1 := by simp
 
 theorem Tg_zpow_mem_iff (n : ℤ) : Tg M ^ n ∈ heckeUpper M ℓ ↔ (ℓ : ℤ) ∣ n := by
   rw [mem_heckeUpper, show ((Tg M ^ n : Gamma0 M) : SL(2, ℤ)) = ModularGroup.T ^ n from rfl]
@@ -448,7 +452,7 @@ theorem heckeConj_Tg_zpow (n : ℤ) (hn : (ℓ : ℤ) ∣ n) :
     show (((Tg M ^ (n / ℓ) : Gamma0 M) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = (ModularGroup.T ^ (n / ℓ)).1 from rfl,
     ModularGroup.coe_T_zpow, ModularGroup.coe_T_zpow]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeConjMat]
+  fin_cases i <;> fin_cases j <;> simp
 
 def hh : Gamma0 M := ⟨⟨!![1, 0; -(M : ℤ), 1], by rw [Matrix.det_fin_two_of]; ring⟩, by
   rw [Gamma0_mem]; show (((-(M : ℤ)) : ℤ) : ZMod M) = 0; simp⟩
@@ -542,7 +546,7 @@ theorem cosetOf_injective : Function.Injective (cosetOf M ℓ hℓ hℓM) := by
       have h2 : ((j.val : ℤ) : ZMod ℓ) = ((j'.val : ℤ) : ZMod ℓ) := by
         rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
         rwa [neg_add_eq_sub] at h
-      simpa [ZMod.natCast_zmod_val] using h2
+      simpa using h2
 
 theorem cosetOf_bijective : Function.Bijective (cosetOf M ℓ hℓ hℓM) := by
   haveI : Finite (Gamma0 M ⧸ heckeUpper M ℓ) := Subgroup.finite_quotient_of_finiteIndex
@@ -575,7 +579,7 @@ theorem gZero_inv_T_gZero_mem : (gZero M ℓ hℓ hℓM)⁻¹ * (Tg M * gZero M 
           * (((gZero M ℓ hℓ hℓM : Gamma0 M) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))) 0 1 : ℤ) = _
     simp only [Matrix.mul_apply, Fin.sum_univ_two, gZero_zero_zero, gZero_zero_one, gZero_one_zero,
       gZero_one_one, T_apply_zero_zero, T_apply_zero_one, T_apply_one_zero, T_apply_one_one, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
       Matrix.head_cons, Matrix.head_fin_const]
     ring
   rw [this]
@@ -625,7 +629,7 @@ theorem heckeConj_gZero :
     fin_cases i <;> fin_cases j <;>
       simp only [Matrix.mul_apply, Fin.sum_univ_two, gZero_zero_zero, gZero_zero_one, gZero_one_zero,
         gZero_one_one, T_apply_zero_zero, T_apply_zero_one, T_apply_one_zero, T_apply_one_one, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
         Matrix.head_cons, Matrix.head_fin_const, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
       first | linear_combination (1 : ℤ) * hb | linear_combination (-1 : ℤ) * hb | ring
   have hR : (((hh M * Tg M ^ ℓ * (hh M)⁻¹ : Gamma0 M) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
@@ -639,10 +643,10 @@ theorem heckeConj_gZero :
     rw [show (ModularGroup.T ^ ℓ : SL(2, ℤ)) = ModularGroup.T ^ ((ℓ : ℕ) : ℤ) from (zpow_natCast _ _).symm,
       ModularGroup.coe_T_zpow]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hh_apply] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hh_apply] <;> ring
   rw [hL, hR]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [heckeConjMat, Int.mul_ediv_cancel_left _ hℓ0] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Int.mul_ediv_cancel_left _ hℓ0] <;> ring
 
 theorem heckeOperatorHom_apply_Tg (φ : Additive (Gamma0 M) →+ κ) :
     heckeOperatorHom M ℓ κ φ (Additive.ofMul (Tg M)) = ((ℓ : κ) + 1) * φ (Additive.ofMul (Tg M)) := by

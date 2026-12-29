@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_ModularCurve_exists_coeffEmb_basis_of_forall_coeffMap_mem
-import Theorems.Thm_ModularCurve_IsModPFormFn_of_coeffMap_algebraMap
-import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Theorems.Thm_ModularCurve_exists_coeffEmb_basis_of_forall_coeffMap_mem
+public import Theorems.Thm_ModularCurve_IsModPFormFn_of_coeffMap_algebraMap
+public import Theorems.Thm_ModularCurve_mem_of_coeffEmb_mem_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_rational_basis_isModPFormFn_of_forall_coeffMap_mem
 set_option autoImplicit false
 

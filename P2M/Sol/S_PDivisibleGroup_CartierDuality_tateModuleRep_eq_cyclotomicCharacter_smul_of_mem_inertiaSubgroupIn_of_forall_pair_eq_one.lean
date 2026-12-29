@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Theorems.Thm_PDivisibleGroup_exists_submodule_tateModule_reduction_and_rep_sub_mem_of_mem_inertiaSubgroupIn
-import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_tateModule_pairing_eq_pair
-import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
-import Theorems.Thm_TateModule_nonempty_basis_pi_units_and_eq_cyclotomicCharacter_smul_of_forall_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Theorems.Thm_PDivisibleGroup_exists_submodule_tateModule_reduction_and_rep_sub_mem_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_exists_tateModule_pairing_eq_pair
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_bijective_tateModule_pairing_of_isAlgClosed
+public import Theorems.Thm_TateModule_nonempty_basis_pi_units_and_eq_cyclotomicCharacter_smul_of_forall_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_CartierDuality_tateModuleRep_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_of_forall_pair_eq_one
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -117,8 +122,8 @@ theorem solution
   haveI : ∀ i : ℕ, HasEnoughRootsOfUnity (AlgebraicClosure ℚ) (p ^ i) := fun i => inferInstance
   let ι : TateModule p (Additive (AlgebraicClosure ℚ)ˣ) →ₗ[ℤ_[p]] TateModule p (Unit → Additive (AlgebraicClosure ℚ)ˣ) :=
     { toFun := fun z => ⟨fun v _ => (z : ℕ → Additive (AlgebraicClosure ℚ)ˣ) v, fun v =>
-        ⟨funext fun _ => by simpa using TateModule.torsion z v,
-         funext fun _ => by simpa using TateModule.compat z v⟩⟩
+        ⟨funext fun _ => TateModule.torsion z v,
+         funext fun _ => TateModule.compat z v⟩⟩
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have hιinj : Function.Injective ι := by

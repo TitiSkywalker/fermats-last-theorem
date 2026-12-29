@@ -1,6 +1,12 @@
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_BareDeformation_isIso_of_isRegluingBy_of_forall_comp_hom_eq
+module
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_BareDeformation_isIso_of_isRegluingBy_of_forall_comp_hom_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

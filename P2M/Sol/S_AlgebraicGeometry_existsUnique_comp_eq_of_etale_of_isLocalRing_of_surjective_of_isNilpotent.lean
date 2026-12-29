@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_existsUnique_comp_eq_of_etale_of_isLocalRing_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -237,5 +243,4 @@ theorem solution
     (π : B →+* C) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
     (Q : Spec (CommRingCat.of B) ⟶ Y) (a₀ : Spec (CommRingCat.of C) ⟶ X)
     (h : a₀ ≫ p = Spec.map (CommRingCat.ofHom π) ≫ Q) :
-    ∃! Q' : Spec (CommRingCat.of B) ⟶ X, Q' ≫ p = Q ∧ Spec.map (CommRingCat.ofHom π) ≫ Q' = a₀ := by
-  exact TanLift10.main_of_section (fun q _ π hπ hker a ha => TanLift8.existsUnique_section q π hπ hker a ha) p π hπ hker Q a₀ h
+    ∃! Q' : Spec (CommRingCat.of B) ⟶ X, Q' ≫ p = Q ∧ Spec.map (CommRingCat.ofHom π) ≫ Q' = a₀ := TanLift10.main_of_section (fun q _ π hπ hker a ha => TanLift8.existsUnique_section q π hπ hker a ha) p π hπ hker Q a₀ h

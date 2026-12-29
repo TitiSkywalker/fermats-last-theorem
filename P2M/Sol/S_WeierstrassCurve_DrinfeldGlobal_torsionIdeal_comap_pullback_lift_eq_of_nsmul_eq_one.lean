@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_torsionIdeal_comap_pullback_lift_eq_of_nsmul_eq_one
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem comp_schemeNsmul (G : RelativeGroupLaw R f) {X : Scheme.{v}} (t : X ⟶ 
   have key := G.nsmul_natural f t y.1 hy n RelativeGroupLaw.idPoint
   have h1 : schemeHomOverComp y.1 hy (RelativeGroupLaw.idPoint (f := f)) = y := by
     apply Subtype.ext
-    simp [schemeHomOverComp_coe]
+    simp
   rw [h1] at key
   have lhs : (schemeHomOverComp y.1 hy (G.nsmul f n RelativeGroupLaw.idPoint)).1 = y.1 ≫ G.schemeNsmul n := rfl
   rw [← lhs, key]

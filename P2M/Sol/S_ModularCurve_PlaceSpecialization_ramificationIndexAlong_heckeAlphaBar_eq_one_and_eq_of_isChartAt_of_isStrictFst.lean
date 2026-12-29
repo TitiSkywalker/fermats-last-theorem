@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ChartSemicontinuity
-import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ChartSemicontinuity
+public import Theorems.Thm_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ramificationIndexAlong_heckeAlphaBar_eq_one_and_eq_of_isChartAt_of_isStrictFst
 
 set_option autoImplicit false
@@ -69,7 +74,7 @@ private theorem _root_.AlgebraicCurve.Place.vb_le_ord_of_pow_dvd {π : v.toValua
     push_cast
     rw [h0, mul_zero]
   have hπ0 : ((π : F) ^ n) ≠ 0 := pow_ne_zero _ (by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero)
+    simpa [ne_eq] using hπ.ne_zero)
   rw [hy]
   push_cast
   rw [v.ord_mul hπ0 hy0, ← zpow_natCast, v.ord_zpow, v.ord_coe_irreducible hπ, mul_one]
@@ -366,7 +371,7 @@ theorem ord_eval_eq_of_pow_dvd {π : W.toValuationSubring} (hπ : Irreducible π
     exact W.vb_ord_irreducible_pow_mul_unit hπ n hunit
   · rw [hqx, MulMemClass.coe_mul, SubmonoidClass.coe_pow]
     refine mul_ne_zero (pow_ne_zero _ ?_) ?_
-    · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    · simpa [ne_eq] using hπ.ne_zero
     · intro h0
       exact hunit.ne_zero (Subtype.ext h0)
 
@@ -509,7 +514,7 @@ theorem NewtonData.ramificationIndexAlong_eq_one {W : Place K F'} {m : Polynomia
     exact W.vb_ord_irreducible_pow_mul_unit hπ (t + 1) u.isUnit
   have hqz0 : ((qO.eval z' : W.toValuationSubring) : F') ≠ 0 := by
     rw [hqz]; push_cast
-    exact mul_ne_zero (by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero) hd0'
+    exact mul_ne_zero (by simpa [ne_eq] using hπ.ne_zero) hd0'
 
   obtain ⟨hc, hdiv⟩ := h.seq hπ hc₀ (hdiv₀ π hπ) (t + 2)
   set x : W.toValuationSubring := ⟨φ (newtonSeq m c₀ (t + 2)), hc⟩ with hx
@@ -706,7 +711,7 @@ theorem first_approx {W : Place Lb (modularFunctionFieldBar (N * q))}
   have hm := (hasValue_iff_sub_mem W hND.z_mem (a : Lb)).mp hza
   rw [hπ.maximalIdeal_eq, Ideal.mem_span_singleton] at hm
   convert hm using 1
-  exact Subtype.ext (by simp only [hφc]; rfl)
+  exact Subtype.ext (by simp only; rfl)
 
 theorem ramificationIndexAlong_eq_one_of_chart (hS : IsChartAt R v S)
     {W : Place Lb (modularFunctionFieldBar (N * q))} (hW : P.IsStrictFst W) (hWv : P.reduceFst W = v) :
@@ -722,7 +727,7 @@ theorem coeff_sum_C_mul_X_pow {T : Type*} [CommRing T] (b : ℕ → T) (n j : �
   rw [Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq (Finset.range n) j b]
-  simp [Finset.mem_range]
+  simp
 
 set_option maxHeartbeats 8000000 in
 

@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
-import Theorems.Thm_Matrix_isUnit_and_padicValRat_inv_nonneg_of_not_dvd_det
-import P2M.Util
-import P2M.Sol.S_Matrix_exists_bifiltered_unimodular_of_forall_block_avoidance
+module
+public import Mathlib
+public import Theorems.Thm_FiniteField_exists_forall_affineMap_apply_ne_zero_of_forall_lt
+public import Theorems.Thm_Matrix_isUnit_and_padicValRat_inv_nonneg_of_not_dvd_det
+public import P2M.Sol.S_Matrix_exists_bifiltered_unimodular_of_forall_block_avoidance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

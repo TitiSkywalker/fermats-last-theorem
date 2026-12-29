@@ -1,53 +1,42 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Theorems.Thm_AutomorphicForm_exists_forall_sum_setIntegral_norm_sq_rightConv_le_of_orthogonal_of_isCuspidalFn_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_convOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_principalLevel_of_isBiInvariantUnder_of_isFundamentalDomain_slab
-import Theorems.Thm_AutomorphicForm_adjoint_rightConv_weightedPairing_of_isLsXiFunction
-import Theorems.Thm_AutomorphicForm_exists_eq_sum_rightConv_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_rightConv_rightConv_inv_eq_rightConv_rightConv
-import Theorems.Thm_AutomorphicForm_setIntegral_mul_conj_mul_ideleNorm_det_rpow_ne_zero_of_isLsXiFunction_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_MeasureTheory_integrable_norm_sq_sum_conj_smul_and_integral_eq_sum_mul_norm_sq_of_forall_integral_mul_conj_eq
-import Theorems.Thm_AutomorphicForm_integrableOn_iff_and_setIntegral_eq_and_setIntegral_comp_sigmaAdelicAct_symm_eq_of_invariant_of_isFundamentalDomain_slab
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicVolume
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.InnerProductSpace.Subspace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Theorems.Thm_AutomorphicForm_exists_forall_sum_setIntegral_norm_sq_rightConv_le_of_orthogonal_of_isCuspidalFn_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_convOp_mem_isotypicCuspSubmodule_inf_archCutSubmodule_principalLevel_of_isBiInvariantUnder_of_isFundamentalDomain_slab
+public import Theorems.Thm_AutomorphicForm_exists_eq_sum_rightConv_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_isIdeleClassChar_and_continuous_of_isLsXiFunction_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_exists_norm_apply_eq_ideleNorm_rpow
+public import Theorems.Thm_AutomorphicForm_rightConv_rightConv_inv_eq_rightConv_rightConv
+public import Theorems.Thm_AutomorphicForm_setIntegral_mul_conj_mul_ideleNorm_det_rpow_ne_zero_of_isLsXiFunction_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_isIsotypicCuspFormAt_of_mem_isotypicCuspSubmodule
+public import Theorems.Thm_MeasureTheory_integrable_norm_sq_sum_conj_smul_and_integral_eq_sum_mul_norm_sq_of_forall_integral_mul_conj_eq
+public import Theorems.Thm_AutomorphicForm_integrableOn_iff_and_setIntegral_eq_and_setIntegral_comp_sigmaAdelicAct_symm_eq_of_invariant_of_isFundamentalDomain_slab
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.InnerProductSpace.Subspace
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrableOn_convOp_mul_conj_sigmaAdelicAct_symm_and_summable_setIntegral_norm_finsum_of_orthonormal_principalLevel_of_isFundamentalDomain_slab
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply HeckePair.IsGelfandInvolution.reindex_mk HeckePair.IsGelfandInvolution.reindexInv_mk FLT.HaarFiniteOrderGates.negContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.doublingContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.invContinuousMulEquiv_apply
@@ -75,7 +64,7 @@ theorem integrable_mul_conj {X : Type*} [MeasurableSpace X] {ρ : Measure X} (a 
   have hb' := (memLp_two_iff_integrable_sq_norm hb.1).1 hb
   have hpt : ∀ x, ‖a x * conj (b x)‖ ≤ (‖a x‖ ^ 2 + ‖b x‖ ^ 2) / 2 := fun x => by
     rw [norm_mul, RCLike.norm_conj]
-    nlinarith [sq_nonneg (‖a x‖ - ‖b x‖)]
+    linarith [sq_nonneg (‖a x‖ - ‖b x‖)]
   have hm : AEStronglyMeasurable (fun x => a x * conj (b x)) ρ :=
     ha.1.mul (Complex.continuous_conj.comp_aestronglyMeasurable hb.1)
   exact Integrable.mono' ((ha'.add hb').div_const 2) hm (Filter.Eventually.of_forall hpt)
@@ -199,8 +188,7 @@ theorem pair_self_eq (φ : Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ) :
     pair φ φ = ((∫ x in Φ₀, ‖fn φ x‖ ^ 2 * ideleNorm K (Matrix.GeneralLinearGroup.det x) ^ (-σ) ∂(μ K) : ℝ) : ℂ) := by
   rw [pair, ← integral_complex_ofReal]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp only [wt, Complex.ofReal_mul, Complex.ofReal_pow, Complex.mul_conj, Complex.normSq_eq_norm_sq,
-    Complex.ofReal_pow]
+  simp only [wt, Complex.ofReal_mul, Complex.ofReal_pow, Complex.mul_conj, Complex.normSq_eq_norm_sq]
 theorem re_pair_self_nonneg (φ : Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ) : 0 ≤ RCLike.re (pair φ φ) := by
   rw [pair_self_eq, RCLike.re_to_complex, Complex.ofReal_re]
   exact integral_nonneg fun x => mul_nonneg (sq_nonneg _) (wt_pos σ x).le
@@ -258,7 +246,7 @@ theorem uw_self_eq (φ : Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ) :
     uw φ φ = ((∫ x in Φ₀, ‖fn φ x‖ ^ 2 ∂(μ K) : ℝ) : ℂ) := by
   rw [uw, ← integral_complex_ofReal]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp only [Complex.ofReal_pow, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  simp only [Complex.mul_conj, Complex.normSq_eq_norm_sq]
 
 theorem norm_sq_le_mul_uw (φ : Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ) :
     ‖φ‖ ^ 2 ≤ max (α ^ (-σ)) (β ^ (-σ)) * ∫ x in Φ₀, ‖fn φ x‖ ^ 2 ∂(μ K) := by
@@ -630,7 +618,7 @@ theorem solution
       (hsq1'.add hsq2').div_const 2
     refine Integrable.mono' hbd hm (Filter.Eventually.of_forall fun x => ?_)
     rw [norm_mul, RCLike.norm_conj]
-    nlinarith [sq_nonneg (‖convOp L f (b i) x‖ - ‖b i (τ x)‖)]
+    linarith [sq_nonneg (‖convOp L f (b i) x‖ - ‖b i (τ x)‖)]
   refine ⟨hK2, ?_⟩
 
   have hfin : ∀ Ψ, {i | cls i = Ψ}.Finite := by
@@ -1052,7 +1040,7 @@ theorem solution
         · have hl := (hWf _ _ (hmemA (σA m))).2.1
           exact ⟨fun γ x => by beta_reduce; rw [eA_def]; simp only [Pi.smul_apply, hl.left_invariant],
             fun z x => by
-              beta_reduce; rw [eA_def]; simp only [Pi.smul_apply, smul_eq_mul, hl.central_transform]; ring⟩
+              beta_reduce; rw [eA_def]; simp only [Pi.smul_apply, hl.central_transform]; ring⟩
         · beta_reduce
           have hz := (hWf _ _ (hmemA (σA m))).2.2.2
           intro x

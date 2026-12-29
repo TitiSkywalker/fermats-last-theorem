@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import P2M.Util
-import P2M.Sol.S_FormalGroup_evalSeries_nthSeries
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import P2M.Util
+public import P2M.Sol.S_FormalGroup_evalSeries_nthSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem FormalGroup.evalSeries_nthSeries {R : Type*} [CommRing R] {A : Type*} [CommRing A] [UniformSpace A] [Algebra R A]
     [IsUniformAddGroup A] [CompleteSpace A] [T2Space A] [IsTopologicalRing A] [IsLinearTopology A A]

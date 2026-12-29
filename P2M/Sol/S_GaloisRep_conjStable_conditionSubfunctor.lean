@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_ConditionLifts
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Theorems.Thm_Deformation_conjStable_liftFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_ConditionLifts
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Theorems.Thm_Deformation_conjStable_liftFunctor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_conjStable_conditionSubfunctor
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ lemma toMatrix_map_map (b : Module.Basis ι R V) (e : V ≃ₗ[R] V) (T : Module
     LinearMap.toMatrix (b.map e) (b.map e) T =
       LinearMap.toMatrix b b (e.symm.toLinearMap ∘ₗ T ∘ₗ e.toLinearMap) := by
   ext i j
-  simp [LinearMap.toMatrix_apply, Module.Basis.map_apply]
+  simp [LinearMap.toMatrix_apply]
 
 noncomputable def equivOfGL (b : Module.Basis ι R V) (g : GL ι R) : V ≃ₗ[R] V where
   toLinearMap := Matrix.toLin b b (g : Matrix ι ι R)

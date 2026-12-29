@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_finite_quotient_maximalIdeal_of_isFractionRing
 
 set_option autoImplicit false
@@ -94,7 +100,7 @@ theorem solution (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing 
         have hA : ∑ i, (g i : A) * a i = 0 := by
           apply hinj
           rw [map_sum, map_zero]
-          simpa [hx, zsmul_eq_mul] using hg
+          simpa [zsmul_eq_mul] using hg
         have hκ' : ∑ i, ((g i : ℤ) : ZMod p) • ((i : s) : κ) = 0 := by
           have := congrArg (Ideal.Quotient.mk (maximalIdeal A)) hA
           rw [map_sum, map_zero] at this
@@ -107,7 +113,7 @@ theorem solution (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing 
         have : (p : L) • ∑ i, g i • x i = 0 := by
           rw [Finset.smul_sum]
           refine (Finset.sum_congr rfl fun i _ => ?_).trans hg
-          simp only [zsmul_eq_mul, smul_eq_mul]
+          simp only [zsmul_eq_mul]
           push_cast
           ring
         exact (smul_eq_zero.mp this).resolve_left (Nat.cast_ne_zero.mpr hp.ne_zero)

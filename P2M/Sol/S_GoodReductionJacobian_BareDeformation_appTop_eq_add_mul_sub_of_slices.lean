@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_exists_appLE_apply_eq_of_comp_eq_id
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isAffineOpen_preimage_and_isPushout_of_isPullback
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_exists_appLE_apply_eq_of_comp_eq_id
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_isAffineOpen_preimage_and_isPushout_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_appTop_eq_add_mul_sub_of_slices
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ theorem solution
       intro y hy
       show k.base y ∈ ((𝒰.comap h').inter s : Set D₀'.A)
       have := congrArg (fun φ => φ.base ⟨y, hy⟩) hκ
-      simp only [Scheme.Hom.comp_apply] at this
+      simp only at this
       rw [← ((𝒰.comap h').inter s).range_ι]
       exact ⟨_, this⟩
     refine ⟨hle', ?_⟩
@@ -169,7 +174,7 @@ theorem solution
     rw [key]
   haveI tow2 : IsScalarTower B Γ(D₀.A, 𝒰.inter s) Γ(D₀'.A, h' ⁻¹ᵁ 𝒰.inter s) := IsScalarTower.of_algebraMap_eq htower
   obtain ⟨-, hpush⟩ := Scheme.Hom.isAffineOpen_preimage_and_isPushout_of_isPullback D₀.f D₀'.f h' hc' (𝒰.inter s) (hU s)
-  have hP : Algebra.IsPushout B B' Γ(D₀.A, 𝒰.inter s) Γ(D₀'.A, h' ⁻¹ᵁ 𝒰.inter s) := @hpush algB tow1 (by exact tow2)
+  have hP : Algebra.IsPushout B B' Γ(D₀.A, 𝒰.inter s) Γ(D₀'.A, h' ⁻¹ᵁ 𝒰.inter s) := @hpush algB tow1 (tow2)
 
   obtain ⟨w, rfl⟩ := (Algebra.IsPushout.equiv (h := hP) B B' Γ(D₀.A, 𝒰.inter s) Γ(D₀'.A, h' ⁻¹ᵁ 𝒰.inter s)).surjective z'
   induction w using TensorProduct.induction_on with

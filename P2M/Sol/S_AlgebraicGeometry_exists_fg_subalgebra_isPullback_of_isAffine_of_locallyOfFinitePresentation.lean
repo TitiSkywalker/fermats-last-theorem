@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation
 
 set_option autoImplicit false

@@ -1,16 +1,20 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicCurve_exists_mk_eq_forall_mem_support_pow_evalAt_param_eq_of_zsmul_eq_zero_of_semistableCovering_of_discFibres_of_rankOne_of_charZero_of_semistableModel
-import Theorems.Thm_AlgebraicCurve_exists_residue_prod_zpow_eq_one_of_forall_mapDomain_placeMap_eq_zero_of_forall_annulus_sum_eq_zero_of_prod_valuation_evalAt_zpow_eq_one_of_semistableCovering_of_discFibres_of_rankOne
-import Theorems.Thm_AlgebraicCurve_exists_slopes_degree_add_sum_eq_zero_and_valuation_mul_prod_eq_of_ord_of_semistableCovering_of_discFibres_of_rankOne
-import Theorems.Thm_AlgebraicCurve_exists_add_sum_sub_sum_mem_principal_of_degree_add_sum_eq_zero_of_valuation_mul_prod_eq_of_lattice_of_semistableCovering_of_discFibres_of_rankOne
-import Theorems.Thm_Fin_exists_forall_sub_sub_modEq_of_forall_flow_sum_mul_modEq_zero
-import Theorems.Thm_Fin_exists_forall_vertexLaw_and_edgeLaw_pow_of_pow_add_of_modEq_of_forall_flow_sum_mul_eq
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicCurve_exists_mk_eq_forall_mem_support_pow_evalAt_param_eq_of_zsmul_eq_zero_of_semistableCovering_of_discFibres_of_rankOne_of_charZero_of_semistableModel
+public import Theorems.Thm_AlgebraicCurve_exists_residue_prod_zpow_eq_one_of_forall_mapDomain_placeMap_eq_zero_of_forall_annulus_sum_eq_zero_of_prod_valuation_evalAt_zpow_eq_one_of_semistableCovering_of_discFibres_of_rankOne
+public import Theorems.Thm_AlgebraicCurve_exists_slopes_degree_add_sum_eq_zero_and_valuation_mul_prod_eq_of_ord_of_semistableCovering_of_discFibres_of_rankOne
+public import Theorems.Thm_AlgebraicCurve_exists_add_sum_sub_sum_mem_principal_of_degree_add_sum_eq_zero_of_valuation_mul_prod_eq_of_lattice_of_semistableCovering_of_discFibres_of_rankOne
+public import Theorems.Thm_Fin_exists_forall_sub_sub_modEq_of_forall_flow_sum_mul_modEq_zero
+public import Theorems.Thm_Fin_exists_forall_vertexLaw_and_edgeLaw_pow_of_pow_add_of_modEq_of_forall_flow_sum_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_chartSupported_repr_of_mem_invariants_rationalTateModule_of_semistableCovering_of_discFibres_of_rankOne_of_lifts_of_charZero_of_semistableModel
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic
 attribute [-simp] AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.congr_single AlgebraicCurve.Pic0.coe_degZeroCongr_symm AlgebraicCurve.Divisor.degree_congr AlgebraicCurve.Divisor.degree_congr_symm AlgebraicCurve.Pic0.coe_degZeroCongr AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion
@@ -74,7 +78,7 @@ p2m_export "RepAsm" "mem_of_pow_mem"
 theorem exists_unit_of_pow_eq_coe {y : L} {n : ℕ} (hn : n ≠ 0) (u : Aˣ) (h : y ^ n = ((u : A) : L)) :
     ∃ u' : Aˣ, ((u' : A) : L) = y := by
   have hyA : y ∈ A := mem_of_pow_mem A hn (by rw [h]; exact (u : A).2)
-  have hpow : (⟨y, hyA⟩ : A) ^ n = (u : A) := Subtype.ext (by simpa using h)
+  have hpow : (⟨y, hyA⟩ : A) ^ n = (u : A) := Subtype.ext (h)
   have hu : IsUnit ((⟨y, hyA⟩ : A) ^ n) := by rw [hpow]; exact u.isUnit
   exact ⟨((isUnit_pow_iff hn).mp hu).unit, rfl⟩
 
@@ -509,7 +513,7 @@ theorem solution
     have hρ0 : π'L ^ (ℓ ^ (k + N - 1)) ≠ 0 := pow_ne_zero _ hπ'0
     have hζ1 : ((ζ : A) : L) ^ (ℓ ^ (k + N - 1)) = 1 := by
       have := congrArg (fun u : Aˣ => ((u : A) : L)) heq
-      simpa [Units.val_pow_eq_pow_val] using this
+      simpa using this
     have hσρ : SemilinearAut.baseAut s₀ (π'L ^ (ℓ ^ (k + N - 1))) = π'L ^ (ℓ ^ (k + N - 1)) := by
       rw [map_pow, hσπ', mul_pow, hζ1, one_mul]
     have hξpow : (r₀ / π'L ^ (ℓ ^ (k + N - 1))) ^ ℓ = 1 := by rw [div_pow, hr₀, hρℓ, div_self hπL0]
@@ -527,7 +531,7 @@ theorem solution
       apply eq_one_of_pow_eq_one_of_residue_eq_one A hℓ (ω := (η : A))
       · rw [← Units.val_pow_eq_pow_val, hηpow, Units.val_one]
       · have := congrArg (fun u : (IsLocalRing.ResidueField A)ˣ => (u : IsLocalRing.ResidueField A)) hη1
-        simpa [Units.coe_map] using this
+        simpa using this
     have hσξ : SemilinearAut.baseAut s₀ (r₀ / π'L ^ (ℓ ^ (k + N - 1))) = r₀ / π'L ^ (ℓ ^ (k + N - 1)) := by
       rw [← hξ, hηξ, hη1']; simp
     calc SemilinearAut.baseAut s₀ r₀
@@ -549,7 +553,7 @@ theorem solution
       · rw [map_mul, map_pow, hη1, one_mul]
       · have hz : P.evalAt (An e).param = ((u : A) : L) * π'L ^ (J e P) := by
           have := congrArg (fun a : A => (a : L)) hu
-          simpa using this
+          exact this
         rw [hz, map_mul, map_pow, hηu, hσπ']
         simp only [Units.val_mul, Units.val_pow_eq_pow_val, MulMemClass.coe_mul, SubmonoidClass.coe_pow]
         ring
@@ -585,14 +589,14 @@ theorem solution
     obtain ⟨u, hzA, hu⟩ := hJ e P (hsuppX e P hP).2 (hsuppX e P hP).1
     have hz : P.evalAt (An e).param = ((u : A) : L) * π'L ^ (J e P) := by
       have := congrArg (fun a : A => (a : L)) hu
-      simpa using this
+      exact this
     rw [hz, map_mul, map_pow, A.valuation_unit, one_mul]
   have hmodval : ∀ e, A.valuation ((An e).modulus : L) = A.valuation π'L ^ (ℓ ^ (k + N) * w e) := by
     intro e
     obtain ⟨u, hu⟩ := hw' e
     have : ((An e).modulus : L) = ((u : A) : L) * π'L ^ (ℓ ^ (k + N) * w e) := by
       have := congrArg (fun a : A => (a : L)) hu
-      simpa using this
+      exact this
     rw [this, map_mul, map_pow, A.valuation_unit, one_mul]
   obtain ⟨τ, hτdef⟩ : ∃ τ : Fin m → ℤ, ∀ e, τ e = (restr D₀ (An e).dom).sum (fun P k => k * (J e P : ℤ)) :=
     ⟨_, fun _ => rfl⟩

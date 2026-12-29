@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ValuationSubring_exists_forall_pow_prime_pow_apply_eq_self_of_wild
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_ne_zero_forall_inertiaSubgroupIn_apply_eq_self_of_forall_isRoot_charpoly
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem smul_eq_and_sub_mem_of_mem_inertiaSubgroupIn (A : ValuationSubring L) {�
   refine ⟨MulAction.mem_stabilizer_iff.1 d.2, fun a ha => ?_⟩
   have hker : ∀ x : IsLocalRing.ResidueField A, d • x = x := fun x => by
     have := RingEquiv.congr_fun (MonoidHom.mem_ker.1 hd) x
-    simpa using this
+    exact this
   have h1 := hker (IsLocalRing.residue A ⟨a, ha⟩)
   rw [← IsLocalRing.ResidueField.residue_smul, residue_eq_iff] at h1
   simp at h1
@@ -42,7 +47,7 @@ theorem apply_mem_of_smul_eq (A : ValuationSubring L) {τ : L ≃ₐ[K] L} (hτ 
 theorem inv_smul_eq_of_smul_eq (A : ValuationSubring L) {τ : L ≃ₐ[K] L} (hτ : τ • A = A) :
     τ⁻¹ • A = A := by
   have := congrArg (fun B : ValuationSubring L => τ⁻¹ • B) hτ
-  simpa [smul_smul] using this.symm
+  simpa using this.symm
 
 theorem mem_of_apply_mem_of_smul_eq (A : ValuationSubring L) {τ : L ≃ₐ[K] L} (hτ : τ • A = A)
     {x : L} (hx : τ x ∈ A) : x ∈ A := by
@@ -88,7 +93,7 @@ theorem valuation_apply_eq [Algebra.IsAlgebraic K L] (A : ValuationSubring L) {�
     have hstep : ∀ n : ℕ, A.valuation ((σ ^ (n + 1)) w) < A.valuation ((σ ^ n) w) := by
       intro n
       induction n with
-      | zero => simpa using hlt
+      | zero => exact hlt
       | succ n ih =>
         have hne : (σ ^ n) w ≠ 0 := by
           intro h
@@ -218,7 +223,7 @@ theorem charpoly_eq_of_finrank_eq_two (hV : Module.finrank A V = 2) (f : Module.
   have hdeg : f.charpoly.natDegree = 2 := by rw [LinearMap.charpoly_natDegree, hV]
   rw [det_eq_charpoly_coeff_zero hV]
   conv_lhs => rw [hmon.as_sum, hdeg]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, mul_one, pow_one]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, mul_one, pow_one]
   ring
 
 omit [Nontrivial A] in
@@ -227,15 +232,14 @@ theorem sub_one_sq_eq_zero_of_charpoly (f : Module.End A V) (h : f.charpoly = (X
     (f - 1) ^ 2 = 0 := by
   have hCH := f.aeval_self_charpoly
   rw [h] at hCH
-  simpa [map_pow, map_sub, aeval_X] using hCH
+  simpa [map_pow, aeval_X] using hCH
 
 theorem charpoly_eq_X_sub_one_sq (hV : Module.finrank A V = 2) (f : Module.End A V)
     (h1 : f.charpoly.IsRoot 1) (hdet : LinearMap.det f = 1) : f.charpoly = (X - 1) ^ 2 := by
   have hform := charpoly_eq_of_finrank_eq_two hV f
   have hroot : f.charpoly.eval 1 = 0 := h1
   rw [hform, hdet] at hroot
-  simp only [eval_add, eval_pow, eval_X, one_pow, eval_mul, eval_C, mul_one, map_one,
-    eval_one] at hroot
+  simp only [eval_add, eval_pow, eval_X, one_pow, eval_mul, eval_C, mul_one, eval_one] at hroot
 
   have hc : f.charpoly.coeff 1 = -2 := by linear_combination hroot
   rw [hform, hdet, hc]
@@ -287,7 +291,7 @@ theorem exists_common_fixed_of_comm_of_isRoot {Γ : Type*} [Group Γ] (ρ : Γ �
     have hcard : Fintype.card (Fin 2) = Module.finrank K W := by rw [Fintype.card_fin, h2]
     let b : Module.Basis (Fin 2) K W := basisOfLinearIndependentOfCardEqFinrank hli hcard
     have hb0 : b 0 = e₁ := by
-      simp [b, coe_basisOfLinearIndependentOfCardEqFinrank]
+      simp [b]
     have hb1 : b 1 = e₂ := by
       simp [b, coe_basisOfLinearIndependentOfCardEqFinrank]
 
@@ -398,7 +402,7 @@ theorem exists_common_fixed_of_comm_of_isRoot {Γ : Type*} [Group Γ] (ρ : Γ �
       have hroot1 : (ρ g).charpoly.eval 1 = 0 := h1 g
       have hc : c = -(1 + δ) := by
         rw [hform] at hroot1
-        simp only [eval_add, eval_pow, eval_X, one_pow, eval_mul, eval_C, mul_one] at hroot1
+        simp only [eval_add, eval_pow, eval_X, one_pow, eval_mul, eval_C] at hroot1
         linear_combination hroot1
       have hrootδ : (ρ g).charpoly.IsRoot δ := by
         show (ρ g).charpoly.eval δ = 0

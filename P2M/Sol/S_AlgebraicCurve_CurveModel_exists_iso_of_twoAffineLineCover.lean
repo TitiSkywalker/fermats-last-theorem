@@ -1,8 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_curveModel_ratFunc
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_curveModel_ratFunc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_exists_iso_of_twoAffineLineCover
 
 set_option autoImplicit false
@@ -44,7 +47,7 @@ theorem exists_algEquiv_chartRing_X :
       ext1 z
       obtain ⟨p, rfl⟩ := e₁.surjective z
       simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-        AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom, AlgEquiv.symm_apply_apply, RingHom.id_apply]
+        AlgEquiv.toAlgHom_eq_coe, AlgEquiv.coe_algHom, AlgEquiv.symm_apply_apply]
       rw [← RatFunc.aeval_X_left_eq_algebraMap]
       exact (he₁ p).symm
     have hx' : IsIntegral (Polynomial κ) ((RingHom.id RF) x) := hx.map_of_comp_eq _ _ hcomp

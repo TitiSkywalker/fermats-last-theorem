@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SUnitsMax
-import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_NumberField_natCast_mem_asIdeal_of_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
-import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SUnitsMax
+public import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
+public import Theorems.Thm_NumberField_natCast_mem_asIdeal_of_forall_map_mem_iff_valuation_le_one
+public import Theorems.Thm_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
+public import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
+public import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_addEquiv_quotientToInvariants_sUnitsMaxRep_sUnitsRep
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -103,7 +108,7 @@ lemma valuation_eq_one_of_isSUnitMax (σ : K →+* Qbar) (y : Kˣ) (hy : IsSUnit
 
   have hwq : w.valuation K ((q : ℕ) : K) < 1 := by
     have := (HeightOneSpectrum.valuation_lt_one_iff_mem (K := K) w ((q : ℕ) : 𝓞 K)).2 hq
-    simpa using this
+    exact this
 
   have hninv : ((q : ℕ) : Qbar)⁻¹ ∉ B := by
     intro hinv
@@ -118,8 +123,8 @@ lemma valuation_eq_one_of_isSUnitMax (σ : K →+* Qbar) (y : Kˣ) (hy : IsSUnit
     rw [map_inv₀, inv_le_one₀ (lt_of_le_of_ne zero_le' (Ne.symm ((map_ne_zero _).2 hq0)))] at h
     exact lt_of_not_ge h
   obtain ⟨h1, h2⟩ := hy.2 q hqS B hBq
-  have h1' : w.valuation K (y : K) ≤ 1 := (hB _).1 (by simpa using h1)
-  have h2' : w.valuation K ((y⁻¹ : Kˣ) : K) ≤ 1 := (hB _).1 (by simpa using h2)
+  have h1' : w.valuation K (y : K) ≤ 1 := (hB _).1 (h1)
+  have h2' : w.valuation K ((y⁻¹ : Kˣ) : K) ≤ 1 := (hB _).1 (h2)
   have hy0 : w.valuation K (y : K) ≠ 0 := (map_ne_zero _).2 y.ne_zero
   rw [Units.val_inv_eq_inv_val, map_inv₀, inv_le_one₀ (lt_of_le_of_ne zero_le' hy0.symm)] at h2'
   exact le_antisymm h1' h2'
@@ -162,7 +167,7 @@ lemma val_mem (x : Inv S L F) : ((sUnitsMaxRep.val S L (x.1 : sUnitsMaxRep S L) 
     have hγL : γ ∈ L.fixingSubgroup := IntermediateField.fixingSubgroup_antitone hLF hγ
     have hinv := x.2 ⟨⟨γ, hγL⟩, hγ⟩
     have := congrArg (fun y : sUnitsMaxRep S L => ((sUnitsMaxRep.val S L y : Qbarˣ) : Qbar)) hinv
-    simp [sUnitsMaxRep.val_ρ] at this
+    simp at this
     exact this
   have hle : IntermediateField.fixedField F.fixingSubgroup ≤ F := (InfiniteGalois.fixedField_fixingSubgroup F).le
   exact hle h
@@ -264,7 +269,7 @@ lemma isSUnitMax_of_mem_sUnits (hF : F.IsUnramifiedOutside S) (u : (K' L F hLF)�
   have hvq : ((q : ℕ) : 𝓞 (K' L F hLF)) ∈ v.asIdeal := by
     have := NumberField.natCast_mem_asIdeal_of_forall_map_mem_iff_valuation_le_one (K' L F hLF) (algebraMap (K' L F hLF) Qbar) A v hv q
       (by rwa [map_natCast])
-    simpa using this
+    exact this
   have hvS := under_notMem_of_prime S L F hLF v q hvq hqS
   have h1 := (NumberField.SUnits.mem_sUnits_iff ↥L (K' L F hLF) _ u).1 hu 1 v hvS
   rw [AlgEquiv.one_apply] at h1

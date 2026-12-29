@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_ringHom_powerSeries_chartAlgInf_coe_eq_and_algebraMap_eq_coeff_zero
 
 set_option linter.unusedSectionVars false
@@ -28,7 +34,7 @@ variable {L}
 theorem mem_𝒪_iff (f : LaurentSeries L) : f ∈ 𝒪 L ↔ ∀ n : ℤ, n < 0 → f.coeff n = 0 := by
   rw [𝒪, Valuation.mem_integer_iff]
   have h := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (K := L) (D := 0) (f := f)
-  simpa using h
+  exact h
 
 theorem exists_powerSeries_of_mem_𝒪 {f : LaurentSeries L} (hf : f ∈ 𝒪 L) :
     ∃ F : PowerSeries L, (F : LaurentSeries L) = f :=

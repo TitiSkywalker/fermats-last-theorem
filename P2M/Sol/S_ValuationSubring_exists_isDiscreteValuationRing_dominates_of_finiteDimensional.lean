@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsNoetherianRing_of_ringKrullDim_le_one_of_finiteDimensional_subalgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_isDiscreteValuationRing_dominates_of_finiteDimensional
 
 set_option autoImplicit false

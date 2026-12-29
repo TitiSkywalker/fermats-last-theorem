@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_twistedCutTrace_heckeWordShift_eq_pow_mul_pow_mul
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_twistedCutTrace_heckeWordShift_eq_pow_mul_pow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

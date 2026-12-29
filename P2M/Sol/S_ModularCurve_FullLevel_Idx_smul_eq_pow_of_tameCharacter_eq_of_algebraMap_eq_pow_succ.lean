@@ -1,12 +1,16 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.Algebra.CharP.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.Algebra.CharP.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Idx_smul_eq_pow_of_tameCharacter_eq_of_algebraMap_eq_pow_succ
 
 set_option autoImplicit false
@@ -42,7 +46,7 @@ theorem valuation_sub_lt_one_of_mem_inertiaSubgroupIn {K L : Type*} [Field K] [F
   have hres : residue A (t • (⟨x, hx⟩ : A)) = residue A ⟨x, hx⟩ := by
     rw [ResidueField.residue_smul]
     have := RingEquiv.congr_fun hker (residue A ⟨x, hx⟩)
-    simpa using this
+    exact this
   have hmax : t • (⟨x, hx⟩ : A) - ⟨x, hx⟩ ∈ maximalIdeal A := by
     rw [← residue_eq_zero_iff, map_sub, hres, sub_self]
   have := (ValuationSubring.valuation_lt_one_iff _ _).mp hmax
@@ -84,7 +88,7 @@ theorem residue_natCast_eq_zero_of_liesOverPrime {L : Type*} [Field L] (A : Valu
     rw [this]; exact hA
   have h2 : (q : A) ∈ maximalIdeal A := ValuationSubring.coe_mem_nonunits_iff.mp h1
   have h3 : residue A (q : A) = 0 := (residue_eq_zero_iff _).mpr h2
-  simpa using h3
+  exact h3
 
 theorem charP_residueField_of_liesOverPrime {L : Type*} [Field L] (A : ValuationSubring L)
     {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime q) : CharP (ResidueField A) q :=
@@ -189,7 +193,7 @@ theorem tameCharacter_pow_succ_eq_natCast_of_apply_eq_pow
   have heP_coe : ∀ n, ((eP n : P) : AlgebraicClosure ℚ) = ∑ i ∈ range n, z ^ i := by
     intro n
     show P.subtype (eP n) = _
-    simp only [eP, map_sum, map_pow]
+    simp only [eP, map_sum]
     rfl
   have hres_e : ∀ n, residue P (eP n) = n := fun n => residue_geom_sum_eq hres_z n
 

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective
-import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective
+public import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_ind_comp_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient
 
 set_option autoImplicit false
@@ -35,13 +39,13 @@ theorem diag_mul_red_heckeConj (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) 
     rw [HeckeEis.coe_heckeConj]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [HeckeEis.heckeConjMat, Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
   apply Units.ext
   have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℤ => M.map (Int.castRingHom (ZMod q))) hint
   rw [Matrix.map_mul, Matrix.map_mul] at this
   have hDm : ((D : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       (!![(ℓ : ℤ), 0; 0, 1]).map (Int.castRingHom (ZMod q)) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [hD, CuspidalType.diagElem]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [hD]
   have h1 : ∀ x : ↥(Gamma0 N), ((red N q x : CuspidalType.GL2 q) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       ((x : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod q)) := fun x => rfl
   rw [Units.val_mul, Units.val_mul, hDm, h1, h1]
@@ -50,13 +54,13 @@ theorem diag_mul_red_heckeConj (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) 
 theorem diagElem_comm (a b : (ZMod q)ˣ) : CuspidalType.diagElem q a * CuspidalType.diagElem q b =
     CuspidalType.diagElem q b * CuspidalType.diagElem q a := by
   apply Units.ext
-  simp only [Units.val_mul, CuspidalType.diagElem_val]
+  simp only [Units.val_mul]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
 
 theorem adj_compat (X : Representation κ (CuspidalType.GL2 q) W) (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) ≠ 0))
     (s : ↥(HeckeEis.heckeUpper N ℓ)) :
     adj q X ℓ ∘ₗ (X.comp (red N q)) (HeckeEis.heckeConj N ℓ s) = (X.comp (red N q)) (s : ↥(Gamma0 N)) ∘ₗ adj q X ℓ := by
-  simp only [adj, dif_pos hℓ]
+  simp only [dif_pos hℓ]
   show X _ ∘ₗ X (red N q (HeckeEis.heckeConj N ℓ s)) = X (red N q (s : ↥(Gamma0 N))) ∘ₗ X _
   rw [← Module.End.mul_eq_comp, ← Module.End.mul_eq_comp, ← map_mul, ← map_mul, diag_mul_red_heckeConj N q ℓ hℓ s]
 
@@ -108,7 +112,7 @@ theorem devissage (S : Set ℕ) (h6 : (6 : κ) ≠ 0)
       exact hπ (red N q g) v
     · intro ℓ _ _ _
       apply LinearMap.ext; intro v
-      simp only [adj, LinearMap.comp_apply]
+      simp only [adj]
       split_ifs with h
       · exact hπ _ v
       · rfl

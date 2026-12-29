@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_restrictNormal_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_restrictNormal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_forall_apply_algebraMap_eq_of_isCyclotomicExtension
 
 set_option autoImplicit false
@@ -158,7 +163,7 @@ theorem zeta_sub_one_mem_nonunits : zeta p ℚ M - 1 ∈ B.nonunits := by
     rw [comap_maximalIdeal_eq B hB]; exact Ideal.subset_span rfl
   rw [Ideal.mem_comap] at h
   have := ValuationSubring.coe_mem_nonunits_iff.mpr h
-  simpa using this
+  exact this
 
 theorem sub_mem_nonunits (τ : M ≃ₐ[ℚ] M) (a : M) (ha : IsIntegral ℤ a) : τ a - a ∈ B.nonunits := by
   obtain ⟨c, hc, h⟩ := exists_sub_eq_mul_of_isIntegral (p := p) τ a ha
@@ -182,7 +187,7 @@ theorem exists_eq_div (x : M) (hx : x ∈ B) :
     intro h
     apply (zeta_spec p ℚ M).ne_one hp.out.one_lt
     have := congrArg (fun x : 𝓞 M => (x : M)) h
-    simpa using this
+    exact this
   let w : IsDedekindDomain.HeightOneSpectrum (𝓞 M) := ⟨𝔭, inferInstance, h𝔭ne⟩
   have hp0 : (p : M) ≠ 0 := by exact_mod_cast hp.out.ne_zero
   have hBtop : B ≠ ⊤ := KummerUnram.ne_top_of_mem_nonunits B hB hp0

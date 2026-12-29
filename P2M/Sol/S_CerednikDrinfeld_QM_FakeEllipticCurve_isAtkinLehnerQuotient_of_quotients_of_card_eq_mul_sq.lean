@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_eq_act_comp_of_quotients
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_setOf_forall_pushPt_act_eq_one_of_eq_or_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_nsmulPt_eq_one_of_forall_comp_eq
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_sectionAt_eq_of_nsmulPt_eq_one
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
-import Theorems.Thm_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_eq_act_comp_of_quotients
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_setOf_forall_pushPt_act_eq_one_of_eq_or_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_nsmulPt_eq_one_of_forall_comp_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_sectionAt_eq_of_nsmulPt_eq_one
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_and_etale_schemeKerStr_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isAtkinLehnerQuotient_of_quotients_of_card_eq_mul_sq
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
 attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
@@ -249,7 +253,7 @@ theorem solution
   have h1H : ∀ P, P ∈ H → pushPt (E.act ⟨1, one_mem⟩) (E.act_over _) P ∈ H' := by
     intro P hP
     have : pushPt (E.act ⟨1, one_mem⟩) (E.act_over _) P = P := Subtype.ext (by
-      simp only [pushPt, mapPt_coe, E.act_one one_mem, Category.comp_id])
+      simp only [mapPt_coe, E.act_one one_mem, Category.comp_id])
     rw [this]; exact hHH' hP
   obtain ⟨φ, hφ, hpφ, φ_hom, φ_uniq, φ_lin⟩ :=
     CerednikDrinfeld.QM.FakeEllipticCurve.exists_comp_eq_act_comp_of_quotients (AlgebraicClosure ℚ) E
@@ -304,7 +308,7 @@ theorem solution
       have e1 : φ ≫ θm = θ₂ := u₂ _ (by rw [Category.assoc, hθm, hφ]) (by rw [← Category.assoc, hpφ', hpθm])
       have e2 : C.act m = θ₂ := u₂ _ (C.act_over m) (by rw [p_act])
       have e3 : pushPt (C.act m) (C.act_over m) P = mapPt θm hθm (mapPt φ hφ P) :=
-        Subtype.ext (by simp only [pushPt, mapPt_coe, Category.assoc]; rw [e2, ← e1])
+        Subtype.ext (by simp only [mapPt_coe, Category.assoc]; rw [e2, ← e1])
       rw [e3, hφP, mapPt_one_of_hom C'.L C.L θm hθm θm_hom]
     · intro hP
 
@@ -329,7 +333,7 @@ theorem solution
         intro m n hmn
         apply Subtype.ext
         have := congrArg (fun Q : SchemeHomOver t C.f => τ ≫ Q.1) (hP m n hmn)
-        simp only [pushPt, mapPt_coe] at this
+        simp only [mapPt_coe] at this
         simp only [pushPt, mapPt_coe, P', GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]
         rw [this, comp_one C.L t _ τ hτt]
 
@@ -353,7 +357,7 @@ theorem solution
             mapPt_one_of_hom C.L C.L (C.act m) (C.act_over m) (C.act_hom m)]
         · have := congrArg Subtype.val (hP'm m n hmn)
           simp only [pushPt, mapPt_coe, P', GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc] at this
-          simp only [pushPt, mapPt_coe]
+          simp only [mapPt_coe]
           rw [← Category.assoc, hP₁s', Category.assoc, this, comp_one C.L (𝟙 _) _ _ (Category.comp_id _)]
 
       obtain ⟨Q₁, hQ₁⟩ := p_pts P₁
@@ -381,7 +385,7 @@ theorem solution
           pushPt (C.act m) (C.act_over m) (mapPt p hp Q) = C.L.one _ := by
         intro Q hQ m n hmn
         have : pushPt (C.act m) (C.act_over m) (mapPt p hp Q) = mapPt p hp (pushPt (E.act m) (E.act_over m) Q) :=
-          Subtype.ext (by simp only [pushPt, mapPt_coe, Category.assoc, p_act])
+          Subtype.ext (by simp only [mapPt_coe, Category.assoc, p_act])
         rw [this, p_ker, κ_pts]
         exact hQ m n hmn
       letI grpE := E.L.pointGroup (𝟙 (Spec (CommRingCat.of (AlgebraicClosure ℚ))))

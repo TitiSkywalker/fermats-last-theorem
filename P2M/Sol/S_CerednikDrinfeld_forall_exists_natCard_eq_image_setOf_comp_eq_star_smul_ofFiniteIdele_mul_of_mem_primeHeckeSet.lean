@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_KernelIdeal
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
-import Theorems.Thm_WeierstrassCurve_relIndex_annihilator_eq_sq_natCard_and_mem_of_forall_apply_torsion_eq_zero
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
-import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_WeierstrassCurve_exists_addOrderOf_eq_prime_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_KernelIdeal
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
+public import Theorems.Thm_WeierstrassCurve_relIndex_annihilator_eq_sq_natCard_and_mem_of_forall_apply_torsion_eq_zero
+public import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
+public import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_WeierstrassCurve_exists_addOrderOf_eq_prime_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_forall_exists_natCard_eq_image_setOf_comp_eq_star_smul_ofFiniteIdele_mul_of_mem_primeHeckeSet
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂
@@ -72,11 +75,11 @@ theorem mem_star_image_smul_iff (J : Submodule ℤ ℍ[ℚ, a, b]) (w : ℍ[ℚ,
   · rintro ⟨v, hv, rfl⟩
     rw [SetLike.mem_coe, Units.smul_def, Submodule.mem_smul_pointwise_iff_exists] at hv
     obtain ⟨j, hj, rfl⟩ := hv
-    simpa [smul_eq_mul, ← mul_assoc] using hj
+    simpa [smul_eq_mul] using hj
   · intro h
     refine ⟨star w, ?_, star_star w⟩
     rw [SetLike.mem_coe, Units.smul_def, Submodule.mem_smul_pointwise_iff_exists]
-    exact ⟨_, h, by simp [smul_eq_mul, ← mul_assoc]⟩
+    exact ⟨_, h, by simp [smul_eq_mul]⟩
 
 theorem mem_homsInto_iff (J : Submodule ℤ ℍ[ℚ, a, b]) (ρ : W.toAffine.Point →+ X₀.toAffine.Point) :
     ρ ∈ homsInto X₀ W θ χ d J ↔ ρ ∈ WeierstrassCurve.rationalHomSet κ W X₀ ∧
@@ -135,12 +138,12 @@ theorem exists_psi_compEnd_eq (hχ : χ ∈ WeierstrassCurve.rationalHomSet κ X
     ∃ ρ, ∃ hρ : ρ ∈ WeierstrassCurve.rationalHomSet κ W X₀, psi X₀ θ d (compEnd hχ hρ) = z := by
   have h : star ((d : ℍ[ℚ, a, b]) * z) ∈
       star '' ((d • Submodule.ofFiniteIdele Λ x : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]) := by
-    rw [mem_star_image_smul_iff]; simpa [← mul_assoc] using hz
+    rw [mem_star_image_smul_iff]; simpa using hz
   rw [← hχK] at h
   obtain ⟨e, ⟨ρ, hρ, he⟩, hθe⟩ := h
   refine ⟨ρ, hρ, ?_⟩
   rw [← eq_compEnd hχ hρ he, psi_apply, hθe]
-  simp [← mul_assoc]
+  simp
 
 theorem neg_mem_rationalHomSet_of_ker (hθ : Function.Injective θ)
     (hχ : χ ∈ WeierstrassCurve.rationalHomSet κ X₀ W) (hχs : Function.Surjective χ)
@@ -158,7 +161,7 @@ theorem neg_mem_rationalHomSet_of_ker (hθ : Function.Injective θ)
     rw [AddMonoidHom.neg_comp]
     have := congrArg (fun f : ↥(WeierstrassCurve.rationalEndSubring κ X₀) =>
       ((f : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) : AddMonoid.End (X₀.baseChange κ).toAffine.Point)) hee
-    simp only [he, NegMemClass.coe_neg, coe_compEnd] at this
+    simp only [he, coe_compEnd] at this
     exact this
   have h4 : ρ' = -ρ := (AddMonoidHom.cancel_right hχs).mp h3
   exact h4 ▸ hρ'
@@ -301,8 +304,7 @@ theorem not_forall_mem_ofFiniteIdele_mul_exists_eq_smul {Λ : Submodule ℤ ℍ[
   apply hh.2.2.2
   have hinv : (((Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] δ)⁻¹ :
       (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ) =
-      algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ) ((ℓ : ℚ)⁻¹) := by
-    exact Units.inv_eq_of_mul_eq_one_right (by rw [hδA, ← map_mul, mul_inv_cancel₀ hℓQ, map_one])
+      algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ) ((ℓ : ℚ)⁻¹) := Units.inv_eq_of_mul_eq_one_right (by rw [hδA, ← map_mul, mul_inv_cancel₀ hℓQ, map_one])
   rw [hinv, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] at hmem
   exact hmem
 

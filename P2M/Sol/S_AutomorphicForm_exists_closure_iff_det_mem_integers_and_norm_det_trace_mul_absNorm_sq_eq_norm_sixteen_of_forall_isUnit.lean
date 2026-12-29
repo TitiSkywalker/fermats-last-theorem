@@ -1,11 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_exists_trace_eq_one_tmul_and_det_eq_one_tmul_and_norm_sq_le_of_forall_isUnit
-import Theorems.Thm_AutomorphicForm_exists_norm_det_mul_absNorm_eq_one_and_exists_norm_trace_eq_one_of_forall_isUnit
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_relIndex_span_range_mul_norm_det_eq_one_of_forall_mem_span
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_AutomorphicForm_exists_trace_eq_one_tmul_and_det_eq_one_tmul_and_norm_sq_le_of_forall_isUnit
+public import Theorems.Thm_AutomorphicForm_exists_norm_det_mul_absNorm_eq_one_and_exists_norm_trace_eq_one_of_forall_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_closure_iff_det_mem_integers_and_norm_det_trace_mul_absNorm_sq_eq_norm_sixteen_of_forall_isUnit
 
 set_option autoImplicit false
@@ -387,7 +390,7 @@ theorem cayley (X : Φ.Dt) : X * X - Φ.tK X *' X + Φ.dK X *' (1 : Φ.Dt) = 0 :
   have h : Y * Y - Y.trace *' Y + Y.det *' (1 : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) = 0 := by
     ext i j
     rw [Matrix.trace_fin_two, Matrix.det_fin_two]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
   rwa [hY, trace_coe, det_coe, one_tmul_smul_eq, one_tmul_smul_eq] at h
 
 theorem dK_add_one (X : Φ.Dt) : Φ.dK (X + 1) = Φ.dK X + Φ.tK X + 1 := by
@@ -637,7 +640,7 @@ theorem span_bMF : Submodule.span (v.adicCompletionIntegers K) (Set.range Φ.bMF
     exact Φ.bMF_mem i
   · intro X hX
     have h := congrArg (Subtype.val : Φ.M → Φ.Dt) (Φ.bM.sum_repr ⟨X, hX⟩)
-    simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower] at h
+    simp only [Submodule.coe_sum] at h
     rw [← h]
     refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, ?_⟩)
     rw [bMF_apply]

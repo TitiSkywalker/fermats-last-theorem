@@ -1,8 +1,78 @@
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Algebra.Module.Submodule.Basic
-import Mathlib.Data.Fintype.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Algebra.Module.Submodule.Basic
+public import Mathlib.Data.Fintype.Basic
+public import P2M.Util
+import all Aesop.Builder.Tactic
+import all Aesop.EMap
+import all Aesop.Forward.Substitution
+import all Aesop.Index.Forward
+import all Aesop.RuleTac.FVarIdSubst
+import all Aesop.Tree.Data
+import all Aesop.Tree.Data.ForwardRuleMatches
+import all Aesop.Util.OrderedHashSet
+import all Aesop.Util.UnorderedArraySet
+import all Batteries.CodeAction.Attr
+import all Batteries.Data.BinaryHeap.Basic
+import all Batteries.Data.BinomialHeap.Basic
+import all Batteries.Data.HashMap.Basic
+import all Batteries.Data.PairingHeap
+import all Batteries.Recycling.RBTree.Basic
+import all Batteries.Recycling.RBTree.Lemmas
+import all Batteries.Recycling.RBTree.WF
+import all Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import all Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Group.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.LinearMap.End
+import all Mathlib.Algebra.Module.Submodule.Defs
+import all Mathlib.Analysis.Asymptotics.Defs
+import all Mathlib.Analysis.Asymptotics.TVS
+import all Mathlib.Analysis.Calculus.ContDiff.Defs
+import all Mathlib.CategoryTheory.Presentable.Type
+import all Mathlib.Combinatorics.Matroid.Rank.Finite
+import all Mathlib.Combinatorics.SetFamily.Intersecting
+import all Mathlib.Combinatorics.SimpleGraph.Clique
+import all Mathlib.Data.Finmap
+import all Mathlib.Data.Finset.Defs
+import all Mathlib.Data.Fintype.Defs
+import all Mathlib.Data.List.AList
+import all Mathlib.Data.List.Nodup
+import all Mathlib.Data.Ordmap.Ordnode
+import all Mathlib.Data.Ordmap.Ordset
+import all Mathlib.Data.Rel.Separated
+import all Mathlib.Data.Set.Countable
+import all Mathlib.Data.Set.Defs
+import all Mathlib.Data.Set.Finite.Basic
+import all Mathlib.Data.Set.Function
+import all Mathlib.Data.Set.Pairwise.Basic
+import all Mathlib.Data.Vector3
+import all Mathlib.Geometry.Manifold.ContMDiff.Defs
+import all Mathlib.Geometry.Manifold.MFDeriv.Basic
+import all Mathlib.Lean.Meta.RefinedDiscrTree.Initialize
+import all Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import all Mathlib.Logic.Equiv.Set
+import all Mathlib.MeasureTheory.MeasurableSpace.Defs
+import all Mathlib.MeasureTheory.Measure.NullMeasurable
+import all Mathlib.ModelTheory.Complexity
+import all Mathlib.Order.Antichain
+import all Mathlib.Order.Bounds.Basic
+import all Mathlib.Order.Directed
+import all Mathlib.Order.Preorder.Chain
+import all Mathlib.Order.SupIndep
+import all Mathlib.Order.WellFoundedSet
+import all Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Tactic.ComputeAsymptotics.Multiseries.Basis
+import all Mathlib.Tactic.Linarith.Frontend
+import all Mathlib.Tactic.Linter.DirectoryDependency
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_mem_adjoin_apply_eq_self_and_apply_eq_zero_of_forall_ne_exists_ne
 
 set_option autoImplicit false

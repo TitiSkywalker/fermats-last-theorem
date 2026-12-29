@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_GaloisRep_sub_mul_log_le_tsum_rpow_neg_of_frobenius_mem_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_GaloisRep_sub_mul_log_le_tsum_rpow_neg_of_frobenius_mem_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_isIrreducible_matrixRepresentation_of_tsum_norm_trace_sq_le_log_of_odd
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -28,7 +33,7 @@ theorem finite_range_of_factorsThroughFiniteLevel {M : Type} [Group M] (ρ : Γ�
     have hfix : ∀ x ∈ L, (τ⁻¹ * σ) x = x := by
       intro x hx
       have hx' := congrArg (fun φ : L →ₐ[ℚ] AlgebraicClosure ℚ => φ ⟨x, hx⟩) h
-      simp only [F, AlgHom.coe_comp, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
+      simp only [F, Function.comp_apply, AlgEquiv.coe_algHom] at hx'
       change σ x = τ x at hx'
       rw [AlgEquiv.mul_apply, hx']
       exact τ.symm_apply_apply x

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_formallyUnramified_schemeNsmul_of_isUnit_of_isLocalRing
+public import Theorems.Thm_AlgebraicGeometry_eq_of_comp_eq_of_residue_comp_eq_of_formallyUnramified
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_specMap_comp_eq_self_of_mem_inertiaSubgroupIn_of_isTorsionPoint
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem residue_comp_decompRingHom (A : ValuationSubring Ω) (d : A.decompositio
   have h := hd
   rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker] at h
   have := congrArg (fun e : RingAut (IsLocalRing.ResidueField A) => e (IsLocalRing.residue A a)) h
-  simpa using this
+  exact this
 
 theorem algebraMap_comp_decompRingHom (A : ValuationSubring Ω) (d : A.decompositionSubgroup K) :
     (algebraMap A Ω).comp (decompRingHom A d) =
@@ -117,7 +122,7 @@ theorem specMap_comp_eq_self [IsProper f] (L : RelativeGroupLaw R f)
     Spec.map (CommRingCat.ofHom (algebraMap A Ω))
   let sA : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R) := Spec.map (CommRingCat.ofHom ρ)
   have hιs : ιA ≫ sA = Spec.map (CommRingCat.ofHom (algebraMap R Ω)) := by
-    simp only [ιA, sA, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    simp only [ιA, sA, ← Spec.map_comp]
     rfl
   let e : Spec (CommRingCat.of R) ⟶ J := (L.one (𝟙 _)).1
   have he : e ≫ f = 𝟙 _ := (L.one (𝟙 _)).2

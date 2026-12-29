@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_stalkMap_eq_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_stalkMap_eq_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_ker_comap_eq_prod_ker_pow_ramificationIndex
 
 set_option autoImplicit false
@@ -313,7 +318,7 @@ theorem ker_ideal_eq_top_of_not_mem {X : Scheme.{u}} {K : Type u} [Field K]
   rw [Scheme.Hom.ker_apply]
   have hempty : p ⁻¹ᵁ (U : X.Opens) = ⊥ := by
     ext q
-    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, SetLike.mem_coe,
+    simp only [Set.mem_preimage, SetLike.mem_coe,
       TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
     have hq : q = IsLocalRing.closedPoint K := Subsingleton.elim _ _
     rw [hq]; exact h

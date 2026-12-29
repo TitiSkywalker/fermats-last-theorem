@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_coe_ffEquiv_symm_germToFunctionField_inf_eq_coeffEmb
 
 set_option autoImplicit false
@@ -121,12 +126,12 @@ theorem nonempty_mid [Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ ((ιFin R F j)
   have hF : genericPoint Z ∈ g ⁻¹ᵁ ((ιFin R F j) ''ᵁ ⊤) := by
     obtain ⟨⟨x, hx⟩⟩ := ‹Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ ((ιFin R F j) ''ᵁ ⊤)))›
     refine ((genericPoint_spec Z).mem_open_set_iff (g ⁻¹ᵁ ((ιFin R F j) ''ᵁ ⊤)).isOpen).mpr ?_
-    simp only [Set.top_eq_univ, Set.univ_inter, Set.inter_univ]
+    simp only [Set.univ_inter, Set.inter_univ]
     exact ⟨x, hx⟩
   have hI : genericPoint Z ∈ g ⁻¹ᵁ ((ιInf R F j) ''ᵁ ⊤) := by
     obtain ⟨⟨x, hx⟩⟩ := ‹Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ ((ιInf R F j) ''ᵁ ⊤)))›
     refine ((genericPoint_spec Z).mem_open_set_iff (g ⁻¹ᵁ ((ιInf R F j) ''ᵁ ⊤)).isOpen).mpr ?_
-    simp only [Set.top_eq_univ, Set.univ_inter, Set.inter_univ]
+    simp only [Set.top_eq_univ, Set.univ_inter]
     exact ⟨x, hx⟩
   exact ⟨⟨genericPoint Z, mem_mid_of_mem j g _ hF hI⟩⟩
 
@@ -138,7 +143,7 @@ theorem readHom_fin_eq_pow_mul_readHom_inf [Nonempty (Scheme.Opens.toScheme (g �
   haveI := nonempty_mid j g
   have hmid : inclFin R F j c = inclFin R F j (jChartFin R F j) ^ n * inclInf R F j a := by
     apply Subtype.ext
-    simp only [coe_chartIncl, Subalgebra.coe_mul, Subalgebra.coe_pow, coe_jChartFin]
+    simp only [coe_chartIncl, Subalgebra.coe_mul, coe_jChartFin]
     exact hc
   rw [readHom_fin, readHom_inf]
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom, AlgHom.toRingHom_eq_coe,

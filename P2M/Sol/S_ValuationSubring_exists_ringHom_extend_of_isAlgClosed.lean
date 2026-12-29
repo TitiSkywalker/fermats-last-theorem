@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
 
 set_option autoImplicit false
@@ -115,8 +121,8 @@ theorem inv_mem {x : L} {a : Ω} (h : (x, a) ∈ Γ) (ha : a ≠ 0) : (x⁻¹, a
       one_mem' := ⟨1, Γ.one_mem, 1, Γ.one_mem, one_ne_zero, by ext <;> simp⟩
       add_mem' := by
         rintro _ _ ⟨p, hp, s, hs, hs0, rfl⟩ ⟨p', hp', s', hs', hs0', rfl⟩
-        have hs1 : s.1 ≠ 0 := hΓ.fst_ne_zero (by simpa using hs) hs0
-        have hs1' : s'.1 ≠ 0 := hΓ.fst_ne_zero (by simpa using hs') hs0'
+        have hs1 : s.1 ≠ 0 := hΓ.fst_ne_zero (hs) hs0
+        have hs1' : s'.1 ≠ 0 := hΓ.fst_ne_zero (hs') hs0'
         refine ⟨p * s' + p' * s, Γ.add_mem (Γ.mul_mem hp hs') (Γ.mul_mem hp' hs), s * s',
           Γ.mul_mem hs hs', mul_ne_zero hs0 hs0', ?_⟩
         ext
@@ -131,7 +137,7 @@ theorem inv_mem {x : L} {a : Ω} (h : (x, a) ∈ Γ) (ha : a ≠ 0) : (x⁻¹, a
     rintro b ⟨p, hp, s, hs, hs0, hq⟩
     simp only [Prod.mk.injEq] at hq
     obtain ⟨h1, h2⟩ := hq
-    have hs1 : s.1 ≠ 0 := hΓ.fst_ne_zero (by simpa using hs) hs0
+    have hs1 : s.1 ≠ 0 := hΓ.fst_ne_zero (hs) hs0
     have hp1 : p.1 = 0 := by
       rcases div_eq_zero_iff.mp h1.symm with h | h
       · exact h
@@ -256,7 +262,7 @@ theorem mem_dom_of_hom [IsAlgClosed Ω] (z : L) {F : Type*} [Field F]
   let Γ' : Subring (L × Ω) := (S.subtype.prod g').range
   have hΓ' : IsGraph Γ' := by
     rintro a ⟨s, hs⟩
-    simp only [RingHom.prod_apply, Prod.mk.injEq, Subring.coe_subtype] at hs
+    simp only [RingHom.prod_apply, Prod.mk.injEq] at hs
     obtain ⟨hs1, hs2⟩ := hs
     have : s = 0 := Subtype.ext hs1
     rw [← hs2, this, map_zero]
@@ -276,7 +282,7 @@ theorem mem_dom_of_hom [IsAlgClosed Ω] (z : L) {F : Type*} [Field F]
       rw [h3] at h2
       exact h2
     rw [h1]
-    simp only [G, coe_eval₂RingHom, eval₂_C, RingHom.comp_apply]
+    simp only [G, coe_eval₂RingHom, eval₂_C]
     show ι (Ideal.Quotient.mk m ⟨x, hx⟩) = a
     rw [Ideal.Quotient.lift_mk]
     exact hΓ.hom_eq_of_mem hxa

@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
-import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
+public import Theorems.Thm_CartierDual_exists_algHomEquiv_groupLike
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_monoidAlgebra_of_points
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
+public import Theorems.Thm_HopfAlgebra_exists_quotientFlag_of_galoisStableChain_of_fixedPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_inertiaCyclotomic_submonoid_of_isAlgClosed
 
 set_option autoImplicit false
@@ -289,8 +294,7 @@ theorem AlgHom.apply_mem_valuationSubring_of_moduleFinite
     have hi' : i < p.natDegree := Finset.mem_range.mp hi
     rw [Valuation.map_mul, Valuation.map_pow]
     calc A.valuation (algebraMap O L (p.coeff i)) * A.valuation (f h) ^ i
-        ≤ 1 * A.valuation (f h) ^ i := by
-          exact mul_le_mul' ((A.valuation_le_one_iff _).mpr (hOA (p.coeff i))) le_rfl
+        ≤ 1 * A.valuation (f h) ^ i := mul_le_mul' ((A.valuation_le_one_iff _).mpr (hOA (p.coeff i))) le_rfl
       _ = A.valuation (f h) ^ i := one_mul _
       _ < A.valuation (f h) ^ p.natDegree := pow_lt_pow_right₀ hgt hi'
   have hcontra : A.valuation (f h ^ p.natDegree) < A.valuation (f h) ^ p.natDegree := by

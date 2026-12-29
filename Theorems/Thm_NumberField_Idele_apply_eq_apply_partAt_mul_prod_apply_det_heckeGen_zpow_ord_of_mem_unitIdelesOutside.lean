@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
-import P2M.Sol.S_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

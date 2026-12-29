@@ -1,9 +1,15 @@
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
-import P2M.Sol.S_IharaTower_map_torsionBySet_eq_of_forall_eq_smul_of_finrank_le
+module
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_map_torsionBySet_eq_of_forall_eq_smul_of_finrank_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_Ideal_isSeparable_quotient_of_forall_prime_not_dvd_card_inertia
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_isSeparable_quotient_of_forall_prime_not_dvd_card_inertia
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsInvariant_isSeparable_of_isFractionRing_quotient_of_lt_of_isUnit_card_inertia
 
 set_option autoImplicit false

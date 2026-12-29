@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_ModularCurve_X1DegeneracyPullback
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_X1DegeneracyPullback
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JOne_degeneracyPullbackPair_comm_diamondOneBar
 
 set_option autoImplicit false

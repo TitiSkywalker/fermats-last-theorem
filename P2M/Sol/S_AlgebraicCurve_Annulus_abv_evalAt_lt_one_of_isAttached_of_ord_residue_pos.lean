@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_abv_evalAt_lt_one_of_isAttached_of_ord_residue_pos
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ private theorem abv_eq_one_of_isUnit_valuationSubring {L : Type*} [Field L] {A :
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2

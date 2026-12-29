@@ -1,24 +1,18 @@
-import Theorems.Thm_AutomorphicForm_setIntegral_fundamentalDomain_slab_sigmaAdelicAct_eq_measureReal_mul_integral_map_of_isTwistedSectionFnOn
-import Theorems.Thm_AutomorphicForm_exists_measure_fundamentalDomain_op_twistedCentralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_forall_ne_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_centralizer_forall_isFundamentalDomain_op_inter_eq_mul_log_and_isOrbitalIntegralOn_centralScalar_iff
-import Theorems.Thm_AutomorphicForm_isMulRightInvariant_twistedCentralizer_adeleRing_of_normString_eq_toTensorGL_centralScalar_of_finrank_eq_two
-import Theorems.Thm_MeasureTheory_exists_measurableSet_isFundamentalDomain_op_of_discreteTopology
-import Theorems.Thm_AutomorphicForm_exists_isCompact_setOf_twistedConj_mem_subset_twistedCentralizer_mul_of_forall_ne_scalar_of_finrank_eq_two
-import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_setIntegral_fundamentalDomain_slab_sigmaAdelicAct_eq_measureReal_mul_integral_map_of_isTwistedSectionFnOn
+public import Theorems.Thm_AutomorphicForm_exists_measure_fundamentalDomain_op_twistedCentralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_forall_ne_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_centralizer_forall_isFundamentalDomain_op_inter_eq_mul_log_and_isOrbitalIntegralOn_centralScalar_iff
+public import Theorems.Thm_MeasureTheory_exists_measurableSet_isFundamentalDomain_op_of_discreteTopology
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_setOf_twistedConj_mem_subset_twistedCentralizer_mul_of_forall_ne_scalar_of_finrank_eq_two
+public import Theorems.Thm_MeasureTheory_exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_sigmaCentralizerDomain_eq_mul_apply_centralScalar_of_normClassMap_eq_mk_scalar_of_forall_ne_scalar_of_finrank_eq_two
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent ContinuousAddEquiv.preimage_mulLeft_smul AutomorphicForm.cpowChar_apply_val
@@ -54,7 +48,7 @@ theorem scalar_injective :
   intro a b h
   have := congrArg (fun g : GL (Fin 2) A => (g : Matrix (Fin 2) (Fin 2) A) 0 0) h
   refine Units.ext ?_
-  simpa [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply] using this
+  simpa [Matrix.scalar_apply] using this
 
 theorem scalar_mul_comm (c : Aˣ) (g : GL (Fin 2) A) : sc c * g = g * sc c := by
   refine Units.ext ?_
@@ -340,7 +334,7 @@ theorem normString_mul_scalar (a : GL (Fin 2) (L ⊗[K] A)) (c : (L ⊗[K] A)ˣ)
 
 theorem sigmaTensor_includeLeft (l : L) :
     AutomorphicForm.sigmaTensor K L A θ (l ⊗ₜ[K] (1 : A)) = θ l ⊗ₜ[K] (1 : A) := by
-  simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [AutomorphicForm.sigmaTensor]
 
 theorem sigmaGL_map_includeLeft (g : GL (Fin 2) L) :
     AutomorphicForm.sigmaGL K L A θ (Matrix.GeneralLinearGroup.map
@@ -443,7 +437,7 @@ theorem idelicNorm_unitsAct (τ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) 
     rw [map_mul, MulAut.mul_apply]
   rw [hprod, hprod] at h
   have h1 := congrArg (fun w : (AdeleRing (𝓞 L) L)ˣ => (w : AdeleRing (𝓞 L) L)) h
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h1
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at h1
   exact Units.ext (hβinj h1)
 
 theorem normString_eq (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers θ)
@@ -556,11 +550,11 @@ theorem discreteTopology_globalPoints_range :
       · show ((1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 0 0) ∈ U₁
         simpa using h1U
       · show ((1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 1) ∈ U₁
-        simpa using h1U
+        exact h1U
       · show ((1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 0 1) ∈ U₀
         simpa using h0U
       · show ((1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0) ∈ U₀
-        simpa using h0U
+        exact h0U
     · intro hp
       obtain ⟨γ, hγ⟩ := p.2
       have hval : ∀ i j, ent i j (p : AutomorphicForm.AdelicGL2 (𝓞 F) F) = ι (γ i j) := by
@@ -575,10 +569,10 @@ theorem discreteTopology_globalPoints_range :
       have hγ1 : γ = 1 := by
         refine Units.ext (Matrix.ext fun i j => ?_)
         fin_cases i <;> fin_cases j
-        · simpa using e00
+        · exact e00
         · simpa using e01
-        · simpa using e10
-        · simpa using e11
+        · exact e10
+        · exact e11
       apply Subtype.ext
       show (p : AutomorphicForm.AdelicGL2 (𝓞 F) F) = 1
       rw [← hγ, hγ1, map_one]

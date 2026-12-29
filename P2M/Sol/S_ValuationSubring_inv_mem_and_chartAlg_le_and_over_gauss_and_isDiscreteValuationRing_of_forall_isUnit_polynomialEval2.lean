@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_inv_mem_and_chartAlg_le_and_over_gauss_and_isDiscreteValuationRing_of_forall_isUnit_polynomialEval2
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem inv_mem_of_isUnit {x : F} (hx : x ∈ O) (hu : IsUnit (⟨x, hx⟩ : ↥
   have h1 : x * (((u⁻¹ : (↥O)ˣ) : ↥O) : F) = 1 := by
     have := congrArg (fun y : ↥O => (y : F)) u.mul_inv
     rw [hu] at this
-    simpa using this
+    exact this
   rw [inv_eq_of_mul_eq_one_right h1]
   exact Subtype.coe_prop _
 
@@ -156,7 +161,7 @@ theorem solution
 
   have hfu : IsUnit (⟨f, hfO⟩ : ↥O) := by
     obtain ⟨hO, hu⟩ := hgeo Polynomial.X ⟨1, by simp⟩
-    have : (⟨_, hO⟩ : ↥O) = ⟨f, hfO⟩ := Subtype.ext (by simp [Polynomial.eval₂_X])
+    have : (⟨_, hO⟩ : ↥O) = ⟨f, hfO⟩ := Subtype.ext (by simp)
     rwa [this] at hu
   have hf0 : f ≠ 0 := ne_zero_of_isUnit O hfO hfu
   have hfinv : f⁻¹ ∈ O := inv_mem_of_isUnit O hfO hfu
@@ -209,7 +214,7 @@ theorem solution
       intro h
       apply (map_ne_zero_iff _ hinj).mpr hϖ0
       have := congrArg (fun y : ↥(chartAlgFin R F f) => (y : F)) h
-      simpa using this
+      exact this
     haveI : 𝔓.FiniteHeight := ⟨Or.inr (by rw [h𝔓ht]; exact ENat.one_ne_top)⟩
     have hmin : 𝔓 ∈ (Ideal.span {algebraMap R ↥(chartAlgFin R F f) ϖ}).minimalPrimes := by
       refine Ideal.mem_minimalPrimes_of_height_eq hle ?_
@@ -224,7 +229,7 @@ theorem solution
     have hRV : ∀ a : R, algebraMap R F a ∈ V := by
       intro a
       have := hchartV (algebraMap R ↥(chartAlgFin R F f) a)
-      simpa using this
+      exact this
     have hVm : ∀ a ∈ maximalIdeal R, algebraMap R F a ∈ V.nonunits := by
       intro a ha
       rw [hϖ, Ideal.mem_span_singleton'] at ha

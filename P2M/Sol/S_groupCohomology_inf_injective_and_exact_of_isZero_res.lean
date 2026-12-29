@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_inf_injective_and_exact_of_isZero_res
 
 set_option autoImplicit false
@@ -296,7 +302,7 @@ lemma exists_of_cocycle (h1 : IsZero (groupCohomology (Rep.res S.subtype A) 1)) 
     (groupCohomology.mem_cocycles₁_iff (A := Rep.res S.subtype A) c).2 hc
   have hz : (groupCohomology.H1π (Rep.res S.subtype A)) ⟨c, hmem⟩ = 0 := by
     have : (𝟙 (groupCohomology.H1 (Rep.res S.subtype A)) : _ ⟶ _) = 0 := h1.eq_of_src _ _
-    simpa using congrArg (fun φ : groupCohomology.H1 (Rep.res S.subtype A) ⟶ _ => φ.hom ((groupCohomology.H1π (Rep.res S.subtype A)) ⟨c, hmem⟩)) this
+    exact congrArg (fun φ : groupCohomology.H1 (Rep.res S.subtype A) ⟶ _ => φ.hom ((groupCohomology.H1π (Rep.res S.subtype A)) ⟨c, hmem⟩)) this
   rw [groupCohomology.H1π_eq_zero_iff] at hz
   obtain ⟨a, ha⟩ := hz
   refine ⟨a, fun s => ?_⟩
@@ -477,8 +483,7 @@ theorem base_one (A : Rep.{u} k G) :
     exact (ShortComplex.moduleCat_exact_iff _).1 (groupCohomology.H1InfRes_exact A S) x hx
 
 lemma comp_apply_eq {X Y Y' Z : ModuleCat.{u} k} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'} {g' : Y' ⟶ Z} (h : f ≫ g = f' ≫ g') (x : X) :
-    g.hom (f.hom x) = g'.hom (f'.hom x) := by
-  simpa using congrArg (fun φ : X ⟶ Z => φ.hom x) h
+    g.hom (f.hom x) = g'.hom (f'.hom x) := congrArg (fun φ : X ⟶ Z => φ.hom x) h
 
 theorem step (q : ℕ) (hq : 1 ≤ q) (A : Rep.{u} k G)
     (h1 : IsZero (groupCohomology (Rep.res S.subtype A) 1)) (hP : P S q (upObj A)) : P S (q + 1) A := by

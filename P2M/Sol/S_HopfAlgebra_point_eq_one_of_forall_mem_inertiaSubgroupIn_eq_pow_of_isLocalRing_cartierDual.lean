@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_multiplicativeType_sub
-import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_IsLocalRing_tensorProduct_of_algHom_retraction_of_isLocalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
+public import Theorems.Thm_HopfAlgebra_exists_surjective_bialgHom_monoidAlgebra_of_multiplicativeType_sub
+public import Theorems.Thm_CartierDual_exists_algEquiv_monoidAlgebra_pi
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_IsLocalRing_tensorProduct_of_algHom_retraction_of_isLocalHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual
 attribute [-instance] AlgebraicClosure.Rat.isGalois CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply
@@ -373,7 +376,7 @@ theorem dualPrecomp_injective (θ : A →ₐc[R] B) (hθ : Function.Surjective �
   refine CartierDual.ext fun b => ?_
   obtain ⟨a, rfl⟩ := hθ b
   have := congrArg (fun χ : CartierDual R A => χ a) h
-  simpa using this
+  exact this
 
 end S4
 p2m_reactivate "P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual.A2Glue.AlgEquiv P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual.A2Glue"

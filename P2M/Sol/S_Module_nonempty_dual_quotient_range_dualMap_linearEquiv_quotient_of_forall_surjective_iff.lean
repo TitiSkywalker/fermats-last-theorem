@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_nonempty_dual_quotient_range_dualMap_linearEquiv_quotient_of_forall_surjective_iff
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem span_singleton_eq_top [Module.Finite R E] (ψ₀ : E →ₗ[R] R ⧸ �
     have h1 : r • ψ₀ e = 0 := by rw [← LinearMap.smul_apply, ← hr]; exact hψe
     apply he
     have := congrArg (fun z => ((hu.unit⁻¹ : Rˣ) : R) • z) h1
-    simpa [smul_smul, IsUnit.val_inv_mul] using this
+    simpa [smul_smul] using this
   have hψ0 : ψ = 0 := by rw [hr]; exact smul_eq_zero_of_mem hrm ψ₀
   apply hf
   obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective N q
@@ -126,7 +131,7 @@ theorem core [Module.Finite R E] (I : Ideal R) (hI : I ≤ 𝔪) (hIN : ∃ N : 
     have hu' : IsUnit a := by by_contra h; exact hu ((IsLocalRing.mem_maximalIdeal a).mpr h)
     have h0 : e = 0 := by
       have := congrArg (fun x => ((hu'.unit⁻¹ : Rˣ) : R) • x) ((hmem𝔞 a).mp ha)
-      simpa [smul_smul, IsUnit.val_inv_mul] using this
+      simpa [smul_smul] using this
     exact he (by rw [h0, map_zero])
 
   have h1 : 𝔞 ≤ I := by
@@ -230,7 +235,7 @@ theorem solution
       rw [map_smul, LinearEquiv.apply_symm_apply]
       apply Subtype.ext
       have := congrArg Subtype.val hc
-      simp only [Submodule.coe_smul] at this
+      simp only at this
       rw [Submodule.coe_smul]
       rw [← this]
       exact (algebraMap_smul (R ⧸ 𝔪) r (v : (R ⧸ 𝔪) ⊗[R] K₀)).symm

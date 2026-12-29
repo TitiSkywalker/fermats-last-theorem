@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_linearEquiv_forall_algHom_matrix_apply_eq_mulVec_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -30,10 +36,10 @@ theorem solution
     intro w
     have h1 : single (0 : Fin 2) (0 : Fin 2) (1 : k) + single 1 1 1 = 1 := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.single, Matrix.one_apply]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
     have h : P 0 0 + P 1 1 = 1 := by rw [hP, hP, ← map_add, h1, map_one]
     have h2 : (P 0 0 + P 1 1) w = (1 : W →ₗ[k] W) w := by rw [h]
-    simpa using h2
+    exact h2
 
   have hex : ∃ w₀ : W, P 0 0 w₀ ≠ 0 := by
     by_contra hno
@@ -62,14 +68,14 @@ theorem solution
     have h := congrArg (P 0 i) hg
     rw [map_zero, Fin.sum_univ_two, map_add, map_smul, map_smul, hPb, hPb] at h
     fin_cases i
-    · simp only [if_true, Fin.isValue, if_false] at h
+    · simp only [Fin.isValue, if_false] at h
       simpa [hb0] using h
     · simp at h
       simpa [hb0] using h
   have hcard : Fintype.card (Fin 2) = Module.finrank k W := by rw [hW, Fintype.card_fin]
   let B : Module.Basis (Fin 2) k W := basisOfLinearIndependentOfCardEqFinrank hli hcard
   have hB : ∀ i, B i = b i := fun i => by
-    simp [B, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [B]
 
   have hact : ∀ (m : Matrix (Fin 2) (Fin 2) k) (l : Fin 2), ψ m (b l) = m 0 l • b 0 + m 1 l • b 1 := by
     intro m l
@@ -86,7 +92,7 @@ theorem solution
 
   suffices h : (B.equivFun.toLinearMap).comp (ψ m) = (Matrix.mulVecLin m).comp B.equivFun.toLinearMap by
     have := LinearMap.congr_fun h w
-    simpa using this
+    exact this
   refine B.ext fun l => ?_
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Matrix.mulVecLin_apply]
   rw [hB, hact, map_add, map_smul, map_smul, ← hB 0, ← hB 1, ← hB l]

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_AdelicDock_LocalEmbedding
+module
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_AdelicDock_LocalEmbedding
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField MeasureTheory AutomorphicForm
 

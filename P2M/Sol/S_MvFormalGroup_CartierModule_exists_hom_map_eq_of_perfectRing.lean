@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_WittPointFamily
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_of_forall_le_order_presPi
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebung_homothety_add
-import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_WittPointFamily
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_le_order_coeff_sub_of_forall_le_order_presPi
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebung_homothety_add
+public import Theorems.Thm_MvFormalGroup_CartierModule_tangent_surjective
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_hom_map_eq_of_perfectRing
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -457,7 +462,7 @@ theorem val_inlPt_add_inrPt : (inlPt Φ + inrPt Φ).val = Φ.toPowerSeries := by
 theorem prod_X_pow_eq_monomial {σ : Type*} (e : σ →₀ ℕ) :
     (e.prod fun s k => (X s : MvPowerSeries σ R) ^ k) = monomial e 1 := by
   have h := monomial_eq e (fun _ : σ => (1 : R))
-  have h1 : (e.prod fun _ n => (1 : R) ^ n) = 1 := by simp [Finsupp.prod]
+  have h1 : (e.prod fun _ n => (1 : R) ^ n) = 1 := by simp
   rw [h1] at h
   rw [h]
   exact Finsupp.prod_congr fun s _ => by rw [one_smul]

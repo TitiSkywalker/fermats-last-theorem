@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_PhiGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_monic_natDegree_le_aeval_jqModC_eq_zero
 set_option autoImplicit false
 open Polynomial IntermediateField

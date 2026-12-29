@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_ringEquiv_of_ringEquiv_apply_eq
+module
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_TwoChartIntegralModel_exists_iso_of_ringEquiv_of_ringEquiv_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

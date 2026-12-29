@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_existsUnique_ringHom_comp_eq_constantCoeff_of_isNilpotent_ker
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem solution
   classical
   obtain ⟨N, hN⟩ := hnil
   set I : Ideal B := RingHom.ker ρ with hIdef
-  have hIN : I ^ N = ⊥ := by simpa using hN
+  have hIN : I ^ N = ⊥ := hN
   have hIN1 : I ^ (N + 1) = ⊥ := by rw [pow_succ, hIN, Ideal.bot_mul]
 
   have hpI : ((p : ℕ) : B) ∈ I := by

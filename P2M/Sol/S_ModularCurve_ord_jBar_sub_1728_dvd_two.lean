@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_ModularCurve_JLinePlacesBar
-import Definitions.Def_HahnSeries_RamificationBound
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_AlgebraicCurve_Place_ord_dvd_of_forall_hahnSeries_embedding_hasRamBound
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_HahnSeries_mem_puiseuxRamSubfield_iff
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_WeierstrassCurve_exists_isUnit_discriminant_and_c6_sq_eq_mul_X_sq_powerSeries
-import Theorems.Thm_WeierstrassCurve_hasRamBound_one_of_nsmul_eq_zero_of_isUnit_discriminant_powerSeries
-import Theorems.Thm_ModularCurve_ModularPolynomialData_mem_of_isRoot_map_j_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_ModularCurve_JLinePlacesBar
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Theorems.Thm_AlgebraicCurve_Place_ord_dvd_of_forall_hahnSeries_embedding_hasRamBound
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_WeierstrassCurve_exists_isUnit_discriminant_and_c6_sq_eq_mul_X_sq_powerSeries
+public import Theorems.Thm_WeierstrassCurve_hasRamBound_one_of_nsmul_eq_zero_of_isUnit_discriminant_powerSeries
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_mem_of_isRoot_map_j_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_jBar_sub_1728_dvd_two
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec
@@ -80,7 +82,7 @@ theorem hahnExpMul_comp_eval (n : ℕ) (hn : 0 < n) (j₀ : HahnSeries ℚ K) :
     (hahnExpMul n hn).comp (Polynomial.eval₂RingHom (Int.castRingHom (HahnSeries ℚ K)) j₀)
       = Polynomial.eval₂RingHom (Int.castRingHom (HahnSeries ℚ K)) (hahnExpMul n hn j₀) := by
   refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-  simp [Polynomial.eval₂RingHom]
+  simp
 
 theorem spec_hahnExpMul (n : ℕ) (hn : 0 < n) (Φ : Polynomial (Polynomial ℤ)) (j₀ : HahnSeries ℚ K) :
     spec Φ (hahnExpMul n hn j₀) = (spec Φ j₀).map (hahnExpMul n hn) := by
@@ -92,7 +94,7 @@ theorem hasRamBound_one_ofPowerSeries (p : PowerSeries K) :
   have hq' : q ∈ Set.range ((↑) : ℕ → ℚ) := by
     by_contra h
     rw [HahnSeries.mem_support, HahnSeries.ofPowerSeries_apply] at hq
-    exact hq (HahnSeries.embDomain_notin_range (by simpa using h))
+    exact hq (HahnSeries.embDomain_notin_range (h))
   obtain ⟨m, rfl⟩ := hq'
   exact ⟨(m : ℤ), by push_cast; ring⟩
 
@@ -118,7 +120,7 @@ theorem transcendental_single_one : Transcendental K (HahnSeries.single (1 : ℚ
       = (HahnSeries.ofPowerSeries ℚ K) (q : PowerSeries K) := by
     have hp := congrFun (congrArg DFunLike.coe heq) p
     have hq := congrFun (congrArg DFunLike.coe heq) q
-    simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, RingHom.coe_comp,
+    simp only [RingHom.coe_coe, RingHom.coe_comp,
       Function.comp_apply, Polynomial.coeToPowerSeries.ringHom_apply] at hp hq
     rw [← hp, ← hq]; exact hpq
   exact Polynomial.coe_injective K (HahnSeries.ofPowerSeries_injective hpq')
@@ -170,7 +172,7 @@ theorem j_eq_1728_add_single_two_one (𝓔 : WeierstrassCurve (PowerSeries K)) (
     rw [WeierstrassCurve.map_c₄, ← map_pow, hc4'', map_mul, WeierstrassCurve.map_Δ,
       map_add, map_ofNat, map_pow, HahnSeries.ofPowerSeries_X, HahnSeries.single_pow, one_pow]
     congr 3
-    simp [nsmul_eq_mul]
+    simp
   exact hWΔ.mul_left_cancel (hΔj.trans hc4')
 
 theorem hasRamBound_two_of_isRoot_at_1728
@@ -332,7 +334,7 @@ theorem hasRamBound_of_one' {e : ℕ} (he : 0 < e) {y : HahnSeries ℚ (Algebrai
   intro g hg
   obtain ⟨k, hk⟩ := hy hg
   refine ⟨k * e, ?_⟩
-  simp only [Nat.cast_one, div_one] at hk
+  simp only [Nat.cast_one] at hk
   have he' : (e : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr he.ne'
   rw [← hk]; push_cast; field_simp
 
@@ -369,7 +371,7 @@ theorem forall_hasRamBound_of_roots (data : ModularPolynomialData N) (c : Algebr
     have h := (Polynomial.hom_eval₂ data.Φ
       (Polynomial.eval₂RingHom (Int.castRingHom ↥(modularFunctionFieldBar N)) (jb N)) ψ.toRingHom (jNb N)).symm
     rw [eval₂_Phi_jb_jNb N data, map_zero] at h
-    simpa using h
+    exact h
   have htop := ModularCurve.adjoin_jBar_jNBar_eq_top (AlgebraicClosure ℚ) N
   have hle : (⊤ : IntermediateField (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) ≤ T := by
     rw [← htop, IntermediateField.adjoin_le_iff]
@@ -418,5 +420,4 @@ p2m_reactivate "P2MW.S_ModularCurve_ord_jBar_sub_1728_dvd_two.OrdJBarSub1728 P2M
 theorem solution (N : ℕ) [NeZero N]
     (v : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N))
     (hpos : 0 < v.ord (ModularCurve.jBar N - algebraMap (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N) 1728)) :
-    v.ord (ModularCurve.jBar N - algebraMap (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N) 1728) ∣ 2 := by
-  exact OrdJBarSub1728.ord_jb_sub_1728_dvd_two N v hpos
+    v.ord (ModularCurve.jBar N - algebraMap (AlgebraicClosure ℚ) ↥(ModularCurve.modularFunctionFieldBar N) 1728) ∣ 2 := OrdJBarSub1728.ord_jb_sub_1728_dvd_two N v hpos

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_coeff_two_mul_tateUnivY_add_tateUnivX
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_coeff_two_mul_tateUnivY_add_tateUnivX
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_two_mul_cuspPoint_snd_add_fst
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem toFin2_injective : Function.Injective toFin2 := by
   intro x y h
   have h0 := DFunLike.congr_fun h 0
   have h1 := DFunLike.congr_fun h 1
-  simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
+  simp only [toFin2_apply_one] at h0 h1
   exact Prod.ext h0 h1
 
 theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
@@ -178,7 +183,7 @@ theorem lhs_eq_lineSum {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (h
   have h := ModularCurve.coeff_two_mul_tateUnivY_add_tateUnivX e.1 e.2
   have he : (Finsupp.single 0 e.1 + Finsupp.single 1 e.2 : Fin 2 →₀ ℕ) = toFin2 e := by
     rw [← toFin2_pair (Finsupp.single 0 e.1 + Finsupp.single 1 e.2)]
-    simp [Finsupp.add_apply, Finsupp.single_apply]
+    simp [Finsupp.add_apply]
   rw [he, MvPowerSeries.coeff_apply, MvPowerSeries.coeff_apply] at h
   rw [h]
 
@@ -231,7 +236,7 @@ theorem sum_above_eq {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (hj 
       rw [← hline, he1, ht]
       have : (N - j) * (d * t) + j * (d * t) = N * (d * t) := by
         rw [← add_mul, Nat.sub_add_cancel hjN.le]
-      nlinarith [this]
+      linarith [this]
     have hd0 : 0 < d := by omega
     simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal]
     refine ⟨⟨?_, by omega⟩, ?_⟩
@@ -255,7 +260,7 @@ theorem sum_above_eq {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (hj 
     · rw [← hmul, hm]
       have : (N - j) * (md.2 * q) + j * (md.2 * q) = N * (md.2 * q) := by
         rw [← add_mul, Nat.sub_add_cancel hjN.le]
-      nlinarith [this]
+      linarith [this]
     · rw [Nat.add_sub_cancel_left]; exact Dvd.intro _ rfl
   ·
     intro e he
@@ -269,7 +274,7 @@ theorem sum_above_eq {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (hj 
       rw [← hline, he1, ht]
       have : (N - j) * (d * t) + j * (d * t) = N * (d * t) := by
         rw [← add_mul, Nat.sub_add_cancel hjN.le]
-      nlinarith [this]
+      linarith [this]
     have hd0 : 0 < d := by omega
     have hq : (n / d - j) / N = t := by
       rw [hn', Nat.mul_div_cancel_left _ hd0, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by omega)]

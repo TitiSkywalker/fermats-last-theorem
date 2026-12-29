@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
 set_option autoImplicit false
 universe u v
@@ -139,7 +145,7 @@ lemma law_coassoc :
   | tmul x c =>
       induction x using TensorProduct.induction_on with
       | zero => simp
-      | tmul a1 a2 => simp [Algebra.TensorProduct.assoc_tmul]
+      | tmul a1 a2 => simp
       | add x y hx hy => simp_all [TensorProduct.add_tmul]
   | add x y hx hy => simp_all
 
@@ -159,7 +165,7 @@ lemma mul'_comp_map_mk :
       (Ideal.Quotient.mkₐ F I).toLinearMap ∘ₗ LinearMap.mul' F A := by
   apply TensorProduct.ext'
   intro a b
-  simp [LinearMap.mul'_apply]
+  simp
 
 @[reducible] noncomputable def hopfAlgebraQ : HopfAlgebra F (A ⧸ I) :=
   letI : Bialgebra F (A ⧸ I) := bialgebraQ I hcomul hcounit

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_Presentation_ker_isFG
 
 set_option autoImplicit false
@@ -251,7 +257,7 @@ theorem GradedModule.Presentation.ker_isFG' [IsNoetherianRing R] : GradedModule.
     refine Submodule.sum_mem _ fun t _ => ?_
     have hft : toS f t ∈ GradedModule.freeGrade R n (d - de t) := by
       have := hf t (Set.mem_univ t)
-      simp only [show d + -de t = d - de t from by ring] at this
+      simp only at this
       exact this
     refine ⟨?_, GradedModule.K_smul_stable σ _ _ (hpv t).2⟩
     have := GradedModule.freeGrade_smul_mem_grade σ hft (hpv t).1
@@ -333,7 +339,7 @@ theorem GradedModule.Presentation.ker_isFG' [IsNoetherianRing R] : GradedModule.
     refine ⟨(fun t => if 0 ≤ d - de t then homogeneousComponent (d - de t).toNat (c t.1) else 0 :
         T → S), fun t _ => ?_, hproj.symm⟩
     have := hwit t
-    simp only [show d + -de t = d - de t from by ring] at this ⊢
+    simp only at this ⊢
     exact this
 
 end KerFG

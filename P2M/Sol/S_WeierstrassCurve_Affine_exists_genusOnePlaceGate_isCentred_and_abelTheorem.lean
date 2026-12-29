@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_Place_ord_eq_neg_log_of_valuationSubring_eq
-import Definitions.Def_WeierstrassCurve_GenusOnePic0
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_AlgebraicCurve_Place_ord_eq_neg_log_of_valuationSubring_eq
+public import Definitions.Def_WeierstrassCurve_GenusOnePic0
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_genusOnePlaceGate_isCentred_and_abelTheorem
 
 set_option autoImplicit false
@@ -82,8 +87,7 @@ theorem exists_eq_XYIdeal_of_isMaximal [IsAlgClosed F] (𝔪 : Ideal W.Coordinat
 
   have heval : W.Equation x y := by
     have h0 := DFunLike.congr_fun key W.polynomial
-    simp only [RingHom.comp_apply, AdjoinRoot.mk_self, _root_.map_zero,
-      Polynomial.coe_evalRingHom] at h0
+    simp only [RingHom.comp_apply, AdjoinRoot.mk_self, Polynomial.coe_evalRingHom] at h0
     exact (map_eq_zero_iff (algebraMap F (W.CoordinateRing ⧸ 𝔪)) he.1).mp h0.symm
 
   have hXmem : XClass W x ∈ 𝔪 := by
@@ -435,7 +439,7 @@ theorem RRSpace_zero : RRSpace W 0 = (1 : Submodule F W.CoordinateRing) := by
     simpa using hq
   have hp0 : p = C (p.coeff 0) := by
     refine degree_le_zero_iff.mp (Nat.WithBot.lt_one_iff_le_zero.mp ?_)
-    simpa using hp
+    exact hp
   rw [hq0, zero_smul, add_zero, hp0, smul, mul_one, ← algebraMap_eq_mk_C_C_s18priv]
   exact Submodule.mem_one.mpr ⟨p.coeff 0, rfl⟩
 
@@ -1134,7 +1138,7 @@ p2m_export "AlgebraicCurve.Place" "ord_pow"
 private theorem _root_.AlgebraicCurve.Place.ord_ringHom_eq_natDegree_mul {φ : K[X] →+* F} (hφinj : Function.Injective φ)
     (hφC : ∀ c : K, φ (C c) = algebraMap K F c) (hz : v.ord (φ X) < 0) :
     ∀ {p : K[X]}, p ≠ 0 → v.ord (φ p) = p.natDegree * v.ord (φ X) := by
-  have hX0 : φ X ≠ 0 := fun h => by simp [Place.ord, h] at hz
+  have hX0 : φ X ≠ 0 := fun h => by simp [h] at hz
 
   have hmono : ∀ (c : K) (n : ℕ), c ≠ 0 → v.ord (φ (C c * X ^ n)) = n * v.ord (φ X) := by
     intro c n hc
@@ -1337,7 +1341,7 @@ theorem isFinitePlace_of_mem
       simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
         Polynomial.coeff_C_mul, Polynomial.coeff_C]
       refine add_mem ?_ (sub_mem ?_ ?_)
-      · split <;> simp [v.toValuationSubring.one_mem, v.toValuationSubring.zero_mem]
+      · split <;> simp [v.toValuationSubring.zero_mem]
       · split
         · rw [mul_one]; exact hpoly _
         · rw [mul_zero]; exact v.toValuationSubring.zero_mem
@@ -1529,7 +1533,7 @@ theorem eq_of_not_isFinitePlace_of_not_isFinitePlace
   refine AlgebraicCurve.Place.ext ?_
   ext z
   rcases eq_or_ne z 0 with rfl | hz
-  · simp [v.toValuationSubring.zero_mem, w.toValuationSubring.zero_mem]
+  · simp [w.toValuationSubring.zero_mem]
   obtain ⟨a, b, hb, hzab⟩ := IsFractionRing.div_surjective (A := W.CoordinateRing) z
   have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
   have ha0 : a ≠ 0 := by

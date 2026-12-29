@@ -1,11 +1,15 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
-import Theorems.Thm_HopfAlgebra_exists_formallyEtale_bialgEquiv_baseChange_zmodp
-import Theorems.Thm_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_isReduced_bialgHom_injective_comp_eq_pow_zmodp
+public import Theorems.Thm_HopfAlgebra_exists_formallyEtale_bialgEquiv_baseChange_zmodp
+public import Theorems.Thm_Bialgebra_existsUnique_bialgHom_baseChange_eq_zmodp
+public import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+public import Theorems.Thm_IsAdicComplete_exists_isDomain_isDiscreteValuationRing_of_ker_algebraMap_zmod_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_formallyEtale_bialgHom_injective_bijective_baseChange_zmodp
 
 set_option autoImplicit false
@@ -276,7 +280,7 @@ private theorem map_congr_symm (t : β ⊗[R] β) : by
   letI := commRing e; letI := algebra R e
   induction t using TensorProduct.induction_on with
   | zero => simp
-  | tmul x y => simp [Algebra.TensorProduct.congr_apply]
+  | tmul x y => simp
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 private noncomputable def coalgEquivSymm : by
@@ -412,7 +416,7 @@ private theorem isCocomm [Coalgebra.IsCocomm R β] : by
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul x y => simp [Algebra.TensorProduct.congr_apply]
+    | tmul x y => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   rw [hnat]
   congr 1

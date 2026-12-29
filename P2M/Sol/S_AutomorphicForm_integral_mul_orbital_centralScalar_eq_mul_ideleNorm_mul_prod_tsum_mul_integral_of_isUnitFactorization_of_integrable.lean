@@ -1,18 +1,20 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegralOn_adeleRing_eq_mul_prod_of_isUnitFactorization
-import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isOrbitalIntegralOn_of_isOrbitalIntegralOn_smul_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_smul_diagonal_of_forall_centralUnit_mul
-import Theorems.Thm_AutomorphicForm_eq_ite_inv_norm_sub_one_of_isOrbitalIntegral_indicator_localIntegralSet_diagonal
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_partAt_mul_prod_norm_mul_finprod_norm_eq_one
-import Theorems.Thm_NumberField_Idele_integral_mul_indicator_unitIdelesOutside_mul_prod_translate_eq_mul_integral_mul_prod_tsum
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegralOn_adeleRing_eq_mul_prod_of_isUnitFactorization
+public import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isOrbitalIntegralOn_of_isOrbitalIntegralOn_smul_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_smul_diagonal_of_forall_centralUnit_mul
+public import Theorems.Thm_AutomorphicForm_eq_ite_inv_norm_sub_one_of_isOrbitalIntegral_indicator_localIntegralSet_diagonal
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_partAt_mul_prod_norm_mul_finprod_norm_eq_one
+public import Theorems.Thm_NumberField_Idele_integral_mul_indicator_unitIdelesOutside_mul_prod_translate_eq_mul_integral_mul_prod_tsum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_integral_mul_orbital_centralScalar_eq_mul_ideleNorm_mul_prod_tsum_mul_integral_of_isUnitFactorization_of_integrable
@@ -132,7 +134,7 @@ theorem coe_gammaPrime (w : (AdeleRing (𝓞 K) K)ˣ) :
       !![(w : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K), 0; 0, (w : AdeleRing (𝓞 K) K)] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gammaPrime, AutomorphicForm.centralScalar, diagUnits2, Matrix.GeneralLinearGroup.scalar,
+    simp [gammaPrime, AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar,
       Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem coe_finComponent_gammaPrime (w : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
@@ -148,7 +150,7 @@ theorem coe_finComponent_gammaPrime (w : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOn
           FiniteAdeleRing (𝓞 K) K) v := rfl
   rw [h, coe_gammaPrime]
   fin_cases i <;> fin_cases j
-  · simp [Matrix.diagonal]
+  · simp
     rfl
   · simp [Matrix.diagonal]
     rfl
@@ -347,7 +349,7 @@ theorem diagonal_mem_localIntegralSet (v : HeightOneSpectrum (𝓞 K)) (g : GL (
     refine Matrix.inv_eq_left_inv ?_
     rw [Matrix.diagonal_mul_diagonal]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, ha0, hb0]
+    fin_cases i <;> fin_cases j <;> simp [ha0, hb0]
   rw [AutomorphicForm.mem_localIntegralSet, hginv]
   simp_rw [hg]
   constructor
@@ -359,7 +361,7 @@ theorem diagonal_mem_localIntegralSet (v : HeightOneSpectrum (𝓞 K)) (g : GL (
     · simpa [Matrix.diagonal] using hint b hb.le
   · intro i j
     fin_cases i <;> fin_cases j
-    · simpa [Matrix.diagonal] using hint a⁻¹ (by rw [norm_inv, ha, inv_one])
+    · simpa using hint a⁻¹ (by rw [norm_inv, ha, inv_one])
     · simp [Matrix.diagonal]
     · simp [Matrix.diagonal]
     · simpa [Matrix.diagonal] using hint b⁻¹ (by rw [norm_inv, hb, inv_one])
@@ -723,7 +725,7 @@ theorem perClass_main [DecidableEq (HeightOneSpectrum (𝓞 K))]
     intro v hvT
     rw [htT v hvT, hgpM v (Finset.disjoint_left.mp hTS hvT)]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+    fin_cases i <;> fin_cases j <;> simp
 
   have hTid : ∀ v ∈ T, ∀ (J Jt : ℂ),
       AutomorphicForm.IsOrbitalIntegral K v (finComponent (𝓞 K) K v (glFin (𝓞 K) K (gammaPrime K u p))) (τf v)
@@ -1077,7 +1079,7 @@ theorem solution
       rw [hcU1, mul_one, hGz]
       have hzU' : ∀ v ∉ S ∪ T, ‖((z' : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v‖ = 1 := by
         intro v hv
-        exact (mem_unitIdelesOutside_iff_norm K _ z').mp hzU v (by simpa using hv)
+        exact (mem_unitIdelesOutside_iff_norm K _ z').mp hzU v (hv)
       have huv : ∀ v ∉ S ∪ T, ‖algebraMap K (v.adicCompletion K) (u : K)‖ = 1 := by
         intro v hv
         rw [Finset.mem_union, not_or] at hv
@@ -1153,7 +1155,7 @@ theorem solution
         constructor
         · rw [hU, SetLike.mem_coe, mem_unitIdelesOutside_iff_norm]
           intro v hv
-          exact (hcon v (by simpa using hv)).1
+          exact (hcon v (hv)).1
         · intro v hvS hvT
           rw [ord_eq_zero_iff_norm, huAv]
           exact (hcon v (by simp [hvS, hvT])).2

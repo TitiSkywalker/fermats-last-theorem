@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Sheaf_preservesInjectiveObjects_sheafCompose_uliftFunctor
 
 set_option autoImplicit false
@@ -159,7 +165,7 @@ noncomputable def freePsh (X : C) : Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
 
 private theorem freePsh_map_of (X : C) {Y Y' : Cᵒᵖ} (h : Y ⟶ Y') (f : unop Y ⟶ X) :
     (freePsh X).map h (FreeAbelianGroup.of f) = FreeAbelianGroup.of (h.unop ≫ f) := by
-  simp [freePsh]
+  simp
   exact FreeAbelianGroup.map_of_apply _
 
 private theorem freePsh_ulift_map_up (X : C) {Y Y' : Cᵒᵖ} (h : Y ⟶ Y')

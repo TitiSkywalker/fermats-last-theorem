@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory
 

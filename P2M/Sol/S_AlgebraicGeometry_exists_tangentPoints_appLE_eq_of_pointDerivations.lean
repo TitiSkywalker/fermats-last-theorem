@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_tangentPoints_appLE_eq_of_pointDerivations
 
 set_option autoImplicit false
@@ -111,7 +117,7 @@ theorem solution
   have happ : (eP ≫ U.ι).appLE U ⊤ hι = U.topIso.inv ≫ eP.appTop := by
     rw [← Scheme.Hom.appLE_comp_appLE eP U.ι U ⊤ ⊤ (by rw [Scheme.Opens.ι_preimage_self]) le_top]
     congr 1
-    simp only [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
+    simp only [Scheme.Opens.ι_appLE]
     rfl
   have hev_hom : CommRingCat.ofHom ev = (eP ≫ U.ι).appLE U ⊤ hι ≫ (Scheme.ΓSpecIso (CommRingCat.of K)).hom := by
     rw [happ, Category.assoc]; rfl
@@ -123,7 +129,7 @@ theorem solution
     have h2 := Spec.map_injective h1
     intro c
     have := congrArg (fun f : CommRingCat.of K ⟶ CommRingCat.of K => f.hom c) h2
-    simpa using this
+    exact this
 
   let v₀ : SquareZero.spec K M ⟶ X := Spec.map (CommRingCat.ofHom (θ ev M D)) ≫ hU.fromSpec
   have hx' : v₀ ≫ x = SquareZero.toBase K M := by

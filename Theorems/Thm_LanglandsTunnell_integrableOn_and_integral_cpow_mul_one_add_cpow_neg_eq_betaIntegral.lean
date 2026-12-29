@@ -1,6 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

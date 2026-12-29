@@ -1,26 +1,29 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
-import Definitions.Def_MDivRepresents
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
-import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jGeomGen_sub_eq_one
-import Theorems.Thm_ModularCurve_derivative_swapBivar_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jNGeomGen_sub_eq_one
-import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_evalBar_eq_mul_evalBar_of_mem_smoothLocalRingFst
-import Theorems.Thm_MvPolynomial_exists_coeff_aeval_optionElim_eq_zero_of_isUnit_eval_pderiv
-import Theorems.Thm_Polynomial_exists_coeff_sum_monomial_mul_sub_one_eq_zero_of_isUnit_coeff_zero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNFun_sub_pos_of_isAffineGeomPlace_reduceFst
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jNFun_sub_jNQFun_sub
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jFun_sub_eq_one
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jNFun_sub_eq_one
-import Theorems.Thm_ModularCurve_place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
+public import Definitions.Def_MDivRepresents
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
+public import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jGeomGen_sub_eq_one
+public import Theorems.Thm_ModularCurve_derivative_swapBivar_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jNGeomGen_sub_eq_one
+public import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_evalBar_eq_mul_evalBar_of_mem_smoothLocalRingFst
+public import Theorems.Thm_MvPolynomial_exists_coeff_aeval_optionElim_eq_zero_of_isUnit_eval_pderiv
+public import Theorems.Thm_Polynomial_exists_coeff_sum_monomial_mul_sub_one_eq_zero_of_isUnit_coeff_zero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNFun_sub_pos_of_isAffineGeomPlace_reduceFst
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_ord_jNQFun_sub_pos_of_isAffineGeomPlace_reduceSnd
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jNFun_sub_jNQFun_sub
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jFun_sub_eq_one
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_isStrictFst_reduceFst_eq_ord_jNFun_sub_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_IsModel_exists_chartData_of_isStrictFst
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -52,7 +55,7 @@ theorem emp_add (x y : R) (Φ Ψ : Polynomial (Polynomial ℤ)) : emp x y (Φ + 
 
 theorem emp_monomial (x y : R) (n : ℕ) (r : Polynomial ℤ) :
     emp x y (Polynomial.monomial n r) = r.eval₂ (Int.castRingHom R) x * y ^ n := by
-  simp [emp, Polynomial.eval₂_monomial]
+  simp [emp]
 
 theorem emp_eq_evalEval (x y : R) (Φ : Polynomial (Polynomial ℤ)) :
     emp x y Φ = (Φ.map (Polynomial.mapRingHom (Int.castRingHom R))).evalEval x y := by
@@ -73,7 +76,7 @@ theorem pderiv_eval₂_X (c a : σ) (hca : c ≠ a) (r : Polynomial ℤ) :
   | monomial n z =>
     have hz : (Int.castRingHom (MvPolynomial σ R)) z = C (z : R) := by simp
     rw [Polynomial.eval₂_monomial, hz]
-    simp [Pi.single_apply, Ne.symm hca]
+    simp [Ne.symm hca]
 
 theorem pderiv_emp (a b : σ) (hba : b ≠ a) (Φ : Polynomial (Polynomial ℤ)) :
     pderiv b (emp (X a) (X b) Φ : MvPolynomial σ R) = emp (X a) (X b) (Polynomial.derivative Φ) := by
@@ -299,7 +302,7 @@ theorem evalModularPair_swapBivar {R' : Type*} [CommRing R'] (x y : R') (Φ : Po
       = Polynomial.eval₂RingHom (Polynomial.eval₂RingHom (Int.castRingHom R') y) x := by
     refine Polynomial.ringHom_ext' ?_ ?_
     · refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-      simp [swapBivar_C_X]
+      simp
     · simp [swapBivar_X]
   unfold evalModularPair
   exact RingHom.congr_fun h Φ
@@ -572,14 +575,14 @@ theorem solution
       (by rw [hQQ₁]; exact hQ₁o) (fun V hV hVr hVQ => hQ₁u V hV hVr (by rw [← hQQ₁]; exact hVQ))
       ?_ ?_ ?_
     · intro j; fin_cases j
-      · simpa using haN
-      · simpa using haNQ
+      · exact haN
+      · exact haNQ
     · simp only [Matrix.cons_val_zero]
       exact EMPAlg.not_mem_vars_emp none (some 0) (some 1) (by decide) (by decide) _
     · intro j; fin_cases j
       · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
         rw [SeamFst.evalBar_emp]
-        simpa using hΦN
+        exact hΦN
       · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
         rw [SeamFst.evalBar_emp]
         simpa using hΦq
@@ -589,7 +592,7 @@ theorem solution
         simp only [Option.elim, Matrix.cons_val_zero, hrJ, hrN]
         exact ModularCurve.derivative_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jGeomGen_sub_eq_one q k N hqN dataN
           (P.reduceFst Q) c hcen huniq hordJ
-      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
+      · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
         rw [EMPAlg.eval_pderiv_emp _ (some 0) (some 1) (by decide), EMPAlg.hom_evalEval_derivative_intMap red]
         simp only [Option.elim, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hrN, hrNQ]
         exact (ModularCurve.derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne q data hKr k c.2 hgen2).1
@@ -619,24 +622,24 @@ theorem solution
       (by rw [hQQ₁]; exact hQ₁o) (fun V hV hVr hVQ => hQ₁u V hV hVr (by rw [← hQQ₁]; exact hVQ))
       ?_ ?_ ?_
     · intro j; fin_cases j
-      · simpa using haJ
-      · simpa using haNQ
+      · exact haJ
+      · exact haNQ
     · simp only [Matrix.cons_val_zero]
       exact EMPAlg.not_mem_vars_emp none (some 0) (some 1) (by decide) (by decide) _
     · intro j; fin_cases j
       · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
         rw [SeamFst.evalBar_emp, SeamFst.evalModularPair_swapBivar]
-        simpa using hΦN
-      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
+        exact hΦN
+      · simp only [Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
         rw [SeamFst.evalBar_emp]
-        simpa using hΦq
+        exact hΦq
     · intro j; fin_cases j
-      · simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
+      · simp only [Fin.zero_eta, Matrix.cons_val_zero]
         rw [EMPAlg.eval_pderiv_emp _ none (some 0) (by decide), EMPAlg.hom_evalEval_derivative_intMap red]
         simp only [Option.elim, Matrix.cons_val_zero, hrJ, hrN]
         exact ModularCurve.derivative_swapBivar_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jNGeomGen_sub_eq_one q k N hqN
           dataN (P.reduceFst Q) c hcen huniq hordN
-      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero]
+      · simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero]
         rw [EMPAlg.eval_pderiv_emp _ none (some 1) (by decide), EMPAlg.hom_evalEval_derivative_intMap red]
         simp only [Option.elim, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, hrN, hrNQ]
         exact (ModularCurve.derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne q data hKr k c.2 hgen2).1

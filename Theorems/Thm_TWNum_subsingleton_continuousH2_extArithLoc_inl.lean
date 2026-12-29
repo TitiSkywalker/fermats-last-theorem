@@ -1,7 +1,13 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH2
-import P2M.Util
-import P2M.Sol.S_TWNum_subsingleton_continuousH2_extArithLoc_inl
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import P2M.Util
+public import P2M.Sol.S_TWNum_subsingleton_continuousH2_extArithLoc_inl
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 set_option autoImplicit false
 open CategoryTheory Module groupCohomology ExtCitation

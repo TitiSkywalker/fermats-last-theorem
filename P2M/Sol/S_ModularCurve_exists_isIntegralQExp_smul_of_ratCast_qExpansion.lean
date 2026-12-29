@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
-import Theorems.Thm_ModularCurve_exists_ne_zero_forall_intCast_mul_qExpansion_coeff_of_gamma_invariant
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
+public import Theorems.Thm_ModularCurve_exists_ne_zero_forall_intCast_mul_qExpansion_coeff_of_gamma_invariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N : ℕ) [NeZero N]
@@ -339,14 +344,14 @@ theorem exists_weights (hk : Even k) : ∃ (m a b : ℕ), k + (a * 4 + b * 6 : �
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 3 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 0, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
   · set q : ℤ := j / 2 with hq
     have hjq : j = 2 * q + 1 := by omega
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 1 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 1, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
 
 theorem isBdd_of_even (hk : Even k) (f : ModularForm Γ₁(M) k) (hf : IsRat (qExpansion 1 f)) :
@@ -400,7 +405,7 @@ theorem exists_E1 : ∃ E : ModularForm Γ₁(3) 1,
     intro z
     have hq : ‖Periodic.qParam 1 z‖ < 1 := by
       have : 0 < 2 * π * z.im / 1 := by have := z.im_pos; positivity
-      simpa [Periodic.qParam, Complex.norm_exp, neg_div] using this
+      simpa [Periodic.qParam, Complex.norm_exp] using this
     have hterm : ∀ n : ℕ, ((c n : ℤ) : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (z : ℂ))
         = ((c n : ℤ) : ℂ) • Periodic.qParam 1 z ^ n := by
       intro n

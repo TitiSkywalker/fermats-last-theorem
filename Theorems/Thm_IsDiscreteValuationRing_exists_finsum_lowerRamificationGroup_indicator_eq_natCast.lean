@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
-import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
-import Definitions.Def_RamificationChain_Wild
-import P2M.Util
-import P2M.Sol.S_IsDiscreteValuationRing_exists_finsum_lowerRamificationGroup_indicator_eq_natCast
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Valuation_UpperRamificationGroup
+public import Definitions.Def_Mathlib_RingTheory_Invariant_FixedSubringLocal
+public import Definitions.Def_RamificationChain_Wild
+public import P2M.Util
+public import P2M.Sol.S_IsDiscreteValuationRing_exists_finsum_lowerRamificationGroup_indicator_eq_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf
 
 set_option autoImplicit false

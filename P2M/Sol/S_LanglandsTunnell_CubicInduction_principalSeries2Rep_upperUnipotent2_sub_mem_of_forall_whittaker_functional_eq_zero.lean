@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_LocalGL2_exists_whittakerFunctional_ne_zero_of_isSmoothRep_of_unipotentGL2_apply_ne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Theorems.Thm_LocalGL2_exists_whittakerFunctional_ne_zero_of_isSmoothRep_of_unipotentGL2_apply_ne
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_principalSeries2Rep_upperUnipotent2_sub_mem_of_forall_whittaker_functional_eq_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -38,10 +41,10 @@ theorem continuous_unipotentGL2 :
     Continuous fun t : v.adicCompletion ℚ => (AutomorphicForm.unipotentGL2 t : GL (Fin 2) (v.adicCompletion ℚ)) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [AutomorphicForm.unipotentGL2] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [AutomorphicForm.unipotentGL2, Units.inv_mk] <;> fun_prop
+      simp [AutomorphicForm.unipotentGL2] <;> fun_prop
 
 theorem unipotentGL2_eq (x : v.adicCompletion ℚ) :
     (AutomorphicForm.unipotentGL2 x : GL (Fin 2) (v.adicCompletion ℚ)) = upperUnipotent2 v x :=

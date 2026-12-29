@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_WeierstrassCurve_Generic
-import Theorems.Thm_ModularCurve_KatzLevelPForm_eq_zero_of_forall_toFun_genericCurve_eq_zero
-import Theorems.Thm_WeierstrassCurve_Generic_exists_algEquiv_inLine_of_eval_prePsi_eq_zero_of_ne_zero
-import Theorems.Thm_ModularCurve_algebraicIndependent_variableChange_tateLaurent
-import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
-import Theorems.Thm_ModularCurve_cuspData_map_qTwist
-import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_WeierstrassCurve_Generic
+public import Theorems.Thm_ModularCurve_KatzLevelPForm_eq_zero_of_forall_toFun_genericCurve_eq_zero
+public import Theorems.Thm_WeierstrassCurve_Generic_exists_algEquiv_inLine_of_eval_prePsi_eq_zero_of_ne_zero
+public import Theorems.Thm_ModularCurve_algebraicIndependent_variableChange_tateLaurent
+public import Theorems.Thm_ModularCurve_IsLevelPStructure_variableChange
+public import Theorems.Thm_ModularCurve_cuspData_map_qTwist
+public import Theorems.Thm_ModularCurve_indepElt_eq_zero_iff_mem_zmultiples
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_KatzLevelPForm_eq_zero_of_dependsOnlyOnLines_of_evalCusp_eq_zero_of_field
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -243,7 +246,7 @@ theorem exists_levelPData_map_eq (hp : (p : L) ≠ 0) (W : WeierstrassCurve L) (
       (eval_map_ordinatePoly_eq_zero W xQ D.yQ ?_)
     rw [hxQ]; exact hD.equation_Q
   have hDeq : (⟨xP, yP, xQ, yQ⟩ : LevelPData L).map (algebraMap L M) = D := by
-    ext <;> simp [LevelPData.map, hxP, hyP, hxQ, hyQ]
+    ext <;> simp [hxP, hyP, hxQ, hyQ]
   refine ⟨⟨xP, yP, xQ, yQ⟩, ?_, hDeq⟩
   have hinj := (algebraMap L M).injective
   have hD' : IsLevelPStructure (W.map (algebraMap L M)) p
@@ -670,7 +673,7 @@ private theorem _root_.ModularCurve.QExpSplitField.LevelPData.map_injective {A B
   have h2 := congrArg LevelPData.yP h
   have h3 := congrArg LevelPData.xQ h
   have h4 := congrArg LevelPData.yQ h
-  simp only [LevelPData.map_xP, LevelPData.map_yP, LevelPData.map_xQ, LevelPData.map_yQ] at h1 h2 h3 h4
+  simp only [LevelPData.map_xP, LevelPData.map_xQ, LevelPData.map_yQ] at h1 h2 h3 h4
   exact LevelPData.ext (hφ h1) (hφ h2) (hφ h3) (hφ h4)
 
 end LevelPData

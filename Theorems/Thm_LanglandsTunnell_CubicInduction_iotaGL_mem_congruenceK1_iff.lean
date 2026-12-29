@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_iotaGL_mem_congruenceK1_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

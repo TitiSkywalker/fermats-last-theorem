@@ -1,7 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import P2M.Sol.S_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CuspForm ModularFormClass
 

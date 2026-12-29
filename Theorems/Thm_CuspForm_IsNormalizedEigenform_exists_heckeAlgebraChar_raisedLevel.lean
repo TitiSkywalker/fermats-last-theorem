@@ -1,7 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsNormalizedEigenform_exists_heckeAlgebraChar_raisedLevel
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import P2M.Sol.S_CuspForm_IsNormalizedEigenform_exists_heckeAlgebraChar_raisedLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
 
 set_option autoImplicit false

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_ramificationIdx_comap_gauss_eq_one_of_levelH_of_eq_three
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem hatC_ne_zero (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ}) : hat (L 
   have h1 : PowerSeries.C ϖ = 0 := hat_injective (L := L) (by rw [h]; simp [hat])
   have h2 : ϖ = 0 := by
     have := congrArg (PowerSeries.coeff 0) h1
-    simpa [PowerSeries.coeff_C] using this
+    simpa using this
   have hne : maximalIdeal A ≠ ⊥ := by
     intro hb
     exact (IsDiscreteValuationRing.not_isField A) (IsLocalRing.isField_iff_maximalIdeal_eq.mpr hb)
@@ -174,7 +180,7 @@ theorem solution
     obtain ⟨c, hc⟩ := hu.exists_right_inv
     have h3 : (x : ↥K) * (c : ↥K) = 1 := by
       have := congrArg (fun z : ↥B => (z : ↥K)) hc
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_right h3]
     exact c.2
   have unitO : ∀ (x : ↥K₀) (hx : x ∈ O₀), IsUnit (⟨x, hx⟩ : ↥O₀) → x⁻¹ ∈ O₀ := by
@@ -182,7 +188,7 @@ theorem solution
     obtain ⟨c, hc⟩ := hu.exists_right_inv
     have h3 : (x : ↥K₀) * (c : ↥K₀) = 1 := by
       have := congrArg (fun z : ↥O₀ => (z : ↥K₀)) hc
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_right h3]
     exact c.2
   have unit_of_inv : ∀ (x : ↥K) (hx : x ∈ B) (hxi : x⁻¹ ∈ B), x ≠ 0 → IsUnit (⟨x, hx⟩ : ↥B) := by

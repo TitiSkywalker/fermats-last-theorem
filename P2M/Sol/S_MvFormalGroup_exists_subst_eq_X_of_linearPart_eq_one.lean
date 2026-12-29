@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
 
 set_option autoImplicit false
@@ -130,7 +136,7 @@ private theorem coeff_error_invApprox (hφ0 : ∀ i, (φ i).constantCoeff = 0)
     show coeff e (X i) + coeff e (subst (fun j => (X j : MvPowerSeries (Fin d) R)) (tail φ i))
       - coeff e (X i) = 0
     rw [show (fun j => (X j : MvPowerSeries (Fin d) R)) = X from rfl, subst_self]
-    simp only [id_eq, add_sub_cancel_left]
+    simp only [add_sub_cancel_left]
     exact coeff_tail_eq_zero φ hφ0 hφ1 i he
   | succ n IH =>
     have hn : ∀ j, (invApprox φ n j).constantCoeff = 0 := constantCoeff_invApprox φ n

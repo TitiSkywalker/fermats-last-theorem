@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_qExpansion_coeff_nat_mul
 
 set_option autoImplicit false

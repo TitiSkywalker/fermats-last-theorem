@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
-import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
+public import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sub_mul_sub_mem_span_natCast_of_jqModC_mem_of_jqNModC_mem
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -48,7 +53,7 @@ theorem solution
 
   rw [hRm, evalModularPair_eq_eval₂, map_add, map_mul, map_mul, map_sub, map_sub, map_pow, map_pow] at hΦ
   simp only [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, Polynomial.eval₂_X, Polynomial.eval₂_natCast,
-    eq_intCast, Int.cast_natCast, map_natCast] at hΦ
+    eq_intCast, Int.cast_natCast] at hΦ
 
   rw [add_eq_zero_iff_eq_neg] at hΦ
   rw [hΦ]

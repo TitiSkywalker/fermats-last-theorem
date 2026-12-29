@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_apply_centralScalar_mul_eq_of_forall_snd_eq_one_of_archCoord_pos
 
 set_option autoImplicit false
@@ -61,7 +65,7 @@ theorem coe_ratArchGL2_centralScalar (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
   · subst h
     rw [Matrix.diagonal_apply_eq]
     fin_cases i <;>
-    · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    · simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Matrix.empty_val', RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       unfold RatIdele.archCoord
       congr 1 <;> first | exact hw ▸ rfl | (subst hw; rfl)

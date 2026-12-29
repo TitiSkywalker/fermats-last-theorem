@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem Ideal.conj_smul_sub_mul_pow_mem_sq_of_frobenius {B : Type u} [CommRing B] {G : Type v} [Group G]

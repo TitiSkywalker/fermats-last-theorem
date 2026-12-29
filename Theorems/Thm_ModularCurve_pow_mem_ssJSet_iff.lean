@@ -1,7 +1,13 @@
-import Mathlib.FieldTheory.Perfect
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
-import P2M.Sol.S_ModularCurve_pow_mem_ssJSet_iff
+module
+public import Mathlib.FieldTheory.Perfect
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_pow_mem_ssJSet_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 theorem ModularCurve.pow_mem_ssJSet_iff {K : Type} [Field K] [DecidableEq K]

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_eq_pullback_snd_comp_of_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_GrpObj_mul_eq_of_one_eq
 
 universe u
@@ -54,7 +59,7 @@ theorem solution {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
 
   have hy₀ : (G₂.one).left ≫ x = 𝟙 (Spec (CommRingCat.of K)) := by
     have hw := Over.w (G₂.one)
-    simp only [Over.mk_hom, Over.tensorUnit_hom] at hw
+    simp only [Over.mk_hom] at hw
     exact hw
   have hcontr : pullback.lift (𝟙 X) (x ≫ (G₂.one).left)
       (show 𝟙 X ≫ x = (x ≫ (G₂.one).left) ≫ x by
@@ -62,18 +67,18 @@ theorem solution {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
         exact (Category.comp_id x).symm.trans (congrArg (x ≫ ·) hy₀.symm)) ≫ θ.left
       = x ≫ (G₂.one).left := by
     have hc := congrArg CommaMorphism.left hR
-    simp only [Over.comp_left, Over.toUnit_left, Over.mk_left, Over.mk_hom] at hc
+    simp only [Over.comp_left, Over.toUnit_left, Over.mk_hom] at hc
     convert hc using 2
     rfl
     rfl
     rfl
     rfl
   obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper
-    x x x θ.left (by simpa using θ.w) (G₂.one).left hy₀ (G₂.one).left hcontr
+    x x x θ.left (θ.w) (G₂.one).left hy₀ (G₂.one).left hcontr
 
   have hgval : g = x ≫ (G₂.one).left := by
     have hsl := congrArg CommaMorphism.left hL
-    simp only [Over.comp_left, Over.toUnit_left, Over.mk_left, Over.mk_hom] at hsl
+    simp only [Over.comp_left, Over.mk_left, Over.mk_hom] at hsl
     have hsnd : (sliceL.left) ≫ pullback.snd x x = 𝟙 X := by
       show (CartesianMonoidalCategory.lift (toUnit (Over.mk x) ≫ G₂.one)
         (𝟙 (Over.mk x))).left ≫ pullback.snd x x = 𝟙 X
@@ -82,7 +87,7 @@ theorem solution {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
     have hstep : sliceL.left ≫ pullback.snd x x ≫ g = sliceL.left ≫ θ.left :=
       congrArg (fun t => sliceL.left ≫ t) hg.symm
     have hlast : sliceL.left ≫ θ.left = x ≫ (G₂.one).left := by
-      simpa only [sliceL, Over.lift_left, Over.toUnit_left, Over.id_left,
+      simpa only [Over.lift_left, Over.toUnit_left, Over.id_left,
         Over.mk_left, Over.mk_hom] using hsl
     exact (Category.id_comp g).symm.trans
       (((congrArg (fun t => t ≫ g) hsnd).symm.trans (Category.assoc _ _ _)).trans
@@ -91,7 +96,7 @@ theorem solution {K : Type u} [Field K] [IsAlgClosed K] {X : Scheme.{u}}
   have hθ : θ = toUnit _ ≫ G₂.one := by
     apply Over.OverMorphism.ext
     rw [hg, hgval]
-    simp only [Over.comp_left, Over.toUnit_left]
+    simp only [Over.comp_left]
     change pullback.snd x x ≫ x ≫ (G₂.one).left
       = (pullback.fst x x ≫ x) ≫ (G₂.one).left
     rw [Category.assoc]

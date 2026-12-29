@@ -1,10 +1,15 @@
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_forall_exists_intCast_eq_trd_mul_iff_mul_mem_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_trd_mul_mem_and_exists_trd_mul_eq_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsOrder_existsUnique_forall_intCast_eq_trd_mul_of_isIndefiniteRamifiedExactlyAt
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_forall_exists_intCast_eq_trd_mul_iff_mul_mem_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_trd_mul_mem_and_exists_trd_mul_eq_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_existsUnique_forall_intCast_eq_trd_mul_of_isIndefiniteRamifiedExactlyAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_isPerfPair_of_generator_of_alternating_starAdjoint_forms
 attribute [-instance] CerednikDrinfeld.CosetGraph.projGraphAction CerednikDrinfeld.CosetGraph.projVertMulAction CerednikDrinfeld.CosetGraph.awayVertMulAction CerednikDrinfeld.CosetGraph.actionKer_normal CerednikDrinfeld.CosetGraph.vertMulAction CerednikDrinfeld.Mumford.dartAction
 attribute [-simp] QuaternionAlgebra.ClassSet.map_mk QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -31,13 +36,13 @@ theorem trd_mul_comm (x y : ℍ[ℚ, a, b]) : trd (x * y) = trd (y * x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [trd]
 
 theorem trd_add' (x y : ℍ[ℚ, a, b]) : trd (x + y) = trd x + trd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y; simp [trd]; ring
+  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y; simp; ring
 
 theorem trd_neg' (x : ℍ[ℚ, a, b]) : trd (-x) = -trd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [trd]
+  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp
 
 theorem trd_smul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd (c • x) = c * trd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [trd]; ring
+  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp; ring
 
 theorem trd_eq_zero_iff (x : ℍ[ℚ, a, b]) : trd x = 0 ↔ x + star x = 0 := by
   rw [add_star_eq_coe_trd]
@@ -45,7 +50,7 @@ theorem trd_eq_zero_iff (x : ℍ[ℚ, a, b]) : trd x = 0 ↔ x + star x = 0 := b
   · intro h; rw [h]; simp
   · intro h
     have := congrArg QuaternionAlgebra.re h
-    simpa using this
+    exact this
 
 theorem re_eq_zero_of_mul_self {μ : ℍ[ℚ, a, b]} {s : ℚ} (hs : s < 0) (hμ : μ * μ = s • (1 : ℍ[ℚ, a, b])) :
     μ.re = 0 := by
@@ -64,7 +69,7 @@ theorem re_eq_zero_of_mul_self {μ : ℍ[ℚ, a, b]} {s : ℚ} (hs : s < 0) (hμ
     have : m₀ * m₂ * 2 = 0 := by linarith
     simpa [h] using this
   have h3 : m₃ = 0 := by
-    have : m₀ * m₃ * 2 = 0 := by nlinarith
+    have : m₀ * m₃ * 2 = 0 := by linarith
     simpa [h] using this
   subst h1 h2 h3
   have : m₀ * m₀ = s := by simpa using hR
@@ -323,7 +328,7 @@ omit hΛ μ star in
 
 theorem addHom_ext_basis {N : Type*} [AddCommGroup N] (f g : ↥Λ →+ N) (h : ∀ i, f (bΛ i) = g (bΛ i)) :
     f = g := by
-  have : f.toIntLinearMap = g.toIntLinearMap := bΛ.ext fun i => by simpa using h i
+  have : f.toIntLinearMap = g.toIntLinearMap := bΛ.ext fun i => h i
   ext z
   exact congrArg (fun (F : ↥Λ →ₗ[ℤ] N) => F z) this
 
@@ -400,12 +405,11 @@ theorem gram1 (hgen : ∀ z : ↥Λ, tauZ hΛ μ z₁ ∣ tauZ hΛ μ z) (i : ι
     apply addHom_ext_basis bΛ
     intro j
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
-      theta_basis ρ ρ_add bΛ e bM hbM, E0_basis, gram, Int.castAddHom, AddMonoidHom.coe_mk,
+      theta_basis ρ ρ_add bΛ e bM hbM, E0_basis, Int.castAddHom, AddMonoidHom.coe_mk,
       ZeroHom.coe_mk]
     rfl
   have := congrArg (fun (F : ↥Λ →+ R) => F z) key
-  simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe, Int.castAddHom,
-    AddMonoidHom.coe_mk, ZeroHom.coe_mk] at this
+  simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe, AddMonoidHom.coe_mk, ZeroHom.coe_mk] at this
   rw [this]
   have hw' : lmulStar hΛ star (bΛ i) z = w := Subtype.ext hw.symm
   rw [hw']
@@ -420,11 +424,11 @@ theorem gram2 (hgen : ∀ z : ↥Λ, tauZ hΛ μ z₁ ∣ tauZ hΛ μ z) (y z w 
     apply addHom_ext_basis bΛ
     intro i
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe, LinearMap.flip_apply,
-      theta_basis ρ ρ_add bΛ e bM hbM, Int.castAddHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
+      theta_basis ρ ρ_add bΛ e bM hbM, Int.castAddHom, ZeroHom.coe_mk]
     exact gram1 hΛ μ star ρ ρ_add bΛ e bM hbM z₁ hgen i z _ rfl
   have := congrArg (fun (F : ↥Λ →+ R) => F y) key
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe, LinearMap.flip_apply,
-    Int.castAddHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk] at this
+    AddMonoidHom.coe_mk, ZeroHom.coe_mk] at this
   rw [this]
   have hw' : rmulStar hΛ μ hμ star hstar z y = w := Subtype.ext hw.symm
   rw [hw']
@@ -481,7 +485,7 @@ include hμ hstar in
 theorem E0_alt (hgen : ∀ z : ↥Λ, tauZ hΛ μ z₁ ∣ tauZ hΛ μ z) (m : M) :
     E0 hΛ μ star bΛ bM z₁ m m = 0 := by
   have := congrArg (fun (B : M →ₗ[R] M →ₗ[R] R) => B m m) (E0_flip hΛ μ hμ star hstar bΛ bM z₁ hgen)
-  simp only [LinearMap.flip_apply, LinearMap.neg_apply] at this
+  simp only [LinearMap.flip_apply] at this
   exact add_self_eq_zero.mp (eq_neg_iff_add_eq_zero.mp this)
 
 include hμ hstar hbM in
@@ -608,7 +612,7 @@ theorem exists_dual_in_M (h0 : tauZ hΛM.1 μ z₁ ≠ 0) (hgen : ∀ z : ↥Λ,
     hzk (bΛ i) _ rfl, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
   by_cases h : i = k
   · subst h; simp
-  · simp [h, Ne.symm h]
+  · simp [h]
 
 include hqq' hB hμ hstar ρ ρ_add e hbM in
 
@@ -628,7 +632,7 @@ theorem E0_bijective (h0 : tauZ hΛM.1 μ z₁ ≠ 0) (hgen : ∀ z : ↥Λ, tau
     refine bM.ext_elem_iff.mpr fun k => ?_
     have := congrArg (fun (g : M →ₗ[R] R) => g (theta ρ ρ_add e (zk k))) h
     rw [← LinearMap.flip_apply (E0 hO μ star bΛ bM z₁), ← LinearMap.flip_apply (E0 hO μ star bΛ bM z₁), hcoordk k] at this
-    simpa [Module.Basis.coord_apply] using this
+    simpa using this
   ·
     intro g
     haveI : Module.Finite ℤ ↥Λ := Module.Finite.iff_fg.mpr hO.fg
@@ -641,7 +645,7 @@ theorem E0_bijective (h0 : tauZ hΛM.1 μ z₁ ≠ 0) (hgen : ∀ z : ↥Λ, tau
     have hanti : ∀ k, E0 hO μ star bΛ bM z₁ (theta ρ ρ_add e (zk k)) (bM i) =
         -E0 hO μ star bΛ bM z₁ (bM i) (theta ρ ρ_add e (zk k)) := fun k =>
       antisymm_of_alt _ (E0_alt hO μ hμ star hstar bΛ bM z₁ hgen) _ _
-    simp only [hanti, neg_neg, hzk, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [hanti, neg_neg, hzk, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_ite_eq]
     simp
 

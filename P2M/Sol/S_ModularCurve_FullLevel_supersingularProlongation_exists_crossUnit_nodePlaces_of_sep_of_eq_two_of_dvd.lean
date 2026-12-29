@@ -1,23 +1,18 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_exists_annulusPair_of_nodePresentation_of_eq_two_of_dvd
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_residue_nonneg_and_finsum_ord_eq_ord_residue_add_of_ringEquiv_uvCrossingModel_layers
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one
-import Theorems.Thm_ValuationSubring_mulArchimedean_valueGroup_iff_forall_exists_pow_le
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_exists_annulusPair_of_nodePresentation_of_eq_two_of_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_supersingularProlongation_exists_crossUnit_nodePlaces_of_sep_of_eq_two_of_dvd
 attribute [-instance] AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instTopologicallyFGOfFiniteType AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Pic.baseChange_mk AlgebraicCurve.Place.forgetConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_symm_apply AlgebraicCurve.Place.ord_forgetConstants AlgebraicCurve.Place.extendConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_apply_toValuationSubring AlgebraicCurve.Place.mem_fiberConstants AlgebraicCurve.Place.restrictConstants_toValuationSubring AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -279,7 +274,7 @@ theorem solution
       ValuationSubring.mulArchimedean_valueGroup_of_isAlgebraic_of_valuation_natCast_lt_one A (Fact.out) hq1
     have key := (ValuationSubring.mulArchimedean_valueGroup_iff_forall_exists_pow_le A).mp hMA
     intro a b ha hb
-    have hb' : (b : AlgebraicClosure ℚ) ≠ 0 := fun h => hb (Subtype.ext (by simpa using h))
+    have hb' : (b : AlgebraicClosure ℚ) ≠ 0 := fun h => hb (Subtype.ext (h))
     obtain ⟨n, hn⟩ := key (b : AlgebraicClosure ℚ) hb' a ha
     have hmem : (a : AlgebraicClosure ℚ) ^ n / b ∈ A := by
       rw [← ValuationSubring.valuation_le_one_iff, map_div₀]
@@ -351,7 +346,7 @@ theorem solution
   obtain ⟨g, hg𝒩₀, hcx𝒩₀, hg', ⟨u, hgu⟩, hgunit'⟩ := hSEP2 x hx x' hx' hxx'
   have hgeq : g = cx x * ((u : ↥(𝒩₀ x l₀)) : ↥(fieldBar q M')) := by
     have := congrArg Subtype.val hgu
-    simpa using this
+    exact this
   have hmem𝒩 : ∀ f : ↥(fieldBar q M'), f ∈ 𝒩₀ x l₀ → f ∈ (Rx x).integers ∧ f ∈ R.integers ∧ ∀ P ∈ S x, f ∈ P.toValuationSubring :=
     fun f hf => (h𝒩 f).mp (h𝒩₀ l₀ hf)
   have huR : ((u : ↥(𝒩₀ x l₀)) : ↥(fieldBar q M')) ∈ R.integers := (hmem𝒩 _ (u : ↥(𝒩₀ x l₀)).2).2.1
@@ -435,7 +430,7 @@ theorem solution
     have hprod : g * ((w⁻¹ : (↥(𝒩₀ x' l₀))ˣ) : ↥(𝒩₀ x' l₀)).1 = 1 := by
       have := congrArg Subtype.val w.mul_inv
       rw [hw] at this
-      simpa using this
+      exact this
     refine ⟨hgP, hgA, isUnit_iff_exists_inv.mpr ⟨⟨_, hgiA⟩, Subtype.ext ?_⟩⟩
     show P.evalAt g * P.evalAt _ = 1
     rw [← P.evalAt_mul_of_mem hPrat hgP hwinv, hprod, Place.evalAt_one]

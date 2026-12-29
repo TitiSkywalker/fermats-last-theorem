@@ -1,16 +1,19 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_ValuationSubring_exists_subfield_henselian_isDiscreteValuationRing_inf_of_liesOverPrime
-import Theorems.Thm_ModularCurve_FullLevel_exists_semistableScheme_over_descentBase_of_valuationSubrings_of_eq_pi_relDimOne_jDich_of_eq_two_of_dvd
-import Theorems.Thm_AlgebraicGeometry_toSubring_eq_localRing_of_forall_mem_iff_of_pullback
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_AlgebraicGeometry_isIntegral_pullback_and_bijOn_specialFibre_of_stein_of_smoothLocus_of_relDimOne
-import Theorems.Thm_AlgebraicGeometry_isIntegrallyClosed_stalk_pullback_of_ordinaryDoublePoints_of_isDiscreteValuationRing_of_relDimOne
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_functionField_pullback_of_span
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_ValuationSubring_exists_subfield_henselian_isDiscreteValuationRing_inf_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_FullLevel_exists_semistableScheme_over_descentBase_of_valuationSubrings_of_eq_pi_relDimOne_jDich_of_eq_two_of_dvd
+public import Theorems.Thm_AlgebraicGeometry_toSubring_eq_localRing_of_forall_mem_iff_of_pullback
+public import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+public import Theorems.Thm_AlgebraicGeometry_isIntegral_pullback_and_bijOn_specialFibre_of_stein_of_smoothLocus_of_relDimOne
+public import Theorems.Thm_AlgebraicGeometry_isIntegrallyClosed_stalk_pullback_of_ordinaryDoublePoints_of_isDiscreteValuationRing_of_relDimOne
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_functionField_pullback_of_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_semistableScheme_descent_of_valuationSubrings_and_smoothLocus_iff_of_isUnit_width_jDich_of_eq_two_of_dvd
 attribute [-instance] AlgebraicClosure.Rat.isGalois AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime
 attribute [-instance] AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsDomainTensorProduct CuspForm.GammaH_finiteIndex ValuationSubring.instIsAlgClosedResidueField CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms
@@ -408,7 +411,7 @@ theorem solution
     exact hne (h ▸ hnd₀_closed e y (h ▸ hy))
   obtain ⟨iIntX, iPropX, iFlatX, iLfpX, hgenpt, hsp_iff, hsp_inj, hsp_surj, hspec_iff, hsmooth_iff, hdimX, hval⟩ :=
     AlgebraicGeometry.isIntegral_pullback_and_bijOn_specialFibre_of_stein_of_smoothLocus_of_relDimOne
-      A hrk hAne A₀ ι hιinj hres halg X₀ toBase₀ hN₀ hO₀ hG₀ hsmgen₀ hdim₀ X toBase (Iso.refl _) (by simp [X, toBase])
+      A hrk hAne A₀ ι hιinj hres halg X₀ toBase₀ hN₀ hO₀ hG₀ hsmgen₀ hdim₀ X toBase (Iso.refl _) (by simp [toBase])
 
   have hmax₀ : IsClosed ({closedPoint A₀} : Set (PrimeSpectrum A₀)) :=
     (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).mpr (IsLocalRing.maximalIdeal.isMaximal A₀)
@@ -464,11 +467,11 @@ theorem solution
         (xHFunctionField (q ^ 2 * M') (levelH q M')) F₀ hF₀' j₀ hj₀' f
     obtain ⟨φ, hφM, hφj⟩ :=
       AlgebraicGeometry.exists_ringEquiv_functionField_pullback_of_span A hrk hAne A₀ ι hιinj halg X₀ toBase₀ X toBase
-        (Iso.refl _) (by simp [X, toBase]) hgenpt j₀ hj₀ hspan
+        (Iso.refl _) (by simp [toBase]) hgenpt j₀ hj₀ hspan
     refine ⟨φ, hφM, hφj, fun s hgen => ?_⟩
     have := hφj (φ₀ s)
     simp only [j₀, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingEquiv.symm_apply_apply, Subfield.coe_subtype] at this
+      RingEquiv.symm_apply_apply] at this
     exact this
 
   have halgF : ∀ f : ↥(fieldBar q M'), IsAlgebraic ↥(j₀.range) f := by
@@ -504,7 +507,7 @@ theorem solution
       obtain ⟨hnoeth, w, hw, _, e, he⟩ := hNODE₀ x₀ hx₀ hns
       exact ⟨hnoeth, w, hw, e, he⟩
     exact AlgebraicGeometry.isIntegrallyClosed_stalk_pullback_of_ordinaryDoublePoints_of_isDiscreteValuationRing_of_relDimOne
-      A hrk hAne A₀ ι hιinj hres halg X₀ toBase₀ hN₀ hO₀ hG₀ hsmgen₀ hdim₀ ϖ₀ hϖ₀ hnode₀ X toBase (Iso.refl _) (by simp [X, toBase])
+      A hrk hAne A₀ ι hιinj hres halg X₀ toBase₀ hN₀ hO₀ hG₀ hsmgen₀ hdim₀ ϖ₀ hϖ₀ hnode₀ X toBase (Iso.refl _) (by simp [toBase])
 
   have hgenX : ∀ i, ∃ x : X, pr.base x = gen₀ i := fun i => hsp_surj (gen₀ i) (hgen₀_cl i)
   have hndX : ∀ e, ∃ x : X, pr.base x = nd₀ e := fun e =>
@@ -588,7 +591,7 @@ theorem solution
     rw [← key, RingEquiv.symm_apply_apply]
   refine ⟨X, toBase, iIntX, iPropX, iFlatX, iLfpX, φ, hφM, hN,
     ⟨K₀, hK₀alg, A₀, instCR, instDom, instDVR, instHens, ι, instLoc, ϖ₀, X₀, toBase₀, iInt₀, iProp₀, iFlat₀, iLfp₀,
-      Iso.refl _, F₀, hF₀alg, φ₀, hπK₀, hϖ₀, hιinj, hιK₀, hres, by simp [X, toBase], hgenpt, hφ₀, hsmooth_iff, hNODE₀⟩,
+      Iso.refl _, F₀, hF₀alg, φ₀, hπK₀, hϖ₀, hιinj, hιK₀, hres, by simp [toBase], hgenpt, hφ₀, hsmooth_iff, hNODE₀⟩,
     gen, nd, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact hgen_inj
   · exact hnd_inj
@@ -596,7 +599,7 @@ theorem solution
     intro ℓ
     symm
     refine AlgebraicGeometry.toSubring_eq_localRing_of_forall_mem_iff_of_pullback A hrk hAne A₀ ι X₀ toBase₀ X toBase φ hφM
-      (Iso.refl _) (by simp [X, toBase]) hgenpt j₀ hφj ?halgF (gen (Sum.inl ℓ)) ?hη ?hfib ?hV (OIg ℓ) ?hOA ?hOtr
+      (Iso.refl _) (by simp [toBase]) hgenpt j₀ hφj ?halgF (gen (Sum.inl ℓ)) ?hη ?hfib ?hV (OIg ℓ) ?hOA ?hOtr
     · exact halgF
     · exact hgen_sp _
     · exact fun x hx hpx => hsp_inj x _ hx (hgen_sp _) hpx
@@ -609,7 +612,7 @@ theorem solution
     intro s
     symm
     refine AlgebraicGeometry.toSubring_eq_localRing_of_forall_mem_iff_of_pullback A hrk hAne A₀ ι X₀ toBase₀ X toBase φ hφM
-      (Iso.refl _) (by simp [X, toBase]) hgenpt j₀ hφj ?halgF' (gen (Sum.inr s)) ?hη' ?hfib' ?hV' (OSS s) (fun a => (hSS_A s a).mpr a.2) ?hOtr'
+      (Iso.refl _) (by simp [toBase]) hgenpt j₀ hφj ?halgF' (gen (Sum.inr s)) ?hη' ?hfib' ?hV' (OSS s) (fun a => (hSS_A s a).mpr a.2) ?hOtr'
     · exact halgF
     · exact hgen_sp _
     · exact fun x hx hpx => hsp_inj x _ hx (hgen_sp _) hpx
@@ -648,10 +651,10 @@ theorem solution
       exact (hsmooth_iff x).mpr (hsm₀ _ h0)
     · refine (hsmooth_iff x).mpr (hG₀ _ ?_)
       have hsq : pr ≫ toBase₀ = toBase ≫ Spec.map (CommRingCat.ofHom ι) := by
-        simp only [pr, X, toBase, Category.id_comp, Iso.refl_hom, Limits.pullback.condition]
+        simp only [pr, toBase, Category.id_comp, Iso.refl_hom, Limits.pullback.condition]
       have hpt : toBase₀.base (pr.base x) = (Spec.map (CommRingCat.ofHom ι)).base (toBase.base x) := by
         have := congrArg (fun f : X ⟶ Spec (CommRingCat.of A₀) => f.base x) hsq
-        simpa [Scheme.Hom.comp_base] using this
+        simpa using this
       have hbot : (toBase.base x).asIdeal = ⊥ := by
         by_contra hne
         apply hx
@@ -721,7 +724,7 @@ theorem solution
     have hJx : ĵ ∈ SemistableModel.localRing X φ x ∨ ĵ⁻¹ ∈ SemistableModel.localRing X φ x := by
       rcases hJ₀ hjF₀ (pr.base x) hx₀ hxcl₀ with h | h
       · exact Or.inl (htransport x _ h)
-      · exact Or.inr (by simpa using htransport x _ h)
+      · exact Or.inr (htransport x _ h)
 
     by_cases hjO : ĵ ∈ SemistableModel.localRing X φ x
     · exact Or.inl (Subring.sub_mem _ hjO (hconst a))

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_etale_of_forall_dualNumber_eq_comp
 
 set_option autoImplicit false
@@ -166,8 +172,7 @@ theorem main {κ : Type u} [Field κ] [IsAlgClosed κ] {K : Scheme.{u}} (fK : K 
     have hh := h v hv
     have hmono : Spec.map (CommRingCat.ofHom ψ.toRingHom) =
         Spec.map (CommRingCat.ofHom (algebraMap κ (DualNumber κ))) ≫
-          Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ).toRingHom) ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom) := by
-      exact (cancel_mono (K.affineCover.f i)).mp (by simp only [v, Category.assoc] at hh; exact hh)
+          Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ).toRingHom) ≫ Spec.map (CommRingCat.ofHom ψ.toRingHom) := (cancel_mono (K.affineCover.f i)).mp (by simp only [v, Category.assoc] at hh; exact hh)
     rw [← Spec.map_comp, ← Spec.map_comp, Spec.map_inj] at hmono
     have hb := congrArg (fun g : CommRingCat.of _ ⟶ CommRingCat.of (DualNumber κ) => g.hom b) hmono
 

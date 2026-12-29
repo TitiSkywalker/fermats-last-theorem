@@ -1,23 +1,21 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
-import Theorems.Thm_CerednikDrinfeld_mul_mem_levelHeckeUSet_and_mul_mem_levelHeckeUSet_of_mem_finiteIdeleStabilizer
-import Theorems.Thm_CerednikDrinfeld_levelHeckeUSet_eq_doubleCoset_finiteIdeleStabilizer_of_dvd_of_squarefree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_Order_FiniteIdele
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_setOf_exists_mem_quotientMk_eq_of_subset_primeHeckeSet
+public import Theorems.Thm_CerednikDrinfeld_mul_mem_levelHeckeUSet_and_mul_mem_levelHeckeUSet_of_mem_finiteIdeleStabilizer
+public import Theorems.Thm_CerednikDrinfeld_levelHeckeUSet_eq_doubleCoset_finiteIdeleStabilizer_of_dvd_of_squarefree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_pushforward_comp_pullbackFun_eq_classSetHeckeMatrix_levelHeckeUSet_mulVec_of_dvd
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.SpecializationWitnessData.addCommGroup ModularCurve.CommutingHeckeFamily.commRing_adjoin ModularCurve.Gamma0Pair.isElliptic ModularCurve.ModuliTestDatum.isElliptic_reduced ModularCurve.ModuliTestDatum.isElliptic_curve ModularCurve.ModuliTestDatum.isElliptic_generic
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val ModularCurve.coe_levelAlphaC ModularCurve.SSLevelDatum.mk.sizeOf_spec ModularCurve.SSLevelDatum.mk.injEq ModularCurve.coe_levelBetaC ModularCurve.coe_heckeBetaC AlgebraicCurve.Divisor.coe_degZeroEnd ModularCurve.coe_heckeAlphaC AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply
@@ -256,7 +254,7 @@ theorem mem_stab_tower_iff' {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionA
     GOODEQ.isOrder_meetOrder (GOODEQ.isOrder_meetOrder hR m) n'
   rw [HeckeLocal.mem_stabilizer_iff hS', HeckeLocal.mem_stabilizer_iff hS, HeckeLocal.mem_stabilizer_iff hS,
     mem_box_tower_iff hR n m n' hnn' hmn', mem_box_tower_iff hR n m n' hnn' hmn']
-  simp only [Units.val_mul, mul_inv_rev, inv_inv, Units.val_inv_eq_inv_val, mul_assoc]
+  simp only [Units.val_mul, mul_inv_rev, inv_inv, mul_assoc]
   tauto
 
 end Tower
@@ -566,7 +564,7 @@ theorem sum_idx_filter_forget_shift_eq_natCard
       rw [← QuotientGroup.out_eq' q]
       apply QuotientGroup.eq.mpr
       rw [Subgroup.mem_subgroupOf]
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv]
+      simp only [Subgroup.coe_mul]
       show ((j.out⁻¹ * Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] γ⁻¹ * j.out) * v)⁻¹ * (q.out : ↥U₀) ∈ U₁
       have e : ((j.out⁻¹ * Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] γ⁻¹ * j.out) * v)⁻¹ *
           ((q.out : ↥U₀) : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) = w⁻¹ := by
@@ -748,7 +746,7 @@ theorem mem_unitGroupAt_stab_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : Quat
       (γ : ℍ[ℚ, a, b]) ∈ Submodule.conjByFiniteIdele Λ x ∧ ((γ⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) ∈ Submodule.conjByFiniteIdele Λ x := by
   rw [mem_unitGroupAt_iff, HeckeLocal.mem_stabilizer_iff hΛ, GOODEQ.mem_conjByFiniteIdele_iff,
     GOODEQ.mem_conjByFiniteIdele_iff]
-  simp only [Units.val_mul, mul_inv_rev, inv_inv, Submodule.val_finiteIdeleDiagonal_apply, ← map_inv, Units.val_inv_eq_inv_val]
+  simp only [Units.val_mul, mul_inv_rev, inv_inv, Submodule.val_finiteIdeleDiagonal_apply, ← map_inv]
   simp only [mul_assoc]
 
 noncomputable def isUnitOfEquivUnitGroupAt {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (x : (ℍ𝔸)ˣ) :
@@ -989,7 +987,7 @@ theorem CerednikDrinfeld.HeckeDict.hecke_dict_U
         ∑ e'' ∈ Finset.univ.filter (fun e'' : ClassSet U₂ =>
           classSetForget U₂ (Submodule.finiteIdeleStabilizer (meetOrder R n)) e'' = j ∧ ClassSet.mk (Submodule.finiteIdeleStabilizer (meetOrder R n)) (e''.out * s⁻¹) = i), (β.deg (τ.symm e'') : ℕ) := by
       refine Finset.sum_equiv τ (fun e => ?_) (fun e _ => by rw [Equiv.symm_apply_apply])
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, hα, hβ]
+      simp only [Finset.mem_filter, Finset.mem_univ, hα, hβ]
       rw [← forget_transport (Submodule.finiteIdeleStabilizer (meetOrder R n)) (Submodule.finiteIdeleStabilizer (meetOrder (meetOrder R s) n')) U₂ s hU' hU₂ e, ← shift_transport (Submodule.finiteIdeleStabilizer (meetOrder R n)) (Submodule.finiteIdeleStabilizer (meetOrder (meetOrder R s) n')) U₂ s hU' hU₂ e]
     rw [hreidx]
 

@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_mem_regularDifferentials
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_mem_regularDifferentials
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_span_real_pathPeriodLattice_eq_top
 
 set_option autoImplicit false
@@ -56,12 +61,12 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
         have := congrArg (fun a : v.toValuationSubring => (a : F)) (u.inv_mul)
         simpa [hu] using this
       have := congrArg (· * f) h1
-      simpa [inv_mul_cancel_right₀ hf0, mul_assoc, inv_mul_cancel₀ hf0] using this
+      simpa [inv_mul_cancel_right₀ hf0, inv_mul_cancel₀ hf0] using this
     rw [← this]
     exact SetLike.coe_mem _
   have ha : (⟨f⁻¹, hinv⟩ : v.toValuationSubring) ≠ 0 := by
     intro h
-    exact inv_ne_zero hf0 (by simpa using congrArg Subtype.val h)
+    exact inv_ne_zero hf0 (congrArg Subtype.val h)
   have := ord_pos_of_not_isUnit v ha hu
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
@@ -735,7 +740,7 @@ theorem eventually_eq_of_isLocalMax_re {Φ : ℂ → ℂ} {z₀ : ℂ} (hΦ : An
         abs_of_pos (half_pos hε)]
       exact half_lt_self hε
     have := hball hin
-    simp only [Set.mem_setOf_eq, Complex.add_re, Complex.ofReal_re, add_le_iff_nonpos_right] at this
+    simp only [Set.mem_setOf_eq, Complex.add_re, Complex.ofReal_re] at this
     linarith
 
 section EndStep
@@ -1094,7 +1099,7 @@ theorem apply_eq_re_sum (ℓ : (Fin n → ℂ) →ₗ[ℝ] ℝ) (w : Fin n → �
       Finset.sum_ite_eq, Finset.mem_univ, if_true]
     exact (Complex.re_add_im (w j)).symm
   conv_lhs => rw [hw]
-  simp only [map_sum, map_add, map_smul, smul_eq_mul, Complex.re_sum, coefVec]
+  simp only [map_sum, map_add, map_smul, Complex.re_sum, coefVec]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [Complex.sub_re, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
     Complex.ofReal_re, Complex.ofReal_im, Complex.sub_im]

@@ -1,8 +1,11 @@
-import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_baseChange_eq_of_forall_smul_eq
-import Theorems.Thm_FreyPackage_freyCurve_rational_p_torsion_eq_zero
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_exists_baseChange_eq_of_forall_smul_eq
+public import Theorems.Thm_FreyPackage_freyCurve_rational_p_torsion_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_frey_torsion_fixed_eq_zero
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

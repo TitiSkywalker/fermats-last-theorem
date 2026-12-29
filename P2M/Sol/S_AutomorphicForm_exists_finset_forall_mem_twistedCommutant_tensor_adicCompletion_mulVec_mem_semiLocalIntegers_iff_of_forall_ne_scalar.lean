@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_linearEquiv_twistedCommutant_tensor_mulVec_tmul_of_mul_map_mem_center_of_forall_ne_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_existsUnique_mul_eq_mul_map_and_mulVec_eq_of_forall_ne_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_linearEquiv_twistedCommutant_tensor_mulVec_tmul_of_mul_map_mem_center_of_forall_ne_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_mem_twistedCommutant_tensor_adicCompletion_mulVec_mem_semiLocalIntegers_iff_of_forall_ne_scalar
 
 set_option autoImplicit false
@@ -20,7 +25,7 @@ open TensorProduct
 theorem smul_tmul_right (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A]
     [Algebra K A] (a s : A) (l : L) : a • (l ⊗ₜ[K] s) = l ⊗ₜ[K] (a * s) := by
   rw [TensorProduct.RightActions.smul_def]
-  simp [TensorProduct.smul_tmul', smul_eq_mul]
+  simp [TensorProduct.smul_tmul']
 
 section Local
 
@@ -34,7 +39,7 @@ theorem finite_setOf_not_mem (k : K) :
   intro w hw
   rw [Set.mem_setOf_eq, HeightOneSpectrum.mem_adicCompletionIntegers,
     HeightOneSpectrum.algebraMap_adicCompletion] at hw
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply,
+  simp only [Function.comp_apply, RingHom.id_apply,
     HeightOneSpectrum.valuedAdicCompletion_eq_valuation', not_le] at hw
   exact hw
 
@@ -53,7 +58,7 @@ theorem bv_repr_tmul (v : HeightOneSpectrum (𝓞 K)) (l : L) (a : v.adicComplet
   rw [bv, TensorProduct.RightActions.Algebra.TensorProduct.basis, Module.Basis.map_repr,
     LinearEquiv.trans_apply, TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul,
     Algebra.TensorProduct.basis_repr_tmul]
-  simp [Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul]
+  simp [Finsupp.smul_apply, smul_eq_mul]
 
 def IsInt (v : HeightOneSpectrum (𝓞 K)) (y : L ⊗[K] v.adicCompletion K) : Prop :=
   ∀ i, (bv K L β v).repr y i ∈ v.adicCompletionIntegers K
@@ -208,7 +213,7 @@ theorem colLin_apply (S R : Type) [CommSemiring S] [CommSemiring R] [Algebra S R
 
 theorem mulVec_mem {m n : Type} [Fintype m] [Fintype n] (O : Subring A) (M : Matrix m n A)
     (hM : ∀ i j, M i j ∈ O) (a : n → A) (ha : ∀ j, a j ∈ O) (i : m) : M.mulVec a i ∈ O := by
-  simp only [Matrix.mulVec, dotProduct]
+  simp only [Matrix.mulVec]
   exact sum_mem fun j _ => mul_mem (hM i j) (ha j)
 
 end Kit

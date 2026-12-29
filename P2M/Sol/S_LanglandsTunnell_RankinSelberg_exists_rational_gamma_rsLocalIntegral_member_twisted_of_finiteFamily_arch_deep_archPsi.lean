@@ -1,56 +1,47 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_localSpaceAt_scalar_mul_eq_localChar_mul
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_exists_isAdmissibleTwist_eq_centralChar_mul_ideleNorm_inv
-import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_whittakerLoc_scalar_mul_eq_localChar_centralChar_mul
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_norm_diagOne_mul_le_of_irreducible_admissible
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_placeEmbed
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_rsLocalIntegral_dual_mul_eq_mul_of_rsGlobalIntegral_realisation
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_rsLocalIntegral_ne_zero_and_rational_member_twisted_of_finiteFamily_arch_deep
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_factor_fundamentalDomain_forall_rsGlobalIntegral_realisation_member_twisted_of_finiteFamily_arch_of_archNonvanishing
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_forall_mem_localSpaceAt_scalar_mul_eq_localChar_mul
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_AutomorphicForm_SmoothCuspRealizationAt_exists_isAdmissibleTwist_eq_centralChar_mul_ideleNorm_inv
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_CubicInductionForm_whittakerLoc_scalar_mul_eq_localChar_centralChar_mul
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_norm_diagOne_mul_le_of_irreducible_admissible
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_placeEmbed
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isOpen_localMaximalCompact3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_rsLocalIntegral_dual_mul_eq_mul_of_rsGlobalIntegral_realisation
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_rsLocalIntegral_ne_zero_and_rational_member_twisted_of_finiteFamily_arch_deep
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_factor_fundamentalDomain_forall_rsGlobalIntegral_realisation_member_twisted_of_finiteFamily_arch_of_archNonvanishing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_rational_gamma_rsLocalIntegral_member_twisted_of_finiteFamily_arch_deep_archPsi
@@ -91,8 +82,7 @@ theorem matrix3_eq_of_mapMatrix_arch_fin_eq {M N : Matrix (Fin 3) (Fin 3) (Adele
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply,
-    AdelicLevel.adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 variable (v : HeightOneSpectrum R)
@@ -114,13 +104,13 @@ theorem localMat3_apply_of_ne (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) 
 theorem mapMatrix_localMat3_self (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) :
     (AdelicLevel.finAdeleEval R K v).mapMatrix (localMat3 R K v g) = g := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply, localMat3_apply_self]
+  simp [RingHom.mapMatrix_apply, AdelicLevel.finAdeleEval_apply, localMat3_apply_self]
 
 theorem mapMatrix_localMat3_of_ne (g : Matrix (Fin 3) (Fin 3) (v.adicCompletion K))
     {w : HeightOneSpectrum R} (hw : w ≠ v) :
     (AdelicLevel.finAdeleEval R K w).mapMatrix (localMat3 R K v g) = 1 := by
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply,
+  simp [RingHom.mapMatrix_apply, AdelicLevel.finAdeleEval_apply,
     localMat3_apply_of_ne R K v g i j hw]
 
 theorem localMat3_one : localMat3 R K v 1 = 1 := by
@@ -152,12 +142,12 @@ def finMat3 (g : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing R K)) : Matrix (Fin 3) 
 theorem mapMatrix_arch_finMat3 (g : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing R K)) :
     (AdelicLevel.adeleArch R K).mapMatrix (finMat3 R K g) = 1 := by
   ext i j
-  simp [finMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [finMat3, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 theorem mapMatrix_fin_finMat3 (g : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing R K)) :
     (AdelicLevel.adeleFin R K).mapMatrix (finMat3 R K g) = g := by
   ext i j
-  simp [finMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [finMat3, Matrix.map_apply, AdelicLevel.adeleFin_apply]
 
 theorem finMat3_one : finMat3 R K 1 = 1 :=
   matrix3_eq_of_mapMatrix_arch_fin_eq R K (by rw [mapMatrix_arch_finMat3, map_one])
@@ -186,7 +176,7 @@ theorem componentAt3_placeEmbed3_self (g : GL (Fin 3) (v.adicCompletion K)) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   change (AdelicLevel.finAdeleEval R K v) ((AdelicLevel.adeleFin R K) (finMat3 R K (localMat3 R K v g) i j)) = _
   rw [AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply]
-  simp only [finMat3, Matrix.of_apply]
+  simp only [finMat3]
   exact localMat3_apply_self R K v g i j
 
 theorem componentAt3_placeEmbed3_of_ne (g : GL (Fin 3) (v.adicCompletion K)) {w : HeightOneSpectrum R}
@@ -306,7 +296,7 @@ theorem isClosed_setOf_isLocalLevelOne (N : Ideal (𝓞 ℚ)) :
         ((fun m => m 1 0) ⁻¹' {y | Valued.v y ≤ idealBound (𝓞 ℚ) N p} ∩
           (fun m => m 1 1 - 1) ⁻¹' {y | Valued.v y ≤ idealBound (𝓞 ℚ) N p}) := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
     exact ⟨fun hm => ⟨hm.integral, hm.lowerLeft, hm.lowerRight⟩, fun hm => ⟨hm.1, hm.2.1, hm.2.2⟩⟩
   rw [h]
   exact (isClosed_iInter fun i => isClosed_iInter fun j =>
@@ -322,7 +312,7 @@ theorem isOpen_setOf_isLocalLevelOne {N : Ideal (𝓞 ℚ)} (hN : N ≠ ⊥) :
         ((fun m => m 1 0) ⁻¹' {y | Valued.v y ≤ idealBound (𝓞 ℚ) N p} ∩
           (fun m => m 1 1 - 1) ⁻¹' {y | Valued.v y ≤ idealBound (𝓞 ℚ) N p}) := by
     ext m
-    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
     exact ⟨fun hm => ⟨hm.integral, hm.lowerLeft, hm.lowerRight⟩, fun hm => ⟨hm.1, hm.2.1, hm.2.2⟩⟩
   rw [h]
   have hO : IsOpen (p.adicCompletionIntegers ℚ : Set (p.adicCompletion ℚ)) :=
@@ -957,7 +947,7 @@ theorem translateSpan_law {N : Type*} (act : N → G → G) (χ : N → ℂ) (ha
   · intro x y _ _ hx hy n g
     simp only [Pi.add_apply, hx, hy]; ring
   · intro a x _ hx n g
-    simp only [Pi.smul_apply, smul_eq_mul, hx]; ring
+    simp only [Pi.smul_apply, hx]; ring
 
 end TranslateSpan
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_rational_gamma_rsLocalIntegral_member_twisted_of_finiteFamily_arch_deep_archPsi.Ws23Fam5"
@@ -1190,7 +1180,7 @@ theorem smooth_of_mem {W₃ m : LocalGL3 v → ℂ}
 
     refine ⟨U.comap (MulAut.conj h⁻¹).toMonoidHom, hU.preimage ?_, fun k hk g => ?_⟩
     · show Continuous fun k : LocalGL3 v => (MulAut.conj h⁻¹) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       exact (continuous_const.mul continuous_id).mul continuous_const
     · have hk' : h⁻¹ * k * h ∈ U := by
         have := hk; rw [Subgroup.mem_comap] at this
@@ -1445,7 +1435,7 @@ theorem span_translates_mul_eq_map (χ : G → ℂ) (hχ : ∀ g h, χ (g * h) =
     have hfun : (fun g : G => χ (g * h) * f (g * h)) =
         χ h • (LinearMap.mulLeft ℂ χ (fun g : G => f (g * h))) := by
       funext g
-      simp only [Pi.smul_apply, LinearMap.mulLeft_apply, Pi.mul_apply, smul_eq_mul, hχ]
+      simp only [Pi.smul_apply, LinearMap.mulLeft_apply, Pi.mul_apply, hχ]
       ring
     rw [hfun]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, ⟨h, rfl⟩, rfl⟩)
@@ -1713,7 +1703,7 @@ theorem twist_admissible_gl2 (p : HeightOneSpectrum (𝓞 ℚ))
     rintro _ ⟨h, rfl⟩
     refine ⟨(δ h) • fun g => w (g * h), Vp.smul_mem _ (hVstab w hw h), ?_⟩
     funext g
-    simp only [hM, Pi.smul_apply, smul_eq_mul, hδmul]
+    simp only [hM, Pi.smul_apply, hδmul]
     ring
   have hw'' : w' ∈ Vp.map M := hsub (by simpa only [← hδ] using hw')
   obtain ⟨W, hWV, rfl⟩ := Submodule.mem_map.1 hw''
@@ -2212,7 +2202,7 @@ theorem isOpen_ker_localChar_det (χA : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ)
   have hball : {y : v.adicCompletion ℚ | Valued.v (y - 1) < Valued.v z} ∈ nhds (1 : v.adicCompletion ℚ) := by
     rw [Valued.mem_nhds]
     refine ⟨Units.mk0 (Valued.v.restrict z) ((Valuation.ne_zero_iff _).2 hz0'), fun y hy => ?_⟩
-    simp only [Set.mem_setOf_eq, Units.val_mk0] at hy
+    simp only [Set.mem_setOf_eq] at hy
     exact (Valuation.restrict_lt_iff _).1 hy
 
   have hcont : Continuous fun k : LocalGL3 v => ((Matrix.GeneralLinearGroup.det k : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ) :=
@@ -2222,7 +2212,7 @@ theorem isOpen_ker_localChar_det (χA : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ)
   have hpre := hcont.continuousAt.preimage_mem_nhds (by rw [h1det]; exact hball)
   refine Filter.mem_of_superset hpre ?_
   intro k hk
-  simp only [Set.mem_preimage, Set.mem_setOf_eq] at hk
+  simp only [Set.mem_preimage] at hk
   show k ∈ H
   rw [MonoidHom.mem_ker, MonoidHom.comp_apply]
   apply hn

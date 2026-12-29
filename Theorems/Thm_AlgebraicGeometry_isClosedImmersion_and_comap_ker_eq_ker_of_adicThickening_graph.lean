@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_AdicThickening
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_AdicThickening
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

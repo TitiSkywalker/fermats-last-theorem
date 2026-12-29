@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_PeuRamifiee
-import Definitions.Def_FLTPrelim_FreyPackage
-import Theorems.Thm_FreyPackage_p_dvd_padicValRat_freyCurve_discr
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+public import Theorems.Thm_FreyPackage_p_dvd_padicValRat_freyCurve_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyCurve_isPeuRamifieeAt_odd_of_integralForm
 
 set_option autoImplicit false

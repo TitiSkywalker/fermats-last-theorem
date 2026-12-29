@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_forall_withConv_pow_eq_one_iff_toConv_id_pow_eq_one
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem lmul'_comp_map_comp {T : Type w} [CommRing T] [Algebra R T]
   apply AlgHom.toLinearMap_injective
   apply TensorProduct.ext'
   intro x y
-  simp [Algebra.TensorProduct.lmul'_apply_tmul]
+  simp
 
 theorem toConv_comp_pow {T : Type w} [CommRing T] [Algebra R T]
     (g : H →ₐ[R] T) (u : WithConv (H →ₐ[R] H)) (k : ℕ) :

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
-import Theorems.Thm_Padic_dvd_of_prime_zpow_mul_one_add_prime_zpow_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Padic_exists_eq_prime_pow_mul_one_add_prime_pow_mul_pow
+public import Theorems.Thm_Padic_dvd_of_prime_zpow_mul_one_add_prime_zpow_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_index_range_powMonoidHom_units_of_ne_two
 
 open Polynomial

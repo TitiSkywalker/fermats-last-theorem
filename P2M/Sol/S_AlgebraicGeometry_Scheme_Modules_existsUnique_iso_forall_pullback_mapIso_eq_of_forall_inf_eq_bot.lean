@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_forall_inf_eq_bot
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -28,7 +33,7 @@ theorem pullbackComp_id_trans_pullbackCongr_app {Z Y : Scheme.{u}} (ι' : Z ⟶ 
   apply Iso.ext
   have U := Scheme.Modules.pseudofunctor_right_unitality ι'
   have U' := congrArg (fun α => NatTrans.app α K) U
-  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app, eqToHom_app] at U'
+  simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.rightUnitor_hom_app] at U'
 
   erw [Category.comp_id] at U'
   rw [← Iso.app_inv, Iso.inv_comp_eq] at U'
@@ -45,7 +50,7 @@ theorem mapIso_eq_conj_of_eq_id {Z Y : Scheme.{u}} (ι' : Z ⟶ Y) (p : Z ⟶ Z)
   subst hp
   rw [pullbackComp_id_trans_pullbackCongr_app ι' hf M, pullbackComp_id_trans_pullbackCongr_app ι' hf N]
   apply Iso.ext
-  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]
+  simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.app_hom, Iso.app_inv]
   exact (NatIso.naturality_2 (Scheme.Modules.pullbackId Z) e.hom).symm
 
 end Ws23ClopenGlue

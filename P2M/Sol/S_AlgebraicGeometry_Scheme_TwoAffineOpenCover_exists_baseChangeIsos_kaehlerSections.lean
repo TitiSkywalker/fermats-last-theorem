@@ -1,7 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverKaehler
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_kaehlerSections
 
 set_option autoImplicit false

@@ -1,30 +1,32 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.Algebraic.Basic
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Data.Int.CharZero
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Maximal
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_PlaceSpecialization
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Data.Int.CharZero
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Ideal.Maximal
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -74,7 +76,7 @@ private theorem laurentMap_injective {f : R →+* S} (hf : Function.Injective f)
     (h : x.map f = y.map f) : x = y := by
   ext g
   have hg := congrArg (fun z : LaurentSeries S => z.coeff g) h
-  simpa only [HahnSeries.map_coeff] using hf hg
+  simpa only using hf hg
 
 private theorem map_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) (f : R →+* S) (u v : LaurentSeries R)
     :
@@ -359,7 +361,7 @@ private theorem fibreEval_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqNModC k N, jqNModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEval_eq_zero N data k
-  simpa using h0
+  exact h0
 
 private theorem adjoin_pair_subtype_eq_top {K L : Type*} [Field K] [Field L] [Algebra K L]
     (x y : L) :
@@ -443,7 +445,7 @@ private theorem barEval_subtype (N : ℕ) [NeZero N] (data : ModularPolynomialDa
       (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) (jBar N)).toRingHom (jNBar N)) = 0 := by
     rw [h, hcomp]
     exact barEval_laurent N data
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -969,7 +971,7 @@ private theorem algebraMap_mem_nonunits_iff (a : K) :
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 private theorem mul_mem_nonunits {x y : F} (hx : x ∈ w.toValuationSubring.nonunits)
     (hy : y ∈ w.toValuationSubring) : x * y ∈ w.toValuationSubring.nonunits := by
@@ -1079,7 +1081,7 @@ private theorem HasValueAt.inv {f : F} {a : K} (hf : w.HasValueAt f a) (ha : a �
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -1210,9 +1212,9 @@ private theorem value_eq_zero_of_mem_nonunits {f : w.compSubring A}
 
 private def centre : Ideal (w.compSubring A) := (maximalIdeal A).comap (w.value A)
 
-private instance centre_isPrime : (w.centre A).IsPrime := Ideal.comap_isPrime _ _
+instance centre_isPrime : (w.centre A).IsPrime := Ideal.comap_isPrime _ _
 
-private instance centre_isMaximal : (w.centre A).IsMaximal :=
+instance centre_isMaximal : (w.centre A).IsMaximal :=
   Ideal.comap_isMaximal_of_surjective _ (w.value_surjective A)
 
 variable {A} in
@@ -1636,7 +1638,7 @@ private theorem algebraMap_mem_of_dominating {K : Type*} [Field K] [Algebra K F]
   · have hcinv : c⁻¹ ∈ A := (A.mem_or_inv_mem c).resolve_left hc
     have hc0 : c ≠ 0 := fun h => hc (h ▸ A.zero_mem)
     have hnot : (⟨algebraMap K F (c⁻¹ : K), hconst ⟨c⁻¹, hcinv⟩⟩ : B) ∉ 𝔭 := fun h =>
-      inv_ne_zero hc0 (by simpa using congrArg Subtype.val (hbot ⟨c⁻¹, hcinv⟩ h))
+      inv_ne_zero hc0 (congrArg Subtype.val (hbot ⟨c⁻¹, hcinv⟩ h))
     have hnu : algebraMap K F c⁻¹ ∉ O.nonunits := fun h => hnot ((hdom _).mp h)
     rw [map_inv₀, ValuationSubring.inv_mem_nonunits_iff, not_or] at hnu
     exact not_not.mp hnu.2
@@ -1652,7 +1654,7 @@ variable (O : ValuationSubring F)
 private def centreOver (hO : ∀ r : R, algebraMap R F r ∈ O) : Ideal R :=
   (IsLocalRing.maximalIdeal O).comap ((algebraMap R F).codRestrict O.toSubring hO)
 
-private instance centreOver_isPrime (hO : ∀ r : R, algebraMap R F r ∈ O) : (O.centreOver hO).IsPrime
+instance centreOver_isPrime (hO : ∀ r : R, algebraMap R F r ∈ O) : (O.centreOver hO).IsPrime
     :=
   Ideal.comap_isPrime _ _
 
@@ -2535,7 +2537,7 @@ private theorem FibreModel.exists_spFin (fm : FibreModel N A ℓ k red)
     have hval : fm.piFin ((⟨jBar N, fm.jBar_mem⟩ : fm.BFin) -
         ⟨constantsHom N A (w.value A ⟨jBar N, hwFin⟩), fm.constFin_mem _⟩) = 0 := by
       have := congrArg Subtype.val hy
-      simpa using this
+      exact this
     rw [map_sub] at hval
     have hj : fm.piFin ⟨jBar N, fm.jBar_mem⟩ = jLine k N := fm.piFin_j
     have hc : fm.piFin ⟨constantsHom N A (w.value A ⟨jBar N, hwFin⟩), fm.constFin_mem _⟩
@@ -2670,7 +2672,7 @@ private theorem FibreModel.exists_spInf (fm : FibreModel N A ℓ k red)
     have hval : fm.piInf ((⟨(jBar N)⁻¹, fm.jInvBar_mem⟩ : fm.BInf) -
         ⟨constantsHom N A (w.value A ⟨(jBar N)⁻¹, hwInf⟩), fm.constInf_mem _⟩) = 0 := by
       have := congrArg Subtype.val hy
-      simpa using this
+      exact this
     rw [map_sub] at hval
     have hj : fm.piInf ⟨(jBar N)⁻¹, fm.jInvBar_mem⟩ = (jLine k N)⁻¹ := fm.piInf_jInv
     have hc : fm.piInf ⟨constantsHom N A (w.value A ⟨(jBar N)⁻¹, hwInf⟩), fm.constInf_mem _⟩
@@ -2799,7 +2801,7 @@ private theorem fibreEvalSwap_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqModC k, jqModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEvalSwap_eq_zero N data hsym k
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 400000 in
@@ -3715,7 +3717,7 @@ private theorem FibreModel.exists_sp_eq_inf (fm : FibreModel N A ℓ k red)
     inferInstance
   obtain ⟨w, hB, hcent, hval⟩ := AlgebraicCurve.Place.exists_place_centre_comap_eq A
     htrinv fm.constInf_mem fm.jInvBar_mem fm.integralInf
-    (RingHom.ker ρ) h𝔮A 0 (by simpa using hja)
+    (RingHom.ker ρ) h𝔮A 0 (hja)
   refine ⟨w, ?_⟩
   have hval0 : ((jBar N)⁻¹ : laurentBaseChange (AlgebraicClosure ℚ)
       (modularFunctionFieldFull N)) ∈ w.toValuationSubring.nonunits := by

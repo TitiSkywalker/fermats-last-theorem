@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_mulSemiringAction_chartAlg_and_isInvariant_of_isInvariant
 
 set_option autoImplicit false
@@ -190,7 +196,7 @@ theorem faithfulSMul_chart (R : Type u) [CommRing R]
   refine IsLocalization.ringHom_ext (nonZeroDivisors ↥(chartAlg R K₁ (algebraMap K₂ K₁ '' S₂)))
     (S := K₁) ?_
   refine RingHom.ext fun a => ?_
-  simp only [RingHom.comp_apply, MulSemiringAction.toRingHom_apply]
+  simp only [RingHom.comp_apply]
   exact congrArg Subtype.val (h a)
 
 end AlgebraicCurve.TwoChartIntegralModel.ChartAlgInvariants

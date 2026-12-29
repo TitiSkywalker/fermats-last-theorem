@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ private lemma slash_alGL_heckeMatrix_apply [NeZero M] (k : ℤ) (j : ℕ) (F : U
     rw [UpperHalfPlane.coe_smul_of_det_pos A.det_alGL_pos, UpperHalfPlane.coe_specialLinearGroup_apply]
     simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hz', gam_apply, gamMat,
       ModularForm.AtkinLehnerDatum.alGL_coe, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', eq_intCast, Int.cast_mul, Int.cast_natCast,
       Int.cast_add, Complex.ofReal_mul, Complex.ofReal_natCast, Complex.ofReal_intCast,
       Complex.ofReal_add, algebraMap_int_eq]
@@ -57,8 +63,7 @@ private lemma slash_alGL_heckeMatrix_apply [NeZero M] (k : ℤ) (j : ℕ) (F : U
   have hden_eq : UpperHalfPlane.denom A.alGL ((ModularForm.heckeMatrix q j • τ : UpperHalfPlane) : ℂ) =
       UpperHalfPlane.denom (gam A j : GL (Fin 2) ℝ) (τ : ℂ) := by
     simp only [UpperHalfPlane.denom, hz', gam_coe, gamMat, ModularForm.AtkinLehnerDatum.alGL_coe,
-      Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
+      Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
       eq_intCast, Int.cast_mul, Int.cast_natCast, Int.cast_add, Complex.ofReal_mul,
       Complex.ofReal_natCast, Complex.ofReal_add, algebraMap_int_eq,
       Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
@@ -92,15 +97,14 @@ private lemma Gamma0_le_of_dvd {R' M' : ℕ} (h : R' ∣ M') :
 private lemma gam_mul_gam_inv_apply_10 (i j : ℤ) :
     ((gam A i * (gam A j)⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = (A.R : ℤ) ^ 2 * (j - i) := by
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, gam_coe, gamMat,
-    Matrix.adjugate_fin_two_of, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
+    Matrix.adjugate_fin_two_of, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
   ring
 
 private lemma gam_mul_apply_10 (j : ℤ) (γ : SL(2, ℤ)) :
     ((gam A j * γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 =
       (A.R : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 + ((A.R : ℤ) * j + q) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   simp only [Matrix.SpecialLinearGroup.coe_mul, gam_coe, gamMat, Matrix.mul_apply, Fin.sum_univ_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
 
 private lemma isCoprime_q_R : IsCoprime (q : ℤ) (A.R : ℤ) :=
@@ -112,7 +116,7 @@ private lemma mem_Gamma0_iff (N : ℕ) (γ : SL(2, ℤ)) :
 
 private lemma not_gam_mem [NeZero M] (hq : q.Prime) (j : ℤ) : gam A j ∉ CongruenceSubgroup.Gamma0 M := by
   rw [mem_Gamma0_iff, gam_coe]
-  simp only [gamMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [gamMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val', Int.natCast_dvd_natCast]
   intro h
   have hR := A.R_pos
@@ -174,7 +178,7 @@ private lemma mapGL_injective : Function.Injective (Matrix.SpecialLinearGroup.ma
   have h' := congrArg (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ)) h
   ext i j
   have := congrFun (congrFun h' i) j
-  simpa [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.map_apply_coe] using this
+  simpa [Matrix.SpecialLinearGroup.map_apply_coe] using this
 
 private lemma tr_bijective [NeZero M] (hq : q.Prime) :
     Function.Bijective (fun o : Option (Fin q) =>
@@ -215,7 +219,7 @@ private lemma tr_bijective [NeZero M] (hq : q.Prime) :
       ext
       have hi := i.isLt; have hj := j.isLt
       have h' : (((i : ℕ) : ℤ) : ZMod q) = (((j : ℕ) : ℤ) : ZMod q) :=
-        (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mpr (by simpa using h)
+        (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mpr (h)
       simp only [Int.cast_natCast] at h'
       have := (ZMod.natCast_eq_natCast_iff' _ _ _).mp h'
       rw [Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] at this

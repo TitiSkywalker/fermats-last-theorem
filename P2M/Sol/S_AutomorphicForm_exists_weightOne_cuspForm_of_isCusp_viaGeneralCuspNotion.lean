@@ -1,23 +1,24 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Definitions.Def_CuspForm_IntegralLattice
-import Definitions.Def_FormalHecke_Eigensystem
-import Definitions.Def_AutomorphicForm_ViaGeneralCuspNotion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_SiegelCoordinates
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Definitions.Def_AutomorphicForm_ViaGeneralCuspNotion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_weightOne_cuspForm_of_isCusp_viaGeneralCuspNotion
 
@@ -2151,7 +2152,7 @@ private theorem lintegral_tWindow_eq {y : ℝ} (hy : 0 < y) :
       refine ⟨?_, ?_⟩
       · rw [ha_def, ← Real.sqrt_sq ht0.le]
         refine Real.sqrt_le_sqrt ?_
-        rw [div_le_iff₀ (by positivity : (0:ℝ) < 2 * y)]; nlinarith
+        rw [div_le_iff₀ (by positivity : (0:ℝ) < 2 * y)]; linarith
       · rw [hb_def, ← Real.sqrt_sq ht0.le]
         refine Real.sqrt_le_sqrt ?_
         rw [le_div_iff₀ hy]; linarith
@@ -2161,7 +2162,7 @@ private theorem lintegral_tWindow_eq {y : ℝ} (hy : 0 < y) :
       · have h1 : a ^ 2 ≤ t ^ 2 := pow_le_pow_left₀ ha0.le hta 2
         rw [ha2] at h1
         have : (1 : ℝ) ≤ t ^ 2 * (2 * y) := (div_le_iff₀ (by positivity)).mp h1
-        nlinarith
+        linarith
       · have h2 : t ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ ht0.le htb 2
         rw [hb2] at h2
         exact (le_div_iff₀ hy).mp h2
@@ -2367,7 +2368,7 @@ private theorem adelicL2_dominates_lebesgueBox (w : InfinitePlace ℚ) (hw : w.I
       have : Sxyt = (Icc (0:ℝ) 1 ×ˢ (Ici (1/2:ℝ) ×ˢ Ioi (0:ℝ)))
           ∩ {q : ℝ × ℝ × ℝ | q.2.2 ^ 2 * q.2.1 ∈ Icc (1/2:ℝ) 2} := by
         ext q
-        simp only [hSxyt_def, mem_setOf_eq, mem_inter_iff, mem_prod, mem_Ici, mem_Ioi]
+        simp only [hSxyt_def, mem_setOf_eq, mem_inter_iff, mem_prod, mem_Ioi]
         tauto
       rw [this]
       refine (measurableSet_Icc.prod (measurableSet_Ici.prod measurableSet_Ioi)).inter ?_
@@ -2385,7 +2386,7 @@ private theorem adelicL2_dominates_lebesgueBox (w : InfinitePlace ℚ) (hw : w.I
             ∩ {hf | ((↑h : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)))⁻¹ * hf
               ∈ finiteLevelOne (𝓞 ℚ) ℚ L} := by
           ext hf
-          simp only [hSgf_def, mem_setOf_eq, mem_inter_iff, SetLike.mem_coe, Subgroup.mem_inf,
+          simp only [hSgf_def, mem_setOf_eq, SetLike.mem_coe, Subgroup.mem_inf,
             MonoidHom.mem_ker]
           refine and_congr_right fun _ => ?_
           rw [← map_inv, ← map_mul, AdelicDock.finEmbed_mem_levelOne_iff,
@@ -2570,7 +2571,7 @@ private theorem adelicL2_dominates_lebesgueBox (w : InfinitePlace ℚ) (hw : w.I
           calc (q.2.1 ^ 2)⁻¹ * q.2.2⁻¹ * (q.2.2 * q.2.1 * n) ^ 2
               = ((q.2.1 ^ 2)⁻¹ * q.2.1 ^ 2) * (q.2.2⁻¹ * q.2.2) * (q.2.2 * n ^ 2) := by ring
             _ = q.2.2 * n ^ 2 := by simp only [hy2, ht1, one_mul]
-        simp only [Pi.mul_apply, hρ_def, hG_def, hK_def]
+        simp only [Pi.mul_apply, hG_def, hK_def]
         rw [← ENNReal.ofReal_mul hρnn, ← ENNReal.ofReal_mul ht.le, key]
       have hGvol : AEMeasurable G (volume.restrict Sxyt) := by
         refine hGq'.mono_ac (withDensity_absolutelyContinuous' hρm.aemeasurable ?_)
@@ -2624,7 +2625,7 @@ private theorem adelicL2_dominates_lebesgueBox (w : InfinitePlace ℚ) (hw : w.I
             intro t
             have hnot : (xy.1, (xy.2, t)) ∉ Sxyt := by
               intro hm
-              simp only [hSxyt_def, Set.mem_setOf_eq] at hm
+              simp only [hSxyt_def] at hm
               exact hxy ⟨hm.1, hm.2.1⟩
             show Sxyt.indicator K (xy.1, (xy.2, t)) = 0
             exact indicator_of_notMem hnot K
@@ -2674,7 +2675,7 @@ private theorem adelicL2_dominates_lebesgueBox (w : InfinitePlace ℚ) (hw : w.I
           refine (ENNReal.measurable_toReal.comp_aemeasurable h4).congr
             (Filter.Eventually.of_forall fun xy => ?_)
           show (cF xy).toReal = _
-          simp only [hcF_def]
+          simp only
           exact ENNReal.toReal_ofReal (sq_nonneg _)
         have hinv : Measurable fun xy : ℝ × ℝ => xy.2⁻¹ := by fun_prop
         exact (h5.mul hinv.aemeasurable).aestronglyMeasurable
@@ -2946,7 +2947,7 @@ private theorem arcPt_injOn (c d r : ℝ) (hc : c ≠ 0) (hr : 0 < r) {θ₁ θ�
     exact_mod_cast this
   have hbound : |θ₁ - θ₂| < 2 * Real.pi := by
     rw [abs_sub_lt_iff]
-    constructor <;> nlinarith [h1.1, h1.2, h2.1, h2.2, Real.pi_pos]
+    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, Real.pi_pos]
   have hn0 : n = 0 := by
     by_contra hn0
     have h1abs : (1 : ℝ) ≤ |(n : ℝ)| := by
@@ -2976,10 +2977,10 @@ private theorem eqOn_Hset_of_eqOn_arc (c d r : ℝ) (hc : c ≠ 0) (hr : 0 < r)
     have h2 : Real.pi / (4 * (n + 1)) ≤ Real.pi / 4 := by
       apply div_le_div_of_nonneg_left Real.pi_pos.le (by norm_num)
       have h15 : (1 : ℝ) ≤ (n : ℝ) + 1 := by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
-      nlinarith
+      linarith
     constructor
     · have := Real.pi_pos; simp only [hu]; positivity
-    · simp only [hu, hθ₀]; nlinarith [Real.pi_pos]
+    · simp only [hu, hθ₀]; linarith [Real.pi_pos]
   have hune : ∀ n, u n ≠ θ₀ := by
     intro n
     simp only [hu]
@@ -3289,12 +3290,12 @@ private theorem rot_mem_rowIsometrySubgroup₀ (a c r : ℝ) (hr : 0 < r) (h : a
   · show (!![a / r, -(c / r); c / r, a / r]).det = 1
     rw [Matrix.det_fin_two_of]
     field_simp
-    nlinarith [h]
+    linarith [h]
   · constructor
     · show ‖(!![a / r, -(c / r); c / r, a / r]).det‖ = 1
       rw [Matrix.det_fin_two_of]
       have hd : a / r * (a / r) - -(c / r) * (c / r) = 1 := by
-        field_simp; nlinarith [h]
+        field_simp; linarith [h]
       rw [hd, norm_one]
     · intro x y
       have f00 : (!![a / r, -(c / r); c / r, a / r]) 0 0 = a / r := rfl
@@ -3570,9 +3571,9 @@ private theorem descent_kappa_relation (R : SmoothCuspRealizationAt ℚ h4pins �
   have hrotdet : (!![a / r, -(c / r); c / r, a / r]).det ≠ 0 := by
     have : (a / r) * (a / r) - (-(c / r)) * (c / r) = 1 := by
       field_simp
-      nlinarith [hr2]
+      linarith [hr2]
     simp [Matrix.det_fin_two_of]
-    nlinarith [this]
+    linarith [this]
   set rot := Matrix.GeneralLinearGroup.mkOfDetNeZero !![a / r, -(c / r); c / r, a / r] hrotdet
     with hrot
   have hrotmem : rot ∈ rowIsometrySubgroup₀ ℝ := rot_mem_rowIsometrySubgroup₀ a c r hrpos hr2
@@ -3629,12 +3630,10 @@ private theorem descent_kappa_relation (R : SmoothCuspRealizationAt ℚ h4pins �
     have hrot01 : ((rot : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 0 1 = -(c / r) := rfl
     rw [eq_div_iff (by exact_mod_cast hrne : ((r : ℝ) : ℂ) ≠ 0)]
     apply Complex.ext
-    · simp [firstRowℂ, hdac, Complex.mul_re, Complex.add_re, Complex.add_im,
-        Complex.mul_im]
+    · simp [firstRowℂ, hdac, Complex.mul_re, Complex.add_re, Complex.mul_im]
       simp only [hrot00, hrot01]
       field_simp
-    · simp [firstRowℂ, hdac, Complex.mul_re, Complex.add_re, Complex.add_im,
-        Complex.mul_im]
+    · simp [firstRowℂ, hdac, Complex.mul_re, Complex.add_re, Complex.mul_im]
       simp only [hrot00, hrot01]
       field_simp
 
@@ -3750,9 +3749,9 @@ private theorem toFun_mul_archAt_stabilizer (R : SmoothCuspRealizationAt ℚ h4p
   have hrotdet : (!![a / r, -(c / r); c / r, a / r]).det ≠ 0 := by
     have hd1 : (a / r) * (a / r) - (-(c / r)) * (c / r) = 1 := by
       field_simp
-      nlinarith [hr2]
-    simp [Matrix.det_fin_two_of]
-    nlinarith [hd1]
+      linarith [hr2]
+    simp
+    linarith [hd1]
   set rot := Matrix.GeneralLinearGroup.mkOfDetNeZero !![a / r, -(c / r); c / r, a / r] hrotdet
     with hrot
   have hrotmem : rot ∈ rowIsometrySubgroup₀ ℝ := rot_mem_rowIsometrySubgroup₀ a c r hrpos hr2
@@ -5250,7 +5249,7 @@ private theorem scalar_inv_mul_diagOne_coe (e : (FiniteAdeleRing (𝓞 ℚ) ℚ)
       from rfl]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply,
+    simp [Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Units.inv_mul,
       Units.mul_inv]
 
@@ -5639,9 +5638,9 @@ private theorem toFun_mul_archAt_stabilizer_exact (R : SmoothCuspRealizationAt �
   have hrotdet : (!![a / r, -(c / r); c / r, a / r]).det ≠ 0 := by
     have hd1 : (a / r) * (a / r) - (-(c / r)) * (c / r) = 1 := by
       field_simp
-      nlinarith [hr2]
+      linarith [hr2]
     simp [Matrix.det_fin_two_of]
-    nlinarith [hd1]
+    linarith [hd1]
   set rot := Matrix.GeneralLinearGroup.mkOfDetNeZero !![a / r, -(c / r); c / r, a / r] hrotdet
     with hrot
   have hrotmem : rot ∈ rowIsometrySubgroup₀ ℝ := rot_mem_rowIsometrySubgroup₀ a c r hrpos hr2
@@ -5691,7 +5690,7 @@ private theorem toFun_mul_archAt_stabilizer_exact (R : SmoothCuspRealizationAt �
       rw [← hc, ← h1]
     rw [hd]
     apply Complex.ext <;>
-      simp [Complex.ext_iff, Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im] <;>
+      simp [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im] <;>
       field_simp
   calc R.toFun (X * archAt w hw κ)
       = R.toFun (X * (archAt w hw (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 r hrne))
@@ -6250,7 +6249,7 @@ private theorem descent_slash_gamma0 (R : SmoothCuspRealizationAt ℚ h4pins Ψ)
       interval_cases h : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ZMod 3).val
       · have h0 : ((γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ZMod 3) = 0 := by
           have := congrArg (fun n : ℕ => (n : ZMod 3)) h
-          simpa [ZMod.natCast_val, ZMod.cast_id] using this
+          simpa [ZMod.cast_id] using this
         rw [h0] at h11unit
         simpa using h11unit
       · simp at hdvd
@@ -6475,7 +6474,7 @@ private theorem realOf_upperTriQ_mul_iwasawaSec (a b d : ℚ) (ha : 0 < a) (hd :
       = Matrix.scalar (Fin 2) ((d : ℝ)) from rfl]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply]
+    · simp [Fin.sum_univ_two, Matrix.scalar_apply, Matrix.diagonal_apply]
       try linarith [him, hre]
 
 private theorem mul_mul_mul_inv_cancel_of_comm {G : Type*} [Group G] {F S : G} (A : G)
@@ -6689,7 +6688,7 @@ private theorem exists_intRing_valued_sub_lt_one (v : IsDedekindDomain.HeightOne
     calc Valued.v (algebraMap ℚ (v.adicCompletion ℚ) (algebraMap (𝓞 ℚ) ℚ a - q))
         = v.valuation ℚ (algebraMap (𝓞 ℚ) ℚ a - q) :=
           IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v _
-      _ < 1 := by simpa using ha
+      _ < 1 := ha
   have hfinal : (b : v.adicCompletion ℚ)
       - algebraMap ℚ (v.adicCompletion ℚ) (algebraMap (𝓞 ℚ) ℚ a)
       = ((b : v.adicCompletion ℚ) - algebraMap ℚ (v.adicCompletion ℚ) q)
@@ -9181,7 +9180,7 @@ private theorem heckeMatrix_mul_eq {p : ℕ} (hp : p ≠ 0) (j j' : ℕ) {γ : S
   rw [Units.val_mul, Units.val_mul]
   fin_cases i <;> fin_cases i' <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.mapGL,
-      Matrix.SpecialLinearGroup.map_apply_coe, val_heckeMatrix hp] <;>
+      val_heckeMatrix hp] <;>
     first
     | ring1
     | linear_combination hwR
@@ -9565,8 +9564,7 @@ private theorem transl_mul_eq' (q M : ℕ) (hq : q ≠ 0) (j j' : ℕ) {γ : SL(
     refine (Matrix.GeneralLinearGroup.ext_iff _ _).mpr fun i i' => ?_
     rw [Units.val_mul, Units.val_mul]
     fin_cases i <;> fin_cases i' <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.mapGL,
-        Matrix.SpecialLinearGroup.map_apply_coe]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.map_apply_coe]
     · linear_combination (norm := (field_simp; ring)) ((j : ℝ) / q) * hcR
     · linear_combination (norm := (field_simp; ring)) (1 / (q : ℝ)) * hwR
     · linear_combination (norm := (field_simp; ring)) (-(j' : ℝ) / q) * hcR
@@ -10432,7 +10430,7 @@ private theorem isZeroAtImInfty_of_fcoeff_nonpos_eq_zero (F : UpperHalfPlane →
   intro ε hε
   have ht : Tendsto (fun A : ℝ => K * Real.exp (2 * π) * Real.exp (-(2 * π) * A)) atTop (𝓝 0) := by
     have h2 : Tendsto (fun A : ℝ => -(2 * π) * A) atTop atBot :=
-      tendsto_id.const_mul_atTop_of_neg (by nlinarith [Real.pi_pos])
+      tendsto_id.const_mul_atTop_of_neg (by linarith [Real.pi_pos])
     have h3 := Real.tendsto_exp_atBot.comp h2
     have h4 := h3.const_mul (K * Real.exp (2 * π))
     rw [mul_zero] at h4
@@ -10822,8 +10820,7 @@ private theorem cusp_leg (R : SmoothCuspRealizationAt ℚ h4pins Ψ) (w : Infini
     intro k τ
     rw [← hT_apply k Fγ τ, hFγ_def, ← SlashAction.slash_mul, hslashδ]
 
-  have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
-    simpa using ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
+  have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
   have hconj : γ * ModularGroup.T ^ (N : ℤ) * γ⁻¹ ∈ Gamma1 N := by
     have hmem : γ * ModularGroup.T ^ (N : ℤ) * γ⁻¹ ∈ Gamma N :=
       (Gamma_normal (N := N)).conj_mem _ hTN γ

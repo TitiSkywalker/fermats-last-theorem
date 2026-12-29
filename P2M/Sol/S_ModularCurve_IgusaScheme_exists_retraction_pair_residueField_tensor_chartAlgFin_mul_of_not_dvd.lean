@@ -1,22 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_ModularCurve_LaurentBaseChangeTower
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_JacJ1_ChartAlgebra
-import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_residueField_tensor_chartAlg_chartRing
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_chartAlgFin_mul_eq_atkinLehnerInvolutionFull
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_ModularCurve_LaurentBaseChangeTower
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_JacJ1_ChartAlgebra
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_residueField_tensor_chartAlg_chartRing
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_chartAlgFin_mul_eq_atkinLehnerInvolutionFull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_retraction_pair_residueField_tensor_chartAlgFin_mul_of_not_dvd
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -147,7 +146,7 @@ theorem jd_mem_chartAlgFin (d : ℕ) [NeZero d] (hd : d ∣ N) : jd N d hd ∈ c
   have hcomp : (modularFunctionFieldFull N).toSubalgebra.val.toRingHom.comp
       ((algebraMap R (FF N)).comp φ) = evalAtJ := by
     refine Polynomial.ringHom_ext (fun a => ?_) ?_
-    · simp [map_intCast]
+    · simp
     · rw [evalAtJ_X]
       show (((algebraMap R (FF N)) (Polynomial.aeval jR X) : FF N) : LaurentSeries ℚ) = jq
       rw [Polynomial.aeval_X]
@@ -374,7 +373,7 @@ theorem coe_r_zero_jd (d : ℕ) [NeZero d] (hd : d ∣ N) :
 
 theorem w_w (b : ↥(chartAlgFin (N * p) p)) : C.w (C.w b) = b := by
   have := congrArg (fun e => e b) C.hww
-  simpa using this
+  exact this
 
 theorem r_one_eq (b : ↥(chartAlgFin (N * p) p)) : C.r 1 b = C.r 0 (C.w b) := by
   rw [r_apply, r_apply]
@@ -484,7 +483,7 @@ theorem isIntegralElem_B (z : C.B M) : (C.fB M).IsIntegralElem z := by
   | tmul x b =>
     have hx : (C.fB M).IsIntegralElem (x ⊗ₜ[ℤp] (1 : ↥(chartAlgFin M p))) := by
       have : (C.fB M) (Polynomial.C x) = x ⊗ₜ[ℤp] (1 : ↥(chartAlgFin M p)) := by
-        simp [Algebra.TensorProduct.algebraMap_apply]
+        simp
       rw [← this]
       exact (C.fB M).isIntegralElem_map
     have hb : (C.fB M).IsIntegralElem ((1 : C.κ) ⊗ₜ[ℤp] b) := by
@@ -809,7 +808,7 @@ theorem map_comp_eq (z : C.B N) :
     Algebra.TensorProduct.map (AlgHom.id C.κ C.κ) ((C.w : _ →ₐ[ℤp] _).comp (ι N p)) z = C.mapw (C.mapι z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp
-  | tmul x b => simp [Algebra.TensorProduct.map_tmul]
+  | tmul x b => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem σ_one_map (z : C.B N) :
@@ -854,7 +853,7 @@ theorem σ_one_u (u : ↥(chartAlgFin (N * p) p))
   have h0 := (transcendental_iff.mp ht) (X - X ^ (p * p))
     (by rw [map_sub, map_pow, Polynomial.aeval_X, ← h, sub_self])
   have := congrArg (fun Q : C.κ[X] => Q.coeff 1) h0
-  simp only [Polynomial.coeff_sub, Polynomial.coeff_X_one, Polynomial.coeff_X_pow, Polynomial.coeff_zero] at this
+  simp only [Polynomial.coeff_sub, Polynomial.coeff_X_one, Polynomial.coeff_X_pow] at this
   rw [if_neg (Nat.ne_of_lt hp)] at this
   norm_num at this
 

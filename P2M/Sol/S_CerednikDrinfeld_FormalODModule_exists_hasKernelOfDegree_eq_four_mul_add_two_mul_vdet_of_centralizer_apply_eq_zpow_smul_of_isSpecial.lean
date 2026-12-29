@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_monoidHom_generalLinearGroup_finrank_kerAlgebra_eq_pow_of_hasHeight
-import Theorems.Thm_CerednikDrinfeld_exists_forall_apply_eq_zpow_of_monoidHom_generalLinearGroup_padic
-import Theorems.Thm_CerednikDrinfeld_exists_ringEquiv_padicInt_algebraMap_apply_eq_of_isAdicComplete_of_natCard_quotient_eq
-import Theorems.Thm_CerednikDrinfeld_exists_monoidHom_generalLinearGroup_eq_ofAdd_iff_of_irreducible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_monoidHom_generalLinearGroup_finrank_kerAlgebra_eq_pow_of_hasHeight
+public import Theorems.Thm_CerednikDrinfeld_exists_forall_apply_eq_zpow_of_monoidHom_generalLinearGroup_padic
+public import Theorems.Thm_CerednikDrinfeld_exists_ringEquiv_padicInt_algebraMap_apply_eq_of_isAdicComplete_of_natCard_quotient_eq
+public import Theorems.Thm_CerednikDrinfeld_exists_monoidHom_generalLinearGroup_eq_ofAdd_iff_of_irreducible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_hasKernelOfDegree_eq_four_mul_add_two_mul_vdet_of_centralizer_apply_eq_zpow_smul_of_isSpecial
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -60,7 +65,7 @@ omit hr in
 theorem mapMatrix_smul (f : K ≃+* K') (c : K) (A : Matrix (Fin 2) (Fin 2) K) :
     f.mapMatrix (c • A) = f c • f.mapMatrix A := by
   ext i j
-  simp [RingEquiv.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul]
+  simp [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul]
 
 omit hr in
 theorem det_mapMatrix (f : K ≃+* K') (A : Matrix (Fin 2) (Fin 2) K) :

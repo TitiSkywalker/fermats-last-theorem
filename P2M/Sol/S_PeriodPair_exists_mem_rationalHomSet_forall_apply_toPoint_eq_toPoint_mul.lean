@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_isUniformization_toPoint
-import Theorems.Thm_PeriodPair_discriminant_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_isUniformization_toPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_exists_mem_rationalHomSet_forall_apply_toPoint_eq_toPoint_mul
 
 set_option autoImplicit false
@@ -20,7 +24,7 @@ p2m_open "PeriodPair"
 
 theorem omega1_ne_zero (L : PeriodPair) : L.ω₁ ≠ 0 := by
   have := L.indep.ne_zero 0
-  simpa using this
+  exact this
 
 theorem mem_scale_lattice_iff (L : PeriodPair) (α : ℂˣ) (z : ℂ) :
     z ∈ (L.scale α).lattice ↔ ∃ w ∈ L.lattice, z = α * w := by
@@ -83,7 +87,7 @@ theorem derivWeierstrassP_mul_eq (L' : PeriodPair) (a : ℂˣ) (z : ℂ) :
     ℘'[L'] (a * z) = (a : ℂ)⁻¹ ^ 3 * ℘'[L'.scale a⁻¹] z := by
   have h := derivWeierstrassP_scale L' a⁻¹ z
   rw [h]
-  simp only [Units.val_inv_eq_inv_val, inv_inv]
+  simp only [Units.val_inv_eq_inv_val]
   have hα : (a : ℂ) ≠ 0 := a.ne_zero
   field_simp
 
@@ -129,10 +133,10 @@ theorem finite_Q (hLM : L.lattice ≤ M.lattice) : Finite (Q L M) := by
     push_cast at h₁ h₂
     rw [zero_mul] at h₁ h₂
     have i1 := LinearIndependent.pair_iff.mp L.indep (d : ℝ) (-b : ℝ) (by
-      simp only [Complex.real_smul, Complex.ofReal_intCast, Complex.ofReal_neg]
+      simp only [Complex.real_smul, Complex.ofReal_neg]
       linear_combination -h₁)
     have i2 := LinearIndependent.pair_iff.mp L.indep (-c : ℝ) (a : ℝ) (by
-      simp only [Complex.real_smul, Complex.ofReal_intCast, Complex.ofReal_neg]
+      simp only [Complex.real_smul, Complex.ofReal_neg]
       linear_combination -h₂)
     have ha : a = 0 := by exact_mod_cast i2.2
     have hb : b = 0 := by have := i1.2; simp at this; exact_mod_cast this
@@ -168,9 +172,9 @@ theorem finite_Q (hLM : L.lattice ≤ M.lattice) : Finite (Q L M) := by
   have hle : (nsmulAddMonoidHom N : M.lattice.toAddSubgroup →+ M.lattice.toAddSubgroup).range ≤
       L.lattice.toAddSubgroup.addSubgroupOf M.lattice.toAddSubgroup := by
     rintro x ⟨y, rfl⟩
-    simp only [AddSubgroup.mem_addSubgroupOf, nsmulAddMonoidHom_apply, Submodule.mem_toAddSubgroup]
+    simp only [AddSubgroup.mem_addSubgroupOf, nsmulAddMonoidHom_apply]
     have : ((N • y : M.lattice.toAddSubgroup) : ℂ) = (N : ℂ) * (y : ℂ) := by
-      simp [nsmul_eq_mul]
+      simp
     rw [this]
     exact hNmul _ y.2
   haveI := AddSubgroup.finiteIndex_of_le hle
@@ -510,8 +514,7 @@ theorem addY_eq_chordY {x xc y yc : ℂ} (hx : x ≠ xc) :
     L.weierstrassCurve.toAffine.addY x xc y (L.weierstrassCurve.toAffine.slope x xc y yc) =
       chordY xc yc x y := by
   rw [WeierstrassCurve.Affine.slope_of_X_ne hx]
-  simp [WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.negAddY, WeierstrassCurve.Affine.negY,
-    WeierstrassCurve.Affine.addX, chordY, chordX]
+  simp [WeierstrassCurve.Affine.addY, WeierstrassCurve.Affine.negAddY, WeierstrassCurve.Affine.addX, chordY, chordX]
 
 theorem isRat_chordX (xc yc : ℂ) : IsRat (k := ℂ) L.weierstrassCurve (chordX xc yc) := by
   have hsl : IsRat (k := ℂ) L.weierstrassCurve (fun x y : ℂ => (y - yc) / (x - xc)) := by
@@ -642,14 +645,14 @@ theorem exists_mem_rationalHomSet (a : ℂ) (ha : ∀ l ∈ L.lattice, a * l ∈
     · simp only [hfXq, if_pos hq]
       rw [← hxz.1]
       exact L.weierstrassP_add_coe z ⟨_, hq⟩
-    · simp only [hfXq, if_neg hq, hxq, hyq]
+    · simp only [hfXq, if_neg hq, hyq]
       rw [(weierstrassP_add_eq L hzL hq (hne q hq)).1, addX_eq_chordX L (hne q hq), hxz.1, hxz.2]
   have hYq : ∀ q : Q L M, ℘'[L] (z + rep q) / 2 = fYq q x y := by
     intro q
     by_cases hq : rep q ∈ L.lattice
     · simp only [hfYq, if_pos hq]
       rw [← hxz.2, L.derivWeierstrassP_add_coe z ⟨_, hq⟩]
-    · simp only [hfYq, if_neg hq, hxq, hyq]
+    · simp only [hfYq, if_neg hq, hyq]
       rw [(weierstrassP_add_eq L hzL hq (hne q hq)).2, addY_eq_chordY L (hne q hq), hxz.1, hxz.2]
 
   have hβ : mulHom L L' hL hL' a ha (.some x y h) = T L' hL' (a * z) := by
@@ -657,12 +660,12 @@ theorem exists_mem_rationalHomSet (a : ℂ) (ha : ∀ l ∈ L.lattice, a * l ∈
   rw [T_apply, L'.toPoint_of_notMem hL' haz] at hβ
   refine exists_some_of_eq hβ ?_ ?_
   · rw [show a * z = (au : ℂ) * z from rfl, weierstrassP_mul_eq L' au z, hK z]
-    simp only [hFX, hau, Units.val_mk0]
+    simp only [hau, Units.val_mk0]
     congr 1
     rw [Finset.sum_congr rfl fun q _ => hXq q]
   · rw [show a * z = (au : ℂ) * z from rfl, derivWeierstrassP_mul_eq L' au z,
       deriv_coset_identity (L := L) (M := M) hLM hK hzM]
-    simp only [hFY, hau, Units.val_mk0]
+    simp only [hau, Units.val_mk0]
     rw [mul_div_assoc, Finset.sum_div]
     congr 1
     exact Finset.sum_congr rfl fun q _ => hYq q

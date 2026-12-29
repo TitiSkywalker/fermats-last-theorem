@@ -1,44 +1,36 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archRoot_iota_archRealGLAt_and_dual
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_norm_archWhittaker_upperUnit_mul_rowIsometry
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lintegral_norm_torusProfile_mul_rpow_lt_top
-import Theorems.Thm_LanglandsTunnell_Converse_exists_lintegral_mul_density_archMeasure_le_lintegral_iwasawa
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archRoot_iota_archRealGLAt_and_dual
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_norm_archWhittaker_upperUnit_mul_rowIsometry
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lintegral_norm_torusProfile_mul_rpow_lt_top
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_lintegral_mul_density_archMeasure_le_lintegral_iwasawa
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_archWhittaker_torusPair_rpow_det
 
 set_option autoImplicit false
@@ -96,7 +88,7 @@ theorem continuous_val_Φ :
   refine continuous_pi fun v => ?_
   simp_rw [val_Φ_apply]
   fin_cases i <;> fin_cases j <;>
-    simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [embedMat2, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons,
       Fin.mk_one, Fin.isValue, Fin.zero_eta, Fin.reduceFinMk] <;>
     first
@@ -153,7 +145,7 @@ theorem coe_upperUnit_inv (a b t : ℝ) (ha : a ≠ 0) (ht : t ≠ 0) :
   have hmul : (!![a⁻¹, -(b * a⁻¹ * t⁻¹); 0, t⁻¹] : Matrix (Fin 2) (Fin 2) ℝ) * !![a, b; 0, t] = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      (simp [Matrix.mul_apply, Fin.sum_univ_two, ha, ht]; try (field_simp; ring))
+      (simp [Matrix.mul_apply, ha, ht]; try (field_simp; ring))
   rw [Matrix.coe_units_inv, coe_upperUnit]
   exact Matrix.inv_eq_left_inv hmul
 
@@ -187,8 +179,8 @@ theorem rowIsometry_rows {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubgroup �
   have h01 := h 0 1
   have h11 := h 1 1
   simp only [Real.norm_eq_abs, sq_abs, one_mul, zero_mul, add_zero, zero_add] at h10 h01 h11
-  refine ⟨by nlinarith [h10], by nlinarith [h01], ?_⟩
-  nlinarith [h10, h01, h11]
+  refine ⟨by linarith [h10], by linarith [h01], ?_⟩
+  linarith [h10, h01, h11]
 
 theorem abs_det_of_mem {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubgroup ℝ) :
     |(Matrix.GeneralLinearGroup.det k : ℝ)| = 1 := by
@@ -203,7 +195,7 @@ theorem mul_transpose_of_mem {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubgrou
     (k : Matrix (Fin 2) (Fin 2) ℝ) * (k : Matrix (Fin 2) (Fin 2) ℝ)ᵀ = 1 := by
   obtain ⟨h1, h2, h3⟩ := rowIsometry_rows hk
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;> nlinarith [h1, h2, h3]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.transpose_apply] <;> linarith [h1, h2, h3]
 
 theorem transposeInv_of_mem {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubgroup ℝ) : transposeInv k = k := by
   refine Units.ext ?_
@@ -215,18 +207,18 @@ theorem secondRow_upperUnit_mul {k : GL (Fin 2) ℝ} (hk : k ∈ rowIsometrySubg
         ((upperUnit a 0 t ha ht * k : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 1 1 ^ 2 = t ^ 2 := by
   obtain ⟨-, h2, -⟩ := rowIsometry_rows hk
   rw [Units.val_mul, coe_upperUnit]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   nlinarith [h2]
 
 theorem secondRow_unipotent_mul (x : ℝ) (g : GL (Fin 2) ℝ) (j : Fin 2) :
     ((unipotentGL2 x * g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) 1 j = (g : Matrix (Fin 2) (Fin 2) ℝ) 1 j := by
   rw [Units.val_mul]
-  simp [unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem det_unipotent_mul (x : ℝ) (g : GL (Fin 2) ℝ) :
     (Matrix.GeneralLinearGroup.det (unipotentGL2 x * g) : ℝ) = (Matrix.GeneralLinearGroup.det g : ℝ) := by
   rw [map_mul, Units.val_mul, Matrix.GeneralLinearGroup.val_det_apply]
-  simp [unipotentGL2, Matrix.det_fin_two_of]
+  simp [Matrix.det_fin_two_of]
 
 section Weyl
 variable (w₀R : GL (Fin 2) ℝ) (hw₀R : (w₀R : Matrix (Fin 2) (Fin 2) ℝ) = !![0, 1; 1, 0])
@@ -244,14 +236,14 @@ theorem w₀R_mul_transposeInv_unipotent (x : ℝ) :
   have : (((unipotentGL2 x)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![1, -x; 0, 1] := rfl
   rw [this]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem w₀R_mul_upperUnit_diag (a t : ℝ) (ha : a ≠ 0) (ht : t ≠ 0) :
     w₀R * upperUnit a 0 t ha ht = upperUnit t 0 a ht ha * w₀R := by
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, coe_upperUnit, coe_upperUnit, hw₀R]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 end Weyl
 
@@ -655,7 +647,7 @@ theorem isClosed_realUnipotent : IsClosed ((realUnipotent : Subgroup (GL (Fin 2)
         (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) 1 0) ⁻¹' {0}) ∩
         (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) 1 1) ⁻¹' {1} := by
     ext g
-    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, and_assoc]
+    simp only [SetLike.mem_coe, Set.mem_inter_iff, Set.mem_preimage, and_assoc]
     exact mem_realUnipotent_iff g
   rw [this]
   exact ((isClosed_singleton.preimage (hc 0 0)).inter (isClosed_singleton.preimage (hc 1 0))).inter
@@ -676,9 +668,9 @@ theorem isCompact_orthSet : IsCompact orthSet := by
       intro j
       have hrow : A i 0 ^ 2 + A i 1 ^ 2 = 1 := by
         have := congrFun (congrFun hA i) i
-        simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, sq] using this
+        simpa [Matrix.mul_apply, Matrix.one_apply_eq, sq] using this
       rw [Real.norm_eq_abs, ← sq_le_one_iff_abs_le_one]
-      fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> nlinarith [sq_nonneg (A i 0), sq_nonneg (A i 1)]
+      fin_cases j <;> simp only [Fin.zero_eta, Fin.mk_one] <;> linarith [sq_nonneg (A i 0), sq_nonneg (A i 1)]
   have : orthSet = Matrix.of '' S := by
     ext A
     constructor
@@ -694,7 +686,7 @@ theorem mem_rowIsometrySubgroup_of_orth {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A
   have h00 := congrFun (congrFun hA 0) 0
   have h11 := congrFun (congrFun hA 1) 1
   have h01 := congrFun (congrFun hA 0) 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h11 h01
+  simp [Matrix.mul_apply] at h00 h11 h01
   refine ⟨?_, fun x y => ?_⟩
   · show ‖A.det‖ = 1
     have hdet : A.det ^ 2 = 1 := by

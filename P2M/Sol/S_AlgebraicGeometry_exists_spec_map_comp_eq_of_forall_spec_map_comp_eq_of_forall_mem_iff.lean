@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_spec_map_comp_eq_of_forall_spec_map_comp_eq_of_forall_mem_iff
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
     rw [hF]
     intro σ hσ
     have := congrArg (fun f : _ ⟶ CommRingCat.of Ω => f.hom r) (hinv σ hσ)
-    simpa using this
+    exact this
 
   let ψ' : _ ⟶ CommRingCat.of ↥F := CommRingCat.ofHom (ψ.hom.codRestrict F hmem)
   have hψ' : ψ' ≫ CommRingCat.ofHom F.subtype = ψ := by

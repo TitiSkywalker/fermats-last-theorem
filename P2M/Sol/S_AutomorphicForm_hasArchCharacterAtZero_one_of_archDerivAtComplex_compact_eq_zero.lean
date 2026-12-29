@@ -1,13 +1,14 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Theorems.Thm_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
-import Theorems.Thm_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.Analysis.Calculus.MeanValue
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
+public import Theorems.Thm_Matrix_specialUnitaryGroup_fin_two_eq_diag_mul_rotation_mul_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasArchCharacterAtZero_one_of_archDerivAtComplex_compact_eq_zero
 
 set_option autoImplicit false
@@ -72,7 +73,7 @@ theorem coe_mem_specialUnitaryGroup (k : GL (Fin 2) ℂ) (hk : k ∈ rowIsometry
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Complex.star_def, Fin.zero_eta, Fin.mk_one,
-      Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true,
+      Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true,
       Complex.ext_iff, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.conj_re, Complex.conj_im,
       Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im]
   · exact ⟨by linear_combination e10, by ring⟩
@@ -84,7 +85,7 @@ theorem rot_det (b : ℝ) :
     (Matrix.of !![(Real.cos b : ℂ), -(Real.sin b : ℂ); (Real.sin b : ℂ), (Real.cos b : ℂ)]).det = 1 := by
   have h : (Real.cos b : ℂ) ^ 2 + (Real.sin b : ℂ) ^ 2 = 1 := by exact_mod_cast Real.cos_sq_add_sin_sq b
   rw [Matrix.det_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one]
   linear_combination h
 
@@ -165,5 +166,4 @@ theorem solution
     (h0 : archDerivAtComplex hw .iH x = 0)
     (h1 : archDerivAtComplex hw .Fm x - archDerivAtComplex hw .E x = 0)
     (h2 : archDerivAtComplex hw .iE x + archDerivAtComplex hw .iFm x = 0) :
-    HasArchCharacterAt₀ F w 1 x := by
-  exact AutomorphicForm.TrivKCAux.main hw Y hYs hYK x hx h0 h1
+    HasArchCharacterAt₀ F w 1 x := AutomorphicForm.TrivKCAux.main hw Y hYs hYK x hx h0 h1

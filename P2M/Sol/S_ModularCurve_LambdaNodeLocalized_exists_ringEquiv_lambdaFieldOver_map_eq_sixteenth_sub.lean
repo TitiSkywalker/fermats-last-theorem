@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_of_involutive_subst
-import Theorems.Thm_ModularCurve_LambdaModularPolynomialData_eval2_sixteenth_sub_eq_zero
-import Theorems.Thm_ModularCurve_transcendental_lambdaModC
-import Theorems.Thm_ModularCurve_exists_lambdaKroneckerCongruence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_of_involutive_subst
+public import Theorems.Thm_ModularCurve_LambdaModularPolynomialData_eval2_sixteenth_sub_eq_zero
+public import Theorems.Thm_ModularCurve_exists_lambdaKroneckerCongruence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_sixteenth_sub
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv
 attribute [-instance] WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -49,7 +53,7 @@ theorem hroot {q : ℕ} [Fact q.Prime] (hq2 : q ≠ 2) (data : LambdaModularPoly
       = Polynomial.eval₂RingHom (Int.castRingHom LQ) (16⁻¹ - lambdaModC Qb) := by
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
+      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.eval₂_C,
         map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X,
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, map_sub, hE16, hEμ]
@@ -90,7 +94,7 @@ theorem solution
       rw [map_sub, Polynomial.aeval_C, Polynomial.aeval_X, map_inv₀, map_ofNat, neg_sub]
     rw [e] at h
     intro halg
-    exact h (by simpa using halg.neg)
+    exact h (halg.neg)
   refine ModularCurve.LambdaNodeLocalized.exists_ringEquiv_lambdaFieldOver_of_involutive_subst q hq2 data K
     _ _ hμ' (ModularCurve.LambdaNodeLocalized.Anh1.hroot hq2 data) hμ'F hμq'F ?_
   intro φ hφc hφμ hφμq

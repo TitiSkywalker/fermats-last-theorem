@@ -1,12 +1,18 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.Algebra.Lie.OfAssociative
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_level_add_of_branch_ne_of_level_lt
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
@@ -100,10 +106,10 @@ theorem solution
     simp
   have e₁ : y₁ ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * x₁ * y₁ + W.a₃ * y₁
       = x₁ ^ 3 + W.a₂ * x₁ ^ 2 + W.a₄ * x₁ + W.a₆ := by
-    have := h₁.1; rw [WeierstrassCurve.Affine.equation_iff] at this; simpa using this
+    have := h₁.1; rw [WeierstrassCurve.Affine.equation_iff] at this; exact this
   have e₂ : y₂ ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * x₂ * y₂ + W.a₃ * y₂
       = x₂ ^ 3 + W.a₂ * x₂ ^ 2 + W.a₄ * x₂ + W.a₆ := by
-    have := h₂.1; rw [WeierstrassCurve.Affine.equation_iff] at this; simpa using this
+    have := h₂.1; rw [WeierstrassCurve.Affine.equation_iff] at this; exact this
 
   have S₁ : (y₁ - y₀) ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * (x₁ - x₀) * (y₁ - y₀)
       = (x₁ - x₀) ^ 3 + ((W.a₂ : AlgebraicClosure ℚ) + 3 * x₀) * (x₁ - x₀) ^ 2

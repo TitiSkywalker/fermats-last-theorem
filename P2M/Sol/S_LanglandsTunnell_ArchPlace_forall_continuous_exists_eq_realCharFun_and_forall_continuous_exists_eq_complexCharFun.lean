@@ -1,11 +1,17 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Algebra.Constructions
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchPlace_forall_continuous_exists_eq_realCharFun_and_forall_continuous_exists_eq_complexCharFun
 
 set_option autoImplicit false
@@ -219,7 +225,7 @@ private theorem circleUnit_zero : circleUnit 0 = 1 := by
 
 private theorem circleUnit_two_pi : circleUnit (2 * Real.pi) = 1 := by
   ext
-  simp only [circleUnit, Units.val_mk0, Units.val_one]
+  simp only [circleUnit, Units.val_one]
   push_cast
   exact Complex.exp_two_pi_mul_I
 

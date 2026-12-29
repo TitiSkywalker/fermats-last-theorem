@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_algEquiv_coordRing_and_isDiscreteValuationRing_blowupChart_of_mem_maximalIdeal
-import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_algEquiv_coordRing_and_isDiscreteValuationRing_blowupChart_of_mem_maximalIdeal
+public import Theorems.Thm_DrinfeldCurve_isDomain_coordRing_of_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_localBlowupChart_ringHom_coordRing_of_chartPresentation_of_mem_nonZeroDivisors
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem exists_eq_C_add_X_mul {R : Type} [CommRing R] (F : MvPowerSeries (Fin 2)
   classical
   set F' : MvPowerSeries (Fin 2) R := F - MvPowerSeries.C (MvPowerSeries.constantCoeff F) with hF'
   have hF'0 : MvPowerSeries.coeff (0 : Fin 2 →₀ ℕ) F' = 0 := by
-    simp [hF', MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
+    simp [hF']
 
   let Q : MvPowerSeries (Fin 2) R := fun m => if m 0 = 0 then MvPowerSeries.coeff m F' else 0
   have hQ : ∀ m : Fin 2 →₀ ℕ, MvPowerSeries.coeff m Q = if m 0 = 0 then MvPowerSeries.coeff m F' else 0 :=

@@ -1,28 +1,30 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_longWeyl3_transposeInv3_iota_upperUnit_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_archWeightChar_mul_W_diagOne
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
-import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
-import Theorems.Thm_LanglandsTunnell_Converse_integrable_dualThetaFree_integrand
-import Theorems.Thm_LanglandsTunnell_integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv
-import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_archWhittaker_w0R_mul_transposeInv_upperUnit_eq_mul_archProfile
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_longWeyl3_transposeInv3_iota_upperUnit_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integral_dualConfig_eq_of_conjBlockHarmonic_pow_colHarmonic_gaussian3
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_diagOne_mul_iwasawa_eq_psi_mul_centralChar_mul_archWeightChar_mul_W_diagOne
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_matrixTwo_eq_setIntegral_iwasawaInv_unconditional
+public import Theorems.Thm_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
+public import Theorems.Thm_LanglandsTunnell_Converse_integrable_dualThetaFree_integrand
+public import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_dualTorusPair_eq_const_mul_setIntegral_scaledShape_of_discreteSeries_of_conjBlockHarmonic_colHarmonic_gaussian3
 
 set_option autoImplicit false
@@ -40,7 +42,7 @@ noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ
 theorem det_rotM (θ : ℝ) : (rotM θ).det = 1 := by
   rw [rotM, Matrix.det_fin_two_of]
   have := Real.sin_sq_add_cos_sq θ
-  nlinarith
+  linarith
 
 noncomputable def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM θ) (by rw [det_rotM]; exact one_ne_zero)
@@ -52,7 +54,7 @@ theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
   refine ⟨by rw [coe_rotGL, det_rotM], ?_, ?_⟩
   · rw [coe_rotGL, det_rotM, norm_one]
   · intro x y
-    simp only [coe_rotGL, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [coe_rotGL, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val', Real.norm_eq_abs, sq_abs]
     have := Real.sin_sq_add_cos_sq θ
     nlinarith [this]
@@ -120,13 +122,13 @@ theorem eM_mul_gM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : eM x y₁ y₂ θ 
   rw [eM, gM]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (Real.cos θ ^ 2) * h1 + (Real.sin θ ^ 2) * h2 + h
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (-(Real.cos θ * Real.sin θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (-(Real.sin θ * Real.cos θ)) * h1 + (Real.cos θ * Real.sin θ) * h2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     linear_combination (Real.sin θ ^ 2) * h1 + (Real.cos θ ^ 2) * h2 + h
 
 theorem inv_eM (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) : (eM x y₁ y₂ θ)⁻¹ = gM x y₁ y₂ θ :=
@@ -402,7 +404,7 @@ theorem integrable_pow_gauss_cexp (j : ℕ) (ξ : ℝ) :
   rw [norm_mul, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, Complex.norm_of_nonneg (Real.exp_pos _).le,
     Complex.norm_exp]
   have : (2 * (Real.pi : ℂ) * Complex.I * (ξ : ℂ) * (x : ℂ)).re = 0 := by
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_im]
   rw [this, Real.exp_zero, mul_one]
 
 theorem integrable_sub_I_mul_pow_gauss (j : ℕ) (σ : ℝ) :
@@ -499,7 +501,7 @@ theorem xstep_dual (m : ℕ) (c₀ L ξ : ℝ) (hL : L ≠ 0) :
   have hsub : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / L ^ 2))) : ℂ) * ArchR.psi (ξ * x) *
         ((((c₀ : ℝ) : ℂ)) + Complex.I * (((x / L : ℝ) : ℂ))) ^ m = g (L⁻¹ * x) := by
     intro x
-    simp only [hg, ArchR.psi]
+    simp only [ArchR.psi]
     have e1 : (((x / L : ℝ)) : ℂ) = (((L⁻¹ * x : ℝ)) : ℂ) := by push_cast; ring
     have e2 : Real.exp (-(Real.pi * (x ^ 2 / L ^ 2))) = Real.exp (-(Real.pi * (L⁻¹ * x) ^ 2)) := by
       congr 1; field_simp
@@ -616,8 +618,7 @@ theorem acollect (P : RealArchParam) (uP : ℂ) (nP m : ℕ) (hm : m = nP + 1) (
     rw [cpow_ofReal_mul ha₁'.le (inv_nonneg.mpr ha₂.le), cpow_ofReal_inv ha₂]
   have hC : (((|a₁|⁻¹ : ℝ)) : ℂ) ^ (P.centralExponent + 1) = ((|a₁| : ℝ) : ℂ) ^ (-(P.centralExponent + 1)) :=
     cpow_ofReal_inv ha₁' _
-  have hS : (((|a₁| * a₂ : ℝ)) : ℂ) ^ (s - 1 / 2) = ((|a₁| : ℝ) : ℂ) ^ (s - 1 / 2) * ((a₂ : ℝ) : ℂ) ^ (s - 1 / 2) := by
-    exact cpow_ofReal_mul ha₁'.le ha₂.le _
+  have hS : (((|a₁| * a₂ : ℝ)) : ℂ) ^ (s - 1 / 2) = ((|a₁| : ℝ) : ℂ) ^ (s - 1 / 2) * ((a₂ : ℝ) : ℂ) ^ (s - 1 / 2) := cpow_ofReal_mul ha₁'.le ha₂.le _
   rw [hQ, hC, hS, h6, hkw, show ((nP : ℤ) + 1 : ℤ) = ((nP + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast, ← hm,
     show (-(2 * Real.pi * (|a₁| * a₂⁻¹)) : ℝ) = -(2 * Real.pi * (|a₁| / a₂)) by rw [div_eq_mul_inv]]
 

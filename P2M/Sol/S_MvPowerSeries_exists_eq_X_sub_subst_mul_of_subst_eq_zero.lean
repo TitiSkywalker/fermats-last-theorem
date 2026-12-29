@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_eq_X_sub_subst_mul_add_subst_of_constantCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_eq_X_sub_subst_mul_of_subst_eq_zero
 
 set_option autoImplicit false
@@ -48,10 +53,10 @@ theorem solution
     funext s
     refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun l => l.elim0) j) s
     · show (X 0 : MvPowerSeries (Fin 2) R) = subst (fun _ : Unit => (X 0 : MvPowerSeries (Fin 2) R)) (Sb φ 0)
-      simp only [Sb, Matrix.cons_val_zero]
+      simp only [Matrix.cons_val_zero]
       exact (subst_X hb ()).symm
     · show φX = subst (fun _ : Unit => (X 0 : MvPowerSeries (Fin 2) R)) (Sb φ 1)
-      simp only [Sb, Matrix.cons_val_one, Matrix.head_cons]
+      simp only [Sb, Matrix.head_cons]
       rw [hφX, PowerSeries.subst_def]
       rfl
   have hrem : MvPowerSeries.subst ![(X 0 : MvPowerSeries (Fin 2) R), φX] f = 0 := by

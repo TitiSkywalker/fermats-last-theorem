@@ -1,4 +1,10 @@
-import Definitions.Def_CohCarrier_Level
+module
+public import Definitions.Def_CohCarrier_Level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -53,7 +59,7 @@ theorem mul_inv_apply_01 (x y : SL(2, ℤ)) :
     (x * y⁻¹ : SL(2, ℤ)) 0 1 = -(x 0 0 * y 0 1) + x 0 1 * y 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
@@ -110,11 +116,11 @@ variable (h : LevelLE M M' H H' 1) (ℓ : ℕ)
 theorem coe_iotaDeg_one (γ : ↥(GammaH M' H')) :
     ((iotaDeg M M' H H' 1 h γ : ↥(GammaH M H)) : SL(2, ℤ)) = (γ : SL(2, ℤ)) := by
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [iotaDeg, conjLowerMat, Matrix.of_apply, Fin.isValue]
+  fin_cases i <;> fin_cases j <;> simp [iotaDeg, conjLowerMat, Fin.isValue]
 
 theorem iotaDeg_one_mem_GammaHUpper_iff (z : ↥(GammaH M' H')) :
     iotaDeg M M' H H' 1 h z ∈ GammaHUpper M H ℓ ↔ z ∈ GammaHUpper M' H' ℓ := by
-  simp only [GammaHUpper, Subgroup.mem_subgroupOf, mem_Gamma0Upper, coe_iotaDeg_one h]
+  simp only [GammaHUpper, Subgroup.mem_subgroupOf, coe_iotaDeg_one h]
 
 noncomputable def πCoset :
     Quotient (QuotientGroup.rightRel (GammaHUpper M' H' ℓ)) →

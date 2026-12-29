@@ -1,10 +1,15 @@
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Theorems.Thm_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Theorems.Thm_LanglandsTunnell_integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mellin_mulConvGaussian_mul_discreteProfile_eq_GammaC_mul_GammaC_div
 
 set_option autoImplicit false
@@ -221,7 +226,7 @@ theorem integrable_Ψ (α β ν s : ℂ) (ha : 0 < (s + ν + α).re) (hb : 0 < (
     rw [Function.uncurry_apply_pair, Ψ_eq α β ν s hy hq']
   ·
     have hB := (LanglandsTunnell.integrableOn_and_integral_cpow_mul_one_add_cpow_neg_eq_betaIntegral
-      ((s + ν + α).re : ℂ) ((s + ν + β).re : ℂ) (by simpa using ha) (by simpa using hb)).1
+      ((s + ν + α).re : ℂ) ((s + ν + β).re : ℂ) (ha) (hb)).1
     have hBn : IntegrableOn (fun q : ℝ => ‖(q : ℂ) ^ (((s + ν + β).re : ℂ) - 1) * ((1 + q : ℝ) : ℂ) ^ (-(((s + ν + α).re : ℂ) + ((s + ν + β).re : ℂ)))‖) (Ioi 0) :=
       hB.norm
     have hBr : IntegrableOn (fun q : ℝ => q ^ ((s + ν + β).re - 1) * (1 + q) ^ (-((s + ν + α).re + (s + ν + β).re))) (Ioi 0) := by
@@ -276,7 +281,7 @@ theorem const_identity (a b : ℂ) (ha : 0 < a.re) (hb : 0 < b.re) :
       2 * (Gammaℂ a * Gammaℂ b) / Gammaℝ (a + b + 1) := by
   set w : ℂ := (a + b) / 2 with hw
   have hwre : 0 < w.re := by rw [hw]; simp only [add_re, div_ofNat_re]; positivity
-  have hw2 : 0 < (w + 1 / 2).re := by simp only [add_re, one_div, inv_re, re_ofNat]; norm_num; linarith
+  have hw2 : 0 < (w + 1 / 2).re := by simp only [add_re, one_div, inv_re]; norm_num; linarith
   have hab : 0 < (b + a).re := by simp only [add_re]; positivity
   have hΓw : Gamma w ≠ 0 := Gamma_ne_zero_of_re_pos hwre
   have hΓw2 : Gamma (w + 1 / 2) ≠ 0 := Gamma_ne_zero_of_re_pos hw2

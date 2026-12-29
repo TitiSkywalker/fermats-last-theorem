@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_le_sq_of_linearIndependent_tmul_D_of_forall_indexOne
 
 set_option autoImplicit false

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SubalgebraStages
-import Theorems.Thm_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
-import Theorems.Thm_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SubalgebraStages
+public import Theorems.Thm_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
+public import Theorems.Thm_AlgebraicGeometry_exists_isProper_surjective_isOpenImmersion_comp_eq_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsProper_exists_fg_subalgebra_of_isProper_pullback_snd
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
@@ -161,7 +166,7 @@ theorem solution
       have a := SetLike.ext_iff.mp h₃' x
       have b := SetLike.ext_iff.mp h₃ x
       simp only [Opens.mem_inf, Opens.mem_sup, Opens.mem_bot, Opens.mem_top, iff_false, iff_true, not_and] at a b
-      simp only [SetLike.mem_coe, Set.mem_compl_iff]
+      simp only [SetLike.mem_coe]
       tauto
     rw [e, isClosed_compl_iff]
     exact Opens.isOpen _

@@ -1,6 +1,12 @@
-import Mathlib.AlgebraicGeometry.ResidueField
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+module
+public import Mathlib.AlgebraicGeometry.ResidueField
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

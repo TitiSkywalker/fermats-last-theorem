@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Theorems.Thm_groupCohomology_exists_linearEquiv_H1_of_forall_iff_of_isUnit_index
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Theorems.Thm_groupCohomology_exists_linearEquiv_H1_of_forall_iff_of_isUnit_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_continuousH1Sr_linearEquiv_inf_of_isTrivial_of_coprime
 
 set_option autoImplicit false
@@ -18,6 +21,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 open CategoryTheory Module groupCohomology ExtCitation NumberField.LevelArith
 open scoped Classical NumberField.LevelArith

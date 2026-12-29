@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_twist_W_eq_abs_det_rpow_mul
 
 set_option autoImplicit false
@@ -32,7 +36,7 @@ theorem isOpen_glSet : IsOpen ArchR.glSet := by
   have hc : Continuous fun M : Fin 2 → Fin 2 → ℝ => M 0 0 * M 1 1 - M 0 1 * M 1 0 := by fun_prop
   have : ArchR.glSet = {M : Fin 2 → Fin 2 → ℝ | M 0 0 * M 1 1 - M 0 1 * M 1 0 ≠ 0} := by
     ext M
-    simp only [ArchR.glSet, Set.mem_setOf_eq, Matrix.det_fin_two, Matrix.of_apply]
+    simp only [ArchR.glSet, Matrix.det_fin_two, Matrix.of_apply]
   rw [this]
   exact isOpen_ne_fun hc continuous_const
 
@@ -48,24 +52,24 @@ theorem abs_entry_le_one_of_isK {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR.IsK
   have h := (Matrix.mem_orthogonalGroup_iff (Fin 2) ℝ).1 hk
   have hrow : k i 0 * k i 0 + k i 1 * k i 1 = 1 := by
     have := congrFun (congrFun h i) i
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] using this
   rw [abs_le_one_iff_mul_self_le_one]
   fin_cases j
   · show k i 0 * k i 0 ≤ 1
-    nlinarith [sq_nonneg (k i 1)]
+    linarith [sq_nonneg (k i 1)]
   · show k i 1 * k i 1 ≤ 1
-    nlinarith [sq_nonneg (k i 0)]
+    linarith [sq_nonneg (k i 0)]
 
 theorem isCompact_Kcoords : IsCompact {q : Fin 2 → Fin 2 → ℝ | ArchR.IsK (Matrix.of q)} := by
   have hclosed : IsClosed {q : Fin 2 → Fin 2 → ℝ | ArchR.IsK (Matrix.of q)} := by
     have hc : Continuous fun q : Fin 2 → Fin 2 → ℝ => Matrix.of q * Matrix.transpose (Matrix.of q) := by
       refine continuous_pi fun i => continuous_pi fun j => ?_
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Fin.sum_univ_two]
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply]
       fun_prop
     have : {q : Fin 2 → Fin 2 → ℝ | ArchR.IsK (Matrix.of q)} =
         (fun q : Fin 2 → Fin 2 → ℝ => Matrix.of q * Matrix.transpose (Matrix.of q)) ⁻¹' {1} := by
       ext q
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_setOf_eq, Set.mem_preimage]
       exact Matrix.mem_orthogonalGroup_iff (Fin 2) ℝ
     rw [this]
     exact isClosed_singleton.preimage hc
@@ -105,7 +109,7 @@ theorem contDiffOn_twistFactor (t : ℝ) : ContDiffOn ℝ (⊤ : ℕ∞) (twistF
   have hC := Complex.ofRealCLM.contDiff.contDiffAt.comp p hR
   have hC' : ContDiffAt ℝ (⊤ : ℕ∞) (twistFactor t) p := by
     refine hC.congr_of_eventuallyEq (Filter.Eventually.of_forall fun q => ?_)
-    simp [twistFactor, Function.comp_apply]
+    simp [twistFactor]
   exact hC'.contDiffWithinAt
 
 theorem exists_bound_twistFactor (t : ℝ) (i : ℕ) :
@@ -492,7 +496,7 @@ theorem unip_law' (D : ArchDatumR P) (t : ℝ) (x : ℝ) (g : Matrix (Fin 2) (Fi
     twistW D t (unip x * g) = psi x * twistW D t g := by
   unfold twistW
   have hdet : (unip x * g).det = g.det := by
-    rw [Matrix.det_mul]; simp [unip, Matrix.det_fin_two]
+    rw [Matrix.det_mul]; simp [unip]
   rw [hdet, D.unip_law]; ring
 
 theorem central_law' (D : ArchDatumR P) (t : ℝ) (z : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) (hz : z ≠ 0) :
@@ -530,7 +534,7 @@ theorem zetaIntegrand_twistW (D : ArchDatumR P) (t : ℝ) (g : Matrix (Fin 2) (F
   · subst hy; simp
   have hy' : ((|y| : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (abs_pos.mpr hy).ne'
   have hdet : (diagOne y * g).det = y * g.det := by
-    rw [Matrix.det_mul]; simp [diagOne, Matrix.det_fin_two]
+    rw [Matrix.det_mul]; simp [diagOne]
   have hrpow : (((|(diagOne y * g).det| ^ t : ℝ)) : ℂ) = ((|y| : ℝ) : ℂ) ^ (t : ℂ) * (((|g.det| ^ t : ℝ)) : ℂ) := by
     rw [hdet, abs_mul, Real.mul_rpow (abs_nonneg y) (abs_nonneg _)]
     push_cast
@@ -562,7 +566,7 @@ theorem functional_equation' (D : ArchDatumR P) (t : ℝ) (g : Matrix (Fin 2) (F
     zetaEntire' D t (weyl * g) (-(u + (P.twist (t : ℂ) 0).centralExponent)) (a + (P.twist (t : ℂ) 0).centralSign) (1 - s)
       = ((P.twist (t : ℂ) 0).twist u a).epsilonFactor * zetaEntire' D t g u a s := by
   simp only [zetaEntire']
-  have hdet : (weyl * g).det = g.det := by rw [Matrix.det_mul]; simp [weyl, Matrix.det_fin_two]
+  have hdet : (weyl * g).det = g.det := by rw [Matrix.det_mul]; simp [weyl]
   rw [hdet, centralExponent_twist, centralSign_twist,
     show -(u + (P.centralExponent + 2 * (t : ℂ))) + (t : ℂ) = -((u + t) + P.centralExponent) by ring,
     D.functional_equation g (u + t) a s hg, RealArchParam.twist_twist, add_comm (t : ℂ) u, zero_add]
@@ -596,7 +600,7 @@ theorem isCasimirEigen_twist (D : ArchDatumR P) (t : ℝ) (hD : IsCasimirEigen D
       ((AutomorphicForm.archFlowMatrix d s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     intro d s
     cases d <;> simp [AutomorphicForm.archFlowMatrix, AutomorphicForm.splitTorusGL2_coe, AutomorphicForm.unipotentGL2_coe,
-      AutomorphicForm.lowerUnipotentGL2_coe, Matrix.det_fin_two, ← Real.exp_add]
+      AutomorphicForm.lowerUnipotentGL2_coe, ← Real.exp_add]
   have key : ∀ (d : AutomorphicForm.ArchDir) (F : Matrix (Fin 2) (Fin 2) ℝ → ℂ),
       matrixFlowDeriv d (fun x => (((|x.det| ^ t : ℝ)) : ℂ) * F x) = fun x => (((|x.det| ^ t : ℝ)) : ℂ) * matrixFlowDeriv d F x := by
     intro d F; funext x
@@ -609,7 +613,7 @@ theorem isCasimirEigen_twist (D : ArchDatumR P) (t : ℝ) (hD : IsCasimirEigen D
   intro x hx
   have hW : (twistDatum D t).W = fun x => (((|x.det| ^ t : ℝ)) : ℂ) * D.W x := rfl
   have hC : matrixCasimir (twistDatum D t).W x = (((|x.det| ^ t : ℝ)) : ℂ) * matrixCasimir D.W x := by
-    rw [hW]; simp only [matrixCasimir, key, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+    rw [hW]; simp only [matrixCasimir, key, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]; ring
   rw [hC, hD x hx, laplaceEigenvalue_twist_zero, hW]; ring
 
 theorem weightLaw_twist (D : ArchDatumR P) (t : ℝ) (k : ℤ)

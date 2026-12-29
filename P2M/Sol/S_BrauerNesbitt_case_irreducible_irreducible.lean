@@ -1,15 +1,21 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.RingTheory.SimpleModule.Basic
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.RingTheory.SimpleModule.Basic
+public import Mathlib.RepresentationTheory.Irreducible
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_BrauerNesbitt_case_irreducible_irreducible
 
 set_option autoImplicit false
@@ -37,8 +43,7 @@ private theorem eq_zero_of_forall_trace_mul_left_eq_zero {f : Module.End k V}
     conv_lhs => rw [← (LinearMap.toMatrix b b).apply_symm_apply x]
     rw [← LinearMap.toMatrix_mul b, ← LinearMap.trace_eq_matrix_trace k b]
     exact h _
-  have hf0 : LinearMap.toMatrix b b f = 0 := by
-    simpa using Matrix.ext_iff_trace_mul_left.mpr hmat
+  have hf0 : LinearMap.toMatrix b b f = 0 := Matrix.ext_iff_trace_mul_left.mpr hmat
   simpa using congrArg (LinearMap.toMatrix b b).symm hf0
 
 private theorem eq_zero_of_forall_trace_mul_right_eq_zero {f : Module.End k V}
@@ -116,7 +121,7 @@ private theorem submodule_eq_bot_or_eq_top_of_forall_map_le {U : Submodule k V}
     obtain ⟨u, hu, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hbot
 
     obtain ⟨f, -, hf⟩ := LinearMap.exists_extend_of_notMem
-      (0 : (⊥ : Submodule k V) →ₗ[k] V) (by simpa using hu0) w
+      (0 : (⊥ : Submodule k V) →ₗ[k] V) (hu0) w
     exact hf ▸ hU f ⟨u, hu, rfl⟩
 
 variable (k) in
@@ -139,8 +144,8 @@ private theorem skolemAux_comm {n : ℕ} (b : Basis (Fin n) k V)
   have hcon : b.constr k (Pi.single i (a v)) = a * b.constr k (Pi.single i v) := by
     refine b.ext fun l ↦ ?_
     rcases eq_or_ne l i with rfl | hl
-    · simp [Module.End.mul_apply]
-    · simp [Pi.single_eq_of_ne hl, Module.End.mul_apply]
+    · simp
+    · simp [Pi.single_eq_of_ne hl]
   rw [skolemAux_apply, skolemAux_apply, hcon, map_mul, Module.End.mul_apply]
 
 omit [FiniteDimensional k V] [FiniteDimensional k W] in
@@ -192,7 +197,7 @@ private theorem exists_linearEquiv_conj_of_algHom [Nontrivial V]
   refine ⟨LinearEquiv.ofBijective _ hbij, fun a ↦ ?_⟩
 
   ext v
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe]
   show φ a v = skolemAux k b φ w i (a ((LinearEquiv.ofBijective _ hbij).symm v))
   rw [skolemAux_comm]
   congr 1
@@ -398,7 +403,7 @@ private theorem exists_algHom_of_span_range_eq_top_of_trace_eq
   refine ⟨AlgHom.ofLinearMap Φ hone hmul, fun g ↦ ?_⟩
   have hg := hval (MonoidAlgebra.single g 1)
   rw [Representation.asAlgebraHom_single_one, Representation.asAlgebraHom_single_one] at hg
-  simpa using hg
+  exact hg
 
 private theorem nondeg_of_span_eq_top
     (hspan : Submodule.span k (Set.range ⇑ρ₁) = ⊤) :

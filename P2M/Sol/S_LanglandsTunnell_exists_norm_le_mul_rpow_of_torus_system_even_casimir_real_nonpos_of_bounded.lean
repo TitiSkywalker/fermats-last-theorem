@@ -1,14 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.Order.Compact
-import Mathlib.Algebra.Group.Even
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_euler_of_forcing
-import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_bessel_ode_of_forcing_of_apriori
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Algebra.Group.Even
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_euler_of_forcing
+public import Theorems.Thm_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_bessel_ode_of_forcing_of_apriori
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_norm_le_mul_rpow_of_torus_system_even_casimir_real_nonpos_of_bounded
 
 set_option autoImplicit false
@@ -149,8 +154,7 @@ theorem rescale (κ lam : ℂ) (hκ : κ ≠ 0) (νC : ℂ) (hν : νC ^ 2 = 1 -
     filter_upwards [Ioi_mem_nhds hy] with s hs
     exact hderiv_g s hs
   have hGg : G = fun Y => g (Y / c) := rfl
-  have hdiv : ∀ Y : ℝ, HasDerivAt (fun X : ℝ => X / c) (1 / c) Y := fun Y => by
-    simpa using (hasDerivAt_id Y).div_const c
+  have hdiv : ∀ Y : ℝ, HasDerivAt (fun X : ℝ => X / c) (1 / c) Y := fun Y => (hasDerivAt_id Y).div_const c
   have hG1 : ∀ Y : ℝ, 0 < Y → HasDerivAt G ((1 / c) • g1 (Y / c)) Y := by
     intro Y hY
     have hy : 0 < Y / c := div_pos hY hc
@@ -194,7 +198,7 @@ theorem rescale (κ lam : ℂ) (hκ : κ ≠ 0) (νC : ℂ) (hν : νC ^ 2 = 1 -
     show ((c * y : ℝ) : ℂ) * ((1 / c) • g1 (c * y / c)) + (1 / 2 : ℂ) * g (c * y / c) = _
     rw [mul_div_cancel_left₀ _ hc.ne']
     have hyc : (y : ℂ) ≠ 0 := by exact_mod_cast hy.ne'
-    simp only [hgdef, hg1def, Complex.real_smul]
+    simp only [hg1def, Complex.real_smul]
     push_cast
     field_simp
     ring
@@ -202,7 +206,7 @@ theorem rescale (κ lam : ℂ) (hκ : κ ≠ 0) (νC : ℂ) (hν : νC ^ 2 = 1 -
     show ((c * y : ℝ) : ℂ) * ((1 / c) • g1 (c * y / c)) + (3 / 2 : ℂ) * g (c * y / c) = _
     rw [mul_div_cancel_left₀ _ hc.ne']
     have hyc : (y : ℂ) ≠ 0 := by exact_mod_cast hy.ne'
-    simp only [hgdef, hg1def, Complex.real_smul]
+    simp only [hg1def, Complex.real_smul]
     push_cast
     field_simp
     ring
@@ -319,7 +323,7 @@ theorem stepB (κ lam : ℂ) (hκ : κ ≠ 0) (ν : ℝ) (hν1 : 1 ≤ ν) (hνC
             linarith [hG1, h2]
         _ ≤ (C + C) * (c * y) ^ (1 / 4 : ℝ) := by
             have : 0 ≤ C * (c * y) ^ (1 / 4 : ℝ) := le_trans (norm_nonneg _) hG0
-            nlinarith
+            linarith
   obtain ⟨K, hK0, hK⟩ := hkill
   exact ⟨K, hK0, fun y hy hcy => hK y hy hcy⟩
 

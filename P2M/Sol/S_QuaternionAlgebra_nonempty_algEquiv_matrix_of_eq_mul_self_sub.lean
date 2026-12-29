@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_nonempty_algEquiv_matrix_of_eq_mul_self_sub
 
 set_option autoImplicit false
@@ -54,11 +60,10 @@ theorem solution
     intro z hz
     obtain ⟨z0, z1, z2, z3⟩ := z
     rw [W2Port.normBasis_liftHom_apply] at hz
-    have h00 : z0 + u * z2 + a * v * z3 = 0 := by simpa using congrFun (congrFun hz 0) 0
-    have h01 : a * z1 - a * v * z2 - a * u * z3 = 0 := by
-      simpa using congrFun (congrFun hz 0) 1
-    have h10 : z1 + v * z2 + u * z3 = 0 := by simpa using congrFun (congrFun hz 1) 0
-    have h11 : z0 - u * z2 - a * v * z3 = 0 := by simpa using congrFun (congrFun hz 1) 1
+    have h00 : z0 + u * z2 + a * v * z3 = 0 := congrFun (congrFun hz 0) 0
+    have h01 : a * z1 - a * v * z2 - a * u * z3 = 0 := congrFun (congrFun hz 0) 1
+    have h10 : z1 + v * z2 + u * z3 = 0 := congrFun (congrFun hz 1) 0
+    have h11 : z0 - u * z2 - a * v * z3 = 0 := congrFun (congrFun hz 1) 1
     have h2 : (2 : F) ≠ 0 := two_ne_zero
     have e0 : z0 = 0 := by
       have : (2 : F) * z0 = 0 := by linear_combination h00 + h11

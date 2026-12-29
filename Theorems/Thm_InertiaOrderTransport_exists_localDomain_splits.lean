@@ -1,7 +1,13 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.RingTheory.LocalRing.Defs
-import P2M.Util
-import P2M.Sol.S_InertiaOrderTransport_exists_localDomain_splits
+module
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.RingTheory.LocalRing.Defs
+public import P2M.Util
+public import P2M.Sol.S_InertiaOrderTransport_exists_localDomain_splits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open Polynomial

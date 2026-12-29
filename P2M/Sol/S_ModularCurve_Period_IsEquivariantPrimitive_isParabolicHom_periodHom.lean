@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_IsEquivariantPrimitive_isParabolicHom_periodHom
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "smul"
 
 theorem tendsto_vadd_atImInfty (x : ℝ) :
     Tendsto (fun z : ℍ => x +ᵥ z) atImInfty atImInfty := by
-  simp only [atImInfty, tendsto_comap_iff, Function.comp_def]
+  simp only [atImInfty, tendsto_comap_iff]
   exact tendsto_comap.congr fun z => (vadd_im x z).symm
 
 private theorem const_eq_zero_of_tendsto_sub {α : Type*} {l : Filter α} [l.NeBot]

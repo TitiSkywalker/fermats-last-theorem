@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_TateFormal
-import P2M.Util
-import P2M.Sol.S_ModularCurve_c4_pow_three_tateLaurent
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_c4_pow_three_tateLaurent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open PowerSeries HahnSeries ModularCurve
 theorem ModularCurve.c4_pow_three_tateLaurent (K : Type*) [CommRing K] :

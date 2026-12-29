@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_of_deligneSerre_output
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_of_deligneSerre_output
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

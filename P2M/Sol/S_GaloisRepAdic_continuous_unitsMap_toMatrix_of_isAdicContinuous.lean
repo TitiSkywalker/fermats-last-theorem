@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_Deformations_ProartinianCat
-import Theorems.Thm_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_Deformations_ProartinianCat
+public import Theorems.Thm_Module_Basis_repr_apply_mem_of_mem_ideal_smul_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_continuous_unitsMap_toMatrix_of_isAdicContinuous
 
 set_option autoImplicit false

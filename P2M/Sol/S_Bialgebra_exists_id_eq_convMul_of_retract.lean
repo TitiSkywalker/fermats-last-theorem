@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Bialgebra.Hom
-import Mathlib.RingTheory.Coalgebra.Convolution
-import Mathlib.RingTheory.Bialgebra.Convolution
-import P2M.Util
+module
+public import Mathlib.RingTheory.Bialgebra.Hom
+public import Mathlib.RingTheory.Coalgebra.Convolution
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_exists_id_eq_convMul_of_retract
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Deformations_MvPowerSeriesObj
-import Definitions.Def_Deformations_TangentSubmodule
-import P2M.Util
-import P2M.Sol.S_Deformation_ProartinianCat_exists_surjective_mvPowerSeriesLift
+module
+public import Mathlib
+public import Definitions.Def_Deformations_MvPowerSeriesObj
+public import Definitions.Def_Deformations_TangentSubmodule
+public import P2M.Util
+public import P2M.Sol.S_Deformation_ProartinianCat_exists_surjective_mvPowerSeriesLift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] Deformation.ProartinianCat.instFiniteResidueField Deformation.ProartinianCat.instCompactSpace
 
 open CategoryTheory IsLocalRing

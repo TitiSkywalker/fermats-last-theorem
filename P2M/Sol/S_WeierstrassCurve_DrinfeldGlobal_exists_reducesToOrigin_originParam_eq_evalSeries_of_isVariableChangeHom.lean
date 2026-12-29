@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_PointTransport
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originW_eq_evalSeries_formalW_originParam_of_isOriginChartSection
-import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_PointTransport
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originW_eq_evalSeries_formalW_originParam_of_isOriginChartSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_originParam_eq_evalSeries_of_isVariableChangeHom
 
 set_option autoImplicit false
@@ -36,7 +40,7 @@ lemma apply_sc_eq_of_eq (W : WeierstrassCurve.Projective T) {s : ProjModelRingCR
       Spec.map (𝟙 _) := by rw [Spec.map_id]; exact h
   have h3 := Spec.map_injective h2
   have h4 := congrArg (fun g : CommRingCat.of T ⟶ CommRingCat.of T => g.hom t) h3
-  simpa using h4
+  exact h4
 
 section AwayHelpers
 
@@ -123,17 +127,17 @@ theorem exists_chart_of_isVariableChangeHom
   have hs_t := hscal C.t (hC0 _)
 
   have hmapX : Away.map φ (coord W 1) (xOverY W) =
-      Away.mk _ hYφ 1 (φ (coord W 0)) (by simpa using φ.2 (coord_mem W 0)) := by
+      Away.mk _ hYφ 1 (φ (coord W 0)) (φ.2 (coord_mem W 0)) := by
     rw [xOverY, Away.map_mk]
   have hmapZ : Away.map φ (coord W 1) (zOverY W) =
-      Away.mk _ hYφ 1 (φ (coord W 2)) (by simpa using φ.2 (coord_mem W 2)) := by
+      Away.mk _ hYφ 1 (φ (coord W 2)) (φ.2 (coord_mem W 2)) := by
     rw [zOverY, Away.map_mk]
-  have hmapY : Away.map φ (coord W 1) (Away.mk _ hY 1 (coord W 1) (by simpa using hY)) =
-      Away.mk _ hYφ 1 (φ (coord W 1)) (by simpa using hYφ) := by
+  have hmapY : Away.map φ (coord W 1) (Away.mk _ hY 1 (coord W 1) (hY)) =
+      Away.mk _ hYφ 1 (φ (coord W 1)) (hYφ) := by
     rw [Away.map_mk]
   have eX : χ (xOverY W) = (C.u : T) ^ 2 * a₁ + C.r * c₁ := by
     rw [← key₁, RingHom.comp_apply, hmapX]
-    have : Away.mk _ hYφ 1 (φ (coord W 0)) (by simpa using φ.2 (coord_mem W 0)) =
+    have : Away.mk _ hYφ 1 (φ (coord W 0)) (φ.2 (coord_mem W 0)) =
         fromZeroRingHom _ _ ⟨cls (C • W) (MvPolynomial.C ((C.u : T) ^ 2)), hC0 _⟩ *
             Away.mk _ hYφ 1 (coord (C • W) 0) hX' +
           fromZeroRingHom _ _ ⟨cls (C • W) (MvPolynomial.C C.r), hC0 _⟩ *
@@ -148,10 +152,10 @@ theorem exists_chart_of_isVariableChangeHom
     congr 1
     all_goals (change Away.mk _ hYφ 1 (φ (cls W (MvPolynomial.X 2))) _ = _; congr 1)
   have eY : (1 : T) = (C.u : T) ^ 3 * l₁ + (C.u : T) ^ 2 * C.s * a₁ + C.t * c₁ := by
-    have h1' : χ (Away.mk _ hY 1 (coord W 1) (by simpa using hY)) = 1 := by
+    have h1' : χ (Away.mk _ hY 1 (coord W 1) (hY)) = 1 := by
       rw [Away.mk_self', map_one]
     rw [← h1', ← key₁, RingHom.comp_apply, hmapY]
-    have : Away.mk _ hYφ 1 (φ (coord W 1)) (by simpa using hYφ) =
+    have : Away.mk _ hYφ 1 (φ (coord W 1)) (hYφ) =
         fromZeroRingHom _ _ ⟨cls (C • W) (MvPolynomial.C ((C.u : T) ^ 3)), hC0 _⟩ *
             Away.mk _ hYφ 1 (coord (C • W) 1) hY'1 +
           fromZeroRingHom _ _ ⟨cls (C • W) (MvPolynomial.C ((C.u : T) ^ 2 * C.s)), hC0 _⟩ *
@@ -177,7 +181,7 @@ theorem exists_chart_of_isVariableChangeHom
     have : (1 : T) + (C.s * (originParam χ - C.r * originW χ) + C.t * originW χ) ∈ maximalIdeal T := by
       rw [← add_assoc]; exact (IsLocalRing.mem_maximalIdeal _).mpr hu
     exact (IsLocalRing.maximalIdeal.isMaximal T).ne_top
-      ((Ideal.eq_top_iff_one _).mpr (by simpa using (Ideal.add_mem_iff_left _ hm).mp this))
+      ((Ideal.eq_top_iff_one _).mpr ((Ideal.add_mem_iff_left _ hm).mp this))
   have hl₁unit : IsUnit l₁ := by
     have := hD ▸ hDunit
     exact isUnit_of_mul_isUnit_right this
@@ -213,7 +217,7 @@ theorem exists_chart_of_isVariableChangeHom
       simp only [val_mul, awayMap_mk, Away.val_mk, Localization.mk_mul, Localization.mk_eq_mk_iff,
         Localization.r_iff_exists]
       refine ⟨1, ?_⟩
-      simp only [OneMemClass.coe_one, Submonoid.coe_mul, one_mul]
+      simp only [Submonoid.coe_mul, one_mul]
       ring
     have hA : χ' (xOverY (C • W)) * l₁ = a₁ := by
       have := congrArg χx hfrac
@@ -235,7 +239,7 @@ theorem exists_chart_of_isVariableChangeHom
       simp only [val_mul, awayMap_mk, Away.val_mk, Localization.mk_mul, Localization.mk_eq_mk_iff,
         Localization.r_iff_exists]
       refine ⟨1, ?_⟩
-      simp only [OneMemClass.coe_one, Submonoid.coe_mul, one_mul]
+      simp only [Submonoid.coe_mul, one_mul]
       ring
     have hCz : χ' (zOverY (C • W)) * l₁ = c₁ := by
       have := congrArg χx hfrac

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Theorems.Thm_groupCohomology_exists_continuousH2SrInflation_eq
-import Theorems.Thm_groupCohomology_continuousH2SrInflation_H2pi_eq_zero_iff
-import Theorems.Thm_groupCohomology_continuousH2SrInflation_H2pi_eq_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousH2Inflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Theorems.Thm_groupCohomology_exists_continuousH2SrInflation_eq
+public import Theorems.Thm_groupCohomology_continuousH2SrInflation_H2pi_eq_zero_iff
+public import Theorems.Thm_groupCohomology_continuousH2SrInflation_H2pi_eq_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_continuousH2SrInflation_eq_of_nsmul_eq_zero
 
 set_option autoImplicit false
@@ -67,7 +72,7 @@ theorem solution
     rw [e1, e2]
     show ((f (π (g * h : G), π j) : M.quotientToInvariants _) : M) + ((f (π g, π h) : M.quotientToInvariants _) : M)
       = M.ρ g ((f (π h, π j) : M.quotientToInvariants _) : M) + ((f (π g, π (h * j : G)) : M.quotientToInvariants _) : M)
-    simp only [hπ]
+    simp only
     exact congrArg Subtype.val key
   let f' : cocycles₂ (M.quotientToInvariants (F'.fixingSubgroup.comap r)) := ⟨fv, hfv_mem⟩
   have hff' : ∀ g h : G, ((f' ((g : G ⧸ F'.fixingSubgroup.comap r), (h : G ⧸ F'.fixingSubgroup.comap r)) : M.quotientToInvariants _) : M)

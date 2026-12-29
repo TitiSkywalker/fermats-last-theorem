@@ -1,14 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archComplexGLAt_inv_mul_archFlowMatrixComplex_mul
-import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_AutomorphicForm_forall_continuous_isArchSmoothAt_bounded_foldr_archDeriv_rightTranslate_rowIsometryInclAt_of_isComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archComplexGLAt_inv_mul_archFlowMatrixComplex_mul
+public import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_AutomorphicForm_forall_continuous_isArchSmoothAt_bounded_foldr_archDeriv_rightTranslate_rowIsometryInclAt_of_isComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_rightTranslate_foldr_archDeriv_mem_span_foldr_archDeriv_rightTranslate_of_isComplex
 attribute [-instance] instCountableOfNumberField_definitions
@@ -225,12 +228,12 @@ theorem archComplexLiftAt_mul_archComplexGLAt (hw : w.IsComplex) {e : Fin 2 → 
   rw [archComplexLiftAt_of_det_ne_zero hw h, archComplexLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem contDiff_of_symm_mul_const_complex (A : Matrix (Fin 2) (Fin 2) ℂ) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 2 → Fin 2 → ℂ => (Matrix.of.symm (Matrix.of e * A) : Fin 2 → Fin 2 → ℂ) := by
   refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
-  simp only [Matrix.of_symm_apply, Matrix.mul_apply, Matrix.of_apply]
+  simp only [Matrix.of_symm_apply, Matrix.mul_apply]
   exact ContDiff.sum fun k _ =>
     ((contDiff_apply ℝ ℂ k).comp (contDiff_apply ℝ (Fin 2 → ℂ) i)).mul contDiff_const
 
@@ -291,7 +294,7 @@ theorem Rk_D1 (hw : w.IsComplex) {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : IsArch
         rw [inv_inv, incl_eq hw k, archFlowAtComplex, mul_assoc, mul_assoc, ← map_mul, ← map_mul, inv_mul_cancel_right]
       show deriv (fun s : ℝ => f (g * incl w' k * archFlowAtComplex hw' x s)) 0 = _
       rw [hfun, hD.deriv]
-      simp only [comb6, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [comb6, Pi.add_apply, Pi.smul_apply]
       cases x <;> rfl
   · refine ⟨fun _ => 0, ?_⟩
     rw [if_neg hd]
@@ -316,7 +319,7 @@ theorem Rk_D1 (hw : w.IsComplex) {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : IsArch
 
 theorem RegL.word {α β : ℝ} {j : ℕ} {f : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β j f) :
     ∀ l : List (Dir K), l.length ≤ j → RegL α β (j - l.length) (Wd l f)
-  | [], _ => by simpa using h
+  | [], _ => h
   | d :: l, hl => by
     rw [List.length_cons] at hl
     have ih := RegL.word h l (by omega)

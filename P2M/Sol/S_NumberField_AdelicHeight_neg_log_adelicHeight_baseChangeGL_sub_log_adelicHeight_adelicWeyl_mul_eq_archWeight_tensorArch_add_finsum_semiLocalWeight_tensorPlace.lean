@@ -1,10 +1,13 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Theorems.Thm_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_eq_archWeight_glArch_add_finsum_weight_finComponent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_eq_archWeight_glArch_add_finsum_weight_finComponent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_AdelicHeight_neg_log_adelicHeight_baseChangeGL_sub_log_adelicHeight_adelicWeyl_mul_eq_archWeight_tensorArch_add_finsum_semiLocalWeight_tensorPlace
@@ -31,10 +34,10 @@ theorem finsum_eq_finsum_fiber {α β M : Type*} [AddCommMonoid M] (φ : α → 
     rw [finsum_set_coe_eq_finsum_mem {a | φ a = b}]
     refine finsum_mem_eq_sum_of_subset f ?_ ?_
     · intro a ha
-      simp only [Finset.coe_filter, Set.mem_setOf_eq]
+      simp only [Finset.coe_filter]
       exact ⟨by simpa [hS] using ha.2, ha.1⟩
     · intro a ha
-      simp only [Finset.coe_filter, Set.mem_setOf_eq] at ha
+      simp only [Finset.coe_filter] at ha
       exact ha.2
   have houter : (Function.support fun b => ∑ᶠ a : {a // φ a = b}, f a.1) ⊆ (T : Set β) := by
     intro b hb

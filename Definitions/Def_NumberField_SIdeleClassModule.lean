@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_FiniteSIdeleModule
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_GroupCohomology_RepCokernel
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RepPi
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_FiniteSIdeleModule
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_GroupCohomology_RepCokernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

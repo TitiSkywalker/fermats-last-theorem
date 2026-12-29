@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_ModularCurve_X1DegeneracyPullback
-import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
-import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaOneBar
-import Theorems.Thm_ModularCurve_laurentBaseChange_x1FunctionField_sup_x1x0FunctionFieldC
-import Theorems.Thm_ModularCurve_laurentBaseChange_x1FunctionField_sup_adjoin_qExpand_x1x0FunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_ModularCurve_X1DegeneracyPullback
+public import Theorems.Thm_ModularCurve_qExpand_image_intFormRatiosC_subset
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_pushforwardAlong_eq_pushforwardAlong_pullbackAlong
+public import Theorems.Thm_AlgebraicCurve_finrankAlong_comp
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeAlphaOneBar
+public import Theorems.Thm_ModularCurve_laurentBaseChange_x1FunctionField_sup_x1x0FunctionFieldC
+public import Theorems.Thm_ModularCurve_laurentBaseChange_x1FunctionField_sup_adjoin_qExpand_x1x0FunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JOne_degeneracyPullbackPair_comm_heckeOperatorOneBar
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.JH.torsionGaloisRep_apply CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units
@@ -34,8 +39,8 @@ section Groups
 variable (N ℓ q : ℕ)
 
 theorem T_mem_Gamma1_inf_Gamma0 : ModularGroup.T ∈ Gamma1 N ⊓ Gamma0 (N * q) := by
-  refine ⟨by simp [Gamma1_mem, ModularGroup.T], ?_⟩
-  simp [Gamma0_mem, ModularGroup.T]
+  refine ⟨by simp [ModularGroup.T], ?_⟩
+  simp [Gamma0_mem]
 
 scoped instance finiteIndex_Gamma1_inf_Gamma0 [NeZero N] [NeZero q] :
     (Gamma1 N ⊓ Gamma0 (N * q)).FiniteIndex := by
@@ -175,7 +180,7 @@ theorem alpha_incl_sq (h : N ∣ N') :
     (heckeAlphaOneBar L N' q).comp (x1LevelInclBar L h)
       = (roofIncl (q := q) h).comp (heckeAlphaOneBar L N q) := by
   apply AlgHom.ext; intro x; apply Subtype.ext
-  simp [coe_heckeAlphaOneBar, coe_x1LevelInclBar]
+  simp [coe_heckeAlphaOneBar]
 
 theorem beta_incl_sq (h : N ∣ N') (hβ : HeckeBetaOneDefined N q) (hβ' : HeckeBetaOneDefined N' q) :
     (heckeBetaOneBar L N' q).comp (x1LevelInclBar L h)
@@ -427,7 +432,7 @@ private theorem _root_.X1DegHecke.RoofGeneric.finiteAlong_of_transcendental (φ 
       e.symm.toRingEquiv (RingEquiv.refl F') ?_
     refine RingHom.ext fun z => ?_
     obtain ⟨w, rfl⟩ := e.surjective z
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.refl_apply]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
     rw [show e.symm.toRingEquiv (e w) = w from e.symm_apply_apply w]
     show φ (w : F) = ((e w : L⟮φ x₀⟯) : F')
     rw [he]
@@ -618,7 +623,7 @@ private theorem _root_.X1DegHecke.FiniteGeneric.finiteAlong_of_transcendental (�
       e.symm.toRingEquiv (RingEquiv.refl F') ?_
     refine RingHom.ext fun z => ?_
     obtain ⟨w, rfl⟩ := e.surjective z
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.refl_apply]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
     rw [show e.symm.toRingEquiv (e w) = w from e.symm_apply_apply w]
     show φ (w : F) = ((e w : L⟮φ x₀⟯) : F')
     rw [he]
@@ -671,7 +676,7 @@ scoped instance charZero_x1Bar (N : ℕ) : CharZero (laurentBaseChange L (x1Func
   exact charZero_of_injective_algebraMap (algebraMap L _).injective
 
 theorem T_mem_Gamma1' (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem cocycle₁ (M ℓ : ℕ) [NeZero ℓ] : ∀ γ ∈ Gamma1 M ⊓ Gamma0 (M * ℓ), ∃ γ₁ ∈ Gamma1 M,
     γ₁ 0 0 = γ 0 0 ∧ γ₁ 0 1 = (ℓ : ℤ) * γ 0 1 ∧ (ℓ : ℤ) * γ₁ 1 0 = γ 1 0 ∧ γ₁ 1 1 = γ 1 1 := by

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_AlgebraicClosure_linearIndependent_of_linearIndependent_rat_of_forall_apply_smul
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_AlgebraicClosure_linearIndependent_of_linearIndependent_rat_of_forall_apply_smul
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finiteFlat_of_subalgebra_pi_algebraicClosure
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem linearIndependent_mul {L X Y ι κ : Type} [Field L] [Fintype ι] [Finty
   rintro ⟨i, j⟩
   have h4 : ∑ j, g (i, j) • w j = 0 := by
     funext y
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply]
     exact h1 i y
   exact hw _ h4 j
 

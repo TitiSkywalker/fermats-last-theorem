@@ -1,11 +1,17 @@
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.ClassGroup
-import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-import Mathlib.GroupTheory.QuotientGroup.Finite
-import Mathlib.Data.Fintype.Units
+module
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.ClassGroup
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.GroupTheory.QuotientGroup.Finite
+public import Mathlib.Data.Fintype.Units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField nonZeroDivisors IsDedekindDomain
 
@@ -163,7 +169,7 @@ theorem hasFiniteMulSupport_raySymbol_factors (f : HeightOneSpectrum (𝓞 K) �
   show (Function.mulSupport _).Finite
   refine (Filter.eventually_cofinite.mp (FractionalIdeal.finite_factors I)).subset ?_
   intro v hv
-  simp only [Function.mem_mulSupport, ne_eq] at hv
+  simp only [Function.mem_mulSupport] at hv
   simp only [Set.mem_setOf_eq]
   intro h
   exact hv (by rw [h, zpow_zero])
@@ -423,7 +429,7 @@ theorem le_one_of_forall_count_nonneg {I : FractionalIdeal ((𝓞 K)⁰) K} (hI 
       (v.asIdeal : FractionalIdeal ((𝓞 K)⁰) K) ^ FractionalIdeal.count K v I).Finite := by
     refine (Filter.eventually_cofinite.mp (FractionalIdeal.finite_factors I)).subset ?_
     intro v hv
-    simp only [Function.mem_mulSupport, ne_eq] at hv
+    simp only [Function.mem_mulSupport] at hv
     simp only [Set.mem_setOf_eq]
     intro h0
     exact hv (by rw [h0, zpow_zero])
@@ -524,7 +530,7 @@ theorem movingLemma {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥) : MovingLemma
       rw [zero_sub] at h1
       have h2 : (-1 : 𝓞 K) ∈ v₀.asIdeal := Ideal.pow_le_self hev₀ h1
       rw [hv₀] at h2
-      exact hm.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa using neg_mem_iff.mp h2))
+      exact hm.ne_top ((Ideal.eq_top_iff_one _).mpr (neg_mem_iff.mp h2))
 
     have hβ0' : (algebraMap (𝓞 K) K) β ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 K) K)).mpr hβ0
@@ -725,7 +731,7 @@ theorem mk_mk_eq_of_residue_eq {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥) (h
   have hc0 : c ≠ 0 := by
     rintro rfl
     rw [mul_zero, zero_sub] at hac
-    exact htop ((Ideal.eq_top_iff_one _).mpr (by simpa using neg_mem_iff.mp hac))
+    exact htop ((Ideal.eq_top_iff_one _).mpr (neg_mem_iff.mp hac))
 
   have hac0 : a * c ≠ 0 := mul_ne_zero ha hc0
   have hcopc : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ 𝔣 →

@@ -1,24 +1,26 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
-import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_of_isEquiv
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
-import Theorems.Thm_WeierstrassCurve_tateModuleRep_charpoly_frobenius
-import Theorems.Thm_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_residual_isEquiv_and_det_sub_mem_of_charpoly_frobenius_eq
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_baseChangeAlong
+public import Theorems.Thm_ResidualGaloisRep_IsAbsolutelyIrreducible_of_isEquiv
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
+public import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
+public import Theorems.Thm_WeierstrassCurve_tateModuleRep_charpoly_frobenius
+public import Theorems.Thm_WeierstrassCurve_tateModuleRep_baseChangeAlong_residual_isEquiv
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
+public import Theorems.Thm_GaloisRepAdic_residual_isEquiv_and_det_sub_mem_of_charpoly_frobenius_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_forall_galoisRepAdic_residual_isAbsolutelyIrreducible_and_isOdd_of_modRepIsIrreducible_of_congruent
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ValuationSubring.instIsAlgClosedResidueField FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G AlgebraicClosure.Rat.isGalois
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y
@@ -55,7 +57,7 @@ private theorem det_baseChangeAlong_eq_map {k k' : Type} [Field k] [Field k'] (�
   have h2 := ρ.charpoly_baseChangeAlong ψ σ
   have h3 := ρ.charpoly_eq σ
   have h := congrArg (fun f : k'[X] => f.coeff 0) (h1.symm.trans (h2.trans (congrArg (Polynomial.map ψ) h3)))
-  simpa [Polynomial.coeff_X_pow, Polynomial.coeff_C, Polynomial.coeff_map] using h
+  simpa [Polynomial.coeff_C, Polynomial.coeff_map] using h
 
 private theorem isOdd_baseChangeAlong {k k' : Type} [Field k] [Field k'] (ψ : k →+* k') {ρ : ResidualGaloisRep k}
     (h : ρ.IsOdd) : (ρ.baseChangeAlong ψ).IsOdd := by
@@ -186,7 +188,7 @@ private theorem main
         rw [GaloisRepAdic.charpoly_residual, hρT, GaloisRepAdic.charpoly_baseChangeAlong,
           WeierstrassCurve.tateModuleRep_charpoly_frobenius W lam hcardAll ℓ hℓ (hgood ℓ hℓ hℓS) (hnelam ℓ hℓS) A hA
             σ hσ]
-        simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, map_intCast,
+        simp [Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, map_intCast,
           map_natCast])
 
   have hid : (ρT.residual.baseChangeAlong (RingHom.id _)).IsAbsolutelyIrreducible := hTabs.baseChangeAlong _

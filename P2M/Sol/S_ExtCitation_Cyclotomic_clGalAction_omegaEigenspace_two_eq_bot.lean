@@ -1,7 +1,11 @@
-import Theorems.Thm_ExtCitation_Cyclotomic_thaine_relation_plusField
-import Theorems.Thm_NumberField_classGroup_eq_closure_nonSplit_degOne
-import Theorems.Thm_ExtCitation_Cyclotomic_omegaIdempotent_two_cycloUnitTwo_ne_zero
-import P2M.Util
+module
+public import Theorems.Thm_ExtCitation_Cyclotomic_thaine_relation_plusField
+public import Theorems.Thm_NumberField_classGroup_eq_closure_nonSplit_degOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_Cyclotomic_clGalAction_omegaEigenspace_two_eq_bot
 
 set_option autoImplicit false
@@ -341,7 +345,7 @@ private theorem exists_real_unit_of_conj_fixed (u : (𝓞 (CyclotomicField p ℚ
         (𝓞 (CyclotomicField p ℚ)) : _ →* _) x₀ = u := by
   have h1 : clRingAction p (CyclotomicField p ℚ) (-1) ↑u = ↑u := by
     have := congrArg Units.val hu
-    simpa using this
+    exact this
   have hval : (IsCMField.complexConj (CyclotomicField p ℚ))
       ((algebraMap (𝓞 (CyclotomicField p ℚ)) (CyclotomicField p ℚ)) ↑u) =
       (algebraMap (𝓞 (CyclotomicField p ℚ)) (CyclotomicField p ℚ)) ↑u := by
@@ -415,7 +419,7 @@ private theorem natCast_not_mem_of_absNorm_eq {𝔓 : Ideal (𝓞 K)} (h𝔓 : �
   have hcop : IsCoprime (ℓ : 𝓞 K) (p : 𝓞 K) := by
     have h := (Nat.coprime_primes hℓ hp.out).mpr hℓp
     have h' : IsCoprime (ℓ : ℤ) (p : ℤ) := Nat.isCoprime_iff_coprime.mpr h
-    simpa using h'.map (algebraMap ℤ (𝓞 K))
+    exact h'.map (algebraMap ℤ (𝓞 K))
   obtain ⟨u, v, huv⟩ := hcop
   apply h𝔓
   rw [Ideal.eq_top_iff_one, ← huv]
@@ -430,7 +434,7 @@ private theorem zeta_sub_one_not_mem {𝔓 : Ideal (𝓞 K)} (hp𝔓 : (p : 𝓞
   have hζ' : IsPrimitiveRoot (IsCyclotomicExtension.zeta p ℚ K) (p ^ (0 + 1)) := by
     rw [zero_add, pow_one]; exact IsCyclotomicExtension.zeta_spec p ℚ K
   have hpmem := IsCyclotomicExtension.Rat.p_mem_span_zeta_sub_one p 0 hζ'
-  exact (Ideal.span_singleton_le_iff_mem _).mpr h (by simpa using hpmem)
+  exact (Ideal.span_singleton_le_iff_mem _).mpr h (hpmem)
 
 private theorem mk0_eq_one_of_absNorm_eq_p (𝔓 : (Ideal (𝓞 K))⁰) (hmax : (𝔓 : Ideal (𝓞 K)).IsMaximal)
     (hN : absNorm (𝔓 : Ideal (𝓞 K)) = p) : ClassGroup.mk0 𝔓 = 1 := by
@@ -655,7 +659,7 @@ private theorem eigen_lift (act : (ZMod p)ˣ →* (R ≃+* R)) (x : ModP p (Addi
   rw [← ofMul_div] at hy
   have hy' : (Additive.toMul y) ^ p = Units.mapEquiv (act d).toMulEquiv δ / δ ^ ((d : ZMod p) ^ 2).val := by
     have := congrArg Additive.toMul hy
-    simpa using this
+    exact this
   rw [eq_div_iff_mul_eq'] at hy'
   rw [← hy', mul_comm]
 
@@ -700,7 +704,7 @@ private theorem exists_delta (hp5 : 5 ≤ p)
   set u : ModP p (Additive (𝓞 Kplus)ˣ) :=
     omegaIdempotent p ρ' 2 (ModP.proj p _ (Additive.ofMul x₀)) with hu
   obtain ⟨δa, hδa⟩ := ModP.proj_surjective p (Additive (𝓞 Kplus)ˣ) u
-  refine ⟨Additive.toMul δa, fun d => eigen_lift p Δact _ _ (by simpa using hδa) d, ?_⟩
+  refine ⟨Additive.toMul δa, fun d => eigen_lift p Δact _ _ (hδa) d, ?_⟩
 
   intro b hb
   set f : 𝓞 Kplus →+* 𝓞 K := algebraMap (𝓞 Kplus) (𝓞 K) with hf
@@ -716,7 +720,7 @@ private theorem exists_delta (hp5 : 5 ≤ p)
     congr 2
     apply Units.ext
     have h := congrArg (fun g : 𝓞 Kplus →+* 𝓞 K => g (Additive.toMul w : (𝓞 Kplus)ˣ)) (hΔact d)
-    simpa using h
+    exact h
 
   have hιe : ∀ w, ι (omegaIdempotent p ρ' 2 w) = omegaIdempotent p (unitsGalAction p) 2 (ι w) := by
     intro w
@@ -1043,7 +1047,7 @@ private theorem thaine_push
       (∏ d : (ZMod p)ˣ, (Q d) ^ n d) * Jinf ^ p := by
     apply Subtype.ext
     simp only [Submonoid.coe_mul, SubmonoidClass.coe_pow, Submonoid.coe_finsetProd,
-      hQ, Ideal.coe_mapNonZero, hP0, hJinf]
+      Ideal.coe_mapNonZero, hP0, hJinf]
     exact hpush
 
   have hone : ClassGroup.mk0 (⟨Ideal.span {ι a₀}, hspanmem⟩ :
@@ -1182,7 +1186,7 @@ theorem solution (hp5 : 5 ≤ p) :
           (⟨𝔏.map (algebraMap (𝓞 Kplus) (𝓞 K)), h𝔏K0⟩ : (Ideal (𝓞 K))⁰) =
             𝔓 * (Ideal.mapNonZero (clRingAction p K (-1)) 𝔓) := by
         refine Subtype.ext ?_
-        simp only [Submonoid.coe_mul, Ideal.coe_mapNonZero]
+        simp only [Ideal.coe_mapNonZero]
         exact map_relNorm_P p (𝔓 : Ideal (𝓞 K))
       rw [hsubmul, MonoidHom.map_mul, ofMul_mul, map_add, hxdef, clGalAction_clProj_mk0]
     rw [hsplit] at hpush

@@ -1,9 +1,15 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Set.Countable
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Data.Fintype.Lattice
-import P2M.Util
-import P2M.Sol.S_Complex_exists_forall_not_countable_setOf_re_gt_mem_of_finite
+module
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Order.Bounds.Basic
+public import Mathlib.Data.Fintype.Lattice
+public import P2M.Util
+public import P2M.Sol.S_Complex_exists_forall_not_countable_setOf_re_gt_mem_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Complex.exists_forall_not_countable_setOf_re_gt_mem_of_finite
     {ι : Type} [Finite ι] (S : ι → Set ℂ)

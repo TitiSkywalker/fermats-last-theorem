@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_NumberField_SIdeleModule
-import Theorems.Thm_M4aHerbrand_injective_and_finite_and_surjective_localCoordinates_groupCohomology_ideles
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Definitions.Def_NumberField_SIdeleModule
+public import Theorems.Thm_M4aHerbrand_injective_and_finite_and_surjective_localCoordinates_groupCohomology_ideles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_exists_eq_inv_mul_unitsAct_of_prod_unitsAct_pow_eq_one
@@ -71,7 +73,7 @@ theorem exists_eq_inv_mul_smul_of_subsingleton (G M : Type) [Group G] [Finite G]
   set A := Rep.ofMulDistribMulAction G M
   have hker : (Additive.ofMul u : A) ∈ (Rep.Hom.hom A.norm).ker := by
     show A.norm.hom (Additive.ofMul u) = 0
-    simp only [A, Rep.norm, Representation.norm, Rep.hom_ofHom, Representation.IntertwiningMap.coe_mk]
+    simp only [Rep.norm, Representation.norm, Rep.hom_ofHom, Representation.IntertwiningMap.coe_mk]
     rw [LinearMap.sum_apply]
     change (∑ d : G, Additive.ofMul (d • u) : Additive M) = 0
     rw [← ofMul_prod, hu, ofMul_one]
@@ -81,7 +83,7 @@ theorem exists_eq_inv_mul_smul_of_subsingleton (G M : Type) [Group G] [Finite G]
   set w : M := (Additive.toMul : Additive M ≃ M) y with hw
   refine ⟨w, ?_⟩
   have h2 := congrArg (Additive.toMul : Additive M ≃ M) hy
-  simp only [A, Rep.sub_hom, Rep.hom_id,
+  simp only [A, Rep.hom_id,
     Representation.IntertwiningMap.sub_toLinearMap, Representation.IntertwiningMap.toLinearMap_id,
     LinearMap.sub_apply, Representation.IntertwiningMap.coe_toLinearMap, Rep.applyAsHom_apply,
     Rep.ofMulDistribMulAction_ρ_apply_apply, LinearMap.id_coe, id_eq] at h2

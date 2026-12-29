@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.DimensionFormulas.LevelOne
-import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.DimensionFormulas.LevelOne
+public import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_S2_Gamma0_one_eq_zero
 
 set_option autoImplicit false
@@ -11,13 +17,13 @@ open scoped MatrixGroups CongruenceSubgroup
 private lemma Gamma0_one_eq_top :
     (CongruenceSubgroup.Gamma0 1 : Subgroup SL(2, ℤ)) = ⊤ := by
   ext A
-  simp [CongruenceSubgroup.Gamma0_mem, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 private lemma coe_Gamma0_one_eq_SL :
     ((CongruenceSubgroup.Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
   rw [Gamma0_one_eq_top]
   ext x
-  simp [Subgroup.mem_map, MonoidHom.mem_range]
+  simp [MonoidHom.mem_range]
 
 private lemma cuspForm_eq_zero_of_subgroup_eq {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)}
     (h : Γ₂ = Γ₁) {k : ℤ} (H : ∀ g : CuspForm Γ₂ k, g = 0) (f : CuspForm Γ₁ k) :

@@ -1,10 +1,15 @@
-import Theorems.Thm_EisensteinSeries_ramanujan_system_qExpansion_int
-import Theorems.Thm_ModularForm_exists_isWeightedHomogeneous_aeval_eq_map_qExpansion_levelOne
-import Theorems.Thm_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
-import Theorems.Thm_MvPolynomial_ker_aeval_eq_span_sub_one_of_squarefree_of_isWeightedHomogeneous
-import Theorems.Thm_ModularCurve_StarBank_eisInt_series
-import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
-import P2M.Util
+module
+public import Theorems.Thm_EisensteinSeries_ramanujan_system_qExpansion_int
+public import Theorems.Thm_ModularForm_exists_isWeightedHomogeneous_aeval_eq_map_qExpansion_levelOne
+public import Theorems.Thm_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
+public import Theorems.Thm_MvPolynomial_ker_aeval_eq_span_sub_one_of_squarefree_of_isWeightedHomogeneous
+public import Theorems.Thm_ModularCurve_StarBank_eisInt_series
+public import Theorems.Thm_ModularCurve_StarBank_eisInt_not_dvd_num
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_sub_one_dvd_weight_of_qExpansion_congr_const_levelOne
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -29,7 +34,7 @@ lemma isWeightedHomogeneous_zmod_of_nat {m : ℕ} {φ : MvPolynomial (Fin 2) K} 
   rw [Finsupp.weight_apply] at h1 ⊢
   rw [← h1, Finsupp.sum, Finsupp.sum, Nat.cast_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [nsmul_eq_mul]
+  simp
 
 lemma weightedHomogeneousComponent_zero_mul {M : Type*} [AddCommMonoid M] [DecidableEq M]
     (w : Fin 2 → M) {B : MvPolynomial (Fin 2) K} (hB : B.IsWeightedHomogeneous w 0)
@@ -89,7 +94,7 @@ lemma coeff_one_QZ_cube_sub_RZ_sq : PowerSeries.coeff 1 (QZ ^ 3 - RZ ^ 2) = 1728
   have hQ0 : PowerSeries.constantCoeff QZ = 1 := by simp [QZ]
   have hR0 : PowerSeries.constantCoeff RZ = 1 := by simp [RZ]
   have hQ1 : PowerSeries.coeff 1 QZ = 240 := by simp [QZ, PowerSeries.coeff_mk]
-  have hR1 : PowerSeries.coeff 1 RZ = -504 := by simp [RZ, PowerSeries.coeff_mk]
+  have hR1 : PowerSeries.coeff 1 RZ = -504 := by simp [RZ]
   rw [map_sub, PowerSeries.coeff_one_pow, PowerSeries.coeff_one_pow, hQ0, hR0, hQ1, hR1]
   norm_num
 
@@ -122,7 +127,7 @@ theorem main {ℓ : ℕ} (hℓ : ℓ.Prime) (h5 : 5 ≤ ℓ) {k : ℤ} (f : Modu
   have hTred : red T = PowerSeries.C c := by
     ext n
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · simp [hred, hc_def, PowerSeries.coeff_zero_eq_constantCoeff_apply]
+    · simp [hred, hc_def]
     · rw [hred, PowerSeries.coeff_map, PowerSeries.coeff_C, if_neg hn.ne', eq_intCast,
         (ZMod.intCast_zmod_eq_zero_iff_dvd _ ℓ).2 (hdvd n hn)]
   obtain ⟨Φ, hΦh, hΦ⟩ :=

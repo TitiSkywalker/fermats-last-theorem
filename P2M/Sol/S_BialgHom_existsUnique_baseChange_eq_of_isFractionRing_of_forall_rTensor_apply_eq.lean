@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_existsUnique_baseChange_eq_of_isFractionRing_of_forall_rTensor_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_existsUnique_baseChange_eq_of_isFractionRing_of_forall_rTensor_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_BialgHom_existsUnique_baseChange_eq_of_isFractionRing_of_forall_rTensor_apply_eq
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem mk_one_injective : Function.Injective (TensorProduct.mk O K X 1) := by
   have h2 : (TensorProduct.mk O K X 1 : X → K ⊗[O] X) =
       (Algebra.linearMap O K).rTensor X ∘ (TensorProduct.lid O X).symm := by
     funext x
-    simp [LinearMap.rTensor_tmul]
+    simp
   rw [h2]
   exact h1.comp (TensorProduct.lid O X).symm.injective
 

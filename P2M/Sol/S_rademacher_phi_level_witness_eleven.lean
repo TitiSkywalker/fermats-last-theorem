@@ -1,12 +1,18 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_level_witness_eleven
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem sum_range_mul_mod_of_coprime {M : Type*} [AddCommMonoid M] {h k : ℕ}
   rcases eq_or_ne k 0 with rfl | hk0
   · simp
   rcases eq_or_ne k 1 with rfl | hk1
-  · simp [Nat.mod_one, one_smul]
+  · simp [one_smul]
   have hk2 : 1 < k := by omega
   obtain ⟨h', _, hh'⟩ := Nat.exists_mul_mod_eq_one_of_coprime hco hk2
   have hmod : h * h' ≡ 1 [MOD k] := by

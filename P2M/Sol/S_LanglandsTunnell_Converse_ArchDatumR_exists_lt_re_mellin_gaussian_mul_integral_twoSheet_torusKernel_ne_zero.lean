@@ -1,14 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Topology.Instances.Sign
-import Theorems.Thm_LanglandsTunnell_mellinConvergent_integral_mul_comp_mul_and_mellin_eq_mellin_mul_mellin
-import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Topology.Instances.Sign
+public import Theorems.Thm_LanglandsTunnell_mellinConvergent_integral_mul_comp_mul_and_mellin_eq_mellin_mul_mellin
+public import Theorems.Thm_LanglandsTunnell_mellinConvergent_and_mellin_ofReal_pos_rpow_mul_exp_neg_mul_sq_add_inv_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_lt_re_mellin_gaussian_mul_integral_twoSheet_torusKernel_ne_zero
 
 set_option autoImplicit false
@@ -447,7 +452,7 @@ theorem solution
   set V : ℝ → ℂ := fun σ' => ∫ w in Ioi (0 : ℝ), psiD D a ε (σ' / w) * kfun a ν P₂ w with hV
   have hHV : ∀ σ' : ℝ, H σ' = (Real.exp (-(Real.pi * a ^ 2 * σ' ^ 2)) : ℂ) * V σ' := by
     intro σ'
-    simp only [hH, hV]
+    simp only [hH]
     congr 1
     refine setIntegral_congr_fun measurableSet_Ioi fun w _ => ?_
     simp only [psiD, kfun, Efun]
@@ -517,7 +522,7 @@ theorem solution
     have hexp : Real.exp (-(Real.pi * a ^ 2 * t ^ 2)) ≤ Real.exp (-(Real.pi * a ^ 2) * t) := by
       apply Real.exp_le_exp.2
       have htt : t ≤ t ^ 2 := by nlinarith
-      nlinarith [mul_le_mul_of_nonneg_left htt hπa.le]
+      linarith [mul_le_mul_of_nonneg_left htt hπa.le]
     have hVt := hVb t ht0
     have : ‖V t‖ ≤ M := by
       calc ‖V t‖ ≤ C * K₀ + C * |a| ^ (-σD) * K₁ * t ^ (-σD) := hVt
@@ -533,7 +538,7 @@ theorem solution
     set σ₁ : ℝ := max (x₀ - 1) σD + 1 with hσ₁
     have h1 : x₀ - 1 < σ₁ := by have := le_max_left (x₀ - 1) σD; linarith
     have h2 : σD < σ₁ := by have := le_max_right (x₀ - 1) σD; linarith
-    have hconvB : MellinConvergent H (σ₁ : ℂ) := hHconv _ (by simpa using h2)
+    have hconvB : MellinConvergent H (σ₁ : ℂ) := hHconv _ (h2)
     have hline : ∀ y : ℝ, mellin H ((σ₁ : ℂ) + (y : ℂ) * Complex.I) = 0 := fun y => h0 _ (by simpa using h1)
     have hvert : Complex.VerticalIntegrable (mellin H) σ₁ := by
       have : (fun y : ℝ => mellin H ((σ₁ : ℂ) + (y : ℂ) * Complex.I)) = 0 := funext hline
@@ -588,7 +593,7 @@ theorem solution
   have hline : ∀ x : ℝ, σψ < x → mellin (psiD D a ε) ((x : ℂ) + (y₀ : ℂ) * Complex.I) = 0 := by
     intro x hx
     have hz : σψ < ((x : ℂ) + (y₀ : ℂ) * Complex.I).re := by simpa using hx
-    have hne := mellin_kfun_ne_zero a ha ν (P := P₂) (1 + ((x : ℂ) + (y₀ : ℂ) * Complex.I)) (by simp [hy₀, β])
+    have hne := mellin_kfun_ne_zero a ha ν (P := P₂) (1 + ((x : ℂ) + (y₀ : ℂ) * Complex.I)) (by simp [hy₀])
     exact (mul_eq_zero.1 (hprod _ hz)).resolve_left hne
   have hU : IsOpen {s : ℂ | σψ < s.re} := isOpen_lt continuous_const Complex.continuous_re
   have hF : AnalyticOnNhd ℂ (mellin (psiD D a ε)) {s : ℂ | σψ < s.re} := hψdiff.analyticOnNhd hU

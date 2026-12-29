@@ -1,32 +1,31 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Probability.ConditionalProbability
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_LanglandsTunnell_JLSynthesis
-import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_exists_growth_exponent_and_local_majorant_and_bounded_on_siegel_of_isJLNice
-import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_exists_laplace_eq
-import Definitions.Def_LanglandsTunnell_TorusTransform
-import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_exists_isHaarMeasure_torusTransform_eq_of_isJLNice
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_GaussTwist
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_LanglandsTunnell_JLSynthesis
+public import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_exists_growth_exponent_and_local_majorant_and_bounded_on_siegel_of_isJLNice
+public import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_exists_laplace_eq
+public import Definitions.Def_LanglandsTunnell_TorusTransform
+public import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_exists_isHaarMeasure_torusTransform_eq_of_isJLNice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_CuspSynthesis_jlSeries_globalPoints_mul_eq_of_isJLNice
@@ -215,7 +214,7 @@ private theorem exists_map_eq_of_isIntegral {g : GL (Fin 2) (v.adicCompletion L)
     exact hmul'
   refine ⟨⟨toIntegersMatrix v hg, toIntegersMatrix v hg', hAB, hBA⟩, ?_⟩
   ext i j
-  simp only [Matrix.GeneralLinearGroup.map, Units.coe_map]
+  simp only [Matrix.GeneralLinearGroup.map]
   exact congrFun (congrFun hA i) j
 
 end MapSurj
@@ -555,7 +554,7 @@ private theorem archProd_val_fst_apply [DecidableEq (InfinitePlace K)]
     · rw [archUnitHom_val_fst_of_ne w' (a w') hww', one_mul]
       by_cases hwT : w ∈ T
       · rw [if_pos hwT, if_pos (Finset.mem_insert_of_mem hwT)]
-      · rw [if_neg hwT, if_neg (by simpa [Finset.mem_insert, hww'] using hwT)]
+      · rw [if_neg hwT, if_neg (by simpa [hww'] using hwT)]
 
 private def archPartOf (a : ∀ w : InfinitePlace K, (w.Completion)ˣ) : 𝔸ˣ :=
   archProd a Finset.univ
@@ -1270,7 +1269,7 @@ private theorem compAt_diagOne (v : HeightOneSpectrum (𝓞 K)) (a : (AdeleRing 
     compAt v (diagOne a) = diagOne (unitAt v a) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [compAt_apply, glFin_apply, diagOne_coe_apply, diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [unitAt_val] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 private theorem componentMatrix_diagOne_mul (v : HeightOneSpectrum (𝓞 K)) (a : (AdeleRing (𝓞 K) K)ˣ)
     (g : AdelicGL2 (𝓞 K) K)
@@ -1591,7 +1590,7 @@ private theorem sign_factor_eq_div_abs_zpow (y : ℝ) (hy : y ≠ 0) (a : ZMod 2
     rw [eq_div_iff habs]
     have hsgn : (SignType.sign y : ℝ) * |y| = y := by
       rcases lt_or_gt_of_ne hy with hneg | hpos
-      · simp [hneg, abs_of_neg hneg]
+      · simp [abs_of_neg hneg]
       · simp [hpos, abs_of_pos hpos]
     exact_mod_cast hsgn
 
@@ -1980,7 +1979,7 @@ private theorem epsChar_eventuallyEq {S : Finset (HeightOneSpectrum (𝓞 K))}
       have h0 : {z : v.1.adicCompletion K |
           Valued.v z ≤ Valued.v ((localOf K v.1 d.A : (v.1.adicCompletion K)ˣ) : v.1.adicCompletion K)}
             ∈ 𝓝 ((fun g => F g / F g₀ - 1) g₀) := by
-        simp only [div_self hF0, sub_self]
+        simp only [div_self hF0]
         exact setOf_v_le_mem_nhds ht (by simp)
       filter_upwards [hc.preimage_mem_nhds h0] with g hg
       simpa only [Set.mem_preimage, Set.mem_setOf_eq, d.A_ord v] using hg
@@ -2103,7 +2102,7 @@ private theorem epsChar_diagOne_mul {S : Finset (HeightOneSpectrum (𝓞 K))}
   · rw [if_pos hg, if_pos (hguard.mpr hg), ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun v _ => ?_
     simp only [FiniteWhittaker.componentMatrix_diagOne_mul, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, one_mul]
+      one_mul]
     rw [mul_div_assoc, FiniteWhittaker.charExt_units_mul]
     ring
   · rw [if_neg hg, if_neg (fun h => hg (hguard.mp h)), mul_zero]
@@ -2222,7 +2221,7 @@ private theorem isOpenQuotientMap_torusMk (S : Finset (HeightOneSpectrum (𝓞 K
   have himg : torusMk (K := K) S '' (Subtype.val ⁻¹' V) = Subtype.val ⁻¹'
       (QuotientGroup.mk '' (V ∩ {x : ↥(normOneIdeles K) | (x : (AdeleRing (𝓞 K) K)ˣ) ∈ unitIdelesAt S})) := by
     ext q
-    simp only [Set.mem_image, Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq]
     constructor
     · rintro ⟨x, hxV, rfl⟩
       exact ⟨x.1, ⟨hxV, x.2⟩, rfl⟩
@@ -2469,7 +2468,7 @@ private theorem wf_mul_of_integral_unipotents (dF : FinWhittakerDatum K S Pi)
     have h2 : (unipotent (-c w) : Matrix (Fin 2) (Fin 2) (w.adicCompletion K)) * componentMatrix w u = 1 := by
       rw [hcomp w, unipotent_coe, unipotent_coe]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     exact (Matrix.inv_eq_left_inv h1).symm.trans (Matrix.inv_eq_left_inv h2)
   have one_entry : ∀ (w : HeightOneSpectrum (𝓞 K)) (i j : Fin 2),
       (1 : Matrix (Fin 2) (Fin 2) (w.adicCompletion K)) i j ∈ w.adicCompletionIntegers K := by
@@ -2676,8 +2675,7 @@ private theorem globalPoints_diagOne_mul_unipotentGL2 (α : Kˣ) (a : AdeleRing 
     globalPoints (𝓞 K) K (diagOne α) * unipotentGL2 a =
       unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) α * a) * globalPoints (𝓞 K) K (diagOne α) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
-  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, globalPoints_apply, diagOne_coe_apply,
-    unipotentGL2_coe]
+  simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, globalPoints_apply, diagOne_coe_apply]
   fin_cases i <;> fin_cases j <;> simp
 
 private theorem archComponent_glArch_unipotentGL2 (w : InfinitePlace K) (a : AdeleRing (𝓞 K) K) :
@@ -3016,13 +3014,13 @@ private theorem isZKZero_inv (v : HeightOneSpectrum (𝓞 K))
   · rw [hinv, map_mul, hadj]; simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rw [h00] at *; exact mul_ne_zero hI0 (by simpa [h00] using h11)
   · rw [hinv, hinv, map_mul, map_mul, hadj]
-    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [h00]
   · rw [hinv, hinv, map_mul, map_mul, hadj]
-    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [Valuation.map_neg, h00]; exact mul_le_mul_right h01 _
   · rw [hinv, hinv, map_mul, map_mul, hadj]
-    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [Valuation.map_neg, h00, mul_assoc]; exact mul_le_mul_right h10 _
 
 private theorem isZKZero_mul_iff_left (v : HeightOneSpectrum (𝓞 K))
@@ -3187,7 +3185,7 @@ private theorem invOn_of_lower_of_borel {S : Finset (HeightOneSpectrum (𝓞 K))
       have hγ' : ((unipotentGL2 (1 : K) * γ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 0 0 ≠ 0 := by
         have h : ((unipotentGL2 (1 : K) * γ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 0 0 =
             (γ : Matrix (Fin 2) (Fin 2) K) 1 0 := by
-          simp [Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, ha]
+          simp [Matrix.mul_apply, unipotentGL2_coe, ha]
         rw [h]; exact hc
       have hn10 : (((unipotentGL2 (1 : K))⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 := rfl
       have hid : globalPoints (𝓞 K) K γ * g = globalPoints (𝓞 K) K (unipotentGL2 (1 : K))⁻¹ *
@@ -3441,7 +3439,7 @@ private theorem borel_eq_scalar_mul_diagOne_mul_unipotentGL2 (p : GL (Fin 2) K)
       Matrix (Fin 2) (Fin 2) K) = Matrix.scalar (Fin 2) ((p : Matrix (Fin 2) (Fin 2) K) 1 1) := rfl
   refine Units.ext (Matrix.ext fun i j => ?_)
   simp only [Units.val_mul, hsc, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, hp, h00] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [hp, h00] <;> field_simp
 
 private theorem componentMatrix_globalPoints_apply (v : HeightOneSpectrum (𝓞 K)) (γ : GL (Fin 2) K) (i j : Fin 2) :
     componentMatrix v (globalPoints (𝓞 K) K γ) i j =
@@ -3632,7 +3630,7 @@ private theorem epsChar_globalPoints_lowerUnip (d : JLData K S epsS ω) (x : K)
   rw [if_pos hx']
   refine Finset.prod_eq_one fun v _ => ?_
   rw [componentMatrix_globalPoints_lowerUnip]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     div_one, TateLocal.charExt_of_ne_zero _ one_ne_zero, Units.mk0_one, map_one, Units.val_one, mul_one]
 
 private theorem valued_localOf_le_of_ad_ne_zero (d : JLData K S epsS ω) {α : Kˣ} (hα : d.ad α ≠ 0) (v : ↥S) :
@@ -3707,7 +3705,7 @@ private theorem dualSeries'_globalPoints_lowerUnip_mul (d : JLData K S epsS ω)
   have hmat0 : ∀ y : K, diagOne α * weylGL2 K * lowerUnip y =
       unipotentGL2 ((α : K) * -y) * (diagOne α * weylGL2 K) := fun y => by
     refine Units.ext (Matrix.ext fun i j => ?_)
-    simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, weylGL2_coe,
+    simp only [Units.val_mul, Matrix.mul_apply, diagOne_coe_apply, weylGL2_coe,
       lowerUnip_coe, unipotentGL2_coe]
     fin_cases i <;> fin_cases j <;> simp
   have hmat : diagOne α * weylA d * lowerUnip x =
@@ -4151,7 +4149,7 @@ private theorem diagOne_mul_weylA_mul_diagOne (d : JLData K S epsS ω) (α β : 
       Matrix.scalar (Fin 2) (β : K) := rfl
   refine Units.ext (Matrix.ext fun i j => ?_)
   simp only [Units.val_mul, hsc, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, weylA_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [mul_comm]
 
 private theorem globalPoints_diagOne_mul_weylA_mul (d : JLData K S epsS ω) (α β : Kˣ) (g : AdelicGL2 (𝓞 K) K) :
     globalPoints (𝓞 K) K (diagOne (α * β) * weylA d) * (globalPoints (𝓞 K) K (diagOne β) * g) =

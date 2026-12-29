@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subgroup_relIndex_inf_map_conj_eq_natCard_setOf_exists_quotientMk_mul_eq
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ theorem solution
   have horb : (MulAction.orbit K (QuotientGroup.mk g : G ⧸ K) : Set (G ⧸ K)) =
       {c : G ⧸ K | ∃ k ∈ K, (QuotientGroup.mk (k * g) : G ⧸ K) = c} := by
     ext c
-    simp only [MulAction.mem_orbit_iff, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨k, rfl⟩
       exact ⟨k, k.2, rfl⟩
@@ -29,7 +35,7 @@ theorem solution
       rw [QuotientGroup.eq]
       have : (k : G) = g * x * g⁻¹ := by rw [← hxk]; rfl
       rw [this]
-      simpa [mul_assoc] using K.inv_mem hx
+      simpa using K.inv_mem hx
     · intro h
       have h' : (QuotientGroup.mk ((k : G) * g) : G ⧸ K) = QuotientGroup.mk g := h
       rw [QuotientGroup.eq] at h'

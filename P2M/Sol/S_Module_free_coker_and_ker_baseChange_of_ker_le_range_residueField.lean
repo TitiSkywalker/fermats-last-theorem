@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_coker_and_ker_baseChange_of_ker_le_range_residueField
 
 set_option autoImplicit false
@@ -134,7 +140,7 @@ theorem ker_baseChange (d0 : C0 →ₗ[R] C1) (d1 : C1 →ₗ[R] C2) (hdd : d1 �
     intro c
     rw [LinearMap.mem_ker, map_sub, sub_eq_zero]
     have := congrArg Subtype.val (LinearMap.congr_fun hsB (d0.rangeRestrict c))
-    simp only [LinearMap.comp_apply, LinearMap.id_apply, LinearMap.codRestrict_apply] at this
+    simp only [LinearMap.id_apply, LinearMap.codRestrict_apply] at this
     exact this.symm
   let rK : C0 →ₗ[R] K :=
     { toFun := fun c => ⟨c - sB (d0.rangeRestrict c), hmemK c⟩

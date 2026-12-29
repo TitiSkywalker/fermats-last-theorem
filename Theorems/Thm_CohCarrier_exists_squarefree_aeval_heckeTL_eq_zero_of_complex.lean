@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
-import P2M.Sol.S_CohCarrier_exists_squarefree_aeval_heckeTL_eq_zero_of_complex
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_exists_squarefree_aeval_heckeTL_eq_zero_of_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

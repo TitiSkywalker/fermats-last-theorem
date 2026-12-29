@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_KeystoneVocab
-import Theorems.Thm_TateCurve_ks17_A_exports
-import Theorems.Thm_TateCurve_ks17_B_exports
-import Theorems.Thm_TateCurve_ks17_C1_exports
-import Theorems.Thm_TateCurve_ks17_C2_exports
-import Theorems.Thm_TateCurve_ks17_C3_exports
-import Theorems.Thm_TateCurve_ks17_D2_exports
-import Theorems.Thm_TateCurve_ks17_D3_exports
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
+public import Theorems.Thm_TateCurve_ks17_A_exports
+public import Theorems.Thm_TateCurve_ks17_B_exports
+public import Theorems.Thm_TateCurve_ks17_C1_exports
+public import Theorems.Thm_TateCurve_ks17_C2_exports
+public import Theorems.Thm_TateCurve_ks17_C3_exports
+public import Theorems.Thm_TateCurve_ks17_D2_exports
+public import Theorems.Thm_TateCurve_ks17_D3_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_symAdd_sum_regional
 attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
 
@@ -2243,7 +2248,7 @@ lemma unitSpectator_mul_ne_one (hq0 : q ≠ 0) (hq1 : ‖q‖ < 1) {n m : ℕ} (
     intro heq
     apply hpow_ne
     have hcoe := congrArg (fun x : ℝ≥0 => (x : ℝ)) heq
-    simpa using hcoe
+    exact hcoe
 
   have hmax := nnnorm_add_eq_max_of_nnnorm_ne_nnnorm hne
   rw [hexp, nnnorm_zero] at hmax

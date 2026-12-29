@@ -1,7 +1,13 @@
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
+module
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_coe_eq_add_smul_heckeU_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem CuspForm.exists_coe_eq_add_smul_heckeU_alSlash (q : ℕ) (hq : q.Prime) {M : ℕ} [NeZero M] (A : ModularForm.AtkinLehnerDatum M q)

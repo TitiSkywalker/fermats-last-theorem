@@ -1,19 +1,24 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_FiniteFlat_SchematicClosure
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
-import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
-import Theorems.Thm_HopfAlgebra_groupLike_characterClosure_mem_and_sub_one_mem_of_reduction
-import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_forall_isIdempotentElem
-import Theorems.Thm_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_FiniteFlat_SchematicClosure
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Definitions.Def_FiniteFlat_ClosureHopfAlgebra
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective
+public import Theorems.Thm_HopfAlgebra_characterGenericFibre_eq_and_isComulStable_and_isAntipodeStable
+public import Theorems.Thm_HopfAlgebra_groupLike_characterClosure_mem_and_sub_one_mem_of_reduction
+public import Theorems.Thm_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_finrank_eq_two_of_forall_isIdempotentElem
+public import Theorems.Thm_HopfAlgebra_finrank_hopfKer_mul_finrank_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_characterClosure_point_eq_trivial_of_restrict_of_congr_two
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem groupLike_eq {R : Type*} [CommRing R] (hR : ∀ β : R, β * β = β →
   have h00 : Coalgebra.comul (R := R) (e 0) = e 0 ⊗ₜ[R] e 0 := by rw [he0, Bialgebra.comul_one, Algebra.TensorProduct.one_def]
   have hlhs : E.repr (Coalgebra.comul (R := R) g) (1, 1) = β := by
     rw [hg_eq, map_add, map_smul, map_smul, h00, hΔs]
-    simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, hE, smul_eq_mul]
+    simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, hE]
     simp
   have hrhs : E.repr (g ⊗ₜ[R] g) (1, 1) = β * β := by
     rw [hg_eq]
@@ -1083,7 +1088,7 @@ theorem evalBasis_apply [Finite ↥S] (hev : Function.Bijective (evQ S)) (ν : �
   classical
   apply LinearMap.ext; intro x
   simp only [evalBasis, Module.Basis.map_apply, LinearEquiv.dualMap_apply, Module.Basis.dualBasis_apply,
-    Pi.basisFun_repr, AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply]
+    Pi.basisFun_repr, AlgHom.toLinearMap_apply, AlgEquiv.toLinearEquiv_apply]
   rw [← evQ_eq_ptQL]
   rfl
 

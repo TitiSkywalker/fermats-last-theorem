@@ -1,9 +1,14 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.FieldTheory.Finiteness
-import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.FieldTheory.Finiteness
+public import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_isotropic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_charEq_on_torsionBy_of_line_of_isotropic
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_charEq_on_torsionBy_of_line_of_isotropic.FrobeniusEndo"
@@ -27,7 +32,7 @@ theorem linearMap_mul_sub_trace_smul_add_det_smul_of_basis_fin_two
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
-        Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] <;>
+        Matrix.add_apply, Matrix.sub_apply, smul_eq_mul] <;>
       ring
 
   apply (LinearMap.toMatrix b b).injective

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_mem_forall_preimage_eq_of_finite_group
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem solution
   have memU : ∀ y : X, y ∈ (⨅ g, W g) ↔ ∀ g, (a g).hom.base y ∈ V := by
     intro y
     rw [← Finset.inf_univ_eq_iInf, ← SetLike.mem_coe, TopologicalSpace.Opens.coe_finset_inf, Finset.inf_set_eq_iInter]
-    simp only [Finset.mem_univ, Set.iInter_true, Set.mem_iInter, Function.comp_apply, SetLike.mem_coe]
+    simp only [Finset.mem_univ, Set.iInter_true, Set.mem_iInter, SetLike.mem_coe]
     exact Iff.rfl
   refine ⟨⨅ g, W g, IsAffineOpen.iInf hW, (memU x).2 fun g => hSV ⟨g, rfl⟩, fun g => ?_⟩
   ext y

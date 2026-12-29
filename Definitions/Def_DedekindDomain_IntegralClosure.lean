@@ -1,5 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_Localization_BaseChange
+import all Mathlib.RingTheory.DedekindDomain.AdicValuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -30,7 +37,7 @@ lemma mk_count_factors_map
   | h₁ =>
     rw [Associates.mk_zero, Ideal.zero_eq_bot, Ideal.map_bot, ← Ideal.zero_eq_bot,
       Associates.mk_zero]
-    simp [-under_asIdeal, Associates.count, Associates.factors_zero, w.associates_irreducible,
+    simp [-under_asIdeal, Associates.count, w.associates_irreducible,
       associates_irreducible (under A w), Associates.bcount]
   | h₂ I hI =>
     obtain rfl : I = ⊤ := by simpa using hI
@@ -46,7 +53,7 @@ lemma mk_count_factors_map
     rw [Associates.count_mul (Associates.mk_ne_zero.mpr hp_bot) (Associates.mk_ne_zero.mpr hI)
       (associates_irreducible _), Associates.count_mul (Associates.mk_ne_zero.mpr hp_bot')
       (Associates.mk_ne_zero.mpr hI_bot) (associates_irreducible _)]
-    simp only [IH, mul_add]
+    simp only [mul_add]
     congr 1
     by_cases hw : (w.under A).asIdeal = p
     · have : Irreducible (Associates.mk p) := Associates.irreducible_mk.mpr hp.irreducible
@@ -81,7 +88,7 @@ lemma intValuation_comap (hAB : Function.Injective (algebraMap A B))
   have h_ne_zero := ramificationIdx_ne_zero A B hAB w
   by_cases hx : x = 0
   · simpa [hx]
-  simp only [intValuation, Valuation.coe_mk, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk]
+  simp only [intValuation, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk]
   change (ite _ _ _) ^ _ = ite _ _ _
   rw [map_eq_zero_iff _ hAB, if_neg hx, if_neg hx, ← Set.image_singleton, ← Ideal.map_span,
     mk_count_factors_map _ _ hAB, mul_comm, WithZero.exp, WithZero.exp]
@@ -115,12 +122,12 @@ theorem Extension.finite (v : HeightOneSpectrum A) : Finite (v.Extension B) := b
   have := primesOver_finite v.asIdeal B
   refine Set.Finite.of_finite_image (f := HeightOneSpectrum.asIdeal) ?_ ?_
   · refine Set.Finite.subset this ?_
-    simp only [Set.subset_def, Set.mem_image, Set.mem_setOf_eq, forall_exists_index, and_imp,
+    simp only [Set.subset_def, Set.mem_image, forall_exists_index, and_imp,
       forall_apply_eq_imp_iff₂]
     rintro w rfl
     simp only [Ideal.primesOver, Set.mem_setOf_eq, isPrime, true_and]
     constructor
-    simp [Ideal.under_def, under]
+    simp [under]
   · intro x hx y hy hxy
     rwa [← @HeightOneSpectrum.ext_iff] at hxy
 
@@ -203,7 +210,7 @@ lemma LinearEquivTensorProduct_symm_one_tmul (b : B) :
   have : (SemilinearEquivClass.semilinearEquiv (Localization.algEquiv (nonZeroDivisors A) K)).symm
       1 = 1 :=
     map_one (Localization.algEquiv (nonZeroDivisors A) K).symm
-  simp [LinearEquivTensorProduct, this]
+  simp [LinearEquivTensorProduct]
 
 lemma LinearEquivTensorProduct_symm_tmul (k : K) (b : B) :
     (LinearEquivTensorProduct A K L B).symm (k ⊗ₜ b) =

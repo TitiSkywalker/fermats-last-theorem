@@ -1,13 +1,19 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.Basis.Basic
-import Mathlib.Algebra.Algebra.Subalgebra.Basic
-import Mathlib.Order.SupIndep
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.Finiteness.Nakayama
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Maps
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Basic
+public import Mathlib.Order.SupIndep
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Ideal.Maps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_nonempty_basis_fin_one_and_finrank_iInf_eigenspace_eq_one_of_iSupIndep_of_cyclic
 
 set_option autoImplicit false
@@ -170,7 +176,7 @@ def Eig (χ : ↥A →ₐ[K] K) : Submodule K W :=
   ⨅ a : ↥A, Module.End.eigenspace (a : Module.End K W) (χ a)
 
 theorem mem_Eig {χ : ↥A →ₐ[K] K} {v : W} : v ∈ Eig A χ ↔ ∀ a : ↥A, (a : Module.End K W) v = χ a • v := by
-  simp [Eig, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
+  simp [Eig, Submodule.mem_iInf]
 
 include hVtop he₁ he₀ in
 theorem Eig_le (χ : ↥A →ₐ[K] K) {i : ι} (hi : χ (e i) = 1) : Eig A χ ≤ V i := by

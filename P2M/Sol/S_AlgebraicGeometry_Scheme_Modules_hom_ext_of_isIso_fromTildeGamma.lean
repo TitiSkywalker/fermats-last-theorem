@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_hom_ext_of_isIso_fromTildeGamma
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem solution {R : CommRingCat.{u}}
     exact h m
   have n1 := (Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality φ
   have n2 := (Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality ψ
-  simp only [Functor.comp_map, Functor.id_map] at n1 n2
+  simp only [Functor.comp_map] at n1 n2
   rw [← cancel_epi (Scheme.Modules.fromTildeΓ M)]
   change (Scheme.Modules.fromTildeΓNatTrans (R := R)).app M ≫ φ =
     (Scheme.Modules.fromTildeΓNatTrans (R := R)).app M ≫ ψ

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NumberField
 

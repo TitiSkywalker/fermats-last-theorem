@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_detBand_eq_inf_twistedCentralizer_detBand_and_pos_and_lt_top_of_coupled
 
 set_option autoImplicit false
@@ -82,22 +88,22 @@ theorem continuous_triU : Continuous triU := by
     rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using c1
+    · exact c1
     · have h__af := c1.mul c3
       simp at h__af ⊢
       exact h__af
-    · simpa using continuous_const
-    · simpa using c2
+    · exact continuous_const
+    · exact c2
   · have : (fun q => (((triU q)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) =
         fun q : ℝ × ℝ × ℝ => !![(max q.1 1)⁻¹, -(q.2.2 * (max q.2.1 1)⁻¹); 0, (max q.2.1 1)⁻¹] := rfl
     rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using c1i
+    · exact c1i
     · simp
       exact (c3.mul c2i).neg
-    · simpa using continuous_const
-    · simpa using c2i
+    · exact continuous_const
+    · exact c2i
 
 theorem exists_angle {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
     ∃ θ ∈ Set.Icc (-Real.pi) Real.pi, Real.cos θ = a ∧ Real.sin θ = b := by
@@ -105,7 +111,7 @@ theorem exists_angle {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
   have hz1 : ‖z‖ = 1 := by
     have h2 : ‖z‖ ^ 2 = 1 := by
       rw [Complex.sq_norm, Complex.normSq_mk]
-      nlinarith [h]
+      linarith [h]
     have h0 : 0 ≤ ‖z‖ := norm_nonneg z
     nlinarith [h2, h0]
   have hz0 : z ≠ 0 := by
@@ -192,7 +198,7 @@ theorem centralizerBox_subset {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0)
     hcos, hsin, ← hg00, ← hg01]
   simp only [max_eq_left hρ1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha, hb] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, ha, hb] <;> field_simp
 
 theorem isCompact_centralizerBox {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0) :
     IsCompact {t : Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)) |
@@ -225,7 +231,7 @@ theorem triU_mem_centralizer {r θ : ℝ} (hr : 0 < r) :
   have hm : max (6 / 5 : ℝ) 1 = 6 / 5 := max_eq_left (by norm_num)
   simp only [hm]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 theorem centralizerBox_pos {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0)
     [MeasurableSpace (Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)))]
@@ -253,7 +259,7 @@ def ρr : (ℂ ⊗[ℝ] ℝ) ≃+* ℂ :=
   @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
-  simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
+  simp [ρr, Algebra.TensorProduct.rid_tmul]
 
 theorem ρr_one_tmul (s : ℝ) : ρr ((1 : ℂ) ⊗ₜ s) = (s : ℂ) := by rw [ρr_tmul, mul_one]
 
@@ -284,7 +290,7 @@ theorem band_iff (e : ℂ ⊗[ℝ] ℝ) :
   constructor
   · rintro ⟨d, hd, rfl⟩
     rw [ρr_one_tmul]
-    exact ⟨Complex.ofReal_im d, by simpa using hd⟩
+    exact ⟨Complex.ofReal_im d, hd⟩
   · rintro ⟨him, hre⟩
     refine ⟨(ρr e).re, hre, ?_⟩
     apply ρr.injective
@@ -463,7 +469,7 @@ theorem solution
       intro h0
       rw [isRegularSemisimple_iff_ne_zero, hγ₀] at hreg
       apply hreg
-      simp [Matrix.trace_fin_two, Matrix.det_fin_two, h0]
+      simp [Matrix.trace_fin_two, h0]
       ring
     rcases lt_or_gt_of_ne c.ne_zero with hneg | hpos
     · have hr : 0 < -(c : ℝ) := neg_pos.2 hneg

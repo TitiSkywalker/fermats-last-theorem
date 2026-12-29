@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutInputs_of_not_dvd
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_coe_eq_qExpand
 
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Theorems.Thm_Matrix_SpecialLinearGroup_centralizer_semisimple_structure_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_borel_orbit_structure_of_sylow_eq_upper
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ local notation "𝕄" => Matrix (Fin 2) (Fin 2) K
 def tr (M : 𝕄) : K := M 0 0 + M 1 1
 
 lemma tr_mul_comm (a b : 𝕄) : tr (a * b) = tr (b * a) := by
-  simp [tr, Matrix.mul_apply, Fin.sum_univ_two]; ring
+  simp [tr, Matrix.mul_apply]; ring
 
 lemma tr_conj {a b c : 𝕄} (h : c * a = 1) : tr (a * b * c) = tr b := by
   rw [tr_mul_comm, ← mul_assoc, h, one_mul]
@@ -115,7 +120,7 @@ variable {H : Type} [Group H] (ρ : H →* SL(2, K))
 abbrev mat (h : H) : 𝕄 := ((ρ h : SL(2, K)) : 𝕄)
 
 lemma mat_mul (a b : H) : mat ρ (a * b) = mat ρ a * mat ρ b := by
-  simp [mat, map_mul]
+  simp [mat]
 
 lemma mat_one : mat ρ (1 : H) = 1 := by simp [mat]
 
@@ -161,10 +166,10 @@ lemma mem_torus_iff_mat (h g : H) : g ∈ torus h ↔ mat ρ g * mat ρ h = mat 
   constructor
   · intro e
     have := congrArg (mat ρ) e
-    simpa [mat, map_mul] using this
+    simpa [mat] using this
   · intro e
     apply mat_injective hρ
-    simpa [mat, map_mul] using e
+    simpa [mat] using e
 
 lemma mem_torus_iff_exists {h : H} (hh : IsSS ρ h) (g : H) :
     g ∈ torus h ↔ ∃ x y : K, mat ρ g = x • (1 : 𝕄) + y • mat ρ h := by
@@ -220,15 +225,14 @@ lemma apply_one_zero_eq_zero_of_mem_normalizer
   rw [hu, ha'] at e
   have := congrFun (congrFun e 1) 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-    mul_one, zero_mul, one_mul, zero_add] at this
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', mul_one, zero_mul, one_mul, zero_add] at this
   have h : mat ρ x 1 0 * a = 0 := by linear_combination this
   exact (mul_eq_zero.mp h).resolve_right ha
 
 lemma upper_conj_unip (X : 𝕄) (hX : X 1 0 = 0) (hdet : X.det = 1) (t : K) :
     X * !![1, t; 0, 1] = !![1, X 0 0 ^ 2 * t; 0, 1] * X := by
   rw [Matrix.det_fin_two, hX, mul_zero, sub_zero] at hdet
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hX]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hX]
   linear_combination -(X 0 0 * t) * hdet
 
 lemma mat_inv_mul (y : H) : mat ρ y⁻¹ * mat ρ y = 1 := by rw [← mat_mul, inv_mul_cancel, mat_one]
@@ -369,7 +373,7 @@ lemma card_ker_chiSq [Finite H] (hp2 : p ≠ 2) (h2 : (2 : K) ≠ 0) :
     rw [MonoidHom.mem_ker, MonoidHom.mul_apply]
     obtain ⟨t, ht⟩ := mat_of_mem_P D v.2
     ext
-    simp only [Units.val_mul, chi_apply, Units.val_one]
+    simp only [Units.val_mul, chi_apply]
     rw [mat_mul, ht]
     rcases ζ.2 with h | h <;> rw [h] <;> simp
   refine Nat.card_eq_of_bijective (fun zu : Zsub ρ × P => (⟨_, hmemker zu.1 zu.2⟩ :
@@ -386,7 +390,7 @@ lemma card_ker_chiSq [Finite H] (hp2 : p ≠ 2) (h2 : (2 : K) ≠ 0) :
     have hζζ : ζ = ζ' := by
       refine Zsub_eq_of_apply hρ hζ hζ' ?_ h2
       rcases hζ with e | e <;> rcases hζ' with e' | e' <;> rw [e, e'] at e00 ⊢ <;>
-        simpa [Matrix.mul_apply, Fin.sum_univ_two] using e00
+        simpa [Fin.sum_univ_two] using e00
     subst hζζ
     have := mul_left_cancel h1
     subst this
@@ -451,7 +455,7 @@ lemma exists_generator_chi [Finite H] (hc : Nat.card (chi D * chi D).range ≠ 1
   obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp (hg ⟨chi D x, x, rfl⟩)
   have hk' : chi D x = chi D b ^ k := by
     have := congrArg Subtype.val hk
-    simpa using this.symm
+    exact this.symm
   rw [hk', ← zpow_natCast, ← _root_.zpow_mul, mul_comm, _root_.zpow_mul, zpow_natCast, hsq,
     _root_.one_zpow]
 
@@ -700,15 +704,14 @@ def vecOf (ρ : H →* SL(2, K)) (s : H) : Fin 2 → K := ![mat ρ s 0 0, mat ρ
 
 lemma mulVec_fin_two (M : 𝕄) (x y : K) :
     M *ᵥ ![x, y] = ![M 0 0 * x + M 0 1 * y, M 1 0 * x + M 1 1 * y] := by
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct]
 
 lemma mat_conj_apply_one_zero (s g : H) :
     mat ρ (s⁻¹ * g * s) 1 0 = cross (vecOf ρ s) (mat ρ g *ᵥ vecOf ρ s) := by
   have e : mat ρ (s⁻¹ * g * s) = Matrix.adjugate (mat ρ s) * mat ρ g * mat ρ s := by
     rw [mat_mul, mat_mul, mat, map_inv, Matrix.SpecialLinearGroup.coe_inv]
   rw [e, Matrix.adjugate_fin_two, vecOf, mulVec_fin_two, cross]
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   ring
 
 lemma mat_inv_mul_apply_one_zero (s s' : H) :
@@ -717,7 +720,7 @@ lemma mat_inv_mul_apply_one_zero (s s' : H) :
     rw [mat_mul, mat, map_inv, Matrix.SpecialLinearGroup.coe_inv]
   rw [e, Matrix.adjugate_fin_two, vecOf, vecOf, cross]
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   ring
 
 include D in
@@ -815,7 +818,7 @@ lemma mem_Zsub_of_stab {g s : H} (hgB : g ∈ Subgroup.normalizer (P : Set H)) (
   have hvs1 : vecOf ρ s 1 ≠ 0 := by simpa [vecOf] using hs
   have hcr := (mul_eq_zero.mp hgs).resolve_left hvs1
   simp only [cross, eigVec, hαδ, sub_self, Matrix.cons_val_one, Matrix.cons_val_zero,
-    mul_zero, zero_sub, neg_eq_zero, Matrix.cons_val_fin_one] at hcr
+    mul_zero, zero_sub, neg_eq_zero] at hcr
   have hβ : mat ρ g 0 1 = 0 := (mul_eq_zero.mp hcr).resolve_left hvs1
   rw [hαδ] at hd
   have hcases : (mat ρ g 1 1 - 1) * (mat ρ g 1 1 + 1) = 0 := by linear_combination hd

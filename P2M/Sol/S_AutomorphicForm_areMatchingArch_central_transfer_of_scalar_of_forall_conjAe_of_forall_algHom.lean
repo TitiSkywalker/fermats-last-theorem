@@ -1,28 +1,28 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_semilocal_central_transfer_of_forall_oneplace_of_isInvInvariant
-import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AutomorphicForm_archIdent_tmul_apply
-import Theorems.Thm_MeasureTheory_Measure_exists_ne_zero_map_mulEquiv_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_completion_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isSigmaConjugate_scalar_of_prime
-import Mathlib.Topology.Algebra.Group.Units
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensor_completion_complex_of_isRamified
-import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_map_of_ringEquiv_and_isHaarMeasure_map
-import Theorems.Thm_AutomorphicForm_isNormConjugator_map_iff_and_coupled_map_iff_of_ringEquiv
-import Theorems.Thm_AutomorphicForm_isOrbitalIntegralOn_map_generalLinearGroup_map_of_ringEquiv
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_map_and_exists_isHaarMeasure_centralizer_of_ringEquiv
-import Theorems.Thm_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensor_baseChange_of_ringEquiv
-import Theorems.Thm_NumberField_InfinitePlace_nonempty_algHom_completion_of_isUnramified
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_semilocal_central_transfer_of_forall_oneplace_of_isInvInvariant
+public import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
+public import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_AutomorphicForm_archIdent_tmul_apply
+public import Theorems.Thm_MeasureTheory_Measure_exists_ne_zero_map_mulEquiv_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_completion_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isSigmaConjugate_scalar_of_prime
+public import Mathlib.Topology.Algebra.Group.Units
+public import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_map_of_ringEquiv_and_isHaarMeasure_map
+public import Theorems.Thm_AutomorphicForm_isNormConjugator_map_iff_and_coupled_map_iff_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_isOrbitalIntegralOn_map_generalLinearGroup_map_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_map_and_exists_isHaarMeasure_centralizer_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
+public import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensor_baseChange_of_ringEquiv
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_areMatchingArch_central_transfer_of_scalar_of_forall_conjAe_of_forall_algHom
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -246,7 +246,7 @@ theorem map_scalar (e : R ≃+* S) (c : Rˣ) :
     Matrix.GeneralLinearGroup.map e.toRingHom (Matrix.GeneralLinearGroup.scalar (Fin 2) c) =
       Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (e : R →* S) c) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map_apply, Matrix.diagonal_apply]
+  simp [Matrix.GeneralLinearGroup.map_apply, Matrix.diagonal_apply]
   split_ifs <;> simp
 
 omit [TopologicalSpace R] [IsTopologicalRing R] [TopologicalSpace S] [IsTopologicalRing S] in
@@ -257,7 +257,7 @@ theorem isRegularSemisimple_map (e : R ≃+* S) (g : GL (Fin 2) R) (hg : IsRegul
   have h : Matrix.trace ((Matrix.GeneralLinearGroup.map e.toRingHom g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) ^ 2 -
       4 * Matrix.det ((Matrix.GeneralLinearGroup.map e.toRingHom g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
       e (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
-    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
+    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_mul, map_pow, map_add, map_ofNat]
   rw [h]
   exact hg.map e
 
@@ -977,7 +977,7 @@ theorem heng_ram
             γ τ fm I → I' = I := by
     obtain ⟨V, hV, hVm⟩ := hmatch
     have he'' : Continuous e.symm.symm := by simpa using he
-    have hE'' : Continuous E.symm.symm := by simpa using hE
+    have hE'' : Continuous E.symm.symm := hE
     have hEσ' : ∀ z, E.symm (sigmaTensor ℝ ℂ ℝ Complex.conjAe z) =
         sigmaTensor K L (w.comap (algebraMap K L)).Completion σ (E.symm z) := symm_sigmaTensor σ Complex.conjAe E hEσ
     have hEι' : ∀ g' : GL (Fin 2) ℝ, Matrix.GeneralLinearGroup.map E.symm.toRingHom (toTensorGL ℝ ℂ ℝ g') =
@@ -1091,7 +1091,7 @@ theorem map_sigmaGL (hEσ : ∀ z, E (sigmaTensor K L A σ z) = sigmaTensor K L 
     Matrix.GeneralLinearGroup.map E.toRingHom (sigmaGL K L A σ g) =
       sigmaGL K L A' σ (Matrix.GeneralLinearGroup.map E.toRingHom g) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
-  simp only [sigmaGL, Matrix.GeneralLinearGroup.map_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
+  simp only [sigmaGL, RingHom.mapMatrix_apply, Matrix.map_apply,
     RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   exact hEσ _
 
@@ -1119,7 +1119,7 @@ theorem isRegularSemisimple_map_of_ringHom {R S : Type} [CommRing R] [CommRing S
   have h : Matrix.trace ((Matrix.GeneralLinearGroup.map φ g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) ^ 2 -
       4 * Matrix.det ((Matrix.GeneralLinearGroup.map φ g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
       φ (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
-    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
+    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_mul, map_pow, map_add, map_ofNat]
   rw [h]; exact hg.map φ
 
 theorem isRegularSemisimple_map_iff (g : GL (Fin 2) A) :
@@ -1263,8 +1263,8 @@ theorem isOrbitalIntegralOn_map_iff (he : Continuous e) (he' : Continuous e.symm
   have hcont : Continuous (Matrix.GeneralLinearGroup.map e.toRingHom : GL (Fin 2) A → GL (Fin 2) A') := by
     rw [← AutomorphicForm.CentAsmLocal.coe_glEquiv e he he']; exact ê.continuous
   have hcont' : Continuous (Matrix.GeneralLinearGroup.map e.symm.toRingHom : GL (Fin 2) A' → GL (Fin 2) A) := by
-    rw [← AutomorphicForm.CentAsmLocal.coe_glEquiv e.symm he' (by simpa using he)]
-    exact (AutomorphicForm.CentAsmLocal.glEquiv e.symm he' (by simpa using he)).continuous
+    rw [← AutomorphicForm.CentAsmLocal.coe_glEquiv e.symm he' (he)]
+    exact (AutomorphicForm.CentAsmLocal.glEquiv e.symm he' (he)).continuous
 
   have htorus : ∀ F : GL (Fin 2) A' → ℝ, Measurable F →
       ∫ t, F (t : GL (Fin 2) A') ∂τ₀ = ∫ t, F (Matrix.GeneralLinearGroup.map e.toRingHom (t : GL (Fin 2) A)) ∂τ := by
@@ -1357,8 +1357,8 @@ theorem isTwistedOrbitalIntegralOn_map_iff (hE : Continuous E) (hE' : Continuous
   have hcont : Continuous (Matrix.GeneralLinearGroup.map E.toRingHom : GL (Fin 2) (L ⊗[K] A) → GL (Fin 2) (L ⊗[K] A')) := by
     rw [← AutomorphicForm.CentAsmLocal.coe_glEquiv E hE hE']; exact ê.continuous
   have hcont' : Continuous (Matrix.GeneralLinearGroup.map E.symm.toRingHom : GL (Fin 2) (L ⊗[K] A') → GL (Fin 2) (L ⊗[K] A)) := by
-    rw [← AutomorphicForm.CentAsmLocal.coe_glEquiv E.symm hE' (by simpa using hE)]
-    exact (AutomorphicForm.CentAsmLocal.glEquiv E.symm hE' (by simpa using hE)).continuous
+    rw [← AutomorphicForm.CentAsmLocal.coe_glEquiv E.symm hE' (hE)]
+    exact (AutomorphicForm.CentAsmLocal.glEquiv E.symm hE' (hE)).continuous
 
   have htorus : ∀ F : GL (Fin 2) (L ⊗[K] A') → ℝ, Measurable F →
       ∫ t, F (t : GL (Fin 2) (L ⊗[K] A')) ∂τ₀ = ∫ t, F (Matrix.GeneralLinearGroup.map E.toRingHom (t : GL (Fin 2) (L ⊗[K] A))) ∂τ := by
@@ -1962,12 +1962,12 @@ theorem heng_split_real
       rw [Function.comp_apply, hfF]
       congr 1
       funext i j
-      simp only [epsK, Matrix.GeneralLinearGroup.map_apply, Matrix.map_apply, RingEquiv.toRingHom_eq_coe,
+      simp only [epsK, Matrix.map_apply, RingEquiv.toRingHom_eq_coe,
         RingEquiv.coe_toRingHom]
       rw [← Completion.extensionEmbeddingOfIsReal_apply hv, ← Completion.ringEquivRealOfIsReal_apply hv]
       show ((e (e.symm _) : ℝ) : ℂ) = _
       rw [RingEquiv.apply_symm_apply]
-    · have he'' : Continuous e.symm.symm := by simpa using he
+    · have he'' : Continuous e.symm.symm := he
       have h1 := hfc.comp_homeomorph (AutomorphicForm.CentAsmLocal.glEquiv e.symm he' he'').toHomeomorph
       have h2 : (f ∘ ⇑(AutomorphicForm.CentAsmLocal.glEquiv e.symm he' he'').toHomeomorph) = f ∘ Matrix.GeneralLinearGroup.map e.symm.toRingHom := by
         funext g
@@ -2089,7 +2089,7 @@ theorem heng_split_complex
   obtain ⟨E, hE, hE', hEt, hEσ, hEe⟩ :=
     AutomorphicForm.exists_ringEquiv_tensor_baseChange_of_ringEquiv K L σ v.Completion ℂ e he he'
   obtain ⟨w, hw⟩ : ∃ w : InfinitePlace L, w.comap (algebraMap K L) = v := NumberField.InfinitePlace.comap_surjective v
-  have hun : w.IsUnramified K := by simpa [NumberField.InfinitePlace.IsRamified] using hsplit w hw
+  have hun : w.IsUnramified K := by simpa using hsplit w hw
   obtain ⟨ι₀⟩ := NumberField.InfinitePlace.nonempty_algHom_completion_of_isUnramified K L v w hw hun
   let ι : L →ₐ[K] ℂ :=
     { toRingHom := e.toRingHom.comp ι₀.toRingHom
@@ -2156,11 +2156,11 @@ theorem heng_split_complex
       rw [Function.comp_apply, hfF]
       congr 1
       funext i j
-      simp only [epsK, Matrix.GeneralLinearGroup.map_apply, Matrix.map_apply, RingEquiv.toRingHom_eq_coe,
+      simp only [Matrix.GeneralLinearGroup.map_apply, Matrix.map_apply, RingEquiv.toRingHom_eq_coe,
         RingEquiv.coe_toRingHom]
       show Completion.ringEquivComplexOfIsComplex hv (e.symm _) = _
       exact RingEquiv.apply_symm_apply e _
-    · have he'' : Continuous e.symm.symm := by simpa using he
+    · have he'' : Continuous e.symm.symm := he
       have h1 := hfc.comp_homeomorph (AutomorphicForm.CentAsmLocal.glEquiv e.symm he' he'').toHomeomorph
       have h2 : (f ∘ ⇑(AutomorphicForm.CentAsmLocal.glEquiv e.symm he' he'').toHomeomorph) = f ∘ Matrix.GeneralLinearGroup.map e.symm.toRingHom := by
         funext g
@@ -2168,7 +2168,7 @@ theorem heng_split_complex
         rw [AutomorphicForm.CentAsmLocal.glEquiv_apply]; rfl
       rwa [h2] at h1
   have hφ'cs : HasCompactSupport (φ ∘ Matrix.GeneralLinearGroup.map E.symm.toRingHom) := by
-    have hE'' : Continuous E.symm.symm := by simpa using hE
+    have hE'' : Continuous E.symm.symm := hE
     have h1 := hφ.2.comp_homeomorph (AutomorphicForm.CentAsmLocal.glEquiv E.symm hE' hE'').toHomeomorph
     have h2 : (φ ∘ ⇑(AutomorphicForm.CentAsmLocal.glEquiv E.symm hE' hE'').toHomeomorph) = φ ∘ Matrix.GeneralLinearGroup.map E.symm.toRingHom := by
       funext g
@@ -2530,7 +2530,7 @@ theorem value_transport_iff (e : G ≃ₜ* G') (T : Subgroup G) (T' : Subgroup G
         ((hwm.comp hme').comp (continuous_id.mul continuous_const).measurable)]
       congr 1
       funext t
-      simp [Function.comp, map_mul]
+      simp [Function.comp]
     · rw [integral_map_equiv' e μ, hI]
       congr 1
       funext x
@@ -2549,7 +2549,7 @@ theorem value_transport_iff (e : G ≃ₜ* G') (T : Subgroup G) (T' : Subgroup G
     · rw [hI, integral_map_equiv' e μ]
       congr 1
       funext x
-      simp [Function.comp, hfo]
+      simp [hfo]
 
 variable {H H' : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
   [Group H'] [TopologicalSpace H'] [IsTopologicalGroup H'] [MeasurableSpace H'] [BorelSpace H']
@@ -2589,7 +2589,7 @@ theorem coupling_transport (eG : G ≃ₜ* G') (eH : H ≃ₜ* H') (φ : G →* 
   have e5 : ((fun h : H' => (eH y)⁻¹ * h * eH y) ∘ fun t : T => eH (t : H)) =
       ((eH : H → H') ∘ fun t : T => y⁻¹ * (t : H) * y) := by
     funext t
-    simp [map_mul, map_inv]
+    simp [map_inv]
   have e6 : ((φ' : G' → H') ∘ fun s : S => eG (s : G)) = ((eH : H → H') ∘ fun s : S => φ (s : G)) := by
     funext s
     simp [hcomm]
@@ -2624,7 +2624,7 @@ theorem disc_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (g : GL 
     Matrix.trace ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) ^ 2 -
       4 * Matrix.det ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
     f (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
-  simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
+  simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_ofNat]
 
 theorem isUnit_infiniteAdeleRing_iff (x : InfiniteAdeleRing K) : IsUnit x ↔ ∀ v : InfinitePlace K, IsUnit (x v) :=
   Pi.isUnit_iff
@@ -2826,7 +2826,7 @@ theorem archIdent_apply_eq_psiFactor (z : L ⊗[K] InfiniteAdeleRing K) (w : Inf
   letI : w.1.LiesOver (w.comap (algebraMap K L)).1 := ⟨rfl⟩
   induction z using TensorProduct.induction_on with
   | zero =>
-      simp only [map_zero, Pi.zero_apply]
+      simp only [map_zero]
       rfl
   | tmul x a =>
       rw [archIdent_tmul_apply, hΞt, _root_.Algebra.TensorProduct.comm_tmul, M4aHerbrand.ArchSemilocal.psiFactor_tmul]
@@ -3019,7 +3019,7 @@ theorem isInvInvariant_of_map {A B : Type} [Group A] [Group B] [MeasurableSpace 
     (μ : Measure A) (h : (Measure.map e μ).IsInvInvariant) : μ.IsInvInvariant := by
   have hμ : μ = Measure.map e.symm (Measure.map e μ) := by
     rw [Measure.map_map he' he]
-    simp [Function.comp_def]
+    simp
   constructor
   show Measure.map Inv.inv μ = μ
   conv_lhs => rw [hμ]

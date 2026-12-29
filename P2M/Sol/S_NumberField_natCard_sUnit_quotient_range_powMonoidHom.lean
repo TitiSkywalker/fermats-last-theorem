@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq_univ
-import Theorems.Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
-import Theorems.Thm_CommGroup_index_range_powMonoidHom_eq_pow_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq_univ
+public import Theorems.Thm_MonoidHom_index_range_powMonoidHom_eq_mul_of_exact
+public import Theorems.Thm_CommGroup_index_range_powMonoidHom_eq_pow_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_natCard_sUnit_quotient_range_powMonoidHom
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ theorem solution (K : Type*) [Field K] [NumberField K]
     rw [Units.val_mk0, ← map_pow, hζ.pow_eq_one, map_one]
   have hg : IsPrimitiveRoot (⟨Units.mk0 ζ hζ0, hζS⟩ : ↥(S.unit K)) n :=
     IsPrimitiveRoot.of_map_of_injective (f := (Units.coeHom K).comp (S.unit K).subtype)
-      (by simpa using hζ) (Units.val_injective.comp Subtype.val_injective)
+      (hζ) (Units.val_injective.comp Subtype.val_injective)
   have hgT : (⟨Units.mk0 ζ hζ0, hζS⟩ : ↥(S.unit K)) ∈ T :=
     (hmemT _).2 (isOfFinOrder_iff_pow_eq_one.2 ⟨n, hnpos, hg.pow_eq_one⟩)
   have hdvd : n ∣ Nat.card ↥T := by

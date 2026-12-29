@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_Monoidal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_Monoidal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_baseChange_sections_linearEquiv_pushforward_tensorUnit_of_affineOpen_le
 
 set_option autoImplicit false
@@ -125,7 +130,7 @@ theorem exists_pow_mul_eq_algebraMap {U V : X.Opens} (hU : IsAffineOpen U) (hV :
   obtain ⟨⟨a, ⟨_, n, rfl⟩⟩, hab⟩ :=
     IsLocalization.surj (Submonoid.powers h) (X.presheaf.map (homOfLE hDV).op b)
 
-  simp only [algebraMap_basicOpen_apply, map_pow] at hab
+  simp only [map_pow] at hab
 
   set w : Γ(X, V) := k ^ n * b - algebraMap Γ(X, U) Γ(X, V) a with hw
   have hwD : X.presheaf.map (homOfLE hDV).op w = 0 := by
@@ -187,7 +192,7 @@ theorem exists_baseChange_equiv (M : X.Modules)
     { toFun := fun m => M.presheaf.map (homOfLE hVU).op m
       map_add' := fun x y => map_add _ x y
       map_smul' := fun a m => by
-        simp only [RingHom.id_apply]
+        simp only
         rw [Scheme.Modules.map_smul]
         change _ = (algebraMap Γ(X, U) Γ(X, V) a) • (M.presheaf.map (homOfLE hVU).op m : Γ(M, V))
         rw [halg] }
@@ -277,7 +282,7 @@ theorem app_res_apply (π : Y ⟶ X) {U V : X.Opens} (i : U ⟶ V) (r : Γ(X, V)
       (Y.presheaf.map ((Opens.map π.base).map i).op).hom ((π.app V).hom r) := by
   have h := π.naturality i.op
   have := congrArg (fun φ => φ.hom r) h
-  simpa [CommRingCat.hom_comp] using this
+  simpa using this
 
 theorem pushforwardUnit_loc (π : Y ⟶ X) (W : X.affineOpens) (hW' : IsAffineOpen (π ⁻¹ᵁ W.1))
     (f : Γ(X, W.1)) :
@@ -349,5 +354,4 @@ theorem solution
         Γ((Scheme.Modules.pushforward π).obj (𝟙_ Y.Modules), V),
       ∀ m : Γ((Scheme.Modules.pushforward π).obj (𝟙_ Y.Modules), U),
         e ((1 : Γ(X, V)) ⊗ₜ[Γ(X, U)] m) =
-          ((Scheme.Modules.pushforward π).obj (𝟙_ Y.Modules)).presheaf.map (homOfLE hVU).op m := by
-  exact P2mWs11RBC.mainU π hU hV hVU
+          ((Scheme.Modules.pushforward π).obj (𝟙_ Y.Modules)).presheaf.map (homOfLE hVU).op m := P2mWs11RBC.mainU π hU hV hVU

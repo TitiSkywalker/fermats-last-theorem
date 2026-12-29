@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Theorems.Thm_CuspForm_stableT
-import Theorems.Thm_CuspForm_stableU
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-import Theorems.Thm_ModularForm_alSlash_add_heckeU_slash_eq_self_of_mem_GammaH
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import Theorems.Thm_CuspForm_stableT
+public import Theorems.Thm_CuspForm_stableU
+public import Theorems.Thm_CuspForm_stableD
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
+public import Theorems.Thm_ModularForm_alSlash_add_heckeU_slash_eq_self_of_mem_GammaH
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_ne_zero_and_smul_add_smul_eq_zero_of_mem_twoCuspEigenspace_of_apply_U_ne_zero
 
 set_option autoImplicit false
@@ -34,13 +37,13 @@ omit [NeZero M] in
 theorem T_mem_GammaH : ModularGroup.T ∈ GammaH M H := by
   rw [mem_GammaH_iff]
   have hT0 : ModularGroup.T ∈ Gamma0 M := by
-    rw [Gamma0_mem]; simp [ModularGroup.T]
+    rw [Gamma0_mem]; simp
   refine ⟨hT0, ?_⟩
   have : gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
     rw [val_gamma0Units]
     show ((ModularGroup.T 1 1 : ℤ) : ZMod M) = ((1 : (ZMod M)ˣ) : ZMod M)
-    simp [ModularGroup.T]
+    simp
   rw [this]
   exact one_mem H
 
@@ -264,8 +267,8 @@ theorem exists_alGL_mul_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
 
   have h11 := congrArg (fun A : GL (Fin 2) ℝ => (A : Matrix (Fin 2) (Fin 2) ℝ) 1 1) hW
   simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.AtkinLehnerDatum.alGL_coe,
-    mapGL_coe_eq, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat] at h11
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    mapGL_coe_eq, Matrix.map_apply] at h11
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, eq_intCast] at h11
 
   have hZ : (p : ℤ) * (W.R : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + (p : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1
@@ -347,7 +350,7 @@ lemma slash_scalarGL_two (hp : 0 < p) (f : ℍ → ℂ) : f ∣[(2 : ℤ)] scala
     rw [UpperHalfPlane.σ, if_pos hdetpos]; rfl
   rw [hσ, hsmul, hdet]
   have hden : denom (scalarGL hp) τ = (p : ℂ) := by
-    simp [UpperHalfPlane.denom, scalarGL_coe]
+    simp [UpperHalfPlane.denom]
   rw [hden, abs_of_pos (by positivity : (0 : ℝ) < (p : ℝ) ^ 2)]
   have h1 : (((p : ℝ) ^ 2 : ℝ) : ℂ) = (p : ℂ) ^ (2 : ℕ) := by push_cast; ring
   rw [h1, ← zpow_natCast (p : ℂ) 2, ← zpow_mul, mul_assoc, ← zpow_add₀ hpC]
@@ -368,7 +371,7 @@ lemma alGL_mul_alGL :
     ModularForm.AtkinLehnerDatum.sqUnitSL_coe, ← map_int_mul_eq, W.mat_sq]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.natCast_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.natCast_apply]
 
 theorem alSlash_alSlash_two (f : ℍ → ℂ) :
     ModularForm.alSlash W 2 (ModularForm.alSlash W 2 f)
@@ -400,7 +403,7 @@ theorem alGL_eq_gammaW_mul (hp : p ≠ 0) :
     ModularForm.AtkinLehnerDatum.mat, gammaW]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> ring
+    simp [Matrix.mul_apply, Matrix.map_apply] <;> ring
 
 def pUnit : (ZMod W.R)ˣ where
   val := (p : ZMod W.R)
@@ -768,7 +771,7 @@ theorem reduce_eq_zero_of_divBy_one [hmax : (Idl π).IsMaximal] (hpI : (p : A) �
   have hπ0 : (π : ℂ) ≠ 0 := by
     intro h0
     have hπ : π = 0 := Subtype.ext h0
-    have hbot : Idl π = ⊥ := by rw [hπ]; simp [Idl]
+    have hbot : Idl π = ⊥ := by rw [hπ]; simp
     have hpz : (p : A) = 0 := by
       have := hpI; rw [hbot, Ideal.mem_bot] at this; exact this
     have : (p : ℂ) = 0 := by exact_mod_cast congrArg (fun a : A => (a : ℂ)) hpz
@@ -889,7 +892,7 @@ theorem solution
         refine ⟨0, ?_⟩
         rw [hxdef, Submodule.coe_add, Submodule.coe_smul, Submodule.coe_smul, Subring.smul_def, Subring.smul_def,
           map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul]
-        simp only [hr₁, hr₂, Subring.coe_neg, Subring.coe_zero, mul_zero]
+        simp only [hr₁, Subring.coe_neg, Subring.coe_zero, mul_zero]
         change coef 1 (x₂ : CuspForm (Γ M H) 2) * coef 1 (x₁ : CuspForm (Γ M H) 2)
           + -coef 1 (x₁ : CuspForm (Γ M H) 2) * coef 1 (x₂ : CuspForm (Γ M H) 2) = 0
         ring

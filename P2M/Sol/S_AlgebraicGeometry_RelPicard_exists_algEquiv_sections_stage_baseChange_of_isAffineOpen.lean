@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
-import Theorems.Thm_AlgebraicGeometry_RelPicard_isPullback_baseChangeSnd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_isPullback_baseChangeSnd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_exists_algEquiv_sections_stage_baseChange_of_isAffineOpen
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem opens_ι_appTop_topIso_hom {Y : Scheme.{u}} (V : Y.Opens) :
 omit [CommRing R] in
 theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (W : Z.Opens) :
     W.topIso.inv ≫ (g ∣_ W).appTop ≫ (g ⁻¹ᵁ W).topIso.hom = g.app W := by
-  simp only [Scheme.Opens.topIso_inv, eqToHom_op, TopologicalSpace.Opens.map_top,
+  simp only [eqToHom_op, TopologicalSpace.Opens.map_top,
     Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
   erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
 

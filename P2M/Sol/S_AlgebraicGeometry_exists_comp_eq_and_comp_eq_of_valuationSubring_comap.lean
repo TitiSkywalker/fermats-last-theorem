@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_comp_eq_and_comp_eq_of_valuationSubring_comap
 
 open CategoryTheory AlgebraicGeometry
@@ -34,7 +40,7 @@ theorem solution
   have key : g₀ ≫ φ' = f ≫ ιA := by
     apply Spec.map_injective
     rw [← cancel_mono (X.fromSpecStalk _)]
-    simp only [hg₀, hf, Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
+    simp only [hg₀, Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
     rw [Scheme.Spec_stalkClosedPointTo_fromSpecStalk, ← hxy]
     congr 1
     exact (Scheme.Spec_stalkClosedPointTo_fromSpecStalk y).symm

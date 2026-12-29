@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_tateDelta_comp_tateDelta_eq_neg
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem d_iCocycles (A : Rep.{u} k G) (n : ℕ) (x : cocycles A n) :
 theorem d_d_apply (A : Rep.{u} k G) (n : ℕ) (x : (Fin n → G) → A) :
     (inhomogeneousCochains.d A (n + 1)).hom ((inhomogeneousCochains.d A n).hom x) = 0 := by
   have := congrArg (fun φ => φ.hom x) (inhomogeneousCochains.d_comp_d (A := A) (n := n))
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem π_surjective (A : Rep.{u} k G) (n : ℕ) : Function.Surjective (groupCohomology.π A n).hom :=
   (ModuleCat.epi_iff_surjective ((inhomogeneousCochains A).homologyπ n)).1 inferInstance
@@ -240,7 +246,7 @@ noncomputable abbrev mR {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) : ((Fin n �
 
 theorem mR_apply {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) (t : (Fin n → G) →₀ A) (a : Fin n → G) :
     mR φ n t a = φ.hom (t a) := by
-  simp [mR, Finsupp.mapRange.linearMap_apply]
+  simp [mR]
 
 theorem g_f_apply (S : ShortComplex (Rep.{u} k G)) (a : S.X₁) : S.g.hom (S.f.hom a) = 0 := by
   rw [← Rep.comp_apply, S.zero]
@@ -295,7 +301,7 @@ theorem d_d_apply (A : Rep.{u} k G) (n : ℕ) (x : (Fin (n + 2) → G) →₀ A)
 theorem d_iCycles (A : Rep.{u} k G) (n : ℕ) (x : cycles A (n + 1)) :
     (inhomogeneousChains.d A n).hom ((iCycles A (n + 1)).hom x) = 0 := by
   have := congrArg (fun φ => φ.hom x) ((inhomogeneousChains A).iCycles_d (n + 1) n)
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem π_surjective (A : Rep.{u} k G) (n : ℕ) : Function.Surjective (groupHomology.π A n).hom :=
   (ModuleCat.epi_iff_surjective ((inhomogeneousChains A).homologyπ n)).1 inferInstance
@@ -774,7 +780,7 @@ theorem regime_pos (m : ℕ) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [ModuleCat.hom_comp]
   exact P2mS26AC.coh_chase hR₁ hR₂ hR₃ hC₁ hC₂ hC₃ (m + 1) c
 
 theorem regime_zero :
@@ -783,7 +789,7 @@ theorem regime_zero :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [ModuleCat.hom_comp]
   obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ c
   exact P2mS26AC.coh_chase hR₁ hR₂ hR₃ hC₁ hC₂ hC₃ 0 (((groupCohomology.H0Iso (X.X₃ ⊗ Y.X₃)).inv).hom z)
 
@@ -811,7 +817,7 @@ theorem regime_neg_three :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [ModuleCat.hom_comp]
   have h2 : (groupHomology.δ hC₁ 1 0 rfl).hom ((groupHomology.δ hR₃ 2 1 rfl).hom c)
       = -((groupHomology.δ hR₁ 1 0 rfl).hom ((groupHomology.δ hC₃ 2 1 rfl).hom c)) :=
     P2mS26AH.hom_chase hR₁ hR₂ hR₃ hC₁ hC₂ hC₃ 0 c
@@ -832,7 +838,7 @@ theorem regime_neg (m : ℕ) :
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro c
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply]
+  simp only [ModuleCat.hom_comp]
   exact P2mS26AH.hom_chase hR₁ hR₂ hR₃ hC₁ hC₂ hC₃ (m + 1) c
 
 end P2mS26AG

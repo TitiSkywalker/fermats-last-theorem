@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_integralClosure_isLocalRing_of_forall_isMaximal_exists_comap_galRestrict_eq
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_integralClosure_isLocalRing_of_forall_isMaximal_exists_comap_galRestrict_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem integralClosure.isLocalRing_of_forall_isMaximal_exists_comap_galRestrict_eq

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_PointChart
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X
@@ -38,15 +43,14 @@ theorem exists_equiv :
   · intro t
 
     exact RingHom.congr_fun hcomp t
-  · have hb : (X 0 : MvPolynomial (Fin 3) T) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) T (1 • 1) := by
-      simpa using (MvPolynomial.isHomogeneous_X T (0 : Fin 3))
+  · have hb : (X 0 : MvPolynomial (Fin 3) T) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) T (1 • 1) := (MvPolynomial.isHomogeneous_X T (0 : Fin 3))
     have := hmk 1 (X 0) hb
-    simp [xOverZ] at this
+    simp at this
     exact this
   · have hb : (X 1 : MvPolynomial (Fin 3) T) ∈ MvPolynomial.homogeneousSubmodule (Fin 3) T (1 • 1) := by
       simpa using (MvPolynomial.isHomogeneous_X T (1 : Fin 3))
     have := hmk 1 (X 1) hb
-    simp [yOverZ] at this
+    simp at this
     exact this
 
 theorem specMap_comp_zChartι_comp_str (χ : ZChartRing W →+* T) :

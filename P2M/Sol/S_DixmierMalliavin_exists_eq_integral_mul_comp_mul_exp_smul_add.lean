@@ -1,19 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.Algebra.Support
-import Theorems.Thm_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.Algebra.Support
+public import Theorems.Thm_DixmierMalliavin_exists_contDiff_tendsto_integral_mul
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DixmierMalliavin_exists_eq_integral_mul_comp_mul_exp_smul_add
 
 set_option autoImplicit false
@@ -111,7 +111,7 @@ private theorem dmProdA_succ_sub (a : ℕ → ℝ) (X : 𝔸) (u : 𝔸 → ℂ)
       fun E => (-((a N ^ 2 : ℝ) : ℂ)) • lieD X (lieD X (dmProdA a X N u)) E := by
   funext E
   show dmOpA (a N) X (dmProdA a X N u) E - dmProdA a X N u E = _
-  simp only [dmOpA, smul_eq_mul]
+  simp only [dmOpA]
   ring
 
 private theorem exists_bound_iteratedFDeriv {g : 𝔸 → ℂ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hgs : HasCompactSupport g)
@@ -343,7 +343,7 @@ private theorem exists_factorization_of_oneVariableLemma (hone : ∀ δ : ℝ, 0
   ·
     refine (closure_mono ?_).trans hψ₁s
     intro t ht
-    simpa [Function.mem_support] using ht
+    simpa using ht
 
   set F : ℝ → ℂ := fun t => Φ (x * NormedSpace.exp (t • X)) with hF
   set P : ℕ → ℝ → ℂ := fun N t => dmProdA a X N Φ (x * NormedSpace.exp (t • X))

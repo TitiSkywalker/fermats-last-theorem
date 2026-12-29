@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_HaarQuotient_integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_forall_integrable_and_rsLocalIntegral_eq_mul_setIntegral_of_support_subset_unipotent_mul
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -48,7 +52,7 @@ theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :
 theorem coe_unip_eq :
     ((unip p : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -231,7 +235,7 @@ theorem main :
 
   set S : Set (unip p) := ((↑) : unip p → G) ⁻¹' (U : Set G) with hS
   have hSopen : IsOpen S := hUo.preimage continuous_subtype_val
-  have hSne : S.Nonempty := ⟨1, by simp [hS, U.one_mem]⟩
+  have hSne : S.Nonempty := ⟨1, by simp [hS]⟩
   have hSpos : 0 < μN₂ S := hSopen.measure_pos μN₂ hSne
   have hce : Topology.IsClosedEmbedding ((↑) : unip p → G) :=
     Topology.IsClosedEmbedding.subtypeVal (isClosed_unip p)
@@ -281,7 +285,7 @@ theorem main :
       have hval : ∀ n : unip p, f ((n : G) * (unipotent x * u)) = T.indicator (fun _ => (m : ℂ)⁻¹ * R (unipotent x * u)) n := by
         intro n
         have hmem : ((n : G) * (unipotent x * u) ∈ (U : Set G)) ↔ n ∈ T := by
-          simp only [hT, hS, Set.mem_preimage, SetLike.mem_coe]
+          simp only [hS, Set.mem_preimage, SetLike.mem_coe]
           rw [← mul_assoc]
           change (n : G) * unipotent x * u ∈ U ↔ ((n * unipElt p x : unip p) : G) ∈ U
           rw [Subgroup.coe_mul, coe_unipElt, ← unipotent_eq_unipotentGL2]

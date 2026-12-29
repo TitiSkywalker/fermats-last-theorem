@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
-import Definitions.Def_AlgebraicGeometry_FppfH0Identification
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_exists_shortExact_natCard_fppfCohomology_zero_dvd_of_injective_of_range_iff
+module
+public import Definitions.Def_AlgebraicGeometry_FppfKummerProp17
+public import Definitions.Def_AlgebraicGeometry_FppfH0Identification
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_exists_shortExact_natCard_fppfCohomology_zero_dvd_of_injective_of_range_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open AlgebraicGeometry AlgebraicGeometry.Scheme CategoryTheory
 
 theorem AlgebraicGeometry.exists_shortExact_natCard_fppfCohomology_zero_dvd_of_injective_of_range_iff

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_CuspSpace
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_ModularCurve_CuspSpace_normalFormCriterion
-import Theorems.Thm_ModularCurve_CuspSpace_exists_normalForm
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_CuspSpace
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_ModularCurve_CuspSpace_normalFormCriterion
+public import Theorems.Thm_ModularCurve_CuspSpace_exists_normalForm
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_ModularGroup_exists_eq_conj_T_zpow_of_trace_sq_eq_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_sub_smul_mem_parabolicHoms_of_forall_modEq_one
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem conj_T_zpow_eq_unipMat (δ : SL(2, ℤ)) (m : ℤ) :
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     Matrix.SpecialLinearGroup.SL2_inv_expl, ModularGroup.coe_T_zpow m]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, unipMat]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   · linear_combination hdet
   · ring
   · ring
@@ -107,7 +112,7 @@ theorem conj_T_zpow_of_apply_10_eq_zero (τ : SL(2, ℤ)) (hτ : τ 1 0 = 0) (m 
   have hsq : τ 0 0 * τ 0 0 = 1 := Int.isUnit_mul_self (IsUnit.of_mul_eq_one _ hdet)
   ext i j
   rw [ModularGroup.coe_T_zpow]
-  fin_cases i <;> fin_cases j <;> simp [unipMat]
+  fin_cases i <;> fin_cases j <;> simp
   rw [mul_assoc, hsq, mul_one]
 
 theorem exists_SL2_col {p q : ℤ} (h : IsCoprime p q) : ∃ σ : SL(2, ℤ), σ 0 0 = p ∧ σ 1 0 = q := by
@@ -333,7 +338,7 @@ theorem pOf_eq (δ : SL(2, ℤ)) (r : ↥(GammaH N ⊤)) :
     pOf δ r = (r : SL(2, ℤ)) 1 1 * δ 0 0 - (r : SL(2, ℤ)) 0 1 * δ 1 0 := by
   unfold pOf
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.SL2_inv_expl]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 variable (δ : SL(2, ℤ)) (h : ℤ) (u : ↥(GammaH N ⊤))
@@ -479,7 +484,7 @@ theorem gcd_dvd_ell_sub_one (q : ℤ) :
           Nat.mul_dvd_mul (Nat.gcd_dvd_left _ _) (Nat.gcd_dvd_right _ _)
       _ = N := Nat.mul_div_cancel' hcN
   have := (Nat.modEq_iff_dvd.mp (hℓ1 _ htt).symm)
-  simpa using this
+  exact this
 
 include hℓ hℓN hℓ1 in
 
@@ -713,7 +718,7 @@ theorem exists_mul_dvd (δ : SL(2, ℤ)) : ∃ g ∈ Gamma0 N, (ℓ : ℤ) ∣ (
       by rw [Gamma0_mem]; simp, ?_⟩
     rw [Matrix.SpecialLinearGroup.coe_mul]
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      Matrix.cons_val_fin_one]
     exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right he _)
   ·
     obtain ⟨x, z, hxz⟩ := (Prime.coprime_iff_not_dvd hprime).mpr he
@@ -721,7 +726,7 @@ theorem exists_mul_dvd (δ : SL(2, ℤ)) : ∃ g ∈ Gamma0 N, (ℓ : ℤ) ∣ (
       rw [Gamma0_mem, ModularGroup.coe_T_zpow]; simp, ?_⟩
     rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     exact ⟨δ 0 0 * x, by linear_combination (-(δ 0 0)) * hxz⟩
 
 include hℓ hℓN hℓ1 in
@@ -740,7 +745,7 @@ theorem heckeT_apply_parabolic (φ : H1 N ⊤ A) (δ : SL(2, ℤ)) (h : ℤ) (u 
 
 theorem conjUpperMat_neg_one (hn : (ℓ : ℤ) ∣ (-1 : SL(2, ℤ)) 0 1) : conjUpperMat ℓ (-1) hn = -1 := by
   refine SL2_ext ?_ ?_ ?_ ?_ <;>
-    simp [conjUpperMat, Matrix.SpecialLinearGroup.coe_neg]
+    simp [Matrix.SpecialLinearGroup.coe_neg]
 
 include hℓ hℓN in
 

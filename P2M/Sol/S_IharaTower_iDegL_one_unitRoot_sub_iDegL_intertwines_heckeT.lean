@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_iDegL_one_unitRoot_sub_iDegL_intertwines_heckeT
 
 set_option autoImplicit false

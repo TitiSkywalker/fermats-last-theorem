@@ -1,28 +1,33 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_Place_readDifferential_smul_D_eventuallyEq_chartRead_mul_deriv
-import Theorems.Thm_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
-import Theorems.Thm_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt
-import Theorems.Thm_AlgebraicCurve_Place_exists_chartedSpace_meromorphicOrderAt_evalAt_eq_ord_complex
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_AlgebraicCurve_Differential_correspondence_mem_regularDifferentials
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_trace_eq_sum_fiber
-import Theorems.Thm_AlgebraicCurve_Place_continuous_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_ord_sub_algebraMap_eq_analyticOrderNatAt_chartRead
-import Theorems.Thm_Complex_circleIntegral_div_sub_eq_sum_div_deriv
-import Theorems.Thm_AlgebraicCurve_exists_ball_abelJacobiVec_restrictAlong_sub_sub_mem_pathPeriodLattice
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
-import Theorems.Thm_AlgebraicCurve_Place_D_ne_zero_of_ord_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_Place_readDifferential_smul_D_eventuallyEq_chartRead_mul_deriv
+public import Theorems.Thm_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
+public import Theorems.Thm_Complex_circleIntegral_mul_deriv_div_sub_eq_sum_analyticOrderNatAt
+public import Theorems.Thm_AlgebraicCurve_Place_exists_chartedSpace_meromorphicOrderAt_evalAt_eq_ord_complex
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
+public import Theorems.Thm_AlgebraicCurve_Differential_correspondence_mem_regularDifferentials
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_trace_eq_sum_fiber
+public import Theorems.Thm_AlgebraicCurve_Place_continuous_restrictAlong
+public import Theorems.Thm_AlgebraicCurve_Place_ord_sub_algebraMap_eq_analyticOrderNatAt_chartRead
+public import Theorems.Thm_Complex_circleIntegral_div_sub_eq_sum_div_deriv
+public import Theorems.Thm_AlgebraicCurve_exists_ball_abelJacobiVec_restrictAlong_sub_sub_mem_pathPeriodLattice
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_surjective
+public import Theorems.Thm_AlgebraicCurve_Place_D_ne_zero_of_ord_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_ball_abelJacobiDiv_correspondence_sub_sub_mem_pathPeriodLattice
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.sizeOf_spec AlgebraicCurve.Place.CanonicalLocalResidueDataK.mk.injEq AlgebraicCurve.adeleSingle_coe AlgebraicCurve.kaehlerResidueTermKFam_apply AlgebraicCurve.Place.LocalResidueData.mk.injEq AlgebraicCurve.Place.LocalResidueData.mk.sizeOf_spec AlgebraicCurve.Place.kw_ffgc_adicCompletionComapIntegers_coe AlgebraicCurve.Place.CanonicalLocalResidueDataS.mk.sizeOf_spec AlgebraicCurve.Place.mem_simplePoleSubmodule AlgebraicCurve.Place.coe_uniformizerSubring ModularCurve.Lg37.Lg37CompletionSection.mk.injEq AlgebraicCurve.Place.CoefficientFieldSection.mk.injEq
@@ -76,12 +81,12 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
       simpa [hu] using this
     have h2 : ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).val = f := by
       have := congrArg (· * f) h1
-      simpa [inv_mul_cancel_right₀ hf0, mul_assoc, inv_mul_cancel₀ hf0] using this
+      simpa [inv_mul_cancel_right₀ hf0, mul_assoc] using this
     rw [← h2]
     exact SetLike.coe_mem _
   have ha : (⟨f⁻¹, hinv⟩ : v.toValuationSubring) ≠ 0 := by
     intro h
-    exact inv_ne_zero hf0 (by simpa using congrArg Subtype.val h)
+    exact inv_ne_zero hf0 (congrArg Subtype.val h)
   have := ord_pos_of_not_isUnit v ha hu
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
@@ -102,7 +107,7 @@ theorem finite_setOf_not_mem [HasPrincipalDivisors K F] (f : F) :
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h := ord_neg_of_not_mem w hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h.ne
+  simpa using h.ne
 
 theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) :
     {w : Place K F | w.ord f ≠ 0}.Finite := by
@@ -110,7 +115,7 @@ theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h : w.ord f ≠ 0 := hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h
+  simpa using h
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
@@ -304,7 +309,7 @@ theorem enat_map_eq_coe {o : ℕ∞} {k : ℤ} (h : o.map (fun n : ℕ => (n : �
   | top => simp at h
   | coe m =>
     simp only [ENat.map_coe, WithTop.coe_eq_coe] at h
-    exact ⟨ENat.coe_ne_top m, by simpa using h⟩
+    exact ⟨ENat.coe_ne_top m, h⟩
 
 theorem analyticOrderAt_chartRead_sub (hF : ChartCompatible F) (w : Place ℂ F) {f : F}
     (hf : f ∈ w.toValuationSubring) (t : ℂ) (hne : f - algebraMap ℂ F t ≠ 0) :
@@ -472,7 +477,7 @@ theorem exists_finset_adjoin_eq_top
   have hset : ((insert x (Finset.univ.image b) : Finset F') : Set F') = {x} ∪ Set.range b := by
     ext y
     simp only [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-      Set.mem_insert_iff, Set.mem_range, Set.singleton_union]
+      Set.mem_insert_iff, Set.singleton_union]
   rw [hset, ← IntermediateField.adjoin_adjoin_left]
   have htop : IntermediateField.adjoin Kx (Set.range b) = ⊤ := by
     rw [eq_top_iff]
@@ -851,7 +856,7 @@ theorem solution
     have h1 : analyticOrderAt (fun z => R z - R ζ) ζ = 1 :=
       hRanζ.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hRdζ
     rw [hord]
-    simp only [analyticOrderNatAt, hR] at h1 ⊢
+    simp only [analyticOrderNatAt] at h1 ⊢
     rw [h1]
     rfl
 
@@ -1133,7 +1138,7 @@ theorem solution
     refine Finset.sum_congr rfl fun W hW => Finset.sum_congr rfl fun a ha => ?_
     rw [(hfibB ζ hζ W hW a ha).2.2.2.2.2.2, natCast_zsmul, Nat.cast_smul_eq_nsmul]
 
-  have h2pi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  have h2pi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
   set k : ℂ := (2 * Real.pi * Complex.I : ℂ)⁻¹ with hkdef
   set Gt : ℂ → (Fin n → ℂ) := fun ζ => ∑ W ∈ Zφ,
       ((k * ∮ u in C(extChartAt 𝓘(ℂ, ℂ) W W, r W),
@@ -1174,7 +1179,7 @@ theorem solution
       have hfun : (fun i => ∑ a ∈ Zf W (R ζ), (m W (R ζ) a : ℂ) * Ψ W i a) =
           ∑ a ∈ Zf W (R ζ), (m W (R ζ) a : ℂ) • (fun i => Ψ W i a) := by
         funext i
-        simp [Finset.sum_apply, smul_eq_mul]
+        simp [Finset.sum_apply]
       rw [hfun, Finset.sum_smul]
       simp only [smul_sub, Finset.sum_sub_distrib]
       abel
@@ -1188,7 +1193,7 @@ theorem solution
     intro ζ hζ
     have ht := hRε ζ hζ
     have hRζ : HasDerivAt R (deriv R ζ) ζ := (hball₁ ζ (hr₀₁ ζ hζ)).2.2.1.differentiableAt.hasDerivAt
-    simp only [hGtdef, hGt'def]
+    simp only [hGtdef]
     refine HasDerivAt.fun_sum fun W hW => ?_
     have hsphR : ∀ u ∈ Metric.sphere (extChartAt 𝓘(ℂ, ℂ) W W) (r W),
         AnalyticAt ℂ (W.chartRead (φ π)) u := fun u hu => hpan W hW u (hsph W hu)

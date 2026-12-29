@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_mem_ratLocalizedAt_iff_padic_norm_le_one
 
 set_option maxHeartbeats 8000000
@@ -12,7 +17,7 @@ theorem solution
   have hp : p.Prime := Fact.out
   rw [GaloisRep.mem_ratLocalizedAt_iff hp]
   rcases eq_or_ne q 0 with rfl | hq
-  · simp [Rat.den_zero, hp.one_lt.ne']
+  · simp [hp.one_lt.ne']
 
   rw [Padic.norm_le_one_iff_val_nonneg]
 
@@ -23,14 +28,14 @@ theorem solution
   have hcop : Nat.Coprime q.num.natAbs q.den := q.reduced
   have hden : q.den ≠ 0 := q.den_ne_zero
   have hden0 : padicValNat p q.den = 0 ↔ ¬ p ∣ q.den := by
-    simp [padicValNat.eq_zero_iff, hden, hp.one_lt.ne']
+    simp [hden, hp.one_lt.ne']
   constructor
   · intro hnd
     rw [← hden0] at hnd
     have : padicValRat p q = padicValInt p q.num - (0:ℤ) := by
       rw [show padicValRat p q = (padicValInt p q.num : ℤ) - padicValNat p q.den from rfl, hnd]
       ring
-    rw [this]; simp [padicValInt]
+    rw [this]; simp
   · intro h0
     intro hpden
 
@@ -38,7 +43,7 @@ theorem solution
       hp.one_lt.ne' (Nat.eq_one_of_dvd_coprimes hcop hpnum hpden)
     have hnum0 : padicValInt p q.num = 0 := by
       simp [padicValInt, padicValNat.eq_zero_iff, hpnum,
-            Int.natAbs_eq_zero, Rat.num_ne_zero.mpr hq]
+            Rat.num_ne_zero.mpr hq]
     have hdenpos : 1 ≤ padicValNat p q.den :=
       Nat.one_le_iff_ne_zero.mpr (fun h => (hden0.mp h) hpden)
     have : padicValRat p q < 0 := by

@@ -1,9 +1,13 @@
-import Theorems.Thm_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Mathlib.Algebra.Polynomial.Bivariate
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_CharPModel_isDiscreteValuationRing_localizationAtPrime_of_derivative_evalEval_ne_zero
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_place_eq_of_ord_pos_of_derivative_evalEval_ne_zero
 
 set_option autoImplicit false
@@ -187,7 +191,7 @@ private theorem ψ_map_Φ (data : ModularPolynomialData N) :
     apply Polynomial.ringHom_ext
     · intro a
       simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C,
-        coe_eval₂RingHom, Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
+        Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         map_intCast, eq_intCast]
     · simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X,
         coe_eval₂RingHom, Polynomial.eval₂_X, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
@@ -413,7 +417,7 @@ private theorem ord_pos_of_mem_ctr (s t : k)
       v.mem_of_ord_nonneg (inv_ne_zero hx0) (by rw [v.ord_inv]; omega)
     have hux : IsUnit x := by
       refine isUnit_iff_exists_inv.mpr ⟨⟨(x : M k N)⁻¹, hinv⟩, ?_⟩
-      exact Subtype.ext (by simpa using mul_inv_cancel₀ hx0)
+      exact Subtype.ext (mul_inv_cancel₀ hx0)
     exact (IsLocalRing.mem_maximalIdeal _).mp hmax hux
 
 private theorem ord_algebraMap_eq_zero (c : k) :

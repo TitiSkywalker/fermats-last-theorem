@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidHom_exists_finrank_two_trace_eq_add_det_eq_mul_of_mem_range
 
 set_option autoImplicit false
@@ -213,8 +219,7 @@ theorem caseB (hq : Fintype.card k = p ^ n) (χ₁ χ₂ : G →* Ωˣ)
       rw [map_div₀, map_neg, div_eq_iff hb']
       linear_combination -hab'
   have hfinrank : Module.finrank k E₂ = 2 := by
-    have hle : 2 ≤ Module.finrank k E₂ := by
-      simpa using hli.fintype_card_le_finrank
+    have hle : 2 ≤ Module.finrank k E₂ := hli.fintype_card_le_finrank
     have hge : Module.finrank k E₂ ≤ 2 := by
       have h := Module.natCard_eq_pow_finrank (K := k) (V := E₂)
       rw [Nat.card_eq_fintype_card (α := k)] at h

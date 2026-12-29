@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -193,4 +199,4 @@ theorem solution
     ∃ M : ℕ, c ∣ c' ^ M := by
   obtain ⟨M, a, h⟩ :=
     Ws25.Archimedean.exists_pow_eq_mul_of_mem_maximalIdeal_algebraicClosure A hq c hc c' hc' hc'0
-  exact ⟨M, a, Subtype.ext (by simpa using h)⟩
+  exact ⟨M, a, Subtype.ext (h)⟩

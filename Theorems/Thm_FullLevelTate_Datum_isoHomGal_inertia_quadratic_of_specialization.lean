@@ -1,8 +1,14 @@
-import Definitions.Def_FullLevelTate_IsoHom
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_GaloisRep_TameCharacter
-import P2M.Util
-import P2M.Sol.S_FullLevelTate_Datum_isoHomGal_inertia_quadratic_of_specialization
+module
+public import Definitions.Def_FullLevelTate_IsoHom
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_GaloisRep_TameCharacter
+public import P2M.Util
+public import P2M.Sol.S_FullLevelTate_Datum_isoHomGal_inertia_quadratic_of_specialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
-import Theorems.Thm_HopfAlgebra_hopfKer_eq_of_surjective_of_ker_eq_span
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_wittHomMap_surjective_of_surjective_of_forall_convPow_eq_zero
+public import Theorems.Thm_HopfAlgebra_hopfKer_eq_of_surjective_of_ker_eq_span
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_map_surjective_and_exact_map_of_ker_eq_map_ker_counit
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -46,7 +51,7 @@ theorem exists_forall_convPow_eq_zero (hA : IsLocalRing (CartierDual k A)) :
       rw [RingHom.mem_ker, Bialgebra.counitAlgHom_apply]
       erw [CartierDual.counit_apply]
       rw [hγ]
-      simpa [CartierDual.ofDual_apply] using hβ
+      simpa using hβ
     exact IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top _) hk
   have hγN : γ ^ (N + 1) = 0 := by
     have : γ ^ (N + 1) ∈ IsLocalRing.maximalIdeal (CartierDual k A) ^ (N + 1) :=
@@ -95,7 +100,7 @@ theorem coeff_mem_hopfKer_of_map_eq_zero (q : A →ₐc[k] B) {χ : TruncatedWit
     (Deformation.TruncWitt.map_map _ _ _).symm
   rw [e1, e2, e3, h0, map_zero, add_zero] at h
   have := congrArg (TruncatedWittVector.coeff i) h
-  simp only [Deformation.TruncWitt.coeff_map, RingHom.coe_comp, Function.comp_apply] at this
+  simp only [Deformation.TruncWitt.coeff_map, Function.comp_apply] at this
   exact this
 
 theorem comp_apply_eq_algebraMap_counit {A' : Type x} [CommRing A'] [HopfAlgebra k A']
@@ -165,7 +170,7 @@ theorem solution
         Deformation.DieudonneModule.of_injective n (by rw [hy, map_zero])
       have h0' : Deformation.TruncWitt.map (q : A →ₐ[k] B).toRingHom (χ : TruncatedWittVector p n A) = 0 := by
         have := congrArg Subtype.val h0
-        simpa [Deformation.coe_wittHomMap] using this
+        simpa using this
 
       obtain ⟨Q, _, _, _, _, π', ι, hπ', hι, hιπ, hΔ, hS⟩ :=
         HopfAlgebra.exists_hopfAlgebra_surjective_injective_comp_eq_and_comul_mem_and_antipode_mem
@@ -178,7 +183,7 @@ theorem solution
         congr 1
         ext x
         simp only [Set.mem_image, SetLike.mem_coe, RingHom.mem_ker, Bialgebra.counitAlgHom_apply,
-          Set.mem_setOf_eq, AlgHom.mem_range]
+          Set.mem_setOf_eq]
         constructor
         · rintro ⟨a, ha, rfl⟩
           refine ⟨⟨a, rfl⟩, ?_⟩

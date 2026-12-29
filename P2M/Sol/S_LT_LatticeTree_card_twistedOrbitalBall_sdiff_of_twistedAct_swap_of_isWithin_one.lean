@@ -1,7 +1,12 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_twistedFixedVertexSet_eq_empty_and_twistedOrbitalBall_eq_of_twistedAct_swap
-import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_or_isWithin_and_card_eq_of_isWithin_one
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_twistedFixedVertexSet_eq_empty_and_twistedOrbitalBall_eq_of_twistedAct_swap
+public import Theorems.Thm_LT_LatticeTree_finite_setOf_isWithin_or_isWithin_and_card_eq_of_isWithin_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_card_twistedOrbitalBall_sdiff_of_twistedAct_swap_of_isWithin_one
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem solution
   · rcases r with _ | s
     ·
       have h5 := (hL5 0).2.2
-      simp only [Nat.mul_zero, Nat.zero_add] at h5 ⊢
+      simp only [Nat.mul_zero] at h5 ⊢
       rw [twistedOrbitalBall_zero, (hL5 0).1, Set.diff_empty, h5]
       refine ⟨(hL6 0).1, ?_⟩
       rw [(hL6 0).2]

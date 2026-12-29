@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_schemeNsmul_comp_negMor
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_schemeNsmul_comp_negMor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe
 
 set_option autoImplicit false

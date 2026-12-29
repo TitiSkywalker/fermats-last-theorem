@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagZ_mul_scalarPi_zpow_eq_sum_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isLocalZeta30ConvergentAbove_and_dual_of_isGL3PsiWhittakerFn
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagZ_mul_scalarPi_zpow_eq_sum_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isLocalZeta30ConvergentAbove_and_dual_of_isGL3PsiWhittakerFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_polynomial_mul_localZeta30_eq_and_dual_of_isGL3PsiWhittakerFn
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -391,7 +395,7 @@ private theorem coe_iotaGL_diagUnitGL2 (u : (v.adicCompletion ℚ)ˣ) :
     ((iotaGL (diagUnitGL2 u) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       Matrix.diagonal ![(u : v.adicCompletion ℚ), 1, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem iotaGL_diagUnitGL2_mul_of_diagonal (u : (v.adicCompletion ℚ)ˣ) (t : LocalGL3 v)
     (d : Fin 3 → v.adicCompletion ℚ) (ht : (t : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) = Matrix.diagonal d) :
@@ -407,14 +411,14 @@ private theorem iotaGL_diagUnitGL2_mem_localMaximalCompact3 (u : (v.adicCompleti
   have hinv : (iotaGL (diagUnitGL2 u))⁻¹ = (iotaGL (diagUnitGL2 u⁻¹) : LocalGL3 v) := by
     rw [← diagHom_apply, ← diagHom_apply, map_inv, map_inv]
   rw [mem_localMaximalCompact3_iff, hinv, coe_iotaGL_diagUnitGL2, coe_iotaGL_diagUnitGL2]
-  constructor <;> intro i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hu]
+  constructor <;> intro i j <;> fin_cases i <;> fin_cases j <;> simp [hu]
 
 private theorem torus_mul_upperUnipotent3 (u : (v.adicCompletion ℚ)ˣ) (x y z : v.adicCompletion ℚ) :
     iotaGL (diagUnitGL2 u) * upperUnipotent3 x y z =
       upperUnipotent3 ((u : v.adicCompletion ℚ) * x) y ((u : v.adicCompletion ℚ) * z) * iotaGL (diagUnitGL2 u) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, upperUnipotent3, diagUnitGL2, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [embedMat2, diagUnitGL2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem iotaGL_diagUnitGL2_mul (u a : (v.adicCompletion ℚ)ˣ) :
     (iotaGL (diagUnitGL2 (u * a)) : LocalGL3 v) = iotaGL (diagUnitGL2 u) * iotaGL (diagUnitGL2 a) := by
@@ -426,7 +430,7 @@ private theorem diagonal_mul_u12 (t : LocalGL3 v) (d : Fin 3 → v.adicCompletio
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, ht]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
   ring
 
 private
@@ -442,7 +446,7 @@ theorem entriesLE_u12_sub_one {x : v.adicCompletion ℚ} {e : WithZero (Multipli
     EntriesLE v (((upperUnipotent3 x 0 0 : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) e := by
   intro i j
   rw [Matrix.sub_apply]
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx]
+  fin_cases i <;> fin_cases j <;> simp [hx]
 
 private
 theorem u12_mem_principalCongruence3 {m : ℕ} {x : v.adicCompletion ℚ} (hx : Valued.v x ≤ WithZero.exp (-(m : ℤ))) :
@@ -451,16 +455,16 @@ theorem u12_mem_principalCongruence3 {m : ℕ} {x : v.adicCompletion ℚ} (hx : 
     hx.trans ((WithZero.exp_le_exp.mpr (show (-(m : ℤ)) ≤ 0 by omega)).trans_eq WithZero.exp_zero)
   refine ⟨(mem_localMaximalCompact3_iff (R := 𝓞 ℚ) (K := ℚ) (v := v)).mpr ⟨fun i j => ?_, fun i j => ?_⟩,
     entriesLE_u12_sub_one v hx⟩
-  · fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx1]
+  · fin_cases i <;> fin_cases j <;> simp [hx1]
   · rw [u12_inv]
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hx1]
+    fin_cases i <;> fin_cases j <;> simp [hx1]
 
 private theorem entriesLE_diagUnit_sub_one (u : (v.adicCompletion ℚ)ˣ) {e : WithZero (Multiplicative ℤ)}
     (huM : Valued.v ((u : v.adicCompletion ℚ) - 1) ≤ e) :
     EntriesLE v (((iotaGL (diagUnitGL2 u) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) e := by
   intro i j
   rw [Matrix.sub_apply, coe_iotaGL_diagUnitGL2]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, huM]
+  fin_cases i <;> fin_cases j <;> simp [huM]
 
 private theorem iotaGL_diagUnitGL2_mem_principalCongruence3 (u : (v.adicCompletion ℚ)ˣ) (M : ℕ)
     (hu1 : Valued.v (u : v.adicCompletion ℚ) = 1)
@@ -1012,7 +1016,7 @@ private theorem scalingDiag_mul_upperUnipotent3 (t : (v.adicCompletion ℚ)ˣ) (
       upperUnipotent3 ((t : v.adicCompletion ℚ) * x) ((t : v.adicCompletion ℚ) * y)
         ((t : v.adicCompletion ℚ) * t * z) * scalingDiag v t := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalingDiag, upperUnipotent3, Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [scalingDiag, Matrix.mul_apply, Matrix.diagonal]
   ring
 
 private theorem iotaGL_diagUnitGL2_mul_scalingDiag (a t : (v.adicCompletion ℚ)ˣ) :
@@ -1133,7 +1137,7 @@ private noncomputable def unitsExt {K : Type*} [GroupWithZero K] {X : Type*} [Ze
 
 private theorem unitsExt_coe {K : Type*} [GroupWithZero K] {X : Type*} [Zero X] (G : Kˣ → X) (u : Kˣ) :
     unitsExt G (u : K) = G u := by
-  simp [unitsExt, u.ne_zero]
+  simp [unitsExt]
 
 private theorem unitsExt_of_ne_zero {K : Type*} [GroupWithZero K] {X : Type*} [Zero X] (G : Kˣ → X) {x : K}
     (hx : x ≠ 0) : unitsExt G x = G (Units.mk0 x hx) := by
@@ -1853,7 +1857,7 @@ private theorem coe_lowerUnipotent21_inv (x : v.adicCompletion ℚ) :
 private
 theorem continuous_lowerUnipotent21 : Continuous fun x : v.adicCompletion ℚ => (lowerUnipotent21 x : LocalGL3 v) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · simp only [Function.comp_def, lowerUnipotent21_coe]
+  · simp only [Function.comp_def]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · simp_rw [coe_lowerUnipotent21_inv]
@@ -2062,7 +2066,7 @@ private theorem diagonal_mul_u23 (t : LocalGL3 v) (d : Fin 3 → v.adicCompletio
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, ht]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
   ring
 
 private
@@ -2078,7 +2082,7 @@ theorem entriesLE_u23_sub_one {y : v.adicCompletion ℚ} {e : WithZero (Multipli
     EntriesLE v (((upperUnipotent3 0 y 0 : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) e := by
   intro i j
   rw [Matrix.sub_apply]
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hy]
+  fin_cases i <;> fin_cases j <;> simp [hy]
 
 private
 theorem u23_mem_principalCongruence3 {m : ℕ} {y : v.adicCompletion ℚ} (hy : Valued.v y ≤ WithZero.exp (-(m : ℤ))) :
@@ -2087,9 +2091,9 @@ theorem u23_mem_principalCongruence3 {m : ℕ} {y : v.adicCompletion ℚ} (hy : 
     hy.trans ((WithZero.exp_le_exp.mpr (show (-(m : ℤ)) ≤ 0 by omega)).trans_eq WithZero.exp_zero)
   refine ⟨(mem_localMaximalCompact3_iff (R := 𝓞 ℚ) (K := ℚ) (v := v)).mpr ⟨fun i j => ?_, fun i j => ?_⟩,
     entriesLE_u23_sub_one v hy⟩
-  · fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hy1]
+  · fin_cases i <;> fin_cases j <;> simp [hy1]
   · rw [u23_inv]
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, hy1]
+    fin_cases i <;> fin_cases j <;> simp [hy1]
 
 private theorem whittaker_diag_eq_zero_of_large_second {ψ : AddChar (v.adicCompletion ℚ) ℂ} {W : LocalGL3 v → ℂ}
     (hW : IsGL3PsiWhittakerFn ψ W) {m : ℕ} (hWm : ∀ u ∈ principalCongruence3 v m, ∀ h, W (h * u) = W h)

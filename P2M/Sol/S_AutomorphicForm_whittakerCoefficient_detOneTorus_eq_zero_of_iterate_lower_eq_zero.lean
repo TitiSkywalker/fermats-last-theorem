@@ -1,17 +1,22 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlow_of_continuous_archDerivAt
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
-import Theorems.Thm_NumberField_AdelicLevel_diagOne_mul_archRealGLAt_unipotent_eq_and_stdAddChar_single_half
-import Theorems.Thm_AutomorphicForm_iterate_raise_iterate_lower_eq_smul_of_archCasimirAt_eq_smul
-import Theorems.Thm_LanglandsTunnell_eq_zero_of_deriv_eq_div_add_mul_of_re_pos_of_isBigO_pow
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_whittakerCoefficient_archFlow_of_continuous_archDerivAt
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
+public import Theorems.Thm_NumberField_AdelicLevel_diagOne_mul_archRealGLAt_unipotent_eq_and_stdAddChar_single_half
+public import Theorems.Thm_AutomorphicForm_iterate_raise_iterate_lower_eq_smul_of_archCasimirAt_eq_smul
+public import Theorems.Thm_LanglandsTunnell_eq_zero_of_deriv_eq_div_add_mul_of_re_pos_of_isBigO_pow
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_detOneTorus_eq_zero_of_iterate_lower_eq_zero
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ private theorem diagSign_mul_unipotent (ε : ℝ) (hε0 : ε ≠ 0) (x : ℝ) :
   ext i j
   simp only [Units.val_mul, unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 omit [NumberField F] in
 
@@ -68,7 +73,7 @@ private theorem splitTorus_mul_unipotent (s x : ℝ) :
   have h2 : Real.exp (2 * s) * x * Real.exp (-s) = Real.exp s * x := by
     rw [show (2 : ℝ) * s = s + s by ring, Real.exp_add, Real.exp_neg]; field_simp
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h2]
+    simp [Matrix.mul_apply, h2]
 
 private abbrev pins (D : Set (AdelicGL2 (𝓞 F) F)) :=
   productionPinsOf F D (fun N => levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F) (fun v => heckeGen (𝓞 F) F v) (adelicBox F)
@@ -81,7 +86,7 @@ private theorem W_smul (D : Set (AdelicGL2 (𝓞 F) F)) (c : ℂ) (x : AdelicGL2
   letI := (pins (F := F) D).nS
   show (∫ u, (c • x) (unipotentGL2 u * g) * _ ∂(pins D).ν) = c * ∫ u, x (unipotentGL2 u * g) * _ ∂(pins D).ν
   rw [← integral_const_mul]
-  congr 1; funext u; simp only [Pi.smul_apply, smul_eq_mul]; ring
+  congr 1; funext u; simp only [Pi.smul_apply]; ring
 
 attribute [local instance] NumberField.AdelicHaar.adeleBorel NumberField.AdelicHaar.borelSpace_adeleBorel
   NumberField.AdelicHaar.isAddHaarMeasure_adelicAddHaar
@@ -288,7 +293,7 @@ private theorem hasDerivAt_φ {x : AdelicGL2 (𝓞 F) F → ℂ} (hx : Reg hw x)
     exact h
   have h3 : HasDerivAt (fun t : ℝ => Real.log t / 2) (t⁻¹ / 2) t := (Real.hasDerivAt_log ht.ne').div_const 2
   have h4 := h2.scomp t h3
-  simp [Function.comp_def, φ, hs₀] at h4 ⊢
+  simp [Function.comp_def, hs₀] at h4 ⊢
   exact h4
 
 private theorem φ_E (hg₀ : archComponent F w (glArch (𝓞 F) F g₀) = 1) {x : AdelicGL2 (𝓞 F) F → ℂ} (hx : Reg hw x) {t : ℝ} (ht : 0 < t) :
@@ -331,7 +336,7 @@ private theorem point_eq {t : ℝ} (ht : 0 < t) :
     have hexp' : Real.exp (-(Real.log t / 2)) = (Real.sqrt t)⁻¹ := by rw [Real.exp_neg, hexp]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, splitTorusGL2, hexp, hexp']
+      simp [Matrix.mul_apply, splitTorusGL2, hexp, hexp']
   rw [archRealLiftAt_of_det_ne_zero hw hdet, hM, g₁, map_mul, mul_assoc]
 
 end Torus

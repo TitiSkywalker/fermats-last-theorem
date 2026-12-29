@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_connectedComponentIn_compl_inter_eq_of_isClosed_of_union_eq_univ
 
 set_option autoImplicit false
@@ -13,7 +19,7 @@ theorem solution
     exact hx
   have hdiff : A \ B = A ∩ (A ∩ B)ᶜ := by
     ext x
-    simp only [Set.mem_diff, Set.mem_inter_iff, Set.mem_compl_iff, not_and]
+    simp only [Set.mem_diff, Set.mem_inter_iff, Set.mem_compl_iff]
     tauto
   have heU : e ∈ (A ∩ B)ᶜ := fun h => he.2 h.2
   apply Set.Subset.antisymm

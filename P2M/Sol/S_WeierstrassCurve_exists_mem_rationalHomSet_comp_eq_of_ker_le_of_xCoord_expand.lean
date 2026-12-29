@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
-import Theorems.Thm_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
-import Theorems.Thm_WeierstrassCurve_exists_frobenius_comp_rational_of_comp_eq_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_Polynomial_isCoprime_and_wronskian_ne_zero_comp_of_wronskian_ne_zero
+public import Theorems.Thm_Polynomial_exists_frobenius_iterate_eq_rational_of_comp_rational_eq_rational
+public import Theorems.Thm_WeierstrassCurve_exists_frobenius_comp_rational_of_comp_eq_of_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_xCoord_expand
 
 open Polynomial
@@ -369,7 +372,7 @@ theorem finite_fibre_pt (W : WeierstrassCurve k) (c : k) :
       rfl
   refine hfin.subset ?_
   rintro P ⟨y, h, rfl⟩
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion]
   exact ⟨y, h.left, h, rfl⟩
 
 theorem not_const_abscissa {W₁ W₃ : WeierstrassCurve k} [W₁.IsElliptic] [W₃.IsElliptic]
@@ -471,7 +474,7 @@ theorem some_eq_of_x_eq {W : WeierstrassCurve k} {x₁ x₂ y : k} (h : W.toAffi
 omit [IsAlgClosed k] [DecidableEq k] [Fact p.Prime] [CharP k p] in
 
 theorem evalEvalBC_self (P : k[X][Y]) (x y : k) : evalEvalBC k P x y = P.evalEval x y := by
-  simp [evalEvalBC, Algebra.algebraMap_self, Polynomial.map_id]
+  simp [evalEvalBC, Algebra.algebraMap_self]
 
 section MainProof
 

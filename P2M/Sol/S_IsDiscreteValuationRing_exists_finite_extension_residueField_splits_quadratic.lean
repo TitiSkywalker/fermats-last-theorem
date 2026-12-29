@@ -1,6 +1,11 @@
-import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_IsLocalRing_exists_fin_points_dvr_iInf_ker_eq_bot
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finite_extension_residueField_splits_quadratic
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ theorem exists_root_quadratic (x : K) (f : k[X]) (hf : f.Monic) (hf2 : f.natDegr
       have hw := FiniteField.pow_card w
       rw [hcardE] at hw
       have := congrArg ((↑) : k⟮x⟯ → K) hw
-      simpa using this
+      exact this
 
     by_contra hno
     push Not at hno

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_locallyOfFiniteType_and_quasiCompact_of_finite_openCover
 
 universe u
@@ -18,7 +24,7 @@ theorem solution
     let 𝒰 : J.OpenCover := Scheme.Cover.mkOfCovers (Fin n) (fun _ ↦ X) cov
       (fun x ↦ by
         have hx : x ∈ ⋃ i, Set.range (cov i).base := hcov ▸ Set.mem_univ x
-        simpa [Set.mem_iUnion, Set.mem_range] using hx)
+        simpa [Set.mem_range] using hx)
       (fun j ↦ hoi j)
     exact IsZariskiLocalAtSource.of_openCover 𝒰 (fun i ↦ by
       show LocallyOfFiniteType (cov i ≫ σ)

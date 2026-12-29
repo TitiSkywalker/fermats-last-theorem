@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
-import Theorems.Thm_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdicCompletion_exists_linearMap_forall_val_apply_eq_mk_apply
+public import Theorems.Thm_AdicCompletion_bijective_of_forall_val_apply_eq_mk_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Finite_existsUnique_forall_mkQ_comp_eq_of_forall_factor_comp_eq
 
 set_option autoImplicit false

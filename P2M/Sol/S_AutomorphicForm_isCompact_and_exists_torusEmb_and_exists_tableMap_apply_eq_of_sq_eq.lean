@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isCompact_and_exists_torusEmb_and_exists_tableMap_apply_eq_of_sq_eq
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ theorem solution
       simp [P] at h2
     refine ((Polynomial.finite_setOf_isRoot hP).image (fun z => (z, σ - z))).subset ?_
     rintro ⟨u, t⟩ hut
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Prod.ext_iff, B] at hut
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, Prod.ext_iff] at hut
     obtain ⟨e1, e2⟩ := hut
     have hσ : u + t = σ := by
       simp only [σ]

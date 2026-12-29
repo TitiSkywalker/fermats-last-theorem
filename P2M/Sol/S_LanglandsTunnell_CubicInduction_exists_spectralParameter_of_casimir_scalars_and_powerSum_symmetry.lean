@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_spectralParameter_of_casimir_scalars_and_powerSum_symmetry
 
 set_option autoImplicit false
@@ -44,12 +50,12 @@ theorem solution
     set s₃ : ℂ := x * y * z with hs₃
     have hexp : (X - C x) * (X - C y) * (X - C z) = (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]) := by
       rw [hs₁, hs₂, hs₃]; simp only [map_add, map_mul]; ring
-    have hf2 : f.coeff 2 = -e₁ := by simp [f, coeff_X_pow, coeff_C_mul]
-    have hf1 : f.coeff 1 = e₂ := by simp [f, coeff_X_pow, coeff_C_mul]
-    have hf0 : f.coeff 0 = -e₃ := by simp [f, coeff_X_pow, coeff_C_mul]
-    have hg2 : (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]).coeff 2 = -s₁ := by simp [coeff_X_pow, coeff_C_mul]
-    have hg1 : (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]).coeff 1 = s₂ := by simp [coeff_X_pow, coeff_C_mul]
-    have hg0 : (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]).coeff 0 = -s₃ := by simp [coeff_X_pow, coeff_C_mul]
+    have hf2 : f.coeff 2 = -e₁ := by simp [f, coeff_X_pow]
+    have hf1 : f.coeff 1 = e₂ := by simp [f, coeff_C_mul]
+    have hf0 : f.coeff 0 = -e₃ := by simp [f, coeff_C_mul]
+    have hg2 : (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]).coeff 2 = -s₁ := by simp [coeff_C_mul]
+    have hg1 : (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]).coeff 1 = s₂ := by simp [coeff_C_mul]
+    have hg0 : (X ^ 3 - C s₁ * X ^ 2 + C s₂ * X - C s₃ : ℂ[X]).coeff 0 = -s₃ := by simp [coeff_X_pow]
     have hfg := hprod.trans hexp
     have hv1 : s₁ = e₁ := by
       have h := congrArg (fun g : ℂ[X] => g.coeff 2) hfg
@@ -67,11 +73,11 @@ theorem solution
       have : x ^ 3 + y ^ 3 + z ^ 3 = s₁ ^ 3 - 3 * s₁ * s₂ + 3 * s₃ := by rw [hs₁, hs₂, hs₃]; ring
       rw [this, hv1, hv2, hv3, he₃]; ring
     have hsum1 : (∑ a : Fin 3, (![x, y, z] : Fin 3 → ℂ) a) = x + y + z := by
-      simp [Fin.sum_univ_three, add_assoc]
+      simp [Fin.sum_univ_three]
     have hsum2 : (∑ a : Fin 3, (![x, y, z] : Fin 3 → ℂ) a ^ 2) = x ^ 2 + y ^ 2 + z ^ 2 := by
-      simp [Fin.sum_univ_three, add_assoc]
+      simp [Fin.sum_univ_three]
     have hsum3 : (∑ a : Fin 3, (![x, y, z] : Fin 3 → ℂ) a ^ 3) = x ^ 3 + y ^ 3 + z ^ 3 := by
-      simp [Fin.sum_univ_three, add_assoc]
+      simp [Fin.sum_univ_three]
     have hee : ((![x, y, z] : Fin 3 → ℂ) 0 * (![x, y, z] : Fin 3 → ℂ) 1 + (![x, y, z] : Fin 3 → ℂ) 0 * (![x, y, z] : Fin 3 → ℂ) 2 +
         (![x, y, z] : Fin 3 → ℂ) 1 * (![x, y, z] : Fin 3 → ℂ) 2) = s₂ := by
       rw [hs₂]; simp
@@ -88,11 +94,11 @@ theorem solution
       simp only [Fin.sum_univ_three]; ring
     have hCre := congrArg Complex.re hC
     have hNre := congrArg Complex.re hN
-    simp only [map_add, map_sub, Complex.add_re, Complex.sub_re, Complex.conj_re, Complex.zero_re] at hCre
+    simp only [map_add, Complex.add_re, Complex.sub_re, Complex.conj_re, Complex.zero_re] at hCre
     simp only [Complex.add_re] at hNre
 
     have h2re : ((2 : ℂ) * (∑ a, ν a)).re = 2 * (∑ a, ν a).re := by simp
-    have h3re : ((3 : ℂ) * (∑ a, ν a ^ 2 - 2)).re = 3 * ((∑ a, ν a ^ 2).re - 2) := by simp [Complex.sub_re]
+    have h3re : ((3 : ℂ) * (∑ a, ν a ^ 2 - 2)).re = 3 * ((∑ a, ν a ^ 2).re - 2) := by simp
     have h2e : ((2 : ℂ) * (ν 0 * ν 1 + ν 0 * ν 2 + ν 1 * ν 2)).re = 2 * (ν 0 * ν 1 + ν 0 * ν 2 + ν 1 * ν 2).re := by simp
     have h3' : ((3 : ℂ)).re = 3 := by simp
     rw [h2e] at hNre

@@ -1,9 +1,14 @@
-import Definitions.Def_FreyPackage_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.LinearAlgebra.Determinant
-import Definitions.Def_ExtCitation_AdmissibleExtension
+module
+public import Definitions.Def_FreyPackage_GaloisRep
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.LinearAlgebra.Determinant
+public import Definitions.Def_ExtCitation_AdmissibleExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

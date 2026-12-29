@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Submodule_exists_smul_eq_self_and_smul_mem_torsionBySet_of_torsionBySet_pow_succ_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
 set_option autoImplicit false
 
@@ -34,18 +39,18 @@ theorem solution
     rw [Submodule.mem_torsionBySet_iff, Submodule.mem_torsionBySet_iff]
     refine ⟨fun h a => ?_, fun h a => ?_⟩
     · have := congrArg Subtype.val (h a)
-      simpa using this
-    · exact Subtype.ext (by simpa using h a)
+      exact this
+    · exact Subtype.ext (h a)
   refine ⟨t, fun x hx => ?_, fun x hx => ?_⟩
   · have h2 := ht2 ⟨x, hx⟩
     have h1 := ht1 _ h2
     have := congrArg Subtype.val h1
-    simpa using this
+    exact this
   · constructor
     · intro htx
       have hx' : (⟨x, hx⟩ : ↥N) ∈ Submodule.torsionBySet T ↥N (↑(𝔓 ^ K) : Set T) := by
         have h2 := ht2 ⟨x, hx⟩
-        have heq : t • (⟨x, hx⟩ : ↥N) = ⟨x, hx⟩ := Subtype.ext (by simpa using htx)
+        have heq : t • (⟨x, hx⟩ : ↥N) = ⟨x, hx⟩ := Subtype.ext (htx)
         rwa [heq] at h2
       exact Submodule.mem_iSup_of_mem K ((hmemS K x hx).mp hx')
     · intro hmem
@@ -59,4 +64,4 @@ theorem solution
       have hxk : (⟨x, hx⟩ : ↥N) ∈ S k := (hmemS k x hx).mpr hk
       have h1 := ht1 _ (hSK k hxk)
       have := congrArg Subtype.val h1
-      simpa using this
+      exact this

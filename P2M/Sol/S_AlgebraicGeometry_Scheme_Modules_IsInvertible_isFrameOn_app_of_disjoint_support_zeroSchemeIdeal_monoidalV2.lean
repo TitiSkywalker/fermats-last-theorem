@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPowV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_bijective_smul_of_forall_exists_bijective_smul
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isFrameOn_app_of_disjoint_support_zeroSchemeIdeal_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.Hom.app_smul Scheme.Hom Scheme.Modules.Hom.comp_app Scheme.Opens.ι_appIso Scheme.Modules.Hom Scheme.Hom.image_preimage_eq_opensRange_inf RingedSpace.isUnit_res_basicOpen Scheme.Modules.mapPresheaf_app Scheme Scheme.Modules.Hom.id_app Scheme.Modules.restrict_map Scheme.Opens.topIso_hom Scheme.zeroLocus_span Scheme.mem_zeroLocus_iff Scheme.Modules Scheme.Opens Scheme.IdealSheafData.mem_support_iff_of_mem Scheme.Modules.map_smul Scheme.Opens.opensRange_ι RingedSpace Scheme.IdealSheafData Scheme.Modules.IsInvertible Scheme.Modules.IsFrameOn Scheme.Modules.toUnitSection Scheme.Modules.zeroSchemeIdeal Scheme.Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.Hom.app_smul Hom.id_app Hom Γ Modules.Hom.comp_app Opens.ι_appIso topIso_hom Modules.Hom Hom.image_preimage_eq_opensRange_inf topIso Modules.mapPresheaf_app Modules.Hom.id_app Modules.restrict_map toLocallyRingedSpace Opens.topIso_hom zeroLocus zeroLocus_span mem_zeroLocus_iff Hom.comp_app basicOpen Modules Opens IdealSheafData.mem_support_iff_of_mem Modules.map_smul Opens.opensRange_ι basicOpen_le restrict IdealSheafData Modules.IsInvertible Modules.IsFrameOn Modules.toUnitSection Modules.zeroSchemeIdeal Modules.IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "Hom.app_smul presheaf Hom.comp_app Hom mapPresheaf_app Hom.id_app restrict_map restrict map_smul IsInvertible unitSection smul_unitSection IsFrameOn isFrameOn_unitSection toUnitSection ofUnitSection restrictSection coeff zeroSchemeIdeal bijective_smul_of_forall_exists_bijective_smul IsInvertible.coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "exists_restrict_iso coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2" end AlgebraicGeometry.Scheme.Modules.IsInvertible
@@ -58,7 +63,7 @@ lemma app_map {M N : X.Modules} (φ : M ⟶ N) {W' W : X.Opens} (i : W' ⟶ W) (
     φ.app W' (M.presheaf.map i.op m) = N.presheaf.map i.op (φ.app W m) := by
   have hnat := φ.mapPresheaf.naturality i.op
   have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
+  simp only [Scheme.Modules.mapPresheaf_app] at hx
   exact hx
 
 def Q (M : X.Modules) (σ : Γ(M, ⊤)) (W : X.Opens) : Prop :=

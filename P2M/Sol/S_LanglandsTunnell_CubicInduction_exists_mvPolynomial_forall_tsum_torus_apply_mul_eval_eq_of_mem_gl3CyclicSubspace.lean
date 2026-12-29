@@ -1,21 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
-import Theorems.Thm_Polynomial_exists_mvPolynomial_forall_hasSum_torusWeight_mul_eq_of_separated_recurrence
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomial_sum_coeff_smul_rightTranslate_pow_mem_span_radical_of_admissible
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_torus_eq_zero_of_mem_span_radical_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_Polynomial_exists_mvPolynomial_forall_hasSum_torusWeight_mul_eq_of_separated_recurrence
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.Instances.Matrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mvPolynomial_forall_tsum_torus_apply_mul_eval_eq_of_mem_gl3CyclicSubspace
 attribute [-simp] LanglandsTunnell.CubicInduction.diagonal3_coe LanglandsTunnell.CubicInduction.halfModulus3_one LanglandsTunnell.CubicInduction.torusChar3_one
 
@@ -127,7 +128,7 @@ theorem commute_iotaGL_scalarPi_upper12 (π : K) (hπ : π ≠ 0) (x : K) :
     Commute (iotaGL (UnramifiedWhittaker.scalarPi π hπ)) (upperUnipotent3 x 0 0 : GL (Fin 3) K) := by
   unfold Commute SemiconjBy
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, upperUnipotent3_coe, UnramifiedWhittaker.scalarPi,
+  simp only [Units.val_mul, coe_iotaGL, UnramifiedWhittaker.scalarPi,
     Matrix.GeneralLinearGroup.mkOfDetNeZero]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
@@ -136,7 +137,7 @@ theorem commute_iotaGL_diagUnitGL2_upper23 (w : Kˣ) (x : K) :
     Commute (iotaGL (diagUnitGL2 w)) (upperUnipotent3 0 x 0 : GL (Fin 3) K) := by
   unfold Commute SemiconjBy
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -144,10 +145,10 @@ theorem iotaGL_scalarPi_mul_upper23 (π : K) (hπ : π ≠ 0) (x : K) :
     iotaGL (UnramifiedWhittaker.scalarPi π hπ) * upperUnipotent3 0 x 0 =
       upperUnipotent3 0 (π * x) 0 * iotaGL (UnramifiedWhittaker.scalarPi π hπ) := by
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, upperUnipotent3_coe, UnramifiedWhittaker.scalarPi,
+  simp only [Units.val_mul, coe_iotaGL, UnramifiedWhittaker.scalarPi,
     Matrix.GeneralLinearGroup.mkOfDetNeZero]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem semiconj_pow_aux {G : Type*} [Group G] (s : G) (n : K → G) (π : K)
     (h : ∀ x, s * n x = n (π * x) * s) : ∀ (k : ℕ) (x : K), s ^ k * n x = n (π ^ k * x) * s ^ k := by
@@ -272,7 +273,7 @@ theorem sum_reverse_coeff_mul_eq_zero (A : ℤ → ℂ) (C : Polynomial ℂ) (N�
     omega
   rw [sum_subset hsub (fun j _ hj => by
     have hj' : C.reverse.natDegree < j := by
-      simp only [mem_range, not_lt] at hj; omega
+      simp only [mem_range] at hj; omega
     rw [coeff_eq_zero_of_natDegree_lt hj', zero_mul])]
 
   have hterm : ∀ j ∈ range (d + 1), C.reverse.coeff j * A (x - j) = C.coeff (d - j) * A (x - j) := by
@@ -317,7 +318,7 @@ theorem rational_of_recurrences (A : ℤ × ℤ → ℂ) (N₁ : ℤ)
         (fun n₁ hn₁ => hrec₁ n₁ _ hn₁) (N₁ + m₁) (by
           have : ((N₀ - N₁).toNat : ℤ) ≥ N₀ - N₁ := Int.self_le_toNat _
           push_cast at h1 ⊢; omega)
-      simpa using this
+      exact this
     calc ∑ i ∈ range (C₁.reverse.natDegree + 1), ∑ l ∈ range (C₂.reverse.natDegree + 1),
           C₁.reverse.coeff i * C₂.reverse.coeff l * A (N₁ + (m₁ : ℤ) - (i : ℤ), N₁ + (m₂ : ℤ) - (l : ℤ))
         = ∑ l ∈ range (C₂.reverse.natDegree + 1), C₂.reverse.coeff l *
@@ -332,7 +333,7 @@ theorem rational_of_recurrences (A : ℤ × ℤ → ℂ) (N₁ : ℤ)
         (fun n₂ hn₂ => hrec₂ _ n₂ hn₂) (N₁ + m₂) (by
           have : ((N₀' - N₁).toNat : ℤ) ≥ N₀' - N₁ := Int.self_le_toNat _
           push_cast at h2 ⊢; omega)
-      simpa using this
+      exact this
     calc ∑ i ∈ range (C₁.reverse.natDegree + 1), ∑ l ∈ range (C₂.reverse.natDegree + 1),
           C₁.reverse.coeff i * C₂.reverse.coeff l * A (N₁ + (m₁ : ℤ) - (i : ℤ), N₁ + (m₂ : ℤ) - (l : ℤ))
         = ∑ i ∈ range (C₁.reverse.natDegree + 1), C₁.reverse.coeff i *
@@ -352,9 +353,9 @@ theorem scalarPi_commute_diagUnitGL2 (π : K) (hπ : π ≠ 0) (w : Kˣ) :
     Commute (UnramifiedWhittaker.scalarPi π hπ) (diagUnitGL2 w) := by
   unfold Commute SemiconjBy
   apply Units.ext
-  simp only [Units.val_mul, coe_diagUnitGL2, UnramifiedWhittaker.scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp only [Units.val_mul, coe_diagUnitGL2, UnramifiedWhittaker.scalarPi]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem torus_mul_T₁ (π : K) (hπ : π ≠ 0) (n₁ n₂ : ℤ) (i : ℕ) :
     iotaGL (UnramifiedWhittaker.scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) *

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_exists_index_forall_mem_range_compInf_of_not_le
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -81,7 +86,7 @@ theorem xpt_mem_T_iff (Q : PrimeSpectrum (A p)) : xpt p Q ∈ T p ↔ (p : A p) 
   constructor
   · intro h
     have : (p : ℤ) ∈ Ideal.comap (algebraMap ℤ (A p)) Q.asIdeal := by rw [h]; exact Ideal.mem_span_singleton_self _
-    simpa [Ideal.mem_comap] using this
+    simpa using this
   · intro h
     symm
     refine (Int.ideal_span_isMaximal_of_prime p).eq_of_le (Ideal.IsPrime.ne_top inferInstance) ?_
@@ -357,7 +362,7 @@ theorem solution
   have hii' : i = i' := by
     have h1 : xpt p ⟨P i, hP i⟩ = xpt p ⟨P i', hP i'⟩ := by
       rw [← hiK, ← hi', fk_ηInf_eq p 𝔛 (hP := hP) hmin hne k]
-    have h2 : P i = P i' := by simpa using congrArg PrimeSpectrum.asIdeal (xpt_injective p h1)
+    have h2 : P i = P i' := congrArg PrimeSpectrum.asIdeal (xpt_injective p h1)
     by_contra hc
     apply hne
     fin_cases i <;> fin_cases i' <;> simp_all

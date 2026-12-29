@@ -1,11 +1,15 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_godementSection_mul_tprod_eq_mul_prod_localZeta_of_mem_adelicMaximalCompact
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -87,9 +91,9 @@ theorem sigmaT_insert (hF : Summable fun k : ι →₀ ℕ => ‖mono a k‖) {T
     refine tsum_congr fun k => ?_
     simp only [hG1, Finset.forall_mem_insert, and_comm]
   have hG1s : Summable G1 := by
-    simpa [hG1] using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i = 0)
+    simpa using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i = 0)
   have hG2s : Summable G2 := by
-    simpa [hG2] using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i ≠ 0)
+    simpa using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k i ≠ 0)
   set φ : (ι →₀ ℕ) → (ι →₀ ℕ) := fun k => k + single i 1 with hφ
   have hφinj : Function.Injective φ := add_left_injective (single i 1)
   have hsupp : Function.support G2 ⊆ Set.range φ := by
@@ -136,7 +140,7 @@ theorem sigmaT_eq_prod_mul (hF : Summable fun k : ι →₀ ℕ => ‖mono a k�
 theorem norm_sigmaT_sub_one_le (hF : Summable fun k : ι →₀ ℕ => ‖mono a k‖) (T : Finset ι) :
     ‖sigmaT a T - 1‖ ≤ (∑' i, if i ∈ T then 0 else ‖a i‖) * ∑' k, ‖mono a k‖ := by
   set R : (ι →₀ ℕ) → ℂ := fun k => if (∀ j ∈ T, k j = 0) ∧ k ≠ 0 then mono a k else 0 with hR
-  have hRs : Summable R := by simpa [hR] using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k ≠ 0)
+  have hRs : Summable R := by simpa using summable_restrict hF (fun k => (∀ j ∈ T, k j = 0) ∧ k ≠ 0)
   have hRn : Summable fun k => ‖R k‖ := by
     refine Summable.of_norm_bounded hF fun k => ?_
     simp only [hR, norm_norm]
@@ -208,7 +212,7 @@ theorem tendsto_sigmaT (hF : Summable fun k : ι →₀ ℕ => ‖mono a k‖) :
     refine tsum_congr fun i => ?_
     by_cases hi : i ∈ T
     · rw [if_pos hi, Set.indicator_of_notMem (by simpa using hi)]
-    · rw [if_neg hi, Set.indicator_of_mem (by simpa using hi)]
+    · rw [if_neg hi, Set.indicator_of_mem (hi)]
   have hbound := htail.mul_const (∑' k, ‖mono a k‖)
   rw [zero_mul] at hbound
   have h0 : Tendsto (fun T : Finset ι => sigmaT a T - 1) atTop (𝓝 0) :=
@@ -232,7 +236,7 @@ theorem tsum_mono_mul_tprod_one_sub (hF : Summable fun k : ι →₀ ℕ => ‖m
   have hprod : Tendsto (fun T : Finset ι => ∏ i ∈ T, (1 - a i)) atTop (𝓝 (∏' i, (1 - a i))) := by
     have h := hmult.hasProd
     rw [HasProd] at h
-    simpa using h
+    exact h
   have h1 : Tendsto (fun T : Finset ι => sigmaT a T) atTop (𝓝 ((∏' i, (1 - a i)) * ∑' k, mono a k)) := by
     have h := hprod.mul_const (∑' k, mono a k)
     refine h.congr fun T => ?_
@@ -412,7 +416,7 @@ theorem continuous_mul_inv (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
   have h1 := continuous_units_of_continuous_val F μ hμk
   have h2 := continuous_units_of_continuous_val F ν hνk
   show Continuous fun x => (μ * ν⁻¹) x
-  simp only [MonoidHom.mul_apply, MonoidHom.inv_apply]
+  simp only [MonoidHom.mul_apply]
   exact h1.mul h2.inv
 
 theorem isUnitaryChar_mul_inv (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
@@ -606,7 +610,7 @@ theorem main
   have hχc : Continuous (μ * ν⁻¹) := continuous_mul_inv F μ ν hμc hνc
   have hχu : IsUnitaryChar (𝓞 F) F (μ * ν⁻¹) := isUnitaryChar_mul_inv F μ ν hμ hν
   have hz : 1 < (2 * s + 1).re := by
-    simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul, sub_zero,
+    simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, sub_zero,
       Complex.one_re]
     linarith
 

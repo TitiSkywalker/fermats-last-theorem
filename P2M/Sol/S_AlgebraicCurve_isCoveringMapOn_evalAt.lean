@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
-import Theorems.Thm_AlgebraicCurve_Place_card_fiber_eq_finrank_adjoin_of_ord_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
+public import Theorems.Thm_AlgebraicCurve_Place_card_fiber_eq_finrank_adjoin_of_ord_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_isCoveringMapOn_evalAt
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul
@@ -152,7 +157,7 @@ theorem exists_hasStrictDerivAt_read {F : Type*} [Field F] [Algebra ℂ F]
       have h4 : Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) P).symm z) f - P.evalAt f
           = (z - extChartAt 𝓘(ℂ, ℂ) P P) * g z := by
         rw [← h3, h2]
-        simp [smul_eq_mul]
+        simp
       linear_combination -h4
     refine eventuallyEq_nhds_of_eventuallyEq_nhdsNE hne ?_
     simp
@@ -228,7 +233,7 @@ theorem eventually_notMem_of_pole
         r < ‖Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) P).symm z) f‖ := by
     have := eventually_nhdsWithin_iff.mp hev1
     filter_upwards [this] with z hz hzne
-    exact hz (by simpa using hzne)
+    exact hz (hzne)
   have hch := (continuousAt_extChartAt (I := 𝓘(ℂ, ℂ)) P).eventually hev2
   filter_upwards [hch, extChartAt_source_mem_nhds (I := 𝓘(ℂ, ℂ)) P] with Q hQ hQs
   rintro ⟨hmem, hval⟩
@@ -240,7 +245,7 @@ theorem eventually_notMem_of_pole
     have hgt := hQ hne
     rw [PartialEquiv.left_inv _ hQs] at hgt
     have hle : ‖Place.evalAt Q f‖ ≤ r := by
-      simpa [Complex.dist_eq, Metric.mem_closedBall] using hr hval
+      simpa [Complex.dist_eq] using hr hval
     exact absurd hgt (not_lt.mpr hle)
 
 theorem isClosedMap_evalAt_subtype [CompactSpace (Place ℂ F)]
@@ -552,7 +557,7 @@ theorem read_sub_eventuallyEq' (v w : Place ℂ F)
       by_contra hPD
       refine hP (P.mem_of_ord_nonneg hf0 ?_)
       have hz : D P = 0 := by
-        simpa [Finsupp.mem_support_iff, not_not] using hPD
+        simpa [not_not] using hPD
       have := hD P
       omega
     rw [← isClosed_compl_iff]
@@ -763,7 +768,7 @@ theorem finite_critical [CompactSpace (Place ℂ F)]
   have hevm : (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) g)
       =ᶠ[nhdsWithin z₀ {z₀}ᶜ] (fun z => (z - z₀) ^ m * h z) := by
     refine hev.mono fun z hz => ?_
-    simpa [smul_eq_mul] using hz
+    simpa using hz
   obtain ⟨O₁, hO₁, hO₁open, hO₁mem⟩ := eventually_nhds_iff.mp
     (eventually_nhdsWithin_iff.mp hevm)
   obtain ⟨O₂, hO₂, hO₂open, hO₂mem⟩ := eventually_nhds_iff.mp
@@ -852,7 +857,7 @@ theorem transcendental_adjoin_self {f : F}
     (IntermediateField.val (IntermediateField.adjoin ℂ ({f} : Set F)))
     ⟨f, IntermediateField.mem_adjoin_simple_self ℂ f⟩ p
   rw [hp, map_zero] at h2
-  simpa using h2
+  exact h2
 
 theorem generator_adjoin (f : F) :
     ∀ y : ↥(IntermediateField.adjoin ℂ ({f} : Set F)), ∃ pn pd : ℂ[X],
@@ -956,13 +961,13 @@ theorem exists_oph
     intro P; simp [extChartAt]
   have hchartsymm : ∀ z : ℂ,
       (extChartAt 𝓘(ℂ, ℂ) e.1).symm z = (chartAt ℂ e.1).symm z := by
-    intro z; simp [extChartAt]
+    intro z; simp
 
   have hsrc₁ : ∀ P : ↥SOp, P ∈ ψ.source → (P : Place ℂ F) ∈ (chartAt ℂ e.1).source := by
     intro P hP
     have h1 : P ∈ φ₁.source := (OpenPartialHomeomorph.trans_source φ₁ ψ₂) ▸ hP |>.1
     rw [hφ₁] at h1
-    simpa [OpenPartialHomeomorph.subtypeRestr_source] using h1
+    simpa using h1
   have hagree : ∀ P : ↥SOp, P ∈ ψ.source →
       ψ P = Place.evalAt (P : Place ℂ F) f := by
     intro P hP

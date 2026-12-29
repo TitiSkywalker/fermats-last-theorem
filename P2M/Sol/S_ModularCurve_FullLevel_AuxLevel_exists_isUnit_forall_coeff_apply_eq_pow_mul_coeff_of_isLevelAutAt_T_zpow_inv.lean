@@ -1,15 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_isUnit_forall_coeff_apply_eq_pow_mul_coeff_of_isLevelAutAt_T_zpow_inv
 
 set_option autoImplicit false
@@ -28,20 +34,20 @@ namespace PU1P3
 noncomputable abbrev U (v : ℝ) : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.upperRightHom v
 
 theorem U_apply (v : ℝ) : ((U v : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![1, v; 0, 1] := by
-  simp [U]
+  simp
 
 theorem det_U (v : ℝ) : (U v).det.val = 1 := by
-  simp [U, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
+  simp [U, Matrix.GeneralLinearGroup.val_det_apply]
 
 theorem U_smul (v : ℝ) (τ : ℍ) : (U v) • τ = v +ᵥ τ := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos (by rw [det_U]; exact one_pos), UpperHalfPlane.coe_vadd]
-  simp [UpperHalfPlane.num, UpperHalfPlane.denom, U_apply]
+  simp [UpperHalfPlane.num, UpperHalfPlane.denom]
   ring
 
 theorem slash_U_apply (f : ℍ → ℂ) (k : ℤ) (v : ℝ) (τ : ℍ) : (f ∣[k] (U v)) τ = f (v +ᵥ τ) := by
   rw [ModularForm.slash_apply, UpperHalfPlane.σ, if_pos (by rw [det_U]; exact one_pos), det_U, U_smul]
-  simp [UpperHalfPlane.denom, U_apply]
+  simp [UpperHalfPlane.denom]
 
 theorem conjElemN_T_zpow_inv (m : ℕ) [NeZero m] (s : ℤ) :
     ModularCurve.FullLevel.conjElemN m (ModularGroup.T ^ s)⁻¹ = U (-(s : ℝ) / (m : ℝ)) := by
@@ -51,7 +57,7 @@ theorem conjElemN_T_zpow_inv (m : ℕ) [NeZero m] (s : ℤ) :
   rw [U_apply]
   simp only [ModularCurve.FullLevel.conjElemN, Matrix.GeneralLinearGroup.val_mkOfDetNeZero,
     ModularGroup.coe_T_zpow]
-  fin_cases i <;> fin_cases j <;> simp [neg_div]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem qExpansion_coeff_slash_U {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (F : ModularForm Γ k)
     (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) (v : ℝ) (n : ℕ) :
@@ -83,7 +89,7 @@ theorem qExpansion_coeff_slash_U {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (F :
     rw [hq τ] at h
     convert h using 1
     funext m
-    simp only [smul_eq_mul, mul_pow]
+    simp only [smul_eq_mul]
     ring
   have hGper : Function.Periodic (G ∘ UpperHalfPlane.ofComplex) 1 := by
     intro w
@@ -185,13 +191,13 @@ theorem coeffMap_twist {S : Type*} [Field S] (φ : R →+* S) (ζ : R) (hζ : ζ
     (hζ' : φ ζ ≠ 0) (x : LaurentSeries R) :
     ModularCurve.coeffMap φ (twist ζ hζ x) = twist (φ ζ) hζ' (ModularCurve.coeffMap φ x) := by
   ext n
-  simp [ModularCurve.coeffMap_coeff, map_zpow₀]
+  simp [map_zpow₀]
 
 theorem coeffMap_injective {S : Type*} [Field S] (φ : R →+* S) :
     Function.Injective (ModularCurve.coeffMap φ) := by
   intro x y h
   ext n
-  exact φ.injective (by simpa [ModularCurve.coeffMap_coeff] using congrArg (fun z => z.coeff n) h)
+  exact φ.injective (by simpa using congrArg (fun z => z.coeff n) h)
 
 end Twist
 
@@ -201,7 +207,7 @@ theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (φ : R �
   rw [ModularCurve.coeffMap_coeff, PowerSeries.coeff_coe, PowerSeries.coeff_coe]
   split_ifs
   · simp
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem coeffMap_coeffEmb_intSeriesC {L : Type*} [Field L] [CharZero L]
     (ι : L →+* ℂ) (p : PowerSeries ℤ) {f : ℍ → ℂ} (hf : ModularCurve.IsIntegralQExp f p) :
@@ -211,7 +217,7 @@ theorem coeffMap_coeffEmb_intSeriesC {L : Type*} [Field L] [CharZero L]
   rw [ModularCurve.intSeriesC, ModularCurve.coeffEmb, coeffMap_ofPowerSeries, coeffMap_ofPowerSeries, ← hf]
   congr 1
   ext n
-  simp [PowerSeries.coeff_map]
+  simp
 
 theorem ofPowerSeries_qExpansion_slash_U {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (F : ModularForm Γ k)
     (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) (v : ℝ) (ζ : ℂ) (hζ0 : ζ ≠ 0)

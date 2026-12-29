@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_monoidHom_ker_eq_typePreserving_and_index_dvd_two
 
 set_option autoImplicit false
@@ -69,7 +75,7 @@ theorem solution
 
   let φ : G →* Multiplicative (ZMod 2) :=
     { toFun := fun g => Multiplicative.ofAdd (Mumford.vertexType 𝒯 w₀ (g • w₀))
-      map_one' := by simp [Mumford.vertexType]
+      map_one' := by simp
       map_mul' := fun g h => by
         rw [← ofAdd_add]
         congr 1

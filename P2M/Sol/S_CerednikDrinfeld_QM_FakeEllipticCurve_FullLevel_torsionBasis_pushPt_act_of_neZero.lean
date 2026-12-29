@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_torsionBasis_pushPt_act_of_neZero
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ theorem sectionAt_pushPt (x : ↥Λ) (P : SchemeHomOver (𝟙 (Spec (CommRingCat
     FakeEllipticCurve.sectionAt (pushPt (E.act x) (E.act_over x) P) k sk =
       pushPt (E.act x) (E.act_over x) (FakeEllipticCurve.sectionAt P k sk) := by
   apply Subtype.ext
-  simp only [FakeEllipticCurve.sectionAt, pushPt, mapPt_coe, schemeHomOverComp_coe, Category.assoc]
+  simp only [FakeEllipticCurve.sectionAt, mapPt_coe, schemeHomOverComp_coe, Category.assoc]
 
 theorem sectionAt_mul (P Q : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f) :
     FakeEllipticCurve.sectionAt (P * Q) k sk = FakeEllipticCurve.sectionAt P k sk * FakeEllipticCurve.sectionAt Q k sk :=

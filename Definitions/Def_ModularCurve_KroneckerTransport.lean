@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -60,7 +66,7 @@ theorem laurentMap_injective {f : R →+* S} (hf : Function.Injective f) :
     Function.Injective (laurentMap f) := by
   intro x y hxy
   ext k
-  exact hf (by simpa using congrArg (fun z => z.coeff k) hxy)
+  exact hf (congrArg (fun z => z.coeff k) hxy)
 
 theorem laurentMap_laurentMap (f : R →+* S) (g : S →+* T) (x : LaurentSeries R) :
     laurentMap g (laurentMap f x) = laurentMap (g.comp f) x := by
@@ -103,11 +109,11 @@ def reduceModBivar (ℓ : ℕ) :
 
 @[simp] theorem reduceModBivar_X (ℓ : ℕ) :
     reduceModBivar ℓ Polynomial.X = Polynomial.X := by
-  simp [reduceModBivar, Polynomial.coe_mapRingHom]
+  simp [reduceModBivar]
 
 @[simp] theorem reduceModBivar_C_X (ℓ : ℕ) :
     reduceModBivar ℓ (Polynomial.C Polynomial.X) = Polynomial.C Polynomial.X := by
-  simp [reduceModBivar, Polynomial.coe_mapRingHom]
+  simp [reduceModBivar]
 
 end ReduceModBivar
 

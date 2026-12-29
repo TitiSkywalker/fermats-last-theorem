@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvFormalGroup_Hom_exists_subst_eq_X_and_coeff_subst_eq_zero_of_not_dvd
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvFormalGroup_Hom_exists_subst_eq_X_and_coeff_subst_eq_zero_of_not_dvd
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_subst_eq_X_and_span_subst_varpi_eq_of_not_and
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -151,7 +156,7 @@ theorem coeff_ev (f : MvPowerSeries (Fin 2) k) (n : ℕ) :
     · have hne : d 0 ≠ n := by
         intro h0
         apply hd
-        ext i; fin_cases i <;> simp [Finsupp.single_apply, h0, h1]
+        ext i; fin_cases i <;> simp [h0, h1]
       show coeff d f • PowerSeries.coeff n ((PowerSeries.X : PowerSeries k) ^ (d 0)) = 0
       rw [PowerSeries.coeff_X_pow, if_neg (Ne.symm hne), smul_zero]
     · rw [map_zero, smul_zero]
@@ -163,7 +168,7 @@ theorem ker_ev : RingHom.ker (ev (k := k)).toRingHom = Ideal.span ({X 1} : Set (
     rw [Ideal.mem_span_singleton, X_dvd_iff]
     intro m hm
     have hm' : m = Finsupp.single 0 (m 0) := by
-      ext i; fin_cases i <;> simp [Finsupp.single_apply, hm]
+      ext i; fin_cases i <;> simp [hm]
     have hf' : ev f = 0 := hf
     rw [hm', ← coeff_ev, hf', map_zero]
   · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]

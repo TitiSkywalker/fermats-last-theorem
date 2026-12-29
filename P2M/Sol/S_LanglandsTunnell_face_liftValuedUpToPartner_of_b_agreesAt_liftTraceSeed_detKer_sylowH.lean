@@ -1,15 +1,21 @@
-import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_LanglandsTunnell_P52Interface
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_TaylorWiles_Primes
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_LanglandsTunnell_P52Interface
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_TaylorWiles_Primes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_face_liftValuedUpToPartner_of_b_agreesAt_liftTraceSeed_detKer_sylowH
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -197,7 +203,7 @@ private theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
 
 private theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
-  ext i j; simp [Matrix.map_apply, red_eq_redc]
+  ext i j; simp [red_eq_redc]
 
 private theorem mem_map_redc_K48_of_det_ne_zero :
     ∀ m : Matrix (Fin 2) (Fin 2) (ZMod 3), m.det ≠ 0 → m ∈ K48.map (·.map redc) := by decide
@@ -598,14 +604,14 @@ private theorem exists_conj_mem_sylowH_or_isRelDegree_three
     (∃ τ : L ≃ₐ[ℚ] L, τ * σ * τ⁻¹ ∈ LanglandsTunnell.sylowH e) ∨ IsRelDegree (LanglandsTunnell.sylowH e) σ 3 := by
   classical
   by_cases h1 : σ ∈ LanglandsTunnell.sylowH e
-  · exact Or.inl ⟨1, by simpa using h1⟩
+  · exact Or.inl ⟨1, h1⟩
   by_cases h2 : e.symm cycU * σ * (e.symm cycU)⁻¹ ∈ LanglandsTunnell.sylowH e
   · exact Or.inl ⟨_, h2⟩
   by_cases h3 : (e.symm cycU)⁻¹ * σ * (e.symm cycU)⁻¹⁻¹ ∈ LanglandsTunnell.sylowH e
   · exact Or.inl ⟨_, h3⟩
   right
   rw [mem_sylowH_iff_mem_redP16] at h1 h2 h3
-  simp only [map_mul, map_inv, inv_inv, MulEquiv.apply_symm_apply, Units.val_mul, val_cycU,
+  simp only [map_mul, map_inv, MulEquiv.apply_symm_apply, Units.val_mul, val_cycU,
     val_cycU_inv] at h2 h3
   have hdet0 : ((e σ : GL (Fin 2) (ZMod 3)) : M₃).det ≠ 0 := by
     rw [← Matrix.GeneralLinearGroup.val_det_apply]

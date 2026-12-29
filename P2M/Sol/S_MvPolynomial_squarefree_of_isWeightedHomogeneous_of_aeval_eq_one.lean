@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_squarefree_of_isWeightedHomogeneous_of_aeval_eq_one
 
 namespace MvPolynomial
@@ -107,7 +113,7 @@ lemma weightedTotalDegree_mul {φ ψ : MvPolynomial σ K} (hφ : φ ≠ 0) (hψ 
   obtain ⟨d, hd⟩ : ∃ d, coeff d (top w φ * top w ψ) ≠ 0 := by
     by_contra h
     push Not at h
-    exact hne (MvPolynomial.ext _ _ (by simpa using h))
+    exact hne (MvPolynomial.ext _ _ (h))
   have hwd : weight w d = weightedTotalDegree w φ + weightedTotalDegree w ψ :=
     ((top_isWeightedHomogeneous w φ).mul (top_isWeightedHomogeneous w ψ)) hd
   rw [← coeff_mul_of_weight_eq w φ ψ hwd] at hd
@@ -161,7 +167,7 @@ lemma isWeightedHomogeneous_of_mul_eq {φ ψ : MvPolynomial σ K} {n : ℕ}
       (weightedHomogeneousComponent w m₁ φ * weightedHomogeneousComponent w m₂ ψ) ≠ 0 := by
     by_contra h'
     push Not at h'
-    exact hne (MvPolynomial.ext _ _ (by simpa using h'))
+    exact hne (MvPolynomial.ext _ _ (h'))
   have hwd : weight w d = m₁ + m₂ :=
     ((weightedHomogeneousComponent_isWeightedHomogeneous (w := w) (n := m₁) (φ := φ)).mul
       (weightedHomogeneousComponent_isWeightedHomogeneous (w := w) (n := m₂) (φ := ψ))) hd
@@ -182,7 +188,7 @@ local notation "𝔴" => (![4, 6] : Fin 2 → ℕ)
 
 lemma weight_fin_two (d : Fin 2 →₀ ℕ) : weight 𝔴 d = 4 * d 0 + 6 * d 1 := by
   rw [weight_apply, Finsupp.sum_fintype _ _ (by simp)]
-  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
 lemma weight_eq_zero_iff (d : Fin 2 →₀ ℕ) : weight 𝔴 d = 0 ↔ d = 0 := by
@@ -216,7 +222,7 @@ lemma isWeightedHomogeneous_int_iff {φ : MvPolynomial (Fin 2) K} {n : ℕ} :
     intro d
     rw [weight_apply, weight_apply, Finsupp.sum_fintype _ _ (by simp),
       Finsupp.sum_fintype _ _ (by simp)]
-    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, smul_eq_mul]
     push_cast
     ring
   constructor
@@ -232,7 +238,7 @@ noncomputable def D : Derivation K (MvPolynomial (Fin 2) K) (MvPolynomial (Fin 2
 
 lemma D_apply (Φ : MvPolynomial (Fin 2) K) :
     D Φ = (-4 * X 1) * pderiv 0 Φ + (-6 * X 0 ^ 2) * pderiv 1 Φ := by
-  simp [D, smul_eq_mul]
+  simp [D]
 
 lemma isWeightedHomogeneous_D {Φ : MvPolynomial (Fin 2) K} {k : ℕ}
     (h : Φ.IsWeightedHomogeneous 𝔴 k) : (D Φ).IsWeightedHomogeneous 𝔴 (k + 2) := by
@@ -241,10 +247,8 @@ lemma isWeightedHomogeneous_D {Φ : MvPolynomial (Fin 2) K} {k : ℕ}
     h.pderiv (by simp)
   have h1 : (pderiv 1 Φ).IsWeightedHomogeneous (fun i => (𝔴 i : ℤ)) ((k : ℤ) - 6) :=
     h.pderiv (by simp)
-  have hX0 : (X 0 : MvPolynomial (Fin 2) K).IsWeightedHomogeneous (fun i => (𝔴 i : ℤ)) 4 := by
-    simpa using isWeightedHomogeneous_X K (fun i => (𝔴 i : ℤ)) 0
-  have hX1 : (X 1 : MvPolynomial (Fin 2) K).IsWeightedHomogeneous (fun i => (𝔴 i : ℤ)) 6 := by
-    simpa using isWeightedHomogeneous_X K (fun i => (𝔴 i : ℤ)) 1
+  have hX0 : (X 0 : MvPolynomial (Fin 2) K).IsWeightedHomogeneous (fun i => (𝔴 i : ℤ)) 4 := isWeightedHomogeneous_X K (fun i => (𝔴 i : ℤ)) 0
+  have hX1 : (X 1 : MvPolynomial (Fin 2) K).IsWeightedHomogeneous (fun i => (𝔴 i : ℤ)) 6 := isWeightedHomogeneous_X K (fun i => (𝔴 i : ℤ)) 1
   have hc4 : (-4 : MvPolynomial (Fin 2) K).IsWeightedHomogeneous (fun i => (𝔴 i : ℤ)) 0 := by
     have h__af := (isWeightedHomogeneous_C (fun i => (𝔴 i : ℤ)) (-4 : K))
     simp at h__af
@@ -298,7 +302,7 @@ lemma compat (hQ : 3 * (θ Q) = P * Q - R) (hR : 2 * (θ R) = P * R - Q ^ 2)
     rw [pderiv_C, pderiv_C, algHom_C, theta_algebraMap]
     simp
   | add p q hp hq =>
-    simp only [map_add, mul_add] at hp hq ⊢
+    simp only [map_add] at hp hq ⊢
     linear_combination hp + hq
   | mul_X p n ih =>
     fin_cases n
@@ -580,7 +584,7 @@ theorem main {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ] (h5 : 5 ≤ ℓ)
     rw [← hA1]
     exact map_dvd ε hπA
   have hc0 := congrArg PowerSeries.constantCoeff hc
-  simp only [map_zero, map_sub, map_mul, map_natCast, map_ofNat, PowerSeries.constantCoeff_X,
+  simp only [map_zero, map_sub, map_mul, map_natCast, PowerSeries.constantCoeff_X,
     zero_mul, mul_zero, hP0, mul_one, zero_sub, zero_eq_neg] at hc0
   rcases mul_eq_zero.1 hc0 with h | h
   · exact hneK d hd0 hdℓ h

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem solution
       refine ⟨n, ?_⟩
       have := Ideal.pow_mem_pow hx n
       rw [hn] at this
-      simpa using this
+      exact this
     exact nilpotent_iff_mem_prime.mp hxn p.asIdeal inferInstance
   have h1 : IsClosedImmersion g := MorphismProperty.of_isPullback hg.flip hci
   have h2 : Surjective g := MorphismProperty.of_isPullback hg.flip hsj

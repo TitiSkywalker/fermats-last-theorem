@@ -1,32 +1,18 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isTwistedWeightedOrbitalIntegralOn_of_normString_eq_toTensorGL_diagonal_of_coupled_one_smul_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegralOn_infiniteAdeleRing_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_isTwistedWeightedOrbitalIntegralOn_comp_scalar_mul_iff
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_pow_eq_and_continuousOn_and_eq_of_isTwistedWeightedOrbitalIntegralOn_comp_toTensorGL_scalar_mul_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_map_subtypeVal_eq_map_subtypeVal_of_forall_integral_centralizer_eq_mul_integral_prod
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_infiniteAdeleRing_and_continuous_of_isRegularSemisimple_normString_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_archWeight_archIdentGL_diagonal_mul_and_continuous
-import Theorems.Thm_AutomorphicForm_twistedCentralizer_scalar_mul
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_IdeleBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_eq_inv_mul_of_isTwistedWeightedOrbitalIntegralOn_of_normString_eq_toTensorGL_diagonal_of_coupled_one_smul_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegralOn_infiniteAdeleRing_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_isTwistedWeightedOrbitalIntegralOn_comp_scalar_mul_iff
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_pow_eq_and_continuousOn_and_eq_of_isTwistedWeightedOrbitalIntegralOn_comp_toTensorGL_scalar_mul_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_map_subtypeVal_eq_map_subtypeVal_of_forall_integral_centralizer_eq_mul_integral_prod
+public import Theorems.Thm_AutomorphicForm_archWeight_archIdentGL_diagonal_mul_and_continuous
+public import Theorems.Thm_AutomorphicForm_twistedCentralizer_scalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_continuous_hasCompactSupport_eq_of_isTwistedWeightedOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -63,14 +49,14 @@ theorem map_diagUnits2 {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (
   apply Units.ext
   ext i j
   rw [Matrix.GeneralLinearGroup.map_apply]
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem scalar_comm {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) c * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
   apply Units.ext
   have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
       Matrix.scalar (Fin 2) (c : R) := rfl
-  simp only [Units.val_mul, h]
+  simp only [Units.val_mul]
   exact (Matrix.scalar_commute (c : R) (fun r' => mul_comm _ _) _).eq
 
 theorem centralizer_scalar_mul {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
@@ -102,7 +88,7 @@ theorem isRegularSemisimple_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a 
   show IsUnit _
   rw [val_scalar_mul_diagUnits2, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val']
+    Matrix.empty_val']
   have : ((b : R) * a + b) ^ 2 - 4 * ((b : R) * a * b - 0 * 0) = ((b : R) * (a - 1)) ^ 2 := by ring
   rw [this]
   exact IsUnit.pow 2 ((Units.isUnit b).mul ha)
@@ -220,7 +206,7 @@ theorem isOpenEmbedding_units_val (K : Type) [Field K] [NumberField K] :
   have hr : Set.range (Units.val : (InfiniteAdeleRing K)ˣ → InfiniteAdeleRing K) =
       ⋂ v : InfinitePlace K, {x : InfiniteAdeleRing K | x v ≠ 0} := by
     ext x
-    simp only [Set.mem_range, Set.mem_iInter, Set.mem_setOf_eq]
+    simp only [Set.mem_range, Set.mem_iInter]
     constructor
     · rintro ⟨u, rfl⟩; exact (isUnit_infiniteAdeleRing_iff K _).mp (Units.isUnit u)
     · intro h; exact ⟨((isUnit_infiniteAdeleRing_iff K x).mpr h).unit, IsUnit.unit_spec _⟩
@@ -752,7 +738,7 @@ theorem solution
         apply hi
         exact ⟨_, subset_tsupport _ h, RingEquiv.apply_symm_apply _ _⟩
       simp only [this, Complex.ofReal_zero, zero_mul]
-    · simp only [Matrix.cons_val_one, Matrix.head_cons] at hi
+    · simp only [Matrix.head_cons] at hi
       have : Ftil K L σ νA' wL uA φa M₀ ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (p 1)) = 0 := by
         by_contra h
         apply hi
@@ -797,7 +783,7 @@ theorem solution
       rw [hb₂, RingEquiv.apply_symm_apply]
   ·
     intro z J hnorm hJ
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, RingEquiv.symm_apply_apply]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, RingEquiv.symm_apply_apply]
     rw [show AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) = (uA : InfiniteAdeleRing K) from rfl,
       hθuA, Complex.ofReal_one, one_mul,
       show AdelicLevel.adeleArch (𝓞 K) K ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) =
@@ -831,7 +817,7 @@ theorem solution
       rfl
   ·
     intro z hno
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, RingEquiv.symm_apply_apply]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, RingEquiv.symm_apply_apply]
     rw [show AdelicLevel.adeleArch (𝓞 K) K ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) =
         ((Units.map (AdelicLevel.adeleArch (𝓞 K) K : AdeleRing (𝓞 K) K →* InfiniteAdeleRing K) z : (InfiniteAdeleRing K)ˣ) :
           InfiniteAdeleRing K) from rfl, Ftil_coe]

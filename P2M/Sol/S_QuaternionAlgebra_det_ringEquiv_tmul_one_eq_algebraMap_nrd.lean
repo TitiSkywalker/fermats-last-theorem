@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_Submodule_LocalBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_Submodule_LocalBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_det_ringEquiv_tmul_one_eq_algebraMap_nrd
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ variable {R : Type*} [CommRing R] {a b : R}
 theorem sq_sub_trd_smul_add_nrd (x : ℍ[R, a, b]) :
     x * x - QuaternionAlgebra.trd x • x + QuaternionAlgebra.nrd x • (1 : ℍ[R, a, b]) = 0 := by
   obtain ⟨x0, x1, x2, x3⟩ := x
-  ext <;> simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
+  ext <;> simp [QuaternionAlgebra.nrd] <;> ring
 
 end Quadratic
 
@@ -36,7 +42,7 @@ theorem mat_sq_sub_trace_smul_add_det (A : Matrix (Fin 2) (Fin 2) K) :
     A * A - A.trace • A + A.det • (1 : Matrix (Fin 2) (Fin 2) K) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two, Matrix.trace_fin_two] <;> ring
+    simp [Matrix.mul_apply, Matrix.det_fin_two, Matrix.trace_fin_two] <;> ring
 
 theorem det_eq_or_exists_eq_smul_one (A : Matrix (Fin 2) (Fin 2) K) (t n : K)
     (h : A * A - t • A + n • (1 : Matrix (Fin 2) (Fin 2) K) = 0) :
@@ -73,7 +79,7 @@ theorem coords_of_tmul_one_eq_one_tmul (x : ℍ[R, a, b]) (κ : K)
       algebraMap R K x.imJ = 0 ∧ algebraMap R K x.imK = 0 := by
   have h' : ((1 : K) ⊗ₜ[R] x : K ⊗[R] ℍ[R, a, b]) = κ ⊗ₜ[R] (1 : ℍ[R, a, b]) := by
     have := congrArg (TensorProduct.comm R ℍ[R, a, b] K) h
-    simpa [TensorProduct.comm_tmul] using this
+    simpa using this
   let B := Algebra.TensorProduct.basis K (QuaternionAlgebra.basisOneIJK (R := R) a 0 b)
   have hi : ∀ i : Fin 4, B.repr ((1 : K) ⊗ₜ[R] x) i = B.repr (κ ⊗ₜ[R] (1 : ℍ[R, a, b])) i :=
     fun i => by rw [h']
@@ -81,7 +87,7 @@ theorem coords_of_tmul_one_eq_one_tmul (x : ℍ[R, a, b]) (κ : K)
   have h1 := hi 1
   have h2 := hi 2
   have h3 := hi 3
-  simp only [B, Algebra.TensorProduct.basis_repr_tmul, one_smul, Finsupp.coe_smul,
+  simp only [B, Algebra.TensorProduct.basis_repr_tmul, Finsupp.coe_smul,
     Finsupp.mapRange_apply, Pi.smul_apply, QuaternionAlgebra.coe_basisOneIJK_repr,
     smul_eq_mul] at h0 h1 h2 h3
   simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h0 h1 h2 h3

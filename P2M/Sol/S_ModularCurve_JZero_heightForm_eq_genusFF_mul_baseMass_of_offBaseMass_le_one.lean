@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import Theorems.Thm_ModularCurve_JZero_eq_single_add_single_cuspInftyBar_of_offBaseMass_le_one
-import Theorems.Thm_ModularCurve_JZero_heightForm_single
-import Theorems.Thm_ModularCurve_JZero_baseMass_add_single_cuspInftyBar
-import Theorems.Thm_ModularCurve_JZero_baseMass_single
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+public import Theorems.Thm_ModularCurve_JZero_eq_single_add_single_cuspInftyBar_of_offBaseMass_le_one
+public import Theorems.Thm_ModularCurve_JZero_heightForm_single
+public import Theorems.Thm_ModularCurve_JZero_baseMass_add_single_cuspInftyBar
+public import Theorems.Thm_ModularCurve_JZero_baseMass_single
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_heightForm_eq_genusFF_mul_baseMass_of_offBaseMass_le_one
 
 set_option autoImplicit false
@@ -17,12 +22,12 @@ open ModularCurve.JZero
 theorem heightForm_zero (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N) :
     JZero.heightForm N s 0 = 0 := by
   classical
-  simp [JZero.heightForm, AlgebraicCurve.heightForm, heightFormAux, Finsupp.sum_zero_index]
+  simp [JZero.heightForm, AlgebraicCurve.heightForm, heightFormAux]
 
 theorem baseMass_zero (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N) :
     baseMass N s 0 = 0 := by
   classical
-  simp [baseMass, Finsupp.sum_zero_index]
+  simp [baseMass]
 
 end P2MM1
 

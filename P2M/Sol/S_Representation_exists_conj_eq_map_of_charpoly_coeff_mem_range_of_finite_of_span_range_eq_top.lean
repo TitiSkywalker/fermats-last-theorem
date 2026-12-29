@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_BrauerNesbitt_exists_linearEquiv_of_span_range_eq_top_of_trace_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top
 
 set_option autoImplicit false
@@ -465,7 +470,7 @@ theorem glnPoincareVec_span_eq_top (hc : IsGLnCocycle c) :
       Submodule.subset_span ⟨v, rfl⟩
     have : f (glnPoincareVec c v) ∈ (⊥ : Submodule L L) := by
       rw [← hker]; exact Submodule.mem_map_of_mem hmem
-    simpa using this
+    exact this
 
   exact hlam (eq_zero_of_forall_dotProduct_glnPoincareVec c hc hvan)
 
@@ -544,7 +549,7 @@ theorem exists_isGLnCoboundary_of_isGLnCocycle
     rw [hBdef, hBunit.unit_spec]
   have hmul : (c σ * mapGLn σ B : GeneralLinearGroup n L) = B := by
     apply Units.ext
-    simp only [Units.val_mul, hBdef, hBunit.unit_spec]
+    simp only [Units.val_mul, hBunit.unit_spec]
     rw [hmapval]; exact hfix
   rw [eq_mul_inv_iff_mul_eq]
   exact hmul
@@ -572,7 +577,7 @@ private def scalarGL (μ : Lˣ) : GeneralLinearGroup n L := μ • (1 : GeneralL
 private theorem scalarGL_mul (μ ν : Lˣ) :
     (scalarGL (n := n) μ) * (scalarGL ν) = scalarGL (μ * ν) := by
   apply Units.ext
-  simp only [scalarGL, Units.val_mul]
+  simp only [Units.val_mul]
   show ((μ : L) • (1 : Matrix n n L)) * ((ν : L) • (1 : Matrix n n L))
     = ((μ : L) * (ν : L)) • (1 : Matrix n n L)
   rw [smul_mul_smul_comm, one_mul]
@@ -589,7 +594,7 @@ private theorem map_scalarGL (σ : L →+* L) (μ : Lˣ) :
   apply Units.ext
   show ((scalarGL μ : GeneralLinearGroup n L) : Matrix n n L).map σ = _
   ext i j
-  simp only [scalarGL, Matrix.map_apply]
+  simp only [Matrix.map_apply]
   show σ (((μ : L) • (1 : Matrix n n L)) i j)
     = (((Units.map (σ : L →* L) μ : Lˣ) : L) • (1 : Matrix n n L)) i j
   simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, Units.coe_map,
@@ -610,7 +615,7 @@ private theorem iterate_map_scalarGL (σ : L →+* L) (k : ℕ) (μ : Lˣ) :
 private theorem scalarGL_mul_comm (μ : Lˣ) (Q : GeneralLinearGroup n L) :
     scalarGL μ * Q = Q * scalarGL μ := by
   apply Units.ext
-  simp only [scalarGL, Units.val_mul]
+  simp only [Units.val_mul]
   show ((μ : L) • (1 : Matrix n n L)) * (Q : Matrix n n L)
     = (Q : Matrix n n L) * ((μ : L) • (1 : Matrix n n L))
   rw [smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
@@ -648,7 +653,7 @@ theorem exists_galFixed_conj_of_isConjugatorCocycle
   have hkey : ((B⁻¹ * φ g * B : GeneralLinearGroup n L) : Matrix n n L).map (σ : L →+* L)
       = (B⁻¹ * φ g * B : Matrix n n L) := by
     have := congrArg (fun u : GeneralLinearGroup n L => (u : Matrix n n L)) key
-    simpa [Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply] using this
+    simpa [Matrix.GeneralLinearGroup.map] using this
   exact hkey.symm
 
 theorem descentConjugatorSupply_of_isConjugatorCocycle
@@ -784,7 +789,7 @@ variable {R : Type*} [CommRing R] {n : Type*} [DecidableEq n] [Fintype n]
 theorem trace_eq_of_charpoly_eq (A B : Matrix n n R) (h : A.charpoly = B.charpoly) :
     A.trace = B.trace := by
   rcases isEmpty_or_nonempty n with hn | hn
-  · simp [Matrix.trace]
+  · simp
   · rw [Matrix.trace_eq_neg_charpoly_coeff, Matrix.trace_eq_neg_charpoly_coeff, h]
 
 theorem trace_eq_of_forall_charpoly_eq {G : Type*} {k : Type*} [CommRing k]
@@ -867,7 +872,7 @@ theorem exists_conj_eq_of_span_eq_top_of_charpoly_eq [Nonempty n]
   have hEE' : E * E' = 1 := by
     rw [hE, hE', ← LinearMap.toMatrix'_comp]; simp [LinearMap.toMatrix'_id]
   have hE'E : E' * E = 1 := by
-    rw [hE, hE', ← LinearMap.toMatrix'_comp]; simp [LinearMap.toMatrix'_id]
+    rw [hE, hE', ← LinearMap.toMatrix'_comp]; simp
   set Q : GL n k := ⟨E, E', hEE', hE'E⟩ with hQ
   refine ⟨Q, fun g => ?_⟩
 
@@ -904,7 +909,7 @@ theorem span_range_map_eq_top_of_bijective (φ : G →* GL n k') (σ : k' →+* 
 
   obtain ⟨M₀, hM₀⟩ : ∃ M₀ : Matrix n n k', M₀.map σ = M := by
     refine ⟨fun i j => (Function.surjInv hσ.surjective) (M i j), Matrix.ext fun i j => ?_⟩
-    simp [Matrix.map_apply, Function.surjInv_eq hσ.surjective]
+    simp [Function.surjInv_eq hσ.surjective]
 
   have hM₀mem : M₀ ∈ Submodule.span k' (Set.range fun g => (φ g).val) := hspan ▸ Submodule.mem_top
   rw [← hM₀]
@@ -915,7 +920,7 @@ theorem span_range_map_eq_top_of_bijective (φ : G →* GL n k') (σ : k' →+* 
     exact Submodule.subset_span ⟨g, rfl⟩
   | zero =>
     have h0 : (0 : Matrix n n k').map ⇑σ = 0 :=
-      Matrix.ext fun i j => by simp [Matrix.map_apply]
+      Matrix.ext fun i j => by simp
     rw [h0]; exact Submodule.zero_mem _
   | add x y _ _ hx hy =>
     have hadd : (x + y).map ⇑σ = x.map ⇑σ + y.map ⇑σ :=
@@ -1093,7 +1098,7 @@ theorem glnMap_scalar (σ : L →+* L) (c : Lˣ) :
   rw [coe_glnMap, coe_glnScalar, coe_glnScalar]
   ext i j
   rcases eq_or_ne i j with rfl | hij
-  · simp [Matrix.scalar_apply, Matrix.map_apply, Matrix.diagonal_apply_eq]
+  · simp [Matrix.scalar_apply, Matrix.diagonal_apply_eq]
   · simp [Matrix.scalar_apply, Matrix.map_apply, Matrix.diagonal_apply_ne _ hij]
 
 theorem iterate_glnMap_scalar (σ : L →+* L) (k : ℕ) (c : Lˣ) :
@@ -1241,7 +1246,7 @@ theorem scalar_fixed_of_glnTwistedNorm_eq_scalar (σ₀ : L ≃ₐ[K] L) {d : �
   obtain ⟨i⟩ := ‹Nonempty n›
   have h5 := congrArg (fun U : GeneralLinearGroup n L => (U : Matrix n n L) i i) h4
   simp only [coe_glnScalar, Matrix.scalar_apply, Matrix.diagonal_apply_eq, Units.coe_map,
-    MonoidHom.coe_coe, RingHom.coe_coe] at h5
+    RingHom.coe_coe] at h5
   exact h5.symm
 
 theorem mem_algebraMapRange_of_fixed_of_generator (σ₀ : L ≃ₐ[K] L)
@@ -1285,7 +1290,7 @@ theorem exists_units_prod_iterate_eq (σ₀ : L ≃ₐ[K] L)
   obtain ⟨μ, hμ⟩ := FiniteField.unitsMap_norm_surjective K L (Units.mk0 c hc0)
   have hμval : Algebra.norm K (μ : L) = c := by
     have h := congrArg Units.val hμ
-    simpa using h
+    exact h
   refine ⟨μ, Units.ext ?_⟩
   have hcoeprod : ((∏ k ∈ Finset.range (orderOf σ₀),
         (Units.map (((σ₀ : L ≃ₐ[K] L) : L →+* L) : L →* L))^[k] μ : Lˣ) : L)

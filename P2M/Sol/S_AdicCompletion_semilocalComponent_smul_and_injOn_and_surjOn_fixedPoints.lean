@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_SemilocalAdicCompletion
-import Definitions.Def_AdicCompletionGaloisAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SemilocalAdicCompletion
+public import Definitions.Def_AdicCompletionGaloisAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_semilocalComponent_smul_and_injOn_and_surjOn_fixedPoints
 
 set_option autoImplicit false

@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafSectionsLinearRes
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_isLocalizedModule_res_of_isQuasicoherent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

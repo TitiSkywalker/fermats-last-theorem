@@ -1,37 +1,38 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Mathlib.Analysis.Matrix.Normed
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Algebra.MvPolynomial.Monad
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Data.Finsupp.Pointwise
-import Mathlib.Data.Int.Star
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.Derivation.Lie
-import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
-import Mathlib.RingTheory.PicardGroup
-import Mathlib.RingTheory.SimpleRing.Principal
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Mathlib.Analysis.Matrix.Normed
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_iterate_archDeriv_eq_iterate_archDeriv_whittaker3
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Monad
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Measure
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Data.Finsupp.Pointwise
+public import Mathlib.Data.Int.Star
+public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.SimpleRing.Principal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_words_whittaker3_diag_hasDerivAt_systems_of_casimir_relations_natDegree_le
 
 set_option autoImplicit false
@@ -2702,7 +2703,7 @@ private theorem symb_Ω₃ {Ω₂ Ω₃ : DOp ι} (hΩ : IsCasimirPair Ω₂ Ω�
     Finset.sum_singleton, hΩ.top₀₃, hΩ.top₁₂, hΩ.top₂₁, hΩ.top₃₀]
   simp only [scal_apply', Matrix.zero_apply, map_zero, mul_zero, zero_add, add_zero]
   split_ifs
-  · simp only [CoinvariantS3.s₃, ψ, xm, map_mul, map_sub, map_pow, MvPolynomial.map_X, map_ofNat, map_neg]
+  · simp only [CoinvariantS3.s₃, ψ, xm, map_mul, map_sub, MvPolynomial.map_X, map_ofNat, map_neg]
     ring
   · simp
 
@@ -3067,7 +3068,7 @@ private theorem terms_indep (n : ℕ) (c : Fin 6 × ℕ × ℕ → Coef)
   have key : (∑ J' : tri n, c J'.1 * algebraMap ℚ Coef
       (∑ a : Finset.HasAntidiagonal.antidiagonal n, MvPolynomial.coeff (expIdx a.1) (termJ J'.1) * d a J)) = c J := by
     simp only [fun J' => hδ ⟨J, hJ⟩ J']
-    simp [apply_ite (algebraMap ℚ Coef)]
+    simp
   rw [← key]
   simp only [map_sum, map_mul, Finset.mul_sum, ← mul_assoc]
   rw [Finset.sum_comm]
@@ -4077,11 +4078,11 @@ private theorem lxD_charmatrix (i : Fin 2) (A P : Matrix n n Coef) (hlax : A.map
     Matrix.diagonal, Matrix.of_apply]
   split_ifs with hab
   · subst hab
-    simp only [lxD_X, Matrix.map_apply, Finset.sum_sub_distrib, sub_mul, mul_sub, map_sub, map_sum, map_mul]
+    simp only [lxD_X, Matrix.map_apply, sub_mul, mul_sub, map_sub, map_sum, map_mul]
     simp only [Matrix.diagonal, Matrix.of_apply, ite_mul, mul_ite, zero_mul, mul_zero, Finset.sum_ite_eq,
       Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.sum_sub_distrib]
     ring
-  · simp only [lxD_zero, Matrix.map_apply, Finset.sum_sub_distrib, sub_mul, mul_sub, map_sub, map_sum, map_mul]
+  · simp only [lxD_zero, Finset.sum_sub_distrib, sub_mul, mul_sub, map_sub, map_sum, map_mul]
     simp only [Matrix.diagonal, Matrix.of_apply, ite_mul, mul_ite, zero_mul, mul_zero, Finset.sum_ite_eq,
       Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.sum_sub_distrib, hab, if_false]
     ring
@@ -4404,7 +4405,7 @@ private theorem nfd_of_hasOrder {cΩ : ℕ} {Ω₂ Ω₃ : DOp ι} (hΩ : IsCasi
     · subst hk0; simpa using hc'
     · obtain ⟨m, rfl⟩ : ∃ m, k = m + 1 := ⟨k - 1, by omega⟩
       simp only [Nat.add_sub_cancel]
-      nlinarith [hc', Nat.zero_le (m * cΩ), Nat.zero_le cΩ]
+      linarith [hc', Nat.zero_le (m * cΩ), Nat.zero_le cΩ]
 
   set T : DOp ι := ∑ x ∈ Finset.HasAntidiagonal.antidiagonal k, cmul (D x) (mono x.1 x.2) with hT
   have hTapply : ∀ y : ℕ × ℕ, T y = if y ∈ Finset.HasAntidiagonal.antidiagonal k then D y else 0 := by
@@ -6126,19 +6127,19 @@ private theorem rD_eq_fderiv_torus (X : M3) {G : M3 → (Fin n → ℂ)} (hG : C
 private theorem torus_mul_one_add_E01 (y z s : ℝ) :
     torus y z * (1 + s • E 0 1) = (1 + (s * y) • E 0 1) * torus y z := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [torus, E, Matrix.mul_apply, Fin.sum_univ_three, Matrix.single_apply, Matrix.one_apply, mul_assoc, mul_comm,
+    simp [torus, E, Fin.sum_univ_three, Matrix.single_apply, Matrix.one_apply, mul_assoc, mul_comm,
       mul_left_comm]
 
 private theorem torus_mul_one_add_E12 (y z s : ℝ) :
     torus y z * (1 + s • E 1 2) = (1 + (s * z) • E 1 2) * torus y z := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [torus, E, Matrix.mul_apply, Fin.sum_univ_three, Matrix.single_apply, Matrix.one_apply, mul_assoc, mul_comm,
+    simp [torus, E, Fin.sum_univ_three, Matrix.single_apply, Matrix.one_apply, mul_assoc, mul_comm,
       mul_left_comm]
 
 private theorem torus_mul_one_add_E02 (y z s : ℝ) :
     torus y z * (1 + s • E 0 2) = (1 + (s * (y * z)) • E 0 2) * torus y z := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [torus, E, Matrix.mul_apply, Fin.sum_univ_three, Matrix.single_apply, Matrix.one_apply, mul_assoc, mul_comm,
+    simp [torus, E, Fin.sum_univ_three, Matrix.single_apply, Matrix.one_apply, mul_assoc, mul_comm,
       mul_left_comm]
 
 private theorem isUpperUni_one_add_smul_E {a b : Fin 3} (hab : a < b) (r : ℝ) : IsUpperUni (1 + r • E a b) := by
@@ -6782,7 +6783,7 @@ private theorem casOp₃_top : casOp₃ S cω (3, 0) = 0 ∧ casOp₃ S cω (2, 
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
   · rw [casOp₃_apply_top S cω _ rfl]
     simp only [Fin.sum_univ_three, wordOp_diag_three, diagOp_zero_eq, diagOp_one_eq, diagOp_two_eq]
-    simp only [comp_sub', DOp.comp_smul, one_eq_mono', mono_comp_mono, sub_comp', DOp.smul_comp, Finsupp.sub_apply,
+    simp only [comp_sub', DOp.comp_smul, one_eq_mono', mono_comp_mono, sub_comp', Finsupp.sub_apply,
       Finsupp.smul_apply, Finsupp.add_apply, mono_apply_eq, Prod.mk.injEq]
     simp only [Nat.reduceEqDiff, and_self, and_false, false_and, if_true, if_false, smul_zero, sub_zero, zero_sub,
       sub_neg_eq_add, sub_self, zero_add, add_zero, neg_zero]
@@ -6829,7 +6830,7 @@ private theorem liftOp_one (n : ℕ) : liftOp n (DOp.one : DOp (Fin 1)) = DOp.on
 
 private theorem liftOp_smul (n : ℕ) (c : ℂ) (T : DOp (Fin 1)) : liftOp n (c • T) = c • liftOp n T := by
   ext ab i j
-  simp [liftOp_apply, smul_smul, Matrix.one_apply]
+  simp [liftOp_apply, Matrix.one_apply]
 
 private theorem smul_one_map_of_map_zero {f : Coef → Coef} (hf : f 0 = 0) (t : Coef) (m : ℕ) :
     ((t • (1 : Matrix (Fin m) (Fin m) Coef)).map f) = f t • (1 : Matrix (Fin m) (Fin m) Coef) := by
@@ -7544,7 +7545,7 @@ private noncomputable def wall00Data : WallData where
 private theorem sum_zero_pow_smul {n : ℕ} (t : Fin 4 → Coef) :
     (∑ μ : Fin 4, t μ • (((0 : Matrix (Fin n) (Fin n) ℂ) ^ (μ : ℕ)).map MvPolynomial.C)) =
       t 0 • (1 : Matrix (Fin n) (Fin n) Coef) := by
-  simp [Fin.sum_univ_four, Matrix.map_one MvPolynomial.C (map_zero _) (map_one _), Matrix.map_zero _ (map_zero _)]
+  simp [Fin.sum_univ_four, Matrix.map_zero _ (map_zero _)]
 
 private theorem map_constantCoeff_of_map_constHom {n : ℕ} {M : Matrix (Fin n) (Fin n) Coef} {t : Coef}
     (h : M.map constHom = t • (1 : Matrix (Fin n) (Fin n) Coef)) :
@@ -9547,7 +9548,7 @@ private theorem cancel₂ (a b : Fin 3) (F : (Fin 2 → Ltr) → DOp (Fin n)) :
     ∑ i : Fin 3, ∑ j : Fin 3, ∑ r : Fin 2, ∑ ef : Ltr,
       brCoeff a b (![(i, j), (j, i)] r) ef • F (Function.update ![(i, j), (j, i)] r ef) = 0 := by
   simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, upd2_0, upd2_1, brCoeff,
-    sub_smul, add_smul, ite_smul, one_smul, zero_smul, Finset.sum_add_distrib, Finset.sum_sub_distrib, ite_and,
+    sub_smul, add_smul, ite_smul, zero_smul, Finset.sum_add_distrib, Finset.sum_sub_distrib, ite_and,
     Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
   abel
 
@@ -9557,7 +9558,7 @@ private theorem cancel₃ (a b : Fin 3) (F : (Fin 3 → Ltr) → DOp (Fin n)) :
   simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
     Matrix.tail_cons, upd3_0, upd3_1, upd3_2, brCoeff, sub_smul, add_smul, ite_smul, one_smul, zero_smul,
     Finset.sum_add_distrib, Finset.sum_sub_distrib, ite_and, Finset.sum_ite_irrel, Finset.sum_const_zero,
-    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ]
   abel
 
 private theorem diagOp_finset_sum (cω : ℂ) (a : Fin 3) {κ : Type} (s : Finset κ) (g : κ → DOp (Fin n)) :

@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isKfSmooth_rightConv
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem solution
   set V' : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) := V ∩ (fun u => u⁻¹) ⁻¹' V with hV'
   have hV'1 : V' ∈ 𝓝 (1 : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) := by
     refine Filter.inter_mem hV1 ?_
-    exact continuous_inv.continuousAt.preimage_mem_nhds (by simpa using hV1)
+    exact continuous_inv.continuousAt.preimage_mem_nhds (hV1)
 
   have hleftf : ∀ k : AdelicGL2 (𝓞 F) F, glArch (𝓞 F) F k = 1 → glFin (𝓞 F) F k ∈ V' →
       ∀ y : AdelicGL2 (𝓞 F) F, f (k⁻¹ * y) = f y := by
@@ -63,7 +68,7 @@ theorem solution
     hcont.continuousAt.preimage_mem_nhds (by simpa using hV'1)
   refine Filter.mem_of_superset hW ?_
   intro k hk
-  simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]
+  simp only [SetLike.mem_coe]
   refine FLT.SmoothVectors.RightTranslationFn.ext fun g => ?_
   rw [Subgroup.smul_def, FLT.SmoothVectors.RightTranslationFn.toFun_smul,
     FLT.SmoothVectors.RightTranslationFn.toFun_mk]

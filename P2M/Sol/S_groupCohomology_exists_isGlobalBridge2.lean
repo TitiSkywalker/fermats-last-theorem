@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_GlobalBridge
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_GlobalBridge
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_isGlobalBridge2
 set_option autoImplicit false
 open CategoryTheory groupCohomology
@@ -169,7 +174,7 @@ lemma isLevelConstantS₂_of_forall_κ (r : H →* (AlgebraicClosure ℚ ≃ₐ[
   intro b
   obtain ⟨x, rfl⟩ := hg b
   rw [hm, hm, cob₂_apply, cob₂_apply]
-  simp only [Function.comp_apply, map_mul π, map_inv π, hs₁, hs'₁, mul_one, mul_inv_rev, inv_one, one_mul, map_mul (A.ρ),
+  simp only [Function.comp_apply, map_mul π, map_inv π, hs₁, hs'₁, mul_one, inv_one, one_mul, map_mul (A.ρ),
     Module.End.mul_apply, hs₂]
 
 include hg hκ hκeq in
@@ -185,7 +190,7 @@ lemma sub_eq_d₁₂ (ψ ψ' : D → (ihom (Rep.res π P)).obj A) (m m' : H × H
   intro b
   obtain ⟨x, rfl⟩ := hg b
   rw [Pi.sub_apply, map_sub, hm, hm', d₁₂_hom_apply, map_add, map_sub, κ_ρ π κ hκeq, ← Rep.hom_comm_apply g]
-  simp only [Function.comp_apply, he, ev_sub, map_mul, cob₂_apply, map_sub]
+  simp only [Function.comp_apply, he, ev_sub, cob₂_apply, map_sub]
   abel
 
 lemma isLevelConstantS₁_comp_π (r : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (S : Finset Nat.Primes)

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_map_intCast_pow_char_eq_qExpand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_StarBank_delta_pow_ne
 
 set_option autoImplicit false
@@ -161,7 +166,7 @@ theorem ModularCurve.StarBank.etaProd_pow_ne (K : Type*) [CommRing K] {ℓ : ℕ
     intro hd
     obtain ⟨k, -, hpk⟩ := (Nat.dvd_prime_pow hℓ).1 hd
     cases k with
-    | zero => exact hp1 (by simpa using hpk)
+    | zero => exact hp1 (hpk)
     | succ k =>
       rw [hpk] at hℓp
       exact hℓp (dvd_pow_self ℓ (Nat.succ_ne_zero k))

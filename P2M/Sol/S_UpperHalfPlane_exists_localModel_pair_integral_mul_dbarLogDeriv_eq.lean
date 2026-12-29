@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
 
 set_option linter.unusedSectionVars false
@@ -221,7 +226,7 @@ theorem dbar_gfun {z : ℂ} (hz : z ≠ b) : dbar (gfun b s χ) z = -(Dχ χ z *
   have hg : gfun b s χ = fun u => 1 - χC χ u * q u := rfl
   rw [hg, dbar_eq, fderiv_const_sub, fderiv_fun_mul hχd hqR, dbarL_neg, dbarL_add, dbarL_smul,
     dbarL_smul, dbarL_of_hasDerivAt hqd, mul_zero, zero_add]
-  simp only [Dχ, dbar_eq, hq, div_eq_mul_inv]; ring
+  simp only [Dχ, dbar_eq, div_eq_mul_inv]; ring
 
 include hχ hSeg hχ1 h01 hO in
 
@@ -234,7 +239,7 @@ theorem dbar_dfun_div {z : ℂ} (hz : z ≠ b) :
   by_cases hw : wfun b s χ z = 0
   · have hzs : z = s := (wfun_eq_zero_iff hSeg hχ1 h01 z).1 hw
     have : Dχ χ z = 0 := Dχ_eq_zero hχ hO hχ1 (hzs ▸ hSeg (right_mem_segment _ _ _))
-    simp [hw, this]
+    simp [hw]
   · field_simp
 
 variable {η : ℂ → ℂ} {O' : Set ℂ} (hη : ContDiff ℝ 2 η) (hηs : HasCompactSupport η)
@@ -313,10 +318,10 @@ theorem segment_subset_U {b s : ℂ} (hb : 0 < b.im) (hs : 0 < s.im) : segment �
   rintro _ ⟨θ, ⟨h0, h1⟩, rfl⟩
   show 0 < ((1 - θ) • b + θ • s).im
   simp only [Complex.add_im, Complex.real_smul, Complex.mul_im, Complex.ofReal_re,
-    Complex.ofReal_im, zero_mul, add_zero, Complex.sub_re, Complex.one_re]
+    Complex.ofReal_im, zero_mul, add_zero, Complex.sub_re]
   rcases eq_or_lt_of_le h1 with rfl | h1'
   · simpa using hs
-  · nlinarith [mul_pos (sub_pos.2 h1') hb, mul_nonneg h0 hs.le]
+  · linarith [mul_pos (sub_pos.2 h1') hb, mul_nonneg h0 hs.le]
 
 theorem exists_cutoff {A B : Set ℂ} (hA : IsClosed A) (hB : IsOpen B) (hAB : A ⊆ B) :
     ∃ f : ℂ → ℝ, ContDiff ℝ 2 f ∧ (∀ z ∈ A, f z = 1) ∧ (∀ z ∉ B, f z = 0) ∧

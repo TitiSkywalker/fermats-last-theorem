@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_SUnitsModule
-import P2M.Util
-import P2M.Sol.S_NumberField_SUnits_finrank_groupCohomology_zero_sUnitsRep_add_one
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SUnitsModule
+public import P2M.Util
+public import P2M.Sol.S_NumberField_SUnits_finrank_groupCohomology_zero_sUnitsRep_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IsDedekindDomain NumberField

@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ private theorem transposeInv3_mul (g h : GL (Fin 3) A) :
 private theorem longWeyl3_mul_self : (longWeyl3 : GL (Fin 3) A) * longWeyl3 = 1 := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem longWeyl3_mul_transposeInv3_upperUnipotent3_mul_longWeyl3 (x y z : A) :
     (longWeyl3 * transposeInv3 (upperUnipotent3 x y z) * longWeyl3 : GL (Fin 3) A) =
@@ -35,7 +41,7 @@ private theorem longWeyl3_mul_transposeInv3_upperUnipotent3_mul_longWeyl3 (x y z
     change (((upperUnipotent3 x y z : GL (Fin 3) A)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
     rw [hinv]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+    fin_cases i <;> fin_cases j <;> simp
   rw [Units.val_mul, Units.val_mul, htr, longWeyl3_coe, upperUnipotent3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]

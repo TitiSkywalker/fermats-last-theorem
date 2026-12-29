@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Module_CommFamilyAnnPart
-import P2M.Util
-import P2M.Sol.S_Module_End_CommFamily_finrank_inf_annPart_le_finrank_mul_of_forall_finrank_inf_iInf_ker_le
+module
+public import Mathlib
+public import Definitions.Def_Module_CommFamilyAnnPart
+public import P2M.Util
+public import P2M.Sol.S_Module_End_CommFamily_finrank_inf_annPart_le_finrank_mul_of_forall_finrank_inf_iInf_ker_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

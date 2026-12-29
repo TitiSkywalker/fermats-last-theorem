@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_CubicInduction_compactPicture_eq_zero_of_lowering_eq_zero_of_three_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_compactPicture_eq_zero_of_lowering_eq_zero_of_three_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_transitionStable_family_one_ne_bot_of_odd_signClass
 
 set_option autoImplicit false
@@ -203,9 +208,8 @@ theorem solution
         have hlow : lower₁ (Ξ ![-1 / 2 + σ * Complex.I, 1 / 2 + σ * Complex.I, σ₃ * Complex.I] (C (coeff d₀ p) * (X 2 * X 0))) =
             C (coeff d₀ p * (-3 + 2 * ((σ : ℂ) - σ₃) * Complex.I)) * X 1 := by
           simp only [hΞ, hlower₁]
-          simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
-          simp [pderiv_X]
+          simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+          simp
           apply MvPolynomial.funext; intro x
           simp
           ring
@@ -256,8 +260,8 @@ theorem solution
             C (coeff d₀ p * (1 - 2 * ((σ : ℂ) - σ₃) * Complex.I)) * X 0 := by
           simp only [hΞ, hlower₁]
           simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
-          simp [pderiv_X]
+            Matrix.head_cons, Matrix.tail_cons]
+          simp
           apply MvPolynomial.funext; intro x
           simp
           ring
@@ -332,9 +336,8 @@ theorem solution
         have hlow : lower₁ (Ξ ![-1 / 2 + σ * Complex.I, σ₃ * Complex.I, 1 / 2 + σ * Complex.I] (C (coeff d₀ p) * (X 1 * X 0))) =
             C (coeff d₀ p * (3 - 2 * ((σ : ℂ) - σ₃) * Complex.I)) * X 2 := by
           simp only [hΞ, hlower₁]
-          simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
-          simp [pderiv_X]
+          simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+          simp
           apply MvPolynomial.funext; intro x
           simp
           ring
@@ -384,8 +387,7 @@ theorem solution
         have hlow : lower₁ (Ξ ![-1 / 2 + σ * Complex.I, σ₃ * Complex.I, 1 / 2 + σ * Complex.I] (C (coeff d₀ p) * (X 1 * X 2))) =
             C (coeff d₀ p * (3 + 2 * ((σ : ℂ) - σ₃) * Complex.I)) * X 0 := by
           simp only [hΞ, hlower₁]
-          simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+          simp only [Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
           simp [pderiv_X]
           apply MvPolynomial.funext; intro x
           simp

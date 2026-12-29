@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_map_app_unitPullback_eq_unitPullback_comp
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
       rw [Scheme.Hom.naturality_assoc, ← Functor.map_comp]
       rfl
     have e := congrArg (fun φ => φ.hom (z (𝒲.sortIdx 𝒦 lam s hinj))) key
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at e
+    simp only [CommRingCat.hom_comp] at e
     exact e
   · rw [OModulePresheaf.unitPullback_apply_of_not_injective (πX := πX) h 𝒲 𝒦 lam hlam n z s hinj,
       OModulePresheaf.unitPullback_apply_of_not_injective (πX := πX') (g ≫ h) (𝒲.comap g) 𝒦 lam hlam' n z s hinj]

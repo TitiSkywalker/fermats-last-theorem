@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import P2M.Util
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_TwistedNorm_sigmaConjClasses_mk_eq_of_normClassMap_eq_mk_of_mem_ellipticCell
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem exists_ne_zero_mul_map_eq {R : Type*} [CommRing R] [IsDomain R]
     intro i
     simp only [hP]
     rw [prod_range_succ', map_prod]
-    simp only [Function.iterate_zero, id_eq]
+    simp only [Function.iterate_zero]
     rw [mul_comm]
     congr 1
     refine prod_congr rfl fun j _ => ?_
@@ -49,7 +55,7 @@ theorem exists_ne_zero_mul_map_eq {R : Type*} [CommRing R] [IsDomain R]
   obtain ⟨c, hc⟩ : ∃ c, (∑ i : Fin m, P i • ((f i : R →* R) : R → R)) c ≠ 0 := by
     by_contra h
     push Not at h
-    exact hne (funext fun c => by simpa using h c)
+    exact hne (funext fun c => h c)
   refine ⟨∑ i ∈ range m, P i * τ^[i] c, ?_, ?_⟩
   ·
     have : (∑ i : Fin m, P i • ((f i : R →* R) : R → R)) c = ∑ i ∈ range m, P i * τ^[i] c := by
@@ -81,10 +87,10 @@ theorem eq_lin_of_comm (X : Matrix (Fin 2) (Fin 2) L)
     X = X 0 0 • (1 : Matrix (Fin 2) (Fin 2) L) + X 1 0 • traceDetCompanion t d := by
   have h00 := congrFun (congrFun h 0) 0
   have h10 := congrFun (congrFun h 1) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, traceDetCompanion] at h00 h10
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h10
 
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [traceDetCompanion]
+  fin_cases i <;> fin_cases j <;> simp
   · linear_combination -h00
   · linear_combination -h10
 
@@ -96,7 +102,7 @@ theorem lin_comm (p r : L) :
 
 theorem det_lin (p r : L) :
     (p • (1 : Matrix (Fin 2) (Fin 2) L) + r • traceDetCompanion t d).det = p ^ 2 + p * r * t + r ^ 2 * d := by
-  simp [Matrix.det_fin_two, traceDetCompanion]; ring
+  simp [Matrix.det_fin_two]; ring
 
 def Z : Subalgebra L (Matrix (Fin 2) (Fin 2) L) :=
   Subalgebra.centralizer L {traceDetCompanion t d}
@@ -234,7 +240,7 @@ theorem ZMap_iterate_smul_one (i : ℕ) (p : L) :
       = (σ^[i] p) • (1 : Matrix (Fin 2) (Fin 2) L) := by
   rw [coe_ZMap_iterate]
   ext a b
-  fin_cases a <;> fin_cases b <;> simp [iterate_map_zero σ i]
+  fin_cases a <;> fin_cases b <;> simp
 
 noncomputable def j : (Z t d)ˣ →* GL (Fin 2) L :=
   Units.map ((Z t d).val.toRingHom : Z t d →* Matrix (Fin 2) (Fin 2) L)
@@ -304,7 +310,7 @@ theorem entries_of_mem_Z {X : Matrix (Fin 2) (Fin 2) L} (hX : X ∈ Z t d) :
   have h := (mem_Z_iff t d).mp hX
   have h00 := congrFun (congrFun h 0) 0
   have h10 := congrFun (congrFun h 1) 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, traceDetCompanion] at h00 h10
+  simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h10
   exact ⟨h00.symm, h10.symm⟩
 
 def piRoot (ρ : L) (hρ : ρ ^ 2 - t * ρ + d = 0) : Z t d →+* L where
@@ -345,8 +351,8 @@ theorem exists_piRoot_eq {ρ ρ' : L} (hρ : ρ ^ 2 - t * ρ + d = 0) (hρ' : ρ
   have hsub : ρ - ρ' ≠ 0 := sub_ne_zero.mpr hne
   refine ⟨⟨(x - (x - y) / (ρ - ρ') * ρ) • (1 : Matrix (Fin 2) (Fin 2) L)
       + ((x - y) / (ρ - ρ')) • traceDetCompanion t d, lin_mem_Z t d _ _⟩, ?_, ?_⟩
-  · simp [piRoot_apply, traceDetCompanion]
-  · simp [piRoot_apply, traceDetCompanion]
+  · simp [piRoot_apply]
+  · simp [piRoot_apply]
     field_simp
     ring
 
@@ -383,7 +389,7 @@ theorem exists_unit_mul_SZ_eq (n : ℕ) (hn : 0 < n) (hσn : ∀ x : L, σ^[n] x
 
   have hprod : ∏ i ∈ Finset.range n, (ZMap t d σ ht hd)^[i] (u : Z t d) = 1 := by
     have h := congrArg (fun z : (Z t d)ˣ => (z : Z t d)) hu
-    simp only [sigmaPartialNorm_eq_prod_range, Units.coe_prod, coe_SZ_iterate, Units.val_one] at h
+    simp only [sigmaPartialNorm_eq_prod_range, Units.coe_prod, coe_SZ_iterate] at h
     exact h
   have hZn : ∀ X : Z t d, (ZMap t d σ ht hd)^[n] X = X := fun X => by
     apply Subtype.ext; rw [coe_ZMap_iterate]; ext a b; exact hσn _

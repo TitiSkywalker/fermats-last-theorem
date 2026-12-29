@@ -1,30 +1,31 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_NumberField_Idele_exists_integral_stdAddChar_mul_ne_zero_of_continuous_of_integrable_sPartMeasure_empty
-import Theorems.Thm_AutomorphicForm_norm_whittakerCoefficient_translate_diagOne_mul_le_of_glFin_eq_one
-import Theorems.Thm_NumberField_Idele_integrable_sPartMeasure_empty_of_norm_le_ideleNorm_rpow_mul_prod_min_one_rpow_of_norm_le_rpow_neg
-import Theorems.Thm_AutomorphicForm_exists_isArchKFinite_equivariant_integral_maximalCompactAtHaar_mul_ne_zero
-import Theorems.Thm_AutomorphicForm_exists_isArchKFinite_invariant_nonneg_integral_maximalCompactAtHaar_mul_ne_zero
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.ContinuousMap.Compact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_AutomorphicForm_continuous_whittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_NumberField_Idele_exists_integral_stdAddChar_mul_ne_zero_of_continuous_of_integrable_sPartMeasure_empty
+public import Theorems.Thm_AutomorphicForm_norm_whittakerCoefficient_translate_diagOne_mul_le_of_glFin_eq_one
+public import Theorems.Thm_NumberField_Idele_integrable_sPartMeasure_empty_of_norm_le_ideleNorm_rpow_mul_prod_min_one_rpow_of_norm_le_rpow_neg
+public import Theorems.Thm_AutomorphicForm_exists_isArchKFinite_equivariant_integral_maximalCompactAtHaar_mul_ne_zero
+public import Theorems.Thm_AutomorphicForm_exists_isArchKFinite_invariant_nonneg_integral_maximalCompactAtHaar_mul_ne_zero
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.ContinuousMap.Compact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_RankinSelberg_exists_archTranslate_isArchKFinite_equivariant_nonneg_integral_mul_torusIntegral_whittakerCoefficient_ne_zero_of_eq_one
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi
@@ -64,7 +65,7 @@ theorem glFin_diagOne_of_snd_eq_one (ε : (AdeleRing (𝓞 K) K)ˣ) (hε : ((ε 
     glFin (𝓞 K) K (diagOne ε) = 1 := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [glFin_apply, diagOne_coe_apply, Units.val_one]
-  fin_cases i <;> fin_cases j <;> (try simp [Matrix.diagonal, hε]) <;> rfl
+  fin_cases i <;> fin_cases j <;> (try simp [hε]) <;> rfl
 
 theorem glFin_unipotentGL2_of_snd_eq_zero (x : AdeleRing (𝓞 K) K) (hx : x.2 = 0) :
     glFin (𝓞 K) K (unipotentGL2 x) = 1 := by
@@ -90,7 +91,7 @@ theorem centralScalar_coe_eq (z : (AdeleRing (𝓞 K) K)ˣ) :
     ((centralScalar (𝓞 K) K z : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) =
       !![(z : AdeleRing (𝓞 K) K), 0; 0, (z : AdeleRing (𝓞 K) K)] := by
   change Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 K) K) = _
-  exact (Matrix.eta_fin_two _).trans (by simp [Matrix.scalar_apply, Matrix.diagonal])
+  exact (Matrix.eta_fin_two _).trans (by simp [Matrix.scalar_apply])
 
 theorem mul_centralScalar_comm (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K) :
     g * centralScalar (𝓞 K) K z = centralScalar (𝓞 K) K z * g := by
@@ -233,7 +234,7 @@ theorem borel_maximalCompact_structure {m : AdelicGL2 (𝓞 K) K} (hm : m ∈ ad
   have harch : ∀ w : InfinitePlace K, (mat 0 1).1 w = 0 ∧ ‖(mat 0 0).1 w‖ = 1 ∧ ‖(mat 1 1).1 w‖ = 1 := by
     intro w
     have h := upper_rowIsometry (hrow w) (by rw [archComponent_apply, glArch_apply]; show (mat 1 0).1 w = 0; rw [h10]; rfl)
-    simp only [archComponent_apply, glArch_apply] at h
+    simp only [archComponent_apply] at h
     exact h
 
   have hf : ∀ i j : Fin 2, (mat i j).2 = ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) := by
@@ -326,7 +327,7 @@ theorem continuous_diagOne :
       Continuous fun t => (Matrix.diagonal ![s t, 1] : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) := by
     intro s hs
     refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hs, continuous_const]
+    fin_cases i <;> fin_cases j <;> simp [hs, continuous_const]
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · exact hmat _ Units.continuous_val
   · exact hmat _ Units.continuous_coe_inv

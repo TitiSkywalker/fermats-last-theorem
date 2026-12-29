@@ -1,8 +1,14 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
-import Mathlib.AlgebraicGeometry.Morphisms.Immersion
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsSeparated_of_comp_of_universallyClosed_of_surjective
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem solution
     pullback_map_diagonal_isPullback f f g
 
   have hR₁ : R ≫ pullback.fst (f ≫ g) (f ≫ g) = pullback.fst f f := by
-    simp only [R, pullback.map, pullback.lift_fst, Category.comp_id]
+    simp only [R, pullback.lift_fst, Category.comp_id]
   have : UniversallyClosed (R ≫ pullback.fst (f ≫ g) (f ≫ g)) := by rw [hR₁]; infer_instance
   have : IsSeparated (pullback.fst (f ≫ g) (f ≫ g)) :=
     MorphismProperty.pullback_fst _ _ inferInstance

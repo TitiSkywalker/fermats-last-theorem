@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_prod_map_GammaR_twistedGammaR_dual_and_archRootNumber_one_real_one_complex
 
 set_option autoImplicit false

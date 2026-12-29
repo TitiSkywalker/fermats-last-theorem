@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_exists_gaussFracForm_mem_laurentBaseChange_qExpFunctionFieldC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_exists_gaussFracForm_mem_laurentBaseChange_qExpFunctionFieldC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_residue_mem_qExpFunctionFieldC_gamma0_and_surj
 
 set_option autoImplicit false
@@ -66,7 +70,7 @@ private theorem residue_mul_eq_of_fracForm
   have hinv : (⟨coeffMap A.subtype x, hxF⟩ : F) * (((u⁻¹ : (R.integers)ˣ) : R.integers) : F) = 1 := by
     have h2 := congrArg (fun z : R.integers => (z : F)) u.mul_inv
     rw [hu] at h2
-    simpa using h2
+    exact h2
   have hgO : algebraMap L F c ∈ R.integers := by
     have h1 : algebraMap L F c = f * ⟨coeffMap A.subtype y, hyF⟩ * (((u⁻¹ : (R.integers)ˣ) : R.integers) : F) := by
       rw [hid, mul_assoc, hinv, mul_one]
@@ -107,7 +111,7 @@ private theorem levelZero_le_fieldBar (q : ℕ) (M' : ℕ) :
   exact (CohCarrier.GammaH_le_Gamma0 _).trans (gamma0_le_of_dvd ⟨q ^ 2, by ring⟩)
 
 private theorem T_mem_gamma0 (N : ℕ) : ModularGroup.T ∈ Gamma0 N := by
-  rw [Gamma0_mem]; simp [ModularGroup.T]
+  rw [Gamma0_mem]; simp
 
 private theorem coeffMap_subtype_C (A : ValuationSubring (AlgebraicClosure ℚ)) (a : A) :
     coeffMap A.subtype (HahnSeries.C a) = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (a : AlgebraicClosure ℚ) := by

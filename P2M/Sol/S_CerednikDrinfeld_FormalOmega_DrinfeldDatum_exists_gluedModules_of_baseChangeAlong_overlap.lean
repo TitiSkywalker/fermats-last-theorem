@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
-import Theorems.Thm_IsLocalizedModule_exists_forall_isLocalizedModule_comp_eq_of_span_eq_top
-import Theorems.Thm_Module_Invertible_of_isLocalizedModule_of_span_range_eq_top
-import Theorems.Thm_IsLocalizedModule_existsUnique_forall_comp_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_isBaseChangeAlong_of_isLocalization
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_isBaseChangeAlong_of_isBaseChangeAlong_of_isIsomorphic
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_exists_comp
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_exists_iso
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_tau_unique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadrupleRelations
+public import Theorems.Thm_IsLocalizedModule_exists_forall_isLocalizedModule_comp_eq_of_span_eq_top
+public import Theorems.Thm_Module_Invertible_of_isLocalizedModule_of_span_range_eq_top
+public import Theorems.Thm_IsLocalizedModule_existsUnique_forall_comp_eq_of_span_eq_top
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_isBaseChangeAlong_of_isLocalization
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_isBaseChangeAlong_of_isBaseChangeAlong_of_isIsomorphic
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_exists_comp
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_exists_iso
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_BaseChangeAlong_tau_unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_exists_gluedModules_of_baseChangeAlong_overlap
 
 set_option autoImplicit false
@@ -301,9 +306,9 @@ theorem piGlue
   obtain ⟨Pi1, hPi1, -⟩ := IsLocalizedModule.existsUnique_forall_comp_eq_of_span_eq_top f hf M0 X0 ρl0 ρr0 hρr0
     N0 p0 hp0 hp0c N1 (fun i => P1 i ∘ₗ p1 i) hg1
   have hPi0' : ∀ i t, p1 i (Pi0 t) = P0 i (p0 i t) := fun i t => by
-    have := congrArg (fun F : N0 →ₗ[B] M1 i => F t) (hPi0 i); simpa using this
+    have := congrArg (fun F : N0 →ₗ[B] M1 i => F t) (hPi0 i); exact this
   have hPi1' : ∀ i t, p0 i (Pi1 t) = P1 i (p1 i t) := fun i t => by
-    have := congrArg (fun F : N1 →ₗ[B] M0 i => F t) (hPi1 i); simpa using this
+    have := congrArg (fun F : N1 →ₗ[B] M0 i => F t) (hPi1 i); exact this
   refine ⟨Pi0, Pi1, hPi0', hPi1', ?_, ?_⟩
   ·
     have hgc : ∀ i j, ρl0 i j ∘ₗ (c • p0 i) = ρr0 i j ∘ₗ (c • p0 j) := by
@@ -320,7 +325,7 @@ theorem piGlue
     have heq := U0.unique h1 h2
     intro t
     have := congrArg (fun F : N0 →ₗ[B] N0 => F t) heq
-    simpa using this
+    exact this
   ·
     have hgc : ∀ i j, ρl1 i j ∘ₗ (c • p1 i) = ρr1 i j ∘ₗ (c • p1 j) := by
       intro i j
@@ -336,7 +341,7 @@ theorem piGlue
     have heq := U1.unique h1 h2
     intro t
     have := congrArg (fun F : N1 →ₗ[B] N1 => F t) heq
-    simpa using this
+    exact this
 
 end B25TG
 

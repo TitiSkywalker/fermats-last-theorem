@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_leftIntegral_sum_apply_mul_eq_counit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem HopfAlgebra.exists_leftIntegral_sum_apply_mul_eq_counit {R : Type u} [CommRing R] {B : Type v} [CommRing B] [HopfAlgebra R B]

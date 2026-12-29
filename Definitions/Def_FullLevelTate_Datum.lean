@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_HeckeGalois_EichlerShimura
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_HeckeGalois_EichlerShimura
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

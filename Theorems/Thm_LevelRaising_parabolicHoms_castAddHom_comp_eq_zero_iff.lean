@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_LevelRaising_parabolicHoms_castAddHom_comp_eq_zero_iff
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+public import P2M.Sol.S_LevelRaising_parabolicHoms_castAddHom_comp_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem LevelRaising.parabolicHoms_castAddHom_comp_eq_zero_iff

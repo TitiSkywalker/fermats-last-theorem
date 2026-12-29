@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
-import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
-import Theorems.Thm_rademacher_phi_level_witness_seven
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Int.ModEq
+public import Theorems.Thm_ModularCurve_sharpUnitNecessary_of_witness
+public import Theorems.Thm_rademacher_phi_level_witness_seven
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_mod_twelve_eq_seven
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem sharpUnitNecessary_of_mod_twelve_eq_seven (j : ℕ) : SharpUnitNecessary
   obtain ⟨hδ, hcop⟩ := etaPhase_witness_seven j
   refine sharpUnitNecessary_of_witness (12 * j + 7) (by omega) ((3 * j + 2 : ℕ) : ℤ) 4 1 one_pos
     (modEq_helper _ _ _ 1 (by push_cast; ring)) (-((j : ℤ) + 1)) ?_ ?_
-  · simpa only [mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_ofNat, Int.cast_natCast,
+  · simpa only [mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_natCast,
       Int.cast_one] using hδ
   · exact hcop
 

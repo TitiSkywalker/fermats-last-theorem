@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
+module
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 theorem HopfAlgebra.exists_withConv_tensorProduct_equiv_prod

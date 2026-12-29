@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_ValuationSubring_exists_tame_generator_inertiaSubgroupIn
-import Theorems.Thm_groupCohomology_exists_bijective_H1_map_of_restrictScalars
-import Theorems.Thm_ExtCitation_finrank_unramifiedContinuousClasses_eq_finrank_invariants
-import Theorems.Thm_groupCohomology_finiteDimensional_continuousH1_of_isOpen_of_primeLocal
-import Theorems.Thm_groupCohomology_map_apply_mem_continuousH1_comp
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_mem_inertiaSubgroupIn_pointwise_smul_iff
-import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import Theorems.Thm_groupCohomology_dualLift_unipotentOn_iff_exists_cochain_eq_sub_conj
-import Theorems.Thm_GaloisRepAdic_isLocallyConstant_dualLiftToCochain_and_eq_zero_of_isUnramifiedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_ValuationSubring_exists_tame_generator_inertiaSubgroupIn
+public import Theorems.Thm_groupCohomology_exists_bijective_H1_map_of_restrictScalars
+public import Theorems.Thm_ExtCitation_finrank_unramifiedContinuousClasses_eq_finrank_invariants
+public import Theorems.Thm_groupCohomology_finiteDimensional_continuousH1_of_isOpen_of_primeLocal
+public import Theorems.Thm_groupCohomology_map_apply_mem_continuousH1_comp
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_mem_inertiaSubgroupIn_pointwise_smul_iff
+public import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
+public import Theorems.Thm_groupCohomology_dualLift_unipotentOn_iff_exists_cochain_eq_sub_conj
+public import Theorems.Thm_GaloisRepAdic_isLocallyConstant_dualLiftToCochain_and_eq_zero_of_isUnramifiedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_submodule_finrank_le_invariants_mem_of_isUnipotentOnInertiaAt
 attribute [-instance] GaloisRep.DeformationRingData.instIsLocalHom GaloisRep.DeformationRingData.instCommRing GaloisRep.DeformationRingData.instIsLocalRing GaloisRep.DeformationRingData.instIsNoetherianRing GaloisRep.DeformationRingData.instIsAdicComplete GaloisRep.DeformationRingData.instAlgebra ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO
 attribute [-simp] GaloisRep.DeformationRingData.mk.injEq GaloisRep.DeformationRingData.mk.sizeOf_spec groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity ExtCitation.LocalLevel.coe_smul_OO IsLocalRing.principalUnits_zero
@@ -240,7 +245,7 @@ lemma mem_urClasses_iff (N : Rep K (primeLocalGaloisGroup ℓ)) (x : H1 N) :
       ∧ (∃ m : N, ∀ g : primeLocalGaloisGroup ℓ,
           primeLocalToGlobal ℓ g ∈ (primeLocalPlace ℓ).inertiaSubgroupIn ℚ → c.val g = N.ρ g m - m)
       ∧ (H1π N).hom c = x := by
-  simp only [urClasses, Submodule.mem_map]
+  simp only [Submodule.mem_map]
   constructor
   · rintro ⟨c, ⟨h1, h2⟩, h3⟩
     exact ⟨c, h1, h2, h3⟩

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_HeckeU
-import Definitions.Def_LaurentSeries_HeckeV
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_LaurentSeries_commute_heckeU_heckeU
-import Theorems.Thm_LaurentSeries_commute_heckeU_heckeV
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_LaurentSeries_HeckeV
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_LaurentSeries_commute_heckeU_heckeU
+public import Theorems.Thm_LaurentSeries_commute_heckeU_heckeV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_commute_heckeU_heckeT
 
 set_option synthInstance.maxHeartbeats 1600000

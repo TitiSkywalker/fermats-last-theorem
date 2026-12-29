@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ENat_sum_toNat_eq_sum_depth_and_finsum_eq_sum_depth
 set_option autoImplicit false
 
@@ -15,7 +21,7 @@ theorem finsum_cond_eq_sum_filter {α M : Type*} [AddCommMonoid M] (P : α → P
   rw [h]
   apply finsum_mem_eq_sum_of_inter_support_eq
   ext a
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Function.mem_support, coe_filter]
+  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, coe_filter]
   constructor
   · rintro ⟨hP, hf⟩; exact ⟨⟨hF a hP hf, hP⟩, hf⟩
   · rintro ⟨⟨-, hP⟩, hf⟩; exact ⟨hP, hf⟩

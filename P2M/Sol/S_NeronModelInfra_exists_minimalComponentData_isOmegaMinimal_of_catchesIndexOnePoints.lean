@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
-import Theorems.Thm_NeronModelInfra_exists_componentReading_data_of_smooth_of_forall_specializes
-import Theorems.Thm_NeronModelInfra_finite_maximal_specialFibre_and_existsUnique_specializes_and_exists_opens
-import Theorems.Thm_NeronModelInfra_ComponentReading_n_le_n_and_isOpenImmersion_of_n_eq_of_specializes
-import Theorems.Thm_NeronModelInfra_exists_nhds_extension_chart_of_catchesIndexOnePoints
-import Theorems.Thm_NeronModelInfra_exists_isOpenImmersion_model_isIso_genericFibre_of_isOpenImmersion_chart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
+public import Theorems.Thm_NeronModelInfra_exists_componentReading_data_of_smooth_of_forall_specializes
+public import Theorems.Thm_NeronModelInfra_finite_maximal_specialFibre_and_existsUnique_specializes_and_exists_opens
+public import Theorems.Thm_NeronModelInfra_ComponentReading_n_le_n_and_isOpenImmersion_of_n_eq_of_specializes
+public import Theorems.Thm_NeronModelInfra_exists_nhds_extension_chart_of_catchesIndexOnePoints
+public import Theorems.Thm_NeronModelInfra_exists_isOpenImmersion_model_isIso_genericFibre_of_isOpenImmersion_chart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_minimalComponentData_isOmegaMinimal_of_catchesIndexOnePoints
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_zp
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd NeronSpecialFibreInfra.neronEndExtension_genericFibreRestrict NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_fst_assoc NeronSpecialFibreInfra.specialFibreRestrict_coe_comp_snd_assoc NeronSpecialFibreInfra.genericFibreRestrict_neronEndExtension NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe
@@ -41,8 +46,8 @@ theorem genericFibreRestrict_incl_val {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRing
       pullback.map (W.ι ≫ f) (specGenericFibreInclusion R K) f (specGenericFibreInclusion R K) W.ι (𝟙 _)
         (𝟙 _) (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) := by
   apply pullback.hom_ext
-  · simp only [genericFibreRestrict, pullback.map, pullback.lift_fst, Category.comp_id]
-  · simp only [genericFibreRestrict, pullback.map, pullback.lift_snd, Category.comp_id]
+  · simp only [genericFibreRestrict, pullback.map, Category.comp_id]
+  · simp only [genericFibreRestrict, pullback.map, Category.comp_id]
 
 structure Completion (M : ModelFamily R K gK) (i : M.ι) where
   Y' : Scheme.{u}
@@ -349,8 +354,7 @@ theorem reach (T : ComponentReading R K gK d ω) :
     rw [h3, genericFibreRestrict_incl_val, ← Category.assoc]
     congr 1
     apply pullback.hom_ext
-    · simp only [genericFibreRestrict, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc,
-        Category.comp_id]
+    · simp only [genericFibreRestrict, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
       change pullback.fst (W.ι ≫ T.f) (specGenericFibreInclusion R K) ≫ k ≫ U.ι = _
       rw [hk]
     · simp only [genericFibreRestrict, pullback.map, Category.assoc, pullback.lift_snd, Category.comp_id]
@@ -527,7 +531,7 @@ theorem rel_symm (c c' : Idx K M hM) (h : Rel K M hM hω c c') : Rel K M hM hω 
     have e1 : (genericFibreRestrict R K (fc K M hM c) (W.ι ≫ fc K M hM c) (schemeHomOverComp h ε')).1 =
         (genericFibreRestrict R K (fc K M hM c) (W.ι ≫ fc K M hM c) ⟨W.ι, rfl⟩).1 := by
       apply gFR_val_congr
-      simp only [NeronModelInfra.schemeHomOverComp_coe]
+      simp only
       change ι'.hom ≫ ι'.inv ≫ W.ι = W.ι
       rw [Iso.hom_inv_id_assoc]
     have e2 : (genericFibreRestrict R K (fc K M hM c') (W.ι ≫ fc K M hM c) (schemeHomOverComp h ⟨W'.ι, rfl⟩)).1 =

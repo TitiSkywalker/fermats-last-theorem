@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidAlgebra_natCard_withConv_algHom_pow_eq_one
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem char_ext {ι : Type*} (b : Module.Basis ι ℤ M) (ψ ψ' : Multiplicati
   simp only [AddMonoidHom.coe_toIntLinearMap] at hx
   have hx' : ψ.toHomUnits x = ψ'.toHomUnits x := Additive.ofMul.injective hx
   have := congrArg (fun u : Aˣ => (u : A)) hx'
-  simpa using this
+  exact this
 
 variable (M A)
 
@@ -104,7 +110,7 @@ theorem natCard_char_pow_eq_one [Module.Free ℤ M] [Module.Finite ℤ M]
         congrArg Additive.toMul hx
       rw [zpow_natCast] at hx'
       have := congrArg (fun u : Aˣ => (u : A)) hx'
-      simp [Units.val_pow_eq_pow_val] at this
+      simp at this
       exact this
     refine ⟨⟨ψ, hψm⟩, funext fun i => ?_⟩
     apply Subtype.ext

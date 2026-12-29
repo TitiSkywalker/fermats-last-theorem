@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_exists_isClosedImmersion_levelSet
 
 set_option autoImplicit false
@@ -89,7 +95,7 @@ theorem solution
   let ι := q ≫ e ≫ chartMap c U₀ hU₀ S
   have hιsnd : ι ≫ baseChange R c S = specMap S (S ⊗[R] Γ(C, U₀) ⧸ I) := by
     show (q ≫ e ≫ chartMap c U₀ hU₀ S) ≫ pullback.snd c (specMap R S) = _
-    simp only [Category.assoc, chartMap_snd, q, e]
+    simp only [Category.assoc, chartMap_snd, e]
     rw [pullbackSpecIso_inv_fst', ← Spec.map_comp]
     rfl
   refine ⟨ι, ?_, hιsnd⟩

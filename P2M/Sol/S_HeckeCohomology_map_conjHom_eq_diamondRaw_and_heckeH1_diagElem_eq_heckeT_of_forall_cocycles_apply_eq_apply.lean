@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_map_conjHom_eq_diamondRaw_and_heckeH1_diagElem_eq_heckeT_of_forall_cocycles_apply_eq_apply
 
 set_option autoImplicit false
@@ -72,7 +77,7 @@ theorem smul_infty_eq_smul_infty (g g' : CuspidalType.GL2 q)
   unfold infty
   rw [gl_smul_mk, gl_smul_mk]
   apply mk_eq_mk_of_cross
-  simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
+  simpa [dotProduct, Fin.sum_univ_two] using h
 
 theorem smul_infty_of_lowerLeft_eq_zero (g : CuspidalType.GL2 q)
     (h : (g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 0 = 0) : g • infty q = infty q := by
@@ -90,7 +95,7 @@ theorem eq_infty_of_unipotent_smul_eq (x : CuspidalType.ProjLine q) (T : Cuspida
     have h0 := congrFun ha 0
     have h1 := congrFun ha 1
     simp only [hT, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, one_mul, zero_mul, zero_add] at h0 h1
 
     have hv1 : v 1 = 0 := by
@@ -220,7 +225,7 @@ theorem red_cTop_smul_infty (ℓ : ℕ) (u : (ZMod q)ˣ) (hu : (u : ZMod q) = �
   change ((u : ZMod q) * ((((CohCarrier.conjUpperMat ℓ ((m : ↥(CohCarrier.GammaH N ⊥)) : SL(2, ℤ))
       hdvd) 0 0 : ℤ) : ZMod q)) + 0 * _) * _ = _
   simp only [CohCarrier.conjUpperMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_fin_one, zero_mul, add_zero, zero_add, one_mul, Int.cast_mul, Int.cast_natCast]
+    zero_mul, add_zero, zero_add, one_mul, Int.cast_mul, Int.cast_natCast]
   rw [← hu]
   ring
 
@@ -370,7 +375,7 @@ theorem out_inv_mul_mul_out_mem (g : G) (x : G ⧸ S) : x.out⁻¹ * g * (g⁻¹
   have h2 := QuotientGroup.eq.mp (((g⁻¹ • x).out_eq').trans h1)
 
   have := Subgroup.inv_mem _ h2
-  simpa [mul_assoc] using this
+  simpa using this
 
 noncomputable def τ (g : G) (x : G ⧸ S) : S := ⟨x.out⁻¹ * g * (g⁻¹ • x).out, out_inv_mul_mul_out_mem S g x⟩
 

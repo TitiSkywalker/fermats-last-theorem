@@ -1,8 +1,14 @@
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_PointTransport
-import Mathlib.RingTheory.FormalGroup.Basic
-import Mathlib.RingTheory.MvPowerSeries.Rename
+module
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_PointTransport
+public import Mathlib.RingTheory.FormalGroup.Basic
+public import Mathlib.RingTheory.MvPowerSeries.Rename
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

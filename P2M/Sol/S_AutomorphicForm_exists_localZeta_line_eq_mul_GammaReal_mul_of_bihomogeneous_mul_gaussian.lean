@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_NumberField_InfinitePlace_Completion_exists_forall_apply_eq_cpow_of_extensionEmbedding_eq_of_continuous
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Theorems.Thm_NumberField_InfinitePlace_Completion_exists_forall_apply_eq_cpow_of_extensionEmbedding_eq_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_localZeta_line_eq_mul_GammaReal_mul_of_bihomogeneous_mul_gaussian
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem measure_singleton_eq_zero (T : K ≃+* E) (hT : ∀ t, ‖T t‖ = ‖t�
     rw [Measure.map_apply (measurable_T T hT) (measurableSet_singleton _)]
     congr 1
     ext s
-    simp only [mem_preimage, mem_singleton_iff]
+    simp only [mem_singleton_iff]
     exact T.injective.eq_iff
   rw [← h1]
   exact measure_singleton _
@@ -272,7 +277,7 @@ theorem angular (hf : PlaceFacts w μa) (χ : (w.Completion)ˣ →* ℂˣ) (a b 
   have hut' : ut = ur * U := by rw [hU, mul_comm ut, mul_inv_cancel_left]
   have htval : t = tr * (U : w.Completion) := by
     have := congrArg (fun v : (w.Completion)ˣ => (v : w.Completion)) hut'
-    simpa [hut, hur, Units.val_mul] using this
+    simpa [hut, hur] using this
   have hιt : extensionEmbedding w t = (r : ℂ) * extensionEmbedding w (U : w.Completion) := by
     rw [htval, map_mul, htr]
   have hχt : ((χ ut : ℂˣ) : ℂ) = ((χ ur : ℂˣ) : ℂ) * ((χ U : ℂˣ) : ℂ) := by
@@ -321,7 +326,7 @@ theorem core (hf : PlaceFacts w μa) (χ : (w.Completion)ˣ →* ℂˣ)
   set w₀ : ℂ := (n : ℂ) * z + ((a + b : ℕ) : ℂ) + s with hw₀
   have hw₀re : 0 < w₀.re := by
     simp only [hw₀, Complex.add_re, Complex.mul_re, Complex.natCast_re, Complex.natCast_im, zero_mul,
-      sub_zero, hsre, add_zero]
+      hsre, add_zero]
     have : (0 : ℝ) ≤ ((a + b : ℕ) : ℝ) := by positivity
     have hn0 : (0 : ℝ) < n := by exact_mod_cast mult_pos'
     nlinarith
@@ -342,11 +347,11 @@ theorem core (hf : PlaceFacts w μa) (χ : (w.Completion)ˣ →* ℂˣ)
   have h0 : ∀ᵐ t ∂μa, t ≠ 0 := by
     have : {(0 : w.Completion)}ᶜ ∈ ae μa := compl_mem_ae_iff.2 (hf.hnull 0)
     filter_upwards [this] with t ht
-    simpa using ht
+    exact ht
   have hrestr : μa.restrict {0}ᶜ = μa := by
     refine Measure.restrict_eq_self_of_ae_mem ?_
     filter_upwards [h0] with t ht
-    simpa using ht
+    exact ht
   have hdlt : ∀ᵐ t ∂(μa.restrict {0}ᶜ), d t < ∞ := by
     rw [hrestr]
     filter_upwards [h0] with t ht

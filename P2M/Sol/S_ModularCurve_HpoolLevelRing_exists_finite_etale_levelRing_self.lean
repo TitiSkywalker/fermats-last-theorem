@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_ModularCurve_HpoolLevelRing
-import Theorems.Thm_Polynomial_finite_setOf_criticalValue
-import Theorems.Thm_Polynomial_separable_sub_C_of_forall_eval_derivative
-import Theorems.Thm_IsDedekindDomain_etale_quotient_map_span_of_separable_of_forall_isUnramifiedAt
-import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
-import Theorems.Thm_ModularCurve_HpoolLevelRing_exists_pFibre_dictionary
-import Theorems.Thm_ModularCurve_HpoolLevelRing_exists_forall_isUnramifiedAt_polynomial_of_aeval_notMem
-import Theorems.Thm_ModularCurve_HpoolLevelRing_finite_levelRing
-import Theorems.Thm_ModularCurve_HpoolLevelRing_rankAtStalk_levelRing_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_ModularCurve_HpoolLevelRing
+public import Theorems.Thm_Polynomial_finite_setOf_criticalValue
+public import Theorems.Thm_Polynomial_separable_sub_C_of_forall_eval_derivative
+public import Theorems.Thm_IsDedekindDomain_etale_quotient_map_span_of_separable_of_forall_isUnramifiedAt
+public import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
+public import Theorems.Thm_ModularCurve_HpoolLevelRing_exists_pFibre_dictionary
+public import Theorems.Thm_ModularCurve_HpoolLevelRing_exists_forall_isUnramifiedAt_polynomial_of_aeval_notMem
+public import Theorems.Thm_ModularCurve_HpoolLevelRing_finite_levelRing
+public import Theorems.Thm_ModularCurve_HpoolLevelRing_rankAtStalk_levelRing_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_HpoolLevelRing_exists_finite_etale_levelRing_self
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
@@ -283,7 +288,7 @@ theorem exists_int_kills_torsion (hc : c ≠ 0) (p : ℕ) (hp : p.Prime)
     have h1 : r • (⟨t, ht⟩ : T) = 0 := Submodule.mem_annihilator.1 hrann ⟨t, ht⟩ Submodule.mem_top
     have h1' : algebraMap (Localization.Away c) (Br A u g c) r * t = 0 := by
       have := congrArg Subtype.val h1
-      simp only [Submodule.coe_smul_of_tower, ZeroMemClass.coe_zero] at this
+      simp only [Submodule.coe_smul_of_tower] at this
       rw [← Algebra.smul_def]
       exact this
     have hN : algebraMap ℤ (Br A u g c) N = algebraMap (Localization.Away c) (Br A u g c) (algebraMap ℤ _ c ^ k) *
@@ -460,7 +465,7 @@ theorem exists_etale_int (hc : c ≠ 0) (p : ℕ) [hp : Fact p.Prime] (hpc : ¬ 
           obtain ⟨v, hv⟩ := hu.exists_left_inv
           have := Ideal.mul_mem_left _ v h''; rwa [hv] at this)))))
   have hassocR : Associated c' (algebraMap ℤ (Localization.Away c) N) :=
-    ⟨((IsLocalization.Away.algebraMap_isUnit (S := Localization.Away c) c).pow k).unit, by simpa using hN⟩
+    ⟨((IsLocalization.Away.algebraMap_isUnit (S := Localization.Away c) c).pow k).unit, hN⟩
   refine ⟨N, hN0, hNp, ?_⟩
 
   haveI : IsDomain (Localization.Away (c * N)) := isDomain_away (mul_ne_zero hc hN0)

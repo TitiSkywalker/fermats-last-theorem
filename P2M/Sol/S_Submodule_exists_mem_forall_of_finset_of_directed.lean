@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import Theorems.Thm_groupCohomology_inflationImage_antitone
-import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocallyConstantClasses
+public import Theorems.Thm_groupCohomology_inflationImage_antitone
+public import Theorems.Thm_groupCohomology_finiteDimensional_inflationImage
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_mem_forall_of_finset_of_directed
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem solution
           (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 = 1 ∧
           (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0} := by
       ext g
-      simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+      simp only [MonoidHom.mem_range, Set.mem_setOf_eq]
       constructor
       · rintro ⟨x, rfl⟩
         simp [unipotentGL2Hom, unipotentGL2]
@@ -40,7 +46,7 @@ theorem solution
         refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1), ?_⟩
         apply Units.ext
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [unipotentGL2Hom, unipotentGL2, h00, h11, h10]
+        fin_cases i <;> fin_cases j <;> simp [unipotentGL2Hom, h00, h11, h10]
     rw [hset]
     have hc : Continuous (fun g : GL (Fin 2) (v.adicCompletion K) => (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) :=
       Units.continuous_val

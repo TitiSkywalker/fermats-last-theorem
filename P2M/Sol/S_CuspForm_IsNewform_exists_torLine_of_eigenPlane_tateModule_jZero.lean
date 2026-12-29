@@ -1,28 +1,28 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_EichlerShimuraData
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Theorems.Thm_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero
-import Theorems.Thm_ModularCurve_goodEigensystemOccursAt_of_divisible
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_heckeInputsAll
-import Theorems.Thm_TensorProduct_mem_span_unitTmul_of_forall_apply_eq_zero
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import Definitions.Def_ModularCurve_ToricDichotomyData
-import Definitions.Def_ModularCurve_JZeroNeronData
-import Theorems.Thm_ModularCurve_nonempty_jZeroSemistableSpecialization_neronClauses
-import Theorems.Thm_ModularCurve_existsToricDichotomyData_of_jZeroSemistableSpecialization
-import Theorems.Thm_ModularCurve_finite_componentGroup_of_pos
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_EichlerShimuraData
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Theorems.Thm_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero
+public import Theorems.Thm_ModularCurve_goodEigensystemOccursAt_of_divisible
+public import Theorems.Thm_TensorProduct_mem_span_unitTmul_of_forall_apply_eq_zero
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_ModularCurve_ToricMonodromyPart
+public import Definitions.Def_ModularCurve_ToricDichotomyData
+public import Definitions.Def_ModularCurve_JZeroNeronData
+public import Theorems.Thm_ModularCurve_nonempty_jZeroSemistableSpecialization_neronClauses
+public import Theorems.Thm_ModularCurve_existsToricDichotomyData_of_jZeroSemistableSpecialization
+public import Theorems.Thm_ModularCurve_finite_componentGroup_of_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_exists_torLine_of_eigenPlane_tateModule_jZero
 attribute [-instance] TateModule.instModule TateModule.instSMul ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0
@@ -608,7 +608,7 @@ theorem end_comp_self_eq_smul_on_span (g : Module.End K V) (c : K) {s : Set V}
   have hle : Submodule.span K s ≤ LinearMap.eqLocus (g ∘ₗ g) (c • LinearMap.id) :=
     Submodule.span_le.mpr fun x hx => by
       simpa [LinearMap.comp_apply, LinearMap.smul_apply] using h x hx
-  simpa [LinearMap.comp_apply, LinearMap.smul_apply] using hle hv
+  simpa [LinearMap.smul_apply] using hle hv
 
 theorem end_mem_span_of_mem_span (g : Module.End K V) {s₀ : Set V}
     (h : ∀ v ∈ s₀, g v ∈ Submodule.span K s₀) {v : V} (hv : v ∈ Submodule.span K s₀) :
@@ -722,7 +722,7 @@ theorem galSmul_eq_self_of_mem_tateToric
     galSmul lam σ x = x := by
   refine Subtype.ext (funext fun n => ?_)
   have := D.inertia_fix (lam ^ n) σ hσ _ ((mem_tateToric_iff lam D).mp hx n)
-  simpa using this
+  exact this
 
 theorem galSmul_sub_self_mem_tateToric
     [Fact lam.Prime] (hlq : lam ≠ q)
@@ -733,7 +733,7 @@ theorem galSmul_sub_self_mem_tateToric
   have hcop : (lam ^ n).Coprime q :=
     Nat.Coprime.pow_left _ ((Nat.coprime_primes Fact.out Fact.out).mpr hlq)
   have h := D.inertia_unipotent (lam ^ n) hcop σ hσ _ (apply_mem_jZeroTorsion lam x n)
-  simpa using h
+  exact h
 
 theorem galSmul_mem_tateToric_of_mem_decompositionSubgroup
     {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.decompositionSubgroup ℚ)
@@ -741,7 +741,7 @@ theorem galSmul_mem_tateToric_of_mem_decompositionSubgroup
     galSmul lam σ x ∈ tateToric lam D := by
   refine (mem_tateToric_iff lam D).mpr fun n => ?_
   have h := D.toric_dec (lam ^ n) σ hσ _ ((mem_tateToric_iff lam D).mp hx n)
-  simpa using h
+  exact h
 
 theorem galSmul_galSmul_coe_eq_of_isFrobeniusAt
     [Fact lam.Prime] (hlq : lam ≠ q)
@@ -764,7 +764,7 @@ theorem galSmul_galSmul_eq_zsmul_of_isFrobeniusAt
   rw [coe_galSmul, coe_galSmul, hcoe]
   funext n
   have h := galSmul_galSmul_coe_eq_of_isFrobeniusAt lam D hlq hσ hx n
-  simpa using h
+  exact h
 
 theorem galSmul_galSmul_eq_nsmul_of_isFrobeniusAt
     [Fact lam.Prime] (hlq : lam ≠ q)
@@ -940,10 +940,10 @@ theorem line_scalar (L : Submodule K V) (hL : finrank K L = 1)
   obtain ⟨d, hd⟩ := hv ⟨w, hw⟩
   have hd' : d • (v : V) = w := by
     have := congrArg Subtype.val hd
-    simpa using this
+    exact this
   have hc' : g (v : V) = c • (v : V) := by
     have := congrArg Subtype.val hc
-    simpa using this.symm
+    exact this.symm
   rw [← hd', map_smul, hc', smul_smul, smul_smul, mul_comm]
 
 theorem line_scalar_sq (L : Submodule K V) (hL : finrank K L = 1)
@@ -1030,7 +1030,7 @@ theorem quot_of_det [FiniteDimensional K U] (hU : finrank K U = 2)
 
   set h : U →ₗ[K] U := f - d • (LinearMap.id : U →ₗ[K] U) with hh
   have happ : ∀ u : U, h u = f u - d • u := fun u => by
-    simp [hh, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply]
+    simp [hh, LinearMap.sub_apply, LinearMap.smul_apply]
   have key0 : h (b 0) ∈ Lp := by
     rw [happ, hfy, add_sub_cancel_left, hb1]
     exact Lp.smul_mem _ v.2
@@ -1069,8 +1069,7 @@ theorem det_sq_absurd (W : Submodule K V) (hW2 : finrank K W = 2) (f : V →ₗ[
     apply LinearMap.ext
     intro u
     apply Subtype.ext
-    simp only [Module.End.mul_apply, LinearMap.smul_apply, Module.End.one_apply,
-      Submodule.coe_smul, hg, LinearMap.coe_restrict_apply]
+    simp only [Module.End.mul_apply, LinearMap.smul_apply, Submodule.coe_smul, hg, LinearMap.coe_restrict_apply]
     exact hsq u u.2
   have h := congrArg LinearMap.det hgg
   rw [map_mul, LinearMap.det_smul, map_one, mul_one, hdet, hW2] at h
@@ -1584,7 +1583,7 @@ theorem exists_tate_nontoric_of_bot
       rw [PadicInt.unitCoeff_spec ha, mul_smul] at hax
       have hpow : ((lam : ℤ_[lam]) ^ a.valuation) • x = 0 := by
         have h2 := congrArg (fun z => (((PadicInt.unitCoeff ha)⁻¹ : ℤ_[lam]ˣ) : ℤ_[lam]) • z) hax
-        simpa [smul_smul] using h2
+        simpa using h2
       have hnat : ((lam ^ a.valuation : ℕ) : ℤ_[lam]) • x = 0 := by
         rw [Nat.cast_pow]; exact hpow
       rw [Nat.cast_smul_eq_nsmul] at hnat
@@ -1641,7 +1640,7 @@ theorem exists_tate_nontoric_of_bot
       have h2 : Aux4G2Tor.galSmul lam σ y = y := sub_eq_zero.mp h1
       have h3 := congrFun (congrArg (fun z : ↥(ModularCurve.TateModule lam (JZero (N * q))) =>
         (z : ℕ → JZero (N * q))) h2) n
-      simpa using h3
+      exact h3
     have hkill : ∀ t ∈ I, t ∈ MvPolynomial.supported ℤ {ℓ : Nat.Primes | ¬ (ℓ : ℕ) ∣ N * q} →
         t • y = 0 := fun t ht hts => hy (Sum.inr ⟨t, ht, hts⟩)
     have htoric : ∀ n : ℕ, ((c • y : ↥(ModularCurve.TateModule lam (JZero (N * q)))) : ℕ → JZero (N * q)) n

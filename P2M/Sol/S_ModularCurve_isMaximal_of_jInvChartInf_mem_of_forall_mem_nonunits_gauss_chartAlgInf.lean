@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isMaximal_of_jInvChartInf_mem_of_forall_mem_nonunits_gauss_chartAlgInf
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem isMaximal_of_X_mem_of_C_mem {A : Type} [CommRing A] [IsLocalRing A] (ϖ 
     (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ}) (P : Ideal (Polynomial A)) [P.IsPrime]
     (hX : (Polynomial.X : Polynomial A) ∈ P) (hC : Polynomial.C ϖ ∈ P) : P.IsMaximal := by
   let cc : Polynomial A →+* A := Polynomial.constantCoeff
-  have hcc : Function.Surjective cc := fun a => ⟨Polynomial.C a, by simp [cc, Polynomial.constantCoeff_apply]⟩
+  have hcc : Function.Surjective cc := fun a => ⟨Polynomial.C a, by simp [cc]⟩
   have hker : RingHom.ker cc ≤ P := by
     intro p hp
     rw [RingHom.mem_ker] at hp

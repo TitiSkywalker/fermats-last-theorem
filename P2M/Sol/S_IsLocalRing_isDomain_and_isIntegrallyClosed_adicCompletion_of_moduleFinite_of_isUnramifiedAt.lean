@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_Algebra_IsUnramifiedAt_isRegularLocalRing_localization_of_ne_maximalIdeal
-import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
-import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_Algebra_IsUnramifiedAt_isRegularLocalRing_localization_of_ne_maximalIdeal
+public import Theorems.Thm_IsIntegrallyClosed_isRegularLocalRing_localization_of_ne_maximalIdeal_of_ringKrullDim_le_two
+public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+public import Theorems.Thm_IsLocalRing_isDomain_and_isIntegrallyClosed_and_isFractionRing_of_forall_not_isMaximal_isRegularLocalRing
+public import Theorems.Thm_IsIntegrallyClosed_exists_isRegular_pair_of_two_le_ringKrullDim
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isDomain_and_isIntegrallyClosed_adicCompletion_of_moduleFinite_of_isUnramifiedAt
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem algebraMap_mem_nonZeroDivisors_of_isRegular_pair
 
   have hmem : algebraMap R₀ B r ∈ ((nonZeroDivisors B : Set B)ᶜ) := hzd
   rw [← biUnion_associatedPrimes_eq_compl_nonZeroDivisors B] at hmem
-  simp only [Set.mem_iUnion, exists_prop] at hmem
+  simp only [Set.mem_iUnion] at hmem
   obtain ⟨𝔓, h𝔓, hr𝔓⟩ := hmem
   obtain ⟨h𝔓p, y, hy⟩ := (isAssociatedPrime_iff).mp h𝔓
   haveI := h𝔓p

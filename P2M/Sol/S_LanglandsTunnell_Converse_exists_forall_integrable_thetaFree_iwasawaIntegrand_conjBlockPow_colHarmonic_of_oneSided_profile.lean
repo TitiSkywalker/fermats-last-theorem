@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_thetaFree_iwasawaIntegrand_conjBlockPow_colHarmonic_of_oneSided_profile
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -40,7 +46,7 @@ end Profile
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
   rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
+  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re]
   rw [this, Real.exp_zero]
 
 theorem continuous_psi : Continuous ArchR.psi := by
@@ -130,7 +136,7 @@ theorem measurable_quasiChar (u : ℂ) (e : ZMod 2) : Measurable (ArchR.quasiCha
   refine ((Complex.measurable_ofReal.comp measurable_abs).pow_const _).mul ?_
   by_cases h : e = 0
   · simp only [h, if_true]; exact measurable_const
-  · simp only [h, if_false]; exact measurable_sign_coe
+  · simp only [h]; exact measurable_sign_coe
 
 theorem exists_bound_Fp₂ {P₂ : RealArchParam} (D : ArchDatumR P₂) (N : ℕ) :
     ∃ CF σ₁ : ℝ, 0 ≤ CF ∧ (N : ℝ) ≤ σ₁ ∧ ∀ τ : ℝ, τ ≠ 0 → ‖Fp D τ‖ ≤ CF * (|τ| ^ (-σ₁) + |τ| ^ (-(N : ℝ))) := by
@@ -519,7 +525,7 @@ theorem solution
         rexp (-(π / y₁ ^ 2)) * rexp (-(π / y₂ ^ 2)) * rexp (-π * u ^ 2) := by
       rw [← Real.exp_add, ← Real.exp_add]; congr 1; field_simp; ring
     simp only [hΦ, M2, norm_mul, Complex.norm_real, Real.norm_eq_abs, nQ1, nC, ncp1, ncp2, nhalf,
-      nIa, nIy, nBp, norm_psi, abs_abs, abs_inv, abs_mul, abs_pow, abs_of_pos hy₂, Real.abs_exp, eα, eβ, eβm, eγ, eγm, eE, Fp]
+      nIa, nIy, nBp, norm_psi, abs_abs, abs_inv, abs_mul, abs_pow, abs_of_pos hy₂, Real.abs_exp, eα, eβ, eβm, eγ, eγm, eE]
     have hFp : 0 ≤ ‖D.W (ArchR.diagOne (a * t * y₁ / y₂))‖ := norm_nonneg _
     have hW0 : 0 ≤ ‖W t‖ := norm_nonneg _
     have hG0 : 0 ≤ ‖Complex.Gamma (w / 2)‖ := norm_nonneg _

@@ -1,7 +1,13 @@
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DirichletCharacter_hasConductorExponentAt_localChar_dirichletIdeleChar
 
 set_option autoImplicit false
@@ -170,7 +176,7 @@ private theorem exists_localChar_ne_one (hχ : χ.IsPrimitive) (q : Nat.Primes) 
     (hm : m < N.factorization q) :
     ∃ u ∈ higherUnitsAt ℚ (plc q) m, localChar (DirichletCharacter.dirichletIdeleChar χ) (plc q) u ≠ 1 := by
   by_contra hcon
-  simp only [not_exists, not_and, ne_eq, not_not] at hcon
+  simp only [not_exists, not_and, not_not] at hcon
   have hpp : (q : ℕ).Prime := q.2
   have hN : N ≠ 0 := NeZero.ne N
   have ha0 : N.factorization q ≠ 0 := by omega

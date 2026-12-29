@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSite
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_twoAffineLineCover_subscheme_of_chartTable
-import Theorems.Thm_AlgebraicCurve_CurveModel_exists_iso_of_twoAffineLineCover
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
-import Theorems.Thm_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap
-import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSite
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_twoAffineLineCover_subscheme_of_chartTable
+public import Theorems.Thm_AlgebraicCurve_CurveModel_exists_iso_of_twoAffineLineCover
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
+public import Theorems.Thm_AlgebraicGeometry_isIso_fiberToSpecResidueField_of_preimage_eq_singleton_of_isIso_residueFieldMap
+public import Theorems.Thm_AlgebraicGeometry_IsClosedImmersion_exists_iso_hom_comp_eq_of_range_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3Asm_exc_rational
 attribute [-instance] AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
 attribute [-simp] AlgebraicCurve.CurveModel.coe_gInf AlgebraicCurve.CurveModel.coe_tInvChart AlgebraicCurve.CurveModel.ιInf_gluedToBase_assoc AlgebraicCurve.CurveModel.ιInf_gluedToBase AlgebraicCurve.CurveModel.primeOfι₀_asIdeal AlgebraicCurve.CurveModel.coe_tChart AlgebraicCurve.CurveModel.ι₀_gluedToBase_assoc AlgebraicCurve.CurveModel.primeOfιInf_asIdeal AlgebraicCurve.CurveModel.ι₀_gluedToBase AlgebraicCurve.CurveModel.coe_tma AlgebraicCurve.CurveModel.coe_primeEquivChartPlaces
@@ -74,10 +79,10 @@ theorem isPullback_away :
 
   have hM : Algebra.algebraMapSubmonoid κ[X] (Submonoid.powers (X : k[X])) = Submonoid.powers (X : κ[X]) := by
     ext p
-    simp only [Algebra.algebraMapSubmonoid, Submonoid.mem_map, Submonoid.mem_powers_iff]
+    simp only [Algebra.algebraMapSubmonoid, Submonoid.mem_map]
     constructor
-    · rintro ⟨_, ⟨n, rfl⟩, rfl⟩; exact ⟨n, by simp [Polynomial.algebraMap_def]⟩
-    · rintro ⟨n, rfl⟩; exact ⟨X ^ n, ⟨n, rfl⟩, by simp [Polynomial.algebraMap_def]⟩
+    · rintro ⟨_, ⟨n, rfl⟩, rfl⟩; exact ⟨n, by simp⟩
+    · rintro ⟨n, rfl⟩; exact ⟨X ^ n, ⟨n, rfl⟩, by simp⟩
   haveI : IsLocalization (Algebra.algebraMapSubmonoid κ[X] (Submonoid.powers (X : k[X]))) (Localization.Away (X : κ[X])) := by
     rw [hM]; infer_instance
   haveI : Algebra.IsPushout k[X] κ[X] (Localization.Away (X : k[X])) (Localization.Away (X : κ[X])) :=
@@ -646,7 +651,7 @@ theorem closure_lines_eq (e : ℕ) (k : Fin e) (hk : 0 < (k : ℕ)) :
       obtain ⟨j, hj, Q, hQ, rfl⟩ := hz
       exact (Resolution.mem_closure_lineGen_iff ((p : ℕ) : O) e (IsLocalRing.maximalIdeal O) (p_mem_maximalIdeal p O hϖ) k _).mpr
         (Or.inr ⟨j, Q, hj, hUle Q (hQ (Set.mem_singleton _)), rfl⟩)
-    · simp only [Set.mem_iUnion, Set.mem_image] at hz
+    · simp only [Set.mem_iUnion] at hz
       obtain ⟨j, hj, Q, hQ, rfl⟩ := hz
       have hjk : j = k := Fin.ext hj
       subst hjk
@@ -655,7 +660,7 @@ theorem closure_lines_eq (e : ℕ) (k : Fin e) (hk : 0 < (k : ℕ)) :
   · refine closure_mono ?_
     rw [Set.singleton_subset_iff]
     refine Or.inr ?_
-    simp only [Set.mem_iUnion, Set.mem_image]
+    simp only [Set.mem_iUnion]
     refine ⟨k, rfl, ⟨lineVIdeal ((p : ℕ) : O) (IsLocalRing.maximalIdeal O) (p_mem_maximalIdeal p O hϖ), inferInstance⟩, ?_, ?_⟩
     · exact Set.singleton_subset_iff.mpr (V_mem_lineVIdeal ((p : ℕ) : O) (IsLocalRing.maximalIdeal O) (p_mem_maximalIdeal p O hϖ))
     · rfl

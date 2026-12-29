@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_isReduced_of_perfectField_of_isReduced
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_GeometricallyReduced_of_isReduced_of_perfectField
 set_option autoImplicit false
 open scoped TensorProduct

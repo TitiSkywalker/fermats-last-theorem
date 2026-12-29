@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_tateFourier_tateFourier_eq_of_isSchwartzBruhat
 
 set_option autoImplicit false
@@ -346,7 +351,7 @@ theorem tateFourier_tateFourier_of_scale
       exact hI1.mul_prod hI2
     refine hdom.mono' ?_ (Filter.Eventually.of_forall fun p => ?_)
     · refine Measurable.aestronglyMeasurable ?_
-      simp only [hG, Function.uncurry_def]
+      simp only [hG]
       refine ((((measurable_const.indicator hEmeas).comp measurable_fst)).mul
         (hψc.measurable.comp (measurable_fst.mul measurable_const))).mul
         ((hfc.measurable.comp measurable_snd).mul (hψc.measurable.comp (measurable_snd.mul measurable_fst)))
@@ -363,7 +368,7 @@ theorem tateFourier_tateFourier_of_scale
       unfold tateFourier
       rw [← integral_const_mul]
       refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-      simp only [hG]
+      simp only
       rw [show y * (z + x) = z * y + y * x by ring, AddChar.map_add_eq_mul]
       ring
     rw [h1, hE, tateFourier_ball_indicator μ ψ hψn hψn' (n + m) (z + x)]

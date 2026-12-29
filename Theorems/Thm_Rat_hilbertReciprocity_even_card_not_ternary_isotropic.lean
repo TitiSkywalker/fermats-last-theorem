@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Rat_hilbertReciprocity_even_card_not_ternary_isotropic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField
 theorem Rat.hilbertReciprocity_even_card_not_ternary_isotropic

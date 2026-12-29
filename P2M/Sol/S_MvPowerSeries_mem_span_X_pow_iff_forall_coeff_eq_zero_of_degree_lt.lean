@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem solution
     | add x y _ _ hx hy => exact hadd 1 x y hx hy
     | smul r x _ hx =>
       have := hmul 0 1 r x (fun n hn => by omega) hx
-      simpa using this
+      exact this
 
   have hpow : ∀ d, ∀ a ∈ N ^ d, P d a := by
     intro d

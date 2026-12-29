@@ -1,25 +1,27 @@
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_RatIdele_Normalizer
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import P2M.Util
+module
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+public import P2M.Util
+import all Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_godementInner3_mulShift_polyGauss3_continuousOn_and_decay
 
 open IsDedekindDomain NumberField NumberField.TateGlobal AutomorphicForm LanglandsTunnell.Converse MeasureTheory
@@ -91,8 +93,7 @@ theorem exists_finset_forall_norm_integral_schwartzMap_mul_exp_neg_inner_le (ι 
     have h2 : (sk.sup (schwartzSeminormFamily ℂ (ι → ℝ) ℂ)) φ ≤ S := by
       rw [← hbridge]
       exact Seminorm.le_def.1 (Finset.sup_mono hsub) φ
-    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, NNReal.smul_def,
-      smul_eq_mul] at h1
+    simp only [Seminorm.comp_apply, SchwartzMap.schwartzSeminormFamily_apply, Seminorm.smul_apply, smul_eq_mul] at h1
     exact h1.trans (mul_le_mul_of_nonneg_left h2 Ck.coe_nonneg)
   have hq₀ := hb 0 s₀ C₀ h₀ Finset.subset_union_left
   have hqN := hb N s₁ C₁ h₁ Finset.subset_union_right
@@ -102,18 +103,17 @@ theorem exists_finset_forall_norm_integral_schwartzMap_mul_exp_neg_inner_le (ι 
     refine (pi_norm_le_iff_of_nonneg (norm_nonneg x)).2 fun i => ?_
     exact PiLp.norm_apply_le x i
   have hTx : T φ x = (𝓕 (⇑(SchwartzMap.compCLMOfContinuousLinearEquiv ℂ e φ)) : EuclideanSpace ℝ ι → ℂ) x := by
-    simp only [T, ContinuousLinearMap.comp_apply]
+    simp only [T]
     rfl
-  have hmp : MeasureTheory.MeasurePreserving (MeasurableEquiv.toLp 2 (ι → ℝ)) := by
-    simpa using (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp ι).symm _
+  have hmp : MeasureTheory.MeasurePreserving (MeasurableEquiv.toLp 2 (ι → ℝ)) := (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp ι).symm _
   have hId : (∫ u : ι → ℝ, φ u * Complex.exp (((-(2 * Real.pi * ∑ i, ξ i * u i) : ℝ) : ℂ) * Complex.I)) =
       T φ x := by
     rw [hTx, Real.fourier_eq', ← hmp.integral_comp']
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
     have hinner : @inner ℝ _ _ (WithLp.toLp 2 u : EuclideanSpace ℝ ι) x = ∑ i, ξ i * u i := by
-      simp only [hx, PiLp.inner_apply]
+      simp only [hx]
       rfl
-    simp only [smul_eq_mul, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply, e,
+    simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply, e,
       PiLp.coe_continuousLinearEquiv, MeasurableEquiv.coe_toLp, hinner]
     rw [mul_comm]
     congr 2
@@ -185,7 +185,7 @@ theorem exists_forall_pow_mul_exp_neg_pi_sq_le (m : ℕ) :
       rw [mul_inv_le_iff₀ hpos, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
       have := hexp
       rw [div_le_iff₀ (by positivity), mul_pow] at this
-      nlinarith [this, pow_pos hπ m, pow_nonneg (sq_nonneg t) m]
+      linarith [this, pow_pos hπ m, pow_nonneg (sq_nonneg t) m]
     calc t ^ m * (Real.exp (Real.pi * t ^ 2))⁻¹ ≤ (t ^ 2) ^ m * (Real.exp (Real.pi * t ^ 2))⁻¹ := by
           gcongr
       _ ≤ m.factorial / Real.pi ^ m := key
@@ -232,8 +232,7 @@ theorem norm_iteratedFDeriv_proj_le (i : ι) (j : ℕ) (x : ι → ℝ) :
       simp
 
 theorem contDiff_proj (i : ι) :
-    ContDiff ℝ (⊤ : ℕ∞) (⇑(ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ)) := by
-  exact ContinuousLinearMap.contDiff _
+    ContDiff ℝ (⊤ : ℕ∞) (⇑(ContinuousLinearMap.proj i : (ι → ℝ) →L[ℝ] ℝ)) := ContinuousLinearMap.contDiff _
 
 theorem norm_iteratedFDeriv_coord_sq_le (i : ι) (j : ℕ) (x : ι → ℝ) :
     ‖iteratedFDeriv ℝ j (fun y : ι → ℝ => y i ^ 2) x‖ ≤ 2 ^ j * max ‖x‖ 1 ^ 2 := by
@@ -334,7 +333,7 @@ theorem gauss_decay (k n : ℕ) : ∃ C : ℝ, ∀ x : ι → ℝ, ‖x‖ ^ k *
     have h1 : max t 1 ^ 2 ≤ (1 + t) ^ 2 := pow_le_pow_left₀ (le_max_of_le_right zero_le_one) hmax 2
     have h2 : (1 : ℝ) ≤ (1 + t) ^ 2 := by nlinarith
     have h3 := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ 2 * Real.pi * Fintype.card ι)
-    rw [hc₁]; nlinarith [h3, h2]
+    rw [hc₁]; linarith [h3, h2]
   have hgauss : Real.exp (quad x) ≤ Real.exp (-(Real.pi * t ^ 2)) := exp_quad_le x
   have hexp0 : 0 < Real.exp (-(Real.pi * t ^ 2)) := Real.exp_pos _
   have hpow : t ^ k * (1 + t) ^ (2 * n) ≤ (1 + t) ^ (k + 2 * n) := by
@@ -383,14 +382,14 @@ theorem character_eq (c : ℝ) (h : Fin 2 → Fin 2 → ℝ) (hdet : (Matrix.of 
     simp [Matrix.mulVec, dotProduct]
   rw [h1, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp [Pi.smul_apply, smul_eq_mul, mul_assoc]
+  simp [smul_eq_mul, mul_assoc]
 
 theorem integral_comp_mulVec_eq {G : Pl → ℂ} (hG : Continuous G) (h : Fin 2 → Fin 2 → ℝ) (hdet : (Matrix.of h).det ≠ 0) :
     ∫ v : Pl, G ((Matrix.of h).mulVec v) = ((|(Matrix.of h).det|⁻¹ : ℝ) : ℂ) * ∫ u : Pl, G u := by
   have hmap := Real.map_matrix_volume_pi_eq_smul_volume_pi (ι := Fin 2) hdet
   have hmeas : Measurable (Matrix.toLin' (Matrix.of h)) := (Matrix.toLin' (Matrix.of h)).continuous_of_finiteDimensional.measurable
   have hfun : (fun v : Pl => G ((Matrix.of h).mulVec v)) = fun v => G (Matrix.toLin' (Matrix.of h) v) := by
-    funext v; simp [Matrix.toLin'_apply]
+    funext v; simp
   rw [hfun, ← MeasureTheory.integral_map hmeas.aemeasurable (hG.aestronglyMeasurable), hmap,
     MeasureTheory.integral_smul_measure, ENNReal.toReal_ofReal (by positivity), abs_inv]
   exact Complex.real_smul
@@ -398,8 +397,7 @@ theorem integral_comp_mulVec_eq {G : Pl → ℂ} (hG : Continuous G) (h : Fin 2 
 end G0
 
 theorem exists_schwartzMap_eq_exp_neg_pi_sum_sq (ι : Type) [Fintype ι] :
-    ∃ Φ : 𝓢((ι → ℝ), ℝ), ∀ x : ι → ℝ, Φ x = Real.exp (-(Real.pi * ∑ i, x i ^ 2)) := by
-  exact G0.exists_schwartzMap_eq_exp_neg_pi_sum_sq' (ι := ι)
+    ∃ Φ : 𝓢((ι → ℝ), ℝ), ∀ x : ι → ℝ, Φ x = Real.exp (-(Real.pi * ∑ i, x i ^ 2)) := G0.exists_schwartzMap_eq_exp_neg_pi_sum_sq' (ι := ι)
 
 namespace G0
 
@@ -529,7 +527,7 @@ theorem godementInner3_mulShift_eq_sum (a : ℚ)
         Matrix.of (fun i b => (![e i 0, e i 1, e.mulVec v i] : Fin 3 → ℝ) b) := by
       ext i b
       fin_cases i <;> fin_cases b <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.mulVec, dotProduct]
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct]
     rw [hchar, hmat]
     simp only [hH, Matrix.of_apply]
 
@@ -619,14 +617,14 @@ theorem solution
     intro e he
     rw [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.adjugate_fin_two]
     funext i
-    fin_cases i <;> simp [Matrix.smul_apply]
+    fin_cases i <;> simp
   have hformula' : ∀ (e : Matrix (Fin 2) (Fin 2) ℝ), e.det ≠ 0 → ∀ y : ℝ,
       godementInner3 (psiInf.mulShift (AutomorphicForm.StandardKernel.ofReal y))
         (fun M => MvPolynomial.eval (fun v : Fin 2 × Fin 3 => ((M v.1 v.2 : ℝ) : ℂ)) p * gaussian3 M) e 1 =
       ((|e.det|⁻¹ : ℝ) : ℂ) * ((((Real.exp (-(Real.pi * ∑ i, ∑ j, e i j ^ 2))) : ℝ) : ℂ) *
         ∑ d ∈ p.support, p.coeff d * Em d e * I d (((a : ℝ) * y) • (e⁻¹ 1))) := by
     intro e he y
-    simp only [hEm, hI]
+    simp only [hI]
     exact hformula e he y
   refine ⟨?_, ?_⟩
   ·
@@ -678,9 +676,9 @@ theorem solution
     have hT0 : 0 ≤ T := Finset.sum_nonneg fun i _ => sq_nonneg _
     have hTle : T ≤ 2 * ‖e⁻¹ 1‖ ^ 2 := by
       have h0 : (e⁻¹ 1 0) ^ 2 ≤ ‖e⁻¹ 1‖ ^ 2 := by
-        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (by simpa using norm_le_pi_norm (e⁻¹ 1) 0) 2
+        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (norm_le_pi_norm (e⁻¹ 1) 0) 2
       have h1 : (e⁻¹ 1 1) ^ 2 ≤ ‖e⁻¹ 1‖ ^ 2 := by
-        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (by simpa using norm_le_pi_norm (e⁻¹ 1) 1) 2
+        rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (norm_le_pi_norm (e⁻¹ 1) 1) 2
       simp only [hT, Fin.sum_univ_two]
       linarith
     have hξnorm : ‖ξ‖ = |(a : ℝ)| * |y| * ‖e⁻¹ 1‖ := by
@@ -698,7 +696,7 @@ theorem solution
         have : y ^ 2 * T ≤ 2 * t ^ 2 := by
           rw [ht, mul_pow, ← sq_abs y]
           nlinarith [hTle, sq_nonneg (|y|)]
-        nlinarith [ht0]
+        linarith [ht0]
       have h3 : (m * (1 + t)) ^ (2 * N) ≤ (1 + |(a : ℝ)| * |y| * ‖e⁻¹ 1‖) ^ (2 * N) :=
         pow_le_pow_left₀ (by positivity) h1 _
       have h4 : (1 + y ^ 2 * T) ^ N ≤ (2 * (1 + t) ^ 2) ^ N := pow_le_pow_left₀ (by positivity) h2 _

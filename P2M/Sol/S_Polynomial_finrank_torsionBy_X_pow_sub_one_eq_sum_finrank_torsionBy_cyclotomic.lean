@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_finrank_torsionBy_X_pow_sub_one_eq_sum_finrank_torsionBy_cyclotomic
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem solution
     ext x
     simp only [Submodule.mem_torsionBy_iff, Submodule.mem_comap, Submodule.subtype_apply]
     constructor
-    · intro h; have := congrArg Subtype.val h; simpa using this
-    · intro h; exact Subtype.ext (by simpa using h)
+    · intro h; have := congrArg Subtype.val h; exact this
+    · intro h; exact Subtype.ext (h)
   rw [heq]
   exact ((Submodule.comapSubtypeEquivOfLe hle).restrictScalars ℚ).finrank_eq

@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_heckeComponentAction_eq_nsmul_of_offDiagDivides
 
 open ModularCurve Finset
@@ -114,7 +120,7 @@ theorem span_coordFunctional_eq_top :
     have hφ : φ = 0 := by
       ext D
       have hD : D = 0 := Subsingleton.elim
-        (h := characterLattice_subsingleton (by simp [Fintype.card_eq_zero])) D 0
+        (h := characterLattice_subsingleton (by simp)) D 0
       simp [hD]
     exact hφ ▸ Submodule.zero_mem _
   · obtain ⟨i₀⟩ := hι
@@ -123,8 +129,7 @@ theorem span_coordFunctional_eq_top :
     have hφ : φ = ∑ k, φ (basisDiff i₀ k) • coordFunctional k := by
       ext D
       conv_lhs => rw [eq_sum_smul_basisDiff i₀ D, map_sum]
-      simp only [map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
-        coordFunctional_apply, smul_eq_mul]
+      simp only [map_smul, LinearMap.sum_apply, coordFunctional_apply, smul_eq_mul]
       exact Finset.sum_congr rfl fun k _ => mul_comm _ _
     rw [hφ]
     exact Submodule.sum_mem _ fun k _ =>
@@ -161,7 +166,7 @@ theorem etaDual_mem_range_gramMap {e : ι → ℕ} {B : Matrix ι ι ℤ} {n : �
   refine Submodule.span_induction ?_ ?_ ?_ ?_ hφ
   · rintro _ ⟨i, rfl⟩
     exact ⟨_, gramMap_etaWitness he hrow hsym hdiv i⟩
-  · simp only [map_zero, smul_zero, sub_zero]
+  · simp only [smul_zero, sub_zero]
     exact Submodule.zero_mem _
   · intro ψ₁ ψ₂ _ _ h₁ h₂
     have hadd : (heckeCharacterAction B hrow).dualMap (ψ₁ + ψ₂) - n • (ψ₁ + ψ₂) =

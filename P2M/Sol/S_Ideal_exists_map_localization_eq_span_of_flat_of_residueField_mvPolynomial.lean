@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_map_localization_eq_span_of_flat_of_residueField_mvPolynomial
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -53,7 +60,7 @@ theorem Ideal.mem_map_mul_of_flat_quotient_DLC2 (I : Ideal R) (J : Ideal P) [Mod
       clear hmem
       induction τ using TensorProduct.induction_on with
       | zero => exact ⟨0, by simp⟩
-      | tmul i p => exact ⟨i ⊗ₜ[R] (a * p), by simp [smul_eq_mul, Algebra.smul_def, mul_left_comm]⟩
+      | tmul i p => exact ⟨i ⊗ₜ[R] (a * p), by simp [smul_eq_mul, mul_left_comm]⟩
       | add x y hx hy =>
         obtain ⟨τ₁, h₁⟩ := hx
         obtain ⟨τ₂, h₂⟩ := hy

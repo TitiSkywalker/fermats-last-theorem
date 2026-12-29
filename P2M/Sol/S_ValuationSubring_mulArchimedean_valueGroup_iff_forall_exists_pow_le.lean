@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mulArchimedean_valueGroup_iff_forall_exists_pow_le
 
 set_option autoImplicit false
@@ -39,5 +45,5 @@ theorem solution {L : Type*} [Field L] (A : ValuationSubring L) :
     obtain ⟨n, hn⟩ := h x⁻¹ (inv_ne_zero hx) ⟨z⁻¹, hzA⟩ hzm
     refine ⟨n, ?_⟩
     have hn' : ((A.valuation z) ^ n)⁻¹ ≤ (A.valuation x)⁻¹ := by
-      simpa [map_pow, map_inv₀, inv_pow] using hn
+      simpa [map_pow, inv_pow] using hn
     exact (inv_le_inv₀ (pow_pos hz0 n) hvx0).mp hn'

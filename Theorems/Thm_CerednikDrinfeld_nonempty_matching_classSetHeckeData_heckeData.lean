@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_nonempty_matching_classSetHeckeData_heckeData
+module
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import P2M.Sol.S_CerednikDrinfeld_nonempty_matching_classSetHeckeData_heckeData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped TensorProduct Quaternion NumberField

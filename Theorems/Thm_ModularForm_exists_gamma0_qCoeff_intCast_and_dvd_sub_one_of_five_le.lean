@@ -1,7 +1,12 @@
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem ModularForm.exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le (p : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (N' : ℕ) [NeZero N'] :

@@ -1,32 +1,32 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctorRestrict
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Theorems.Thm_ModularCurve_FullLevel_exists_pt_restrictScalars_jOf_eq_classify_comp_eq_rigidDataH1Pow_of_isPrimitiveRoot_mul_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_levelModuliPackageAbs_restrictScalars_rigidDataH1Pow
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_pins_restrictScalars
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_flat_levelModuliPackageAbs_rigidDataH1Pow_of_isDiscreteValuationRing
-import Theorems.Thm_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_finite_minimalPrimes_and_ncard_eq_sub_one_of_jOf_eq_jqNModC_rigidDataH1Pow
-import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isPrimitiveRoot_of_pt_rigidDataH1Pow_of_perfectField
-import Theorems.Thm_IsAdjoinRoot_mul_ncard_minimalPrimes_le_of_forall_exists_roots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctorRestrict
+public import Theorems.Thm_ModularCurve_FullLevel_exists_pt_restrictScalars_jOf_eq_classify_comp_eq_rigidDataH1Pow_of_isPrimitiveRoot_mul_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_levelModuliPackageAbs_restrictScalars_rigidDataH1Pow
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_pins_restrictScalars
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_flat_levelModuliPackageAbs_rigidDataH1Pow_of_isDiscreteValuationRing
+public import Theorems.Thm_Polynomial_irreducible_cyclotomic_fractionRing_of_maximalIdeal_eq_span
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_finite_minimalPrimes_and_ncard_eq_sub_one_of_jOf_eq_jqNModC_rigidDataH1Pow
+public import Theorems.Thm_ModularCurve_FullLevel_Diamond_exists_isPrimitiveRoot_of_pt_rigidDataH1Pow_of_perfectField
+public import Theorems.Thm_IsAdjoinRoot_mul_ncard_minimalPrimes_le_of_forall_exists_roots
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_finite_minimalPrimes_and_ncard_le_one_rigidDataH1Pow_of_maximalIdeal_eq_span_of_adjoin_eq_top_tatePoint_of_isPrimitiveRoot_mul_of_dvd
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero WeierstrassCurve.Generic.isElliptic_curve WeierstrassCurve.instIsCommFormalGroup ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing
 attribute [-instance] ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing ModularCurve.LevelP.instCommRingVCRing ModularCurve.LevelP.instCommRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelPRing ModularCurve.LevelP.instAlgebraUnivBasisRingBorelRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelQRingBorelPRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingVCPolyVCRing ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatUnivBasisRingXVCRing ModularCurve.LevelP.instIsScalarTowerUnivBasisRingBorelPRingBorelRing ModularCurve.LevelP.instAlgebraUnivBasisRingVCRing ModularCurve.LevelP.instAlgebraVCPolyVCRing ModularCurve.LevelP.instAlgebraBorelPRingBorelRing ModularCurve.LevelP.instAwayBorelPRingBorelDenomBorelRing AdicCompletion.instIsLocalRingMaximalIdeal MvFormalGroup.Hom.instNeg MvFormalGroup.End.instAddCommGroup MvFormalGroup.Hom.instAddCommGroup MvFormalGroup.End.instRing MvFormalGroup.End.instMonoid MvFormalGroup.End.instSemiring MvFormalGroup.End.instAddCommMonoid MvFormalGroup.Hom.instZero MvFormalGroup.Hom.instAdd MvFormalGroup.Hom.instAddCommMonoid MvFormalGroup.instIsCommAddMv MvFormalGroup.instIsCommOfFormalGroup GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify
@@ -144,7 +144,7 @@ theorem exists_algEquiv_adjoinRoot_cyclotomic
   haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
 
   have hint : IsIntegral A₀ ζ := ⟨X ^ q - 1, monic_X_pow_sub_C 1 (NeZero.ne q), by
-    simp [eval₂_sub, eval₂_X_pow, hζ.pow_eq_one]⟩
+    simp [eval₂_X_pow, hζ.pow_eq_one]⟩
 
   let K := FractionRing A₀
   let L := FractionRing A
@@ -228,8 +228,7 @@ theorem finite_iff_and_ncard_minimalPrimes_eq_of_ringEquiv
   classical
   have hmm' : ∀ I : Ideal S, Ideal.map (e.symm : S' →+* S) (Ideal.map (e : S →+* S') I) = I := fun I =>
     Ideal.map_of_equiv e
-  have hm'm : ∀ J : Ideal S', Ideal.map (e : S →+* S') (Ideal.map (e.symm : S' →+* S) J) = J := fun J => by
-    simpa using Ideal.map_of_equiv (I := J) e.symm
+  have hm'm : ∀ J : Ideal S', Ideal.map (e : S →+* S') (Ideal.map (e.symm : S' →+* S) J) = J := fun J => Ideal.map_of_equiv (I := J) e.symm
   have hmono : ∀ I J : Ideal S, Ideal.map (e : S →+* S') I ≤ Ideal.map (e : S →+* S') J ↔ I ≤ J := fun I J =>
     ⟨fun h => by
       have h' := Ideal.map_mono (f := (e.symm : S' →+* S)) h
@@ -431,7 +430,7 @@ theorem solution
   obtain ⟨v, hv, hvuniq⟩ := hφ₂ (TensorProduct A₀ A P₀.B₀) _ hcompat
   have hvφ : ∀ b : P₀.B₀, v (φ b) = (1 : A) ⊗ₜ[A₀] b := fun b => by
     have := congrArg (fun g : P₀.B₀ →+* TensorProduct A₀ A P₀.B₀ => g b) hv
-    simpa using this
+    exact this
   have huv : u.comp v = AlgHom.id A P.B₀ := by
     obtain ⟨w, hw, hwuniq⟩ := hφ₂ P.B₀ φ hφ₁
     have h1 : u.comp v = w := hwuniq _ (by

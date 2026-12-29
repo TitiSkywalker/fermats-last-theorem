@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDescent
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_map_pullbackFst_eq_and_isIso_map_pullbackSnd_of_isIso
 
 set_option autoImplicit false
@@ -289,7 +293,7 @@ theorem solution
   have hGcomm : G.IsComm := by
     refine ⟨fun i => OdGlue.mvPowerSeries_ext φ' φ'' ?_ ?_⟩
     · have := hGfst_comm.comm i
-      rw [map_subst (hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X]))]
+      rw [map_subst (hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp))]
       convert this using 2
       funext s; rcases s with j | j <;> simp [MvPowerSeries.map_X]
       all_goals rfl

@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_LanglandsTunnell_Converse_ExplicitWhittakerFunctions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_DiscreteFamily_matrixCasimir_W
 
 set_option autoImplicit false
@@ -62,8 +66,7 @@ p2m_export "LanglandsTunnell.Converse.DiscreteFamily" "nsq iy ix kap pexp prof d
 namespace FlowCore
 p2m_open "LanglandsTunnell.Converse.DiscreteFamily"
 
-private theorem hasDerivAt_ofReal' (t : ℝ) : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := by
-  simpa using (hasDerivAt_id t).ofReal_comp
+private theorem hasDerivAt_ofReal' (t : ℝ) : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := (hasDerivAt_id t).ofReal_comp
 
 private theorem hasDerivAt_affine (K α N J n₁ j₁ A₀ A₁ A₂ : ℂ) (m : ℕ) (hJ : J ≠ 0) :
     HasDerivAt (fun t : ℝ => K * Complex.exp (α * ((N + n₁ * (t : ℂ)) / (J + j₁ * (t : ℂ)))) *
@@ -120,12 +123,12 @@ private theorem hasDerivAt_expo (K α np nm jp jm A B C : ℂ) (m : ℕ) (hJ : j
   have hN : HasDerivAt (fun t : ℝ => np * (Real.exp t : ℂ) + nm * (Real.exp (-t) : ℂ)) (np - nm) 0 := by
     have h := (hE.const_mul np).add (hEm.const_mul nm)
     simp only [mul_one, mul_neg] at h
-    simp [sub_eq_add_neg] at h ⊢
+    simp at h ⊢
     exact h
   have hJ' : HasDerivAt (fun t : ℝ => jp * (Real.exp t : ℂ) + jm * (Real.exp (-t) : ℂ)) (jp - jm) 0 := by
     have h := (hE.const_mul jp).add (hEm.const_mul jm)
     simp only [mul_one, mul_neg] at h
-    simp [sub_eq_add_neg] at h ⊢
+    simp at h ⊢
     exact h
   have hJ0 : jp * ((Real.exp 0 : ℝ) : ℂ) + jm * ((Real.exp (-0) : ℝ) : ℂ) ≠ 0 := by simpa using hJ
   have hz : HasDerivAt (fun t : ℝ => (np * (Real.exp t : ℂ) + nm * (Real.exp (-t) : ℂ)) /
@@ -144,7 +147,7 @@ private theorem hasDerivAt_expo (K α np nm jp jm A B C : ℂ) (m : ℕ) (hJ : j
   have hP : HasDerivAt (fun t : ℝ => A + B * (Real.exp t : ℂ) ^ 2 + C * (Real.exp (-t) : ℂ) ^ 2)
       (2 * B - 2 * C) 0 := by
     have h := (((hE.pow 2).const_mul B).const_add A).add ((hEm.pow 2).const_mul C)
-    simp only [neg_zero, Real.exp_zero, ofReal_one, mul_one, Nat.cast_ofNat, Nat.add_one_sub_one, pow_one, mul_neg]
+    simp only [neg_zero, Real.exp_zero, ofReal_one, mul_one, Nat.cast_ofNat, Nat.add_one_sub_one, mul_neg]
       at h
     convert h using 1
     · rfl
@@ -159,11 +162,11 @@ private theorem hasDerivAt_expo (K α np nm jp jm A B C : ℂ) (m : ℕ) (hJ : j
   have hDm : (jp * ((Real.exp 0 : ℝ) : ℂ) + jm * ((Real.exp (-0) : ℝ) : ℂ)) ^ (m + 1) ≠ 0 := by
     simpa using pow_ne_zero (m + 1) hJ
   have h := hnum.div hD hDm
-  simp only [neg_zero, Real.exp_zero, ofReal_one, mul_one] at h
+  simp only [neg_zero, Real.exp_zero, mul_one] at h
   convert h using 1
   · rfl
   · rfl
-  simp only [Pi.mul_apply, neg_zero, Real.exp_zero, ofReal_one, mul_one, one_pow, Nat.add_sub_cancel, Nat.cast_succ]
+  simp only [Pi.mul_apply, neg_zero, Real.exp_zero, ofReal_one, mul_one, Nat.add_sub_cancel, Nat.cast_succ]
   field_simp
   ring
 
@@ -270,12 +273,12 @@ section Flows
 
 private theorem det_mul_flow (d : ArchDir) (x : M₂) (t : ℝ) : (x * (archFlowMatrix d t : M₂)).det = x.det := by
   rw [Matrix.det_mul]
-  cases d <;> simp [archFlowMatrix, Matrix.det_fin_two_of, splitTorusGL2_coe, lowerUnipotentGL2_coe, ← Real.exp_add]
+  cases d <;> simp [archFlowMatrix, splitTorusGL2_coe, lowerUnipotentGL2_coe, ← Real.exp_add]
 
 private theorem mul_flowE (x : M₂) (t : ℝ) :
     (x * (archFlowMatrix .E t : M₂)) 0 0 = x 0 0 ∧ (x * (archFlowMatrix .E t : M₂)) 0 1 = x 0 0 * t + x 0 1 ∧
     (x * (archFlowMatrix .E t : M₂)) 1 0 = x 1 0 ∧ (x * (archFlowMatrix .E t : M₂)) 1 1 = x 1 0 * t + x 1 1 := by
-  simp [archFlowMatrix, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [archFlowMatrix, Matrix.mul_apply]
 
 private theorem mul_flowFm (x : M₂) (t : ℝ) :
     (x * (archFlowMatrix .Fm t : M₂)) 0 0 = x 0 0 + x 0 1 * t ∧ (x * (archFlowMatrix .Fm t : M₂)) 0 1 = x 0 1 ∧
@@ -287,7 +290,7 @@ private theorem mul_flowH (x : M₂) (t : ℝ) :
     (x * (archFlowMatrix .H t : M₂)) 0 1 = x 0 1 * Real.exp (-t) ∧
     (x * (archFlowMatrix .H t : M₂)) 1 0 = x 1 0 * Real.exp t ∧
     (x * (archFlowMatrix .H t : M₂)) 1 1 = x 1 1 * Real.exp (-t) := by
-  simp [archFlowMatrix, splitTorusGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [archFlowMatrix, splitTorusGL2_coe, Matrix.mul_apply]
 
 private theorem matrixFlowDeriv_eq_zero_of {F : M₂ → ℂ} (hF : ∀ y : M₂, ¬0 < y.det → F y = 0) {x : M₂}
     (hx : ¬0 < x.det) (d : ArchDir) : matrixFlowDeriv d F x = 0 := by

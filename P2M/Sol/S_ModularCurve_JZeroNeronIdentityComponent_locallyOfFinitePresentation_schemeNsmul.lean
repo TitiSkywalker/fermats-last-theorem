@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_locallyOfFinitePresentation_schemeNsmul
 
 set_option maxHeartbeats 1600000

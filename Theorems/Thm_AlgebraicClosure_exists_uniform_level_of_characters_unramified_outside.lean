@@ -1,8 +1,14 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import P2M.Util
-import P2M.Sol.S_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicClosure_exists_uniform_level_of_characters_unramified_outside
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField IsDedekindDomain
 theorem AlgebraicClosure.exists_uniform_level_of_characters_unramified_outside

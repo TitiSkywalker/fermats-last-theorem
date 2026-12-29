@@ -1,8 +1,13 @@
-import Mathlib
+module
+public import Mathlib
 
-import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
-import Theorems.Thm_Algebra_FormallySmooth_of_isRegularLocalRing_of_surjective_algebraMap_residueField
-import P2M.Util
+public import Definitions.Def_Mathlib_RingTheory_RegularLocalRingQuotientRegular
+public import Theorems.Thm_Algebra_FormallySmooth_of_isRegularLocalRing_of_surjective_algebraMap_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_of_isRegularLocalRing_of_algHom_of_maximalIdeal_eq_span
 
 set_option autoImplicit false

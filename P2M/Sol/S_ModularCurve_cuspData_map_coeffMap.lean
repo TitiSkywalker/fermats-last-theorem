@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_cuspData_map_coeffMap
 
 set_option autoImplicit false
@@ -118,10 +123,10 @@ theorem tateToricPoint_map (p : ℕ) (c : Rˣ) (hc : IsUnit (1 - (c : R)) ∨ (1
     split_ifs with hm hpm
     · rw [map_mul, map_pow, hinv]; rfl
     · simp only [map_sub, map_sum, map_mul, map_natCast, map_add, map_pow, map_ofNat,
-        apply_ite f, map_zero, map_units_inv f c]
+        apply_ite f, map_zero]
       rfl
     · simp only [map_sub, map_sum, map_mul, map_natCast, map_add, map_pow, map_ofNat,
-        apply_ite f, map_zero, map_units_inv f c]
+        apply_ite f, map_zero]
       rfl
   · congr 1
     ext m
@@ -129,26 +134,24 @@ theorem tateToricPoint_map (p : ℕ) (c : Rˣ) (hc : IsUnit (1 - (c : R)) ∨ (1
     split_ifs with hm hpm
     · rw [map_mul, map_pow, map_pow, hinv]; rfl
     · simp only [map_sub, map_sum, map_mul, map_natCast, map_add, map_pow,
-        apply_ite f, map_zero, map_units_inv f c]
+        apply_ite f, map_zero]
       rfl
     · simp only [map_sub, map_sum, map_mul, map_natCast, map_add, map_pow,
-        apply_ite f, map_zero, map_units_inv f c]
+        apply_ite f, map_zero]
       rfl
 
 theorem slotSubst_tateUnivX_map (p : ℕ) (c : Rˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     (slotSubst R p c j tateUnivX).map f = slotSubst S p (Units.map (f : R →* S) c) j tateUnivX := by
   ext n
   rw [PowerSeries.coeff_map, coeff_slotSubst_tateUnivX p c j hj hjp, coeff_slotSubst_tateUnivX p _ j hj hjp]
-  simp only [map_add, map_sum, map_mul, map_sub, map_natCast, map_pow, map_ofNat, apply_ite f, map_zero,
-    map_units_inv f c]
+  simp only [map_add, map_sum, map_mul, map_sub, map_natCast, map_pow, map_ofNat, apply_ite f, map_zero]
   rfl
 
 theorem slotSubst_tateUnivY_map (p : ℕ) (c : Rˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
     (slotSubst R p c j tateUnivY).map f = slotSubst S p (Units.map (f : R →* S) c) j tateUnivY := by
   ext n
   rw [PowerSeries.coeff_map, coeff_slotSubst_tateUnivY p c j hj hjp, coeff_slotSubst_tateUnivY p _ j hj hjp]
-  simp only [map_add, map_sum, map_mul, map_sub, map_natCast, map_pow, apply_ite f, map_zero,
-    map_units_inv f c]
+  simp only [map_add, map_sum, map_mul, map_sub, map_natCast, map_pow, apply_ite f, map_zero]
   rfl
 
 theorem nonToricPoint_map (p : ℕ) (c : Rˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
@@ -184,7 +187,7 @@ theorem cuspData_map (v w : Fin 2 → ZMod p) :
   have hv := cuspPoint_map f hp ζ hζ v
   have hw := cuspPoint_map f hp ζ hζ w
   rw [Prod.ext_iff] at hv hw
-  simp only [Prod.map_fst, Prod.map_snd] at hv hw
+  simp only [Prod.map_fst] at hv hw
   exact LevelPData.ext hv.1 hv.2 hw.1 hw.2
 
 end ModularCurve.CuspNaturalityProof

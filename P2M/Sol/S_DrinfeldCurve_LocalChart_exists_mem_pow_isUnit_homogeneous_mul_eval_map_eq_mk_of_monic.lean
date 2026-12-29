@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mul_pow_mem_span_X_pow_and_sum_coeff_mul_pow_eq_constantCoeff_mul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_mem_pow_isUnit_homogeneous_mul_eval_map_eq_mk_of_monic
 
 set_option autoImplicit false
@@ -25,7 +29,7 @@ theorem isUnit_constantCoeff_of_isUnit_mk {W : Type} [CommRing W] [IsLocalRing W
   have hker : ∀ a ∈ Ideal.span {C π * v - f * u}, φ a = 0 := by
     intro a ha
     obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp ha
-    simp only [hφ, RingHom.coe_comp, Function.comp_apply, map_mul, map_sub, constantCoeff_C, hf, zero_mul, sub_zero]
+    simp only [hφ, RingHom.coe_comp, Function.comp_apply, map_mul, map_sub, constantCoeff_C, hf, sub_zero]
     rw [(residue_eq_zero_iff π).mpr hπ]; simp
   have h1 := hg.map (Ideal.Quotient.lift _ φ hker)
   rw [Ideal.Quotient.lift_mk] at h1

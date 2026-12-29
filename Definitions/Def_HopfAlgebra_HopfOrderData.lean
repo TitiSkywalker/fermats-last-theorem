@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 200000
@@ -24,8 +30,7 @@ noncomputable def tensorSqHom : (↥S ⊗[R] ↥S) →ₐ[R] (A ⊗[K] A) :=
 @[simp]
 lemma tensorSqHom_tmul (t t' : ↥S) :
     tensorSqHom S (t ⊗ₜ[R] t') = (t : A) ⊗ₜ[K] (t' : A) := by
-  simp [tensorSqHom, Algebra.TensorProduct.productMap_apply_tmul,
-    Algebra.TensorProduct.tmul_mul_tmul]
+  simp [tensorSqHom, Algebra.TensorProduct.productMap_apply_tmul]
 
 noncomputable def baseChangeHom : (K ⊗[R] ↥S) →ₐ[K] A :=
   AlgHom.liftEquiv R K (↥S) A S.val
@@ -43,7 +48,7 @@ theorem baseChangeHom_surjective (hspan : Submodule.span K (S : Set A) = ⊤) :
       Subalgebra.toSubmodule (baseChangeHom (K := K) S).range := by
     rw [Submodule.span_le]
     intro x hx
-    simp only [SetLike.mem_coe, Subalgebra.mem_toSubmodule]
+    simp only [SetLike.mem_coe]
     exact ((baseChangeHom (K := K) S).mem_range).mpr
       ⟨(1 : K) ⊗ₜ[R] (⟨x, hx⟩ : ↥S), baseChangeHom_one_tmul S ⟨x, hx⟩⟩
   have hy : y ∈ Subalgebra.toSubmodule (baseChangeHom (K := K) S).range := by
@@ -209,7 +214,7 @@ theorem one_tmul_injective {M : Type*} [AddCommGroup M] [Module R M] [Module.Fla
   have hRK : Function.Injective (algebraMap R K) := IsFractionRing.injective R K
   have hfact : (fun m : M => (1 : K) ⊗ₜ[R] m) =
       (LinearMap.rTensor M (Algebra.linearMap R K)) ∘ (TensorProduct.lid R M).symm := by
-    ext m; simp [TensorProduct.lid_symm_apply, Algebra.linearMap_apply]
+    ext m; simp [Algebra.linearMap_apply]
   rw [hfact]
   exact (Module.Flat.rTensor_preserves_injective_linearMap _ hRK).comp
     (TensorProduct.lid R M).symm.injective
@@ -255,8 +260,7 @@ theorem doubleEval_injective : Function.Injective (doubleEval (K := K) S) := by
   intro x y hxy
   apply (TensorProduct.AlgebraTensorModule.distribBaseChange R K ↥S ↥S).injective
   apply hmap
-  simpa only [doubleEval, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_toLinearMap] using hxy
+  simpa only [doubleEval, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using hxy
 
 theorem doubleCmp_injective [Module.Flat R ↥S] :
     Function.Injective (doubleCmp (K := K) S) := by
@@ -287,8 +291,7 @@ theorem tripleEval_injective : Function.Injective (tripleEval (K := K) S) := by
   intro x y hxy
   apply (TensorProduct.AlgebraTensorModule.distribBaseChange R K ↥S (↥S ⊗[R] ↥S)).injective
   apply hmap
-  simpa only [tripleEval, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    LinearEquiv.coe_toLinearMap] using hxy
+  simpa only [tripleEval, LinearMap.comp_apply, LinearEquiv.coe_coe] using hxy
 
 theorem tripleCmpR_injective [Module.Flat R ↥S] :
     Function.Injective (tripleCmpR (K := K) S) := by
@@ -622,7 +625,7 @@ theorem mul_antipodeS_rTensor_comulS
   apply LinearMap.ext
   intro t
   apply Subtype.val_injective
-  simp only [LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.comp_apply]
   rw [val_mul'_rTensor_antipodeS hantipode (comulS hcomul t), doubleCmp_comulS,
     HopfAlgebra.mul_antipode_rTensor_comul_apply, ← algebraMap_counitS hcounit t,
     ← IsScalarTower.algebraMap_apply R K A]
@@ -640,7 +643,7 @@ theorem mul_antipodeS_lTensor_comulS
   apply LinearMap.ext
   intro t
   apply Subtype.val_injective
-  simp only [LinearMap.comp_apply, Algebra.linearMap_apply]
+  simp only [LinearMap.comp_apply]
   rw [val_mul'_lTensor_antipodeS hantipode (comulS hcomul t), doubleCmp_comulS,
     HopfAlgebra.mul_antipode_lTensor_comul_apply, ← algebraMap_counitS hcounit t,
     ← IsScalarTower.algebraMap_apply R K A]

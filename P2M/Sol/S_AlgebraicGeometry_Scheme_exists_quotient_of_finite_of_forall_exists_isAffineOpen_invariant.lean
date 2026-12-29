@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_quotient_of_finite_of_forall_exists_isAffineOpen_invariant
 
 set_option autoImplicit false
@@ -264,7 +270,7 @@ noncomputable abbrev eP : CP ρ ≅ Fps.obj (coequalizer (fSh ρ) (gSh ρ)) :=
   PreservesCoequalizer.iso Fps (fSh ρ) (gSh ρ)
 
 lemma πP_eP : πP ρ ≫ (eP ρ).hom = (πL ρ).toHom := by
-  dsimp only [πP, eP]
+  dsimp only [eP]
   rw [PreservesCoequalizer.iso_hom, ι_comp_coequalizerComparison]
   rfl
 
@@ -279,7 +285,7 @@ lemma act_comp_πP (k : G) : Fps.map (aSh ρ k) ≫ πP ρ = πP ρ := by
 lemma preP_le (W : Opens (CP ρ).carrier) (k : G) : preP ρ W ≤ (ρ k).hom ⁻¹ᵁ preP ρ W := by
   intro x hx
   have := congrArg (fun φ => φ.base x) (act_comp_πP ρ k)
-  simp only [PresheafedSpace.comp_base, TopCat.comp_app] at this
+  simp only [TopCat.comp_app] at this
   change (πP ρ).base ((ρ k).hom.base x) ∈ W
   erw [this]
   exact hx
@@ -306,7 +312,7 @@ lemma range_πP_app (W : Opens (CP ρ).carrier) :
     Set.range ((πP ρ).c.app (op W)) = {s | (KW ρ W).map lop s = (KW ρ W).map rop s} := by
   rw [πP_c_app, ← range_limitπ_one]
   ext s
-  simp only [Set.mem_range]
+  simp only
   constructor
   · rintro ⟨a, rfl⟩; exact ⟨_, rfl⟩
   · rintro ⟨b, rfl⟩
@@ -386,7 +392,7 @@ lemma cond_iff (W : Opens (CP ρ).carrier) (s : Γ(X, preP ρ W)) :
   · intro h
     apply Scheme.OpenCover.ext_elem _ _ (sigmaOpenCover (fun _ : G => X))
     intro k
-    simp only [sigmaOpenCover_f]
+    simp only
     change (copι ρ k).app (preP₀ ρ W) _ = (copι ρ k).app (preP₀ ρ W) _
     rw [copι_app_KW_map_lop, copι_app_KW_map_rop,
       appLE_eq_map_iff_of_eq (copι_preimage_preP₀ ρ W k) _ _ (preP_le ρ W k) le_rfl,
@@ -612,7 +618,7 @@ theorem exists_comap_act_eq [Finite G] (P Q : Ideal A) [P.IsPrime] [Q.IsPrime]
     ext ⟨b, hb⟩
     have hb' : b ∈ invSubring act := hB ▸ hb
     have := congrArg (fun I : Ideal (invSubring act) => (⟨b, hb'⟩ : invSubring act) ∈ I) h
-    simp [Ideal.under, Ideal.mem_comap] at this
+    simp [Ideal.under] at this
     exact this
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq B A G P Q h'
   refine ⟨g, ?_⟩
@@ -673,7 +679,7 @@ lemma mem_primeIdealOf_iff {U : X.Opens} (hU : IsAffineOpen U) (x : U) (a : Γ(X
 lemma primeIdealOf_injective {U : X.Opens} (hU : IsAffineOpen U) :
     Function.Injective hU.primeIdealOf := by
   intro x y h
-  exact (Scheme.homeoOfIso hU.isoSpec).injective (by simp [Scheme.homeoOfIso_apply] at h ⊢; exact h)
+  exact (Scheme.homeoOfIso hU.isoSpec).injective (by simp at h ⊢; exact h)
 
 lemma primeIdealOf_fromSpec {U : X.Opens} (hU : IsAffineOpen U) (p : Spec Γ(X, U))
     (hp : hU.fromSpec p ∈ U) : hU.primeIdealOf ⟨hU.fromSpec p, hp⟩ = p := by
@@ -703,7 +709,7 @@ lemma pre_le_of_comm (comm : ∀ g, (ρ g).hom.toLRSHom ≫ π = π) (V : Opens 
   intro x hx
   change π.base ((ρ g).hom.base x) ∈ V
   have := congrArg (fun φ => φ.base x) (comm g)
-  simp only [LocallyRingedSpace.comp_base, TopCat.comp_app] at this
+  simp only [TopCat.comp_app] at this
   erw [this]
   exact hx
 
@@ -721,7 +727,7 @@ include H
 
 lemma IsRingedQuot.apply_act (g : G) (x : X) : π.base ((ρ g).hom.base x) = π.base x := by
   have := congrArg (fun φ => φ.base x) (H.comm g)
-  simp only [LocallyRingedSpace.comp_base, TopCat.comp_app] at this
+  simp only [LocallyRingedSpace.comp_base] at this
   exact this
 
 noncomputable def IsRingedQuot.act (V : Opens Y) (g : G) : Γ(X, pre π V) →+* Γ(X, pre π V) :=

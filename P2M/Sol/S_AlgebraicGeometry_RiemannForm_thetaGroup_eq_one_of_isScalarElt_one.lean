@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_MonoidalV2
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_MonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_eq_one_of_isScalarElt_one
 
 set_option autoImplicit false
@@ -68,7 +73,7 @@ variable (L : RelativeGroupLaw k f) (hc : L.IsCommutative)
 
 theorem fib_mapId_inv_app (M : A.Modules) :
     (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app M = (Scheme.Modules.pullbackId A).inv.app M := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
 
 theorem hom_eq_id (M : A.Modules) (u : modulePair (A := A) M ⟶ modulePair (A := A) M) (hB : u.base = 𝟙 A)
@@ -82,7 +87,7 @@ theorem hom_eq_id (M : A.Modules) (u : modulePair (A := A) M ⟶ modulePair (A :
   simp only [eqToHom_refl, Category.comp_id, Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_base,
     modulePair_fiber, fib_mapId_inv_app]
   rw [hfib]
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_inv, NatTrans.id_app]
+  simp only [eqToIso_refl, Iso.refl_inv, NatTrans.id_app]
   erw [Category.comp_id]
 
 theorem eq_one_of_isScalarElt_one (M : A.Modules) (g : thetaGroup f L hc M)

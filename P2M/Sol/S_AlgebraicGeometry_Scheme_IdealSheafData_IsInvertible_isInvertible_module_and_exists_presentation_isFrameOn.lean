@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_IsInvertible_isInvertible_module_and_exists_presentation_isFrameOn
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem range_moduleι_app_eq_ideal (U : X.affineOpens) :
     Set.range (I.moduleι.app U) = (I.ideal U : Set Γ(X, U)) := by
   rw [range_moduleι_app]
   ext s
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe]
+  simp only [Set.mem_setOf_eq]
   conv_rhs => rw [← I.ker_subschemeι, Scheme.Hom.ker_apply]
   rfl
 

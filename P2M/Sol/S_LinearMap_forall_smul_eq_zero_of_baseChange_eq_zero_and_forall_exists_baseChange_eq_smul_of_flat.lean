@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_forall_smul_eq_zero_of_baseChange_eq_zero_and_forall_exists_baseChange_eq_smul_of_flat
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution
       induction z using TensorProduct.induction_on with
       | zero => rw [smul_zero]
       | tmul r k =>
-        have : j • k = 0 := Subtype.ext (by simpa using hk k.1 k.2 j hj)
+        have : j • k = 0 := Subtype.ext (hk k.1 k.2 j hj)
         rw [← TensorProduct.tmul_smul, this, TensorProduct.tmul_zero]
       | add a b ha hb => rw [smul_add, ha, hb, add_zero]
 

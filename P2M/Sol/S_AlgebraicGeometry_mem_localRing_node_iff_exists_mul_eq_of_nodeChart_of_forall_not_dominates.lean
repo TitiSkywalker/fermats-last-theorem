@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
-import Theorems.Thm_Algebra_QuasiFiniteAt_exists_algebraMap_mul_eq_of_isIntegrallyClosed_of_injective
-import Theorems.Thm_Algebra_QuasiFiniteAt_of_minimal_of_maximal
-import Theorems.Thm_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
-import Theorems.Thm_AlgebraicCurve_NodeRingLayers_mem_of_isIntegral_and_exists_valuationSubring_localization_of_uvCrossingModel
-import Theorems.Thm_AlgebraicGeometry_forall_mem_iff_not_exists_or_of_isPrime_of_ne_nodeIdeal_of_nodeChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_eq_closedPoint_and_forall_mem_of_valuationSubring
+public import Theorems.Thm_Algebra_QuasiFiniteAt_exists_algebraMap_mul_eq_of_isIntegrallyClosed_of_injective
+public import Theorems.Thm_Algebra_QuasiFiniteAt_of_minimal_of_maximal
+public import Theorems.Thm_IsIntegrallyClosed_isDomain_and_isIntegrallyClosed_of_flat_of_isLocalHom
+public import Theorems.Thm_AlgebraicCurve_NodeRingLayers_mem_of_isIntegral_and_exists_valuationSubring_localization_of_uvCrossingModel
+public import Theorems.Thm_AlgebraicGeometry_forall_mem_iff_not_exists_or_of_isPrime_of_ne_nodeIdeal_of_nodeChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_mem_localRing_node_iff_exists_mul_eq_of_nodeChart_of_forall_not_dominates
 attribute [-instance] instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -363,7 +367,7 @@ theorem isBad_of_mem {p : ↥T} (hp : p ∈ 𝔭) : IsBad N₀ A (p : F) := by
     · exact ⟨[(f, 1)], fun p hp => by simp at hp; subst hp; exact Or.inl hf, by simp [hx]⟩
     · exact ⟨[(1, a)], fun p hp => by simp at hp; subst hp; exact Or.inr ha, by simp [hx]⟩
   | zero => simpa using (isBad_zero : IsBad N₀ A 0)
-  | add x y _ _ hx hy => simpa using hx.add hy
+  | add x y _ _ hx hy => exact hx.add hy
   | smul t x _ hx =>
     show IsBad N₀ A (((t * x : ↥T)) : F)
     push_cast
@@ -455,8 +459,8 @@ theorem not_isBad_one (hϖ'0 : ϖ' ≠ 0) : ¬ IsBad N₀ A (1 : F) := by
       have := congrArg Subtype.val h
       simpa [Submodule.coe_smul] using this
     rcases mul_eq_zero.mp this with h | h
-    · left; exact Subtype.ext (by simpa using h)
-    · right; exact Subtype.ext (by simpa using h)
+    · left; exact Subtype.ext (h)
+    · right; exact Subtype.ext (h)
   haveI : Module.Free ↥C' ↥M := Module.free_of_finite_type_torsion_free'
   let ι := Module.Free.ChooseBasisIndex ↥C' ↥M
   let b₀ := Module.Free.chooseBasis ↥C' ↥M
@@ -610,13 +614,13 @@ theorem isMaximal_p (hϖ'0 : ϖ' ≠ 0) : 𝔭.IsMaximal := by
   classical
   rw [Ideal.isMaximal_iff]
   refine ⟨fun h1 => not_isBad_one A C' hC'A ϖ' hϖ' N₀ hC'N₀ hconst hlin hϖ'0 ?_, ?_⟩
-  · simpa using isBad_of_mem A N₀ T hT 𝔭 h𝔭 h1
+  · exact isBad_of_mem A N₀ T hT 𝔭 h𝔭 h1
   · intro J x hJ hx hxJ
     obtain ⟨a, p, hp, hxp⟩ := exists_const_add_mem A C' hC'A N₀ hC'N₀ hconst T hT 𝔭 h𝔭 x
     have ha : a ∉ maximalIdeal ↥A := by
       intro ha
       apply hx
-      have : x = ⟨_, algebraMap_mem_T A N₀ T hT a⟩ + p := Subtype.ext (by simpa using hxp)
+      have : x = ⟨_, algebraMap_mem_T A N₀ T hT a⟩ + p := Subtype.ext (hxp)
       rw [this]
       exact 𝔭.add_mem (mem_p_of_mem_maximalIdeal A N₀ T hT 𝔭 h𝔭 a ha) hp
     have hau : IsUnit a := by rwa [mem_maximalIdeal, mem_nonunits_iff, not_not] at ha
@@ -741,7 +745,7 @@ theorem le_p_of_isPrime (hϖ'0 : ϖ' ≠ 0) (𝔮 : Ideal ↥T) [h𝔮p : 𝔮.I
       rw [hā, show ρC = π.comp θ from rfl, ← Polynomial.hom_eval₂, hgT, map_zero]
     have hgbar0 : g.map (residue ↥C') ≠ 0 := fun h => by
       have := congrArg (fun p : Polynomial (ResidueField ↥C') => p.coeff i) h
-      simp only [Polynomial.coeff_map, hgi, map_one, Polynomial.coeff_zero] at this
+      simp only [Polynomial.coeff_map, hgi, Polynomial.coeff_zero] at this
       exact one_ne_zero this
     have halgk : IsAlgebraic (ResidueField ↥C') ā := by
       refine ⟨g.map (residue ↥C'), hgbar0, ?_⟩
@@ -786,7 +790,7 @@ theorem le_p_of_isPrime (hϖ'0 : ϖ' ≠ 0) (𝔮 : Ideal ↥T) [h𝔮p : 𝔮.I
     intro htop
     apply (Ideal.IsPrime.ne_top ‹(𝔮.map π).IsPrime›)
     rw [Ideal.eq_top_iff_one] at htop ⊢
-    simpa using htop
+    exact htop
   obtain ⟨Q, hQ𝔮, hQprime, hQcomap⟩ :=
     Ideal.exists_ideal_over_prime_of_isIntegral_of_isPrime (maximalIdeal ↥N₀) (𝔮.map π) hcomap
   have h𝔭Q : 𝔭 ≤ Q.comap π := by
@@ -847,7 +851,7 @@ theorem irreducible_of_residue_iff_of_pow_mem
     rw [h0, zero_mul] at hd'
     have : (ϖ₀ ^ E₀ : L) = 0 := by
       have := congrArg (fun z : ↥C' => (z : L)) hd'
-      simpa using this
+      exact this
     exact pow_ne_zero E₀ hϖ₀ this
 
   have hϖ'm : (⟨((ϖ' : ↥C') : L), hC'A _ ϖ'.2⟩ : ↥A) ∈ maximalIdeal ↥A := (hres ϖ').mpr ⟨1, (mul_one _).symm⟩
@@ -945,7 +949,7 @@ theorem two_le_ringKrullDim_of_branches
     have : (⟨xN, hxN⟩ : ↥N₀) ∈ (⊥ : Ideal ↥N₀) := by
       have h' : P = ⊥ := h
       exact h' ▸ hxP
-    simpa using this
+    exact this
   have h12 : (⟨P, hP⟩ : PrimeSpectrum ↥N₀) < ⟨maximalIdeal ↥N₀, (maximalIdeal.isMaximal ↥N₀).isPrime⟩ := by
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
     refine lt_of_le_of_ne (IsLocalRing.le_maximalIdeal hP.ne_top) ?_
@@ -1054,7 +1058,7 @@ theorem isUnit_germ_appTop_iff {R : Type} [CommRing R] {X : Scheme.{0}}
         ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
     have h := Scheme.Hom.germ_stalkMap f ⊤ y trivial
     have h' := congrArg (fun g => g.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) h
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h'
+    simp only [RingHom.comp_apply] at h'
     exact h'.symm
   have h2 : ((Spec (CommRingCat.of R)).presheaf.germ ⊤ (f.base y) trivial).hom
       ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) = (StructureSheaf.toStalk R (f.base y)).hom a := by
@@ -1120,7 +1124,7 @@ theorem mem_localRing_iff_exists_sections
   · rintro ⟨s, rfl⟩
     obtain ⟨⟨b, c⟩, h⟩ := IsLocalization.surj (hU.primeIdealOf ⟨y, hy⟩).asIdeal.primeCompl s
     refine ⟨b, c, c.2, ?_⟩
-    simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
     rw [← map_mul, ← map_mul, ← halg, ← halg]
     congr 2
   · rintro ⟨b, c, hc, h⟩
@@ -2603,7 +2607,7 @@ theorem solution
       have := congrArg (fun z : ↥S => (z : F)) u.mul_inv
       simpa [hu] using this
     · rintro ⟨g, hg, hfg⟩
-      exact isUnit_iff_exists_inv.mpr ⟨⟨g, hg⟩, Subtype.ext (by simpa using hfg)⟩
+      exact isUnit_iff_exists_inv.mpr ⟨⟨g, hg⟩, Subtype.ext (hfg)⟩
 
   have S6 : ∀ η : X, toBase.base η = closedPoint ↥A → (∃ y : X, η ⤳ y ∧ y ≠ η) →
       T ≤ SemistableModel.localRing X φ η →

@@ -1,8 +1,13 @@
-import Mathlib.AlgebraicGeometry.Modules.Tilde
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
-import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_unit
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Definitions.Def_AlgebraicGeometry_ModulesTildePullback
+public import Theorems.Thm_AlgebraicGeometry_tilde_pullbackSpecIso_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_baseChange_sections_of_isIso_fromTildeGamma
 
 set_option autoImplicit false

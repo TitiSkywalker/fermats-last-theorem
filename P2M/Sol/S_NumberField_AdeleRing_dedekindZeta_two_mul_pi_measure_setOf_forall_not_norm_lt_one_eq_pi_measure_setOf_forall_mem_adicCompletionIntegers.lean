@@ -1,9 +1,14 @@
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_dedekindZeta_two_mul_pi_measure_setOf_forall_not_norm_lt_one_eq_pi_measure_setOf_forall_mem_adicCompletionIntegers
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero
@@ -222,7 +227,7 @@ theorem Aset_antitone (C : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mi
 theorem iInter_Aset (C : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K)) :
     ⋂ S, Aset K C S = Pset K C := by
   ext c
-  simp only [Set.mem_iInter, Aset, Pset, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_iInter, Pset, Set.mem_inter_iff, Set.mem_setOf_eq]
   constructor
   · intro h
     refine ⟨(h ∅).1, fun v => (h {v}).2 v (Finset.mem_singleton_self v)⟩
@@ -313,8 +318,7 @@ theorem Aset_insert (C : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mixe
     (S : Finset (HeightOneSpectrum (𝓞 K))) (v : HeightOneSpectrum (𝓞 K)) [DecidableEq (HeightOneSpectrum (𝓞 K))] :
     Aset K C (insert v S) = Aset K C S \ (Aset K C S ∩ Mv K v) := by
   ext c
-  simp only [Aset, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_diff, Finset.mem_insert, forall_eq_or_imp,
-    not_and]
+  simp only [Aset, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_diff, Finset.mem_insert, forall_eq_or_imp]
   tauto
 
 end Sets

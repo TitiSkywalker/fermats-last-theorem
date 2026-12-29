@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_Matrix_finrank_linearMap_mul_card_sq_eq_finrank_mul_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_Matrix_finrank_linearMap_mul_card_sq_eq_finrank_mul_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_finrank_eq_one_of_forall_mem_iff_forall_map_tmul_eq_of_finrank_eq_two
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -132,7 +137,7 @@ theorem solution
         rw [map_sum]; simp_rw [map_sum, map_zsmul, he]
         ext i' j'
         fin_cases i' <;> fin_cases j' <;>
-          simp [Matrix.sum_apply, Fin.sum_univ_two, Matrix.single_apply, ZMod.natCast_zmod_val, ZMod.intCast_cast, ZMod.natCast_val]
+          simp [Matrix.sum_apply, Fin.sum_univ_two, ZMod.natCast_zmod_val, ZMod.intCast_cast, ZMod.natCast_val]
     · have := L0θ _ _ hx
       rw [this]
       have hs : θ' (∑ i, ∑ j, (((φ x i j).val : ℤ)) • e i j) = ∑ i, ∑ j, (((φ x i j).val : ℤ)) • θ' (e i j) := by
@@ -157,7 +162,7 @@ theorem solution
   have ψV_zero : ψV 0 = 0 := by simp only [ψV, Matrix.zero_apply, zero_smul, Finset.sum_const_zero]
   have ψW_zero : ψW 0 = 0 := by simp only [ψW, Matrix.zero_apply, zero_smul, Finset.sum_const_zero]
   have ψV_one : ψV 1 = 1 := by
-    simp only [ψV, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [ψV, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ]
     exact hEsum
   have ψW_one : ψW 1 = 1 := by
     simp only [ψW, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
@@ -182,7 +187,7 @@ theorem solution
   have ψW_mul : ∀ m n, ψW (m * n) = ψW n * ψW m := fun m n => by
     simp only [ψW, Fin.sum_univ_two, Matrix.mul_apply, mul_add, add_mul, hF']
     simp only [Fin.isValue, if_true, Fin.zero_eq_one_iff, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false,
-      one_ne_zero, zero_ne_one, add_zero, zero_add]
+      one_ne_zero, add_zero, zero_add]
     module
 
   let ΨV : Matrix (Fin 2) (Fin 2) k →+* Module.End k V :=
@@ -208,7 +213,7 @@ theorem solution
     ⟨fun c m f => by
       rw [smulD_def, smulD_def, ψW_smul]
       ext w
-      simp [LinearMap.dualMap_apply]⟩
+      simp⟩
 
   have hfinD : Module.finrank k (Module.Dual k W) = 2 := by rw [Subspace.dual_finrank_eq, hW]
   have hMor := Matrix.finrank_linearMap_mul_card_sq_eq_finrank_mul_finrank k (Fin 2) (Module.Dual k W) V
@@ -276,7 +281,7 @@ theorem solution
       have hlin : ∀ (m : Matrix (Fin 2) (Fin 2) k) (f : Module.Dual k W), g (m • f) = m • g f := by
         intro m f
         rw [smulV_def, smulD_def]
-        simp only [ψV, ψW]
+        simp only [ψV]
         rw [show (∑ i, ∑ j, m i j • F i j : Module.End k W).dualMap = ∑ i, ∑ j, m i j • (F i j).dualMap from ?_]
         · simp only [LinearMap.sum_apply, LinearMap.smul_apply, map_sum, map_smul]
           refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))

@@ -1,27 +1,27 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_CohCarrier_Tower
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
-import Theorems.Thm_IharaTower_exists_rungDatum_two
-import Theorems.Thm_IharaTower_exists_degeneracyDescent_iDegL_jDegL_two
-import Theorems.Thm_CohCarrier_index_range_iotaDeg_of_prime_comap
-import Theorems.Thm_IharaTower_exists_eq_smul_of_iComb_eq_smul_of_isEis_kernel_pair_of_diamond_invariant
-import Theorems.Thm_CohCarrier_isEis_of_iDeg_add_eq_zero_of_diamond_invariant
-import Theorems.Thm_CuspForm_heckeLocal_sq_sub_apply_corner_mul_add_eq_zero_of_isOrdinaryAt_point_of_isUnit_of_corner_le_parabolic
-import Theorems.Thm_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_map_iDegL_parabolicHoms
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Theorems.Thm_CuspForm_heckeLocal_exists_h1CornerData_refinement_degeneracy_level_mul_of_cornerData_of_fullCorner_of_trace_sq_ne_of_not_cube_dvd
-import Theorems.Thm_IharaTower_RungDatum_exists_restrict
-import Theorems.Thm_IharaTower_RungAssembly_map_delta_of_sq_sub
-import Theorems.Thm_IharaTower_iharaClauseAt_cornerRung_one
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_CohCarrier_Tower
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CohCarrier_Inst
+public import Theorems.Thm_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
+public import Theorems.Thm_IharaTower_exists_rungDatum_two
+public import Theorems.Thm_CohCarrier_index_range_iotaDeg_of_prime_comap
+public import Theorems.Thm_IharaTower_exists_eq_smul_of_iComb_eq_smul_of_isEis_kernel_pair_of_diamond_invariant
+public import Theorems.Thm_CohCarrier_isEis_of_iDeg_add_eq_zero_of_diamond_invariant
+public import Theorems.Thm_CuspForm_heckeLocal_sq_sub_apply_corner_mul_add_eq_zero_of_isOrdinaryAt_point_of_isUnit_of_corner_le_parabolic
+public import Theorems.Thm_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_map_iDegL_parabolicHoms
+public import Theorems.Thm_CuspForm_heckeLocal_exists_h1CornerData_refinement_degeneracy_level_mul_of_cornerData_of_fullCorner_of_trace_sq_ne_of_not_cube_dvd
+public import Theorems.Thm_IharaTower_RungDatum_exists_restrict
+public import Theorems.Thm_IharaTower_RungAssembly_map_delta_of_sq_sub
+public import Theorems.Thm_IharaTower_iharaClauseAt_cornerRung_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeLocal_exists_heckeModule_rung_at_residueChar_unitRoot_of_cornerData_of_fullCorner_of_not_cube_dvd
 attribute [-instance] HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions
@@ -102,7 +102,7 @@ theorem mem_torsionBySet_compHom_iff' {A B M : Type*} [CommRing A] [CommRing B] 
      m ∈ Submodule.torsionBySet A M (↑(J.comap e.toRingHom) : Set A)) ↔
       m ∈ Submodule.torsionBySet B M (↑J : Set B) := by
   letI : Module A M := Module.compHom M e.toRingHom
-  simp only [Submodule.mem_torsionBySet_iff, SetLike.mem_coe, Ideal.mem_comap, Subtype.forall]
+  simp only [Submodule.mem_torsionBySet_iff, Ideal.mem_comap, Subtype.forall]
   constructor
   · intro h b hb
     have := h (e.symm b) (by simpa using hb)
@@ -136,7 +136,7 @@ theorem transport_along_algEquiv' {𝒪 T T' M : Type} [CommRing 𝒪] [CommRing
     simp only [Submodule.restrictScalars_mem]
     have key := mem_torsionBySet_compHom_iff' (M := M) (e.symm : T' ≃+* T) (RingHom.ker (π'.comp (e : T →ₐ[𝒪] T'))) m
     have hJ : (RingHom.ker (π'.comp (e : T →ₐ[𝒪] T'))).comap (e.symm : T' ≃+* T).toRingHom = RingHom.ker π' := by
-      ext t'; simp [RingHom.mem_ker]
+      ext t'; simp
     rw [hJ] at key
     exact key
   · show e.symm (e t) • m = t • m
@@ -164,8 +164,7 @@ theorem map_torsionBySet_restrictScalars_eq_of_equivariant'
   have hmap : Submodule.map (s : M →ₗ[𝒪] N) ((Submodule.torsionBySet A M S).restrictScalars 𝒪) =
       (Submodule.torsionBySet A' N (φ '' S)).restrictScalars 𝒪 := by
     ext n
-    simp only [Submodule.mem_map, Submodule.restrictScalars_mem, Submodule.mem_torsionBySet_iff, Subtype.forall,
-      Set.mem_image]
+    simp only [Submodule.mem_map, Submodule.restrictScalars_mem, Submodule.mem_torsionBySet_iff, Subtype.forall]
     constructor
     · rintro ⟨m, hm, rfl⟩ a' ⟨a, ha, rfl⟩
       change φ a • s m = 0
@@ -453,7 +452,7 @@ theorem hres_glue
     (fun v hv => by
       obtain ⟨w, hw⟩ := hv 1
       refine ⟨-w, ?_⟩
-      have h1' : (-1 : cd₀.cornerRing) • v = ϖ • w := by simpa using hw
+      have h1' : (-1 : cd₀.cornerRing) • v = ϖ • w := hw
       have h2' : (-1 : cd₀.cornerRing) • v = -v := neg_one_smul _ v
       rw [smul_neg, ← h1', h2', neg_neg])
     ℓ₀ hℓ₀ hℓ₀N hne

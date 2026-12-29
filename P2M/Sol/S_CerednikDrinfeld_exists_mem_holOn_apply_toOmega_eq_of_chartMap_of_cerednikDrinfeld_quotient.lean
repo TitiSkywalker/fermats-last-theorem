@@ -1,12 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_act
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_mem_holOn_apply_toOmega_eq_of_chartMap_of_cerednikDrinfeld_quotient
 
 set_option autoImplicit false
@@ -158,7 +161,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -195,7 +198,7 @@ abbrev N1' (η : B) : Submodule B (latticeBaseChange 𝒪 K B (stdFullLattice (�
 theorem N0_eq_ker (ξ : B) : N0 (𝒪 := 𝒪) (K := K) ξ = LinearMap.ker (D0 (𝒪 := 𝒪) (K := K) ξ) := by
   apply le_antisymm
   · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker, D0_apply]
-    simp [map_add, coord_tmul_stdBasisVec]
+    simp [coord_tmul_stdBasisVec]
   · intro x hx
     rw [LinearMap.mem_ker, D0_apply, sub_eq_zero] at hx
     rw [eq_sum_coord B x, hx]
@@ -300,7 +303,7 @@ theorem rTensor_smul_base (M : FullLattice 𝒪 K₀) (b : B) (v : latticeBaseCh
     LinearMap.rTensor (↥M.1) f.toLinearMap (b • v) = f b • LinearMap.rTensor (↥M.1) f.toLinearMap v := by
   induction v using TensorProduct.induction_on with
   | zero => simp
-  | tmul x m => simp [TensorProduct.smul_tmul', smul_eq_mul, LinearMap.rTensor_tmul]
+  | tmul x m => simp [TensorProduct.smul_tmul', smul_eq_mul]
   | add x y hx hy => simp only [smul_add, map_add, hx, hy]
 
 theorem lineBaseChange_span_singleton (M : FullLattice 𝒪 K₀) (v : latticeBaseChange 𝒪 K₀ B M) :
@@ -319,12 +322,12 @@ theorem lineBaseChange_span_singleton (M : FullLattice 𝒪 K₀) (v : latticeBa
 theorem rTensor_edgeVec0 (a : B) :
     LinearMap.rTensor (↥(stdFullLattice (𝒪 := 𝒪) K₀).1) f.toLinearMap (a ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1) =
       f a ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (1 : B') ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1 := by
-  simp [LinearMap.rTensor_tmul]
+  simp
 
 theorem rTensor_edgeVec1 (b : B) :
     LinearMap.rTensor (↥(stdFullLattice (𝒪 := 𝒪) K₀).1) f.toLinearMap ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + b ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1) =
       (1 : B') ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + f b ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1 := by
-  simp [LinearMap.rTensor_tmul]
+  simp
 
 theorem fst_coord_map (d : DeligneDatum (K := K₀) π B) (a : B) (a' : B')
     (h : d.line (stdFullLattice K₀) = Submodule.span B {a ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1})

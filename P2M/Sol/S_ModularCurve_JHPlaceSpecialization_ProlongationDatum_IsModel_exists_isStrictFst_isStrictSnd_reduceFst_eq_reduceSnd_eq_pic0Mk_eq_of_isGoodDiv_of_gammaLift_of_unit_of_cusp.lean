@@ -1,29 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
 
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_ModularCurve_isCurveOver_and_exists_finset_adjoin_eq_top_qExpFunctionFieldC_residueField
-import Theorems.Thm_ModularCurve_nonempty_ssPlacesQExp
-import Theorems.Thm_AlgebraicCurve_exists_weilCanonical_riemannRoch
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Pic0_exists_ord_eq_mul_of_nsmul_mk_eq_zero
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Theorems.Thm_ModularCurve_exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_ModularCurve_isCurveOver_and_exists_finset_adjoin_eq_top_qExpFunctionFieldC_residueField
+public import Theorems.Thm_ModularCurve_nonempty_ssPlacesQExp
+public import Theorems.Thm_AlgebraicCurve_exists_weilCanonical_riemannRoch
+public import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_Pic0_exists_ord_eq_mul_of_nsmul_mk_eq_zero
 
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_exists_weilCanonical_riemannRoch
-import Theorems.Thm_AlgebraicCurve_constantsAreBase_of_deg_eq_one
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import Definitions.Def_ModularCurve_QAdicPlace
+public import Theorems.Thm_Finsupp_exists_eq_sum_single_of_mapDomain_eq_sum_single
 
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_sectionPair_bounds_of_regularityLaw_of_isModel_of_unit_of_cusp
-import P2M.Util
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_ProlongationDatum_sectionPair_bounds_of_regularityLaw_of_isModel_of_unit_of_cusp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_IsModel_exists_isStrictFst_isStrictSnd_reduceFst_eq_reduceSnd_eq_pic0Mk_eq_of_isGoodDiv_of_gammaLift_of_unit_of_cusp
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
 attribute [-instance] ModularCurve.DRModelPackageLevel.Mfib_chart_nonempty ModularCurve.DRModelPackageLevel.eeta_iso ModularCurve.DRModelPackageLevel.efib_iso ModularCurve.DRModelPackageLevel.smoothLocus_relDim GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField
@@ -223,7 +217,7 @@ theorem degree_eq_sum (hdeg1 : ∀ v : Place (AlgebraicClosure ℚ) ↥(xHFuncti
 theorem fstDiv_nonneg {E : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)} (hE : 0 ≤ E) :
     0 ≤ (Psp.fstDiv α β hα hβ δ) E := by
   intro W
-  simp only [JHPlaceSpecialization.fstDiv, Finsupp.filter_apply, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [JHPlaceSpecialization.fstDiv, Finsupp.filter_apply, Pi.zero_apply]
   split_ifs
   · exact hE W
   · exact le_rfl
@@ -243,7 +237,7 @@ theorem exists_eq_fstDiv_add_sndDiv_add {E : Divisor (AlgebraicClosure ℚ) ↥(
   classical
   refine ⟨(E.filter fun W => ¬ (Psp.IsStrictFst α β hα hβ δ) W).filter fun W => ¬ (Psp.IsStrictSnd α β hα hβ δ) W, ?_, ?_, ?_⟩
   · intro W
-    simp only [Finsupp.filter_apply, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [Finsupp.filter_apply, Pi.zero_apply]
     split_ifs <;> first | exact hE W | exact le_rfl
   · ext W
     simp only [JHPlaceSpecialization.fstDiv, JHPlaceSpecialization.sndDiv, Finsupp.coe_add, Pi.add_apply, Finsupp.filter_apply]
@@ -319,7 +313,7 @@ theorem exists_eq_sum_add_sum_of_mapDomain_fstDiv_sndDiv
       ← Finsupp.sum_finset_sum_index (fun _ => rfl) (fun _ _ _ => rfl),
       ← Finsupp.sum_finset_sum_index (fun _ => rfl) (fun _ _ _ => rfl)] at h
     simp only [Finsupp.sum_single_index, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      smul_eq_mul, nsmul_eq_mul, mul_one] at h
+      nsmul_eq_mul, mul_one] at h
     push_cast at h
     omega
   have hE₃0 : E₃ = 0 := by
@@ -731,7 +725,7 @@ theorem solution
       (∑ i, Finsupp.single (Q₁ i) (1 : ℤ) + ∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) = ((d₁ + d₂ : ℕ) : ℤ) := by
     rw [map_add, map_sum, map_sum]
     simp only [Divisor.degree_single, hdeg1, Nat.cast_one,
-      mul_one, one_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, nsmul_eq_mul]
+      mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, nsmul_eq_mul]
     push_cast
     ring
 

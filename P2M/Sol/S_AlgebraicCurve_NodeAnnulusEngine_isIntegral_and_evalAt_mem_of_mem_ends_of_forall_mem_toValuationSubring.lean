@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_IsLocalRing_exists_mul_eq_pow_mul_and_isPrime_span_pair_and_height_eq_one_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_ValuationSubring_exists_eq_mul_pow_finrank_and_adjoin_simple_eq_of_forall_valuationSubring_eq
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_mem_and_toValuationSubring_eq_of_forall_mem_of_not_mem_nonunits
-import Theorems.Thm_existsUnique_valuationSubring_of_pow_eq_mul
-import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_IsLocalRing_exists_mul_eq_pow_mul_and_isPrime_span_pair_and_height_eq_one_of_ringEquiv_adicCompletion_uvCrossingModel
+public import Theorems.Thm_ValuationSubring_exists_eq_mul_pow_finrank_and_adjoin_simple_eq_of_forall_valuationSubring_eq
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_mem_and_toValuationSubring_eq_of_forall_mem_of_not_mem_nonunits
+public import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_ringEquiv_adicCompletion_uvCrossingModel
+public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import Theorems.Thm_IsIntegrallyClosed_mem_range_algebraMap_of_forall_height_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_isIntegral_and_evalAt_mem_of_mem_ends_of_forall_mem_toValuationSubring
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
 
@@ -699,7 +703,7 @@ theorem not_isUnit_of_mem_nonunits {F : Type*} [Field F] (𝒩₀ : Subring F) (
   obtain ⟨zi, hzi⟩ := hu.exists_right_inv
   have hzzi : (z : F) * (zi : F) = 1 := by
     have := congrArg (fun w : 𝒩₀ => (w : F)) hzi
-    simpa using this
+    exact this
   have hz0 : (z : F) ≠ 0 := left_ne_zero_of_mul_eq_one hzzi
   have hinv : (z : F)⁻¹ = (zi : F) := inv_eq_of_mul_eq_one_right hzzi
   exact (mem_nonunits_iff_inv_not_mem R hz0).mp hz (hinv ▸ h _ zi.2)

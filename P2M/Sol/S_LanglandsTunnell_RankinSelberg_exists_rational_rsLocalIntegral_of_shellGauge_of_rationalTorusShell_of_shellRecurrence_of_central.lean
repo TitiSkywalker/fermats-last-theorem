@@ -1,24 +1,25 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_torusShell_eq_sum_mul_torusShellArray_of_shellRecurrence_of_central
-import Theorems.Thm_Polynomial_exists_polynomial_forall_tsum_mul_zpow_mul_eval_eq_zpow_mul_eval_of_separatedRational_of_shellRecurrence
-import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
-import Theorems.Thm_AutomorphicForm_lintegral_mul_density_eq_tsum_torusShells_localGL2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_torusShell_eq_sum_mul_torusShellArray_of_shellRecurrence_of_central
+public import Theorems.Thm_Polynomial_exists_polynomial_forall_tsum_mul_zpow_mul_eval_eq_zpow_mul_eval_of_separatedRational_of_shellRecurrence
+public import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measure_unipotentEntry_preimage_mul_eq
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_rational_rsLocalIntegral_of_shellGauge_of_rationalTorusShell_of_shellRecurrence_of_central
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -279,7 +280,7 @@ theorem scalarPi_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) :
     scalarPi (algebraMap (O) (F) ϖ) hπ = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ) := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, piUnit, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [scalarPi, piUnit, Matrix.diagonal]
 
 theorem scalarPi_zpow_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) (n : ℤ) :
     scalarPi (algebraMap (O) (F) ϖ) hπ ^ n = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ ^ n) := by
@@ -327,10 +328,10 @@ theorem coe_unipotentGL2Hom (z : Multiplicative (HeightOneSpectrum.adicCompletio
 theorem coe_unip_eq :
     ((unip v : Subgroup G) : Set G) = {g : G | (g : Mat) 0 0 = 1 ∧ (g : Mat) 1 0 = 0 ∧ (g : Mat) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom, unipotentGL2_coe]
+    simp [unipotentGL2Hom]
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd ((g : Mat) 0 1), Units.ext ?_⟩
     change ((unipotentGL2 ((g : Mat) 0 1) : G) : Mat) = (g : Mat)
@@ -389,9 +390,9 @@ theorem unipotentGL2Hom_mem_kzero_iff (z : Multiplicative (HeightOneSpectrum.adi
     have hz' : z.toAdd ∈ (O) := (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr hz
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · rw [coe_unipotentGL2Hom]
-      fin_cases i <;> fin_cases j <;> simp [hz', one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [hz', zero_mem]
     · rw [hinv]
-      fin_cases i <;> fin_cases j <;> simp [hz', one_mem, zero_mem]
+      fin_cases i <;> fin_cases j <;> simp [hz', one_mem]
 
 theorem shellSlice_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
     {x : ↥(unip v) |
@@ -909,13 +910,13 @@ theorem val_det_scalarPi :
     ((Matrix.GeneralLinearGroup.det (scalarPi (algebraMap _ F ϖ) hπ) : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
       = algebraMap _ F ϖ * algebraMap _ F ϖ := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [scalarPi, Matrix.det_fin_two]
+  simp [scalarPi]
 
 theorem val_det_diagZ (d : ℤ) :
     ((Matrix.GeneralLinearGroup.det (diagZ (algebraMap _ F ϖ) hπ d) : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
       = algebraMap _ F ϖ ^ d := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [diagZ, Matrix.det_fin_two]
+  simp [diagZ]
 
 theorem val_det_rep (dn : ℤ × ℤ) :
     ((Matrix.GeneralLinearGroup.det (rep K v ϖ hπ dn) : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
@@ -965,7 +966,7 @@ theorem val_eq_one_iff_norm_eq_one (x : F) : Valued.v x = 1 ↔ ‖x‖ = 1 := b
 
 theorem image_val_sph : Units.val '' sph K v = Metric.sphere (0 : F) 1 := by
   ext x
-  simp only [Set.mem_image, sph, Set.mem_setOf_eq, mem_sphere_zero_iff_norm]
+  simp only [Set.mem_image, sph, mem_sphere_zero_iff_norm]
   constructor
   · rintro ⟨u, hu, rfl⟩
     exact (val_eq_one_iff_norm_eq_one K v _).mp hu
@@ -975,7 +976,7 @@ theorem image_val_sph : Units.val '' sph K v = Metric.sphere (0 : F) 1 := by
 
 theorem sph_eq_preimage : sph K v = Units.val ⁻¹' Metric.sphere (0 : F) 1 := by
   ext u
-  simp only [sph, Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
+  simp only [Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
   exact val_eq_one_iff_norm_eq_one K v _
 
 theorem isOpen_sph : IsOpen (sph K v) := by
@@ -1003,7 +1004,7 @@ theorem isOpen_higherUnitsAt : IsOpen (higherUnitsAt K v b) := by
       exact_mod_cast WithZeroMulInt.toNNReal_pos (NumberField.HeightOneSpectrum.absNorm_ne_zero v) WithZero.exp_ne_zero
     have hset : higherUnitsAt K v b = sph K v ∩ Units.val ⁻¹' Metric.closedBall (1 : F) r := by
       ext u
-      simp only [mem_higherUnitsAt_iff, sph, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage,
+      simp only [mem_higherUnitsAt_iff, sph, Set.mem_inter_iff, Set.mem_preimage,
         Metric.mem_closedBall, dist_eq_norm]
       have hb0 : b ≠ 0 := by omega
       simp only [hb0, false_or]
@@ -1094,7 +1095,7 @@ theorem exists_eq_unipotent {x : G₂} (hx : x ∈ (unipotentGL2Hom (R := Height
 theorem det_unipotent (y : F) : Matrix.GeneralLinearGroup.det (unipotent y : G₂) = 1 := by
   refine Units.ext ?_
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [unipotent, Matrix.det_fin_two]
+  simp [unipotent]
 
 theorem fS_unip (hAB : ∀ (x : F) (g : G₂), A (unipotent x * g) * B (unipotent x * g) = A g * B g) (s : ℂ) :
     ∀ x ∈ (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion K v)).range, ∀ g : G₂,
@@ -1490,7 +1491,7 @@ theorem piece_bound_real (q ρ : ℝ) (hq : 1 ≤ q) (hρ : 0 < ρ) (t : ℕ) (A
           · rw [max_eq_right h0.le]
             nlinarith
         push_cast
-        nlinarith [hmax]
+        linarith [hmax]
     _ = q ^ (-(max A'' 0) * (m₀ : ℝ)) * (q ^ (((t : ℝ) + max A'' 0 + 3 / 2 - σ) * ((n.1 : ℤ) : ℝ)) *
           (ρ ^ n.2 * q ^ (((t : ℝ) + 1 - 2 * σ) * ((n.2 : ℤ) : ℝ)))) := by
         rw [← key, ← key]; ring

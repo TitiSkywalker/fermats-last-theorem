@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLawEndDegree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_mapPt_mapPt_mul_zpow_eq_zpow_sub_of_mapPt_mapPt_mul_zpow_eq_zpow
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem ev_idPt {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (P : Scheme
 
 theorem ev_mapPt {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver s f)
     (φ : A ⟶ A) (hφ : φ ≫ f = f) (x : SchemeHomOver f f) : ev P (mapPt φ hφ x) = mapPt φ hφ (ev P x) :=
-  Subtype.ext (by simp [mapPt_coe])
+  Subtype.ext (by simp)
 
 theorem mapPt_eq_ev {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver s f) (x : SchemeHomOver f f) :
     mapPt x.1 x.2 P = ev P x := rfl

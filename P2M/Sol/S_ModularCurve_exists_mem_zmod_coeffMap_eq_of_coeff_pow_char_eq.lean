@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_ModularCurve_linearIndependent_coeffMap
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_linearIndependent_coeffMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_zmod_coeffMap_eq_of_coeff_pow_char_eq
 set_option autoImplicit false
 
@@ -261,7 +266,7 @@ theorem solution
       (ZMod.castHom (dvd_refl q) k).injective
     have hsupp : Function.support a = Function.support (gbar : LaurentSeries k).coeff := by
       ext n
-      simp only [Function.mem_support, ne_eq]
+      simp only [Function.mem_support]
       constructor
       · intro h0 h1
         exact h0 (hinj (by rw [ha n, h1, map_zero]))

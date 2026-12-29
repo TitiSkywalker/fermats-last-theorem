@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_BcWeight
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_agrees_formalBaseChange_twist
+module
+public import Definitions.Def_LanglandsTunnell_BcWeight
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_agrees_formalBaseChange_twist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Theorems.Thm_Matrix_SpecialLinearGroup_card_sylow_eq_card_add_one_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_exists_subfield_forall_upperElem_mem_iff_of_finite
 
 set_option autoImplicit false
@@ -21,10 +26,10 @@ lemma funext_fin_two {α : Type} {f g : Fin 2 → α} (h0 : f 0 = g 0) (h1 : f 1
   · exact h1
 
 lemma mulVec_e0 (M : 𝕄) : M *ᵥ ![1, 0] = ![M 0 0, M 1 0] := by
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [dotProduct, Fin.sum_univ_two]
 
 lemma mulVec_e1 (M : 𝕄) : M *ᵥ ![0, 1] = ![M 0 1, M 1 1] := by
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [dotProduct, Fin.sum_univ_two]
 
 lemma sq_sub_one_apply (M : 𝕄) :
     ((M - 1) ^ 2 : 𝕄) 0 0 = (M 0 0 - 1) * (M 0 0 - 1) + M 0 1 * M 1 0 ∧
@@ -33,7 +38,7 @@ lemma sq_sub_one_apply (M : 𝕄) :
     ((M - 1) ^ 2 : 𝕄) 1 1 = M 1 0 * M 0 1 + (M 1 1 - 1) * (M 1 1 - 1) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
   · rw [pow_two, Matrix.mul_apply, Fin.sum_univ_two]
-    simp [Matrix.sub_apply]
+    simp
 
 lemma trace_of_unip {M : 𝕄} (h : (M - 1) ^ 2 = 0) : M 0 0 + M 1 1 = 2 := by
   obtain ⟨h00, h01, h10, h11⟩ := sq_sub_one_apply M
@@ -63,15 +68,15 @@ lemma eq_one_of_fixes_two {M : 𝕄} {v w : Fin 2 → K}
     intro x y hxy
     funext i
     have hi := congrFun hxy i
-    simp only [Pi.smul_apply, smul_eq_mul] at hi
+    simp only [Pi.smul_apply] at hi
     exact mul_left_cancel₀ hD hi
   have hfix : ∀ x y : K, M *ᵥ (x • v + y • w) = x • v + y • w := by
     intro x y
     rw [Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, hv, hw]
   have he0 : (w 1 : K) • v + (-(v 1)) • w = D • ![1, 0] := by
-    funext i; fin_cases i <;> simp [hDdef] <;> ring
+    funext i; fin_cases i <;> simp <;> ring
   have he1 : (-(w 0) : K) • v + (v 0) • w = D • ![0, 1] := by
-    funext i; fin_cases i <;> simp [hDdef] <;> ring
+    funext i; fin_cases i <;> simp <;> ring
   have h0 : D • M *ᵥ ![1, 0] = D • ![1, 0] := by
     rw [← Matrix.mulVec_smul, ← he0, hfix]
   have h1 : D • M *ᵥ ![0, 1] = D • ![0, 1] := by
@@ -80,10 +85,10 @@ lemma eq_one_of_fixes_two {M : 𝕄} {v w : Fin 2 → K}
   have h1' := hcancel _ _ h1
   rw [mulVec_e0] at h0'
   rw [mulVec_e1] at h1'
-  have e00 : M 0 0 = 1 := by simpa using congrFun h0' 0
-  have e10 : M 1 0 = 0 := by simpa using congrFun h0' 1
-  have e01 : M 0 1 = 0 := by simpa using congrFun h1' 0
-  have e11 : M 1 1 = 1 := by simpa using congrFun h1' 1
+  have e00 : M 0 0 = 1 := congrFun h0' 0
+  have e10 : M 1 0 = 0 := congrFun h0' 1
+  have e01 : M 0 1 = 0 := congrFun h1' 0
+  have e11 : M 1 1 = 1 := congrFun h1' 1
   rw [Matrix.eta_fin_two M, e00, e10, e01, e11, ← Matrix.one_fin_two]
 
 lemma sq_eq_zero_of_pow_eq_zero {N : 𝕄} {m : ℕ} (hm : N ^ m = 0) : N ^ 2 = 0 := by
@@ -91,7 +96,7 @@ lemma sq_eq_zero_of_pow_eq_zero {N : 𝕄} {m : ℕ} (hm : N ^ m = 0) : N ^ 2 = 
     rw [Matrix.det_fin_two]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [pow_two, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+      simp [pow_two, Matrix.mul_apply] <;> ring
   have hm0 : m ≠ 0 := by
     rintro rfl
     rw [pow_zero] at hm
@@ -137,7 +142,7 @@ lemma eq_lower_of_unip_mul_lower {M : 𝕄} (hM : (M - 1) ^ 2 = 0) {a : K} (ha :
     (hMa : (M * !![1, 0; a, 1] - 1) ^ 2 = 0) : M = !![1, 0; M 1 0, 1] := by
   have htr := trace_of_unip hM
   have htr' := trace_of_unip hMa
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at htr'
+  simp [Matrix.mul_apply] at htr'
   have e01 : M 0 1 = 0 := by
     have : a * M 0 1 = 0 := by linear_combination htr' - htr
     exact (mul_eq_zero.mp this).resolve_left ha
@@ -158,12 +163,12 @@ lemma lowerElem_inv (x : K) : (lowerElem x)⁻¹ = lowerElem (-x) := by
 lemma upperElem_injective : Function.Injective (upperElem : K → SL(2, K)) := by
   intro a b h
   have := congrArg (fun s : SL(2, K) => (s : 𝕄) 0 1) h
-  simpa using this
+  exact this
 
 lemma lowerElem_injective : Function.Injective (lowerElem : K → SL(2, K)) := by
   intro a b h
   have := congrArg (fun s : SL(2, K) => (s : 𝕄) 1 0) h
-  simpa using this
+  exact this
 
 lemma upperElem_ne_lowerElem (a b : K) (ha : a ≠ 0) : upperElem a ≠ lowerElem b := by
   intro h
@@ -173,11 +178,11 @@ lemma upperElem_ne_lowerElem (a b : K) (ha : a ≠ 0) : upperElem a ≠ lowerEle
 
 lemma upperElem_mulVec (t y z : K) : (upperElem t : 𝕄) *ᵥ ![y, z] = ![y + t * z, z] := by
   rw [upperElem_coe]
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 lemma lowerElem_mulVec (t y z : K) : (lowerElem t : 𝕄) *ᵥ ![y, z] = ![y, t * y + z] := by
   rw [lowerElem_coe]
-  funext i; fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  funext i; fin_cases i <;> simp [Matrix.mulVec, Fin.sum_univ_two]
 
 lemma lul_fixes (μ s : K) :
     ((lowerElem μ * upperElem s * lowerElem (-μ) : SL(2, K)) : 𝕄) *ᵥ ![1, μ] = ![1, μ] := by
@@ -202,14 +207,14 @@ lemma diagElem_eq_word (a : K) (ha : a ≠ 0) :
   rw [eq_mul_inv_iff_mul_eq]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [diagElem, Matrix.mul_apply, Fin.sum_univ_two, ha]
+    simp [diagElem, Matrix.mul_apply, ha]
 
 lemma diagElem_conj_upperElem (a : K) (ha : a ≠ 0) (t : K) :
     diagElem a ha * upperElem t * (diagElem a ha)⁻¹ = upperElem (a ^ 2 * t) := by
   rw [mul_inv_eq_iff_eq_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [diagElem, Matrix.mul_apply, Fin.sum_univ_two]; try field_simp)
+    (simp [diagElem, Matrix.mul_apply]; try field_simp)
 
 lemma weyl_conj_upperElem (t : K) :
     (upperElem (1 : K) * lowerElem (-1) * upperElem 1) * upperElem t *
@@ -281,7 +286,7 @@ lemma unip_of_mem_pGroup {Q : Subgroup G} (hQ : IsPGroup p Q) {g : G} (hg : g �
   obtain ⟨k, hk⟩ := hQ ⟨g, hg⟩
   have : (g : SL(2, K)) ^ p ^ k = 1 := by
     have := congrArg (fun x : Q => ((x : G) : SL(2, K))) hk
-    simpa using this
+    exact this
   exact unip_of_pow_eq_one this
 
 lemma le_upperSub_of_isPGroup {Q : Subgroup G} (hQ : IsPGroup p Q) {a : K} (ha : a ≠ 0)
@@ -519,8 +524,8 @@ theorem main (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [Finite G]
           rw [← IsPGroup.inf_normalizer_sylow S₂.isPGroup' S₁]; exact ⟨hgS₂, h⟩
         rw [hTI₂ S₁ hne, Subgroup.mem_bot] at this
         have := congrArg (fun x : G => (x : SL(2, K))) this
-        simp only [hg, OneMemClass.coe_one] at this
-        exact hm0 (by simpa using lowerElem_injective (this.trans lowerElem_zero.symm))
+        simp only [OneMemClass.coe_one] at this
+        exact hm0 (lowerElem_injective (this.trans lowerElem_zero.symm))
       obtain ⟨u, hu⟩ := exists_smul_eq_of_card_sylow S₁ S₂ hne hTI₁ hn (g • S₁) hQ
       obtain ⟨l, hl⟩ := u.2
 
@@ -561,8 +566,8 @@ theorem main (hp2 : p ≠ 2) (G : Subgroup SL(2, K)) [Finite G]
           rw [← IsPGroup.inf_normalizer_sylow S₁.isPGroup' S₂]; exact ⟨hgS₁, h⟩
         rw [hTI₁ S₂ (Ne.symm hne), Subgroup.mem_bot] at this
         have := congrArg (fun x : G => (x : SL(2, K))) this
-        simp only [hg, OneMemClass.coe_one] at this
-        exact hl0 (by simpa using upperElem_injective (this.trans upperElem_zero.symm))
+        simp only [OneMemClass.coe_one] at this
+        exact hl0 (upperElem_injective (this.trans upperElem_zero.symm))
       obtain ⟨v, hv⟩ := exists_smul_eq_of_card_sylow S₂ S₁ (Ne.symm hne) hTI₂ hn' (g • S₂) hQ
       obtain ⟨m, hm⟩ := v.2
       have hmark : g * ⟨lowerElem μ, hLμ⟩ * g⁻¹ ∈ ((g • S₂ : Sylow p G) : Subgroup G) := by

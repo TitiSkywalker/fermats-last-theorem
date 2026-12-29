@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RationalLattice_abs_det_eq_measure_div_of_squeeze
 
 set_option autoImplicit false
@@ -476,7 +482,7 @@ private theorem dual_squeeze (B : Matrix (Fin 3) (Fin 3) ℝ) (hB : B.det ≠ 0)
 
     have hk : B.transpose.mulVec (fun j => (N' : ℝ) * n j) = fun i => ((∑ j, c i j * n j : ℤ) : ℝ) := by
       funext i
-      simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, hBe, Int.cast_sum, Int.cast_mul]
+      simp only [Matrix.mulVec, Matrix.transpose_apply, hBe, Int.cast_sum, Int.cast_mul]
       refine Finset.sum_congr rfl fun j _ => ?_
       field_simp
     rw [← hk, Matrix.mulVec_mulVec, Matrix.transpose_nonsing_inv, Matrix.nonsing_inv_mul _
@@ -494,7 +500,7 @@ private theorem dual_squeeze (B : Matrix (Fin 3) (Fin 3) ℝ) (hB : B.det ≠ 0)
       field_simp
     intro kk
     refine ⟨fun i => ∑ j, k i j * kk j, funext fun i => ?_⟩
-    simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, hBi, Int.cast_sum, Int.cast_mul, Finset.sum_div]
+    simp only [Matrix.mulVec, Matrix.transpose_apply, hBi, Int.cast_sum, Int.cast_mul, Finset.sum_div]
     refine Finset.sum_congr rfl fun j _ => ?_
     ring
 
@@ -545,7 +551,7 @@ private theorem eq_zero_of_forall_mem_scaledIntegral_factorial (x : F)
   by_contra hx
   obtain ⟨v, hv⟩ : ∃ v : HeightOneSpectrum (𝓞 ℚ), x v ≠ 0 := by
     by_contra hall
-    simp only [not_exists, ne_eq, not_not] at hall
+    simp only [not_exists, not_not] at hall
     exact hx (IsDedekindDomain.FiniteAdeleRing.ext ℚ fun v => by rw [hall v]; rfl)
   have hv' : Valued.v (x v) ≠ 0 := (Valuation.ne_zero_iff Valued.v).mpr hv
   obtain ⟨M, hlt⟩ := WithZero.exists_exp_neg_natCast_lt hv'
@@ -757,7 +763,7 @@ private theorem abs_det_eq_covolume (L : Submodule ℤ (Fin 3 → ℝ)) [Discret
     rw [Matrix.transpose_apply]
     change ((b i : L) : Fin 3 → ℝ) i' = _
     rw [← hm i, Matrix.mul_apply]
-    simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
+    simp only [dotProduct, Matrix.map_apply]
     rfl
 
   have hdet1 : B.det = B₁.det * (K.map (Int.cast : ℤ → ℝ)).det := by
@@ -929,7 +935,7 @@ private theorem coe_piLattice_cubeSubgroup (N : ℕ) (hN : 0 < N) : (piLattice (
   have hNQ : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   rw [coe_piLattice]
   ext x
-  simp only [Matrix.smul_mulVec, Matrix.one_mulVec, Set.mem_range, Set.mem_image]
+  simp only [Matrix.smul_mulVec, Matrix.one_mulVec, Set.mem_range]
   constructor
   · rintro ⟨ξ, hξ, rfl⟩
     have h : ∀ i, ∃ n : ℤ, ξ i = N * n := fun i => by
@@ -1085,5 +1091,4 @@ theorem solution [MeasurableSpace (Fin 3 → FiniteAdeleRing (𝓞 ℚ) ℚ)]
     (hB : (fun ξ : Fin 3 → ℚ => WithLp.toLp 2 fun i => (ξ i : ℝ)) ''
         {ξ : Fin 3 → ℚ | (fun i => algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) (ξ i)) ∈ U} =
       Set.range fun n : Fin 3 → ℤ => WithLp.toLp 2 (B.mulVec fun i => (n i : ℝ))) :
-    |B.det| = (μ (Set.pi Set.univ fun _ => AdelicBox.integralFiniteAdeles (𝓞 ℚ) ℚ) / μ U).toReal := by
-  exact RationalLatticeDictionary.abs_det_eq_measure_integralCube_div U N N' hN hN' hlow hup μ B hB
+    |B.det| = (μ (Set.pi Set.univ fun _ => AdelicBox.integralFiniteAdeles (𝓞 ℚ) ℚ) / μ U).toReal := RationalLatticeDictionary.abs_det_eq_measure_integralCube_div U N N' hN hN' hlow hup μ B hB

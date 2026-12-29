@@ -1,36 +1,27 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_GroupCohomology_SelmerAdm
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Theorems.Thm_groupCohomology_eq_continuousH1S_of_forall_mem_iff
-import Theorems.Thm_groupCohomology_finiteDimensional_continuousH1S
-import Theorems.Thm_groupCohomology_exists_mem_continuousH1S_locRes_eq_iff_forall_sum_theta_eq_zero_of_ne_two
-import Theorems.Thm_groupCohomology_isLocalInv_localInv_and_bijective
-import Theorems.Thm_groupCohomology_finiteDimensional_continuousH1_of_isOpen_of_primeLocal
-import Theorems.Thm_groupCohomology_map_apply_mem_continuousH1_comp
-import Theorems.Thm_groupCohomology_finrank_finiteQuotientH1_eq_invariants_add_dualTwist_add_finrank_of_primeLocal
-import Theorems.Thm_groupCohomology_finrank_finiteQuotientH1_eq_invariants_add_dualTwist_of_primeLocal_ne
-import Theorems.Thm_groupCohomology_finrank_invariants_add_finrank_continuousH2S_add_finrank_eq_of_ne_two
-import Theorems.Thm_groupCohomology_finrank_sha1_dualTwist_eq_finrank_sha2_of_ne_two
-import Theorems.Thm_groupCohomology_exists_continuousH2S_locRes_eq_iff_and_surjective_sum_theta2_of_ne_two
-import Theorems.Thm_groupCohomology_exists_theta0_and_theta2
-import Theorems.Thm_groupCohomology_exists_theta1
-import Theorems.Thm_groupCohomology_bijective_theta_dualTwist_of_primeLocal
-import Theorems.Thm_groupCohomology_locRes_extArithLoc_apply_mem_continuousH1
-import Theorems.Thm_Rep_isEquivariantBilinear_eval_dualTwist
-import Theorems.Thm_Rep_dualTwist_smooth
-import Theorems.Thm_groupCohomology_exists_level_ofChar_cycloChar_comp
-import Theorems.Thm_TWNum_finiteDimensional_continuousH2S
-import Theorems.Thm_TWNum_subsingleton_continuousH2_extArithLoc_inl
-import Theorems.Thm_TWNum_subsingleton_H1_extArithLoc_inl_dualTwist
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_Submodule_finrank_comap_eq_finrank_ker_add_finrank_range_inf
-import Theorems.Thm_Submodule_finrank_pi_univ_eq_sum
-import Theorems.Thm_groupCohomology_injective_H1_restriction_of_isUnit_index
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Theorems.Thm_groupCohomology_eq_continuousH1S_of_forall_mem_iff
+public import Theorems.Thm_groupCohomology_finiteDimensional_continuousH1S
+public import Theorems.Thm_groupCohomology_exists_mem_continuousH1S_locRes_eq_iff_forall_sum_theta_eq_zero_of_ne_two
+public import Theorems.Thm_groupCohomology_map_apply_mem_continuousH1_comp
+public import Theorems.Thm_groupCohomology_finrank_finiteQuotientH1_eq_invariants_add_dualTwist_add_finrank_of_primeLocal
+public import Theorems.Thm_groupCohomology_finrank_finiteQuotientH1_eq_invariants_add_dualTwist_of_primeLocal_ne
+public import Theorems.Thm_groupCohomology_finrank_invariants_add_finrank_continuousH2S_add_finrank_eq_of_ne_two
+public import Theorems.Thm_groupCohomology_finrank_sha1_dualTwist_eq_finrank_sha2_of_ne_two
+public import Theorems.Thm_groupCohomology_exists_continuousH2S_locRes_eq_iff_and_surjective_sum_theta2_of_ne_two
+public import Theorems.Thm_TWNum_subsingleton_H1_extArithLoc_inl_dualTwist
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_Submodule_finrank_comap_eq_finrank_ker_add_finrank_range_inf
+public import Theorems.Thm_Submodule_finrank_pi_univ_eq_sum
+public import Theorems.Thm_groupCohomology_injective_H1_restriction_of_isUnit_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_greenbergWilesLeAdm_extArithLoc_of_isTheta1_eval_of_ne_two
 attribute [-instance] M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion M4aHerbrand.Bridge.instT2SpaceAdeleRing LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN
@@ -60,7 +51,7 @@ private lemma mem_pullAnn_iff {V V' : Type u} [AddCommGroup V] [Module k V]
     [AddCommGroup V'] [Module k V'] (Φ : V ≃ₗ[k] Module.Dual k V')
     (U : Submodule k V') (v : V) :
     v ∈ pullAnn Φ U ↔ ∀ u ∈ U, Φ v u = 0 := by
-  simp [pullAnn, Submodule.mem_comap, Submodule.mem_dualAnnihilator]
+  simp [pullAnn, Submodule.mem_dualAnnihilator]
 
 private lemma finrank_pullAnn {V V' : Type u} [AddCommGroup V] [Module k V]
     [AddCommGroup V'] [Module k V'] [FiniteDimensional k V']
@@ -470,7 +461,7 @@ private theorem invariants_res_dualTwist_eq (q : ↥S) :
       ((Rep.res (extArithLoc S (Sum.inr q)) M).dualTwist
         ((cycloChar p).comp (primeLocalToGlobal q.1))).ρ.invariants := by
   ext f
-  simp only [Representation.mem_invariants]
+  simp only
   refine forall_congr' fun g => ?_
   show ((cycloChar p (extArithLoc S (Sum.inr q) g) : ZMod p) •
           (f ∘ₗ M.ρ (extArithLoc S (Sum.inr q) g)⁻¹) = f) ↔
@@ -582,12 +573,12 @@ private theorem arm_th2dim (hp2 : p ≠ 2) (ζ : AlgebraicClosure ℚ) (hζ : Is
       Θ z d = ∑ q : ↥S, θ₂ q (z q)
         ⟨(d : M.dualTwist (cycloChar p)), fun g => d.2 (extArithLoc S (Sum.inr q) g)⟩ := by
     intro z d
-    simp only [Θ, LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.dualMap_apply]
+    simp only [Θ, LinearMap.sum_apply, LinearMap.dualMap_apply]
     rfl
 
   have hker : LinearMap.ker L = sha₂ S M := by
     ext x
-    simp only [LinearMap.mem_ker, sha₂]
+    simp only [sha₂]
     constructor
     · intro h
       funext v
@@ -1111,7 +1102,7 @@ theorem solution
   have hbridge9 : Submodule.comap adm'.subtype (sha₁ S (M.dualTwist (cycloChar p)))
       = LinearMap.ker φ' := by
     ext y
-    simp only [Submodule.mem_comap, LinearMap.mem_ker, sha₁, Submodule.mem_inf]
+    simp only [Submodule.mem_comap, LinearMap.mem_ker, sha₁]
     constructor
     · rintro ⟨_, hk⟩
       funext q
@@ -1123,7 +1114,7 @@ theorem solution
       · rw [show (Sum.inl u : extArithIndex S) = Sum.inl () from rfl]
         exact Subsingleton.elim _ _
       · have := congrArg Subtype.val (congrFun h0 q)
-        first | simpa using this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp at h_1 ⊢; exact h_1) | exact (this)
+        first | exact this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp at h_1 ⊢; exact h_1) | exact (this)
   have e9 : finrank (ZMod p) (LinearMap.ker φ')
       = finrank (ZMod p) (sha₁ S (M.dualTwist (cycloChar p))) := by
     rw [← hbridge9]
@@ -1172,7 +1163,7 @@ theorem solution
         apply Subtype.ext
         have : (q : Nat.Primes) = pPrime p := Subtype.ext hcoe
         exact this
-      simpa using GreenbergWilesLegs.arm_local_euler_char_ne_p S M hsm q hne
+      exact GreenbergWilesLegs.arm_local_euler_char_ne_p S M hsm q hne
   have hsum_EP : (∑ q : ↥S, finrank (ZMod p) (continuousH1 (extArithLoc S (Sum.inr q))
         (Rep.res (extArithLoc S (Sum.inr q)) M)))
       = (∑ q : ↥S, finrank (ZMod p) (Rep.res (extArithLoc S (Sum.inr q)) M).ρ.invariants)

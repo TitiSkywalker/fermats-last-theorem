@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_Dieudonne_ModpRealization
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+public import Theorems.Thm_MvFormalGroup_mem_span_of_forall_nilEval_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_apply_mk_mem_primitives_iff_addCoboundary_mem_of_forall_apply_eq_nilEval
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ variable {C : Type} [CommRing C] [Algebra B C]
 noncomputable abbrev bnd (σ : Type) [Fintype σ] [DecidableEq σ] (n : ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => n
 
 theorem le_bnd_iff (n : ℕ) (m : σ →₀ ℕ) : m ≤ bnd σ n ↔ ∀ i, m i ≤ n := by
-  simp [bnd, Finsupp.le_def]
+  simp [Finsupp.le_def]
 
 theorem prod_pow_eq_zero (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (m : σ →₀ ℕ) (hm : ¬ m ≤ bnd σ n) : (m.prod fun i k => a i ^ k) = 0 := by
@@ -75,14 +80,14 @@ theorem nilEval_add (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
   rw [nilEval_def, nilEval_def, nilEval_def, ← map_add]
   congr 1
   ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_add, map_add]
+  simp only [coeff_trunc', map_add]
 
 theorem nilEval_sub (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
     MvFormalGroup.nilEval n (φ - ψ) a = MvFormalGroup.nilEval n φ a - MvFormalGroup.nilEval n ψ a := by
   rw [nilEval_def, nilEval_def, nilEval_def, ← map_sub]
   congr 1
   ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_sub, map_sub]
+  simp only [MvPolynomial.coeff_sub, map_sub]
 
 theorem sup_pow_eq_bot (J₁ J₂ : Ideal C) (n₁ n₂ : ℕ) (h₁ : J₁ ^ (n₁ + 1) = ⊥) (h₂ : J₂ ^ (n₂ + 1) = ⊥) :
     (J₁ ⊔ J₂) ^ ((n₁ + n₂ + 1) + 1) = ⊥ := by
@@ -243,7 +248,7 @@ theorem solution
             Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
       | add z w hz hw => rw [map_add, hz, hw]
     rw [hlift, Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply] at h1
-    simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.flip_apply, TensorProduct.mk_apply]
+    simp only [primitives, LinearMap.mem_ker, LinearMap.sub_apply, TensorProduct.mk_apply]
     rw [sub_sub, sub_eq_zero]
     exact h1
 
@@ -370,7 +375,7 @@ theorem solution
           ⟨ν + 1, by have := Ideal.pow_mem_pow (hm₀ i) (ν + 1); rwa [hJ₀, Ideal.mem_bot] at this⟩
         exact hn.eq_zero
       rw [hev₀, hc0, R2Kit.nilEval_zero'] at h3
-      simpa using h3
+      exact h3
     ·
       apply MvFormalGroup.mem_span_of_forall_nilEval_eq_zero
       intro C _ _ J m hJ s hs hS

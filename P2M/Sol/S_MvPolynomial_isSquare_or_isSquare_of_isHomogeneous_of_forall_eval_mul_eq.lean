@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_isSquare_or_isSquare_of_isHomogeneous_of_forall_eval_mul_eq
 
 set_option autoImplicit false
@@ -250,7 +256,7 @@ theorem xi_one : xi d e 1 = ![1, 0, 0, 0] := by
 theorem xi_update (i : Fin 4) (s : ℝ) :
     xi d e (Function.update 1 i s) = xi d e (Function.update 1 i 0) + s • xi d e (Pi.single i 1) := by
   ext j
-  fin_cases i <;> fin_cases j <;> simp [xi, Function.update, Pi.single, Fin.ext_iff] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [xi, Function.update, Pi.single] <;> ring
 
 end Chi
 
@@ -263,23 +269,23 @@ theorem cast_vec (a₀ a₁ a₂ a₃ : ℤ) :
   ext i; fin_cases i <;> simp
 
 theorem prod_chi_1100 : ∏ i, chi d e ![1, 1, 0, 0] i ^ α i = (1 + d) ^ (α 0 + α 1) * (1 - d) ^ (α 2 + α 3) := by
-  simp only [Fin.prod_univ_four, chi_apply, sgn1, sgn2, pow_add]
+  simp only [Fin.prod_univ_four, chi_apply, sgn1, pow_add]
   simp
   ring
 
 theorem prod_chi_1010 : ∏ i, chi d e ![1, 0, 1, 0] i ^ α i = (1 + e) ^ (α 0 + α 2) * (1 - e) ^ (α 1 + α 3) := by
-  simp only [Fin.prod_univ_four, chi_apply, sgn1, sgn2, pow_add]
+  simp only [Fin.prod_univ_four, chi_apply, sgn2, pow_add]
   simp
   ring
 
 theorem prod_chi_r001 (r : ℝ) :
     ∏ i, chi d e ![r, 0, 0, 1] i ^ α i = (r + d * e) ^ (α 0 + α 3) * (r - d * e) ^ (α 1 + α 2) := by
-  simp only [Fin.prod_univ_four, chi_apply, sgn1, sgn2, pow_add]
+  simp only [Fin.prod_univ_four, chi_apply, sgn1, sgn2]
   simp
   ring
 
 theorem prod_chi_2000 : ∏ i, chi d e ((2 : ℝ) • ![1, 0, 0, 0]) i ^ α i = 2 ^ (α 0 + α 1 + α 2 + α 3) := by
-  simp only [Fin.prod_univ_four, chi_apply, sgn1, sgn2, pow_add]
+  simp only [Fin.prod_univ_four, chi_apply, sgn2, pow_add]
   simp
 
 theorem chi_test (w : ℚ) (i j : Fin 4) :
@@ -326,7 +332,7 @@ theorem two_of_rat (x : ℝ) (hx : Irrational x) (X : ℚ) (hx2 : x ^ 2 = (X : �
     exfalso
     have hB4 : B = 4 := by omega
     subst hB4
-    simp only [add_zero, pow_zero, one_mul] at hm
+    simp only [add_zero, one_mul] at hm
     have hlin : x * (4 + 4 * X) = 1 + 6 * X + X ^ 2 - m := by
       linear_combination (-1 : ℝ) * hm + (6 - 4 * x + x ^ 2 + X) * hx2
     apply hx
@@ -339,7 +345,7 @@ theorem two_of_rat (x : ℝ) (hx : Irrational x) (X : ℚ) (hx2 : x ^ 2 = (X : �
     exfalso
     have hB0 : B = 0 := by omega
     subst hB0
-    simp only [pow_zero, mul_one] at hm
+    simp only [pow_zero] at hm
     have hlin : x * (4 + 4 * X) = m - 1 - 6 * X - X ^ 2 := by
       linear_combination hm - (6 + 4 * x + x ^ 2 + X) * hx2
     apply hx
@@ -390,14 +396,14 @@ theorem main (D c : ℤ) (hD : 0 < D) (hc : 0 < c)
     intro i
     refine ⟨MvPolynomial.aeval (fun j => Polynomial.C (xi d e (Function.update 1 i 0) j) +
       Polynomial.C (xi d e (Pi.single i 1) j) * Polynomial.X) P, fun s => ?_⟩
-    simp only [hg_def, hf_def]
+    simp only [hg_def]
     rw [xi_update, ← Polynomial.coe_aeval_eq_eval,
       show (Polynomial.aeval s) (MvPolynomial.aeval _ P) =
         ((Polynomial.aeval s).restrictScalars ℚ).comp (MvPolynomial.aeval _) P from rfl,
       MvPolynomial.comp_aeval]
     congr 1
     ext j
-    simp only [MvPolynomial.aeval_X, Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_add, map_mul,
+    simp only [MvPolynomial.aeval_X, Pi.add_apply, Pi.smul_apply, map_add, map_mul,
       AlgHom.restrictScalars_apply, Polynomial.aeval_C, Polynomial.aeval_X, Algebra.algebraMap_self,
       RingHom.id_apply]
     ring

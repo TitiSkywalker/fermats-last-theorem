@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_injective_of_trdeg_le_one_of_exists_transcendental
 
 set_option autoImplicit false
@@ -73,7 +79,7 @@ theorem injective_of_trdeg_le_one_of_transcendental [IsDomain L]
   obtain ⟨c, hc0, hc⟩ := exists_mem_ne_zero_map_eq_zero Ψ _ b hb hb0 _ P rfl hP0 hP
 
   have hrange : (Set.range fun _ : Unit => d) = {d} := by
-    ext x; simp [eq_comm]
+    ext x; simp
   have hcmem : (c : D) ∈ Algebra.adjoin k ({d} : Set D) := by rw [← hrange]; exact c.2
   rw [Algebra.adjoin_singleton_eq_range_aeval] at hcmem
   obtain ⟨G, hG⟩ := hcmem

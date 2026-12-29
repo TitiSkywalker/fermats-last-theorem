@@ -1,11 +1,18 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -40,7 +47,7 @@ theorem map_mul_left_volume_complex {c : ℂ} (hc : c ≠ 0) :
     rw [det_restrictScalars_mulLeft_complex]
     exact (normSq_pos.mpr hc).ne'
   have hfun : (fun x => c * x) = ⇑((LinearMap.mulLeft ℂ c).restrictScalars ℝ) := by
-    ext x; simp [LinearMap.mulLeft_apply]
+    ext x; simp
   have habs : |LinearMap.det ((LinearMap.mulLeft ℂ c).restrictScalars ℝ)| = ‖c‖ ^ 2 := by
     rw [det_restrictScalars_mulLeft_complex, abs_of_nonneg (normSq_nonneg c), normSq_eq_norm_sq]
   calc (volume : Measure ℂ).map (fun x => c * x)

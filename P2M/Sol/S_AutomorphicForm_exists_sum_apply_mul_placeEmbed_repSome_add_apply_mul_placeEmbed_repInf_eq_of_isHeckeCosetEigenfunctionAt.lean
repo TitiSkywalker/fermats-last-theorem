@@ -1,15 +1,15 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
 
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import P2M.Util
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Theorems.Thm_AdelicDock_finEmbed_localEmbed_mem_levelOne_inf_finiteAdelicGL2Subgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_sum_apply_mul_placeEmbed_repSome_add_apply_mul_placeEmbed_repInf_eq_of_isHeckeCosetEigenfunctionAt
 
@@ -31,7 +31,7 @@ theorem diag_mul_eq_one (w w' : (v.adicCompletionIntegers F)) (h1 : w * w' = 1) 
   · rw [Matrix.mul_fin_two, Matrix.one_fin_two]
     simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, h1]
   · rw [Matrix.mul_fin_two, Matrix.one_fin_two]
-    simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, one_mul, h1]
+    simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, h1]
 
 set_option synthInstance.maxHeartbeats 800000 in
 set_option maxHeartbeats 1600000 in
@@ -99,7 +99,7 @@ theorem repSome_repInf_change (ϖ ϖ₀ : (v.adicCompletionIntegers F))
   refine ⟨kS, kI, hkS, hkI, fun β => ?_, ?_⟩
   · apply Units.ext
     rw [Units.val_mul, hkSe, hwK, coe_repSome, coe_repSome, Matrix.mul_fin_two]
-    simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, one_mul, hmul]
+    simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, hmul]
   · apply Units.ext
     rw [Units.val_mul, hkIe, hwK, coe_repInf, coe_repInf, Matrix.mul_fin_two]
     simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, one_mul, hmul]
@@ -143,7 +143,7 @@ theorem solution
       (repsE ∘ e₂.symm) := by
     refine ⟨fun i => hsys.mem_doubleCoset (e₂.symm i), fun x hx => ?_, ?_⟩
     · obtain ⟨i, hi⟩ := hsys.covers x hx
-      exact ⟨e₂ i, by simpa [repsE] using hi⟩
+      exact ⟨e₂ i, by simpa using hi⟩
     · exact hsys.mk_injective.comp e₂.symm.injective
 
   have hEq : ∀ g : AdelicGL2 (𝓞 F) F, ∑ i, f (g * (repsE ∘ e₂.symm) i) = c * f g := by

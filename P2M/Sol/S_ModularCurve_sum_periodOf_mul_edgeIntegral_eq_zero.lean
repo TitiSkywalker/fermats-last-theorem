@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
-import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+public import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodOf_apply_eq_sub_of_hasEquivariantPrimitiveOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sum_periodOf_mul_edgeIntegral_eq_zero
 
 set_option autoImplicit false
@@ -163,7 +168,7 @@ theorem decay_weaken {φ : ℂ → ℂ} {a c δ C : ℝ} (hC : 0 ≤ C) (hδ : �
   intro z hz
   refine (h z hz).trans ?_
   gcongr
-  nlinarith [ha.trans hz]
+  linarith [ha.trans hz]
 
 theorem deriv_slashC_decay {a : ℝ} (ha : 0 < a) :
     ∃ c > 0, ∃ C, 0 ≤ C ∧ ∀ z : ℂ, a ≤ z.im →
@@ -464,7 +469,7 @@ theorem cχ_coe (γ : Γ) : cχ Γ k γ = ModularCurve.periodOf Γ γ k := by
 theorem g_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (τ : ℍ) :
     g (γ • τ) = denom (γ : GL (Fin 2) ℝ) τ ^ 2 * g τ := by
   have := SlashInvariantForm.slash_action_eqn_SL'' g hγ τ
-  simpa using this
+  exact this
 
 variable (hU : ModularCurve.HasEquivariantPrimitiveOf Γ k U)
 include hU

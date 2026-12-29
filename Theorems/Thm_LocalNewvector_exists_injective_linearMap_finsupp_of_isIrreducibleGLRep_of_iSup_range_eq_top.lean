@@ -1,6 +1,12 @@
-import Definitions.Def_LocalNewvector_ConductorDatum
-import P2M.Util
-import P2M.Sol.S_LocalNewvector_exists_injective_linearMap_finsupp_of_isIrreducibleGLRep_of_iSup_range_eq_top
+module
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import P2M.Util
+public import P2M.Sol.S_LocalNewvector_exists_injective_linearMap_finsupp_of_isIrreducibleGLRep_of_iSup_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

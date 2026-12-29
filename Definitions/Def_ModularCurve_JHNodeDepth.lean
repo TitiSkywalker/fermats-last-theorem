@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_AlgebraicCurve_SemistableCharts
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option quotPrecheck false

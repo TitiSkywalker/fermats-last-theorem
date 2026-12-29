@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_conj_muHom_baseChange
 
 set_option autoImplicit false
@@ -38,21 +44,21 @@ theorem solution
     intro B C D _ _ _ e₁ e₂
     simp only [muBaseChange, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
-    refine AddMonoidAlgebra.ringHom_ext (fun b => ?_) (fun v => ?_) <;> simp [AddMonoidAlgebra.mapRingHom]
+    refine AddMonoidAlgebra.ringHom_ext (fun b => ?_) (fun v => ?_) <;> simp
   have hmu_id : ∀ {B : Type u} [CommRing B], muBaseChange (RingHom.id B) t m = 𝟙 _ := by
     intro B _
-    simp only [muBaseChange, ← Spec.map_id, ← CommRingCat.ofHom_id]
+    simp only [muBaseChange, ← Spec.map_id]
     congr 2
-    refine AddMonoidAlgebra.ringHom_ext (fun b => ?_) (fun v => ?_) <;> simp [AddMonoidAlgebra.mapRingHom]
+    refine AddMonoidAlgebra.ringHom_ext (fun b => ?_) (fun v => ?_) <;> simp
   have hss : s.toRingHom.comp s.symm.toRingHom = RingHom.id A := by ext a; simp
   have hss' : s.symm.toRingHom.comp s.toRingHom = RingHom.id A := by ext a; simp
 
   have hTstr : muBaseChange s.toRingHom t m ≫ muStr A t m =
       muStr A t m ≫ Spec.map (CommRingCat.ofHom s.toRingHom) := by
-    simp only [muBaseChange, muStr, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    simp only [muStr, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     refine RingHom.ext fun a => ?_
-    simp [AddMonoidAlgebra.mapRingHom]
+    simp
 
   have hcompat : (muBaseChange s.toRingHom t m ≫ ι.1 ≫ pullback.fst g σ) ≫ g = muStr A t m ≫ σ := by
     rw [Category.assoc, Category.assoc, pullback.condition, ← Category.assoc ι.1, ι.2, ← Category.assoc, hTstr,
@@ -70,7 +76,7 @@ theorem solution
           φ.ofConv (AddMonoidAlgebra.single v 1) * ψ.ofConv (AddMonoidAlgebra.single v 1) := by
       intro S₁ _ _ φ ψ v
       rw [AlgHom.convMul_def]
-      simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+      simp [AddMonoidAlgebra.comul_single]
 
     have mul_cast : ∀ {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R₀)} (h : t₁ = t₂)
         (x y : SchemeHomOver t₁ g),
@@ -89,13 +95,13 @@ theorem solution
         ρ₁₂ (AddMonoidAlgebra.single v 1) = ρ₁ (AddMonoidAlgebra.single v 1) * ρ₂ (AddMonoidAlgebra.single v 1) :=
       fun v => hgl S χ χ' v
     have hMRalg : ∀ a : A, MR (algebraMap A (muCoord A t m) a) = algebraMap A (muCoord A t m) (s a) := by
-      intro a; simp [hMR, AddMonoidAlgebra.mapRingHom, AddMonoidAlgebra.coe_algebraMap]
+      intro a; simp [hMR, AddMonoidAlgebra.coe_algebraMap]
     have hMRv : ∀ v : Fin t → ZMod m, MR (AddMonoidAlgebra.single v 1) = AddMonoidAlgebra.single v 1 := by
-      intro v; simp [hMR, AddMonoidAlgebra.mapRingHom]
+      intro v; simp [hMR]
     have hTpt : ∀ (φ : muCoord A t m →+* S),
         Spec.map (CommRingCat.ofHom φ) ≫ muBaseChange s.toRingHom t m = Spec.map (CommRingCat.ofHom (φ.comp MR)) := by
       intro φ
-      simp only [hMR, muBaseChange, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      simp only [muBaseChange, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
     have htS : Spec.map (CommRingCat.ofHom (a₀.comp s.toRingHom)) ≫ σ = Spec.map (CommRingCat.ofHom a₀) ≫ σ := by
       rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, hs]
 
@@ -152,7 +158,7 @@ theorem solution
           φ.ofConv (AddMonoidAlgebra.single v 1) * ψ.ofConv (AddMonoidAlgebra.single v 1) := by
       intro φ ψ v
       rw [AlgHom.convMul_def]
-      simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
+      simp [Algebra.TensorProduct.lmul'_apply_tmul]
 
     let mk : ∀ (ρ : muCoord A t m →+* S), ρ.comp (algebraMap A (muCoord A t m)) = a₀ →
         WithConv (muCoord A t m →ₐ[A] S) := fun ρ h =>
@@ -166,7 +172,7 @@ theorem solution
     have e₁₂ : (mk ρ₁ hc₁ * mk ρ₂ hc₂).ofConv.toRingHom = ρ₁₂.comp MR := by
       refine AddMonoidAlgebra.ringHom_ext (fun b => ?_) (fun v => ?_)
       · have hb : AddMonoidAlgebra.single (0 : Fin t → ZMod m) b = algebraMap A (muCoord A t m) b := by
-          simp [AddMonoidAlgebra.coe_algebraMap]
+          simp
         show (mk ρ₁ hc₁ * mk ρ₂ hc₂).ofConv (AddMonoidAlgebra.single 0 b) = ρ₁₂ (MR (AddMonoidAlgebra.single 0 b))
         rw [hb, AlgHom.commutes, hMRalg, ← RingHom.comp_apply, hc₁₂]
         rfl

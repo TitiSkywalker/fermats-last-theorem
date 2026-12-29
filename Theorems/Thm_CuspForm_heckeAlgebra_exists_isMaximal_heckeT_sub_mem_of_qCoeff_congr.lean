@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
-import P2M.Sol.S_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import P2M.Sol.S_CuspForm_heckeAlgebra_exists_isMaximal_heckeT_sub_mem_of_qCoeff_congr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CuspForm ModularFormClass
 

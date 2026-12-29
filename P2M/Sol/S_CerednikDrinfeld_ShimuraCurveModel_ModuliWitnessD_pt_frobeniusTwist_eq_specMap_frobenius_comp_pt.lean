@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
-import Definitions.Def_CerednikDrinfeld_QMModuliWitnessD
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FakeEllipticFrobenius
+public import Definitions.Def_CerednikDrinfeld_QMModuliWitnessD
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ShimuraCurveModel_ModuliWitnessD_pt_frobeniusTwist_eq_specMap_frobenius_comp_pt
 
 set_option autoImplicit false

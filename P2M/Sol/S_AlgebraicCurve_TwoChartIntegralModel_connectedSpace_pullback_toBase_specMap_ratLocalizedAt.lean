@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Theorems.Thm_TwoChartCech_Cover_exists_overlap_eq_sub_mem_span_of_H1_torsion_stable
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_TwoChartCech_Cover_exists_overlap_eq_sub_mem_span_of_H1_torsion_stable
+public import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_connectedSpace_pullback_toBase_specMap_ratLocalizedAt
 
 set_option autoImplicit false
@@ -79,7 +83,7 @@ theorem exists_eq_algebraMap_of_ρ0_eq_ρ1 [Module.Flat R R']
   · have := congrArg Prod.fst key
     dsimp only at this
     rw [this]
-    simp [e, Algebra.TensorProduct.algebraMap_apply]
+    simp [e]
   · have := congrArg Prod.snd key
     dsimp only at this
     rw [this]
@@ -296,7 +300,7 @@ theorem mem_of_θ_eq_zero (hπ : Function.Surjective π) (hker : ∀ r : R', π 
   | zero => rw [map_zero]; exact Ideal.zero_mem _
   | tmul k a =>
     obtain ⟨k, hk⟩ := k
-    have hk' : k ∈ Ideal.span {ϖ} := hker k (by simpa using hk)
+    have hk' : k ∈ Ideal.span {ϖ} := hker k (hk)
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hk'
     rw [LinearMap.rTensor_tmul, Submodule.subtype_apply]
     change (c * ϖ) ⊗ₜ[R] a ∈ _
@@ -466,7 +470,7 @@ theorem compat
       ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 2
     ext l
-    simp [Algebra.TensorProduct.map_tmul]
+    simp
 
 include hh0 hh1 in
 

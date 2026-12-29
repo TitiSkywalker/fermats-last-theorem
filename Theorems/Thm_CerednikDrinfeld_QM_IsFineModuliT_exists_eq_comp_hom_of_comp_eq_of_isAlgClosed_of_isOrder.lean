@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_IsFineModuliT_exists_eq_comp_hom_of_comp_eq_of_isAlgClosed_of_isOrder
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_IsFineModuliT_exists_eq_comp_hom_of_comp_eq_of_isAlgClosed_of_isOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

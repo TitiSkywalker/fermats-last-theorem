@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Regular.RegularSequence
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import P2M.Util
-import P2M.Sol.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
+module
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import P2M.Util
+public import P2M.Sol.S_Module_free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 theorem Module.free_of_isWeaklyRegular_of_isRegular_ofList_eq_maximalIdeal

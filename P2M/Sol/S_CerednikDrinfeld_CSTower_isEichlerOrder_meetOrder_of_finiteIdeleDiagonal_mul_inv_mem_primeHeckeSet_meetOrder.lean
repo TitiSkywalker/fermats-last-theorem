@@ -1,29 +1,24 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
-import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_eq_of_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_units_localBox_atkinLehner_of_prime_of_not_dvd
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
-import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
-import Theorems.Thm_QuaternionAlgebra_finite_classSet_congruenceLevel
-import Theorems.Thm_Matrix_relIndex_inf_conj_diagonal_pow_eq
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_conjByFiniteIdele
+public import Theorems.Thm_Submodule_relIndex_toAddSubgroup_eq_finprod_relIndex_localBox
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_units_localBox_atkinLehner_of_prime_of_not_dvd
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_localBox_eq_localBox_of_isMaximalOrder_of_le_of_not_dvd
+public import Theorems.Thm_QuaternionAlgebra_exists_ringEquiv_localBox_iff_evalAt_eq_diagonal_mul_of_mem_primeHeckeSet
+public import Theorems.Thm_QuaternionAlgebra_finite_classSet_congruenceLevel
+public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
@@ -56,7 +51,7 @@ theorem disjoint_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' 
   rw [mem_placesOf_iff hℓ'] at hv'
   have hcop : IsCoprime (ℓ : 𝓞 ℚ) (ℓ' : 𝓞 ℚ) := by
     have := (Nat.isCoprime_iff_coprime.mpr h : IsCoprime (ℓ : ℤ) (ℓ' : ℤ))
-    simpa using this.map (Int.castRingHom (𝓞 ℚ))
+    exact this.map (Int.castRingHom (𝓞 ℚ))
   obtain ⟨x, y, hxy⟩ := hcop
   apply v.isPrime.ne_top
   rw [Ideal.eq_top_iff_one, ← hxy]
@@ -416,7 +411,7 @@ def swapMat (K : Type*) [Field K] : Matrix (Fin 2) (Fin 2) K := !![0, 1; 1, 0]
 
 theorem swapMat_conj_apply (Y : Matrix (Fin 2) (Fin 2) K) :
     swapMat K * Y * swapMat K = !![Y 1 1, Y 1 0; Y 0 1, Y 0 0] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [swapMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [swapMat, Matrix.mul_apply, Matrix.vecMul, dotProduct]
 
 theorem forall_swapMat_conj_mem_iff {σ : Type*} [SetLike σ K] (S : σ) (Y : Matrix (Fin 2) (Fin 2) K) :
     (∀ i j, (swapMat K * Y * swapMat K) i j ∈ S) ↔ ∀ i j, Y i j ∈ S := by
@@ -424,16 +419,16 @@ theorem forall_swapMat_conj_mem_iff {σ : Type*} [SetLike σ K] (S : σ) (Y : Ma
   constructor
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using h 1 1
-    · simpa using h 1 0
-    · simpa using h 0 1
-    · simpa using h 0 0
+    · exact h 1 1
+    · exact h 1 0
+    · exact h 0 1
+    · exact h 0 0
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using h 1 1
-    · simpa using h 1 0
-    · simpa using h 0 1
-    · simpa using h 0 0
+    · exact h 1 1
+    · exact h 1 0
+    · exact h 0 1
+    · exact h 0 0
 
 end Swap
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
@@ -514,26 +509,26 @@ theorem mul_apply_mem₂ (S : ValuationSubring K)
   exact add_mem (mul_mem (hA _ _) (hB _ _)) (mul_mem (hA _ _) (hB _ _))
 
 theorem swapMat_mul_swapMat : swapMat K * swapMat K = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [swapMat, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [swapMat, Matrix.mul_apply]
 
 theorem swapMat_apply_mem (S : ValuationSubring K)
     (i j : Fin 2) : swapMat K i j ∈ S := by
-  fin_cases i <;> fin_cases j <;> simp [swapMat, zero_mem, one_mem]
+  fin_cases i <;> fin_cases j <;> simp [swapMat, zero_mem]
 
 theorem diagonal_one_eq (c : K) : Matrix.diagonal ![(1 : K), c] = !![1, 0; 0, c] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_apply_ne]
 
 theorem swapMat_mul_diagOne (c : K) (hc : c ≠ 0) :
     swapMat K * !![(1 : K), 0; 0, c] = c • (Matrix.diagonal ![(1 : K), c⁻¹] * swapMat K) := by
   rw [diagonal_one_eq]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [swapMat, Matrix.mul_apply, Fin.sum_univ_two, hc]
+    simp [swapMat, Matrix.mul_apply, hc]
 
 theorem diagOneInv_mul_swapMat (c : K) (hc : c ≠ 0) :
     !![(1 : K), 0; 0, c⁻¹] * swapMat K = c⁻¹ • (swapMat K * Matrix.diagonal ![(1 : K), c]) := by
   rw [diagonal_one_eq]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [swapMat, Matrix.mul_apply, Fin.sum_univ_two, hc]
+    simp [swapMat, Matrix.mul_apply, hc]
 
 theorem swap_conj_diag_sandwich (c : K) (hc : c ≠ 0) (k₀ k₀i Y : Matrix (Fin 2) (Fin 2) K) :
     swapMat K * (!![(1 : K), 0; 0, c] * k₀ * Y * (k₀i * !![(1 : K), 0; 0, c⁻¹])) * swapMat K =
@@ -542,7 +537,7 @@ theorem swap_conj_diag_sandwich (c : K) (hc : c ≠ 0) (k₀ k₀i Y : Matrix (F
       (swapMat K * !![(1 : K), 0; 0, c]) * k₀ * Y * k₀i * (!![(1 : K), 0; 0, c⁻¹] * swapMat K) := by
     simp only [Matrix.mul_assoc]
   rw [e1, swapMat_mul_diagOne c hc, diagOneInv_mul_swapMat c hc]
-  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ hc, inv_mul_cancel₀ hc, one_smul, Matrix.mul_assoc]
+  simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ hc, one_smul, Matrix.mul_assoc]
 
 end Matrices
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"

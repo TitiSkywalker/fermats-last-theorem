@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_periodDatum_apply_eq_of_surjective_of_forall_ker
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ noncomputable def liftPairing {G : Type} [Group G] {A : Type} [CommGroup A] (Qh 
 
 @[scoped simp] theorem liftPairing_of_of {G : Type} [Group G] {A : Type} [CommGroup A] (Qh : G →* G →* A)
     (α β : G) : liftPairing Qh (Abelianization.of α) (Abelianization.of β) = Qh α β := by
-  simp [liftPairing, MonoidHom.flip_apply]
+  simp [liftPairing]
 
 theorem liftPairing_symm {G : Type} [Group G] {A : Type} [CommGroup A] (Qh : G →* G →* A)
     (hsymm : ∀ α β : G, Qh α β = Qh β α) (a b : Abelianization G) :

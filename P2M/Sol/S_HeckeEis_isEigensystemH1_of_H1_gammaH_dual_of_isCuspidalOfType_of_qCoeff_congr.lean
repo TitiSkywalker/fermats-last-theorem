@@ -1,39 +1,36 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Definitions.Def_ModularCurve_HeckeAlgebraHom
-import Theorems.Thm_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_CuspidalType_IsCuspidalOfType_toSubmodule_eq_top_of_ne_bot
-import Theorems.Thm_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end
-import Theorems.Thm_Representation_injective_liftBaseChange_of_isAbsolutelyIrreducible
-import Theorems.Thm_CuspForm_finiteDimensional_adjoin_qCoeff
-import Theorems.Thm_CuspidalType_IsCuspidalOfType_exists_charpoly_eq_map_and_charpoly_ind_eq_X_sub_one_sq_mul_map
-import Theorems.Thm_HeckeEis_diagElem_comp_comp_red_heckeConj_eq_comp_red_comp_diagElem_of_ne_zero
-import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_isBaseChange
-import Theorems.Thm_HeckeEis_isEigensystemH1_residueField_of_isEigensystemH1_of_isDiscreteValuationRing
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.LinearAlgebra.Matrix.Dual
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Definitions.Def_ModularCurve_HeckeAlgebraHom
+public import Theorems.Thm_HeckeEis_exists_coeffH1_restrict_injective_range_iff_equivariant_heckeT_of_charZero
+public import Theorems.Thm_CuspidalType_IsCuspidalOfType_toSubmodule_eq_top_of_ne_bot
+public import Theorems.Thm_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end
+public import Theorems.Thm_Representation_injective_liftBaseChange_of_isAbsolutelyIrreducible
+public import Theorems.Thm_CuspForm_finiteDimensional_adjoin_qCoeff
+public import Theorems.Thm_CuspidalType_IsCuspidalOfType_exists_charpoly_eq_map_and_charpoly_ind_eq_X_sub_one_sq_mul_map
+public import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_isBaseChange
+public import Theorems.Thm_HeckeEis_isEigensystemH1_residueField_of_isEigensystemH1_of_isDiscreteValuationRing
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_of_H1_gammaH_dual_of_isCuspidalOfType_of_qCoeff_congr
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree
 attribute [-simp] Deformation.matrixRepresentation_apply CuspForm.heckeAlgebra.coe_U CuspForm.heckeAlgebra.coe_T ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL PowerSeries.coeff_heckeV PowerSeries.coeff_heckeU
@@ -98,7 +95,7 @@ private theorem eq_zero_of_smul_coeffH1_pk {R Λ : Type} [CommRing R] [AddCommGr
   obtain ⟨v', hv'⟩ := exists_coboundary_of_smul_pk ρ u n hn hu hinv ϖ hϖ z
     ⟨v, fun g => by
       have h := congrFun hv g
-      simp only [Submodule.coe_smul, Pi.smul_apply] at h
+      simp only [Submodule.coe_smul] at h
       exact h.symm⟩
   exact ⟨v', funext fun g => (hv' g).symm⟩
 
@@ -166,9 +163,9 @@ private theorem exists_basis_repr_mem_range_pk {k K G W : Type} [Field k] [IsAlg
     intro g x hx
     refine Submodule.span_induction (fun y ⟨h, hy⟩ => ?_) (by simp) (fun y z _ _ hy hz => ?_)
       (fun c y _ hy => ?_) hx
-    · exact Submodule.subset_span ⟨g * h, by simp [ρk, ← hy, map_mul]⟩
+    · exact Submodule.subset_span ⟨g * h, by simp [ρk, ← hy]⟩
     · simpa using S.add_mem hy hz
-    · simpa [ρk] using S.smul_mem c hy
+    · simpa using S.smul_mem c hy
   haveI : FiniteDimensional k ↥S := FiniteDimensional.span_of_finite k (Set.finite_range _)
   let τ₀ : G → ↥S →ₗ[k] ↥S := fun g => (ρk g).restrict (hS g)
 
@@ -184,7 +181,7 @@ private theorem exists_basis_repr_mem_range_pk {k K G W : Type} [Field k] [IsAlg
   obtain ⟨τ₁, hτ₁⟩ : ∃ τ₁ : Representation k G ↥T₀, ∀ (g : G) (x : ↥T₀), ((τ₁ g x : ↥T₀) : ↥S) = τ₀ g x :=
     ⟨{ toFun := fun g => (τ₀ g).restrict (hT₀st g)
        map_one' := by ext x; simp [τ₀, ρk]
-       map_mul' := fun g h => by ext x; simp [τ₀, ρk, map_mul] }, fun g x => rfl⟩
+       map_mul' := fun g h => by ext x; simp [τ₀, ρk] }, fun g x => rfl⟩
   have hτ₀ : ∀ (g : G) (x : ↥S), ((τ₀ g x : ↥S) : W) = ρ g x := fun g x => rfl
   haveI : Nontrivial ↥T₀ := Submodule.nontrivial_iff_ne_bot.mpr hT₀ne
 
@@ -222,7 +219,7 @@ private theorem exists_basis_repr_mem_range_pk {k K G W : Type} [Field k] [IsAlg
     intro x _
     have hx : (x : ↥S) ∈ T' := by rw [hT'eq]; exact x.2
     obtain ⟨y, hy, hyx⟩ := hx
-    have : y = x := Subtype.ext (by simpa using hyx)
+    have : y = x := Subtype.ext (hyx)
     exact this ▸ hy
   haveI : FiniteDimensional k ↥T₀ := inferInstance
 
@@ -247,7 +244,7 @@ private theorem exists_basis_repr_mem_range_pk {k K G W : Type} [Field k] [IsAlg
           | tmul c t => exact ⟨c ⊗ₜ τ₁ g t, by simp [hιG]⟩
           | add x y hx hy =>
             obtain ⟨x', hx'⟩ := hx; obtain ⟨y', hy'⟩ := hy
-            exact ⟨x' + y', by simp [hx', hy', map_add]⟩ }
+            exact ⟨x' + y', by simp [hx', hy']⟩ }
     rcases IsSimpleOrder.eq_bot_or_eq_top Rg with h | h
     · exfalso
       obtain ⟨t, ht⟩ := exists_ne (0 : ↥T₀)
@@ -473,13 +470,13 @@ private theorem exists_lattice_pk {R K G W : Type} [CommRing R] [IsDomain R] [Is
     intro g x hx
     refine Submodule.span_induction (fun y ⟨p, hy⟩ => ?_) (by simp) (fun y z _ _ hy hz => ?_)
       (fun c y _ hy => ?_) hx
-    · exact Submodule.subset_span ⟨(g * p.1, p.2), by simp [← hy, map_mul]⟩
+    · exact Submodule.subset_span ⟨(g * p.1, p.2), by simp [← hy]⟩
     · simpa using Λ₀.add_mem hy hz
     · simpa using Λ₀.smul_mem c hy
   obtain ⟨ρR, hρR⟩ : ∃ ρR : Representation R G ↥Λ₀, ∀ (g : G) (x : ↥Λ₀), ((ρR g x : ↥Λ₀) : W) = ρ g x :=
     ⟨{ toFun := fun g => ((ρ g).restrictScalars R).restrict (hst g)
        map_one' := by ext x; simp
-       map_mul' := fun g h => by ext x; simp [map_mul] }, fun g x => rfl⟩
+       map_mul' := fun g h => by ext x; simp }, fun g x => rfl⟩
   haveI : Module.Finite R ↥Λ₀ := Module.Finite.iff_fg.mpr (Submodule.fg_span (Set.finite_range _))
   haveI : Module.IsTorsionFree R ↥Λ₀ := Subtype.val_injective.moduleIsTorsionFree _ fun _ _ => rfl
   haveI : Module.Free R ↥Λ₀ := Module.free_of_finite_type_torsion_free'
@@ -557,7 +554,7 @@ private theorem unipotent_one_pow_pk (q : ℕ) [Fact q.Prime] (n : ℕ) :
     rw [pow_succ, ih]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [CuspidalType.unipotent, Matrix.mul_apply, Fin.sum_univ_two, Nat.cast_succ]
+      simp [CuspidalType.unipotent, Matrix.mul_apply, Nat.cast_succ]
     exact add_comm _ _
 
 private theorem unipotent_zero_pk (q : ℕ) [Fact q.Prime] : CuspidalType.unipotent q 0 = 1 := by
@@ -837,11 +834,11 @@ theorem solution
   have hqκ : (q : κ) ≠ 0 := fun h =>
     hpq ((Nat.prime_dvd_prime_iff_eq hp hq).mp ((CharP.cast_eq_zero_iff κ p q).mp h))
   have hqunit : IsUnit (q : R) := hfu _ (by rw [map_natCast]; exact hqκ)
-  let uT : ↥(Gamma0 N) := ⟨ModularGroup.T, by rw [Gamma0_mem]; simp [ModularGroup.coe_T]⟩
+  let uT : ↥(Gamma0 N) := ⟨ModularGroup.T, by rw [Gamma0_mem]; simp⟩
   have hredT : red uT = CuspidalType.unipotent q 1 := by
     rw [hred]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [uT, CuspidalType.unipotent, ModularGroup.coe_T]
+    fin_cases i <;> fin_cases j <;> simp [uT, CuspidalType.unipotent]
   have huq : CuspidalType.unipotent q (1 : ZMod q) ^ q = 1 := by
     rw [unipotent_one_pow_pk, ZMod.natCast_self, unipotent_zero_pk]
   have hu : ρR uT ^ q = 1 := by

@@ -1,9 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_coeff_eq_zero_of_re_le_one_half_of_lintegral_torus_whittaker3_sq_le
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmooth3
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_coeff_eq_zero_of_re_le_one_half_of_lintegral_torus_whittaker3_sq_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,26 +1,30 @@
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Algebra.Algebra.Rat
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.RingTheory.Polynomial.Tower
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_RubinSilverberg_exists_polynomial_rsFamily
-import Theorems.Thm_RubinSilverberg_exists_variableChange_kleinCurve_eq_rsMember
-import Theorems.Thm_RubinSilverberg_pt_rsMember_ne_zero_and_five_smul
-import Theorems.Thm_RubinSilverberg_rsMember_sections_independent
-import Theorems.Thm_RubinSilverberg_kleinCurve_Delta
-import Theorems.Thm_RubinSilverberg_kleinVHom_one_right
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
-import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
-import Theorems.Thm_RubinSilverberg_rsMember_zero
-import Theorems.Thm_RubinSilverberg_rsFamilyA_eq_aeval
-import Theorems.Thm_RubinSilverberg_rsFamilyB_eq_aeval
-import Definitions.Def_FieldTheory_RatFuncTower
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed_light
-import Theorems.Thm_WeierstrassCurve_exists_specializationHom
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.Algebra.Rat
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.RingTheory.Polynomial.Tower
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Theorems.Thm_RubinSilverberg_exists_polynomial_rsFamily
+public import Theorems.Thm_RubinSilverberg_exists_variableChange_kleinCurve_eq_rsMember
+public import Theorems.Thm_RubinSilverberg_pt_rsMember_ne_zero_and_five_smul
+public import Theorems.Thm_RubinSilverberg_rsMember_sections_independent
+public import Theorems.Thm_RubinSilverberg_kleinVHom_one_right
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinH_ne_zero
+public import Theorems.Thm_RubinSilverberg_IsKleinDatum_kleinT_ne_zero
+public import Theorems.Thm_RubinSilverberg_rsMember_zero
+public import Theorems.Thm_RubinSilverberg_rsFamilyA_eq_aeval
+public import Theorems.Thm_RubinSilverberg_rsFamilyB_eq_aeval
+public import Definitions.Def_FieldTheory_RatFuncTower
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed_light
+public import Theorems.Thm_WeierstrassCurve_exists_specializationHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_exists_torsionBy_linearEquiv_rsMember
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -57,7 +61,7 @@ variable {K L : Type*} [Field K] [Field L] (f : K →+* L)
 theorem map_rsBeta (u : K) : f (rsBeta u) = rsBeta (f u) := by
   simp [rsBeta, map_div₀, map_kleinT, map_ofNat]
 theorem map_rsGamma (u : K) : f (rsGamma u) = rsGamma (f u) := by
-  simp [rsGamma, map_div₀, map_kleinT, map_ofNat]
+  simp [rsGamma, map_kleinT, map_ofNat]
 theorem kd_map {a b u₀ : K} (h : IsKleinDatum a b u₀) : IsKleinDatum (f a) (f b) (f u₀) := by
   refine ⟨?_, ?_⟩
   · have := congrArg f h.1
@@ -158,9 +162,9 @@ theorem solution (a b l t₀ : ℚ) (ha : a ≠ 0) (hb : b ≠ 0)
     · simp [W, rsMember]
     · simp [W, rsMember]
     · simp [W, rsMember]
-    · simp only [W, WeierstrassCurve.map_a₄, rsMember, Polynomial.coe_evalRingHom]
+    · simp only [W, rsMember, Polynomial.coe_evalRingHom]
       exact ((hpapb (ι t)).1.trans (by rw [Polynomial.eval_map]; exact Polynomial.eval₂_hom ι t)).symm
-    · simp only [W, WeierstrassCurve.map_a₆, rsMember, Polynomial.coe_evalRingHom]
+    · simp only [WeierstrassCurve.map_a₆, rsMember, Polynomial.coe_evalRingHom]
       exact ((hpapb (ι t)).2.trans (by rw [Polynomial.eval_map]; exact Polynomial.eval₂_hom ι t)).symm
   have hW1 : W.map (Polynomial.evalRingHom t₀) = W₁ := by
     apply WeierstrassCurve.map_injective hι
@@ -258,7 +262,7 @@ theorem solution (a b l t₀ : ℚ) (ha : a ≠ 0) (hb : b ≠ 0)
     obtain ⟨k, hk⟩ := IsAlgClosed.exists_pow_nat_eq (-18 * (ι b / ι a) * kleinH u₀ / kleinT u₀) two_pos
     have hk' : (jK k) ^ 2 = -18 * (jK (ι b) / jK (ι a)) * kleinH (jK u₀) / kleinT (jK u₀) := by
       rw [← map_pow, hk]
-      simp [map_div₀, RoadC.map_kleinH, RoadC.map_kleinT, map_ofNat]
+      simp [RoadC.map_kleinH, RoadC.map_kleinT, map_ofNat]
     obtain ⟨ζ, hζ⟩ : ∃ ζ : AlgebraicClosure ℚ, IsPrimitiveRoot ζ 5 := by
       haveI : NeZero ((5 : ℕ) : AlgebraicClosure ℚ) := ⟨by norm_num⟩
       obtain ⟨z, hz⟩ := IsAlgClosed.exists_root (Polynomial.cyclotomic 5 (AlgebraicClosure ℚ)) (by
@@ -290,7 +294,7 @@ theorem solution (a b l t₀ : ℚ) (ha : a ≠ 0) (hb : b ≠ 0)
     refine ⟨fun ij => ((ij.1 : ℕ) : ℤ) • x1 + ((ij.2 : ℕ) : ℤ) • x2, ?_⟩
     rintro ⟨i, j⟩ ⟨i', j'⟩ hij
     have hc := congrArg (fun z : Submodule.torsionBy ℤ (W⁄K0).Point (5 : ℕ) => (z : (W⁄K0).Point)) hij
-    simp only [Submodule.coe_add, Submodule.coe_smul_of_tower] at hc
+    simp only [Submodule.coe_smul_of_tower] at hc
     change ((i : ℕ) : ℤ) • P1 + ((j : ℕ) : ℤ) • P2 = ((i' : ℕ) : ℤ) • P1 + ((j' : ℕ) : ℤ) • P2 at hc
     have hz : (((i : ℕ) : ℤ) - (i' : ℕ)) • P1 + (((j : ℕ) : ℤ) - (j' : ℕ)) • P2 = 0 := by
       have : (((i : ℕ) : ℤ) - (i' : ℕ)) • P1 + (((j : ℕ) : ℤ) - (j' : ℕ)) • P2

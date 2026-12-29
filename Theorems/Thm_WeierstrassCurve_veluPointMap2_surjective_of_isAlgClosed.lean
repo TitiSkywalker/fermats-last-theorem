@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

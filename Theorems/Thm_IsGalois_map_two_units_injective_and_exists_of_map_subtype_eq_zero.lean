@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsGalois_map_two_units_injective_and_exists_of_map_subtype_eq_zero
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsGalois_map_two_units_injective_and_exists_of_map_subtype_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 p2m_open "CategoryTheory groupCohomology~nonempty_linearEquiv_of_iso_res_mulEquiv~inf_injective_and_exact_of_isZero_res~isZero_H1_res_units_of_smul_eq"

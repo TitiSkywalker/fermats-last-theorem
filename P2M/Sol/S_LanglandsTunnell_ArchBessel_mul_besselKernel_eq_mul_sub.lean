@@ -1,7 +1,12 @@
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Theorems.Thm_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
-import P2M.Util
+module
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ArchBessel_mul_besselKernel_eq_mul_sub
 
 set_option autoImplicit false
@@ -38,7 +43,7 @@ theorem hasDerivAt_g (x t : ℝ) (ht : t ≠ 0) :
 theorem hasDerivAt_ofReal_cpow (ν : ℂ) (t : ℝ) (ht : 0 < t) :
     HasDerivAt (fun s : ℝ => (s : ℂ) ^ ν) (ν * (t : ℂ) ^ (ν - 1)) t := by
   have h0 : (id (t : ℂ)) ∈ Complex.slitPlane := by
-    simpa [Complex.ofReal_mem_slitPlane] using ht
+    simpa using ht
   have h := ((hasDerivAt_id (t : ℂ)).cpow_const (c := ν) h0).comp_ofReal
   simpa using h
 
@@ -58,7 +63,7 @@ theorem hasDerivAt_E_mul_cpow (ν : ℂ) (x t : ℝ) (ht : 0 < t) :
     rw [show ν - 1 - 1 = ν - 2 by ring, Complex.cpow_sub _ _ ht0, Complex.cpow_two]
   have e3 : (t : ℂ) ^ (ν - 1) = (t : ℂ) ^ ν / (t : ℂ) := by
     rw [Complex.cpow_sub _ _ ht0, Complex.cpow_one]
-  simp only [F', E, e1, e2, e3]
+  simp only [F', E, e1, e2]
   push_cast
   field_simp
   ring
@@ -75,14 +80,14 @@ theorem g_le_exp_neg_mul (x t : ℝ) (hx : 0 < x) (ht : 0 < t) :
   unfold g
   apply Real.exp_le_exp.mpr
   have : 0 ≤ x * t⁻¹ := by positivity
-  nlinarith
+  linarith
 
 theorem g_le_exp_neg_mul_inv (x t : ℝ) (hx : 0 < x) (ht : 0 < t) :
     g x t ≤ Real.exp (-(x / 2) * t⁻¹) := by
   unfold g
   apply Real.exp_le_exp.mpr
   have : 0 ≤ x * t := by positivity
-  nlinarith
+  linarith
 
 theorem tendsto_atTop (ν : ℂ) (x : ℝ) (hx : 0 < x) :
     Tendsto (fun t : ℝ => E x t * (t : ℂ) ^ ν) atTop (nhds 0) := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_finrank_span_pi_residue_eq_finrank_of_sum_finrank_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_finrank_span_pi_residue_eq_finrank_of_sum_finrank_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_basis_mem_integers_piResidue_linearIndependent_of_sum_finrank_eq
 
 set_option autoImplicit false
@@ -215,7 +220,7 @@ theorem solution
         have e : (⟨(ĉ : L) • ux, hmem'⟩ : (R i).integers) =
             constHom (R i) ĉ * ⟨ux, hux i⟩ := by
           refine Subtype.ext ?_
-          simp only [MulMemClass.coe_mul, coe_constHom]
+          simp only [coe_constHom]
           exact Algebra.smul_def (ĉ : L) ux
         rw [show (⟨(ĉ : L) • ux, _⟩ : (R i).integers) = ⟨(ĉ : L) • ux, hmem'⟩ from rfl,
           e, map_mul, residue_constHom, hĉ, huxR i, Pi.smul_apply]

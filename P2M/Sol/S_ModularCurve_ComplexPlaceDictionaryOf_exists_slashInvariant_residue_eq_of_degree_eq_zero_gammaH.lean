@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_ModularCurve_XH
-import Theorems.Thm_ModularCurve_place_deg_eq_one_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_slashInvariant_residue_ne_zero_of_pt_ne_gammaH
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_sum_residue_eq_zero_of_slashInvariant_gammaH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_ModularCurve_place_deg_eq_one_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_exists_slashInvariant_residue_ne_zero_of_pt_ne_gammaH
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionaryOf_sum_residue_eq_zero_of_slashInvariant_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionaryOf_exists_slashInvariant_residue_eq_of_degree_eq_zero_gammaH
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk
@@ -82,7 +87,7 @@ theorem Good.smul {ω ρ : ℍ → ℂ} (h : Good Γ ω ρ) (a : ℂ) : Good Γ 
   · obtain ⟨g, hg, he⟩ := h.loc τ
     refine ⟨fun z => a * g z, analyticAt_const.mul hg, ?_⟩
     filter_upwards [he] with z hz
-    simp only [Pi.smul_apply, smul_eq_mul, hz]
+    simp only [Pi.smul_apply, hz]
     ring
 
 theorem Good.congr_res {ω ρ ρ' : ℍ → ℂ} (h : Good Γ ω ρ) (e : ∀ τ, ρ τ = ρ' τ) : Good Γ ω ρ' := by
@@ -92,7 +97,7 @@ theorem Good.congr_res {ω ρ ρ' : ℍ → ℂ} (h : Good Γ ω ρ) (e : ∀ τ
 theorem Good.sum {ι : Type*} (s : Finset ι) (ω ρ : ι → ℍ → ℂ)
     (h : ∀ i ∈ s, Good Γ (ω i) (ρ i)) : Good Γ (∑ i ∈ s, ω i) (∑ i ∈ s, ρ i) := by
   induction s using Finset.cons_induction with
-  | empty => simpa using (Good.zero : Good Γ 0 0)
+  | empty => exact (Good.zero : Good Γ 0 0)
   | cons a s ha ih =>
     rw [Finset.sum_cons, Finset.sum_cons]
     exact (h a (Finset.mem_cons.2 (Or.inl rfl))).add
@@ -101,7 +106,7 @@ theorem Good.sum {ι : Type*} (s : Finset ι) (ω ρ : ι → ℍ → ℂ)
 def μ (g : SL(2, ℤ)) (z : ℂ) : ℂ := ((g • ofComplex z : ℍ) : ℂ)
 
 theorem μ_coe (g : SL(2, ℤ)) (τ : ℍ) : μ g τ = ((g • τ : ℍ) : ℂ) := by
-  simp [μ, ofComplex_apply]
+  simp [μ]
 
 theorem μ_of_im_pos (g : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
     μ g z = ((g • (⟨z, hz⟩ : ℍ) : ℍ) : ℂ) := by
@@ -314,7 +319,7 @@ variable {D} in
 omit [NeZero M] in
 theorem Res_finset_sum_smul {ι : Type*} (s : Finset ι) (a : ι → ℂ) (f : ι → Pl M H →₀ ℂ) (τ : ℍ) :
     (∑ i ∈ s, a i • Res D (f i)) τ = Res D (∑ i ∈ s, a i • f i) τ := by
-  simp only [Res, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finsupp.finsetSum_apply,
+  simp only [Res, Finset.sum_apply, Pi.smul_apply, Finsupp.finsetSum_apply,
     Finsupp.smul_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
@@ -430,7 +435,7 @@ theorem solution
   have hsum : d.sum (fun _ a => a) = 0 := by
     rw [Finsupp.sum_mapRange_index (fun _ => rfl)]
     have h1 : (d₀.sum fun _ n => ((n : ℤ) : ℂ)) = ((d₀.sum fun _ n => n : ℤ) : ℂ) := by
-      simp [Finsupp.sum]
+      simp
     rw [h1, sum_eq_zero_of_degree_eq_zero d₀ hdeg, Int.cast_zero]
   obtain ⟨ω, hω⟩ := exists_good_of_sum_eq_zero D d hsupp hsum
   refine ⟨reg ω, inv_reg hω.inv, cusp_reg hω.cusp, fun τ => ?_⟩

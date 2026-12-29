@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_qExpansion_prod
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem solution {h : ℝ} {ι : Type*} (s : Finset ι) {F : ι → ℍ → ℂ}
       · simp [cuspFunction, Periodic.cuspFunction]
         exact Filter.Tendsto.limUnder_eq tendsto_const_nhds
       · simp [cuspFunction, Periodic.cuspFunction_eq_of_nonzero h _ hq]
-    refine ⟨by simpa using qExpansion_one h, ?_⟩
+    refine ⟨qExpansion_one h, ?_⟩
     rw [Finset.prod_empty, h1]
     exact analyticAt_const
   | cons a s ha ih =>

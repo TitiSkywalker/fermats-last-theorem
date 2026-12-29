@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_TateCurve_QShift
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import Theorems.Thm_TateCurve_pointX_zpow_mul
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_QShift
+public import Theorems.Thm_TateCurve_pointX_inv
+public import Theorems.Thm_TateCurve_pointX_q_mul
+public import Theorems.Thm_TateCurve_pointX_zpow_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,7 +38,7 @@ lemma curve_b₂ : (curve q).b₂ = 1 := by
   simp only [WeierstrassCurve.b₂, curve_a₁, curve_a₂]; ring
 
 lemma curve_b₄ : (curve q).b₄ = 2 * a₄ q := by
-  simp only [WeierstrassCurve.b₄, curve_a₁, curve_a₃, curve_a₄]; ring
+  simp only [WeierstrassCurve.b₄, curve_a₃, curve_a₄]; ring
 
 lemma curve_b₆ : (curve q).b₆ = 4 * a₆ q := by
   simp only [WeierstrassCurve.b₆, curve_a₃, curve_a₆]; ring

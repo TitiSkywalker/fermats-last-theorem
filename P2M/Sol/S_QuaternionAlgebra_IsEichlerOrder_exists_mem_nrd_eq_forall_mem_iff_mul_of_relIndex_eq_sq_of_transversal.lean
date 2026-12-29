@@ -1,15 +1,16 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_nrd_eq_forall_mem_iff_exists_mul_of_relIndex_eq_sq_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_isUnitOf_nrd_eq_neg_one
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_isUnitOf_nrd_eq_one_forall_mem_iff_exists_mul_of_levelModule
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_nrd_eq_forall_mem_iff_exists_mul_of_relIndex_eq_sq_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_isUnitOf_nrd_eq_neg_one
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_isUnitOf_nrd_eq_one_forall_mem_iff_exists_mul_of_levelModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_mem_nrd_eq_forall_mem_iff_mul_of_relIndex_eq_sq_of_transversal
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -37,14 +38,14 @@ def nsub (n : ℕ) (X : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a
 
 theorem mem_nsub {n : ℕ} {X : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b]} :
     x ∈ nsub n X ↔ ∃ y ∈ X, (n : ℤ) • y = x := by
-  simp [nsub, Submodule.mem_map]
+  simp [nsub]
 
 theorem relIndex_nsub_nsub {n : ℕ} (hn : n ≠ 0) (X Y : Submodule ℤ ℍ[ℚ, a, b]) :
     (nsub n X).toAddSubgroup.relIndex (nsub n Y).toAddSubgroup = X.toAddSubgroup.relIndex Y.toAddSubgroup := by
   simp only [nsub, Submodule.map_toAddSubgroup]
   refine AddSubgroup.relIndex_map_map_of_injective _ _ ?_
   intro x y hxy
-  have : (n : ℤ) • x = (n : ℤ) • y := by simpa using hxy
+  have : (n : ℤ) • x = (n : ℤ) • y := hxy
   exact zsmul_right_cancel (Int.natCast_ne_zero.mpr hn) this
 
 theorem nrd_mul' (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
@@ -149,7 +150,7 @@ theorem solution
     · rintro ⟨m, hm, rfl⟩; exact ⟨m, hm, hfR s m⟩
   have hJ's : (J'.map (fR (star s))).map (fR s) = nsub ℓ J' := by
     ext x
-    simp only [Submodule.mem_map, mem_nsub]
+    simp only [mem_nsub]
     constructor
     · rintro ⟨y, ⟨j, hj, rfl⟩, rfl⟩
       refine ⟨j, hj, ?_⟩
@@ -173,7 +174,7 @@ theorem solution
         Λ.toAddSubgroup.relIndex K.toAddSubgroup := e1
     rw [← e2, hΛs, hKs, toAddSubgroup_sup, AddSubgroup.relIndex_sup_left, ← AddSubgroup.inf_relIndex_right]
     have e3 : J.toAddSubgroup ⊓ (nsub ℓ J').toAddSubgroup = (nsub ℓ Λ).toAddSubgroup := by
-      rw [← htr]; ext x; simp [AddSubgroup.mem_inf, Submodule.mem_inf]
+      rw [← htr]; ext x; simp [AddSubgroup.mem_inf]
     rw [e3, relIndex_nsub_nsub hℓ.ne_zero, h4]
 
   obtain ⟨u, ⟨huΛ, v, hvΛ, huv, hvu⟩, hunrd, hKu⟩ :=

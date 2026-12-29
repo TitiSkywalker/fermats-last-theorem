@@ -1,12 +1,16 @@
-import Mathlib
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_PrincipalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_le_of_orthonormal_maximalCompact_isInducedSection_principalLevel_archCutSubmodule_of_ne_bot
 
 set_option autoImplicit false
@@ -365,7 +369,7 @@ theorem mem_Wsp_iff {χ₁ χ₂ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} {N : Ide
       IsInducedSection (𝓞 K) K χ₁ χ₂ f ∧
         (∀ (g : 𝔾), ∀ u ∈ principalLevel (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K, f (g * u) = f g) ∧
           f ∈ archCutSubmodule K tys := by
-  simp only [Wsp, Submodule.mem_inf, mem_inducedSectionSubmodule_iff, and_assoc]
+  simp only [Wsp, Submodule.mem_inf, and_assoc]
   rfl
 
 theorem transl_mem_iSup_typeSubmodule (tys : ArchTypeFamily K) (w v : InfinitePlace K) (h : Hw K w)
@@ -479,7 +483,7 @@ theorem isOpen_principalLevel {N : Ideal (𝓞 K)} (hN : N ≠ ⊥) :
     have he : ((MulAut.conj (weyl (𝓞 K) K)).toMonoidHom : 𝔾 → 𝔾) =
         (Homeomorph.mulLeft (weyl (𝓞 K) K)).trans (Homeomorph.mulRight (weyl (𝓞 K) K)⁻¹) := by
       funext g
-      simp [MulAut.conj_apply]
+      simp
     rw [he]
     exact (Homeomorph.isOpenMap _) _ h1
   change IsOpen (((levelOne (𝓞 K) K N ⊓ (levelOne (𝓞 K) K N).map (MulAut.conj (weyl (𝓞 K) K)).toMonoidHom :

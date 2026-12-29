@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_existsUnique_isIdempotentElem_mk_eq_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
 
 set_option autoImplicit false
@@ -87,7 +92,7 @@ theorem isUnit_one_add_natCast_mul (p : ℕ) [Fact p.Prime] {S : Type*} [CommRin
   have htop : (⊤ : Submodule ℤ_[p] S) ≤ P :=
     Submodule.le_of_le_smul_of_le_jacobson_bot Module.Finite.fg_top hjac hle
   obtain ⟨v, hv⟩ : (1 : S) ∈ P := htop Submodule.mem_top
-  exact IsUnit.of_mul_eq_one v (by simpa using hv)
+  exact IsUnit.of_mul_eq_one v (hv)
 
 end UnitRootIdemp
 
@@ -152,5 +157,5 @@ theorem solution
   · exact congrArg Subtype.val hab
   · have : a ^ m * (1 - (e : A)) = ((a' ^ m * (1 - e) : B) : A) := by simp [ha']
     rw [this, ← hs]
-    simp only [Subalgebra.coe_mul, SubringClass.coe_natCast]
+    simp only [Subalgebra.coe_mul]
     exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)

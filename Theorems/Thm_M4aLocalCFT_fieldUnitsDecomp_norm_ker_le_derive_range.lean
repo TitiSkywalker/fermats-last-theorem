@@ -1,6 +1,12 @@
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import P2M.Util
-import P2M.Sol.S_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
+module
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import P2M.Util
+public import P2M.Sol.S_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_lintegral_inv_sq_quadForm_shell_eq
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem integrableOn_profile : IntegrableOn (fun y : ℝ => y ^ (4 - 1) • f (y
 theorem integral_radial : ∫ x : E4, f (‖x‖ ^ 2) = 2 * Real.pi ^ 2 := by
   have h := MeasureTheory.integral_fun_norm_addHaar (volume : Measure E4) (fun r => f (r ^ 2))
   rw [h, finrank_euclideanSpace, Fintype.card_fin, integral_profile, Measure.real, volume_ball_E4]
-  simp only [smul_eq_mul, nsmul_eq_mul]
+  simp only [nsmul_eq_mul]
   ring
 
 theorem integrable_radial : Integrable (fun x : E4 => f (‖x‖ ^ 2)) := by
@@ -110,7 +116,7 @@ theorem lintegral_H : ∫⁻ b : Fin 4 → ℝ, H b = ENNReal.ofReal (2 * Real.p
   simp only [H]
   congr 1
   rw [EuclideanSpace.norm_sq_eq]
-  simp [Real.norm_eq_abs, sq_abs]
+  simp [Real.norm_eq_abs]
 
 end ShellIntegral
 

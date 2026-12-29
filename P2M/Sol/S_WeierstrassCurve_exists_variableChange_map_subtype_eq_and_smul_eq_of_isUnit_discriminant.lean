@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_subtype_eq_and_smul_eq_of_isUnit_discriminant
 
 open Polynomial
@@ -90,7 +96,7 @@ theorem main (E₁ E₂ : WeierstrassCurve A) (h₁ : IsUnit E₁.Δ) (h₂ : Is
   have hsub : ∀ z : A, A.subtype z = (z : L) := fun _ => rfl
   simp only [hsub, WeierstrassCurve.variableChange_b₆, WeierstrassCurve.variableChange_b₈,
     WeierstrassCurve.variableChange_a₁, WeierstrassCurve.variableChange_a₂,
-    WeierstrassCurve.variableChange_a₃, WeierstrassCurve.variableChange_a₆,
+    WeierstrassCurve.variableChange_a₆,
     WeierstrassCurve.map_b₆, WeierstrassCurve.map_b₈, WeierstrassCurve.map_a₁,
     WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
     WeierstrassCurve.map_a₆, WeierstrassCurve.map_b₂, WeierstrassCurve.map_b₄, hui]
@@ -136,7 +142,7 @@ theorem main (E₁ E₂ : WeierstrassCurve A) (h₁ : IsUnit E₁.Δ) (h₂ : Is
 
   refine ⟨⟨u₀, ⟨C.r, hr⟩, ⟨C.s, hs⟩, ⟨C.t, ht⟩⟩, ?_, ?_⟩
   · ext
-    · simp only [WeierstrassCurve.VariableChange.map_u, Units.coe_map]
+    · simp only [WeierstrassCurve.VariableChange.map_u]
       exact hu₀
     · rfl
     · rfl
@@ -146,7 +152,7 @@ theorem main (E₁ E₂ : WeierstrassCurve A) (h₁ : IsUnit E₁.Δ) (h₂ : Is
     rw [← WeierstrassCurve.map_variableChange, ← hC]
     congr 1
     ext
-    · simp only [WeierstrassCurve.VariableChange.map_u, Units.coe_map]
+    · simp only [WeierstrassCurve.VariableChange.map_u]
       exact hu₀
     · rfl
     · rfl

@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_IsDedekindDomain_SelmerConnectingHom
-import Theorems.Thm_NumberField_LevelArith_sPrimeClasses_eq_closure
-import Theorems.Thm_NumberField_LevelArith_selmerStable_eq_selmer
-import Theorems.Thm_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
-import Theorems.Thm_NumberField_LevelArith_finiteDimensional_unitsModP_sClass_selmerRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_IsDedekindDomain_SelmerConnectingHom
+public import Theorems.Thm_NumberField_LevelArith_sPrimeClasses_eq_closure
+public import Theorems.Thm_NumberField_LevelArith_selmerStable_eq_selmer
+public import Theorems.Thm_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
+public import Theorems.Thm_NumberField_LevelArith_finiteDimensional_unitsModP_sClass_selmerRep
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_finrank_invariants_selmerRep_tensor_eq_unitsModP_add_sClassTorsionP
 
 set_option autoImplicit false
@@ -127,7 +130,7 @@ theorem ClassGroup.mulEquiv_mk_eq_mk (g : R ≃+* R')
     rw [ClassGroup.equiv_mk]
     congr 1
     rw [← Units.val_inj, Units.coe_mapEquiv]
-    simp [FractionalIdeal.canonicalEquiv_self]
+    simp
   rw [ClassGroup.mulEquiv, MulEquiv.trans_apply, MulEquiv.trans_apply, ClassGroup.equiv_mk,
     show Units.mapEquiv (↑(FractionalIdeal.canonicalEquiv R⁰ (FractionRing R) (FractionRing R)))
         I = I by
@@ -849,7 +852,7 @@ theorem mem_sUnits_of_mem_unit {u : Fˣ} (hu : u ∈ (S' E F S).unit F) : u ∈ 
 theorem mem_unit_of_mem_sUnits {u : Fˣ} (hu : u ∈ SUnits.sUnits E F (placesOverPrimesFinset E S)) : u ∈ (S' E F S).unit F := by
   intro w hw
   have := (SUnits.mem_sUnits_iff E F _ u).1 hu 1 w (by rwa [SUnits.mem_placesAbove] at hw)
-  simpa using this
+  exact this
 
 theorem gFun_eq_zero_iff (x : X₂F E F S p) : gFun E F S p x = 0 ↔ ∃ u : X₁F E F S p, (fHom E F S p).hom u = x := by
   unfold gFun
@@ -878,7 +881,7 @@ theorem fHom_injective : Function.Injective (fHom E F S p).hom := by
   obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ u
   have h1 : (unitsModPow.mk F p (SUnits.val E F _ v)) = 1 := by
     have := congrArg (fun y : X₂F E F S p => Additive.toMul (y.1 : Additive (unitsModPow F p))) hu
-    simp [fromSUnitsModP_hom_mk] at this
+    simp at this
     exact this
   obtain ⟨z, hz⟩ := MonoidHom.mem_range.1 (mem_range_of_mk_eq_one F (S' E F S) p ⟨SUnits.val E F _ v, mem_unit_of_mem_sUnits E F S (SUnits.val_mem E F _ v)⟩ h1)
 
@@ -981,7 +984,7 @@ theorem solution
       Module.finrank (ZMod p) (unitsModP K L hKL S p ⊗ N : Rep.{0} (ZMod p) ↥K.fixingSubgroup).ρ.invariants +
       Module.finrank (ZMod p) (sClassTorsionP K L hKL S p ⊗ N : Rep.{0} (ZMod p) ↥K.fixingSubgroup).ρ.invariants := by
   haveI : (L.fixingSubgroup.subgroupOf K.fixingSubgroup).Normal :=
-    ⟨fun s hs g => Subgroup.mem_subgroupOf.2 (by simpa using hnorm g g.2 s (Subgroup.mem_subgroupOf.1 hs))⟩
+    ⟨fun s hs g => Subgroup.mem_subgroupOf.2 (hnorm g g.2 s (Subgroup.mem_subgroupOf.1 hs))⟩
   have hp1 : 1 < p := (Fact.out : p.Prime).one_lt
   haveI : (L.fixingSubgroup.subgroupOf K.fixingSubgroup).FiniteIndex := ⟨fun h0 => by
     have : (L.fixingSubgroup.relIndex K.fixingSubgroup) = 0 := h0

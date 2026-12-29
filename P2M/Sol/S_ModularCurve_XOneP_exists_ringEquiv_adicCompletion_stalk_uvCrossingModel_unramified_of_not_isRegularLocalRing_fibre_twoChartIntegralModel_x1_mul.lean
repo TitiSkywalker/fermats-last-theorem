@@ -1,15 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_XOneP_exists_ringEquiv_adicCompletion_stalk_uvCrossingModel_unramified_of_not_isRegularLocalRing_fibre_twoChartIntegralModel_x1_mul_of_tameLevel
-import Theorems.Thm_ModularCurve_XOneP_exists_ringEquiv_adicCompletion_stalk_uvCrossingModel_unramified_of_primeToP_levelRaise_twoChartIntegralModel_x1_mul
-import Theorems.Thm_ModularCurve_XOneP_exists_iotaFin_eq_and_map_jChartFin_mem_ssJSet_of_not_isRegularLocalRing_fibre_twoChartIntegralModel_x1_mul
-import Theorems.Thm_ModularCurve_XOneP_not_subsingleton_minimalPrimes_span_germ_of_mem_ssJSet_twoChartIntegralModel_x1_mul
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import Theorems.Thm_ModularCurve_laurentBaseChange_mono
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_XOneP_exists_ringEquiv_adicCompletion_stalk_uvCrossingModel_unramified_of_not_isRegularLocalRing_fibre_twoChartIntegralModel_x1_mul_of_tameLevel
+public import Theorems.Thm_ModularCurve_XOneP_exists_ringEquiv_adicCompletion_stalk_uvCrossingModel_unramified_of_primeToP_levelRaise_twoChartIntegralModel_x1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_ringEquiv_adicCompletion_stalk_uvCrossingModel_unramified_of_not_isRegularLocalRing_fibre_twoChartIntegralModel_x1_mul
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase
 attribute [-instance] AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation WeierstrassCurve.Affine.Point.instFinite ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
@@ -194,10 +194,10 @@ theorem solution
 
   obtain ⟨ℓ₀, hℓgt, hℓ₀p, hℓ12⟩ := Nat.forall_exists_prime_gt_and_eq_mod (q := 12) (a := 11) (by decide) (M * p)
   have hℓ4 : ℓ₀ % 4 = 3 := by
-    have h := (ZMod.natCast_eq_natCast_iff' ℓ₀ 11 12).mp (by simpa using hℓ12)
+    have h := (ZMod.natCast_eq_natCast_iff' ℓ₀ 11 12).mp (hℓ12)
     omega
   have hℓ3 : ℓ₀ % 3 = 2 := by
-    have h := (ZMod.natCast_eq_natCast_iff' ℓ₀ 11 12).mp (by simpa using hℓ12)
+    have h := (ZMod.natCast_eq_natCast_iff' ℓ₀ 11 12).mp (hℓ12)
     omega
   have hℓ₀M : ¬ ℓ₀ ∣ M * p := fun h =>
     absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero (Nat.mul_ne_zero (NeZero.ne M) (Fact.out : p.Prime).ne_zero)) h) (not_le.mpr hℓgt)
@@ -250,7 +250,7 @@ theorem solution
   have hϖy' : algebraMap A ↥(chartAlgFin A ↥K' j') ϖ ∈ y'.asIdeal := by
     change algebraMap A ↥(chartAlgFin A ↥K' j') ϖ ∈ Q
     rw [← hover] at hϖy
-    simpa [Ideal.mem_comap, AlgHom.commutes] using hϖy
+    simpa [AlgHom.commutes] using hϖy
   have hz' := (germ_toBase_mem_maximalIdeal_iff A ↥K' j' y' ϖ).mpr hϖy'
 
   have hsing' : ¬ IsRegularLocalRing

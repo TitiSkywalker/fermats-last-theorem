@@ -1,6 +1,11 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Theorems.Thm_WeierstrassCurve_exists_linearEquiv_torsionBy_of_variableChange_eq
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Theorems.Thm_WeierstrassCurve_exists_linearEquiv_torsionBy_of_variableChange_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_IsIntegralModelOf_exists_linearEquiv_torsionBy
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_sum_mul_eval_sphere_eq_of_isHomogeneous
 
 set_option autoImplicit false
@@ -152,5 +158,4 @@ theorem solution
     ∃ (N : ℕ) (u : Fin N → Fin 3 → ℝ) (c : Fin N → ℂ),
       (∀ n : Fin N, ∑ a : Fin 3, u n a ^ 2 = 1) ∧
       ∀ p : MvPolynomial (Fin 3) ℂ, p.IsHomogeneous ℓ →
-        Λ p = ∑ n : Fin N, c n * MvPolynomial.eval (fun a : Fin 3 => ((u n a : ℝ) : ℂ)) p := by
-  exact WsC.ZS.main ℓ Λ
+        Λ p = ∑ n : Fin N, c n * MvPolynomial.eval (fun a : Fin 3 => ((u n a : ℝ) : ℂ)) p := WsC.ZS.main ℓ Λ

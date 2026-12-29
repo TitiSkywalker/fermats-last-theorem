@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_eval_Psi2Sq_of_two_nsmul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace WeierstrassCurve
 theorem eval_Psi2Sq_of_two_nsmul_eq_zero {F : Type*} [Field F] [DecidableEq F]

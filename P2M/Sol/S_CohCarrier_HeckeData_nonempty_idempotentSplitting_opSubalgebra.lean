@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_HeckeData
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_HeckeData
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Theorems.Thm_IharaLemma_nonempty_idempotentSplitting_of_finite
+public import Mathlib.RingTheory.Noetherian.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
 
 set_option autoImplicit false

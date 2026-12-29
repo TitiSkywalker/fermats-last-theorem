@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_inv_mul_gauge3_le_norm_vecMul_of_forall_mem_adicCompletionIntegers
 
 set_option autoImplicit false

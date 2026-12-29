@@ -1,22 +1,24 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Module
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.GroupTheory.Coset.Card
-import Theorems.Thm_Ihara_ker_eq_bot_of_stem_of_fibre
-import Theorems.Thm_Ihara_sl2_zmod_sq_congruence_preimage_commute
-import Theorems.Thm_Ihara_ker_pow_eq_one_of_stem
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Data.Int.GCD
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic.Module
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.GroupTheory.Coset.Card
+public import Theorems.Thm_Ihara_ker_eq_bot_of_stem_of_fibre
+public import Theorems.Thm_Ihara_sl2_zmod_sq_congruence_preimage_commute
+public import Theorems.Thm_Ihara_ker_pow_eq_one_of_stem
+public import Mathlib.Data.ZMod.QuotientGroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
 
 section Inl_W5_RemintA
@@ -43,7 +45,7 @@ theorem one_add_smul_pow {R : Type*} [CommRing R] (m : ℕ) (x : R)
     refine ⟨(l : R) • (A * A) + B + x • (B * A), ?_⟩
     rw [_root_.pow_succ, hB]
     simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc, mul_smul_comm,
-      smul_add, smul_smul]
+      smul_smul]
     module
 
 section uElt_remint
@@ -56,7 +58,7 @@ def uElt (b : R) : SL(2, R) :=
 
 theorem uElt_add (b b' : R) : uElt (b + b') = uElt b * uElt b' := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem uElt_pow (b : R) (n : ℕ) : (uElt b) ^ n = uElt ((n : R) * b) := by
   induction n with
@@ -237,7 +239,7 @@ theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
   refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simpa [RingHom.mapMatrix_apply, Matrix.map_apply]
       using ‹_›
 
 end Lifting
@@ -274,6 +276,7 @@ section Inl_P2B_Filtration
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace Ihara
 p2m_export "Ihara" "ker_eq_bot_of_stem_of_fibre sl2_zmod_sq_congruence_preimage_commute ker_pow_eq_one_of_stem HasTrivialSchurMultiplier"
@@ -344,7 +347,7 @@ scoped instance congFilt_normal (a : ℕ) : (congFilt q m a).Normal where
 
 theorem congFilt_of_self_le {a : ℕ} (ha : m ≤ a) : congFilt q m a = ⊥ := by
   ext g
-  simp only [mem_congFilt_iff, Subgroup.mem_bot]
+  simp only [Subgroup.mem_bot]
   constructor
   · rintro ⟨A, hA⟩
     have hq0 : ((q : ZMod (q ^ m)) ^ a) = 0 := by
@@ -494,7 +497,7 @@ theorem det_one_add_smul_fin_two {R : Type*} [CommRing R] (c : R)
     (1 + c • X).det = 1 + c * Matrix.trace X + c ^ 2 * X.det := by
   rw [Matrix.one_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   ring
 
@@ -546,7 +549,7 @@ private lemma det_GL_two_surjective :
   have hmul : ∀ x y : F, !![x, 0; 0, 1] * !![y, 0; 0, 1] = !![x * y, 0; 0, 1] := by
     intro x y
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hone : (1 : Matrix (Fin 2) (Fin 2) F) = !![1, 0; 0, 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp
@@ -704,7 +707,7 @@ theorem slReduceLevel_unipU2 :
     slReduceLevel q 2 1 (by omega) (unipU2 q) = unipU (q ^ 1) := by
   ext i j
   simp only [slReduceLevel, SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply,
-    Matrix.map_apply, unipU2, uElt_coe, unipU]
+    Matrix.map_apply, unipU2, unipU]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem congFilt_one_commute_unipU2_mem_zpowers (hq : q.Prime) (hq5 : 5 ≤ q) :
@@ -718,9 +721,7 @@ theorem congFilt_one_commute_unipU2_mem_zpowers (hq : q.Prime) (hq5 : 5 ≤ q) :
       (!![(1:ZMod (q^2)),1;0,1] * X - X * !![1,1;0,1]) = 0 := by
     have hcoe := congrArg
       (fun g => ((g : SL(2, ZMod (q^2))) : Matrix (Fin 2) (Fin 2) (ZMod (q^2)))) hcomm
-    simp only [sl2coe_mul'', hX,
-      show ((unipU2 q : SL(2, ZMod (q^2))) : Matrix _ _ _)
-        = !![(1:ZMod (q^2)),1;0,1] from rfl] at hcoe
+    simp only [sl2coe_mul'', hX] at hcoe
     rw [mul_add, mul_one, add_mul, one_mul, Matrix.mul_smul, Matrix.smul_mul] at hcoe
     rw [smul_sub, sub_eq_zero]; exact add_left_cancel hcoe
 
@@ -729,15 +730,13 @@ theorem congFilt_one_commute_unipU2_mem_zpowers (hq : q.Prime) (hq5 : 5 ≤ q) :
     have h00 := hmat' 0 0
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sub_apply, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.zero_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.empty_val'] at h00
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] at h00
     linear_combination h00
   have hqXdd : (q : ZMod (q^2)) * (X 1 1 - X 0 0) = 0 := by
     have h01 := hmat' 0 1
     simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sub_apply, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.zero_apply, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.empty_val'] at h01
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val'] at h01
     linear_combination h01
 
   have hq2z : ((q : ZMod (q^2)) ^ 2 : ZMod (q^2)) = 0 := by

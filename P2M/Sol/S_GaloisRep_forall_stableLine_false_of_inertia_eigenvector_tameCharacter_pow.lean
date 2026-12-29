@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Theorems.Thm_GaloisRep_character_pow_sub_one_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_GaloisRep_character_pow_sub_one_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_isPrimitiveRoot_tameCharacter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_forall_stableLine_false_of_inertia_eigenvector_tameCharacter_pow
 attribute [-instance] ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm JacobiSumStickelberger.instModuleZModModP ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ExtCitation.pPrime_coe ExtCitation.extArithLoc_inr ExtCitation.extArithLoc_inl groupCohomology.selmerAdm_top groupCohomology.selmerAdm_bot groupCohomology.mem_orthogonal_iff Representation.twist_one groupCohomology.orthogonal_bot Stickelberger.mem_exponentSet ExtCitation.archimedeanLoc_archimedeanGen complexConjAlgEquiv_apply galRestrictionDatum_apply Ideal.coe_mapNonZero algAutToRingAut_apply JacobiSumStickelberger.mem_nsmulRange JacobiSumStickelberger.ModP.mapEnd_proj JacobiSumStickelberger.clEnd_clProj JacobiSumStickelberger.ModP.proj_apply JacobiSumStickelberger.ModP.mapHom_proj ExtCitation.LocalLevel.coe_smul_OO
@@ -23,7 +27,7 @@ theorem sq_sub_trace_mul_add_det_eq_zero {K : Type} [Field K] (M : Matrix (Fin 2
   rw [Matrix.det_fin_two] at hker
   rw [Matrix.det_fin_two, Matrix.trace_fin_two]
   simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), smul_eq_mul, mul_one, mul_zero, sub_zero] at hker
+    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, mul_zero, sub_zero] at hker
   linear_combination hker
 
 theorem charP_residueField (p : ℕ) [Fact p.Prime] (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime p) :
@@ -151,7 +155,7 @@ theorem solution
     intro τ hτ
     have := GaloisRep.character_pow_sub_one_eq_one_of_mem_inertiaSubgroupIn p χ₂ hfin₂ P hP hτ
     have h' := congrArg (fun x : (AlgebraicClosure F)ˣ => (x : AlgebraicClosure F)) this
-    simpa using h'
+    exact h'
 
   have htrdet : ∀ τ ∈ P.inertiaSubgroupIn ℚ,
       ((ρ (τ ^ (p - 1))).val).trace = 2 ∧ ((ρ (τ ^ (p - 1))).val).det = 1 := by
@@ -210,7 +214,7 @@ theorem solution
   have hp1 : 0 < p - 1 := Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt
   have hsq : p ^ 2 - 1 = (p + 1) * (p - 1) := by
     have := Nat.sq_sub_sq p 1
-    simpa using this
+    exact this
   have hk1 : 0 < kn - 1 := by omega
   have hk1' : kn - 1 < p + 1 := by omega
   have hcop : Nat.Coprime (p + 1) p := by

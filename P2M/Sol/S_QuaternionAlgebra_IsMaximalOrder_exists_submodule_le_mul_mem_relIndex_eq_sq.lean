@@ -1,12 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_relIndex_leftIdeal_mem_of_ne_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_dvd_nrd_not_sq_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_leftIdeal_eq_or_eq_or_eq_of_isIndefiniteRamifiedExactlyAt_of_eq_or_eq
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_relIndex_leftIdeal_mem_of_ne_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_natCard_properLine_eq_and_inf_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_dvd_nrd_not_sq_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_leftIdeal_eq_or_eq_or_eq_of_isIndefiniteRamifiedExactlyAt_of_eq_or_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_submodule_le_mul_mem_relIndex_eq_sq
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul QuaternionAlgebra.ClassSet.map_mk
 
@@ -184,8 +188,7 @@ theorem solution
     have hne4 : ℓΛ.toAddSubgroup.relIndex J.toAddSubgroup ≠ ℓ ^ 4 := by
       intro h4
       rw [h4] at hmul
-      have hone : J.toAddSubgroup.relIndex Λ.toAddSubgroup = 1 := by
-        exact Nat.eq_of_mul_eq_mul_left (pow_pos hℓ.pos 4) (hmul.trans (mul_one _).symm)
+      have hone : J.toAddSubgroup.relIndex Λ.toAddSubgroup = 1 := Nat.eq_of_mul_eq_mul_left (pow_pos hℓ.pos 4) (hmul.trans (mul_one _).symm)
       rw [AddSubgroup.relIndex_eq_one] at hone
       exact hne (le_antisymm hJΛ hone)
     have h2 : ℓΛ.toAddSubgroup.relIndex J.toAddSubgroup = ℓ ^ 2 := by

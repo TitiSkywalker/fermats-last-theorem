@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Definitions.Def_NeronModelInfra_OmegaMinimalComponentData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_nhds_translation_extension_isOpenImmersion_of_isOpenImmersion_homOfLE_comp_of_isOmegaMinimalRep
 
 set_option autoImplicit false
@@ -208,8 +212,7 @@ theorem solution
       apply pullback.hom_ext
       · simp only [NeronModelInfra.genericFibreRestrict, ha1, Category.assoc, pullback.lift_fst,
           pullback.lift_fst_assoc, Scheme.homOfLE_ι]
-      · simp only [NeronModelInfra.genericFibreRestrict, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc,
-          Category.comp_id]
+      · simp only [NeronModelInfra.genericFibreRestrict, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
     rw [NeronModelInfra.schemeHomOverComp_coe]
     change (genericFibreRestrict R K f _ (NeronModelInfra.schemeHomOverComp dd (j c))).1 ≫ e.1 = _
     rw [reassoc_of% (hF _ _ _ dd (j c)), hjchart c, ← reassoc_of% (hF _ _ _ dd ⟨(V c).ι, rfl⟩), hdb,

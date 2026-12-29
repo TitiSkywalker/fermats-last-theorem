@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Theorems.Thm_Rep_isZero_tateCohomology_of_forall_sylow
-import Theorems.Thm_Rep_isZero_tateCohomology_ihom_of_isPGroup
-import Theorems.Thm_Rep_nonempty_splitting_of_isZero_H1_ihom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Theorems.Thm_Rep_isZero_tateCohomology_of_forall_sylow
+public import Theorems.Thm_Rep_isZero_tateCohomology_ihom_of_isPGroup
+public import Theorems.Thm_Rep_nonempty_splitting_of_isZero_H1_ihom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_retract_free_of_forall_isZero
 attribute [-simp] Representation.TateResCor.cosetDecomp_apply Rep.coe_tateHneg1Res_apply Representation.TateResCor.coe_tateHneg1Cores_apply Representation.TateResCor.tateH0Res_mk Rep.coe_tateHneg1Cores_apply Rep.tateH0Res_mk Representation.TateResCor.coe_cosetNormInvariants_apply Rep.tateH0Cores_mk Representation.TateResCor.coinvariantsCores_mk Representation.TateResCor.coinvariantsTransfer_mk Representation.TateResCor.tateH0Cores_mk Representation.TateResCor.coe_tateHneg1Res_apply Rep.coe_tateδneg2_apply
 
@@ -48,9 +53,8 @@ theorem solution {G : Type} [Group G] [Fintype G]
   haveI : NoZeroSMulDivisors ℤ (V →₀ MonoidAlgebra ℤ G) := ⟨fun {c x} h => by
     refine or_iff_not_imp_left.mpr fun hc => Finsupp.ext fun v => MonoidAlgebra.coeff_injective (Finsupp.ext fun g => ?_)
     have := congrArg (fun f : V →₀ MonoidAlgebra ℤ G => (f v).coeff g) h
-    simp only [Finsupp.smul_apply, MonoidAlgebra.coeff_smul, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
-      Finsupp.coe_zero, Pi.zero_apply, MonoidAlgebra.coeff_zero] at this
-    simpa using (mul_eq_zero.mp this).resolve_left hc⟩
+    simp only [Finsupp.smul_apply, MonoidAlgebra.coeff_smul, Finsupp.coe_smul, Pi.smul_apply, Finsupp.coe_zero, Pi.zero_apply, MonoidAlgebra.coeff_zero] at this
+    exact (mul_eq_zero.mp this).resolve_left hc⟩
   haveI : NoZeroSMulDivisors ℤ K :=
     Function.Injective.noZeroSMulDivisors (Submodule.subtype K) Subtype.val_injective (map_zero _) (fun c x => rfl)
 

@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.Group
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_perm_gamma0_cosetReps
 
 set_option autoImplicit false

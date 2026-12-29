@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_exists_mvPowerSeries_algHom_apply_X_eq_and_surjective_of_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 open IsLocalRing

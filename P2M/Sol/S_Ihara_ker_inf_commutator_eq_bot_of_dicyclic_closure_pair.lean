@@ -1,8 +1,14 @@
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Tactic.Group
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_ker_inf_commutator_eq_bot_of_dicyclic_closure_pair
 
 namespace SolW1a
@@ -127,7 +133,7 @@ private theorem ker_inf_commutator_eq_bot_of_dicyclic (π : E →* Q) (hπ : Fun
       · exact mem_normalizer_zpowers_of_conj (ε := 1) (by rw [zpow_one, F3]) (by rw [zpow_one, F3'])
       · exact mem_normalizer_zpowers_of_conj (ε := -1) (by rw [zpow_neg, zpow_one, F2])
           (by rw [zpow_neg, zpow_one, F2'])
-    · have cx := hcen x (by simpa [MonoidHom.mem_ker] using hx)
+    · have cx := hcen x (by simpa using hx)
       refine mem_normalizer_zpowers_of_conj (ε := 1) ?_ ?_
       · rw [zpow_one, cx g]; group
       · rw [zpow_one, mul_assoc, ← cx g]; group
@@ -135,7 +141,7 @@ private theorem ker_inf_commutator_eq_bot_of_dicyclic (π : E →* Q) (hπ : Fun
   have hpair : ∀ x ∈ S, ∀ y ∈ S, ⁅x, y⁆ ∈ zpowers g := by
     have hz : ∀ z ∈ (π.ker : Set E), ∀ y : E, ⁅z, y⁆ = 1 := fun z hz y => by
       rw [commutatorElement_eq_one_iff_commute]
-      exact hcen z (by simpa [MonoidHom.mem_ker] using hz) y
+      exact hcen z (by simpa using hz) y
     rintro x (hx | hx) y (hy | hy)
     · rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
       · rw [commutatorElement_self]; exact one_mem _

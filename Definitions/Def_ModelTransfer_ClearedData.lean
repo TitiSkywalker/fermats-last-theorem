@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Tactic.LinearCombination
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Tactic.LinearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -65,21 +71,21 @@ variable {V W : WeierstrassCurve ℤ} {C : VariableChange ℚ}
 private lemma ratId₁ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
     (W.a₁ : ℚ) = ((C.u : ℚ))⁻¹ * ((V.a₁ : ℚ) + 2 * C.s) := by
   have h := congrArg WeierstrassCurve.a₁ hC
-  simp only [variableChange_def, map_a₁, eq_intCast, Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, eq_intCast, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma ratId₂ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
     (W.a₂ : ℚ) = ((C.u : ℚ))⁻¹ ^ 2 *
       ((V.a₂ : ℚ) - C.s * (V.a₁ : ℚ) + 3 * C.r - C.s ^ 2) := by
   have h := congrArg WeierstrassCurve.a₂ hC
-  simp only [variableChange_def, map_a₁, map_a₂, eq_intCast, Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, map_a₁, map_a₂, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma ratId₃ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
     (W.a₃ : ℚ) = ((C.u : ℚ))⁻¹ ^ 3 *
       ((V.a₃ : ℚ) + C.r * (V.a₁ : ℚ) + 2 * C.t) := by
   have h := congrArg WeierstrassCurve.a₃ hC
-  simp only [variableChange_def, map_a₁, map_a₃, eq_intCast, Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, map_a₁, map_a₃, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma ratId₄ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
@@ -87,8 +93,7 @@ private lemma ratId₄ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.ca
       ((V.a₄ : ℚ) - C.s * (V.a₃ : ℚ) + 2 * C.r * (V.a₂ : ℚ)
         - (C.t + C.r * C.s) * (V.a₁ : ℚ) + 3 * C.r ^ 2 - 2 * C.s * C.t) := by
   have h := congrArg WeierstrassCurve.a₄ hC
-  simp only [variableChange_def, map_a₁, map_a₂, map_a₃, map_a₄, eq_intCast,
-    Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, map_a₁, map_a₂, map_a₃, map_a₄, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 private lemma ratId₆ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ)) :
@@ -96,8 +101,7 @@ private lemma ratId₆ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.ca
       ((V.a₆ : ℚ) + C.r * (V.a₄ : ℚ) + C.r ^ 2 * (V.a₂ : ℚ) + C.r ^ 3
         - C.t * (V.a₃ : ℚ) - C.t ^ 2 - C.r * C.t * (V.a₁ : ℚ)) := by
   have h := congrArg WeierstrassCurve.a₆ hC
-  simp only [variableChange_def, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, eq_intCast,
-    Units.val_inv_eq_inv_val] at h
+  simp only [variableChange_def, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆, Units.val_inv_eq_inv_val] at h
   exact h.symm
 
 lemma intId₁ (hC : C • (V.map (Int.castRingHom ℚ)) = W.map (Int.castRingHom ℚ))

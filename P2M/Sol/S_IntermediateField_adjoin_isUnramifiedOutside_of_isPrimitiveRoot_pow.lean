@@ -1,9 +1,12 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_smul_eq_self_of_mem_inertiaSubgroupIn_of_pow_eq_one
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_adjoin_isUnramifiedOutside_of_isPrimitiveRoot_pow
 
 set_option autoImplicit false

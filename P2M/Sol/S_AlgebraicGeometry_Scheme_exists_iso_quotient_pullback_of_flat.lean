@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_quotientInvariants_pullback_of_flat
-import Theorems.Thm_AlgebraicGeometry_Scheme_orbit_iff_of_quotient_pullback_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_quotientInvariants_pullback_of_flat
+public import Theorems.Thm_AlgebraicGeometry_Scheme_orbit_iff_of_quotient_pullback_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_iso_quotient_pullback_of_flat
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem solution
   have hbase : ∀ m : M', e.base (πY.base m) = π'.base m := by
     intro m
     have := congrArg (fun f : M' ⟶ X' => f.base m) he
-    simpa using this
+    exact this
 
   have hsurjE : Function.Surjective e.base := by
     intro x'
@@ -80,7 +85,7 @@ theorem solution
     obtain ⟨h, hh⟩ := (horbit' m₁ m₂).1 hy
     rw [← hh]
     have := congrArg (fun f : M' ⟶ Y => f.base m₁) (hπY h)
-    simpa using this.symm
+    exact this.symm
 
   have hopenE : IsOpenMap e.base := by
     intro W hW
@@ -96,7 +101,7 @@ theorem solution
         obtain ⟨h, hh⟩ := (horbit' v m).1 hvx
         have h2 : πY.base ((ρ' h).hom.base v) = πY.base v := by
           have := congrArg (fun f : M' ⟶ Y => f.base v) (hπY h)
-          simpa using this
+          exact this
         show πY.base v ∈ W
         rw [← h2, hh]; exact hyW
       · intro hx
@@ -124,7 +129,7 @@ theorem solution
       have h1 := Scheme.Hom.congr_app he V'
       have h2 : (πY ≫ e).app V' = e.app V' ≫ πY.app (e ⁻¹ᵁ V') := Scheme.Hom.comp_app πY e V'
       have h3 := congrArg (fun φ => φ s) (h2.symm.trans h1)
-      simp only [CommRingCat.comp_apply] at h3
+      simp only at h3
       exact h3
     have hTbij : Function.Bijective T := (ConcreteCategory.isIso_iff_bijective T).1 inferInstance
     have p₁ : ∀ h : H, πY ⁻¹ᵁ (e ⁻¹ᵁ V') ≤ (ρ' h).hom ⁻¹ᵁ (πY ⁻¹ᵁ (e ⁻¹ᵁ V')) := fun h => by

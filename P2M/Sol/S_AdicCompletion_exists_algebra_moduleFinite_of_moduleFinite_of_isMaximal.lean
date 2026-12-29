@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_SemilocalAdicCompletion
-import Definitions.Def_AdicCompletionGaloisAction
-import Definitions.Def_AdicCompletionRestrictScalars
-import Definitions.Def_AdicCompletionLocalRing
-import Definitions.Def_AdicCompletionTensorRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_SemilocalAdicCompletion
+public import Definitions.Def_AdicCompletionGaloisAction
+public import Definitions.Def_AdicCompletionRestrictScalars
+public import Definitions.Def_AdicCompletionLocalRing
+public import Definitions.Def_AdicCompletionTensorRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_algebra_moduleFinite_of_moduleFinite_of_isMaximal
 
 set_option autoImplicit false

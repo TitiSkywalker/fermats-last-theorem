@@ -1,20 +1,26 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.Normed.Module.DoubleDual
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_exists_norm_apply_le_const_mul_one_add_pow_mul_rpow
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ private theorem norm_sub_mul_step_lt (S : Finset ℂ) {μ ν : ℂ} (hμ : μ �
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (step_pos S).le]
   unfold step
   rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
-  nlinarith [Real.pi_pos, mul_le_mul_of_nonneg_right h1 Real.pi_pos.le, mul_nonneg hsum Real.pi_pos.le]
+  linarith [Real.pi_pos, mul_le_mul_of_nonneg_right h1 Real.pi_pos.le, mul_nonneg hsum Real.pi_pos.le]
 
 private theorem node_injOn (S : Finset ℂ) : Set.InjOn (node S) (S : Set ℂ) := by
   intro μ hμ ν hν hexp
@@ -198,7 +204,7 @@ private theorem eq_zero_of_tendsto_atBot_poly (S : Finset ℂ) (hS : ∀ μ ∈ 
           _ ≤ ∑ μ ∈ S, ∑ j ∈ Finset.range D, |t| ^ j * ‖c μ j‖ := by
               refine Finset.sum_le_sum fun μ hμ => ?_
               rw [norm_smul, Complex.norm_exp]
-              have hre : (μ * (t : ℂ)).re = 0 := by simp [Complex.mul_re, hS μ hμ]
+              have hre : (μ * (t : ℂ)).re = 0 := by simp [hS μ hμ]
               rw [hre, Real.exp_zero, one_mul]
               exact norm_polyPart_le D (c μ) t
           _ ≤ ∑ μ ∈ S, ∑ j ∈ Finset.range D, |t| ^ D * |t|⁻¹ * ‖c μ j‖ := by
@@ -228,7 +234,7 @@ private theorem eq_zero_of_tendsto_atBot_poly (S : Finset ℂ) (hS : ∀ μ ∈ 
       refine squeeze_zero_norm' ?_ hrhs
       filter_upwards [eventually_le_atBot (-1 : ℝ)] with t ht using hbound t ht
     have hleadzero : ∀ μ ∈ S, c μ D = 0 :=
-      eq_zero_of_tendsto_atBot_of_re_eq_zero S hS (fun μ => c μ D) (by simpa only [hlead] using hlead_tend)
+      eq_zero_of_tendsto_atBot_of_re_eq_zero S hS (fun μ => c μ D) (by simpa only using hlead_tend)
 
     have hEL : E = L := by
       funext t
@@ -238,7 +244,7 @@ private theorem eq_zero_of_tendsto_atBot_poly (S : Finset ℂ) (hS : ∀ μ ∈ 
         exact Finset.sum_eq_zero fun μ hμ => by rw [hleadzero μ hμ, smul_zero]
       rw [hz, smul_zero, add_zero]
     have hL_tend : Tendsto L atBot (𝓝 0) := hEL ▸ hE_tend
-    have ih' := ih c (by simpa only [hL] using hL_tend)
+    have ih' := ih c (by simpa only using hL_tend)
     intro μ hμ j hj
     rcases Nat.lt_or_ge j D with hj' | hj'
     · exact ih' μ hμ j hj'
@@ -308,10 +314,10 @@ private theorem eq_zero_of_norm_le_exp (D : ℕ) (θ θ' C T : ℝ) (hθ : θ < 
     refine squeeze_zero_norm' ?_ hexp
     filter_upwards [eventually_le_atBot T] with t ht
     rw [norm_smul, Complex.norm_exp]
-    have hre : (-(σ : ℂ) * t).re = -σ * t := by simp [Complex.mul_re]
+    have hre : (-(σ : ℂ) * t).re = -σ * t := by simp
     rw [hre]
     calc Real.exp (-σ * t) * ‖E t‖ ≤ Real.exp (-σ * t) * (C * Real.exp (θ' * t)) :=
-          mul_le_mul_of_nonneg_left (by simpa only [hE] using hb t ht) (Real.exp_pos _).le
+          mul_le_mul_of_nonneg_left (by simpa only using hb t ht) (Real.exp_pos _).le
       _ = C * Real.exp ((θ' - σ) * t) := by
           rw [show (θ' - σ) * t = -σ * t + θ' * t by ring, Real.exp_add]
           ring
@@ -329,7 +335,7 @@ private theorem eq_zero_of_norm_le_exp (D : ℕ) (θ θ' C T : ℝ) (hθ : θ < 
         simpa using h1
       refine squeeze_zero_norm' (Eventually.of_forall fun t => ?_) hbd
       rw [norm_smul, Complex.norm_exp]
-      have hre : ((μ - σ) * (t : ℂ)).re = (μ.re - σ) * t := by simp [Complex.mul_re]
+      have hre : ((μ - σ) * (t : ℂ)).re = (μ.re - σ) * t := by simp
       rw [hre]
       calc Real.exp ((μ.re - σ) * t) * ‖∑ j ∈ Finset.range D, ((t : ℂ) ^ j) • c μ j‖
           ≤ Real.exp ((μ.re - σ) * t) * ∑ j ∈ Finset.range D, |t| ^ j * ‖c μ j‖ :=
@@ -385,7 +391,7 @@ private theorem eq_zero_of_norm_le_exp (D : ℕ) (θ θ' C T : ℝ) (hθ : θ < 
       rw [Finset.sum_eq_zero fun j hj => ?_, smul_zero]
       rw [hzero0 μ hμ j (Finset.mem_range.mp hj), smul_zero]
     rw [hEq]
-    simpa only [hE] using hb t ht
+    simpa only using hb t ht
   intro μ hμ j hj
   by_cases hμσ : μ.re = σ
   · exact hzero0 μ (Finset.mem_filter.mpr ⟨hμ, hμσ⟩) j hj
@@ -505,7 +511,7 @@ private theorem hasDerivAt_EP (S : Finset ℂ) (D : ℕ) (c : ℂ → ℕ → W)
       have hjD : j + 1 < D + 1 := Nat.succ_lt_succ (Finset.mem_range.mp hj)
       rw [if_pos hjD, smul_smul]
       congr 1
-      simp only [Nat.add_sub_cancel, Nat.cast_succ]
+      simp only [Nat.add_sub_cancel]
       ring
   rw [hsplit, hshift, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -539,7 +545,7 @@ private noncomputable def ucoef (ν : ℂ) (i j : ℕ) : ℂ :=
 
 private theorem ucoef_self (ν : ℂ) (hν : ν ≠ 0) (j : ℕ) : ν * ucoef ν j j = 1 := by
   have hj : (Nat.factorial j : ℂ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos j).ne'
-  simp only [ucoef, Nat.sub_self, pow_zero, one_mul, zero_add, pow_one]
+  simp only [ucoef, Nat.sub_self, pow_zero, one_mul, zero_add]
   field_simp
 
 private theorem ucoef_step (ν : ℂ) (hν : ν ≠ 0) {i j : ℕ} (hij : j < i) :
@@ -703,7 +709,7 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W
 private theorem norm_cexp_mul_ofReal (lam : ℂ) (t : ℝ) : ‖Complex.exp (lam * t)‖ = Real.exp (lam.re * t) := by
   rw [Complex.norm_exp]
   congr 1
-  simp [Complex.mul_re]
+  simp
 
 omit [CompleteSpace W] in
 
@@ -762,7 +768,7 @@ private theorem integral_exp_mul_le_of_neg (c : ℝ) (hc : c < 0) (t : ℝ) (_ht
   have hderiv : ∀ s ∈ Set.uIcc t 0, HasDerivAt (fun r => Real.exp (c * r) / c) (Real.exp (c * s)) s := by
     intro s _
     have h := ((hasDerivAt_id s).const_mul c).exp.div_const c
-    simp only [id, mul_one] at h
+    simp only [id] at h
     convert h using 1 <;> try rfl
     field_simp
   have hcont : ContinuousOn (fun s => Real.exp (c * s)) (Set.uIcc t 0) :=
@@ -831,7 +837,7 @@ private theorem integral_exp_mul_Iic_eq (c : ℝ) (hc : 0 < c) (t : ℝ) :
   have hderiv : ∀ s ∈ Set.Iio t, HasDerivAt (fun r => Real.exp (c * r) / c) (Real.exp (c * s)) s := by
     intro s _
     have h := ((hasDerivAt_id s).const_mul c).exp.div_const c
-    simp only [id, mul_one] at h
+    simp only [id] at h
     convert h using 1 <;> try rfl
     field_simp
   have hcont : ContinuousWithinAt (fun r => Real.exp (c * r) / c) (Set.Iic t) t :=
@@ -1066,7 +1072,7 @@ private theorem exists_vectorPeel_drop (M : W →L[ℂ] W) (R : List ℂ) (β : 
         have hEP : EP T (D + n) cf t = EP T (D + n) cn t + EP T D (fun μ j => q (c μ j)) t := by
           rw [hcf, EP_add, EP_pad]
         rw [map_add, map_add, hMq, clm_EP, hEP]
-        simp only [hρf, hf]
+        simp only [hρf]
         abel
       rw [← hval]
       exact h1
@@ -1131,7 +1137,7 @@ private theorem add_mem_levelSet_succ {R : List ℂ} {d N : ℕ} {μ : ℂ} (hμ
     μ + ((k + 1 : ℕ) : ℂ) ∈ levelSet R d (N + 1) := by
   obtain ⟨lam, hlam, j, hj, rfl⟩ := mem_levelSet.mp hμ
   refine mem_levelSet.mpr ⟨lam, hlam, j + (k + 1), ?_, by push_cast; ring⟩
-  have : N * d + (k + 1) ≤ (N + 1) * d := by nlinarith
+  have : N * d + (k + 1) ≤ (N + 1) * d := by linarith
   omega
 
 private theorem levelSet_mono {R : List ℂ} {d N : ℕ} : levelSet R d N ⊆ levelSet R d (N + 1) := by
@@ -1681,7 +1687,7 @@ private theorem exists_EP_add_remainder_param (lam : ℂ) (S : Finset ℂ) (D : 
   have hbb : ∀ x, ∀ μ ∈ S, ∀ j, ‖b μ j x‖ ≤ Cp * Cc * Bsc x := by
     intro x μ hμ j
     have := hCp (fun ν i => c ν i x) (Cc * Bsc x) (mul_nonneg hCc (hB0 x)) (fun ν hν i => hcb x ν hν i) μ hμ j
-    simpa [hb, mul_assoc] using this
+    simpa [mul_assoc] using this
   have hbsol : ∀ x t, HasDerivAt (EP S (D + 1) (fun μ j => b μ j x))
       (lam • EP S (D + 1) (fun μ j => b μ j x) t + EP S D (fun μ j => c μ j x) t) t :=
     fun x t => hasDerivAt_EP_pcoef lam S D (fun ν i => c ν i x) t
@@ -2097,7 +2103,7 @@ private theorem exists_levels_paramM (R : List ℂ) (d : ℕ) (L m β₀ K : ℝ
       intro x μ _ j
       have h := norm_tailCoef_le R d N (A x) L hL (hA x) (fun ν i => cN ν i x) (κN * Bsc x)
         (mul_nonneg hκN (hB0 x)) (fun ν hν i => hcNb x ν hν i) μ j
-      simpa [hcF, mul_assoc] using h
+      simpa [mul_assoc] using h
     set ρf : P → ℝ → W :=
       fun x t => ∑ k : Fin d, Complex.exp ((((k : ℕ) + 1 : ℕ) : ℂ) * t) • A x k (ρN x t) with hρf
     have hρfc : ContinuousOn (fun w : P × ℝ => ρf w.1 w.2) (Set.univ ×ˢ Set.Iic 0) :=
@@ -2149,7 +2155,7 @@ private noncomputable def mOp (A : Matrix (Fin r) (Fin r) ℂ) : (Fin r → E) �
 @[scoped simp]
 private theorem mOp_apply (A : Matrix (Fin r) (Fin r) ℂ) (v : Fin r → E) (i : Fin r) :
     mOp A v i = ∑ j : Fin r, A i j • v j := by
-  simp [mOp, ContinuousLinearMap.pi_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.proj_apply]
+  simp [mOp, ContinuousLinearMap.pi_apply, ContinuousLinearMap.proj_apply]
 
 private theorem mOp_one : mOp (1 : Matrix (Fin r) (Fin r) ℂ) = (1 : (Fin r → E) →L[ℂ] (Fin r → E)) := by
   ext v i
@@ -2461,7 +2467,7 @@ private theorem exists_shiftedExponents_norm_sub_expansion_le_proof
       calc ‖c μ j p‖ ≤ κ * B p := hcb p μ hμT j
         _ ≤ (κ * (1 + Cmv) + κ) * B p := by
             refine mul_le_mul_of_nonneg_right ?_ hBp
-            nlinarith [mul_nonneg hκ hCmv0]
+            linarith [mul_nonneg hκ hCmv0]
     · rw [hcout]
       simp only [if_neg h, norm_zero]
       positivity
@@ -2794,7 +2800,7 @@ private theorem scalarEP_ofReal (S : Finset ℂ) (D : ℕ) (v : ↥S × Fin D �
   rw [← Fin.sum_univ_eq_sum_range, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [hc _ μ.2 _ j.2, smul_eq_mul, smul_eq_mul]
-  simp only [Subtype.coe_eta, Fin.eta]
+  simp only [Fin.eta]
   ring
 
 private theorem scalarEP_injective (S : Finset ℂ) (D : ℕ) (a b : ℝ) (hab : a < b) (v : ↥S × Fin D → ℂ)
@@ -2843,7 +2849,7 @@ private theorem scalarEP_injective (S : Finset ℂ) (D : ℕ) (a b : ℝ) (hab :
   funext p
   have h := hkill p.1 p.1.2 p.2 p.2.2
   rw [hcv p.1 p.1.2 p.2 p.2.2] at h
-  simpa using h
+  exact h
 
 private theorem exists_extraction_const (S : Finset ℂ) (D : ℕ) (a b : ℝ) (hab : a < b) :
     ∃ W : ℝ, 0 ≤ W ∧ ∀ (v : ↥S × Fin D → ℂ) (G : ℝ), 0 ≤ G →
@@ -2898,7 +2904,7 @@ private theorem exists_extraction (S : Finset ℂ) (D : ℕ) (a b : ℝ) (hab : 
     rw [map_sum, ← Fin.sum_univ_eq_sum_range]
     refine Finset.sum_congr rfl fun j' _ => ?_
     rw [map_smul, smul_eq_mul]
-    simp only [hvdef]
+    simp only
     ring
   have hbound : ∀ t ∈ Set.Icc a b, ‖scalarEP S D v t‖ ≤ ‖ℓ‖ * G := by
     intro t ht
@@ -2969,7 +2975,7 @@ private theorem norm_shiftCoef_le (D : ℕ) (T : ℝ) (c : ℂ → ℕ → V) (�
         (pow_le_pow_left₀ (abs_nonneg T) (by linarith [abs_nonneg T]) _).trans
           (pow_le_pow_right₀ (by linarith [abs_nonneg T]) (by omega))
       have h3 := hc j hjD
-      have h4 : (μ * T).re = μ.re * T := by simp [Complex.mul_re]
+      have h4 : (μ * T).re = μ.re * T := by simp
       rw [h4]
       exact mul_le_mul (mul_le_mul (mul_le_mul h1 h2 (by positivity) (by positivity)) le_rfl
         (by positivity) (by positivity)) h3 (norm_nonneg _) (by positivity)
@@ -3344,7 +3350,7 @@ private theorem corner_oneSided
     have hn : ‖(Complex.exp (μ * (Real.log y)) * ((Real.log y) : ℂ) ^ j) • ci μ j‖
         = Real.exp (μ.re * (Real.log y)) * |(Real.log y)| ^ j * ‖ci μ j‖ := by
       rw [norm_smul, norm_mul, Complex.norm_exp, norm_pow, Complex.norm_real, Real.norm_eq_abs]
-      simp [Complex.mul_re]
+      simp
     have hlyj : |(Real.log y)| ^ j ≤ CL * Real.exp (-η * (Real.log y)) := by
       refine (abs_pow_le_factorial_div_mul_exp η hη0 j (Real.log y) hly0).trans
         (mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le)
@@ -3513,7 +3519,7 @@ private theorem polyBound_le_prod_mul_pow (K : ℝ) (hK : 0 ≤ K) :
   | lam :: S => by
       have ih := polyBound_le_prod_mul_pow K hK S
       have h0 := polyBound_nonneg K hK S
-      simp only [polyBound, List.map_cons, List.prod_cons, List.length_cons, pow_succ] at ih h0 ⊢
+      simp only [polyBound, List.map_cons, List.prod_cons, List.length_cons] at ih h0 ⊢
       have h1 : K + ‖lam‖ ≤ (1 + ‖lam‖) * (1 + K) := by nlinarith [norm_nonneg lam]
       have h2 : 0 ≤ (1 + ‖lam‖) * (1 + K) := by positivity
       calc (K + ‖lam‖) * (S.map fun lam => K + ‖lam‖).prod
@@ -3565,7 +3571,7 @@ private theorem exists_EP_add_remainder_param_bound (lam : ℂ) (S : Finset ℂ)
   have hbb : ∀ x, ∀ μ ∈ S, ∀ j, ‖b μ j x‖ ≤ Cp * Cc * Bsc x := by
     intro x μ hμ j
     have := hCp (fun ν i => c ν i x) (Cc * Bsc x) (mul_nonneg hCc (hB0 x)) (fun ν hν i => hcb x ν hν i) μ hμ j
-    simpa [hb, mul_assoc] using this
+    simpa [mul_assoc] using this
   have hbsol : ∀ x t, HasDerivAt (EP S (D + 1) (fun μ j => b μ j x))
       (lam • EP S (D + 1) (fun μ j => b μ j x) t + EP S D (fun μ j => c μ j x) t) t :=
     fun x t => hasDerivAt_EP_pcoef lam S D (fun ν i => c ν i x) t
@@ -3756,11 +3762,11 @@ private theorem exists_vectorPeel_paramM_drop_bound (R : List ℂ) (β : ℝ) (h
     have h1 : Cn + Qn * Cc ≤ (Kn + Pn) * (1 + K) ^ R.length * (Cc + Cx + G) := by
       have : Qn * Cc ≤ Pn * (1 + K) ^ R.length * (Cc + Cx + G) :=
         mul_le_mul hQnb (by linarith) hCc (by positivity)
-      rw [hCn]; nlinarith
+      rw [hCn]; linarith
     have h2 : Qn * Cx ≤ Pn * (1 + K) ^ R.length * (Cc + Cx + G) := mul_le_mul hQnb (by linarith) hCx (by positivity)
     have h3 : Cn + Qn * G ≤ (Kn + Pn) * (1 + K) ^ R.length * (Cc + Cx + G) := by
       have : Qn * G ≤ Pn * (1 + K) ^ R.length * (Cc + Cx + G) := mul_le_mul hQnb (by linarith) hG (by positivity)
-      rw [hCn]; nlinarith
+      rw [hCn]; linarith
     have hle : Cp * (Cn + Qn * Cc) + Qn * Cx + T.card * (Cp * (Cn + Qn * Cc)) + (Cn + Qn * G) / |lam.re - β| ≤
         (Cp * (Kn + Pn) * (1 + T.card) + Pn + (Kn + Pn) / |lam.re - β|) * (1 + K) ^ R.length * (Cc + Cx + G) := by
       calc Cp * (Cn + Qn * Cc) + Qn * Cx + T.card * (Cp * (Cn + Qn * Cc)) + (Cn + Qn * G) / |lam.re - β|
@@ -3797,7 +3803,7 @@ private theorem exists_vectorPeel_paramM_drop_bound (R : List ℂ) (β : ℝ) (h
             = EP T (D + n) (fun μ j => cn μ j x) t + EP T D (fun μ j => q x (c μ j x)) t := by
           rw [hcf, EP_add, EP_pad]
         rw [map_add, map_add, hMq, clm_EP, hEP]
-        simp only [hρf, hf]
+        simp only [hρf]
         abel
       rw [← hval]
       exact h1
@@ -3908,7 +3914,7 @@ private theorem exists_levels_paramM_bound (R : List ℂ) (d : ℕ) (m β₀ : �
     have hpeel := hpeelF 0 1 (d * L) K le_rfl zero_le_one (by positivity) hK
     have hle : Kp * (1 + K) ^ R.length * (0 + 1 + d * L) ≤
         Kp * (1 + d) * (1 + K) ^ ((0 + 1) * R.length) * (1 + L) ^ (0 + 1) := by
-      have h : (0 : ℝ) + 1 + d * L ≤ (1 + d) * (1 + L) := by nlinarith [(Nat.cast_nonneg d : (0 : ℝ) ≤ d)]
+      have h : (0 : ℝ) + 1 + d * L ≤ (1 + d) * (1 + L) := by linarith [(Nat.cast_nonneg d : (0 : ℝ) ≤ d)]
       calc Kp * (1 + K) ^ R.length * (0 + 1 + d * L) ≤ Kp * (1 + K) ^ R.length * ((1 + d) * (1 + L)) :=
             mul_le_mul_of_nonneg_left h (by positivity)
         _ = Kp * (1 + d) * (1 + K) ^ ((0 + 1) * R.length) * (1 + L) ^ (0 + 1) := by
@@ -3959,7 +3965,7 @@ private theorem exists_levels_paramM_bound (R : List ℂ) (d : ℕ) (m β₀ : �
       have hb : (0 : ℝ) ≤ (1 + K) ^ ((N + 1) * R.length) * (1 + L) ^ (N + 1) * L := by positivity
       have h : d * L * κN + 1 + d * L * κN ≤
           (2 * d * KN + 1) * ((1 + K) ^ ((N + 1) * R.length) * ((1 + L) ^ (N + 1) * (1 + L))) := by
-        rw [hκNdef]; nlinarith [ha, hb, hXY]
+        rw [hκNdef]; linarith [ha, hb, hXY]
       calc Kp * (1 + K) ^ R.length * (d * L * κN + 1 + d * L * κN)
           ≤ Kp * (1 + K) ^ R.length *
             ((2 * d * KN + 1) * ((1 + K) ^ ((N + 1) * R.length) * ((1 + L) ^ (N + 1) * (1 + L)))) :=
@@ -3976,7 +3982,7 @@ private theorem exists_levels_paramM_bound (R : List ℂ) (d : ℕ) (m β₀ : �
       intro x μ _ j
       have h := norm_tailCoef_le R d N (A x) L hL (hA x) (fun ν i => cN ν i x) (κN * Bsc x)
         (mul_nonneg hκN (hB0 x)) (fun ν hν i => hcNb x ν hν i) μ j
-      simpa [hcF, mul_assoc] using h
+      simpa [mul_assoc] using h
     set ρf : P → ℝ → W :=
       fun x t => ∑ k : Fin d, Complex.exp ((((k : ℕ) + 1 : ℕ) : ℂ) * t) • A x k (ρN x t) with hρf
     have hρfc : ContinuousOn (fun w : P × ℝ => ρf w.1 w.2) (Set.univ ×ˢ Set.Iic 0) :=
@@ -4111,7 +4117,7 @@ private theorem exists_shiftedExponents_expansion_bound
       rw [← hκdef, hL'L]
       calc Kc * (1 + r * L) ^ D * (1 + L) ^ (N + 1) ≤ Kc * ((1 + r) * (1 + L)) ^ D * (1 + L) ^ (N + 1) := by
             gcongr
-            nlinarith [(Nat.cast_nonneg r : (0 : ℝ) ≤ r)]
+            linarith [(Nat.cast_nonneg r : (0 : ℝ) ≤ r)]
         _ = Kc * (1 + r) ^ D * (1 + L) ^ (D + (N + 1)) := by rw [mul_pow, pow_add]; ring
     calc κ * (1 + Cmv) + κ = κ * (2 + Cmv) := by ring
       _ ≤ Kc * (1 + r) ^ D * (1 + L) ^ (D + (N + 1)) * (2 + Cmv) := mul_le_mul_of_nonneg_right h1 (by positivity)
@@ -4198,7 +4204,7 @@ private theorem exists_shiftedExponents_expansion_bound
       calc ‖c μ j p‖ ≤ κ * B p := hcb p μ hμT j
         _ ≤ (κ * (1 + Cmv) + κ) * B p := by
             refine mul_le_mul_of_nonneg_right ?_ hBp
-            nlinarith [mul_nonneg hκ hCmv0]
+            linarith [mul_nonneg hκ hCmv0]
     · rw [hcout]
       simp only [if_neg h, norm_zero]
       positivity

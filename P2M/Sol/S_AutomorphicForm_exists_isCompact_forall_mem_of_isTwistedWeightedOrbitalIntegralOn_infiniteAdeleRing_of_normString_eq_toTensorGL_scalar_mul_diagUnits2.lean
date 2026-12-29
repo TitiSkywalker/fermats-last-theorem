@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_forall_mem_of_isTwistedWeightedOrbitalIntegralOn_infiniteAdeleRing_of_normString_eq_toTensorGL_scalar_mul_diagUnits2
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ theorem continuous_P [TopologicalSpace A] [IsTopologicalRing A] [FiniteDimension
     | zero => exact continuous_id
     | succ k ih => simp only [Function.iterate_succ_apply']; exact hσ.comp ih
   induction n with
-  | zero => simp only [P, List.range_zero, List.map_nil, List.prod_nil]; exact continuous_const
+  | zero => simp only [P, List.range_zero, List.prod_nil]; exact continuous_const
   | succ n ih => simp only [P_succ]; exact ih.mul (hit n)
 
 end sigma
@@ -146,7 +152,7 @@ theorem det_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
       Matrix.scalar (Fin 2) (b : R) := rfl
   rw [Units.val_mul, Matrix.det_mul, h, Matrix.scalar_apply, Matrix.det_diagonal, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     Matrix.det_fin_two]
-  simp [Fin.prod_univ_two]
+  simp
 
 theorem det_inv_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
     (((Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 a 1)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det =
@@ -160,7 +166,7 @@ theorem det_inv_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
       rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
         Units.val_one]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     rw [hd]
 
     apply Units.ext
@@ -200,7 +206,7 @@ theorem isCompact_sq_preimage_pi (K : Type) [Field K] [NumberField K] (C : Set (
     exact isCompact_sq_preimage _ (hC.image (continuous_apply w))
   refine (isCompact_univ_pi hw).of_isClosed_subset hcl ?_
   intro x hx
-  simp only [Set.mem_univ_pi, Set.mem_setOf_eq]
+  simp only [Set.mem_univ_pi]
   intro w
   exact ⟨x ^ 2, hx, by rfl⟩
 

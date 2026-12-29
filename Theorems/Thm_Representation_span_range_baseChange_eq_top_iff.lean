@@ -1,7 +1,13 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import P2M.Util
-import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
+module
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import P2M.Util
+public import P2M.Sol.S_Representation_span_range_baseChange_eq_top_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Module LinearMap
 theorem Representation.span_range_baseChange_eq_top_iff

@@ -1,25 +1,28 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Theorems.Thm_PDivisibleGroup_surjective_and_finrank_and_ker_tensorProduct_map_transition
-import Theorems.Thm_PDivisibleGroup_exists_linearMap_tateModule_injective_of_surjective_comp_transition
-import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
-import Theorems.Thm_PDivisibleGroup_exists_tateModule_apply_eq_and_apply_eq_zero_iff_and_free_finrank_of_natCard_point_eq
-import Theorems.Thm_PDivisibleGroup_tateModule_induced_mem_and_comm_and_add_and_comp
-import Theorems.Thm_PDivisibleGroup_eq_of_forall_point_toAlgHom_apply_eq
-import Theorems.Thm_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
-import Theorems.Thm_PDivisibleGroup_exists_pDivisibleGroup_surjective_bijective_tensorProduct_of_comp_eq_self
-import Theorems.Thm_HopfAlgebra_exists_split_idempotent_bijective_tensorProduct_isReduced_cartierDual_of_cartierDualMap_eq_frobenius_conv_verschiebung
-import Theorems.Thm_PDivisibleGroup_forall_exists_bijective_tensorProduct_isReduced_cartierDual_of_level_one_zmodp
-import Theorems.Thm_PDivisibleGroup_CartierDuality_pair_eq_one_of_forall_valuation_sub_counit_lt_one_of_bijective_tensorProduct_isReduced
-import Theorems.Thm_PDivisibleGroup_CartierDuality_tateModuleRep_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_of_forall_pair_eq_one
-import Theorems.Thm_PDivisibleGroup_forall_mem_adjoin_tateModule_apply_mem_and_comp_tateModuleRep_eq
-import Theorems.Thm_PDivisibleGroup_exists_submodule_tateModule_reduction_and_rep_sub_mem_of_mem_inertiaSubgroupIn
-import Theorems.Thm_PDivisibleGroup_exists_isCartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Theorems.Thm_PDivisibleGroup_surjective_and_finrank_and_ker_tensorProduct_map_transition
+public import Theorems.Thm_PDivisibleGroup_exists_linearMap_tateModule_injective_of_surjective_comp_transition
+public import Theorems.Thm_PDivisibleGroup_finite_point_and_natCard_point_eq_pow
+public import Theorems.Thm_PDivisibleGroup_exists_tateModule_apply_eq_and_apply_eq_zero_iff_and_free_finrank_of_natCard_point_eq
+public import Theorems.Thm_PDivisibleGroup_tateModule_induced_mem_and_comm_and_add_and_comp
+public import Theorems.Thm_PDivisibleGroup_eq_of_forall_point_toAlgHom_apply_eq
+public import Theorems.Thm_exists_idempotent_mul_eq_and_pow_mul_sub_mem_of_moduleFinite_padicInt
+public import Theorems.Thm_PDivisibleGroup_exists_pDivisibleGroup_surjective_bijective_tensorProduct_of_comp_eq_self
+public import Theorems.Thm_HopfAlgebra_exists_split_idempotent_bijective_tensorProduct_isReduced_cartierDual_of_cartierDualMap_eq_frobenius_conv_verschiebung
+public import Theorems.Thm_PDivisibleGroup_forall_exists_bijective_tensorProduct_isReduced_cartierDual_of_level_one_zmodp
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_pair_eq_one_of_forall_valuation_sub_counit_lt_one_of_bijective_tensorProduct_isReduced
+public import Theorems.Thm_PDivisibleGroup_CartierDuality_tateModuleRep_eq_cyclotomicCharacter_smul_of_mem_inertiaSubgroupIn_of_forall_pair_eq_one
+public import Theorems.Thm_PDivisibleGroup_forall_mem_adjoin_tateModule_apply_mem_and_comp_tateModuleRep_eq
+public import Theorems.Thm_PDivisibleGroup_exists_isCartierDual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_exists_rep_pow_sub_smul_eq_cyclotomicCharacter_smul_of_reduction_pow_eq_frobenius_conv_verschiebung
 attribute [-instance] HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra Deformation.TruncWitt.instSubsingleton Deformation.DieudonneModule.instInhabited Deformation.wittHomShiftLE_directedSystem Deformation.DieudonneModule.instAddCommGroup HopfAlgebra.IsHopfTower.refl CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup
 attribute [-instance] CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
@@ -31,6 +34,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -368,13 +372,13 @@ theorem S42SLP.exists_bijective_of_two_splittings
   classical
 
   have hσπ' : ∀ a : A, σ (π a) = ε a := fun a => by
-    have := AlgHom.congr_fun hσπ a; simpa using this
+    have := AlgHom.congr_fun hσπ a; exact this
   have hπσ' : ∀ a₁ : A₁, π (σ a₁) = a₁ := fun a₁ => by
     have := AlgHom.congr_fun hπσ a₁; simpa using this
   have hqi' : ∀ c : C, q (i c) = c := fun c => by
     have := DFunLike.congr_fun hqi c; simpa using this
   have hiq' : ∀ w : ZMod p ⊗[O] A, i (q w) = Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) ε w :=
-    fun w => by have := DFunLike.congr_fun hiq w; simpa using this
+    fun w => by have := DFunLike.congr_fun hiq w; exact this
 
   let lam : C →ₐc[ZMod p] ZMod p ⊗[O] A₁ := (Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) π).comp i
   let mu : ZMod p ⊗[O] A₁ → C := fun z => q (Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) σ z)
@@ -787,7 +791,7 @@ theorem solution
     have hL := S42SLP.level_eq_of_induced_eq p hinj H hlift' 1 _ _ hind hI5
     intro v
     have := congrArg WithConv.toConv (hL v)
-    simpa only [WithConv.toConv_ofConv] using this
+    simpa only using this
 
   let h₁ : ℕ := Module.finrank ℤ_[p] (LinearMap.range eT)
   let h₂ : ℕ := Module.finrank ℤ_[p] (LinearMap.range (1 - eT))
@@ -820,7 +824,7 @@ theorem solution
       show Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) (ε 1 : H.level 1 →ₐ[O] H.level 1)
           (Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) (ε 1 : H.level 1 →ₐ[O] H.level 1) (a ⊗ₜ[O] b)) =
         Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) (ε 1 : H.level 1 →ₐ[O] H.level 1) (a ⊗ₜ[O] b)
-      simp only [Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
+      simp only [Algebra.TensorProduct.map_tmul]
       congr 1
       exact DFunLike.congr_fun (hε 1) b
     | add x y hx hy => rw [map_add, map_add, hx, hy]
@@ -836,7 +840,7 @@ theorem solution
       intro x m w f hf
       rw [pow_zero]
       have h__af := hI5 x m w f hf
-      simp only [pow_zero] at h__af
+      simp only at h__af
       exact h__af
     | succ n ih =>
       have := hI4 (fun w => (u w : H.level w →ₐ[O] H.level w)) (fun w => (u w : H.level w →ₐ[O] H.level w) ^ n) U (U ^ n) hU ih
@@ -853,7 +857,7 @@ theorem solution
       have h2 : e = ⟨U, Algebra.self_mem_adjoin_singleton ℤ_[p] U⟩ ^ n * (b ^ n * e) := by
         rw [← mul_assoc, ← mul_pow, h1]
       have h3 := congrArg (fun z : ↥Aadj => (z : Module.End ℤ_[p] (TateModule p (H.Points (AlgebraicClosure ℚ))))) h2
-      simp only [Subalgebra.coe_mul, Subalgebra.coe_pow] at h3
+      simp only [Subalgebra.coe_mul] at h3
       rw [← Module.End.mul_eq_comp]
       exact h3
     obtain ⟨β, -, hβind⟩ := S42SLP.exists_bialgHom_family_of_mem_adjoin p P H S hS u hu U hU _ (b ^ n * e).2
@@ -929,7 +933,7 @@ theorem solution
     have hcomm : eT * (U ^ N) = (U ^ N) * eT := by
       have := congrArg (fun z : ↥Aadj => (z : Module.End ℤ_[p] (TateModule p (H.Points (AlgebraicClosure ℚ)))))
         (mul_comm e (⟨U, Algebra.self_mem_adjoin_singleton ℤ_[p] U⟩ ^ N))
-      simp only [Subalgebra.coe_mul, Subalgebra.coe_pow] at this
+      simp only [Subalgebra.coe_mul] at this
       exact this
     have h2 := congrArg (fun z : ↥Aadj => (z : Module.End ℤ_[p] (TateModule p (H.Points (AlgebraicClosure ℚ)))) y) hc
     simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, AddSubgroupClass.coe_sub,

@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-import Theorems.Thm_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+public import Theorems.Thm_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isFinite_of_isProper_of_finite_setOf_comp_eq
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem solution
       rw [Scheme.Pullback.range_fst]
       congr 1
       ext z
-      simp only [Set.mem_singleton_iff, Set.mem_range]
+      simp only [Set.mem_singleton_iff]
       constructor
       · intro hz; rw [hz]; exact ⟨IsLocalRing.closedPoint k, pointOfClosedPoint_apply πX x hx _⟩
       · rintro ⟨a, rfl⟩; exact pointOfClosedPoint_apply πX x hx a

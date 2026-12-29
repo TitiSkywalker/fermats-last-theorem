@@ -1,8 +1,14 @@
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import Mathlib.RingTheory.Noetherian.Basic
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_AffSES_injective_inc_HSuccMap_of_forall_subsingleton_HSucc_of_surjective_proj_H0Map
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_AffSES_injective_inc_HSuccMap_of_forall_subsingleton_HSucc_of_surjective_proj_H0Map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry
 

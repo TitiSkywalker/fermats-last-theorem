@@ -1,9 +1,15 @@
-import Definitions.Def_AutomorphicForm_WeylSelectors
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_EtaFamily
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WeylIntegrable_norm_apply_weyl_unipotent_le_uniform
+module
+public import Definitions.Def_AutomorphicForm_WeylSelectors
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WeylIntegrable_norm_apply_weyl_unipotent_le_uniform
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

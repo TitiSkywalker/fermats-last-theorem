@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import P2M.Util
-import P2M.Sol.S_CuspForm_atkinLehnerLin_heckeULin
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import P2M.Sol.S_CuspForm_atkinLehnerLin_heckeULin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CuspForm.atkinLehnerLin_heckeULin {M q : ℕ} [NeZero M] (A : ModularForm.AtkinLehnerDatum M q) (hq : q.Prime)
     {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ℓ ∣ M) (hne : ℓ ≠ q) (f : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :

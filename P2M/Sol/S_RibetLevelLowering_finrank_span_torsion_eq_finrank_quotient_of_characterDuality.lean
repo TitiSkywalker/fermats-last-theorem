@@ -1,9 +1,16 @@
-import Mathlib
-import Definitions.Def_HeckeGalois_EichlerShimura
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetLevelLowering_finrank_span_torsion_eq_finrank_quotient_of_characterDuality
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -282,5 +289,4 @@ theorem solution
     Module.finrank (HeckeAlg ⧸ 𝔪)
         ↥(Submodule.span (HeckeAlg ⧸ 𝔪)
           ((Subtype.val : ↥(heckeTorsion J 𝔪) → J) ⁻¹' (𝒯 : Set J))) =
-      Module.finrank (HeckeAlg ⧸ 𝔪) (L ⧸ (𝔪 • (⊤ : Submodule HeckeAlg L))) := by
-  exact RibetLevelLowering.finrank_span_torsion_eq_finrank_quotient_of_characterDuality 𝒯 𝔪 hp hpm hμ ε hε
+      Module.finrank (HeckeAlg ⧸ 𝔪) (L ⧸ (𝔪 • (⊤ : Submodule HeckeAlg L))) := RibetLevelLowering.finrank_span_torsion_eq_finrank_quotient_of_characterDuality 𝒯 𝔪 hp hpm hμ ε hε

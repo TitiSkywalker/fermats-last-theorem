@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_finrank_eq_natCard_sections_of_isFinite_of_isReduced_of_isAlgClosed
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem natCard_sections_eq_natCard_algHom {C : Scheme.{u}} (z : C ⟶ Spec (Com
       have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
       have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
         ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
+      simpa using h2
     apply Subtype.ext
     have hx := Scheme.isoSpec_hom_naturality x.1
     have hy := Scheme.isoSpec_hom_naturality y.1
@@ -142,5 +147,4 @@ end RANKFIN
 theorem solution
     {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
     [IsFinite f] [IsReduced X] (s : ↥(Spec (CommRingCat.of k))) :
-    f.finrank s = Nat.card {x : Spec (CommRingCat.of k) ⟶ X // x ≫ f = 𝟙 (Spec (CommRingCat.of k))} := by
-  exact RANKFIN.finrank_eq_natCard_sections f s
+    f.finrank s = Nat.card {x : Spec (CommRingCat.of k) ⟶ X // x ≫ f = 𝟙 (Spec (CommRingCat.of k))} := RANKFIN.finrank_eq_natCard_sections f s

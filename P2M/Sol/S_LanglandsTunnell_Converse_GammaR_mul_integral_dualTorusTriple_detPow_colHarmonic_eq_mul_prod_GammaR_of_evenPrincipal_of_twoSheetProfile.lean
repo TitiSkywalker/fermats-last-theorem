@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_GammaR_mul_integral_dualTorusTriple_detPow_colHarmonic_eq_mul_prod_GammaR_of_evenPrincipal_of_twoSheetProfile
 
 set_option autoImplicit false
@@ -349,13 +353,13 @@ theorem four_point (W DW : ℝ → ℂ) (a : ℝ) (ha1 : a = -1) (u₀ cP c₂ :
   simp only [Fk, comm, bfac, abs_neg, neg_neg, even_two, Even.neg_pow]
   rw [sc_pp a₀ (n : ZMod 2) hT hQ, sc_pn a₀ (n : ZMod 2) hT hQ, sc_np a₀ (n : ZMod 2) hT hQ, sc_nn a₀ (n : ZMod 2) hT hQ]
   simp only [quasiChar_zero_of_pos 1 hT, quasiChar_zero_of_neg 1 (neg_neg_of_pos hT), val_one_zmod2,
-    pow_one, abs_of_pos hT, e1, e2, e3]
+    abs_of_pos hT, e1, e2, e3]
   rcases hδ with rfl | rfl
-  · simp only [pow_zero, mul_one, if_true]
+  · simp only [pow_zero, if_true]
     rw [ha1]
     push_cast
     ring
-  · simp only [pow_one, if_false, one_ne_zero]
+  · simp only [pow_one, if_false]
     rw [ha1]
     push_cast
     field_simp
@@ -414,7 +418,7 @@ theorem piece_eq (ν₁ ν₂ q₁ q₂ u₀ cP c₂ s : ℂ) (a : ℝ) (ha1 : a
     have eQ : ((Q : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 2 - ((0 : ℕ) : ℂ))) = (Q : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 1) * (Q : ℂ)⁻¹ := by
       rw [show u₀ + cP + c₂ - 2 * s - 2 - ((0 : ℕ) : ℂ) = (u₀ + cP + c₂ - 2 * s - 1) + (-1) by push_cast; ring,
         cpow_ofReal_add hQ, cpow_neg_one]
-    simp only [rowInt, MCG4, comm, bfac, if_true, abs_of_pos hT, abs_of_pos hQ, eT, ep, eQ, ea, ea']
+    simp only [rowInt, MCG4, comm, bfac, abs_of_pos hT, abs_of_pos hQ, eT, ep, eQ, ea, ea']
     push_cast
     field_simp
   · have ep : ((p : ℂ) ^ (u₀ - c₂ - 1 - ((1 : ℕ) : ℂ))) = (p : ℂ) ^ (u₀ - c₂ - 3) * (p : ℂ) := by
@@ -423,7 +427,7 @@ theorem piece_eq (ν₁ ν₂ q₁ q₂ u₀ cP c₂ s : ℂ) (a : ℝ) (ha1 : a
         (Q : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 1) * ((Q : ℂ)⁻¹ * (Q : ℂ)⁻¹) := by
       rw [show u₀ + cP + c₂ - 2 * s - 2 - ((1 : ℕ) : ℂ) = (u₀ + cP + c₂ - 2 * s - 1) + ((-1) + (-1)) by push_cast; ring,
         cpow_ofReal_add hQ, cpow_ofReal_add hQ, cpow_neg_one]
-    simp only [rowInt, MCG4, comm, bfac, one_ne_zero, if_false, abs_of_pos hT, abs_of_pos hQ, eT, ep, eQ, ea, ea']
+    simp only [rowInt, MCG4, comm, bfac, if_false, abs_of_pos hT, abs_of_pos hQ, eT, ep, eQ, ea, ea']
     push_cast
     field_simp
 
@@ -465,7 +469,7 @@ theorem re_pos_of_norm_lt3 (s x y z : ℂ) (h : ‖x‖ + ‖y‖ + ‖z‖ < s.
   have hx := (abs_le.1 (Complex.abs_re_le_norm x)).2
   have hy := (abs_le.1 (Complex.abs_re_le_norm y)).2
   have hz := (abs_le.1 (Complex.abs_re_le_norm z)).1
-  simp only [sub_re, add_re, one_div, inv_re, re_ofNat, normSq_ofNat]
+  simp only [sub_re, add_re, one_div, inv_re, normSq_ofNat]
   norm_num
   linarith
 
@@ -614,13 +618,13 @@ theorem dualEvalZeroW1
       have b₆ := (abs_le.1 (Complex.abs_re_le_norm P₂.centralExponent)).2
       have : ‖cP‖ ≤ ‖ν₁‖ + ‖ν₂‖ := by rw [hcP]; exact norm_add_le _ _
       have : ‖P₂.centralExponent‖ ≤ ‖u₁‖ + ‖u₂‖ := by rw [hc2]; exact norm_add_le _ _
-      simp only [add_re, sub_re, mul_re, re_ofNat, im_ofNat, natCast_re, one_re, zero_mul, sub_zero]
+      simp only [add_re, sub_re, mul_re, re_ofNat, im_ofNat, natCast_re, one_re, sub_zero]
       push_cast
       linarith))
   by_cases hK0 : Kc = 0
   · rw [hK0, zero_mul, mul_zero, hKc.symm.trans hK0 |> fun h => show ρ = 0 by
         rcases hδ with rfl | rfl <;> rcases neg_one_pow_val_cases b with e | e <;>
-          simp [e] at h <;> simpa using h]
+          simp [e] at h <;> exact h]
     ring
   have hIrow : Integrable (fun z : ℝ × ℝ × ℝ =>
       rowInt ν₁ ν₂ q₁ q₂ (s - 1 / 2 - cP - P₂.centralExponent) (u₀ - P₂.centralExponent - 1 - δ)
@@ -686,5 +690,4 @@ theorem solution
           ((Complex.Gammaℝ (s + 1 / 2 + ((-ν₁ + -u₁) + signShift (b + c₁))) *
             Complex.Gammaℝ (s + 1 / 2 + ((-ν₂ + -u₁) + signShift (b + c₁)))) *
             (Complex.Gammaℝ (s + 1 / 2 + ((-ν₁ + -u₂) + signShift (b + c₂))) *
-              Complex.Gammaℝ (s + 1 / 2 + ((-ν₂ + -u₂) + signShift (b + c₂)))))) := by
-  exact KcDualEvalZeroW1.dualEvalZeroW1 ν₁ ν₂ b W hWc hWpar hW u₁ u₂ c₁ c₂ hc D hP₂ ρ hρ a ha1 u₀ cP hcP a₀ sP hsP n hn δ hδ hδpar
+              Complex.Gammaℝ (s + 1 / 2 + ((-ν₂ + -u₂) + signShift (b + c₂)))))) := KcDualEvalZeroW1.dualEvalZeroW1 ν₁ ν₂ b W hWc hWpar hW u₁ u₂ c₁ c₂ hc D hP₂ ρ hρ a ha1 u₀ cP hcP a₀ sP hsP n hn δ hδ hδpar

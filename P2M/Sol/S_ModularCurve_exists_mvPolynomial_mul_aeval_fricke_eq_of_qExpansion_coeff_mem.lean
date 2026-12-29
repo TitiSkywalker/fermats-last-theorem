@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_frickeFunction_intBaseChange
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_levelN_structure_package
+public import Theorems.Thm_WLight_exists_levelFraction_of_stable_family
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_frickeFunction_intBaseChange
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mvPolynomial_mul_aeval_fricke_eq_of_qExpansion_coeff_mem
 
 set_option autoImplicit false
@@ -87,7 +92,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N : ℕ) [NeZero N]
@@ -143,7 +148,7 @@ theorem qExpansion_disc_rat_one (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (Δ : ℍ
   have hfun : (Δ : ℍ → ℂ) = ⇑((1728 : ℂ)⁻¹ • (A - B)) := by
     funext z
     rw [discriminant_eq_E₄_cube_sub_E₆_sq, IsGLPos.smul_apply, sub_apply]
-    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply, smul_eq_mul]
+    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply]
     ring
   have h4 : ∀ n, ∃ r : ℚ, (qExpansion 1 (E₄ : ℍ → ℂ)).coeff n = (r : ℂ) := by
     intro n
@@ -223,7 +228,7 @@ theorem RatAt.succ {m : ℕ} {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K (
 theorem RatAt.of_le {m m' : ℕ} (hm : m ≤ m') {g : ℍ → ℂ} (h : RatAt N K m g) : RatAt N K m' g := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact (ih (Nat.le_add_right m d)).succ
 
 end Width
@@ -484,14 +489,14 @@ theorem main (N : ℕ) [NeZero N] (X : FD N) (K : IntermediateField ℚ ℂ) (hK
       convert this using 2
       ext
       rw [UpperHalfPlane.modular_T_zpow_smul]
-      simp [add_comm, UpperHalfPlane.coe_vadd]
+      simp [add_comm]
     · push Not at hw
       have : im (w + N) ≤ 0 := by simpa using hw
       simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
   have hrat : RatAt N (kN N) m G :=
     { mdiff := hG
       periodic := periodic_mul hperG (periodic_pow (periodic_ofComplex_natCast periodic_disc_one N) m)
-      bdd := by simpa [cw] using hbd 1
+      bdd := by simpa using hbd 1
       mem := hcoeff }
   obtain ⟨P, Q, hQ, hGQ⟩ := descent X hG hinv (fun α => hbd α) hrat
   exact ⟨P, Q, hQ, hGQ⟩

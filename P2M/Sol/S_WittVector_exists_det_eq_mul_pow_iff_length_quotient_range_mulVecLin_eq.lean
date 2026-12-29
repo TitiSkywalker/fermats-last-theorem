@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_det_eq_mul_pow_iff_length_quotient_range_mulVecLin_eq
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem length_quotient_range_mulVecLin_eq_top (A : Matrix ι ι R) (hA : A.det 
   let φ : (ι → R) →ₗ[R] R :=
     { toFun := fun v => w ⬝ᵥ v
       map_add' := fun x y => dotProduct_add w x y
-      map_smul' := fun r x => by simp [dotProduct_smul] }
+      map_smul' := fun r x => by simp }
   have hφ : ∀ v, φ v = w ⬝ᵥ v := fun _ => rfl
   have hφN : LinearMap.range A.mulVecLin ≤ LinearMap.ker φ := by
     rintro _ ⟨v, rfl⟩
@@ -124,7 +130,7 @@ theorem length_quotient_range_mulVecLin_eq_ord (A : Matrix ι ι R) (hA : A.det 
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro v hv
     by_contra hv0
-    exact hA (Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv0, by simpa using hv⟩)
+    exact hA (Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv0, hv⟩)
   have hrank : Module.finrank R (LinearMap.range A.mulVecLin) = Module.finrank R (ι → R) :=
     LinearMap.finrank_range_of_inj hinj
   let b : Basis ι R (ι → R) := Pi.basisFun R ι

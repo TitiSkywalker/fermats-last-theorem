@@ -1,14 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mul_eq_natCast_smul_of_dvd_nrd_of_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import P2M.Util
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mul_eq_natCast_smul_of_dvd_nrd_of_dvd_nrd_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_smul_latt_lattLev_atkinLehnerQuotient_of_pointEquiv
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -25,7 +28,7 @@ theorem mapPt_comp {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {h : (φ ≫ ψ) ≫ f'' = f} {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 variable {a b : ℚ}
 
@@ -50,7 +53,7 @@ theorem mulVec_coe (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) 
     rw [← ι.commutes r]; rfl
   rw [this, Algebra.algebraMap_eq_smul_one]
   rw [show ((r • (1 : Matrix (Fin 2) (Fin 2) ℝ)).map (algebraMap ℝ ℂ)) = ((r : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) from by
-    ext i j; simp [Matrix.one_apply, Matrix.smul_apply]; split_ifs <;> simp]
+    ext i j; simp [Matrix.one_apply]; split_ifs <;> simp]
   rw [Matrix.smul_mulVec, Matrix.one_mulVec]
 
 theorem not_forall_smul_mem (L : Submodule ℤ (Fin 2 → ℂ)) (b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ))
@@ -78,13 +81,13 @@ theorem qmPeriodMap_injective (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (F
   have hrow : ∀ i : Fin 2, ((ι z) i 0 : ℂ) * (τ : ℂ) + ((ι z) i 1 : ℂ) = 0 := by
     intro i
     have := congrFun hz i
-    simpa [qmPeriodMap_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using this
   have him : (τ : ℂ).im ≠ 0 := τ.im_pos.ne'
   ext i j
   have h := hrow i
   have h1 : (ι z) i 0 = 0 := by
     have := congrArg Complex.im h
-    simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
+    simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_im, zero_mul, add_zero,
       Complex.zero_im] at this
     exact (mul_eq_zero.1 this).resolve_right him
   have h2 : (ι z) i 1 = 0 := by
@@ -111,7 +114,7 @@ theorem eq_of_relIndex_eq {G : Type*} [AddCommGroup G] {L S M : AddSubgroup G} (
 
 theorem map_toAddSubgroup' {M M' : Type*} [AddCommGroup M] [AddCommGroup M'] (f : M →ₗ[ℤ] M') (S : Submodule ℤ M) :
     (S.map f).toAddSubgroup = S.toAddSubgroup.map f.toAddMonoidHom := by
-  ext x; simp [Submodule.mem_map, AddSubgroup.mem_map]
+  ext x; simp [AddSubgroup.mem_map]
 
 end P4NAL18
 

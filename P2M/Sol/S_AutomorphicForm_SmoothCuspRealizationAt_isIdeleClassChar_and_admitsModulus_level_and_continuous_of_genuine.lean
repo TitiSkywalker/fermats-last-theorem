@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_isIdeleClassChar_and_admitsModulus_level_and_continuous_of_genuine
 
 set_option autoImplicit false
@@ -43,10 +49,8 @@ private theorem globalPoints_scalar (a : Fˣ) :
   ext i j
   by_cases h : i = j
   · subst h
-    simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
-      Matrix.scalar_apply]
-  · simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.GeneralLinearGroup.scalar,
-      Matrix.scalar_apply, Matrix.diagonal_apply_ne _ h]
+    simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.scalar_apply]
+  · simp [globalPoints, centralScalar, Matrix.GeneralLinearGroup.map, Matrix.scalar_apply, Matrix.diagonal_apply_ne _ h]
 
 private theorem isIdeleClassChar (R : SmoothCuspRealizationAt F (blockPins D gen B) Φ) :
     IsIdeleClassChar (𝓞 F) F (fullChar R) := by

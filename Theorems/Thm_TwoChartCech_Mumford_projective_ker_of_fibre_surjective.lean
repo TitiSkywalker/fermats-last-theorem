@@ -1,10 +1,15 @@
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
+module
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.Algebra.Module.Projective
+public import P2M.Util
+public import P2M.Sol.S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
 universe u

@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_mul_theta_eq_theta
 
 set_option autoImplicit false

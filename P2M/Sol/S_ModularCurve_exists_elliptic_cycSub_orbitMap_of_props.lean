@@ -1,19 +1,17 @@
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_CycSubRootBridgeN
-import Definitions.Def_ModularCurve_SpecialisationBridge
-import Definitions.Def_ModularCurve_TatePoint
-import Definitions.Def_HahnSeries_Monodromy
-import Theorems.Thm_ModularCurve_exists_place_of_emb
-import Theorems.Thm_ModularCurve_samePlace_iff_exists_monodromy
-import Theorems.Thm_ModularCurve_natCard_normalized_algHom_jBar_eq_toNat_ord
-import Theorems.Thm_ModularCurve_place_eq_of_induces
-import Theorems.Thm_ModularCurve_exists_emb_equiv_rootsAt
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_B3_specialisationEquivariance_level
-import Mathlib.RingTheory.HahnSeries.PowerSeries
-import Mathlib.SetTheory.Cardinal.Finite
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_ModularCurve_CycSubRootBridgeN
+public import Definitions.Def_ModularCurve_SpecialisationBridge
+public import Theorems.Thm_ModularCurve_exists_place_of_emb
+public import Theorems.Thm_ModularCurve_samePlace_iff_exists_monodromy
+public import Theorems.Thm_ModularCurve_place_eq_of_induces
+public import Theorems.Thm_ModularCurve_exists_emb_equiv_rootsAt
+public import Theorems.Thm_ModularCurve_B3_specialisationEquivariance_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_elliptic_cycSub_orbitMap_of_props
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.cuspCount_one ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar
@@ -196,7 +194,7 @@ theorem ModularCurve.hbeta_of_emd_docks (N : ℕ) [NeZero N] (j₀ : AlgebraicCl
     · intro hHH
       have hw : wOf (Φ.symm H) = wOf (Φ.symm H') := by
         have := congrArg Subtype.val hHH
-        simpa [hf] using this
+        simpa using this
       exact ⟨wOf (Φ.symm H), hwOf _, hw ▸ hwOf _⟩
     · rintro ⟨w, hw, hw'⟩
       apply Subtype.ext
@@ -208,7 +206,7 @@ theorem ModularCurve.hbeta_of_emd_docks (N : ℕ) [NeZero N] (j₀ : AlgebraicCl
       { toFun := fun H => ⟨Φ.symm H.1, by
           have hH : wOf (Φ.symm H.1) = w.1 := by
             have := congrArg Subtype.val H.2
-            simpa [hf] using this
+            simpa using this
           exact hH ▸ hwOf _⟩
         invFun := fun ψ => ⟨Φ ψ.1, by
           apply Subtype.ext

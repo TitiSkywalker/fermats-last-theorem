@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_ArchIdele_exists_addEquiv_coind_localUnits
+module
+public import Mathlib
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_ArchIdele_exists_addEquiv_coind_localUnits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem NumberField.ArchIdele.exists_addEquiv_coind_localUnits (E K : Type) [Field E] [NumberField E] [Field K] [NumberField K]

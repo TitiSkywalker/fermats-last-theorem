@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_sub_one_mul_coeff_tateUnivX_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_sub_one_mul_coeff_tateUnivX_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_cuspPoint_fst_add_inv_twelve_sq_of_ne_zero
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -47,7 +52,7 @@ theorem toFin2_injective : Function.Injective toFin2 := by
   intro x y h
   have h0 := DFunLike.congr_fun h 0
   have h1 := DFunLike.congr_fun h 1
-  simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
+  simp only [toFin2_apply_one] at h0 h1
   exact Prod.ext h0 h1
 
 theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
@@ -319,7 +324,7 @@ theorem sum_above_eq {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (hj 
       rw [← hline, he1, ht]
       have : (N - j) * (d * t) + j * (d * t) = N * (d * t) := by
         rw [← add_mul, Nat.sub_add_cancel hjN.le]
-      nlinarith [this]
+      linarith [this]
     have hd0 : 0 < d := by omega
     simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal]
     refine ⟨⟨?_, by omega⟩, ?_⟩
@@ -343,7 +348,7 @@ theorem sum_above_eq {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (hj 
     · rw [← hmul, hm]
       have : (N - j) * (md.2 * q) + j * (md.2 * q) = N * (md.2 * q) := by
         rw [← add_mul, Nat.sub_add_cancel hjN.le]
-      nlinarith [this]
+      linarith [this]
     · rw [Nat.add_sub_cancel_left]; exact Dvd.intro _ rfl
   ·
     intro e he
@@ -357,7 +362,7 @@ theorem sum_above_eq {K : Type*} [CommRing K] (N : ℕ) (c : Kˣ) (j : ℕ) (hj 
       rw [← hline, he1, ht]
       have : (N - j) * (d * t) + j * (d * t) = N * (d * t) := by
         rw [← add_mul, Nat.sub_add_cancel hjN.le]
-      nlinarith [this]
+      linarith [this]
     have hd0 : 0 < d := by omega
     have hq : (n / d - j) / N = t := by
       rw [hn', Nat.mul_div_cancel_left _ hd0, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by omega)]

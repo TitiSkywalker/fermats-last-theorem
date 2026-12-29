@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_of_isInducedSection_of_continuous_of_apply_ne_zero
 
 set_option autoImplicit false

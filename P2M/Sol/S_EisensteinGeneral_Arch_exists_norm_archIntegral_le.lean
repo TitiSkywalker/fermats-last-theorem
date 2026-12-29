@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Arch_exists_norm_archIntegral_le
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ private theorem e2_integrable_majorant (p b : ℝ) (hp : 0 < p) (hb : 0 < b) :
   have h1 : IntegrableOn (fun u : ℝ => Real.exp (-(b * u)) * (b * u) ^ p) (Ioi 0) := by
     have h2 := (integrableOn_Ioi_comp_mul_left_iff (fun x : ℝ => Real.exp (-x) * x ^ p) 0 hb).mpr
       (by simpa using h0)
-    simpa using h2
+    exact h2
   have hbp : (0 : ℝ) < b ^ p := Real.rpow_pos_of_pos hb p
   have h3 : IntegrableOn (fun u : ℝ => (b ^ p)⁻¹ * (Real.exp (-(b * u)) * (b * u) ^ p)) (Ioi 0) :=
     h1.const_mul _
@@ -44,7 +50,7 @@ private theorem e2_rpow_le (u σ M₀ : ℝ) (hu : 0 < u) (h₁ : -M₀ ≤ σ) 
 private theorem e2_two_abs_le (u r : ℝ) (hu : 0 < u) : 2 * |r| ≤ u + r ^ 2 / u := by
   have h : 2 * |r| - u ≤ r ^ 2 / u := by
     rw [le_div_iff₀ hu]
-    nlinarith [sq_nonneg (u - |r|), sq_abs r, abs_nonneg r]
+    linarith [sq_nonneg (u - |r|), sq_abs r, abs_nonneg r]
   linarith
 
 private theorem e2_exp_le (a u r : ℝ) (ha : 0 < a) (hu : 0 < u) :
@@ -53,7 +59,7 @@ private theorem e2_exp_le (a u r : ℝ) (ha : 0 < a) (hu : 0 < u) :
   rw [← Real.exp_add, ← Real.exp_add]
   apply Real.exp_le_exp.mpr
   have h := e2_two_abs_le u r hu
-  nlinarith [mul_nonneg ha.le (sub_nonneg.mpr h)]
+  linarith [mul_nonneg ha.le (sub_nonneg.mpr h)]
 
 private theorem e2_exp_neg_mul_pow_le (t : ℝ) (ht : 0 < t) (k : ℕ) (hk : 0 < k) :
     Real.exp (-t) * t ^ k ≤ (k : ℝ) ^ k := by
@@ -154,7 +160,7 @@ private theorem e2_constants (E K ρ I₁ I₂ : ℝ) (hE : 0 < E) (hK : 0 < K) 
       _ = E * (K * |I₂|) * ρ := by ring
       _ ≤ E * (K * |I₂|) * max 1 ρ := mul_le_mul_of_nonneg_left hXρ (by positivity)
   have h3 : (0 : ℝ) ≤ max 1 ρ * E := by positivity
-  nlinarith [h1, h2, h3]
+  linarith [h1, h2, h3]
 
 end EgenArch
 

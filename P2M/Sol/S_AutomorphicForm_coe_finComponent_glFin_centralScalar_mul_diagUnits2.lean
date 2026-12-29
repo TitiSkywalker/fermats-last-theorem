@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
 
@@ -31,27 +37,26 @@ theorem solution
     fun _ _ => rfl
   ext i j : 1
   rw [AdelicLevel.finComponent_apply, AdelicLevel.glFin_apply, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [hz, hd]
+  simp only [hz]
   fin_cases i <;> fin_cases j
-  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one,
       Matrix.diagonal_apply_eq]
     show ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * ((a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v +
       (0 : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v = _
     rw [h0, zero_mul, add_zero]
     rfl
-  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.head_cons]
     show ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v +
       (0 : AdeleRing (𝓞 K) K).2 v * ((b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = _
     rw [h0, mul_zero, zero_mul, add_zero]
-    simp [Matrix.diagonal]
-  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.head_cons]
+    simp
+  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.head_cons]
     show (0 : AdeleRing (𝓞 K) K).2 v * ((a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v +
       ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v = _
     rw [h0, mul_zero, zero_mul, add_zero]
-    simp [Matrix.diagonal]
-  · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp
+  · simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.head_cons, Matrix.diagonal_apply_eq]
     show (0 : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v +
       ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * ((b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = _

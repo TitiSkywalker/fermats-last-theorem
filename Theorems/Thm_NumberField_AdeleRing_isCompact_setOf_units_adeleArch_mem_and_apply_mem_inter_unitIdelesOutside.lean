@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_IdeleBox
-import P2M.Util
-import P2M.Sol.S_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_NumberField_IdeleBox
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdeleRing_isCompact_setOf_units_adeleArch_mem_and_apply_mem_inter_unitIdelesOutside
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

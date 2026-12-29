@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_toNat_add_toNat_le_finrank_H0_gluedLinesSections_add
 set_option autoImplicit false
 p2m_open "LaurentPolynomial TwoChartCech P2MW.S_TwoChartCech_toNat_add_toNat_le_finrank_H0_gluedLinesSections_add.TwoChartCech Polynomial"
@@ -116,21 +121,21 @@ theorem finrank_H0_ge (ha : Function.Injective a) (N M : ℕ) (hN : ∀ d : ℕ,
         (toLaurent_conds n pq.1.1.2 hN).2 (toLaurent_conds m pq.1.2.2 hM).2
       map_add' := fun p q => by
         apply ext_of_fst_snd
-        · simp [fstL_add, map_add]
-        · simp [sndL_add, map_add]
+        · simp [fstL_add]
+        · simp [sndL_add]
       map_smul' := fun c p => by
         apply ext_of_fst_snd
-        · simp only [fstL_mkH0, RingHom.id_apply, fstL_smul]
+        · simp only [RingHom.id_apply, fstL_smul]
           show toLaurent (c • p.1.1.1) = c • toLaurent p.1.1.1
           rw [Polynomial.smul_eq_C_mul, map_mul, Polynomial.toLaurent_C, LaurentPolynomial.smul_eq_C_mul]
-        · simp only [sndL_mkH0, RingHom.id_apply, sndL_smul]
+        · simp only [RingHom.id_apply, sndL_smul]
           show toLaurent (c • p.1.2.1) = c • toLaurent p.1.2.1
           rw [Polynomial.smul_eq_C_mul, map_mul, Polynomial.toLaurent_C, LaurentPolynomial.smul_eq_C_mul] }
   have hΨ : Function.Injective Ψ := by
     intro p q hpq
     have h1 := congrArg (fstL a b lam n m) hpq
     have h2 := congrArg (sndL a b lam n m) hpq
-    simp only [Ψ, LinearMap.coe_mk, AddHom.coe_mk, fstL_mkH0, sndL_mkH0] at h1 h2
+    simp only [Ψ, AddHom.coe_mk, fstL_mkH0, sndL_mkH0] at h1 h2
     exact Subtype.ext (Prod.ext (Subtype.ext (Polynomial.toLaurent_injective h1))
       (Subtype.ext (Polynomial.toLaurent_injective h2)))
 

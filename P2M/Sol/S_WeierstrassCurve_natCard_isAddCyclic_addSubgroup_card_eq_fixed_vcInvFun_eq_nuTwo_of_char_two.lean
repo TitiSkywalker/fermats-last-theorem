@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_ModularCurve_GenusNumerics
-import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_eq_neg_one_eq_nuTwo
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Theorems.Thm_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_eq_neg_one_eq_nuTwo
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_isAddCyclic_addSubgroup_card_eq_fixed_vcInvFun_eq_nuTwo_of_char_two
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -22,8 +27,7 @@ section CharTwo
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-theorem two_eq_zero : (2 : K) = 0 := by
-  simpa using CharP.cast_eq_zero K 2
+theorem two_eq_zero : (2 : K) = 0 := CharP.cast_eq_zero K 2
 
 theorem three_eq_one : (3 : K) = 1 := by
   have : (3 : K) = 2 + 1 := by norm_num
@@ -70,7 +74,7 @@ def E₀ : WeierstrassCurve K := ⟨0, 0, 1, 0, 0⟩
 
 theorem E₀_Δ : (E₀ K).Δ = 1 := by
   simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈, E₀_a₁, E₀_a₂, E₀_a₃, E₀_a₄, E₀_a₆]
+    E₀_a₁, E₀_a₂, E₀_a₃, E₀_a₄, E₀_a₆]
   have h2 := two_eq_zero (K := K)
   linear_combination (-14 : K) * h2
 
@@ -189,7 +193,7 @@ def βv : VariableChange K := ⟨ωu ω hω, 0, 0, 0⟩
 
 theorem αv_smul : αv ω • E₀ K = E₀ K :=
   (smul_E₀_eq_iff _).2 ⟨by simp [αv], by simp [αv], by simp [αv], by
-    simp only [αv, one_pow]
+    simp only [αv]
     have := neg_eq (1 : K)
     linear_combination hω + this⟩
 
@@ -236,11 +240,11 @@ theorem conj_αv_eq : βv ω hω * αv ω * (βv ω hω)⁻¹ = (⟨1, ω, ω ^ 
   rw [VariableChange.inv_def]
   ext
   · simp [mul_u, αv, βv]
-  · simp only [mul_r, mul_u, αv, βv, Units.val_mul, Units.val_one, coe_ωu, huinv]
+  · simp only [mul_r, αv, βv, Units.val_mul, Units.val_one, coe_ωu, huinv]
     linear_combination h4
-  · simp only [mul_s, mul_u, αv, βv, Units.val_mul, Units.val_one, coe_ωu, huinv]
+  · simp only [mul_s, mul_u, αv, βv, Units.val_mul, Units.val_one, huinv]
     ring
-  · simp only [mul_t, mul_r, mul_s, mul_u, αv, βv, Units.val_mul, Units.val_one, coe_ωu, huinv]
+  · simp only [mul_t, mul_s, mul_u, αv, βv, Units.val_mul, Units.val_one, coe_ωu, huinv]
     linear_combination h7
 
 theorem δv_eq : δv ω = αv ω * (βv ω hω * αv ω * (βv ω hω)⁻¹) := by
@@ -341,7 +345,7 @@ theorem act_mul (γ γ' : VariableChange K) (hγ : γ • E₀ K = E₀ K) (hγ'
       some (vcXInv γ (vcXInv γ' x), vcYInv γ (vcXInv γ' x) (vcYInv γ' x y))
     have hu : (γ.u : K) ≠ 0 := γ.u.ne_zero
     have hu' : (γ'.u : K) ≠ 0 := γ'.u.ne_zero
-    simp only [vcXInv, vcYInv, mul_u, mul_r, mul_s, mul_t, Units.val_mul, mul_inv, Units.val_inv_eq_inv_val,
+    simp only [vcXInv, vcYInv, mul_u, mul_r, mul_s, mul_t, Units.val_mul, Units.val_inv_eq_inv_val,
       Option.some.injEq, Prod.mk.injEq]
     constructor
     · field_simp; ring

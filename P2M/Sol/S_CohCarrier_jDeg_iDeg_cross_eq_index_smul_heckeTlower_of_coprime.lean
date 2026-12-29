@@ -1,6 +1,11 @@
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_coresAdd_comp_inclusion
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_coresAdd_comp_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower_of_coprime
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ private theorem conjLowerMat_conjLowerMat_impl (q d : ℕ) [NeZero q] [NeZero d]
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp only [conjLowerMat, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Fin.isValue]
+      Matrix.cons_val_one]
   · rfl
   · push_cast; ring
   · obtain ⟨k, hk⟩ := hdq; push_cast at hk ⊢

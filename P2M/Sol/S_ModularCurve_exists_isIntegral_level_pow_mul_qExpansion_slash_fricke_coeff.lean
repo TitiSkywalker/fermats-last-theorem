@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary
-import Theorems.Thm_ModularCurve_exists_gamma1_peaked_auxiliary_form
-import Theorems.Thm_ModularCurve_exists_ne_zero_isIntegral_mul_qExpansion_slash_fricke_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularForm_qExpansion_slash_coeff_mem_of_peaked_auxiliary
+public import Theorems.Thm_ModularCurve_exists_gamma1_peaked_auxiliary_form
+public import Theorems.Thm_ModularCurve_exists_ne_zero_isIntegral_mul_qExpansion_slash_fricke_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex WeierstrassCurve.Affine.Point.instFinite TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
@@ -57,11 +62,11 @@ theorem mem_RN_of_isIntegral {x : ℂ} (h : IsIntegral ℤ x) : x ∈ RN N :=
 
 theorem isIntegral_intCast (z : ℤ) : IsIntegral ℤ (z : ℂ) := by
   have := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z)
-  simpa using this
+  exact this
 
 theorem isIntegral_natCast (n : ℕ) : IsIntegral ℤ (n : ℂ) := by
   have := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (n : ℤ))
-  simpa using this
+  exact this
 
 theorem inv_natCast_mem_RN [NeZero N] : ((N : ℂ))⁻¹ ∈ RN N := by
   refine ⟨1, ?_⟩
@@ -145,7 +150,7 @@ theorem det_frickeConjMat (δ : SL(2, ℤ)) (h : (N : ℤ) ∣ δ 1 0) (hN : (N 
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (N : ℤ) * c / N = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c hN
-  simp only [frickeConjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [frickeConjMat, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -225,7 +230,7 @@ theorem STS_mem_GammaS (N : ℕ) :
   have : ModularGroup.S * (ModularGroup.S * ModularGroup.T * ModularGroup.S⁻¹) * ModularGroup.S⁻¹ =
       ModularGroup.T := by
     rw [ModularGroup.S_inv]
-    simp only [mul_neg, neg_mul, neg_neg, ← mul_assoc, S_mul_S, one_mul]
+    simp only [mul_neg, neg_mul, neg_neg, ← mul_assoc, one_mul]
     rw [mul_assoc, S_mul_S]
     simp
   rw [this]
@@ -239,7 +244,7 @@ theorem natCast_mem_strictPeriods_GammaS (N : ℕ) :
   ext i j
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
     ← zpow_natCast, ModularGroup.coe_T_zpow]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem GammaS_le_conjS (N : ℕ) :
     ((GammaS N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤
@@ -313,7 +318,7 @@ theorem g₀_eq_diagGL : g₀ N = diagGL N := by
   rw [g₀, mul_inv_eq_iff_eq_mul]
   ext i j
   simp only [Matrix.GeneralLinearGroup.coe_mul, val_frickeGL, val_diagGL, val_S]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem det_diagGL : ((diagGL N).det : ℝ) = (N : ℝ) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, val_diagGL, Matrix.det_fin_two_of]; ring
@@ -326,7 +331,7 @@ theorem coe_diagGL_smul (τ : ℍ) : ((diagGL N • τ : ℍ) : ℂ) = (τ : ℂ
   simp [UpperHalfPlane.num, UpperHalfPlane.denom, val_diagGL]
 
 theorem denom_diagGL (τ : ℍ) : UpperHalfPlane.denom (diagGL N) τ = N := by
-  simp [UpperHalfPlane.denom, val_diagGL]
+  simp [UpperHalfPlane.denom]
 
 theorem σ_diagGL : UpperHalfPlane.σ (diagGL N) = .refl ℝ ℂ := by
   rw [UpperHalfPlane.σ, if_pos det_diagGL_pos]
@@ -502,7 +507,7 @@ theorem coeff_slash_fricke_mem_RN (hN : 2 ≤ N) (hk : Odd k → 3 ≤ N) (f : M
         apply hS.2
         apply mem_GammaS_of
         have e : ModularGroup.S * -(β * ModularGroup.S⁻¹) * ModularGroup.S⁻¹ = ModularGroup.S * β := by
-          rw [ModularGroup.S_inv]; simp only [mul_neg, neg_mul, neg_neg, mul_assoc, S_mul_S]; simp
+          rw [ModularGroup.S_inv]; simp only [mul_neg, neg_neg, mul_assoc, S_mul_S]; simp
         rwa [e]
       · intro hmem
         apply hS.1
@@ -546,8 +551,7 @@ theorem coe_eq_zero_of_odd (hN : N = 2) (hk : Odd k) (f : ModularForm Γ₁(N) k
   have hmem : (-1 : SL(2, ℤ)) ∈ Gamma1 2 := by
     rw [Gamma1_mem]
     simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one,
-      Matrix.neg_apply, Matrix.one_apply_eq, Matrix.one_apply_ne (one_ne_zero : (1 : Fin 2) ≠ 0),
-      neg_zero, Int.cast_zero, Int.cast_neg, Int.cast_one, and_true]
+      Matrix.neg_apply, Matrix.one_apply_eq, neg_zero, Int.cast_zero, Int.cast_neg, Int.cast_one, and_true]
     decide
   have h1 : (⇑f : ℍ → ℂ) ∣[k] (((-1 : SL(2, ℤ))) : GL (Fin 2) ℝ) = ⇑f :=
     SlashInvariantFormClass.slash_action_eq f _ ⟨-1, hmem, rfl⟩
@@ -559,7 +563,7 @@ theorem coe_eq_zero_of_odd (hN : N = 2) (hk : Odd k) (f : ModularForm Γ₁(N) k
   rw [hneg] at h1
   funext τ
   have := congr_fun h1 τ
-  simp only [Pi.smul_apply, smul_eq_mul, neg_one_mul] at this
+  simp only [Pi.smul_apply, neg_one_mul] at this
   have h2 : (2 : ℂ) * f τ = 0 := by linear_combination -this
   simpa using h2
 

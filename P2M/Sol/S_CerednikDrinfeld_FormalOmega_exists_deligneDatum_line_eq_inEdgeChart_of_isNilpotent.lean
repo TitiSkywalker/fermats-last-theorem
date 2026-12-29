@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_inEdgeChart_and_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_edgeNondegAt_stdEdge_of_isUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_inEdgeChart_and_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_edgeNondegAt_stdEdge_of_isUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
 
 set_option autoImplicit false
@@ -81,7 +86,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -134,7 +139,7 @@ abbrev N1' (η : B) : Submodule B (latticeBaseChange 𝒪 K B (stdFullLattice (�
 theorem N0_eq_ker (ξ : B) : N0 (𝒪 := 𝒪) (K := K) ξ = LinearMap.ker (D0 (𝒪 := 𝒪) (K := K) ξ) := by
   apply le_antisymm
   · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker, D0_apply]
-    simp [map_add, coord_tmul_stdBasisVec]
+    simp [coord_tmul_stdBasisVec]
   · intro x hx
     rw [LinearMap.mem_ker, D0_apply, sub_eq_zero] at hx
     rw [eq_sum_coord B x, hx]
@@ -147,7 +152,7 @@ theorem N0_eq_ker (ξ : B) : N0 (𝒪 := 𝒪) (K := K) ξ = LinearMap.ker (D0 (
 theorem N1'_eq_ker (η : B) : N1' (𝒪 := 𝒪) (K := K) η = LinearMap.ker (D1 (𝒪 := 𝒪) (K := K) η) := by
   apply le_antisymm
   · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker, D1_apply]
-    simp [map_add, coord_tmul_stdBasisVec]
+    simp [coord_tmul_stdBasisVec]
   · intro x hx
     rw [LinearMap.mem_ker, D1_apply, sub_eq_zero] at hx
     rw [eq_sum_coord B x, hx]
@@ -242,13 +247,13 @@ theorem solution
       obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv
       obtain ⟨a, ha⟩ := hw 0
       refine ⟨⟨a, ?_⟩, ?_⟩
-      · rw [hgv]; simp [← ha, map_mul]
-      · rw [hgv]; simpa using hw 1
+      · rw [hgv]; simp [← ha]
+      · rw [hgv]; exact hw 1
     · rintro ⟨⟨a, ha⟩, ⟨c, hc⟩⟩
       refine mem_latticeMap.mpr ⟨![algebraMap 𝒪 K a, algebraMap 𝒪 K c], ?_, ?_⟩
       · intro i; fin_cases i; exacts [⟨a, rfl⟩, ⟨c, rfl⟩]
       · rw [hgv]; ext i; fin_cases i
-        · simp [ha, map_mul]
+        · simp [ha]
         · simp [hc]
   have hle : (FullLattice.act g (stdFullLattice (𝒪 := 𝒪) K)).1 ≤ (stdFullLattice (𝒪 := 𝒪) K).1 := by
     intro v hv
@@ -333,7 +338,7 @@ theorem solution
       · congr 1
         apply Subtype.ext
         rw [hge0, coe_smulInto_apply]
-        ext i; fin_cases i <;> simp [stdBasisVec, Algebra.smul_def]
+        ext i; fin_cases i <;> simp [stdBasisVec]
       · congr 1
         apply Subtype.ext
         rw [coe_latticeMapEquiv_apply, Submodule.coe_smul, hgv, coe_smulInto_apply]

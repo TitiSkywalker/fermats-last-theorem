@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -74,7 +80,7 @@ end IsBoundedGenuineFn
 private theorem det_unipotentGL2 {A : Type*} [CommRing A] (x : A) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 := by
   ext
-  simp [Matrix.det_fin_two_of]
+  simp
 
 theorem whittakerCoefficient_detTwist (pins : CarrierPins F)
     (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (c : (AdeleRing (𝓞 F) F)ˣ → ℂ)
@@ -102,7 +108,7 @@ theorem IsBoundedGenuineFn.detTwist {pins : CarrierPins F} {ψ : AddChar (AdeleR
   · have hi := hint α g
     letI := pins.nS
     change MeasureTheory.Integrable _ _ at hi ⊢
-    simp only [map_mul, det_unipotentGL2, one_mul, mul_assoc]
+    simp only [map_mul, det_unipotentGL2, mul_assoc]
     exact hi.const_mul _
   · have key : (fun α : F => whittakerCoefficient F pins ψ
         (fun g => c (Matrix.GeneralLinearGroup.det g) * φ g) α g)

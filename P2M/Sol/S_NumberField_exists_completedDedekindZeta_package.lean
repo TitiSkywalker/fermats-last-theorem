@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_completedDedekindZeta_package
 
 set_option autoImplicit false
@@ -336,7 +342,7 @@ theorem gapsw80_t15_sat_polynomialFactor_orderBound :
   have hkey : Real.log 2 + 2 * Real.log ‖s‖ ≤ 2 * ‖s‖ * Real.log ‖s‖ := by
     have hprod : (1:ℝ) * Real.log 2 ≤ (‖s‖ - 1) * Real.log ‖s‖ :=
       mul_le_mul (by linarith) hlogs hlog2_pos.le (by linarith)
-    nlinarith [hprod]
+    linarith [hprod]
   linarith
 
 end FLT.Gapsw80T15XiOrderOneB1Decomp
@@ -852,7 +858,7 @@ theorem gapsw80_t2_bilin_schur_inv_scalar
     funext j; fin_cases j
     simp only [Matrix.neg_mulVec, Matrix.add_mulVec, ← Matrix.mulVec_mulVec, hDy,
       hq0, Matrix.mulVec_smul, hq0T, hiD, smul_mulVec, Matrix.one_mulVec,
-      Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, smul_smul]
+      Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_smul]
     ring
   rw [hTop, hBot, hF1]
   rw [← Matrix.invOf_eq_nonsing_inv, Matrix.mulVec_sub, Matrix.mulVec_smul]
@@ -891,7 +897,7 @@ theorem gapsw80_t2_posDef_schur
     gapsw80_t2_bilin_schur_eq₂₂' P q D hDT x y] at key
   simp only [hy, _root_.neg_add_cancel, Matrix.mulVec_zero, dotProduct_zero,
     zero_add] at key
-  simpa [show star x = x from rfl] using key
+  simpa using key
 
 end BilinearSchur
 p2m_reactivate "P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T3IdealLatticeThetaTransformation"
@@ -1219,7 +1225,7 @@ theorem gapsw80_t2_poisson_step
     ext i j; simp [Matrix.map_apply, Matrix.one_apply, apply_ite ((↑) : ℝ → ℂ)]
   have hdetSc : (liftC S).det = ((S.det : ℝ) : ℂ) := by
     have := (RingHom.map_det Complex.ofRealHom S).symm
-    simp [liftC, RingHom.mapMatrix_apply] at this
+    simp [liftC] at this
     exact this
   have hSc : liftC S = Pc - qc * ⅟(a : ℂ) • qcᵀ := by
     unfold liftC; rw [hS]
@@ -1301,7 +1307,7 @@ theorem gapsw80_t2_poisson_step
         have := congrFun h (eF.symm j); simpa using this)
       have key := (posDef_iff_dotProduct_mulVec.mp hM).2 hxe
       refine lt_of_lt_of_eq key ?_
-      simp only [dotProduct, Matrix.mulVec, Matrix.reindex_apply,
+      simp only [dotProduct, Matrix.reindex_apply,
         Matrix.submatrix_apply, star_trivial]
       refine Fintype.sum_equiv eF (fun i => x (eF i) * ∑ j, M i j * x (eF j))
         (fun i => x i * ∑ j, M (eF.symm i) (eF.symm j) * x j) fun i => ?_
@@ -2519,7 +2525,7 @@ theorem gapsw80_t7_integrand_zlattice_invariant (J : (FractionalIdeal (𝓞 K)�
     ext j
     simp only [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_ite, smul_zero,
       Finset.sum_ite_eq', Finset.mem_univ, if_true, ← hk, eq_intCast]
-    simp [zsmul_eq_mul]
+    simp
   rw [hg]
 
   induction (Finset.univ : Finset {w : InfinitePlace K // w ≠ w₀}) using Finset.induction with
@@ -6747,7 +6753,7 @@ theorem kwDyf2_norm_xiSummand_le (C : ClassGroup (𝓞 K)) {s : ℂ}
       rw [norm_div, norm_mul, norm_mul, hnorm_nK, show ‖(2:ℂ)‖ = (2:ℝ) by norm_num]
       calc 2 * ‖s‖ * ‖(kwDyf2_P K C).ε‖ / (nK K : ℝ)
           ≤ 3 * ‖s‖^2 * ‖(kwDyf2_P K C).ε‖ / (nK K : ℝ) := by
-            gcongr; nlinarith [norm_nonneg s]
+            gcongr; linarith [norm_nonneg s]
         _ = 3 * ‖(kwDyf2_P K C).ε‖ / (nK K : ℝ) * ‖s‖^2 := by ring
     calc _ ≤ (3/2) * Msum * ‖s‖^2 + 3 / (nK K : ℝ) * ‖s‖^2
               + 3 * ‖(kwDyf2_P K C).ε‖ / (nK K : ℝ) * ‖s‖^2 := by
@@ -7338,7 +7344,7 @@ theorem gapsw80_t43_log_norm_Gammaℂ_ge {m : ℕ} (hm : 1 ≤ m) :
     gapsw80_t43_stirling_core hm
   have hlog2 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   unfold gapsw80_t43_L₀
-  nlinarith
+  linarith
 
 theorem gapsw80_t43_one_le_nrPlaces_sum (K : Type) [Field K] [NumberField K] :
     1 ≤ nrRealPlaces K + nrComplexPlaces K := by

@@ -1,8 +1,14 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_X0
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import P2M.Util
-import P2M.Sol.S_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_X0
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open UpperHalfPlane
 open scoped MatrixGroups

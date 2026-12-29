@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Rep_card_smul_eq_zero_of_tateH0
-import Theorems.Thm_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Theorems.Thm_Rep_card_smul_eq_zero_of_tateH0
+public import Theorems.Thm_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
+public import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_card_smul_eq_zero_of_tateCohomology
 attribute [-simp] Rep.coe_tateδneg2_apply
 

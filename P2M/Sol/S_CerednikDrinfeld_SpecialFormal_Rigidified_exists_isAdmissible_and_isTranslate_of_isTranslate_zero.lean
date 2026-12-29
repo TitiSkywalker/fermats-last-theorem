@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_WittVector_ringHom_map_frobenius_of_finite
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_X_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_WittVector_ringHom_map_frobenius_of_finite
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp_X_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isAdmissible_and_isTranslate_of_isTranslate_zero
 
 set_option autoImplicit false
@@ -302,7 +307,7 @@ theorem exists_eq_p_mul_of_coeff_zero (y : WittVector r k) (hy : y.coeff 0 = 0) 
     have := WittVector.eq_iterate_verschiebung (x := y) (n := 1) (fun i hi => by
       have : i = 0 := by omega
       subst this; exact hy)
-    simpa using this
+    exact this
   obtain ⟨z, hz⟩ := (WittVector.frobenius_bijective r k).2 (y.shift 1)
   refine ⟨z, ?_⟩
   rw [hV, ← hz, WittVector.verschiebung_frobenius, mul_comm]

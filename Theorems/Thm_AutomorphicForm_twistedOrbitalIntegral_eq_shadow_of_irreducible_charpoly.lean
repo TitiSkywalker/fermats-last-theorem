@@ -1,10 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LatticeTreeOrbital
-import Definitions.Def_TwistedNormClasses
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_twistedOrbitalIntegral_eq_shadow_of_irreducible_charpoly
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LatticeTreeOrbital
+public import Definitions.Def_TwistedNormClasses
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_twistedOrbitalIntegral_eq_shadow_of_irreducible_charpoly
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
 
 set_option autoImplicit false

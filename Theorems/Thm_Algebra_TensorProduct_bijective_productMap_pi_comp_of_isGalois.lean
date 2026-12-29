@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_RightActionInstances
-import P2M.Util
-import P2M.Sol.S_Algebra_TensorProduct_bijective_productMap_pi_comp_of_isGalois
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RightActionInstances
+public import P2M.Util
+public import P2M.Sol.S_Algebra_TensorProduct_bijective_productMap_pi_comp_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_Converse_satakePow_sq_ne_of_sq_eq_real_mul_of_norm_sq_lt
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_Converse_satakePow_sq_ne_of_sq_eq_real_mul_of_norm_sq_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

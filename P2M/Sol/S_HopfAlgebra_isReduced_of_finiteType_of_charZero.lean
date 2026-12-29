@@ -1,9 +1,14 @@
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.FiniteStability
-import Mathlib.RingTheory.Flat.Basic
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero
-import P2M.Util
+module
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.FiniteStability
+public import Mathlib.RingTheory.Flat.Basic
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isReduced_of_finiteType_of_charZero
 
 set_option maxHeartbeats 3200000

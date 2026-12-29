@@ -1,21 +1,25 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
-import Theorems.Thm_LanglandsTunnell_principal_profile_solves_whittaker_ode
-import Theorems.Thm_LanglandsTunnell_principal_profile_exists_ne_zero
-import Theorems.Thm_LanglandsTunnell_norm_mulConvGaussian_le_rpow_max_mul_exp
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
+public import Theorems.Thm_LanglandsTunnell_principal_profile_solves_whittaker_ode
+public import Theorems.Thm_LanglandsTunnell_principal_profile_exists_ne_zero
+public import Theorems.Thm_LanglandsTunnell_norm_mulConvGaussian_le_rpow_max_mul_exp
+public import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
 
 set_option autoImplicit false
@@ -411,7 +415,7 @@ private theorem twist_self_add_one (u₁ u₂ : ℂ) (a : ZMod 2) :
 private theorem archFactor_shift (u₁ u₂ s : ℂ) :
     (RealArchParam.principal u₁ 0 u₂ 0).archFactor (s + 1) = (RealArchParam.principal u₁ 1 u₂ 1).archFactor s := by
   simp only [RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC, signShift_zero, signShift_one,
-    Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.prod_cons, Multiset.prod_singleton,
+    Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.prod_singleton,
     Multiset.map_zero, Multiset.prod_zero]
   ring_nf
 
@@ -568,7 +572,7 @@ private theorem archFactor_shift_two (u₁ u₂ s : ℂ) (h₂ : s + u₂ ≠ 0)
       = (RealArchParam.principal u₁ 0 u₂ 0).archFactor s * ((s + u₂) / (2 * (π : ℂ))) := by
   simp only [RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC, signShift_zero, add_zero,
     Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.prod_cons, Multiset.prod_singleton,
-    Multiset.map_zero, Multiset.prod_zero, mul_one]
+    Multiset.map_zero, Multiset.prod_zero]
   rw [show s + (u₂ + 2) = (s + u₂) + 2 by ring, Complex.Gammaℝ_add_two h₂]
   ring
 
@@ -645,7 +649,7 @@ private theorem mellin_symm_W2 (u₁ u₂ A ρ : ℂ) (a : ZMod 2) (W₂ : ℂ �
   have hsum := hasMellin_add (hcP.const_smul (κ * (k₁ + u₂))) (hcP₂.const_smul (κ * (-(2 * (π : ℂ)))))
   have hQfun : Q = fun t : ℝ => (κ * (k₁ + u₂)) • prof u₁ u₂ t + (κ * (-(2 * (π : ℂ)))) • prof u₁ (u₂ + 2) t := by
     funext t
-    simp only [hQ, smul_eq_mul]
+    simp only [hQ]
     ring
   have hQconv : MellinConvergent Q s := by rw [hQfun]; exact hsum.1
   have hQmel : mellin Q s = κ * (k₁ + u₂) * mellin (prof u₁ u₂) s

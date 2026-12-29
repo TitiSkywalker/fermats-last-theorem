@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_transcendental_of_residue_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_gaussBasis_mem_integralClosure_piResidue_uniqueRepr_of_sum_finrank_eq
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_eq_integers_of_forall_mem_adjoin_iff
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_transcendental_of_residue_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_residue_trace_eq_trace_residue_of_finrank_eq
 
 set_option autoImplicit false
@@ -190,10 +195,10 @@ theorem exists_residue_eq_of_mem_adjoin (a : F) (ha : a ∈ K₀) (haO : a ∈ R
     have hPb0 : Pb = 0 := hinj (by rw [hP0, map_zero])
     rcases hunit with ⟨i, hi⟩ | ⟨i, hi⟩
     · have := congrArg (fun p : Polynomial κ => p.coeff i) hPb0
-      simp only [hPb, coeff_map, hi, map_one, coeff_zero] at this
+      simp only [hPb, coeff_map, hi, coeff_zero] at this
       exact one_ne_zero this
     · have := congrArg (fun p : Polynomial κ => p.coeff i) hQb0
-      simp only [hQb, coeff_map, hi, map_one, coeff_zero] at this
+      simp only [hQb, coeff_map, hi, coeff_zero] at this
       exact one_ne_zero this
   · have hQbx : aeval (R.residue x) Qb ≠ 0 := fun h => hQb0 (hinj (by rw [h, map_zero]))
     refine ⟨⟨aeval (R.residue x) Pb / aeval (R.residue x) Qb, aeval_div_aeval_mem A R x Pb Qb⟩, ?_⟩
@@ -220,7 +225,7 @@ theorem exists_gaussBasis [IsAlgClosed L] :
         (fun e he => hW e he)⟩)
       (by simp [hdeg])
   refine ⟨d, z, fun σ => hzO σ (), fun q q' h => huniq q q' (fun _ => ?_), fun b hb => ?_⟩
-  · simpa using h
+  · exact h
   · obtain ⟨c, hcO, hb⟩ := hcoord b (fun _ => hb)
     exact ⟨c, hcO, hb⟩
 
@@ -305,7 +310,7 @@ theorem main [IsAlgClosed L] (zO : R.integers) :
     have hzero : (∑ σ, (rA σ).eval₂ (constToIntegers R) x * ⟨z σ, hzO σ⟩ : R.integers) = 0 := by
       apply Subtype.ext
       rw [AddSubmonoidClass.coe_finsetSum]
-      simp only [MulMemClass.coe_mul, coe_eval₂_constToIntegers, hrA, map_mul, aeval_C, mul_assoc]
+      simp only [MulMemClass.coe_mul, coe_eval₂_constToIntegers, hrA, map_mul, mul_assoc]
       rw [← Finset.mul_sum, hr, mul_zero]; rfl
     have hres := congrArg R.residue hzero
     rw [map_sum, map_zero] at hres

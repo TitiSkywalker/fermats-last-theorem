@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import P2M.Util
-import P2M.Sol.S_EisensteinGeneral_Piece_exists_summable_majorant_of_lattice_vanishing
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import P2M.Util
+public import P2M.Sol.S_EisensteinGeneral_Piece_exists_summable_majorant_of_lattice_vanishing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

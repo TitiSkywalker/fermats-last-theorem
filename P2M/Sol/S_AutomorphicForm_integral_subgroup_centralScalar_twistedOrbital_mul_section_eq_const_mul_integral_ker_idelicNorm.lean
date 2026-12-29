@@ -1,31 +1,35 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 
-import Theorems.Thm_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
-import Theorems.Thm_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Theorems.Thm_AutomorphicForm_isClosedEmbedding_centralScalar_mul_baseChangeGL_toTensorGL_diagUnits2
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_isClosedEmbedding_unitsMap_genuineBaseChange
+public import Theorems.Thm_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
+public import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
+public import Theorems.Thm_AutomorphicForm_isClosedEmbedding_centralScalar_mul_baseChangeGL_toTensorGL_diagUnits2
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_subgroup_centralScalar_twistedOrbital_mul_section_eq_const_mul_integral_ker_idelicNorm
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -91,7 +95,7 @@ def IsDiag (g : GL (Fin 2) A) : Prop :=
 theorem IsDiag.mul {g h : GL (Fin 2) A} (hg : IsDiag g) (hh : IsDiag h) : IsDiag (g * h) := by
   obtain ⟨hg1, hg2⟩ := hg
   obtain ⟨hh1, hh2⟩ := hh
-  constructor <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg1, hg2, hh1, hh2]
+  constructor <;> simp [Units.val_mul, Matrix.mul_apply, hg1, hg2, hh1, hh2]
 
 theorem IsDiag.map (f : A →+* B) {g : GL (Fin 2) A} (hg : IsDiag g) :
     IsDiag (Matrix.GeneralLinearGroup.map f g) := by
@@ -118,7 +122,7 @@ theorem IsDiag.comm {g h : GL (Fin 2) A} (hg : IsDiag g) (hh : IsDiag h) : g * h
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg1, hg2, hh1, hh2, mul_comm]
+    simp [Units.val_mul, Matrix.mul_apply, hg1, hg2, hh1, hh2, mul_comm]
 
 theorem scalar_comm (n : Type*) [Fintype n] [DecidableEq n] (z : Aˣ) (g : GL n A) :
     Matrix.GeneralLinearGroup.scalar n z * g = g * Matrix.GeneralLinearGroup.scalar n z := by
@@ -126,18 +130,18 @@ theorem scalar_comm (n : Type*) [Fintype n] [DecidableEq n] (z : Aˣ) (g : GL n 
   simp only [Units.val_mul]
   have : ((Matrix.GeneralLinearGroup.scalar n z : GL n A) : Matrix n n A) = (z : A) • (1 : Matrix n n A) := by
     ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.one_apply, Matrix.smul_apply]
+    simp [Matrix.diagonal, Matrix.one_apply, Matrix.smul_apply]
   rw [this, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
 
 theorem isDiag_diagUnits2 (x y : Aˣ) : IsDiag (diagUnits2 x y) := by
-  constructor <;> simp [diagUnits2]
+  constructor <;> simp
 
 theorem map_scalar (n : Type*) [Fintype n] [DecidableEq n] (f : A →+* B) (z : Aˣ) :
     Matrix.GeneralLinearGroup.map f (Matrix.GeneralLinearGroup.scalar n z) =
       Matrix.GeneralLinearGroup.scalar n (Units.map (f : A →* B) z) := by
   apply Units.ext
   ext i j
-  simp [Matrix.GeneralLinearGroup.map_apply, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
+  simp [Matrix.GeneralLinearGroup.map_apply, Matrix.diagonal]
   split_ifs <;> simp
 
 end TF
@@ -269,7 +273,7 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 theorem diagUnits2_one : diagUnits2 (1 : Aˣ) 1 = 1 := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2]
+  fin_cases i <;> fin_cases j <;> simp
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
@@ -372,7 +376,7 @@ theorem range_diagEmb :
     have f00 := congr_fun (congr_fun hmul' 0) 0
     have f11 := congr_fun (congr_fun hmul' 1) 1
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h10, h01,
-      mul_zero, zero_mul, add_zero, zero_add] at e00 e11 f00 f11
+      zero_mul, add_zero, zero_add] at e00 e11 f00 f11
 
     refine ⟨(⟨(g : Matrix (Fin 2) (Fin 2) R) 0 0, ((g⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0,
       e00, by rw [mul_comm]; exact e00⟩,
@@ -416,7 +420,7 @@ theorem bc_toTensorGL_diagUnits2 (a b : (AdeleRing (𝓞 K) K)ˣ) :
     rfl
   ext i j
   rw [hb]
-  simp only [coe_diagEmb, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  simp only [coe_diagEmb]
   fin_cases i <;> fin_cases j <;> simp
 
 theorem isClosedEmbedding_bc_toTensorGL_diagUnits2 :
@@ -442,7 +446,7 @@ theorem centralScalar_beta_mul_bc_diag (a' a : (AdeleRing (𝓞 K) K)ˣ) :
   rw [Units.val_mul, hc, Matrix.scalar_apply, coe_diagEmb, coe_diagEmb]
   ext i j
   simp only [map_mul, map_one, Units.val_mul, Units.val_one]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem centralScalar_comm (z : (AdeleRing (𝓞 L) L)ˣ) (X : GL (Fin 2) (AdeleRing (𝓞 L) L)) :
     X * AutomorphicForm.centralScalar (𝓞 L) L z = AutomorphicForm.centralScalar (𝓞 L) L z * X := by
@@ -544,7 +548,7 @@ theorem section_unfold
   rw [integral_complex_ofReal, h1] at h2
   have hcτ' : (cτ : ℂ) ≠ 0 := by exact_mod_cast hcτ.ne'
   rw [Complex.ofReal_inv]
-  have h3 : (cτ : ℂ) * ∫ p, F p ∂(νK.prod νK) = 1 := by simpa using h2.symm
+  have h3 : (cτ : ℂ) * ∫ p, F p ∂(νK.prod νK) = 1 := h2.symm
   calc ∫ p, F p ∂(νK.prod νK) = (cτ : ℂ)⁻¹ * ((cτ : ℂ) * ∫ p, F p ∂(νK.prod νK)) := by
         rw [← mul_assoc, inv_mul_cancel₀ hcτ', one_mul]
     _ = (cτ : ℂ)⁻¹ := by rw [h3, mul_one]
@@ -679,7 +683,7 @@ theorem solution
 
   have hB : (fun p : (AdeleRing (𝓞 L) L)ˣ × (AdeleRing (𝓞 K) K)ˣ => F (θ p)) = fun p => Ψ p.1 * (S p.1 p.2 : ℂ) := by
     funext p
-    simp only [hF, hθ, hΨ, hS]
+    simp only [hF, hθ, hΨ]
     rw [TF.stepB K L D σ t ht₁ ht₂ w p.1 p.2 q]
   have hB' : (fun p : (AdeleRing (𝓞 L) L)ˣ × (AdeleRing (𝓞 K) K)ˣ =>
       φ (centralScalar (𝓞 L) L w * ((θ p * q)⁻¹ * globalPoints (𝓞 L) L t * sigmaAdelicAct K L D σ (θ p * q))) *
@@ -750,7 +754,7 @@ theorem solution
       exact hΨu
     have h2 := hμAK (fun z => A (z * u))
     rw [h2]
-    simp only [hA, hS]
+    simp only [hA]
     exact TorusFibreNat.section_unfold K L νK σ δ τ cτ hcτ hτc s hsc hss q u h1
   have hE' : ∀ ū : MulAction.orbitRel.Quotient AK (AdeleRing (𝓞 L) L)ˣ,
       ∫ b : AK, Ψ ((b : (AdeleRing (𝓞 L) L)ˣ) * ū.out) * A ((b : (AdeleRing (𝓞 L) L)ˣ) * ū.out) ∂μAK =

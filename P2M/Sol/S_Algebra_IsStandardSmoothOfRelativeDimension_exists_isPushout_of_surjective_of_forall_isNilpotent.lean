@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_isPushout_of_surjective_of_forall_isNilpotent
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem ker_π :
       rw [J, Ideal.map_span, ← Set.range_comp]
       congr 1
       ext j
-      simp [Function.comp, map_liftRel]
+      simp [map_liftRel]
     rw [hJ, Ideal.mem_map_iff_of_surjective _ (MvPolynomial.map_surjective _ hf)] at hp'
     obtain ⟨q, hq, hqp⟩ := hp'
     have hpq : p - q ∈ RingHom.ker (MvPolynomial.map (σ := ι) (algebraMap R R₀)) := by

@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
 
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_comp_eq_of_isBaseChange_of_surjective
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_exists_unit_eq_mul_chartERing_eta_of_line_eq
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_algHom_chartERing_comp_eq_of_isBaseChange_of_surjective
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_exists_unit_eq_mul_chartERing_eta_of_line_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_IsQuadrupleOf_exists_mul_eq_and_map_eq_of_isBaseChange_of_inEdgeChart
 
 set_option autoImplicit false
@@ -26,7 +29,7 @@ theorem isUnit_of_isUnit_map {R S : Type} [CommRing R] [CommRing S] (f : R →+*
     refine ⟨n, ?_⟩
     have := Ideal.pow_mem_pow hk n
     rw [hn] at this
-    simpa using this
+    exact this
   have hu : IsUnit (a * b) := by
     have := hnil.isUnit_add_one
     rwa [sub_add_cancel] at this

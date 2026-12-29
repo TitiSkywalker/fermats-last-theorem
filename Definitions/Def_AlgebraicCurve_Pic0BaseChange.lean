@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
-import Definitions.Def_ModularCurve_DegeneracyVp
+module
+public import Definitions.Def_AlgebraicCurve_ConstantFieldPullback
+public import Definitions.Def_ModularCurve_DegeneracyVp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

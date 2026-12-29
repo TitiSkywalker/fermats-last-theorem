@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_SUnitsModule
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
-import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SUnitsModule
+public import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
+public import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_moduleFinite_sUnitsRep
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem finite_placesAbove (E K : Type) [Field E] [NumberField E] [Field K] [Num
       ⋃ v ∈ S, (fun u : HeightOneSpectrum (𝓞 K) => u.asIdeal) ⁻¹' (v.asIdeal.primesOver (𝓞 K)) := by
     intro u hu
     rw [NumberField.SUnits.mem_placesAbove] at hu
-    simp only [Set.mem_iUnion, Set.mem_preimage]
+    simp only [Set.mem_iUnion]
     exact ⟨u.under (𝓞 E), hu, u.isPrime, ⟨rfl⟩⟩
   refine Set.Finite.subset (Set.Finite.biUnion S.finite_toSet fun v _ => ?_) hsub
   haveI := v.isMaximal

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_FiniteFlat_SchematicClosure
+module
+public import Mathlib
+public import Definitions.Def_FiniteFlat_SchematicClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 
@@ -78,7 +84,7 @@ theorem mem_closureTensorSpan_of_smul_mem [IsDomain R] [IsPrincipalIdealRing R]
   have hp_fix : ∀ g : G, g ∈ flatClosure B → p g = g := by
     intro g hg
     rw [hp, Submodule.projection_eq_self_iff]
-    simpa [Subalgebra.mem_toSubmodule] using hg
+    simpa using hg
 
   set P : G ⊗[R] G →ₗ[R] G ⊗[R] G := TensorProduct.map p p with hP
   have hP_mem : ∀ z : G ⊗[R] G, P z ∈ closureTensorSpan B := by
@@ -159,7 +165,7 @@ theorem tensorToGenericFibre_injective [IsDomain R] [IsPrincipalIdealRing R]
     have h2 : (TensorProduct.lid R G).symm a = (TensorProduct.lid R G).symm b := by
       apply h1
       rw [key, key]
-      simpa using hab
+      exact hab
     exact (TensorProduct.lid R G).symm.injective h2
 
   intro x y hxy
@@ -313,7 +319,7 @@ noncomputable def genericFibreAlgHom (B : Subalgebra F (F ⊗[R] G)) :
 @[simp]
 lemma genericFibreAlgHom_tmul (B : Subalgebra F (F ⊗[R] G)) (f : F) (h : flatClosure B) :
     genericFibreAlgHom B (f ⊗ₜ[R] h) = f ⊗ₜ[R] (h : G) := by
-  simp [genericFibreAlgHom, TensorProduct.smul_tmul', smul_eq_mul]
+  simp [genericFibreAlgHom, TensorProduct.smul_tmul']
 
 theorem genericFibreAlgHom_injective [IsDomain R] [IsFractionRing R F]
     (B : Subalgebra F (F ⊗[R] G)) : Function.Injective (genericFibreAlgHom B) := by
@@ -350,7 +356,7 @@ theorem range_genericFibreAlgHom [IsDomain R] [IsFractionRing R F]
         ≤ Subalgebra.toSubmodule (genericFibreAlgHom B).range := by
       rw [← span_image_flatClosure (R := R) (F := F) B, Submodule.span_le]
       rintro _ ⟨g, hg, rfl⟩
-      simp only [SetLike.mem_coe, Subalgebra.mem_toSubmodule]
+      simp only [Subalgebra.mem_toSubmodule]
       refine ((genericFibreAlgHom B).mem_range).mpr
         ⟨1 ⊗ₜ[R] (⟨g, hg⟩ : flatClosure B), ?_⟩
       rw [genericFibreAlgHom_tmul]

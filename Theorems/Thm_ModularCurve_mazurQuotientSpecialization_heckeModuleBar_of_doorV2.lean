@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_JZeroGoodReductionV2
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_StepThreeDoorPredicates
-import P2M.Util
-import P2M.Sol.S_ModularCurve_mazurQuotientSpecialization_heckeModuleBar_of_doorV2
+module
+public import Definitions.Def_ModularCurve_JZeroGoodReductionV2
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_StepThreeDoorPredicates
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_mazurQuotientSpecialization_heckeModuleBar_of_doorV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve IsLocalRing
 set_option synthInstance.maxHeartbeats 80000 in

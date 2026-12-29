@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qCoeff_eq_ite_dvd_of_prime
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem exists_conj_eq (N p : ℕ) (hp : 0 < p) (j : ℤ) (γ : SL(2, ℤ)) (hγ
     subst ha' hb' hc' hd'
     ext i j'
     fin_cases i <;> fin_cases j' <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, upperRightHom_apply] <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
       (try field_simp) <;>
       first
         | linear_combination (j : ℝ) * hcR
@@ -104,12 +110,11 @@ theorem gamma1_le (N p : ℕ) (hp : 0 < p) :
 
 theorem gamma1_le_conj' (N p : ℕ) (hp : 0 < p) (j : ℕ) :
     ((Gamma1 (p ^ 2 * N) : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤
-      ConjAct.toConjAct (upperRightHom ((j : ℝ) / p))⁻¹ • ((Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) := by
-  simpa using gamma1_le_conj N p hp j
+      ConjAct.toConjAct (upperRightHom ((j : ℝ) / p))⁻¹ • ((Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) := gamma1_le_conj N p hp j
 
 theorem upperRightHom_smul (t : ℝ) (τ : ℍ) : upperRightHom t • τ = t +ᵥ τ := by
   ext
-  simp [σ, num, denom, coe_vadd, UpperHalfPlane.coe_smul, add_comm]
+  simp [σ, num, denom, UpperHalfPlane.coe_smul, add_comm]
 
 theorem slash_upperRightHom_apply (f : ℍ → ℂ) (k : ℤ) (t : ℝ) (τ : ℍ) :
     (f ∣[k] upperRightHom t) τ = f (t +ᵥ τ) := by

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_AlgebraicCurve_AffinoidCentre
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_ComponentChart_ord_residue_pos_iff_of_isCentre_of_comap_eq
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
+public import Definitions.Def_AlgebraicCurve_AffinoidCentre
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_ComponentChart_ord_residue_pos_iff_of_isCentre_of_comap_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckePair
-import P2M.Util
-import P2M.Sol.S_LocalGL2_existsUnique_mem_doubleCoset_zpow
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+public import P2M.Sol.S_LocalGL2_existsUnique_mem_doubleCoset_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open LocalGL2 HeckePair
 theorem LocalGL2.existsUnique_mem_doubleCoset_zpow

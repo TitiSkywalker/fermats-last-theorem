@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sigmaTensor_twistedResolvent_sub_mul_eq_one_sub_norm_smul_and_twistedResolvent_sigmaTensor_sub_mul_eq
 
 set_option autoImplicit false
@@ -73,7 +77,7 @@ theorem norm_algEquiv {S T : Type} [Ring S] [Ring T] [Algebra A S] [Algebra A T]
   have h : (Algebra.lmul A T (e x) : T →ₗ[A] T) =
       (e.toLinearEquiv : S →ₗ[A] T) ∘ₗ (Algebra.lmul A S x : S →ₗ[A] S) ∘ₗ (e.toLinearEquiv.symm : T →ₗ[A] S) := by
     ext y
-    simp [Algebra.coe_lmul_eq_mul]
+    simp
   rw [h, LinearMap.det_conj]
 
 theorem rcomm_map (g : L ≃ₐ[K] L) (z : A ⊗[K] L) :

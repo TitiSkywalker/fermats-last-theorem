@@ -1,9 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Topology.Compactness.LocallyCompact
-import P2M.Util
-import P2M.Sol.S_RegularSingular_exists_twoLevel_coeff_of_transport_of_slice_expansion
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import P2M.Util
+public import P2M.Sol.S_RegularSingular_exists_twoLevel_coeff_of_transport_of_slice_expansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

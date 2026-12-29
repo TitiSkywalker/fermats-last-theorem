@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
-import Theorems.Thm_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_subalgebra_pow_char_pow_isReduced
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
+public import Theorems.Thm_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_map_toAlgHom_tensor_of_free_map_of_ker_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_forall_isReduced_of_perfectField
 
 set_option maxHeartbeats 800000
@@ -35,7 +40,7 @@ noncomputable def cancelIso (N : Type*) [AddCommGroup N] [Module R N] :
 theorem cancelIso_tmul {N : Type*} [AddCommGroup N] [Module R N] (s s' : S) (m : M) (n : N) :
     cancelIso R S M N ((s ⊗ₜ[R] m) ⊗ₜ[S] (s' ⊗ₜ[R] n)) = (s' * s) ⊗ₜ[R] (m ⊗ₜ[R] n) := by
   simp [cancelIso, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
-    TensorProduct.AlgebraTensorModule.assoc_tmul, TensorProduct.smul_tmul', smul_eq_mul]
+    TensorProduct.AlgebraTensorModule.assoc_tmul, TensorProduct.smul_tmul']
 
 theorem cancelIso_naturality {N : Type*} [AddCommGroup N] [Module R N] {N' : Type*} [AddCommGroup N'] [Module R N']
     (f : N →ₗ[R] N') (z : (S ⊗[R] M) ⊗[S] (S ⊗[R] N)) :

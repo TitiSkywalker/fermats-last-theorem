@@ -1,23 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
-import Theorems.Thm_V3Glue_ChartInput_comap_iotaY_compG_chainPosPrime_eq
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_range_comp_bcMap_eq_closure_and_isClosed
-import Theorems.Thm_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal
-import Theorems.Thm_V3Glue_ChartInput_prod_compG_comap_iotaY_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_prod_pow_eq_ofIdealTop_uSec_and_vSec_and_tSec
-import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_idealSheafData_chartTable
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_mul
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_prod_vanishingIdeal_eq_of_pairwise_disjoint_of_support_eq_iSup
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_isRadical_span_natCast_sections_XO
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_crossingPt_of_mem_closure_of_mem_closure
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_or
-import Theorems.Thm_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResolvedModelSiteLevel
+public import Theorems.Thm_V3Glue_ChartInput_comap_iotaY_compG_chainPosPrime_eq
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_comap_iota_vanishingIdeal_closure_lines
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_range_comp_bcMap_eq_closure_and_isClosed
+public import Theorems.Thm_Algebra_Smooth_isReduced_of_isReduced_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal
+public import Theorems.Thm_V3Glue_ChartInput_prod_compG_comap_iotaY_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_prod_pow_eq_ofIdealTop_uSec_and_vSec_and_tSec
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_Resolution_exists_idealSheafData_chartTable
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_crossingPt
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_prod_vanishingIdeal_eq_of_pairwise_disjoint_of_support_eq_iSup
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_eq_of_forall_comap_openCover_eq
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_isRadical_span_natCast_sections_XO
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_crossingPt_of_mem_closure_of_mem_closure
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_bcMap_genericPoint_specializes_or
+public import Theorems.Thm_ModularCurve_DRLevel_bcMap_apply_notMem_preimage_basicOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3AsmLevel_comp_prod
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec
@@ -86,7 +90,7 @@ private theorem lineSet_last_eq_closure_lineUGen [(Ideal.span {t} : Ideal W).IsM
     lineSet t e e = closure {lineUGen t e (Ideal.span {t}) (mem_span_t t) i} := by
   ext z
   rw [mem_closure_lineUGen_last_iff _ _ _ _ i hi, lineSet]
-  simp only [Set.mem_union, Set.mem_iUnion, Set.mem_image, zeroLocus_U_eq, zeroLocus_V_eq, Set.mem_setOf_eq]
+  simp only [Set.mem_union, Set.mem_iUnion, Set.mem_image, zeroLocus_U_eq, Set.mem_setOf_eq]
   constructor
   · rintro (⟨j, hj, Q, hQ, rfl⟩ | ⟨j, hj, Q, hQ, rfl⟩)
     · have : j = i := Fin.ext (by omega)
@@ -716,13 +720,13 @@ private theorem comap_ιY_comp_eq
     refine Fin.cases ?_ (fun j1 => ?_) j
     · have h := E9CP.Model.eq_vanishingIdeal_closure_lineGen ((q : ℕ) : O) (C.thick n)
         (Fc (C.thick n)) hFe ⟨0, C.one_le_thick n⟩
-      simp only [Fin.cases_zero, lam]
+      simp only [Fin.cases_zero]
       rw [show (0 : Fin (C.thick n + 1)) = ⟨((⟨0, C.one_le_thick n⟩ : Fin (C.thick n)) : ℕ), by omega⟩ from rfl, h,
         Scheme.IdealSheafData.coe_support_vanishingIdeal]
       rfl
     · have h := E9CP.Model.eq_vanishingIdeal_closure_lineUGen_last ((q : ℕ) : O) (C.thick n)
         (Fc (C.thick n)) hFe ⟨C.thick n - 1, by have := C.one_le_thick n; omega⟩ (by have := C.one_le_thick n; simp only; omega)
-      simp only [Fin.cases_succ, lam]
+      simp only [Fin.cases_succ]
       rw [h, Scheme.IdealSheafData.coe_support_vanishingIdeal]
       rfl
   have L3end : ∀ j : Fin 2, IsReduced (pullback (C.g n) (Fc (C.thick n) (Fin.cases 0 (fun _ => Fin.last _) j)).subschemeι) := by
@@ -744,7 +748,7 @@ private theorem comap_ιY_comp_eq
       rw [E9CP.Model.lineGen_congr_ideal _ _ _ (V3AsmLevel.p_mem_maximalIdeal O hϖ) hϖ.symm]
       exact h4.1
     · have hj1 : j1.succ = 1 := Fin.ext (by have := j1.2; simp only [Fin.val_succ, Fin.val_one]; omega)
-      simp only [Fin.cases_succ, lam, hj1]
+      simp only [lam, hj1]
       rw [E9CP.Model.lineUGen_congr_ideal _ _ _ (V3AsmLevel.p_mem_maximalIdeal O hϖ) hϖ.symm]
       exact h4.2
   have key := V3Glue.ChartInput.comap_iotaY_compG_chainPosPrime_eq C (V3AsmLevel.hRF 𝔛 O ρO κ toκ hϖ H)
@@ -882,7 +886,7 @@ private theorem prod_comp_comap_ιY [Fintype (V3Glue.LevelSite.Node 𝔛 κ (to�
     rfl
   have key := V3Glue.ChartInput.prod_compG_comap_iotaY_eq C (V3AsmLevel.hRF 𝔛 O ρO κ toκ hϖ H) (V3AsmLevel.gRes 𝔛 O ρO κ toκ hϖ H)
     (V3AsmLevel.hgRes 𝔛 O ρO κ toκ hϖ H) (V3AsmLevel.ξ 𝔛 O ρO κ toκ) hξ n _ F hcomp hprod
-  simp only [V3AsmLevel.comp_def]
+  simp only
   exact key
 
 private theorem prod_comp_comap_ιY' [Fintype (V3Glue.LevelSite.Node 𝔛 κ (toκ.comp ρO))] (n : V3Glue.LevelSite.Node 𝔛 κ (toκ.comp ρO)) :
@@ -1305,7 +1309,7 @@ private theorem comp_prod_of_hY [Fintype (V3Glue.LevelSite.Node 𝔛 κ (toκ.co
       (ofIdealTop (Ideal.span {((q : ℕ) : Γ((ℭ).B, ⊤))})).comap ((ℭ).toB n) := by
     intro n
     have h := hY n
-    simp only [V3AsmLevel.comp_def, map_natCast] at h
+    simp only [map_natCast] at h
     exact h
   simp only [V3AsmLevel.comp_def] at hX0 ⊢
   exact (ℭ).compG_prod_ideal_eq_span_natCast (V3AsmLevel.hRF 𝔛 O ρO κ toκ hϖ H) (V3AsmLevel.gRes 𝔛 O ρO κ toκ hϖ H)

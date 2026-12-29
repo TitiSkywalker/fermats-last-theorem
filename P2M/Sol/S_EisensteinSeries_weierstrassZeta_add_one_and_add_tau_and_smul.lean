@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_WeierstrassZeta
-import Theorems.Thm_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_WeierstrassZeta
+public import Theorems.Thm_EisensteinSeries_hasSum_weierstrassZeta_sub_mul_G2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_weierstrassZeta_add_one_and_add_tau_and_smul
 
 set_option autoImplicit false
@@ -82,7 +87,7 @@ theorem weierstrassZeta_smul (γ : SL(2, ℤ)) (z : ℂ) :
   ring
 
 lemma cot_neg (x : ℂ) : Complex.cot (-x) = -Complex.cot x := by
-  simp [Complex.cot_eq_cos_div_sin, Complex.sin_neg, Complex.cos_neg, div_neg]
+  simp [Complex.cot_eq_cos_div_sin, Complex.cos_neg, div_neg]
 
 lemma cot_pi_add_one (w : ℂ) : Complex.cot (π * (w + 1)) = Complex.cot (π * w) := by
   rw [Complex.cot_pi_eq_exp_ratio, Complex.cot_pi_eq_exp_ratio]
@@ -93,7 +98,7 @@ lemma cot_pi_add_one (w : ℂ) : Complex.cot (π * (w + 1)) = Complex.cot (π * 
 lemma norm_cexp_two_pi_I (w : ℂ) : ‖cexp (2 * π * I * w)‖ = Real.exp (-2 * π * w.im) := by
   rw [Complex.norm_exp]
   congr 1
-  simp [Complex.mul_re, Complex.mul_im, mul_comm]
+  simp [Complex.mul_re, Complex.mul_im]
 
 lemma pi_cot_add_eq (w : ℂ) (hq : cexp (2 * π * I * w) ≠ 1) :
     π * Complex.cot (π * w) + π * I =
@@ -151,11 +156,11 @@ lemma tendsto_pi_cot_add (z : ℂ) :
       UpperHalfPlane.coe_im, UpperHalfPlane.coe_re, zero_mul, add_zero]
     have h1 : -z.im / τ.im + 1 ≤ M := le_trans hN₀ hMN
     have h2 := (div_le_iff₀ hτ).mp (by linarith : -z.im / τ.im ≤ M - 1)
-    nlinarith
+    linarith
   refine (norm_pi_cot_add_le hτ hIm).trans (le_of_eq ?_)
   have : Real.exp (-2 * π * (z + (M : ℂ) * τ).im) = Real.exp (-2 * π * z.im) * ρ ^ M := by
     simp only [Complex.add_im, Complex.mul_im, Complex.natCast_re, Complex.natCast_im,
-      UpperHalfPlane.coe_im, UpperHalfPlane.coe_re, zero_mul, add_zero]
+      UpperHalfPlane.coe_im, UpperHalfPlane.coe_re, add_zero]
     rw [hρ, ← Real.exp_nat_mul, ← Real.exp_add]; ring_nf
   rw [this]; ring
 
@@ -180,8 +185,7 @@ lemma NotLat.add_intCast {z : ℂ} (hz : NotLat τ z) (n : ℤ) : NotLat τ (z +
 lemma NotLat.add_intCast_mul {z : ℂ} (hz : NotLat τ z) (n : ℤ) : NotLat τ (z + n * τ) := by
   intro v hv
   apply hz (v - ![n, 0])
-  simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, sub_zero, Int.cast_sub,
-    Int.cast_zero]
+  simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, sub_zero, Int.cast_sub]
   linear_combination hv
 
 variable (τ)
@@ -236,7 +240,7 @@ theorem weierstrassZeta_add_tau {z : ℂ} (hz : NotLat τ z) :
     have tA : Tendsto (fun M : ℕ => A (M + 1)) atTop (𝓝 (-(π * I))) := by
       have := (tendsto_pi_cot_add τ z).comp (tendsto_add_atTop_nat 1)
       refine this.congr fun M => ?_
-      simp [hA, Function.comp]
+      simp [hA]
     have tB : Tendsto (fun M : ℕ => B M) atTop (𝓝 (π * I)) := tendsto_pi_cot_sub τ z
     exact (tA.sub_const _).add (tB.const_sub _)
   have t4 : Tendsto (fun M : ℕ => ∑ m ∈ Finset.range M, (A (m + 2) + B m) -

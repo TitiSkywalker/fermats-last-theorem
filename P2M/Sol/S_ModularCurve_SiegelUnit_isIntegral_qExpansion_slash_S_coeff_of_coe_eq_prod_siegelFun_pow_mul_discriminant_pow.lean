@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
-import Theorems.Thm_ModularCurve_qParam_coeff_unique
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul
-import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_isIntegral_hasSum_prod_siegelFun_pow
+public import Theorems.Thm_ModularCurve_qParam_coeff_unique
+public import Theorems.Thm_ModularCurve_hasSum_coeff_etaProd_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_isIntegral_qExpansion_slash_S_coeff_of_coe_eq_prod_siegelFun_pow_mul_discriminant_pow
 
 set_option autoImplicit false
@@ -87,7 +91,7 @@ theorem natCast_mem_strictPeriods_GammaS (N : ℕ) :
   ext i j
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
     ← zpow_natCast, ModularGroup.coe_T_zpow]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem GammaS_le_conjS (N : ℕ) :
     ((GammaS N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤
@@ -310,7 +314,7 @@ variable (N : ℕ) [NeZero N]
 
 theorem isIntegral_intCast (z : ℤ) : IsIntegral ℤ (z : ℂ) := by
   have := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z)
-  simpa using this
+  exact this
 
 theorem main (m : ZMod N → ZMod N → ℕ) (t : ℕ)
     (ϑ : ModularForm Γ₁(N) (12 * (t : ℤ)))

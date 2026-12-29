@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfOrderData
-import Theorems.Thm_HopfOrder_isHopfOrder_map
-import Theorems.Thm_HopfOrder_map_hopfKer_eq_inf_hopfKer
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfOrderData
+public import Theorems.Thm_HopfOrder_isHopfOrder_map
+public import Theorems.Thm_HopfOrder_map_hopfKer_eq_inf_hopfKer
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_finite_projective_hopfKer_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_eq_of_le_of_comap_hopfKer_eq_of_map_eq
 
 set_option autoImplicit false
@@ -118,7 +123,7 @@ theorem main
       exact LinearMap.congr_fun hlin (Coalgebra.comul (R := R) y)
     refine TensorProduct.ext' fun a b => ?_
     simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, TensorProduct.map_tmul,
-      Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
+      Algebra.TensorProduct.map_tmul]
     show (ι a) ⊗ₜ[R] q' (ι b) = ΦA (a ⊗ₜ[R] q b)
     rw [hq'ι]
     rfl

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CongruenceSubgroup_Gamma_div_le_gamma1_inf_Gamma_sup_zpowers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_sum_eq_forall_gamma1_div_slash_eq
 
 set_option autoImplicit false
@@ -272,7 +277,7 @@ lemma gL_mem_Gamma (m : ℕ) : gL (m : ℤ) ∈ CongruenceSubgroup.Gamma m := by
 lemma gL_comm (m m' : ℤ) : gL m * gL m' = gL m' * gL m := by
   ext i j
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, coe_gL, coe_gL]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]; ring
 
 lemma comm_gL_eq_one (m m' : ℤ) : gL m * gL m' * (gL m)⁻¹ * (gL m')⁻¹ = 1 := by
   rw [gL_comm, mul_inv_cancel_right, mul_inv_cancel]
@@ -290,7 +295,7 @@ lemma conj_gL_mem_Gamma (N : ℕ) {h : SL(2, ℤ)} (hh : h ∈ Gamma1 N) (c : �
   ext i j
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, SL_reduction_mod_hom_val, gL_apply, ha, hd, hc0,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, gL_apply, ha, hd, hc0,
       mul_neg, neg_mul, hbc', hcb]
 
 lemma T_zpow_mem_Gamma1 (N : ℕ) (b : ℤ) : ModularGroup.T ^ b ∈ Gamma1 N := by
@@ -306,8 +311,8 @@ lemma T_zpow_neg_mul_mem_Gamma {M : ℕ} {m : SL(2, ℤ)} (hm : m ∈ Gamma1 M) 
     intro i j
     show ((ModularGroup.T ^ (-(m 0 1)) * m : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) i j = _
     rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-  simp only [e, of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
+  simp only [e, of_apply, cons_val_zero, cons_val_one, empty_val', cons_val_fin_one]
   push_cast
   rw [ha, hd, hc]
   exact ⟨by ring, by ring, rfl, rfl⟩

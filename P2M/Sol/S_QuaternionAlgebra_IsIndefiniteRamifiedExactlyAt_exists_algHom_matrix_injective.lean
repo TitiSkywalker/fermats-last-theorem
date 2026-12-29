@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_exists_algHom_matrix_injective
 
 set_option autoImplicit false
@@ -17,11 +22,11 @@ noncomputable def D (s : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![s, 0; 0, -s]
 noncomputable def J (c : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; c, 0]
 
 theorem D_mul_D (s : ℝ) : D s * D s = (s * s) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [D, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [D, Matrix.mul_apply]
 theorem J_mul_J (c : ℝ) : J c * J c = c • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply]
 theorem J_mul_D (s c : ℝ) : J c * D s = -(D s * J c) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [D, J, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [D, J, Matrix.mul_apply, mul_comm]
 
 theorem ratSmul_eq (r : ℚ) (M : Matrix (Fin 2) (Fin 2) ℝ) : r • M = (r : ℝ) • M := by
   rw [← algebraMap_smul ℝ r M]; rfl

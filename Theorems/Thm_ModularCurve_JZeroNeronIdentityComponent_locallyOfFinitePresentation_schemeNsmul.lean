@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_locallyOfFinitePresentation_schemeNsmul
+module
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronIdentityComponent_locallyOfFinitePresentation_schemeNsmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicGeometry GoodReductionJacobian ModularCurve
 

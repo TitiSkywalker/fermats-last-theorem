@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_isOrbitalIntegral_indicator_scalar_localIntegralSet_and_principalCongruence_of_depth_of_forall_not_diagonal
-import Theorems.Thm_AutomorphicForm_measure_setOf_mem_localCentralizer_pos_and_lt_top_of_forall_not_diagonal
-import Theorems.Thm_AutomorphicForm_isLocalTestFn_indicator_scalar_mul_localIntegralSet_and_indicator_principalCongruence
-import Theorems.Thm_AutomorphicForm_exists_generator_and_seq_mem_localCentralizer_tendsto_scalar_of_forall_not_diagonal
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_isOrbitalIntegral_indicator_scalar_localIntegralSet_and_principalCongruence_of_depth_of_forall_not_diagonal
+public import Theorems.Thm_AutomorphicForm_measure_setOf_mem_localCentralizer_pos_and_lt_top_of_forall_not_diagonal
+public import Theorems.Thm_AutomorphicForm_isLocalTestFn_indicator_scalar_mul_localIntegralSet_and_indicator_principalCongruence
+public import Theorems.Thm_AutomorphicForm_exists_generator_and_seq_mem_localCentralizer_tendsto_scalar_of_forall_not_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mul_measureReal_torusUnits_eq_neg_div_of_forall_isOrbitalIntegral_eq_add_nhds_scalar_of_forall_not_diagonal
 attribute [-simp] LT.LatticeTree.IntegralAut.refl_toField LT.LatticeTree.vecPair_one LT.LatticeTree.IntegralAut.mk.sizeOf_spec LT.LatticeTree.galVec_refl LT.LatticeTree.mulVecPair_zero LT.LatticeTree.galVec_apply LT.LatticeTree.vecPair_zero LT.LatticeTree.IntegralAut.refl_toBase LT.LatticeTree.scalarGL_coe LT.LatticeTree.IntegralAut.mk.injEq LT.LatticeTree.IntegralAut.comp_toBase_apply LT.LatticeTree.IntegralAut.unitMap_coe LT.LatticeTree.latticeGal_refl LT.LatticeTree.gammaZero_coe LT.LatticeTree.Vertex.act_mk LT.LatticeTree.Vertex.galAct_mk LT.LatticeTree.transvectionGate_coe LT.LatticeTree.mulVecPair_one LT.LatticeTree.diagSnd_coe LT.LatticeTree.unitOfNeZero_coe LT.LatticeTree.IntegralAut.comp_toField_apply LT.LatticeTree.mulVecLinR_apply LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -42,11 +47,11 @@ theorem solve_ram (A q θ : ℂ) (m : ℕ) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h
   have hL : (q ^ (m + 1) - 1) / ((q - 1) * θ) - (q ^ m - 1) / ((q - 1) * θ)
         - (q ^ (m + 1 + 1) - 1) / ((q - 1) * θ) + (q ^ (m + 1) - 1) / ((q - 1) * θ)
       = -((q ^ m * (q - 1) ^ 2) * u) := by
-    simp only [div_eq_mul_inv, hu]; ring
+    simp only [hu]; ring
   have hR : (q ^ (m + 1) - 1) / ((q - 1) * θ) * ((q ^ (m + 1) - 1) / ((q - 1) * θ))
         - (q ^ (m + 1 + 1) - 1) / ((q - 1) * θ) * ((q ^ m - 1) / ((q - 1) * θ))
       = 1 * (q ^ m * (q - 1) ^ 2) * u ^ 2 := by
-    simp only [div_eq_mul_inv, hu]; ring
+    simp only [hu]; ring
   rw [hL, hR] at h
   have hA := solve_core A _ u 1 (mul_ne_zero (pow_ne_zero _ hq) (pow_ne_zero _ hq1)) hu0 h
   rw [hA, hu, one_mul]
@@ -65,11 +70,11 @@ theorem solve_unr (A q θ : ℂ) (m : ℕ) (hm : 1 ≤ m) (hq : q ≠ 0) (hq1 : 
   have hL : ((q + 1) * q ^ (n + 1) - 2) / ((q - 1) * θ) - ((q + 1) * q ^ n - 2) / ((q - 1) * θ)
         - ((q + 1) * q ^ (n + 1 + 1) - 2) / ((q - 1) * θ) + ((q + 1) * q ^ (n + 1) - 2) / ((q - 1) * θ)
       = -(((q + 1) * q ^ n * (q - 1) ^ 2) * u) := by
-    simp only [div_eq_mul_inv, hu]; ring
+    simp only [hu]; ring
   have hR : ((q + 1) * q ^ (n + 1) - 2) / ((q - 1) * θ) * (((q + 1) * q ^ (n + 1) - 2) / ((q - 1) * θ))
         - ((q + 1) * q ^ (n + 1 + 1) - 2) / ((q - 1) * θ) * (((q + 1) * q ^ n - 2) / ((q - 1) * θ))
       = 2 * ((q + 1) * q ^ n * (q - 1) ^ 2) * u ^ 2 := by
-    simp only [div_eq_mul_inv, hu]; ring
+    simp only [div_eq_mul_inv]; ring
   rw [hL, hR] at h
   have hA := solve_core A _ u 2
     (mul_ne_zero (mul_ne_zero hq2 (pow_ne_zero _ hq)) (pow_ne_zero _ hq1)) hu0 h

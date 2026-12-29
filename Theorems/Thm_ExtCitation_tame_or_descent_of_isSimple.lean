@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import P2M.Util
-import P2M.Sol.S_ExtCitation_tame_or_descent_of_isSimple
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_tame_or_descent_of_isSimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

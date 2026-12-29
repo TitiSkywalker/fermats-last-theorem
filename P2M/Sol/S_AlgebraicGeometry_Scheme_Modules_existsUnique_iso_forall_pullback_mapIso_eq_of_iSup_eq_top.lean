@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_existsUnique_hom_app_eq_of_iSup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_existsUnique_iso_forall_pullback_mapIso_eq_of_iSup_eq_top
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ lemma map_bijective_of_eq (M : X.Modules) {U V : X.Opens} (e : U = V) (i : U ⟶
     Function.Bijective (M.presheaf.map i.op) := by
   subst e
   obtain rfl : i = 𝟙 U := Subsingleton.elim _ _
-  simp only [op_id]
+  simp only
   exact ⟨fun a b h => by simpa using h, fun b => ⟨b, by simp⟩⟩
 
 lemma pullbackComp_inv_app_app_pullbackLocalSection (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules)
@@ -166,7 +171,7 @@ lemma T_nest {M N : X.Modules} {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ X) (f�
         (((pullbackComp j f₁).hom.app P).app ((j ≫ f₁) ⁻¹ᵁ W)
           (pullbackLocalSection j (pullbackLocalSection f₁ y))) := rfl
     rw [h1, pullbackComp_hom_app_app_pullbackLocalSection]
-    simp [pullbackCongr]
+    simp
     rfl
 
   have hih : ∀ (P : X.Modules) (z : Γ((Scheme.Modules.pullback (j ≫ f₁)).obj P, (j ≫ f₁) ⁻¹ᵁ W)),
@@ -188,8 +193,7 @@ lemma T_nest {M N : X.Modules} {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ X) (f�
         (Scheme.Modules.pullback f₁ ⋙ Scheme.Modules.pullback j).obj N =>
       Scheme.Modules.Hom.app ψ ((j ≫ f₁) ⁻¹ᵁ W) (pullbackLocalSection j (pullbackLocalSection f₁ x)))
       (congrArg Iso.hom hc)
-    simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom, Scheme.Modules.Hom.comp_app,
-      CategoryTheory.comp_apply] at h
+    simp only [Functor.mapIso_hom, Iso.trans_hom, Iso.symm_hom, CategoryTheory.comp_apply] at h
     exact h
   have h2' : ∀ x : Γ(N, W),
       Scheme.Modules.Hom.app (M := (Scheme.Modules.pullback f₁ ⋙ Scheme.Modules.pullback j).obj N)
@@ -203,8 +207,7 @@ lemma T_nest {M N : X.Modules} {Y₁ Y₂ : Scheme.{u}} (f₁ : Y₁ ⟶ X) (f�
         (Scheme.Modules.pullback f₁ ⋙ Scheme.Modules.pullback j).obj M =>
       Scheme.Modules.Hom.app ψ ((j ≫ f₁) ⁻¹ᵁ W) (pullbackLocalSection j (pullbackLocalSection f₁ x)))
       (congrArg Iso.inv hc)
-    simp only [Functor.mapIso_inv, Iso.trans_inv, Iso.symm_inv, Scheme.Modules.Hom.comp_app,
-      CategoryTheory.comp_apply] at h
+    simp only [Functor.mapIso_inv, Iso.trans_inv, Iso.symm_inv, Scheme.Modules.Hom.comp_app] at h
     exact h
   constructor
   · intro x

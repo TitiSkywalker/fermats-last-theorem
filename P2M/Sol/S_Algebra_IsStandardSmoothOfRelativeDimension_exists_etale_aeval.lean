@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
-import Theorems.Thm_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+public import Theorems.Thm_MvPolynomial_isStandardSmoothOfRelativeDimension_natCard
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsStandardSmoothOfRelativeDimension_exists_etale_aeval
 
 set_option autoImplicit false

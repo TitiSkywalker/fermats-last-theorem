@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
-import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
-import Theorems.Thm_AlgebraicCurve_isClosed_singleton_of_ne_genericPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageCrossingFrame
+public import Theorems.Thm_AlgebraicCurve_infinite_setOf_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_ker_stalkMap_eq_branchIdeal_and_branchIdeal_sup_branchIdeal_eq_maximalIdeal_of_isReduced_pullback
 
 set_option autoImplicit false
@@ -226,7 +230,7 @@ private theorem map_eq_of_flat_of_forall_le {A B : Type*} [CommRing A] [CommRing
       algebraMap A (B ⧸ P.map (algebraMap A B)) a • (0 : B ⧸ P.map (algebraMap A B)) := by
     rw [smul_zero, smul_eq_mul, IsScalarTower.algebraMap_apply A B (B ⧸ P.map (algebraMap A B)),
       Ideal.Quotient.algebraMap_eq, ← map_mul]
-    simpa using congrArg (Ideal.Quotient.mk (P.map (algebraMap A B))) hsq
+    exact congrArg (Ideal.Quotient.mk (P.map (algebraMap A B))) hsq
   exact Ideal.Quotient.eq_zero_iff_mem.mp (hreg hzero)
 
 private theorem map_eq_of_flat_of_forall_le_ringHom {A B : Type*} [CommRing A] [CommRing B] (ψ : A →+* B)
@@ -382,7 +386,7 @@ private theorem isRadical_of_specLift {Z : Scheme.{u}} [IsReduced Z] (j : Z ⟶ 
       Ideal.Quotient.mk K a := by
     have := claim (g ≫ j) hg hpt a
     rw [Scheme.stalkClosedPointTo_comp] at this
-    simp only [CommRingCat.comp_apply] at this
+    simp only at this
     exact this
   have ham : a ^ m ∈ K := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_pow]

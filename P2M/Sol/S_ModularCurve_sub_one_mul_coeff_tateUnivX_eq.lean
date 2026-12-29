@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Theorems.Thm_ModularCurve_tateUniv_equation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Theorems.Thm_ModularCurve_tateUniv_equation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sub_one_mul_coeff_tateUnivX_eq
 attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero
 
@@ -19,7 +24,7 @@ theorem wt_add (e e' : Fin 2 →₀ ℕ) : wt (e + e') = wt e + wt e' := by
   simp only [wt, Finsupp.add_apply, Nat.cast_add]; ring
 
 theorem wt_single (i k : ℕ) : wt (Finsupp.single 0 i + Finsupp.single 1 k) = (i : ℤ) - k := by
-  simp [wt, Finsupp.add_apply, Finsupp.single_apply]
+  simp [wt, Finsupp.add_apply]
 
 def D (f : R2) : R2 := fun e => wt e * MvPowerSeries.coeff e f
 

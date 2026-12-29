@@ -1,6 +1,11 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Mathlib.Tactic.ModCases
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_of_counterexample
 
 set_option autoImplicit false

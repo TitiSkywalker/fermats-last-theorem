@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Theorems.Thm_Algebra_isSmoothAt_of_isSmoothAt_fiber
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Theorems.Thm_Algebra_isSmoothAt_of_isSmoothAt_fiber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_fiberInclusion_mem_smoothLocus_of_mem_smoothLocus_fiberToSpecResidueField
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem opens_ι_appTop_topIso_hom {Y : Scheme.{u}} (V : Y.Opens) :
 omit [CommRing R] in
 theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (W : Z.Opens) :
     W.topIso.inv ≫ (g ∣_ W).appTop ≫ (g ⁻¹ᵁ W).topIso.hom = g.app W := by
-  simp only [Scheme.Opens.topIso_inv, eqToHom_op, TopologicalSpace.Opens.map_top,
+  simp only [eqToHom_op, TopologicalSpace.Opens.map_top,
     Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
   erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
 
@@ -234,7 +239,7 @@ private theorem _root_.Algebra.IsSmoothAt.comap_algEquiv {K A B : Type*} [CommRi
   have h1 : ψ.comp φ = RingHom.id _ := by
     refine IsLocalization.ringHom_ext P.primeCompl ?_
     ext a
-    simp [φ, ψ, Localization.localRingHom_to_map]
+    simp [φ, ψ]
   have h2 : φ.comp ψ = RingHom.id _ := by
     refine IsLocalization.ringHom_ext Q.primeCompl ?_
     ext b
@@ -376,7 +381,7 @@ theorem H1_affine {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (Co
     simp only [m, pullback.map, Category.comp_id]
     exact pullback.lift_fst _ _ _
   have hm_snd : m ≫ snd c y.asIdeal.ResidueField = c.fiberToSpecResidueField y ≫ ι := by
-    simp only [m, pullback.map, Category.comp_id]
+    simp only [pullback.map, Category.comp_id]
     exact pullback.lift_snd _ _ _
 
   have hz' : m.base z ∈ (snd c y.asIdeal.ResidueField).smoothLocus := by
@@ -484,5 +489,4 @@ theorem solution
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] [Flat f] (y : ↥Y)
     [LocallyOfFinitePresentation (f.fiberToSpecResidueField y)] (z : ↥(f.fiber y))
     (hz : z ∈ (f.fiberToSpecResidueField y).smoothLocus) :
-    (f.fiberι y).base z ∈ f.smoothLocus := by
-  exact H1GenY.fiberInclusion_mem_smoothLocus_general f y z hz
+    (f.fiberι y).base z ∈ f.smoothLocus := H1GenY.fiberInclusion_mem_smoothLocus_general f y z hz

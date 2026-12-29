@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ lemma scale_injective (u : Fin d → K) (hu : ∀ i, u i ≠ 0) : Function.Injec
   intro a b hab
   have := congrArg (scale fun i => (u i)⁻¹) hab
   rw [← AlgHom.comp_apply, ← AlgHom.comp_apply, h] at this
-  simpa using this
+  exact this
 
 end Scaling
 
@@ -210,7 +216,7 @@ theorem main :
     have hP₃ : P₃.eval₂ (RingHom.id L) (algebraMap R L τ * algebraMap C L c) = 0 := by
       have h := Polynomial.scaleRoots_eval₂_eq_zero (RingHom.id L) (r := algebraMap C L c)
         (s := algebraMap R L τ) (by rw [Polynomial.eval₂_id]; exact hP₂)
-      simpa using h
+      exact h
 
     have hlift : P₃ ∈ Polynomial.lifts (algebraMap A L) := by
       rw [Polynomial.lifts_iff_coeff_lifts]

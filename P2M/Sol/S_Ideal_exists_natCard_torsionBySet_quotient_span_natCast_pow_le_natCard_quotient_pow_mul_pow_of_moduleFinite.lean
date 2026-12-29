@@ -1,18 +1,22 @@
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-import Mathlib.RingTheory.Filtration
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.Algebra.Module.CharacterModule
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Data.ZMod.QuotientRing
-import Theorems.Thm_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
-import Theorems.Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
-import Theorems.Thm_CharacterModule_natCard_eq_of_finite
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Algebra.Module.CharacterModule
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import Mathlib.Data.ZMod.QuotientRing
+public import Theorems.Thm_Ideal_card_quotient_pow_hilbertSamuel_linear_of_moduleFinite
+public import Theorems.Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_natCard_torsionBySet_quotient_span_natCast_pow_le_natCard_quotient_pow_mul_pow_of_moduleFinite
 
 set_option autoImplicit false
@@ -575,7 +579,7 @@ theorem dualZ_module_finite_int (N : Type u) [AddCommGroup N] [Module R N]
     refine LinearMap.ext fun v => ?_
     have hv : v = ∑ i, v i • Pi.single i (1 : ℤ) := by
       funext j
-      simp [Finset.sum_apply, Pi.single_apply, mul_comm]
+      simp [Finset.sum_apply, Pi.single_apply]
     rw [hv, map_sum, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_smul, map_smul]

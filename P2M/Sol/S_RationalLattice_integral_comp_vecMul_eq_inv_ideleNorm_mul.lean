@@ -1,13 +1,17 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RationalLattice_integral_comp_vecMul_eq_inv_ideleNorm_mul
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -425,7 +429,7 @@ private theorem level_comap_vecMul (V : AddSubgroup (Fin 3 → F)) (n n' : ℕ)
   have hdet : IsUnit (m : Matrix (Fin 3) (Fin 3) F).det :=
     (Matrix.isUnit_iff_isUnit_det _).mp (Units.isUnit m)
   have hd'' : ∀ i j, (d' : F) * (m : Matrix (Fin 3) (Fin 3) F)⁻¹ i j ∈ Ẑ := by
-    simpa only [Matrix.coe_units_inv] using hd'
+    simpa only using hd'
   constructor
   · intro z hz
     choose w hw hzw using fun i => (mem_scaledIntegral_iff _ _).mp (hz i)
@@ -484,7 +488,7 @@ private theorem dual_squeeze (B : Matrix (Fin 3) (Fin 3) ℝ) (hB : B.det ≠ 0)
 
     have hk : B.transpose.mulVec (fun j => (N' : ℝ) * n j) = fun i => ((∑ j, c i j * n j : ℤ) : ℝ) := by
       funext i
-      simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, hBe, Int.cast_sum, Int.cast_mul]
+      simp only [Matrix.mulVec, Matrix.transpose_apply, hBe, Int.cast_sum, Int.cast_mul]
       refine Finset.sum_congr rfl fun j _ => ?_
       field_simp
     rw [← hk, Matrix.mulVec_mulVec, Matrix.transpose_nonsing_inv, Matrix.nonsing_inv_mul _
@@ -502,7 +506,7 @@ private theorem dual_squeeze (B : Matrix (Fin 3) (Fin 3) ℝ) (hB : B.det ≠ 0)
       field_simp
     intro kk
     refine ⟨fun i => ∑ j, k i j * kk j, funext fun i => ?_⟩
-    simp only [Matrix.mulVec, dotProduct, Matrix.transpose_apply, hBi, Int.cast_sum, Int.cast_mul, Finset.sum_div]
+    simp only [Matrix.mulVec, Matrix.transpose_apply, hBi, Int.cast_sum, Int.cast_mul, Finset.sum_div]
     refine Finset.sum_congr rfl fun j _ => ?_
     ring
 
@@ -553,7 +557,7 @@ private theorem eq_zero_of_forall_mem_scaledIntegral_factorial (x : F)
   by_contra hx
   obtain ⟨v, hv⟩ : ∃ v : HeightOneSpectrum (𝓞 ℚ), x v ≠ 0 := by
     by_contra hall
-    simp only [not_exists, ne_eq, not_not] at hall
+    simp only [not_exists, not_not] at hall
     exact hx (IsDedekindDomain.FiniteAdeleRing.ext ℚ fun v => by rw [hall v]; rfl)
   have hv' : Valued.v (x v) ≠ 0 := (Valuation.ne_zero_iff Valued.v).mpr hv
   obtain ⟨M, hlt⟩ := WithZero.exists_exp_neg_natCast_lt hv'
@@ -765,7 +769,7 @@ private theorem abs_det_eq_covolume (L : Submodule ℤ (Fin 3 → ℝ)) [Discret
     rw [Matrix.transpose_apply]
     change ((b i : L) : Fin 3 → ℝ) i' = _
     rw [← hm i, Matrix.mul_apply]
-    simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
+    simp only [Matrix.mulVec, dotProduct]
     rfl
 
   have hdet1 : B.det = B₁.det * (K.map (Int.cast : ℤ → ℝ)).det := by
@@ -937,7 +941,7 @@ private theorem coe_piLattice_cubeSubgroup (N : ℕ) (hN : 0 < N) : (piLattice (
   have hNQ : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
   rw [coe_piLattice]
   ext x
-  simp only [Matrix.smul_mulVec, Matrix.one_mulVec, Set.mem_range, Set.mem_image]
+  simp only [Matrix.smul_mulVec, Matrix.one_mulVec, Set.mem_range]
   constructor
   · rintro ⟨ξ, hξ, rfl⟩
     have h : ∀ i, ∃ n : ℤ, ξ i = N * n := fun i => by
@@ -1113,7 +1117,7 @@ private theorem vecMulAddEquiv_symm_apply (m : Matrix.GeneralLinearGroup (Fin 3)
 private theorem
     continuous_vecMul_right (M : Matrix (Fin 3) (Fin 3) F) : Continuous fun x : Fin 3 → F => Matrix.vecMul x M :=
   continuous_pi fun j => by
-    simp only [Matrix.vecMul, dotProduct]
+    simp only [Matrix.vecMul]
     exact continuous_finsetSum _ fun i _ => (continuous_apply i).mul continuous_const
 
 private theorem continuous_vecMulAddEquiv (m : Matrix.GeneralLinearGroup (Fin 3) F) : Continuous (vecMulAddEquiv m) :=
@@ -1740,5 +1744,4 @@ theorem solution [MeasurableSpace (Fin 3 → FiniteAdeleRing (𝓞 ℚ) ℚ)]
     ∫ x, h (Matrix.vecMul x (m : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ))) ∂μ =
       ((TateGlobal.ideleNorm ℚ (Units.map (AdelicLevel.finIncl (𝓞 ℚ) ℚ) (Matrix.GeneralLinearGroup.det m)) : ℝ) :
           ℂ)⁻¹ *
-        ∫ x, h x ∂μ := by
-  exact RationalLatticeDictionary.integral_comp_vecMul μ m h
+        ∫ x, h x ∂μ := RationalLatticeDictionary.integral_comp_vecMul μ m h

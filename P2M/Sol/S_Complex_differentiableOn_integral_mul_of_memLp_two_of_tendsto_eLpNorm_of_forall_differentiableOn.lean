@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_differentiableOn_integral_mul_of_memLp_two_of_tendsto_eLpNorm_of_forall_differentiableOn
 
 set_option autoImplicit false
@@ -234,7 +240,7 @@ theorem solution
       have hCG := Complex.integral_boundary_rect_eq_zero_of_differentiableOn (fun s => v s y) z w'
         ((hhol y).mono hrect)
       simp only [smul_eq_mul] at hCG
-      simp only [hf1, hf2, hf3, hf4]
+      simp only [hf1, hf3, hf4]
       have : ((∫ x in z.re..w'.re, v ((x : ℂ) + z.im * I) y) - (∫ x in z.re..w'.re, v ((x : ℂ) + w'.im * I) y) +
           I * (∫ t in z.im..w'.im, v ((w'.re : ℂ) + t * I) y) - I * (∫ t in z.im..w'.im, v ((z.re : ℂ) + t * I) y)) * w y
           = 0 := by

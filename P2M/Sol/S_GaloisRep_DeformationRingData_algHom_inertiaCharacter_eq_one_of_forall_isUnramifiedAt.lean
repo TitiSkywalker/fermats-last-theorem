@@ -1,22 +1,22 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Ideal.GoingUp
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_Algebra_PatchingDatum
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_mem_inertiaSubgroupIn
+public import Mathlib.RingTheory.TensorProduct.Free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_algHom_inertiaCharacter_eq_one_of_forall_isUnramifiedAt
 
 set_option autoImplicit false

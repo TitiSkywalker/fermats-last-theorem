@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_ComponentGroup
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +25,7 @@ def heckeDivisorAction (B : Matrix ι ι ℤ) : (ι → ℤ) →ₗ[ℤ] (ι →
 
 @[simp] theorem heckeDivisorAction_apply (B : Matrix ι ι ℤ) (D : ι → ℤ) (j : ι) :
     heckeDivisorAction B D j = ∑ i : ι, B i j * D i := by
-  simp [heckeDivisorAction, LinearMap.pi_apply, LinearMap.sum_apply]
+  simp [heckeDivisorAction, LinearMap.sum_apply]
 
 abbrev HeckeRowSums (B : Matrix ι ι ℤ) (n : ℤ) : Prop :=
   ∀ i : ι, ∑ j : ι, B i j = n

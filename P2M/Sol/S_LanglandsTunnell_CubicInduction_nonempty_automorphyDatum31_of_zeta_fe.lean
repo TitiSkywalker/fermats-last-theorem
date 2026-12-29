@@ -1,23 +1,20 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSum_torus_radicalCoefficient_mirabolicSeries
-import Theorems.Thm_LanglandsTunnell_CubicInduction_box_integral_dualSeries_radical_eq_ideleNorm_mul_tsum_integral_dual
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rational_inv_mul_mem_converseCongruence_gauge3_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_mirabolicSeries_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlongP21_mirabolicSeries
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSum_torus_radicalCoefficient_mirabolicSeries
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_box_integral_dualSeries_radical_eq_ideleNorm_mul_tsum_integral_dual
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mirabolicSeries_eq_dual_of_radicalCoefficient_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_rational_inv_mul_mem_converseCongruence_gauge3_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_mirabolicSeries_eq
+public import Definitions.Def_NumberField_HeightOneSpectrum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_nonempty_automorphyDatum31_of_zeta_fe
@@ -25,6 +22,7 @@ attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open NumberField IsDedekindDomain in
@@ -1426,7 +1424,7 @@ private theorem ae_tsum_lintegral_dual_lt_top_aux
     refine measure_mono_null (fun b hb => ?_) h
     have hb1 : T b = ⊤ := hb.1
     have hb2 : b ∈ Set.range slab := hb.2
-    simp only [Set.mem_setOf_eq, _root_.not_imp, not_lt, top_le_iff]
+    simp only [Set.mem_setOf_eq, _root_.not_imp, not_lt]
     exact ⟨hb2, by rw [Pi.mul_apply, hb1, ENNReal.top_mul (hw_ne b)]⟩
 
   have hTq : ∀ (q : ℚˣ) (b : (AdeleRing (𝓞 ℚ) ℚ)ˣ), T (principal q * b) = T b := by
@@ -1851,7 +1849,7 @@ private theorem centralScalarGL_mul_comm (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (x :
     centralScalarGL 3 (𝓞 ℚ) ℚ z * x = x * centralScalarGL 3 (𝓞 ℚ) ℚ z := by
   apply Units.ext
   ext i j
-  simp [centralScalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_mul, Matrix.mul_diagonal, mul_comm]
+  simp [centralScalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.mul_diagonal, mul_comm]
 
 private theorem mirabolicTranslate_mul_centralScalarGL (i : MirabolicIndex ℚ) (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     mirabolicTranslate i * centralScalarGL 3 (𝓞 ℚ) ℚ z = centralScalarGL 3 (𝓞 ℚ) ℚ z * mirabolicTranslate i :=
@@ -1919,7 +1917,7 @@ private theorem iota_globalPoints_unipotentGL2 (t : ℚ) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [iota, coe_iotaGL, embedMat2, globalPoints, Matrix.GeneralLinearGroup.map_apply]
+    simp [iota, coe_iotaGL, embedMat2, globalPoints]
 
 private theorem apply_iota_globalPoints_unipotentGL2_mul {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψ : IsGlobalAddChar ℚ ψ)
     (hW : IsGL3PsiWhittakerFn ψ W) (t : ℚ) (X : GL (Fin 2) ℚ) (y : AdelicGL 3 (𝓞 ℚ) ℚ) :
@@ -2050,7 +2048,7 @@ private theorem globalPointsGL_eq_of_parabolic (γ : GL (Fin 3) ℚ)
     ext i j
     rw [Units.val_mul, Units.val_mul, upperUnipotent3_coe, coe_iotaGL, hAval]
     fin_cases i <;> fin_cases j <;>
-      simp [← hM, h0, h1, ht, embedMat2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_three]
+      simp [← hM, h0, h1, ht, embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
     all_goals field_simp
   rw [hγ, map_mul, map_mul, globalPointsGL_upperUnipotent3, map_zero, globalPointsGL_scalar, globalPointsGL_iotaGL]
 
@@ -2189,7 +2187,7 @@ private theorem weylPrime3_mul_transposeInv3_mul_weylPrime3_apply_two (γ : GL (
   have h21' : ((γ : Matrix (Fin 3) (Fin 3) ℚ))⁻¹ 2 1 = 0 := by rwa [Matrix.coe_units_inv] at h21
   rw [Units.val_mul, Units.val_mul, hT, weylPrime3_coe]
   constructor <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.vecMul, dotProduct, h01, h21,
+    simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul, dotProduct, h01, h21,
       h01', h21']
 
 private theorem dualSeries_globalPointsGL_mul_of_middleParabolic {ψ : AddChar 𝔸 ℂ} (hψ : IsGlobalAddChar ℚ ψ)
@@ -2973,7 +2971,7 @@ private theorem isCongruentAlong_upperUnipotent3_of_level {S : Finset (HeightOne
   · rw [upperUnipotent3_inv_coe_aux9]
     fin_cases i <;> fin_cases j <;> simp <;> simpa using hs1
   · rw [upperUnipotent3_coe]
-    simpa using hs v hv
+    exact hs v hv
   · rw [upperUnipotent3_coe]
     simp
   · rw [upperUnipotent3_coe]
@@ -2993,7 +2991,7 @@ private theorem isCongruentAlong_lowerElem {S : Finset (HeightOneSpectrum (𝓞 
   · rw [lowerElem_coe]
     simp
   · rw [lowerElem_coe]
-    simpa using ht v hv
+    exact ht v hv
   · rw [lowerElem_coe]
     simp
 
@@ -3013,7 +3011,7 @@ private theorem isCongruentAlong_lowerElemOne {S : Finset (HeightOneSpectrum (�
   · rw [lowerElemOne_coe]
     simp
   · rw [lowerElemOne_coe]
-    simpa using ht v hv
+    exact ht v hv
 
 private theorem IsCongruentAlong.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {a : HeightOneSpectrum (𝓞 ℚ) → ℕ}
     {γ δ : GL (Fin 3) ℚ}
@@ -4811,7 +4809,7 @@ private theorem componentAt3_radicalP21_apply_two_aux15 (v : HeightOneSpectrum (
     ((componentAt3 (𝓞 ℚ) ℚ v (radicalP21 x) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 2 1 = 0 ∧
     ((componentAt3 (𝓞 ℚ) ℚ v (radicalP21 x) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 2 2 = 1 := by
   rw [componentAt3, componentAtN]
-  simp only [Matrix.GeneralLinearGroup.map_apply, radicalP21, upperUnipotent3_coe]
+  simp only [Matrix.GeneralLinearGroup.map_apply, radicalP21]
   simp
 
 private theorem mul_mem_parabolicCongruenceSet3_of_two_aux15 {v : HeightOneSpectrum (𝓞 ℚ)} {n : ℕ} {q g : LocalGL3 v}
@@ -4944,7 +4942,7 @@ private theorem centralScalarGL_mul_comm_aux15 (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ
     centralScalarGL 3 (𝓞 ℚ) ℚ z * x = x * centralScalarGL 3 (𝓞 ℚ) ℚ z := by
   apply Units.ext
   ext i j
-  simp [centralScalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_mul, Matrix.mul_diagonal, mul_comm]
+  simp [centralScalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_mul, mul_comm]
 
 private theorem exists_eq_localToAdelic3_of_mem_doubleCoset (p : HeightOneSpectrum (𝓞 ℚ)) (t : LocalGL3 p)
     {x : AdelicGL 3 (𝓞 ℚ) ℚ}

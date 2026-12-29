@@ -1,13 +1,15 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_and_pairing_rightTranslate_eq_of_ideleNorm_det_eq_one
-import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_cuspMemberSubmodule
-import Theorems.Thm_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumCarrier
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_and_pairing_rightTranslate_eq_of_ideleNorm_det_eq_one
+public import Theorems.Thm_AutomorphicForm_CuspidalSpectrum_rightTranslate_mem_cuspMemberSubmodule
+public import Theorems.Thm_AutomorphicForm_IsKfSmooth_finite_smul_image_of_isCompact
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_apply_eq_zero_of_mem_orthogonal_cuspLevelSubcarrier_of_isLift_rightConv_of_rightInvariant
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply
@@ -65,7 +67,7 @@ theorem solution
   have hemb : Continuous emb := hcontFE.subtype_mk _
   have hKimg : K = emb '' (finiteLevelOne (𝓞 F) F N : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))) := by
     ext k
-    simp only [hK, Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe]
+    simp only [hK, Set.mem_setOf_eq, SetLike.mem_coe]
     constructor
     · intro hk
       refine ⟨glFin (𝓞 F) F k, hU_lvl _ hk, Subtype.ext ?_⟩
@@ -93,7 +95,7 @@ theorem solution
   have hconv_eq : ∀ u ∈ (fdPins F Φ₀).U N, ∀ φ : AdelicGL2 (𝓞 F) F → ℂ, rightConv F (rightTranslate F u φ) f = rightConv F φ f := by
     intro u hu φ
     funext x
-    simp only [rightConv_apply, rightTranslate_apply]
+    simp only [rightConv_apply]
     have h := integral_mul_right_eq_self (μ := μ) (fun y => φ (x * y) * f y) u
     rw [← hμ, ← h]
     refine integral_congr_ae (ae_of_all _ fun y => ?_)
@@ -162,7 +164,7 @@ theorem solution
     have he_lvl : eφ ∈ levelInvariantSubmodule F (fdPins F Φ₀) N := by
       intro x u hu
       have hu' : (⟨u, hU_Kf u hu⟩ : ↥(finiteAdelicGL2Subgroup F)) ∈ K := hu
-      simp only [heφ, Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+      simp only [heφ, Pi.smul_apply, Finset.sum_apply]
       congr 1
       refine Finset.sum_bij' (fun θ _ => (⟨u, hU_Kf u hu⟩ : ↥(finiteAdelicGL2Subgroup F)) • θ)
         (fun θ _ => (⟨u, hU_Kf u hu⟩ : ↥(finiteAdelicGL2Subgroup F))⁻¹ • θ) ?_ ?_ ?_ ?_ ?_

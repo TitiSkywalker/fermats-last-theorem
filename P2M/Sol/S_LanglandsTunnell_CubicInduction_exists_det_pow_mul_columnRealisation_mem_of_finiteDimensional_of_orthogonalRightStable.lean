@@ -1,41 +1,47 @@
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.LinearAlgebra.UnitaryGroup
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Algebra.MvPolynomial.Derivation
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Derivation.Lie
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.LinearCombination
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Algebra.Lie.Sl2
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Algebra.MvPolynomial.Derivation
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.Algebra.Lie.Sl2
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.Data.Complex.BigOperators
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_det_pow_mul_columnRealisation_mem_of_finiteDimensional_of_orthogonalRightStable
 
 attribute [local instance 100] LieRing.ofAssociativeRing
@@ -195,8 +201,7 @@ private lemma lapL_pow_eq_zero {f : MvPolynomial (Fin 3) S} (h1 : lapL f = 0) (h
 private lemma lapL_X (i : Fin 3) : lapL (X i : MvPolynomial (Fin 3) S) = 0 := by
   fin_cases i <;> simp [lapL_apply, Fin.sum_univ_three, pderiv_X]
 
-private lemma pderiv_two (i : Fin 3) : pderiv i (2 : MvPolynomial (Fin 3) S) = 0 := by
-  simpa using (pderiv i : Derivation S (MvPolynomial (Fin 3) S) (MvPolynomial (Fin 3) S)).map_natCast 2
+private lemma pderiv_two (i : Fin 3) : pderiv i (2 : MvPolynomial (Fin 3) S) = 0 := (pderiv i : Derivation S (MvPolynomial (Fin 3) S) (MvPolynomial (Fin 3) S)).map_natCast 2
 
 end laplacian
 
@@ -208,7 +213,7 @@ private lemma pderiv_aeval (g : τ → MvPolynomial (Fin 3) S) (Ψ : MvPolynomia
     pderiv i (aeval g Ψ) = ∑ k, aeval g (pderiv k Ψ) * pderiv i (g k) := by
   induction Ψ using MvPolynomial.induction_on with
   | C c =>
-    simp [IsScalarTower.algebraMap_apply R S (MvPolynomial (Fin 3) S)]
+    simp
   | add p q hp hq =>
     simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p k₀ hp =>
@@ -241,14 +246,14 @@ private lemma gradPair_X_X (j : Fin 3) : gradPair (X j : MvPolynomial (Fin 3) �
   fin_cases j <;> simp [gradPair, pderiv_X, Pi.single_apply]
 
 private lemma gradPair_X_radius (j : Fin 3) : gradPair (X j) (planeRadiusSq j) = 0 := by
-  fin_cases j <;> simp [gradPair, planeRadiusSq, axisA, axisB, pderiv_X, Pi.single_apply]
+  fin_cases j <;> simp [gradPair, planeRadiusSq, axisA, axisB, Pi.single_apply]
 
 private lemma gradPair_radius_radius (j : Fin 3) :
     gradPair (planeRadiusSq j) (planeRadiusSq j) = 4 * planeRadiusSq j := by
-  fin_cases j <;> simp [gradPair, planeRadiusSq, axisA, axisB, Fin.sum_univ_three, pderiv_X, Pi.single_apply] <;> ring
+  fin_cases j <;> simp [gradPair, planeRadiusSq, axisA, axisB, Fin.sum_univ_three, pderiv_X] <;> ring
 
 private lemma lapL_radius (j : Fin 3) : lapL (planeRadiusSq j) = 4 := by
-  fin_cases j <;> simp [lapL_apply, planeRadiusSq, axisA, axisB, Fin.sum_univ_three, pderiv_X, pderiv_two] <;> ring
+  fin_cases j <;> simp [lapL_apply, planeRadiusSq, axisA, axisB, Fin.sum_univ_three, pderiv_two] <;> ring
 
 private lemma lapL_axisSubst (j : Fin 3) (Ψ : MvPolynomial (Fin 2) ℂ) :
     lapL (axisSubst j Ψ) = axisSubst j (radialOp Ψ) := by
@@ -278,13 +283,13 @@ private lemma gradPair_pairT_pairT : gradPair pairT pairT = innerS := by
   ring
 
 private lemma lapL_pairT : lapL pairT = 0 := by
-  simp only [lapL_apply, pairT, Fin.sum_univ_three, map_add, pderiv_mul, pderiv_C_outer, pderiv_X,
+  simp only [lapL_apply, pairT, Fin.sum_univ_three, map_add, pderiv_C_outer, pderiv_X,
     Pi.single_apply]
   simp
 
 private lemma gradPair_pairT_pairG : gradPair pairT pairG = 0 := by
   simp only [gradPair, pairT, pairG, innerS, outerU, Fin.sum_univ_three, map_add, map_sub, pderiv_mul,
-    pderiv_pow, pderiv_C_outer, pderiv_X, Pi.single_apply]
+    pderiv_pow, pderiv_C_outer, pderiv_X]
   simp
   ring
 
@@ -295,7 +300,7 @@ private lemma gradPair_pairG_pairG : gradPair pairG pairG = 4 * innerS * pairG :
   ring
 
 private lemma lapL_pairG : lapL pairG = 4 * innerS := by
-  simp only [lapL_apply, pairT, pairG, innerS, outerU, Fin.sum_univ_three, map_add, map_sub, pderiv_mul,
+  simp only [lapL_apply, pairT, pairG, innerS, outerU, Fin.sum_univ_three, map_sub, pderiv_mul,
     pderiv_pow, pderiv_C_outer, pderiv_X, Pi.single_apply]
   simp [pderiv_two]
   ring
@@ -443,7 +448,7 @@ private lemma lapL_isotropicForm (j : Fin 3) : lapL (isotropicForm j) = 0 := by
 private lemma gradPair_isotropicForm (j : Fin 3) : gradPair (isotropicForm j) (isotropicForm j) = 0 := by
   have hI : (C Complex.I : CoeffP) * C Complex.I = -1 := by
     rw [← C_mul, Complex.I_mul_I, C_neg, C_1]
-  fin_cases j <;> simp [gradPair, isotropicForm, axisA, axisB, Fin.sum_univ_three, pderiv_X, Pi.single_apply] <;>
+  fin_cases j <;> simp [gradPair, isotropicForm, axisA, axisB, Fin.sum_univ_three, pderiv_X] <;>
     linear_combination hI
 
 private lemma lapL_isotropicForm_pow (j : Fin 3) (n : ℕ) : lapL (isotropicForm j ^ n) = 0 :=
@@ -549,7 +554,7 @@ private def weightOp (j : Fin 3) : Derivation ℂ CoeffP CoeffP :=
 
 private lemma weightOp_apply (j : Fin 3) (p : CoeffP) :
     weightOp j p = C (-Complex.I) * (X (axisA j) * pderiv (axisA j) p - X (axisB j) * pderiv (axisB j) p) := by
-  simp [weightOp, Derivation.smul_apply, Derivation.sub_apply, smul_eq_mul, smul_eq_C_mul]
+  simp [weightOp, Derivation.smul_apply, smul_eq_mul, smul_eq_C_mul]
 
 private lemma rotDeriv_C (u v : Fin 3) (c : ℂ) : rotDeriv u v (C c) = 0 := by
   simp
@@ -559,11 +564,11 @@ private lemma rotDeriv_isoChange_X (j i : Fin 3) :
   have hab := axisA_ne_axisB j
   by_cases ha : i = axisA j
   · subst ha
-    simp [isoChange, weightOp_apply, pderiv_X, rotDeriv_X, hab, hab.symm, algebraMap_eq, C_neg]
+    simp [isoChange, weightOp_apply, pderiv_X, rotDeriv_X, hab, hab.symm, C_neg]
     linear_combination (X (axisB j) : CoeffP) * C_I_mul_C_I
   · by_cases hb : i = axisB j
     · subst hb
-      simp [isoChange, weightOp_apply, pderiv_X, rotDeriv_X, hab, hab.symm, algebraMap_eq, C_neg]
+      simp [isoChange, weightOp_apply, pderiv_X, rotDeriv_X, hab, hab.symm, algebraMap_eq]
       linear_combination (X (axisB j) : CoeffP) * C_I_mul_C_I
     · simp [isoChange, weightOp_apply, pderiv_X, rotDeriv_X, ha, hb]
 
@@ -1248,7 +1253,7 @@ private theorem planeRotation_zero_one_mem (s : ℝ) :
   ext i k
   fin_cases i <;> fin_cases k <;>
     simp [planeRotation, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    nlinarith [Real.cos_sq_add_sin_sq s]
+    linarith [Real.cos_sq_add_sin_sq s]
 
 private theorem planeRotation_zero_two_mem (s : ℝ) :
     planeRotation 0 2 s ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
@@ -1256,7 +1261,7 @@ private theorem planeRotation_zero_two_mem (s : ℝ) :
   ext i k
   fin_cases i <;> fin_cases k <;>
     simp [planeRotation, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    nlinarith [Real.cos_sq_add_sin_sq s]
+    linarith [Real.cos_sq_add_sin_sq s]
 
 private theorem planeRotation_one_two_mem (s : ℝ) :
     planeRotation 1 2 s ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
@@ -1264,7 +1269,7 @@ private theorem planeRotation_one_two_mem (s : ℝ) :
   ext i k
   fin_cases i <;> fin_cases k <;>
     simp [planeRotation, Matrix.mul_apply, Fin.sum_univ_three] <;>
-    nlinarith [Real.cos_sq_add_sin_sq s]
+    linarith [Real.cos_sq_add_sin_sq s]
 
 private theorem planeRotation_zero_one_add (s t : ℝ) :
     planeRotation 0 1 (s + t) = planeRotation 0 1 s * planeRotation 0 1 t := by
@@ -1311,17 +1316,17 @@ private theorem planeRotation_one_two_two_pi : planeRotation 1 2 (2 * Real.pi) =
 private theorem planeRotation_zero_one_det (s : ℝ) : (planeRotation 0 1 s).det = 1 := by
   rw [Matrix.det_fin_three]
   simp [planeRotation]
-  nlinarith [Real.cos_sq_add_sin_sq s]
+  linarith [Real.cos_sq_add_sin_sq s]
 
 private theorem planeRotation_zero_two_det (s : ℝ) : (planeRotation 0 2 s).det = 1 := by
   rw [Matrix.det_fin_three]
   simp [planeRotation]
-  nlinarith [Real.cos_sq_add_sin_sq s]
+  linarith [Real.cos_sq_add_sin_sq s]
 
 private theorem planeRotation_one_two_det (s : ℝ) : (planeRotation 1 2 s).det = 1 := by
   rw [Matrix.det_fin_three]
   simp [planeRotation]
-  nlinarith [Real.cos_sq_add_sin_sq s]
+  linarith [Real.cos_sq_add_sin_sq s]
 
 private theorem orthogonal_mul_mem {A B : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ Matrix.orthogonalGroup (Fin 3) ℝ)
     (hB : B ∈ Matrix.orthogonalGroup (Fin 3) ℝ) : A * B ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
@@ -1556,7 +1561,7 @@ private theorem hasDerivAt_eval_matrixSubst_planeRotation01 (q : MvPolynomial (F
   refine (hasDerivAt_eval_of_hasDerivAt q v _ s₀ hderiv).congr_deriv ?_
   rw [AxisHarmonics.rotDeriv_apply]
   simp only [map_sub, map_mul, MvPolynomial.eval_X, Fin.sum_univ_three, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, mul_zero, add_zero]
+    Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, mul_zero]
   ring
 
 private theorem hasDerivAt_eval_matrixSubst_planeRotation02 (q : MvPolynomial (Fin 3) ℂ) (y : Fin 3 → ℂ) (s₀ : ℝ) :
@@ -2288,7 +2293,7 @@ private lemma axisH_axisF_comm : ⁅axisH R, axisF A B⁆ = -(2 • axisF A B) :
   have h1 := hRA w
   have h2 := hRB w
   simp only [axisF, axisH, LinearMap.sub_apply, Module.End.mul_apply, LinearMap.add_apply, LinearMap.neg_apply,
-    LinearMap.smul_apply, map_add, map_neg, map_smul, smul_smul]
+    LinearMap.smul_apply, map_add, map_neg, map_smul]
   linear_combination (norm := module) (-(2 * Complex.I)) • h1 + (-2 : ℂ) • h2 +
     Complex.I_mul_I • ((2 : ℂ) • (R (B w) - B (R w)))
 
@@ -2339,7 +2344,7 @@ private lemma planeEnd_eq_table (ℓ : ℕ) (j c : Fin 3) :
   refine LinearMap.ext (fun w => Subtype.ext ?_)
   fin_cases j <;> fin_cases c <;>
     simp only [axisKind, axisSign, planeEnd, axisRotEnd, liftAEnd, liftBEnd, planeDeriv, planeOf, axisRot, liftA,
-      liftB, axisA, axisB, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
+      liftB, axisA, axisB, Fin.isValue, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, LinearMap.smul_apply, one_smul,
       neg_smul, Submodule.coe_neg, restrictDeg_coe] <;>
     first
@@ -2509,7 +2514,7 @@ private lemma barA_barB_comm (j : Fin 3) (v : E ⧸ groupKernel E) :
   have h1 := descendedOp_comm_01 E L htie hrel v
   have h2 := descendedOp_comm_02 E L htie hrel v
   have h3 := descendedOp_comm_12 E L htie hrel v
-  fin_cases j <;> simp only [barA, barB, barR, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+  fin_cases j <;> simp only [barA, barB, barR, Fin.isValue, Fin.zero_eta, Fin.reduceFinMk,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
     LinearMap.neg_apply, map_neg, neg_neg]
   · linear_combination (norm := module) h1
@@ -2521,7 +2526,7 @@ private lemma barR_barA_comm (j : Fin 3) (v : E ⧸ groupKernel E) :
     barR E L htie j (barA E L htie j v) - barA E L htie j (barR E L htie j v) = barB E L htie j v := by
   have h1 := descendedOp_comm_01 E L htie hrel v
   have h2 := descendedOp_comm_02 E L htie hrel v
-  fin_cases j <;> simp only [barA, barB, barR, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+  fin_cases j <;> simp only [barA, barB, barR, Fin.isValue, Fin.zero_eta, Fin.reduceFinMk,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
     LinearMap.neg_apply, map_neg]
   · linear_combination (norm := module) h2
@@ -2533,7 +2538,7 @@ private lemma barR_barB_comm (j : Fin 3) (v : E ⧸ groupKernel E) :
     barR E L htie j (barB E L htie j v) - barB E L htie j (barR E L htie j v) = - barA E L htie j v := by
   have h2 := descendedOp_comm_02 E L htie hrel v
   have h3 := descendedOp_comm_12 E L htie hrel v
-  fin_cases j <;> simp only [barA, barB, barR, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
+  fin_cases j <;> simp only [barA, barB, barR, Fin.isValue, Fin.zero_eta, Fin.reduceFinMk,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
     LinearMap.neg_apply, map_neg, neg_neg]
   · linear_combination (norm := module) h3

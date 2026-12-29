@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_of_forall_pullback_iso_of_isOpenImmersion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_toDescentData_essSurj_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_of_forall_pullback_iso_of_isOpenImmersion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_isInvertible_forall_nonempty_pullback_iso_of_isPullback_pi
 
 set_option autoImplicit false
@@ -167,11 +172,11 @@ theorem solution
       inv := e.inv.hom i
       hom_inv_id := by
         have := congrArg (fun φ => Pseudofunctor.DescentData.Hom.hom φ i) e.hom_inv_id
-        simp only [Pseudofunctor.DescentData.comp_hom, Pseudofunctor.DescentData.id_hom] at this
+        simp only [Pseudofunctor.DescentData.comp_hom] at this
         exact this
       inv_hom_id := by
         have := congrArg (fun φ => Pseudofunctor.DescentData.Hom.hom φ i) e.inv_hom_id
-        simp only [Pseudofunctor.DescentData.comp_hom, Pseudofunctor.DescentData.id_hom] at this
+        simp only [Pseudofunctor.DescentData.id_hom] at this
         exact this }
   exact ⟨N, AlgebraicGeometry.Scheme.Modules.IsInvertible.of_forall_pullback_iso_of_isOpenImmersion v hcov M hM N ψ,
     fun i => ⟨ψ i⟩⟩

@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
-import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
-import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_FullLevel_index_levelH_inf_ker_unitsMap_eq_and_neg_one_notMem
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq
-import Theorems.Thm_IsAddCyclic_ncard_setOf_nsmul_eq_zero_and_ne_zero_of_prime_dvd_card
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
+public import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
+public import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_FullLevel_index_levelH_inf_ker_unitsMap_eq_and_neg_one_notMem
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq
+public import Theorems.Thm_IsAddCyclic_ncard_setOf_nsmul_eq_zero_and_ne_zero_of_prime_dvd_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_two_mul_index_gammaH_sup_zpowers_neg_one_le_ncard_orbit_gamma1
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -36,7 +38,7 @@ section LeftSide
 theorem dedekindPsi_sq (n : ℕ) (hn : n ≠ 0) : dedekindPsi (n ^ 2) = n * dedekindPsi n := by
   induction n using Nat.recOnPosPrimePosCoprime with
   | zero => exact absurd rfl hn
-  | one => simp [ModularCurve.dedekindPsi_one]
+  | one => simp
   | prime_pow p k hp hk =>
     have hk0 : k ≠ 0 := Nat.pos_iff_ne_zero.mp hk
     rw [← pow_mul, ModularCurve.dedekindPsi_prime_pow p (k * 2) hp (by omega),
@@ -127,7 +129,7 @@ theorem ker_beta : (beta n).ker = (CongruenceSubgroup.Gamma n).subgroupOf (G1 n)
 theorem beta_surjective : Function.Surjective (beta n) := by
   intro t
   obtain ⟨k, hk⟩ := ZMod.intCast_surjective (Multiplicative.toAdd t)
-  let A : SL(2, ℤ) := ⟨!![1, k; 0, 1], by simp [Matrix.det_fin_two]⟩
+  let A : SL(2, ℤ) := ⟨!![1, k; 0, 1], by simp⟩
   have hA : A ∈ G1 n := (mem_G1_iff n A).mpr ⟨by simp [A], by simp [A]⟩
   refine ⟨⟨A, hA⟩, ?_⟩
   apply Multiplicative.toAdd.injective
@@ -362,7 +364,7 @@ theorem exists_act_eq_of_addOrderOf_eq (w : ZMod m × ZMod m) (hw : addOrderOf w
   obtain ⟨hL1, -, -⟩ := CohCarrier.exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff m ⊤
   obtain ⟨a, ha1, ha2⟩ := hL1 w hw
   refine ⟨Matrix.SpecialLinearGroup.transpose a, ?_⟩
-  simp only [act, ent, Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply, mul_zero,
+  simp only [act, Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply, mul_zero,
     mul_one, zero_add]
   exact Prod.ext ha1 ha2
 
@@ -493,7 +495,7 @@ theorem exists_act_zero_one_eq (a : (ZMod m)ˣ) :
   obtain ⟨γ, h1, h2⟩ := Matrix.SpecialLinearGroup.exists_int_reduce_apply_eq_units_smul_of_addOrderOf_eq m
     (0, 1) addOrderOf_zero_one a
   refine ⟨γ, ?_⟩
-  simp only [act, ent, mul_zero, mul_one, zero_add] at h1 h2 ⊢
+  simp only [act, ent, mul_zero, mul_one] at h1 h2 ⊢
   exact Prod.ext h1 h2
 
 theorem exists_unit_mul_eq_of_prime (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓm : ℓ ∣ m) (x y : ZMod m)
@@ -567,7 +569,7 @@ theorem orbit_pair_eq (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓm : ℓ ∣ m)
     · have h1 : ℓ • (k • v) = γ • ((0 : ZMod m), (ℓ • (k : ZMod m))) := by
         rw [smul_def, ← hγ, ← rho_apply, ← rho_apply, ← map_zsmul, ← map_nsmul]
         congr 1
-        ext <;> simp [nsmul_eq_mul, zsmul_eq_mul]
+        ext <;> simp [zsmul_eq_mul]
       rw [h1, smul_def, ← rho_apply] at hwℓ
       have := (rho m γ).injective (hwℓ.trans (map_zero (rho m γ)).symm)
       exact (Prod.mk.inj this).2
@@ -609,14 +611,14 @@ theorem orbit_pair_eq (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓm : ℓ ∣ m)
       apply le_antisymm
       · rw [AddSubgroup.zmultiples_le]
         have : ((0 : ZMod m), (a : ZMod m)) = (a : ZMod m).val • ((0, 1) : ZMod m × ZMod m) := by
-          ext <;> simp [nsmul_eq_mul, ZMod.natCast_zmod_val]
+          ext <;> simp [ZMod.natCast_zmod_val]
         rw [this]
         exact (AddSubgroup.zmultiples _).nsmul_mem (AddSubgroup.mem_zmultiples _) _
       · rw [AddSubgroup.zmultiples_le]
         have : ((0, 1) : ZMod m × ZMod m) = ((a⁻¹ : (ZMod m)ˣ) : ZMod m).val • ((0 : ZMod m), (a : ZMod m)) := by
           ext
           · simp [nsmul_eq_mul]
-          · simp [nsmul_eq_mul, ZMod.natCast_zmod_val, Units.inv_mul]
+          · simp [ZMod.natCast_zmod_val, Units.inv_mul]
         rw [this]
         exact (AddSubgroup.zmultiples _).nsmul_mem (AddSubgroup.mem_zmultiples _) _
     refine ⟨γ * σ * γ₀⁻¹, ?_⟩
@@ -656,10 +658,10 @@ theorem ncard_setOf_pair (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓm : ℓ ∣ m) :
         invFun := fun x => ⟨x.1.1, x.1.2, ?_, ?_⟩
         left_inv := fun w => rfl
         right_inv := fun x => rfl }
-    · exact Subtype.ext (by simpa using w.2.2.1)
+    · exact Subtype.ext (w.2.2.1)
     · exact fun h0 => w.2.2.2 (congrArg Subtype.val h0)
     · have := congrArg Subtype.val x.2.1
-      simpa using this
+      exact this
     · exact fun h0 => x.2.2 (Subtype.ext h0)
   let e : ↥{Dw : AddSubgroup (ZMod m × ZMod m) × (ZMod m × ZMod m) |
       IsAddCyclic Dw.1 ∧ Nat.card Dw.1 = m ∧ Dw.2 ∈ Dw.1 ∧ ℓ • Dw.2 = 0 ∧ Dw.2 ≠ 0} ≃
@@ -782,7 +784,7 @@ theorem main₁ (N₀ : ℕ) [NeZero N₀] (M' : ℕ) [NeZero M'] (hcop : Nat.Co
     · show (δ • y₀).1.map ι₁ = C.map (g : V →+ V)
       rw [hy₀_def, Prod.smul_fst]
       ext v
-      simp only [AddSubgroup.mem_map]
+      simp only
       constructor
       · rintro ⟨u, hu, rfl⟩
         obtain ⟨c, hc, rfl⟩ := (AddSubgroup.mem_smul_pointwise_iff_exists u δ C₁).mp hu

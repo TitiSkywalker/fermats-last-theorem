@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
-import P2M.Sol.S_CuspForm_alSlash_coe_heckeTLinH_eq_coe_heckeTLinH
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_alSlash_coe_heckeTLinH_eq_coe_heckeTLinH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms CuspForm.instModuleQuotientTwoCuspForms WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] CuspForm.heckeGenH_T CuspForm.coe_twoCuspEnd_apply CuspForm.twoCuspEndMod_reduce CuspForm.heckeGenH_U CuspForm.heckeGenH_dia
 

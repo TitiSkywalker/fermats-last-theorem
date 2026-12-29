@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WittVector_isWeightedHomogeneous_wittStructureInt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_isWeightedHomogeneous_wittStructureInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_add_coeff_sub_coeff_mem_pow_of_forall_coeff_mem_pow
 
 set_option autoImplicit false

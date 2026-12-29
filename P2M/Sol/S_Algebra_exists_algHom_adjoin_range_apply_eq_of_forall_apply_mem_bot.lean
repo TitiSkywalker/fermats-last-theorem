@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_algHom_adjoin_range_apply_eq_of_forall_apply_mem_bot
 
 set_option autoImplicit false
@@ -283,7 +289,7 @@ theorem solution
     intro l hl
     rw [Finsupp.linearCombination_apply, Finsupp.sum] at hl ⊢
     have h := sum_mul_apply_eq_zero c red ρ hc hbot hker l.support l hl
-    simpa [smul_eq_mul] using h
+    simpa using h
 
   set Φ : (T →₀ κ) →ₗ[κ] B := Finsupp.linearCombination κ (fun t => red t) with hΦdef
   set Ψ : (T →₀ κ) →ₗ[κ] κ := Finsupp.linearCombination κ (fun t => ρ t) with hΨdef

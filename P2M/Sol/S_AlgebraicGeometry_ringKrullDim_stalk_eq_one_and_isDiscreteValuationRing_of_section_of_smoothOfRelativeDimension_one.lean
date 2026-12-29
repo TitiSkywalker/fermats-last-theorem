@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_ker_stalkMap_eq_span_and_maximalIdeal_eq_of_section_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_ker_stalkMap_eq_span_and_maximalIdeal_eq_of_section_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
+public import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ringKrullDim_stalk_eq_one_and_isDiscreteValuationRing_of_section_of_smoothOfRelativeDimension_one
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -87,7 +92,7 @@ theorem not_isField_stalk_of_section_of_smoothOfRelativeDimension_one
   have hcomp : c.appTop ≫ σ.appTop = 𝟙 _ := by
     have := Scheme.Hom.comp_appTop σ c
     rw [hσ] at this
-    simpa using this.symm
+    exact this.symm
   have hgerm : ∀ s : (Spec (CommRingCat.of k)).presheaf.stalk (closedPoint k), ∃ a : Γ(Spec (CommRingCat.of k), ⊤),
       ((Spec (CommRingCat.of k)).presheaf.germ ⊤ (closedPoint k) trivial).hom a = s := by
     intro s

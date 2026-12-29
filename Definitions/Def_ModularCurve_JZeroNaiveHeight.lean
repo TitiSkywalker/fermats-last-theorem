@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.NumberTheory.Height.NumberField
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Mathlib.Algebra.Ring.Action.Submonoid
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.NumberTheory.Height.NumberField
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 

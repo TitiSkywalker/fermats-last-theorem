@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_sectionsOf
+module
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Mathlib.RingTheory.Noetherian.Basic
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_sectionsOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

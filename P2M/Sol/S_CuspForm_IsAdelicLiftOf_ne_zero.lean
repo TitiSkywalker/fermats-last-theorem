@@ -1,5 +1,11 @@
-import Definitions.Def_CuspForm_AdelicLift
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_ne_zero
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ private theorem dense_ratPoints :
     Rat.denseRange_cast.prod Rat.denseRange_cast
   have h2 : {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} =
       Complex.equivRealProdCLM ⁻¹' (Set.range ((↑) : ℚ → ℝ) ×ˢ Set.range ((↑) : ℚ → ℝ)) := by
-    ext w; simp [Set.mem_prod]
+    ext w; simp
   have hS : Dense {w : ℂ | w.re ∈ Set.range ((↑) : ℚ → ℝ) ∧ w.im ∈ Set.range ((↑) : ℚ → ℝ)} := by
     rw [h2]; exact h1.preimage Complex.equivRealProdCLM.toHomeomorph.isOpenMap
   exact hS.preimage UpperHalfPlane.isOpenEmbedding_coe.isOpenMap
@@ -68,7 +74,7 @@ private theorem lift_ne_zero {M : ℕ} {g : CuspForm (CongruenceSubgroup.Gamma0 
     have hyq : (0 : ℚ) < y := by exact_mod_cast hy0
 
     let A : Matrix (Fin 2) (Fin 2) ℚ := !![y, x; 0, 1]
-    have hdetA : A.det = y := by simp [A, Matrix.det_fin_two_of]
+    have hdetA : A.det = y := by simp [A]
     let γ : GL (Fin 2) ℚ := GeneralLinearGroup.mkOfDetNeZero A (by rw [hdetA]; exact hyq.ne')
     let h : AdelicGL2 (𝓞 ℚ) ℚ :=
       globalPoints (𝓞 ℚ) ℚ γ * AdelicDock.finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ))⁻¹
@@ -107,8 +113,7 @@ private theorem lift_ne_zero {M : ℕ} {g : CuspForm (CongruenceSubgroup.Gamma0 
       rw [UpperHalfPlane.coe_im] at hy
       apply UpperHalfPlane.ext
       rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos]
-      simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
+      simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hPmat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, UpperHalfPlane.coe_I,
         Complex.ofReal_zero, zero_mul, zero_add, Complex.ofReal_one, div_one]
       apply Complex.ext <;> simp [← hx, ← hy]
     rw [hpt] at hg1

@@ -1,30 +1,12 @@
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_forall_rsLocalIntegral_eq_mul_setIntegral_translate
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_forall_rsLocalIntegral_eq_mul_setIntegral_translate
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_forall_rsLocalIntegral_eq_mul_apply_of_finite
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -82,7 +64,7 @@ theorem solution
     intro i
     by_cases h : i ∈ t
     · simp only [Ust, dif_pos h]; exact (husm i h).choose_spec.1
-    · simp only [Ust, dif_neg h, Subgroup.coe_top]; exact isOpen_univ
+    · simp only [Ust, dif_neg h]; exact isOpen_univ
   have hUst_inv : ∀ i ∈ t, ∀ k ∈ Ust i, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), u i (g * k) = u i g := by
     intro i hi k hk g
     have hk' : k ∈ (husm i hi).choose := by simpa only [Ust, dif_pos hi] using hk
@@ -106,7 +88,7 @@ theorem solution
       ((K : Set (GL (Fin 2) (p.adicCompletion ℚ))) ∩ (fun k => g₀ * k * g₀⁻¹) ⁻¹' (K : Set (GL (Fin 2) (p.adicCompletion ℚ)))) ∩
         ⋂ i ∈ t, (Ust i : Set (GL (Fin 2) (p.adicCompletion ℚ))) := by
     ext k
-    simp only [U, Kc, Subgroup.coe_inf, Subgroup.coe_iInf, Set.mem_inter_iff, Set.mem_iInter, SetLike.mem_coe,
+    simp only [U, Kc, Subgroup.coe_inf, Subgroup.coe_iInf, Set.mem_inter_iff, SetLike.mem_coe,
       Subgroup.mem_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
   have hUo : IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) := by
     rw [hUset]

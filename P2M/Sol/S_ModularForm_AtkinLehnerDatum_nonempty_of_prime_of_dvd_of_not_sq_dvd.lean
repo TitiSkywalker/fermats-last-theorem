@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
 
 open Matrix UpperHalfPlane CongruenceSubgroup
@@ -108,10 +114,10 @@ private lemma val_det_scalarGL (hq : 0 < q) : ((scalarGL q hq).det : ℝ) = (q :
   ring
 
 private lemma denom_scalarGL (hq : 0 < q) (z : ℂ) : denom (scalarGL q hq) z = (q : ℝ) := by
-  simp [UpperHalfPlane.denom, scalarGL_coe]
+  simp [UpperHalfPlane.denom]
 
 private lemma num_scalarGL (hq : 0 < q) (z : ℂ) : num (scalarGL q hq) z = (q : ℝ) * z := by
-  simp [UpperHalfPlane.num, scalarGL_coe]
+  simp [UpperHalfPlane.num]
 
 private lemma det_scalarGL_pos (hq : 0 < q) : 0 < ((scalarGL q hq).det : ℝ) := by
   rw [val_det_scalarGL]
@@ -155,7 +161,7 @@ private lemma alGL_mul_alGL [NeZero M] :
 
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.natCast_apply]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.natCast_apply]
 
 end ModularForm
 p2m_reactivate "P2MW.S_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd.ModularForm"

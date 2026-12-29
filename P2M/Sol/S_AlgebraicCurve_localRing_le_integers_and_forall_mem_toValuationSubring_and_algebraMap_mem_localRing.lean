@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_localRing_le_integers_and_forall_mem_toValuationSubring_and_algebraMap_mem_localRing
 
 set_option autoImplicit false
@@ -73,7 +79,7 @@ theorem solution
     exact this
   ·
     refine ⟨(X.presheaf.germ ⊤ x trivial).hom (toBase.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥A)).inv.hom a)), ?_⟩
-    simp only [RingHom.coe_comp, Function.comp_apply, RingHom.algebraMap_toAlgebra]
+    simp only [RingHom.coe_comp, Function.comp_apply]
     rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, RingEquiv.symm_apply_eq, hφ]
     change (X.presheaf.germ ⊤ x trivial ≫ X.presheaf.stalkSpecializes _).hom _ = _
     rw [TopCat.Presheaf.germ_stalkSpecializes]

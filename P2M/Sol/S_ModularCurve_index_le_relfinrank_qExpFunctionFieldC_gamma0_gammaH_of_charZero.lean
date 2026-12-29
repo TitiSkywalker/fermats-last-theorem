@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH_of_charZero
-import Theorems.Thm_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
-import Theorems.Thm_ModularCurve_finrank_adjoin_qExpFunctionFieldC_le_of_valuationSubring
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_exists_monoidHom_gamma0_algEquiv_qExpFunctionFieldC_gammaH_of_charZero
+public import Theorems.Thm_ModularCurve_exists_intSeriesC_mul_ne_of_gamma0Units_not_mem
+public import Theorems.Thm_ModularCurve_finrank_adjoin_qExpFunctionFieldC_le_of_valuationSubring
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_index_le_relfinrank_qExpFunctionFieldC_gamma0_gammaH_of_charZero
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -84,7 +88,7 @@ theorem Gamma1_le_GammaH' (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Gamma1 M ≤ Coh
   refine ⟨hA0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨A, hA0⟩ = 1 := by
     ext
-    simp only [CohCarrier.gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [this]
   exact one_mem H
@@ -94,11 +98,11 @@ theorem translation_mem_GammaH' (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
   rw [CohCarrier.mem_GammaH_iff]
   have hT0 : ModularGroup.T ∈ Gamma0 M := by
     rw [Gamma0_mem]
-    simp [ModularGroup.T]
+    simp
   refine ⟨hT0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨ModularGroup.T, hT0⟩ = 1 := by
     ext
-    simp [CohCarrier.gamma0Units, Gamma0Map, ModularGroup.T]
+    simp [Gamma0Map, ModularGroup.T]
   rw [this]
   exact one_mem H
 
@@ -162,7 +166,7 @@ theorem solution
         have hunits : CohCarrier.gamma0Units M ⟨-(γ : SL(2, ℤ)), hneg0⟩ =
             -CohCarrier.gamma0Units M γ := by
           ext
-          simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
+          simp [CongruenceSubgroup.Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
         have hnegH : (-(γ : SL(2, ℤ))) ∈ CohCarrier.GammaH M H :=
           CohCarrier.mem_GammaH_iff.mpr ⟨hneg0, by rw [hunits]; exact h⟩
         have hm1 : (-1 : SL(2, ℤ)) ∈ CongruenceSubgroup.Gamma0 M := by
@@ -230,7 +234,7 @@ theorem solution
       (CohCarrier.GammaH M H) (CohCarrier.translation_mem_GammaH' M H)
     exact (ModularCurve.finrank_adjoin_qExpFunctionFieldC_le_of_valuationSubring
       (⊤ : ValuationSubring K) ((⊤ : ValuationSubring K).subtype) (CohCarrier.GammaH M H) hF a b
-      ⟨ModularCurve.jqModC K, hXmem⟩ (by simpa using hj) x0 (by rw [hx0]; exact hj) htr).1
+      ⟨ModularCurve.jqModC K, hXmem⟩ (hj) x0 (by rw [hx0]; exact hj) htr).1
   have hJH : 0 < (IntermediateField.adjoin K ({ModularCurve.jqModC K} : Set (LaurentSeries K))).relfinrank (ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH M H)) := by
     haveI : Module.Finite
         (IntermediateField.adjoin K ({x0} : Set (ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH M H)))) (ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH M H)) := hfin

@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_summable_godementSection_and_bruhatSeries_eq_mul_setIntegral_tsum_of_lintegral_tsum_enorm_lt_top
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -341,21 +346,21 @@ theorem adelicWeyl_mul_unipotentGL2_coe (x : 𝔸) :
     ((adelicWeyl (𝓞 F) F * unipotentGL2 x : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸) = !![0, 1; 1, x] := by
   rw [Matrix.GeneralLinearGroup.coe_mul, adelicWeyl_coe, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem bottomRowVec_bigCell (ξ : F) (g : AdelicGL2 (𝓞 F) F) (t : (𝔸)ˣ) :
     bottomRowVec F (adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F 𝔸 ξ) * g) t = rho g (vrep (Sum.inr ξ)) t := by
   funext j
-  simp only [bottomRowVec, Matrix.GeneralLinearGroup.coe_mul, rho, vrep, Pi.smul_apply, smul_eq_mul]
+  simp only [bottomRowVec, Matrix.GeneralLinearGroup.coe_mul, rho, vrep, Pi.smul_apply]
   rw [show ((adelicWeyl (𝓞 F) F : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸)
       * ((unipotentGL2 (algebraMap F 𝔸 ξ) : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸) = !![0, 1; 1, algebraMap F 𝔸 ξ]
     from by rw [← Matrix.GeneralLinearGroup.coe_mul, adelicWeyl_mul_unipotentGL2_coe]]
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, dotProduct, iota]
+  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, iota]
 
 theorem bottomRowVec_idCell (g : AdelicGL2 (𝓞 F) F) (t : (𝔸)ˣ) :
     bottomRowVec F g t = rho g (vrep (Sum.inl ())) t := by
   funext j
-  simp [bottomRowVec, rho, vrep, iota, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  simp [bottomRowVec, rho, vrep, iota, Matrix.vecMul, Fin.sum_univ_two]
 
 theorem det_bigCell (x : 𝔸) (g : AdelicGL2 (𝓞 F) F) :
     Matrix.GeneralLinearGroup.det (adelicWeyl (𝓞 F) F * unipotentGL2 x * g) = -Matrix.GeneralLinearGroup.det g := by

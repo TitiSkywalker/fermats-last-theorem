@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing
+module
+public import Definitions.Def_AlgebraicGeometry_GradedOAlgebraSectionRing
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Sol.S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

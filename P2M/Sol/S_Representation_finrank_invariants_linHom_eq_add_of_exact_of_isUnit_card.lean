@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_finrank_invariants_linHom_eq_add_of_exact_of_isUnit_card
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem solution
     show g ∘ₗ ψ = φ
 
     have hexp : ψ = ⅟(Fintype.card Δ : k) • ∑ d : Δ, (N.linHom B) d ψ₀ := by
-      simp [ψ, Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
+      simp [ψ, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
     have hterm : ∀ d : Δ, g ∘ₗ ((N.linHom B) d ψ₀) = φ := by
       intro d
       apply LinearMap.ext

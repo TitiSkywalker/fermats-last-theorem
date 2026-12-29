@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_tensor_chartAlgFin
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem AlgebraicGeometry.Scheme.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [← Functor.map_comp]
   rfl
 
 namespace AlgebraicCurve p2m_export "AlgebraicCurve" "TwoChartIntegralModel" namespace TwoChartIntegralModel p2m_export "AlgebraicCurve.TwoChartIntegralModel" "chartAlgFin ιFin toBase ιFin_toBase" end AlgebraicCurve.TwoChartIntegralModel
@@ -93,7 +99,7 @@ theorem AlgebraicCurve.TwoChartIntegralModel.exists_isOpenImmersion_spec_tensor_
     rw [e1, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs1, Set.image_univ,
       Scheme.Pullback.range_snd]
     ext x
-    simp only [Set.mem_preimage, Set.mem_range]
+    simp only [Set.mem_range]
     constructor
     · rintro ⟨y, hy⟩; exact ⟨y, trivial, hy⟩
     · rintro ⟨y, -, hy⟩; exact ⟨y, hy⟩

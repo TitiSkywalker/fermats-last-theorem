@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_M4aHerbrand_ArchSemilocal
+module
+public import Definitions.Def_AutomorphicForm_UnitFactorizableOfType
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_M4aHerbrand_ArchSemilocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

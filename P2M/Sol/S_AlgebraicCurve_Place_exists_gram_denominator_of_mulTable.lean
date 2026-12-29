@@ -1,11 +1,17 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_gram_denominator_of_mulTable
 
 set_option autoImplicit false
@@ -359,7 +365,7 @@ private theorem mwALGM_exists_basis {j : F} (hj : Transcendental k j) (n : ℕ) 
     have hcli := hcl i
     rw [hr0, map_zero] at hcli
     rcases mul_eq_zero.mp hcli with h | h
-    · exact Subtype.ext (by simpa using h)
+    · exact Subtype.ext (h)
     · exact absurd h (hane (hs0 i))
   have hsp : ⊤ ≤ Submodule.span (IntermediateField.adjoin k ({j} : Set F)) (Set.range b) := by
     intro x _
@@ -369,7 +375,7 @@ private theorem mwALGM_exists_basis {j : F} (hj : Transcendental k j) (n : ℕ) 
         ((⟨Polynomial.aeval j (c i) * (Polynomial.aeval j q)⁻¹,
           mul_mem (haev (c i)) (inv_mem (haev q))⟩ :
             IntermediateField.adjoin k ({j} : Set F)) • b i) := by
-      simp only [IntermediateField.smul_def, smul_eq_mul]
+      simp only [IntermediateField.smul_def]
       calc x = (x * Polynomial.aeval j q) * (Polynomial.aeval j q)⁻¹ := by
               rw [mul_assoc, mul_inv_cancel₀ hQ, mul_one]
         _ = (∑ i : Fin n, Polynomial.aeval j (c i) * b i) * (Polynomial.aeval j q)⁻¹ := by
@@ -436,7 +442,7 @@ private theorem mwALGM_gram_denom {j : F} (hj : Transcendental k j)
     exact IntermediateField.algebra_adjoin_le_adjoin k _ h1
   have hdjK0 : (⟨dj, hdjK⟩ : IntermediateField.adjoin k ({j} : Set F)) ≠ 0 := by
     intro h0
-    exact hdj0 (by simpa using congrArg Subtype.val h0)
+    exact hdj0 (congrArg Subtype.val h0)
   set bDB := bE.unitsSMul (fun _ => Units.mk0 _ hdjK0) with hbDBdef
   have hbDBa : ∀ i, bDB i = dj * b i := by
     intro i
@@ -556,7 +562,7 @@ private theorem mwALGM_gram_denom {j : F} (hj : Transcendental k j)
   have hsys : T.mulVec y = fun r =>
       Algebra.traceForm (IntermediateField.adjoin k ({j} : Set F)) F (bDB r) x := by
     funext r
-    simp only [Matrix.mulVec, dotProduct]
+    simp only [Matrix.mulVec]
     have hx2 : x = ∑ s : Fin n, y s • bDB s := by
       rw [hydef]
       exact (bDB.sum_repr x).symm

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_injective_ell_sub_sum_single_eq_zero_of_card_le
 
 set_option autoImplicit false
@@ -104,7 +109,7 @@ theorem solution
       exact (hQ'mem l).2 (hl ▸ Finset.mem_insert_self Q₀ X)
     · intro l
       refine Fin.cases ?_ (fun l => ?_) l
-      · simpa using And.intro hQ₀S hQ₀X
+      · exact And.intro hQ₀S hQ₀X
       · simp only [Fin.cons_succ]
         exact ⟨(hQ'mem l).1, fun h => (hQ'mem l).2 (Finset.mem_insert_of_mem h)⟩
     · rw [Fin.sum_univ_succ]

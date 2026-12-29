@@ -1,9 +1,14 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
 
-import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
-import P2M.Util
+public import Theorems.Thm_M4aHerbrand_valuation_norm_adicCompletion_eq_pow_inertiaDeg
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_finite_residueField_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_image_norm_higherUnitsAt_eq_of_ramificationIdx_eq_one
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -388,7 +393,7 @@ theorem det_one_add_smul_sub_one_mem {R : Type} [CommRing R] {n : Type} [Fintype
   have h : (Ideal.Quotient.mk (Ideal.span ({c} : Set R))).mapMatrix (1 + c • A) = 1 := by
     ext i j
     simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, smul_eq_mul,
-      map_add, map_mul, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self c), zero_mul, add_zero]
+      map_mul, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self c), zero_mul, add_zero]
     split_ifs <;> simp
   rw [RingHom.map_det, h, Matrix.det_one]
 
@@ -445,7 +450,7 @@ theorem instIsLocalization_int (he : v.asIdeal.ramificationIdx' w.1.asIdeal = 1)
     apply algebraMap_int_injective E M v w
     rw [map_zero]
     have : (algebraMap (𝒪w) (Mw) (algebraMap (𝒪v) (𝒪w) r)) = 0 := h0
-    exact Subtype.val_injective (by simpa using this)
+    exact Subtype.val_injective (this)
   surj := by
     intro y
     obtain ⟨k, hk⟩ := exists_pow_mul_mem_integers E M v w he y
@@ -456,7 +461,7 @@ theorem instIsLocalization_int (he : v.asIdeal.ramificationIdx' w.1.asIdeal = 1)
       apply mem_nonZeroDivisors_of_ne_zero
       intro h0
       have := congrArg Subtype.val h0
-      simp only [hπE, ZeroMemClass.coe_zero] at this
+      simp only [ZeroMemClass.coe_zero] at this
       exact (NumberField.AdelicLevel.uniformizerUnit E v).ne_zero this
     refine ⟨⟨⟨_, hk⟩, ⟨algebraMap (𝒪v) (𝒪w) (πE ^ k), _, hπE0, rfl⟩⟩, ?_⟩
     show y * (algebraMap (𝒪w) (Mw) (algebraMap (𝒪v) (𝒪w) (πE ^ k))) = _
@@ -577,7 +582,7 @@ theorem exists_norm_mul_mem_higherUnitsAt_one (he : v.asIdeal.ramificationIdx' w
       (((Algebra.norm (𝒪v) y : 𝒪v) : Ev))⁻¹ * ((t : Ev) - ((Algebra.norm (𝒪v) y : 𝒪v) : Ev)) := by
     field_simp
   rw [hexp, map_mul, map_inv₀, hn1, inv_one, one_mul, Valuation.map_sub_swap]
-  simpa using Ws45.C1pRes.le_exp_neg_one_of_lt_one hsub
+  exact Ws45.C1pRes.le_exp_neg_one_of_lt_one hsub
 
 theorem norm_one_add_smul_sub_sub_mem {R S : Type} [CommRing R] [CommRing S] [Algebra R S] [Module.Free R S] [Module.Finite R S]
     (c : R) (z : S) : Algebra.norm R (1 + c • z) - 1 - c * Algebra.trace R S z ∈ Ideal.span ({c ^ 2} : Set R) := by

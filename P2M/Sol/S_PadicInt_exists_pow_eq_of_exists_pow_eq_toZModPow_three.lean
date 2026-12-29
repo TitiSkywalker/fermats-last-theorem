@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.Padics.Hensel
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.FieldTheory.Finite.Basic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Padics.Hensel
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.FieldTheory.Finite.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_exists_pow_eq_of_exists_pow_eq_toZModPow_three
 
 open Polynomial

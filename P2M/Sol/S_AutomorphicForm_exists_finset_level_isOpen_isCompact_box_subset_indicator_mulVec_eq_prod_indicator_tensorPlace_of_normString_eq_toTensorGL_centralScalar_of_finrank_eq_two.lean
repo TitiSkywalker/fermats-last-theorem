@@ -1,21 +1,21 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_AutomorphicForm_ne_top_and_setLIntegral_twistedCentralizer_conj_integral_norm_algebraNorm_det_rpow_eq_mul_of_map_conj_eq_smul_map_toTensorGL_localHaar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_ne_top_and_setLIntegral_iUnion_detShell_twistedCentralizer_norm_algebraNorm_det_rpow_eq_mul_and_tendsto_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_isOpen_and_isCompact_and_nonempty_and_exists_box_subset_of_forall_semiLocalEval_mem
-import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_twistedCommutant_tensor_adicCompletion_mulVec_of_forall_ne_scalar
-import Theorems.Thm_AutomorphicForm_exists_finset_forall_mem_twistedCommutant_tensor_adicCompletion_mulVec_mem_semiLocalIntegers_iff_of_forall_ne_scalar
-import Theorems.Thm_AutomorphicForm_isCompact_and_exists_isOpen_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_isCompact_and_exists_isOpen_conj_integralOrder_twistedCommutant_of_map_conj_eq_smul_map_toTensorGL_localHaar
-import Theorems.Thm_AutomorphicForm_finite_and_even_ncard_places_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_ne_top_and_setLIntegral_twistedCentralizer_conj_integral_norm_algebraNorm_det_rpow_eq_mul_of_map_conj_eq_smul_map_toTensorGL_localHaar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_ne_top_and_setLIntegral_iUnion_detShell_twistedCentralizer_norm_algebraNorm_det_rpow_eq_mul_and_tendsto_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_isOpen_and_isCompact_and_nonempty_and_exists_box_subset_of_forall_semiLocalEval_mem
+public import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_twistedCommutant_tensor_adicCompletion_mulVec_of_forall_ne_scalar
+public import Theorems.Thm_AutomorphicForm_exists_finset_forall_mem_twistedCommutant_tensor_adicCompletion_mulVec_mem_semiLocalIntegers_iff_of_forall_ne_scalar
+public import Theorems.Thm_AutomorphicForm_isCompact_and_exists_isOpen_maximalOrder_twistedCommutant_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_isCompact_and_exists_isOpen_conj_integralOrder_twistedCommutant_of_map_conj_eq_smul_map_toTensorGL_localHaar
+public import Theorems.Thm_AutomorphicForm_finite_and_even_ncard_places_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_mul_map_eq_scalar_and_forall_isUnit_of_normString_eq_toTensorGL_centralScalar_of_forall_ne_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_level_isOpen_isCompact_box_subset_indicator_mulVec_eq_prod_indicator_tensorPlace_of_normString_eq_toTensorGL_centralScalar_of_finrank_eq_two
 attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace
@@ -93,7 +93,7 @@ omit K L σ in
 theorem scalar_mul_comm {R : Type*} [CommRing R] (z : Rˣ) (g : GL (Fin 2) R) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) z = Matrix.GeneralLinearGroup.scalar (Fin 2) z * g := by
   apply Units.ext
-  simp only [Units.val_mul, Matrix.GeneralLinearGroup.scalar, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe]
   exact ((Matrix.scalar_commute (z : R) (fun r' => Commute.all _ _) (g : Matrix (Fin 2) (Fin 2) R)).eq).symm
 
@@ -183,7 +183,7 @@ theorem finComponent_glFin_centralScalar (u : (AdeleRing (𝓞 K) K)ˣ) (v : Hei
   show ((Matrix.scalar (Fin 2) (u : AdeleRing (𝓞 K) K) i j).2 v : v.adicCompletion K) =
     Matrix.scalar (Fin 2) ((u : AdeleRing (𝓞 K) K).2 v) i j
   by_cases hij : i = j
-  · subst hij; simp [Matrix.scalar_apply]
+  · subst hij; simp
   · simp [Matrix.scalar_apply, hij]; rfl
 
 theorem isNormOf_scalar_tensorPlace (v : HeightOneSpectrum (𝓞 K)) (δ : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K))
@@ -323,7 +323,7 @@ theorem continuous_colv (v : HeightOneSpectrum (𝓞 K)) (b : Fin 2 → L) : Con
   haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
   unfold colv
   refine continuous_pi fun i => ?_
-  simp only [Matrix.mulVec, dotProduct]
+  simp only [Matrix.mulVec]
   exact continuous_finsetSum _ fun j _ => (continuous_apply_apply i j).mul continuous_const
 
 omit σ in
@@ -429,7 +429,7 @@ theorem semiLocalEval_col_eq_colv (w : HeightOneSpectrum (𝓞 K)) (b : Fin 2 �
         (∑ j, (t : Matrix (Fin 2) (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) i j * (b j ⊗ₜ[K] (1 : AdeleRing (𝓞 K) K))) := by
     simp only [Matrix.mulVec, dotProduct, hE, map_sum, map_mul, AutomorphicForm.baseChangeEquiv_tmul_one]
   rw [hsum, AutomorphicForm.semiLocalEval_snd_baseChangeEquiv, map_sum]
-  simp only [colv, Matrix.mulVec, dotProduct, map_mul, AutomorphicForm.tensorPlace_apply]
+  simp only [colv, Matrix.mulVec, dotProduct, map_mul]
   refine Finset.sum_congr rfl fun j _ => ?_
   congr 1
 

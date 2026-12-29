@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -55,7 +61,7 @@ theorem functionFieldIsoOfIso_algebraMap_stalk (e : X ≅ Y) (y : Y) (s : X.pres
       algebraMap (Y.presheaf.stalk y) Y.functionField (e.inv.stalkMap y s) := by
   have h := stalkToFunctionField_comp_functionFieldHomOfIso e y
   have h' := congrArg (fun φ => φ.hom s) h
-  simp only [CategoryTheory.comp_apply] at h'
+  simp only at h'
   exact h'
 
 theorem functionFieldIsoOfIso_baseToFunctionField {K : Type u} [Field K]

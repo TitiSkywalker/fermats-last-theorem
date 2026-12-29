@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_equiv_under_eq_orbitRel_quotient_zpowers_forall_inertiaDeg_eq_card_orbit
 
 set_option autoImplicit false
@@ -77,7 +83,7 @@ theorem ncard_orbit_zpowers_conj {G α : Type*} [Group G] [MulAction G α] (σ a
   have himage : MulAction.orbit (Subgroup.zpowers (a * σ * a⁻¹)) (a • x) =
       (fun y => a • y) '' MulAction.orbit (Subgroup.zpowers σ) x := by
     ext y
-    simp only [MulAction.mem_orbit_iff, Set.mem_image]
+    simp only [MulAction.mem_orbit_iff]
     constructor
     · rintro ⟨⟨s, hs⟩, rfl⟩
       obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp hs

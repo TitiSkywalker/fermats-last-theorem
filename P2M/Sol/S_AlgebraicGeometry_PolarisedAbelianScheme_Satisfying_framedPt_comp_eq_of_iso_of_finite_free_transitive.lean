@@ -1,6 +1,10 @@
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianSchemeOfType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_framedPt_comp_eq_of_iso_of_finite_free_transitive
 
 set_option autoImplicit false

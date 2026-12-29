@@ -1,21 +1,17 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_and_archCasimirBarAtComplex_foldr_archDeriv_eq_foldr_archDeriv
-import Theorems.Thm_AutomorphicForm_exists_forall_eLpNorm_archDerivAtComplex_iH_and_E_sub_Fm_and_iE_add_iFm_foldr_le_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAtComplex_mul_conj_add_eq_zero_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_add_archCasimirBarAtComplex_eq_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_and_archCasimirBarAtComplex_foldr_archDeriv_eq_foldr_archDeriv
+public import Theorems.Thm_AutomorphicForm_exists_forall_eLpNorm_archDerivAtComplex_iH_and_E_sub_Fm_and_iE_add_iFm_foldr_le_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_setIntegral_archDerivAtComplex_mul_conj_add_eq_zero_of_isFundamentalDomain
+public import Theorems.Thm_AutomorphicForm_archCasimirAtComplex_add_archCasimirBarAtComplex_eq_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_eLpNorm_archDerivAtComplex_foldr_le_mul_sqrt_mul_eLpNorm_of_mem_archCutSubmodule_of_archCasimir_eq_smul
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
@@ -62,7 +58,7 @@ private theorem _root_.LetterC.archDerivAtComplex_smul {w : InfinitePlace K} (hw
   funext g
   show deriv (fun t : ℝ => (c • φ) (g * archFlowAtComplex hw d t)) 0 =
     c • deriv (fun t : ℝ => φ (g * archFlowAtComplex hw d t)) 0
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [smul_eq_mul]
   exact deriv_const_mul_field c
 
 p2m_export "LetterC" "archDerivAtComplex_smul"
@@ -124,7 +120,7 @@ theorem preimage_subtype_mul_slab (γ : ↥(Γp K)) (a b : ℝ) :
     (fun g : AdelicGL2 (𝓞 K) K => (γ : AdelicGL2 (𝓞 K) K) * g) ⁻¹' slab K a b = slab K a b := by
   obtain ⟨_, γ', rfl⟩ := γ
   ext g
-  simp only [Set.mem_preimage, Set.mem_setOf_eq, MonoidHom.coe_rangeRestrict, Subgroup.coe_mk, map_mul,
+  simp only [Set.mem_preimage, Set.mem_setOf_eq, MonoidHom.coe_rangeRestrict, map_mul,
     NumberField.TateGlobal.ideleNorm_mul, AutomorphicForm.ideleNorm_det_globalPoints, one_mul]
 
 theorem smulInvariantMeasure_slab (a b : ℝ) :
@@ -363,8 +359,8 @@ theorem core_identity_C (hw : w.IsComplex) {α β : ℝ} (hα : 0 < α) (hαβ :
         + D .iFm Z₃ g * conj (φ g) - D .iE Z₃ g * conj (φ g)) := by
     intro g
     have h := congrFun hsum g
-    simp only [archKCasimirAtComplex, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
-    simp only [hD, hH, hE, hF, hI, hIE, hIF, hY₂, hY₃, hZ₂, hZ₃]
+    simp only [archKCasimirAtComplex, Pi.add_apply, Pi.sub_apply, Pi.smul_apply] at h
+    simp only [hD, hE, hF, hI, hIE, hIF, hY₂, hY₃, hZ₂, hZ₃]
     linear_combination (8 * conj (φ g)) * h
 
   set μK := adelicGLHaar (Fin 2) (𝓞 K) K with hμK
@@ -451,9 +447,9 @@ theorem core_identity_C (hw : w.IsComplex) {α β : ℝ} (hα : 0 < α) (hαβ :
     rw [INT, ← RY₂, ← RY₃, ← RZ₂, ← RZ₃]; ring
   rw [N0, NH, NI, NY₂, NY₃, NZ₂, NZ₃] at e
   have r := congrArg Complex.re e
-  simp only [Complex.neg_re, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,
+  simp only [Complex.neg_re, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.ofReal_re,
     Complex.ofReal_im, Complex.re_ofNat, Complex.im_ofNat, mul_zero, zero_mul, sub_zero, add_zero] at r
-  simp only [hY₂, hY₃, hZ₂, hZ₃, hH, hE, hF, hI, hIE, hIF, hD, Pi.add_apply, Pi.sub_apply] at r ⊢
+  simp only [hY₂, hY₃, hZ₂, hZ₃, hH, hE, hI, hIE, hIF, hD, Pi.add_apply, Pi.sub_apply] at r ⊢
   linarith
 
 theorem eLpNorm_two_eq_sqrt {𝓕 : Set (AdelicGL2 (𝓞 K) K)} (h𝓕m : MeasurableSet 𝓕)
@@ -480,7 +476,7 @@ p2m_reactivate "P2MW.S_AutomorphicForm_exists_forall_eLpNorm_archDerivAtComplex_
 
 theorem half_sq_le (a b : ℂ) : ‖a‖ ^ 2 ≤ (‖a + b‖ ^ 2 + ‖a - b‖ ^ 2) / 2 ∧ ‖b‖ ^ 2 ≤ (‖a + b‖ ^ 2 + ‖a - b‖ ^ 2) / 2 := by
   have h := parallelogram_law_with_norm ℝ a b
-  constructor <;> nlinarith [h, sq_nonneg ‖a‖, sq_nonneg ‖b‖, norm_nonneg a, norm_nonneg b]
+  constructor <;> linarith [h, sq_nonneg ‖a‖, sq_nonneg ‖b‖, norm_nonneg a, norm_nonneg b]
 
 theorem letter_bound_C {XH P2 P3 KI S2 S3 P Λ lr lr' N M : ℝ}
     (hXH : 0 ≤ XH) (hP2 : 0 ≤ P2) (hP3 : 0 ≤ P3) (hKI : 0 ≤ KI) (hS2 : 0 ≤ S2) (hS3 : 0 ≤ S3) (hP : 0 ≤ P)
@@ -500,7 +496,7 @@ theorem letter_bound_C {XH P2 P3 KI S2 S3 P Λ lr lr' N M : ℝ}
   have hsum : XH + P2 + P3 ≤ 16 * Λ * P + 3 * (M ^ 2 * Λ * P) := by
     rw [hid]
     have h1 : (lr + lr') * P ≤ 2 * Λ * P := by nlinarith
-    nlinarith
+    linarith
   have hΛP : 0 ≤ Λ * P := mul_nonneg (by linarith) hP
   have hbig : 16 * Λ * P + 4 * (M ^ 2 * Λ * P) ≤ (4 + 3 * M) ^ 2 * Λ * P := by nlinarith
   have hM2 : 0 ≤ M ^ 2 * Λ * P := by positivity

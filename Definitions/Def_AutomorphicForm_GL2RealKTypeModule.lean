@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,10 +31,8 @@ def IsIrreducibleGL2RealKTypeModule (wt : ℤ → Submodule ℂ M) (E L ε : M �
 
 theorem IsGL2RealKTypeModule.refl_comp_lower {wt : ℤ → Submodule ℂ M} {E L ε : M →ₗ[ℂ] M}
     (h : IsGL2RealKTypeModule wt E L ε) : ε ∘ₗ L = E ∘ₗ ε := by
-  have hεε : ∀ v : M, ε (ε v) = v := fun v => by
-    simpa using LinearMap.congr_fun h.refl_comp_refl v
-  have hεE : ∀ v : M, ε (E v) = L (ε v) := fun v => by
-    simpa using LinearMap.congr_fun h.refl_comp_raise v
+  have hεε : ∀ v : M, ε (ε v) = v := fun v => LinearMap.congr_fun h.refl_comp_refl v
+  have hεE : ∀ v : M, ε (E v) = L (ε v) := fun v => LinearMap.congr_fun h.refl_comp_raise v
   ext v
   simp only [LinearMap.coe_comp, Function.comp_apply]
   have := hεE (ε v)
@@ -38,7 +42,7 @@ theorem IsGL2RealKTypeModule.refl_comp_lower {wt : ℤ → Submodule ℂ M} {E L
 theorem IsGL2RealKTypeModule.refl_refl {wt : ℤ → Submodule ℂ M} {E L ε : M →ₗ[ℂ] M}
     (h : IsGL2RealKTypeModule wt E L ε) (v : M) : ε (ε v) = v := by
   have := LinearMap.congr_fun h.refl_comp_refl v
-  simpa using this
+  exact this
 
 theorem IsGL2RealKTypeModule.raise_mem {wt : ℤ → Submodule ℂ M} {E L ε : M →ₗ[ℂ] M}
     (h : IsGL2RealKTypeModule wt E L ε) {n : ℤ} {v : M} (hv : v ∈ wt n) : E v ∈ wt (n + 2) :=

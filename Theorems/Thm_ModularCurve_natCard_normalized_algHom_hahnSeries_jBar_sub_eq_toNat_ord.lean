@@ -1,9 +1,15 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_HahnSeries_RamificationBound
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import P2M.Util
-import P2M.Sol.S_ModularCurve_natCard_normalized_algHom_hahnSeries_jBar_sub_eq_toNat_ord
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_natCard_normalized_algHom_hahnSeries_jBar_sub_eq_toNat_ord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve Polynomial
 theorem ModularCurve.natCard_normalized_algHom_hahnSeries_jBar_sub_eq_toNat_ord (N : ℕ) [NeZero N]

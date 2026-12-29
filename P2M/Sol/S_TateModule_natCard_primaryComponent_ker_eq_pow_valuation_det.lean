@@ -1,9 +1,14 @@
-import Mathlib.GroupTheory.Torsion
-import Mathlib.LinearAlgebra.Determinant
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det
-import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Torsion
+public import Mathlib.LinearAlgebra.Determinant
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_PadicInt_natCard_quotient_range_eq_pow_valuation_det
+public import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_natCard_primaryComponent_ker_eq_pow_valuation_det
 set_option autoImplicit false
 
@@ -191,7 +196,7 @@ theorem natCard_quotient_αRes_range_eq
   have hπker : π.ker = (LinearMap.range f).toAddSubgroup := by
     ext x
     simp only [π, AddMonoidHom.mem_ker, AddMonoidHom.coe_comp, Function.comp_apply,
-      QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
+      QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff]
     constructor
     · rintro ⟨⟨y, hy⟩, heq⟩
 

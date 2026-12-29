@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RepPi
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

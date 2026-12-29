@@ -1,24 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Definitions.Def_ModularCurve_HeckeDifferential
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong
-import Theorems.Thm_AlgebraicCurve_Differential_correspondence_mem_regularDifferentials
-import Theorems.Thm_AlgebraicCurve_Pic0_freeAlgebra_lift_differential_eq_zero_of_lift_correspondence_eq_zero
-import Theorems.Thm_AlgebraicCurve_Pic0_freeAlgebra_lift_correspondence_eq_zero_of_lift_differential_eq_zero
-import Theorems.Thm_ModularCurve_exists_linearEquiv_tensor_regularDifferentials_x1FunctionFieldBar_cuspForm
-import Theorems.Thm_ModularCurve_coeff_diffQExp_correspondence_heckeBetaOneBar_heckeAlphaOneBar_of_not_dvd
-import Theorems.Thm_ModularCurve_coeff_diffQExp_correspondence_heckeBetaOneBar_heckeAlphaOneBar_of_dvd
-import Theorems.Thm_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne
-import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Definitions.Def_ModularCurve_HeckeDifferential
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong
+public import Theorems.Thm_AlgebraicCurve_Differential_correspondence_mem_regularDifferentials
+public import Theorems.Thm_AlgebraicCurve_Pic0_freeAlgebra_lift_differential_eq_zero_of_lift_correspondence_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Pic0_freeAlgebra_lift_correspondence_eq_zero_of_lift_differential_eq_zero
+public import Theorems.Thm_ModularCurve_exists_linearEquiv_tensor_regularDifferentials_x1FunctionFieldBar_cuspForm
+public import Theorems.Thm_ModularCurve_coeff_diffQExp_correspondence_heckeBetaOneBar_heckeAlphaOneBar_of_not_dvd
+public import Theorems.Thm_ModularCurve_coeff_diffQExp_correspondence_heckeBetaOneBar_heckeAlphaOneBar_of_dvd
+public import Theorems.Thm_ModularCurve_coeffMap_diffQExp_correspondence_diamondAutBar_eq_qExpansion_diamondLinOne
+public import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_injective_ringHom_adjoin_heckeDiamondGenBar_cuspForm_qCoeff
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -153,7 +156,7 @@ theorem tmul_one_injective : Function.Injective (fun v : V => (1 : E) ⊗ₜ[K] 
     simpa using this
   let r : E ⊗[K] V →ₗ[K] V := (TensorProduct.lid K V).toLinearMap ∘ₗ lam.rTensor V
   have hr : ∀ v : V, r ((1 : E) ⊗ₜ[K] v) = v := fun v => by
-    simp [r, LinearMap.rTensor_tmul, hlam1]
+    simp [r, hlam1]
   intro v w h
   have := congrArg r h
   simpa [hr] using this
@@ -189,7 +192,7 @@ theorem conjBaseChange_eq_of_tmul (e : E ⊗[K] V ≃ₗ[E] W) (f : Module.End K
         simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
         rw [hc, map_smul, map_smul, map_smul, LinearMap.baseChange_tmul, h v, map_smul]
     | add x y hx hy =>
-        simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, map_add] at hx hy ⊢
+        simp only [LinearEquiv.coe_coe, Function.comp_apply, map_add] at hx hy ⊢
         rw [hx, hy]
   ext w
   have := LinearMap.congr_fun key (e.symm w)
@@ -392,8 +395,8 @@ omit [NeZero M] in
 
 theorem T_mem_inf (t : ℕ) : ModularGroup.T ∈ Gamma1 M ⊓ Gamma0 t := by
   refine ⟨?_, ?_⟩
-  · simp [Gamma1_mem, ModularGroup.T]
-  · simp [Gamma0_mem, ModularGroup.T]
+  · simp [ModularGroup.T]
+  · simp [ModularGroup.T]
 
 omit [NeZero M] in
 theorem T_mem : ModularGroup.T ∈ Gamma1 M := (T_mem_inf M 1).1
@@ -677,7 +680,7 @@ theorem qCoeff_dict (D : Dict M) (ω : ↥(RegX M)) (n : ℕ) :
     qCoeff (⇑(D.e ((1 : ℂ) ⊗ₜ[ℚ̄] ω))) n = emb ((Θ M (ω : Ω[FX M⁄ℚ̄])).coeff n) := by
   letI := (emb).toAlgebra
   have h := congrArg (fun x : LaurentSeries ℂ => x.coeff (n : ℤ)) (D.he ω)
-  simp only [coeffMap_coeff, HahnSeries.ofPowerSeries_apply_coeff] at h
+  simp only [HahnSeries.ofPowerSeries_apply_coeff] at h
   rw [qCoeff]
   exact h.symm
 

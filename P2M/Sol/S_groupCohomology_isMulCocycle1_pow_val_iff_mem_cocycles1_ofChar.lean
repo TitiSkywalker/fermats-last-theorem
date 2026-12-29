@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DualSelmer_ExtConditions
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DualSelmer_ExtConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isMulCocycle1_pow_val_iff_mem_cocycles1_ofChar
 
 set_option autoImplicit false

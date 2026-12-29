@@ -1,8 +1,13 @@
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
-import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq
+public import Theorems.Thm_HopfAlgebra_exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_natCard_algHom_mul_natCard_algHom_cartierDual_eq_finrank_of_map_eq_conv_frobenius
 
 set_option autoImplicit false
@@ -741,7 +746,7 @@ private theorem charP_conv (q : ℕ) [Fact q.Prime] (B : Type) [CommRing B] [Bia
     refine nontrivial_of_ne (1 : WithConv (B →ₗ[ZMod q] AlgebraicClosure (ZMod q))) 0 fun h => ?_
     have h1 := congrArg (fun f : WithConv (B →ₗ[ZMod q] AlgebraicClosure (ZMod q)) => f.ofConv (1 : B)) h
     simp only [LinearMap.convOne_def, WithConv.ofConv_toConv, LinearMap.comp_apply, Bialgebra.counit_one,
-      Algebra.linearMap_apply, map_one, WithConv.ofConv_zero, LinearMap.zero_apply] at h1
+      Algebra.linearMap_apply, WithConv.ofConv_zero, LinearMap.zero_apply] at h1
     exact one_ne_zero h1
   refine (CharP.charP_iff_prime_eq_zero Fact.out).2 ?_
   rw [← nsmul_one]
@@ -964,7 +969,7 @@ private theorem apply_eq_algebraMap_counit_of_mem_hopfKer {H' : Type w} [CommRin
     (HopfAlgebra.HopfKerHopf.coaction_repr π (Coalgebra.Repr.arbitrary F y)).symm.trans
       (HopfAlgebra.coaction_eq_of_mem π hy)
   have h2 := congrArg (TensorProduct.lift ((LinearMap.lsmul F H').comp (Coalgebra.counit (R := F) (A := H)))) h1
-  simp only [map_sum, TensorProduct.lift.tmul, LinearMap.comp_apply, LinearMap.lsmul_apply] at h2
+  simp only [map_sum, LinearMap.comp_apply, LinearMap.lsmul_apply] at h2
   calc π y = π (∑ i ∈ (Coalgebra.Repr.arbitrary F y).index,
           Coalgebra.counit (R := F) ((Coalgebra.Repr.arbitrary F y).left i) •
             (Coalgebra.Repr.arbitrary F y).right i) := by
@@ -1011,8 +1016,7 @@ private theorem hopfKer_comp_eq_of_injective {Q : Type w} [CommRing Q] [HopfAlge
     induction Coalgebra.comul (R := F) z with
     | zero => simp only [map_zero]
     | tmul a b =>
-      simp only [TensorProduct.map_tmul, LinearMap.lTensor_tmul, LinearMap.id_apply,
-        HopfAlgebra.HopfKerHopf.toLinearMap_apply', BialgHom.coe_comp, Function.comp_apply]
+      simp only [TensorProduct.map_tmul, LinearMap.lTensor_tmul, HopfAlgebra.HopfKerHopf.toLinearMap_apply', BialgHom.coe_comp, Function.comp_apply]
     | add s t hs ht => simp only [map_add, hs, ht]
   ext a
   simp only [HopfAlgebra.mem_hopfKer_iff, key]
@@ -1090,7 +1094,7 @@ private theorem exists_mem_hopfKer_apply_eq [Coalgebra.IsCocomm F H] {H' : Type 
     have e := LinearMap.convMul_comp_coalgHom_distrib (toConv ρ.toLinearMap)
       (toConv (n : H →ₐc[F] H).toLinearMap) (c i)
     rw [hρn] at e
-    simp only [LinearMap.id_comp] at e
+    simp only at e
     rw [← hn' i]
     exact WithConv.ext e.symm
   have hJ : ∀ j : ℕ, (∏ i ∈ Finset.range j, toConv (ρ.toLinearMap ∘ₗ (c i).toLinearMap)) * toConv (c j).toLinearMap =
@@ -1103,7 +1107,7 @@ private theorem exists_mem_hopfKer_apply_eq [Coalgebra.IsCocomm F H] {H' : Type 
   have hVM : toConv (c M).toLinearMap = (1 : WithConv (↥(HopfAlgebra.hopfKer π) →ₗ[F] H)) := by
     refine WithConv.ext (LinearMap.ext fun s => ?_)
     rw [LinearMap.convOne_def]
-    simp only [LinearMap.comp_apply, Algebra.linearMap_apply]
+    simp only [Algebra.linearMap_apply]
     rw [hc M s]
     exact hnil (s : H) s.2
   have hP : (∏ i ∈ Finset.range M, toConv (ρ.toLinearMap ∘ₗ (c i).toLinearMap)) = toConv (c 0).toLinearMap := by

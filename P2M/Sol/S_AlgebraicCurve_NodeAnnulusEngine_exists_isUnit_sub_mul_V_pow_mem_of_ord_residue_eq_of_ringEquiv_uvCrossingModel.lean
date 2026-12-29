@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AdicCompletionLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AdicCompletionLocalRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_V_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
 
 set_option autoImplicit false
@@ -75,7 +81,7 @@ theorem eq_zero_of_X_mul_free (s : Fin 2) (g : MvPowerSeries (Fin 2) W)
     rw [Finsupp.add_apply, Finsupp.single_eq_same]; omega)
   rw [coeff_X_mul', if_neg (by rw [Finsupp.add_apply, Finsupp.single_eq_same]; omega),
     add_tsub_cancel_right] at this
-  simpa using this
+  exact this
 
 theorem free_C_mul (s : Fin 2) (a : W) (r : MvPowerSeries (Fin 2) W)
     (hr : ∀ m : Fin 2 →₀ ℕ, m s ≠ 0 → MvPowerSeries.coeff m r = 0) :
@@ -190,7 +196,7 @@ theorem exists_isUnit_and_sub_X_pow_mul_mem [IsDomain W] [IsDiscreteValuationRin
       · exfalso
         apply h0
         rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (by decide)] at h3
-        simpa using h3
+        exact h3
       · rw [one_mul]
       · rfl
   refine ⟨m, H, ?_, ?_⟩
@@ -223,7 +229,7 @@ theorem exists_mul_eq_one_of_sub_mem (τ : W) (P Z : MvPowerSeries (Fin 2) W)
   obtain ⟨Q, hQ⟩ := h
   have := congrArg MvPowerSeries.constantCoeff hQ
   simp only [map_sub, map_mul, hP, zero_mul, map_one, MvPowerSeries.constantCoeff_X,
-    MvPowerSeries.constantCoeff_C, mul_zero, zero_sub] at this
+    MvPowerSeries.constantCoeff_C, mul_zero] at this
   refine ⟨MvPowerSeries.constantCoeff Q, ?_⟩
   linear_combination this
 
@@ -313,7 +319,7 @@ theorem mem_span_of_not_isUnit [IsDomain W] [IsDiscreteValuationRing W] {π : W}
     have hj := (maximalIdeal_le_jacobson (⊥ : Ideal (UVCrossingModel W (π ^ E))))
       (Ideal.mul_mem_left _ (↑c⁻¹) h2)
     rw [Ideal.mem_jacobson_bot] at hj
-    simpa [mul_one, add_comm] using hj 1
+    simpa [add_comm] using hj 1
   · have hmem : f₀ ∈ maximalIdeal W := (mem_maximalIdeal _).mpr hu
     rw [hπ.maximalIdeal_eq, Ideal.mem_span_singleton] at hmem
     obtain ⟨w, hw⟩ := hmem

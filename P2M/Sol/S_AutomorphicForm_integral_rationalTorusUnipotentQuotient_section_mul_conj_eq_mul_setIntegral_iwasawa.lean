@@ -1,25 +1,26 @@
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
-import Theorems.Thm_NumberField_Idele_exists_setLIntegral_indicator_ideleNorm_sq_mul_mem_Icc_eq_const
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_apply_one_zero_eq_zero
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
+public import Theorems.Thm_NumberField_AdelicHeight_continuous_adelicHeight
+public import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
+public import Theorems.Thm_NumberField_Idele_exists_setLIntegral_indicator_ideleNorm_sq_mul_mem_Icc_eq_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_rationalTorusUnipotentQuotient_section_mul_conj_eq_mul_setIntegral_iwasawa
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one
@@ -84,7 +85,7 @@ private theorem glMap_unipotentGL2 (f : A →+* B) (x : A) :
     Matrix.GeneralLinearGroup.map f (unipotentGL2 x) = unipotentGL2 (f x) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp
 
 end Generic
 
@@ -96,13 +97,13 @@ private theorem det_coe_unipotentGL2_mul (y : K) (h : GL (Fin 2) K) :
     ((unipotentGL2 y * h : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).det =
       (h : Matrix (Fin 2) (Fin 2) K).det := by
   rw [Units.val_mul, Matrix.det_mul]
-  simp [unipotentGL2, Matrix.det_fin_two_of]
+  simp [Matrix.det_fin_two_of]
 
 private theorem localHeight_unipotentGL2_mul (y : K) (h : GL (Fin 2) K) :
     localHeight (unipotentGL2 y * h) = localHeight h := by
   have hrow : rowNormSq ((unipotentGL2 y * h : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
       rowNormSq (h : Matrix (Fin 2) (Fin 2) K) := by
-    simp [rowNormSq, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2]
+    simp [rowNormSq, Units.val_mul, Matrix.mul_apply, unipotentGL2]
   unfold localHeight
   rw [det_coe_unipotentGL2_mul, hrow]
 
@@ -110,7 +111,7 @@ private theorem finLocalHeight_unipotentGL2_mul (y : K) (h : GL (Fin 2) K) :
     finLocalHeight (unipotentGL2 y * h) = finLocalHeight h := by
   have hrow : rowMaxNorm ((unipotentGL2 y * h : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
       rowMaxNorm (h : Matrix (Fin 2) (Fin 2) K) := by
-    simp [rowMaxNorm, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2]
+    simp [rowMaxNorm, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   unfold finLocalHeight
   rw [det_coe_unipotentGL2_mul, hrow]
 
@@ -192,7 +193,7 @@ private theorem rationalTorusUnipotent_le_of_globalPoints_borel_of_unipotentGL2 
     refine hB _ ?_
     show ((Units.map (Matrix.scalar (Fin 2) : F →+* Matrix (Fin 2) (Fin 2) F).toMonoidHom ζ :
       Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 0 = 0
-    simp [Units.coe_map]
+    simp
   · rintro _ ⟨a, rfl⟩
     refine hB _ ?_
     show Matrix.diagonal ![(a : F), 1] 1 0 = 0
@@ -648,7 +649,7 @@ private theorem finHeight_glFin_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ)
   refine finprod_congr fun v => ?_
   rw [map_mul (finComponent (𝓞 F) F v)]
   refine finLocalHeight_scalar_entries_mul (z := (z : AdeleRing (𝓞 F) F).2 v) ?_ ?_ ?_ ?_ _ <;>
-    simp [finComponent_apply, glFin_apply, hval] <;> rfl
+    simp [finComponent_apply, hval] <;> rfl
 
 private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) :
     NumberField.AdelicHeight.adelicHeight F (centralScalar (𝓞 F) F z * g)
@@ -664,7 +665,7 @@ private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g
   unfold NumberField.AdelicHeight.adelicHeight
   rw [map_mul (glArch (𝓞 F) F), map_mul (glFin (𝓞 F) F), finHeight_glFin_centralScalar_mul]
   congr 1
-  refine WindowedSiegel.archHeight_scalar_entries_mul F hz ?_ ?_ ?_ ?_ _ <;> simp [glArch_apply, hval] <;> rfl
+  refine WindowedSiegel.archHeight_scalar_entries_mul F hz ?_ ?_ ?_ ?_ _ <;> simp [glArch_apply] <;> rfl
 
 variable {F}
 

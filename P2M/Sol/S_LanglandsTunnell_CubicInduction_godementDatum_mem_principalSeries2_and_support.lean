@@ -1,34 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_godementDatum_mem_principalSeries2_and_support
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -57,7 +51,7 @@ theorem row_one_upperUnipotent2_mul (x : F) (g : GL (Fin 2) F) (Z : Mx) (k : Fin
     intro j
     rw [Units.val_mul, upperUnipotent2_coe, Matrix.mul_apply]
     simp [Fin.sum_univ_two]
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, h1]
+  simp only [Matrix.mul_apply, h1]
 
 theorem det_upperUnipotent2_mul (x : F) (g : GL (Fin 2) F) :
     Matrix.GeneralLinearGroup.det (upperUnipotent2 p x * g) = Matrix.GeneralLinearGroup.det g := by
@@ -69,7 +63,7 @@ theorem det_upperUnipotent2_mul (x : F) (g : GL (Fin 2) F) :
 
 theorem row_one_diagonal2_mul (a : Fin 2 → Fˣ) (g : GL (Fin 2) F) (Z : Mx) (k : Fin 3) :
     (((diagonal2 p a * g : GL (Fin 2) F) : M2) * Z) 1 k = (a 1 : F) * ((g : M2) * Z) 1 k := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two, diagonal2_coe, Matrix.diagonal]
+  simp [Matrix.mul_apply, diagonal2_coe, Matrix.diagonal]
   ring
 
 theorem det_diagonal2_mul (a : Fin 2 → Fˣ) (g : GL (Fin 2) F) :
@@ -153,7 +147,7 @@ theorem slot_diagonal2_mul (X : Mx) (a : Fin 2 → Fˣ) (g : GL (Fin 2) F) :
   have e8 : torusChar2 p ![lam 1, lam 2] a * halfModulus2 p a =
       ((lam 1 (a 0) : ℂˣ) : ℂ) * ((lam 2 (a 1) : ℂˣ) : ℂ) *
         (((Real.sqrt (‖(a 0 : F)‖ * ‖(a 1 : F)‖) : ℝ) : ℂ) * ((‖(a 1 : F)‖⁻¹ : ℝ) : ℂ)) := by
-    simp only [torusChar2, halfModulus2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp only [torusChar2, halfModulus2, Fin.prod_univ_two, Matrix.cons_val_zero]
     congr 1
     have h1 : 0 < ‖(a 1 : F)‖ := norm_pos_iff.mpr ha1
     rw [← Complex.ofReal_mul]
@@ -206,10 +200,10 @@ theorem of_slot_ne_zero (R : ℝ) (hR : ∀ y : Fin 3 → F, Φ y ≠ 0 → ∀ 
     simp only [Matrix.cons_val_zero, norm_div] at this
     rwa [div_le_iff₀ hNpos] at this
   · have := hb 1
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero, norm_div] at this
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, norm_div] at this
     rwa [div_le_iff₀ hNpos] at this
   · have := hb 2
-    simpa using this
+    exact this
 
 theorem bottom_row_of_mul {R δ : ℝ} (hR : 1 ≤ R) (hδ1 : δ < 1) (hRδ : R * δ < 1)
     (g : GL (Fin 2) F) (s : M2)
@@ -220,7 +214,7 @@ theorem bottom_row_of_mul {R δ : ℝ} (hR : 1 ≤ R) (hδ1 : δ < 1) (hRδ : R 
   set b := (g : M2) 1 1 with hb
   have hδ0 : 0 ≤ δ := le_of_lt (lt_of_le_of_lt (norm_nonneg _) hs01)
   have hgs10 : ((g : M2) * s) 1 0 = a * s 0 0 + b * s 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
+    simp [Matrix.mul_apply, ha, hb]
   have hgs11 : ((g : M2) * s) 1 1 = a * s 0 1 + b * s 1 1 := by
     simp [Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
 
@@ -366,9 +360,9 @@ theorem mem_bigBox_of_slot_ne_zero (hKdet : ∀ s ∈ Kset, s.det ≠ 0)
   have hN10e : N10 = (g : M2) 1 0 * Z 0 0 + (g : M2) 1 1 * Z 1 0 := by
     simp [hN10, Nf, hZ, Matrix.mul_apply, Fin.sum_univ_two]
   have hN11e : N11 = (g : M2) 1 0 * Z 0 1 + (g : M2) 1 1 * Z 1 1 := by
-    simp [hN11, Nf, hZ, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [hN11, Nf, hZ, Matrix.mul_apply]
   have hN12e : N12 = (g : M2) 1 0 * Z 0 2 + (g : M2) 1 1 * Z 1 2 := by
-    simp [hN12, Nf, hZ, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [hN12, Nf, hZ, Matrix.mul_apply]
   have hrel : u1 = N12 / N10 - (N11 / N10) * u2 := by
     rw [hN10e, hN11e, hN12e, hu1, hu2]
     rw [hN10e] at hN
@@ -389,7 +383,7 @@ theorem mem_bigBox_of_slot_ne_zero (hKdet : ∀ s ∈ Kset, s.det ≠ 0)
     rw [hZ, Zf, Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
   refine ⟨Z, ⟨(s, (c0, c1)), ⟨hK, (s, (u1, u2)), ⟨hK, ?_, ?_⟩, hmv⟩, ?_⟩, hX.symm⟩
   · simpa [Metric.mem_closedBall, dist_zero_right] using hu1b
-  · simpa [Metric.mem_closedBall, dist_zero_right] using hu2b
+  · simpa [Metric.mem_closedBall] using hu2b
   · rw [hs, hc0, hc1, hZ]; exact glue_sf p T X
 
 theorem hasCompactSupport_slot (hK : IsCompact Kset) (hKdet : ∀ s ∈ Kset, s.det ≠ 0)
@@ -458,13 +452,13 @@ theorem kLow_mem (c : F) (hc : ‖c‖ ≤ 1) : kLow (p := p) c ∈ AdelicDock.l
   have hc' : Valued.v c ≤ 1 := (valued_le_one_iff_norm_le_one c).mpr hc
   have hnc : Valued.v (-c) ≤ 1 := by rwa [Valuation.map_neg]
   refine mem_K0 _ ?_ ?_ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
-    simp [kLow, hc', hnc, Valuation.map_neg]
+    simp [kLow, hc', Valuation.map_neg]
 
 theorem kFlip_mem (c : F) (hc : ‖c‖ ≤ 1) : kFlip (p := p) c ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ := by
   have hc' : Valued.v c ≤ 1 := (valued_le_one_iff_norm_le_one c).mpr hc
   have hnc : Valued.v (-c) ≤ 1 := by rwa [Valuation.map_neg]
   refine mem_K0 _ ?_ ?_ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
-    simp [kFlip, hc', hnc, Valuation.map_neg]
+    simp [kFlip, hc', Valuation.map_neg]
 
 theorem exists_iwasawa (g : G₂) :
     ∃ (x : F) (α β : Fˣ) (k : G₂), k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ ∧
@@ -492,7 +486,7 @@ theorem exists_iwasawa (g : G₂) :
       simp only [Units.val_mul, coe_unipotent, coe_diagUnits2, Units.val_mk0]
       show (g : Matrix (Fin 2) (Fin 2) F) = _
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kLow, ← h00, ← h01, ← h10, ← h11, hα] <;>
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kLow, ← h00, ← h10, ← h11, hα] <;>
         field_simp <;> ring
     · rw [Units.val_mk0, max_eq_right hle]
     · rw [Units.val_mk0, Units.val_mk0, hdet, hα, norm_div, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr h11ne)]
@@ -507,7 +501,7 @@ theorem exists_iwasawa (g : G₂) :
       simp only [Units.val_mul, coe_unipotent, coe_diagUnits2, Units.val_mk0]
       show (g : Matrix (Fin 2) (Fin 2) F) = _
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kFlip, ← h00, ← h01, ← h10, ← h11, hα] <;>
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, kFlip, ← h01, ← h10, ← h11, hα] <;>
         field_simp <;> ring
     · rw [Units.val_mk0, max_eq_left hle.le]
     · rw [Units.val_mk0, Units.val_mk0, hdet, hα, norm_div, norm_neg, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr h10ne)]
@@ -530,7 +524,7 @@ theorem upperUnipotent2_eq_unipotent (x : F) : upperUnipotent2 p x = (unipotent 
 theorem diagUnits2_eq_diagonal2 (α β : Fˣ) : (diagUnits2 α β : G₂) = diagonal2 p ![α, β] := by
   refine Units.ext ?_
   rw [coe_diagUnits2, diagonal2_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem uniform_of_joint (χ : Fin 2 → (Fˣ →* ℂˣ)) (φ : M23 → G₂ → ℂ)
     (hA : IsLocallyConstant (fun P : M23 × G₂ => φ P.1 P.2))
@@ -700,7 +694,7 @@ theorem jointA
           · have := hn0; rw [Matrix.mul_apply, Fin.sum_univ_two] at this
             rw [Fin.sum_univ_two]; simpa [Matrix.of_apply] using this
           · have := h1; rw [Matrix.mul_apply, Fin.sum_univ_two] at this
-            rw [Fin.sum_univ_two]; simpa [Matrix.of_apply] using this
+            rw [Fin.sum_univ_two]; simpa using this
         have hkk : (Matrix.of fun i j => (X₀ * (T : Matrix (Fin 3) (Fin 3) F)) i (Fin.castSucc j) : M2) * (((k₀⁻¹ : G₂)) : M2) = 1 := by rw [← hk₀s, ← Units.val_mul, mul_inv_cancel, Units.val_one]
         have hv' : Matrix.vecMul (fun l : Fin 2 => ((g₀ : G₂) : M2) 1 l) (Matrix.of fun i j => (X₀ * (T : Matrix (Fin 3) (Fin 3) F)) i (Fin.castSucc j) : M2) = 0 := by
           funext j
@@ -917,8 +911,7 @@ theorem solution
       (isOpen_lt ((hc 1 1).sub continuous_const).norm continuous_const))))
   have hU1 : (1 : GL (Fin 2) (p.adicCompletion ℚ)) ∈ U := by
     rw [hU]
-    simp only [Set.mem_setOf_eq, Units.val_one, Matrix.one_apply_eq, sub_self, norm_zero, ne_eq,
-      Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)]
+    simp only [Set.mem_setOf_eq, Units.val_one, Matrix.one_apply_eq, sub_self, norm_zero, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)]
     exact ⟨hδpos, hδpos, hδpos, hδpos⟩
   refine ⟨U, R, hUo, hU1, ?_⟩
   intro μ₂ _ K hKo hKc φsec hφ

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_intCast_sub_mem_maximalIdeal_of_isCyclotomicExtension
 
 set_option autoImplicit false
@@ -104,7 +110,7 @@ theorem solution
   have hrel : a * φ (lam ^ j * s') = φ (lam ^ i * x') := by
     apply hinj
     rw [map_mul, hφ, hφ, ← hxs]
-    have : ((lam ^ j * s' : 𝓞 L) : L) ≠ 0 := fun h => hs0 (RingOfIntegers.coe_injective (by simpa using h))
+    have : ((lam ^ j * s' : 𝓞 L) : L) ≠ 0 := fun h => hs0 (RingOfIntegers.coe_injective (h))
     field_simp
   rw [map_mul, map_mul, map_pow, map_pow, ← hπ] at hrel
 

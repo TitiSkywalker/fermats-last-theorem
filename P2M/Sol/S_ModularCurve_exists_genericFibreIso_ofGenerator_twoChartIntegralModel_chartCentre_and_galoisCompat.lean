@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import Definitions.Def_JacJ1_ChartAlgebra
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat
-import Theorems.Thm_ModularCurve_exists_algEquiv_tensor_chartAlg_chartRing_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_CurveModel_coe_mem_and_sub_algebraMap_mem_nonunits_of_range_stalk_eq_iota0
-import Theorems.Thm_AlgebraicCurve_CurveModel_coe_mem_and_sub_algebraMap_mem_nonunits_of_range_stalk_eq_iotaInf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import Theorems.Thm_ModularCurve_exists_genericFibreIso_twoChartIntegralModel_chartPin_and_galoisCompat
+public import Theorems.Thm_ModularCurve_exists_algEquiv_tensor_chartAlg_chartRing_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_CurveModel_coe_mem_and_sub_algebraMap_mem_nonunits_of_range_stalk_eq_iota0
+public import Theorems.Thm_AlgebraicCurve_CurveModel_coe_mem_and_sub_algebraMap_mem_nonunits_of_range_stalk_eq_iotaInf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_genericFibreIso_ofGenerator_twoChartIntegralModel_chartCentre_and_galoisCompat
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -184,7 +187,7 @@ theorem solution
       Algebra.TensorProduct.lift (AlgHom.id (AlgebraicClosure ℚ) (AlgebraicClosure ℚ)) βa (fun _ _ => Commute.all _ _)
     have hβt : ∀ c, βt (1 ⊗ₜ c) = β c := by
       intro c
-      simp [βt, βa, Algebra.TensorProduct.lift_tmul]
+      simp [βt, βa]
     let χ : ↥(CurveModel.chartRing (AlgebraicClosure ℚ) ({jb⁻¹} : Set ↥(laurentBaseChange (AlgebraicClosure ℚ) F₀))) →ₐ[AlgebraicClosure ℚ]
         AlgebraicClosure ℚ := βt.comp (eInf.symm : _ →ₐ[AlgebraicClosure ℚ] _)
     have hχ : ∀ c, χ (eInf (1 ⊗ₜ c)) = β c := by
@@ -201,7 +204,7 @@ theorem solution
         rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
         congr 3
         ext c
-        simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
+        simp only [Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
           Algebra.TensorProduct.includeRight_apply]
         exact (hχ c).symm
       · simp only [Category.assoc]

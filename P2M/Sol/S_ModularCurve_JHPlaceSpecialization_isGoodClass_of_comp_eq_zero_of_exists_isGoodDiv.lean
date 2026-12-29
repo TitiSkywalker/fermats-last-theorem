@@ -1,13 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Pic0_zsmul_mk_eq_zero_of_isPrincipal
-import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental_of_perfectField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_AlgebraicCurve_Pic0_zsmul_mk_eq_zero_of_isPrincipal
+public import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_isGoodClass_of_comp_eq_zero_of_exists_isGoodDiv
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -67,11 +68,11 @@ variable {ι : Type*} [Fintype ι]
 theorem single_sub_single_mem_characterLattice [DecidableEq ι] (x y : ι) :
     (Pi.single x 1 - Pi.single y 1 : ι → ℤ) ∈ characterLattice ι := by
   rw [ModularCurve.mem_characterLattice]
-  simp [Pi.single_apply, Finset.sum_sub_distrib]
+  simp [Finset.sum_sub_distrib]
 
 theorem sum_mul_single_sub_single [DecidableEq ι] (a : ι → ℤ) (x y : ι) :
     ∑ j, a j * (Pi.single x 1 - Pi.single y 1 : ι → ℤ) j = a x - a y := by
-  simp [Pi.single_apply, mul_sub, Finset.sum_sub_distrib, mul_ite]
+  simp [Pi.single_apply, mul_sub, mul_ite]
 
 theorem nsmul_smul_proj_comp_subtype_apply (n : ℕ) (a : ℤ) (s₀ : ι)
     (D : characterLattice ι) :
@@ -321,7 +322,7 @@ theorem mapDomain_sndDiv_apply_eq_zero
   have hVs : P.IsStrictSnd α β hα hβ δ V := by
     by_contra hcon
     refine Finsupp.mem_support_iff.mp hV ?_
-    simp only [JHPlaceSpecialization.sndDiv, Finsupp.filter_apply]
+    simp only [JHPlaceSpecialization.sndDiv]
     exact if_neg hcon
   exact hVs.2 (by rw [hEq]; exact (hfix s hs).2)
 

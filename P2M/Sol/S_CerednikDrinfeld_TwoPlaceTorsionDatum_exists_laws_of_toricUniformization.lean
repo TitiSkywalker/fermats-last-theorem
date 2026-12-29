@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_ToricUniformization
-import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_ToricUniformization
+public import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_TwoPlaceTorsionDatum_exists_laws_of_toricUniformization
 
 set_option autoImplicit false
@@ -87,7 +92,7 @@ private abbrev _root_.CerednikDrinfeld.ToricUniformization.Inv : AddSubgroup ↥
 p2m_export "CerednikDrinfeld.ToricUniformization" "Inv"
 private theorem _root_.CerednikDrinfeld.ToricUniformization.mem_Inv_iff (t : ↥𝒰.Tp) : t ∈ 𝒰.Inv ↔ ∀ σ ∈ A.inertiaSubgroupIn ℚ, gal σ (t : T) = t := by
   simp only [Inv, AddSubgroup.mem_iInf, AddMonoidHom.mem_ker, AddMonoidHom.sub_apply, AddMonoidHom.id_apply,
-    sub_eq_zero, AddEquiv.coe_toAddMonoidHom]
+    sub_eq_zero]
   refine forall_congr' fun σ => forall_congr' fun _ => ?_
   exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
 
@@ -121,7 +126,7 @@ p2m_export "CerednikDrinfeld.ToricUniformization" "torsion_ker_eq_zero"
 theorem dual_nsmul_cancel [Fact p.Prime] {g g' : Module.Dual ℤ ↥(ribbonKernel D)} (h : p • g = p • g') : g = g' := by
   ext y
   have := LinearMap.congr_fun h y
-  simp only [LinearMap.smul_apply, smul_eq_mul] at this
+  simp only [LinearMap.smul_apply] at this
   exact mul_left_cancel₀ (by exact_mod_cast (Fact.out : p.Prime).ne_zero) this
 
 theorem proj_ribbonGram (w : ↥(ribbonKernel D)) : ribbonComponentGroupProj D (ribbonGram D w) = 0 := by
@@ -186,7 +191,7 @@ private theorem _root_.CerednikDrinfeld.ToricUniformization.exists_isSpValue [Fa
         rw [map_smul, smul_eq_mul, smul_eq_mul, RingHom.id_apply, Int.mul_ediv_assoc _ (hdvd y)] }
   refine ⟨ribbonComponentGroupProj D g, u, x, g, hu, hpu, ?_, rfl⟩
   ext y
-  simp only [LinearMap.smul_apply, smul_eq_mul, g, LinearMap.coe_mk, AddHom.coe_mk]
+  simp only [smul_eq_mul, g, LinearMap.coe_mk, AddHom.coe_mk]
   exact Int.mul_ediv_cancel' (hdvd y)
 
 p2m_export "CerednikDrinfeld.ToricUniformization" "exists_isSpValue"
@@ -216,10 +221,10 @@ private theorem _root_.CerednikDrinfeld.ToricUniformization.exists_isSp [Fact p.
   refine ⟨{ toFun := fun t => (𝒰.exists_isSpValue t.1 t.2).choose
             map_zero' := ?_, map_add' := ?_ }, fun t => (𝒰.exists_isSpValue t.1 t.2).choose_spec⟩
   · exact (IsSpValue.unique 𝒰 (𝒰.exists_isSpValue (0 : ↥𝒰.Inv).1 (0 : ↥𝒰.Inv).2).choose_spec
-      (by simpa using IsSpValue.zero 𝒰))
+      (IsSpValue.zero 𝒰))
   · intro t t'
     exact IsSpValue.unique 𝒰 (𝒰.exists_isSpValue (t + t').1 (t + t').2).choose_spec
-      (by simpa using IsSpValue.add 𝒰 (𝒰.exists_isSpValue t.1 t.2).choose_spec (𝒰.exists_isSpValue t'.1 t'.2).choose_spec)
+      (IsSpValue.add 𝒰 (𝒰.exists_isSpValue t.1 t.2).choose_spec (𝒰.exists_isSpValue t'.1 t'.2).choose_spec)
 
 p2m_export "CerednikDrinfeld.ToricUniformization" "exists_isSp"
 end SpHelpers

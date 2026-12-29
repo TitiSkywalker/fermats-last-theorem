@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_InducedSection
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInducedSection_godementSection_of_forall_coe_eq_ideleNorm
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem bottomRowVec_borel_mul {b : AdelicGL2 (𝓞 F) F} (hb : b ∈ adelicBore
   have hb0 : (b : Matrix (Fin 2) (Fin 2) 𝔸) 1 0 = 0 := hb
   funext j
   simp only [bottomRowVec, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hb0,
-    zero_mul, zero_add]
+    zero_add]
   ring
 
 theorem cpow_add_half_mul_cpow_neg (r : ℂ) (hr : r ≠ 0) (s : ℂ) :

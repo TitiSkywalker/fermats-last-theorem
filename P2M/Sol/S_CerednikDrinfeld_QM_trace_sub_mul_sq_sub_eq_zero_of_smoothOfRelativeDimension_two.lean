@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_CerednikDrinfeld_QM_finrank_eq_of_range_iff_isTangentVector_of_smoothOfRelativeDimension
-import Theorems.Thm_CerednikDrinfeld_QM_exists_moduleEnd_apply_eq_pushPt_of_isTangentVector
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Theorems.Thm_CerednikDrinfeld_QM_finrank_eq_of_range_iff_isTangentVector_of_smoothOfRelativeDimension
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_moduleEnd_apply_eq_pushPt_of_isTangentVector
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_trace_sub_mul_sq_sub_eq_zero_of_smoothOfRelativeDimension_two
 
 set_option autoImplicit false
@@ -64,7 +68,7 @@ theorem matrix_fin_two {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R) (
   have h11 := h 1 1
   simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply, Matrix.smul_apply, Matrix.one_apply,
     Fin.sum_univ_two, Matrix.zero_apply,
-    smul_eq_mul, Fin.isValue, if_true, if_false, one_ne_zero, zero_ne_one] at h00 h01 h10 h11
+    smul_eq_mul, Fin.isValue, if_true, if_false, one_ne_zero] at h00 h01 h10 h11
   rw [Matrix.trace_fin_two]
   linear_combination (3 * (M 0 0 + M 1 1 - n) - 2 * M 0 0 + n) * h00 +
     (M 0 0 + M 1 1 - n + 2 * M 0 0 - n) * h11 - 4 * M 0 1 * h10
@@ -79,7 +83,7 @@ theorem trace_sub_mul_sq_sub_eq_zero {k : Type*} [Field k] {V : Type*} [AddCommG
   have hM : LinearMap.toMatrix b b A * LinearMap.toMatrix b b A - n • LinearMap.toMatrix b b A +
       N • (1 : Matrix (Fin 2) (Fin 2) k) = 0 := by
     have := congrArg (LinearMap.toMatrix b b) hA
-    simpa [LinearMap.toMatrix_mul, map_sub, map_add, LinearMap.toMatrix_one] using this
+    simpa [LinearMap.toMatrix_mul, map_sub, map_add] using this
   rw [htr]
   exact matrix_fin_two _ n N hM
 

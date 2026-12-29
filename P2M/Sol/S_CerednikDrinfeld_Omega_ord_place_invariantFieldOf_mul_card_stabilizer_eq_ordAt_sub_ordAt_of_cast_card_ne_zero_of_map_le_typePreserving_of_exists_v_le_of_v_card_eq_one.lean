@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_CerednikDrinfeld_Omega_ordAt_mul
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_bddAbove_setOf_coordSub_pow_dvd
-import Theorems.Thm_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_natCast_card_stabilizer_dvd_ordAt_sub_ordAt_of_mk_mem_invariantFieldOf_of_map_le_typePreserving
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_mk_mem_invariantFieldOf_apply_ne_zero_ordAt_eq_card_stabilizer_of_map_le_typePreserving_of_v_card_eq_one
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_forall_v_sub_lt_of_finite_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_CerednikDrinfeld_Omega_ordAt_mul
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_natCast_card_stabilizer_dvd_ordAt_sub_ordAt_of_mk_mem_invariantFieldOf_of_map_le_typePreserving
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_mk_mem_invariantFieldOf_apply_ne_zero_ordAt_eq_card_stabilizer_of_map_le_typePreserving_of_v_card_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_ord_place_invariantFieldOf_mul_card_stabilizer_eq_ordAt_sub_ordAt_of_cast_card_ne_zero_of_map_le_typePreserving_of_exists_v_le_of_v_card_eq_one
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val
 
@@ -101,7 +101,7 @@ theorem phi_mk'
     have : (t : ↥(Omega.holRing ϖ)) * g = 0 := by rw [← hcross, h0, mul_zero]
     exact (mul_eq_zero.1 this).resolve_left ht0
   have hord := congrArg (fun F => (Omega.ordAt ϖ F z : ℤ)) hcross
-  simp only [ordAt_mul K₀ K ϖ hrk hex hfin _ _ hs0 ha0, ordAt_mul K₀ K ϖ hrk hex hfin _ _ ht0 hg, Nat.cast_add] at hord
+  simp only [ordAt_mul K₀ K ϖ hrk hex hfin _ _ hs0 ha0, ordAt_mul K₀ K ϖ hrk hex hfin _ _ ht0 hg] at hord
   show (Omega.ordAt ϖ a z : ℤ) - (Omega.ordAt ϖ (t : ↥(Omega.holRing ϖ)) z : ℤ) = _
   omega
 
@@ -308,8 +308,8 @@ theorem solution
     exact Int.natCast_nonneg _
   have φunit : ∀ u : (↥(pt z).toValuationSubring)ˣ, phi ϖ z (ιh ((u : ↥(pt z).toValuationSubring) : FC)) = 0 := by
     intro u
-    have hu0 : ((u : ↥(pt z).toValuationSubring) : FC) ≠ 0 := by simp [ne_eq, ZeroMemClass.coe_eq_zero]
-    have hui0 : (((u⁻¹ : (↥(pt z).toValuationSubring)ˣ) : ↥(pt z).toValuationSubring) : FC) ≠ 0 := by simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    have hu0 : ((u : ↥(pt z).toValuationSubring) : FC) ≠ 0 := by simp [ZeroMemClass.coe_eq_zero]
+    have hui0 : (((u⁻¹ : (↥(pt z).toValuationSubring)ˣ) : ↥(pt z).toValuationSubring) : FC) ≠ 0 := by simp [ZeroMemClass.coe_eq_zero]
     have hu0' : ιh ((u : ↥(pt z).toValuationSubring) : FC) ≠ 0 := fun h0 => hu0 ((hι0 _).mp h0)
     have hui0' : ιh (((u⁻¹ : (↥(pt z).toValuationSubring)ˣ) : ↥(pt z).toValuationSubring) : FC) ≠ 0 := fun h0 => hui0 ((hι0 _).mp h0)
     have h1 := φnonneg _ (u : ↥(pt z).toValuationSubring).2 hu0

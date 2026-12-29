@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_isOpen_range_powMonoidHom_units_adicCompletion
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem exists_span_natCast_eq_maximalIdeal_pow {R : Type*} [CommRing R] [IsDoma
     ∃ e : ℕ, Ideal.span {(n : R)} = maximalIdeal R ^ e := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
   obtain ⟨e, he⟩ := IsDiscreteValuationRing.ideal_eq_span_pow_irreducible
-    (show Ideal.span {(n : R)} ≠ ⊥ by simpa [Ideal.span_singleton_eq_bot] using hn) hϖ
+    (show Ideal.span {(n : R)} ≠ ⊥ by simpa using hn) hϖ
   exact ⟨e, by rw [he, hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]⟩
 
 theorem natCast_adicCompletionIntegers_ne_zero {K : Type*} [Field K] [NumberField K]
@@ -29,7 +34,7 @@ theorem natCast_adicCompletionIntegers_ne_zero {K : Type*} [Field K] [NumberFiel
     exact Nat.cast_ne_zero.2 hn
   apply h'
   have h2 := congrArg ((↑) : v.adicCompletionIntegers K → v.adicCompletion K) h
-  simpa using h2
+  exact h2
 
 end P2mS26B7
 

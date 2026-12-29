@@ -1,17 +1,23 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Exponent
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Algebra.Group.Hom.Basic
-import Mathlib.Algebra.Group.Submonoid.Operations
-import Mathlib.Algebra.Group.Subgroup.Ker
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Logic.Equiv.Basic
-import P2M.Util
+module
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Exponent
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Algebra.Group.Hom.Basic
+public import Mathlib.Algebra.Group.Submonoid.Operations
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Logic.Equiv.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
 
 private lemma torsion_card_step {G : Type*} [AddCommGroup G] [Finite G] (p k : ℕ)

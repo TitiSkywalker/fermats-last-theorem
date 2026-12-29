@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_subsingleton_H1_dual_traceZero_twist_of_injective_of_not_nine_dvd_card
 
 set_option autoImplicit false
@@ -120,7 +125,7 @@ lemma exists_dualMap_eq (D : M →ₗ[K] M) (hD : LinearMap.ker D ≤ LinearMap.
     rw [LinearMap.mem_ker]
     ext v
     have := congrArg (fun φ : Module.Dual K M => φ v) hf
-    simpa [LinearMap.dualMap_apply] using this
+    simpa using this
   rw [LinearMap.ker_dualMap_eq_dualAnnihilator_range] at h1
   have h2 : f ∈ (LinearMap.ker D).dualAnnihilator := Submodule.dualAnnihilator_anti hD h1
   rw [← LinearMap.range_dualMap_eq_dualAnnihilator_ker] at h2
@@ -132,7 +137,7 @@ section Jordan
 
 variable {k : Type} [Field k] [CharP k 3] {V : Type} [AddCommGroup V] [Module k V]
 
-lemma three_eq_zero : (3 : k) = 0 := by simpa using CharP.cast_eq_zero k 3
+lemma three_eq_zero : (3 : k) = 0 := CharP.cast_eq_zero k 3
 
 lemma two_ne_zero' : (2 : k) ≠ 0 := by
   have h3 : (3 : k) = 0 := three_eq_zero
@@ -205,7 +210,7 @@ lemma jordan (hV : Module.finrank k V = 2) (w w' : Module.End k V) (hw3 : w ^ 3 
   have hW' : W' = !![1, -1; 0, 1] := by
     have e1 : !![1, -1; 0, 1] * W = (1 : Matrix (Fin 2) (Fin 2) k) := by
       rw [hW]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     calc W' = (!![1, -1; 0, 1] * W) * W' := by rw [e1, one_mul]
       _ = !![1, -1; 0, 1] := by rw [mul_assoc, hWW', mul_one]
   set Xm : Matrix (Fin 2) (Fin 2) k := LinearMap.toMatrix b b X with hXmdef

@@ -1,34 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeAlphaBar_one
-import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
-import Theorems.Thm_ModularCurve_frickeInvolutionBar_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_isFrickeAutFull_of_neZero
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeOfPoint_or_eq_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_mapDomain_eq_ord_div_map_of_primitive
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import Theorems.Thm_ModularCurve_PlaceSpecialization_isAlgClosed
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_forall_mem_iff
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_charLGeomPlaceOfPoint_of_ord_pos
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_placeInfty_of_forall_ord_le_zero
-import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_cuspInftyBar
-import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceOfPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Theorems.Thm_ModularCurve_frickeInvolutionBar_comp_heckeAlphaBar_one
+public import Theorems.Thm_ModularCurve_finrankAlong_heckeBetaBar
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_eq_sum_fiberOver
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeOfPoint_or_eq_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_X_sub_C
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_mapDomain_eq_ord_div_map_of_primitive
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_isAlgClosed
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_forall_mem_iff
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_charLGeomPlaceOfPoint_of_ord_pos
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_eq_placeInfty_of_forall_ord_le_zero
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_redFst_cuspInftyBar
+public import Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_charLGeomPlaceOfPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_orderLawFixed
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong
@@ -1285,7 +1279,7 @@ theorem finrank_eq_natDegree : Module.finrank (RatFunc k) F = r.natDegree := by
   have hfin := Algebra.finrank_eq_of_equiv_equiv i.toRingEquiv e.symm.toRingEquiv (by
     ext f
     have := AlgHom.congr_fun hc f
-    simpa using this)
+    exact this)
   rw [hfin, RatFunc.finrank_eq_max_natDegree, RatFunc.num_algebraMap, RatFunc.denom_algebraMap,
     natDegree_one, max_eq_left (Nat.zero_le _)]
 
@@ -1743,7 +1737,7 @@ theorem isIntegral_of_forall_valuationSubring {K F : Type*} [Field K] [Field F] 
     apply hfC
     have hc' : (c : F) * g = 1 := by
       have := congrArg (fun x : S => (x : F)) hc
-      simpa using this
+      exact this
     have : f = (c : F) := by
       rw [eq_inv_of_mul_eq_one_left hc', hg, inv_inv]
     rw [this]; exact c.2

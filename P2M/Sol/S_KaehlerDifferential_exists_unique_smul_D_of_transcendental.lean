@@ -1,6 +1,11 @@
-import Theorems.Thm_KaehlerDifferential_span_D_eq_top_of_transcendental
-import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
-import P2M.Util
+module
+public import Theorems.Thm_KaehlerDifferential_span_D_eq_top_of_transcendental
+public import Theorems.Thm_KaehlerDifferential_D_ne_zero_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KaehlerDifferential_exists_unique_smul_D_of_transcendental
 
 set_option autoImplicit false

@@ -1,20 +1,25 @@
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_AdelicLiftGamma1
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
+module
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_AdelicLiftGamma1
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
 
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_continuous
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_exists_forall_norm_le
-import Theorems.Thm_CuspForm_intervalIntegral_slash_vadd_eq_zero
-import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_exists_forall_apply_unipotentGL2_add_ratArchLine_mul_eq_slash_apply_I
-import P2M.Util
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_NumberField_AdelicTraceProducer
+public import Theorems.Thm_NumberField_AdelicLevel_exists_globalPoints_mul_mem_levelOne_rat
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_continuous
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_exists_forall_norm_le
+public import Theorems.Thm_CuspForm_intervalIntegral_slash_vadd_eq_zero
+public import Theorems.Thm_CuspForm_IsAdelicLiftOfGamma1_exists_forall_apply_unipotentGL2_add_ratArchLine_mul_eq_slash_apply_I
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOfGamma1_isCuspidalFn_productionPinsGeneral
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -160,13 +165,13 @@ theorem exists_borel_mul_mapGL (γ : GL (Fin 2) ℚ) :
   obtain ⟨g, -, hg⟩ := ModularGroup.bottom_row_surj (R := ℤ)
     (show ![r.num, -(r.den : ℤ)] ∈ {cd : Fin 2 → ℤ | IsCoprime (cd 0) (cd 1)} from hcop)
   have hg0 : (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = r.num := by
-    have := congrFun hg 0; simpa using this
+    have := congrFun hg 0; exact this
   have hg1 : (g : Matrix (Fin 2) (Fin 2) ℤ) 1 1 = -(r.den : ℤ) := by
-    have := congrFun hg 1; simpa using this
+    have := congrFun hg 1; exact this
 
   let δ : SL(2, ℤ) := Matrix.SpecialLinearGroup.transpose g * ModularGroup.S
   have hδ00 : (δ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = r.num := by
-    simp [δ, Matrix.SpecialLinearGroup.coe_transpose, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two, hg0]
+    simp [δ, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two, hg0]
   have hδ10 : (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 = -(r.den : ℤ) := by
     simp [δ, Matrix.SpecialLinearGroup.coe_transpose, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two, hg1]
   refine ⟨γ * Matrix.SpecialLinearGroup.mapGL ℚ δ, ?_, δ⁻¹, by rw [map_inv, mul_inv_cancel_right]⟩
@@ -191,7 +196,7 @@ theorem slash_unipotent_mul_apply_I (F : UpperHalfPlane → ℂ) (r : ℝ) (H : 
     (by rw [Matrix.det_fin_two_of]; norm_num) with hn
   have hdetn : n.det.val = 1 := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, hn]
-    simp [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two_of]
+    simp [Matrix.det_fin_two_of]
   have hslash : F ∣[(2 : ℤ)] n = fun z => F (r +ᵥ z) := by
     funext z
     have hpos : 0 < n.det.val := by rw [hdetn]; exact one_pos

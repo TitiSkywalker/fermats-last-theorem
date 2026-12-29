@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_eq_one_and_smul_map_eq_of_snd_j_eq_zero
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem components (A B : DualNumber k) (j0 : k)
   have hp2 : (2 : ℕ).pred = 1 := rfl
   simp only [fst_mul, fst_add, fst_pow, fst_neg, fst_ofNat', fst_algebraMap',
     DualNumber.snd_mul, snd_add, snd_pow, snd_neg, snd_ofNat', snd_algebraMap', hp3, hp2,
-    smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat, mul_zero, zero_mul, add_zero, zero_add,
+    smul_eq_mul, Nat.cast_ofNat, mul_zero, zero_mul, add_zero, zero_add,
     neg_zero, pow_one] at H0 H1
   constructor
   · linear_combination H0
@@ -136,14 +142,14 @@ theorem scaling (h2 : (2 : k) ≠ 0) (V : WeierstrassCurve (DualNumber k)) [V.Is
           nsmul_eq_mul, Nat.cast_ofNat]
         field_simp
     · simp only [variableChange_a₆, map_a₆, map_a₄, map_a₃, map_a₂, map_a₁, a₁_of_isShortNF,
-        a₂_of_isShortNF, a₃_of_isShortNF, map_zero, mul_zero, zero_mul, sub_zero, add_zero,
+        a₂_of_isShortNF, a₃_of_isShortNF, mul_zero, zero_mul, sub_zero, add_zero,
         zero_pow two_ne_zero, zero_pow three_ne_zero, hu_inv, fstHom_apply']
       refine TrivSqZeroExt.ext ?_ ?_
       · rw [fst_mul, fst_pow, hfst, one_pow, one_mul, fst_algebraMap']
       · rw [DualNumber.snd_mul, fst_pow, hfst, one_pow, one_mul, snd_algebraMap', zero_add,
           snd_pow, hfst, hsnd, fst_algebraMap', hd]
         simp only [Nat.pred_eq_sub_one, Nat.add_one_sub_one, one_pow, smul_eq_mul,
-          nsmul_eq_mul, Nat.cast_ofNat]
+          nsmul_eq_mul]
         field_simp
         linear_combination (-2 : k) * hkey
 
@@ -187,7 +193,7 @@ theorem main (k : Type) [Field k] (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
     have hu := (N • E).isUnit_Δ
     rw [Δ_of_isShortNF, isUnit_iff_isUnit_fst] at hu
     have hne := hu.ne_zero
-    simp only [fst_mul, fst_add, fst_pow, fst_neg, fst_ofNat'] at hne
+    simp only [fst_mul, fst_pow, fst_neg, fst_ofNat'] at hne
     exact hne
   obtain ⟨ha0, -, hkey⟩ := key_arith h2 h3 hj0 hj1728 hΔ0 H0 H1
   obtain ⟨U, hU1, hU⟩ := scaling h2 (N • E) ha0 hkey

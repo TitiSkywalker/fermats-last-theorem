@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_eq_of_forall_coe_mem_nonunits_iff_of_isDedekindDomain
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_ell_eq_degree_add_one_sub_genusFF_of_isAlgClosed_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_eq_of_forall_coe_mem_nonunits_iff_of_isDedekindDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_isDedekindDomain_iInf_toSubring_and_isMaximal_iff_of_finset_nonempty
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -89,7 +92,7 @@ omit [Algebra.EssFiniteType k K] in
 
 theorem degree_eq_sum (D : Divisor k K) : D.degree = ∑ v ∈ D.support, D v := by
   have h : D.degree = D.sum fun v n => n * (v.deg : ℤ) := by
-    simp [Divisor.degree, Finsupp.liftAddHom_apply]
+    simp [Divisor.degree]
   rw [h, Finsupp.sum]
   refine Finset.sum_congr rfl fun v _ => ?_
   rw [IsCurveOver.deg_eq_one_of_isAlgClosed v, Nat.cast_one, mul_one]
@@ -221,7 +224,7 @@ theorem exists_not_mem_finset (Q₀ : Place k K) (T : Finset (Place k K)) :
     have heq : (⟨f - algebraMap k K c', hm2⟩ : w.toValuationSubring) - ⟨f - algebraMap k K c, hm1⟩
         = ⟨algebraMap k K (c - c'), w.algebraMap_mem' _⟩ := by
       apply Subtype.ext
-      simp only [map_sub]
+      simp only
       push_cast
       ring
     rw [heq] at hdiff
@@ -400,7 +403,7 @@ theorem isTranscendenceBasis_of_transcendental {x : K} (hx : Transcendental k x)
   refine hind.isTranscendenceBasis_iff_isAlgebraic.mpr ?_
   have hr : Set.range (fun _ : Fin 1 => x) = ({x} : Set K) := by
     ext y
-    simp [eq_comm]
+    simp
   rw [hr, ← IntermediateField.isAlgebraic_adjoin_iff_top]
   haveI := hfd
   exact Algebra.IsAlgebraic.of_finite k⟮x⟯ K
@@ -411,7 +414,7 @@ theorem isAlgebraic_adjoin_of_transcendental {x : K} (hx : Transcendental k x)
   classical
   have htind : AlgebraicIndepOn k id ({t} : Set K) := by
     refine algebraicIndependent_unique_type_iff.mpr ?_
-    simpa using ht
+    exact ht
   obtain ⟨s, hts, hbasis⟩ := exists_isTranscendenceBasis_superset htind
   have hcard := hbasis.lift_cardinalMk_eq (isTranscendenceBasis_of_transcendental hx hfd)
   simp only [Cardinal.mk_fin, Nat.cast_one, Cardinal.lift_one, Cardinal.lift_eq_one] at hcard
@@ -472,7 +475,7 @@ theorem transcendental_of_not_mem [IsAlgClosed k] {t : K} (Q : Place k K)
     ⟨t, IntermediateField.mem_adjoin_simple_self k t⟩
   apply ht
   have h := congrArg (fun z : k⟮t⟯ => (z : K)) hc
-  simp only [IntermediateField.coe_algebraMap_apply] at h
+  simp only at h
   rw [← h]
   exact Q.algebraMap_mem' c
 
@@ -648,7 +651,7 @@ theorem holRing_dictionary (N : Finset (Place k K)) (hN : N.Nonempty) :
     have hcK : (c : K) ≠ 0 := fun h => hc0 (Subtype.ext h)
     have hbK : (b : K) = (c : K)⁻¹ := by
       have h := congrArg (fun z : holRing N => (z : K)) hb
-      simp only [Subalgebra.coe_mul, Subalgebra.coe_one] at h
+      simp only [Subalgebra.coe_one] at h
       exact (eq_inv_of_mul_eq_one_right h)
     exact hcinv (hbK ▸ hsub v₀ hv₀ b)
   set P : IsDedekindDomain.HeightOneSpectrum (holRing N) := ⟨𝔪, h𝔪.isPrime, hne⟩ with hP

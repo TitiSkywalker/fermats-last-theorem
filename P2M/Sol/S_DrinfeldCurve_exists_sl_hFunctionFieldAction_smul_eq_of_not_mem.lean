@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_DrinfeldCurve_placesAtInfinity_census
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_DrinfeldCurve_affinePlaces_census
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_minpoly_eq_X_pow_sub_C_of_isCoprime_apply
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+public import Theorems.Thm_DrinfeldCurve_placesAtInfinity_census
+public import Theorems.Thm_DrinfeldCurve_affinePlaces_census
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen
@@ -461,7 +464,7 @@ theorem hasVal_iff_residue {f : F} (hf : f ∈ v.toValuationSubring) (c : k) :
   rw [show f - algebraMap k F c = ((⟨f - algebraMap k F c, hmem⟩ : v.toValuationSubring) : F) from rfl,
     ValuationSubring.coe_mem_nonunits_iff, ← residue_eq_zero_iff]
   have : (⟨f - algebraMap k F c, hmem⟩ : v.toValuationSubring) = ⟨f, hf⟩ - algebraMap k v.toValuationSubring c := by
-    apply Subtype.ext; simp [Place.coe_algebraMap]
+    apply Subtype.ext; simp
   rw [this, map_sub, sub_eq_zero, IsScalarTower.algebraMap_apply k v.toValuationSubring v.ResidueField c,
     IsLocalRing.ResidueField.algebraMap_eq]
 
@@ -572,13 +575,13 @@ theorem hAction_y (p : hSubgroup q) :
 theorem hFunctionFieldAction_xF (p : hSubgroup q) :
     hFunctionFieldAction q k p (xF q k) =
       algebraMap k _ (sc q k p * ent q k p 0 0) * xF q k + algebraMap k _ (sc q k p * ent q k p 1 0) * yF q k := by
-  simp only [xF, yF, hFunctionFieldAction_algebraMap, hAction_x, map_add, map_mul,
+  simp only [yF, hFunctionFieldAction_algebraMap, hAction_x, map_add, map_mul,
     ← IsScalarTower.algebraMap_apply k (CoordRing q k) (drinfeldFunctionField q k)]
 
 theorem hFunctionFieldAction_yF (p : hSubgroup q) :
     hFunctionFieldAction q k p (yF q k) =
       algebraMap k _ (sc q k p * ent q k p 0 1) * xF q k + algebraMap k _ (sc q k p * ent q k p 1 1) * yF q k := by
-  simp only [xF, yF, hFunctionFieldAction_algebraMap, hAction_y, map_add, map_mul,
+  simp only [xF, hFunctionFieldAction_algebraMap, hAction_y, map_add, map_mul,
     ← IsScalarTower.algebraMap_apply k (CoordRing q k) (drinfeldFunctionField q k)]
 
 theorem hFunctionFieldAction_symm (p : hSubgroup q) :
@@ -709,7 +712,7 @@ theorem det_ne_zero : ent q k p⁻¹ 0 0 * ent q k p⁻¹ 1 1 - ent q k p⁻¹ 0
       rw [hM, ← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.isUnit _
     exact this.ne_zero
   rw [Matrix.det_fin_two] at hdet
-  simpa [ent, Matrix.map_apply, hM] using hdet
+  simpa [ent, hM] using hdet
 
 theorem forms_ne_zero (a : k) (h1 : ent q k p⁻¹ 0 0 * a + ent q k p⁻¹ 1 0 = 0)
     (h2 : ent q k p⁻¹ 0 1 * a + ent q k p⁻¹ 1 1 = 0) : False := by
@@ -779,7 +782,7 @@ theorem hmx_apply : hmx q p 0 0 = ((gm q p).det)⁻¹ * gm q p 1 1 ∧ hmx q p 0
     hmx q p 1 0 = -(((gm q p).det)⁻¹ * gm q p 1 0) ∧ hmx q p 1 1 = ((gm q p).det)⁻¹ * gm q p 0 0 := by
   have hD := det_gm_ne_zero q p
   rw [hmx_eq, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Matrix.smul_apply] <;> ring
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp <;> ring
 
 theorem exists_ofZMod {a : k} (ha : a ^ q = a) : ∃ t : ZMod q, ofZMod q k t = a := by
   have hsub : (Finset.univ.image (ofZMod q k)) ⊆ (GenusAux.P0 q k).roots.toFinset := by
@@ -867,7 +870,7 @@ theorem solution
       have hdet : (GenCount.gm q (DirBody.slH q g)).det = 1 := by
         rw [DirBody.gm_slH]; exact g.prop
       rw [GenCount.ent_inv_eq, GenCount.ent_inv_eq, h01, h11, hdet, DirBody.gm_slH]
-      simp [g, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+      simp [g, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.head_cons]
   obtain ⟨g₁, h₁⟩ := key v hv
   obtain ⟨g₂, h₂⟩ := key v' hv'
   refine ⟨g₂⁻¹ * g₁, ?_⟩

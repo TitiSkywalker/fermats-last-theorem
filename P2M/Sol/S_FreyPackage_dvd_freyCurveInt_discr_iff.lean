@@ -1,9 +1,15 @@
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Tactic
-import Definitions.Def_FLTPrelim_FreyPackage
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Tactic
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_dvd_freyCurveInt_discr_iff
 
 set_option autoImplicit false
@@ -97,7 +103,7 @@ theorem solution (P : FreyPackage) {q : ℕ} (hq : q.Prime) :
       have h3 : (2 : ℤ) * 2 ^ (2 * P.p - 9) ∣ P.freyCurveInt.Δ := by
         have h8 : (2 : ℤ) ^ 8 ≠ 0 := by positivity
         rw [mul_comm] at h1
-        exact (mul_dvd_mul_iff_right h8).mp (by simpa [mul_comm, mul_assoc, mul_left_comm] using h1)
+        exact (mul_dvd_mul_iff_right h8).mp (by simpa [mul_assoc, mul_left_comm] using h1)
       exact (Dvd.intro _ rfl).trans h3
     · have h : (q : ℤ) ∣ P.freyCurveInt.Δ * 2 ^ 8 := by
         rw [FreyArith.freyCurveInt_Δ_mul]; exact dvd_pow hqabc (by have := P.hp0; omega)

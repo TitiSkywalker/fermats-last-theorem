@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_map_pi_cocyclesMk_apply
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_map_pi_cocyclesMk_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_map_id_pi_cocyclesMk_apply
 
 set_option autoImplicit false
@@ -12,5 +17,4 @@ theorem solution
     (hx : (inhomogeneousCochains.d A n).hom x = 0)
     (hx' : (inhomogeneousCochains.d B n).hom (fun g => φ.hom (x g)) = 0) :
     (groupCohomology.map (MonoidHom.id G) φ n).hom (groupCohomology.π A n (groupCohomology.cocyclesMk x hx)) =
-      groupCohomology.π B n (groupCohomology.cocyclesMk (fun g => φ.hom (x g)) hx') := by
-  exact groupCohomology.map_pi_cocyclesMk_apply (MonoidHom.id G) φ n x hx hx'
+      groupCohomology.π B n (groupCohomology.cocyclesMk (fun g => φ.hom (x g)) hx') := groupCohomology.map_pi_cocyclesMk_apply (MonoidHom.id G) φ n x hx hx'

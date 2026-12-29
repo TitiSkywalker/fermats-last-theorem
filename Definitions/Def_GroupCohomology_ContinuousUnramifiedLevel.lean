@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -132,7 +138,7 @@ abbrev continuousH2Srπ : ↥(levelCocyclesSr₂ r S M) →ₗ[k] continuousH2Sr
 
 lemma continuousH2Srπ_eq_zero_iff (f : ↥(levelCocyclesSr₂ r S M)) :
     continuousH2Srπ r S M f = 0 ↔ (f : G × G → M) ∈ levelCoboundariesSr₂ r S M := by
-  simp [Submodule.Quotient.mk_eq_zero, Submodule.mem_comap]
+  simp [Submodule.Quotient.mk_eq_zero]
 
 lemma continuousH2Srπ_surjective : Function.Surjective (continuousH2Srπ r S M) :=
   Submodule.mkQ_surjective _

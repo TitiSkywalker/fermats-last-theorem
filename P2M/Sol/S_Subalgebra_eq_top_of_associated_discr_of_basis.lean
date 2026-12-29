@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_eq_top_of_associated_discr_of_basis
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem solution
         Matrix.map_one (algebraMap R A) (map_zero _) (map_one _), Matrix.one_mulVec]
     have hj := congrFun this j
     rw [hj]
-    simp only [Matrix.mulVec, dotProduct, Matrix.map_apply]
+    simp only [Matrix.mulVec, Matrix.map_apply]
     refine B.sum_mem fun i _ => ?_
     rw [← Algebra.smul_def]
     exact B.smul_mem (b i).2 _

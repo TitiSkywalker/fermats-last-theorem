@@ -1,7 +1,13 @@
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+module
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

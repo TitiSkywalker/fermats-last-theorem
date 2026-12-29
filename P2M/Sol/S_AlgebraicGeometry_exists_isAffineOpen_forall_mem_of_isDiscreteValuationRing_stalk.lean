@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isAffineOpen_forall_mem_of_isDiscreteValuationRing_stalk
 
 set_option autoImplicit false
@@ -204,7 +209,7 @@ lemma eq_of_O_eq {p p' : X} (h : O p = O p') : p = p' := by
   have hj₁ : j ≫ g₁ = X.fromSpecStalk (genericPoint X) := by
     simp only [j, g₁, jhom, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
   have hj₂ : j ≫ g₂ = X.fromSpecStalk (genericPoint X) := by
-    simp only [j, g₂]
+    simp only [g₂]
     rw [← Category.assoc, ← Spec.map_comp, hφj, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
 
   haveI : IsDominant j := by
@@ -388,7 +393,7 @@ noncomputable def toStalkOfLE {W : X.Opens} {x : X} (hx : x ∈ W) {p : X}
 
 lemma ιK_toStalkOfLE {W : X.Opens} {x : X} (hx : x ∈ W) {p : X}
     (h : (toK W hx).range ≤ O p) (σ : Γ(X, W)) : ιK p (toStalkOfLE hx h σ) = toK W hx σ := by
-  simp only [toStalkOfLE, RingHom.coe_comp, Function.comp_apply]
+  simp only [toStalkOfLE, Function.comp_apply]
   exact ιK_stalkEquivO_symm p _
 
 lemma isUnit_toStalkOfLE_iff {W : X.Opens} {x : X} (hx : x ∈ W) {p : X}
@@ -613,7 +618,7 @@ noncomputable def toStalk' {p : X} {D : Subring X.functionField} (h : D ≤ O p)
 
 lemma ιK_toStalk' {p : X} {D : Subring X.functionField} (h : D ≤ O p) (d : D) :
     ιK p (toStalk' h d) = d := by
-  simp only [toStalk', RingHom.coe_comp, Function.comp_apply]
+  simp only [toStalk', Function.comp_apply]
   exact ιK_stalkEquivO_symm p _
 
 lemma isUnit_toStalk'_iff {p : X} {D : Subring X.functionField} (h : D ≤ O p) (d : D) :
@@ -755,7 +760,7 @@ theorem main (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.preshe
   have hFO : ∀ y ∈ S, (↑F : Set X.functionField) ⊆ O y := by
     intro y hy k hk
     simp only [F, Finset.coe_biUnion, Finset.coe_union, Finset.coe_image, Set.mem_iUnion,
-      Set.mem_union, Set.mem_image, Finset.mem_coe] at hk
+      Set.mem_union, Set.mem_image] at hk
     obtain ⟨x, hx, ⟨g, hg, rfl⟩ | ⟨g, hg, rfl⟩⟩ := hk
     · exact hsO x hx g hg y hy
     · exact hsgO x hx g hg y hy
@@ -765,14 +770,14 @@ theorem main (S : Finset X) (hS : ∀ x ∈ S, IsDiscreteValuationRing (X.preshe
   have hsC : ∀ x ∈ S, ∀ g ∈ G x, s x g ∈ C := by
     intro x hx g hg
     apply hFC
-    simp only [F, Finset.coe_biUnion, Finset.mem_coe, Set.mem_iUnion, Finset.coe_union,
+    simp only [F, Finset.coe_biUnion, Set.mem_iUnion, Finset.coe_union,
       Finset.coe_image, Set.mem_union, Set.mem_image]
     exact ⟨x, hx, Or.inl ⟨g, hg, rfl⟩⟩
   have hsgC : ∀ x ∈ S, ∀ g ∈ G x, s x g * g ∈ C := by
     intro x hx g hg
     apply hFC
     simp only [F, Finset.coe_biUnion, Finset.mem_coe, Set.mem_iUnion, Finset.coe_union,
-      Finset.coe_image, Set.mem_union, Set.mem_image]
+      Finset.coe_image, Set.mem_union]
     exact ⟨x, hx, Or.inr ⟨g, hg, rfl⟩⟩
 
   let sx : X → X.functionField := fun x => ∏ g ∈ G x, s x g

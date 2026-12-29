@@ -1,19 +1,23 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iota_upperUnit_eq_integral_godementInner3_mulShift
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_unfoldedTorusPairIntegrand_jacquetVector3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iota_upperUnit_eq_integral_godementInner3_mulShift
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_unfoldedTorusPairIntegrand_jacquetVector3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_torusPair_jacquetVector3_eq_integral_quasiChar_mul_torusIntegral_mul_godementMellin
 
 set_option autoImplicit false
@@ -72,19 +76,19 @@ theorem upperUnit_eq_scalar_mul_diagOne (y t : ℝ) (hy : y ≠ 0) (ht : t ≠ 0
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [AutomorphicForm.SiegelCoordinates.upperUnit, Matrix.GeneralLinearGroup.scalar, diagOne,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, mul_comm]
+      Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
 
 theorem det_upperUnit (y t : ℝ) (hy : y ≠ 0) (ht : t ≠ 0) :
     ((Matrix.GeneralLinearGroup.det
         (AutomorphicForm.SiegelCoordinates.upperUnit (y * t) 0 y (mul_ne_zero hy ht) hy) : ℝˣ) : ℝ) = y * t * y := by
-  simp [AutomorphicForm.SiegelCoordinates.upperUnit, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
+  simp [AutomorphicForm.SiegelCoordinates.upperUnit, Matrix.det_fin_two_of]
 
 theorem diagOne_mul_diag (a y t : ℝ) :
     LanglandsTunnell.Converse.ArchR.diagOne a * (!![y * t, 0; 0, y] : Matrix (Fin 2) (Fin 2) ℝ) =
       y • LanglandsTunnell.Converse.ArchR.diagOne (a * t) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.Converse.ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [LanglandsTunnell.Converse.ArchR.diagOne, Matrix.mul_apply] <;> ring
 
 theorem ypow (P P₂ : RealArchParam) (s : ℂ) (y t : ℝ) (hy : 0 < y) (ht : t ≠ 0) :
     ((|y| : ℝ) : ℂ) *
@@ -293,7 +297,7 @@ theorem solution
       rw [ae_iff]
       simp
     filter_upwards [hae] with t ht
-    simp only [hg, hH]
+    simp only [hg]
     rw [dif_pos ⟨mul_ne_zero hyne ht, hy0⟩]
     rw [LanglandsTunnell.CubicInduction.jacquetVector3_iota_upperUnit_eq_integral_godementInner3_mulShift
       D (uR w₀ h₀) (aR w₀ h₀) (a : ℝ) psiInf S (y * t) y (mul_ne_zero hyne ht) hyne,

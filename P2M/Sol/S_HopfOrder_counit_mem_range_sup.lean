@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_counit_mem_range_sup
 
 set_option autoImplicit false
@@ -21,11 +27,11 @@ theorem solution
     constructor
     · intro y hy
       rw [Subalgebra.mem_comap, Algebra.mem_bot]
-      simpa using hS y hy
+      exact hS y hy
     · intro y hy
       rw [Subalgebra.mem_comap, Algebra.mem_bot]
-      simpa using hS' y hy
+      exact hS' y hy
   intro x hx
   have hmem := key hx
   rw [Subalgebra.mem_comap, Algebra.mem_bot] at hmem
-  simpa using hmem
+  exact hmem

@@ -1,12 +1,16 @@
-import Theorems.Thm_ArithmeticFunction_sum_moebius_filter_dvd
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Positivity
-import P2M.Util
+module
+public import Theorems.Thm_ArithmeticFunction_sum_moebius_filter_dvd
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Positivity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_sum_moebius_mul_pos
 
 set_option autoImplicit false
@@ -167,7 +171,7 @@ theorem solution {G : Type*} [Group G] [Finite G] (σ : G) :
     rw [h1, Nat.card_eq_fintype_card, Fintype.card_zpowers]
     exact (orderOf_pow_orderOf_div σ hfn hf0).symm
   calc (0 : ℤ) < if (σ : G) ∈ Subgroup.zpowers σ ∧ orderOf σ = orderOf σ then 1 else 0 := by
-        simp [Subgroup.mem_zpowers]
+        simp
     _ ≤ ∑ y : G, (if y ∈ Subgroup.zpowers σ ∧ orderOf y = orderOf σ then 1 else 0) := by
         refine Finset.single_le_sum (f := fun y : G =>
           (if y ∈ Subgroup.zpowers σ ∧ orderOf y = orderOf σ then (1:ℤ) else 0))

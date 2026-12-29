@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Theorems.Thm_ArtinL_eulerFactorAt_eq_eulerFactor
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Theorems.Thm_ArtinL_eulerFactorAt_eq_eulerFactor
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_eulerFactor_eq_charpolyRev_restrict_arithFrobAt
 
 set_option autoImplicit false
@@ -61,7 +66,7 @@ theorem mem_conjSub {S : Subgroup G} {g x : G} : x ∈ conjSub S g ↔ g⁻¹ * 
   · rintro ⟨y, hy, rfl⟩
     simpa [MulAut.conj_apply, mul_assoc] using hy
   · intro h
-    exact ⟨g⁻¹ * x * g, h, by simp [MulAut.conj_apply, mul_assoc]⟩
+    exact ⟨g⁻¹ * x * g, h, by simp [mul_assoc]⟩
 
 theorem apply_mem_Inv_conj {S : Subgroup G} (g : G) {v : Fin n → ℂ} (hv : v ∈ Inv π S) :
     Deformation.matrixRepresentation π g v ∈ Inv π (conjSub S g) := by
@@ -111,7 +116,7 @@ theorem inertia_smul (Q : Ideal S) (g : G) :
     (g • Q).inertia G = conjSub (Q.inertia G) g := by
   ext τ
   rw [mem_conjSub]
-  simp only [Ideal.inertia, AddSubgroup.mem_inertia, Submodule.mem_toAddSubgroup]
+  simp only [AddSubgroup.mem_inertia, Submodule.mem_toAddSubgroup]
   constructor
   · intro h x
     have h1 := h (g • x)
@@ -182,12 +187,12 @@ theorem isFrobeniusAt_iff {K L : Type*} [Field K] [Field L] [Algebra K L] (A : V
     refine ⟨(mem_decompositionSubgroup_iff A σ).1 hσ, fun a ha => ?_⟩
     have h1 := h (IsLocalRing.residue A ⟨a, ha⟩)
     rw [← IsLocalRing.ResidueField.residue_smul, ← map_pow, residue_eq_iff] at h1
-    simpa using h1
+    exact h1
   · rintro ⟨hσ, h⟩
     refine ⟨(mem_decompositionSubgroup_iff A σ).2 hσ, fun x => ?_⟩
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     rw [← IsLocalRing.ResidueField.residue_smul, ← map_pow, residue_eq_iff]
-    simpa using h a a.2
+    exact h a a.2
 
 theorem charpolyRev_restrict_congr {V : Type*} [AddCommGroup V] [Module ℂ V]
     {W₁ W₂ : Submodule ℂ V} [FiniteDimensional ℂ W₁] [FiniteDimensional ℂ W₂] (e : W₁ = W₂)

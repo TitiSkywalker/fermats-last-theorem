@@ -1,10 +1,16 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import P2M.Util
-import P2M.Sol.S_ModularForm_weierstrassP_torsion_qExpansion_package
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_weierstrassP_torsion_qExpansion_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Complex Real
 open UpperHalfPlane hiding I

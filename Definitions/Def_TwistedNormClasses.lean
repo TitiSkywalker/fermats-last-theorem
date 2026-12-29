@@ -1,17 +1,22 @@
-import Definitions.Def_AutomorphicForm_SigmaConjugacy
-import Mathlib.Tactic.Group
-import Mathlib.Logic.Function.Iterate
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Algebra.Group.Conj
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Matrix.Trace
+module
+public import Definitions.Def_AutomorphicForm_SigmaConjugacy
+public import Mathlib.Tactic.Group
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Algebra.Group.Conj
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
+public import Mathlib.LinearAlgebra.Matrix.Trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -300,7 +305,7 @@ theorem det_traceDetCompanion (t d : K) : (traceDetCompanion t d).det = d := by
 theorem traceDetCompanion_map {K' : Type*} [Field K'] (f : K →+* K') (t d : K) :
     (traceDetCompanion t d).map f = traceDetCompanion (f t) (f d) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [traceDetCompanion]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem eq_smul_one_of_entries (A : Matrix (Fin 2) (Fin 2) K)
     (h10 : A 1 0 = 0) (h01 : A 0 1 = 0) (hdiag : A 0 0 = A 1 1) :
@@ -319,21 +324,21 @@ theorem mul_basis10_eq (A : Matrix (Fin 2) (Fin 2) K) :
     A * !![1, A 0 0; 0, A 1 0] = !![1, A 0 0; 0, A 1 0] * traceDetCompanion A.trace A.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, traceDetCompanion, Matrix.det_fin_two,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two,
       Matrix.trace_fin_two] <;> ring
 
 theorem mul_basis01_eq (A : Matrix (Fin 2) (Fin 2) K) :
     A * !![0, A 0 1; 1, A 1 1] = !![0, A 0 1; 1, A 1 1] * traceDetCompanion A.trace A.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, traceDetCompanion, Matrix.det_fin_two,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two,
       Matrix.trace_fin_two] <;> ring
 
 theorem mul_basis11_eq (A : Matrix (Fin 2) (Fin 2) K) (h10 : A 1 0 = 0) (h01 : A 0 1 = 0) :
     A * !![1, A 0 0; 1, A 1 1] = !![1, A 0 0; 1, A 1 1] * traceDetCompanion A.trace A.det := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, traceDetCompanion, Matrix.det_fin_two,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two,
       Matrix.trace_fin_two, h10, h01] <;> ring
 
 theorem inv_mul_mul_eq_of_mul_eq {A P C : Matrix (Fin 2) (Fin 2) K} (hP : P.det ≠ 0)
@@ -347,25 +352,25 @@ theorem exists_conj_eq_traceDetCompanion (A : Matrix (Fin 2) (Fin 2) K)
       (P : Matrix (Fin 2) (Fin 2) K)⁻¹ * A * P = traceDetCompanion A.trace A.det := by
   rcases entries_of_ne_smul_one A hA with h10 | h01 | hdiag
   · have hdet : Matrix.det !![1, A 0 0; 0, A 1 0] ≠ 0 := by
-      simpa [Matrix.det_fin_two] using h10
+      simpa using h10
     exact ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet,
       inv_mul_mul_eq_of_mul_eq hdet (mul_basis10_eq A)⟩
   · have hdet : Matrix.det !![0, A 0 1; 1, A 1 1] ≠ 0 := by
-      simpa [Matrix.det_fin_two] using h01
+      simpa using h01
     exact ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet,
       inv_mul_mul_eq_of_mul_eq hdet (mul_basis01_eq A)⟩
   · by_cases h10 : A 1 0 = 0
     · by_cases h01 : A 0 1 = 0
       · have hdet : Matrix.det !![1, A 0 0; 1, A 1 1] ≠ 0 := by
-          simpa [Matrix.det_fin_two, sub_eq_zero] using (Ne.symm hdiag)
+          simpa [sub_eq_zero] using (Ne.symm hdiag)
         exact ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet,
           inv_mul_mul_eq_of_mul_eq hdet (mul_basis11_eq A h10 h01)⟩
       · have hdet : Matrix.det !![0, A 0 1; 1, A 1 1] ≠ 0 := by
-          simpa [Matrix.det_fin_two] using h01
+          simpa using h01
         exact ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet,
           inv_mul_mul_eq_of_mul_eq hdet (mul_basis01_eq A)⟩
     · have hdet : Matrix.det !![1, A 0 0; 0, A 1 0] ≠ 0 := by
-        simpa [Matrix.det_fin_two] using h10
+        simpa using h10
       exact ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet,
         inv_mul_mul_eq_of_mul_eq hdet (mul_basis10_eq A)⟩
 
@@ -432,7 +437,7 @@ theorem exists_map_eq_conj_of_trace_det_mem (A : GL (Fin 2) L)
       rintro rfl
       have hA := Matrix.isUnits_det_units A
       rw [hc, map_zero, zero_smul] at hA
-      simp [Matrix.det_fin_two] at hA
+      simp at hA
     have ht : (t • (1 : Matrix (Fin 2) (Fin 2) F)).det ≠ 0 := by
       simp [ht0]
     refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ ht, 1, ?_⟩
@@ -463,7 +468,7 @@ theorem exists_conj_of_map_conj_map (γ γ' : GL (Fin 2) F) (P : GL (Fin 2) L)
     apply Matrix.GeneralLinearGroup.ext
     intro i j
     have hij := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) i j) hxy
-    simpa only [Matrix.GeneralLinearGroup.map_apply] using
+    simpa only using
       (algebraMap F L).injective hij
   by_cases hscalar : ∃ c : F, (γ : Matrix (Fin 2) (Fin 2) F) = c • (1 : Matrix (Fin 2) (Fin 2) F)
   ·

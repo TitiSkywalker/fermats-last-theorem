@@ -1,33 +1,31 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Definitions.Def_AutomorphicForm_WindingDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegralOn_centralScalar_mul_eq_mul_prod_and_isWeightedOrbitalIntegralOn_eq_mul_sum_prod_of_isUnitFactorization
-import Theorems.Thm_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_eq_archWeight_glArch_add_finsum_weight_finComponent
-import Theorems.Thm_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
-import Theorems.Thm_AutomorphicForm_weight_localCentralizer_mul_and_semiLocalWeight_twistedCentralizer_mul_of_diagonal
-import Theorems.Thm_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
-import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
-import Theorems.Thm_AutomorphicForm_eq_ite_inv_norm_sub_one_of_isOrbitalIntegral_indicator_localIntegralSet_diagonal
-import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_sub_one_pow_mul_eq_of_isOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_continuous_hasCompactSupport_tsupport_subset_units_eq_of_isWeightedOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Definitions.Def_AutomorphicForm_WindingDatum
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegralOn_centralScalar_mul_eq_mul_prod_and_isWeightedOrbitalIntegralOn_eq_mul_sum_prod_of_isUnitFactorization
+public import Theorems.Thm_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_eq_archWeight_glArch_add_finsum_weight_finComponent
+public import Theorems.Thm_AutomorphicForm_archWeight_centralizer_mul_and_continuous_and_aestronglyMeasurable_of_diagonal
+public import Theorems.Thm_AutomorphicForm_weight_localCentralizer_mul_and_semiLocalWeight_twistedCentralizer_mul_of_diagonal
+public import Theorems.Thm_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
+public import Theorems.Thm_AutomorphicForm_eq_of_isOrbitalIntegral_of_isOrbitalIntegral_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_eq_of_isWeightedOrbitalIntegral_of_isWeightedOrbitalIntegral_diagonal_of_measure_preimage_localIntegralSet_eq_one
+public import Theorems.Thm_AutomorphicForm_eq_ite_inv_norm_sub_one_of_isOrbitalIntegral_indicator_localIntegralSet_diagonal
+public import Theorems.Thm_AutomorphicForm_coe_finComponent_glFin_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_units_prod_norm_sub_one_pow_mul_eq_of_isOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_continuous_hasCompactSupport_tsupport_subset_units_eq_of_isWeightedOrbitalIntegralOn_glArch_centralScalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_weightedClassIntegral_eq_mul_archWindow_mul_prod_add_mul_sum_window_and_isWeightedOrbitalIntegral_of_isUnitFactorization_of_coupled
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
@@ -52,7 +50,7 @@ theorem isRegularSemisimple_of_val_eq {A : Type*} [CommRing A] (g : GL (Fin 2) A
   have hd : Matrix.trace (g : Matrix (Fin 2) (Fin 2) A) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) A)
       = (p - q) ^ 2 := by
     rw [hg, Matrix.trace_fin_two, Matrix.det_fin_two]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     ring
   rw [isRegularSemisimple_iff, hd]
@@ -64,7 +62,7 @@ theorem centralScalar_comm (z : (AdeleRing (𝓞 K) K)ˣ) (g : GL (Fin 2) (Adele
     centralScalar (𝓞 K) K z * g = g * centralScalar (𝓞 K) K z := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [centralScalar, Fin.sum_univ_two] <;> ring
 
 theorem conj_centralScalar_mul (z : (AdeleRing (𝓞 K) K)ˣ) (g x : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
     x⁻¹ * (centralScalar (𝓞 K) K z * g) * x = centralScalar (𝓞 K) K z * (x⁻¹ * g * x) := by
@@ -77,7 +75,7 @@ theorem coe_centralScalar_mul_diagUnits2 (Z U : (AdeleRing (𝓞 K) K)ˣ) :
       !![(Z : AdeleRing (𝓞 K) K) * (U : AdeleRing (𝓞 K) K), 0; 0, (Z : AdeleRing (𝓞 K) K)] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [centralScalar, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 theorem coe_glArch_centralScalar_mul_diagUnits2 (Z U : (AdeleRing (𝓞 K) K)ˣ) :
     ((glArch (𝓞 K) K (centralScalar (𝓞 K) K Z * diagUnits2 U 1) : GL (Fin 2) (InfiniteAdeleRing K)) :
@@ -85,7 +83,7 @@ theorem coe_glArch_centralScalar_mul_diagUnits2 (Z U : (AdeleRing (𝓞 K) K)ˣ)
       !![(Z : AdeleRing (𝓞 K) K).1 * (U : AdeleRing (𝓞 K) K).1, 0; 0, (Z : AdeleRing (𝓞 K) K).1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [glArch, centralScalar, Matrix.mul_apply, Fin.sum_univ_two,
+    simp [glArch, centralScalar, Fin.sum_univ_two,
       LanglandsTunnell.CubicInduction.coe_diagUnits2] <;> rfl
 
 theorem globalPoints_eq_centralScalar_mul_diagUnits2
@@ -103,7 +101,7 @@ theorem globalPoints_eq_centralScalar_mul_diagUnits2
     rw [huγ]; field_simp
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPoints, centralScalar, Matrix.mul_apply, Fin.sum_univ_two,
+    simp [globalPoints, centralScalar, Fin.sum_univ_two,
       LanglandsTunnell.CubicInduction.coe_diagUnits2, hγ.1, hγ.2.1, h00, hdγ, map_mul]
 
 theorem eventually_norm_eq_one (a : FiniteAdeleRing (𝓞 K) K) (ha : IsUnit a) :
@@ -469,7 +467,7 @@ theorem solution
     intro v hv
     funext x
     have hvT : v ∉ T := fun h => hTnotSK v h hv
-    simp [hc1v v, hv, hvT]
+    simp [hv, hvT]
   have hfnT : ∀ v : HeightOneSpectrum (𝓞 K), v ∈ T →
       (fun x : GL (Fin 2) (v.adicCompletion K) =>
         (if v ∈ SK ∪ T then (fun v => if v ∈ T then fT v else fSK v) v
@@ -478,7 +476,7 @@ theorem solution
       fT v := by
     intro v hv
     funext x
-    simp [hc1v v, hv]
+    simp [hv]
   have hfnU : ∀ v : HeightOneSpectrum (𝓞 K), v ∉ SK → v ∉ T →
       (fun x : GL (Fin 2) (v.adicCompletion K) =>
         (if v ∈ SK ∪ T then (fun v => if v ∈ T then fT v else fSK v) v
@@ -487,7 +485,7 @@ theorem solution
       ((AutomorphicForm.localIntegralSet K v).indicator fun _ => (1 : ℂ)) := by
     intro v hvSK hvT
     funext x
-    simp [hc1v v, hvSK, hvT]
+    simp [hvSK, hvT]
   have hfna : (fun y : GL (Fin 2) (InfiniteAdeleRing K) =>
       faK (AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.centralScalar (𝓞 K) K 1) * y)) = faK := by
     funext y; rw [hc1a, one_mul]

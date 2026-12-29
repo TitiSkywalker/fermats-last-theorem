@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_integrableOn_Ioi_min_one_rpow_mul_max_one_rpow_mul_rpow_sub_one
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_integrableOn_Ioi_min_one_rpow_mul_max_one_rpow_mul_rpow_sub_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

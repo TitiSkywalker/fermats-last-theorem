@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Theorems.Thm_Module_Flat_flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Theorems.Thm_Module_Flat_flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_projective_ker_baseChange_of_isLocalizationAway_of_ker_baseChange_le_range
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem cancelBaseChange_baseChange_baseChange (f : M →ₗ[R] N) (x : B ⊗[S]
     induction y using TensorProduct.induction_on with
     | zero => simp
     | tmul s m =>
-      simp [LinearMap.baseChange_tmul, AlgebraTensorModule.cancelBaseChange_tmul]
+      simp [AlgebraTensorModule.cancelBaseChange_tmul]
     | add y₁ y₂ h₁ h₂ => simp only [tmul_add, map_add, h₁, h₂]
   | add x₁ x₂ h₁ h₂ => simp only [map_add, h₁, h₂]
 
@@ -112,7 +117,7 @@ theorem key (f : M →ₗ[R] N) (w : B ⊗[S] (S ⊗[R] LinearMap.ker f)) :
     induction t using TensorProduct.induction_on with
     | zero => simp
     | tmul s k =>
-      simp [LinearEquiv.baseChange_tmul, TwoChartCech.kerBaseChangeHom_apply_coe,
+      simp [TwoChartCech.kerBaseChangeHom_apply_coe,
         LinearMap.baseChange_tmul, AlgebraTensorModule.cancelBaseChange_tmul]
     | add t₁ t₂ h₁ h₂ => simp only [tmul_add, map_add, Submodule.coe_add, h₁, h₂]
   | add w₁ w₂ h₁ h₂ => simp only [map_add, Submodule.coe_add, h₁, h₂]

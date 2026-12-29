@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.LinearCombination
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_Gamma0HeckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -39,7 +42,7 @@ theorem unique {γ' γ₁ γ₂ : SL(2, ℤ)} (h₁ : conjRel g γ' γ₁) (h₂
       = (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) a b := by
     intro a b
     have := congrArg (fun M : GL (Fin 2) ℝ => (M : Matrix (Fin 2) (Fin 2) ℝ) a b) hGL
-    simpa [Matrix.SpecialLinearGroup.mapGL, Int.cast_injective.eq_iff] using this
+    simpa [Int.cast_injective.eq_iff] using this
   ext a b
   exact hmat a b
 

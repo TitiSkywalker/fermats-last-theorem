@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_inducedE3_eq_pow_three_mul_of_fibre_eq_pow_inertiaDeg_mul
 
 set_option autoImplicit false
@@ -21,14 +27,14 @@ private theorem inducedFactor_eq_comp_of_mem_primeFibre
 private theorem comp_finprod_mem_of_injective {ι : Type} (S : Set ι) (f : ι → Polynomial ℂ) (q : Polynomial ℂ)
     (hq : Function.Injective fun p : Polynomial ℂ => p.comp q) :
     (∏ᶠ i ∈ S, f i).comp q = ∏ᶠ i ∈ S, (f i).comp q := by
-  have hinj : Function.Injective (Polynomial.compRingHom q).toMonoidHom := fun p p' h => hq (by simpa using h)
+  have hinj : Function.Injective (Polynomial.compRingHom q).toMonoidHom := fun p p' h => hq (h)
   have h1 := MonoidHom.map_finprod_of_injective (Polynomial.compRingHom q).toMonoidHom hinj
     (fun i => ∏ᶠ (_ : i ∈ S), f i)
   have h2 : ∀ i, (Polynomial.compRingHom q).toMonoidHom (∏ᶠ (_ : i ∈ S), f i) =
       ∏ᶠ (_ : i ∈ S), (Polynomial.compRingHom q).toMonoidHom (f i) :=
     fun i => MonoidHom.map_finprod_Prop _ _
   simp only [h2] at h1
-  simpa using h1
+  exact h1
 
 private theorem inducedEulerPoly_eq_comp
     (K : Type) [Field K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]

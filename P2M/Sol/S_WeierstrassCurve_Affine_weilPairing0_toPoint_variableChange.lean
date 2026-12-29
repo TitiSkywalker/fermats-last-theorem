@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isUnit_iff_eq_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isUnit_iff_eq_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_weilPairing0_toPoint_variableChange
 
 set_option autoImplicit false
@@ -113,7 +118,7 @@ theorem equation_img' :
   have hr : (cv.map φ).r = φ cv.r := rfl
   have hs : (cv.map φ).s = φ cv.s := rfl
   have ht : (cv.map φ).t = φ cv.t := rfl
-  simp only [vcX, vcY, hu, hr, hs, ht] at h
+  simp only [vcY, hu, hr, hs, ht] at h
   have hx : algebraMap _ L (xImg' W cv) = φ (cv.u : K) ^ 2 * genericX (cv • W) K + φ cv.r := by
     simp only [xImg', map_mul, map_pow, map_add, genericX]
     repeat rw [← IsScalarTower.algebraMap_apply]
@@ -316,7 +321,7 @@ theorem map_placeIdeal (P : (W⁄K).Point) :
 
 theorem fibSet_ψ (n : ℤ) (T : (W⁄K).Point) : fibSet (cv • W) K n (ψ W cv T) = ψ W cv '' fibSet W K n T := by
   ext P'
-  simp only [mem_fibSet, Set.mem_image]
+  simp only [mem_fibSet]
   constructor
   · intro h
     obtain ⟨P, rfl⟩ := (ψ_bijective W cv).2 P'

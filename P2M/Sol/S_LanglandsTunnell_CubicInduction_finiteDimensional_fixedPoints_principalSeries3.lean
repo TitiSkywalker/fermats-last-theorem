@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_fixedPoints_principalSeries3
 
 set_option autoImplicit false
@@ -220,7 +224,7 @@ theorem solution
         LinearMap.ker (gl3AmbientRightTranslate (R := ℂ) k - LinearMap.id)) := by
   refine finiteDimensional_of_le_principalSeries3 n _ inf_le_left fun f hf u hu => ?_
   have h := (Submodule.mem_iInf _).mp ((Submodule.mem_iInf _).mp hf.2 u) hu
-  simpa [LinearMap.mem_ker, sub_eq_zero] using h
+  simpa [sub_eq_zero] using h
 
 end
 

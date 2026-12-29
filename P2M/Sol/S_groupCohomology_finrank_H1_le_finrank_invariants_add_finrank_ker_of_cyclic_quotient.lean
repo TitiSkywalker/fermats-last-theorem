@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateTwist
-import Theorems.Thm_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
-import Theorems.Thm_groupCohomology_finrank_H1_add_finrank_range_norm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateTwist
+public import Theorems.Thm_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero
+public import Theorems.Thm_groupCohomology_finrank_H1_add_finrank_range_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_H1_le_finrank_invariants_add_finrank_ker_of_cyclic_quotient
 
 open CategoryTheory Module groupCohomology
@@ -163,7 +168,7 @@ lemma res_H1π_eq_zero_iff [Finite G] (S : Subgroup G) [S.Normal] (t : G) (ht : 
   ·
     rintro ⟨y, hy⟩
     refine ⟨y, ?_⟩
-    simpa [d₀₁_hom_apply, coe_mapCocycles₁ (x := f)] using congr_fun hy ⟨t, ht⟩
+    simpa [coe_mapCocycles₁ (x := f)] using congr_fun hy ⟨t, ht⟩
   ·
     rintro ⟨y, hy⟩
     have hyt : A.ρ t y - y = f t := hy
@@ -172,7 +177,7 @@ lemma res_H1π_eq_zero_iff [Finite G] (S : Subgroup G) [S.Normal] (t : G) (ht : 
     replace hj : t ^ j = (s : G) := hj
     have h2 : f ((s : G)) = A.ρ (s : G) y - y := by
       rw [← hj, cocycles₁_apply_pow' f t j, ← hyt, pSum'_rho_sub_one_apply]
-    simpa [d₀₁_hom_apply, coe_mapCocycles₁ (x := f)] using h2.symm
+    simpa [coe_mapCocycles₁ (x := f)] using h2.symm
 
 lemma ker_res_comp_H1π [Finite G] (S : Subgroup G) [S.Normal] (t : G) (ht : t ∈ S)
     (htS : S ≤ Subgroup.zpowers t) :

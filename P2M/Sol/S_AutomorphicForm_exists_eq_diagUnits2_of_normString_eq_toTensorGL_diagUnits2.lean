@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_eq_diagUnits2_of_normString_eq_toTensorGL_diagUnits2
 
 set_option autoImplicit false
@@ -82,12 +88,12 @@ theorem solution
   set M : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) := ((δ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) with hM
   have hunit : IsUnit ((1 : L) ⊗ₜ[K] ((a : A) - (b : A))) := by
     have := hab.map (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A)
-    simpa [Algebra.TensorProduct.includeRight_apply] using this
+    simpa using this
   have hent : ∀ i j : Fin 2, (((δ * D : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j) =
       (((D * δ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j) := fun i j => by rw [hcomm]
   have h01 : M 0 1 = 0 := by
     have h := hent 0 1
-    simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hDent, hd00, hd01, hd10, hd11,
+    simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hDent, hd00, hd01, hd11,
       TensorProduct.tmul_zero, mul_zero, zero_mul, add_zero, zero_add] at h
 
     have h' : M 0 1 * ((1 : L) ⊗ₜ[K] ((a : A) - (b : A))) = 0 := by
@@ -96,7 +102,7 @@ theorem solution
     exact (hunit.mul_left_eq_zero).1 h'
   have h10 : M 1 0 = 0 := by
     have h := hent 1 0
-    simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hDent, hd00, hd01, hd10, hd11,
+    simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hDent, hd00, hd10, hd11,
       TensorProduct.tmul_zero, mul_zero, zero_mul, add_zero, zero_add] at h
 
     have h' : M 1 0 * ((1 : L) ⊗ₜ[K] ((a : A) - (b : A))) = 0 := by

@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Polynomial.Dickson
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
-import P2M.Sol.S_RibetIrr_exists_dickson_eval_eq_of_span_ne_top
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.Polynomial.Dickson
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+public import P2M.Sol.S_RibetIrr_exists_dickson_eval_eq_of_span_ne_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 attribute [-simp] Deformation.matrixRepresentation_apply
 

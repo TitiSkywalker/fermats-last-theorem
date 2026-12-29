@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
+module
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinWeightOne_three_dvd_coeff_mul_e1Chi3_sub
 
 namespace EisensteinWeightOne
@@ -26,7 +32,7 @@ private theorem three_dvd_coeff_e1Chi3_sub_one' (n : ℕ) :
     (3 : ℤ) ∣ PowerSeries.coeff n (e1Chi3 - 1) := by
   rw [map_sub, PowerSeries.coeff_one]
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [e1Chi3, PowerSeries.coeff_mk]
+  · simp [e1Chi3]
   · rw [if_neg hn, sub_zero]
     exact three_dvd_coeff_e1Chi3_of_ne_zero hn
 

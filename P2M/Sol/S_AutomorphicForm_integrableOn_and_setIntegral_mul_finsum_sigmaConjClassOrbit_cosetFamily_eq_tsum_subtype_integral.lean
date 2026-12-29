@@ -1,8 +1,12 @@
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integrableOn_and_setIntegral_mul_finsum_sigmaConjClassOrbit_cosetFamily_eq_tsum_subtype_integral
 
 set_option autoImplicit false
@@ -77,13 +81,13 @@ omit [NumberField L] in
 theorem scalar_injective : Function.Injective (Matrix.GeneralLinearGroup.scalar (Fin 2) : Lˣ → GL (Fin 2) L) := by
   intro u v h
   have := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 0 0) h
-  simpa using Units.ext_iff.mpr (by simpa [Matrix.scalar_apply] using this)
+  exact Units.ext_iff.mpr (by simpa [Matrix.scalar_apply] using this)
 
 theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z) =
       AutomorphicForm.centralScalar (𝓞 L) L (actU K L D σ z) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
       (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
@@ -97,8 +101,7 @@ theorem globalPoints_scalar (u : Lˣ) :
     AutomorphicForm.globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
       AutomorphicForm.centralScalar (𝓞 L) L (princ L u) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar,
-    Matrix.GeneralLinearGroup.map_apply]
+  simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar]
   change algebraMap L (AdeleRing (𝓞 L) L) (Matrix.scalar (Fin 2) (u : L) i j) =
     Matrix.scalar (Fin 2) (algebraMap L (AdeleRing (𝓞 L) L) (u : L)) i j
   rw [Matrix.scalar_apply, Matrix.scalar_apply]
@@ -293,8 +296,8 @@ theorem continuous_centralScalar :
   have hsc : Continuous (Matrix.scalar (Fin 2) : AdeleRing (𝓞 L) L → Matrix (Fin 2) (Fin 2) _) := by
     refine continuous_matrix fun i j => ?_
     by_cases hij : i = j
-    · subst hij; (simp [Matrix.scalar_apply]; exact continuous_id)
-    · simpa [Matrix.scalar_apply, hij] using continuous_const
+    · subst hij; (simp; exact continuous_id)
+    · simpa [hij] using continuous_const
   exact Continuous.units_map _ hsc
 
 theorem continuous_actU : Continuous (actU K L D σ) :=
@@ -319,13 +322,13 @@ theorem isCompact_preimage_centralScalar {C : Set (AutomorphicForm.AdelicGL2 (�
   have hsub : AutomorphicForm.centralScalar (𝓞 L) L ⁻¹' C ⊆ Units.embedProduct _ ⁻¹' (Φ '' C) := by
     intro w hw
     refine ⟨AutomorphicForm.centralScalar (𝓞 L) L w, hw, ?_⟩
-    simp only [hΦ, Units.embedProduct_apply]
+    simp only [hΦ]
     refine Prod.ext ?_ ?_
     · show Matrix.scalar (Fin 2) (w : AdeleRing (𝓞 L) L) 0 0 = (w : AdeleRing (𝓞 L) L)
-      simp [Matrix.scalar_apply]
+      simp
     · show MulOpposite.op (Matrix.scalar (Fin 2) ((w⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) 0 0) =
         MulOpposite.op ((w⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L)
-      simp [Matrix.scalar_apply]
+      simp
   have hclosed : IsClosed (AutomorphicForm.centralScalar (𝓞 L) L ⁻¹' C) :=
     hC.isClosed.preimage (continuous_centralScalar L)
   exact (Units.isClosedEmbedding_embedProduct.isCompact_preimage (hC.image hΦc)).of_isClosed_subset hclosed hsub

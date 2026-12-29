@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
-import P2M.Util
-import P2M.Sol.S_ModularCurve_eisensteinQuotientInvariantsFiniteAt_heckeModuleBar_of_fg_of_isTorsion
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_eisensteinQuotientInvariantsFiniteAt_heckeModuleBar_of_fg_of_isTorsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.eisensteinQuotientInvariantsFiniteAt_heckeModuleBar_of_fg_of_isTorsion (p : ℕ)
     [Fact p.Prime] (hcomm : HeckeOperatorsCommuteBar p)

@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial
 
@@ -20,12 +26,12 @@ theorem kw_fsfp_fixedScalars_finite (K : Type*) [Field K] (ℓ : ℕ) [hℓ : Fa
     intro h
     have hcoeff : (X ^ ℓ - X : K[X]).coeff ℓ = 1 := by
       have h1 : (1 : ℕ) ≠ ℓ := fun h => hℓ.out.ne_one h.symm
-      simp [coeff_sub, coeff_X_pow, coeff_X, h1]
+      simp [coeff_sub, coeff_X, h1]
     rw [h, coeff_zero] at hcoeff
     exact one_ne_zero hcoeff.symm
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro a ha
-  simp only [Set.mem_setOf_eq, IsRoot.def, eval_sub, eval_pow, eval_X]
+  simp only [IsRoot.def, eval_sub, eval_pow, eval_X]
   exact sub_eq_zero_of_eq ha
 
 section Engine
@@ -93,7 +99,7 @@ theorem kw_fsfp_fixedPoints_finite [FiniteDimensional K M]
       ⟨fun i => ⟨(i : M), hc_supp i.2⟩, fun i j hij => by
         apply Subtype.ext
         have h := congrArg Subtype.val hij
-        simpa using h⟩
+        exact h⟩
     have hind := linearIndependent_iff'.mp hs_li (S.attach.map emb)
       (fun j => σ.symm (c (j : M)) - c (j : M))
     have hsum_emb :

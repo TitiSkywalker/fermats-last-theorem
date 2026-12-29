@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_pullbackLocalSection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_ThetaPt_exists_monoidHom_pt_comp_eq_act_eq_of_isPullback
 
 set_option autoImplicit false
@@ -102,7 +107,7 @@ theorem actOf_bcIso (a : X ⟶ X) (a' : X' ⟶ X') (H : a' ≫ g = g ≫ a)
     (φ : (Scheme.Modules.pullback a).obj M ≅ M) (s : Γ(M, ⊤)) :
     actOf M' a' (bcIso g M M' c a a' H φ) (secBC g M M' c s) = secBC g M M' c (actOf M a φ s) := by
   rw [actOf_eq, actOf_eq, secBC, secBC]
-  simp only [bcIso, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom, Functor.mapIso_inv]
+  simp only [bcIso, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
   change c.hom.app ⊤ (((Scheme.Modules.pullback g).map φ.hom).app ⊤ ((((pullbackComp g a).inv.app M).app ⊤
     ((((pullbackCongr H).hom.app M).app ⊤ ((((pullbackComp a' g).hom.app M).app ⊤
       ((((Scheme.Modules.pullback a').map c.inv).app ⊤
@@ -124,9 +129,9 @@ theorem homBC_comp_autOfIso_hom (e : X ≅ X) (e' : X' ≅ X') (H : e'.hom ≫ g
     homBC g M M' c ≫ (autOfIso M e φ).hom = (autOfIso M' e' (bcIso g M M' c e.hom e'.hom H φ)).hom ≫ homBC g M M' c := by
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ H.symm ?_
   simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, Pseudofunctor.CoGrothendieck.categoryStruct_comp_base,
-    homBC_base, homBC_fiber, autOfIso_hom_base, autOfIso_hom_fiber, RiemannForm.modulePair_fiber,
+    homBC_base, autOfIso_hom_base, autOfIso_hom_fiber, RiemannForm.modulePair_fiber,
     RiemannForm.modulePair_base, fibration_map_toFunctor, mapComp_inv_app]
-  simp only [bcIso, Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Iso.app_hom, Functor.mapIso_inv, Functor.mapIso_hom,
+  simp only [bcIso, Iso.trans_inv, Iso.symm_inv, Iso.app_inv, Iso.app_hom, Functor.mapIso_hom,
     Category.assoc, pullbackCongr_inv_app_eq_eqToHom]
   change c.inv ≫ (Scheme.Modules.pullback g).map φ.inv ≫ (pullbackComp g e.hom).hom.app M =
     ((c.inv ≫ (Scheme.Modules.pullback g).map φ.inv ≫ (pullbackComp g e.hom).hom.app M ≫ eqToHom _ ≫
@@ -145,9 +150,9 @@ theorem hom_eq_of_comp_homBC_eq {u v : (RiemannForm.modulePair (A := X') M') ⟶
   subst hb
   have hf := Pseudofunctor.CoGrothendieck.Hom.congr h
   simp only [Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, eqToHom_refl, Category.comp_id,
-    homBC_base, homBC_fiber, RiemannForm.modulePair_fiber] at hf
+    homBC_base, homBC_fiber] at hf
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ rfl ?_
-  simp only [eqToHom_refl, Category.comp_id]
+  simp only [Category.comp_id]
   have hb1 : (Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).inv.toNatTrans.app M ≫
       (Scheme.Modules.fibration.mapComp g.op.toLoc ub.op.toLoc).hom.toNatTrans.app M = 𝟙 _ := by
     rw [← Cat.Hom₂.comp_app, Iso.inv_hom_id, Cat.Hom₂.id_app]
@@ -193,7 +198,7 @@ theorem mapIso_homothetyIso_conj {Y Y' : Scheme.{0}} (b : Y' ⟶ Y) (N : Y.Modul
     c.symm ≪≫ (Scheme.Modules.pullback b).mapIso (homothetyIso N u) ≪≫ c =
       homothetyIso N' (Units.map (b.appTop.hom : Γ(Y, ⊤) →* Γ(Y', ⊤)) u) := by
   ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom]
+  simp only [Iso.trans_hom, Iso.symm_hom]
   change c.inv ≫ (Scheme.Modules.pullback b).map (homothety N (u : Γ(Y, ⊤))) ≫ c.hom =
     homothety N' ((Units.map (b.appTop.hom : Γ(Y, ⊤) →* Γ(Y', ⊤)) u : Γ(Y', ⊤)ˣ) : Γ(Y', ⊤))
   rw [pullback_map_homothety, homothety_comp, Iso.inv_hom_id_assoc, Units.coe_map, MonoidHom.coe_coe]
@@ -213,11 +218,11 @@ theorem bcIso_refl_homothety (a : X ⟶ X) (a' : X' ⟶ X') (H : a' ≫ g = g �
   rw [← mapIso_homothetyIso_conj g M M' c u]
   subst ha ha'
   ext : 1
-  simp only [bcIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Functor.mapIso_hom,
+  simp only [bcIso, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom,
     Functor.mapIso_inv, pullbackCongr_hom_app_eq_eqToHom, eqToHom_refl, Category.id_comp]
   have lu := congrArg (fun T => NatTrans.app T M) (pseudofunctor_left_unitality g)
   have ru := congrArg (fun T => NatTrans.app T M) (pseudofunctor_right_unitality g)
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app, Functor.leftUnitor_hom_app,
+  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app,
     Functor.rightUnitor_hom_app, eqToHom_app] at lu ru
   have lu' : (pullbackComp g (𝟙 X)).inv.app M ≫ (Scheme.Modules.pullback g).map ((pullbackId X).hom.app M) =
       eqToHom (by rw [Category.comp_id] : (Scheme.Modules.pullback (g ≫ 𝟙 X)).obj M = (Scheme.Modules.pullback g).obj M) := by

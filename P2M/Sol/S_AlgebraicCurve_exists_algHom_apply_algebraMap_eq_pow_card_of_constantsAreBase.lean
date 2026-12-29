@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_algHom_apply_algebraMap_eq_pow_card_of_constantsAreBase
 
 set_option autoImplicit false
@@ -28,11 +33,11 @@ private theorem b0_forall_isAlgebraic_mem_range (hC : ConstantsAreBase k F₀) :
     obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.mp h1
     have ha' : ((a : v.toValuationSubring) : F₀) = y := ha
     rw [← ha', v.adicValuation_coe]
-    simpa using v.heightOneSpectrum.intValuation_le_one a
+    exact v.heightOneSpectrum.intValuation_le_one a
   rw [ConstantsAreBase] at hC
   rw [hC] at hmem
   obtain ⟨c, hc⟩ := hmem
-  exact ⟨c, by simpa using hc⟩
+  exact ⟨c, hc⟩
 
 end Bridge
 
@@ -98,7 +103,7 @@ private theorem productHom_tmul (k K F₀ F : Type*) [Field k] [Field K] [Field 
     [Algebra k K] [Algebra k F₀] [Algebra F₀ F] [Algebra K F] [Algebra k F]
     [IsScalarTower k K F] [IsScalarTower k F₀ F] (a : K) (x : F₀) :
     productHom k K F₀ F (a ⊗ₜ[k] x) = algebraMap K F a * algebraMap F₀ F x := by
-  simp [productHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp [productHom, Algebra.ofId_apply]
 
 private theorem productHom_injective (k K F₀ F : Type*) [Field k] [Field K] [Field F₀] [Field F]
     [Algebra k K] [Algebra k F₀] [Algebra F₀ F] [Algebra K F] [Algebra k F]

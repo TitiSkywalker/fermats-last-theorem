@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.RingTheory.DedekindDomain.Different
-import Mathlib.RingTheory.Localization.Integral
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.RingTheory.DedekindDomain.Different
+public import Mathlib.RingTheory.Localization.Integral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
 
 set_option autoImplicit false

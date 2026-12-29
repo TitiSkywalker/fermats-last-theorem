@@ -1,13 +1,19 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.Localization.LocalizationLocalization
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Valuation.Integral
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.Localization.LocalizationLocalization
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Valuation.Integral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional
 set_option autoImplicit false
 
@@ -45,7 +51,7 @@ private theorem engine (A : ValuationSubring (AlgebraicClosure ℚ)) (K : Interm
     rw [zpow_zero]
     have hy : (⟨x, hxK⟩ : K) ≠ 0 := fun h => hx0 (congrArg Subtype.val h)
     have := val_one_of_unit ⟨x, hxK⟩ hy (hB ▸ ValuationSubring.mem_top _) (hB ▸ ValuationSubring.mem_top _)
-    simpa using this
+    exact this
   by_cases hBtop : B = ⊤
   · exact top_case hBtop
 

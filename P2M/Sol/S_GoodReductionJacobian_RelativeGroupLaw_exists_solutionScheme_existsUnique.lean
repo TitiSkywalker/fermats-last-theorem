@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
-import Theorems.Thm_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_exists_affine_weilRestriction_forall_existsUnique
+public import Theorems.Thm_AlgebraicGeometry_isOpen_setOf_forall_preimage_mem_of_universallyClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_solutionScheme_existsUnique
 
 set_option autoImplicit false
@@ -516,7 +521,7 @@ theorem solution
   ·
     rw [hhθ]
     apply Subtype.ext
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe, hU₁]
+    simp only [GoodReductionJacobian.schemeHomOverComp_coe]
     change pullback.map _ _ _ _ _ xP _ _ _ ≫ φP ≫ φΩ ≫ u₁ R' A₀ j W₁ υ₁ = θ ≫ u₁ R' A₀ j W₁ υ₁
     have hmaps : pullback.map _ _ _ _ (𝟙 _) xP (𝟙 _) (by simp)
         (by simpa using (show xP ≫ gP = t by rw [← Category.assoc, hxP, hxt]).symm) ≫ φP = φT := by
@@ -540,7 +545,7 @@ theorem solution
     have hθ'u : θ' ≫ u₁ R' A₀ j W₁ υ₁ = a ≫ j := by
       rw [hθ', haj, ← hU₁]
       have := congrArg Subtype.val hx'
-      simp only [GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc] at this
+      simp only [GoodReductionJacobian.schemeHomOverComp_coe] at this
       exact this
     have hθ'υ := comp_υ₁_eq R' A₀ j W₁ υ₁ hυ₁ t θ' (by simp [θ']) a ha hθ'u
     let w : SchemeHomOver t (Spec.map (CommRingCat.ofHom (algebraMap R W₁))) :=

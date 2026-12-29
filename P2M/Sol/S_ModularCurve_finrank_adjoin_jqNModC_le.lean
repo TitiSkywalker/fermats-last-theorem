@@ -1,10 +1,14 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeffMap_injective
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeffMap_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqNModC_le
 
 noncomputable section
@@ -50,7 +54,7 @@ private theorem phiAt_rat (Φ : Polynomial (Polynomial ℤ)) : phiAt ℚ N Φ = 
   rw [hN]
   congr 1
   refine Polynomial.ringHom_ext (fun a => ?_) ?_
-  · simp [evalAtJ]
+  · simp
   · rw [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, evalAtJ_X, jqModC_rat]
 
 private theorem phiAt_eq_zero (K : Type*) [Field K] (data : ModularPolynomialData N) : phiAt K N data.Φ = 0 := by

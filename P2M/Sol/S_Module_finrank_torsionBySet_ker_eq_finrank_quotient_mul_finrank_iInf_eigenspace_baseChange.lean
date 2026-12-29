@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_finrank_torsionBySet_ker_eq_finrank_quotient_mul_finrank_iInf_eigenspace_baseChange
 
 set_option autoImplicit false
@@ -332,7 +338,7 @@ theorem finrank_eigenLattice_transpose_eq (φ : R →ₐ[𝒪] A) (hφ : Functio
   haveI : IsTorsionFree R A := by
     refine ⟨fun q hq x y hxy => ?_⟩
     have hq' : φ q ≠ 0 := (map_ne_zero_iff _ hφ).mpr hq.ne_zero
-    have : φ q * x = φ q * y := by simp only [Algebra.smul_def] at hxy; exact hxy
+    have : φ q * x = φ q * y := by simp only at hxy; exact hxy
     exact mul_left_cancel₀ hq' this
   haveI : IsNoetherian 𝒪 (ι → R) := isNoetherian_of_isNoetherianRing_of_finite 𝒪 _
   set E := eigenLattice (fun t : R => t) fun t => (Algebra.leftMulMatrix β (φ t))ᵀ with hEdef
@@ -463,7 +469,7 @@ theorem sum_repr_mul_repr (β : Module.Basis ι 𝒪 A) (i₀ i : ι) (x : A) :
     ∑ j, β.repr (β i * β j) i₀ * β.repr x j = β.repr (β i * x) i₀ := by
   conv_rhs => rw [← β.sum_repr x]
   simp only [Finset.mul_sum, mul_smul_comm, map_sum, map_smul, Finsupp.coe_finsetSum,
-    Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
@@ -604,7 +610,7 @@ theorem main (χ : T →ₐ[𝒪] A) :
         simp only [hΦ, smul_smul, ← Finset.sum_smul]
         congr 1
         have := congrFun (Algebra.leftMulMatrix_mulVec_repr β a x) i
-        simp only [Matrix.mulVec, dotProduct] at this
+        simp only [Matrix.mulVec] at this
         exact this.symm
     | add z w hz hw =>
         intro i
@@ -726,7 +732,7 @@ theorem main (χ : T →ₐ[𝒪] A) :
       rw [hΞapply] at h0
       exact Subtype.ext h0
     have := (Fintype.linearIndependent_iff.mp hb) (fun k => (w k : ι → R) i) h1 k
-    simpa using this
+    exact this
   have hΞsurj : ∀ v : ↥W', c₁ • v ∈ LinearMap.range Ξ := by
     intro v
     have hvV : ∀ i, (v : ι → M) i ∈ V := hW'V _ v.2

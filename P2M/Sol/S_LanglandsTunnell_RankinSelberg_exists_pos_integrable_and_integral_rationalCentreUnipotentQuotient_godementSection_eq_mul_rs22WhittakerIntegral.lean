@@ -1,22 +1,16 @@
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mul_mul_rs22Kernel_centralScalar_mul_eq_and_mul_godementSection_eq_integral
-import Theorems.Thm_MeasureTheory_lintegral_mul_eq_lintegral_mul_of_forall_lintegral_subgroup_mul_eq_one
-import Theorems.Thm_MeasureTheory_integrable_and_integral_withDensity_eq_of_forall_lintegral_subgroup_mul_eq_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_adelicUnipotent_lintegral_indicator_slab_mul_density_centralScalar_inv_mul_eq
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_rationalCentreUnipotentHaar_and_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_isClosed_rationalCentreUnipotent
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_and_isMulRightInvariant_unipotentHaar
-import Theorems.Thm_AutomorphicForm_isClosed_adelicUnipotent
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mul_mul_rs22Kernel_centralScalar_mul_eq_and_mul_godementSection_eq_integral
+public import Theorems.Thm_MeasureTheory_lintegral_mul_eq_lintegral_mul_of_forall_lintegral_subgroup_mul_eq_one
+public import Theorems.Thm_MeasureTheory_integrable_and_integral_withDensity_eq_of_forall_lintegral_subgroup_mul_eq_one
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_adelicUnipotent_lintegral_indicator_slab_mul_density_centralScalar_inv_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_pos_integrable_and_integral_rationalCentreUnipotentQuotient_godementSection_eq_mul_rs22WhittakerIntegral
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -63,7 +57,7 @@ private theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g
@@ -156,7 +150,7 @@ private theorem subgroupOf_mul_comm {G : Type*} [Group G] (H K : Subgroup G) (hc
   have ha : ((a : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp a.2
   have hb : ((b : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp b.2
   have := congrArg Subtype.val (hcomm ⟨_, ha⟩ ⟨_, hb⟩)
-  simpa using this
+  exact this
 
 end Abelian
 
@@ -209,7 +203,7 @@ private theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
   have hsub : U ⊆ (fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by
     intro x hx
     refine ⟨(x : G) * g, interior_subset hx, ((x₀ : G) * g)⁻¹, Set.inv_mem_inv.mpr (interior_subset hx₀), ?_⟩
-    simp [mul_assoc]
+    simp
   calc coeff H μH n * μH U ≤ coeff H μH n * μH ((fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹))) :=
         mul_le_mul_right (measure_mono hsub) _
     _ = coeff H μH n * μH (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by rw [measure_preimage_mul_right]
@@ -362,14 +356,14 @@ theorem bottomRowVec_unipotent_mul (n : adelicUnipotent F) (g : AdelicGL2 (𝓞 
   funext j
   simp only [bottomRowVec, Units.val_mul, ← hy]
   rw [Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2Hom, unipotentGL2]
+  simp [unipotentGL2Hom]
 
 theorem det_unipotent (n : adelicUnipotent F) :
     Matrix.GeneralLinearGroup.det (n : AdelicGL2 (𝓞 F) F) = 1 := by
   obtain ⟨y, hy⟩ := n.2
   apply Units.ext
   rw [← hy]
-  simp [unipotentGL2Hom, unipotentGL2, Matrix.det_fin_two]
+  simp [unipotentGL2Hom, unipotentGL2]
 
 theorem unipotent_mul_comm (a b : adelicUnipotent F) : a * b = b * a :=
   Abelian.range_mul_comm _ a b
@@ -871,7 +865,7 @@ theorem main
         godementSection F ν₀ μ ν (moduleChar F) (moduleChar_pos F) Φ s q.out) =
       fun q => Theta F ν₀ e₁ e₂ μ Φ s W W' q.out := by
     funext q
-    simp only [Theta, mul_assoc]
+    simp only [mul_assoc]
     rw [← mul_assoc (W q.out), hGC q.out]
     rfl
   have hLHSm : rationalCentreUnipotentQuotientMeasure F =

@@ -1,12 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_act
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_le_preimage_of_toOmega_mem_chartUnitLocus_of_cerednikDrinfeld_quotient
 
 set_option autoImplicit false
@@ -158,7 +161,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -195,7 +198,7 @@ abbrev N1' (η : B) : Submodule B (latticeBaseChange 𝒪 K B (stdFullLattice (�
 theorem N0_eq_ker (ξ : B) : N0 (𝒪 := 𝒪) (K := K) ξ = LinearMap.ker (D0 (𝒪 := 𝒪) (K := K) ξ) := by
   apply le_antisymm
   · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker, D0_apply]
-    simp [map_add, coord_tmul_stdBasisVec]
+    simp [coord_tmul_stdBasisVec]
   · intro x hx
     rw [LinearMap.mem_ker, D0_apply, sub_eq_zero] at hx
     rw [eq_sum_coord B x, hx]
@@ -208,7 +211,7 @@ theorem N0_eq_ker (ξ : B) : N0 (𝒪 := 𝒪) (K := K) ξ = LinearMap.ker (D0 (
 theorem N1'_eq_ker (η : B) : N1' (𝒪 := 𝒪) (K := K) η = LinearMap.ker (D1 (𝒪 := 𝒪) (K := K) η) := by
   apply le_antisymm
   · rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker, D1_apply]
-    simp [map_add, coord_tmul_stdBasisVec]
+    simp [coord_tmul_stdBasisVec]
   · intro x hx
     rw [LinearMap.mem_ker, D1_apply, sub_eq_zero] at hx
     rw [eq_sum_coord B x, hx]

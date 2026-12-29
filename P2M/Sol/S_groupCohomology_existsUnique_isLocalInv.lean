@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Definitions.Def_GroupCohomology_Kummer
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_groupCohomology_exists_levelCocycles2_ofChar_cycloChar_isLocalInv_witness
-import Theorems.Thm_groupCohomology_finrank_continuousH2_ofChar_cycloChar_of_primeLocal
-import Theorems.Thm_groupCohomology_continuousH2Map_kummerRep_injective_and_range_iff_smul_eq_zero
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Definitions.Def_GroupCohomology_Kummer
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_groupCohomology_exists_levelCocycles2_ofChar_cycloChar_isLocalInv_witness
+public import Theorems.Thm_groupCohomology_finrank_continuousH2_ofChar_cycloChar_of_primeLocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_existsUnique_isLocalInv
 attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply IsLocalRing.principalUnits_zero
@@ -115,7 +118,7 @@ theorem solution
       rw [Units.val_pow_eq_pow_val, IsUnit.unit_spec, hζ.pow_eq_one, Units.val_one]
     have := modularCyclotomicCharacter.spec (AlgebraicClosure ℚ) (card_rootsOfUnity_eq_self p)
       (localGaloisToGlobal (q : ℕ) g : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) hmem
-    first | simpa [IsUnit.unit_spec] using this | (have h_1 := this; simp [IsUnit.unit_spec] at h_1; exact h_1) | (have h_1 := this; simp [IsUnit.unit_spec] at h_1 ⊢; exact h_1) | exact (this)
+    first | simpa using this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp [IsUnit.unit_spec] at h_1 ⊢; exact h_1) | exact (this)
 
   let uμ : rootsOfUnity p Ω := ⟨u, (mem_rootsOfUnity p u).2 hup⟩
   let μ : Rep ℤ G := Kummer.kummerRep ℚ_[(q : ℕ)] Ω p

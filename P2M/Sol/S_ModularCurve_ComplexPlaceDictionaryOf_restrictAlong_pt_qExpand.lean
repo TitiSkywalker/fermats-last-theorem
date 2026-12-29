@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_realizeOf_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionaryOf_restrictAlong_pt_qExpand
 
 set_option autoImplicit false
@@ -94,7 +99,7 @@ theorem hasSum_shift [NeZero ℓ] {Γ Γ' : Subgroup SL(2, ℤ)} (hT : ModularGr
   convert h2 using 1 <;> try rfl
   ext n
   simp only [Function.comp_apply, shiftCoeff, dvd_mul_right, if_true,
-    Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hℓ), smul_eq_mul, pow_mul]
+    Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hℓ), smul_eq_mul]
   ring
 
 theorem qExpansion_shift_coeff [NeZero ℓ] {Γ Γ' : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ)

@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
-import Theorems.Thm_AlgebraicCurve_exists_coboundary_at_infinity_of_smallExtension_of_split
-import Theorems.Thm_AlgebraicCurve_exists_aeval_sub_mem_smul_of_isMaximal_of_isIntegrallyClosed
-import Theorems.Thm_AlgebraicCurve_discr_ne_zero_of_normalForm_split
-import Theorems.Thm_AlgebraicCurve_exists_mul_eq_hochschild_coboundary_of_discr_ne_zero
-import Theorems.Thm_AlgebraicCurve_exists_bounded_two_cochain_of_local_coboundaries
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicCurve_exists_local_coboundary_of_smallExtension_of_monogenic_fibre
+public import Theorems.Thm_AlgebraicCurve_exists_coboundary_at_infinity_of_smallExtension_of_split
+public import Theorems.Thm_AlgebraicCurve_exists_aeval_sub_mem_smul_of_isMaximal_of_isIntegrallyClosed
+public import Theorems.Thm_AlgebraicCurve_discr_ne_zero_of_normalForm_split
+public import Theorems.Thm_AlgebraicCurve_exists_mul_eq_hochschild_coboundary_of_discr_ne_zero
+public import Theorems.Thm_AlgebraicCurve_exists_bounded_two_cochain_of_local_coboundaries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_lift_normalForm_structureConstants_of_smallExtension
 
 set_option autoImplicit false
@@ -215,7 +220,7 @@ theorem main
     · subst hi; rw [hγ'1, hγ'1r]
     by_cases hj : j = 0
     · subst hj; rw [hγ'1, hγ'1r]
-    simp only [γ', if_neg hi, if_neg hj, hγc i j k]
+    simp only [γ', if_neg hi, hγc i j k]
   have hγ'π : ∀ i j k, (γ' i j k).map π = γ i j k := by
     intro i j k
     by_cases hi : i = 0

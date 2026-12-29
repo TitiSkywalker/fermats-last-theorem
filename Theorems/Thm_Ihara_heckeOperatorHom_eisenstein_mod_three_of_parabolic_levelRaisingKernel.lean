@@ -1,8 +1,14 @@
-import Definitions.Def_IharaIota
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularCurve_PeriodMap
-import P2M.Util
-import P2M.Sol.S_Ihara_heckeOperatorHom_eisenstein_mod_three_of_parabolic_levelRaisingKernel
+module
+public import Definitions.Def_IharaIota
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularCurve_PeriodMap
+public import P2M.Util
+public import P2M.Sol.S_Ihara_heckeOperatorHom_eisenstein_mod_three_of_parabolic_levelRaisingKernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] Ihara.instNormalSpecialLinearGroupFinOfNatNatZAwayPrincipalCongruenceAway Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.mennickeA_coe Ihara.mennickeU_coe Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.zAwayToZMod_algebraMap Ihara.gamma0AwayUnitsChar_coe Ihara.gamma0UnitsHom_coe Ihara.gamma0UnitsChar_apply Ihara.gamma0FinUnitsChar_coe Ihara.gamma0FinMap_apply
 

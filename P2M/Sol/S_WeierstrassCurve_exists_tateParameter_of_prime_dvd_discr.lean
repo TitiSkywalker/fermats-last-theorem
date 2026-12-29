@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_TateCurve_QSeries
-import Definitions.Def_TateCurve_TateParameter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_QSeries
+public import Definitions.Def_TateCurve_TateParameter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_tateParameter_of_prime_dvd_discr
 
 open scoped NNReal
@@ -30,7 +36,7 @@ theorem one_lt_nnnorm_padic_ratCast {x : ℚ} (hx : x ≠ 0) (h : padicValRat q 
   rw [nnnorm_padic_ratCast_eq_zpow q hx]
   have hlt := zpow_lt_zpow_right₀ (one_lt_q_nnreal q)
     (show (0 : ℤ) < -padicValRat q x by omega)
-  simpa using hlt
+  exact hlt
 
 end TateLocalGlobalS17
 

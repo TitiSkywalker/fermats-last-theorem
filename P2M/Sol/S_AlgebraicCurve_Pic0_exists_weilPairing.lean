@@ -1,20 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
-import Theorems.Thm_AlgebraicCurve_Pic0_exists_nsmul_eq
-import Theorems.Thm_AlgebraicCurve_Pic0_torsion_exists_addMonoidHom_eval_eq_pairing
-import Theorems.Thm_AlgebraicCurve_Pic0_torsion_move_of_forall_isRational
-import Theorems.Thm_AlgebraicCurve_weilReciprocity
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_toHom_injective_of_divisible
-import Theorems.Thm_AlgebraicCurve_FunctionField_exists_ratFuncAlgHom_apply_X_eq
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Pic0_nonempty_divisorialWeilPairingData
-import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_pair_correspondence_eq_pair_correspondence
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Theorems.Thm_AlgebraicCurve_Pic0_exists_nsmul_eq
+public import Theorems.Thm_AlgebraicCurve_Pic0_torsion_exists_addMonoidHom_eval_eq_pairing
+public import Theorems.Thm_AlgebraicCurve_Pic0_torsion_move_of_forall_isRational
+public import Theorems.Thm_AlgebraicCurve_weilReciprocity
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero
+public import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_toHom_injective_of_divisible
+public import Theorems.Thm_AlgebraicCurve_Pic0_nonempty_divisorialWeilPairingData
+public import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_pair_correspondence_eq_pair_correspondence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_weilPairing
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC
 attribute [-instance] AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE
@@ -49,7 +50,7 @@ private theorem transcendental_ratFunc_X {K : Type*} [Field K] :
     Transcendental K (RatFunc.X : RatFunc K) := by
   have h := transcendental_algHom (IsScalarTower.toAlgHom K (Polynomial K) (RatFunc K))
     (IsFractionRing.injective (Polynomial K) (RatFunc K)) (Polynomial.transcendental_X K)
-  simpa [RatFunc.algebraMap_X] using h
+  simpa using h
 
 private theorem ratFuncAlgHom_fieldRange_eq_adjoin {K F : Type*} [Field K] [Field F]
     [Algebra K F] (φ : RatFunc K →ₐ[K] F) :
@@ -60,7 +61,7 @@ private theorem ratFuncAlgHom_fieldRange_eq_adjoin {K F : Type*} [Field K] [Fiel
     have h2 : φ.comp (IsScalarTower.toAlgHom K (Polynomial K) (RatFunc K))
         = Polynomial.aeval (φ RatFunc.X) := by
       apply Polynomial.algHom_ext
-      simp [RatFunc.algebraMap_X]
+      simp
     exact DFunLike.congr_fun h2 p
   apply le_antisymm
   · rintro _ ⟨z, rfl⟩
@@ -458,7 +459,7 @@ theorem solution (K F : Type*) [Field K] [Field F] [Algebra K F]
       exact h1
     have h3 := hinj h0
     have h4 : x = ((0 : Pic0.torsion K F n) : Pic0 K F) := congrArg Subtype.val h3
-    simpa using h4
+    exact h4
 
   · intro n y hn hy hall
     haveI : NeZero n := ⟨hn.ne'⟩
@@ -487,7 +488,7 @@ theorem solution (K F : Type*) [Field K] [Field F] [Algebra K F]
       exact h1
     have h3 := hinj h0
     have h4 : y = ((0 : Pic0.torsion K F n) : Pic0 K F) := congrArg Subtype.val h3
-    simpa using h4
+    exact h4
 
   · intro n m x y hn hm hx hy
     haveI : NeZero n := ⟨hn.ne'⟩

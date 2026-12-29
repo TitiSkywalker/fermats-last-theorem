@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.Algebra.Algebra.Defs
-import P2M.Util
+module
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.Algebra.Algebra.Defs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Basis_tensorProduct_tensorProduct_linearIndependent_restrictScalars
 
 open scoped TensorProduct

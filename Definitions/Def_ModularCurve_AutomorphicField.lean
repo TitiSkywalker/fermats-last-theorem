@@ -1,5 +1,11 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.RingTheory.Localization.FractionRing
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

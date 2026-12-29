@@ -1,6 +1,10 @@
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
 
 set_option autoImplicit false

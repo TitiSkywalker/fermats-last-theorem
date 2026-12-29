@@ -1,18 +1,21 @@
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
-import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
+public import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_qCoeff_eq_sum_divisors_of_isNewform_matching
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -52,7 +55,7 @@ private lemma wsmo_qCoeff_finsetSum {M : ℕ} {k : ℤ} {ι : Type*} (s : Finset
     ModularFormClass.qCoeff (⇑(∑ i ∈ s, F i)) n
       = ∑ i ∈ s, ModularFormClass.qCoeff (⇑(F i)) n := by
   induction s using Finset.cons_induction with
-  | empty => simpa using wsmo_qCoeff_zero (M := M) (k := k) n
+  | empty => exact wsmo_qCoeff_zero (M := M) (k := k) n
   | cons i s hi ih => rw [Finset.sum_cons, Finset.sum_cons, wsmo_qCoeff_add, ih]
 
 private lemma wsmo_qCoeff_rescaleLin {R d N : ℕ} [NeZero N] (hdRN : d * R ∣ N)

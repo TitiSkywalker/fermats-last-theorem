@@ -1,26 +1,32 @@
-import Mathlib.FieldTheory.Relrank
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import Mathlib.RingTheory.AlgebraTower
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.IntermediateField.Algebraic
+public import Mathlib.RingTheory.AlgebraTower
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.Ring.Subring.Basic
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_exists_eq_const_mul_of_redHom_eq_zero
 
 set_option autoImplicit false
@@ -189,7 +195,7 @@ theorem linearIndependent_pow_fin_of_relfinrank (x y : E) {n : ℕ} (hn : 0 < n)
     convert h1 using 1
     · ext i
       simp only [Function.comp_apply, AlgHom.toLinearMap_apply, PowerBasis.basis_eq_pow, hpb,
-        adjoin.powerBasis_gen, map_pow]
+        adjoin.powerBasis_gen]
       rfl
     all_goals rfl
   subst hdim

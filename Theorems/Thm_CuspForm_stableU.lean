@@ -1,6 +1,12 @@
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import P2M.Util
-import P2M.Sol.S_CuspForm_stableU
+module
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_stableU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
 set_option autoImplicit false

@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_DeformationCondition
-import Definitions.Def_GaloisRep_ConditionLifts
-import Definitions.Def_Deformations_ConjQuotSubfunctor
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Definitions.Def_Deformations_MatrixRepresentation
-import P2M.Util
-import P2M.Sol.S_GaloisRep_algHom_unique_of_baseChangeAlong_isEquiv_of_corepresentableBy
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_DeformationCondition
+public import Definitions.Def_GaloisRep_ConditionLifts
+public import Definitions.Def_Deformations_ConjQuotSubfunctor
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_algHom_unique_of_baseChangeAlong_isEquiv_of_corepresentableBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory IsLocalRing

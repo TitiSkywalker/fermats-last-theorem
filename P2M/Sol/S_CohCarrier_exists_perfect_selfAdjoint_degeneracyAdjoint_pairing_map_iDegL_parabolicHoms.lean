@@ -1,13 +1,18 @@
-import Mathlib.LinearAlgebra.BilinearMap
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_parabolicHoms
-import Theorems.Thm_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
-import Theorems.Thm_TransportGlue_exists_pairing_of_linearEquiv
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
-import Theorems.Thm_CohCarrier_jDeg_iDeg_one_eq_iDeg_one_jDeg_of_comap
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_parabolicHoms
+public import Theorems.Thm_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
+public import Theorems.Thm_TransportGlue_exists_pairing_of_linearEquiv
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_one_eq_iDeg_one_jDeg_of_comap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_map_iDegL_parabolicHoms
 attribute [-instance] ModularCurve.PDPairing.isFreeGroup_inf ModularCurve.PDPairing.instFintypeCusp ModularCurve.PDPairing.iotaDeg0_range_finiteIndex ModularCurve.PDPairing.CentralExt.instInv ModularCurve.PDPairing.CentralExt.instGroup ModularCurve.PDPairing.CentralExt.instMul ModularCurve.PDPairing.CentralExt.instOne ModularCurve.PDPairing.Gamma0Upper_finiteIndex ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper
 attribute [-simp] ModularCurve.PDPairing.CentralExt.lift_apply ModularCurve.PDPairing.mem_Gamma0Upper ModularCurve.PDPairing.CentralExt.snd_apply ModularCurve.PDPairing.pairZ_apply ModularCurve.PDPairing.conjUpperMat_apply_11 ModularCurve.PDPairing.sect_snd ModularCurve.PDPairing.conjUpperMat_apply_10 HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -47,7 +52,7 @@ theorem coe_iotaDeg_one_iotaDeg [NeZero d] (h : LevelLE M M' H H' d) (ht : Level
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   have e : ((iotaDeg M' M' ⊤ H' 1 h₁' γ' : ↥(GammaH M' ⊤)) : SL(2, ℤ)) = γ' := coe_iotaDeg_one h₁' γ'
-  fin_cases i <;> fin_cases j <;> simp [conjLowerMat, e]
+  fin_cases i <;> fin_cases j <;> simp [e]
 
 end CohL2.JTransport
 

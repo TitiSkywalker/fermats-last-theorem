@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_TateGlobal_sum_localChar_det_heckeWord_eq_pow_mul_pow_of_isUnramifiedCharAt
 
@@ -294,8 +299,7 @@ theorem heckeSum_psi {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hχ : TateGloba
     rw [map_mul, psi_eq_one_of_isUnramifiedCharAt hχ (mem_localIntegralSet_of_mem_integralSubgroup hu), mul_one])]
   have hval : ∀ o, psi v χ (explicitRep v ϖ hϖ0 o) = chiHat v χ := fun o =>
     psi_eq_chiHat_of_isUnramifiedCharAt hχ (valued_det_of_mem_doubleCoset hirr hϖ0 (hexp.mem_doubleCoset o))
-  simp only [hval, Finset.sum_const, Finset.card_univ, Fintype.card_option, card_quotient_eq_absNorm,
-    nsmul_eq_mul]
+  simp only [hval, Finset.sum_const, Finset.card_univ, Fintype.card_option, card_quotient_eq_absNorm]
   push_cast
   ring
 

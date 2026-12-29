@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_archTypeFamily_isArchFactorBiFinite_of_finiteDimensional_span_range
 
 set_option autoImplicit false
@@ -127,7 +133,7 @@ private theorem evalEquiv_symm_comp_conjDualRep_dual {n : ℕ} (ρ₀ : Represen
         (ψ ∘ₗ (d : Module.Dual ℂ (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ)))) := by
   rw [LinearEquiv.symm_apply_eq]
   ext φ
-  simp only [Module.evalEquiv_apply, Module.Dual.eval_apply, LinearMap.comp_apply, Representation.dual_apply,
+  simp only [Module.Dual.eval_apply, LinearMap.comp_apply, Representation.dual_apply,
     Module.Dual.transpose_apply, conjDualRep_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, inv_inv]
   exact (Module.apply_evalEquiv_symm_apply ℂ (Fin n → ℂ) (φ ∘ₗ ρ₀ k)
     (ψ ∘ₗ (d : Module.Dual ℂ (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ)))).symm
@@ -212,4 +218,4 @@ theorem solution
   · refine (Submodule.mem_iInf _).2 fun w => ?_
     exact Submodule.mem_iSup_of_mem (0 : Fin 2) (by simpa using h₁ w)
   · refine (Submodule.mem_iInf _).2 fun w => ?_
-    exact Submodule.mem_iSup_of_mem (1 : Fin 2) (by simpa using h₂ w)
+    exact Submodule.mem_iSup_of_mem (1 : Fin 2) (h₂ w)

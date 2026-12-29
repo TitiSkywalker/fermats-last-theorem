@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_norm_sub_one_mul_dedekindZeta_continuation_le_mul_exp_mul_im_sq
 
 set_option autoImplicit false
@@ -146,7 +151,7 @@ theorem gaussBdd_of_norm_le {a b : ℝ} {f : ℂ → ℂ} (M : ℝ) (hM : 0 ≤ 
 
 theorem abs_le_one_add_sq (t : ℝ) : |t| ≤ 1 + t ^ 2 := by
   rcases le_or_gt |t| 1 with h | h
-  · nlinarith [sq_nonneg t]
+  · linarith [sq_nonneg t]
   · have : |t| ≤ |t| ^ 2 := by nlinarith
     rw [sq_abs] at this; linarith
 
@@ -222,7 +227,7 @@ theorem R_eq (R : ℂ → ℂ) (hR : Differentiable ℂ R)
       (differentiable_invGammaFactor K).differentiableOn
   have hgan : AnalyticOnNhd ℂ g ({(0 : ℂ), 1}ᶜ) := hgd.analyticOnNhd isOpen_compl01
   have h2mem : (2 : ℂ) ∈ ({(0 : ℂ), 1}ᶜ : Set ℂ) := by
-    simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+    simp only [Set.mem_compl_iff, Set.mem_insert_iff, not_or]
     norm_num
   have hVopen : IsOpen {s : ℂ | 1 < s.re} := isOpen_lt continuous_const continuous_re
   have hagree : ∀ s : ℂ, 1 < s.re → R s = g s := by
@@ -361,13 +366,13 @@ theorem gaussBdd_of_order_one (a b : ℝ) (ξ : ℂ → ℂ) (C : ℝ)
   have h2 : ‖s‖ ^ 2 ≤ 2 * M ^ 2 + 2 * s.im ^ 2 := by
     have hsq : ‖s‖ ^ 2 ≤ (M + |s.im|) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hns 2
     have := sq_abs s.im
-    nlinarith [sq_nonneg (M - |s.im|)]
+    linarith [sq_nonneg (M - |s.im|)]
   by_cases hξ0 : ξ s = 0
   · rw [hξ0, norm_zero]; positivity
   · have hpos : 0 < ‖ξ s‖ := norm_pos_iff.mpr hξ0
     rw [← Real.exp_log hpos, ← Real.exp_add, Real.exp_le_exp]
     have h3 : |C| * ‖s‖ ^ 2 ≤ |C| * (2 * M ^ 2 + 2 * s.im ^ 2) := mul_le_mul_of_nonneg_left h2 (abs_nonneg C)
-    nlinarith
+    linarith
 
 end pieces
 
@@ -391,7 +396,7 @@ theorem main (R : ℂ → ℂ) (hR : Differentiable ℂ R)
     have hs0 : s ≠ 0 := by intro h; apply him0; rw [h]; simp
     have hs1 : s ≠ 1 := by intro h; apply him0; rw [h]; simp
     have hmem : s ∈ ({(0 : ℂ), 1}ᶜ : Set ℂ) := by
-      simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
+      simp only [Set.mem_compl_iff, Set.mem_insert_iff, not_or]
       exact ⟨hs0, hs1⟩
     have h := hRid hmem
     simp only at h

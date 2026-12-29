@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_ModularCurve_exists_numberField_presentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Theorems.Thm_ModularCurve_exists_numberField_presentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_finiteDimensional_mem_fieldOver_and_redRestrict_eq
 
 set_option autoImplicit false

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import Theorems.Thm_Matrix_trace_pow_eq_of_trace_eq_of_det_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
+public import Theorems.Thm_Matrix_trace_pow_eq_of_trace_eq_of_det_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_trace_eq_and_det_eq_of_frobenius_agree_of_ker_restrictNormalHom_le
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 
@@ -72,7 +76,7 @@ private theorem _root_.P2mWs11.baseChange_pow {k K : Type} [CommRing k] [CommRin
     {V : Type} [AddCommGroup V] [Module k V] (f : Module.End k V) (n : ℕ) :
     (f ^ n).baseChange K = (f.baseChange K) ^ n := by
   induction n with
-  | zero => simp [Module.End.one_eq_id, LinearMap.baseChange_id]
+  | zero => simp [LinearMap.baseChange_id]
   | succ n ih => rw [pow_succ, pow_succ, Module.End.mul_eq_comp, Module.End.mul_eq_comp, LinearMap.baseChange_comp, ih]
 
 p2m_export "P2mWs11" "baseChange_pow"

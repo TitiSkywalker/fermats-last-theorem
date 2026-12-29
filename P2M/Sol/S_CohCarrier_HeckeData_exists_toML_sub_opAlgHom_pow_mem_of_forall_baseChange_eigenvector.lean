@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_HeckeData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_HeckeData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_HeckeData_exists_toML_sub_opAlgHom_pow_mem_of_forall_baseChange_eigenvector
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem eigInf_mono {F G : Finset ι} (h : F ⊆ G) : eigInf f χ G ≤ eigInf f
 
 theorem mem_eigInf_iff (F : Finset ι) (w : W) :
     w ∈ eigInf f χ F ↔ ∀ i ∈ F, f i w = χ i • w := by
-  simp [eigInf, Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
+  simp [eigInf, Module.End.mem_eigenspace_iff]
 
 theorem eigInf_ne_bot [Nontrivial W] (hcomm : ∀ i j, Commute (f i) (f j))
     (hnil : ∀ i, IsNilpotent (f i - algebraMap K (Module.End K W) (χ i))) (F : Finset ι) :
@@ -67,14 +73,14 @@ theorem eigInf_ne_bot [Nontrivial W] (hcomm : ∀ i j, Commute (f i) (f j))
     obtain ⟨t, ht1, ht2⟩ := hex
     have hwU : (Nf ^ t) u ∈ U := by
       induction t with
-      | zero => simpa using huU
+      | zero => exact huU
       | succ t iht =>
         rw [pow_succ', Module.End.mul_apply]
         exact hmaps _ (by
 
           clear iht ht1 ht2
           induction t with
-          | zero => simpa using huU
+          | zero => exact huU
           | succ t ih2 => rw [pow_succ', Module.End.mul_apply]; exact hmaps _ ih2)
     intro hbot
     apply ht1
@@ -151,7 +157,7 @@ theorem aeval_apply_eq_zero_of_mem_maxGenEigenspace (f : Module.End K W) {P Q : 
   have hinjm : ∀ (n : ℕ) (y : W), y ∈ U → (g ^ n) y = 0 → y = 0 := by
     intro n
     induction n with
-    | zero => intro y _ hy; simpa using hy
+    | zero => intro y _ hy; exact hy
     | succ n ih =>
       intro y hyU hy
       rw [pow_succ, Module.End.mul_apply] at hy
@@ -331,7 +337,7 @@ theorem restrict_sub_algebraMap_pow_apply (f : Module.End K W) (p : Submodule K 
   | zero => simp
   | succ m ih =>
     rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply, ih]
-    simp [LinearMap.restrict_apply, Algebra.algebraMap_eq_smul_one]
+    simp [LinearMap.restrict_apply]
 
 theorem exists_common_eigenvector_of_submodule (f : ι → Module.End K W) (χ : ι → K)
     (p : Submodule K W) (hp : p ≠ ⊥) (hinv : ∀ i, ∀ x ∈ p, f i x ∈ p)
@@ -343,7 +349,7 @@ theorem exists_common_eigenvector_of_submodule (f : ι → Module.End K W) (χ :
   have hcomm' : ∀ i j, Commute (f' i) (f' j) := by
     intro i j
     ext x
-    simp only [f', Module.End.mul_apply, LinearMap.restrict_apply]
+    simp only [f', LinearMap.restrict_apply]
     exact LinearMap.congr_fun (hcomm i j).eq x
   have hnil' : ∀ i, IsNilpotent (f' i - algebraMap K (Module.End K p) (χ i)) := by
     intro i
@@ -351,7 +357,7 @@ theorem exists_common_eigenvector_of_submodule (f : ι → Module.End K W) (χ :
     refine ⟨m, ?_⟩
     ext x
     rw [restrict_sub_algebraMap_pow_apply]
-    simpa using hm x x.2
+    exact hm x x.2
   obtain ⟨w, hw0, hw⟩ := exists_common_eigenvector f' χ hcomm' hnil'
   refine ⟨w, w.2, fun h => hw0 (Subtype.ext h), fun i => ?_⟩
   have := congrArg Subtype.val (hw i)

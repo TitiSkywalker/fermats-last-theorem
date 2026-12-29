@@ -1,18 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_MvFormalGroup_Deformation
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_apply_eq_apply_nilEval_of_isFormalCoordinates
-import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
-import Theorems.Thm_MvFormalGroup_nilEval_eq_adicEval_of_pow_succ_eq_bot
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isFormalCoordinates_of_isLocalRing
-import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_map_liftsCoordinates
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_isFormalCoordinates
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFormalCoordinates_comp_adicEval_of_hom
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isComm_of_isFormalCoordinates_of_isCommutative
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_MvFormalGroup_Deformation
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_apply_eq_apply_nilEval_of_isFormalCoordinates
+public import Theorems.Thm_MvFormalGroup_exists_map_eq_and_existsUnique_hom_of_pullback_of_surjective
+public import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isFormalCoordinates_of_isLocalRing
+public import Theorems.Thm_GoodReductionJacobian_BareDeformation_exists_isFormalCoordinates_map_liftsCoordinates
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_isFormalCoordinates
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFormalCoordinates_comp_adicEval_of_hom
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isComm_of_isFormalCoordinates_of_isCommutative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_exists_deformation_isFormalCoordinates_liftsCoordinates
 
 set_option autoImplicit false
@@ -29,7 +32,7 @@ theorem FEAux_isLocalHom (B B₁ : Type) [CommRing B] [CommRing B₁] [Algebra B
   have hk : a * b - 1 ∈ RingHom.ker (algebraMap B B₁) := by rw [RingHom.mem_ker, map_sub, hab, map_one, sub_self]
   obtain ⟨m, hm⟩ := hker
   have hnil : IsNilpotent (a * b - 1) :=
-    ⟨m, by have h := Ideal.pow_mem_pow hk m; rw [hm] at h; simpa using h⟩
+    ⟨m, by have h := Ideal.pow_mem_pow hk m; rw [hm] at h; exact h⟩
   have hu : IsUnit (a * b) := by
     have := hnil.isUnit_add_one; rwa [sub_add_cancel] at this
   exact isUnit_of_mul_isUnit_left hu
@@ -42,7 +45,7 @@ theorem FEAux_nontrivial (B B₁ : Type) [CommRing B] [Nontrivial B] [CommRing B
   obtain ⟨m, hm⟩ := hker
   have h2 : (1 : B) ^ m ∈ RingHom.ker (algebraMap B B₁) ^ m := Ideal.pow_mem_pow h1 m
   rw [hm, one_pow] at h2
-  have h3 : (1 : B) = 0 := by simpa using h2
+  have h3 : (1 : B) = 0 := h2
   exact one_ne_zero h3
 
 theorem FEAux_isUnit_linearPart {R : Type} [CommRing R] {g : ℕ} {F G : MvFormalGroup g R}

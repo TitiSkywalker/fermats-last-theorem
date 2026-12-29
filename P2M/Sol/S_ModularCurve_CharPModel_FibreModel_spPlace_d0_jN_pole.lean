@@ -1,8 +1,11 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Theorems.Thm_ModularCurve_CharPModel_chart_dichotomy_jBar
-import Theorems.Thm_ModularCurve_transcendental_coeffEmb_jq
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Theorems.Thm_ModularCurve_CharPModel_chart_dichotomy_jBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_spPlace_d0_jN_pole
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.coe_cuspidalDivisor₀ ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -49,7 +52,7 @@ private theorem laurentMap_injective {f : R →+* S} (hf : Function.Injective f)
     (h : x.map f = y.map f) : x = y := by
   ext g
   have hg := congrArg (fun z : LaurentSeries S => z.coeff g) h
-  simpa only [HahnSeries.map_coeff] using hf hg
+  simpa only using hf hg
 
 private theorem map_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) (f : R →+* S) (u v : LaurentSeries R) :
     (Φ.eval₂ (Polynomial.aeval (R := ℤ) u).toRingHom v).map f
@@ -150,7 +153,7 @@ private theorem transcendental_subtype {K L : Type*} [Field K] [Field L] [Algebr
   refine ⟨p, hp0, ?_⟩
   have h2 := congrArg S.val hp
   rw [map_zero, ← Polynomial.aeval_algHom_apply] at h2
-  simpa using h2
+  exact h2
 
 private theorem transcendental_jBar (N : ℕ) [NeZero N] :
     Transcendental (AlgebraicClosure ℚ) (jBar N) :=
@@ -187,7 +190,7 @@ private theorem fibreEval_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqNModC k N, jqNModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEval_eq_zero N data k
-  simpa using h0
+  exact h0
 
 private theorem adjoin_pair_subtype_eq_top {K L : Type*} [Field K] [Field L] [Algebra K L]
     (x y : L) :
@@ -271,7 +274,7 @@ private theorem barEval_subtype (N : ℕ) [NeZero N] (data : ModularPolynomialDa
       (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) (jBar N)).toRingHom (jNBar N)) = 0 := by
     rw [h, hcomp]
     exact barEval_laurent N data
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 800000 in
@@ -548,7 +551,7 @@ private theorem _root_.AlgebraicCurve.Place.algebraMap_mem_nonunits_iff (a : K) 
     · exact (map_eq_zero _).mp h0
     · exact absurd (by simpa using w.algebraMap_mem a⁻¹) hinv
   · rintro rfl
-    simp [ZeroMemClass.zero_mem]
+    simp
 
 p2m_export "AlgebraicCurve.Place" "algebraMap_mem_nonunits_iff"
 
@@ -611,7 +614,7 @@ private theorem _root_.AlgebraicCurve.Place.hasValueAt_of_ord_pos {f : F} {a : K
 p2m_export "AlgebraicCurve.Place" "hasValueAt_of_ord_pos"
 
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_algebraMap (a : K) : w.HasValueAt (algebraMap K F a) a := by
-  simp [HasValueAt, ZeroMemClass.zero_mem]
+  simp [HasValueAt]
 
 p2m_export "AlgebraicCurve.Place" "hasValueAt_algebraMap"
 
@@ -691,7 +694,7 @@ private theorem _root_.AlgebraicCurve.Place.HasValueAt.inv {f : F} {a : K} (hf :
     ha (hf.unique ((w.hasValueAt_zero_iff f).mpr hfn))
   have hfinv : f⁻¹ ∈ w.toValuationSubring := by
     by_contra hne
-    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+    exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
   have hprod : (f - algebraMap K F a) * (f⁻¹ * algebraMap K F a⁻¹)
       ∈ w.toValuationSubring.nonunits :=
     w.mul_mem_nonunits hf (mul_mem hfinv (w.algebraMap_mem _))
@@ -914,7 +917,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_compSubring_or_inv_mem (hw : Fun
         exact hc0 (hc.unique ((w.hasValueAt_zero_iff f).mpr hfn))
       have hfinv : f⁻¹ ∈ w.toValuationSubring := by
         by_contra hne
-        exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (by simpa using hne)))
+        exact hfu ((ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inr (hne)))
       refine ⟨⟨c⁻¹, hcA'⟩, ?_⟩
 
       have hprod : (f - algebraMap K F c) * (f⁻¹ * algebraMap K F c⁻¹)
@@ -1177,7 +1180,7 @@ private theorem fibreEvalSwap_subtype (k : Type*) [Field k] (N : ℕ) [NeZero N]
         (⟨jqModC k, jqModC_mem k N⟩ : modularFunctionFieldC k N)) = 0 := by
     rw [h, hcomp]
     exact fibreEvalSwap_eq_zero N data hsym k
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 3200000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -1235,7 +1238,7 @@ private theorem barEvalSwap_subtype (N : ℕ) [NeZero N] (data : ModularPolynomi
       (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) (jNBar N)).toRingHom (jBar N)) = 0 := by
     rw [h, hcomp]
     exact barEvalSwap_laurent N data hsym
-  simpa using h0
+  exact h0
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -1373,7 +1376,7 @@ private theorem aeval_mem_subring {F' : Type*} [Field F'] (S : Subring F') {x : 
           from Polynomial.aeval_X _]
       rfl
   have h := congrArg (fun φ : Polynomial ℤ →+* F' => φ p) hcomp
-  simp only [RingHom.coe_comp, Function.comp_apply] at h
+  simp only [RingHom.coe_comp] at h
   rw [show Polynomial.aeval (R := ℤ) x p
       = (Polynomial.aeval (R := ℤ) x).toRingHom p from rfl, ← h]
   exact SetLike.coe_mem _
@@ -1458,7 +1461,7 @@ private theorem ord_jLine_neg_of_pole (N : ℕ) [NeZero N]
             ((ModularCurve.CharPModel.jBar N : laurentBaseChange (AlgebraicClosure ℚ)
               (modularFunctionFieldFull N))⁻¹) (a : AlgebraicClosure ℚ) := ha
         have := hv.inv hane
-        simpa [inv_inv] using this
+        simpa using this
       have hne := jBar_sub_const_ne N ((a : AlgebraicClosure ℚ))⁻¹
       have hpos := (w.mem_nonunits_iff_ord_pos hne).mp hval
       exact absurd hpos (not_lt.mpr (hpole ⟨_, hinv_mem⟩))

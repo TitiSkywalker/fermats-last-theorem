@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_translate_injective_and_exists_hom_iff_exists_addCoboundary
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem map_toPowerSeries (F : MvFormalGroup g R) (f : R →+* S) (i : Fin g) :
 private theorem _root_.P2mLTTranslate.map_map (F : MvFormalGroup g R) (f : R →+* S) (f' : S →+* T) :
     (F.map f).map f' = F.map (f'.comp f) := by
   ext i d
-  simp [map_toPowerSeries, MvPowerSeries.map_map]
+  simp [map_toPowerSeries]
 
 p2m_export "P2mLTTranslate" "map_map"
 private theorem _root_.P2mLTTranslate.map_id (F : MvFormalGroup g R) : F.map (RingHom.id R) = F := by
@@ -39,7 +45,7 @@ theorem isComm_map (F : MvFormalGroup g R) [F.IsComm] (f : R →+* S) : (F.map f
   have hz : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-    rintro (j | j) <;> simp [constantCoeff_X]
+    rintro (j | j) <;> simp
   have key := congrArg (MvPowerSeries.map f) (MvFormalGroup.IsComm.comm (F := F) i)
   rw [map_subst (hasSubst_of_constantCoeff_zero hz)] at key
   have hfam : (fun s => MvPowerSeries.map f ((Sum.elim
@@ -127,7 +133,7 @@ theorem eq_of_eps_smul_lift_eq {a b : MvPowerSeries τ k}
     (h : (ε : 𝔻) • MvPowerSeries.map ιk a = (ε : 𝔻) • MvPowerSeries.map ιk b) : a = b := by
   refine MvPowerSeries.ext fun d => ?_
   have h' := congrArg (fun Ψ => TrivSqZeroExt.snd (coeff d Ψ)) h
-  simpa [coeff_eps_smul, coeff_map] using h'
+  simpa [coeff_map] using h'
 
 theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha : HasSubst a)
     {a₀ : σ → MvPowerSeries τ k} (h : ∀ s, MvPowerSeries.map φk (a s) = a₀ s)
@@ -437,7 +443,7 @@ theorem map_mu_tr (c : k) (μ : 𝔻 →+* 𝔻) (hμ : (φk).comp μ = φk)
     refine RingHom.ext fun a => ?_
     refine TrivSqZeroExt.ext ?_ ?_
     · have h := congrArg (fun f : 𝔻 →+* k => f (TrivSqZeroExt.inl a)) hμ
-      simpa using h
+      exact h
     · show TrivSqZeroExt.snd (μ (TrivSqZeroExt.inl a)) = TrivSqZeroExt.snd (TrivSqZeroExt.inl a)
       rw [hμc]
       simp

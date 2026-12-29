@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_comp_d
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_H0_eq_bot_and_forall_subsingleton_HSucc_restrict_of_subsingleton_HTot_biCech
 
 set_option autoImplicit false
@@ -115,7 +120,7 @@ theorem face_mix_last {p : ℕ} (s : 𝔙.Idx p) (t : 𝔘.Idx 0) :
       = pureV 𝔙 𝔛' eV s := by
   apply Subtype.ext
   funext l
-  simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, mix_val, pureV_val, Fin.succAbove_last]
+  simp only [Scheme.OrderedAffineCover.face_val, Function.comp_apply, mix_val, Fin.succAbove_last]
   rw [dif_pos (by simp [l.isLt])]
   exact congrArg eV (congrArg s.1 (Fin.ext (by simp)))
 

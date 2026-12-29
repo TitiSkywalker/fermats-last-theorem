@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
 
 theorem solution
@@ -10,7 +16,7 @@ theorem solution
   have hinj : Function.Injective (algebraMap A F) := FaithfulSMul.algebraMap_injective A F
   let φ : FractionRing A →ₐ[A] F :=
     { IsFractionRing.lift hinj with
-      commutes' := fun a => by simp [IsFractionRing.lift_algebraMap] }
+      commutes' := fun a => by simp }
   have hφ : ∀ y, φ y = IsFractionRing.lift hinj y := fun _ => rfl
   have hx' : IsIntegral A (φ x) := hx.map φ
   obtain ⟨a, ha⟩ := IsIntegrallyClosedIn.algebraMap_eq_of_integral hx'

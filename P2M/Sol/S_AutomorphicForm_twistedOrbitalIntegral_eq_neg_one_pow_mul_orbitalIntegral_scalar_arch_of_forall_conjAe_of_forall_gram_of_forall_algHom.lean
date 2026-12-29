@@ -1,47 +1,42 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_semilocal_central_transfer_of_forall_oneplace_of_isInvInvariant
-import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AutomorphicForm_archIdent_tmul_apply
-import Theorems.Thm_MeasureTheory_Measure_exists_ne_zero_map_mulEquiv_eq_smul_pi
-import Theorems.Thm_AutomorphicForm_isInvInvariant_of_coupled_of_isInvInvariant
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_completion_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isSigmaConjugate_scalar_of_prime
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Mathlib.Topology.Algebra.Group.Units
-import Theorems.Thm_AutomorphicForm_semilocal_central_transfer_of_forall_oneplace_of_referenceMeasures
-import Theorems.Thm_MeasureTheory_Measure_map_withDensity_gramMeasure_eq_of_linearEquiv_of_bilinForm_eq
-import Theorems.Thm_MeasureTheory_Measure_map_withDensity_gram_trace_matrix_pi_eq_pi_of_span_eq
-import Theorems.Thm_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_of_algHom_real
-import Theorems.Thm_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_of_algHom_complex
-import Theorems.Thm_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_conjAe_of_pos
-import Theorems.Thm_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar
-import Theorems.Thm_AutomorphicForm_map_centralizer_map_ringEquiv_pi_eq_smul_gram_of_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_map_twistedCentralizer_map_ringEquiv_pi_eq_smul_gram_of_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_range_includeRight
-import Theorems.Thm_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_setOf_mul_eq_mul_map_sigmaTensor
-import Theorems.Thm_AutomorphicForm_exists_gram_map_of_ringEquiv_of_exists_gram
-import Theorems.Thm_MeasureTheory_volume_setOf_mvPolynomial_eval_eq_zero
-import Theorems.Thm_Algebra_exists_mvPolynomial_forall_eval_eq_norm_det_sum_smul
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensor_completion_complex_of_isRamified
-import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_map_of_ringEquiv_and_isHaarMeasure_map
-import Theorems.Thm_AutomorphicForm_isNormConjugator_map_iff_and_coupled_map_iff_of_ringEquiv
-import Theorems.Thm_AutomorphicForm_isOrbitalIntegralOn_map_generalLinearGroup_map_of_ringEquiv
-import Theorems.Thm_AutomorphicForm_isHaarMeasure_map_and_exists_isHaarMeasure_centralizer_of_ringEquiv
-import Theorems.Thm_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
-import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensor_baseChange_of_ringEquiv
-import Theorems.Thm_NumberField_InfinitePlace_nonempty_algHom_completion_of_isUnramified
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_isOrbitalIntegralOn_scalar_neg_of_isTwistedOrbitalIntegralOn_conjAe_of_gram_of_nhds_forall_isNormConjugator_of_neg
-import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_isNormConjugator_scalar_of_algHom_of_prime
-import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_coupled
-import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_conjAe_iff_pos_of_isNormConjugator_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_semilocal_central_transfer_of_forall_oneplace_of_isInvInvariant
+public import Theorems.Thm_AutomorphicForm_exists_mulEquiv_generalLinearGroup_tensorProduct_infiniteAdeleRing_pi
+public import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_AutomorphicForm_archIdent_tmul_apply
+public import Theorems.Thm_MeasureTheory_Measure_exists_ne_zero_map_mulEquiv_eq_smul_pi
+public import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_completion_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_isSigmaConjugate_scalar_of_prime
+public import Mathlib.Topology.Algebra.Group.Units
+public import Theorems.Thm_AutomorphicForm_semilocal_central_transfer_of_forall_oneplace_of_referenceMeasures
+public import Theorems.Thm_MeasureTheory_Measure_map_withDensity_gramMeasure_eq_of_linearEquiv_of_bilinForm_eq
+public import Theorems.Thm_MeasureTheory_Measure_map_withDensity_gram_trace_matrix_pi_eq_pi_of_span_eq
+public import Theorems.Thm_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_of_algHom_real
+public import Theorems.Thm_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_of_algHom_complex
+public import Theorems.Thm_AutomorphicForm_exists_isNormConjugator_and_coupled_of_gram_conjAe_of_pos
+public import Theorems.Thm_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar
+public import Theorems.Thm_AutomorphicForm_map_centralizer_map_ringEquiv_pi_eq_smul_gram_of_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_map_twistedCentralizer_map_ringEquiv_pi_eq_smul_gram_of_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_range_includeRight
+public import Theorems.Thm_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_setOf_mul_eq_mul_map_sigmaTensor
+public import Theorems.Thm_AutomorphicForm_exists_gram_map_of_ringEquiv_of_exists_gram
+public import Theorems.Thm_AutomorphicForm_isTwistedOrbitalIntegralOn_map_of_ringEquiv_and_isHaarMeasure_map
+public import Theorems.Thm_AutomorphicForm_isNormConjugator_map_iff_and_coupled_map_iff_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_isOrbitalIntegralOn_map_generalLinearGroup_map_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_isHaarMeasure_map_and_exists_isHaarMeasure_centralizer_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
+public import Theorems.Thm_AutomorphicForm_exists_ringEquiv_tensor_baseChange_of_ringEquiv
+public import Theorems.Thm_AutomorphicForm_isOrbitalIntegralOn_scalar_neg_of_isTwistedOrbitalIntegralOn_conjAe_of_gram_of_nhds_forall_isNormConjugator_of_neg
+public import Theorems.Thm_AutomorphicForm_exists_isSigmaConjugate_scalar_of_isNormConjugator_scalar_of_algHom_of_prime
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedSectionFnOn_and_continuous_completion_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedOrbitalIntegral_eq_neg_one_pow_mul_orbitalIntegral_scalar_arch_of_forall_conjAe_of_forall_gram_of_forall_algHom
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -306,7 +301,7 @@ theorem isRegularSemisimple_map (e : R ≃+* S) (g : GL (Fin 2) R) (hg : IsRegul
   have h : Matrix.trace ((Matrix.GeneralLinearGroup.map e.toRingHom g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) ^ 2 -
       4 * Matrix.det ((Matrix.GeneralLinearGroup.map e.toRingHom g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
       e (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
-    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
+    simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_mul, map_pow, map_add, map_ofNat]
   rw [h]
   exact hg.map e
 
@@ -676,7 +671,7 @@ theorem disc_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (g : GL 
     Matrix.trace ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) ^ 2 -
       4 * Matrix.det ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
     f (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
-  simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
+  simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_pow, map_add, map_ofNat]
 
 theorem isUnit_infiniteAdeleRing_iff (x : InfiniteAdeleRing K) : IsUnit x ↔ ∀ v : InfinitePlace K, IsUnit (x v) :=
   Pi.isUnit_iff
@@ -878,7 +873,7 @@ theorem archIdent_apply_eq_psiFactor (z : L ⊗[K] InfiniteAdeleRing K) (w : Inf
   letI : w.1.LiesOver (w.comap (algebraMap K L)).1 := ⟨rfl⟩
   induction z using TensorProduct.induction_on with
   | zero =>
-      simp only [map_zero, Pi.zero_apply]
+      simp only [map_zero]
       rfl
   | tmul x a =>
       rw [archIdent_tmul_apply, hΞt, _root_.Algebra.TensorProduct.comm_tmul, M4aHerbrand.ArchSemilocal.psiFactor_tmul]
@@ -2181,7 +2176,7 @@ theorem hrel_of_hnorm (σ : L ≃ₐ[K] L) (c : (InfiniteAdeleRing K)ˣ)
       (fun t : AutomorphicForm.twistedCentralizer K L (InfiniteAdeleRing K) σ δ =>
         (((t : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K))).map Ξ) := by
     funext t; funext i; ext j k
-    simp only [Function.comp_apply, κ', Matrix.map_apply, Pi.evalRingHom_apply]
+    simp only [Function.comp_apply, Matrix.map_apply, Pi.evalRingHom_apply]
     rw [hΘapp]
     rfl
 
@@ -3718,7 +3713,7 @@ theorem heng_split_complex
       rw [Function.comp_apply, hfF]
       congr 1
       funext i j
-      simp only [epsK, Matrix.GeneralLinearGroup.map_apply, Matrix.map_apply, RingEquiv.toRingHom_eq_coe,
+      simp only [Matrix.GeneralLinearGroup.map_apply, Matrix.map_apply, RingEquiv.toRingHom_eq_coe,
         RingEquiv.coe_toRingHom]
       show Completion.ringEquivComplexOfIsComplex hv (e.symm _) = _
       exact RingEquiv.apply_symm_apply e _
@@ -4679,8 +4674,7 @@ theorem coupled_of_gram_complex
     intro r
     have h1 := congrArg (fun z : mixedEmbedding.mixedSpace K => z.2 ⟨v, hv⟩)
       ((InfiniteAdeleRing.ringEquiv_mixedSpace K).apply_symm_apply (algebraMap ℝ (mixedEmbedding.mixedSpace K) r))
-    simp only [InfiniteAdeleRing.ringEquiv_mixedSpace_apply, Prod.algebraMap_apply, Pi.algebraMap_apply,
-      Complex.coe_algebraMap] at h1
+    simp only [InfiniteAdeleRing.ringEquiv_mixedSpace_apply, Prod.algebraMap_apply, Complex.coe_algebraMap] at h1
     exact h1
   have hEr : ∀ (r : ℝ) (z : L ⊗[K] v.Completion), E (r • z) = r • E z := by
     intro r z
@@ -5030,7 +5024,7 @@ theorem heng_rel
         intro r
         have h1 := congrArg (fun z : mixedEmbedding.mixedSpace K => z.1 ⟨w.comap (algebraMap K L), hv⟩)
           ((InfiniteAdeleRing.ringEquiv_mixedSpace K).apply_symm_apply (algebraMap ℝ (mixedEmbedding.mixedSpace K) r))
-        simp only [InfiniteAdeleRing.ringEquiv_mixedSpace_apply, Prod.algebraMap_apply, Pi.algebraMap_apply,
+        simp only [Prod.algebraMap_apply, Pi.algebraMap_apply,
           Algebra.algebraMap_self, RingHom.id_apply] at h1
 
         have h2 : (Completion.ringEquivRealOfIsReal hv) (algebraMap ℝ (InfiniteAdeleRing K) r (w.comap (algebraMap K L))) = r := h1

@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Definitions.Def_AlgebraicGeometry_BiCech
-import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Definitions.Def_AlgebraicGeometry_BiCech
+public import Definitions.Def_AlgebraicGeometry_BoundedCochainTensor
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
 
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Theorems.Thm_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation
-import Theorems.Thm_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
-import Theorems.Thm_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id
-import P2M.Util
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import Theorems.Thm_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation
+public import Theorems.Thm_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
+public import Theorems.Thm_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_rows_exact
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
 
 set_option autoImplicit false
@@ -126,8 +131,8 @@ theorem solution
         (⟨(p, q), hpq⟩ : DoubleComplex.Diag (n + 1)) ≠ ⟨(n + 1, 0), by omega⟩ := by
       intro p q hpq hq
       refine ⟨fun h => hq ?_, fun h => hq ?_⟩
-      · have := congrArg (fun i : DoubleComplex.Diag (n + 1) => i.1.1) h; simpa using this
-      · have := congrArg (fun i : DoubleComplex.Diag (n + 1) => i.1.2) h; simpa using this
+      · have := congrArg (fun i : DoubleComplex.Diag (n + 1) => i.1.1) h; exact this
+      · have := congrArg (fun i : DoubleComplex.Diag (n + 1) => i.1.2) h; exact this
     apply (Submodule.Quotient.eq _).2
     change ((_ : DoubleComplex.Tot (OModulePresheaf.Leray.LerayDblCpx (𝟙 X) π 𝔓 𝒲) (n + 1)) - _) ∈ LinearMap.range (DoubleComplex.dTot (OModulePresheaf.Leray.LerayDblCpx (𝟙 X) π 𝔓 𝒲) n)
     refine ⟨-hh, ?_⟩

@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_detIsCyclotomic_of_jointly_injective
 
 open IsLocalRing Module
@@ -31,7 +37,7 @@ private theorem exists_apply_eq_pow_of_pow_eq_one (n : ℕ) (hn : n ≠ 0)
     exact hμ
   have h := modularCyclotomicCharacter.toFun_spec'
     (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) hmem
-  simpa using h
+  exact h
 
 private theorem modEq_of_forall_apply_eq_pow {n : ℕ} (hn : n ≠ 0)
     (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) {a a' : ℕ}

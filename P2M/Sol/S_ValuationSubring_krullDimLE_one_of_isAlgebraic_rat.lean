@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_ringKrullDim_le_toENat_trdeg_rat_add_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_ringKrullDim_le_toENat_trdeg_rat_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_krullDimLE_one_of_isAlgebraic_rat
 
 theorem solution
@@ -9,4 +14,4 @@ theorem solution
   rw [Ring.krullDimLE_iff]
   have h := ValuationSubring.ringKrullDim_le_toENat_trdeg_rat_add_one A
   rw [trdeg_eq_zero, map_zero] at h
-  simpa using h
+  exact h

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_card_eq_and_prod_linear_eq_drinfeldForm_and_isUnit_det_of_prod_X_sub_C_eq
 
 set_option autoImplicit false
@@ -22,8 +28,7 @@ theorem solution
   have hq0 : q ≠ 0 := by omega
 
   have hcard : T.card = q := by
-    have h1 : (∏ t ∈ T, (Polynomial.X - Polynomial.C t)).natDegree = T.card := by
-      simpa using Polynomial.natDegree_finsetProd_X_sub_C_eq_card T (fun t : W => t)
+    have h1 : (∏ t ∈ T, (Polynomial.X - Polynomial.C t)).natDegree = T.card := Polynomial.natDegree_finsetProd_X_sub_C_eq_card T (fun t : W => t)
     have h2 : (Polynomial.X ^ q - Polynomial.X : Polynomial W).natDegree = q := by
       rw [Polynomial.natDegree_sub_eq_left_of_natDegree_lt]
       · exact Polynomial.natDegree_X_pow q

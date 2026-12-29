@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_toDescentData_of_isAffineHom_of_flat_of_surjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_iso_toDescentData_of_isAffineHom_of_flat_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_exists_isInvertible_iso_comp_eq_of_cocycle
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app Algebra.DescentCofaces.i₁_apply Algebra.DescentCofaces.i₂_apply Algebra.DescentCofaces.c₁₂_tmul Algebra.DescentCofaces.c₂₃_tmul Algebra.DescentCofaces.c₁₃_tmul
 
@@ -54,7 +59,7 @@ theorem mapComp'_hom_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
         (Scheme.Modules.pullbackComp f g).inv.app M := by
   subst hfg
   simp only [Pseudofunctor.mapComp', PrelaxFunctor.map₂Iso_hom, eqToIso.hom, PrelaxFunctor.map₂_eqToHom,
-    Iso.trans_hom, Cat.Hom₂.comp_app, Cat.eqToHom_app, mapComp_hom_app]
+    Iso.trans_hom, Cat.Hom₂.comp_app, mapComp_hom_app]
   rfl
 
 theorem mapComp'_inv_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
@@ -63,7 +68,7 @@ theorem mapComp'_inv_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
       (Scheme.Modules.pullbackComp f g).hom.app M ≫
       eqToHom (show (Scheme.Modules.pullback (f ≫ g)).obj M = (Scheme.Modules.pullback fg).obj M by rw [hfg]) := by
   subst hfg
-  simp only [Pseudofunctor.mapComp', Iso.trans_inv, PrelaxFunctor.map₂Iso_inv, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
+  simp only [Pseudofunctor.mapComp', Iso.trans_inv, PrelaxFunctor.map₂Iso_inv, PrelaxFunctor.map₂_eqToHom,
     Cat.Hom₂.comp_app, Cat.eqToHom_app, mapComp_inv_app]
   rfl
 
@@ -154,7 +159,7 @@ theorem generic_effective (hlim : IsLimit (PullbackCone.mk p₁ p₂ w)) (hlim�
 
   have h₁ := congrArg (fun ψ => DescentData.Hom.hom ψ ()) e.hom_inv_id
   have h₂ := congrArg (fun ψ => DescentData.Hom.hom ψ ()) e.inv_hom_id
-  simp only [DescentData.comp_hom, DescentData.id_hom] at h₁ h₂
+  simp only [DescentData.comp_hom] at h₁ h₂
   let β : (F.map q.op.toLoc).toFunctor.obj N ≅ L := ⟨e.hom.hom (), e.inv.hom (), h₁, h₂⟩
   refine ⟨N, hN, β, ?_⟩
   have H := e.hom.comm (p₁ ≫ q) (i₁ := ()) (i₂ := ()) p₁ p₂ rfl w.symm

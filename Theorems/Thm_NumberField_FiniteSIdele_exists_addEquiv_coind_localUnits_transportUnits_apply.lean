@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_FiniteSIdeleModule
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_FiniteSIdele_exists_addEquiv_coind_localUnits_transportUnits_apply
+module
+public import Mathlib
+public import Definitions.Def_NumberField_FiniteSIdeleModule
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_FiniteSIdele_exists_addEquiv_coind_localUnits_transportUnits_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open scoped NumberField.PlaceDecomp NumberField.PlaceTransport

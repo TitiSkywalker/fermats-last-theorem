@@ -1,13 +1,16 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_TwoChart_exists_eq_specMap_comp_iotaFin_or_exists_eq_specMap_comp_iotaInf
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_TwoChart_exists_eq_specMap_comp_iotaFin_or_exists_eq_specMap_comp_iotaInf
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_eq_specMap_comp_iotaInf_of_isCuspidal_of_section
 
 set_option autoImplicit false
@@ -65,7 +68,7 @@ theorem solution
     have step5 : (Spec.map (CommRingCat.ofHom (A.subtype.comp β))).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of ↥(chartAlgFin p (ΓM M H) hj))).inv (TwoChartIntegralModel.jChartFin (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj))) = (Scheme.ΓSpecIso (CommRingCat.of (AlgebraicClosure ℚ))).inv ((A.subtype.comp β) (TwoChartIntegralModel.jChartFin (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj))) := by
       have h1 := CommRingCat.hom_ext_iff.mp (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (A.subtype.comp β)))
       have h2 := RingHom.congr_fun h1 (TwoChartIntegralModel.jChartFin (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+      simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h2
       exact h2.symm
     have hval : (Scheme.ΓSpecIso (CommRingCat.of (AlgebraicClosure ℚ))).hom (y.1.appLE ((𝔛.eeta ≫ pullback.fst (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ))))) ⁻¹ᵁ ((ιFin p (ΓM M H) hj) ''ᵁ ⊤)) ⊤ hz (((𝔛.eeta ≫ pullback.fst (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) (AlgebraicClosure ℚ))))).app ((ιFin p (ΓM M H) hj) ''ᵁ ⊤)).hom (((ιFin p (ΓM M H) hj).appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of ↥(chartAlgFin p (ΓM M H) hj))).inv (TwoChartIntegralModel.jChartFin (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj)))))) = ((β (TwoChartIntegralModel.jChartFin (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) (jAt (ΓM M H) hj)) : ↥A) : (AlgebraicClosure ℚ)) := by
       rw [step1, step2 _ _ hyΦ e1 e2, ← step3, CommRingCat.comp_apply, step4, step3']

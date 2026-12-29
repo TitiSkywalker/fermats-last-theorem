@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HahnSeries_RamificationBound
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HahnSeries_RamificationBound
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HahnSeries_mem_puiseuxRamSubfield_iff
 
 set_option autoImplicit false
@@ -47,8 +53,8 @@ theorem puiseuxRamEmb_section {e : ℕ} (he : 0 < e) {y : HahnSeries ℚ K}
     erw [embDomain_mk_coeff (ramScale_injective he) (fun a b => ramScale_le_iff he a b)]
     rfl
   · have hL : (puiseuxRamEmb he (puiseuxRamSection he y)).coeff q = 0 := by
-      simp only [puiseuxRamEmb, embDomainRingHom_apply]
-      exact embDomain_notin_range (by simpa [Set.range, ramScale_apply] using hq)
+      simp only [puiseuxRamEmb]
+      exact embDomain_notin_range (by simpa [ramScale_apply] using hq)
     have hR : y.coeff q = 0 := by
       by_contra hne
       exact hq (hy hne)

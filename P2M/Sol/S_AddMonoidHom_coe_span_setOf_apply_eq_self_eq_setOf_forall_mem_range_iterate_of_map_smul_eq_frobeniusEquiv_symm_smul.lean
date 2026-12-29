@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidHom_coe_span_setOf_apply_eq_self_eq_setOf_forall_mem_range_iterate_of_map_smul_eq_frobeniusEquiv_symm_smul
 
 set_option autoImplicit false
@@ -110,7 +116,7 @@ theorem rangeIter_eq_of_finrank_le (n : ℕ) (hn : finrank K V ≤ n) :
     induction j with
     | zero =>
       intro _
-      simpa using Submodule.finrank_le (rangeIter C hC 0)
+      exact Submodule.finrank_le (rangeIter C hC 0)
     | succ j ih =>
       intro hj
       have h1 := ih (fun i hi => hj i (Nat.lt_succ_of_lt hi))
@@ -129,7 +135,7 @@ theorem rangeIter_eq_of_finrank_le (n : ℕ) (hn : finrank K V ≤ n) :
 
 theorem rangeIter_finrank_eq_iInf : (rangeIter C hC (finrank K V) : Set V) = {v : V | ∀ m : ℕ, v ∈ Set.range ((⇑C)^[m])} := by
   ext v
-  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · intro hv m
     rcases le_total m (finrank K V) with h | h

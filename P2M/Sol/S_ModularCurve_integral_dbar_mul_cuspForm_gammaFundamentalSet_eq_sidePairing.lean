@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
-import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
-import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Theorems.Thm_Complex_integral_modularFundamentalDomain_eq_boundary_of_hasFDerivAt
+public import Theorems.Thm_ModularCurve_gammaFundamentalSet_boundary_sidePairing_of_slash_eq_add
+public import Theorems.Thm_FLT_Gamma0FundamentalSet_integral_gammaFundamentalSet_eq_finsum_integral_fd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_integral_dbar_mul_cuspForm_gammaFundamentalSet_eq_sidePairing
 
 set_option linter.unusedSectionVars false
@@ -202,7 +207,7 @@ theorem decay_weaken {φ : ℂ → ℂ} {a c δ C : ℝ} (hC : 0 ≤ C) (hδ : �
   intro z hz
   refine (h z hz).trans ?_
   gcongr
-  nlinarith [ha.trans hz]
+  linarith [ha.trans hz]
 
 theorem deriv_slashC_decay {a : ℝ} (ha : 0 < a) :
     ∃ c > 0, ∃ C, 0 ≤ C ∧ ∀ z : ℂ, a ≤ z.im →
@@ -499,7 +504,7 @@ variable [Fintype (SL(2, ℤ) ⧸ Γ)] [Γ.FiniteIndex] (g : CuspForm Γ 2) (L :
 theorem g_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (τ : ℍ) :
     g (γ • τ) = denom (γ : GL (Fin 2) ℝ) τ ^ 2 * g τ := by
   have := SlashInvariantForm.slash_action_eqn_SL'' g hγ τ
-  simpa using this
+  exact this
 
 include hLc in
 
@@ -560,8 +565,7 @@ theorem measurableSet_fd : MeasurableSet ModularGroup.fd :=
 
 theorem preimage_fdC : UpperHalfPlane.coe ⁻¹' fdC = ModularGroup.fd := by
   ext τ
-  simp only [fdC, Set.mem_preimage, Set.mem_setOf_eq, ModularGroup.fd, UpperHalfPlane.coe_im,
-    UpperHalfPlane.coe_re]
+  simp only [fdC, Set.mem_preimage, Set.mem_setOf_eq, ModularGroup.fd, UpperHalfPlane.coe_im]
   rw [Complex.normSq_eq_norm_sq, one_le_sq_iff₀ (norm_nonneg _)]
   exact ⟨fun h => ⟨h.2.1, h.1⟩, fun h => ⟨h.2, h.1, τ.im_pos⟩⟩
 
@@ -649,7 +653,7 @@ theorem sq_mul_exp_neg_le {c : ℝ} (hc : 0 < c) {v : ℝ} (hv : 0 ≤ v) :
     v ^ 2 * Real.exp (-c * v) ≤ 2 / c ^ 2 := by
   have h := Real.quadratic_le_exp_of_nonneg (mul_nonneg hc.le hv)
   have hexp : 0 < Real.exp (c * v) := Real.exp_pos _
-  have h1 : (c * v) ^ 2 / 2 ≤ Real.exp (c * v) := by nlinarith [mul_nonneg hc.le hv]
+  have h1 : (c * v) ^ 2 / 2 ≤ Real.exp (c * v) := by linarith [mul_nonneg hc.le hv]
   rw [show -c * v = -(c * v) by ring, Real.exp_neg]
   rw [le_div_iff₀ (by positivity : (0 : ℝ) < c ^ 2)]
   have : v ^ 2 * (Real.exp (c * v))⁻¹ * c ^ 2 = (c * v) ^ 2 / Real.exp (c * v) := by

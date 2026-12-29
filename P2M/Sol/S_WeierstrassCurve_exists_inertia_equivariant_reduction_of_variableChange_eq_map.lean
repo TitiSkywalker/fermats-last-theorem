@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_ZeroComponentReduction
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_ZeroComponentReduction
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_inertia_equivariant_reduction_of_variableChange_eq_map
 
 set_option autoImplicit false
@@ -78,12 +83,12 @@ variable {K' : Type*} [Field K'] (φ : K →+* K')
 
 lemma map_vcXInv (C : VariableChange K) (x : K) :
     φ (vcXInv C x) = vcXInv (C.map φ) (φ x) := by
-  simp only [vcXInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcXInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 lemma map_vcYInv (C : VariableChange K) (x y : K) :
     φ (vcYInv C x y) = vcYInv (C.map φ) (φ x) (φ y) := by
-  simp only [vcYInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcYInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 end Coord
@@ -97,7 +102,7 @@ lemma coe_map_u (C₀ : VariableChange A) :
 
 lemma coe_map_u_inv (C₀ : VariableChange A) :
     (((C₀.map A.subtype).u⁻¹ : Mˣ) : M) = ((C₀.u⁻¹ : Aˣ) : A) := by
-  simp only [VariableChange.map, Units.coe_map_inv]; rfl
+  simp only [VariableChange.map]; rfl
 
 lemma vcXInv_map_subtype (C₀ : VariableChange A) (x : M) :
     vcXInv (C₀.map A.subtype) x = ((C₀.u⁻¹ : Aˣ) : A) ^ 2 * (x - (C₀.r : M)) := by
@@ -152,7 +157,7 @@ lemma residue_vcYInv (C₀ : VariableChange A) {x y : M} (hx : x ∈ A) (hy : y 
     push_cast
     ring
   rw [hA, vcYInv, VariableChange.map, Units.coe_map_inv]
-  simp only [map_mul, map_pow, map_sub]
+  simp only [map_pow, map_sub]
   rfl
 
 end IntegralCoord

@@ -1,18 +1,18 @@
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_lift_nsmul_pow_of_isFormalCoordinates
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_isFormalCoordinates
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_schemeKerStr_and_schemeNsmul_of_abelianSchemePropertyBundle
-import Theorems.Thm_CerednikDrinfeld_QM_existsUnique_hom_isFormalCompletionAlong_of_isFormalCoordinates
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_isFormalCoordinates_of_forall_isInfinitesimal
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_comp_eq_of_forall_ker_of_flat_of_surjective
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_comp_eq_of_isNilpotent_ker_of_isNoetherianRing
-import Theorems.Thm_MvFormalGroup_nilEval_X_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_subst_of_mem
-import Theorems.Thm_MvFormalGroup_nilEval_nthSeries_eq_iterate_nilMul
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hom_lift_nsmul_pow_of_isFormalCoordinates
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_isFormalCoordinates
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_flat_schemeKerStr_and_schemeNsmul_of_abelianSchemePropertyBundle
+public import Theorems.Thm_CerednikDrinfeld_QM_existsUnique_hom_isFormalCompletionAlong_of_isFormalCoordinates
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_of_isFormalCoordinates_of_forall_isInfinitesimal
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_subst_injective_of_hasKernelOfDegree
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_comp_eq_of_forall_ker_of_flat_of_surjective
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_of_forall_comp_eq_of_isNilpotent_ker_of_isNoetherianRing
+public import Theorems.Thm_MvFormalGroup_nilEval_nthSeries_eq_iterate_nilMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_existsUnique_hom_lift_of_isFormalCoordinates_of_forall_isInfinitesimal
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup
 attribute [-instance] TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField
@@ -123,7 +123,7 @@ theorem schemeNsmul_comm (L : RelativeGroupLaw B f) (L' : RelativeGroupLaw B f')
   have h2 := congrArg Subtype.val h1
   rw [← schemeNsmul_pt L' n f (mapPt φ hφ RelativeGroupLaw.idPoint)
     (by rw [Category.assoc, L'.schemeNsmul_over]; exact (mapPt φ hφ RelativeGroupLaw.idPoint).2)] at h2
-  simpa [mapPt_coe, RelativeGroupLaw.schemeNsmul] using h2
+  simpa [RelativeGroupLaw.schemeNsmul] using h2
 
 end Points
 
@@ -136,7 +136,7 @@ theorem nilEval_zero_tuple {σ : Type} [Fintype σ] [DecidableEq σ] {B' : Type}
     MvFormalGroup.nilEval ν φ (0 : σ → B') = 0 := by
   have h := (MvFormalGroup.nilEval_subst_of_mem (⊥ : Ideal B') ν (by simp) (0 : σ → B') (fun _ => by simp)
     (fun _ : Fin 1 => φ) (fun _ => hφ) 0).1 0
-  simpa using h
+  exact h
 
 theorem nilMul_mem {g : ℕ} (F : MvFormalGroup g B) {B' : Type} [CommRing B'] [Algebra B B']
     (J : Ideal B') (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥) (u v : Fin g → B') (hu : ∀ i, u i ∈ J) (hv : ∀ i, v i ∈ J)
@@ -216,7 +216,7 @@ theorem hom_nilEval_iterate {g g' : ℕ} {F : MvFormalGroup g B} {F' : MvFormalG
   induction m with
   | zero =>
     funext i
-    simp only [Function.iterate_zero, id_eq]
+    simp only [Function.iterate_zero]
     exact nilEval_zero_tuple ν _ (T.constantCoeff_eq_zero i)
   | succ m ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]
@@ -490,7 +490,7 @@ theorem solution
     rw [KBAux.nsmulPt_eq_nsmul] at h1
     rw [← KBAux.schemeNsmul_pt L₀' _ f₀ (mapPt φ₀ hφ₀ RelativeGroupLaw.idPoint)
       (by rw [Category.assoc, L₀'.schemeNsmul_over]; exact (mapPt φ₀ hφ₀ RelativeGroupLaw.idPoint).2)] at h1
-    simpa [mapPt_coe] using h1
+    simpa using h1
   have hsqN : IsPullback g (L₀.schemeNsmul (q ^ (n * μ₀))) (L.schemeNsmul (q ^ (n * μ₀))) g :=
     IsPullback.of_bot (by rw [L₀.schemeNsmul_over, L.schemeNsmul_over]; exact hg) hNg.symm hg
   haveI : Flat (L₀.schemeNsmul (q ^ (n * μ₀))) := MorphismProperty.of_isPullback hsqN hNflat

@@ -1,9 +1,15 @@
-import Mathlib.FieldTheory.Fixed
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Localization.Basic
-import Mathlib.Algebra.Ring.Action.Group
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+module
+public import Mathlib.FieldTheory.Fixed
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Localization.Basic
+public import Mathlib.Algebra.Ring.Action.Group
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_CerednikDrinfeld_MumfordVertexType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

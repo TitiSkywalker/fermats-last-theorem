@@ -1,21 +1,20 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_residue_surjective_ker_of_affineChart
-import Theorems.Thm_RingHom_exists_algEquiv_comp_eq_of_ker_eq_of_forall_exists_mul_eq
-import Theorems.Thm_ValuationSubring_isIntegral_and_exists_totallyRamified_layers_of_henselian
-import Theorems.Thm_ValuationSubring_eq_of_constantsTower_of_forall_mem_iff
-import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_supersingularProlongation_residue_surjective_ker_of_affineChart
+public import Theorems.Thm_RingHom_exists_algEquiv_comp_eq_of_ker_eq_of_forall_exists_mul_eq
+public import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_klevel_drinfeldInertia_of_affineChart_poles_hasse_commonChart_nodes_igusaSep_inertia
 
 set_option autoImplicit false
@@ -159,7 +158,7 @@ theorem exists_apply_varpi_eq_mul (ϖb : ↥Ab) (hϖb : maximalIdeal ↥Ab = Ide
     obtain ⟨b, hb⟩ := hu.exists_left_inv
     have hb' : ((b : ↥Kb) : AlgebraicClosure ℚ) * τ ϖ = 1 := by
       have := congrArg (fun t : ↥Ab => ((t : ↥Kb) : AlgebraicClosure ℚ)) hb
-      simpa using this
+      exact this
     have hτϖ0 : τ ϖ ≠ 0 := right_ne_zero_of_mul_eq_one hb'
     have hinvA : (τ ϖ)⁻¹ ∈ A := by
       have : (τ ϖ)⁻¹ = ((b : ↥Kb) : AlgebraicClosure ℚ) := (eq_inv_of_mul_eq_one_left hb').symm

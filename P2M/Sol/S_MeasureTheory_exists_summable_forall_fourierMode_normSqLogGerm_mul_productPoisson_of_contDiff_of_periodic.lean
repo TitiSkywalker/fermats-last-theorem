@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_integral_setIntegral_insertNth_mul_cexp_le_prod
-import Theorems.Thm_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod
-import Theorems.Thm_MeasureTheory_exists_forall_norm_integral_integral_cexp_mul_normSq_log_germ_mul_le
-import Theorems.Thm_Summable_exists_forall_tsum_prod_inv_one_add_abs_linearMap_intCast_sub_sq_le_of_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_integral_setIntegral_insertNth_mul_cexp_le_prod
+public import Theorems.Thm_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod
+public import Theorems.Thm_MeasureTheory_exists_forall_norm_integral_integral_cexp_mul_normSq_log_germ_mul_le
+public import Theorems.Thm_Summable_exists_forall_tsum_prod_inv_one_add_abs_linearMap_intCast_sub_sq_le_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_summable_forall_fourierMode_normSqLogGerm_mul_productPoisson_of_contDiff_of_periodic
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem continuous_germ :
         (continuous_const.mul (Complex.continuous_ofReal.comp continuous_snd)))))
   have h2 : Continuous fun t : ℝ => t ^ 2 * Real.log t := by
     refine (continuous_id.mul Real.continuous_mul_log).congr fun t => ?_
-    simp only [Pi.mul_apply, id_eq, sq]
+    simp only [Pi.mul_apply, id_eq]
     ring
   exact Complex.continuous_ofReal.comp (h2.comp hρ)
 
@@ -291,7 +296,7 @@ theorem solution
           obtain ⟨i, hi⟩ := hx'
           show (∫ θ' in Set.pi Set.univ (fun _ : Fin d => Set.Ico (0 : ℝ) 1), (Complex.exp (-(2 * Real.pi * Complex.I * ((ξ k * s + (m j : ℝ) * t : ℝ) : ℂ))) * ((‖(1 : ℂ) - Complex.exp ((s / 2 : ℝ) + 2 * Real.pi * Complex.I * (t : ℝ))‖ ^ 2 * Real.log ‖(1 : ℂ) - Complex.exp ((s / 2 : ℝ) + 2 * Real.pi * Complex.I * (t : ℝ))‖ : ℝ) : ℂ) * (W ((Fin.insertNth k s x' : Fin (n + 1) → ℝ), (Fin.insertNth j t θ' : Fin (d + 1) → ℝ)) * Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, ξ (k.succAbove i) * x' i : ℝ) : ℂ))) * Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, (m (j.succAbove i) : ℝ) * θ' i : ℝ) : ℂ)))))) = 0
           have hW0 : ∀ θ' : Fin d → ℝ, W ((Fin.insertNth k s x' : Fin (n + 1) → ℝ), (Fin.insertNth j t θ' : Fin (d + 1) → ℝ)) = 0 := fun θ' =>
-            hsupp _ ⟨k.succAbove i, by simpa [Fin.insertNth_apply_succAbove] using hi⟩
+            hsupp _ ⟨k.succAbove i, by simpa using hi⟩
           have : (fun θ' : Fin d → ℝ => (Complex.exp (-(2 * Real.pi * Complex.I * ((ξ k * s + (m j : ℝ) * t : ℝ) : ℂ))) * ((‖(1 : ℂ) - Complex.exp ((s / 2 : ℝ) + 2 * Real.pi * Complex.I * (t : ℝ))‖ ^ 2 * Real.log ‖(1 : ℂ) - Complex.exp ((s / 2 : ℝ) + 2 * Real.pi * Complex.I * (t : ℝ))‖ : ℝ) : ℂ) * (W ((Fin.insertNth k s x' : Fin (n + 1) → ℝ), (Fin.insertNth j t θ' : Fin (d + 1) → ℝ)) * Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, ξ (k.succAbove i) * x' i : ℝ) : ℂ))) * Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, (m (j.succAbove i) : ℝ) * θ' i : ℝ) : ℂ)))))) = fun _ => 0 :=
             funext fun θ' => by rw [hW0 θ']; ring
           rw [this, integral_zero]

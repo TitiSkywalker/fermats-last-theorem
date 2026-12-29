@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_comp_antipode_convMul_eq_one
 set_option autoImplicit false
 open scoped TensorProduct
@@ -33,7 +39,7 @@ theorem exists_inv_point'
         ν.toLinearMap ∘ₗ LinearMap.mul' K A ∘ₗ (HopfAlgebraStruct.antipode (R := K)).rTensor A := by
       apply TensorProduct.ext'
       intro x y
-      simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, antipodeAlgHom'_apply]
+      simp [Algebra.TensorProduct.lift_tmul, antipodeAlgHom'_apply]
     have h := LinearMap.congr_fun key (Coalgebra.comul (R := K) a)
     simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply] at h
     change Algebra.TensorProduct.lift (ν.comp (antipodeAlgHom' K A)) ν _ (Coalgebra.comul (R := K) a) = _
@@ -49,7 +55,7 @@ theorem exists_inv_point'
         ν.toLinearMap ∘ₗ LinearMap.mul' K A ∘ₗ (HopfAlgebraStruct.antipode (R := K)).lTensor A := by
       apply TensorProduct.ext'
       intro x y
-      simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, antipodeAlgHom'_apply]
+      simp [Algebra.TensorProduct.lift_tmul, antipodeAlgHom'_apply]
     have h := LinearMap.congr_fun key (Coalgebra.comul (R := K) a)
     simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply] at h
     change Algebra.TensorProduct.lift ν (ν.comp (antipodeAlgHom' K A)) _ (Coalgebra.comul (R := K) a) = _

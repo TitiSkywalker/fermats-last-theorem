@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_exists_smul_eq_and_isPrincipal_sub_of_frobeniusSemilinear
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ theorem exists_pow_smul_place_eq (w : Place K F) : ∃ n : ℕ, 0 < n ∧ β ^ n
   classical
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hx0 : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ne_eq] using hπ.ne_zero
   have hxord : w.ord (π : F) = 1 := w.ord_coe_irreducible hπ
   obtain ⟨m, hm, hmx⟩ := hβF (π : F)
   obtain ⟨Dx, hDx, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) (π : F) hx0

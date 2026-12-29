@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_lintegral_comp_out_mul_eq_of_map_mul_right_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_lintegral_comp_out_mul_eq_of_map_mul_right_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_map_apply_out_haarQuotient_eq_smul_restrict_range_of_isOpen_range
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem main (μ : Measure G) [μ.IsHaarMeasure] (ν : Measure H) [ν.IsHaarMeas
   have hNc : IsClosed (N : Set G) := by
     have h : (N : Set G) = f ⁻¹' {1} := by
       ext x
-      simp only [SetLike.mem_coe, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_preimage, Set.mem_singleton_iff]
       exact hN x
     rw [h]
     exact isClosed_singleton.preimage hf
@@ -170,7 +175,7 @@ theorem main (μ : Measure G) [μ.IsHaarMeasure] (ν : Measure H) [ν.IsHaarMeas
     set B : Set (MulAction.orbitRel.Quotient N G) := Quotient.mk'' '' D₁ with hB
     have hBpre : (Quotient.mk'' : G → MulAction.orbitRel.Quotient N G) ⁻¹' B = (N : Set G) * D₁ := by
       ext y
-      simp only [Set.mem_preimage, hB, Set.mem_image]
+      simp only [Set.mem_preimage, hB]
       constructor
       · rintro ⟨d, hd, hdy⟩
         obtain ⟨n, hn⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 (Quotient.eq''.1 hdy))

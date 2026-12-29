@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_isIso_fromTildeGamma_iff_isLocalizedModule
 
 universe u

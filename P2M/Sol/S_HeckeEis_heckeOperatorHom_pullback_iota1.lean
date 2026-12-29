@@ -1,8 +1,14 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_IharaIota
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_IharaIota
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_heckeOperatorHom_pullback_iota1
 
 set_option autoImplicit false
@@ -242,7 +248,7 @@ theorem coe_inv_mul_apply_zero_one {N : ℕ} (δ γ : Gamma0 N) :
   simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
     Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.empty_val']
   ring
 
 theorem iota1_apply_zero_one (h : Gamma0 (N * q)) :
@@ -292,7 +298,7 @@ theorem heckeConjMat_iota1Mat_comm {ℓ q : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) (hq 
     simp only [heckeConjMat_apply_zero_zero, heckeConjMat_apply_zero_one,
       heckeConjMat_apply_one_zero, heckeConjMat_apply_one_one, iota1Mat_apply_zero_zero,
       iota1Mat_apply_zero_one, iota1Mat_apply_one_zero, iota1Mat_apply_one_one,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue]
+      Fin.zero_eta, Fin.mk_one]
   · rw [hb', mul_assoc, Int.mul_ediv_cancel_left _ hℓ, Int.mul_ediv_cancel_left _ hℓ]
   · rw [hc', Int.mul_ediv_cancel_left _ hq, mul_assoc, Int.mul_ediv_cancel_left _ hq]
 

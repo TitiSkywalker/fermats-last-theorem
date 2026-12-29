@@ -1,8 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.RingTheory.TensorProduct.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.Algebra.Polynomial.Degree.Operations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lr_chartTensor_genProd_ne_genTensOne_xzCase
 
 set_option autoImplicit false
@@ -51,7 +56,7 @@ theorem aux_not_X_dvd_polynomial [Nontrivial R] (i : Fin 3) :
       rw [WeierstrassCurve.Projective.polynomial]; simp
       intro h
       have hc := congrArg (Polynomial.coeff · 2) h
-      simp [Polynomial.coeff_X_pow] at hc
+      simp at hc
     · exact ⟨R, inferInstance, inferInstance, MvPolynomial.eval ![(1:R),0,0],
         by simp, by rw [WeierstrassCurve.Projective.polynomial]; simp⟩
     · exact ⟨R, inferInstance, inferInstance, MvPolynomial.eval ![(1:R),0,0],
@@ -111,10 +116,10 @@ theorem aux_not_dvd_L [IsDomain R] [W.IsElliptic] :
       = Polynomial.C (2:R) * Polynomial.X + Polynomial.C W.a₃ from by
         simp only [map_add, map_mul, MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X',
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-          Matrix.cons_val_two, Matrix.tail_cons, mul_zero, zero_add, add_zero, mul_one]] at hev1
+          Matrix.cons_val_two, Matrix.tail_cons, mul_zero, add_zero, mul_one]] at hev1
   have hL1z : Polynomial.C (2:R) * Polynomial.X + Polynomial.C W.a₃ = 0 :=
     aux_eq_zero_of_coeff_two_one_dvd
-      (by simp [Polynomial.coeff_X_pow])
+      (by simp)
       (by
         refine (Polynomial.natDegree_add_le _ _).trans (max_le ?_ ?_)
         · exact (Polynomial.natDegree_C_mul_le _ _).trans Polynomial.natDegree_X.le
@@ -135,14 +140,14 @@ theorem aux_not_dvd_L [IsDomain R] [W.IsElliptic] :
         rw [WeierstrassCurve.Projective.polynomial]
         simp only [map_sub, map_add, map_mul, map_pow, MvPolynomial.eval₂Hom_X',
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-          Matrix.cons_val_two, Matrix.tail_cons, MvPolynomial.eval₂Hom_C]
+          Matrix.cons_val_two, Matrix.tail_cons]
         ring,
     show (MvPolynomial.eval₂Hom Polynomial.C ![Polynomial.X, (0:Polynomial R), 0])
         (C 2 * X 1 + C W.a₁ * X 0 + C W.a₃ * X 2 : MvPolynomial (Fin 3) R)
       = Polynomial.C W.a₁ * Polynomial.X from by
         simp only [map_add, map_mul, MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X',
           Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-          Matrix.cons_val_two, Matrix.tail_cons, mul_zero, add_zero, zero_add, mul_one]] at hev2
+          Matrix.cons_val_two, Matrix.tail_cons, mul_zero, add_zero, zero_add]] at hev2
   have hL2z : Polynomial.C W.a₁ * Polynomial.X = 0 :=
     aux_eq_zero_of_coeff_three_dvd
       (Or.inr (by simp [Polynomial.coeff_X_pow]))

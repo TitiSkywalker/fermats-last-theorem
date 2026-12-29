@@ -1,29 +1,34 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.Analysis.Complex.IntegerCompl
-import Theorems.Thm_WLight_weierstrassP_qExpansion_package
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Adjoin.PowerBasis
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.LinearDisjoint
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.Analysis.Complex.IntegerCompl
+public import Theorems.Thm_WLight_weierstrassP_qExpansion_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_weierstrassP_torsion_qExpansion_package
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ lemma norm_qN (N : ℕ) (τ : ℂ) : ‖qN N τ‖ = Real.exp (-(2 * π * τ.im 
   rw [qN, Complex.norm_exp]
   congr 1
   rw [show 2 * (π : ℂ) * I * τ / N = (2 * π * I * τ) / (N : ℕ) from rfl, Complex.div_natCast_re]
-  simp [mul_comm]
+  simp
   ring
 
 lemma norm_zetaN (N : ℕ) : ‖zetaN N‖ = 1 := by
@@ -234,7 +239,7 @@ lemma discriminant_eq_smul_eCubeSubESq :
   ext z
   have h := discriminant_eq_E₄_cube_sub_E₆_sq z
   simp only [Pi.smul_apply, eCubeSubESq, ModularForm.coe_sub, Pi.sub_apply,
-    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply, smul_eq_mul]
+    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply]
   rw [h]
   ring
 
@@ -450,7 +455,7 @@ lemma finite_wpMonExp_fiber {N a₁ : ℕ} (ha₁ : a₁ < N) (n : ℕ) :
       · have : 1 ≤ a₁ := Nat.pos_of_ne_zero h
         nlinarith
     refine ⟨Sum.inr (Sum.inl ⟨m, by omega⟩), ?_⟩
-    simp [φ, PNat.coe_toPNat']
+    simp [φ]
   · obtain ⟨hc, hm⟩ := le_wpMonExp_tail ha₁ (c, m) i
     dsimp only at hc hm
     rw [hi] at hc hm
@@ -724,7 +729,7 @@ theorem wpQCoeff_of_lt {N a₁ : ℕ} (ha₁ : a₁ < N) (a₂ : ℕ) {n : ℕ} 
         · have hE : wpMonExp N a₁ (Sum.inr (Sum.inl m₁)) ≠ n := by
             simp only [wpMonExp, ha, if_false]
             exact fun h ↦ hd ⟨m₁, h.symm⟩
-          simp [wpFib, hE, ha, hd]
+          simp [wpFib, hE, hd]
       · intro m hm
         have hE : wpMonExp N a₁ (Sum.inr (Sum.inl m)) ≠ n := by
           simp only [wpMonExp, ha, if_false]
@@ -1057,14 +1062,14 @@ lemma ringHom_wpMonCoeffK {N : ℕ} (hN : N ≠ 0) (φ : kN N →+* ℂ) {s : �
     · have e : wpMonCoeffK N a₁ a₂ (Sum.inr (Sum.inr (p, 0))) =
           ⟨((p.2 : ℕ) : ℂ), natCast_mem_kN N _⟩ * ⟨zetaN N ^ (a₂ * p.2), zetaN_pow_mem_kN N _⟩ :=
         Subtype.ext (by simp [wpMonCoeffK, wpMonCoeff])
-      simp only [Fin.zero_eta, Fin.isValue]
+      simp only [Fin.zero_eta]
       rw [e, map_mul, hnat, hpow, hexp]
       simp [wpMonCoeff]
     · have e : wpMonCoeffK N a₁ a₂ (Sum.inr (Sum.inr (p, 1))) =
           ⟨((p.2 : ℕ) : ℂ), natCast_mem_kN N _⟩ *
             ⟨(zetaN N)⁻¹ ^ (a₂ * p.2), zetaN_inv_pow_mem_kN N _⟩ :=
         Subtype.ext (by simp [wpMonCoeffK, wpMonCoeff])
-      simp only [Fin.mk_one, Fin.isValue]
+      simp only [Fin.mk_one]
       rw [e, map_mul, hnat, hinvpow, hexpinv]
       simp [wpMonCoeff]
     · have e : wpMonCoeffK N a₁ a₂ (Sum.inr (Sum.inr (p, 2))) =
@@ -1111,7 +1116,7 @@ private theorem _root_.WLightR2.ModularFormClass.qExpansion_coeff_width {F : Typ
     (h1 : (1 : ℝ) ∈ Γ.strictPeriods) {N : ℕ} (hN : N ≠ 0) (n : ℕ) :
     (qExpansion N f).coeff n = if N ∣ n then (qExpansion 1 f).coeff (n / N) else 0 := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Γ.isCusp_of_mem_strictPeriods one_pos h1⟩
-  exact WLightR2.qExpansion_coeff_width f hN (by simpa using periodic_comp_ofComplex f h1)
+  exact WLightR2.qExpansion_coeff_width f hN (periodic_comp_ofComplex f h1)
     (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) n
 
 end ModularFormClass
@@ -1200,7 +1205,7 @@ theorem solution (N : ℕ) (hN : N ≠ 0) (L : ℍ → PeriodPair)
         (qExpansion_wpNorm_coeff ha₁ hsa₂ h0' n).symm
   ·
     intro f hper hhol hbd n
-    exact qExpansion_coeff_width f hN (by simpa using hper) hhol hbd n
+    exact qExpansion_coeff_width f hN (hper) hhol hbd n
   ·
     exact ratCoeff_E (by norm_num) (by decide)
   ·

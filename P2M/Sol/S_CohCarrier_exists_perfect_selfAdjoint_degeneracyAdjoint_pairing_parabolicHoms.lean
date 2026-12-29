@@ -1,24 +1,27 @@
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PDPairing
-import Theorems.Thm_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three
-import Theorems.Thm_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
-import Theorems.Thm_ModularCurve_PDPairing_pairZ_nondegenerate_mod
-import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
-import Theorems.Thm_ModularCurve_PDPairing_heckeT0_apply_eq_heckeT_top_apply
-import Theorems.Thm_CohCarrier_isParabolicHom_heckeT_top
-import Theorems.Thm_CohCarrier_jDegL_mem_parabolicHoms
-import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
-import Mathlib.LinearAlgebra.Basis.Bilinear
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.RingTheory.LocalRing.Basic
-import Mathlib.Data.Int.GCD
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PDPairing
+public import Theorems.Thm_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three
+public import Theorems.Thm_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
+public import Theorems.Thm_ModularCurve_PDPairing_pairZ_nondegenerate_mod
+public import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
+public import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
+public import Theorems.Thm_ModularCurve_PDPairing_heckeT0_apply_eq_heckeT_top_apply
+public import Theorems.Thm_CohCarrier_isParabolicHom_heckeT_top
+public import Theorems.Thm_CohCarrier_jDegL_mem_parabolicHoms
+public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
+public import Mathlib.LinearAlgebra.Basis.Bilinear
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.RingTheory.LocalRing.Basic
+public import Mathlib.Data.Int.GCD
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_perfect_selfAdjoint_degeneracyAdjoint_pairing_parabolicHoms
 attribute [-instance] ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper
 attribute [-simp] HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -397,7 +400,7 @@ private theorem wMat_mem (γ : ↥(GammaH M ⊤)) : wMat M (γ : SL(2, ℤ)) (dv
   rw [Gamma0_mem]
   show (((!![(γ : SL(2, ℤ)) 1 1, -((γ : SL(2, ℤ)) 1 0 / M); -((γ : SL(2, ℤ)) 0 1 * M), (γ : SL(2, ℤ)) 0 0]
     : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod M) = 0
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   push_cast
   rw [ZMod.natCast_self, mul_zero, neg_zero]
@@ -405,7 +408,7 @@ private theorem wMat_mem (γ : ↥(GammaH M ⊤)) : wMat M (γ : SL(2, ℤ)) (dv
 private theorem wMat_mul (γ δ : SL(2, ℤ)) (hγ : (M : ℤ) ∣ γ 1 0) (hδ : (M : ℤ) ∣ δ 1 0)
     (hγδ : (M : ℤ) ∣ (γ * δ) 1 0) : wMat M (γ * δ) hγδ = wMat M γ hγ * wMat M δ hδ := by
   have hmul : ∀ i j, (γ * δ) i j = γ i 0 * δ 0 j + γ i 1 * δ 1 j := fun i j => by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have h2 : (γ 1 0 * δ 0 0 + γ 1 1 * δ 1 0) / M = γ 1 0 / M * δ 0 0 + γ 1 1 * (δ 1 0 / M) := by
     rw [Int.add_ediv_of_dvd_right (Dvd.dvd.mul_left hδ _), Int.mul_ediv_assoc _ hδ,
       mul_comm (γ 1 0) (δ 0 0), Int.mul_ediv_assoc _ hγ, mul_comm (δ 0 0)]
@@ -711,13 +714,12 @@ private theorem conjL0_eq_incl_preimage (hNN : N ∣ N * q) (hqq : q ∣ N * q /
     have := congrArg (fun y : ↥(Gamma0 N) => ((y : SL(2, ℤ)) i j)) hγx
     exact this.symm
   have h00 := hent 0 0; have h01 := hent 0 1; have h10 := hent 1 0; have h11' := hent 1 1
-  simp only [conjLowerMat, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h01 h10 h11'
+  simp only [conjLowerMat, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h01 h10 h11'
   show (conjUpperMat q (x : SL(2, ℤ)) (dvd_of_mem_Gamma0HUpper N q ⟨x, h₁⟩)) i j =
     (conjLowerMat 1 (γ : SL(2, ℤ)) (dvd_entry0 N (N * q) 1 hNN h11 γ)) i j
   fin_cases i <;> fin_cases j <;>
     simp only [conjUpperMat, conjLowerMat, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta,
       Fin.isValue, Fin.mk_one, Nat.cast_one, mul_one, Int.ediv_one]
   · exact h00
   · rw [h01, Int.mul_ediv_cancel _ hq0]
@@ -1225,7 +1227,7 @@ private theorem not_dvd_det_toMatrix₂ {ι : Type*} [Fintype ι] [DecidableEq �
     intro x
     rw [← bZ.sum_repr x, map_sum, LinearMap.sum_apply]
     refine Finset.dvd_sum fun i _ => ?_
-    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul]
+    simp only [map_smul, smul_eq_mul]
     exact (hbasis i).mul_left _
   obtain ⟨y', hy'⟩ := hBz y hall
   rw [← Int.cast_smul_eq_zsmul (R := ℤ), Int.cast_id] at hy'
@@ -1303,7 +1305,7 @@ private theorem pairZ_eq_cU_mul_BU (x y : Lz0 M) : pairZ M x y = cU * BU M x y :
 private theorem BU_nondeg_right (p : ℕ) (hp : p.Prime) (h35 : p = 3 ∨ 5 ≤ p) (y : Lz0 M)
     (hy : ∀ x, (p : ℤ) ∣ BU M x y) : ∃ y', y = (p : ℤ) • y' := by
   rcases h35 with rfl | h5
-  · exact BU_mod_three_right M y (by simpa using hy)
+  · exact BU_mod_three_right M y (hy)
   · exact (pairZ_nondegenerate_mod M p hp h5).2 y fun x => by
       rw [pairZ_eq_cU_mul_BU]
       exact Dvd.dvd.mul_left (hy x) cU

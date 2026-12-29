@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC_residue_mul_eq
 
 set_option linter.unusedSectionVars false
@@ -43,11 +48,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [HahnSeries.coeff_zero] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [HahnSeries.coeff_zero]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -130,7 +135,7 @@ theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 def Lam (κ : ℤ) : Set (PowerSeries ℤ) :=
   {p | ∃ f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) κ, IsIntegralQExp f p}
@@ -284,7 +289,7 @@ theorem coeffEmb_intSeriesC (p : PowerSeries ℤ) : coeffEmb L (intSeriesC ℚ p
   rw [coeffEmb, intSeriesC, coeffMap_ofPowerSeries, intSeriesC]
   congr 1
   ext n
-  simp [PowerSeries.coeff_map]
+  simp
 
 theorem coeffEmb_injective : Function.Injective (coeffEmb L) := by
   intro x y h

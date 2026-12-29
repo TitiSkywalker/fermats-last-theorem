@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_constant_and_rootsOfUnity_models_of_rank
 
 open TensorProduct
@@ -22,7 +28,7 @@ lemma e_mul_e (i j : ι) : e R ι i * e R ι j = if i = j then e R ι i else 0 :
   by_cases h : i = j
   · subst h
     by_cases hk : k = i <;> simp [hk]
-  · simp only [Pi.mul_apply, Pi.single_apply, if_neg h, Pi.zero_apply]
+  · simp only [Pi.mul_apply, if_neg h, Pi.zero_apply]
     by_cases hk : k = i
     · subst hk; simp [h]
     · simp [hk]
@@ -66,8 +72,7 @@ lemma comulLin_mul (f g : ι → R) :
   have key : (LinearMap.mul R (ι → R)).compr₂ (comulLin R ι)
       = (LinearMap.mul R ((ι → R) ⊗[R] (ι → R))).compl₁₂ (comulLin R ι) (comulLin R ι) := by
     refine (Pi.basisFun R ι).ext fun a => (Pi.basisFun R ι).ext fun b => ?_
-    simp only [LinearMap.compr₂_apply, LinearMap.mul_apply', LinearMap.compl₁₂_apply,
-      Pi.basisFun_apply]
+    simp only [LinearMap.compr₂_apply, LinearMap.mul_apply', Pi.basisFun_apply]
     exact comulLin_mul_e R ι a b
   exact congr($key f g)
 
@@ -113,13 +118,13 @@ lemma lTensor_counit_e (g : ι) :
     AlgHom.id_apply, counit_e, sub_eq_zero, TensorProduct.tmul_ite]
   simp_rw [show ∀ a : ι, (g = a) = (a = g) from fun a => propext eq_comm]
   rw [Finset.sum_ite_eq' Finset.univ g, if_pos (Finset.mem_univ _)]
-  simp [Algebra.TensorProduct.rid_symm_apply]
+  simp
 
 lemma algHom_ext_e {B : Type*} [Semiring B] [Algebra R B] {φ ψ : (ι → R) →ₐ[R] B}
     (h : ∀ g, φ (e R ι g) = ψ (e R ι g)) : φ = ψ := by
   apply AlgHom.toLinearMap_injective
   refine (Pi.basisFun R ι).ext fun g => ?_
-  simpa [Pi.basisFun_apply] using h g
+  simpa using h g
 
 @[reducible] noncomputable def constBialgebra : Bialgebra R (ι → R) :=
   Bialgebra.ofAlgHom (comulAlgHom R ι) (counitAlgHom R ι)
@@ -131,7 +136,7 @@ noncomputable def antipodeLin : (ι → R) →ₗ[R] (ι → R) := LinearMap.fun
 
 lemma antipodeLin_e (a : ι) : antipodeLin R ι (e R ι a) = e R ι (-a) := by
   ext i
-  simp [antipodeLin, LinearMap.funLeft_apply, Pi.single_apply, neg_eq_iff_eq_neg]
+  simp [antipodeLin, Pi.single_apply, neg_eq_iff_eq_neg]
 
 lemma sum_e_neg : ∑ a, e R ι (-a) = 1 := by
   rw [← sum_e R ι]
@@ -178,7 +183,7 @@ noncomputable def evalPoint (L : Type*) [CommRing L] [Algebra R L] (i : ι) : (�
 lemma evalPoint_e (L : Type*) [CommRing L] [Algebra R L] (i g : ι) :
     evalPoint R ι L i (e R ι g) = if g = i then 1 else 0 := by
   simp only [evalPoint, AlgHom.coe_comp, Function.comp_apply, Pi.evalAlgHom_apply,
-    Pi.single_apply, Algebra.ofId_apply]
+    Algebra.ofId_apply]
   split_ifs <;> simp_all
 
 lemma evalPoint_bijective (L : Type*) [Field L] [Algebra R L] :
@@ -312,7 +317,7 @@ lemma ofQuot_xbar : ofQuot q R (xbar q R) = gen q R := by
 
 lemma toQuot_single (a : Multiplicative (ZMod q)) :
     toQuot q R (MonoidAlgebra.single a 1) = xbar q R ^ (Multiplicative.toAdd a).val := by
-  simp [toQuot, MonoidAlgebra.lift_single, powHom_apply]
+  simp [toQuot, powHom_apply]
 
 open Polynomial in
 

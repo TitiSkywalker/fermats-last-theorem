@@ -1,13 +1,18 @@
-import Definitions.Def_ModularCurve_JZeroNaiveHeight
-import Mathlib.NumberTheory.Height.Projectivization
-import Mathlib.Order.Northcott
-import Theorems.Thm_northcott_projMulHeight_numberField
-import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_symVec_mem_of_stable
-import Theorems.Thm_ModularCurve_JZero_exists_galoisStable_rep
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_JZeroNaiveHeight
+public import Mathlib.NumberTheory.Height.Projectivization
+public import Mathlib.Order.Northcott
+public import Theorems.Thm_northcott_projMulHeight_numberField
+public import Theorems.Thm_ModularCurve_jCoordinate_spec_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_symVec_mem_of_stable
+public import Theorems.Thm_ModularCurve_JZero_exists_galoisStable_rep
+import all Mathlib.NumberTheory.Height.Projectivization
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_naiveHeight_northcott
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.jqNModC_one ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong
@@ -69,20 +74,20 @@ private theorem IsNormalized.eq_of_smul {m : ℕ} {w w' : Fin m → E} (hw : IsN
     exact one_ne_zero hzero
   · subst heq
     have ht : t = 1 := by
-      have hti : w i = t * w' i := by rw [← h]; simp [smul_eq_mul]
+      have hti : w i = t * w' i := by rw [← h]; simp
       rw [hi1, hi'1, mul_one] at hti
       exact hti.symm
     funext j
-    have htj : w j = t * w' j := by rw [← h]; simp [smul_eq_mul]
+    have htj : w j = t * w' j := by rw [← h]; simp
     rw [htj, ht, one_mul]
   · exfalso
     have ht : t = 0 := by
-      have hti : w i' = t * w' i' := by rw [← h]; simp [smul_eq_mul]
+      have hti : w i' = t * w' i' := by rw [← h]; simp
       rw [hi0 i' hgt, hi'1, mul_one] at hti
       exact hti.symm
     have hzero : w i = 0 := by
       rw [← h]
-      simp [smul_eq_mul, ht]
+      simp [ht]
     rw [hi1] at hzero
     exact one_ne_zero hzero
 
@@ -120,7 +125,7 @@ private theorem finite_isNormalized_mulHeight_le {E' : Type*} [Field E']
   · refine Set.Finite.subset (hN.finite_le R) ?_
     rintro x ⟨w, ⟨hwn, hwH⟩, rfl⟩
     have hw0 : w ≠ 0 := hwn.ne_zero
-    simp only [Set.mem_setOf_eq, dif_neg hw0, Projectivization.mulHeight_mk hw0]
+    simp only [dif_neg hw0, Projectivization.mulHeight_mk hw0]
     exact hwH
   · rintro w₁ ⟨hw₁n, -⟩ w₂ ⟨hw₂n, -⟩ hEq
     simp only [dif_neg hw₁n.ne_zero, dif_neg hw₂n.ne_zero] at hEq

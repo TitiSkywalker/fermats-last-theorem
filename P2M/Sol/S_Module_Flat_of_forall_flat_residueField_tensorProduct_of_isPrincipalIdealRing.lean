@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsSMulRegular_tensorProduct_of_flat_quotSMulTop
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsSMulRegular_tensorProduct_of_flat_quotSMulTop
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_of_forall_flat_residueField_tensorProduct_of_isPrincipalIdealRing
 
 set_option autoImplicit false
@@ -166,7 +171,7 @@ theorem flat_quotSMulTop (t : R) (ht : Prime t) [(Ideal.span {t}).IsPrime]
         have h1 : (Ideal.Quotient.mk (Ideal.span {t'}) a) • (Ideal.Quotient.mk (Ideal.span {t''}) b)
             = Ideal.Quotient.mk (Ideal.span {t''}) (a • b) := by
           rw [Algebra.smul_def, RingHom.algebraMap_toAlgebra, quotMap_mk, ← map_mul, ← Algebra.smul_def]
-        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe, RingHom.id_apply]
+        simp only [AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe]
         rw [h1, hE₀, hE₀]
         rfl }
   exact Module.Flat.of_linearEquiv E.symm

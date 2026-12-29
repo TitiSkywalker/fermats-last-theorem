@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_restrictAlong_pt_heckeAlphaBar
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_restrictAlong_pt_heckeBetaBar
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_two_mul_ramification_eq_card_stabilizer
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_pt_eq_pt_iff
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_pt_eq_of_mem
-import Theorems.Thm_ModularCurve_exists_complexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularCurve_realize_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularCurve_HeckeOperator
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_restrictAlong_pt_heckeAlphaBar
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_restrictAlong_pt_heckeBetaBar
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_two_mul_ramification_eq_card_stabilizer
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_pt_eq_pt_iff
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_pt_eq_of_mem
+public import Theorems.Thm_ModularCurve_exists_complexPlaceDictionary
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_heckeDivBar_single_pt
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄ ModularCurve.ProjectiveLine.map_mk ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero
@@ -444,7 +447,7 @@ theorem sl_denom_ne_zero (g : SL(2, ℤ)) (z : ℍ) :
     ((g 1 0 : ℤ) : ℂ) * (z : ℂ) + ((g 1 1 : ℤ) : ℂ) ≠ 0 := by
   have := UpperHalfPlane.denom_ne_zero (g : GL (Fin 2) ℝ) z
   rw [UpperHalfPlane.denom] at this
-  simpa using this
+  exact this
 
 theorem heckeConjSL_smul (h : HeckeEis.heckeUpper N ℓ) (v : ℍ) :
     (HeckeEis.heckeConjSL N ℓ h) • v =
@@ -467,7 +470,7 @@ theorem heckeConjSL_smul (h : HeckeEis.heckeUpper N ℓ) (v : ℍ) :
       (((h : CongruenceSubgroup.Gamma0 N) : SL(2, ℤ)) : GL (Fin 2) ℝ)
       (ModularForm.heckeDiagMatrix ℓ • v)
     rw [UpperHalfPlane.denom, ModularForm.coe_heckeDiagMatrix_smul (hℓ0 ℓ)] at this
-    simpa using this
+    exact this
   push_cast
   field_simp
   ring
@@ -509,7 +512,7 @@ theorem comp_aeval_toRingHom {A B : Type*} [CommRing A] [CommRing B] [Algebra �
     f.comp (Polynomial.aeval (R := ℤ) y).toRingHom =
       (Polynomial.aeval (R := ℤ) (f y)).toRingHom := by
   apply Polynomial.ringHom_ext
-  · intro a; simp [eq_intCast]
+  · intro a; simp
   · simp
 
 theorem aeval_mem_of_mem {A : Type*} [CommRing A] [Algebra ℤ A] {S : Type*} [SetLike S A]
@@ -585,13 +588,13 @@ theorem qL_ne_zero {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods N)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
+  simpa using h
 
 omit [NeZero N] in
 theorem H_ne_zero : H N ≠ 0 := by
   intro h
   have := congrArg (fun f : ModularForm (CongruenceSubgroup.Gamma0 N) 12 => (f : ℍ → ℂ) I) h
-  exact H_apply_ne_zero N I (by simpa using this)
+  exact H_apply_ne_zero N I (this)
 
 omit [NeZero N] in
 theorem qL_G : qL N (G N) =
@@ -827,8 +830,7 @@ theorem solution
       ∑ i ∈ idxSet N ℓ, Finsupp.single (D.pt (w' i)) 1 := by
     rw [idxSet, Finset.sum_filter, Fintype.sum_option, Finset.sum_range]
     have hnone : D.pt (w' none) = D.pt (dg • τ) := D.pt_smul _ _
-    simp only [Option.isSome_none, Option.isSome_some, Bool.false_eq_true, false_or, true_or,
-      if_true, hnone]
+    simp only [Option.isSome_none, Option.isSome_some, Bool.false_eq_true, false_or, if_true, hnone]
     rw [add_comm]
     congr 1
     split_ifs <;> simp_all

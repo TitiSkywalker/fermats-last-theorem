@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
-import Theorems.Thm_ModularCurve_exists_exp_eq_of_invariant_ne_zero_isParabolicHom
-import Theorems.Thm_ModularCurve_integral_dbar_mul_cuspForm_gammaFundamentalSet_eq_sidePairing
-import Theorems.Thm_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental_periodAlongOf
-import Theorems.Thm_FLT_Gamma0FundamentalSet_tendsto_integral_mul_smoothedFundamental
-import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
-import Theorems.Thm_ModularCurve_exists_mem_periodLatticeOf_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_Complex_integral_logDeriv_wedge_add_finsum_eq_integral_dbarLogDeriv
+public import Theorems.Thm_ModularCurve_exists_exp_eq_of_invariant_ne_zero_isParabolicHom
+public import Theorems.Thm_ModularCurve_integral_dbar_mul_cuspForm_gammaFundamentalSet_eq_sidePairing
+public import Theorems.Thm_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental_periodAlongOf
+public import Theorems.Thm_FLT_Gamma0FundamentalSet_tendsto_integral_mul_smoothedFundamental
+public import Theorems.Thm_ModularCurve_exists_mem_periodLatticeOf_eq_sum_intCast_mul_edgeIntegral_of_isParabolicHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mem_periodLatticeOf_tendsto_windingPairing_smoothedFundamental
 attribute [-instance] FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -105,7 +107,7 @@ theorem im_smul_le_max (σ : SL(2, ℤ)) (τ : ℍ) : (σ • τ).im ≤ max τ.
         simp
       have hre := mul_self_nonneg ((((σ 1 0 : ℤ) : ℂ) * τ + ((σ 1 1 : ℤ) : ℂ)).re)
       rw [him]
-      nlinarith [sq_nonneg τ.im, mul_nonneg (sub_nonneg.2 hc2) (sq_nonneg τ.im)]
+      linarith [sq_nonneg τ.im, mul_nonneg (sub_nonneg.2 hc2) (sq_nonneg τ.im)]
     calc τ.im / Complex.normSq (denom (σ : GL (Fin 2) ℝ) τ) ≤ τ.im / τ.im ^ 2 :=
           div_le_div_of_nonneg_left hy.le (pow_pos hy 2) hns
       _ = τ.im⁻¹ := by field_simp
@@ -452,7 +454,7 @@ variable {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex]
 theorem g_smul (g : CuspForm Γ 2) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (τ : ℍ) :
     g (γ • τ) = denom (γ : GL (Fin 2) ℝ) τ ^ 2 * g τ := by
   have := SlashInvariantForm.slash_action_eqn_SL'' g hγ τ
-  simpa using this
+  exact this
 
 def Pd (L : ℂ → ℂ) (g : CuspForm Γ 2) (τ : ℍ) : ℂ :=
   dbar L τ * g τ * ((τ.im : ℂ) ^ 2)
@@ -732,8 +734,7 @@ theorem main (hneg : (-1 : SL(2, ℤ)) ∈ Γ) (Φ : ℂ → ℂ) (S : Finset �
       have hfL : fderiv ℝ Φ₀ z = Φ₀ z • fderiv ℝ L z := by
         rw [(hLd τ).fderiv, smul_smul, mul_inv_cancel₀ hΦ₀z, one_smul]
       have hdb : dbar Φ z = Φ₀ z * dbar V z + V z * (Φ₀ z * dbar L z) := by
-        simp only [dbar, hfd, hfL, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-          smul_eq_mul]
+        simp only [dbar, hfd, hfL, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply]
         ring
       rw [hdb, hΦz]
       field_simp

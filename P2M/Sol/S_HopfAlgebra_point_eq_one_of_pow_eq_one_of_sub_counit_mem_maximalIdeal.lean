@@ -1,11 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Filtration
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_prime_pow_eq_one_of_sub_counit_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
 
 namespace F2BDEngine

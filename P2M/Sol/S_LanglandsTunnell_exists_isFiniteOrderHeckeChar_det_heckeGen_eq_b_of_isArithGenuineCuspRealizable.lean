@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_NumberField_denseRange_algebraMap_adicCompletion_pi_prod_infinitePlace_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isFiniteOrderHeckeChar_det_heckeGen_eq_b_of_isArithGenuineCuspRealizable
 
 set_option autoImplicit false
@@ -110,7 +114,7 @@ private theorem IsLevelUnitIdele.inv {𝔣 : Ideal (𝓞 F)} {u : (AdeleRing (�
     IsLevelUnitIdele 𝔣 u⁻¹ := by
   refine ⟨?_, fun v => ?_⟩
   · have h := congrArg (fun a : AdeleRing (𝓞 F) F => (adeleArch (𝓞 F) F) a) u.inv_mul
-    simp only [map_mul, map_one, adeleArch_apply, hu.1, mul_one] at h
+    simp only [map_mul, adeleArch_apply, hu.1, mul_one] at h
     exact h
   · obtain ⟨hv1, hv2⟩ := hu.2 v
     have hprod := snd_inv_apply u v

@@ -1,6 +1,11 @@
-import Theorems.Thm_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import P2M.Util
+module
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_eq_zero_of_prime_smul_eq_zero_of_isNode
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_psiSq_ne_zero_of_nodal
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -228,14 +233,14 @@ theorem exists_nonsingular [IsAlgClosed K] (W : WeierstrassCurve K) (hc₄ : W.c
             rw [this, hb, h3]; ring
           have := congrArg (fun q : K[X] => q.coeff 1) h0
           simp only [hR, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X_one, coeff_C, coeff_zero,
-            Nat.one_ne_zero, if_false, mul_one, add_zero] at this
+            if_false, mul_one, add_zero] at this
           norm_num at this
           exact hb₂ this
         · have h6 : (6 : K) ≠ 0 := by
             have : (6 : K) = 2 * 3 := by norm_num
             rw [this]; exact mul_ne_zero h2 h3
           have := congrArg (fun q : K[X] => q.coeff 2) h0
-          simp only [hR, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C, coeff_zero,
+          simp only [hR, coeff_add, coeff_C_mul, coeff_X, coeff_C, coeff_zero,
             if_true, mul_one] at this
           norm_num at this
           exact h6 this

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_WeierstrassCurve_FullKernelQuotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_WeierstrassCurve_FullKernelQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_fullKernelQuotient_j_eq_zero_of_j_eq_zero_of_ringChar
 
 p2m_open "Polynomial ModularCurve WeierstrassCurve P2MW.S_WeierstrassCurve_fullKernelQuotient_j_eq_zero_of_j_eq_zero_of_ringChar.WeierstrassCurve WeierstrassCurve.Affine"

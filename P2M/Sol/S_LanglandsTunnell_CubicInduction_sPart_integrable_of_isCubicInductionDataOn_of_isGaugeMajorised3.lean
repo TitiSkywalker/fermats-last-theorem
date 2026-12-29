@@ -1,35 +1,31 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdelicFourier_integrable_mul_of_continuous_of_decay_of_isLocallyConstant
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_exists_forall_integrable_norm_mul_ideleNorm_rpow_of_valuation_of_prod_norm_pow_mul_le
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Theorems.Thm_ZLattice_summable_and_tsum_inv_norm_pow_le_of_separated
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_NumberField_AdelicFourier_integrable_mul_of_continuous_of_decay_of_isLocallyConstant
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_exists_forall_integrable_norm_mul_ideleNorm_rpow_of_valuation_of_prod_norm_pow_mul_le
+public import Theorems.Thm_ZLattice_summable_and_tsum_inv_norm_pow_le_of_separated
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_NumberField_AdelicHaar_exists_lintegral_adelicGLHaar_eq_mul_lintegral_iwasawa
+public import Definitions.Def_LanglandsTunnell_CubicInduction_DataOn
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_sPart_integrable_of_isCubicInductionDataOn_of_isGaugeMajorised3
@@ -65,7 +61,7 @@ private theorem archRoots_diag (k : GL (Fin 3) L) (c : L)
   have h2 : minorEucl k = 1 := by
     simp [minorEucl, bottomMinor, hk]
   have h3 : detSize k = ‖c‖ := by
-    simp [detSize, hk, Matrix.det_diagonal, Fin.prod_univ_three]
+    simp [detSize, hk, Fin.prod_univ_three]
   rw [h1, h2, h3]
   norm_num
 
@@ -77,7 +73,7 @@ private theorem finRoots_diag (k : GL (Fin 3) L) (c : L)
   have h2 : minorSup k = 1 := by
     simp [minorSup, bottomMinor, hk]
   have h3 : detSize k = ‖c‖ := by
-    simp [detSize, hk, Matrix.det_diagonal, Fin.prod_univ_three]
+    simp [detSize, hk, Fin.prod_univ_three]
   rw [h1, h2, h3]
   norm_num
 
@@ -101,7 +97,7 @@ private theorem coe_componentAt3_torusPoint (v : HeightOneSpectrum (𝓞 F)) (x 
   change (AdelicLevel.finAdeleEval (𝓞 F) F v) (AdelicLevel.adeleFin (𝓞 F) F
       (((torusPoint x : AdelicGL 3 (𝓞 F) F) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 F) F)) i j)) =
     Matrix.diagonal ![ideleFinComponent v x, 1, 1] i j
-  fin_cases i <;> fin_cases j <;> simp [torusPoint, embedMat2]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem coe_archPlaceComponent3_torusPoint (w : InfinitePlace F) (x : (AdeleRing (𝓞 F) F)ˣ) :
     ((archPlaceComponent3 F w (torusPoint x) : GL (Fin 3) w.Completion) :
@@ -193,7 +189,7 @@ private theorem coe_componentAt3_pairPoint (v : HeightOneSpectrum (𝓞 F)) (x :
       !![ideleFinComponent v x, 0, 0; adeleFinComponent v u, 1, 0; 0, 0, 1] := by
   rw [pairPoint, map_mul, Units.val_mul, coe_componentAt3_torusPoint, coe_componentAt3_lowerUnipotent21]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_apply]
 
 private theorem coe_archPlaceComponent3_pairPoint (w : InfinitePlace F) (x : (AdeleRing (𝓞 F) F)ˣ)
     (u : AdeleRing (𝓞 F) F) :
@@ -203,7 +199,7 @@ private theorem coe_archPlaceComponent3_pairPoint (w : InfinitePlace F) (x : (Ad
   rw [pairPoint, map_mul, Units.val_mul, coe_archPlaceComponent3_torusPoint,
     coe_archPlaceComponent3_lowerUnipotent21]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_apply]
 
 section PairSizes
 
@@ -586,7 +582,7 @@ private theorem mem_scaledIntegral_of_forall (T : Finset (HeightOneSpectrum (�
     (hT : ∀ v ∈ T, Valued.v (y v) ≤ Valued.v (c v : v.adicCompletion F))
     (hT' : ∀ v, v ∉ T → Valued.v (y v) ≤ 1) : y ∈ scaledIntegral (scalingUnit T c) := by
   classical
-  simp only [scaledIntegral, Set.mem_preimage, AdelicLevel.integralFiniteAdeles, Set.mem_setOf_eq]
+  simp only [scaledIntegral, Set.mem_preimage, Set.mem_setOf_eq]
   intro v
   rw [AdelicLevel.coe_mul_apply, HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 F) F v, map_mul,
     valued_inv_scalingUnit_apply]
@@ -657,7 +653,7 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A]
 private theorem continuous_embedMat2 :
     Continuous (embedMat2 : Matrix (Fin 2) (Fin 2) A → Matrix (Fin 3) (Fin 3) A) :=
   continuous_matrix fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [embedMat2] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact continuous_apply_apply _ _
@@ -1333,9 +1329,9 @@ private theorem exists_forall_integrable_joint (W : AdelicGL 3 (𝓞 ℚ) ℚ �
     have hoff : ∀ u : AdeleRing (𝓞 ℚ) ℚ, ¬ InRootLevel ℚ T B' (pairPoint b u) := by
       intro u hlev
       by_cases hvT : v ∈ T
-      · simp only [hvT, if_true] at hv'
+      · simp only [hvT] at hv'
         exact absurd (norm_ideleFinComponent_le_of_inRootLevel T B' b u hlev v hvT) (not_le.2 (hm v _ hv'))
-      · simp only [hvT, if_false] at hv'
+      · simp only [hvT] at hv'
         exact absurd (norm_ideleFinComponent_le_one_of_inRootLevel T B' b u hlev v hvT)
           (not_le.2 (one_lt_norm_of_exp_zero_lt v hv'))
     have hU : U b = 0 := by
@@ -1523,7 +1519,7 @@ private theorem exists_forall_integrable_torus (V : AdelicGL 3 (𝓞 ℚ) ℚ �
     by_cases hvT : v ∈ T
     · simp only [hvT, if_true] at hv'
       exact not_inRootLevel_torusPoint_of_lt hvT (hn v _ hv')
-    · simp only [hvT, if_false] at hv'
+    · simp only [hvT] at hv'
       exact not_inRootLevel_torusPoint_of_one_lt hvT (one_lt_norm_of_exp_zero_lt v hv')
   have hdec : ∀ m : InfinitePlace ℚ → ℕ, ∃ C : ℝ, ∀ b : (AdeleRing (𝓞 ℚ) ℚ)ˣ,
       (∏ w : InfinitePlace ℚ, ‖((b : AdeleRing (𝓞 ℚ) ℚ).1 w)‖ ^ m w) * ‖V (torusPoint b)‖
@@ -1799,7 +1795,7 @@ private theorem sqrt_le_two_max3 {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz
   have h3 : z ≤ max (max x y) z := le_max_right _ _
   rw [Real.sqrt_le_iff]
   constructor
-  · nlinarith [hx, h1]
+  · linarith [hx, h1]
   · nlinarith [hx, hy, hz, h1, h2, h3]
 
 private theorem lastRowSup_le_lastRowEucl (k : GL (Fin 3) L) : lastRowSup k ≤ lastRowEucl k :=
@@ -1920,7 +1916,7 @@ private theorem one_le_translateConst (n : GL (Fin 3) L) : 1 ≤ translateConst 
   have hA : (0 : ℝ) ≤ 108 * entryBound (n⁻¹) * entryBound n ^ 4 * (1 + detSize (n⁻¹)) := by positivity
   have hB : (1 : ℝ) ≤ entryBound (n⁻¹) ^ 2 * entryBound n ^ 2 :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ h2) (one_le_pow₀ h1)
-  nlinarith [hA, hB]
+  linarith [hA, hB]
 
 private theorem size_bounds (k n : GL (Fin 3) L) :
     detSize k = detSize (k * n) * detSize (n⁻¹) ∧
@@ -1950,7 +1946,7 @@ private theorem root₁_sup_le (k n : GL (Fin 3) L) :
     unfold translateConst
     have hA : (0 : ℝ) ≤ 108 * entryBound (n⁻¹) * entryBound n ^ 4 := by positivity
     have hB : (0 : ℝ) ≤ 54 * entryBound (n⁻¹) ^ 2 * entryBound n ^ 2 := by positivity
-    nlinarith [hA, hB]
+    linarith [hA, hB]
   have hratio : 0 ≤ detSize (k * n) * lastRowSup (k * n) / minorSup (k * n) ^ 2 := by positivity
   calc detSize k * lastRowSup k / minorSup k ^ 2
       ≤ (108 * entryBound (n⁻¹) * entryBound n ^ 4 * detSize (n⁻¹)) *
@@ -2591,7 +2587,7 @@ private theorem comboEucl_le_comboSum (k : GL (Fin 3) L) (c d : L) : comboEucl k
   have hb0 : 0 ≤ b := norm_nonneg _
   have he0 : 0 ≤ e := norm_nonneg _
   calc Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) ≤ Real.sqrt ((a + b + e) ^ 2) :=
-        Real.sqrt_le_sqrt (by nlinarith [mul_nonneg ha0 hb0, mul_nonneg ha0 he0, mul_nonneg hb0 he0])
+        Real.sqrt_le_sqrt (by linarith [mul_nonneg ha0 hb0, mul_nonneg ha0 he0, mul_nonneg hb0 he0])
     _ = a + b + e := Real.sqrt_sq (by positivity)
 
 private theorem comboSum_le_three_mul_comboEucl (k : GL (Fin 3) L) (c d : L) :
@@ -2605,13 +2601,13 @@ private theorem comboSum_le_three_mul_comboEucl (k : GL (Fin 3) L) (c d : L) :
   have he0 : 0 ≤ e := norm_nonneg _
   have hs : a ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) :=
     calc a = Real.sqrt (a ^ 2) := (Real.sqrt_sq ha0).symm
-      _ ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg b, sq_nonneg e])
+      _ ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg b, sq_nonneg e])
   have hsb : b ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) :=
     calc b = Real.sqrt (b ^ 2) := (Real.sqrt_sq hb0).symm
-      _ ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg a, sq_nonneg e])
+      _ ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg a, sq_nonneg e])
   have hse : e ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) :=
     calc e = Real.sqrt (e ^ 2) := (Real.sqrt_sq he0).symm
-      _ ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg a, sq_nonneg b])
+      _ ≤ Real.sqrt (a ^ 2 + b ^ 2 + e ^ 2) := Real.sqrt_le_sqrt (by linarith [sq_nonneg a, sq_nonneg b])
   linarith
 
 private theorem comboSum_le_max_mul_minorMass (k : GL (Fin 3) L) (c d : L) :
@@ -2724,11 +2720,11 @@ private theorem one_le_matrixSupSize (k : GL (Fin 3) L) : (1 : ℝ) ≤ ((matrix
   have hlt' : ((matrixSupSize k : NNReal) : ℝ) < 1 := not_le.mp hlt
   set S : ℝ := ((matrixSupSize k : NNReal) : ℝ) with hS
   have h3 : S ^ 3 < 1 := by
-    nlinarith [mul_nonneg (mul_nonneg hS0 hS0) (sub_nonneg.mpr hlt'.le), mul_nonneg hS0 (sub_nonneg.mpr hlt'.le)]
+    linarith [mul_nonneg (mul_nonneg hS0 hS0) (sub_nonneg.mpr hlt'.le), mul_nonneg hS0 (sub_nonneg.mpr hlt'.le)]
   have h4 : ‖((k⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L).det‖ * ‖(k : Matrix (Fin 3) (Fin 3) L).det‖ ≤
       S ^ 3 * S ^ 3 :=
     mul_le_mul h2 h1 (norm_nonneg _) (pow_nonneg hS0 3)
-  nlinarith [mul_nonneg (pow_nonneg hS0 3) (sub_nonneg.mpr h3.le)]
+  linarith [mul_nonneg (pow_nonneg hS0 3) (sub_nonneg.mpr h3.le)]
 
 private theorem inv_detSize_le_matrixSupSize_pow_three (k : GL (Fin 3) L) :
     (detSize k)⁻¹ ≤ ((matrixSupSize k : NNReal) : ℝ) ^ 3 := by
@@ -2921,14 +2917,14 @@ private theorem det_archPoint_globalPoints (w : InfinitePlace F) (γ : GL (Fin 2
 private theorem prod_norm_embArch_mul_finprod_norm_embFin (x : F) (hx : x ≠ 0) :
     (∏ w : InfinitePlace F, ‖embArch F w x‖ ^ w.mult) * ∏ᶠ v : HeightOneSpectrum (𝓞 F), ‖embFin F v x‖ = 1 := by
   have hdet : (Matrix.diagonal ![x, 1] : Matrix (Fin 2) (Fin 2) F).det ≠ 0 := by
-    simp [Matrix.det_diagonal, Fin.prod_univ_two, hx]
+    simp [Fin.prod_univ_two, hx]
   set γ : GL (Fin 2) F := Matrix.GeneralLinearGroup.mkOfDetNeZero _ hdet
   have hval : ((Matrix.GeneralLinearGroup.det (AutomorphicForm.globalPoints (𝓞 F) F γ) :
       (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) = algebraMap F (AdeleRing (𝓞 F) F) x := by
     show ((algebraMap F (AdeleRing (𝓞 F) F)).mapMatrix (Matrix.diagonal ![x, 1])).det = _
     rw [← RingHom.map_det]
     congr 1
-    simp [Matrix.det_diagonal, Fin.prod_univ_two]
+    simp [Matrix.det_diagonal]
   have h2 := NumberField.AdeleRing.distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm F
     (Matrix.GeneralLinearGroup.det (AutomorphicForm.globalPoints (𝓞 F) F γ))
   rw [hval] at h2
@@ -2962,7 +2958,7 @@ private theorem exists_unipotentGL2_mul_eq_of_lastRow_det_eq (P Q : GL (Fin 2) K
     refine ⟨x, Units.ext ?_⟩
     rw [Units.val_mul, AutomorphicForm.unipotentGL2_coe]
     ext r s
-    fin_cases r <;> fin_cases s <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases r <;> fin_cases s <;> simp [Matrix.mul_apply]
     · linear_combination e00
     · linear_combination e01
     · linear_combination -h10
@@ -3354,7 +3350,7 @@ private theorem inv_prod_le_abs_of_forall_norm_le (x : ℚ) (hx : x ≠ 0) (S : 
     (fun v => by
       by_cases hv : v ∈ S
       · simpa [hv] using hxα v
-      · simp only [hv, if_false]
+      · simp only [hv]
         exact (hxα v).trans (hαS v hv))
     (fun v hv => by simp [hv])
     (fun v hv => by simpa [hv] using hαpos v)
@@ -3413,7 +3409,7 @@ private theorem cosetData_le_of_inRootLevel {i : MirabolicIndex ℚ} (hi : InRoo
 private theorem abs_sub_le_norm_sub (i j : MirabolicIndex ℚ) (k : Fin 3) :
     |cosetVec i k - cosetVec j k| ≤ ‖cosetVec i - cosetVec j‖ := by
   have := norm_le_pi_norm (cosetVec i - cosetVec j) k
-  simpa [Real.norm_eq_abs] using this
+  simpa using this
 
 private theorem abs_le_norm (i : MirabolicIndex ℚ) (k : Fin 3) : |cosetVec i k| ≤ ‖cosetVec i‖ := by
   have := norm_le_pi_norm (cosetVec i) k
@@ -3981,8 +3977,8 @@ private theorem abs_gaugeMajorant_le (t : ℕ) (C : ℝ) (i : MirabolicIndex ℚ
     rw [hneg] at hn
     rw [abs_le]
     constructor
-    · nlinarith [mul_nonneg hKp hy, mul_nonneg hKn hy]
-    · nlinarith [mul_nonneg hKp hy, mul_nonneg hKn hy]
+    · linarith [mul_nonneg hKp hy, mul_nonneg hKn hy]
+    · linarith [mul_nonneg hKp hy, mul_nonneg hKn hy]
   · rw [Set.indicator_of_notMem hi, mul_zero]
     unfold gaugeMajorant
     rw [Set.indicator_of_notMem (show mirabolicTranslate i * g ∉ {h | InRootLevel ℚ T B h} from hi), abs_zero]
@@ -4035,7 +4031,7 @@ private theorem lastRowEucl_le_rowNormSum (k : GL (Fin 3) L) : lastRowEucl k ≤
           ‖(k : Matrix (Fin 3) (Fin 3) L) 2 2‖ ^ 2)
         ≤ Real.sqrt ((‖(k : Matrix (Fin 3) (Fin 3) L) 2 0‖ + ‖(k : Matrix (Fin 3) (Fin 3) L) 2 1‖ +
           ‖(k : Matrix (Fin 3) (Fin 3) L) 2 2‖) ^ 2) :=
-        Real.sqrt_le_sqrt (by nlinarith [mul_nonneg ha hb, mul_nonneg hb hc, mul_nonneg ha hc])
+        Real.sqrt_le_sqrt (by linarith [mul_nonneg ha hb, mul_nonneg hb hc, mul_nonneg ha hc])
     _ = _ := Real.sqrt_sq (by positivity)
 
 private theorem norm_six_terms_le {x₁ x₂ x₃ x₄ x₅ x₆ : L} {S : ℝ} (h₁ : ‖x₁‖ ≤ S) (h₂ : ‖x₂‖ ≤ S)
@@ -5034,7 +5030,7 @@ private theorem measurable_finprod_finRoot_iota :
   refine tendsto_atTop_of_eventually_const
     (i₀ := hfin.toFinset.sup fun v => Rat.HeightOneSpectrum.natGenerator v) fun n hn => ?_
   refine (finprod_eq_prod_of_mulSupport_subset _ fun v hv => ?_).symm
-  simp only [S, Set.Finite.coe_toFinset, Set.mem_preimage, Set.mem_Iic]
+  simp only [S, Set.Finite.coe_toFinset, Set.mem_Iic]
   exact (Finset.le_sup (f := fun v => Rat.HeightOneSpectrum.natGenerator v) (hfin.mem_toFinset.2 hv)).trans hn
 
 private theorem measurable_rootSizeProd_iota
@@ -5392,7 +5388,7 @@ private theorem finRoots_diagonal (k : GL (Fin 3) L) (a b : L) (hb : b ≠ 0)
   have h2 : minorSup k = ‖b‖ := by
     simp [minorSup, bottomMinor, hk]
   have h3 : detSize k = ‖a‖ * ‖b‖ := by
-    simp [detSize, hk, Matrix.det_diagonal, Fin.prod_univ_three]
+    simp [detSize, hk, Fin.prod_univ_three]
   have hb' : ‖b‖ ≠ 0 := norm_ne_zero_iff.2 hb
   rw [h1, h2, h3]
   constructor
@@ -5407,7 +5403,7 @@ private theorem archRoots_diagonal (k : GL (Fin 3) L) (a b : L) (hb : b ≠ 0)
   have h2 : minorEucl k = ‖b‖ := by
     simp [minorEucl, bottomMinor, hk, Real.sqrt_sq (norm_nonneg b)]
   have h3 : detSize k = ‖a‖ * ‖b‖ := by
-    simp [detSize, hk, Matrix.det_diagonal, Fin.prod_univ_three]
+    simp [detSize, hk, Fin.prod_univ_three]
   have hb' : ‖b‖ ≠ 0 := norm_ne_zero_iff.2 hb
   rw [h1, h2, h3]
   constructor
@@ -5425,7 +5421,7 @@ private theorem coe_centralScalar_mul_diagOne (u t : (AdeleRing (𝓞 ℚ) ℚ)�
       Matrix.diagonal ![((u * t : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ), (u : AdeleRing (𝓞 ℚ) ℚ)] := by
   ext i j
   change (Matrix.scalar (Fin 2) (u : AdeleRing (𝓞 ℚ) ℚ) * Matrix.diagonal ![(t : AdeleRing (𝓞 ℚ) ℚ), 1]) i j = _
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem coe_finComponent_shell (v : HeightOneSpectrum (𝓞 ℚ)) (u t : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     (AdelicLevel.finComponent (𝓞 ℚ) ℚ v (AdelicLevel.glFin (𝓞 ℚ) ℚ (centralScalar (𝓞 ℚ) ℚ u * AdelicLevel.diagOne t)) :
@@ -5433,7 +5429,7 @@ private theorem coe_finComponent_shell (v : HeightOneSpectrum (𝓞 ℚ)) (u t :
       Matrix.diagonal ![ideleFinComponent v (u * t), ideleFinComponent v u] := by
   ext i j
   simp only [AdelicLevel.finComponent_apply, AdelicLevel.glFin_apply, coe_centralScalar_mul_diagOne]
-  fin_cases i <;> fin_cases j <;> simp [ideleFinComponent, AdelicLevel.finAdeleEval_apply,
+  fin_cases i <;> fin_cases j <;> simp [AdelicLevel.finAdeleEval_apply,
     AdelicLevel.adeleFin_apply] <;> rfl
 
 private theorem coe_archComponent_shell (w : InfinitePlace ℚ) (u t : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
@@ -5442,8 +5438,7 @@ private theorem coe_archComponent_shell (w : InfinitePlace ℚ) (u t : (AdeleRin
       Matrix.diagonal ![ideleArchComponent w (u * t), ideleArchComponent w u] := by
   ext i j
   simp only [AdelicLevel.archComponent_apply, AdelicLevel.glArch_apply, coe_centralScalar_mul_diagOne]
-  fin_cases i <;> fin_cases j <;> simp [ideleArchComponent, AdelicLevel.archEval_apply,
-    AdelicLevel.adeleArch_apply] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [ideleArchComponent, AdelicLevel.adeleArch_apply] <;> rfl
 
 private theorem coe_componentAt3_shellPoint (v : HeightOneSpectrum (𝓞 ℚ)) (u t : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     ((componentAt3 (𝓞 ℚ) ℚ v (shellPoint u t) : GL (Fin 3) (v.adicCompletion ℚ)) :
@@ -5592,7 +5587,7 @@ private theorem det_diagOne
   ext
   rw [Matrix.GeneralLinearGroup.val_det_apply]
   change (Matrix.diagonal ![(t : AdeleRing (𝓞 ℚ) ℚ), 1]).det = _
-  simp [Matrix.det_diagonal, Fin.prod_univ_two]
+  simp [Matrix.det_diagonal]
 
 private theorem detNorm_shell (u t : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (k : AdelicGL2 (𝓞 ℚ) ℚ) :
     detNorm (centralScalar (𝓞 ℚ) ℚ u * AdelicLevel.diagOne t * k) =
@@ -5905,7 +5900,7 @@ private theorem detNorm_globalPoints_mul (γ : GL (Fin 2) ℚ) (g : AdelicGL2 (�
 private theorem rat_unipotentGL2_injective : Function.Injective fun q : ℚ => unipotentGL2 q := by
   intro q q' h
   have h' := congrArg (fun g : GL (Fin 2) ℚ => (g : Matrix (Fin 2) (Fin 2) ℚ) 0 1) h
-  simpa using h'
+  exact h'
 
 private theorem unipotentGL2_neg_mul (q : ℚ) : unipotentGL2 (-q) * unipotentGL2 q = 1 := by
   rw [← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
@@ -5945,7 +5940,7 @@ private theorem unipotent_mul_mem_repPoint_smul_iff (D : Set (AdelicGL2 (𝓞 �
   have hsplit : shiftedRep (q, i) = (⟨globalPoints (𝓞 ℚ) ℚ (unipotentGL2 (-q)), ⟨_, rfl⟩⟩ : RationalPoints) *
       repPoint i := by
     apply Subtype.ext
-    simp [shiftedRep, repPoint, map_mul]
+    simp [shiftedRep, repPoint]
   rw [hsplit, mul_smul]
   conv_rhs => rw [Set.mem_smul_set_iff_inv_smul_mem]
   have hinv : (⟨globalPoints (𝓞 ℚ) ℚ (unipotentGL2 (-q)), ⟨_, rfl⟩⟩ : RationalPoints)⁻¹ =
@@ -6045,7 +6040,7 @@ p2m_open "LanglandsTunnell.CubicInduction LanglandsTunnell"
 open DiscreteUnfolding MirabolicUnfoldingCount
 
 private theorem det_unipotentGL2 (x : AdeleRing (𝓞 ℚ) ℚ) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 :=
-  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two])
+  Units.ext (by simp [Matrix.det_fin_two])
 
 private theorem detNorm_unipotentGL2_mul (x : AdeleRing (𝓞 ℚ) ℚ) (h : AdelicGL2 (𝓞 ℚ) ℚ) :
     detNorm (unipotentGL2 x * h) = detNorm h := by
@@ -6542,7 +6537,7 @@ private theorem exists_forall_integrable_torus_partAt (V : AdelicGL 3 (𝓞 ℚ)
       have hv' : WithZero.exp ((fun v => if v ∈ T then n v else 0) v) < Valued.v (ideleFinComponent v b) := hv
       have hnorm := norm_ideleFinComponent_partAt S hbU v
       by_cases hvT : v ∈ T
-      · simp only [hvT, if_true] at hv'
+      · simp only [hvT] at hv'
         refine not_inRootLevel_torusPoint_of_lt hvT ?_
         rw [hnorm]
         exact hn v _ hv'

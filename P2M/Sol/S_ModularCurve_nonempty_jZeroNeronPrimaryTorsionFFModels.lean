@@ -1,10 +1,14 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Theorems.Thm_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_HopfAlgebra_isCocomm_of_isReduced_baseChange_of_withConv_equiv
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_nonempty_jZeroNeronPrimaryTorsionFFModels
 
 set_option autoImplicit false
@@ -199,7 +203,7 @@ lemma ker_red (m : ℕ) :
     have h1 : (e.symm : ↥(Rloc q) ⊗[↥(Rloc q)] Hff C m q →ₐ[↥(Rloc q)] Hff C m q) (e x) = x := e.symm_apply_apply x
     have h2 : (e.symm : ↥(Rloc q) ⊗[↥(Rloc q)] Hff C m q →ₐ[↥(Rloc q)] Hff C m q)
         (Algebra.TensorProduct.includeLeft (S := ↥(Rloc q)) ((q : ℤ) : ↥(Rloc q))) = ((q : ℤ) : Hff C m q) := by
-      simp [e, Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.lid_tmul, Algebra.smul_def]
+      simp [Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.lid_tmul, Algebra.smul_def]
     rw [h1, h2] at hx''
     exact hx''
   · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker, map_intCast]

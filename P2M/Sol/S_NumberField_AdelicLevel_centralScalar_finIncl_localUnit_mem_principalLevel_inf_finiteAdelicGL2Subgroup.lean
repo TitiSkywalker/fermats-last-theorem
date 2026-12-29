@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_centralScalar_finIncl_localUnit_mem_principalLevel_inf_finiteAdelicGL2Subgroup
 
 set_option autoImplicit false
@@ -25,15 +31,13 @@ theorem solution
   have hcij : ∀ i j : Fin 2, ((c : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j) =
       if i = j then (z : AdeleRing (𝓞 K) K) else 0 := by
     intro i j
-    simp [c, AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply,
-      Matrix.diagonal_apply]
+    simp [c, AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
   have hcinv : ∀ i j : Fin 2, (((c⁻¹ : GL (Fin 2) (AdeleRing (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j) =
       if i = j then ((z⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) else 0 := by
     intro i j
     have : c⁻¹ = AutomorphicForm.centralScalar (𝓞 K) K z⁻¹ := by simp [c]
     rw [this]
-    simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.scalar_apply,
-      Matrix.diagonal_apply]
+    simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
 
   have hz2 : (z : AdeleRing (𝓞 K) K).2 = (localUnit (𝓞 K) K v t : (FiniteAdeleRing (𝓞 K) K)ˣ) := rfl
   have hz1 : (z : AdeleRing (𝓞 K) K).1 = 1 := rfl

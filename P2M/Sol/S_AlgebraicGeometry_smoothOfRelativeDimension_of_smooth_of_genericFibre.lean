@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_genericFibre
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem appLE_basicOpen_of_appLE
   have heq : f.appLE (Y.basicOpen r) (X.basicOpen s') (hBss' ▸ e') =
       f.appLE (Y.basicOpen r) (X.basicOpen (f.appLE U V e r)) (by simp [Scheme.Hom.appLE]) ≫
         CommRingCat.ofHom (algebraMap _ _) := by
-    simp only [Scheme.Hom.appLE, homOfLE_leOfHom, Category.assoc]
+    simp only [Scheme.Hom.appLE, Category.assoc]
     congr
     apply X.presheaf.map_comp
   rw [f.appLE_congr _ rfl hBss' (fun f => P f.hom), heq]
@@ -106,7 +112,7 @@ theorem solution
   have hιpt : f.base y = (specGenericFibreInclusion R K).base ⟨⊥, Ideal.isPrime_bot⟩ := by
     rw [hy]
     apply PrimeSpectrum.ext
-    simp only [specGenericFibreInclusion_eq]
+    simp only
     exact (Ideal.comap_bot_of_injective (algebraMap R K) (IsFractionRing.injective R K)).symm
   obtain ⟨y', hy'1, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := f)
     (g := specGenericFibreInclusion R K) y ⟨⊥, Ideal.isPrime_bot⟩ hιpt

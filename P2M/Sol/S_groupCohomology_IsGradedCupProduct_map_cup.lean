@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Theorems.Thm_groupCohomology_d_cochainCup_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Theorems.Thm_groupCohomology_d_cochainCup_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_IsGradedCupProduct_map_cup
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem π_map_hom (f : H →* G) {A : Rep.{u} k G} {A' : Rep.{u} k H} (φ : Rep
 theorem i_cocyclesMap (f : H →* G) {A : Rep.{u} k G} {A' : Rep.{u} k H} (φ : Rep.res f A ⟶ A') (n : ℕ) (z : cocycles A n) :
     (iCocycles A' n).hom ((cocyclesMap f φ n).hom z) = ((cochainsMap f φ).f n).hom ((iCocycles A n).hom z) := by
   have := congrArg (fun ψ => ψ.hom z) (HomologicalComplex.cyclesMap_i (cochainsMap f φ) n)
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
+  simp only [LinearMap.comp_apply] at this
   exact this
 
 theorem cochainsMap_f_apply (f : H →* G) {A : Rep.{u} k G} {A' : Rep.{u} k H} (φ : Rep.res f A ⟶ A') (n : ℕ)

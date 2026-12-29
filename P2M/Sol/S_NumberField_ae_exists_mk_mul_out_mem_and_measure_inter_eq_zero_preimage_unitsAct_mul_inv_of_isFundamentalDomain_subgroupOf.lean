@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_ae_exists_mk_mul_out_mem_and_measure_inter_eq_zero_preimage_unitsAct_mul_inv_of_isFundamentalDomain_subgroupOf
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -110,7 +115,7 @@ theorem mem_range_of_HMap_eq_one (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup
   rw [HMap_apply, mul_inv_eq_one, unitsAct_unitsMap_algebraMap] at hu
   have hσu : σ (u : L) = u := by
     have hval := congrArg (fun x : G => (x : AdeleRing (𝓞 L) L)) hu
-    simp only [Units.coe_map, MonoidHom.coe_coe] at hval
+    simp only [Units.coe_map] at hval
     haveI : Nontrivial (AdeleRing (𝓞 L) L) := by
       show Nontrivial (InfiniteAdeleRing L × FiniteAdeleRing (𝓞 L) L)
       haveI : Nontrivial (InfiniteAdeleRing L) := by
@@ -209,7 +214,7 @@ theorem measure_setOf_HMap_out_mem_eq_zero
   have hfint : Integrable f μN := by
     have := integrable_toReal_of_lintegral_ne_top (μ := μN) (f := fun n => (g n : ℝ≥0∞))
       hgm.coe_nnreal_ennreal.aemeasurable (ne_top_of_lt hglt)
-    simpa using this
+    exact this
   have hfm : Measurable f := hgm.coe_nnreal_real
 
   set ext : (N1 → ℝ) → (G → ℂ) := fun φ z => if hz : z ∈ N1 then ((φ ⟨z, hz⟩ : ℝ) : ℂ) else 0 with hext

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_app_curveChange_injective_and_exists_of_app_eq_of_isReduced
 set_option autoImplicit false
 
@@ -56,10 +62,10 @@ theorem exists_of_forall_isAffineOpen (U : X.Opens)
             rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, hsq])).op
         (j₁.app (i₁ ⁻¹ᵁ V j) (r₁ j)) = j₂.app (i₂ ⁻¹ᵁ V j) (r₂ j) := by
     intro j
-    simp only [r₁, r₂]
+    simp only [r₁]
     rw [app_apply_map_op, app_apply_map_op, ← hagree]
     generalize j₁.app (i₁ ⁻¹ᵁ U) g₁ = t
-    simp only [← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+    simp only [← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
     rfl
 
   choose fV hfV₁ hfV₂ using fun j : ι => hex (V j) j.2.1 j.2.2 (r₁ j) (r₂ j) (hagreeV j)
@@ -72,10 +78,10 @@ theorem exists_of_forall_isAffineOpen (U : X.Opens)
     simp only [Prod.mk.injEq]
     refine ⟨?_, ?_⟩
     · rw [app_apply_map_op, app_apply_map_op, hfV₁, hfV₁]
-      simp only [r₁, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [r₁, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
       rfl
     · rw [app_apply_map_op, app_apply_map_op, hfV₂, hfV₂]
-      simp only [r₂, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+      simp only [r₂, ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp]
       rfl
 
   obtain ⟨f, hf, -⟩ := X.sheaf.existsUnique_gluing' V U (fun j => homOfLE j.2.2)

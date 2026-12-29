@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_QuatH
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_LanglandsTunnell_AnalyticGates
-import Theorems.Thm_LanglandsTunnell_towerDirichletDensity_add_of_orderOf_eq_eight
-import Theorems.Thm_GL2F3_isConj_pow_three_of_orderOf_eq_eight
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_QuatH
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_LanglandsTunnell_AnalyticGates
+public import Theorems.Thm_LanglandsTunnell_towerDirichletDensity_add_of_orderOf_eq_eight
+public import Theorems.Thm_GL2F3_isConj_pow_three_of_orderOf_eq_eight
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_inertia_eq_bot_isArithFrobAt_orderOf_eq_eight
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow
 
@@ -184,7 +189,7 @@ theorem core {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
       have hcop : Nat.Coprime ℓ ℓ' := (Nat.coprime_primes hℓ hℓ').mpr hne
       have hcopZ : IsCoprime ((ℓ : ℕ) : 𝓞 ℚ) ((ℓ' : ℕ) : 𝓞 ℚ) := by
         have h := (Nat.isCoprime_iff_coprime.mpr hcop).map (Int.castRingHom (𝓞 ℚ))
-        simpa using h
+        exact h
       obtain ⟨a, b, hab⟩ := hcopZ
       have h1 : (1 : 𝓞 ℚ) ∈ v.asIdeal := by
         rw [← hab]; exact v.asIdeal.add_mem (v.asIdeal.mul_mem_left _ hℓv) (v.asIdeal.mul_mem_left _ hℓ'v)
@@ -240,5 +245,4 @@ theorem solution
     (S : Finset (HeightOneSpectrum (𝓞 ℚ))) :
     ∃ v : HeightOneSpectrum (𝓞 ℚ), v ∉ S ∧ ∃ (Q : Ideal (𝓞 L)) (σ : L ≃ₐ[ℚ] L),
       Q.IsMaximal ∧ Q.under (𝓞 ℚ) = v.asIdeal ∧ Q.inertia (L ≃ₐ[ℚ] L) = ⊥ ∧ IsArithFrobAt (𝓞 ℚ) σ Q ∧
-        orderOf (e σ) = 8 := by
-  exact Cheb8.core e S
+        orderOf (e σ) = 8 := Cheb8.core e S

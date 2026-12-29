@@ -1,10 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_ThetaReframe
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_projPresentation_pullback_sigma_eq_toProj_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_iso_forall_app_eq_of_toProj_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_forall_sections_eq_univ
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaReframe
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_projPresentation_pullback_sigma_eq_toProj_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_iso_forall_app_eq_of_toProj_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_forall_sections_eq_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_of_iso_of_isReframe
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
@@ -27,16 +31,16 @@ theorem app_map (φ : M ⟶ M') {V V' : X.Opens} (hle : V' ≤ V) (x : Γ(M, V))
     M'.presheaf.map (homOfLE hle).op (φ.app V x) = φ.app V' (M.presheaf.map (homOfLE hle).op x) := by
   have := φ.mapPresheaf.naturality (homOfLE hle).op
   have e := congrArg (fun f => f x) this
-  simpa using e.symm
+  exact e.symm
 
 theorem app_bijective (φ : M ≅ M') (V : X.Opens) : Function.Bijective (φ.hom.app V) := by
   have h1 : ∀ x, φ.inv.app V (φ.hom.app V x) = x := fun x => by
     have e := congrArg (fun g : M ⟶ M => g.app V x) φ.hom_inv_id
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at e
+    simp only [Scheme.Modules.Hom.comp_app] at e
     exact e
   have h2 : ∀ y, φ.hom.app V (φ.inv.app V y) = y := fun y => by
     have e := congrArg (fun g : M' ⟶ M' => g.app V y) φ.inv_hom_id
-    simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at e
+    simp only [Scheme.Modules.Hom.comp_app] at e
     exact e
   exact ⟨fun a b hab => by rw [← h1 a, ← h1 b, hab], fun y => ⟨_, h2 y⟩⟩
 

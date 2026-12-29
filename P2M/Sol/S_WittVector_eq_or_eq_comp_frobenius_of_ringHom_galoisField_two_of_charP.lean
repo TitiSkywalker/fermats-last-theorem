@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two_of_charP
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ theorem main (K : Type u) [Field K] [CharP K p] (a b : 𝕎 →+* K) :
     simp only [RingHom.coe_comp, Function.comp_apply, frobenius_def]
     congr 1
     show (constantCoeff x) ^ p = constantCoeff (WittVector.frobenius x)
-    simp [WittVector.constantCoeff_apply, WittVector.coeff_frobenius_charP]
+    simp [WittVector.constantCoeff_apply]
 
 end FrobAmbiguity
 

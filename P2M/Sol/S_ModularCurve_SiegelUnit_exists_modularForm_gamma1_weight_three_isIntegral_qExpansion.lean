@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_EisensteinG
-import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
-import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
-import Theorems.Thm_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import Theorems.Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG
+public import Theorems.Thm_EisensteinSeries_qExpansion_eisensteinG_coeff
+public import Theorems.Thm_EisensteinSeries_tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_modularForm_gamma1_weight_three_isIntegral_qExpansion
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem vecMul_S (N : ℕ) (a₁ : ZMod N) :
     (![0, a₁] : Fin 2 → ZMod N) ᵥ* ModularGroup.S = ![a₁, 0] := by
   rw [vecMul_SL_eq, ModularGroup.coe_S]
   ext i
-  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+  fin_cases i <;> simp [Matrix.vecMul, dotProduct, Matrix.map_apply]
 
 end Ws45.Eis3Lift
 
@@ -112,8 +117,7 @@ theorem isIntegral_stdAddChar (N : ℕ) [NeZero N] (x : ZMod N) : IsIntegral ℤ
     simp
   rw [this]; exact isIntegral_one
 
-theorem isIntegral_natCast (m : ℕ) : IsIntegral ℤ (m : ℂ) := by
-  simpa using isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (m : ℤ))
+theorem isIntegral_natCast (m : ℕ) : IsIntegral ℤ (m : ℂ) := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (m : ℤ))
 
 theorem isIntegral_divisorSum (N : ℕ) [NeZero N] (a : Fin 2 → ZMod N) (n k : ℕ) :
     IsIntegral ℤ (∑ m ∈ n.divisors,
@@ -149,7 +153,7 @@ theorem solution
   obtain ⟨hx0, a₀, hxa, hxinv⟩ := EisensteinSeries.tsum_inv_cube_congr_one_ne_zero_and_exists_isIntegral N hN
   set c : ℂ := 2 / (2 * Real.pi * Complex.I) ^ 3 with hc
   have hP : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by
-    have := Complex.two_pi_I_ne_zero; simpa [mul_comm, mul_assoc, mul_left_comm] using this
+    have := Complex.two_pi_I_ne_zero; simpa [mul_assoc, mul_left_comm] using this
 
   obtain ⟨⟨F01, hF01⟩, -⟩ := EisensteinSeries.exists_modularForm_coe_eq_eisensteinG N 3 le_rfl ![0, 1]
   obtain ⟨⟨F10, hF10⟩, -⟩ := EisensteinSeries.exists_modularForm_coe_eq_eisensteinG N 3 le_rfl ![1, 0]
@@ -202,7 +206,7 @@ theorem solution
   · intro n
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · rw [hcoeff0, pow_add, mul_comm ((N : ℂ) ^ a₀), mul_assoc]
-      exact ((Ws45.Eis3.isIntegral_natCast N).pow 3).mul (by simpa [hc] using hxa)
+      exact ((Ws45.Eis3.isIntegral_natCast N).pow 3).mul (by simpa using hxa)
     · rw [hinf n, hq01 (N * n), if_neg (Nat.mul_ne_zero (NeZero.ne N) hn.ne'), halg]
       exact (hNint.mul (Ws45.Eis3.isIntegral_divisorSum N ![0, 1] (N * n) 3)).neg
   · rw [hcoeff0]

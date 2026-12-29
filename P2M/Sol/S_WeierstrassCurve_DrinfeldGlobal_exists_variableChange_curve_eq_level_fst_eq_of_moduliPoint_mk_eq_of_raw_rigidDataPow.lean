@@ -1,15 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_ModuliPoint
-import Theorems.Thm_ModularCurve_ModuliPoint_mk_eq_mk_iff_step
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Theorems.Thm_ModularCurve_ModuliPoint_mk_eq_mk_iff_step
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_exists_variableChange_curve_eq_level_fst_eq_of_moduliPoint_mk_eq_of_raw_rigidDataPow
 
 set_option autoImplicit false
@@ -142,7 +143,7 @@ theorem cyclicGenKernel_unique {p k : ℕ} (hpk : 2 < p ^ k) {h₁ h₂ : K[X]}
   have hd : (p ^ k).totient / 2 ≤ T.card := by omega
   have hroots : ∀ (h : K[X]), (∀ n : ℕ, (p ^ k).Coprime n → h.IsRoot (xco (n • P))) → ∀ t ∈ T, h.IsRoot t := by
     intro h H t ht
-    simp only [hT, Finset.mem_image, Finset.mem_filter, Finset.mem_range] at ht
+    simp only [hT, Finset.mem_image, Finset.mem_filter] at ht
     obtain ⟨n, ⟨-, hn⟩, rfl⟩ := ht
     exact H n hn
   have hdeg₁ := natDegree_eq_of_le_of_coeff_eq_one hh₁.natDegree_le hh₁.coeff_eq_one

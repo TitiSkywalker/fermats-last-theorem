@@ -1,14 +1,19 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_node_chord_trichotomy
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_of_valuation_sub_eq_one
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_node_chord_trichotomy
+public import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_of_valuation_sub_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_inZeroComponentAt_add_of_antipodal
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

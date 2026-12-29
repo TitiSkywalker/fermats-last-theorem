@@ -1,8 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ
-import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_crossYZ
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_addXYZ_crossXZ
+public import Theorems.Thm_WeierstrassProjModel_kw_a2_checks_crossYZ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_a2_checks
 
 set_option autoImplicit false

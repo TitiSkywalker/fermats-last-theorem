@@ -1,37 +1,26 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Tactic.Module
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_AdelicVolume
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
-import Theorems.Thm_LanglandsTunnell_whittakerCoefficient_splitTorus_structure_of_isIsotypicCuspFormAt_of_archCasimirAt_eq
-import Theorems.Thm_LanglandsTunnell_archDerivAt_E_sub_Fm_eq_and_splitTorus_lowering_raising_relations_of_hasArchCharacterAt
-import Theorems.Thm_LanglandsTunnell_isIsotypicCuspFormAt_smul_archRaise_and_whittakerCoefficient_archRaise_archLower
-import Theorems.Thm_LanglandsTunnell_exists_whittakerCoefficient_diagOne_archUnitHom_mul_ne_zero_of_isIsotypicCuspFormAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Tactic.Module
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
+public import Theorems.Thm_LanglandsTunnell_whittakerCoefficient_splitTorus_structure_of_isIsotypicCuspFormAt_of_archCasimirAt_eq
+public import Theorems.Thm_LanglandsTunnell_archDerivAt_E_sub_Fm_eq_and_splitTorus_lowering_raising_relations_of_hasArchCharacterAt
+public import Theorems.Thm_LanglandsTunnell_isIsotypicCuspFormAt_smul_archRaise_and_whittakerCoefficient_archRaise_archLower
+public import Theorems.Thm_LanglandsTunnell_exists_whittakerCoefficient_diagOne_archUnitHom_mul_ne_zero_of_isIsotypicCuspFormAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_whittaker_factorization_self_and_smul_raise_of_archCasimir_eigenvector_weightZero
 attribute [-instance] instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] AutomorphicForm.CuspidalConstituent.rightRegular_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LocalGL2.coe_localRepSome
@@ -127,15 +116,15 @@ private theorem archRealGLAt_diagOne {w : InfinitePlace F} (hw : w.IsReal) (r : 
     by_cases hv : v = w
     · subst hv
       rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry, diagOne_coe_apply]
-      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, archRealUnit_coe] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit] <;> rfl
     · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
-      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply, hv] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, hv] <;> rfl
   · have h2 : AdelicLevel.glFin (𝓞 F) F (archRealGLAt hw (diagOne (Units.mk0 r hr))) = 1 := glFin_adelicArchGLIncl F _
     rw [h2]
     apply Units.ext
     ext i j
     rw [AdelicLevel.glFin_apply, diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, Matrix.one_apply] <;> rfl
 
 private theorem archRealGLAt_scalar {w : InfinitePlace F} (hw : w.IsReal) (r : ℝ) (hr : r ≠ 0) :
     archRealGLAt hw (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 r hr))
@@ -157,9 +146,9 @@ private theorem archRealGLAt_scalar {w : InfinitePlace F} (hw : w.IsReal) (r : �
     · subst hv
       rw [archMatrixUpdate_apply_self, hm, glEquivOfRingEquiv_apply_entry]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.GeneralLinearGroup.scalar, archUnitHom_apply, archCentralUnit, archRealUnit_coe] <;> rfl
+        simp [archUnitHom_apply, archCentralUnit, archRealUnit_coe] <;> rfl
     · rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
-      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply, hv] <;> rfl
+      fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, hv] <;> rfl
   · have h2 : AdelicLevel.glFin (𝓞 F) F
         (archRealGLAt hw (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 r hr))) = 1 :=
       glFin_adelicArchGLIncl F _
@@ -167,7 +156,7 @@ private theorem archRealGLAt_scalar {w : InfinitePlace F} (hw : w.IsReal) (r : �
     apply Units.ext
     ext i j
     rw [AdelicLevel.glFin_apply, centralScalar_val]
-    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, archCentralUnit, Matrix.one_apply] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp [archUnitHom_apply, Matrix.one_apply] <;> rfl
 
 end Naturality
 section Torus
@@ -185,7 +174,7 @@ private theorem splitTorusGL2_half_log_eq (y : ℝ) (hy : 0 < y) :
     = Matrix.scalar (Fin 2) (Real.sqrt y)⁻¹ * Matrix.diagonal ![y, 1]
   rw [Real.exp_neg, hsq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
 
 private theorem whittakerCoefficient_archRealGLAt_splitTorusGL2_half_log (D : Set (AdelicGL2 (𝓞 F) F))
     (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F)) (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F)
@@ -235,7 +224,7 @@ private theorem J_mul_splitTorusGL2_half_log_eq (y : ℝ) (hy : 0 < y) :
       = Matrix.scalar (Fin 2) (Real.sqrt y)⁻¹ * Matrix.diagonal ![-y, 1]
   rw [Real.exp_neg, hsq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, inv_mul_eq_div, Real.div_sqrt]
 
 private theorem whittakerCoefficient_archRealGLAt_J_mul_splitTorusGL2_half_log_of_isArchCompAt
     (D : Set (AdelicGL2 (𝓞 F) F))
@@ -467,8 +456,7 @@ private theorem two_mul_add_add_sub_one_div_ne_zero (u₁ u₂ : ℂ) :
   refine div_ne_zero ?_ (mul_ne_zero (by norm_num) (Complex.ofReal_ne_zero.mpr Real.pi_pos.ne'))
   intro h0
   have hre := congrArg Complex.re h0
-  simp only [Complex.sub_re, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.zero_re,
-    Complex.one_re] at hre
+  simp only [Complex.sub_re, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.one_re] at hre
   norm_num at hre
   linarith
 
@@ -549,7 +537,7 @@ private theorem whittakerCoefficient_zero_fn (pins : CarrierPins F) (ψ : AddCha
 private theorem J_mul_splitTorusGL2
     (t : ℝ) : UpperHalfPlane.J * splitTorusGL2 t = splitTorusGL2 t * UpperHalfPlane.J := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [splitTorusGL2, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [splitTorusGL2, Matrix.mul_apply]
 
 private theorem apply_archRealGLAt_J_mul_splitTorusGL2_mul
     {w : InfinitePlace F} (hw : w.IsReal) {W : AdelicGL2 (𝓞 F) F → ℂ}

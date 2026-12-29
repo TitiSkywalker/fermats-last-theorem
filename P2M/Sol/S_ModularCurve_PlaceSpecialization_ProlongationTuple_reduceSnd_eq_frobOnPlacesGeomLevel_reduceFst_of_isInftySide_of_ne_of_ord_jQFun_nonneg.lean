@@ -1,23 +1,24 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_PlaceDepth
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_eq_pow_or_eq_pow_of_kroneckerCongruence
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_eq_of_restrictAlong_heckeBetaBar_eq_of_hasValuation_jFun_pow
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
-import Theorems.Thm_AlgebraicCurve_Place_smul_restrictAlong
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
-import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import Theorems.Thm_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_pow_of_isInftySide
-import Theorems.Thm_MWFL_exists_finiteDimensional_fixingSubgroup_smul_eq_place
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_PlaceDepth
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_eq_pow_or_eq_pow_of_kroneckerCongruence
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_eq_of_restrictAlong_heckeBetaBar_eq_of_hasValuation_jFun_pow
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar
+public import Theorems.Thm_AlgebraicCurve_Place_smul_restrictAlong
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
+public import Theorems.Thm_ModularCurve_isCurveOver_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ValuationSubring_exists_eq_pow_mul_of_forall_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+public import Theorems.Thm_ValuationSubring_valuation_seq_eq_one_of_forall_pow_eq_of_finiteDimensional
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_pow_of_isInftySide
+public import Theorems.Thm_MWFL_exists_finiteDimensional_fixingSubgroup_smul_eq_place
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_reduceSnd_eq_frobOnPlacesGeomLevel_reduceFst_of_isInftySide_of_ne_of_ord_jQFun_nonneg
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ
 set_option autoImplicit false
@@ -54,7 +55,7 @@ private theorem valuation_natCast_lt_one {k : Type*} [Field k] [CharP k q] (red 
   have hnu : ¬ IsUnit (q : A) := fun hu => (hu.map red).ne_zero hq
   have hlt : A.valuation ((q : A) : AlgebraicClosure ℚ) < 1 :=
     (A.valuation_lt_one_or_eq_one (q : A)).resolve_right fun h => hnu ((A.valuation_eq_one_iff _).mpr h)
-  simpa using hlt
+  exact hlt
 
 end ValueGroup
 
@@ -258,11 +259,11 @@ private theorem exists_swap_places (hα : HeckeAlphaBarIntegral (AlgebraicClosur
   obtain ⟨τ, hτα, hτβ⟩ := exists_algEquiv_comp_heckeAlphaBar_eq_heckeBetaBar (AlgebraicClosure ℚ) N q σ hσ
   refine ⟨τ, fun W => ⟨?_, ?_⟩⟩
   · have h := Place.smul_restrictAlong (heckeAlphaBar (AlgebraicClosure ℚ) N q) (heckeBetaBar (AlgebraicClosure ℚ) N q)
-      hα hβ τ (AlgEquiv.refl) (fun x => by simpa using (AlgHom.congr_fun hτβ x).symm) W
+      hα hβ τ (AlgEquiv.refl) (fun x => (AlgHom.congr_fun hτβ x).symm) W
     rwa [show (AlgEquiv.refl : modularFunctionFieldBar N ≃ₐ[AlgebraicClosure ℚ] modularFunctionFieldBar N) = 1 from rfl,
       one_smul] at h
   · have h := Place.smul_restrictAlong (heckeBetaBar (AlgebraicClosure ℚ) N q) (heckeAlphaBar (AlgebraicClosure ℚ) N q)
-      hβ hα τ (AlgEquiv.refl) (fun x => by simpa using (AlgHom.congr_fun hτα x).symm) W
+      hβ hα τ (AlgEquiv.refl) (fun x => (AlgHom.congr_fun hτα x).symm) W
     rwa [show (AlgEquiv.refl : modularFunctionFieldBar N ≃ₐ[AlgebraicClosure ℚ] modularFunctionFieldBar N) = 1 from rfl,
       one_smul] at h
 
@@ -289,7 +290,7 @@ private theorem jFun_ne_algebraMap (a : AlgebraicClosure ℚ) :
   have hconst : (algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) a).coeff (-1 : ℤ) = 0 := by
     rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C]
     exact HahnSeries.coeff_single_of_ne (by decide)
-  simp only [coeffEmb_coeff, coeff_jq_neg_one, map_one] at hc
+  simp only [coeffEmb_coeff, coeff_jq_neg_one] at hc
   rw [hconst] at hc
   exact one_ne_zero hc
 

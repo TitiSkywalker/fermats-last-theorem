@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import Theorems.Thm_AutomorphicForm_SplitPlace_exists_equiv_extension_algEquiv_forall_psi_eq_and_mem_adicCompletionIntegers_iff_and_norm_eq
-import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import Theorems.Thm_AutomorphicForm_SplitPlace_exists_equiv_extension_algEquiv_forall_psi_eq_and_mem_adicCompletionIntegers_iff_and_norm_eq
+public import Theorems.Thm_AutomorphicForm_SplitPlace_continuous_coords_and_coords_sigmaGL_and_coords_normString_and_exists_pos_map_coords_eq_smul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SplitPlace_mem_semiLocalIntegralSet_iff_coords_and_semiLocalWeight_eq_sum_and_map_coords_semiLocalHaar
 
 set_option autoImplicit false
@@ -84,7 +89,7 @@ theorem solution
     · intro h j; exact h _
     · intro h i
       have := h (Fin.cast (AutomorphicForm.SplitPlace.finrank_eq_succ K L) i)
-      simpa using this
+      exact this
 
   have hΨinv : ∀ (x : GL (Fin 2) (L ⊗[K] (v.adicCompletion K))) (j : Fin (Module.finrank K L - 1 + 1)), (Ψ x j)⁻¹ = Ψ x⁻¹ j := by
     intro x j
@@ -103,10 +108,10 @@ theorem solution
       refine ⟨fun p q => (hscalar _).2 fun i => ?_, fun p q => (hscalar _).2 fun i => ?_⟩
       · have := (h (Fin.cast (AutomorphicForm.SplitPlace.finrank_eq_succ K L) i)).1 p q
         rw [hΨ, AutomorphicForm.SplitPlace.coords_apply_val] at this
-        simpa using this
+        exact this
       · have := (h (Fin.cast (AutomorphicForm.SplitPlace.finrank_eq_succ K L) i)).2 p q
         rw [hΨinv, hΨ, AutomorphicForm.SplitPlace.coords_apply_val] at this
-        simpa using this
+        exact this
   refine ⟨h1, ?_, ?_⟩
   ·
     intro x

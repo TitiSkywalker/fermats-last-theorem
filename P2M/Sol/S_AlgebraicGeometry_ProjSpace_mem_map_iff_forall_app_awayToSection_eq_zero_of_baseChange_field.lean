@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Theorems.Thm_AlgebraicGeometry_Scheme_isAffineOpen_and_exists_linearEquiv_tensor_sections_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isAffineOpen_and_exists_linearEquiv_tensor_sections_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_mem_map_iff_forall_app_awayToSection_eq_zero_of_baseChange_field
 
 set_option autoImplicit false
@@ -213,7 +218,7 @@ theorem restrictFun_app_pullAway (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n
     have := Proj.awayToSection_comp_appLE (ProjSpace.mvMapGraded A B n) (ProjSpace.irrelevant_le_map_mvMapGraded A B n)
       (ProjSpace.X_mem_one A n i)
     have h := congrArg (fun ψ => ψ.hom a) this
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h
     have h' : ((ProjSpace.map A B n).appLE (Proj.basicOpen 𝒜A (MvPolynomial.X i))
         ((ProjSpace.map A B n) ⁻¹ᵁ Proj.basicOpen 𝒜A (MvPolynomial.X i)) le_rfl).hom
         ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a)
@@ -225,7 +230,7 @@ theorem restrictFun_app_pullAway (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n
 
   have s4 := congrArg (fun ψ => ψ.hom (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a))
     (Proj.awayMap_awayToSection 𝒜B (one_mem_zero (n := n) B) (X_eq_mvMapGraded_mul_one (A := A) B i))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at s4
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at s4
 
   have s5 : (Proj.awayToSection 𝒜B (MvPolynomial.X i)).hom (toB (A := A) B i a)
       = ((Proj 𝒜B).presheaf.map (homOfLE (Proj.basicOpen_mono 𝒜B _ _
@@ -475,7 +480,7 @@ theorem solution
       rw [Scheme.TwoAffineOpenCover.algebraMap_algebraOfHom, appLE_top_top]
       have nat := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap k K))
       have := congrArg (fun ψ => ψ.hom a) nat
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
+      simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at this
       exact this
     obtain ⟨κ, hκ⟩ : ∃ κ : K ≃ₗ[k] Γ(Spec (CommRingCat.of K), (⊤ : (Spec (CommRingCat.of K)).Opens)),
         ∀ b : K, κ b = (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom b :=
@@ -520,7 +525,7 @@ theorem solution
       induction z using TensorProduct.induction_on with
       | zero => simp only [map_zero, Finset.sum_const_zero]
       | tmul a c =>
-        simp only [LinearMap.rTensor_tmul, LinearMap.coe_proj, Function.eval, LinearMap.coe_single]
+        simp only [LinearMap.rTensor_tmul, LinearMap.coe_proj, LinearMap.coe_single]
         rw [← TensorProduct.sum_tmul, Finset.univ_sum_single]
       | add x y hx hy => simp only [map_add, Finset.sum_add_distrib, hx, hy]
     have hΓinj : Function.Injective Γf := by

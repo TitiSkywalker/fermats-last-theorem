@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCompact_localMaximalCompact3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isCompact_congruenceK1
 
 set_option autoImplicit false

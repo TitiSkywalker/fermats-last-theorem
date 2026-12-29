@@ -1,8 +1,12 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Theorems.Thm_AlgebraicCurve_Annulus_ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends
+public import Theorems.Thm_AlgebraicCurve_Annulus_sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_residue_evalAt_eq_evalAt_residue_of_isAttached_both_ends
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut
@@ -58,7 +62,7 @@ private theorem abv_eq_one_of_isUnit_vs {L : Type*} [Field L] {A : ValuationSubr
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2
@@ -612,7 +616,7 @@ theorem solution
   have hκA : κ ∈ A := (hμA κ).2 hκ.le
   have hμπ0 : 0 < μ (An.modulus : L) := μ.pos hmod0
   have hμπ1 : μ (An.modulus : L) < 1 :=
-    abv_lt_one_of_mem_maximalIdeal_vs μ hμA An.modulus.2 (by simpa using An.modulus_mem)
+    abv_lt_one_of_mem_maximalIdeal_vs μ hμA An.modulus.2 (An.modulus_mem)
   have hlogπ : Real.log (μ (An.modulus : L)) < 0 := Real.log_neg hμπ0 hμπ1
   obtain ⟨hsum, hb, hc⟩ := Annulus.ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends μ hμA An An' hdom hmod
     hmod0 htwo C x hatt C' x' hatt' hwide g hC hres κ hκ0 hκA hC' hres' hpole
@@ -628,7 +632,7 @@ theorem solution
     intro Q hQ
     have hQd := hDdom Q hQ
     obtain ⟨-, -, ⟨hzA, hzmax⟩, hzne, m, hm, hπm⟩ := An.mem_dom Q hQd
-    have hμm : μ (m : L) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA m.2 (by simpa using hm)
+    have hμm : μ (m : L) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA m.2 (hm)
     have hμz : μ (Q.evalAt An.param) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA hzA hzmax
     have hπlt : μ (An.modulus : L) < μ (Q.evalAt An.param) := by
       rw [hπm, map_mul]

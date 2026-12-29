@@ -1,9 +1,15 @@
-import Definitions.Def_Gamma0Away
-import Definitions.Def_IharaIota
-import Definitions.Def_IharaAmalgam
-import Definitions.Def_IharaAmalgamMap
-import P2M.Util
-import P2M.Sol.S_Ihara_amalgamToGamma0Away_surjective
+module
+public import Definitions.Def_Gamma0Away
+public import Definitions.Def_IharaIota
+public import Definitions.Def_IharaAmalgam
+public import Definitions.Def_IharaAmalgamMap
+public import P2M.Util
+public import P2M.Sol.S_Ihara_amalgamToGamma0Away_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Ihara.amalgamToGamma0Away_surjective (N q : ℕ) (hNq : Nat.Coprime N q)
     (hq : q.Prime) :

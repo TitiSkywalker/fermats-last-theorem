@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_localZeta_fourier_mul_symm
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem integral_mulMeasure (μ : Measure K) (F : K → ℂ)
       =ᵐ[μ.restrict {0}ᶜ] fun x : K => (((modulus x)⁻¹ : ℝ≥0) : ℝ≥0∞) := by
     refine (MeasureTheory.ae_restrict_iff' (MeasurableSet.singleton (0 : K)).compl).mpr ?_
     refine Filter.Eventually.of_forall fun x hx => ?_
-    have hx0 : x ≠ 0 := by simpa using hx
+    have hx0 : x ≠ 0 := hx
     show ((modulus x : ℝ≥0∞))⁻¹ = (((modulus x)⁻¹ : ℝ≥0) : ℝ≥0∞)
     rw [ENNReal.coe_inv (modulus_ne_zero hx0)]
   rw [mulMeasure, MeasureTheory.withDensity_congr_ae hae,
@@ -36,7 +42,7 @@ theorem integral_modulus_smul_mulMeasure (μ : Measure K) (F : K → ℂ)
   rw [integral_mulMeasure μ _ hm]
   refine MeasureTheory.setIntegral_congr_ae (MeasurableSet.singleton (0 : K)).compl ?_
   refine Filter.Eventually.of_forall fun x hx => ?_
-  have hx0 : x ≠ 0 := by simpa using hx
+  have hx0 : x ≠ 0 := hx
   have h1 : ((modulus x)⁻¹ : ℝ≥0) • ((modulus x : ℝ) • F x)
       = (((modulus x)⁻¹ : ℝ≥0) : ℝ) • ((modulus x : ℝ) • F x) := rfl
   rw [h1, smul_smul]
@@ -95,7 +101,7 @@ theorem mulMeasure_map_mul_left [MeasurableSingletonClass K] (u : Kˣ) :
   rw [Measure.map_apply hmeas hs, mulMeasure_apply μ (hmeas hs), mulMeasure_apply μ hs]
   have hpre : (fun x => (u : K) * x) ⁻¹' s ∩ {0}ᶜ = (fun x => (u : K) * x) ⁻¹' (s ∩ {0}ᶜ) := by
     ext x
-    simp [Units.ne_zero]
+    simp
   rw [hpre]
   have hu0 : (modulus (u : K) : ℝ≥0∞) ≠ 0 := ENNReal.coe_ne_zero.mpr (modulus_ne_zero u.ne_zero)
   have hutop : (modulus (u : K) : ℝ≥0∞) ≠ ∞ := ENNReal.coe_ne_top

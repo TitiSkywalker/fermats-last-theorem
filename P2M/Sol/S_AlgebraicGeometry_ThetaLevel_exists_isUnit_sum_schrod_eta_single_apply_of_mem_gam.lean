@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_exists_isUnit_sum_schrod_eta_single_apply_of_mem_gam
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ theorem solution
   set β : HH δ → HH δ := fun k => (γ (Heis.eta k)).k with hβ
   have heta_add : ∀ k k' : HH δ, (Heis.eta (k + k') : Heis δ d) = Heis.eta k * Heis.eta k' := by
     intro k k'
-    refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.eta, pair_zero_right]
+    refine Heis.ext ?_ ?_ ?_ <;> simp [pair_zero_right]
   have hγmul : ∀ k k', γ (Heis.eta (k + k')) = γ (Heis.eta k) * γ (Heis.eta k') := by
     intro k k'; rw [heta_add, map_mul]
   have hα_add : ∀ k k', α (k + k') = α k + α k' := by
@@ -98,7 +104,7 @@ theorem solution
       · have hh : (γ (Heis.eta k)).h = 0 := hk
         rw [if_pos hk, hh, sub_zero, Pi.single_eq_same, mul_one, ← omegaPow_add d B ω hω2d]
       · have hh : (γ (Heis.eta k)).h ≠ 0 := hk
-        rw [if_neg hk, Pi.single_eq_of_ne (by intro h'; exact hh (by simpa [sub_eq_self] using h')), mul_zero, mul_zero]
+        rw [if_neg hk, Pi.single_eq_of_ne (by intro h'; exact hh (by simpa using h')), mul_zero, mul_zero]
     simp_rw [hterm]
     rw [← Finset.sum_filter]
     exact Finset.sum_subtype (p := fun k => k ∈ K₀) (Finset.univ.filter fun k => α k = 0) (fun k => by simp [K₀, αHom])
@@ -137,7 +143,7 @@ theorem solution
   have heta_nsmul : ∀ (m : ℕ) (k : HH δ), (Heis.eta (m • k) : Heis δ d) = Heis.eta k ^ m := by
     intro m k
     induction m with
-    | zero => simp only [zero_smul, pow_zero]; rfl
+    | zero => simp only [zero_smul]; rfl
     | succ m ih => rw [succ_nsmul, heta_add, ih, pow_succ]
   have hdk : ∀ k : HH δ, d • k = 0 := by
     intro k; funext i
@@ -195,7 +201,7 @@ theorem solution
     rw [← hγ (q k)] at hz
     have := γ.injective hz
     have := congrArg Heis.k this
-    simpa [Heis.eta, Heis.cen] using this
+    simpa [Heis.eta] using this
 
   set S : HH δ → B := fun y => ∑ k : K₀, omegaPow d B ω (q k + pair δ d (β k) y) with hS
   have htotal : ∑ y, S y = (d : B) := by

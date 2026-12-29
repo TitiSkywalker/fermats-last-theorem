@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_inducedE_inv_eq_of_finrank_eq_three
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem prod_factor_inv_eq_C_mul_reflect (T : Finset ι) (a : ι → ℂ) (n : �
   induction T using Finset.induction_on with
   | empty =>
     refine ⟨?_, ?_, ?_⟩
-    · simp [reflect_one]
+    · simp
     · simp
     · simp [reflect_one]
   | insert j T hj ih =>
@@ -101,7 +107,7 @@ theorem coeff_zero_prod_factor (T : Finset ι) (a : ι → ℂ) (n : ι → ℕ)
     rw [Finset.prod_insert hj, coeff_zero_eq_eval_zero, eval_mul, ← coeff_zero_eq_eval_zero,
       ← coeff_zero_eq_eval_zero, ih (fun i hi => hn i (Finset.mem_insert_of_mem hi))]
     have h1 : 1 ≤ n j := hn j (Finset.mem_insert_self _ _)
-    simp [coeff_X_pow, Nat.pos_iff_ne_zero.1 h1 |>.symm]
+    simp [Nat.pos_iff_ne_zero.1 h1 |>.symm]
 
 end PolyDual
 

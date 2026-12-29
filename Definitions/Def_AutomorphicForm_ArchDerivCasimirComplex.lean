@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -77,7 +83,7 @@ theorem splitTorusGL2Complex_zero : splitTorusGL2Complex 0 = 1 := by
 
 theorem splitTorusGL2Complex_add (z z' : ℂ) : splitTorusGL2Complex (z + z') = splitTorusGL2Complex z * splitTorusGL2Complex z' := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [splitTorusGL2Complex, Matrix.mul_apply, Fin.sum_univ_two, Complex.exp_add]; ring_nf
+    simp [splitTorusGL2Complex, Matrix.mul_apply, Complex.exp_add]; ring_nf
 
 def archFlowMatrixComplex : ArchDirComplex → ℝ → GL (Fin 2) ℂ
   | .H, t => splitTorusGL2Complex (t : ℂ)

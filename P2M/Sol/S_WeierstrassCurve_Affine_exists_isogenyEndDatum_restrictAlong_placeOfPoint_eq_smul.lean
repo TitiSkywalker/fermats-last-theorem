@@ -1,21 +1,24 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
-import Definitions.Def_EllipticCurve_FunctionFieldPullback
-import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
-import Theorems.Thm_WeierstrassCurve_Affine_finrank_fieldRange_mulPull_le
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
-import Theorems.Thm_WeierstrassCurve_Affine_zsmul_genericPoint_good
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Theorems.Thm_WeierstrassCurve_Affine_eq_placeOfPoint_some_of_XClass_mem_nonunits_of_YClass_mem_nonunits
-import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_Affine_placeOfPoint_some_eq_ofHeightOneSpectrum
-import Theorems.Thm_WeierstrassCurve_Affine_CoordinateRing_isDedekindDomain
-import Theorems.Thm_WeierstrassCurve_Affine_valuation_mulPull_le_of_ne_zero
-import Theorems.Thm_WeierstrassCurve_Affine_Point_eval_psiSq_eq_zero_of_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Definitions.Def_WeierstrassCurve_GenusOnePlaceGateCentred
+public import Definitions.Def_EllipticCurve_FunctionFieldPullback
+public import Definitions.Def_EllipticCurve_DivisionPolynomialOmega
+public import Theorems.Thm_WeierstrassCurve_Affine_finrank_fieldRange_mulPull_le
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
+public import Theorems.Thm_WeierstrassCurve_Affine_zsmul_genericPoint_good
+public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+public import Theorems.Thm_WeierstrassCurve_Affine_eq_placeOfPoint_some_of_XClass_mem_nonunits_of_YClass_mem_nonunits
+public import Theorems.Thm_WeierstrassCurve_Affine_algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_Affine_valuation_mulPull_le_of_ne_zero
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_eval_psiSq_eq_zero_of_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_exists_isogenyEndDatum_restrictAlong_placeOfPoint_eq_smul
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -152,7 +155,7 @@ theorem fieldRange_le_fixed {n : ℕ} (hn : (n : F) ≠ 0) :
       ≤ FixedPoints.subfield (Multiplicative (tors W n)) (W⁄F).FunctionField := by
   intro f hf
   obtain ⟨g, rfl⟩ : ∃ g, mulPull W F n g = f := by
-    simpa [AlgHom.fieldRange, IntermediateField.mem_toSubfield] using hf
+    simpa [IntermediateField.mem_toSubfield] using hf
   intro T
   rw [tors_smul_def]
   show transEquiv W F ((Multiplicative.toAdd T : tors W n) : (W⁄F).Point) (mulPull W F n g) = mulPull W F n g

@@ -1,19 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.Algebra.Algebra.Hom.Rat
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Invariant.Basic
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
-import Mathlib.NumberTheory.NumberField.Ideal.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.Perfect
-import Mathlib.FieldTheory.Galois.Abelian
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Coset.Card
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Mathlib.Algebra.Algebra.Hom.Rat
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Invariant.Basic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
+public import Mathlib.NumberTheory.NumberField.Ideal.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.FieldTheory.Galois.Abelian
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Coset.Card
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicLambda_zetaEulerPoly_eq_of_resolvent_of_ramified
 
 set_option autoImplicit false
@@ -76,7 +81,7 @@ theorem cube_identity {ζ : ℂ} (hζ : IsPrimitiveRoot ζ 3) :
   have h3 : ζ ^ 3 = 1 := hζ.pow_eq_one
   have hsum : ζ ^ 2 + ζ + 1 = 0 := by
     have h := hζ.geom_sum_eq_zero (by norm_num : 1 < 3)
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, pow_one, zero_add] at h
+    simp only [Finset.sum_range_succ, pow_zero, pow_one, zero_add] at h
     linear_combination h
   have hinv : ζ⁻¹ = ζ ^ 2 := by
     refine inv_eq_of_mul_eq_one_right ?_
@@ -110,7 +115,7 @@ theorem exists_algHom_of_ringOfIntegers (F E : Type) [Field F] [NumberField F] [
     intro x hx
     by_contra hx0
     have hI : (Ideal.span {x} : Ideal (𝓞 F)) ≠ ⊥ := by
-      simpa [Ideal.span_singleton_eq_bot] using hx0
+      simpa using hx0
     have hmem : ((Ideal.absNorm (Ideal.span {x} : Ideal (𝓞 F)) : ℕ) : 𝓞 F) ∈ (Ideal.span {x} : Ideal (𝓞 F)) :=
       Ideal.absNorm_mem _
     obtain ⟨y, hy⟩ := Ideal.mem_span_singleton'.mp hmem
@@ -121,7 +126,7 @@ theorem exists_algHom_of_ringOfIntegers (F E : Type) [Field F] [NumberField F] [
     rw [map_natCast] at h1
     exact hN (Nat.cast_eq_zero.mp h1)
   refine ⟨(IsFractionRing.lift hg).toRatAlgHom, fun x => ?_⟩
-  simp [RingHom.toRatAlgHom, IsFractionRing.lift_algebraMap, hg_def]
+  simp [IsFractionRing.lift_algebraMap, hg_def]
 
 private
 theorem algebra_ringOfIntegers_rat_eq (X : Type) [Field X] [NumberField X] (i : Algebra (𝓞 ℚ) (𝓞 X)) :
@@ -141,7 +146,7 @@ private
 theorem normal_of_fieldRange (φ : K →ₐ[ℚ] E) [Normal ℚ φ.fieldRange] : Normal ℚ K := by
   have hr : φ.range = φ.fieldRange.toSubalgebra := by
     ext y
-    simp [AlgHom.mem_range]
+    simp
   have e : φ.fieldRange ≃ₐ[ℚ] K :=
     ((AlgEquiv.ofInjectiveField φ).trans (Subalgebra.equivOfEq _ _ hr)).symm
   exact Normal.of_algEquiv e

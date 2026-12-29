@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_InnerProductSpace_exists_mem_norm_sub_lt_of_exists_mem_span_orbit_of_average
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_InnerProductSpace_exists_mem_norm_sub_lt_of_exists_mem_span_orbit_of_average
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Invertible_exists_notMem_and_forall_exists_pow_smul_eq_smul
 
 set_option autoImplicit false
@@ -46,5 +52,5 @@ theorem solution
   obtain ⟨_, ⟨j, rfl⟩⟩ := s₂
   obtain ⟨_, ⟨k, rfl⟩⟩ := s₁
   refine ⟨i + (j + k), t ^ i * a, ?_⟩
-  simp only [Submonoid.smul_def, Submonoid.coe_mul, one_smul, mul_smul, pow_add] at hc' ⊢
+  simp only [Submonoid.coe_mul, one_smul, mul_smul, pow_add] at hc' ⊢
   exact hc'.symm

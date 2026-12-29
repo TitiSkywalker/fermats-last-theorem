@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RelCartier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_isInvertible_ker_of_comp_eq_id
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem exists_ker_map_eq_span {A E : Type*} [CommRing A] [CommRing E] [Algebra 
   have hσu : σ u = 1 := by simpa [σ'] using he₁
   refine ⟨u, fun huP => ?_, fun L _ _ _ => ?_⟩
   ·
-    have h1u : 1 - u ∈ P := hP (by simp [RingHom.mem_ker, hσu])
+    have h1u : 1 - u ∈ P := hP (by simp [hσu])
     exact Ideal.IsPrime.ne_top ‹_› (P.eq_top_of_isUnit_mem (by simpa using P.add_mem h1u huP)
       isUnit_one)
   · apply le_antisymm
@@ -87,7 +93,7 @@ theorem algebraMap_X_sub_C_mem_nonZeroDivisors {A E : Type*} [CommRing A] [CommR
   have hreg : X 0 - C φ ∈ (MvPolynomial (Fin 1) A)⁰ := by
     let e := MvPolynomial.uniqueAlgEquiv A (Fin 1)
     have he : e (X 0 - C φ) = Polynomial.X - Polynomial.C φ := by
-      simp [e, MvPolynomial.uniqueAlgEquiv, Fin.default_eq_zero]
+      simp [e, Fin.default_eq_zero]
     refine mem_nonZeroDivisors_iff_right.mpr fun q hq => ?_
     have : e q * (Polynomial.X - Polynomial.C φ) = 0 := by rw [← he, ← map_mul, hq, map_zero]
     rw [mul_comm, (Polynomial.monic_X_sub_C φ).mul_right_eq_zero_iff] at this
@@ -178,7 +184,7 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
     let q := p
     have hqG : ∀ y, q.base (G.base y) = y := fun y => by
       have := congrArg (fun k => k.base y) hσ₀
-      simpa using this
+      exact this
     haveI : Smooth q := SmoothOfRelativeDimension.smooth (n := 1) (f := q)
 
     obtain ⟨W₁, hW₁, U₁, hU₁, hxU₁, e₁, hstd⟩ :=
@@ -236,14 +242,14 @@ theorem section_local_equation {X T : Scheme.{u}} (p : X ⟶ T) [IsSeparated p]
         simp only [Category.assoc, ← Functor.map_comp]
         exact hmap _
       intro a
-      simpa [ρ, σ] using congr(($hcomp).hom a)
+      simpa [σ] using congr(($hcomp).hom a)
     letI : Algebra Γ(T, T.basicOpen b) Γ(X, U₂) := ρ.toAlgebra
     let σₐ : Γ(X, U₂) →ₐ[Γ(T, T.basicOpen b)] Γ(T, T.basicOpen b) :=
       { σ with commutes' := hσρ }
     have hker : G.ker.ideal ⟨U₂, hU₂⟩ = RingHom.ker σₐ := by
       rw [Scheme.Hom.ker_apply]
       ext s
-      simp only [RingHom.mem_ker]
+      simp only
       change (G.app U₂).hom s = 0 ↔ σ s = 0
       simp only [σ, CommRingCat.hom_comp, RingHom.comp_apply]
       rw [map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso

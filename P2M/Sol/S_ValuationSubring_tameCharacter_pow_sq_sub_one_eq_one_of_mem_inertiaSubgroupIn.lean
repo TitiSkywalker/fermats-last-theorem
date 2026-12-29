@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_TameCharacter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_tameCharacter_pow_sq_sub_one_eq_one_of_mem_inertiaSubgroupIn
 
 set_option autoImplicit false
@@ -30,5 +36,5 @@ theorem solution (p : ℕ) [Fact p.Prime]
 
   unfold ValuationSubring.tameCharacter
   rw [dif_pos huP, ← map_pow]
-  have : (⟨u, huP⟩ : P) ^ (p ^ 2 - 1) = 1 := Subtype.ext (by simpa using hun)
+  have : (⟨u, huP⟩ : P) ^ (p ^ 2 - 1) = 1 := Subtype.ext (hun)
   rw [this, map_one]

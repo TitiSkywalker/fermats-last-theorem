@@ -1,7 +1,13 @@
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Algebra.Algebra.Basic
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.Algebra.Algebra.Basic
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaLemma_eq_zero_of_mem_cornerSubmodule_of_intertwining_nilpotent
 
 set_option autoImplicit false

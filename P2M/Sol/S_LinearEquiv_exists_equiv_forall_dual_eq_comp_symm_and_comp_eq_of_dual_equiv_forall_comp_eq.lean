@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearEquiv_exists_equiv_forall_dual_eq_comp_symm_and_comp_eq_of_dual_equiv_forall_comp_eq
 
 set_option autoImplicit false
@@ -26,13 +32,13 @@ theorem solution
     (Module.evalEquiv R S).trans (τ.dualMap.trans (Module.evalEquiv R Ω).symm)
   have hψ : ∀ (D : Module.Dual R Ω) (y : S), D (ψ y) = τ D y := by
     intro D y
-    simp [ψ, Module.apply_evalEquiv_symm_apply, LinearEquiv.dualMap_apply, Module.Dual.eval_apply]
+    simp [ψ, Module.apply_evalEquiv_symm_apply, Module.Dual.eval_apply]
 
   have key : ∀ (t : ι) (y : S), a t (ψ y) = ψ (s t y) := by
     intro t y
     apply (Module.evalEquiv R Ω).injective
     ext D
-    simp only [Module.evalEquiv_apply, Module.Dual.eval_apply]
+    simp only [Module.evalEquiv_apply]
     calc D (a t (ψ y)) = (D ∘ₗ a t) (ψ y) := rfl
       _ = τ (D ∘ₗ a t) y := hψ _ _
       _ = (τ D ∘ₗ s t) y := by rw [hτ]
@@ -51,6 +57,6 @@ theorem solution
     simp [hψ]
   · refine ⟨ψ.symm.baseChange R k Ω S, ?_, ?_⟩
     · intro c x
-      simp [LinearEquiv.baseChange_tmul]
+      simp
     · intro t
       rw [LinearEquiv.coe_baseChange, ← LinearMap.baseChange_comp, ← LinearMap.baseChange_comp, hcomp t]

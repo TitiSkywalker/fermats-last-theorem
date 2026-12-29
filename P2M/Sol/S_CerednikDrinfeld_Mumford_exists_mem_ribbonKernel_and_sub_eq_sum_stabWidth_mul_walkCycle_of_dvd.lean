@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_mem_ribbonKernel_and_sub_eq_sum_stabWidth_mul_walkCycle_of_dvd
 
 set_option autoImplicit false
@@ -114,7 +119,7 @@ theorem sum_mul_dartIndex (d : 𝒯.Dart) :
       rw [colour_snd_of_fst_eq_zero τ hτ hadj d h0]; decide
     rw [dif_pos h0', dif_neg h1', sub_zero, Equiv.apply_symm_apply]
     obtain ⟨g, hg⟩ := exists_smul_eq_out (G := G) d
-    simp only [← hg, smul_dart_snd, smul_dart_fst]
+    simp only [← hg, smul_dart_snd]
     exact incr_smul φ hφ g _ _
   ·
     have hne : τ d.fst ≠ 0 := by rw [h1]; decide
@@ -125,7 +130,7 @@ theorem sum_mul_dartIndex (d : 𝒯.Dart) :
       rw [colour_out_fst τ hτ hadj, SimpleGraph.Dart.symm_toProd]; exact h2
     rw [dif_neg h0', dif_pos h1', zero_sub, Equiv.apply_symm_apply]
     obtain ⟨g, hg⟩ := exists_smul_eq_out (G := G) d.symm
-    simp only [← hg, smul_dart_snd, smul_dart_fst, SimpleGraph.Dart.symm_toProd]
+    simp only [← hg, smul_dart_snd, smul_dart_fst]
     rw [incr_smul φ hφ g]
     show -(φ d.fst - φ d.snd) = φ d.snd - φ d.fst
     ring

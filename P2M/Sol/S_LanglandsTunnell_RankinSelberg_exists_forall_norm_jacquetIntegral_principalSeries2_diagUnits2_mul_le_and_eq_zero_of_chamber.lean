@@ -1,33 +1,27 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_CubicInduction_absoluteJacquetIntegral_lt_top_and_unipotent_and_diagonal2_and_bounded_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_absoluteJacquetIntegral_lt_top_and_unipotent_and_diagonal2_and_bounded_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_norm_jacquetIntegral_principalSeries2_diagUnits2_mul_le_and_eq_zero_of_chamber
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -148,8 +142,7 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
       (fun x => ϖ ^ m * x) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ,
-      WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m :=
@@ -192,11 +185,11 @@ theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -216,17 +209,17 @@ theorem IsCong.integral {n : ℕ} {m : Mat} (h : IsCong n m) (i j : Fin 2) : Val
 
 theorem IsCong.sub_one {n : ℕ} {m : Mat} (h : IsCong n m) (i j : Fin 2) : Valued.v ((m - 1) i j) ≤ lvl n := by
   fin_cases i <;> fin_cases j
-  · simpa [Matrix.sub_apply] using h.h00
-  · simpa [Matrix.sub_apply] using h.h01
-  · simpa [Matrix.sub_apply] using h.h10
-  · simpa [Matrix.sub_apply] using h.h11
+  · simpa using h.h00
+  · simpa using h.h01
+  · simpa using h.h10
+  · simpa using h.h11
 
 theorem isCong_of_sub_one {n : ℕ} {m : Mat} (h : ∀ i j, Valued.v ((m - 1) i j) ≤ lvl n) : IsCong n m := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa [Matrix.sub_apply] using h 0 0
-  · simpa [Matrix.sub_apply] using h 0 1
-  · simpa [Matrix.sub_apply] using h 1 0
-  · simpa [Matrix.sub_apply] using h 1 1
+  · simpa using h 0 0
+  · simpa using h 0 1
+  · simpa using h 1 0
+  · simpa using h 1 1
 
 theorem isCong_one (n : ℕ) : IsCong n (1 : Mat) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
@@ -269,7 +262,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   have hmul : (g : Mat) * B = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [B, Matrix.mul_apply] <;> field_simp <;> ring
   have hinv : ((g⁻¹ : G) : Mat) = B := by
     rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv hmul]
   have hvdiv : ∀ x : F, Valued.v (x / D) = Valued.v x := by
@@ -277,7 +270,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   rw [hinv]
   refine ⟨?_, ?_, ?_, ?_⟩
   · have : B 0 0 - 1 = ((g : Mat) 1 1 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h11 h.v_det_sub_one
@@ -286,7 +279,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   · have : B 1 0 = -(g : Mat) 1 0 / D := by simp [B]
     rw [this, hvdiv, Valuation.map_neg]; exact h.h10
   · have : B 1 1 - 1 = ((g : Mat) 0 0 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h00 h.v_det_sub_one
@@ -345,7 +338,7 @@ theorem isOpen_congr (n : ℕ) : IsOpen (congr K v n : Set G) := by
       ((fun g : G => (g : Mat) 1 0) ⁻¹' {x : F | Valued.v x ≤ lvl n}) ∩
       ((fun g : G => (g : Mat) 1 1) ⁻¹' {x : F | Valued.v (x - 1) ≤ lvl n}) := by
     ext g
-    simp only [SetLike.mem_coe, mem_congr, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, mem_congr, Set.mem_inter_iff, Set.mem_preimage]
     exact ⟨fun h => ⟨⟨⟨h.h00, h.h01⟩, h.h10⟩, h.h11⟩, fun h => ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩⟩
   rw [hset]
   exact (((hball'.preimage (hc 0 0)).inter (hball.preimage (hc 0 1))).inter
@@ -371,8 +364,8 @@ theorem eq_one_of_forall_mem_congr {g : G} (hg : ∀ n, g ∈ congr K v n) : g =
   have h11 : (g : Mat) 1 1 - 1 = 0 := eq_zero_of_forall_v_le _ fun n => (hg n).h11
   apply gl_eq_of_entries
   · simpa [sub_eq_zero] using h00
-  · simpa using h01
-  · simpa using h10
+  · exact h01
+  · exact h10
   · simpa [sub_eq_zero] using h11
 
 theorem exists_congr_subset {U : Set G} (hU : IsOpen U) (h1 : (1 : G) ∈ U) :
@@ -427,10 +420,10 @@ theorem diagUnits2_mul_upperUnipotent2 (a₁ a₂ : Fˣ) (t : F) :
     (diagUnits2 a₁ a₂ : G) * upperUnipotent2 p t =
       upperUnipotent2 p ((a₁ : F) * t * ((a₂ : F))⁻¹) * diagUnits2 a₁ a₂ := by
   apply Units.ext
-  simp only [Units.val_mul, coe_diagUnits2, upperUnipotent2_coe]
+  simp only [Units.val_mul, coe_diagUnits2]
   have h2 : (a₂ : F) ≠ 0 := a₂.ne_zero
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
 
 theorem upperUnipotent2_mem_congr {n : ℕ} {t : F} (ht : Valued.v t ≤ lvl n) :
     upperUnipotent2 p t ∈ congr ℚ p n := by

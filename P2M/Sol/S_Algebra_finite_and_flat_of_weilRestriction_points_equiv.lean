@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
-import Theorems.Thm_Algebra_finite_and_free_baseChange_of_weilRestriction_points_equiv_of_algEquiv_pi
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq
+public import Theorems.Thm_Algebra_finite_and_free_baseChange_of_weilRestriction_points_equiv_of_algEquiv_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_finite_and_flat_of_weilRestriction_points_equiv
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ theorem solution
 
   have hrk : ∀ p : PrimeSpectrum A, Module.rankAtStalk (R := A) B p = Module.finrank A B := by
     intro p
-    simp [Module.rankAtStalk_eq_finrank_of_free]
+    simp
   obtain ⟨A', _, _, hfin', het', hff', ⟨φ⟩⟩ :=
     Algebra.Etale.exists_finite_etale_faithfullyFlat_tensorProduct_algEquiv_pi_of_rankAtStalk_eq A B
       (Module.finrank A B) hrk

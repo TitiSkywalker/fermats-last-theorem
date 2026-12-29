@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_ModularCurve_index_heckeUpper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_ModularCurve_index_heckeUpper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_isEigensystemH1_binaryFormRepSL_mul_of_isEigensystemH1
 
 set_option autoImplicit false
@@ -146,8 +151,7 @@ theorem eq_of_mul_wMat_eq {A B : Matrix (Fin 2) (Fin 2) ℤ} (h : A * wMat N = B
   have h0 := congrFun (congrFun h i) 0
   have h1 := congrFun (congrFun h i) 1
   simp only [wMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-    mul_zero, zero_add, mul_neg, mul_one, add_zero] at h0 h1
+    Matrix.cons_val_zero, Matrix.cons_val_one, mul_zero, zero_add, mul_neg, mul_one, add_zero] at h0 h1
   fin_cases j
   · exact neg_injective h1
   · exact mul_right_cancel₀ (natCast_N_ne_zero N) h0
@@ -162,7 +166,7 @@ theorem atkMat_mul_wMat {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : (N : ℤ) ∣ g 1
     atkMat N g * wMat N = wMat N * g := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [atkMat, wMat, Matrix.mul_apply, Fin.sum_univ_two, Int.ediv_mul_cancel hg, Int.mul_ediv_cancel' hg,
+    simp [atkMat, wMat, Matrix.mul_apply, Fin.sum_univ_two, Int.mul_ediv_cancel' hg,
       mul_comm]
 
 theorem atkMat_mul {g h : Matrix (Fin 2) (Fin 2) ℤ} (hg : (N : ℤ) ∣ g 1 0) (hh : (N : ℤ) ∣ h 1 0)
@@ -261,7 +265,7 @@ theorem restrict_mem_coeffCoboundaries {z : Gamma0 N → V} (hz : z ∈ coeffCob
     (fun γ => z (incl N q γ)) ∈ coeffCoboundaries ρ' := by
   obtain ⟨v, rfl⟩ := hz
   refine ⟨v, funext fun γ => ?_⟩
-  simp [coeffCoboundaryMap_apply, hρ]
+  simp [hρ]
 
 def resZ1 : ↥(coeffCocycles ρ) →ₗ[K] ↥(coeffCocycles ρ') where
   toFun z := ⟨fun γ => (z : Gamma0 N → V) (incl N q γ), restrict_mem_coeffCocycles N q ρ ρ' hρ z.2⟩

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_integralClosure_le_and_exists_ideal_mem_iff_mem_nonunits_and_mem_iff_exists_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -94,11 +100,11 @@ theorem PP_ne_bot (V : ValuationSubring M) (hCV : ∀ c : C, algebraMap C M c �
   intro h
   have hmem : algebraMap C (↥(integralClosure C M)) ϖ ∈ PP V hCV := by
     rw [mem_PP_iff]
-    simpa using hϖV
+    exact hϖV
   rw [h, Ideal.mem_bot] at hmem
   apply hϖM
   have := congrArg (fun b : ↥(integralClosure C M) => (b : M)) hmem
-  simpa using this
+  exact this
 
 include K in
 theorem V_ne_top (V : ValuationSubring M)

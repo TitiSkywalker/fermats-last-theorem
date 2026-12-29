@@ -1,18 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_atkinLehnerInvolutionFull_apply_apply
-import Theorems.Thm_ModularCurve_isIntegral_adjoin_jq_atkinLehnerInvolutionFull
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
+public import Theorems.Thm_ModularCurve_atkinLehnerInvolutionFull_apply_apply
+public import Theorems.Thm_ModularCurve_isIntegral_adjoin_jq_atkinLehnerInvolutionFull
+public import Theorems.Thm_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isReduced_quotient_and_ncard_minimalPrimes_span_natCast_of_not_dvd
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -245,7 +245,7 @@ theorem Generic.ratCast_mem_iff {z : F} {V : ValuationSubring F} (h : Generic N 
     rw [hr, div_eq_mul_inv]
     refine mul_mem (intCast_mem V r.num) ?_
     have := h.intCast_inv_mem (b := (r.den : ℤ)) (by exact_mod_cast hmem)
-    simpa using this
+    exact this
 
 theorem Generic.algebraMap_mem {z : F} {V : ValuationSubring F} (h : Generic N p z V) (r : ℤp) :
     algebraMap ℤp F r ∈ V := by
@@ -348,7 +348,7 @@ theorem exists_ratCast_mul_evZ (z : F) (Q : ℚ[X]) :
   have h1 : Q₀.map (algebraMap ℤ ℚ) = C (b : ℚ) * Q := by
     rw [hbQ]
     ext i
-    simp [Polynomial.coeff_smul]
+    simp
   have hQ' : Q = C ((b : ℚ)⁻¹) * Q₀.map (algebraMap ℤ ℚ) := by
     rw [h1, ← mul_assoc, ← C_mul, inv_mul_cancel₀ hb0, C_1, one_mul]
   rw [hQ', hdec, Polynomial.map_mul, map_C, map_mul, map_mul, aeval_C, aeval_C,
@@ -780,7 +780,7 @@ theorem minimalPrimes_eq
     · exact absurd hQle h01
     · exact hQ
   ext Q
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_insert_iff]
   refine ⟨fun hQ => eq_centre_of_isMinimalPrime D hy hQ, ?_⟩
   rintro (rfl | rfl)
   · exact hmin0

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_ModpRealization
-import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_eq_pow_finrank_primitives_of_forall_convPow_prime_eq_zero
 
 set_option autoImplicit false
@@ -152,7 +157,7 @@ theorem projJ_mul (φ ψ : D) :
   refine Subtype.ext ?_
   simp only [Submodule.coe_add, Submodule.coe_smul_of_tower, MulMemClass.coe_mul, coe_projJ,
     mul_apply_one]
-  simp only [Algebra.smul_def, mul_one, map_mul]
+  simp only [Algebra.smul_def, map_mul]
   ring
 
 noncomputable def der (t : Module.Dual k (augIdeal k A).Cotangent) : D →ₗ[k] k :=

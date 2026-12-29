@@ -1,9 +1,15 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_groupCohomology_injective_H1_restriction_of_isUnit_index
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_injective_H1_restriction_of_isUnit_index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

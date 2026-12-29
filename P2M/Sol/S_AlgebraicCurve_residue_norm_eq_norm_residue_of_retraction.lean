@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_residue_norm_eq_norm_residue_of_retraction
 
 open AlgebraicCurve
@@ -133,7 +138,7 @@ theorem isUnit_iff_inv_mem {L : Type*} [Field L] (O : ValuationSubring L) (z : O
   constructor
   · rintro ⟨u, hu⟩
     have h1 := congrArg (fun w : O => (w : L)) u.mul_inv
-    simp only [Subring.coe_one, hu] at h1
+    simp only [hu] at h1
     push_cast at h1
     rw [← eq_inv_of_mul_eq_one_right h1]
     exact SetLike.coe_mem _
@@ -236,7 +241,7 @@ theorem exists_basis_algebraMap
     have key := hW' (Finset.range D ×ˢ s) (fun q => (g q.2).coeff q.1) ?_
     · ext k
       by_cases hk : k < D
-      · simpa using key (k, i) (Finset.mk_mem_product (Finset.mem_range.mpr hk) hi)
+      · exact key (k, i) (Finset.mk_mem_product (Finset.mem_range.mpr hk) hi)
       · rw [Polynomial.coeff_zero]
         exact Polynomial.coeff_eq_zero_of_natDegree_lt
           (lt_of_lt_of_le (hdeg i hi) (not_lt.mp hk))
@@ -384,10 +389,10 @@ theorem coe_polyEmb (p₀ : A[X]) :
       rw [← RatFunc.algebraMap_eq_C, ← IsScalarTower.algebraMap_apply E (RatFunc E) FE]
       rfl
     · simp only [polyEmb, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X,
-        Polynomial.coe_mapRingHom, Polynomial.map_X, RatFunc.algebraMap_X]
+        Polynomial.coe_mapRingHom, Polynomial.map_X]
       rfl
   have := DFunLike.congr_fun hLR p₀
-  simpa using this
+  exact this
 
 omit [IsScalarTower E (RatFunc E) FE] in
 include hKA hArat hker in
@@ -409,7 +414,7 @@ theorem rho_polyEmb (p₀ : A[X]) :
         Subtype.ext hX
       rw [e1, rho_algebraMap O ρ hρ]
   have := DFunLike.congr_fun hLR p₀
-  simpa using this
+  exact this
 
 theorem coeff_C_inv_mul_mem (f : E[X]) (c₀ : E)
     (hmax : ∀ c ∈ f.coeffs, A.valuation c ≤ A.valuation c₀) (n : ℕ) :

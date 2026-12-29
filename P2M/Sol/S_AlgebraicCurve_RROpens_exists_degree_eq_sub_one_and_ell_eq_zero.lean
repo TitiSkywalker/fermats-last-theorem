@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_RROpens_exists_finset_subset_ell_sub_sum_single_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_exists_sub_algebraMap_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_RROpens_exists_finset_subset_ell_sub_sum_single_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Place_exists_sub_algebraMap_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RROpens_exists_degree_eq_sub_one_and_ell_eq_zero
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single
 
@@ -42,7 +47,7 @@ theorem mem_valuationSubring_of_adicValuation_le_one {x : F} (hx : v.adicValuati
       rw [← hu, Units.inv_mul]
     have h2 : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) * x⁻¹ = 1 := by
       have := congrArg (fun a : v.toValuationSubring => (a : F)) h1
-      simpa using this
+      exact this
     have h3 : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) = x := by
       field_simp at h2
       exact h2
@@ -193,7 +198,7 @@ theorem main [IsAlgClosed K] [IsCurveOver K F] [Nonempty (Place K F)] (Kc : Divi
   have hD₁ : 2 ≤ ell D₁ := by
     have h1 := hRR D₁
     have hdegD : Divisor.degree D₁ = g + 1 := by
-      simp [D₁, Divisor.degree_single, hdeg1 v₀]
+      simp [D₁, hdeg1 v₀]
     rw [hdegD] at h1
     have : (0 : ℤ) ≤ ell (Kc - D₁) := Int.natCast_nonneg _
     omega
@@ -214,7 +219,7 @@ theorem main [IsAlgClosed K] [IsCurveOver K F] [Nonempty (Place K F)] (Kc : Divi
   set E : Divisor K F := ∑ v ∈ T, Finsupp.single v 1 with hE
   have hdegE : Divisor.degree E = g := by
     rw [hE, map_sum]
-    simp [Divisor.degree_single, hdeg1, hcard]
+    simp [hdeg1, hcard]
   have hellE : ell E = 1 := by
     have h1 := hRR E
     rw [hT, hdegE] at h1

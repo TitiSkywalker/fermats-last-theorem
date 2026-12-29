@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_antipode_antipode
 
 p2m_open "Coalgebra HopfAlgebra P2MW.S_HopfAlgebra_antipode_antipode.HopfAlgebra"
@@ -20,10 +26,10 @@ private theorem toConv_antipode_mul_toConv_id' :
     WithConv.toConv (antipode R (A := A)) * WithConv.toConv (LinearMap.id : A →ₗ[R] A)
       = (1 : WithConv (A →ₗ[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
+  simp only [LinearMap.convMul_def, WithConv.ofConv_toConv,
     LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
-  simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.id_coe, id_eq]
+  simp only [map_sum, LinearMap.mul'_apply, LinearMap.id_coe, id_eq]
   exact sum_antipode_mul_eq_algebraMap_counit (ℛ R a)
 
 end GeneralHopf
@@ -50,10 +56,10 @@ private theorem toConv_antipode_comp_antipode_mul_toConv_antipode' :
         * WithConv.toConv (antipode R (A := A))
       = (1 : WithConv (A →ₗ[R] A)) := by
   refine WithConv.ext (LinearMap.ext fun a => ?_)
-  simp only [LinearMap.convMul_def, LinearMap.convOne_def, WithConv.ofConv_toConv,
+  simp only [LinearMap.convMul_def, WithConv.ofConv_toConv,
     LinearMap.comp_apply, Algebra.linearMap_apply]
   rw [← (ℛ R a).eq]
-  simp only [map_sum, TensorProduct.map_tmul, LinearMap.mul'_apply, LinearMap.comp_apply]
+  simp only [map_sum, LinearMap.mul'_apply, LinearMap.comp_apply]
   exact sum_antipode_antipode_mul_antipode' (ℛ R a)
 
 private theorem antipode_comp_antipode' :

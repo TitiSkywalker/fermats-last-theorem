@@ -1,13 +1,16 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_Algebra_FormallySmooth_exists_etaleCoordinate_of_krullDimLE_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_supersingularProlongation_smoothPointStalk_of_affineChart
 
 set_option autoImplicit false
@@ -501,8 +504,8 @@ theorem solution
   let φ : Polynomial ↥Ab →+* ↥S :=
     Polynomial.eval₂RingHom ((algebraMap ↥B ↥S).comp (algebraMap ↥Ab ↥B)) (algebraMap ↥B ↥S t)
   have hφC : ∀ a, φ (Polynomial.C a) = algebraMap ↥B ↥S (algebraMap ↥Ab ↥B a) := fun a => by
-    simp [φ, Polynomial.coe_eval₂RingHom]
-  have hφX : φ Polynomial.X = algebraMap ↥B ↥S t := by simp [φ, Polynomial.coe_eval₂RingHom]
+    simp [φ]
+  have hφX : φ Polynomial.X = algebraMap ↥B ↥S t := by simp [φ]
 
   have hSO : ∀ f : ↥S, (f : ↥(fieldBar q M')) ∈ R.integers := by
     rintro ⟨f, g, h, hh, e⟩
@@ -710,7 +713,7 @@ theorem solution
       have : toOS f = toO ϖB * toOS c :=
         Subtype.ext (by
           have h := congrArg (fun z : ↥S => (z : ↥(fieldBar q M'))) hc
-          simp only [toOS, toO] at h ⊢
+          simp only [toO] at h ⊢
           exact h)
       show toOS f ∈ maximalIdeal _
       rw [this]; exact Ideal.mul_mem_right _ _ hϖO

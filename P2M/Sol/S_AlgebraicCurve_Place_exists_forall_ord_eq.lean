@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_forall_ord_eq
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ private theorem _root_.AlgebraicCurve.Place.mem_iff_adicValuation_le_one' (x : F
       apply hx
       have hy' : x⁻¹ * (y : F) = 1 := by
         have h := congrArg (fun z : v.toValuationSubring => (z : F)) hy
-        simpa using h
+        exact h
       have hxy : x = (y : F) := (inv_mul_eq_one₀ hx0).mp hy'
       rw [hxy]
       exact y.2
@@ -82,9 +88,9 @@ theorem ord_coe_unit_eq_zero_of_le {v w : Place K F}
     (h : v.toValuationSubring ≤ w.toValuationSubring) (u : v.toValuationSubringˣ) :
     w.ord ((u : v.toValuationSubring) : F) = 0 := by
   have hu0 : ((u : v.toValuationSubring) : F) ≠ 0 := by
-    simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    simp [ZeroMemClass.coe_eq_zero]
   have hui0 : (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) ≠ 0 := by
-    simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    simp [ne_eq]
   have h1 : 0 ≤ w.ord ((u : v.toValuationSubring) : F) :=
     (w.mem_iff_ord_nonneg' hu0).mp (h (u : v.toValuationSubring).2)
   have h2 : 0 ≤ w.ord (((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring) : F) :=
@@ -112,7 +118,7 @@ theorem exists_mem_and_not_mem {v w : Place K F} (hvw : v ≠ w) :
     intro x hx
     obtain ⟨u, hux⟩ := v.exists_unit_mul_zpow hx hπ
     have hu0 : ((u : v.toValuationSubring) : F) ≠ 0 := by
-      simp [ne_eq, ZeroMemClass.coe_eq_zero]
+      simp [ne_eq]
     conv_lhs => rw [hux]
     rw [w.ord_mul hu0 (zpow_ne_zero _ hπ0), ord_coe_unit_eq_zero_of_le hle u, zero_add, w.ord_zpow]
   rcases eq_or_ne (w.ord (π : F)) 0 with he | he
@@ -310,7 +316,7 @@ theorem exists_forall_ord_eq_of_sep (T : Finset (Place K F)) (n : Place K F → 
   have hunif : ∀ v : Place K F, ∃ π : F, π ≠ 0 ∧ v.ord π = 1 := fun v => by
     obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
     refine ⟨ϖ, ?_, v.ord_coe_irreducible hϖ⟩
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hϖ.ne_zero
+    simpa [ne_eq] using hϖ.ne_zero
   choose π hπ0 hπ1 using hunif
 
   set t : Place K F → F := fun v => π v ^ n v with ht

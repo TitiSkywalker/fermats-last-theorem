@@ -1,22 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_AutomorphicForm_eq_of_norm_div_eq_norm_div_of_mem_of_disjoint_sigmaClasses
-import Theorems.Thm_NumberField_exists_forall_card_le_mul_prod_of_forall_norm_eq_one_of_abs_log_norm_le
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_div_mem_unitBox_of_lintegral_orbital_doubleCoset_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_AutomorphicForm_eq_of_norm_div_eq_norm_div_of_mem_of_disjoint_sigmaClasses
+public import Theorems.Thm_NumberField_exists_forall_card_le_mul_prod_of_forall_norm_eq_one_of_abs_log_norm_le
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_div_mem_unitBox_of_lintegral_orbital_doubleCoset_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_card_le_mul_prod_pow_log_measure_of_lintegral_orbital_doubleCoset_ne_zero
 attribute [-instance] AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val AutomorphicForm.adeleArchAlgHom_apply AutomorphicForm.tensorPlaceHom_tmul AutomorphicForm.tensorArchHom_tmul AutomorphicForm.adelePlaceAlgHom_apply
@@ -74,7 +79,7 @@ theorem log_toReal_semiLocalHaar_doubleCoset_nonneg (v : HeightOneSpectrum (𝓞
   exact ENNReal.toReal_mono (semiLocalHaar_doubleCoset_lt_top K L v a).ne (one_le_semiLocalHaar_doubleCoset K L v a)
 
 theorem one_add_mul_le {A ℓ : ℝ} (hℓ : 0 ≤ ℓ) : 1 + A * (1 + ℓ) ≤ (1 + A) * (1 + ℓ) := by
-  nlinarith
+  linarith
 
 theorem prod_union_ite {α β : Type*} [CommMonoid β] [DecidableEq α] (S T : Finset α) (X Y : α → β) :
     ∏ v ∈ S ∪ T, (if v ∈ T then X v else Y v) = (∏ v ∈ S \ T, Y v) * ∏ v ∈ T, X v := by

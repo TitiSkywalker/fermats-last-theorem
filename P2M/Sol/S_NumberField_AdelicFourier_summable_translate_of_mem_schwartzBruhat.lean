@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Algebra.Module.ZLattice.Summable
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_summable_translate_of_mem_schwartzBruhat
 
 set_option autoImplicit false
@@ -215,9 +221,9 @@ theorem summable_translate_of_mem_schwartzBruhat_impl {f : 𝔸 → ℂ} (hf : f
   · intro x
     exact summable_zero
   · intro f g _ _ hf hg x
-    simpa [Pi.add_apply] using (hf x).add (hg x)
+    simpa using (hf x).add (hg x)
   · intro c f _ hf x
-    simpa [Pi.smul_apply, smul_eq_mul] using (hf x).mul_left c
+    simpa [smul_eq_mul] using (hf x).mul_left c
 
 end NumberField.AdelicFourier
 

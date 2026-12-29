@@ -1,37 +1,37 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
-import Mathlib.NumberTheory.GaussSum
-import Mathlib.FieldTheory.Finite.Trace
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.Data.Set.Card
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.RingTheory.Trace.Defs
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Data.Fintype.Sets
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.BigOperators
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_of_ramificationIdx_eq_one
-import Theorems.Thm_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
-import Theorems.Thm_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
+public import Mathlib.NumberTheory.GaussSum
+public import Mathlib.FieldTheory.Finite.Trace
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.Tactic.Ring
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.RingTheory.Trace.Defs
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.BigOperators
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasConductorExponentAt_comp_norm_of_ramificationIdx_eq_one
+public import Theorems.Thm_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
+public import Theorems.Thm_LanglandsTunnell_ncard_charpoly_coeff_pair_eq_ncard_symm_pair_of_finrank_eq_three
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_TateLocal_stdRootNumberAt_comp_norm_of_inertiaDeg_eq_three
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -79,7 +79,7 @@ private theorem mem_maximalIdeal_pow_iff (a : ℕ) (x : v.adicCompletionIntegers
     induction a generalizing x with
     | zero =>
       have hx1 : Valued.v (x : v.adicCompletion K) ≤ 1 := x.2
-      simpa using hx1
+      exact hx1
     | succ a ih =>
       rw [pow_succ] at hx
       refine Submodule.mul_induction_on hx ?_ ?_
@@ -1063,7 +1063,7 @@ private theorem mem_maximalIdeal_pow_iff (a : ℕ) (x : v.adicCompletionIntegers
     induction a generalizing x with
     | zero =>
       have hx1 : Valued.v (x : v.adicCompletion K) ≤ 1 := x.2
-      simpa using hx1
+      exact hx1
     | succ a ih =>
       rw [pow_succ] at hx
       refine Submodule.mul_induction_on hx ?_ ?_
@@ -1693,7 +1693,7 @@ private theorem apply_norm_eq_of_sub_one_mem [IsLocalRing R] (a h : ℕ) (hh : a
     rw [hNz, sq, mul_assoc]
     have := mul_eq_zero_of_mem_pow (maximalIdeal R) a h h (by omega) h0 hϖhmem
       (Ideal.mul_mem_right (Algebra.norm R z₀) _ hϖhmem)
-    simpa [mul_assoc] using this
+    simpa using this
 
   have hTzmem : Algebra.trace R R' z ∈ maximalIdeal R ^ h := by
     rw [hTz]; exact Ideal.mul_mem_right _ _ hϖhmem
@@ -2188,7 +2188,7 @@ private theorem gaussSum_eq_of_even (a h : ℕ) (ha : 2 ≤ a) (hah : a = 2 * h)
       invFun := fun m => ⟨(hunit m.1 m.2).unit, by
         simp only [IsUnit.unit_spec, add_sub_cancel_left]; exact m.2⟩
       left_inv := fun u => Subtype.ext (Units.ext (by simp))
-      right_inv := fun m => Subtype.ext (by simp [IsUnit.unit_spec]) }
+      right_inv := fun m => Subtype.ext (by simp) }
   have hcount : (univ.filter (fun u : Rˣ => (u : R) - c ∈ maximalIdeal R ^ h)).card =
       Nat.card (maximalIdeal R ^ h : Ideal R) := by
     rw [← Fintype.card_subtype, Nat.card_eq_fintype_card]
@@ -2572,7 +2572,7 @@ variable {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
 
 private theorem apply_mul_gaussSum_mulShift (Χ : Rˣ →* ℂˣ) (ψ : AddChar R ℂ) (t : Rˣ) :
     ((Χ t : ℂˣ) : ℂ) * gaussSum Χ (ψ.mulShift (t : R)) = gaussSum Χ ψ := by
-  simp only [gaussSum, AddChar.mulShift_apply, Finset.mul_sum]
+  simp only [gaussSum, Finset.mul_sum]
   simp_rw [← mul_assoc, ← Units.val_mul, ← map_mul]
   exact Fintype.sum_bijective _ (Group.mulLeft_bijective t) _ _ fun _ => rfl
 
@@ -2641,7 +2641,7 @@ private theorem sum_pow_three_eq (r ψ : k → R) (hψ : ∀ a b, ψ (a + b) = �
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [← nsmul_eq_mul, ← Finset.sum_const]
   refine (Finset.sum_congr ?_ fun p hp => ?_).symm
-  · ext p; simp only [mem_filter, mem_univ, true_and, Prod.ext_iff]
+  · ext p; simp only [mem_univ, true_and, Prod.ext_iff]
   · have hq : (p.1 + p.2.1 + p.2.2, p.1 * p.2.1 + p.2.1 * p.2.2 + p.2.2 * p.1) = q := (mem_filter.1 hp).2
     rw [← hq]
 
@@ -2656,7 +2656,7 @@ private theorem sum_comp_eq_pow_three {k' : Type} [Fintype k'] (r ψ : k → R) 
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [← hcount q.1 q.2, ← nsmul_eq_mul, ← Finset.sum_const]
   refine Finset.sum_congr ?_ fun y hy => ?_
-  · ext y; simp only [mem_filter, mem_univ, true_and, Prod.ext_iff]
+  · ext y; simp only [mem_filter, mem_univ, Prod.ext_iff]
   · obtain ⟨h1, h2⟩ := (mem_filter.1 hy).2
     rw [h1, h2]
 
@@ -3560,7 +3560,7 @@ private theorem image_higherUnitsAt {a : ℕ} (ha : 1 ≤ a) :
     ((↑) : (v.adicCompletion K)ˣ → v.adicCompletion K) '' higherUnitsAt K v a
       = {x : v.adicCompletion K | Valued.v (x - 1) ≤ WithZero.exp (-(a : ℤ))} := by
   ext x
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image]
   constructor
   · rintro ⟨u, hu, rfl⟩
     obtain ⟨-, h0 | h⟩ := (mem_higherUnitsAt_iff K v).mp hu
@@ -3623,14 +3623,14 @@ private theorem exists_mem_coset {a : ℕ} {u : v.adicCompletion K} (hu : Valued
     hxunit.map _
   refine ⟨hmk.unit, ?_⟩
   have := mem_coset_of_mk_eq K v a hmk.unit (x := x) hmk.unit_spec.symm
-  simpa [hxdef] using this
+  simpa using this
 
 private theorem setOf_valued_eq_one_eq_iUnion {a : ℕ} (ha : 1 ≤ a) :
     {u : v.adicCompletion K | Valued.v u = 1}
       = ⋃ r : (v.adicCompletionIntegers K ⧸ IsLocalRing.maximalIdeal (v.adicCompletionIntegers K) ^ a)ˣ,
           coset K v a r := by
   ext u
-  simp only [Set.mem_setOf_eq, Set.mem_iUnion]
+  simp only [Set.mem_iUnion]
   exact ⟨fun hu => exists_mem_coset K v hu, fun ⟨r, hr⟩ => valued_eq_one_of_mem_coset K v ha r hr⟩
 
 private theorem pairwise_disjoint_coset (a : ℕ) :
@@ -3789,7 +3789,7 @@ private theorem norm_apply_eq_one_of_valued_eq_one (χ : (v.adicCompletion K)ˣ 
   have hval : Valued.v (((x ^ m : v.adicCompletionIntegers K) : v.adicCompletion K) - 1)
       ≤ WithZero.exp (-(a : ℤ)) := by
     have h := (mk_eq_mk_iff K v a (x ^ m) 1).mp hmkpow
-    simpa using h
+    exact h
   have hmem : u ^ m ∈ higherUnitsAt K v a := by
     refine (mem_higherUnitsAt_iff K v).mpr ⟨?_, Or.inr ?_⟩
     · rw [Units.val_pow_eq_pow_val, map_pow, hu, one_pow]

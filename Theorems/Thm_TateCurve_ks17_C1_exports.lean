@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_KeystoneVocab
-import P2M.Util
-import P2M.Sol.S_TateCurve_ks17_C1_exports
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
+public import P2M.Sol.S_TateCurve_ks17_C1_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NNReal
 open TateCurve FLT.DivisorConvolution FLT.DivisorConvolution.BesgeCertificate Finset

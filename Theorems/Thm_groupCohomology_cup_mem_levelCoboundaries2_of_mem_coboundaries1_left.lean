@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_CupProduct
-import P2M.Util
-import P2M.Sol.S_groupCohomology_cup_mem_levelCoboundaries2_of_mem_coboundaries1_left
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_CupProduct
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_cup_mem_levelCoboundaries2_of_mem_coboundaries1_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 universe u

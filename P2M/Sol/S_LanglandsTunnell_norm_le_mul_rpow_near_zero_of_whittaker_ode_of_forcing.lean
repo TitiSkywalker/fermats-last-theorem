@@ -1,10 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_whittaker_ode_of_forcing
 
 set_option autoImplicit false
@@ -31,8 +37,7 @@ private lemma eA_hasDerivAt (t : ℝ) : HasDerivAt eA (-(eA t)) t := by
   unfold eA; simpa using h
 private lemma eB_hasDerivAt (t : ℝ) : HasDerivAt eB (eB t / 2) t := by
   have h : HasDerivAt (fun x : ℝ => Real.exp (x / 2)) (Real.exp (t / 2) * (1 / 2)) t := by
-    have h0 : HasDerivAt (fun x : ℝ => x / 2) (1 / 2) t := by
-      simpa using (hasDerivAt_id t).div_const (2 : ℝ)
+    have h0 : HasDerivAt (fun x : ℝ => x / 2) (1 / 2) t := (hasDerivAt_id t).div_const (2 : ℝ)
     exact h0.exp
   unfold eB; convert h using 1; ring
 
@@ -142,7 +147,7 @@ private lemma nsq_hasDerivAt {v : ℝ → ℂ} {v' : ℂ} {t : ℝ} (hv : HasDer
 
 private lemma cross_le (v w : ℂ) : v.re * w.re + v.im * w.im ≤ ‖v‖ * ‖w‖ := by
   have h1 : v.re * w.re + v.im * w.im = ((starRingEnd ℂ) v * w).re := by
-    simp [Complex.mul_re]
+    simp
   have h2 : ((starRingEnd ℂ) v * w).re ≤ ‖(starRingEnd ℂ) v * w‖ := Complex.re_le_norm _
   rw [h1]; refine h2.trans (le_of_eq ?_); rw [norm_mul, Complex.norm_conj]
 
@@ -160,21 +165,21 @@ private lemma rate_bound (p q g S m lre Li cp cm : ℝ) (hp : 0 ≤ p) (hq : 0 �
   have hqq : 0 ≤ q * q := mul_nonneg hq hq
 
   have hSg : 0 ≤ S * g := mul_nonneg hS hg0
-  have h1 : cp + cm ≤ S * g * (p + q) := by nlinarith
+  have h1 : cp + cm ≤ S * g * (p + q) := by linarith
   have h2 : 2 * (S * g * (p + q)) ≤ S * (Li * (p + q)) * (p + q) := by
     have := mul_le_mul_of_nonneg_left hg (mul_nonneg hS (add_nonneg hp hq))
-    nlinarith
+    linarith
   have h3 : S * (Li * (p + q)) * (p + q) ≤ S * Li * (2 * (p * p + q * q)) := by
-    have hsq : (p + q) * (p + q) ≤ 2 * (p * p + q * q) := by nlinarith [mul_self_nonneg (p - q)]
+    have hsq : (p + q) * (p + q) ≤ 2 * (p * p + q * q) := by linarith [mul_self_nonneg (p - q)]
     have hSL : 0 ≤ S * Li := mul_nonneg hS hLi
-    nlinarith [mul_le_mul_of_nonneg_left hsq hSL]
+    linarith [mul_le_mul_of_nonneg_left hsq hSL]
   have h4 : S * Li * (2 * (p * p + q * q)) ≤ m * Li * (2 * (p * p + q * q)) := by
     have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hSm hLi)
       (by positivity : (0:ℝ) ≤ 2 * (p * p + q * q))
     linarith
   have hdiag : 2 * (lre * (p * p)) + 2 * ((-lre) * (q * q)) ≤ 2 * |lre| * (p * p + q * q) := by
-    nlinarith [mul_le_mul_of_nonneg_right hl1 hpq, mul_le_mul_of_nonneg_right hl2 hqq]
-  nlinarith [h1, h2, h3, h4, hdiag]
+    linarith [mul_le_mul_of_nonneg_right hl1 hpq, mul_le_mul_of_nonneg_right hl2 hqq]
+  linarith [h1, h2, h3, h4, hdiag]
 
 private lemma rate_bound_forced (p q g S m lre Li cp cm φ η : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (hg0 : 0 ≤ g)
     (hS : 0 ≤ S) (hSm : S ≤ m) (hLi : 0 ≤ Li) (hg : 2 * g ≤ Li * (p + q)) (hη : 0 < η)
@@ -187,7 +192,7 @@ private lemma rate_bound_forced (p q g S m lre Li cp cm φ η : ℝ) (hp : 0 ≤
   have hθ0 : 0 ≤ η⁻¹ := inv_nonneg.mpr hη.le
   have amgm : ∀ r : ℝ, 2 * r * φ ≤ η * (r * r) + η⁻¹ * (φ * φ) := by
     intro r
-    have h1 : η * (2 * r * φ) ≤ η * η * (r * r) + φ * φ := by nlinarith [sq_nonneg (η * r - φ)]
+    have h1 : η * (2 * r * φ) ≤ η * η * (r * r) + φ * φ := by linarith [sq_nonneg (η * r - φ)]
     have h2 : η⁻¹ * (η * (2 * r * φ)) ≤ η⁻¹ * (η * η * (r * r) + φ * φ) := mul_le_mul_of_nonneg_left h1 hθ0
     calc 2 * r * φ = η⁻¹ * η * (2 * r * φ) := by rw [hθ, one_mul]
       _ = η⁻¹ * (η * (2 * r * φ)) := by ring
@@ -323,7 +328,7 @@ private lemma Phi_le (m₀ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
   have hpi : 0 ≤ 4 * π ^ 2 / 2 := by positivity
   have e1 : 2 * π * |k| * (1 - eA t) ≤ 2 * π * |k| := by nlinarith
   have e2 : 4 * π ^ 2 / 2 * (1 - eA t * eA t) ≤ 4 * π ^ 2 / 2 := by nlinarith [mul_nonneg hA0 hA0]
-  nlinarith [mul_le_mul_of_nonneg_left (add_le_add e1 e2) hLi]
+  linarith [mul_le_mul_of_nonneg_left (add_le_add e1 e2) hLi]
 
 private lemma Phi_ge (m₀ : ℝ) {t : ℝ} (ht : 0 ≤ t) : (2 * |l.re| + 2 * ‖l‖⁻¹ * m₀) * t ≤ Phi l k m₀ t := by
   unfold Phi
@@ -334,7 +339,7 @@ private lemma Phi_ge (m₀ : ℝ) {t : ℝ} (ht : 0 ≤ t) : (2 * |l.re| + 2 * �
   have hpi : 0 ≤ 4 * π ^ 2 / 2 := by positivity
   have e1 : 0 ≤ 2 * π * |k| * (1 - eA t) := mul_nonneg hk0 (by linarith)
   have e2 : 0 ≤ 4 * π ^ 2 / 2 * (1 - eA t * eA t) := mul_nonneg hpi (by nlinarith)
-  nlinarith [mul_nonneg hLi (add_nonneg e1 e2)]
+  linarith [mul_nonneg hLi (add_nonneg e1 e2)]
 
 include hf hf' hfeq in
 
@@ -401,7 +406,7 @@ private lemma Efun_le (hl : l ≠ 0) (m₀ : ℝ) (hm₀ : ‖ν ^ 2 - l ^ 2‖ 
     have h4 : Real.exp (-(Phi l k m₀ x + η * x)) * (E' - (rate l k m₀ x + η) * Efun l f x)
         ≤ Real.exp (-(Phi l k m₀ x + η * x)) * (2 * η⁻¹ * ‖Ff h x‖ ^ 2) :=
       mul_le_mul_of_nonneg_left (by linarith) hexp.le
-    nlinarith [h4, hforce]
+    linarith [h4, hforce]
   have hcont : ContinuousOn Z (Set.Ici 0) := fun x _ => ((hZ x).choose_spec.1.continuousAt).continuousWithinAt
   have hdiff : DifferentiableOn ℝ Z (interior (Set.Ici (0 : ℝ))) :=
     fun x _ => ((hZ x).choose_spec.1.differentiableAt).differentiableWithinAt
@@ -481,11 +486,11 @@ private theorem engine (hl : l ≠ 0) (m₀ : ℝ) (hm₀ : ‖ν ^ 2 - l ^ 2‖
     rw [hEt]
     have hp := norm_nonneg (vp l f t); have hq := norm_nonneg (vm l f t); have hg0 := norm_nonneg (Gf f t)
     have hsum : (‖vp l f t‖ + ‖vm l f t‖) ^ 2 ≤ 2 * (‖vp l f t‖ ^ 2 + ‖vm l f t‖ ^ 2) := by
-      nlinarith [sq_nonneg (‖vp l f t‖ - ‖vm l f t‖)]
+      linarith [sq_nonneg (‖vp l f t‖ - ‖vm l f t‖)]
     have h4 : (2 * ‖Gf f t‖) ^ 2 ≤ (‖l‖⁻¹ * (‖vp l f t‖ + ‖vm l f t‖)) ^ 2 :=
       pow_le_pow_left₀ (by positivity) hgl 2
     have hLi2 : 0 ≤ ‖l‖⁻¹ * ‖l‖⁻¹ := mul_nonneg hLi hLi
-    nlinarith [mul_le_mul_of_nonneg_left hsum hLi2]
+    linarith [mul_le_mul_of_nonneg_left hsum hLi2]
 
   have hPhi := Phi_le l k m₀ ht
   rw [← hρdef] at hPhi

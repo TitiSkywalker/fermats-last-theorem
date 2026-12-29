@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WLight_weierstrassP_qExpansion_package
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_weierstrassP_qExpansion_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ne_zero_forall_mul_qExpansion_coeff_fricke_mem_adjoin
 
 set_option autoImplicit false
@@ -145,7 +150,7 @@ theorem cT_mem (n : ℕ) : cT N a₁ a₂ n ∈ AZ N :=
 
 theorem card_fibre_le (n : ℕ) : Fintype.card {i : Idx // expo N a₁ i = n} ≤ (n + 1) * (n + 1) * 3 := by
   have := Fintype.card_le_of_injective _ (fibreMap_injective N a₁ n)
-  simpa [Fintype.card_prod, Fintype.card_fin] using this
+  simpa [Fintype.card_fin] using this
 
 theorem norm_cT_le (n : ℕ) : ‖cT N a₁ a₂ n‖ ≤ (n + 1) * (n + 1) * 3 * (2 * n) := by
   unfold cT
@@ -316,7 +321,7 @@ theorem summable_norm_Gt (ha : a₁ < N) (τ : ℍ) : Summable (fun i : Idx => �
     rw [summable_prod_of_nonneg (fun i => hM0 i.1)]
     refine ⟨fun p => ?_, ?_⟩
     · exact (hasSum_fintype _).summable
-    · simp only [tsum_fintype, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    · simp only [tsum_fintype, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       exact hMs.mul_left _
   refine Summable.of_nonneg_of_le (fun i => norm_nonneg _) (fun i => ?_) hMaj
   exact norm_Gt_le N a₁ a₂ ha τ i
@@ -360,7 +365,7 @@ theorem hasSum_cA (τ : ℍ) (ha0 : a₁ ≠ 0) :
   refine (hinj.hasSum_iff hsupp).1 ?_
   convert h1 using 1 <;> try rfl
   funext k
-  simp only [comp_apply, cA, ha0, ↓reduceIte, dvd_mul_right, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero ha0), hx]
+  simp only [comp_apply, cA, ha0, ↓reduceIte, dvd_mul_right, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero ha0)]
   rw [mul_pow, ← pow_mul, ← pow_mul]
   ring
 
@@ -408,7 +413,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 theorem summable_bound {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
@@ -442,7 +447,7 @@ theorem qExpansion_eq_of_hasSum (X : ℍ → ℂ) (hmd : MDifferentiable 𝓘(�
     · have hw' : 0 < im (w + N) := by simp [hw]
       simp only [comp_apply, ofComplex_apply_of_im_pos hw', ofComplex_apply_of_im_pos hw]
       have hq : qq N ⟨w + N, hw'⟩ = qq N ⟨w, hw⟩ := by
-        simp only [qq, UpperHalfPlane.coe_mk]
+        simp only [qq]
         have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
         rw [show 2 * (π : ℂ) * Complex.I * (w + N) / N = 2 * π * Complex.I * w / N + 2 * π * Complex.I by
           field_simp, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
@@ -627,7 +632,7 @@ theorem main (X : FD N) (v : Fin 2 → ZMod N) (hv : v ≠ 0) :
 
   set Wv : ℍ → ℂ := X.W v with hWv
   have h2pi : ((2 * (π : ℂ) * Complex.I) ^ 2) ≠ 0 := by
-    apply pow_ne_zero; simp [Real.pi_ne_zero, Complex.I_ne_zero]
+    apply pow_ne_zero; simp [Complex.I_ne_zero]
   have hWτ : ∀ τ : ℍ, Wv τ = zeta N ^ a₂ * qq N τ ^ a₁ / (1 - zeta N ^ a₂ * qq N τ ^ a₁) ^ 2 + 1 / 12 +
       ∑' p : ℕ+ × ℕ+, Ft N a₁ a₂ τ p := by
     intro τ

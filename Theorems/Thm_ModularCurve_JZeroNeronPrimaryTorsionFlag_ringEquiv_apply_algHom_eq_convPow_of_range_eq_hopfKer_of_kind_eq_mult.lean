@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_ringEquiv_apply_algHom_eq_convPow_of_range_eq_hopfKer_of_kind_eq_mult
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_ringEquiv_apply_algHom_eq_convPow_of_range_eq_hopfKer_of_kind_eq_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring CategoryTheory
 theorem ModularCurve.JZeroNeronPrimaryTorsionFlag.ringEquiv_apply_algHom_eq_convPow_of_range_eq_hopfKer_of_kind_eq_mult
     (p : ℕ) [Fact p.Prime] (q : ℕ) [Fact q.Prime]

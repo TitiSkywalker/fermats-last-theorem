@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,7 +38,7 @@ theorem order_jqModC_def : (jqModC K).order = -1 := by
     rw [not_le] at hlt
     refine HahnSeries.coeff_order_eq_zero.not.mpr (jqModC_ne_zero_def K) ?_
     have h := coeff_jqModC_pow_of_lt K (b := 1) (m := (jqModC K).order)
-      (by simpa using hlt)
+      (hlt)
     simpa using h
 
 theorem order_qExpandC (p : ℕ) [NeZero p] {f : LaurentSeries K} (hf : f ≠ 0) :
@@ -153,7 +159,7 @@ theorem irreducible_uniformizerMod (hF : jqModC K ∈ F) :
   · rintro a b hab
     have hab' : jModInvElt K hF = (a : F) * (b : F) := by
       have := congrArg (fun z : qIntegersBar K F => (z : F)) hab
-      simpa using this
+      exact this
     have ha0 : (a : F) ≠ 0 := by
       intro h
       exact jModInvElt_ne_zero K hF (by rw [hab', h, zero_mul])

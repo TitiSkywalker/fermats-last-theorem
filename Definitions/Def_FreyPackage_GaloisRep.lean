@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

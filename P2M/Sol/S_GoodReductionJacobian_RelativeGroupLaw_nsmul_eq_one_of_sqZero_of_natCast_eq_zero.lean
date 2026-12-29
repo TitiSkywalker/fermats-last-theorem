@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_sqZero_of_natCast_eq_zero
 
 set_option autoImplicit false
@@ -128,7 +134,7 @@ theorem kw_rglcktf_eq_zero_of_mem_sq (hkerφ : RingHom.ker φ ^ 2 = ⊥)
 theorem kw_rglcktf_sub_algebraMap_mem_augIdeal (x : B) :
     x - algebraMap R B (ε₀ x) ∈ RingHom.ker ε₀ := by
   have _ := kw_rglcktf_axiomAnchor
-  simp [RingHom.mem_ker, map_sub, AlgHom.commutes]
+  simp [map_sub, AlgHom.commutes]
 
 end RingTheory
 
@@ -186,7 +192,7 @@ theorem kw_rglcktfm_fourTerm_tensorPair (ε₀ : B →ₐ[R] R) {J : Ideal C} (h
   | zero => simp
   | add x y hx hy => simp only [map_add]; linear_combination hx + hy
   | tmul b c =>
-    simp only [kwTensorPair, Algebra.TensorProduct.lift_tmul]
+    simp only [Algebra.TensorProduct.lift_tmul]
     have key : (p b - kwTrivLift ε₀ b) * (q c - kwTrivLift ε₀ c) = 0 := by
       have hmem : (p b - kwTrivLift ε₀ b) * (q c - kwTrivLift ε₀ c) ∈ J ^ 2 := by
         rw [pow_two]
@@ -210,7 +216,7 @@ theorem kw_rglcktfm_tensorPair_lifts_trivLift (ε₀ : B →ₐ[R] R) {S' : Type
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul b c =>
-    simp only [kwTensorPair, Algebra.TensorProduct.lift_tmul, kw_rglcktf_trivLift_apply,
+    simp only [Algebra.TensorProduct.lift_tmul, kw_rglcktf_trivLift_apply,
       map_mul, hp b, hq c, map_mul]
 
 end FourTerm

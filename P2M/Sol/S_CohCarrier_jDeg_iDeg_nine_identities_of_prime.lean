@@ -1,14 +1,17 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
-import Theorems.Thm_CohCarrier_index_range_iotaDeg_of_prime_sq
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
-import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
-import Theorems.Thm_CohCarrier_heckeSym_top
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_dvd
-import Theorems.Thm_CohCarrier_jDeg_iDeg_corner_of_prime_sq
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_jDeg_comp_iDegP_self
+public import Theorems.Thm_CohCarrier_index_range_iotaDeg_of_prime_sq
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeT
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_cross_eq_index_smul_heckeTlower
+public import Theorems.Thm_CohCarrier_heckeSym_top
+public import Theorems.Thm_CohCarrier_jDeg_iDeg_corner_of_prime_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_iDeg_nine_identities_of_prime
 
 set_option autoImplicit false
@@ -66,7 +69,7 @@ private theorem hom_comp (d : ℕ) [NeZero d]
   apply Subtype.ext
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [iotaDeg, conjLowerMat, Matrix.of_apply, mul_one, Int.ediv_one]
+    simp [iotaDeg, conjLowerMat, mul_one, Int.ediv_one]
 
 private theorem range_outer_eq_lower :
     (iotaDeg N (N * q) ⊤ ⊤ 1 (levelLE_N_Nq N q)).range = GammaHLower N ⊤ q := by
@@ -85,7 +88,7 @@ private theorem range_outer_eq_lower :
     · apply Subtype.ext
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [iotaDeg, conjLowerMat, Matrix.of_apply, mul_one, Int.ediv_one]
+        simp [iotaDeg, conjLowerMat, mul_one, Int.ediv_one]
 
 private theorem range_inner_q_eq_upper :
     (iotaDeg (N * q) (N * q ^ 2) ⊤ ⊤ q (levelLE_Nq_Nq2_q N q)).range
@@ -170,7 +173,7 @@ private theorem mul_inv_apply_10 (x y : SL(2, ℤ)) :
     (x * y⁻¹) 1 0 = x 1 0 * y 1 1 - x 1 1 * y 1 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
     Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val',
     Matrix.cons_val_fin_one, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
@@ -289,7 +292,7 @@ private theorem range_inner_1_eq_lower :
     · apply Subtype.ext
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [iotaDeg, conjLowerMat, Matrix.of_apply, mul_one, Int.ediv_one]
+        simp [iotaDeg, conjLowerMat, Matrix.of_apply, mul_one]
 
 private theorem lower_relindex_one
     (h1 : LevelLE N (N * q ^ 2) (⊤ : Subgroup (ZMod N)ˣ)

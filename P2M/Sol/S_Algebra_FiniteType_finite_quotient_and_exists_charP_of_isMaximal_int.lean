@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_finite_quotient_of_isMaximal_of_finiteType_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FiniteType_finite_quotient_and_exists_charP_of_isMaximal_int
 
 set_option autoImplicit false

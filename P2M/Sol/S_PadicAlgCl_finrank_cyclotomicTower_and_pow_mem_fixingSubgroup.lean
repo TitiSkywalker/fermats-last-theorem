@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ lemma pow_p_sub_one_of_dvd {a k : ℕ} (hk : 2 ≤ k) (ha : 1 ≤ a) (h1 : p ^ k
   have hsplit : ∑ i ∈ Finset.range (p + 1), (p ^ k * u) ^ i * (p.choose i) =
       1 + p ^ k * u * p + ∑ i ∈ Finset.range (p - 1), (p ^ k * u) ^ (i + 2) * (p.choose (i + 2)) := by
     rw [hp1, Finset.sum_range_succ', Finset.sum_range_succ']
-    simp only [pow_zero, Nat.choose_zero_right, mul_one, zero_add, pow_one,
+    simp only [pow_zero, Nat.choose_zero_right, zero_add, pow_one,
       Nat.choose_one_right]
     ring
 
@@ -232,7 +238,7 @@ lemma irreducible_cyclotomic (k : ℕ) : Irreducible (cyclotomic (p ^ (k + 1)) �
 
   have hcomp : (algEquivAevalXAddC (1 : ℚ_[p])) (cyclotomic (p ^ (k + 1)) ℚ_[p]) =
       (cyclotomic (p ^ (k + 1)) ℚ_[p]).comp (X + 1) := by
-    simp [algEquivAevalXAddC, comp_eq_aeval]
+    simp [comp_eq_aeval]
   rw [← hcomp] at hirrQ
   exact (MulEquiv.irreducible_iff (algEquivAevalXAddC (1 : ℚ_[p])).toMulEquiv).mp hirrQ
 

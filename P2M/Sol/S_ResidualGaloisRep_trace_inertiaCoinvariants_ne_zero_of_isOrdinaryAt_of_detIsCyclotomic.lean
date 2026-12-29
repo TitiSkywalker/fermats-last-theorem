@@ -1,10 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Theorems.Thm_GaloisRepAdic_exists_basis_iSup_range_sub_one_eq_span_of_isOrdinaryAt_of_detIsCyclotomic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Theorems.Thm_GaloisRepAdic_exists_basis_iSup_range_sub_one_eq_span_of_isOrdinaryAt_of_detIsCyclotomic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_trace_inertiaCoinvariants_ne_zero_of_isOrdinaryAt_of_detIsCyclotomic
 
 set_option autoImplicit false
@@ -52,7 +54,7 @@ theorem solution
   rw [htr, zero_smul] at hEb
   have hE0 : E = 0 := bQ.ext fun i => by
     fin_cases i
-    simpa using hEb
+    exact hEb
   haveI : Nontrivial (ρbar.V ⧸ (⨆ τ ∈ P.inertiaSubgroupIn ℚ, LinearMap.range (ρbar.ρ τ - 1))) := Module.nontrivial_of_finrank_eq_succ hQ1
   obtain ⟨q, hq⟩ := exists_ne (0 : ρbar.V ⧸ (⨆ τ ∈ P.inertiaSubgroupIn ℚ, LinearMap.range (ρbar.ρ τ - 1)))
   obtain ⟨q', hq'⟩ := hsurj q

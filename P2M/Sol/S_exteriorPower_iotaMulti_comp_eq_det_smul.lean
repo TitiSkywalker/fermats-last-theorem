@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exteriorPower_iotaMulti_comp_eq_det_smul
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ lemma alternatingMap_apply_matrix_smul {A : Type*} [CommRing A] {M N : Type*} [A
   let L : (Fin n → A) →ₗ[A] M := Fintype.linearCombination A f
   let b : Module.Basis (Fin n) A (Fin n → A) := Pi.basisFun A (Fin n)
   have hL : ∀ i, L (b i) = f i := fun i => by
-    simp [L, b, Fintype.linearCombination_apply_single]
+    simp [L, b]
   have key : g.compLinearMap L = b.det.smulRight (g f) := by
     refine Module.Basis.ext_alternating b fun v hv => ?_
     let σ : Equiv.Perm (Fin n) := Equiv.ofBijective v (Finite.injective_iff_bijective.1 hv)
@@ -22,10 +28,10 @@ lemma alternatingMap_apply_matrix_smul {A : Type*} [CommRing A] {M N : Type*} [A
     have h2 : (fun i => b (v i)) = b ∘ σ := rfl
     rw [AlternatingMap.compLinearMap_apply, h1, AlternatingMap.map_perm, AlternatingMap.smulRight_apply,
       h2, AlternatingMap.map_perm, Module.Basis.det_self]
-    simp [Units.smul_def, Int.cast_smul_eq_zsmul]
+    simp [Int.cast_smul_eq_zsmul]
   have h3 : (fun j => ∑ i, a i j • f i) = fun j => L (a.transpose j) := by
     funext j
-    simp [L, Fintype.linearCombination_apply, Matrix.transpose_apply]
+    simp [L, Fintype.linearCombination_apply]
   have h4 := congrArg (fun G : (Fin n → A) [⋀^Fin n]→ₗ[A] N => G (fun j => a.transpose j)) key
   simp only [AlternatingMap.compLinearMap_apply, AlternatingMap.smulRight_apply] at h4
   rw [h3, h4, show (fun j => a.transpose j) = a.transpose from rfl, Pi.basisFun_det_apply]

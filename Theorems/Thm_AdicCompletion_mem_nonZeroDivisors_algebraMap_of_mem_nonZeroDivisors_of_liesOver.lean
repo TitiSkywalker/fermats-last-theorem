@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AdicCompletionGaloisAction
-import P2M.Util
-import P2M.Sol.S_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
+module
+public import Mathlib
+public import Definitions.Def_AdicCompletionGaloisAction
+public import P2M.Util
+public import P2M.Sol.S_AdicCompletion_mem_nonZeroDivisors_algebraMap_of_mem_nonZeroDivisors_of_liesOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_existsUnique_ringHom_of_isAdicComplete
 set_option autoImplicit false
 
@@ -53,8 +59,7 @@ theorem liftOfIsAdicCompleteAux_compat (J : Ideal S) (θ : A →+* S) (x : S) (h
     (Ideal.Quotient.factorPow J hle).comp (liftOfIsAdicCompleteAux J θ x hx n) =
       liftOfIsAdicCompleteAux J θ x hx m := by
   ext F
-  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factorPow,
-    Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
+  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
   exact liftOfIsAdicComplete_sum_range_sub_sum_range_mem J θ x hx F hle
 
 end PowerSeries
@@ -85,7 +90,7 @@ theorem liftOfIsAdicComplete_eq_of_forall_sub_mem (J : Ideal S) [IsHausdorff J S
     (h : ∀ n, a - b ∈ J ^ n) : a = b := by
   refine sub_eq_zero.mp (IsHausdorff.haus ‹_› _ fun n => ?_)
   rw [SModEq.zero]
-  simpa [smul_eq_mul, Ideal.mul_top] using h n
+  simpa [Ideal.mul_top] using h n
 
 end PowerSeries
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_card_algHom_le_finrank_residueField_tensorProduct
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_card_algHom_le_finrank_residueField_tensorProduct
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_finite_and_natCard_le_finrank_tensorProduct_sections_of_isFinite
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem solution
     apply ext_of_isAffine
     ext a
     have := congrArg (fun φ : Γ(Xf, ⊤) →ₐ[R] Ω => φ a) h
-    simp only [Φ, AlgHom.coe_mk, RingHom.coe_comp, Function.comp_apply] at this
+    simp only [Φ, RingHom.coe_comp, Function.comp_apply] at this
     exact (Scheme.ΓSpecIso (.of Ω)).commRingCatIsoToRingEquiv.injective this
   obtain ⟨hfinHom, hcard⟩ :=
     Algebra.card_algHom_le_finrank_residueField_tensorProduct R Γ(Xf, ⊤) Ω

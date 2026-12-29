@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Polynomial.roots_filter_valuation_eq_singleton_of_kroneckerShape
     {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)

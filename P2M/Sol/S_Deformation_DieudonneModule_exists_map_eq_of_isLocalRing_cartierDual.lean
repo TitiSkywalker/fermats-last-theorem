@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
-import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_le_pow_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_DieudonneModule_finrank_adjoin_coeff_le_natCard
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_exists_surjective_of
+public import Theorems.Thm_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_le_pow_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_DieudonneModule_finrank_adjoin_coeff_le_natCard
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_DieudonneModule_exists_map_eq_of_isLocalRing_cartierDual
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq CartierDual.map_apply CartierDual.congr_apply CartierDual.congr_symm_apply CartierDual.pairing_apply CartierDual.mapAlgHom_apply CartierDual.mapLinear_apply HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -63,7 +68,7 @@ theorem exists_of_eq_of_verschiebung_iterate_eq_zero {n : ℕ} {z : DieudonneMod
   have hVy : (wittHomVerschiebung R p L C)^[n] y = 0 :=
     of_injective L (hz.trans (map_zero _).symm)
   have hcoe := congrArg (fun t : wittHom R p L C => (t : TruncatedWittVector p L C)) hVy
-  simp only [coe_verschiebung_iterate, ZeroMemClass.coe_zero] at hcoe
+  simp only [coe_verschiebung_iterate] at hcoe
   obtain ⟨Y, hY⟩ := WittVector.truncate_surjective p L C (y : TruncatedWittVector p L C)
   have hlow : ∀ i : Fin L, (i : ℕ) < L - n → (y : TruncatedWittVector p L C).coeff i = 0 := by
     intro i hi
@@ -109,10 +114,10 @@ noncomputable def inrB : B →ₐc[k] A ⊗[k] B :=
     ((Bialgebra.TensorProduct.lid k B).symm : B →ₐc[k] k ⊗[k] B)
 
 @[scoped simp] theorem inlB_apply (a : A) : inlB k A B a = a ⊗ₜ[k] 1 := by
-  simp [inlB, Bialgebra.unitBialgHom]
+  simp [inlB]
 
 @[scoped simp] theorem inrB_apply (b : B) : inrB k A B b = 1 ⊗ₜ[k] b := by
-  simp [inrB, Bialgebra.unitBialgHom]
+  simp [inrB]
 
 theorem inlB_toRingHom :
     ((inlB k A B : A →ₐc[k] A ⊗[k] B) : A →ₐ[k] A ⊗[k] B).toRingHom =
@@ -310,7 +315,7 @@ noncomputable def τ : A ⊗[𝕜] S.D →ₐ[𝕜] A ⊗[𝕜] B :=
   Algebra.TensorProduct.productMap (Algebra.TensorProduct.includeLeft : A →ₐ[𝕜] A ⊗[𝕜] B) S.D.val
 
 theorem τ_tmul (a : A) (d : S.D) : S.τ (a ⊗ₜ[𝕜] d) = (a ⊗ₜ[𝕜] (1 : B)) * (d : A ⊗[𝕜] B) := by
-  simp [τ, Algebra.TensorProduct.productMap_apply_tmul]
+  simp [τ]
 
 theorem one_tmul_coeff_mem_range (x : wittHom 𝕜 p S.N B) (i : Fin S.N) :
     (1 : A) ⊗ₜ[𝕜] (x : TruncatedWittVector p S.N B).coeff i ∈ S.τ.range := by

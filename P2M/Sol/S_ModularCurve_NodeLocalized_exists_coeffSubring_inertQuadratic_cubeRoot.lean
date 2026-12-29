@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeDescent
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_coeffSubring_inertQuadratic_cubeRoot
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -71,7 +76,7 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
     have hmul : (((u⁻¹ : Aˣ) : A) : Qb) * (c : Qb) = 1 := by
       have h := congrArg (fun z : A => (z : Qb)) u.inv_mul
       rw [hu] at h
-      simpa using h
+      exact h
     have hinv : (c : Qb)⁻¹ = (((u⁻¹ : Aˣ) : A) : Qb) := inv_eq_of_mul_eq_one_left hmul
     have hinvmem : (c : Qb)⁻¹ ∈ coeffSubring A K :=
       (mem_coeffSubring_iff' (A := A) K).mpr ⟨hinv ▸ ((u⁻¹ : Aˣ) : A).2, K.inv_mem hcK⟩
@@ -92,7 +97,7 @@ theorem red_inv_eq_zero_of_not_mem (red : A →+* k) (q : ℕ) [Fact q.Prime] [C
   obtain ⟨b, hb⟩ := hu.exists_left_inv
   have hb' : (b : Qb) * y⁻¹ = 1 := by
     have h := congrArg (fun z : A => (z : Qb)) hb
-    simpa using h
+    exact h
   have hy0 : y ≠ 0 := fun h => hyA (h ▸ zero_mem A)
   rw [mul_inv_eq_one₀ hy0] at hb'
   exact hyA (hb' ▸ b.2)
@@ -151,7 +156,7 @@ theorem red_ne_red_zeta (red : A →+* k) (K : IntermediateField ℚ Qb)
     {ζ : Qb} (hζA : ζ ∈ A) (hζ : ζ ^ 2 + ζ + 1 = 0) (d : ↥(coeffSubring A K))
     (hd : redRestrict red K d = red ⟨ζ, hζA⟩) : False := by
   apply hirr d
-  have hz : (⟨ζ, hζA⟩ : A) ^ 2 + ⟨ζ, hζA⟩ + 1 = 0 := Subtype.ext (by simpa using hζ)
+  have hz : (⟨ζ, hζA⟩ : A) ^ 2 + ⟨ζ, hζA⟩ + 1 = 0 := Subtype.ext (hζ)
   have h := congrArg red hz
   rw [map_add, map_add, map_pow, map_one, map_zero] at h
   rw [map_add, map_add, map_pow, map_one, hd]

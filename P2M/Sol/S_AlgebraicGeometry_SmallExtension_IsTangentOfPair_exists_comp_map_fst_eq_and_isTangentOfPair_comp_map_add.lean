@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
 
 set_option autoImplicit false
@@ -444,7 +449,7 @@ theorem solution
   have hnilq : ∀ y ∈ RingHom.ker q.hom, IsNilpotent y := by
     intro y hy
     have hy' : y ∈ I.map (algebraMap T' C) := by
-      simpa [q, RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem] using hy
+      simpa [q, Ideal.Quotient.eq_zero_iff_mem] using hy
     exact ⟨2, hsq y hy'⟩
   have HP := AlgebraicGeometry.isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent H
     Ideal.Quotient.mk_surjective hnilq

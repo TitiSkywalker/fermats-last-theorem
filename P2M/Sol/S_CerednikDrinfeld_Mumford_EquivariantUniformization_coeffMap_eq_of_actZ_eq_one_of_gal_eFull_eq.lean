@@ -1,6 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_EquivariantUniformization_coeffMap_eq_of_actZ_eq_one_of_gal_eFull_eq
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem solution
     have he := hzero e (Finset.mem_univ e)
     have hw : (D.w e : ℤ) ≠ 0 := by exact_mod_cast (D.w e).pos.ne'
     have := (mul_eq_zero.mp he).resolve_left hw
-    simpa using mul_self_eq_zero.mp this
+    exact mul_self_eq_zero.mp this
 
   have hpre : 𝒰.P.precomp (((actZ σ)⁻¹ : ↥(ribbonKernel D) ≃ₗ[ℤ] ↥(ribbonKernel D)) :
       ↥(ribbonKernel D) →ₗ[ℤ] ↥(ribbonKernel D)) u = u := by

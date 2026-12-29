@@ -1,13 +1,19 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_etale_nonempty_bialgEquiv_baseChange_residueField_of_henselianLocalRing
-import Theorems.Thm_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_etale_nonempty_bialgEquiv_baseChange_residueField_of_henselianLocalRing
+public import Theorems.Thm_Algebra_Etale_existsUnique_bialgHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_etale_bialgHom_injective_forall_existsUnique_comp_eq_of_henselianLocalRing_of_residueField
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 p2m_open "IsLocalRing Coalgebra TensorProduct Coalgebra.TensorProduct"
@@ -47,7 +53,7 @@ lemma t_coassoc (e : A ≃ₐ[R] B) :
   rw [tComul_apply e a (ℛ R a)]
   simp only [map_sum, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
   simp_rw [tComul_apply e _ (ℛ R _)]
-  simp only [TensorProduct.sum_tmul, TensorProduct.tmul_sum, map_sum]
+  simp only [TensorProduct.sum_tmul, TensorProduct.tmul_sum]
   try simp only [map_sum, AlgHom.coe_coe, Algebra.TensorProduct.assoc_tmul]
   try simp only [AlgEquiv.toLinearMap_apply] at key
   exact key.symm
@@ -59,7 +65,7 @@ lemma t_rTensor (e : A ≃ₐ[R] B) :
   obtain ⟨a, rfl⟩ := e.surjective b
   simp only [AlgHom.comp_apply]
   rw [tComul_apply e a (ℛ R a)]
-  simp [map_sum, sum_counit_tmul_map_eq]
+  simp [sum_counit_tmul_map_eq]
 
 lemma t_lTensor (e : A ≃ₐ[R] B) :
     (Algebra.TensorProduct.map (.id R B) (tCounit e)).comp (tComul e)
@@ -68,7 +74,7 @@ lemma t_lTensor (e : A ≃ₐ[R] B) :
   obtain ⟨a, rfl⟩ := e.surjective b
   simp only [AlgHom.comp_apply]
   rw [tComul_apply e a (ℛ R a)]
-  simp [map_sum, sum_map_tmul_counit_eq]
+  simp [sum_map_tmul_counit_eq]
 
 @[reducible] noncomputable def transportBialgebra (e : A ≃ₐ[R] B) : Bialgebra R B :=
   Bialgebra.ofAlgHom (tComul e) (tCounit e) (t_coassoc e) (t_rTensor e) (t_lTensor e)
@@ -183,7 +189,7 @@ theorem map_id_comp {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   refine DFunLike.ext _ _ fun x => ?_
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul s a => simp [Bialgebra.TensorProduct.map_tmul]
+  | tmul s a => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 end MapId
@@ -453,7 +459,7 @@ theorem solution
         | add y₁ y₂ h₁ h₂ => simp only [tmul_add, map_add, h₁, h₂]
         | tmul s x =>
           simp only [BialgHom.coe_comp, Function.comp_apply, BialgEquiv.coe_toBialgHom,
-            Bialgebra.TensorProduct.map_tmul, BialgHom.id_apply]
+            BialgHom.id_apply]
           simp only [θH, θS, theta_tmul, Bialgebra.TensorProduct.map_tmul, BialgHom.id_apply]
 
     have hkι : (Bialgebra.TensorProduct.map (BialgHom.id (ResidueField R) (ResidueField R)) ι).comp
@@ -470,7 +476,7 @@ theorem solution
       | zero => simp
       | add w₁ w₂ h₁ h₂ => simp only [map_add, h₁, h₂]
       | tmul κ x =>
-        simp only [c1, c2, Bialgebra.TensorProduct.map_tmul, BialgHom.id_apply]
+        simp only [c1, c2, Bialgebra.TensorProduct.map_tmul]
         congr 1
         have := congr($hkι (e.symm x))
         simpa only [BialgHom.coe_comp, Function.comp_apply, BialgEquiv.coe_toBialgHom,

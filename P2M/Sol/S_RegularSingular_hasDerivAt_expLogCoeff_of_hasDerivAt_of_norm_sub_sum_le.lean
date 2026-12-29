@@ -1,9 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_hasDerivAt_expLogCoeff_of_hasDerivAt_of_norm_sub_sum_le
 
 set_option autoImplicit false
@@ -28,11 +33,11 @@ theorem coeff_eq_zero_of_norm_sum_smul_le {ι : Type*} [Fintype ι] (r : ℕ) (e
       show ‖∑ i, d i l * ((y : ℂ) ^ e i * ((Real.log y : ℝ) : ℂ) ^ n i)‖ ≤ K * y ^ θ
       have h1 : (∑ i, ((y : ℂ) ^ e i * ((Real.log y : ℝ) : ℂ) ^ n i) • d i) l
           = ∑ i, d i l * ((y : ℂ) ^ e i * ((Real.log y : ℝ) : ℂ) ^ n i) := by
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+        simp only [Finset.sum_apply, smul_eq_mul]
         exact Finset.sum_congr rfl fun i _ => mul_comm _ _
       rw [← h1]
       exact (norm_le_pi_norm _ l).trans (hd y ⟨hy0, hy1⟩)⟩
-  simpa using hS i (hθ i)
+  exact hS i (hθ i)
 
 end ExpLogCoeffDerivEngine
 
@@ -121,7 +126,7 @@ theorem solution
     have hd0 : d = 0 := coeff_eq_zero_of_norm_sum_smul_le r e n hinj θ hθ d _ hbound
     intro i
     have := congrFun hd0 i
-    simp only [hd, Pi.zero_apply] at this
+    simp only [Pi.zero_apply] at this
     exact sub_eq_zero.1 this
 
   have hgo : ContinuousOn (g i₀) (Set.Ioo 0 2) := (hg i₀).mono Set.Ioo_subset_Ioc_self

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_NeronModelInfra_exists_lift_forall_dense_preimage_fibre_of_isPullback_of_forall_dense_preimage_fibre
-import Theorems.Thm_NeronModelInfra_exists_isClosedImmersion_range_eq_closure_isOpenImmersion_of_forall_dense_preimage_fibre
-import Theorems.Thm_NeronModelInfra_exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
-import Theorems.Thm_NeronModelInfra_exists_opens_forall_dense_preimage_fibre_of_isPullback_glue_translate_of_section
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_NeronModelInfra_exists_lift_forall_dense_preimage_fibre_of_isPullback_of_forall_dense_preimage_fibre
+public import Theorems.Thm_NeronModelInfra_exists_isClosedImmersion_range_eq_closure_isOpenImmersion_of_forall_dense_preimage_fibre
+public import Theorems.Thm_NeronModelInfra_exists_isSeparated_isOpenImmersion_isPullback_glue_translate_of_isClosedImmersion_of_section
+public import Theorems.Thm_NeronModelInfra_exists_opens_forall_dense_preimage_fibre_of_isPullback_glue_translate_of_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_glue_translate_baseChange_isOpenImmersion_forall_range_subset_of_forall_dense_preimage_fibre
 
 set_option autoImplicit false
@@ -606,7 +610,7 @@ theorem gen₂ (G : Glued C) (p : ↥G.Y'') (hp : G.y''.base p ≠ IsLocalRing.c
         rw [Scheme.Hom.comp_apply] at e
         rw [← e]; exact hp)
       have h := congrArg (fun f => f.base ⟨x, hx⟩) (C.tr_W₀ G)
-      simp only [Scheme.Hom.comp_apply] at h
+      simp only at h
       exact ⟨_, h.symm⟩
 
   have hz : C.yp.base z ≠ IsLocalRing.closedPoint C.R'' := by
@@ -975,6 +979,6 @@ theorem solution
     ⟨G.jj.1, inferInstance, G.jj.2, fun x x₁ x₂ h₁ h₂ h₃ h₄ => C.dom G x x₁ x₂ h₁ h₂ h₃ h₄⟩, C.progress G⟩
   · rw [Category.assoc, G.jj.2, Ctx.k_yp]
   · intro T t' w a b c ha hb hc
-    simp only [RelativeGroupLaw.baseChangePointOfBase_coe]
+    simp only
     exact C.hext₂ G t' w a b c ha hb hc
   · rw [Category.assoc, G.jj.2, Ctx.ap_yp]

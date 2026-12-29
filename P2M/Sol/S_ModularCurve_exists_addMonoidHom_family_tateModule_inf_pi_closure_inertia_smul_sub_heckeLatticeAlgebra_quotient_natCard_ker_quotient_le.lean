@@ -1,15 +1,14 @@
-import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CuspForm_HeckeEvalForms
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_nsmul_generator_idempotent_tower_heckeAlg_tateModule_inf_pi_closure_inertia_smul_sub
-import Theorems.Thm_CuspForm_heckeEvalForms_range_eq_top
-import Theorems.Thm_ModularCurve_ker_heckeEvalForms_latticeRestrict_eq_ker_heckeEvalBar
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import Theorems.Thm_ModularCurve_heckeTorsion_jZero_finite_of_natCast_mem
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronTorsionSheafV4
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CuspForm_HeckeEvalForms
+public import Theorems.Thm_ModularCurve_exists_nsmul_generator_idempotent_tower_heckeAlg_tateModule_inf_pi_closure_inertia_smul_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_family_tateModule_inf_pi_closure_inertia_smul_sub_heckeLatticeAlgebra_quotient_natCard_ker_quotient_le
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne
 attribute [-instance] ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.CellDissection.fintypeV AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV
@@ -155,7 +154,7 @@ theorem smul_sub_smul_eq_of_repr_seq {t t' : A} {x s₀ l l' : ℕ → J} {P : �
   funext n
   have hn := congrFun h n
   have hn' := congrFun h' n
-  simp only [Pi.smul_apply, Pi.sub_apply] at hn hn' ⊢
+  simp only [Pi.sub_apply] at hn hn' ⊢
   exact smul_sub_smul_eq_of_repr hn hn'
 
 theorem nsmul_sub_smul_eq_of_repr_seq {t t' τ : A} {s s₀ l l₁ : ℕ → J} {a P Q : ℕ}
@@ -164,7 +163,7 @@ theorem nsmul_sub_smul_eq_of_repr_seq {t t' τ : A} {s s₀ l l₁ : ℕ → J} 
   funext n
   have en := congrFun e n
   have hn := congrFun h n
-  simp only [Pi.smul_apply, Pi.sub_apply, Pi.add_apply] at en hn ⊢
+  simp only [Pi.smul_apply, Pi.sub_apply] at en hn ⊢
   exact nsmul_sub_smul_eq_of_repr hP en hn
 
 theorem repr_add_seq {τ₁ τ₂ : A} {s₁ s₂ s₀ l₁ l₂ : ℕ → J} {a P : ℕ}
@@ -173,21 +172,21 @@ theorem repr_add_seq {τ₁ τ₂ : A} {s₁ s₂ s₀ l₁ l₂ : ℕ → J} {a
   funext n
   have h₁n := congrFun h₁ n
   have h₂n := congrFun h₂ n
-  simp only [Pi.smul_apply, Pi.sub_apply, Pi.add_apply] at h₁n h₂n ⊢
+  simp only [Pi.sub_apply, Pi.add_apply] at h₁n h₂n ⊢
   exact repr_add h₁n h₂n
 
 theorem repr_double_seq {τ : A} {s s₀ l : ℕ → J} {a P Q : ℕ} (hP : P = Q * 2)
     (h : 2 ^ a • s - τ • s₀ = P • l) : 2 ^ a • s - τ • s₀ = Q • (2 • l) := by
   funext n
   have hn := congrFun h n
-  simp only [Pi.smul_apply, Pi.sub_apply] at hn ⊢
+  simp only [Pi.sub_apply] at hn ⊢
   exact repr_double hP hn
 
 theorem repr_smul_seq (t : A) {τ : A} {s s₀ l : ℕ → J} {a P : ℕ}
     (h : 2 ^ a • s - τ • s₀ = P • l) : 2 ^ a • (t • s) - (t * τ) • s₀ = P • (t • l) := by
   funext n
   have hn := congrFun h n
-  simp only [Pi.smul_apply, Pi.sub_apply] at hn ⊢
+  simp only [Pi.sub_apply] at hn ⊢
   exact repr_smul t hn
 
 theorem repr_of_ker_seq {te τ v : A} {s s₀ l₁ l₃ : ℕ → J} {a m P Q : ℕ} (hP : P = 2 ^ m * Q)
@@ -197,7 +196,7 @@ theorem repr_of_ker_seq {te τ v : A} {s s₀ l₁ l₃ : ℕ → J} {a m P Q : 
   funext n
   have e₃n := congrFun e₃ n
   have en := congrFun e n
-  simp only [Pi.smul_apply, Pi.sub_apply, Pi.add_apply] at e₃n en ⊢
+  simp only [Pi.smul_apply, Pi.add_apply] at e₃n en ⊢
   exact repr_of_ker hP (hact n) e₃n en
 
 end ModuleAlgebraSeq

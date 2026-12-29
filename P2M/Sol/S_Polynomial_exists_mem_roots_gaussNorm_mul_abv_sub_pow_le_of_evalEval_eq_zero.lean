@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Polynomial_abv_eval_le_gaussNorm
-import Theorems.Thm_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Polynomial_abv_eval_le_gaussNorm
+public import Theorems.Thm_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_mem_roots_gaussNorm_mul_abv_sub_pow_le_of_evalEval_eq_zero
 
 set_option autoImplicit false

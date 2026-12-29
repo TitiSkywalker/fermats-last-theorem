@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_ValuationSubring_exists_finset_forall_exists_mem_span_mul_eq_of_intermediateField_le
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_forall_ord_residue_pos_of_maximalIdeal_le_map_sup_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_ValuationSubring_exists_finset_forall_exists_mem_span_mul_eq_of_intermediateField_le
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_forall_ord_residue_pos_of_maximalIdeal_le_map_sup_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_exists_localizedBaseChange_of_layer_pos_localization
 
 set_option autoImplicit false
@@ -359,7 +364,7 @@ theorem solution
       have : (⟨a * b, mul_mem ha hb⟩ - ⟨algebraMap L F (c * c'), hccD⟩ : ↥D) =
           (⟨a, ha⟩ - ⟨algebraMap L F c, hcD⟩) * ⟨b, hb⟩ +
             ⟨algebraMap L F c, hcD⟩ * (⟨b, hb⟩ - ⟨algebraMap L F c', hc'D⟩) := by
-        ext; simp [map_mul]; ring
+        ext; simp; ring
       rw [this]
       exact add_mem (Ideal.mul_mem_right _ _ hca) (Ideal.mul_mem_left _ _ hcb)
 
@@ -579,7 +584,7 @@ theorem solution
     refine (Units.isUnit g).mul ?_
     have hj := (maximalIdeal_le_jacobson (⊥ : Ideal ↥x₁.toValuationSubring)) (Ideal.mul_mem_left _ (↑g⁻¹) hm)
     rw [Ideal.mem_jacobson_bot] at hj
-    simpa [mul_one, add_comm] using hj 1
+    simpa [add_comm] using hj 1
   have hunit_of_notMem₂ : ∀ b : ↥D, b ∉ 𝔮 → IsUnit (resO₂ b) := by
     intro b hb
     obtain ⟨β, hβC', hβD, hmem⟩ := hQ b b.2
@@ -605,7 +610,7 @@ theorem solution
     refine (Units.isUnit g).mul ?_
     have hj := (maximalIdeal_le_jacobson (⊥ : Ideal ↥x₂.toValuationSubring)) (Ideal.mul_mem_left _ (↑g⁻¹) hm)
     rw [Ideal.mem_jacobson_bot] at hj
-    simpa [mul_one, add_comm] using hj 1
+    simpa [add_comm] using hj 1
 
   have hinvC' : ∀ (β : L) (hβ : β ∈ C'), IsLocalRing.residue ↥A ⟨β, hC' β hβ⟩ ≠ 0 → β⁻¹ ∈ C' := by
     intro β hβ hres0

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_toDescentData_map_bijective_unit_of_flat_of_surjective
 
 set_option autoImplicit false
@@ -192,7 +198,7 @@ theorem modMapComp'_inv_app (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f �
     (MOD.mapComp' g.op.toLoc f.op.toLoc fg.op.toLoc (by rw [← h]; rfl)).inv.toNatTrans.app L =
     (Scheme.Modules.pullbackComp f g).hom.app L ≫ (Scheme.Modules.pullbackCongr h).hom.app L := by
   subst h
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app, Category.comp_id]
+  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, Category.comp_id]
   exact modMapComp'_eq_inv g.op.toLoc f.op.toLoc L
 
 abbrev ΓType : Scheme.{u}ᵒᵖ ⥤ Type u := Scheme.Γ ⋙ CategoryTheory.forget CommRingCat

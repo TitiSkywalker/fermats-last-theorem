@@ -1,18 +1,21 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar
-import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization_of_isMulRightInvariant
-import Theorems.Thm_AutomorphicForm_areMatchingLocal_central_transfer_and_eq_zero_of_not_exists_isNormOf
-import Theorems.Thm_AutomorphicForm_areMatchingArch_central_transfer_of_scalar
-import Theorems.Thm_AutomorphicForm_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_infiniteAdeleRing
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar
+public import Theorems.Thm_AutomorphicForm_exists_isTwistedOrbitalIntegralOn_baseChange_eq_mul_prod_of_isSemiLocalFactorization_of_isMulRightInvariant
+public import Theorems.Thm_AutomorphicForm_areMatchingLocal_central_transfer_and_eq_zero_of_not_exists_isNormOf
+public import Theorems.Thm_AutomorphicForm_areMatchingArch_central_transfer_of_scalar
+public import Theorems.Thm_AutomorphicForm_isMulRightInvariant_of_isHaarMeasure_generalLinearGroup_infiniteAdeleRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mul_eq_mul_of_isTwistedOrbitalIntegralOn_of_isOrbitalIntegralOn_centralScalar_of_coupled
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply AutomorphicForm.SplitPlace.string_castSucc AutomorphicForm.SplitPlace.reindex_symm_apply AutomorphicForm.SplitPlace.psiLeft_apply AutomorphicForm.SplitPlace.psiHomeomorph_apply AutomorphicForm.SplitPlace.psiLinearEquiv_apply AutomorphicForm.SplitPlace.psiEquiv_apply AutomorphicForm.SplitPlace.psi_tmul AutomorphicForm.SplitPlace.psiLinear_apply AutomorphicForm.SplitPlace.coords_apply_val AutomorphicForm.SplitPlace.string_last AutomorphicForm.SplitPlace.psiGL_apply_val AutomorphicForm.SplitPlace.dedekindMatrix_apply AutomorphicForm.SplitPlace.reindex_apply
@@ -80,7 +83,7 @@ theorem entries_of_commute_unip (M : Matrix (Fin 2) (Fin 2) R)
   have e00 := congrFun (congrFun h₁ 0) 0
   have e01 := congrFun (congrFun h₁ 0) 1
   have f11 := congrFun (congrFun h₂ 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, one_mul, mul_one, mul_zero,
     add_zero, zero_add] at e00 e01 f11
   have hc : M 1 0 = 0 := by linear_combination e00
@@ -91,10 +94,8 @@ theorem exists_eq_scalar_of_commute_unip (ε : GL (Fin 2) R)
     (h₁ : (unipUpper : GL (Fin 2) R) * ε = ε * unipUpper)
     (h₂ : (unipLower : GL (Fin 2) R) * ε = ε * unipLower) :
     ∃ d : Rˣ, ε = sc d := by
-  have h₁' : !![(1 : R), 1; 0, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 1; 0, 1] := by
-    simpa using congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₁
-  have h₂' : !![(1 : R), 0; 1, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 0; 1, 1] := by
-    simpa using congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₂
+  have h₁' : !![(1 : R), 1; 0, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 1; 0, 1] := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₁
+  have h₂' : !![(1 : R), 0; 1, 1] * (ε : Matrix (Fin 2) (Fin 2) R) = ε * !![(1 : R), 0; 1, 1] := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) h₂
   obtain ⟨hc, hb, hd⟩ := entries_of_commute_unip (ε : Matrix (Fin 2) (Fin 2) R) h₁' h₂'
   have hinv : (ε : Matrix (Fin 2) (Fin 2) R) 0 0 * (ε⁻¹ : GL (Fin 2) R) 0 0 = 1 := by
     have h := congrFun (congrFun (ε.mul_inv) 0) 0
@@ -106,8 +107,8 @@ theorem exists_eq_scalar_of_commute_unip (ε : GL (Fin 2) R)
   change (ε : Matrix (Fin 2) (Fin 2) R) i j = Matrix.scalar (Fin 2) ((ε : Matrix (Fin 2) (Fin 2) R) 0 0) i j
   fin_cases i <;> fin_cases j
   · simp
-  · simpa using hb
-  · simpa using hc
+  · exact hb
+  · exact hc
   · simpa using hd
 
 end LinearAlgebra
@@ -488,7 +489,7 @@ theorem toTensorGL_mem_conj_twistedCentralizer [T2Space A] [NumberField K] [Numb
       have hemp : cj ⁻¹' Sᶜ = ∅ := by
         ext t
         simp only [Set.mem_preimage, Set.mem_compl_iff, hS_def, hcj_def, Set.mem_empty_iff_false, iff_false,
-          not_not, SetLike.mem_coe]
+          not_not]
         have : y * (y⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * y) * y⁻¹ = t := by group
         rw [this]
         exact t.2
@@ -508,7 +509,7 @@ theorem toTensorGL_mem_conj_twistedCentralizer [T2Space A] [NumberField K] [Numb
     have : (⟨g, hg⟩ : Subgroup.centralizer ({sc c} : Set (GL (Fin 2) A))) ∈ e ⁻¹' Sᶜ := hnot
     rw [hempty] at this
     exact this
-  simpa [hS_def, he_def] using hmem
+  simpa [hS_def] using hmem
 
 omit [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] in
 theorem commute_of_mem (δ y : GL (Fin 2) (L ⊗[K] A)) (g : GL (Fin 2) A)
@@ -835,7 +836,7 @@ theorem sigmaTensor_iterate (σ : L ≃ₐ[K] L) (A : Type) [CommRing A] [Algebr
     (⇑(sigmaTensor K L A σ))^[k] z = (Algebra.TensorProduct.map ((σ ^ k : L ≃ₐ[K] L) : L →ₐ[K] L) (AlgHom.id K A)) z := by
   induction k generalizing z with
   | zero =>
-      simp only [Function.iterate_zero, id_eq, pow_zero]
+      simp only [Function.iterate_zero, id_eq]
       induction z using TensorProduct.induction_on with
       | zero => simp
       | tmul l a => rfl

@@ -1,9 +1,15 @@
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import P2M.Util
-import P2M.Sol.S_Submodule_exists_injective_linearMap_baseChange_torsionBySet_range_eq_eigenspace
+module
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import P2M.Util
+public import P2M.Sol.S_Submodule_exists_injective_linearMap_baseChange_torsionBySet_range_eq_eigenspace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

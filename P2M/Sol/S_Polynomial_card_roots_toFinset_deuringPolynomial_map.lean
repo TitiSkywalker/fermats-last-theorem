@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Polynomial_DeuringPolynomial
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_card_roots_toFinset_deuringPolynomial_map
 
 set_option autoImplicit false
@@ -170,7 +176,7 @@ theorem deuringOp_zero_deuringPolynomial_map [Fact q.Prime] [CharP F q] (hq2 : q
 theorem deuringOp_iterate_derivative [Fact q.Prime] [CharP F q] (hq2 : q ≠ 2) (k : ℕ) :
     deuringOp k (derivative^[k] ((deuringPolynomial q).map (Int.castRingHom F))) = 0 := by
   induction k with
-  | zero => simpa using deuringOp_zero_deuringPolynomial_map q (F := F) hq2
+  | zero => exact deuringOp_zero_deuringPolynomial_map q (F := F) hq2
   | succ k ih => rw [Function.iterate_succ_apply', ← derivative_deuringOp, ih, map_zero]
 
 theorem not_isRoot_derivative_deuringPolynomial_map [Fact q.Prime] [CharP F q] (hq2 : q ≠ 2) {t : F}
@@ -209,8 +215,8 @@ theorem not_isRoot_derivative_deuringPolynomial_map [Fact q.Prime] [CharP F q] (
   have hall : ∀ k, (derivative^[k] H).eval t = 0 := by
     intro k
     induction k using Nat.twoStepInduction with
-    | zero => simpa using ht.eq_zero
-    | one => simpa using ht'.eq_zero
+    | zero => exact ht.eq_zero
+    | one => exact ht'.eq_zero
     | more k hk hk1 => exact step k hk hk1
   have hm := hall ((q - 1) / 2)
   rw [hH, iterate_derivative_deuringPolynomial_map, eval_C, CharP.cast_eq_zero_iff F q,

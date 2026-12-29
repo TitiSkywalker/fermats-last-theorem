@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_levelOne_coe_eq_sum_slash
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem slash_neg (hk : Even k) (F : ℍ → ℂ) (y : SL(2, ℤ)) : F ∣[k] (-
   congr 1
   have : ((-y : SL(2, ℤ)) : GL (Fin 2) ℝ) = -(y : GL (Fin 2) ℝ) := by
     ext i j
-    simp [Matrix.SpecialLinearGroup.toGL]
+    simp
   rw [this, denom_neg, Even.neg_zpow (Even.neg hk)]
 
 variable (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)

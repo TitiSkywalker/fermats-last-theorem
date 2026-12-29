@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_clearedFE_of_clearedFE_of_forall_eval_mul_eval_mul_cpow_eq
+module
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_clearedFE_of_clearedFE_of_forall_eval_mul_eval_mul_cpow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

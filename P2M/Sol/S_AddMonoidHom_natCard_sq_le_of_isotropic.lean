@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddMonoidHom_natCard_sq_le_of_isotropic
 
 set_option autoImplicit false
@@ -174,5 +180,4 @@ theorem solution
     (β : V →+ V →+ Q) (hβ : ∀ v, β v = 0 → v = 0)
     (hQ : ∀ n : ℕ, n ≠ 0 → {x : Q | n • x = 0}.encard ≤ n)
     (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K ^ 2 ≤ Nat.card V := by
-  exact IsotropicCard.natCard_sq_le_of_isotropic hQ β hβ K hK
+    Nat.card K ^ 2 ≤ Nat.card V := IsotropicCard.natCard_sq_le_of_isotropic hQ β hβ K hK

@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_HahnSeries_RamificationBound
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_of_restrict_eq
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_ofHeightOneSpectrum_or_eq_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndex_eq_of_restrict_eq
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_ofHeightOneSpectrum_or_eq_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_ord_eq_one_of_hahnSeries_embedding_of_isGalois
 attribute [-instance] AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul AlgebraicCurve.SemilinearAut.coe_torsion_smul AlgebraicCurve.SemilinearAut.toRingAut_mul AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -49,7 +54,7 @@ theorem eval₂_C_single_one {L : Type*} [Field L] (q : L[X]) :
     · rw [Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, RingHom.coe_comp, Function.comp_apply,
         Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_X, HahnSeries.ofPowerSeries_X]
   have := congrArg (fun f : L[X] →+* HahnSeries ℚ L => f q) heq
-  simpa [Polynomial.coeToPowerSeries.ringHom_apply] using this
+  simpa using this
 
 theorem order_ofPowerSeries_eq_one {L : Type*} [Field L] (q : L[X]) (h0 : q.coeff 0 = 0)
     (h1 : q.coeff 1 ≠ 0) :
@@ -69,7 +74,7 @@ theorem order_ofPowerSeries_eq_one {L : Type*} [Field L] (q : L[X]) (h0 : q.coef
     intro g hg
     by_contra hng
     rw [HahnSeries.mem_support, hx, HahnSeries.ofPowerSeries_apply] at hg
-    exact hg (HahnSeries.embDomain_notin_range (by simpa using hng))
+    exact hg (HahnSeries.embDomain_notin_range (hng))
   obtain ⟨n, hn⟩ := hrange hsupp
   have hcn : x.coeff (n : ℚ) = q.coeff n := by
     rw [hx, HahnSeries.ofPowerSeries_apply_coeff, Polynomial.coeff_coe]
@@ -94,7 +99,7 @@ theorem taylor_coeffs {K L : Type*} [Field K] [Field L] [Algebra K L] (p : K[X])
       rw [Polynomial.coeff_derivative]; simp
     rw [hd, Polynomial.derivative_comp]
     simp only [Polynomial.derivative_add, Polynomial.derivative_X, Polynomial.derivative_C,
-      add_zero, mul_one, one_mul]
+      add_zero, one_mul]
     rw [Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_comp, Polynomial.eval_add,
       Polynomial.eval_X, Polynomial.eval_C, zero_add, hpL, Polynomial.derivative_map,
       Polynomial.eval_map, ← Polynomial.aeval_def]
@@ -152,7 +157,7 @@ theorem solution
     rw [Polynomial.C_eq_algebraMap, ← IsScalarTower.algebraMap_apply K K[X] (RatFunc K),
       ← IsScalarTower.algebraMap_apply K (RatFunc K) M, ψ.commutes, algebraMap_hahn_eq_C]
   have hρX : ρ X = HahnSeries.C a + HahnSeries.single (1 : ℚ) (1 : L) := by
-    simp only [hρ, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
+    simp only [hρ, Function.comp_apply, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe]
     exact hψX
   have hρeq : ρ = Polynomial.eval₂RingHom ((HahnSeries.C : L →+* HahnSeries ℚ L).comp
@@ -179,7 +184,7 @@ theorem solution
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible W₀.toValuationSubring
   have hϖ0 : (ϖ : M) ≠ 0 := by
     have := hϖ.ne_zero
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using this
+    simpa [ne_eq] using this
   have hψϖ0 : ψ (ϖ : M) ≠ 0 := (map_ne_zero_iff ψ ψ.toRingHom.injective).mpr hϖ0
   obtain ⟨k, hk⟩ : ∃ k : ℤ, (ψ (ϖ : M)).order = k := by
     have hmem : (ψ (ϖ : M)).order ∈ (ψ (ϖ : M)).support := by

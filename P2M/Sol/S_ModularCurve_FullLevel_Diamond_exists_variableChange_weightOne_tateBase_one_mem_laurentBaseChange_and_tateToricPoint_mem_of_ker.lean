@@ -1,43 +1,38 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CohCarrier_Level
-import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
-import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
-import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_tateToricPoint
-import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_toricPoint_add_nonToricPoint_of_charZero
+public import Theorems.Thm_ModularCurve_toricPoint_add_toricPoint_tateBase_of_charZero
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularForm_qExpansion_heckeDiagMatrix_smul_eq_qExpand_of_levelOne
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+public import Theorems.Thm_ModularCurve_qExpansion_E6_eq_map_mk
+public import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_tateToricPoint
+public import Theorems.Thm_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
+public import Theorems.Thm_ModularCurve_exists_mem_laurentBaseChange_coeffMap_mul_qExpansion_eq_of_forall_coeff_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_variableChange_weightOne_tateBase_one_mem_laurentBaseChange_and_tateToricPoint_mem_of_ker
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -88,7 +83,7 @@ theorem entries_of_mem_Hb {γ : SL(2, ℤ)} (hγ : γ ∈ Γsl M' (Hb M' ℓg h�
   rw [MonoidHom.mem_ker] at hH
   have h := congrArg (fun u : (ZMod ℓg)ˣ => (u : ZMod ℓg)) hH
   simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units,
-    Gamma0Map, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one] at h
+    Gamma0Map, MonoidHom.coe_mk, OneHom.coe_mk] at h
   rwa [ZMod.castHom_apply, ZMod.cast_intCast hℓgM'] at h
 
 theorem Γsl_le_levelGroup_Hb :
@@ -400,7 +395,7 @@ theorem eisenstein6_eq : eisenstein6 = 1 - 72 * tateA4 + 864 * tateA6 := by
   simp only [eisenstein6, PowerSeries.coeff_mk]
   by_cases hn : n = 0
   · subst hn; simp
-  · simp only [hn, ↓reduceIte, mul_neg, zero_sub, Finset.mul_sum, ← Finset.sum_neg_distrib,
+  · simp only [hn, ↓reduceIte, zero_sub, Finset.mul_sum, ← Finset.sum_neg_distrib,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun d _ => ?_
     linear_combination (72 : ℤ) * twelve_mul_tateB d
@@ -570,7 +565,7 @@ theorem coeff_toricY_self (c : Lˣ) :
   have hN0 : p ≠ 0 := NeZero.ne p
   simp only [toricY, PowerSeries.coeff_mk, hN0, ↓reduceIte, dvd_rfl, sum_divisors_ite_dvd_eq,
     Nat.div_self (Nat.pos_of_ne_zero hN0), Nat.divisors_one, Finset.sum_singleton, Nat.cast_one, pow_one,
-    Nat.choose_succ_self, Nat.choose_self, Nat.cast_zero, zero_mul, one_mul, zero_sub]
+    Nat.choose_succ_self, Nat.choose_self, zero_mul, one_mul, zero_sub]
   ring
 
 theorem coeff_C_natCast_of_ne_zero (a : L) : (HahnSeries.C a : LaurentSeries L).coeff (p : ℤ) = 0 := by

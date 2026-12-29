@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_eq_norm_inv_mul_integral_localIntegralSet_integral_conj_unipotentGL2_of_isOrbitalIntegral_of_diagonal
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
@@ -39,7 +44,7 @@ def diagGL (a b : Fˣ) : GL (Fin 2) F where
 
 theorem diagGL_one_one : diagGL (1 : Fˣ) 1 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagGL]
+  fin_cases i <;> fin_cases j <;> simp
 
 def IsDiagShape (g : GL (Fin 2) F) : Prop :=
   (g : Matrix (Fin 2) (Fin 2) F) 0 1 = 0 ∧ (g : Matrix (Fin 2) (Fin 2) F) 1 0 = 0
@@ -75,14 +80,14 @@ theorem IsDiagShape.eq_diagGL {g : GL (Fin 2) F} (hg : IsDiagShape g) :
 theorem IsDiagShape.mul {g h : GL (Fin 2) F} (hg : IsDiagShape g) (hh : IsDiagShape h) :
     IsDiagShape (g * h) := by
   constructor
-  · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg.1, hh.1]
-  · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg.2, hh.2]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, hg.1, hh.1]
+  · simp [Matrix.mul_apply, Fin.sum_univ_two, hg.2, hh.2]
 
 theorem diagGL_mul (a b a' b' : Fˣ) : diagGL a b * diagGL a' b' = diagGL (a * a') (b * b') := by
   refine Units.ext ?_
-  simp only [Units.val_mul, diagGL_val, Units.val_mul]
+  simp only [Units.val_mul, Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem IsDiagShape.comm {g h : GL (Fin 2) F} (hg : IsDiagShape g) (hh : IsDiagShape h) :
     g * h = h * g := by
@@ -91,9 +96,9 @@ theorem IsDiagShape.comm {g h : GL (Fin 2) F} (hg : IsDiagShape g) (hh : IsDiagS
 theorem diagGL_mul_unipotent (a b : Fˣ) (y : F) :
     diagGL a b * unipotentGL2 y = unipotentGL2 ((a : F) * (b : F)⁻¹ * y) * diagGL a b := by
   refine Units.ext ?_
-  simp only [Units.val_mul, diagGL_val, unipotentGL2_coe]
+  simp only [Units.val_mul, unipotentGL2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   field_simp
 
 theorem unipotent_inv_mul_diagGL_mul_unipotent (a b : Fˣ) (y : F) :
@@ -101,9 +106,9 @@ theorem unipotent_inv_mul_diagGL_mul_unipotent (a b : Fˣ) (y : F) :
       diagGL a b * unipotentGL2 ((1 - (b : F) * (a : F)⁻¹) * y) := by
   have hinv : (((unipotentGL2 y)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, -y; 0, 1] := rfl
   refine Units.ext ?_
-  simp only [Units.val_mul, diagGL_val, unipotentGL2_coe, hinv]
+  simp only [Units.val_mul, diagGL_val, hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   field_simp
   ring
 
@@ -113,10 +118,10 @@ theorem mem_centralizer_diagGL_iff {a b : Fˣ} (hab : a ≠ b) (g : GL (Fin 2) F
   constructor
   · intro h
     have h' := congrArg (fun u : GL (Fin 2) F => (u : Matrix (Fin 2) (Fin 2) F)) h
-    simp only [Units.val_mul, diagGL_val] at h'
+    simp only [Units.val_mul] at h'
     have e01 := congr_fun (congr_fun h' 0) 1
     have e10 := congr_fun (congr_fun h' 1) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
+    simp [Matrix.mul_apply] at e01 e10
     have hab' : (a : F) - b ≠ 0 := sub_ne_zero.2 fun h => hab (Units.val_injective h)
     constructor
     · have : ((a : F) - b) * (g : Matrix (Fin 2) (Fin 2) F) 0 1 = 0 := by linear_combination -e01
@@ -130,8 +135,7 @@ theorem IsDiagShape.ne_of_isRegularSemisimple {g : GL (Fin 2) F} (hg : IsDiagSha
     (hreg : IsRegularSemisimple g) :
     (Units.mk0 _ hg.ne_zero₀ : Fˣ) ≠ Units.mk0 _ hg.ne_zero₁ := by
   intro h
-  have h' : (g : Matrix (Fin 2) (Fin 2) F) 0 0 = (g : Matrix (Fin 2) (Fin 2) F) 1 1 := by
-    simpa using congrArg (fun u : Fˣ => (u : F)) h
+  have h' : (g : Matrix (Fin 2) (Fin 2) F) 0 0 = (g : Matrix (Fin 2) (Fin 2) F) 1 1 := congrArg (fun u : Fˣ => (u : F)) h
   rw [isRegularSemisimple_iff_ne_zero] at hreg
   apply hreg
   rw [Matrix.trace_fin_two, Matrix.det_fin_two, hg.1, h']
@@ -235,7 +239,7 @@ theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) (v.adicCompletion K)
 theorem unipotentGL2_mem_iff (t : v.adicCompletion K) : unipotentGL2 t ∈ localIntegralSet K v ↔ ‖t‖ ≤ 1 := by
   rw [mem_localIntegralSet_iff_norm, unipotentGL2_coe, Matrix.det_fin_two_of]
   constructor
-  · intro h; simpa using h.1 0 1
+  · intro h; exact h.1 0 1
   · intro h
     refine ⟨fun i j => ?_, by simp⟩
     fin_cases i <;> fin_cases j <;> simp [h]
@@ -246,8 +250,8 @@ theorem diagGL_mem_iff (a b : (v.adicCompletion K)ˣ) :
   simp only [mul_zero, sub_zero, norm_mul]
   constructor
   · rintro ⟨h1, h2⟩
-    have ha : ‖(a : v.adicCompletion K)‖ ≤ 1 := by simpa using h1 0 0
-    have hb : ‖(b : v.adicCompletion K)‖ ≤ 1 := by simpa using h1 1 1
+    have ha : ‖(a : v.adicCompletion K)‖ ≤ 1 := h1 0 0
+    have hb : ‖(b : v.adicCompletion K)‖ ≤ 1 := h1 1 1
     have ha' : 1 ≤ ‖(a : v.adicCompletion K)‖ := by
       by_contra hlt
       have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (not_le.1 hlt) hb
@@ -274,7 +278,7 @@ def lowerGL (q : v.adicCompletion K) : GL (Fin 2) (v.adicCompletion K) where
 theorem lowerGL_mem {q : v.adicCompletion K} (hq : ‖q‖ ≤ 1) : lowerGL K v q ∈ localIntegralSet K v := by
   refine mem_localIntegralSet_of_norm K v (fun i j => ?_) ?_
   · fin_cases i <;> fin_cases j <;> simp [lowerGL, hq]
-  · simp [lowerGL, Matrix.det_fin_two_of]
+  · simp [lowerGL]
 
 def weylGL : GL (Fin 2) (v.adicCompletion K) where
   val := !![0, 1; 1, 0]
@@ -289,13 +293,13 @@ def weylGL : GL (Fin 2) (v.adicCompletion K) where
 theorem weylGL_mem : weylGL K v ∈ localIntegralSet K v := by
   refine mem_localIntegralSet_of_norm K v (fun i j => ?_) ?_
   · fin_cases i <;> fin_cases j <;> simp [weylGL]
-  · simp [weylGL, Matrix.det_fin_two_of]
+  · simp [weylGL]
 
 theorem weylGL_mul_weylGL : weylGL K v * weylGL K v = 1 := by
   refine Units.ext ?_
   simp only [Units.val_mul, weylGL, Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem iwasawa_of_norm_le (g : GL (Fin 2) (v.adicCompletion K))
     (h : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0‖ ≤
@@ -319,7 +323,7 @@ theorem iwasawa_of_norm_le (g : GL (Fin 2) (v.adicCompletion K))
       !![1, 0; -q, 1] := rfl
   have hb10 : (b : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0 := by
     rw [hb, Units.val_mul, hbinv]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ← hM, hq]
+    simp [Matrix.mul_apply, ← hM, hq]
     field_simp
     ring
   have hb00 : (b : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 ≠ 0 := by
@@ -333,11 +337,11 @@ theorem iwasawa_of_norm_le (g : GL (Fin 2) (v.adicCompletion K))
       !![1, -y; 0, 1] := rfl
   refine ⟨t, y, lowerGL K v q, ⟨?_, ?_⟩, lowerGL_mem K v hq1, ?_⟩
   · rw [ht, Units.val_mul, hninv]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hy]
+    simp [Matrix.mul_apply, hy]
     field_simp
     ring
   · rw [ht, Units.val_mul, hninv]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hb10]
+    simp [Matrix.mul_apply, hb10]
   · rw [ht, hb]; group
 
 theorem iwasawa (g : GL (Fin 2) (v.adicCompletion K)) :
@@ -350,10 +354,10 @@ theorem iwasawa (g : GL (Fin 2) (v.adicCompletion K)) :
         ‖((g * weylGL K v : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1‖ := by
       have e10 : ((g * weylGL K v : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 =
           (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 := by
-        rw [Units.val_mul]; simp [weylGL, Matrix.mul_apply, Fin.sum_univ_two]
+        rw [Units.val_mul]; simp [weylGL, Matrix.mul_apply]
       have e11 : ((g * weylGL K v : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 =
           (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 := by
-        rw [Units.val_mul]; simp [weylGL, Matrix.mul_apply, Fin.sum_univ_two]
+        rw [Units.val_mul]; simp [weylGL, Matrix.mul_apply]
       rw [e10, e11]
       exact (not_le.1 h).le
     obtain ⟨t, y, k, ht, hk, hg⟩ := iwasawa_of_norm_le K v (g * weylGL K v) h'
@@ -444,7 +448,7 @@ theorem diagGL_mul_mem_unipKSet_iff (a b : (v.adicCompletion K)ˣ) (y : v.adicCo
         !![(a : v.adicCompletion K), (a : v.adicCompletion K) * y - y' * b; 0, (b : v.adicCompletion K)] := by
       rw [hu, Units.val_mul, Units.val_mul, hninv, diagGL_val, unipotentGL2_coe]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
       ring
     obtain ⟨h1, h2⟩ := (mem_localIntegralSet_iff_norm K v u).1 humem
     rw [huval, Matrix.det_fin_two_of] at h2
@@ -623,7 +627,7 @@ theorem measure_smul_eq (ν : Measure (v.adicCompletion K)) [ν.IsAddHaarMeasure
     (hs : s ≠ 0) (E : Set (v.adicCompletion K)) : ν (s • E) = (‖s‖₊ : ℝ≥0∞) * ν E := by
   have h1 : (Units.mk0 s hs : (v.adicCompletion K)ˣ) • E = s • E := by
     ext x
-    simp only [Set.mem_smul_set, Units.smul_mk0]
+    simp only [Units.smul_mk0]
   rw [← h1, ← distribHaarChar_mul ν (Units.mk0 s hs) E]
   congr 2
   have := LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm K v s
@@ -742,7 +746,7 @@ theorem measure_setOf_mul_mem {γ : GL (Fin 2) (v.adicCompletion K)} (hT : IsDia
         (t : GL (Fin 2) (v.adicCompletion K)) * (t₀ * unipotentGL2 y₀ * k₀) ∈ unipKSet K v C} =
       (fun t => t * t₀') ⁻¹' centralizerUnits K v γ := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, centralizerUnits]
+    simp only [Set.mem_setOf_eq, Set.mem_preimage]
     have hd : IsDiagShape ((t : GL (Fin 2) (v.adicCompletion K)) * t₀) := ((hT _).1 t.2).mul ht₀
     obtain ⟨a', b', hab'⟩ : ∃ a' b' : (v.adicCompletion K)ˣ,
         (t : GL (Fin 2) (v.adicCompletion K)) * t₀ = diagGL a' b' := ⟨_, _, hd.eq_diagGL⟩
@@ -900,7 +904,7 @@ theorem exists_value (γ : GL (Fin 2) (v.adicCompletion K)) (hγd : IsDiagShape 
     f (x⁻¹ * γ * x) * (((unipKSet K v C).indicator (fun _ => (1 : ℝ)) x : ℝ) : ℂ) with hΦ
   have hwΦ : ∀ x, f (x⁻¹ * γ * x) * (w x : ℂ) = ((lamT⁻¹ : ℝ) : ℂ) * Φ x := by
     intro x
-    simp only [hw, sectionFn, hΦ, Complex.ofReal_mul, Complex.ofReal_inv]
+    simp only [hw, sectionFn, hΦ, Complex.ofReal_mul]
     ring
   have hI1 : ∫ x, f (x⁻¹ * γ * x) * (w x : ℂ) ∂(localHaar K v) = ((lamT⁻¹ : ℝ) : ℂ) * ∫ x, Φ x ∂(localHaar K v) := by
     simp_rw [hwΦ]

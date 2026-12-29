@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_exists_scheme_equiv_nilpPoints_and_isOpenImmersion_of_isNoetherianRing
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_finiteType_and_isReduced_tensorProduct_chartERing_of_isAlgClosed
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_isSeparated_of_equiv_nilpPoints
-import Theorems.Thm_PadicInt_ringHom_eq_ringHom_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_exists_scheme_equiv_nilpPoints_and_isOpenImmersion_of_isNoetherianRing
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_finiteType_and_isReduced_tensorProduct_chartERing_of_isAlgClosed
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_Omega_isSeparated_of_equiv_nilpPoints
+public import Theorems.Thm_PadicInt_ringHom_eq_ringHom_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_exists_scheme_locallyOfFiniteType_isSeparated_isReduced_equiv_omegaObj_of_isNoetherianRing
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
@@ -47,7 +51,7 @@ theorem ker_le {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (hp : (p : 
     ∀ a ∈ pIdeal p (WittVector p k), ψ a = 0 := by
   intro a ha
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
-  simp [map_mul, map_natCast, hp]
+  simp [map_natCast, hp]
 
 @[reducible] noncomputable def algOfψ {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (hp : (p : B) = 0) : Algebra (K0 p k) B :=
   (Ideal.Quotient.lift (pIdeal p (WittVector p k)) ψ (ker_le ψ hp)).toAlgebra
@@ -55,8 +59,7 @@ theorem ker_le {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (hp : (p : 
 theorem algebraMap_algOfψ_mk {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (hp : (p : B) = 0)
     (a : WittVector p k) :
     letI := algOfψ ψ hp
-    algebraMap (K0 p k) B (Ideal.Quotient.mk _ a) = ψ a := by
-  exact Ideal.Quotient.lift_mk _ _ _
+    algebraMap (K0 p k) B (Ideal.Quotient.mk _ a) = ψ a := Ideal.Quotient.lift_mk _ _ _
 
 theorem algebraMap_algOfψ_comp_mk {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (hp : (p : B) = 0) :
     letI := algOfψ ψ hp

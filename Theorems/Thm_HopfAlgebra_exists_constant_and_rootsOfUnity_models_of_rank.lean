@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_constant_and_rootsOfUnity_models_of_rank
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_constant_and_rootsOfUnity_models_of_rank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HopfAlgebra.exists_constant_and_rootsOfUnity_models_of_rank
     (R : Type) [CommRing R] [Nontrivial R] (q : ℕ) [NeZero q]

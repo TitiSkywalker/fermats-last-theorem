@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_ModularCurve_LevelRelabelling
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_IsDrinfeldBasis_zlinComb_zlinComb_of_isUnit_det
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ omit [NeZero q] in
 theorem linMap_eq_mulVec (z : ZMod q × ZMod q) (k : Fin 2) :
     ((Int.castRingHom (ZMod q)).mapMatrix g).mulVec ![z.1, z.2] k = ![(linMap q g z).1, (linMap q g z).2] k := by
   fin_cases k <;>
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, linMap, Matrix.cons_val_zero, Matrix.cons_val_one]
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, linMap, Matrix.cons_val_zero]
 
 theorem linMap_bijective (hg : IsUnit ((g.det : ℤ) : ZMod q)) : Function.Bijective (linMap q g) := by
   classical
@@ -289,7 +295,7 @@ theorem main (q : ℕ) (P Q : Section W) (h : IsDrinfeldBasis G q P Q)
     · have hi : i.val = 0 := by omega
       have hc : ∀ X Y : Section W, basisTuple G 1 X Y i = (G.mul (𝟙 _) (G.one _) (G.one _)).1 := by
         intro X Y
-        simp only [basisTuple, linComb, hi, Nat.zero_div, Nat.zero_mod]
+        simp only [basisTuple, hi, Nat.zero_div, Nat.zero_mod]
         rfl
       rw [hc, hc]
   ·

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_eq_or_eq_top_of_toSubring_le_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subring_isMaximal_of_liesOver_adjoin_of_forall_not_isMaximal_valuationSubring
 
 set_option autoImplicit false
@@ -163,7 +168,7 @@ theorem blockB
   have hVR : V.toSubring ≤ R := by
     intro f hf
     obtain ⟨b, c, hc, h⟩ := (hV f).mp hf
-    exact (hR f).mpr ⟨inclB O B b, inclB O B c, hc, by simpa using h⟩
+    exact (hR f).mpr ⟨inclB O B b, inclB O B c, hc, h⟩
   have hOS : ∀ x : F, x ∈ O → x ∈ (Algebra.adjoin ↥O (B : Set F)) := fun x hx => by
     have := Subalgebra.algebraMap_mem (Algebra.adjoin ↥O (B : Set F)) (⟨x, hx⟩ : ↥O); exact this
   have hOR : O ≤ R := fun x hx => le_locSubring (Algebra.adjoin ↥O (B : Set F)) ℜ x (hOS x hx)

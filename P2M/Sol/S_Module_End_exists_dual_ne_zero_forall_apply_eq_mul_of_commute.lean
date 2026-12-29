@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute
 
 set_option autoImplicit false
@@ -79,7 +85,7 @@ theorem exists_dual_ne_zero_forall_comp_eq_smul_of_commute [Nontrivial W]
   obtain ⟨μ, hμ0, c, hc⟩ := exists_forall_apply_eq_smul_of_commute T' hT'
   refine ⟨μ, c, hμ0, fun i w => ?_⟩
   have := congrArg (fun φ : Module.Dual K W => φ w) (hc i)
-  simpa [T', LinearMap.dualMap_apply] using this
+  simpa [T'] using this
 
 end WsF.CommonEigen
 

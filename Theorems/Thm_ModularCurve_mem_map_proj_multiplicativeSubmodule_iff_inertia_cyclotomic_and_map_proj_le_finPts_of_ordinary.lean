@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ModularCurve_mem_map_proj_multiplicativeSubmodule_iff_inertia_cyclotomic_and_map_proj_le_finPts_of_ordinary
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import P2M.Sol.S_ModularCurve_mem_map_proj_multiplicativeSubmodule_iff_inertia_cyclotomic_and_map_proj_le_finPts_of_ordinary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

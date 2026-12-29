@@ -1,17 +1,23 @@
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
-import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Algebra.Tower
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.Ideal.NatInt
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.RingTheory.Noetherian.Basic
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
+public import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Algebra.Tower
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.Ideal.NatInt
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Maps
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Noetherian.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
 
 open Ideal
@@ -26,7 +32,7 @@ theorem FrobChareqEngine.engine3
     intro a b hab
     refine FaithfulSMul.eq_of_smul_eq_smul (α := V) fun v => ?_
     have := congrArg (fun f : Module.End K V => f v) hab
-    simpa using this
+    exact this
   haveI : Module.Finite K A :=
     Module.Finite.of_injective (Algebra.lsmul K K V : A →ₐ[K] Module.End K V).toLinearMap hinj
   haveI : IsArtinianRing A := IsArtinianRing.of_finite K A
@@ -59,7 +65,7 @@ theorem FrobChareqEngine.engine3
     exact Submodule.zero_mem _
   · have : a ∈ (⊥ : Submodule A V).colon {x} := hx ▸ ha
     rw [Submodule.mem_colon_singleton] at this
-    simpa using this
+    exact this
 
 theorem solution {K A V : Type*} [Field K] [CommRing A] [Algebra K A] [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower K A V] [Module.Finite K V] [FaithfulSMul A V] (χ : A →ₐ[K] K) : ∃ v : V, v ≠ 0 ∧ ∀ a : A, a • v = χ a • v := by
   have hsurj : Function.Surjective χ := fun c => ⟨algebraMap K A c, χ.commutes c⟩

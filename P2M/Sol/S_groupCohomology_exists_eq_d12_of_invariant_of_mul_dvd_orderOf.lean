@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CyclicCarry
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CyclicCarry
 
-import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
-import P2M.Util
+public import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_eq_d12_of_invariant_of_mul_dvd_orderOf
 
 set_option autoImplicit false

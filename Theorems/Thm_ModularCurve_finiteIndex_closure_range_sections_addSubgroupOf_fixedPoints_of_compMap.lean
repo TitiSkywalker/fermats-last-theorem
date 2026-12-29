@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import P2M.Util
-import P2M.Sol.S_ModularCurve_finiteIndex_closure_range_sections_addSubgroupOf_fixedPoints_of_compMap
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_finiteIndex_closure_range_sections_addSubgroupOf_fixedPoints_of_compMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme NeronModelInfra
   GoodReductionJacobian ModularCurve

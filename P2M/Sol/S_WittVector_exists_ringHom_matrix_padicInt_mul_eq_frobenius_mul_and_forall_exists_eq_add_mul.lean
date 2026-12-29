@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_ringHom_matrix_padicInt_mul_eq_frobenius_mul_and_forall_exists_eq_add_mul
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_eq_two_mul_of_five_le
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ namespace CuspKit
 
 theorem map_apply (N : ℕ) (γ : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N)) γ) i j = ((γ i j : ℤ) : ZMod N) := by
-  simp [Matrix.SpecialLinearGroup.map_apply_coe]
+  simp
 
 theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
     g ∈ (CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) ↔
@@ -29,7 +35,7 @@ theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
       simp [ModularGroup.coe_T_zpow]
     · ext i j
       rw [map_apply]
-      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
+      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11]
 
 theorem mem_map_zpowers_T_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
     g ∈ (Subgroup.zpowers ModularGroup.T).map (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) ↔
@@ -45,7 +51,7 @@ theorem mem_map_zpowers_T_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
       exact ⟨_, rfl⟩
     · ext i j
       rw [map_apply]
-      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
+      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11]
 
 section Unipotent
 
@@ -76,12 +82,12 @@ theorem map_neg_one : rN (-1 : SL(2, ℤ)) = (-1 : GN) := by
   ext i j
   rw [map_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one, Matrix.one_apply]
+    simp [Matrix.SpecialLinearGroup.coe_neg, Matrix.one_apply]
 
 theorem mem_zpowers_neg_one' {z : GN} (hz : z ∈ Subgroup.zpowers (-1 : GN)) : z = 1 ∨ z = -1 := by
   rw [Subgroup.zpowers_eq_closure] at hz
   induction hz using Subgroup.closure_induction with
-  | mem x hx => right; simpa using hx
+  | mem x hx => right; exact hx
   | one => left; rfl
   | mul x y _ _ hx hy =>
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
@@ -119,7 +125,7 @@ theorem unipotent_inv {x : GN} (h : x 0 0 = 1 ∧ x 1 0 = 0 ∧ x 1 1 = 1) :
     (x⁻¹ : GN) 0 0 = 1 ∧ (x⁻¹ : GN) 1 0 = 0 ∧ (x⁻¹ : GN) 1 1 = 1 := by
   obtain ⟨h00, h10, h11⟩ := h
   refine ⟨?_, ?_, ?_⟩ <;>
-    simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, h00, h10, h11]
+    simp [Matrix.adjugate_fin_two, h00, h10, h11]
 
 theorem not_rel_neg (hN : 5 ≤ N) (x a b : GN) (ha : a 0 0 = 1 ∧ a 1 0 = 0 ∧ a 1 1 = 1)
     (hb : b 0 0 = 1 ∧ b 1 0 = 0 ∧ b 1 1 = 1) (h : -x = a * x * b) : False := by

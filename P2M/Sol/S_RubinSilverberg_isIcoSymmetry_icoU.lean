@@ -1,14 +1,19 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Theorems.Thm_RubinSilverberg_kleinVHom_atomsU
-import Theorems.Thm_RubinSilverberg_kleinHHom_atomsU
-import Theorems.Thm_RubinSilverberg_kleinTHom_atomsU
-import Theorems.Thm_RubinSilverberg_icoU_datumG
-import Theorems.Thm_RubinSilverberg_icoU_datumGam
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Theorems.Thm_RubinSilverberg_kleinVHom_atomsU
+public import Theorems.Thm_RubinSilverberg_kleinHHom_atomsU
+public import Theorems.Thm_RubinSilverberg_kleinTHom_atomsU
+public import Theorems.Thm_RubinSilverberg_icoU_datumG
+public import Theorems.Thm_RubinSilverberg_icoU_datumGam
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_isIcoSymmetry_icoU
 
 p2m_open "RubinSilverberg P2MW.S_RubinSilverberg_isIcoSymmetry_icoU.RubinSilverberg"
@@ -27,7 +32,7 @@ private theorem pk_atom_relations (ζ : K) (hζ : IsPrimitiveRoot ζ 5) :
   have h5 : ζ ^ 5 = 1 := hζ.pow_eq_one
   have hΦ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0 := by
     have := hζ.geom_sum_eq_zero (by norm_num : 1 < 5)
-    simpa [Finset.sum_range_succ, add_comm, add_left_comm, add_assoc] using this
+    simpa [Finset.sum_range_succ, add_comm, add_left_comm] using this
   unfold sqrtFive
   refine ⟨?_, ?_, ?_, ?_⟩
   · linear_combination ((-1 : K)*ζ + (1 : K)*ζ^2) * h5

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_finrank_iInf_eigenspace_baseChange_complex_eq_add
 
 set_option autoImplicit false
@@ -127,7 +133,7 @@ theorem exists_P_eq_Q_eq (v₁ v₂ : V) : ∃ x : ℂ ⊗[ℤ] Λ, P Λ x = v�
   · rw [Q_coord]
     have hz : (fun i => starRingEnd ℂ (z i)) =
         (fun i => (t i : ℂ)) + (-Complex.I) • (fun i => (t' i : ℂ)) := by
-      funext i; simp [z, Complex.conj_ofReal]
+      funext i; simp [z]
     rw [hz, map_add, map_smul, hwt, hwt', smul_smul]
     have h : -Complex.I * (-Complex.I / 2) = -(2 : ℂ)⁻¹ := by
       rw [mul_div_assoc', neg_mul_neg, Complex.I_mul_I, neg_div, one_div]
@@ -159,13 +165,13 @@ def E₁ : Submodule ℂ V := ⨅ i, Module.End.eigenspace (D i) (c i)
 def E₂ : Submodule ℂ V := ⨅ i, Module.End.eigenspace (D i) (starRingEnd ℂ (c i))
 
 theorem mem_EX {x : ℂ ⊗[ℤ] Λ} : x ∈ EX A c ↔ ∀ i, (A i).baseChange ℂ x = c i • x := by
-  simp [EX, Submodule.mem_iInf]
+  simp [EX]
 
 theorem mem_E₁ {v : V} : v ∈ E₁ D c ↔ ∀ i, D i v = c i • v := by
-  simp [E₁, Submodule.mem_iInf]
+  simp [E₁]
 
 theorem mem_E₂ {v : V} : v ∈ E₂ D c ↔ ∀ i, D i v = (starRingEnd ℂ (c i)) • v := by
-  simp [E₂, Submodule.mem_iInf]
+  simp [E₂]
 
 include hA in
 theorem P_mem {x : ℂ ⊗[ℤ] Λ} (hx : x ∈ EX A c) : P Λ x ∈ E₁ D c := by

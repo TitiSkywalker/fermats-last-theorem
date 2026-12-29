@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ComponentChart_abv_evalAt_sub_eq_of_ord_residue_eq_one
 
 set_option autoImplicit false
@@ -89,7 +95,7 @@ private theorem inv_mem_of_isUnit' {F : Type*} [Field F] {O : ValuationSubring F
     exact u.ne_zero this
   have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
     have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [Subring.coe_mul, OneMemClass.coe_one] at h1
+    simp only [OneMemClass.coe_one] at h1
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
@@ -130,7 +136,7 @@ private theorem abv_eq_one_of_isUnit_vs {L : Type*} [Field L] {A : ValuationSubr
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2
@@ -300,12 +306,12 @@ theorem solution
       rw [hT'1] at hu1
       rw [hρ'1] at hu2
       have hϖ0 : (ϖ : F) ≠ 0 := by
-        simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hϖ.ne_zero
+        simpa [ne_eq] using hϖ.ne_zero
       have hinvcoe : (((u2⁻¹ : w.toValuationSubringˣ) : w.toValuationSubring) : F)
           = ((((u2 : w.toValuationSubringˣ) : w.toValuationSubring) : F))⁻¹ := by
         apply eq_inv_of_mul_eq_one_right
         have h1 := congrArg (fun t : w.toValuationSubring => (t : F)) u2.mul_inv
-        simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+        simp only [OneMemClass.coe_one] at h1
         exact h1
       have hqu : q = ((u1 * u2⁻¹ : w.toValuationSubringˣ) : w.toValuationSubring) := by
         rw [hq, hu1, hu2]

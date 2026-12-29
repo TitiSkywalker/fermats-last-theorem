@@ -1,31 +1,32 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_le_equiv_of_inEdgeChart_of_isArtinianRing
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_locallyOfFinitePresentation
-import Theorems.Thm_CerednikDrinfeld_isUnit_natCast_of_not_dvd_of_card_quotient
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_iff_of_isBaseChange_of_isLocalHom
-import Theorems.Thm_AlgebraicGeometry_Etale_of_forall_existsUnique_lift_of_isArtinianRing_of_isNoetherianRing
-import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AlgFunctor_exists_pt_eq_of_forall_isLocalization_atPrime
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_away_map_eq_of_atPrime_map_eq_of_rigidifiedToG
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isOpenImmersion_stratum_window_of_rigidifiedToG_of_bdd_local
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_etale_isPullback_forall_existsUnique_comp_eq_of_isNilpotent
-import Theorems.Thm_IsNoetherianRing_exists_isIdempotentElem_notMem_and_forall_isIdempotentElem_away_eq_zero_or_eq_one
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_exists_le_equiv_of_inEdgeChart_of_isArtinianRing
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_locallyOfFinitePresentation
+public import Theorems.Thm_CerednikDrinfeld_isUnit_natCast_of_not_dvd_of_card_quotient
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_inEdgeChart_iff_of_isBaseChange_of_isLocalHom
+public import Theorems.Thm_AlgebraicGeometry_Etale_of_forall_existsUnique_lift_of_isArtinianRing_of_isNoetherianRing
+public import Theorems.Thm_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AlgFunctor_exists_pt_eq_of_forall_isLocalization_atPrime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_away_map_eq_of_atPrime_map_eq_of_rigidifiedToG
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isOpenImmersion_stratum_window_of_rigidifiedToG_of_bdd_local
+public import Theorems.Thm_AlgebraicGeometry_exists_etale_isPullback_forall_existsUnique_comp_eq_of_isNilpotent
+public import Theorems.Thm_IsNoetherianRing_exists_isIdempotentElem_notMem_and_forall_isIdempotentElem_away_eq_zero_or_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_represents_inEdgeChart_of_rigidifiedToG_of_bdd
 attribute [-instance] instTopologicallyFGOfFiniteType MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup AlgebraicGeometry.SquareZero.isLocalRing' AlgebraicGeometry.SquareZero.isLocalRing AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module
 attribute [-instance] TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal
@@ -463,10 +464,10 @@ theorem exists_etale_lift_of_etale_reduction (π : 𝒪) (hC : IsNilpotent (alge
     · simp
     · simp
     · simp
-    · simp [redMap]
+    · simp
   · intro B _ _ t ht s₀ hs₀
     refine H B t ht s₀ ?_
-    simpa only [redMap, Category.assoc] using hs₀
+    simpa only [Category.assoc] using hs₀
 
 theorem span_singleton_map_algebraMap (B : Type) [CommRing B] [Algebra C B] (p : C) :
     (Ideal.span ({p} : Set C)).map (algebraMap C B) = Ideal.span {algebraMap C B p} := by
@@ -741,7 +742,7 @@ theorem idem_trivial_of_isLocalRing (B : Type) [CommRing B] [IsLocalRing B] (e :
     have h : (u : B) * (u : B) = u := by rw [hu']; exact h1
     have h2 : (u : B) = 1 := by
       have := congrArg (fun z => z * (↑u⁻¹ : B)) h
-      simpa [mul_assoc] using this
+      simpa using this
     rw [hu'] at h2
     exact sub_eq_self.mp h2
 
@@ -1522,7 +1523,7 @@ theorem solution
           Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 (C ⧸ Ideal.span {algebraMap 𝒪 C π})))) ≫
             Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 C π}))) := by
         rw [← cancel_epi (CHARTSCHEME.pasteIso fM C (Ideal.span {algebraMap 𝒪 C π})).hom]
-        simp only [CHARTSCHEME.redMap, Category.assoc, Iso.hom_inv_id_assoc, CHARTSCHEME.pasteIso_hom_snd_assoc]
+        simp only [Category.assoc, Iso.hom_inv_id_assoc, CHARTSCHEME.pasteIso_hom_snd_assoc]
         exact Limits.pullback.condition
       have hlift := p7_ET π C PR θ hθnat (CHARTSCHEME.MC fM C) (CHARTSCHEME.fC fM C) toM het'
         W (ιW ≫ ξ Nc) (ιW ≫ ξ Nc ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Category.assoc _ _ _)
@@ -1608,7 +1609,7 @@ theorem solution
         rw [← PR.map_comp, ← PR.map_comp]
         congr 1
         ext y
-        simp [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, AlgHom.restrictScalars_apply, AlgHom.commutes]
+        simp [IsScalarTower.toAlgHom_apply, AlgHom.restrictScalars_apply, AlgHom.commutes]
       obtain ⟨s₀, hs₀, huniq⟩ := hsh A m f hf B (fun i => PR.map (IsScalarTower.toAlgHom C A (B i)) a) hcompat
       exact (huniq a (fun i => rfl)).trans (huniq b (fun i => (hab i).symm)).symm
 

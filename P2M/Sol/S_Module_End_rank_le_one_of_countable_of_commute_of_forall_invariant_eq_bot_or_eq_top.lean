@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_rank_le_one_of_countable_of_commute_of_forall_invariant_eq_bot_or_eq_top
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ private theorem resolventShift_comm {A B : Module.End ℂ V} (h : A * B = B * A)
     mul_smul_comm, mul_one]
 
 private theorem aeval_shift_eq (A : Module.End ℂ V) (μ : ℂ) : aeval A (X - C μ) = resolventShift A μ := by
-  simp [resolventShift]
+  simp
 
 private theorem aeval_prod_injective (A : Module.End ℂ V) (hA : ∀ μ : ℂ, Function.Injective (resolventShift A μ))
     (m : Multiset ℂ) : Function.Injective (aeval A (m.map fun a => X - C a).prod) := by
@@ -30,7 +36,7 @@ private theorem aeval_prod_injective (A : Module.End ℂ V) (hA : ∀ μ : ℂ, 
   | cons a m ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, map_mul]
     intro x y hxy
-    simp only [Module.End.mul_apply, aeval_shift_eq] at hxy
+    simp only [aeval_shift_eq] at hxy
     exact ih (hA a hxy)
 
 private theorem aeval_injective_of_shifts_injective (A : Module.End ℂ V)

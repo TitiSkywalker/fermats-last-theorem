@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPQuotient
-import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
-import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPQuotient
+public import Theorems.Thm_WeierstrassCurve_eval_Phi_variableChange
+public import Theorems.Thm_WeierstrassCurve_eval_PsiSq_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelP_quotientByLine_variableChange
 
 set_option autoImplicit false
@@ -86,9 +91,9 @@ theorem solution
   have hT := ModularCurve.LevelP.VC.veluTLine_variableChange W C p h
   have hWl := ModularCurve.LevelP.VC.veluWLine_variableChange W C p h
   ext
-  · simp [LevelP.quotientByLine, WeierstrassCurve.variableChange_a₁]
-  · simp [LevelP.quotientByLine, WeierstrassCurve.variableChange_a₂]
-  · simp [LevelP.quotientByLine, WeierstrassCurve.variableChange_a₃]
+  · simp [WeierstrassCurve.variableChange_a₁]
+  · simp [WeierstrassCurve.variableChange_a₂]
+  · simp [WeierstrassCurve.variableChange_a₃]
   · simp only [LevelP.quotientByLine, WeierstrassCurve.variableChange_a₄, hT]
     ring
   · simp only [LevelP.quotientByLine, WeierstrassCurve.variableChange_a₆, hT, hWl,

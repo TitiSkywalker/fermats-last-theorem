@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_subalgebra_etale_forall_le_forall_exists_pow_expChar_pow_sub_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_le_of_etale_of_forall_exists_pow_expChar_pow_sub_isNilpotent
 
 set_option autoImplicit false
@@ -69,7 +74,7 @@ theorem eq_top_of_forall_pow_mem_pi {ι : Type v} [Fintype ι] [DecidableEq ι]
         rw [← h2]; exact h1
       exact (Algebra.adjoin_le (Set.singleton_subset_iff.mpr hpow) : _ ≤ Di) h3
     obtain ⟨d, hd, hdi⟩ := hxi
-    exact ⟨d, hd, by simpa using hdi⟩
+    exact ⟨d, hd, hdi⟩
   rw [← Finset.univ_sum_single x]
   refine Subalgebra.sum_mem _ fun i _ => ?_
   obtain ⟨d, hd, hdi⟩ := hcomp i
@@ -173,7 +178,7 @@ theorem le_of_etale (D : Subalgebra K C) (hD : Algebra.Etale K D)
     have hdiff : IsNilpotent (x ^ ringExpChar K ^ n - ⟨⟨y, hyC₀⟩, hyP₀⟩ : P₀) := by
       obtain ⟨m, hm⟩ := hnil
       refine ⟨m, Subtype.ext (Subtype.ext ?_)⟩
-      simpa using hm
+      exact hm
     have h0 : x ^ ringExpChar K ^ n - ⟨⟨y, hyC₀⟩, hyP₀⟩ = (0 : P₀) := hdiff.eq_zero
     rw [sub_eq_zero] at h0
     show ((x ^ ringExpChar K ^ n : P₀) : C₀) ∈ D₀

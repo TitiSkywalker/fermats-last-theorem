@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
-import Theorems.Thm_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
+public import Theorems.Thm_ValuationSubring_exists_ne_zero_and_div_mem_of_forall_smul_eq_imp_apply_eq
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_of_forall_exists_div_mem_units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isDiscreteValuationRing_comap_of_forall_isSeparable_of_forall_smul_eq
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ theorem ImmAux.isUnit_iff {F : Type u} [Field F] (B : ValuationSubring F) (b : F
     obtain ⟨w, hw⟩ := hu
     have hmul : (((w⁻¹ : (↥B)ˣ) : ↥B) : F) * b = 1 := by
       have := congrArg (fun t : ↥B => (t : F)) w.inv_mul
-      rw [hw] at this; simpa using this
+      rw [hw] at this; exact this
     have hb0 : b ≠ 0 := fun h0 => by rw [h0, mul_zero] at hmul; exact zero_ne_one hmul
     refine ⟨hb0, ?_⟩
     rw [show b⁻¹ = (((w⁻¹ : (↥B)ˣ) : ↥B) : F) from (eq_inv_of_mul_eq_one_left hmul).symm]

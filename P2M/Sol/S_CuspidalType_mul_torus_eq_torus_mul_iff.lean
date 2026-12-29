@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_mul_torus_eq_torus_mul_iff
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem main_a {α : (GaloisField q 2)ˣ}
         ← Units.val_mul, ← Units.val_mul, hcomm]
     have hTα : ∀ y, T ((α : GaloisField q 2) * y) = (α : GaloisField q 2) * T y := fun y => by
       have := LinearMap.congr_fun hc y
-      simpa [lmul_apply'] using this
+      simpa using this
 
     have hTx : ∀ x y, T (x * y) = x * T y := by
       intro x y

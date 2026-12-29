@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_continuous_coeff_foldr_archDeriv_mul_right_eq_sum
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ private theorem archDeriv_zero (i j : Fin 3) : archDeriv i j (0 : AdelicGL 3 (�
 private theorem ofFn_cons {n : ℕ} (a : Fin 3 × Fin 3) (f : Fin n → Fin 3 × Fin 3) :
     List.ofFn (Fin.cons a f : Fin (n + 1) → Fin 3 × Fin 3) = a :: List.ofFn f := by
   rw [List.ofFn_succ]
-  simp [Fin.cons_zero, Fin.cons_succ]
+  simp [Fin.cons_zero]
 
 private theorem continuous_generalLinearGroup_map_fin3 {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A]
     [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B] (f : A →+* B) (hf : Continuous f) :
@@ -152,7 +157,7 @@ theorem solution
           coef1 ij.1 ij.2 x.1.1 x.1.2 k * c k x.2 *
             List.foldr (fun ij ψ => archDeriv ij.1 ij.2 ψ) φ (List.ofFn (Fin.cons x.1 x.2)) (g * k) :=
       (Fintype.sum_equiv (Fin.consEquiv fun _ => Fin 3 × Fin 3) _ _ fun x => by
-        simp [Fin.consEquiv, Fin.cons_zero, Fin.tail_cons]).symm
+        simp [Fin.consEquiv, Fin.cons_zero]).symm
     refine Eq.trans ?_ hre.symm
     rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
     simp only [Finset.mul_sum]

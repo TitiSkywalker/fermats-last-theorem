@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalSpectrumSubrep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalSpectrum_exists_isArchBiFinite_flat
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ private theorem conj_mem_typeSubmodule_conjRep (ι : H →* G) (ρ : Representat
     let Tb : (Fin n → ℂ) →ₗ[ℂ] (G → ℂ) :=
       { toFun := fun u x => starRingEnd ℂ (T (star u) x)
         map_add' := fun u₁ u₂ => funext fun x => by simp [star_add, map_add]
-        map_smul' := fun c u => funext fun x => by simp [star_smul, map_smul] }
+        map_smul' := fun c u => funext fun x => by simp [star_smul] }
     have hTb : IsRightEquivariant ι (conjRep ρ) Tb := fun k u x => by
       show starRingEnd ℂ (T (star (star (ρ k (star u)))) x) = starRingEnd ℂ (T (star u) (x * ι k))
       rw [star_star, hT]

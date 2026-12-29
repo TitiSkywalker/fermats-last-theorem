@@ -1,11 +1,16 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_measurable_lintegral_mul_out
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_setLIntegral_comp_idelicNorm_fundamentalDomain_eq_measure_mul_lintegral_haarQuotient_ker
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -50,7 +55,7 @@ theorem range_le_ker_idelicNorm (B : M4aHerbrand.AdeleBaseChange R E S F) (σ : 
   rw [MonoidHom.mem_ker, MonoidHom.comp_apply, MonoidHom.div_apply, MonoidHom.id_apply, map_div,
     map_div, div_eq_one]
   ext
-  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, Units.coe_map, MonoidHom.coe_coe]
+  simp only [M4aHerbrand.AdeleBaseChange.idelicNorm, MonoidHom.coe_coe]
   exact adelicNorm_algebraMap_algEquiv B σ (w : F)
 
 end Norm
@@ -140,7 +145,7 @@ theorem core (Γ : Subgroup G) [Countable Γ] (hΓ : Γ ≤ N)
   classical
 
   let toN : Γ → Γ.subgroupOf N := fun γ =>
-    ⟨⟨(γ : G), hΓ γ.2⟩, Subgroup.mem_subgroupOf.2 (by simpa using γ.2)⟩
+    ⟨⟨(γ : G), hΓ γ.2⟩, Subgroup.mem_subgroupOf.2 (γ.2)⟩
   have toN_coe : ∀ γ : Γ, (((toN γ) : N) : G) = (γ : G) := fun γ => rfl
   have toN_surj : Function.Surjective toN := by
     intro δ
@@ -185,7 +190,7 @@ theorem core (Γ : Subgroup G) [Countable Γ] (hΓ : Γ ≤ N)
     refine ⟨toN γ, ?_⟩
     show (((toN γ • n : N)) : G) * q.out ∈ Θ
     rw [Subgroup.smul_def, smul_eq_mul, Subgroup.coe_mul, toN_coe, mul_assoc]
-    simpa [Subgroup.smul_def, smul_eq_mul] using hγ
+    simpa [Subgroup.smul_def] using hγ
 
   have hdisjN : ∀ᵐ q ∂(HaarQuotient.measure μ N μN),
       ∀ p : Γ.subgroupOf N × Γ.subgroupOf N, p.1 ≠ p.2 →

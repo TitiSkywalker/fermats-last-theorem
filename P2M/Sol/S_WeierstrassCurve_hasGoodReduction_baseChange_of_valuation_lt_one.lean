@@ -1,11 +1,17 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.RingTheory.Int.Basic
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import Mathlib.RingTheory.Int.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_hasGoodReduction_baseChange_of_valuation_lt_one
 
 set_option autoImplicit false
@@ -41,8 +47,8 @@ theorem hasGoodReduction_comap (R : Type*) [CommRing R] [IsDomain R]
     have h1 : IsUnit (u * algebraMap ℤ S (q : ℤ) + v * algebraMap ℤ S x) := by
       rw [huv]; exact isUnit_one
     rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add h1 with h | h
-    · exact absurd (by simpa using isUnit_of_mul_isUnit_right h) hq_nonunit
-    · simpa using isUnit_of_mul_isUnit_right h
+    · exact absurd (isUnit_of_mul_isUnit_right h) hq_nonunit
+    · exact isUnit_of_mul_isUnit_right h
 
   have keyR : ∀ x : ℤ, ¬(q : ℤ) ∣ x → IsUnit ((x : ℤ) : R) := by
     intro x hx
@@ -53,7 +59,7 @@ theorem hasGoodReduction_comap (R : Type*) [CommRing R] [IsDomain R]
       rw [huv]; exact isUnit_one
     rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add h1 with h | h
     · exact absurd (by simpa using isUnit_of_mul_isUnit_right h) hgen.not_isUnit
-    · simpa using isUnit_of_mul_isUnit_right h
+    · exact isUnit_of_mul_isUnit_right h
 
   have hmem : ∀ r : R, algebraMap ℚ L (algebraMap R ℚ r) ∈ S := by
     intro r

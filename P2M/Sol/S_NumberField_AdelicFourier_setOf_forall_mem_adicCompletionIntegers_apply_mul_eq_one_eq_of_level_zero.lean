@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicFourier
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one_eq_of_level_zero
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem solution
       (v.adicCompletionIntegers F : Set (v.adicCompletion F)) := by
   obtain ⟨x, hx, hψx⟩ := h1
   ext y
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe]
+  simp only [SetLike.mem_coe]
   constructor
   · intro hy
     by_contra hyO

@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SiegelFunction
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
-import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_isIntegralQExp_coeff_eq_one_and_forall_slash_isIntegral
-import Theorems.Thm_ModularCurve_isIntegralElem_div_delta_pow_and_div_eisenstein4_pow_of_forall_qExpansion_slash_isIntegral
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_SiegelUnit_prod_siegelFun_pow_specialLinearGroup_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
+public import Theorems.Thm_ModularCurve_SiegelUnit_exists_modularForm_gamma1_isIntegralQExp_coeff_eq_one_and_forall_slash_isIntegral
+public import Theorems.Thm_ModularCurve_isIntegralElem_div_delta_pow_and_div_eisenstein4_pow_of_forall_qExpansion_slash_isIntegral
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_integralForms_levelH_coeff_zero_eq_zero_isIntegralElem_slash_isUnit
 attribute [-simp] ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.CharPReduction.coeffRed_coeff ModularCurve.CharPReduction.redLocHom_apply
 
@@ -34,7 +37,7 @@ theorem gammaH_le_gamma1 (q M' : ℕ) [Fact q.Prime] [NeZero M'] :
     have h1 : ModularCurve.FullLevel.levelH q M' = (ZMod.unitsMap hdvd).ker := rfl
     rw [h1, MonoidHom.mem_ker] at hH
     have h2 := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simp only [ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units, Units.val_one] at h2
+    simp only [Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units, Units.val_one] at h2
     rw [← h2]
     show ((A 1 1 : ℤ) : ZMod q) = ZMod.castHom hdvd (ZMod q) (((A 1 1 : ℤ) : ZMod (q ^ 2 * M')))
     rw [ZMod.castHom_apply, ZMod.cast_intCast hdvd]
@@ -135,7 +138,7 @@ theorem prod_siegel_smul (q : ℕ) [Fact q.Prime] (μ : ZMod q → ℕ) (β : SL
         refine Fintype.prod_congr _ _ (fun rs => ?_)
         obtain ⟨r, s⟩ := rs
         obtain ⟨e1, e2⟩ := hidx r s
-        simp only [G]
+        simp only
         rw [e1, e2]
         congr 2
         · show μ r = μ (a⁻¹ * (r * a))
@@ -206,7 +209,7 @@ theorem solution
       q μ hμ0 t ht
   have hn₀e : n₀ = e := by
     have h := key1 1 one_ne_zero
-    simp only [inv_one, one_mul, true_or, if_true] at h
+    simp only [inv_one, one_mul, if_true] at h
     have : (n₀ : ℤ) = (e : ℤ) := by rw [hn₀]; exact h
     exact_mod_cast this
   have hp0 : PowerSeries.constantCoeff p = 0 := by
@@ -297,7 +300,7 @@ theorem solution
             show CohCarrier.gamma0Units (q ^ 2 * M') γ ∈ (ZMod.unitsMap hdvd).ker
             rw [MonoidHom.mem_ker]
             ext
-            simp only [ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units, Units.val_one]
+            simp only [Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units, Units.val_one]
             show ZMod.castHom hdvd (ZMod q) ((((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod (q ^ 2 * M')) = 1
             rw [ZMod.castHom_apply, ZMod.cast_intCast hdvd]
             rw [h1, one_mul] at had
@@ -310,8 +313,7 @@ theorem solution
             show CohCarrier.gamma0Units (q ^ 2 * M') γ * (-1)⁻¹ ∈ (ZMod.unitsMap hdvd).ker
             rw [MonoidHom.mem_ker]
             ext
-            simp only [map_mul, ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units,
-              Units.val_mul, Units.val_one, map_neg, map_one, inv_neg, inv_one, Units.val_neg]
+            simp only [map_mul, ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_coe, Units.val_mul, Units.val_one, map_neg, map_one, inv_neg, inv_one, Units.val_neg]
             show ZMod.castHom hdvd (ZMod q) ((((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod (q ^ 2 * M')) * -1 = 1
             rw [ZMod.castHom_apply, ZMod.cast_intCast hdvd]
             rw [h1, neg_one_mul] at had

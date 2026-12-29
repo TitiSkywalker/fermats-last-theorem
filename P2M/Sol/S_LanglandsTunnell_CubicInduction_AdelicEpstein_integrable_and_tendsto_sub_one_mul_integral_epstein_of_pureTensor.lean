@@ -1,23 +1,20 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_NumberField_HeightOneSpectrum
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_exists_forall_epstein_eq_div_sub_one_add_of_pureTensor
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_IdeleBox
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_NumberField_HeightOneSpectrum
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_AdelicEpstein_exists_forall_epstein_eq_div_sub_one_add_of_pureTensor
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_integrable_and_tendsto_sub_one_mul_integral_epstein_of_pureTensor
@@ -279,7 +276,7 @@ private theorem archGauge3_centralScalarGL_archIdele_mul_le {s : ℝ} (hs : 0 < 
     exact Finset.sum_le_sum fun w _ => matrixSize_archPlaceComponent3_centralScalarGL_archIdele_mul_le w hs g
   have hS : 0 ≤ ∑ w : InfinitePlace ℚ, matrixSize (archPlaceComponent3 ℚ w g) :=
     Finset.sum_nonneg fun w _ => matrixSize_nonneg _
-  nlinarith
+  linarith
 
 private theorem finGauge3_nonneg (g : AdelicGL 3 (𝓞 ℚ) ℚ) : 0 ≤ finGauge3 ℚ g := by
   unfold finGauge3
@@ -423,7 +420,7 @@ include hmeas in
 
 private theorem measurable_point_apply (ξ : Fin 3 → ℚ) (i : Fin 3) :
     Measurable fun p : (AdelicGL 3 (𝓞 ℚ) ℚ × ℝ) × Ẑˣ => point p.1.2 p.2 p.1.1 ξ i := by
-  simp only [point, Units.val_mul]
+  simp only [point]
   exact ((measurable_coe_archIdele.comp measurable_fst.snd).mul (hmeas.comp measurable_snd)).mul
     ((continuous_vecMul_coe ξ i).measurable.comp measurable_fst.fst)
 
@@ -544,7 +541,7 @@ private theorem vecMul_ne_zero {ξ : Fin 3 → ℚ} (hξ : ξ ≠ 0) (γ : Matri
   apply hξ
   have h' :=
     congrArg (fun v => Matrix.vecMul v ((γ⁻¹ : Matrix.GeneralLinearGroup (Fin 3) ℚ) : Matrix (Fin 3) (Fin 3) ℚ)) h
-  simpa [Matrix.vecMul_vecMul, Matrix.zero_vecMul, Matrix.vecMul_one] using h'
+  simpa [Matrix.zero_vecMul, Matrix.vecMul_one] using h'
 
 private def vecMulEquiv (γ : Matrix.GeneralLinearGroup (Fin 3) ℚ) :
     {ξ : Fin 3 → ℚ // ξ ≠ 0} ≃ {ξ : Fin 3 → ℚ // ξ ≠ 0} where
@@ -594,9 +591,9 @@ private theorem ideleNorm_det_centralScalarGL_mul (z : 𝔸ˣ) (g : AdelicGL 3 (
 private theorem vecMul_scalar_mul (c : 𝔸) (v : Fin 3 → 𝔸) (M : Matrix (Fin 3) (Fin 3) 𝔸) :
     Matrix.vecMul v (Matrix.scalar (Fin 3) c * M) = fun i => c * Matrix.vecMul v M i := by
   funext i
-  simp only [Matrix.vecMul, dotProduct, Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply,
+  simp only [Matrix.vecMul, dotProduct, Matrix.scalar_apply, Matrix.diagonal_apply,
     Finset.mul_sum]
-  simp [Finset.sum_ite_eq, mul_comm, mul_left_comm]
+  simp [Finset.sum_ite_eq, mul_left_comm]
 
 private theorem point_centralScalarGL_mul (z : 𝔸ˣ) (t : ℝ) (u : Ẑˣ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) (ξ : Fin 3 → ℚ) :
     point t u (centralScalarGL 3 (𝓞 ℚ) ℚ z * g) ξ = fun i => (z : 𝔸) * point t u g ξ i := by
@@ -645,7 +642,7 @@ private theorem integral_mul_left_eq_self_of_isMulLeftInvariant [MeasurableSpace
         rwa [map_mul_left_eq_self du k⁻¹]
       have h := hFk'.comp_aemeasurable (hae k⁻¹)
       refine h.congr (Filter.Eventually.of_forall fun u => ?_)
-      simp [Function.comp, mul_inv_cancel_left]
+      simp [Function.comp]
     rw [integral_non_aestronglyMeasurable hF, integral_non_aestronglyMeasurable hFk]
 
 private theorem ideleNorm_finUnitIdele (k : Ẑˣ) : TateGlobal.ideleNorm ℚ (finUnitIdele k) = 1 := by
@@ -961,9 +958,9 @@ private theorem lintegral_scaleMeasure_comp_mul {s : ℝ} (hs : 0 < s) (σ : ℝ
     unfold Set.indicator
     simp only [Set.mem_Ioi]
     by_cases ht : 0 < t
-    · simp only [ht, mul_pos hs ht, if_true]
+    · simp only [ht, mul_pos hs ht]
     · have hst : ¬ 0 < s * t := fun h => ht (by nlinarith)
-      simp only [ht, hst, if_false]
+      simp only [ht, hst]
   have hsub : ∫⁻ t in Set.Ioi (0 : ℝ),
         ((Real.toNNReal (s * t)⁻¹ : ℝ≥0) : ENNReal) * (ENNReal.ofReal ((s * t) ^ (3 * σ)) * G (s * t)) =
       ENNReal.ofReal s⁻¹ *

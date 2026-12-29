@@ -1,20 +1,19 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Theorems.Thm_LanglandsTunnell_det_map_comp_lift_eq_chiNegThree_of_isFrobeniusAt
-import Theorems.Thm_LanglandsTunnell_trace_restrict_invariants_mem_range_of_lift
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_CuspForm_exists_qCoeff_eq_ite_dvd_of_prime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_LanglandsTunnell_WeightOneRealizationCarriers
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_LanglandsTunnell_det_map_comp_lift_eq_chiNegThree_of_isFrobeniusAt
+public import Theorems.Thm_LanglandsTunnell_trace_restrict_invariants_mem_range_of_lift
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
+public import Theorems.Thm_CuspForm_exists_qCoeff_eq_ite_dvd_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_isWeightOneChiNegThreeRealized_of_deligneSerre_output
 
 set_option autoImplicit false
@@ -92,7 +91,7 @@ open ModularFormClass
 theorem iota_injective (ι : ℤ√(-2) →+* ℂ) : Function.Injective ι := by
   have hsq : (Zsqrtd.sqrtd : ℤ√(-2)) * Zsqrtd.sqrtd = ((-2 : ℤ) : ℤ√(-2)) := by ext <;> simp
   have hι : ι = Zsqrtd.lift ⟨ι Zsqrtd.sqrtd, by rw [← map_mul, hsq]; exact map_intCast ι (-2)⟩ := by
-    apply Zsqrtd.hom_ext; simp [Zsqrtd.lift]
+    apply Zsqrtd.hom_ext; simp
   rw [hι]
   refine Zsqrtd.lift_injective _ fun n hn => ?_
   have : (0 : ℤ) ≤ n * n := mul_self_nonneg n
@@ -102,7 +101,7 @@ theorem trace_map (ι : ℤ√(-2) →+* ℂ) (x : GL (Fin 2) (ℤ√(-2))) :
     ((Matrix.GeneralLinearGroup.map (n := Fin 2) ι x : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).trace =
       ι ((x : Matrix (Fin 2) (Fin 2) (ℤ√(-2))).trace) := by
   change (ι.mapMatrix (x : Matrix (Fin 2) (Fin 2) (ℤ√(-2)))).trace = _
-  simp [Matrix.trace, Fin.sum_univ_two]
+  simp [Matrix.trace]
 
 theorem range_mul {ι : ℤ√(-2) →+* ℂ} {x y : ℂ} (hx : x ∈ Set.range ι) (hy : y ∈ Set.range ι) :
     x * y ∈ Set.range ι := by

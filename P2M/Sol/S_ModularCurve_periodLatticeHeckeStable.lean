@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodLatticeHeckeStable
 
 set_option autoImplicit false
@@ -24,11 +29,11 @@ theorem IsPrimitive.sum {ι : Type*} (s : Finset ι) {h : ι → ℍ → ℂ} {G
     IsPrimitive (∑ i ∈ s, h i) (fun z => ∑ i ∈ s, G i z) := by
   intro τ
   have h' : (fun z => ∑ i ∈ s, G i z) = ∑ i ∈ s, G i := by
-    ext z; simp [Finset.sum_apply]
+    ext z; simp
   have := HasDerivAt.sum (u := s) (A := G) (A' := fun i => h i τ) (x := (τ : ℂ))
     (fun i hi => hG i hi τ)
   rw [h']
-  simpa [Finset.sum_apply] using this
+  simpa using this
 
 theorem IsPrimitive.exists_const {h : ℍ → ℂ} {G G' : ℂ → ℂ} (hG : IsPrimitive h G)
     (hG' : IsPrimitive h G') : ∃ a : ℂ, ∀ τ : ℍ, G τ = G' τ + a := by
@@ -118,7 +123,7 @@ theorem exists_isPrimitive {h : ℍ → ℂ} (hh : MDiff h) : ∃ G : ℂ → �
     · exact hagree hle (hidx w hw')
     · exact (hagree hle hw).symm
   have := (hg (idx (τ : ℂ)) τ hτ).congr_of_eventuallyEq key
-  simpa [Function.comp, ofComplex_apply] using this
+  simpa [Function.comp] using this
 
 theorem IsPrimitive.integral_segment_eq {h : ℍ → ℂ} {G : ℂ → ℂ} (hG : IsPrimitive h G)
     (hc : Continuous h) (τ₀ τ₁ : ℍ) :
@@ -132,8 +137,7 @@ theorem IsPrimitive.integral_segment_eq {h : ℍ → ℂ} {G : ℂ → ℂ} (hG 
   have hderiv : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
       HasDerivAt (fun t => G (segmentPoint τ₀ τ₁ t)) (h (segmentPath τ₀ τ₁ t) * ((τ₁ : ℂ) - τ₀)) t := by
     intro t ht
-    have hs : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := by
-      simpa using (hasDerivAt_id t).ofReal_comp
+    have hs : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := (hasDerivAt_id t).ofReal_comp
     have hlin : HasDerivAt (fun s : ℝ => (1 - (s : ℂ)) * (τ₀ : ℂ) + (s : ℂ) * τ₁)
         ((τ₁ : ℂ) - τ₀) t := by
       have := ((hs.const_sub 1).mul_const (τ₀ : ℂ)).add (hs.mul_const (τ₁ : ℂ))
@@ -221,7 +225,7 @@ theorem Φ_smul_sub_Φ (g : CongruenceSubgroup.Gamma0 N) (τ : ℍ) :
     rwa [hinv] at this
   obtain ⟨a, ha⟩ := hG'.exists_const hG
   have ha' : ∀ τ : ℍ, G ↑((g : SL(2, ℤ)) • τ) = G τ + a := fun τ => by
-    simpa [ofComplex_apply] using ha τ
+    simpa using ha τ
   rw [LinearMap.sub_apply, period_eq_Φ, Φ_apply_of_isPrimitive _ f hG,
     Φ_apply_of_isPrimitive _ f hG, Φ_apply_of_isPrimitive _ f hG, ha', ha']
   ring
@@ -296,7 +300,7 @@ theorem sum_mkQ_Φ_smul_eq {d : ℝ} (hd : 0 < d) (hA : ∀ i, ((A i).det : ℝ)
     refine Multiset.ext.mpr fun v => ?_
     rw [Multiset.count_map, Multiset.count_map]
     have := hcount v
-    simpa [Finset.card_def, Finset.filter_val] using this
+    simpa [Finset.card_def] using this
   show ∑ i, Φb (A i • γ • τ) = ∑ i, Φb (A i • τ)
   rw [Finset.sum_eq_multiset_sum, Finset.sum_eq_multiset_sum, hms]
 

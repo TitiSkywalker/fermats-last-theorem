@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FreyPackage_ModMCarrier_LatticeRed
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_ModularForm_AtkinLehnerDatum
+module
+public import Mathlib
+public import Definitions.Def_FreyPackage_ModMCarrier_LatticeRed
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_CuspForm_IntegralStructure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

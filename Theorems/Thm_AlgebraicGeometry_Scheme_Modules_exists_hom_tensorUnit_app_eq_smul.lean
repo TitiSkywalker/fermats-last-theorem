@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorUnit_app_eq_smul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import P2M.Sol.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorUnit_app_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

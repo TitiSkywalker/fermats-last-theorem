@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import P2M.Util
-import P2M.Sol.S_CohCarrier_index_range_iotaDeg_of_prime_comap
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_index_range_iotaDeg_of_prime_comap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

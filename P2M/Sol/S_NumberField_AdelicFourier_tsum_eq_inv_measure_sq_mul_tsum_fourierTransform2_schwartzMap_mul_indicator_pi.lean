@@ -1,21 +1,21 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
-import Theorems.Thm_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_indicator_principalCoset_finiteAdeleRing
-import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
-import Theorems.Thm_NumberField_AdelicFourier_addChar_zero_finitePart_algebraMap_eq_fourierChar_neg_trace
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Theorems.Thm_NumberField_mixedEmbedding_coe_dualSubmodule_flip_traceForm_idealLattice
-import Theorems.Thm_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
-import Theorems.Thm_NumberField_mixedEmbedding_trace_mixedEmbedding
-import Theorems.Thm_NumberField_AdelicBox_absNorm_mul_measure_image_integralFiniteAdeles
-import Theorems.Thm_NumberField_AdelicBox_algebraMap_mem_image_integralFiniteAdeles_iff
-import Theorems.Thm_NumberField_AdelicBox_isLocallyConstant_and_hasCompactSupport_indicator_image_integralFiniteAdeles
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_AdelicBox_map_ringEquiv_mixedSpace_eq_smul_volume_prod
+public import Theorems.Thm_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
+public import Theorems.Thm_ZLattice_summable_fourierIntegral_mul_fourierChar_dualSubmodule
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_indicator_principalCoset_finiteAdeleRing
+public import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_iff_mem_traceDual
+public import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_AdelicBox_absNorm_mul_measure_image_integralFiniteAdeles
+public import Theorems.Thm_NumberField_AdelicBox_algebraMap_mem_image_integralFiniteAdeles_iff
+public import Theorems.Thm_NumberField_AdelicBox_isLocallyConstant_and_hasCompactSupport_indicator_image_integralFiniteAdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_tsum_eq_inv_measure_sq_mul_tsum_fourierTransform2_schwartzMap_mul_indicator_pi
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -213,7 +213,7 @@ theorem mem_latL_iff {d : 𝓞 F} (hd : d ≠ 0) (v : Fin 2 → mixedEmbedding.m
       (Set.range (mixedEmbedding.fractionalIdealLatticeBasis F (idl d hd))) := by
     unfold latL basV
     rw [Module.Basis.mem_span_iff_repr_mem]
-    simp only [Pi.basis_repr, Set.mem_range]
+    simp only [Pi.basis_repr]
     constructor
     · intro h i
       rw [Module.Basis.mem_span_iff_repr_mem]
@@ -593,7 +593,7 @@ theorem fourierTransform2_boxTensor_eq
     congr 1
     funext v
     rw [pairChar_neg_mul_eq hψ_inf v w]
-    simp only [hG, hH]
+    simp only [hG]
     ring
   rw [hint]
 
@@ -785,7 +785,7 @@ theorem fundamentalDomain_basV (d : 𝓞 F) (hd : d ≠ 0) :
       = Set.pi Set.univ (fun _ : Fin 2 =>
           ZSpan.fundamentalDomain (mixedEmbedding.fractionalIdealLatticeBasis F (idl d hd))) := by
   ext v
-  simp only [ZSpan.mem_fundamentalDomain, basV, Pi.basis_repr, Set.mem_pi, Set.mem_univ, true_implies]
+  simp only [basV, Pi.basis_repr, Set.mem_pi, Set.mem_univ, true_implies]
   constructor
   · intro h i j; exact h ⟨i, j⟩
   · intro h ij; exact h ij.1 ij.2

@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_ShimuraCovering
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Mathlib.FieldTheory.Galois.Basic
-import P2M.Util
-import P2M.Sol.S_ModularCurve_laurentBaseChange_deck_galois_package
+module
+public import Definitions.Def_ModularCurve_ShimuraCovering
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_laurentBaseChange_deck_galois_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.laurentBaseChange_deck_galois_package

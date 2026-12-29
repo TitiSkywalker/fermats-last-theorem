@@ -1,8 +1,14 @@
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_exists_measurableSet_isFundamentalDomain_op_of_discreteTopology
+module
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.Algebra.Group.Basic
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_exists_measurableSet_isFundamentalDomain_op_of_discreteTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

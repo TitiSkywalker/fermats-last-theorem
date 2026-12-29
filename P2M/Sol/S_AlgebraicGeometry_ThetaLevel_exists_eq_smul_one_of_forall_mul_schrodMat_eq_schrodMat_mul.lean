@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ThetaLevel_exists_eq_smul_one_of_forall_mul_schrodMat_eq_schrodMat_mul
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem schrodMat_eta (k : HH δ) :
     schrodMat δ d B ω e (Heis.eta k) = Matrix.diagonal fun j => omegaPow d B ω (pair δ d k (e j)) := by
   ext i j
   rw [schrodMat_apply, Matrix.diagonal_apply]
-  simp only [Heis.eta_h, Heis.eta_a, Heis.eta_k, add_zero, zero_add, EmbeddingLike.apply_eq_iff_eq]
+  simp only [Heis.eta_h, Heis.eta_a, add_zero, zero_add, EmbeddingLike.apply_eq_iff_eq]
   by_cases hij : i = j
   · subst hij; simp
   · rw [if_neg hij, if_neg hij]
@@ -109,7 +115,7 @@ theorem apply_eq_zero_of_ne (hδd : ∏ i, δ i = d) (ζ : B) (hζ : ζ ^ d = 1)
     rw [hsplit] at hent
     linear_combination (-1 : B) * hent
   rw [mul_comm] at key
-  exact (hu.mul hk).mul_right_eq_zero.mp key |> fun h => by simpa using h
+  exact (hu.mul hk).mul_right_eq_zero.mp key |> fun h => h
 
 theorem apply_eq_apply (T : Matrix (Fin n) (Fin n) B)
     (hT : ∀ h : HH δ, T * schrodMat δ d B ω e (Heis.theta h) = schrodMat δ d B ω e (Heis.theta h) * T)

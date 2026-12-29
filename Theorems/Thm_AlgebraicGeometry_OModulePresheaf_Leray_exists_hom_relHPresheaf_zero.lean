@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

@@ -1,21 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-import Theorems.Thm_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_subfieldClosure_range_germToFunctionField_union_range_eq_top
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_eq_comap_integers_or_of_forall_exists_eq_pow_mul
-import Theorems.Thm_ModularCurve_DRModelPackage_polynomialEval_mem_range_algebraMap_stalk_and_inv_mem_of_map_ne_zero
-import Theorems.Thm_ModularCurve_DRModel_baseChangeMap_apply_notMem_preimage_basicOpen
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_mem_preimage_smoothLocus
-import Theorems.Thm_ModularCurve_DRModelPackage_eq_baseChangeMap_genericPoint_of_specializes
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgFin_valuationSubring_pair_levelP
-import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_compInf_genericPoint_ne_baseChangeMap_compZero_genericPoint
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Theorems.Thm_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
+public import Theorems.Thm_AlgebraicGeometry_Smooth_maximalIdeal_stalk_eq_span_of_forall_specializes
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_subfieldClosure_range_germToFunctionField_union_range_eq_top
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_eq_comap_integers_or_of_forall_exists_eq_pow_mul
+public import Theorems.Thm_ModularCurve_DRModelPackage_polynomialEval_mem_range_algebraMap_stalk_and_inv_mem_of_map_ne_zero
+public import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_genericPoint_mem_preimage_smoothLocus
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_residue_jFun_sub_jQFun_sub
+public import Theorems.Thm_ModularCurve_DRModelPackage_baseChangeMap_compInf_genericPoint_ne_baseChangeMap_compZero_genericPoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_phi_algebraMap_stalk_mem_integers_and_exists_eq_jFun_of_specializes_of_mem_maximalIdeal_swap
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq GoodReductionJacobian.schemeHomOverComp_coe NeronModelInfra.schemeHomOverEquivOverHom_apply GoodReductionJacobian.RelativeGroupLaw.mk.sizeOf_spec NeronModelInfra.schemeHomOverEquivOverHom_symm_apply NeronModelInfra.overHomToSchemeHomOver_coe GoodReductionJacobian.RelativeGroupLaw.mk.injEq NeronModelInfra.overHomToSchemeHomOver_schemeHomOverToOverHom NeronModelInfra.schemeHomOverToOverHom_left NeronModelInfra.schemeHomOverToOverHom_overHomToSchemeHomOver ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right
@@ -181,7 +182,7 @@ variable (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p)
 theorem eq_closedPoint_of_not_mem_basicOpen (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)}) (q : PrimeSpectrum O)
     (hq : q ∉ (PrimeSpectrum.basicOpen ((p : ℕ) : O) : Set (PrimeSpectrum O))) : q = IsLocalRing.closedPoint O := by
   apply PrimeSpectrum.ext
-  have hp : ((p : ℕ) : O) ∈ q.asIdeal := by simpa [PrimeSpectrum.mem_basicOpen] using hq
+  have hp : ((p : ℕ) : O) ∈ q.asIdeal := by simpa using hq
   show q.asIdeal = IsLocalRing.maximalIdeal O
   apply le_antisymm (IsLocalRing.le_maximalIdeal q.2.ne_top)
   rw [hϖ, Ideal.span_singleton_le_iff_mem]
@@ -544,14 +545,14 @@ theorem jQFun_sub_jFun_pow_mem_nonunits
 
   have m₁ : (jFun 1 p : ↥(modularFunctionFieldBar (1 * p))) ∈ R.R₁.integers := by simpa [hz] using h₁
   have m₂ : (jFun 1 p : ↥(modularFunctionFieldBar (1 * p))) ∈ R.R₂.integers := by simpa [hz] using h₂
-  have m₃ : (jQFun 1 p : ↥(modularFunctionFieldBar (1 * p))) ∈ R.R₁.integers := by simpa [hz] using h₃
+  have m₃ : (jQFun 1 p : ↥(modularFunctionFieldBar (1 * p))) ∈ R.R₁.integers := by simpa using h₃
   have m₄ : (jQFun 1 p : ↥(modularFunctionFieldBar (1 * p))) ∈ R.R₂.integers := by simpa [hz] using h₄
   have f₁ : R.residue₁ ⟨jFun 1 p, m₁⟩ = jGeomGen k 1 := by
     rw [← sub_zero (jGeomGen k 1), ← e₁]; congr 1; apply Subtype.ext; simp [hz]
   have f₂ : R.residue₂ ⟨jFun 1 p, m₂⟩ = jGeomGen k 1 ^ p := by
     rw [← sub_zero (jGeomGen k 1 ^ p), ← e₂]; congr 1; apply Subtype.ext; simp [hz]
   have f₃ : R.residue₁ ⟨jQFun 1 p, m₃⟩ = jGeomGen k 1 ^ p := by
-    rw [← sub_zero (jGeomGen k 1 ^ p), ← e₃]; congr 1; apply Subtype.ext; simp [hz]
+    rw [← sub_zero (jGeomGen k 1 ^ p), ← e₃]; congr 1; apply Subtype.ext; simp
   have f₄ : R.residue₂ ⟨jQFun 1 p, m₄⟩ = jGeomGen k 1 := by
     rw [← sub_zero (jGeomGen k 1), ← e₄]; congr 1; apply Subtype.ext; simp [hz]
   have M₁ : (jQFun 1 p - jFun 1 p ^ p : ↥(modularFunctionFieldBar (1 * p))) ∈ R.R₁.integers :=
@@ -568,14 +569,14 @@ theorem jQFun_sub_jFun_pow_mem_nonunits
     intro h0
     have hc : (jqModC k : LaurentSeries k) - jqModC k ^ (p * p) = 0 := by
       have := congrArg (fun z : ↥(modularFunctionFieldC k 1) => (z : LaurentSeries k)) h0
-      simpa using this
+      exact this
     have halg : IsAlgebraic k (jqModC k : LaurentSeries k) := by
       refine ⟨Polynomial.X - Polynomial.X ^ (p * p), ?_, ?_⟩
       · intro hP
         have hpp : p * p ≠ 1 := by
           have := (Fact.out : p.Prime).two_le; nlinarith
         have := congrArg (fun P : Polynomial k => P.coeff 1) hP
-        simp only [Polynomial.coeff_sub, Polynomial.coeff_X_one, Polynomial.coeff_X_pow, Polynomial.coeff_zero] at this
+        simp only [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_zero] at this
         rw [if_neg (Ne.symm hpp)] at this
         norm_num at this
       · simp [hc]

@@ -1,16 +1,20 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.LinearAlgebra.Dimension.Localization
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_flat
 
 set_option autoImplicit false
@@ -51,7 +55,7 @@ abbrev toK : M →ₗ[𝒪'] K ⊗[𝒪'] M := TensorProduct.mk 𝒪' K M 1
 
 lemma toK_apply_end (f : Module.End 𝒪' M) (m : M) :
     toK K (f m) = f.baseChange K (toK K m) := by
-  simp [LinearMap.baseChange_tmul]
+  simp
 
 def eigenLattice (W : Submodule K (K ⊗[𝒪'] M)) : Submodule 𝒪' M :=
   (W.restrictScalars 𝒪').comap (toK K)
@@ -203,7 +207,7 @@ lemma isAdicContinuous_restrictRep (hcont : GaloisActionIsAdicContinuous 𝒪' �
     exact (eigenLattice K W).sub_mem (map_mem_eigenLattice K W (ρM σ) (hW σ) v.2) v.2
   refine (key _).mpr ⟨⟨y, hyΛ⟩, ?_⟩
   apply Subtype.ext
-  simpa using hy
+  exact hy
 
 end Lattice
 
@@ -328,7 +332,7 @@ theorem charpoly_restrictRep
   rw [charpoly_restrictRep_map K W ρM hW σ,
     charpoly_eq_of_quadratic_of_trace K hW2 _ _ _
       (quadratic_on_plane K W ρM hW N S TM χ hℓ hℓN hℓS heig σ hquad) htr]
-  simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
+  simp [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
 
 end Charpoly
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_card_algHom_le_finsum_finrank_quotient
 
 set_option maxHeartbeats 800000
@@ -120,7 +126,7 @@ theorem card_filter_ker_eq_le {S : Type u} [CommRing S] [Algebra Ô S] [Module.F
     apply AlgHom.ext
     intro s
     have := DFunLike.congr_fun h (Ideal.Quotient.mk 𝔓 s)
-    simpa [L, Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk] using this
+    simpa [L, Ideal.Quotient.lift_mk] using this
   have h1 := card_algHom_le_finrank (Ô := Ô) (C := C) (S ⧸ 𝔓) (Finset.univ.image L)
   rw [Finset.card_image_of_injective _ hL, Finset.card_univ, Fintype.card_coe] at h1
   exact h1

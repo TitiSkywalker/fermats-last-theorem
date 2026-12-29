@@ -1,6 +1,11 @@
-import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_comp_of_finrank_eq_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isFinite_flat_and_finrank_pullback_fst_comp_eq_mul_of_finrank_eq_const
 
 set_option autoImplicit false

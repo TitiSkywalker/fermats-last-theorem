@@ -1,17 +1,20 @@
-import Definitions.Def_ModularCurve_SpecializationMap
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_modularPolynomialData
-import Theorems.Thm_ModularCurve_kroneckerCongruence_norm_heckeBetaBar
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap_of_surjective
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_SpecializationMap
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
+public import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaBar_of_modularPolynomialData
+public import Theorems.Thm_ModularCurve_kroneckerCongruence_norm_heckeBetaBar
+public import Theorems.Thm_ModularCurve_adjoin_jBar_jNBar_eq_top
+public import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_eq_ord_coeffMap_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_FibreModel_mapDomain_spPlace_heckeDivBar_of_mem_principal_of_cuspChart_of_level
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.coe_cuspidalDivisor₀ ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ HahnSeries.ramScale_apply AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Divisor.evalFun_zero AlgebraicCurve.Place.evalAt_one AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe
@@ -117,7 +120,7 @@ private theorem coeffMap_resEquiv_frobenius (hch : CharP (IsLocalRing.ResidueFie
           (coeffMap (resEquiv A red hred : IsLocalRing.ResidueField A →+* k) x) := by
   rw [coeffMap_coeffMap, coeffMap_coeffMap]
   refine coeffMap_congr (RingHom.ext fun a => ?_) x
-  simp only [RingHom.comp_apply, frobenius_def, RingHom.coe_coe, map_pow]
+  simp only [RingHom.comp_apply, frobenius_def, map_pow]
 
 include hred in
 
@@ -355,7 +358,7 @@ private theorem evF_map_Phi (dN : ModularPolynomialData N) :
     rw [evJ, ev₂_map, ev₂, coe_eval₂RingHom]
     congr 1
     · refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-      simp [evalAtJ_X, jqModC_rat]
+      simp [jqModC_rat]
 
   have h2 : coeffMap (algebraMap ℚ (AlgebraicClosure ℚ))
       (evJ ℚ N (dN.Φ.map (mapRingHom (Int.castRingHom ℚ))))
@@ -576,7 +579,7 @@ private theorem exists_primitive (hℓN : ¬ ℓ ∣ N) {p : Polynomial (Polynom
     have h := congrArg (fun P : Polynomial (Polynomial ℚbar) => (P.coeff i₀).coeff j₀) hP₀
     simp only [coeff_map, coe_mapRingHom, coeff_C_mul] at h
     rw [inv_mul_cancel₀ hc0] at h
-    exact Subtype.ext (by simpa using h)
+    exact Subtype.ext (h)
 
   have hred0 : P₀.map (mapRingHom red) ≠ 0 := by
     intro h0

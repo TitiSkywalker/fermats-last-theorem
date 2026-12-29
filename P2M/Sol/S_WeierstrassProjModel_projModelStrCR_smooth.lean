@@ -1,21 +1,25 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import Mathlib.RingTheory.RingHom.Smooth
-import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
-import Mathlib.RingTheory.Smooth.StandardSmooth
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
-import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.RingTheory.RingHom.Smooth
+public import Mathlib.RingTheory.RingHom.LocallyStandardSmooth
+public import Mathlib.RingTheory.Smooth.StandardSmooth
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+public import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
+public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smooth_of_zChartBridge_of_yChartSmooth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_projModelStrCR_smooth
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace ProjWeierstrassDehomog
 
@@ -440,7 +444,7 @@ private theorem kw_no3a_wdp_mprt_aqcCR_q_comp_ambientFromR (V : WeierstrassCurve
       = kw_no3a_wdp_mprt_zcdCR_fromR V i := by
   refine RingHom.ext fun r => ?_
   rw [HomogeneousLocalization.ext_iff_val, kw_no3a_wdp_mprt_aqcCR_fromR_val, RingHom.comp_apply]
-  simp only [kw_no3a_wdp_mprt_aqcCR_q, kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
+  simp only [kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk, kw_no3a_wdp_mprt_aqcCR_ambientFromRElem,
     HomogeneousLocalization.Away.map]
   rfl
@@ -635,7 +639,7 @@ private theorem kw_no3a_wdp_mprt_ydeCR_dehomY_X_two :
 
 private theorem kw_no3a_wdp_mprt_ydeCR_dehomY_C (r : R) :
     kw_no3a_wdp_mprt_ydeCR_dehomY (C r : MvPolynomial (Fin 3) R) = MvPolynomial.C r := by
-  simp [kw_no3a_wdp_mprt_ydeCR_dehomY]
+  simp
 
 private def kw_no3a_wdp_mprt_ydeCR_yX :
     HomogeneousLocalization.Away (homogeneousSubmodule (Fin 3) R)
@@ -1040,7 +1044,7 @@ private theorem kw_no3a_wdp_mprt_ycdCR_algHom_pderiv0 {L : Type*} [CommRing L] [
     MvPolynomial.pderiv_X_of_ne h10, mul_zero, zero_mul, add_zero, zero_add, mul_one,
     map_mul, map_pow, map_natCast,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons,
+    Matrix.tail_cons,
     WeierstrassCurve.map, kw_no3a_wdp_mprt_ydeCR_algHom_C]
   push_cast
   ring
@@ -1058,7 +1062,7 @@ private theorem kw_no3a_wdp_mprt_ycdCR_algHom_pderiv1 {L : Type*} [CommRing L] [
     MvPolynomial.pderiv_X_of_ne h01, mul_zero, zero_mul, add_zero, zero_add, mul_one,
     map_mul, map_pow, map_natCast, map_one,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons,
+    Matrix.tail_cons,
     WeierstrassCurve.map, kw_no3a_wdp_mprt_ydeCR_algHom_C]
   push_cast
   ring
@@ -1073,7 +1077,7 @@ private theorem kw_no3a_wdp_mprt_ycdCR_P₀_jacobian (V : WeierstrassCurve.Proje
   classical
   rw [kw_no3a_wdp_mprt_ycdCR_P₀, Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det,
     Matrix.det_unique]
-  simp only [Algebra.PreSubmersivePresentation.jacobiMatrix_naive, Fin.default_eq_zero]
+  simp only [Algebra.PreSubmersivePresentation.jacobiMatrix_naive]
   rfl
 
 private noncomputable def kw_no3a_wdp_mprt_ycdCR_compPres (V : WeierstrassCurve.Projective R)
@@ -1127,7 +1131,7 @@ private theorem kw_no3a_wdp_mprt_ycdCR_not_singular_at_YOne {L : Type*} [Field L
   have hY : MvPolynomial.eval ![x₀, 1, z₀] (V.map φ).polynomialY = 0 := by
     have hEul := WeierstrassCurve.Projective.polynomial_relation (W' := V.map φ) ![x₀, 1, z₀]
     simp only [hW, hX, hZ, mul_zero, zero_add, add_zero,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.tail_cons, one_mul] at hEul
     exact hEul.symm
   rcases hns.2 with h | h | h

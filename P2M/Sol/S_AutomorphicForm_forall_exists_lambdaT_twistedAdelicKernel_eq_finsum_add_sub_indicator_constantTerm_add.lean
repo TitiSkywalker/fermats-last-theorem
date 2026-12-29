@@ -1,30 +1,34 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_InfinitePlaceTransport
-import Definitions.Def_NumberField_PlaceTransport
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Group.Conj
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_constantTerm_add
-import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
-import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
-import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_NumberField_InfinitePlaceTransport
+public import Definitions.Def_NumberField_PlaceTransport
+public import Mathlib.Algebra.BigOperators.Fin
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_AutomorphicForm_constantTerm_add
+public import Theorems.Thm_NumberField_AdelicHeight_exists_forall_mul_adelicHeight_le_adelicHeight_mul_of_isCompact
+public import Theorems.Thm_M4aHerbrand_subsingleton_ideleGaloisDescent
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_fst_apply
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_genuineDescentDatum_act_snd_apply
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_forall_exists_lambdaT_twistedAdelicKernel_eq_finsum_add_sub_indicator_constantTerm_add
 
 section HeightShape
@@ -202,7 +206,7 @@ private theorem adelicHeight_scalar_shape_mul {s : AutomorphicForm.AdelicGL2 (�
 
 private theorem adelicHeight_unipotentGL2_mul (t : AdeleRing (𝓞 L) L) (g : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
     adelicHeight L (AutomorphicForm.unipotentGL2 t * g) = adelicHeight L g :=
-  adelicHeight_unipotent_shape_mul L (by simp [AutomorphicForm.unipotentGL2_coe])
+  adelicHeight_unipotent_shape_mul L (by simp)
     (by simp [AutomorphicForm.unipotentGL2_coe]) (by simp [AutomorphicForm.unipotentGL2_coe]) g
 
 private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 L) L)ˣ) (g : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
@@ -210,7 +214,7 @@ private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 L) L)ˣ) (g
   have hcoe : ((AutomorphicForm.centralScalar (𝓞 L) L z : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
   refine adelicHeight_scalar_shape_mul L (ζ := (z : AdeleRing (𝓞 L) L)) ?_ ?_ ?_ ?_ g <;>
-    simp [hcoe, Matrix.scalar_apply]
+    simp [hcoe]
 
 variable (K : Type) [Field K] [Algebra K L] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
 
@@ -235,7 +239,7 @@ private theorem adelicHeight_sigmaAdelicAct_centralScalar_mul (z : (AdeleRing (�
       Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
   refine adelicHeight_scalar_shape_mul L
     (ζ := (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (z : AdeleRing (𝓞 L) L)) ?_ ?_ ?_ ?_ g <;>
-    rw [sigmaAdelicAct_apply_entry] <;> simp [hcoe, Matrix.scalar_apply]
+    rw [sigmaAdelicAct_apply_entry] <;> simp [hcoe]
 
 end Adelic
 
@@ -688,7 +692,7 @@ private theorem compl_setOf_elliptic_or_central {Y : Type*} (f : Y → ConjClass
       = {y | ∃ γ : GL (Fin 2) K, (γ ∈ unipotentCell K ∨ γ ∈ hyperbolicCell K) ∧
           f y = ConjClasses.mk γ} := by
   ext y
-  simp only [Set.mem_compl_iff, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · intro hy
     obtain ⟨γ, hγ⟩ := ConjClasses.exists_rep (f y)
@@ -716,7 +720,7 @@ private theorem setOf_unipotent_or_hyperbolic_eq_union {Y : Type*}
       = {y | ∃ γ : GL (Fin 2) K, γ ∈ unipotentCell K ∧ f y = ConjClasses.mk γ} ∪
         {y | ∃ γ : GL (Fin 2) K, γ ∈ hyperbolicCell K ∧ f y = ConjClasses.mk γ} := by
   ext y
-  simp only [Set.mem_union, Set.mem_setOf_eq]
+  simp only [Set.mem_union]
   constructor
   · rintro ⟨γ, h | h, hf⟩
     · exact Or.inl ⟨γ, h, hf⟩
@@ -795,7 +799,7 @@ private theorem finsum_eq_borelNormOne_add_borelNormNeOne_add_offBorel (F : GL (
     {γ : GL (Fin 2) L | (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧
       Algebra.norm K ((γ : Matrix (Fin 2) (Fin 2) L) 0 0 / (γ : Matrix (Fin 2) (Fin 2) L) 1 1) ≠ 1} := by
     ext γ
-    simp only [hB, Set.mem_setOf_eq, Set.mem_union]
+    simp only [hB, Set.mem_union]
     constructor
     · intro h
       by_cases hn : Algebra.norm K ((γ : Matrix (Fin 2) (Fin 2) L) 0 0 / (γ : Matrix (Fin 2) (Fin 2) L) 1 1) = 1

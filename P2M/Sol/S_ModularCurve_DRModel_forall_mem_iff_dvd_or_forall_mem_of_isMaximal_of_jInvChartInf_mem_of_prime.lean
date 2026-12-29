@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_coeff_zero_and_mem_nonunits_of_not_dvd
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgFin_valuationSubring_pair_levelP
-import Theorems.Thm_ModularCurve_DRModel_isReduced_quotient_and_ncard_minimalPrimes_span_natCast_chartAlg_int
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algHom_chartAlgInf_coeff_zero_and_mem_nonunits_of_not_dvd
+public import Theorems.Thm_ModularCurve_DRModel_exists_chartAlgFin_valuationSubring_pair_levelP
+public import Theorems.Thm_ModularCurve_DRModel_isReduced_quotient_and_ncard_minimalPrimes_span_natCast_chartAlg_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModel_forall_mem_iff_dvd_or_forall_mem_of_isMaximal_of_jInvChartInf_mem_of_prime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.jqNModC_one ModularCurve.toRingAut_coeffSemilinearAut ModularCurve.baseAut_arithFrobC_apply ModularCurve.coe_coeffRingAut_apply ModularCurve.baseAut_coeffSemilinearAut AlgebraicCurve.ConstantReduction.toRegularProlongation_residue AlgebraicCurve.RegularProlongation.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.toRegularProlongation_integers AlgebraicCurve.RegularProlongation.mk.injEq AlgebraicCurve.ConstantReduction.mk.injEq AlgebraicCurve.ConstantReduction.mk.sizeOf_spec AlgebraicCurve.ConstantReduction.divMap_apply AlgebraicCurve.ConstantReduction.coe_degZeroMap ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq
@@ -146,11 +150,11 @@ theorem not_mem_nonunits_witness (p : ℕ) [Fact p.Prime] (j : F) (hj0 : j ≠ 0
     have hc := congrArg (fun Q => Polynomial.coeff Q (p ^ 2 - 1)) h0
     simp only [hP, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_one,
       Polynomial.coeff_sub, Polynomial.coeff_X_pow, if_true, Polynomial.coeff_one, hk,
-      if_false, sub_zero, Polynomial.coeff_zero] at hc
+      if_false, sub_zero] at hc
     exact one_ne_zero hc
   obtain ⟨hPW, hPinvW⟩ := hgenW P hPbar
   have hPeval : Polynomial.eval₂ (algebraMap ℤ F) j P = j ^ (p ^ 2 - 1) - 1 := by
-    simp [hP, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X]
+    simp [hP, Polynomial.eval₂_sub, Polynomial.eval₂_pow]
   rw [hPeval] at hPW hPinvW
 
   set u : F := j⁻¹ with hu
@@ -207,10 +211,10 @@ theorem jFull_pow_sub_one_ne_zero :
   apply ModularCurve.transcendental_jq
   have hcoe := congrArg (fun z : F => (z : LaurentSeries ℚ)) h
   simp only [AddSubgroupClass.coe_sub, IntermediateField.coe_pow, IntermediateField.coe_one,
-    IgusaScheme.coe_jFull, ZeroMemClass.coe_zero] at hcoe
+    IgusaScheme.coe_jFull] at hcoe
   refine ⟨Polynomial.X ^ (p ^ 2 - 1) - 1, ?_, ?_⟩
   · have := Polynomial.X_pow_sub_C_ne_zero (Nat.pos_of_ne_zero hk) (1 : ℚ)
-    simpa using this
+    exact this
   · simp [hcoe]
 
 theorem oriented
@@ -244,15 +248,15 @@ theorem oriented
   have hj1 : J ^ (p ^ 2 - 1) - 1 ≠ 0 := jFull_pow_sub_one_ne_zero p
   have hgen0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₀ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₀ :=
-    fun P hP => by simpa using hgen 0 P hP
+    fun P hP => hgen 0 P hP
   have hloc1 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W'1 ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W'1 :=
-    fun P hP => by simpa using (hloc' 1).2.1 P hP
+    fun P hP => (hloc' 1).2.1 P hP
   have hloc0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W'0 ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W'0 :=
-    fun P hP => by simpa using (hloc' 0).2.1 P hP
+    fun P hP => (hloc' 0).2.1 P hP
   have hp1' : ((p : ℕ) : F) ∈ W'1.nonunits := by simpa using (hloc' 1).1
-  have hp0' : ((p : ℕ) : F) ∈ W'0.nonunits := by simpa using (hloc' 0).1
+  have hp0' : ((p : ℕ) : F) ∈ W'0.nonunits := (hloc' 0).1
   have hX : (Polynomial.X : Polynomial ℤ).map (Int.castRingHom (ZMod p)) ≠ 0 := by
     rw [Polynomial.map_X]; exact Polynomial.X_ne_zero
 
@@ -275,7 +279,7 @@ theorem oriented
     · exact absurd (h.trans hW1.symm) hne'
   subst hW0 hW1
   exact ⟨hh, ht1', hs', not_mem_nonunits_witness W'0 p J hj0 hj1 hloc0 _ ht1', hcoeff',
-    fun f hf => by simpa using (hloc' 0).2.2 f hf, fun f hf => by simpa using (hloc' 1).2.2 f hf⟩
+    fun f hf => (hloc' 0).2.2 f hf, fun f hf => (hloc' 1).2.2 f hf⟩
 where
 
   hcomp_or {F' : Type} [Field F'] {W₀' W₁' : ValuationSubring F'} {q : F'} {Q : ValuationSubring F' → Prop}
@@ -444,7 +448,7 @@ theorem mem_span_of_mem_nonunits (W : ValuationSubring F)
       rw [Polynomial.C_dvd_iff_dvd_coeff]
       intro n
       have := congrArg (fun q => q.coeff n) hbar
-      simp only [Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
+      simp only [Polynomial.coeff_map, eq_intCast] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp this
     obtain ⟨g₁, rfl⟩ := hdvd
     refine Ideal.mem_span_singleton'.mpr ⟨⟨Polynomial.aeval J⁻¹ g₁, Polynomial.aeval_mem_adjoin_singleton ℤ _⟩, ?_⟩
@@ -541,10 +545,10 @@ theorem dvd_of_mem_nonunits
     (a : A) (ha : (a : F) ∈ W₀.nonunits) : (p : ℤ) ∣ φ a := by
   have hgen0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₀ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₀ :=
-    fun P hP => by simpa using hgen 0 P hP
+    fun P hP => hgen 0 P hP
   have hgen1 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₁ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₁ :=
-    fun P hP => by simpa using hgen 1 P hP
+    fun P hP => hgen 1 P hP
   have hX : (Polynomial.X : Polynomial ℤ).map (Int.castRingHom (ZMod p)) ≠ 0 := by
     rw [Polynomial.map_X]; exact Polynomial.X_ne_zero
   have hu0 : J⁻¹ ∈ W₀ := by have := (hgen0 Polynomial.X hX).2; rwa [Polynomial.eval₂_X] at this
@@ -612,7 +616,7 @@ def 𝒪 : Subring (LaurentSeries ℚ) := (Valued.v : Valuation (LaurentSeries �
 theorem mem_𝒪_iff (f : LaurentSeries ℚ) : f ∈ 𝒪 ↔ ∀ n : ℤ, n < 0 → f.coeff n = 0 := by
   rw [𝒪, Valuation.mem_integer_iff]
   have h := LaurentSeries.valuation_le_iff_coeff_lt_eq_zero (K := ℚ) (D := 0) (f := f)
-  simpa using h
+  exact h
 
 theorem exists_powerSeries_of_mem_𝒪 {f : LaurentSeries ℚ} (hf : f ∈ 𝒪) :
     ∃ F : PowerSeries ℚ, (F : LaurentSeries ℚ) = f :=
@@ -982,10 +986,10 @@ theorem inf_qOf_eq_span
     qOf W₀ hAW₀ ⊓ qOf W₁ hAW₁ = Ideal.span {((p : ℕ) : A)} := by
   have hgen0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₀ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₀ :=
-    fun P hP => by simpa using hgen 0 P hP
+    fun P hP => hgen 0 P hP
   have hgen1 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₁ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₁ :=
-    fun P hP => by simpa using hgen 1 P hP
+    fun P hP => hgen 1 P hP
   obtain ⟨s, hs1, hs0, -⟩ := exists_mem_nonunits_not_dvd p jp hjp W₀ W₁ hgen hcomplete ht φ hφ
   have hmin0 := qOf_mem_minimalPrimes p W₀ hAW₀ hp₀ hgen0
   have hmin1 := qOf_mem_minimalPrimes p W₁ hAW₁ hp₁ hgen1
@@ -1030,10 +1034,10 @@ theorem residue_rational_W₀
   have hjpeq : (jp' : F) = (jp : F) := Subtype.ext (hjp'.trans hjp.symm)
   have hgen'0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W'0 ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W'0 :=
-    fun P hP => by simpa using hgen' 0 P hP
+    fun P hP => hgen' 0 P hP
   have hgen1 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₁ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₁ :=
-    fun P hP => by simpa using hgen 1 P hP
+    fun P hP => hgen 1 P hP
   have hX : (Polynomial.X : Polynomial ℤ).map (Int.castRingHom (ZMod p)) ≠ 0 := by
     rw [Polynomial.map_X]; exact Polynomial.X_ne_zero
   rcases hcomplete W'0 hp'0 hgen'0 with h | h
@@ -1106,7 +1110,7 @@ theorem mem_iff_dvd_of_qOf_le
   have hprime : p.Prime := Fact.out
   have hgen0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₀ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₀ :=
-    fun P hP => by simpa using hgen 0 P hP
+    fun P hP => hgen 0 P hP
   have hj0 : J ≠ 0 := IgusaScheme.jFull_ne_zero p
   have hjt : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ≠ 0 := by
@@ -1116,7 +1120,7 @@ theorem mem_iff_dvd_of_qOf_le
     rw [Polynomial.aeval_def]; exact h0'
   have h8 := residue_rational_W₀ p jp hjp W₀ W₁ hgen hcomplete ht
 
-  have hpA : ((p : ℤ) : A) ∈ 𝔪 := by simpa using hp𝔪
+  have hpA : ((p : ℤ) : A) ∈ 𝔪 := hp𝔪
   have hint𝔪 : ∀ n : ℤ, (n : A) ∈ 𝔪 ↔ (p : ℤ) ∣ n := by
     intro n
     constructor
@@ -1212,10 +1216,10 @@ theorem enum_main
     ⟨hCR.2.2.1, hCR.2.2.2⟩
   have hgen0 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₀ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₀ :=
-    fun P hP => by simpa using hgen 0 P hP
+    fun P hP => hgen 0 P hP
   have hgen1 : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
       Polynomial.eval₂ (algebraMap ℤ F) J P ∈ W₁ ∧ (Polynomial.eval₂ (algebraMap ℤ F) J P)⁻¹ ∈ W₁ :=
-    fun P hP => by simpa using hgen 1 P hP
+    fun P hP => hgen 1 P hP
   have hX : (Polynomial.X : Polynomial ℤ).map (Int.castRingHom (ZMod p)) ≠ 0 := by
     rw [Polynomial.map_X]; exact Polynomial.X_ne_zero
   have hu0 : J⁻¹ ∈ W₀ := by have := (hgen0 Polynomial.X hX).2; rwa [Polynomial.eval₂_X] at this

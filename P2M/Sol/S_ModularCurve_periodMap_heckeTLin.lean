@@ -1,22 +1,26 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Algebra.Module.Hom
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.FieldSimp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_heckeTLin
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section

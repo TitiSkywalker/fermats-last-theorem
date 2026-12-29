@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_card_effectiveDivisors_mul_eq_sum
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
@@ -21,7 +25,7 @@ theorem degree_eq_sum {K F : Type*} [Field K] [Field F] [Algebra K F]
     (D : Divisor K F) {S : Finset (Place K F)} (hS : D.support ⊆ S) :
     Divisor.degree D = ∑ v ∈ S, D v * (v.deg : ℤ) := by
   have h : Divisor.degree D = D.sum (fun w c => c * (w.deg : ℤ)) := by
-    simp [Divisor.degree, Finsupp.liftAddHom_apply]
+    simp [Divisor.degree]
   rw [h]
   exact Finsupp.sum_of_support_subset D hS (fun w c => c * (w.deg : ℤ)) (fun v _ => zero_mul _)
 
@@ -66,7 +70,7 @@ theorem card_eff_sub_eq_card_filter {K F : Type*} [Field K] [Field F] [Algebra K
     refine ⟨⟨fun w => ?_, ?_⟩, ?_⟩
     · have h1 := hD0 w
       have h2 := hsingle w
-      simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_add, Pi.add_apply] at h1 ⊢
+      simp only [Pi.zero_apply, Finsupp.coe_add, Pi.add_apply] at h1 ⊢
       linarith
     · rw [map_add, hDdeg, Divisor.degree_single, hcast]
       ring
@@ -120,7 +124,7 @@ theorem finite_eff (m : ℕ) :
   have hS : ∀ D ∈ S, (∀ w, 0 ≤ D w ∧ D w ≤ m) ∧ D.support ⊆ T := by
     intro D hD
     obtain ⟨hD0, hDdeg⟩ := hD
-    have hnn : ∀ w, 0 ≤ D w := fun w => by simpa using (Finsupp.le_def.mp hD0) w
+    have hnn : ∀ w, 0 ≤ D w := fun w => (Finsupp.le_def.mp hD0) w
     refine ⟨fun w => ⟨hnn w, ?_⟩, fun w hw => (hmemT w).2 (deg_le_of_mem_support D hnn hDdeg hw)⟩
     have h1 := apply_mul_deg_le_degree D hnn w
     rw [hDdeg] at h1
@@ -162,7 +166,7 @@ theorem main (n : ℕ) :
   have hmemEf : ∀ m D, D ∈ Ef m ↔ 0 ≤ D ∧ Divisor.degree D = (m : ℤ) := fun m D => by
     simp [hEfdef]
   have hA : ∀ m, A m = (Ef m).card := fun m => by
-    simp only [hAdef, hEfdef]
+    simp only [hEfdef]
     exact Nat.card_eq_card_finite_toFinset (hfinE m)
 
   have hfinT := finite_setOf_deg_le (K := K) (F := F) n
@@ -175,15 +179,14 @@ theorem main (n : ℕ) :
     rw [h1, Nat.card_eq_card_finite_toFinset hfin]
     congr 1
     ext v
-    simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq, Finset.mem_filter, hmemT]
+    simp only [Set.Finite.mem_toFinset, Finset.mem_filter, hmemT]
     constructor
     · intro h
       exact ⟨h ▸ hd, h⟩
     · exact And.right
   have hdegpos : ∀ v : Place K F, 1 ≤ v.deg := one_le_deg
 
-  have hEn_nonneg : ∀ D ∈ Ef n, ∀ w, 0 ≤ D w := fun D hD w => by
-    simpa using (Finsupp.le_def.mp ((hmemEf n D).1 hD).1) w
+  have hEn_nonneg : ∀ D ∈ Ef n, ∀ w, 0 ≤ D w := fun D hD w => (Finsupp.le_def.mp ((hmemEf n D).1 hD).1) w
   have hEn_supp : ∀ D ∈ Ef n, D.support ⊆ T := fun D hD w hw =>
     (hmemT w).2 (deg_le_of_mem_support D (hEn_nonneg D hD) ((hmemEf n D).1 hD).2 hw)
   have hEn_sum : ∀ D ∈ Ef n, ∑ v ∈ T, (D v).toNat * v.deg = n := by

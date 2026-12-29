@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Kummer
-import P2M.Util
-import P2M.Sol.S_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Kummer
+public import P2M.Util
+public import P2M.Sol.S_KummerTheory_natCard_algEquiv_eq_natCard_powerSubgroup_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem KummerTheory.natCard_algEquiv_eq_natCard_powerSubgroup_quotient (K L : Type) [Field K] [Field L]

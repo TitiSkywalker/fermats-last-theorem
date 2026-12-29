@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Rep_finiteDimensional_coind_and_finrank_coind_eq_index_mul
-import Theorems.Thm_Rep_exists_level_coind_apply_eq_self
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Rep_finiteDimensional_coind_and_finrank_coind_eq_index_mul
+public import Theorems.Thm_Rep_exists_level_coind_apply_eq_self
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_shortExact_coind_res
 
 set_option autoImplicit false
@@ -43,7 +48,7 @@ theorem solution {k G : Type u} [Field k] [Group G]
   have hφinj : Function.Injective φ.hom := by
     intro a b h
     have h1 := congrArg (fun f : I => f.1 1) h
-    simp only [hφ, map_one, Module.End.one_apply] at h1
+    simp only [hφ, map_one] at h1
     exact h1
 
   let W : Submodule k I := LinearMap.range φ.hom.toLinearMap

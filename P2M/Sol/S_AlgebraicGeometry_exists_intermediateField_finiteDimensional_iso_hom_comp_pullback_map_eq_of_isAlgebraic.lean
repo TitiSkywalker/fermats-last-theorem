@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_iso_hom_comp_pullback_map_eq_of_isAlgebraic
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem ringOf_toSpec {W : Scheme.{0}} {B : CommRingCat.{0}} (φ : B ⟶ Γ(W, �
 
 theorem ext_ringOf {W : Scheme.{0}} {B : CommRingCat.{0}} {g₁ g₂ : W ⟶ Spec B} (h : ringOf g₁ = ringOf g₂) : g₁ = g₂ := by
   apply ext_of_isAffine
-  simpa [ringOf, Iso.cancel_iso_inv_left] using h
+  simpa [ringOf] using h
 
 theorem ringOf_comp_specMap {W : Scheme.{0}} {B B' : CommRingCat.{0}} (g : W ⟶ Spec B) (u : B' ⟶ B) :
     ringOf (g ≫ Spec.map u) = u ≫ ringOf g := by

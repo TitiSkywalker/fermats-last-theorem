@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SmoothPointLocalRing
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_mem_smoothLocalRingFst_and_inv_mem_of_forall_ord_eq_zero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SmoothPointLocalRing
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_mem_smoothLocalRingFst_and_inv_mem_of_forall_ord_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 

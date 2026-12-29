@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Definitions.Def_ModularForm_HeckeOperatorForms
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Definitions.Def_ModularForm_HeckeOperatorForms
 
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_binarySubst_adjugate_comp_smul
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
-import Theorems.Thm_HeckeEis_isParabolicCocycle_cocycle_of_isEichlerIntegral
-import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
-import P2M.Util
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_binarySubst_adjugate_comp_smul
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral_isParabolicCocycle
+public import Theorems.Thm_HeckeEis_eichlerShimuraMap_eq_coeffH1parMk
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_eichlerShimuraMap_heckeULin
 
 set_option autoImplicit false
@@ -43,7 +47,7 @@ def repMat (ℓ : ℕ) : Option (Fin ℓ) → Matrix (Fin 2) (Fin 2) ℤ
   rfl
 
 lemma det_repMat (ℓ : ℕ) (i : Option (Fin ℓ)) : (repMat ℓ i).det = (ℓ : ℤ) := by
-  cases i <;> simp [repMat, Matrix.det_fin_two_of]
+  cases i <;> simp [Matrix.det_fin_two_of]
 
 def repGL (ℓ : ℕ) [NeZero ℓ] (i : Option (Fin ℓ)) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero ((repMat ℓ i).map (algebraMap ℤ ℝ)) (by

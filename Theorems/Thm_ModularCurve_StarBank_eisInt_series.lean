@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
-import P2M.Sol.S_ModularCurve_StarBank_eisInt_series
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_StarBank_eisInt_series
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped ArithmeticFunction.sigma
 open Finset

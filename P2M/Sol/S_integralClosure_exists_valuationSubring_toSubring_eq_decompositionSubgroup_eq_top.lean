@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_integralClosure_finite_and_isDiscreteValuationRing_and_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem solution
     obtain ⟨w, hw⟩ := hu.exists_right_inv
     have hw' : algebraMap R L r * (w : L) = 1 := by
       have := congrArg (fun z : ↥𝒜 => (z : L)) hw
-      simpa using this
+      exact this
     have hr0 : algebraMap R L r ≠ 0 := fun h0 => by rw [h0, zero_mul] at hw'; exact zero_ne_one hw'
     have hwK : (w : L) = algebraMap K L (algebraMap R K r)⁻¹ := by
       rw [map_inv₀, ← IsScalarTower.algebraMap_apply]

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_isPerfPair_of_forall_apply_one_ne_zero
 
 set_option autoImplicit false
@@ -96,7 +101,7 @@ theorem solution
   have hrev : ∀ a : TateModule p M, (∃ i, ¬ (p : ℤ_[p]) ∣ v.repr a i) → (a : ℕ → M) 1 ≠ 0 := by
     intro a ⟨i, hi⟩ h0
     apply hi
-    have : TateModule.proj p M 1 a = 0 := by simpa using h0
+    have : TateModule.proj p M 1 a = 0 := h0
     rw [TateModule.proj_eq_zero_iff, pow_one, PadicInt.maximalIdeal_eq_span_p] at this
 
     refine Submodule.smul_induction_on this (fun c hc y _ => ?_) (fun y z hy hz => ?_)

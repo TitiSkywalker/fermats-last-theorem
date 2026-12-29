@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegralOn_localHaar_sum_div_of_forall_eq_of_forall_exists
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ private theorem exists_eq_smul_one_add_smul_of_commute (g m : Matrix (Fin 2) (Fi
     (↑u⁻¹ : R) * ((g 0 0 - g 1 1) * (m 0 0 - m 1 1) + 2 * (g 0 1 * m 1 0 + g 1 0 * m 0 1)), ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, if_false, mul_one, mul_zero, zero_add, one_ne_zero,
+    Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, if_false, mul_one, mul_zero, one_ne_zero,
     zero_ne_one]
   · ring
   · linear_combination (-(m 0 1)) * hinv + (-((↑u⁻¹ : R) * (g 0 0 - g 1 1))) * h01 + (2 * (↑u⁻¹ : R) * g 0 1) * h00
@@ -138,14 +144,14 @@ private theorem exists_section_of_forall_eq_of_forall_exists (μ : Measure G) [�
           rw [Set.mem_setOf_eq, e]
           exact hUmul _ h _ hu₀
         rw [Set.indicator_of_mem h', Set.indicator_of_mem]
-        simpa using h
+        exact h
       · have h' : (t : G) * (t₀ * s₀ * u₀) ∉ {y : G | s₀⁻¹ * y ∈ U} :=
           fun (h' : s₀⁻¹ * ((t : G) * (t₀ * s₀ * u₀)) ∈ U) => h (by
             have e : s₀⁻¹ * ((t : G) * t₀) * s₀ = s₀⁻¹ * ((t : G) * (t₀ * s₀ * u₀)) * u₀⁻¹ := by group
             rw [e]
             exact hUmul _ h' _ (hUinv _ hu₀))
         rw [Set.indicator_of_notMem h', Set.indicator_of_notMem]
-        simpa using h
+        exact h
     have hmeas : MeasurableSet
         ((fun t' : T => t' * ⟨t₀, ht₀⟩) ⁻¹' {t' : T | s₀⁻¹ * (t' : G) * s₀ ∈ U}) :=
       (hst s₀).1.measurableSet.preimage (measurable_mul_const _)

@@ -1,14 +1,19 @@
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_mul_eq_of_isSeparable
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.FieldTheory.Separable
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_dedekindPsi_prime
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_mul_eq_of_isSeparable
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isSeparable_jqNModC_of_modularPolynomialFamily
 
 noncomputable section
@@ -224,8 +229,7 @@ include hsymm in
 theorem slice_jqModC_separable (hNK : (N : K) ≠ 0) : (slice data.Φ (jqModC K)).Separable := by
   haveI : NeZero ((N : ℕ) : K) := ⟨hNK⟩
   obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.prim (M := AlgebraicClosure K) (n := N)
-  have hz' : IsPrimitiveRoot ((hz.isUnit hN.out.ne_zero).unit : AlgebraicClosure K) N := by
-    simpa using hz
+  have hz' : IsPrimitiveRoot ((hz.isUnit hN.out.ne_zero).unit : AlgebraicClosure K) N := hz
   rw [← separable_map (coeffMap (algebraMap K (AlgebraicClosure K))), slice_map, coeffMap_jqModC]
   exact slice_jqModC_separable_of_prim (AlgebraicClosure K) data hsymm _ hz'
 

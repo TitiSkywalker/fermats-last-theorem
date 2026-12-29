@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_mem_intermediateField_norm_sub_le_mul_of_forall_norm_algEquiv_sub_le
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ lemma pow_card_le_prod_of_le (t : Multiset ℝ) (a : ℝ) (ha : 0 ≤ a) (h : �
 lemma taylor_multiset_prod (r : Ω) (t : Multiset (Polynomial (PadicAlgCl p))) :
     taylor r t.prod = (t.map fun q => taylor r q).prod := by
   induction t using Multiset.induction with
-  | empty => simp [taylor_one]
+  | empty => simp
   | cons a t ih => rw [Multiset.prod_cons, Multiset.map_cons, Multiset.prod_cons, taylor_mul, ih]
 
 lemma taylor_prod_X_sub_C (r : Ω) (s : Multiset Ω) :
@@ -96,13 +102,13 @@ lemma taylor_prod_X_sub_C (r : Ω) (s : Multiset Ω) :
   rw [taylor_multiset_prod, Multiset.map_map, Multiset.map_map]
   congr 1
   refine Multiset.map_congr rfl fun a _ => ?_
-  simp only [Function.comp_apply, map_sub, taylor_X, taylor_C, C_sub]
+  simp only [Function.comp_apply, map_sub, taylor_X, taylor_C]
   ring
 
 lemma hasseDeriv_map {R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R →+* S) (k : ℕ)
     (f : R[X]) : hasseDeriv k (f.map φ) = (hasseDeriv k f).map φ := by
   ext n
-  simp [hasseDeriv_coeff, coeff_map]
+  simp [hasseDeriv_coeff]
 
 theorem key (f : (Polynomial (PadicAlgCl p))) (hf : f.Monic) (α : Ω) (δ : ℝ) (hδ : 0 ≤ δ)
     (hroots : ∀ β ∈ f.roots, ‖β - α‖ ≤ δ) (j : ℕ) (hj : j < f.natDegree)
@@ -301,7 +307,7 @@ lemma not_sq_dvd_choose_prime_pow_pred {L : ℕ} (hL : 1 ≤ L) :
   have hL1 : L - (L - 1) = 1 := by omega
   rw [hL1] at hem
   have := (emultiplicity_eq_coe.mp hem).2
-  simpa using this
+  exact this
 
 noncomputable def E (n : ℕ) : ℝ := ∑ i ∈ Finset.range (Nat.log p n), ((p : ℝ)⁻¹) ^ i
 

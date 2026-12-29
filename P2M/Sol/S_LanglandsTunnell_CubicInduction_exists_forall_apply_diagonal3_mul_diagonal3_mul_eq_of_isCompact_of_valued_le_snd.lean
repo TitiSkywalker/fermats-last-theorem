@@ -1,9 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_RatIdele_Normalizer
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_RatIdele_Normalizer
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_diagonal3_mul_diagonal3_mul_eq_of_isCompact_of_valued_le_snd
 
@@ -647,7 +650,7 @@ theorem solution
   have hrew : α * ((t : v.adicCompletion ℚ) / (s : v.adicCompletion ℚ) - 1) * y =
       ((a 1 : v.adicCompletion ℚ) / (a 2 : v.adicCompletion ℚ)) * (((δ 1 : v.adicCompletion ℚ) * y) *
         ((δ 2 : v.adicCompletion ℚ))⁻¹) * ((t : v.adicCompletion ℚ) / (s : v.adicCompletion ℚ) - 1) := by
-    simp only [hα, hA1, hA2, div_eq_mul_inv, mul_inv]
+    simp only [hα, hA1, hA2, mul_inv]
     ring
   rw [hrew, map_mul, map_mul, map_mul]
   calc Valued.v ((a 1 : v.adicCompletion ℚ) / (a 2 : v.adicCompletion ℚ)) *

@@ -1,9 +1,11 @@
-import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_Place_finite_setOf_deg_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_finite_of_finite
 attribute [-instance] AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.TranscendenceTower.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.injEq AlgebraicCurve.TranscendenceTower.mk.injEq AlgebraicCurve.PoleDivisorPackage.mk.sizeOf_spec AlgebraicCurve.IntegralBasisInLSpace.mk.sizeOf_spec AlgebraicCurve.PoleDivisorPackage.mk.injEq AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply
@@ -49,7 +51,7 @@ theorem solution
   have hterm : ∀ E : Divisor K F, (∀ v, 0 ≤ E v) → ∀ v, E v * v.deg ≤ Divisor.degree E := by
     intro E hE v
     have hdeg : Divisor.degree E = E.sum (fun w n => n * (w.deg : ℤ)) := by
-      simp [Divisor.degree, Finsupp.liftAddHom_apply]
+      simp [Divisor.degree]
     rw [hdeg]
     by_cases hv : v ∈ E.support
     · exact Finset.single_le_sum (f := fun w => E w * (w.deg : ℤ))
@@ -62,7 +64,7 @@ theorem solution
   set D₁ : Divisor K F := (m : ℤ) • Finsupp.single P 1 with hD₁
   set d : ℤ := Divisor.degree D₁ with hd
   have hd_eq : d = (m : ℤ) * P.deg := by
-    simp [hd, hD₁, map_zsmul, Divisor.degree_single]
+    simp [hd, hD₁, map_zsmul]
   have hγd : γ ≤ d := by
     rw [hd_eq]
     calc γ ≤ (m : ℤ) := Int.self_le_toNat γ
@@ -76,7 +78,7 @@ theorem solution
     refine this.subset ?_
     intro v hv
     simp only [Set.mem_setOf_eq] at hv
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, Finset.coe_range, Set.mem_Iio]
+    simp only [Set.mem_iUnion, Finset.coe_range, Set.mem_Iio]
     exact ⟨v.deg, by omega, rfl⟩
   let S : Set (Divisor K F) :=
     {E | (∀ v, 0 ≤ E v ∧ E v ≤ d) ∧ ↑E.support ⊆ {v : Place K F | (v.deg : ℤ) ≤ d}}
@@ -98,9 +100,9 @@ theorem solution
       · have := congrArg (fun g => ((g ⟨v, hv⟩ : Set.Icc (0:ℤ) d) : ℤ)) h
         simpa [ι] using this
       · have h1 : E v = 0 := by
-          by_contra hne; exact hv (hE.1 (by simpa [Finsupp.mem_support_iff] using hne))
+          by_contra hne; exact hv (hE.1 (by simpa using hne))
         have h2 : E' v = 0 := by
-          by_contra hne; exact hv (hE'.1 (by simpa [Finsupp.mem_support_iff] using hne))
+          by_contra hne; exact hv (hE'.1 (by simpa using hne))
         simp [h1, h2]
     haveI : Finite (Set.Icc (0 : ℤ) d) := Set.finite_Icc _ _
     exact Set.finite_coe_iff.mp (Finite.of_injective ι hι)
@@ -120,7 +122,7 @@ theorem solution
       have hEdeg : Divisor.degree ((Dc : Divisor K F) + D₁ + Df) = d := by
         rw [map_add, map_add, Divisor.mem_degZero.1 Dc.2, zero_add, hDf0, add_zero]
       have hnn : ∀ v, 0 ≤ ((Dc : Divisor K F) + D₁ + Df) v := fun v => by
-        simpa [hDf v, add_assoc] using hford v
+        simpa [hDf v] using hford v
       intro v
       refine ⟨hnn v, ?_⟩
       have h1 := hterm _ hnn v
@@ -134,16 +136,15 @@ theorem solution
       have hEdeg : Divisor.degree ((Dc : Divisor K F) + D₁ + Df) = d := by
         rw [map_add, map_add, Divisor.mem_degZero.1 Dc.2, zero_add, hDf0, add_zero]
       have hnn : ∀ v, 0 ≤ ((Dc : Divisor K F) + D₁ + Df) v := fun v => by
-        simpa [hDf v, add_assoc] using hford v
+        simpa [hDf v] using hford v
       have h1 := hterm _ hnn v
       rw [hEdeg] at h1
       have hne : ((Dc : Divisor K F) + D₁ + Df) v ≠ 0 := by
-        simpa [Finsupp.mem_support_iff] using hv
+        simpa using hv
       have hge1 : 1 ≤ ((Dc : Divisor K F) + D₁ + Df) v := by
         have := hnn v; omega
       calc (v.deg : ℤ) = 1 * v.deg := (one_mul _).symm
-        _ ≤ ((Dc : Divisor K F) + D₁ + Df) v * v.deg := by
-              exact mul_le_mul_of_nonneg_right hge1 (by linarith [hdegpos v])
+        _ ≤ ((Dc : Divisor K F) + D₁ + Df) v * v.deg := mul_le_mul_of_nonneg_right hge1 (by linarith [hdegpos v])
         _ ≤ d := h1
   choose E hES Dc hDc f hf hE using key
   haveI : Finite S := hSfin.to_subtype
@@ -162,4 +163,4 @@ theorem solution
 
   show (QuotientAddGroup.mk (Dc c) : Pic0 K F) = QuotientAddGroup.mk (Dc c')
   rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_addSubgroupOf]
-  simpa using this
+  exact this

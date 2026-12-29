@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_ribbon_finrank_torsion_eq_finrank_quotient_componentGroup
 
 set_option autoImplicit false
@@ -333,7 +339,7 @@ theorem finrank_torsion_eq_finrank_quotient
     have hfe : lift (eΨ (e : Ψmod)) = G x' := by
       ext z
       have h1 := congrArg (fun φ : Module.Dual ℤ Z => φ z) hGx'
-      simp only [LinearMap.smul_apply, smul_eq_mul] at h1
+      simp only [LinearMap.smul_apply] at h1
       exact (mul_left_cancel₀ hP0 h1).symm
     have he0 : eΨ (e : Ψmod) = 0 := by
       rw [← hlift (eΨ (e : Ψmod)), Submodule.Quotient.mk_eq_zero, hfe]
@@ -431,7 +437,7 @@ theorem finrank_torsion_eq_finrank_quotient
         rw [hβ_all, AddMonoidHom.zero_apply]
         exact hc _ (Submodule.smul_mem_smul hr Submodule.mem_top)
       have h1 : r • c = 0 := hβ_inj (by rw [h0, map_zero])
-      simpa using congrArg Subtype.val h1
+      exact congrArg Subtype.val h1
 
   have hquotN_tors : ∀ q : Ψamod ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Ψamod)), p • q = 0 := by
     intro q

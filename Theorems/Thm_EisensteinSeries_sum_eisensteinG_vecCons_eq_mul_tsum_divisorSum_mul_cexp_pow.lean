@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EisensteinSeries_EisensteinG
-import P2M.Util
-import P2M.Sol.S_EisensteinSeries_sum_eisensteinG_vecCons_eq_mul_tsum_divisorSum_mul_cexp_pow
+module
+public import Mathlib
+public import Definitions.Def_EisensteinSeries_EisensteinG
+public import P2M.Util
+public import P2M.Sol.S_EisensteinSeries_sum_eisensteinG_vecCons_eq_mul_tsum_divisorSum_mul_cexp_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

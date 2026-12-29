@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_contDiff_hasCompactSupport_eq_integral_archRealLift3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_contDiff_hasCompactSupport_eq_integral_archRealLift3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite
@@ -152,7 +157,7 @@ private theorem gaugeMatrixSize_mul_le {L : Type*} [NormedField L] (k₁ k₂ : 
   have n₂ := gaugeEntrySum_nonneg (k₂ : Matrix (Fin 3) (Fin 3) L)
   have n₃ := gaugeEntrySum_nonneg ((k₁⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L)
   have n₄ := gaugeEntrySum_nonneg ((k₂⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L)
-  nlinarith [mul_nonneg n₁ n₄, mul_nonneg n₃ n₂]
+  linarith [mul_nonneg n₁ n₄, mul_nonneg n₃ n₂]
 
 private theorem gaugeMatrixSize_le_of_forall_le {L : Type*} [NormedField L] (k : GL (Fin 3) L) {C C' : ℝ}
     (hC : ∀ i j, ‖(k : Matrix (Fin 3) (Fin 3) L) i j‖ ≤ C)
@@ -191,7 +196,7 @@ private theorem gaugeArch_mul_le (g h : AdelicGL 3 (𝓞 ℚ) ℚ) :
       (LanglandsTunnell.CubicInduction.archPlaceComponent3 ℚ w' h))
       (fun _ _ => LanglandsTunnell.CubicInduction.matrixSize_nonneg _) (Finset.mem_univ w)
   rw [← Finset.sum_mul] at h1
-  nlinarith [mul_nonneg hA hB]
+  linarith [mul_nonneg hA hB]
 
 private theorem gaugeUltrametric (v : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ)) :
     IsUltrametricDist (v.adicCompletion ℚ) :=
@@ -351,7 +356,7 @@ private theorem det_ne_zero_of_rightInverse {E : Type*} [AddCommGroup E] [Module
   have hsurj : Function.Surjective L := fun e => ⟨R e, hR e⟩
   have hbij : Function.Bijective L := ⟨LinearMap.injective_iff_surjective.2 hsurj, hsurj⟩
   have := LinearEquiv.isUnit_det' (LinearEquiv.ofBijective L hbij)
-  simp [LinearEquiv.ofBijective, isUnit_iff_ne_zero] at this
+  simp [isUnit_iff_ne_zero] at this
   exact this
 
 private theorem fderiv_apply_eq_zero_of_eventually_zero {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -455,7 +460,7 @@ private theorem exists_kernel_hasDerivAt {E : Type*} [NormedAddCommGroup E] [Nor
     simp [hG, this]
   ·
     have hmain := hasDerivAt_integral_mul_kernel μ hU hF hKc hKU (by norm_num : (0 : ℝ) < 1 / 2) β β'
-      (hβc.mono (by simpa using hhalfD)) (hβ'c.mono (by simpa using hhalfD))
+      (hβc.mono (hhalfD)) (hβ'c.mono (hhalfD))
       (fun s hs e => hd s (hhalf s hs) e) hsupp hsupp'
     refine hmain.congr_of_eventuallyEq ?_
     filter_upwards [hIopen.mem_nhds h0I] with s hs
@@ -477,7 +482,7 @@ private theorem exists_kernel_hasDerivAt {E : Type*} [NormedAddCommGroup E] [Nor
     simp only [hNR s hs] at hcov
     calc ∫ e, F e * β s e ∂μ = ∫ e, (c s : ℂ) * (F e * α (R s e)) ∂μ := by
           refine integral_congr_ae (Filter.Eventually.of_forall fun e => ?_)
-          simp only [hβ, hG]
+          simp only [hG]
           ring
       _ = (c s : ℂ) * ∫ e, F e * α (R s e) ∂μ := integral_const_mul _ _
       _ = ∫ e, F ((LinearMap.id + s • N : E →ₗ[ℝ] E) e) * α e ∂μ := by
@@ -504,7 +509,7 @@ private theorem rootMat_mul_of (i j : Fin 3) (s : ℝ) (e : Fin 3 → Fin 3 → 
     LinearMap.smul_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, letterEndo_apply, add_mul,
     Finset.sum_add_distrib]
   congr 1
-  · simp [ite_mul]
+  · simp
   · by_cases h : a = i
     · subst h
       simp [ite_mul, Finset.sum_ite_eq']

@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import P2M.Util
-import P2M.Sol.S_CuspForm_TWLevel_exists_linearMap_ML_HQ_HR_surjective_and_ker_eq_span
+module
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+public import P2M.Sol.S_CuspForm_TWLevel_exists_linearMap_ML_HQ_HR_surjective_and_ker_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

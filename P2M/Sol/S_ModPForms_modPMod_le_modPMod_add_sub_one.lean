@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_ModularForm_exists_gamma0_qCoeff_intCast_and_dvd_sub_one_of_five_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_modPMod_le_modPMod_add_sub_one
 set_option autoImplicit false
 
@@ -15,7 +20,7 @@ section Furniture
 variable {N' : ℕ} {k : ℤ}
 
 private lemma T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ Gamma0 N := by
-  simp [Gamma0_mem, ModularGroup.coe_T]
+  simp [ModularGroup.coe_T]
 
 private lemma one_mem_strictPeriods_Gamma0 (N : ℕ) :
     (1 : ℝ) ∈ ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by

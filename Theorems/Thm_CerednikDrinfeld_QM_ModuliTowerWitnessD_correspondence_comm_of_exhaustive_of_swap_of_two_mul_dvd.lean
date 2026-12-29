@@ -1,12 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMModuliTowerD
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_QM_ModuliTowerWitnessD_correspondence_comm_of_exhaustive_of_swap_of_two_mul_dvd
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMModuliTowerD
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_QM_ModuliTowerWitnessD_correspondence_comm_of_exhaustive_of_swap_of_two_mul_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

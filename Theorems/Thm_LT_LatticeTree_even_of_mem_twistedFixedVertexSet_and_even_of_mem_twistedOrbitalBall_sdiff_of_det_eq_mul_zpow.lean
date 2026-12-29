@@ -1,6 +1,12 @@
-import Definitions.Def_LatticeTreeBaseChange
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_even_of_mem_twistedFixedVertexSet_and_even_of_mem_twistedOrbitalBall_sdiff_of_det_eq_mul_zpow
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_even_of_mem_twistedFixedVertexSet_and_even_of_mem_twistedOrbitalBall_sdiff_of_det_eq_mul_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

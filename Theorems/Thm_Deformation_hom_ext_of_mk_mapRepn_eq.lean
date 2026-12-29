@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_TraceAlgebra
-import P2M.Util
-import P2M.Sol.S_Deformation_hom_ext_of_mk_mapRepn_eq
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TraceAlgebra
+public import P2M.Util
+public import P2M.Sol.S_Deformation_hom_ext_of_mk_mapRepn_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory IsLocalRing
 

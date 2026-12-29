@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_TaylorWiles_Primes
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Definitions.Def_TaylorWiles_Primes
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isAbsolutelyIrreducible_of_charpoly_eq
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_conj_of_charpoly_frobenius_eq_of_absolutelyIrreducible
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -88,7 +92,7 @@ theorem isAbsolutelyIrreducible_bundle {F : Type} [Field F]
   obtain ⟨c, hc⟩ := hgen ⟨_, hmem⟩
   have hc' : ((bundle ρ hfin).ρ σ).baseChange K w = c • w := by
     have := congrArg Subtype.val hc
-    simpa using this.symm
+    exact this.symm
 
   have hmat : LinearMap.toMatrix bK bK (((bundle ρ hfin).ρ σ).baseChange K) =
       (ρ σ).val.map (algebraMap F K) := by

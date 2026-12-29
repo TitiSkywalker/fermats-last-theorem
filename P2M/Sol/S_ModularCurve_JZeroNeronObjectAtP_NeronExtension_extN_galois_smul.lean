@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_NeronExtension_isIso_genericFibreRestrict_openImm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP_NeronExtension
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ModularCurve_JZeroNeronObjectAtP_NeronExtension_isIso_genericFibreRestrict_openImm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_NeronExtension_extN_galois_smul
 
 set_option autoImplicit false
@@ -141,7 +146,7 @@ theorem mem_invField (hσ : σ ∈ A.decompositionSubgroup ℚ) {y : AlgebraicCl
   rintro _ ⟨g, hg, rfl⟩
   have hc := (inertiaSubgroup_normal A).conj_mem g hg ⟨σ, hσ⟩⁻¹
   have h := hy _ ⟨_, hc, rfl⟩
-  simp only [inv_inv, Subgroup.coe_subtype, Subgroup.coe_mul, InvMemClass.coe_inv, AlgEquiv.mul_apply] at h
+  simp only [Subgroup.coe_subtype, Subgroup.coe_mul, InvMemClass.coe_inv, AlgEquiv.mul_apply] at h
   have h' := congrArg σ h
   rw [show ∀ z, σ (σ⁻¹ z) = z from fun z => σ.apply_symm_apply z] at h'
   exact h'

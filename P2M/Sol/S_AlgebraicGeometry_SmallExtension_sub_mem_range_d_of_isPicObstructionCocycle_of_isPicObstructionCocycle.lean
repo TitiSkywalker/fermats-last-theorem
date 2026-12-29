@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq
-import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_forall_transition_eq_transition_mul_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq
+public import Theorems.Thm_AlgebraicGeometry_IsPullback_surjective_app_and_ker_app_eq_map_ker_of_isAffineOpen
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_eq_of_isFibreReading_of_flat
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_forall_transition_eq_transition_mul_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_sub_mem_range_d_of_isPicObstructionCocycle_of_isPicObstructionCocycle
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -242,7 +247,7 @@ theorem solution
 
   let ER : ∀ k : Fin 3, Γ(X, 𝒰.inter r) := fun k => (X.presheaf.map (homOfLE (𝒰.inter_le r k)).op).hom (EE (r.1 k)).1
   let ER' : ∀ k : Fin 3, Γ(X, 𝒰.inter r) := fun k => (X.presheaf.map (homOfLE (𝒰.inter_le r k)).op).hom (EE (r.1 k)).2
-  have hER : ∀ k, ER k * ER' k = 1 := by intro k; simp only [ER, ER']; rw [← map_mul, (hEE _).2, map_one]
+  have hER : ∀ k, ER k * ER' k = 1 := by intro k; simp only [ER']; rw [← map_mul, (hEE _).2, map_one]
 
   have i20 : (𝒰.face r 2).1 0 = r.1 0 := rfl
   have i21 : (𝒰.face r 2).1 1 = r.1 1 := rfl
@@ -253,7 +258,7 @@ theorem solution
   have cE : ∀ (j : Fin 3) (ii : Fin 2) (k : Fin 3) (hik : (𝒰.face r j).1 ii = r.1 k),
       ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r j)).op).hom (rE (𝒰.face r j) ii)) = ER k ∧ ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r j)).op).hom (rE' (𝒰.face r j) ii)) = ER' k := by
     intro j ii k hik
-    simp only [rE, rE', ER, ER']
+    simp only [rE, rE', ER]
     constructor
     · rw [presheaf_map_map]
       exact res_congr (fun a => 𝒰.U a) (fun a => (EE a).1) hik _ _
@@ -267,7 +272,7 @@ theorem solution
   obtain ⟨c11, c11'⟩ := cE 1 1 2 i11
 
   have hA : ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r 2)).op).hom (v (𝒰.face r 2))) * ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r 0)).op).hom (v (𝒰.face r 0))) * ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r 1)).op).hom (v' (𝒰.face r 1))) = δ + 1 := by
-    simp only [δ, v, v', map_mul]
+    simp only [v, v', map_mul]
     rw [c20', c21, c00', c01, c10, c11']
     have h0 := hER 0; have h1 := hER 1; have h2 := hER 2
     linear_combination (((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r 2)).op).hom (u (𝒰.face r 2))) * ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r 0)).op).hom (u (𝒰.face r 0))) * ((X.presheaf.map (homOfLE (𝒰.inter_le_inter_face r 1)).op).hom (u' (𝒰.face r 1)))) *
@@ -296,8 +301,7 @@ theorem solution
   have key := AlgebraicGeometry.SmallExtension.IsFibreReading.eq_of_isFibreReading_of_flat V ι hι f fk i hi
     (𝒰.inter r) (haff r) ((𝒰.comap i).inter r) (𝒰.comap_inter_le i r) _ _ _ R2 Rsum
   have key' := congrArg (fun φ => φ ξ) key
-  simp only [LinearMap.add_apply, LinearMap.neg_apply, LinearMap.comp_apply,
-    LinearMap.proj_apply] at key'
+  simp only [LinearMap.add_apply, LinearMap.neg_apply, LinearMap.proj_apply] at key'
 
   have e0 : ((-1 : ℤ) ^ ((0 : Fin 3) : ℕ)) = 1 := by norm_num
   have e1 : ((-1 : ℤ) ^ ((1 : Fin 3) : ℕ)) = -1 := by norm_num
@@ -308,5 +312,5 @@ theorem solution
         -((OModulePresheaf.unit fk).res ((𝒰.comap i).inter_le_inter_face r 1) (w (𝒰.face r 1) ξ))) +
         (OModulePresheaf.unit fk).res ((𝒰.comap i).inter_le_inter_face r 2) (w (𝒰.face r 2) ξ)) := key'
   rw [key'']
-  simp only [W, Scheme.OrderedAffineCover.comap_face]
+  simp only [W]
   abel

@@ -1,14 +1,18 @@
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_eisensteinTwoSlash_slash_eq_self
-import Theorems.Thm_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
-import Theorems.Thm_ModularCurve_hasSum_eisensteinTwoCoeff_mul_cexp_pow
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
-import Mathlib.NumberTheory.ModularForms.Cusps
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_eisensteinTwoSlash_slash_eq_self
+public import Theorems.Thm_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
+public import Theorems.Thm_ModularCurve_hasSum_eisensteinTwoCoeff_mul_cexp_pow
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.ModularForms.Cusps
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_qCoeff_eq_eisensteinTwoCoeff
 
 set_option autoImplicit false
@@ -44,11 +48,11 @@ theorem one_mem_strictPeriods :
   rw [Subgroup.mem_strictPeriods_iff]
   refine Subgroup.mem_map.mpr ⟨ModularGroup.T, ?_, ?_⟩
   · rw [CongruenceSubgroup.Gamma0_mem]
-    simp [ModularGroup.T]
+    simp
   · apply Units.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom, Matrix.SpecialLinearGroup.mapGL]
+      simp [ModularGroup.T, Matrix.SpecialLinearGroup.mapGL]
 
 theorem qCoeff_eisForm (n : ℕ) : ModularFormClass.qCoeff (eisForm p) n = (eisensteinTwoCoeff p n : ℂ) := by
   unfold ModularFormClass.qCoeff
@@ -60,7 +64,7 @@ theorem qCoeff_eisForm (n : ℕ) : ModularFormClass.qCoeff (eisForm p) n = (eise
   rw [← eisForm_apply p τ] at h
   have hq : Function.Periodic.qParam (1 : ℝ) (τ : ℂ) = Complex.exp (2 * Real.pi * Complex.I * τ) := by
     simp [Function.Periodic.qParam]
-  simpa [hq, smul_eq_mul] using h
+  simpa [hq] using h
 
 end S09RDA
 

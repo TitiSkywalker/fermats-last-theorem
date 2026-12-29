@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_DrinfeldCurve_LocalChart_prod_prod_X_sub_C_natCast_mul_add_eq_moore
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_DrinfeldCurve_LocalChart_prod_prod_X_sub_C_natCast_mul_add_eq_moore
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_prod_prod_X_sub_C_eq_moore_add_C_C_mul
 
 set_option autoImplicit false
@@ -56,7 +61,7 @@ theorem solution
         Polynomial.X ^ q
       + Polynomial.C (((MvPolynomial.X 0 : MvPolynomial (Fin 2) (ResidueField W)) * MvPolynomial.X 1 ^ q
           - MvPolynomial.X 0 ^ q * MvPolynomial.X 1) ^ (q - 1)) * Polynomial.X := by
-    simp only [hRr, map_add, map_sub, map_mul, map_pow, map_sum, map_natCast, ΦX, ΦC, fX]
+    simp only [hRr, map_add, map_sub, map_mul, map_pow, map_sum, ΦX, ΦC, fX]
   have hΦD : Φ (L - Rr) = 0 := by rw [map_sub, hΦL, hΦR, hM, sub_self]
 
   have hcoef : ∀ i : ℕ, (L - Rr).coeff i ∈ (Ideal.span {π} : Ideal W).map (MvPolynomial.C : W →+* MvPolynomial (Fin 2) W) := by

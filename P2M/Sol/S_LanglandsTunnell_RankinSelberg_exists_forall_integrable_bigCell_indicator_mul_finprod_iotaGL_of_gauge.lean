@@ -1,19 +1,13 @@
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lintegral_enorm_comp_iotaGL_mul_modulus_cpow_lt_top_of_gauge
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_finCell_of_integrable_of_factorsAt
-import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicVolume
-import P2M.Util
+module
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lintegral_enorm_comp_iotaGL_mul_modulus_cpow_lt_top_of_gauge
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_finCell_of_integrable_of_factorsAt
+public import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_bigCell_indicator_mul_finprod_iotaGL_of_gauge
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit'
 attribute [-instance] RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing
@@ -588,7 +582,7 @@ theorem continuous_Efun_coe : Continuous fun g : finiteAdelicGL2Subgroup ℚ => 
           ⋂ i, ⋂ j, (fun Y : AdelicGL2 (𝓞 ℚ) ℚ => (((Y⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2) ⁻¹'
             {y | ∀ v : HeightOneSpectrum (𝓞 ℚ), y v ∈ v.adicCompletionIntegers ℚ} := by
         ext Y
-        simp only [Set.mem_setOf_eq, mem_localIntegralSet, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
+        simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
         constructor
         · intro h; exact ⟨fun i j v => (h v).1 i j, fun i j v => (h v).2 i j⟩
         · intro h v; exact ⟨fun i j => h.1 i j v, fun i j => h.2 i j v⟩
@@ -1101,9 +1095,9 @@ theorem integrable_frozen_univ [SecondCountableTopology (AdelicGL2 (𝓞 ℚ) �
     have hp' : p ∉ Finset.univ \ insert p T := by simp
 
     have hfrT : ∀ X : AdelicGL2 (𝓞 ℚ) ℚ, frozen SQ S' L M T X = refFac (p : HeightOneSpectrum (𝓞 ℚ)) (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) X) * W' X := by
-      intro X; simp only [frozen, W', hsdiff, Finset.prod_insert hp']; ring
+      intro X; simp only [frozen, hsdiff, Finset.prod_insert hp']; ring
     have hfrT' : ∀ X : AdelicGL2 (𝓞 ℚ) ℚ, frozen SQ S' L M (insert p T) X = aFac SQ L p (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) X) * W' X := by
-      intro X; simp only [frozen, W', Finset.prod_insert hpT]; ring
+      intro X; simp only [frozen, Finset.prod_insert hpT]; ring
 
     have hne : ∀ q : ↥S', q ≠ p → (q : HeightOneSpectrum (𝓞 ℚ)) ≠ p := fun q hq h => hq (Subtype.ext h)
     have hW' : ∀ (x : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)) (X : AdelicGL2 (𝓞 ℚ) ℚ),

@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_exists_inertia_diagonal_swap_of_eigenvector
+module
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_exists_inertia_diagonal_swap_of_eigenvector
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ResidualGaloisRep.exists_inertia_diagonal_swap_of_eigenvector
     {k : Type} [Field k] (ρ : ResidualGaloisRep k)

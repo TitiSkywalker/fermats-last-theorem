@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
-import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
-import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_WeierstrassCurve_FunctionFieldQuadratic
+public import Theorems.Thm_WeierstrassCurve_Affine_adjoin_yCoord_eq_top
+public import Theorems.Thm_WeierstrassCurve_Affine_finiteDimensional_ratFunc_functionField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_intermediateField_countable_map_eq_and_finrankAlong_eq
 
 set_option autoImplicit false
@@ -1224,12 +1229,12 @@ theorem kw_coordinateRingMap_basisGeneralNoAC (i : ℕ × Fin 2) :
       = kw_coordinateRingBasis ((W⁄F).toAffine.map (algebraMap F F')) i := by
   obtain ⟨n, j⟩ := i
   simp only [kw_coordinateRingBasis, Module.Basis.smulTower_apply,
-    Polynomial.coe_basisMonomials, CoordinateRing.map_smul]
+    CoordinateRing.map_smul]
   congr 1
   · simp [Polynomial.map_monomial]
   · rcases j with ⟨j, hj⟩
     interval_cases j <;>
-      simp [CoordinateRing.basis_apply, CoordinateRing.map,
+      simp [CoordinateRing.map,
         AdjoinRoot.lift_root, AdjoinRoot.powerBasis'_gen]
 
 def kw_coordinateRingMapAlongGeneralNoAC :
@@ -1362,7 +1367,7 @@ theorem kw_tensorFracIotaFinrankSeam_dischargeGeneralNoAC :
       { toFun := fun x => b.repr x j
         map_add' := fun x y => by simp only [map_add, Finsupp.add_apply]
         map_smul' := fun f x => by
-          simp only [RingHom.id_apply, Algebra.smul_def]
+          simp only [Algebra.smul_def]
           have h := hrepr_mul (algebraMap F FF f) x j
           rwa [D.ι.commutes] at h }
     let Ej : T →ₗ[F] T := LinearMap.rTensor F' pj
@@ -1402,7 +1407,7 @@ theorem kw_tensorFracIotaFinrankSeam_dischargeGeneralNoAC :
     have h3 : ιT (q.coeff 0) + s * (q.divX).eval₂ ιT s = 0 := by
       have h := hqs
       conv at h => lhs; rw [← Polynomial.divX_mul_X_add q]
-      simpa [Polynomial.eval₂_add, Polynomial.eval₂_mul, Polynomial.eval₂_X,
+      simpa [Polynomial.eval₂_mul, Polynomial.eval₂_X,
         Polynomial.eval₂_C, add_comm, mul_comm] using h
     exact ⟨(q.divX).eval₂ ιT s, -q.coeff 0, neg_ne_zero.mpr hq0,
       by rw [_root_.map_neg]; exact eq_neg_of_add_eq_zero_right h3⟩

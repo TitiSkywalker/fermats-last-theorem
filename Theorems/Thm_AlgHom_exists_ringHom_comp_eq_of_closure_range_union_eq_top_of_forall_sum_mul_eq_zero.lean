@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgHom_exists_ringHom_comp_eq_of_closure_range_union_eq_top_of_forall_sum_mul_eq_zero
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_exists_ringHom_comp_eq_of_closure_range_union_eq_top_of_forall_sum_mul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

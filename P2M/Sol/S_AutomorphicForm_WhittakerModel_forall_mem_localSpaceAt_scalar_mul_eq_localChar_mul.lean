@@ -1,20 +1,24 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Mathlib.Analysis.MellinTransform
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
 
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
 
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_forall_mem_localSpaceAt_scalar_mul_eq_localChar_mul
 
 set_option autoImplicit false
@@ -66,7 +70,7 @@ theorem mapMatrix_scalar {A B : Type*} [Semiring A] [Semiring B] (f : A →+* B)
     f.mapMatrix (Matrix.scalar (Fin 2) a) = Matrix.scalar (Fin 2) (f a) := by
   ext i j
   by_cases h : i = j
-  · subst h; simp [Matrix.scalar_apply]
+  · subst h; simp
   · simp [Matrix.scalar_apply, h]
 
 theorem coe_GLscalar {R : Type*} [CommRing R] (z : Rˣ) :
@@ -149,5 +153,5 @@ theorem solution
   · intro x y _ _ hx hy z g
     simp only [Pi.add_apply, hx z g, hy z g, mul_add]
   · intro a x _ hx z g
-    simp only [Pi.smul_apply, hx z g, smul_eq_mul]
+    simp only [Pi.smul_apply, hx z g]
     ring

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ExtCitation_LocalLevel_exists_fixedLevel_quotientToInvariants_iso
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_LocalLevel_exists_fixedLevel_quotientToInvariants_iso
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

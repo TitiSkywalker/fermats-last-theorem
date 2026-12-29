@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_nonempty_linearEquiv_of_iso_res_mulEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_nonempty_linearEquiv_of_iso_res_mulEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_invariant_addCircle_of_natCard_H2_eq_of_span_eq_top
 
 namespace InvCAlg

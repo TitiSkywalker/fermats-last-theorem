@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_MvPolynomial_finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem MvPolynomial.finite_and_natCard_quotient_truncatedDieudonneRelations_le_pow
     (p : ℕ) (hp : 0 < p) (n a b : ℕ) (hab : a < b) :

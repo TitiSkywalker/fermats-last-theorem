@@ -1,17 +1,14 @@
-import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe
-import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_NumberField_AdelicFourier_exists_ne_zero_apply_eq_fourierChar_trace_of_isGlobalAddChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddChar
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe
+public import Theorems.Thm_NumberField_TateGlobal_zetaIntegral_mul_eulerFactors_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
+public import Theorems.Thm_LanglandsTunnell_TateLocal_complexZeta_eq_localZeta
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_TateGlobal_exists_meromorphicOn_eq_partialEulerProduct
@@ -19,6 +16,7 @@ attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.Idel
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 section Fold_ArchMulHaarComplex
 
@@ -40,7 +38,7 @@ private theorem det_lmul_complex (c : ℂ) :
   rw [← LinearMap.det_toMatrix Complex.basisOneI]
   rw [Matrix.det_fin_two]
   simp only [LinearMap.toMatrix_apply, Complex.coe_basisOneI_repr, hap]
-  simp [Complex.normSq_apply, Complex.mul_re, Complex.mul_im]
+  simp [Complex.normSq_apply, Complex.mul_im]
 
 private theorem smul_set_eq_image_lmul (c : ℂ) (s : Set ℂ) :
     c • s = (Algebra.lmul ℝ ℂ c) '' s := by
@@ -100,7 +98,7 @@ variable (μ : Measure ℝ) [μ.IsAddHaarMeasure]
 
 private theorem distribHaarChar_real (t : ℝˣ) : distribHaarChar ℝ t = ‖(t : ℝ)‖₊ := by
   refine distribHaarChar_eq_of_measure_smul_eq_mul (μ := volume) (s := Icc (0 : ℝ) 1)
-    (by simp [Real.volume_Icc]) (by simp [Real.volume_Icc]) ?_
+    (by simp) (by simp) ?_
   have hset : t • Icc (0 : ℝ) 1 = (t : ℝ) • Icc (0 : ℝ) 1 := by
     ext x
     simp only [Set.mem_smul_set, Units.smul_def]
@@ -647,7 +645,7 @@ private theorem ord_eq_zero_iff (x : Lˣ) :
         from Subtype.ext rfl]
       rw [span_singleton_eq_top.mpr u.isUnit, pow_zero, one_eq_top]
     have := ord_ofMul_of_mem A hmem hspan
-    simpa using this
+    exact this
 
 end ValuationOrd
 
@@ -900,8 +898,7 @@ private theorem distribHaarChar_adicCompletion (x : (v.adicCompletion F)ˣ) :
       = ((Ideal.absNorm v.asIdeal : ℝ≥0))
           ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (v.adicCompletionIntegers F)
-  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   set w : (v.adicCompletion F)ˣ := Units.mk0 _ h0 with hw
   set k : ℤ := ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x) with hk
   set y : (v.adicCompletion F)ˣ := x * w ^ (-k) with hy
@@ -1116,14 +1113,14 @@ private def ordAt (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) 
 
 private theorem ordAt_mul (v : HeightOneSpectrum (𝓞 F)) (s t : (v.adicCompletion F)ˣ) :
     ordAt v (s * t) = ordAt v s + ordAt v t := by
-  simp [ordAt, ofMul_mul, map_add]
+  simp [ordAt, map_add]
 
 private theorem ordAt_inv (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) : ordAt v t⁻¹ = -ordAt v t := by
-  simp [ordAt, ofMul_inv, map_neg]
+  simp [ordAt, map_neg]
 
 private theorem ordAt_zpow (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) (n : ℤ) :
     ordAt v (t ^ n) = n * ordAt v t := by
-  simp [ordAt, ofMul_zpow, map_zsmul]
+  simp [ordAt, map_zsmul]
 
 private theorem ordAt_eq_zero_iff (v : HeightOneSpectrum (𝓞 F)) (t : (v.adicCompletion F)ˣ) :
     ordAt v t = 0 ↔ (t : v.adicCompletion F) ∈ v.adicCompletionIntegers F ∧
@@ -2488,20 +2485,17 @@ private theorem exists_irreducible_valued :
     have hane : (a : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, zero_mul]
     have hbne : (b : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, mul_zero]
     have hmul : Valued.v ((a : v.adicCompletion F)) * Valued.v ((b : v.adicCompletion F))
         = WithZero.exp (-1 : ℤ) := by
       rw [← map_mul]
-      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := by
-        simpa using (congrArg Subtype.val hab).symm
+      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := (congrArg Subtype.val hab).symm
       rw [this, hy]
     have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := by
       exact valued_ne_zero_of_ne_zero hane
@@ -2576,8 +2570,7 @@ private theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
         = (c : v.adicCompletion F) from rfl] at this
     have hcoe : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
         = ((π₀ : v.adicCompletionIntegers F) : v.adicCompletion F)
-          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-      simpa using congrArg Subtype.val hc
+          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := congrArg Subtype.val hc
     rw [hcoe, map_mul, hv₀, h1, mul_one]
 
 private theorem valued_coe_units_eq_exp_neg_ord (x : (v.adicCompletion F)ˣ) :
@@ -3373,7 +3366,7 @@ private theorem gauss_poly_bound (m : ℕ) :
   have h2 : Real.exp t ^ m = Real.exp ((m : ℝ) * t) := (Real.exp_nat_mul t m).symm
   have h4 : (m : ℝ) * t - π * t ^ 2 ≤ (m : ℝ) ^ 2 / (4 * π) := by
     rw [le_div_iff₀ (by positivity : (0 : ℝ) < 4 * π)]
-    nlinarith [sq_nonneg (2 * π * t - (m : ℝ)), Real.pi_pos, sq_nonneg t]
+    linarith [sq_nonneg (2 * π * t - (m : ℝ)), Real.pi_pos, sq_nonneg t]
   calc (1 + t) ^ m * Real.exp (-(π * t ^ 2))
       ≤ Real.exp ((m : ℝ) * t) * Real.exp (-(π * t ^ 2)) :=
         mul_le_mul_of_nonneg_right (h1.trans_eq h2) (Real.exp_pos _).le
@@ -3389,7 +3382,7 @@ private def gaussExponent (y : E) : ℝ := -(π * ‖y‖ ^ 2)
 private theorem contDiff_gaussExponent : ContDiff ℝ (⊤ : ℕ∞) (gaussExponent (E := E)) := by
   have h : ContDiff ℝ (⊤ : ℕ∞) fun y : E => ‖y‖ ^ 2 := contDiff_norm_sq ℝ
   unfold gaussExponent
-  simpa using (contDiff_const.mul h).neg
+  exact (contDiff_const.mul h).neg
 
 private def gaussProfile (y : E) : ℝ := Real.exp (gaussExponent y)
 
@@ -3427,7 +3420,7 @@ private theorem norm_iteratedFDeriv_clm_apply_le {F : Type*} [NormedAddCommGroup
   | 0 =>
     rw [norm_iteratedFDeriv_zero]
     calc ‖c y‖ ≤ ‖c‖ * ‖y‖ := c.le_opNorm y
-      _ ≤ ‖c‖ * (1 + ‖y‖) := by nlinarith
+      _ ≤ ‖c‖ * (1 + ‖y‖) := by linarith
   | 1 =>
     rw [norm_iteratedFDeriv_one, c.fderiv]
     nlinarith
@@ -3453,7 +3446,7 @@ private theorem hasFDerivAt_gaussExponent (y : E) :
   have hCLM : ((-(2 * π)) • gaussInnerCLM E) y = -(π • (2 • innerSL ℝ y)) := by
     ext z
     simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.neg_apply,
-      gaussInnerCLM_apply, smul_eq_mul, nsmul_eq_mul]
+      gaussInnerCLM_apply, smul_eq_mul]
     have hSL : innerSL ℝ y z = ⟪y, z⟫ := rfl
     rw [hSL]
     ring
@@ -3491,7 +3484,7 @@ private theorem norm_iteratedFDeriv_gaussProfile_le (n : ℕ) (y : E) :
   · intro i hi _
     refine (norm_iteratedFDeriv_gaussExponent_le i hi y).trans ?_
     calc ‖(-(2 * π)) • gaussInnerCLM E‖ * (1 + ‖y‖)
-        ≤ (1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖) := by nlinarith
+        ≤ (1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖) := by linarith
       _ = ((1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖)) ^ 1 := (pow_one _).symm
       _ ≤ ((1 + ‖(-(2 * π)) • gaussInnerCLM E‖) * (1 + ‖y‖)) ^ i :=
           pow_le_pow_right₀ hD1 hi
@@ -3631,12 +3624,10 @@ variable {K}
 
 private theorem htg_mul' {f g : mixedSpace K → ℂ} (hf : Function.HasTemperateGrowth f)
     (hg : Function.HasTemperateGrowth g) :
-    Function.HasTemperateGrowth fun v => f v * g v := by
-  exact hf.mul hg
+    Function.HasTemperateGrowth fun v => f v * g v := hf.mul hg
 
 private theorem htg_pow_clm (c : mixedSpace K →L[ℝ] ℂ) (n : ℕ) :
-    Function.HasTemperateGrowth fun v => c v ^ n := by
-  exact c.hasTemperateGrowth.pow n
+    Function.HasTemperateGrowth fun v => c v ^ n := c.hasTemperateGrowth.pow n
 
 private theorem htg_finset_prod {ι : Type*} (s : Finset ι) (f : ι → mixedSpace K → ℂ)
     (h : ∀ i ∈ s, Function.HasTemperateGrowth (f i)) :
@@ -3699,7 +3690,7 @@ private theorem archGaussTensor_apply (a : {w : InfinitePlace K // IsReal w} →
     archGaussTensor K a k v = archMonomial a k v * archGaussBase K v := by
   have h := SchwartzMap.smulLeftCLM_apply_apply (F := ℂ)
     (hasTemperateGrowth_archMonomial a k) (archGaussBase K) v
-  simpa [smul_eq_mul, archGaussTensor] using h
+  simpa [archGaussTensor] using h
 
 private theorem cexp_sum {ι : Type*} (s : Finset ι) (f : ι → ℂ) :
     Complex.exp (∑ i ∈ s, f i) = ∏ i ∈ s, Complex.exp (f i) := by
@@ -4105,7 +4096,7 @@ private theorem circleHom_eq_exp (u : ℝ → Circle) (hadd : ∀ a b : ℝ, u (
       have hlin : HasDerivAt (fun z : ℝ => -c * (z : ℂ)) (-c) y := by
         simpa using (Complex.ofRealCLM.hasDerivAt (x := y)).const_mul (-c)
       have he : HasDerivAt (fun z : ℝ => Complex.exp (-c * (z : ℂ)))
-          (Complex.exp (-c * (y : ℂ)) * -c) y := by simpa using hlin.cexp
+          (Complex.exp (-c * (y : ℂ)) * -c) y := hlin.cexp
       have hprod := (hvderiv y).mul he
       have hfeq : (fun z : ℝ => v z * Complex.exp (-c * (z : ℂ)))
           = v * fun z : ℝ => Complex.exp (-c * (z : ℂ)) := rfl
@@ -4321,7 +4312,7 @@ private theorem complexUnits_char_classification_of_gamma1b
   obtain ⟨τ, hτ2⟩ := γ1b u₂ hu2add hu2cont
   have h2πC : C1 (2 * Real.pi) = 1 := by
     apply Units.ext
-    simp only [hC1, Units.val_mk0, Units.val_one]
+    simp only [hC1, Units.val_mk0]
     rw [show ((2 * Real.pi : ℝ) : ℂ) * Complex.I = 2 * (Real.pi : ℂ) * Complex.I by
       push_cast; ring]
     exact Complex.exp_two_pi_mul_I
@@ -4541,7 +4532,7 @@ private theorem realZeta_classified_eval (ε : Bool) (τ : ℝ) (χ : ℝˣ →*
     have habs0 : (0 : ℝ) < |x| := abs_pos.mpr hx
     have habsC : ((|x| : ℝ) : ℂ) ≠ 0 := by exact_mod_cast habs0.ne'
     rw [charExt_of_ne_zero χ hx, hχ (Units.mk0 x hx)]
-    simp only [realTestFun, Units.val_mk0]
+    simp only [Units.val_mk0]
     have hexp : Complex.exp (-(↑Real.pi * (x : ℂ) ^ 2))
         = (Real.exp (-(Real.pi * |x| ^ 2)) : ℂ) := by
       rw [Complex.ofReal_exp]
@@ -4709,7 +4700,7 @@ private theorem complexZeta_classified_eval (k : ℤ) (τ : ℝ) (χ : ℂˣ →
         = ((‖z‖ : ℝ) : ℂ) ^ (Complex.I * (τ : ℂ)) := exp_I_mul_log₂ hr0
     have hphase := conj_pow_mul_pow_mul_phase_zpow (k := k) hz
     rw [charExt_of_ne_zero χ hz, hχ (Units.mk0 z hz)]
-    simp only [complexTestFun, Units.val_mk0]
+    simp only [complexTestFun]
     calc (starRingEnd ℂ z) ^ k.toNat * z ^ (-k).toNat
           * Complex.exp (-(2 * (Real.pi : ℂ) * ((‖z‖ : ℝ) : ℂ) ^ 2))
           * (((z / ((‖z‖ : ℝ) : ℂ)) ^ k)
@@ -5073,7 +5064,7 @@ private theorem unramified_cofinite_of_continuous (F : Type) [Field F] [NumberFi
   set V : Set ℂˣ := {u : ℂˣ | ‖(u : ℂ) - 1‖ < 1} with hVdef
   have hball : IsOpen {w : ℂ | ‖w - 1‖ < 1} := by
     have hbeq : {w : ℂ | ‖w - 1‖ < 1} = Metric.ball (1 : ℂ) 1 := by
-      ext w; simp [Metric.mem_ball, dist_eq_norm]
+      ext w; simp [dist_eq_norm]
     rw [hbeq]; exact Metric.isOpen_ball
   have hVopen : IsOpen V := hball.preimage Units.continuous_val
   have h1V : (1 : ℂˣ) ∈ V := by simp [hVdef]
@@ -5084,13 +5075,13 @@ private theorem unramified_cofinite_of_continuous (F : Type) [Field F] [NumberFi
   obtain ⟨O, hO, hOsub⟩ := hW
   have hembed1 : Units.embedProduct (AdeleRing (𝓞 F) F) 1
       = ((1 : AdeleRing (𝓞 F) F), MulOpposite.op (1 : AdeleRing (𝓞 F) F)) := by
-    simp [Units.embedProduct]
+    simp
   rw [hembed1, mem_nhds_prod_iff] at hO
   obtain ⟨P, hP, Q', hQ', hPQ⟩ := hO
   have hQ : MulOpposite.op ⁻¹' Q' ∈ 𝓝 (1 : AdeleRing (𝓞 F) F) := by
     have hcont : Continuous (MulOpposite.op (α := AdeleRing (𝓞 F) F)) :=
       MulOpposite.opHomeomorph.continuous
-    exact hcont.continuousAt.preimage_mem_nhds (by simpa using hQ')
+    exact hcont.continuousAt.preimage_mem_nhds (hQ')
   set Q : Set (AdeleRing (𝓞 F) F) := MulOpposite.op ⁻¹' Q' with hQdef
   have hPp : P ∈ 𝓝 (((1 : InfiniteAdeleRing F), (1 : FiniteAdeleRing (𝓞 F) F)) :
       InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F) := hP
@@ -5134,7 +5125,7 @@ private theorem unramified_cofinite_of_continuous (F : Type) [Field F] [NumberFi
     intro a ha hai k
     rcases k with m | m
     · simpa [zpow_natCast, Units.val_pow_eq_pow_val] using pow_mem ha m
-    · simpa [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val] using pow_mem hai (m + 1)
+    · simpa [zpow_negSucc, Units.val_pow_eq_pow_val] using pow_mem hai (m + 1)
   have hval' : ((t ^ n : (v.adicCompletion F)ˣ) : v.adicCompletion F)
       ∈ v.adicCompletionIntegers F := hzpow_mem t htval htinv n
   have hinv' : (((t ^ n)⁻¹ : (v.adicCompletion F)ˣ) : v.adicCompletion F)
@@ -5283,7 +5274,7 @@ private theorem exists_localZeta_indicator_const
   set V : Set ℂˣ := {u : ℂˣ | ‖(u : ℂ) - 1‖ < 1} with hVdef
   have hball : IsOpen {w : ℂ | ‖w - 1‖ < 1} := by
     have hbeq : {w : ℂ | ‖w - 1‖ < 1} = Metric.ball (1 : ℂ) 1 := by
-      ext w; simp [Metric.mem_ball, dist_eq_norm]
+      ext w; simp [dist_eq_norm]
     rw [hbeq]; exact Metric.isOpen_ball
   have hVopen : IsOpen V := hball.preimage Units.continuous_val
   have h1V : (1 : ℂˣ) ∈ V := by simp [hVdef]
@@ -5294,13 +5285,13 @@ private theorem exists_localZeta_indicator_const
   obtain ⟨O, hO, hOsub⟩ := hW
   have hembed1 : Units.embedProduct (v.adicCompletion F) 1
       = ((1 : v.adicCompletion F), MulOpposite.op (1 : v.adicCompletion F)) := by
-    simp [Units.embedProduct]
+    simp
   rw [hembed1, mem_nhds_prod_iff] at hO
   obtain ⟨P, hP, Q', hQ', hPQ⟩ := hO
   have hQn : MulOpposite.op ⁻¹' Q' ∈ 𝓝 (1 : v.adicCompletion F) := by
     have hcop : Continuous (MulOpposite.op (α := v.adicCompletion F)) :=
       MulOpposite.opHomeomorph.continuous
-    exact hcop.continuousAt.preimage_mem_nhds (by simpa using hQ')
+    exact hcop.continuousAt.preimage_mem_nhds (hQ')
   obtain ⟨γP, hγP⟩ := Valued.mem_nhds.mp hP
   obtain ⟨γQ, hγQ⟩ := Valued.mem_nhds.mp hQn
   set γ₀ := min (min γP.val γQ.val) 1 with hγdef
@@ -6031,7 +6022,7 @@ private theorem exists_meromorphicOn_eq_partialEulerProduct_core
   set T : Finset (HeightOneSpectrum (𝓞 F)) := S ∪ hα.toFinset with hT
   have hST : (↑S : Set (HeightOneSpectrum (𝓞 F))) ⊆ ↑T := by
     intro v hv
-    simp only [hT, Finset.coe_union, Set.mem_union]
+    simp only [hT, Finset.coe_union]
     exact Or.inl hv
   have hunramT : ∀ v ∉ T, IsUnramifiedCharAt χ v := by
     intro v hvT
@@ -6218,7 +6209,7 @@ private theorem exists_meromorphicOn_eq_partialEulerProduct_core
         * ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s))
     have htofin : hTSfin.toFinset = T \ S := by
       ext v
-      simp [Finset.mem_sdiff]
+      simp
     have hTSeq : (∏ v ∈ hTSfin.toFinset, (1 + -(((localChar χ v (ϖ v) : ℂˣ) : ℂ)
         * ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s)))) = TScorr s := by
       rw [htofin, hTS]

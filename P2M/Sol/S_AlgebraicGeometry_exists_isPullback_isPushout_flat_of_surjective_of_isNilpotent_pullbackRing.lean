@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Theorems.Thm_AlgebraicGeometry_isPullback_isPushout_specMap_of_isPullback_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
-import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_isLocalization_away_pullbackRing_of_comp_eq
-import Theorems.Thm_RingHom_exists_pullbackRing_isPushout_flat_of_isPushout_of_flat_of_surjective_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Theorems.Thm_AlgebraicGeometry_isPullback_isPushout_specMap_of_isPullback_pullbackRing_of_isPushout_of_surjective_of_isNilpotent
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormal_ModuliPackage_isLocalization_away_pullbackRing_of_comp_eq
+public import Theorems.Thm_RingHom_exists_pullbackRing_isPushout_flat_of_isPushout_of_flat_of_surjective_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isPullback_isPushout_flat_of_surjective_of_isNilpotent_pullbackRing
 
 universe u v
@@ -19,7 +24,7 @@ theorem isClosedImmersion_and_bijective_specMap_of_surjective_of_nil
     (hnil : ∀ x, g x = 0 → IsNilpotent x) :
     IsClosedImmersion (Spec.map (CommRingCat.ofHom g)) ∧
       Function.Bijective (Spec.map (CommRingCat.ofHom g)).base := by
-  refine ⟨IsClosedImmersion.spec_of_surjective _ (by simpa using hg), ?_⟩
+  refine ⟨IsClosedImmersion.spec_of_surjective _ (hg), ?_⟩
   have hb : (⇑(Spec.map (CommRingCat.ofHom g)).base) = PrimeSpectrum.comap g := by
     funext x
     rw [Spec.map_base]
@@ -547,7 +552,7 @@ lemma appLE_congr_hom {X Y : Scheme.{0}} {f g : X ⟶ Y} (e : f = g) (U : Y.Open
 omit φ' φ'' hφ's hφ''s hφ'n hφ''n h' hh' h'' hh'' in
 lemma appTop_comp_appLE {X Y S : Scheme.{0}} (f : X ⟶ Y) (g : Y ⟶ S) (V : X.Opens) :
     g.appTop ≫ f.appLE ⊤ V le_top = (f ≫ g).appLE ⊤ V le_top := by
-  simp only [Scheme.Hom.appLE, ← Category.assoc]
+  simp only [Scheme.Hom.appLE]
   rfl
 
 omit φ' φ'' hφ's hφ''s hφ'n hφ''n h' hh' h'' hh'' in

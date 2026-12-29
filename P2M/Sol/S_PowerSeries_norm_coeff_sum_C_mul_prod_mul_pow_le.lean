@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PowerSeries_norm_coeff_mul_mul_pow_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_norm_coeff_sum_C_mul_prod_mul_pow_le
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem c1s_bdd_prod [CompleteSpace L] [IsUltrametricDist L] {κ : Type*} (u : F
     ‖PowerSeries.coeff n (∏ j ∈ u, G j)‖ * ρ ^ n ≤ 1 := by
   classical
   induction u using Finset.induction_on generalizing n with
-  | empty => simpa using c1s_bdd_one (L := L) ρ n
+  | empty => exact c1s_bdd_one (L := L) ρ n
   | insert b u hb ih =>
     rw [Finset.prod_insert hb]
     have h := PowerSeries.norm_coeff_mul_mul_pow_le (G b) (∏ j ∈ u, G j) hρ

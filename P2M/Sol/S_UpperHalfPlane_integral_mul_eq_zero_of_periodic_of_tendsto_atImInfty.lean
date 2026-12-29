@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_UpperHalfPlane_intervalIntegral_eq_zero_of_periodic_of_tendsto_atImInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_integral_mul_eq_zero_of_periodic_of_tendsto_atImInfty
 
 open UpperHalfPlane Complex Filter MeasureTheory Set

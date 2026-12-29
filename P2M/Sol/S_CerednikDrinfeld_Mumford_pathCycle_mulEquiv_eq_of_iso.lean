@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Theorems.Thm_CerednikDrinfeld_Mumford_pathCycle_eq_pathCycle_of_isTree
-import Mathlib.Algebra.Ring.Int.Units
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Theorems.Thm_CerednikDrinfeld_Mumford_pathCycle_eq_pathCycle_of_isTree
+public import Mathlib.Algebra.Ring.Int.Units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_pathCycle_mulEquiv_eq_of_iso
 
 set_option autoImplicit false
@@ -120,7 +124,7 @@ theorem walkCycle_map {E : Type} (orb : E → QuotEdge G 𝒯)
         (if s = 1 then orb (π e) else quotientReversal G 𝒯 (orb (π e))))
     {u v : W} (p : 𝒯.Walk u v) (e : E) :
     walkCycle 𝒯 orb (p.map n.toHom) (π e) = (s : ℤ) * walkCycle 𝒯 orb p e := by
-  simp only [walkCycle, SimpleGraph.Walk.darts_map, List.map_map]
+  simp only [walkCycle, SimpleGraph.Walk.darts_map]
   induction p.darts with
   | nil => simp
   | cons d l ih =>

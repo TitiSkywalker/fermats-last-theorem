@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_d_cup
 
 set_option autoImplicit false
@@ -116,7 +122,7 @@ theorem res_cup {a b c : ℕ} (h : a + b = c) (α : (OModulePresheaf.unit π).co
       Aval K s (K.frontFace a b c h t) (ht.trans (K.inter_le_inter_frontFace a b c h t)) α •
         Bval F K s (K.backFace a b c h t) (ht.trans (K.inter_le_inter_backFace a b c h t)) β := by
   rw [OModulePresheaf.cup_apply, F.res_smul, F.res_res]
-  simp only [Aval, Bval, rO]
+  simp only [Bval, rO]
   rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]
   rfl
 
@@ -124,7 +130,7 @@ theorem Aval_d {a : ℕ} (α : (OModulePresheaf.unit π).cochain K a) (t : K.Idx
     (ht : K.inter s ≤ K.inter t) :
     Aval K s t ht ((OModulePresheaf.unit π).d K a α) =
       ∑ i : Fin (a + 2), ((-1 : ℤ) ^ (i : ℕ)) • Aval K s (K.face t i) (ht.trans (K.inter_le_inter_face t i)) α := by
-  simp only [Aval, rO]
+  simp only [Aval]
   rw [OModulePresheaf.d_apply]
   change (V.presheaf.map (homOfLE ht).op).hom
       (∑ i : Fin (a + 2), ((-1 : ℤ) ^ (i : ℕ)) •

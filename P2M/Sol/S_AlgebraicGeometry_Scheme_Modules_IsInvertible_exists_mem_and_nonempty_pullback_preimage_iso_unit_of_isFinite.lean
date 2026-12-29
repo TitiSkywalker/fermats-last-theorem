@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_FiniteBySections_of_isFinite
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_FiniteBySections_of_isFinite
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_mem_and_nonempty_pullback_preimage_iso_unit_of_isFinite
 
 set_option autoImplicit false
@@ -242,7 +247,7 @@ theorem solution
     rwa [hfrom] at this
   ·
     have hO : (π ⁻¹ᵁ V₀).ι ''ᵁ (g ⁻¹ᵁ (PrimeSpectrum.basicOpen r)) = π ⁻¹ᵁ Y.basicOpen r := by
-      simp only [g]
+      simp only
       rw [Scheme.Hom.comp_preimage, hpreB, image_morphismRestrict_preimage, Scheme.Hom.image_preimage_eq_opensRange_inf,
         Scheme.Opens.opensRange_ι, inf_eq_right.mpr (Y.basicOpen_le r)]
     have hrange : Set.range ((g ⁻¹ᵁ (PrimeSpectrum.basicOpen r)).ι ≫ (π ⁻¹ᵁ V₀).ι).base =

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
-import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_map_eq_prime_pow_of_isComm
-import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+public import Theorems.Thm_MvFormalGroup_finrank_quotient_span_nthSeries_pow_eq_pow
+public import Theorems.Thm_MvFormalGroup_Hom_exists_finrank_quotient_span_range_map_eq_prime_pow_of_isComm
+public import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_monoidHom_generalLinearGroup_finrank_kerAlgebra_eq_pow_of_hasHeight
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -38,7 +43,7 @@ theorem subst_mem_span_range {a : Fin n → MvPowerSeries (Fin n) R}
     rw [Ideal.map_span]
     congr 1
     ext y
-    simp only [Set.mem_image, Set.mem_range]
+    simp only [Set.mem_range]
     constructor
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
       exact ⟨i, by rw [substAlgHom_apply, subst_X ha]⟩

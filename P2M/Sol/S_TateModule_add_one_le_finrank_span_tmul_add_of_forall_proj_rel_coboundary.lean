@@ -1,11 +1,17 @@
-import Definitions.Def_ModularCurve_JZeroTateModule
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Localization.Integer
-import Mathlib.RingTheory.Filtration
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroTateModule
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_add_one_le_finrank_span_tmul_add_of_forall_proj_rel_coboundary
 
 set_option autoImplicit false
@@ -207,7 +213,7 @@ theorem exists_sub_cobd_eq_pow_smul (c' : Fin m → ℤ_[ℓ]) (hc' : ∑ e, c' 
   have hBe : ∀ e, u ^ (((a e : ℕ) : ℤ)) * B (src e) = B (tgt e) := by
     intro e
     refine Units.val_injective ?_
-    simp only [u, B, Units.val_mul, Units.val_zpow_eq_zpow_val, Units.val_mk0]
+    simp only [u, B, Units.val_mul, Units.val_zpow_eq_zpow_val]
     exact hbe e
   have hN : ∀ j : ℤ, u ^ j = 1 ↔ ((ℓ ^ k : ℕ) : ℤ) ∣ j :=
     fun j => zpow_units_mk0_eq_one_iff ζ hζ0 hζ hζ1 k j

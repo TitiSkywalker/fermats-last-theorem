@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
 
-import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
-import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
-import Theorems.Thm_IsDiscreteValuationRing_ringHom_eq_of_residue_comp_eq_of_maximalIdeal_eq_span_natCast
-import P2M.Util
+public import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
+public import Theorems.Thm_IsLocalRing_exists_isDiscreteValuationRing_ringHom_of_finite_residueField
+public import Theorems.Thm_IsDiscreteValuationRing_ringHom_eq_of_residue_comp_eq_of_maximalIdeal_eq_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_exists_coefficientRing_factorsThrough_adicCompletion_of_levelModuliDatum
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
@@ -72,7 +77,7 @@ theorem solution
 
   haveI instTow : IsScalarTower A₀ P₀.B₀ (AdicCompletion 𝔪 P₀.B₀) :=
     IsScalarTower.of_algebraMap_eq (fun a => by
-      ext n; simp [AdicCompletion.algebraMap_apply, IsScalarTower.algebraMap_apply A₀ P₀.B₀ (P₀.B₀ ⧸ (𝔪 ^ n • ⊤ : Ideal P₀.B₀))])
+      ext n; simp [AdicCompletion.algebraMap_apply])
 
   have hqR : algebraMap A₀ (AdicCompletion 𝔪 P₀.B₀) (q : A₀) ∈ maximalIdeal (AdicCompletion 𝔪 P₀.B₀) := by
     rw [IsScalarTower.algebraMap_apply A₀ P₀.B₀, hmax]; exact Ideal.mem_map_of_mem _ hq𝔪

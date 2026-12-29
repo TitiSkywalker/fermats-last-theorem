@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_ChartPresentation_mem_nonZeroDivisors_and_flat_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -18,14 +24,14 @@ scoped instance instDom : IsDomain 𝔸 := NoZeroDivisors.to_isDomain _
 noncomputable def red : 𝔸 →+* MvPowerSeries (Fin 2) (ResidueField O) := MvPowerSeries.map (residue O)
 
 @[scoped simp] theorem coeff_red (g : 𝔸) (d : Fin 2 →₀ ℕ) : coeff d (red g) = residue O (coeff d g) := by
-  simp [red, coeff_map]
+  simp [red]
 
 theorem red_eq_zero_iff {π : O} (hπ : Irreducible π) (g : 𝔸) : red g = 0 ↔ ∃ g', g = C π * g' := by
   constructor
   · intro h
     have hmem : ∀ d, coeff d g ∈ Ideal.span {π} := fun d => by
       rw [← hπ.maximalIdeal_eq, ← residue_eq_zero_iff]
-      simpa using congrArg (coeff d) h
+      exact congrArg (coeff d) h
     choose g' hg' using fun d => Ideal.mem_span_singleton'.mp (hmem d)
     refine ⟨fun d => g' d, ?_⟩
     ext d
@@ -102,7 +108,7 @@ theorem red_rel_ne_zero (hϖ : ϖ ∈ maximalIdeal O) : red pr.rel ≠ 0 := by
     unfold ChartPresentation.rel
     rw [map_sub, map_mul, map_mul]
     have : red (C (ϖ ^ (q + 1))) = 0 := by
-      ext d; rw [coeff_red, coeff_C]; split_ifs <;> simp [hϖ0, (Fact.out : q.Prime).ne_zero]
+      ext d; rw [coeff_red, coeff_C]; split_ifs <;> simp [hϖ0]
     rw [this, zero_mul, zero_sub]
   rw [h1, neg_eq_zero] at h0
   have hu : IsUnit (red pr.u) := by

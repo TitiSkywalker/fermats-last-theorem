@@ -1,20 +1,23 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_charExt_eq_zero_of_valued_ne
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_hasConductorExponentAt_le_eq_sum_of_forall_mem_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_forall_mem_higherUnitsAt_apply_eq_psiLocal_mul_sub_one_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_mul_charExt_eq_apply_mul_setIntegral_of_forall_mem_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_psiLocal_mul_charExt_inv_mul_cpow_eq_charExt_mul_stdRootNumberAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_stdRootNumberAt_inv_eq_apply_neg_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_charExt_eq_zero_of_valued_ne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_hasConductorExponentAt_le_eq_sum_of_forall_mem_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_forall_mem_higherUnitsAt_apply_eq_psiLocal_mul_sub_one_of_hasConductorExponentAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_mul_charExt_eq_apply_mul_setIntegral_of_forall_mem_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_psiLocal_mul_charExt_inv_mul_cpow_eq_charExt_mul_stdRootNumberAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_stdRootNumberAt_inv_eq_apply_neg_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_torusShell_eq_zero_and_torusShell_dual_eq_stdRootNumberAt_mul_of_mem_localLevelOne_top
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -112,7 +115,7 @@ theorem lowerUni_inv (x : F) : (lowerUni x : GL (Fin 2) F)⁻¹ = lowerUni (-x) 
 
 theorem scalar_mul_comm (z : Fˣ) (g : GL (Fin 2) F) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) z * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) z := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, scalar_coe] <;> ring
+  apply gl_eq_of_entries <;> simp [scalar_coe] <;> ring
 
 theorem diagOne_mul_unipotent (u : Fˣ) (x : F) :
     (AdelicLevel.diagOne u : GL (Fin 2) F) * UnramifiedWhittaker.unipotent x =
@@ -129,7 +132,7 @@ theorem diagOne_mul_weylJ_mul_unipotent (y x : Fˣ) :
   have hdv : (d : F) = (y : F) * (x : F)⁻¹ ^ 2 := by rw [hd]; simp
   rw [← hd]
   apply gl_eq_of_entries <;>
-    simp [mul_coe_apply, unipotent_coe, lowerUni_coe, weylJ_coe, diagOne_coe, scalar_coe, hdv] <;>
+    simp [mul_coe_apply, unipotent_coe, lowerUni_coe, weylJ_coe, diagOne_coe, hdv] <;>
     field_simp <;> ring
 
 end GLtwo
@@ -215,7 +218,7 @@ theorem mem_localLevelOne_pow_of_isCongMat {c : ℕ} {g : GL (Fin 2) (v.adicComp
       simpa using this
     · rw [idealBound_pow]
       have := hcm 1 1
-      simpa using this
+      exact this
   rw [AdelicDock.mem_localLevelOne_iff]
   exact ⟨key _ hint hc, key _ hint' hc'⟩
 
@@ -309,7 +312,7 @@ theorem scalar_mem_localLevelOne_of_mem_higherUnitsAt {c : ℕ} {u : (v.adicComp
     intro w hw
     rw [isLocalLevelOne_top_iff]
     intro i j
-    fin_cases i <;> fin_cases j <;> simp [scalar_coe, hw]
+    fin_cases i <;> fin_cases j <;> simp [hw]
   have hmem : (Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) (v.adicCompletion K))
       ∈ AdelicDock.localLevelOne (𝓞 K) K v ⊤ := by
     rw [AdelicDock.mem_localLevelOne_iff, ← map_inv]
@@ -335,7 +338,7 @@ theorem central_eq_one_of_mem_higherUnitsAt
   rw [← scalar_mul_comm, hcentral] at h1
   have h2 : ((ω u : ℂˣ) : ℂ) = 1 := by
     have := mul_left_injective₀ hg₀ (h1.trans (one_mul _).symm)
-    simpa using this
+    exact this
   exact Units.val_eq_one.mp h2
 
 theorem hasConductorExponentAt_mul_of_forall_mem_higherUnitsAt
@@ -576,7 +579,7 @@ theorem measurableEmbedding_val :
   refine (Topology.IsOpenEmbedding.measurableEmbedding ⟨Units.isEmbedding_val₀, ?_⟩)
   have : Set.range (Units.val : (p.adicCompletion ℚ)ˣ → p.adicCompletion ℚ) = {0}ᶜ := by
     ext x
-    simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
     exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
   rw [this]
   exact isClosed_singleton.isOpen_compl
@@ -616,7 +619,7 @@ theorem psi_level_data :
       ∃ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ psiLocal ℚ p x ≠ 1 := by
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p (psiLocal ℚ p)
     ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x
-      ((HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ p).mpr (by simpa using hx))⟩
+      ((HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ p).mpr (hx))⟩
     (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat] at h
 
@@ -1065,8 +1068,7 @@ theorem solution
   set ϖ : (p.adicCompletion ℚ)ˣ := uniformizerUnit ℚ p with hϖ
 
   obtain ⟨hψ0, hψ0'⟩ := psi_level_data p
-  have hψ1 : ∃ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (1 : ℤ) ∧ psiLocal ℚ p x ≠ 1 := by
-    simpa using hψ0'
+  have hψ1 : ∃ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (1 : ℤ) ∧ psiLocal ℚ p x ≠ 1 := hψ0'
 
   have hca : c + 1 ≤ a := by omega
   have ha : 1 ≤ a := by omega

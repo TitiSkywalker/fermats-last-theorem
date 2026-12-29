@@ -1,7 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_setIntegral_iwasawaRegion_eq_two_pi_mul_of_theta_free
 
 set_option autoImplicit false
@@ -74,13 +80,13 @@ theorem solution
   have hcomp : (fun p => G' p) = fun p => G'' (e p) := by
     funext p
     rcases p with ⟨x, y₁, y₂, θ⟩
-    simp [hG', hG'', he, MeasurableEquiv.prodAssoc, MeasurableEquiv.prodCongr, Equiv.prodAssoc]
+    simp [hG', hG'', he, MeasurableEquiv.prodAssoc, MeasurableEquiv.prodCongr]
   rw [hcomp, hemp.integral_comp e.measurableEmbedding]
 
   rw [hG'', integral_prod_mul (μ := P) (ν := σ) (fun q : ℝ × ℝ × ℝ => G q.1 q.2.1 q.2.2) (fun _ : ℝ => (1 : ℂ))]
   have hσ1 : ∫ _θ : ℝ, (1 : ℂ) ∂σ = ((2 * Real.pi : ℝ) : ℂ) := by
     rw [integral_const, hσ]
-    simp [Measure.real, Real.volume_Ioc, Real.pi_pos.le, le_of_lt, ENNReal.toReal_ofReal]
+    simp [Measure.real, Real.volume_Ioc, Real.pi_pos.le, ENNReal.toReal_ofReal]
   rw [hσ1]
 
   have hsymm : ∫ q : ℝ × ℝ × ℝ, G q.1 q.2.1 q.2.2 ∂P =

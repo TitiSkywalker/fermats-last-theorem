@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
-import Theorems.Thm_integralClosure_exists_complex_ringEquiv_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RingHom_exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed
+public import Theorems.Thm_integralClosure_exists_complex_ringEquiv_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Basis_exists_forall_apply_eq_ringHom_smul_of_repr_mem_range_ratCast
 
 set_option autoImplicit false
@@ -34,7 +39,7 @@ theorem exists_ringEquiv_apply_eq (R : Subalgebra ℤ ℂ) [Module.Finite ℤ R]
       apply Subtype.ext
       have := congrArg (fun y : integralClosure ℤ ℂ => (y : ℂ)) hx
       rw [hιval] at this
-      simpa using this
+      exact this
     simp [hx0]
   obtain ⟨ψ, hψ⟩ := RingHom.exists_comp_algebraMap_eq_of_isIntegral_of_isAlgClosed τ hker
   have hψx : ∀ x : R, ψ (ι x) = τ x := fun x => by
@@ -77,15 +82,14 @@ theorem main
   let w : V := ∑ i, σ (c i) • b i
   have hw_coord : ∀ i, b.equivFun w i = σ (c i) := by
     intro i
-    simp [w, map_sum, map_smul, Module.Basis.equivFun_apply, Module.Basis.repr_self,
-      Finsupp.single_apply]
+    simp [w, map_sum, map_smul, Module.Basis.equivFun_apply, Finsupp.single_apply]
   refine ⟨w, ?_, ?_⟩
   ·
     have hℓv' : ℓ v = ∑ i, c i * ℓ (b i) := by
       conv_lhs => rw [hv_sum]
-      simp [map_sum, map_smul, smul_eq_mul]
+      simp [map_smul, smul_eq_mul]
     have hℓw : ℓ w = ∑ i, σ (c i) * ℓ (b i) := by
-      simp [w, map_sum, map_smul, smul_eq_mul]
+      simp [w, map_sum, smul_eq_mul]
     have hℓw' : ℓ w = σ (ℓ v) := by
       rw [hℓw, hℓv', map_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -108,7 +112,7 @@ theorem main
 
     have hcv : ∑ i, b.repr (S j (b i)) i' * c i = lam j * c i' := by
       rw [← hcoordS v, hv j, map_smul]
-      simp [c, Module.Basis.equivFun_apply]
+      simp [c]
     rw [hcoordS w, map_smul]
     simp only [Pi.smul_apply, smul_eq_mul, hw_coord]
 

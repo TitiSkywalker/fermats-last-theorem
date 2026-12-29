@@ -1,13 +1,18 @@
-import Definitions.Def_ModularCurve_EtaQuotient
-import Definitions.Def_NumberTheory_DedekindSum
-import Mathlib.Data.Int.ModEq
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Theorems.Thm_rademacher_phi_level_congruence
-import Theorems.Thm_ModularCurve_eisensteinNumerator_dvd_mul_of_witness
-import Theorems.Thm_dedekindSum_jacobiSym_mod_eight
-import Theorems.Thm_rademacher_phi_level_witness_mod_oneTwenty_eq_one
-import Theorems.Thm_rademacher_phi_level_witness_mod_oneTwenty_eq_fortyNine
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EtaQuotient
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Theorems.Thm_rademacher_phi_level_congruence
+public import Theorems.Thm_ModularCurve_eisensteinNumerator_dvd_mul_of_witness
+public import Theorems.Thm_dedekindSum_jacobiSym_mod_eight
+public import Theorems.Thm_rademacher_phi_level_witness_mod_oneTwenty_eq_one
+public import Theorems.Thm_rademacher_phi_level_witness_mod_oneTwenty_eq_fortyNine
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_sharpUnitNecessary_of_mod_oneTwenty_eq_one_or_fortyNine
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ theorem sharpUnitNecessary_of_mod120_49 (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (h : 
   have hB : (eisensteinNumerator ℓ : ℤ) ∣ (m : ℤ) * (-(4 * (j : ℤ) + 2)) :=
     ModularCurve.eisensteinNumerator_dvd_mul_of_witness ℓ hp.two_le ((24 * j + 10 : ℕ) : ℤ) 5 1 one_pos h1'
       (-(4 * (j : ℤ) + 2))
-      (by simpa only [Nat.mul_one, mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_ofNat,
+      (by simpa only [Nat.mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_ofNat,
         Int.cast_natCast, Int.cast_one] using hF) m H hH hpow hinv
 
   have hn : eisensteinNumerator ℓ = 10 * j + 4 := by
@@ -168,7 +173,7 @@ theorem sharpUnitNecessary_of_mod120_1 (ℓ : ℕ) [Fact (Nat.Prime ℓ)] (h : �
     ModularCurve.eisensteinNumerator_dvd_mul_of_witness ℓ hp.two_le
       (-((60 * 2 ^ w * (2 * t + 1) + 15 * t + 8 : ℕ) : ℤ)) (2 ^ (w + 4)) 1 one_pos h1'
       (2 ^ (w + 1) * (5 * (t : ℤ) + 2))
-      (by simpa only [Nat.mul_one, mul_one, Int.cast_neg, Int.cast_add, Int.cast_mul, Int.cast_ofNat,
+      (by simpa only [Nat.mul_one, mul_one, Int.cast_add, Int.cast_mul, Int.cast_ofNat,
         Int.cast_natCast, Int.cast_one, Int.cast_pow] using hF) m H hH hpow hinv
 
   have hn : eisensteinNumerator ℓ = 2 ^ (w + 1) * (5 * (2 * t + 1)) := by

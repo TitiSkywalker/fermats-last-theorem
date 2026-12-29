@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Definitions.Def_ModularCurve_JZeroNeronTorsionFlag
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import Definitions.Def_ModularCurve_JZeroNeronTorsionFlag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

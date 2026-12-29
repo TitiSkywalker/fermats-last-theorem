@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
-import Theorems.Thm_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
-import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
-import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
-import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_isSquare_zmod_of_odd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
+public import Theorems.Thm_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
+public import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
+public import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
+public import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_isSquare_zmod_of_odd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_isDefiniteRamifiedExactlyAt_of_mod_eight_eq_one
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem exists_prime_aux (q : ℕ) (hq : q.Prime) (hq2 : q ≠ 2) :
   have hc0 : c ≠ 0 := fun h => hc (h ▸ IsSquare.zero)
   have hcop : Nat.Coprime 8 q := by
     have h2q : Nat.Coprime 2 q := (Nat.coprime_primes Nat.prime_two hq).mpr (Ne.symm hq2)
-    simpa using h2q.pow_left 3
+    exact h2q.pow_left 3
   let e := ZMod.chineseRemainder hcop
   let a₀ : ZMod (8 * q) := e.symm (3, c)
   have ha₀ : IsUnit a₀ := by
@@ -49,11 +54,11 @@ theorem exists_prime_aux (q : ℕ) (hq : q.Prime) (hq2 : q ≠ 2) :
   have her : e (r : ZMod (8 * q)) = ((3 : ZMod 8), c) := by
     rw [hra]; exact e.apply_symm_apply _
   rw [map_natCast] at her
-  have h8 : (r : ZMod 8) = 3 := by simpa using congrArg Prod.fst her
-  have hqc : (r : ZMod q) = c := by simpa using congrArg Prod.snd her
+  have h8 : (r : ZMod 8) = 3 := congrArg Prod.fst her
+  have hqc : (r : ZMod q) = c := congrArg Prod.snd her
   refine ⟨r, hr, hqr, ?_, ?_⟩
-  · have := (ZMod.natCast_eq_natCast_iff' r 3 8).mp (by simpa using h8)
-    simpa using this
+  · have := (ZMod.natCast_eq_natCast_iff' r 3 8).mp (h8)
+    exact this
   · rw [Int.cast_natCast, hqc]; exact hc
 
 theorem iso_at_two (r q : ℕ) (hr : r % 8 = 3) (hq : q % 8 = 1) (w : HeightOneSpectrum (𝓞 ℚ)) (hw : (2 : 𝓞 ℚ) ∈ w.asIdeal) :
@@ -130,7 +135,7 @@ theorem main (q : ℕ) (hq : q.Prime) (h1 : q % 8 = 1) :
           have := w.asIdeal.neg_mem_iff.mp (by push_cast at h ⊢; exact h)
           exact_mod_cast this
         have h := Rat.exists_ternary_isotropic_adicCompletion_of_intCast_notMem (-(r : ℤ)) (-(q : ℤ)) w h2 hnr' hnq
-        simp only [Int.cast_neg, Int.cast_natCast, map_neg, map_natCast] at h ⊢
+        simp only [Int.cast_neg, Int.cast_natCast, map_natCast] at h ⊢
         exact h
   have hpar := Rat.forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg (-(r : ℚ)) (-(q : ℚ))
     (by linarith) (by linarith) q hq hiso v

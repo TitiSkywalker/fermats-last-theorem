@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_CerednikDrinfeld_det_map_eq_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_isCompact_finset_forall_sl
 
 set_option autoImplicit false
@@ -94,12 +99,12 @@ theorem det_mulRight (g : Matrix (Fin 2) (Fin 2) ℝ) :
   have hT : ∀ v : Fin 2 → ℝ, T v = Matrix.vecMul v g := fun v => by
     simp only [T, Matrix.toLin'_apply, Matrix.mulVec_transpose]
   have hrow : ∀ (X : Matrix (Fin 2) (Fin 2) ℝ) (i : Fin 2), (X * g) i = Matrix.vecMul (X i) g := by
-    intro X i; funext j; simp [Matrix.mul_apply, Matrix.vecMul, dotProduct]
+    intro X i; funext j; simp [Matrix.mul_apply, Matrix.vecMul]
   have hconj : LinearMap.mulRight ℝ g = (e.symm : _ →ₗ[ℝ] _) ∘ₗ (LinearMap.prodMap T T) ∘ₗ (e.symm.symm : _ →ₗ[ℝ] _) := by
     apply LinearMap.ext
     intro X
     apply e.injective
-    simp only [LinearMap.mulRight_apply, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
       LinearEquiv.symm_symm, LinearEquiv.apply_symm_apply, LinearMap.prodMap_apply]
     refine Prod.ext ?_ ?_
     · show (X * g) 0 = T (X 0)
@@ -170,9 +175,9 @@ theorem solution {a b : ℚ} (hdiv : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit 
     rintro _ ⟨n, rfl⟩
     fin_cases n
     · simpa using hvspan 1
-    · simpa [hIdef] using hvspan qi
-    · simpa [hJdef] using hvspan qj
-    · simpa [hIdef, hJdef, map_mul] using hvspan (qi * qj)
+    · simpa using hvspan qi
+    · simpa using hvspan qj
+    · simpa [hIdef, map_mul] using hvspan (qi * qj)
   let bE : Module.Basis (Fin 4) ℝ (Matrix (Fin 2) (Fin 2) ℝ) := basisOfTopLeSpanOfCardEqFinrank v htop hcard
   have hbE : ∀ n, bE n = v n := fun n => by
     simp [bE, coe_basisOfTopLeSpanOfCardEqFinrank]
@@ -254,9 +259,9 @@ theorem solution {a b : ℚ} (hdiv : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit 
   have hconv : Convex ℝ (f ⁻¹' C') := (convex_closedBall (0 : Fin 2 → Fin 2 → ℝ) ρ).linear_preimage f
   obtain ⟨⟨x, hxL⟩, hx0, hxC⟩ :=
     exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure hF hsymm hconv (by rw [hpre]; exact hCbig)
-  obtain ⟨r, hrR, hrx⟩ := hlat x (by exact hxL)
+  obtain ⟨r, hrR, hrx⟩ := hlat x (hxL)
   have hxC' : ι r * (g : Matrix (Fin 2) (Fin 2) ℝ) ∈ C := by
-    refine ⟨f x, by simpa using hxC, ?_⟩
+    refine ⟨f x, hxC, ?_⟩
     rw [hfapp, ← hrx, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
   refine ⟨r, hrR, ?_, ?_, hxC'⟩
   · rintro rfl

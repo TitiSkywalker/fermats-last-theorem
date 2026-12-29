@@ -1,18 +1,20 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AdicCompletionLocalRing
-import Theorems.Thm_Ideal_comap_map_adicCompletion_eq_of_isNoetherianRing
-import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AdicCompletionLocalRing
+public import Theorems.Thm_Ideal_comap_map_adicCompletion_eq_of_isNoetherianRing
+public import Theorems.Thm_IsDiscreteValuationRing_adicCompletion_isDomain_isDiscreteValuationRing_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_pow_eq_mul_nonunit_of_mem_maximalIdeal_igusaBranch_of_node_crossingPresentation_of_prime
 
 set_option autoImplicit false
@@ -142,7 +144,7 @@ theorem exists_isUnit_and_sub_X_pow_mul_mem [IsDomain W] [IsDiscreteValuationRin
       · exfalso
         apply h0
         rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (by decide)] at h3
-        simpa using h3
+        exact h3
       · rw [one_mul]
       · rfl
   refine ⟨m, H, ?_, ?_⟩

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_existsUnique_lift_fromNormalization_kummer_of_isAffineOpen
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem secIso_hom (V : X.Opens) [Nonempty V] :
     (secIso k g V).hom = (Spec (CommRingCat.of (KA k g))).presheaf.map
         (homOfLE (le_of_eq (preimage_eq_top (φK k g) V).symm) : ⊤ ⟶ (fK k g) ⁻¹ᵁ V).op ≫
       (Scheme.ΓSpecIso (CommRingCat.of (KA k g))).hom := by
-  simp only [secIso, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom]
+  simp only [secIso, Iso.trans_hom, Functor.mapIso_hom]
   congr 2
 
 theorem secIso_hom_app (V : X.Opens) [Nonempty V] (r : Γ(X, V)) :

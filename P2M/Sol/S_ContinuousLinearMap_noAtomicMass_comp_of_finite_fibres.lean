@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousLinearMap_noAtomicMass_comp_of_finite_fibres
 
 set_option autoImplicit false
@@ -205,4 +211,4 @@ theorem solution
     _ < ε := by
         rw [hε', mul_div_assoc']
         rw [div_lt_iff₀ (by positivity)]
-        nlinarith
+        linarith

@@ -1,28 +1,13 @@
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
-import Theorems.Thm_NumberField_Idele_lintegral_comp_mul_norm_one_mul_maximalCompact_eq_of_isFundamentalDomain_of_periodic
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Mathlib.Analysis.Meromorphic.NormalForm
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
+public import Theorems.Thm_NumberField_Idele_lintegral_comp_mul_norm_one_mul_maximalCompact_eq_of_isFundamentalDomain_of_periodic
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_equivariant_kFinite_eLpNorm_sub_sum_mul_le_of_isSlabProfile
 attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] AutomorphicForm.JPSSCubicLiftPackage.mk.sizeOf_spec AutomorphicForm.formalBaseChange_a AutomorphicForm.JPSSCubicLiftPackage.mk.injEq AutomorphicForm.formalBaseChange_b NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LanglandsTunnell.TateLocal.conductorExponentAt_one LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero LanglandsTunnell.signEpsilon_one LanglandsTunnell.RealArchParam.epsilonFactor_principal LanglandsTunnell.RealArchParam.epsilonFactor_discrete LanglandsTunnell.signEpsilon_zero LanglandsTunnell.signShift_zero LanglandsTunnell.RealArchParam.twist_zero LanglandsTunnell.RealArchParam.discrete.sizeOf_spec LanglandsTunnell.RealArchParam.principal.injEq LanglandsTunnell.ComplexArchParam.dual_dual LanglandsTunnell.ComplexArchParam.mk.sizeOf_spec LanglandsTunnell.RealArchParam.dual_dual LanglandsTunnell.RealArchParam.discrete.injEq LanglandsTunnell.ComplexArchParam.twist_zero LanglandsTunnell.RealArchParam.principal.sizeOf_spec LanglandsTunnell.signShift_one LanglandsTunnell.ComplexArchParam.mk.injEq LanglandsTunnell.LDatum.mk.sizeOf_spec LanglandsTunnell.LDatum.badFactor_zero LanglandsTunnell.LDatum.mk.injEq LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt
@@ -61,7 +46,7 @@ theorem norm_diag_eq_one_of_isRowIsometry {L : Type*} [NormedField L] (k : GL (F
   have h11 : ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ = 1 := by
     have := hrow 0 1
     rw [h10] at this
-    simp only [zero_mul, one_mul, zero_add, mul_zero, norm_zero, norm_one] at this
+    simp only [zero_mul, one_mul, zero_add, norm_zero, norm_one] at this
     have h0 : 0 ≤ ‖(k : Matrix (Fin 2) (Fin 2) L) 1 1‖ := norm_nonneg _
     nlinarith
   refine ⟨?_, h11⟩
@@ -127,7 +112,7 @@ theorem distribHaarChar_borelDiag_eq_one (β : AdelicGL2 (𝓞 K) K) (hβ : β �
         (((β⁻¹ : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i i).2 v = 1 := by
       have := congrArg (fun a : AdeleRing (𝓞 K) K => a.2 v) hprod
       first
-        | simpa using this
+        | exact this
         | (have h' := this; simp at h' ⊢; exact h')
         | (have h' := this; simp at h'; exact h')
         | exact this
@@ -235,7 +220,7 @@ theorem avg_mul (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((�
   congr 2
   congr 1
   apply Subtype.ext
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv, InvMemClass.coe_inv, mul_inv_rev, mul_assoc, inv_mul_cancel_left]
+  simp only [Subgroup.coe_mul, Subgroup.coe_inv, mul_inv_rev, mul_assoc, inv_mul_cancel_left]
 
 theorem avg_mul_right_eq (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
     (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (m : ↥(adelicMaximalCompact F) → ℂ)
@@ -302,7 +287,7 @@ theorem continuous_eta (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 
     (hνc : Continuous fun x : (AdeleRing (𝓞 F) F)ˣ => ((ν x : ℂˣ) : ℂ)) :
     Continuous (eta α hα μ ν : ↥(BK F) → ℂ) := by
   unfold eta
-  simp only [etaFst_apply, etaSnd_apply, Units.val_mul, cpowChar_apply_val]
+  simp only [etaFst_apply, etaSnd_apply, Units.val_mul]
   refine ((hμc.comp continuous_borelDiagFst_BK).mul ?_).mul ((hνc.comp continuous_borelDiagSnd_BK).mul ?_)
   · refine Continuous.cpow ?_ continuous_const ?_
     · exact Complex.continuous_ofReal.comp (hαc.comp continuous_borelDiagFst_BK)
@@ -409,10 +394,8 @@ theorem avg_kFinite (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 <
 
   let P : W₀ →ₗ[ℂ] (↥(adelicMaximalCompact F) → ℂ) :=
     { toFun := fun f => avg α hα μ ν (f : ↥(adelicMaximalCompact F) → ℂ)
-      map_add' := fun f g => by
-        simpa using avg_add α hα hαc μ ν hμc hνc f g (hcont f f.2) (hcont g g.2)
-      map_smul' := fun c f => by
-        simpa using avg_smul α hα μ ν c f }
+      map_add' := fun f g => avg_add α hα hαc μ ν hμc hνc f g (hcont f f.2) (hcont g g.2)
+      map_smul' := fun c f => avg_smul α hα μ ν c f }
   refine ⟨LinearMap.range P, inferInstance, fun k₀ => ?_⟩
   rw [avg_translate]
   exact ⟨⟨fun k => m (k * k₀), Submodule.subset_span ⟨k₀, rfl⟩⟩, rfl⟩
@@ -455,7 +438,7 @@ theorem diagOne_mul_borel (β : ↥(BK F)) (t : (AdeleRing (𝓞 F) F)ˣ) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, NumberField.AdelicLevel.diagOne_coe_apply, unipotentGL2_coe,
-      NumberField.AdelicVolume.centralScalar_val, Matrix.diagonal, h10, h00, h11, ← hβ₀₁]
+      NumberField.AdelicVolume.centralScalar_val, h10, h00, h11, ← hβ₀₁]
   · linear_combination (↑v₁ : AdeleRing (𝓞 F) F) * hs + (↑t * ↑v₂ : AdeleRing (𝓞 F) F) * hv₁
   · linear_combination (-(↑s : AdeleRing (𝓞 F) F) * β₀₁) * hv₂
 
@@ -521,7 +504,7 @@ theorem enorm_integral_sq_le {X : Type*} [MeasurableSpace X] (P : Measure X) [Is
   have hpq : Real.HolderConjugate 2 2 := by
     rw [Real.holderConjugate_iff]; norm_num
   have h2 := ENNReal.lintegral_mul_le_Lp_mul_Lq P hpq hf.enorm aemeasurable_const (g := fun _ => (1 : ℝ≥0∞))
-  simp only [mul_one, ENNReal.one_rpow, lintegral_const, measure_univ, one_mul] at h2
+  simp only [ENNReal.one_rpow, lintegral_const, measure_univ, one_mul] at h2
   have h3 : (∫⁻ x, ‖f x‖ₑ ∂P) ≤ (∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) ∂P) ^ (1 / (2 : ℝ)) := by
     simpa using h2
   calc ‖∫ x, f x ∂P‖ₑ ^ (2 : ℝ) ≤ (∫⁻ x, ‖f x‖ₑ ∂P) ^ (2 : ℝ) := ENNReal.rpow_le_rpow h1 (by norm_num)
@@ -556,16 +539,16 @@ theorem continuous_diagOne :
       ((NumberField.AdelicLevel.diagOne a : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j
     simp only [hval]
     fin_cases i <;> fin_cases j
-    · simpa using Units.continuous_val
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact Units.continuous_val
+    · exact continuous_const
+    · exact continuous_const
     · simpa using continuous_const
   · simp only [hinv]
     fin_cases i <;> fin_cases j
-    · simpa using Units.continuous_coe_inv
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact Units.continuous_coe_inv
+    · exact continuous_const
+    · exact continuous_const
+    · exact continuous_const
 
 end Ws31.AVG
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_equivariant_kFinite_eLpNorm_sub_sum_mul_le_of_isSlabProfile.Ws31 P2MW.S_AutomorphicForm_exists_equivariant_kFinite_eLpNorm_sub_sum_mul_le_of_isSlabProfile.Ws31.AVG"
@@ -639,7 +622,7 @@ theorem solution
       map_mul' := fun _ _ => rfl }
   let ν : Fin n → ((AdeleRing (𝓞 F) F)ˣ →* ℂˣ) := fun j => (ξ.comp inclZ) * (μ j)⁻¹
   have hνapply : ∀ j z, ((ν j z : ℂˣ) : ℂ) = ((ξ (inclZ z) : ℂˣ) : ℂ) * (((μ j z : ℂˣ) : ℂ))⁻¹ := by
-    intro j z; simp [ν, Units.val_inv_eq_inv_val]
+    intro j z; simp [ν]
   have hνu : ∀ j, IsUnitaryChar (𝓞 F) F (ν j) := by
     intro j z; rw [hνapply, norm_mul, norm_inv, _hξu, _hμ j z]; simp
   have hνic : ∀ j, IsIdeleClassChar (𝓞 F) F (ν j) := by
@@ -776,7 +759,7 @@ theorem solution
       rw [integral_sub (integrable_const _) (integrable_finset_sum _ fun j _ =>
         ((integrable_BK_of_continuous _ (hcontF j p.2)).const_mul _)), integral_const, probReal_univ, one_smul,
         integral_finset_sum _ fun j _ => ((integrable_BK_of_continuous _ (hcontF j p.2)).const_mul _)]
-      simp only [hG', integral_const_mul]
+      simp only [integral_const_mul]
       rfl
 
     haveI : SecondCountableTopology ↥(adelicMaximalCompact F) := TopologicalSpace.Subtype.secondCountableTopology _

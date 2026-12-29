@@ -1,5 +1,11 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_AdelicTracePushforward_exists_pos_forall_integral_localTracePushforward_mul_eq_mul_integral_mul_comp_trace
 
 set_option autoImplicit false
@@ -81,7 +87,7 @@ theorem localTraceFibre_eq (r : v.adicCompletion K) (w : Fin (m K L) → v.adicC
     AutomorphicForm.AdelicTracePushforward.localTraceFibre K L v r w =
       (basisT K L v).equivFun.symm (fun o => Option.casesOn' o r w) := by
   rw [Module.Basis.equivFun_symm_apply, Fintype.sum_option]
-  simp only [Option.casesOn'_none, Option.casesOn'_some]
+  simp only [Option.casesOn'_none]
   rw [← tmul_eq_smul_basisT]
   simp_rw [← tmul_eq_smul_basisT]
   rfl
@@ -129,7 +135,7 @@ theorem basisT_mul_basisT (o j : Option (Fin (m K L))) :
   rw [TensorProduct.sum_tmul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [basisL_apply, TensorProduct.smul_tmul, tmul_eq_smul_basisT]
-  simp only [Algebra.smul_def, mul_one, map_mul]
+  simp only [Algebra.smul_def, mul_one]
 
 theorem leftMulMatrix_basisT (o i j : Option (Fin (m K L))) [DecidableEq (Option (Fin (m K L)))] :
     Algebra.leftMulMatrix (basisT K L v) (basisT K L v o) i j =
@@ -162,7 +168,7 @@ theorem trace_T (p : (Fin (m K L) → v.adicCompletion K) × v.adicCompletion K)
   rw [hT, map_sum]
   simp_rw [map_smul, trace_basisT, smul_eq_mul]
   rw [Fintype.sum_option]
-  simp only [Option.casesOn'_none, Option.casesOn'_some, trace_bvec_none, trace_bvec_some, map_one, map_zero,
+  simp only [Option.casesOn'_none, trace_bvec_none, trace_bvec_some, map_one, map_zero,
     mul_one, mul_zero, Finset.sum_const_zero, add_zero]
 
 theorem main

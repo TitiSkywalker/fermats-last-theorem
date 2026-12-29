@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_forall_exists_res_eq_frameUnit_pow_smul_res_and_span_eq_top
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem proj_basicOpen_awayToSection_ratio (j i : Fin (N + 1)) :
         ∈ x.asHomogeneousIdeal.toIdeal.primeCompl := hxj
     have hgerm := congrArg (fun ψ => CommRingCat.Hom.hom ψ z)
       (ProjectiveSpectrum.Proj.awayToSection_germ 𝒜 (MvPolynomial.X j) x hxj)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hgerm
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at hgerm
     erw [hgerm]
     haveI : IsLocalHom (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom := isLocalHom_of_isIso _
     refine (isUnit_map_iff (Proj.stalkIso' 𝒜 x).toCommRingCatIso.inv.hom _).trans ?_
@@ -46,14 +52,14 @@ theorem proj_basicOpen_awayToSection_ratio (j i : Fin (N + 1)) :
     have hval : (HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr hxj') z).val
         = Localization.mk (MvPolynomial.X i)
             ⟨(MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) ^ 1, pow_mem hxj' 1⟩ := by
-      simp only [hz, ProjSpace.ratio, HomogeneousLocalization.Away.mk, HomogeneousLocalization.mapId,
+      simp only [ProjSpace.ratio, HomogeneousLocalization.Away.mk, HomogeneousLocalization.mapId,
         HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk]
       rfl
     rw [show Submonoid.powers_le.mpr hxj = Submonoid.powers_le.mpr hxj' from rfl, hval,
       Localization.mk_eq_mk', IsLocalization.AtPrime.isUnit_mk'_iff]
     exact Iff.rfl
   ext x
-  simp only [SetLike.mem_coe, Proj.basicOpen_mul, Proj.mem_basicOpen, Opens.mem_inf]
+  simp only [SetLike.mem_coe, Proj.basicOpen_mul, Opens.mem_inf]
   refine ⟨fun hx => ?_, fun ⟨hxj, hxi⟩ => ?_⟩
   · have hxj : x ∈ Proj.basicOpen 𝒜 (MvPolynomial.X j : MvPolynomial (Fin (N + 1)) A) :=
       Scheme.basicOpen_le _ _ hx

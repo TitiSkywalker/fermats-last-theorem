@@ -1,7 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.GroupTheory.Abelianization.Defs
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_periodDatum_apply_eq_of_surjective_of_forall_ker
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_exists_periodDatum_apply_eq_of_surjective_of_forall_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

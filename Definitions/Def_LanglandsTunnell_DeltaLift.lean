@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

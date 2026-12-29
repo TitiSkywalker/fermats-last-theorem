@@ -1,16 +1,21 @@
-import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Definitions.Def_CerednikDrinfeld_HeckeTower
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMCoarseModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_AlgFunctorConst
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Definitions.Def_CerednikDrinfeld_HeckeTower
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Definitions.Def_CerednikDrinfeld_QMRigidificationLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_Rigidification_pushPt_slack_nsmulPt_translate_section_eq_nsmulPt_pushPt_character_section_of_isTranslateBy
 
 set_option autoImplicit false
@@ -84,7 +89,7 @@ theorem nsmulPt_eq_pushPt (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) �
           ⟨(((k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ + ⟨(((1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
         apply Subtype.ext; push_cast; rfl
       have hone : A.act ⟨(((1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = 𝟙 A.A := by
-        have : (⟨(((1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ : ↥Λ) = ⟨1, by simpa using hΛℤ 1⟩ := by
+        have : (⟨(((1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ : ↥Λ) = ⟨1, hΛℤ 1⟩ := by
           apply Subtype.ext; push_cast; rfl
         rw [this, A.act_one]
       show A.L.mul t (nsmulPt A.L t k P) P = _

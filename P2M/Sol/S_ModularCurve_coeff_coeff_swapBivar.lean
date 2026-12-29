@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_PhiGen
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coeff_coeff_swapBivar
 
 open ModularCurve Polynomial
@@ -15,7 +21,7 @@ theorem coeff_swapInner (c : Polynomial ℤ) (j : ℕ) :
   show ((Polynomial.aeval (R := ℤ)
       (Polynomial.X : Polynomial (Polynomial ℤ))) c).coeff j = _
   induction c using Polynomial.induction_on' with
-  | add a b ha hb => simp only [map_add, Polynomial.coeff_add, ha, hb, map_add]
+  | add a b ha hb => simp only [map_add, Polynomial.coeff_add, ha, hb]
   | monomial m d =>
       simp only [Polynomial.aeval_monomial, Polynomial.coeff_monomial]
       rw [show (algebraMap ℤ (Polynomial (Polynomial ℤ))) d

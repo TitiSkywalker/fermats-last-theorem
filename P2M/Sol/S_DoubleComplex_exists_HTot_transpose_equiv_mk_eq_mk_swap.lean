@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
 
 set_option autoImplicit false
@@ -59,11 +65,11 @@ theorem solution
         (c ⟨(i.1.2, i.1.1), by have := i.2; dsimp only at this ⊢; omega⟩ : (transpose D).C i.1.1 i.1.2)
       map_add' := fun c c' => by
         funext i
-        simp only [Pi.add_apply]
+        simp only
         exact smul_add _ _ _
       map_smul' := fun r c => by
         funext i
-        simp only [Pi.smul_apply, RingHom.id_apply]
+        simp only [Pi.smul_apply]
         exact smul_comm _ _ _
       left_inv := fun c => by
         funext i
@@ -120,8 +126,7 @@ theorem solution
     | 0 => exact Submodule.map_bot _
     | n' + 1 =>
       ext y
-      simp only [HTotB, Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply,
-        LinearMap.mem_range]
+      simp only [HTotB, Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply]
       constructor
       · rintro ⟨x, ⟨c, hc⟩, rfl⟩
         refine ⟨T n' c, ?_⟩

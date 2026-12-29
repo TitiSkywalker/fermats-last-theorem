@@ -1,11 +1,16 @@
-import Definitions.Def_IharaGamma0Fin
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Data.ZMod.Units
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.RingTheory.Nilpotent.Basic
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_IharaGamma0Fin
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_gamma0Fin_hom_factor
 
 namespace Ihara
@@ -138,7 +143,7 @@ def hElt (t : Rˣ) : SL(2, R) :=
 
 theorem uElt_add (b b' : R) : uElt (b + b') = uElt b * uElt b' := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem vElt_add (c c' : R) : vElt (c + c') = vElt c * vElt c' := by
   ext i j
@@ -154,7 +159,7 @@ theorem vElt_zero : vElt (0 : R) = 1 := by
 
 theorem hElt_mul (s t : Rˣ) : hElt (s * t) = hElt s * hElt t := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem hElt_one : hElt (1 : Rˣ) = 1 := by
   ext i j
@@ -170,7 +175,7 @@ theorem hElt_inv_mul_uElt_mul_hElt (t : Rˣ) (b : R) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, uElt_coe, hElt_coe, inv_inv,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination h1
@@ -185,7 +190,7 @@ theorem hElt_mul_vElt_mul_hElt_inv (t : Rˣ) (c : R) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, vElt_coe, hElt_coe, inv_inv,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination h1
@@ -201,7 +206,7 @@ theorem uElt_mul_vElt (b c : R) (t : Rˣ) (ht : (t : R) = 1 + b * c) :
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, uElt_coe, vElt_coe, hElt_coe, inv_inv,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination -ht
   · linear_combination -b * htinv
@@ -223,7 +228,7 @@ theorem eq_vElt_mul_hElt_mul_uElt (g : SL(2, R)) (a : Rˣ)
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.SpecialLinearGroup.coe_mul, uElt_coe, vElt_coe, hElt_coe, inv_inv,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
+      Matrix.cons_val_one, Matrix.empty_val', Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination ha
   · linear_combination -((g : Matrix (Fin 2) (Fin 2) R) 0 1) * hainv
@@ -415,7 +420,7 @@ theorem uG_mul_apply_zero_zero (x : ZMod M) (g : Gamma0Fin N M) :
     ((uG N M x * g : Gamma0Fin N M) : SL(2, ZMod M)) 0 0 =
       (g : SL(2, ZMod M)) 0 0 + x * (g : SL(2, ZMod M)) 1 0 := by
   rw [Subgroup.coe_mul, uG_coe, Matrix.SpecialLinearGroup.coe_mul]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 omit [NeZero M] h2 h3 in
 theorem uG_mul_apply_one_zero (x : ZMod M) (g : Gamma0Fin N M) :
@@ -427,7 +432,7 @@ omit [NeZero M] h2 h3 in
 theorem uG_mul_apply_one_one (x : ZMod M) (g : Gamma0Fin N M) :
     ((uG N M x * g : Gamma0Fin N M) : SL(2, ZMod M)) 1 1 = (g : SL(2, ZMod M)) 1 1 := by
   rw [Subgroup.coe_mul, uG_coe, Matrix.SpecialLinearGroup.coe_mul]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 theorem map_eq_map_hG_of_isUnit (g : Gamma0Fin N M) (a : (ZMod M)ˣ)
     (ha : (g : SL(2, ZMod M)) 0 0 = a) : Φ g = Φ (hG N M a⁻¹) := by
@@ -485,7 +490,7 @@ theorem gamma0Fin_hom_factor :
     have := congrArg (ZMod.castHom hNM (ZMod N)) hdet
     rw [map_sub, map_mul, map_mul, castHom_apply_one_zero N M hNM g, mul_zero, sub_zero, map_one,
       mul_comm] at this
-    simpa [ZMod.unitsMap, Units.coe_map] using this
+    simpa [ZMod.unitsMap] using this
   rw [MonoidHom.comp_apply, hchar, ← map_inv, hχ, hΦ]
 
 end Factor

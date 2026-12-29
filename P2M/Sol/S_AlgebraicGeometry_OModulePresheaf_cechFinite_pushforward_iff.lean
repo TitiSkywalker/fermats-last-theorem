@@ -1,8 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cechFinite_iff_of_cochain_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_iff
 
 set_option autoImplicit false

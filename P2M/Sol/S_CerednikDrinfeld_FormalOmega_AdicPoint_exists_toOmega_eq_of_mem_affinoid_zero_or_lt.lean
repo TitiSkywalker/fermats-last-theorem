@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_exists_toOmega_eq_of_mem_affinoid_zero_or_lt
 
 set_option autoImplicit false
@@ -167,7 +173,7 @@ variable {B : Type} [CommRing B] {B' : Type} [CommRing B']
 theorem mem_span_vec_one_iff' (c : B) (w : Fin 2 → B) : w ∈ Submodule.span B {vec c 1} ↔ w 0 = c * w 1 := by
   rw [Submodule.mem_span_singleton]
   constructor
-  · rintro ⟨r, rfl⟩; simp [smul_vec, mul_comm]
+  · rintro ⟨r, rfl⟩; simp [mul_comm]
   · intro h; refine ⟨w 1, ?_⟩; rw [smul_vec, mul_one]; conv_rhs => rw [eq_vec w]; rw [h, mul_comm]
 
 end SpanVec
@@ -1072,7 +1078,7 @@ theorem isUnit_of_not_dvd' (hπ : Irreducible π) {a : 𝒪} (h : ¬ π ∣ a) :
   by_contra hu; exact h (ChainAux.dvd_of_not_isUnit hπ hu)
 
 theorem phi_vec (w : C) (a b : K) : phi w (vec a b) = algebraMap K C a - w * algebraMap K C b := by
-  simp [phi, vec_apply_zero, vec_apply_one]
+  simp [phi, vec_apply_one]
 
 theorem v_phi_le_one_of_mem_std (hF : IsAdicFrame π ϖ R) {w : C} (hw1 : Valued.v w ≤ 1) {u : Fin 2 → K}
     (hu : u ∈ stdLattice 𝒪 K) : Valued.v (phi w u) ≤ 1 := by

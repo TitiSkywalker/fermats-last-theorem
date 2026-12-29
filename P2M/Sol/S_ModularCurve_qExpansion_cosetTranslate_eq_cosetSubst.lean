@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Theorems.Thm_ModularCurve_hasSum_cosetSubst_coeff_mul_qParam_pow
-import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Theorems.Thm_ModularCurve_hasSum_cosetSubst_coeff_mul_qParam_pow
+public import Theorems.Thm_ModularCurve_laurent_qParam_coeff_unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ def cosetPt (a b d : ℕ) (ha : 0 < a) (hd : 0 < d) (τ : ℍ) : ℍ :=
 theorem cosetPt_im (a b d : ℕ) (ha : 0 < a) (hd : 0 < d) (τ : ℍ) :
     (cosetPt a b d ha hd τ).im = a * τ.im / d := by
   rw [← UpperHalfPlane.coe_im, coe_cosetPt, Complex.div_natCast_im]
-  simp [Complex.add_im, Complex.mul_im]
+  simp [Complex.add_im]
 
 theorem hasSum_laurent {h : ℝ} (hh : 0 < h) {F : ℍ → ℂ} (hper : Function.Periodic (F ∘ ofComplex) h)
     (hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F) (hbd : IsBoundedAtImInfty F) (τ : ℍ) :
@@ -68,7 +73,7 @@ theorem solution {N a b d : ℕ} (hN : N ≠ 0) (had : a * d = N)
       ((qExpansion N G : PowerSeries ℂ) : LaurentSeries ℂ)
         = ModularCurve.cosetSubst ζ a b ((qExpansion 1 F : PowerSeries ℂ) : LaurentSeries ℂ) := by
   have ha : 0 < a := Nat.pos_of_ne_zero (NeZero.ne a)
-  have hd : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; exact hN (by simpa using had.symm))
+  have hd : 0 < d := Nat.pos_of_ne_zero (by rintro rfl; exact hN (had.symm))
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
   have hGpt : ∀ τ : ℍ, G τ = F (cosetPt a b d ha hd τ) := fun τ => hG τ _ (coe_cosetPt a b d ha hd τ)
 
@@ -77,7 +82,7 @@ theorem solution {N a b d : ℕ} (hN : N ≠ 0) (had : a * d = N)
     have hz' : 0 < ((((a : ℂ) * z + b) / d)).im := by
       rw [Complex.div_natCast_im]
       apply div_pos _ (by exact_mod_cast hd)
-      simpa [Complex.add_im, Complex.mul_im] using mul_pos (by exact_mod_cast ha : (0:ℝ) < a) hz
+      simpa [Complex.mul_im] using mul_pos (by exact_mod_cast ha : (0:ℝ) < a) hz
     simp only [Function.comp_apply]
     rw [UpperHalfPlane.ofComplex_apply_of_im_pos hz, UpperHalfPlane.ofComplex_apply_of_im_pos hz', hGpt]
     rfl
@@ -110,7 +115,7 @@ theorem solution {N a b d : ℕ} (hN : N ≠ 0) (had : a * d = N)
       simp only [Set.mem_setOf_eq] at hz ⊢
       rw [Complex.div_natCast_im]
       apply div_pos _ (by exact_mod_cast hd)
-      simpa [Complex.add_im, Complex.mul_im] using mul_pos (by exact_mod_cast ha : (0:ℝ) < a) hz
+      simpa [Complex.add_im] using mul_pos (by exact_mod_cast ha : (0:ℝ) < a) hz
     refine (hFhol.comp haff hmaps).congr ?_
     intro z hz
     exact hGof z hz
@@ -137,8 +142,8 @@ theorem solution {N a b d : ℕ} (hN : N ≠ 0) (had : a * d = N)
   have h1 := hasSum_laurent one_pos hFper hFhol hFbd (cosetPt a b d ha hd τ)
   rw [coe_cosetPt] at h1
   have := ModularCurve.hasSum_cosetSubst_coeff_mul_qParam_pow hN had ζ hζ _ (τ : ℂ) _
-    (by simpa using h1)
-  simpa using this
+    (h1)
+  exact this
 
 end
 p2m_reactivate "P2MW.S_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst.ModularCurve P2MW.S_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst.ModularCurve.CosetTranslateAux"

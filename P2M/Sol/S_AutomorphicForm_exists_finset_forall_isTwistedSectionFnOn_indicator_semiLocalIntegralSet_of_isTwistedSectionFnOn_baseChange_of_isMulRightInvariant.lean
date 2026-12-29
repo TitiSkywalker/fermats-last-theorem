@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_isTwistedSectionFnOn_indicator_semiLocalIntegralSet_of_isTwistedSectionFnOn_baseChange_of_isMulRightInvariant
 
 set_option autoImplicit false
@@ -136,7 +142,7 @@ theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
     (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
   ext x
   simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
+    semiLocalIntegers]
 
 theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
     (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
@@ -333,7 +339,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
@@ -592,7 +598,7 @@ theorem integral_indicator_translate_eq_one (v : HeightOneSpectrum (𝓞 K))
   have hset : (fun t : Tv σ δ v => (t : Gsl K L v) * y) ⁻¹' semiLocalIntegralSet K L v =
       (fun t : Tv σ δ v => t * s⁻¹) ⁻¹' (Subtype.val ⁻¹' semiLocalIntegralSet K L v) := by
     ext t
-    simp only [Set.mem_preimage, Subgroup.coe_mul, Subgroup.coe_inv]
+    simp only [Set.mem_preimage, Subgroup.coe_inv]
     have e : (t : Gsl K L v) * y = (t : Gsl K L v) * (s : Gsl K L v)⁻¹ * ((s : Gsl K L v) * y) := by group
     rw [e]
     exact mul_mem_semiLocalIntegralSet_iff_right v hsy

@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_cechH1ToH1_bijective
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_cechH1ToH1_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 namespace AlgebraicCurve
 theorem cechH1ToH1_bijective {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]

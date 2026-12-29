@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_eq_tmul_mul_of_mul_self_eq_and_exists_isIdempotentElem_of_not_mem_semiLocalIntegers
 
 set_option autoImplicit false
@@ -155,7 +161,7 @@ theorem part_two
     · rw [Pi.single_eq_of_ne hww]; exact zero_mem _
   · intro h
     have := congrArg (fun z => bc K L v z w) h
-    simp only [AlgEquiv.apply_symm_apply, Pi.single_eq_same, map_zero, Pi.zero_apply] at this
+    simp only [AlgEquiv.apply_symm_apply, Pi.single_eq_same, Pi.zero_apply] at this
     exact one_ne_zero this
   · change (bc K L v).symm (Pi.single w 1) * (bc K L v).symm (Pi.single w 1) = (bc K L v).symm (Pi.single w 1)
     rw [← map_mul, ← Pi.single_mul, mul_one]

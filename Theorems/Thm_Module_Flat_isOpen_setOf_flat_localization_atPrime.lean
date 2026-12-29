@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_Flat_isOpen_setOf_flat_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Module.Flat.isOpen_setOf_flat_localization_atPrime
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B] [IsNoetherianRing A]

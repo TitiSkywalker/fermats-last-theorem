@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import P2M.Util
-import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_lineImage_classification
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import P2M.Util
+public import P2M.Sol.S_QuaternionAlgebra_IsMaximalOrder_lineImage_classification
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
 set_option autoImplicit false

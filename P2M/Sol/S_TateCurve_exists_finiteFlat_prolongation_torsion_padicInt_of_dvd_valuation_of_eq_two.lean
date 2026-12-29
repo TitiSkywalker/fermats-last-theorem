@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
-import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
-import Theorems.Thm_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
+public import Theorems.Thm_Padic_exists_complete_algClosed_isometry_algebraicClosure
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_isIntegral_of_smul_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_exists_finiteFlat_prolongation_torsion_padicInt_of_dvd_valuation_of_eq_two
 attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero
@@ -399,7 +403,7 @@ variable {K₂ : Type*} [NontriviallyNormedField K₂] [IsUltrametricDist K₂]
 theorem map_tsum_of_summable₂ {ι : Type*} (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {f : ι → K₁}
     (hf : Summable f) : σ (∑' i, f i) = ∑' i, σ (f i) := by
   have h := hf.hasSum.map σ hσ.continuous
-  simpa [Function.comp] using h.tsum_eq.symm
+  simpa using h.tsum_eq.symm
 
 theorem map_term₂ (σ : K₁ →+* K₂) (q : K₁) (c : ℕ → ℕ) (n : ℕ) :
     σ (term c q n) = term c (σ q) n := by
@@ -424,7 +428,7 @@ theorem map_a₆₂ (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {q : K₁} (hq
 
 theorem map_curve₂ (σ : K₁ →+* K₂) (hσ : Isometry ⇑σ) {q : K₁} (hq : ‖q‖₊ < 1) :
     (curve q).map σ = curve (σ q) := by
-  ext <;> simp [curve, WeierstrassCurve.map, map_a₄₂ σ hσ hq, map_a₆₂ σ hσ hq]
+  ext <;> simp [curve, map_a₄₂ σ hσ hq, map_a₆₂ σ hσ hq]
 
 theorem torsionBy_baseChange_bijective (p : ℕ) [Fact p.Prime] {n : ℕ} (hn : n ≠ 0)
     (qT : ℚ_[p]) (hqT0 : qT ≠ 0) (hqT1 : ‖qT‖₊ < 1)
@@ -786,7 +790,7 @@ theorem solution
       have key : g.ofConv = (ψ (e • (ψ.symm f).1 + c • (ψ.symm f).2, (ψ.symm f).2)).ofConv := by
         ext h
         rw [hgσ h, hψG σ e c hσζ.symm hση (ψ.symm f).1 (ψ.symm f).2 h]
-        simp only [Prod.mk.eta, ψ.apply_symm_apply]
+        simp only [ψ.apply_symm_apply]
       exact WithConv.ofConv_injective key
     show φ (ψ.symm g) = σ • (φ (ψ.symm f))
     rw [hg_eq, ψ.symm_apply_apply,

@@ -1,7 +1,13 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import P2M.Util
-import P2M.Sol.S_groupCohomology_theta1_apply_eq_zero_of_mem_unramified_of_mem_unramified
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_theta1_apply_eq_zero_of_mem_unramified_of_mem_unramified
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicClosure.Rat.isGalois WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] groupCohomology.locTotal₂S_apply groupCohomology.locTotal_apply groupCohomology.totalPairing_apply WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

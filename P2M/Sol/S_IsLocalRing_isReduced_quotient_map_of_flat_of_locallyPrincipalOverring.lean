@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isReduced_quotient_map_of_flat_of_locallyPrincipalOverring
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ omit [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing B] [Module.Finite A D₁]
 theorem tmul_one_mem_nonZeroDivisors (t : D₁) (ht : t ≠ 0) :
     ((1 : B) ⊗ₜ[A] t) ∈ nonZeroDivisors (B ⊗[A] D₁) := by
   have hinj : Function.Injective (LinearMap.mulRight A t) := fun a b hab => by
-    simpa [LinearMap.mulRight_apply, mul_left_injective₀ ht |>.eq_iff] using hab
+    simpa [mul_left_injective₀ ht |>.eq_iff] using hab
   have hflat := Module.Flat.lTensor_preserves_injective_linearMap (M := B) (LinearMap.mulRight A t) hinj
   rw [mem_nonZeroDivisors_iff_right]
   intro x hx
@@ -78,7 +84,7 @@ theorem tmul_one_mem_nonZeroDivisors (t : D₁) (ht : t ≠ 0) :
     intro y
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul b d => simp [LinearMap.lTensor_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+    | tmul b d => simp [Algebra.TensorProduct.tmul_mul_tmul]
     | add y z hy hz => rw [map_add, hy, hz, add_mul]
   apply hflat
   rw [hmap, hx, map_zero]

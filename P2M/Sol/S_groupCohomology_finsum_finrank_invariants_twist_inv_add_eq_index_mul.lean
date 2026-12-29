@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Theorems.Thm_ExtCitation_cycloChar_complexConjugation_eq_neg_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Theorems.Thm_ExtCitation_cycloChar_complexConjugation_eq_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finsum_finrank_invariants_twist_inv_add_eq_index_mul
 
 set_option autoImplicit false
@@ -18,6 +21,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module groupCohomology ExtCitation"
 open scoped Classical
@@ -237,7 +241,7 @@ lemma invariants_res_eq_ker {K : IntermediateField ℚ (AlgebraicClosure ℚ)} (
     (X : Rep.{0} (ZMod p) ↥K.fixingSubgroup) :
     (Rep.res D.subtype X).ρ.invariants = LinearMap.ker (X.ρ d - 1) := by
   ext v
-  simp only [mem_invariants, LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero]
+  simp only [LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero]
   constructor
   · intro h; exact h ⟨d, hd⟩
   · intro h g
@@ -254,7 +258,7 @@ lemma finrank_ker_add_one_add_finrank_ker_sub_one {k V : Type} [Field k] [AddCom
     rw [eq_bot_iff]
     rintro v ⟨h1, h2'⟩
     simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.add_apply,
-      Module.End.one_apply, sub_eq_zero] at h1 h2'
+      sub_eq_zero] at h1 h2'
     rw [h2', ← two_smul k] at h1
     exact (Submodule.mem_bot k).mpr ((smul_eq_zero.mp h1).resolve_left h2)
   have hsup : LinearMap.ker (T + 1) ⊔ LinearMap.ker (T - 1) = ⊤ := by
@@ -282,7 +286,7 @@ lemma coe_mem_fixingSubgroup_of_sq_eq_one (K L : IntermediateField ℚ (Algebrai
   haveI hN' : (L.fixingSubgroup.subgroupOf K.fixingSubgroup).Normal :=
     ⟨fun s hs g => by
       rw [Subgroup.mem_subgroupOf] at hs ⊢
-      simpa using hnorm g g.2 s hs⟩
+      exact hnorm g g.2 s hs⟩
   have hq2 : orderOf (QuotientGroup.mk (s := L.fixingSubgroup.subgroupOf K.fixingSubgroup) d) ∣ 2 :=
     orderOf_dvd_of_pow_eq_one (by rw [← QuotientGroup.mk_pow, hd, QuotientGroup.mk_one])
   have hqi : orderOf (QuotientGroup.mk (s := L.fixingSubgroup.subgroupOf K.fixingSubgroup) d) ∣

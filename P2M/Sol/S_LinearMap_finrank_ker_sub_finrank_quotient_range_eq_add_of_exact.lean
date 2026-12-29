@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_finrank_ker_sub_finrank_quotient_range_eq_add_of_exact
 
 set_option autoImplicit false
@@ -116,7 +122,7 @@ theorem solution
     · intro hy
       obtain ⟨y, rfl⟩ := (LinearMap.range d₂).mkQ_surjective c
       have hy' : g₂ y ∈ LinearMap.range d₃ := by
-        simpa [G₂, Submodule.mapQ_apply] using hy
+        simpa [G₂] using hy
       obtain ⟨z, hz⟩ := hy'
       obtain ⟨w, rfl⟩ := hf₂ z
       have hv : y - d₂ w ∈ LinearMap.range g₁ := by
@@ -128,13 +134,13 @@ theorem solution
       exact ⟨-w, by simp⟩
     · rintro ⟨c', rfl⟩
       obtain ⟨v, rfl⟩ := (LinearMap.range d₁).mkQ_surjective c'
-      simp [G₁, G₂, Submodule.mapQ_apply, hg.apply_apply_eq_zero]
+      simp [G₁, G₂, hg.apply_apply_eq_zero]
 
   have eG₂ : Function.Surjective G₂ := by
     intro c
     obtain ⟨z, rfl⟩ := (LinearMap.range d₃).mkQ_surjective c
     obtain ⟨y, rfl⟩ := hg₂ z
-    exact ⟨(LinearMap.range d₂).mkQ y, by simp [G₂, Submodule.mapQ_apply]⟩
+    exact ⟨(LinearMap.range d₂).mkQ y, by simp [G₂]⟩
 
   haveI iK₂ : FiniteDimensional k (LinearMap.ker d₂) := finiteDimensional_of_exact eK₂
   haveI iC₂ : FiniteDimensional k (B₂ ⧸ LinearMap.range d₂) := finiteDimensional_of_exact eC₂

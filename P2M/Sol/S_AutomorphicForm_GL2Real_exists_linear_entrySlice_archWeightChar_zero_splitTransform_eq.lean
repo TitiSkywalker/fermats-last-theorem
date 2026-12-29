@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_exists_abelInverse_linear_contDiff_eq_zero_of_le_integral_div_sqrt_sub_eq
-import Theorems.Thm_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.Topology.UniformSpace.Uniformizable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_exists_abelInverse_linear_contDiff_eq_zero_of_le_integral_div_sqrt_sub_eq
+public import Theorems.Thm_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Data.Real.StarOrdered
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.Topology.UniformSpace.Uniformizable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
 
 set_option autoImplicit false
@@ -24,22 +27,21 @@ private def rotMat (c s : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![c, s; -s, c]
 
 private theorem weightOne_rotMat_mul (c s : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     weightOne (rotMat c s * M) = (⟨c, s⟩ : ℂ) * weightOne M := by
-  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply] <;> ring
 
 private theorem weightOne_mul_rotMat (c s : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     weightOne (M * rotMat c s) = (⟨c, s⟩ : ℂ) * weightOne M := by
-  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply] <;> ring
 
 private theorem entryNormSq_rotMat_mul (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     entryNormSq (rotMat c s * M) = entryNormSq M := by
-  simp only [entryNormSq, rotMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+  simp only [entryNormSq, rotMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   linear_combination (M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2) * h
 
 private theorem entryNormSq_mul_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     entryNormSq (M * rotMat c s) = entryNormSq M := by
   simp only [entryNormSq, rotMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
   linear_combination (M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2) * h
 
 private theorem det_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : det (rotMat c s) = 1 := by
@@ -82,7 +84,7 @@ private theorem hasCompactSupport_comp_add_sq (χ : ℝ → ℂ) (R : ℝ) (hR :
   simp only [Function.mem_support, ne_eq] at hu
   by_contra h
   apply hu; apply hR
-  simp only [mem_Icc, not_and_or, not_le] at h
+  simp only [mem_Icc, not_and_or] at h
   have h' : |R - σ₀| + 1 < |u| := by
     rcases h with h | h
     · rw [abs_of_neg (show u < 0 by linarith [abs_nonneg (R - σ₀)])]; linarith
@@ -148,7 +150,7 @@ private theorem posA₁_sub_posA₂ (x d : ℝ) : posA₁ x d - posA₂ x d = x 
 
 private theorem posA₁_mul_posA₂ (hd : 0 ≤ d) : posA₁ x d * posA₂ x d = d := by
   have h : Real.sqrt (x ^ 2 + 4 * d) ^ 2 = x ^ 2 + 4 * d := Real.sq_sqrt (by positivity)
-  simp only [posA₁, posA₂]; nlinarith [h]
+  simp only [posA₁, posA₂]; linarith [h]
 
 private theorem abs_lt_sqrt_of_pos (hd : 0 < d) : |x| < Real.sqrt (x ^ 2 + 4 * d) := by
   rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (by positivity) (by linarith)
@@ -184,8 +186,8 @@ variable {x d : ℝ}
 private theorem negA₁_add_negA₂ (x d : ℝ) : negA₁ x d + negA₂ x d = x := by simp [negA₂]
 
 private theorem negA₁_mul_negA₂ (hd : d ≤ 0) : negA₁ x d * negA₂ x d = d := by
-  have h : Real.sqrt (x ^ 2 - 4 * d) ^ 2 = x ^ 2 - 4 * d := Real.sq_sqrt (by nlinarith [sq_nonneg x])
-  simp only [negA₁, negA₂]; nlinarith [h]
+  have h : Real.sqrt (x ^ 2 - 4 * d) ^ 2 = x ^ 2 - 4 * d := Real.sq_sqrt (by linarith [sq_nonneg x])
+  simp only [negA₁, negA₂]; linarith [h]
 
 private theorem abs_lt_sqrt_of_neg (hd : d < 0) : |x| < Real.sqrt (x ^ 2 - 4 * d) := by
   rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (by positivity) (by linarith)
@@ -416,7 +418,7 @@ private theorem contDiffAt_negA₁ (x d : ℝ) (hd : d < 0) :
   unfold negA₁
   have hin : ContDiffAt ℝ (⊤ : ℕ∞) (fun r : ℝ × ℝ => r.1 ^ 2 - 4 * r.2) (x, d) :=
     (contDiffAt_fst.pow 2).sub (contDiffAt_const.mul contDiffAt_snd)
-  have hne : x ^ 2 - 4 * d ≠ 0 := by nlinarith [sq_nonneg x]
+  have hne : x ^ 2 - 4 * d ≠ 0 := by linarith [sq_nonneg x]
   exact (contDiffAt_fst.add (hin.sqrt hne)).div_const 2
 
 omit H [NormedAddCommGroup P] [NormedSpace ℝ P] in
@@ -776,7 +778,7 @@ private theorem norm_le_sqrt_of_entryNormSq_le {M : Fin 2 → Fin 2 → ℝ} {R 
   have key : ∀ i j : Fin 2, M i j ^ 2 ≤ R := by
     simp only [Fin.forall_fin_two]
     refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;>
-      nlinarith [sq_nonneg (M 0 0), sq_nonneg (M 0 1), sq_nonneg (M 1 0), sq_nonneg (M 1 1)]
+      linarith [sq_nonneg (M 0 0), sq_nonneg (M 0 1), sq_nonneg (M 1 0), sq_nonneg (M 1 1)]
   rw [pi_norm_le_iff_of_nonneg hR]
   intro i
   rw [pi_norm_le_iff_of_nonneg hR]

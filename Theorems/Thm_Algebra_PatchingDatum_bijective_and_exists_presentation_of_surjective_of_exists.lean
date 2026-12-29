@@ -1,10 +1,15 @@
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.MvPowerSeries.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import P2M.Util
-import P2M.Sol.S_Algebra_PatchingDatum_bijective_and_exists_presentation_of_surjective_of_exists
+module
+public import Definitions.Def_Algebra_PatchingDatum
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import P2M.Util
+public import P2M.Sol.S_Algebra_PatchingDatum_bijective_and_exists_presentation_of_surjective_of_exists
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.PatchingDatum.bijective_and_exists_presentation_of_surjective_of_exists
     {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]

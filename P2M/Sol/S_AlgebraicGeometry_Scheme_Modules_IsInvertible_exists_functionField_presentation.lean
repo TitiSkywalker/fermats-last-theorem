@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_functionField_presentation
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem map_trivApp {V V' : W.toScheme.Opens} (i : V' ≤ V) (m : Γ(M, W.ι ''�
       = trivApp M W E V' ((M.presheaf.map (homOfLE (W.ι.image_mono i)).op).hom m) := by
   have hE := congrArg (fun f => f.hom (show Γ(M.restrict W.ι, V) from m))
     (E.hom.mapPresheaf.naturality (homOfLE i).op)
-  simp only [Scheme.Modules.mapPresheaf_app, AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp,
+  simp only [Scheme.Modules.mapPresheaf_app, AddMonoidHom.coe_comp,
     Function.comp_apply] at hE
   exact hE.symm
 

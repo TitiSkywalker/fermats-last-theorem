@@ -1,7 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_jDeg_heckeT_comm_flat
 
 set_option autoImplicit false
@@ -41,8 +47,7 @@ theorem seedSection_section (f : G' →* G) (K : Subgroup G)
   set e := Equiv.ofBijective _ ⟨comapQuotientMap_injective f K, hsurj⟩
   calc ((seedSection f K hsurj q : G) : G ⧸ K)
       = comapQuotientMap f K ((Quotient.out (e.symm q) : G') : G' ⧸ K.comap f) := rfl
-    _ = comapQuotientMap f K (e.symm q) := by
-        exact congrArg (comapQuotientMap f K) (Quotient.out_eq' (e.symm q))
+    _ = comapQuotientMap f K (e.symm q) := congrArg (comapQuotientMap f K) (Quotient.out_eq' (e.symm q))
     _ = q := e.apply_symm_apply q
 
 noncomputable def seedTransversal (f : G' →* G) (K : Subgroup G)
@@ -147,7 +152,7 @@ variable {M M' : ℕ} {H : Subgroup (ZMod M)ˣ} {H' : Subgroup (ZMod M')ˣ} {d �
 theorem comap_GammaHUpper_iotaDeg [NeZero d] (h : LevelLE M M' H H' d) (hℓd : Nat.Coprime ℓ d) :
     (GammaHUpper M H ℓ).comap (iotaDeg M M' H H' d h) = GammaHUpper M' H' ℓ := by
   ext γ
-  simp only [Subgroup.mem_comap, GammaHUpper, Subgroup.mem_subgroupOf, mem_Gamma0Upper]
+  simp only [Subgroup.mem_comap, GammaHUpper, mem_Gamma0Upper]
   show ((conjLowerMat d (γ : SL(2, ℤ)) (h.dvd_entry γ) : SL(2, ℤ)) 0 1 : ZMod ℓ) = 0
     ↔ ((γ : SL(2, ℤ)) 0 1 : ZMod ℓ) = 0
   rw [conjLowerMat_01, ZMod.intCast_zmod_eq_zero_iff_dvd, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -204,7 +209,7 @@ theorem subgroup_eq_top_of_elementary (H : Subgroup (Matrix.SpecialLinearGroup (
     have hc' : M'.1 1 0 ≠ 0 := by
       have : M'.1 1 0 = M.1 0 0 + M.1 1 0 := by
         rw [hM', Matrix.SpecialLinearGroup.coe_mul]
-        simp [E21, Matrix.mul_apply, Fin.sum_univ_two]
+        simp [E21, Matrix.mul_apply]
       rw [this, hc, add_zero]; exact ha
     have hmem : M' ∈ H := by
       rw [SL2_decomp_of_ne M' hc']
@@ -239,8 +244,7 @@ theorem quotientEquivProdOfLE_smul (K L : Subgroup G) (hKL : K ≤ L)
       = g⁻¹ • (Subgroup.quotientEquivProdOfLE hKL q).1 := by
   induction q using Quotient.inductionOn' with
   | h a =>
-    simp only [Subgroup.quotientEquivProdOfLE, Subgroup.quotientEquivProdOfLE'_apply,
-      Quotient.map'_mk'', id]
+    simp only [Subgroup.quotientEquivProdOfLE, Quotient.map'_mk'', id]
     rfl
 
 theorem diffElt_mem_aux (L : Subgroup G) (g : G) (p : G ⧸ L) :
@@ -268,9 +272,9 @@ theorem quotientEquivProdOfLE_smul_snd (K L : Subgroup G) (hKL : K ≤ L) (g : G
       Quotient.map'_mk'', id, hp]
   rw [h1]
   simp only [Subgroup.quotientEquivProdOfLE, Subgroup.quotientEquivProdOfLE'_apply,
-    MulAction.Quotient.smul_mk, Quotient.map'_mk'', id, smul_eq_mul]
+    MulAction.Quotient.smul_mk, Quotient.map'_mk'', smul_eq_mul]
   refine congrArg Quotient.mk'' (Subtype.ext ?_)
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv, diffElt_coe, _root_.mul_inv_rev, inv_inv]
+  simp only [Subgroup.coe_mul, Subgroup.coe_inv, diffElt_coe, inv_inv]
   have hL : (Quotient.mk'' (g⁻¹ * a) : G ⧸ L) = g⁻¹ • p := by
     rw [hp, ← smul_eq_mul]; exact (MulAction.Quotient.smul_mk (H := L) g⁻¹ a).symm
   rw [hL, ← hp]
@@ -306,8 +310,7 @@ theorem transfer_transitive {G : Type*} [Group G] {C : Type*} [CommGroup C]
   simp only [ψ', MonoidHom.comp_apply, MulEquiv.toMonoidHom_eq_coe, MonoidHom.coe_coe]
   congr 1
   refine Subtype.ext ?_
-  simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv,
-    _root_.mul_inv_rev]
+  simp only [Subgroup.subgroupOfEquivOfLe_apply_coe, Subgroup.coe_mul, Subgroup.coe_inv]
   group
 
 section DejT
@@ -351,13 +354,13 @@ theorem conjL_mem_range_iotaDeg_iff_proved [NeZero d] [NeZero M'] [NeZero ℓ]
     have hE : ∀ i j, (conjLowerMat d Y hdY : SL(2, ℤ)) i j
         = (conjUpperMat ℓ X hbX0 : SL(2, ℤ)) i j := fun i j => by rw [hXY]
     have h01 : Y 0 1 * d = X 0 1 / ℓ := by
-      have := hE 0 1; simpa [conjLowerMat, conjUpperMat, Matrix.of_apply] using this
+      have := hE 0 1; simpa [conjUpperMat, Matrix.of_apply] using this
     have h10 : Y 1 0 / d = X 1 0 * ℓ := by
-      have := hE 1 0; simpa [conjLowerMat, conjUpperMat, Matrix.of_apply] using this
+      have := hE 1 0; simpa [conjLowerMat, Matrix.of_apply] using this
     have h00 : Y 0 0 = X 0 0 := by
-      have := hE 0 0; simpa [conjLowerMat, conjUpperMat, Matrix.of_apply] using this
+      have := hE 0 0; simpa [conjLowerMat, conjUpperMat] using this
     have h11 : Y 1 1 = X 1 1 := by
-      have := hE 1 1; simpa [conjLowerMat, conjUpperMat, Matrix.of_apply] using this
+      have := hE 1 1; simpa [conjLowerMat, Matrix.of_apply] using this
     have hbXexact : X 0 1 = ℓ * (Y 0 1 * d) := by
       rw [h01]; exact (Int.mul_ediv_cancel' hbX0).symm
     have hdbX : (d : ℤ) ∣ X 0 1 := ⟨ℓ * Y 0 1, by rw [hbXexact]; ring⟩
@@ -384,7 +387,7 @@ theorem conjL_mem_range_iotaDeg_iff_proved [NeZero d] [NeZero M'] [NeZero ℓ]
       refine ⟨hδ0, ?_⟩
       have : gamma0Units M' ⟨conjUpperMat d X hdbX, hδ0⟩ = gamma0Units M' ⟨Y, hY0⟩ := by
         ext
-        simp [gamma0Units, Gamma0Map, conjUpperMat, Matrix.of_apply, h11]
+        simp [Gamma0Map, conjUpperMat, Matrix.of_apply, h11]
       rw [this]; exact hYH
     refine ⟨⟨conjUpperMat d X hdbX, hδmem⟩, ?_⟩
 
@@ -394,7 +397,7 @@ theorem conjL_mem_range_iotaDeg_iff_proved [NeZero d] [NeZero M'] [NeZero ℓ]
     apply Matrix.SpecialLinearGroup.ext
     intro i j
     fin_cases i <;> fin_cases j <;>
-      simp [conjLowerMat, conjUpperMat, Matrix.of_apply, Int.ediv_mul_cancel hdbX]
+      simp [conjLowerMat, conjUpperMat, Int.ediv_mul_cancel hdbX]
     exact Int.mul_ediv_cancel _ (by exact_mod_cast (NeZero.ne d : d ≠ 0))
   ·
     rintro ⟨γ', hγ'⟩
@@ -470,7 +473,7 @@ theorem redq_Gamma_surjective (n ℓ : ℕ) (hq : ℓ.Prime) (hqn : ¬ ℓ ∣ n
   apply subgroup_eq_top_of_elementary
   · intro x
     let s : ℤ := ((((n : ℕ) : ZMod ℓ))⁻¹ * x).val
-    let γsl : SL(2, ℤ) := ⟨!![1, (n : ℤ) * s; 0, 1], by simp [Matrix.det_fin_two_of]⟩
+    let γsl : SL(2, ℤ) := ⟨!![1, (n : ℤ) * s; 0, 1], by simp⟩
     have hγ : γsl ∈ Gamma n := by
       rw [Gamma_mem]
       refine ⟨?_, ?_, ?_, ?_⟩
@@ -488,7 +491,7 @@ theorem redq_Gamma_surjective (n ℓ : ℕ) (hq : ℓ.Prime) (hqn : ¬ ℓ ∣ n
       simp [γsl, s, E12, mul_inv_cancel_left₀ hn']
   · intro y
     let t : ℤ := ((((n : ℕ) : ZMod ℓ))⁻¹ * y).val
-    let γsl : SL(2, ℤ) := ⟨!![1, 0; (n : ℤ) * t, 1], by simp [Matrix.det_fin_two_of]⟩
+    let γsl : SL(2, ℤ) := ⟨!![1, 0; (n : ℤ) * t, 1], by simp⟩
     have hγ : γsl ∈ Gamma n := by
       rw [Gamma_mem]
       refine ⟨?_, ?_, ?_, ?_⟩

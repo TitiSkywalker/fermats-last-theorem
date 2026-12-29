@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_MvPowerSeries_subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_hom_toPowerSeries_eq_add_sum_smul_of_mul_eq_zero
 
 set_option autoImplicit false
@@ -148,7 +153,7 @@ theorem coeff_inl_app_Xl {T : Fin n → MvPowerSeries (Fin n) R}
     coeff (Finsupp.single (Sum.inl j) 1) (app T (Xl n R) k) = coeff (Finsupp.single j 1) (T k) := by
   classical
   rw [app_apply, MvFormalGroup.coeff_single_subst (constantCoeff_Xl (R := R))]
-  simp only [Xl, coeff_index_single_X, Sum.inl.injEq, mul_ite, mul_one, mul_zero]
+  simp only [coeff_index_single_X, Sum.inl.injEq, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq]
   simp
 
@@ -171,7 +176,7 @@ theorem coeff_inr_app_Xr {T : Fin n → MvPowerSeries (Fin n) R}
     coeff (Finsupp.single (Sum.inr j) 1) (app T (Xr n R) k) = coeff (Finsupp.single j 1) (T k) := by
   classical
   rw [app_apply, MvFormalGroup.coeff_single_subst (constantCoeff_Xr (R := R))]
-  simp only [Xr, coeff_index_single_X, Sum.inr.injEq, mul_ite, mul_one, mul_zero]
+  simp only [Xr, coeff_index_single_X, Sum.inr.injEq, mul_ite, mul_zero]
   rw [Finset.sum_ite_eq]
   simp
 
@@ -365,7 +370,7 @@ theorem constantCoeff_PsiT (i : Fin d) : constantCoeff (PsiT j η i) = 0 := by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_smul, coeff_zero_eq_constantCoeff_apply, hη, mul_zero]
 
 theorem PsiT_eq : PsiT j η = fun i => X i + ∑ k, j k • (fun i k => -η k i) i k := by
-  funext i; simp [PsiT, PhiT, sub_eq_add_neg, Finset.sum_neg_distrib]
+  funext i; simp [PsiT, PhiT, sub_eq_add_neg]
 
 theorem PhiT_eq : PhiT j η = fun i => X i + ∑ k, j k • (fun i k => η k i) i k := rfl
 
@@ -395,7 +400,7 @@ theorem subst_PsiT_PhiT (i : Fin d) : subst (PsiT j η) (PhiT j η i) = X i := b
   rw [PsiT_eq]
   simp only [smul_subst_pert j hj (fun i => (X i : MvPowerSeries (Fin d) R)) (fun _ => constantCoeff_X _) _ _ _]
   have : (fun s : Fin d => (X s : MvPowerSeries (Fin d) R)) = X := rfl
-  simp only [this, subst_self, id_eq, smul_neg, Finset.sum_neg_distrib]
+  simp only [subst_self, id_eq, smul_neg, Finset.sum_neg_distrib]
   abel
 
 theorem transport_isComm (F : MvFormalGroup d R) [F.IsComm] (Φ Ψ : Fin d → MvPowerSeries (Fin d) R)
@@ -481,7 +486,7 @@ theorem solution
       intro m
       rw [TSQ.lawApp_apply, hfam, MvPowerSeries.subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv j hj _ _ (fun _ => constantCoeff_X _) _]
       have : (fun s : Fin d ⊕ Fin d => (X s : MvPowerSeries (Fin d ⊕ Fin d) R)) = X := rfl
-      simp only [this, subst_self, id_eq, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
+      simp only [subst_self, id_eq, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
 
     have hS : HasSubst (TSQ.lawApp F.toPowerSeries (TSQ.app (TSQ.PhiT j η) (TSQ.Xl d R)) (TSQ.app (TSQ.PhiT j η) (TSQ.Xr d R))) :=
       hasSubst_of_constantCoeff_zero hW0

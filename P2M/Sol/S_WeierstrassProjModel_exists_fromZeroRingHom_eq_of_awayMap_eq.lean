@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_fromZeroRingHom_eq_of_awayMap_eq
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ lemma eq_zero_of_mk_X_succ_mul_eq_zero (j : Fin 2) {a : ProjModelRingCR V}
   rw [mk_eq_zero_iff, ← Polynomial.modByMonic_eq_zero_iff_dvd (g_monic V)]
   refine Polynomial.ext fun i ↦ ?_
   have hi := congrArg (fun p ↦ Polynomial.coeff p i) h
-  simp only [Polynomial.coeff_smul, Polynomial.coeff_zero, smul_eq_mul] at hi
+  simp only [Polynomial.coeff_smul, Polynomial.coeff_zero] at hi
   rw [Polynomial.coeff_zero]
   exact (isRegular_X (R := R) (n := j)).left (hi.trans (mul_zero _).symm)
 
@@ -133,7 +139,7 @@ lemma exists_eq_mul_of_eq {m n : ℕ} (α β : ProjModelRingCR V)
   let c : Polynomial (MvPolynomial (Fin 2) R) :=
     ⟨.ofCoeff (p₀.toFinsupp.coeff.mapRange (fun a ↦ a.divMonomial (Finsupp.single 0 n)) (zero_divMonomial _))⟩
   have hc : ∀ i, c.coeff i = (p₀.coeff i).divMonomial (Finsupp.single 0 n) := fun i ↦ by
-    simp only [c, Polynomial.coeff_ofFinsupp, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.mapRange_apply]; rfl
+    simp only [c, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.mapRange_apply]; rfl
   have keyi : ∀ i, X 1 ^ m * p₀.coeff i = X 0 ^ n * q₀.coeff i := fun i ↦ by
     have := congrArg (fun p ↦ Polynomial.coeff p i) key
     simpa only [Polynomial.coeff_smul, smul_eq_mul] using this

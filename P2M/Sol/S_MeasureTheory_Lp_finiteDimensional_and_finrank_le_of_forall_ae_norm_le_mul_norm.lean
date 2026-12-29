@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Lp_finiteDimensional_and_finrank_le_of_forall_ae_norm_le_mul_norm
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem card_le_of_orthonormal [IsFiniteMeasure μ] (C : ℝ) {m : ℕ} (e : Fin
       ae_all_iff.mpr fun i => Lp.coeFn_smul (u k i) (e i)] with x hx hsum hsmul
     rw [hnorm] at hx
     rw [hsum] at hx
-    simp only [hsmul, Pi.smul_apply, smul_eq_mul] at hx
+    simp only [hsmul, smul_eq_mul] at hx
     exact hx
 
   have hall : ∀ᵐ x ∂μ, ∀ c : EuclideanSpace 𝕜 (Fin m), ‖∑ i, c i * (e i : X → 𝕜) x‖ ≤ C * ‖c‖ := by
@@ -73,7 +79,7 @@ theorem card_le_of_orthonormal [IsFiniteMeasure μ] (C : ℝ) {m : ℕ} (e : Fin
     filter_upwards [hall] with x hx
     let c : EuclideanSpace 𝕜 (Fin m) := WithLp.toLp 2 fun i => conj ((e i : X → 𝕜) x)
     have hcx : ∑ i, c i * (e i : X → 𝕜) x = ((s x : ℝ) : 𝕜) := by
-      simp only [hs_def, c]
+      simp only [hs_def]
       push_cast
       refine Finset.sum_congr rfl fun i _ => ?_
       exact RCLike.conj_mul _

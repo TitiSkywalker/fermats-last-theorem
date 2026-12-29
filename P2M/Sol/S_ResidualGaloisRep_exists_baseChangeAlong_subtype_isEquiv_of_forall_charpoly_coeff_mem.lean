@@ -1,18 +1,23 @@
-import Mathlib.RingTheory.LittleWedderburn
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.Finiteness.Cardinality
-import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Algebra.Field.Subfield.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.FieldTheory.Minpoly.Field
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
-import P2M.Util
+module
+public import Mathlib.RingTheory.LittleWedderburn
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Theorems.Thm_ResidualGaloisRep_isEquiv_of_isAbsolutelyIrreducible_of_charpoly_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_baseChangeAlong_subtype_isEquiv_of_forall_charpoly_coeff_mem
 
 set_option autoImplicit false
@@ -224,9 +229,9 @@ theorem exists_basis_entries_mem (S : Submonoid M₂) (htr : ∀ s ∈ S, trace 
   let B : Module.Basis (Fin 2) k (Fin 2 → k) :=
     basisOfLinearIndependentOfCardEqFinrank hli (by simp)
   have hB0 : B 0 = v₁ := by
-    simp [B, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [B]
   have hB1 : B 1 = w₂ := by
-    simp [B, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [B]
 
   let m : M₂ → M₂ := fun x => LinearMap.toMatrix B B (Matrix.toLin' x)
   have hm_apply : ∀ x i j, m x i j = B.repr (x *ᵥ B j) i := fun x i j => by
@@ -323,7 +328,7 @@ theorem end_eq_zero_of_forall_trace_mul_eq_zero
   have h := hX ((LinearMap.toMatrix b b).symm (Matrix.single j i 1))
   rw [trace_eq_matrix_trace k b, Module.End.mul_eq_comp, LinearMap.toMatrix_comp b b b,
     LinearEquiv.apply_symm_apply, Matrix.trace_single_mul, one_smul] at h
-  simpa using h
+  exact h
 
 theorem span_range_eq_top_of_trace_eq (ρ₁ ρ₂ : ResidualGaloisRep k)
     (htr : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
@@ -375,10 +380,10 @@ theorem span_range_eq_top_of_trace_eq (ρ₁ ρ₂ : ResidualGaloisRep k)
       rw [mul_smul_comm, map_smul, smul_eq_mul]
     rw [this, hsum1, mul_zero, map_zero]
   have hall : (trace k ρ₂.V).comp (LinearMap.mulRight k X₂) = 0 :=
-    LinearMap.ext_on hspan (fun Y hY => by simpa using hvan ⟨Y, hY⟩)
+    LinearMap.ext_on hspan (fun Y hY => hvan ⟨Y, hY⟩)
   have hX₂0 : X₂ = 0 := by
     refine end_eq_zero_of_forall_trace_mul_eq_zero X₂ (fun Y => ?_)
-    simpa using DFunLike.congr_fun hall Y
+    exact DFunLike.congr_fun hall Y
   have hb0 : ∑ w, c w • b w = 0 := by
     have hbw : ∀ w : t, b w = (w : Module.End k ρ₂.V) := fun w => Module.Basis.mk_apply hli _ w
     calc ∑ w, c w • b w = ∑ w, c w • (w : Module.End k ρ₂.V) :=
@@ -453,7 +458,7 @@ theorem residual_descent (k₀ : Subfield k) [Finite k₀]
         Set.range ⇑ρbar.ρ := by
     ext s
     simp only [S, MonoidHom.coe_mrange, Set.mem_range, MonoidHom.coe_comp, Function.comp_apply,
-      Set.mem_image, exists_exists_eq_and, hφ]
+      Set.mem_image, exists_exists_eq_and]
     rfl
   have hSmem : ∀ σ, LinearMap.toMatrix b b (ρbar.ρ σ) ∈ S := fun σ => ⟨σ, rfl⟩
   have hfin : (S : Set (Matrix (Fin 2) (Fin 2) k)).Finite := by

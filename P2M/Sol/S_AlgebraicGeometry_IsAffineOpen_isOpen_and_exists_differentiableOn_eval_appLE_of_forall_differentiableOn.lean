@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsAffineOpen_isOpen_and_exists_differentiableOn_eval_appLE_of_forall_differentiableOn
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem val_fromSpec {M : Scheme.{0}} {U : M.Opens} (hU : IsAffineOpen U)
       (Spec.map (CommRingCat.ofHom σ)).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ h =
       (Spec.map (CommRingCat.ofHom σ)).appTop := by
     rw [Scheme.Hom.map_appLE]
-    simp [Scheme.Hom.appLE, Scheme.Hom.appTop]
+    simp [Scheme.Hom.appLE]
   have key : (((Scheme.ΓSpecIso (M.presheaf.obj (op U))).inv ≫
       (Spec (M.presheaf.obj (op U))).presheaf.map (eqToHom hU.fromSpec_preimage_self).op) ≫
         (Spec.map (CommRingCat.ofHom σ)).appLE (hU.fromSpec ⁻¹ᵁ U) ⊤ h) ≫ (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom =
@@ -36,7 +42,7 @@ theorem val_fromSpec {M : Scheme.{0}} {U : M.Opens} (hU : IsAffineOpen U)
     rw [← Category.assoc ((Spec (M.presheaf.obj (op U))).presheaf.map _), e1, Scheme.ΓSpecIso_naturality]
     erw [Iso.inv_hom_id_assoc]
   have := congrFun (congrArg (fun k => (CommRingCat.Hom.hom k : _ → _)) key) a
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
   exact this
 
 theorem top_le_preimage_basicOpen_iff {M : Scheme.{0}} {U : M.Opens} (hU : IsAffineOpen U)

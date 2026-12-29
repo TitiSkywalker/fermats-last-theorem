@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_formalBaseChange_twist_rpow_absNorm_agreesAwayFromFinite
+module
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_formalBaseChange_twist_rpow_absNorm_agreesAwayFromFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] LanglandsTunnell.bcWeight_apply
 
 set_option autoImplicit false

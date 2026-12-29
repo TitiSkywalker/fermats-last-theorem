@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_heckeT_iDeg_q_eq_smul
 
 set_option autoImplicit false
@@ -26,9 +32,9 @@ theorem coe_slip (q : Quotient (QuotientGroup.rightRel S₂)) (γ : Γ) :
 
 theorem cls_rep_mul (x δ : Γ) : cls S₂ (rep S₂ (cls S₂ x) * δ) = cls S₂ (x * δ) := by
   apply Quotient.sound'
-  have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ x)) x := Quotient.exact' (by simp [rep, cls])
+  have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ x)) x := Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 noncomputable def mulRight (γ : Γ) : Quotient (QuotientGroup.rightRel S₂) ≃ Quotient (QuotientGroup.rightRel S₂) where
   toFun := Quotient.map' (· * γ) fun x y h => by
@@ -57,7 +63,7 @@ theorem secL_spec (p : Γ ⧸ S₂) : (QuotientGroup.mk (secL S₂ p) : Γ ⧸ S
     have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ g⁻¹)) g⁻¹ := Quotient.exact' (by simp [rep, cls])
     rw [QuotientGroup.rightRel_apply] at h
     rw [QuotientGroup.eq, inv_inv]
-    simpa [mul_assoc] using S₂.inv_mem h
+    simpa using S₂.inv_mem h
 
 theorem toRight_inv_smul (γ : Γ) (p : Γ ⧸ S₂) :
     toRight S₂ (γ⁻¹ • p) = cls S₂ (rep S₂ (toRight S₂ p) * γ) := by
@@ -139,7 +145,7 @@ namespace IharaMintIdx
 theorem mul_inv_apply_01 (x y : SL(2, ℤ)) : (x * y⁻¹) 0 1 = -(x 0 0 * y 0 1) + x 0 1 * y 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
     Matrix.mul_apply, Fin.sum_univ_two]
-  simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one,
+  simp only [Fin.isValue, Matrix.of_apply, Matrix.empty_val', Matrix.cons_val_fin_one,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
@@ -234,7 +240,7 @@ theorem coe_iotaDeg_one_impl [NeZero (N * q)]
     ((iotaDeg N (N * q) ⊤ ⊤ 1 h₁ γ : ↥(GammaH N ⊤)) : SL(2, ℤ)) = (γ : SL(2, ℤ)) := by
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [iotaDeg, conjLowerMat, Matrix.of_apply, Fin.isValue]
+    simp [iotaDeg, conjLowerMat, Matrix.of_apply]
 
 theorem coe_iotaDeg_q_conjL_impl [NeZero (N * q)]
     (hq : LevelLE N (N * q) (⊤ : Subgroup (ZMod N)ˣ) (⊤ : Subgroup (ZMod (N * q))ˣ) q)
@@ -250,7 +256,7 @@ theorem coe_iotaDeg_q_conjL_impl [NeZero (N * q)]
       = ((s : ↥(GammaH (N * q) ⊤)) : SL(2, ℤ)) 1 0 := Int.mul_ediv_cancel _ hq0
   refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [iotaDeg, conjL, conjLowerMat, conjUpperMat, Matrix.of_apply, Fin.isValue, h01, h10]
+    simp [iotaDeg, conjL, conjLowerMat, conjUpperMat, Fin.isValue, h01, h10]
 
 theorem iotaDeg_q_conjL_eq_iotaDeg_one_impl [NeZero (N * q)]
     (h₁ : LevelLE N (N * q) (⊤ : Subgroup (ZMod N)ˣ) (⊤ : Subgroup (ZMod (N * q))ˣ) 1)

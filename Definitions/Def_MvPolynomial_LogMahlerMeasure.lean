@@ -1,7 +1,13 @@
-import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.MeasureTheory.Integral.TorusIntegral
-import Mathlib.Topology.Algebra.MvPolynomial
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+public import Mathlib.Analysis.Polynomial.MahlerMeasure
+public import Mathlib.MeasureTheory.Integral.TorusIntegral
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Algebra.MvPolynomial.Equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +26,7 @@ theorem measurableSet_torusBox : MeasurableSet (torusBox n) :=
 
 @[simp]
 theorem volume_torusBox : volume (torusBox n) = ENNReal.ofReal (2 * π) ^ n := by
-  simp [torusBox, volume_pi_pi, Real.volume_Ioc]
+  simp [torusBox, volume_pi_pi]
 
 theorem volume_torusBox_toReal : (volume (torusBox n)).toReal = (2 * π) ^ n := by
   rw [volume_torusBox, ENNReal.toReal_pow, ENNReal.toReal_ofReal two_pi_pos.le]
@@ -78,7 +84,7 @@ theorem norm_eval_circleMap_le_sum_norm_coeff (P : MvPolynomial (Fin n) ℂ) (θ
     ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ ≤ ∑ m ∈ P.support, ‖coeff m P‖ := by
   rw [eval_eq]
   refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun m _ ↦ ?_))
-  simp [norm_prod, norm_pow]
+  simp [norm_prod]
 
 @[simp]
 theorem logMahlerMeasure_zero : (0 : MvPolynomial (Fin n) ℂ).logMahlerMeasure = 0 := by

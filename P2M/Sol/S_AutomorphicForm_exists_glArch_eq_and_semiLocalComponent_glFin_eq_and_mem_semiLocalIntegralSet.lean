@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_glArch_eq_and_semiLocalComponent_glFin_eq_and_mem_semiLocalIntegralSet
 
 set_option autoImplicit false
@@ -88,10 +94,10 @@ theorem solution
     ext i j
     apply Prod.ext
     · have := congr_fun (congr_fun h1 i) j
-      simpa [Matrix.map_apply, hπa, AdelicLevel.adeleArch_apply] using this
+      simpa [hπa, AdelicLevel.adeleArch_apply] using this
     · refine Subtype.ext (funext fun w => ?_)
       have := congr_fun (congr_fun (h2 w) i) j
-      simp [Matrix.map_apply, hπw, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply] at this
+      simp [Matrix.map_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply] at this
       exact this
   have hMa : M.map πa = (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) := by
     ext i j; rfl

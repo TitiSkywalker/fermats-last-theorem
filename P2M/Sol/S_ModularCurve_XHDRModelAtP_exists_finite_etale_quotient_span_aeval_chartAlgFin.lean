@@ -1,28 +1,23 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_ModularUnit
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_pair_gammaH
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_span_iff_of_valuationSubring_pair
-import Theorems.Thm_ModularCurve_XHDRLevel_isReduced_chartAlgFin_quotient_and_chartAlgInf_quotient_span_natCast_gammaH
-import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
-import Theorems.Thm_GaloisRep_isFractionRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_forall_finite_quotient_span_aeval_and_finrank_le_chartAlgFin
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_forall_isUnramifiedAt_polynomial_of_aeval_notMem_chartAlgFin
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_avoid_forall_formallyUnramified_quotient_quotient_span_aeval_chartAlgFin
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_modularUnit_mem_and_inv_mem_and_div_mem_of_valuationSubring_pair_chartAlgFin
-import Theorems.Thm_ModularCurve_finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_ModularUnit
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_XHDRLevel_exists_valuationSubring_pair_gammaH
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_mem_minimalPrimes_span_iff_of_valuationSubring_pair
+public import Theorems.Thm_ModularCurve_XHDRLevel_isReduced_chartAlgFin_quotient_and_chartAlgInf_quotient_span_natCast_gammaH
+public import Theorems.Thm_Algebra_exists_etale_localizationAway_of_forall_isEtaleAt
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_forall_finite_quotient_span_aeval_and_finrank_le_chartAlgFin
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_forall_isUnramifiedAt_polynomial_of_aeval_notMem_chartAlgFin
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_avoid_forall_formallyUnramified_quotient_quotient_span_aeval_chartAlgFin
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_modularUnit_mem_and_inv_mem_and_div_mem_of_valuationSubring_pair_chartAlgFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_finite_etale_quotient_span_aeval_chartAlgFin
 attribute [-instance] AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -647,7 +642,7 @@ private theorem isTorsionFree_of_natCast_torsionFree (M : Type*) [AddCommGroup M
   obtain ⟨n, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hr (irreducible_natCast_R q)
   have hqn : ((q : ℕ) : R q) ^ n • m = 0 := by
     have := congrArg (fun z => ((u⁻¹ : (R q)ˣ) : R q) • z) hrm
-    simpa [smul_smul, ← mul_assoc] using this
+    simpa [smul_smul] using this
   exact eq_zero_of_pow_natCast_smul_eq_zero q M h n m hqn
 
 private theorem flat_of_natCast_smul_torsionFree (M : Type*) [AddCommGroup M] [Module (R q) M]
@@ -1125,7 +1120,7 @@ theorem solution
     rw [mul_comm, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ hp0F), one_mul]
   fin_cases i
   ·
-    simp only [Fin.isValue, Fin.zero_eta, Matrix.cons_val_zero, sub_zero, Matrix.cons_val_one, Matrix.head_cons] at huW hu'W hgW
+    simp only [Fin.zero_eta, Matrix.cons_val_zero, sub_zero, Matrix.cons_val_one, Matrix.head_cons] at huW hu'W hgW
     rcases hvu with hvu | hvu
     · refine N2Body.mainCore p M H hpM hpM2 hHp hj 𝔛 v hv W₀ W₁ h1 h2 h3 h5 (hvu ▸ huW) ?_ (fun g hg hg0 => hvu ▸ (hgW g hg hg0).1)
       refine hvnon 1 ?_
@@ -1134,7 +1129,7 @@ theorem solution
       refine hvnon 0 ?_
       rw [hvu, hinv2]; exact huW.2
   ·
-    simp only [Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.head_cons, sub_self, Matrix.cons_val_zero] at huW hu'W hgW
+    simp only [Fin.isValue, Fin.mk_one, Matrix.cons_val_one, sub_self, Matrix.cons_val_zero] at huW hu'W hgW
     rcases hvu with hvu | hvu
     · refine N2Body.mainCore p M H hpM hpM2 hHp hj 𝔛 v hv W₁ W₀ hswap1 hswap2 h3.symm hswap5 (hvu ▸ huW) ?_ (fun g hg hg0 => hvu ▸ (hgW g hg hg0).1)
       refine hvnon 0 ?_

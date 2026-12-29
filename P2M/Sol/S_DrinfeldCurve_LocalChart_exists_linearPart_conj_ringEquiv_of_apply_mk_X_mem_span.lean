@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DrinfeldCurve_LocalChart_exists_linearPart_conj_ringEquiv_of_apply_mk_X_mem_span
 
 set_option autoImplicit false
@@ -101,7 +106,7 @@ theorem exists_rel (s : MvPowerSeries (Fin 2) W ⧸ Ideal.span {g}) (hs : s ∈ 
   obtain ⟨φ, hφ, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hs
   refine ⟨![MvPowerSeries.coeff (Finsupp.single 0 1) φ, MvPowerSeries.coeff (Finsupp.single 1 1) φ], ?_⟩
   rw [Rel, JJ_sq_eq_map, ← map_sub]
-  exact Ideal.mem_map_of_mem _ (by simpa using sub_lin_mem_sq φ hφ)
+  exact Ideal.mem_map_of_mem _ (sub_lin_mem_sq φ hφ)
 
 theorem rel_X (jj : Fin 2) :
     Rel g (Ideal.Quotient.mk (Ideal.span {g}) (MvPowerSeries.X jj)) (fun ii => (1 : Matrix (Fin 2) (Fin 2) W) ii jj) := by
@@ -283,7 +288,7 @@ theorem solution
     intro w hw
     by_contra hc
     have hu : IsUnit (βW w) := by
-      simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hc
+      simpa [mem_nonunits_iff] using hc
     have : IsUnit w := by simpa using hu.map βW.symm
     exact (mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal _).mp hw)) this
   have hf2 : f ∈ XX W ^ 2 := f_mem_sq q f hf
@@ -302,7 +307,7 @@ theorem solution
     fin_cases ii
     · simp [Matrix.mul_apply, Matrix.map_apply, Fin.sum_univ_two] at h0 ⊢
       exact h0
-    · simp [Matrix.mul_apply, Matrix.map_apply, Fin.sum_univ_two] at h1 ⊢
+    · simp [Matrix.mul_apply, Matrix.map_apply] at h1 ⊢
       exact h1
   · intro w
     show β (θ₀ (β.symm (mkS (MvPowerSeries.C w)))) = mkS (MvPowerSeries.C (βW (σW₀ (βW.symm w))))

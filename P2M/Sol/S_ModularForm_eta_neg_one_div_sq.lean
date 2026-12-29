@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_eta_neg_one_div_sq
 
 set_option autoImplicit false
@@ -82,7 +87,7 @@ lemma coe_Gamma0_one_eq_SL :
     ((Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
   rw [Gamma0_one_eq_top]
   ext x
-  simp [Subgroup.mem_map, MonoidHom.mem_range]
+  simp [Subgroup.mem_map]
 
 def transportCuspForm {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (h : Γ₁ = Γ₂) (f : CuspForm Γ₁ k) :
     CuspForm Γ₂ k := h ▸ f
@@ -287,8 +292,7 @@ namespace ModularCurve
 
 private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_mul,
-    Matrix.SpecialLinearGroup.coe_one]
+  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
   exact (neg_one_mul _).symm
 
 private lemma neg_mem_Gamma0 {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : -g ∈ Gamma0 11 := by

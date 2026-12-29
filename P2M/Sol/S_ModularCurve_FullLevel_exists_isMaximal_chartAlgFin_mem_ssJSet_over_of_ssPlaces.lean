@@ -1,25 +1,21 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_exists_isMaximal_chartAlgFin_over_of_ssPlaces
-import Theorems.Thm_ModularCurve_mem_ssJSet_iff_of_isRoot_map_modularPolynomialData
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ssJSet_eq_image_algebraMap_of_isAlgClosed
-import Theorems.Thm_ModularCurve_mem_ssJSet_map_of_isAlgClosed
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_FullLevel_exists_isMaximal_chartAlgFin_over_of_ssPlaces
+public import Theorems.Thm_ModularCurve_mem_ssJSet_iff_of_isRoot_map_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ssJSet_eq_image_algebraMap_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_mem_ssJSet_map_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_isMaximal_chartAlgFin_mem_ssJSet_over_of_ssPlaces
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluX_empty WeierstrassCurve.veluY_empty
@@ -237,8 +233,8 @@ theorem solution
     rw [map_zero, Polynomial.hom_eval₂] at h1
     have h2 : (coeffEmb ↥k₀).comp evalAtJ = Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries ↥k₀)) (coeffEmb ↥k₀ jq) := by
       apply Polynomial.ringHom_ext
-      · intro z; simp [Polynomial.eval₂RingHom]
-      · rw [RingHom.comp_apply, evalAtJ_X]; simp [Polynomial.eval₂RingHom]
+      · intro z; simp
+      · rw [RingHom.comp_apply, evalAtJ_X]; simp
     have h3 : coeffEmb ↥k₀ (jqN ℓ') = qExpand ↥k₀ ℓ' (coeffEmb ↥k₀ jq) := by
       change coeffMap (algebraMap ℚ ↥k₀) (qExpand ℚ ℓ' jq) = qExpand ↥k₀ ℓ' (coeffMap (algebraMap ℚ ↥k₀) jq)
       exact ModularCurve.coeffMap_qExpand _ _ _
@@ -250,8 +246,8 @@ theorem solution
     have h2 : u.comp (Polynomial.eval₂RingHom (Int.castRingHom ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j)) (AlgebraicCurve.TwoChartIntegralModel.jChartFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j)) =
         Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries ↥k₀)) (coeffEmb ↥k₀ jq) := by
       apply Polynomial.ringHom_ext
-      · intro z; simp [Polynomial.eval₂RingHom]
-      · rw [RingHom.comp_apply]; simp [Polynomial.eval₂RingHom, huj]
+      · intro z; simp
+      · rw [RingHom.comp_apply]; simp [huj]
     rw [h2]; exact hk₀
   have hroot : (data.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom Ω) (φ (AlgebraicCurve.TwoChartIntegralModel.jChartFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j)))).IsRoot
       (φ (⟨⟨_, hjK⟩, hjC⟩ : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j))) := by
@@ -260,8 +256,8 @@ theorem solution
     have h2 : φ.comp (Polynomial.eval₂RingHom (Int.castRingHom ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j)) (AlgebraicCurve.TwoChartIntegralModel.jChartFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j)) =
         Polynomial.eval₂RingHom (Int.castRingHom Ω) (φ (AlgebraicCurve.TwoChartIntegralModel.jChartFin ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) (↥K) j)) := by
       apply Polynomial.ringHom_ext
-      · intro z; simp [Polynomial.eval₂RingHom]
-      · rw [RingHom.comp_apply]; simp [Polynomial.eval₂RingHom]
+      · intro z; simp
+      · rw [RingHom.comp_apply]; simp
     rw [h2] at h1
     rw [Polynomial.IsRoot.def, Polynomial.eval_map]
     exact h1

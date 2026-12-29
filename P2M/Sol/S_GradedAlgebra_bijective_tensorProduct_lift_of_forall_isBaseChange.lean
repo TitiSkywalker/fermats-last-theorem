@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GradedAlgebra_bijective_tensorProduct_lift_of_forall_isBaseChange
 
 set_option autoImplicit false
@@ -85,7 +91,7 @@ theorem ψ_φ_tmul_of_mem {a : A} {n : ℕ} (ha : a ∈ 𝓐 n) (t : T) :
   have hmem : t • ϑ a ∈ 𝓑 n := Submodule.smul_mem _ _ (hϑdeg n a ha)
   rw [ψ_of_mem T A 𝓐 B 𝓑 ϑ hϑdeg hbc hmem]
   have heq : (⟨t • ϑ a, hmem⟩ : ↥((𝓑 n).restrictScalars S)) = t • piece T A 𝓐 B 𝓑 ϑ hϑdeg n ⟨a, ha⟩ := rfl
-  simp only [ψn, LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearEquiv.coe_toLinearMap]
+  simp only [ψn, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   change incl T A 𝓐 n ((hbc n).equiv.symm (⟨t • ϑ a, hmem⟩ : ↥((𝓑 n).restrictScalars S))) = a ⊗ₜ[S] t
   rw [heq, LinearEquiv.map_smul, IsBaseChange.equiv_symm_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one,
     incl_tmul]

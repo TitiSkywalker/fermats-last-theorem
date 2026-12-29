@@ -1,27 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Mathlib.GroupTheory.DoubleCoset
-import Mathlib.Topology.Algebra.Group.Pointwise
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.Complex.Basic
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_HeckePair
-import Theorems.Thm_LocalGL2_localHeckeMul_comm
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_comp_inv_mul_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_convOp_convOp_eq_convOp_of_eq_integral_mul_comp_inv_mul
-import Theorems.Thm_AutomorphicForm_exists_finset_sum_convOp_eq_self_of_isCuspConstituent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.Topology.Algebra.Group.Pointwise
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
+public import Theorems.Thm_LocalGL2_localHeckeMul_comm
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_inf_levelInvariantSubmodule_inf_archCutSubmodule_of_isCuspConstituent
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Theorems.Thm_AutomorphicForm_convOp_convOp_eq_convOp_of_eq_integral_mul_comp_inv_mul
+public import Theorems.Thm_AutomorphicForm_exists_finset_sum_convOp_eq_self_of_isCuspConstituent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_finset_convOp_eq_of_isCuspConstituent_of_ne_zero
@@ -685,7 +685,7 @@ private theorem mem_doubleCoset_of_forall_semiLocalComponent_mem
     by_cases hv : w.under (𝓞 K) ∈ S
     · simp only [g', dif_pos hv]
       exact isLocalLevelOne_wComp_of_mem L K _ (hγ' _ hv) (toExt w)
-    · simp only [g', dif_neg hv, inv_one]
+    · simp only [g', dif_neg hv]
       exact ⟨isLocalLevelOne_one L N w, isLocalLevelOne_one L N w⟩
 
   refine DoubleCoset.mem_doubleCoset.mpr ⟨Components.assembleGL g hg, Components.assembleGL_mem_finiteLevelOne g hg,
@@ -1122,7 +1122,7 @@ private theorem smul_finDoubleCoset_eq {N : Ideal (𝓞 L)} {b h : GL (Fin 2) (F
   rw [mul_smul]
   congr 1
   ext x
-  simp only [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul]
+  simp only [Set.mem_smul_set_iff_inv_smul_mem]
   exact mul_mem_finDoubleCoset_iff ((AdelicLevel.finiteLevelOne (𝓞 L) L N).inv_mem hh) c x
 
 private theorem exists_pure_system {N : Ideal (𝓞 L)} (a : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L))
@@ -1613,7 +1613,7 @@ private theorem partOn_singleton_eq
   refine gl_ext_of_forall_finComponent fun w' => ?_
   by_cases hw : w' = w
   · rw [hw, finComponent_partOn_of_mem {w} x (Set.mem_singleton w), AdelicDock.finComponent_localEmbed_self]
-  · rw [finComponent_partOn_of_notMem {w} x (by simpa using hw), AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hw]
+  · rw [finComponent_partOn_of_notMem {w} x (hw), AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hw]
 
 private theorem isPure_localEmbed
     (t : GL (Fin 2) (w.adicCompletion L)) : IsPure {w} ((AdelicDock.localEmbed (𝓞 L) L w) t) :=
@@ -1623,7 +1623,7 @@ private theorem isPure_localEmbed
   by_cases hw : w' = w
   · rw [hw]
     exact finComponent_dropOn_of_mem {w} _ (Set.mem_singleton w)
-  · rw [finComponent_dropOn_of_notMem {w} _ (by simpa using hw), AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hw]
+  · rw [finComponent_dropOn_of_notMem {w} _ (hw), AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hw]
 
 private theorem localEmbed_comp_of_isPure {b : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)} (hb : IsPure {w} b) :
     (AdelicDock.localEmbed (𝓞 L) L w) ((AdelicLevel.finComponent (𝓞 L) L w) b) = b := by
@@ -1889,7 +1889,7 @@ private theorem finFactor_biInvariant {N : Ideal (𝓞 F)} {θ : AdelicGL2 (𝓞
         adelicArchGLIncl F ginf * adelicFinGLIncl F (u * x) := by
       refine ext_of_glArch_glFin ?_ ?_
       · simp only [map_mul, glArch_adelicArchGLIncl, glArch_adelicFinGLIncl, one_mul, mul_one]
-      · simp only [map_mul, glFin_adelicArchGLIncl, glFin_adelicFinGLIncl, one_mul]
+      · simp only [map_mul, glFin_adelicArchGLIncl, one_mul]
     rw [h1, prod_apply_incl hprod, prod_apply_incl hprod] at hl
     exact mul_left_cancel₀ hne hl
   · have h2 : adelicArchGLIncl F ginf * adelicFinGLIncl F x * adelicFinGLIncl F u =
@@ -2374,7 +2374,7 @@ private theorem exists_finset_eq_sum_smul_piece_of_factor (hN : N ≠ ⊥) (θa 
   rw [Finset.sum_apply] at hsum'
   rw [Finset.sum_apply, hsum', Finset.mul_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
-  simp only [Pi.smul_apply, smul_eq_mul, piece]
+  simp only [Pi.smul_apply, piece]
   ring
 
 end LevelPieces.Badness

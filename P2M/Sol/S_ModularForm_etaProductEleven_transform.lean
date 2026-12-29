@@ -1,10 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularForm_etaProductEleven_smul_of_apply_one_zero_eq
-import Theorems.Thm_ModularForm_etaProductEleven_pow_twelve_smul
-import Theorems.Thm_ModularForm_etaProductEleven_add_one
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularForm_etaProductEleven_smul_of_apply_one_zero_eq
+public import Theorems.Thm_ModularForm_etaProductEleven_add_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_etaProductEleven_transform
 
 set_option autoImplicit false
@@ -28,7 +30,7 @@ noncomputable def etaProductEleven (z : ℂ) : ℂ := η z ^ 2 * η (11 * z) ^ 2
 lemma mem_upperHalfPlaneSet_eleven_mul {z : ℂ} (hz : z ∈ ℍₒ) : (11 : ℂ) * z ∈ ℍₒ := by
   have hz' : 0 < z.im := hz
   have h11 : ((11 : ℂ) * z).im = 11 * z.im := by
-    simp [Complex.mul_im]
+    simp
   show 0 < ((11 : ℂ) * z).im
   rw [h11]
   positivity
@@ -89,7 +91,7 @@ lemma coe_Gamma0_one_eq_SL :
     ((Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
   rw [Gamma0_one_eq_top]
   ext x
-  simp [Subgroup.mem_map, MonoidHom.mem_range]
+  simp [Subgroup.mem_map]
 
 def transportCuspForm {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (h : Γ₁ = Γ₂) (f : CuspForm Γ₁ k) :
     CuspForm Γ₂ k := h ▸ f
@@ -186,7 +188,7 @@ theorem etaProduct_slash_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
   have hd : denom γ τ ^ (2 : ℤ) * (denom γ τ ^ (2 : ℤ))⁻¹ = 1 :=
     mul_inv_cancel₀ (zpow_ne_zero _ (denom_ne_zero _ τ))
   rw [SL_slash_apply]
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   rw [etaProductEleven_smul hγ τ, zpow_neg]
   linear_combination (etaMultiplier γ * etaProductEleven (τ : ℂ)) * hd
 
@@ -440,8 +442,7 @@ theorem etaMultiplier_T_pow_inv (n : ℕ) : etaMultiplier (ModularGroup.T ^ n)�
 
 private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_mul,
-    Matrix.SpecialLinearGroup.coe_one]
+  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
   exact (neg_one_mul _).symm
 
 private lemma neg_mem_Gamma0 {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : -g ∈ Gamma0 11 := by

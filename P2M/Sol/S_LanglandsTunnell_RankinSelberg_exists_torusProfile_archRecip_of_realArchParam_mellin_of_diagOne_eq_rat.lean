@@ -1,29 +1,27 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
-import Definitions.Def_AutomorphicForm_GodementSection
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.MellinTransform
-import Definitions.Def_LanglandsTunnell_ArchParam
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_RS22GlobalIntegral
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.MellinTransform
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_mul_conj_mul_abs_det_rpow_upperUnit_eq_abs_rpow_mul_norm_sq_of_diagOne_eq
-import Theorems.Thm_LanglandsTunnell_eq_mul_cpow_mul_exp_of_continuousOn_of_mellin_div_eq_mul_GammaC
-import Theorems.Thm_LanglandsTunnell_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_discreteSeriesProfile_eq_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
-import Mathlib
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_mul_conj_mul_abs_det_rpow_upperUnit_eq_abs_rpow_mul_norm_sq_of_diagOne_eq
+public import Theorems.Thm_LanglandsTunnell_eq_mul_cpow_mul_exp_of_continuousOn_of_mellin_div_eq_mul_GammaC
+public import Theorems.Thm_LanglandsTunnell_ArchBessel_eq_mul_cpow_mul_besselKernel_of_continuousOn_of_mellin_eq_mul_GammaR_mul_GammaR
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_discreteSeriesProfile_eq_one
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_torusProfile_archRecip_of_realArchParam_mellin_of_diagOne_eq_rat
 
 set_option autoImplicit false
@@ -47,13 +45,13 @@ theorem continuous_diagOne : Continuous (diagOne : ℝˣ → GL (Fin 2) ℝ) := 
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Function.comp_def, diagOne_coe_apply, Matrix.diagonal, Units.continuous_val, continuous_const]
+      simp [diagOne_coe_apply, Matrix.diagonal, Units.continuous_val, continuous_const]
   · refine continuous_matrix fun i j => ?_
     have h : ∀ a : ℝˣ, (((diagOne a)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j =
         Matrix.diagonal ![((a⁻¹ : ℝˣ) : ℝ), 1] i j := fun a => rfl
     simp_rw [h]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.diagonal, continuous_const] <;>
+      simp [continuous_const] <;>
         first | exact (Units.continuous_coe_inv (M := ℝ)) | exact Units.continuous_val.inv₀ fun a => a.ne_zero
 
 theorem continuousOn_wr (Wr₀ : ℝ → ℂ) (WA₀ : GL (Fin 2) ℝ → ℂ) (hWAc : Continuous WA₀)
@@ -61,7 +59,7 @@ theorem continuousOn_wr (Wr₀ : ℝ → ℂ) (WA₀ : GL (Fin 2) ℝ → ℂ) (
   rw [continuousOn_iff_continuous_restrict]
   have hmk : Continuous fun p : ({0}ᶜ : Set ℝ) => Units.mk0 (p : ℝ) p.2 := by
     refine Units.continuous_iff.mpr ⟨continuous_subtype_val, ?_⟩
-    simp only [Units.val_inv_eq_inv_val, Units.val_mk0]
+    simp only [Units.val_inv_eq_inv_val]
     exact continuous_subtype_val.inv₀ fun p => p.2
   have heq : ({0}ᶜ : Set ℝ).domRestrict Wr₀ = fun p : ({0}ᶜ : Set ℝ) => WA₀ (diagOne (Units.mk0 (p : ℝ) p.2)) := by
     funext p; rw [hdiag]; rfl
@@ -139,7 +137,7 @@ theorem besselKernel_neg (ν : ℂ) (x : ℝ) : besselKernel (-ν) x = besselKer
   have h1 : t ^ (-1 : ℝ) = t⁻¹ := Real.rpow_neg_one t
   have h2 : t ^ ((-1 : ℝ) - 1) = t⁻¹ * t⁻¹ := by
     rw [show ((-1 : ℝ) - 1) = -1 + -1 by norm_num, Real.rpow_add ht, Real.rpow_neg_one]
-  simp only [h1, h2, abs_neg, abs_one, one_mul, inv_inv]
+  simp only [h1, h2, abs_neg, abs_one, inv_inv]
   rw [add_comm t⁻¹ t, Complex.real_smul]
 
   have ht0 : ((t : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ht.ne'
@@ -301,7 +299,7 @@ theorem solution
   ·
     have hpa : par₀ = a₁ := hpar u₁ u₂ a₁ a₂ rfl
     have hσ' : σ₀ = (u₁ + u₂).re + 1 := by
-      rw [hσ]; simp [RealArchParam.centralExponent, Complex.add_re]
+      rw [hσ]; simp [RealArchParam.centralExponent]
     have hunit' := hunit u₁ u₂ a₁ a₂ rfl
     have hW0 : ContinuousOn Wr₀ {0}ᶜ := ArchPkg.continuousOn_wr Wr₀ WA₀ hWAc hdiag
     have haa : ∀ a : ZMod 2, a + a = 0 := fun a => by fin_cases a <;> decide
@@ -347,7 +345,7 @@ theorem solution
           rw [hWpos t ht, norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg ht.le,
             Complex.norm_cpow_eq_rpow_re_of_pos ht]
           congr 2
-          simp [Complex.add_re]
+          simp
         intro y hy
         rcases lt_or_gt_of_ne hy with hneg | hpos
         · have : Wr₀ y = ε * Wr₀ (-y) := by have := hpar' (-y); rw [neg_neg] at this; exact this
@@ -371,8 +369,8 @@ theorem solution
       have hPQae : ∀ᵐ y : ℝ, P y = Q y := by filter_upwards [hae0] with y hy; exact hPQ y hy
       have hν' : (1 : ℕ) = 1 → ν.re = 0 ∨ ν.im = 0 := fun _ => by
         rcases hunit' with h | ⟨h, -⟩
-        · left; rw [hν]; simpa [Complex.div_re] using h
-        · right; rw [hν]; simpa [Complex.div_im] using h
+        · left; rw [hν]; simpa using h
+        · right; rw [hν]; simpa using h
       obtain ⟨H, hHd, hH0, hHid⟩ :=
         LanglandsTunnell.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
           1 one_pos 1 le_rfl ν hν'
@@ -424,10 +422,10 @@ theorem solution
       set ν₁ : ℂ := (u₁ - (u₂ + 1)) / 2 with hν₁
       set c : ℂ := (u₁ + (u₂ + 1)) / 2 with hc
       have hν₂ : ((u₁ + 1) - u₂) / 2 = -(starRingEnd ℂ) ν₁ := by
-        have h2 : (starRingEnd ℂ) (2 : ℂ) = 2 := by simpa using Complex.conj_ofReal 2
+        have h2 : (starRingEnd ℂ) (2 : ℂ) = 2 := Complex.conj_ofReal 2
         have hconj : (starRingEnd ℂ) (u₁ - (u₂ + 1)) = -(u₁ - u₂) - 1 := by
           apply Complex.ext
-          · simp only [Complex.conj_re, Complex.sub_re, Complex.add_re, Complex.one_re, Complex.neg_re]
+          · simp only [Complex.conj_re, Complex.sub_re, Complex.add_re, Complex.neg_re]
             have := hre0; rw [Complex.sub_re] at this; linarith
           · simp only [Complex.conj_im, Complex.sub_im, Complex.add_im, Complex.one_im, Complex.neg_im]; ring
         rw [hν₁, map_div₀, h2, hconj]; ring
@@ -449,7 +447,7 @@ theorem solution
           ‖F₂ t‖ = 2 * t ^ c.re * ‖besselKernel ν₁ (2 * Real.pi * t)‖ := by
         intro t ht
         rw [hsh1 t ht, hsh2 t ht, hν₂, hc2]
-        simp only [norm_mul, Complex.norm_ofNat, norm_one, mul_one, Complex.norm_cpow_eq_rpow_re_of_pos ht,
+        simp only [norm_mul, Complex.norm_ofNat, mul_one, Complex.norm_cpow_eq_rpow_re_of_pos ht,
           ArchPkg.norm_besselKernel_neg_conj]
         refine ⟨?_, ?_⟩ <;> first | rfl | trivial | ring
       have hsumsq : ∀ t : ℝ, 0 < t →
@@ -471,7 +469,7 @@ theorem solution
         rw [h1, h2]
         nlinarith [par]
       have hcre : 2 * c.re = (u₁ + u₂).re + 1 := by
-        rw [hc]; simp [Complex.add_re]; ring
+        rw [hc]; simp; ring
       have hPP : ∀ t : ℝ, 0 < t → P t + P (-t) = 4 * t ^ 2 * ‖besselKernel ν₁ (2 * Real.pi * t)‖ ^ 2 := by
         intro t ht
         rw [hP]
@@ -510,7 +508,7 @@ theorem solution
 
   ·
     have hσ' : σ₀ = 2 * u₀.re + 1 := by
-      rw [hσ]; simp [RealArchParam.centralExponent, Complex.add_re, Complex.mul_re]
+      rw [hσ]; simp [RealArchParam.centralExponent, Complex.add_re]
     obtain ⟨s₀, hM⟩ := hMel par₀ (Or.inl rfl)
     have hvan := hDSvan u₀ k hk rfl
     set ν : ℂ := u₀ + (k : ℂ) / 2 with hν
@@ -535,7 +533,7 @@ theorem solution
         rw [hshape y hpos, norm_mul, norm_mul, norm_mul, Complex.norm_exp,
           Complex.norm_cpow_eq_rpow_re_of_pos hpos, abs_of_pos hpos]
         have hre : (ν + 1).re = u₀.re + (k : ℝ) / 2 + 1 := by
-          rw [hν]; simp [Complex.add_re, Complex.div_re]
+          rw [hν]; simp [Complex.div_re]
         have hre2 : (-((2 * Real.pi * y : ℝ) : ℂ)).re = -(2 * Real.pi * y) := by simp
         rw [hre, hre2, hσ']
         simp only [norm_one, mul_one, Complex.norm_ofNat]

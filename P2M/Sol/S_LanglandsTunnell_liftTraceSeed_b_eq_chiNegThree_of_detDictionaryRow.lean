@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_LanglandsTunnell_DetDictionaryRow
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_LanglandsTunnell_Lift48
-import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
-import Theorems.Thm_FLT_OccurrenceStatement_three_dvd_natCast_sub_chiNegThree_cast
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_LanglandsTunnell_DetDictionaryRow
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Definitions.Def_LanglandsTunnell_Lift48
+public import Theorems.Thm_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
+public import Theorems.Thm_FLT_OccurrenceStatement_three_dvd_natCast_sub_chiNegThree_cast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_liftTraceSeed_b_eq_chiNegThree_of_detDictionaryRow
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ private def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 private theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 private theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
   ext i j; simp [Matrix.map_apply, red_eq_redc]
@@ -49,9 +54,9 @@ private theorem eq_of_pm1_of_red_eq {x y : ℤ√(-2)} (hx : x = 1 ∨ x = -1) (
     (h : red x = red y) : x = y := by
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
   · rfl
-  · simp only [map_one, map_neg] at h
+  · simp only [map_one] at h
     exact absurd h (by decide)
-  · simp only [map_neg, map_one] at h
+  · simp only [map_one] at h
     exact absurd h (by decide)
   · rfl
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
-import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
-import Theorems.Thm_FrobeniusDensity_statement
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_ResidualGaloisRep_charpoly_eq_of_charpoly_frobenius_eq
+public import Theorems.Thm_ResidualGaloisRep_charpoly_baseChangeAlong
+public import Theorems.Thm_FrobeniusDensity_statement
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_charpoly_eq_map_charpoly_of_frobenius_trace_eq_of_det_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_polynomial_rep_of_injective_of_mem_rationalHomSet
 
 open Polynomial
@@ -77,7 +83,7 @@ theorem lin_inj (E : Affine k) {p q p' q' : k[X]}
 theorem lin_mul_conj (E : Affine k) (p q : k[X]) :
     lin p q * conj E p q = C (Nm E p q) - C (q ^ 2) * E.polynomial := by
   rw [Affine.polynomial]
-  simp only [lin, conj, Nm, map_sub, map_mul, map_pow, map_add, map_neg]
+  simp only [lin, conj, Nm, map_sub, map_mul, map_pow, map_neg]
   ring
 
 theorem mk_polynomial (E : Affine k) : CoordinateRing.mk E E.polynomial = 0 := AdjoinRoot.mk_self
@@ -408,7 +414,7 @@ theorem finite_setOf_equation (x : k) : {y : k | E.Equation x y}.Finite := by
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -422,11 +428,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : E.Point | ¬ Good E B
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in

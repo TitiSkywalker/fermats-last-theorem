@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_coversModCentre_iUnion_centreCutSiegelSet_of_detWindow
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_coversModCentre_iUnion_centreCutSiegelSet_of_detWindow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

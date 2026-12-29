@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_continuous_isCuspidalAlong_isModerateGrowth3_dualForm
 
 set_option autoImplicit false
@@ -100,7 +106,7 @@ private theorem transposeInv3_radicalP12_coe (v : Fin 2 → A) :
   change (((radicalP12 v : GL (Fin 3) A)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
   rw [hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem radicalSwap_mul_transposeInv3_radicalP21 (v : Fin 2 → A) :
     (radicalSwap : GL (Fin 3) A) * transposeInv3 (radicalP21 v) = radicalP12 v * radicalSwap := by

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Rep_exists_shortExact_coind_res
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Rep_exists_shortExact_coind_res
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] groupCohomology.normal_comap_fixingSubgroup groupCohomology.finiteIndex_comap_fixingSubgroup
 attribute [-simp] groupCohomology.continuousH2ToH2_mk
 

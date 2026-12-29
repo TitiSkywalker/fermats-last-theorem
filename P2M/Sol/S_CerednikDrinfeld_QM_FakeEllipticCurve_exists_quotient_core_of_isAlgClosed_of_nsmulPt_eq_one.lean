@@ -1,12 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_quotient_desc_hom_of_isColimit
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_forall_finset_exists_isAffineOpen_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAction
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_quotient_abelianSchemePropertyBundle_of_finiteFlat_subgroup
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_existsUnique_quotient_desc_hom_of_isColimit
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_forall_finset_exists_isAffineOpen_of_isAlgClosed
+public import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_preimage_eq_of_isFinite_of_surjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_quotient_core_of_isAlgClosed_of_nsmulPt_eq_one
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -25,7 +30,7 @@ theorem mapPt_comp {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {h : (φ ≫ ψ) ≫ f'' = f} {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 def IsHom {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     (LX : RelativeGroupLaw R gX) (LY : RelativeGroupLaw R gY) (α : SchemeHomOver gX gY) : Prop :=
@@ -134,7 +139,7 @@ theorem C1asm.quotCore
       have e1 : ∀ (z : SchemeHomOver t E₀.f),
           (⟨z.1 ≫ (E₀.act x ≫ p), by rw [Category.assoc, Category.assoc, hg, E₀.act_over, z.2]⟩ : SchemeHomOver t g) =
             mapPt p hg (pushPt (E₀.act x) (E₀.act_over x) z) := by
-        intro z; apply Subtype.ext; simp [mapPt, pushPt, Category.assoc]
+        intro z; apply Subtype.ext; simp [mapPt, Category.assoc]
       rw [e1, e1, e1]; exact h1
     · intro T t e he
       have hfac : FactorsThrough ι (pushPt (E₀.act x) (E₀.act_over x)
@@ -144,7 +149,7 @@ theorem C1asm.quotCore
       have := (hker t (pushPt (E₀.act x) (E₀.act_over x)
         (⟨e ≫ ι, by rw [Category.assoc]; exact he⟩ : SchemeHomOver t E₀.f))).2 ⟨e', he'⟩
       refine Eq.trans ?_ this
-      apply Subtype.ext; simp [mapPt, pushPt, Category.assoc]
+      apply Subtype.ext; simp [mapPt, Category.assoc]
   choose actP hactP using hdesc_act
   have hpact : ∀ x : ↥Λ, p ≫ (actP x).1 = E₀.act x ≫ p := fun x => (hactP x).1.1
   have hactP_hom : ∀ (x : ↥Λ) {T : Scheme} (t : T ⟶ Spec (CommRingCat.of k)) (u v : SchemeHomOver t g),
@@ -241,7 +246,7 @@ theorem C1asm.quotCore
             (pushPt (E₀.act x) (E₀.act_over x) (⟨e ≫ ι, by rw [Category.assoc]; exact he⟩ : SchemeHomOver t E₀.f))
             (hK_stable x t _ ⟨e, rfl⟩)
           refine Eq.trans ?_ (h1.trans h2)
-          apply Subtype.ext; simp [pushPt, mapPt, Category.assoc])
+          apply Subtype.ext; simp [mapPt, Category.assoc])
     have hA : (⟨(actP x).1 ≫ ψ.1, by rw [Category.assoc, ψ.2, (actP x).2]⟩ : SchemeHomOver g E₀.f) = χ :=
       hχuniq _ ⟨by rw [← Category.assoc, hpact x, Category.assoc, hpψ], fun t u v => (C1asm.IsHom.comp (hact_hom x) hψ_hom) t u v⟩
     have hB : (⟨ψ.1 ≫ E₀.act x, by rw [Category.assoc, E₀.act_over, ψ.2]⟩ : SchemeHomOver g E₀.f) = χ :=
@@ -366,5 +371,4 @@ theorem solution
           FactorsThrough ι P → mapPt φ hφ P = LX.one t) →
         ∃! χ : SchemeHomOver f gX, p ≫ χ.1 = φ ∧
           ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (u v : SchemeHomOver t f),
-            mapPt χ.1 χ.2 (L.mul t u v) = LX.mul t (mapPt χ.1 χ.2 u) (mapPt χ.1 χ.2 v)) := by
-  exact C1asm.quotCore k E₀ hΛ n K₀ ι hι_closed hι_finite hι_flat hι_fp hK_one hK_sub hK_stable hK_torsion
+            mapPt χ.1 χ.2 (L.mul t u v) = LX.mul t (mapPt χ.1 χ.2 u) (mapPt χ.1 χ.2 v)) := C1asm.quotCore k E₀ hΛ n K₀ ι hι_closed hι_finite hι_flat hι_fp hK_one hK_sub hK_stable hK_torsion

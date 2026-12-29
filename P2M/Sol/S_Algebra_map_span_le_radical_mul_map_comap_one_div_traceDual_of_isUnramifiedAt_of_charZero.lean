@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_mem_comap_one_div_traceDual_mul_eq_mul_of_height_eq_one_of_charZero
-import Theorems.Thm_Algebra_isPrincipal_map_comap_one_div_traceDual_of_uniqueFactorizationMonoid
-import Theorems.Thm_Algebra_isUnramifiedAt_iff_not_le_comap_one_div_traceDual_of_free_of_isIntegrallyClosed
-import Theorems.Thm_Algebra_exists_le_height_eq_one_of_comap_one_div_traceDual_le_of_free_of_isIntegrallyClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_mem_comap_one_div_traceDual_mul_eq_mul_of_height_eq_one_of_charZero
+public import Theorems.Thm_Algebra_isPrincipal_map_comap_one_div_traceDual_of_uniqueFactorizationMonoid
+public import Theorems.Thm_Algebra_isUnramifiedAt_iff_not_le_comap_one_div_traceDual_of_free_of_isIntegrallyClosed
+public import Theorems.Thm_Algebra_exists_le_height_eq_one_of_comap_one_div_traceDual_le_of_free_of_isIntegrallyClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_map_span_le_radical_mul_map_comap_one_div_traceDual_of_isUnramifiedAt_of_charZero
 
 set_option autoImplicit false
@@ -239,5 +244,4 @@ theorem solution
     Ideal.map (algebraMap S (Localization.AtPrime x)) (Ideal.span {algebraMap R S t}) ≤
       (Ideal.map (algebraMap S (Localization.AtPrime x)) (Ideal.span {algebraMap R S t})).radical *
         Ideal.map (algebraMap S (Localization.AtPrime x))
-          (((1 / Submodule.traceDual R K (1 : Submodule S F) : Submodule S F).comap (Algebra.linearMap S F))) := by
-  exact KAMain.main R K S F t ht x hunr
+          (((1 / Submodule.traceDual R K (1 : Submodule S F) : Submodule S F).comap (Algebra.linearMap S F))) := KAMain.main R K S F t ht x hunr

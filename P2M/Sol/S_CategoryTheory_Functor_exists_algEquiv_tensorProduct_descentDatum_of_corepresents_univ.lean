@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Functor_exists_algEquiv_tensorProduct_descentDatum_of_corepresents_univ
 
 set_option autoImplicit false
@@ -102,11 +108,11 @@ noncomputable def φ₀ : C₁ ⊗[R] S₁ →ₐ[R] S₁ ⊗[R] C₁ :=
   Algebra.TensorProduct.lift (g₀ F S₁ C₁ e) ((includeRight : C₁ →ₐ[R] S₁ ⊗[R] C₁).comp ι) (fun _ _ => Commute.all _ _)
 
 theorem φ₀_tmul (c : C₁) (s : S₁) : φ₀ F S₁ C₁ e (c ⊗ₜ[R] s) = g₀ F S₁ C₁ e c * ((1 : S₁) ⊗ₜ[R] (ι s)) := by
-  simp [φ₀, Algebra.TensorProduct.lift_tmul]
+  simp [φ₀]
 
 theorem g₀_ι (s : S₁) : g₀ F S₁ C₁ e (ι s) = s ⊗ₜ[R] (1 : C₁) := by
   have := AlgHom.congr_fun (g₀_comp_ι F S₁ C₁ e) s
-  simpa using this
+  exact this
 
 include he in
 
@@ -129,7 +135,7 @@ theorem φ₀_linear :
   apply Algebra.TensorProduct.ext'
   intro s s'
   rw [AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, φ₀_tmul, g₀_ι]
-  simp [Algebra.TensorProduct.tmul_mul_tmul]
+  simp
 
 noncomputable def x₁ : F.obj (ob (R := R) (C₁ ⊗[R] S₁)) :=
   F.map (hm (includeLeft : C₁ →ₐ[R] C₁ ⊗[R] S₁)) (xu F S₁ C₁ e)
@@ -165,7 +171,7 @@ noncomputable def ψ₀ : S₁ ⊗[R] C₁ →ₐ[R] C₁ ⊗[R] S₁ :=
   Algebra.TensorProduct.lift ((includeLeft : C₁ →ₐ[R] C₁ ⊗[R] S₁).comp ι) (h₀ F S₁ C₁ e) (fun _ _ => Commute.all _ _)
 
 theorem ψ₀_tmul (s : S₁) (c : C₁) : ψ₀ F S₁ C₁ e (s ⊗ₜ[R] c) = ((ι s) ⊗ₜ[R] (1 : S₁)) * h₀ F S₁ C₁ e c := by
-  simp [ψ₀, Algebra.TensorProduct.lift_tmul]
+  simp [ψ₀]
 
 include he in
 
@@ -208,7 +214,7 @@ theorem lift_includeLeft_includeRight_comp {Y : Type u} [CommRing Y] [Algebra R 
       (fun _ _ => Commute.all _ _) = Algebra.TensorProduct.map (AlgHom.id R S₁) f := by
   apply Algebra.TensorProduct.ext'
   intro s c
-  simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+  simp [Algebra.TensorProduct.lift_tmul]
 
 include he in
 
@@ -254,7 +260,7 @@ theorem assoc_right (y : S₁ ⊗[R] C₁) :
   | zero => simp
   | tmul a b =>
     rw [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul]
-    simp [Algebra.TensorProduct.comm_tmul]
+    simp
   | add y₁ y₂ h₁ h₂ => simp only [add_tmul, map_add, h₁, h₂]
 
 include he in

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_diamondDiffModLH_comp_eq_comp_baseChange_of_forall_apply_tmul
 attribute [-simp] CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply
 
@@ -128,7 +133,7 @@ theorem T_mem_GammaH' : ModularGroup.T ∈ CohCarrier.GammaH N H' := by
   rw [this]; exact one_mem _
 
 theorem T_mem_Gamma1' : ModularGroup.T ∈ Gamma1 N := by
-  rw [Gamma1_mem]; simp [ModularGroup.T]
+  rw [Gamma1_mem]; simp
 
 theorem Gamma1_le_GammaH' : Gamma1 N ≤ CohCarrier.GammaH N H' := by
   intro A hA

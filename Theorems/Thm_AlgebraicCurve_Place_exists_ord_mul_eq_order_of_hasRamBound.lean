@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_HahnSeries_RamificationBound
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_HahnSeries_RamificationBound
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicCurve.Place.exists_ord_mul_eq_order_of_hasRamBound
     {K L F : Type*} [Field K] [Field L] [Algebra K L] [Field F] [Algebra K F]

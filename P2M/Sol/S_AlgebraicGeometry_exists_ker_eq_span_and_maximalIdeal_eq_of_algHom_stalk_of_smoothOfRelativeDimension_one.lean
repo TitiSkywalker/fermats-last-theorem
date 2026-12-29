@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ker_eq_span_and_maximalIdeal_eq_of_algHom_stalk_of_smoothOfRelativeDimension_one
 
 set_option autoImplicit false
@@ -59,9 +65,8 @@ theorem free_tensor_kaehlerDifferential [IsLocalRing R] (e : A →ₐ[R] R)
     Algebra.IsStandardSmoothOfRelativeDimension.isStandardSmooth 1
   let e' : At →+* R := IsLocalization.Away.lift t (g := e.toRingHom) hunit
   haveI : Nontrivial At := e'.domain_nontrivial
-  have hrank : Module.rank At Ω[At⁄R] = 1 := by
-    simpa using Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := At) 1
-  have hfin : Module.finrank At Ω[At⁄R] = 1 := Module.finrank_eq_of_rank_eq (by simpa using hrank)
+  have hrank : Module.rank At Ω[At⁄R] = 1 := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := R) (S := At) 1
+  have hfin : Module.finrank At Ω[At⁄R] = 1 := Module.finrank_eq_of_rank_eq (hrank)
   letI : Algebra At R := e'.toAlgebra
   haveI : IsScalarTower A At R :=
     IsScalarTower.of_algebraMap_eq' (IsLocalization.Away.lift_comp t hunit).symm
@@ -340,7 +345,7 @@ theorem solution
   have hfg : (RingHom.ker π.toRingHom).FG := SecParam.fg_ker_algHom_stalk c x π
   have ht' : t ∈ RingHom.ker π.toRingHom := ht
   have hgen' : RingHom.ker π.toRingHom ≤ Ideal.span {t} ⊔ RingHom.ker π.toRingHom ^ 2 := by
-    simpa [AlgHom.toRingHom_eq_coe] using hgen
+    simpa using hgen
   have hI : RingHom.ker π.toRingHom = Ideal.span {t} :=
     SecParam.eq_span_of_le_span_sup_sq hfg (IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top _)) ht' hgen'
   refine ⟨t, hI, ?_⟩

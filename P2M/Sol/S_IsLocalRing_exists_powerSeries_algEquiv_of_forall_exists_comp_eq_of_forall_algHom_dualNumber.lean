@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_powerSeries_algEquiv_apply_X_eq_of_forall_exists_comp_eq_of_notMem_sq_sup_map
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_powerSeries_algEquiv_apply_X_eq_of_forall_exists_comp_eq_of_notMem_sq_sup_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_powerSeries_algEquiv_of_forall_exists_comp_eq_of_forall_algHom_dualNumber
 
 set_option autoImplicit false
@@ -194,7 +199,7 @@ lemma D_mul (hres : Function.Surjective (⇑(residue R) ∘ ⇑(algebraMap Λ R)
   rw [← residue_algebraMap_sec hres s, ← cls_smul, ← cls_smul, ← cls_add]
   congr 1
   refine Subtype.ext ?_
-  simp only [map_mul, AddMemClass.coe_add, SetLike.val_smul, smul_eq_mul]
+  simp only [map_mul, AddMemClass.coe_add, SetLike.val_smul]
   ring
 
 lemma D_of_mem (hres : Function.Surjective (⇑(residue R) ∘ ⇑(algebraMap Λ R))) {r : R}

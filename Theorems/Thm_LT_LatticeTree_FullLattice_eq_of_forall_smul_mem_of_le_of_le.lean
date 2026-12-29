@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LatticeTreeOrbital
-import P2M.Util
-import P2M.Sol.S_LT_LatticeTree_FullLattice_eq_of_forall_smul_mem_of_le_of_le
+module
+public import Mathlib
+public import Definitions.Def_LatticeTreeOrbital
+public import P2M.Util
+public import P2M.Sol.S_LT_LatticeTree_FullLattice_eq_of_forall_smul_mem_of_le_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

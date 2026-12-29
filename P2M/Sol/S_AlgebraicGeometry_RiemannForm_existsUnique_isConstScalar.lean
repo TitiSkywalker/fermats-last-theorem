@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
-import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafEulerChar
+public import Theorems.Thm_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_algebraMap_sections_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_existsUnique_isConstScalar
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -203,7 +208,7 @@ theorem solution
   haveI : CompactSpace A := by
     constructor
     have := QuasiCompact.isCompact_preimage (f := f) Set.univ isOpen_univ CompactSpace.isCompact_univ
-    simpa using this
+    exact this
   obtain ⟨𝒦⟩ := exists_orderedAffineCover A
   obtain ⟨r, hr⟩ := exists_forall_app_eq_smul M hM σ
   obtain ⟨c, hc⟩ := GoodReductionJacobian.AbelianSchemePropertyBundle.exists_eq_algebraMap_sections_top k f hA 𝒦 r

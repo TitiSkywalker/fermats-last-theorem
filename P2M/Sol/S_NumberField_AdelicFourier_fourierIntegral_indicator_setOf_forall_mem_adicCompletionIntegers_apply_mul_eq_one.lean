@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_indicator_setOf_forall_mem_adicCompletionIntegers_apply_mul_eq_one
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem solution
       intro y' hy'
       have h := hLsub _ (hOL _ hy') _ (hLneg y hy)
       simpa using h
-    exact Filter.mem_of_superset ((hOopen.preimage (continuous_sub_right y)).mem_nhds (by simp [zero_mem])) hsub
+    exact Filter.mem_of_superset ((hOopen.preimage (continuous_sub_right y)).mem_nhds (by simp)) hsub
 
   obtain ⟨x, hψx⟩ := h1
   have hx0 : x ≠ 0 := by rintro rfl; exact hψx (by simp)
@@ -85,7 +90,7 @@ theorem solution
   have hclosed : IsClosed L := by
     have hL : L = ⋂ z : v.adicCompletionIntegers F, (fun y => ψ ((z : v.adicCompletion F) * y)) ⁻¹' {1} := by
       ext y
-      simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_singleton_iff]
+      simp only [Set.mem_iInter, Set.mem_singleton_iff]
       exact ⟨fun hy z => hy z z.2, fun hy z hz => hy ⟨z, hz⟩⟩
     rw [hL]
     exact isClosed_iInter fun z => isClosed_singleton.preimage (hψ.comp (continuous_const.mul continuous_id))
@@ -136,8 +141,7 @@ theorem solution
       rw [hπk, hm, WithZero.exp_lt_exp] at h
       omega
     set k₀ : ℕ := Nat.findGreatest (fun k => π ^ k ∈ L) N with hk₀
-    have hk₀mem : π ^ k₀ ∈ L := by
-      exact Nat.findGreatest_spec (P := fun k => π ^ k ∈ L) (Nat.zero_le N) (by show π ^ 0 ∈ L; rw [pow_zero]; exact hOL 1 (one_mem _))
+    have hk₀mem : π ^ k₀ ∈ L := Nat.findGreatest_spec (P := fun k => π ^ k ∈ L) (Nat.zero_le N) (by show π ^ 0 ∈ L; rw [pow_zero]; exact hOL 1 (one_mem _))
     have hk₀max : π ^ (k₀ + 1) ∉ L := fun h =>
       Nat.findGreatest_is_greatest (P := fun k => π ^ k ∈ L) (Nat.lt_succ_self k₀) (hN _ h) h
 

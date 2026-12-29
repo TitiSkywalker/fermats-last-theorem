@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import Theorems.Thm_TwoChartCech_finrank_H0_gluedLinesSections_eq_one_and_subsingleton_H1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import Theorems.Thm_TwoChartCech_finrank_H0_gluedLinesSections_eq_one_and_subsingleton_H1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_finrank_H0_sub_finrank_H1_gluedLinesSections
 
 set_option autoImplicit false
@@ -74,8 +79,7 @@ def π (hBB' : B ≤ B') : (↥W ⧸ ((A ⊔ B).comap W.subtype)) →ₗ[k] ↥W
 
 theorem ker_ψ : LinearMap.ker (ψ A B B') = (A ⊓ B).comap (A ⊓ B').subtype := by
   ext v
-  simp only [ψ, LinearMap.mem_ker, LinearMap.comp_apply, mkQ_apply, Quotient.mk_eq_zero, mem_comap,
-    Submodule.subtype_apply, Submodule.coe_inclusion, mem_inf]
+  simp only [ψ, LinearMap.mem_ker, LinearMap.comp_apply, mkQ_apply, Quotient.mk_eq_zero, Submodule.subtype_apply, Submodule.coe_inclusion, mem_inf]
   exact ⟨fun h => ⟨v.2.1, h⟩, fun h => h.2⟩
 
 theorem range_ψ_eq_ker_φbar (hBB' : B ≤ B') (hB'W : B' ≤ W) :
@@ -83,14 +87,14 @@ theorem range_ψ_eq_ker_φbar (hBB' : B ≤ B') (hB'W : B' ≤ W) :
   ext q
   induction q using Submodule.Quotient.induction_on with
   | _ v =>
-    simp only [LinearMap.mem_range, LinearMap.mem_ker, φbar, liftQ_apply, LinearMap.comp_apply, mkQ_apply,
+    simp only [LinearMap.mem_ker, φbar, liftQ_apply, LinearMap.comp_apply, mkQ_apply,
       Quotient.mk_eq_zero, mem_comap, Submodule.subtype_apply, Submodule.coe_inclusion]
     constructor
     · rintro ⟨w, hw⟩
 
       have hvw : (v : F) - w ∈ B := by
         have := (Submodule.Quotient.eq _).mp hw.symm
-        simpa [ψ, mem_comap] using this
+        simpa [ψ] using this
       have : (v : F) = w + ((v : F) - w) := by abel
       rw [this]
       exact add_mem (mem_sup_left w.2.1) (mem_sup_right hvw)
@@ -100,7 +104,7 @@ theorem range_ψ_eq_ker_φbar (hBB' : B ≤ B') (hB'W : B' ≤ W) :
         have : a = (v : F) - b := by rw [← hab]; abel
         rw [this]; exact sub_mem v.2 (hBB' hb)
       refine ⟨⟨a, ha, haB'⟩, ?_⟩
-      simp only [ψ, LinearMap.comp_apply, mkQ_apply]
+      simp only [ψ, mkQ_apply]
       apply (Submodule.Quotient.eq _).mpr
       simp only [mem_comap, Submodule.subtype_apply, Submodule.coe_sub, Submodule.coe_inclusion]
       have : a - (v : F) = -b := by rw [← hab]; abel
@@ -111,13 +115,13 @@ theorem range_φbar_eq_ker_π (hBB' : B ≤ B') (hB'W : B' ≤ W) :
   ext q
   induction q using Submodule.Quotient.induction_on with
   | _ w =>
-    simp only [LinearMap.mem_range, LinearMap.mem_ker, π, Submodule.factor, mapQ_apply, LinearMap.id_apply,
+    simp only [LinearMap.mem_range, LinearMap.mem_ker, π, mapQ_apply, LinearMap.id_apply,
       Quotient.mk_eq_zero, mem_comap, Submodule.subtype_apply]
     constructor
     · rintro ⟨q, hq⟩
       induction q using Submodule.Quotient.induction_on with
       | _ v =>
-        simp only [φbar, liftQ_apply, LinearMap.comp_apply, mkQ_apply] at hq
+        simp only [φbar, LinearMap.comp_apply, mkQ_apply] at hq
         have hvw : (v : F) - w ∈ A ⊔ B := by
           have := (Submodule.Quotient.eq _).mp hq
           simpa [mem_comap] using this
@@ -127,7 +131,7 @@ theorem range_φbar_eq_ker_π (hBB' : B ≤ B') (hB'W : B' ≤ W) :
     · intro hw
       obtain ⟨a, ha, b, hb, hab⟩ := mem_sup.mp hw
       refine ⟨Submodule.Quotient.mk ⟨b, hb⟩, ?_⟩
-      simp only [φbar, liftQ_apply, LinearMap.comp_apply, mkQ_apply]
+      simp only [φbar, LinearMap.comp_apply, mkQ_apply]
       apply (Submodule.Quotient.eq _).mpr
       simp only [mem_comap, Submodule.subtype_apply, Submodule.coe_sub, Submodule.coe_inclusion]
       have : b - (w : F) = -a := by rw [← hab]; abel
@@ -247,7 +251,7 @@ theorem map_range_cechDiff (n m : ℤ) :
     (LinearMap.range (gluedLinesSections k a b lam n m).cechDiff).map (M01equiv a b lam).toLinearMap =
       (Asub a b lam ⊔ Bsub a b lam n m).comap (Wsub a b lam).subtype := by
   ext w
-  simp only [Submodule.mem_map, LinearMap.mem_range, Submodule.mem_comap, Submodule.subtype_apply,
+  simp only [LinearMap.mem_range, Submodule.mem_comap, Submodule.subtype_apply,
     LinearEquiv.coe_coe]
   constructor
   · rintro ⟨x, ⟨⟨u, v⟩, rfl⟩, rfl⟩
@@ -338,7 +342,7 @@ def lead (n m : ℤ) : ↥(Bsub a b lam n m) →ₗ[k] k where
 
 theorem ker_lead (n m : ℤ) : LinearMap.ker (lead a b lam n m) = (Bsub a b lam (n - 1) m).comap (Bsub a b lam n m).subtype := by
   ext v
-  simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply]
+  simp only [Submodule.mem_comap, Submodule.subtype_apply]
   change v.1.1.coeff n = 0 ↔ (v : Amb k) ∈ gluedLinesM1 k a b lam (n - 1) m
   obtain ⟨hcond, h1, h2⟩ := v.2
   rw [mul_T_mem_invPolyPart_iff] at h1
@@ -389,7 +393,7 @@ def lead₂ (n m : ℤ) : ↥(Bsub a b lam n m) →ₗ[k] k where
 
 theorem ker_lead₂ (n m : ℤ) : LinearMap.ker (lead₂ a b lam n m) = (Bsub a b lam n (m - 1)).comap (Bsub a b lam n m).subtype := by
   ext v
-  simp only [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply]
+  simp only [LinearMap.mem_ker, Submodule.subtype_apply]
   change v.1.2.coeff m = 0 ↔ (v : Amb k) ∈ gluedLinesM1 k a b lam n (m - 1)
   obtain ⟨hcond, h1, h2⟩ := v.2
   rw [mul_T_mem_invPolyPart_iff] at h2

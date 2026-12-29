@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularForm_exists_qExpansion_eq_aeval_mul_pow_levelOne
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_levelOne_qExpansion_coeff_mem_of_coeff_le_mem
 
 open UpperHalfPlane
@@ -34,7 +39,7 @@ theorem B_eq (N i : ℕ) :
       PowerSeries.map (Int.castRingHom ℂ) ModularCurve.eisenstein4 :=
     ModularCurve.qExpansion_E4_eq_map_eisenstein4
   rw [h4, ModularCurve.qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit, B, cInt]
-  simp only [map_mul, map_pow, mul_pow]
+  simp only [map_mul, map_pow]
   ring
 
 theorem coeff_B (N i m : ℕ) :

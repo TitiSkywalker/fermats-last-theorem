@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_localLevelOne_bump_of_forall_apply_diagZ_mul_scalarPi_zpow_eq_ite
 
 set_option autoImplicit false
@@ -119,10 +124,10 @@ theorem eq_unipotent_mul_torus_mul_diagGL (b : GL (Fin 2) K)
     Matrix.GeneralLinearGroup.val_mkOfDetNeZero]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, e₁]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, e₂, div_mul_cancel₀ _ hd]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, hb10]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, e₂]
+  · simp [Matrix.mul_apply, e₁]
+  · simp [Matrix.mul_apply, e₂, div_mul_cancel₀ _ hd]
+  · simp [Matrix.mul_apply, hb10]
+  · simp [Matrix.mul_apply, e₂]
 
 end Torus
 
@@ -194,7 +199,7 @@ theorem solution
         fin_cases i <;> fin_cases j <;> simp [hvu1, hvu2]
       · intro i j
         rw [val_inv_diagGL]
-        fin_cases i <;> fin_cases j <;> simp [map_inv₀, hvu1, hvu2]
+        fin_cases i <;> fin_cases j <;> simp [hvu1, hvu2]
     have e1 : π ^ m * u1 = a := by
       rw [hu1, mul_comm, mul_assoc, ← zpow_add₀ hπ, neg_add_cancel, zpow_zero, mul_one]
     have e2 : π ^ n * u2 = d := by

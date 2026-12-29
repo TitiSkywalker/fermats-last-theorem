@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
-import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_coker
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_coker
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_isCoherent_relHPresheaf_chow
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_isQuasicoherent_relHPresheaf_chow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafConstructions
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_exists_hom_relHPresheaf_zero
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isCoherent_coker
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_isQuasicoherent_coker
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_isCoherent_relHPresheaf_chow
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_Leray_isQuasicoherent_relHPresheaf_chow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_chowSES
 attribute [-instance] ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
 attribute [-simp] ProjSpaceCech.GradedModule.mk.injEq ProjSpaceCech.GradedModule.mk.sizeOf_spec ProjSpaceCech.GradedModule.Frac.mk.sizeOf_spec ProjSpaceCech.GradedModule.Presentation.mk.injEq ProjSpaceCech.GradedModule.Frac.mk.injEq ProjSpaceCech.GradedModule.Presentation.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.shift_toLinearMap ProjSpaceCech.GradedModule.Hom.mk.sizeOf_spec ProjSpaceCech.GradedModule.Hom.mk.injEq
@@ -144,8 +149,7 @@ theorem chow_restrict_isIso {W : Z.Opens} (hWU : W ≤ D.U) :
       (Limits.pullback.congrHom rfl (Z.homOfLE_ι hWU).symm).hom ≫
       (Limits.pullbackLeftPullbackSndIso D.p D.U.ι (Z.homOfLE hWU)).inv ≫
       Limits.pullback.snd _ _ = D.p ∣_ W := by
-    simp only [Limits.pullbackLeftPullbackSndIso_inv_snd_snd, Limits.pullback.congrHom_hom,
-      Category.assoc]
+    simp only [Limits.pullbackLeftPullbackSndIso_inv_snd_snd, Category.assoc]
 
     erw [Limits.pullback.lift_snd]
     rw [Category.comp_id, (isPullback_morphismRestrict D.p W).flip.isoPullback_hom_snd]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_heckeU_alSlash_eq_alSlash_sum_slash_transpose_of_dvd_div
 
 set_option autoImplicit false
@@ -32,12 +38,12 @@ theorem identity_real (Q R M q' s a b j j' c : ℤ) (hM : M = Q * R) (hQ : Q = q
     have := congrArg (fun z : ℤ => (z : ℝ)) hX; push_cast at this; linarith
   have hMr : (M : ℝ) = Q * R := by exact_mod_cast hM
   have hQr : (Q : ℝ) = q' * s := by exact_mod_cast hQ
-  simp only [gam, Matrix.map, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [gam, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, eq_intCast, Int.cast_add, Int.cast_sub, Int.cast_mul, Int.cast_pow,
     Int.cast_neg, Int.cast_one]
   ext i k
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero] <;>
     (simp only [hc, hb, hMr, hQr]; field_simp; ring)
 
 theorem det_gam (Q R M q' s a b j j' c : ℤ) (hM : M = Q * R) (hQ : Q = q' * s) (hR : R ≠ 0) (hq' : q' ≠ 0)
@@ -73,7 +79,7 @@ theorem val_mapGL_STS (n : ℤ) :
     rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
       ModularGroup.coe_S, ModularGroup.coe_T_zpow, Matrix.adjugate_fin_two]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have h2 : ((Matrix.SpecialLinearGroup.mapGL ℝ (ModularGroup.S * ModularGroup.T ^ (-n) * ModularGroup.S⁻¹) : GL (Fin 2) ℝ) :
         Matrix (Fin 2) (Fin 2) ℝ) =
       (((ModularGroup.S * ModularGroup.T ^ (-n) * ModularGroup.S⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)).map (Int.castRingHom ℝ) :=
@@ -97,7 +103,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (k : ℤ) (g : GL (Fin 2) ℝ) (F
     (∑ i ∈ s, F i) ∣[k] g = ∑ i ∈ s, (F i) ∣[k] g := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 end FAL

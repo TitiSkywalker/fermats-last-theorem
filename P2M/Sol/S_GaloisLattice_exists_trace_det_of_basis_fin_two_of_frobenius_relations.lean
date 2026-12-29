@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisLattice_exists_trace_det_of_basis_fin_two_of_frobenius_relations
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -51,8 +56,7 @@ theorem toV_injective : Function.Injective (toV p T) := by
   intro x y hxy
   have : (Algebra.linearMap ℤ_[p] ℚ_[p]).rTensor T ((TensorProduct.lid ℤ_[p] T).symm x) =
       (Algebra.linearMap ℤ_[p] ℚ_[p]).rTensor T ((TensorProduct.lid ℤ_[p] T).symm y) := by
-    simp only [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply,
-      map_one]
+    simp only [TensorProduct.lid_symm_apply, LinearMap.rTensor_tmul, Algebra.linearMap_apply]
     exact hxy
   exact (TensorProduct.lid ℤ_[p] T).symm.injective (h2 this)
 
@@ -302,7 +306,7 @@ theorem cayleyHamilton_fin_two {C : Type} [CommRing C] (N : Matrix (Fin 2) (Fin 
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [Matrix.mul_apply] <;> ring
 
 theorem cayleyHamilton_fin_two_apply {C : Type} [CommRing C] (N : Matrix (Fin 2) (Fin 2) C)
     (i j : Fin 2) : (N * N) i j - N.trace * N i j + N.det * (1 : Matrix (Fin 2) (Fin 2) C) i j = 0 := by
@@ -790,7 +794,7 @@ theorem finite_level_tr [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T]
       - (tr (hcomm := hcomm) b τ : Module.End ℚ_[p] (V p T))
       = cN 0 0 * cP 0 0 + cN 0 1 * cP 1 0 + cN 1 0 * cP 0 1 + cN 1 1 * cP 1 1 := by
     have h := congrArg Subtype.val e_tr
-    simp only [AddSubgroupClass.coe_sub, Subalgebra.coe_add, Subalgebra.coe_mul] at h
+    simp only [Subalgebra.coe_add, Subalgebra.coe_mul] at h
     exact h
   have hΘ : Θ p T 𝕋 ((K + K) + (K + K)) (m + (K + K + (K + K)))
       ((tr (hcomm := hcomm) b (σ * τ) : Module.End ℚ_[p] (V p T))
@@ -834,7 +838,7 @@ theorem finite_level_dt [Module.Free ℤ_[p] T] [Module.Finite ℤ_[p] T]
       = (cN 0 0 + cN 1 1 + cN 0 0 * cN 1 1 - cN 0 1 * cN 1 0)
         * (cP 0 0 * cP 1 1 - cP 0 1 * cP 1 0) := by
     have h := congrArg Subtype.val e_dt
-    simp only [AddSubgroupClass.coe_sub, Subalgebra.coe_add, Subalgebra.coe_mul] at h
+    simp only [AddSubgroupClass.coe_sub, Subalgebra.coe_add] at h
     exact h
   have h1 : Θ p T 𝕋 (K + K) (m + (K + K + (K + K)))
       (cN 0 0 + cN 1 1 + cN 0 0 * cN 1 1 - cN 0 1 * cN 1 0) := by
@@ -1231,7 +1235,7 @@ theorem main𝕋 (hfaith : ∀ t : 𝕋, (∀ x : T, t • x = 0) → t = 0)
   · intro σ
     apply hψinj
     have e := congrArg Subtype.val (tr_mul_self (ρ := ρ) (hcomm := hcomm) b σ)
-    simp only [Subalgebra.coe_mul, Subalgebra.coe_add] at e
+    simp only [Subalgebra.coe_add] at e
     rw [map_add, map_mul, map_mul, ← htt, ← htt, ← hdd, map_ofNat, trJ, trJ, dtJ]
     exact e
   · intro σ x

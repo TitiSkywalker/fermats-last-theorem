@@ -1,8 +1,11 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_AutomorphicForm_matrixCoeff_mem_iSup_typeSubmodule_and_matrixCoeff_inv_mem_iSup_typeSubmodule_dual_of_forall_mem_iSup_typeSubmodule_comp
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Theorems.Thm_AutomorphicForm_matrixCoeff_mem_iSup_typeSubmodule_and_matrixCoeff_inv_mem_iSup_typeSubmodule_dual_of_forall_mem_iSup_typeSubmodule_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_star_mem_archCutSubmodule_of_finiteDimensional_of_forall_comp_mul_mem_of_support
 
 set_option autoImplicit false
@@ -70,7 +73,7 @@ theorem mem_typeSubmodule_of_isRightEquivariantOn {ι : H →* G} (hι : Functio
     { toFun := fun w x => ℓ' (QuotientGroup.mk x) (ρ (cosetCoord ι x) w)
       map_add' := fun w₁ w₂ => funext fun x => by simp only [map_add, Pi.add_apply]
       map_smul' := fun a w => funext fun x => by
-        simp only [map_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply] }
+        simp only [map_smul, Pi.smul_apply, RingHom.id_apply] }
   have hT : AutomorphicForm.IsRightEquivariant ι ρ T := by
     intro k w x
     show ℓ' (QuotientGroup.mk x) (ρ (cosetCoord ι x) (ρ k w)) =
@@ -339,7 +342,7 @@ theorem dotProduct_Mint_mulVec (x y : m → ℂ) {Φ : Kc → Matrix m m ℂ} (h
     x ⬝ᵥ (Mint μ Φ *ᵥ y) = ∫ κ, x ⬝ᵥ (Φ κ *ᵥ y) ∂μ := by
   have hI : ∀ i j, Integrable (fun κ => Φ κ i j) μ := fun i j =>
     integrable_of_continuous μ (continuous_apply_apply_of_continuous hΦ i j)
-  simp only [dotProduct, Matrix.mulVec, Mint_apply, Finset.mul_sum]
+  simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
   rw [integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ =>
     ((hI i j).mul_const _).const_mul _]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -586,7 +589,7 @@ theorem star_mem_iSup_typeSubmodule_dual
       show Bs.repr (piE ι E hE κ (Bs q)) p = LinearMap.toMatrix Bs Bs (piE ι E hE κ) p q
       rw [LinearMap.toMatrix_apply]
     have h := congrArg (fun v : E => (v : G → ℂ) x) hsum
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, smul_eq_mul] at h
     exact h
 
   set Hm₀ := Hm μ ι E hE with hHm₀
@@ -612,7 +615,7 @@ theorem star_mem_iSup_typeSubmodule_dual
       refine Finset.sum_congr rfl fun b _ => ?_
       rw [Finset.sum_apply]
       refine Finset.sum_congr rfl fun a _ => ?_
-      simp only [Pi.smul_apply, smul_eq_mul]
+      simp only [Pi.smul_apply]
       ring
     rw [h]
     exact Submodule.sum_mem _ fun b _ => Submodule.sum_mem _ fun a _ => Submodule.smul_mem _ _ (hcoef a b)
@@ -627,7 +630,7 @@ theorem star_mem_iSup_typeSubmodule_dual
     { toFun := fun c g => conj (e p (rep g)) * c (crd g)
       map_add' := fun c c' => funext fun g => by simp only [Pi.add_apply, mul_add]
       map_smul' := fun a c => funext fun g => by
-        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        simp only [Pi.smul_apply, RingHom.id_apply]
         ring }
   let Ω' : Fin (Module.finrank ℂ E) → (⊤ : Submodule ℂ (Kc → ℂ)) →ₗ[ℂ] (G → ℂ) := fun p =>
     (Ω p).comp (Submodule.subtype ⊤)
@@ -665,7 +668,7 @@ theorem star_mem_iSup_typeSubmodule_dual
   have hfexp : f = ∑ q, Bs.repr ⟨f, hfE⟩ q • e q := by
     have h := Bs.sum_repr ⟨f, hfE⟩
     have h' := congrArg (Subtype.val : E → G → ℂ) h
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h'
+    simp only [Submodule.coe_sum] at h'
     exact h'.symm
   have hconj_f : (fun x => conj (f x)) = ∑ q, conj (Bs.repr ⟨f, hfE⟩ q) • fun x => conj (e q x) := by
     funext x
@@ -733,7 +736,7 @@ theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ rowIsoSet K
     simpa using h
   have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ^ 2 + b ^ 2 = 1 → a ≤ 1 := by
     intro a b ha hb h
-    nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+    linarith [sq_nonneg b, sq_nonneg (a - 1)]
   fin_cases i <;> fin_cases j
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) hr0
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) (by rw [add_comm]; exact hr0)
@@ -862,7 +865,7 @@ theorem solution
         LinearMap.toMatrix Bs Bs (piE (rowIsometryInclAt₀ F w) E hE κ) p q
       rw [LinearMap.toMatrix_apply]
     have h := congrArg (fun u : E => (u : AdelicGL2 (𝓞 F) F → ℂ) x) hsum
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, smul_eq_mul] at h
     exact h
   have hcoef : ∀ a b : Fin (Module.finrank ℂ E),
       (fun κ : rowIsometrySubgroup₀ w.Completion => P κ⁻¹ a b) ∈ ⨆ j : Fin (tys.card w), typeSubmodule (MonoidHom.id (rowIsometrySubgroup₀ w.Completion)) (tys.rep w j).ρ.dual :=
@@ -881,7 +884,7 @@ theorem solution
     { toFun := fun c' g => c q (rep g) * c' (crd g)
       map_add' := fun c₁ c₂ => funext fun g => by simp only [Pi.add_apply, mul_add]
       map_smul' := fun a c₁ => funext fun g => by
-        simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+        simp only [Pi.smul_apply, RingHom.id_apply]
         ring }
   let Ω' : Fin (Module.finrank ℂ E) → (⊤ : Submodule ℂ (rowIsometrySubgroup₀ w.Completion → ℂ)) →ₗ[ℂ] (AdelicGL2 (𝓞 F) F → ℂ) := fun q =>
     (Ω q).comp (Submodule.subtype ⊤)
@@ -899,7 +902,7 @@ theorem solution
 
   have hvt : (fun x : AdelicGL2 (𝓞 F) F => v x⁻¹) = ∑ q, ∑ p, (e p 1) • Ω q (fun κ => P κ⁻¹ p q) := by
     funext g
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Finset.sum_apply, smul_eq_mul]
     show v g⁻¹ = ∑ q, ∑ p, e p 1 * (c q (rep g) * P (crd g)⁻¹ p q)
     have hr : rep g = g * (rowIsometryInclAt₀ F w (crd g))⁻¹ := eq_mul_inv_of_mul_eq (hdec g)
     have hg : g⁻¹ = rowIsometryInclAt₀ F w (crd g)⁻¹ * (rep g)⁻¹ := by

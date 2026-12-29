@@ -1,18 +1,19 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_unitsMap_sigmaTensor_eq_self_iff_mem_range_unitsMap_includeRight
-import Theorems.Thm_AutomorphicForm_exists_units_eq_inv_mul_unitsMap_sigmaTensor_of_norm_eq_one
-import Theorems.Thm_AutomorphicForm_isClosedEmbedding_unitsMap_includeRight
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
-import Theorems.Thm_MeasureTheory_Measure_exists_map_apply_out_haarQuotient_eq_smul_restrict_range_of_isOpen_range
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_unitsMap_sigmaTensor_eq_self_iff_mem_range_unitsMap_includeRight
+public import Theorems.Thm_AutomorphicForm_exists_units_eq_inv_mul_unitsMap_sigmaTensor_of_norm_eq_one
+public import Theorems.Thm_AutomorphicForm_isClosedEmbedding_unitsMap_includeRight
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
+public import Theorems.Thm_MeasureTheory_Measure_exists_map_apply_out_haarQuotient_eq_smul_restrict_range_of_isOpen_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_lintegral_units_tensor_eq_mul_lintegral_ker_norm_of_forall_lintegral_mul_includeRight_eq
 
 set_option autoImplicit false
@@ -107,7 +108,7 @@ theorem twq_mem (σ : L ≃ₐ[K] L) (s : (L ⊗[K] InfiniteAdeleRing K)ˣ) : tw
   have : Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K) (Units.map (↑(AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ)) s) =
       Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K) s := by
     apply Units.ext
-    simp only [Units.coe_map, MonoidHom.coe_coe, RingHom.coe_coe]
+    simp only [Units.coe_map, MonoidHom.coe_coe]
     exact norm_sigmaTensor K L σ (s : (L ⊗[K] InfiniteAdeleRing K))
   rw [this, inv_mul_cancel]
 
@@ -202,7 +203,7 @@ theorem solution
     · intro h
       have h' := congrArg (fun u : ↥(Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K)).ker => (u : (L ⊗[K] InfiniteAdeleRing K)ˣ)) h
       simp only [hf, twqU_apply] at h'
-      have h'' : x⁻¹ * Units.map (↑(AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ)) x = 1 := by simpa using h'
+      have h'' : x⁻¹ * Units.map (↑(AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ)) x = 1 := h'
       exact (inv_mul_eq_one.mp h'').symm
 
   haveI : SigmaCompactSpace (L ⊗[K] InfiniteAdeleRing K)ˣ := sigmaCompactSpace_of_locallyCompact_secondCountable
@@ -342,7 +343,7 @@ theorem solution
       rw [Filter.EventuallyEq, ae_iff]
       refine measure_mono_null (fun p hp => ?_) hρ0
       simp only [Set.mem_setOf_eq] at hp ⊢
-      exact hBS (by simpa using hp)
+      exact hBS (hp)
 
     have hinner : ∀ᵐ q ∂HQ, ∫ x : ↥N, g' ((x : (L ⊗[K] InfiniteAdeleRing K)ˣ) * q.out) ∂μN = Gf (f q.out) := by
       filter_upwards [hnull] with q hq

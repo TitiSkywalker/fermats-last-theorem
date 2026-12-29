@@ -1,17 +1,18 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_PeterssonIntegral
-import Definitions.Def_AutomorphicForm_WindowedSiegelSet
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
-import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_PeterssonIntegral
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_AutomorphicForm_exists_isFundamentalDomain_globalPoints_range_restrict_ideleNorm_det_Icc
+public import Theorems.Thm_AutomorphicForm_exists_finset_central_slab_covering_of_coversModCentre
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measurableSet_isFundamentalDomain_subset_iUnion_centreCutSiegelSet_of_coversModCentre
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq
@@ -59,7 +60,7 @@ theorem exists_measurableSet_isFundamentalDomain_subset {S T E : Set α}
     have h1 : MeasurableSet {x : α | g • x ∈ E} := (measurable_const_smul g) hE
     have h2 : MeasurableSet {x : α | ∀ g' : G, g' • x ∈ E → f g ≤ f g'} := by
       have : {x : α | ∀ g' : G, g' • x ∈ E → f g ≤ f g'} = ⋂ g' : G, ({x : α | g' • x ∈ E}ᶜ ∪ {_x | f g ≤ f g'}) := by
-        ext x; simp [Set.mem_iInter, imp_iff_not_or]
+        ext x; simp [imp_iff_not_or]
       rw [this]
       exact MeasurableSet.iInter fun g' => ((measurable_const_smul g') hE).compl.union (MeasurableSet.const _)
     exact (hS₂m.inter h1).inter h2
@@ -111,7 +112,7 @@ theorem exists_measurableSet_isFundamentalDomain_subset {S T E : Set α}
         exact measure_smul_null hnull g⁻¹
       rw [ae_iff]
       refine measure_mono_null (fun x hx => ?_) this
-      simp only [Set.mem_setOf_eq, not_forall, not_not] at hx
+      simp only [not_forall, not_not] at hx
       obtain ⟨g, hg⟩ := hx
       exact Set.mem_iUnion.mpr ⟨g, hg⟩
     filter_upwards [hS₁.ae_covers, hbad] with x hx hx'

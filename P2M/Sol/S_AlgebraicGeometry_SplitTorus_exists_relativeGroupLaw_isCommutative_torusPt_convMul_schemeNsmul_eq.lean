@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_relativeGroupLaw_isCommutative_torusPt_convMul_schemeNsmul_eq
 
 set_option autoImplicit false
@@ -272,7 +278,7 @@ noncomputable abbrev powRingHom (S : Type u) [CommRing S] (d n : ℕ) : torusCoo
 
 theorem powRingHom_single (n : ℕ) (a : Fin d → ℤ) (b : S) :
     powRingHom S d n (AddMonoidAlgebra.single a b) = AddMonoidAlgebra.single (n • a) b := by
-  simp [AddMonoidAlgebra.mapDomainRingHom_apply, Finsupp.mapDomain_single]
+  simp [Finsupp.mapDomain_single]
 
 theorem schemeNsmul_torusLaw (n : ℕ) :
     (torusLaw S d).schemeNsmul n = Spec.map (CommRingCat.ofHom (powRingHom S d n)) := by
@@ -397,7 +403,7 @@ def resVec (r : Fin d → Fin n) : Fin d → ℤ := fun i => (r i : ℕ)
 theorem nsmul_divPart_add_resVec_modPart (v : Fin d → ℤ) :
     n • divPart n v + resVec (modPart hn v) = v := by
   funext i
-  simp only [Pi.add_apply, Pi.smul_apply, divPart, resVec, modPart]
+  simp only [Pi.add_apply, divPart, resVec, modPart]
   rw [Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast hn.ne'))]
   exact Int.mul_ediv_add_emod _ _
 

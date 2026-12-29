@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import Theorems.Thm_Algebra_FormallyUnramified_ext_of_isHausdorff
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+public import Theorems.Thm_Algebra_FormallyUnramified_ext_of_isHausdorff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_algEquiv_residue_eq_of_isLocalRing_of_isAdicComplete
 
 set_option autoImplicit false

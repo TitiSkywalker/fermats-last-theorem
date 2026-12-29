@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IntermediateField_exists_frobenius_adjoin_rootsOfUnity_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_algEquiv_apply_eq_pow_of_pow_eq_one
 
 set_option autoImplicit false

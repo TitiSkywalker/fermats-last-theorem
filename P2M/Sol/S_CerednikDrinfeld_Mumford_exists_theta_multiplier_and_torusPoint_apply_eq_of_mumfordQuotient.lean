@@ -1,26 +1,21 @@
-import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_pow_valuation_ratClosure_natCast_le_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import P2M.Util
+module
+public import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_exists_pow_valuation_ratClosure_natCast_le_of_liesOverPrime
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_theta_multiplier_and_torusPoint_apply_eq_of_mumfordQuotient
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq
 
@@ -147,7 +142,7 @@ theorem solution
       exact (pow_le_one₀ zero_le' hp1).trans (one_le_pow₀ hinv)
     · have : z m - algebraMap K₀ A.valuation.Completion x =
           a - algebraMap K₀ A.valuation.Completion (x - ϖ.ϖ ^ m) := by
-        simp only [hzdef, map_sub, map_pow]; ring
+        simp only [hzdef, map_sub]; ring
       rw [this]
       exact han'.2 _
   have hzinj : Function.Injective z := by

@@ -1,23 +1,29 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_Deformation_SplitCoordinates
-import Theorems.Thm_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_toPowerSeries_of_natural_of_mem_radical
-import Theorems.Thm_Deformation_DieudonneModule_eval_injective_and_exists_eval_eq_of_isLocalRing_cartierDual
-import Theorems.Thm_Deformation_HondaSystem_SplitCoordinates_map_mem_fontaineFunctor_and_described
-import Theorems.Thm_Deformation_HondaSystem_SplitCoordinates_map_eq_phi0_of_forall_exists_convMul_apply_kappa_X
-import Theorems.Thm_MvFormalGroup_exists_algHom_apply_eq_of_isNilpotent_of_ker_eq_span_nthSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_UnipotentWittCovector
+public import Definitions.Def_Dieudonne_FontaineFunctor
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_Deformation_SplitCoordinates
+public import Theorems.Thm_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_toPowerSeries_of_natural_of_mem_radical
+public import Theorems.Thm_Deformation_DieudonneModule_eval_injective_and_exists_eval_eq_of_isLocalRing_cartierDual
+public import Theorems.Thm_Deformation_HondaSystem_SplitCoordinates_map_mem_fontaineFunctor_and_described
+public import Theorems.Thm_Deformation_HondaSystem_SplitCoordinates_map_eq_phi0_of_forall_exists_convMul_apply_kappa_X
+public import Theorems.Thm_MvFormalGroup_exists_algHom_apply_eq_of_isNilpotent_of_ker_eq_span_nthSeries
+import all Mathlib.RingTheory.MvPowerSeries.Evaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_exists_mvFormalGroup_cocycle_of_splitCoordinates
 attribute [-instance] Deformation.WittGroup.instAlgebra Deformation.WittGroup.instHopfAlgebra Deformation.WittGroup.instInhabited Deformation.WittGroup.instCommRing Deformation.WittGroup.instBialgebra Deformation.WittGroup.instIsCocomm HopfAlgebra.HopfIdealQuotient.instIsCocomm HopfAlgebra.HopfIdealQuotient.instBialgebra HopfAlgebra.HopfIdealQuotient.instHopfAlgebra Ideal.isHopfIdeal_bot HopfAlgebra.flat_quotient_bot HopfAlgebra.finiteType_quotient HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl CartierDual.instIsCocommViaBialgebra CartierDual.instModuleFreeViaBialgebra CartierDual.instModuleFiniteViaBialgebra
 attribute [-simp] Deformation.WittGroup.coe_univHom Deformation.WittGroup.counit_X Deformation.WittGroup.rehom_apply Deformation.WittGroup.lift_X Deformation.WittGroup.antipode_X Deformation.WittGroup.comul_X Deformation.WittGroup.pointsEquiv_symm_apply_X Deformation.WittGroup.coeff_univ HopfAlgebra.HopfIdealQuotient.comul_mk HopfAlgebra.antipodeAlgHom_apply HopfAlgebra.quotientFactorBialgHom_apply_mk HopfAlgebra.quotientBialgHom_apply HopfAlgebra.quotientLiftPoint_mk HopfAlgebra.convCompMonoidHom_apply HopfAlgebra.HopfIdealQuotient.antipode_mk HopfAlgebra.HopfIdealQuotient.counit_mk ModpDieudonneRealization.mk.sizeOf_spec ModpDieudonneRealization.mk.injEq HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply
@@ -27,6 +33,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 open MvPowerSeries
@@ -1305,7 +1312,7 @@ theorem raiseEt_mul {g : Type u} [CommRing g] [Algebra 𝓞 g] {v : ℕ} (y₁ y
       (WithConv.toConv (raiseEt p 𝒮 y₁ w hw) * WithConv.toConv (raiseEt p 𝒮 y₂ w hw)).ofConv := by
   intro w
   induction w with
-  | zero => intro h; obtain rfl := Nat.le_zero.mp h; simp only [raiseEt, liftToR_self]
+  | zero => intro h; obtain rfl := Nat.le_zero.mp h; simp only [liftToR_self]
   | succ w ih =>
     intro h
     by_cases hv : v = w + 1
@@ -1472,12 +1479,12 @@ theorem comp_raiseEt {g' : Type u} [CommRing g'] [Algebra 𝓞 g'] (φ : g →�
     ∀ (w : ℕ) (hw : v ≤ w), φ.comp (raiseEt p 𝒮 y w hw) = raiseEt p 𝒮 (φ.comp y) w hw := by
   intro w
   induction w with
-  | zero => intro h; obtain rfl := Nat.le_zero.mp h; simp only [raiseEt, liftToR_self]
+  | zero => intro h; obtain rfl := Nat.le_zero.mp h; simp only [liftToR_self]
   | succ w ih =>
     intro h
     by_cases hv : v = w + 1
-    · subst hv; simp only [raiseEt, liftToR_self]
-    · simp only [raiseEt, liftToR_succ _ (show v ≤ w by omega) h]
+    · subst hv; simp only [liftToR_self]
+    · simp only [liftToR_succ _ (show v ≤ w by omega) h]
       rw [← AlgHom.comp_assoc]
       exact congrArg (fun ψ => AlgHom.comp ψ _) (ih (by omega))
 

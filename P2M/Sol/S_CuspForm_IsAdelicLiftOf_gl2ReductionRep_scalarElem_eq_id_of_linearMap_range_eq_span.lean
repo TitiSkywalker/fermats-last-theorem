@@ -1,9 +1,14 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_ReductionFunctor
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_centralScalar_mul
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_ReductionFunctor
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_apply_centralScalar_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_gl2ReductionRep_scalarElem_eq_id_of_linearMap_range_eq_span
 
 set_option autoImplicit false

@@ -1,27 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integral_integral_upperUnipotent3_translate_mem_gl3CyclicSubspace_of_congruenceK1_invariant
 
 set_option autoImplicit false
@@ -84,7 +81,7 @@ theorem exists_finset_integral_eq_sum
     hKm.inter ((isOpen_discrete {c}).preimage hqc).measurableSet
   have hcover : K = ⋃ c ∈ S, (K ∩ q ⁻¹' {c}) := by
     ext z
-    simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff, exists_and_left, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage, exists_and_left, exists_prop]
     constructor
     · intro hz; exact ⟨hz, q z, by rw [hS, Set.Finite.mem_toFinset]; exact ⟨z, hz, rfl⟩, rfl⟩
     · rintro ⟨hz, _, _, _⟩; exact hz
@@ -173,9 +170,9 @@ theorem congruenceK1_mem_nhds_one (f : ℕ) : congruenceK1 (𝓞 ℚ) ℚ p f �
       ((hent id continuous_id rfl 2 0 f).and ((hent id continuous_id rfl 2 1 f).and (hent id continuous_id rfl 2 2 f))))).mono ?_
     intro k hk
     refine ⟨hk.1, hk.2.1, ?_, ?_, ?_⟩
-    · simpa [Matrix.one_apply_ne] using hk.2.2.1
-    · simpa [Matrix.one_apply_ne] using hk.2.2.2.1
-    · simpa [Matrix.one_apply_eq] using hk.2.2.2.2
+    · simpa using hk.2.2.1
+    · simpa using hk.2.2.2.1
+    · simpa using hk.2.2.2.2
   exact Filter.mem_of_superset hall fun k hk => ⟨⟨hk.1, hk.2.1⟩, hk.2.2.1, hk.2.2.2.1, hk.2.2.2.2⟩
 
 theorem exists_open_stabiliser (f : ℕ) (W₀ : LocalGL3 p → ℂ)
@@ -192,28 +189,28 @@ theorem exists_open_stabiliser (f : ℕ) (W₀ : LocalGL3 p → ℂ)
 
 theorem n_split (u y : p.adicCompletion ℚ) : (upperUnipotent3 u 0 y : LocalGL3 p) = upperUnipotent3 u 0 0 * upperUnipotent3 0 0 y := by
   apply Units.ext; ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem n_split' (u y : p.adicCompletion ℚ) : (upperUnipotent3 u 0 y : LocalGL3 p) = upperUnipotent3 0 0 y * upperUnipotent3 u 0 0 := by
   apply Units.ext; ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem n₁_add (a b : p.adicCompletion ℚ) : (upperUnipotent3 0 0 (a + b) : LocalGL3 p) = upperUnipotent3 0 0 a * upperUnipotent3 0 0 b := by
   apply Units.ext; ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 theorem n₂_add (a b : p.adicCompletion ℚ) : (upperUnipotent3 (a + b) 0 0 : LocalGL3 p) = upperUnipotent3 a 0 0 * upperUnipotent3 b 0 0 := by
   apply Units.ext; ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 theorem n_zero : (upperUnipotent3 0 0 0 : LocalGL3 p) = 1 := by
   apply Units.ext; ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem continuous_n₁ : Continuous fun y : p.adicCompletion ℚ => (upperUnipotent3 0 0 y : LocalGL3 p) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> first | exact continuous_const | exact continuous_id
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact continuous_const | exact continuous_id
   · have : (fun y : p.adicCompletion ℚ => (((upperUnipotent3 0 0 y : LocalGL3 p))⁻¹ : LocalGL3 p).val) =
         fun y : p.adicCompletion ℚ => (upperUnipotent3 0 0 y : LocalGL3 p).inv := by funext y; rfl
     rw [this]
@@ -224,7 +221,7 @@ theorem continuous_n₁ : Continuous fun y : p.adicCompletion ℚ => (upperUnipo
 theorem continuous_n₂ : Continuous fun u : p.adicCompletion ℚ => (upperUnipotent3 u 0 0 : LocalGL3 p) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> first | exact continuous_const | exact continuous_id
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact continuous_const | exact continuous_id
   · have : (fun u : p.adicCompletion ℚ => (((upperUnipotent3 u 0 0 : LocalGL3 p))⁻¹ : LocalGL3 p).val) =
         fun u : p.adicCompletion ℚ => (upperUnipotent3 u 0 0 : LocalGL3 p).inv := by funext u; rfl
     rw [this]

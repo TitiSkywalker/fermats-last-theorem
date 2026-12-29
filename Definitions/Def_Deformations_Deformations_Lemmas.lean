@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceCompletion
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 lemma IsLinearTopology.exists_ideal_isMaximal_and_isOpen
     (R : Type*) [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]

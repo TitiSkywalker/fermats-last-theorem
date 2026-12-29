@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_index_gamma1_mul_eq_of_prime_of_not_dvd
 
 set_option autoImplicit false
@@ -11,7 +16,7 @@ namespace CuspKit
 
 theorem map_apply (N : ℕ) (γ : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N)) γ) i j = ((γ i j : ℤ) : ZMod N) := by
-  simp [Matrix.SpecialLinearGroup.map_apply_coe]
+  simp
 
 theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
     g ∈ (CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) ↔
@@ -30,7 +35,7 @@ theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
       simp [ModularGroup.coe_T_zpow]
     · ext i j
       rw [map_apply]
-      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
+      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11]
 
 section Unipotent
 
@@ -96,11 +101,11 @@ theorem index_unipotent :
       rw [Matrix.SpecialLinearGroup.coe_inv]
     have e00 : (x⁻¹ * y) 0 0 = x 1 1 * y 0 0 - x 0 1 * y 1 0 := by
       show (((x⁻¹ : Gp) : Matrix (Fin 2) (Fin 2) (ZMod p)) * (y : Matrix (Fin 2) (Fin 2) (ZMod p))) 0 0 = _
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two]
       ring
     have e10 : (x⁻¹ * y) 1 0 = - x 1 0 * y 0 0 + x 0 0 * y 1 0 := by
       show (((x⁻¹ : Gp) : Matrix (Fin 2) (Fin 2) (ZMod p)) * (y : Matrix (Fin 2) (Fin 2) (ZMod p))) 1 0 = _
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two]
     have e11 : (x⁻¹ * y) 1 1 = - x 1 0 * y 0 1 + x 0 0 * y 1 1 := by
       show (((x⁻¹ : Gp) : Matrix (Fin 2) (Fin 2) (ZMod p)) * (y : Matrix (Fin 2) (Fin 2) (ZMod p))) 1 1 = _
       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
@@ -234,9 +239,9 @@ theorem solution
     have hγM : γ ∈ CongruenceSubgroup.Gamma1 M := by
       rw [CongruenceSubgroup.Gamma1_mem]
       refine ⟨?_, ?_, ?_⟩
-      · simpa using (hγij 0 0).1
-      · simpa using (hγij 1 1).1
-      · simpa using (hγij 1 0).1
+      · exact (hγij 0 0).1
+      · exact (hγij 1 1).1
+      · exact (hγij 1 0).1
     refine ⟨⟨γ, hγM⟩, ?_⟩
     rw [hfapp]
     ext i j

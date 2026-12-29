@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_exists_isPrincipal_degree_eq_zero_forall_mem_support_add_of_surgery
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution
       have hVmem : V ∈ D.support.filter (fun V => ¬ good V) :=
         Finset.mem_filter.mpr ⟨hV, hbad⟩
       have hne : (D V).natAbs ≠ 0 := by
-        simpa [Int.natAbs_ne_zero] using Finsupp.mem_support_iff.mp hV
+        simpa using Finsupp.mem_support_iff.mp hV
       have hle : (D V).natAbs ≤ ∑ V ∈ D.support.filter (fun V => ¬ good V), (D V).natAbs :=
         Finset.single_le_sum (f := fun V => (D V).natAbs) (fun _ _ => Nat.zero_le _) hVmem
       omega

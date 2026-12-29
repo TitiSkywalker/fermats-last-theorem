@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_j
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Theorems.Thm_WeierstrassCurve_veluQuotient2_j
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_eq_of_veluQuotient2_j_eq_of_not_isIntegral_j
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -109,8 +113,7 @@ theorem solution
       (16 * x₁^2 - 31 * x₁ * x₂ - x₁ * x₃ + 16 * x₂^2 - x₂ * x₃ + x₃^2) * (256 * x₁^4 - 272 * x₁^3 * x₂ - 752 * x₁^3 * x₃ + 33 * x₁^2 * x₂^2 + 750 * x₁^2 * x₂ * x₃ + 753 * x₁^2 * x₃^2 - 272 * x₁ * x₂^3 + 750 * x₁ * x₂^2 * x₃ - 1500 * x₁ * x₂ * x₃^2 - 2 * x₁ * x₃^3 + 256 * x₂^4 - 752 * x₂^3 * x₃ + 753 * x₂^2 * x₃^2 - 2 * x₂ * x₃^3 + x₃^4) = 0 := by
     linear_combination (-(1 / 1048576) : F) * hjeq
 
-  have hint : ∀ n : ℤ, _root_.IsIntegral ℤ ((n : ℤ) : F) := fun n => by
-    simpa using (isIntegral_algebraMap (R := ℤ) (A := F) (x := n))
+  have hint : ∀ n : ℤ, _root_.IsIntegral ℤ ((n : ℤ) : F) := fun n => (isIntegral_algebraMap (R := ℤ) (A := F) (x := n))
 
   rcases mul_eq_zero.mp hprod with h | hQ15
   · rcases mul_eq_zero.mp h with h | hQ7

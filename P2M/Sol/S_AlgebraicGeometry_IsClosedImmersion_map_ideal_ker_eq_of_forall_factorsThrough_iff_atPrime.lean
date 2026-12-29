@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IsClosedImmersion_map_ideal_ker_eq_of_forall_factorsThrough_iff_atPrime
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem appLE_SpecMap_comp_fromSpec {A : Scheme.{0}} {U : A.Opens} (hU : IsAffin
         (Opposite.op ⊤ : (Spec Γ(A, U)).Opensᵒᵖ) ⟶ Opposite.op ⊤) = 𝟙 _ := Subsingleton.elim _ _
     rw [this, CategoryTheory.Functor.map_id, Category.comp_id]
   have h2 : (Spec.map (CommRingCat.ofHom q)).appLE ⊤ ⊤ e₂ = (Spec.map (CommRingCat.ofHom q)).appTop := by
-    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop]
+    simp only [Scheme.Hom.appLE]
     have : ((homOfLE e₂).op : (Opposite.op ((Spec.map (CommRingCat.ofHom q)) ⁻¹ᵁ ⊤)) ⟶ Opposite.op ⊤) = 𝟙 _ :=
       Subsingleton.elim _ _
     rw [this]

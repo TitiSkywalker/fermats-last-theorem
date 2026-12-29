@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_GL2Real_withDensity_volume_iwasawaBox_eq_two_mul_pi
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_GL2Real_withDensity_volume_iwasawaBox_eq_two_mul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_map_entries_eq_smul_withDensity_and_apply_iwasawaBox_eq_of_gram_real
 
 set_option autoImplicit false
@@ -171,7 +176,7 @@ theorem coordMap_eq_comp {n : ℕ} (e e' : Fin n → V) (P : Matrix (Fin n) (Fin
     (hP : ∀ j, e' j = ∑ i, P i j • e i) :
     coordMap e' = coordMap e ∘ (Matrix.toLin' P) := by
   funext c
-  simp only [coordMap, Function.comp_apply, Matrix.toLin'_apply]
+  simp only [Function.comp_apply, Matrix.toLin'_apply]
   calc ∑ j, c j • e' j = ∑ j, ∑ i, (c j * P i j) • e i := by
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [hP j, Finset.smul_sum]
@@ -316,8 +321,8 @@ def mk (a : Fin 4 → ℝ) : Ent := ![![a 0, a 1], ![a 2, a 3]]
 theorem sum_stdE (a : Fin 4 → ℝ) : ∑ k, a k • stdE k = Matrix.of (mk a) := by
   ext i j
   simp only [Matrix.sum_apply, Matrix.smul_apply, stdE, rowIdx, colIdx, mk, Fin.sum_univ_four,
-    Matrix.of_apply, smul_eq_mul]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+    Matrix.of_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 def estd (k : Fin 4) : Mcx := iotaM (stdE k)
 
@@ -342,7 +347,7 @@ theorem linearIndependent_estd : LinearIndependent ℝ estd := by
     simp [iotaM_apply, iotaE]
   have e : ∀ i j, mk a i j = 0 := fun i j => by
     have := congrFun (congrFun h2 i) j
-    simpa using this
+    exact this
   fin_cases k
   · exact e 0 0
   · exact e 0 1
@@ -376,7 +381,7 @@ theorem gramDet_estd : gramDet Bcx estd = -16 := by
     ext i j
     simp only [Matrix.of_apply, estd, Bcx_iotaM, stdE, rowIdx, colIdx, Matrix.trace_fin_two, Matrix.mul_apply,
       Fin.sum_univ_two]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.single]
+    fin_cases i <;> fin_cases j <;> simp
   rw [gramDet, hG]
   simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ]
   norm_num
@@ -433,7 +438,7 @@ theorem gramMeasure_estd : gramMeasure Bcx estd = (4 : ℝ≥0∞) • Measure.m
     rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, ENNReal.ofReal_natCast]
     norm_num
   · exact measurable_pi_iff.mpr fun i => measurable_pi_iff.mpr fun j => by
-      fin_cases i <;> fin_cases j <;> simp [mk] <;> exact measurable_pi_apply _
+      fin_cases i <;> fin_cases j <;> simp <;> exact measurable_pi_apply _
 
 theorem gramMeasure_eq_of_span {n : ℕ} (e : Fin n → Mcx) (hli : LinearIndependent ℝ e)
     (hspan : (Submodule.span ℝ (Set.range e) : Set Mcx) = Set.range iotaM) :

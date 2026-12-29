@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_realize_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_realize_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ComplexPlaceDictionary_exists_realize_mul_deriv_realize_eq_div_add
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -465,7 +470,7 @@ theorem local_form {τ : ℂ} {e : ℕ} (he : 0 < e) {k : ℤ} (hk : -1 ≤ k) {
     exact hs.mul ((analyticAt_const.mul hu).add ((analyticAt_id.sub analyticAt_const).mul hu.deriv))
   have hFτ : F τ = ((d : ℂ) + 1) * (s τ * u τ) := by
     rw [hF]
-    simp only [sub_self, zero_mul, add_zero]
+    simp only [sub_self, add_zero]
     ring
   have hderivπ : deriv fπ =ᶠ[𝓝[≠] τ]
       fun z => (z - τ) ^ d * (((d : ℂ) + 1) * u z + (z - τ) * deriv u z) := by
@@ -538,7 +543,7 @@ theorem main (D : ComplexPlaceDictionary N) [∀ w : Place ℂ (CF N), w.DCoordG
   have hsplit : (D.pt τ).ord c = -1 ∨ 0 ≤ (D.pt τ).ord c := by
     rcases eq_or_lt_of_le hord with h | h
     · exact Or.inl h.symm
-    · exact Or.inr (by simpa using Int.add_one_le_iff.mpr h)
+    · exact Or.inr (Int.add_one_le_iff.mpr h)
   have hπ0 : π ≠ 0 := by
     rintro rfl
     simp at hπ

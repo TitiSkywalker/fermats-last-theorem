@@ -1,10 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_DrinfeldCurve_FunctionField
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_ArithmeticGalois
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import Definitions.Def_GaloisRep_TameCharacter
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

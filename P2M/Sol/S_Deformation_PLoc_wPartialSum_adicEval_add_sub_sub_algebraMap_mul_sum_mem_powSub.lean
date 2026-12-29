@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
-import Theorems.Thm_add_pow_prime_pow_eq_add_mul_add_mul_of_ne_two_or_two_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_Dieudonne_FontaineFunctor
+public import Theorems.Thm_MvFormalGroup_adicEval_add_sub_adicEval_sub_sum_mul_mem_span_sq
+public import Theorems.Thm_add_pow_prime_pow_eq_add_mul_add_mul_of_ne_two_or_two_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_PLoc_wPartialSum_adicEval_add_sub_sub_algebraMap_mul_sum_mem_powSub
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem solution
       rw [h0]
       have h1 : MvFormalGroup.adicEval J (x + z) (a i n) =
           u n + ∑ j : Fin d, D n j * z j + e * ((p : g) ^ r) ^ 2 := by
-        rw [he]; simp only [hu, hD]; ring
+        rw [he]; simp only [hD]; ring
       rw [h1, mul_add, Finset.mul_sum]
       simp only [z]
       ring_nf

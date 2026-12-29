@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_prime_of_mem_inertiaSubgroupIn_of_cyc_eq_one
-import Theorems.Thm_ValuationSubring_inertiaCharacter_eq_one_of_apply_kummerRoot_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_prime_of_mem_inertiaSubgroupIn_of_cyc_eq_one
+public import Theorems.Thm_ValuationSubring_inertiaCharacter_eq_one_of_apply_kummerRoot_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
 
 set_option autoImplicit false

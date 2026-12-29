@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ResidualRealization
-import Theorems.Thm_Representation_exists_basis_toMatrix_mem_subfield_of_trace_det_mem_of_hasEigenvalue
-import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
-import Theorems.Thm_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ResidualRealization
+public import Theorems.Thm_Representation_exists_basis_toMatrix_mem_subfield_of_trace_det_mem_of_hasEigenvalue
+public import Theorems.Thm_Representation_span_range_eq_top_of_isIrreducible
+public import Theorems.Thm_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_semisimple_descent_of_trace_det_mem_range_finite
 
 set_option autoImplicit false
@@ -43,7 +48,7 @@ theorem span_eq_top_of_span_map_eq_top (f : K →+* L) (S : Set (Matrix n n K))
     intro M
     rw [hℓsum, map_sum]
     simp only [ℓ', LinearMap.sum_apply, LinearMap.smul_apply, entryLM_apply, Matrix.map_apply,
-      smul_eq_mul, map_sum, map_mul]
+      map_sum, map_mul]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring
   have hker : (⊤ : Submodule L (Matrix n n L)) ≤ LinearMap.ker ℓ' := by
@@ -152,7 +157,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
   let ρ' : Representation Ω (L ≃ₐ[K] L) V :=
     { toFun := fun g => (ρ g).toLinearMap
       map_one' := by rw [map_one]; rfl
-      map_mul' := fun g h => by simp [LinearEquiv.coe_toLinearMap_mul] }
+      map_mul' := fun g h => by simp }
   have hρ' : ∀ g, ρ' g = (ρ g).toLinearMap := fun g => rfl
   haveI : Nontrivial (Subrepresentation ρ') := ⟨⊥, ⊤, fun hbt => by
     have h1 : (⊥ : Subrepresentation ρ').toSubmodule = (⊤ : Subrepresentation ρ').toSubmodule := by rw [hbt]
@@ -188,7 +193,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
     haveI := hfin
     have hfo : IsOfFinOrder (⟨ρ g₀, g₀, rfl⟩ : ρ.range) := isOfFinOrder_of_finite _
     obtain ⟨n, hn, h1⟩ := hfo.exists_pow_eq_one
-    exact ⟨n, hn, by simpa using congrArg Subtype.val h1⟩
+    exact ⟨n, hn, congrArg Subtype.val h1⟩
   have han : a ^ n = 1 := by
     obtain ⟨v, hv⟩ := ha.exists_hasEigenvector
     have hgv : ρ g₀ v = a • v := hv.apply_eq_smul
@@ -246,7 +251,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
         Set.range (fun g => (φ g : Matrix (Fin 2) (Fin 2) E)) =
         (LinearMap.toMatrix b b).toLinearMap '' Set.range ρ' := by
       ext N
-      simp only [Set.mem_image, Set.mem_range, hφ, LinearEquiv.coe_coe]
+      simp only [Set.mem_image, Set.mem_range, hφ]
       constructor
       · rintro ⟨_, ⟨g, rfl⟩, rfl⟩
         exact ⟨ρ' g, ⟨g, rfl⟩, (hmE g).symm ▸ rfl⟩
@@ -298,7 +303,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
       ((ρ₁ g : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map R.subtype := by
     intro g
     refine Matrix.ext fun i j => ?_
-    simp only [ρ₀', MonoidHom.comp_apply, Matrix.map_apply, Matrix.GeneralLinearGroup.map_apply]
+    simp only [MonoidHom.comp_apply, Matrix.map_apply, Matrix.GeneralLinearGroup.map_apply]
     exact he _
 
   let P : GL (Fin 2) Ω := Matrix.GeneralLinearGroup.map (algebraMap E Ω) Q
@@ -310,7 +315,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
       rw [← hρ₀', Matrix.map_map]
       congr 1
     rw [h1, ← hQ g]
-    simp only [Units.val_mul, Matrix.map_mul, ← hφ, hmE]
+    simp only [Units.val_mul, Matrix.map_mul, hmE]
     congr 2
   let V₀ := Fin 2 → k
   let ρ₀ : (L ≃ₐ[K] L) →* (V₀ ≃ₗ[k] V₀) :=
@@ -348,7 +353,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
         Matrix.map_one _ (map_zero ι) (map_one ι)]
     have h3 : ρ₀' σ = 1 := Units.ext (by
       have := Matrix.map_injective ι.injective h2
-      simpa using this)
+      exact this)
     show ((LinearMap.GeneralLinearGroup.generalLinearEquiv k V₀).toMonoidHom.comp
       Matrix.GeneralLinearGroup.toLin.toMonoidHom) (ρ₀' σ) = 1
     rw [h3, map_one]
@@ -360,7 +365,7 @@ theorem main {K L : Type} [Field K] [Field L] [Algebra K L] (M p : ℕ) [Fact p.
           Set.range (fun g => ((ρ₀' g : GL (Fin 2) k) : Matrix (Fin 2) (Fin 2) k)) =
           (conjEquiv Q).toLinearMap '' Set.range (fun g => (φ g : Matrix (Fin 2) (Fin 2) E)) := by
         ext N
-        simp only [Set.mem_image, Set.mem_range, LinearEquiv.coe_coe, conjEquiv_apply]
+        simp only [Set.mem_image, LinearEquiv.coe_coe, conjEquiv_apply]
         constructor
         · rintro ⟨_, ⟨g, rfl⟩, rfl⟩
           exact ⟨_, ⟨g, rfl⟩, by rw [hQ g, hρ₀']⟩

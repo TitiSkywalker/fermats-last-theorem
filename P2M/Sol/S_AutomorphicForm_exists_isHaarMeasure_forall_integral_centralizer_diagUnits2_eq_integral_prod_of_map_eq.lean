@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isHaarMeasure_forall_integral_centralizer_diagUnits2_eq_integral_prod_of_map_eq
 
 set_option autoImplicit false
@@ -93,7 +99,7 @@ theorem mem_Cent_iff {p q : (InfiniteAdeleRing K)ˣ} (hpq : IsUnit ((p : Infinit
       exact (Units.mul_right_eq_zero u).mp this
   · rintro ⟨h01, h10⟩
     apply Units.ext
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp only [Units.val_mul]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
 
@@ -102,9 +108,9 @@ theorem diagUnits2_mem_Cent (p q : (InfiniteAdeleRing K)ˣ) (r : (InfiniteAdeleR
   rw [Cent, Subgroup.mem_centralizer_iff]
   simp only [Set.mem_singleton_iff, forall_eq]
   apply Units.ext
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 def e00 {p q : (InfiniteAdeleRing K)ˣ} (hpq : IsUnit ((p : InfiniteAdeleRing K) - (q : InfiniteAdeleRing K)))
     (x : Cent K p q) : (InfiniteAdeleRing K)ˣ where

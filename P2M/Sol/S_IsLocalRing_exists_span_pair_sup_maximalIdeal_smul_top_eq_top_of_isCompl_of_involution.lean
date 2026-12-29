@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_span_pair_sup_maximalIdeal_smul_top_eq_top_of_isCompl_of_involution
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem core (X Y : Submodule R V) (hXY : IsCompl X Y) (φ : ↥X ≃ₗ[R] R)
   set π : V →ₗ[R] R := φ.toLinearMap ∘ₗ X.projectionOnto Y hXY with hπ
 
   have hπY : ∀ y ∈ Y, π y = 0 := fun y hy => by
-    simp only [hπ, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [hπ, LinearMap.coe_comp, Function.comp_apply,
       Submodule.projectionOnto_apply_of_mem_right hXY hy, map_zero]
   have hkerπ : ∀ v : V, π v = 0 → v ∈ Y := fun v hv => by
     have : X.projectionOnto Y hXY v = 0 := by

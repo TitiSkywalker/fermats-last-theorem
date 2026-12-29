@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeLocalized
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeLocalized
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ne_zero_lambdaEval_eq_zero
 
 set_option autoImplicit false
@@ -37,8 +43,7 @@ theorem lambdaEval_psiT : lambdaEval q A (psiT A data) = 0 := by
     congr 1
     apply Polynomial.ringHom_ext
     · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, hθ,
-        map_intCast, eq_intCast]
+      simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hθ,
         Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hgen0]
   set E : LaurentSeries ℚ →+* LaurentSeries L := laurentMap (algebraMap ℚ L) with hE
@@ -49,7 +54,7 @@ theorem lambdaEval_psiT : lambdaEval q A (psiT A data) = 0 := by
     apply Polynomial.ringHom_ext
     · intro n
       simp only [RingHom.coe_comp, Function.comp_apply, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-        map_intCast, eq_intCast, evalAtLambdaInt]
+        map_intCast, eq_intCast]
     · rw [RingHom.coe_comp, Function.comp_apply, RingHom.coe_comp, Function.comp_apply, evalAtLambdaInt_X, hE,
         laurentMap_laurentMap, hZ, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, lambdaModC]
   have hΨ : data.Ψ.eval₂ θ (lambdaNModC L q) = 0 := by
@@ -72,8 +77,7 @@ theorem psiT_ne_zero : psiT A data ≠ 0 := by
         = Polynomial.C.comp (Polynomial.eval₂RingHom (Int.castRingHom A) 0) := by
       apply Polynomial.ringHom_ext
       · intro n
-        simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-          map_intCast, eq_intCast]
+        simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, map_intCast, eq_intCast]
       · simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
         show eval₂Hom Polynomial.C ![0, Polynomial.X] (MvPolynomial.X 0) = Polynomial.C 0
         rw [eval₂Hom_X', map_zero]; rfl

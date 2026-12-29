@@ -1,14 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_smul_eq_one_of_isOfFinOrder
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_swap
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_DiscreteProjectiveAction
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_smul_eq_one_of_isOfFinOrder
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_swap
+public import Mathlib.Tactic.Group
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
 
 set_option autoImplicit false
@@ -44,10 +44,10 @@ theorem solution
   rw [key]
 
   have e : z₀ = pmoebius K₀ (ρ γ⁻¹) (pmoebius K₀ (ρ γ) z₀) := by
-    rw [← pmoebius_mul K₀ hz₀, ← map_mul, inv_mul_cancel, map_one]; simp [pmoebius]
+    rw [← pmoebius_mul K₀ hz₀, ← map_mul, inv_mul_cancel, map_one]; simp
   have e2 := congrArg (fun Q => theta ρ (pmoebius K₀ (ρ γ) z₀) Q b a) e
   rw [e2]
-  have hone : ∀ y : K, pmoebius K₀ (1 : PGL(2, K₀)) y = y := fun y => by simp [pmoebius]
+  have hone : ∀ y : K, pmoebius K₀ (1 : PGL(2, K₀)) y = y := fun y => by simp
   refine theta_smul_eq_one_of_isOfFinOrder K₀ K ϖ hex ρ hρ γ⁻¹ hγ.inv hγz₀ hb ha ?_ ?_
   · intro δ h
     apply hz₀b (γ⁻¹ * δ⁻¹)

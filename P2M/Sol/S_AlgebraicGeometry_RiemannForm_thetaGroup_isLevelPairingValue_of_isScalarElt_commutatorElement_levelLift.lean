@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_schemeNsmul_mul_and_translation_comp_schemeNsmul
-import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_schemeNsmul_mul_and_translation_comp_schemeNsmul
+public import Theorems.Thm_AlgebraicGeometry_RiemannForm_isConstScalar_pullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_isLevelPairingValue_of_isScalarElt_commutatorElement_levelLift
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem assoc_app₃ (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T') (M : T'.Modules)
     simp only [Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv, Iso.app_hom, Iso.app_inv, eqToIso.hom]
     exact h4
   have := congrArg Iso.inv hiso
-  simp only [Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv, eqToIso.inv,
+  simp only [Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom, Iso.app_hom, eqToIso.inv,
     Category.assoc] at this
   exact this
 
@@ -191,7 +196,7 @@ theorem isIso_fiber (g : Aut (modulePair (A := A) M)) : IsIso g.hom.fiber := by
     ⟨(Scheme.Modules.pullback g.hom.base).map g.inv.fiber ≫
       (Scheme.Modules.pullbackComp g.hom.base g.inv.base).hom.app M ≫ eqToHom q1 ≫ (Scheme.Modules.pullbackId A).hom.app M, by
     rw [reassoc_of% h1]
-    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, Iso.inv_hom_id_app]
+    simp only [eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, Iso.inv_hom_id_app]
     rfl⟩
 
   haveI : IsSplitMono ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := inferInstance
@@ -202,7 +207,7 @@ theorem isIso_fiber (g : Aut (modulePair (A := A) M)) : IsIso g.hom.fiber := by
         (Scheme.Modules.pullbackComp g.inv.base g.hom.base).hom.app M =
         (Scheme.Modules.pullbackId A).inv.app M ≫ eqToHom q2.symm := h2
     rw [← h2']
-    simp only [Category.assoc, Iso.hom_inv_id_app, Functor.comp_obj, Category.comp_id]
+    simp only [Category.assoc, Iso.hom_inv_id_app, Functor.comp_obj]
     erw [Category.comp_id]
   haveI : IsSplitEpi ((Scheme.Modules.pullback g.inv.base).map g.hom.fiber) := IsSplitEpi.mk'
     ⟨(Scheme.Modules.pullbackComp g.inv.base g.hom.base).hom.app M ≫ eqToHom q2 ≫
@@ -333,7 +338,7 @@ theorem sigma_eq' (T S N Ty : A ⟶ A) (hx : T ≫ N = N) (hS : S ≫ N = N ≫ 
         (Scheme.Modules.pullbackCongr hTS).inv.app ((Scheme.Modules.pullback N).obj 𝓛) ≫
         ((transportIso hx 𝓛).symm ≪≫ (Scheme.Modules.pullback T).mapIso φ ≪≫
           (Scheme.Modules.pullbackComp T S).app ((Scheme.Modules.pullback N).obj 𝓛)).inv := by
-  simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Iso.symm_symm_eq, Functor.mapIso_hom,
+  simp only [Iso.trans_hom, Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Functor.mapIso_hom,
     Functor.mapIso_inv, Iso.app_inv, Functor.map_comp, Category.assoc]
   rw [can_coh'_assoc T S N Ty hx hS hTS 𝓛]
 
@@ -358,7 +363,7 @@ theorem coreKey (M : A.Modules) (x g : Aut (modulePair (A := A) M))
         (Scheme.Modules.pullbackComp g.hom.base x.hom.base).hom.app M) ≫ eqToHom q2 := by
   have key := Hom.congr (comp_commutator_hom x g)
   simp only [categoryStruct_comp_fiber, categoryStruct_comp_base, Scheme.Modules.fibration_map_toFunctor,
-    fib_mapComp_inv_app, Category.assoc] at key
+    fib_mapComp_inv_app] at key
   have hζf : (⁅x, g⁆ : Aut _).hom.fiber =
       thetaGroup.unitReading M hB ≫ (Scheme.Modules.pullbackId A).inv.app _ ≫ (Scheme.Modules.pullbackCongr hB).inv.app _ := by
     simp only [thetaGroup.unitReading, Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app]

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Definitions.Def_Nat_MacaulayPow
-import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
-import Theorems.Thm_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Definitions.Def_Nat_MacaulayPow
+public import Theorems.Thm_MvPolynomial_finrank_piece_succ_le_macaulayPow
+public import Theorems.Thm_MvPolynomial_forall_finrank_piece_succ_eq_macaulayPow_of_finrank_piece_succ_eq_macaulayPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 
 set_option autoImplicit false
@@ -150,7 +155,7 @@ theorem mem_shift_iff {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ 
   constructor
   · rintro ⟨b, hb, rfl⟩
     refine ⟨?_, by simpa using hb⟩
-    simp [var]
+    simp
   · rintro ⟨h1, h2⟩
     exact ⟨_, h2, sub_var_add_var n h u h1⟩
 
@@ -174,7 +179,7 @@ theorem MonW_succ {j : ℕ} (h : j < n + 1) (e : ℕ) :
     · refine Or.inr ⟨by omega, ?_, fun i hi => ?_⟩
       · have := degree_sub_var n h u (by omega)
         omega
-      · simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply]
+      · simp only [Finsupp.coe_tsub, Pi.sub_apply]
         rw [hsupp i hi]; simp
   · rintro (⟨hdeg, hsupp⟩ | ⟨h1, hdeg, hsupp⟩)
     · exact ⟨hdeg, fun i hi => hsupp i (by omega)⟩
@@ -182,7 +187,7 @@ theorem MonW_succ {j : ℕ} (h : j < n + 1) (e : ℕ) :
       · have := degree_sub_var n h u h1
         omega
       · have := hsupp i hi
-        simp only [Finsupp.coe_tsub, Pi.sub_apply, var_apply] at this
+        simp only [Finsupp.coe_tsub, var_apply] at this
         have hij : (i : ℕ) ≠ j := by omega
         simpa [hij] using this
 
@@ -245,7 +250,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
   let φ : ↥V →ₗ[K] (↥D → K) :=
     { toFun := fun p m => coeff m.1 p.1
       map_add' := fun p q => by ext m; simp
-      map_smul' := fun c p => by ext m; simp [coeff_smul] }
+      map_smul' := fun c p => by ext m; simp }
   have hφ : ∀ (p : ↥V) (m : ↥D), φ p m = coeff m.1 p.1 := fun _ _ => rfl
 
   have hker : LinearMap.ker φ = Submodule.comap V.subtype (J.restrictScalars K) := by
@@ -263,7 +268,7 @@ theorem finrank_piece_eq_card (K : Type) [Field K] (J : Ideal (MvPolynomial (Fin
       Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (isHomogeneous_monomial _ (hD m.1 m.2))
     refine ⟨⟨q, hq⟩, funext fun m' => ?_⟩
     rw [hφ]
-    simp only [q, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [q, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_eq_single m']
     · simp
     · intro m _ hm
@@ -447,7 +452,7 @@ theorem mul_mem_of_saturated {J : Ideal (MvPolynomial (Fin (n + 1)) K)} (N : ℕ
   obtain ⟨i, hi⟩ := exists_le_of_degree_ge n N μ (hdeg ▸ hk)
   have hμ' : μ = (μ - Finsupp.single i N) + Finsupp.single i N := by
     rw [tsub_add_cancel_of_le]
-    exact Finsupp.single_le_iff.2 (by simpa using hi)
+    exact Finsupp.single_le_iff.2 (hi)
   rw [hμ', monomial_add_single, mul_assoc]
   exact J.mul_mem_left _ (hq i)
 

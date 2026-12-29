@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_eq_sum_prod_archComponent_of_isArchKFinite
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem exists_eval_combination (W : Submodule ℂ (X → ℂ)) [FiniteDimension
     funext x
     have := hw (ev x) (Submodule.subset_span ⟨x, rfl⟩)
     rw [hev] at this
-    simpa using this
+    exact this
   have hΦ : Φ = ⊤ := by
     have h := Subspace.dualCoannihilator_dualAnnihilator_eq (W := Φ)
     rw [hco, Submodule.dualAnnihilator_bot] at h
@@ -124,7 +130,7 @@ theorem eq_of_glFin_eq_of_forall_archComponent_eq {g g' : AdelicGL2 (𝓞 F) F}
   · funext v
     have h := congrArg (fun m : GL (Fin 2) v.Completion => (m : Matrix (Fin 2) (Fin 2) v.Completion) i j)
       (ha v)
-    simp only [archComponent_apply, glArch_apply] at h
+    simp only [archComponent_apply] at h
     exact h
   · have h := congrArg
       (fun m : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F) =>
@@ -476,7 +482,7 @@ theorem bEquiv_add {μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} {u v : AdelicGL
 theorem bEquiv_smul {μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} (a : ℂ) {v : AdelicGL2 (𝓞 F) F → ℂ}
     (hv : BEquiv F μ ν v) : BEquiv F μ ν (a • v) := by
   intro b hb hf hr g
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   rw [hv b hb hf hr g]
   ring
 
@@ -559,7 +565,7 @@ theorem good_locRes {μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} {U : AdelicGL2
     refine Submodule.sum_mem _ fun j _ => ?_
     rw [map_smul]
     refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
     exact ⟨j, rfl⟩
   ·
     intro bb hbb hbbr g _

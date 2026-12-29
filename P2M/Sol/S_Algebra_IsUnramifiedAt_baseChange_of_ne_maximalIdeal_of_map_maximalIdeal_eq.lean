@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_IsUnramifiedAt_baseChange_of_ne_maximalIdeal_of_map_maximalIdeal_eq
 
 set_option autoImplicit false
@@ -62,5 +68,5 @@ theorem solution
           TensorProduct.smul_tmul, Module.mem_annihilator.mp hs w, TensorProduct.tmul_zero]
     | add x y hx hy => rw [smul_add, hx, hy, add_zero]
   have := hle hann
-  simp [Ideal.mem_comap] at this
+  simp at this
   exact this

@@ -1,9 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UnramifiedWhittaker_exists_hasProd_eulerFactors_and_integral_zetaIntegrand_eq
 
 set_option autoImplicit false
@@ -88,7 +93,7 @@ private theorem tsum_heckeRecursionSeq_mul_heckePoly (hN : N ≠ 0) {Y : ℂ}
   have e1 : 1 + ∑' m, heckeRecursionSeq N lam om (m + 1) * Y ^ (m + 1) =
       ∑' m, heckeRecursionSeq N lam om m * Y ^ m := by
     have h := hs.sum_add_tsum_nat_add 1
-    simpa [Finset.sum_range_one] using h
+    simpa using h
   have e2 : (1 + lam / N * Y) + ∑' m, heckeRecursionSeq N lam om (m + 2) * Y ^ (m + 2) =
       ∑' m, heckeRecursionSeq N lam om m * Y ^ m := by
     have h := hs.sum_add_tsum_nat_add 2
@@ -262,7 +267,7 @@ private theorem torusValue_eq_mul_heckeRecursionSeq {I : Type*} [Fintype I] [Non
     have k0 := key 0
     rw [torusValue_eq_zero_of_neg hN hK hψ1 hg₀ (by norm_num : ((0 : ℕ) : ℤ) - 1 < 0), mul_zero,
       add_zero] at k0
-    simpa using k0.symm
+    exact k0.symm
   · intro k
     have k1 := key (k + 1)
     have e1 : (((k + 1 : ℕ) : ℤ) - 1) = (k : ℤ) := by push_cast; ring
@@ -750,7 +755,7 @@ private theorem diagZ_add_one_eq_mul {K : Type*} [Field K] (π : K) (hπ : π �
     diagZ π hπ (m + 1) = diagZ π hπ m * diagZ π hπ 1 := by
   refine GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [diagZ, Matrix.mul_apply, Fin.sum_univ_two, zpow_add_one₀ hπ]
+    simp [diagZ, Matrix.mul_apply, zpow_add_one₀ hπ]
 
 private theorem diagZ_eq_diagZ_one_zpow {K : Type*} [Field K] (π : K) (hπ : π ≠ 0) (m : ℤ) :
     diagZ π hπ m = diagZ π hπ 1 ^ m := by

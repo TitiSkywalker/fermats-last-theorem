@@ -1,7 +1,11 @@
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import P2M.Util
+module
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_of_isPullback_of_isNilpotent_ker_of_relativeGroupLaw
 
 set_option autoImplicit false
@@ -30,7 +34,7 @@ theorem preimage_singleton_eq_image {T' T : Type u} [CommRing T'] [CommRing T]
   have hw : ∀ x₀ : A₀, f.base (g.base x₀) = (Spec.map (CommRingCat.ofHom π)).base (f₀.base x₀) := by
     intro x₀
     have := congrArg (fun k => k.base x₀) hg.w
-    simpa using this
+    exact this
   ext x
   constructor
   · intro hx
@@ -38,10 +42,10 @@ theorem preimage_singleton_eq_image {T' T : Type u} [CommRing T'] [CommRing T]
     refine ⟨x₀, ?_, rfl⟩
     have h1 : (Spec.map (CommRingCat.ofHom π)).base (f₀.base x₀) =
         (Spec.map (CommRingCat.ofHom π)).base s := by
-      rw [← hw]; simpa using hx
+      rw [← hw]; exact hx
     exact hbhomeo.injective h1
   · rintro ⟨x₀, hx₀, rfl⟩
-    have hx₀' : f₀.base x₀ = s := by simpa using hx₀
+    have hx₀' : f₀.base x₀ = s := hx₀
     rw [Set.mem_preimage, Set.mem_singleton_iff, hw, hx₀']
 
 theorem isConnected_fibre {T' T : Type u} [CommRing T'] [CommRing T]

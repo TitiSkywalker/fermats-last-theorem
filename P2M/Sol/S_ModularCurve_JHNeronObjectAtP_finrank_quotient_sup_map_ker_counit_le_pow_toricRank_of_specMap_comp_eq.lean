@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_iso_torus_kerPair_abqFibre
-import Theorems.Thm_AlgebraicGeometry_SplitTorus_isFinite_schemeKerStr_and_finrank_eq_of_iso_torusScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKerPair
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_exists_iso_torus_kerPair_abqFibre
+public import Theorems.Thm_AlgebraicGeometry_SplitTorus_isFinite_schemeKerStr_and_finrank_eq_of_iso_torusScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_finrank_quotient_sup_map_ker_counit_le_pow_toricRank_of_specMap_comp_eq
 
 set_option autoImplicit false
@@ -136,7 +138,7 @@ theorem isClosedImmersion_lift_baseChange
     · simp only [Category.assoc, pullback.congrHom_hom, pullback.lift_fst, Category.comp_id,
         pullbackLeftPullbackSndIso_hom_fst, pullback.lift_fst_assoc]
     · simp only [Category.assoc, pullback.congrHom_hom, pullback.lift_snd, Category.comp_id,
-        pullbackLeftPullbackSndIso_hom_snd, halg]
+        pullbackLeftPullbackSndIso_hom_snd]
   rw [key]
   infer_instance
 
@@ -318,7 +320,7 @@ theorem core
       have h1 : φ i (a - algebraMap (ZMod p) A' (ε a)) ∈ Ideal.map (φ i) (RingHom.ker ε) := Ideal.mem_map_of_mem _ ha
       rw [map_sub, AlgHom.commutes] at h1
       exact hJ i h1
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
+    simp only [RingHom.coe_comp, Function.comp_apply]
     rw [← Ideal.Quotient.mk_algebraMap]
     exact Ideal.Quotient.eq.2 hmem
 

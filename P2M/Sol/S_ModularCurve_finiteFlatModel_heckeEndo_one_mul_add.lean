@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_eq_of_forall_algHom_algebraicClosure_apply_eq_of_flat_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_eq_of_forall_algHom_algebraicClosure_apply_eq_of_flat_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteFlatModel_heckeEndo_one_mul_add
 
 set_option autoImplicit false
@@ -80,6 +85,6 @@ theorem solution
     induction (Coalgebra.comul (R := (GaloisRep.ratLocalizedAt p)) h) using TensorProduct.induction_on with
     | zero => simp
     | tmul a b =>
-      simp [Algebra.TensorProduct.lift_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply]
+      simp [Algebra.TensorProduct.lift_tmul, LinearMap.mul'_apply]
       rfl
     | add a b ha hb => simp only [map_add, ha, hb]

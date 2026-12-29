@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.NumberTheory.EulerProduct.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Data.Nat.Factorization.Induction
-import P2M.Util
+module
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import Mathlib.NumberTheory.EulerProduct.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Data.Nat.Factorization.Induction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LSeries_exists_hasProd_tsum_eq_lseries_of_norm_le_pow
 
 set_option autoImplicit false
@@ -175,7 +181,7 @@ theorem solution
     have h3 : ((fun p : Nat.Primes => ∑' e : ℕ, LSeries.term (coeff N E) s (p ^ e)) ∘ φ) =
         fun i : ι => ∑' k : ℕ, E i k * (((N i : ℕ) : ℂ) ^ (-s)) ^ k := by
       funext i
-      simp only [Function.comp_apply, hφ]
+      simp only [hφ]
       exact tsum_term_N_pow hN hinj hE0 s i
     rw [h3] at h2
     exact h2

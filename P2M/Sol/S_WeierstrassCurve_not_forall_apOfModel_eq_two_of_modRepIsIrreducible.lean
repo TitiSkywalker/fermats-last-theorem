@@ -1,19 +1,24 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
-import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
-import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
-import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
-import Theorems.Thm_WeierstrassCurve_finrank_torsionBy_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_isOpen_torsionBy_fixingSubgroup
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow_of_not_dvd
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_NumberField_exists_isFrobenius_lift_arithFrobAt
+public import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
+public import Theorems.Thm_ValuationSubring_isFrobeniusAt_of_forall_smul_sub_pow_mem
+public import Theorems.Thm_WeierstrassCurve_galoisTrace_frobenius_eq_apOfModel
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_frobenius_eq_prime
+public import Theorems.Thm_WeierstrassCurve_finrank_torsionBy_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_isOpen_torsionBy_fixingSubgroup
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_not_forall_apOfModel_eq_two_of_modRepIsIrreducible
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] FrobeniusEndo.linePencil_apply compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four
@@ -33,7 +38,7 @@ private theorem toMatrix_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Mod
     (e : Module.End (ZMod p) V) (n : ℕ) :
     LinearMap.toMatrix b b (e ^ n) = (LinearMap.toMatrix b b e) ^ n := by
   induction n with
-  | zero => simp [LinearMap.toMatrix_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, LinearMap.toMatrix_mul, ih]
 
 private theorem pow_eq_one_of_trace_eq_two_of_det_eq_one (h2 : Module.finrank (ZMod p) V = 2)
@@ -94,7 +99,7 @@ private theorem core_false {G : Type*} [Group G] (ρ : G →* Module.End (ZMod p
     rw [pow_one]
     apply Subtype.ext
     apply Units.ext
-    simp only [P, ρH, SubgroupClass.coe_pow, OneMemClass.coe_one, Units.val_pow_eq_pow_val, Units.val_one,
+    simp only [P, SubgroupClass.coe_pow, OneMemClass.coe_one, Units.val_pow_eq_pow_val, Units.val_one,
       MonoidHom.coe_toHomUnits, MonoidHom.comp_apply, Subgroup.coe_subtype]
     exact hH h hh
   letI : MulAction P V :=
@@ -149,14 +154,14 @@ private theorem core_false {G : Type*} [Group G] (ρ : G →* Module.End (ZMod p
     have e1 : g * t = (g * t * g⁻¹ * t⁻¹) * (t * g) := by group
     have := congrArg ρ e1
     rw [map_mul, map_mul, hHtriv _ (hab g t), one_mul, map_mul] at this
-    simpa [hm] using this
+    simpa using this
   let N₁ : Submodule (ZMod p) V := LinearMap.ker (m - 1)
   have hN₁_stable : ∀ g : G, ∀ x ∈ N₁, ρ g x ∈ N₁ := by
     intro g x hx
     rw [LinearMap.mem_ker] at hx ⊢
     have h1 : m (ρ g x) = ρ g (m x) := by
       have := congrArg (fun f : Module.End (ZMod p) V => f x) (hcomm g)
-      simpa using this.symm
+      exact this.symm
     rw [LinearMap.sub_apply, Module.End.one_apply, h1]
     have hx' : m x = x := by
       have := hx
@@ -186,7 +191,7 @@ private theorem core_false {G : Type*} [Group G] (ρ : G →* Module.End (ZMod p
         ext w
         have hw : w ∈ N₁ := htop ▸ Submodule.mem_top
         rw [LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at hw
-        simpa using hw
+        exact hw
       rw [hm_one, map_one]
   exact hneg (hdet.symm.trans hdet1)
 
@@ -392,7 +397,7 @@ private theorem main
         exact h
       have h2 := AlgEquiv.restrictNormal_commutes x E ⟨y, hy⟩
       rw [h1] at h2
-      simpa using h2.symm
+      exact h2.symm
     obtain ⟨hx1, hx2⟩ := hEsub hxE
     refine ⟨?_, ?_⟩
     · exact LinearMap.ext fun v => hx1 v

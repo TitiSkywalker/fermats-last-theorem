@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_exists_eq_sum_of_forall_mem_higherUnitsAt
-import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_finset_forall_exists_eq_sum_of_forall_mem_higherUnitsAt
+public import Theorems.Thm_AutomorphicForm_hasSum_integral_torusShells_of_integrable_withDensity_density_localGL2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_polynomial_forall_rsLocalIntegral_eq_of_forall_setIntegral_torusShell_eq_zero
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add LocalGL2.swapUnit_val
@@ -311,7 +314,7 @@ def rep (dn : ℤ × ℤ) : G₂ :=
 theorem diagZ_eq_diagUnitGL2 (d : ℤ) : diagZ (algebraMap _ F ϖ) hπ d = diagUnitGL2 (piU K v ϖ hπ ^ d) := by
   refine Units.ext ?_
   rw [coe_diagUnitGL2]
-  simp [diagZ, Units.val_zpow_eq_zpow_val]
+  simp [diagZ]
 
 theorem rep_mul_diagUnitGL2 (dn : ℤ × ℤ) (u : (HeightOneSpectrum.adicCompletion K v)ˣ) :
     rep K v ϖ hπ dn * diagUnitGL2 u =
@@ -322,13 +325,13 @@ theorem val_det_scalarPi :
     ((Matrix.GeneralLinearGroup.det (scalarPi (algebraMap _ F ϖ) hπ) : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
       = algebraMap _ F ϖ * algebraMap _ F ϖ := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [scalarPi, Matrix.det_fin_two]
+  simp [scalarPi]
 
 theorem val_det_diagZ (d : ℤ) :
     ((Matrix.GeneralLinearGroup.det (diagZ (algebraMap _ F ϖ) hπ d) : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
       = algebraMap _ F ϖ ^ d := by
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [diagZ, Matrix.det_fin_two]
+  simp [diagZ]
 
 theorem val_det_rep (dn : ℤ × ℤ) :
     ((Matrix.GeneralLinearGroup.det (rep K v ϖ hπ dn) : (HeightOneSpectrum.adicCompletion K v)ˣ) : F)
@@ -376,7 +379,7 @@ theorem val_eq_one_iff_norm_eq_one (x : F) : Valued.v x = 1 ↔ ‖x‖ = 1 := b
 
 theorem image_val_sph : Units.val '' sph K v = Metric.sphere (0 : F) 1 := by
   ext x
-  simp only [Set.mem_image, sph, Set.mem_setOf_eq, mem_sphere_zero_iff_norm]
+  simp only [Set.mem_image, Set.mem_setOf_eq, mem_sphere_zero_iff_norm]
   constructor
   · rintro ⟨u, hu, rfl⟩
     exact (val_eq_one_iff_norm_eq_one K v _).mp hu
@@ -386,7 +389,7 @@ theorem image_val_sph : Units.val '' sph K v = Metric.sphere (0 : F) 1 := by
 
 theorem sph_eq_preimage : sph K v = Units.val ⁻¹' Metric.sphere (0 : F) 1 := by
   ext u
-  simp only [sph, Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
+  simp only [Set.mem_setOf_eq, Set.mem_preimage, mem_sphere_zero_iff_norm]
   exact val_eq_one_iff_norm_eq_one K v _
 
 theorem isOpen_sph : IsOpen (sph K v) := by
@@ -416,7 +419,7 @@ theorem isOpen_higherUnitsAt : IsOpen (higherUnitsAt K v b) := by
       exact_mod_cast WithZeroMulInt.toNNReal_pos (NumberField.HeightOneSpectrum.absNorm_ne_zero v) WithZero.exp_ne_zero
     have hset : higherUnitsAt K v b = sph K v ∩ Units.val ⁻¹' Metric.closedBall (1 : F) r := by
       ext u
-      simp only [mem_higherUnitsAt_iff, sph, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage,
+      simp only [mem_higherUnitsAt_iff, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage,
         Metric.mem_closedBall, dist_eq_norm]
       have hb0 : b ≠ 0 := by omega
       simp only [hb0, false_or]
@@ -438,7 +441,7 @@ theorem continuous_char {η : (HeightOneSpectrum.adicCompletion K v)ˣ →* ℂ�
     Continuous fun u => ((η u : ℂˣ) : ℂ) := by
   refine continuous_of_higherUnits_invariant K v b _ fun u h hh => ?_
   have h1 : η h = 1 := hη.1 h (higherUnitsAt_antitone K v hcb hh)
-  simp [map_mul, h1]
+  simp [h1]
 
 section Vanishing
 
@@ -626,12 +629,12 @@ theorem exists_eq_unipotent {x : G₂} (hx : x ∈ (unipotentGL2Hom (R := Height
     ∃ y : F, x = unipotent y := by
   obtain ⟨z, rfl⟩ := hx
   refine ⟨Multiplicative.toAdd z, Units.ext ?_⟩
-  simp [unipotentGL2Hom, unipotent, unipotentGL2_coe]
+  simp [unipotentGL2Hom, unipotent]
 
 theorem det_unipotent (y : F) : Matrix.GeneralLinearGroup.det (unipotent y : G₂) = 1 := by
   refine Units.ext ?_
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [unipotent, Matrix.det_fin_two]
+  simp [unipotent]
 
 theorem fS_unip (hAB : ∀ (x : F) (g : G₂), A (unipotent x * g) * B (unipotent x * g) = A g * B g) (s : ℂ) :
     ∀ x ∈ (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion K v)).range, ∀ g : G₂,

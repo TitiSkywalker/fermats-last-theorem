@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isNormConjugator_one_of_idempotent_orbit
 
 set_option autoImplicit false
@@ -63,14 +69,14 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] 
 theorem sigmaTensor_includeRight (a : A) :
     sigmaTensor K L A σ (Algebra.TensorProduct.includeRight a) =
       Algebra.TensorProduct.includeRight a := by
-  simp [sigmaTensor, Algebra.TensorProduct.includeRight_apply]
+  simp [sigmaTensor]
 
 theorem map_sigmaTensor_coe_toTensorGL (γ : GL (Fin 2) A) :
     ((toTensorGL K L A γ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).map
         (sigmaTensor K L A σ) =
       ((toTensorGL K L A γ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
   ext i j
-  simp only [toTensorGL, Matrix.map_apply, Matrix.GeneralLinearGroup.map_apply]
+  simp only [Matrix.map_apply, Matrix.GeneralLinearGroup.map_apply]
   exact sigmaTensor_includeRight K L A σ _
 
 theorem coe_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
@@ -84,7 +90,7 @@ theorem coe_iterate_sigmaGL (δ : GL (Fin 2) (L ⊗[K] A)) (X : Matrix (Fin 2) (
     (((⇑(sigmaGL K L A σ))^[i] δ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
       1 + ((⇑(sigmaTensor K L A σ))^[i] e) • X := by
   induction i with
-  | zero => simpa using hδ
+  | zero => exact hδ
   | succ i ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', coe_sigmaGL, ih,
       map_one_add_smul _ _ _ hX]

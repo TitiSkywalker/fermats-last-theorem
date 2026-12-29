@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicTraceFin
-import Mathlib.Analysis.Fourier.FourierTransform
-import P2M.Util
-import P2M.Sol.S_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
+module
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import P2M.Util
+public import P2M.Sol.S_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField NumberField.StandardAddChar IsDedekindDomain
 theorem NumberField.StandardAddChar.stdAddChar_apply_mk_zero_eq_fourierChar_trace

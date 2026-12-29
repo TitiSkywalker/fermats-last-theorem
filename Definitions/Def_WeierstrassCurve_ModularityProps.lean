@@ -1,10 +1,14 @@
-import Mathlib.NumberTheory.FLT.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.Algebra.Algebra.Basic
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Modularity
+module
+public import Mathlib.NumberTheory.FLT.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.Algebra.Algebra.Basic
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_FLTPrelim_ModularRep
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

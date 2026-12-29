@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_AlgebraicCurve_PlaceDepth
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_AlgebraicCurve_PlaceDepth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_NodeCoordinates_hasValuation_y_iff_yDepth_eq
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

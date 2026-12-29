@@ -1,6 +1,12 @@
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
-import P2M.Sol.S_ModularCurve_psiFifteen_birational_identity
+module
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_psiFifteen_birational_identity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.psiFifteen_birational_identity (u v : ℚ)
     (hpsi : (u + 27) * (u + 3) ^ 3 * v - u * (v ^ 2 + 10 * v + 5) ^ 3 = 0)

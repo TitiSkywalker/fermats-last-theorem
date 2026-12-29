@@ -1,13 +1,19 @@
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.RingTheory.Polynomial.Subring
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import Mathlib.Data.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat
+module
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.RingTheory.Polynomial.Subring
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
+public import Mathlib.RingTheory.Adjoin.Polynomial.Basic
+public import Mathlib.Data.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.exists_int_ne_zero_isIntegral_adjoin_int_of_isIntegral_adjoin_rat (t x : LaurentSeries ℚ) (hx : IsIntegral (Algebra.adjoin ℚ ({t} : Set (LaurentSeries ℚ))) x) :
     ∃ d : ℤ, d ≠ 0 ∧

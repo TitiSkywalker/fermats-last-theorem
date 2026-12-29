@@ -1,6 +1,11 @@
-import Definitions.Def_MvPolynomial_LogMahlerMeasure
-import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
-import P2M.Util
+module
+public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_logMahlerMeasure_eq_mul_integral_logMahlerMeasure_map_finSuccEquiv
 
 open MeasureTheory Real
@@ -101,7 +106,7 @@ theorem integral_log_norm_eval_circleMap_succ (P : MvPolynomial (Fin (n + 1)) �
     _ = ∫ z, Real.log ‖(torusFiber P z.2).eval (circleMap 0 1 z.1)‖
           ∂(circleParamMeasure.prod (torusMeasure n)) := by
         congr 1; funext z
-        simp [torusSplit_symm_apply, eval_circleMap_cons, -MeasurableEquiv.piFinSuccAbove_symm_apply]
+        simp [torusSplit_symm_apply, eval_circleMap_cons]
     _ = ∫ θ', ∫ x, Real.log ‖(torusFiber P θ').eval (circleMap 0 1 x)‖ ∂circleParamMeasure
           ∂(torusMeasure n) :=
         integral_prod_symm _ (integrable_log_norm_eval_torusFiber P)

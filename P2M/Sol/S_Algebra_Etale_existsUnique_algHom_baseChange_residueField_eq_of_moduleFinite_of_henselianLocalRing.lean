@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
-import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Etale_algHom_ext_of_forall_sub_mem_map_maximalIdeal_of_henselianLocalRing
+public import Theorems.Thm_HenselianLocalRing_exists_completeOrthogonalIdempotents_forall_isLocalRing_quotient_of_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_existsUnique_algHom_baseChange_residueField_eq_of_moduleFinite_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem isLocalHom_algebraMap_of_moduleFinite [IsLocalRing A] [IsLocalRing B] [M
   rw [Ideal.mem_comap]
   by_contra hxB
   have hu : IsUnit (algebraMap A B x) := by
-    simpa [mem_maximalIdeal, mem_nonunits_iff] using hxB
+    simpa [mem_nonunits_iff] using hxB
 
   have htop : (⊤ : Submodule A B) ≤ Ideal.span {x} • (⊤ : Submodule A B) := by
     intro b _
@@ -114,7 +119,7 @@ theorem algHom_eq_of_map_eq (ψ₁ ψ₂ : O →ₐ[R] C)
   intro x
   rw [← one_tmul_eq_zero_iff, TensorProduct.tmul_sub, sub_eq_zero]
   have := AlgHom.congr_fun h ((1 : ResidueField R) ⊗ₜ[R] x)
-  simpa [Algebra.TensorProduct.map_tmul] using this
+  simpa using this
 
 theorem exists_algHom_of_isLocalRing [IsLocalRing C]
     (ψbar : ResidueField R ⊗[R] O →ₐ[ResidueField R] ResidueField R ⊗[R] C) :

@@ -1,6 +1,12 @@
-import Mathlib.Topology.Algebra.Group.Units
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Mathlib.Topology.Algebra.Group.Units
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isNormConjugator_map_iff_and_coupled_map_iff_of_ringEquiv
 
 set_option autoImplicit false
@@ -211,7 +217,7 @@ theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
         (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
     intro g
     ext i j
-    simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+    simp [toTensorGL, TensorProduct.RightActions.algebraMap_eval]
   rw [Units.continuous_iff]
   refine ⟨?_, ?_⟩
   · have h : (Units.val ∘ toTensorGL K L A) =

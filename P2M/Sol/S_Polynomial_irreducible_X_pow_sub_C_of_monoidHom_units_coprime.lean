@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_irreducible_X_pow_sub_C_of_monoidHom_units_coprime
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem solution
   have hφeq : (q.natDegree : ℤ) * Multiplicative.toAdd (φ (Units.mk0 β hβ)) =
       (N : ℤ) * Multiplicative.toAdd (φ (Units.mk0 (Algebra.norm K γ) hn0)) := by
     have h2 := congrArg (fun u => Multiplicative.toAdd (φ u)) hunits
-    simp only [map_pow, toAdd_pow, smul_eq_mul] at h2
+    simp only [map_pow, smul_eq_mul] at h2
     exact h2
   have hdvdZ : (N : ℤ) ∣ (q.natDegree : ℤ) * Multiplicative.toAdd (φ (Units.mk0 β hβ)) :=
     Dvd.intro _ hφeq.symm

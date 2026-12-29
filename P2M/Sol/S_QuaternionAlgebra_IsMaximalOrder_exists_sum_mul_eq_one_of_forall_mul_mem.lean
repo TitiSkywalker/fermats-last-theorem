@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mulVec_mem_iff_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mulVec_mem_iff_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_sum_mul_eq_one_of_forall_mul_mem
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -27,7 +32,7 @@ theorem solution
 
   have hcol : ∀ z ∈ I, γ' 0 1 * z ∈ O ∧ γ' 1 1 * z ∈ O := by
     intro z hz
-    have h := (hmem (Pi.single (1 : Fin 2) z)).mpr ⟨by simp, by simpa using hz⟩
+    have h := (hmem (Pi.single (1 : Fin 2) z)).mpr ⟨by simp, hz⟩
     have h0 := h 0
     have h1 := h 1
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide),
@@ -40,7 +45,7 @@ theorem solution
       have hx : ∀ i, (γ'.mulVec (fun i => γ i j)) i ∈ O := by
         intro i
         have : γ'.mulVec (fun i => γ i j) = fun i => (γ' * γ) i j := by
-          funext i; simp [Matrix.mulVec, dotProduct, Matrix.mul_apply]
+          funext i; simp [Matrix.mulVec, Matrix.mul_apply]
         rw [this, hγ']
         show (1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) i j ∈ O
         by_cases hij : i = j
@@ -51,7 +56,7 @@ theorem solution
 
   have hone : γ 1 0 * γ' 0 1 + γ 1 1 * γ' 1 1 = 1 := by
     have := congrFun (congrFun hγ 1) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
 
   by_cases heq : γ 1 0 = γ 1 1
   · refine ⟨{γ 1 1}, fun _ => γ' 0 1 + γ' 1 1, ?_, ?_, ?_⟩

@@ -1,15 +1,17 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Theorems.Thm_AutomorphicForm_memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_AutomorphicForm_memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archOccursInClassOf_archWeightChar_zero_apply_mul_archRealGLAt_J_eq_of_coversModCentre
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -32,28 +34,28 @@ theorem eps_val : (eps : Matrix (Fin 2) (Fin 2) ℝ) = !![-1, 0; 0, 1] := rfl
 theorem eps_mul_eps : eps * eps = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, Units.val_one, eps_val]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem archFlowMatrix_H_mul_eps (t : ℝ) :
     archFlowMatrix .H t * eps = eps * archFlowMatrix .H t := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, Units.val_mul, eps_val]
   fin_cases i <;> fin_cases j <;>
-    simp [archFlowMatrix, splitTorusGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [archFlowMatrix, splitTorusGL2_coe, Matrix.mul_apply]
 
 theorem archFlowMatrix_E_mul_eps (t : ℝ) :
     archFlowMatrix .E t * eps = eps * archFlowMatrix .E (-t) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, Units.val_mul, eps_val]
   fin_cases i <;> fin_cases j <;>
-    simp [archFlowMatrix, unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [archFlowMatrix, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem archFlowMatrix_Fm_mul_eps (t : ℝ) :
     archFlowMatrix .Fm t * eps = eps * archFlowMatrix .Fm (-t) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Units.val_mul, Units.val_mul, eps_val]
   fin_cases i <;> fin_cases j <;>
-    simp [archFlowMatrix, lowerUnipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [archFlowMatrix, lowerUnipotentGL2_coe, Matrix.mul_apply]
 
 variable {F : Type} [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.IsReal)
 
@@ -175,7 +177,7 @@ theorem val_epsW_mul_mul_epsW (k : GL (Fin 2) w.Completion) :
            -(k : Matrix (Fin 2) (Fin 2) w.Completion) 1 0, (k : Matrix (Fin 2) (Fin 2) w.Completion) 1 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, epsW_apply_00, epsW_apply_01,
+    simp [Matrix.mul_apply, Fin.sum_univ_two, epsW_apply_00, epsW_apply_01,
       epsW_apply_10, epsW_apply_11]
 
 omit [NumberField F] in
@@ -191,7 +193,7 @@ theorem epsW_mul_mul_epsW_mem (k : rowIsometrySubgroup₀ w.Completion) :
   · have h := hiso x (-y)
     rw [norm_neg] at h
     rw [val_epsW_mul_mul_epsW]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one]
     have e1 : x * (k : GL (Fin 2) w.Completion) 0 0 + y * -(k : GL (Fin 2) w.Completion) 1 0
         = x * (k : GL (Fin 2) w.Completion) 0 0 + -y * (k : GL (Fin 2) w.Completion) 1 0 := by ring
@@ -351,7 +353,7 @@ theorem isBoundedOnSiegelWindows_translate {φ : AdelicGL2 (𝓞 F) F → ℂ}
   intro c u d₁ d₂ T hc hd₁
   obtain ⟨C, hC⟩ := hφ c u d₁ d₂ (T.image (· * h)) hc hd₁
   refine ⟨C, fun g hg => hC (g * h) ?_⟩
-  simp only [Set.mem_iUnion, Set.mem_image, Finset.mem_image, exists_prop] at hg ⊢
+  simp only [Set.mem_iUnion, Finset.mem_image, exists_prop] at hg ⊢
   obtain ⟨x, hx, s, hs, rfl⟩ := hg
   exact ⟨x * h, ⟨x, hx, rfl⟩, s, hs, by rw [mul_assoc]⟩
 
@@ -601,12 +603,12 @@ theorem foldr_comp_mul_eps (φ : AdelicGL2 (𝓞 F) F → ℂ) (l : List ArchDir
     rw [List.foldr_cons, List.foldr_cons, ih]
     have hsm : (fun g => sgnL l * (l.foldr (archDerivAt hw) φ) (g * archRealGLAt hw eps)) =
         sgnL l • (fun g => (l.foldr (archDerivAt hw) φ) (g * archRealGLAt hw eps)) := by
-      funext g; simp [Pi.smul_apply, smul_eq_mul]
+      funext g; simp [smul_eq_mul]
     rw [hsm, archDerivAt_smul]
     cases d
-    · rw [archDerivAt_H_comp_mul_eps]; funext g; simp [sgnL, Pi.smul_apply, smul_eq_mul]
-    · rw [archDerivAt_E_comp_mul_eps]; funext g; simp [sgnL, Pi.smul_apply, smul_eq_mul]
-    · rw [archDerivAt_Fm_comp_mul_eps]; funext g; simp [sgnL, Pi.smul_apply, smul_eq_mul]
+    · rw [archDerivAt_H_comp_mul_eps]; funext g; simp [sgnL, Pi.smul_apply]
+    · rw [archDerivAt_E_comp_mul_eps]; funext g; simp [sgnL, Pi.smul_apply]
+    · rw [archDerivAt_Fm_comp_mul_eps]; funext g; simp [sgnL, Pi.smul_apply]
 
 theorem isArchSmoothAt_foldr {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) (l : List ArchDir) :
     IsArchSmoothAt hw (l.foldr (archDerivAt hw) φ) := by
@@ -679,7 +681,7 @@ theorem pkg_flip {lam e : ℂ} {φ : AdelicGL2 (𝓞 F) F → ℂ} (hP : Pkg hw 
       rw [norm_mul, norm_sgnL, one_mul]
       exact hB _ (by rwa [ideleNorm_det_mul_E])
   · rw [archCasimirAt_comp_mul_eps, hcas]
-    funext g; simp [Pi.smul_apply, smul_eq_mul]
+    funext g; simp [Pi.smul_apply]
   · intro t ht g
     show φ (_ * g * archRealGLAt hw eps) = _
     rw [mul_assoc, hcen t ht]
@@ -690,7 +692,7 @@ theorem pkg_add_smul {lam e : ℂ} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ :
   obtain ⟨hch', hsm', hreg', hcas', hcen'⟩ := hψ
   refine ⟨?_, hsm.add (hsm'.smul s), fun l => ?_, ?_, ?_⟩
   · intro k g
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hch k g, hch' k g, chi0_apply]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hch k g, hch' k g]
     ring
   · rw [foldr_add_smul hw hsm hsm' s]
     refine ⟨(hreg l).1.add ((hreg' l).1.const_smul s), fun e₁ e₂ he₁ he => ?_⟩
@@ -701,7 +703,7 @@ theorem pkg_add_smul {lam e : ℂ} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ :
     exact (norm_add_le _ _).trans (add_le_add (hB g hg) (by rw [norm_mul]; exact mul_le_mul_of_nonneg_left (hB' g hg) (norm_nonneg _)))
   · rw [archCasimirAt_add hsm (hsm'.smul s), archCasimirAt_smul, hcas, hcas', smul_comm, ← smul_add]
   · intro t ht g
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hcen t ht g, hcen' t ht g]
+    simp only [Pi.add_apply, Pi.smul_apply, hcen t ht g, hcen' t ht g]
     ring
 
 theorem main (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 F) F))
@@ -749,7 +751,7 @@ theorem main (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 F) F))
     isBoundedOnSiegelWindows_of_forall_slab (by
       intro e₁ e₂ he₁ he
       obtain ⟨B, hB⟩ := (hP.2.2.1 []).2 e₁ e₂ he₁ he
-      exact ⟨B, fun g hg => by simpa using hB g hg⟩)
+      exact ⟨B, fun g hg => hB g hg⟩)
   have hψbdd : IsBoundedOnSiegelWindows F ψ := isBoundedOnSiegelWindows_translate hφbdd E
   have hψL2 : MemLp ψ 2 ((adelicGLHaar (Fin 2) (𝓞 F) F).restrict (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂)) :=
     AutomorphicForm.memLp_two_of_isBoundedOnSiegelWindows_of_exists_memLp_two_of_coversModCentre
@@ -768,7 +770,7 @@ theorem main (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 F) F))
       refine ⟨-1, Or.inr rfl, g₀, ?_⟩
       have h1 : ψ g₀ = -φ g₀ := by
         have := h g₀
-        simp only [Pi.add_apply, Pi.smul_apply, one_smul] at this
+        simp only [Pi.add_apply, Pi.smul_apply] at this
         linear_combination this
       simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, h1]
       intro h2

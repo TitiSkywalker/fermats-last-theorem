@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral_pullback_toBase_of_isDomain_tensorProduct_chartAlg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegral_pullback_toBase_of_isDomain_tensorProduct_chartAlg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_geometricallyIntegral_baseChange_toBase_of_intermediateField_laurentSeries
 
 set_option autoImplicit false
@@ -149,7 +154,7 @@ theorem isDomain_tensor_subalgebra (𝒪 : Subalgebra A ↥K) : IsDomain (E ⊗[
   have hlt : ∀ z, LinearMap.lTensor E 𝒪.val.toLinearMap z = ι z := fun z => by
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [ι, Algebra.TensorProduct.map_tmul, LinearMap.lTensor_tmul]
+    | tmul a b => simp [ι, Algebra.TensorProduct.map_tmul]
     | add u v hu hv => rw [map_add, map_add, hu, hv]
   have hι : Function.Injective ι := by
     have h := Module.Flat.lTensor_preserves_injective_linearMap (M := E) 𝒪.val.toLinearMap Subtype.val_injective

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_exists_fg_subalgebra_flat_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Flat_exists_fg_subalgebra_of_flat_pullback_snd
 
 set_option autoImplicit false

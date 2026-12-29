@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_isRegularLocalRing_stalk_of_lSpaceOn_setOf_centre_zero_subset_range
 
 set_option autoImplicit false
@@ -87,7 +93,7 @@ theorem solution
     apply hδ
     show b ∈ lSpaceOn S 0
     rw [mem_lSpaceOn_iff]
-    simpa using hb
+    exact hb
 
   have key : ∀ v₁ ∈ S, ∀ v₂ ∈ S, ∀ a : C.functionField,
       a ∈ v₁.toValuationSubring → a ∉ v₂.toValuationSubring → False := by
@@ -103,7 +109,7 @@ theorem solution
         adicValuation_algebraMap_eq_one v (sub_ne_zero.mpr hne)
       have h2 : v.adicValuation ((a + ι t) - (a + ι t')) < 1 :=
         lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt ht ht')
-      rw [show (a + ι t) - (a + ι t') = ι (t - t') by simp [ι, map_sub]] at h2
+      rw [show (a + ι t) - (a + ι t') = ι (t - t') by simp [map_sub]] at h2
       exact (lt_irrefl _) (h1 ▸ h2)
     have hfin : (⋃ v ∈ S, bad v).Finite :=
       hSfin.biUnion fun v _ => (hbad1 v).finite

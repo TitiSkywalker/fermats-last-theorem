@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate_of_finiteIndex
-import Theorems.Thm_ModularCurve_tendsto_integral_mul_smoothedFundamental_mul_finsum_translate
-import Theorems.Thm_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import Theorems.Thm_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate_of_finiteIndex
+public import Theorems.Thm_ModularCurve_tendsto_integral_mul_smoothedFundamental_mul_finsum_translate
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+public import Theorems.Thm_ModularCurve_periodAlongOf_apply_eq_sub_of_hasDerivAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_invariant_localModel_tendsto_integral_dbarLogDeriv_smoothedFundamental_periodAlongOf
 attribute [-instance] FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions
 
@@ -54,7 +58,7 @@ theorem Eg_coe (g : CuspForm Γ 2) (τ : ℍ) :
 theorem g_smul (g : CuspForm Γ 2) {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) (τ : ℍ) :
     g (γ • τ) = denom (γ : GL (Fin 2) ℝ) τ ^ 2 * g τ := by
   have := SlashInvariantForm.slash_action_eqn_SL'' g hγ τ
-  simpa using this
+  exact this
 
 end Primitives
 

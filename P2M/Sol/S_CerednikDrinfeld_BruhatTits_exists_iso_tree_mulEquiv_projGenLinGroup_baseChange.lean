@@ -1,7 +1,12 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_iso_tree_baseChange
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_exists_iso_tree_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_BruhatTits_exists_iso_tree_mulEquiv_projGenLinGroup_baseChange
 
 set_option autoImplicit false

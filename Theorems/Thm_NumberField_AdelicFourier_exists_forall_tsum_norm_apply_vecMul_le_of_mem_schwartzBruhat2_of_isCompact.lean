@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GodementSection
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_vecMul_le_of_mem_schwartzBruhat2_of_isCompact
+module
+public import Definitions.Def_AutomorphicForm_GodementSection
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_exists_forall_tsum_norm_apply_vecMul_le_of_mem_schwartzBruhat2_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 set_option autoImplicit false

@@ -1,27 +1,25 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_ModularUnit
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_ModularUnit
 
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlgInf_mul_chartAlgInf_laurentBaseChange_of_charZero_of_not_dvd
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_algEquiv_tensor_chartAlgInf_mul_chartAlgInf_laurentBaseChange_of_charZero_of_not_dvd
 
-import Theorems.Thm_ModularCurve_IgusaScheme_isReduced_quotient_and_ncard_minimalPrimes_span_natCast_of_not_dvd
-import Theorems.Thm_ModularCurve_IgusaScheme_finite_minimalPrimes_tensor_chartAlgInf_mul_and_ncard_eq_two_of_not_dvd
+public import Theorems.Thm_ModularCurve_IgusaScheme_finite_minimalPrimes_tensor_chartAlgInf_mul_and_ncard_eq_two_of_not_dvd
 
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
 
-import Theorems.Thm_ModularCurve_IgusaScheme_sup_sup_span_jInvChartInf_eq_top_of_mem_minimalPrimes_of_not_dvd
-import Theorems.Thm_ValuationSubring_exists_ratLocalizedAt_ringHom_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import P2M.Util
+public import Theorems.Thm_ModularCurve_IgusaScheme_sup_sup_span_jInvChartInf_eq_top_of_mem_minimalPrimes_of_not_dvd
+public import Theorems.Thm_ValuationSubring_exists_ratLocalizedAt_ringHom_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_jInvChartInf_not_mem_of_exists_two_minimalPrimes_span_le_chartAlgInf_laurentBaseChange_gamma0_mul
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure
 attribute [-instance] instAlgebraIntegralClosure continuousSMulDiscrete_integralClosure mulSemiringActionIntegralClosure smulCommClass_integralClosure instIsDomainIntegralClosure instIsIntegralIntegralClosure instCommRingIntegralClosure instFaithfulSMulIntegralClosure instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions
@@ -282,7 +280,7 @@ theorem isIntegral_theta [Algebra.IsIntegral A κ] :
       (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] B) =
       (Algebra.TensorProduct.includeLeftRingHom : κ →+* κ ⊗[R] B).comp (algebraMap A κ) := by
     ext a
-    simp only [RingHom.comp_apply, halg]
+    simp only [RingHom.comp_apply]
     change theta R A B κ (a ⊗ₜ[R] 1) = (algebraMap A κ a) ⊗ₜ[R] 1
     rw [theta_tmul]
   refine ⟨fun z => ?_⟩
@@ -439,7 +437,7 @@ theorem solution
     haveI : CharP (IsLocalRing.ResidueField A) q := by
       refine (CharP.charP_iff_prime_eq_zero hq).mpr ?_
       have : IsLocalRing.residue A (q : A) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hAq
-      simpa using this
+      exact this
     haveI : CharP (AlgebraicClosure (IsLocalRing.ResidueField A)) q :=
       charP_of_injective_algebraMap (algebraMap (IsLocalRing.ResidueField A) _).injective q
     haveI : Algebra.IsIntegral A (IsLocalRing.ResidueField A) :=
@@ -571,7 +569,7 @@ theorem solution
       | (show ModularCurve.coeffEmb L (((jFull (M' * q))⁻¹ : ↥(modularFunctionFieldFull (M' * q))) : LaurentSeries ℚ) =
             (((j⁻¹ : ↥K₀)) : LaurentSeries L)
          rw [InvMemClass.coe_inv, map_inv₀, ModularCurve.IgusaScheme.coe_jFull, InvMemClass.coe_inv, hj])
-      | (simp [map_inv₀, ModularCurve.IgusaScheme.coe_jFull, AlgebraicCurve.TwoChartIntegralModel.jInvChartInf, hj])
+      | (simp [map_inv₀, ModularCurve.IgusaScheme.coe_jFull, hj])
       | (rw [he]; simp [map_inv₀, ModularCurve.IgusaScheme.coe_jFull, hj])
   have hjB : jInvChartInf (M' * q) q ∈ yB := by
     change iR _ ∈ y'

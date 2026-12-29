@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_exists_ratCast_slash_conjElemN_eq_sum_exp_pow_smul_of_mem_Gamma0_of_eq_levelH_inf_ker
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_exists_ratCast_slash_conjElemN_eq_sum_exp_pow_smul_of_mem_Gamma0_of_eq_levelH_inf_ker
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_of_ratCast_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_isLevelAutAt_of_mem_gamma0_of_eq_levelH_inf_ker
 
 open scoped MatrixGroups
@@ -65,7 +70,7 @@ theorem det_upMat (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : (upMat (m := m)
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -78,7 +83,7 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downMat (m :
   have hdet := Matrix.SpecialLinearGroup.det_coe ε
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (m : ℤ) * b / m = b := by rw [mul_comm]; exact Int.mul_ediv_cancel b (mneZ m)
-  simp only [downMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [downMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, hb, h1] at hdet ⊢
   linear_combination hdet
 
@@ -91,7 +96,7 @@ theorem upSL_coe (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, upSL, upMat, hc, h1] <;> ring
+    simp [Matrix.mul_apply, upSL, upMat, hc, h1] <;> ring
 
 theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
     Dr m * ((downSL ε h : SL(2, ℤ)) : GL (Fin 2) ℝ) = (ε : GL (Fin 2) ℝ) * Dr m := by
@@ -180,17 +185,17 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
     obtain ⟨hH, hL⟩ := hHL
     refine ⟨Gamma0_mem.mp hA, ?_, ?_⟩
     · have := congrArg (fun u : (ZMod m)ˣ => (u : ZMod m)) hH
-      simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+      simpa [ZMod.unitsMap_def, Gamma0Map] using this
     · have := congrArg (fun u : (ZMod ℓg)ˣ => (u : ZMod ℓg)) hL
-      simpa [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map] using this
+      simpa [ZMod.unitsMap_def, Gamma0Map] using this
   · rintro ⟨h10, h11, h11'⟩
     refine ⟨Gamma0_mem.mpr h10, ?_⟩
     rw [Subgroup.mem_inf, MonoidHom.mem_ker, mem_levelH_iff]
     refine ⟨?_, ?_⟩
     · ext
-      simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11]
+      simp [ZMod.unitsMap_def, Gamma0Map, h11]
     · ext
-      simp [ZMod.unitsMap_def, CohCarrier.gamma0Units, Gamma0Map, h11']
+      simp [ZMod.unitsMap_def, Gamma0Map, h11']
 
 theorem upperLeft_of_mem_GH {δ : SL(2, ℤ)} (hδ : δ ∈ GH m M' H₁) : ((δ 0 0 : ℤ) : ZMod m) = 1 := by
   obtain ⟨h10, h11, -⟩ := (mem_GH_iff hqM' δ).mp hδ
@@ -404,15 +409,15 @@ theorem sl_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') {f : Mod
   apply hf
   rw [← sl_inv_sl hmM' γ hγ f, h]
   ext τ
-  simp [coe_sl]
+  simp
 
 theorem sl_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') : sl hmM' γ hγ (0 : ModularForm (Γ m M' H₁) k) = 0 := by
-  ext τ; simp [coe_sl]
+  ext τ; simp
 
 theorem sl_const (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) :
     sl hmM' γ hγ (ModularForm.const c : ModularForm (Γ m M' H₁) 0) = ModularForm.const c := by
   ext τ
-  simp only [coe_sl, ModularForm.slash_def, ModularForm.coe_const, Function.const_apply, σ_conjElemN_apply,
+  simp only [coe_sl, ModularForm.slash_def, Function.const_apply, σ_conjElemN_apply,
     det_conjElemN_val, ModularForm.const_apply]
   simp
 
@@ -606,8 +611,7 @@ theorem IsImgC.const (c : ℂ) : IsImgC hmM' γ hγ (HahnSeries.C c) (HahnSeries
       rwa [e] at this
     rw [h1, sl_const, ModularForm.one_coe_eq_one, qC_one, mul_one, qC_const]
 
-theorem IsImgC.one : IsImgC hmM' γ hγ 1 1 := by
-  simpa using IsImgC.const (hmM' := hmM') (γ := γ) (hγ := hγ) 1
+theorem IsImgC.one : IsImgC hmM' γ hγ 1 1 := IsImgC.const (hmM' := hmM') (γ := γ) (hγ := hγ) 1
 
 theorem IsImgC.zero : IsImgC hmM' γ hγ 0 0 := by
   simpa using IsImgC.const (hmM' := hmM') (γ := γ) (hγ := hγ) 0
@@ -679,7 +683,7 @@ omit [NeZero m] in
 theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
-    simpa using this))
+    exact this))
 
 omit [NeZero m] in
 theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x := by
@@ -702,7 +706,7 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   simp only [intSeriesC, coeffMap_coeff, PowerSeries.coeff_coe]
   split_ifs
   · exact map_zero _
-  · simp [PowerSeries.coeff_map]
+  · simp
 
 theorem qC_ne_zero_of_intSeriesC {k : ℤ} {g : ModularForm (Γ m M' H₁) k} {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg)
     (hg0 : intSeriesC ℚ pg ≠ 0) : qC g ≠ 0 := by
@@ -797,7 +801,7 @@ theorem child {k : ℤ} (hk : Even k) (f : ModularForm (Γ m M' H₁) k) (pf : P
       exact ModularCurve.isIntegralQExp_zero
   · rw [hrec 1 γ (Nat.coprime_one_left m) hγ rfl hmat, Finset.smul_sum]
     refine Finset.sum_congr rfl fun j hj => ?_
-    simp only [if_pos (Finset.mem_range.mp hj), ModularForm.IsGLPos.coe_smul]
+    simp only [if_pos (Finset.mem_range.mp hj)]
     rw [smul_comm]
     congr 1
     rw [← Complex.exp_nat_mul]

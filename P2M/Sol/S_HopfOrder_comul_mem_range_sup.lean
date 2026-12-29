@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_comul_mem_range_sup
 
 set_option autoImplicit false
@@ -22,8 +28,7 @@ noncomputable def tensorSqHom (S : Subalgebra R A) : (S ⊗[R] S) →ₐ[R] (A �
 @[scoped simp]
 lemma tensorSqHom_tmul (S : Subalgebra R A) (t t' : S) :
     tensorSqHom S (t ⊗ₜ[R] t') = (t : A) ⊗ₜ[K] (t' : A) := by
-  simp [tensorSqHom, Algebra.TensorProduct.productMap_apply_tmul,
-    Algebra.TensorProduct.tmul_mul_tmul]
+  simp [tensorSqHom, Algebra.TensorProduct.tmul_mul_tmul]
 
 lemma tmul_mem_range_tensorSqHom {S : Subalgebra R A} {x y : A} (hx : x ∈ S) (hy : y ∈ S) :
     x ⊗ₜ[K] y ∈ (tensorSqHom S).range :=
@@ -69,11 +74,11 @@ theorem solution
     · intro y hy
       rw [Subalgebra.mem_comap]
       have h2 := range_tensorSqHom_mono (K := K) (le_sup_left : S ≤ S ⊔ S') (hS y hy)
-      simpa using h2
+      exact h2
     · intro y hy
       rw [Subalgebra.mem_comap]
       have h2 := range_tensorSqHom_mono (K := K) (le_sup_right : S' ≤ S ⊔ S') (hS' y hy)
-      simpa using h2
+      exact h2
   intro x hx
   have hmem := key hx
   rw [Subalgebra.mem_comap] at hmem

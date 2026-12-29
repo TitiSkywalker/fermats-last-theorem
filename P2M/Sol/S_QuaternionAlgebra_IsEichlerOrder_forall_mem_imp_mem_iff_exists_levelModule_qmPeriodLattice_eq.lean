@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_relIndex_eq_of_isMaximalOrder_of_le_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_ne
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_relIndex_eq_of_isMaximalOrder_of_le_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_forall_mem_imp_mem_iff_exists_levelModule_qmPeriodLattice_eq
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
@@ -57,7 +61,7 @@ def nsub (n : ℕ) (X : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a
 
 theorem mem_nsub {n : ℕ} {X : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b]} :
     x ∈ nsub n X ↔ ∃ y ∈ X, (n : ℤ) • y = x := by
-  simp [nsub, Submodule.mem_map]
+  simp [nsub]
 
 theorem nsub_mono {n : ℕ} {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) : nsub n X ≤ nsub n Y :=
   Submodule.map_mono h
@@ -77,7 +81,7 @@ theorem relIndex_nsub_nsub {n : ℕ} (hn : n ≠ 0) (X Y : Submodule ℤ ℍ[ℚ
   simp only [nsub, Submodule.map_toAddSubgroup]
   refine AddSubgroup.relIndex_map_map_of_injective _ _ ?_
   intro x y hxy
-  have : (n : ℤ) • x = (n : ℤ) • y := by simpa using hxy
+  have : (n : ℤ) • x = (n : ℤ) • y := hxy
   exact zsmul_right_cancel (Int.natCast_ne_zero.mpr hn) this
 
 def stab (Λ J' : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a, b] where
@@ -166,7 +170,7 @@ theorem core {N q q' : ℕ} [NeZero N] [Fact q.Prime] [Fact q'.Prime] (hqN : ¬ 
   have hIadd : ∀ {μ ν : Matrix (Fin 2) (Fin 2) (ZMod p)}, μ ∈ I → ν ∈ I → μ + ν ∈ I := by
     rintro μ ν ⟨y, hy, rfl⟩ ⟨y', hy', rfl⟩
     refine ⟨y + y', add_mem hy hy', ?_⟩
-    rw [← map_add]; exact hφcongr _ _ (by simp [smul_add])
+    rw [← map_add]; exact hφcongr _ _ (by simp)
   have hIneg : ∀ {μ : Matrix (Fin 2) (Fin 2) (ZMod p)}, μ ∈ I → -μ ∈ I := by
     rintro μ ⟨y, hy, rfl⟩
     refine ⟨-y, neg_mem hy, ?_⟩
@@ -186,7 +190,7 @@ theorem core {N q q' : ℕ} [NeZero N] [Fact q.Prime] [Fact q'.Prime] (hqN : ¬ 
     have hys : y * s ∈ J' := hs.2 y hy
     refine ⟨y * s, hys, ?_⟩
     have hpz : (p : ℤ) • z ∈ Λ := Λ.smul_mem _ hz
-    have hxeq : x = ⟨s, hs.1⟩ + ⟨(p : ℤ) • z, hpz⟩ := Subtype.ext (by simpa using hxsz)
+    have hxeq : x = ⟨s, hs.1⟩ + ⟨(p : ℤ) • z, hpz⟩ := Subtype.ext (hxsz)
     have hmem : ((N : ℤ) • y) * s ∈ Λ := by rw [smul_mul_assoc]; exact h3 _ hys
     rw [hxeq, map_add, hφp ⟨z, hz⟩ hpz, add_zero, ← hφmul ⟨(N : ℤ) • y, hψ y hy⟩ ⟨s, hs.1⟩ hmem]
     exact hφcongr _ _ (smul_mul_assoc _ _ _)

@@ -1,21 +1,27 @@
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_step
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.Data.Int.GCD
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
-import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
-import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic.Group
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_step
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.Data.Int.GCD
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_sq
+public import Theorems.Thm_Ihara_exists_pow_prime_pow_eq_one_of_sl2_stem
+public import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_P2B_TransferSubgroup
 
@@ -286,7 +292,7 @@ theorem hasTrivialSchurMultiplier_SL2_ZMod_prime_pow_of (q : ℕ) (hq : q.Prime)
     · obtain rfl : n = 1 := by omega
       exact hM2
     · exact hasTrivialSchurMultiplier_SL2_ZMod_step q (n + 1) hq hq2 (by omega)
-        (hperf (n + 1) (by omega)) (by simpa using ih')
+        (hperf (n + 1) (by omega)) (ih')
 
 end Ihara
 

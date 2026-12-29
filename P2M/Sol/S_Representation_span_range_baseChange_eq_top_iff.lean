@@ -1,13 +1,19 @@
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Algebra.Rat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_span_range_baseChange_eq_top_iff
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ private theorem span_eq_top_of_span_baseChange_eq_top {G : Type*} (ρ : G → Mo
     intro f hf
     have hf' : f ∈ Submodule.span k (Set.range fun i => ((bS i : S) : Module.End k V)) := by
       have h := congrArg Subtype.val (bS.sum_repr ⟨f, hf⟩)
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at h
+      simp only [Submodule.coe_sum] at h
       rw [← h]
       exact Submodule.sum_mem _ fun i _ =>
         Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)

@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import P2M.Util
+module
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RationalFunctionField_placeInfty_ne_ofHeightOneSpectrum
 
 open IsDedekindDomain AlgebraicCurve AlgebraicCurve.RationalFunctionField

@@ -1,20 +1,25 @@
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
-import Mathlib.Tactic.ComputeDegree
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Theorems.Thm_RatFunc_exists_algEquiv_apply_X_eq_moebius
-import Theorems.Thm_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
-import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoS
-import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoT
-import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoU
-import Theorems.Thm_RubinSilverberg_IsIcoSymmetry_mul
-import P2M.Util
+module
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Theorems.Thm_RatFunc_exists_algEquiv_apply_X_eq_moebius
+public import Theorems.Thm_Matrix_pow_five_eq_one_of_trace_sq_add_trace_sub_one
+public import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoS
+public import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoT
+public import Theorems.Thm_RubinSilverberg_isIcoSymmetry_icoU
+public import Theorems.Thm_RubinSilverberg_IsIcoSymmetry_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_kleinCurve_Psi3_eval_ne_zero
 
 open Polynomial RubinSilverberg
@@ -25,21 +30,21 @@ section maps
 variable {R S : Type*} [CommRing R] [CommRing S] {Φ : Type*} [FunLike Φ R S] [RingHomClass Φ R S]
 
 theorem map_kleinH (f : Φ) (u : R) : f (kleinH u) = kleinH (f u) := by
-  simp [kleinH, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinH, map_sub, map_mul, map_pow, map_ofNat]
 
 theorem map_kleinT (f : Φ) (u : R) : f (kleinT u) = kleinT (f u) := by
-  simp [kleinT, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinT, map_sub, map_mul, map_pow, map_ofNat]
 
 theorem map_kleinHHom (f : Φ) (n d : R) : f (kleinHHom n d) = kleinHHom (f n) (f d) := by
-  simp [kleinHHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinHHom, map_add, map_mul, map_pow, map_ofNat]
 
 theorem map_kleinTHom (f : Φ) (n d : R) : f (kleinTHom n d) = kleinTHom (f n) (f d) := by
-  simp [kleinTHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [kleinTHom, map_sub, map_mul, map_pow, map_ofNat]
 
 def rel (H T w : R) : R := 6912 * w ^ 4 - 288 * H * w ^ 2 + 32 * T * w - H ^ 2
 
 theorem map_rel (f : Φ) (H T w : R) : f (rel H T w) = rel (f H) (f T) (f w) := by
-  simp [rel, map_sub, map_add, map_mul, map_pow, map_ofNat]
+  simp [rel, map_sub, map_add, map_pow, map_ofNat]
 
 end maps
 
@@ -178,10 +183,10 @@ noncomputable def mpt : FF := mnum M / mden M
 
 omit N in
 theorem algebraMap_pnum : ι (pnum M) = mnum M := by
-  simp [pnum, mnum, map_add, map_mul]
+  simp [pnum, mnum, map_add]
 omit N in
 theorem algebraMap_pden : ι (pden M) = mden M := by
-  simp [pden, mden, map_add, map_mul]
+  simp [pden, mden, map_add]
 
 omit N in
 theorem det_eq : M.det = M 0 0 * M 1 1 - M 0 1 * M 1 0 := Matrix.det_fin_two M
@@ -362,7 +367,7 @@ theorem rel_fmap (hM : FormInv M) (x : FF) (hx : rel HF TF x = 0) :
 theorem rel_fmap_iterate (hM : FormInv M) (x : FF) (hx : rel HF TF x = 0) (n : ℕ) :
     rel HF TF ((fmap M hM.det_ne)^[n] x) = 0 := by
   induction n with
-  | zero => simpa using hx
+  | zero => exact hx
   | succ n ih => rw [Function.iterate_succ_apply']; exact rel_fmap hM _ ih
 
 noncomputable local instance : DecidableEq (RatFunc K) := Classical.decEq _
@@ -407,7 +412,7 @@ theorem fmap_eq_self (hM : FormInv M) (h5 : M ^ 5 = 1) (w : K[X]) (hw : rel HF T
       rw [← Function.iterate_add_apply, Nat.add_sub_cancel' h.le]; exact heq
   obtain ⟨k, hk1, hk4, hk⟩ := hper
   interval_cases k
-  · simpa using hk
+  · exact hk
   ·
     have h4 : f^[4] x = x := by
       rw [show 4 = 2 + 2 from rfl, Function.iterate_add_apply, hk, hk]
@@ -454,7 +459,7 @@ omit [CharZero K]
 
 theorem hPhi : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0 := by
   have := hζ.geom_sum_eq_zero (by norm_num : 1 < 5)
-  simpa [Finset.sum_range_succ, add_comm, add_left_comm, add_assoc] using this
+  simpa [Finset.sum_range_succ, add_comm, add_left_comm] using this
 
 theorem zeta_pow_five : ζ ^ 5 = 1 := hζ.pow_eq_one
 
@@ -527,14 +532,14 @@ omit [CharZero K] in
 
 theorem trace_g₁' : (g₁' ζ).trace = sqrtFive ζ * (ζ ^ 2 + ζ ^ 3) := by
   have hΦ := hPhi ζ hζ
-  simp [g₁', icoU0, icoS, sqrtFive, Matrix.trace_fin_two, pow_succ]
+  simp [g₁', icoU0, icoS, sqrtFive, pow_succ]
   linear_combination ((-1 : K) * ζ ^ 3 + (1 : K) * ζ ^ 4 + (2 : K) * ζ ^ 5 + (-2 : K) * ζ ^ 6 +
     (-1 : K) * ζ ^ 8 + (1 : K) * ζ ^ 9) * hΦ
 
 omit [CharZero K] in
 theorem trace_g₃' : (g₃' ζ).trace = sqrtFive ζ * (ζ + ζ ^ 4) := by
   have hΦ := hPhi ζ hζ
-  simp [g₃', icoU0, icoS, icoT, sqrtFive, Matrix.trace_fin_two, pow_succ]
+  simp [g₃', icoU0, icoS, icoT, sqrtFive, pow_succ]
   linear_combination ((-1 : K) * ζ ^ 2 + (2 : K) * ζ ^ 3 + (-3 : K) * ζ ^ 5 + (3 : K) * ζ ^ 6 +
     (-1 : K) * ζ ^ 7) * hΦ
 
@@ -575,7 +580,7 @@ theorem word_T' : g₂' ζ * g₃' ζ = (5 : K) • (icoT : Matrix (Fin 2) (Fin 
   have hΦ := hPhi ζ hζ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [g₂', g₃', icoU0, icoS, icoT, Matrix.mul_apply, Fin.sum_univ_two, pow_succ]
+    simp [g₂', g₃', icoU0, icoS, icoT, Matrix.mul_apply, pow_succ]
   · ring
   · linear_combination ((-5 : K) + (5 : K) * ζ + (-5 : K) * ζ ^ 5 + (5 : K) * ζ ^ 6 + (-5 : K) * ζ ^ 10 +
       (5 : K) * ζ ^ 11 + (-5 : K) * ζ ^ 15 + (5 : K) * ζ ^ 16 + (-1 : K) * ζ ^ 17 + (1 : K) * ζ ^ 18 +
@@ -661,7 +666,7 @@ theorem comp_zeta_eq (w : K[X]) (hw : rel HF TF (ι w) = 0) : w.comp (C ζ * X) 
   have e1 : mden (icoS ζ) = RatFunc.C (ζ ^ 2) := by simp [mden, icoS]
   have e2 : mpt (icoS ζ) = ι (C ζ * X) := by
     rw [map_mul, RatFunc.algebraMap_C, RatFunc.algebraMap_X, mpt, mnum, mden]
-    simp only [icoS, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [icoS, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, map_zero, zero_mul, add_zero, zero_add]
     rw [div_eq_iff ((_root_.map_ne_zero RatFunc.C).mpr (pow_ne_zero 2 hζ0))]
     simp only [map_pow]; ring
@@ -699,7 +704,7 @@ theorem fmap_apply_shape (M : Matrix (Fin 2) (Fin 2) K) (h : M.det ≠ 0) (c₀ 
   have hd := mden_ne_zero M h
   rw [fmap_apply_poly]
   simp only [map_add, map_mul, map_pow, aeval_C, aeval_X, RatFunc.algebraMap_eq_C, RatFunc.algebraMap_C,
-    algebraMap_pnum, algebraMap_pden, mpt, div_pow]
+    algebraMap_pnum, algebraMap_pden, mpt]
   field_simp
 
 theorem coeff_five_zero_ten (w : K[X]) (hw : rel HF TF (ι w) = 0) (hwP : rel (kleinH X) (kleinT X) w = 0) :
@@ -716,7 +721,7 @@ theorem coeff_five_zero_ten (w : K[X]) (hw : rel HF TF (ι w) = 0) (hwP : rel (k
     rw [← hP]; ring
   have h5 := congrArg (fun p : K[X] ↦ p.coeff 5) hP'
   have h0 := congrArg (fun p : K[X] ↦ p.coeff 0) hP'
-  simp [coeff_X_pow, coeff_C] at h5 h0
+  simp [coeff_X_pow] at h5 h0
   constructor
   · linear_combination (-(1 : K) / 2) * h5
   · exact h0
@@ -738,7 +743,7 @@ theorem icoU_entries_pow : (icoU ζ 1 1) ^ 10 + (icoU ζ 0 1) ^ 10 = -(1 / 5 : K
     calc sqrtFive ζ ^ 10 = (sqrtFive ζ ^ 2) ^ 5 := by ring
       _ = 3125 := by rw [sqrtFive_sq ζ hζ]; norm_num
   have e : (icoU ζ 1 1) ^ 10 + (icoU ζ 0 1) ^ 10 = (sqrtFive ζ)⁻¹ ^ 10 * ((ζ - ζ ^ 4) ^ 10 + (ζ ^ 2 - ζ ^ 3) ^ 10) := by
-    simp [icoU, Matrix.smul_apply]; ring
+    simp [icoU]; ring
   rw [e, tenth_powers ζ hζ, inv_pow, hs10]
   norm_num
 
@@ -752,7 +757,7 @@ theorem coeff_zero_zero (w : K[X]) (hw : rel HF TF (ι w) = 0) (hwP : rel (klein
 
   have h0 := congrArg (fun p : K[X] ↦ p.eval 0) hP
   simp only [pnum, pden, eval_mul, eval_C, eval_add, eval_pow, eval_X, mul_zero, zero_add,
-    zero_pow (by norm_num : 10 ≠ 0), add_zero, map_zero, zero_mul] at h0
+    add_zero, map_zero, zero_mul] at h0
   have hval := icoU_entries_pow ζ hζ
   have : w.coeff 0 * ((icoU ζ 1 1) ^ 10 + (icoU ζ 0 1) ^ 10 - 1) = 0 := by linear_combination h0
   rw [hval] at this

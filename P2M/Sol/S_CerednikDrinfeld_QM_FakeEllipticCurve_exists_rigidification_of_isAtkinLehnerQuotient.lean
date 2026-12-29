@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_flat_surjective_of_mapPt_mapPt_eq_nsmulPt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isFinite_flat_surjective_of_mapPt_mapPt_eq_nsmulPt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_iff_exists_mapPt_eq_of_coprime
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_factorsThrough_lev_of_exists_comp_eq_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_rigidification_of_isAtkinLehnerQuotient
 attribute [-instance] instTopologicallyFGOfFiniteType GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower
 attribute [-instance] TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field
@@ -294,8 +299,8 @@ theorem isPullbackVia_id (E : FakeEllipticCurve Λ N S) :
   · intro T t' P Q
     have ht : 𝟙 T ≫ (t' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S))) = t' := by rw [hS]; simp
     have key := E.L.mul_natural (t' ≫ Spec.map (CommRingCat.ofHom (RingHom.id S))) t' (𝟙 T) ht (img hg P) (img hg Q)
-    have hP : schemeHomOverComp (𝟙 T) ht (img hg P) = P := Subtype.ext (by simp [schemeHomOverComp_coe])
-    have hQ : schemeHomOverComp (𝟙 T) ht (img hg Q) = Q := Subtype.ext (by simp [schemeHomOverComp_coe])
+    have hP : schemeHomOverComp (𝟙 T) ht (img hg P) = P := Subtype.ext (by simp)
+    have hQ : schemeHomOverComp (𝟙 T) ht (img hg Q) = Q := Subtype.ext (by simp)
     rw [hP, hQ] at key
     have := congrArg Subtype.val key
     simp only [schemeHomOverComp_coe, Category.id_comp] at this
@@ -348,7 +353,7 @@ theorem solution
   obtain ⟨hgA, mgA, agA, lgA⟩ := ρ.isPullback_Ab
   obtain ⟨hφo, hφ'o, mφ, mφ', aφ, aφ', cφ⟩ := ρ.isIsogenyPair
 
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
   have hnat : ∀ n : ℕ, ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := fun n => by
     have := hΛℤ (n : ℤ); rwa [Int.cast_natCast] at this
   have hrb : ((rbar : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hnat rbar
@@ -396,7 +401,7 @@ theorem solution
       (P : SchemeHomOver t Ebf.f), mapPt qb hqb (mapPt qb' hqb' P) = nsmulPt Ebf.L t rbar P := by
     intro T t P
     rw [← CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt Ebf h1 rbar hrb t P]
-    apply Subtype.ext; simp only [mapPt_coe, pushPt, Category.assoc, hc2]
+    apply Subtype.ext; simp only [mapPt_coe, Category.assoc, hc2]
   obtain ⟨hfiq, hflq, -, hsuq⟩ :=
     CerednikDrinfeld.QM.FakeEllipticCurve.isFinite_flat_surjective_of_mapPt_mapPt_eq_nsmulPt
       ρ.Eb Ebf qb hqb mqb qb' hqb' rbar hrbp.pos nqb nqb'
@@ -529,7 +534,7 @@ theorem solution
     have hQ : mapPt aw haw (mapPt aw' haw' (mapPt bw' hbw'₁ (img hgA P))) = A₀f.L.one _ := by
       have e2 : mapPt aw haw (mapPt aw' haw' (mapPt bw' hbw'₁ (img hgA P))) =
           pushPt (A₀f.act ⟨((rbar : ℚ) : ℍ[ℚ, a, b]), hrb⟩) (A₀f.act_over _) (mapPt bw' hbw'₁ (img hgA P)) :=
-        Subtype.ext (by simp only [mapPt_coe, pushPt, Category.assoc, (caw hrb).2])
+        Subtype.ext (by simp only [mapPt_coe, Category.assoc, (caw hrb).2])
       rw [e2, pushPt_mapPt bw' hbw'₁ (A₀.act _) (A₀.act_over _) (A₀f.act _) (A₀f.act_over _) (abw' _),
         ← img_pushPt hgA (A₀.act _) (A₀.act_over _) (ρ.Ab.act _) (ρ.Ab.act_over _) (agA _)]
       change mapPt bw' hbw'₁ (img hgA (mapPt α hα P)) = _
@@ -591,7 +596,7 @@ theorem solution
     have hY := ρ.preservesLevel t P hP
     rw [← mapPt_comp' qb hqb χ hχ (by rw [Category.assoc, hχ, hqb])]
     have e1 : mapPt (qb ≫ χ) (by rw [Category.assoc, hχ, hqb]) P = mapPt (ρ.φ ≫ ewb) hφe P :=
-      Subtype.ext (by simp only [mapPt_coe, hfac])
+      Subtype.ext (by simp only [hfac])
     rw [e1, mapPt_comp' ρ.φ hφo ewb hewb]
     apply CerednikDrinfeld.QM.FakeEllipticCurve.factorsThrough_lev_of_exists_comp_eq_of_isPullback _ A₀ ρ.Ab ρ.gA
       hgA mgA lgA

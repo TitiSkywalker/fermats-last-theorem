@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Opens_isProper_toSpecPolynomial_of_maximal
 
 set_option maxHeartbeats 1600000
@@ -32,7 +38,7 @@ p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
 theorem Scheme.Opens.toSpecPolynomial_comp_C (U : C.Opens) (s : Γ(C, U)) :
     Scheme.Opens.toSpecPolynomial c U s ≫ Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* k[X])) =
       U.ι ≫ c := by
-  simp only [Scheme.Opens.toSpecPolynomial, Category.assoc, ← Spec.map_comp]
+  simp only [Category.assoc, ← Spec.map_comp]
   have h1 : CommRingCat.ofHom (Polynomial.C : k →+* k[X]) ≫ CommRingCat.ofHom
       (Polynomial.eval₂RingHom (Scheme.Opens.baseRingHom c U) (U.topIso.inv s)) =
       (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (U.ι ≫ c).appTop := by
@@ -67,7 +73,7 @@ p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
 
 theorem Scheme.Opens.ι_app_self_apply {X : Scheme.{u}} (U : X.Opens) (s : Γ(X, U)) :
     U.ι.app U s = (U : Scheme.{u}).presheaf.map (eqToHom U.ι_preimage_self).op (U.topIso.inv s) := by
-  simp only [Scheme.Opens.ι_app_self, Scheme.Opens.topIso_inv, Scheme.Opens.toScheme_presheaf_map]
+  simp only [Scheme.Opens.topIso_inv, Scheme.Opens.toScheme_presheaf_map]
   erw [← CommRingCat.comp_apply, ← X.presheaf.map_comp]
   rfl
 
@@ -216,7 +222,7 @@ theorem Scheme.Opens.valuativeCriterion_existence_toSpecPolynomial
   refine CommRingCat.hom_ext (RingHom.ext fun p => ?_)
   apply IsFractionRing.injective R K
   have := congrArg (fun g => g.hom p) key'
-  simpa using this
+  exact this
 
 p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
 

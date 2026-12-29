@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_KaehlerModule
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_KaehlerModule
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_eq_of_map_pullbackLocalSection_topToSections_eq
 
 set_option autoImplicit false
@@ -52,7 +57,7 @@ theorem algebraMap_comm {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
       simp [Scheme.Hom.appLE]
     rw [h2, ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   have := congrFun (congrArg (fun f => (ConcreteCategory.hom f : A → Γ(X, W))) h1) a
-  simpa using this
+  exact this
 
 end BenchOB3
 

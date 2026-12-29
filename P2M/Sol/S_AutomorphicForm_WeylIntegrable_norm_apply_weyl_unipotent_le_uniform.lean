@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_WeylSelectors
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_EtaFamily
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeylSelectors
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WeylIntegrable_norm_apply_weyl_unipotent_le_uniform
 
 noncomputable section
@@ -121,7 +127,7 @@ private theorem borelDiagSnd_bFactor (h : SelRel ε y z x) : borelDiagSnd ⟨bFa
 private theorem mMat_mul_mInvMat (h : SelRel ε y z x) : mMat ε z x * mInvMat ε z x = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mMat, mInvMat, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [mMat, mInvMat, Matrix.mul_apply]
   · linear_combination (4 - (2 * ε - 1) * x + (2 * ε - 1) * z) * h.idem
   · ring
   · ring
@@ -142,10 +148,10 @@ private theorem coe_adelicWeyl_mul_unipotent (u : 𝔸) :
   have hw : ((adelicWeyl (𝓞 F) F : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸) = !![0, 1; 1, 0] := by
     ext i j
     rw [adelicWeyl, globalPoints_apply]
-    fin_cases i <;> fin_cases j <;> simp [gl2Weyl]
+    fin_cases i <;> fin_cases j <;> simp
   rw [hw]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private def mFactor (a : 𝔸∞) (b : 𝔸f) : AdelicGL2 (𝓞 F) F :=
   (bFactor (selRel F a b))⁻¹ * ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 (toAdele' F a b))
@@ -189,7 +195,7 @@ private def unitBox (C : Set A) : Set (GL (Fin 2) A) := {k | (k : Matrix (Fin 2)
 private theorem unitBox_eq_preimage (C : Set A) :
     unitBox C = Units.embedProduct (Matrix (Fin 2) (Fin 2) A) ⁻¹' (matBox C ×ˢ (MulOpposite.op '' matBox C)) := by
   ext k
-  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [unitBox, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
   constructor
   · rintro ⟨h1, h2⟩; exact ⟨h1, _, h2, rfl⟩
   · rintro ⟨h1, M, hM, hMk⟩
@@ -243,7 +249,7 @@ private def entrySet : Set 𝔸 := slab F (archBall F) (integralFiniteAdeles (�
 
 private theorem isCompact_entrySet : IsCompact (entrySet F) := by
   have : entrySet F = (fun p : 𝔸∞ × 𝔸f => (p : 𝔸)) '' (archBall F ×ˢ integralFiniteAdeles (𝓞 F) F) := by
-    ext x; simp only [entrySet, mem_slab]
+    ext x; simp only [entrySet]
     exact ⟨fun ⟨h1, h2⟩ => ⟨(x.1, x.2), ⟨h1, h2⟩, rfl⟩, by rintro ⟨p, ⟨h1, h2⟩, rfl⟩; exact ⟨h1, h2⟩⟩
   rw [this]
   exact ((isCompact_archBall F).prod (isCompact_integralFiniteAdeles F)).image continuous_id

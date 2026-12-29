@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_factorial_nsmul_mem_of_le_of_natCard_le_mul
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
   obtain ⟨q, hq⟩ : H'.index ∣ Nat.factorial C := Nat.dvd_factorial (Nat.pos_of_ne_zero hne) hle
   have hmem : H'.index • (⟨g, hg⟩ : K) ∈ H' := AddSubgroup.nsmul_index_mem H' ⟨g, hg⟩
   rw [hH', AddSubgroup.mem_addSubgroupOf] at hmem
-  have hmem' : H'.index • g ∈ H := by simpa using hmem
+  have hmem' : H'.index • g ∈ H := hmem
   rw [hq]
   have : (H'.index * q) • g = q • (H'.index • g) := by rw [mul_nsmul, smul_comm]
   rw [this]

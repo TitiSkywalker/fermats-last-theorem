@@ -1,10 +1,14 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicGeometry_mem_map_maximalIdeal_of_stalkMap_mem_map_maximalIdeal_of_iso_pullback
-import Theorems.Thm_AlgebraicCurve_SemistableModel_mem_localRing_iff_mem_range_of_level
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicGeometry_mem_map_maximalIdeal_of_stalkMap_mem_map_maximalIdeal_of_iso_pullback
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_mem_localRing_iff_mem_range_of_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_exists_eq_one_add_baseToFunctionField_mul_of_level
 
 set_option autoImplicit false
@@ -60,7 +64,7 @@ theorem localRing_genericPoint_eq_top :
   refine eq_top_iff.mpr (fun f _ => ?_)
   unfold SemistableModel.localRing
   refine ⟨M.ffEquiv f, ?_⟩
-  simp only [RingHom.coe_comp, Function.comp_apply, RingHom.algebraMap_toAlgebra]
+  simp only [RingHom.coe_comp, RingHom.algebraMap_toAlgebra]
   have : (M.X.presheaf.stalkSpecializes ((genericPoint_spec M.X).specializes (Set.mem_univ _))) = 𝟙 _ :=
     TopCat.Presheaf.stalkSpecializes_refl _ _
   rw [this]
@@ -145,7 +149,7 @@ theorem solution
     apply M.ffEquiv.injective
     show M.ffEquiv (M.ffEquiv.symm (algebraMap _ M.X.functionField ((π.stalkMap x).hom r₁))) = _
     rw [RingEquiv.apply_symm_apply, hcompat', RingEquiv.apply_symm_apply]
-    simp only [RingHom.algebraMap_toAlgebra]
+    simp only
     have key := congrArg (fun k => (CommRingCat.Hom.hom k) r₁)
       (Scheme.Hom.stalkSpecializes_stalkMap π (genericPoint M.X) x h12)
     simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at key

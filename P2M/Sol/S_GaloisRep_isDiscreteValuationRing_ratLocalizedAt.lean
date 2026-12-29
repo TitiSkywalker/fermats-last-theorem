@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.Data.Nat.Prime.Int
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.Data.Nat.Prime.Int
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
 
 namespace SCMFlatB0B

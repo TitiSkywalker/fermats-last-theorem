@@ -1,9 +1,15 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.FieldTheory.Perfect
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegral_mem_span_of_adjoin_simple_constants
 
 set_option autoImplicit false

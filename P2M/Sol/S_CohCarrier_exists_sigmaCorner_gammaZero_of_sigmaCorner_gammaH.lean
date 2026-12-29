@@ -1,28 +1,30 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CohCarrier_LevelPairing
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Theorems.Thm_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one
-import Theorems.Thm_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
-import Theorems.Thm_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
-import Theorems.Thm_CohCarrier_iDeg_diamondRaw_comm
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
-import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
-import Theorems.Thm_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
-import Theorems.Thm_CohCarrier_HeckeData_finite_opSubalgebra_and_subsingleton_ML_or_exists_corner
-import Theorems.Thm_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_CohCarrier_opFamily_comm
-import Theorems.Thm_IharaLemma_mem_cornerSubmodule_of_forall_exists_pow_sub_algebraMap_smul_mem
-import Theorems.Thm_IharaLemma_finite_cornerSubmodule
-import Theorems.Thm_IharaLemma_free_cornerSubmodule
-import Definitions.Def_CohCarrier_HeckeData
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Theorems.Thm_CohCarrier_isUnit_index_of_forall_mem_iff_castHom_eq_one
+public import Theorems.Thm_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
+public import Theorems.Thm_CohCarrier_injective_iDeg_one_and_range_eq_of_isUnit_index
+public import Theorems.Thm_CohCarrier_iDeg_diamondRaw_comm
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_coprime
+public import Theorems.Thm_CohCarrier_iDeg_heckeT_comm_of_dvd
+public import Theorems.Thm_IharaLemma_exists_pow_smul_corner_mem_maximalIdeal_smul
+public import Theorems.Thm_CohCarrier_HeckeData_finite_opSubalgebra_and_subsingleton_ML_or_exists_corner
+public import Theorems.Thm_CohCarrier_HeckeData_nonempty_idempotentSplitting_opSubalgebra
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+public import Theorems.Thm_CohCarrier_opFamily_comm
+public import Theorems.Thm_IharaLemma_mem_cornerSubmodule_of_forall_exists_pow_sub_algebraMap_smul_mem
+public import Theorems.Thm_IharaLemma_finite_cornerSubmodule
+public import Theorems.Thm_IharaLemma_free_cornerSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_sigmaCorner_gammaZero_of_sigmaCorner_gammaH
 
 set_option autoImplicit false
@@ -128,7 +130,7 @@ theorem isTorsionFree_addMonoidHom {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪]
   · right
     ext x
     have := congrArg (fun g : X →+ 𝒪 => g x) h
-    simp only [AddMonoidHom.smul_apply, AddMonoidHom.zero_apply, smul_eq_mul] at this
+    simp only [AddMonoidHom.zero_apply, smul_eq_mul] at this
     exact (mul_eq_zero.mp this).resolve_left hc
 
 theorem cornerRing_faithful {B : Type} [CommRing B] {V : Type} [AddCommGroup V] [Module B V]

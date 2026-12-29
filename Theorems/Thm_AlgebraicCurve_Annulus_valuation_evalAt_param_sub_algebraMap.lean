@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

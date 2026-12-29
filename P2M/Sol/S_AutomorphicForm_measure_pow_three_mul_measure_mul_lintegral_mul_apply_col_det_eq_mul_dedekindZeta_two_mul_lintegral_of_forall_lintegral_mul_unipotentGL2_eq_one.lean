@@ -1,22 +1,14 @@
-import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_mul_apply_col_det_eq_mul_lintegral_lintegral_ideleNorm_inv_of_ae_lintegral_mul_unipotentGL2_eq_one
-import Theorems.Thm_AutomorphicForm_exists_measurable_forall_lintegral_mul_unipotentGL2_eq_one
-import Theorems.Thm_NumberField_AdeleRing_dedekindZeta_two_mul_pi_measure_setOf_forall_not_norm_lt_one_eq_pi_measure_setOf_forall_mem_adicCompletionIntegers
-import Theorems.Thm_AutomorphicForm_setLIntegral_ofReal_norm_det_eq_mul_two_pow_mul_two_pi_pow_of_map_coe_eq_smul_withDensity_gram_infiniteAdeleRing
-import Theorems.Thm_AutomorphicForm_exists_measurable_forall_apply_mul_unipotentGL2_eq_add_infiniteAdeleRing
-import Theorems.Thm_NumberField_AdelicBox_measure_adelicBox_eq_measure_unitCubeBox_mul_inv_two_pow_mul_sqrt_discr
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_forall_lintegral_mul_apply_col_det_eq_mul_lintegral_lintegral_ideleNorm_inv_of_ae_lintegral_mul_unipotentGL2_eq_one
+public import Theorems.Thm_NumberField_AdeleRing_dedekindZeta_two_mul_pi_measure_setOf_forall_not_norm_lt_one_eq_pi_measure_setOf_forall_mem_adicCompletionIntegers
+public import Theorems.Thm_AutomorphicForm_setLIntegral_ofReal_norm_det_eq_mul_two_pow_mul_two_pi_pow_of_map_coe_eq_smul_withDensity_gram_infiniteAdeleRing
+public import Theorems.Thm_AutomorphicForm_exists_measurable_forall_apply_mul_unipotentGL2_eq_add_infiniteAdeleRing
+public import Theorems.Thm_NumberField_AdelicBox_measure_adelicBox_eq_measure_unitCubeBox_mul_inv_two_pow_mul_sqrt_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_measure_pow_three_mul_measure_mul_lintegral_mul_apply_col_det_eq_mul_dedekindZeta_two_mul_lintegral_of_forall_lintegral_mul_unipotentGL2_eq_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.cpowChar_apply_val ContinuousAddEquiv.preimage_mulLeft_smul
@@ -224,7 +216,7 @@ theorem measure_Sh_lt_top [MeasurableSpace (Ad K)ˣ] (ν : Measure (Ad K)ˣ) [Is
     Units.isClosedEmbedding_embedProduct.isCompact_preimage (hAc.prod (hAc.image MulOpposite.continuous_op))
   have hsub : Sh K ⊆ (Units.embedProduct (Ad K)) ⁻¹' (A ×ˢ (MulOpposite.op '' A)) := by
     intro u hu
-    simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+    simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
     refine ⟨⟨fun w => (hu.2 w).2, fun v => (hu.1 v).1⟩, ⟨((u⁻¹ : (Ad K)ˣ) : Ad K), ⟨fun w => ?_, fun v => (hu.1 v).2⟩, rfl⟩⟩
     exact (norm_inv_fst_le_of_mem_Sh K hu w).trans (Real.one_lt_exp_iff.2 one_pos).le
   exact (measure_mono hsub).trans_lt hpre.measure_lt_top
@@ -465,7 +457,7 @@ theorem coe_mul_unipotentGL2 {R : Type*} [CommRing R] (k : GL (Fin 2) R) (r : R)
         (k : Matrix (Fin 2) (Fin 2) R) i 0 ∧
       ((k * AutomorphicForm.unipotentGL2 r : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i 1 =
         (k : Matrix (Fin 2) (Fin 2) R) i 0 * r + (k : Matrix (Fin 2) (Fin 2) R) i 1 := by
-  simp [Units.val_mul, AutomorphicForm.unipotentGL2_coe, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem map_unipotentGL2 {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : R) :
     Matrix.GeneralLinearGroup.map f (AutomorphicForm.unipotentGL2 x) = AutomorphicForm.unipotentGL2 (f x) := by
@@ -621,7 +613,7 @@ theorem unipotentGL2_mem_unitFinSet_iff (s : Adf K) :
     rw [AdelicLevel.finComponent, map_unipotentGL2]
     refine mem_localIntegralSet_of K v _ (fun i j => ?_) ?_
     · rw [AutomorphicForm.unipotentGL2_coe]
-      fin_cases i <;> fin_cases j <;> simp [zero_mem, one_mem]
+      fin_cases i <;> fin_cases j <;> simp [zero_mem]
       exact h v
     · have : Matrix.GeneralLinearGroup.det
           (AutomorphicForm.unipotentGL2 (AdelicLevel.finAdeleEval (𝓞 K) K v s) : GL (Fin 2) (v.adicCompletion K)) = 1 := by

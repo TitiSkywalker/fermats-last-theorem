@@ -1,14 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_CerednikDrinfeld_eval_app_pullback_fst_eq_algebraMap_eval_app
-import Theorems.Thm_CerednikDrinfeld_Omega_edgeRegion_subset_affinoid_and_exists_mem_edgeRegion
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_edgeRegion_eq_tube_and_pmoebius_inv_eq_of_coe_eq_affine
-import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_CerednikDrinfeld_eval_app_pullback_fst_eq_algebraMap_eval_app
+public import Theorems.Thm_CerednikDrinfeld_Omega_edgeRegion_subset_affinoid_and_exists_mem_edgeRegion
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_edgeRegion_eq_tube_and_pmoebius_inv_eq_of_coe_eq_affine
+public import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_surjOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_disc_holOn_mul_pullback_eq_of_cover_clearing_of_cerednikDrinfeld_quotient
 
 set_option autoImplicit false
@@ -485,7 +489,7 @@ theorem solution
     intro w hw
     have hb : b w = LocAux.ev q W hqW Dsec := by
       rw [hDsec, hvalsum x q hq1 hq2 hxV hqW m' den cden]
-      simp only [b]
+      simp only
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [hFDval j x ⟨(w : C), hDD j w.2⟩ (hw.trans hz) hxV]
     rw [hb, ← LocAux.ev_res q hqW hqW' hW'W]
@@ -502,12 +506,12 @@ theorem solution
       exact hvalF y ⟨(w : C), hDΩ w.2⟩ hwy q' hq'1 hq'2 hq'U
     have hb : b w = LocAux.ev q' W hq'W Dsec := by
       rw [hDsec, hvalsum y q' hq'1 hq'2 hyV hq'W m' den cden]
-      simp only [b]
+      simp only
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [hFDval j y ⟨(w : C), hDD j w.2⟩ hwy hyV]
     have ha : a w = LocAux.ev q' W hq'W Nsec := by
       rw [hNsec, hvalsum y q' hq'1 hq'2 hyV hq'W m num cnum]
-      simp only [a]
+      simp only
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [hFNval i y ⟨(w : C), hDN i w.2⟩ hwy hyV]
     have hev := congrArg (LocAux.ev q' (W ⊓ U) hq'WU2) hident

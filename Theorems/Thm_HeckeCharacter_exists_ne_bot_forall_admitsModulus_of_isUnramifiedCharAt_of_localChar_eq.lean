@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import P2M.Util
-import P2M.Sol.S_HeckeCharacter_exists_ne_bot_forall_admitsModulus_of_isUnramifiedCharAt_of_localChar_eq
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import P2M.Util
+public import P2M.Sol.S_HeckeCharacter_exists_ne_bot_forall_admitsModulus_of_isUnramifiedCharAt_of_localChar_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

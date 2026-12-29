@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_adjoin_range_eq_top_and_finiteType_of_forall_existsUnique_comp_eq
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem solution
     rintro _ ⟨b₀, rfl⟩
     have hb₀ : b₀ ∈ Algebra.adjoin A₀ (↑s : Set B₀) := by rw [hs]; trivial
     induction hb₀ using Algebra.adjoin_induction with
-    | mem x hx => exact Algebra.subset_adjoin (by simpa using Finset.mem_image_of_mem φ hx)
+    | mem x hx => exact Algebra.subset_adjoin (Finset.mem_image_of_mem φ hx)
     | algebraMap a₀ => rw [hφ' a₀]; exact Subalgebra.algebraMap_mem _ _
     | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
     | mul x y _ _ hx hy => rw [map_mul]; exact mul_mem hx hy

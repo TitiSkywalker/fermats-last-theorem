@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isPullback_homOfLE_morphismRestrict_comp_openCover_lift
 
 set_option autoImplicit false
@@ -52,5 +58,5 @@ theorem solution
   · refine hK.of_iso e (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
     · rw [Iso.refl_hom, Category.comp_id, he]
     · rw [Iso.refl_hom, Category.comp_id, Iso.hom_inv_id_assoc]
-    · simp [hφ]
+    · simp
     · simp

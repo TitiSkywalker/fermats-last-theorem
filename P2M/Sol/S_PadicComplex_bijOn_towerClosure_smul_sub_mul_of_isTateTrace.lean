@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_PadicComplex_TateTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_GaloisAction
+public import Definitions.Def_PadicComplex_TateTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_bijOn_towerClosure_smul_sub_mul_of_isTateTrace
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ def lev (n : ℕ) : Submodule ℚ_[p] ℂ_[p] :=
   LinearMap.range ((coeL p).comp (Km n).val.toLinearMap)
 
 lemma mem_lev_iff {n : ℕ} {x : ℂ_[p]} : x ∈ lev p Km n ↔ ∃ k : Km n, ((k : Ω) : ℂ_[p]) = x := by
-  simp [lev, LinearMap.mem_range]
+  simp [lev]
 
 lemma coe_mem_lev {n : ℕ} (k : Km n) : ((k : Ω) : ℂ_[p]) ∈ lev p Km n :=
   (mem_lev_iff p Km).2 ⟨k, rfl⟩
@@ -190,7 +196,7 @@ lemma gal_mem_X {x : ℂ_[p]} (hx : x ∈ X) : σ • x ∈ X := by
     rintro _ ⟨y, hy, rfl⟩
     obtain ⟨n, k, rfl⟩ := Set.mem_iUnion.1 hy
     refine Set.mem_iUnion.2 ⟨n, ⟨σ k, H.stab n k k.2⟩, ?_⟩
-    simp [PadicComplex.smul_coe]
+    simp
   have h := image_closure_subset_closure_image (PadicComplex.continuous_smul_left p σ)
     (s := ⋃ n, Set.range fun k : Km n => ((k : Ω) : ℂ_[p])) ⟨x, hx, rfl⟩
   exact closure_mono hU h
@@ -374,7 +380,7 @@ lemma exists_smul_sub_smul_eq_of_mem_X0 {y : ℂ_[p]} (hy : y ∈ H.X0) :
     · rw [Subtype.dist_eq, Subtype.dist_eq, dist_eq_norm, dist_eq_norm, hKcoe]
       refine (H.norm_ρ_sub_ρ_le _ _).trans ?_
       rw [Subtype.coe_mk, Subtype.coe_mk, add_sub_add_left_eq_sub, ← smul_sub, norm_smul]
-      nlinarith [norm_nonneg (μ - 1), norm_nonneg ((x : ℂ_[p]) - x'), D_nonneg d]
+      linarith [norm_nonneg (μ - 1), norm_nonneg ((x : ℂ_[p]) - x'), D_nonneg d]
   haveI : Nonempty H.X0 := ⟨0⟩
   set x := ContractingWith.fixedPoint Φ hΦ with hxdef
   have hfix : Φ x = x := ContractingWith.fixedPoint_isFixedPt hΦ

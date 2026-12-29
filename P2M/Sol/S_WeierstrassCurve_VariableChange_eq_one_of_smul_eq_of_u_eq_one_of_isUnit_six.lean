@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_VariableChange_eq_one_of_smul_eq_of_u_eq_one_of_isUnit_six
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem solution
   have e1 := congrArg WeierstrassCurve.a₁ hC
   have e2 := congrArg WeierstrassCurve.a₂ hC
   have e3 := congrArg WeierstrassCurve.a₃ hC
-  simp only [WeierstrassCurve.variableChange_def, hu, inv_one, Units.val_one, one_pow, one_mul] at e1 e2 e3
+  simp only [WeierstrassCurve.variableChange_def, hu, inv_one, Units.val_one, one_mul] at e1 e2 e3
   have hs : C.s = 0 := by
     have h : (2 : R) * C.s = 0 := by linear_combination e1
     exact h2.mul_right_eq_zero.mp h

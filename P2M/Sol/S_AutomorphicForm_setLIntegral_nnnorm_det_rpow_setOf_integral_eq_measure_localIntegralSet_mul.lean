@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_measure_setOf_integral_valuation_det_eq_geom_sum_absNorm_mul_measure_localIntegralSet
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AutomorphicForm_measure_setOf_integral_valuation_det_eq_geom_sum_absNorm_mul_measure_localIntegralSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setLIntegral_nnnorm_det_rpow_setOf_integral_eq_measure_localIntegralSet_mul
 attribute [-instance] HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add
@@ -160,7 +165,7 @@ theorem tsum_geom_sum_mul_pow (a x : ℝ≥0∞) :
     refine tsum_congr fun i => ?_
     by_cases hi : i ≤ k
     · rw [if_pos hi, Set.indicator_of_mem]; simpa [Nat.lt_succ_iff] using hi
-    · rw [if_neg hi, Set.indicator_of_notMem]; simpa [Nat.lt_succ_iff] using hi
+    · rw [if_neg hi, Set.indicator_of_notMem]; simpa using hi
   simp_rw [h1]
   rw [ENNReal.tsum_comm]
 

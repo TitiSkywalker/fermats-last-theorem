@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two_of_charP
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,14 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_TateCurve_TorsionParametrization
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Theorems.Thm_TateCurve_tateTorsionEquiv_add
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
+public import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
+public import Theorems.Thm_TateCurve_tateTorsionEquiv_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_chordSlope_nonToricPoint
 
 set_option autoImplicit false
@@ -29,13 +30,13 @@ theorem nnnorm_coe_unit_of_pow_eq_one (c : Kˣ) {p : ℕ} (hp : p ≠ 0) (hc : c
     ‖(c : K)‖₊ = 1 := by
   have hcp : ((c : K)) ^ p = 1 := by
     have := congrArg (Units.val) hc
-    simpa using this
+    exact this
   have h1 : ‖(c : K)‖₊ ^ p = 1 := by
     rw [← nnnorm_pow, hcp, nnnorm_one]
   rcases lt_trichotomy ‖(c : K)‖₊ 1 with hlt | heq | hgt
-  · exact absurd h1 (by simpa using (pow_lt_one₀ zero_le hlt hp).ne)
+  · exact absurd h1 ((pow_lt_one₀ zero_le hlt hp).ne)
   · exact heq
-  · exact absurd h1 (by simpa using (one_lt_pow₀ hgt hp).ne')
+  · exact absurd h1 ((one_lt_pow₀ hgt hp).ne')
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
 
@@ -45,7 +46,7 @@ theorem lattice_mul_slotVal_ne_one (c : Kˣ) {t : K} (ht0 : t ≠ 0) (ht : ‖t�
   intro h
   have hp0 : p ≠ 0 := by omega
   have hcn : ‖(c : K)‖₊ = 1 := nnnorm_coe_unit_of_pow_eq_one c hp0 hc
-  have ht0n : ‖t‖₊ ≠ 0 := by simpa [nnnorm_eq_zero] using ht0
+  have ht0n : ‖t‖₊ ≠ 0 := by simpa using ht0
 
   have hval : ‖(t ^ p) ^ n * ((c : K) * t ^ j)‖₊ = ‖t‖₊ ^ ((p : ℤ) * n + (j : ℤ)) := by
     rw [nnnorm_mul, nnnorm_mul, hcn, one_mul, nnnorm_zpow, nnnorm_pow, nnnorm_pow,
@@ -96,7 +97,7 @@ theorem hasSum_yfun {w : K} (hw : ‖w‖ < 1) :
     refine summable_norm_mul_geometric_of_norm_lt_one (k := 1) (r := w) hw
       (u := fun n => n) ?_
     refine Asymptotics.isBigO_of_le _ (fun n => ?_)
-    simp [pow_one]
+    simp
   have hg : Summable fun l : ℕ => ‖w ^ l‖ := summable_norm_geometric_of_norm_lt_one hw
 
   have hx := hasSum_coe_mul_geometric_of_norm_lt_one (𝕜 := K) (r := w) hw
@@ -396,7 +397,7 @@ theorem hasSum_coeff_slotSubst_tateUnivX_pointX
   have hnc' : ‖((c⁻¹ : Kˣ) : K)‖₊ = 1 :=
     nnnorm_coe_unit_of_pow_eq_one c⁻¹ hp0 (inv_pow_eq_one c hc)
   have htR : ‖t‖ < 1 := by exact_mod_cast ht
-  have ht0n : ‖t‖₊ ≠ 0 := by simpa [nnnorm_eq_zero] using ht0
+  have ht0n : ‖t‖₊ ≠ 0 := by simpa using ht0
   set u : K := (c : K) * t ^ j with hudef
 
   set A₁ : ℕ → ℕ → K := fun _ e => (e : K) * (c : K) ^ e with hA₁def
@@ -492,7 +493,7 @@ theorem hasSum_coeff_slotSubst_tateUnivX_pointX
       have h3iff : (n = p * M) ↔ (g₃ M e = n) := by
         simp only [hg₃def]; omega
       rw [if_congr h1iff rfl rfl, if_congr h2iff rfl rfl, if_congr h3iff rfl rfl]
-      simp only [hA₁def, hA₂def, hA₃def]
+      simp only [hA₁def, hA₂def]
       split_ifs <;> ring
     rw [hS]
     ring
@@ -516,7 +517,7 @@ theorem hasSum_coeff_slotSubst_tateUnivX_pointX
       rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, xCoeff, Finset.sum_mul]
       refine Finset.sum_congr rfl (fun e he => ?_)
       obtain ⟨he1, heM, hje, hjeM⟩ := hsupp M e he
-      simp only [hA₁def, hA₂def, hA₃def, hg₁def, hg₂def, hg₃def, xDivTerm, hudef]
+      simp only [hA₁def, hA₂def, hA₃def, hg₁def, hg₂def, hg₃def, hudef]
       have hx1 : (c : K) ^ e * t ^ (p * M + j * e) = ((c : K) * t ^ j) ^ e * (t ^ p) ^ M := by
         rw [mul_pow, ← pow_mul, ← pow_mul, pow_add]
         ring
@@ -560,12 +561,12 @@ theorem hasSum_coeff_slotSubst_tateUnivX_pointX
   have hqexp := TateCurve.pointX_qExpansion hq0 hq1 hu0 hu1 hqu hqu'
 
   have hx0 : xCoeff u 0 = (0 : K) := by
-    simp [xCoeff, Nat.divisors_zero]
+    simp [xCoeff]
   have hshift : HasSum (fun N : ℕ => xCoeff u (N + 1) * (t ^ p) ^ (N + 1))
       ((∑' x : ℕ × ℕ, armFam A₁ g₁ t x) + (∑' x : ℕ × ℕ, armFam A₂ g₂ t x)
         + ∑' x : ℕ × ℕ, armFam A₃ g₃ t x) := by
     refine (hasSum_nat_add_iff (f := fun M : ℕ => xCoeff u M * (t ^ p) ^ M) 1).mpr ?_
-    simpa [Finset.sum_range_one, hx0] using hrow
+    simpa [hx0] using hrow
   have hfinal : xfun u + ((∑' x : ℕ × ℕ, armFam A₁ g₁ t x)
       + (∑' x : ℕ × ℕ, armFam A₂ g₂ t x) + ∑' x : ℕ × ℕ, armFam A₃ g₃ t x)
       = pointX (t ^ p) u := by
@@ -674,7 +675,7 @@ theorem hasSum_coeff_slotSubst_tateUnivY_pointY
       have h3iff : (n = p * M) ↔ (g₃ M e = n) := by
         simp only [hg₃def]; omega
       rw [if_congr h1iff rfl rfl, if_congr h2iff rfl rfl, if_congr h3iff rfl rfl]
-      simp only [hA₁def, hA₂def, hA₃def]
+      simp only [hA₁def, hA₃def]
       split_ifs <;> ring
     rw [hS]
     ring
@@ -696,7 +697,7 @@ theorem hasSum_coeff_slotSubst_tateUnivY_pointY
       rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, yCoeff, Finset.sum_mul]
       refine Finset.sum_congr rfl (fun e he => ?_)
       obtain ⟨he1, heM, hje, hjeM⟩ := hsupp M e he
-      simp only [hA₁def, hA₂def, hA₃def, hg₁def, hg₂def, hg₃def, yDivTerm, hudef]
+      simp only [hA₁def, hA₂def, hA₃def, hg₁def, hg₂def, hg₃def, hudef]
       have hx1 : (c : K) ^ e * t ^ (p * M + j * e) = ((c : K) * t ^ j) ^ e * (t ^ p) ^ M := by
         rw [mul_pow, ← pow_mul, ← pow_mul, pow_add]
         ring
@@ -1221,7 +1222,7 @@ theorem chord_identity_of_chordSeries_eq_zero (ζ : Kˣ) (b i j m : ℕ)
   have := congrArg (HahnSeries.ofPowerSeries ℤ K) h
   rw [chordSeries, map_zero] at this
   simp only [map_add, map_sub, map_mul, map_pow] at this
-  simp only [nonToricPoint_fst, nonToricPoint_snd, tateBase_a₁, tateBase_a₂, one_mul, zero_add]
+  simp only [nonToricPoint_snd, tateBase_a₁, tateBase_a₂, one_mul, zero_add]
   exact this
 
 end KGrain

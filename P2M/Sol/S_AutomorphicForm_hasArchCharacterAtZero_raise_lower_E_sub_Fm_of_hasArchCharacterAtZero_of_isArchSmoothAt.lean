@@ -1,11 +1,14 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archRealGLAt_inv_mul_archFlowMatrix_mul
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_apply_mul_archRealGLAt_inv_mul_archFlowMatrix_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasArchCharacterAtZero_raise_lower_E_sub_Fm_of_hasArchCharacterAtZero_of_isArchSmoothAt
 
 set_option autoImplicit false
@@ -104,12 +107,12 @@ theorem solution
       · rfl
       · rfl
       · simpa using h10
-      · simpa using h11
+      · exact h11
     have hmi : (((mR hw k)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![a, -b; b, a] := by
       rw [Matrix.coe_units_inv, hm]
       apply Matrix.inv_eq_left_inv
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith [hab]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> linarith [hab]
     exact ⟨a, b, hab, hm, hmi, archWeightOneAt_eq hw k⟩
   refine ⟨fun k g => ?_, fun k g => ?_, fun k g => ?_⟩
   all_goals
@@ -117,7 +120,7 @@ theorem solution
     have fH := archDerivAt_apply_mul_incl hw hψ hwt .H k g
     have fE := archDerivAt_apply_mul_incl hw hψ hwt .E k g
     have fF := archDerivAt_apply_mul_incl hw hψ hwt .Fm k g
-    simp only [hm, hmi, archDirMatrix, Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [hm, hmi, archDirMatrix, Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const,
       mul_one, mul_zero, zero_mul, one_mul, add_zero, zero_add, mul_neg, neg_mul, neg_neg, neg_zero] at fH fE fF
     have habC : (a : ℂ) ^ 2 + (b : ℂ) ^ 2 = 1 := by exact_mod_cast hab
@@ -125,7 +128,7 @@ theorem solution
       rw [← hu]; exact Units.ne_zero _
     have hχn : ((archWeightCharAt hw n k : ℂˣ) : ℂ) = ((a : ℂ) + (b : ℂ) * Complex.I) ^ n := by
       rw [archWeightCharAt_eq, hu]
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
     rw [fE, fF]
     try rw [fH]
     push_cast

@@ -1,24 +1,22 @@
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_isUnitOf_conjByFiniteIdele_iff
-import Theorems.Thm_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex
-import Theorems.Thm_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex_of_le_inf
-import Theorems.Thm_CerednikDrinfeld_relIndex_finiteIdeleStabilizer_meetOrder_eq_succ_of_mem_primeHeckeSet
-import Theorems.Thm_QuaternionAlgebra_mem_primeHeckeSet_iff_finiteIdeleDiagonal_mul_inv_mem
-import Theorems.Thm_QuaternionAlgebra_primeHeckeSet_eq_doubleCoset_finiteIdeleStabilizer
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq
-import Theorems.Thm_CerednikDrinfeld_exists_mul_self_eq_finiteIdeleDiagonal_mul_and_mem_finiteIdeleStabilizer_meetOrder_of_conjByFiniteIdele_mul_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
+public import Theorems.Thm_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_finite_isUnitOf_and_nrd_eq_one
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_isUnitOf_conjByFiniteIdele_iff
+public import Theorems.Thm_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex
+public import Theorems.Thm_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex_of_le_inf
+public import Theorems.Thm_CerednikDrinfeld_relIndex_finiteIdeleStabilizer_meetOrder_eq_succ_of_mem_primeHeckeSet
+public import Theorems.Thm_QuaternionAlgebra_mem_primeHeckeSet_iff_finiteIdeleDiagonal_mul_inv_mem
+public import Theorems.Thm_CerednikDrinfeld_exists_mul_self_eq_finiteIdeleDiagonal_mul_and_mem_finiteIdeleStabilizer_meetOrder_of_conjByFiniteIdele_mul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_finiteHom_classSetDegeneracyData_meetOrder_forget_and_shift_degTotal_eq_add_one
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -356,7 +354,7 @@ theorem mem_map_conj_iff (B : AddSubgroup 𝔸ℍ) (h : 𝔾) (x : 𝔸ℍ) :
 
 theorem units_smul_set_eq_image (g : 𝔾) (X : Set 𝔸ℍ) : g • X = (fun x => (g : 𝔸ℍ) * x) '' X := by
   ext x
-  simp [Set.mem_smul_set, Units.smul_def, smul_eq_mul]
+  simp [Set.mem_smul_set, Units.smul_def]
 
 theorem mul_mem_box_iff_of_mem_stab {X : Submodule ℤ ℍ[ℚ, a, b]} {w : 𝔾} (hw : w ∈ U X) (y : 𝔸ℍ) :
     (w : 𝔸ℍ) * y ∈ Submodule.finiteAdeleBox X ↔ y ∈ Submodule.finiteAdeleBox X := by
@@ -627,8 +625,8 @@ theorem card_unitGroup_eq {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : IsOrder X) :
 theorem neg_one_mem_unitGroup {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : IsOrder X) : -1 ∈ unitGroup X := by
   rw [mem_unitGroup_iff hX]
   refine ⟨?_, ?_⟩
-  · simpa using X.neg_mem hX.one_mem
-  · simpa using X.neg_mem hX.one_mem
+  · exact X.neg_mem hX.one_mem
+  · exact X.neg_mem hX.one_mem
 
 theorem unitGroup_mono {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : IsOrder X) (hY : IsOrder Y) (h : X ≤ Y) :
     unitGroup X ≤ unitGroup Y := by
@@ -732,7 +730,7 @@ theorem two_dvd_card_unitGroup {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : IsOrder 
     refine orderOf_eq_prime (by simp) ?_
     intro h
     have h' : ((-1 : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) = ((1 : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) := by rw [h]
-    simp only [Units.val_neg, Units.val_one] at h'
+    simp only [Units.val_neg] at h'
     have h'' := congrArg QuaternionAlgebra.re h'
     simp at h''
     norm_num at h''
@@ -1837,7 +1835,7 @@ theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : 
   | mem x hx' =>
     obtain ⟨z, hz, c, hc, rfl⟩ := hx'
     refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
+    simp [Submodule.finiteAdeleEvalAlgHom_apply]
   | zero => rw [map_zero]; exact zero_mem _
   | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
@@ -2007,8 +2005,8 @@ theorem mem_localBoxUnits_meetOrder_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR :
     RingHom.coe_coe, RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
   constructor
   · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-    exact ⟨⟨h1, h3⟩, by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h2,
-      by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h4⟩
+    exact ⟨⟨h1, h3⟩, by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe] using h2,
+      by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe] using h4⟩
   · rintro ⟨⟨h1, h3⟩, h2, h4⟩
     exact ⟨⟨h1, by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h2⟩, h3,
       by simpa only [mul_assoc, MonoidHom.coe_coe, RingHom.coe_coe, AlgHom.coe_toRingHom] using h4⟩
@@ -2639,7 +2637,7 @@ theorem primeHeckeSet_meetOrder_subset {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : 
   have hoffR : C4T.OffUnit R v h := fun w hw => ((Stab.mem_localBoxUnits_meetOrder_iff hR n w _).mp (hoffS w hw)).1
   have hloc := (C4T.mem_primeHeckeSet_iff_local hS hℓ hv hoffS).mp hh
   apply (C4T.mem_primeHeckeSet_iff_local hR hℓ hv hoffR).mpr
-  simp only [C4T.locT, Set.mem_setOf_eq] at hloc ⊢
+  simp only [C4T.locT] at hloc ⊢
   rw [localBox_meetOrder_eq hR n v hnv] at hloc
   exact hloc
 

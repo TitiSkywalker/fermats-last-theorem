@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict
 
 set_option autoImplicit false
@@ -205,7 +210,7 @@ lemma preimage_imageOpens (hR : IsPullback s t p p) [Flat p] [LocallyOfFinitePre
 
 lemma imageOpens_top [Flat p] [LocallyOfFinitePresentation p] [Surjective p] :
     imageOpens (p := p) ⊤ = ⊤ :=
-  Opens.ext (by simp [Set.image_univ, p.surjective.range_eq])
+  Opens.ext (by simp [p.surjective.range_eq])
 
 lemma le_imageOpens_iff [Flat p] [LocallyOfFinitePresentation p] (O : X.Opens) (x : X) (hx : x ∈ O) :
     p x ∈ imageOpens (p := p) O :=
@@ -691,7 +696,7 @@ lemma chart_comp_eq {T : Scheme.{u}} (x y : X) (a : T ⟶ (W x : Scheme.{u}))
         rw [← morphismRestrict_ι_assoc]
     _ = a' ≫ pV loc x y ≫ (φ loc x y).hom ≫ (V s t W hinv loc y x).ι ≫ (D loc).ι y := by
         have := (core loc).t_ι_ι x y
-        simp only [core_t, core_V] at this
+        simp only [core_t] at this
         rw [show (V s t W hinv loc x y).ι ≫ (D loc).ι x =
           (φ loc x y).hom ≫ (V s t W hinv loc y x).ι ≫ (D loc).ι y from this.symm]
     _ = b' ≫ pV loc y x ≫ (V s t W hinv loc y x).ι ≫ (D loc).ι y := by
@@ -713,7 +718,7 @@ lemma s_pglued : s ≫ pglued hxW loc = t ≫ pglued hxW loc := by
   change (s ⁻¹ᵁ W x).ι ≫ s ≫ pglued hxW loc = (s ⁻¹ᵁ W x).ι ≫ t ≫ pglued hxW loc
   rw [← morphismRestrict_ι_assoc, ι_pglued, ← tW_ι_assoc s t W hinv, ι_pglued, chart,
     ← Category.assoc, hw loc x]
-  simp only [tW, Category.assoc]
+  simp only [Category.assoc]
 
 lemma preimage_chart (x : X) :
     pglued hxW loc ⁻¹ᵁ ((D loc).ι x).opensRange = (W x).ι.opensRange := by
@@ -725,7 +730,7 @@ lemma preimage_chart (x : X) :
     have hzW : z ∈ W z := hxW z
     have hpz : pglued hxW loc z = (D loc).ι z (ploc s t W hinv loc z ⟨z, hzW⟩) := by
       have h := congrArg (fun φ : (W z : Scheme.{u}) ⟶ _ => φ ⟨z, hzW⟩) (ι_pglued hxW loc z)
-      simp only [Scheme.Hom.comp_apply] at h
+      simp only at h
       exact h
     rw [hpz] at hz
     have : ploc s t W hinv loc z ⟨z, hzW⟩ ∈ ((D loc).ι z) ⁻¹ᵁ ((D loc).ι x).opensRange := hz
@@ -738,7 +743,7 @@ lemma preimage_chart (x : X) :
     refine ⟨ploc s t W hinv loc x ⟨z, hz⟩, ?_⟩
     have h := congrArg (fun φ : (W x : Scheme.{u}) ⟶ _ => φ ⟨z, hz⟩) (ι_pglued hxW loc x)
     have h__af := h.symm
-    simp only [Scheme.Hom.comp_apply] at h__af
+    simp only at h__af
     exact h__af
 
 noncomputable def ιY (x : X) : Yloc s t W hinv loc x ⟶ (D loc).glued := (D loc).ι x
@@ -786,8 +791,7 @@ lemma surjective_pglued : Surjective (pglued hxW loc) := by
 lemma isPullback_pglued : IsPullback s t (pglued hxW loc) (pglued hxW loc) := by
   refine Scheme.isPullback_of_openCover _ _ _ _ (coverW hxW) fun x => ?_
   dsimp only [Scheme.Cover.pullbackHom, Precoverage.ZeroHypercover.pullback₁_toPreZeroHypercover,
-    PreZeroHypercover.pullback₁_X, PreZeroHypercover.pullback₁_f, coverW_f, coverW,
-    Scheme.Cover.mkOfCovers_X, Scheme.Cover.mkOfCovers_f]
+    PreZeroHypercover.pullback₁_X, PreZeroHypercover.pullback₁_f, coverW_f, Scheme.Cover.mkOfCovers_X, Scheme.Cover.mkOfCovers_f]
   have K : IsPullback (s ∣_ W x) (tW s t W hinv x ≫ (W x).ι) ((W x).ι ≫ pglued hxW loc)
       (pglued hxW loc) := by
     rw [ι_pglued]

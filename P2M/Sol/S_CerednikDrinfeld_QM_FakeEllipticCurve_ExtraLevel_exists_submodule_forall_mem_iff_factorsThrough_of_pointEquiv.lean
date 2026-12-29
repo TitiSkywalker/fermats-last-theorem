@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
 
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_submodule_forall_mem_iff_factorsThrough_of_pointEquiv
 
 set_option autoImplicit false
@@ -45,7 +49,7 @@ theorem mem_span_smul_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (m : ℕ) (x : ℍ
     | zero => exact ⟨0, Λ.zero_mem, by simp⟩
     | add x y _ _ hx hy =>
       obtain ⟨u, hu, rfl⟩ := hx; obtain ⟨v, hv, rfl⟩ := hy
-      exact ⟨u + v, Λ.add_mem hu hv, by simp [smul_add]⟩
+      exact ⟨u + v, Λ.add_mem hu hv, by simp⟩
     | smul c x _ hx =>
       obtain ⟨u, hu, rfl⟩ := hx
       exact ⟨c • u, Λ.smul_mem c hu, by rw [smul_comm]⟩
@@ -197,8 +201,7 @@ theorem solution
       ((Submodule.span ℤ ((fun y : ℍ[ℚ, a, b] => (ℓ : ℤ) • y) '' (Λ : Set ℍ[ℚ, a, b]))).toAddSubgroup).map
         (φ : ℍ[ℚ, a, b] →+ (Fin 2 → ℂ)) := by
     ext v
-    simp only [Submodule.mem_toAddSubgroup, Submodule.mem_smul_pointwise_iff_exists, AddSubgroup.mem_map,
-      LinearMap.toAddMonoidHom_coe]
+    simp only [Submodule.mem_toAddSubgroup, Submodule.mem_smul_pointwise_iff_exists, LinearMap.toAddMonoidHom_coe]
     constructor
     · rintro ⟨w, hw, rfl⟩
       rw [hLτ, Submodule.mem_map] at hw

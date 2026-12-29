@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import Definitions.Def_PadicComplex_GaloisAction
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
-import P2M.Sol.S_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
+module
+public import Mathlib
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import Definitions.Def_PadicComplex_GaloisAction
+public import P2M.Util
+public import P2M.Sol.S_PadicAlgCl_apply_eq_self_of_forall_norm_sub_lt_one_of_pow_eq_one_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

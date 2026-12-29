@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
-import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
+public import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
 
 set_option autoImplicit false
@@ -20,14 +25,14 @@ theorem solution
 
   have key : Z₁ ∩ closedPoints Y = Z₂ ∩ closedPoints Y := by
     ext x
-    simp only [Set.mem_inter_iff, mem_closedPoints_iff]
+    simp only [Set.mem_inter_iff]
     constructor
     · rintro ⟨hx, hc⟩
       obtain ⟨z, hz⟩ := AlgebraicGeometry.exists_over_hom_base_closedPoint_eq_of_isClosed_singleton κ f x hc
-      have hw : z.left ≫ f = 𝟙 _ := by simpa using Over.w z
+      have hw : z.left ≫ f = 𝟙 _ := Over.w z
       exact ⟨by rw [← hz]; exact (h z.left hw).mp (hz ▸ hx), hc⟩
     · rintro ⟨hx, hc⟩
       obtain ⟨z, hz⟩ := AlgebraicGeometry.exists_over_hom_base_closedPoint_eq_of_isClosed_singleton κ f x hc
-      have hw : z.left ≫ f = 𝟙 _ := by simpa using Over.w z
+      have hw : z.left ≫ f = 𝟙 _ := Over.w z
       exact ⟨by rw [← hz]; exact (h z.left hw).mpr (hz ▸ hx), hc⟩
   rw [← closure_inter_closedPoints h₁, ← closure_inter_closedPoints h₂, key]

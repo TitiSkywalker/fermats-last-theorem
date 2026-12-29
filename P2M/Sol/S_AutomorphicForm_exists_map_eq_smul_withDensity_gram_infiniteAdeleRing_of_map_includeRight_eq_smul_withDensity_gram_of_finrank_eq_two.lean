@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_map_eq_smul_withDensity_gram_infiniteAdeleRing_of_map_includeRight_eq_smul_withDensity_gram_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem norm_algebraMap_FE (h2 : Module.finrank K L = 2) (a : F K) :
 def halfTrace : L →ₗ[K] K := (2 : K)⁻¹ • Algebra.trace K L
 
 theorem halfTrace_one (h2 : Module.finrank K L = 2) : halfTrace K L 1 = 1 := by
-  simp only [halfTrace, LinearMap.smul_apply, smul_eq_mul]
+  simp only [halfTrace, LinearMap.smul_apply]
   rw [show (1 : L) = algebraMap K L 1 from (map_one _).symm, Algebra.trace_algebraMap, h2]
   norm_num
 
@@ -130,7 +136,7 @@ def proj : E K L →ₗ[F K] F K where
 
 theorem proj_tmul (l : L) (a : F K) : proj K L (l ⊗ₜ a) = halfTrace K L l • a := by
   show TensorProduct.lift _ (l ⊗ₜ a) = _
-  simp [TensorProduct.lift.tmul]
+  simp
 
 theorem proj_algebraMap (h2 : Module.finrank K L = 2) (a : F K) :
     proj K L (algebraMap (F K) (E K L) a) = a := by
@@ -240,7 +246,7 @@ theorem gram_iotaM (h2 : Module.finrank K L = 2) {n : ℕ} (e' : Fin n → Matri
         Algebra.trace ℝ (E K L) (Matrix.trace (iotaM K L (e' i) * iotaM K L (e' j)))) =
       (2 : ℝ) • Matrix.of fun i j : Fin n => Algebra.trace ℝ (F K) (Matrix.trace (e' i * e' j)) := by
   ext i j
-  simp only [Matrix.of_apply, Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.of_apply, Matrix.smul_apply]
   rw [iotaM_apply', iotaM_apply', ← map_mul, RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace]
   exact trace_algebraMap_FE K L h2 _
 

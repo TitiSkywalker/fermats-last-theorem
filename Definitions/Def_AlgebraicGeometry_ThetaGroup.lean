@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,11 +35,11 @@ theorem mono_homMk {X Y : ∫ᶜ F} (b : X.base ⟶ Y.base) [Mono b]
   obtain ⟨vb, vf⟩ := v
   have hb : ub = vb := by
     have := congrArg Hom.base h
-    simp only [categoryStruct_comp_base, homMk_base] at this
+    simp only [categoryStruct_comp_base] at this
     exact (cancel_mono b).1 this
   subst hb
   have hf := Hom.congr h
-  simp only [categoryStruct_comp_fiber, homMk_base, homMk_fiber, eqToHom_refl, Category.comp_id] at hf
+  simp only [homMk_base, homMk_fiber, eqToHom_refl, Category.comp_id] at hf
   have hb1 : (F.mapComp b.op.toLoc ub.op.toLoc).inv.toNatTrans.app Y.fiber ≫
       (F.mapComp b.op.toLoc ub.op.toLoc).hom.toNatTrans.app Y.fiber = 𝟙 _ := by
     rw [← Cat.Hom₂.comp_app, Iso.inv_hom_id, Cat.Hom₂.id_app]
@@ -62,7 +68,7 @@ theorem sectionMk_comp {X Y : ∫ᶜ F} (e : X.base ≅ Y.base)
     (φ : X.fiber ≅ (F.map e.hom.op.toLoc).toFunctor.obj Y.fiber) :
     sectionMk e φ ≫ homMk e.hom φ.hom = 𝟙 Y := by
   apply Hom.ext _ _ (by simp [sectionMk, homMk])
-  simp only [sectionMk, categoryStruct_comp_fiber, homMk_base, homMk_fiber, categoryStruct_id_fiber, Category.assoc]
+  simp only [sectionMk, categoryStruct_comp_fiber, homMk_base, homMk_fiber, Category.assoc]
   have h2 : (F.map e.inv.op.toLoc).toFunctor.map φ.inv ≫ (F.map e.inv.op.toLoc).toFunctor.map φ.hom = 𝟙 _ := by
     rw [← Functor.map_comp, Iso.inv_hom_id, Functor.map_id]
   have h3 : (F.mapComp e.hom.op.toLoc e.inv.op.toLoc).hom.toNatTrans.app Y.fiber ≫

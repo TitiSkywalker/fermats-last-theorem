@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_of_ratLocalizedAt_of_algebraMap_range_eq
 
 set_option maxHeartbeats 4800000
@@ -78,8 +83,7 @@ theorem solution
   have hφcompat : ∀ r, algebraMap R (AlgebraicClosure ℚ) r
       = algebraMap (GaloisRep.ratLocalizedAt p) (AlgebraicClosure ℚ) (φ r) := fun r => by
     have hL : algebraMap R (AlgebraicClosure ℚ) r
-        = algebraMap ℚ (AlgebraicClosure ℚ) (algebraMap R ℚ r) := by
-      exact congrFun (congrArg DFunLike.coe keyR) r
+        = algebraMap ℚ (AlgebraicClosure ℚ) (algebraMap R ℚ r) := congrFun (congrArg DFunLike.coe keyR) r
     rw [hL, ← hφ_coe r]
     rfl
   exact HopfAlgebra.exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv

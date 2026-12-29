@@ -1,13 +1,15 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_WhittakerModel_exists_norm_diagOne_mul_le_of_irreducible_admissible
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -219,11 +221,11 @@ theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -282,7 +284,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   have hmul : (g : Mat) * B = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [B, Matrix.mul_apply] <;> field_simp <;> ring
   have hinv : ((g⁻¹ : G) : Mat) = B := by
     rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv hmul]
   have hvdiv : ∀ x : F, Valued.v (x / D) = Valued.v x := by
@@ -290,7 +292,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   rw [hinv]
   refine ⟨?_, ?_, ?_, ?_⟩
   · have : B 0 0 - 1 = ((g : Mat) 1 1 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h11 h.v_det_sub_one
@@ -299,7 +301,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   · have : B 1 0 = -(g : Mat) 1 0 / D := by simp [B]
     rw [this, hvdiv, Valuation.map_neg]; exact h.h10
   · have : B 1 1 - 1 = ((g : Mat) 0 0 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h00 h.v_det_sub_one
@@ -341,7 +343,7 @@ theorem isOpen_congr (n : ℕ) : IsOpen (congr K v n : Set G) := by
       ((fun g : G => (g : Mat) 1 0) ⁻¹' {x : F | Valued.v x ≤ lvl n}) ∩
       ((fun g : G => (g : Mat) 1 1) ⁻¹' {x : F | Valued.v (x - 1) ≤ lvl n}) := by
     ext g
-    simp only [SetLike.mem_coe, mem_congr, Set.mem_inter_iff, Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, mem_congr, Set.mem_inter_iff, Set.mem_preimage]
     exact ⟨fun h => ⟨⟨⟨h.h00, h.h01⟩, h.h10⟩, h.h11⟩, fun h => ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩⟩
   rw [hset]
   exact (((hball'.preimage (hc 0 0)).inter (hball.preimage (hc 0 1))).inter
@@ -367,8 +369,8 @@ theorem eq_one_of_forall_mem_congr {g : G} (hg : ∀ n, g ∈ congr K v n) : g =
   have h11 : (g : Mat) 1 1 - 1 = 0 := eq_zero_of_forall_v_le _ fun n => (hg n).h11
   apply gl_eq_of_entries
   · simpa [sub_eq_zero] using h00
-  · simpa using h01
-  · simpa using h10
+  · exact h01
+  · exact h10
   · simpa [sub_eq_zero] using h11
 
 theorem exists_congr_subset {U : Set G} (hU : IsOpen U) (h1 : (1 : G) ∈ U) :
@@ -419,16 +421,16 @@ theorem isCong_iff_entries {n : ℕ} (m : Mat) :
   constructor
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using h.h00
+    · exact h.h00
     · simpa using h.h01
     · simpa using h.h10
-    · simpa using h.h11
+    · exact h.h11
   · intro h
     refine ⟨?_, ?_, ?_, ?_⟩
-    · simpa using h 0 0
+    · exact h 0 0
     · simpa using h 0 1
     · simpa using h 1 0
-    · simpa using h 1 1
+    · exact h 1 1
 
 theorem conj_mem_congr {n : ℕ} {s : G} (hs : s ∈ AutomorphicForm.localIntegralSet K v) {g : G}
     (hg : g ∈ congr K v n) : s⁻¹ * g * s ∈ congr K v n := by
@@ -444,7 +446,7 @@ theorem conj_mem_congr {n : ℕ} {s : G} (hs : s ∈ AutomorphicForm.localIntegr
     entries_mul_le (fun i j => (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (hs.2 i j)) hg
   have := entries_mul_le h1
     (fun i j => (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (hs.1 i j)) i j
-  simpa using this
+  exact this
 
 theorem mem_localIntegralSet_of_mem_localLevelOne_top {k : G}
     (hk : k ∈ AdelicDock.localLevelOne (𝓞 K) K v ⊤) : k ∈ AutomorphicForm.localIntegralSet K v := by
@@ -625,13 +627,13 @@ theorem rt_lowerk_fixed {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) {
     (hw' : Valued.v w' ≤ 1) (h : (1 - w' * c) * (1 + c * w) - 0 * c ≠ 0) :
     rt (gl2 (1 - w' * c) 0 c (1 + c * w) h) (rt (aElt ϖ hϖ) u) = rt (aElt ϖ hϖ) u := by
   refine rt_aElt_fixed hϖ hu (conj_aElt_mem_congr hϖ ?_ ?_ ?_ ?_)
-  · simp only [gl2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+  · simp only [gl2_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
     have : 1 - w' * c - 1 = -(w' * c) := by ring
     rw [this, Valuation.map_neg]
     exact v_mul_le_lvl_right hw' hc
   · simp
-  · simpa using hc
-  · simp only [gl2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  · exact hc
+  · simp only [gl2_coe, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     have : 1 + c * w - 1 = c * w := by ring
     rw [this]
     exact v_mul_le_lvl_left hc hw
@@ -870,7 +872,7 @@ theorem key_recursion (hV : WhittData ψ V) {ϖ : F} (hϖ : Valued.v ϖ = WithZe
         P.coeff i • ((((TopL hV ϖ hϖ n ^ i) ⟨u, hu⟩ : fixedSp K v V n) : G → ℂ)) = 0 := by
       have := congrArg (fun f : fixedSp K v V n →ₗ[ℂ] fixedSp K v V n => ((f ⟨u, hu⟩ : fixedSp K v V n) : G → ℂ)) hPT
       simp only [Polynomial.aeval_eq_sum_range, LinearMap.zero_apply, ZeroMemClass.coe_zero,
-        LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, Submodule.coe_sum,
+        LinearMap.coe_sum, Finset.sum_apply, Submodule.coe_sum,
         Submodule.coe_smul] at this
       exact this
     have : ∑ i ∈ Finset.range (d + 1), P.coeff i • ((q ^ i) • rt (aElt ϖ hϖ ^ i) u) =
@@ -1069,7 +1071,7 @@ theorem majorant (hV : WhittData ψ V) (hnt : ∃ x₀ : F, ψ x₀ ≠ 1) {W : 
   have hφrec : ∀ s ∈ T, ∀ j : ℤ, -m ≤ j → φ s (j + d) = ∑ i ∈ Finset.range d, cf i * φ s (j + i) := by
     intro s hs j hj
     have := hm s hs (unif ϖ hϖ ^ j) (by rw [hvϖj, WithZero.exp_le_exp]; omega)
-    simp only [hφ, ← zpow_natCast, ← zpow_add] at this ⊢
+    simp only [← zpow_natCast, ← zpow_add] at this ⊢
     exact this
   have hφvan : ∀ s ∈ T, ∀ j : ℤ, j ≤ -m₀ → φ s j = 0 := by
     intro s hs j hj

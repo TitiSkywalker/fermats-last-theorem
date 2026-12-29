@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_WindowedSiegel_isCompact_centreCutSiegelSet_inter_heightCap
 
 open MeasureTheory Set IsDedekindDomain NumberField Metric Matrix
@@ -52,19 +58,19 @@ theorem entry_norm_le_of_box {g : GL (Fin 2) K} {c u d₁ d₂ C : ℝ} (hc : 0 
   have h00 : ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖ ^ 2
       ≤ topNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold topNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖]
   have h01 : ‖(g : Matrix (Fin 2) (Fin 2) K) 0 1‖ ^ 2
       ≤ topNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold topNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 0 0‖]
   have h10 : ‖(g : Matrix (Fin 2) (Fin 2) K) 1 0‖ ^ 2
       ≤ rowNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold rowNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 1‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 1‖]
   have h11 : ‖(g : Matrix (Fin 2) (Fin 2) K) 1 1‖ ^ 2
       ≤ rowNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
     unfold rowNormSq
-    nlinarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 0‖]
+    linarith [sq_nonneg ‖(g : Matrix (Fin 2) (Fin 2) K) 1 0‖]
   have hsplit : d₂ / c * (1 + u ^ 2 + C ^ 2)
       = d₂ / c + d₂ / c * (u ^ 2 + C ^ 2) := by ring
   have hterm : 0 ≤ d₂ / c * (u ^ 2 + C ^ 2) :=
@@ -116,8 +122,7 @@ theorem inv_entry_norm_le_of_box {g : GL (Fin 2) K} {c u d₁ d₂ C : ℝ} (hc 
     exact one_div_le_one_div_of_le hd₁ hdet.1
   have h0 : (0 : ℝ) ≤ ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖⁻¹ := by positivity
   calc ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖⁻¹ * ‖((g : Matrix (Fin 2) (Fin 2) K)).adjugate i j‖
-      ≤ d₁⁻¹ * Real.sqrt (d₂ / c * (1 + u ^ 2 + C ^ 2)) := by
-        exact mul_le_mul hdinv hadj (norm_nonneg _) (by positivity)
+      ≤ d₁⁻¹ * Real.sqrt (d₂ / c * (1 + u ^ 2 + C ^ 2)) := mul_le_mul hdinv hadj (norm_nonneg _) (by positivity)
     _ = Real.sqrt (d₂ / c * (1 + u ^ 2 + C ^ 2)) / d₁ := by
         ring
 
@@ -138,7 +143,7 @@ theorem isClosed_boxedBlock (c u d₁ d₂ C : ℝ) : IsClosed (boxedBlock F c u
       = ⋂ w : InfinitePlace F, {g : AdelicGL2 (𝓞 F) F |
           localHeight (archComponent F w (glArch (𝓞 F) F g)) ≤ C} := by
     ext g
-    simp [Set.mem_iInter]
+    simp
   rw [hset]
   exact isClosed_iInter fun w =>
     isClosed_le (continuous_localHeight_place w) continuous_const
@@ -239,5 +244,4 @@ theorem solution (F : Type) [Field F]
     IsCompact (AutomorphicForm.WindowedSiegel.centreCutSiegelSet F c u d₁ d₂ ∩
       {g | ∀ w : NumberField.InfinitePlace F,
         AutomorphicForm.WindowedSiegel.localHeight (NumberField.AdelicLevel.archComponent F w
-          (NumberField.AdelicLevel.glArch (NumberField.RingOfIntegers F) F g)) ≤ C}) := by
-  exact M4aP1R.BoxedBlock.isCompact_centreCutSiegelSet_inter_heightCap_impl F hc hd₁
+          (NumberField.AdelicLevel.glArch (NumberField.RingOfIntegers F) F g)) ≤ C}) := M4aP1R.BoxedBlock.isCompact_centreCutSiegelSet_inter_heightCap_impl F hc hd₁

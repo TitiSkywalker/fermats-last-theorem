@@ -1,8 +1,14 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Compactness.Compact
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicBox_exists_ne_zero_forall_addChar_mul_eq_one
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem re_sq_of_norm_eq_one {w : ℂ} (hw : ‖w‖ = 1) : (w ^ 2).re = 2 * w.r
   have h : w.re * w.re + w.im * w.im = 1 := by
     rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq, hw, one_pow]
   rw [sq, Complex.mul_re]
-  nlinarith
+  linarith
 
 theorem norm_le_one_of_forall_pow_mem {H : Set ℂ} (hbdd : Bornology.IsBounded H) {a : ℂ}
     (ha : ∀ n : ℕ, a ^ (n + 1) ∈ H) : ‖a‖ ≤ 1 := by
@@ -44,11 +50,11 @@ theorem eq_one_of_forall_re_pow_two_pow_gt {a : ℂ} (ha : ‖a‖ = 1)
 
   by_cases hre : a.re = 1
   · apply Complex.ext
-    · simpa using hre
+    · exact hre
     · have : a.re * a.re + a.im * a.im = 1 := by
         rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq, ha, one_pow]
       rw [hre] at this
-      simpa using (by nlinarith : a.im * a.im = 0)
+      simpa using (by linarith : a.im * a.im = 0)
 
   have hre1 : a.re < 1 := lt_of_le_of_ne (by simpa [ha] using Complex.re_le_norm a) hre
   set δ : ℝ := 2 * (1 - a.re) with hδ
@@ -116,7 +122,7 @@ theorem isCompact_dBox (d : 𝓞 F) : IsCompact (dBox F d) :=
 theorem dBox_mul_subset (d e : 𝓞 F) : dBox F (d * e) ⊆ dBox F d := by
   rintro _ ⟨z, hz, rfl⟩
   refine ⟨algebraMap F (FiniteAdeleRing (𝓞 F) F) (e : F) * z, mul_mem_integralFiniteAdeles F e hz, ?_⟩
-  simp only [RingOfIntegers.coe_eq_algebraMap, map_mul, mul_assoc]
+  simp only [map_mul, mul_assoc]
 
 theorem eq_zero_of_forall_mem_dBox {x : FiniteAdeleRing (𝓞 F) F}
     (hx : ∀ d : 𝓞 F, d ≠ 0 → x ∈ dBox F d) : x = 0 := by

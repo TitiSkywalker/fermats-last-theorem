@@ -1,23 +1,23 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_principalSeries2_mul_whittaker_iotaGL_diagUnitGL2_mul_lowerUnipotent21_of_integrable_whittaker_iotaGL_mul_principalSeries2
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_localZeta31_iotaGL_eq_and_localZeta30_dualWhittakerFn3_eq_mul_of_forall_mem_gl3CyclicSubspace_fe_of_torusShell
-import Theorems.Thm_MeasureTheory_exists_hasSum_mul_zpow_eval_mul_integral_prod_of_ae_forall_integral_mul_zpow_mul_eval_eq
-import Theorems.Thm_Complex_eq_zero_of_summable_norm_mul_zpow_of_forall_tsum_mul_zpow_eq_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_integers_mul_real_setOf_valued_le_exp_addCharLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_principalSeries2_mul_whittaker_iotaGL_diagUnitGL2_mul_lowerUnipotent21_of_integrable_whittaker_iotaGL_mul_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_polynomial_localZeta31_iotaGL_eq_and_localZeta30_dualWhittakerFn3_eq_mul_of_forall_mem_gl3CyclicSubspace_fe_of_torusShell
+public import Theorems.Thm_MeasureTheory_exists_hasSum_mul_zpow_eval_mul_integral_prod_of_ae_forall_integral_mul_zpow_mul_eval_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_integers_mul_real_setOf_valued_le_exp_addCharLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integral_principalSeries2_mul_whittaker_iotaGL_diagUnits2_longWeyl3_eq_mul_of_forall_integral_localZeta31_eq_of_torusShell
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul
@@ -218,10 +218,10 @@ theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
     refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
     rw [Units.val_mul, coe_diagUnitGL2, coe_diagUnitGL2, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   rw [this, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem longWeyl3_dual_point (a t : Aˣ) (y : A) :
     (longWeyl3 : GL (Fin 3) A) * (iotaGL (diagUnitGL2 a⁻¹) * (weylPrime3 * iotaGL (diagUnits2 1 t * unipotentGL2 y))) =
@@ -233,7 +233,7 @@ theorem longWeyl3_dual_point (a t : Aˣ) (y : A) :
     RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.scalar_apply]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal]
+    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
   rw [mul_comm (t : A), ← mul_assoc, Units.inv_mul, one_mul]
 
 theorem dual_point {R : Type*} [Field R] (V : GL (Fin 3) A → R) (ω : Aˣ →* Rˣ)
@@ -518,7 +518,7 @@ theorem solution
     intro S pq
     obtain ⟨⟨y, t⟩, ⟨a, x⟩⟩ := pq
     rw [heA_apply]
-    simp only [hG₁, hHB, hcst, hhpt, hE₁]
+    simp only [hG₁, hHB, hcst, hE₁]
     rw [zpow_add₀ (hYS S),
       modulus_cpow_sub_one t S, modulus_cpow_sub_one a S]
     ring
@@ -528,7 +528,7 @@ theorem solution
     intro S pa
     obtain ⟨⟨y, t⟩, a⟩ := pa
     rw [heB_apply]
-    simp only [hG₂, hMid, hcst, hE₂]
+    simp only [hMid, hcst, hE₂]
     have hcS : qC ^ S = (qC ^ (-S))⁻¹ := by rw [Complex.cpow_neg, inv_inv]
     rw [neg_neg, upperUnipotent2_eq, zpow_sub₀ (hYS S), modulus_cpow_sub_one t S, modulus_cpow a (-S), neg_neg, hcS,
       inv_zpow, div_eq_mul_inv]
@@ -677,7 +677,7 @@ theorem solution
         intro tt
         obtain ⟨a, xx⟩ := tt
         rw [← hSY]
-        simp only [hE₁, hcx]
+        simp only [hcx]
         rw [zpow_add₀ (hYS S), modulus_cpow_sub_one a S]
         ring
       refine ⟨(hI31.const_mul (cx * Y ^ ordU p t)).congr (Filter.Eventually.of_forall fun tt => (hpt1 tt).symm), ?_⟩
@@ -719,7 +719,7 @@ theorem solution
                 (((χ 1)⁻¹ a : ℂˣ) : ℂ) * ((modulus (a : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 - S - 1)) := by
         intro a
         rw [← hSY]
-        simp only [hE₂, hcx, hhpt]
+        simp only [hcx, hhpt]
         have hcS : qC ^ S = (qC ^ (-S))⁻¹ := by rw [Complex.cpow_neg, inv_inv]
         rw [dual_point V ω hVω a t y, MonoidHom.inv_apply, Units.val_inv_eq_inv_val,
           show (1 : ℂ) - S - 1 = -S by ring, modulus_cpow a (-S), neg_neg, hcS, inv_zpow, zpow_sub₀ (hYS S),

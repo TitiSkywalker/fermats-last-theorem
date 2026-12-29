@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
-import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_AlgebraicGeometry_isClopen_preimage_diagonal_of_formallyUnramified_of_isSeparated
+public import Theorems.Thm_AlgebraicGeometry_IsOpenImmersion_of_isClosedImmersion_of_flat_comp_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_schemeKer_isClosed_finrank_eq_forall_factorsThrough_iff_of_sections
 
 set_option autoImplicit false
@@ -232,7 +237,7 @@ theorem solution
     haveI : Flat (U.ι ≫ π) := MorphismProperty.comp_mem _ _ _ inferInstance inferInstance
     haveI : IsFinite (Spec.map (CommRingCat.ofHom (algebraMap R (ULift.{u} ι → R)))) := by
       rw [IsFinite.SpecMap_iff]
-      simpa [RingHom.finite_algebraMap] using (inferInstance : Module.Finite R (ULift.{u} ι → R))
+      simpa using (inferInstance : Module.Finite R (ULift.{u} ι → R))
     haveI : Flat (Spec.map (CommRingCat.ofHom (algebraMap R (ULift.{u} ι → R)))) := by
       rw [Flat.SpecMap_iff]
       simpa [RingHom.flat_algebraMap_iff] using (inferInstance : Module.Flat R (ULift.{u} ι → R))

@@ -1,23 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_mul_of_not_dvd
-import Theorems.Thm_ModularCurve_exists_algEquiv_modularFunctionFieldBar_atkinLehner
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_sum_aeval_mul_mem_of_unique_pi_residue_repr
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_qExpand_jqModC_eq_pow_unconditional
-import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ValuationSubring_charP_residueField_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_krullDimLE_one_of_isAlgebraic_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ModularCurve_exists_regularProlongation_modularFunctionFieldBar_mul_of_not_dvd
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_sum_aeval_mul_mem_of_unique_pi_residue_repr
+public import Theorems.Thm_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull_eq_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
+public import Theorems.Thm_ValuationSubring_krullDimLE_one_of_isAlgebraic_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_mul_coeffMap_eq_iff_coe_mem_modularLocalized_of_not_dvd
 attribute [-instance] ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -49,11 +47,11 @@ theorem ϖ_ne_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [HahnSeries.coeff_zero]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [HahnSeries.coeff_zero] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -87,7 +85,7 @@ theorem ι_eval₂ (P : A[X]) (x : LaurentSeries A) :
   rw [Polynomial.hom_eval₂, Polynomial.eval₂_map]
   congr 1
   ext a : 1
-  simp only [RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp]
   exact ι_C A a
 
 theorem ϖ_eval₂ (P : A[X]) (x : LaurentSeries A) :
@@ -127,7 +125,7 @@ theorem red_eq_zero_of_mem_maximalIdeal {k : Type*} [Field k] [CharP k q] (red :
       rw [RingHom.mem_ker, map_natCast, CharP.cast_eq_zero k q]
     rw [h, Ideal.mem_bot] at hq
     have hq' : ((q : A) : ℚ̄) = 0 := by rw [hq]; rfl
-    have hq'' : (q : ℚ̄) = 0 := by simpa using hq'
+    have hq'' : (q : ℚ̄) = 0 := hq'
     exact (Fact.out : q.Prime).ne_zero (by exact_mod_cast hq'')
   have hmax : (RingHom.ker red).IsMaximal := Ideal.IsPrime.isMaximal_of_ne_bot hprime hne
   have heq : RingHom.ker red = IsLocalRing.maximalIdeal A := IsLocalRing.eq_maximalIdeal hmax
@@ -333,7 +331,7 @@ theorem relfinrank_K₀_F₀ (hqN : ¬ q ∣ N) : relfinrank (K₀ κ q) (F₀ �
 
 theorem dedekindPsi_pos : 0 < dedekindPsi N := by
   have h1 : (1 : ℕ) ∈ N.divisors.filter Squarefree := by
-    simp [Nat.mem_divisors, NeZero.ne N]
+    simp [NeZero.ne N]
   calc 0 < N / 1 := by simpa using Nat.pos_of_ne_zero (NeZero.ne N)
     _ ≤ dedekindPsi N := Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1
 
@@ -436,7 +434,7 @@ theorem relfinrank_K₀_K₁ : relfinrank (K₀ κ q) (K₁ κ) = q := by
         (fun i : Fin q => ((g i : K₀ κ q) : Λκ) * (jb κ) ^ (i : ℕ)) ?_ hsum
       · have hi := hall i
         rcases mul_eq_zero.mp hi with h0 | h0
-        · exact Subtype.ext (by simpa using h0)
+        · exact Subtype.ext (h0)
         · exact absurd h0 (jqModC_pow_ne_zero κ _)
       · intro i j hi hj hij
         have hgi : ((g i : K₀ κ q) : Λκ) ≠ 0 := left_ne_zero_of_mul hi
@@ -615,7 +613,7 @@ theorem residue_independence (hqN : ¬ q ∣ N) {d : ℕ} (hd : d = dedekindPsi 
     have h2 : G.degree < d := by rw [hG]; exact degree_sum_fin_lt _
     have h3 : G.natDegree < d := (natDegree_lt_iff_degree_lt hG0).mpr h2
     rw [hd] at h3
-    nlinarith
+    linarith
 
   have htr : Transcendental κ ((jb κ) ^ q) := by
     rw [← φ_jb]
@@ -963,7 +961,7 @@ theorem map_residue_ne_zero {P : A[X]} (hP : ∃ i, P.coeff i = 1) : P.map (IsLo
   obtain ⟨i, hi⟩ := hP
   intro h
   have := congrArg (fun Q => Polynomial.coeff Q i) h
-  simp only [coeff_map, hi, map_one, coeff_zero] at this
+  simp only [coeff_map, hi, coeff_zero] at this
   exact one_ne_zero this
 
 variable {N q A}
@@ -1049,7 +1047,7 @@ theorem notMem_redKer_iff_ϖ (s₀ : LaurentSeries A) (hs : ι A s₀ ∈ MR) :
     exact red_eq_zero_of_mem_maximalIdeal q A red (a := s₀.coeff n) (hall n)
   · rintro ⟨n, hn⟩ h0
     have h1 := congrArg (fun z : LaurentSeries k => z.coeff n) h0
-    simp only [CharPReduction.redRes_apply, CharPReduction.coeffRed_coeff, HahnSeries.coeff_zero] at h1
+    simp only [CharPReduction.redRes_apply, CharPReduction.coeffRed_coeff] at h1
     exact ((red_ne_zero_iff q A red (s₀.coeff n)).mpr hn) h1
 
 theorem notMem_redKer_iff_ϖ' (s : MR) (s₀ : LaurentSeries A) (hs₀ : ι A s₀ = s) :

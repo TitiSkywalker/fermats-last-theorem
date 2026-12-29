@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_finrank_quotient_span_sub_eq_of_isLocalization_away_of_mul_eq_one
 
 set_option autoImplicit false
@@ -114,7 +120,7 @@ theorem finrank_quotient_span_sub [Module.Finite K[X] D] [Module.Free K[X] D] (x
       Ideal.span {algebraMap K[X] D X - algebraMap K D x} := by
     rw [lsIdeal, Ideal.map_span, Set.image_singleton]
     congr 1
-    simp [lid, Algebra.TensorProduct.lid_tmul, Algebra.smul_def]
+    simp [lid, Algebra.smul_def]
   let q : (K ⊗[K] D ⧸ lsIdeal K D K (algebraMap K[X] D X) x) ≃ₐ[K]
       (D ⧸ Ideal.span {algebraMap K[X] D X - algebraMap K D x}) :=
     Ideal.quotientEquivAlg _ _ lid hmap.symm

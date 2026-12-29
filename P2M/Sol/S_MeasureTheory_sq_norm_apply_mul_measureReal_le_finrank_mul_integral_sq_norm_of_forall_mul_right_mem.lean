@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_sq_norm_apply_mul_measureReal_le_finrank_mul_integral_sq_norm_of_forall_mul_right_mem
 
 set_option autoImplicit false
@@ -20,8 +26,7 @@ theorem isMulRightInvariant_of_compactSpace : μ.IsMulRightInvariant := by
   have hne : μ Set.univ ≠ 0 := (isOpen_univ.measure_pos μ Set.univ_nonempty).ne'
   have htop : μ Set.univ ≠ ⊤ := measure_ne_top μ _
   have h1 := congrArg (fun m : Measure G => m Set.univ) h
-  simp only [Measure.map_apply (measurable_mul_const g) MeasurableSet.univ, Set.preimage_univ,
-    Measure.nnreal_smul_coe_apply] at h1
+  simp only [Measure.map_apply (measurable_mul_const g) MeasurableSet.univ, Measure.nnreal_smul_coe_apply] at h1
   have key : ((Measure.modularCharacterFun g : NNReal) : ENNReal) = 1 :=
     (ENNReal.mul_eq_left hne htop).mp (by rw [mul_comm]; exact h1.symm)
   have key' : Measure.modularCharacterFun g = 1 := by exact_mod_cast key
@@ -133,7 +138,7 @@ theorem main (μ : Measure G) [μ.IsHaarMeasure] [μ.Regular]
     intro c y w
     simp only [vec, sum_inner, inner_smul_left, Complex.conj_conj]
     have h := congrArg (fun u : V => (u : G → ℂ) y) (c.sum_repr' w)
-    simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
     rw [← h]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 

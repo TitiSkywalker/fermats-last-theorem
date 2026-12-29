@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PeriodPair_discriminant_ne_zero
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ def kw_E4cube_sub_E6sq : ModularForm 𝒮ℒ 12 := kw_E4cube - kw_E6sq
 
 @[scoped simp] theorem kw_E4cube_sub_E6sq_apply (τ : ℍ) :
     kw_E4cube_sub_E6sq τ = E₄ τ ^ 3 - E₆ τ ^ 2 := by
-  simp [kw_E4cube_sub_E6sq, ModularForm.sub_apply]
+  simp [kw_E4cube_sub_E6sq]
 
 private theorem kw_qExpansion_E4cube :
     qExpansion 1 (kw_E4cube : ℍ → ℂ) = qExpansion 1 (E₄ : ℍ → ℂ) ^ 3 := by
@@ -117,7 +123,7 @@ theorem kw_exists_smul_discriminant_eq_E4cube_sub_E6sq :
 
   have hpt : ∀ τ : ℍ, E₄ τ ^ 3 - E₆ τ ^ 2 = c * discriminant τ := fun τ => by
     have h := DFunLike.congr_fun hc τ
-    simp only [CuspForm.smul_apply, CuspForm.coe_discriminant, smul_eq_mul,
+    simp only [CuspForm.coe_discriminant, smul_eq_mul,
       kw_E4cube_sub_E6sq_cuspForm_apply] at h
     exact h.symm
 
@@ -263,7 +269,7 @@ theorem kw_G_ofTau_eq {k : ℕ} (hk : 3 ≤ k) (τ : ℍ) :
       ((↑p.1 * (τ : ℂ) + ↑p.2) ^ k)⁻¹ = eisSummand k ((finTwoArrowEquiv ℤ).symm p) τ := by
     intro p
     simp only [eisSummand, finTwoArrowEquiv_symm_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, _root_.zpow_neg, zpow_natCast]
+      Matrix.cons_val_one, _root_.zpow_neg, zpow_natCast]
   simp only [hstep]
   rw [(finTwoArrowEquiv ℤ).symm.tsum_eq (f := fun v => eisSummand (k : ℤ) v τ),
     tsum_eisSummand_eq_riemannZeta_mul_eisensteinSeries hk τ]
@@ -291,8 +297,7 @@ theorem kw_riemannZeta_six : riemannZeta 6 = (π : ℂ) ^ 6 / 945 := by
     rw [bernoulli_eq_bernoulli'_of_ne_one (by norm_num), hb6]
 
   have h := riemannZeta_two_mul_nat (k := 3) (by norm_num)
-  simp only [show 2 * 3 = 6 from rfl, Nat.reduceMul, Nat.cast_ofNat, hb,
-    show (6 : ℕ).factorial = 720 from by decide] at h
+  simp only [show 2 * 3 = 6 from rfl, Nat.reduceMul, Nat.cast_ofNat, hb] at h
   rw [show (2 * (3 : ℂ) : ℂ) = (6 : ℂ) by ring] at h
   push_cast at h
   rw [h]; ring
@@ -351,8 +356,7 @@ private def mulLeftR (a : ℂ) : ℂ →ₗ[ℝ] ℂ := Algebra.lmul ℝ ℂ a
 @[scoped simp] private theorem mulLeftR_apply (a z : ℂ) : mulLeftR a z = a * z := rfl
 
 private theorem mulLeftR_injective {a : ℂ} (ha : a ≠ 0) :
-    Function.Injective (mulLeftR a) := fun _ _ h => by
-  simpa using mul_left_cancel₀ ha h
+    Function.Injective (mulLeftR a) := fun _ _ h => mul_left_cancel₀ ha h
 
 private def mulLeftZ (a : ℂ) : ℂ →ₗ[ℤ] ℂ := (mulLeftR a).restrictScalars ℤ
 
@@ -478,7 +482,7 @@ theorem kw_discriminantNeZero_of_lattice_eq {L L' : PeriodPair}
 
 theorem kw_im_div_ne_zero (L : PeriodPair) : (L.ω₁ / L.ω₂).im ≠ 0 := by
   have hω₂ : L.ω₂ ≠ 0 := by
-    have := L.indep.ne_zero 1; simpa using this
+    have := L.indep.ne_zero 1; exact this
   intro him
 
   have hdiv : (L.ω₁ / L.ω₂ : ℂ) = ((L.ω₁ / L.ω₂).re : ℂ) :=
@@ -502,7 +506,7 @@ theorem kw_span_neg_fst (a b : ℂ) :
       Set.singleton_subset_iff.mpr (Submodule.subset_span (Set.mem_insert_of_mem _ rfl))⟩
 
 private theorem _root_.PeriodPair.kw_discriminantNeZero (L : PeriodPair) : L.DiscriminantNeZero := by
-  have hω₂ : L.ω₂ ≠ 0 := by have := L.indep.ne_zero 1; simpa using this
+  have hω₂ : L.ω₂ ≠ 0 := by have := L.indep.ne_zero 1; exact this
   set α : ℂˣ := (Units.mk0 L.ω₂ hω₂)⁻¹
   have hα : (α : ℂ) = (L.ω₂)⁻¹ := by
     simp only [α, Units.val_inv_eq_inv_val, Units.val_mk0]

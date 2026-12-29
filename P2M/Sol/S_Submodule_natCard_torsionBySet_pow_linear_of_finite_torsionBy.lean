@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
-import Theorems.Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Submodule_natCard_quotient_pow_smul_top_linear_of_finite_quotient
+public import Theorems.Thm_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_natCard_torsionBySet_pow_linear_of_finite_torsionBy
 
 set_option autoImplicit false

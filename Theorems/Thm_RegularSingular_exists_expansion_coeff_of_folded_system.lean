@@ -1,10 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Tactic
-import P2M.Util
-import P2M.Sol.S_RegularSingular_exists_expansion_coeff_of_folded_system
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Tactic
+public import P2M.Util
+public import P2M.Sol.S_RegularSingular_exists_expansion_coeff_of_folded_system
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem RegularSingular.exists_expansion_coeff_of_folded_system
     {n J R d₂ d : ℕ} (e : Fin n → ℂ) (he : Function.Injective e)

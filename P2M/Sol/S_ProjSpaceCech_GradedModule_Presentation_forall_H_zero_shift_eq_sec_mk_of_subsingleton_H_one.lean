@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechGradedModule
 
-import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
-import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_secMap_injective
-import P2M.Util
+public import Theorems.Thm_ProjSpaceCech_GradedModule_d_sq
+public import Theorems.Thm_ProjSpaceCech_GradedModule_Hom_secMap_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_GradedModule_Presentation_forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem exists_secMap_kerIncl_eq_of_secMap_eq_zero (I : Finset (Fin (n + 1)))
     refine (GradedModule.sec_mk_eq _ I).2 ⟨0, fun _ _ => rfl, ?_⟩
     show GradedModule.monMul σ.F (0 + a) (GradedModule.monMul σ.F (c + 0) m) = GradedModule.monMul σ.F (0 + (a + (c + 0))) m
     rw [← GradedModule.monMul_add_apply]
-    exact GradedModule.monMul_congr σ.F (fun j => by simp only [Pi.add_apply, Pi.zero_apply]; omega) m
+    exact GradedModule.monMul_congr σ.F (fun j => by simp only [Pi.add_apply]; omega) m
 
 theorem secMap_secMap_kerIncl (I : Finset (Fin (n + 1))) (z : GradedModule.sec (GradedModule.shift σ.ker d) I) :
     GradedModule.Hom.secMap (σ.hom.shift d) I (GradedModule.Hom.secMap (σ.kerIncl.shift d) I z) = 0 := by

@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_formalBaseChange_twist_rpow_absNorm_a_eq_and_b_eq
+module
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_formalBaseChange_twist_rpow_absNorm_a_eq_and_b_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

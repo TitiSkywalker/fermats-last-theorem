@@ -1,18 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackage
-import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
-import Theorems.Thm_ModularCurve_DRModelPackage_preimage_closure_image_range_compInf_eq_of_comp_fst_eq
-import Theorems.Thm_ModularCurve_DRModel_not_irreducibleSpace_pullback_toBase_of_charP
-import Theorems.Thm_ModularCurve_DRModel_isReduced_pullback_toBase_of_charP
-import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-import Theorems.Thm_ModularCurve_DRModel_baseChangeMap_apply_notMem_preimage_basicOpen
-import Theorems.Thm_AlgebraicGeometry_exists_algHom_tensorProduct_functionField_pullback_injective_isFractionRing
-import Theorems.Thm_ModularCurve_DRModelPackage_isOpenImmersion_restrict_compZero_compl_range_compInf
-import Theorems.Thm_ModularCurve_DRModelPackage_isOpenImmersion_restrict_compInf_compl_range_compZero
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_AlgHom_injective_of_trdeg_le_one_of_exists_transcendental
-import Theorems.Thm_RatFunc_trdeg_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackage
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageV4
+public import Theorems.Thm_ModularCurve_DRModelPackage_preimage_closure_image_range_compInf_eq_of_comp_fst_eq
+public import Theorems.Thm_ModularCurve_DRModel_not_irreducibleSpace_pullback_toBase_of_charP
+public import Theorems.Thm_ModularCurve_DRModel_isReduced_pullback_toBase_of_charP
+public import Theorems.Thm_ModularCurve_DRModel_baseChangeMap_apply_notMem_preimage_basicOpen
+public import Theorems.Thm_AlgebraicGeometry_exists_algHom_tensorProduct_functionField_pullback_injective_isFractionRing
+public import Theorems.Thm_ModularCurve_DRModelPackage_isOpenImmersion_restrict_compZero_compl_range_compInf
+public import Theorems.Thm_ModularCurve_DRModelPackage_isOpenImmersion_restrict_compInf_compl_range_compZero
+public import Theorems.Thm_AlgHom_injective_of_trdeg_le_one_of_exists_transcendental
+public import Theorems.Thm_RatFunc_trdeg_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_exists_isDomain_ringHom_functionField_and_ringHom_modularFunctionFieldC_of_residueField_compInf
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL GoodReductionJacobian.RelativePic0Designation.mk.sizeOf_spec GoodReductionJacobian.AvatarSchemeBridge.mk.injEq MilneJVScheme.JacobianSchemeData.mk.injEq GoodReductionJacobian.AvatarSchemeBridge.mk.sizeOf_spec MilneJVScheme.JacobianSchemeData.mk.sizeOf_spec GoodReductionJacobian.RelativePic0Designation.mk.injEq GoodReductionJacobian.schemeHomOverComp_coe NeronModelInfra.schemeHomOverEquivOverHom_apply GoodReductionJacobian.RelativeGroupLaw.mk.sizeOf_spec NeronModelInfra.schemeHomOverEquivOverHom_symm_apply NeronModelInfra.overHomToSchemeHomOver_coe GoodReductionJacobian.RelativeGroupLaw.mk.injEq NeronModelInfra.overHomToSchemeHomOver_schemeHomOverToOverHom NeronModelInfra.schemeHomOverToOverHom_left NeronModelInfra.schemeHomOverToOverHom_overHomToSchemeHomOver ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right
@@ -100,7 +103,7 @@ theorem Λ_germ (W : Y.Opens) (t : Γ(Y, W))
         (C.presheaf.germ (g ⁻¹ᵁ W) ((g ⁻¹ᵁ V).ι.base (genericPoint _)) hι (g.app W t)) := by
     rw [Scheme.Hom.germ_stalkMap_apply (g ⁻¹ᵁ V).ι (g ⁻¹ᵁ W) (genericPoint _) hι]
     have := germ_app_congr (lift_ι g V) W (genericPoint ((g ⁻¹ᵁ V : C.Opens) : Scheme.{u})) hlift hι t
-    simp [Scheme.Hom.comp_app] at this
+    simp at this
     exact this
   rw [step3]
 
@@ -501,7 +504,7 @@ theorem α_residue_constO (o : O) :
       (baseChangeMap_snd p (residue O))
     simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
     have hnat := congrArg (fun φ => φ.hom o) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (residue O)))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at hnat
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hnat
     rw [← hnat] at h
     exact h
   erw [hsq]
@@ -1150,7 +1153,7 @@ theorem α_residue_constO (o : O) :
       (baseChangeMap_snd p (residue O))
     simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h
     have hnat := congrArg (fun φ => φ.hom o) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (residue O)))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at hnat
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hnat
     rw [← hnat] at h
     exact h
   erw [hsq]
@@ -1648,7 +1651,7 @@ theorem solution
   have he : ∀ a : O, e (cO a) = cF (toκ a) := by
     intro a
 
-    simp only [e, cO, cF, RingHom.comp_apply]
+    simp only [cO, cF, RingHom.comp_apply]
     rw [IsLocalRing.ResidueField.lift_residue_apply]
     erw [Scheme.Hom.germ_stalkMap_apply f₁ ⊤ η trivial]
 
@@ -1657,9 +1660,9 @@ theorem solution
       simp only [f₁, M, Category.assoc, DRModel.baseChangeMap, pullback.lift_snd]
       rw [← Category.assoc, 𝔛.compInf_over]
     have key := congrArg (fun φ => (M.C.presheaf.germ ⊤ η trivial).hom (φ.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom a))) hcomp
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] at key
+    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] at key
     have hnat := congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom toκ))
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hnat
     rw [show (baseToFunctionField M.toBase) (toκ a) = (M.C.presheaf.germ ⊤ η trivial).hom
         (M.toBase.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom (toκ a))) from rfl]
     erw [hnat]

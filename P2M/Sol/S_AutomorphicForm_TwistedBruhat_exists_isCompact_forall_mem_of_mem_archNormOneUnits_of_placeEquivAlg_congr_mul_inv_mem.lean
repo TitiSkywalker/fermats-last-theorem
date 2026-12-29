@@ -1,34 +1,29 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
 
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_TwistedCuspKernel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import Definitions.Def_AutomorphicForm_AdelicTracePushforward
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_Mathlib_RightActionInstances
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
-import P2M.Util
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TwistedCuspKernel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_congr_apply_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_TwistedBruhat_exists_isCompact_forall_mem_of_mem_archNormOneUnits_of_placeEquivAlg_congr_mul_inv_mem
 
 set_option autoImplicit false
@@ -71,7 +66,7 @@ theorem isCompact_annulus (β : ℝ) :
   set S : Set ((w : v.Extension L) → w.1.Completion) := {a | ∀ w, ‖a w‖ ≤ β} with hS
   have hSc : IsCompact S := by
     have : S = Set.pi Set.univ (fun w : v.Extension L => {y : w.1.Completion | ‖y‖ ≤ β}) := by
-      ext a; simp [hS, Set.mem_pi]
+      ext a; simp [hS]
     rw [this]
     exact isCompact_univ_pi fun w => isCompact_normBall L w.1 β
   have hT : IsCompact (S ×ˢ (MulOpposite.unop ⁻¹' S) :
@@ -79,10 +74,10 @@ theorem isCompact_annulus (β : ℝ) :
     refine hSc.prod ?_
     have : (MulOpposite.unop ⁻¹' S : Set ((w : v.Extension L) → w.1.Completion)ᵐᵒᵖ) = MulOpposite.op '' S := by
       ext a
-      simp only [Set.mem_preimage, Set.mem_image]
+      simp only [Set.mem_image]
       constructor
       · intro h; exact ⟨MulOpposite.unop a, h, MulOpposite.op_unop a⟩
-      · rintro ⟨b, hb, rfl⟩; simpa using hb
+      · rintro ⟨b, hb, rfl⟩; exact hb
     rw [this]
     exact hSc.image MulOpposite.continuous_op
   have hemb : Topology.IsClosedEmbedding (Units.embedProduct ((w : v.Extension L) → w.1.Completion)) :=
@@ -123,7 +118,7 @@ theorem congr_mul (σ τ : L ≃ₐ[K] L) (z : v.Completion ⊗[K] L) :
         (Algebra.TensorProduct.congr (AlgEquiv.refl : v.Completion ≃ₐ[v.Completion] v.Completion) τ z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp
-  | tmul c l => simp [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+  | tmul c l => simp [Algebra.TensorProduct.congr_apply, AlgEquiv.mul_apply]
   | add y z hy hz => simp only [map_add, hy, hz]
 
 theorem T_mul (σ τ : L ≃ₐ[K] L) (a : (w : v.Extension L) → w.1.Completion) :
@@ -174,7 +169,7 @@ theorem comm_congr (τ : L ≃ₐ[K] L) (y : v.Completion ⊗[K] L) :
         ((TensorProduct.RightActions.Algebra.TensorProduct.comm K v.Completion L) y) := by
   induction y using TensorProduct.induction_on with
   | zero => simp
-  | tmul c l => simp [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+  | tmul c l => simp [Algebra.TensorProduct.congr_apply]
   | add y z hy hz => simp only [map_add, hy, hz]
 
 open scoped TensorProduct.RightActions in

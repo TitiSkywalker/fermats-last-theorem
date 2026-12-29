@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularCurve_Period_exists_parabolicHoms_int_castAddHom_comp_eq_of_forall_isOfFinOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_addMonoidHom_exp_eq_of_norm_eq_one_of_trace_sq_le_four_of_finiteIndex
 
 set_option autoImplicit false
@@ -17,12 +22,12 @@ theorem mul_self_eq_trace_smul_sub_one (M : Matrix (Fin 2) (Fin 2) ℤ) (hdet : 
   rw [Matrix.det_fin_two] at hdet
   ext i j
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply,
-    Matrix.trace_fin_two, smul_eq_mul]
+    Matrix.trace_fin_two]
   fin_cases i <;> fin_cases j
   · simp; linear_combination (-1 : ℤ) * hdet
   · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, zero_ne_one, not_false_eq_true,
-      Matrix.one_apply_ne, sub_zero]; ring
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, ne_eq, one_ne_zero, not_false_eq_true,
+      Matrix.one_apply_ne]; ring
+  · simp only [Fin.zero_eta, Fin.mk_one, ne_eq, one_ne_zero, not_false_eq_true,
       Matrix.one_apply_ne, sub_zero]; ring
   · simp; linear_combination (-1 : ℤ) * hdet
 
@@ -37,7 +42,7 @@ theorem pow_twelve_eq_one (γ : SL(2, ℤ)) (h : (γ : Matrix (Fin 2) (Fin 2) �
   set M := (γ : Matrix (Fin 2) (Fin 2) ℤ)
   interval_cases t
   · have h3 : M ^ 3 = 1 := by
-      rw [pow_succ, sq, hM]; simp only [neg_smul, one_smul, Int.reduceNeg]
+      rw [pow_succ, sq, hM]; simp only [neg_smul, one_smul]
       rw [sub_mul, neg_mul, hM]; simp
     rw [show (12 : ℕ) = 3 * 4 from rfl, pow_mul, h3, one_pow]
   · have h4 : M ^ 2 = -1 := by rw [sq, hM]; simp
@@ -130,7 +135,7 @@ theorem trace_sq_le_four_of_isOfFinOrder (γ : SL(2, ℤ)) (hγ : IsOfFinOrder �
   have hdiag : M 0 0 = M 1 1 := by
     have h0 := hent 0 0
     have h1 := hent 1 1
-    simp only [Matrix.one_apply_eq, mul_one] at h0 h1
+    simp only [Matrix.one_apply_eq] at h0 h1
     exact mul_left_cancel₀ hne (by linarith)
   have hdet : M 0 0 * M 1 1 = 1 := by
     have := γ.det_coe
@@ -213,7 +218,7 @@ theorem hom_ext_of_basis {A : Type*} [AddCommGroup A] (ψ₁ ψ₂ : Q Γ →+ A
   have hfree : ψ₁.comp (eqv.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _)) =
       ψ₂.comp (eqv.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _)) := by
     refine Finsupp.addHom_ext' fun j => AddMonoidHom.ext_int ?_
-    simpa using hb j
+    exact hb j
   refine AddMonoidHom.ext fun q => ?_
   obtain ⟨⟨v, t⟩, rfl⟩ := eqv.symm.surjective q
   have hsplit : ((v, t) : (Fin n →₀ ℤ) × DirectSum ι (fun i => ZMod (p i ^ e i))) =
@@ -298,7 +303,7 @@ theorem main [Γ.FiniteIndex] (χ : Γ → ℂ) (hmul : ∀ γ δ, χ (γ * δ) 
       · exact absurd (by exact_mod_cast h' : p i₀ ^ e i₀ = 0) (pow_ne_zero _ (hp i₀).ne_zero)
       · exact h'
     have hΦg : Φ g₀ = 1 := by
-      simp [Φ, tcrd, hg₀, ← DirectSum.apply_eq_component, DirectSum.of_eq_same]
+      simp [Φ, tcrd, hg₀, ← DirectSum.apply_eq_component]
     have hΦg' : Φ g₀ = 0 := by
       have h := DFunLike.congr_fun hx g₀
       simp only [AddMonoidHom.coe_comp, Function.comp_apply] at h
@@ -339,7 +344,7 @@ theorem main [Γ.FiniteIndex] (χ : Γ → ℂ) (hmul : ∀ γ δ, χ (γ * δ) 
     have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     rw [h1, h2, Circle.coe_exp]
     congr 1
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft]
+    simp only [AddMonoidHom.coe_comp, Function.comp_apply]
     push_cast
     field_simp
 

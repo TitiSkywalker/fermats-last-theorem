@@ -1,13 +1,19 @@
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import P2M.Util
+module
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_length_quotient_torsionBySet_sup_le
 
 set_option autoImplicit false
@@ -55,13 +61,13 @@ theorem length_quotient_smul_top (F : Type*) [AddCommGroup F] [Module 𝒪 F] [M
     _ = ∑ _i : Fin n, Module.length 𝒪 (𝒪 ⧸ Ideal.span ({e₀} : Set 𝒪)) :=
         Module.length_pi_of_fintype 𝒪 _
     _ = (n : ℕ∞) * Module.length 𝒪 (𝒪 ⧸ Ideal.span ({e₀} : Set 𝒪)) := by
-        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
 
 theorem length_quotient_span_singleton_ne_top {e₀ : 𝒪} (he₀ : e₀ ≠ 0) :
     Module.length 𝒪 (𝒪 ⧸ Ideal.span ({e₀} : Set 𝒪)) ≠ ⊤ := by
   set J : Ideal 𝒪 := Ideal.span ({e₀} : Set 𝒪)
   have hJ : J ≠ ⊥ := by
-    simpa [J, Ideal.span_singleton_eq_bot] using he₀
+    simpa [J] using he₀
   have hdim : Ring.KrullDimLE 0 (𝒪 ⧸ J) := by
     refine Ring.KrullDimLE.mk₀ fun K hK => ?_
     have hK' : (K.comap (Ideal.Quotient.mk J)).IsPrime := Ideal.comap_isPrime _ K
@@ -94,12 +100,12 @@ theorem πT_surjective : Function.Surjective πT :=
   fun c => ⟨algebraMap 𝒪 T c, πT.commutes c⟩
 
 theorem sub_algebraMap_mem_ker (t : T) : t - algebraMap 𝒪 T (πT t) ∈ RingHom.ker πT := by
-  simp [RingHom.mem_ker]
+  simp
 
 theorem mul_eq_zero_of_mem_annihilator {i a : T} (hi : i ∈ (RingHom.ker πT).annihilator)
     (ha : a ∈ RingHom.ker πT) : i * a = 0 := by
   rw [Submodule.mem_annihilator] at hi
-  simpa [smul_eq_mul] using hi a ha
+  simpa using hi a ha
 
 theorem exists_eq_smul_of_mem_annihilator [IsDomain 𝒪] [Module.Free 𝒪 T] {e₀ : 𝒪} (he₀ : e₀ ≠ 0)
     (hη : (RingHom.ker πT).annihilator.map πT = Ideal.span ({e₀} : Set 𝒪))
@@ -210,7 +216,7 @@ theorem core {e₀ : 𝒪} (he₀ : e₀ ≠ 0)
       refine ⟨⟨y, hy⟩, Submodule.mem_top, ?_⟩
       apply Subtype.ext
       have hz0 : μ z = 0 := (hkerμ z).mpr hz
-      simp only [SetLike.val_smul, map_add, hz0, add_zero]
+      simp only [map_add, hz0, add_zero]
       exact (hμe y hy).symm
 
   have hlenPA : Module.length 𝒪 (P ⧸ A) =

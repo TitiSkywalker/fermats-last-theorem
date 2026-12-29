@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_CharacterModule_natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem CharacterModule.natCard_quotient_ideal_smul_top_eq_natCard_torsionBySet
     (A : Type*) [CommRing A] (G : Type*) [AddCommGroup G] [Module A G]

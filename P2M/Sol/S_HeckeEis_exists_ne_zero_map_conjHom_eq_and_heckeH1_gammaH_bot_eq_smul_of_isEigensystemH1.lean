@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_TransferHecke
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_TransferHecke
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1
 
 set_option autoImplicit false
@@ -165,7 +170,7 @@ theorem slip_mem (q : RQ K) (γ : G) : T.R q * γ * (T.R (HeckeCohomology.mulRig
     rw [T.hR, h1]
   have h3 : QuotientGroup.rightRel K (T.R (HeckeCohomology.mulRight K γ q)) (T.R q * γ) := Quotient.exact' h2
   rw [QuotientGroup.rightRel_apply] at h3
-  simpa [mul_assoc] using h3
+  simpa using h3
 
 noncomputable def slip (q : RQ K) (γ : G) : K := ⟨T.R q * γ * (T.R (HeckeCohomology.mulRight K γ q))⁻¹, T.slip_mem q γ⟩
 
@@ -229,8 +234,7 @@ theorem TR_sub_TR (ha : ∀ (s : K) (v : V), a (ρ (φ s) v) = ρ s (a v))
 
   have hslip : ∀ q, T'.slip q γ = kq q * T.slip q γ * (kq (HeckeCohomology.mulRight K γ q))⁻¹ := fun q => by
     apply Subtype.ext
-    simp only [Transversal.coe_slip, Subgroup.coe_mul, Subgroup.coe_inv, hR', mul_inv_rev, inv_inv, mul_assoc,
-      inv_mul_cancel_left]
+    simp only [Transversal.coe_slip, Subgroup.coe_mul, Subgroup.coe_inv, hR', mul_inv_rev, inv_inv, mul_assoc]
 
   have hterm : ∀ q, ρ (T'.R q)⁻¹ (a (f (φ (T'.slip q γ)))) =
       e q + ρ (T.R q)⁻¹ (a (f (φ (T.slip q γ)))) - ρ γ (e (HeckeCohomology.mulRight K γ q)) := by
@@ -407,7 +411,7 @@ theorem diag_mul_conjUpperMat (ℓ : ℕ) (A : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ 
   have h01 : (ℓ : ℤ) * (A 0 1 / (ℓ : ℤ)) = A 0 1 := Int.mul_ediv_cancel' h
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [CohCarrier.conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
+    simp [CohCarrier.conjUpperMat, Matrix.mul_apply, h01, mul_comm]
 
 theorem isTwist_adj (ℓ : ℕ) (hℓ : ((ℓ : ZMod q) ≠ 0)) :
     HeckeCohomology.IsTwist ⊤ (CohCarrier.GammaHUpper N ⊥ ℓ) (HeckeCohomology.cTop N ⊥ ℓ)
@@ -431,7 +435,7 @@ theorem isTwist_adj (ℓ : ℕ) (hℓ : ((ℓ : ZMod q) ≠ 0)) :
     rw [Units.val_mul, Units.val_mul, hDm, h1, h1]
     exact this
   intro s a
-  simp only [adj, dif_pos hℓ]
+  simp only [dif_pos hℓ]
   change ρ D (ρ (red N q (incl N _)) a) = ρ (red N q (incl N _)) (ρ D a)
   rw [← Module.End.mul_apply, ← map_mul, key s, map_mul, Module.End.mul_apply]
 
@@ -449,9 +453,9 @@ theorem exists_gammaH_bot_map_eq (hqN : ¬ q ∣ N) (g : SL(2, ZMod q)) :
 
   let Mm : Matrix (Fin 2) (Fin 2) (ZMod (q * N)) := fun i j => e.symm ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) i j, (1 : Matrix (Fin 2) (Fin 2) (ZMod N)) i j)
   have hMq : Mm.map πq = (g : Matrix (Fin 2) (Fin 2) (ZMod q)) := by
-    ext i j; simp [Mm, πq, Matrix.map_apply]
+    ext i j; simp [Mm, πq]
   have hMN : Mm.map πN = 1 := by
-    ext i j; simp [Mm, πN, Matrix.map_apply]
+    ext i j; simp [Mm, πN]
   have hdet : Mm.det = 1 := by
     have hg : (g : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 0 * (g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 1 -
         (g : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 1 * (g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 0 = 1 := by
@@ -464,8 +468,8 @@ theorem exists_gammaH_bot_map_eq (hqN : ¬ q ∣ N) (g : SL(2, ZMod q)) :
         ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 0 1, (1 : Matrix (Fin 2) (Fin 2) (ZMod N)) 0 1) *
         ((g : Matrix (Fin 2) (Fin 2) (ZMod q)) 1 0, (1 : Matrix (Fin 2) (Fin 2) (ZMod N)) 1 0) : ZMod q × ZMod N) = 1 := by
       ext
-      · simpa using hg
-      · simp [Matrix.one_apply]
+      · exact hg
+      · simp
     rw [this, map_one]
   let M : SL(2, ZMod (q * N)) := ⟨Mm, hdet⟩
 
@@ -477,14 +481,14 @@ theorem exists_gammaH_bot_map_eq (hqN : ¬ q ∣ N) (g : SL(2, ZMod q)) :
     have h2 := congrArg (fun A : SL(2, ZMod (q * N)) => ((A : Matrix (Fin 2) (Fin 2) (ZMod (q * N))).map πN) i j) hγ
     simp only [M, hMN] at h2
     rw [this]
-    simpa [Matrix.SpecialLinearGroup.map, Matrix.map_apply] using h2
+    simpa [Matrix.map_apply] using h2
   have hγq : Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q)) γ = g := by
     have : (Int.castRingHom (ZMod q)) = πq.comp (Int.castRingHom (ZMod (q * N))) := RingHom.ext_int _ _
     apply Matrix.SpecialLinearGroup.ext; intro i j
     have h2 := congrArg (fun A : SL(2, ZMod (q * N)) => ((A : Matrix (Fin 2) (Fin 2) (ZMod (q * N))).map πq) i j) hγ
     simp only [M, hMq] at h2
     rw [this]
-    simpa [Matrix.SpecialLinearGroup.map, Matrix.map_apply] using h2
+    simpa [Matrix.map_apply] using h2
   have hγΓ : γ ∈ Gamma N := by
     rw [Gamma_mem']
     exact hγN
@@ -604,8 +608,7 @@ theorem betaQ_surjective (ℓ : ℕ) [NeZero ℓ] (hℓ : ℓ.Prime) (hℓN : ¬
     have hgy : Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod ℓ)) ((g : SL(2, ℤ)) * (y : SL(2, ℤ))) = 1 := by
       rw [map_mul, hy, map_inv, mul_inv_cancel]
     have h01 := congrArg (fun A : SL(2, ZMod ℓ) => A 0 1) hgy
-    simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply,
-      eq_intCast] at h01
+    simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply] at h01
     rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
     convert h01 using 1 <;> first | rfl | simp
 
@@ -634,7 +637,7 @@ theorem isTwist_adj₀ (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) ≠ 0)) 
     rw [HeckeEis.coe_heckeConj]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [HeckeEis.heckeConjMat, Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
+      simp [Matrix.mul_apply, Fin.sum_univ_two, h01, mul_comm]
   have key : D * red N q (HeckeEis.heckeConj N ℓ s) = red N q (s : ↥(Gamma0 N)) * D := by
     apply Units.ext
     have := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℤ => M.map (Int.castRingHom (ZMod q))) hint
@@ -646,7 +649,7 @@ theorem isTwist_adj₀ (ℓ : ℕ) [NeZero ℓ] (hℓ : ((ℓ : ZMod q) ≠ 0)) 
         ((x : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod q)) := fun x => rfl
     rw [Units.val_mul, Units.val_mul, hDm, h1, h1]
     exact this
-  simp only [adj, dif_pos hℓ]
+  simp only [dif_pos hℓ]
   rw [← Module.End.mul_apply, ← map_mul, key, map_mul, Module.End.mul_apply]
 
 theorem key (ℓ : ℕ) [NeZero ℓ] (hℓp : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (hℓ : ((ℓ : ZMod q) ≠ 0))
@@ -738,7 +741,7 @@ theorem map_conjHom_res (σ : ↥(Gamma0 N))
   show (Rep.of ((ρ.comp (red N q)).comp (incl N))).ρ γ (-v) - (-v) =
     c.hom ((z : ↥(Gamma0 N) → V) (incl N (CohCarrier.conjHom N (⊥ : Subgroup (ZMod N)ˣ) σ γ))) - (z : ↥(Gamma0 N) → V) (incl N γ)
   rw [hc', hincl, hz, hz, hzinv, Rep.of_ρ]
-  simp only [map_add, map_neg, rho_rho, inv_mul_cancel, map_one, Module.End.one_apply]
+  simp only [map_add, map_neg, rho_rho, inv_mul_cancel, map_one]
   have : σ⁻¹ * (σ * incl N γ * σ⁻¹) = incl N γ * σ⁻¹ := by group
   rw [this, ← rho_rho, ← hv]
   show -((ρ.comp (red N q)) (incl N γ) v) - -v =

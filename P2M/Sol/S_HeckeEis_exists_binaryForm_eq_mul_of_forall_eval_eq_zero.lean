@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_binaryForm_eq_mul_of_forall_eval_eq_zero
 
 set_option autoImplicit false
@@ -193,7 +199,7 @@ theorem monomial_sub_monomial_step {j m : ℕ} (hj : 1 ≤ j) (hm : 1 ≤ m) :
   have hp0 : p ≠ 0 := hp.out.ne_zero
   rw [monomial_e, monomial_e, monomial_e, theta, ← pow_sub_one_mul hp0 (X 0 : MvPolynomial (Fin 2) K),
     ← pow_sub_one_mul hp0 (X 1 : MvPolynomial (Fin 2) K)]
-  simp only [map_one, one_mul, Nat.add_sub_cancel]
+  simp only [one_mul, Nat.add_sub_cancel]
   ring
 
 theorem monomial_sub_monomial_red {j : ℕ} (hj : 1 ≤ j) (k : ℕ) :

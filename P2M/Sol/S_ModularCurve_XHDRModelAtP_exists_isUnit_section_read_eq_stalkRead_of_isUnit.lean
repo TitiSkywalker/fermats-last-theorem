@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_isUnit_section_read_eq_stalkRead_of_isUnit
 
 set_option autoImplicit false
@@ -157,7 +160,7 @@ theorem solution
   have hbc : bcA ≫ pr' = bc' := by
     apply pullback.hom_ext
     · simp only [Category.assoc, pr', bcA, bc', pullback.lift_fst, Category.comp_id, bcMap_fst]
-    · simp only [Category.assoc, pr', bcA, bc', pullback.lift_snd]
+    · simp only [Category.assoc, pr', bcA, pullback.lift_snd]
       rw [bcMap_snd_assoc, bcMap_snd, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   have hpp : prA ≫ pr' = prJ' := by
     apply pullback.hom_ext

@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Topology.Algebra.Group.ClosedSubgroup
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_adelicGLHaar_eq_mul_lintegral_unipotentQuotientMeasure
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -65,8 +70,7 @@ private theorem exists_mul_eq_out (g : G) :
 private theorem measurable_comp_mul {φ : G → ℝ≥0∞} (hφ : Measurable φ) :
     Measurable fun p : G × H => φ ((p.2 : G) * p.1) := by
   apply hφ.comp
-  have : Continuous fun p : G × H => (p.2 : G) * p.1 := by
-    exact (continuous_subtype_val.comp continuous_snd).mul continuous_fst
+  have : Continuous fun p : G × H => (p.2 : G) * p.1 := (continuous_subtype_val.comp continuous_snd).mul continuous_fst
   exact this.measurable
 
 private theorem measurable_subtype_mul (g : G) : Measurable fun x : H => (x : G) * g :=
@@ -319,8 +323,7 @@ private theorem lintegral_mul_orb {φ β : G → ℝ≥0∞} (hφ : Measurable �
 
   have hm1 : Measurable (Function.uncurry fun (g : G) (x : H) => φ g * β ((x : G) * g)) := by
     exact (hφ.comp measurable_fst).mul (measurable_comp_mul H hβ)
-  have hm2 : Measurable (Function.uncurry fun (g : G) (x : H) => φ ((x : G) * g) * β g) := by
-    exact (measurable_comp_mul H hφ).mul (hβ.comp measurable_fst)
+  have hm2 : Measurable (Function.uncurry fun (g : G) (x : H) => φ ((x : G) * g) * β g) := (measurable_comp_mul H hφ).mul (hβ.comp measurable_fst)
   rw [lintegral_lintegral_swap hm1.aemeasurable, lintegral_lintegral_swap hm2.aemeasurable]
 
   have hsub : ∀ x : H, ∫⁻ g, φ g * β ((x : G) * g) ∂μ = ∫⁻ g, φ (((x⁻¹ : H) : G) * g) * β g ∂μ := by
@@ -328,11 +331,11 @@ private theorem lintegral_mul_orb {φ β : G → ℝ≥0∞} (hφ : Measurable �
     have := lintegral_mul_left_eq_self (μ := μ) (fun g => φ g * β ((x : G) * g)) ((x⁻¹ : H) : G)
     rw [← this]
     refine lintegral_congr fun g => ?_
-    simp [← mul_assoc]
+    simp
   simp_rw [hsub]
 
   have := lintegral_inv_eq_self (μ := μH) (fun x : H => ∫⁻ g, φ ((x : G) * g) * β g ∂μ)
-  simpa using this
+  exact this
 
 end Symmetry
 
@@ -475,7 +478,7 @@ private theorem isFundamentalDomain_fibre {S : Set G} (hS : MeasurableSet S) (g 
     filter_upwards [hg'] with x hx
     have hx' : (x : G) * g ∉ bad Γ S := hx
     unfold bad at hx'
-    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_forall, not_not] at hx'
+    simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_forall] at hx'
     obtain ⟨⟨γ, hγS⟩, -⟩ := hx'
     refine ⟨⟨⟨(γ : G), hΓ γ.2⟩, mem_subgroupOf_of_mem H Γ hΓ γ.2⟩, ?_⟩
     show (((⟨⟨(γ : G), hΓ γ.2⟩, mem_subgroupOf_of_mem H Γ hΓ γ.2⟩ : Γ.subgroupOf H) • x : H) : G)
@@ -498,8 +501,7 @@ private theorem isFundamentalDomain_fibre {S : Set G} (hS : MeasurableSet S) (g 
     have hne : (⟨_, hγmem⟩ : Γ) ≠ 1 := by
       intro h
       apply hγ'
-      have h' : (((γ'⁻¹ : Γ.subgroupOf H) : H) : G) = 1 := by
-        simpa using congrArg (fun z : Γ => (z : G)) h
+      have h' : (((γ'⁻¹ : Γ.subgroupOf H) : H) : G) = 1 := congrArg (fun z : Γ => (z : G)) h
       have : γ'⁻¹ = 1 := by
         ext
         exact_mod_cast h'
@@ -629,7 +631,7 @@ private def entry01 (g : AdelicGL2 (𝓞 K) K) : AdeleRing (𝓞 K) K :=
 
 @[scoped simp] private theorem entry01_unipotentGL2 (x : AdeleRing (𝓞 K) K) :
     entry01 K (unipotentGL2 x) = x := by
-  simp [entry01, unipotentGL2_coe]
+  simp [entry01]
 
 private def ofN (n : adelicUnipotent K) : AdeleRing (𝓞 K) K := entry01 K (n : AdelicGL2 (𝓞 K) K)
 
@@ -713,7 +715,7 @@ private theorem coe_adelicUnipotent_eq :
     change ((unipotentGL2 y.toAdd : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 = 1 ∧
       ((unipotentGL2 y.toAdd : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 0 = 0 ∧
       ((unipotentGL2 y.toAdd : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1 = 1
-    simp [unipotentGL2_coe]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 1), ?_⟩
     change (unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 1) :

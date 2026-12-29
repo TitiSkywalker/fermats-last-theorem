@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import Theorems.Thm_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+public import Theorems.Thm_Matrix_exists_const_forall_norm_le_mul_of_norm_sum_pow_smul_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_firstRatioCoeff_flat_of_le_of_flat_of_casimir_relations
 
 set_option autoImplicit false
@@ -62,7 +66,7 @@ theorem torus_mul_a (y₁ y₂ α : ℝ) (hy₁ : 0 < y₁) (hy₂ : 0 < y₂) (
       (Matrix.of fun i j : Fin 3 => if i = j then ![α, 1, 1] i else 0) =
       Matrix.of fun i j : Fin 3 => if i = j then ![α * y₁ * y₂, y₂, 1] i else 0 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
   have := lift_mul _ _ h1 h2
   rw [hprod] at this
   exact this.symm
@@ -171,7 +175,7 @@ theorem coeff_rescale {n J : ℕ} (u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (e : F
         Wfun u (WhittakerBlock.archRealLift3 (fun i j => if i = j then ![α * y * y₂, y₂, 1] i else 0) * k) := by
       rw [hk', ← mul_assoc, ha, torus_mul_a y y₂ α hy0 hy₂ hα0]
     rw [hW, rescale_expansion e (fun i j => c i j y₂ k) α hα0 y hy0]
-    simp only [hF, hcc, Fintype.sum_prod_type, sub_mul, Finset.sum_sub_distrib, hD]
+    simp only [hF, hcc, Fintype.sum_prod_type, sub_mul, Finset.sum_sub_distrib]
     ring
   have hsel := LanglandsTunnell.CubicInduction.expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
     (ι := Fin n × Fin J) (fun p => e p.1) (fun p => (p.2 : ℕ)) cc
@@ -266,8 +270,7 @@ theorem climb {n J : ℕ} (u : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (e : Fin n →
     have ht : ((t : ℕ) : ℝ) ≤ (L : ℝ) := by exact_mod_cast t.2.le
     have h0 : (0 : ℝ) ≤ (t : ℝ) := Nat.cast_nonneg _
     have : (t : ℝ) * (e i).re ≤ (L : ℝ) * |(e i).re| := by
-      calc (t : ℝ) * (e i).re ≤ (t : ℝ) * |(e i).re| := by
-              exact mul_le_mul_of_nonneg_left (le_abs_self _) h0
+      calc (t : ℝ) * (e i).re ≤ (t : ℝ) * |(e i).re| := mul_le_mul_of_nonneg_left (le_abs_self _) h0
         _ ≤ (L : ℝ) * |(e i).re| := mul_le_mul_of_nonneg_right ht (abs_nonneg _)
     linarith
   refine ⟨CV * (C'' / μ), fun k hk y₂ hy0 hy1 => ?_⟩

@@ -1,11 +1,16 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_NormPowChar
-import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
-import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
-import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_NormPowChar
+public import Theorems.Thm_NumberField_exists_completedDedekindZeta_package
+public import Theorems.Thm_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_dedekindZeta
+public import Theorems.Thm_NumberField_TateGlobal_ite_isUnramifiedCharAt_normPowChar_apply_uniformizerIdele_eq_absNorm_cpow_neg
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_forall_norm_le_mul_of_eq_sub_mul_partialEulerProduct_normPowChar_of_re_mem_Icc
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -113,8 +118,7 @@ private theorem exists_forall_norm_tprod_le (K : Type) [Field K] [NumberField K]
   have h1g : ∀ v : HeightOneSpectrum (𝓞 K),
       1 ≤ (1 - ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-σ₀))⁻¹ :=
     fun v => one_le_inv_one_sub_rpow K v σ₀ hσ₀
-  have h1B : 1 ≤ ‖NumberField.dedekindZeta K (σ₀ : ℂ)‖ := by
-    simpa using prod_le_of_hasProd_of_one_le hP h1g ∅
+  have h1B : 1 ≤ ‖NumberField.dedekindZeta K (σ₀ : ℂ)‖ := prod_le_of_hasProd_of_one_le hP h1g ∅
   refine ⟨‖NumberField.dedekindZeta K (σ₀ : ℂ)‖, fun w hw => ?_⟩
   set f : {v : HeightOneSpectrum (𝓞 K) // v ∉ T} → ℂ :=
     fun v => (1 - a v.1 * (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-w)))⁻¹ with hf_def
@@ -226,7 +230,7 @@ private theorem exists_forall_norm_le_mul_pow (F : ℂ → ℂ) (hF : Differenti
       refine (closure_minimal (preimage_mono Ioo_subset_Icc_self)
         (isClosed_Icc.preimage Complex.continuous_re)).trans ?_
       intro z hz
-      simp only [mem_preimage, mem_Icc] at hz
+      simp only [mem_preimage] at hz
       simp only [mem_setOf_eq]
       rw [hc_def]
       linarith [hz.1]
@@ -265,7 +269,7 @@ private theorem exists_forall_norm_le_mul_pow (F : ℂ → ℂ) (hF : Differenti
     refine ⟨κ, hκlt, |D| + |C| * (4 / κ ^ 2) * Real.exp (κ * (1 + M)), ?_⟩
     refine Asymptotics.IsBigO.of_bound 1
       (Filter.eventually_inf_principal.2 (Filter.Eventually.of_forall fun z hz => ?_))
-    simp only [mem_preimage, mem_Ioo] at hz
+    simp only [mem_preimage] at hz
     obtain ⟨h1c, -, -, -⟩ := hgeo z hz.1.le hz.2.le
     rw [one_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
 
@@ -1121,7 +1125,7 @@ private theorem main (K : Type) [Field K] [NumberField K] (τ : ℝ) (T : Finset
     (by rw [Complex.add_re, hτre]; linarith)
   simp only [add_sub_cancel_right, Complex.add_im, hτim] at h1
   have hbase : 1 + |w.im + τ| ≤ (1 + |τ|) * (1 + |w.im|) := by
-    nlinarith [abs_add_le w.im τ, mul_nonneg (abs_nonneg τ) (abs_nonneg w.im)]
+    linarith [abs_add_le w.im τ, mul_nonneg (abs_nonneg τ) (abs_nonneg w.im)]
   have hb0 : (0 : ℝ) ≤ 1 + |w.im + τ| := by positivity
   have hpow : (1 + |w.im + τ|) ^ N' ≤ ((1 + |τ|) * (1 + |w.im|)) ^ N' := pow_le_pow_left₀ hb0 hbase _
   calc ‖Q w‖ ≤ A' * (1 + |w.im + τ|) ^ N' := h1

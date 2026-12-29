@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_DualIsogenyAPI
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_dualIsogenyExistence_rationalEndSubring
-import Theorems.Thm_WeierstrassCurve_exists_iterate_frobenius_eq_smul_of_forall_nsmul_char_eq_zero
-import Theorems.Thm_WeierstrassCurve_exists_anticommuting_pair_mem_rationalHomSet_of_frobenius_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_DualIsogenyAPI
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_dualIsogenyExistence_rationalEndSubring
+public import Theorems.Thm_WeierstrassCurve_exists_iterate_frobenius_eq_smul_of_forall_nsmul_char_eq_zero
+public import Theorems.Thm_WeierstrassCurve_exists_anticommuting_pair_mem_rationalHomSet_of_frobenius_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_free_and_finrank_rationalEndSubring_eq_four
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions
 attribute [-instance] WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
@@ -103,7 +108,7 @@ theorem isScal_of_smul_eq {r : R} {c m : ℤ} (hc : c ≠ 0) (h : c • r = (m :
       _ = (c • r) * (c • r) := by rw [h1]
       _ = (c * c) • (t • r - n • (1 : R)) := by
             rw [← hr]; simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
-      _ = (c * t) • (c • r) - (c * c * n) • (1 : R) := by simp only [smul_sub, smul_smul]; module
+      _ = (c * t) • (c • r) - (c * c * n) • (1 : R) := by simp only [smul_smul]; module
       _ = (c * t) • (m • (1 : R)) - (c * c * n) • (1 : R) := by rw [h1]
       _ = (c * t * m - c * c * n) • (1 : R) := by simp only [smul_smul]; module
   have hint : m * m - c * t * m + c * c * n = 0 := by
@@ -184,8 +189,7 @@ theorem disc_ne_sq {x : R} (hx : ¬ IsScal x) (s : ℤ) : H.tr x * H.tr x - 4 * 
   have key : ((2 : ℤ) • x - (H.tr x + s) • (1 : R)) * ((2 : ℤ) • x - (H.tr x - s) • (1 : R)) = 0 := by
     have e : ((2 : ℤ) • x - (H.tr x + s) • (1 : R)) * ((2 : ℤ) • x - (H.tr x - s) • (1 : R))
         = (4 : ℤ) • (x * x) - (4 * H.tr x) • x + (H.tr x * H.tr x - s * s) • (1 : R) := by
-      simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, smul_sub,
-        smul_smul]
+      simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, smul_sub]
       module
     rw [e, hq, ← hs]
     simp only [smul_sub, smul_smul]
@@ -203,8 +207,7 @@ theorem tr_intCast_add (m : ℤ) (y : R) : H.tr ((m : R) + y) = 2 * m + H.tr y :
   · have hq := H.sq_eq y
     apply H.tr_eq (n := m * m + H.tr y * m + H.nm y)
     · rw [← zsmul_one m]
-      simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, hq, smul_add,
-        smul_smul]
+      simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, hq, smul_add]
       module
     · intro m' hm'
       exact absurd ⟨m' - m, by rw [Int.cast_sub, hm', add_sub_cancel_left]⟩ hy
@@ -218,11 +221,11 @@ theorem tr_formula {x z : R} (hx : ¬ IsScal x) {D A B : ℤ} (hD : D ≠ 0)
     calc (D • z) * (D • z) = (D * D) • (z * z) := by
             simp only [smul_mul_assoc, mul_smul_comm, smul_smul]
       _ = (D * H.tr z) • (D • z) - (D * D * H.nm z) • (1 : R) := by
-            rw [hqz]; simp only [smul_sub, smul_smul]; module
-      _ = _ := by rw [hz]; simp only [smul_add, smul_smul]; module
+            rw [hqz]; simp only [smul_smul]; module
+      _ = _ := by rw [hz]; simp only [smul_add]; module
   have e2 : (D • z) * (D • z) = (A * A - B * B * H.nm x) • (1 : R) + (2 * A * B + B * B * H.tr x) • x := by
     rw [hz]
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, smul_add, smul_smul,
+    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, smul_smul,
       hqx, smul_sub]
     module
   have e3 : (D * H.tr z * B - 2 * A * B - B * B * H.tr x) • x
@@ -304,7 +307,7 @@ theorem tr_add_of_not_commute {x y : R} (hxy : x * y ≠ y * x) :
     have e1 : x * ((x + y) * (x + y)) - ((x + y) * (x + y)) * x = H.tr (x + y) • (x * y - y * x) := by
       rw [hs]
       simp only [sub_mul, mul_sub, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
-        smul_sub, smul_add]
+        smul_sub]
       module
     have e2 : x * ((x + y) * (x + y)) - ((x + y) * (x + y)) * x
         = (x * x) * y - y * (x * x) + (x * (y * y) - (y * y) * x) := by noncomm_ring
@@ -367,7 +370,7 @@ theorem B_spec (x y : R) : H.B x y • (1 : R) = x * H.bar y + y * H.bar x := by
     module
   rw [e', e]
   unfold B
-  simp only [smul_add, sub_smul]
+  simp only [smul_add]
   module
 
 theorem B_add_left (x₁ x₂ y : R) : H.B (x₁ + x₂) y = H.B x₁ y + H.B x₂ y := by
@@ -517,7 +520,7 @@ theorem free_and_finite_and_finrank_eq_four {i j : R} {u v : ℤ} (hu : u ≠ 0)
     · have := hg' 1
       simp only [Fin.sum_univ_four, e, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val,
         H.B_comm 1 i, Bi1, Bii, H.B_comm j i, Bij, H.B_comm (i * j) i, Bik] at this
-      simp only [Fin.mk_one, Fin.isValue]
+      simp only [Fin.isValue]
       have : (2 * u) * g 1 = 0 := by linarith
       exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero two_ne_zero hu)
     · have := hg' 2
@@ -554,7 +557,7 @@ theorem isRationallyRepresented_neg_id (W : WeierstrassCurve F) :
   have e1 : evalEvalBC k (C X : F[X][Y]) x y = x := by simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC k (-X - C (C W.a₁ * X + C W.a₃) : F[X][Y]) x y =
       (W.baseChange k).toAffine.negY x y := by
-    simp [evalEvalBC, Polynomial.evalEval, Affine.negY, WeierstrassCurve.baseChange]
+    simp [evalEvalBC, Polynomial.evalEval, WeierstrassCurve.baseChange]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   rw [e0, e1, e2, div_one, div_one, AddMonoidHom.neg_apply, AddMonoidHom.id_apply,
@@ -624,7 +627,7 @@ theorem eq_zero_or_eq_zero_of_mul_eq_zero (a b : rationalEndSubring k W) (h : a 
   intro Q
   obtain ⟨P, rfl⟩ := hsurj Q
   have h1 := congrArg (fun z : rationalEndSubring k W => (z : AddMonoid.End (W⁄k).Point) P) h
-  first | simpa only [Subring.coe_mul, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoidHom.zero_apply] using h1 | (have h_1 := h1; simp only [Subring.coe_mul, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoidHom.zero_apply] at h_1; exact h_1) | (have h_1 := h1; simp only [Subring.coe_mul, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoidHom.zero_apply] at h_1 ⊢; exact h_1) | exact (h1)
+  first | simpa only [Subring.coe_mul, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoidHom.zero_apply] using h1 | (have h_1 := h1; simp only [ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoidHom.zero_apply] at h_1; exact h_1) | (have h_1 := h1; simp only [Subring.coe_mul, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoidHom.zero_apply] at h_1 ⊢; exact h_1) | exact (h1)
 
 theorem exists_sq_eq (a : rationalEndSubring k W) : ∃ t n : ℤ, a * a = t • a - n • (1 : rationalEndSubring k W) := by
   obtain ⟨D, -, -⟩ := WeierstrassCurve.dualIsogenyExistence_rationalEndSubring k W a.1 a.2
@@ -648,14 +651,14 @@ theorem eq_zero_of_zsmul_eq_zero (n : ℤ) (a : rationalEndSubring k W) (hn : n 
   refine false_of_forall_smul_eq_zero W hq hq1 hqn fun Q => ?_
   obtain ⟨P, rfl⟩ := hsurj Q
   have h1 := congrArg (fun z : rationalEndSubring k W => (z : AddMonoid.End (W⁄k).Point) P) h
-  first | simpa only [Subring.coe_mul, SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] using h1 | (have h_1 := h1; simp only [Subring.coe_mul, SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1; exact h_1) | (have h_1 := h1; simp only [Subring.coe_mul, SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1 ⊢; exact h_1) | exact (h1)
+  first | simpa only [Subring.coe_mul, SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] using h1 | (have h_1 := h1; simp only [Subring.coe_mul, SubringClass.coe_intCast, ZeroMemClass.coe_zero, Function.comp_apply, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1; exact h_1) | (have h_1 := h1; simp only [Subring.coe_mul, SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.coe_mul, Function.comp_apply, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1 ⊢; exact h_1) | exact (h1)
 
 theorem intCast_injective (n : ℤ) (h : (n : rationalEndSubring k W) = 0) : n = 0 := by
   by_contra hn
   obtain ⟨q, hq1, hq, hqn⟩ := hgood n hn
   refine false_of_forall_smul_eq_zero W hq hq1 hqn fun Q => ?_
   have h1 := congrArg (fun z : rationalEndSubring k W => (z : AddMonoid.End (W⁄k).Point) Q) h
-  first | simpa only [SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] using h1 | (have h_1 := h1; simp only [SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1; exact h_1) | (have h_1 := h1; simp only [SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1 ⊢; exact h_1) | exact (h1)
+  first | simpa only [SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] using h1 | (have h_1 := h1; simp only [SubringClass.coe_intCast, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1; exact h_1) | (have h_1 := h1; simp only [SubringClass.coe_intCast, ZeroMemClass.coe_zero, AddMonoid.End.intCast_apply, AddMonoidHom.zero_apply] at h_1 ⊢; exact h_1) | exact (h1)
 
 theorem qh : QH (rationalEndSubring k W) where
   tf := eq_zero_of_zsmul_eq_zero W hgood
@@ -807,7 +810,7 @@ theorem exists_anticommuting_pair [DecidableEq k] [IsAlgClosed k] [Algebra.IsAlg
     rw [mem_fixFld]
     have h1 := FiniteField.pow_card (⟨c, hc'⟩ : K₀)
     rw [hd] at h1
-    simpa using congrArg Subtype.val h1
+    exact congrArg Subtype.val h1
 
   have hd0 : (d : ℕ) ≠ 0 := d.pos.ne'
   obtain ⟨instK₁, hcard₁⟩ := exists_fintype_card_fixFld (k := k) p hd0
@@ -878,13 +881,13 @@ theorem main (hss : ∀ P : X.toAffine.Point, p • P = 0 → P = 0) :
     apply Subtype.ext
     apply AddMonoidHom.ext
     intro P
-    simp only [I, Subring.coe_mul, SubringClass.coe_intCast]
+    simp only [I, Subring.coe_mul]
     exact hii P
   have hJ : J * J = ((v : ℤ) : rationalEndSubring k X) := by
     apply Subtype.ext
     apply AddMonoidHom.ext
     intro P
-    simp only [J, Subring.coe_mul, SubringClass.coe_intCast]
+    simp only [Subring.coe_mul, SubringClass.coe_intCast]
     exact hjj P
   have hIJ : I * J = -(J * I) := by
     apply Subtype.ext

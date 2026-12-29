@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_GeneralLinearGroup_exists_isCompact_forall_conj_mem_of_conj_mul_self_mem_of_trace_ne_zero
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ theorem sq_eq (t : Matrix (Fin 2) (Fin 2) 𝕜) :
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem conj_eq (t x xinv : Matrix (Fin 2) (Fin 2) 𝕜) (hx : xinv * x = 1) (ht : Matrix.trace t ≠ 0) :
     xinv * t * x =
@@ -35,7 +41,7 @@ theorem trace_inv_val (t : GL (Fin 2) 𝕜) :
   have hinv : (((t⁻¹ : GL (Fin 2) 𝕜)) : Matrix (Fin 2) (Fin 2) 𝕜) = ((t : GL (Fin 2) 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜)⁻¹ :=
     (Matrix.coe_units_inv t)
   rw [hinv, Matrix.inv_def, Matrix.trace_smul, Matrix.adjugate_fin_two, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
     Matrix.cons_val_fin_one, Ring.inverse_eq_inv', smul_eq_mul]
   rw [div_eq_inv_mul, add_comm]
 
@@ -96,7 +102,7 @@ theorem solution
   refine ⟨⟨(t, x⁻¹ * (t * t) * x), ⟨ht, hx⟩, ?_⟩, ⟨W (t, x⁻¹ * (t * t) * x), ⟨_, ⟨ht, hx⟩, rfl⟩, ?_⟩⟩
   ·
     show V (t, x⁻¹ * (t * t) * x) = ((x⁻¹ * t * x : GL (Fin 2) 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜)
-    simp only [hV, hval, Units.val_mul]
+    simp only [hval, Units.val_mul]
     exact (conj_eq _ _ _ hx1 (hTtr t ht)).symm
   ·
     show MulOpposite.op (W (t, x⁻¹ * (t * t) * x)) = MulOpposite.op (((x⁻¹ * t * x)⁻¹ : GL (Fin 2) 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜)
@@ -104,5 +110,5 @@ theorem solution
     have e1 : (x⁻¹ * t * x)⁻¹ = x⁻¹ * t⁻¹ * x := by group
     have e2 : (x⁻¹ * (t * t) * x)⁻¹ = x⁻¹ * (t⁻¹ * t⁻¹) * x := by group
     rw [e1]
-    simp only [hW, hval, e2, Units.val_mul]
+    simp only [hW, e2, Units.val_mul]
     exact (conj_eq _ _ _ hx1 (hTtr'' (t, x⁻¹ * (t * t) * x) ⟨ht, hx⟩)).symm

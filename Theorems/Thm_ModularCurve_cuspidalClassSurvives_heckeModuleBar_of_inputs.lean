@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_ModularCurve_HeckeModule
-import P2M.Util
-import P2M.Sol.S_ModularCurve_cuspidalClassSurvives_heckeModuleBar_of_inputs
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Definitions.Def_ModularCurve_HeckeModule
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_cuspidalClassSurvives_heckeModuleBar_of_inputs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open ModularCurve AlgebraicCurve
 theorem ModularCurve.cuspidalClassSurvives_heckeModuleBar_of_inputs (p : ℕ) [Fact p.Prime]
     (hp : p ∉ ({2, 3, 5, 7, 13} : Finset ℕ))

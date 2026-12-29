@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Rep_finrank_invariants_comp_eq_of_rat
-import Theorems.Thm_Representation_exists_linearEquiv_of_finrank_invariants_eq
-import Theorems.Thm_Rep_exists_hom_injective_finiteIndex_of_rat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Rep_finrank_invariants_comp_eq_of_rat
+public import Theorems.Thm_Representation_exists_linearEquiv_of_finrank_invariants_eq
+public import Theorems.Thm_Rep_exists_hom_injective_finiteIndex_of_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_hom_injective_finiteIndex_of_finrank_invariants_eq
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ lemma ι_injective (L : Rep ℤ G) [Module.Free ℤ L] : Function.Injective (ι 
   intro x y hxy
   have : (Algebra.linearMap ℤ ℚ).rTensor L ((TensorProduct.lid ℤ L).symm x) =
       (Algebra.linearMap ℤ ℚ).rTensor L ((TensorProduct.lid ℤ L).symm y) := by
-    simpa [LinearMap.rTensor_tmul] using hxy
+    simpa using hxy
   exact (TensorProduct.lid ℤ L).symm.injective (hinj this)
 
 lemma ι_equivariant (L : Rep ℤ G) (g : G) (x : L) : ι L (L.ρ g x) = τQ L g (ι L x) := rfl

@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_KernelIdeal
-import Definitions.Def_DualIsogenyAPI
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_KernelIdeal
+public import Definitions.Def_DualIsogenyAPI
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
+public import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_units_image_kernelIdealSet_eq_image_mul_of_exists_variableChange
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] AddMonoid.End.dualEndDataOfSurjective_trace AddMonoid.End.dualEndDataOfSurjective_norm compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero
@@ -36,10 +40,10 @@ theorem nrd_pos_of_ne_zero (ha : a < 0) (hb : b < 0) {x : ℍ[ℚ, a, b]} (hx : 
   have h4 : 0 ≤ a * b * x₃ ^ 2 := mul_nonneg (le_of_lt (mul_pos_of_neg_of_neg ha hb)) (sq_nonneg _)
   by_contra hle
   push Not at hle
-  have e1 : x₀ ^ 2 = 0 := by nlinarith
-  have e2 : -a * x₁ ^ 2 = 0 := by nlinarith
-  have e3 : -b * x₂ ^ 2 = 0 := by nlinarith
-  have e4 : a * b * x₃ ^ 2 = 0 := by nlinarith
+  have e1 : x₀ ^ 2 = 0 := by linarith
+  have e2 : -a * x₁ ^ 2 = 0 := by linarith
+  have e3 : -b * x₂ ^ 2 = 0 := by linarith
+  have e4 : a * b * x₃ ^ 2 = 0 := by linarith
   have hx₀ : x₀ = 0 := by simpa using e1
   have hx₁ : x₁ = 0 := by
     rcases mul_eq_zero.mp e2 with h | h
@@ -93,7 +97,7 @@ theorem addEquiv_mem_rationalHomSet (W : WeierstrassCurve k) (γ : VariableChang
   refine ⟨C (C ((↑γ.u⁻¹ : k) ^ 2) * (X - C γ.r)), 1,
     C (C ((↑γ.u⁻¹ : k) ^ 3)) * (X - C (C γ.s * X) + C (C (γ.s * γ.r - γ.t))), 1, ∅,
     Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC (F := k) k (C (C ((↑γ.u⁻¹ : k) ^ 2) * (X - C γ.r)) : k[X][Y]) x y =
       (↑γ.u⁻¹ : k) ^ 2 * (x - γ.r) := by
     simp [evalEvalBC, Polynomial.evalEval]
@@ -119,7 +123,7 @@ theorem addEquiv_symm_mem_rationalHomSet (W : WeierstrassCurve k) (γ : Variable
   refine ⟨C (C ((γ.u : k) ^ 2) * X + C γ.r), 1,
     C (C ((γ.u : k) ^ 3)) * X + C (C ((γ.u : k) ^ 2 * γ.s) * X + C γ.t), 1, ∅,
     Set.finite_empty, fun x' y' h' _ => ?_⟩
-  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x' y' = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x' y' = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC (F := k) k (C (C ((γ.u : k) ^ 2) * X + C γ.r) : k[X][Y]) x' y' =
       (γ.u : k) ^ 2 * x' + γ.r := by
     simp [evalEvalBC, Polynomial.evalEval]
@@ -315,7 +319,7 @@ theorem exists_units_image_kernelIdealSet_eq_image_mul_smul
       ext Q
       obtain ⟨P, rfl⟩ := WeierstrassCurve.surjective_of_mem_rationalHomSet κ hχ' hχ'0 Q
       have := congrArg (fun t : ↥(rationalEndSubring κ X₀) => (t : AddMonoid.End (X₀.baseChange κ).toAffine.Point) P) h0
-      simp [hsdef] at this
+      simp at this
       exact this
     obtain ⟨P, hP⟩ := exists_zsmul_ne_zero q' X₀ (fun P hP => hss P hP) hn
     exact hP (by rw [← hdual.comp_left P, hσ0]; rfl)

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedCentralizer_eq_map_centralizer_of_isNormConjugator_one
 
 set_option autoImplicit false
@@ -106,7 +112,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -114,7 +120,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -227,9 +233,9 @@ private theorem exists_algebraMap_eq_of_fixed (hdeg : Module.finrank K L = 2) (�
     rintro z ⟨i, rfl⟩
     fin_cases i
     · simp
-    · simpa using hx
+    · exact hx
   have h := LinearMap.congr_fun (LinearMap.ext_on hspan hfix) y
-  simpa using h
+  exact h
 
 private theorem exists_includeRight_eq_of_sigmaTensor_eq (hdeg : Module.finrank K L = 2) (σ : L ≃ₐ[K] L)
     (hσ : σ ≠ 1) {z : L ⊗[K] A} (hz : sigmaTensor K L A σ z = z) :
@@ -240,7 +246,7 @@ private theorem exists_includeRight_eq_of_sigmaTensor_eq (hdeg : Module.finrank 
     rw [LinearMap.exact_iff]
     ext y
     simp only [LinearMap.mem_ker, hg, LinearMap.sub_apply, AlgEquiv.toLinearMap_apply, LinearMap.id_apply,
-      sub_eq_zero, LinearMap.mem_range, hf, Algebra.linearMap_apply]
+      sub_eq_zero, hf, Algebra.linearMap_apply]
     constructor
     · intro hy
       exact exists_algebraMap_eq_of_fixed K L hdeg σ hσ hy
@@ -327,7 +333,7 @@ theorem solution
   have hN2 : normString K L A σ δ = δ * sigmaGL K L A σ δ := by
     unfold normString
     rw [hdeg]
-    simp [List.range_succ]
+    simp
   have hσ2 : sigmaGL K L A σ (sigmaGL K L A σ δ) = δ := by
     have h := sigmaGL_iterate_finrank K L A σ δ
     rw [hdeg] at h

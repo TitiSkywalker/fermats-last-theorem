@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_TateLocal_exists_mem_higherUnitsAt_pow_two_ne_one_and_pow_three_ne_one_of_hasConductorExponentAt
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_TateLocal_exists_mem_higherUnitsAt_pow_two_ne_one_and_pow_three_ne_one_of_hasConductorExponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_IdeleLocalInvariant
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
-import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_IdeleLocalInvariant
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_M4aHerbrand_exists_hom_res_decomp_ideles_adicCompletion_apply
+public import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_NumberField_IdeleLocalInv_hasLocalInv_map_of_ringEquiv
@@ -296,7 +301,7 @@ theorem solution
     rw [key] at e1
     have hx1 := congrArg (fun T' => (ModuleCat.Hom.hom T') x) e1
     have hx2 := congrArg (fun T' => (ModuleCat.Hom.hom T') x) e2
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hx1 hx2
+    simp only [ModuleCat.hom_comp] at hx1 hx2
     exact hx1.symm.trans hx2
 
   have key2 : (Rep.resFunctor c'.toMonoidHom).map θ ≫ T = (Rep.resFunctor (MonoidHom.id ↥(NumberField.PlaceDecomp.decomp E' K' (pl w)))).map φ ≫ θ' := by
@@ -322,7 +327,7 @@ theorem solution
     rw [key2] at e3
     have hx3 := congrArg (fun T' => (ModuleCat.Hom.hom T') u) e3
     have hx4 := congrArg (fun T' => (ModuleCat.Hom.hom T') u) e4
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at hx3 hx4
+    simp only [LinearMap.comp_apply] at hx3 hx4
     exact hx3.symm.trans hx4
   have hcoord : (groupCohomology.map (NumberField.PlaceDecomp.decomp E' K' (pl w)).subtype (prG' (pl w)) 2).hom
         ((groupCohomology.map c.symm.toMonoidHom ψ 2).hom x) =

@@ -1,8 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularForm_eta_neg_one_div_sq
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_degeneracy_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularForm_eta_neg_one_div_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_etaProductEleven_fricke
 
 set_option autoImplicit false
@@ -66,13 +69,13 @@ theorem etaProductEleven_fricke {w : ℂ} (hw : w ∈ ℍₒ) :
 
 lemma Gamma0_one_eq_top : (Gamma0 1 : Subgroup SL(2, ℤ)) = ⊤ := by
   ext A
-  simp [CongruenceSubgroup.Gamma0_mem, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 lemma coe_Gamma0_one_eq_SL :
     ((Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by
   rw [Gamma0_one_eq_top]
   ext x
-  simp [Subgroup.mem_map, MonoidHom.mem_range]
+  simp [MonoidHom.mem_range]
 
 def transportCuspForm {Γ₁ Γ₂ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} (h : Γ₁ = Γ₂) (f : CuspForm Γ₁ k) :
     CuspForm Γ₂ k := h ▸ f
@@ -218,7 +221,7 @@ theorem etaMultiplier_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 11
     rw [← etaProduct_slash_eq (mul_mem h₁ h₂), SlashAction.slash_mul, etaProduct_slash_eq h₁,
       ModularForm.SL_smul_slash, etaProduct_slash_eq h₂, smul_smul]
   have h := congr_fun key UpperHalfPlane.I
-  simp only [Pi.smul_apply, smul_eq_mul] at h
+  simp only [Pi.smul_apply] at h
   exact mul_right_cancel₀ (etaProductEleven_ne_zero UpperHalfPlane.I.2) h
 
 lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
@@ -277,8 +280,7 @@ namespace ModularCurve
 
 private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_mul,
-    Matrix.SpecialLinearGroup.coe_one]
+  simp only [Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
   exact (neg_one_mul _).symm
 
 private lemma neg_mem_Gamma0 {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : -g ∈ Gamma0 11 := by

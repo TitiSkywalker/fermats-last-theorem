@@ -1,11 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_CerednikDrinfeld_Omega_v_phi_eq_one_of_mem_affinoid_zero_of_v_det_lt_one
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_dist_stdVertex_smul_stdVertex_eq_of_isInteger_of_det_eq_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_CerednikDrinfeld_Omega_v_phi_eq_one_of_mem_affinoid_zero_of_v_det_lt_one
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_dist_stdVertex_smul_stdVertex_eq_of_isInteger_of_det_eq_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_smul_stdVertex_eq_of_mem_affinoid_zero
 attribute [-simp] LocalGL2.swapUnit_val
 
@@ -42,7 +46,7 @@ theorem exists_normalised {K₀ : Type} [Field K₀] {K : Type} [Field K] [Algeb
     simp [hall]
   have hentry : ∀ i j : Fin 2, (g₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 m hm)⁻¹) i j = g₀ i j * m⁻¹ := by
     intro i j
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Matrix.diagonal_apply]
+    simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
   refine ⟨m, hm, p.1, p.2, ?_, ?_, hentry⟩
   · have hvm : Valued.v (algebraMap K₀ K m) ≠ 0 := by
       rw [ne_eq, Valuation.zero_iff]; exact fun h => hm ((algebraMap K₀ K).injective (by rw [h, map_zero]))

@@ -1,20 +1,26 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.Normed.Module.DoubleDual
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.Normed.Module.DoubleDual
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_exists_const_norm_apply_le_rpow_mul_rpow_of_two_systems
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ private theorem norm_sub_mul_step_lt (S : Finset ℂ) {μ ν : ℂ} (hμ : μ �
   rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (step_pos S).le]
   unfold step
   rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]
-  nlinarith [Real.pi_pos, mul_le_mul_of_nonneg_right h1 Real.pi_pos.le, mul_nonneg hsum Real.pi_pos.le]
+  linarith [Real.pi_pos, mul_le_mul_of_nonneg_right h1 Real.pi_pos.le, mul_nonneg hsum Real.pi_pos.le]
 
 private theorem node_injOn (S : Finset ℂ) : Set.InjOn (node S) (S : Set ℂ) := by
   intro μ hμ ν hν hexp
@@ -131,7 +137,7 @@ private theorem eq_zero_of_tendsto_atBot_of_re_eq_zero (S : Finset ℂ) (hS : �
   have hnorm : ∀ t : ℝ, ‖R t‖ = ‖a μ‖ := by
     intro t
     rw [hR_eq t, norm_smul, Complex.norm_exp]
-    have hre : (μ * (t : ℂ)).re = 0 := by simp [Complex.mul_re, hS μ hμ]
+    have hre : (μ * (t : ℂ)).re = 0 := by simp [hS μ hμ]
     rw [hre, Real.exp_zero, one_mul]
   have h0 : Tendsto (fun t : ℝ => ‖R t‖) atBot (𝓝 0) := by simpa using hR_tend.norm
   have hconst : (fun t : ℝ => ‖R t‖) = fun _ => ‖a μ‖ := funext hnorm
@@ -228,7 +234,7 @@ private theorem eq_zero_of_tendsto_atBot_poly (S : Finset ℂ) (hS : ∀ μ ∈ 
       refine squeeze_zero_norm' ?_ hrhs
       filter_upwards [eventually_le_atBot (-1 : ℝ)] with t ht using hbound t ht
     have hleadzero : ∀ μ ∈ S, c μ D = 0 :=
-      eq_zero_of_tendsto_atBot_of_re_eq_zero S hS (fun μ => c μ D) (by simpa only [hlead] using hlead_tend)
+      eq_zero_of_tendsto_atBot_of_re_eq_zero S hS (fun μ => c μ D) (by simpa only using hlead_tend)
 
     have hEL : E = L := by
       funext t
@@ -385,7 +391,7 @@ private theorem eq_zero_of_norm_le_exp (D : ℕ) (θ θ' C T : ℝ) (hθ : θ < 
       rw [Finset.sum_eq_zero fun j hj => ?_, smul_zero]
       rw [hzero0 μ hμ j (Finset.mem_range.mp hj), smul_zero]
     rw [hEq]
-    simpa only [hE] using hb t ht
+    simpa only using hb t ht
   intro μ hμ j hj
   by_cases hμσ : μ.re = σ
   · exact hzero0 μ (Finset.mem_filter.mpr ⟨hμ, hμσ⟩) j hj
@@ -505,7 +511,7 @@ private theorem hasDerivAt_EP (S : Finset ℂ) (D : ℕ) (c : ℂ → ℕ → W)
       have hjD : j + 1 < D + 1 := Nat.succ_lt_succ (Finset.mem_range.mp hj)
       rw [if_pos hjD, smul_smul]
       congr 1
-      simp only [Nat.add_sub_cancel, Nat.cast_succ]
+      simp only [Nat.add_sub_cancel]
       ring
   rw [hsplit, hshift, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -703,7 +709,7 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W
 private theorem norm_cexp_mul_ofReal (lam : ℂ) (t : ℝ) : ‖Complex.exp (lam * t)‖ = Real.exp (lam.re * t) := by
   rw [Complex.norm_exp]
   congr 1
-  simp [Complex.mul_re]
+  simp
 
 omit [CompleteSpace W] in
 
@@ -762,7 +768,7 @@ private theorem integral_exp_mul_le_of_neg (c : ℝ) (hc : c < 0) (t : ℝ) (_ht
   have hderiv : ∀ s ∈ Set.uIcc t 0, HasDerivAt (fun r => Real.exp (c * r) / c) (Real.exp (c * s)) s := by
     intro s _
     have h := ((hasDerivAt_id s).const_mul c).exp.div_const c
-    simp only [id, mul_one] at h
+    simp only [id] at h
     convert h using 1 <;> try rfl
     field_simp
   have hcont : ContinuousOn (fun s => Real.exp (c * s)) (Set.uIcc t 0) :=
@@ -831,7 +837,7 @@ private theorem integral_exp_mul_Iic_eq (c : ℝ) (hc : 0 < c) (t : ℝ) :
   have hderiv : ∀ s ∈ Set.Iio t, HasDerivAt (fun r => Real.exp (c * r) / c) (Real.exp (c * s)) s := by
     intro s _
     have h := ((hasDerivAt_id s).const_mul c).exp.div_const c
-    simp only [id, mul_one] at h
+    simp only [id] at h
     convert h using 1 <;> try rfl
     field_simp
   have hcont : ContinuousWithinAt (fun r => Real.exp (c * r) / c) (Set.Iic t) t :=
@@ -1131,7 +1137,7 @@ private theorem add_mem_levelSet_succ {R : List ℂ} {d N : ℕ} {μ : ℂ} (hμ
     μ + ((k + 1 : ℕ) : ℂ) ∈ levelSet R d (N + 1) := by
   obtain ⟨lam, hlam, j, hj, rfl⟩ := mem_levelSet.mp hμ
   refine mem_levelSet.mpr ⟨lam, hlam, j + (k + 1), ?_, by push_cast; ring⟩
-  have : N * d + (k + 1) ≤ (N + 1) * d := by nlinarith
+  have : N * d + (k + 1) ≤ (N + 1) * d := by linarith
   omega
 
 private theorem levelSet_mono {R : List ℂ} {d N : ℕ} : levelSet R d N ⊆ levelSet R d (N + 1) := by
@@ -1681,7 +1687,7 @@ private theorem exists_EP_add_remainder_param (lam : ℂ) (S : Finset ℂ) (D : 
   have hbb : ∀ x, ∀ μ ∈ S, ∀ j, ‖b μ j x‖ ≤ Cp * Cc * Bsc x := by
     intro x μ hμ j
     have := hCp (fun ν i => c ν i x) (Cc * Bsc x) (mul_nonneg hCc (hB0 x)) (fun ν hν i => hcb x ν hν i) μ hμ j
-    simpa [hb, mul_assoc] using this
+    simpa [mul_assoc] using this
   have hbsol : ∀ x t, HasDerivAt (EP S (D + 1) (fun μ j => b μ j x))
       (lam • EP S (D + 1) (fun μ j => b μ j x) t + EP S D (fun μ j => c μ j x) t) t :=
     fun x t => hasDerivAt_EP_pcoef lam S D (fun ν i => c ν i x) t
@@ -1932,7 +1938,7 @@ private theorem exists_vectorPeel_paramM_drop (R : List ℂ) (β : ℝ) (hβ : �
             = EP T (D + n) (fun μ j => cn μ j x) t + EP T D (fun μ j => q x (c μ j x)) t := by
           rw [hcf, EP_add, EP_pad]
         rw [map_add, map_add, hMq, clm_EP, hEP]
-        simp only [hρf, hf]
+        simp only [hρf]
         abel
       rw [← hval]
       exact h1
@@ -2461,7 +2467,7 @@ private theorem exists_shiftedExponents_norm_sub_expansion_le_proof
       calc ‖c μ j p‖ ≤ κ * B p := hcb p μ hμT j
         _ ≤ (κ * (1 + Cmv) + κ) * B p := by
             refine mul_le_mul_of_nonneg_right ?_ hBp
-            nlinarith [mul_nonneg hκ hCmv0]
+            linarith [mul_nonneg hκ hCmv0]
     · rw [hcout]
       simp only [if_neg h, norm_zero]
       positivity
@@ -2969,7 +2975,7 @@ private theorem norm_shiftCoef_le (D : ℕ) (T : ℝ) (c : ℂ → ℕ → V) (�
         (pow_le_pow_left₀ (abs_nonneg T) (by linarith [abs_nonneg T]) _).trans
           (pow_le_pow_right₀ (by linarith [abs_nonneg T]) (by omega))
       have h3 := hc j hjD
-      have h4 : (μ * T).re = μ.re * T := by simp [Complex.mul_re]
+      have h4 : (μ * T).re = μ.re * T := by simp
       rw [h4]
       exact mul_le_mul (mul_le_mul (mul_le_mul h1 h2 (by positivity) (by positivity)) le_rfl
         (by positivity) (by positivity)) h3 (norm_nonneg _) (by positivity)

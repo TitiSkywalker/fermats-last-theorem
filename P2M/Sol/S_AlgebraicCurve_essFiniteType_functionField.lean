@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_CurveModel
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_essFiniteType_functionField
 
 universe u
@@ -31,7 +37,7 @@ theorem solution
     refine IsScalarTower.of_algebraMap_eq fun k => ?_
     change baseToFunctionField c k =
       (C.germToFunctionField V).hom ((c.appLE ⊤ V e).hom (eK.symm k))
-    simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply, Scheme.Hom.appLE,
+    simp only [RingHom.coe_comp, Function.comp_apply, Scheme.Hom.appLE,
       Scheme.germToFunctionField, CommRingCat.hom_comp]
     rw [TopCat.Presheaf.germ_res_apply]
     rfl

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_exists_notMem_and_free_localizedModule_of_isIntegrallyClosed_of_ringKrullDim_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_exists_notMem_and_free_localizedModule_of_isIntegrallyClosed_of_ringKrullDim_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_opens_flat_morphismRestrict_and_finrank_eq_and_mem_of_ringKrullDim_le_one_of_isFinite
 
 set_option autoImplicit false
@@ -31,8 +36,7 @@ theorem free_of_isLocalizedModule {R : Type*} [CommRing R] (S : Submonoid R)
     intro r x
     obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq S r
     apply ((Module.End.isUnit_iff _).mp (IsLocalizedModule.map_units f s)).1
-    simp only [e, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, LinearEquiv.coe_coe,
-      Module.algebraMap_end_apply,
+    simp only [e, AddHom.toFun_eq_coe, LinearMap.coe_toAddHom, Module.algebraMap_end_apply,
       AlgEquiv.toRingEquiv_toRingHom, RingHom.coe_coe, IsLocalization.algEquiv_apply,
       IsLocalization.map_id_mk']
     simp only [← map_smul, ← smul_assoc, IsLocalization.smul_mk'_self, algebraMap_smul]
@@ -50,7 +54,7 @@ theorem flat_away_map {A B A' B' : Type*} [CommRing A] [CommRing B] [CommRing A'
     show algebraMap B B' (algebraMap A B a) = IsLocalization.Away.map A' B' (algebraMap A B) r (algebraMap A A' a)
     rw [IsLocalization.Away.map, IsLocalization.map_eq])
   have hS : Algebra.algebraMapSubmonoid B (Submonoid.powers r) = Submonoid.powers (algebraMap A B r) := by
-    simp [Algebra.algebraMapSubmonoid, Submonoid.map_powers]
+    simp [Submonoid.map_powers]
   haveI : IsLocalizedModule (Submonoid.powers r) (IsScalarTower.toAlgHom A B B').toLinearMap := by
     rw [isLocalizedModule_iff_isLocalization, hS]; infer_instance
   haveI : Module.Free (Localization (Submonoid.powers r)) (LocalizedModule (Submonoid.powers r) B) := hfree

@@ -1,8 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integrable_realAtom_and_integrable_moebiusShift
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem norm_sub_I (x : ℝ) : ‖(x : ℂ) - Complex.I‖ = Real.sqrt (1 + x ^ 
   rw [← Real.sqrt_sq (norm_nonneg ((x : ℂ) - Complex.I)), Complex.sq_norm, Complex.normSq_apply]
   congr 1
   simp only [Complex.sub_re, Complex.ofReal_re, Complex.I_re, sub_zero, Complex.sub_im, Complex.ofReal_im,
-    Complex.I_im, zero_sub]
+    Complex.I_im]
   ring
 
 theorem norm_unit (x : ℝ) :
@@ -67,11 +73,11 @@ theorem floor (a b c d x : ℝ) :
   have h1 : a * d - b * c = d * P - c * Q := by rw [hP, hQ]; ring
   have h2 : x * (a * d - b * c) = a * Q - b * P := by rw [hP, hQ]; ring
   have s1 : (a * d - b * c) ^ 2 ≤ (d ^ 2 + c ^ 2) * (P ^ 2 + Q ^ 2) := by
-    rw [h1]; nlinarith [sq_nonneg (d * Q + c * P)]
+    rw [h1]; linarith [sq_nonneg (d * Q + c * P)]
   have s2 : x ^ 2 * (a * d - b * c) ^ 2 ≤ (a ^ 2 + b ^ 2) * (P ^ 2 + Q ^ 2) := by
     have : x ^ 2 * (a * d - b * c) ^ 2 = (a * Q - b * P) ^ 2 := by rw [← h2]; ring
-    rw [this]; nlinarith [sq_nonneg (a * P + b * Q)]
-  nlinarith [s1, s2]
+    rw [this]; linarith [sq_nonneg (a * P + b * Q)]
+  linarith [s1, s2]
 
 theorem entries_pos {a b c d : ℝ} (hdet : a * d - b * c ≠ 0) :
     0 < a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 := by
@@ -175,5 +181,5 @@ theorem solution
       (((|a * d - b * c| : ℝ) : ℂ) ^ ((σ : ℂ) + 1 / 2) * ((|a + x * c| : ℝ) : ℂ) ^ (-(2 * (σ : ℂ) + 1)))
         * atom σ ((b + x * d) / (a + x * c))) := by
   intro atom
-  exact ⟨IntArchR.integrable_realFactor k (σ : ℂ) (by simpa using _hσ),
+  exact ⟨IntArchR.integrable_realFactor k (σ : ℂ) (_hσ),
     IntArchR.main a b c d _hdet k σ _hσ⟩

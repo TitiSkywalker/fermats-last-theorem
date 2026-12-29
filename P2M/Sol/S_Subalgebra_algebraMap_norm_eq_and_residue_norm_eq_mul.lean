@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subalgebra_algebraMap_norm_eq_and_residue_norm_eq_mul
 
 set_option autoImplicit false
@@ -135,7 +141,7 @@ theorem residue_norm_eq_prod_norm_of_surjective {V B : Type*} [CommRing V] [IsLo
   let Φ : κ ⊗[V] B →ₐ[κ] κ₁ × κ₂ :=
     Algebra.TensorProduct.lift (Algebra.ofId κ (κ₁ × κ₂)) (ρ₁.prod ρ₂) fun _ _ => Commute.all _ _
   have hΦ : ∀ x : B, Φ ((1 : κ) ⊗ₜ[V] x) = (ρ₁ x, ρ₂ x) := fun x => by
-    simp [Φ, Algebra.TensorProduct.lift_tmul]
+    simp [Φ]
   have hΦsurj : Function.Surjective Φ := fun c => by
     obtain ⟨x, hx⟩ := hsurj c
     exact ⟨1 ⊗ₜ x, by rw [hΦ]; exact hx⟩

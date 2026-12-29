@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import Theorems.Thm_CuspForm_qExpansion_heckeTLin
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_qCoeff_zero
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import Theorems.Thm_CuspForm_qExpansion_heckeTLin
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CuspForm_qCoeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_finrank_span_heckeAlgebra_eq_finrank
 
 set_option autoImplicit false
@@ -92,7 +96,7 @@ theorem qCoeff_eq_zero_of_mem_formKer : ∀ (n : ℕ) (f : S2 N), f ∈ formKer 
     rcases Nat.lt_or_ge n 2 with hn | hn
     · interval_cases n
       · exact CuspForm.qCoeff_zero f
-      · simpa using hf 1 (fullC N).one_mem
+      · exact hf 1 (fullC N).one_mem
     ·
       obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd (show n ≠ 1 by omega)
       obtain ⟨m, rfl⟩ := hpn
@@ -190,7 +194,7 @@ theorem a1Pairing_injective : Function.Injective (a1Pairing N) := by
   apply Subtype.ext
   refine eq_zero_of_mem_fullC_of_forall_qCoeff_one_eq_zero T.2 fun f => ?_
   have := congrArg (fun ψ : S2 N →ₗ[ℂ] ℂ => ψ f) hT
-  simpa using this
+  exact this
 
 theorem finrank_fullC_eq_finrank_cuspForm :
     Module.finrank ℂ (fullC N) = Module.finrank ℂ (S2 N) := by

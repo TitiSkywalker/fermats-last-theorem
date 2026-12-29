@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingInitialForm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingInitialForm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_leadingResidue_nfCoeff_neg_eq_residue_constantCoeff_and_mem_dominantIndices_of_sub_mul_V_pow_mem
 set_option autoImplicit false
 
@@ -18,7 +24,7 @@ theorem snd_eq_single_of_mem_antidiagonal_single_one {j : ℕ} {p : (Fin 2 →�
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
   have h0 : p.1 0 + p.2 0 = 0 := by
     have := DFunLike.congr_fun hp 0
-    simpa [Finsupp.add_apply, Finsupp.single_apply] using this
+    simpa [Finsupp.add_apply] using this
   ext i
   fin_cases i
   · simp only [Fin.zero_eta, Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false]
@@ -34,7 +40,7 @@ theorem dvd_coeff_single_one_of_mem (ϖ : W) (e : ℕ) (he : 1 ≤ e)
   refine Submodule.span_induction
     (p := fun F _ => ∀ j : ℕ, ϖ ∣ MvPowerSeries.coeff (Finsupp.single (1 : Fin 2) j) F) ?_ ?_ ?_ ?_ hF
   · intro G hG j
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hG
+    simp only [Set.mem_insert_iff] at hG
     rcases hG with rfl | rfl | rfl
     · rw [MvPowerSeries.coeff_C]
       split_ifs <;> simp
@@ -123,7 +129,7 @@ theorem solution
       tauto
     · intro y hy
       simp only [Set.mem_singleton_iff] at hy
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
+      simp only [Set.mem_insert_iff]
       exact Or.inr (Or.inr hy)
 
   have hdvd := X5.dvd_coeff_single_one_of_mem ϖ e he _ hmem n

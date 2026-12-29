@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_exists_isIdempotentElem_mul_eq_mul_and_not_mem_iff
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem elem_mul_elem [Algebra.FormallyUnramified S B] [Algebra.EssFiniteType S 
     Algebra.FormallyUnramified.elem S B * Algebra.FormallyUnramified.elem S B = Algebra.FormallyUnramified.elem S B := by
   set t := Algebra.FormallyUnramified.elem S B with ht
   have h1 : 1 - t ∈ KaehlerDifferential.ideal S B := by
-    simp only [KaehlerDifferential.ideal, RingHom.mem_ker, map_sub, map_one]
+    simp only [RingHom.mem_ker, map_sub, map_one]
     rw [sub_eq_zero]
     exact (Algebra.FormallyUnramified.lmul_elem (R := S) (S := B)).symm
   have hkill : ∀ z ∈ KaehlerDifferential.ideal S B, z * t = 0 := by

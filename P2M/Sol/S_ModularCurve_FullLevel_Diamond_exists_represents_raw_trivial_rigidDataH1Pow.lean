@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassLevelComponents
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Theorems.Thm_WeierstrassCurve_exists_finiteType_universal_of_isUnit_discr
-import Theorems.Thm_ModularCurve_IsGamma0PowAt_exists_moduleFinite_represents_tuple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelModuliPackage
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
+public import Definitions.Def_ModularCurve_WeierstrassLevelComponents
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Theorems.Thm_WeierstrassCurve_exists_finiteType_universal_of_isUnit_discr
+public import Theorems.Thm_ModularCurve_IsGamma0PowAt_exists_moduleFinite_represents_tuple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_represents_raw_trivial_rigidDataH1Pow
 
 set_option autoImplicit false
@@ -73,8 +78,7 @@ theorem solution
     constructor
     · rw [WeierstrassCurve.Affine.equation_iff]
       simp only [eqn, map_sub, map_add, map_mul, map_pow, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
-        WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, RingHom.coe_comp,
-        Function.comp_apply]
+        WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, Function.comp_apply]
       exact sub_eq_zero
     · rw [WeierstrassCurve.map_preΨ, Polynomial.eval_map, ← Polynomial.hom_eval₂]
 

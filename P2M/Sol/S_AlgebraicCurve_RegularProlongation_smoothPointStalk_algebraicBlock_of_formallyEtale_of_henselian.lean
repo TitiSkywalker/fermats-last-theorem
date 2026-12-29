@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_IsLocalRing_isRegularLocalRing_of_formallySmooth_of_formallyUnramified_polynomial_of_henselianLocalRing
-import Theorems.Thm_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated
-import Theorems.Thm_ValuationSubring_mem_iff_exists_not_dvd_of_prime_of_forall_mem_maximalIdeal_iff_dvd
-import Theorems.Thm_HenselianLocalRing_existsUnique_section_and_ker_eq_span_of_formallySmooth_of_formallyUnramified
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_IsLocalRing_isRegularLocalRing_of_formallySmooth_of_formallyUnramified_polynomial_of_henselianLocalRing
+public import Theorems.Thm_HenselianLocalRing_forall_exists_monic_dvd_eval_of_prime_of_not_associated
+public import Theorems.Thm_ValuationSubring_mem_iff_exists_not_dvd_of_prime_of_forall_mem_maximalIdeal_iff_dvd
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_smoothPointStalk_algebraicBlock_of_formallyEtale_of_henselian
 
 set_option autoImplicit false
@@ -107,7 +111,7 @@ theorem solution
       exact ((a : ↥K₁)⁻¹).2
     have hinvA₁ : ((a : ↥K₁))⁻¹ ∈ A₁ := by
       rw [hA₁]
-      simpa using hinvA
+      exact hinvA
     refine isUnit_iff_exists_inv.mpr ⟨⟨(a : ↥K₁)⁻¹, hinvA₁⟩, ?_⟩
     apply Subtype.ext
     show (a : ↥K₁) * (a : ↥K₁)⁻¹ = 1
@@ -242,6 +246,6 @@ theorem solution
       obtain ⟨u, hu⟩ := hu
       refine ⟨((g : ↥S₁) : F), (((h : ↥B) : ↥S₁) : F), hBmem _ g.2, hBmem _ (h : ↥B).2, ⟨u, by rw [hu]⟩, ?_⟩
       have e' := congrArg (fun z : ↥S₁ => (z : F)) e
-      simpa using e'
+      exact e'
   exact ⟨ht, fun f => by rw [← hmax, RingHom.mem_ker], hm2, hnoeth, hufd, hprime,
     fun f hf => hRint f (hfrac f hf), hchart, hkerG, hbranch, hfg⟩

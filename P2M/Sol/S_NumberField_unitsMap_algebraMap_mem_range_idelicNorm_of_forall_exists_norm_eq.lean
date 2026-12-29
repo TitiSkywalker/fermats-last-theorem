@@ -1,7 +1,12 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_exists_norm_eq_of_inertia_eq_bot
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_M4aHerbrand_genuineAdelicNorm_componentwise
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_exists_norm_eq_of_inertia_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_unitsMap_algebraMap_mem_range_idelicNorm_of_forall_exists_norm_eq
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -37,7 +42,7 @@ theorem det_blockDiagonal' {o : Type*} [Fintype o] [DecidableEq o] {m : o → Ty
       ext p q
       obtain ⟨x, rfl⟩ := e.surjective p
       obtain ⟨y, rfl⟩ := e.surjective q
-      simp only [toSquareBlock_def, of_apply, reindex_apply, submatrix_apply, Equiv.symm_apply_apply]
+      simp only [of_apply, reindex_apply, submatrix_apply, Equiv.symm_apply_apply]
       exact blockDiagonal'_apply_eq N i x y
     rw [hmat, det_reindex_self]
   rw [← Finset.prod_subset (Finset.subset_univ (Finset.image (Sigma.fst : (Σ j, m j) → o) Finset.univ))]
@@ -58,7 +63,7 @@ theorem norm_pi {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq 
   have hM : Algebra.leftMulMatrix B x = blockDiagonal' (fun i => Algebra.leftMulMatrix (b i) (x i)) := by
     ext ⟨i, k⟩ ⟨j, l⟩
     rw [Algebra.leftMulMatrix_eq_repr_mul, blockDiagonal'_apply]
-    simp only [B, Pi.basis_apply, Pi.basis_repr, Pi.mul_apply]
+    simp only [B, Pi.basis_apply, Pi.basis_repr]
     by_cases h : i = j
     · subst h
       simp [Algebra.leftMulMatrix_eq_repr_mul]
@@ -86,7 +91,7 @@ def TvHom :
 
 theorem TvHom_tmul (x : v.adicCompletion E) (y : M) (w : v.Extension (𝓞 M)) :
     TvHom E M v (x ⊗ₜ[E] y) w = algebraMap _ (w.1.adicCompletion M) x * algebraMap M (w.1.adicCompletion M) y := by
-  simp [TvHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+  simp [TvHom, Algebra.TensorProduct.lift_tmul]
 
 theorem TvHom_eq_baseChange_comm (z : v.adicCompletion E ⊗[E] M) :
     TvHom E M v z = HeightOneSpectrum.adicCompletion.baseChange E M (𝓞 M) v (Algebra.TensorProduct.comm E _ _ z) := by

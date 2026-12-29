@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_trace_eq_zero_or_neg_add_one_le_ord_trace_of_forall_le_ord
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
@@ -158,7 +161,7 @@ theorem solution
   have hg0 : g ≠ 0 := by rintro rfl; exact htrg (map_zero _)
 
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible x.toValuationSubring
-  have hπ0 : (π : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  have hπ0 : (π : F) ≠ 0 := by simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hordπ : x.ord (π : F) = 1 := x.ord_coe_irreducible hπ
 
   set z : F' := algebraMap F F' ((π : F) ^ a) * g with hz_def
@@ -172,7 +175,7 @@ theorem solution
     have he : (Place.ramificationIndexAlong φ w : ℤ) = (w.ramificationIndex F : ℤ) := rfl
     rw [he] at hgw
     rw [hz_def, w.ord_mul hta0' hg0, map_zpow₀, w.ord_zpow, w.ord_restrict, hw, hordπ]
-    nlinarith [hgw]
+    linarith [hgw]
   have hlin : Algebra.trace F F' z = (π : F) ^ a * Algebra.trace F F' g := by
     rw [hz_def, ← Algebra.smul_def, map_smul, smul_eq_mul]
   rcases trace_eq_zero_or_lt_ord_trace x z hz0 hzpos with h0 | hpos

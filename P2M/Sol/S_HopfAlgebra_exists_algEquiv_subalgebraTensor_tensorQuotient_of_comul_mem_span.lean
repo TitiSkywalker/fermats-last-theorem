@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem mapK_mul (s t : H ⊗[k] H) : mapK K (s * t) = mapK K s * mapK K t := by
   | tmul a b =>
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul c d => simp [Algebra.TensorProduct.tmul_mul_tmul]
+    | tmul c d => simp
     | add x y hx hy => simp [mul_add, hx, hy]
   | add x y hx hy => simp [add_mul, hx, hy]
 
@@ -64,7 +70,7 @@ noncomputable def ψ₀ : H →ₐ[k] H ⊗[↥K] H :=
 
 theorem ψ₀_apply (c : H) :
     ψ₀ K c = mapK K ((HopfAlgebra.antipode k).rTensor H (Coalgebra.comul (R := k) c)) := by
-  simp only [ψ₀, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
+  simp only [ψ₀, AlgHom.comp_apply]
   show mapK K (Algebra.TensorProduct.map (Sₐ (k := k)) (AlgHom.id k H) (Coalgebra.comul c)) = _
   congr 1
 
@@ -240,7 +246,7 @@ theorem β_ψ₀ (c : H) : β K hΔ (ψ₀ K c) = (1 : H) ⊗ₜ[k] π K c := by
         intro w
         induction w using TensorProduct.induction_on with
         | zero => simp
-        | tmul a b => simp [Algebra.TensorProduct.tmul_mul_tmul]
+        | tmul a b => simp
         | add a b ha hb => simp only [map_add, mul_add, ha, hb, TensorProduct.tmul_add]
       exact this _
     | add s t hs ht => simp only [map_add, hs, ht]

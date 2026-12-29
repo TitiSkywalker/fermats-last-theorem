@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.RingTheory.PowerSeries.Ideal
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div
+module
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.exists_coeffMap_eq_of_isIntegralElem_of_exists_eq_div (y : LaurentSeries ℚ)
     (hy : ∃ a b : LaurentSeries ℤ, b ≠ 0 ∧

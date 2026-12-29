@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HahnSeries_RamificationBound
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HahnSeries_RamificationBound
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HahnSeries_hasRamBound_natDegree_factorial_of_isRoot
 
 set_option maxHeartbeats 3200000
@@ -57,7 +63,7 @@ theorem twist_mul (χ : Multiplicative ℚ →* Kˣ) (x y : HahnSeries ℚ K) :
   have hset : antidiagonal (twist χ x).isPWO_support (twist χ y).isPWO_support a
       = antidiagonal x.isPWO_support y.isPWO_support a := by
     ext ij
-    simp only [Finset.mem_antidiagonal, support_twist]
+    simp only [support_twist]
   rw [hset]
   refine Finset.sum_congr rfl (fun ij hij => ?_)
   rw [Finset.mem_antidiagonal] at hij

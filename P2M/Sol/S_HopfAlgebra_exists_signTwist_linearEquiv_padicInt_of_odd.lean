@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
-import Theorems.Thm_HopfAlgebra_signTwist_comul_coassoc_padicInt
-import Theorems.Thm_HopfAlgebra_signTwist_comul_mul_padicInt
-import Theorems.Thm_HopfAlgebra_signTwist_antipode_mul_comul_padicInt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+public import Theorems.Thm_HopfAlgebra_map_antipode_comul_of_isCocomm
+public import Theorems.Thm_HopfAlgebra_signTwist_comul_coassoc_padicInt
+public import Theorems.Thm_HopfAlgebra_signTwist_comul_mul_padicInt
+public import Theorems.Thm_HopfAlgebra_signTwist_antipode_mul_comul_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_signTwist_linearEquiv_padicInt_of_odd
 
 open scoped NNReal TensorProduct
@@ -54,7 +59,7 @@ theorem solution
 
   have hι2 : ∀ a : H, ι (ι a) = a := fun a => HopfAlgebra.antipode_antipode a
   have hιmul : ∀ a b : H, ι (a * b) = ι a * ι b := fun a b => by
-    have := HopfAlgebra.antipode_mul (R := ℤ_[p]) a b; simpa [ι, mul_comm] using this
+    have := HopfAlgebra.antipode_mul (R := ℤ_[p]) a b; simpa [mul_comm] using this
   have hι1 : ι 1 = 1 := HopfAlgebra.antipode_one
   have hPm_def : ∀ a : H, Pm a = t • (a - ι a) := fun a => rfl
   have hPm1 : Pm 1 = 0 := by rw [hPm_def, hι1, sub_self, smul_zero]
@@ -82,7 +87,7 @@ theorem solution
   have hμ0 : ∀ a, μ' 0 a = 0 := fun a => by
     simp only [hμdef, zero_mul, hPm0, smul_zero, add_zero]
   have hμld : ∀ a b c, μ' a (b + c) = μ' a b + μ' a c := fun a b c => by
-    simp only [hμdef, mul_add, map_add, add_mul, smul_add]; abel
+    simp only [hμdef, mul_add, map_add, smul_add]; abel
   have hμrd : ∀ a b c, μ' (a + b) c = μ' a c + μ' b c := fun a b c => by
     rw [hμcomm, hμld, hμcomm a, hμcomm b]
   have hPm_μ' : ∀ a b, Pm (μ' a b) = Pm (a * b) := fun a b => by
@@ -93,7 +98,7 @@ theorem solution
     have h2 : μ' a (μ' b c) = a * μ' b c + (d₀-1) • (Pm a * Pm (b*c)) := by
       rw [hμdef a (μ' b c), hPm_μ']
     rw [h1, h2, hμdef a b, hμdef b c]
-    simp only [hPm_def, hιmul, smul_sub, sub_mul, mul_sub, Algebra.smul_def]
+    simp only [hPm_def, hιmul, smul_sub, sub_mul, Algebra.smul_def]
     ring
   have hμ_smul : ∀ (c : ℤ_[p]) (x : H), c • x = μ' (φ c) x := fun c x => by
     rw [hμdef, hPm_φ, zero_mul, smul_zero, add_zero]; exact Algebra.smul_def c x
@@ -120,7 +125,7 @@ theorem solution
     have h0 : (LinearMap.rTensor H ε) ((TensorProduct.map Pm Pm) (Δ a)) = 0 := by
       have : (LinearMap.rTensor H ε).comp (TensorProduct.map Pm Pm)
           = TensorProduct.map (ε.comp Pm) Pm := by
-        ext x y; simp [LinearMap.rTensor_tmul, TensorProduct.map_tmul]
+        ext x y; simp [TensorProduct.map_tmul]
       rw [← LinearMap.comp_apply, this,
           show ε.comp Pm = 0 from LinearMap.ext hε_Pm]
       simp
@@ -131,7 +136,7 @@ theorem solution
     have h0 : (LinearMap.lTensor H ε) ((TensorProduct.map Pm Pm) (Δ a)) = 0 := by
       have : (LinearMap.lTensor H ε).comp (TensorProduct.map Pm Pm)
           = TensorProduct.map Pm (ε.comp Pm) := by
-        ext x y; simp [LinearMap.lTensor_tmul, TensorProduct.map_tmul]
+        ext x y; simp [TensorProduct.map_tmul]
       rw [← LinearMap.comp_apply, this,
           show ε.comp Pm = 0 from LinearMap.ext hε_Pm]
       simp
@@ -146,7 +151,7 @@ theorem solution
       intro X
       induction X using TensorProduct.induction_on with
       | zero => simp
-      | tmul x y => simp [TensorProduct.comm_tmul, TensorProduct.map_tmul]
+      | tmul x y => simp [TensorProduct.map_tmul]
       | add x y hx hy => simp only [map_add, hx, hy]
     rw [hΔ'def, map_add, (TensorProduct.comm ℤ_[p] H H).map_smul, hcocomm_a, hcmap,
         hcocomm_a, ← hΔ'def]

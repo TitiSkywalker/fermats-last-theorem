@@ -1,8 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_bessel_ode_of_forcing_of_apriori
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem odeC (b : ℂ) (σ A : ℝ) (f h : ℝ → ℂ)
     have hy : 0 < Real.exp (-τ) := Real.exp_pos _
     have hy1 : Real.exp (-τ) ≤ 1 := by rw [Real.exp_le_one_iff]; linarith
     rw [norm_neg, norm_mul, Complex.norm_exp]
-    have hre : (b * (τ : ℂ)).re = β * τ := by simp [hβ, Complex.mul_re]
+    have hre : (b * (τ : ℂ)).re = β * τ := by simp [hβ]
     rw [hre]
     have h1 : ‖h (Real.exp (-τ))‖ ≤ A' * Real.exp (-(σ * τ)) := by
       calc ‖h (Real.exp (-τ))‖ ≤ A * Real.exp (-τ) ^ σ := hh _ hy hy1
@@ -90,7 +96,7 @@ theorem odeC (b : ℂ) (σ A : ℝ) (f h : ℝ → ℂ)
   have hSle : S ≤ Real.exp (ε * S) / ε := by
     rw [le_div_iff₀ hε]
     have := Real.add_one_le_exp (ε * S)
-    nlinarith
+    linarith
   have hGS : ‖G S‖ ≤ (‖f 1‖ + A' / ε) * Real.exp ((c + ε) * S) := by
     have h1 : ‖G S‖ ≤ ‖G 0‖ + ‖G S - G 0‖ := norm_le_insert' _ _
     have h2 := hMV S hS0
@@ -164,7 +170,7 @@ theorem gapC (b : ℂ) (m K r B : ℝ) (hr : b.re < r) (f u : ℝ → ℂ)
       intro τ hτ
       have hy : 0 < Real.exp (-τ) := Real.exp_pos _
       have hy1 : Real.exp (-τ) ≤ 1 := by rw [Real.exp_le_one_iff]; linarith
-      rw [norm_neg, norm_mul, Complex.norm_exp, show (b * (τ : ℂ)).re = β * τ by simp [hβ, Complex.mul_re]]
+      rw [norm_neg, norm_mul, Complex.norm_exp, show (b * (τ : ℂ)).re = β * τ by simp [hβ]]
       calc Real.exp (β * τ) * ‖u (Real.exp (-τ))‖ ≤ Real.exp (β * τ) * (max K 0 * Real.exp (-τ) ^ m) := by
             gcongr
             calc ‖u (Real.exp (-τ))‖ ≤ K * Real.exp (-τ) ^ m := hu _ hy hy1
@@ -200,7 +206,7 @@ theorem gapC (b : ℂ) (m K r B : ℝ) (hr : b.re < r) (f u : ℝ → ℂ)
         fun τ hτ => hG'b τ (hs.trans hτ.1)
       have := image_norm_le_of_norm_deriv_right_le_deriv_boundary hφc hφd hφs hBd hbound
         (right_mem_Icc.mpr hsT)
-      simpa [hφ, hBf] using this
+      simpa [hφ] using this
 
     have hGT : ∀ T : ℝ, 0 ≤ T → ‖G T‖ ≤ max B 0 * Real.exp ((β - r) * T) := by
       intro T hT
@@ -278,7 +284,7 @@ theorem twoTermAp (ν : ℂ) (σ A ρ B : ℝ) (f h : ℝ → ℂ)
   have hueq : ∀ y : ℝ, 0 < y → (y : ℂ) * deriv u y = (1 / 2 + ν) * u y + h₂ y := by
     intro y hy
     rw [(hud y hy).deriv]
-    simp only [hu, hh₂]
+    simp only [hu]
     linear_combination hfeq y hy
   set σ₂ : ℝ := min σ (ρ + 2) with hσ₂
   set A₂ : ℝ := max A 0 + 4 * π ^ 2 * max B 0 with hA₂

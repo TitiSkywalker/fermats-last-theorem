@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_PeriodPair_exists_gamma1_two_eq_weierstrassP_and_slash_and_qExpansion_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_eq_tateToricPoint_fst_and_slash_conjElemN_eq
 
 set_option autoImplicit false
@@ -23,8 +28,8 @@ abbrev levelGroup (N M : ℕ) : Subgroup SL(2, ℤ) := Gamma1 M ⊓ Gamma0 (N * 
 
 theorem T_mem_levelGroup (N M : ℕ) : ModularGroup.T ∈ levelGroup N M := by
   refine ⟨?_, ?_⟩
-  · simp [Gamma1_mem, ModularGroup.T]
-  · simp [Gamma0_mem, ModularGroup.T]
+  · simp [ModularGroup.T]
+  · simp [ModularGroup.T]
 
 def diagInt (N : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![(N : ℤ), 0; 0, 1]
 
@@ -109,7 +114,7 @@ theorem heckeDiagMatrix_mul_conjElemN (N : ℕ) [NeZero N] (γ : SL(2, ℤ)) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   simp only [Matrix.GeneralLinearGroup.coe_mul, val_heckeDiagMatrix hN, h1]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_div_assoc', mul_div_cancel_left₀ _ hNr, mul_comm]
+    simp [Matrix.mul_apply, mul_div_assoc', mul_div_cancel_left₀ _ hNr, mul_comm]
 
 theorem conjElemN_eq (N : ℕ) [NeZero N] (γ : SL(2, ℤ)) :
     ModularCurve.FullLevel.conjElemN N γ = (heckeDiagMatrix N)⁻¹ * (γ : GL (Fin 2) ℝ) * heckeDiagMatrix N := by
@@ -196,7 +201,7 @@ theorem sum_divisors_filter_dvd {N m : ℕ} (hN : 0 < N) (g : ℕ → ℂ) :
   · intro d _
     exact Nat.mul_div_cancel_left d hN
   · intro d hd
-    simp only [Finset.mem_filter, Nat.mem_divisors] at hd
+    simp only [Finset.mem_filter] at hd
     obtain ⟨-, ⟨k, rfl⟩⟩ := hd
     simp only [Nat.mul_div_cancel_left k hN, Nat.mul_div_mul_left m k hN]
 
@@ -211,7 +216,7 @@ local notation "Γᴸ(" N "," M ")" => ((levelGroup N M : Subgroup SL(2, ℤ)) :
 local notation "Γ₁ᴳ(" M ")" => ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods₁ (M : ℕ) : (1 : ℝ) ∈ (Γ₁ᴳ(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
@@ -287,7 +292,7 @@ theorem form_qExpansion_coeff (N M : ℕ) [NeZero N] [NeZero M]
     (ModularFormClass.holo (W t)) (ModularFormClass.bdd_at_infty (W t)) (heckeDiagMatrix N • τ)
   have hqN : Function.Periodic.qParam 1 (((heckeDiagMatrix N • τ : ℍ) : ℂ)) = q ^ N := by
     rw [coe_heckeDiagMatrix_smul hN]
-    simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
+    simp only [Function.Periodic.qParam, Complex.ofReal_one]
     rw [hq_def, ← Complex.exp_nat_mul]; ring_nf
   simp_rw [hqN, smul_eq_mul, ← pow_mul] at hWsum
 

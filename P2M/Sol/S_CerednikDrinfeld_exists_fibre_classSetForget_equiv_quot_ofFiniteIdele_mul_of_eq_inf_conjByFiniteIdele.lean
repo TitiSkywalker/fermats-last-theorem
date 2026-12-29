@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
-import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_Submodule_ofFiniteIdele_eq_ofFiniteIdele_iff
+public import Theorems.Thm_Submodule_ofFiniteIdele_diagonal_mul
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_Submodule_localBox_inf
+public import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_fibre_classSetForget_equiv_quot_ofFiniteIdele_mul_of_eq_inf_conjByFiniteIdele
 
 set_option autoImplicit false
@@ -46,7 +50,7 @@ theorem mem_localBox_conjByFiniteIdele_iff_conj_mem
   have hMv' : Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
       ((m⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) =
       ((M⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := by
-    simp [hM, Units.coe_map_inv]
+    simp [hM]
   rw [Submodule.mem_localBox_conjByFiniteIdele_iff Λ hΛ.fg hΛ.spanTop m v x, hMv, hMv']
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -72,7 +76,7 @@ theorem mem_finiteIdeleStabilizer_meetOrder_iff
   refine forall_congr' fun v => ?_
   simp only [Submodule.mem_localBoxUnits_iff, meetOrder,
     Submodule.localBox_inf Λ (Submodule.conjByFiniteIdele Λ m) hΛ.fg hΛ.spanTop hc.fg hc.spanTop v,
-    AddSubgroup.coe_inf, Set.mem_inter_iff, map_mul, map_inv, Units.val_mul, mul_inv_rev, inv_inv,
+    AddSubgroup.coe_inf, Set.mem_inter_iff, map_mul, Units.val_mul, mul_inv_rev, inv_inv,
     SetLike.mem_coe]
   rw [mem_localBox_conjByFiniteIdele_iff_conj_mem Λ hΛ m v,
     mem_localBox_conjByFiniteIdele_iff_conj_mem Λ hΛ m v]

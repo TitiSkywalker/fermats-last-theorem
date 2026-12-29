@@ -1,25 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_StarBank_starBank
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_socket
-import Theorems.Thm_ModularCurve_eq_cosetTwoVarPoly_of_forall_isRoot
-import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_isPrimitiveRoot_forall_isRoot_cosetConj_complex
-import Theorems.Thm_ModularCurve_card_primCosetReps_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import Theorems.Thm_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
-import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv
-import Theorems.Thm_ModularCurve_CharPModel_exists_unique_valueHom
-import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_StarBank_starBank
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_socket
+public import Theorems.Thm_ModularCurve_eq_cosetTwoVarPoly_of_forall_isRoot
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_isPrimitiveRoot_forall_isRoot_cosetConj_complex
+public import Theorems.Thm_ModularCurve_card_primCosetReps_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
+public import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv
+public import Theorems.Thm_ModularCurve_CharPModel_exists_unique_valueHom
+public import Theorems.Thm_ModularCurve_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_valuation_lt_one_of_sub_mem_nonunits_of_coeff_lt_one_inf
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -121,7 +124,7 @@ theorem VB.expand {x : LaurentSeries K} {n : ℤ} (hx : VB x n) (M : ℕ) [NeZer
   · exact qExpand_coeff_of_not_dvd M x hd
 
 theorem VB_jqModC : VB (jqModC K) (-1) := fun m hm => by
-  have h := coeff_jqModC_pow_of_lt K (b := 1) (m := m) (by simpa using hm)
+  have h := coeff_jqModC_pow_of_lt K (b := 1) (m := m) (hm)
   simpa using h
 
 theorem VB_cosetConj (N : ℕ) (hN : N ≠ 0) (ζ : Kˣ) (t : ℕ × ℕ × ℕ) (ht : t ∈ primCosetReps N) :
@@ -435,9 +438,9 @@ theorem solution
     refine (CharP.charP_iff_prime_eq_zero Fact.out).mpr ?_
     have hℓmem : ((ℓ : ℕ) : ↥A) ∈ maximalIdeal ↥A := by
       rw [ValuationSubring.valuation_lt_one_iff]
-      simpa using hℓA
+      exact hℓA
     have : red (ℓ : ↥A) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hℓmem
-    simpa using this
+    exact this
   obtain ⟨data⟩ := ModularCurve.nonempty_modularPolynomialData M
   have hdeg := ValLtOneInfSol.relfinrank_eq_dedekindPsi k M ℓ hlM
   have hdegX := ValLtOneInfSol.natDegree_coeff_le M data

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_CuspForm_exists_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
-import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
-import Theorems.Thm_CuspForm_exists_degeneracy_gamma1_hasNebentypus
-import Theorems.Thm_CuspForm_HasNebentypus_sum_filter_eq_of_sum_eq
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_CuspForm_exists_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
+public import Theorems.Thm_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
+public import Theorems.Thm_CuspForm_HasNebentypus_sum_filter_eq_of_sum_eq
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_hasNebentypus_qCoeff_eq_sum_primeFactors_of_forall_coprime_qCoeff_eq_zero
 attribute [-instance] Ihara.instGroupIharaAmalgam FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -128,7 +132,7 @@ theorem main (N : ℕ) [NeZero N] (k : ℤ) (K : ℕ) (hK : K ≠ 0) (ε : Diric
     refine ModularFormClass.eq_of_forall_qCoeff_eq (one_mem_strictPeriods N) fun m => ?_
     rw [qCoeff_sum, hh m, Fintype.sum_sigma, ← Finset.sum_coe_sort pf]
     refine Finset.sum_congr rfl fun P _ => ?_
-    simp only [qCoeff_smul, hGq, c]
+    simp only [qCoeff_smul, hGq]
     split_ifs with hPm
     ·
       have := congrArg (fun F : CuspForm Γ₁(N / (P : ℕ)) k => qCoeff (⇑F) (m / P))

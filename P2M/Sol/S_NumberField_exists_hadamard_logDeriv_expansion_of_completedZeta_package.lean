@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_hadamard_logDeriv_expansion_of_completedZeta_package
 
 set_option autoImplicit false
@@ -379,7 +385,7 @@ theorem gapsw80_t10_term_eq (s : ℂ) (n : ℕ) :
   rcases eq_or_ne n 0 with rfl | hn
   · haveI hE : IsEmpty {J : (Ideal (𝓞 K))⁰ // absNorm (J : Ideal (𝓞 K)) = 0} :=
       ⟨fun J => (Ideal.absNorm_ne_zero_of_nonZeroDivisors J.1) J.2⟩
-    simp [LSeries.term_zero, Nat.card_eq_zero.mpr (Or.inl hE)]
+    simp [Nat.card_eq_zero.mpr (Or.inl hE)]
   · rw [LSeries.term_of_ne_zero hn, gapsw80_t10_fiberCard K hn, div_eq_mul_inv,
       ← Complex.cpow_neg]
 
@@ -637,7 +643,7 @@ theorem gapsw80_t28_summable_norm_absNorm_cpow {K : Type} [Field K]
       (lt_trans Nat.one_pos (gapsw80_t27_one_lt_absNorm_prime p)).ne'⟩
   have he : Function.Injective e := fun p q h => Subtype.ext (by
     have h' : (e p).1 = (e q).1 := Subtype.ext_iff.mp h
-    simpa only [e] using h')
+    simpa only using h')
 
   have hσ : 1 < ((s.re : ℂ)).re := by rw [Complex.ofReal_re]; exact hs
   have hT10 := gapsw80_t10_summable_idealNorm K (s := (s.re : ℂ)) hσ
@@ -785,7 +791,7 @@ theorem gapsw80_t29_span_natCast_sup_eq_top {m n : ℕ} (hmn : Nat.Coprime m n) 
     Ideal.span {(m : 𝓞 K)} ⊔ Ideal.span {(n : 𝓞 K)} = ⊤ := by
   have _em := Classical.em
   have hZ : IsCoprime (m : ℤ) (n : ℤ) := by
-    rw [Int.isCoprime_iff_nat_coprime]; simpa using hmn
+    rw [Int.isCoprime_iff_nat_coprime]; exact hmn
   have hO : IsCoprime (m : 𝓞 K) (n : 𝓞 K) := by
     have h := hZ.map (algebraMap ℤ (𝓞 K))
     rwa [map_natCast, map_natCast] at h
@@ -823,7 +829,7 @@ theorem gapsw80_t29_absNorm_span_natCast (m : ℕ) :
   have h := Algebra.norm_algebraMap_of_basis
     (Module.Free.chooseBasis ℤ (𝓞 K)) ((m : ℕ) : ℤ)
   rw [map_natCast, ← Module.finrank_eq_card_chooseBasisIndex] at h
-  rw [Ideal.absNorm_span_singleton, h]; simp [Int.natAbs_pow]
+  rw [Ideal.absNorm_span_singleton, h]; simp
 
 theorem gapsw80_t29_absNorm_sup_span_dvd_pow (I : Ideal (𝓞 K)) (m : ℕ) :
     Ideal.absNorm (I ⊔ Ideal.span {(m : 𝓞 K)})
@@ -930,9 +936,9 @@ theorem gapsw80_t29_term_coprime_mul (K : Type) [Field K] [NumberField K] [S18.H
             s n := by
   have _em := Classical.em
   rcases eq_or_ne m 0 with rfl | hm
-  · simp [LSeries.term_zero]
+  · simp
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [LSeries.term_zero]
+  · simp
   rw [LSeries.term_of_ne_zero (Nat.mul_ne_zero hm hn),
     LSeries.term_of_ne_zero hm, LSeries.term_of_ne_zero hn,
     gapsw80_t29_idealCount_coprime_mul K hmn, Nat.cast_mul, Nat.cast_mul,
@@ -952,8 +958,7 @@ theorem gapsw80_t29_dedekindZeta_nat_eulerProduct (K : Type) [Field K]
   have hf1 : LSeries.term
       (fun k ↦ (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = k} : ℂ))
       s 1 = 1 := by
-    simp [LSeries.term_of_ne_zero one_ne_zero,
-      gapsw80_t29_card_absNorm_eq_one K]
+    simp [gapsw80_t29_card_absNorm_eq_one K]
   have hf0 : LSeries.term
       (fun k ↦ (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = k} : ℂ))
       s 0 = 0 := LSeries.term_zero _ _
@@ -2020,7 +2025,7 @@ theorem gapsw80_t38_logDeriv_exp_affine {A B s : ℂ} :
         from rfl,
     logDeriv_comp Complex.differentiableAt_exp (by fun_prop), Complex.logDeriv_exp,
     Pi.one_apply, one_mul]
-  simp [deriv_const_mul_field]
+  simp
 
 set_option maxHeartbeats 3200000 in
 
@@ -2051,7 +2056,7 @@ theorem gapsw80_t38_eventually_large_norm {ρ : ℕ → ℂ} (hρ0 : ∀ j, ρ j
   have hnj : 0 < ‖ρ j‖ := norm_pos_iff.mpr (hρ0 j)
   have hsq : R ^ 2 ≤ ‖ρ j‖ ^ 2 := by
     rw [← inv_le_inv₀ (by positivity) (by positivity)]
-    exact le_of_lt (by simpa using hj)
+    exact le_of_lt (hj)
   nlinarith [sq_nonneg (R - ‖ρ j‖), sq_nonneg (R + ‖ρ j‖)]
 
 set_option maxHeartbeats 9600000 in
@@ -2123,7 +2128,7 @@ theorem gapsw80_t38_D1b1_closed : gapsw80_t37_CanonicalProductLogDeriv := by
     have hsub : ‖ρ j‖ / 2 ≤ ‖s - ρ j‖ := by
       have h1 : ‖ρ j‖ - ‖s‖ ≤ ‖s - ρ j‖ := by
         rw [norm_sub_rev]; exact norm_sub_norm_le _ _
-      nlinarith
+      linarith
     have hsubpos : 0 < ‖s - ρ j‖ := lt_of_lt_of_le (by positivity) hsub
     have hsρj : s - ρ j ≠ 0 := sub_ne_zero.mpr (hsρ j)
     have hρj0 : ρ j ≠ 0 := hρ0 j
@@ -2513,7 +2518,7 @@ theorem gapsw80_t40_linear_of_iteratedDeriv_two_eq_zero {h : ℂ → ℂ}
     fun s => (hψ' s).differentiableAt
   intro s
   have hψc := is_const_of_deriv_eq_zero hψdiff (fun z => (hψ' z).deriv) s 0
-  simp only [mul_zero, sub_zero] at hψc
+  simp only [mul_zero] at hψc
   linear_combination hψc
 
 set_option maxHeartbeats 9600000 in
@@ -2581,7 +2586,7 @@ theorem gapsw80_t40_iteratedDeriv_two_eq_zero_of_re_growth {h : ℂ → ℂ}
     intro c r hr z hz
     set R := 2 * (‖c‖ + r) with hRdef
     have hRge : (3:ℝ) ≤ R := by
-      simp only [hRdef]; nlinarith [norm_nonneg c]
+      simp only [hRdef]; linarith [norm_nonneg c]
     have hMRpos : 0 < M R := hMpos R hRge
     have hzle : ‖z‖ ≤ ‖c‖ + r := by
       have hzc := mem_sphere_iff_norm.mp hz
@@ -2590,7 +2595,7 @@ theorem gapsw80_t40_iteratedDeriv_two_eq_zero_of_re_growth {h : ℂ → ℂ}
         _ = r + ‖c‖ := by rw [hzc]
         _ = ‖c‖ + r := by ring
     have hz2 : 2 * ‖z‖ ≤ R := by simp only [hRdef]; linarith
-    have hzlt : ‖z‖ < R := by nlinarith [norm_nonneg z]
+    have hzlt : ‖z‖ < R := by linarith [norm_nonneg z]
     have hzmem : z ∈ ball (0:ℂ) R := mem_ball_zero_iff.mpr hzlt
     have hfrac : ‖z‖ / (R - ‖z‖) ≤ 1 := by
       rw [div_le_one (by linarith)]; linarith
@@ -2623,11 +2628,11 @@ theorem gapsw80_t40_iteratedDeriv_two_eq_zero_of_re_growth {h : ℂ → ℂ}
     have hMub : M (2 * (‖c‖ + r)) ≤ C₁ * (4 * r) * Real.log (4 * r) + D₂ := by
       simp only [hMdef]
       have harg : 2 * (‖c‖ + r) ≤ 4 * r := by linarith
-      have hargpos : (0:ℝ) < 2 * (‖c‖ + r) := by nlinarith [norm_nonneg c]
+      have hargpos : (0:ℝ) < 2 * (‖c‖ + r) := by linarith [norm_nonneg c]
       have hlogle : Real.log (2 * (‖c‖ + r)) ≤ Real.log (4 * r) :=
         Real.log_le_log hargpos harg
       have hlogpos : 0 ≤ Real.log (2 * (‖c‖ + r)) :=
-        Real.log_nonneg (by nlinarith [norm_nonneg c])
+        Real.log_nonneg (by linarith [norm_nonneg c])
       nlinarith [mul_le_mul harg hlogle hlogpos (by linarith),
         mul_nonneg hC₁nn (mul_nonneg (by linarith : (0:ℝ) ≤ 4*r) hlog4r)]
     calc ‖iteratedDeriv 2 h c‖
@@ -2641,7 +2646,7 @@ theorem gapsw80_t40_iteratedDeriv_two_eq_zero_of_re_growth {h : ℂ → ℂ}
       atTop (𝓝 0) := by
     have hlog : Tendsto (fun r : ℝ => Real.log (4 * r) / r) atTop (𝓝 0) := by
       have hbase := Real.tendsto_pow_log_div_mul_add_atTop 1 0 1 one_ne_zero
-      simp only [pow_one, one_mul, add_zero] at hbase
+      simp only [pow_one, one_mul] at hbase
       have h4r : Tendsto (fun r : ℝ => 4 * r) atTop atTop :=
         Tendsto.const_mul_atTop (by norm_num) tendsto_id
       have hcomp := hbase.comp h4r
@@ -2803,10 +2808,10 @@ theorem gapsw80_t35_nonneg_three_four_one_re_sq {z : ℂ} (h : ‖z‖ = 1) :
   have _em := Classical.em
   have h2 : z.re^2 + z.im^2 = 1 := by
     have hsn := Complex.sq_norm z
-    rw [h, Complex.normSq_apply] at hsn; nlinarith
+    rw [h, Complex.normSq_apply] at hsn; linarith
   have hsq : (z^2).re = z.re^2 - z.im^2 := by rw [sq, Complex.mul_re]; ring
   have hid : 3 + 4 * z.re + (z^2).re = 2 * (1 + z.re)^2 := by
-    rw [hsq]; nlinarith [h2]
+    rw [hsq]; linarith [h2]
   rw [hid]; positivity
 
 set_option maxHeartbeats 3200000 in
@@ -2851,7 +2856,7 @@ theorem gapsw80_t35_re_threeFourOne_log_nonneg {N : ℕ} (hN : 2 ≤ N)
       Complex.cpow_add _ _ hN0, hx0, Complex.cpow_nat_mul, hw_def]
 
   have hn0 : ‖(↑r:ℂ)‖ < 1 := by
-    rw [← hx0]; exact gapsw80_t27_norm_natCast_cpow_lt_one hN (by simpa using hσ)
+    rw [← hx0]; exact gapsw80_t27_norm_natCast_cpow_lt_one hN (hσ)
   have hn1 : ‖(↑r:ℂ) * w‖ < 1 := by rw [norm_mul, hw_norm, mul_one]; exact hn0
   have hn2 : ‖(↑r:ℂ) * w^2‖ < 1 := by
     rw [norm_mul, norm_pow, hw_norm, one_pow, mul_one]; exact hn0
@@ -2934,7 +2939,7 @@ theorem gapsw80_t35_D1apa0_closed :
         + (-Complex.log (1 - ((Ideal.absNorm p.1 : ℕ) : ℂ) ^ (-((↑σ:ℂ)+2*↑t*I)))))
       (3 * S₀ + 4 * S₁ + S₂) := by
     have := ((hs0.hasSum.mul_left 3).add (hs1.hasSum.mul_left 4)).add hs2.hasSum
-    simpa only [hS0, hS1, hS2] using this
+    simpa only [hS1, hS2] using this
 
   have hRe_nonneg : 0 ≤ (3 * S₀ + 4 * S₁ + S₂).re :=
     (Complex.hasSum_re hG).nonneg (fun p =>
@@ -3030,7 +3035,7 @@ theorem gapsw80_t42_exists_quotient_at_zero {f : ℂ → ℂ} (hf : Differentiab
       · rw [Function.update_of_ne hwρ, hw, smul_eq_mul,
           mul_div_cancel_left₀ _ (pow_ne_zero _ (sub_ne_zero.mpr hwρ))]
   ·
-    simp [Function.update_self, hgρ]
+    simp [hgρ]
   ·
 
     have hm1 : m ≠ 0 := by
@@ -3055,7 +3060,7 @@ theorem gapsw80_t42_hord_of_factor {f f₁ : ℂ → ℂ} {ρ : ℂ} {m : ℕ}
       Real.log ‖f₁ s‖ ≤ C * ‖s‖ * Real.log ‖s‖ := by
   obtain ⟨C, hC⟩ := hord
   set R : ℝ := 2 * (‖ρ‖ + 1) with hR
-  have hR2 : 2 ≤ R := by rw [hR]; nlinarith [norm_nonneg ρ]
+  have hR2 : 2 ≤ R := by rw [hR]; linarith [norm_nonneg ρ]
 
   obtain ⟨zmax, -, hmax⟩ :=
     (isCompact_closedBall (0:ℂ) R).exists_isMaxOn (Metric.nonempty_closedBall.mpr
@@ -3094,7 +3099,7 @@ theorem gapsw80_t42_hord_of_factor {f f₁ : ℂ → ℂ} {ρ : ℂ} {m : ℕ}
     have hsρ : 1 ≤ ‖s - ρ‖ := by
       have : ‖s‖ - ‖ρ‖ ≤ ‖s - ρ‖ := by
         have := norm_sub_norm_le s ρ; linarith [abs_le.mp (abs_norm_sub_norm_le s ρ)]
-      nlinarith
+      linarith
     have hsρ' : s ≠ ρ := fun h => by simp [h] at hsρ; linarith
     have hne : (s - ρ) ^ m ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hsρ')
     have hlog : Real.log ‖f₁ s‖ ≤ Real.log ‖f s‖ := by
@@ -3462,7 +3467,7 @@ theorem gapsw80_t45_eventually_large_norm_cofinite {ι : Type*} {ρ : ι → ℂ
   have hnj : 0 < ‖ρ j‖ := norm_pos_iff.mpr (hρ0 j)
   have hsq : R ^ 2 ≤ ‖ρ j‖ ^ 2 := by
     rw [← inv_le_inv₀ (by positivity) (by positivity)]
-    exact le_of_lt (by simpa using hj)
+    exact le_of_lt (hj)
   nlinarith [sq_nonneg (R - ‖ρ j‖), sq_nonneg (R + ‖ρ j‖)]
 
 set_option maxHeartbeats 3200000 in
@@ -3488,7 +3493,7 @@ theorem gapsw80_t45_summable_norm_E1_sub_one {ι : Type*} {ρ : ι → ℂ}
     _ = 3 * ‖s‖ ^ 2 * (Complex.normSq (ρ j))⁻¹ := by
         rw [norm_div, div_pow, Complex.normSq_eq_norm_sq]; ring
     _ ≤ 3 * R ^ 2 * (Complex.normSq (ρ j))⁻¹ := by
-        have hs2 : ‖s‖ ^ 2 ≤ R ^ 2 := by nlinarith [norm_nonneg s]
+        have hs2 : ‖s‖ ^ 2 ≤ R ^ 2 := by linarith [norm_nonneg s]
         have hnn : (0 : ℝ) ≤ (Complex.normSq (ρ j))⁻¹ :=
           inv_nonneg.mpr (Complex.normSq_nonneg _)
         nlinarith
@@ -3586,7 +3591,7 @@ theorem gapsw80_t45_analyticOrderAt_E1_eq_one {z : ℂ} (hz : z ≠ 0) :
   · exact Differentiable.analyticAt (by fun_prop) z
   · exact mul_ne_zero (neg_ne_zero.mpr (inv_ne_zero hz)) (Complex.exp_ne_zero _)
   · filter_upwards with s
-    simp only [pow_one, smul_eq_mul]; field_simp; ring
+    simp only [smul_eq_mul]; field_simp; ring
 
 set_option maxHeartbeats 9600000 in
 
@@ -3597,7 +3602,7 @@ theorem gapsw80_t45_analyticOrderAt_head {ρ : ℕ → ℂ} (hρ0 : ∀ j, ρ j 
   have _em := Classical.em
   induction S using Finset.induction_on with
   | empty =>
-      simp only [Finset.prod_empty, Finset.card_empty, Nat.cast_zero]
+      simp only [Finset.prod_empty, Finset.card_empty]
       exact (analyticAt_const).analyticOrderAt_eq_zero.mpr one_ne_zero
   | insert a T haT IH =>
       have hSa : ρ a = z := hS a (Finset.mem_insert_self a T)
@@ -3927,7 +3932,7 @@ theorem gapsw80_t51_iteratedDeriv_two_eq_zero_of_re_sqrt_growth {h : ℂ → ℂ
     intro c r hr z hz
     set R := 2 * (‖c‖ + r) with hRdef
     have hRge : (3:ℝ) ≤ R := by
-      simp only [hRdef]; nlinarith [norm_nonneg c]
+      simp only [hRdef]; linarith [norm_nonneg c]
     have hMRpos : 0 < M R := hMpos R hRge
     have hzle : ‖z‖ ≤ ‖c‖ + r := by
       have hzc := mem_sphere_iff_norm.mp hz
@@ -3936,7 +3941,7 @@ theorem gapsw80_t51_iteratedDeriv_two_eq_zero_of_re_sqrt_growth {h : ℂ → ℂ
         _ = r + ‖c‖ := by rw [hzc]
         _ = ‖c‖ + r := by ring
     have hz2 : 2 * ‖z‖ ≤ R := by simp only [hRdef]; linarith
-    have hzlt : ‖z‖ < R := by nlinarith [norm_nonneg z]
+    have hzlt : ‖z‖ < R := by linarith [norm_nonneg z]
     have hzmem : z ∈ ball (0:ℂ) R := mem_ball_zero_iff.mpr hzlt
     have hfrac : ‖z‖ / (R - ‖z‖) ≤ 1 := by
       rw [div_le_one (by linarith)]; linarith
@@ -3970,7 +3975,7 @@ theorem gapsw80_t51_iteratedDeriv_two_eq_zero_of_re_sqrt_growth {h : ℂ → ℂ
         ≤ C₁ * (4 * r) * Real.sqrt (4 * r) + D₂ := by
       simp only [hMdef]
       have harg : 2 * (‖c‖ + r) ≤ 4 * r := by linarith
-      have hargpos : (0:ℝ) < 2 * (‖c‖ + r) := by nlinarith [norm_nonneg c]
+      have hargpos : (0:ℝ) < 2 * (‖c‖ + r) := by linarith [norm_nonneg c]
       have hsqrtle : Real.sqrt (2 * (‖c‖ + r)) ≤ Real.sqrt (4 * r) :=
         Real.sqrt_le_sqrt harg
       have hsqrtpos : 0 ≤ Real.sqrt (2 * (‖c‖ + r)) := Real.sqrt_nonneg _
@@ -4150,7 +4155,7 @@ theorem gapsw80_t52_D1b0a2a_of_D1b0a2ai_ii
     have h12 : C₀ * Real.log r ≤ |C₀| * (2 * Real.sqrt r) :=
       (mul_le_mul_of_nonneg_right (le_abs_self _) hlogr0.le).trans
         (mul_le_mul_of_nonneg_left hlog_sqrt (abs_nonneg _))
-    nlinarith [mul_le_mul_of_nonneg_left h12 hr0.le]
+    linarith [mul_le_mul_of_nonneg_left h12 hr0.le]
   have hdist : (2 * |C₀| + C₁) * r * Real.sqrt r
       = 2 * |C₀| * r * Real.sqrt r + C₁ * r * Real.sqrt r := by ring
   linarith [hlog_eq, hlogP, hlogf, hstep, hdist]
@@ -4345,7 +4350,7 @@ theorem gapsw80_t53_entireGrowthFromAnnulusCircles :
   have hfin : |C| * r * Real.sqrt r
       ≤ 2 * Real.sqrt 2 * |C| * ‖s‖ * Real.sqrt ‖s‖ := by
     have h := mul_le_mul_of_nonneg_left hrsr (abs_nonneg C)
-    nlinarith [h]
+    linarith [h]
   linarith [hlog, hfin]
 
 end FLT.Gapsw80T53D1b0a2aiiAnnulusToGlobalGrowthProof
@@ -4699,7 +4704,7 @@ theorem gapsw80_t49_D1b0a1aii_closed : gapsw80_t47_EnumNormSqSummable := by
     · have h1 : Summable (fun k : ℕ => (k:ℝ) * (1/2)^k) := by
         have := summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) 1
           (r := (1/2:ℝ)) (by norm_num)
-        simpa [pow_one] using this
+        simpa using this
       have h2 : Summable (fun k : ℕ => (3:ℝ) * (1/2)^k) :=
         (summable_geometric_of_lt_one (by norm_num) (by norm_num)).mul_left 3
       exact (h1.add h2).congr fun k => by push_cast; ring
@@ -4842,7 +4847,7 @@ theorem gapsw80_t55_tprod_E1_eq_tprod_nonzero (ρ : ℕ → ℂ) (s : ℂ) :
   intro j hj
   by_contra h
   simp only [Set.mem_setOf_eq, not_not] at h
-  exact hj (by simp [h, div_zero, Complex.exp_zero])
+  exact hj (by simp [h, Complex.exp_zero])
 
 set_option maxHeartbeats 12800000 in
 
@@ -4972,7 +4977,7 @@ theorem gapsw80_t57_Icc_subset_biUnion_Ioo_lt_sum {ι : Type*} {b : ℝ}
   | _ s IH =>
     intro a hab hfg hcov
     have ha := hcov (Set.left_mem_Icc.mpr hab)
-    simp only [Set.mem_iUnion, Set.mem_Ioo, exists_prop] at ha
+    simp only [Set.mem_iUnion, exists_prop] at ha
     obtain ⟨k, hks, hfk, hgk⟩ := ha
     rcases lt_or_ge b (g k) with hbk | hbk
     · calc b - a < g k - f k := by linarith
@@ -5035,7 +5040,7 @@ theorem gapsw80_t57_cartanGoodRadiusExists_proof :
     rw [← Nat.cofinite_eq_atTop, Filter.eventually_cofinite] at hev
     refine hev.subset ?_
     intro j ⟨hj0, hjR⟩
-    simp only [Set.mem_setOf_eq, not_lt]
+    simp only [not_lt]
     have h1 : 0 < Complex.normSq (ρ j) := Complex.normSq_pos.mpr hj0
     have h2 : Complex.normSq (ρ j) ≤ (4*R)^2 := by
       rw [Complex.normSq_eq_norm_sq]; nlinarith [norm_nonneg (ρ j)]
@@ -5156,7 +5161,7 @@ theorem gapsw80_t58_summable_sqrt_norm_mul_inv_normSq {ρ : ℕ → ℂ}
       hsum.tendsto_atTop_zero.eventually_lt_const (by positivity)
     rw [← Nat.cofinite_eq_atTop, Filter.eventually_cofinite] at hev
     refine hev.subset fun j ⟨hj0, hjM⟩ => ?_
-    simp only [Set.mem_setOf_eq, not_lt]
+    simp only [not_lt]
     exact (inv_le_inv₀ (by positivity) (Complex.normSq_pos.mpr hj0)).mpr <| by
       rw [Complex.normSq_eq_norm_sq]; nlinarith [norm_nonneg (ρ j)]
 
@@ -5250,7 +5255,7 @@ theorem gapsw80_t58_summable_sqrt_norm_mul_inv_normSq {ρ : ℕ → ℂ}
         rw [eq_comm, inv_eq_one_div,
           div_eq_div_iff (mul_pos two_pos hs2_pos).ne'
             (show (4:ℝ) ≠ 0 by norm_num), one_mul]
-        nlinarith [hs2]
+        linarith [hs2]
       rw [hinvpow, Complex.normSq_eq_norm_sq,
         show Real.sqrt ‖ρ j‖ * (‖ρ j‖^2)⁻¹ = Real.sqrt ‖ρ j‖ / ‖ρ j‖^2
           from (div_eq_mul_inv _ _).symm,
@@ -5314,7 +5319,7 @@ theorem gapsw80_t58_summable_sqrt_norm_mul_inv_normSq {ρ : ℕ → ℂ}
       have h1 : Summable (fun k : ℕ => (k:ℝ) * (1/Real.sqrt 2)^k) := by
         have := summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) 1
           (r := (1/Real.sqrt 2)) hnorm
-        simpa [pow_one] using this
+        simpa using this
       have h2 : Summable (fun k : ℕ => (3:ℝ) * (1/Real.sqrt 2)^k) :=
         (summable_geometric_of_lt_one (by positivity) hinv2_lt1).mul_left 3
       exact (h1.add h2).congr fun k => by push_cast; ring
@@ -5604,7 +5609,7 @@ theorem gapsw80_t59_minModulusFromFarAndGoodRadius_proof :
         (Complex.normSq ((ρ ∘ Subtype.val) j))⁻¹ := hsum.subtype _
     have h := multipliable_one_add_of_summable
       (gapsw80_t45_summable_norm_E1_sub_one hρ0' hsum' s)
-    simpa [Function.comp, hF_def] using h
+    simpa [hF_def] using h
 
   have hfarc_mem : ∀ j : ↥({j | 2*r < ‖ρ j‖}ᶜ), ‖ρ (j:ℕ)‖ ≤ 2*r := fun j => by
     have := j.2
@@ -5617,7 +5622,7 @@ theorem gapsw80_t59_minModulusFromFarAndGoodRadius_proof :
     intro j hj
     rw [hN'_def, Finset.mem_preimage, hNmem] at hj
     have hj0 : ρ (j:ℕ) = 0 := by by_contra h; exact hj ⟨h, hfarc_mem j⟩
-    simp [hF_def, hj0, div_zero, Complex.exp_zero]
+    simp [hF_def, hj0, Complex.exp_zero]
   have hmul_farc : Multipliable (fun j : ↥({j | 2*r < ‖ρ j‖}ᶜ) => F (j:ℕ)) :=
     multipliable_of_ne_finset_one hN'_zero
 
@@ -5632,7 +5637,7 @@ theorem gapsw80_t59_minModulusFromFarAndGoodRadius_proof :
   have hfarc_eq : (∏' j : ↥({j | 2*r < ‖ρ j‖}ᶜ), F (j:ℕ)) = ∏ j ∈ N, F j := by
     rw [tprod_eq_prod (s := N') hN'_zero, hN'_def,
       Finset.prod_preimage _ _ Subtype.val_injective.injOn _
-        (fun j hj hjr => absurd (hN_sub hj) (by simpa [Subtype.range_val] using hjr))]
+        (fun j hj hjr => absurd (hN_sub hj) (by simpa using hjr))]
   rw [hsplit, hfarc_eq, norm_mul]
 
   have hfar_bd : Real.exp (-(K' * r * Real.sqrt r))
@@ -5777,7 +5782,7 @@ theorem gapsw80_t59_minModulusFromFarAndGoodRadius_proof :
       have := mul_le_mul_of_nonneg_left (neg_abs_le (Real.log δ))
         (show (0:ℝ) ≤ (N.card:ℝ) from Nat.cast_nonneg _)
       linarith [this]
-    nlinarith [h1, h2, h3, h4]
+    linarith [h1, h2, h3, h4]
 
   have hnear_prod : ‖∏ j ∈ N, F j‖ = Real.exp (∑ j ∈ N, Real.log ‖F j‖) := by
     rw [norm_prod, Real.exp_sum]

@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Theorems.Thm_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
-import Theorems.Thm_WeierstrassProjModel_isProper_and_isIntegral_and_isReduced_selfPullback_pullback_snd_of_baseChangeIso
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_isProper
-import Theorems.Thm_WeierstrassProjModel_projModel_pullback_iso_baseChange
-import Theorems.Thm_WeierstrassProjModel_bijective_appTop_pullback_snd_projModelStrCR
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Theorems.Thm_AlgebraicGeometry_exists_eq_snd_comp_of_comp_eq_const_of_isProper
+public import Theorems.Thm_WeierstrassProjModel_isProper_and_isIntegral_and_isReduced_selfPullback_pullback_snd_of_baseChangeIso
+public import Theorems.Thm_WeierstrassProjModel_bijective_appTop_pullback_snd_projModelStrCR
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_eq_snd_comp_of_comp_eq_const_of_isElliptic
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X
@@ -39,7 +42,7 @@ theorem eq_comp_of_isClosedMap_of_bijective_app {X S Y : Scheme.{u}} (p : X ⟶ 
 
   have hσp : ∀ s : S, p.base (σ.base s) = s := fun s => by
     have := congrArg (fun g => g.base s) hσ
-    simpa using this
+    exact this
 
   have hloc : ∀ x : X, ∃ W : X.Opens, x ∈ W ∧ W.ι ≫ f = W.ι ≫ p ≫ σ ≫ f := by
     intro x
@@ -79,7 +82,7 @@ theorem eq_comp_of_isClosedMap_of_bijective_app {X S Y : Scheme.{u}} (p : X ⟶ 
 
     have hσpW : σW ≫ pW = 𝟙 _ := by
       rw [← cancel_mono S₁.ι]
-      simp only [Category.assoc, Category.id_comp, pW, morphismRestrict_ι, σW]
+      simp only [Category.assoc, Category.id_comp, pW, morphismRestrict_ι]
       rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hσ, Category.comp_id]
 
     have hpWbij : Function.Bijective pW.appTop := hΓ S₁ hS₁aff
@@ -106,7 +109,7 @@ theorem eq_comp_of_isClosedMap_of_bijective_app {X S Y : Scheme.{u}} (p : X ⟶ 
     intro x _
     exact Opens.mem_iSup.mpr ⟨x, (hW x).1⟩
   exact Scheme.Cover.hom_ext (X.openCoverOfIsOpenCover W hcov) _ _ fun x => by
-    first | simpa using (hW x).2 | (have h_1 := (hW x).2; simp at h_1; exact h_1) | (have h_1 := (hW x).2; simp at h_1 ⊢; exact h_1) | exact ((hW x).2)
+    first | exact (hW x).2 | (have h_1 := (hW x).2; simp at h_1; exact h_1) | (have h_1 := (hW x).2; simp at h_1 ⊢; exact h_1) | exact ((hW x).2)
 
 theorem bijective_comp {A B C : CommRingCat.{u}} (a : A ⟶ B) (b : B ⟶ C)
     (ha : Function.Bijective a) (hb : Function.Bijective b) : Function.Bijective (a ≫ b) := by
@@ -195,9 +198,9 @@ theorem core {E B : Scheme.{u}} (p : E ⟶ B) (e : B ⟶ E) (he : e ≫ p = 𝟙
   have h1 : pullback.lift (𝟙 (pullback p bk)) (pullback.snd p bk ≫ pullback.lift (bk ≫ e) (𝟙 _) wek) wι₁ ≫
       pullback.lift _ _ wm = pullback.fst p bk ≫ pullback.lift (𝟙 E) (p ≫ e) w₁ := by
     apply pullback.hom_ext
-    · simp only [Category.assoc, hm1, pullback.lift_fst_assoc, Category.id_comp, pullback.lift_fst,
+    · simp only [Category.assoc, pullback.lift_fst_assoc, Category.id_comp, pullback.lift_fst,
         Category.comp_id]
-    · simp only [Category.assoc, hm2, pullback.lift_snd_assoc, pullback.lift_snd, hek1]
+    · simp only [Category.assoc, pullback.lift_snd_assoc, pullback.lift_snd, hek1]
       rw [pullback.condition_assoc]
   have hconstk : pullback.lift (𝟙 (pullback p bk)) (pullback.snd p bk ≫ pullback.lift (bk ≫ e) (𝟙 _) wek) wι₁ ≫
       pullback.lift _ _ wφ = pullback.snd p bk ≫ pullback.lift (bk ≫ e) (𝟙 _) wek := by
@@ -228,9 +231,9 @@ theorem core {E B : Scheme.{u}} (p : E ⟶ B) (e : B ⟶ E) (he : e ≫ p = 𝟙
   have hlift : pullback.lift (pullback.snd p bk ≫ pullback.lift (bk ≫ e) (𝟙 _) wek) (𝟙 (pullback p bk)) wι₂ ≫
       pullback.lift _ _ wm = pullback.fst p bk ≫ pullback.lift (p ≫ e) (𝟙 E) w₂ := by
     apply pullback.hom_ext
-    · simp only [Category.assoc, hm1, pullback.lift_fst_assoc, pullback.lift_fst, hek1]
+    · simp only [Category.assoc, hm1, pullback.lift_fst_assoc, pullback.lift_fst]
       rw [pullback.condition_assoc]
-    · simp only [Category.assoc, hm2, pullback.lift_snd_assoc, Category.id_comp, pullback.lift_snd,
+    · simp only [Category.assoc, pullback.lift_snd_assoc, Category.id_comp, pullback.lift_snd,
         Category.comp_id]
 
   have hH := congrArg (fun g => pullback.lift _ _ wξ ≫ g ≫ pullback.fst p bk) H
@@ -307,4 +310,4 @@ theorem solution
     (by rw [Category.assoc, he, Category.comp_id, Category.id_comp])
   have H := K1cAux.eq_comp_of_isClosedMap_of_bijective_app
     (pullback.snd (projModelStrCR V) (projModelStrCR V)) _ hsec hclosed hΓ φ hfib
-  simpa only [Category.assoc] using H
+  simpa only using H

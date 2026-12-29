@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_cocomm_adjoin_normOneTorus_of_generators_and_points
 
 set_option maxHeartbeats 12800000
@@ -341,14 +347,14 @@ lemma rTcB_add (p q : B₀ K c ⊗[K] B₀ K c) : rTcB K c (p + q) = rTcB K c p 
 lemma rTcB_smul (r : K) (p : B₀ K c ⊗[K] B₀ K c) : rTcB K c (r • p) = r • rTcB K c p :=
   (rTcB K c).map_smul r p
 lemma rTcB_tmul (a b : B₀ K c) : rTcB K c (a ⊗ₜ[K] b) = (comulB K c a) ⊗ₜ[K] b := by
-  simp only [rTcB, LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply]
+  simp only [LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply]
 
 lemma lTcB_add (p q : B₀ K c ⊗[K] B₀ K c) : lTcB K c (p + q) = lTcB K c p + lTcB K c q :=
   (lTcB K c).map_add p q
 lemma lTcB_smul (r : K) (p : B₀ K c ⊗[K] B₀ K c) : lTcB K c (r • p) = r • lTcB K c p :=
   (lTcB K c).map_smul r p
 lemma lTcB_tmul (a b : B₀ K c) : lTcB K c (a ⊗ₜ[K] b) = a ⊗ₜ[K] (comulB K c b) := by
-  simp only [lTcB, LinearMap.lTensor_tmul, AlgHom.toLinearMap_apply]
+  simp only [LinearMap.lTensor_tmul, AlgHom.toLinearMap_apply]
 
 lemma smul_tmul3_l (r : K) (a : B₀ K c ⊗[K] B₀ K c) (b : B₀ K c) :
     (r • a) ⊗ₜ[K] b = r • (a ⊗ₜ[K] b : (B₀ K c ⊗[K] B₀ K c) ⊗[K] B₀ K c) :=
@@ -380,7 +386,7 @@ lemma coassocB₀_V :
     = LinearMap.lTensor (B₀ K c) (comulB K c).toLinearMap ((comulB K c) (V K c)) := by
   show assocLM K c (rTcB K c ((comulB K c) (V K c))) = lTcB K c ((comulB K c) (V K c))
   simp only [comulB_U', comulB_V,
-    rTcB_add, rTcB_smul, rTcB_tmul, lTcB_add, lTcB_smul, lTcB_tmul,
+    rTcB_add, rTcB_tmul, lTcB_add, lTcB_smul, lTcB_tmul,
     TensorProduct.add_tmul, TensorProduct.tmul_add,
     smul_tmul3_l, smul_tmul3_r,
     assocLM_add, assocLM_smul, assocLM_tmul, smul_add]

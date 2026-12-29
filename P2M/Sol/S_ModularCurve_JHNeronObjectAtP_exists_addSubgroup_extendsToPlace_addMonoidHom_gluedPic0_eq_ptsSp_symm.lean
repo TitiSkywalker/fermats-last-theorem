@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_ptsSp_nsmul_and_ptsSp_zero_and_smul_eq_zero_iff_isTorsionPoint
-import Theorems.Thm_ModularCurve_JHNeronObjectAtP_locallyQuasiFinite_quasiCompact_flat_schemeNsmul_baseChange
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isTorsionPoint_specMap_residue_comp_eq_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeKerStr_of_locallyQuasiFinite_schemeNsmul
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_quasiCompact_schemeKerStr_of_quasiCompact_schemeNsmul
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_finitePart_schemeKer_of_henselianLocalRing
-import Theorems.Thm_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
-import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
-import Theorems.Thm_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_mem_finPts_iff_and_isTorsionPoint_section_and_specialPt
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_ptsSp_nsmul_and_ptsSp_zero_and_smul_eq_zero_iff_isTorsionPoint
+public import Theorems.Thm_ModularCurve_JHNeronObjectAtP_locallyQuasiFinite_quasiCompact_flat_schemeNsmul_baseChange
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isTorsionPoint_specMap_residue_comp_eq_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_locallyQuasiFinite_schemeKerStr_of_locallyQuasiFinite_schemeNsmul
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_quasiCompact_schemeKerStr_of_quasiCompact_schemeNsmul
+public import Theorems.Thm_HopfAlgebra_ker_counit_eq_sq_of_pow_eq_one_of_isUnit
+public import Theorems.Thm_HopfAlgebra_formallyUnramified_of_ker_counit_eq_sq
+public import Theorems.Thm_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHNeronObjectAtP_exists_addSubgroup_extendsToPlace_addMonoidHom_gluedPic0_eq_ptsSp_symm
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 
@@ -123,7 +127,7 @@ theorem barPt_comp_mul (O : JHNeronObjectAtP p M H hpM A hA Λ) (P Q : SchemeHom
 theorem barPt_comp_one (O : JHNeronObjectAtP p M H hpM A hA Λ) :
     barPt A ≫ (O.L.one Λ.σA).1 = (O.L.one (barPt A ≫ Λ.σA)).1 := by
   have h := congrArg Subtype.val (O.L.one_natural Λ.σA (barPt A ≫ Λ.σA) (barPt A) rfl)
-  simpa [GoodReductionJacobian.schemeHomOverComp_coe] using h
+  simpa using h
 
 theorem barPt_comp_inv (O : JHNeronObjectAtP p M H hpM A hA Λ) (P : SchemeHomOver Λ.σA O.g) :
     barPt A ≫ (O.L.inv Λ.σA P).1 =
@@ -303,7 +307,7 @@ theorem residue_comp_decAut_of_mem_inertia {σ : AlgebraicClosure ℚ ≃ₐ[ℚ
   show IsLocalRing.residue ↥A ((⟨σ, hσ⟩ : A.decompositionSubgroup ℚ) • a) = IsLocalRing.residue ↥A a
   rw [IsLocalRing.ResidueField.residue_smul]
   have h := congrArg (fun e : RingAut (ResidueField ↥A) => e (IsLocalRing.residue ↥A a)) hker
-  simpa using h
+  exact h
 
 omit [Fact p.Prime] [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] in
 theorem resPt_comp_specMap_decAut_of_mem_inertia {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
@@ -473,7 +477,7 @@ theorem torsionSection_eq_one (O : JHNeronObjectAtP p M H hpM A hA Λ) {n : ℕ}
   have hφ1 : φc = 1 := by
     have h1 := Spec.map_injective hrig
     have h2 : φc.ofConv.toRingHom = (1 : WithConv (Hf →ₐ[↥A] ↥A)).ofConv.toRingHom :=
-      RingHom.ext fun a => by simpa using congrArg (fun h => h.hom a) h1
+      RingHom.ext fun a => congrArg (fun h => h.hom a) h1
     exact WithConv.ofConv_injective (AlgHom.ext fun a => congrArg (fun r : Hf →+* ↥A => r a) h2)
 
   have hsA : sA = LA.one ι₀ := by

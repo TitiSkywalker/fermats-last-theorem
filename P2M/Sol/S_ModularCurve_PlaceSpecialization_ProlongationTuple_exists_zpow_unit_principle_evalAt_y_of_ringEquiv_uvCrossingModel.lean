@@ -1,14 +1,18 @@
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_ModularCurve_NodeDepth
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_PlaceSpecialization_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces
-import Theorems.Thm_ModularCurve_PlaceSpecialization_red_surjective_of_level
-import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
-import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_evalAt_lt_one_iff_mem_maximalIdeal
-import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_zpow
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Definitions.Def_ModularCurve_NodeDepth
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_red_surjective_of_level
+public import Theorems.Thm_ValuationSubring_exists_pow_valuation_eq_valuation_natCast_zpow_of_isAlgebraic
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_ProlongationTuple_valuation_evalAt_lt_one_iff_mem_maximalIdeal
+public import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_zpow_unit_principle_evalAt_y_of_ringEquiv_uvCrossingModel
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ValuationSubring.instIsAlgClosedResidueField
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.Gamma0Pair.map_toCurve WeierstrassCurve.mapPoint_eq_ratPointMap ModularCurve.Gamma0Pair.map_gen ModularCurve.Gamma0Pair.map_eq_gamma0PairMap ModularCurve.ModuliPoint.map_eq_moduliPointMapRingHom ModularCurve.ModuliPoint.map_mk WeierstrassCurve.mapPointHom_apply WeierstrassCurve.mapPoint_zero AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none compl₂EDSAux_neg_two compl₂EDSAux_zero
@@ -143,7 +147,7 @@ private theorem valuation_q_lt_one_j1 (q : ℕ) {A : ValuationSubring (Algebraic
     rw [map_natCast, CharP.cast_eq_zero] at h
     exact not_isUnit_zero h
   have h := (A.valuation_lt_one_iff ((q : ℕ) : A)).mp hmem
-  simpa using h
+  exact h
 
 private theorem exists_pow_div_mem_j1 {A : ValuationSubring (AlgebraicClosure ℚ)} {q : ℕ} (hq : q.Prime)
     (hAq : A.valuation ((q : ℕ) : AlgebraicClosure ℚ) < 1) {b b' : AlgebraicClosure ℚ} (hb0 : b ≠ 0)
@@ -344,7 +348,7 @@ private theorem exists_pow_div_mem_gauss₂_j1 {G y : ↥(modularFunctionFieldBa
     have he : e⁻¹ ∈ A := (A.mem_or_inv_mem e).resolve_left heA
     have hnu : ¬ IsUnit (⟨e⁻¹, he⟩ : A) := fun hu => heA (by simpa using inv_mem_j1 A he hu)
     have h := (A.valuation_lt_one_iff ⟨e⁻¹, he⟩).mp ((mem_maximalIdeal _).mpr (mem_nonunits_iff.mpr hnu))
-    simpa using h
+    exact h
   obtain ⟨t, hmem⟩ := exists_pow_div_mem_j1 (Fact.out : q.Prime) (valuation_q_lt_one_j1 q red) (inv_ne_zero hd0)
     (hinvA hdA) (inv_ne_zero hd'0) (hinvA hd'A)
   refine ⟨t, ?_⟩
@@ -364,7 +368,7 @@ private theorem exists_pow_div_mem_gauss₂_j1 {G y : ↥(modularFunctionFieldBa
       * ((algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) d * G) ^ t
         * (algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) d' * y)⁻¹) := by
     conv_lhs => rw [hG_eq, hy_eq]
-    simp only [map_div₀, map_pow, map_inv₀]
+    simp only [map_div₀, map_pow]
     ring
   rw [hid]
   exact mul_mem (algebraMap_mem_gauss_j1 R ⟨_, hmem⟩).2
@@ -461,7 +465,7 @@ private theorem ord_unit_eq_zero_j1 {u : ↥(R.nodeIntegersOver K w)} (hu : IsUn
     ⟨(hu.unit⁻¹ : (↥(R.nodeIntegersOver K w))ˣ), hu.mul_val_inv⟩
   have hprod : (u : ↥(modularFunctionFieldBar (N * q))) * u' = 1 := by
     have h := congrArg (fun z : ↥(R.nodeIntegersOver K w) => (z : ↥(modularFunctionFieldBar (N * q)))) hu'
-    simpa using h
+    exact h
   have hsum := V.ord_mul (left_ne_zero_of_mul_eq_one hprod) (right_ne_zero_of_mul_eq_one hprod)
   rw [hprod, V.ord_one] at hsum
   have h₁ := R.ord_nonneg_of_mem_nodeIntegers u.2.1 hV
@@ -504,7 +508,7 @@ private theorem y_mem_maximalIdeal_j1 [IsAlgClosed k] [IsLocalRing ↥(R.nodeInt
     ⟨(hu.unit⁻¹ : (↥(R.nodeIntegersOver K w))ˣ), hu.mul_val_inv⟩
   have hprod : (c.y : ↥(modularFunctionFieldBar (N * q))) * u' = 1 := by
     have h := congrArg (fun z : ↥(R.nodeIntegersOver K w) => (z : ↥(modularFunctionFieldBar (N * q)))) hu'
-    simpa using h
+    exact h
   have hy : (c.y : ↥(modularFunctionFieldBar (N * q))) ∈ R.nodeIntegers w := c.y.2.1
   have hysnd : R.residue₂ ⟨c.y, hy.2.1⟩ = 0 := c.y_snd
   have hu'₂ : (u' : ↥(modularFunctionFieldBar (N * q))) ∈ gauss₂_j1 R := u'.2.1.2.1

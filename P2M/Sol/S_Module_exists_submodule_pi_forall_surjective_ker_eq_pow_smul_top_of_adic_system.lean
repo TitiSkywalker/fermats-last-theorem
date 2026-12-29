@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_submodule_pi_forall_surjective_ker_eq_pow_smul_top_of_adic_system
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem apply_eq_zero_of_le {E : ℕ → Type u} [∀ k, AddCommGroup (E k)] [�
   have key : ∀ i : ℕ, e (j + i) = 0 → e j = 0 := by
     intro i
     induction i with
-    | zero => intro h; simpa using h
+    | zero => intro h; exact h
     | succ i ih =>
       intro h
       apply ih

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_Algebra_TensorProduct_isField_of_isSeparable_of_forall_isAlgebraic_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_linearIndependent_algebraMap_of_constantsAreBase_of_isAlgebraic
 
 open AlgebraicCurve
@@ -62,7 +67,7 @@ theorem solution
     intro f
     change Algebra.TensorProduct.lift _ _ _ ((1 : K') ⊗ₜ[K] f) = _
     rw [Algebra.TensorProduct.lift_tmul]
-    simp [Algebra.ofId_apply]
+    simp
   have hψinj : Function.Injective ψ := RingHom.injective ψ.toRingHom
   have hψker : LinearMap.ker ψ.toLinearMap = ⊥ := LinearMap.ker_eq_bot.mpr hψinj
 

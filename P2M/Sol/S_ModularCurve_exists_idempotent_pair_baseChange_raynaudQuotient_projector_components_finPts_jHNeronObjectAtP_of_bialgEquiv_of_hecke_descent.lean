@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_BaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_idempotent_pair_baseChange_raynaudQuotient_projector_components_finPts_jHNeronObjectAtP_of_bialgEquiv_of_hecke_descent
 
 set_option autoImplicit false
@@ -82,7 +84,7 @@ theorem conv_eL_eR : toConv (eL F A : A ⊗[F] A →ₐ[F] A ⊗[F] A) * toConv 
     (g := (1 : WithConv (A →ₗ[F] A))) (k := toConv (LinearMap.id : A →ₗ[F] A))
   rw [one_mul, mul_one] at key
   rw [← h1] at key
-  simpa [TensorProduct.map_id] using key
+  simpa using key
 
 end
 
@@ -233,7 +235,7 @@ private theorem _root_.QIdem.ringHom_ext {T : Type*} [Semiring T] {f g : H →+*
     Algebra.TensorProduct.ringHom_ext hL hR
   apply RingHom.ext fun x => ?_
   have := DFunLike.congr_fun h' (κ x)
-  simpa [BialgEquiv.symm_apply_apply] using this
+  simpa using this
 
 p2m_export "QIdem" "ringHom_ext"
 end coords
@@ -515,7 +517,7 @@ theorem map_comp_includeRight (u : G →ₐc[R] G) :
         (Algebra.TensorProduct.includeRight.toRingHom : G →+* S ⊗[R] G) =
       (Algebra.TensorProduct.includeRight.toRingHom : G →+* S ⊗[R] G).comp (u : G →+* G) := by
   refine RingHom.ext fun g => ?_
-  simp [Bialgebra.TensorProduct.map_tmul]
+  simp
 
 theorem map_comp_algebraMap (u : G →ₐc[R] G) :
     ((Bialgebra.TensorProduct.map (BialgHom.id S S) u : S ⊗[R] G →ₐc[S] S ⊗[R] G) : S ⊗[R] G →+* S ⊗[R] G).comp

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_RelativeGroupLaw_exists_iso_comp_eq_and_comp_hom_eq_mul
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem comp_transl (G : RelativeGroupLaw R f) (P : SchemeHomOver (𝟙 (Spec (C
       = x.1 ≫ transl G P := rfl
   have h1 : schemeHomOverComp x.1 hx (RelativeGroupLaw.idPoint (f := f)) = x := by
     apply Subtype.ext
-    simp [schemeHomOverComp_coe]
+    simp
   have h2 : schemeHomOverComp x.1 hx (schemeHomOverComp f (Category.comp_id f) P)
       = schemeHomOverComp t (Category.comp_id t) P := by
     apply Subtype.ext

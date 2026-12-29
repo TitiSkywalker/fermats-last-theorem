@@ -1,11 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_LevelModuliPackageAbs_exists_algEquiv_adjoinRoot_powerSeries_of_factorsThrough_of_nthSeries_eq_mul_X_pow_of_five_le_gamma0Pow
-import Theorems.Thm_IsRegularLocalRing_adjoinRoot_of_monic_of_coeff_mem_maximalIdeal_of_coeff_zero_not_mem_sq
-import Theorems.Thm_IsRegularLocalRing_isDomain
-import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
-import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_LevelModuliPackageAbs_exists_algEquiv_adjoinRoot_powerSeries_of_factorsThrough_of_nthSeries_eq_mul_X_pow_of_five_le_gamma0Pow
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelModuliPackageAbs_isReduced_quotient_span_one_sub_of_pow_eq_one_of_factorsThrough_of_nthSeries_eq_mul_X_pow_gamma0Pow
 attribute [-instance] WeierstrassCurve.instIsCommFormalGroup AdicCompletion.instIsLocalRingMaximalIdeal instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Generic.isElliptic_curve ModularCurve.LevelP.instCommRingUnivBase ModularCurve.LevelP.instAwayMvPolynomialFinOfNatNatIntPDeltaUnivBase ModularCurve.LevelP.instCommRingTorsionPointRing ModularCurve.LevelP.instCommRingPsiRoot ModularCurve.LevelP.instIsScalarTowerTwoPointRingBasisRing ModularCurve.LevelP.instAlgebraPsiRoot ModularCurve.LevelP.instIsScalarTowerPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraMvPolynomialFinOfNatNatIntUnivBase ModularCurve.LevelP.instAlgebraTwoPointRing ModularCurve.LevelP.instIsScalarTowerTorsionPointRingTwoPointRing ModularCurve.LevelP.instAwayTwoPointRingIndepDenomBasisRing ModularCurve.LevelP.instCommRingBasisRing ModularCurve.LevelP.instAlgebraTorsionPointRing ModularCurve.LevelP.instAlgebraPsiRootTorsionPointRing ModularCurve.LevelP.instAlgebraBasisRing ModularCurve.LevelP.instAlgebraTwoPointRingBasisRing instTopologicallyFGOfFiniteType WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv
 attribute [-instance] AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA
@@ -161,7 +162,7 @@ lemma cycShift_eq (q : ℕ) : cycShift S q = (cyclotomic q S).comp (X + 1) := by
 
 lemma cycShift_monic (q : ℕ) : (cycShift S q).Monic := by
   rw [cycShift_eq]
-  simpa using (cyclotomic.monic q S).comp_X_add_C 1
+  exact (cyclotomic.monic q S).comp_X_add_C 1
 
 lemma natDegree_X_add_one' {R : Type} [CommRing R] [Nontrivial R] : (X + 1 : R[X]).natDegree = 1 := by
   rw [← C_1, natDegree_X_add_C]
@@ -173,7 +174,7 @@ lemma cycShift_natDegree (q : ℕ) [Fact q.Prime] [Nontrivial S] [NoZeroDivisors
 
 lemma cycShift_coeff_zero (q : ℕ) [Fact q.Prime] : (cycShift S q).coeff 0 = (q : S) := by
   rw [cycShift_eq, coeff_zero_eq_eval_zero, eval_comp]
-  simp [eval_one_cyclotomic_prime]
+  simp
 
 lemma cycShift_coeff_mem (q : ℕ) [Fact q.Prime] [Nontrivial S] [NoZeroDivisors S] (n : ℕ) (hn : n < q - 1) :
     (cycShift S q).coeff n ∈ Ideal.span {(q : S)} := by
@@ -190,7 +191,7 @@ lemma cycShift_coeff_mem (q : ℕ) [Fact q.Prime] [Nontrivial S] [NoZeroDivisors
 lemma cycShift_aeval {T : Type} [CommRing T] [Algebra S T] (q : ℕ) [Fact q.Prime] (ζ : T) :
     aeval (ζ - 1) (cycShift S q) = ∑ i ∈ Finset.range q, ζ ^ i := by
   rw [cycShift_eq, aeval_def, eval₂_comp, ← aeval_def, ← aeval_def]
-  simp [cyclotomic_prime, aeval_def, eval₂_eq_eval_map]
+  simp [cyclotomic_prime, aeval_def]
 
 end cyclo
 
@@ -301,7 +302,7 @@ lemma isDomain_adjoinRoot_quotient_span_root (h : S[X])
   have hχsurj : Function.Surjective χ := by
     intro y
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective y
-    exact ⟨AdjoinRoot.of h s, by simp [χ, AdjoinRoot.lift_of]⟩
+    exact ⟨AdjoinRoot.of h s, by simp [χ]⟩
   have hof0 : AdjoinRoot.of h (h.coeff 0) ∈ Ideal.span {AdjoinRoot.root h} := by
     have hh : AdjoinRoot.mk h (X * h.divX + C (h.coeff 0)) = 0 := by rw [X_mul_divX_add]; exact AdjoinRoot.mk_self
     rw [map_add, map_mul, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at hh
@@ -321,7 +322,7 @@ lemma isDomain_adjoinRoot_quotient_span_root (h : S[X])
       refine Ideal.add_mem _ (Ideal.mul_mem_right _ _ (Ideal.subset_span rfl)) ?_
       exact Ideal.mul_mem_right _ _ hof0
     · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
-      simp [χ, AdjoinRoot.lift_root]
+      simp [χ]
   rw [← hker]
   exact MulEquiv.isDomain (S ⧸ Ideal.span {h.coeff 0}) (RingHom.quotientKerEquivOfSurjective hχsurj).toMulEquiv
 

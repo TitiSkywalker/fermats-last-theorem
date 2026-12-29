@@ -1,27 +1,33 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Adjoin.PowerBasis
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.LinearDisjoint
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_levelOne_hauptmodul_package
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ lemma discriminant_eq_smul_eCubeSubESq :
   ext z
   have h := discriminant_eq_E₄_cube_sub_E₆_sq z
   simp only [Pi.smul_apply, eCubeSubESq, ModularForm.coe_sub, Pi.sub_apply,
-    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply, smul_eq_mul]
+    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply]
   rw [h]
   ring
 
@@ -195,8 +201,7 @@ def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
-    CuspForm.toModularFormₗ_apply]
+  simp [discPowForm, ModularForm.coe_mcast, CuspForm.toModularFormₗ_apply]
 
 lemma holMulDiscPow_slash (m : ℕ) (h : ℍ → ℂ)
     (hinv : ∀ γ : SL(2, ℤ), h ∣[(0 : ℤ)] γ = h) (γ : SL(2, ℤ)) :
@@ -520,7 +525,7 @@ open scoped Manifold MatrixGroups
 lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
   rw [← Complex.exp_nat_mul]
   congr 1
   field_simp
@@ -566,7 +571,7 @@ private theorem _root_.WLight.ModularFormClass.qExpansion_coeff_width {F : Type*
     (h1 : (1 : ℝ) ∈ Γ.strictPeriods) {N : ℕ} (hN : N ≠ 0) (n : ℕ) :
     (qExpansion N f).coeff n = if N ∣ n then (qExpansion 1 f).coeff (n / N) else 0 := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Γ.isCusp_of_mem_strictPeriods one_pos h1⟩
-  exact WLight.qExpansion_coeff_width f hN (by simpa using periodic_comp_ofComplex f h1)
+  exact WLight.qExpansion_coeff_width f hN (periodic_comp_ofComplex f h1)
     (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) n
 
 end ModularFormClass
@@ -599,7 +604,7 @@ lemma kCoeff_pow {p : PowerSeries ℂ} (hp : ∀ n : ℕ, p.coeff n ∈ k) (m : 
   | zero =>
     intro n
     rw [pow_zero, PowerSeries.coeff_one]
-    split <;> simp [one_mem, zero_mem]
+    split <;> simp [zero_mem]
   | succ m ih =>
     rw [pow_succ]
     exact kCoeff_mul k ih hp
@@ -743,7 +748,7 @@ lemma qExpansion_finset_sum {ι : Type*} (s : Finset ι) {w : ℤ}
     (f : ι → ModularForm 𝒮ℒ w) :
     qExpansion 1 ((∑ i ∈ s, f i : ModularForm 𝒮ℒ w)) = ∑ i ∈ s, qExpansion 1 (f i) := by
   induction s using Finset.cons_induction with
-  | empty => simpa using qExpansion_zero 1
+  | empty => exact qExpansion_zero 1
   | cons a s ha ih =>
     rw [Finset.sum_cons, Finset.sum_cons, ← ih]
     exact ModularForm.qExpansion_add one_pos one_mem_strictPeriods_SL (f a) (∑ i ∈ s, f i)
@@ -812,7 +817,7 @@ lemma KPole.mul {K : IntermediateField ℚ ℂ} [NeZero N] {f g : ℍ → ℂ} (
   have hshape : ((f * g) * ⇑CuspForm.discriminant ^ (m1 + m2) : ℍ → ℂ) =
       (f * ⇑CuspForm.discriminant ^ m1) * (g * ⇑CuspForm.discriminant ^ m2) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, pow_add]
     ring
   refine ⟨hf1.mul hg1, m1 + m2, ?_, ?_, ?_⟩
   · rw [hshape]

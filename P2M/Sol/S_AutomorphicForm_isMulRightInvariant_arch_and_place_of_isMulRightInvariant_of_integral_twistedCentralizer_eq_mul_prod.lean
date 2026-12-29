@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isMulRightInvariant_arch_and_place_of_isMulRightInvariant_of_integral_twistedCentralizer_eq_mul_prod
 
 set_option autoImplicit false
@@ -274,7 +280,7 @@ theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 def pairMat (a : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) (b : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
@@ -716,7 +722,7 @@ theorem arch : τa.IsMulRightInvariant := by
   have hpreC : IsCompact ((fun u : Tarch σ δ => u * s) ⁻¹' C) := by
     have : (fun u : Tarch σ δ => u * s) ⁻¹' C = (fun u => u * s⁻¹) '' C := by
       ext u
-      simp only [Set.mem_preimage, Set.mem_image]
+      simp only [Set.mem_preimage]
       constructor
       · intro hu; exact ⟨u * s, hu, by group⟩
       · rintro ⟨u', hu', rfl⟩; simpa using hu'

@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_continuous_archFlowAt_and_continuous_archFlowAtComplex
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ variable (K : Type) [Field K] [NumberField K]
 theorem continuous_archFlowMatrix_entry (d : ArchDir) (i j : Fin 2) :
     Continuous fun t : ℝ => (archFlowMatrix d t : Matrix (Fin 2) (Fin 2) ℝ) i j := by
   cases d <;> fin_cases i <;> fin_cases j <;>
-    simp only [archFlowMatrix, splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
+    simp only [splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one] <;>
     first
@@ -37,7 +42,7 @@ theorem continuous_archFlowMatrixComplex_entry (d : ArchDirComplex) (i j : Fin 2
   have hc : Continuous fun t : ℝ => (t : ℂ) := Complex.continuous_ofReal
   have hcI : Continuous fun t : ℝ => (t : ℂ) * Complex.I := hc.mul continuous_const
   cases d <;> fin_cases i <;> fin_cases j <;>
-    simp only [archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
+    simp only [splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe,
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one] <;>
     first

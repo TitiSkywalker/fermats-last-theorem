@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_unitIdelesOutside_sup_range_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_unitIdelesOutside_sup_range_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_principalIdeles_sup_unitIdelesOutside_eq_top
 
 set_option autoImplicit false

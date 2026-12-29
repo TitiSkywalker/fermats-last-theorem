@@ -1,31 +1,28 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
-import Definitions.Def_DualIsogenyAPI
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_FibrePoly
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_two_smul_comp_eq_comp_of_comp_self_add_smul_eq_smul
-import Theorems.Thm_WeierstrassCurve_comp_ratPointHom_iterateFrobenius_eq_of_comp_eq_comp
-import Theorems.Thm_WeierstrassCurve_exists_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_map_iterateFrobenius
-import Theorems.Thm_WeierstrassCurve_exists_ne_zero_and_char_nsmul_eq_zero_of_comp_self_add_smul_eq_smul_of_dvd_of_not_dvd
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_reduceHom_comp_eq_comp_reduceHom
-import Theorems.Thm_WeierstrassCurve_exists_map_residue_eq_and_map_subtype_j_eq
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_smul_eq_zero
-import Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_WeierstrassCurve_exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
-import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ValuationSubring_exists_pow_prime_pow_eq_self_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+public import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
+public import Definitions.Def_DualIsogenyAPI
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_two_smul_comp_eq_comp_of_comp_self_add_smul_eq_smul
+public import Theorems.Thm_WeierstrassCurve_comp_ratPointHom_iterateFrobenius_eq_of_comp_eq_comp
+public import Theorems.Thm_WeierstrassCurve_exists_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_map_iterateFrobenius
+public import Theorems.Thm_WeierstrassCurve_exists_ne_zero_and_char_nsmul_eq_zero_of_comp_self_add_smul_eq_smul_of_dvd_of_not_dvd
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_reduceHom_comp_eq_comp_reduceHom
+public import Theorems.Thm_WeierstrassCurve_exists_map_residue_eq_and_map_subtype_j_eq
+public import Theorems.Thm_WeierstrassCurve_exists_reduceHom_eq_of_nsmul_eq_zero_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_modularPolynomial_kronecker
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ValuationSubring_exists_pow_prime_pow_eq_self_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_and_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_two_smul_of_charP_two
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.vcInvEmbedding_apply WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄
@@ -53,11 +50,11 @@ variable {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [DecidableEq 
 theorem isRationallyRepresented_neg_id (W : WeierstrassCurve F) :
     IsRationallyRepresented k W W (-(AddMonoidHom.id _)) := by
   refine ⟨C X, 1, -X - C (C W.a₁ * X + C W.a₃), 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC k (C X : F[X][Y]) x y = x := by simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC k (-X - C (C W.a₁ * X + C W.a₃) : F[X][Y]) x y =
       (W.baseChange k).toAffine.negY x y := by
-    simp [evalEvalBC, Polynomial.evalEval, Affine.negY, WeierstrassCurve.baseChange]
+    simp [evalEvalBC, Polynomial.evalEval, Affine.negY]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   rw [e0, e1, e2, div_one, div_one, AddMonoidHom.neg_apply, AddMonoidHom.id_apply,
@@ -237,7 +234,7 @@ theorem vS_apply {C : VariableChange K} {E₀ V : WeierstrassCurve K} (h : C •
   · show vS _ 0 = _
     rw [map_zero]; rfl
   · obtain ⟨h', e⟩ := vcAddEquiv_some C E₀ x y hP
-    simp only [vS, AddEquiv.trans_apply, pointAddEquivOfEq_refl, AddEquiv.refl_apply, e]
+    simp only [vS, AddEquiv.trans_apply, AddEquiv.refl_apply, e]
     show _ = Affine.Point.vcInvFun C E₀ (.some x y hP)
     simp only [Affine.Point.vcInvFun]
     exact some_congr rfl (by simp only [Affine.vcYInv]; ring) _ _
@@ -260,7 +257,7 @@ theorem vcAddEquiv_mem (C : VariableChange K) (E₀ : WeierstrassCurve K) :
     Polynomial.C (Polynomial.C ((↑C.u⁻¹ : K) ^ 3)) *
       (X - Polynomial.C (Polynomial.C C.s * X) + Polynomial.C (Polynomial.C (C.s * C.r - C.t))), 1, ∅,
     Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC (F := K) K (1 : K[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC (F := K) K (1 : K[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC (F := K) K
       (Polynomial.C (Polynomial.C ((↑C.u⁻¹ : K) ^ 2) * (X - Polynomial.C C.r)) : K[X][Y]) x y =
       (↑C.u⁻¹ : K) ^ 2 * (x - C.r) := by
@@ -285,7 +282,7 @@ theorem vcAddEquiv_symm_mem (C : VariableChange K) (E₀ : WeierstrassCurve K) :
       Polynomial.C (Polynomial.C ((C.u : K) ^ 2 * C.s) * X + Polynomial.C C.t), 1, ∅,
     Set.finite_empty, fun x' y' h' _ => ?_⟩
   have e0 : evalEvalBC (F := K) K (1 : K[X][Y]) x' y' = 1 := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   have e1 : evalEvalBC (F := K) K
       (Polynomial.C (Polynomial.C ((C.u : K) ^ 2) * X + Polynomial.C C.r) : K[X][Y]) x' y' =
       (C.u : K) ^ 2 * x' + C.r := by
@@ -434,7 +431,7 @@ theorem eq_zero_of_comp_redW (E : WeierstrassCurve A) (hΔ : (E.map (residue A))
   have hδQ₀ : δ Q₀ = 0 := by
     have := DFunLike.congr_fun h Q
     simp only [AddMonoidHom.coe_comp, Function.comp_apply, redW, AddEquiv.coe_toAddMonoidHom, hQ,
-      hQ₁, AddEquiv.apply_symm_apply, AddMonoidHom.zero_apply] at this
+      hQ₁, AddEquiv.apply_symm_apply] at this
     exact this
   have hnQ₀ : n • Q₀ = 0 := by rw [← hdual.comp_left Q₀, hδQ₀, map_zero]
   exact hQ₀0 (eq_zero_of_prime_zsmul_of_zsmul hℓ hn.ne' hnℓ hQ₀ℓ hnQ₀)
@@ -562,7 +559,7 @@ theorem main (W : WeierstrassCurve (ResidueField A)) [W.IsElliptic]
     rw [hred, hred]; exact hγred P
   have hcharP : ∀ x : W.toAffine.Point, α₀ (α₀ x) = t • α₀ x - q • x := fun x => by
     have hc := DFunLike.congr_fun hchar x
-    simp only [AddMonoidHom.add_apply, AddMonoidHom.comp_apply, AddMonoidHom.zsmul_apply,
+    simp only [AddMonoidHom.comp_apply, AddMonoidHom.zsmul_apply,
       AddMonoidHom.id_apply] at hc
     exact eq_sub_of_add_eq hc
 

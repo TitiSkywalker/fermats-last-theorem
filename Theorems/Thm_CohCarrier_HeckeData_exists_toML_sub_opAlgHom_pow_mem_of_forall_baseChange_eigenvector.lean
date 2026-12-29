@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_HeckeData
-import P2M.Util
-import P2M.Sol.S_CohCarrier_HeckeData_exists_toML_sub_opAlgHom_pow_mem_of_forall_baseChange_eigenvector
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_HeckeData
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_HeckeData_exists_toML_sub_opAlgHom_pow_mem_of_forall_baseChange_eigenvector
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 attribute [local instance] CohCarrier.HeckeData.moduleFreeAlg

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_mem_iff_map_mem_of_ringEquiv_of_isLocalization_of_least_prime
 
 set_option autoImplicit false
@@ -119,5 +125,5 @@ theorem solution
       have h3 : (⟨τ ((⟨τ.symm (b : K), hb⟩ : ↥C) : K), h1⟩ : ↥C) = b := by ext; simp
       rw [h3] at h2
       exact h2.symm
-    have := IValAux.mem_of_mem C B hCB W hBW y ϖ hϖy hloc hcen hleast τ.symm hC' (by simpa using hC) hB' (by simpa using hB) hy' (τ f) hf
+    have := IValAux.mem_of_mem C B hCB W hBW y ϖ hϖy hloc hcen hleast τ.symm hC' (hC) hB' (hB) hy' (τ f) hf
     simpa using this

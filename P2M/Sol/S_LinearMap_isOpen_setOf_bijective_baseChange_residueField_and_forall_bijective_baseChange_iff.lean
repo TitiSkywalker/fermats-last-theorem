@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_isOpen_setOf_surjective_baseChange_residueField
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_isOpen_setOf_surjective_baseChange_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_isOpen_setOf_bijective_baseChange_residueField_and_forall_bijective_baseChange_iff
 
 set_option autoImplicit false
@@ -58,8 +63,7 @@ theorem baseChange_baseChange_comp {A : Type*} [CommRing A] (S T : Type*) [CommR
     | zero => simp
     | add x y hx hy => rw [TensorProduct.tmul_add, map_add, map_add, hx, hy]
     | tmul s v =>
-      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.baseChange_tmul,
-        AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.baseChange_tmul]
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.baseChange_tmul]
 
 theorem bijective_baseChange_baseChange_iff {A : Type*} [CommRing A] (S T : Type*) [CommRing S] [CommRing T]
     [Algebra A S] [Algebra A T] [Algebra S T] [IsScalarTower A S T] {V W : Type*} [AddCommGroup V] [Module A V]

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import Definitions.Def_NarrowRayClassGroup
-import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_M4aKummer_normClassIndex_dvd_two
@@ -235,7 +239,7 @@ private theorem finrank_eq_zero_of_finite (G : Type*) [AddCommGroup G] [Finite G
   apply finrank_eq_zero_of_rank_eq_zero
   rw [rank_eq_zero_iff]
   exact fun x => ⟨Nat.card G, Nat.cast_ne_zero.mpr Nat.card_pos.ne',
-    by simp [card_nsmul_eq_zero']⟩
+    by simp⟩
 
 variable (K : Type*) [Field K] [NumberField K]
 
@@ -274,7 +278,7 @@ private theorem finrank_unit_le (T : Set (HeightOneSpectrum (RingOfIntegers K)))
 private theorem isPrincipal_asIdeal_pow_classNumber (v : HeightOneSpectrum (RingOfIntegers K)) :
     (v.asIdeal ^ classNumber K : Ideal (RingOfIntegers K)).IsPrincipal := by
   have hv : v.asIdeal ∈ (Ideal (RingOfIntegers K))⁰ :=
-    mem_nonZeroDivisors_of_ne_zero (by simpa using v.ne_bot)
+    mem_nonZeroDivisors_of_ne_zero (v.ne_bot)
   have hpow : v.asIdeal ^ classNumber K ∈ (Ideal (RingOfIntegers K))⁰ := pow_mem hv _
   have h1 : ClassGroup.mk0 (⟨v.asIdeal ^ classNumber K, hpow⟩ : (Ideal (RingOfIntegers K))⁰)
       = 1 := by
@@ -296,7 +300,7 @@ private theorem exists_sUnitCountHom_eq_classNumber_smul_single
   have hg0 : g ≠ 0 := by
     rintro rfl
     have hpow0 : (v : HeightOneSpectrum (RingOfIntegers K)).asIdeal ^ classNumber K ≠ 0 :=
-      pow_ne_zero _ (by simpa using (v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
+      pow_ne_zero _ ((v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
     rw [hg] at hpow0
     simp at hpow0
   have hK0 : algebraMap (RingOfIntegers K) K g ≠ 0 := by
@@ -348,7 +352,7 @@ private theorem classNumber_smul_mem_range_sUnitCountHom
     simp only [Pi.smul_apply, smul_eq_mul, Finset.sum_apply, Pi.single_apply, mul_ite,
       mul_one, mul_zero]
     rw [Finset.sum_ite_eq]
-    simp [Finset.mem_univ, mul_comm]
+    simp [mul_comm]
   rw [hsum]
   refine Submodule.sum_mem _ fun v _ => Submodule.smul_mem _ _ ?_
   obtain ⟨x, hx⟩ := exists_sUnitCountHom_eq_classNumber_smul_single K T v
@@ -477,7 +481,7 @@ private theorem card_quotient_twoSMul_eq_card_torsionBy_of_finite
     Nat.card_congr (lsmul ℤ T 2).quotKerEquivRange.toEquiv
   have h4 : Nat.card (torsionBy ℤ T 2) = Nat.card (LinearMap.ker (lsmul ℤ T 2)) :=
     Nat.card_congr (Equiv.setCongr (by
-      ext x; simp [LinearMap.mem_ker]))
+      ext x; simp))
   have hrange_pos : 0 < Nat.card (LinearMap.range (lsmul ℤ T 2)) := Nat.card_pos
   rw [h3] at h2
   rw [mul_comm] at h2
@@ -591,7 +595,7 @@ private theorem card_quotient_twoSMul_eq_card_torsionBy_mul_pow
     ext x
     simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.add_apply,
       LinearMap.prod_apply, LinearMap.fst_apply, LinearMap.snd_apply,
-      Submodule.coe_subtype, LinearMap.id_coe, id_eq, φ, ψ, π, Function.prod,
+      Submodule.coe_subtype, id_eq, φ, ψ, π, Function.prod,
       LinearMap.codRestrict_apply, LinearMap.sub_apply]
     abel
   have hφψ : φ ∘ₗ ψ = LinearMap.id := by
@@ -704,11 +708,11 @@ private theorem card_torsionBy_additive_eq_sq_roots :
   constructor
   · intro h
     have : Additive.toMul ((2 : ℤ) • a) = Additive.toMul (0 : Additive G) := by rw [h]
-    simpa [toMul_zsmul, zpow_ofNat] using this
+    simpa [zpow_ofNat] using this
   · intro h
     have : Additive.toMul ((2 : ℤ) • a) = (1 : G) := by
-      simpa [toMul_zsmul, zpow_ofNat] using h
-    exact Additive.toMul.injective (by simpa using this)
+      simpa [zpow_ofNat] using h
+    exact Additive.toMul.injective (this)
 
 private theorem card_quotient_powTwo_range [Module.Finite ℤ (Additive G)] :
     Nat.card (G ⧸ (powMonoidHom 2 : G →* G).range)
@@ -737,7 +741,7 @@ private theorem sq_eq_one_iff_val (x : ↥(S.unit K)) :
       have h2 : ((x : Kˣ) : K) ^ 2 = 1 := by
         have := congrArg (fun u : ↥(S.unit K) => ((u : Kˣ) : K)) h
         push_cast at this
-        simpa using this
+        exact this
       ring_nf
       linear_combination h2
     rcases mul_eq_zero.mp hx with h1 | h1
@@ -3329,7 +3333,7 @@ private theorem even_of_isSquare_cons {t : ℕ} {a : ↥(U k S)} {u : Fin t → 
   have H := even_of_isSquare h (Fin.cons e₀ e) (by
     rw [Fin.prod_univ_succ]
     simpa only [Fin.cons_zero, Fin.cons_succ] using hsq)
-  exact ⟨by simpa using H 0, fun j => by simpa using H j.succ⟩
+  exact ⟨H 0, fun j => by simpa using H j.succ⟩
 
 end M4aKummer.RadicandBasis
 p2m_reactivate "P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aHerbrand P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer P2MW.S_M4aKummer_normClassIndex_dvd_two.M4aKummer.RadicandBasis"
@@ -3489,9 +3493,9 @@ private theorem sq_unit_mem {c : kˣ} (hc : (c ^ 2 : kˣ) ∈ (S' : Set (HeightO
     WithZero.coe_inj] at h1
   have h3 : Multiplicative.toAdd y = 0 := by
     have h2' : (2 : ℤ) * Multiplicative.toAdd y = 0 := by
-      simpa [toAdd_pow, toAdd_one, nsmul_eq_mul] using congrArg Multiplicative.toAdd h1
+      simpa [toAdd_pow, nsmul_eq_mul] using congrArg Multiplicative.toAdd h1
     omega
-  rw [← hy, show y = 1 from Multiplicative.toAdd.injective (by simpa using h3)]
+  rw [← hy, show y = 1 from Multiplicative.toAdd.injective (h3)]
   rfl
 
 private theorem comap_test_eq_sq_range
@@ -3868,7 +3872,7 @@ private theorem index_range_sq_eq_two {F : Type*} [Field F] [Finite F] (h2 : (2 
         have h := u.2
         rw [MonoidHom.mem_ker, powMonoidHom_apply] at h
         have h' := congrArg (fun w : Fˣ => (w : F)) h
-        simpa using h'
+        exact h'
       rcases sq_eq_one_iff.mp hu with h | h
       · exact Or.inl (Subtype.ext (Units.ext h))
       · exact Or.inr (Subtype.ext (Units.ext (by simpa using h)))
@@ -4226,11 +4230,11 @@ private theorem exists_root_sq_add_self {t : R} (ht : t ∈ maximalIdeal R) :
   have heval : (X ^ 2 + X - C t : R[X]).eval 0 ∈ maximalIdeal R := by
     simpa using (maximalIdeal R).neg_mem ht
   have hderiv : IsUnit ((X ^ 2 + X - C t : R[X]).derivative.eval 0) := by
-    simp [derivative_sub, derivative_add]
+    simp [derivative_add]
   obtain ⟨a, hroot, ha⟩ :=
     HenselianLocalRing.is_henselian (X ^ 2 + X - C t) hmonic 0 heval hderiv
   have h0 : a ^ 2 + a - t = 0 := by
-    simpa [IsRoot, eval_sub, eval_add, eval_pow, eval_X, eval_C] using hroot
+    simpa [IsRoot, eval_sub, eval_add, eval_pow, eval_C] using hroot
   exact ⟨a, by simpa using ha, by linear_combination h0⟩
 
 omit [IsDomain R] in
@@ -6430,7 +6434,7 @@ private theorem finrank_adjoin_sqrt (h2 : (2 : Ω) ≠ 0) :
     let d : K := ⟨algebraMap F Ω (y (Fin.last m)), K.algebraMap_mem _⟩
     have hαd : α ^ 2 = algebraMap K Ω d := hr (Fin.last m)
     have hq : aeval α (X ^ 2 - C d) = 0 := by simp [hαd]
-    have hint : IsIntegral K α := ⟨X ^ 2 - C d, monic_X_pow_sub_C d two_ne_zero, by simpa using hq⟩
+    have hint : IsIntegral K α := ⟨X ^ 2 - C d, monic_X_pow_sub_C d two_ne_zero, hq⟩
     have hdeg2 : Module.finrank K (adjoin K {α}) = 2 := by
       rw [adjoin.finrank hint]
       have hle : (minpoly K α).natDegree ≤ 2 := by
@@ -9467,7 +9471,7 @@ private theorem mk_principal_mem_G (T : Finset (IsDedekindDomain.HeightOneSpectr
     have hvT : v ∈ T := (QuadPackage.dvd_fzero_iff k).mp hdvd
     rw [QuadPackage.idealMultiplicity_fzero k hvT]
     rw [show ((αu i : kˣ) : k) - 1 = algebraMap (𝓞 k) k (xint i - 1) by
-      simp [hαu, map_sub, map_one],
+      simp [hαu, map_one],
       IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
     rw [IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd, pow_one,
       Ideal.dvd_span_singleton]
@@ -10726,7 +10730,7 @@ private theorem raySymbol_normClass_coe {I : Ideal (𝓞 K)} (hI : I ≠ ⊥)
     ((raySymbol K (normClass K q) (I : FractionalIdeal ((𝓞 K)⁰) K) : (ZMod q)ˣ) : ZMod q)
       = (Ideal.absNorm I : ZMod q) := by
   classical
-  have hI0 : I ≠ 0 := by simpa using hI
+  have hI0 : I ≠ 0 := hI
   have hvcop : ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I →
       Nat.Coprime (Ideal.absNorm v.asIdeal) q := by
     intro v hvI
@@ -11165,7 +11169,7 @@ private theorem ker_eq_and_surjective_of_le_of_index_eq_card [Finite T] (φ : A 
 
   have hcard : Nat.card φ.range = Nat.card T := by
     rw [← hkidx, hkerN, hidx]
-  have : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (by simpa using hcard)
+  have : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (hcard)
   exact MonoidHom.range_eq_top.mp this
 
 private theorem ker_eq_of_le_of_index_eq_card [Finite T] (φ : A →* T) {N : Subgroup A}
@@ -11802,7 +11806,7 @@ private theorem fNC2_eq_mk_gcop (𝔠 : Ideal (𝓞 k)) (w : HeightOneSpectrum (
   classical
   unfold fNC2 gcopNC2
   split
-  · simp only [primeClass, ← map_pow]; rfl
+  · simp only [primeClass]; rfl
   · rw [map_one]
 
 private theorem coe_raySymbol_gcop_eq_fracRelNormUnit {𝔠 : Ideal (𝓞 k)} (α : 𝓞 E) (hα0 : α ≠ 0)

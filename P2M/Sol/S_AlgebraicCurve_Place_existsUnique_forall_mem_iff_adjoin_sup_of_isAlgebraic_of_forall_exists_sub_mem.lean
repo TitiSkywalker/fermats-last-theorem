@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_existsUnique_forall_mem_iff_adjoin_sup_of_isAlgebraic_of_forall_exists_sub_mem
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem isUnit_iff_inv_mem {L : Type*} [Field L] (B : ValuationSubring L) (x : B
   · obtain ⟨y, hy⟩ := hx.exists_left_inv
     have hyx : (y : L) * (x : L) = 1 := by
       have := congrArg (Subtype.val) hy
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left hyx]
     exact y.2
   · exact isUnit_iff_exists_inv.mpr ⟨⟨_, hx⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
@@ -234,7 +239,7 @@ theorem le_inertiaDeg {k₀ K E : Type} [Field k₀] [Field K] [Field E] [Algebr
     have hmem : (⟨∑ j, algebraMap K E (c j : K) * b j, sum_mem fun i _ => mul_mem ((ValuationSubring.mem_comap).mp (c i).2) (hbW i)⟩ : ↥w.toValuationSubring) ∈ maximalIdeal ↥w.toValuationSubring := by
       convert hsum using 1
       apply Subtype.ext
-      simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul]
+      simp only [AddSubmonoidClass.coe_finset_sum]
       rfl
     have := hind c hmem i
     rw [← hc i, Ideal.Quotient.eq_zero_iff_mem]
@@ -311,7 +316,7 @@ theorem post {K E : Type} [Field K] [Field E] [Algebra K E] [FiniteDimensional K
     have hcoe : ∀ (c : Fin n → ↥V),
         ((∑ i, algebraMap ↥V ↥W (c i) * bW i : ↥W) : E) = ∑ i, algebraMap K E (c i : K) * b i := by
       intro c
-      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, halg]
+      simp only [AddSubmonoidClass.coe_finsetSum, halg]
       exact Finset.sum_congr rfl fun i _ => rfl
     have hli : LinearIndependent (↥V ⧸ maximalIdeal ↥V) rb := by
       rw [Fintype.linearIndependent_iff]
@@ -457,7 +462,7 @@ theorem exists_of_directed_layers
       obtain ⟨y, hy⟩ := hx.exists_right_inv
       have hF : (x : F) * (y : F) = 1 := by
         have := congrArg (fun z : ↥W => (z : F)) hy
-        simpa using this
+        exact this
       refine ⟨left_ne_zero_of_mul_eq_one hF, ?_⟩
       rw [inv_eq_of_mul_eq_one_right hF]
       exact y.2
@@ -478,7 +483,7 @@ theorem isUnit_iff_inv_mem {L : Type*} [Field L] (B : ValuationSubring L) (x : B
   · obtain ⟨y, hy⟩ := hx.exists_left_inv
     have hyx : (y : L) * (x : L) = 1 := by
       have := congrArg (Subtype.val) hy
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left hyx]
     exact y.2
   · exact isUnit_iff_exists_inv.mpr ⟨⟨_, hx⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
@@ -704,7 +709,7 @@ theorem main_of_layers
 
   have hunitW : ∀ x (u : ↥(Wx x)), IsUnit u → ∃ hu : ((u : ↥(E x)) : F) ∈ W, IsUnit (⟨_, hu⟩ : ↥W) := by
     intro x u hu
-    have huW : ((u : ↥(E x)) : F) ∈ W := (hWlayer x _ (u : ↥(E x)).2).mpr (by simpa using u.2)
+    have huW : ((u : ↥(E x)) : F) ∈ W := (hWlayer x _ (u : ↥(E x)).2).mpr (u.2)
     refine ⟨huW, ?_⟩
     by_cases hu0 : ((u : ↥(E x)) : F) = 0
     · exfalso
@@ -716,7 +721,7 @@ theorem main_of_layers
       have h1 : ((u : ↥(E x)) : ↥(E x))⁻¹ ∈ Wx x :=
         (isUnit_iff_inv_mem (Wx x) u (fun h => hu0 (congrArg Subtype.val h))).mp hu
       have h2 : (((u : ↥(E x)))⁻¹ : F) = (((u : ↥(E x)) : F))⁻¹ := by simp
-      exact (hWlayer x _ ((E x).inv_mem (u : ↥(E x)).2)).mpr (by exact h1)
+      exact (hWlayer x _ ((E x).inv_mem (u : ↥(E x)).2)).mpr (h1)
 
   have hWel : ∀ w : ↥W, ∃ (x : ↥L) (h : (w : F) ∈ E x), (⟨(w : F), h⟩ : ↥(E x)) ∈ Wx x := by
     intro w
@@ -1076,7 +1081,7 @@ theorem layerSpec_of
   have hyF : ((yW : ↥E) : F) = ∑ i, ((a i : ↥K₁) : F) * (x : F) ^ (i : ℕ) := by
     show (((∑ i, φ W hW (a' i) * ξW W hW ^ (i : ℕ) : ↥W) : ↥E) : F) = _
     rw [hcoeS W hW]
-    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow]
+    simp only [AddSubmonoidClass.coe_finsetSum, SubmonoidClass.coe_pow]
     rfl
   have hyL : ((yW : ↥E) : F) ∈ L := by
     rw [hyF]

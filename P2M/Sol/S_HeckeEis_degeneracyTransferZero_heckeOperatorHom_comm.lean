@@ -1,9 +1,16 @@
-import Definitions.Def_HeckeEis_DegeneracyTransfers
-import P2M.Util
+module
+public import Definitions.Def_HeckeEis_DegeneracyTransfers
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_degeneracyTransferZero_heckeOperatorHom_comm
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 open CongruenceSubgroup HeckeEis
 open scoped MatrixGroups
 
@@ -251,7 +258,7 @@ theorem coresHom_trans (K : Subgroup G) [K.FiniteIndex] (J : Subgroup ↥K) [J.F
         show x • ((Quotient.out v : G) : G ⧸ Ĵ) = x • v
         rw [QuotientGroup.out_eq']
       have h2 := QuotientGroup.eq.mp h1
-      simpa [mul_assoc] using h2
+      simpa using h2
     have hj0 : (Quotient.out (fib v))⁻¹
         * (⟨(Quotient.out (projQuot K J v))⁻¹ * Quotient.out v, hfib_mem v⟩ : ↥K) ∈ J := by
       refine QuotientGroup.eq.mp ?_
@@ -351,7 +358,7 @@ theorem coresHom_congr {G : Type*} [Group G] {K₁ K₂ : Subgroup G} (h : K₁ 
   subst h
   have hext : f₁ = f₂ := AddMonoidHom.ext fun y => by
     have h := hf (Additive.toMul y : ↥K₁) (Additive.toMul y).2
-    simpa using h
+    exact h
   rw [hext]
 
 end Trans

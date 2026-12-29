@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousDuality
-import Definitions.Def_GroupCohomology_CupProduct
-import Definitions.Def_GroupCohomology_LocalBridge
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousDuality
+public import Definitions.Def_GroupCohomology_LocalBridge
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_PlaceDecomp_exists_unit_inflate_map_delta_res_eq_kummer_cup_localBridge_of_isLevelConstant
 
 set_option autoImplicit false
@@ -44,7 +46,7 @@ theorem exists_extension {R P A : Type} [AddCommGroup R] [AddCommGroup P] [AddCo
   obtain ⟨h, hh⟩ := Injective.factors (AddCommGrpCat.ofHom φ) (AddCommGrpCat.ofHom f)
   refine ⟨h.hom, fun r => ?_⟩
   have := congrArg (fun k => k.hom r) hh
-  simpa using this
+  exact this
 
 section Core
 
@@ -497,7 +499,7 @@ theorem mem_cocycles₁_of_forall_kappa (hg : Function.Surjective g.hom) (ψ : (
   intro b
   obtain ⟨x, rfl⟩ := hg b
   rw [map_add, hn, kappa_ρ π κ' hκeq, ← Rep.hom_comm_apply g, hn, hn]
-  simp only [cob_apply, map_mul, mul_inv_rev, Module.End.mul_apply, map_sub, map_inv]
+  simp only [cob_apply, map_mul, mul_inv_rev, Module.End.mul_apply, map_sub]
   abel
 
 end BridgeMore

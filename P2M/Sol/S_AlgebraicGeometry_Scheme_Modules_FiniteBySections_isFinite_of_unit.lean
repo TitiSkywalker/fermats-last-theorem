@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_isFinite_of_unit
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ variable {M}
 
 theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
     M.presheaf.map (homOfLE h).op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
 namespace IsFrameOn
@@ -138,7 +144,7 @@ theorem isLocalizationElem_eq (j i : Fin (N + 1)) :
     HomogeneousLocalization.Away.isLocalizationElem (𝒜 := MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
       (ProjSpace.X_mem_one R N j) (ProjSpace.X_mem_one R N i) = ProjSpace.ratio R N j i := by
   apply HomogeneousLocalization.val_injective
-  simp only [HomogeneousLocalization.Away.isLocalizationElem, ProjSpace.ratio, Away.val_mk, pow_one]
+  simp only [HomogeneousLocalization.Away.isLocalizationElem, ProjSpace.ratio, pow_one]
 
 theorem ι_preimage_U (j i : Fin (N + 1)) :
     (U 𝔓 j).ι ⁻¹ᵁ U 𝔓 i = (U 𝔓 j).ι ⁻¹ᵁ X.basicOpen (chartRing 𝔓.toProj j (U 𝔓 j) le_rfl (ProjSpace.ratio R N j i)) := by

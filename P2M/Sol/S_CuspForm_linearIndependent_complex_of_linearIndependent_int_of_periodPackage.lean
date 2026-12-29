@@ -1,5 +1,10 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_linearIndependent_complex_of_linearIndependent_int_of_periodPackage
 set_option autoImplicit false
 

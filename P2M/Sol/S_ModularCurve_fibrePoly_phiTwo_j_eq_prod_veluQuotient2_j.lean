@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_ClassicalModularPolynomials
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_veluQuotient2_j
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_ModularCurve_ClassicalModularPolynomials
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_veluQuotient2_j
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_fibrePoly_phiTwo_j_eq_prod_veluQuotient2_j
 attribute [-instance] WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] WeierstrassCurve.veluX_empty
@@ -140,7 +145,7 @@ theorem main {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
       = C (W.b₂ + 4 * (x0 + x1 + x2)) * X ^ 2 + C (2 * W.b₄ - 4 * (x0 * x1 + x0 * x2 + x1 * x2)) * X
         + C (W.b₆ + 4 * (x0 * x1 * x2)) := by
     rw [WeierstrassCurve.Ψ₂Sq]
-    simp only [map_add, map_sub, map_mul, map_ofNat]
+    simp only [map_add, map_sub, map_mul]
     ring
   have hq0 : C (W.b₂ + 4 * (x0 + x1 + x2)) * X ^ 2 + C (2 * W.b₄ - 4 * (x0 * x1 + x0 * x2 + x1 * x2)) * X
         + C (W.b₆ + 4 * (x0 * x1 * x2)) = 0 := by
@@ -159,15 +164,15 @@ theorem main {K : Type*} [Field K] (h2 : (2 : K) ≠ 0)
       norm_num
   have hA : W.b₂ + 4 * (x0 + x1 + x2) = 0 := by
     have h := congrArg (fun q : K[X] => q.coeff 2) hq0
-    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C, coeff_zero] at h
+    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C] at h
     simpa using h
   have hB : 2 * W.b₄ - 4 * (x0 * x1 + x0 * x2 + x1 * x2) = 0 := by
     have h := congrArg (fun q : K[X] => q.coeff 1) hq0
-    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C, coeff_zero] at h
+    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C] at h
     simpa using h
   have hD : W.b₆ + 4 * (x0 * x1 * x2) = 0 := by
     have h := congrArg (fun q : K[X] => q.coeff 0) hq0
-    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C, coeff_zero] at h
+    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C] at h
     simpa using h
   have hb2 : W.b₂ = -4 * (x0 + x1 + x2) := by linear_combination hA
   have hb4 : W.b₄ = 2 * (x0 * x1 + x0 * x2 + x1 * x2) := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_forall_mem_asIdeal_iff_mem_nonunits_of_iotaFin_eq_of_iotaInf_eq
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem solution
   · rcases fi with ⟨⟩ | ⟨⟩
   rcases fi with ⟨⟩ | ⟨_⟩
   rcases fj with ⟨⟩ | ⟨_⟩
-  simp only [span_map_fst, span_map_snd] at h𝔮 h𝔯
+  simp only [span_map_snd] at h𝔮 h𝔯
 
   have h𝔮' : (IgusaScheme.fFin M ℓ).base 𝔭 = 𝔮 := h𝔮
   have h𝔯' : (IgusaScheme.fInf M ℓ).base 𝔭 = 𝔯 := h𝔯

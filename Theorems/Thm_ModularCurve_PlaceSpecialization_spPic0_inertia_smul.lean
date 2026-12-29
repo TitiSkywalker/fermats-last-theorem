@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import P2M.Util
-import P2M.Sol.S_ModularCurve_PlaceSpecialization_spPic0_inertia_smul
+module
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import P2M.Sol.S_ModularCurve_PlaceSpecialization_spPic0_inertia_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve ModularCurve
 theorem ModularCurve.PlaceSpecialization.spPic0_inertia_smul {A : ValuationSubring (AlgebraicClosure ℚ)} {ℓ N : ℕ} [Fact ℓ.Prime] [NeZero N]

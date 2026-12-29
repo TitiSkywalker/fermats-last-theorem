@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul_scale
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_mul_scale
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_forall_factorial_dvd_sInf_dominantIndices_mem_succ
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_succ_sub_eq_sInf_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_gaussOrder_sub_pred_eq_sSup_dominantIndices
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_sInf_dominantIndices_mul_and_sSup_dominantIndices_mul
 
 set_option maxHeartbeats 800000
@@ -98,12 +103,12 @@ variable {W : Type*} [CommRing W]
 
 noncomputable abbrev ij (i j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 j
 
-theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp [ij]
+theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp
 theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp [ij]
 
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext k
-  fin_cases k <;> simp [ij]
+  fin_cases k <;> simp
 
 theorem exists_coherent {I : Ideal W} [IsAdicComplete I W] (c : ℕ → ℕ → W) (π : W) (hπ : π ∈ I) :
     ∃ H : ℕ → ℕ → W, ∀ i j, H i j = c i j + π * H (i + 1) (j + 1) := by
@@ -126,13 +131,13 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   rw [hXX, MvPowerSeries.coeff_monomial_mul]
   have hle : ij 1 1 ≤ d ↔ 1 ≤ d 0 ∧ 1 ≤ d 1 := by
     constructor
-    · intro h; exact ⟨by simpa [ij] using h 0, by simpa [ij] using h 1⟩
+    · intro h; exact ⟨by simpa using h 0, by simpa [ij] using h 1⟩
     · rintro ⟨h0, h1⟩ k; fin_cases k <;> simp [ij, h0, h1]
   by_cases h : 1 ≤ d 0 ∧ 1 ≤ d 1
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -164,7 +169,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       (fun k => by
         have := hoff (i + k) (j + k)
         simpa [Nat.add_assoc] using this) 0
-    simpa using this
+    exact this
   have hGzero : G = 0 := by
     ext d; rw [eq_ij d, hG0, map_zero]
   rw [hGzero, mul_zero] at hG
@@ -190,8 +195,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       have hb0' : PowerSeries.coeff 0 b' = 0 := by simpa using hb'
       rw [hb0, hb0']
     · have h := hz (ij 0 j)
-      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true,
-        if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
+      simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
       exact sub_eq_zero.mp h
 
 end AnnulusNF
@@ -294,13 +298,13 @@ theorem annulusWeight_diag_U (e t : ℕ) (ht : t ≤ e) (i k : ℕ) :
     annulusWeight e t (ij (i + k) k) = i * t + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem annulusWeight_diag_V (e t : ℕ) (ht : t ≤ e) (j k : ℕ) :
     annulusWeight e t (ij k (j + k)) = j * (e - t) + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem min_le_v_H_U (v : AddValuation W ℕ∞) (π : W) (e t : ℕ) (ht : t ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v π)
     (F : MvPowerSeries (Fin 2) W) {H : ℕ → ℕ → W}
@@ -457,13 +461,13 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
   cases n with
   | ofNat i =>
     rw [Int.ofNat_eq_natCast, nfExponent_natCast, nfCoeff_natCast, coeff_inU_add_inV]
-    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, if_true]
+    simp only [Finsupp.single_apply, Fin.one_eq_zero_iff, if_false, if_true]
     by_cases hi : i = 0
     · subst hi; simp [hb]
     · simp [hi]
   | negSucc j =>
     rw [nfExponent_negSucc, nfCoeff_negSucc, coeff_inU_add_inV]
-    simp [Finsupp.single_apply]
+    simp
 
 theorem repGaussOrder_normalForm_eq_iInf_termOrder
     (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
@@ -506,12 +510,12 @@ theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]

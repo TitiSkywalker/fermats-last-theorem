@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_torusPt_residue_toricLift_and_torusFibre_injective
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_exists_torusPt_residue_toricLift_and_torusFibre_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

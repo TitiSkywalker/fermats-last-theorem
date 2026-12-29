@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Coalgebra_exists_finiteDimensional_le_comul_mem_span
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem lTensor_cR_assoc (ψ : Module.Dual k C) (z : C ⊗[k] C) (r : C) :
     LinearMap.lTensor C (cR ψ) (TensorProduct.assoc k C C C (z ⊗ₜ[k] r)) = ψ r • z := by
   induction z using TensorProduct.induction_on with
   | zero => simp
-  | tmul p q => simp [TensorProduct.smul_tmul', TensorProduct.tmul_smul]
+  | tmul p q => simp [TensorProduct.tmul_smul]
   | add z₁ z₂ h₁ h₂ => simp only [TensorProduct.add_tmul, map_add, h₁, h₂, smul_add]
 
 theorem rTensor_cL_assoc_symm (φ : Module.Dual k C) (p : C) (z : C ⊗[k] C) :
@@ -219,7 +225,7 @@ theorem solution
     rw [hdag] at h2
     simp only [map_sum] at h2
     simp only [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, lTensor_cR_assoc, hψ, ite_smul, one_smul,
-      zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h2
+      zero_smul, Finset.sum_ite_eq, Finset.mem_univ] at h2
     exact h2
   let N : Submodule k C := Submodule.span k (Set.range a')
   have hNK : N ≤ K := Submodule.span_le.mpr (by rintro _ ⟨l, rfl⟩; exact ha'K l)

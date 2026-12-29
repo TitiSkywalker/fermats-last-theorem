@@ -1,8 +1,13 @@
-import Definitions.Def_EllipticCurve_FrobeniusEndo
-import Mathlib.LinearAlgebra.Determinant
-import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_charEqOnPoints
-import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_one_one
-import P2M.Util
+module
+public import Definitions.Def_EllipticCurve_FrobeniusEndo
+public import Mathlib.LinearAlgebra.Determinant
+public import Theorems.Thm_FrobeniusEndo_trace_det_frob_of_line_of_charEqOnPoints
+public import Theorems.Thm_FrobeniusEndo_kerDeg_frobEnd_one_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusEndo_galoisTrace_frob_eq_of_line_of_charEqOnPoints
 
 p2m_open "WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point FrobeniusEndo P2MW.S_FrobeniusEndo_galoisTrace_frob_eq_of_line_of_charEqOnPoints.FrobeniusEndo"

@@ -1,21 +1,24 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_exists_pointEval
-import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smoothOfRelativeDimension_one
-import Theorems.Thm_WeierstrassProjModel_kw_hgi_geometricallyIntegral_of_baseChangeIso
-import Theorems.Thm_WeierstrassProjModel_projModel_pullback_iso_baseChange
-import Theorems.Thm_WeierstrassProjModel_chartEval_equation_and_apply_self_eq_one
-import Theorems.Thm_WeierstrassProjModel_kw_ev_genericPoint_zChart_factor
-import Mathlib.AlgebraicGeometry.FunctionField
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_exists_pointEval
+public import Theorems.Thm_WeierstrassProjModel_projModelStrCR_smoothOfRelativeDimension_one
+public import Theorems.Thm_WeierstrassProjModel_kw_hgi_geometricallyIntegral_of_baseChangeIso
+public import Theorems.Thm_WeierstrassProjModel_projModel_pullback_iso_baseChange
+public import Theorems.Thm_WeierstrassProjModel_chartEval_equation_and_apply_self_eq_one
+public import Theorems.Thm_WeierstrassProjModel_kw_ev_genericPoint_zChart_factor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_ev_genericPoint_chartFactor_pointClass_ne_zero
 
 set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -75,7 +78,7 @@ theorem solution [IsDomain R] [IsNoetherianRing R] [W.IsElliptic] :
   have h2 : kw_lrApt_chartEval W (projModelCR W.toProjective).functionField 2 ψ 2
       = (0 : (projModelCR W.toProjective).functionField) := by
     have hc := congrFun hu 2
-    simp only [Pi.smul_apply] at hc
+    simp only at hc
 
     exact hc.symm.trans (smul_zero u)
   exact one_ne_zero (h1.symm.trans h2)

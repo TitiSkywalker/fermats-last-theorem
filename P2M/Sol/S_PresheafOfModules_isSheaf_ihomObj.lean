@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PresheafOfModules_isSheaf_ihomObj
 
 set_option autoImplicit false

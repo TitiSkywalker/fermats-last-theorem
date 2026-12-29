@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ClassFunction_Induced
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ClassFunction_Induced
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ClassFunction_exists_trace_eq_sum_induced_linearCharacter_of_normal_comm_of_pow_prime_pow_mem
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem lsum_cons (e : Entry K) (l : List (Entry K)) : lsum (e :: l) = val e + l
   funext g; simp [lsum]
 
 theorem lsum_append (l₁ l₂ : List (Entry K)) : lsum (l₁ ++ l₂) = lsum l₁ + lsum l₂ := by
-  funext g; simp [lsum, List.sum_append]
+  funext g; simp [lsum]
 
 theorem lsum_replicate (n : ℕ) (e : Entry K) (g : K) :
     lsum (List.replicate n e) g = (n : ℂ) * val e g := by
@@ -70,7 +76,7 @@ theorem extChar_lift (H : Subgroup K) (e : Entry H) (g : K) (hg : g ∈ e.1.map 
   obtain ⟨z, hz, rfl⟩ := hg
   simp only [Subgroup.coe_subtype]
   rw [dif_pos z.2]
-  have hz' : (⟨(z : K), z.2⟩ : H) ∈ e.1 := by simpa using hz
+  have hz' : (⟨(z : K), z.2⟩ : H) ∈ e.1 := hz
   have hmem : (z : K) ∈ (lift H e).1 := ⟨z, hz, rfl⟩
   simp only [extChar, dif_pos hz', dif_pos hmem, lift_snd_apply]
   congr 2
@@ -285,7 +291,7 @@ theorem trace_restrict_conj (k g : K) (χ : A → ℂ)
     intro v
     apply Subtype.ext
     rw [LinearEquiv.conj_apply]
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, LinearMap.restrict_apply,
+    simp only [LinearEquiv.coe_coe, Function.comp_apply, LinearMap.restrict_apply,
       wtEquiv_apply]
     change σ g v = σ k (σ (k⁻¹ * g * k) (((wtEquiv σ A k χ).symm v : wt σ A χ) : W))
     rw [wtEquiv_symm_apply, ← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul]
@@ -554,7 +560,7 @@ theorem monomial_of_comm (hab : ∀ x y : K, σ x * σ y = σ y * σ x) : Monomi
     refine Finset.sum_congr rfl fun χ hχ => ?_
     have hres : (σ g).restrict (hf χ) = χ ⟨g, Subgroup.mem_top g⟩ • LinearMap.id := by
       apply LinearMap.ext; intro v; apply Subtype.ext
-      simp only [LinearMap.restrict_apply, LinearMap.smul_apply, LinearMap.id_apply,
+      simp only [LinearMap.restrict_apply, LinearMap.id_apply,
         Submodule.coe_smul]
       exact (mem_wt σ T χ v).1 v.2 ⟨g, Subgroup.mem_top g⟩
     rw [hres, map_smul, LinearMap.trace_id, smul_eq_mul]
@@ -680,7 +686,7 @@ theorem engine {p : ℕ} (hp : p.Prime) : ∀ (m : ℕ) (K : Type) [Group K] [Fi
     have hf : ∀ k, ((f k : (W →ₗ[ℂ] W)ˣ) : W →ₗ[ℂ] W) = σ k := fun k => rfl
     obtain ⟨B, hBn, hAB, hBcomm, b₀, hb₀, k₀, hbk⟩ := exists_normal_comm_not_central hp A hpow f
       (fun a ha b hb => Units.ext (by
-        simp only [Units.val_mul, hf, ← map_mul, hAcomm a ha b hb]))
+        simp only [Units.val_mul, ← map_mul, hAcomm a ha b hb]))
       ⟨x, y, fun h => hxy (by simpa [hf] using congrArg Units.val h)⟩
     haveI := hBn
     have hcommB : ∀ a b : B, σ a * σ b = σ b * σ a := fun a b => by

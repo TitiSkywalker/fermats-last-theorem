@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PrimCosetReps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_card_primCosetReps_eq_dedekindPsi
 
 set_option maxHeartbeats 3200000
@@ -162,7 +168,7 @@ theorem G_apply (n : ℕ) : G n = ∑ x ∈ n.divisorsAntidiagonal, h x := rfl
 theorem isMultiplicative_G : G.IsMultiplicative := by
   refine ⟨?_, ?_⟩
   · rw [G_apply]
-    simp [h, Nat.divisorsAntidiagonal_one]
+    simp [h]
   · intro m n hmn
     rw [G_apply, G_apply, G_apply]
     exact sum_divisorsAntidiagonal_mul_of_coprime h_mul hmn
@@ -233,7 +239,7 @@ theorem isMultiplicative_sqf : sqf.IsMultiplicative := by
   intro m n hmn
   simp only [sqf_apply]
   by_cases hm : Squarefree m <;> by_cases hn : Squarefree n <;>
-    simp [hm, hn, Nat.squarefree_mul hmn]
+    simp [hn, Nat.squarefree_mul hmn]
 
 def Psi : ArithmeticFunction ℕ := sqf * ArithmeticFunction.id
 

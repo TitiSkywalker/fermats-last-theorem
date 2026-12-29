@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_section_comp_eq_of_etale_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem affine_case {R : Type u} [CommRing R] [HenselianLocalRing R] {B : CommRi
   have hcomp' : ∀ r : R, χ.hom (ψ₀.hom r) = IsLocalRing.residue R r := by
     intro r
     have := congrArg (fun k : CommRingCat.of R ⟶ CommRingCat.of (IsLocalRing.ResidueField R) => k.hom r) hcomp
-    simpa using this
+    exact this
   let φ : B →ₐ[R] IsLocalRing.ResidueField R :=
     { χ.hom with commutes' := fun r => hcomp' r }
   obtain ⟨σ, hσ⟩ := HenselianLocalRing.exists_algHom_lift_of_etale (R := R) B φ

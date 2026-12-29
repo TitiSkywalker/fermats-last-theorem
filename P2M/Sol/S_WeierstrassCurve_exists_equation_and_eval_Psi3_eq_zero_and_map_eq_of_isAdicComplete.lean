@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_exists_mul_Psi3_add_mul_derivative_Psi3
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_exists_mul_Psi3_add_mul_derivative_Psi3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_equation_and_eval_Psi3_eq_zero_and_map_eq_of_isAdicComplete
 
 set_option autoImplicit false
@@ -133,7 +138,7 @@ theorem eval_derivative_yPoly (x y : R) :
     (yPoly W x).derivative.eval y = 2 * y + W.a₁ * x + W.a₃ := by
   simp only [yPoly, derivative_sub, derivative_add, derivative_X_pow, derivative_mul,
     derivative_C, derivative_X, eval_add, eval_mul, eval_pow, eval_X, eval_C,
-    zero_mul, mul_one, zero_add, sub_zero, Nat.cast_ofNat]
+    zero_mul, mul_one, zero_add, sub_zero]
   ring
 
 theorem map_yPoly {S : Type*} [CommRing S] (ρ : R →+* S) (x : R) :
@@ -172,7 +177,7 @@ theorem main {R S : Type*} [CommRing R] [CommRing S] (ρ : R →+* S) (hρ : Fun
 
   have hF : (monicPsi3 W u).Monic := monic_monicPsi3 W hu
   have hFmap : (monicPsi3 W u).map ρ = monicPsi3 (W.map ρ) (Units.map (ρ : R →* S) u) := by
-    simp [monicPsi3, Polynomial.map_mul, map_C, map_Ψ₃, Units.coe_map_inv]
+    simp [monicPsi3, Polynomial.map_mul, map_Ψ₃, Units.coe_map_inv]
   have hF₀ : ((monicPsi3 W u).map ρ).eval x₀ = 0 := by
     rw [hFmap, eval_monicPsi3, hx₀, mul_zero]
   have hF₀' : IsUnit (((monicPsi3 W u).map ρ).derivative.eval x₀) := by

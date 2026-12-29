@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_CuspForm_exists_gamma0_apply_eq_eta_mul_pow_twentyfour
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_CuspForm_exists_gamma0_apply_eq_eta_mul_pow_twentyfour
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false
@@ -120,7 +125,7 @@ lemma Fc_neg_inv (a' b' c' : ℕ) (z : ℂ) (hz : 0 < z.im) :
   ring
 
 lemma coe_S_smul (z : ℍ) : ((ModularGroup.S • z : ℍ) : ℂ) = -((z : ℂ))⁻¹ := by
-  rw [UpperHalfPlane.modular_S_smul]; simp [inv_neg]
+  rw [UpperHalfPlane.modular_S_smul]; simp
 
 lemma denom_SL (γ : SL(2, ℤ)) (z : ℍ) :
     UpperHalfPlane.denom (Matrix.SpecialLinearGroup.toGL ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)) γ)) (z : ℂ) =
@@ -129,7 +134,7 @@ lemma denom_SL (γ : SL(2, ℤ)) (z : ℍ) :
 
 lemma denom_S (z : ℍ) :
     UpperHalfPlane.denom (Matrix.SpecialLinearGroup.toGL ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)) ModularGroup.S)) (z : ℂ) = z := by
-  rw [denom_SL]; simp [ModularGroup.coe_S]
+  rw [denom_SL]; simp
 
 lemma denom_T_zpow (n : ℤ) (z : ℍ) :
     UpperHalfPlane.denom (Matrix.SpecialLinearGroup.toGL ((Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ)) (ModularGroup.T ^ n))) (z : ℂ) = 1 := by
@@ -177,11 +182,11 @@ lemma coe_R_zpow (n : ℤ) : ((R ^ n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
   | zero => simp [Matrix.one_fin_two]
   | succ n ih =>
     rw [zpow_add_one, Matrix.SpecialLinearGroup.coe_mul, ih, coe_R]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
   | pred n ih =>
     rw [zpow_sub_one, Matrix.SpecialLinearGroup.coe_mul, ih, Matrix.SpecialLinearGroup.coe_inv, coe_R]
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two_of] <;> ring
+      simp [Matrix.mul_apply, Matrix.adjugate_fin_two_of] <;> ring
 
 lemma mul_T_zpow_apply (A : SL(2, ℤ)) (n : ℤ) :
     (A * ModularGroup.T ^ n) 1 0 = A 1 0 ∧ (A * ModularGroup.T ^ n) 1 1 = A 1 0 * n + A 1 1 ∧
@@ -341,12 +346,12 @@ lemma F_slash_neg_one (a b c : ℕ) (k : ℤ) (hk : Even k) :
   have h1 : ((-1 : SL(2, ℤ)) • z) = z := by
     apply UpperHalfPlane.ext
     rw [UpperHalfPlane.specialLinearGroup_apply]
-    simp [Matrix.SpecialLinearGroup.coe_neg]
+    simp
     try ring
   have h10 : ((-1 : SL(2, ℤ)) 1 0 : ℤ) = 0 := by
-    simp [Matrix.SpecialLinearGroup.coe_neg]
+    simp
   have h11 : ((-1 : SL(2, ℤ)) 1 1 : ℤ) = -1 := by
-    simp [Matrix.SpecialLinearGroup.coe_neg]
+    simp
   rw [h1, h10, h11]
   push_cast
   rw [zero_mul, zero_add, (Even.neg hk).neg_one_zpow, mul_one]
@@ -357,7 +362,7 @@ lemma F_slash_R (a' b' c' : ℕ) (h₂ : 24 ∣ 4 * (2 * a') + 2 * (2 * b') + 2 
     ext i j
     rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
       ModularGroup.coe_T_zpow, ModularGroup.coe_S, coe_R]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.adjugate_fin_two_of]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   rw [hR, SlashAction.slash_mul, SlashAction.slash_mul, F_slash_S_slash_T _ _ _ h₂, ← SlashAction.slash_mul,
     mul_inv_cancel, SlashAction.slash_one]
 
@@ -372,7 +377,7 @@ lemma slash_eq_of_generators {f : ℍ → ℂ} {k : ℤ} (hT : f ∣[k] ModularG
   have hgen : ∀ γ ∈ Subgroup.closure genGL, f ∣[k] γ = f := by
     rw [SlashInvariantForm.slash_action_generators (rfl : Subgroup.closure genGL = Subgroup.closure genGL)]
     rintro _ ⟨g, hg, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+    simp only [Set.mem_insert_iff] at hg
     rcases hg with rfl | rfl | rfl
     · exact hT
     · exact hR
@@ -389,8 +394,8 @@ lemma F_mdifferentiable (a b c : ℕ) :
     intro z hz
     apply DifferentiableAt.differentiableWithinAt
     have hz' : 0 < z.im := hz
-    have h2 : 0 < (2 * z).im := by simp [Complex.mul_im]; positivity
-    have h4 : 0 < (4 * z).im := by simp [Complex.mul_im]; positivity
+    have h2 : 0 < (2 * z).im := by simp; positivity
+    have h4 : 0 < (4 * z).im := by simp; positivity
     unfold Fc
     refine ((ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet hz').pow _ |>.mul
       (((ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet h2).comp z
@@ -399,7 +404,7 @@ lemma F_mdifferentiable (a b c : ℕ) :
         (differentiableAt_id.const_mul _)).pow _)
   refine hFc.congr fun z hz => ?_
   have hz' : 0 < z.im := hz
-  simp [F, Function.comp, UpperHalfPlane.ofComplex_apply_of_im_pos hz']
+  simp [F, UpperHalfPlane.ofComplex_apply_of_im_pos hz']
 
 end EtaGamma0Four
 p2m_reactivate "P2MW.S_CuspForm_exists_gamma0_four_apply_eq_eta_pow_mul.EtaGamma0Four"
@@ -469,10 +474,10 @@ lemma F_isZeroAt (α β γ : ℕ) (hE : 0 < α + β + γ)
   intro g hg
   have hz₁ : UpperHalfPlane.IsZeroAtImInfty ((⇑g₁) ∣[(12 : ℤ)] g) := by
     have := g₁.zero_at_cusps' (hc.mono (GammaGL_le (one_dvd 4))) g hg
-    simpa using this
+    exact this
   have hz₂ : UpperHalfPlane.IsZeroAtImInfty ((⇑g₂) ∣[(12 : ℤ)] g) := by
     have := g₂.zero_at_cusps' (hc.mono (GammaGL_le (by norm_num : 2 ∣ 4))) g hg
-    simpa using this
+    exact this
   have hz₄ : UpperHalfPlane.IsZeroAtImInfty ((⇑g₄) ∣[(12 : ℤ)] g) := by
     have := g₄.zero_at_cusps' hc g hg
     simpa using this
@@ -559,7 +564,7 @@ theorem solution (a b c : ℕ) (h0 : 0 < a + b + c)
             holo' := F_mdifferentiable _ _ _
             zero_at_cusps' := ?_ }, fun z => ?_⟩
   · intro c hc
-    have := F_isZeroAt α β γ hE g₁ (by simpa using hg₁) g₂ hg₂ g₄ hg₄ hc
+    have := F_isZeroAt α β γ hE g₁ (hg₁) g₂ hg₂ g₄ hg₄ hc
     rw [← e1, ← e2, ← e3]
     convert this using 2
     ring

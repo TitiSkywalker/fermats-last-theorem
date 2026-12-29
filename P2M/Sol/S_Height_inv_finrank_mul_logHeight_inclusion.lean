@@ -1,8 +1,143 @@
-import Mathlib.NumberTheory.Height.NumberField
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.RingTheory.Ideal.Norm.RelNorm
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import P2M.Util
+module
+public import Mathlib.NumberTheory.Height.NumberField
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.RingTheory.Ideal.Norm.RelNorm
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import P2M.Util
+import all Aesop.Tree.Data
+import all Mathlib.Algebra.Algebra.Defs
+import all Mathlib.Algebra.Algebra.NonUnitalSubalgebra
+import all Mathlib.Algebra.Algebra.Subalgebra.Basic
+import all Mathlib.Algebra.Colimit.Ring
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Field.Defs
+import all Mathlib.Algebra.Field.Subfield.Basic
+import all Mathlib.Algebra.Field.TransferInstance
+import all Mathlib.Algebra.Field.ULift
+import all Mathlib.Algebra.Group.Defs
+import all Mathlib.Algebra.Group.Subgroup.Basic
+import all Mathlib.Algebra.Group.Subgroup.Map
+import all Mathlib.Algebra.Group.Submonoid.Operations
+import all Mathlib.Algebra.Group.Subsemigroup.Operations
+import all Mathlib.Algebra.Lie.Ideal
+import all Mathlib.Algebra.Lie.Subalgebra
+import all Mathlib.Algebra.Lie.Submodule
+import all Mathlib.Algebra.Module.Submodule.Map
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.Module.ZLattice.Basic
+import all Mathlib.Algebra.MvPolynomial.Comap
+import all Mathlib.Algebra.Order.Archimedean.Basic
+import all Mathlib.Algebra.Order.CauSeq.Completion
+import all Mathlib.Algebra.Ring.Subring.Basic
+import all Mathlib.Algebra.Ring.Subsemiring.Basic
+import all Mathlib.Algebra.Star.NonUnitalSubalgebra
+import all Mathlib.Algebra.Star.Subalgebra
+import all Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+import all Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
+import all Mathlib.AlgebraicGeometry.StructureSheaf
+import all Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import all Mathlib.Analysis.Convex.Cone.Basic
+import all Mathlib.Analysis.InnerProductSpace.Orthogonal
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.CategoryTheory.Endofunctor.Algebra
+import all Mathlib.CategoryTheory.GradedObject
+import all Mathlib.CategoryTheory.Groupoid.Subgroupoid
+import all Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
+import all Mathlib.CategoryTheory.Limits.Shapes.Terminal
+import all Mathlib.CategoryTheory.Monad.Algebra
+import all Mathlib.CategoryTheory.Monoidal.Free.Basic
+import all Mathlib.CategoryTheory.Monoidal.Mod
+import all Mathlib.CategoryTheory.Pi.Basic
+import all Mathlib.CategoryTheory.Sites.Point.Comap
+import all Mathlib.CategoryTheory.Sites.Precoverage
+import all Mathlib.CategoryTheory.Subfunctor.SubmonoidFunctor
+import all Mathlib.Combinatorics.Matroid.Map
+import all Mathlib.Combinatorics.SimpleGraph.Acyclic
+import all Mathlib.Combinatorics.SimpleGraph.Clique
+import all Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
+import all Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite
+import all Mathlib.Combinatorics.SimpleGraph.Maps
+import all Mathlib.Combinatorics.SimpleGraph.Subgraph
+import all Mathlib.Computability.DFA
+import all Mathlib.Computability.Primrec.Basic
+import all Mathlib.Computability.RE
+import all Mathlib.Data.Analysis.Filter
+import all Mathlib.Data.Multiset.Fintype
+import all Mathlib.Data.Num.Bitwise
+import all Mathlib.Data.Setoid.Basic
+import all Mathlib.FieldTheory.IntermediateField.Basic
+import all Mathlib.FieldTheory.SplittingField.Construction
+import all Mathlib.Geometry.Convex.Cone.Basic
+import all Mathlib.Geometry.Convex.Cone.Face.Basic
+import all Mathlib.Geometry.Convex.Cone.Pointed
+import all Mathlib.Geometry.Manifold.Bordism
+import all Mathlib.Geometry.Manifold.IsManifold.Basic
+import all Mathlib.GroupTheory.Congruence.Defs
+import all Mathlib.GroupTheory.FiniteIndexNormalSubgroup
+import all Mathlib.GroupTheory.FinitelyPresentedGroup
+import all Mathlib.GroupTheory.FreeGroup.Reduce
+import all Mathlib.GroupTheory.IsSubnormal
+import all Mathlib.GroupTheory.MonoidLocalization.Basic
+import all Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+import all Mathlib.LinearAlgebra.BilinearForm.Hom
+import all Mathlib.LinearAlgebra.Dimension.Finrank
+import all Mathlib.LinearAlgebra.SModEq.Basic
+import all Mathlib.Logic.Relation
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import all Mathlib.MeasureTheory.Group.Measure
+import all Mathlib.MeasureTheory.MeasurableSpace.Basic
+import all Mathlib.MeasureTheory.MeasurableSpace.Constructions
+import all Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
+import all Mathlib.MeasureTheory.Measure.Comap
+import all Mathlib.MeasureTheory.Measure.FiniteMeasure
+import all Mathlib.MeasureTheory.Measure.OpenPos
+import all Mathlib.MeasureTheory.Measure.Regular
+import all Mathlib.MeasureTheory.OuterMeasure.Operations
+import all Mathlib.MeasureTheory.PiSystem
+import all Mathlib.ModelTheory.Algebra.Field.Basic
+import all Mathlib.ModelTheory.Complexity
+import all Mathlib.ModelTheory.Equivalence
+import all Mathlib.ModelTheory.Substructures
+import all Mathlib.ModelTheory.Syntax
+import all Mathlib.NumberTheory.NumberField.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+import all Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification
+import all Mathlib.Order.BooleanSubalgebra
+import all Mathlib.Order.CompleteSublattice
+import all Mathlib.Order.Filter.Bases.Basic
+import all Mathlib.Order.Filter.Defs
+import all Mathlib.Order.Filter.Map
+import all Mathlib.Order.Filter.Ultrafilter.Defs
+import all Mathlib.Order.RelSeries
+import all Mathlib.Order.Sublattice
+import all Mathlib.Order.Types.Defs
+import all Mathlib.Probability.Kernel.Composition.MapComap
+import all Mathlib.RingTheory.Congruence.Defs
+import all Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+import all Mathlib.RingTheory.GradedAlgebra.Homogeneous.Maps
+import all Mathlib.RingTheory.Ideal.IsPrimary
+import all Mathlib.RingTheory.Ideal.Maps
+import all Mathlib.RingTheory.Ideal.Quotient.Basic
+import all Mathlib.RingTheory.LittleWedderburn
+import all Mathlib.RingTheory.LocalRing.ResidueField.Defs
+import all Mathlib.RingTheory.Localization.Basic
+import all Mathlib.RingTheory.Localization.Defs
+import all Mathlib.RingTheory.Localization.FractionRing
+import all Mathlib.RingTheory.NonUnitalSubring.Basic
+import all Mathlib.RingTheory.NonUnitalSubsemiring.Basic
+import all Mathlib.RingTheory.Spectrum.Prime.RingHom
+import all Mathlib.RingTheory.TwoSidedIdeal.Operations
+import all Mathlib.RingTheory.Valuation.Basic
+import all Mathlib.RingTheory.Valuation.ValuationSubring
+import all Mathlib.SetTheory.Ordinal.Basic
+import all Mathlib.SetTheory.ZFC.PSet
+import all Mathlib.Algebra.FiniteSupport.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Height_inv_finrank_mul_logHeight_inclusion
 
 open Height NumberField
@@ -304,7 +439,7 @@ private lemma mwabs_core [Algebra K L] {ι : Type*} [Finite ι] (x : ι → K) :
   · have hx' : (fun i => algebraMap K L (x i)) ≠ 0 := by
       obtain ⟨j, hj⟩ := Function.ne_iff.mp hx
       refine Function.ne_iff.mpr ⟨j, fun hcontra => hj ?_⟩
-      have : algebraMap K L (x j) = 0 := by simpa using hcontra
+      have : algebraMap K L (x j) = 0 := hcontra
       exact (map_eq_zero (algebraMap K L)).mp this
     rw [NumberField.mulHeight_eq hx', NumberField.mulHeight_eq hx, mul_pow,
       mwabs_arch x, mwabs_finprod_finitePlace hx]

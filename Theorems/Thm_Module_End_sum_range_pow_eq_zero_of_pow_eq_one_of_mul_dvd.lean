@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_End_sum_range_pow_eq_zero_of_pow_eq_one_of_mul_dvd
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_End_sum_range_pow_eq_zero_of_pow_eq_one_of_mul_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem Module.End.sum_range_pow_eq_zero_of_pow_eq_one_of_mul_dvd {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]

@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_PDivisibleGroup_Points
-import Definitions.Def_PDivisibleGroup_Dimension
-import Definitions.Def_PadicAlgCl_RingOfIntegers
-import P2M.Util
-import P2M.Sol.S_Algebra_associated_discr_norm_jacobianDet_of_square_presentation
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_PDivisibleGroup_Points
+public import Definitions.Def_PDivisibleGroup_Dimension
+public import Definitions.Def_PadicAlgCl_RingOfIntegers
+public import P2M.Util
+public import P2M.Sol.S_Algebra_associated_discr_norm_jacobianDet_of_square_presentation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

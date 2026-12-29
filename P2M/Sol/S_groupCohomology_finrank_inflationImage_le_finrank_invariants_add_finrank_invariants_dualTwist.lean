@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocallyConstantClasses
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_GroupCohomology_TateTwist
-import Theorems.Thm_groupCohomology_inflationImage_eq_inflationImage_of_forall_pow_mem
-import Theorems.Thm_groupCohomology_finrank_invariants_dualTwist_eq_finrank_ker_coinvariants_sub_smul
-import Theorems.Thm_groupCohomology_finrank_ker_frobeniusOnCoinvariants_le_finrank_ker_of_model
-import Theorems.Thm_groupCohomology_finrank_inflationImage_eq_finrank_H1_quotientToInvariants
-import Theorems.Thm_groupCohomology_finrank_H1_le_finrank_invariants_add_finrank_ker_of_cyclic_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocallyConstantClasses
+public import Definitions.Def_GroupCohomology_Selmer
+public import Definitions.Def_GroupCohomology_TateTwist
+public import Theorems.Thm_groupCohomology_inflationImage_eq_inflationImage_of_forall_pow_mem
+public import Theorems.Thm_groupCohomology_finrank_invariants_dualTwist_eq_finrank_ker_coinvariants_sub_smul
+public import Theorems.Thm_groupCohomology_finrank_ker_frobeniusOnCoinvariants_le_finrank_ker_of_model
+public import Theorems.Thm_groupCohomology_finrank_inflationImage_eq_finrank_H1_quotientToInvariants
+public import Theorems.Thm_groupCohomology_finrank_H1_le_finrank_invariants_add_finrank_ker_of_cyclic_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_inflationImage_le_finrank_invariants_add_finrank_invariants_dualTwist
 
 set_option autoImplicit false
@@ -151,7 +156,7 @@ theorem solution
     obtain ⟨a, ha⟩ := htame _ hconj
     have heq : g * t * g⁻¹ = t ^ a * ((t ^ a)⁻¹ * (g * t * g⁻¹)) := by group
     have : M.ρ g ((M.ρ t - 1) z) = M.ρ (g * t * g⁻¹) (M.ρ g z) - M.ρ g z := by
-      simp only [LinearMap.sub_apply, Module.End.one_apply, map_sub, map_mul, Module.End.mul_apply]
+      simp only [LinearMap.sub_apply, map_sub, map_mul, Module.End.mul_apply]
       rw [← Module.End.mul_apply (M.ρ g⁻¹), ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
     rw [this, heq]
     exact hmem_tw a _ ha _

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_eq_one_or_eq_neg_one_of_mem_Gamma1_of_smul_eq
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem sq_trace_lt_four_or_eq_of_smul_eq (γ : SL(2, ℤ)) (τ : ℍ) (hτ : γ
 
   set g : GL (Fin 2) ℝ := Matrix.SpecialLinearGroup.mapGL ℝ γ with hg
   have hgij : ∀ i j, g i j = ((γ i j : ℤ) : ℝ) := fun i j => by
-    simp [hg, Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.toGL]
+    simp [hg, Matrix.SpecialLinearGroup.toGL]
   have hfix : g • τ = τ := hτ
   have hdet : g.val.det = 1 := by
     rw [Matrix.det_fin_two]

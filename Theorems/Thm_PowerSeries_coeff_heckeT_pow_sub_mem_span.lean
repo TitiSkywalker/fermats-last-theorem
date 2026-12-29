@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import P2M.Util
-import P2M.Sol.S_PowerSeries_coeff_heckeT_pow_sub_mem_span
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import P2M.Util
+public import P2M.Sol.S_PowerSeries_coeff_heckeT_pow_sub_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem PowerSeries.coeff_heckeT_pow_sub_mem_span (p : ℕ) [Fact p.Prime] {N : ℕ}

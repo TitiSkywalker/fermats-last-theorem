@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_iteratedFDeriv_smul_comp_apply_append_inl_inr
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem base (φ : ℝ → ℝ) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (A : E �
     simp [inl]
   calc iteratedFDeriv ℝ j P (e, ρ) (fun i => ((u i, 0) : E × ℝ))
       = (iteratedFDeriv ℝ j P (inl e + ((0 : E), ρ))).compContinuousLinearMap (fun _ => inl) u := by
-        simp [inl, ContinuousMultilinearMap.compContinuousLinearMap_apply]
+        simp [inl]
     _ = (iteratedFDeriv ℝ j (fun p : E × ℝ => P (p + ((0 : E), ρ))) (inl e)).compContinuousLinearMap (fun _ => inl) u := by
         rw [iteratedFDeriv_comp_add_right]
     _ = iteratedFDeriv ℝ j ((fun p : E × ℝ => P (p + ((0 : E), ρ))) ∘ inl) e u := by
@@ -114,5 +120,4 @@ theorem solution
     (j l : ℕ) (e : E) (ρ : ℝ) (u : Fin j → E) :
     iteratedFDeriv ℝ (j + l) (fun p : E × ℝ => φ p.2 • A p.1) (e, ρ)
         (Fin.append (fun i => ((u i, 0) : E × ℝ)) (fun _ : Fin l => ((0, 1) : E × ℝ))) =
-      iteratedDeriv l φ ρ • iteratedFDeriv ℝ j A e u := by
-  exact LeibSep.main φ hφ A hA j l e ρ u
+      iteratedDeriv l φ ρ • iteratedFDeriv ℝ j A e u := LeibSep.main φ hφ A hA j l e ρ u

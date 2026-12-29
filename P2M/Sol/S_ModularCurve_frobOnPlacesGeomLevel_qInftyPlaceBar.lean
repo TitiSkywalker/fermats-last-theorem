@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_QAdicPlace
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+public import Definitions.Def_ModularCurve_QAdicPlace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_frobOnPlacesGeomLevel_qInftyPlaceBar
 
 set_option autoImplicit false
@@ -535,7 +540,7 @@ private theorem coe_mem_primeCoeff_of_mem_closure {a : modularFunctionFieldC k N
     (a : LaurentSeries k) ∈ primeCoeff k (ℓ := ℓ) := by
   induction ha using Subring.closure_induction with
   | mem x hx =>
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl
     · exact jqModC_mem_primeCoeff k
     · exact jqNModC_mem_primeCoeff k N

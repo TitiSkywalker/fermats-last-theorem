@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_mul_mem_lSpace_nsmul_succ_and_reflects_of_poleDivisor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_flagAdaptedBasisAt_lSpace_nsmul_poleDivisor_succ
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem solution
   have hD0 : 0 ≤ D := fun v => by simp [hD v]
   have hmono : ∀ {a b : ℕ}, a ≤ b → (LSpace (a • D) : Submodule K F) ≤ LSpace (b • D) := by
     intro a b hab; refine lSpace_mono ?_
-    intro v; simpa using nsmul_le_nsmul_left (hD0 v) hab
+    intro v; exact nsmul_le_nsmul_left (hD0 v) hab
   have hxne : x ≠ 0 := fun h => hx (h ▸ isAlgebraic_zero)
   set φ : F →ₗ[K] F := LinearMap.mulLeft K x with hφdef
   have hφinj : Function.Injective φ := fun a b h =>
@@ -83,7 +88,7 @@ theorem solution
       invFun := fun q => ⟨(q.1, (q.2 : ℕ)), by
         change (q.2 : ℕ) + e q.1 ≤ N; have h := q.2.isLt; omega⟩
       left_inv := fun p => rfl, right_inv := fun q => rfl }
-    simp [Fintype.card_congr eqv, Fintype.card_sigma]
+    simp [Fintype.card_congr eqv]
   have hstep : ∀ N, (∀ σ, e σ ≤ N) →
       Fintype.card {p : Fin d' × ℕ // p.2 + e p.1 ≤ N + 1}
         = Fintype.card {p : Fin d' × ℕ // p.2 + e p.1 ≤ N} + d' := by
@@ -240,7 +245,7 @@ theorem solution
     have hv2 : (⟨v, hv⟩ : ↥V) ∈ W' ⊔ C := hC.sup_eq_top ▸ Submodule.mem_top
     rw [Submodule.mem_sup] at hv2; obtain ⟨w, hwW, c, hcC, hwc⟩ := hv2
     have hvw : v = (w : F) + (c : F) := by
-      have := congrArg Subtype.val hwc; simpa using this.symm
+      have := congrArg Subtype.val hwc; exact this.symm
     rw [hvw]; refine Submodule.add_mem _ ?_ ?_
     · have hw1 : (w : F) ∈ W := hwW
       rw [← hspanOldW] at hw1
@@ -257,7 +262,7 @@ theorem solution
       rintro u ⟨i, rfl⟩
       exact Submodule.subset_span ⟨Fin.natAdd d' i, 0,
         by simp only [e', Fin.append_right]; omega,
-        by simp only [y', Fin.append_right, z, Function.comp_apply, pow_zero, one_mul]; rfl⟩
+        by simp only [y', Fin.append_right, Function.comp_apply, pow_zero, one_mul]; rfl⟩
 
   have hnewMemV : ∀ p : {p : Fin (d'+k) × ℕ // p.2 + e' p.1 ≤ M₁+1}, x^p.val.2*y' p.val.1 ∈ V := by
     rintro ⟨⟨σ,j⟩,hp⟩; dsimp only
@@ -284,7 +289,7 @@ theorem solution
       invFun := fun q => ⟨(q.1,(q.2:ℕ)), by
         change (q.2:ℕ)+e' q.1≤M; have h:=q.2.isLt; omega⟩
       left_inv := fun p => rfl, right_inv := fun q => rfl }
-    simp [Fintype.card_congr eqv, Fintype.card_sigma]
+    simp [Fintype.card_congr eqv]
   have hnewCardV : Fintype.card {p : Fin (d'+k) × ℕ // p.2 + e' p.1 ≤ M₁+1} = Module.finrank K ↥V := by
     rw [hnewcard (M₁+1), Fin.sum_univ_add]
     simp only [e', Fin.append_left, Fin.append_right]
@@ -327,7 +332,7 @@ theorem solution
           · rfl
         right_inv := fun p => by
           apply Subtype.ext; apply Prod.ext
-          · simp [Fin.ext_iff]
+          · simp
           · rfl }
       have heqf : (fun p : {p : Fin (d'+k) × ℕ // p.2 + e' p.1 ≤ M} => x^p.val.2*y' p.val.1)
           = (fun q : {p : Fin d' × ℕ // p.2 + e p.1 ≤ M} => x^q.val.2*y q.val.1) ∘ ι.symm := by

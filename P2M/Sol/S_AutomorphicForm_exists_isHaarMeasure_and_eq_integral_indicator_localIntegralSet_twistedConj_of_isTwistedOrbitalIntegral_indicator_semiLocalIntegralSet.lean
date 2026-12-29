@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_exists_integral_indicator_pi_twistedShift_mul_eq_integral_indicator_mul_of_forall_integral_eq_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_integral_indicator_pi_twistedShift_mul_eq_integral_indicator_mul_of_forall_integral_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_exists_isHaarMeasure_and_eq_integral_indicator_localIntegralSet_twistedConj_of_isTwistedOrbitalIntegral_indicator_semiLocalIntegralSet
 
@@ -122,11 +126,11 @@ local notation "E" => L ⊗[K] HeightOneSpectrum.adicCompletion K v
 
 @[scoped simp] theorem rho_apply_last (x : Fin (m + 1) → GL (Fin 2) L_w) :
     rho θ m x (Fin.last m) = Matrix.GeneralLinearGroup.map θ.toAlgHom.toRingHom (x 0) := by
-  simp [rho, MonoidHom.pi_apply, Fin.lastCases_last]
+  simp [rho, MonoidHom.pi_apply]
 
 @[scoped simp] theorem rho_apply_castSucc (x : Fin (m + 1) → GL (Fin 2) L_w) (k : Fin m) :
     rho θ m x k.castSucc = x k.succ := by
-  simp [rho, MonoidHom.pi_apply, Fin.lastCases_castSucc]
+  simp [rho, MonoidHom.pi_apply]
 
 theorem continuous_theta : Continuous (θ : L_w → L_w) :=
   IsModuleTopology.continuous_of_linearMap θ.toLinearMap
@@ -194,7 +198,7 @@ theorem mem_semiLocalIntegralSet_iff
     (hΨint : ∀ z, z ∈ semiLocalIntegers K L v ↔ ∀ j, Ψ z j ∈ w.1.adicCompletionIntegers L)
     (g : GL (Fin 2) E) :
     g ∈ semiLocalIntegralSet K L v ↔ ∀ j, psiGL Ψ g j ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, localIntegralSet, mem_integralUnitsSet]
+  simp only [localIntegralSet, mem_integralUnitsSet]
   have hinv : ∀ j, (psiGL Ψ g j)⁻¹ = psiGL Ψ g⁻¹ j := fun j => by
     rw [map_inv, Pi.inv_apply]
   constructor

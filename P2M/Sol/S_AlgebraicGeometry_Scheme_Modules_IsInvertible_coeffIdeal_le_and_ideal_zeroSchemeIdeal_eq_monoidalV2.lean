@@ -1,10 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
-import Mathlib.AlgebraicGeometry.Cover.Open
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
-import Mathlib.RingTheory.LocalProperties.Submodule
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroSchemeV2
+public import Mathlib.AlgebraicGeometry.Cover.Open
+public import Mathlib.RingTheory.LocalProperties.Submodule
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_exists_comap_eq_of_openCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_coeffIdeal_le_and_ideal_zeroSchemeIdeal_eq_monoidalV2
 
 set_option autoImplicit false
@@ -75,7 +79,7 @@ lemma map_coord (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {V V' 
     X.presheaf.map (U.ι.opensFunctor.map i).op (coord φ V m) =
       coord φ V' (M.presheaf.map (U.ι.opensFunctor.map i).op m) := by
   have nat := congrArg (fun g => g m) (φ.mapPresheaf.naturality i.op)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
+  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op] at nat
   unfold coord
   change ofUnitSection V' ((𝟙_ (U : Scheme.{u}).Modules).presheaf.map i.op (φ.app V m)) = _
   exact (congrArg (ofUnitSection V') nat).symm
@@ -171,7 +175,7 @@ lemma resM'_sApp {W : X.Opens} (hW : W ≤ U) :
   unfold resM' sAt
   have nat := congrArg (fun g => g (toUnitSection W 1))
     (s.mapPresheaf.naturality (homOfLE (image_preimage_eq_of_le hW).le).op)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
+  simp only [Scheme.Modules.mapPresheaf_app, ConcreteCategory.comp_apply] at nat
   rw [← nat, unit_map_one]
 
 def cX (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U) : Γ(X, W) :=

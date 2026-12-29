@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_IsIntegrallyClosed_of_isIntegrallyClosedIn_of_faithfulSMul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgFin
 
 set_option synthInstance.maxHeartbeats 800000

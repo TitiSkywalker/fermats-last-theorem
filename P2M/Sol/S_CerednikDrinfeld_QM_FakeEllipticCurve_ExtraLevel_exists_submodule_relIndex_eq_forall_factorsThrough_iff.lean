@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
-import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_relIndex_span_smul_eq_pow_four
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_submodule_relIndex_eq_forall_factorsThrough_iff
 
 set_option autoImplicit false
@@ -46,7 +50,7 @@ theorem mapPt_mapPt {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} 
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) (by rw [Category.assoc, hψ, hφ]) P := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     {φ φ' : A ⟶ A'} (h : φ = φ') (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f)
@@ -79,10 +83,10 @@ theorem act_natCast_apply (E : FakeEllipticCurve Λ N S) (hΛ : IsOrder Λ) (n :
     pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩) (E.act_over _) P = nsmulPt E.L t n P := by
   induction n with
   | zero =>
-    have e : (⟨((0 : ℕ) : ℚ), natCast_mem hΛ 0⟩ : ↥Λ) = ⟨0, by simpa using natCast_mem hΛ 0⟩ := by
+    have e : (⟨((0 : ℕ) : ℚ), natCast_mem hΛ 0⟩ : ↥Λ) = ⟨0, natCast_mem hΛ 0⟩ := by
       apply Subtype.ext; simp
     rw [show pushPt (E.act ⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ 0⟩) (E.act_over _) P =
-        pushPt (E.act ⟨0, by simpa using natCast_mem hΛ 0⟩) (E.act_over _) P from by
+        pushPt (E.act ⟨0, natCast_mem hΛ 0⟩) (E.act_over _) P from by
           simp only [pushPt]; exact GLUEaux.mapPt_congr (by rw [e]) _ _ P]
     exact act_zero_apply E _ t P
   | succ n ih =>
@@ -97,7 +101,7 @@ theorem act_natCast_apply (E : FakeEllipticCurve Λ N S) (hΛ : IsOrder Λ) (n :
     congr 1
     simp only [pushPt]
     rw [GLUEaux.mapPt_congr (E.act_one hΛ.one_mem) _ (by simp) P]
-    apply Subtype.ext; simp [mapPt]
+    apply Subtype.ext; simp
 
 end GLUEact
 
@@ -305,7 +309,7 @@ theorem solution
       | zero => exact E.L.one_natural _ _ (geomPoint k' sk) (Category.comp_id _)
       | succ n ih => show schemeHomOverComp _ _ (E.L.mul _ _ _) = _; rw [E.L.mul_natural]; simp only [nsmulPt]; rw [← ih]
     have bc_act : ∀ (x : ↥Λ) R, bc (pushPt (E.act x) (E.act_over x) R) = pushPt (E.act x) (E.act_over x) (bc R) := by
-      intro x R; apply Subtype.ext; simp [bc, schemeHomOverComp, pushPt, mapPt, Category.assoc]
+      intro x R; apply Subtype.ext; simp [bc, pushPt, mapPt, Category.assoc]
     have bc_FT : ∀ R, FactorsThrough K.levK R → FactorsThrough K.levK (bc R) := by
       rintro R ⟨c, hc⟩; exact ⟨geomPoint k' sk ≫ c, by rw [Category.assoc, hc]; rfl⟩
     have hsecAt : FakeEllipticCurve.sectionAt P.P k' sk = bc P.P := rfl
@@ -342,7 +346,7 @@ theorem solution
         | zero => exact E.L.one_natural _ _ (geomPoint k (RingHom.id k)) (Category.comp_id _)
         | succ n ih => show schemeHomOverComp _ _ (E.L.mul _ _ _) = _; rw [E.L.mul_natural]; simp only [nsmulPt]; rw [← ih]
       have bc₀_act : ∀ (x : ↥Λ) S, bc₀ (pushPt (E.act x) (E.act_over x) S) = pushPt (E.act x) (E.act_over x) (bc₀ S) := by
-        intro x S; apply Subtype.ext; simp [bc₀, schemeHomOverComp, pushPt, mapPt, Category.assoc]
+        intro x S; apply Subtype.ext; simp [bc₀, pushPt, mapPt, Category.assoc]
       have bc₀_one : bc₀ (E.L.one _) = E.L.one _ := E.L.one_natural _ _ (geomPoint k (RingHom.id k)) (Category.comp_id _)
       have hsec0 : FakeEllipticCurve.sectionAt P.P k (RingHom.id k) = bc₀ P.P := rfl
       obtain ⟨x, hx⟩ := P.generates k (RingHom.id k) (bc₀ R) (by rw [← bc₀_nsmul, hRm, bc₀_one])
@@ -417,7 +421,7 @@ theorem solution
   have bc₀_inj : ∀ S S', bc₀ S = bc₀ S' → S = S' := by
     intro S S' h; apply Subtype.ext; rw [← bc₀_val S, ← bc₀_val S', h]
   have bc₀_act : ∀ (x : ↥Λ) S, bc₀ (pushPt (E.act x) (E.act_over x) S) = pushPt (E.act x) (E.act_over x) (bc₀ S) := by
-    intro x S; apply Subtype.ext; simp [bc₀, schemeHomOverComp, pushPt, mapPt, Category.assoc]
+    intro x S; apply Subtype.ext; simp [bc₀, pushPt, mapPt, Category.assoc]
   have bc₀_one : bc₀ (E.L.one _) = E.L.one _ := E.L.one_natural _ _ (geomPoint k (RingHom.id k)) (Category.comp_id _)
   have bc₀_nsmul : ∀ (n : ℕ) S, bc₀ (nsmulPt E.L _ n S) = nsmulPt E.L _ n (bc₀ S) := by
     intro n S

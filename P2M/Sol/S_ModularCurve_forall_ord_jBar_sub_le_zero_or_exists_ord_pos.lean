@@ -1,9 +1,13 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Mathlib.RingTheory.Valuation.LocalSubring
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_forall_ord_jBar_sub_le_zero_or_exists_ord_pos
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul ModularCurve.jqNModC_one ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -44,7 +48,7 @@ private theorem coe_algebraMap (c : Qb) :
 private theorem J_sub_ne_zero (c : Qb) : J N - algebraMap Qb (Fb N) c ≠ 0 := by
   intro h
   have h1 := congrArg (fun x : Fb N => ((x : Fb N) : LaurentSeries Qb).coeff (-1)) (sub_eq_zero.mp h)
-  simp only [coe_J, coeffEmb_coeff, coeff_jq_neg_one, map_one, coe_algebraMap,
+  simp only [coe_J, coeffEmb_coeff, coeff_jq_neg_one, coe_algebraMap,
     HahnSeries.coeff_single_of_ne (show (-1 : ℤ) ≠ 0 by decide)] at h1
   exact one_ne_zero h1
 
@@ -57,7 +61,7 @@ private theorem JN_sub_ne_zero (c : Qb) : JN N - algebraMap Qb (Fb N) c ≠ 0 :=
     (sub_eq_zero.mp h)
   have hq : (qExpand ℚ N jq).coeff (-(N : ℤ)) = 1 := by
     rw [show (-(N : ℤ)) = (N : ℤ) * (-1) by ring, qExpand_coeff_mul, coeff_jq_neg_one]
-  simp only [coe_JN, coeffEmb_coeff, hq, map_one, coe_algebraMap, HahnSeries.coeff_single_of_ne hN0] at h1
+  simp only [coe_JN, coeffEmb_coeff, hq, coe_algebraMap, HahnSeries.coeff_single_of_ne hN0] at h1
   exact one_ne_zero h1
 
 private theorem coeffEmb_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) (u w : LaurentSeries ℚ) :
@@ -67,7 +71,7 @@ private theorem coeffEmb_eval₂Bivar (Φ : Polynomial (Polynomial ℤ)) (u w : 
   congr 1
   apply Polynomial.ringHom_ext
   · intro a
-    simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
       Polynomial.aeval_X]
 
@@ -79,7 +83,7 @@ private theorem eval₂_J_JN (dataN : ModularPolynomialData N) :
       = (Polynomial.aeval (R := ℤ) (coeffEmb Qb jq)).toRingHom := by
     apply Polynomial.ringHom_ext
     · intro a
-      simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+      simp only [eq_intCast, map_intCast]
     · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
         Polynomial.aeval_X]
       rfl
@@ -207,7 +211,7 @@ private theorem dichotomy (A : ValuationSubring Qb) (dataN : ModularPolynomialDa
           = (Polynomial.aeval (R := ℤ) (J N)).toRingHom := by
         apply Polynomial.ringHom_ext
         · intro a
-          simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+          simp only [eq_intCast, map_intCast]
         · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
             AlgHom.coe_toRingHom, Polynomial.aeval_X]
           rfl
@@ -219,7 +223,7 @@ private theorem dichotomy (A : ValuationSubring Qb) (dataN : ModularPolynomialDa
     convert hres using 2
     · apply Polynomial.ringHom_ext
       · intro a
-        simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+        simp only [eq_intCast, map_intCast]
       · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
           AlgHom.coe_toRingHom, Polynomial.aeval_X]
         rw [hc]
@@ -233,7 +237,7 @@ private theorem dichotomy (A : ValuationSubring Qb) (dataN : ModularPolynomialDa
         = (Polynomial.aeval (R := ℤ) c).toRingHom := by
       apply Polynomial.ringHom_ext
       · intro a
-        simp only [AlgHom.toRingHom_eq_coe, eq_intCast, map_intCast]
+        simp only [eq_intCast, map_intCast]
       · simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
           AlgHom.coe_toRingHom, Polynomial.aeval_X]
         rfl

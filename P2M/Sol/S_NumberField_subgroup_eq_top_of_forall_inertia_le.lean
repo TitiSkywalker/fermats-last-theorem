@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.ExistsRamified
-import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
-import Mathlib.NumberTheory.RamificationInertia.Unramified
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.ExistsRamified
+public import Mathlib.NumberTheory.RamificationInertia.HilbertTheory
+public import Mathlib.NumberTheory.RamificationInertia.Unramified
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_subgroup_eq_top_of_forall_inertia_le
 
 open scoped NumberField

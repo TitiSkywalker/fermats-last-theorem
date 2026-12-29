@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_InvariantBaseChange
-import Theorems.Thm_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_InvariantBaseChange
+public import Theorems.Thm_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_card_inertia_eq_of_isUnramifiedAt_off
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_exists_ringEquiv_adicCompletion_of_isInvariant_of_isLocalization_atPrime_of_isUnramifiedAt_off
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] AdicCompletion.map_smul_of AdicCompletion.algebraMap_of AdicCompletion.stabilizer_smul_of AdicCompletion.evalₐ_mapₐ AdicCompletion.mapAlgEquivOfBijective_apply AdicCompletion.levelMapₐ_mk AdicCompletion.mapₐ_of AdicCompletion.mapAlgEquiv_symm_apply AdicCompletion.mapAlgEquiv_apply AdicCompletion.evalₐ_ofLevelwiseEquiv AdicCompletion.evalₐ_levelwiseHom AdicCompletion.localizationEquiv_of AdicCompletion.evalₐ_ofLevelwiseEquiv_symm Localization.AtPrime.quotientPowEquiv_mk AdicCompletion.tensorRingEquiv_tmul AdicCompletion.completionOfAlgHom_apply AdicCompletion.completionBaseChangeHom_of AdicCompletion.tensorRingHom_tmul RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -225,7 +230,7 @@ theorem solution
         IsLocalization.isLocalization_isLocalization_atPrime_isLocalization y.primeCompl (Localization.AtPrime (⊥ : Ideal S)) ⊥
       have hle : 𝔔'.primeCompl ≤ ((⊥ : Ideal S).comap (algebraMap A₁ S)).primeCompl := by
         intro a ha hmem
-        have hmem' : algebraMap A₁ S a = 0 := by simpa [Ideal.mem_comap] using hmem
+        have hmem' : algebraMap A₁ S a = 0 := by simpa using hmem
         apply ha
         have : algebraMap A₁ S a = algebraMap A₁ S 0 := by rw [hmem', map_zero]
         have hinj : Function.Injective (algebraMap A₁ S) := IsLocalization.injective S (Ideal.primeCompl_le_nonZeroDivisors y)

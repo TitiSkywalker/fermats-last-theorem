@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_of_hopfIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_ker_eq_span_of_comul_mem_span_of_antipode_mem
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem comp_S_mul_self (x : H →ₐ[k] A) :
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, S_apply]
+    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, S_apply]
     | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
   rw [h, HopfAlgebra.mul_antipode_rTensor_comul_apply, AlgHom.commutes]
 
@@ -47,7 +52,7 @@ theorem mul_comp_S_self (x : H →ₐ[k] A) :
     intro t
     induction t using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, LinearMap.lTensor_tmul, S_apply]
+    | tmul a b => simp [Algebra.TensorProduct.lift_tmul, S_apply]
     | add y z hy hz => rw [map_add, hy, hz, map_add, map_add, map_add]
   rw [h, HopfAlgebra.mul_antipode_lTensor_comul_apply, AlgHom.commutes]
 end
@@ -108,7 +113,7 @@ theorem solution
   have hmk : ∀ x ∈ K', mk x = algebraMap k (H ⧸ J) (Coalgebra.counit (R := k) x) := by
     intro x hx
     have hmem : x - algebraMap k H (Coalgebra.counit (R := k) x) ∈ J :=
-      Ideal.subset_span ⟨K'.sub_mem hx (K'.algebraMap_mem _), by simp [Bialgebra.counit_algebraMap]⟩
+      Ideal.subset_span ⟨K'.sub_mem hx (K'.algebraMap_mem _), by simp⟩
     have h0 : mk (x - algebraMap k H (Coalgebra.counit (R := k) x)) = 0 := by
       show Ideal.Quotient.mkₐ k J _ = 0
       rw [Ideal.Quotient.mkₐ_eq_mk]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
@@ -157,9 +162,9 @@ theorem solution
       have e := AlgHom.convMul_comp_bialgHom_distrib (WithConv.toConv (AlgHom.id k Hb))
         (WithConv.toConv (TakQ.S (k := k) (H := Hb))) π
       have hid : WithConv.toConv (AlgHom.id k Hb) * WithConv.toConv (TakQ.S (k := k) (H := Hb)) = 1 := by
-        simpa [AlgHom.id_comp] using TakQ.mul_comp_S_self (k := k) (AlgHom.id k Hb)
+        simpa using TakQ.mul_comp_S_self (k := k) (AlgHom.id k Hb)
       rw [hid] at e
-      simp only [WithConv.ofConv_toConv, AlgHom.id_comp] at e
+      simp only [AlgHom.id_comp] at e
 
       have e1 : (WithConv.ofConv (1 : WithConv (Hb →ₐ[k] Hb))).comp (π : H →ₐ[k] Hb)
           = WithConv.ofConv (1 : WithConv (H →ₐ[k] Hb)) := by
@@ -178,7 +183,7 @@ theorem solution
         _ = WithConv.toConv ((TakQ.S (k := k)).comp p) := by rw [h1, one_mul]
     intro x
     have := congrArg (fun f : WithConv (H →ₐ[k] Hb) => WithConv.ofConv f x) h3
-    simp [TakQ.S_apply] at this
+    simp at this
     exact this
   refine ⟨Hb, inferInstance, inferInstance, π, hπ, hker, hε, hSπ, ?_⟩
 

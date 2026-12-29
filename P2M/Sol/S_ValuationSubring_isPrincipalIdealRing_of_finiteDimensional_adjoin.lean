@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isPrincipalIdealRing_of_finiteDimensional_adjoin
 
 set_option autoImplicit false
@@ -141,7 +147,7 @@ theorem core (y : F) [FiniteDimensional (IntermediateField.adjoin K ({y} : Set F
       have hca : c a ≠ 0 := fun h => ha0 (by simp only [htdef, h, zero_mul, map_zero])
       have hcb : c b ≠ 0 := fun h => hb0 (by simp only [htdef, h, zero_mul, map_zero])
       refine ⟨b - a, Nat.sub_pos_of_lt hab, ?_, p.coeff a / p.coeff b, ?_, ?_⟩
-      · have : b ≤ p.natDegree := by simpa [hSdef, Nat.lt_succ_iff] using hbS
+      · have : b ≤ p.natDegree := by simpa [hSdef] using hbS
         omega
       · have : ((p.coeff a / p.coeff b : IntermediateField.adjoin K ({y} : Set F)) : F)
             = c a / c b := by simp only [hcdef]; push_cast; rfl
@@ -209,7 +215,7 @@ theorem core (y : F) [FiniteDimensional (IntermediateField.adjoin K ({y} : Set F
       MonoidWithZeroHom.mem_valueGroup (.ofClass v) ⟨f, rfl⟩
     refine ⟨⟨⟨_, hγ⟩, 1, fun h => hvf1.ne' ?_⟩⟩
     have h' := congrArg (fun x : MonoidWithZeroHom.valueGroup (.ofClass v) => ((x : O.ValueGroupˣ) : O.ValueGroup)) h
-    simpa using h'
+    exact h'
   haveI := hcyc
   haveI := hnt
   have key := Valuation.valuationSubring_isPrincipalIdealRing v

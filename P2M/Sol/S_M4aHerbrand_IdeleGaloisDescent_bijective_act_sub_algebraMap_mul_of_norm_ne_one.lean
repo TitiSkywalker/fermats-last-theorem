@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
 
 set_option autoImplicit false
@@ -121,7 +127,7 @@ theorem T_ι_mul_of_fixed (σ : F ≃ₐ[E] F) (c : F) {y : F} (hy : σ y = y) (
 theorem iterate_θ_eq_of_θ_eq (σ : F ≃ₐ[E] F) {c : F} {s : 𝔸} (h : θ D σ s = ι c * s) (k : ℕ) :
     (θ D σ)^[k] s = ι (∏ i ∈ Finset.range k, (⇑σ)^[i] c) * s := by
   induction k with
-  | zero => simp [ι]
+  | zero => simp
   | succ k ih =>
       rw [Function.iterate_succ_apply', ih, θ_ι_mul, h, ← mul_assoc, ← map_mul]
       congr 2

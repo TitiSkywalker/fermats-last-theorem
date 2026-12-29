@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_chart_formallySmooth_stalkMap_of_formallySmooth_localization
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem solution
   have hgy : g.base y = x := by
     show (U.isoSpec.inv ≫ M.affineCover.f i).base (U.isoSpec.hom.base y₀) = x
     rw [Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply U.isoSpec.hom U.isoSpec.inv y₀, Iso.hom_inv_id]
-    simpa using hy₀
+    exact hy₀
 
   let φ : CommRingCat.of R ⟶ A := Spec.preimage (g ≫ ϖ)
   have hφ : Spec.map φ = g ≫ ϖ := Spec.map_preimage _
@@ -47,7 +53,7 @@ theorem solution
   have hginj : Function.Injective g.base := g.isOpenEmbedding.injective
   have hyclosed : IsClosed ({y} : Set ↥(Spec A)) := by
     have : ({y} : Set ↥(Spec A)) = g.base ⁻¹' {x} := by
-      ext z; simp only [Set.mem_singleton_iff, Set.mem_preimage]
+      ext z; simp only [Set.mem_singleton_iff]
       constructor
       · rintro rfl; exact hgy
       · intro hz; exact hginj (hz.trans hgy.symm)

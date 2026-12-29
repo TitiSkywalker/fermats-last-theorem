@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
-import Theorems.Thm_PowerSeries_dvd_of_forall_taylorShift_order_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_of_neZero
+public import Theorems.Thm_PowerSeries_dvd_of_forall_taylorShift_order_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg
@@ -204,14 +209,14 @@ abbrev evPS (S : Type*) [CommRing S] (p : MvPolynomial (GenIdx N) S) : S⟦X⟧ 
 theorem evPS_map {S T : Type*} [CommRing S] [CommRing T] (φ : S →+* T) (p : MvPolynomial (GenIdx N) S) :
     (evPS N S p).map φ = evPS N T (MvPolynomial.map φ p) := by
   induction p using MvPolynomial.induction_on with
-  | C c => simp [evPS, MvPolynomial.aeval_C, PowerSeries.map_C]
-  | add p q hp hq => simp only [evPS, map_add] at *; rw [hp, hq]
-  | mul_X p i hp => simp only [evPS, map_mul, MvPolynomial.aeval_X, MvPolynomial.map_X] at *; rw [hp, genPS_map]
+  | C c => simp [MvPolynomial.aeval_C, PowerSeries.map_C]
+  | add p q hp hq => simp only [map_add] at *; rw [hp, hq]
+  | mul_X p i hp => simp only [map_mul, MvPolynomial.aeval_X, MvPolynomial.map_X] at *; rw [hp, genPS_map]
 theorem aeval_genL_eq (L : Type*) [Field L] [Algebra ℚ L] (p : MvPolynomial (GenIdx N) L) :
     MvPolynomial.aeval (genL L N) p = ofPowerSeries ℤ L (evPS N L p) := by
   induction p using MvPolynomial.induction_on with
   | C c =>
-    simp only [evPS, MvPolynomial.aeval_C]
+    simp only [MvPolynomial.aeval_C]
     rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq]
   | add p q hp hq => simp only [evPS, map_add] at *; rw [hp, hq]
   | mul_X p i hp => simp only [evPS, map_mul, MvPolynomial.aeval_X] at *; rw [hp]; rfl
@@ -288,12 +293,11 @@ theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧)
     simp
 theorem T_X : T r (PowerSeries.X : L⟦X⟧) = PowerSeries.X + PowerSeries.C r := by
   have := T_coe (r := r) (Polynomial.X : L[X])
-  simpa [taylor_X] using this
+  simpa using this
 theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   have := T_coe (r := r) (Polynomial.C a : L[X])
-  simpa [taylor_C] using this
-@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := by
-  simpa using T_C (r := r) (1 : L)
+  simpa using this
+@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := T_C (r := r) (1 : L)
 end Defs
 p2m_reactivate "P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.CuspDisc"
 section Ultra
@@ -775,7 +779,7 @@ theorem order_le_of_poles (f : FN)
       refine ⟨(minpoly ℚ c).map ιQ, (minpoly.monic hc).map ιQ, ?_⟩
       rw [Polynomial.eval₂_map]
       have : (algebraMap V FN).comp ιQ = (algebraMap ℚbar FN).comp (algebraMap ℚ ℚbar) := by
-        ext q; simp [ιQ]
+        ext q; simp
       rw [this, ← Polynomial.hom_eval₂, ← Polynomial.aeval_def, minpoly.aeval, map_zero]
     obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := V) (K := FN)).mp hint
     rw [← hy]; exact y.2
@@ -804,8 +808,7 @@ theorem order_le_of_poles (f : FN)
     have hbX : Bdd 1 (PowerSeries.X : L⟦X⟧) := fun k => by
       rw [PowerSeries.coeff_X]; split_ifs <;> simp
     rw [hg, T_mul (norm_nonneg r) hr zero_le_one zero_le_one le_rfl hbX hbd, T_X]
-    simp only [map_sub, map_one, map_mul, PowerSeries.constantCoeff_C, map_add, PowerSeries.constantCoeff_X,
-      zero_add]
+    simp only [map_sub, map_one, map_mul, PowerSeries.constantCoeff_C, map_add, PowerSeries.constantCoeff_X]
     intro h0
     have h1 : algebraMap K L (aK W) * (r * PowerSeries.constantCoeff (T r (jDen.map (Int.castRingHom L)))) = 1 := by
       linear_combination -h0
@@ -873,7 +876,7 @@ theorem exists_heightOneSpectrum_eq_valuationSubring (B : ValuationSubring K) (h
     apply hB
     refine eq_top_iff.mpr fun x _ => ?_
     obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 K) x
-    have hbP : b ∉ P := by rw [hP0]; simpa using nonZeroDivisors.ne_zero hb
+    have hbP : b ∉ P := by rw [hP0]; exact nonZeroDivisors.ne_zero hb
     rw [div_eq_mul_inv]
     exact mul_mem (hint a) (hinv b hbP)
   let v : HeightOneSpectrum (𝓞 K) := ⟨P, hP, hP0⟩
@@ -1045,7 +1048,7 @@ theorem exists_primitive_scaling (P : PowerSeries K) (hP : P ≠ 0) (b : ℤ)
   have hbdd : ∃ b', ∀ z, Pz z → z ≤ b' := ⟨b, fun z ⟨n, hn, hz⟩ => hz ▸ hb n hn⟩
   have hinh : ∃ z, Pz z := by
     obtain ⟨n, hn⟩ : ∃ n, PowerSeries.coeff n P ≠ 0 :=
-      not_forall.mp fun h => hP (PowerSeries.ext fun n => by simpa using h n)
+      not_forall.mp fun h => hP (PowerSeries.ext fun n => h n)
     exact ⟨_, n, hn, rfl⟩
   obtain ⟨z₀, ⟨n₀, hn₀, hz₀⟩, hmax⟩ := Int.exists_greatest_of_bdd hbdd hinh
   have hv0 : v.valuation K (PowerSeries.coeff n₀ P) ≠ 0 := by simpa using hn₀
@@ -1073,7 +1076,7 @@ theorem valuationSubring_eq_top_of_rat_mem (A : ValuationSubring ℚbar) (h : �
   have hint : IsIntegral A c := by
     refine ⟨(minpoly ℚ c).map ιQ, (minpoly.monic hc).map ιQ, ?_⟩
     rw [Polynomial.eval₂_map]
-    have : (algebraMap A ℚbar).comp ιQ = algebraMap ℚ ℚbar := by ext q; simp [ιQ]
+    have : (algebraMap A ℚbar).comp ιQ = algebraMap ℚ ℚbar := by ext q; simp
     rw [this, ← Polynomial.aeval_def, minpoly.aeval]
   obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := A) (K := ℚbar)).mp hint
   rw [← hy]; exact y.2

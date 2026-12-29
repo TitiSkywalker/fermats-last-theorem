@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_NeronModelInfra_exists_specializes_fst_eq_snd_eq_of_specializes_snd
-import Theorems.Thm_NeronModelInfra_exists_mem_opens_forall_dense_preimage_fst_of_forall_maximal_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_NeronModelInfra_exists_specializes_fst_eq_snd_eq_of_specializes_snd
+public import Theorems.Thm_NeronModelInfra_exists_mem_opens_forall_dense_preimage_fst_of_forall_maximal_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_opens_forall_dense_preimage_fibre_of_isOpenImmersion_lift_mul
 
 set_option autoImplicit false
@@ -117,11 +122,11 @@ theorem six_denseIn {X W : Type*} [TopologicalSpace X] [TopologicalSpace W]
   have hΨF' : DenseIn (Set.range Ψ) F' := h₂.mono fun _ h => h.2
 
   have eΦF : Φ ⁻¹' F = ι ⁻¹' F := by
-    ext w; simp only [hF, Set.mem_preimage, Set.mem_singleton_iff, hΦ₁]
+    ext w; simp only [hF, Set.mem_preimage, hΦ₁]
   have eΨF' : Ψ ⁻¹' F' = ι ⁻¹' F' := by
     ext w; simp only [hF', Set.mem_preimage, Set.mem_singleton_iff, hΨ₂]
   have eΦF' : Φ ⁻¹' F' = m ⁻¹' {a} := by
-    ext w; simp only [hF', Set.mem_preimage, Set.mem_singleton_iff, hΦ₂]
+    ext w; simp only [hF', Set.mem_preimage, hΦ₂]
   have eΨF : Ψ ⁻¹' F = m ⁻¹' {a} := by
     ext w; simp only [hF, Set.mem_preimage, Set.mem_singleton_iff, hΨ₁]
 
@@ -178,7 +183,7 @@ theorem six_denseIn {X W : Type*} [TopologicalSpace X] [TopologicalSpace W]
     rw [hUW']
     refine ⟨⟨hwA, hwB⟩, ?_⟩
     change m w ∈ X'
-    have : m w = a := by simpa using hwm
+    have : m w = a := hwm
     rw [this]; exact ha
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · exact (DenseIn.image_iff hι.isInducing hιF UW).mpr dF
@@ -220,14 +225,14 @@ theorem isMaxSp_comp_iff {W : Scheme.{u}} (i : W ⟶ P) [IsOpenImmersion i] (x :
     IsMaxSp (i ≫ p) x ↔ IsMaxSp p (i.base x) := by
   constructor
   · rintro ⟨hx, hmax⟩
-    refine ⟨by simpa using hx, fun y hy hys => ?_⟩
+    refine ⟨hx, fun y hy hys => ?_⟩
     have hyr : y ∈ Set.range i.base := hy.mem_open i.isOpenEmbedding.isOpen_range ⟨x, rfl⟩
     obtain ⟨y, rfl⟩ := hyr
-    rw [hmax y ((i.isOpenEmbedding.isInducing.specializes_iff).mp hy) (by simpa using hys)]
+    rw [hmax y ((i.isOpenEmbedding.isInducing.specializes_iff).mp hy) (hys)]
   · rintro ⟨hx, hmax⟩
-    refine ⟨by simpa using hx, fun y hy hys => ?_⟩
+    refine ⟨hx, fun y hy hys => ?_⟩
     apply i.isOpenEmbedding.injective
-    exact hmax _ (hy.map i.base.hom.continuous) (by simpa using hys)
+    exact hmax _ (hy.map i.base.hom.continuous) (hys)
 
 end MaxPts
 

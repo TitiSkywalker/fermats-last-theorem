@@ -1,23 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
-import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
-import Theorems.Thm_NeronModelInfra_existsUnique_schemeHomOver_comp_eq_of_isProper_valuationSubring
-import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
-import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
-import Theorems.Thm_AlgebraicCurve_existsUnique_place_residue_localRing_surjective_of_mem_smoothLocus_of_valuationSubring
-import Theorems.Thm_AlgebraicCurve_mem_localRing_of_mem_integers_of_forall_mem_valuationSubring_of_mem_smoothLocus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_of_isAlgClosed
+public import Theorems.Thm_ValuationSubring_exists_dvd_pow_of_mem_maximalIdeal
+public import Theorems.Thm_NeronModelInfra_existsUnique_schemeHomOver_comp_eq_of_isProper_valuationSubring
+public import Theorems.Thm_AlgebraicCurve_CurveModel_isRational_pointEquivPlace
+public import Theorems.Thm_AlgebraicGeometry_Scheme_eq_of_forall_mem_valuationSubring_of_isSeparated
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_germToFunctionField_mem_and_sub_algebraMap_appLE_mem_nonunits_pointEquivPlace
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_AlgebraicCurve_existsUnique_place_residue_localRing_surjective_of_mem_smoothLocus_of_valuationSubring
+public import Theorems.Thm_AlgebraicCurve_mem_localRing_of_mem_integers_of_forall_mem_valuationSubring_of_mem_smoothLocus
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ord_residue_eq_zero_of_forall_ord_eq_zero_of_smoothOfRelativeDimension_one_dvrDescent_of_exists_smul_mem
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def
@@ -117,11 +120,11 @@ theorem germToFunctionField_app_baseSection {Y X : Scheme.{u}} [IsIntegral Y] (g
   have h2 : g.appTop (πX.appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) =
       πY.appTop ((Spec.map (CommRingCat.ofHom ι)).appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) := by
     have := congrArg (fun g' => (Scheme.Hom.appTop g').hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a)) hsq
-    simpa [Scheme.Hom.comp_appTop] using this
+    simpa using this
   have h3 : (Spec.map (CommRingCat.ofHom ι)).appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) =
       (Scheme.ΓSpecIso (CommRingCat.of S)).inv (ι a) := by
     have := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom ι))) a
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
     exact this.symm
   change (Y.presheaf.germ ⊤ (genericPoint ↥Y) _).hom (g.appTop (πX.appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a))) =
     (Y.presheaf.germ ⊤ (genericPoint ↥Y) trivial).hom (πY.appTop ((Scheme.ΓSpecIso (CommRingCat.of S)).inv (ι a)))
@@ -169,7 +172,7 @@ theorem isLocalization_away (hO : O.LiesOverPrime p)
       refine ⟨(c, ⟨p' ^ n, n, rfl⟩), ?_⟩
       have hc' : ((p' : ↥O) : AlgebraicClosure ℚ) ^ n = z⁻¹ * (c : AlgebraicClosure ℚ) := by
         have h1 := congrArg (fun t : ↥O => (t : AlgebraicClosure ℚ)) hc
-        simpa using h1
+        exact h1
       show z * algebraMap (↥O) (AlgebraicClosure ℚ) (p' ^ n) = algebraMap (↥O) (AlgebraicClosure ℚ) c
       simp only [map_pow]
       change z * (p' : AlgebraicClosure ℚ) ^ n = (c : AlgebraicClosure ℚ)
@@ -198,7 +201,7 @@ noncomputable def ffIso {Y X : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] [Is
 theorem germToFunctionField_ffIso_hom {Y X : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] [IsIntegral Y] [IsIntegral X]
     (U : X.Opens) [hU : Nonempty U] [hV : Nonempty (f ⁻¹ᵁ U)] :
     X.germToFunctionField U ≫ (ffIso f).hom = f.app U ≫ Y.germToFunctionField (f ⁻¹ᵁ U) := by
-  simp only [ffIso, Scheme.germToFunctionField, Iso.trans_hom, asIso_hom, TopCat.Presheaf.stalkCongr]
+  simp only [ffIso, Iso.trans_hom, asIso_hom, TopCat.Presheaf.stalkCongr]
   rw [← Category.assoc, TopCat.Presheaf.germ_stalkSpecializes, Scheme.Hom.germ_stalkMap]
 
 theorem ffIso_hom_germToFunctionField {Y X : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] [IsIntegral Y] [IsIntegral X]
@@ -206,11 +209,11 @@ theorem ffIso_hom_germToFunctionField {Y X : Scheme.{u}} (f : Y ⟶ X) [IsOpenIm
     (ffIso f).hom (X.germToFunctionField U s) = Y.germToFunctionField (f ⁻¹ᵁ U) (f.app U s) := by
   have h := germToFunctionField_ffIso_hom f U
   have h2 := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom h) s
-  simpa using h2
+  exact h2
 
 theorem germTop_ffIso_hom {Y X : Scheme.{u}} (f : Y ⟶ X) [IsOpenImmersion f] [IsIntegral Y] [IsIntegral X] :
     X.presheaf.germ ⊤ (genericPoint X) trivial ≫ (ffIso f).hom = f.appTop ≫ Y.presheaf.germ ⊤ (genericPoint Y) trivial := by
-  simp only [ffIso, Iso.trans_hom, asIso_hom, TopCat.Presheaf.stalkCongr]
+  simp only [ffIso, Iso.trans_hom, TopCat.Presheaf.stalkCongr]
   rw [← Category.assoc, TopCat.Presheaf.germ_stalkSpecializes]
   exact Scheme.Hom.germ_stalkMap f ⊤ (genericPoint Y) trivial
 
@@ -230,7 +233,7 @@ theorem ffIso_hom_baseToFunctionField {Y X : Scheme.{u}} (f : Y ⟶ X) [IsOpenIm
   have h3 : (Spec.map (CommRingCat.ofHom ι)).appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv a) =
       (Scheme.ΓSpecIso (CommRingCat.of S)).inv (ι a) := by
     have := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom ι))) a
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
     exact this.symm
   rw [h2, h3]
 
@@ -371,10 +374,10 @@ theorem mem_localRing_refl_iff {X : Scheme} [IsIntegral X] {L : Type*} [Field L]
     refine ⟨σ, ?_⟩
     simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply] at hσ ⊢
     rw [RingEquiv.symm_apply_eq]
-    simpa using hσ
+    exact hσ
   · rintro ⟨σ, hσ⟩
     refine ⟨σ, ?_⟩
-    simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply] at hσ ⊢
+    simp only [RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe] at hσ ⊢
     rw [← hσ]
     simp
 
@@ -710,7 +713,7 @@ theorem GC3b21.red_eq_of_centred
 
     have e4 : (Spec.map (CommRingCat.ofHom O.subtype)).appLE ⊤ ⊤ (fun _ _ => trivial) =
         (Spec.map (CommRingCat.ofHom O.subtype)).appTop := by
-      simp [Scheme.Hom.appTop, Scheme.Hom.appLE]
+      simp [Scheme.Hom.appLE]
     have e5 : ∀ t, (Scheme.ΓSpecIso (CommRingCat.of (AlgebraicClosure ℚ))).hom
         ((Spec.map (CommRingCat.ofHom O.subtype)).appTop t) =
           O.subtype ((Scheme.ΓSpecIso (CommRingCat.of ↥O)).hom t) := by
@@ -1071,7 +1074,7 @@ theorem solution
         (IsUnit (⟨P.evalAt f, h⟩ : ↥O) ↔ ∃ f' ∈ SemistableModel.localRing X φ xQ, f * f' = 1)) →
       red P = Q := fun P hP =>
     GC3b21.red_eq_of_centred O p hp hO X π O₀ j hj hju π₀ ε₀ e₀ he₀ F 𝔐 e he K 𝔐k ek hek 𝒪F res h𝒪F hres hsurj hker
-      red hred hrk φ hφsec hφ Q P (by simpa only [hxQdef] using hP)
+      red hred hrk φ hφsec hφ Q P (by simpa only using hP)
 
   have hQeq' : Q = 𝔐k.placeOfPoint (pointEquivClosedPoint 𝔐k.toBase (𝔐k.pointEquivPlace.symm Q)) := by
     rw [← CurveModel.pointEquivPlace_apply, Equiv.apply_symm_apply]

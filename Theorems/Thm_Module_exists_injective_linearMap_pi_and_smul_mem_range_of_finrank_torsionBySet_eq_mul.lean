@@ -1,9 +1,15 @@
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import P2M.Util
-import P2M.Sol.S_Module_exists_injective_linearMap_pi_and_smul_mem_range_of_finrank_torsionBySet_eq_mul
+module
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import P2M.Util
+public import P2M.Sol.S_Module_exists_injective_linearMap_pi_and_smul_mem_range_of_finrank_torsionBySet_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

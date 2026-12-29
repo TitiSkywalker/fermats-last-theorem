@@ -1,8 +1,14 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import P2M.Util
+module
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_integral_tsum_integral_eq_tsum_integral_integral_of_summable_integral_norm
 
 set_option autoImplicit false

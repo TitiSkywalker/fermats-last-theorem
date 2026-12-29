@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 set_option autoImplicit false

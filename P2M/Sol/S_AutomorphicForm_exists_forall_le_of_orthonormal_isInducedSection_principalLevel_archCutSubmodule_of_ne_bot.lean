@@ -1,28 +1,25 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Theorems.Thm_AutomorphicForm_IsInducedSection_eq_of_eqOn_maximalCompact
-import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Theorems.Thm_AutomorphicForm_IsInducedSection_eq_of_eqOn_maximalCompact
+public import Theorems.Thm_AutomorphicForm_isOpen_principalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_le_of_orthonormal_isInducedSection_principalLevel_archCutSubmodule_of_ne_bot
 
 set_option autoImplicit false
@@ -51,7 +48,7 @@ theorem exists_finset_forall_eq_zero_of_forall_apply_eq_zero {X : Type*} (U : Su
     have hsum := b.sum_repr ⟨u, hu⟩
     have hx := congrArg (fun w : U => ((w : U) : X → ℂ) x) hsum
     simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at hx
-    simpa [hc, vec] using hx.symm
+    simpa [hc] using hx.symm
 
   have hLt : ∀ v ∈ (t : Set (Fin d → ℂ)), ∑ i, c i * v i = 0 := by
     intro v hv
@@ -63,8 +60,8 @@ theorem exists_finset_forall_eq_zero_of_forall_apply_eq_zero {X : Type*} (U : Su
     induction hv using Submodule.span_induction with
     | mem v hv => exact hLt v hv
     | zero => simp
-    | add v w _ _ hv hw => simp [Pi.add_apply, mul_add, Finset.sum_add_distrib, hv, hw]
-    | smul a v _ hv => simp [Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_left_comm _ a, ← Finset.mul_sum, hv] <;>
+    | add v w _ _ hv hw => simp [mul_add, Finset.sum_add_distrib, hv, hw]
+    | smul a v _ hv => simp [Pi.smul_apply, smul_eq_mul, mul_left_comm _ a, ← Finset.mul_sum, hv] <;>
         (rw [show ∑ i, c i * (a * v i) = a * ∑ i, c i * v i from by rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring, hv, mul_zero])
   funext x
   have hx : vec x ∈ Submodule.span ℂ (t : Set (Fin d → ℂ)) := by
@@ -93,13 +90,13 @@ theorem apply_rep_mem_matrixCoeffSubmodule {n : ℕ} (ρ : Representation ℂ H 
         ∑ i, lam (Pi.single i 1) • fun k : H => ρ k (Pi.single j 1) i := by
       funext k
       conv_lhs => rw [hbasis (ρ k (Pi.single j 1))]
-      simp [map_sum, map_smul, Finset.sum_apply, smul_eq_mul, mul_comm]
+      simp [map_sum, map_smul, Finset.sum_apply, mul_comm]
     rw [heq]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨(i, j), rfl⟩)
   have h1 : (fun k : H => lam (ρ k v)) = ∑ j, v j • fun k : H => lam (ρ k (Pi.single j 1)) := by
     funext k
     conv_lhs => rw [hbasis v]
-    simp [map_sum, map_smul, Finset.sum_apply, smul_eq_mul]
+    simp [map_sum, map_smul, Finset.sum_apply]
   rw [h1]
   exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (h2 j)
 
@@ -337,7 +334,7 @@ theorem diagDetLoc_inv_mul_mem_rowIsometrySubgroup₀ {k : GL (Fin 2) L} (hk : I
   · intro x y
     have h := hk.2 x (y * ((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹)
     rw [hval]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     rw [norm_mul, norm_inv, hnorm, inv_one, mul_one] at h
     calc ‖x * (k : Matrix (Fin 2) (Fin 2) L) 0 0 + y * (((k : Matrix (Fin 2) (Fin 2) L).det)⁻¹ * (k : Matrix (Fin 2) (Fin 2) L) 1 0)‖ ^ 2 +
@@ -370,7 +367,7 @@ theorem archComponent_diagDet (g : GL (Fin 2) (InfiniteAdeleRing F)) (w : Infini
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, Matrix.det_fin_two]
     simp only [archComponent_apply]
     rfl
-  fin_cases i <;> fin_cases j <;> simp [diagDet, diagDetLoc, hdet] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [diagDetLoc, hdet] <;> rfl
 
 theorem adelicArchGLIncl_diagDet_mem_adelicBorel (g : GL (Fin 2) (InfiniteAdeleRing F)) :
     adelicArchGLIncl F (diagDet F g) ∈ adelicBorel (𝓞 F) F := by
@@ -613,7 +610,7 @@ theorem solution
         simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul, mul_assoc]
       rw [hrew, integral_finset_sum _ (fun j _ => (hint i j).const_mul (c j))]
       simp only [integral_const_mul, hφon]
-      simp [Finset.sum_ite_eq']
+      simp
     rw [hψ0] at hpair
     simpa using hpair.symm
   have hcard := hli.fintype_card_le_finrank

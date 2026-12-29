@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_analyticCoord_of_center
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem analyticCoord_fields_of_center {v : Place ℂ F}
       with z hz hzt
     have h1 : (extChartAt 𝓘(ℂ, ℂ) v).symm (g₁ z) = (extChartAt 𝓘(ℂ, ℂ) P).symm z := by
       rw [hg₁, Function.comp_apply, PartialEquiv.left_inv _ hz.2]
-    simp only [Function.comp_apply, hg₂, h1, id_eq]
+    simp only [Function.comp_apply, hg₂, h1]
     exact (extChartAt 𝓘(ℂ, ℂ) P).right_inv hzt
   have hderiv1 : deriv (g₂ ∘ g₁) z₀ = 1 := by
     rw [Filter.EventuallyEq.deriv_eq hinv, deriv_id]

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import Theorems.Thm_CartierDual_dualBaseChangeLin_bijective_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PDivisibleGroup_IsCartierDual_baseChange
 
 set_option autoImplicit false

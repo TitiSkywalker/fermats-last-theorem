@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_eq_archWeightCharReal_of_hasArchCharacterAt_of_continuous
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   rw [Matrix.det_fin_two, rotMat_apply_00, rotMat_apply_01, rotMat_apply_10, rotMat_apply_11]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 theorem continuous_rotMat_apply (i j : Fin 2) : Continuous fun θ : ℝ => rotMat θ i j := by
   fin_cases i <;> fin_cases j
@@ -125,7 +131,7 @@ theorem rotSO_add (a b : ℝ) : rotSO (a + b) = rotSO a * rotSO b := by
   change rotMat (a + b) = rotMat a * rotMat b
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
+    simp [Matrix.mul_apply, Real.cos_add, Real.sin_add] <;> ring
 
 theorem rotSO_zero : rotSO 0 = 1 := by
   apply Subtype.ext
@@ -148,8 +154,7 @@ theorem archWeightOneℝ_rotSO_eq_exp (θ : ℝ) :
     ((archWeightOneℝ (rotSO θ) : ℂˣ) : ℂ) = Complex.exp (θ * Complex.I) := by
   rw [archWeightOneℝ_rotSO, Complex.exp_mul_I]
   apply Complex.ext <;>
-    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.cos_ofReal_im,
-      Complex.sin_ofReal_im]
+    simp [Complex.cos_ofReal_re, Complex.sin_ofReal_re, Complex.sin_ofReal_im]
 
 theorem rotSO_surjective : Function.Surjective rotSO := by
   intro k
@@ -160,7 +165,7 @@ theorem rotSO_surjective : Function.Surjective rotSO := by
   have hnorm : ‖z‖ = 1 := by
     have : Complex.normSq z = 1 := by
       rw [hz, Complex.normSq_mk]
-      nlinarith [hab]
+      linarith [hab]
     have h2 : ‖z‖ ^ 2 = 1 := by rw [← Complex.normSq_eq_norm_sq]; exact this
     have h3 : 0 ≤ ‖z‖ := norm_nonneg z
     nlinarith [h2, h3]

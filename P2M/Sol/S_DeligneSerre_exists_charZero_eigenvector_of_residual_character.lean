@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_DeligneSerre_exists_minimalPrime_le
-import Theorems.Thm_DeligneSerre_charZero_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_DeligneSerre_exists_minimalPrime_le
+public import Theorems.Thm_DeligneSerre_charZero_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_exists_charZero_eigenvector_of_residual_character
 
 namespace DeligneSerre
@@ -53,11 +58,11 @@ theorem torsionAway_ne_top [Module.Finite R M] [FaithfulSMul R M] : torsionAway 
         ≤ LinearMap.ker ((∏ g ∈ G, f g) • (LinearMap.id : M →ₗ[R] M)) := by
       rw [Submodule.span_le]
       intro g hg
-      simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.smul_apply, LinearMap.id_coe, id_eq]
+      simp only [SetLike.mem_coe, LinearMap.smul_apply, LinearMap.id_coe, id_eq]
       exact hkill g hg
     intro m
     have hm : m ∈ Submodule.span R (G : Set M) := by rw [hG]; exact Submodule.mem_top
-    simpa using hle hm
+    exact hle hm
 
   have hs0 : (∏ g ∈ G, f g) = 0 := FaithfulSMul.eq_of_smul_eq_smul (α := M) fun m => by
     rw [hall m, zero_smul]
@@ -67,7 +72,7 @@ def annMod (p : Ideal R) [p.IsPrime] (y : M) : Ideal R :=
   (torsionAway M p).comap (LinearMap.toSpanSingleton R M y)
 
 theorem mem_annMod {y : M} {r : R} : r ∈ annMod p y ↔ r • y ∈ torsionAway M p := by
-  simp [annMod, Submodule.mem_comap, LinearMap.toSpanSingleton_apply]
+  simp [annMod, LinearMap.toSpanSingleton_apply]
 
 theorem annMod_le {y : M} (hy : y ∉ torsionAway M p) : annMod p y ≤ p := by
   intro r hr

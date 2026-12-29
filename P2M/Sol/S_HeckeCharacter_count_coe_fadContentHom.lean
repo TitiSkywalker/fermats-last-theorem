@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Theorems.Thm_Deep_NTSupply_count_coe_finprod_primeUnit_zpow
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Theorems.Thm_Deep_NTSupply_count_coe_finprod_primeUnit_zpow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_count_coe_fadContentHom
 
 set_option autoImplicit false

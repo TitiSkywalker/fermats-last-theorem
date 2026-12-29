@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
-import Theorems.Thm_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Subalgebra_isIntegrallyClosed_adjoin_singleton_of_transcendental
+public import Theorems.Thm_Polynomial_natDegree_le_of_aeval_mul_inv_pow_mem_adjoin_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_natDegree_aeval_symm_minpoly_adjoin_coeff_le_of_transcendental
 
 set_option autoImplicit false

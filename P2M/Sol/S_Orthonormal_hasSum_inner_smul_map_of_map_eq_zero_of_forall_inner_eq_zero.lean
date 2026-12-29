@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Orthonormal_hasSum_inner_smul_map_of_map_eq_zero_of_forall_inner_eq_zero
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem main
       Topology.IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, Set.mem_preimage]
     have hrange : (V.subtype : V → E) '' Set.range b' = Set.range b := by
       ext y
-      simp only [Set.mem_image, Set.mem_range, Submodule.subtype_apply]
+      simp only [Set.mem_image, Set.mem_range]
       constructor
       · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
       · rintro ⟨i, rfl⟩; exact ⟨b' i, ⟨i, rfl⟩, rfl⟩

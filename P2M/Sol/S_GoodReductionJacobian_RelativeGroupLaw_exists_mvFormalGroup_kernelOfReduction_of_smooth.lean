@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_MvFormalGroup_PointsV2
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_formallySmooth_chart_of_section
-import Theorems.Thm_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent
-import Theorems.Thm_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
-import Theorems.Thm_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent
-import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_formallySmooth_chart_of_section
+public import Theorems.Thm_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent
+public import Theorems.Thm_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
+public import Theorems.Thm_MvFormalGroup_existsUnique_isComm_and_apply_eq_adicEval_of_natural_of_isNilpotent
+public import Theorems.Thm_MvFormalGroup_existsUnique_hom_apply_eq_adicEval_of_natural_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdi
   haveI : IsHausdorff J C := ⟨fun x hx => by
     have := hx n
     rw [hn] at this
-    simpa [SModEq.zero] using this⟩
+    simpa using this⟩
   haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
     by_cases hm : m ≤ n
     · exact hf hm
@@ -119,7 +124,7 @@ theorem le_degree_of_not_mem_Iic [Fintype σ] [DecidableEq σ] (N : ℕ) (d : σ
   have : ∃ s, N < d s := by
     by_contra h
     push Not at h
-    exact hd fun s => by simpa using h s
+    exact hd fun s => h s
   obtain ⟨s, hs⟩ := this
   calc N ≤ d s := hs.le
     _ ≤ d.degree := by
@@ -367,7 +372,7 @@ theorem exists_of_pb_mk_eq_one {J : Ideal C} (hJ : IsNilpotent J) (P : SchemeHom
   have hφJ : ∀ a : K.B, K.ε a = 0 → φ a ∈ J := by
     intro a ha
     have h := DFunLike.congr_fun hred a
-    simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, ha, map_zero] at h
+    simp only [AlgHom.comp_apply, ha, map_zero] at h
     exact Ideal.Quotient.eq_zero_iff_mem.mp h
   refine ⟨fun j => φ (K.x j), fun j => hφJ _ (K.hx j), ?_⟩
   have : φ = K.Φ (fun j => φ (K.x j)) := K.Φ_unique hJ (fun j => hφJ _ (K.hx j)) φ hφJ (fun _ => rfl)

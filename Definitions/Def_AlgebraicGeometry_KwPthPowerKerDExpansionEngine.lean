@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option maxHeartbeats 800000
 
 open Polynomial IntermediateField
@@ -23,14 +29,14 @@ theorem kw_pke_mem_of_isSeparable_of_pow_mem
   have hx_int : IsIntegral B x := by
     refine ⟨X ^ ℓ - C (⟨x ^ ℓ, hxp⟩ : B), ?_, ?_⟩
     · exact monic_X_pow_sub_C _ hℓ.out.ne_zero
-    · simp [Polynomial.eval₂_sub, hcoe]
+    · simp [hcoe]
   have hdvd : minpoly B x ∣ X ^ ℓ - C (⟨x ^ ℓ, hxp⟩ : B) :=
     minpoly.dvd B x
-      (by simp [Polynomial.aeval_def, Polynomial.eval₂_sub, hcoe])
+      (by simp [Polynomial.eval₂_sub, hcoe])
   have hmap_dvd : (minpoly B x).map (algebraMap B F) ∣ (X - C x) ^ ℓ := by
     have h1 : (X ^ ℓ - C (⟨x ^ ℓ, hxp⟩ : B) : Polynomial B).map (algebraMap B F)
         = X ^ ℓ - C (x ^ ℓ) := by
-      simp [Polynomial.map_sub, Polynomial.map_pow, hcoe]
+      simp [Polynomial.map_sub, hcoe]
     have h2 : (X - C x : Polynomial F) ^ ℓ = X ^ ℓ - C (x ^ ℓ) := by
       have h := sub_pow_char (X : Polynomial F) (C x)
       rwa [← map_pow] at h
@@ -72,7 +78,7 @@ def kw_pke_pthPowers : Subfield F := (frobenius F ℓ).fieldRange
 
 theorem kw_pke_mem_pthPowers_iff {y : F} :
     y ∈ kw_pke_pthPowers F ℓ ↔ ∃ g : F, g ^ ℓ = y := by
-  simp [kw_pke_pthPowers, RingHom.mem_fieldRange, frobenius_def]
+  simp [kw_pke_pthPowers, frobenius_def]
 
 theorem kw_pke_prime_field_pow (n : ℕ) : ((n : F)) ∈ kw_pke_pthPowers F ℓ := by
   have _ := kw_pke_axiomAnchor
@@ -112,7 +118,7 @@ theorem kw_pke_isIntegral_gen (t : F) :
         kw_pke_pthPowers F ℓ) = t ^ ℓ := rfl
   refine ⟨X ^ ℓ - C (⟨t ^ ℓ, (kw_pke_mem_pthPowers_iff F ℓ).mpr ⟨t, rfl⟩⟩ :
     kw_pke_pthPowers F ℓ), monic_X_pow_sub_C _ hℓ.out.ne_zero, ?_⟩
-  simp [Polynomial.eval₂_sub, hcoe]
+  simp [hcoe]
 
 theorem kw_pke_minpoly_natDegree_le (t : F) :
     (minpoly (kw_pke_pthPowers F ℓ) t).natDegree ≤ ℓ := by
@@ -124,7 +130,7 @@ theorem kw_pke_minpoly_natDegree_le (t : F) :
       ∣ X ^ ℓ - C (⟨t ^ ℓ, (kw_pke_mem_pthPowers_iff F ℓ).mpr ⟨t, rfl⟩⟩ :
         kw_pke_pthPowers F ℓ) :=
     minpoly.dvd _ t
-      (by simp [Polynomial.aeval_def, Polynomial.eval₂_sub, hcoe])
+      (by simp [Polynomial.eval₂_sub, hcoe])
   have hne : (X ^ ℓ - C (⟨t ^ ℓ, (kw_pke_mem_pthPowers_iff F ℓ).mpr ⟨t, rfl⟩⟩ :
       kw_pke_pthPowers F ℓ) : _) ≠ 0 :=
     (monic_X_pow_sub_C _ hℓ.out.ne_zero).ne_zero
@@ -173,8 +179,7 @@ theorem kw_pke_ker_d_pthPower (t : F)
       _ = ∑ i, ((c i : F)) * (t ^ (i : ℕ)) := by
           rw [map_sum]
           exact Finset.sum_congr rfl fun i _ => by rw [hval_smul, hval_basis]
-      _ = ∑ i, (a i) ^ ℓ * t ^ (i : ℕ) := by
-          exact Finset.sum_congr rfl fun i _ => by rw [ha i]
+      _ = ∑ i, (a i) ^ ℓ * t ^ (i : ℕ) := Finset.sum_congr rfl fun i _ => by rw [ha i]
 
   set s : F := ∑ i : Fin PB.dim, ((i : ℕ) : F) * (a i) ^ ℓ * t ^ ((i : ℕ) - 1) with hs
   have hDpow_zero : ∀ g : F, KaehlerDifferential.D K F (g ^ ℓ) = 0 := fun g => by
@@ -229,7 +234,7 @@ theorem kw_pke_ker_d_pthPower (t : F)
       exact hinj (by rw [hη, map_zero])
     intro i
     have hli := linearIndependent_iff'.mp PB.basis.linearIndependent Finset.univ m
-      (by simpa using hη0) i (Finset.mem_univ i)
+      (hη0) i (Finset.mem_univ i)
     have hcoe0 : ((m i : P) : F) = 0 := by rw [hli]; rfl
     simpa [hm] using hcoe0
 

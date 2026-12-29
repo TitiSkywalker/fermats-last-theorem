@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_eq_span_translates_of_isCuspidalAlong_of_isCosetEigenfunction
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_eq_span_translates_of_isCuspidalAlong_of_isCosetEigenfunction
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasWhittakerMultOne_of_ne_one_of_forall_mem_gl3CyclicSubspace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker3_eq_mul_prod_hasWhittakerMultOne_of_isCuspidalAlong
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar
 attribute [-instance] AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite
@@ -309,7 +313,7 @@ private theorem nnnorm_mul_apply_le {A B : Matrix (Fin 3) (Fin 3) L} {CA CB : NN
     rw [nnnorm_mul]
     exact mul_le_mul' (hA i l) (hB l j)
   refine (Finset.sum_le_sum hterm).trans ?_
-  simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin]
+  simp [Finset.card_univ, Fintype.card_fin]
 
 private theorem matrixSupSize_mul_le (k h : GL (Fin 3) L) :
     matrixSupSize (k * h) ≤ 3 * (matrixSupSize k * matrixSupSize h) := by
@@ -745,8 +749,8 @@ private theorem lowerUnipotent31_mem_converseCongruenceSet3 (a : ℕ) {x : v.adi
   · rw [lowerUnipotent31_inv_coe]
     fin_cases i <;> fin_cases j <;> simp [hx1, zero_le]
   · simp [zero_le]
-  · simpa using hx
-  · simp [zero_le]
+  · exact hx
+  · simp
 
 private theorem upperUnipotent3_mem_converseCongruenceSet3 (a : ℕ) {y : v.adicCompletion ℚ}
     (hy : Valued.v y ≤ 1) :
@@ -766,7 +770,7 @@ private theorem lowerUnipotent31_mul_upperUnipotent3_mem_converseCongruenceSet3 
   refine ⟨mul_mem (lowerUnipotent31_mem_converseCongruenceSet3 v a hx).1
     (upperUnipotent3_mem_converseCongruenceSet3 v a hy).1, ?_, ?_, ?_⟩
   · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, zero_le]
-  · simpa [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] using hx
+  · simpa [Matrix.mul_apply, Fin.sum_univ_three] using hx
   · simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, zero_le]
 
 private theorem lowerUnipotent31_mul_upperUnipotent3_apply_two_two (x y : v.adicCompletion ℚ) :
@@ -997,7 +1001,7 @@ private def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) : Matr
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat3, RingHom.mapMatrix_apply, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
@@ -1206,13 +1210,13 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 
 private theorem adeleEvalAt_adeleSingleAt_self (a : v.adicCompletion ℚ) :
     adeleEvalAt v (StandardAddChar.adeleSingleAt ℚ v a) = a := by
-  simp only [adeleEvalAt, RingHom.comp_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+  simp only [adeleEvalAt, RingHom.comp_apply, AdelicLevel.finAdeleEval_apply,
     StandardAddChar.adeleSingleAt_apply]
   exact StandardAddChar.finAdeleSingleAt_apply_self ℚ v a
 
 private theorem adeleEvalAt_adeleSingleAt_of_ne {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ v) (a : v.adicCompletion ℚ) :
     adeleEvalAt w (StandardAddChar.adeleSingleAt ℚ v a) = 0 := by
-  simp only [adeleEvalAt, RingHom.comp_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+  simp only [adeleEvalAt, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
     StandardAddChar.adeleSingleAt_apply]
   exact StandardAddChar.finAdeleSingleAt_apply_of_ne ℚ v a hw
 
@@ -1527,7 +1531,7 @@ private theorem exists_eq_smul_of_hasWhittakerMultOne (ψv : AddChar F ℂ) (R :
     rw [h, zero_smul] at hr0
     have h' := congrArg (fun L : gl3WhittakerFunctionalSpace (gl3CyclicRep w) ψv =>
       (L : gl3CyclicSubspace w →ₗ[ℂ] ℂ) ⟨w, self_mem_gl3CyclicSubspace w⟩) hr0
-    simp only [Submodule.coe_zero, LinearMap.zero_apply] at h'
+    simp only [LinearMap.zero_apply] at h'
     rw [hℓ0w] at h'
     exact zero_ne_one h'
   have hprop : ∀ Fc : gl3CyclicSubspace w, ℓT Fc = (rT / r0) * ℓ0 Fc := by
@@ -2149,7 +2153,7 @@ private theorem upperUnipotent3_mul_upperUnipotent3 (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 end Unipotent
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker3_eq_mul_prod_hasWhittakerMultOne_of_isCuspidalAlong.WhittakerCoefficientSplitting"

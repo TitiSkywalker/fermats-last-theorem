@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearIndependent_exists_det_submatrix_ne_zero
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem span_range_colAt_eq_top (f : Fin n → ι → k) (hf : LinearIndependent
     ext i
     have hi : φ (colAt f i) = 0 := hle (Submodule.subset_span ⟨i, rfl⟩)
     rw [hφ] at hi
-    simpa [colAt, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_comm] using hi
+    simpa [colAt, Finset.sum_apply, Pi.smul_apply, mul_comm] using hi
   have hc0 : ∀ j, c j = 0 := Fintype.linearIndependent_iff.mp hf c hsum
   apply hφ0
   apply LinearMap.pi_ext'
@@ -42,7 +48,7 @@ theorem span_range_colAt_eq_top (f : Fin n → ι → k) (hf : LinearIndependent
     LinearMap.zero_apply]
   have := hc0 j
   simp only [hc] at this
-  simpa using this
+  exact this
 
 theorem exists_submatrix_det_ne_zero_of_linearIndependent (f : Fin n → ι → k) (hf : LinearIndependent k f) :
     ∃ s : Fin n → ι, Function.Injective s ∧ (Matrix.of fun l j => f j (s l)).det ≠ 0 := by

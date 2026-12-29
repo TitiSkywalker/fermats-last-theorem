@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_pullback_squareZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_Scheme_Modules_IsInvertible_nonempty_iso_unit_of_dualNumber_of_reduction
 attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
@@ -29,7 +34,7 @@ theorem solution
     rw [Submodule.mem_bot]
     refine TrivSqZeroExt.ext ?_ ?_
     · simp [TrivSqZeroExt.fst_mul, ha]
-    · simp [TrivSqZeroExt.snd_mul, ha, hb]
+    · simp [ha, hb]
 
   have hsurj : Function.Surjective fst := fun c => ⟨TrivSqZeroExt.inl c, TrivSqZeroExt.fst_inl Cr c⟩
   let q : (DualNumber Cr ⧸ I) ≃+* Cr := RingHom.quotientKerEquivOfSurjective hsurj

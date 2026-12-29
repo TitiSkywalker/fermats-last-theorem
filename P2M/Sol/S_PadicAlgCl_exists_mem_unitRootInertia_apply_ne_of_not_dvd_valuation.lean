@@ -1,15 +1,18 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_GaloisRep_OrdinaryUnitClasses
-import Theorems.Thm_PadicAlgCl_exists_mem_inertiaSubgroupIn_apply_ne_of_forall_pow_eq_of_not_dvd_valuation
-import Theorems.Thm_PadicAlgCl_fixingSubgroup_fixedField_inertiaSubgroupIn
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_GaloisRep_OrdinaryUnitClasses
+public import Theorems.Thm_PadicAlgCl_exists_mem_inertiaSubgroupIn_apply_ne_of_forall_pow_eq_of_not_dvd_valuation
+public import Theorems.Thm_PadicAlgCl_fixingSubgroup_fixedField_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_mem_unitRootInertia_apply_ne_of_not_dvd_valuation
 attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO
@@ -41,13 +44,13 @@ theorem solution
   have hstab_closed : ∀ z : PadicAlgCl p, IsClosed {τ : Γ | τ z = z} := by
     intro z
     have : {τ : Γ | τ z = z} = ((MulAction.stabilizer Γ z : Subgroup Γ) : Set Γ) := by
-      ext τ; simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff, Set.mem_setOf_eq]; rfl
+      ext τ; simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff]; rfl
     rw [this]
     exact Subgroup.isClosed_of_isOpen _ (hstab_open z)
   have hmove_closed : ∀ z : PadicAlgCl p, IsClosed {τ : Γ | τ z ≠ z} := by
     intro z
     have : {τ : Γ | τ z ≠ z} = (((MulAction.stabilizer Γ z : Subgroup Γ) : Set Γ))ᶜ := by
-      ext τ; simp only [Set.mem_compl_iff, SetLike.mem_coe, MulAction.mem_stabilizer_iff, Set.mem_setOf_eq]; rfl
+      ext τ; simp only [SetLike.mem_coe, MulAction.mem_stabilizer_iff, Set.mem_setOf_eq]; rfl
     rw [this]
     exact (hstab_open z).isClosed_compl
 

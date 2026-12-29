@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_mul_eq_integral_mul_weight_mul_tsum_sub_average_of_isCuspidalFn
 
 open NumberField NumberField.AdelicHaar NumberField.AdelicBox AutomorphicForm MeasureTheory
@@ -456,7 +461,7 @@ private theorem integrable_mul_of_bounded_support (φ : G₂ → ℂ) (hφi : Lo
   refine (hind.mul_bdd hψ (Filter.Eventually.of_forall hB)).congr (Filter.Eventually.of_forall fun z => ?_)
   by_cases hz : z ∈ S
   · simp only [Set.indicator_of_mem hz]
-  · simp only [Set.indicator_of_notMem hz, hsupp z hz, mul_zero]
+  · simp only [hsupp z hz, mul_zero]
 
 private theorem finite_and_measurable_and_integrable
     (φ f : GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ) (x : GL (Fin 2) (AdeleRing (𝓞 K) K))

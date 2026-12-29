@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_TateCurve_DefectLines
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_DefectLines
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +65,7 @@ theorem nodal_xfun_yfun' {w : K} (hw : w ≠ 1) : yfun w ^ 2 + xfun w * yfun w =
 theorem defectCoeff_zero' (hu1 : u ≠ 1) : defectCoeff u 0 = 0 := by
   have hnodal := nodal_xfun_yfun' (K := K) (w := u) hu1
   simp only [defectCoeff, cauchyMul_zero, xCoeffFull_zero, yCoeffFull_zero, a₄Coeff_zero,
-    a₆Coeff_zero, zero_mul, add_zero]
+    a₆Coeff_zero, zero_mul]
   linear_combination hnodal
 
 end SeriesSummability
@@ -229,7 +235,7 @@ lemma norm_qshiftGamma_le (M : ℕ) : ‖(qshiftGamma M : K)‖ ≤ 2 * (M + 1 :
           rw [Nat.card_Icc]
           omega
         have hcard' : ((Finset.Icc 1 M).card : ℝ) ≤ (M + 1 : ℝ) := by exact_mod_cast hcard
-        nlinarith
+        linarith
 
 end Coefficients
 
@@ -706,7 +712,7 @@ lemma summable_of_shift_bound {f : ℕ × ℕ → K} {s ρ : ℝ}
   have hsupport : ∀ x ∉ Set.range shiftPair, f x = 0 := by
     intro x hx
     refine hvanish x fun hle => hx (mem_range_shiftPair hle)
-  have hcomp' : Summable (f ∘ shiftPair) := by exact hcomp
+  have hcomp' : Summable (f ∘ shiftPair) := hcomp
   exact (shiftPair_injective.summable_iff hsupport).mp hcomp'
 
 set_option maxHeartbeats 1000000 in
@@ -875,8 +881,7 @@ lemma tsum_hubTerm [CharZero K] (hu : 1 < ‖u‖) (hq0 : q ≠ 0) (hqu : ‖q�
   rw [tsum_eq_sum hvanish]
   rcases Nat.eq_zero_or_pos N with hN | hN
   · subst hN
-    have hempty : Finset.Icc 1 0 = (∅ : Finset ℕ) := by
-      exact Finset.Icc_eq_empty (by omega)
+    have hempty : Finset.Icc 1 0 = (∅ : Finset ℕ) := Finset.Icc_eq_empty (by omega)
     rw [hempty, Finset.sum_empty, defectCoeff_zero' hqu1, mul_zero, zero_mul]
   · rw [four_mul_defectCoeff_eq_sum_lines hqu0 hqu1 hN, Finset.sum_mul]
     refine Finset.sum_congr rfl fun k hk => ?_

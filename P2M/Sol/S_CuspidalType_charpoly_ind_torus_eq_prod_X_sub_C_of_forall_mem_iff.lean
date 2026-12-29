@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Theorems.Thm_CuspidalType_charpoly_ind_torus_eq_X_pow_orderOf_sub_one_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Theorems.Thm_CuspidalType_charpoly_ind_torus_eq_X_pow_orderOf_sub_one_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_charpoly_ind_torus_eq_prod_X_sub_C_of_forall_mem_iff
 
 set_option autoImplicit false
@@ -165,7 +170,7 @@ theorem forall_smul_eq_iff_mem_scalars (β : (GaloisField q 2)ˣ) :
       rw [Algebra.smul_def, mul_one] at h2
       exact h2.symm
     refine MonoidHom.mem_range.mpr ⟨a, Units.ext ?_⟩
-    simpa using hβ.symm
+    exact hβ.symm
   · intro hmem y
     obtain ⟨a, rfl⟩ := MonoidHom.mem_range.mp hmem
     induction y using Projectivization.ind with

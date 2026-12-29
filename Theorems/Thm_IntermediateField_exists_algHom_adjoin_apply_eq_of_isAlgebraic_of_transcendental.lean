@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IntermediateField_exists_algHom_adjoin_apply_eq_of_isAlgebraic_of_transcendental
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IntermediateField_exists_algHom_adjoin_apply_eq_of_isAlgebraic_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IntermediateField.exists_algHom_adjoin_apply_eq_of_isAlgebraic_of_transcendental
     (K : Type*) {L L' : Type*} [Field K] [Field L] [Algebra K L] [Field L'] [Algebra K L']

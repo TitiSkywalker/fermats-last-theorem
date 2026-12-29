@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm
 
 set_option autoImplicit false
@@ -134,7 +140,7 @@ theorem invariants_of_mem {π : Kv} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ ≤ 1) {m
     intro i j
     rw [hdl]
     fin_cases i <;> fin_cases j
-    · simp only [Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    · simp only [Fin.zero_eta, Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_fin_one, norm_zpow]
       exact zpow_le_zpow_right_of_le_one₀ hπpos hπ1 hm
     · simp [zpow_nonneg (norm_nonneg π) m₂]
@@ -169,7 +175,7 @@ theorem invariants_of_mem {π : Kv} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ ≤ 1) {m
       exact norm_mul_entry_le_of_right K v (norm_mul_entry_le_of_left K v hai hgC) hbi i j
     have h11 := hdlC 1 1
     rw [hdl] at h11
-    simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       norm_zpow] at h11
     exact absurd (h11.trans_lt (hlt p.1 p.2)) (lt_irrefl _)
 
@@ -209,13 +215,12 @@ theorem mem_doubleCoset_of_norm_apply_zero_zero {π : Kv} (hπ0 : π ≠ 0) {n :
     · rw [Matrix.GeneralLinearGroup.val_mkOfDetNeZero]
       fin_cases i <;> fin_cases j
       · simp [A]
-      · simp only [A, Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val',
-          Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
+      · simp only [A, Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.cons_val_zero]
         exact h00.le
-      · simp only [A, Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.of_apply, Matrix.cons_val',
+      · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, Matrix.of_apply, Matrix.cons_val',
           Matrix.cons_val_zero, Matrix.cons_val_fin_one, Matrix.cons_val_one]
         exact hδx.le
-      · simp only [A, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+      · simp only [Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
           Matrix.cons_val_fin_one]
         exact hzn
     · rw [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, hA_det, norm_neg, norm_div, hdet, norm_zpow, div_self]
@@ -227,7 +232,7 @@ theorem mem_doubleCoset_of_norm_apply_zero_zero {π : Kv} (hπ0 : π ≠ 0) {n :
       · simp [B]
       · simp [B]
       · simp [B]
-      · simp only [B, Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
+      · simp only [Fin.mk_one, Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one,
           Matrix.cons_val_fin_one]
         exact hyx
     · rw [Matrix.GeneralLinearGroup.val_mkOfDetNeZero, hB_det, norm_neg, norm_one]
@@ -239,11 +244,11 @@ theorem mem_doubleCoset_of_norm_apply_zero_zero {π : Kv} (hπ0 : π ≠ 0) {n :
   have hw' : w = (δ + y * z) / x := by rw [hδ']; field_simp; ring
   ext i j : 1
   fin_cases i <;> fin_cases j
-  · simp [A, B, Matrix.mul_apply, Fin.sum_univ_two, hx]
-  · simp [A, B, Matrix.mul_apply, Fin.sum_univ_two, hy]
+  · simp [A, B, Matrix.mul_apply, hx]
+  · simp [A, B, Matrix.mul_apply, hy]
     field_simp
   · simp [A, B, Matrix.mul_apply, Fin.sum_univ_two, hz]
-  · simp [A, B, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [A, B, Matrix.mul_apply]
     field_simp
     rw [← hw, hw']
     field_simp
@@ -370,12 +375,12 @@ theorem mem_doubleCoset_iff_norm {π : Kv} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ �
     rw [Units.val_mul, hz_coe, hd_coe, hdl, Matrix.smul_mul, Matrix.one_mul]
     ext i j : 1
     fin_cases i <;> fin_cases j
-    · simp only [hc, Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    · simp only [hc, Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_fin_one, smul_eq_mul, Fin.zero_eta, Fin.isValue]
       rw [← zpow_add₀ hπ0]; congr 1; ring
     · simp
     · simp
-    · simp [hc]
+    · simp
 
   have hzc : ∀ x : GL (Fin 2) Kv, z * x = x * z := fun x => by
     refine Units.ext ?_

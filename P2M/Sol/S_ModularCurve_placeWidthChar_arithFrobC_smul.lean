@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_placeWidthChar_arithFrobC_smul
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000

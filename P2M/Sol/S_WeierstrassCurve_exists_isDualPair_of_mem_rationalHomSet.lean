@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_DualIsogenyAPI
-import Definitions.Def_DualIsogenyExistence
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_exists_frobenius_comp_rational_of_comp_eq_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_rational_verschiebung_of_charP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_DualIsogenyAPI
+public import Definitions.Def_DualIsogenyExistence
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_exists_frobenius_comp_rational_of_comp_eq_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_rational_verschiebung_of_charP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX
@@ -142,7 +147,7 @@ theorem finite_setOf_equation (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -202,7 +207,7 @@ theorem finite_preimage {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A �
     intro b hb
     refine ⟨b - a, ?_, by simp⟩
     simp only [Set.mem_preimage, Set.mem_singleton_iff] at hb
-    simp [map_sub, hb]
+    simp [hb]
   · refine Set.finite_empty.subset ?_
     intro b hb
     exact ht ⟨b, hb⟩
@@ -223,7 +228,7 @@ theorem neg_mem_rationalHomSet {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rat
         ((Affine.nonsingular_neg ..).mpr h') := by
     rw [AddMonoidHom.neg_apply, hP]; rfl
   refine exists_some_of_eq W₂ hneg rfl ?_
-  simp only [Affine.negY, map_sub, map_neg, map_mul, bc_CC]
+  simp only [map_sub, map_neg, map_mul, bc_CC]
   change -(bc x y nY / bc x y dY) - algebraMap F k W₂.a₁ * (bc x y nX / bc x y dX)
       - algebraMap F k W₂.a₃ = _
   field_simp
@@ -430,7 +435,7 @@ theorem stage_iterate (hV : Ver (k := k) W₁ p) (hp : 0 < p) :
       have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.ne'
       refine (finite_preimage μ hker (finite_torsion (k := k) W₁ hp0)).subset ?_
       intro Q hQ
-      simp only [Set.mem_setOf_eq, AddMonoidHom.zsmul_apply] at hQ
+      simp only [Set.mem_setOf_eq] at hQ
       exact hQ
     have hIH := stage_iterate hV hp t ((p : ℤ) • μ) hstep hker'
     rw [smul_smul] at hIH

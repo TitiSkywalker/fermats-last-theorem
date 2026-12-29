@@ -1,45 +1,39 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
-import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
-import Theorems.Thm_CerednikDrinfeld_Omega_countable_of_isDiscrete
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_upperHalfPlane_forall_pmoebius_ne_and_of_countable_of_archimedean
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
-import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
-import Definitions.Def_Valuation_CompletionAlgebra
-import Theorems.Thm_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
-import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_connected_and_colorable_two
-import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
-import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
-import Theorems.Thm_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_eq_theta_of_mulEquiv_of_apply_eq_conj
-import Theorems.Thm_CerednikDrinfeld_Omega_pullbackAlong_single_place_eq_sum_of_forall_ord_mul_card_stabilizer_eq_of_algEquiv
-import Theorems.Thm_CerednikDrinfeld_Omega_restrictAlong_place_eq_smul_inv_and_inertiaDegAlong_eq_one_of_forall_mem_iff
-import Theorems.Thm_CerednikDrinfeld_Omega_comp_subtype_eq_prod_of_forall_eq_theta
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_pmoebius_mem_affinoid
-import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_degTotal_eq_index_of_mumfordQuotient_conj
-import Theorems.Thm_CerednikDrinfeld_Omega_ord_place_invariantFieldOf_mul_card_stabilizer_eq_ordAt_sub_ordAt_of_cast_card_ne_zero_of_map_le_typePreserving_of_exists_v_le_of_v_card_eq_one
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_monoidHom_fracAct_thetaMer_eq
+public import Theorems.Thm_CerednikDrinfeld_Omega_isDiscrete_of_finite_stabilizer_stdVertex
+public import Theorems.Thm_CerednikDrinfeld_Omega_countable_of_isDiscrete
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_finite_stabilizer_vertex_of_finite_stabilizer_dart
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_mem_upperHalfPlane_forall_pmoebius_ne_and_of_countable_of_archimedean
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder
+public import Theorems.Thm_ValuationSubring_isAlgClosed_completion_of_liesOverPrime
+public import Definitions.Def_Valuation_CompletionAlgebra
+public import Theorems.Thm_CerednikDrinfeld_Mumford_exists_presentation_conj_apply_eq_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_pushforward_apply_eq_of_forall_addMonoidHom_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_BruhatTits_tree_isTree
+public import Theorems.Thm_CerednikDrinfeld_Mumford_vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter
+public import Theorems.Thm_ValuationSubring_valuation_completion_ratClosure_natCast_pos_and_lt_one_and_rankOne_of_liesOverPrime
+public import Theorems.Thm_CerednikDrinfeld_Mumford_existsUnique_ribbonKernel_hom_comp_eq_of_forall_mem_stabilizer
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_pmoebius_eq_theta_of_mulEquiv_of_apply_eq_conj
+public import Theorems.Thm_CerednikDrinfeld_Omega_pullbackAlong_single_place_eq_sum_of_forall_ord_mul_card_stabilizer_eq_of_algEquiv
+public import Theorems.Thm_CerednikDrinfeld_Omega_comp_subtype_eq_prod_of_forall_eq_theta
+public import Theorems.Thm_CerednikDrinfeld_Mumford_finiteHom_degTotal_eq_index_of_mumfordQuotient_conj
+public import Theorems.Thm_CerednikDrinfeld_Omega_ord_place_invariantFieldOf_mul_card_stabilizer_eq_ordAt_sub_ordAt_of_cast_card_ne_zero_of_map_le_typePreserving_of_exists_v_le_of_v_card_eq_one
+public import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_exists_eFull_eq_mk_single_sub_single_and_eFull_comp_pushforward_eq_mk_pullbackAlong_of_mumfordQuotient_theta_of_v_card_stabilizer_eq_one
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq CerednikDrinfeld.Mumford.walkOverlap_nil_right CerednikDrinfeld.Mumford.walkOverlap_nil_left LocalGL2.swapUnit_val AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq
@@ -445,7 +439,7 @@ theorem finiteIndex_conj
   have hHG₂ : ∀ h : PGL(2, K₀), h ∈ Γd.map ρ → (ρ g)⁻¹ * h * ρ g ∈ Γc.map ρ := by
     rintro h ⟨γ, hγ, rfl⟩
     obtain ⟨γ', hγ', hconj⟩ := Subgroup.mem_map.mp (hArr hγ)
-    refine ⟨g⁻¹ * γ * g, ?_, by simp [map_mul, map_inv]⟩
+    refine ⟨g⁻¹ * γ * g, ?_, by simp [map_inv]⟩
     have : g⁻¹ * γ * g = γ' := by rw [← hconj]; simp [MulAut.conj_apply, mul_assoc]
     rw [this]; exact hγ'
   let Γ' : Subgroup ↥(Γc.map ρ) := (Γd.map ρ).comap ((MulAut.conj (ρ g)).toMonoidHom.comp (Γc.map ρ).subtype)
@@ -552,7 +546,7 @@ theorem S7a_push
     rintro h ⟨γ, hγ, rfl⟩
     obtain ⟨γ', hγ', hconj⟩ := Subgroup.mem_map.mp (hArr hγ)
     refine ⟨g⁻¹ * γ * g, ?_, by simp [map_mul, map_inv]⟩
-    have : g⁻¹ * γ * g = γ' := by rw [← hconj]; simp [MulAut.conj_apply, mul_assoc]
+    have : g⁻¹ * γ * g = γ' := by rw [← hconj]; simp [mul_assoc]
     rw [this]; exact hγ'
   let Γ' : Subgroup ↥(Γc.map ρ) := (Γd.map ρ).comap ((MulAut.conj (ρ g)).toMonoidHom.comp (Γc.map ρ).subtype)
   have hΓ' : ∀ x : ↥(Γc.map ρ), x ∈ Γ' ↔ ρ g * (x : PGL(2, K₀)) * (ρ g)⁻¹ ∈ Γd.map ρ := by
@@ -840,7 +834,7 @@ theorem solution
       rw [Subgroup.map_map, Subgroup.map_map]
       congr 1
       ext x
-      simp [MulAut.conj_apply]
+      simp
     have hdΛ : Γd.map ρ ≤ (Γc.map (MulAut.conj g).toMonoidHom).map ρ := Subgroup.map_mono hArr
     haveI instGAΛ : Mumford.GraphAction ↥((Γc.map (MulAut.conj g).toMonoidHom).map ρ) (BruhatTits.tree R₀ K₀) :=
       Skel.graphAction_subgroup' _ _
@@ -853,7 +847,7 @@ theorem solution
         intro σ
         have hσ2 : (σ : PGL(2, K₀)) ∈ (Γc.map ρ).map (MulAut.conj (ρ g)).toMonoidHom := by rw [← hmapeq]; exact σ.2
         obtain ⟨y, hy, hyσ⟩ := Subgroup.mem_map.mp hσ2
-        rw [← hyσ]; simpa [MulAut.conj_apply, mul_assoc] using hy
+        rw [← hyσ]; simpa [mul_assoc] using hy
       refine Finite.of_injective (β := ↥(MulAction.stabilizer ↥(Γc.map ρ) ((ρ g)⁻¹ • d)))
         (fun σ => ⟨⟨(ρ g)⁻¹ * ((σ : ↥((Γc.map (MulAut.conj g).toMonoidHom).map ρ)) : PGL(2, K₀)) * ρ g, hmem' σ⟩, by
           rw [MulAction.mem_stabilizer_iff]

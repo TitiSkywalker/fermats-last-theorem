@@ -1,12 +1,18 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.Algebra.Group.Units.Equiv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import P2M.Util
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RepresentationTheory.Irreducible
+public import Mathlib.Algebra.Group.Units.Equiv
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_toSubmodule_eq_top_of_ne_bot
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ private def sumZero (q : ℕ) [Fact q.Prime] (F : Type*) [Field F] : Submodule F
   LinearMap.ker (∑ x : ZMod q, LinearMap.proj x)
 
 private theorem mem_sumZero {f : ZMod q → F} : f ∈ sumZero q F ↔ ∑ x, f x = 0 := by
-  simp [sumZero, LinearMap.mem_ker, LinearMap.sum_apply]
+  simp [sumZero, LinearMap.sum_apply]
 
 private def qDeltaSubOne (F : Type*) [Field F] (x : ZMod q) : ZMod q → F := fun y => (if y = x then (q : F) else 0) - 1
 
@@ -103,7 +109,7 @@ private theorem finrank_sumZero (q : ℕ) [Fact q.Prime] (F : Type*) [Field F] :
   have hsurj : LinearMap.range (∑ x : ZMod q, (LinearMap.proj x : (ZMod q → F) →ₗ[F] F)) = ⊤ := by
     rw [LinearMap.range_eq_top]
     intro c
-    exact ⟨Pi.single 0 c, by simp [LinearMap.sum_apply, Pi.single_apply]⟩
+    exact ⟨Pi.single 0 c, by simp [LinearMap.sum_apply]⟩
   have h := LinearMap.finrank_range_add_finrank_ker (∑ x : ZMod q, (LinearMap.proj x : (ZMod q → F) →ₗ[F] F))
   rw [hsurj, finrank_top, Module.finrank_self, Module.finrank_fintype_fun_eq_card, ZMod.card] at h
   unfold sumZero
@@ -122,7 +128,7 @@ private theorem unipotent_zero : unipotent q 0 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
 private theorem diagElem_mul (a b : (ZMod q)ˣ) : diagElem q (a * b) = diagElem q a * diagElem q b := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem diagElem_one : diagElem q 1 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp
@@ -149,7 +155,7 @@ private theorem trace_diagElem_eq_zero (hsum : ∑ t : ZMod q, ρ (unipotent q t
     have hab : (a : ZMod q) * (a : ZMod q)⁻¹ = 1 := mul_inv_cancel₀ a.ne_zero
     have hkey : unipotent q s * diagElem q a * unipotent q (-s) = diagElem q a * unipotent q t := by
       rw [ht]
-      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, -ZMod.inv_coe_unit]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, -ZMod.inv_coe_unit]
       linear_combination (-s) * hab
     rw [← ρ.map_mul, ← hkey, ρ.map_mul, LinearMap.trace_mul_comm, ← ρ.map_mul, ← mul_assoc, ← unipotent_add,
       neg_add_cancel, unipotent_zero, one_mul]
@@ -212,7 +218,7 @@ private noncomputable def orbitMap (v₀ : V) : (ZMod q → F) →ₗ[F] V :=
   ∑ x : ZMod q, (LinearMap.proj x : (ZMod q → F) →ₗ[F] F).smulRight (ρ (unipotent q x) v₀)
 
 private theorem orbitMap_apply (v₀ : V) (f : ZMod q → F) : orbitMap ρ v₀ f = ∑ x, f x • ρ (unipotent q x) v₀ := by
-  simp [orbitMap, LinearMap.sum_apply]
+  simp [orbitMap]
 
 private theorem orbitMap_translate (v₀ : V) (s : ZMod q) (f : ZMod q → F) :
     orbitMap ρ v₀ (translate s f) = ρ (unipotent q (-s)) (orbitMap ρ v₀ f) := by
@@ -261,15 +267,15 @@ private theorem isIrreducible_of_sum_unipotent_eq_zero [FiniteDimensional F V]
     refine (stable ⊥ fun g v hv => by simp_all).resolve_right fun heq => ?_
     have hmem : qDeltaSubOne F (0 : ZMod q) ∈ (⊥ : Submodule F V).comap φ ⊓ sumZero q F := by
       rw [heq]; exact qDeltaSubOne_mem 0
-    have h0 : φ (qDeltaSubOne F 0) = 0 := by simpa using hmem.1
+    have h0 : φ (qDeltaSubOne F 0) = 0 := hmem.1
     rw [hφ, orbitMap_qDeltaSubOne_zero ρ v₀ hsum] at h0
     exact smul_ne_zero hq hv₀ h0
   have hinj : Function.Injective (φ.domRestrict (sumZero q F)) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     rintro ⟨f, hf⟩ hf0
-    have : f ∈ (⊥ : Submodule F V).comap φ ⊓ sumZero q F := ⟨by simpa using hf0, hf⟩
+    have : f ∈ (⊥ : Submodule F V).comap φ ⊓ sumZero q F := ⟨hf0, hf⟩
     rw [hker] at this
-    exact Subtype.ext (by simpa using this)
+    exact Subtype.ext (this)
 
   have hrange : LinearMap.range (φ.domRestrict (sumZero q F)) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
@@ -285,7 +291,7 @@ private theorem isIrreducible_of_sum_unipotent_eq_zero [FiniteDimensional F V]
     apply Subrepresentation.toSubmodule_injective
     refine (Submodule.eq_bot_iff _).mpr fun n hn => ?_
     obtain ⟨⟨f, hf⟩, rfl⟩ := (LinearMap.range_eq_top.mp hrange) n
-    have : f ∈ N.toSubmodule.comap φ ⊓ sumZero q F := ⟨by simpa using hn, hf⟩
+    have : f ∈ N.toSubmodule.comap φ ⊓ sumZero q F := ⟨hn, hf⟩
     rw [hN] at this
     simp [(Submodule.mem_bot F).mp this]
   · right
@@ -293,7 +299,7 @@ private theorem isIrreducible_of_sum_unipotent_eq_zero [FiniteDimensional F V]
     refine top_unique fun n _ => ?_
     obtain ⟨⟨f, hf⟩, rfl⟩ := (LinearMap.range_eq_top.mp hrange) n
     have hfN : f ∈ N.toSubmodule.comap φ ⊓ sumZero q F := by rw [hN]; exact hf
-    simpa using hfN.1
+    exact hfN.1
 
 end Assemble
 

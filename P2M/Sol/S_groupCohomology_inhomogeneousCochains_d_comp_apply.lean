@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_inhomogeneousCochains_d_comp_apply
 
 set_option autoImplicit false
@@ -13,5 +19,5 @@ theorem solution
   have h := (cochainsMap (MonoidHom.id G) φ).comm n (n + 1)
 
   have h2 := congrArg (fun T => (ModuleCat.Hom.hom T) x) h
-  simp only [ModuleCat.hom_comp, LinearMap.comp_apply, cochainsMap_id_f_hom_eq_compLeft] at h2
+  simp only [ModuleCat.hom_comp, cochainsMap_id_f_hom_eq_compLeft] at h2
   exact h2

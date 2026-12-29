@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CharacterClosure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CharacterClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_dualBaseChangeLin_bijective_integral
 
 set_option autoImplicit false
@@ -209,7 +215,7 @@ theorem map_bc_comul_pairing (w : F ⊗[O] CartierDual O A) (x y : F ⊗[O] A) :
               (((1 : F) ⊗ₜ[O] rr.left i) ⊗ₜ[F] (c ⊗ₜ[O] rr.right i)))) (x ⊗ₜ[F] y)
           = bc O F A ((1 : F) ⊗ₜ[O] rr.left i) x * bc O F A (c ⊗ₜ[O] rr.right i) y := by
       intro i x y
-      simp only [TensorProduct.map_tmul, AlgEquiv.toLinearMap_apply]
+      simp only [TensorProduct.map_tmul]
       erw [TensorProduct.dualDistrib_apply]
       rfl
     erw [hco, pairingAux_sum]

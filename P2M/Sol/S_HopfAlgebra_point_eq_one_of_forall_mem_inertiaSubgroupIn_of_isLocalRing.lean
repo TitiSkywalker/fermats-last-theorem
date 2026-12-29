@@ -1,13 +1,16 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
-import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
+public import Theorems.Thm_HopfAlgebra_point_eq_one_of_pow_eq_one_of_sub_counit_mem_maximalIdeal
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+public import Theorems.Thm_HopfAlgebra_isUnit_withConv_algHom
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_isLocalRing
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_of_isLocalRing
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -76,7 +79,7 @@ private theorem comap_isMaximal {I : Ideal H} [I.IsPrime] (hpI : (algebraMap (ra
       (GaloisRep.irreducible_natCast_ratLocalizedAt p Fact.out)
   have hle : IsLocalRing.maximalIdeal (ratLocalizedAt p) ≤ I.comap (algebraMap (ratLocalizedAt p) H) := by
     rw [hmax, Ideal.span_le, Set.singleton_subset_iff]
-    simpa using hpI
+    exact hpI
   have hne : I.comap (algebraMap (ratLocalizedAt p) H) ≠ ⊤ := Ideal.IsPrime.ne_top inferInstance
   rw [← (IsLocalRing.maximalIdeal.isMaximal (ratLocalizedAt p)).eq_of_le hne hle]
   exact IsLocalRing.maximalIdeal.isMaximal _
@@ -88,7 +91,7 @@ private theorem ker_eq_maximalIdeal {K : Type*} [CommRing K] [IsDomain K] (φ : 
   haveI : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
   have hmax : (RingHom.ker φ).IsMaximal :=
     Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := ratLocalizedAt p) (RingHom.ker φ)
-      (comap_isMaximal (by simpa [RingHom.mem_ker] using hp))
+      (comap_isMaximal (by simpa using hp))
   exact IsLocalRing.eq_maximalIdeal hmax
 
 private theorem valuation_sub_counit_lt_one (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime p)
@@ -106,8 +109,8 @@ private theorem valuation_sub_counit_lt_one (P : ValuationSubring (AlgebraicClos
     rw [ValuationSubring.valuation_lt_one_iff, ← ValuationSubring.mem_nonunits_iff]
     simp at hP ⊢
     exact hP
-  have hιp : ιP p = (p : P) := Subtype.ext (by simp [ιP])
-  have hfp : fP (algebraMap (ratLocalizedAt p) H p) = (p : P) := Subtype.ext (by simp [fP])
+  have hιp : ιP p = (p : P) := Subtype.ext (by simp)
+  have hfp : fP (algebraMap (ratLocalizedAt p) H p) = (p : P) := Subtype.ext (by simp)
   have h1 : φ₁ (algebraMap (ratLocalizedAt p) H p) = 0 := by
     simp only [φ₁, RingHom.comp_apply, hfp]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr hpP
@@ -284,5 +287,4 @@ theorem solution
     (hf : ∀ σ ∈ P.inertiaSubgroupIn ℚ,
       ∀ g : WithConv (H →ₐ[GaloisRep.ratLocalizedAt p] AlgebraicClosure ℚ),
         (∀ h : H, g h = σ (f h)) → g = f) :
-    f = 1 := by
-  exact DichA1Proof.point_eq_one hp hp2 H P hP f hf
+    f = 1 := DichA1Proof.point_eq_one hp hp2 H P hP f hf

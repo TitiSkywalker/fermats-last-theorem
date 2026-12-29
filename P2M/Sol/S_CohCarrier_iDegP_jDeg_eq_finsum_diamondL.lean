@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_iDegP_jDeg_eq_finsum_diamondL
 
 set_option autoImplicit false
@@ -67,7 +73,7 @@ theorem diamondRaw_mul (σ τ : ↥(Gamma0 L)) (φ : H1 L H 𝒪) :
     φ (Additive.ofMul (conjHom L H σ (conjHom L H τ γ)))
   have : conjHom L H (σ * τ) γ = conjHom L H σ (conjHom L H τ γ) := by
     apply Subtype.ext
-    simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, mul_inv_rev]
+    simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul]
     group
   rw [this]
 

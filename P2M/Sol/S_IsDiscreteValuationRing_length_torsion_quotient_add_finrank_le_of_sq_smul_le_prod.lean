@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_length_torsion_quotient_add_finrank_le_of_sq_smul_le_prod
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem length_SQ_add (A B C : Submodule R M) (hAB : A ≤ B) (hBC : B ≤ C) :
     Module.length R (SQ A C) = Module.length R (SQ A B) + Module.length R (SQ B C) := by
 
   let f : SQ A B →ₗ[R] SQ A C :=
-    (A.comap B.subtype).mapQ (A.comap C.subtype) (Submodule.inclusion hBC) (fun x hx => by simpa using hx)
+    (A.comap B.subtype).mapQ (A.comap C.subtype) (Submodule.inclusion hBC) (fun x hx => hx)
   let g : SQ A C →ₗ[R] SQ B C :=
     (A.comap C.subtype).mapQ (B.comap C.subtype) LinearMap.id (fun x hx => by exact hAB hx)
   have hf : Function.Injective f := by
@@ -55,7 +61,7 @@ variable [IsDomain R]
 def sat (P : Submodule R M) : Submodule R M := (Submodule.torsion R (M ⧸ P)).comap P.mkQ
 
 theorem mem_sat {P : Submodule R M} {x : M} : x ∈ sat P ↔ ∃ a : R, a ≠ 0 ∧ a • x ∈ P := by
-  simp only [sat, Submodule.mem_comap, Submodule.mkQ_apply, Submodule.mem_torsion_iff]
+  simp only [sat, Submodule.mem_comap, Submodule.mkQ_apply]
   constructor
   · rintro ⟨a, ha⟩
     refine ⟨a, nonZeroDivisors.ne_zero a.2, ?_⟩
@@ -78,7 +84,7 @@ theorem length_torsion_quot (F P : Submodule R M) (hPF : P ≤ F) :
   have hker : LinearMap.ker φ = P.comap (F ⊓ sat P).subtype := by
     ext x
     simp only [φ, LinearMap.mem_ker, LinearMap.comp_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero,
-      Submodule.mem_comap, Submodule.subtype_apply]
+      Submodule.subtype_apply]
     rfl
   have hrange : LinearMap.range φ = Submodule.torsion R (↥F ⧸ P.comap F.subtype) := by
     ext y
@@ -159,7 +165,7 @@ theorem length_SQ_smul (a : R) (ha : a ≠ 0) (A B : Submodule R M) (hAB : A ≤
   have hf₀ : ∀ y : ↥B, ((f₀ y : ↥(a • B)) : M) = a • (y : M) := fun y => rfl
   let f : SQ A B →ₗ[R] SQ (a • A) (a • B) :=
     (A.comap B.subtype).mapQ ((a • A).comap (a • B).subtype) f₀ (fun y hy => by
-      simp only [Submodule.mem_comap, Submodule.subtype_apply, hf₀]
+      simp only [Submodule.mem_comap, hf₀]
       exact (Submodule.mem_smul_pointwise_iff_exists _ _ _).mpr ⟨y, hy, rfl⟩)
   symm
   refine (LinearEquiv.ofBijective f ⟨?_, ?_⟩).length_eq

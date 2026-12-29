@@ -1,18 +1,24 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.RingTheory.Flat.Equalizer
-import Mathlib.LinearAlgebra.Eigenspace.Charpoly
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_finrank_iInf_maxGenEigenspace_baseChange_eq_mul_prod_rootMultiplicity_of_isAlgClosed
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem cancelBaseChange_baseChange_baseChange_apply (T : Module.End K W) (x : �
     | add a b ha hb =>
       simp only [LinearMap.baseChange_tmul] at ha hb ⊢
       simp only [tmul_add, map_add, ha, hb]
-    | tmul e w => simp [LinearMap.baseChange_tmul, AlgebraTensorModule.cancelBaseChange_tmul]
+    | tmul e w => simp [LinearMap.baseChange_tmul]
 
 theorem finrank_iInf_ker_pow_baseChange_tower {Q : Type} [Fintype Q]
     (U : Q → Module.End K W) (μ : Q → E) (k : Q → ℕ) :
@@ -114,7 +120,7 @@ theorem finrank_iInf_ker_pow_baseChange_tower {Q : Type} [Fintype Q]
         (TensorProduct.piRight E Ω Ω (fun _ : Q => E ⊗[K] W)).toLinearMap ∘ₗ (LinearMap.pi g).baseChange Ω := by
       apply TensorProduct.AlgebraTensorModule.curry_injective
       ext ω x
-      simp [LinearMap.baseChange_tmul]
+      simp
     rw [← LinearMap.ker_pi, hcomp, LinearEquiv.ker_comp]
   rw [hpi]
 

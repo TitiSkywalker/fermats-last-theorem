@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_nilEval_X_of_mem
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
         exfalso
         have : m i ≤ 0 := by
           have := h1 i
-          simpa using this
+          exact this
         rw [h2] at this
         simp at this
       · rfl
@@ -42,7 +48,7 @@ theorem solution
       · subst hm
         have hle : Finsupp.single i 1 ≤ Finsupp.equivFunOnFinite.symm (fun _ : σ => n) := by
           rw [Finsupp.single_le_iff]
-          simpa using hn1
+          exact hn1
         simp [hle]
       · simp [hm, Ne.symm hm]
     rw [ht, MvPolynomial.aeval_X]

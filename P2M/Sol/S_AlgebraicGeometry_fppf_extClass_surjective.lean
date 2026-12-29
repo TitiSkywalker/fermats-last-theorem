@@ -1,8 +1,14 @@
-import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
-import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FppfCohomologyLES
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
+public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_fppf_extClass_surjective
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ theorem CategoryTheory.Abelian.Ext.exists_shortExact_extClass_eq
     { τ₁ := 𝟙 Y
       τ₂ := pullback.fst S.g φ
       τ₃ := φ
-      comm₁₂ := by dsimp only [S', S]; rw [Category.id_comp, hι'fst]
+      comm₁₂ := by dsimp only [S']; rw [Category.id_comp, hι'fst]
       comm₂₃ := hpc }
   refine ⟨pullback S.g φ, ι', pullback.snd S.g φ, hι'snd, hS', ?_⟩
   have hnat := ShortComplex.ShortExact.extClass_naturality hS' hS ψ

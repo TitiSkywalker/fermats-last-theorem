@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_subgroup_units_map_val_eq_withDensity_of_abs_det_eq
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_Measure_exists_isHaarMeasure_subgroup_units_map_val_eq_withDensity_of_abs_det_eq
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isInvInvariant_twistedCentralizer_completion_of_isNormConjugator_scalar
 
 set_option autoImplicit false
@@ -343,7 +348,7 @@ theorem isClosed_twistedCentralizer :
   have h : ((twistedCentralizer K L F σ δ : Subgroup (GL (Fin 2) (E K L F))) : Set (GL (Fin 2) (E K L F))) =
       (fun t : GL (Fin 2) (E K L F) => t * δ * (sigmaGL K L F σ t)⁻¹) ⁻¹' {δ} := by
     ext t
-    simp only [SetLike.mem_coe, Set.mem_preimage, Set.mem_singleton_iff]
+    simp only [Set.mem_preimage, Set.mem_singleton_iff]
     exact mem_sigmaCentralizer_iff
   rw [h]
   refine IsClosed.preimage ?_ isClosed_singleton
@@ -871,7 +876,7 @@ theorem map_sc {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (c : Rˣ)
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   show f ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : Matrix (Fin 2) (Fin 2) R) i j) = _
   rw [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp_all [sc, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply]
+  split_ifs <;> simp_all [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply]
 
 theorem exists_hN (c : Fˣ) (δ y : GL (Fin 2) (E K L F)) (hδ : IsNormConjugator K L F σ (sc c) δ y) :
     ∃ cδ : (E K L F)ˣ, (normString K L F σ δ : ME K L F) = (cδ : E K L F) • (1 : ME K L F) := by

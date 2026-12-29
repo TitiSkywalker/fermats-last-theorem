@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Theorems.Thm_ModularCurve_exists_forall_coeff_smul_mem_and_exists_inv_coeff_mem_of_forall_ord_neg
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Theorems.Thm_ModularCurve_exists_forall_coeff_smul_mem_and_exists_inv_coeff_mem_of_forall_ord_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_integralCoeffs_of_integral_affineBaseInf
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_cuspidalDivisor₀ ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -59,7 +62,7 @@ theorem coeffRed_eq_zero_iff (x : integralCoeffs A.toSubring) :
   constructor
   · intro h n
     have := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffRed_coeff, HahnSeries.coeff_zero] at this
+    simp only [HahnSeries.coeff_zero] at this
     exact (redT_eq_zero_iff A (x.2 n)).mp this
   · intro h
     ext n
@@ -114,11 +117,11 @@ theorem coe_mem_integralCoeffs_of_mem_inf {c : FB} (hc : c ∈ affineBaseInf M A
     rcases hx with ⟨a, rfl⟩ | rfl
     · rw [coe_constantsHom]; exact constSeries_mem_integralCoeffs A.toSubring ⟨a, a.2⟩
     · rw [coe_inv_jBar]; exact inv_jqModC_mem_integralCoeffs A
-  | zero => simpa using zero_mem _
-  | one => simpa using one_mem _
-  | add x y _ _ hx hy => simpa using add_mem hx hy
-  | neg x _ hx => simpa using neg_mem hx
-  | mul x y _ _ hx hy => simpa using mul_mem hx hy
+  | zero => exact zero_mem _
+  | one => exact one_mem _
+  | add x y _ _ hx hy => exact add_mem hx hy
+  | neg x _ hx => exact neg_mem hx
+  | mul x y _ _ hx hy => exact mul_mem hx hy
 
 theorem affineBaseInf_le (W : Place Qb FB) (hj : ((jBar M : FB)⁻¹ : FB) ∈ W.toValuationSubring) :
     affineBaseInf M A ≤ W.toValuationSubring.toSubring := by

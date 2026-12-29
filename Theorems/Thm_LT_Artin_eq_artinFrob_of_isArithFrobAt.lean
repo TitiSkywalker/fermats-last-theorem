@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import P2M.Util
-import P2M.Sol.S_LT_Artin_eq_artinFrob_of_isArithFrobAt
+module
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import P2M.Util
+public import P2M.Sol.S_LT_Artin_eq_artinFrob_of_isArithFrobAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,27 +1,33 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Mathlib.RingTheory.Discriminant
-import Mathlib.RingTheory.Adjoin.PowerBasis
-import Mathlib.FieldTheory.PrimitiveElement
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.FieldTheory.LinearDisjoint
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.Polynomial.RationalRoot
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Mathlib.RingTheory.Discriminant
+public import Mathlib.RingTheory.Adjoin.PowerBasis
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.FieldTheory.LinearDisjoint
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Polynomial.RationalRoot
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_weierstrassP_qExpansion_package
 
 set_option autoImplicit false
@@ -75,7 +81,7 @@ def smulLatticeEquiv (a : ℂ) (ha : a ≠ 0) (L : PeriodPair) :
 theorem weierstrassP_smulPeriodPair (a : ℂ) (ha : a ≠ 0) (L : PeriodPair) (z : ℂ) :
     weierstrassP (smulPeriodPair a ha L) (a * z) = a⁻¹ ^ 2 * weierstrassP L z := by
   have key : ∀ u : ℂ, 1 / (a * u) ^ 2 = a⁻¹ ^ 2 * (1 / u ^ 2) := fun u => by
-    simp [one_div, mul_pow, inv_pow, mul_comm]
+    simp [one_div, mul_pow, mul_comm]
   simp only [weierstrassP]
   rw [← (smulLatticeEquiv a ha L).tsum_eq, ← tsum_mul_left]
   congr with l
@@ -88,7 +94,7 @@ section B2_lipschitz
 
 theorem summable_one_div_add_int_sq (w : ℂ) :
     Summable fun n : ℤ ↦ 1 / (w + n) ^ 2 := by
-  simpa [one_div] using EisensteinSeries.linear_right_summable w 1 (k := 2) le_rfl
+  simpa using EisensteinSeries.linear_right_summable w 1 (k := 2) le_rfl
 
 theorem tsum_one_div_add_int_sq_neg (w : ℂ) :
     ∑' n : ℤ, 1 / (-w + n) ^ 2 = ∑' n : ℤ, 1 / (w + n) ^ 2 := by
@@ -101,7 +107,7 @@ theorem tsum_one_div_sub_int_sq (w : ℂ) :
     ∑' n : ℤ, 1 / (w - n) ^ 2 = ∑' n : ℤ, 1 / (w + n) ^ 2 := by
   rw [← (Equiv.neg ℤ).tsum_eq]
   refine tsum_congr fun n ↦ ?_
-  simp [sub_eq_add_neg]
+  simp
 
 theorem lipschitz_two_of_im_pos {w : ℂ} (hw : 0 < w.im) :
     ∑' n : ℤ, 1 / (w + n) ^ 2 =
@@ -115,7 +121,7 @@ theorem lipschitz_two_of_im_neg {w : ℂ} (hw : w.im < 0) :
     ∑' n : ℤ, 1 / (w + n) ^ 2 =
       (2 * π * I) ^ 2 * ∑' m : ℕ, (m : ℂ) * cexp (-(2 * π * I * w)) ^ m := by
   rw [← tsum_one_div_add_int_sq_neg, lipschitz_two_of_im_pos (w := -w) (by simpa using hw)]
-  simp [mul_neg]
+  simp
 
 theorem summable_nat_mul_cexp_pow {w : ℂ} (hw : 0 < w.im) :
     Summable fun m : ℕ ↦ (m : ℂ) * cexp (2 * π * I * w) ^ m := by
@@ -128,26 +134,26 @@ theorem cexp_two_pi_I_mul_ne_one {x : ℂ} (hx : x ∈ Complex.integerComplement
   have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
   have : x = n := by
     have := congrArg (· / (2 * π * I)) hn
-    simpa [mul_div_assoc, div_self h2, mul_comm] using this
+    simpa [mul_div_assoc, div_self h2] using this
   exact hx ⟨n, this.symm⟩
 
 theorem lipschitz_two_closed_of_im_pos {x : ℂ} (hx : 0 < x.im) :
     ∑' n : ℤ, 1 / (x + n) ^ 2 =
       (2 * π * I) ^ 2 * (cexp (2 * π * I * x) / (1 - cexp (2 * π * I * x)) ^ 2) := by
   rw [lipschitz_two_of_im_pos hx, tsum_coe_mul_geometric_of_norm_lt_one]
-  simpa using UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨x, hx⟩
+  exact UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨x, hx⟩
 
 theorem lipschitz_two_closed_of_im_neg {x : ℂ} (hx : x.im < 0) :
     ∑' n : ℤ, 1 / (x + n) ^ 2 =
       (2 * π * I) ^ 2 * (cexp (2 * π * I * x) / (1 - cexp (2 * π * I * x)) ^ 2) := by
   have hr : ‖cexp (-(2 * π * I * x))‖ < 1 := by
-    simpa [mul_neg] using UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨-x, by simpa using hx⟩
+    simpa using UpperHalfPlane.norm_exp_two_pi_I_lt_one ⟨-x, by simpa using hx⟩
   have hq0 : cexp (2 * π * I * x) ≠ 0 := Complex.exp_ne_zero _
   have hq1 : 1 - cexp (2 * π * I * x) ≠ 0 := by
     intro h0
     have h1 : ‖cexp (2 * π * I * x)‖ = 1 := by rw [(sub_eq_zero.mp h0).symm, norm_one]
     rw [Complex.norm_exp] at h1
-    have : (2 * π * I * x).re = -(2 * π * x.im) := by simp [mul_comm]
+    have : (2 * π * I * x).re = -(2 * π * x.im) := by simp
     rw [this, Real.exp_eq_one_iff] at h1
     nlinarith [Real.pi_pos]
   have hr1 : 1 - cexp (-(2 * π * I * x)) ≠ 0 := by
@@ -281,7 +287,7 @@ theorem lipschitz_two_of_im_neg' {w : ℂ} (hw : w.im < 0) :
     ∑' n : ℤ, 1 / (w + n) ^ 2 =
       (2 * π * I) ^ 2 * ∑' m : ℕ, (m : ℂ) * cexp (2 * π * I * (-w)) ^ m := by
   rw [lipschitz_two_of_im_neg hw]
-  simp [mul_neg]
+  simp
 
 theorem cexp_two_pi_I_mul_add (a b : ℂ) :
     cexp (2 * π * I * (a + b)) = cexp (2 * π * I * a) * cexp (2 * π * I * b) := by
@@ -314,7 +320,7 @@ theorem lipschitz_row_pair {z τ : ℂ} (hτ : 0 < τ.im) (hz₁ : -τ.im < z.im
     linarith
   have hC : 0 < (z - (-(c : ℂ)) * τ).im := by
     simp only [Complex.sub_im, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.natCast_re,
-      Complex.natCast_im, neg_zero, zero_mul, add_zero]
+      Complex.natCast_im, neg_zero, zero_mul]
     linarith
   have hD : ((-(c : ℂ)) * τ).im < 0 := by
     simp only [Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.natCast_re,
@@ -397,7 +403,7 @@ theorem hasSum_weierstrassP_prod (L : PeriodPair) (z : ℂ) :
   have h := (L.latticeEquivProd.symm.toEquiv.hasSum_iff (f := fun l : L.lattice ↦
       1 / (z - (l : ℂ)) ^ 2 - 1 / (l : ℂ) ^ 2)).mpr (L.hasSum_weierstrassP z)
   refine h.congr_fun fun p ↦ ?_
-  simp only [Function.comp_apply, LinearEquiv.coe_toEquiv, wpSummand]
+  simp only [Function.comp_apply, LinearEquiv.coe_toEquiv]
   have hcoe : ((L.latticeEquivProd.symm p : L.lattice) : ℂ) = p.1 * L.ω₁ + p.2 * L.ω₂ :=
     L.latticeEquiv_symm_apply p
   rw [hcoe]
@@ -431,7 +437,7 @@ theorem wpRow_periodPairOfTau_split (τ : ℍ) (z : ℂ) (c : ℤ) :
       (∑' d : ℤ, 1 / ((z - c * (τ : ℂ)) - d) ^ 2) - ∑' d : ℤ, 1 / (c * (τ : ℂ) + d) ^ 2 := by
     rw [← hA.tsum_sub hB]
     refine tsum_congr fun d ↦ ?_
-    simp only [wpSummand, periodPairOfTau_ω₁, periodPairOfTau_ω₂, mul_one]
+    simp only [wpSummand, periodPairOfTau_ω₁, periodPairOfTau_ω₂]
     ring
   rw [step, tsum_one_div_sub_int_sq]
 
@@ -441,7 +447,7 @@ theorem weierstrassP_periodPairOfTau_eq_row_sum (τ : ℍ) (z : ℂ) :
                   - ∑' d : ℤ, 1 / (c * (τ : ℂ) + d) ^ 2) := by
   rw [weierstrassP_eq_tsum_tsum]
   exact tsum_congr fun c ↦ by
-    simpa [wpSummand, periodPairOfTau_ω₁, periodPairOfTau_ω₂, mul_one]
+    simpa [wpSummand, periodPairOfTau_ω₂, mul_one]
       using wpRow_periodPairOfTau_split τ z c
 
 end B2_rearrange
@@ -491,7 +497,7 @@ lemma norm_qN (N : ℕ) (τ : ℂ) : ‖qN N τ‖ = Real.exp (-(2 * π * τ.im 
   rw [qN, Complex.norm_exp]
   congr 1
   rw [show 2 * (π : ℂ) * I * τ / N = (2 * π * I * τ) / (N : ℕ) from rfl, Complex.div_natCast_re]
-  simp [mul_comm]
+  simp
   ring
 
 private lemma torsion_term_aux (ζ q : ℂ) (hq : q ≠ 0) (a₁ a₂ k m : ℕ) :
@@ -713,7 +719,7 @@ theorem differentiableOn_wpTorsionSeries {N a₁ a₂ : ℕ} (ha₁ : a₁ < N) 
   set U : Set ℂ := {τ : ℂ | B < τ.im} with hU
   have hUopen : IsOpen U := isOpen_lt continuous_const Complex.continuous_im
   have hτ₀U : τ₀ ∈ U := by
-    simp only [hU, Set.mem_setOf_eq, hB]; simp only [Set.mem_setOf_eq] at hτ₀; linarith
+    simp only [hU, Set.mem_setOf_eq]; simp only [Set.mem_setOf_eq] at hτ₀; linarith
   have hUsub : U ⊆ {τ : ℂ | 0 < τ.im} := fun τ hτ ↦ lt_trans hB0 hτ
   set ρ : ℝ := Real.exp (-(2 * π * B / N)) with hρ
   have hN : 0 < N := by omega
@@ -833,6 +839,6 @@ theorem solution :
       simp only [Matrix.cons_val_zero] at h1
       exact h1 h0
     have hL' : L' = smulPeriodPair c hc L := by
-      refine PeriodPair.ext_omega ?_ ?_ <;> simp [smulPeriodPair, hω₁, hω₂]
+      refine PeriodPair.ext_omega ?_ ?_ <;> simp [hω₁, hω₂]
     rw [hL']
     exact weierstrassP_smulPeriodPair c hc L z

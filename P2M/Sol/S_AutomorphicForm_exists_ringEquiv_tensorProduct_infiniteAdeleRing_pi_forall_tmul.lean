@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Mathlib.RingTheory.TensorProduct.Pi
-import Mathlib.Topology.Algebra.Group.OpenMapping
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Mathlib.RingTheory.TensorProduct.Pi
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_ringEquiv_tensorProduct_infiniteAdeleRing_pi_forall_tmul
 
 set_option autoImplicit false

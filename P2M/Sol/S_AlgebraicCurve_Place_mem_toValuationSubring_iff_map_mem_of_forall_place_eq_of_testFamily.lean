@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_mem_toValuationSubring_iff_map_mem_of_forall_place_eq_of_testFamily
 
 set_option autoImplicit false
@@ -39,7 +44,7 @@ theorem mem_nonunits_iff_mem_and {L : Type*} [Field L] (B : ValuationSubring L) 
         have h4 : (((u⁻¹ : Bˣ) : B) : L) * y = 1 := by
           have := congrArg (Subtype.val) h3
           rw [hu] at this
-          simpa using this
+          exact this
         rw [← (eq_inv_of_mul_eq_one_left h4)]
         exact ((u⁻¹ : Bˣ) : B).2
 

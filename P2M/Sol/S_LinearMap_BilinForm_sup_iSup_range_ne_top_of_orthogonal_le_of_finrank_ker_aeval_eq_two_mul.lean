@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_BilinForm_sup_iSup_range_ne_top_of_orthogonal_le_of_finrank_ker_aeval_eq_two_mul
 
 set_option autoImplicit false

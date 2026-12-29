@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.Galois.Infinite
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_exists_baseChange_eq_of_forall_smul_eq
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point

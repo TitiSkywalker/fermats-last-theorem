@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsOpen_exists_numberField_ker_restrictNormalHom_le
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsOpen_exists_numberField_ker_restrictNormalHom_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsOpen.exists_numberField_ker_restrictNormalHom_le
     {H : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)}

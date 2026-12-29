@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
 
 open MeasureTheory Filter Complex Metric Set
@@ -96,7 +101,7 @@ theorem fderiv_η_apply (z v : ℂ) :
       ((deriv φ (‖z - a‖ ^ 2 / ε ^ 2) / ε ^ 2 * (2 * ⟪z - a, v⟫_ℝ) : ℝ) : ℂ) := by
   rw [(hasFDerivAt_η a z).fderiv]
   simp only [ContinuousLinearMap.coe_comp', Function.comp_apply, ContinuousLinearMap.coe_smul',
-    Pi.smul_apply, two_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_id', id_eq,
+    Pi.smul_apply, ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_id', id_eq,
     coe_innerSL_apply, smul_eq_mul, ofRealCLM_apply]
   push_cast
   ring
@@ -105,7 +110,7 @@ theorem D_η (z : ℂ) :
     D (η a ε) z = ((deriv φ (‖z - a‖ ^ 2 / ε ^ 2) / ε ^ 2 : ℝ) : ℂ) * (z - a) := by
   unfold D
   rw [fderiv_η_apply a, fderiv_η_apply a]
-  have h1 : ⟪z - a, (1 : ℂ)⟫_ℝ = (z - a).re := by simp [Complex.inner]
+  have h1 : ⟪z - a, (1 : ℂ)⟫_ℝ = (z - a).re := by simp
   have h2 : ⟪z - a, I⟫_ℝ = (z - a).im := by simp [Complex.inner]; ring
   rw [h1, h2]
   push_cast
@@ -147,8 +152,7 @@ theorem D_mul {f g : ℂ → ℂ} {z : ℂ} (hf : DifferentiableAt ℝ f z) (hg 
     D (fun w => f w * g w) z = f z * D g z + g z * D f z := by
   unfold D
   rw [fderiv_fun_mul hf hg]
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_smul', Pi.smul_apply,
-    smul_eq_mul]
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_smul', Pi.smul_apply]
   ring
 
 theorem D_continuous {f : ℂ → ℂ} (hf : ContDiff ℝ 1 f) : Continuous (D f) := by
@@ -302,7 +306,7 @@ theorem main (h : ℂ → ℂ) (hh : ContDiff ℝ 1 h) (hsupp : HasCompactSuppor
       rw [← D_add (hk₁.differentiable one_ne_zero z) (hk₂.differentiable one_ne_zero z)]
       congr 1
       funext w
-      simp only [hk₁_def, hk₂_def]
+      simp only [hk₁_def]
       ring
     have hDk₁ : ∀ z, D k₁ z = h z * D e z + e z * D h z := fun z => D_mul (hhd z) (hed z)
 
@@ -404,7 +408,7 @@ theorem main (h : ℂ → ℂ) (hh : ContDiff ℝ 1 h) (hsupp : HasCompactSuppor
             rw [integral_const_mul, integral_const_mul,
               integral_indicator_const _ measurableSet_closedBall, measureReal_def,
               Complex.volume_closedBall]
-            simp only [smul_eq_mul, mul_one]
+            simp only [smul_eq_mul]
             rw [ENNReal.toReal_mul, ← ENNReal.ofReal_pow (by positivity), ENNReal.toReal_ofReal
               (by positivity)]
             simp
@@ -449,7 +453,7 @@ theorem main (h : ℂ → ℂ) (hh : ContDiff ℝ 1 h) (hsupp : HasCompactSuppor
     refine this.trans ?_
     rw [mul_div_assoc']
     rw [div_le_iff₀ (by positivity)]
-    nlinarith
+    linarith
   have := norm_le_zero_iff.1 h0
   exact sub_eq_zero.1 this
 

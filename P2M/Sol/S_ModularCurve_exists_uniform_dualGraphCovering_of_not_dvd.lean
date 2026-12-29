@@ -1,30 +1,25 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Definitions.Def_ModularCurve_FinitePlaceLift
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_ModularCurve_ReductionModL
-import Theorems.Thm_ModularCurve_exists_constantReduction_isGood_isPlaceReductionModL
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_ConstantReduction_isPointwise_of_hasPrincipalDivisors
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_span_residue_eq_riemannRochSpace_of_isEmbBasis_of_isGood
-import Theorems.Thm_ModularCurve_exists_uniform_window_smul_mem_integers
-import Theorems.Thm_ModularCurve_exists_uniform_adapted_basis
-import Theorems.Thm_AlgebraicCurve_ComponentChart_prox_eq_of_chartData_of_minor
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Theorems.Thm_ModularCurve_exists_constantReduction_isGood_isPlaceReductionModL
+public import Theorems.Thm_AlgebraicCurve_ConstantReduction_isPointwise_of_hasPrincipalDivisors
+public import Theorems.Thm_ModularCurve_ell_eq_degree_add_one_sub_genusFF_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_span_residue_eq_riemannRochSpace_of_isEmbBasis_of_isGood
+public import Theorems.Thm_ModularCurve_exists_uniform_window_smul_mem_integers
+public import Theorems.Thm_ModularCurve_exists_uniform_adapted_basis
+public import Theorems.Thm_AlgebraicCurve_ComponentChart_prox_eq_of_chartData_of_minor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_uniform_dualGraphCovering_of_not_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.Gamma0Pair.isElliptic WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite
 attribute [-instance] WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -39,6 +34,7 @@ attribute [-simp] TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a
 attribute [-simp] ModularCurve.CharPReduction.coeffRed_coeff ModularCurve.CharPReduction.redLocHom_apply ModularCurve.PlaceSpecialization.mk.injEq ModularCurve.PlaceSpecialization.mk.sizeOf_spec
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -951,10 +947,10 @@ theorem solution (N : ℕ) [NeZero N] {r : ℕ}
     exact absurd (by simp [ComponentChart.ofConstantReduction_dom] : Q ∈ _) (hPQ 0 (by
       simp [ComponentChart.ofConstantReduction_dom]))
   case c5 =>
-    refine ⟨0, by simp [ComponentChart.ofConstantReduction_dom], fun l => ?_⟩
+    refine ⟨0, by simp, fun l => ?_⟩
     obtain ⟨c, hc0, hcB, hcB', hcmem, hcres⟩ := hwin A hA R hGood hDeur l
     refine ⟨c, hc0, hcB, hcB', ?_⟩
-    simp only [ComponentChart.ofConstantReduction_integers]
+    simp only
     exact ⟨hcmem, hcres⟩
 
   case cRES =>
@@ -992,8 +988,7 @@ theorem solution (N : ℕ) [NeZero N] {r : ℕ}
     have hsum := UniformCoveringCase.fibre_mass_count (ComponentChart.ofConstantReduction R hR) hTmem hTres0
       (P := P) (by simp [ComponentChart.ofConstantReduction_dom])
       (by simp [ComponentChart.ofConstantReduction_nodes]) D hD
-    simp only [ComponentChart.ofConstantReduction_placeMap,
-      ComponentChart.ofConstantReduction_dom, Set.mem_univ, true_and] at hsum
+    simp only [ComponentChart.ofConstantReduction_dom, Set.mem_univ, true_and] at hsum
 
     have hsum1 : (1 : ℤ)
         = ∑ w ∈ D.support.filter (fun w => R.placeMap w = R.placeMap P), D w := by

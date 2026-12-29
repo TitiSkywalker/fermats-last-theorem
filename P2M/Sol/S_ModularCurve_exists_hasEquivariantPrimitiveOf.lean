@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodOf
-import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Theorems.Thm_Subgroup_IsArithmetic_exists_nat_mem_strictPeriods_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_hasEquivariantPrimitiveOf
 
 open scoped MatrixGroups Real Manifold ModularForm
@@ -45,7 +50,7 @@ theorem exists_primitive {h : ℝ} {g : ℍ → ℂ} (hh : 0 < h) (hper : Period
     (Complex.differentiableOn_dslope (ball_mem_nhds 0 one_pos)).mpr hΦdiff
   have hΦ₁mul : ∀ q : ℂ, q * Φ₁ q = Φ q := fun q => by
     have := sub_smul_dslope Φ 0 q
-    simpa [hΦ0, smul_eq_mul] using this
+    simpa [hΦ0] using this
   obtain ⟨Ψ, hΨ0, hΨ⟩ := (hΦ₁diff.isExactOn_ball).with_val_at 0 0
   have hqball : ∀ τ : ℍ, 𝕢 h ↑τ ∈ ball (0:ℂ) 1 := by
     intro τ
@@ -209,7 +214,7 @@ theorem exists_equivariantPrimitive :
       linear_combination this
     rw [h1]
     have : Tendsto (fun w : ℍ => (Gδ ∘ ofComplex) ↑w) atImInfty (𝓝 0) := by
-      simpa [Function.comp_def, ofComplex_apply] using hGδ0
+      simpa [Function.comp_def] using hGδ0
     simpa using this.add_const c
 
 end Assembly

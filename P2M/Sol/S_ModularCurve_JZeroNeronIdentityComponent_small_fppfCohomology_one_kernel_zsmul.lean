@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Theorems.Thm_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Theorems.Thm_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_small_fppfCohomology_one_kernel_zsmul
 
 set_option autoImplicit false

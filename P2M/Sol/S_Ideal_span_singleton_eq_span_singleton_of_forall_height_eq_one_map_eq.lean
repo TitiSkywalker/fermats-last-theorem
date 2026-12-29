@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_span_singleton_eq_span_singleton_of_forall_height_eq_one_map_eq
 set_option autoImplicit false
 set_option maxHeartbeats 3200000

@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
 
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Mathlib
-import P2M.Util
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_diagUnitGL2_mul_eq_zero_of_lt_valued_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false
@@ -140,7 +144,7 @@ theorem torus_mul_upperUnipotent3 (v : IsDedekindDomain.HeightOneSpectrum (Numbe
       upperUnipotent3 ((u : v.adicCompletion ℚ) * x) y ((u : v.adicCompletion ℚ) * z) * iotaGL (diagUnitGL2 u) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, upperUnipotent3, diagUnitGL2, Matrix.mul_apply, Fin.sum_univ_three]
+    simp [embedMat2, diagUnitGL2, Matrix.mul_apply, Fin.sum_univ_three]
 end Ws31.TS
 
 theorem solution

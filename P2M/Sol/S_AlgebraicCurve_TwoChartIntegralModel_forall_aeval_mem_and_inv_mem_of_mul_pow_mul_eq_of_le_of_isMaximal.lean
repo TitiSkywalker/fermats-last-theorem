@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_forall_aeval_mem_and_inv_mem_of_mul_pow_mul_eq_of_le_of_isMaximal
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ theorem solution
   obtain ⟨b, c, hb, hc, hgtc⟩ := h3
   have hgbartc : gbar * (φA t) ^ n * φA c = φA b := by
     have h1 : gO * (⟨(t : F), hAO t⟩ : ↥O) ^ n * ⟨(c : F), hAO c⟩ = ⟨(b : F), hAO b⟩ :=
-      Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_pow] at hgtc ⊢; exact hgtc)
+      Subtype.ext (by simp only [Subring.coe_pow] at hgtc ⊢; exact hgtc)
     have h2 := congrArg (IsLocalRing.residue ↥O) h1
     rw [map_mul, map_mul, map_pow] at h2
     rw [hgbar, hφA, hφA, hφA]
@@ -160,7 +166,7 @@ theorem solution
     intro hgbarW
     apply hnonunitW t ht
     have hprod : (⟨gbar, hgbarW⟩ : ↥W) * ⟨φA t, hφAW t⟩ ^ n * ⟨φA c, hφAW c⟩ = ⟨φA b, hφAW b⟩ :=
-      Subtype.ext (by simp only [Subring.coe_mul, Subring.coe_pow] at hgbartc ⊢; exact hgbartc)
+      Subtype.ext (by simp only [Subring.coe_mul] at hgbartc ⊢; exact hgbartc)
     have hub : IsUnit ((⟨gbar, hgbarW⟩ : ↥W) * ⟨φA t, hφAW t⟩ ^ n * ⟨φA c, hφAW c⟩) := by
       rw [hprod]; exact hunitW b hb
     have hn0 : n ≠ 0 := by omega

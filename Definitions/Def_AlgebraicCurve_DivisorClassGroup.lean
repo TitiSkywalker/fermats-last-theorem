@@ -1,13 +1,19 @@
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Valuation.Discrete.Basic
-import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Data.Finsupp.SMul
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Ring.Subring.Pointwise
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.Bezout
+module
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Valuation.Discrete.Basic
+public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Data.Finsupp.SMul
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.Algebra.Ring.Subring.Pointwise
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.Bezout
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,7 +53,7 @@ theorem _root_.ValuationSubring.not_isField_of_ne_top {A : ValuationSubring F} (
     obtain ⟨b, hb⟩ := hf.mul_inv_cancel hxi0
     have hb' : x⁻¹ * (b : F) = 1 := by
       have h := congrArg (Subtype.val) hb
-      simpa using h
+      exact h
     have hbx : (b : F) = x := by
       field_simp at hb'
       exact hb'
@@ -136,7 +142,7 @@ theorem ord_mul {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) :
 theorem ord_inv (f : F) : v.ord f⁻¹ = -v.ord f := by
   rcases eq_or_ne f 0 with rfl | hf
   · simp
-  · simp only [ord, map_inv₀, WithZero.log_inv, neg_neg]
+  · simp only [ord, map_inv₀, WithZero.log_inv]
 
 theorem ord_coe_unit (u : v.toValuationSubringˣ) :
     v.ord ((u : v.toValuationSubring) : F) = 0 := by
@@ -147,16 +153,16 @@ theorem ord_coe_irreducible {π : v.toValuationSubring} (hπ : Irreducible π) :
   simp [ord, v.adicValuation_coe_irreducible hπ]
 
 theorem ord_zpow (f : F) (n : ℤ) : v.ord (f ^ n) = n * v.ord f := by
-  simp only [ord, map_zpow₀, WithZero.log_zpow, smul_eq_mul]
+  simp only [ord, map_zpow₀, WithZero.log_zpow]
   ring
 
 theorem ord_unit_smul_zpow (u : v.toValuationSubringˣ) {π : v.toValuationSubring}
     (hπ : Irreducible π) (n : ℤ) :
     v.ord (((u : v.toValuationSubring) : F) * ((π : F) ^ n)) = n := by
   have hπF : (π : F) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hu : ((u : v.toValuationSubring) : F) ≠ 0 := by
-    simp [ne_eq, ZeroMemClass.coe_eq_zero]
+    simp [ne_eq]
   rw [v.ord_mul hu (zpow_ne_zero n hπF), v.ord_coe_unit u, zero_add,
     v.ord_zpow _ _, v.ord_coe_irreducible hπ, mul_one]
 

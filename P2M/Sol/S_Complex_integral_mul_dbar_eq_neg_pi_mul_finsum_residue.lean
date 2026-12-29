@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
-import Theorems.Thm_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_mul_dbar_eq_zero_of_differentiableOn
+public import Theorems.Thm_Complex_integral_inv_sub_mul_dbar_eq_neg_pi_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_mul_dbar_eq_neg_pi_mul_finsum_residue
 
 open MeasureTheory Filter Complex Metric Set
@@ -201,7 +206,7 @@ theorem main (U : Set ℂ) (hU : IsOpen U) (F c : ℂ → ℂ)
   obtain ⟨T, hmemT⟩ : ∃ T : Finset ℂ, ∀ p, p ∈ T ↔ p ∈ tsupport h ∧ c p ≠ 0 := by
     have hfinT : {z ∈ tsupport h | c z ≠ 0}.Finite :=
       hfin.subset fun z hz => ⟨hz.1, Or.inl hz.2⟩
-    exact ⟨hfinT.toFinset, fun p => by simp [Set.Finite.mem_toFinset]⟩
+    exact ⟨hfinT.toFinset, fun p => by simp⟩
 
   obtain ⟨R, hR⟩ : ∃ R : ℂ → ℂ, ∀ z, R z = ∑ p ∈ T, c p / (z - p) := ⟨_, fun z => rfl⟩
   obtain ⟨G, hG⟩ : ∃ G : ℂ → ℂ, ∀ z, G z = Freg F c z - R z := ⟨_, fun z => rfl⟩

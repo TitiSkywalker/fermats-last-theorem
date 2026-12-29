@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Rep_exists_hom_coind_res_comp_eq_index_smul
-import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Rep_exists_hom_coind_res_comp_eq_index_smul
+public import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_corestriction_comp_res_eq_index_nsmul
 
 set_option autoImplicit false

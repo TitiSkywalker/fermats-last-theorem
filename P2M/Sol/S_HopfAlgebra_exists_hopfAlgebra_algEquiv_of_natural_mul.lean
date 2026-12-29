@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfAlgebra_algEquiv_of_natural_mul
 
 set_option autoImplicit false
@@ -144,13 +150,13 @@ theorem solution
     intro x
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [LinearMap.rTensor_tmul]
+    | tmul a b => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   have hmapS_l : ∀ x : W ⊗[A] W, (map (AlgHom.id A W) S) x = S.toLinearMap.lTensor W x := by
     intro x
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [LinearMap.lTensor_tmul]
+    | tmul a b => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   have hlmul : ∀ x : W ⊗[A] W, (lmul' A (S := W)) x = LinearMap.mul' A W x := fun x =>
     congrArg (fun (φ : W ⊗[A] W →ₗ[A] W) => φ x) (lmul'_toLinearMap (R := A) (S := W))

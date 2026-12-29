@@ -1,21 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Mathlib.Analysis.MellinTransform
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_add_eq_mul_mulConvGaussian_of_weightOne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_eq_mul_exp_and_eq_zero_of_discrete
-import Theorems.Thm_LanglandsTunnell_mellin_mulConvGaussian_eq_archFactor_principal
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Mathlib.Analysis.MellinTransform
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_add_eq_mul_mulConvGaussian_of_weightOne
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_eq_mul_exp_and_eq_zero_of_discrete
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_W_diagOne_add_mul_W_diagOne_neg_ne_zero_of_one_le_weight
 attribute [-simp] AutomorphicForm.iotaZsqrtdNegTwo_apply AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U
 
@@ -59,7 +62,7 @@ theorem rotGL_mem {c d : ℝ} (h : c ≠ 0 ∨ d ≠ 0) : rotGL h ∈ rowIsometr
   refine ⟨by rw [rotGL_coe, det_rotM h], ?_, ?_⟩
   · rw [rotGL_coe, det_rotM h, norm_one]
   · intro x y
-    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotGL_coe, rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     field_simp
     linear_combination (-(x ^ 2 + y ^ 2)) * hr2
@@ -107,15 +110,15 @@ theorem exists_torus_ne_zero {P : RealArchParam} (D : ArchDatumR P) (k : ℤ)
   have hXrot : Xm * rotM c d = G := by
     ext i j
     fin_cases i <;> fin_cases j
-    · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, hα, hβ, ← hr]
+    · simp [hXm, rotM, Matrix.mul_apply, hα, hβ, ← hr]
       field_simp
       linear_combination (-(G 0 0)) * hr2
-    · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, hα, hβ, ← hr]
+    · simp [hXm, rotM, Matrix.mul_apply, hα, hβ, ← hr]
       field_simp
       linear_combination (-(G 0 1)) * hr2
-    · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, ← hr, ← hc]
+    · simp [hXm, rotM, Matrix.mul_apply, ← hr, ← hc]
       field_simp
-    · simp [hXm, rotM, Matrix.mul_apply, Fin.sum_univ_two, ← hr, ← hd]
+    · simp [hXm, rotM, Matrix.mul_apply, ← hr, ← hd]
       field_simp
   have hαr : α * r ≠ 0 := by
     have h1 : Xm.det = α * r := by rw [hXm, Matrix.det_fin_two_of]; ring
@@ -137,7 +140,7 @@ theorem exists_torus_ne_zero {P : RealArchParam} (D : ArchDatumR P) (k : ℤ)
 
   have hXm_eq : Xm = r • (unip (β / r) * diagOne (α / r)) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hXm, ArchR.unip, ArchR.diagOne, Matrix.smul_apply] <;>
+    fin_cases i <;> fin_cases j <;> simp [hXm, ArchR.unip, ArchR.diagOne] <;>
       field_simp
   have h2 : D.W Xm = centralChar P r * ((|r| : ℝ) : ℂ) * (psi (β / r) * D.W (diagOne (α / r))) := by
     rw [hXm_eq, D.central_law r _ hr0.ne', D.unip_law]
@@ -267,7 +270,7 @@ theorem solution
           intro τ hτ
           have e0 := hρ 0 τ hτ
           have e1 := hρ 1 τ hτ
-          simp only [h0, zero_mul, ZMod.val_zero, pow_zero, one_mul, ZMod.val_one, pow_one, neg_mul] at e0 e1
+          simp only [h0, zero_mul, ZMod.val_zero, pow_zero, one_mul, ZMod.val_one, neg_mul] at e0 e1
           constructor
           · linear_combination (e0 + e1) / 2
           · linear_combination (e0 - e1) / 2

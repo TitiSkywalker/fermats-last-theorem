@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq
-import Theorems.Thm_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_etale_pullback_snd_of_forall_dualNumber_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_formallyUnramified_of_forall_etale_pullback_snd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_formallyUnramified_of_forall_dualNumber_comp_eq
 
 set_option autoImplicit false

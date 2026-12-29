@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_smul_eq_of_E4_cube_div_discriminant_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_meromorphicOrderAt_E4_cube_div_discriminant_sub_eq_card_stabilizer_div_two
 attribute [-simp] PeriodPair.weierstrassCurve_a₆ PeriodPair.weierstrassCurve_a₃ PeriodPair.weierstrassCurve_a₁ PeriodPair.ofTau_ω₂ PeriodPair.scale_ω₂ PeriodPair.ofTau_ω₁ PeriodPair.toPoint_zero PeriodPair.toPoint_of_mem PeriodPair.weierstrassCurve_a₂ PeriodPair.ofTau_lattice PeriodPair.scale_ω₁ PeriodPair.weierstrassCurve_a₄
 
@@ -22,13 +27,13 @@ def jf : ℍ → ℂ := fun τ => (E₄ : ℍ → ℂ) τ ^ 3 / ModularForm.disc
 
 lemma E₄_smul (γ : SL(2, ℤ)) (τ : ℍ) : E₄ (γ • τ) = denom γ τ ^ (4 : ℤ) * E₄ τ := by
   have h := slash_action_eqn'' (Γ := 𝒮ℒ) (k := (4 : ℤ)) E₄ (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb] using h
+  simpa using h
 
 lemma Δ_smul (γ : SL(2, ℤ)) (τ : ℍ) :
     ModularForm.discriminant (γ • τ) = denom γ τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
   have h := slash_action_eqn'' (Γ := 𝒮ℒ) (k := (12 : ℤ)) CuspForm.discriminant
     (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb, CuspForm.coe_discriminant] using h
+  simpa [ModularGroup.sl_moeb] using h
 
 lemma jf_smul (γ : SL(2, ℤ)) (τ : ℍ) : jf (γ • τ) = jf τ := by
   simp only [jf]
@@ -53,12 +58,12 @@ lemma D_smul {F : ℍ → ℂ} (hF : MDiff F) (hinv : ∀ (γ : SL(2, ℤ)) (τ 
     rwa [UpperHalfPlane.mdifferentiableAt_iff] at this
   have h2 : HasDerivAt (F ∘ ofComplex) (deriv (F ∘ ofComplex) (↑(γ • τ) : ℂ)) (↑(γ • τ) : ℂ) :=
     hdiff.hasDerivAt
-  have h3 := h2.scomp_of_eq (τ : ℂ) h1 (by simp [ModularGroup.sl_moeb])
+  have h3 := h2.scomp_of_eq (τ : ℂ) h1 (by simp)
 
   have h4 : (F ∘ ofComplex) ∘ (fun z : ℂ => (↑((γ : GL (Fin 2) ℝ) • ofComplex z) : ℂ))
       =ᶠ[𝓝 (τ : ℂ)] F ∘ ofComplex := by
     filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos] with z hz
-    simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz, UpperHalfPlane.ofComplex_apply]
+    simp only [Function.comp_apply, UpperHalfPlane.ofComplex_apply]
     rw [← ModularGroup.sl_moeb, hinv]
   have h5 : deriv (F ∘ ofComplex) τ =
       ((((γ : GL (Fin 2) ℝ)).val.det : ℂ) / denom (γ : GL (Fin 2) ℝ) τ ^ 2) •
@@ -76,7 +81,7 @@ lemma mdiff_Δ : MDiff (ModularForm.discriminant : ℍ → ℂ) := CuspForm.disc
 
 lemma E₆_smul (γ : SL(2, ℤ)) (τ : ℍ) : E₆ (γ • τ) = denom γ τ ^ (6 : ℤ) * E₆ τ := by
   have h := slash_action_eqn'' (Γ := 𝒮ℒ) (k := (6 : ℤ)) E₆ (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb] using h
+  simpa using h
 
 lemma S_smul_I : ModularGroup.S • UpperHalfPlane.I = UpperHalfPlane.I :=
   ModularGroup.stabilizer_I.mpr (by simp)
@@ -244,8 +249,8 @@ lemma norm_D_le_norm_deriv (G : ℍ → ℂ) (z : ℍ) : ‖D G z‖ ≤ ‖deri
   rw [norm_inv]
   refine inv_le_one_of_one_le₀ ?_
   simp only [norm_mul, Complex.norm_ofNat, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos Real.pi_pos, Complex.norm_I, mul_one]
-  nlinarith [Real.pi_gt_three]
+    abs_of_pos Real.pi_pos, Complex.norm_I]
+  linarith [Real.pi_gt_three]
 
 lemma isBoundedAtImInfty_D {G : ℍ → ℂ} (hG : MDiff G) (hb : IsBoundedAtImInfty G) :
     IsBoundedAtImInfty (D G) := by
@@ -266,7 +271,7 @@ lemma D_jf_mul_Δ_sq :
     (fun z => D jf z * Δ z ^ 2) = D ((E₄ : ℍ → ℂ) ^ 3) * Δ - (E₄ : ℍ → ℂ) ^ 3 * D Δ := by
   have hprod : jf * Δ = (E₄ : ℍ → ℂ) ^ 3 := by
     funext z
-    simp only [jf, Pi.mul_apply, Pi.pow_apply]
+    simp only [jf, Pi.mul_apply]
     exact div_mul_cancel₀ _ (discriminant_ne_zero z)
   have hD := normalizedDerivOfComplex_mul jf Δ mdifferentiable_jf CuspForm.discriminant.holo'
   rw [hprod] at hD
@@ -357,7 +362,7 @@ lemma analyticAt_comp {G : ℍ → ℂ} (hG : MDiff G) (τ : ℍ) :
   analyticOnNhd_comp hG (τ : ℂ) τ.im_pos
 
 @[scoped simp] lemma comp_apply_coe (G : ℍ → ℂ) (τ : ℍ) : (G ∘ ofComplex) (τ : ℂ) = G τ := by
-  simp [Function.comp_apply, ofComplex_apply]
+  simp [ofComplex_apply]
 
 lemma analyticOrderAt_ne_top {G : ℍ → ℂ} (hG : MDiff G) {z₀ : ℍ} (h0 : G z₀ ≠ 0) (τ : ℍ) :
     analyticOrderAt (G ∘ ofComplex) (τ : ℂ) ≠ ⊤ := by
@@ -373,7 +378,7 @@ lemma analyticOrderAt_eq_zero_of_ne_zero {G : ℍ → ℂ} (hG : MDiff G) {τ : 
 lemma deriv_jf_eq (w : ℂ) (hw : 0 < w.im) :
     deriv (jf ∘ ofComplex) w = (2 * π * Complex.I) * D jf (ofComplex w) := by
   rw [normalizedDerivOfComplex, ofComplex_apply_of_im_pos hw, UpperHalfPlane.coe_mk, ← mul_assoc,
-    mul_inv_cancel₀ (by simp [Real.pi_ne_zero, Complex.I_ne_zero]), one_mul]
+    mul_inv_cancel₀ (by simp [Complex.I_ne_zero]), one_mul]
 
 lemma g14_ne_zero : g14 ≠ 0 := by
   intro h
@@ -442,7 +447,7 @@ lemma analyticOrderAt_deriv_jf {c : ℂ} (hc0 : c ≠ 0)
   rw [analyticOrderAt_mul ((hK.mul (h4.pow 2)).mul h6) hΔi,
     analyticOrderAt_mul (hK.mul (h4.pow 2)) h6, analyticOrderAt_mul hK (h4.pow 2),
     analyticOrderAt_pow h4,
-    hK.analyticOrderAt_eq_zero.mpr (by simp [Real.pi_ne_zero, Complex.I_ne_zero, hc0]),
+    hK.analyticOrderAt_eq_zero.mpr (by simp [Complex.I_ne_zero, hc0]),
     hΔi.analyticOrderAt_eq_zero.mpr (by simpa using discriminant_ne_zero τ)]
   simp
 
@@ -559,7 +564,7 @@ lemma case_generic {τ : ℍ} (h4 : E₄ τ ≠ 0) (h6 : E₆ τ ≠ 0) :
     exact mul_ne_zero hc0 (mul_ne_zero (pow_ne_zero _ h4) h6) this.symm
   have hd : deriv (jf ∘ ofComplex) (τ : ℂ) ≠ 0 := by
     rw [deriv_jf_eq _ τ.im_pos, ofComplex_apply]
-    exact mul_ne_zero (by simp [Real.pi_ne_zero, Complex.I_ne_zero]) hD
+    exact mul_ne_zero (by simp [Real.pi_ne_zero]) hD
   refine ⟨?_, ?_⟩
   · have h := (analyticAt_comp mdifferentiable_jf τ).analyticOrderAt_sub_eq_one_of_deriv_ne_zero hd
     rw [comp_apply_coe] at h

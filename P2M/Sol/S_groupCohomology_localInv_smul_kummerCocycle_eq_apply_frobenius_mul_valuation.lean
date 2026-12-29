@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LocalInvariant
-import Definitions.Def_GroupCohomology_Kummer
-import Theorems.Thm_groupCohomology_localInv_apply_eq_valuation_of_carryFun
-import Theorems.Thm_groupCohomology_smul_kummerCocycle_sub_unitsInflate2_carryFun_mem_levelCoboundaries2
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LocalInvariant
+public import Definitions.Def_GroupCohomology_Kummer
+public import Theorems.Thm_groupCohomology_localInv_apply_eq_valuation_of_carryFun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_localInv_smul_kummerCocycle_eq_apply_frobenius_mul_valuation
 attribute [-instance] ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete ExtCitation.levelSubgroup_normal ExtCitation.levelSubgroup_finiteIndex ExtCitation.inertiaPullback_normal
 attribute [-simp] ExtCitation.LocalLevel.coe_smul_OO WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply groupCohomology.cochainsPullPush₁_apply groupCohomology.cochainsPullPush₂_apply groupCohomology.coe_levelCocycles₂Map groupCohomology.continuousH2Map_continuousH2π IsLocalRing.principalUnits_zero
@@ -303,7 +306,7 @@ theorem solution
   have hcob0 : uExp p q u z - cup ∈ LC := hcob
   have hcup' : cup' = t' • cup := by
     funext g
-    simp only [hcup'def, hcupdef, hχ'def, Pi.smul_apply, mul_smul]
+    simp only [hcup'def, hχ'def, Pi.smul_apply, mul_smul]
     exact map_zsmul _ t' _
   have hz' : ((t' : ZMod p)) • z ∈ levelCocycles₂ (primeLocalToGlobal q) (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))) :=
     Submodule.smul_mem _ _ hz

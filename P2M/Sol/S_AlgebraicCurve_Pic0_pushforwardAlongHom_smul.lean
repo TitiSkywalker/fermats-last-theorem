@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_Isogeny_ConditionalCurrency
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pushforwardAlong_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Isogeny_ConditionalCurrency
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pushforwardAlong_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_pushforwardAlongHom_smul
 
 set_option autoImplicit false

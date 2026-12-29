@@ -1,18 +1,19 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_isUnramified_mul_of_linearMap_psCarrier_ne_zero
-import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
-import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1_of_add_le
-import Theorems.Thm_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import Theorems.Thm_LocalNewvector_gl2CongruenceSubgroup_le_padicK1
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_isUnramified_mul_of_linearMap_psCarrier_ne_zero
+public import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
+public import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1_of_add_le
+public import Theorems.Thm_LocalNewvector_exists_mem_fixedSubmodule_and_map_eq_of_map_mem_fixedSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_exists_mem_span_fnTwist_fixed_padicK1_of_principalSeries_of_not_isUnramified_ratio
 attribute [-instance] FLT.SpectralSide.instCompactSpaceMatrix
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv
@@ -112,13 +113,13 @@ private theorem exists_det_eq_of_mem_gl2CongruenceSubgroup {n : ℕ} (hn : 1 ≤
   have hr1 : (q : ℝ) ^ (-(n : ℤ)) ≤ 1 := zpow_le_one_of_nonpos₀ hq1 (by omega)
   have hrpos : (0 : ℝ) < (q : ℝ) ^ (-(n : ℤ)) := by positivity
   have h00 : ‖(k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 0 0 - 1‖ ≤ (q : ℝ) ^ (-(n : ℤ)) := by
-    simpa [Matrix.sub_apply] using hent 0 0
+    simpa using hent 0 0
   have h11 : ‖(k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 1 - 1‖ ≤ (q : ℝ) ^ (-(n : ℤ)) := by
-    simpa [Matrix.sub_apply] using hent 1 1
+    simpa using hent 1 1
   have h01 : ‖(k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 0 1‖ ≤ (q : ℝ) ^ (-(n : ℤ)) := by
-    simpa [Matrix.sub_apply] using hent 0 1
+    simpa using hent 0 1
   have h10 : ‖(k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 0‖ ≤ (q : ℝ) ^ (-(n : ℤ)) := by
-    simpa [Matrix.sub_apply] using hent 1 0
+    simpa using hent 1 0
   have hdet : (k : Matrix (Fin 2) (Fin 2) ℚ_[q]).det - 1 =
       ((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 0 0 - 1) * ((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 1 - 1) +
         ((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 0 0 - 1) + ((k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 1 - 1) -

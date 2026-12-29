@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -75,14 +81,14 @@ theorem dTot_apply_zero_succ {n q' : ℕ} (h : 0 + (q' + 1) = n + 1)
     (c : Tot D n) :
     dTot D n c ⟨(0, q' + 1), h⟩ = D.dV 0 q' (c ⟨(0, q'), by omega⟩) := by
   simp only [dTot, LinearMap.pi_apply, LinearMap.add_apply,
-    LinearMap.smul_apply, dTotH, dTotV, LinearMap.zero_apply,
+    dTotH, dTotV, LinearMap.zero_apply,
     LinearMap.comp_apply, LinearMap.proj_apply, pow_zero, one_smul, zero_add]
 
 theorem dTot_apply_succ_zero {n p' : ℕ} (h : p' + 1 + 0 = n + 1)
     (c : Tot D n) :
     dTot D n c ⟨(p' + 1, 0), h⟩ = D.dH p' 0 (c ⟨(p', 0), by omega⟩) := by
   simp only [dTot, LinearMap.pi_apply, LinearMap.add_apply,
-    LinearMap.smul_apply, dTotH, dTotV, LinearMap.zero_apply,
+    dTotH, dTotV, LinearMap.zero_apply,
     LinearMap.comp_apply, LinearMap.proj_apply, smul_zero, add_zero]
 
 theorem dTot_apply_succ_succ {n p' q' : ℕ} (h : p' + 1 + (q' + 1) = n + 1)

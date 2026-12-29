@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_ModularForm_EisensteinChiNegThree
+module
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +30,7 @@ def iotaZsqrtdNegTwo : ℤ√(-2) →+* ℂ :=
 
 @[simp] theorem iotaZsqrtdNegTwo_apply (z : ℤ√(-2)) :
     iotaZsqrtdNegTwo z = (z.re : ℂ) + (z.im : ℂ) * ((Real.sqrt 2 : ℂ) * Complex.I) := by
-  simp [iotaZsqrtdNegTwo, Zsqrtd.lift]
+  simp [iotaZsqrtdNegTwo]
 
 noncomputable def iwasawaSectionGL (z : UpperHalfPlane) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(z.im : ℝ), (z.re : ℝ); 0, 1] (by

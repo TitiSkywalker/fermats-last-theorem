@@ -1,7 +1,12 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_ResidualEquiv
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_not_isOrdinaryAt_ofResidualGaloisRep_of_isEquiv_baseChangeAlong
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_not_isOrdinaryAt_ofResidualGaloisRep_of_isEquiv_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRepAdic.not_isOrdinaryAt_ofResidualGaloisRep_of_isEquiv_baseChangeAlong
     {k k' : Type} [Field k] [Field k'] (ψ : k →+* k')

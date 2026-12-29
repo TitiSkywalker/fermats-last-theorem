@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_isUnitOf_smul_eq_of_smul_qmPeriodLattice_eq
-import Theorems.Thm_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
-import Theorems.Thm_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
-import Theorems.Thm_QuaternionAlgebra_det_eq_nrd_of_injective
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_isUnitOf_smul_eq_of_smul_qmPeriodLattice_eq
+public import Theorems.Thm_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
+public import Theorems.Thm_CerednikDrinfeld_exists_isUnitOf_nrd_eq_one_of_mem_fuchsianGroup
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_exists_smul_qmPeriodLattice_pair_eq_iff_exists_fuchsianGroup_smul_eq
 
 set_option autoImplicit false
@@ -101,8 +105,7 @@ theorem solution
     have hinj := (hO.qmPeriodMap_injective_and_exists_basis_qmPeriodLattice_eq_span ha hb ι τ).1
     have h2 := (QuaternionAlgebra.denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq ι J' u g hgu hdet τ).2.1
     have hd : UpperHalfPlane.denom g τ ≠ 0 := UpperHalfPlane.denom_ne_zero g τ
-    have hc' : c = (UpperHalfPlane.denom g τ)⁻¹ := by
-      exact eq_inv_of_mul_eq_one_left hcd
+    have hc' : c = (UpperHalfPlane.denom g τ)⁻¹ := eq_inv_of_mul_eq_one_left hcd
     have hJτ : ∀ w : Fin 2 → ℂ, w ∈ qmPeriodLattice ι J' τ ↔ ∃ y ∈ J', qmPeriodMap ι τ (y * u) = w := by
       intro w
       rw [← h2, hgτ, ← hcJ, smul_smul, hc', mul_inv_cancel₀ hd, one_smul]
@@ -133,7 +136,7 @@ theorem solution
     refine Subgroup.mem_inf.2 ⟨?_, ?_⟩
     · refine Subgroup.mem_map.2 ⟨U, Subgroup.subset_closure ⟨huR, v, hvR, huv, hvu⟩, ?_⟩
       ext
-      simp only [Units.coe_map, MonoidHom.coe_coe, hgu]
+      simp only [MonoidHom.coe_coe, hgu]
       rfl
     · rw [MonoidHom.mem_ker]
       ext

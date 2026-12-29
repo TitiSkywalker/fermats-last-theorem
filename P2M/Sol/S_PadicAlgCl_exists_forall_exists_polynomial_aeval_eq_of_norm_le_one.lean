@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicAlgCl_exists_forall_exists_polynomial_aeval_eq_of_norm_le_one
 
 set_option autoImplicit false
@@ -161,7 +166,7 @@ lemma ν_eq_one_of_residue_ne_zero {b : OL p (L := L)} (h : residue (OL p (L := 
 lemma ν_sub_lt_one_of_residue_eq {b c : OL p (L := L)}
     (h : residue (OL p (L := L)) b = residue (OL p (L := L)) c) : ν p ((b : L) - c) < 1 := by
   rw [← sub_eq_zero, ← map_sub, residue_eq_zero_iff_ν p] at h
-  simpa using h
+  exact h
 
 scoped instance isLocalHom_OL : IsLocalHom (algebraMap ℤ_[p] (OL p (L := L))) := by
   constructor
@@ -271,7 +276,7 @@ lemma ν_le_sq (h : IsUnif p ϖ) {y : L} (hy : ν p y < ν p ϖ) : ν p y ≤ ν
     exact hy
   have h2 := h.2.2 _ h1
   rw [ν_div, div_le_iff₀ h.ν_pos] at h2
-  nlinarith [h2]
+  linarith [h2]
 
 lemma of_ν_eq (h : IsUnif p ϖ) {ϖ' : L} (he : ν p ϖ' = ν p ϖ) : IsUnif p ϖ' := by
   refine ⟨?_, ?_, ?_⟩
@@ -313,7 +318,7 @@ private lemma _root_.TM0.exists_generator :
       rw [map_sub, map_pow, hg, map_one, hn,
         FiniteField.pow_card_sub_one_eq_one (gu : ResidueField 𝓞) (Units.ne_zero gu), sub_self]
     have h2 := (residue_eq_zero_iff_ν p _).mp h1
-    simpa using h2
+    exact h2
 
   have hR'g : ν p ((n : L) * (g : L) ^ (n - 1)) = 1 := by
     have hne : residue 𝓞 ((n : 𝓞) * g ^ (n - 1)) ≠ 0 := by
@@ -326,7 +331,7 @@ private lemma _root_.TM0.exists_generator :
       rw [hcast, hq, zero_sub]
       exact neg_ne_zero.mpr one_ne_zero
     have h2 := ν_eq_one_of_residue_ne_zero p hne
-    simpa using h2
+    exact h2
   obtain ⟨π, hπ⟩ := exists_isUnif p (L := L)
   have hπmem : π ∈ 𝓞 := (mem_OL_iff p π).mpr hπ.2.1.le
   set πO : 𝓞 := ⟨π, hπmem⟩ with hπO
@@ -360,7 +365,7 @@ private lemma _root_.TM0.exists_generator :
         have := hπ.2.1
         nlinarith
       have hrest : ν p (((g : L) ^ n - 1) + (c : L) * π ^ 2) < ν p π := by
-        refine lt_of_le_of_lt (ν_add_le p _ _) (max_lt (by exact hlt) ?_)
+        refine lt_of_le_of_lt (ν_add_le p _ _) (max_lt (hlt) ?_)
         rw [ν_mul, ν_pow]
         calc ν p (c : L) * ν p π ^ 2 ≤ 1 * ν p π ^ 2 := by
               gcongr

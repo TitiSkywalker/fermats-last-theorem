@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_IsLocalRing_isPrincipal_of_isPrincipal_map_adicCompletion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
 theorem IsLocalRing.isPrincipal_of_isPrincipal_map_adicCompletion

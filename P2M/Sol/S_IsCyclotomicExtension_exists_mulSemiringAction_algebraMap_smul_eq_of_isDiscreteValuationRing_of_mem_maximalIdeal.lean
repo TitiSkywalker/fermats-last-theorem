@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsCyclotomicExtension_exists_mulSemiringAction_algebraMap_smul_eq_of_isDiscreteValuationRing_of_mem_maximalIdeal
 
 set_option autoImplicit false
@@ -73,7 +79,7 @@ theorem smul_mem_centre_iff (hAp : (p : A) ∈ maximalIdeal A) (σ : L ≃ₐ[�
     refine ⟨?_⟩
     rw [hc.over]
     ext z
-    simp only [Ideal.under, Ideal.mem_comap, Q, MulSemiringAction.toRingHom_apply]
+    simp only [Ideal.mem_comap, Q, MulSemiringAction.toRingHom_apply]
     rw [show σ • (algebraMap ℤ (𝓞 L) z) = algebraMap ℤ (𝓞 L) z by
       rw [Algebra.algebraMap_eq_smul_one, smul_comm, smul_one]]
   have hQ : Q = centre (L := L) A := by

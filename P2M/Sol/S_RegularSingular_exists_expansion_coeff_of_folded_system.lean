@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RegularSingular_exists_logDepth_le_natDegree_norm_sub_expansion_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_exists_expansion_coeff_of_folded_system
 
 open scoped BigOperators
@@ -246,7 +251,7 @@ theorem blkLin_mul (ε : α × γ ≃ m) (X Y : Matrix α α K) :
     blkLin ε (X * Y) = blkLin ε X * blkLin ε Y := by
   ext s t
   rw [Matrix.mul_apply, blkLin_apply]
-  simp only [blkLin_apply, Matrix.mul_apply]
+  simp only [blkLin_apply]
   rw [← Equiv.sum_comp ε]
   simp only [Equiv.symm_apply_apply]
   rw [Fintype.sum_prod_type]
@@ -358,7 +363,7 @@ theorem expansion_fintype {ι : Type*} [Fintype ι] [DecidableEq ι] {P : Type u
     refine ⟨hasDerivAt_pi.2 fun s => (hasDerivAt_pi.1 hd) (ε.symm s), ?_⟩
     funext s
     have h1 := congrFun heq (ε.symm s)
-    simp only [Pi.smul_apply, Pi.add_apply, Finset.sum_apply, smul_eq_mul] at h1
+    simp only [Pi.smul_apply, Pi.add_apply, Finset.sum_apply] at h1
     simp only [Pi.smul_apply, Pi.add_apply, Finset.sum_apply, smul_eq_mul]
     have h2 : (∑ t, Mt p s t * Ft p y t) = ∑ j, M p (ε.symm s) j * F p y j :=
       Equiv.sum_comp ε.symm (fun j => M p (ε.symm s) j * F p y j)
@@ -557,7 +562,7 @@ theorem Af_bound (e : Fin n → ℂ)
     _ = ((d₂ : ℝ) + 1) * (n : ℝ) * (|L| * ‖G‖) := by simp; ring
     _ ≤ ((d₂ : ℝ) + 1) * ((n : ℝ) + 1) * |L| * ‖G‖ := by
         have h0 : 0 ≤ ((d₂ : ℝ) + 1) * (|L| * ‖G‖) := by positivity
-        nlinarith [h0]
+        linarith [h0]
 
 theorem Ff_continuousOn [TopologicalSpace P] (c : P → Fin n → Fin J → ℝ → (Fin R → ℂ))
     (hcont : ∀ i j, ContinuousOn (fun w : P × ℝ => c w.1 i j w.2) (Set.univ ×ˢ Set.Ioc 0 1)) :
@@ -683,7 +688,7 @@ theorem Mf_aeval_pow (e : Fin n → ℂ) (he : Function.Injective e)
     have hcond : ∀ a : Fin (d₂ + 1), (e t.2.1 + ((a : ℕ) : ℂ) = e s.2.1) ↔ a = 0 := by
       intro a
       rw [show t.2.1 = s.2.1 from hst.symm, add_eq_left, Nat.cast_eq_zero]
-      exact ⟨fun h => Fin.ext (by simpa using h), fun h => by simp [h]⟩
+      exact ⟨fun h => Fin.ext (h), fun h => by simp [h]⟩
     simp_rw [hcond]
     rw [Finset.sum_ite_eq']
     simp only [Finset.mem_univ, if_true, Equiv.refl_symm, Equiv.refl_apply]

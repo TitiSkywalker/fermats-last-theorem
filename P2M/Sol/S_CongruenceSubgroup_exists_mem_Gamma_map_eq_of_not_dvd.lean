@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_exists_mem_Gamma_map_eq_of_not_dvd
 
 set_option autoImplicit false
@@ -79,10 +85,10 @@ theorem real_transvection {N : ℕ} (hpN : ¬ p ∣ N) (t : Matrix.TransvectionS
   · exact absurd rfl hij
   · refine ⟨u01 p c, u01_mem p hpN c, ?_⟩
     ext a b; fin_cases a <;> fin_cases b <;>
-      simp [u01, Matrix.TransvectionStruct.toMatrix, Matrix.transvection, Matrix.single]
+      simp [u01, Matrix.TransvectionStruct.toMatrix, Matrix.transvection]
   · refine ⟨u10 p c, u10_mem p hpN c, ?_⟩
     ext a b; fin_cases a <;> fin_cases b <;>
-      simp [u10, Matrix.TransvectionStruct.toMatrix, Matrix.transvection, Matrix.single]
+      simp [u10, Matrix.TransvectionStruct.toMatrix, Matrix.transvection]
   · exact absurd rfl hij
 
 theorem real_diag {N : ℕ} (hpN : ¬ p ∣ N) (a : ZMod p) (ha : a ≠ 0) :
@@ -91,7 +97,7 @@ theorem real_diag {N : ℕ} (hpN : ¬ p ∣ N) (a : ZMod p) (ha : a ≠ 0) :
       ((u01 p a : SL(2, ZMod p)) : Matrix (Fin 2) (Fin 2) (ZMod p)) * (u10 p (-a⁻¹) : SL(2, ZMod p)) * (u01 p a : SL(2, ZMod p)) *
         ((u01 p (-1) : SL(2, ZMod p)) : Matrix (Fin 2) (Fin 2) (ZMod p)) * (u10 p 1 : SL(2, ZMod p)) * (u01 p (-1) : SL(2, ZMod p)) := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [u01, u10, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] <;> field_simp <;> ring
+      simp [u01, u10, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
   rw [h]
   refine real_mul p (real_mul p (real_mul p (real_mul p (real_mul p ?_ ?_) ?_) ?_) ?_) ?_
   · exact ⟨u01 p a, u01_mem p hpN a, rfl⟩
@@ -151,7 +157,7 @@ theorem solution
     constructor
     · rintro ⟨h, -, -⟩
 
-      have h1 : ((-1 : ℤ) : ZMod N) = 1 := by simpa using h
+      have h1 : ((-1 : ℤ) : ZMod N) = 1 := h
       have h2 : ((2 : ℤ) : ZMod N) = 0 := by
         have : ((2 : ℤ) : ZMod N) = 1 - ((-1 : ℤ) : ZMod N) := by push_cast; ring
         rw [this, h1, sub_self]

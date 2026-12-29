@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integral_Ioi_cpow_mul_iteratedDeriv_exp_neg_pi_mul_sq_eq_prod_mul_integral_cpow_sub_mul_exp
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ lemma hasDerivAt_Peval_mul_G (k : ℕ) (s : ℝ) :
 
 lemma iteratedDeriv_G (k : ℕ) : iteratedDeriv k G = fun s : ℝ => (P k).eval (s : ℂ) * G s := by
   induction k with
-  | zero => funext s; simp [P, iteratedDeriv_zero]
+  | zero => funext s; simp [P]
   | succ k ih =>
     rw [iteratedDeriv_succ, ih]
     funext s
@@ -156,7 +162,7 @@ lemma norm_F_mul_iteratedDeriv_le {w : ℝ} (hw : 0 < w) (v : ℝ) (b : ℂ) (k 
         have : σ - v / w ≤ (1 + |v / w|) * σ := by
           have h3 : -(v / w) ≤ |v / w| := neg_le_abs _
           have h4 : |v / w| ≤ |v / w| * σ := le_mul_of_one_le_right (abs_nonneg _) h1
-          nlinarith
+          linarith
         calc w * (σ - v / w) ≤ w * ((1 + |v / w|) * σ) :=
               mul_le_mul_of_nonneg_left this hw.le
           _ = w * (1 + |v / w|) * σ := by ring
@@ -262,7 +268,7 @@ theorem integral_eq {w : ℝ} (hw : 0 < w) (v : ℝ) (n : ℕ) :
         (-(w : ℂ)) ^ n * (∏ k ∈ Finset.range n, (a - k)) *
           ∫ σ in Ioi (v / w), F w v (a - n) σ * G σ := by
   induction n with
-  | zero => intro a _; simp [iteratedDeriv_zero]
+  | zero => intro a _; simp
   | succ n ih =>
     intro a ha
     have ha' : (n : ℝ) < a.re := by push_cast at ha; linarith

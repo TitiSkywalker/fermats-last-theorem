@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SSDegeneracyHecke
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_ModularCurve_correspondence_heckeBetaC_heckeAlphaC_correspondence_heckeBetaC_heckeAlphaC_comm
-import Theorems.Thm_ModularCurve_degeneracyPair_pushforwardAlong_correspondence_heckeBetaC_heckeAlphaC_comm_of_ne_of_not_dvd
-import Theorems.Thm_ModularCurve_restrictAlong_heckeAlphaC_mem_ssPlaces_of_restrictAlong_heckeBetaC_mem_ssPlaces
-import Theorems.Thm_ModularCurve_correspondence_heckeBetaC_heckeAlphaC_single_add_single_autOnPlaces_eq_pullbackAlong_pushforwardAlong
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_correspondence_smul
-import Theorems.Thm_ModularCurve_exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ModularCurve_arithFrobC_smul_mem_ssPlaces
-import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyData_b_eq_a_atkinLehnerPerm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SSDegeneracyHecke
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_correspondence_heckeBetaC_heckeAlphaC_correspondence_heckeBetaC_heckeAlphaC_comm
+public import Theorems.Thm_ModularCurve_degeneracyPair_pushforwardAlong_correspondence_heckeBetaC_heckeAlphaC_comm_of_ne_of_not_dvd
+public import Theorems.Thm_ModularCurve_restrictAlong_heckeAlphaC_mem_ssPlaces_of_restrictAlong_heckeBetaC_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_correspondence_heckeBetaC_heckeAlphaC_single_add_single_autOnPlaces_eq_pullbackAlong_pushforwardAlong
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldC_of_perfectField
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_correspondence_smul
+public import Theorems.Thm_ModularCurve_exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_mem_ssPlaces
+public import Theorems.Thm_ModularCurve_SSLevelDatum_degeneracyData_b_eq_a_atkinLehnerPerm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SSLevelDatum_heckeLaws_of_prime_ne_of_not_dvd
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.qExpandAlgHomC_apply ModularCurve.coe_frobeniusModL ModularCurve.coe_frobeniusDegZeroPullbackModL ModularCurve.coe_frobeniusDegZeroPushforwardModL ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois ModularCurve.coe_baseChangeEquiv_apply ModularCurve.baseChangeHom_tmul
@@ -224,7 +228,7 @@ theorem ssFrobMatrixC_eq_mat (data : ModularPolynomialData p) (hKr : KroneckerCo
   show (if frobOnPlacesGeomLevel K N data hKr x.1 = y.1 then (1 : ℤ) else 0) = _
   by_cases h : frobOnPlacesGeomLevel K N data hKr x.1 = y.1
   · simp only [if_pos h]
-  · simp only [if_neg h]
+  · simp only
 
 theorem stable_smulOp : Stable (ssPlaces p N K) (ssPlaces p N K) (smulOp (arithFrobC p K N)) := by
   classical
@@ -391,7 +395,7 @@ theorem degeneracyMatrix_snd : CerednikDrinfeld.degeneracyMatrix X.snd = mat _ _
     Matrix.of_apply]
   by_cases h : X.snd e = v
   · rw [if_pos h, if_pos (by rw [← h])]
-  · rw [if_neg h, if_neg (fun h' => h (Subtype.ext (by simpa using h')))]
+  · rw [if_neg h, if_neg (fun h' => h (Subtype.ext (h')))]
 
 def levelPair : Fin 2 → (↥(modularFunctionFieldC K M) →ₐ[K] ↥(modularFunctionFieldC K (M * s))) :=
   ![levelAlphaC K M s X.mem_M, levelBetaC K M s X.mem_s]
@@ -635,7 +639,7 @@ theorem level_mulVec_of_ker [DecidableEq ↥(ssPlaces p (M * s) K)] (hpM : ¬ p 
     ring
   have hA : ∑ e, (if X.fst e = X.snd e' then (1 : ℤ) else 0) * x e = 0 := by
     have h0 := congrArg (fun v => v (X.snd e')) ha
-    simp only [Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply] at h0
+    simp only [Matrix.mulVec, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply] at h0
     exact h0
   have hS : ∑ e, (if X.atkinLehnerPerm e = e' then (1 : ℤ) else 0) * x e = x (X.atkinLehnerPerm e') := by
     rw [Finset.sum_eq_single (X.atkinLehnerPerm e')]
@@ -689,15 +693,15 @@ theorem kernel_stable_level [DecidableEq ↥(ssPlaces p (M * s) K)] (hpM : ¬ p 
 
   have hav : ∀ v, ∑ e, (if X.fst e = v then (1 : ℤ) else 0) * x e = 0 := fun v => by
     have h0 := congrArg (fun w => w v) ha
-    simp only [Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply] at h0
+    simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply] at h0
     exact h0
   have hbv : ∀ v, ∑ e, (if X.snd e = v then (1 : ℤ) else 0) * x e = 0 := fun v => by
     have h0 := congrArg (fun w => w v) hb
-    simp only [Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply] at h0
+    simp only [dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply] at h0
     exact h0
   have keyA : (CerednikDrinfeld.degeneracyMatrix X.fst).mulVec (fun e' => - x (X.atkinLehnerPerm e')) = 0 := by
     funext v
-    simp only [Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply]
+    simp only [Matrix.mulVec, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply]
     calc ∑ e', (if X.fst e' = v then (1 : ℤ) else 0) * (- x (X.atkinLehnerPerm e'))
         = ∑ e, (if X.fst (X.atkinLehnerPerm e) = v then (1 : ℤ) else 0) * (- x (X.atkinLehnerPerm (X.atkinLehnerPerm e))) :=
           (sum_perm_reindex (X := X) (fun e' => (if X.fst e' = v then (1 : ℤ) else 0) * (- x (X.atkinLehnerPerm e')))).symm
@@ -708,7 +712,7 @@ theorem kernel_stable_level [DecidableEq ↥(ssPlaces p (M * s) K)] (hpM : ¬ p 
       _ = 0 := by rw [hbv v, neg_zero]
   have keyB : (CerednikDrinfeld.degeneracyMatrix X.snd).mulVec (fun e' => - x (X.atkinLehnerPerm e')) = 0 := by
     funext v
-    simp only [Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply, Pi.zero_apply]
+    simp only [Matrix.mulVec, dotProduct, CerednikDrinfeld.degeneracyMatrix, Matrix.of_apply]
     calc ∑ e', (if X.snd e' = v then (1 : ℤ) else 0) * (- x (X.atkinLehnerPerm e'))
         = ∑ e, (if X.snd (X.atkinLehnerPerm e) = v then (1 : ℤ) else 0) * (- x (X.atkinLehnerPerm (X.atkinLehnerPerm e))) :=
           (sum_perm_reindex (X := X) (fun e' => (if X.snd e' = v then (1 : ℤ) else 0) * (- x (X.atkinLehnerPerm e')))).symm

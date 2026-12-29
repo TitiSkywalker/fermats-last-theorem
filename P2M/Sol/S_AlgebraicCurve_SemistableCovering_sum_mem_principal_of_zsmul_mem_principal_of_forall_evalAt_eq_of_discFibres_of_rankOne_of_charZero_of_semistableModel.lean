@@ -1,21 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_mem_riemannRochSpace_forall_residue_eq_of_glued_of_rankOne
-import Theorems.Thm_AlgebraicCurve_mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_src_mem_iff_tgt_notMem_of_discFibres_of_rankOne
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_degree_poleDivisor_eq_finrank_adjoin_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_mem_riemannRochSpace_forall_residue_eq_of_glued_of_rankOne
+public import Theorems.Thm_AlgebraicCurve_mem_principal_of_zsmul_mem_principal_of_forall_mapDomain_placeMap_eq_zero_of_genusFF_of_semistableModel_of_descent
+public import Theorems.Thm_AlgebraicCurve_SemistableCovering_exists_src_mem_iff_tgt_notMem_of_discFibres_of_rankOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableCovering_sum_mem_principal_of_zsmul_mem_principal_of_forall_evalAt_eq_of_discFibres_of_rankOne_of_charZero_of_semistableModel
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField
 attribute [-instance] AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
@@ -92,7 +87,7 @@ theorem infinite_place : Infinite (Place K F) := by
         intro v hv
         rw [Finsupp.mem_support_iff, hDf v]
         intro h0; apply hv; simp [h0])
-    have hD : ∀ v, D v = max 0 (-v.ord f) := fun v => by simp [D, Finsupp.onFinset_apply]
+    have hD : ∀ v, D v = max 0 (-v.ord f) := fun v => by simp [D]
     have hdeg := AlgebraicCurve.degree_poleDivisor_eq_finrank_adjoin_of_isAlgClosed_of_transcendental f hf D hD
     have hpos : 0 < Module.finrank (IntermediateField.adjoin K ({f} : Set F)) F := Module.finrank_pos
     have hne : D ≠ 0 := by
@@ -102,7 +97,7 @@ theorem infinite_place : Infinite (Place K F) := by
     obtain ⟨v, hv⟩ := Finsupp.ne_iff.mp hne
     refine ⟨v, ?_⟩
     rw [hD v] at hv
-    simp only [Finsupp.coe_zero, Pi.zero_apply, ne_eq] at hv
+    simp only [Finsupp.coe_zero, Pi.zero_apply] at hv
     by_contra hge
     apply hv
     rw [max_eq_left]
@@ -610,8 +605,8 @@ theorem solution
         have h1 := le_max_right 0 (-(E i P))
         have h2 := Int.natCast_nonneg (N i)
         split_ifs
-        · nlinarith
-        · nlinarith) Q
+        · linarith
+        · linarith) Q
     rw [Finsupp.mapDomain_add, Finsupp.add_apply] at hsum
     linarith
   have hsnode : ∀ i, ∀ x ∈ (C i).nodes, g i ∈ x.toValuationSubring ∧ x.ord (g i) = 0 := fun i x hx =>
@@ -672,7 +667,7 @@ theorem solution
         have hQP' : Q ≠ P' := fun h' => he (hann_uniq hQ (h' ▸ hP'))
         rw [Finsupp.sub_apply, Finsupp.add_apply, hsumE'_ann hQ, Finsupp.single_apply, Finsupp.single_apply,
           if_neg (Ne.symm hQP), if_neg (Ne.symm hQP')] at h
-        simpa using h
+        exact h
       · rw [Finsupp.filter_apply_neg _ _ hQ]
     have h0 := eq_zero_of_nonneg_of_degree_eq_zero _ hnn (hmass e)
     intro Q hQ
@@ -740,7 +735,7 @@ theorem solution
         Finsupp.single ((![P, P', P', P'] : Fin 4 → Place L F) 3) 1)) =
         Finsupp.single P 1 - Finsupp.single P' 1 := by
       rw [Fin.sum_univ_one, one_smul]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val]
       abel
     rw [hsimp, Finset.sum_sub_distrib] at key
     have hEq : (∑ i, E i) - (∑ i, DG.filter fun Q => Q ∈ (C i).dom) + (Finsupp.single P 1 - Finsupp.single P' 1)
@@ -760,7 +755,7 @@ theorem solution
     · exact hE i Q (Finsupp.mem_support_iff.mpr h1)
   ·
     refine ⟨u'⁻¹, ?_⟩
-    simp only [Matrix.cons_val_zero, Matrix.cons_val]
+    simp only [Matrix.cons_val]
     rw [hzP, hzP']
     have hinv : (((u'⁻¹ : Aˣ) : A) : L) * (1 + ((π : A) : L)) = 1 := by
       have h := congrArg (fun x : A => (x : L)) (u'.inv_mul : ((u'⁻¹ : Aˣ) : A) * (u' : A) = 1)
@@ -773,7 +768,7 @@ theorem solution
       _ = (((u'⁻¹ : Aˣ) : A) : L) * ((1 + ((π : A) : L)) * ((ϖ ^ d : A) : L)) := by ring
   ·
     refine ⟨-(π * ((u'⁻¹ : Aˣ) : A)), neg_mem (Ideal.mul_mem_right _ _ hπ), ?_⟩
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val]
     rw [hzP, hzP']
     have hinv : (((u'⁻¹ : Aˣ) : A) : L) * (1 + ((π : A) : L)) = 1 := by
       have h := congrArg (fun x : A => (x : L)) (u'.inv_mul : ((u'⁻¹ : Aˣ) : A) * (u' : A) = 1)
@@ -790,7 +785,7 @@ theorem solution
         Finsupp.single ((![P, P', P', P'] : Fin 4 → Place L F) 3) 1)) =
         Finsupp.single P 1 - Finsupp.single P' 1 := by
       rw [Fin.sum_univ_one, one_smul]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      simp only [Matrix.cons_val_zero, Matrix.cons_val]
       abel
     rw [hsimp, Finset.sum_sub_distrib]
     have hEq : (∑ i, E i) - (∑ i, DG.filter fun Q => Q ∈ (C i).dom) + (Finsupp.single P 1 - Finsupp.single P' 1)

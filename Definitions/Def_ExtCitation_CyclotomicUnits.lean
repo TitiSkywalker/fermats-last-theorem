@@ -1,5 +1,11 @@
-import Definitions.Def_ClassGroup_GaloisAction
-import Definitions.Def_Stickelberger_Basic
+module
+public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_Stickelberger_Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_StandardKernel_exists_pos_map_realCoord_eq_smul_volume_withDensity_abs_inv
 
 set_option autoImplicit false
@@ -217,7 +222,7 @@ theorem map_neg_restrict_Ioi_D : Measure.map Neg.neg (D.restrict (Ioi 0)) = D.re
     rw [← himg]; exact (measurable_neg hA).inter measurableSet_Ioi
   rw [himg, withDensity_apply _ hsm', withDensity_apply _ hsm, h]
   refine setLIntegral_congr_fun hsm (fun x _ => ?_)
-  simp [abs_neg]
+  simp
 
 theorem map_neg_restrict_Ioi_m : Measure.map Neg.neg ((m ν).restrict (Ioi 0)) = (m ν).restrict (Iio 0) := by
   have hneg : Measure.map Neg.neg (m ν) = m ν := by
@@ -233,7 +238,7 @@ theorem measure_eq_three (μ : Measure ℝ) {A : Set ℝ} (hA : MeasurableSet A)
   rw [Measure.restrict_apply hA, Measure.restrict_apply hA]
   have huniv : A = (A ∩ Ioi 0 ∪ A ∩ Iio 0) ∪ A ∩ {0} := by
     ext y
-    simp only [mem_union, mem_inter_iff, mem_Ioi, mem_Iio, mem_singleton_iff]
+    simp only [mem_union, mem_inter_iff, mem_Ioi, mem_Iio]
     rcases lt_trichotomy y 0 with h | h | h
     · simp [h, h.ne, not_lt_of_gt h]
     · simp [h]

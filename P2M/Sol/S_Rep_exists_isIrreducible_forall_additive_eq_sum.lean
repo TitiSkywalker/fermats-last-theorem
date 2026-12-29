@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_isIrreducible_forall_additive_eq_sum
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ lemma shortExact_of {A B C : Rep.{0} k G} (f : A ⟶ B) (g : B ⟶ C)
   have hfg : f ≫ g = 0 := by
     ext a
     have : f.hom a ∈ LinearMap.ker g.hom.toLinearMap := by rw [← hrk]; exact ⟨a, rfl⟩
-    simpa using this
+    exact this
   refine ⟨hfg, ?_⟩
   haveI : Mono f := (Rep.mono_iff_injective f).2 hinj
   haveI : Epi g := (Rep.epi_iff_surjective g).2 hsurj
@@ -88,7 +94,7 @@ lemma isIrreducible_subrepresentation_of_minimal (X : Rep.{0} k G) [FiniteDimens
     intro u _
     have : W.subtype u ∈ U' := by rw [hUeq]; exact u.2
     obtain ⟨u', hu', he⟩ := this
-    have : u' = u := Subtype.ext (by simpa using he)
+    have : u' = u := Subtype.ext (he)
     rw [← this]
     exact hu'
 

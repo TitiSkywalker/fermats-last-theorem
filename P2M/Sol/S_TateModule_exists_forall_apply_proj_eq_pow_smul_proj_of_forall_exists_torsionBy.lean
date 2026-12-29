@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_TateModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_TateModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateModule_exists_forall_apply_proj_eq_pow_smul_proj_of_forall_exists_torsionBy
 
 set_option autoImplicit false
@@ -51,7 +57,7 @@ theorem solution
     rw [hmap] at h
     have h' : t0 n (sS (n + 1)) = sS n := by
       have := h
-      simp only [t] at this
+      simp only at this
       exact this
     exact congrArg (fun u : S n => (u : M)) h'
   refine ⟨⟨fun n => ((sS n : S n) : M), fun n => ⟨?_, hsec n⟩⟩, fun n => ?_⟩

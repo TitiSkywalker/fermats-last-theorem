@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isRightInvariant_foldr_archDeriv_sum_translate
 
 set_option autoImplicit false
@@ -131,7 +136,7 @@ theorem eventually_componentAt3_mem (t : AdelicGL 3 (𝓞 ℚ) ℚ) :
     have h := (((g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j).2).eventually
     refine h.mono fun p hp => ?_
     rw [componentAt3_coe]
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.finAdeleEval_apply, AdelicLevel.adeleFin_apply]
+    simp only [RingHom.mapMatrix_apply, AdelicLevel.finAdeleEval_apply, AdelicLevel.adeleFin_apply]
     exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 hp
   have h1 := Filter.eventually_all.2 fun i : Fin 3 => Filter.eventually_all.2 fun j : Fin 3 => hent t i j
   have h2 := Filter.eventually_all.2 fun i : Fin 3 => Filter.eventually_all.2 fun j : Fin 3 => hent t⁻¹ i j
@@ -189,7 +194,7 @@ theorem main (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
       rw [Subgroup.coe_comap]
       refine hUo.preimage ?_
       show Continuous fun k : LocalGL3 v => (MulAut.conj ((componentAt3 (𝓞 ℚ) ℚ v (t i))⁻¹)) k
-      simp only [MulAut.conj_apply, inv_inv]
+      simp only [MulAut.conj_apply]
       exact (continuous_const.mul continuous_id).mul continuous_const
     · intro k hk g
       rw [Subgroup.mem_iInf] at hk

@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_StrictOrdinary
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_isStrictOrdinaryAt_baseChangeAlong
+module
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_isStrictOrdinaryAt_baseChangeAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRepAdic.isStrictOrdinaryAt_baseChangeAlong
     {A B : Type} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]

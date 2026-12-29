@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_VariableChange_exists_addEquiv_affine_point_baseChange_gal_equiv
 
 set_option maxHeartbeats 12800000
@@ -24,14 +29,14 @@ theorem solution
   have hσu : ∀ σ : (AlgebraicClosure K) ≃ₐ[K] (AlgebraicClosure K),
       σ ((Cbar.u : AlgebraicClosure K)) = (Cbar.u : AlgebraicClosure K) := by
     intro σ
-    simp only [Cbar, VariableChange.map_u, Units.coe_map, MonoidHom.coe_coe]
+    simp only [Cbar, Units.coe_map, MonoidHom.coe_coe]
     exact σ.commutes _
   have hσr : ∀ σ : (AlgebraicClosure K) ≃ₐ[K] (AlgebraicClosure K), σ Cbar.r = Cbar.r := by
-    intro σ; simp only [Cbar, VariableChange.map_r]; exact σ.commutes _
+    intro σ; simp only [Cbar]; exact σ.commutes _
   have hσs : ∀ σ : (AlgebraicClosure K) ≃ₐ[K] (AlgebraicClosure K), σ Cbar.s = Cbar.s := by
-    intro σ; simp only [Cbar, VariableChange.map_s]; exact σ.commutes _
+    intro σ; simp only [Cbar]; exact σ.commutes _
   have hσt : ∀ σ : (AlgebraicClosure K) ≃ₐ[K] (AlgebraicClosure K), σ Cbar.t = Cbar.t := by
-    intro σ; simp only [Cbar, VariableChange.map_t]; exact σ.commutes _
+    intro σ; simp only [Cbar]; exact σ.commutes _
   have hvcX : ∀ (σ : (AlgebraicClosure K) ≃ₐ[K] (AlgebraicClosure K)) (x : AlgebraicClosure K),
       σ (vcX Cbar x) = vcX Cbar (σ x) := by
     intro σ x

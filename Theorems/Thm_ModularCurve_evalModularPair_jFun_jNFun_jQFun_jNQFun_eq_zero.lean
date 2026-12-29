@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Definitions.Def_MDivRepresents
-import P2M.Util
-import P2M.Sol.S_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_MDivRepresents
+public import P2M.Sol.S_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 set_option autoImplicit false

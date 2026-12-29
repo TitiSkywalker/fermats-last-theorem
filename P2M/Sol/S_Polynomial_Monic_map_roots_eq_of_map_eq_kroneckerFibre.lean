@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_Monic_map_roots_eq_of_map_eq_kroneckerFibre
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem exists_multiset_map_monic_eq_prod {L : Type*} [Field L] [IsAlgClosed L]
   rw [hprodmap, Multiset.map_map,
     show (Polynomial.map (algebraMap A L) ∘ fun t : A => Polynomial.X - Polynomial.C t)
       = ((fun u : L => Polynomial.X - Polynomial.C u) ∘ (algebraMap A L)) from
-      funext fun t => by simp [Polynomial.map_sub],
+      funext fun t => by simp,
     ← Multiset.map_map, hsmap]
   exact hfact.symm
 

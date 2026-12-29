@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_forall_awayToSection_mk_X_pow_mul_mem_ideal_of_mem_ideal
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem ratio_pow_mul_elt (i j : Fin (n + 1)) (a : ℕ) (H : S) (hH : H.IsHomoge
   rw [HomogeneousLocalization.val_mul, val_ratio_pow, val_elt, val_elt, Localization.mk_mul]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul]
+  simp only [one_mul, Submonoid.coe_mul]
   ring
 
 theorem isLocalizationElem_eq_ratio (i j : Fin (n + 1)) :
@@ -146,7 +152,7 @@ theorem claim (𝓘 : (Proj 𝒜).IdealSheafData) (i j : Fin (n + 1)) (a : ℕ) 
       HomogeneousLocalization.val_awayMap_mk 𝒜 hXi hx (0 + a) _ (0 + a) _
     rw [e1, e2, e3, Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
     refine ⟨1, ?_⟩
-    simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow, hx]
+    simp only [one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow, hx]
     ring
 
   have h5 : algebraMap (Away 𝒜 (X j : S)) (Away 𝒜 x) (elt i j a H hH 0 * ratio i j ^ M) =

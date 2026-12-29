@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import P2M.Util
-import P2M.Sol.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
+module
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import P2M.Util
+public import P2M.Sol.S_NumberField_mixedEmbedding_traceForm_mixedSpace_nondegenerate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField NumberField.mixedEmbedding
 open scoped Classical

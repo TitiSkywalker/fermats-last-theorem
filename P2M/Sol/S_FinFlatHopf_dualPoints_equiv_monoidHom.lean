@@ -1,9 +1,16 @@
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
+module
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FinFlatHopf_dualPoints_equiv_monoidHom
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -33,7 +40,7 @@ theorem dualTensorHomEquiv_symm_apply (v : H →ₗ[B] Ω) :
   rw [LinearEquiv.symm_apply_eq]
   apply LinearMap.ext
   intro m
-  simp only [dualTensorHomEquiv, dualTensorHomEquivOfBasis_apply, LinearEquiv.ofBijective_apply, map_sum, LinearMap.coe_sum,
+  simp only [dualTensorHomEquiv, LinearEquiv.ofBijective_apply, map_sum, LinearMap.coe_sum,
     Finset.sum_apply, dualTensorHom_apply, Module.Basis.coord_apply]
   conv_lhs => rw [← (Module.Free.chooseBasis B H).sum_repr m]
   simp only [map_sum, map_smul]
@@ -465,7 +472,7 @@ private lemma pairB_jCD (g : CartierDual B H →ₐ[B] Ω) (φ : CartierDual B H
   have hexp : (∑ i, (CartierDual.toDual B H φ) (b i) • b.coord i) = CartierDual.toDual B H φ := by
     refine b.ext fun j => ?_
     simp [LinearMap.sum_apply, LinearMap.smul_apply, Module.Basis.coord_apply,
-      Module.Basis.repr_self, Finsupp.single_apply, smul_eq_mul, mul_comm]
+      Module.Basis.repr_self, Finsupp.single_apply, smul_eq_mul]
   calc pairB g (jCD B H Ω φ)
       = ∑ i, g (CartierDual.ofDual B H (b.coord i)) *
           algebraMap B Ω ((CartierDual.toDual B H φ) (b i)) := by
@@ -488,7 +495,7 @@ private lemma eq_sum_smul_jCD_coord (v : H →ₗ[B] Ω) :
   refine b.ext fun j => ?_
   have : ∀ i, (jCD B H Ω (CartierDual.ofDual B H (b.coord i))) (b j) =
       algebraMap B Ω ((b.coord i) (b j)) := fun i => rfl
-  simp [LinearMap.sum_apply, LinearMap.smul_apply, this, Module.Basis.coord_apply,
+  simp [LinearMap.sum_apply, this, Module.Basis.coord_apply,
     Module.Basis.repr_self, Finsupp.single_apply, smul_eq_mul]
 
 private noncomputable def pairBLin (g : CartierDual B H →ₐ[B] Ω) : (H →ₗ[B] Ω) →ₗ[Ω] Ω where
@@ -513,7 +520,7 @@ private lemma linearIndependent_jf :
     intro f g h
     have : (WithConv.ofConv f : H →ₐ[B] Ω) = WithConv.ofConv g :=
       AlgHom.ext fun x => DFunLike.congr_fun h x
-    simpa using congrArg WithConv.toConv this
+    exact congrArg WithConv.toConv this
   have hcomp :
       LinearIndependent Ω
         (fun f : WithConv (H →ₐ[B] Ω) => (((WithConv.ofConv f : H →ₐ[B] Ω) : H →* Ω) : H → Ω)) :=
@@ -568,7 +575,7 @@ theorem pairB_injective
     rw [← Nat.card_eq_fintype_card, hcard, finrank_linearMap_eq]
   let bM := basisOfLinearIndependentOfCardEqFinrank hli hc
   have hbM : ∀ f, bM f = jf B H Ω f := fun f => by
-    simp [bM, coe_basisOfLinearIndependentOfCardEqFinrank]
+    simp [bM]
   have hΛ : pairBLin (B := B) (H := H) (Ω := Ω) g = pairBLin g' := by
     refine bM.ext fun f => ?_
     rw [hbM]
@@ -633,7 +640,7 @@ private lemma jCD_mul (φ φ' : CartierDual B H) :
           (TensorProduct.map (CartierDual.toDual B H φ) (CartierDual.toDual B H φ'))) =
       (LinearMap.mul' B Ω).comp (TensorProduct.map (jCD B H Ω φ) (jCD B H Ω φ')) :=
     TensorProduct.ext' fun a b => by
-      simp [jCD, LinearMap.mul'_apply, map_mul]
+      simp [jCD, LinearMap.mul'_apply]
   ext x
   have hx : (φ * φ') x =
       ((LinearMap.mul' B B).comp
@@ -736,7 +743,7 @@ theorem pairB_surjective
     intro f
     refine bM.ext fun f' => ?_
     rw [hbM]
-    simpa [convLeft, LinearMap.smul_apply, smul_eq_mul] using hstep1 f f'
+    simpa [convLeft, LinearMap.smul_apply] using hstep1 f f'
 
   have hv : ∀ w : H →ₗ[B] Ω,
       Λ ∘ₗ convRight (B := B) (H := H) (Ω := Ω) w = Λ w • Λ := by
@@ -770,7 +777,7 @@ theorem pairB_surjective
     calc pairB (AlgHom.ofLinearMap ψlin h1 hmul) v
         = ∑ i, Λ (jCD B H Ω (CartierDual.ofDual B H ((Module.Free.chooseBasis B H).coord i))) *
             v ((Module.Free.chooseBasis B H) i) := by
-          simp [pairB, AlgHom.ofLinearMap_apply]
+          simp [pairB]
           exact Finset.sum_congr rfl fun i _ =>
             congrArg (fun t => t * v ((Module.Free.chooseBasis B H) i)) (hψlin _)
       _ = Λ (∑ i, v ((Module.Free.chooseBasis B H) i) •

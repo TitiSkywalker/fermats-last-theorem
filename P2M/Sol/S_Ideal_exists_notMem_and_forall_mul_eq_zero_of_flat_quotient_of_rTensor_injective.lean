@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_notMem_and_forall_mul_eq_zero_of_flat_quotient_of_rTensor_injective
 
 set_option autoImplicit false

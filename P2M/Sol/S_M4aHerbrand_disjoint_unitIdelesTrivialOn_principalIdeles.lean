@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_disjoint_unitIdelesTrivialOn_principalIdeles
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem solution
     ((mem_unitIdelesTrivialOn_iff T _).mp hxU).2.1
   have hk : (algebraMap F (AdeleRing (𝓞 F) F) (k : F)).1 = 1 := by
     have := congrArg (fun u : (InfiniteAdeleRing F)ˣ => (u : InfiniteAdeleRing F)) hinf
-    simp only [coe_infPart_apply, Units.coe_map, MonoidHom.coe_coe, Units.val_one] at this
+    simp only [coe_infPart_apply, MonoidHom.coe_coe, Units.val_one] at this
     exact this
   have hk1 : (k : F) = 1 := (algebraMap F (InfiniteAdeleRing F)).injective (by
     change (algebraMap F (AdeleRing (𝓞 F) F) (k : F)).1 = _

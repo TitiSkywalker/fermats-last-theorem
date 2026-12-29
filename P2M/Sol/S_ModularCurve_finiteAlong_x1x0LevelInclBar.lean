@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1DegeneracyPullback
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1DegeneracyPullback
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteAlong_x1x0LevelInclBar
 
 set_option autoImplicit false
@@ -113,7 +118,7 @@ theorem finiteAlong_of_transcendental (φ : F →ₐ[L] F') {x₀ : F} (hx₀ : 
       e.symm.toRingEquiv (RingEquiv.refl F') ?_
     refine RingHom.ext fun z => ?_
     obtain ⟨w, rfl⟩ := e.surjective z
-    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, RingEquiv.refl_apply]
+    simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
     rw [show e.symm.toRingEquiv (e w) = w from e.symm_apply_apply w]
     show φ (w : F) = ((e w : L⟮φ x₀⟯) : F')
     rw [he]
@@ -136,11 +141,11 @@ theorem finiteAlong_laurentBaseChange_qExpFunctionFieldC (L : Type*) [Field L] [
   exact RoofGeneric.finiteAlong_of_transcendental φ hx₀ hx₁
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_mem_Gamma1_inf_Gamma0 (N M : ℕ) : ModularGroup.T ∈ Gamma1 N ⊓ Gamma0 M := by
-  refine ⟨by simp [Gamma1_mem, ModularGroup.T], ?_⟩
-  simp [Gamma0_mem, ModularGroup.T]
+  refine ⟨by simp [ModularGroup.T], ?_⟩
+  simp [ModularGroup.T]
 
 scoped instance finiteIndex_Gamma1_inf_Gamma0 (N M : ℕ) [NeZero N] [NeZero M] :
     (Gamma1 N ⊓ Gamma0 M).FiniteIndex := by

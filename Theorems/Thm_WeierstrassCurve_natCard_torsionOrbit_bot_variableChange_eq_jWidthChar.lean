@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_natCard_torsionOrbit_bot_variableChange_eq_jWidthChar
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import P2M.Sol.S_WeierstrassCurve_natCard_torsionOrbit_bot_variableChange_eq_jWidthChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

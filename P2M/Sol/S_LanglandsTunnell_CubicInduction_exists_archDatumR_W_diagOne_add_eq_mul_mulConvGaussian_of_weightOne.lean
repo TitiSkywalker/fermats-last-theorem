@@ -1,28 +1,30 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_principal_of_ne_of_archWeightChar_one_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_discrete_profile_solves_whittaker_ode
-import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
-import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_GammaC_of_lowering_eq_zero
-import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_sq_mul_sq_eq_one_and_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_raising_lowering_splitTorus_of_archWeightChar_of_unipotent
-import Theorems.Thm_LanglandsTunnell_exists_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightOne
-import Theorems.Thm_LanglandsTunnell_RealArchParam_eq_of_archFactor_twist_mul_eq_archFactor_twist_mul_entire
-import Mathlib.Analysis.MellinTransform
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_W_eq_zero_of_det_neg_of_principal_of_ne_of_archWeightChar_one_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_discrete_profile_solves_whittaker_ode
+public import Theorems.Thm_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
+public import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_GammaC_of_lowering_eq_zero
+public import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_exists_sq_mul_sq_eq_one_and_W_mul_diag_eq_mul_lower_of_principal_of_ne_of_ne_of_archWeightChar_one_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_raising_lowering_splitTorus_of_archWeightChar_of_unipotent
+public import Theorems.Thm_LanglandsTunnell_RealArchParam_eq_of_archFactor_twist_mul_eq_archFactor_twist_mul_entire
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_add_eq_mul_mulConvGaussian_of_weightOne
 
 set_option autoImplicit false
@@ -110,7 +112,7 @@ theorem re_eq_zero_of_isArchCompAt_of_isReal {μ : (AdeleRing (𝓞 K) K)ˣ →*
   have h1 : ‖((archLocalChar μ w x : ℂˣ) : ℂ)‖ = 1 := huμ _
   rw [h x, hxn, hxe, div_self (by exact_mod_cast (Real.exp_pos 1).ne'), one_zpow, mul_one,
     Complex.ofReal_exp, Complex.cpow_def_of_ne_zero (Complex.exp_ne_zero _),
-    Complex.log_exp (by simpa using Real.pi_pos) (by simpa using Real.pi_pos.le), Complex.norm_exp,
+    Complex.log_exp (by simpa using Real.pi_pos) (Real.pi_pos.le), Complex.norm_exp,
     Real.exp_eq_one_iff] at h1
   have hm : (w.mult : ℝ) ≠ 0 := mult_coe_ne_zero
   simp only [Complex.ofReal_one, one_mul, Complex.mul_re, Complex.natCast_re, Complex.natCast_im,
@@ -138,7 +140,7 @@ theorem splitTorus_mul_diagonal (y : ℝ) :
     (!![1 * Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ) * Matrix.diagonal ![(-1 : ℝ), 1] =
       !![(-1) * Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 open LanglandsTunnell.Converse MeasureTheory in
 
@@ -268,7 +270,7 @@ theorem solution
       intro τ hτ
       show (Matrix.of fun i j : Fin 2 => ArchR.diagOne τ i j).det ≠ 0
       have : (Matrix.of fun i j : Fin 2 => ArchR.diagOne τ i j) = ArchR.diagOne τ := by ext i j; rfl
-      rw [this]; simp [ArchR.diagOne, Matrix.det_fin_two_of]; exact hτ
+      rw [this]; simp [ArchR.diagOne]; exact hτ
     have := hc.comp hm hmaps
     refine this.congr fun τ hτ => ?_
     show D.W (ArchR.diagOne τ) = ArchR.asPi D.W (fun i j : Fin 2 => ArchR.diagOne τ i j)
@@ -298,7 +300,7 @@ theorem solution
       have hmat : ArchR.diagOne t = Real.sqrt t • !![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] := by
         ext i j
         fin_cases i <;> fin_cases j <;>
-          simp [ArchR.diagOne, Matrix.smul_apply, Real.mul_self_sqrt ht.le, hs.ne']
+          simp [ArchR.diagOne, Real.mul_self_sqrt ht.le, hs.ne']
       have hdet : (!![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
         rw [Matrix.det_fin_two_of]; simp [hs.ne']
       have hf₀t : f₀ t = D.W !![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] := by
@@ -573,7 +575,7 @@ theorem solution
     obtain ⟨P', hP', ρ, hρ0, hMel⟩ :=
       LanglandsTunnell.exists_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightOne u₁ u₂ c₁ c₂ hc hu Wc f₀ κ⁻¹
         hcdisj hdiff hdiff' hODE' hgr hne
-        (fun t ht => by simp only [hWc, Complex.ofReal_re]; exact hWf t ht) hWm
+        (fun t ht => by simp only [hWc]; exact hWf t ht) hWm
 
     have hfun : ∀ b : ZMod 2, (fun t : ℝ => (ρ * Wc t + (-1 : ℂ) ^ b.val * (ρ * Wc (-t))) / (t : ℂ)) =
         fun t : ℝ => ρ • ((D.W (ArchR.diagOne t) + (-1 : ℂ) ^ b.val * D.W (ArchR.diagOne (-t))) / (t : ℂ)) := by

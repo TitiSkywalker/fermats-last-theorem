@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_TateCurve_QSeries
-import Definitions.Def_TateCurve_TateParameter
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_tateParameter_of_prime_dvd_discr
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_QSeries
+public import Definitions.Def_TateCurve_TateParameter
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_tateParameter_of_prime_dvd_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NNReal
 

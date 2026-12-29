@@ -1,4 +1,10 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,7 +58,7 @@ private theorem rightFieldCLM_zero (e : Fin 3 → Fin 3 → ℝ) : rightFieldCLM
 private theorem rightFieldCLM_single (i j : Fin 3) (e : Fin 3 → Fin 3 → ℝ) :
     rightFieldCLM (Matrix.single i j (1 : ℝ)) e = fun a b => if b = j then e a i else 0 := by
   funext a b
-  simp only [rightFieldCLM_apply, Matrix.single_apply, mul_ite, mul_one, mul_zero]
+  simp only [rightFieldCLM_apply, Matrix.single_apply, mul_ite, mul_zero]
   by_cases hb : b = j
   · subst hb
     simp
@@ -157,7 +163,7 @@ private theorem archDerivₗ_comm (i j k l : Fin 3) :
   have h := archDeriv_comm (mem_smoothFunctions3.mp φ.2) i j k l g
   split_ifs at h ⊢ <;>
     simpa only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.zero_apply, Submodule.coe_sub,
-      Submodule.coe_zero, Pi.sub_apply, Pi.zero_apply, coe_archDerivₗ_apply, sub_zero] using h
+      Submodule.coe_zero, Pi.sub_apply, Pi.zero_apply, coe_archDerivₗ_apply] using h
 
 private theorem derivAction3_comm (X Y : Matrix (Fin 3) (Fin 3) ℂ) :
     derivAction3 (X * Y - Y * X) = derivAction3 X * derivAction3 Y - derivAction3 Y * derivAction3 X := by

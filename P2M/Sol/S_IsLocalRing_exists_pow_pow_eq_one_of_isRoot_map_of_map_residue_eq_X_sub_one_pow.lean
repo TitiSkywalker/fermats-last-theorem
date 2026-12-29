@@ -1,18 +1,24 @@
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.Algebra.CharP.Defs
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Defs
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Int.GCD
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Degree.Defs
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.CharP.Algebra
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Int.GCD
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_pow_pow_eq_one_of_isRoot_map_of_map_residue_eq_X_sub_one_pow
 
 set_option autoImplicit false
@@ -74,7 +80,7 @@ theorem solution
   have hηD : η ^ D = 1 := by
     apply Subtype.ext
     have h : ((ζT : T) : S) = ζ := rfl
-    simp only [η, SubmonoidClass.coe_pow, OneMemClass.coe_one, h, ← pow_mul, ← hdD]
+    simp only [η, OneMemClass.coe_one, h, ← pow_mul, ← hdD]
     exact hζd
 
   have hη1 : π η = 1 := by
@@ -127,7 +133,7 @@ theorem solution
 
   let e : T := ∑ i ∈ Finset.range D, η ^ i
   have heπ : π e = (D : T ⧸ I) := by
-    simp [e, map_sum, hη1]
+    simp [e, hη1]
   let a : T := algebraMap R T (↑uD⁻¹ : R)
   have heD : e - (D : T) ∈ I := Ideal.Quotient.eq.mp (by rw [heπ, map_natCast])
   have hDa : (D : T) * a = 1 := by

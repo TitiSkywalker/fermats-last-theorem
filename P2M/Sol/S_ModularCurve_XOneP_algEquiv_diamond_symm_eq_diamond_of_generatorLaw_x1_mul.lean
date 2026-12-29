@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_atkinLehnerSlashFun_slash_eq_slash_atkinLehnerSlashFun_of_upperLeft_gamma1_mul
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
-import Theorems.Thm_ModularCurve_exists_isDiamondAut
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_atkinLehnerSlashFun_slash_eq_slash_atkinLehnerSlashFun_of_upperLeft_gamma1_mul
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularCurve_exists_algEquiv_laurentBaseChange_cover
+public import Theorems.Thm_ModularCurve_exists_isDiamondAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_algEquiv_diamond_symm_eq_diamond_of_generatorLaw_x1_mul
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ def qC (F : ℍ → ℂ) : LaurentSeries ℂ :=
   HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 F)
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
@@ -201,11 +206,11 @@ theorem coeffMap_injective : Function.Injective (coeffMap ι) := by
   intro x y h
   ext k
   have := congrArg (fun z : LaurentSeries ℂ => z.coeff k) h
-  exact ι.injective (by simpa using this)
+  exact ι.injective (this)
 
 theorem coeffMap_coeffEmb (x : LaurentSeries ℚ) : coeffMap ι (coeffEmb L x) = toC x := by
   rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (RingHom.ext fun q => by simp [eq_ratCast]) x
+  exact coeffMap_congr (RingHom.ext fun q => by simp) x
 
 omit [CharZero L] in
 theorem coeffMap_algebraMap' (l : L) : coeffMap ι (algebraMap L (LaurentSeries L) l) = HahnSeries.C (ι l) := by
@@ -335,7 +340,7 @@ def Wfun (γ : SL(2, ℤ)) (k : ℤ) (h : ℍ → ℂ) : ℍ → ℂ := fun τ =
 
 omit [Fact p.Prime] in
 theorem Wfun_smul (γ : SL(2, ℤ)) (k : ℤ) (c : ℂ) (h : ℍ → ℂ) : Wfun (p := p) γ k (c • h) = c • Wfun (p := p) γ k h := by
-  ext τ; simp [Wfun, ModularForm.SL_smul_slash]
+  ext τ; simp [Wfun]
 
 theorem Wfun_eq_zero_iff (γ : SL(2, ℤ)) (k : ℤ) (h : ℍ → ℂ) : Wfun (p := p) γ k h = 0 ↔ h = 0 := by
   constructor
@@ -350,7 +355,7 @@ theorem Wfun_eq_zero_iff (γ : SL(2, ℤ)) (k : ℤ) (h : ℍ → ℂ) : Wfun (p
       rwa [smul_inv_smul] at this
     have : (h ∣[k] γ) ∣[k] γ⁻¹ = 0 := by rw [h1, SlashAction.zero_slash]
     rwa [slash_slash_inv] at this
-  · rintro rfl; ext τ; simp [Wfun, SlashAction.zero_slash]
+  · rintro rfl; ext τ; simp [Wfun]
 
 variable (hpM : ¬ p ∣ M) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hγp : (p : ℤ) ∣ γ 1 1)
 variable (K : IntermediateField L (LaurentSeries L)) (hK : K = laurentBaseChange L (x1FunctionField (M * p)))
@@ -435,7 +440,7 @@ theorem generator_identity (hW : GenLaw (M := M) (p := p) ι γ K σ)
     rw [emb_gen, hqf1, hqg1]
   let c : L := algebraMap ℚ L ((D2 : ℚ) / D1)
   have hιc : ι c = (D2 : ℂ) / D1 := by
-    simp [c, eq_ratCast, map_ratCast, Rat.cast_div, Rat.cast_intCast]
+    simp [c, eq_ratCast, Rat.cast_div, Rat.cast_intCast]
   have hθx' : θd x = c • x₁ := by
     apply emb_injective ι K
     rw [emb_smul, hex₁, emb_apply, hθx, hιc, map_div₀]
@@ -517,7 +522,7 @@ theorem generator_identity (hW : GenLaw (M := M) (p := p) ι γ K σ)
     exact (div_eq_zero_iff.mp this.symm).resolve_right hqg
   let c₂ : L := algebraMap ℚ L ((Dg : ℚ) / Df)
   have hιc₂ : ι c₂ = (Dg : ℂ) / Df := by
-    simp [c₂, eq_ratCast, map_ratCast, Rat.cast_div, Rat.cast_intCast]
+    simp [c₂, map_ratCast, Rat.cast_div, Rat.cast_intCast]
   have hσx : σ x = c₂ • (u / v) := by
     apply emb_injective ι K
     have hne : HahnSeries.C (Df : ℂ) * qC ⇑φg ≠ 0 := mul_ne_zero ((map_ne_zero HahnSeries.C).mpr hDfc) hφg0

@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+module
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

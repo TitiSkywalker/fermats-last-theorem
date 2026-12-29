@@ -1,7 +1,13 @@
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import P2M.Util
-import P2M.Sol.S_Polynomial_coeff_countP_roots_isDominant_of_isAlgClosed
+module
+public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import P2M.Util
+public import P2M.Sol.S_Polynomial_coeff_countP_roots_isDominant_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

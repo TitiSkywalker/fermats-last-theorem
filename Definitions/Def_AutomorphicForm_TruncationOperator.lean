@@ -1,4 +1,10 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -43,7 +49,7 @@ theorem lambdaT_apply (μ : Measure Q) (u : Q → G) (H : G → ℝ) (T : ℝ) (
 theorem lambdaT_apply_of_le (μ : Measure Q) (u : Q → G) {H : G → ℝ} {T : ℝ} {g : G}
     (hg : H g ≤ T) (φ : G → ℂ) : lambdaT μ u H T φ g = φ g := by
   unfold lambdaT
-  rw [Set.indicator_of_notMem (by simpa [mem_highSet_iff, not_lt] using hg), sub_zero]
+  rw [Set.indicator_of_notMem (by simpa [mem_highSet_iff] using hg), sub_zero]
 
 theorem lambdaT_apply_of_lt (μ : Measure Q) (u : Q → G) {H : G → ℝ} {T : ℝ} {g : G}
     (hg : T < H g) (φ : G → ℂ) : lambdaT μ u H T φ g = φ g - constantTerm μ u φ g := by

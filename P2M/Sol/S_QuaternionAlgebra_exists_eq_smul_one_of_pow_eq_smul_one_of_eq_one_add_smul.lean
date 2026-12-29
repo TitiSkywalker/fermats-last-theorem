@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_eq_smul_one_of_pow_eq_smul_one_of_eq_one_add_smul
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem exists_int_sq_eq_mul_of_forall_root_pow_eq (t m r : ℚ) (hD : t ^ 2 < 4
     (n : ℕ) (hn : 0 < n)
     (h : ∀ w : ℂ, w * w = (t : ℂ) * w - (m : ℂ) → w ^ n = (r : ℂ)) :
     ∃ k : ℤ, 0 ≤ k ∧ k < 4 ∧ t ^ 2 = k * m := by
-  have hm : 0 < m := by nlinarith [sq_nonneg t]
+  have hm : 0 < m := by linarith [sq_nonneg t]
   have hDR : (0 : ℝ) < 4 * (m : ℝ) - (t : ℝ) ^ 2 := by
     have : ((t : ℝ)) ^ 2 < 4 * (m : ℝ) := by exact_mod_cast hD
     linarith
@@ -124,13 +129,13 @@ theorem trd_sq_lt_four_mul_nrd {a b : ℚ} (ha : a < 0) (hb : b < 0) (x : ℍ[�
     · have hK : x.imK ≠ 0 := fun hK => hx ⟨hI, hJ, hK⟩
       have hK2 : 0 < x.imK ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hK))
       have : 0 < a * b * x.imK ^ 2 := mul_pos (mul_pos_of_neg_of_neg ha hb) hK2
-      nlinarith
+      linarith
     · have hJ2 : 0 < x.imJ ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hJ))
       have : 0 < -b * x.imJ ^ 2 := mul_pos (neg_pos.mpr hb) hJ2
-      nlinarith
+      linarith
   · have hI2 : 0 < x.imI ^ 2 := lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hI))
     have : 0 < -a * x.imI ^ 2 := mul_pos (neg_pos.mpr ha) hI2
-    nlinarith
+    linarith
 
 theorem rigidity {a b : ℚ} (ha : a < 0) (hb : b < 0) (L : Submodule ℤ ℍ[ℚ, a, b])
     (hL : IsOrder L) (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ5 : 5 ≤ ℓ) (s : ℕ) (hs : ¬ ℓ ∣ s)
@@ -156,7 +161,7 @@ theorem rigidity {a b : ℚ} (ha : a < 0) (hb : b < 0) (L : Submodule ℤ ℍ[�
   exfalso
 
   have htβ : trd β = 2 * (s : ℚ) + (ℓ : ℚ) * T := by
-    simp only [trd, re_smul, smul_eq_mul] at hT
+    simp only [trd, re_smul] at hT
     rw [hβ, hγ]
     simp only [trd, re_smul, re_add, re_one, smul_eq_mul]
     linear_combination (ℓ : ℚ) * hT

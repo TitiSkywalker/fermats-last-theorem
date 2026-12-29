@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_mem_localBox_conjByFiniteIdele_iff
 
 set_option autoImplicit false
@@ -128,5 +131,4 @@ theorem solution
       ∃ y ∈ Submodule.localBox Λ v,
         x = Submodule.finiteAdeleEvalAt D v (β : D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) * y *
           Submodule.finiteAdeleEvalAt D v ((β⁻¹ : (D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
-            D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) := by
-  exact W7.main Λ hfg hsp β v x
+            D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) := W7.main Λ hfg hsp β v x

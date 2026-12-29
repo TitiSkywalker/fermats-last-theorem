@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Algebra_Etale_of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem Algebra.Etale.of_formallyUnramified_of_isStandardSmoothOfRelativeDimension
     {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]

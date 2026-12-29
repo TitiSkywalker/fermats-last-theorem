@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff_padic_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_GaloisRep_mem_ratLocalizedAt_iff_padic_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_basis_structureConstants_mem_ratLocalizedAt_range_of_bialgHom_basis_match
 
 open scoped NNReal TensorProduct
@@ -29,8 +34,7 @@ theorem solution
         ∈ (algebraMap (GaloisRep.ratLocalizedAt p) ℚ).range) := by
   classical
   have memrange : ∀ q : ℚ, ‖(q : ℚ_[p])‖ ≤ 1 →
-      q ∈ (algebraMap (GaloisRep.ratLocalizedAt p) ℚ).range := fun q hq => by
-    exact ⟨⟨q, (GaloisRep.mem_ratLocalizedAt_iff_padic_norm_le_one p q).mpr hq⟩, rfl⟩
+      q ∈ (algebraMap (GaloisRep.ratLocalizedAt p) ℚ).range := fun q hq => ⟨⟨q, (GaloisRep.mem_ratLocalizedAt_iff_padic_norm_le_one p q).mpr hq⟩, rfl⟩
   have padicInt_norm : ∀ z : ℤ_[p], ‖(algebraMap ℤ_[p] ℚ_[p] z)‖ ≤ 1 := fun z => by
     exact_mod_cast PadicInt.norm_le_one z
   have algMapQ : ∀ q : ℚ, algebraMap ℚ ℚ_[p] q = (q : ℚ_[p]) := fun q => rfl
@@ -41,18 +45,18 @@ theorem solution
   have hbasis_eq : bHpQp = bQp.map φ.toLinearEquiv := by
     apply Module.Basis.eq_of_apply_eq
     intro i
-    simp only [Module.Basis.map_apply, hbQp, hbHpQp, AlgEquiv.toLinearEquiv_apply]
+    simp only [Module.Basis.map_apply, hbQp, hbHpQp]
     exact (hmatch i).symm
   have hrepr_match : ∀ z k, bQp.repr z k = bHpQp.repr (φ z) k := fun z k => by
-    rw [hbasis_eq]; simp [Module.Basis.map_repr]
+    rw [hbasis_eq]; simp
   have coord_match : ∀ (x : A) (y : Hp), φ (1 ⊗ₜ[ℚ] x) = 1 ⊗ₜ[ℤ_[p]] y →
       ∀ k, b.repr x k ∈ (algebraMap (GaloisRep.ratLocalizedAt p) ℚ).range := fun x y hxy k => by
     apply memrange
     have h1 : ((b.repr x k : ℚ) : ℚ_[p]) = bQp.repr (1 ⊗ₜ[ℚ] x) k := by
-      rw [← algMapQ]; simp [bQp, Algebra.TensorProduct.basis_repr_tmul]
+      rw [← algMapQ]; simp [bQp]
     rw [h1, hrepr_match, hxy]
     have h3 : bHpQp.repr (1 ⊗ₜ[ℤ_[p]] y) k = algebraMap ℤ_[p] ℚ_[p] (bHp.repr y k) := by
-      simp [bHpQp, Algebra.TensorProduct.basis_repr_tmul]
+      simp [bHpQp]
     rw [h3]; exact padicInt_norm _
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   ·
@@ -167,7 +171,7 @@ theorem solution
         = Coalgebra.comul (R := ℚ_[p]) ((1:ℚ_[p]) ⊗ₜ[ℤ_[p]] (bHp i)) := by
       have : (TensorProduct.congr φ.toLinearEquiv φ.toLinearEquiv : _ →ₗ[ℚ_[p]] _)
           = TensorProduct.map φ.toLinearMap φ.toLinearMap := by
-        ext x y; simp [TensorProduct.congr_tmul, TensorProduct.map_tmul]
+        ext x y; simp [TensorProduct.map_tmul]
       rw [show (TensorProduct.congr φ.toLinearEquiv φ.toLinearEquiv)
               (Coalgebra.comul (R := ℚ_[p]) ((1:ℚ_[p]) ⊗ₜ[ℚ] (b i)))
             = (TensorProduct.map φ.toLinearMap φ.toLinearMap)

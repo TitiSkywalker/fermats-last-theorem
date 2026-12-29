@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_eq_aeval_div_of_forall_valuationSubring_mem_of_eq_sum_mul
 
 open Polynomial
@@ -56,7 +62,7 @@ theorem IsGood.one_sub {c : L} (hc : A.valuation c < 1) :
   · simp
   · rw [coeff_sub, coeff_one, if_neg hj, coeff_C_mul]
     by_cases h1 : j = 1
-    · subst h1; simp [Valuation.map_neg, hc]
+    · subst h1; simp [hc]
     · rw [coeff_X_of_ne_one h1, mul_zero, sub_zero, map_zero]; exact zero_lt_one
 
 theorem IsGood.mul {t s : L[X]} (ht : IsGood A t) (hs : IsGood A s) : IsGood A (t * s) := by
@@ -79,7 +85,7 @@ theorem IsGood.mul {t s : L[X]} (ht : IsGood A t) (hs : IsGood A s) : IsGood A (
 theorem IsGood.multiset_prod_one_sub (rs : Multiset L) (hrs : ∀ r ∈ rs, A.valuation r < 1) :
     IsGood A (rs.map fun r => (1 - Polynomial.C r * Polynomial.X : L[X])).prod := by
   induction rs using Multiset.induction_on with
-  | empty => simpa using IsGood.one A
+  | empty => exact IsGood.one A
   | cons a s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons]
     exact IsGood.mul A (IsGood.one_sub A (hrs a (Multiset.mem_cons_self _ _)))

@@ -1,16 +1,22 @@
-import Mathlib.NumberTheory.Padics.PadicNumbers
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
-import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.Normed.Ring.Ultra
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+module
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Ring.Ultra
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -176,7 +182,7 @@ theorem psiPadic_eq_one_of_norm_le_one {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) :
 theorem psiPadic_inv_p :
     psiPadic ((p : ℚ_[p]))⁻¹ = Complex.exp (-(2 * Real.pi * Complex.I) / p) := by
   have hpQ : ((p : ℚ_[p])) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  rw [psiPadic_apply, psiPadicFun_eq (a := 1) (k := 1) (by simp [pow_one, one_div])]
+  rw [psiPadic_apply, psiPadicFun_eq (a := 1) (k := 1) (by simp [one_div])]
   push_cast
   ring_nf
 
@@ -256,13 +262,13 @@ theorem exists_int_of_forall_norm_le_one (D : ℚ)
     haveI : Fact ℓ.Prime := ⟨hℓ⟩
     have hD0 : D ≠ 0 := by
       rintro rfl
-      exact hℓ.one_lt.ne' (Nat.dvd_one.mp (by simpa using hdvd))
+      exact hℓ.one_lt.ne' (Nat.dvd_one.mp (hdvd))
 
     have hnum : ¬ (ℓ : ℤ) ∣ D.num := by
       intro hc
       have hd1 : ℓ ∣ D.num.natAbs := by
         have := Int.natAbs_dvd_natAbs.mpr hc
-        simpa using this
+        exact this
       have hgcd : ℓ ∣ 1 := D.reduced ▸ Nat.dvd_gcd hd1 hdvd
       exact hℓ.one_lt.ne' (Nat.dvd_one.mp hgcd)
     have hvalInt : padicValInt ℓ D.num = 0 := padicValInt.eq_zero_of_not_dvd hnum
@@ -409,7 +415,7 @@ theorem psiFin_algebraMap (q : ℚ) :
       fun hd => Nat.mem_primeFactors.mpr ⟨h, hd, q.den_nz⟩⟩
   have hsupp : Function.mulSupport F ⊆ ↑S := by
     intro ℓ hℓ
-    simp only [Function.mem_mulSupport, hF] at hℓ
+    simp only [Function.mem_mulSupport] at hℓ
     by_contra hmem
     apply hℓ
     apply psiPadic_eq_one_of_norm_le_one

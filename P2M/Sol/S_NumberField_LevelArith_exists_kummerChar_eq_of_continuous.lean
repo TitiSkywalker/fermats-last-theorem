@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_NumberField_KummerCharacter
-import Theorems.Thm_groupCohomology_Kummer_kummerHom_surjective
-import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
-import Definitions.Def_GroupCohomology_Kummer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_NumberField_KummerCharacter
+public import Theorems.Thm_groupCohomology_Kummer_kummerHom_surjective
+public import Theorems.Thm_NumberField_LevelArith_normal_levelField_of_isNormalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_kummerChar_eq_of_continuous
 
 set_option autoImplicit false
@@ -22,6 +24,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module groupCohomology ExtCitation NumberField.LevelArith IsDedekindDomain"
 open scoped Classical NumberField NumberField.LevelArith
@@ -78,7 +81,7 @@ lemma conj_mem_fixingSubgroup (E : IntermediateField ℚ (AlgebraicClosure ℚ))
 
 theorem fixingSubgroup_normal (E : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ E] :
     E.fixingSubgroup.Normal :=
-  ⟨fun s hs g => by simpa using conj_mem_fixingSubgroup E hs g⁻¹⟩
+  ⟨fun s hs g => conj_mem_fixingSubgroup E hs g⁻¹⟩
 
 lemma levelGal_surjective (K L : IntermediateField ℚ (AlgebraicClosure ℚ)) (hKL : K ≤ L)
     [Normal ↥K ↥(levelField K L hKL)] : Function.Surjective (levelGal K L hKL) := by
@@ -197,7 +200,7 @@ lemma exists_root_of_level (K L : IntermediateField ℚ (AlgebraicClosure ℚ)) 
     have hm : ((((m : (↥(levelField K L hKL))ˣ) : ↥(levelField K L hKL)) : AlgebraicClosure ℚ)) ^ p = 1 := by
       have h := (mem_rootsOfUnity p (m : (↥(levelField K L hKL))ˣ)).1 m.2
       have h2 := congrArg (fun u : (↥(levelField K L hKL))ˣ => ((u : ↥(levelField K L hKL)) : AlgebraicClosure ℚ)) h
-      simpa using h2
+      exact h2
     exact CycBaseKummer.mem_of_pow_eq_one p ζ hζ K hζK hm
   have hfixμ : ∀ (g : LevelGal K L hKL) (m : ↥(rootsOfUnity p ↥(levelField K L hKL))), g • m = m :=
     smul_rootsOfUnity_eq_self (fun m => ⟨⟨_, hμK m⟩, rfl⟩)
@@ -223,7 +226,7 @@ lemma exists_root_of_level (K L : IntermediateField ℚ (AlgebraicClosure ℚ)) 
       rw [hcoc]; rfl
     rw [groupCohomology.Kummer.coe_kummerCocycleRoots, groupCohomology.Kummer.kummerCocycle_apply, div_eq_iff_eq_mul] at hg1
     have hg2 := congrArg (fun u : (↥(levelField K L hKL))ˣ => ((u : ↥(levelField K L hKL)) : AlgebraicClosure ℚ)) hg1
-    simp only [groupCohomology.Kummer.val_smul_units, Units.val_mul, Units.val_pow_eq_pow_val, Units.val_mk0,
+    simp only [groupCohomology.Kummer.val_smul_units, Units.val_pow_eq_pow_val, Units.val_mk0,
       MulMemClass.coe_mul, SubmonoidClass.coe_pow, levelGal_apply_coe] at hg2
     exact hg2
 

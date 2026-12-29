@@ -1,8 +1,14 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Mathlib.Algebra.Module.Lattice
-import Mathlib.LinearAlgebra.Matrix.Basis
-import Mathlib.LinearAlgebra.FreeModule.PID
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Mathlib.Algebra.Module.Lattice
+public import Mathlib.LinearAlgebra.Matrix.Basis
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_exists_act_stdVertex_eq
 
 set_option autoImplicit false

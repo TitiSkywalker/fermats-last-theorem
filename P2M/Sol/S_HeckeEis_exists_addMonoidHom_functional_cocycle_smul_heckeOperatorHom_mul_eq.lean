@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_ModularCurve_index_heckeUpper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_sum_repr_sub_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_ModularCurve_index_heckeUpper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
 
 set_option autoImplicit false
@@ -44,7 +49,7 @@ theorem alphaMat_mul_liftMat {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : (p : ℤ) �
     alphaMat p * liftMat p g = g * alphaMat p := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, liftMat, Int.mul_ediv_cancel' hg, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Int.mul_ediv_cancel' hg, mul_comm]
 
 variable {p}
 
@@ -57,7 +62,7 @@ theorem liftMat_mul (hp : (p : ℤ) ≠ 0) {g h : Matrix (Fin 2) (Fin 2) ℤ}
 
 theorem liftMat_one : liftMat p (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [liftMat]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem det_liftMat (hp : (p : ℤ) ≠ 0) {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : (p : ℤ) ∣ g 1 0) :
     (liftMat p g).det = g.det := by
@@ -330,7 +335,7 @@ theorem smul_heckeOperatorHom_transfer (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : �
 
   have hμa' : ∀ x : V, μ (a x) = c * μ x := fun x => by
     have := LinearMap.congr_fun hμa x
-    simpa using this
+    exact this
   have hsummand : ∀ q : Gamma0 N ⧸ heckeUpper N ℓ,
       μ (ρ (sec p N ℓ hℓ hℓN hℓp (lift p N γ • q))
         (a (z (heckeConj N ℓ (tra p N ℓ hℓ hℓN hℓp (lift p N γ) q)))))
@@ -359,7 +364,7 @@ theorem smul_heckeOperatorHom_transfer (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : �
       ∑ q : Gamma0 (N * p) ⧸ heckeUpper (N * p) ℓ,
         μ (z (lift p N (heckeConj (N * p) ℓ (transferAux (heckeUpper (N * p) ℓ) γ q))))
       = lam * μ (z (lift p N γ)) := sub_eq_zero.mp hkey.symm
-  simp only [transfer_apply, smul_eq_mul]
+  simp only [smul_eq_mul]
   exact hkey'
 
 end Hecke

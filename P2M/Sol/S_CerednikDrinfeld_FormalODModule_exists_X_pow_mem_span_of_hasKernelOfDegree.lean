@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_X_pow_mem_span_of_hasKernelOfDegree
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem exists_sum_smul_of_forall_coeff_mem {σ : Type*} (L : Ideal B) (hL : L.F
   · rw [← hg]; exact Submodule.subset_span ⟨j, rfl⟩
   · ext n
     rw [← hc n]
-    simp only [map_sum, coeff_smul]
+    simp only [map_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mul_comm]
     rfl
@@ -246,7 +252,7 @@ def XI : Ideal (MvPowerSeries (Fin 2) R) := Ideal.span {X 0, X 1}
 
 theorem XI_le_J_one : (XI : Ideal (MvPowerSeries (Fin 2) R)) ≤ J (Fin 2) R 1 := by
   rw [XI, Ideal.span_le]
-  rintro f (rfl | rfl) <;> simp [SetLike.mem_coe, mem_J_one_iff]
+  rintro f (rfl | rfl) <;> simp [mem_J_one_iff]
 
 theorem J_succ_le_XI_mul (n : ℕ) : J (Fin 2) R (n + 1) ≤ XI * J (Fin 2) R n := by
   intro f hf
@@ -256,12 +262,12 @@ theorem J_succ_le_XI_mul (n : ℕ) : J (Fin 2) R (n + 1) ≤ XI * J (Fin 2) R n 
   have hg₀ : g₀ ∈ J (Fin 2) R n := by
     rw [mem_J]; intro d hd
     show coeff (d + Finsupp.single 0 1) f = 0
-    apply hf; simp [degree_fin_two] at hd ⊢; omega
+    apply hf; simp at hd ⊢; omega
   have hg₁ : g₁ ∈ J (Fin 2) R n := by
     rw [mem_J]; intro d hd
     show (if d 0 = 0 then coeff (d + Finsupp.single 1 1) f else 0) = 0
     split_ifs with h
-    · apply hf; simp [degree_fin_two] at hd ⊢; omega
+    · apply hf; simp at hd ⊢; omega
     · rfl
   have hdec : f = X 0 * g₀ + X 1 * g₁ := by
     ext d
@@ -355,7 +361,7 @@ theorem exists_J_le_span {φ : Fin 2 → MvPowerSeries (Fin 2) κ} (hφ : ∀ i,
     rw [Ideal.map_pow, eq_bot_iff]
     have := Ideal.pow_right_mono hmap r
     rw [hr] at this
-    simpa using this
+    exact this
   rw [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker] at hpow
   exact ⟨r, le_trans (J_le_XI_pow r) (le_trans (Ideal.pow_right_mono XI_le_J_one r) hpow)⟩
 

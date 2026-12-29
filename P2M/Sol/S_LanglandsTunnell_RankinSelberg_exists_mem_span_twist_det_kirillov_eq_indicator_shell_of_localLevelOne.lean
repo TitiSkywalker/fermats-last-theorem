@@ -1,32 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 
-import Theorems.Thm_LocalGL2_Kirillov_exists_isBump
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import P2M.Util
+public import Theorems.Thm_LocalGL2_Kirillov_exists_isBump
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_span_twist_det_kirillov_eq_indicator_shell_of_localLevelOne
 
@@ -96,8 +92,7 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
       (fun x => ϖ ^ m * x) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ,
-      WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m :=
@@ -133,11 +128,11 @@ theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
-  rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
+  rw [Valuation.map_mul]; exact mul_le_mul' hx hy
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -204,7 +199,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   rw [hinv]
   refine ⟨?_, ?_, ?_, ?_⟩
   · have : B 0 0 - 1 = ((g : Mat) 1 1 - 1 - (D - 1)) / D := by
-      simp only [B, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+      simp only [B, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h11 h.v_det_sub_one
@@ -369,7 +364,7 @@ theorem scalar2_coe (z : (Qp)ˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) z : G2) : Matrix (Fin 2) (Fin 2) Qp) = !![(z : Qp), 0; 0, (z : Qp)] := by
   show Matrix.scalar (Fin 2) (z : Qp) = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem det_scalar2 (z : (Qp)ˣ) : Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.scalar (Fin 2) z : G2) = z * z := by
   apply Units.ext
@@ -459,7 +454,7 @@ theorem main
     refine Submodule.mem_map.2 ⟨etaDet p χ ξ k • (fun g => w (g * k)), V₀.smul_mem _ (V0stab w hw k), ?_⟩
     rw [map_smul]
     funext g
-    simp only [Pi.smul_apply, smul_eq_mul, twist_apply, etaDet_mul]
+    simp only [Pi.smul_apply, twist_apply, etaDet_mul]
     ring
 
   have Ssm : ∀ W ∈ S, ∃ K₀ : Subgroup G2, IsOpen (K₀ : Set G2) ∧ ∀ k ∈ K₀, (fun g => W (g * k)) = W := by

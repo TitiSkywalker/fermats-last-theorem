@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_of_withConv_equiv_algClosure_padic
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_algEquiv_comul_of_withConv_equiv_algClosure_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct in
 theorem HopfAlgebra.exists_algEquiv_comul_of_withConv_equiv_algClosure_padic

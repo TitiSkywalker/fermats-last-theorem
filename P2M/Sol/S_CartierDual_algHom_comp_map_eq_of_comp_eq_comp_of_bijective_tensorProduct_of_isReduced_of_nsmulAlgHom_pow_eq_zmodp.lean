@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualMap
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_PDivisibleGroup_Basic
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualMap
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_PDivisibleGroup_Basic
 
-import Theorems.Thm_CartierDual_algHom_apply_eq_algebraMap_apply_one_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
-import P2M.Util
+public import Theorems.Thm_CartierDual_algHom_apply_eq_algebraMap_apply_one_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_algHom_comp_map_eq_of_comp_eq_comp_of_bijective_tensorProduct_of_isReduced_of_nsmulAlgHom_pow_eq_zmodp
 
 set_option autoImplicit false
@@ -25,7 +30,7 @@ theorem dualDistrib_comp_tmul (f : Module.Dual R Gc) (g : Module.Dual R Ge) (u :
       TensorProduct.dualDistrib R Gc Ge (f ⊗ₜ[R] g) (TensorProduct.map u v x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [TensorProduct.dualDistrib_apply]
+  | tmul a b => simp
   | add x y hx hy => simp [map_add, hx, hy]
 
 noncomputable def Lam (qc : B →ₐc[R] Gc) (πe : B →ₐc[R] Ge) :

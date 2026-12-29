@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_span_eq_top_forall_exists_algebraMap_comp_eq_comp_of_bijective_tensorProduct
 
 set_option autoImplicit false
@@ -113,7 +119,7 @@ theorem solution
       have hid : algebraMap S L (e σ) * algebraMap S L (e σ) = algebraMap S L (e σ) := by rw [← map_mul, he_idem]
       rw [← hu'] at hid ⊢
       have := congrArg (fun z => (↑u⁻¹ : L) * z) hid
-      simpa [← mul_assoc] using this
+      simpa using this
     have h0 : ∀ σ' : G, σ' ≠ σ → algebraMap S L (e σ') = 0 := by
       intro σ' hne
       have := congrArg (algebraMap S L) (he_mul σ' σ hne)

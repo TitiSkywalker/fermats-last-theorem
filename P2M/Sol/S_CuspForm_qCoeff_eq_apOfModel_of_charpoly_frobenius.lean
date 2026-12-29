@@ -1,8 +1,12 @@
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_eq_apOfModel_of_charpoly_frobenius
 
 set_option autoImplicit false

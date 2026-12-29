@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QExpReductionModL
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_constantReduction_pic0Map_eq_reductionQExpModL
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QExpReductionModL
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_constantReduction_pic0Map_eq_reductionQExpModL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
 

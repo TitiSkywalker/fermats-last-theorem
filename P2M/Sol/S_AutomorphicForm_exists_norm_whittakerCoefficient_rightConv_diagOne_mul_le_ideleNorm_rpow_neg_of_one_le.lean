@@ -1,27 +1,27 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
 
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Theorems.Thm_AutomorphicForm_hasDerivAt_rightConv_mul_unipotentGL2_and_isFactorizableTestFn_leftDeriv_and_linear
-import Theorems.Thm_AutomorphicForm_exists_norm_whittakerCoefficient_le_mul_of_hasDerivAt_unipotentGL2_of_forall_norm_le
-import Theorems.Thm_AutomorphicForm_exists_norm_rightConv_le_mul_max_ideleNorm_det_pow
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_AutomorphicForm_rightConv_apply_mul_eq_rightConv_comp_inv_mul_apply
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
-import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_apply_mk_zero_eq_fourierChar_trace
-import P2M.Util
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Theorems.Thm_AutomorphicForm_hasDerivAt_rightConv_mul_unipotentGL2_and_isFactorizableTestFn_leftDeriv_and_linear
+public import Theorems.Thm_AutomorphicForm_exists_norm_whittakerCoefficient_le_mul_of_hasDerivAt_unipotentGL2_of_forall_norm_le
+public import Theorems.Thm_AutomorphicForm_exists_norm_rightConv_le_mul_max_ideleNorm_det_pow
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
+public import Theorems.Thm_NumberField_StandardAddChar_stdAddChar_single_infinitePlace_of_isReal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_norm_whittakerCoefficient_rightConv_diagOne_mul_le_ideleNorm_rpow_neg_of_one_le
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one
@@ -110,7 +110,7 @@ theorem exists_eval_coords (E : Submodule ℂ (X → ℂ)) [FiniteDimensional �
   · have h1 : (⟨e, he⟩ : E) = g (res ⟨e, he⟩) := (LinearMap.congr_fun hg ⟨e, he⟩).symm
     have h2 : res ⟨e, he⟩ = ∑ x : s, e x • (Pi.single x (1 : ℂ) : s → ℂ) := by
       ext y
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [Finset.sum_apply, smul_eq_mul]
       rw [Finset.sum_eq_single y]
       · simp [res]
       · intro z _ hzy; simp [Ne.symm hzy]
@@ -608,7 +608,7 @@ theorem trSpan_props {pins : CarrierPins K} {ξ : pins.Z →* ℂˣ} (hφ : IsCu
   · rintro u v - - ⟨hu, hu'⟩ ⟨hv, hv'⟩
     exact ⟨hu.add hv, fun z g => by simp only [Pi.add_apply, hu', hv', mul_add]⟩
   · rintro c u - ⟨hu, hu'⟩
-    exact ⟨hu.const_smul c, fun z g => by simp only [Pi.smul_apply, hu', smul_eq_mul]; ring⟩
+    exact ⟨hu.const_smul c, fun z g => by simp only [Pi.smul_apply, hu']; ring⟩
 
 theorem exists_repr_of_mem_trSpan (φ f : G K → ℂ) {y : G K → ℂ} (hy : y ∈ trSpan K (rightConv K φ f)) :
     ∃ (n : ℕ) (cs : Fin n → ℂ) (hs : Fin n → G K), (∀ l, hs l ∈ Harch K) ∧
@@ -960,7 +960,7 @@ theorem unipotentGL2_mul_diagOne {R : Type*} [CommRing R] (X : R) (a : Rˣ) :
   apply Units.ext
   show !![(1 : R), X; 0, 1] * Matrix.diagonal ![(a : R), 1] = Matrix.diagonal ![(a : R), 1] * !![(1 : R), ((a⁻¹ : Rˣ) : R) * X; 0, 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ← mul_assoc, Units.mul_inv]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, ← mul_assoc, Units.mul_inv]
 
 theorem unipotentGL2_comm {R : Type*} [CommRing R] (X Y : R) :
     unipotentGL2 X * unipotentGL2 Y = unipotentGL2 Y * unipotentGL2 X := by
@@ -1004,7 +1004,7 @@ theorem eA_symm_apply_of_isReal (z : MS K) {w : InfinitePlace K} (hw : w.IsReal)
   have hy : eA K ((eA K).symm z) = z := RingEquiv.apply_symm_apply _ _
   have h1 : InfinitePlace.Completion.extensionEmbeddingOfIsReal hw ((eA K).symm z w) = z.1 ⟨w, hw⟩ := by
     have := congrArg (fun p : MS K => p.1 ⟨w, hw⟩) hy
-    simpa [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] using this
+    simpa using this
   apply (InfinitePlace.Completion.isometryEquivRealOfIsReal hw).injective
   rw [IsometryEquiv.apply_symm_apply]
   exact h1
@@ -1014,7 +1014,7 @@ theorem eA_symm_apply_of_isComplex (z : MS K) {w : InfinitePlace K} (hw : w.IsCo
   have hy : eA K ((eA K).symm z) = z := RingEquiv.apply_symm_apply _ _
   have h1 : InfinitePlace.Completion.extensionEmbedding w ((eA K).symm z w) = z.2 ⟨w, hw⟩ := by
     have := congrArg (fun p : MS K => p.2 ⟨w, hw⟩) hy
-    simpa [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] using this
+    simpa using this
   apply (InfinitePlace.Completion.isometryEquivComplexOfIsComplex hw).injective
   rw [IsometryEquiv.apply_symm_apply]
   exact h1

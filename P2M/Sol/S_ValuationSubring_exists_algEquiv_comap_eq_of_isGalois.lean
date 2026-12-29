@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_algEquiv_comap_eq_of_isGalois
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem eq_valuationSubringAtPrime {C K : Type*} [CommRing C] [IsDedekindDomain 
       (⟨x0.1, x0.2⟩ : ↥(HeightOneSpectrum.valuationSubringAtPrime K v))
     rw [← hmk, IsLocalization.AtPrime.isUnit_mk'_iff (↥(HeightOneSpectrum.valuationSubringAtPrime K v)) v.asIdeal a s]
     by_contra ha
-    have ha' : a ∈ v.asIdeal := by simpa [Ideal.primeCompl] using ha
+    have ha' : a ∈ v.asIdeal := by simpa using ha
 
     have hspec := IsLocalization.mk'_spec (↥(HeightOneSpectrum.valuationSubringAtPrime K v)) a s
     have hK : ((IsLocalization.mk' (↥(HeightOneSpectrum.valuationSubringAtPrime K v)) a s :
@@ -65,7 +71,7 @@ theorem eq_valuationSubringAtPrime {C K : Type*} [CommRing C] [IsDedekindDomain 
     obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.1 hx
     have hyK : ((⟨x0.1, x0.2⟩ : ↥(HeightOneSpectrum.valuationSubringAtPrime K v)) : K) * (y : K) = 1 := by
       have h := congrArg Subtype.val hy
-      simpa using h
+      exact h
     rw [← hmk, hxK] at hyK
     have hne : algebraMap C K a * (algebraMap C K (s : C))⁻¹ ≠ 0 := left_ne_zero_of_mul_eq_one hyK
     have hinv : (algebraMap C K a * (algebraMap C K (s : C))⁻¹)⁻¹ ∈ D := by
@@ -150,7 +156,7 @@ theorem solution
         rcases (ValuationSubring.mem_nonunits_iff_or _).1 hx with h0 | hinv
         · exact (u.ne_zero) (by
             have : algebraMap ↥V E (u : ↥V) = 0 := (algebraMap E K).injective (by rw [map_zero]; exact h0)
-            exact Subtype.ext (by simpa using this))
+            exact Subtype.ext (this))
         · apply hinv
           have : (algebraMap ↥V K (u : ↥V))⁻¹ = algebraMap E K (((u⁻¹ : (↥V)ˣ) : ↥V) : E) := by
             rw [eq_comm, ← mul_eq_one_iff_eq_inv₀]
@@ -159,7 +165,7 @@ theorem solution
               simp
             · intro h0
               have : algebraMap ↥V E (u : ↥V) = 0 := (algebraMap E K).injective (by rw [map_zero]; exact h0)
-              exact u.ne_zero (Subtype.ext (by simpa using this))
+              exact u.ne_zero (Subtype.ext (this))
           rw [this]
           exact (hD _).2 (Subtype.mem _)
       · intro hx

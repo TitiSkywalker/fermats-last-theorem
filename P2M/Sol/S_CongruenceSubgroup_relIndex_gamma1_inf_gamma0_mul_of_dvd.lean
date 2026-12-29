@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_relIndex_gamma1_inf_gamma0_mul_of_dvd
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ private theorem cHom_surjective [NeZero M] (hq : q ∣ M) : Function.Surjective 
   intro x
   obtain ⟨j, hj⟩ := ZMod.intCast_surjective (Multiplicative.toAdd x)
   have hM : (M : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne M
-  let A : SL(2, ℤ) := ⟨!![1, 0; (M : ℤ) * j, 1], by simp [Matrix.det_fin_two_of]⟩
+  let A : SL(2, ℤ) := ⟨!![1, 0; (M : ℤ) * j, 1], by simp⟩
   have hA : A ∈ Gamma1 M := by
     rw [Gamma1_mem]
     simp [A]

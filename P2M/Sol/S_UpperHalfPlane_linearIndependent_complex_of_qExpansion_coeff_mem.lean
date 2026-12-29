@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Basic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
 
 set_option autoImplicit false
@@ -64,7 +70,7 @@ private lemma discriminant_eq_smul_eCubeSubESq :
   ext z
   have h := discriminant_eq_E₄_cube_sub_E₆_sq z
   simp only [Pi.smul_apply, eCubeSubESq, ModularForm.coe_sub, Pi.sub_apply,
-    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply, smul_eq_mul]
+    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply]
   rw [h]
   ring
 
@@ -109,7 +115,7 @@ private def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 private lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
+  simp [discPowForm, ModularForm.coe_pow,
     CuspForm.toModularFormₗ_apply]
 
 end DiscPow
@@ -122,7 +128,7 @@ open UpperHalfPlane hiding I
 private lemma qParam_one_eq_pow {N : ℕ} (hN : N ≠ 0) (τ : ℂ) :
     Function.Periodic.qParam 1 τ = Function.Periodic.qParam N τ ^ N := by
   have : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one, Complex.ofReal_natCast]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one, Complex.ofReal_natCast]
   rw [← Complex.exp_nat_mul]
   congr 1
   field_simp
@@ -168,7 +174,7 @@ private theorem _root_.WLight.ModularFormClass.qExpansion_coeff_width {F : Type*
     (h1 : (1 : ℝ) ∈ Γ.strictPeriods) {N : ℕ} (hN : N ≠ 0) (n : ℕ) :
     (qExpansion N f).coeff n = if N ∣ n then (qExpansion 1 f).coeff (n / N) else 0 := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Γ.isCusp_of_mem_strictPeriods one_pos h1⟩
-  exact WLight.qExpansion_coeff_width f hN (by simpa using periodic_comp_ofComplex f h1)
+  exact WLight.qExpansion_coeff_width f hN (periodic_comp_ofComplex f h1)
     (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) n
 
 end ModularFormClass
@@ -236,7 +242,7 @@ private lemma periodic_discPow_comp_ofComplex (k : ℕ) (N : ℕ) :
     | succ k ih =>
       intro x
       have hx := (ih.mul h1) x
-      simp only [Function.comp_apply, Pi.mul_apply, Pi.pow_apply] at hx ⊢
+      simp only [Function.comp_apply, Pi.pow_apply] at hx ⊢
       rw [pow_succ, pow_succ]
       exact hx
   simpa using hk.nat_mul N
@@ -331,7 +337,7 @@ private theorem linearIndependent_pi_algebraMap_of_field {k K σ ι : Type*}
     intro α
     refine hv s (fun j ↦ b.repr (c j) α) ?_
     funext n
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply]
     rw [← key2 α n]
     exact Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
   have hzero : b.repr (c i) = 0 := Finsupp.ext fun α ↦ key3 α i hi
@@ -369,7 +375,7 @@ private lemma mdpb_finsetSum_smul [NeZero N] {ι : Type*}
     intro z
     have h1 := hper a haS z; have h2 := hp z
     simp only [comp_apply] at h1 h2
-    simp only [comp_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, h1, h2]
+    simp only [comp_apply, Pi.add_apply, Pi.smul_apply, h1, h2]
 
 private theorem qExpansion_finsetSum_smul [NeZero N] {ι : Type*} (s : Finset ι) (c : ι → ℂ)
     {g : ι → ℍ → ℂ} (hhol : ∀ i ∈ s, MDiff (g i))
@@ -377,7 +383,7 @@ private theorem qExpansion_finsetSum_smul [NeZero N] {ι : Type*} (s : Finset ι
     qExpansion N (∑ j ∈ s, c j • g j) = ∑ j ∈ s, c j • qExpansion N (g j) := by
   classical
   induction s using Finset.cons_induction with
-  | empty => simpa using qExpansion_zero (N : ℝ)
+  | empty => exact qExpansion_zero (N : ℝ)
   | cons a t hat ih =>
     have haS : a ∈ Finset.cons a t hat := Finset.mem_cons_self a t
     have htS : ∀ i ∈ t, i ∈ Finset.cons a t hat := fun i hi ↦ Finset.mem_cons_of_mem hi
@@ -386,7 +392,7 @@ private theorem qExpansion_finsetSum_smul [NeZero N] {ι : Type*} (s : Finset ι
       (fun i hi ↦ hbd i (htS i hi))
     have hper_a : Periodic ((c a • g a) ∘ ofComplex) N := fun z ↦ by
       have h1 := hper a haS z; simp only [comp_apply] at h1
-      simp only [comp_apply, Pi.smul_apply, smul_eq_mul, h1]
+      simp only [comp_apply, Pi.smul_apply, h1]
     have han_a : AnalyticAt ℂ (cuspFunction N (c a • g a)) 0 :=
       analyticAt_cuspFunction_zero_of ((hhol a haS).const_smul _) hper_a ((hbd a haS).smul (c a))
     have han_t : AnalyticAt ℂ (cuspFunction N (∑ j ∈ t, c j • g j)) 0 :=
@@ -429,7 +435,7 @@ private lemma eq_zero_of_mul_discPow_eq_zero (M : ℕ) {h : ℍ → ℂ}
     (h0 : h * (⇑CuspForm.discriminant ^ M : ℍ → ℂ) = 0) : h = 0 := by
   funext τ
   have := congrFun h0 τ
-  simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply] at this
+  simp only [Pi.mul_apply, Pi.pow_apply] at this
   refine (mul_eq_zero.mp this).resolve_right ?_
   rw [congrFun CuspForm.coe_discriminant τ]
   exact pow_ne_zero M (ModularForm.discriminant_ne_zero τ)
@@ -500,11 +506,10 @@ private theorem linearIndependent_complex_of_kPole [NeZero N] (K : IntermediateF
         * (qExpansion N (f j' * ⇑CuspForm.discriminant ^ M)).coeff n = 0 := by
       intro n
       have h1 := congrFun hd n
-      simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul] at h1
+      simp only [Finset.sum_apply, Pi.zero_apply, smul_eq_mul] at h1
       have h2 := congrArg (fun x : ↥K ↦ (x : ℂ)) h1
-      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul,
-        ZeroMemClass.coe_zero] at h2
-      simp only [halg, hvKcoe] at h2; exact h2
+      simp only [AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero] at h2
+      simp only [halg] at h2; exact h2
     have hsumC : ∑ j' ∈ t, (d j' : ℂ) • f j' = 0 :=
       (hiff t (fun j' ↦ (d j' : ℂ))).mpr hcoeff
     have hsumK : ∑ j' ∈ t, d j' • (fun j'' : s ↦ f j'') j' = 0 := by
@@ -523,7 +528,7 @@ private theorem linearIndependent_complex_of_kPole [NeZero N] (K : IntermediateF
   have hsum0 : ∑ j' ∈ (Finset.univ : Finset s), (fun j'' : s ↦ c j''.1) j'
       • (fun n ↦ (algebraMap ↥K ℂ) (vK j' n)) = 0 := by
     funext n
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, hvKcoe]
+    simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply, hvKcoe]
     exact hcoeff' n
   exact linearIndependent_iff'.mp hvCli Finset.univ (fun j'' ↦ c j''.1) hsum0 ⟨i, hi⟩
     (Finset.mem_univ _)

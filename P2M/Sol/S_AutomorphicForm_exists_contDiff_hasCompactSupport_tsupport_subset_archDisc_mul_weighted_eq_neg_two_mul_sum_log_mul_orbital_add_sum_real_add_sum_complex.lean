@@ -1,19 +1,19 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_mul_eq_and_weighted_eq_mul_prod_norm_pow_mul_integral_integral_of_scalar_mul_diagUnits2
-import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_forall_integral_centralizer_diagUnits2_eq_integral_prod_of_map_eq
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_integral_conj_diagUnits2_mul_unipotentGL2_eq_of_isCompact
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_mul_of_isReal
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_sq_mul_log_mul_of_isComplex
-import Theorems.Thm_AutomorphicForm_contDiff_and_hasCompactSupport_prod_norm_archEval_pow_rpow_mul_of_tsupport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_mul_eq_and_weighted_eq_mul_prod_norm_pow_mul_integral_integral_of_scalar_mul_diagUnits2
+public import Theorems.Thm_AutomorphicForm_exists_isHaarMeasure_forall_integral_centralizer_diagUnits2_eq_integral_prod_of_map_eq
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_integral_conj_diagUnits2_mul_unipotentGL2_eq_of_isCompact
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_mul_of_isReal
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_mul_log_norm_one_sub_sq_add_norm_sq_eq_add_norm_sq_mul_log_mul_of_isComplex
+public import Theorems.Thm_AutomorphicForm_contDiff_and_hasCompactSupport_prod_norm_archEval_pow_rpow_mul_of_tsupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_tsupport_subset_archDisc_mul_weighted_eq_neg_two_mul_sum_log_mul_orbital_add_sum_real_add_sum_complex
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply
@@ -86,7 +86,7 @@ theorem diagUnits2_eq_scalar_mul (a t : (InfiniteAdeleRing K)ˣ) :
   rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
     Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
 section PerPlace
 
@@ -116,7 +116,7 @@ theorem localHeight_mul_localHeight_weyl_mul (x w' : GL (Fin 2) F)
     rw [hx] at h
     unfold rowNormSq at h
     unfold topNormSq
-    simpa using h
+    exact h
   have hdet' : (((w' * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F)).det = -(x : Matrix (Fin 2) (Fin 2) F).det := by
     rw [hx, Matrix.det_fin_two_of, Matrix.det_fin_two]
     ring
@@ -134,7 +134,7 @@ theorem localHeight_mul_localHeight_weyl_mul_of_val (g w' : GL (Fin 2) F) (p q y
   unfold topNormSq rowNormSq
   have hp' : ‖p‖ ≠ 0 := norm_ne_zero_iff.mpr hp
   have hq' : ‖q‖ ≠ 0 := norm_ne_zero_iff.mpr hq
-  simp [Matrix.det_fin_two_of, norm_mul]
+  simp [Matrix.det_fin_two_of]
   field_simp
 
 end PerPlace
@@ -145,7 +145,7 @@ theorem val_wK : ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (�
   rw [AdelicLevel.glArch_apply]
   change (algebraMap K (AdeleRing (𝓞 K) K)
       (((AutomorphicForm.gl2Weyl : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j)).1 = _
-  fin_cases i <;> fin_cases j <;> simp [AutomorphicForm.gl2Weyl] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem val_archComponent_wK (v : InfinitePlace K) :
     ((archComponent K v (AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K)) : GL (Fin 2) v.Completion) :
@@ -214,7 +214,7 @@ theorem scalar_mul_diagUnits2 (u' s : (InfiniteAdeleRing K)ˣ) :
   refine Units.ext ?_
   rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Fin.sum_univ_two]
 
 theorem archWeight_scalar_diagUnits2_unipotent_mul (u' s : (InfiniteAdeleRing K)ˣ) (y : InfiniteAdeleRing K)
     (k : GL (Fin 2) (InfiniteAdeleRing K))
@@ -461,7 +461,7 @@ theorem notMem_tsupport_finset_sum {X : Type*} [TopologicalSpace X] {ι' : Type*
   have := (Filter.eventually_all_finset s).mpr h
   filter_upwards [this] with x hx
   simp only [Pi.zero_apply]
-  exact Finset.sum_eq_zero fun i hi => by have := hx i hi; simpa using this
+  exact Finset.sum_eq_zero fun i hi => by have := hx i hi; exact this
 
 theorem isUnit_of_eq_vec (p : Fin 2 → NumberField.mixedEmbedding.mixedSpace K)
     (q : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ)

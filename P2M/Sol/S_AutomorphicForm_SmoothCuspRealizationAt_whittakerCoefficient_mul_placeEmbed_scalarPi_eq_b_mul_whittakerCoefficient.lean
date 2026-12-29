@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_whittakerCoefficient_mul_placeEmbed_scalarPi_eq_b_mul_whittakerCoefficient
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem placeEmbed_scalarPi_eq_centralScalar_det (v : HeightOneSpectrum (𝓞 F)
     · subst hw
       rw [mapMatrix_localMat_self, RingHom.mapMatrix_apply, Matrix.diagonal_map (map_zero _), RingHom.map_det, mapMatrix_localMat_self, hsc, coe_diagPi, Matrix.det_fin_two_of]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+      fin_cases i <;> fin_cases j <;> simp
     · rw [mapMatrix_localMat_of_ne (𝓞 F) F v _ hw, RingHom.mapMatrix_apply, Matrix.diagonal_map (map_zero _),
         RingHom.map_det, mapMatrix_localMat_of_ne (𝓞 F) F v _ hw, Matrix.det_one,
         Matrix.diagonal_one]

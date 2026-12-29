@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_differentiableOn_appLE_one_of_analyticChart
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem eval_eq_appLE {X : Scheme.{0}} (p : Spec (CommRingCat.of ℂ) ⟶ X) (U 
   have hk := congrArg (fun φ => φ.hom b) key
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at hk
   rw [hk]
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp,
+  simp only [Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, CommRingCat.hom_comp,
     RingHom.coe_comp, Function.comp_apply, Scheme.Hom.appLE]
   rfl
 
@@ -50,7 +56,7 @@ theorem eval_global {Sc : Type} [CommRing Sc] (σ : Sc →+* ℂ) (b : Γ(Spec (
         (((Spec (CommRingCat.of Sc)).presheaf.germ ⊤ _ trivial).hom b) =
       σ ((Scheme.ΓSpecIso (CommRingCat.of Sc)).hom b) := by
   have := congrArg (fun k => k.hom b) (Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom σ))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
+  simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
   exact this
 
 end UnitHol16

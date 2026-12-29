@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_surjective_mvPowerSeries_adicCompletion_modularLocalizedAtPoint
 attribute [-instance] ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] ModularCurve.NodeLocalized.coe_modularEvalAt ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue
@@ -32,9 +36,9 @@ private theorem _root_.Finsupp.sumElim_injective2 :
     Function.Injective2 (Finsupp.sumElim : (α →₀ ℕ) → (β →₀ ℕ) → (α ⊕ β →₀ ℕ)) := by
   intro a a' b b' h
   constructor
-  · simpa [Finsupp.comapDomain_inl_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inl d Sum.inl_injective.injOn) h
-  · simpa [Finsupp.comapDomain_inr_sumElim] using
+  · simpa using
       congrArg (fun d => Finsupp.comapDomain Sum.inr d Sum.inr_injective.injOn) h
 
 p2m_alias "P2MW.S_ModularCurve_NodeLocalized_exists_surjective_mvPowerSeries_adicCompletion_modularLocalizedAtPoint.Finsupp.sumElim_injective2" "Finsupp.sumElim_injective2"
@@ -337,7 +341,7 @@ theorem PowerSeries.isAdicComplete_map_C_sup_span_X {A : Type*} [CommRing A] (I 
           (f := fun m => PowerSeries.coeff k (f (m + k))) (fun {m n} hmn => by
             rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top]
             exact hf' k m n hmn)
-        exact ⟨L, fun m => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL m⟩
+        exact ⟨L, fun m => by simpa [SModEq.sub_mem, smul_eq_mul] using hL m⟩
       choose L hL using hL
       refine ⟨PowerSeries.mk L, fun n => ?_⟩
       rw [SModEq.sub_mem, htop, PowerSeries.mem_coeffwiseIdeal]
@@ -424,7 +428,7 @@ theorem Submodule.eq_top_of_isAdicComplete_of_fg_of_sup_smul_eq_top
       (fun {m n} hmn => by
         rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top, ← neg_sub, Ideal.neg_mem_iff]
         exact hS i m n hmn)
-    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] using hL n⟩
+    exact ⟨L, fun n => by simpa [SModEq.sub_mem, smul_eq_mul] using hL n⟩
   choose L hL using hL
 
   suffices hx : x - φ L = 0 by rw [sub_eq_zero.mp hx]; exact hφN L
@@ -486,8 +490,7 @@ theorem liftOfIsAdicCompleteAux_compat (J : Ideal S) (θ : A →+* S) (x : S) (h
     (Ideal.Quotient.factorPow J hle).comp (liftOfIsAdicCompleteAux J θ x hx n) =
       liftOfIsAdicCompleteAux J θ x hx m := by
   ext F
-  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factorPow,
-    Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
+  simp only [RingHom.comp_apply, liftOfIsAdicCompleteAux_apply, Ideal.Quotient.factor_mk, Ideal.Quotient.eq]
   exact liftOfIsAdicComplete_sum_range_sub_sum_range_mem J θ x hx F hle
 
 end PowerSeries
@@ -518,7 +521,7 @@ theorem liftOfIsAdicComplete_eq_of_forall_sub_mem (J : Ideal S) [IsHausdorff J S
     (h : ∀ n, a - b ∈ J ^ n) : a = b := by
   refine sub_eq_zero.mp (IsHausdorff.haus ‹_› _ fun n => ?_)
   rw [SModEq.zero]
-  simpa [smul_eq_mul, Ideal.mul_top] using h n
+  simpa [smul_eq_mul] using h n
 
 theorem liftOfIsAdicComplete_coe (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J)
     (P : Polynomial A) :
@@ -807,7 +810,7 @@ theorem θ₂_surjective : Function.Surjective (θ₂ ϖ hϖm g h hgm hhm) := by
     rw [hm] at hx
     refine Ideal.span_le.mpr ?_ hx
     rintro y hy
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_insert_iff] at hy
     rw [SetLike.mem_coe, Ideal.mem_comap]
     rcases hy with rfl | rfl | rfl
     · have : algebraMap R (Rh R) (algebraMap O R ϖ) = ρ' (PowerSeries.C (PowerSeries.C (ϖW ϖ))) := by
@@ -993,7 +996,7 @@ theorem maximalIdeal_eq_span (q : ℕ) [Fact q.Prime] {A : ValuationSubring (Alg
     rw [← mem_span_iff red K ϖ hϖ, h0, Ideal.mem_bot] at hq
     have : ((q : ℕ) : AlgebraicClosure ℚ) = 0 := by
       have := congrArg Subtype.val hq
-      simpa using this
+      exact this
     exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
   exact (IsLocalRing.eq_maximalIdeal (hprime.isMaximal hne)).symm
 
@@ -1007,7 +1010,7 @@ theorem red_eval {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosur
     MvPolynomial.eval₂_comp_left]
   congr 1
   · funext i
-    fin_cases i <;> simp [hx, map_pow]
+    fin_cases i <;> simp [hx]
 
 theorem residue_comp_ι_surjective {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
     {k : Type*} [Field k] [CharP k q] (red : A →+* k) (a : k)
@@ -1041,7 +1044,7 @@ theorem residue_comp_ι_surjective {q : ℕ} [Fact q.Prime] {A : ValuationSubrin
     rw [hm]
     refine Ideal.span_mono ?_ h1
     intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢
+    simp only [Set.mem_insert_iff] at hz ⊢
     rcases hz with rfl | rfl
     · exact Or.inr (Or.inl rfl)
     · exact Or.inr (Or.inr rfl)

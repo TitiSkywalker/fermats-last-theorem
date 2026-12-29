@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_meromorphicOrderAt_eq_coe_of_tendsto_atImInfty
 
 noncomputable section
@@ -23,7 +29,7 @@ theorem meromorphicOn_of_forall (F : ℍ → ℂ)
     MeromorphicOn (fun z : ℂ => F (ofComplex z)) UHP := by
   intro z hz
   have := hF ⟨z, hz⟩
-  simpa using this
+  exact this
 
 theorem exists_forall_ne_zero_of_tendsto (F : ℍ → ℂ) {L : ℂ} (hL : L ≠ 0)
     (h : Tendsto F atImInfty (𝓝 L)) :

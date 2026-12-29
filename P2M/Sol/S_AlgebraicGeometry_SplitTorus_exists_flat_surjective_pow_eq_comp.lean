@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SplitTorusMu
-import Theorems.Thm_Algebra_exists_faithfullyFlat_finitePresentation_forall_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SplitTorusMu
+public import Theorems.Thm_Algebra_exists_faithfullyFlat_finitePresentation_forall_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SplitTorus_exists_flat_surjective_pow_eq_comp
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ def tautUnits : Multiplicative (Fin t → ℤ) →* (SplitTorus.torusCoord S t)�
 
 theorem coe_tautUnits (w : Multiplicative (Fin t → ℤ)) :
     (tautUnits (S := S) t w : SplitTorus.torusCoord S t) = AddMonoidAlgebra.single (Multiplicative.toAdd w) 1 := by
-  simp [tautUnits, AddMonoidAlgebra.of_apply]
+  simp [tautUnits]
 
 theorem ofAdd_eq_prod (w : Fin t → ℤ) :
     Multiplicative.ofAdd w = ∏ i, Multiplicative.ofAdd (Pi.single i (1 : ℤ)) ^ (w i) := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
+public import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_prePsi_eq_expand
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -73,7 +78,7 @@ theorem two_ne_zero_zmod (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (2 : ZM
     rw [Ne, CharP.cast_eq_zero_iff (ZMod p) p]
     intro h
     exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
+  exact this
 
 theorem Δ_𝓦p_ne_zero (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (𝓦p p).Δ ≠ 0 := by
   intro h
@@ -96,7 +101,7 @@ theorem two_ne_zero_Fp (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (2 : Fp p
     rw [Ne, CharP.cast_eq_zero_iff (Fp p) p]
     intro h
     exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
+  exact this
 
 theorem four_ne_zero_Rp (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (4 : Rp p) ≠ 0 := by
   have h2 : ((2 : ℕ) : Rp p) ≠ 0 := by
@@ -202,7 +207,7 @@ open WeierstrassCurve.S1Tail
 theorem Ψ₂Sq_𝓦p_ne_zero (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) : (𝓦p p).Ψ₂Sq ≠ 0 := by
   intro h
   have := congrArg (fun q => Polynomial.coeff q 3) h
-  simp [WeierstrassCurve.Ψ₂Sq, coeff_X, coeff_C, coeff_X_pow] at this
+  simp [coeff_X, coeff_C, coeff_X_pow] at this
   exact four_ne_zero_Rp p hp2 this
 
 theorem wronskian_𝓦p_eq_zero (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (hU : UIdentity (𝓦p p) p) :

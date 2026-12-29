@@ -1,6 +1,12 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IharaTower_jDegL_heckeT_eq_of_adjoint_corner
 
 set_option autoImplicit false
@@ -137,21 +143,21 @@ theorem solution
         heckeT N Hs q 𝒪 (jDegL N (N * q) Hs Hs' q 𝒪 𝒪 hq' (m' : H1 (N * q) Hs' 𝒪)) -
           jDegL N (N * q) Hs Hs' 1 𝒪 𝒪 h1 (m' : H1 (N * q) Hs' 𝒪)) := by
   have mi1 : ∀ m : cd.cornerModule, iDegL N (N * q) Hs Hs' 1 𝒪 𝒪 h1 (m : H1 N Hs 𝒪) ∈
-      cornerSubmodule (M := H1 (N * q) Hs' 𝒪) (cd'.split.e cd'.idx) := fun m => by simpa using hci 0 _ m.2
+      cornerSubmodule (M := H1 (N * q) Hs' 𝒪) (cd'.split.e cd'.idx) := fun m => hci 0 _ m.2
   have miq : ∀ m : cd.cornerModule, iDegL N (N * q) Hs Hs' q 𝒪 𝒪 hq' (m : H1 N Hs 𝒪) ∈
-      cornerSubmodule (M := H1 (N * q) Hs' 𝒪) (cd'.split.e cd'.idx) := fun m => by simpa using hci 1 _ m.2
+      cornerSubmodule (M := H1 (N * q) Hs' 𝒪) (cd'.split.e cd'.idx) := fun m => hci 1 _ m.2
   have mjq : ∀ m' : cd'.cornerModule, jDegL N (N * q) Hs Hs' q 𝒪 𝒪 hq' (m' : H1 (N * q) Hs' 𝒪) ∈
-      cornerSubmodule (M := H1 N Hs 𝒪) (cd.split.e cd.idx) := fun m' => by simpa using hcj 0 _ m'.2
+      cornerSubmodule (M := H1 N Hs 𝒪) (cd.split.e cd.idx) := fun m' => hcj 0 _ m'.2
   have mj1 : ∀ m' : cd'.cornerModule, jDegL N (N * q) Hs Hs' 1 𝒪 𝒪 h1 (m' : H1 (N * q) Hs' 𝒪) ∈
-      cornerSubmodule (M := H1 N Hs 𝒪) (cd.split.e cd.idx) := fun m' => by simpa using hcj 1 _ m'.2
+      cornerSubmodule (M := H1 N Hs 𝒪) (cd.split.e cd.idx) := fun m' => hcj 1 _ m'.2
   have hadj0 : ∀ (m' : cd'.cornerModule) (m : cd.cornerModule),
       cd.pairing.B ⟨jDegL N (N * q) Hs Hs' q 𝒪 𝒪 hq' (m' : H1 (N * q) Hs' 𝒪), mjq m'⟩ m =
         cd'.pairing.B m' ⟨iDegL N (N * q) Hs Hs' 1 𝒪 𝒪 h1 (m : H1 N Hs 𝒪), mi1 m⟩ := by
-    intro m' m; simpa using hadj 0 m' m
+    intro m' m; exact hadj 0 m' m
   have hadj1 : ∀ (m' : cd'.cornerModule) (m : cd.cornerModule),
       cd.pairing.B ⟨jDegL N (N * q) Hs Hs' 1 𝒪 𝒪 h1 (m' : H1 (N * q) Hs' 𝒪), mj1 m'⟩ m =
         cd'.pairing.B m' ⟨iDegL N (N * q) Hs Hs' q 𝒪 𝒪 hq' (m : H1 N Hs 𝒪), miq m⟩ := by
-    intro m' m; simpa using hadj 1 m' m
+    intro m' m; exact hadj 1 m' m
   have hUm : ∀ m' : cd'.cornerModule, heckeT (N * q) Hs' q 𝒪 (m' : H1 (N * q) Hs' 𝒪) ∈
       cornerSubmodule (M := H1 (N * q) Hs' 𝒪) (cd'.split.e cd'.idx) := fun m' => hU _ m'.2
   have hmove : ∀ (m' : cd'.cornerModule) (y : cd'.cornerModule),
@@ -161,7 +167,7 @@ theorem solution
   refine ⟨fun m' => ?_, fun m' => ?_⟩
   · have := congrArg (fun z : cd.cornerModule => (z : H1 N Hs 𝒪))
       (CohL2.S2.r1 h1 hq' cd cd' mi1 miq mjq mj1 hadj0 hadj1 hUm hmove hUq m')
-    simpa [Submodule.coe_smul_of_tower] using this
+    simpa using this
   · have := congrArg (fun z : cd.cornerModule => (z : H1 N Hs 𝒪))
       (CohL2.S2.r2 h1 hq' cd cd' mi1 miq mjq mj1 hadj0 hadj1 hUm hmove hdia Tq hTq σ hU1 m')
     simpa [Submodule.coe_sub, hTq] using this

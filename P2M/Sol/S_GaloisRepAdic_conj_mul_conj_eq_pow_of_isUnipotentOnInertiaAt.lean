@@ -1,29 +1,31 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.RingTheory.Length
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.RingTheory.Valuation.ValuationRing
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.RingTheory.Filtration
-import Mathlib.Tactic.Group
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.RingTheory.Length
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.RingTheory.Valuation.ValuationRing
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.Tactic.Group
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_conj_mul_conj_eq_pow_of_isUnipotentOnInertiaAt
 
 set_option autoImplicit false
@@ -114,11 +116,11 @@ theorem trace_eq_zero_of_mul_self_eq_zero (N : Matrix (Fin 2) (Fin 2) R) (hN : N
   have h00 : N 0 0 * N 0 0 + N 0 1 * N 1 0 = 0 := by
     have := congrFun (congrFun hN 0) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
   have h01 : N 0 0 * N 0 1 + N 0 1 * N 1 1 = 0 := by
-    have := congrFun (congrFun hN 0) 1; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 0) 1; simpa [Matrix.mul_apply] using this
   have h10 : N 1 0 * N 0 0 + N 1 1 * N 1 0 = 0 := by
-    have := congrFun (congrFun hN 1) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 1) 0; simpa [Matrix.mul_apply] using this
   have h11 : N 1 0 * N 0 1 + N 1 1 * N 1 1 = 0 := by
-    have := congrFun (congrFun hN 1) 1; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 1) 1; simpa [Matrix.mul_apply] using this
   rw [Matrix.trace_fin_two]
   by_contra h
   have hb : N 0 1 = 0 := by
@@ -139,7 +141,7 @@ theorem eq_line_of_unipotent_mul (t : R) (ht : t ≠ 0) (N : Matrix (Fin 2) (Fin
     (hu : ((1 + sl2M 0 t 0) * (1 + N)).trace = 2) : N = sl2M 0 (N 0 1) 0 := by
   have htrN : N 0 0 + N 1 1 = 0 := by rw [← Matrix.trace_fin_two]; exact trace_eq_zero_of_mul_self_eq_zero N hN
   have htr : ((1 + sl2M 0 t 0) * (1 + N)).trace = 2 + (N 0 0 + N 1 1) + t * N 1 0 := by
-    simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sl2M, Matrix.one_apply]
+    simp [Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, sl2M]
     ring
   have hc : N 1 0 = 0 := by
     have : t * N 1 0 = 0 := by
@@ -147,7 +149,7 @@ theorem eq_line_of_unipotent_mul (t : R) (ht : t ≠ 0) (N : Matrix (Fin 2) (Fin
       simpa using h2
     exact (mul_eq_zero.mp this).resolve_left ht
   have h00 : N 0 0 * N 0 0 + N 0 1 * N 1 0 = 0 := by
-    have := congrFun (congrFun hN 0) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 0) 0; simpa [Matrix.mul_apply] using this
   have ha : N 0 0 = 0 := by
     have : N 0 0 * N 0 0 = 0 := by rw [← h00, hc]; ring
     exact mul_self_eq_zero.mp this
@@ -169,13 +171,13 @@ p2m_export "WCOTGlueBAdapt" "sl2M"
 theorem trace_eq_zero_of_mul_self_eq_zero [NoZeroDivisors R] (N : Matrix (Fin 2) (Fin 2) R) (hN : N * N = 0) :
     N.trace = 0 := by
   have h00 : N 0 0 * N 0 0 + N 0 1 * N 1 0 = 0 := by
-    have := congrFun (congrFun hN 0) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 0) 0; simpa [Matrix.mul_apply] using this
   have h01 : N 0 0 * N 0 1 + N 0 1 * N 1 1 = 0 := by
-    have := congrFun (congrFun hN 0) 1; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 0) 1; simpa [Matrix.mul_apply] using this
   have h10 : N 1 0 * N 0 0 + N 1 1 * N 1 0 = 0 := by
-    have := congrFun (congrFun hN 1) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 1) 0; simpa [Matrix.mul_apply] using this
   have h11 : N 1 0 * N 0 1 + N 1 1 * N 1 1 = 0 := by
-    have := congrFun (congrFun hN 1) 1; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hN 1) 1; simpa [Matrix.mul_apply] using this
   rw [Matrix.trace_fin_two]
   by_contra h
   have hb : N 0 1 = 0 := by
@@ -200,7 +202,7 @@ theorem exists_conj_eq_sl2M [IsDomain R] [ValuationRing R] (M : Matrix (Fin 2) (
     rw [← Matrix.trace_fin_two]; exact trace_eq_zero_of_mul_self_eq_zero M hM
   have hd : M 1 1 = -M 0 0 := by rw [← sub_eq_zero, sub_neg_eq_add, add_comm]; exact htr
   have h00 : M 0 0 * M 0 0 + M 0 1 * M 1 0 = 0 := by
-    have := congrFun (congrFun hM 0) 0; simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    have := congrFun (congrFun hM 0) 0; simpa [Matrix.mul_apply] using this
   have hMe : M = Matrix.of ![![M 0 0, M 0 1], ![M 1 0, -M 0 0]] := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [hd]
 
@@ -212,19 +214,19 @@ theorem exists_conj_eq_sl2M [IsDomain R] [ValuationRing R] (M : Matrix (Fin 2) (
       have hc : M 1 0 ≠ 0 := by
         intro hc; apply hM0; rw [hMe]; ext i j; fin_cases i <;> fin_cases j <;> simp [ha, hb, hc]
       refine ⟨Matrix.of ![![0, 1], ![1, 0]], ?_, M 1 0, hc, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
-        fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
+        fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, ha, hb]
     ·
       have hc : M 1 0 = -(l * l * M 0 1) := by
         have : M 0 1 * (M 1 0 + l * l * M 0 1) = 0 := by rw [← h00, hl]; ring
         have h2 := (mul_eq_zero.mp this).resolve_left hb
         exact eq_neg_of_add_eq_zero_left h2
       refine ⟨Matrix.of ![![1, 0], ![-l, 1]], ?_, M 0 1, hb, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
         fin_cases i <;> fin_cases j <;>
-          simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, hl, hc] <;> ring
+          simp [sl2M, Matrix.mul_apply, hl, hc] <;> ring
   ·
     by_cases ha : M 0 0 = 0
     ·
@@ -232,7 +234,7 @@ theorem exists_conj_eq_sl2M [IsDomain R] [ValuationRing R] (M : Matrix (Fin 2) (
       have hc : M 1 0 ≠ 0 := by
         intro hc; apply hM0; rw [hMe]; ext i j; fin_cases i <;> fin_cases j <;> simp [ha, hb, hc]
       refine ⟨Matrix.of ![![0, 1], ![1, 0]], ?_, M 1 0, hc, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
         fin_cases i <;> fin_cases j <;> simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, ha, hb]
     ·
@@ -242,10 +244,10 @@ theorem exists_conj_eq_sl2M [IsDomain R] [ValuationRing R] (M : Matrix (Fin 2) (
         exact eq_neg_of_add_eq_zero_left h2
       have hc : M 1 0 ≠ 0 := by intro hc; apply ha; rw [hac, hc, mul_zero, neg_zero]
       refine ⟨Matrix.of ![![-m, 1], ![1, 0]], ?_, M 1 0, hc, ?_⟩
-      · simp [Matrix.det_fin_two]
+      · simp
       · rw [hMe]; ext i j
         fin_cases i <;> fin_cases j <;>
-          simp [sl2M, Matrix.mul_apply, Fin.sum_univ_two, hm, hac]
+          simp [sl2M, Matrix.mul_apply, hm, hac]
         all_goals ring
 
 end WCOTGlueBAdapt
@@ -408,7 +410,7 @@ theorem frob_tame_rel {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteV
   by_cases hram : ∃ τ₀ ∈ I, ρ.ρ τ₀ ≠ 1
   swap
   ·
-    simp only [not_exists, not_and, ne_eq, not_not] at hram
+    simp only [not_exists, not_and, not_not] at hram
     rw [hram τ hτ, one_pow, mul_one, ← map_mul, mul_inv_cancel, map_one]
   obtain ⟨τ₀, hτ₀P, hτ₀ne⟩ := hram
 
@@ -498,5 +500,4 @@ theorem solution
       ∃ w : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, w ∈ P.inertiaSubgroupIn ℚ ∧
         w ^ (p ^ n) = σ * τ * σ⁻¹ * (τ ^ q)⁻¹)
     (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hτ : τ ∈ P.inertiaSubgroupIn ℚ) :
-    ρ.ρ σ * ρ.ρ τ * ρ.ρ σ⁻¹ = ρ.ρ τ ^ q := by
-  exact COTGlue.frob_tame_rel ρ q hunip P hP σ p hp𝔪 hdivI τ hτ
+    ρ.ρ σ * ρ.ρ τ * ρ.ρ σ⁻¹ = ρ.ρ τ ^ q := COTGlue.frob_tame_rel ρ q hunip P hP σ p hp𝔪 hdivI τ hτ

@@ -1,18 +1,23 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Theorems.Thm_LanglandsTunnell_exists_logBox_mul_setIntegral_le_setIntegral_tiltKernel
-import Theorems.Thm_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Theorems.Thm_LanglandsTunnell_exists_logBox_mul_setIntegral_le_setIntegral_tiltKernel
+public import Theorems.Thm_LanglandsTunnell_exists_unit_forall_mem_logBox_cos_mul_norm_tiltKernel_le_re
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_forall_mul_integral_norm_tiltKernel_le_norm_integral
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ theorem norm_integral_ge_of_phase_coherent
   have key : c * ((∫ x, ‖F x‖ ∂μ) - ∫ x in Sᶜ, ‖F x‖ ∂μ) - (∫ x in Sᶜ, ‖F x‖ ∂μ) ≤ ‖∫ x, F x ∂μ‖ := by
     rw [← hSn]; linarith
   have hct : c * (∫ x in Sᶜ, ‖F x‖ ∂μ) ≤ c * (η * ∫ x, ‖F x‖ ∂μ) := mul_le_mul_of_nonneg_left htail hc
-  nlinarith [key, hct, htail]
+  linarith [key, hct, htail]
 
 end K8ML
 
@@ -162,7 +167,7 @@ theorem solution
   have hδ0 : 0 < δ := by positivity
   have hLδ : L * δ ≤ η / 2 := by
     rw [hδ]; rw [mul_div_assoc']
-    rw [div_le_iff₀ (by positivity)]; nlinarith
+    rw [div_le_iff₀ (by positivity)]; linarith
 
   obtain ⟨R₁, hR₁⟩ := LanglandsTunnell.exists_logBox_mul_setIntegral_le_setIntegral_tiltKernel a ha α β η δ hη0 hδ0
 
@@ -174,7 +179,7 @@ theorem solution
   have hy2 : R₂ ≤ y := le_trans (le_max_right _ _) hy
   have hy₀pos : 0 < y₀ := by positivity
   have hypos : 0 < y := by linarith
-  have hR₂1 : (1:ℝ) ≤ R₂ := by rw [hR₂]; nlinarith [sq_nonneg (2 * |τ| * Real.exp (4 * δ) / η)]
+  have hR₂1 : (1:ℝ) ≤ R₂ := by rw [hR₂]; linarith [sq_nonneg (2 * |τ| * Real.exp (4 * δ) / η)]
   have hy1' : 1 ≤ y := by linarith
   obtain ⟨ℓw, ℓr, hgrow, hbox⟩ := hR₁ y hy1
 
@@ -316,7 +321,7 @@ theorem solution
       rw [div_le_iff₀ hη0] at hysqrt
       rw [show |τ| * Real.exp (4 * δ) * (y ^ ((1:ℝ)/2))⁻¹ = (|τ| * Real.exp (4 * δ)) / y ^ ((1:ℝ)/2) by ring,
         div_le_iff₀ hyhalf]
-      nlinarith
+      linarith
     calc L * δ + |τ| * Real.exp (4 * δ) * Real.exp (-(2 * (ℓw + ℓr)))
         ≤ η / 2 + |τ| * Real.exp (4 * δ) * y ^ (-(1/2:ℝ)) := by gcongr
       _ ≤ η / 2 + η / 2 := by linarith

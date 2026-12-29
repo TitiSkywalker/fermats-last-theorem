@@ -1,15 +1,18 @@
-import Definitions.Def_ModularForm_KatzLevelOne
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_ModularCurve_exists_chordSlope_nonToricPoint
-import Theorems.Thm_ModularCurve_exists_tangentSlope_nonToricPoint
-import Theorems.Thm_ModularCurve_equation_tateBase_nonToricPoint
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivX
-import Theorems.Thm_ModularCurve_coeff_slotSubst_tateUnivY
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_phi
-import P2M.Util
+module
+public import Definitions.Def_ModularForm_KatzLevelOne
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_exists_chordSlope_nonToricPoint
+public import Theorems.Thm_ModularCurve_exists_tangentSlope_nonToricPoint
+public import Theorems.Thm_ModularCurve_equation_tateBase_nonToricPoint
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_x_mul_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_phi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_inLine_cuspData_smul_of_five_le
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -281,7 +284,7 @@ private theorem map_tateBase (p : ℕ) [NeZero p] :
   suffices hcomp : ((laurentMap h).comp (qExpand K p)).comp (laurentOfInt K) =
       (qExpand K' p).comp (laurentOfInt K') by rw [hcomp]
   refine RingHom.ext fun F => ?_
-  simpa using laurentMap_qExpand_laurentOfInt h p F
+  exact laurentMap_qExpand_laurentOfInt h p F
 
 end KTORDAlpha
 p2m_reactivate "P2MW.S_ModularCurve_inLine_cuspData_smul_of_five_le.KTORDAlpha"
@@ -368,7 +371,7 @@ theorem hahnSeries_eq_zero [Fact p.Prime] {Γ : Type*} [PartialOrder Γ] (F : Ha
   ext n
   have h1n := congrArg (fun G => G.coeff n) h1
   have h2n := congrArg (fun G => G.coeff n) h2
-  simp only [HahnSeries.map_coeff, HahnSeries.coeff_zero] at h1n h2n
+  simp only [HahnSeries.coeff_zero] at h1n h2n
   exact eq_zero_of_e₁_e₂ p (F.coeff n) h1n h2n
 
 end KTORDBeta
@@ -381,16 +384,16 @@ open ModularCurve MvPowerSeries Finsupp
 abbrev σE : Fin 2 ↪ Fin 2 := (Equiv.swap (0 : Fin 2) 1).toEmbedding
 
 theorem σE_comp_self : (⇑σE : Fin 2 → Fin 2) ∘ ⇑σE = id := by
-  ext x; simp [σE]
+  ext x; simp
 
 theorem tateUnivX_swap (e : Fin 2 →₀ ℕ) :
     tateUnivX (e.mapDomain σE) = tateUnivX e := by
   have hinj : Function.Injective (⇑σE) := σE.injective
   have h0 : (e.mapDomain σE) 0 = e 1 := by
-    have h01 : σE 1 = 0 := by simp [σE]
+    have h01 : σE 1 = 0 := by simp
     rw [← h01, Finsupp.mapDomain_apply hinj]
   have h1 : (e.mapDomain σE) 1 = e 0 := by
-    have h10 : σE 0 = 1 := by simp [σE]
+    have h10 : σE 0 = 1 := by simp
     rw [← h10, Finsupp.mapDomain_apply hinj]
   unfold tateUnivX
   simp only [h0, h1]
@@ -444,10 +447,10 @@ theorem slotFamily_swap (p : ℕ) (c : Kˣ) (j : ℕ) (hjp : j < p) :
   funext i
   fin_cases i
   · show slotFamily K p c⁻¹ (p - j) 0 = slotFamily K p c j (σE 0)
-    simp only [σE, Equiv.coe_toEmbedding, Equiv.swap_apply_left]
+    simp only [σE, Equiv.coe_toEmbedding]
     rfl
   · show slotFamily K p c⁻¹ (p - j) 1 = slotFamily K p c j (σE 1)
-    simp only [σE, Equiv.coe_toEmbedding, Equiv.swap_apply_right, slotFamily,
+    simp only [Equiv.coe_toEmbedding, Equiv.swap_apply_right, slotFamily,
       Matrix.cons_val_one, Matrix.cons_val_zero, inv_inv, hp]
 
 theorem slotSubst_fold_tateUnivX (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
@@ -467,8 +470,7 @@ theorem slotSubst_fold_tateUnivX (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp
     _ = subst (fun s => subst (slotFamily K p c j)
           (((X : Fin 2 → MvPowerSeries (Fin 2) ℤ) ∘ σE) s)) tateUnivX := by rw [hstep]
     _ = subst (slotFamily K p c j)
-          (subst ((X : Fin 2 → MvPowerSeries (Fin 2) ℤ) ∘ σE) tateUnivX) := by
-        exact (congrFun hcomp tateUnivX).symm
+          (subst ((X : Fin 2 → MvPowerSeries (Fin 2) ℤ) ∘ σE) tateUnivX) := (congrFun hcomp tateUnivX).symm
     _ = subst (slotFamily K p c j) (rename (⇑σE) tateUnivX) := by
         congr 1; rw [rename_eq_subst]
     _ = subst (slotFamily K p c j) tateUnivX := by rw [rename_swap_tateUnivX]

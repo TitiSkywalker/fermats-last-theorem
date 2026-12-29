@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_TopFormOrder_ord_topFormMap_eq_ord_of_map_maximalIdeal_eq
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_TopFormOrder_ord_topFormMap_eq_ord_of_map_maximalIdeal_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

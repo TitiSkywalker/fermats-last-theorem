@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import Theorems.Thm_DoubleComplex_nonempty_HTot_equiv_of_levelwise_equiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_nonempty_HTot_equiv_prod_of_levelwise_equiv_prod
 
 set_option autoImplicit false

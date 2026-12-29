@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul_of_two_ne_zero
-import Theorems.Thm_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul_of_two_ne_zero
+public import Theorems.Thm_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
+public import Theorems.Thm_WeierstrassCurve_isElliptic_veluQuotient2_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_comp_eq_of_ker_le_of_separable
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_addEquiv_point_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_coe_eq_veluPointMap2_and_mem_rationalHomSet_and_comp_eq_two_smul
 attribute [-simp] WeierstrassCurve.vcInvEmbedding_apply
 
@@ -85,7 +90,7 @@ theorem vcAddEquiv_symm_mem (C : VariableChange K) (E₀ : WeierstrassCurve K) :
       Polynomial.C (Polynomial.C ((C.u : K) ^ 2 * C.s) * X + Polynomial.C C.t), 1, ∅,
     Set.finite_empty, fun x' y' h' _ => ?_⟩
   have e0 : evalEvalBC (F := K) K (1 : K[X][Y]) x' y' = 1 := by
-    simp [evalEvalBC, Polynomial.evalEval]
+    simp [evalEvalBC]
   have e1 : evalEvalBC (F := K) K
       (Polynomial.C (Polynomial.C ((C.u : K) ^ 2) * X + Polynomial.C C.r) : K[X][Y]) x' y' =
       (C.u : K) ^ 2 * x' + C.r := by
@@ -290,7 +295,7 @@ theorem main :
           congr 1
           show Polynomial.C 1 * X ^ 2 + Polynomial.C (-x₀) * X + Polynomial.C (W.veluGx x₀ y₀) -
             X * (X - Polynomial.C x₀) = Polynomial.C (W.veluGx x₀ y₀)
-          simp only [map_one, map_neg, one_mul]
+          simp only [map_one, map_neg]
           ring
         _ = 1 := by rw [← Polynomial.C_mul, ht, Polynomial.C_1]
     have hφ : ∀ (x y : K) (h : (W.baseChange K).toAffine.Nonsingular x y), x ∉ ({x₀} : Set K) →

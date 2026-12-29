@@ -1,8 +1,13 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_kw_a2_exists_sixU_ne_zero_of_pointClass_ne
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_kw_a2_exists_sixU_ne_zero_of_pointClass_ne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 open MvPolynomial WeierstrassCurve HomogeneousLocalization

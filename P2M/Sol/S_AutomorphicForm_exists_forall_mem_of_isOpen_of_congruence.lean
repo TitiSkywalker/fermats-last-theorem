@@ -1,13 +1,17 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_mem_of_isOpen_of_congruence
 
 set_option autoImplicit false
@@ -77,7 +81,7 @@ theorem solution
 
   have hGL : Filter.Tendsto k Filter.atTop (nhds 1) := by
     rw [Units.isInducing_embedProduct.tendsto_nhds_iff]
-    simp only [Function.comp_def, Units.embedProduct_apply, Units.val_one, inv_one, MulOpposite.op_one]
+    simp only [Function.comp_def, Units.val_one, inv_one, MulOpposite.op_one]
     exact hM.prodMk_nhds ((MulOpposite.continuous_op.tendsto _).comp hMinv)
   obtain ⟨b, hb⟩ := (hGL.eventually_mem (hU.mem_nhds U.one_mem)).exists
   exact hkU b hb

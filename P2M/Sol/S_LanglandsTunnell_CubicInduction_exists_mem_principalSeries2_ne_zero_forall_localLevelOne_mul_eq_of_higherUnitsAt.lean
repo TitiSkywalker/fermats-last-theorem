@@ -1,12 +1,14 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_ne_zero_forall_localLevelOne_mul_eq_of_higherUnitsAt
 set_option autoImplicit false
 open MeasureTheory IsDedekindDomain NumberField UnramifiedWhittaker LanglandsTunnell.TateLocal LanglandsTunnell.CubicInduction AutomorphicForm
@@ -108,7 +110,7 @@ def lastEntry2 (g : LocalGL2 v) : F := gl2Entry v g 1 1
 
 theorem gl2Entry_mul (g k : LocalGL2 v) (i j : Fin 2) :
     gl2Entry v (g * k) i j = gl2Entry v g i 0 * gl2Entry v k 0 j + gl2Entry v g i 1 * gl2Entry v k 1 j := by
-  simp [gl2Entry, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [gl2Entry, Matrix.mul_apply]
 
 theorem cornerEntry2_mul (g k : LocalGL2 v) :
     cornerEntry2 v (g * k) = cornerEntry2 v g * gl2Entry v k 0 0 + lastEntry2 v g * gl2Entry v k 1 0 :=
@@ -119,7 +121,7 @@ theorem lastEntry2_mul (g k : LocalGL2 v) :
   gl2Entry_mul v g k 1 1
 
 theorem gl2Det_mul (g k : LocalGL2 v) : gl2Det v (g * k) = gl2Det v g * gl2Det v k := by
-  simp [gl2Det, Matrix.det_mul]
+  simp [gl2Det]
 
 theorem lastEntry2_upperUnipotent2_mul (x : F) (g : LocalGL2 v) :
     lastEntry2 v (upperUnipotent2 v x * g) = lastEntry2 v g :=
@@ -196,10 +198,10 @@ theorem LevelK.inv {n : ℕ} (hn : n ≠ 0) {k : LocalGL2 v} (hk : LevelK v n k)
     intro i j; simp only [gl2Entry, Matrix.coe_units_inv]
   have h10 : gl2Entry v k⁻¹ 1 0 = -gl2Entry v k 1 0 / gl2Det v k := by
     rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]
-    simp [gl2Entry, gl2Det, Matrix.smul_apply, div_eq_inv_mul]
+    simp [gl2Entry, gl2Det, div_eq_inv_mul]
   have h11 : gl2Entry v k⁻¹ 1 1 = gl2Entry v k 0 0 / gl2Det v k := by
     rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]
-    simp [gl2Entry, gl2Det, Matrix.smul_apply, div_eq_inv_mul]
+    simp [gl2Entry, gl2Det, div_eq_inv_mul]
   refine ⟨hk.2.1, by simpa only [inv_inv] using hk.1, ?_, ?_⟩
   · rw [h10, map_div₀, Valuation.map_neg, hdet, div_one]; exact hk.2.2.1
   · rw [h11, div_sub_one hdet0, map_div₀, hdet, div_one]
@@ -671,8 +673,8 @@ theorem sphValue_antidiagonal2_ne_zero : sphValue v θ (antidiagonal2 v) ≠ 0 :
     rw [pivot, if_pos, cornerEntry2_antidiagonal2]
     rw [show lastEntry2 v (antidiagonal2 v) = 0 from gl2Entry_antidiagonal2_one_one v, Valuation.map_zero]
     exact zero_le'
-  have h0 : charExt (θ 0) (-1 : F) = (θ 0 (-1) : ℂ) := by simpa using charExt_coe_units (θ 0) (-1)
-  have h1 : charExt (θ 1) (1 : F) = (θ 1 1 : ℂ) := by simpa using charExt_coe_units (θ 1) 1
+  have h0 : charExt (θ 0) (-1 : F) = (θ 0 (-1) : ℂ) := charExt_coe_units (θ 0) (-1)
+  have h1 : charExt (θ 1) (1 : F) = (θ 1 1 : ℂ) := charExt_coe_units (θ 1) 1
   simp only [sphValue, hp, gl2Det_antidiagonal2, div_one, h0, h1, norm_neg, norm_one, Real.sqrt_one,
     Complex.ofReal_one, mul_one]
   exact mul_ne_zero (Units.ne_zero _) (Units.ne_zero _)

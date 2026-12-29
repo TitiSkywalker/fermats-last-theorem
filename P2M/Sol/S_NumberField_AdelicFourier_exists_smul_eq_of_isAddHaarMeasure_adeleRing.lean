@@ -1,10 +1,17 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -103,7 +110,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_Chebyshev_eq_zero_on_Ioo_of_forall_intervalIntegral_mul_U_eq_zero
 
 set_option autoImplicit false
@@ -76,7 +82,7 @@ lemma M_X_pow_mul_U (hgi : IntervalIntegrable g volume 0 Real.pi)
       rw [← M_add hgi, key2, M_add hgi, ih (j + 1) (by omega)]
       by_cases hj0 : j = 0
       · subst hj0
-        simp [Chebyshev.U_neg_one, M_zero]
+        simp [M_zero]
       · rw [ih (j - 1) (by omega), add_zero]
     have h2 : (2 : ℂ) * M g (X ^ (n + 1) * Chebyshev.U ℝ j) = 0 := by
       rw [two_mul]
@@ -150,7 +156,7 @@ lemma integral_mul_eq_zero (hgi : IntervalIntegrable g volume 0 Real.pi)
     calc ‖I‖ ≤ ε / (Cg + 1) * Cg := h
       _ < 0 + ε := by
           rw [zero_add, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-          nlinarith
+          linarith
   exact norm_le_zero_iff.1 this
 
 end Polynomial.Chebyshev.Completeness

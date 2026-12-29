@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_sub_algebraMap_mem_nonunits_of_mem_modularLocalizedAtPoint
 
 set_option autoImplicit false
@@ -177,7 +181,7 @@ theorem solution
 
     have h1 : π (↑(hSunit.unit⁻¹) : O) * π (ev s) = 1 := by
       have h := congrArg π hSunit.val_inv_mul
-      simp only [map_mul, map_one] at h
+      simp only [map_mul] at h
       exact h
     have h2 : π (ι (↑(hsunitA.unit⁻¹) : A)) * π (ι (MvPolynomial.eval ![x, y] s)) = 1 := by
       have h := congrArg (fun t => π (ι t)) hsunitA.val_inv_mul

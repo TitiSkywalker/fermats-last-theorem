@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_clm_torus_noAtomicMass_forall_apply_fourier_eq_prod_ite_eq_zero
 
 set_option autoImplicit false
@@ -32,7 +38,7 @@ theorem integral_fourier_haar (n : ℤ) :
     simp only [fourier_zero, integral_const, probReal_univ, one_smul]
   · have h := integral_eq_zero_of_add_right_eq_neg (μ := (P1 : Measure (AddCircle (1 : ℝ))))
       (fourier_add_half_inv_index hn one_pos)
-    simpa using h
+    exact h
 
 theorem integrable_continuousMap (d : ℕ) (g : C((Fin d → AddCircle (1 : ℝ)), ℂ)) :
     Integrable g (P d) :=
@@ -83,7 +89,7 @@ theorem solution
     have hoff : ∀ θ, θ ∉ B → g θ = 0 := by
       intro θ hθ
       apply hg0
-      simpa [hB, Set.mem_univ_pi] using hθ
+      simpa [hB] using hθ
     have hPB : P d B ≤ ENNReal.ofReal (2 * r) := by
       rw [hB, Measure.pi_pi]
       calc ∏ i, P1 (Metric.ball (τ i) r)

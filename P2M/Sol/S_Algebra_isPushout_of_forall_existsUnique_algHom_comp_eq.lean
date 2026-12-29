@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isPushout_of_forall_existsUnique_algHom_comp_eq
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ noncomputable def alphaR : S ⊗[R] R' →ₐ[R] S' :=
 
 lemma alphaR_tmul (s : S) (r : R') :
     (alphaR : S ⊗[R] R' →ₐ[R] S') (s ⊗ₜ r) = algebraMap S S' s * algebraMap R' S' r := by
-  simp [alphaR, Algebra.TensorProduct.lift_tmul]
+  simp [alphaR]
 
 lemma algebraMap_right_apply (r : R') :
     algebraMap R' (S ⊗[R] R') r = (1 : S) ⊗ₜ[R] r := rfl
@@ -86,7 +92,7 @@ theorem main
       rw [alpha_tmul, map_mul, AlgHom.commutes, algebraMap_right_apply]
       have hs : β (algebraMap S S' s) = s ⊗ₜ 1 := by
         have := congrArg (fun φ : S →+* S ⊗[R] R' => φ s) hβ
-        simpa using this
+        exact this
       rw [hs, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
   let e : (S ⊗[R] R') ≃ₐ[R'] S' :=
     AlgEquiv.ofAlgHom (alpha : S ⊗[R] R' →ₐ[R'] S') β hαβ (by ext x; exact hβα x)

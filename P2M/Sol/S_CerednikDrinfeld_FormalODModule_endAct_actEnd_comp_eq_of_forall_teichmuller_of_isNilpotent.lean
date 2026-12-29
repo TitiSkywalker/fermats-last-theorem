@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_endAct_actEnd_comp_eq_of_forall_teichmuller_of_isNilpotent
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem solution
   have hdecomp : ∀ N : ℕ, ∃ s b : Zp2 p, G s ∧ a = s + (p : Zp2 p) ^ N * b := by
     intro N
     induction N with
-    | zero => exact ⟨0, a, by simpa using G_nat 0, by rw [pow_zero, one_mul, zero_add]⟩
+    | zero => exact ⟨0, a, G_nat 0, by rw [pow_zero, one_mul, zero_add]⟩
     | succ N ih =>
       obtain ⟨s, b, hs, hab⟩ := ih
       have hmem : b - WittVector.teichmuller p (b.coeff 0) ∈ Ideal.span {(p : Zp2 p)} := by
@@ -92,7 +97,7 @@ theorem solution
       have h0 := map_natCast (WittVector.constantCoeff : WittVector p B →+* B) (p ^ e)
       change ((p ^ e : ℕ) : WittVector p B).coeff 0 = ((p ^ e : ℕ) : B) at h0
       rw [h0, Nat.cast_pow, he])
-    simpa using h
+    exact h
   have hV : ∀ (N : ℕ) (m : CartierModule p X'.F), ∃ t : CartierModule p X'.F,
       ((p ^ e : ℕ) ^ N : ℕ) • m = (⇑(verschiebungInt (p := p) (Φ := X'.F)))^[N] t := by
     intro N

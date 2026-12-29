@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdjoinRoot_exists_isLocalRing_isAdicComplete_of_monic_of_coeff_mem_maximalIdeal
 
 set_option autoImplicit false

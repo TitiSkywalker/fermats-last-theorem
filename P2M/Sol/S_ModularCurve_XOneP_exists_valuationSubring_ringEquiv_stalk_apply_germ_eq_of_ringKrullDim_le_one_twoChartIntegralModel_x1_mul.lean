@@ -1,15 +1,17 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isIntegrallyClosed_chartAlg
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_valuationSubring_eq_of_isPrime_span_of_forall_aeval_mem
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_TwoChartModel
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_le_and_height_eq_one_and_exists_div_of_valuationSubring_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finite_polynomial_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_valuationSubring_of_mem_minimalPrimes_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_valuationSubring_eq_of_isPrime_span_of_forall_aeval_mem
+public import Definitions.Def_ModularCurve_TwoChartModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_valuationSubring_ringEquiv_stalk_apply_germ_eq_of_ringKrullDim_le_one_twoChartIntegralModel_x1_mul
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.jqNModC_one
 
@@ -55,7 +57,7 @@ theorem exists_stalk_iso_localization_chartAlgFin
     intro c
     have h3 := congrArg (fun φ : CommRingCat.of ↥(chartAlgFin R F j) ⟶ _ => φ.hom c)
       (Spec.algebraMap_stalkIso_inv (R := CommRingCat.of ↥(chartAlgFin R F j)) y)
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h3
+    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h3
     first
       | rw [← h3]
       | erw [← h3]
@@ -79,7 +81,7 @@ theorem exists_stalk_iso_localization_chartAlgFin
         (Scheme.ΓSpecIso (CommRingCat.of ↥(chartAlgFin R F j))).inv.hom (algebraMap R ↥(chartAlgFin R F j) r) := by
       have hn := congrArg (fun φ : CommRingCat.of R ⟶ _ => φ.hom r)
         (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R ↥(chartAlgFin R F j))))
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hn
+      simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at hn
       exact hn.symm
     rw [h1, h2]
     exact hstalk _
@@ -130,13 +132,13 @@ theorem exists_stalk_iso_localization_chartAlgInf
       (Scheme.ΓSpecIso (CommRingCat.of ↥(chartAlgInf R F j))).inv.hom (algebraMap R ↥(chartAlgInf R F j) r) := by
     have hn := congrArg (fun φ : CommRingCat.of R ⟶ _ => φ.hom r)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R ↥(chartAlgInf R F j))))
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hn
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at hn
     exact hn.symm
   rw [h1, h2]
 
   have h3 := congrArg (fun φ : CommRingCat.of ↥(chartAlgInf R F j) ⟶ _ => φ.hom (algebraMap R ↥(chartAlgInf R F j) r))
     (Spec.algebraMap_stalkIso_inv (R := CommRingCat.of ↥(chartAlgInf R F j)) y)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h3
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h3
 
   first
     | rw [← h3]
@@ -274,7 +276,7 @@ theorem exists_ιFin_base_eq_of_germ_mem_maximalIdeal_of_ringKrullDim_le_one
       have hinj : Function.Injective (algebraMap R ↥(chartAlgInf R F j)) := by
         intro a b hab
         have h' : algebraMap R F a = algebraMap R F b := by
-          simpa [Subalgebra.coe_algebraMap] using congrArg (fun c : ↥(chartAlgInf R F j) => (c : F)) hab
+          simpa using congrArg (fun c : ↥(chartAlgInf R F j) => (c : F)) hab
         rw [IsScalarTower.algebraMap_eq R K₀ F] at h'
         exact IsFractionRing.injective R K₀ ((algebraMap K₀ F).injective h')
       exact hinj (h.trans (map_zero _).symm)

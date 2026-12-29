@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_Gamma0NebenRep
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
-import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective
-import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
-import Theorems.Thm_HeckeEis_isEigensystemH1_one_natCast_add_one
-import Theorems.Thm_HeckeEis_exists_isEigensystemH1_one_natCast_mul_of_isEigensystemH1_one_of_three_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_Gamma0NebenRep
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_exists_addMonoidHom_functional_cocycle_smul_heckeOperatorHom_mul_eq
+public import Theorems.Thm_HeckeEis_isEigensystemH1_of_isEigensystemH1_of_surjective
+public import Theorems.Thm_HeckeEis_isEigensystemH1_or_of_isEigensystemH1_of_injective
+public import Theorems.Thm_HeckeEis_isEigensystemH1_one_natCast_add_one
+public import Theorems.Thm_HeckeEis_exists_isEigensystemH1_one_natCast_mul_of_isEigensystemH1_one_of_three_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_isEigensystemH1_one_of_isEigensystemH1_gamma0NebenRep
 
 set_option autoImplicit false
@@ -171,7 +176,7 @@ theorem bP_mul (γ γ' : Gamma0 M) : bP p M (γ * γ') = aP p M γ * bP p M γ' 
 
 include hpM in
 theorem aP_inv (γ : Gamma0 M) : aP p M γ⁻¹ = dP p M γ := by
-  simp only [aP, dP]
+  simp only [aP]
   rw [show ((γ⁻¹ : Gamma0 M) : SL(2, ℤ)) = (γ : SL(2, ℤ))⁻¹ from rfl, Matrix.SpecialLinearGroup.SL2_inv_expl]
   rfl
 
@@ -184,7 +189,7 @@ theorem bP_inv (γ : Gamma0 M) : bP p M γ⁻¹ = -bP p M γ := by
 
 include hpM in
 theorem dP_inv (γ : Gamma0 M) : dP p M γ⁻¹ = aP p M γ := by
-  simp only [aP, dP]
+  simp only [dP]
   rw [show ((γ⁻¹ : Gamma0 M) : SL(2, ℤ)) = (γ : SL(2, ℤ))⁻¹ from rfl, Matrix.SpecialLinearGroup.SL2_inv_expl]
   rfl
 
@@ -440,7 +445,7 @@ theorem linearIndependent_mono : LinearIndependent κ (fun j : Fin p => mono p �
   have heval : ∀ u : ZMod p, P.eval (cst p κ u) = 0 := by
     intro u
     have h := congrFun hg u
-    simp only [Finset.sum_apply, Pi.smul_apply, mono_apply, smul_eq_mul, Pi.zero_apply] at h
+    simp only [Finset.sum_apply, mono_apply, smul_eq_mul, Pi.zero_apply] at h
     rw [hP, Polynomial.eval_finsetSum]
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
     exact h
@@ -463,7 +468,7 @@ theorem affine_pow_eq_sum (x y : κ) (n : ℕ) :
   funext u
   rw [add_pow, Finset.sum_apply]
   refine Finset.sum_congr rfl fun m _ => ?_
-  simp only [Pi.smul_apply, mono_apply, smul_eq_mul, mul_pow]
+  simp only [Pi.smul_apply, mono_apply, smul_eq_mul]
   ring
 
 private theorem _root_.TwistMain.span_mono : ⊤ ≤ Submodule.span κ (Set.range (fun j : Fin p => mono p κ j.val)) := by
@@ -492,7 +497,7 @@ private theorem _root_.TwistMain.span_mono : ⊤ ≤ Submodule.span κ (Set.rang
   have hf : f = ∑ v : ZMod p, f v • (fun u : ZMod p => if u = v then (1 : κ) else 0) := by
     funext u
     rw [Finset.sum_apply]
-    simp only [Pi.smul_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    simp only [Pi.smul_apply, smul_eq_mul, mul_ite, mul_zero]
     rw [Finset.sum_ite_eq]
     simp
   rw [hf]

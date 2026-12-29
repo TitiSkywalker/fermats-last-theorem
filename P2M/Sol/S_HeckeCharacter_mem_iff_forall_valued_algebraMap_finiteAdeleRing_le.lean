@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_mem_iff_forall_valued_algebraMap_finiteAdeleRing_le
 
 set_option autoImplicit false
@@ -50,5 +56,5 @@ theorem solution
           by_contra hne
           exact hv (Associates.mk_le_mk_iff_dvd.mp
             (Associates.le_of_count_ne_zero hmk v.associates_irreducible hne))
-        simp only [HeightOneSpectrum.maxPowDividing, h0, pow_zero]
+        simp only [HeightOneSpectrum.maxPowDividing, h0]
         exact one_dvd _

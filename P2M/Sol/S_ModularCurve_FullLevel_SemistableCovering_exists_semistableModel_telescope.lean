@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringTelescope
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_SemistableCovering_exists_semistableModel_telescope
 
 set_option autoImplicit false

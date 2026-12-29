@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_pow_valuation_eq_valuation_algebraMap_of_isAlgebraic
 
 namespace TorSol
@@ -38,10 +44,10 @@ lemma exists_lt_valuation_eq {E F : Type*} [Field E] [Field F] [Algebra E F]
       symm
       refine Finset.sum_subset (fun i hi => ?_) (fun i _ hi => ?_)
       · exact Finset.mem_range_succ_iff.mpr (Polynomial.le_natDegree_of_mem_supp i hi)
-      · have h0 : p.coeff i = 0 := by simpa [Polynomial.mem_support_iff] using hi
+      · have h0 : p.coeff i = 0 := by simpa using hi
         simp [ht, h0]
     rw [← h']
-    simpa [ht, Algebra.smul_def] using h
+    simpa [Algebra.smul_def] using h
   have hsupp : p.support.Nonempty := Polynomial.support_nonempty.mpr hp
   have htne : ∀ i ∈ p.support, O.valuation (t i) ≠ 0 := by
     intro i hi

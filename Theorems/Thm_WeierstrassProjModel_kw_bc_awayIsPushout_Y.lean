@@ -1,7 +1,12 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import P2M.Util
-import P2M.Sol.S_WeierstrassProjModel_kw_bc_awayIsPushout_Y
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassProjModel_kw_bc_awayIsPushout_Y
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra WeierstrassProjModel
 open MvPolynomial HomogeneousLocalization HomogeneousIdealQuotientGrading

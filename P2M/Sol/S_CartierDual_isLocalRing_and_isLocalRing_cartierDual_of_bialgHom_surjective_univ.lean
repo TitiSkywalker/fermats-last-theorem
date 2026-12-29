@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CartierDual_isLocalRing_and_isLocalRing_cartierDual_of_bialgHom_surjective_univ
 
 set_option autoImplicit false
@@ -25,13 +31,13 @@ theorem solution
     intro φ ψ x
     induction x using TensorProduct.induction_on with
     | zero => simp
-    | tmul a b => simp [TensorProduct.dualDistrib_apply]
+    | tmul a b => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   let t : CartierDual k B₁ →+* CartierDual k B :=
     { toFun := fun φ => CartierDual.ofDual k B ((CartierDual.toDual k B₁ φ) ∘ₗ (π : B →ₐc[k] B₁).toLinearMap)
       map_one' := by
         apply CartierDual.ext; intro a
-        simp only [CartierDual.ofDual_apply, LinearMap.comp_apply, CartierDual.toDual_apply, CartierDual.one_apply]
+        simp only [LinearMap.comp_apply, CartierDual.toDual_apply, CartierDual.one_apply]
         exact CoalgHomClass.counit_comp_apply π a
       map_mul' := fun φ ψ => by
         apply CartierDual.ext; intro a

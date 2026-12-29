@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Subgroup_finsum_card_mul_card_fixedBy_quotient_eq_card
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory Module"
 open scoped Classical
@@ -36,7 +43,7 @@ lemma card_mul_card_fixedBy_eq_sum [Fintype G] (D : Subgroup G) (g : G) :
 
 lemma orderOf_inv_mul_mul (x g : G) : orderOf (x⁻¹ * g * x) = orderOf g := by
   have h := orderOf_injective (MulAut.conj x⁻¹).toMonoidHom (MulAut.conj x⁻¹).injective g
-  simpa [MulAut.conj_apply] using h
+  simpa using h
 
 omit [Group G] in
 
@@ -86,4 +93,4 @@ theorem solution (p : ℕ) {G : Type} [Group G] [Finite G]
           (if (IsCyclic D ∧ (Nat.card D).Coprime p) ∧ x⁻¹ * g * x ∈ D then b D else 0) :=
         Finset.sum_comm
     _ = ∑ x : G, (1 : ℤ) := Finset.sum_congr rfl fun x _ => hinner x
-    _ = Nat.card G := by simp [Nat.card_eq_fintype_card]
+    _ = Nat.card G := by simp

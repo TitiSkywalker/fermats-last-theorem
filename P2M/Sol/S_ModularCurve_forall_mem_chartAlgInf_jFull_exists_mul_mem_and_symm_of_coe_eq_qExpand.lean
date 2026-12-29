@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_ModularCurve_transcendental_jqN
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import Theorems.Thm_ModularCurve_coeff_coeff_swapBivar
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_mem_chartAlgInf_exists_one_add_mul_and_mul_mem
-import Theorems.Thm_Polynomial_exists_isIntegral_adjoin_inv_of_bivariate_eq_zero_of_monic_of_symm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X0
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_transcendental_jq
+public import Theorems.Thm_ModularCurve_transcendental_jqN
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+public import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
+public import Theorems.Thm_ModularCurve_coeff_coeff_swapBivar
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_forall_mem_chartAlgInf_exists_one_add_mul_and_mul_mem
+public import Theorems.Thm_Polynomial_exists_isIntegral_adjoin_inv_of_bivariate_eq_zero_of_monic_of_symm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_forall_mem_chartAlgInf_jFull_exists_mul_mem_and_symm_of_coe_eq_qExpand
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -110,7 +114,7 @@ theorem solution
     intro a ha h0
     apply one_add_inv_mul_aeval_ne_zero ha h
     have h1 := congrArg (fun z : ↥(modularFunctionFieldFull N) => (z : LaurentSeries ℚ)) h0
-    simp only [IntermediateField.coe_add, IntermediateField.coe_one, IntermediateField.coe_mul, IntermediateField.coe_inv,
+    simp only [IntermediateField.coe_add, IntermediateField.coe_mul, IntermediateField.coe_inv,
       hcoeaeval, ZeroMemClass.coe_zero] at h1
     exact h1
   have hJt : Transcendental ℚ (((IgusaScheme.jFull N)) : LaurentSeries ℚ) := ModularCurve.transcendental_jq

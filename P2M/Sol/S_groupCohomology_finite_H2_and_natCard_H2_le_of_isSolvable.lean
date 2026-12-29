@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_finite_H2_and_natCard_H2_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_finite_H2_and_natCard_H2_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finite_H2_and_natCard_H2_le_of_isSolvable
 
 set_option autoImplicit false

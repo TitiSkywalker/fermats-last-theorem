@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_binarySubst_adjugate_comp_smul
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_exists_sub_eq_const
-import Theorems.Thm_HeckeEis_IsEquivariantPrimitiveWith_cocycle_sub_cocycle_mem_coeffCoboundaries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_binarySubst_adjugate_comp_smul
+public import Theorems.Thm_HeckeEis_IsEichlerIntegral_exists_sub_eq_const
+public import Theorems.Thm_HeckeEis_IsEquivariantPrimitiveWith_cocycle_sub_cocycle_mem_coeffCoboundaries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
 
 set_option autoImplicit false
@@ -67,14 +72,14 @@ abbrev Mx (x : Gamma0 N) : Matrix (Fin 2) (Fin 2) ℤ := ((x : SL(2, ℤ)) : Mat
 
 omit [NeZero ℓ] in
 theorem Mx_mul (x y : Gamma0 N) : Mx N (x * y) = Mx N x * Mx N y := by
-  simp [Mx, Matrix.SpecialLinearGroup.coe_mul]
+  simp [Mx]
 
 omit [NeZero ℓ] in
 theorem Mx_mul_inv_self (x : Gamma0 N) : Mx N x * Mx N x⁻¹ = 1 := by
   rw [← Mx_mul, mul_inv_cancel]; simp [Mx]
 
 omit [NeZero ℓ] in
-theorem det_Mx (x : Gamma0 N) : (Mx N x).det = 1 := by simp [Mx]
+theorem det_Mx (x : Gamma0 N) : (Mx N x).det = 1 := by simp
 
 omit [NeZero ℓ] in
 
@@ -268,7 +273,7 @@ theorem det_uMat (ℓ : ℕ) (b : ℤ) : (uMat ℓ b).det = ℓ := by
 theorem T_zpow_mul_uMat (ℓ : ℕ) (c b : ℤ) :
     ((ModularGroup.T ^ c : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * uMat ℓ b = uMat ℓ (b + c * ℓ) := by
   rw [ModularGroup.coe_T_zpow, uMat, uMat]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 variable {N k}
 variable (f : ℍ → ℂ) (hf : ∀ γ ∈ Gamma0 N, f ∣[k] (γ : SL(2, ℤ)) = f)
@@ -349,7 +354,7 @@ theorem alphaMat_mul_Mx_gInf_inv :
     HeckeEis.alphaMat ℓ * Mx N (gInf N hℓ hℓN)⁻¹ = Mx N (gOne N hℓ hℓN) * alphaAdj ℓ := by
   rw [Mx_gInf_inv, HeckeEis.alphaMat, alphaAdj]
   change !![1, 0; 0, (ℓ : ℤ)] * _ = !![1, (bez N hℓ hℓN).2; -(N : ℤ), (bez N hℓ hℓN).1 * ℓ] * _
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 omit hℓ hℓN in
 theorem T_zpow_mem_Gamma0 (j : ℤ) : (ModularGroup.T ^ j : SL(2, ℤ)) ∈ Gamma0 N := by
@@ -364,7 +369,7 @@ theorem alphaMat_mul_Mx_gT_inv (ℓ : ℕ) (j : ℤ) :
     change (((ModularGroup.T ^ j)⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = _
     rw [_root_.zpow_neg]
   rw [this, ModularGroup.coe_T_zpow, HeckeEis.alphaMat, uMat]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 noncomputable def rep : Option (Fin ℓ) → Gamma0 N
   | none => gInf N hℓ hℓN
@@ -398,7 +403,7 @@ theorem exists_rep_inv_mul_mem (γ : Gamma0 N) :
   · refine ⟨none, ?_⟩
     rw [mem_heckeUpper_iff_cast, Mx_mul]
     rw [show rep N hℓ hℓN none = gInf N hℓ hℓN from rfl, Mx_gInf_inv, hγ]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hd]
+    simp [Matrix.mul_apply, hd]
   ·
     set jz : ZMod ℓ := (b : ZMod ℓ) * ((d : ℤ) : ZMod ℓ)⁻¹ with hjz
     refine ⟨some ⟨jz.val, ZMod.val_lt jz⟩, ?_⟩
@@ -410,7 +415,7 @@ theorem exists_rep_inv_mul_mem (γ : Gamma0 N) :
     rw [show rep N hℓ hℓN (some ⟨jz.val, ZMod.val_lt jz⟩) = gT N ((⟨jz.val, ZMod.val_lt jz⟩ : Fin ℓ) : ℤ) from rfl,
       hinv, ModularGroup.coe_T_zpow, hγ]
     simp only [Matrix.mul_apply, Fin.sum_univ_two]
-    simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, one_mul]
     push_cast
     rw [ZMod.natCast_zmod_val, hjz, neg_mul, mul_assoc, inv_mul_cancel₀ hd, mul_one, add_neg_cancel]
@@ -434,7 +439,7 @@ theorem rep_injective_mod (o o' : Option (Fin ℓ))
     change ((((!![(ℓ : ℤ), (bez N hℓ hℓN).2; -(N : ℤ), (bez N hℓ hℓN).1]
       * ((ModularGroup.T ^ ((j' : ℕ) : ℤ) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) 0 1 : ℤ) : ZMod ℓ)) = 0 at h
     rw [ModularGroup.coe_T_zpow] at h
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h
+    simp [Matrix.mul_apply] at h
     exact hv h
   · exfalso
     rw [show rep N hℓ hℓN none = gInf N hℓ hℓN from rfl,
@@ -450,7 +455,7 @@ theorem rep_injective_mod (o o' : Option (Fin ℓ))
       * ((ModularGroup.T ^ ((j' : ℕ) : ℤ) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) 0 1 : ℤ) : ZMod ℓ) = 0 at h
     rw [ModularGroup.coe_T_zpow, ModularGroup.coe_T_zpow] at h
     simp only [Matrix.mul_apply, Fin.sum_univ_two] at h
-    simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, one_mul, mul_one, Int.cast_add, Int.cast_neg, Int.cast_natCast] at h
 
     have h' : ((j' : ℕ) : ZMod ℓ) = ((j : ℕ) : ZMod ℓ) := by linear_combination h
@@ -500,7 +505,7 @@ theorem Ub_eq_Wz [NeZero ℓ] (b : ℤ) : Ub (ℓ := ℓ) k f b = Wz k f (b : ZM
   rw [ZMod.val_intCast, Int.emod_def]; ring
 
 theorem natCast_zmod_bijective [NeZero ℓ] : Function.Bijective (fun j : Fin ℓ => ((j : ℕ) : ZMod ℓ)) := by
-  refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨fun j j' h => ?_, by simp [ZMod.card]⟩
+  refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨fun j j' h => ?_, by simp⟩
   have hmod := (ZMod.natCast_eq_natCast_iff' _ _ _).mp h
   rw [Nat.mod_eq_of_lt j.2, Nat.mod_eq_of_lt j'.2] at hmod
   exact Fin.ext hmod

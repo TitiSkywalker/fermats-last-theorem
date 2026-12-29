@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Theorems.Thm_WLight_levelN_structure_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_isDomain_ring
 
 set_option autoImplicit false
@@ -19,7 +24,7 @@ theorem solution (M : ℕ) [NeZero M] : IsDomain (ModularCurve.LevelN.ring M) :=
 
   haveI : NoZeroDivisors (ModularCurve.LevelN.ring M) := ⟨fun {a b} h => by
     have h' := hdom (a : UpperHalfPlane → ℂ) (b : UpperHalfPlane → ℂ) a.2 b.2
-      (by simpa using congrArg Subtype.val h)
+      (congrArg Subtype.val h)
     rcases h' with ha | hb
     · left; exact Subtype.ext ha
     · right; exact Subtype.ext hb⟩

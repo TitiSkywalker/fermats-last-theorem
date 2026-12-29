@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +26,7 @@ def rootPowerSumThree (h : R[X]) : R :=
   h.rootESymm 1 ^ 3 - 3 * h.rootESymm 1 * h.rootESymm 2 + 3 * h.rootESymm 3
 
 @[simp] theorem rootESymm_zero_right (h : R[X]) : h.rootESymm 0 = h.leadingCoeff := by
-  simp only [rootESymm, zero_le, if_true, pow_zero, one_mul, Nat.sub_zero]
+  simp only [rootESymm, if_true, pow_zero, one_mul, Nat.sub_zero]
   rfl
 
 theorem rootESymm_of_lt {h : R[X]} {k : ℕ} (hk : h.natDegree < k) : h.rootESymm k = 0 := by
@@ -41,7 +47,7 @@ variable {S : Type*} [CommRing S] (f : R →+* S)
 
 theorem rootESymm_map {h : R[X]} (hh : f h.leadingCoeff ≠ 0) (k : ℕ) :
     (h.map f).rootESymm k = f (h.rootESymm k) := by
-  simp only [rootESymm, natDegree_map_of_leadingCoeff_ne_zero f hh, coeff_map]
+  simp only [rootESymm, natDegree_map_of_leadingCoeff_ne_zero f hh]
   split_ifs <;> simp
 
 theorem rootESymm_map_of_monic {h : R[X]} (hh : h.Monic) (k : ℕ) :

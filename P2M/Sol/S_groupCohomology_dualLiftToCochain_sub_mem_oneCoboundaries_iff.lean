@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TangentSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_dualLiftToCochain_sub_mem_oneCoboundaries_iff
 
 universe u
@@ -59,7 +65,7 @@ theorem solution
     refine ⟨(w : A[ε]).snd, funext fun g => ?_⟩
 
     have hw' : w = dualUnit (1 : Aˣ) ((w : A[ε]).snd) := by
-      have h3 := eq_dualUnit_of_fst_eq (w := w) (u := 1) (by simpa using hw)
+      have h3 := eq_dualUnit_of_fst_eq (w := w) (u := 1) (hw)
       simpa using h3
     have hkey : dualLiftToCochain ρ₀ ρ' g
         = dualLiftToCochain ρ₀ ρ g

@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
-import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_Polarisation_SchrodingerFrame_act_ofScalar_mul_lift_mul_dualLift_sigma
+module
+public import Definitions.Def_AlgebraicGeometry_ThetaGroupLaw
+public import Definitions.Def_AlgebraicGeometry_ThetaLevelGroup
+public import P2M.Sol.S_AlgebraicGeometry_Polarisation_SchrodingerFrame_act_ofScalar_mul_lift_mul_dualLift_sigma
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

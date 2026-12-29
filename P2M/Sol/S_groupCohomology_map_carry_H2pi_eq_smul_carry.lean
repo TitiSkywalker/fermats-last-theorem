@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_map_carry_H2pi_eq_smul_carry
 
 set_option autoImplicit false
@@ -147,7 +152,7 @@ theorem card_carries (n f : ℕ) (hn : 0 < n) :
   have hswap : (Finset.filter (fun b => n' ≤ hmap b + r') (Finset.range n')).image hmap
       = (Finset.image hmap (Finset.range n')).filter (fun k => n' ≤ k + r') := by
     ext k
-    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_range]
+    simp only [Finset.mem_image, Finset.mem_filter]
     constructor
     · rintro ⟨b, ⟨hb, hc⟩, rfl⟩; exact ⟨⟨b, hb, rfl⟩, hc⟩
     · rintro ⟨⟨b, hb, rfl⟩, hc⟩; exact ⟨b, ⟨hb, hc⟩, rfl⟩

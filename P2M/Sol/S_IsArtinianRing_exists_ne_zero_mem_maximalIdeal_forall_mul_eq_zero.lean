@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsArtinianRing_exists_ne_zero_mem_maximalIdeal_forall_mul_eq_zero
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
   obtain ⟨t, htm, ht0⟩ : ∃ t ∈ IsLocalRing.maximalIdeal B ^ m, t ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    exact hlt (eq_bot_iff.mpr fun x hx => (Submodule.mem_bot B).mpr (by simpa using hcon x hx))
+    exact hlt (eq_bot_iff.mpr fun x hx => (Submodule.mem_bot B).mpr (hcon x hx))
   have hm0 : m ≠ 0 := by
     intro h0
     rw [h0, zero_add] at hm

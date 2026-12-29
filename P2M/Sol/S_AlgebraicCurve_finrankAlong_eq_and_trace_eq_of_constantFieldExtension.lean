@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_finrankAlong_eq_and_trace_eq_of_constantFieldExtension
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem exists_finset_adjoin_eq_top
   have hset : ((insert x (Finset.univ.image b) : Finset F') : Set F') = {x} ∪ Set.range b := by
     ext y
     simp only [Finset.coe_insert, Finset.coe_image, Finset.coe_univ, Set.image_univ,
-      Set.mem_insert_iff, Set.mem_range, Set.singleton_union]
+      Set.mem_insert_iff, Set.singleton_union]
   rw [hset, ← IntermediateField.adjoin_adjoin_left]
   have htop : IntermediateField.adjoin Kx (Set.range b) = ⊤ := by
     rw [eq_top_iff]

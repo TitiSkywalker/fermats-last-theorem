@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
-import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
-import Theorems.Thm_orderOf_unitOfCoprime_pow_sub_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_ramification_inertia_Rw
+public import Theorems.Thm_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
+public import Theorems.Thm_orderOf_unitOfCoprime_pow_sub_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_finrank_adjoin_rootsOfUnity_padic_eq
 
 set_option autoImplicit false

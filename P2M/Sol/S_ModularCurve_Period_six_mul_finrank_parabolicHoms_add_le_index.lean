@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_CuspSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_CuspSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_Period_six_mul_finrank_parabolicHoms_add_le_index
 
 namespace W7S
@@ -26,7 +32,7 @@ theorem orbQ_apply_perm (x : X) : orbQ σ (σ x) = orbQ σ x := by
 
 theorem natCard_fixedBy_eq (τ : Equiv.Perm X) :
     Nat.card (MulAction.fixedBy X τ) = Nat.card {x // τ x = x} :=
-  Nat.card_congr (Equiv.subtypeEquivRight fun x => by simp [MulAction.mem_fixedBy])
+  Nat.card_congr (Equiv.subtypeEquivRight fun x => by simp)
 
 theorem natCard_fixedBy_one : Nat.card (MulAction.fixedBy X (1 : Equiv.Perm X)) = Nat.card X := by
   rw [natCard_fixedBy_eq]
@@ -190,7 +196,7 @@ theorem ker_orbFun_le (hconn : Connected σ₂ σ₃ K) :
     intro x₀
     have := LinearMap.congr_fun hab (fun x => if x = x₀ then 1 else 0)
     rw [orbFun_apply, LinearMap.zero_apply] at this
-    simpa [ite_mul, Finset.sum_ite_eq'] using this
+    simpa [ite_mul] using this
   have hinv2 : ∀ x, a (orbQ σ₂ (σ₂ x)) = a (orbQ σ₂ x) := fun x => by rw [orbQ_apply_perm]
   have hinv3 : ∀ x, a (orbQ σ₂ (σ₃ x)) = a (orbQ σ₂ x) := fun x => by
     have e1 := hpt x
@@ -207,11 +213,10 @@ theorem ker_orbFun_le (hconn : Connected σ₂ σ₃ K) :
   refine ⟨a (orbQ σ₂ x₀), ?_⟩
   ext y
   · obtain ⟨x, rfl⟩ := orbQ_surjective σ₂ y
-    simp [LinearMap.toSpanSingleton_apply, hconst x x₀]
+    simp [hconst x x₀]
   · obtain ⟨x, rfl⟩ := orbQ_surjective σ₃ y
     have := hpt x
-    simp only [LinearMap.toSpanSingleton_apply, Prod.smul_snd, Pi.smul_apply, smul_eq_mul,
-      mul_neg, mul_one]
+    simp only [LinearMap.toSpanSingleton_apply, Prod.smul_snd, Pi.smul_apply, mul_neg, mul_one]
     have hc : a (orbQ σ₂ x₀) = a (orbQ σ₂ x) := hconst x₀ x
     rw [hc]; linear_combination (-1 : K) * this
 
@@ -285,7 +290,7 @@ theorem ST_inv_mul_ST_inv : (S * T : SL(2, ℤ))⁻¹ * (S * T)⁻¹ = S * T * (
       = (S * T) * ((S * T) * (S * T) * (S * T))⁻¹ := by group
     _ = S * T * (-1) := by rw [ST_cube]; simp
 
-theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by simp [Gamma0_mem]
+theorem neg_one_mem_Gamma0 (N : ℕ) : (-1 : SL(2, ℤ)) ∈ Gamma0 N := by simp
 
 variable (Γ : Subgroup SL(2, ℤ)) {K : Type*} [Field K]
 
@@ -450,7 +455,7 @@ theorem nX_add (φ ψ : Additive (Gamma0 N) →+ K) (c d : CuspSpace N → K) (x
 theorem nX_smul (r : K) (φ : Additive (Gamma0 N) →+ K) (c : CuspSpace N → K)
     (x : SL(2, ℤ) ⧸ Gamma0 N) :
     nX N (r • φ) (r • c) x = r * nX N φ c x := by
-  simp only [nX, nSL, Ppot, Gpot, Phi_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [nX, nSL, Ppot, Gpot, Phi_smul, Pi.smul_apply]
   ring
 
 variable (N)

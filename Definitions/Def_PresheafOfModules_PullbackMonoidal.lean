@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -112,7 +118,7 @@ lemma isIso_app_of_isColimit {𝒜 : Type*} [Category 𝒜] {ℬ : Type*} [Categ
   · apply hc₁.hom_ext
     intro j
     have := hc₂.fac s j
-    dsimp [s] at this ⊢
+    dsimp at this ⊢
     rw [Category.comp_id, τ.naturality_assoc, this, IsIso.hom_inv_id_assoc]
   · apply hc₂.hom_ext
     intro j
@@ -130,7 +136,7 @@ local notation "R'" => R ⋙ forget₂ CommRingCat RingCat
 
 lemma freeObj_map_freeMk (T : Cᵒᵖ ⥤ Type u) {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : T.obj X) :
     (freeObj (R := R') T).map f (ModuleCat.freeMk x) = ModuleCat.freeMk (T.map f x) := by
-  simp [freeObj, ModuleCat.freeDesc_apply]
+  simp [freeObj]
 
 noncomputable def freeεIso :
     𝟙_ (PresheafOfModules.{u} R') ≅ (free R').obj (𝟙_ (Cᵒᵖ ⥤ Type u)) :=
@@ -414,8 +420,7 @@ lemma keyR (U V : C) :
   change ModuleCat.freeMk ((F.map (𝟙 (U ⨯ V)) ≫ (PreservesLimitPair.iso F U V).hom) ≫ prod.fst)
       ⊗ₜ[R.obj (op (F.obj (U ⨯ V)))]
     ModuleCat.freeMk ((F.map (𝟙 (U ⨯ V)) ≫ (PreservesLimitPair.iso F U V).hom) ≫ prod.snd) = _
-  simp only [CategoryTheory.Functor.map_id, Category.id_comp, Category.assoc,
-    PreservesLimitPair.iso_hom, prodComparison_fst, prodComparison_snd]
+  simp only [CategoryTheory.Functor.map_id, Category.id_comp, PreservesLimitPair.iso_hom, prodComparison_fst, prodComparison_snd]
 
 lemma key_δ (U V : C) :
     (j (S := S) U V).inv ≫ ((u₂ F φ U ⊗ₘ u₂ F φ V) ≫

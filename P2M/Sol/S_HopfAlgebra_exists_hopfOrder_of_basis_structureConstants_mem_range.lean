@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Basis_tensorProduct_tensorProduct_linearIndependent_restrictScalars
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Basis_tensorProduct_tensorProduct_linearIndependent_restrictScalars
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_hopfOrder_of_basis_structureConstants_mem_range
 
 open scoped TensorProduct
@@ -59,10 +64,10 @@ theorem solution
       · rintro _ ⟨j, rfl⟩; exact hmem_mul i j
       · simpa using Submodule.zero_mem _
       · intro a c _ _ ha hc; simpa [mul_add] using Submodule.add_mem _ ha hc
-      · intro r a _ ha; simpa [mul_smul_comm] using Submodule.smul_mem _ r ha
+      · intro r a _ ha; simpa using Submodule.smul_mem _ r ha
     · intro y _; simpa using Submodule.zero_mem _
     · intro a c _ _ ha hc y hy; simpa [add_mul] using Submodule.add_mem _ (ha y hy) (hc y hy)
-    · intro r a _ ha y hy; simpa [smul_mul_assoc] using Submodule.smul_mem _ r (ha y hy)
+    · intro r a _ ha y hy; simpa using Submodule.smul_mem _ r (ha y hy)
   let Hsub : Subalgebra R A :=
     { carrier := Submodule.span R (Set.range b)
       mul_mem' := fun {x y} hx hy => hspan_mul x hx y hy
@@ -113,8 +118,8 @@ theorem solution
     (LinearMap.mk₂ R (fun h h' => (ι h) ⊗ₜ[K] (ι h'))
       (fun h₁ h₂ h' => by simp [map_add, TensorProduct.add_tmul])
       (fun r h h' => by simp [map_smul, TensorProduct.smul_tmul'])
-      (fun h h'₁ h'₂ => by simp [map_add, TensorProduct.tmul_add])
-      (fun r h h' => by simp [map_smul, TensorProduct.tmul_smul]))
+      (fun h h'₁ h'₂ => by simp [TensorProduct.tmul_add])
+      (fun r h h' => by simp [map_smul]))
   have hι₂_tmul : ∀ h h', ι₂ (h ⊗ₜ[R] h') = (ι h) ⊗ₜ[K] (ι h') := fun h h' => by
     simp [ι₂, TensorProduct.lift.tmul]
   have hι₂_inj : Function.Injective ι₂ := by
@@ -146,7 +151,7 @@ theorem solution
       induction y using TensorProduct.induction_on with
       | zero => simp
       | tmul a' c' =>
-        simp [hι₂_tmul, Algebra.TensorProduct.tmul_mul_tmul, map_mul]
+        simp [hι₂_tmul, Algebra.TensorProduct.tmul_mul_tmul]
       | add u v hu hv => simp only [mul_add, map_add, hu, hv]
     | add u v hu hv => simp only [add_mul, map_add, hu, hv]
   have hι₂_one : ι₂ 1 = 1 := by
@@ -166,7 +171,7 @@ theorem solution
     intro i
     simp only [LinearMap.comp_apply, comulH, Module.Basis.constr_basis,
                LinearMap.restrictScalars_apply, AlgHom.toLinearMap_apply]
-    simp only [map_sum, map_smul, hι₂_tmul, hι_bH, hbHbasis_apply]
+    simp only [map_sum, hι₂_tmul, hι_bH, hbHbasis_apply]
     conv_rhs => rw [show Coalgebra.comul (R := K) (b i)
           = ∑ jk, ((b.tensorProduct b).repr (Coalgebra.comul (b i)) jk) •
               ((b.tensorProduct b) jk) from ((b.tensorProduct b).sum_repr _).symm]
@@ -180,8 +185,8 @@ theorem solution
       fun x => congrFun (congrArg DFunLike.coe h) x
     apply bHbasis.ext; intro i
     simp only [LinearMap.comp_apply, counitH, Module.Basis.constr_basis,
-               LinearMap.restrictScalars_apply, AlgHom.toLinearMap_apply, Algebra.linearMap_apply]
-    simp only [hbHbasis_apply, hι_bH]
+               AlgHom.toLinearMap_apply, Algebra.linearMap_apply]
+    simp only [hbHbasis_apply]
     exact Classical.choose_spec (hcounit i)
   have key_anti : ∀ h, ι (antipodeH h) = HopfAlgebra.antipode K (ι h) := by
     suffices h : ι.toLinearMap ∘ₗ antipodeH
@@ -189,7 +194,7 @@ theorem solution
       fun x => congrFun (congrArg DFunLike.coe h) x
     apply bHbasis.ext; intro i
     simp only [LinearMap.comp_apply, antipodeH, Module.Basis.constr_basis,
-               AlgHom.toLinearMap_apply, LinearMap.restrictScalars_apply]
+               AlgHom.toLinearMap_apply]
     simp only [hbHbasis_apply, hι_bH]
     rfl
 
@@ -219,25 +224,25 @@ theorem solution
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul a c => simp [TensorProduct.comm_tmul, hι₂_tmul]
+    | tmul a c => simp [hι₂_tmul]
     | add u v hu hv => simp only [map_add, hu, hv]
 
   have hι_mul : ∀ z : H ⊗[R] H, ι ((LinearMap.mul' R H) z) = (LinearMap.mul' K A) (ι₂ z) := by
     intro z; induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul h h' => simp [LinearMap.mul'_apply, hι₂_tmul, map_mul]
+    | tmul h h' => simp [hι₂_tmul, map_mul]
     | add u v hu hv => simp only [map_add, hu, hv]
   have hι₂_anti_rTensor : ∀ z, ι₂ ((antipodeH.rTensor H) z)
       = ((HopfAlgebra.antipode K (A := A)).rTensor A) (ι₂ z) := by
     intro z; induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul h h' => simp [LinearMap.rTensor_tmul, hι₂_tmul, key_anti]
+    | tmul h h' => simp [hι₂_tmul, key_anti]
     | add u v hu hv => simp only [map_add, hu, hv]
   have hι₂_anti_lTensor : ∀ z, ι₂ ((antipodeH.lTensor H) z)
       = ((HopfAlgebra.antipode K (A := A)).lTensor A) (ι₂ z) := by
     intro z; induction z using TensorProduct.induction_on with
     | zero => simp
-    | tmul h h' => simp [LinearMap.lTensor_tmul, hι₂_tmul, key_anti]
+    | tmul h h' => simp [hι₂_tmul, key_anti]
     | add u v hu hv => simp only [map_add, hu, hv]
 
   letI : HopfAlgebra R H := {
@@ -347,7 +352,7 @@ theorem solution
       have hax := congrFun (congrArg DFunLike.coe
         (Coalgebra.lTensor_counit_comp_comul (R := K) (A := A))) (ι x)
       simp only [LinearMap.comp_apply] at hax
-      rw [hax]; simp [LinearMap.flip_apply, TensorProduct.mk_apply, TensorProduct.rid_tmul]
+      rw [hax]; simp [LinearMap.flip_apply, TensorProduct.rid_tmul]
     counit_one := by
       apply hinj
       rw [key_counit, map_one ι, map_one (algebraMap R K)]

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_DeligneSerre_eq_of_finite_eulerProduct_functionalEquation_of_norm_coeff_two_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_DeligneSerre_eq_of_finite_eulerProduct_functionalEquation_of_norm_coeff_two_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_eq_of_eulerProduct_completedLSeries_functionalEquation
 
 set_option autoImplicit false
@@ -24,8 +29,7 @@ variable {S R}
 
 theorem corr_one (h0 : ∀ p ∈ S, (R p).coeff 0 = 1) : corr S R 1 = 1 := by
   simp only [corr, ne_eq, one_ne_zero, not_false_eq_true, Nat.primeFactors_one,
-    Finset.empty_subset, and_self, ↓reduceIte, Nat.factorization_one, Finsupp.coe_zero,
-    Pi.zero_apply]
+    Finset.empty_subset, and_self, ↓reduceIte, Nat.factorization_one, Finsupp.coe_zero]
   exact Finset.prod_eq_one fun p hp => h0 p hp
 
 theorem corr_of_not_subset {n : ℕ} (h : ¬ n.primeFactors ⊆ S) : corr S R n = 0 := by
@@ -406,7 +410,7 @@ theorem conj_LSeries_ofReal (f : ℕ → ℂ) (s : ℝ) :
   rw [LSeries, LSeries, Complex.conj_tsum]
   refine tsum_congr fun n => ?_
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [LSeries.term_zero]
+  · simp
   rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn, map_div₀]
   congr 1
   have : ((n : ℂ)) = ((n : ℝ) : ℂ) := by norm_cast
@@ -427,7 +431,7 @@ theorem LSeriesSummable_conj {f : ℕ → ℂ} {s : ℝ} (h : LSeriesSummable f 
   rw [← summable_norm_iff] at h ⊢
   refine h.congr fun n => ?_
   rcases eq_or_ne n 0 with rfl | hn
-  · simp [LSeries.term_zero]
+  · simp
   rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn, norm_div, norm_div, RCLike.norm_conj]
 
 theorem exists_LSeries_ne_zero {f : ℕ → ℂ} (h1 : f 1 = 1) {s₀ : ℝ} (hs : LSeriesSummable f s₀) :
@@ -477,7 +481,7 @@ theorem sqrt_cpow_sq (M : ℕ) (s : ℂ) :
   rcases Nat.eq_zero_or_pos M with rfl | hM
   · rcases eq_or_ne s 0 with rfl | hs
     · simp
-    · simp [Real.sqrt_zero, Complex.zero_cpow hs]
+    · simp [Complex.zero_cpow hs]
   have hM' : (0 : ℝ) < M := by exact_mod_cast hM
   have hsq : (0 : ℝ) < Real.sqrt M := Real.sqrt_pos.mpr hM'
   rw [← Complex.cpow_nat_mul, Complex.cpow_def_of_ne_zero (by exact_mod_cast hsq.ne'),
@@ -593,7 +597,7 @@ theorem solution
     obtain ⟨-, -, ha1, -⟩ := hΛa s hs
     obtain ⟨-, -, hb1, -⟩ := hΛb s hs
     have h := hL s hs
-    simp only [hE₁, hE₂, hCa, hCb]
+    simp only [hE₁, hE₂, hCa]
     rw [ha1, hb1]
     calc Λa₂ ↑s * (((Real.sqrt Ma : ℝ) : ℂ) ^ (s : ℂ) * G s * LSeries a s) *
           ((Real.sqrt Mb : ℝ) : ℂ) ^ (s : ℂ) * eulerProd S P s * Λb₂ s
@@ -611,7 +615,7 @@ theorem solution
     obtain ⟨-, -, -, ha1⟩ := hΛa s hs
     obtain ⟨-, -, -, hb1⟩ := hΛb s hs
     have h := hLc s hs
-    simp only [hE₁', hE₂', hCa, hCb]
+    simp only [hE₁', hE₂', hCa]
     rw [ha1, hb1]
     calc Λa₂' ↑s * (((Real.sqrt Ma : ℝ) : ℂ) ^ (s : ℂ) * G s *
             LSeries (fun m => starRingEnd ℂ (a m)) s) *

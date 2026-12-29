@@ -1,111 +1,81 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_exists_one_sub_mul_integral_smoothWeylIntegrand_eq_sum
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_adeleRing_pureTensor_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_pow_mul_conj_pow_mul_one_add_norm_sq_cpow_neg
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_smoothWeylIntegrand_adicCompletion
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_sub_I_div_sqrt_one_add_sq_zpow_mul_cpow_neg_eq_GammaReal
-import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion
-import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family_of_type_parity
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_AutomorphicForm_archIntertwiningReal_eq_prod_div_and_norm_eq_one_and_norm_deriv_le_of_re_eq_zero
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_archIntertwiningComplex_le_and_norm_deriv_le_of_re_eq_zero
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_family_eq_of_isInducedSection
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
-import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
-import Theorems.Thm_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable
-import Theorems.Thm_LanglandsTunnell_ArchPlace_forall_continuous_exists_eq_realCharFun_and_forall_continuous_exists_eq_complexCharFun
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
-import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
-import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.FDeriv.Pow
-import Mathlib.Topology.Order.Compact
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Algebra.Module.Equiv.Basic
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.Topology.Algebra.ClopenNhdofOne
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.Topology.Baire.Lemmas
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.Analysis.Meromorphic.IsolatedZeros
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Analysis.Convex.PathConnected
-import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family_of_restrict_eq
-import Theorems.Thm_AutomorphicForm_exists_basis_forall_flat_isInducedSection_family_eq_sum_and_norm_sq_le_lintegral_of_principalLevel_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_exists_forall_abs_weight_le_of_isInducedSection_ne_zero_archCutSubmodule
-import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_eulerProduct_and_eq_prod_Gamma_mul_of_archLocalChar_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_exists_one_sub_mul_integral_smoothWeylIntegrand_eq_sum
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_adeleRing_pureTensor_prod_mul_finprod_unramifiedWeylIntegrand_mul_tprod
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_pow_mul_conj_pow_mul_one_add_norm_sq_cpow_neg
+public import Theorems.Thm_AutomorphicForm_LocalIntertwining_integral_sub_I_div_sqrt_one_add_sq_zpow_mul_cpow_neg_eq_GammaReal
+public import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family_of_type_parity
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_AutomorphicForm_archIntertwiningReal_eq_prod_div_and_norm_eq_one_and_norm_deriv_le_of_re_eq_zero
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_archIntertwiningComplex_le_and_norm_deriv_le_of_re_eq_zero
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Theorems.Thm_AutomorphicForm_exists_flat_isInducedSection_family_eq_of_isInducedSection
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Theorems.Thm_Complex_exists_forall_norm_Gamma_le_mul_exp_and_exp_le_mul_norm_Gamma_of_re_mem_Icc_of_one_le_abs_im
+public import Theorems.Thm_EisensteinGeneral_Factorization_integrable_finprod_and_inv_measure_mul_integral_eq_tprod
+public import Theorems.Thm_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable
+public import Theorems.Thm_LanglandsTunnell_ArchPlace_forall_continuous_exists_eq_realCharFun_and_forall_continuous_exists_eq_complexCharFun
+public import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
+public import Theorems.Thm_NumberField_TateGlobal_continuous_localChar
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+public import Theorems.Thm_NumberField_summable_heightOneSpectrum_absNorm_rpow_neg_of_one_lt
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Algebra.Module.Equiv.Basic
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.Topology.Algebra.ClopenNhdofOne
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.Baire.Lemmas
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.Analysis.Meromorphic.IsolatedZeros
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Analysis.Convex.PathConnected
+public import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family_of_restrict_eq
+public import Theorems.Thm_AutomorphicForm_exists_basis_forall_flat_isInducedSection_family_eq_sum_and_norm_sq_le_lintegral_of_principalLevel_archCutSubmodule
+public import Theorems.Thm_NumberField_TateGlobal_exists_differentiable_eq_eulerProduct_and_eq_prod_Gamma_mul_of_archLocalChar_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_lintegral_norm_sq_deriv_normalizedIntertwining_axis_le_of_completedL_mul_weylIntertwiningIntegral_eq_of_flat
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent AutomorphicForm.fnTwist_zero AutomorphicForm.fnTwist_apply AutomorphicForm.ArchDirComplex.iH.sizeOf_spec AutomorphicForm.ArchDirComplex.H.sizeOf_spec AutomorphicForm.ArchDirComplex.Fm.sizeOf_spec AutomorphicForm.ArchDirComplex.iFm.sizeOf_spec AutomorphicForm.ArchDirComplex.iE.sizeOf_spec AutomorphicForm.ArchDirComplex.E.sizeOf_spec AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec AutomorphicForm.CuspidalConstituent.rightRegular_apply UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec
@@ -376,7 +346,7 @@ set_option autoImplicit false
 namespace ArchIntertwiningAtom
 
 private theorem one_add_abs_add_le (a b : ℝ) : 1 + |a + b| ≤ (1 + |a|) * (1 + |b|) := by
-  nlinarith [abs_add_le a b, abs_nonneg a, abs_nonneg b, mul_nonneg (abs_nonneg a) (abs_nonneg b)]
+  linarith [abs_add_le a b, abs_nonneg a, abs_nonneg b, mul_nonneg (abs_nonneg a) (abs_nonneg b)]
 
 private theorem one_le_abs_im_add (s c : ℂ) (h : 1 + |c.im| ≤ |s.im|) : 1 ≤ |(s + c).im| := by
   rw [Complex.add_im]
@@ -476,7 +446,7 @@ private theorem exists_norm_Gamma_add_div_Gamma_add_le (c d : ℂ) (σ₁ σ₂ 
         ≤ ((1 + |s.im|) * (1 + |c.im|)) ^ N₀ * ((1 + |s.im|) * (1 + |d.im|)) ^ N₀ :=
           mul_le_mul hPc hPd (by positivity) (by positivity)
       _ = ((1 + |c.im|) * (1 + |d.im|)) ^ N₀ * (1 + |s.im|) ^ (N₀ + N₀) := by
-          simp only [mul_pow, pow_add]; ring
+          simp only [mul_pow]; ring
   rw [norm_div, div_le_iff₀ hΓd]
   calc ‖Complex.Gamma (s + c)‖
       ≤ A₀ * (1 + |(s + c).im|) ^ N₀ * Real.exp (-(Real.pi / 2) * |(s + c).im|) := hup
@@ -633,7 +603,7 @@ private theorem two_mul_add_tail (s c : ℂ) (h : 1 + |c.im| ≤ |s.im|) :
   rw [him, abs_mul, abs_two]
   constructor
   · linarith
-  · nlinarith [abs_nonneg s.im, abs_nonneg c.im, mul_nonneg (abs_nonneg c.im) (abs_nonneg s.im)]
+  · linarith [abs_nonneg s.im, abs_nonneg c.im, mul_nonneg (abs_nonneg c.im) (abs_nonneg s.im)]
 
 private theorem realPlace (k : ℤ) (c : ℂ) (σ₁ σ₂ : ℝ) :
     (∀ s : ℂ, 0 < (s + c).re →
@@ -2587,7 +2557,7 @@ private theorem normalisedNormIntegral_sub_one_nonneg_and_le (χv : (v.adicCompl
       rw [show (-(2 * (s.re : ℂ))) = ((-(2 * s.re) : ℝ) : ℂ) by push_cast; ring, hcast]
       push_cast
       ring
-    simp only [MonoidHom.one_apply, Units.val_one] at h1 h3 h4
+    simp only [MonoidHom.one_apply] at h1 h3 h4
     rw [h3, h4] at h1
     exact_mod_cast h1
 
@@ -2787,7 +2757,7 @@ private theorem exists_finiteDimensional_forall_comp_mul_right_mem (W : Submodul
       ((b i : W) : K → 𝕜) (x * k) = ∑ j, a i j x * ((b j : W) : K → 𝕜) k := by
     intro i x k
     have h := congrArg (fun g : W => (g : K → 𝕜) k) (b.sum_repr (lt i x))
-    simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
     exact h.symm
   have hb : ∀ (i : Fin (Module.finrank 𝕜 W)) (k : K), (fun x : K => ((b i : W) : K → 𝕜) (x * k)) ∈
       Submodule.span 𝕜 (Set.range fun ij : Fin (Module.finrank 𝕜 W) × Fin (Module.finrank 𝕜 W) => a ij.1 ij.2) := by
@@ -2803,7 +2773,7 @@ private theorem exists_finiteDimensional_forall_comp_mul_right_mem (W : Submodul
       ∑ i, b.repr ⟨f, hf⟩ i • (fun x : K => ((b i : W) : K → 𝕜) (x * k)) := by
     funext x
     have h := congrArg (fun g : W => (g : K → 𝕜) (x * k)) (b.sum_repr ⟨f, hf⟩)
-    simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Submodule.coe_sum, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at h
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact h.symm
   rw [hfeq]
@@ -2952,7 +2922,7 @@ private theorem exists_finset_forall_comp_mul_mem_span (K : Subgroup G) (W : Sub
   have hexp : (fun x : G => f (x * k)) = ∑ l, (((b l : W) : ↥K → 𝕜) ⟨k, hk⟩) • ψ l := by
     funext x
     have h := congrArg (fun g : W => (g : ↥K → 𝕜) ⟨k, hk⟩) (b.sum_repr (slice x))
-    simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul] at h
+    simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, smul_eq_mul] at h
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact h.symm.trans (Finset.sum_congr rfl fun l _ => mul_comm _ _)
   rw [hexp]
@@ -3820,7 +3790,7 @@ private theorem _root_.UniformCompactExpansion.exists_expansion (φ : ℂ → Ad
   ·
     set f : V₀ := ⟨gen (s, ⟨k, hk⟩), hgenmem _⟩ with hf
     have h1 := congrArg (fun v : V₀ => (v : adelicMaximalCompact F → ℂ) ⟨k', hk'⟩) (bas.sum_repr f)
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hbas,
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, smul_eq_mul, hbas,
       hf, hgen] at h1
     have h3 : ∀ x : B, ((Module.Basis.span hBli x : V₀) : adelicMaximalCompact F → ℂ) = gen (par x) := by
       intro x
@@ -4134,7 +4104,7 @@ private theorem exists_pureTensor_decomposition (F : Type) [Field F] [NumberFiel
           simp
         · have h' : ((abm j w).1 : ℝ) + ((abm j w).2.1 : ℝ) ≤ ((abm j w).2.2 : ℝ) := by
             exact_mod_cast habm j w
-          simp only [Complex.add_re, Complex.div_ofNat_re, Complex.natCast_re, huc, zero_add]
+          simp only [Complex.add_re, Complex.div_ofNat_re, Complex.natCast_re, huc]
           linarith
       ·
         intro j v
@@ -4182,7 +4152,7 @@ private theorem exists_pureTensor_decomposition (F : Type) [Field F] [NumberFiel
         exact InducedFamilyExpansion.pureTensor_eq_of_subset T T subset_rfl _ _ _ _ s
           (fun v hv => by simp only [if_pos hv]) (fun v hv hv' => (hv' hv).elim) x
     ·
-      simp only [not_exists, ne_eq, not_not] at hne
+      simp only [not_exists, not_not] at hne
       refine ⟨∅, 0, fun j => j.elim0, fun j => j.elim0, fun j => j.elim0, fun j => j.elim0, fun j => j.elim0,
         fun j => j.elim0, fun j => j.elim0, 1, fun j => j.elim0, le_rfl, fun j => j.elim0, fun j => j.elim0,
         fun j => j.elim0, fun j => j.elim0, fun j => j.elim0, ?_, fun j => j.elim0, fun j => j.elim0,
@@ -4306,9 +4276,9 @@ private theorem glBox_mem_nhds_one (A : Fin 2 → Fin 2 → Set R)
     (hA : ∀ i j, A i j ∈ 𝓝 ((1 : Matrix (Fin 2) (Fin 2) R) i j)) :
     {g : GL (Fin 2) R | ∀ i j, g.val i j ∈ A i j ∧ (g⁻¹).val i j ∈ A i j} ∈ 𝓝 (1 : GL (Fin 2) R) := by
   have hval : ∀ i j, ∀ᶠ g : GL (Fin 2) R in 𝓝 1, g.val i j ∈ A i j := fun i j =>
-    (Units.continuous_val.matrix_elem i j).continuousAt.preimage_mem_nhds (by simpa using hA i j)
+    (Units.continuous_val.matrix_elem i j).continuousAt.preimage_mem_nhds (hA i j)
   have hinv : ∀ i j, ∀ᶠ g : GL (Fin 2) R in 𝓝 1, (g⁻¹).val i j ∈ A i j := fun i j =>
-    (Units.continuous_coe_inv.matrix_elem i j).continuousAt.preimage_mem_nhds (by simpa using hA i j)
+    (Units.continuous_coe_inv.matrix_elem i j).continuousAt.preimage_mem_nhds (hA i j)
   exact eventually_all.2 fun i => eventually_all.2 fun j => (hval i j).and (hinv i j)
 
 end Generic
@@ -5721,7 +5691,7 @@ theorem differentiableOn_cplxNorm (a b m M : ℕ) (u : ℂ) (hu : u.re = 0)
       refine DifferentiableAt.mul (DifferentiableAt.mul ?_ ?_) ?_
       · exact (((differentiable_id.const_mul 2).add_const u).add_const _).differentiableAt
       · have hne : ∀ n : ℕ, 2 * s + u + (m : ℂ) / 2 - (b : ℂ) ≠ -(n : ℂ) :=
-          ne_neg_nat_of_re_pos _ (by simp [hu]; linarith)
+          ne_neg_nat_of_re_pos _ (by simp; linarith)
         exact (Complex.differentiableAt_Gamma _ hne).comp s
           ((((differentiable_id.const_mul 2).add_const u).add_const _).sub_const _).differentiableAt
       · exact (Complex.differentiable_one_div_Gamma.comp
@@ -5994,7 +5964,7 @@ private theorem _root_.UniformCompactExpansionK.exists_expansion (b : AdelicGL2 
   ·
     set f : V₀ := ⟨gen ⟨k, hk⟩, hgenmem _⟩ with hf
     have h1 := congrArg (fun v : V₀ => (v : adelicMaximalCompact F → ℂ) ⟨k', hk'⟩) (bas.sum_repr f)
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hbas,
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, smul_eq_mul, hbas,
       hf, hgen] at h1
     have h3 : ∀ x : B, ((Module.Basis.span hBli x : V₀) : adelicMaximalCompact F → ℂ) = gen (par x) := by
       intro x
@@ -6240,7 +6210,7 @@ private theorem chart_decomposition (F : Type) [Field F] [NumberField F] [Decida
       simp
     · have h' : ((abm i j w).1 : ℝ) + ((abm i j w).2.1 : ℝ) ≤ ((abm i j w).2.2 : ℝ) := by
         exact_mod_cast habm i j w
-      simp only [Complex.add_re, Complex.div_ofNat_re, Complex.natCast_re, huc, zero_add]
+      simp only [Complex.add_re, Complex.div_ofNat_re, Complex.natCast_re, huc]
       linarith
   ·
     intro i j v _
@@ -8048,7 +8018,7 @@ theorem continuous_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleR
     (hν : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z : ℂˣ) : ℂ)) :
     Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => (((μ * ν⁻¹) z : ℂˣ) : ℂ) := by
   have : (fun z : (AdeleRing (𝓞 K) K)ˣ => (((μ * ν⁻¹) z : ℂˣ) : ℂ)) = fun z => ((μ z : ℂˣ) : ℂ) * (((ν z : ℂˣ) : ℂ))⁻¹ := by
-    funext z; simp [Units.val_inv_eq_inv_val]
+    funext z; simp
   rw [this]
   exact hμ.mul (hν.inv₀ fun z => Units.ne_zero _)
 
@@ -8109,7 +8079,7 @@ theorem gammaFactor_ne_zero {K : Type} [Field K] [NumberField K] (τ : InfiniteP
       have h2 : (0 : ℝ) ≤ ((((m v).natAbs : ℕ) : ℂ) / 2).re := by
         rw [Complex.div_ofNat_re, Complex.natCast_re]; positivity
       simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im] at h2 ⊢
-      nlinarith
+      linarith
     rw [Complex.Gammaℂ_def]
     refine mul_ne_zero (mul_ne_zero two_ne_zero ?_) (Complex.Gamma_ne_zero_of_re_pos hre)
     rw [Ne, Complex.cpow_eq_zero_iff, not_and_or]
@@ -8574,12 +8544,12 @@ theorem solution
       intro i s
       by_cases hai : a i = 0
       · simp only [hφ', hai, if_true]; exact isInducedSection_zero _ _
-      · simp only [hφ', hai, if_false]; exact (hφ i hai).1 s
+      · simp only [hφ', hai]; exact (hφ i hai).1 s
     have hφ'c : ∀ i s, Continuous (φ' i s) := by
       intro i s
       by_cases hai : a i = 0
-      · simp only [hφ', hai, if_true]; exact continuous_const
-      · simp only [hφ', hai, if_false]; exact (hφ i hai).2.2.2.1.comp (Continuous.prodMk_right s)
+      · simp only [hφ', hai]; exact continuous_const
+      · simp only [hφ', hai]; exact (hφ i hai).2.2.2.1.comp (Continuous.prodMk_right s)
 
     have hcore : ∀ s : ℂ, 1 / 2 < s.re →
         γ (2 * s) * P (2 * s) * R s k = γ (2 * s + 1) * P (2 * s + 1) *
@@ -8645,14 +8615,14 @@ theorem solution
     have hUo : IsOpen U := isOpen_lt continuous_const Complex.continuous_re
     have hUpre : IsPreconnected U := (convex_halfSpace_re_gt _).isPreconnected
     have hRan' : AnalyticOnNhd ℂ (fun s => R s k) U :=
-      (hRan k).mono fun s hs' => by simp only [hU, Set.mem_setOf_eq] at hs' ⊢; exact lt_of_le_of_lt (by simp) hs'
+      (hRan k).mono fun s hs' => by simp only [Set.mem_setOf_eq] at hs' ⊢; exact lt_of_le_of_lt (by simp) hs'
     have hSan : AnalyticOnNhd ℂ (fun s => ∑ i, a i * (if a i = 0 then 0 else Ri i s (k : AdelicGL2 (𝓞 K) K))) U := by
       refine Finset.analyticOnNhd_fun_sum Finset.univ fun i _ => ?_
       by_cases hai : a i = 0
-      · simp only [hai, if_true, mul_zero]; exact analyticOnNhd_const
-      · simp only [hai, if_false]
+      · simp only [hai, if_true]; exact analyticOnNhd_const
+      · simp only [hai]
         exact analyticOnNhd_const.mul ((hRi_an i hai k k.2).mono fun s hs' => by
-          simp only [hU, Set.mem_setOf_eq] at hs' ⊢
+          simp only [Set.mem_setOf_eq] at hs' ⊢
           exact lt_of_le_of_lt (by simp) hs')
     have hdiff : AnalyticOnNhd ℂ (fun s => R s k - ∑ i, a i * (if a i = 0 then 0 else Ri i s (k : AdelicGL2 (𝓞 K) K))) U :=
       hRan'.sub hSan
@@ -8673,7 +8643,7 @@ theorem solution
     intro k
     have hUo : IsOpen {s : ℂ | -(min δ (1 / 4)) < s.re} := isOpen_lt continuous_const Complex.continuous_re
     have htI : ((t : ℂ) * Complex.I) ∈ {s : ℂ | -(min δ (1 / 4)) < s.re} := by
-      simp only [Set.mem_setOf_eq, Complex.mul_re, Complex.ofReal_re, Complex.I_re, Complex.ofReal_im, Complex.I_im,
+      simp only [Set.mem_setOf_eq, Complex.mul_re, Complex.I_re, Complex.ofReal_im, Complex.I_im,
         mul_zero, zero_mul, sub_zero]
       have : 0 < min δ (1 / 4) := lt_min hδ (by norm_num)
       linarith
@@ -8688,7 +8658,7 @@ theorem solution
           (1 + C_V) * Bnd i := by
       intro i
       by_cases hai : a i = 0
-      · simp only [hai, if_true, mul_zero]
+      · simp only [hai, if_true]
         refine ⟨differentiableAt_const _, ?_⟩
         rw [deriv_const, norm_zero]
         exact mul_nonneg (by linarith) (hBnd0 i)

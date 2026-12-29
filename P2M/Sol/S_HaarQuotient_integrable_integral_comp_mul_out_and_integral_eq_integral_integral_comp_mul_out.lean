@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
 
 set_option autoImplicit false
@@ -170,14 +175,14 @@ theorem solution
   have hJi := integrable_fibre_integral μ H hH μH _ him himi
   have hfib := ae_integrable_fibre μ H hH μH f hf hfi
   rw [← integral_re_add_im hfI]
-  simp only [RCLike.re_to_complex, RCLike.im_to_complex, RCLike.I_to_complex]
+  simp only [RCLike.re_to_complex, RCLike.im_to_complex]
   rw [hR, hJ]
   have hrw : ∀ᵐ q ∂(HaarQuotient.measure μ H μH), (∫ x : H, f ((x : G) * q.out) ∂μH) =
       ((∫ x : H, (f ((x : G) * q.out)).re ∂μH : ℝ) : ℂ) +
         ((∫ x : H, (f ((x : G) * q.out)).im ∂μH : ℝ) : ℂ) * Complex.I := by
     filter_upwards [hfib] with q hq
     have h := integral_re_add_im hq
-    simp only [RCLike.re_to_complex, RCLike.im_to_complex, RCLike.I_to_complex] at h
+    simp only [RCLike.re_to_complex, RCLike.I_to_complex] at h
     exact h.symm
   rw [integral_congr_ae hrw, integral_add hRi.ofReal (hJi.ofReal.mul_const _), integral_mul_const,
     integral_complex_ofReal, integral_complex_ofReal]

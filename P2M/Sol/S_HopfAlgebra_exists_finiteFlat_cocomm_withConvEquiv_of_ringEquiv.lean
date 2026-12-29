@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgHom_liftEquiv_symm_withConv_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_cocomm_withConvEquiv_of_ringEquiv
 
 set_option maxHeartbeats 8000000
@@ -41,8 +46,8 @@ theorem solution
   let ιW : WithConv (R ⊗[S] H →ₐ[R] AlgebraicClosure ℚ) ≃
            WithConv (H →ₐ[S] AlgebraicClosure ℚ) :=
     ⟨fun f => WithConv.toConv (ι.symm f.ofConv), fun g => WithConv.toConv (ι g.ofConv),
-     fun f => by simp only [WithConv.ofConv_toConv, Equiv.apply_symm_apply, WithConv.toConv_ofConv],
-     fun g => by simp only [WithConv.ofConv_toConv, Equiv.symm_apply_apply, WithConv.toConv_ofConv]⟩
+     fun f => by simp only [WithConv.ofConv_toConv, Equiv.apply_symm_apply],
+     fun g => by simp only [WithConv.ofConv_toConv, Equiv.symm_apply_apply]⟩
   have hιW_ofConv : ∀ f, (ιW f).ofConv = ι.symm f.ofConv := fun f => rfl
   have hιW_fn : ∀ (f : WithConv (R ⊗[S] H →ₐ[R] AlgebraicClosure ℚ)) (h : H),
       (ιW f).ofConv h = f.ofConv (1 ⊗ₜ[S] h) := fun f h => rfl

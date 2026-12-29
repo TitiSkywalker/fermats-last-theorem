@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import P2M.Util
-import P2M.Sol.S_ModularCurve_ord_cuspInftyBar
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_ord_cuspInftyBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve AlgebraicCurve
 

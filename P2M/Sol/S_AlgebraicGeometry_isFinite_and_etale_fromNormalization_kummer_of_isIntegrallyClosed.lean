@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsIntegrallyClosed_integralClosure_eq_adjoin_and_etale_and_finite_of_eq_mul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isFinite_and_etale_fromNormalization_kummer_of_isIntegrallyClosed
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem app_secIso_hom (k : ℕ) (g : X.functionField) {V : X.Opens} (hη : gene
       X.presheaf.germ V (genericPoint X) hη ≫ CommRingCat.ofHom (algebraMap X.functionField (Kum X k g)) := by
   have hle : (⊤ : (Spec (CommRingCat.of (Kum X k g))).Opens) ≤ (kumHom X k g) ⁻¹ᵁ V :=
     (kumHom_preimage_eq_top k g hη).ge
-  simp only [secIso, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, eqToHom_op]
+  simp only [secIso, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom]
   rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map_assoc]
   rw [Scheme.Hom.comp_appLE, Scheme.fromSpecStalk_app hη]
   simp only [Category.assoc, Scheme.Hom.map_appLE_assoc]
@@ -235,7 +240,7 @@ theorem solution
       exact (KFEAux.key f hnorm k hk g hg U h hh V hV).1
     convert! (IsFinite.SpecMap_iff _).mpr this
     rw [← cancel_mono V.2.fromSpec]
-    simp [IsAffineOpen.isoSpec_hom, e, Scheme.Hom.ι_fromNormalization]
+    simp [e, Scheme.Hom.ι_fromNormalization]
   · rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top (P := @Etale) _ hcov]
     rintro ⟨V, hV⟩
     let e := IsOpenImmersion.isoOfRangeEq (φ.fromNormalization ⁻¹ᵁ (V : X.Opens)).ι (φ.normalizationOpenCover.f V)
@@ -250,4 +255,4 @@ theorem solution
       exact (KFEAux.key f hnorm k hk g hg U h hh V hV).2
     convert! (HasRingHomProperty.Spec_iff (P := @Etale)).mpr this
     rw [← cancel_mono V.2.fromSpec]
-    simp [IsAffineOpen.isoSpec_hom, e, Scheme.Hom.ι_fromNormalization]
+    simp [e, Scheme.Hom.ι_fromNormalization]

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_CubicInduction_FnTwist3
+public import Definitions.Def_NumberField_IdeleBox
+public import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_chiDetGL_eq_prod_localChar_det_componentAt3_of_isArchCompAt_zero_zero
 
 set_option autoImplicit false
@@ -150,7 +155,7 @@ theorem LanglandsTunnell.Converse.ChiDetFactor.main
   have hu2 : ∀ v ∈ T, (u : AdeleRing (𝓞 ℚ) ℚ).2 v = 1 := by
     intro v hv
     have h := congrArg (fun z : (v.adicCompletion ℚ)ˣ => (z : v.adicCompletion ℚ)) (hu_fin v)
-    simp only [val_finiteUnitsComponent, if_pos hv, Units.val_one] at h
+    simp only [val_finiteUnitsComponent, if_pos hv] at h
     exact h
   have hu3 : finitePartUnits (𝓞 ℚ) ℚ u ∈ FiniteAdeleRing.unitIdeles (𝓞 ℚ) ℚ := by
     rw [FiniteAdeleRing.mem_unitIdeles_iff]

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_algHom_matrix_forall_commute_iff_mem_range_of_mul_self_of_anticommute
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem indep (hspan : ∀ u : ℍ[ℚ, c, d], ∃ α β γ δ : ℚ, u = α •
       (by rw [QuaternionAlgebra.finrank_eq_four]; rfl)
   have := (Fintype.linearIndependent_iff.mp hli) ![α, β, γ, δ]
     (by simpa [Fin.sum_univ_four, b] using h0)
-  exact ⟨by simpa using this 0, by simpa using this 1, by simpa using this 2, by simpa using this 3⟩
+  exact ⟨by simpa using this 0, this 1, by simpa using this 2, by simpa using this 3⟩
 
 include hyz in
 theorem zy : z * y = -(y * z) := by rw [hyz, neg_neg]
@@ -57,7 +63,7 @@ theorem comm_y (ht : t ≠ 0)
     have e : (α • 1 + β • y + γ • z + δ • (y * z)) * y - y * (α • 1 + β • y + γ • z + δ • (y * z)) =
         (0 : ℚ) • (1 : ℍ[ℚ, c, d]) + (0 : ℚ) • y + (-(2 * δ * t)) • z + (-(2 * γ)) • (y * z) := by
       simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, zy y z hyz, yzy t y z hy hyz,
-        yyz t y z hy, hy, Algebra.algebraMap_eq_smul_one, smul_neg]
+        yyz t y z hy, hy, Algebra.algebraMap_eq_smul_one]
       module
     rw [← e]; exact h
   obtain ⟨-, -, h3, h4⟩ := indep y z hspan _ _ _ _ key
@@ -81,7 +87,7 @@ theorem anti_y (ht : t ≠ 0)
     have e : (α • 1 + β • y + γ • z + δ • (y * z)) * y + y * (α • 1 + β • y + γ • z + δ • (y * z)) =
         (2 * β * t) • (1 : ℍ[ℚ, c, d]) + (2 * α) • y + (0 : ℚ) • z + (0 : ℚ) • (y * z) := by
       simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, zy y z hyz, yzy t y z hy hyz,
-        yyz t y z hy, hy, Algebra.algebraMap_eq_smul_one, smul_neg]
+        yyz t y z hy, hy, Algebra.algebraMap_eq_smul_one]
       module
     rw [← e]; exact h
   obtain ⟨h1, h2, -, -⟩ := indep y z hspan _ _ _ _ key
@@ -107,7 +113,7 @@ theorem J_mul_J : J s z * J s z = (s * c') • (1 : Matrix (Fin 2) (Fin 2) ℍ[�
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp [J, Matrix.mul_apply, Fin.sum_univ_two, hz, Algebra.algebraMap_eq_smul_one, Matrix.smul_apply,
-      smul_mul_assoc, mul_smul_comm, smul_smul, mul_comm s c']
+      smul_mul_assoc, mul_smul_comm, smul_smul]
 
 include hyz in
 theorem J_mul_I : J s z * I y = (0 : ℚ) • J s z - I y * J s z := by
@@ -136,7 +142,7 @@ theorem τ_entries (q : ℍ[ℚ, t, s * c']) :
     τ t s c' y z hy hz hyz q 1 1 = q.re • 1 + q.imI • y := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
     simp [τ_apply, I, J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply,
-      Matrix.algebraMap_matrix_apply, Algebra.algebraMap_eq_smul_one, smul_add, smul_smul, mul_comm _ s]
+      Matrix.algebraMap_matrix_apply, Algebra.algebraMap_eq_smul_one, smul_smul, mul_comm _ s]
 
 end P2mQuatCommutant
 
@@ -172,12 +178,12 @@ theorem solution
   ·
     refine Matrix.ext fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [τ_apply, I, J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply,
+      simp [τ_apply, I, Matrix.mul_apply, Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply,
         Matrix.algebraMap_matrix_apply]
   ·
     refine Matrix.ext fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [τ_apply, I, J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply,
+      simp [τ_apply, J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.add_apply, Matrix.smul_apply,
         Matrix.algebraMap_matrix_apply]
   ·
     intro Y
@@ -217,7 +223,7 @@ theorem solution
       constructor
       · refine Matrix.ext fun i j => ?_
         fin_cases i <;> fin_cases j <;>
-          simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e10, e11, hp, hu, hsy, hsy', neg_neg]
+          simp [Matrix.mul_apply, e00, e01, e10, e11, hp, hu, hsy, hsy', neg_neg]
       · refine Matrix.ext fun i j => ?_
         fin_cases i <;> fin_cases j <;>
           simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e10, e11, Algebra.algebraMap_eq_smul_one,

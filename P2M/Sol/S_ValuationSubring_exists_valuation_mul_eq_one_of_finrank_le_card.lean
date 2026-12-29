@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
-import Theorems.Thm_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top
-import Theorems.Thm_ValuationSubring_exists_le_forall_mem_iff_apply_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_forall_mem_and_sub_mem_nonunits
+public import Theorems.Thm_ValuationSubring_exists_valuation_mul_eq_one_of_forall_sup_eq_top
+public import Theorems.Thm_ValuationSubring_exists_le_forall_mem_iff_apply_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_valuation_mul_eq_one_of_finrank_le_card
 
 namespace ValuationSubring
@@ -148,7 +153,7 @@ theorem eq_of_le [Algebra.IsAlgebraic F F'] (hV : V.comap (algebraMap F F') = O)
   have hcO : ∀ k, c k ∈ O := by
     intro k
     rw [← O.valuation_le_one_iff]
-    simp only [hc, map_mul, map_inv₀]
+    simp only [hc, map_mul]
     by_cases hk : k ∈ p.support
     · calc (O.valuation (p.coeff k0))⁻¹ * O.valuation (p.coeff k)
           ≤ (O.valuation (p.coeff k0))⁻¹ * O.valuation (p.coeff k0) :=
@@ -157,7 +162,7 @@ theorem eq_of_le [Algebra.IsAlgebraic F F'] (hV : V.comap (algebraMap F F') = O)
     · rw [Polynomial.notMem_support_iff.mp hk, map_zero, mul_zero]
       exact zero_le'
   have hck0 : O.valuation (c k0) = 1 := by
-    simp only [hc, map_mul, map_inv₀]
+    simp only [hc, map_inv₀]
     exact inv_mul_cancel₀ hv0
   have hex : ∃ k, O.valuation (c k) = 1 := ⟨k0, hck0⟩
   set j := Nat.find hex with hjdef

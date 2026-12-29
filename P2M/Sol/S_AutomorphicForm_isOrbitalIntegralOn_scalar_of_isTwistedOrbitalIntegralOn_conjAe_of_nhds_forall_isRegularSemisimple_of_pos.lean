@@ -1,11 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_real_eq_zero
-import Theorems.Thm_AutomorphicForm_exists_forall_nhds_one_isOrbitalIntegralOn_of_isTwistedOrbitalIntegralOn_conjAe_toTensorGL_mul_scalar
-import Theorems.Thm_AutomorphicForm_exists_continuous_isSectionFnOn_and_isOrbitalIntegralOn_iff_of_isRegularSemisimple_of_field
-import Theorems.Thm_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq
-import Theorems.Thm_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
-import Theorems.Thm_AutomorphicForm_exists_nhds_one_forall_exists_isHaarMeasure_coupled_toTensorGL_mul_scalar_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_real_eq_zero
+public import Theorems.Thm_AutomorphicForm_exists_forall_nhds_one_isOrbitalIntegralOn_of_isTwistedOrbitalIntegralOn_conjAe_toTensorGL_mul_scalar
+public import Theorems.Thm_AutomorphicForm_exists_smooth_hasCompactSupport_forall_nhds_one_apply_conj_eq_apply_conj_mul_scalar_sq
+public import Theorems.Thm_AutomorphicForm_pos_and_exists_coupled_toTensorGL_scalar_one_iff_of_coupled_scalar_conjAe
+public import Theorems.Thm_AutomorphicForm_exists_nhds_one_forall_exists_isHaarMeasure_coupled_toTensorGL_mul_scalar_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isOrbitalIntegralOn_scalar_of_isTwistedOrbitalIntegralOn_conjAe_of_nhds_forall_isRegularSemisimple_of_pos
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -40,7 +44,7 @@ theorem entries_sub {g ψ : GL (Fin 2) ℝ → ℂ}
 
 theorem mul_scalar_comm (c : ℝˣ) (g : GL (Fin 2) ℝ) : g * Matrix.GeneralLinearGroup.scalar (Fin 2) c = Matrix.GeneralLinearGroup.scalar (Fin 2) c * g := by
   refine Units.ext ?_
-  simp only [Units.val_mul, Matrix.GeneralLinearGroup.scalar, Units.coe_map]
+  simp only [Units.val_mul, Units.coe_map]
   show (g : Matrix (Fin 2) (Fin 2) ℝ) * Matrix.scalar (Fin 2) (c : ℝ) = Matrix.scalar (Fin 2) (c : ℝ) * g
   exact (Matrix.scalar_commute (c : ℝ) (fun r => mul_comm _ r) (g : Matrix (Fin 2) (Fin 2) ℝ)).eq.symm
 
@@ -216,7 +220,7 @@ theorem val_mul_scalar_mul_self (t : GL (Fin 2) ℝ) (s : ℝˣ) :
   rw [Units.val_mul, Units.val_mul, hS]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two,
       Matrix.scalar_apply, Matrix.diagonal] <;> ring
 
 theorem normString_toTensorGL (g : GL (Fin 2) ℝ) :
@@ -243,7 +247,7 @@ theorem isRegularSemisimple_mul_scalar_mul_self {t : GL (Fin 2) ℝ} (ht : IsReg
       (s : ℝ) ^ 4 * Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) ^ 2 *
         (Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) ^ 2 - 4 * Matrix.det (t : Matrix (Fin 2) (Fin 2) ℝ)) := by
     rw [Units.val_mul, Units.val_mul, hS]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two,
       Matrix.scalar_apply, Matrix.diagonal]
     ring
   rw [key]
@@ -536,7 +540,7 @@ theorem solution
 
   have hsc : Matrix.GeneralLinearGroup.scalar (Fin 2) d * Matrix.GeneralLinearGroup.scalar (Fin 2) d =
       Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
-    rw [← map_mul]; congr 1; exact Units.ext (by simpa using hdd)
+    rw [← map_mul]; congr 1; exact Units.ext (hdd)
   have regular_link := EnginePlus.regular_link μA hμA μL hμL φ hφ f hf c d hsc hmatch ψ hψ U hU hdesc g hg U' hU' hsq
     (U ∩ Uc) (Filter.inter_mem hU hUc) hM1tw
 
@@ -546,16 +550,16 @@ theorem solution
     have hcontψ : Continuous ψ := continuous_of_entries hψ
     have hsub_hf := entries_sub hg hψ
     have h0 := AutomorphicForm.apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_real_eq_zero
-      μA hμA (g - ψ) hsub_hf 1 ⟨W, by simpa using hW, fun γ hγW _hdet hγ τγ hτγ I hI => by
+      μA hμA (g - ψ) hsub_hf 1 ⟨W, hW, fun γ hγW _hdet hγ τγ hτγ I hI => by
         obtain ⟨I₀, hψI, hgI⟩ := hlink γ hγW hγ τγ hτγ
         exact sub_values_vanish μA hμA γ hγ τγ hτγ g ψ hcontg hg.2 hcontψ hψ.2 I₀ hgI hψI I hI⟩
-    have : (g - ψ) 1 = 0 := by simpa using h0
+    have : (g - ψ) 1 = 0 := h0
     rwa [Pi.sub_apply, sub_eq_zero] at this
 
   have hg1 : g 1 = f (Matrix.GeneralLinearGroup.scalar (Fin 2) c) := by
     have := hsq 1 (mem_of_mem_nhds hU') 1
     have hsc : Matrix.GeneralLinearGroup.scalar (Fin 2) d * Matrix.GeneralLinearGroup.scalar (Fin 2) d = Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
-      rw [← map_mul]; congr 1; exact Units.ext (by simpa using hdd)
+      rw [← map_mul]; congr 1; exact Units.ext (hdd)
     simpa [hsc] using this
 
   have hcontf : Continuous f := continuous_of_entries hf

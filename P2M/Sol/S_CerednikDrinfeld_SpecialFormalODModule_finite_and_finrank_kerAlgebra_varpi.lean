@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvPowerSeries_finite_and_finrank_quotient_span_range_subst_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_finite_and_finrank_kerAlgebra_varpi
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -84,7 +89,7 @@ theorem span_comp_le :
 
 theorem map_id (φ : Series k) : φ.map (RingHom.id k) = φ := by
   funext i
-  simp [Series.map]
+  simp
 
 theorem finite_and_finrank_comp :
     Module.Finite k (MvPowerSeries (Fin 2) k ⧸ Ideal.span (Set.range (X₀.varpi.comp X₀.varpi))) ∧

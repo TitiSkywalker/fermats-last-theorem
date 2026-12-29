@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_M4aHerbrand_GenuineBeta
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_M4aHerbrand_GenuineBeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_isIdeleClassChar_continuous_localChar_eq_finprod_localChar_extension_algebraMap
 
 set_option autoImplicit false

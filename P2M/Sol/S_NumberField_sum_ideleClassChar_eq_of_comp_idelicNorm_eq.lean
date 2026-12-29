@@ -1,6 +1,11 @@
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Theorems.Thm_NumberField_isOpen_range_idelicNorm
-import P2M.Util
+module
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Theorems.Thm_NumberField_isOpen_range_idelicNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_sum_ideleClassChar_eq_of_comp_idelicNorm_eq
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] IsLocalRing.principalUnits_zero
@@ -102,7 +107,7 @@ theorem continuous_of_ker_le {H : Subgroup G} (hH : IsOpen (H : Set G)) (χ : G 
   refine continuous_iff_continuousAt.mpr fun g => ?_
   have hopen : IsOpen ((fun z => g⁻¹ * z) ⁻¹' (H : Set G)) := hH.preimage (continuous_const_mul g⁻¹)
   have hmem : g ∈ (fun z => g⁻¹ * z) ⁻¹' (H : Set G) := by
-    simp only [Set.mem_preimage, inv_mul_cancel, SetLike.mem_coe]
+    simp only [Set.mem_preimage, inv_mul_cancel]
     exact H.one_mem
   refine (continuousAt_const : ContinuousAt (fun _ : G => ((χ g : ℂˣ) : ℂ)) g).congr ?_
   filter_upwards [hopen.mem_nhds hmem] with z hz
@@ -316,7 +321,7 @@ theorem solution
   have hinj : Function.Injective fun ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ => toG ξ / φ₀ :=
     fun ξ₁ ξ₂ h => toG_inj (MonoidHom.ext fun z => by
       have hz := DFunLike.congr_fun h z
-      simp only [MonoidHom.div_apply] at hz
+      simp only at hz
       exact div_left_injective hz)
   have hXcard : X.card = Ξ.card := Finset.card_image_of_injective _ hinj
   refine ⟨?_, fun _ => by rw [← hXcard, hcard]⟩

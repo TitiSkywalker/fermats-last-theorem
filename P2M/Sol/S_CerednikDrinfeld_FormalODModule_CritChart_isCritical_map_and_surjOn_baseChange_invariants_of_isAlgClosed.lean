@@ -1,22 +1,25 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_mem_invariants_forall_existsUnique_eq_sum_smul_of_isCritical
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_field
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_iterate_verschiebung_eq_smul_of_finrank_eq_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_gradedPiece_zero_one_of_isCompl_lieZero_lieOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CriticalIndexChart
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_fin_two_mem_invariants_forall_existsUnique_eq_sum_smul_of_isCritical
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_field
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_IsSpecial_map
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_map
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_iterate_verschiebung_eq_smul_of_finrank_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_CritChart_isCritical_map_and_surjOn_baseChange_invariants_of_isAlgClosed
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
@@ -46,7 +49,7 @@ theorem exists_natCast_of_pow_eq {K : Type u} [Field K] [CharP K p] (x : K) (hx 
   have hinj : Set.InjOn (fun m : ℕ => (m : K)) (Finset.range p : Set ℕ) := by
     intro a ha b hb hab
     have hab' : a ≡ b [MOD p] := (CharP.natCast_eq_natCast K p).mp hab
-    simp only [Finset.coe_range, Set.mem_Iio] at ha hb
+    simp only [Finset.coe_range] at ha hb
     rw [Nat.ModEq, Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at hab'
     exact hab'
   have hcardIm : ((Finset.range p).image (fun m : ℕ => (m : K))).card = p := by

@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_ComplexIwasawa
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Topology.Compactness.Compact
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ComplexIwasawa
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_ComplexIwasawa_exists_forall_integrable_integral_rpow_neg_radC_le_of_isCompact
 
 set_option autoImplicit false
@@ -36,9 +42,9 @@ theorem botNormSqC_pos (hg : g.det ≠ 0) : 0 < botNormSqC g := by
   · exact h
   · exfalso
     have hc : Complex.normSq (g 1 0) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     have hd : Complex.normSq (g 1 1) = 0 := by
-      nlinarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
+      linarith [Complex.normSq_nonneg (g 1 0), Complex.normSq_nonneg (g 1 1)]
     apply hg
     rw [Matrix.det_fin_two, Complex.normSq_eq_zero.1 hc, Complex.normSq_eq_zero.1 hd,
       mul_zero, mul_zero, sub_zero]
@@ -68,9 +74,9 @@ theorem radC_pos (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
   · exact h
   · exfalso
     have hP : Complex.normSq (botP g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hQ : Complex.normSq (botQ g z) = 0 := by
-      nlinarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
+      linarith [Complex.normSq_nonneg (botP g z), Complex.normSq_nonneg (botQ g z)]
     have hP0 := Complex.normSq_eq_zero.1 hP
     have hQ0 := Complex.normSq_eq_zero.1 hQ
     rw [botP] at hP0
@@ -104,7 +110,7 @@ theorem contDiff_radC (hg : g.det ≠ 0) : ContDiff ℝ ∞ (radC g) := by
     rw [← radC_sq g z]
     exact (pow_pos (radC_pos hg z) 2).ne'
   have h := (Real.contDiffAt_sqrt hpos).comp z hinner.contDiffAt
-  simp [radC, Function.comp_def] at h
+  simp [Function.comp_def] at h
   exact h
 
 theorem continuous_botNormSqC : Continuous fun g : Matrix (Fin 2) (Fin 2) ℂ => botNormSqC g := by
@@ -173,10 +179,10 @@ theorem main (𝒢 : Set (Matrix (Fin 2) (Fin 2) ℂ)) (h𝒢 : IsCompact 𝒢) 
     intro z
     have hrad0 : 0 < radC g z := radC_pos hg' z
     have hκ0 : 0 < κ := by linarith
-    have hW : (1:ℝ) ≤ 1 + ‖z - centerC g‖ ^ 2 := by nlinarith [sq_nonneg ‖z - centerC g‖]
+    have hW : (1:ℝ) ≤ 1 + ‖z - centerC g‖ ^ 2 := by linarith [sq_nonneg ‖z - centerC g‖]
     have hlb : μ₀ * (1 + ‖z - centerC g‖ ^ 2) ≤ radC g z ^ 2 := by
       rw [radC_sq_eq hg' z, Complex.normSq_eq_norm_sq]
-      nlinarith [mul_le_mul_of_nonneg_right hμA (sq_nonneg ‖z - centerC g‖)]
+      linarith [mul_le_mul_of_nonneg_right hμA (sq_nonneg ‖z - centerC g‖)]
     have hMn : 0 < μ₀ * (1 + ‖z - centerC g‖ ^ 2) := mul_pos hμ₀ (by positivity)
     calc radC g z ^ (-κ) = (radC g z ^ 2) ^ (-κ / 2) := by
           rw [← Real.rpow_natCast (radC g z) 2, ← Real.rpow_mul hrad0.le]; ring_nf

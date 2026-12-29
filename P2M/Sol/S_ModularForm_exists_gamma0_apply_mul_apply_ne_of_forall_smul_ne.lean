@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_PeriodPair_Uniformization
-import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PeriodPair_Uniformization
+public import Theorems.Thm_PeriodPair_lattice_eq_of_g2_eq_of_g3_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_apply_mul_apply_ne_of_forall_smul_ne
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ def gN : GL (Fin 2) ℝ :=
     (gN N : Matrix (Fin 2) (Fin 2) ℝ) i j = !![(N : ℝ), 0; 0, 1] i j := rfl
 
 lemma gN_det : (gN N).det.val = N := by
-  simp [Matrix.GeneralLinearGroup.val_det_apply, gN, Matrix.det_fin_two_of]
+  simp [gN, Matrix.det_fin_two_of]
 
 lemma gN_det_pos : 0 < (gN N).det.val := by
   rw [gN_det]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
@@ -67,7 +72,7 @@ lemma gamma0_le_conj :
   refine ⟨⟨_, hdet⟩, ?_⟩
   rw [eq_mul_inv_iff_mul_eq]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hγ', mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hγ', mul_comm]
 
 def liftN {k : ℤ} (f : ModularForm 𝒮ℒ k) :
     ModularForm (CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) k :=
@@ -202,8 +207,7 @@ theorem exists_scalar {a₁ b₁ p₁ q₁ a₂ b₂ p₂ q₂ : ℂ}
 lemma int_indep (τ : ℍ) {m n m' n' : ℤ}
     (h : (m : ℂ) * τ + n = m' * τ + n') : m = m' ∧ n = n' := by
   have him := congrArg Complex.im h
-  simp only [add_im, mul_im, intCast_re, intCast_im, zero_mul, add_zero, coe_im,
-    coe_re] at him
+  simp only [add_im, mul_im, intCast_re, intCast_im, zero_mul, add_zero, coe_im] at him
   have hm : m = m' := by
     have : ((m : ℝ) - m') * τ.im = 0 := by linarith
     rcases mul_eq_zero.1 this with h0 | h0
@@ -246,8 +250,7 @@ theorem exists_gamma0_of_lattice_rel (N : ℕ) (τ₁ τ₂ : ℍ) {u : ℂ} (hu
           (a * τ₁ + b) * (starRingEnd ℂ) (c * τ₁ + d) by
         rw [← Complex.mul_conj, ← mul_assoc, hτ₂])
     simp only [mul_im, ofReal_re, ofReal_im, mul_zero, add_zero, add_im, add_re, mul_re,
-      intCast_re, intCast_im, zero_mul, sub_zero, Complex.conj_re, Complex.conj_im, coe_re,
-      coe_im] at h
+      intCast_re, intCast_im, zero_mul, sub_zero, Complex.conj_re, Complex.conj_im, coe_im] at h
     rw [zero_add] at h
     rw [h]
     ring
@@ -270,7 +273,7 @@ theorem exists_gamma0_of_lattice_rel (N : ℕ) (τ₁ τ₂ : ℍ) {u : ℂ} (hu
   · apply UpperHalfPlane.ext
     rw [coe_specialLinearGroup_apply]
     simp only [γ, algebraMap_int_eq, eq_intCast, ofReal_intCast, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.empty_val']
     rw [div_eq_iff hz, hτ₂]
 
@@ -285,7 +288,7 @@ theorem G_ofTau_eq {k : ℕ} (hk : 3 ≤ k) (τ : ℍ) :
       ((↑p.1 * (τ : ℂ) + ↑p.2) ^ k)⁻¹ = eisSummand k ((finTwoArrowEquiv ℤ).symm p) τ := by
     intro p
     simp only [eisSummand, finTwoArrowEquiv_symm_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one, zpow_neg, zpow_natCast]
+      Matrix.cons_val_one, zpow_neg, zpow_natCast]
   simp only [hstep]
   rw [(finTwoArrowEquiv ℤ).symm.tsum_eq (f := fun v => eisSummand (k : ℤ) v τ),
     tsum_eisSummand_eq_riemannZeta_mul_eisensteinSeries hk τ,

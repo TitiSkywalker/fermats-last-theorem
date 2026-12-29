@@ -1,20 +1,20 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Mathlib.NumberTheory.Cyclotomic.Basic
-import Theorems.Thm_ModularCurve_PhiGen_exists_phiGenDescends
-import Theorems.Thm_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_intCoeffs
-import Theorems.Thm_ModularCurve_PhiGen_mem_adjoin_jq_of_phiGenDescends
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_c_top
-import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero
-import Theorems.Thm_ModularCurve_PhiGen_tPoleOrderLE_phiProd_conj_of_ne_zero
-import Theorems.Thm_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead
-import Theorems.Thm_ModularCurve_PhiGen_tPoleOrderLE_coeffEmb_iff
-import Theorems.Thm_ModularCurve_PhiGen_tPoleOrderLE_of_qExpand
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_all
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import Mathlib.NumberTheory.Cyclotomic.Basic
+public import Theorems.Thm_ModularCurve_PhiGen_exists_phiGenDescends
+public import Theorems.Thm_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq
+public import Theorems.Thm_ModularCurve_PhiGen_PhiGenDescends_intCoeffs
+public import Theorems.Thm_ModularCurve_PhiGen_mem_adjoin_jq_of_phiGenDescends
+public import Theorems.Thm_ModularCurve_PhiGen_tPoleOrderLE_phiProd_conj_of_ne_zero
+public import Theorems.Thm_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead
+public import Theorems.Thm_ModularCurve_PhiGen_tPoleOrderLE_coeffEmb_iff
+public import Theorems.Thm_ModularCurve_PhiGen_tPoleOrderLE_of_qExpand
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_all
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ModularPolynomialData_weighted_support_le
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -115,7 +115,7 @@ private theorem tPoleOrderLE_qExpand_round (p : ℕ) [NeZero p] (g : LaurentSeri
       by_contra hge
       push Not at hge
       have := mul_le_mul_of_nonneg_left hge (by linarith : (0 : ℤ) ≤ (p : ℤ))
-      nlinarith
+      linarith
     have hle : m' ≤ -(p : ℤ) - 1 := by omega
     have h2 : (p : ℤ) * m' ≤ (p : ℤ) * (-(p : ℤ) - 1) := by
       exact mul_le_mul_of_nonneg_left hle (by linarith)
@@ -125,7 +125,7 @@ private theorem tPoleOrderLE_qExpand_round (p : ℕ) [NeZero p] (g : LaurentSeri
       push_cast [Nat.cast_sub h1le]
       ring
     rw [hcast]
-    nlinarith
+    linarith
   · rw [qExpand_coeff_of_not_dvd p g (by exact_mod_cast hdvd)]
 
 private theorem support_of_degree_data_fold (Φ : Polynomial (Polynomial ℤ)) (p : ℕ) (hp : 2 ≤ p)
@@ -319,7 +319,7 @@ theorem _root_.P2MW.S_ModularCurve_ModularPolynomialData_weighted_support_le.sol
       by_contra hge
       push Not at hge
       have := mul_le_mul_of_nonneg_left hge (by positivity : (0 : ℤ) ≤ (p : ℤ))
-      nlinarith
+      linarith
     · rw [qExpand_coeff_of_not_dvd p _ (by exact_mod_cast hdvd)]
   have hqtop : ∀ k : ℕ, (qExpand ℚ p (jq ^ k)).coeff (-(((p * k : ℕ)) : ℤ)) = 1 := by
     intro k

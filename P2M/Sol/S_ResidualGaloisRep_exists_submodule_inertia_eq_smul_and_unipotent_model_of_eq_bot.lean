@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_connected_etale_sequence_padicInt
-import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
-import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
-import Theorems.Thm_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
-import Theorems.Thm_CartierDual_nonempty_ringEquiv_baseChange
-import Theorems.Thm_MonoidHom_forall_eq_one_imp_eq_zero_and_exists_ne_zero_forall_mem_apply_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_connected_etale_sequence_padicInt
+public import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+public import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
+public import Theorems.Thm_CartierDual_exists_equiv_algHom_padicAlgCl_monoidHom_units
+public import Theorems.Thm_CartierDual_nonempty_ringEquiv_baseChange
+public import Theorems.Thm_MonoidHom_forall_eq_one_imp_eq_zero_and_exists_ne_zero_forall_mem_apply_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_submodule_inertia_eq_smul_and_unipotent_model_of_eq_bot
 
 set_option autoImplicit false
@@ -231,7 +234,7 @@ theorem main {k : Type} [Field k] [Finite k] (hp2 : p ≠ 2) [CharP k p]
         ∃ ν : WithConv (CartierDual ℤ_[p] H →ₐ[ℤ_[p]] PadicAlgCl p), φ * ν = 1 ∧ ν * φ = 1 := by
       intro φ
       obtain ⟨ν', -, hl, hr⟩ := HopfAlgebra.exists_comp_antipode_convMul_eq_one (WithConv.ofConv φ)
-      exact ⟨WithConv.toConv ν', by simpa using hr, by simpa using hl⟩
+      exact ⟨WithConv.toConv ν', hr, hl⟩
     have hd1 : d 1 = 1 := by
       have h := hd_mul 1 1
       rw [mul_one] at h
@@ -317,7 +320,7 @@ theorem main {k : Type} [Field k] [Finite k] (hp2 : p ≠ 2) [CharP k p]
             (WithConv.ofConv (1 : WithConv (CartierDual ℤ_[p] H →ₐ[ℤ_[p]] PadicAlgCl p))).comp
               (HopfAlgebra.hopfKer π).val := by
           have h' := congrArg WithConv.ofConv (h1.trans hres_one.symm)
-          simpa [hres_def] using h'
+          simpa using h'
         have h3 : f.comp (ι : Hₑ →ₐ[ℤ_[p]] CartierDual ℤ_[p] H) =
             (f.comp (HopfAlgebra.hopfKer π).val).comp ιc := by
           ext z; rfl

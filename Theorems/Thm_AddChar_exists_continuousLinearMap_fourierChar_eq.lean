@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Normed.Module.Basic
-import P2M.Util
-import P2M.Sol.S_AddChar_exists_continuousLinearMap_fourierChar_eq
+module
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Normed.Module.Basic
+public import P2M.Util
+public import P2M.Sol.S_AddChar_exists_continuousLinearMap_fourierChar_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped FourierTransform
 theorem AddChar.exists_continuousLinearMap_fourierChar_eq

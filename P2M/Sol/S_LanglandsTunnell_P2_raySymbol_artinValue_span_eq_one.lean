@@ -1,11 +1,15 @@
-import Definitions.Def_LanglandsTunnell_C8Character
-import Definitions.Def_LanglandsTunnell_ArtinFrobenius
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinPairCore
-import Theorems.Thm_LanglandsTunnell_Artin_eq_one_or_eq_commutator_of_det_eq_one
-import Theorems.Thm_M4aKummer_normClassIndex_dvd_card_aut
-import Theorems.Thm_HeckeCharacter_ideleFirstIneqDataAt_of_isCyclic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_C8Character
+public import Definitions.Def_LanglandsTunnell_ArtinFrobenius
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one_of_artinPairCore
+public import Theorems.Thm_LanglandsTunnell_Artin_eq_one_or_eq_commutator_of_det_eq_one
+public import Theorems.Thm_M4aKummer_normClassIndex_dvd_card_aut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass
 attribute [-instance] instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion M4aHerbrand.Bridge.instT2SpaceAdeleRing
@@ -543,8 +547,7 @@ private theorem relNormCTM_primeUnit {𝔠 : Ideal (𝓞 k)} {w : HeightOneSpect
     ((relNormCTM k E 𝔠 ⟨primeUnit E w, primeUnit_mem_coprimeToModulus E hw⟩
         : ↥(coprimeToModulus k 𝔠)) : (FractionalIdeal ((𝓞 k)⁰) k)ˣ)
       = primeUnit k (placeUnder' k E w)
-          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := by
-  exact fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
+          ^ ((placeUnder' k E w).asIdeal.inertiaDeg' w.asIdeal) := fracRelNormUnit_primeUnit k E w (placeUnder' k E w) (placeUnder'_asIdeal k E w).symm
 
 end HeckeCharacter
 p2m_reactivate "P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell.P2 P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell.P2.Artin P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.M4aP2"
@@ -2162,7 +2165,7 @@ private theorem admissibleExp_le (w' : HeightOneSpectrum (𝓞 E)) (v₀ : Heigh
   unfold admissibleExp
   rw [htower2, htower3]
   have h1 : 1 ≤ Ideal.ramificationIdx' v₀.asIdeal w'.asIdeal := Nat.one_le_iff_ne_zero.mpr he'
-  nlinarith [h1]
+  linarith [h1]
 
 end Exponent
 p2m_reactivate "P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell.P2 P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell.P2.Artin P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.M4aP2 P2MW.S_LanglandsTunnell_P2_raySymbol_artinValue_span_eq_one.LanglandsTunnell.P2.Artin.Ambient"
@@ -2179,7 +2182,7 @@ private theorem resHom_mem_inertia {𝔓 : Ideal (𝓞 N)} {σ : N ≃ₐ[E] N} 
     resHom K L E N σ ∈ (𝔓.under (𝓞 L)).inertia (L ≃ₐ[K] L) := by
   intro y
   have h := hσ (algebraMap (𝓞 L) (𝓞 N) y)
-  simp only [Submodule.mem_toAddSubgroup, Ideal.under_def, Ideal.mem_comap, map_sub] at h ⊢
+  simp only [Submodule.mem_toAddSubgroup, Ideal.mem_comap, map_sub] at h ⊢
   have heq : algebraMap (𝓞 L) (𝓞 N) (resHom K L E N σ • y) = σ • algebraMap (𝓞 L) (𝓞 N) y :=
     RingOfIntegers.ext (AlgEquiv.restrictNormal_commutes (σ.restrictScalars K) L (y : L))
   rwa [heq]
@@ -2337,7 +2340,7 @@ private theorem eight_dvd_sub_one_of_dvd_pow_four_add_one {q N : ℕ} (hq : q.Pr
 private theorem pow_two_pow_add_one_dvd_pow_two_pow_sub_one {N a b : ℕ} (hab : a < b) :
     N ^ (2 ^ a) + 1 ∣ N ^ (2 ^ b) - 1 := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
-  · simp [Nat.zero_pow (Nat.two_pow_pos a)]
+  · simp
   have h1le : 1 ≤ N ^ (2 ^ a) := Nat.one_le_iff_ne_zero.mpr (pow_ne_zero _ hN.ne')
   have h1 : N ^ (2 ^ a) + 1 ∣ N ^ (2 ^ (a + 1)) - 1 := by
     refine ⟨N ^ (2 ^ a) - 1, ?_⟩
@@ -3946,8 +3949,7 @@ section GLCore
 
 private theorem det_one_eq_commutator :
     ∀ g : GL23, (g : Matrix (Fin 2) (Fin 2) (ZMod 3)).det = 1 →
-      (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) = 1 ∨ ∃ x : GL23, ∃ y : GL23, g = x * y * x⁻¹ * y⁻¹ := by
-  exact LanglandsTunnell.Artin.eq_one_or_eq_commutator_of_det_eq_one
+      (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) = 1 ∨ ∃ x : GL23, ∃ y : GL23, g = x * y * x⁻¹ * y⁻¹ := LanglandsTunnell.Artin.eq_one_or_eq_commutator_of_det_eq_one
 
 private theorem det_surjective : Function.Surjective (Matrix.GeneralLinearGroup.det : GL23 →* (ZMod 3)ˣ) := by
   decide +kernel
@@ -4371,7 +4373,7 @@ private theorem map_quadField_le_quadSub :
   show (AlgEquiv.restrictNormalHom (↥L_N) σ) (ι y) = ι y
   have key : ι ((ι.trans ((AlgEquiv.restrictNormalHom L_N σ).trans ι.symm)) y)
       = (AlgEquiv.restrictNormalHom L_N σ) (ι y) := by
-    simp [AlgEquiv.trans_apply]
+    simp
   rw [← key, hfix]
 
 section Bridge

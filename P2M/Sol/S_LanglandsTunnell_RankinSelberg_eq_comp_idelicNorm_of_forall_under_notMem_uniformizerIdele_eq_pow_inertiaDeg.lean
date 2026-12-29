@@ -1,14 +1,19 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
-import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
-import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Theorems.Thm_HeckeCharacter_eq_of_forall_apply_localUnit_uniformizerUnit_eq
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_adelicNorm_genuineBaseChange_algebraMap
+public import Theorems.Thm_M4aHerbrand_GenuineDescent_continuous_adelicNorm_genuineBaseChange
+public import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
+public import Theorems.Thm_NumberField_TateGlobal_exists_finset_forall_isUnramifiedCharAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_eq_comp_idelicNorm_of_forall_under_notMem_uniformizerIdele_eq_pow_inertiaDeg
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -234,7 +239,7 @@ private theorem exists_finset_nat_forall_eq_one_of_continuous (μ : (AdeleRing (
 
   have hball : {z : ℂˣ | ‖(z : ℂ) - 1‖ < 1 / 2} ∈ nhds (1 : ℂˣ) := by
     have hset : {z : ℂˣ | ‖(z : ℂ) - 1‖ < 1 / 2} = (fun z : ℂˣ => (z : ℂ)) ⁻¹' Metric.ball (1 : ℂ) (1 / 2) := by
-      ext z; simp [Metric.mem_ball, dist_eq_norm]
+      ext z; simp [dist_eq_norm]
     rw [hset]
     exact (Metric.isOpen_ball.preimage Units.continuous_val).mem_nhds (by simp)
   have hV : μ ⁻¹' {z : ℂˣ | ‖(z : ℂ) - 1‖ < 1 / 2} ∈ nhds (1 : (AdeleRing (𝓞 K) K)ˣ) := by
@@ -296,7 +301,7 @@ private theorem exists_finset_nat_forall_eq_one_of_continuous (μ : (AdeleRing (
           rw [eq_inv_of_mul_eq_one_right h]
           exact ((hcongr v hv).pow m).inv)
       exact ⟨hA.1, hB.2⟩
-    simpa [map_pow, Units.val_pow_eq_pow_val] using hum
+    simpa [map_pow] using hum
 
   by_contra hne
   have hne' : ((μ u : ℂˣ) : ℂ) ≠ 1 := fun h => hne (Units.val_eq_one.mp h)

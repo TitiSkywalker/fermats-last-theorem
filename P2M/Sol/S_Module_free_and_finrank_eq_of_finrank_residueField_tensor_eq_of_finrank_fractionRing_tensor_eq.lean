@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_free_and_finrank_eq_of_finrank_residueField_tensor_eq_of_finrank_fractionRing_tensor_eq
 
 set_option autoImplicit false
@@ -11,7 +17,7 @@ namespace FlatCrit
 theorem piScalarRight_one_tmul {A K : Type*} [CommRing A] [Field K] [Algebra A K] {n : ℕ} (x : Fin n → A) (i : Fin n) :
     TensorProduct.piScalarRight A K K (Fin n) ((1 : K) ⊗ₜ[A] x) i = algebraMap A K (x i) := by
   classical
-  simp [TensorProduct.piScalarRight_apply, TensorProduct.piScalarRightHom_tmul, Algebra.algebraMap_eq_smul_one]
+  simp [TensorProduct.piScalarRightHom_tmul, Algebra.algebraMap_eq_smul_one]
 
 theorem free_of_surjective_of_lTensor_injective
     {A : Type*} [CommRing A] [IsDomain A]

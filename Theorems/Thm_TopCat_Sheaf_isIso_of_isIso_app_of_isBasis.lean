@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_TopCat_Sheaf_isIso_of_isIso_app_of_isBasis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w u'
 

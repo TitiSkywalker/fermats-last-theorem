@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ofNat1728_mem_ssJSetHasse_iff
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem two_ne_zero_of_charP_of_ne_two' (K : Type*) [Field K] {q : ℕ} [hp : Fa
     rw [Ne, CharP.cast_eq_zero_iff K q]
     intro h
     exact hq2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
+  exact this
 
 theorem natCast_choose_ne_zero_of_lt' (K : Type*) [Field K] {q : ℕ} [hp : Fact q.Prime] [CharP K q]
     {m k : ℕ} (hm : m < q) (hk : k ≤ m) : ((m.choose k : ℕ) : K) ≠ 0 := by

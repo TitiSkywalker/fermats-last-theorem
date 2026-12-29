@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_AffineZariskiSite_isPullback_toBase_relativeGluingData_of_forall_isPushout
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem solution
   have hU' : IsAffineOpen (h ⁻¹ᵁ U.1) := hU.preimage h
   have hV : IsAffineOpen (g ⁻¹ᵁ (h ⁻¹ᵁ U.1)) := hU'.preimage g
   have hnT : D.natTrans.app U = Spec.map (α.app (op U)) ≫ hU.isoSpec.inv := by
-    simp [D, Scheme.AffineZariskiSite.relativeGluingData, Scheme.AffineZariskiSite.restrictIsoSpec_inv_app]
+    simp [D, Scheme.AffineZariskiSite.relativeGluingData]
   have hright : D.cover.f U ≫ D.toBase = D.natTrans.app U ≫ U.1.ι := D.ι_toBase U
 
   have SS : IsPullback (Spec.map (r U)) (Spec.map (g.app (h ⁻¹ᵁ U.1))) (Spec.map (α.app (op U)))

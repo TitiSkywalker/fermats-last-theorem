@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isNormOf_map_of_isNormOf
 
 set_option autoImplicit false
@@ -23,9 +29,9 @@ theorem map_sigmaTensor (t : L ⊗[K] A) :
     (Algebra.TensorProduct.map (AlgHom.id K L) g) (AutomorphicForm.sigmaTensor K L A σ t) =
       AutomorphicForm.sigmaTensor K L B σ ((Algebra.TensorProduct.map (AlgHom.id K L) g) t) := by
   induction t using TensorProduct.induction_on with
-  | zero => simp [AutomorphicForm.sigmaTensor]
+  | zero => simp
   | tmul l a =>
-      simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul]
+      simp [AutomorphicForm.sigmaTensor]
   | add x y hx hy =>
       simp only [map_add, hx, hy]
 
@@ -33,7 +39,7 @@ theorem map_includeRight (a : A) :
     (Algebra.TensorProduct.map (AlgHom.id K L) g)
         ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) a) =
       (Algebra.TensorProduct.includeRight : B →ₐ[K] L ⊗[K] B) (g a) := by
-  simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+  simp [Algebra.TensorProduct.map_tmul]
 
 theorem coeffMap_sigmaGL (x : GL (Fin 2) (L ⊗[K] A)) :
     coeffMap K L A B g (AutomorphicForm.sigmaGL K L A σ x) =

@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_IwasawaShellIndex
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IwasawaShellIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isLocallyConstant_iwasawaShellIndex_and_measurable
 
 set_option autoImplicit false

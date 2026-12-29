@@ -1,9 +1,15 @@
-import Definitions.Def_ModularCurve_ComponentGroup
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.PNat.Defs
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.LinearAlgebra.Quotient.Defs
+module
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Data.PNat.Defs
+public import Mathlib.Algebra.Module.Submodule.LinearMap
+public import Mathlib.LinearAlgebra.Quotient.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,13 +40,13 @@ def ribbonKernel [Fintype E] [DecidableEq V] (D : DegeneracyData E V) :
 
 theorem mem_ribbonKernel [Fintype E] [DecidableEq V] {D : DegeneracyData E V}
     {x : E → ℤ} : x ∈ ribbonKernel D ↔ ∀ i, jointDelta D i x = 0 := by
-  simp [ribbonKernel, Submodule.mem_iInf, LinearMap.mem_ker]
+  simp [ribbonKernel, Submodule.mem_iInf]
 
 theorem degreeOn_pushforward [Fintype E] [Fintype V] [DecidableEq V] (f : E → V)
     (x : E → ℤ) : degreeOn V (pushforward f x) = degreeOn E x := by
   classical
   simp only [degreeOn_apply, pushforward, Matrix.mulVecLin_apply, Matrix.mulVec,
-    dotProduct, degeneracyMatrix, Matrix.of_apply, ite_mul, one_mul, zero_mul]
+    dotProduct, degeneracyMatrix, Matrix.of_apply, one_mul, zero_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun e _ => ?_
   simp
@@ -53,7 +59,7 @@ theorem ribbonKernel_le_characterLattice [Fintype E] [Fintype V] [DecidableEq V]
     simpa [jointDelta] using hx 0
   have hdeg : degreeOn E x = 0 := by
     rw [← degreeOn_pushforward D.a x, h0, map_zero]
-  simpa [characterLattice, LinearMap.mem_ker] using hdeg
+  simpa [characterLattice] using hdeg
 
 def ribbonGram [Fintype E] [DecidableEq V] (D : DegeneracyData E V) :
     ribbonKernel D →ₗ[ℤ] Module.Dual ℤ (ribbonKernel D) :=

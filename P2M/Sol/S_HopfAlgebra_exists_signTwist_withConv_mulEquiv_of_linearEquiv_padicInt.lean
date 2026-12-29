@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_signTwist_withConv_equiv_formula_of_linearEquiv_padicInt
-import Theorems.Thm_HopfAlgebra_withConv_mul_signTwist_of_formula_of_linearEquiv_padicInt
-import Theorems.Thm_HopfAlgebra_signTwist_galois_of_formula_of_linearEquiv_padicInt
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_signTwist_withConv_equiv_formula_of_linearEquiv_padicInt
+public import Theorems.Thm_HopfAlgebra_withConv_mul_signTwist_of_formula_of_linearEquiv_padicInt
+public import Theorems.Thm_HopfAlgebra_signTwist_galois_of_formula_of_linearEquiv_padicInt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_signTwist_withConv_mulEquiv_of_linearEquiv_padicInt
 
 open scoped NNReal
@@ -45,7 +50,7 @@ theorem solution
 
   have hd' : ‖d‖ = 1 := by
     have h1 : ((‖d‖₊ : ℝ≥0) : ℝ) = ((1 : ℝ≥0) : ℝ) := by exact_mod_cast hd
-    simpa [coe_nnnorm] using h1
+    simpa using h1
   have hd_ne : d ≠ 0 := fun h => by simp [h] at hd'
   have hs0 : s ≠ 0 := by
     intro h

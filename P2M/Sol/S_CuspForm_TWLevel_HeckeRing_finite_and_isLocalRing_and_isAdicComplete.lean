@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_TWLevelHeckeRing
-import Theorems.Thm_MonoidAlgebra_isLocalRing_of_isPGroup
-import Theorems.Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
-import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
-import Theorems.Thm_CohCarrier_H1_moduleFinite
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TWLevelHeckeRing
+public import Theorems.Thm_MonoidAlgebra_isLocalRing_of_isPGroup
+public import Theorems.Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite
+public import Theorems.Thm_CohCarrier_HeckeData_finite_ML_and_free_ML
+public import Theorems.Thm_CohCarrier_H1_moduleFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_TWLevel_HeckeRing_finite_and_isLocalRing_and_isAdicComplete
 attribute [-instance] IharaLemma.IdempotentSplitting.isScalarTower_base_cornerModule IharaLemma.IdempotentSplitting.isScalarTower_base_cornerRing IharaLemma.IdempotentSplitting.algebraBaseCornerRing IharaLemma.IdempotentSplitting.smulCornerModule IharaLemma.IdempotentSplitting.moduleCornerModule IharaLemma.IdempotentSplitting.isLocalRing_cornerRing IharaLemma.IdempotentSplitting.coeOutCornerRing IharaLemma.IdempotentSplitting.isMaximal_𝔪 IharaLemma.IdempotentSplitting.isScalarTower_cornerModule IharaLemma.IdempotentSplitting.isLocalization_cornerRing
 attribute [-simp] IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_apply IharaLemma.IdempotentSplitting.cornerRingLinearEquiv_symm_apply IharaLemma.IdempotentSplitting.coe_cornerSmul IharaLemma.IdempotentSplitting.mk.injEq IharaLemma.IdempotentSplitting.mk.sizeOf_spec IharaLemma.IdempotentSplitting.coe_toCornerRing IharaLemma.toCorner_apply
@@ -184,13 +188,13 @@ theorem diaML_eq_of_piQ_eq {u v : (ZMod (level N r qv))ˣ} (hu : u ∈ HR N r qv
         CohCarrier.conjHom (level N r qv) (HQ N r qv p πΔ) τ (κ * Additive.toMul γ * κ⁻¹) :=
       Subtype.ext (by
         simp only [CohCarrier.conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, hκ,
-          InvMemClass.coe_inv, mul_inv_rev]
+          InvMemClass.coe_inv]
         group)
     rw [hconj, map_mul (CohCarrier.conjHom (level N r qv) (HQ N r qv p πΔ) τ),
       map_mul (CohCarrier.conjHom (level N r qv) (HQ N r qv p πΔ) τ),
       map_inv (CohCarrier.conjHom (level N r qv) (HQ N r qv p πΔ) τ), ofMul_mul, ofMul_mul, ofMul_inv,
       map_add, map_add, map_neg]
-    simp only [ofMul_toMul, add_neg_cancel_comm]
+    simp only [add_neg_cancel_comm]
   apply LinearMap.ext
   intro x
   induction x using LocalizedModule.induction_on with
@@ -221,7 +225,7 @@ theorem diaML_mul' (u v : (ZMod (level N r qv))ˣ) :
         (CohCarrier.conjHom (level N r qv) (HQ N r qv p πΔ) σ (Additive.toMul γ))))
     congr 2
     apply Subtype.ext
-    simp only [CohCarrier.conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, mul_inv_rev]
+    simp only [CohCarrier.conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul]
     group
   apply LinearMap.ext
   intro z

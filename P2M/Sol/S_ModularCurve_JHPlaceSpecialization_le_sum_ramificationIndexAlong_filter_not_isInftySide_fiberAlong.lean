@@ -1,28 +1,30 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
-import Theorems.Thm_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_all
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_mul_dedekindPsi_sub
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
-import Theorems.Thm_ModularCurve_xHFunctionFieldBar_div_sup_adjoin_qExpand_jqModC_eq_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
-import Theorems.Thm_ModularCurve_finiteAlong_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_of_isAlgClosed
-import Theorems.Thm_ModularCurve_modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0
-import Theorems.Thm_AlgebraicCurve_separableAlong_of_charZero
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
-import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_WeierstrassCurve_ReductionMap
+public import Theorems.Thm_AlgebraicCurve_exists_place_over_of_simple_root_along
+public import Theorems.Thm_AlgebraicCurve_Place_ord_norm_sub_eq_ord_eval
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eq_all
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_mul_dedekindPsi_sub
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
+public import Theorems.Thm_ModularCurve_xHFunctionFieldBar_div_sup_adjoin_qExpand_jqModC_eq_xHFunctionFieldBar
+public import Theorems.Thm_ModularCurve_finrankAlong_eq_add_one_of_coe_eq_xHFunctionFieldBar
+public import Theorems.Thm_ModularCurve_finiteAlong_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
+public import Theorems.Thm_ModularCurve_inertiaDegAlong_eq_one_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_le_sum_ramificationIndexAlong_filter_not_isInftySide_fiberAlong
 attribute [-instance] ModularCurve.XHDRModelAtP.Mfib_chart_nonempty ModularCurve.XHDRModelAtP.Meta_chart_nonempty ModularCurve.XHDRModelAtP.smoothLocus_relDim ModularCurve.XHDRModelAtP.efib_iso ModularCurve.XHDRLevel.fact_jAt_ne_zero ModularCurve.XHDRModelAtP.eeta_iso ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.XHDRModelAtP.mk.sizeOf_spec ModularCurve.XHDRLevel.coe_jAt ModularCurve.XHDRModelAtP.πw_val ModularCurve.XHDRModelAtP.mk.injEq ModularCurve.IgusaScheme.ιInf_igusaTo_assoc ModularCurve.IgusaScheme.coe_jFull ModularCurve.IgusaScheme.coe_jInvChartInf ModularCurve.IgusaScheme.coe_jChartFin ModularCurve.IgusaScheme.ιFin_igusaTo ModularCurve.IgusaScheme.ιInf_igusaTo ModularCurve.IgusaScheme.ιFin_igusaTo_assoc AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase AlgebraicCurve.TwoChartIntegralModel.polynomialToChartFin_X AlgebraicCurve.TwoChartIntegralModel.coe_chartBaseChange AlgebraicCurve.TwoChartIntegralModel.polynomialToChartInf_X AlgebraicCurve.TwoChartIntegralModel.ιFin_toBase AlgebraicCurve.TwoChartIntegralModel.ιFin_toBase_assoc AlgebraicCurve.TwoChartIntegralModel.coe_jChartFin AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase_assoc AlgebraicCurve.TwoChartIntegralModel.coe_jInvChartInf AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec ModularCurve.ProjectiveLine.map_mk ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -164,7 +166,7 @@ private theorem red_eq_zero_of_mem_nonunits (hq : q.Prime) (r : A →+* k) (m : 
         rw [Polynomial.C_dvd_iff_dvd_coeff]
         intro i
         have hi := congrArg (fun Q : Polynomial (ZMod q) => Q.coeff i) h0
-        simp only [Polynomial.coeff_map, Polynomial.coeff_zero, algebraMap_int_eq, eq_intCast] at hi
+        simp only [Polynomial.coeff_map, Polynomial.coeff_zero, algebraMap_int_eq] at hi
         exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp hi
       rcases Int.isUnit_iff.mp (hprim (q : ℤ) hdvd) with h1 | h1 <;> omega
     refine IsAlgebraic.isIntegral ⟨p₁.map (algebraMap ℤ (ZMod q)), hred, ?_⟩
@@ -363,7 +365,7 @@ private theorem coeff_q_q_modEq (hq : q.Prime) (hKr : KroneckerCongruence q data
   have h1 : q ≠ 1 := hq.one_lt.ne'
   have e : (C (X : Polynomial (ZMod q)) ^ q - X) * (C X - X ^ q)
       = C (X ^ (q + 1)) - C (X ^ q) * X ^ q - C X * X ^ 1 + X ^ (q + 1) := by
-    simp only [map_pow, pow_one]
+    simp only [map_pow]
     ring
   rw [e, Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_sub, Polynomial.coeff_C,
     if_neg h0, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, if_pos rfl, Polynomial.coeff_C_mul,
@@ -868,7 +870,7 @@ theorem cusp_inftyH_full
   have hT : ∀ (L : ℕ) (H₀ : Subgroup (ZMod L)ˣ), ModularGroup.T ∈ CohCarrier.GammaH L H₀ := fun L H₀ => by
     apply ModularCurve.Gamma1_le_GammaH
     rw [CongruenceSubgroup.Gamma1_mem]
-    simp [ModularGroup.T]
+    simp
   haveI : (CohCarrier.GammaH (M / p) (infSubgroup p M H hpM)).FiniteIndex :=
     Subgroup.finiteIndex_of_le (ModularCurve.Gamma1_le_GammaH (M / p) (infSubgroup p M H hpM))
   haveI : (CohCarrier.GammaH M H).FiniteIndex := Subgroup.finiteIndex_of_le (ModularCurve.Gamma1_le_GammaH M H)
@@ -941,8 +943,7 @@ theorem cusp_inftyH_full
 
   have hnorm : w.ord (Algebra.norm (↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)))
         ((tInfH p M H hpM hpM2 hHp) - α (bO : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)))))
-        = w.ord ((Q.eval bO : w.toValuationSubring) : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) := by
-    exact Place.ord_norm_sub_eq_ord_eval w Q hQmin hdeg bO
+        = w.ord ((Q.eval bO : w.toValuationSubring) : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) := Place.ord_norm_sub_eq_ord_eval w Q hQmin hdeg bO
 
   have htne : ∀ cst : AlgebraicClosure ℚ, tInfH p M H hpM hpM2 hHp ≠ algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) cst := by
     intro cst h0
@@ -1045,7 +1046,7 @@ theorem sum_fiber_eq
   have hT : ∀ (L : ℕ) (H₀ : Subgroup (ZMod L)ˣ), ModularGroup.T ∈ CohCarrier.GammaH L H₀ := fun L H₀ => by
     apply ModularCurve.Gamma1_le_GammaH
     rw [CongruenceSubgroup.Gamma1_mem]
-    simp [ModularGroup.T]
+    simp
   haveI : (CohCarrier.GammaH (M / p) (infSubgroup p M H hpM)).FiniteIndex :=
     Subgroup.finiteIndex_of_le (ModularCurve.Gamma1_le_GammaH (M / p) (infSubgroup p M H hpM))
   haveI : (CohCarrier.GammaH M H).FiniteIndex := Subgroup.finiteIndex_of_le (ModularCurve.Gamma1_le_GammaH M H)

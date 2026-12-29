@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_germ_iotaFin_algebraMap_eq_germ_top_toBase_appTop
-import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_isMaximal_and_mem_and_isNoetherianRing_stalk_and_dense_and_mem_iff_of_mem_ssJSet_of_isPrimitiveRoot_mul_of_dvd
-import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
-import Theorems.Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
-import Theorems.Thm_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
-import Theorems.Thm_MvPowerSeries_mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_germ_iotaFin_algebraMap_eq_germ_top_toBase_appTop
+public import Theorems.Thm_IsLocalRing_exists_isLocalRing_adicCompletion_isAdicComplete_map_maximalIdeal_eq
+public import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevelOne_isMaximal_and_mem_and_isNoetherianRing_stalk_and_dense_and_mem_iff_of_mem_ssJSet_of_isPrimitiveRoot_mul_of_dvd
+public import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
+public import Theorems.Thm_RingHom_eq_of_forall_exists_sub_mem_pow_of_comp_eq
+public import Theorems.Thm_DrinfeldCurve_LocalChart_mem_of_mk_sum_C_mul_X_mem_span_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_linearPart_row_mem_maximalIdeal_of_coeffMap_of_drinfeldChartWitness_anchor_twoChartIntegralModel_of_isPrimitiveRoot_mul_of_dvd
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div
@@ -160,12 +164,12 @@ theorem solution
         RingHom.ker (MvPowerSeries.constantCoeff : MvPowerSeries (Fin 2) W →+* W) := by
       apply Ideal.span_le.mpr
       intro x hx
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-      rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, MvPowerSeries.constantCoeff_X]
+      simp only [Set.mem_insert_iff] at hx
+      rcases hx with rfl | rfl <;> simp [RingHom.mem_ker]
     have h2 := hker h1
     rw [RingHom.mem_ker, map_sub] at h2
     have hF : MvPowerSeries.constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W) = 0 := by
-      simp [DrinfeldCurve.LocalChart.drinfeldForm, MvPowerSeries.constantCoeff_X]
+      simp [DrinfeldCurve.LocalChart.drinfeldForm]
     rwa [hF, sub_zero] at h2
   have hrel_nu : ¬ IsUnit (MvPowerSeries.C (σ ϖ) * v - f * u) := by
     rw [MvPowerSeries.isUnit_iff_constantCoeff, map_sub, map_mul, map_mul, MvPowerSeries.constantCoeff_C, hf0,
@@ -240,7 +244,7 @@ theorem solution
       f u v hu hv hf
   obtain ⟨P₀, hP₀prime, hP₀X, hP₀ϖ, h₀, hh₀, hP₀lin⟩ := hBR1 1 0 (by
     rintro ⟨h1, -⟩
-    exact hp.one_lt.ne' (Int.natCast_dvd_natCast.mp (by simpa using h1) |> Nat.dvd_one.mp))
+    exact hp.one_lt.ne' (Int.natCast_dvd_natCast.mp (h1) |> Nat.dvd_one.mp))
   have hP₀lin' : mkS (MvPowerSeries.C (1 : W) * MvPowerSeries.X 0 + MvPowerSeries.C (0 : W) * MvPowerSeries.X 1 + h₀) ∈ P₀ := by
     simpa only [Int.cast_one, Int.cast_zero] using hP₀lin
   have HA := hanchor P₀ hP₀prime hP₀X hP₀ϖ ⟨h₀, hh₀, hP₀lin'⟩
@@ -326,19 +330,19 @@ theorem solution
       (fun s hs => hπ𝔪 _ (hθ𝔪 s hs)) (fun s hs => hπ𝔪 s hs)
       (by
         ext a
-        simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+        simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom]
         rw [Ideal.Quotient.eq]
         exact hθΨ a)
   have hθP : ∀ s : S, θ s - s ∈ P₀ := by
     intro s
     have := RingHom.congr_fun hT0 s
-    simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at this
+    simp only [Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at this
     exact (Ideal.Quotient.eq).mp this
 
   have hle : Ideal.span {MvPowerSeries.C (σ ϖ) * v - f * u} ≤
       RingHom.ker ((Ideal.Quotient.mk (Ideal.span {σ ϖ})).comp (MvPowerSeries.constantCoeff : MvPowerSeries (Fin 2) W →+* W)) := by
     rw [Ideal.span_le]; rintro x hx; rcases hx with rfl
-    simp [RingHom.mem_ker, hf0]
+    simp [hf0]
   have hXnu : ∀ jj : Fin 2, ¬ IsUnit (mkS (MvPowerSeries.X jj)) := by
     intro jj hunit
     have h := hunit.map (Ideal.Quotient.lift _ _ hle)
@@ -370,7 +374,7 @@ theorem solution
       b ∈ IsLocalRing.maximalIdeal W := by
     intro a b hab
     by_contra hb
-    have hbU : IsUnit b := by simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using hb
+    have hbU : IsUnit b := by simpa [mem_nonunits_iff] using hb
 
     have hX0 : mkS (MvPowerSeries.X 0) ∈ P₀ ⊔ J ^ 2 := by
       have : mkS (MvPowerSeries.X 0) = (mkS (MvPowerSeries.X 0) + mkS h₀) - mkS h₀ := by ring

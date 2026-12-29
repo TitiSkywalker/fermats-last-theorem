@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Real_poitouKernel_admissible_and_archBound
-import Theorems.Thm_NumberField_archTermDerived_le_log_abs_discr
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Real_poitouKernel_admissible_and_archBound
+public import Theorems.Thm_NumberField_archTermDerived_le_log_abs_discr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_odlyzko_bound_9805_of_isTotallyComplex_of_twentyfour_le_finrank
 
 set_option autoImplicit false

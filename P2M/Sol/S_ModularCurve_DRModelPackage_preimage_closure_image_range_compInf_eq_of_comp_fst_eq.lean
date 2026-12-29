@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_DRModel_isReduced_quotient_and_ncard_minimalPrimes_span_natCast_chartAlg_int
-import Definitions.Def_ModularCurve_DRModelPackage
-import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_DRModel_isReduced_quotient_and_ncard_minimalPrimes_span_natCast_chartAlg_int
+public import Theorems.Thm_ModularCurve_DRModelPackage_mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackage_preimage_closure_image_range_compInf_eq_of_comp_fst_eq
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve
 attribute [-instance] WeierstrassCurve.Univ.instCommRingPoly
@@ -86,12 +90,12 @@ theorem xpt_mem_T_iff (Q : PrimeSpectrum (A p)) : xpt p Q ∈ T p ↔ (p : A p) 
   constructor
   · intro h
     have : (p : ℤ) ∈ Ideal.comap (algebraMap ℤ (A p)) Q.asIdeal := by rw [h]; exact Ideal.mem_span_singleton_self _
-    simpa [Ideal.mem_comap] using this
+    simpa using this
   · intro h
     symm
     refine (Int.ideal_span_isMaximal_of_prime p).eq_of_le (Ideal.IsPrime.ne_top inferInstance) ?_
     rw [Ideal.span_le, Set.singleton_subset_iff]
-    simpa [Ideal.mem_comap] using h
+    simpa using h
 
 theorem exists_xpt_of_specializes {x : ↥(DRModel p)} {Q : PrimeSpectrum (A p)} (h : x ⤳ xpt p Q) :
     ∃ Q', x = xpt p Q' := by
@@ -294,7 +298,7 @@ include hP in
 
 theorem P_ne (hne : P 0 ≠ P 1) {i j : Fin 2} (hji : j ≠ i)
     (heq : xpt p ⟨P j, hP j⟩ = xpt p ⟨P i, hP i⟩) : False := by
-  have hPji : P j = P i := by simpa using congrArg PrimeSpectrum.asIdeal (xpt_injective p heq)
+  have hPji : P j = P i := congrArg PrimeSpectrum.asIdeal (xpt_injective p heq)
   apply hne
   fin_cases i <;> fin_cases j <;> simp_all
 
@@ -411,9 +415,8 @@ theorem solution
   haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   obtain ⟨-, hcard, -, -⟩ := ModularCurve.DRModel.isReduced_quotient_and_ncard_minimalPrimes_span_natCast_chartAlg_int p
   obtain ⟨P₀, P₁, hne, hmin⟩ := Set.ncard_eq_two.mp hcard
-  have hmin' : (Ideal.span {(p : A p)}).minimalPrimes = {(![P₀, P₁] : Fin 2 → Ideal (A p)) 0, (![P₀, P₁] : Fin 2 → Ideal (A p)) 1} := by
-    simpa using hmin
-  have hne' : (![P₀, P₁] : Fin 2 → Ideal (A p)) 0 ≠ (![P₀, P₁] : Fin 2 → Ideal (A p)) 1 := by simpa using hne
+  have hmin' : (Ideal.span {(p : A p)}).minimalPrimes = {(![P₀, P₁] : Fin 2 → Ideal (A p)) 0, (![P₀, P₁] : Fin 2 → Ideal (A p)) 1} := hmin
+  have hne' : (![P₀, P₁] : Fin 2 → Ideal (A p)) 0 ≠ (![P₀, P₁] : Fin 2 → Ideal (A p)) 1 := hne
   have hP : ∀ i, ((![P₀, P₁] : Fin 2 → Ideal (A p)) i).IsPrime := fun i => (mem_minimalPrimes_of_hmin p hmin' i).1.1
   exact ⟨preimage_closure_image_eq_of_comp p bc hbc₁ _ (preimage_closure_image_compInf p 𝔛 (hP := hP) κ hmin' hne'),
     preimage_closure_image_eq_of_comp p bc hbc₁ _ (preimage_closure_image_compZero p 𝔛 (hP := hP) κ hmin' hne')⟩

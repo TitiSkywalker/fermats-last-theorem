@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open ModularCurve AlgebraicCurve
 

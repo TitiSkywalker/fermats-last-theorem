@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_free_subalgebra_of_isNilpotent_ker_counit
 
 set_option autoImplicit false
@@ -251,7 +256,7 @@ theorem Λ_injective
   ext i
   have := DFunLike.congr_fun hker i
   rw [Finsupp.mapRange_apply, Finsupp.zero_apply] at this
-  simpa using this
+  exact this
 
 end Core
 

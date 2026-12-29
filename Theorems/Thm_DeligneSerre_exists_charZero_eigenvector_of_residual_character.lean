@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_DeligneSerre_exists_charZero_eigenvector_of_residual_character
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_DeligneSerre_exists_charZero_eigenvector_of_residual_character
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem DeligneSerre.exists_charZero_eigenvector_of_residual_character {T : Type*} [CommRing T] [Module.Finite ℤ T]
   [Module.IsTorsionFree ℤ T] {M : Type*} [AddCommGroup M] [Module T M] [Module.Finite T M] [FaithfulSMul T M]

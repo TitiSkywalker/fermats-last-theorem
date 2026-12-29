@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_place_residue_eq_algebraMap_of_maximalIdeal_eq_span_sup
 
 set_option autoImplicit false
@@ -309,7 +315,7 @@ theorem solution
       obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hyi0 hirr
       have hu' : y⁻¹ = ((u : ↥Q.toValuationSubring) : Fbar) * (ρ t) ^ n := by
         have := congrArg Subtype.val hu
-        simpa using this
+        exact this
       have h1 : ((u : ↥Q.toValuationSubring) : Fbar) * (((u⁻¹ : (↥Q.toValuationSubring)ˣ) :
           ↥Q.toValuationSubring) : Fbar) = 1 := congrArg Subtype.val u.mul_inv
       have e : y = ((u⁻¹ : (↥Q.toValuationSubring)ˣ) : ↥Q.toValuationSubring) * ((ρ t)⁻¹) ^ n := by

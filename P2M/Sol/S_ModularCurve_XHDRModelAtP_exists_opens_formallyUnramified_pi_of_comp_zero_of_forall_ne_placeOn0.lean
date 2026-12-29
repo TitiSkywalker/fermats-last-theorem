@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_opens_formallyUnramified_pi_of_comp_zero_of_forall_ne_placeOn0
 
 set_option autoImplicit false
@@ -70,7 +75,7 @@ theorem exists_formallyUnramified_away_of_baseChange
   letI iκ : Algebra (B' ⊗[R₀] κ) (B ⊗[R₀] κ) := φκ.toRingHom.toAlgebra
   haveI : IsScalarTower B' (B' ⊗[R₀] κ) (B ⊗[R₀] κ) := IsScalarTower.of_algebraMap_eq fun b => by
     show algebraMap B (B ⊗[R₀] κ) (φ b) = φκ (b ⊗ₜ 1)
-    simp [φκ, Algebra.TensorProduct.algebraMap_apply]
+    simp [φκ]
 
   haveI hpo : Algebra.IsPushout B' B (B' ⊗[R₀] κ) (B ⊗[R₀] κ) :=
     Algebra.IsPushout.tensorProduct_tensorProduct R₀ κ B' B (by ext k; simp [φκ, RingHom.algebraMap_toAlgebra])

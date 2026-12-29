@@ -1,15 +1,20 @@
-import Definitions.Def_EisensteinGeneral_FactorizationDatum
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family
-import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Homotopy.Lifting
-import P2M.Util
+module
+public import Definitions.Def_EisensteinGeneral_FactorizationDatum
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_AutomorphicForm_bigCell_eq_sum_pureTensor_of_flat_family
+public import Theorems.Thm_AutomorphicForm_exists_mem_adelicBorel_mul_eq
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Homotopy.Lifting
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Piece_exists_forall_nonempty_factorizationDatum
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one HeckePair.convTerm_mk HeckePair.coe_apply_add HeckePair.coe_apply_smul FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add LocalGL2.swapUnit_val
@@ -35,24 +40,24 @@ private theorem dt_weyl_mul_unipotent_mul_eq_aux {A : Type*} [CommRing A] (w b :
         = T * (w * unipotentGL2 ((r * p⁻¹) • (y + q * ((r⁻¹ : Aˣ) : A)))) := by
   refine ⟨⟨!![(r : A), 0; 0, (p : A)], !![((r⁻¹ : Aˣ) : A), 0; 0, ((p⁻¹ : Aˣ) : A)], ?_, ?_⟩, rfl, ?_⟩
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   · have hp : (p : A) * ((p⁻¹ : Aˣ) : A) = 1 := Units.mul_inv p
     have hr : (r : A) * ((r⁻¹ : Aˣ) : A) = 1 := Units.mul_inv r
     have hL : (!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) A) * !![1, y; 0, 1] * !![(p : A), q; 0, (r : A)]
         = !![0, (r : A); (p : A), q + y * r] := by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
     have hR : (!![(r : A), 0; 0, (p : A)] : Matrix (Fin 2) (Fin 2) A)
           * (!![0, 1; 1, 0] * !![1, (r * p⁻¹) • (y + q * ((r⁻¹ : Aˣ) : A)); 0, 1])
         = !![0, (r : A); (p : A), q + y * r] := by
       ext i j
       fin_cases i <;> fin_cases j
-      · simp [Matrix.mul_apply, Fin.sum_univ_two]
-      · simp [Matrix.mul_apply, Fin.sum_univ_two]
-      · simp [Matrix.mul_apply, Fin.sum_univ_two]
-      · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.smul_def]
+      · simp [Matrix.mul_apply]
+      · simp [Matrix.mul_apply]
+      · simp [Matrix.mul_apply]
+      · simp [Matrix.mul_apply, Units.smul_def]
         linear_combination ((r : A) * y + (r : A) * ((r⁻¹ : Aˣ) : A) * q) * hp + q * hr
     apply Units.ext
     simp only [Units.val_mul, hw, hbm, unipotentGL2_coe]
@@ -174,7 +179,7 @@ private theorem dt_isArchKFinite_rightTranslate (F : Type) [Field F] [NumberFiel
   have hL : (fun x => (fun g => φ (g * k)) (x * adelicArchGLInclAt F w ρ))
       = L (fun x => φ (x * (k⁻¹ * adelicArchGLInclAt F w ρ * k))) := by
     funext x
-    simp only [L, LinearMap.funLeft_apply]
+    simp only [L]
     congr 1
     group
   rw [hL, Finset.coe_image, ← Submodule.map_span]
@@ -688,7 +693,7 @@ private theorem exists_sum_factorization_weyl_unipotent_mul_of_flat
       norm_inv, hμ x, hν x, inv_one, mul_one]
   have hχcont : Continuous ⇑(μ * ν⁻¹) := by
     show Continuous fun x => (μ * ν⁻¹) x
-    simp only [MonoidHom.mul_apply, MonoidHom.inv_apply]
+    simp only [MonoidHom.mul_apply]
     exact hμc.mul hνc.inv
   choose tr htr using fun i => dt_exists_tau_real F (μ * ν⁻¹) hχu hχcont i (Rr i) (hRr i)
   choose tc htc using fun w => dt_exists_tau_complex F (μ * ν⁻¹) hχu hχcont w (Rc w) (hRc w)
@@ -798,7 +803,7 @@ private theorem exists_sum_factorization_weyl_unipotent_mul_of_flat
       simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, not_or, not_not] at hv'
       refine hv ?_
       show h' j v s ((a • (y + u)).2 v) = 1
-      simp only [h', if_neg hv'.1, Q]
+      simp only [h', if_neg hv'.1]
       exact dt_off_eq_one (μ * ν⁻¹) v s _ hv'.2
     rw [Finset.prod_congr rfl (fun i _ => dt_real_factor (Rr i) (tr i) (htr i) _ (kdat j i) s),
       Finset.prod_congr rfl (fun w _ =>

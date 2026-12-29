@@ -1,7 +1,13 @@
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Mathlib.CategoryTheory.Preadditive.FunctorCategory
-import Mathlib.Algebra.Category.Grp.Preadditive
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
+public import Mathlib.Algebra.Category.Grp.Preadditive
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_nsmul_fppfCohomology_eq_zero_of_nsmul_sections_eq_zero
 
 set_option autoImplicit false

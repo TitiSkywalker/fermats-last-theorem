@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_locally_mem_span_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_pullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_locally_mem_span_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isInvertible_det_of_isLocallyFreeOfRank
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_det_iso_det_pullback
 attribute [-simp] PresheafOfModules.pushforwardCongr_inv_app_app_apply PresheafOfModules.pushforwardNatTrans_app_app_apply PresheafOfModules.pushforwardCongr_hom_app_app_apply
 
@@ -166,7 +171,7 @@ lemma map_eta {U U' : (Y.Opens)ᵒᵖ} (i : U ⟶ U') (e : Γ(E, U.unop)) :
       eta ψ E U'.unop ((E.presheaf.map i : Γ(E, U.unop) ⟶ _) e) := by
   have hnat := ((pullbackPushforwardAdjunction ψ).unit.app E).mapPresheaf.naturality i
   have hx := ConcreteCategory.congr_hom hnat e
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
+  simp only [mapPresheaf_app] at hx
   exact hx.symm
 
 noncomputable abbrev preMap {Z : Scheme.{u}} (M : Z.Modules) {W W' : Z.Opens} (j : W' ⟶ W)
@@ -221,7 +226,7 @@ lemma bFun_natural {U U' : Y.Opens} (i : U' ⟶ U) (w : ⋀[Γ(Y, U)]^n Γ(E, U)
     rw [preMap_smul, bFun_smul, h, bFun_smul, Modules.map_smul]
     congr 1
     have := ConcreteCategory.congr_hom (ψ.naturality i.op) r
-    simp only [ConcreteCategory.comp_apply, Quiver.Hom.unop_op] at this
+    simp only [Quiver.Hom.unop_op] at this
     exact this
 
 noncomputable abbrev tgt : Y.PresheafOfModules :=
@@ -261,7 +266,7 @@ lemma β_toSh (U : Y.Opens) (w : ⋀[Γ(Y, U)]^n Γ(E, U)) :
   have h4 := congrArg (fun γ : pre n E ⟶ tgt ψ n E =>
     (((PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).map γ).app (op U))
       (show ((PresheafOfModules.toPresheaf Y.ringCatSheaf.obj).obj (pre n E)).obj (op U) from w)) h3
-  simp only [PresheafOfModules.toPresheaf_map_sheafificationHomEquiv_def] at h4
+  simp only at h4
   exact h4
 
 lemma α_unit_toSh (U : Y.Opens) (e : Fin n → Γ(E, U)) :
@@ -273,7 +278,7 @@ lemma α_unit_toSh (U : Y.Opens) (e : Fin n → Γ(E, U)) :
     Equiv.apply_symm_apply _ _
   rw [Adjunction.homEquiv_unit] at h1
   have h2 := congrArg (fun γ => (Modules.Hom.app γ U) (toSh n E U (exteriorPower.ιMulti _ n e))) h1
-  simp only [Modules.Hom.comp_app] at h2
+  simp only at h2
   rw [β_toSh, bFun_ιMulti] at h2
   exact h2
 
@@ -317,7 +322,7 @@ lemma app_res {Z : Scheme.{u}} {M N : Z.Modules} (φ : M ⟶ N) {W' W : Z.Opens}
     φ.app W' (res M h s) = res N h (φ.app W s) := by
   have hnat := φ.mapPresheaf.naturality (homOfLE h).op
   have hx := ConcreteCategory.congr_hom hnat s
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
+  simp only [mapPresheaf_app] at hx
   exact hx
 
 lemma preMap_comp {Z : Scheme.{u}} (M : Z.Modules) {W₁ W₂ W₃ : Z.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)

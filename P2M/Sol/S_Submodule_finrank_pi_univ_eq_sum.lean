@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_finrank_pi_univ_eq_sum
 
 open Module
@@ -19,7 +25,7 @@ theorem Submodule.finrank_pi_univ_eq_sum
     exact Subtype.ext (by rw [← happly x v, ← happly y v, hxy])
   have hrange : LinearMap.range φ = Submodule.pi Set.univ L := by
     ext y
-    simp only [LinearMap.mem_range, Submodule.mem_pi, Set.mem_univ, forall_true_left]
+    simp only [Submodule.mem_pi, Set.mem_univ, forall_true_left]
     constructor
     · rintro ⟨x, rfl⟩ v
       rw [happly]

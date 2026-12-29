@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PeriodOf
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PeriodOf
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitiveOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMapOf_gammaH_eq_comp_of_coe_eq_slash
 
 set_option autoImplicit false

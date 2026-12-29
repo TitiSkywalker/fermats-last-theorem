@@ -1,35 +1,26 @@
-import Definitions.Def_ModularCurve_FibreModelCuspChart
-import Definitions.Def_ModularCurve_CharPReduction
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
-import Theorems.Thm_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Mathlib.FieldTheory.Relrank
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
-import Mathlib.Algebra.Polynomial.Reverse
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Algebra.Polynomial.Bivariate
-import Mathlib.Algebra.BigOperators.Fin
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IntermediateField.Algebraic
-import Mathlib.RingTheory.AlgebraTower
-import Mathlib.RingTheory.Algebraic.Basic
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.IntegralClosure.GoingDown
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
-import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero
-import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FibreModelCuspChart
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_mem
+public import Theorems.Thm_ModularCurve_CharPReduction_mem_modularLocalized_of_eval2_monic
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
+public import Mathlib.Algebra.Polynomial.Reverse
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Theorems.Thm_ModularCurve_CharPModel_exists_monic_eval2_inv_mul_inv_pow_eq_zero
+public import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero
+public import Theorems.Thm_ModularCurve_CharPModel_exists_eq_const_mul_of_modularRedLocHom_eq_zero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CharPModel_exists_fibreModel_cuspChart_integrallyClosed_of_lift
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -268,7 +259,7 @@ theorem eval₂_Phi_jqModC (data : ModularPolynomialData N) :
       = eval₂RingHom (Int.castRingHom (LaurentSeries (AlgebraicClosure ℚ)))
           (jqModC (AlgebraicClosure ℚ)) := by
     refine Polynomial.ringHom_ext (fun a => ?_) ?_
-    · simp [evalAtJ_def]
+    · simp
     · rw [RingHom.comp_apply, evalAtJ_def, coe_eval₂RingHom, eval₂_X]
       show coeffEmb (AlgebraicClosure ℚ) ((Polynomial.aeval (R := ℤ) jq) X) = _
       rw [aeval_X, coeffEmb_jq]
@@ -284,7 +275,7 @@ theorem algebraMap_comp_subtype_comp_intPolyToFin :
         (intPolyToFin N A)
       = eval₂RingHom (Int.castRingHom (LaurentSeries (AlgebraicClosure ℚ)))
           (jqModC (AlgebraicClosure ℚ)) := by
-  refine Polynomial.ringHom_ext (fun a => by simp [intPolyToFin]) ?_
+  refine Polynomial.ringHom_ext (fun a => by simp) ?_
   simp only [RingHom.comp_apply, intPolyToFin, coe_eval₂RingHom, eval₂_X]
   exact coe_jBar N
 
@@ -577,7 +568,7 @@ theorem algebraMap_comp_subtype_comp_intPolyToInf :
         (intPolyToInf N A)
       = eval₂RingHom (Int.castRingHom (LaurentSeries (AlgebraicClosure ℚ)))
           (jqModC (AlgebraicClosure ℚ))⁻¹ := by
-  refine Polynomial.ringHom_ext (fun a => by simp [intPolyToInf]) ?_
+  refine Polynomial.ringHom_ext (fun a => by simp) ?_
   simp only [RingHom.comp_apply, intPolyToInf, coe_eval₂RingHom, eval₂_X]
   exact coe_jBar_inv N
 

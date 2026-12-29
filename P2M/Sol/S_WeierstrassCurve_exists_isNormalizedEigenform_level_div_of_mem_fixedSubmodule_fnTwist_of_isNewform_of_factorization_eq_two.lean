@@ -1,38 +1,32 @@
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib.NumberTheory.Padics.RingHoms
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_WeierstrassCurve_exists_isNormalizedEigenform_and_qCoeff_sub_apOfModel_mem_of_ideal_heckeAlgebra
-import Theorems.Thm_CohCarrier_exists_isMaximal_heckeAlgebra_mem_of_mem_parabolicHoms_of_isAbsolutelyIrreducible
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_H1_diamondRaw_eq_smul_heckeT_eq_smul_of_mem_fixedSubmodule_fnTwist
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Theorems.Thm_HeckeCharacter_IsFiniteOrderHeckeChar_exists_dirichletIdeleChar_eq_of_admitsModulus
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Definitions.Def_CohCarrier_Inst
-import Theorems.Thm_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_castAddHom_comp
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Mathlib.GroupTheory.Transfer
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed_light
-import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_restrict_index_two
-import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_galoisTrace_det_frobenius
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_WeierstrassCurve_exists_isNormalizedEigenform_and_qCoeff_sub_apOfModel_mem_of_ideal_heckeAlgebra
+public import Theorems.Thm_CohCarrier_exists_isMaximal_heckeAlgebra_mem_of_mem_parabolicHoms_of_isAbsolutelyIrreducible
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_exists_H1_diamondRaw_eq_smul_heckeT_eq_smul_of_mem_fixedSubmodule_fnTwist
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.Algebra.CharP.Lemmas
+public import Theorems.Thm_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
+public import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_restrict_index_two
+public import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_galoisTrace_det_frobenius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_isNormalizedEigenform_level_div_of_mem_fixedSubmodule_fnTwist_of_isNewform_of_factorization_eq_two
 attribute [-instance] CohCarrier.GammaHLower_finiteIndex ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite HeckeEis.instFiniteIndexHeckeUpper ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions
@@ -346,7 +340,7 @@ private theorem gamma_le_gammaH (N : ℕ) (H : Subgroup (ZMod N)ˣ) :
   refine ⟨hA0, ?_⟩
   have h1 : gamma0Units N ⟨A, hA0⟩ = 1 := by
     ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one]
     exact h11
   rw [h1]
   exact one_mem H
@@ -453,7 +447,7 @@ private theorem heckeT_mem_parabolicHoms (N : ℕ) (H : Subgroup (ZMod N)ˣ) (�
       (↥(GammaH N H) ⧸ GammaHUpper N H ℓ))) := Fintype.ofFinite _
   rw [MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot, toAdd_prod]
   refine Finset.sum_eq_zero fun q _ => ?_
-  simp only [MonoidHom.comp_apply, AddMonoidHom.coe_toMultiplicativeRight, Function.comp_apply,
+  simp only [MonoidHom.comp_apply, Function.comp_apply,
     toAdd_ofAdd]
   apply hφ
   rw [trace_conjL]
@@ -598,7 +592,7 @@ private theorem exists_apply_sub_smul_eq_natCast_smul (N : ℕ) (H : Subgroup (Z
   have key : (T.toIntLinearMap.restrict hT) x - nn • x = (p : ℤ) • ∑ i, d i • b i := by
     apply b.repr.injective
     ext i
-    simp only [map_sub, map_smul, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul, hTx, hx,
+    simp only [map_sub, map_smul, Finsupp.sub_apply, Finsupp.smul_apply, hTx, hx,
       b.repr_sum_self]
     exact hd i
   have key' := congrArg Subtype.val key
@@ -700,7 +694,7 @@ private theorem exists_integral_eigenclass_congr_of_complex_eigenclass
   · obtain ⟨ψ, hψ⟩ := exists_apply_sub_smul_eq_natCast_smul N H b (diamondRaw N H ℤ σ) (hDZ σ)
       m 1 c hc (hm (Sum.inr σ))
     refine ⟨ψ, ?_⟩
-    simpa only [one_smul, one_zsmul] using hψ
+    simpa only [one_zsmul] using hψ
   · haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
     exact exists_apply_sub_smul_eq_natCast_smul N H b (heckeT N H ℓ ℤ) (hTZ ℓ) m (n ℓ) c hc
       (hm (Sum.inl ⟨ℓ, hℓ, hS, hN⟩))
@@ -715,7 +709,7 @@ open scoped WeierstrassCurve.Affine in
 
 private theorem torsion_card (W : WeierstrassCurve ℤ) (p : ℕ) [Fact p.Prime] (hΔ : W.Δ ≠ 0) :
     Nat.card (Submodule.torsionBy ℤ ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point p) = p ^ 2 := by
-  haveI : (W.map (Int.castRingHom ℚ)).IsElliptic := ⟨by simp [WeierstrassCurve.map_Δ, isUnit_iff_ne_zero, hΔ]⟩
+  haveI : (W.map (Int.castRingHom ℚ)).IsElliptic := ⟨by simp [WeierstrassCurve.map_Δ, hΔ]⟩
   exact WeierstrassCurve.card_torsion_of_isAlgClosed_light (W.map (Int.castRingHom ℚ))
     (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero)
 
@@ -744,7 +738,7 @@ private theorem WeierstrassCurve.exists_residualGaloisRep_isAbsolutelyIrreducibl
         ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
           ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ ℓ →
             LinearMap.trace k ρbar.V (ρbar.ρ σ) = (W.apOfModel ℓ : k) := by
-  haveI : (W.map (Int.castRingHom ℚ)).IsElliptic := ⟨by simp [WeierstrassCurve.map_Δ, isUnit_iff_ne_zero, hΔ]⟩
+  haveI : (W.map (Int.castRingHom ℚ)).IsElliptic := ⟨by simp [WeierstrassCurve.map_Δ, hΔ]⟩
   refine ⟨ZMod p, inferInstance, inferInstance,
     (W.map (Int.castRingHom ℚ)).residualGaloisRepOf p (torsion_card W p hΔ) (torsion_finite_level W p hΔ),
     ?_, ?_, ?_⟩

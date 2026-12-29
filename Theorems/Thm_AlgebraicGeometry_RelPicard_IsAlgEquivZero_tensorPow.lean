@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_tensorPow
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import P2M.Sol.S_AlgebraicGeometry_RelPicard_IsAlgEquivZero_tensorPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
-import Theorems.Thm_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isReduced_of_smooth_of_field
+public import Theorems.Thm_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothOfRelativeDimension_exists_isAffineOpen_smooth_rank_one_etaleCoordinate_of_point
 
 set_option autoImplicit false
@@ -120,9 +125,9 @@ theorem exists_notMem_isDomain_away
       · exact Ideal.mul_mem_right r q (hfq q hq hne)
     have h0 : sInf (minimalPrimes R) = (⊥ : Ideal R) := by
       rw [minimalPrimes, Ideal.sInf_minimalPrimes]
-      simpa [nilradical] using nilradical_eq_zero R
+      simpa using nilradical_eq_zero R
     rw [h0] at hmem
-    simpa using hmem
+    exact hmem
   have hfQ₀ : f ∉ Q₀ := fun h ↦ hfP (hQ₀P h)
   refine ⟨f, hfP, fun Rf _ _ _ ↦ ?_⟩
   have hpowQ : ∀ (m : Submonoid.powers f) (r : R), (m : R) * r ∈ Q₀ → r ∈ Q₀ := by
@@ -171,7 +176,7 @@ theorem eval_algebraMap (M : Scheme.{0}) (πM : M ⟶ Spec (CommRingCat.of ℂ))
       (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom = 𝟙 _ := by
     rw [h1, h2]; simp
   have := congrArg (fun k ↦ k.hom z) h3
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.comp_apply, RingHom.id_apply] at this
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.id_apply] at this
   exact this
 
 theorem isStandardSmoothOfRelativeDimension_basicOpen (M : Scheme.{0})

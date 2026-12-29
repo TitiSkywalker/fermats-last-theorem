@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechReversal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechOrdered
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechReversal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_orev_ocup
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem res_ocup {m : ℕ} (s : K.OIdx m) {a b c : ℕ} (h : a + b = c) (α : (O
       Aval K s (K.ofrontFace a b c h t) (ht.trans (K.ointer_le_ointer_ofrontFace a b c h t)) α *
         Aval K s (K.obackFace a b c h t) (ht.trans (K.ointer_le_ointer_obackFace a b c h t)) β := by
   rw [OModulePresheaf.ocup_apply, (OModulePresheaf.unit π).res_smul, (OModulePresheaf.unit π).res_res]
-  simp only [Aval, rO]
+  simp only [Aval]
   rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]
   rfl
 
@@ -52,7 +58,7 @@ theorem Aval_orev {m : ℕ} (s : K.OIdx m) {c : ℕ} (u : K.OIdx c) (hu : K.oint
     (γ : (OModulePresheaf.unit π).ocochain K c) :
     Aval K s u hu ((OModulePresheaf.unit π).orev K c γ) =
       ((-1 : ℤ) ^ (c * (c + 1) / 2)) • Aval K s (u ∘ Fin.rev) (hu.trans (K.ointer_le_ointer_comp_rev u)) γ := by
-  simp only [Aval, rO]
+  simp only [Aval]
   rw [OModulePresheaf.orev_apply]
   change (V.presheaf.map (homOfLE hu).op).hom (((-1 : ℤ) ^ (c * (c + 1) / 2)) •
       (V.presheaf.map (homOfLE (K.ointer_le_ointer_comp_rev u)).op).hom (show Γ(V, _) from γ (u ∘ Fin.rev))) = _

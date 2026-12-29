@@ -1,20 +1,22 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FinCases
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_CerednikDrinfeld_Omega_coordSub_dvd_of_apply_eq_zero
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_eq_coordSub_pow_ordAt_mul_and_apply_ne_zero
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.FinCases
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_natCast_card_stabilizer_dvd_ordAt_sub_ordAt_of_mk_mem_invariantFieldOf_of_map_le_typePreserving
 
 set_option autoImplicit false
@@ -132,7 +134,7 @@ def shift (z : ↥Ω) (t : K₀) : ↥Ω := ⟨(z : K) + algebraMap K₀ K t, ad
 theorem coordSub_ne_zero (z : ↥Ω) : coordSub ϖ z ≠ 0 := by
   intro h
   have h1 := congrArg (fun F : ↥(holRing ϖ) => (F : ↥Ω → K) (shift z 1)) h
-  simp only [coordSub_apply, coe_shift, map_one, ZeroMemClass.coe_zero, Pi.zero_apply,
+  simp only [coordSub_apply, coe_shift, map_one, Pi.zero_apply,
     add_sub_cancel_left] at h1
   exact one_ne_zero h1
 
@@ -195,7 +197,7 @@ theorem eq_one_of_forall_coe_smul_eq (τ : PGL(2, K₀)) (z : ↥Ω)
   have hg : g = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 (g 0 0) h00) := by
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, h10, h01, h11]
+      simp [Matrix.diagonal, h10, h01, h11]
   rw [hg, Matrix.ProjGenLinGroup.mk_scalar]
 
 end Faithful
@@ -329,7 +331,7 @@ theorem iterate_expansion {z : ↥Ω} {σ : PGL(2, K₀)} (c : K) (k : ℕ) (E :
         σ • R, ?_⟩
     rw [pow_succ', mul_smul, hR, smul_add, smul_add, smul_mul', smul_mul', smul_pow', smul_pow',
       smul_algebraMap ϖ, hAM, mul_pow, mul_pow, hPk, Nat.cast_succ]
-    simp only [map_add, map_mul, map_one, map_natCast]
+    simp only [map_add, map_mul, map_one]
     generalize (1 + coordSub ϖ z *
         (algebraMap K ↥(holRing ϖ) c * coordSub ϖ z ^ k + coordSub ϖ z ^ (k + 1) * E)) ^ (k + 3) = W
     ring
@@ -348,7 +350,7 @@ theorem eq_one_of_zeta_eq_one
     have h1 : σ⁻¹ = 1 := by
       refine eq_one_of_forall_coe_smul_eq ϖ σ⁻¹ z fun w => ?_
       have := congrArg (fun F : ↥(holRing ϖ) => (F : ↥Ω → K) w) hfix
-      simp only [coe_smul_holRing_apply, coordSub_apply] at this
+      simp only [coordSub_apply] at this
       exact sub_left_injective this
     exact inv_eq_one.1 h1
   · exfalso
@@ -453,12 +455,12 @@ theorem chi_injective
   have hm : ((σ : ↥H) : PGL(2, K₀)) ^ orderOf σ = 1 := by
     have h1 : σ ^ orderOf σ = 1 := pow_orderOf_eq_one σ
     have h2 := congrArg (fun x : ↥(MulAction.stabilizer ↥H z) => ((x : ↥H) : PGL(2, K₀))) h1
-    simp only [Subgroup.coe_pow, Subgroup.coe_one] at h2
+    simp only [Subgroup.coe_pow] at h2
     exact h2
   have h := eq_one_of_zeta_eq_one ϖ hrk hex hlf hσ hm hmK hζ
   apply Subtype.ext
   apply Subtype.ext
-  simpa using h
+  exact h
 
 include hrk hex in
 

@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import Theorems.Thm_Ideal_exists_monoidHom_inertia_residueFieldUnits_ker_iff_of_uniformizer
-import Theorems.Thm_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius
-import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
-import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+public import Theorems.Thm_Ideal_exists_monoidHom_inertia_residueFieldUnits_ker_iff_of_uniformizer
+public import Theorems.Thm_Ideal_conj_smul_sub_mul_pow_mem_sq_of_frobenius
+public import Theorems.Thm_ExtCitation_liesOverPrime_primeLocalPlace
+public import Definitions.Def_ExtCitation_LocalLevelSubgroupsPD
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_exists_tame_generator_at_level
 
 set_option autoImplicit false
@@ -261,7 +266,7 @@ theorem GaloisRep.SecB.quotient_form
         have h3' : P.valuation ((r φ) ((algebraMap F (AlgebraicClosure ℚ)) (y : F))
             - ((algebraMap F (AlgebraicClosure ℚ)) (y : F)) ^ (q : ℕ)) < 1 := h3
         have e3 : ((res (r φ) • y - y ^ (q : ℕ) : 𝓞 F) : F) = ((res (r φ) • y : 𝓞 F) : F) - ((y : 𝓞 F) : F) ^ (q : ℕ) := by
-          simp only [NumberField.RingOfIntegers.coe_eq_algebraMap, map_sub, map_pow]
+          simp only [map_sub, map_pow]
         rw [e3, map_sub, map_pow, hcoe, hresapp]
         exact h3'
       have hφQ : ∀ z ∈ Q, res (r φ) • z ∈ Q := hstab φ

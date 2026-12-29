@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_le_integrableOn_and_jacquetTruncated3_eq_of_cellSectionOf
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
 attribute [-simp] SemialgHom.baseChange_of_algebraMap_tmul_left SemialgHom.baseChangeRightOfAlgebraMap_apply Pi.semialgHomPi_apply Pi.semialgHom_apply Module.Basis.rightBaseChange_apply LinearEquiv.coe_mulLeft LinearEquiv.coe_mulRight WithVal.semialgebraMap_toFun_ofVal Module.Basis.rightBaseChange_repr IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers.tensorCoe_tmul IsDedekindDomain.HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul SemialgHom.baseChangeRightOfAlgebraMap_coe IsDedekindDomain.HeightOneSpectrum.adicCompletion.integerBaseChangeLinearEquiv_tmul_apply SemialgHom.baseChange_of_algebraMap_tmul_right IsLocalization.map_moduleTensorEquiv_symm_tmul IsLocalization.leftModuleTensorEquiv_apply IsLocalization.moduleLid_symm_apply IsLocalization.leftModuleTensorEquiv_symm_apply IsLocalization.map_moduleTensorEquiv_tmul IsModuleTopology.continuousLinearEquiv_apply AlgEquiv.extendScalars_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_symm_apply IsModuleTopology.Module.Basis.equivFun_homeo_apply IsModuleTopology.continuousAlgEquivOfIsBiscalar_apply AlgEquiv.extendScalars_apply IsModuleTopology.continuousLinearEquiv_symm_apply SemialgHom.restrictScalars_toFun SemialgHom.mk.sizeOf_spec SemialgHom.mk.injEq SemialgHom.coe_coe coe_mk TensorProduct.RightActions.smul_def TensorProduct.RightActions.Module.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.LinearMap.baseChange_id TensorProduct.RightActions.algebraMap_eval TensorProduct.RightActions.Module.TensorProduct.comm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_symm_apply_tmul TensorProduct.RightActions.Algebra.TensorProduct.comm_apply_tmul
@@ -32,7 +36,7 @@ private theorem exists_forall_valued_sub_one_le_imp_eq_one_of_isLocallyConstant_
     have h1 : (1 : (v.adicCompletion ℚ)ˣ) ∈ Units.val ⁻¹' U := by
       rw [hUO]
       simp only [Set.mem_setOf_eq, map_one]
-    simpa using h1
+    exact h1
   obtain ⟨j, hj⟩ := exists_setOf_valued_sub_le_subset_of_isOpen v hU h1U
   refine ⟨j.toNat, fun u hu => ?_⟩
   have hle : WithZero.exp (-(j.toNat : ℤ) - 1) ≤ WithZero.exp (-j) := by
@@ -299,7 +303,7 @@ private def shearShiftTorusByX (x Δ : K) : Matrix (Fin 3) (Fin 3) K := !![1, 0,
 private theorem diagonal_eq_shearShiftTorusByX (x Δ : K) : Matrix.diagonal ![1, x / (x - Δ), (x - Δ) / x] =
     shearShiftTorusByX x Δ := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [shearShiftTorusByX, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [shearShiftTorusByX]
 
 private theorem unipMat_mul_shearShiftTorusByX (x Δ : K) :
     unipMat 0 (-(Δ / (x - Δ) ^ 2)) 0 * shearShiftTorusByX x Δ
@@ -350,7 +354,7 @@ private theorem valued_shearShiftByX_entry_le {x Δ : v.adicCompletion ℚ} {e :
     (h2 : Valued.v Δ ≤ Valued.v x * Valued.v x * e) : Valued.v (Δ / (x * (x - Δ))) ≤ e := by
   have hvx : Valued.v x ≠ (0 : WithZero (Multiplicative ℤ)) := (Valuation.ne_zero_iff _).mpr hx
   rw [map_div₀, map_mul, Valuation.map_sub_eq_of_lt_left _ hlt, div_le_iff₀ (zero_lt_iff.mpr (mul_ne_zero hvx hvx))]
-  simpa [mul_comm, mul_left_comm, mul_assoc] using h2
+  simpa [mul_comm, mul_assoc] using h2
 
 private theorem valued_shearShiftByX_entry_mul_le {x y z Δ : v.adicCompletion ℚ} {e : WithZero (Multiplicative
     ℤ)} (hx : x ≠ 0)
@@ -360,7 +364,7 @@ private theorem valued_shearShiftByX_entry_mul_le {x y z Δ : v.adicCompletion �
   have hvx : Valued.v x ≠ (0 : WithZero (Multiplicative ℤ)) := (Valuation.ne_zero_iff _).mpr hx
   rw [map_mul, map_div₀, map_mul, Valuation.map_sub_eq_of_lt_left _ hlt, div_mul_eq_mul_div,
     div_le_iff₀ (zero_lt_iff.mpr (mul_ne_zero hvx hvx))]
-  simpa [mul_comm, mul_left_comm, mul_assoc] using h3
+  simpa [mul_comm, mul_assoc] using h3
 
 private theorem shearShiftCompactByXGL_mem_and_congruent {x y z Δ : v.adicCompletion ℚ} (M : ℕ) (hx : x ≠ 0)
     (hlt : Valued.v Δ < Valued.v x) (h2 : Valued.v Δ ≤ Valued.v x * Valued.v x * WithZero.exp (-(M : ℤ)))
@@ -371,8 +375,7 @@ private theorem shearShiftCompactByXGL_mem_and_congruent {x y z Δ : v.adicCompl
   have hr : Valued.v (Δ / (x * (x - Δ))) ≤ WithZero.exp (-(M : ℤ)) := valued_shearShiftByX_entry_le v hx hlt h2
   have hrz : Valued.v (Δ / (x * (x - Δ)) * (z - x * y)) ≤ WithZero.exp (-(M : ℤ)) :=
       valued_shearShiftByX_entry_mul_le v hx hlt h3
-  have hM : WithZero.exp (-(M : ℤ)) ≤ (1 : WithZero (Multiplicative ℤ)) := by
-    simpa using WithZero.exp_le_exp.mpr (show (-(M : ℤ)) ≤ 0 by omega)
+  have hM : WithZero.exp (-(M : ℤ)) ≤ (1 : WithZero (Multiplicative ℤ)) := WithZero.exp_le_exp.mpr (show (-(M : ℤ)) ≤ 0 by omega)
   have hr1 : Valued.v (Δ / (x * (x - Δ))) ≤ (1 : WithZero (Multiplicative ℤ)) := hr.trans hM
   have hrz1 : Valued.v (Δ / (x * (x - Δ)) * (z - x * y)) ≤ (1 : WithZero (Multiplicative ℤ)) := hrz.trans hM
   refine ⟨(mem_localMaximalCompact3_iff (𝓞 ℚ) ℚ v).mpr ⟨fun i j => ?_, fun i j => ?_⟩, fun i j => ?_⟩
@@ -380,17 +383,17 @@ private theorem shearShiftCompactByXGL_mem_and_congruent {x y z Δ : v.adicCompl
     unfold shearShiftCompactByX
     set rz := Δ / (x * (x - Δ)) * (z - x * y) with hrz_def
     set r := Δ / (x * (x - Δ)) with hr_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hr1 | simpa using hrz1
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hr1 | exact hrz1
   · rw [shearShiftCompactByXGL_inv_coe]
     unfold shearShiftCompactByXInv
     set rz := Δ / (x * (x - Δ)) * (z - x * y) with hrz_def
     set r := Δ / (x * (x - Δ)) with hr_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hr1 | simpa using hrz1
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hr1 | exact hrz1
   · rw [shearShiftCompactByXGL_coe]
     unfold shearShiftCompactByX
     set rz := Δ / (x * (x - Δ)) * (z - x * y) with hrz_def
     set r := Δ / (x * (x - Δ)) with hr_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hr | simpa using hrz
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hr | exact hrz
 
 private theorem shearShiftByX_gl {x Δ : v.adicCompletion ℚ} (y z : v.adicCompletion ℚ) (hx : x ≠ 0) (hxΔ : x - Δ ≠ 0) :
     antidiagonal3 v * upperUnipotent3 (x - Δ) y (z - Δ * y)
@@ -399,7 +402,7 @@ private theorem shearShiftByX_gl {x Δ : v.adicCompletion ℚ} (y z : v.adicComp
               ![1, Units.mk0 (x / (x - Δ)) (div_ne_zero hx hxΔ), Units.mk0 ((x - Δ) / x) (div_ne_zero hxΔ hx)]
           * (antidiagonal3 v * upperUnipotent3 x y z) * shearShiftCompactByXGL v x y z Δ := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal3_coe, upperUnipotent3_coe, diagonal3_coe, shearShiftCompactByXGL_coe]
+  simp only [Units.val_mul, upperUnipotent3_coe, diagonal3_coe, shearShiftCompactByXGL_coe]
   have hd : (fun i => ((![1, Units.mk0 (x / (x - Δ)) (div_ne_zero hx hxΔ),
       Units.mk0 ((x - Δ) / x) (div_ne_zero hxΔ hx)] : Fin 3 → (v.adicCompletion ℚ)ˣ) i : v.adicCompletion ℚ))
         = ![1, x / (x - Δ), (x - Δ) / x] := by
@@ -436,7 +439,7 @@ private theorem shearShiftTorusByX_char_eq_one {χ : Fin 3 → ((v.adicCompletio
     have hn : ‖(x - Δ : v.adicCompletion ℚ)‖ = ‖x‖ := by
       rw [NumberField.FinitePlace.norm_def, NumberField.FinitePlace.norm_def, hvxΔ]
     have hx' : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-    simp [norm_div, hn, hx']
+    simp [hn, hx']
 
 private theorem principalSeries3_apply_shearShiftByX_eq {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)} {F :
     LocalGL3 v → ℂ} (hF : F ∈ principalSeries3 v χ)
@@ -482,8 +485,7 @@ private theorem apply_eq_of_eq_mul {χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →
   rw [hg, hm _ _ hk hk', mul_assoc, apply_upperUnipotent3_mul_of_mem_principalSeries3 hF,
     apply_diagonal3_mul_of_mem_principalSeries3 hF, hτ, hδ, one_mul, one_mul]
 
-private theorem exp_neg_natCast_le_one (M : ℕ) : WithZero.exp (-(M : ℤ)) ≤ (1 : WithZero (Multiplicative ℤ)) := by
-  simpa using WithZero.exp_le_exp.mpr (show (-(M : ℤ)) ≤ 0 by omega)
+private theorem exp_neg_natCast_le_one (M : ℕ) : WithZero.exp (-(M : ℤ)) ≤ (1 : WithZero (Multiplicative ℤ)) := WithZero.exp_le_exp.mpr (show (-(M : ℤ)) ≤ 0 by omega)
 
 private theorem exp_neg_natCast_le {M f : ℕ} (hMf : f + 1 ≤ M) :
     WithZero.exp (-(M : ℤ)) ≤ WithZero.exp (-(f : ℤ) - 1) := by
@@ -545,7 +547,7 @@ private theorem shearShiftCompactByZ_inv_mul (y z Δ : K) (hz : z ≠ 0) (hzΔ :
 private theorem diagonal_eq_shearShiftTorusByZ (y z Δ : K) :
     Matrix.diagonal ![1, z / (z - Δ * y), 1] = !![1, 0, 0; 0, z / (z - Δ * y), 0; 0, 0, (1 : K)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipMat_mul_shearShiftTorusByZ (y z Δ : K) :
     unipMat (Δ / z) 0 0 * !![1, 0, 0; 0, z / (z - Δ * y), 0; 0, 0, (1 : K)]
@@ -602,17 +604,17 @@ private theorem shearShiftCompactByZGL_mem_and_congruent (M : ℕ) {y z Δ : v.a
     unfold shearShiftCompactByZ
     set t := Δ * y / z with ht_def
     set s := Δ / z with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs.trans hM | simpa using h1t
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs.trans hM | simpa using h1t
   · show Valued.v (shearShiftCompactByZInv y z Δ i j) ≤ 1
     unfold shearShiftCompactByZInv
     set s' := Δ / (z - Δ * y) with hs'_def
     set u := z / (z - Δ * y) with hu_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs' | simpa using le_of_eq hu
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs' | exact le_of_eq hu
   · show Valued.v (shearShiftCompactByZ y z Δ i j - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) ≤ _
     unfold shearShiftCompactByZ
     set t := Δ * y / z with ht_def
     set s := Δ / z with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs | simpa using ht
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs | exact ht
 
 private theorem shearShiftByZ_gl (x : v.adicCompletion ℚ) {y z Δ : v.adicCompletion ℚ} (hz : z ≠ 0) (hzΔ : z - Δ
     * y ≠ 0) :
@@ -620,7 +622,7 @@ private theorem shearShiftByZ_gl (x : v.adicCompletion ℚ) {y z Δ : v.adicComp
       = upperUnipotent3 (Δ / z) 0 0 * diagonal3 v ![1, Units.mk0 (z / (z - Δ * y)) (div_ne_zero hz hzΔ), 1]
           * (antidiagonal3 v * upperUnipotent3 x y z) * shearShiftCompactByZGL v hz hzΔ := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal3_coe, upperUnipotent3_coe, diagonal3_coe]
+  simp only [Units.val_mul, upperUnipotent3_coe, diagonal3_coe]
   have hd : (fun i => ((![1, Units.mk0 (z / (z - Δ * y)) (div_ne_zero hz hzΔ), 1] :
       Fin 3 → (v.adicCompletion ℚ)ˣ) i : v.adicCompletion ℚ)) = ![1, z / (z - Δ * y), 1] := by
     funext i
@@ -692,7 +694,7 @@ private theorem diagonal_eq_plainShiftTorusByMinor (x y z Δ : K) :
     Matrix.diagonal ![(x * y - z) / (x * y - z - Δ * y), 1, 1]
       = !![(x * y - z) / (x * y - z - Δ * y), 0, 0; 0, 1, 0; 0, 0, (1 : K)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipMat_mul_plainShiftTorusByMinor (x y z Δ : K) :
     unipMat (-(Δ / (x * y - z - Δ * y))) 0 0 * !![(x * y - z) / (x * y - z - Δ * y), 0, 0; 0, 1, 0; 0, 0, (1 : K)]
@@ -757,17 +759,17 @@ private theorem plainShiftCompactByMinorGL_mem_and_congruent (M : ℕ) {x y z Δ
     unfold plainShiftCompactByMinor
     set t := Δ * y / (x * y - z) with ht_def
     set s := Δ / (x * y - z) with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs.trans hM | simpa using h1t
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs.trans hM | exact h1t
   · show Valued.v (plainShiftCompactByMinorInv x y z Δ i j) ≤ 1
     unfold plainShiftCompactByMinorInv
     set s' := Δ / (x * y - z - Δ * y) with hs'_def
     set u := (x * y - z) / (x * y - z - Δ * y) with hu_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs' | simpa using le_of_eq hu
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs' | exact le_of_eq hu
   · show Valued.v (plainShiftCompactByMinor x y z Δ i j - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) ≤ _
     unfold plainShiftCompactByMinor
     set t := Δ * y / (x * y - z) with ht_def
     set s := Δ / (x * y - z) with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs | simpa using ht
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs | exact ht
 
 private theorem plainShiftByMinor_gl {x y z Δ : v.adicCompletion ℚ} (hw : x * y - z ≠ 0) (hwΔ : x * y - z - Δ *
     y ≠ 0) :
@@ -776,7 +778,7 @@ private theorem plainShiftByMinor_gl {x y z Δ : v.adicCompletion ℚ} (hw : x *
           * diagonal3 v ![Units.mk0 ((x * y - z) / (x * y - z - Δ * y)) (div_ne_zero hw hwΔ), 1, 1]
           * (antidiagonal3 v * upperUnipotent3 x y z) * plainShiftCompactByMinorGL v hw hwΔ := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal3_coe, upperUnipotent3_coe, diagonal3_coe]
+  simp only [Units.val_mul, antidiagonal3_coe, diagonal3_coe]
   have hd : (fun i => ((![Units.mk0 ((x * y - z) / (x * y - z - Δ * y)) (div_ne_zero hw hwΔ), 1, 1] :
       Fin 3 → (v.adicCompletion ℚ)ˣ) i : v.adicCompletion ℚ)) = ![(x * y - z) / (x * y - z - Δ * y), 1, 1] := by
     funext i
@@ -819,7 +821,7 @@ private theorem valued_quot_mul_le {b c Δ : v.adicCompletion ℚ} {e : WithZero
   have hvb : Valued.v b ≠ (0 : WithZero (Multiplicative ℤ)) := (Valuation.ne_zero_iff _).mpr hb
   rw [map_mul, map_div₀, map_mul, Valuation.map_sub_eq_of_lt_left _ hlt, div_mul_eq_mul_div,
     div_le_iff₀ (zero_lt_iff.mpr (mul_ne_zero hvb hvb))]
-  simpa [mul_comm, mul_left_comm, mul_assoc] using h
+  simpa [mul_comm, mul_assoc] using h
 
 private theorem valued_one_add_le {t : v.adicCompletion ℚ} (ht : Valued.v t ≤ (1 : WithZero (Multiplicative ℤ))) :
     Valued.v ((1 : v.adicCompletion ℚ) + t) ≤ 1 :=
@@ -868,7 +870,7 @@ private theorem plainSecondShiftCompactByY_inv_mul (y z Δ : K) :
 private theorem diagonal_eq_plainSecondShiftTorusByY (y Δ : K) :
     Matrix.diagonal ![y / (y - Δ), (y - Δ) / y, 1] = !![y / (y - Δ), 0, 0; 0, (y - Δ) / y, 0; 0, 0, (1 : K)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipMat_mul_plainSecondShiftTorusByY (y Δ : K) (hy : y ≠ 0) (hyΔ : y - Δ ≠ 0) :
     unipMat (-(Δ / (y - Δ) ^ 2)) 0 0 * !![y / (y - Δ), 0, 0; 0, (y - Δ) / y, 0; 0, 0, (1 : K)]
@@ -919,17 +921,17 @@ private theorem plainSecondShiftCompactByYGL_mem_and_congruent (M : ℕ) {y z Δ
     unfold plainSecondShiftCompactByY
     set rz := Δ / (y * (y - Δ)) * z with hrz_def
     set r := Δ / (y * (y - Δ)) with hr_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hr1 | simpa using hrz1
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hr1 | exact hrz1
   · show Valued.v (plainSecondShiftCompactByYInv y z Δ i j) ≤ 1
     unfold plainSecondShiftCompactByYInv
     set rz := Δ / (y * (y - Δ)) * z with hrz_def
     set r := Δ / (y * (y - Δ)) with hr_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hr1 | simpa using hrz1
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hr1 | exact hrz1
   · show Valued.v (plainSecondShiftCompactByY y z Δ i j - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) ≤ _
     unfold plainSecondShiftCompactByY
     set rz := Δ / (y * (y - Δ)) * z with hrz_def
     set r := Δ / (y * (y - Δ)) with hr_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hr | simpa using hrz
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hr | exact hrz
 
 private theorem plainSecondShiftByY_gl (x : v.adicCompletion ℚ) {y : v.adicCompletion ℚ} (z : v.adicCompletion ℚ)
     {Δ : v.adicCompletion ℚ} (hy : y ≠ 0) (hyΔ : y - Δ ≠ 0) :
@@ -1015,7 +1017,7 @@ private theorem diagonal_eq_plainSecondShiftTorusByMinor (x y z Δ : K) :
     Matrix.diagonal ![1, (x * y - z - Δ * x) / (x * y - z), 1]
       = !![1, 0, 0; 0, (x * y - z - Δ * x) / (x * y - z), 0; 0, 0, (1 : K)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipMat_mul_plainSecondShiftTorusByMinor (x y z Δ : K) :
     unipMat 0 (Δ / (x * y - z)) 0 * !![1, 0, 0; 0, (x * y - z - Δ * x) / (x * y - z), 0; 0, 0, (1 : K)]
@@ -1076,18 +1078,18 @@ private theorem plainSecondShiftCompactByMinorGL_mem_and_congruent (M : ℕ) {x 
     unfold plainSecondShiftCompactByMinor
     set t := Δ * x / (x * y - z - Δ * x) with ht_def
     set s := Δ / (x * y - z - Δ * x) with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using h1t | simpa using hs.trans hM
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact h1t | exact hs.trans hM
   · show Valued.v (plainSecondShiftCompactByMinorInv x y z Δ i j) ≤ 1
     unfold plainSecondShiftCompactByMinorInv
     set u := (x * y - z - Δ * x) / (x * y - z) with hu_def
     set s' := Δ / (x * y - z) with hs'_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using le_of_eq hu | simpa using hs'
+    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using le_of_eq hu | exact hs'
   · show Valued.v (plainSecondShiftCompactByMinor x y z Δ i j
         - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) ≤ _
     unfold plainSecondShiftCompactByMinor
     set t := Δ * x / (x * y - z - Δ * x) with ht_def
     set s := Δ / (x * y - z - Δ * x) with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using ht | simpa using hs
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact ht | exact hs
 
 private theorem plainSecondShiftByMinor_gl {x y z Δ : v.adicCompletion ℚ} (hw : x * y - z ≠ 0)
     (hwΔ : x * y - z - Δ * x ≠ 0) :
@@ -1096,7 +1098,7 @@ private theorem plainSecondShiftByMinor_gl {x y z Δ : v.adicCompletion ℚ} (hw
           * diagonal3 v ![1, Units.mk0 ((x * y - z - Δ * x) / (x * y - z)) (div_ne_zero hwΔ hw), 1]
           * (antidiagonal3 v * upperUnipotent3 x y z) * plainSecondShiftCompactByMinorGL v hw hwΔ := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal3_coe, upperUnipotent3_coe, diagonal3_coe]
+  simp only [Units.val_mul, antidiagonal3_coe, diagonal3_coe]
   have hd : (fun i => ((![1, Units.mk0 ((x * y - z - Δ * x) / (x * y - z)) (div_ne_zero hwΔ hw), 1] :
       Fin 3 → (v.adicCompletion ℚ)ˣ) i : v.adicCompletion ℚ)) = ![1, (x * y - z - Δ * x) / (x * y - z), 1] := by
     funext i
@@ -1161,7 +1163,7 @@ private theorem shearSecondShiftCompactByZ_inv_mul (x z Δ : K) (hz : z ≠ 0) (
 private theorem diagonal_eq_shearSecondShiftTorusByZ (x z Δ : K) :
     Matrix.diagonal ![1, 1, (z - Δ * x) / z] = !![1, 0, 0; 0, 1, 0; 0, 0, ((z - Δ * x) / z : K)] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem unipMat_mul_shearSecondShiftTorusByZ (x z Δ : K) (hz : z ≠ 0) (hzΔ : z - Δ * x ≠ 0) :
     unipMat 0 (-(Δ / (z - Δ * x))) 0 * !![1, 0, 0; 0, 1, 0; 0, 0, ((z - Δ * x) / z : K)]
@@ -1219,17 +1221,17 @@ private theorem shearSecondShiftCompactByZGL_mem_and_congruent (M : ℕ) {x z Δ
     unfold shearSecondShiftCompactByZ
     set t := Δ * x / (z - Δ * x) with ht_def
     set s := Δ / (z - Δ * x) with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs.trans hM | simpa using h1t
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs.trans hM | exact h1t
   · show Valued.v (shearSecondShiftCompactByZInv x z Δ i j) ≤ 1
     unfold shearSecondShiftCompactByZInv
     set u := (z - Δ * x) / z with hu_def
     set s' := Δ / z with hs'_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs' | simpa using le_of_eq hu
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs' | exact le_of_eq hu
   · show Valued.v (shearSecondShiftCompactByZ x z Δ i j - (1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j) ≤ _
     unfold shearSecondShiftCompactByZ
     set t := Δ * x / (z - Δ * x) with ht_def
     set s := Δ / (z - Δ * x) with hs_def
-    fin_cases i <;> fin_cases j <;> simp <;> first | simpa using hs | simpa using ht
+    fin_cases i <;> fin_cases j <;> simp <;> first | exact hs | exact ht
 
 private theorem shearSecondShiftByZ_gl {x : v.adicCompletion ℚ} (y : v.adicCompletion ℚ) {z Δ : v.adicCompletion ℚ}
     (hz : z ≠ 0) (hzΔ : z - Δ * x ≠ 0) :
@@ -1238,7 +1240,7 @@ private theorem shearSecondShiftByZ_gl {x : v.adicCompletion ℚ} (y : v.adicCom
           hzΔ hz)]
           * (antidiagonal3 v * upperUnipotent3 x y z) * shearSecondShiftCompactByZGL v hz hzΔ := by
   apply Units.ext
-  simp only [Units.val_mul, antidiagonal3_coe, upperUnipotent3_coe, diagonal3_coe]
+  simp only [Units.val_mul, antidiagonal3_coe, diagonal3_coe]
   have hd : (fun i => ((![1, 1, Units.mk0 ((z - Δ * x) / z) (div_ne_zero hzΔ hz)] : Fin 3 → (v.adicCompletion ℚ)ˣ) i :
       v.adicCompletion ℚ)) = ![1, 1, (z - Δ * x) / z] := by
     funext i
@@ -1621,7 +1623,7 @@ private theorem measurableSet_partXA (c : ℤ) (M : ℕ) :
     letI := localBorel ℚ v
     MeasurableSet (partXA v c M) := by
   letI := localBorel ℚ v
-  simp only [partXA, Set.setOf_and]
+  simp only [partXA]
   exact (measurableSet_exp_lt_valued v (continuous_coordFst v) c).inter
     ((measurableSet_valued_le v (continuous_coordFst v) (c + 1)).inter
       ((measurableSet_valued_le v (continuous_coordSnd v) (c + 1)).inter
@@ -1632,7 +1634,7 @@ private theorem measurableSet_partXB (c : ℤ) (M : ℕ) :
     letI := localBorel ℚ v
     MeasurableSet (partXB v c M) := by
   letI := localBorel ℚ v
-  simp only [partXB, Set.setOf_and]
+  simp only [partXB]
   exact (measurableSet_exp_lt_valued v (continuous_coordFst v) c).inter
     ((measurableSet_valued_le v (continuous_coordFst v) (c + 1)).inter
       ((measurableSet_valued_le v (continuous_coordSnd v) (c + 1)).inter
@@ -1653,7 +1655,7 @@ private theorem measurableSet_partWB (c : ℤ) (M : ℕ) :
     letI := localBorel ℚ v
     MeasurableSet (partWB v c M) := by
   letI := localBorel ℚ v
-  simp only [partWB, Set.setOf_and, Set.setOf_or]
+  simp only [partWB, Set.setOf_or]
   exact (measurableSet_valued_le v (continuous_coordFst v) c).inter
     ((measurableSet_valued_le v (continuous_coordSnd v) (c + 1)).inter
       ((measurableSet_exp_lt_valued v (continuous_coordThd v) (2 * c - M - 1)).inter
@@ -1807,7 +1809,7 @@ private theorem setIntegral_partWS_eq_zero {χ : Fin 3 → ((v.adicCompletion �
   · exact preimage_eq_of_mapsTo (fun p hp => mapsTo_partWS v hc hΔ hp) (fun p hp => mapsTo_partWS v hc hΔn hp)
       (unipotentLeftShift_plainSnd_neg v Δ)
   · intro p hp
-    simp only [partWS, Set.mem_setOf_eq] at hp
+    simp only [partWS] at hp
     obtain ⟨-, h2, -, h4⟩ := hp
     rw [unipotentLeftShift_plainSnd]
     refine jacquetIntegrand_shift_eq v (by ring) (principalSeries3_apply_plainSecondShiftByY_eq v hF hm hχf hMf p.1
@@ -1840,7 +1842,7 @@ private theorem setIntegral_partWB_eq_zero {χ : Fin 3 → ((v.adicCompletion �
   · exact preimage_eq_of_mapsTo (fun p hp => mapsTo_partWB v hc hΔ hp) (fun p hp => mapsTo_partWB v hc hΔn hp)
       (unipotentShift_shearSnd_neg v Δ)
   · intro p hp
-    simp only [partWB, Set.mem_setOf_eq] at hp
+    simp only [partWB] at hp
     obtain ⟨h1, -, h3, -, -⟩ := hp
     have hΔx : Valued.v (Δ * p.1) ≤ WithZero.exp (1 + c) := valued_mul_le_exp v hΔ h1
     rw [unipotentShift_shearSnd]
@@ -1851,7 +1853,7 @@ private theorem setIntegral_partWB_eq_zero {χ : Fin 3 → ((v.adicCompletion �
 private theorem unipotentBall3_succ_diff_eq (c : ℤ) (M : ℕ) :
     unipotentBall3 v (c + 1) \ unipotentBall3 v c = (partXA v c M ∪ partXB v c M) ∪ (partWS v c M ∪ partWB v c M) := by
   ext p
-  simp only [Set.mem_diff, Set.mem_union, mem_unipotentBall3_iff, partXA, partXB, partWS, partWB, Set.mem_setOf_eq]
+  simp only [Set.mem_diff, Set.mem_union, mem_unipotentBall3_iff, partXA, partXB, partWS, Set.mem_setOf_eq]
   constructor
   · rintro ⟨⟨hx', hy', hz'⟩, hnot⟩
     rcases le_or_gt (Valued.v p.1) (WithZero.exp c) with hx | hx
@@ -1878,12 +1880,12 @@ private theorem unipotentBall3_succ_diff_eq (c : ℤ) (M : ℕ) :
 
 private theorem disjoint_partXA_partXB (c : ℤ) (M : ℕ) : Disjoint (partXA v c M) (partXB v c M) := by
   refine Set.disjoint_left.mpr fun p hA hB => ?_
-  simp only [partXA, partXB, Set.mem_setOf_eq] at hA hB
+  simp only [partXB, Set.mem_setOf_eq] at hA hB
   exact absurd hA.2.2.2.2 (not_le.mpr hB.2.2.2.2)
 
 private theorem disjoint_partWS_partWB (c : ℤ) (M : ℕ) : Disjoint (partWS v c M) (partWB v c M) := by
   refine Set.disjoint_left.mpr fun p hA hB => ?_
-  simp only [partWS, partWB, Set.mem_setOf_eq] at hA hB
+  simp only [partWS, Set.mem_setOf_eq] at hA hB
   exact absurd hA.2.2.2 (not_le.mpr hB.2.2.1)
 
 private theorem disjoint_partsX_partsW (c : ℤ) (M : ℕ) :
@@ -1891,15 +1893,15 @@ private theorem disjoint_partsX_partsW (c : ℤ) (M : ℕ) :
   refine Set.disjoint_left.mpr fun p hX hW => ?_
   have hx : WithZero.exp c < Valued.v p.1 := by
     rcases hX with h | h
-    · simp only [partXA, Set.mem_setOf_eq] at h
+    · simp only [partXA] at h
       exact h.1
     · simp only [partXB, Set.mem_setOf_eq] at h
       exact h.1
   have hx' : Valued.v p.1 ≤ WithZero.exp c := by
     rcases hW with h | h
-    · simp only [partWS, Set.mem_setOf_eq] at h
+    · simp only [partWS] at h
       exact h.1
-    · simp only [partWB, Set.mem_setOf_eq] at h
+    · simp only [partWB] at h
       exact h.1
   exact absurd hx' (not_le.mpr hx)
 

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_xAffineGaussian_psi_mul_torusPair_of_mulConvGaussian_profiles
 
 set_option autoImplicit false
@@ -167,10 +173,10 @@ theorem integrableOn_cpow_mul_W (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (h
   refine ⟨?_, ?_⟩
   · refine Integrable.congr ((i0.add i1).div_const 2) ?_
     exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => by
-      simp only [Pi.add_apply]; exact ((hpt t ht).1).symm)
+      simp only; exact ((hpt t ht).1).symm)
   · refine Integrable.congr ((i0.sub i1).div_const 2) ?_
     exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => by
-      simp only [Pi.sub_apply]; exact ((hpt t ht).2).symm)
+      simp only; exact ((hpt t ht).2).symm)
 
 end K7RA5
 
@@ -194,7 +200,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -230,7 +236,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -239,7 +245,7 @@ theorem signShift_re_nonneg (e : ZMod 2) : 0 ≤ (signShift e).re := by
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
   rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
+  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_im]
   rw [this, Real.exp_zero]
 
 theorem continuous_psi : Continuous ArchR.psi := by
@@ -309,7 +315,7 @@ theorem solution
         (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ (P b).1 * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ (P b).2 * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
-    intro b t ht; simpa only [hP] using hW b t ht
+    intro b t ht; simpa only using hW b t ht
   have hcond : ∀ A : ℂ, |ν₁.re| + |ν₂.re| - 3 / 2 < A.re →
       ∀ b : ZMod 2, -1 < (A + 1).re + ((P b).1).re ∧ -1 < (A + 1).re + ((P b).2).re := by
     intro A hA b
@@ -346,8 +352,7 @@ theorem solution
     calc ‖Wv‖ * ‖D.W (ArchR.diagOne u)‖ * t ^ (s.re - 1 / 2) * (t ^ 2)⁻¹
         = ‖Wv‖ * ‖D.W (ArchR.diagOne u)‖ * (t ^ (s.re - 1 / 2) * (t ^ 2)⁻¹) := by ring
       _ = ‖Wv‖ * ‖D.W (ArchR.diagOne u)‖ * t ^ α := by rw [e1]
-      _ ≤ ‖Wv‖ * (CF * (1 + |lam| ^ (-σF) * t ^ (-σF))) * t ^ α := by
-          exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hWn) hta
+      _ ≤ ‖Wv‖ * (CF * (1 + |lam| ^ (-σF) * t ^ (-σF))) * t ^ α := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hWn) hta
       _ = CF * (t ^ α * ‖Wv‖) + CF * |lam| ^ (-σF) * (t ^ α * t ^ (-σF) * ‖Wv‖) := by ring
       _ = CF * (t ^ α * ‖Wv‖) + CF * |lam| ^ (-σF) * (t ^ (α - σF) * ‖Wv‖) := by rw [e2]
 
@@ -355,7 +360,7 @@ theorem solution
     refine Integrable.mono' ((iW0.norm.const_mul CF).add (iW1.norm.const_mul (CF * |lam| ^ (-σF)))) hmT.aestronglyMeasurable ?_
     refine (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => ?_)
     have := key t ht (a * t * y₁ / y₂) (W t) (by rw [show a * t * y₁ / y₂ = lam * t by rw [hlam]; ring, abs_mul, abs_of_pos ht])
-    simpa only [hT, Pi.add_apply] using this
+    simpa only [Pi.add_apply] using this
 
   have hTneg : IntegrableOn (fun t => T (-t)) (Ioi 0) := by
     refine Integrable.mono' ((iW0n.norm.const_mul CF).add (iW1n.norm.const_mul (CF * |lam| ^ (-σF))))

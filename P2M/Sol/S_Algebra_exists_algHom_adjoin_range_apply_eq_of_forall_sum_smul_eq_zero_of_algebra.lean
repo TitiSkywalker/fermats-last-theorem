@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_algHom_adjoin_range_apply_eq_of_forall_sum_smul_eq_zero_of_algebra
 
 set_option autoImplicit false
@@ -79,8 +85,8 @@ theorem solution
   have hφv : ∀ i, φ (v i) = a i := by
     intro i
     rw [hφ (v i) (Finsupp.single i 1) ?_]
-    · simp [La, Finsupp.linearCombination_single]
-    · simp [Lt, v, Finsupp.linearCombination_single]
+    · simp [La]
+    · simp [Lt, v]
 
   have hval : LinearMap.range (S.val.toLinearMap) = S.toSubmodule := by
     ext x

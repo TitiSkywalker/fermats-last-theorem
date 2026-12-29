@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_iso_hom_comp_eq_comp_hom_of_comp_hom_eq_of_isClosedImmersion_of_forall_mem_range_or
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem ker_eq_vanishingIdeal {X Y : Scheme.{u}} [IsReduced X] (f : X ⟶ Y) :
     ← Scheme.IdealSheafData.vanishingIdeal_top, Scheme.IdealSheafData.map_vanishingIdeal]
   congr 1
   ext1
-  simp [Set.image_univ]
+  simp
 
 theorem image_eq_of_forall_mem_or {α : Type u} [TopologicalSpace α] (e : α ≃ₜ α) (Z₁ Z₂ : Set α)
     (hZ₁ : IsClosed Z₁) (hZ₂ : IsClosed Z₂) (hirr : IsPreirreducible Z₂)

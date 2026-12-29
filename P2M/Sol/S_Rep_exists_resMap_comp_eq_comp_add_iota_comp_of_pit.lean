@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import Definitions.Def_GroupCohomology_RelationModuleRes
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import Definitions.Def_GroupCohomology_RelationModuleRes
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_resMap_comp_eq_comp_add_iota_comp_of_pit
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ lemma homAdd_apply {V W : Rep.{u} k G} (χ : V ⟶ W) (v : V) : homAdd χ v = χ
 lemma hom_apply_eq_of_comp_eq {X Y Y' Z : Rep.{u} k G} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'} {g' : Y' ⟶ Z}
     (w : f ≫ g = f' ≫ g') (x : X) : g.hom (f.hom x) = g'.hom (f'.hom x) := by
   have := congrArg (fun φ => Rep.Hom.hom φ x) w
-  simpa [Rep.hom_comp] using this
+  simpa using this
 
 lemma freeLift_hom_single_single_one {α : Type u} {A : Rep.{u} k G} (f : α → A) (i : α) (g : G) :
     (Rep.freeLift k G A f).hom (Finsupp.single i (MonoidAlgebra.single g 1)) = A.ρ g (f i) := by
@@ -48,7 +54,7 @@ lemma PitCoker.finsupp₂_addHom_ext {α G M : Type} [AddCommGroup M] (φ ψ : (
   apply MonoidAlgebra.addHom_ext'
   intro g
   apply AddMonoidHom.ext_int
-  simpa using h a g
+  exact h a g
 
 open PitCoker in
 theorem solution

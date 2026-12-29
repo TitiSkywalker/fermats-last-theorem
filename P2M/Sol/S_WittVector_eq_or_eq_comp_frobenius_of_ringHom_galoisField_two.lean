@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_bijective_sum_map_mul_teichmuller_basis_of_perfectRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_eq_or_eq_comp_frobenius_of_ringHom_galoisField_two
 
 set_option autoImplicit false
@@ -196,7 +201,7 @@ theorem embeddings (g h : GaloisField p 2 →+* k) :
   · right
     ext x
     rw [← hτ x, ← hτn]
-    simp only [pow_one, RingHom.comp_apply]
+    simp only [pow_one]
     rw [hfrob]
     rfl
 

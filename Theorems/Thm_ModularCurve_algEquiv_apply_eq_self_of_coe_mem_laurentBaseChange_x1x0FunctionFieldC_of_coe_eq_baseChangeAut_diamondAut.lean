@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1Diamond
-import P2M.Util
-import P2M.Sol.S_ModularCurve_algEquiv_apply_eq_self_of_coe_mem_laurentBaseChange_x1x0FunctionFieldC_of_coe_eq_baseChangeAut_diamondAut
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X1Diamond
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_algEquiv_apply_eq_self_of_coe_mem_laurentBaseChange_x1x0FunctionFieldC_of_coe_eq_baseChangeAut_diamondAut
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

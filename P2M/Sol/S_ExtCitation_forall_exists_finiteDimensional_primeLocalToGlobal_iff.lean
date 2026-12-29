@@ -1,6 +1,11 @@
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import P2M.Util
+module
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_forall_exists_finiteDimensional_primeLocalToGlobal_iff
 
 set_option autoImplicit false

@@ -1,10 +1,14 @@
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZeta_eq_prod_localLFactorAt_mul_of_twistedDifference
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -102,7 +106,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -213,7 +217,7 @@ private theorem finset_sum (hq : q ≠ 0) {ι : Type*} (t : Finset ι) (P : ι �
     (h : ∀ i ∈ t, IsLaurentInQPow q (P i)) : IsLaurentInQPow q fun s => ∑ i ∈ t, P i s := by
   classical
   induction t using Finset.induction_on with
-  | empty => simpa using const q 0
+  | empty => exact const q 0
   | insert a t ha ih =>
     simp only [Finset.sum_insert ha]
     exact add hq (h a (Finset.mem_insert_self a t)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -267,7 +271,7 @@ private theorem modulus_cpow_of_mem_shell {j : ℤ} {x : v.adicCompletion ℚ} (
       rw [qv, ← Complex.ofReal_natCast, Complex.ofReal_log hq.le]
     rw [h, Complex.ofReal_im]
   have him : (Complex.log (qv v) * ((-j : ℤ) : ℂ)).im = 0 := by
-    simp [Complex.mul_im, hlog]
+    simp [hlog]
   rw [hbase, ← Complex.cpow_mul]
   · rw [him]
     exact neg_neg_of_pos Real.pi_pos
@@ -276,11 +280,9 @@ private theorem modulus_cpow_of_mem_shell {j : ℤ} {x : v.adicCompletion ℚ} (
 
 private def unitShell : Set (v.adicCompletion ℚ) := {x | Valued.v x = 1}
 
-private theorem isAddHaarMeasure_selfDualHaarAt' : (selfDualHaarAt ℚ v).IsAddHaarMeasure := by
-  exact WeylTranslateZeta.isAddHaarMeasure_selfDualHaarAt ℚ v
+private theorem isAddHaarMeasure_selfDualHaarAt' : (selfDualHaarAt ℚ v).IsAddHaarMeasure := WeylTranslateZeta.isAddHaarMeasure_selfDualHaarAt ℚ v
 
-private theorem sFinite_mulMeasure_selfDualHaarAt' : SFinite (mulMeasure (selfDualHaarAt ℚ v)) := by
-  exact WeylTranslateZeta.sFinite_mulMeasure_selfDualHaarAt ℚ v
+private theorem sFinite_mulMeasure_selfDualHaarAt' : SFinite (mulMeasure (selfDualHaarAt ℚ v)) := WeylTranslateZeta.sFinite_mulMeasure_selfDualHaarAt ℚ v
 
 attribute [local instance] sFinite_mulMeasure_selfDualHaarAt'
 
@@ -297,8 +299,7 @@ private theorem continuousOn_charExt_compl (χ : (v.adicCompletion ℚ)ˣ →* �
 
 private theorem map_mul_left_mulMeasure' (u : (v.adicCompletion ℚ)ˣ) :
     Measure.map (fun x : v.adicCompletion ℚ => (u : v.adicCompletion ℚ) * x) (mulMeasure (selfDualHaarAt ℚ v)) =
-      mulMeasure (selfDualHaarAt ℚ v) := by
-  exact WeylTranslateZeta.map_mul_left_mulMeasure ℚ v u
+      mulMeasure (selfDualHaarAt ℚ v) := WeylTranslateZeta.map_mul_left_mulMeasure ℚ v u
 
 private theorem measurable_modulus : Measurable fun x : v.adicCompletion ℚ => (modulus x : ℝ) := by
   have h : (fun x : v.adicCompletion ℚ => (modulus x : ℝ)) = fun x => ‖x‖ := by
@@ -431,7 +432,7 @@ private theorem mulMeasure_shell (j : ℤ) :
   have hvu : Valued.v (u : v.adicCompletion ℚ) = WithZero.exp (-j) := valued_uniformizerUnit_zpow v j
   have hpre : (fun x : v.adicCompletion ℚ => (u : v.adicCompletion ℚ) * x) ⁻¹' shell v j = unitShell v := by
     ext x
-    simp only [Set.mem_preimage, shell, unitShell, Set.mem_setOf_eq, map_mul, hvu]
+    simp only [Set.mem_preimage, shell, Set.mem_setOf_eq, map_mul, hvu]
     exact mul_eq_left₀ WithZero.exp_ne_zero
   conv_lhs => rw [← map_mul_left_mulMeasure' v u]
   rw [Measure.map_apply (measurable_const_mul _) (measurableSet_shell v j), hpre]
@@ -481,26 +482,26 @@ private theorem integrable_uncurry_mul {h : v.adicCompletion ℚ → ℂ} (hm : 
     have hw0 : w ≠ 0 := by
       rintro rfl
       simp [unitShell] at hw
-    simpa using integrable_comp_mul_left v hm hh (Units.mk0 w hw0)
+    exact integrable_comp_mul_left v hm hh (Units.mk0 w hw0)
   · refine (integrable_const (∫ a, ‖h a‖ ∂(mulMeasure (selfDualHaarAt ℚ v)))).congr ?_
     refine (ae_restrict_mem (measurableSet_unitShell v)).mono fun w hw => ?_
     have hw0 : w ≠ 0 := by
       rintro rfl
       simp [unitShell] at hw
     have := integral_comp_mul_left_real v hm.norm (Units.mk0 w hw0)
-    simpa using this.symm
+    exact this.symm
 
 private theorem exists_isLaurent_modulus_cpow (j : ℤ) :
     ∃ P : ℂ → ℂ, IsLaurentInQPow (qv v) P ∧
       ∀ x ∈ shell v j, ∀ s : ℂ, ((modulus x : ℝ) : ℂ) ^ s = P s := by
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg j
   · refine ⟨fun s => (qv v ^ (-s)) ^ n, ⟨Polynomial.X ^ n, 0, fun s => ?_⟩, fun x hx s => ?_⟩
-    · simp [Polynomial.eval_pow, Polynomial.eval_X, Complex.cpow_zero]
+    · simp [Polynomial.eval_X, Complex.cpow_zero]
     · rw [modulus_cpow_of_mem_shell v hx s]
       push_cast
       rw [neg_mul, ← mul_neg, Complex.cpow_nat_mul]
   · refine ⟨fun s => qv v ^ ((n : ℂ) * s), ⟨1, n, fun s => ?_⟩, fun x hx s => ?_⟩
-    · simp [Polynomial.eval_one]
+    · simp
     · rw [modulus_cpow_of_mem_shell v hx s]
       push_cast
       rw [neg_neg]
@@ -585,12 +586,10 @@ private noncomputable def twistedDiff (α : ℂ) (f : v.adicCompletion ℚ → �
   fun a => f a - α * f (a / (uniformizerUnit ℚ v : v.adicCompletion ℚ))
 
 private theorem integral_mul_left_mulMeasure' (c : v.adicCompletion ℚ) (hc : c ≠ 0) (F : v.adicCompletion ℚ → ℂ) :
-    ∫ x, F (c * x) ∂(mulMeasure (selfDualHaarAt ℚ v)) = ∫ x, F x ∂(mulMeasure (selfDualHaarAt ℚ v)) := by
-  exact WeylTranslateZeta.integral_mul_left_mulMeasure ℚ v c hc F
+    ∫ x, F (c * x) ∂(mulMeasure (selfDualHaarAt ℚ v)) = ∫ x, F x ∂(mulMeasure (selfDualHaarAt ℚ v)) := WeylTranslateZeta.integral_mul_left_mulMeasure ℚ v c hc F
 
 private theorem charExt_mul' (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (a b : v.adicCompletion ℚ) :
-    charExt χ (a * b) = charExt χ a * charExt χ b := by
-  exact WeylTranslateZeta.charExt_mul ℚ v χ a b
+    charExt χ (a * b) = charExt χ a * charExt χ b := WeylTranslateZeta.charExt_mul ℚ v χ a b
 
 private theorem modulus_uniformizerUnit_cpow (s : ℂ) :
     ((modulus (uniformizerUnit ℚ v : v.adicCompletion ℚ) : ℝ) : ℂ) ^ s = qv v ^ (-s) := by
@@ -631,7 +630,7 @@ private theorem integrable_comp_div_uniformizer (χ : (v.adicCompletion ℚ)ˣ �
       exact Complex.mul_cpow_ofReal_nonneg (modulus ϖ).2 (modulus _).2 s
     have hdiv : x / ϖ = (u : v.adicCompletion ℚ) * x := by
       rw [hu', div_eq_inv_mul]
-    simp only [Function.comp, hG]
+    simp only [Function.comp]
     rw [hdiv, hc, hm]
     ring
   rw [hfun]
@@ -766,7 +765,7 @@ private theorem localZeta_unitProj
         have hw0 : w ≠ 0 := by
           rintro rfl
           simp [unitShell] at hw
-        simpa using integral_comp_mul_left v hm (Units.mk0 w hw0)
+        exact integral_comp_mul_left v hm (Units.mk0 w hw0)
     _ = ∫ a, h a ∂(mulMeasure (selfDualHaarAt ℚ v)) := by
         rw [setIntegral_const, Complex.real_smul, ← mul_assoc,
           inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr (measureReal_unitShell_ne_zero v)), one_mul]
@@ -923,7 +922,7 @@ private theorem modulus_uniformizerUnit_le_one : modulus (uniformizerUnit ℚ v 
   have hq : (1 : ℝ≥0) ≤ (Ideal.absNorm v.asIdeal : ℝ≥0) := by
     have := one_lt_absNorm_real v
     exact_mod_cast this.le
-  simpa using zpow_le_one_of_nonpos₀ hq (by norm_num : (-1 : ℤ) ≤ 0)
+  exact zpow_le_one_of_nonpos₀ hq (by norm_num : (-1 : ℤ) ≤ 0)
 
 private theorem modulus_le_modulus_div_uniformizerUnit (t : v.adicCompletion ℚ) :
     modulus t ≤ modulus (t / (uniformizerUnit ℚ v : v.adicCompletion ℚ)) := by

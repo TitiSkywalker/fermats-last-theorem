@@ -1,7 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_DClassCoeff
-import P2M.Util
-import P2M.Sol.S_HeckeCohomology_commute_of_forall_eq_heckeH1_cTop_or_eq_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import P2M.Util
+public import P2M.Sol.S_HeckeCohomology_commute_of_forall_eq_heckeH1_cTop_or_eq_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

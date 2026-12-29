@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_LinearIndependent_exists_det_submatrix_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_LinearIndependent_exists_det_submatrix_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_linearIndependent_map_prod_of_coe_eq_coeffMap
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -28,7 +33,7 @@ theorem LinearIndependent.map_ringHom_apply {k₀ k : Type*} [Field k₀] [Field
   have hmul : M.mulVec g = 0 := by
     ext l
     have := congrFun hg (s l)
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply] at this
     rw [Matrix.mulVec, Pi.zero_apply, ← this]
     simp only [hM, Matrix.of_apply, dotProduct]
     exact Finset.sum_congr rfl fun j _ => mul_comm _ _

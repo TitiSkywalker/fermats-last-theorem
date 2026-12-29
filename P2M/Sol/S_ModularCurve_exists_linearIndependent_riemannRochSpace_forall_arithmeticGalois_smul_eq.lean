@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_Module_exists_basis_forall_semilinear_apply_eq_of_isGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_Module_exists_basis_forall_semilinear_apply_eq_of_isGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_linearIndependent_riemannRochSpace_forall_arithmeticGalois_smul_eq
 
 set_option autoImplicit false
@@ -134,7 +139,7 @@ theorem solution
     have hrepr := fam.sum_repr ⟨f, hf⟩
     have hf' : f = ∑ i, (fam.repr ⟨f, hf⟩ i) • (fam i : ↥(modularFunctionFieldBar M)) := by
       have := congrArg (Submodule.subtype V) hrepr
-      simp only [map_sum, map_smul, Submodule.subtype_apply] at this
+      simp only [map_sum, Submodule.subtype_apply] at this
       exact this.symm
     rw [hf', Finset.smul_sum]
     refine V.sum_mem fun i _ => ?_
@@ -216,5 +221,5 @@ theorem solution
     let σ' : Qb ≃ₐ[K₀] Qb := { σ with commutes' := fun x => hσK₀ x x.2 }
     have h1 : σ'.restrictScalars ℚ = σ := rfl
     have h2 := congrArg (fun v : V => (v : ↥(modularFunctionFieldBar M))) (hb i σ')
-    simp only [hρ_apply, h1] at h2
+    simp only [hρ_apply] at h2
     exact h2

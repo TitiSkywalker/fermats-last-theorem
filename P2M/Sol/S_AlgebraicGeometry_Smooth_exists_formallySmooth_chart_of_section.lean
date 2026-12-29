@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Smooth_exists_formallySmooth_chart_of_section
 
 set_option autoImplicit false
@@ -92,8 +98,7 @@ theorem exists_conormal_basis [Module.Free B Ω[B⁄R]] [Module.Finite B Ω[B⁄
       apply Subtype.ext; simp
     rw [hsum, map_sum] at h0
     simp_rw [LinearMap.map_smul_of_tower, hy] at h0
-    exact funext fun j => by
-      simpa using (Fintype.linearIndependent_iff.mp bI.linearIndependent c h0 j)
+    exact funext fun j => (Fintype.linearIndependent_iff.mp bI.linearIndependent c h0 j)
 
 end ConormalOfSection
 
@@ -227,11 +232,11 @@ theorem range_comp_quotient_eq {C : Type u} [CommRing C] (J : Ideal C) (hJ : IsN
     exact mem_nilradical.mpr ⟨n, by
       have := Ideal.pow_mem_pow hx n
       rw [hn] at this
-      simpa using this⟩
+      exact this⟩
   have hsurj : Function.Surjective (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))) :=
     (PrimeSpectrum.comap_quotientMk_bijective_of_le_nilradical hle).2
   ext y
-  simp only [Set.mem_range, Scheme.Hom.comp_apply]
+  simp only [Scheme.Hom.comp_apply]
   constructor
   · rintro ⟨q, rfl⟩; exact ⟨_, rfl⟩
   · rintro ⟨q, rfl⟩

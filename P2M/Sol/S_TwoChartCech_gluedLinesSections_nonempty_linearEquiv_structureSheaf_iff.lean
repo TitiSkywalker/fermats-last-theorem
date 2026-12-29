@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_gluedLinesSections_nonempty_linearEquiv_structureSheaf_iff
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem eval₂_invert (u : kˣ) (f : k[T;T⁻¹]) :
     rw [map_mul, invert_C, invert_T, eval₂_C_mul_T, eval₂_C_mul_T, zpow_neg, inv_zpow]
 
 theorem mem_support_invert_iff (f : k[T;T⁻¹]) (n : ℤ) : n ∈ (invert f).coeff.support ↔ -n ∈ f.coeff.support := by
-  simp [invert]
+  simp
 
 end LaurentAux
 
@@ -63,7 +69,7 @@ variable {k : Type u} [Field k] {s : ℕ} (a b : Fin s → kˣ) {lam : Fin s →
 
 theorem levalUnit_smul (u : kˣ) (r : k) (q : k[T;T⁻¹]) : levalUnit k u (r • q) = r * levalUnit k u q := by
   rw [LaurentPolynomial.smul_eq_C_mul, map_mul]
-  simp [levalUnit, LaurentPolynomial.eval₂_C]
+  simp [levalUnit]
 
 theorem smul_mem_polyPart {r : k} {q : k[T;T⁻¹]} (hq : q ∈ polyPart k) : r • q ∈ polyPart k :=
   fun n hn => hq n (Finsupp.support_smul hn)

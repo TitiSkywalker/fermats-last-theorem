@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
 
 namespace HilbertRecipOddPort
@@ -30,7 +36,7 @@ theorem exists_sq_eq_of_toZMod_eq_sq (hp2 : p ≠ 2) {c : ℤ_[p]} {s : ZMod p} 
   have htwo : ‖(2 : ℤ_[p])‖ = 1 := by
     have h := (PadicInt.norm_natCast_eq_one_iff (p := p) (n := 2)).mpr
       ((Nat.coprime_primes hp.out Nat.prime_two).mpr hp2)
-    simpa using h
+    exact h
   set F : ℤ_[p][X] := X ^ 2 - C c with hF
   have hFeval : aeval sl F = sl ^ 2 - c := by simp [hF]
   have hF'eval : aeval sl (derivative F) = 2 * sl := by
@@ -112,14 +118,14 @@ theorem solution
     have hrel : Z ^ 2 - (p : ℤ_[p]) * A * X ^ 2 - B * Y ^ 2 = 0 := by
       apply Subtype.val_injective
       simp only [PadicInt.coe_sub, PadicInt.coe_pow, PadicInt.coe_mul, PadicInt.coe_natCast,
-        PadicInt.coe_zero, hA, hB]
+        PadicInt.coe_zero, hB]
       linear_combination hZ
     have hpres : PadicInt.toZMod (p : ℤ_[p]) = 0 := by
       rw [map_natCast, ZMod.natCast_self]
 
     have hred : PadicInt.toZMod Z ^ 2 - PadicInt.toZMod B * PadicInt.toZMod Y ^ 2 = 0 := by
       have := congrArg PadicInt.toZMod hrel
-      simpa [map_sub, map_mul, map_pow, hpres] using this
+      simpa [map_mul, map_pow, hpres] using this
     by_cases hY : PadicInt.toZMod Y = 0
     ·
       exfalso
@@ -137,7 +143,7 @@ theorem solution
         (mul_eq_zero.mp hrel').resolve_left hp0
       have hX0 : PadicInt.toZMod A * PadicInt.toZMod X ^ 2 = 0 := by
         have := congrArg PadicInt.toZMod hrel''
-        simpa [map_sub, map_mul, map_pow, hpres] using this
+        simpa [map_mul, map_pow, hpres] using this
       have hX : PadicInt.toZMod X = 0 := by
         rcases mul_eq_zero.mp hX0 with h0 | h0
         · exact absurd h0 hAres
@@ -157,7 +163,7 @@ theorem solution
       obtain ⟨t, ht⟩ := exists_sq_eq_of_toZMod_eq_sq hp hs0 hBs
       refine ⟨(t : ℚ_[p]), ?_⟩
       have h := congrArg (fun s : ℤ_[p] ↦ (s : ℚ_[p])) ht
-      simp only [PadicInt.coe_pow, hB, Subtype.coe_mk] at h
+      simp only [PadicInt.coe_pow, hB] at h
       rw [← h]; ring
   · rintro ⟨w, hw⟩
     refine ⟨w, 0, 1, fun ⟨_, _, h1⟩ ↦ one_ne_zero h1, ?_⟩

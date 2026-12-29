@@ -1,29 +1,25 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_iotaGL_mul_upperUnipotent3_mul_scalar_mul_eq_of_forall_apply_iotaGL_eq
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_apply_iotaGL_mul_upperUnipotent3_mul_scalar_mul_eq_of_forall_apply_iotaGL_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integral_integral_iotaGL_mul_longWeyl3_mul_upperUnipotent3_eq_of_congruenceK1_of_centralChar_of_iotaGL_bump
 
 set_option autoImplicit false
@@ -66,7 +62,7 @@ noncomputable def hMat (u y : F) (hy : y ≠ 0) : GL (Fin 2) F :=
 theorem scalar_apply (t : Fˣ) (i j : Fin 3) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 3) t : GL (Fin 3) F) : Matrix (Fin 3) (Fin 3) F) i j =
       if i = j then (t : F) else 0 := by
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal_apply]
+  simp [Matrix.diagonal_apply]
 
 theorem longWeyl3_mul_upperUnipotent3 (u y : F) (hy : y ≠ 0) :
     (longWeyl3 : GL (Fin 3) F) * upperUnipotent3 u 0 y =
@@ -76,7 +72,7 @@ theorem longWeyl3_mul_upperUnipotent3 (u y : F) (hy : y ≠ 0) :
   ext i j
   simp only [Units.val_mul]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, upperUnipotent3, longWeyl3_coe, scalar_apply, hy]
+    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, longWeyl3_coe, scalar_apply, hy]
   all_goals first | (field_simp; ring) | field_simp | ring
 
 theorem iotaGL_mul_longWeyl3_mul_upperUnipotent3 (g : GL (Fin 2) F) (u y : F) (hy : y ≠ 0) :
@@ -89,7 +85,7 @@ theorem iotaGL_mul_longWeyl3_mul_upperUnipotent3 (g : GL (Fin 2) F) (u y : F) (h
 theorem iotaGL_unipotentGL2 (x : F) : iotaGL (AutomorphicForm.unipotentGL2 x) = (upperUnipotent3 x 0 0 : GL (Fin 3) F) := by
   apply Units.ext
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, AutomorphicForm.unipotentGL2_coe, upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, AutomorphicForm.unipotentGL2_coe]
 
 end Matrices
 
@@ -111,9 +107,9 @@ theorem kLow_mem_congruenceK1 (a b : p.adicCompletion ℚ)
     have hij : (((kLow a b)⁻¹ : GL (Fin 3) (p.adicCompletion ℚ)) : Matrix (Fin 3) (Fin 3) (p.adicCompletion ℚ)) i j =
         !![1, 0, 0; 0, 1, 0; -a, -b, 1] i j := rfl
     rw [hij]
-    fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg, ha1, hb1]
-  · simpa using ha
-  · simpa using hb
+    fin_cases i <;> fin_cases j <;> simp [ha1, hb1]
+  · exact ha
+  · exact hb
   · simp
 
 theorem apply_iotaGL_eq (ψ : AddChar (p.adicCompletion ℚ) ℂ)

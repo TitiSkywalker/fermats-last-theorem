@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_apply_eq_sum_mul_setIntegral_translate_of_invariant_of_admissible
 
 set_option autoImplicit false
@@ -30,7 +35,7 @@ theorem exists_finset_apply_eq_sum_eval {G : Type*} (W : Submodule ℂ (G → �
     (FiniteDimensional.mem_span_of_iInf_ker_le_ker hker)
   refine ⟨c.support, fun x => c x, fun v hv => ?_⟩
   have := congrArg (fun f : W →ₗ[ℂ] ℂ => f ⟨v, hv⟩) hc
-  simp only [Finsupp.sum, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, L, K,
+  simp only [Finsupp.sum, LinearMap.coe_sum, Finset.sum_apply, L, K,
     LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.proj_apply, smul_eq_mul] at this
   exact this.symm
 
@@ -65,11 +70,11 @@ theorem exists_open_stabilizer_of_mem_span {G : Type*} [Group G] [TopologicalSpa
         (continuous_const.mul continuous_id).mul continuous_const
       have : ((K.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup G) : Set G) =
           (fun k : G => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (K : Set G) := by
-        ext k; simp [Subgroup.mem_comap, MulAut.conj_apply]
+        ext k; simp [Subgroup.mem_comap]
       rw [this]; exact hK.preimage hc
     · intro k hk g
       have hk' : h⁻¹ * k * h ∈ K := by
-        simpa [Subgroup.mem_comap, MulAut.conj_apply] using hk
+        simpa [MulAut.conj_apply] using hk
       have := hw _ hk' (g * h)
       simp only [← mul_assoc, mul_inv_cancel_right] at this
       simpa [mul_assoc] using this
@@ -112,18 +117,18 @@ theorem exists_finset_coset_decomposition (Ω Ω' : Subgroup G) (hle : Ω' ≤ �
       have : rep q' = rep q * u * u'⁻¹ := by rw [heq, mul_inv_cancel_right]
       rw [this, mul_assoc, inv_mul_cancel_left]
     have hmem : (Quotient.out q : Ω)⁻¹ * (Quotient.out q' : Ω) ∈ H := by
-      simp only [H, Subgroup.mem_subgroupOf, Subgroup.coe_mul, Subgroup.coe_inv]
+      simp only [H, Subgroup.mem_subgroupOf, Subgroup.coe_mul]
       change (rep q)⁻¹ * rep q' ∈ Ω'
       rw [h1]; exact Ω'.mul_mem hu (Ω'.inv_mem hu')
     rw [← QuotientGroup.out_eq' q, ← QuotientGroup.out_eq' q']
     exact QuotientGroup.eq.2 hmem
   refine ⟨Finset.univ.image rep, ?_, ?_, ?_⟩
   · intro t ht
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ht
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ] at ht
     obtain ⟨q, rfl⟩ := ht
     exact hrepΩ q
   · intro t ht t' ht' hne
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ht ht'
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ] at ht ht'
     obtain ⟨q, rfl⟩ := ht
     obtain ⟨q', rfl⟩ := ht'
     refine Set.disjoint_left.2 fun x hx hx' => hne ?_
@@ -131,8 +136,7 @@ theorem exists_finset_coset_decomposition (Ω Ω' : Subgroup G) (hle : Ω' ≤ �
     obtain ⟨u', hu', hu'eq⟩ := hx'
     rw [hrep_eq q q' u hu u' hu' hu'eq.symm]
   · ext k
-    simp only [Set.mem_iUnion, Finset.mem_image, Finset.mem_univ, true_and, exists_prop,
-      Set.mem_image]
+    simp only [Set.mem_iUnion, Finset.mem_image, Finset.mem_univ, true_and, Set.mem_image]
     constructor
     · intro hk
       let q : Ω ⧸ H := QuotientGroup.mk ⟨k, hk⟩
@@ -161,7 +165,7 @@ theorem setIntegral_translate_eq_card_mul_sum (μ : Measure G) [μ.IsHaarMeasure
   refine ⟨T, hTsub, ?_, ?_⟩
   · conv_lhs => rw [hcover]
     rw [measure_biUnion_finset hdisj (fun t _ => hCm t)]
-    simp [hμC, Finset.sum_const, nsmul_eq_mul]
+    simp [Finset.sum_const, nsmul_eq_mul]
   · intro v hv g
     have hEq : ∀ t : G, Set.EqOn (fun k => v (g * k)) (fun _ => v (g * t)) ((fun x => t * x) '' (Ω' : Set G)) := by
       intro t k hk
@@ -191,7 +195,7 @@ theorem setIntegral_subgroup_mul_left (μ : Measure G) [μ.IsHaarMeasure] (Ω : 
     funext k
     by_cases hk : k ∈ (Ω : Set G)
     · have hk' : k₀ * k ∈ (Ω : Set G) := Ω.mul_mem hk₀ hk
-      simp [Set.indicator_of_mem, hk, hk']
+      simp [hk, hk']
     · have hk' : k₀ * k ∉ (Ω : Set G) := fun h =>
         hk (by simpa using Ω.mul_mem (Ω.inv_mem hk₀) h)
       simp [hk, hk']
@@ -296,6 +300,6 @@ theorem solution
   have hvbarW : vbar ∈ W := (hWmem vbar).2 ⟨hvbarV, hvbarΩ⟩
   rw [← hℓvbar, hTa vbar hvbarW, ← Finset.sum_coe_sort]
   refine Fintype.sum_equiv T.equivFin _ _ fun x => ?_
-  simp only [Equiv.symm_apply_apply, hvbar]
+  simp only [Equiv.symm_apply_apply]
   ring
 

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
 
-import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
-import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
-import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_conjBlock_of_mulConvGaussian_profile
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_integral_prod_eq_setIntegral_Ioi_setIntegral_Ioi_sum_reflections
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
+public import Theorems.Thm_LanglandsTunnell_integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_forall_integrable_postGaussian_torusTriple_conjBlock_of_mulConvGaussian_profile
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_integral_postGaussian_torusTriple_conjBlock_eq_mul_prod_GammaR_of_discreteProfile
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem injOn_div {y : ℝ} (hy : 0 < y) : InjOn (fun t : ℝ => y / t) (Ioi 0) 
   have ha0 : (a : ℝ) ≠ 0 := ne_of_gt ha
   have hb0 : (b : ℝ) ≠ 0 := ne_of_gt hb
   field_simp at hab
-  nlinarith [hab]
+  linarith [hab]
 
 theorem integral_W {y : ℝ} (hy : 0 < y) : ∫ t in Ioi (0:ℝ), (1 + y / t ^ 2) * E y t = 1 := by
   have h := MeasureTheory.integral_image_eq_integral_abs_deriv_smul (s := Ioi (0:ℝ))
@@ -111,7 +116,7 @@ theorem integral_E_eq {y : ℝ} (hy : 0 < y) :
   refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
   have ht0 : (t : ℝ) ≠ 0 := ne_of_gt ht
   have hpos : 0 ≤ y / t ^ 2 := by positivity
-  simp only [smul_eq_mul, abs_neg, abs_of_nonneg hpos, E]
+  simp only [abs_neg, abs_of_nonneg hpos, E]
   congr 2
   rw [div_div_cancel₀ hy.ne']
   ring
@@ -130,7 +135,7 @@ theorem integral_P {y : ℝ} (hy : 0 < y) : ∫ t in Ioi (0:ℝ), y / t ^ 2 * E 
     have h1 : 0 ≤ y / t ^ 2 := by positivity
     have h2 : 0 < E y t := E_pos y t
     rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg h1 h2.le)]
-    nlinarith
+    linarith
   have hEint : IntegrableOn (E y) (Ioi 0) := by
     refine Integrable.mono' hWint hmeasE (Filter.Eventually.of_forall fun t => ?_)
     have h1 : 0 ≤ y / t ^ 2 := by positivity
@@ -324,7 +329,7 @@ theorem pointwise (χ f W : ℝ → ℂ) (cC cE u₀ cP ρ Qe GA GB b₀ b₁ b�
     show (-1 : ℝ) * (-t) * y₁ / y₂ = t * y₁ / y₂ by ring,
     show (-1 : ℝ) * t * (-y₁) / y₂ = t * y₁ / y₂ by ring,
     show (-1 : ℝ) * (-t) * (-y₁) / y₂ = -(t * y₁ / y₂) by ring, hfn _ hτ]
-  simp only [mul_zero, zero_mul, zero_add, add_zero]
+  simp only [mul_zero, zero_mul, zero_add]
   rw [hfp _ hτ, ← discrete_eq Qe hτ]
   rw [show (-y₁) * y₂ = -(y₁ * y₂) by ring, inv_neg, hχn _ (by positivity),
     hχp _ (by positivity : (0:ℝ) < (y₁ * y₂)⁻¹), hcC]
@@ -339,8 +344,7 @@ theorem pointwise (χ f W : ℝ → ℂ) (cC cE u₀ cP ρ Qe GA GB b₀ b₁ b�
       ((Real.exp (-(Real.pi / y₁ ^ 2)) : ℝ) : ℂ) * ((Real.exp (-(Real.pi / y₂ ^ 2)) : ℝ) : ℂ) := by
     rw [← Complex.ofReal_mul, ← Real.exp_add]; congr 2; ring
   rw [hEt1, hEt2, hE12, hE12']
-  simp only [abs_neg, abs_inv, abs_mul, abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, neg_sq, inv_neg,
-    one_pow, mul_one]
+  simp only [abs_neg, abs_inv, abs_mul, abs_of_pos ht, abs_of_pos hy₁, abs_of_pos hy₂, neg_sq, one_pow, mul_one]
 
   have hIn : ∀ x : ℂ, x * (-Complex.I * ((-1 : ℝ) : ℂ)) ^ n * (-Complex.I * ((y₂ : ℝ) : ℂ)) ^ n =
       x * ((y₂ : ℝ) : ℂ) ^ n := by
@@ -657,20 +661,20 @@ theorem assemble (p₁ p₂ u u₀ cP cE ρ : ℂ) (a₀ : ZMod 2) (k n : ℕ) (
   have hK8pp := LanglandsTunnell.integral_mulConvGaussian_torusGauss_two_term_eq_GammaR_prod_div
     p₁ p₂ (u + (k : ℂ) / 2 + 1) (u + (k : ℂ) / 2 + 1 + 1) (s - 3 / 2) (-u₀ - 2) (-u₀ - cP - 2 * s - 1) hbal2
     (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
     (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
     (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
   have hbal1 : (-u₀ - 2) - (-u₀ - cP - 2 * s - 2) = 2 * (s - 3 / 2) + 2 + (p₁ + 1) + p₂ := by rw [hcP]; ring
   have hK8p := LanglandsTunnell.integral_mulConvGaussian_torusGauss_eq_GammaR_prod_div_of_balance
     (p₁ + 1) p₂ (u + (k : ℂ) / 2 + 1) (u + (k : ℂ) / 2 + 1 + 1) (s - 3 / 2) (-u₀ - 2) (-u₀ - cP - 2 * s - 2) hbal1
     (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
-    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.neg_re, Complex.div_ofNat_re, Complex.re_ofNat]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
+    (by simp only [Complex.add_re, Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.re_ofNat, Complex.natCast_re]; linarith)
 
   have eA1 : Complex.Gammaℝ (s - 3 / 2 - (-u₀ - 2) + p₁ + 1) = Complex.Gammaℝ (s + 1 / 2 + ((p₁ + u₀) + 1)) := by
     congr 1; ring
@@ -725,7 +729,7 @@ theorem assemble (p₁ p₂ u u₀ cP cE ρ : ℂ) (a₀ : ZMod 2) (k n : ℕ) (
   have hwre : 0 < (cP + cE + 2 * s + n + 1).re := by
     rw [hce, hn]
     simp only [Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, Complex.one_re,
-      Complex.natCast_re, zero_mul, sub_zero]
+      Complex.natCast_re, sub_zero]
     linarith
   have hw0 : (cP + cE + 2 * s + n + 1) ≠ 0 := by
     intro h; rw [h, Complex.zero_re] at hwre; exact lt_irrefl _ hwre
@@ -758,7 +762,7 @@ theorem quasiChar_neg (u : ℂ) (a : ZMod 2) (x : ℝ) (hx : x ≠ 0) :
   rcases ha with h | h
   · subst h; simp
   · subst h
-    simp only [one_ne_zero, if_false, ZMod.val_one, pow_one, Left.sign_neg, SignType.coe_neg]
+    simp only [one_ne_zero, ZMod.val_one, pow_one, Left.sign_neg, SignType.coe_neg]
     push_cast
     ring
 

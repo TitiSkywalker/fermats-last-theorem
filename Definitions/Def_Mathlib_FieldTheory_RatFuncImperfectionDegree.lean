@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -144,8 +150,7 @@ noncomputable def powerBasisAdjoinXPow (n : ℕ) (hn : n ≠ 0) :
 @[simp]
 theorem powerBasisAdjoinXPow_gen (n : ℕ) (hn : n ≠ 0) :
     (powerBasisAdjoinXPow K n hn).gen = RatFunc.X := by
-  simp only [powerBasisAdjoinXPow, PowerBasis.map_gen,
-    IntermediateField.adjoin.powerBasis_gen]
+  simp only [powerBasisAdjoinXPow, IntermediateField.adjoin.powerBasis_gen]
   rfl
 
 @[simp]

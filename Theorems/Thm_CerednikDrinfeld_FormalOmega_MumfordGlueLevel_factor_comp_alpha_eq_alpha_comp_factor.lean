@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlueLevel_factor_comp_alpha_eq_alpha_comp_factor
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordGlueLevel
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_FormalOmega_MumfordGlueLevel_factor_comp_alpha_eq_alpha_comp_factor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
 set_option autoImplicit false

@@ -1,30 +1,32 @@
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.NumberTheory.RamificationInertia.Unramified
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Invariant.Profinite
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.NumberTheory.Cyclotomic.Gal
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.Valuation.RamificationGroup
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Algebra.Algebra.Rat
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_WeierstrassCurve_valuation_torsion_of_coeff_prePsi_dvd
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Group.Units.Hom
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.NumberTheory.RamificationInertia.Unramified
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Invariant.Profinite
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.NumberTheory.Cyclotomic.Gal
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Definitions.Def_FLTPrelim_Ramification
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.Algebra.Algebra.Rat
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_WeierstrassCurve_valuation_torsion_of_coeff_prePsi_dvd
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.Group.Units.Hom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -158,7 +160,7 @@ p2m_export "ValuationSubring" "primeBelow_ne_bot"
 theorem span_natCast_isMaximal (hp : p.Prime) : (Ideal.span {(p : ℤ)}).IsMaximal :=
   ((Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hp.ne_zero)).mpr
     (Nat.prime_iff_prime_int.mp hp)).isMaximal
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
+    (by simpa using hp.ne_zero)
 
 private theorem _root_.ValuationSubring.under_int_primeBelow (hp : p.Prime) (hA : A.LiesOverPrime p) :
     (A.primeBelow L).under ℤ = Ideal.span {(p : ℤ)} := by
@@ -300,7 +302,7 @@ private theorem _root_.ValuationSubring.dvd_ramificationIdx_of_valuation_pow_eq 
 
   have hval' : w (z ^ m) = w ((p : L) ^ a) := by
     refine (hequiv.eq_iff).mp ?_
-    simp only [Valuation.comap_apply, map_pow, map_natCast]
+    simp only [Valuation.comap_apply, map_pow]
     exact hval
   rw [map_pow, map_pow, hw, A.adicValuation_natCast_eq_exp_neg_ramificationIdx L hp hA,
     ← he, ← WithZero.exp_nsmul] at hval'
@@ -695,7 +697,7 @@ private theorem _root_.ValuationSubring.exists_lift_valuation_sub_lt_one_of_mem_
         Ideal.Quotient.mk 𝔔 ((rsh g * σ₀) • b) := by
     intro b
     have h := congrArg (fun e => e (Ideal.Quotient.mk 𝔔 b)) ht
-    simp only [Ideal.Quotient.stabilizerHom_apply, hφ] at h
+    simp only [hφ] at h
     exact h
 
   refine ⟨(rsh (t : AlgebraicClosure ℚ ≃ₐ[L] AlgebraicClosure ℚ))⁻¹ * (rsh g * σ₀), ?_, ?_⟩
@@ -776,7 +778,7 @@ private theorem _root_.ValuationSubring.card_inertia_primeBelow_eq_ramificationI
     Ideal.ramificationIdxIn_eq_ramificationIdx (Ideal.span {(p : ℤ)}) (A.primeBelow L)
       (L ≃ₐ[ℚ] L),
     Ideal.ramificationIdx'_eq_ramificationIdx (Ideal.span {(p : ℤ)}) (A.primeBelow L)
-      (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)]
+      (by simpa using hp.ne_zero)]
 
 p2m_export "ValuationSubring" "card_inertia_primeBelow_eq_ramificationIdx"
 
@@ -812,7 +814,7 @@ private theorem _root_.ValuationSubring.ramificationIdx_primeBelow_eq_one_iff_is
   haveI : Fact p.Prime := ⟨hp⟩
   haveI := A.primeBelow_liesOver L hp hA
   rw [Ideal.ramificationIdx'_eq_ramificationIdx (Ideal.span {(p : ℤ)}) (A.primeBelow L)
-      (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero),
+      (by simpa using hp.ne_zero),
     Algebra.isUnramifiedAt_iff_of_isDedekindDomain]
 
 p2m_export "ValuationSubring" "ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt"
@@ -841,7 +843,7 @@ private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_
   refine Subgroup.eq_top_of_card_eq _ ?_
   rw [A.card_map_restrictNormalHom_inertiaSubgroupIn L hp hA,
     Ideal.ramificationIdx'_eq_ramificationIdx (Ideal.span {(p : ℤ)}) (A.primeBelow L)
-      (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero),
+      (by simpa using hp.ne_zero),
     IsCyclotomicExtension.Rat.ramificationIdx_eq_of_prime p L (A.primeBelow L),
     IsGalois.card_aut_eq_finrank,
     IsCyclotomicExtension.finrank (K := ℚ) (n := p) L

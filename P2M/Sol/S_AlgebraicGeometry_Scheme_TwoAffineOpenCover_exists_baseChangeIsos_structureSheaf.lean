@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ theorem iso_hom_comp_fstLeg :
       = ((fst c A) ∣_ U) ≫ hU.isoSpec.hom := by
   letI := algebraOfHom c U
   rw [pullbackAffineOpenIsoSpecTensor, ← pullbackSpecIso_inv_fst R Γ(X, U) A]
-  simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
+  simp only [Iso.trans_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
     pullback.lift_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc]
   rfl
 
@@ -101,7 +107,7 @@ theorem opens_ι_appTop_topIso_hom {Y : Scheme.{u}} (V : Y.Opens) :
 omit [CommRing R] in
 theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (W : Z.Opens) :
     W.topIso.inv ≫ (g ∣_ W).appTop ≫ (g ⁻¹ᵁ W).topIso.hom = g.app W := by
-  simp only [Scheme.Opens.topIso_inv, eqToHom_op, TopologicalSpace.Opens.map_top,
+  simp only [eqToHom_op, TopologicalSpace.Opens.map_top,
     Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
   erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
 

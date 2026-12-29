@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearAlgebra_exists_eigenvector_add_image_sum_sq_of_skew_of_posDef_hermitian
 
 set_option autoImplicit false
@@ -52,12 +58,12 @@ theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → �
         funext i
         have h := hlin 1 x x.2 y y.2 (b i) (hNM (b i).2)
         rw [one_smul, one_mul] at h
-        simpa using h
+        exact h
       map_smul' := fun z x => by
         funext i
         have h := hlin z x x.2 0 M₀.zero_mem (b i) (hNM (b i).2)
         rw [add_zero, form_zero_left M₀ B hlin (hNM (b i).2), add_zero] at h
-        simpa using h }
+        exact h }
 
   have hker : ∀ x : M₀, φ x = 0 → (x : W) ∈ orthoIn M₀ N B hlin hNM := by
     intro x hx
@@ -66,7 +72,7 @@ theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → �
     have hrepr : (⟨n, hn⟩ : N) = ∑ i, b.repr ⟨n, hn⟩ i • b i := (b.sum_repr ⟨n, hn⟩).symm
     have hn' : n = ∑ i, b.repr ⟨n, hn⟩ i • (b i : W) := by
       have := congrArg Subtype.val hrepr
-      simp only [Submodule.coe_sum, Submodule.coe_smul] at this
+      simp only [Submodule.coe_sum] at this
       exact this
 
     have hsum : ∀ (s : Finset (Fin (Module.finrank ℂ N))),
@@ -168,7 +174,7 @@ theorem exists_eigen_decomposition :
     have h := hy.apply_eq_smul
     have h' := congrArg Subtype.val h
     rw [LinearMap.restrict_apply] at h'
-    simpa using h'
+    exact h'
   have hy0 : (y : W) ≠ 0 := fun h => hy.2 (Subtype.ext h)
 
   set N : Submodule ℂ W := Submodule.span ℂ {(y : W)} with hNdef

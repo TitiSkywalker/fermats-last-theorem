@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchTestFactor_of_contDiff_of_hasCompactSupport_of_tsupport_subset_isUnit_det
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ private def adeleMatrix (E : Fin 2 → Fin 2 → mixedEmbedding.mixedSpace F) :
 open scoped Classical in
 private theorem continuous_adeleMatrix : Continuous (adeleMatrix F) := by
   refine continuous_matrix fun i j => ?_
-  simp only [adeleMatrix, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, RingEquiv.coe_toRingHom]
+  simp only [adeleMatrix, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply]
   exact (continuous_symm_ringEquiv_mixedSpace F).comp ((continuous_apply j).comp (continuous_apply i))
 
 open scoped Classical in

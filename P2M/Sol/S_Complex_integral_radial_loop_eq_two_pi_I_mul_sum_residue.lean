@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_integral_radial_loop_eq_two_mul_I_mul_setIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_integral_radial_loop_eq_two_mul_I_mul_setIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_integral_radial_loop_eq_two_pi_I_mul_sum_residue
 
 namespace RadialResidue

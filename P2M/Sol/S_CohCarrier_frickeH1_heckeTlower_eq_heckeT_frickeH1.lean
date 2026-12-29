@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Lower
-import Definitions.Def_CohCarrier_Fricke
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Lower
+public import Definitions.Def_CohCarrier_Fricke
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_frickeH1_heckeTlower_eq_heckeT_frickeH1
 
 set_option autoImplicit false
@@ -103,7 +109,7 @@ theorem frickeMat_conjUpperMat (A : SL(2, ℤ)) (hA : (N : ℤ) ∣ A 1 0) (hq :
   have hq0 : (q : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne q
   apply Matrix.SpecialLinearGroup.ext
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [frickeMat, conjUpperMat, conjLowerMat]
+  fin_cases i <;> fin_cases j <;> simp [conjUpperMat, conjLowerMat]
   ·
     obtain ⟨c, hc⟩ := hA
     rw [hc, mul_comm ((N : ℤ) * c) (q : ℤ), ← mul_assoc, mul_comm (q : ℤ) (N : ℤ), mul_assoc,

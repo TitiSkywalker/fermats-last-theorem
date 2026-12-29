@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_SiegelUnit_mem_span_levelBernoulliWeight_dilate_iff_even
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_exists_exponent_sum_levelBernoulliWeight_mul_eq_indicator_sub
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ namespace HSEPR1
 def W (q : ℕ) (t : ZMod q) : ℤ := 6 * ((t.val : ℕ) : ℤ) ^ 2 - 6 * (q : ℤ) * ((t.val : ℕ) : ℤ) + (q : ℤ) ^ 2
 
 theorem W_zero (q : ℕ) [NeZero q] : W q 0 = (q : ℤ) ^ 2 := by
-  simp [W, ZMod.val_zero]
+  simp [W]
 
 theorem sum_W (q : ℕ) [NeZero q] : ∑ t : ZMod q, W q t = (q : ℤ) := by
   obtain ⟨n, rfl⟩ : ∃ n, q = n + 1 := ⟨q - 1, (Nat.succ_pred_eq_of_pos (Nat.pos_of_ne_zero (NeZero.ne q))).symm⟩

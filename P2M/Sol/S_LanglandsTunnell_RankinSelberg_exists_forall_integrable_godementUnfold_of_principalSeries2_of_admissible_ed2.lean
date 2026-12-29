@@ -1,36 +1,28 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lintegral_enorm_jacquetIntegral_mul_whittaker_mul_translate_mul_row_le_of_admissible_of_chamber
-import Theorems.Thm_AutomorphicForm_lintegral_indicator_norm_le_mul_norm_det_rpow_lt_top
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_aestronglyMeasurable_godementUnfold_integrand
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_jacquetIntegral_mul_whittaker_mul_row_withDensity_of_admissible_of_chamber
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AutomorphicForm_secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lintegral_enorm_jacquetIntegral_mul_whittaker_mul_translate_mul_row_le_of_admissible_of_chamber
+public import Theorems.Thm_AutomorphicForm_lintegral_indicator_norm_le_mul_norm_det_rpow_lt_top
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_aestronglyMeasurable_godementUnfold_integrand
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_jacquetIntegral_mul_whittaker_mul_row_withDensity_of_admissible_of_chamber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_godementUnfold_of_principalSeries2_of_admissible_ed2
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -85,8 +77,7 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
       (fun x => ϖ ^ m * x) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ,
-      WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m :=
@@ -163,7 +154,7 @@ theorem isCompact_units_sphere : IsCompact {u : (F)ˣ | Valued.v (u : F) = 1} :=
     exact ⟨ho⟩
   have himage : (Units.val : (F)ˣ → F) '' {u : (F)ˣ | Valued.v (u : F) = 1} = {x : F | Valued.v x = 1} := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨u, hu, rfl⟩; exact hu
     · intro hx
@@ -274,11 +265,11 @@ theorem smooth_of_mem_span [TopologicalSpace G] [ContinuousMul G] (w : G → ℂ
     refine ⟨U.comap (MulAut.conj h⁻¹).toMonoidHom, ?_, ?_⟩
     · have hc : Continuous fun k : G => h⁻¹ * k * h⁻¹⁻¹ := (continuous_const.mul continuous_id).mul continuous_const
       have : ((U.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup G) : Set G) = (fun k : G => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (U : Set G) := by
-        ext k; simp [Subgroup.coe_comap, MulAut.conj_apply]
+        ext k; simp [MulAut.conj_apply]
       rw [this]
       exact hUo.preimage hc
     · intro k hk g
-      have hk' : h⁻¹ * k * h ∈ U := by simpa [Subgroup.mem_comap, MulAut.conj_apply] using hk
+      have hk' : h⁻¹ * k * h ∈ U := by simpa [MulAut.conj_apply] using hk
       show w (g * k * h) = w (g * h)
       have := hU _ hk' (g * h)
       rw [← this]
@@ -546,7 +537,7 @@ theorem partA [SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ))] [Loc
       _ = ‖Ph h‖ₑ * ∫⁻ g, Qn h g ∂P2 := lintegral_const_mul' _ _ enorm_ne_top
       _ ≤ ‖Ph h‖ₑ * ENNReal.ofReal (I * Lh h) := by
           refine mul_le_mul_right ?_ _
-          simpa only [hQn, hLh, hP2, entryMax, enorm_eq_nnnorm, mul_assoc] using hI h
+          simpa only [hQn, hLh, entryMax, enorm_eq_nnnorm, mul_assoc] using hI h
 
   have hbound : ∀ h : G2, ‖Ph h‖ₑ * ENNReal.ofReal (I * Lh h) ≤ ENNReal.ofReal (Mφ * I * K) * bnd h := by
     intro h
@@ -577,7 +568,7 @@ theorem partA [SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ))] [Loc
       · exfalso; rw [← h0] at hdn; linarith
       · exact h0
     have hL : Lh h ≤ K * d ^ (-(|τ| + (A : ℝ))) := by
-      simp only [hLh, hKdef]
+      simp only [hLh]
       exact loss_le B τ A hn0 hd0 hnB hdn
     have hLnn : 0 ≤ Lh h := by
       simp only [hLh]
@@ -612,7 +603,7 @@ theorem partA [SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ))] [Loc
                   ((modulus ((Matrix.GeneralLinearGroup.det gh.1 : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ s)) (g, h)‖ₑ ∂P2 ∂ν
       ≤ ∫⁻ h, ENNReal.ofReal (Mφ * I * K) * bnd h ∂ν := lintegral_mono fun h => (hinner h).trans (hbound h)
     _ = ENNReal.ofReal (Mφ * I * K) * ∫⁻ h, bnd h ∂ν := lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top (by simpa only [hbnd] using h4)
+    _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top (by simpa only using h4)
 
 theorem main
     (μ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hμ : ∀ i, IsLocallyConstant (μ i))

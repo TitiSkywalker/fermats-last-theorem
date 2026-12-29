@@ -1,16 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
-import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
-import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_AdelicFourier_isLocallyConstant_and_hasCompactSupport_prod_mul_ite_forall_mem_adicCompletionIntegers
+public import Theorems.Thm_WhittakerBlock_isHaarMeasure_unipotentHaar3
+public import Theorems.Thm_WhittakerBlock_isMulRightInvariant_unipotentHaar3
+public import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_whittakerBlock_one_eq_lintegral_and_eq_smul_map_withDensity_haar
@@ -271,13 +274,13 @@ private theorem swap01_conj (a : Rˣ) :
     (swap01 : Matrix (Fin 3) (Fin 3) R) * (diagonal fun k => ((Function.update (1 : Fin 3 → Rˣ) 0 a k : Rˣ) : R)) *
       swap01 = diagonal fun k => ((Function.update (1 : Fin 3 → Rˣ) 1 a k : Rˣ) : R) := by
   ext x y; fin_cases x <;> fin_cases y <;> simp only [Matrix.mul_apply, Fin.sum_univ_three] <;>
-    simp [swap01, Function.update_apply]
+    simp [swap01]
 
 private theorem swap02_conj (a : Rˣ) :
     (swap02 : Matrix (Fin 3) (Fin 3) R) * (diagonal fun k => ((Function.update (1 : Fin 3 → Rˣ) 0 a k : Rˣ) : R)) *
       swap02 = diagonal fun k => ((Function.update (1 : Fin 3 → Rˣ) 2 a k : Rˣ) : R) := by
   ext x y; fin_cases x <;> fin_cases y <;> simp only [Matrix.mul_apply, Fin.sum_univ_three] <;>
-    simp [swap02, Function.update_apply]
+    simp [swap02]
 
 private theorem apply_conj_invol (ρ : GL (Fin 3) R →* M) (P : Matrix (Fin 3) (Fin 3) R) (hP : P * P = 1)
     (g h : GL (Fin 3) R) (hc : P * (g : Matrix (Fin 3) (Fin 3) R) * P = h) : ρ g = ρ h := by
@@ -450,7 +453,7 @@ private theorem eq_one_of_apply_scalar (hP : HasIdempotentPivots R) (h2 : IsUnit
       (g₃ : Matrix (Fin 3) (Fin 3) R) 2 1] (by
       have := congrFun (congrFun (g₃.inv_mul) 1) 1
       rw [Matrix.mul_apply, Matrix.one_apply_eq, Fin.sum_univ_three, h₃01, mul_zero, zero_add] at this
-      simpa [dotProduct, Fin.sum_univ_three] using this)
+      simpa [Fin.sum_univ_three] using this)
   refine (Subgroup.mul_mem_cancel_left (h := hW (pivot₂ f) (pivot₂_mul_self fii fij fsum))).mp ?_
   set g₄ : GL (Fin 3) R := glOf (pivot₂ f) (pivot₂ f) (pivot₂_mul_self fii fij fsum) * g₃ with hg₄
   have h₄11 : IsUnit ((g₄ : Matrix (Fin 3) (Fin 3) R) 1 1) := by
@@ -638,7 +641,7 @@ section Torsion
 private theorem units_pow_eq_one {n : ℕ} (hn : n ≠ 0) (x : ℝ≥0ˣ) (hx : x ^ n = 1) : x = 1 := by
   have h1 : ((x : ℝ≥0) : ℝ) ^ n = 1 := by
     have := congrArg (fun u : ℝ≥0ˣ => ((u : ℝ≥0) : ℝ)) hx
-    simpa using this
+    exact this
   have h2 : ((x : ℝ≥0) : ℝ) = 1 := by
     rcases (pow_eq_one_iff_of_ne_zero hn).mp h1 with h | ⟨h, -⟩
     · exact h
@@ -1140,7 +1143,7 @@ private theorem map_upperUnipotent3 {A B : Type} [CommRing A] [CommRing B] (f : 
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply, upperUnipotent3_coe]
+    simp [RingHom.mapMatrix_apply, Matrix.map_apply, upperUnipotent3_coe]
 
 private theorem locUnip_componentAt3 {n : AdelicGL 3 (𝓞 ℚ) ℚ} (hn : n ∈ WhittakerBlock.unipotentSubgroup3)
     (p : HeightOneSpectrum (𝓞 ℚ)) : LocUnip p (componentAt3 (𝓞 ℚ) ℚ p n) := by
@@ -1811,7 +1814,7 @@ private theorem measurable_finitePivot (p : HeightOneSpectrum (𝓞 ℚ)) :
     Measurable fun x : Fin 3 → 𝔸 => finitePivot p (rowAt p x) := by
   have hunit : ∀ j, MeasurableSet {x : Fin 3 → 𝔸 | Valued.v (rowAt p x j) = 1} := measurableSet_valued_rowAt_eq_one p
   have hne : ∀ j, MeasurableSet {x : Fin 3 → 𝔸 | rowAt p x j ≠ 0} := measurableSet_rowAt_ne_zero p
-  simp only [finitePivot, unitPattern, preferredIndex]
+  simp only [finitePivot, unitPattern]
   refine Measurable.ite ?_ ?_ ?_
   · rw [Set.setOf_exists]
     exact MeasurableSet.iUnion hunit
@@ -1932,7 +1935,7 @@ private theorem continuous_chartInverse {e y : X → Fin 3 → A} {d : X → A} 
     (hy : ∀ j, Continuous fun x => y x j) (hd : Continuous d) :
     Continuous fun x => chartInverse (e x) (y x) (d x) := by
   refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [chartInverse] <;>
+  fin_cases i <;> fin_cases j <;> simp <;>
     first
     | exact continuous_const
     | exact ((he _).add (he _)).sub ((he _).mul ((hy _).mul hd))
@@ -2321,7 +2324,7 @@ private theorem shiftRow_apply_fst (v : HeightOneSpectrum (𝓞 ℚ)) (j i : Fin
   by_cases h : i = j
   · rw [h]
     simp only [shiftRow, Pi.single_eq_same, singleAt_arch]
-  · simp only [shiftRow, Pi.single_eq_of_ne h, arch_zero_apply]
+  · simp only [Pi.single_eq_of_ne h, arch_zero_apply]
 
 private theorem rowArch_add_shiftRow (v : HeightOneSpectrum (𝓞 ℚ)) (j : Fin 3) (r : v.adicCompletion ℚ)
     (x : Fin 3 → 𝔸) (w : InfinitePlace ℚ) (i : Fin 3) : rowArch w (x + shiftRow v j r) i = rowArch w x i := by
@@ -3850,7 +3853,7 @@ private theorem componentAt3_localToAdelic3 (p : HeightOneSpectrum (𝓞 ℚ)) (
   apply Units.ext
   rw [coe_componentAt3, coe_localToAdelic3]
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+  simp [RingHom.mapMatrix_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
     localMatN_apply_self]
 
 private theorem componentAt3_localToAdelic3_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (x : LocalGL3 p) :
@@ -3858,7 +3861,7 @@ private theorem componentAt3_localToAdelic3_of_ne {p q : HeightOneSpectrum (𝓞
   apply Units.ext
   rw [coe_componentAt3, coe_localToAdelic3, Units.val_one]
   ext i j
-  simp [RingHom.mapMatrix_apply, Matrix.map_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
+  simp [RingHom.mapMatrix_apply, finMatN, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
     localMatN_apply_of_ne (Fin 3) (𝓞 ℚ) ℚ p _ i j hq]
 
 private theorem archComponent3_localToAdelic3 (p : HeightOneSpectrum (𝓞 ℚ)) (x : LocalGL3 p) :
@@ -3971,7 +3974,7 @@ private theorem tendsto_of_components {ι : Type} {l : Filter ι} (g : ι → Ad
     (hlim : ∀ q, ∀ᶠ i in l, componentAt3 (𝓞 ℚ) ℚ q (g i) = componentAt3 (𝓞 ℚ) ℚ q g₀) :
     Tendsto g l (𝓝 g₀) := by
   rw [Units.isEmbedding_embedProduct.tendsto_nhds_iff]
-  simp only [Function.comp_def, Units.embedProduct_apply]
+  simp only [Units.embedProduct_apply]
   refine (Prod.tendsto_iff _ _).2 ⟨tendsto_val_of_components g g₀ harch hK hK₀ hlim, ?_⟩
   refine (MulOpposite.continuous_op.tendsto _).comp ?_
   refine tendsto_val_of_components (fun i => (g i)⁻¹) g₀⁻¹ (fun i => ?_) (fun i q => ?_) (fun q => ?_) fun q => ?_
@@ -5131,7 +5134,7 @@ private theorem productionFibration_ne_zero : productionFibration ≠ 0 := by
   have hnull : rowHaar rowDomain = 0 := by
     refine measure_mono_null (fun x hxD => ?_) h3
     intro himp
-    exact hall x (by simpa using himp hxD)
+    exact hall x (himp hxD)
   exact rowHaar_rowDomain_pos.ne' hnull
 
 private theorem exists_fibration_eq_smul_haar :

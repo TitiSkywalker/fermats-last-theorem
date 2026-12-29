@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem unitHom_comp :
   apply Scheme.Modules.hom_ext
   intro U
   ext x
-  simp only [Hom.comp_app, pushforward_map_app, CategoryTheory.comp_apply, unitHom_app, Scheme.Hom.comp_app]
+  simp only [Hom.comp_app, pushforward_map_app, unitHom_app, Scheme.Hom.comp_app]
   rfl
 
 theorem homEquiv_comp_map_pullbackUnitIso :

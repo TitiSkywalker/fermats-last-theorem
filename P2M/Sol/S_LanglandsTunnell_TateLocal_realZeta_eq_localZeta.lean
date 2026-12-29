@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchPlace
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchPlace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_realZeta_eq_localZeta
 
 open MeasureTheory LanglandsTunnell.TateLocal LanglandsTunnell.ArchPlace Metric
@@ -43,7 +49,7 @@ theorem integral_mulMeasure (μ : Measure K) (F : K → ℂ)
       =ᵐ[μ.restrict {0}ᶜ] fun x : K => (((modulus x)⁻¹ : ℝ≥0) : ℝ≥0∞) := by
     refine (MeasureTheory.ae_restrict_iff' (MeasurableSet.singleton (0 : K)).compl).mpr ?_
     refine Filter.Eventually.of_forall fun x hx => ?_
-    have hx0 : x ≠ 0 := by simpa using hx
+    have hx0 : x ≠ 0 := hx
     show ((modulus x : ℝ≥0∞))⁻¹ = (((modulus x)⁻¹ : ℝ≥0) : ℝ≥0∞)
     rw [ENNReal.coe_inv (modulus_ne_zero hx0)]
   rw [mulMeasure, MeasureTheory.withDensity_congr_ae hae,

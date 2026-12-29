@@ -1,27 +1,28 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.RingTheory.Ideal.Span
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Ideal
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.FiniteType
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-import Mathlib.AlgebraicGeometry.Cover.Open
-import Mathlib.AlgebraicGeometry.Gluing
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
-import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.RingTheory.Ideal.Span
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
+public import Mathlib.AlgebraicGeometry.Cover.Open
+public import Mathlib.AlgebraicGeometry.Gluing
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+public import Definitions.Def_WeierstrassCurve_ProjModel_AddFormulas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_KwLRSymOnCurveScaled_lean
 set_option autoImplicit false
@@ -141,8 +142,7 @@ variable {S : Type v} [CommRing S] (f : R →+* S)
 theorem kw_lrSymOC_map_WP₁ :
     MvPolynomial.map f (kw_lrAdd_WP₁ W) = kw_lrAdd_WP₁ (W.map f) := by
   simp only [kw_lrAdd_WP₁, MvPolynomial.map_rename,
-    WeierstrassCurve.Projective.map_polynomial, WeierstrassCurve.Projective.map,
-    WeierstrassCurve.toProjective]
+    WeierstrassCurve.Projective.map_polynomial, WeierstrassCurve.Projective.map]
 
 theorem kw_lrSymOC_map_WP₂ :
     MvPolynomial.map f (kw_lrAdd_WP₂ W) = kw_lrAdd_WP₂ (W.map f) := by
@@ -153,7 +153,7 @@ theorem kw_lrSymOC_map_WP₂ :
 theorem kw_lrSymOC_map_lrSym_X :
     MvPolynomial.map f (kw_lrSym_X W) = kw_lrSym_X (W.map f) := by
   simp only [kw_lrSym_X, map_add, map_mul, map_neg, map_pow, MvPolynomial.map_C,
-    MvPolynomial.map_X, map_ofNat, map_one, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
+    MvPolynomial.map_X, map_ofNat, WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂,
     WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, map_sub]
 
 theorem kw_lrSymOC_map_lrSym_Y :
@@ -207,9 +207,9 @@ theorem kw_lrSymOC_finSuccEquiv_map {S : Type*} [CommRing S] (f : F →+* S)
       = Polynomial.map (MvPolynomial.map f) (finSuccEquiv F 2 p) := by
   induction p using MvPolynomial.induction_on with
   | C a => simp [finSuccEquiv_apply, MvPolynomial.eval₂_C]
-  | add p q hp hq => simp [hp, hq, map_add, Polynomial.map_add]
+  | add p q hp hq => simp [hp, hq, map_add]
   | mul_X p i hp =>
-    simp only [map_mul, MvPolynomial.map_X, hp, Polynomial.map_mul]
+    simp only [map_mul, MvPolynomial.map_X, hp]
     congr 1
     refine Fin.cases ?_ (fun j => ?_) i
     · simp [finSuccEquiv_apply]
@@ -219,7 +219,7 @@ theorem kw_lrSymOC_wCubic_map (V : WeierstrassCurve.Projective F)
     {S : Type*} [CommRing S] (f : F →+* S) :
     (wCubic (V.map f)).toPoly
       = Polynomial.map (MvPolynomial.map f) (wCubic V).toPoly := by
-  simp only [wCubic, Cubic.toPoly, WeierstrassCurve.Projective.map, WeierstrassCurve.map,
+  simp only [wCubic, Cubic.toPoly, WeierstrassCurve.map,
     Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_pow,
     Polynomial.map_C, Polynomial.map_X, Polynomial.map_one, MvPolynomial.map_C,
     MvPolynomial.map_X, map_mul, map_sub, map_one, map_pow]
@@ -337,7 +337,7 @@ theorem kw_lrSymOC_isDomain_quotSpanPair :
     have h₁ : RingHom.ker ψ
         = ((Ideal.span {Wℬ.toProjective.polynomial}).comap mπ).comap
             (e : P₆₀ →+* _) := by
-      ext x; simp only [RingHom.mem_ker, Ideal.mem_comap]
+      ext x; simp only [Ideal.mem_comap]
       exact Ideal.Quotient.eq_zero_iff_mem
     rw [h₁, hcomap, Ideal.comap_coe, ← Ideal.map_symm, Ideal.map_span, Set.image_pair,
       RingEquiv.symm_apply_apply, RingEquiv.symm_apply_apply]
@@ -367,21 +367,18 @@ theorem kw_lrSymOC_lrAddZ_notMem_span :
     show ev (rename Sum.inl kw_lrSymOC_W₀.toProjective.polynomial) = 0
     simp only [WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
       kw_lrSymOC_W₀, map_add, map_sub, map_mul, map_pow, rename_C, rename_X]
-    simp only [hevXl, hevCX, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [hevXl, hevCX, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons]
     ring
   have hWP₂ : ev WP₂₀ = 0 := by
     show ev (rename Sum.inr kw_lrSymOC_W₀.toProjective.polynomial) = 0
-    simp only [WeierstrassCurve.Projective.polynomial, WeierstrassCurve.toProjective,
-      kw_lrSymOC_W₀, map_add, map_sub, map_mul, map_pow, rename_C, rename_X]
+    simp only [WeierstrassCurve.Projective.polynomial, kw_lrSymOC_W₀, map_add, map_sub, map_mul, map_pow, rename_C, rename_X]
     simp only [hevXr, hevCX, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
     ring
   have hZ : ev (kw_lrAdd_Z W₀) = 1 := by
     simp only [kw_lrAdd_Z, kw_lrAdd_starZ, kw_lrAdd_c₁₂, kw_lrAdd_c₂₁,
       kw_lrSymOC_W₀, map_add, map_sub, map_mul, map_neg, map_pow,
-      hevXl, hevXr, hevCX, C_mul, hevC,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      hevXl, hevXr, hevCX, C_mul, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
     ring
   have hker : Ideal.span {WP₁₀, WP₂₀} ≤ RingHom.ker ev := by
@@ -838,8 +835,7 @@ theorem finiteType_gradeZero_quotient_of_mk_mem
   have ha : a ∈ Algebra.adjoin (𝒜 0) (s : Set A) := hs.ge Algebra.mem_top
   induction ha using Algebra.adjoin_induction with
   | mem y hy =>
-      exact Algebra.subset_adjoin (by
-        simpa using Finset.mem_image_of_mem (Ideal.Quotient.mk I) hy)
+      exact Algebra.subset_adjoin (Finset.mem_image_of_mem (Ideal.Quotient.mk I) hy)
   | algebraMap r =>
       have hr : Ideal.Quotient.mk I (algebraMap (𝒜 0) A r) ∈ ℬ 0 := hmem0 _ r.2
       exact Subalgebra.algebraMap_mem _ (⟨_, hr⟩ : ℬ 0)
@@ -932,7 +928,7 @@ variable {σ R : Type*} [CommSemiring R]
 theorem constantCoeff_eq_zero_of_isHomogeneous_of_ne_zero {p : MvPolynomial σ R} {n : ℕ}
     (hp : p.IsHomogeneous n) (hn : n ≠ 0) :
     constantCoeff p = 0 :=
-  hp.coeff_eq_zero (by simpa using hn.symm)
+  hp.coeff_eq_zero (hn.symm)
 
 theorem span_le_ker_constantCoeff_of_forall_constantCoeff_eq_zero
     {S : Set (MvPolynomial σ R)} (h : ∀ p ∈ S, constantCoeff p = 0) :
@@ -1115,7 +1111,7 @@ theorem kw_lrChart_dehom_C_val (i : Fin 3) (r : R) :
       (algebraMap R ((projModelGradingCR W.toProjective) 0) r)).val = _
 
   simp only [fromZeroRingHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk,
-    HomogeneousLocalization.val_mk, quotGradingSubmodule_degreeZero_algebraMap_coe]
+    quotGradingSubmodule_degreeZero_algebraMap_coe]
   rfl
 
 theorem kw_lrChart_dehom_X_val (i m : Fin 3) :
@@ -1139,7 +1135,7 @@ theorem kw_lrChart_dehom_monomial_val (i : Fin 3) (d : Fin 3 →₀ ℕ) (c : R)
   rw [hmon]
   simp only [map_mul, map_pow, HomogeneousLocalization.val_mul, HomogeneousLocalization.val_pow,
     kw_lrChart_dehom_C_val, kw_lrChart_dehom_X_val,
-    Localization.mk_pow, Localization.mk_mul, one_mul, mul_one, one_pow]
+    Localization.mk_pow, Localization.mk_mul, one_mul, mul_one]
   rw [Localization.mk_eq_mk_iff, Localization.r_iff_exists]
   refine ⟨1, ?_⟩
 
@@ -1646,12 +1642,12 @@ theorem kw_pbac_ambient_irrelevant_le_span_X_CR :
     · have hmem : ((DirectSum.decompose (homogeneousSubmodule (Fin 3) R) p n
           : MvPolynomial (Fin 3) R)).IsHomogeneous n :=
         (MvPolynomial.mem_homogeneousSubmodule _ _).mp (SetLike.coe_mem _)
-      exact hmem.coeff_eq_zero (by simpa using Ne.symm h0)
+      exact hmem.coeff_eq_zero (Ne.symm h0)
   rw [← Set.image_univ, MvPolynomial.mem_ideal_span_X_image]
   intro m hm
   have hmne : m ≠ 0 := by rintro rfl; exact (MvPolynomial.mem_support_iff.mp hm) hc0
   obtain ⟨l, hl⟩ := Finsupp.ne_iff.mp hmne
-  exact ⟨l, Set.mem_univ l, by simpa using hl⟩
+  exact ⟨l, Set.mem_univ l, hl⟩
 
 theorem kw_pbac_irrelevant_le_span_mk_X_CR :
     (HomogeneousIdeal.irrelevant (projModelGradingCR V)).toIdeal
@@ -1867,7 +1863,7 @@ theorem kw_lrAddNegDiag_negSubst_isHomogeneous {p : MvPolynomial (Fin 3) R} {n :
 theorem kw_lrAddNegDiag_negSubst_polynomial :
     negSubst W.toProjective.polynomial = W.toProjective.polynomial := by
   simp only [kw_lrAddNegDiag_negSubst, WeierstrassCurve.Projective.polynomial,
-    WeierstrassCurve.toProjective, map_sub, map_add, map_mul, map_pow, aeval_C, aeval_X,
+    map_sub, map_add, map_mul, map_pow, aeval_C, aeval_X,
     kw_lrAddNegDiag_negSubstGen, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons, MvPolynomial.algebraMap_eq]
   ring
@@ -1906,7 +1902,7 @@ theorem kw_lrAddNegDiag_negSubst_comp_self :
   refine MvPolynomial.algHom_ext fun m => ?_
   fin_cases m <;>
     simp [kw_lrAddNegDiag_negSubst, kw_lrAddNegDiag_negSubstGen,
-      map_sub, map_neg, map_mul] <;>
+      map_sub, map_neg] <;>
     ring
 
 theorem kw_lrAddNegDiag_negGradedHom_comp_self :

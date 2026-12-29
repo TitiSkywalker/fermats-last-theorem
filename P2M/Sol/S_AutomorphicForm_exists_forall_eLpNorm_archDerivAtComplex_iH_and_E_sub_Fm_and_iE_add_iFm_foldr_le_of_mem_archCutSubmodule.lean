@@ -1,26 +1,22 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_setIntegral_comp_mul_eq_setIntegral_of_isFundamentalDomain_of_ideleNorm_det_eq_one
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_iH_eq_smul_of_hasCircleWeightAt_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_exists_archDerivAtComplex_Fm_sub_E_and_iE_add_iFm_eq_rightTranslate_iH_rightTranslate
-import Theorems.Thm_AutomorphicForm_hasCircleWeightAt_archDelAt_archDelBarAt_archDerivAtComplex_of_hasCircleWeightAt_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_exists_forall_eq_sum_hasCircleWeightAt_mem_span_rightTranslate_of_mem_archCutSubmodule_of_isArchSmoothAtComplex
-import Theorems.Thm_AutomorphicForm_eLpNorm_sum_weight_smul_le_mul_eLpNorm_sum_of_hasCircleWeightAt
-import Theorems.Thm_AutomorphicForm_forall_continuous_isArchSmoothAt_bounded_foldr_archDeriv_rightTranslate_rowIsometryInclAt_of_isComplex
-import Theorems.Thm_AutomorphicForm_rightTranslate_foldr_archDeriv_mem_span_foldr_archDeriv_rightTranslate_of_isComplex
-import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
-import Theorems.Thm_AutomorphicForm_canonicalTruncationData_isTruncationDatum
-import Theorems.Thm_AutomorphicForm_adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Theorems.Thm_NumberField_TateGlobal_measurableSet_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_setIntegral_comp_mul_eq_setIntegral_of_isFundamentalDomain_of_ideleNorm_det_eq_one
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_iH_eq_smul_of_hasCircleWeightAt_of_isArchSmoothAtComplex
+public import Theorems.Thm_AutomorphicForm_exists_archDerivAtComplex_Fm_sub_E_and_iE_add_iFm_eq_rightTranslate_iH_rightTranslate
+public import Theorems.Thm_AutomorphicForm_hasCircleWeightAt_archDelAt_archDelBarAt_archDerivAtComplex_of_hasCircleWeightAt_of_isArchSmoothAtComplex
+public import Theorems.Thm_AutomorphicForm_exists_forall_eq_sum_hasCircleWeightAt_mem_span_rightTranslate_of_mem_archCutSubmodule_of_isArchSmoothAtComplex
+public import Theorems.Thm_AutomorphicForm_eLpNorm_sum_weight_smul_le_mul_eLpNorm_sum_of_hasCircleWeightAt
+public import Theorems.Thm_AutomorphicForm_forall_continuous_isArchSmoothAt_bounded_foldr_archDeriv_rightTranslate_rowIsometryInclAt_of_isComplex
+public import Theorems.Thm_AutomorphicForm_rightTranslate_foldr_archDeriv_mem_span_foldr_archDeriv_rightTranslate_of_isComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_eLpNorm_archDerivAtComplex_iH_and_E_sub_Fm_and_iE_add_iFm_foldr_le_of_mem_archCutSubmodule
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.mem_inducedSectionSubmodule_iff AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val
@@ -355,7 +351,7 @@ def shift : ArchDirComplex → Fin 2 → ℤ
 
 theorem D_toComplex_eq (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDerivAtComplex hw e.toComplex v = archDelAt hw e v + archDelBarAt hw e v := by
-  funext g; simp only [archDelAt, archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+  funext g; simp only [archDelAt, archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]; ring
 
 theorem D_toComplexI_eq (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDerivAtComplex hw e.toComplexI v = Complex.I • archDelAt hw e v + (-Complex.I) • archDelBarAt hw e v := by
@@ -373,8 +369,8 @@ theorem archDerivAtComplex_eq_sum_piece (X : ArchDirComplex) (ψ : AdelicGL2 (�
   | iH => simp [piece]
   | E => exact (by first | simpa [piece] using D_toComplex_eq hw .E ψ | (simpa [piece] using (D_toComplex_eq hw .E ψ :)) | (simpa [Function.comp_def] using D_toComplex_eq hw .E ψ) | exact D_toComplex_eq hw .E ψ | (have h__ := D_toComplex_eq hw .E ψ; (try simp [piece] at h__); (try simp [piece]); exact h__))
   | Fm => exact (by first | simpa [piece] using D_toComplex_eq hw .Fm ψ | (simpa [piece] using (D_toComplex_eq hw .Fm ψ :)) | (simpa [Function.comp_def] using D_toComplex_eq hw .Fm ψ) | exact D_toComplex_eq hw .Fm ψ | (have h__ := D_toComplex_eq hw .Fm ψ; (try simp [piece] at h__); (try simp [piece]); exact h__))
-  | iE => exact (by first | simpa [piece] using D_toComplexI_eq hw .E ψ | (simpa [piece] using (D_toComplexI_eq hw .E ψ :)) | (simpa [Function.comp_def] using D_toComplexI_eq hw .E ψ) | exact D_toComplexI_eq hw .E ψ | (have h__ := D_toComplexI_eq hw .E ψ; (try simp [piece] at h__); (try simp [piece]); exact h__))
-  | iFm => exact (by first | simpa [piece] using D_toComplexI_eq hw .Fm ψ | (simpa [piece] using (D_toComplexI_eq hw .Fm ψ :)) | (simpa [Function.comp_def] using D_toComplexI_eq hw .Fm ψ) | exact D_toComplexI_eq hw .Fm ψ | (have h__ := D_toComplexI_eq hw .Fm ψ; (try simp [piece] at h__); (try simp [piece]); exact h__))
+  | iE => exact (by first | simpa using D_toComplexI_eq hw .E ψ | (simpa using (D_toComplexI_eq hw .E ψ :)) | (simpa [Function.comp_def] using D_toComplexI_eq hw .E ψ) | exact D_toComplexI_eq hw .E ψ | (have h__ := D_toComplexI_eq hw .E ψ; (try simp [piece] at h__); (try simp [piece]); exact h__))
+  | iFm => exact (by first | simpa using D_toComplexI_eq hw .Fm ψ | (simpa using (D_toComplexI_eq hw .Fm ψ :)) | (simpa [Function.comp_def] using D_toComplexI_eq hw .Fm ψ) | exact D_toComplexI_eq hw .Fm ψ | (have h__ := D_toComplexI_eq hw .Fm ψ; (try simp [piece] at h__); (try simp [piece]); exact h__))
 
 theorem wt_piece {n : ℤ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hs : IsArchSmoothAtComplex hw ψ) (hψ : Wt hw n ψ)
     (X : ArchDirComplex) (r : Fin 2) : Wt hw (n + shift X r) (piece hw X ψ r) := by
@@ -412,7 +408,7 @@ theorem delbar_eq_lin2 {w : InfinitePlace K} (hw : w.IsComplex) (e : ArchDir) (v
     archDelBarAt hw e v = (1 / 2 : ℂ) • archDerivAtComplex hw e.toComplex v +
       (Complex.I / 2) • archDerivAtComplex hw e.toComplexI v := by
   funext g
-  simp only [archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem regL_del {α β : ℝ} {w : InfinitePlace K} (hw : w.IsComplex) {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ}

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_DifferentialPushPull
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_DifferentialPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Differential_pullbackAlong_traceAlong_eq_sum_lifts
 
 set_option autoImplicit false
@@ -48,7 +54,7 @@ theorem liftsAlong_eq_range (φ : F →ₐ[K] F') (e : F →ₐ[K] E)
   constructor
   · intro hσ
     refine ⟨{ σ.toRingHom with commutes' := fun x => ?_ }, ?_⟩
-    · simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
+    · simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.toOneHom_coe,
         MonoidHom.coe_coe, hφ, he]
       exact congrArg (fun g : F →ₐ[K] E => g x) hσ
     · ext x; rfl

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_coeff_mem_of_aeval_mem_integers
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_sum_finrank_residueField_le_finrank_of_forall_mem_iff
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_mem_adjoin_iff_mem_integers_iff_of_transcendental_residue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq
 
 set_option autoImplicit false
@@ -163,7 +167,7 @@ noncomputable def resEquiv : ResidueField R.integers ≃+* Fbar :=
   (Ideal.quotEquivOfEq R.ker_residue.symm).trans (RingHom.quotientKerEquivOfSurjective R.residue_surjective)
 
 theorem resEquiv_residue (z : R.integers) : resEquiv R (residue R.integers z) = R.residue z := by
-  simp [resEquiv, RingHom.quotientKerEquivOfSurjective, Ideal.quotEquivOfEq]
+  simp [resEquiv, RingHom.quotientKerEquivOfSurjective]
   rfl
 
 variable {E : Type*} [Field E] [Algebra E F]

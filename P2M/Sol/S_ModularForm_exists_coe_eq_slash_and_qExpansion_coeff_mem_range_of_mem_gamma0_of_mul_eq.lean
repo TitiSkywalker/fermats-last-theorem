@@ -1,9 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Theorems.Thm_ModularCurve_qExpansion_slash_coeff_mem_range_of_isIntegralQExp
-import Theorems.Thm_ModularCurve_exists_sum_smul_eq_of_qExpansion_coeff_mem
-import Theorems.Thm_UpperHalfPlane_qExpansion_coeff_mul_width
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Theorems.Thm_ModularCurve_qExpansion_slash_coeff_mem_range_of_isIntegralQExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_coe_eq_slash_and_qExpansion_coeff_mem_range_of_mem_gamma0_of_mul_eq
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex WeierstrassCurve.Affine.Point.instFinite TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply
@@ -135,7 +138,7 @@ theorem exists_mem_gamma3_mapGL_mul_eq (hM : N' * p = M) (γ' : SL(2, ℤ)) (hγ
     ext i j
     rw [Units.val_mul, Units.val_mul, hH]
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.SpecialLinearGroup.mapGL, Matrix.mul_apply, Fin.sum_univ_two, X', e1, e2, e3, e4, f1, f2, f3, f4,
+      simp [Matrix.mul_apply, Fin.sum_univ_two, X', e1, e2, e3, e4, f1, f2, f3, f4,
         hx', hy', hz', hw'] <;> field_simp
     · linear_combination ((a : ℝ) * x + b * N' * p * z₁) * hdetR
     · linear_combination ((b : ℝ) * x - b * N' * p * t₁ + a * p * y) * hdetR
@@ -291,14 +294,13 @@ theorem mapGL_T_zpow (n : ℤ) :
   have h := ModularGroup.coe_T_zpow n
   have hij : ((ModularGroup.T ^ n) i j : ℤ) = !![(1 : ℤ), n; 0, 1] i j := by rw [← h]
   rw [hij]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem upperRight_mem_conj_gamma1 (L : ℕ) [NeZero L] (γ₀ : SL(2, ℤ)) :
     Matrix.GeneralLinearGroup.upperRightHom (L : ℝ) ∈
       ConjAct.toConjAct (Matrix.SpecialLinearGroup.mapGL ℝ γ₀ : GL (Fin 2) ℝ)⁻¹ • (CongruenceSubgroup.Gamma1 L : Subgroup (GL (Fin 2) ℝ)) := by
   rw [map_inv, Subgroup.mem_inv_pointwise_smul_iff, ConjAct.toConjAct_smul]
-  have hT : ModularGroup.T ^ (L : ℤ) ∈ CongruenceSubgroup.Gamma L := by
-    simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (L : ℤ) (L : ℤ) dvd_rfl
+  have hT : ModularGroup.T ^ (L : ℤ) ∈ CongruenceSubgroup.Gamma L := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (L : ℤ) (L : ℤ) dvd_rfl
   have hconj : γ₀ * ModularGroup.T ^ (L : ℤ) * γ₀⁻¹ ∈ CongruenceSubgroup.Gamma L :=
     (CongruenceSubgroup.Gamma_normal L : (CongruenceSubgroup.Gamma L).Normal).conj_mem (ModularGroup.T ^ (L : ℤ)) hT γ₀
   have h1 : γ₀ * ModularGroup.T ^ (L : ℤ) * γ₀⁻¹ ∈ CongruenceSubgroup.Gamma1 L := by
@@ -513,7 +515,7 @@ theorem solution
     intro τ
     rw [UpperHalfPlane.coe_smul_of_det_pos hT'pos]
     simp only [UpperHalfPlane.num, UpperHalfPlane.denom, hT'coe, Tm, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+      Matrix.cons_val_one, Matrix.cons_val_fin_one]
     push_cast
     field_simp
     simp [mul_div_cancel_right₀ _ hDC]

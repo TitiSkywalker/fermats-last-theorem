@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AdicCompletion_exists_ringEquiv_of_forall_quotient_mk_comp_surjective_of_forall_ker_eq_pow
 
 set_option autoImplicit false
@@ -17,7 +23,7 @@ theorem factorPow_evalₐ (I : Ideal R) {m n : ℕ} (hle : m ≤ n) (x : AdicCom
     Ideal.Quotient.factorPow I hle (evalₐ I n x) = evalₐ I m x := by
   obtain ⟨c, rfl⟩ := AdicCompletion.mk_surjective I R x
   rw [AdicCompletion.evalₐ_mk, AdicCompletion.evalₐ_mk]
-  simp only [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+  simp only [Ideal.Quotient.factorPow]
   have h : c m ≡ c n [SMOD (I ^ m • ⊤ : Ideal R)] := c.2 hle
   rw [SModEq.sub_mem, Ideal.smul_eq_mul, Ideal.mul_top] at h
   have h' : c n - c m ∈ I ^ m := by
@@ -44,7 +50,7 @@ theorem ψ_injective (k : ℕ) : Function.Injective (ψ I J f hker k) :=
 theorem factorPow_comp_ψ {m n : ℕ} (hle : m ≤ n) :
     (Ideal.Quotient.factorPow J hle).comp (ψ I J f hker n) = (ψ I J f hker m).comp (Ideal.Quotient.factorPow I hle) := by
   refine Ideal.Quotient.ringHom_ext (RingHom.ext fun r => ?_)
-  simp only [RingHom.comp_apply, ψ_mk, Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+  simp only [RingHom.comp_apply, ψ_mk, Ideal.Quotient.factor_mk]
 
 include hsurj in
 theorem ψ_surjective (k : ℕ) : Function.Surjective (ψ I J f hker k) :=

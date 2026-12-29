@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
-import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_exists_valuationSubring_eq_localization
+public import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_valuationSubring_forall_map_mem_iff_valuation_le_one
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -11,6 +16,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 1600000
 set_option Elab.async false
+set_option Elab.async true
 
 open NumberField IsDedekindDomain
 

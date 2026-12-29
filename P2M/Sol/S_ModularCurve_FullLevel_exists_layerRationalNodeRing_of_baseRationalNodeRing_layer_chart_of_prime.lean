@@ -1,27 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ModularCurve_FullLevel_exists_baseRationalNodeRing_input_of_node_ends_nodePlaces_of_prime
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_localizedBaseChange_of_layer_pos_localization
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_ringEquiv_adicCompletion_uvCrossingModel_of_layer_compatibleUV
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_V_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_U_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_maximalIdeal_comp_algebraMap_of_ringEquiv
-import Theorems.Thm_IsLocalRing_exists_branchReadings_of_ringEquiv_adicCompletion_uvCrossingModel_pow
-import Theorems.Thm_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal
-import Theorems.Thm_IsDiscreteValuationRing_exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem
-import Theorems.Thm_AdicCompletion_isNoetherianRing_of_isNoetherianRing
-import Definitions.Def_AdicCompletionLocalRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_exists_baseRationalNodeRing_input_of_node_ends_nodePlaces_of_prime
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_localizedBaseChange_of_layer_pos_localization
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_ringEquiv_adicCompletion_uvCrossingModel_of_layer_compatibleUV
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_V_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_isUnit_sub_mul_U_pow_mem_of_ord_residue_eq_of_ringEquiv_uvCrossingModel
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_adicCompletion_maximalIdeal_comp_algebraMap_of_ringEquiv
+public import Theorems.Thm_IsLocalRing_exists_branchReadings_of_ringEquiv_adicCompletion_uvCrossingModel_pow
+public import Theorems.Thm_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal
+public import Theorems.Thm_IsDiscreteValuationRing_exists_ringEquiv_adicCompletion_apply_eq_algebraMap_of_maximalIdeal_eq_span_map_of_forall_exists_sub_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_layerRationalNodeRing_of_baseRationalNodeRing_layer_chart_of_prime
 attribute [-instance] instTopologicallyFGOfFiniteType AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
@@ -236,7 +236,7 @@ theorem solution
   have hψ : ∀ f : ↥F₀, algebraMap ↥F₀ ↥(fieldBar q M') f = (f : ↥(fieldBar q M')) := fun f => rfl
   have hψk : ∀ x : ↥k₀, ((algebraMap ↥k₀ ↥F₀ x : ↥F₀) : ↥(fieldBar q M')) =
       algebraMap (AlgebraicClosure ℚ) ↥(fieldBar q M') (x : AlgebraicClosure ℚ) := fun x => rfl
-  have hmem0 : ∀ (f : ↥F₀), f ∈ O → (f : ↥(fieldBar q M')) ∈ 𝒩₀ := fun f hf => (h𝒩₀ _).2 ⟨f.2, by simpa using hf⟩
+  have hmem0 : ∀ (f : ↥F₀), f ∈ O → (f : ↥(fieldBar q M')) ∈ 𝒩₀ := fun f hf => (h𝒩₀ _).2 ⟨f.2, hf⟩
 
   have hLH := ModularCurve.FullLevel.exists_baseRationalNodeRing_input_of_node_ends_nodePlaces_of_prime q M' hqM' A hA k₀ π₀ hπ hdvr hunif hhens hres hκ F₀ hK1 hLD W₀ hW₀ O hOW hOk hOres hFrac E₀ hE₀ hπO cx cy u ιO γU γV hcxy hιconst hιcx hιcy hcyW hcym hcxm
       FI Rx bx hbx hORx hcI1 hcI2 hcxI hcyI FSS R nd hRW hnd hcS1 hcS2 hcyS hcxS S hS hrat 𝒩 h𝒩 hval C hC 𝒩₀ h𝒩₀
@@ -426,7 +426,7 @@ theorem solution
     · rintro ⟨x, hx, hxf⟩
       rw [hψ] at hxf
       subst hxf
-      exact ⟨x.2, by simpa using hx⟩
+      exact ⟨x.2, hx⟩
     · rintro ⟨hf, hO⟩
       exact ⟨⟨f, hf⟩, hO, rfl⟩
   let eON : ↥O ≃+* ↥𝒩₀ :=

@@ -1,18 +1,24 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_LocalResidue
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_ModularCurve_CanonicalDivisorUniformizer
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_LocalResidue
+public import Definitions.Def_AlgebraicCurve_WeilOfKaehler
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RationalFunctionField_trace_localResidue_finitePlace_add_trace_localResidue_placeInfty_eq_zero
 
 set_option autoImplicit false
@@ -1173,7 +1179,7 @@ theorem ord_finitePlace_self {p : K[X]} (hp : Irreducible p) :
   obtain ⟨π, hπ⟩ :=
     IsDiscreteValuationRing.exists_irreducible (finitePlace K hp).toValuationSubring
   have hπ0 : (π : RatFunc K) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hdvd : (finitePlace K hp).ord (algebraMap K[X] (RatFunc K) p) ∣ 1 :=
     (finitePlace K hp).ord_coe_irreducible hπ ▸ ord_finitePlace_dvd K hp hπ0
   rcases Int.isUnit_iff.mp (isUnit_of_dvd_one hdvd) with h | h
@@ -1243,7 +1249,7 @@ theorem ord_placeInfty_X : (placeInfty K).ord (RatFunc.X : RatFunc K) = -1 := by
   obtain ⟨π, hπ⟩ :=
     IsDiscreteValuationRing.exists_irreducible (placeInfty K).toValuationSubring
   have hπ0 : (π : RatFunc K) ≠ 0 := by
-    simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hdvd : (placeInfty K).ord (RatFunc.X : RatFunc K) ∣ 1 := by
     rw [← (placeInfty K).ord_coe_irreducible hπ, ord_placeInfty_eq_intDegree_mul K hπ0]
     exact Dvd.intro_left _ rfl
@@ -1461,7 +1467,7 @@ private theorem _root_.AlgebraicCurve.Place.ord_uniformizer_pow (n : ℕ) : v.or
 p2m_export "AlgebraicCurve.Place" "ord_uniformizer_pow"
 @[scoped simp]
 private theorem _root_.AlgebraicCurve.Place.poleSubmodule_one : v.poleSubmodule 1 = v.simplePoleSubmodule := by
-  ext f; simp [mem_poleSubmodule, mem_simplePoleSubmodule]
+  ext f; simp [mem_simplePoleSubmodule]
 
 p2m_export "AlgebraicCurve.Place" "poleSubmodule_one"
 private theorem _root_.AlgebraicCurve.Place.mem_poleSubmodule_iff_ord {n : ℕ} {f : F} (hf : f ≠ 0) :
@@ -1678,7 +1684,7 @@ theorem ord_ofHeightOneSpectrum_eq_neg_log (w : HeightOneSpectrum K[X]) {p : K[X
   have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
     have h := w.intValuation_singleton hp hw
     rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
+    exact w.valuation_of_algebraMap (K := RatFunc K) p
   exact (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K)
     w).ord_eq_neg_log_of_valuationSubring_eq (w.valuation (RatFunc K)) rfl hval hf
 
@@ -1689,9 +1695,9 @@ theorem ord_ofHeightOneSpectrum_of_span (w : HeightOneSpectrum K[X]) {p : K[X]}
   have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
     have h := w.intValuation_singleton hp hw
     rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
+    exact w.valuation_of_algebraMap (K := RatFunc K) p
   rw [ord_ofHeightOneSpectrum_eq_neg_log w hp hw (RatFunc.algebraMap_ne_zero hp), hval]
-  simp [log_exp]
+  simp
 
 section PlaceInftyOrd
 variable [DecidableEq (RatFunc K)]
@@ -3435,7 +3441,7 @@ theorem ord_finitePlace_mOneAtom_mul_differentialCoeff
     (finitePlace K hp).ord
         (p1PrincipalPartAtom K p c 1 * (finitePlace K hp).differentialCoeff ω₀) = -1 := by
   have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
-    simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
+    simp only [ne_eq, div_eq_zero_iff, not_or]
     exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
       pow_ne_zero _ ((map_ne_zero_iff _
         (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero)⟩
@@ -3452,7 +3458,7 @@ theorem ord_placeInfty_mOneAtom_mul_differentialCoeff_ge_neg_one
     -1 ≤ (placeInfty K).ord
         (p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff ω₀) := by
   have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
-    simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
+    simp only [ne_eq, div_eq_zero_iff, not_or]
     exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
       pow_ne_zero _ ((map_ne_zero_iff _
         (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero)⟩
@@ -3473,7 +3479,7 @@ theorem p1MOneAtom_mul_differentialCoeff_mem_simplePole_finitePlace
         * (finitePlace K hp).differentialCoeff ω₀ ∈ _
     rw [_root_.map_zero, zero_div, zero_mul]; exact zero_mem _
   · have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
-      simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
+      simp only [ne_eq, div_eq_zero_iff, not_or]
       exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
         pow_ne_zero _ ((map_ne_zero_iff _
           (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero)⟩
@@ -3498,7 +3504,7 @@ theorem p1MOneAtom_mul_differentialCoeff_mem_simplePole_placeInfty
         * (placeInfty K).differentialCoeff ω₀ ∈ _
     rw [_root_.map_zero, zero_div, zero_mul]; exact zero_mem _
   · have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
-      simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
+      simp only [ne_eq, div_eq_zero_iff, not_or]
       exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
         pow_ne_zero _ ((map_ne_zero_iff _
           (IsFractionRing.injective K[X] (RatFunc K))).mpr hp.ne_zero)⟩
@@ -3987,7 +3993,7 @@ theorem ord_placeInfty_mOneAtom_mul_differentialCoeff_dX
         (p1PrincipalPartAtom K p c 1 * (placeInfty K).differentialCoeff (dX K))
       = (p.natDegree : ℤ) - c.natDegree - 2 := by
   have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
-    simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
+    simp only [ne_eq, div_eq_zero_iff, not_or]
     exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
       pow_ne_zero _ ((map_ne_zero_iff _
         (IsFractionRing.injective K[X] (RatFunc K))).mpr hp)⟩
@@ -4009,7 +4015,7 @@ theorem p1MOneAtom_mul_differentialCoeff_dX_mem_placeInfty
           * (placeInfty K).differentialCoeff (dX K) ∈ _
       rw [_root_.map_zero, zero_div, zero_mul]; exact zero_mem _
     have hatom0 : p1PrincipalPartAtom K p c 1 ≠ 0 := by
-      simp only [p1PrincipalPartAtom, ne_eq, div_eq_zero_iff, not_or]
+      simp only [ne_eq, div_eq_zero_iff, not_or]
       exact ⟨(map_ne_zero_iff _ (IsFractionRing.injective K[X] (RatFunc K))).mpr hc,
         pow_ne_zero _ ((map_ne_zero_iff _
           (IsFractionRing.injective K[X] (RatFunc K))).mpr hp)⟩
@@ -5314,7 +5320,7 @@ theorem ag9b12c_trace_adjoinRoot_mk_div_mk_derivative_of_perfectField (hpmon : p
   have hpd : 0 < p.natDegree := (Fact.out : Irreducible p).natDegree_pos
   have hcd : c.natDegree < p.natDegree := by
     rcases eq_or_ne c 0 with rfl | hc
-    · simpa using hpd
+    · exact hpd
     · exact natDegree_lt_natDegree hc hdeg
   rw [← AdjoinRoot.aeval_eq, ← AdjoinRoot.aeval_eq,
     ag9b12c_aeval_root_eq_sum_range K hcd, Finset.sum_div, map_sum]

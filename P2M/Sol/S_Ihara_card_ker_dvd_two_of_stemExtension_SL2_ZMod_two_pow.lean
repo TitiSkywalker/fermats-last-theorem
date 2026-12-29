@@ -1,53 +1,60 @@
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.Algebra.Group.PUnit
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Algebra.IsPrimePow
-import Mathlib.Data.Fintype.Parity
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.Abelianization.Finite
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.IsPerfect
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.Perm.Closure
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Sylow
-import Mathlib.GroupTheory.Transfer
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.Padics.ProperSpace
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.Prime
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
-import Mathlib.Algebra.CharP.Pi
-import P2M.Util
+module
+public import Mathlib.Algebra.Group.Commutator
+public import Mathlib.Algebra.Group.PUnit
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Algebra.IsPrimePow
+public import Mathlib.Data.Fintype.Parity
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.Factorization.Induction
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.Abelianization.Finite
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.GroupTheory.Index
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.GroupTheory.PresentedGroup
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.Sylow
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.Padics.ProperSpace
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum.Prime
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
+public import Mathlib.Algebra.CharP.Pi
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped MatrixGroups
 
@@ -838,7 +845,7 @@ private theorem unipotent_weyl_cube :
   simp only [Matrix.SpecialLinearGroup.coe_mul, unipotentSL_coe, weylSL_coe, negOneSL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
 private theorem splitTorus_conj_unipotentSL (u : Rˣ) (x : R) :
     (splitTorusSL u : Matrix.SpecialLinearGroup (Fin 2) R)⁻¹ * unipotentSL x *
@@ -851,7 +858,7 @@ private theorem splitTorus_conj_unipotentSL (u : Rˣ) (x : R) :
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
   ·
-    simp [Matrix.mul_apply, Fin.sum_univ_two, pow_two]
+    simp [Fin.sum_univ_two, pow_two]
     ring
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
 
@@ -875,7 +882,7 @@ private theorem torus_unipotent_weyl_cube (u : Rˣ) (α : ℕ) (hu : (u : R) = (
     weylSL_coe, negOneSL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Fin.sum_univ_two]
 
 end MatrixRealization
 p2m_reactivate "P2MW.S_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow.IharaPort.SplitTorusSylow"
@@ -7336,7 +7343,7 @@ private theorem chainWord_mem_presKer {z : srlf1_rd128t4_lyndonCoords}
   have hd := (D.hdelOne z).mp hz
   simp only [chainWord, coeff, commutatorElement_def, map_mul, map_inv,
     srlf1_rd119t1_tautProj_of, D.gen_zero, D.gen_one, D.gen_two,
-    D.coords_coe_inv_eq_self, mul_assoc]
+    mul_assoc]
   simpa only [D.coords_coe_inv_eq_self, mul_assoc] using hd
 
 private theorem cycle_of_chainWord_mem_presKer {z : srlf1_rd128t4_lyndonCoords}
@@ -7347,7 +7354,7 @@ private theorem cycle_of_chainWord_mem_presKer {z : srlf1_rd128t4_lyndonCoords}
   rw [srlf1_rd119t1_presKer_tautRels, MonoidHom.mem_ker] at hz
   simp only [chainWord, coeff, commutatorElement_def, map_mul, map_inv,
     srlf1_rd119t1_tautProj_of, D.gen_zero, D.gen_one, D.gen_two,
-    D.coords_coe_inv_eq_self, mul_assoc] at hz
+    mul_assoc] at hz
   simpa only [D.coords_coe_inv_eq_self, mul_assoc] using hz
 
 private theorem chainWord_mem_commutator (z : srlf1_rd128t4_lyndonCoords) :
@@ -8339,7 +8346,7 @@ private theorem eClass_add (j : Fin 3) (k k' : Fin 3 → ZMod 2) :
       Subtype.ext (by push_cast [Subgroup.coe_mk]; simp [commutatorElement_inv]),
       QuotientGroup.mk_inv, h, ← QuotientGroup.mk_inv]
     congr 1; apply Subtype.ext; push_cast [Subgroup.coe_mk]
-    simp [commutatorElement_inv]
+    simp
 
   have hbFT := srlf1_ihp4t1_commutator_mem_FT' _ (D.gen j) hbT
   have haFT := srlf1_ihp4t1_commutator_mem_FT' _ (D.gen j) haT
@@ -9349,7 +9356,7 @@ private theorem srlf1_ihp4t1_O4_fox_identity (m : ℕ) (h4 : 4 ∣ m)
       show srlf1_ihp4t1_O4_shift0 (![1,0,1] : Fin 3 → ZMod 2) = 0 by decide,
       show srlf1_ihp4t1_O4_shift0 (0 : Fin 3 → ZMod 2) = 0 by decide,
       srlf1_ihp4t1_O4_Vclass_kappa_zero m h4 hcone,
-      (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass_zero, mul_one, one_mul,
+      (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass_zero, one_mul,
       show (![0,0,0] : Fin 3 → ZMod 2) = 0 by decide]
 
     set p := (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass 0 ![0,1,0] with hp
@@ -9402,7 +9409,7 @@ private theorem srlf1_ihp4t1_O4_fox_identity (m : ℕ) (h4 : 4 ∣ m)
       show srlf1_ihp4t1_O4_shift0 (0 : Fin 3 → ZMod 2) = 0 by decide,
       show (![(![0,0,1] : Fin 3 → ZMod 2) 0, ![0,0,1] 2, ![0,0,1] 1] :
           Fin 3 → ZMod 2) = ![0,1,0] by decide,
-      (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass_zero, mul_one, one_mul,
+      (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass_zero, one_mul,
       show (![0,0,0] : Fin 3 → ZMod 2) = 0 by decide]
 
     set a := (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass 0 ![0,0,1] with ha
@@ -9467,8 +9474,6 @@ private theorem srlf1_ihp4t1_O4_fox_identity (m : ℕ) (h4 : 4 ∣ m)
       show srlf1_ihp4t1_O4_shift0 (![0,1,1] : Fin 3 → ZMod 2) = ![1,0,1] by decide,
       show srlf1_ihp4t1_O4_shift2 (0 : Fin 3 → ZMod 2) = 0 by decide,
       show srlf1_ihp4t1_O4_shift0 (0 : Fin 3 → ZMod 2) = 0 by decide,
-      show (![(![1,0,1] : Fin 3 → ZMod 2) 0, ![1,0,1] 2, ![1,0,1] 1] :
-          Fin 3 → ZMod 2) = ![1,1,0] by decide,
       show (![(0 : Fin 3 → ZMod 2) 0, (0 : Fin 3 → ZMod 2) 2,
           (0 : Fin 3 → ZMod 2) 1] : Fin 3 → ZMod 2) = 0 by decide,
       srlf1_ihp4t1_O4_Vclass_kappa_zero m h4 hcone,
@@ -9543,7 +9548,6 @@ private theorem srlf1_ihp4t1_O4_fox_identity (m : ℕ) (h4 : 4 ∣ m)
       show srlf1_ihp4t1_O4_shift2 (0 : Fin 3 → ZMod 2) = 0 by decide,
       show (![(![1,0,0] : Fin 3 → ZMod 2) 0, ![1,0,0] 2, ![1,0,0] 1] :
           Fin 3 → ZMod 2) = ![1,0,0] by decide,
-      srlf1_ihp4t1_O4_Vclass_kappa_zero m h4 hcone,
       (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass_zero, mul_one, one_mul]
 
     set x := (srlf1_ihp4t1_O8_explicitD m h4 hcone).eClass 0 ![1,0,0] with hx
@@ -11251,8 +11255,7 @@ private theorem srlf1_rd121t2_relMod_decomp (x : srlf1_rd121t2_Cover)
             = schurMk srlf1_rd120t1_octRels (FreeGroup.of false ^ 4)
           from rfl]⟩
     · exact ⟨0, 0, 1, by
-        simp [zpow_one, zpow_zero, one_mul,
-          show ((g₃ : Subgroup.center srlf1_rd121t2_Cover)
+        simp [zpow_one, zpow_zero, show ((g₃ : Subgroup.center srlf1_rd121t2_Cover)
               : srlf1_rd121t2_Cover)
             = schurMk srlf1_rd120t1_octRels
               ((FreeGroup.of true * FreeGroup.of false) ^ 2)

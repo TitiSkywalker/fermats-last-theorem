@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import P2M.Sol.S_CuspidalType_natCard_not_mem_center_and_charpoly_eq_X_sub_C_sq
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+public import P2M.Sol.S_CuspidalType_natCard_not_mem_center_and_charpoly_eq_X_sub_C_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

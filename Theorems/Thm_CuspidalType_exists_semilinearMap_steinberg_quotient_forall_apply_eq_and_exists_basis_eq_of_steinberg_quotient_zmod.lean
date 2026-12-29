@@ -1,6 +1,12 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import P2M.Sol.S_CuspidalType_exists_semilinearMap_steinberg_quotient_forall_apply_eq_and_exists_basis_eq_of_steinberg_quotient_zmod
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+public import P2M.Sol.S_CuspidalType_exists_semilinearMap_steinberg_quotient_forall_apply_eq_and_exists_basis_eq_of_steinberg_quotient_zmod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

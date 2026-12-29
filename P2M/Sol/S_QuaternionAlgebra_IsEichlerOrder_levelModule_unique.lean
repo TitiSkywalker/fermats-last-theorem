@@ -1,8 +1,13 @@
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_not_dvd
-import P2M.Util
+module
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_linearMap_matrix_zmod_of_isMaximalOrder_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsEichlerOrder_levelModule_unique
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -29,12 +34,12 @@ theorem det_colMat (v w : Fin 2 → F) : (colMat v w).det = cross v w := by
 theorem mul_colMat (X : Matrix (Fin 2) (Fin 2) F) (v w : Fin 2 → F) :
     X * colMat v w = colMat (X *ᵥ v) (X *ᵥ w) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [colMat, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [colMat, Matrix.mul_apply]
 
 theorem vecMulVec_mulVec' (u g x : Fin 2 → F) :
     Matrix.vecMulVec u g *ᵥ x = (g ⬝ᵥ x) • u := by
   ext i
-  simp [Matrix.mulVec, Matrix.vecMulVec_apply, dotProduct, Fin.sum_univ_two]
+  simp [Matrix.mulVec, Matrix.vecMulVec_apply, Fin.sum_univ_two]
   ring
 
 theorem eq_of_mulVec_eq {v w : Fin 2 → F} (h : cross v w ≠ 0) {X Y : Matrix (Fin 2) (Fin 2) F}
@@ -73,7 +78,7 @@ theorem exists_mulVec_ne_zero {A : Matrix (Fin 2) (Fin 2) F} (hA : A ≠ 0) : �
   by_contra h
   simp only [not_exists, not_not] at h
   apply hA
-  have : Matrix.toLin' A = 0 := LinearMap.ext fun w => by simpa using h w
+  have : Matrix.toLin' A = 0 := LinearMap.ext fun w => h w
   simpa using this
 
 theorem exists_dotProduct_eq_one {u : Fin 2 → F} (hu : u ≠ 0) : ∃ g : Fin 2 → F, g ⬝ᵥ u = 1 := by

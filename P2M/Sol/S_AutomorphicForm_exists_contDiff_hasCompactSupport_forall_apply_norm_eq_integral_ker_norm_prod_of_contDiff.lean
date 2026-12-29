@@ -1,14 +1,15 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
+public import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
 
 set_option autoImplicit false
@@ -128,14 +129,14 @@ theorem isOpen_good : IsOpen (good K) := by
   exact h1.inter h2
 
 theorem one_mem_good : (1 : mixedEmbedding.mixedSpace K) ∈ good K :=
-  ⟨fun _ => by simp, fun _ => by simp [Complex.slitPlane, Complex.one_re]⟩
+  ⟨fun _ => by simp, fun _ => by simp [Complex.one_re]⟩
 
 theorem mroot_pow {n : ℕ} (hn : n ≠ 0) {p : mixedEmbedding.mixedSpace K} (hp : p ∈ good K) :
     mroot K n p ^ n = p := by
   ext w
-  · simp only [mroot, Prod.pow_fst, Pi.pow_apply]
+  · simp only [mroot, Prod.pow_fst]
     exact Real.rpow_inv_natCast_pow (hp.1 w).le hn
-  · simp only [mroot, Prod.pow_snd, Pi.pow_apply]
+  · simp only [Prod.pow_snd, Pi.pow_apply]
     exact Complex.cpow_nat_inv_pow _ hn
 
 theorem mroot_mul_mrootInv {n : ℕ} {p : mixedEmbedding.mixedSpace K} (hp : p ∈ good K) :
@@ -220,9 +221,9 @@ theorem exists_rootUnit (n : ℕ) :
       hsc.comp_continuousOn (continuousOn_mrootInv K n)
     rw [Units.isInducing_embedProduct.continuousOn_iff]
     refine ContinuousOn.prodMk ?_ ?_
-    · exact h1.congr (fun t ht => by simp only [Function.comp_apply, Units.embedProduct_apply, dif_pos ht])
+    · exact h1.congr (fun t ht => by simp only [Units.embedProduct_apply, dif_pos ht])
     · refine (MulOpposite.continuous_op.comp_continuousOn h2).congr (fun t ht => ?_)
-      simp only [Function.comp_apply, Units.embedProduct_apply, dif_pos ht]
+      simp only [Units.embedProduct_apply, dif_pos ht]
       rfl
 
 variable (L : Type) [Field L] [NumberField L] [Algebra K L]
@@ -326,10 +327,10 @@ theorem P4_aux
   set b₀ : (InfiniteAdeleRing K)ˣ := Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K) q.2 with hb₀
   set x₀ : Fin 2 → NumberField.mixedEmbedding.mixedSpace K := FibreSmooth.normPt K L q with hx₀
   have hx₀0 : x₀ 0 = ιK (a₀ : InfiniteAdeleRing K) := by
-    simp only [hx₀, FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_zero, ha₀, Units.coe_map, MonoidHom.coe_coe, hιK]
+    simp only [hx₀, FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_zero, ha₀, Units.coe_map, hιK]
   have hx₀1 : x₀ 1 = ιK (b₀ : InfiniteAdeleRing K) := by
     simp only [hx₀, FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one, hb₀, Units.coe_map,
-      MonoidHom.coe_coe, hιK]
+      hιK]
 
   set t₁ : (Fin 2 → NumberField.mixedEmbedding.mixedSpace K) → NumberField.mixedEmbedding.mixedSpace K := fun y => ιK ((a₀⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) * y 0 with ht₁
   set t₂ : (Fin 2 → NumberField.mixedEmbedding.mixedSpace K) → NumberField.mixedEmbedding.mixedSpace K := fun y => ιK ((b₀⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) * y 1 with ht₂
@@ -400,8 +401,8 @@ theorem P4_aux
     intro y hy
     funext i
     fin_cases i
-    · simp only [FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_zero]; exact hNα y hy
-    · simp only [FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_one, Matrix.head_cons]; exact hNβ y hy
+    · simp only [FibreSmooth.normPt, Matrix.cons_val_zero]; exact hNα y hy
+    · simp only [FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_one]; exact hNβ y hy
 
   set J := P4mg.Jmap K L with hJ
   have hJR₁ : ∀ y ∈ V, J (R₁ y) = ιL (incl (ιK.symm (R₁ y))) := fun y hy => rfl
@@ -430,7 +431,7 @@ theorem P4_aux
     intro y hy u
     rw [← hιL_apply, ← hιL_apply, Units.val_mul (α y), Units.val_mul (β y), hαval y hy, hβval y hy,
       map_mul, map_mul, map_mul, map_mul]
-    simp only [hΘ, hcmap]
+    simp only [hΘ]
     rfl
 
   obtain ⟨ε, hε, hεV⟩ := Metric.isOpen_iff.mp hVo x₀ hx₀V
@@ -514,7 +515,7 @@ theorem P4_aux
   have hyY : y ∈ Y := Metric.closedBall_subset_closedBall (by linarith) (Metric.ball_subset_closedBall hy)
   have hyV : y ∈ V := hYV hyY
   refine ⟨(α y, β y), hnormPt y hyV, ?_⟩
-  simp only [hH, P4mg.PhiFun]
+  simp only [hH]
   refine integral_congr_ae (Filter.Eventually.of_forall fun u => ?_)
 
   dsimp only
@@ -527,7 +528,7 @@ theorem P4_aux
     have hsup : Θ (cmap u, y) ∈ tsupport G := subset_tsupport G hGz
     obtain ⟨q', hq'C, hq'0, hq'1⟩ := hCG _ hsup
     rw [hΘu] at hq'0 hq'1
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hq'0 hq'1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hq'0 hq'1
     have e1 : α y * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) = q'.1 := Units.ext (hιinj hq'0)
     have e2 : β y * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) = q'.2 := Units.ext (hιinj hq'1)
     have huS : u ∈ S_u := by
@@ -619,7 +620,7 @@ theorem solution
       ∃ q ∈ C, α * (u.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) = q.1 ∧ β * (u.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) = q.2 := by
     intro α β u hne
     obtain ⟨q, hqC, hq0, hq1⟩ := hCG _ (subset_tsupport _ (Function.mem_support.mpr hne))
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hq0 hq1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hq0 hq1
     exact ⟨q, hqC, Units.ext (hιinj hq0), Units.ext (hιinj hq1)⟩
   have hnormU : ∀ (a : (L ⊗[K] InfiniteAdeleRing K)ˣ)
       (u : ↥(Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K)).ker),
@@ -631,7 +632,7 @@ theorem solution
         (u : (L ⊗[K] InfiniteAdeleRing K)ˣ) = 1 := u.2
     have hu' : Algebra.norm (InfiniteAdeleRing K) (((u : (L ⊗[K] InfiniteAdeleRing K)ˣ)) : (L ⊗[K] InfiniteAdeleRing K)) = 1 := by
       have := congrArg Units.val hu
-      simpa [Units.coe_map] using this
+      simpa using this
     rw [Units.val_mul, map_mul, hu', mul_one]
   have hnormPt_cont : Continuous (FibreSmooth.normPt K L) := by
     have h0 : Continuous fun ab : (L ⊗[K] InfiniteAdeleRing K)ˣ × (L ⊗[K] InfiniteAdeleRing K)ˣ =>
@@ -669,12 +670,12 @@ theorem solution
     have h1 : Algebra.norm (InfiniteAdeleRing K) ((ab.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)) =
         Algebra.norm (InfiniteAdeleRing K) ((ab'.1 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)) := by
       have := congrFun h 0
-      simp only [FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_zero] at this
+      simp only [FibreSmooth.normPt, Matrix.cons_val_zero] at this
       exact (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K).injective this
     have h2 : Algebra.norm (InfiniteAdeleRing K) ((ab.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)) =
         Algebra.norm (InfiniteAdeleRing K) ((ab'.2 : (L ⊗[K] InfiniteAdeleRing K)ˣ) : (L ⊗[K] InfiniteAdeleRing K)) := by
       have := congrFun h 1
-      simp only [FibreSmooth.normPt, FibreSmooth.iotaK, Matrix.cons_val_one, Matrix.head_cons] at this
+      simp only [FibreSmooth.normPt, Matrix.cons_val_one, Matrix.head_cons] at this
       exact (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K).injective this
     have hmem : ∀ (a b : (L ⊗[K] InfiniteAdeleRing K)ˣ),
         Algebra.norm (InfiniteAdeleRing K) (a : (L ⊗[K] InfiniteAdeleRing K)) =
@@ -760,8 +761,8 @@ theorem solution
           ((continuous_const.mul (continuous_subtype_val.comp continuous_snd))))
       refine hG.continuous.comp (continuous_pi fun i => ?_)
       fin_cases i
-      · simpa using hc1
-      · simpa using hc2
+      · exact hc1
+      · exact hc2
     ·
       have hce : Topology.IsClosedEmbedding (fun u : ↥(Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K)).ker ×
           ↥(Units.map (Algebra.norm (InfiniteAdeleRing K) : (L ⊗[K] InfiniteAdeleRing K) →* InfiniteAdeleRing K)).ker =>

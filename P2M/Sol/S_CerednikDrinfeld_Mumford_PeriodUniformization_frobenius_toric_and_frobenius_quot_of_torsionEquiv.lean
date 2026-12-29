@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_MumfordUniformization
-import Definitions.Def_CerednikDrinfeld_ToricUniformization
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordUniformization
+public import Definitions.Def_CerednikDrinfeld_ToricUniformization
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_PeriodUniformization_frobenius_toric_and_frobenius_quot_of_torsionEquiv
 
 set_option autoImplicit false
@@ -57,7 +61,7 @@ theorem residue_natCast_ne_zero {r : ℕ} [Fact r.Prime] (hA : A.LiesOverPrime r
     rw [ValuationSubring.valuation_lt_one_iff]
     have : ((r : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits := hA
     rw [ValuationSubring.mem_nonunits_iff] at this
-    simpa using this
+    exact this
   have hcop : Nat.Coprime r p := (Nat.coprime_primes Fact.out hp).2 (Ne.symm hpr)
   obtain ⟨a, b, hab⟩ := Nat.isCoprime_iff_coprime.2 hcop
   have h1 : (1 : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by

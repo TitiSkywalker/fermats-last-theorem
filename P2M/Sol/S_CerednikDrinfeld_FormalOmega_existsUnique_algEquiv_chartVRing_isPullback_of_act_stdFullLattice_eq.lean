@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_existsUnique_algEquiv_chartVRing_isPullback_of_act_stdFullLattice_eq
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -83,7 +88,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -246,8 +251,8 @@ theorem act_g₁_le : (FullLattice.act g₁ (stdFullLattice (𝒪 := 𝒪) K)).1
   rw [g₁_mulVec π g₁ hg₁]
   intro i; fin_cases i
   · obtain ⟨a, ha⟩ := hw 0
-    exact ⟨π * a, by simp [← ha, map_mul]⟩
-  · simpa using hw 1
+    exact ⟨π * a, by simp [← ha]⟩
+  · exact hw 1
 
 include hg₁ in
 
@@ -258,9 +263,9 @@ theorem act_pi_le_act_g₁ :
   obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv
   refine mem_latticeMap.mpr ⟨![w 0, algebraMap 𝒪 K π * w 1], ?_, ?_⟩
   · intro i; fin_cases i
-    · simpa using hw 0
+    · exact hw 0
     · obtain ⟨a, ha⟩ := hw 1
-      exact ⟨π * a, by simp [← ha, map_mul]⟩
+      exact ⟨π * a, by simp [← ha]⟩
   · rw [g₁_mulVec π g₁ hg₁, scalarGL_mulVec, unitK_coe]
     ext i
     fin_cases i <;> simp
@@ -673,7 +678,7 @@ theorem ofEq_latticeMapEquiv_eq (g : GL (Fin 2) K) (c : Kˣ)
   congr 1
   ext i
   fin_cases i <;> fin_cases j <;>
-    simp [stdBasisVec, Matrix.mulVec, Matrix.GeneralLinearGroup.map_apply, Algebra.smul_def]
+    simp [stdBasisVec, Matrix.mulVec, Algebra.smul_def]
 
 omit [IsFractionRing 𝒪 K] in
 

@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_forall_app_awayToSection_eq_zero_of_app_awayToSection_eq_zero
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_forall_app_awayToSection_eq_zero_of_app_awayToSection_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_exists_iso_comp_eq_of_isClosedImmersion_of_forall_app_awayToSection_eq_zero_iff
 
 set_option autoImplicit false
@@ -41,7 +45,7 @@ theorem frac_pow_mul_self (i : Fin (n + 1)) (k K : ℕ) (F : MvPolynomial (Fin (
   rw [HomogeneousLocalization.val_mk, HomogeneousLocalization.val_mk]
   apply Localization.mk_eq_mk_iff.mpr
   rw [Localization.r_iff_exists]
-  exact ⟨1, by simp only [OneMemClass.coe_one, one_mul]; ring⟩
+  exact ⟨1, by simp only [one_mul]; ring⟩
 
 theorem isHomogeneous_X_pow_mul (i : Fin (n + 1)) (k K : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous k) :
     (X i ^ K * F).IsHomogeneous (k + K) := by

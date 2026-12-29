@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_jacquetTruncated3_cellSectionOf_twistFamily_eq_finsum
 
 set_option autoImplicit false
@@ -364,7 +370,7 @@ theorem isLocallyConstant_Kfun
       hcA.eventually (eventually_valued_eq v hc)
     filter_upwards [hf g, e0, e1, e2] with h hh h0 h1 h2
     have hz' : ¬ cellSectionOf v lam Φ h = 0 := by rwa [hh]
-    simp only [Kfun, hz, hz', if_false, Kexp, vexp_congr v h0, vexp_congr v h1, vexp_congr v h2]
+    simp only [Kfun, hz, hz', Kexp, vexp_congr v h0, vexp_congr v h1, vexp_congr v h2]
 
 theorem main
     (p : HeightOneSpectrum (𝓞 ℚ))
@@ -412,7 +418,7 @@ theorem main
       jacquetIntegrand p (gl3AmbientRightTranslate (R := ℂ) g (cellSectionOf p (lamU u) Φ)) q =
         A q * ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ ((κ q : ℂ) * u) := by
     intro q
-    simp only [hA, jacquetIntegrand, gl3AmbientRightTranslate_apply, hκ]
+    simp only [hA, jacquetIntegrand, gl3AmbientRightTranslate_apply]
     rw [cellSectionOf_lamU_eq p lam n lamU hlamU Φ u]
     ring
   set T : Finset ℤ := hT.toFinset with hTdef
@@ -427,7 +433,7 @@ theorem main
     · rw [Set.indicator_of_mem (by simp)]
     · intro j _ hne
       rw [Set.indicator_of_notMem, zero_mul]
-      simpa [Set.mem_preimage, Set.mem_singleton_iff] using fun h => hne h.symm
+      simpa [Set.mem_preimage] using fun h => hne h.symm
   rw [jacquetTruncated3_eq_setIntegral_jacquetIntegrand]
   calc ∫ q in unipotentBall3 p c, jacquetIntegrand p (gl3AmbientRightTranslate (R := ℂ) g (cellSectionOf p (lamU u) Φ)) q
           ∂(jacquetHaar3 p)

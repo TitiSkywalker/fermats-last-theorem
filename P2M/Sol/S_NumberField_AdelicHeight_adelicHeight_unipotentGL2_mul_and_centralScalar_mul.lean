@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
 
 section
@@ -29,7 +34,7 @@ private theorem rowNormSq_unipotent_mul (x : K) (g : GL (Fin 2) K) :
       = WindowedSiegel.rowNormSq (g : Matrix (Fin 2) (Fin 2) K) := by
   unfold WindowedSiegel.rowNormSq
   rw [Matrix.GeneralLinearGroup.coe_mul, unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 private theorem localHeight_unipotent_mul (x : K) (g : GL (Fin 2) K) :
     WindowedSiegel.localHeight (unipotentGL2 x * g) = WindowedSiegel.localHeight g := by
@@ -43,7 +48,7 @@ private theorem rowMaxNorm_unipotent_mul (x : K) (g : GL (Fin 2) K) :
       = rowMaxNorm (g : Matrix (Fin 2) (Fin 2) K) := by
   unfold rowMaxNorm
   rw [Matrix.GeneralLinearGroup.coe_mul, unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 private theorem finLocalHeight_unipotent_mul (x : K) (g : GL (Fin 2) K) :
     finLocalHeight (unipotentGL2 x * g) = finLocalHeight g := by
@@ -76,7 +81,7 @@ end LocalFactors
 private theorem map_unipotentGL2 {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : R) :
     Matrix.GeneralLinearGroup.map f (unipotentGL2 x) = unipotentGL2 (f x) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply]
 
 private theorem adelicHeight_unipotentGL2_mul (x : AdeleRing (𝓞 F) F) (g : AdelicGL2 (𝓞 F) F) :
     adelicHeight F (unipotentGL2 x * g) = adelicHeight F g := by
@@ -102,7 +107,7 @@ private theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g
         Matrix (Fin 2) (Fin 2) S) i j = if i = j then f z else 0 := by
     intro S _ f i j
     rw [Matrix.GeneralLinearGroup.map_apply]
-    fin_cases i <;> fin_cases j <;> simp [centralScalar, Matrix.GeneralLinearGroup.scalar]
+    fin_cases i <;> fin_cases j <;> simp [centralScalar]
   unfold adelicHeight
   congr 1
   · rw [map_mul]

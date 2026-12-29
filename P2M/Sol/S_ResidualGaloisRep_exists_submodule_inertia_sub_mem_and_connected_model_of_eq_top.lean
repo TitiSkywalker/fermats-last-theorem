@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_GroupCohomology_TangentSpace
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_LocalFlatClasses
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_exists_connected_etale_sequence_padicInt
-import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
-import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_GroupCohomology_TangentSpace
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GaloisRep_LocalFlatClasses
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_exists_connected_etale_sequence_padicInt
+public import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+public import Theorems.Thm_HopfAlgebra_exists_comp_antipode_convMul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_exists_submodule_inertia_sub_mem_and_connected_model_of_eq_top
 
 set_option autoImplicit false
@@ -198,7 +201,7 @@ theorem main {k : Type} [Field k] [Finite k] (hp2 : p ≠ 2) [CharP k p]
       intro σ hσ x
       obtain ⟨ν', -, -, hν'r⟩ :=
         HopfAlgebra.exists_comp_antipode_convMul_eq_one (WithConv.ofConv (pt x))
-      have hinv : pt x * WithConv.toConv ν' = 1 := by simpa using hν'r
+      have hinv : pt x * WithConv.toConv ν' = 1 := hν'r
       have h2 : pt (ρbar.dualLiftModuleActAd p 0 σ x - x) * pt x = gal σ (pt x) := by
         rw [← hpt_add, sub_add_cancel, hpt_gal]
       have h3 : pt (ρbar.dualLiftModuleActAd p 0 σ x - x) = gal σ (pt x) * WithConv.toConv ν' := by
@@ -260,7 +263,7 @@ theorem main {k : Type} [Field k] [Finite k] (hp2 : p ≠ 2) [CharP k p]
       have h2 : f.comp (HopfAlgebra.hopfKer π).val =
           (WithConv.ofConv (1 : WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p))).comp (HopfAlgebra.hopfKer π).val := by
         have h' := congrArg WithConv.ofConv (h1.trans hres_one.symm)
-        simpa [hres_def] using h'
+        simpa using h'
       have h3 : f.comp (ι : Hₑ →ₐ[ℤ_[p]] H) = (f.comp (HopfAlgebra.hopfKer π).val).comp ιc := by
         ext z; rfl
       rw [h3, h2]

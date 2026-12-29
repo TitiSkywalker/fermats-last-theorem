@@ -1,20 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsIntegrand_dual_longWeyl3_smoothedBump_invariant_support_bound_and_bigCell_eq
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -43,8 +41,7 @@ theorem inv_mul_entries (g : G) :
     rw [← Matrix.coe_units_inv, ← Units.val_mul, inv_mul_cancel, Units.val_one]
   have e := fun i j => congrFun (congrFun h i) j
   have e00 := e 0 0; have e01 := e 0 1; have e10 := e 1 0; have e11 := e 1 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)] at e00 e01 e10 e11
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1)] at e00 e01 e10 e11
   exact ⟨e00, e01, e10, e11⟩
 
 theorem longWeyl3_mul_longWeyl3 : (longWeyl3 : G₃) * longWeyl3 = 1 := by
@@ -58,7 +55,7 @@ theorem transposeInv3_iotaGL (g : G) : transposeInv3 (iotaGL g) = iotaGL (transp
   change (((iotaGL g)⁻¹ : G₃) : Matrix (Fin 3) (Fin 3) F)ᵀ = embedMat2 ((transposeInvN (Fin 2) g : G) : Mat)
   rw [← map_inv, coe_iotaGL, coe_transposeInvN]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 def dMat (m : G) : G₃ := longWeyl3 * iotaGL m * longWeyl3
 
@@ -106,7 +103,7 @@ theorem dMat_transposeInvN_unipotent (x : F) :
   have hinv : (((unipotentGL2 x : G)⁻¹ : G) : Mat) = !![1, -x; 0, 1] := rfl
   rw [hinv]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem dMat_mul (m n : G) : dMat (m * n) = dMat m * dMat n := by
   simp only [dMat, map_mul, mul_assoc]
@@ -130,7 +127,7 @@ theorem w0_mul_transposeInvN_unipotent (w₀p : G) (hw₀p : (w₀p : Mat) = !![
   rw [hinv, unipotentGL2_coe]
   change !![(0 : F), 1; 1, 0] * (!![1, -x; 0, 1] : Mat)ᵀ = !![1, -x; 0, 1] * !![0, 1; 1, 0]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.transpose_apply]
 
 theorem w0_mul_transposeInvN_unipotent_mul (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (x : F) (g : G) :
     w₀p * transposeInvN (Fin 2) (unipotent x * g) = unipotent (-x) * (w₀p * transposeInvN (Fin 2) g) := by
@@ -145,7 +142,7 @@ theorem w0_mul_diagUnits2_inv (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 
   change !![(0 : F), 1; 1, 0] * !![(((d⁻¹ : Fˣ)) : F), 0; 0, (((a⁻¹ : Fˣ)) : F)] =
     Matrix.diagonal (fun _ => (((a⁻¹ : Fˣ)) : F)) * (!![(0 : F), 1; 1, 0] * !![(((a * d⁻¹ : Fˣ)) : F), 0; 0, 1])
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, Units.val_inv_eq_inv_val]
 
 end Weyl2
 
@@ -169,13 +166,13 @@ theorem dMat_diagUnits2_inv (d a : Fˣ) :
   change !![(1 : F), 0, 0; 0, (((a⁻¹ : Fˣ)) : F), 0; 0, 0, (((d⁻¹ : Fˣ)) : F)] =
     Matrix.diagonal (fun _ => (((d⁻¹ : Fˣ)) : F)) * embedMat2 !![((d : Fˣ) : F), 0; 0, (((d * a⁻¹ : Fˣ)) : F)]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, Units.val_inv_eq_inv_val]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, Fin.sum_univ_three, Units.val_inv_eq_inv_val]
 
 theorem coe_dMat_unipotentGL2 (t : F) :
     ((dMat (unipotentGL2 t : G) : G₃) : Matrix (Fin 3) (Fin 3) F) = !![1, 0, 0; 0, 1, 0; 0, t, 1] := by
   rw [coe_dMat]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_inv_dMat_unipotentGL2 (t : F) :
     (((dMat (unipotentGL2 t : G))⁻¹ : G₃) : Matrix (Fin 3) (Fin 3) F) = !![1, 0, 0; 0, 1, 0; 0, -t, 1] := by
@@ -192,7 +189,7 @@ theorem diagUnits2_split (d a : Fˣ) :
   change (!![((d : Fˣ) : F), 0; 0, (((d * a⁻¹ : Fˣ)) : F)] : Mat) =
     !![((d : Fˣ) : F), 0; 0, ((d : Fˣ) : F)] * !![(((1 : Fˣ)) : F), 0; 0, (((a⁻¹ : Fˣ)) : F)]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem eq_unipotent_mul_diagUnits2_mul_lowerUnipotentGL2 (g : G) (h : (g : Mat) 1 1 ≠ 0) :
     g = unipotent ((g : Mat) 0 1 * ((g : Mat) 1 1)⁻¹) *
@@ -298,7 +295,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      simp only [coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
         Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hc _ _
   · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
@@ -306,7 +303,7 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
 theorem continuous_dMat_transposeInvN : Continuous fun g : G => (JUnfoldAlg.dMat (transposeInvN (Fin 2) g) : G₃) := by
@@ -442,7 +439,7 @@ theorem diagUnits2_mem_K2 {x y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ}
     fin_cases i <;> fin_cases j <;> simp [hx, hy]
   · intro i j
     rw [hinv]
-    fin_cases i <;> fin_cases j <;> simp [hx, hy, hxi, hyi]
+    fin_cases i <;> fin_cases j <;> simp [hx, hy, hyi]
 
 end KTwo
 
@@ -526,7 +523,7 @@ theorem dMat_unipotentGL2_mem_congruenceK1 (f : ℕ) {t : F} (ht : Valued.v t �
   · fin_cases i <;> fin_cases j <;> simp [ht1]
   · fin_cases i <;> fin_cases j <;> simp [ht1, hneg]
   · simp
-  · simpa using ht
+  · exact ht
   · simp
 
 theorem lowerUnipotentGL2_mem_K2 {x : F} (hx : Valued.v x ≤ 1) : (lowerUnipotentGL2 x : G) ∈ K₂ := by
@@ -536,7 +533,7 @@ theorem lowerUnipotentGL2_mem_K2 {x : F} (hx : Valued.v x ≤ 1) : (lowerUnipote
   have hneg : Valued.v (-x) ≤ 1 := by rwa [Valuation.map_neg]
   constructor
   · intro i j; rw [hval]; fin_cases i <;> fin_cases j <;> simp [hx]
-  · intro i j; rw [hinv]; fin_cases i <;> fin_cases j <;> simp [hx, hneg]
+  · intro i j; rw [hinv]; fin_cases i <;> fin_cases j <;> simp [hx]
 
 theorem v_eq_one_of_bump_diag_ne_zero (W₀ : G₃ → ℂ)
     (hbumpS : ∀ h : G, W₀ (iotaGL h) ≠ 0 → ∃ x : F, ∃ k ∈ K₂, h = unipotentGL2 x * k)
@@ -548,7 +545,7 @@ theorem v_eq_one_of_bump_diag_ne_zero (W₀ : G₃ → ℂ)
   have h11 : ((k : G) : Mat) 1 1 = (d : F) := by
     rw [hk', Units.val_mul]
     change ((!![1, -x; 0, 1] : Mat) * !![((d : Fˣ) : F), 0; 0, (d : F)]) 1 1 = (d : F)
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
   have hi11 : (((k⁻¹ : G)) : Mat) 1 1 = (((d⁻¹ : Fˣ)) : F) := by
     rw [hk', mul_inv_rev, inv_inv, Units.val_mul]
     change ((!![(((d⁻¹ : Fˣ)) : F), 0; 0, (((d⁻¹ : Fˣ)) : F)] : Mat) * !![1, x; 0, 1]) 1 1 = _
@@ -703,12 +700,12 @@ theorem unipotentGL2_mem_K2 {y : F} (hy : Valued.v y ≤ 1) : (unipotentGL2 y : 
   have hneg : Valued.v (-y) ≤ 1 := by rwa [Valuation.map_neg]
   constructor
   · intro i j; rw [hval]; fin_cases i <;> fin_cases j <;> simp [hy]
-  · intro i j; rw [hinv]; fin_cases i <;> fin_cases j <;> simp [hy, hneg]
+  · intro i j; rw [hinv]; fin_cases i <;> fin_cases j <;> simp [hy]
 
 theorem v_le_one_of_unipotentGL2_mem_K2 {y : F} (h : (unipotentGL2 y : G) ∈ K₂) : Valued.v y ≤ 1 := by
   rw [mem_K2_iff] at h
   have := h.1 0 1
-  simpa [unipotentGL2_coe] using this
+  simpa using this
 
 theorem coe_diagUnits2_mul_lowerUnipotentGL2 (d a : Fˣ) (x : F) :
     ((diagUnits2 d a * lowerUnipotentGL2 x : G) : Mat) = !![(d : F), 0; (a : F) * x, (a : F)] := by

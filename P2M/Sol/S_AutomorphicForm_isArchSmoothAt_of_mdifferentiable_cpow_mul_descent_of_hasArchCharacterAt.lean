@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchLowestWeight
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchLowestWeight
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchSmoothAt_of_mdifferentiable_cpow_mul_descent_of_hasArchCharacterAt
 
 set_option autoImplicit false
@@ -41,8 +47,8 @@ theorem rho_pos {e : Fin 2 → Fin 2 → ℝ} (h : (Matrix.of e).det ≠ 0) : 0 
   push Not at hle
   clear h
   have h := h'
-  have h1 : e 1 0 ^ 2 = 0 := by nlinarith [sq_nonneg (e 1 0), sq_nonneg (e 1 1)]
-  have h2 : e 1 1 ^ 2 = 0 := by nlinarith [sq_nonneg (e 1 0), sq_nonneg (e 1 1)]
+  have h1 : e 1 0 ^ 2 = 0 := by linarith [sq_nonneg (e 1 0), sq_nonneg (e 1 1)]
+  have h2 : e 1 1 ^ 2 = 0 := by linarith [sq_nonneg (e 1 0), sq_nonneg (e 1 1)]
   rw [sq_eq_zero_iff] at h1 h2
   apply h
   rw [h1, h2, mul_zero, mul_zero, sub_zero]
@@ -67,7 +73,7 @@ theorem det_rotM {e : Fin 2 → Fin 2 → ℝ} (h : (Matrix.of e).det ≠ 0) : (
   rw [Matrix.det_fin_two_of]
   unfold rho at hsq
   field_simp
-  nlinarith [hsq]
+  linarith [hsq]
 
 theorem isRowIsometry_rotM {e : Fin 2 → Fin 2 → ℝ} (h : (Matrix.of e).det ≠ 0) (hdet : (rotM e).det ≠ 0) :
     WindowedSiegel.IsRowIsometry (Matrix.GeneralLinearGroup.mkOfDetNeZero (rotM e) hdet) := by
@@ -79,7 +85,7 @@ theorem isRowIsometry_rotM {e : Fin 2 → Fin 2 → ℝ} (h : (Matrix.of e).det 
     rw [det_rotM h, norm_one]
   · intro x y
     show ‖x * rotM e 0 0 + y * rotM e 1 0‖ ^ 2 + ‖x * rotM e 0 1 + y * rotM e 1 1‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2
-    simp only [rotM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotM, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     field_simp
     nlinarith [hsq]
@@ -123,7 +129,7 @@ theorem iwasawa_decomposition {e : Fin 2 → Fin 2 → ℝ} (h : 0 < (Matrix.of 
   show Matrix.of e = _
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, rotM, Matrix.scalar_apply, xE, yE, detE, rho] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, rotM, xE, yE, detE, rho] <;>
     field_simp <;> ring
 
 end Coordinates
@@ -432,7 +438,7 @@ theorem det_of_flipCLM (e : Fin 2 → Fin 2 → ℝ) : (Matrix.of (flipCLM e)).d
 omit hw in
 theorem epsGL_mul_epsGL : ((epsGL : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) * (epsGL : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
   show (!![-1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) * !![-1, 0; 0, 1] = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem archRealGLAt_mul_archRealLiftAt (M : GL (Fin 2) ℝ) {e : Fin 2 → Fin 2 → ℝ} (h : (Matrix.of e).det ≠ 0) :
     archRealGLAt hw M * archRealLiftAt hw e =
@@ -444,7 +450,7 @@ theorem archRealGLAt_mul_archRealLiftAt (M : GL (Fin 2) ℝ) {e : Fin 2 → Fin 
   rw [archRealLiftAt_of_det_ne_zero hw h, archRealLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem archRealLiftAt_eq_of_det_ne_zero {e : Fin 2 → Fin 2 → ℝ} (h : (Matrix.of e).det ≠ 0) :
     archRealLiftAt hw e = archRealGLAt hw epsGL * archRealLiftAt hw (flipCLM e) := by

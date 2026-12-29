@@ -1,10 +1,14 @@
-import Definitions.Def_GaloisRep_Adic
-import Mathlib
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
-import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Mathlib
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Theorems.Thm_GaloisRepAdic_exists_charpoly_inertia_eq_and_pow_sq_sub_one_eq_one_of_forall_mem_inertiaSubgroupIn_wild_apply_eq_one
+public import Theorems.Thm_ValuationSubring_tameCharacter_mul_of_mem_inertiaSubgroupIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_inertia_labels_mul_dichotomy_of_forall_wild_apply_eq_one
 
 set_option autoImplicit false
@@ -111,13 +115,13 @@ private theorem roots_pair_of_mul_eq {a b c d : R}
 
 private theorem eq_zero_of_smul_vec_eq_zero {c : R} {v : Fin 2 → R} (h : c • v = 0) (hv : v ≠ 0) : c = 0 := by
   obtain ⟨k, hk⟩ := Function.ne_iff.mp hv
-  have hk' : c * v k = 0 := by simpa using congrFun h k
+  have hk' : c * v k = 0 := congrFun h k
   exact (mul_eq_zero.mp hk').resolve_right hk
 
 private theorem vec_eq_zero_of_smul_eq_zero {c : R} {v : Fin 2 → R} (h : c • v = 0) (hc : c ≠ 0) : v = 0 := by
   funext k
-  have hk' : c * v k = 0 := by simpa using congrFun h k
-  simpa using (mul_eq_zero.mp hk').resolve_left hc
+  have hk' : c * v k = 0 := congrFun h k
+  exact (mul_eq_zero.mp hk').resolve_left hc
 
 private theorem parallel_of_mulVec_eq_zero {N : Matrix (Fin 2) (Fin 2) R} (hN : N ≠ 0)
     {x y : Fin 2 → R} (hx : N.mulVec x = 0) (hy : N.mulVec y = 0) : x 0 * y 1 = x 1 * y 0 := by
@@ -126,7 +130,7 @@ private theorem parallel_of_mulVec_eq_zero {N : Matrix (Fin 2) (Fin 2) R} (hN : 
     intro i
     have ex := congrFun hx i
     have ey := congrFun hy i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.zero_apply] at ex ey
+    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at ex ey
     exact ⟨ex, ey⟩
   by_contra hne
   apply hN
@@ -171,14 +175,14 @@ private theorem mulVec_eq_smul_or_of_commute {N B : Matrix (Fin 2) (Fin 2) R} (h
       funext l
       rw [Pi.zero_apply]
       fin_cases k <;> fin_cases l
-      · simpa using huk
-      · have h0 : u 0 = 0 := by simpa using huk
+      · exact huk
+      · have h0 : u 0 = 0 := huk
         have : u 1 * v 0 = 0 := by rw [← hpar, h0, zero_mul]
-        exact (mul_eq_zero.mp this).resolve_right (by simpa using hk)
-      · have h1 : u 1 = 0 := by simpa using huk
+        exact (mul_eq_zero.mp this).resolve_right (hk)
+      · have h1 : u 1 = 0 := huk
         have : u 0 * v 1 = 0 := by rw [hpar, h1, zero_mul]
-        exact (mul_eq_zero.mp this).resolve_right (by simpa using hk)
-      · simpa using huk
+        exact (mul_eq_zero.mp this).resolve_right (hk)
+      · exact huk
     have hvec : v k • u = u k • v := by
       funext l
       simp only [Pi.smul_apply, smul_eq_mul]
@@ -522,5 +526,4 @@ theorem solution
       ((∀ σ ∈ P.inertiaSubgroupIn ℚ, a σ ^ (q - 1) = 1 ∧ b σ ^ (q - 1) = 1) ∨
         (∀ σ ∈ P.inertiaSubgroupIn ℚ, b σ = a σ ^ q ∧ a σ = b σ ^ q)) ∧
       (∀ σ ∈ P.inertiaSubgroupIn ℚ,
-        (∀ z : AlgebraicClosure ℚ, z ≠ 0 → σ z * z⁻¹ - 1 ∈ P.nonunits) → a σ = 1 ∧ b σ = 1) := by
-  exact GaloisRepAdic.MultLabels.exists_inertia_labels_mul_dichotomy_of_forall_wild_apply_eq_one ρ P hP htame j hsplit
+        (∀ z : AlgebraicClosure ℚ, z ≠ 0 → σ z * z⁻¹ - 1 ∈ P.nonunits) → a σ = 1 ∧ b σ = 1) := GaloisRepAdic.MultLabels.exists_inertia_labels_mul_dichotomy_of_forall_wild_apply_eq_one ρ P hP htame j hsplit

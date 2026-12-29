@@ -1,15 +1,16 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integrable_coupledIntegrand
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -396,7 +397,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -523,7 +524,7 @@ private theorem coupledKernel_measurableSet_ball {t : v.adicCompletion ℚ} (ht 
     (WithZero.exp_log ((Valuation.ne_zero_iff _).mpr ht)).symm
   have hset : coupledKernel_ball v t =
       {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp (WithZero.log (Valued.v t))} := by
-    ext x; simp only [coupledKernel_ball, Set.mem_setOf_eq]; rw [← hvt]
+    ext x; simp only [coupledKernel_ball]; rw [← hvt]
   rw [hset]
   exact (isClosed_valued_le v _).measurableSet
 
@@ -1007,7 +1008,7 @@ private theorem coupledKernel_exists_forall_valued_le_of_testFn_vec_ne_zero (Φ 
   obtain ⟨N, hN⟩ := coupledKernel_exists_forall_valued_le_of_testFn_ne_zero v Φ hΦc
   refine ⟨N, fun a y w h => ?_⟩
   have h' := hN _ h
-  exact ⟨by simpa using h' 0, by simpa using h' 1, by simpa using h' 2⟩
+  exact ⟨h' 0, h' 1, h' 2⟩
 
 private theorem coupledKernel_measurable_testFn (Φ : (Fin 3 → v.adicCompletion ℚ) → ℂ) (hΦl : IsLocallyConstant Φ) :
     Measurable fun p : v.adicCompletion ℚ × v.adicCompletion ℚ × v.adicCompletion ℚ => Φ ![p.1, p.2.1, p.2.2] := by
@@ -1285,8 +1286,7 @@ private theorem lintegral_coupledKernel_majorant_lt_top (N c : ℤ) (B : ℝ) {�
             calc ENNReal.ofReal B * wa a * wy y *
                   ∫⁻ w, coupledKernel_fibreWeight v N c a y w ∂(selfDualHaarAt ℚ v)
                 ≤ ENNReal.ofReal B * wa a * ENNReal.ofReal (q ^ ((N : ℝ) * σ) * (q ^ (-σ)) ^ n) *
-                    (C * ENNReal.ofReal ((1 + N.toNat + n : ℕ) : ℝ)) := by
-                  exact mul_le_mul' (mul_le_mul' le_rfl hwy) (hfib.trans (mul_le_mul' le_rfl hlin))
+                    (C * ENNReal.ofReal ((1 + N.toNat + n : ℕ) : ℝ)) := mul_le_mul' (mul_le_mul' le_rfl hwy) (hfib.trans (mul_le_mul' le_rfl hlin))
               _ = ENNReal.ofReal B * wa a * C * ENNReal.ofReal (gy n) := by
                   simp only [hgy_def]
                   rw [ENNReal.ofReal_mul, ENNReal.ofReal_mul, ENNReal.ofReal_mul]

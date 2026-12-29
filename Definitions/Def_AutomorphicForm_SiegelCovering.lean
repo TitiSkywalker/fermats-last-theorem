@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Definitions.Def_AutomorphicForm_SiegelReduction
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import Definitions.Def_AutomorphicForm_SiegelReduction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Matrix NumberField UpperHalfPlane
 open scoped MatrixGroups Modular
@@ -15,13 +21,13 @@ open WindowedSiegel SiegelCoordinates
 section Real
 
 theorem re_denom_I (h : GL (Fin 2) ℝ) : (denom h UpperHalfPlane.I).re = h 1 1 := by
-  simp [denom, UpperHalfPlane.coe_I]
+  simp [denom]
 
 theorem im_denom_I (h : GL (Fin 2) ℝ) : (denom h UpperHalfPlane.I).im = h 1 0 := by
-  simp [denom, UpperHalfPlane.coe_I]
+  simp [denom]
 
 theorem re_num_I (h : GL (Fin 2) ℝ) : (num h UpperHalfPlane.I).re = h 0 1 := by
-  simp [num, UpperHalfPlane.coe_I]
+  simp [num]
 
 theorem im_num_I (h : GL (Fin 2) ℝ) : (num h UpperHalfPlane.I).im = h 0 0 := by
   simp [num, UpperHalfPlane.coe_I]
@@ -76,7 +82,7 @@ theorem exists_mapGL_mul_reduced (h : GL (Fin 2) ℝ) :
   · rw [localHeight_eq_im_smul_I, hsmul]
     have h3 := ModularGroup.three_le_four_mul_im_sq_of_mem_fd hγ
     have hpos := (γ • h • UpperHalfPlane.I).im_pos
-    have h4 : (3 : ℝ) ≤ (2 * (γ • h • UpperHalfPlane.I).im) ^ 2 := by nlinarith [h3]
+    have h4 : (3 : ℝ) ≤ (2 * (γ • h • UpperHalfPlane.I).im) ^ 2 := by linarith [h3]
     have h5 := Real.sqrt_le_sqrt h4
     rw [Real.sqrt_sq (by positivity)] at h5
     linarith
@@ -100,7 +106,7 @@ theorem map_extensionEmbeddingOfIsReal_mapGL {w : InfinitePlace K} (hw : w.IsRea
         (Matrix.SpecialLinearGroup.mapGL w.Completion γ)
       = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
   ext i j
-  simp [Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.map_apply_coe,
+  simp [Matrix.SpecialLinearGroup.map_apply_coe,
     RingHom.mapMatrix_apply, Matrix.map_apply]
 
 theorem exists_mapGL_mul_reduced_of_isReal {w : InfinitePlace K} (hw : w.IsReal)

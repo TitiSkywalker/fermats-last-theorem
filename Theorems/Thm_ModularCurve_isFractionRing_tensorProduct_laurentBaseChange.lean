@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import P2M.Util
-import P2M.Sol.S_ModularCurve_isFractionRing_tensorProduct_laurentBaseChange
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_isFractionRing_tensorProduct_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

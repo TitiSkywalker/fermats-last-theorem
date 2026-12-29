@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.TensorProduct.Nontrivial
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ResidualEquiv
+public import Mathlib.RingTheory.TensorProduct.Nontrivial
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_forall_decompositionStable_eq_bot_or_top_of_inertia_diagonal_of_swap
 
 open scoped TensorProduct
@@ -88,7 +93,7 @@ private theorem eq_bot_or_eq_top_of_diagonal_of_swap
     rw [hinv, hLb1] at hmem1
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem1
     have h0 := congrArg (fun w => b.repr w 0) hc
-    simp [Module.Basis.repr_self] at h0
+    simp at h0
     exact ha0 h0.symm
   · rcases eq_or_ne y 0 with hy0 | hy0
     ·
@@ -100,7 +105,7 @@ private theorem eq_bot_or_eq_top_of_diagonal_of_swap
       rw [hLb0, ← ha] at hmem0
       obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem0
       have h1 := congrArg (fun w => b.repr w 1) hc
-      simp [Module.Basis.repr_self] at h1
+      simp at h1
       exact ha0 h1.symm
     ·
       have hσ₀v : ρ.ρ σ₀ v = (ψ σ₀ * x) • b 0 + (ψ' σ₀ * y) • b 1 := by
@@ -121,7 +126,7 @@ private theorem eq_bot_or_eq_top_of_diagonal_of_swap
           _ = _ := hσ₀v
       have h0 := congrArg (fun w => b.repr w 0) hts
       have h1 := congrArg (fun w => b.repr w 1) hts
-      simp [Module.Basis.repr_self] at h0 h1
+      simp at h0 h1
       exact hσ₀ne ((h0.resolve_right hx0).symm.trans (h1.resolve_right hy0))
 
 private theorem exists_compositum {k' k'' : Type} [Field k'] [Field k'']

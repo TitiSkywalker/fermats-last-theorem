@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_NumberField_Completion_Finite
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_NumberField_Completion_Finite
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_differentiableOn_localZeta_one_of_continuous_of_hasCompactSupport
 attribute [-simp] NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -178,7 +183,7 @@ theorem differentiableOn_localZeta_one
       ({0}ᶜ : Set (v.adicCompletion K)).indicator (fun _ => (1 : ℂ)) x := fun x => by
     by_cases hx : x = 0
     · simp [hx]
-    · rw [charExt_one_of_ne_zero hx, Set.indicator_of_mem (by simpa using hx)]
+    · rw [charExt_one_of_ne_zero hx, Set.indicator_of_mem (hx)]
   show DifferentiableOn ℂ
     (fun s : ℂ => ∫ x, F x * charExt 1 x * ((modulus x : ℝ) : ℂ) ^ s ∂(mulMeasure μ)) {s : ℂ | 0 < s.re}
   refine MeasureTheory.differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
@@ -221,7 +226,7 @@ theorem differentiableOn_localZeta_one
         show ((modulus x : ℝ≥0∞))⁻¹ < ∞
         rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm, ENNReal.inv_lt_top, ENNReal.coe_pos,
           nnnorm_pos]
-        simpa using hx
+        exact hx
       rw [mulMeasure, integrable_withDensity_iff_integrable_smul' hdm hdlt]
 
       have heq : (fun x : v.adicCompletion K =>

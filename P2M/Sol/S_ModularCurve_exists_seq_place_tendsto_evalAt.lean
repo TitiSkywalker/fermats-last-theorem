@@ -1,30 +1,28 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_exists_complexPlaceDictionary
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_analyticAt_eventuallyEq_realize
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_map_eq_of_comap_eq
-import Theorems.Thm_ModularCurve_tendsto_realize_atImInfty_coeff_zero
-import Theorems.Thm_ModularCurve_exists_analyticAt_realize_eq_qParam_zpow_mul
-import Theorems.Thm_ModularCurve_evalAt_qInftyPlaceBar_eq_coeff_zero
-import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ModularCurve_coeffMap_mem_laurentBaseChange_of_ringHom
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_realize_eq_div
-import Theorems.Thm_AlgebraicCurve_Place_exists_place_laurentBaseChange_of_deg_eq_one
-import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_pt_eq_of_mem
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_ModularCurve_exists_complexPlaceDictionary
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_analyticAt_eventuallyEq_realize
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_map_eq_of_comap_eq
+public import Theorems.Thm_ModularCurve_tendsto_realize_atImInfty_coeff_zero
+public import Theorems.Thm_ModularCurve_exists_analyticAt_realize_eq_qParam_zpow_mul
+public import Theorems.Thm_ModularCurve_evalAt_qInftyPlaceBar_eq_coeff_zero
+public import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom_of_isSeparable
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_coeffEmb_jq_full
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
+public import Theorems.Thm_ModularCurve_coeffMap_mem_laurentBaseChange_of_ringHom
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_AlgebraicCurve_Place_exists_place_laurentBaseChange_of_deg_eq_one
+public import Theorems.Thm_ModularCurve_ComplexPlaceDictionary_exists_pt_eq_of_mem
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_seq_place_tendsto_evalAt
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one ModularCurve.coe_cuspidalDivisor₀ AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply
@@ -151,8 +149,8 @@ theorem modularForm_eventually_ne_zero (N : ℕ) {k : ℤ}
     apply DFunLike.ext
     intro τ'
     have := hEq τ'.im_pos
-    simp only [hf, Function.comp_apply, ofComplex_apply, Pi.zero_apply] at this
-    simpa using this
+    simp only [hf, Function.comp_apply, ofComplex_apply] at this
+    exact this
   · exact hne
 
 theorem realize_sub_const_nhds [NeZero N] (x : FC N) (c : ℂ) (τ : ℍ) :
@@ -258,8 +256,7 @@ theorem ord_pt_pos' [NeZero N] (D : ComplexPlaceDictionary N) (τ : ℍ) (x : FC
     rw [ha] at hmer hne0
     have hn0 : n ≠ 0 := by simpa using hne0
     have hn' : (n : ℤ) = (D.ramification τ : ℤ) * (D.pt τ).ord x := by
-      have h2 : ((n : ℤ) : WithTop ℤ) = (((D.ramification τ : ℤ) * (D.pt τ).ord x : ℤ) : WithTop ℤ) := by
-        simpa using hmer
+      have h2 : ((n : ℤ) : WithTop ℤ) = (((D.ramification τ : ℤ) * (D.pt τ).ord x : ℤ) : WithTop ℤ) := hmer
       exact_mod_cast h2
     exact pos_of_mul_pos_right (by rw [← hn']; exact_mod_cast Nat.pos_of_ne_zero hn0) he.le
 
@@ -446,7 +443,7 @@ theorem main_int (N : ℕ) [NeZero N]
       rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_inv, Complex.norm_natCast]
       exact hMδ m
     obtain ⟨z, hzb, hz⟩ := hδsub m hmem
-    exact ⟨z, by simpa using hzb, hz⟩
+    exact ⟨z, hzb, hz⟩
   choose z hzd hzJ using hz
   have hzne : ∀ m, z m ≠ (τ₀ : ℂ) := fun m h => by
     have h1 := hzJ m
@@ -566,7 +563,7 @@ theorem main_int (N : ℕ) [NeZero N]
       have h1 : ∀ w : Place (AlgebraicClosure ℚ) (FB N), w.evalAt (0 : FB N) = 0 := fun w => by
         simpa using AlgebraicCurve.Place.evalAt_algebraMap w (0 : AlgebraicClosure ℚ)
       refine ⟨fun n => zero_mem _, fun h => absurd rfl h, ?_⟩
-      simp only [h1, map_zero]
+      simp only [h1]
       exact tendsto_const_nhds
     · obtain ⟨gy, hgyc, hgy₀, hfacts⟩ := hm₀ y hy0 (hY y hy)
       have hK : ∀ n, m₀ y ≤ n + K := fun n => (hKm y hy).trans (Nat.le_add_left _ _)

@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_prePsi_ne_zero_of_isElliptic
-import Theorems.Thm_WeierstrassCurve_exists_genericPoint_formalGroupLawFixed_eq_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_prePsi_ne_zero_of_isElliptic
+public import Theorems.Thm_WeierstrassCurve_exists_genericPoint_formalGroupLawFixed_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_nthSeries_ne_zero_and_not_X_pow_dvd_of_charP
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -67,11 +72,11 @@ theorem subst_pair_zero_right (F : FormalGroup R) {τ : Type*} {a : MvPowerSerie
       · simp only [Sum.elim_inl, Subsingleton.elim j (0 : Fin 1)]
       · rfl
     rw [hfe, subst_elim_ofFormalGroup F (constantCoeff_X 0)
-      (by exact map_zero (constantCoeff : MvPowerSeries (Fin 1) R →+* R)) 0] at h0
+      (map_zero (constantCoeff : MvPowerSeries (Fin 1) R →+* R)) 0] at h0
     exact h0
   have hc : HasSubst (fun _ : Fin 1 => a) := hasSubst_of_constantCoeff_zero (fun _ => ha)
   have hX0 : HasSubst ((![(X 0 : MvPowerSeries (Fin 1) R), 0] : Fin 2 → MvPowerSeries (Fin 1) R)) :=
-    hasSubst_of_constantCoeff_zero (fun i => by fin_cases i <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (fun i => by fin_cases i <;> simp)
   have hfam : (fun s : Fin 2 => subst (fun _ : Fin 1 => a)
       ((![(X 0 : MvPowerSeries (Fin 1) R), 0] : Fin 2 → MvPowerSeries (Fin 1) R) s))
       = (![a, 0] : Fin 2 → MvPowerSeries τ R) := by
@@ -100,11 +105,11 @@ theorem subst_pair_zero_left (F : FormalGroup R) {τ : Type*} {a : MvPowerSeries
       · rfl
       · simp only [Sum.elim_inr, Subsingleton.elim j (0 : Fin 1)]
     rw [hfe, subst_elim_ofFormalGroup F
-      (by exact map_zero (constantCoeff : MvPowerSeries (Fin 1) R →+* R)) (constantCoeff_X 0) 0] at h0
+      (map_zero (constantCoeff : MvPowerSeries (Fin 1) R →+* R)) (constantCoeff_X 0) 0] at h0
     exact h0
   have hc : HasSubst (fun _ : Fin 1 => a) := hasSubst_of_constantCoeff_zero (fun _ => ha)
   have hX0 : HasSubst ((![(0 : MvPowerSeries (Fin 1) R), X 0] : Fin 2 → MvPowerSeries (Fin 1) R)) :=
-    hasSubst_of_constantCoeff_zero (fun i => by fin_cases i <;> simp [constantCoeff_X])
+    hasSubst_of_constantCoeff_zero (fun i => by fin_cases i <;> simp)
   have hfam : (fun s : Fin 2 => subst (fun _ : Fin 1 => a)
       ((![(0 : MvPowerSeries (Fin 1) R), X 0] : Fin 2 → MvPowerSeries (Fin 1) R) s))
       = (![0, a] : Fin 2 → MvPowerSeries τ R) := by
@@ -277,7 +282,7 @@ omit W in
 theorem constantCoeff_rho {m : ℕ} (hm : m ≠ 0) {a : MvPowerSeries (Fin 2) R}
     (ha : MvPowerSeries.constantCoeff a = 0) :
     PowerSeries.constantCoeff (MvPowerSeries.subst (rhoFam (R := R) m) a : PowerSeries R) = 0 :=
-  MvPowerSeries.constantCoeff_subst_eq_zero (hasSubst_rhoFam hm) (rhoFam_constantCoeff hm) (by exact ha)
+  MvPowerSeries.constantCoeff_subst_eq_zero (hasSubst_rhoFam hm) (rhoFam_constantCoeff hm) (ha)
 omit W in
 
 theorem order_rho_eq_one {m : ℕ} (hm : 2 ≤ m) {a : MvPowerSeries (Fin 2) R}
@@ -355,7 +360,7 @@ abbrev homog₁ (p : Polynomial R) (d : ℕ) : PowerSeries R :=
 
 theorem emb_homog₁ (p : Polynomial R) (d : ℕ) :
     emb (homog₁ W p d) = homog p d (MvPowerSeries.X (1 : Fin 2)) (W.fgGenW (MvPowerSeries.X 1)) := by
-  simp only [homog₁, homog]
+  simp only [homog]
   rw [show emb (∑ i ∈ Finset.range (d + 1), MvPowerSeries.C (p.coeff i) * (PowerSeries.X : PowerSeries R) ^ i *
       (W.formalW : PowerSeries R) ^ (d - i))
     = PowerSeries.substAlgHom hasSubst_X1 (∑ i ∈ Finset.range (d + 1),
@@ -391,7 +396,7 @@ theorem order_homog₁ (p : Polynomial R) (d : ℕ) (hd : p.natDegree ≤ d) (hp
     rw [this, pow_add]; ring
   have hdiv : ∀ n < 3 * d - 2 * e, PowerSeries.coeff n (homog₁ W p d) = 0 := by
     intro n hn
-    simp only [homog₁, homog, map_sum]
+    simp only [homog, map_sum]
     apply Finset.sum_eq_zero
     intro i hi
     obtain ⟨g, hg, -⟩ := key i hi
@@ -400,7 +405,7 @@ theorem order_homog₁ (p : Polynomial R) (d : ℕ) (hd : p.natDegree ≤ d) (hp
     · have hie : i ≤ e := Polynomial.le_natDegree_of_ne_zero hci
       rw [hg, PowerSeries.coeff_X_pow_mul', if_neg (by omega)]
   have hlead : PowerSeries.coeff (3 * d - 2 * e) (homog₁ W p d) = p.leadingCoeff := by
-    simp only [homog₁, homog, map_sum]
+    simp only [homog, map_sum]
     rw [Finset.sum_eq_single_of_mem e (Finset.mem_range.mpr (by omega))]
     · obtain ⟨g, hg, hgc⟩ := key e (Finset.mem_range.mpr (by omega))
       rw [hg, PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, PowerSeries.coeff_zero_eq_constantCoeff_apply,
@@ -461,8 +466,7 @@ theorem coeff_single0_Eseq (F : FormalGroup k) (n : ℕ) :
     · exact MvPowerSeries.constantCoeff_X 0
     · exact constantCoeff_useq F n
   rw [Eseq, MvFormalGroup.coeff_single_subst hc0 F.toPowerSeries 0, Fin.sum_univ_two]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, F.lin_coeff_X, F.lin_coeff_Y,
-    MvPowerSeries.coeff_index_single_self_X, coeff_single0_useq, one_mul, mul_zero, _root_.add_zero]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, F.lin_coeff_X, MvPowerSeries.coeff_index_single_self_X, coeff_single0_useq, one_mul, mul_zero, _root_.add_zero]
 omit W in
 theorem Eseq_ne_zero (F : FormalGroup k) (n : ℕ) : Eseq F n ≠ 0 := fun h => by
   have := coeff_single0_Eseq F n
@@ -488,7 +492,7 @@ theorem Z3_ne_zero {a b : MvPowerSeries (Fin 2) k} (ha : MvPowerSeries.constantC
   have := MvFormalGroup.coeff_single_subst hc0 W.fgZ3Fixed 0
   rw [h, map_zero, Fin.sum_univ_two] at this
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, W.coeff_single_fgZ3Fixed,
-    ha1, hb0, mul_one, mul_zero, _root_.add_zero] at this
+    ha1, hb0, mul_one, mul_zero] at this
   norm_num at this
 open Classical in
 
@@ -560,9 +564,9 @@ theorem orderBound (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [CharP k q]
   have cX1 : MvPowerSeries.constantCoeff (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) k) = 0 :=
     MvPowerSeries.constantCoeff_X 1
   have nX0 : (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) k) ≠ 0 := fun h => by
-    simpa [MvPowerSeries.coeff_X] using congrArg (MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1)) h
+    simpa using congrArg (MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1)) h
   have nX1 : (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) k) ≠ 0 := fun h => by
-    simpa [MvPowerSeries.coeff_X] using congrArg (MvPowerSeries.coeff (Finsupp.single (1 : Fin 2) 1)) h
+    simpa using congrArg (MvPowerSeries.coeff (Finsupp.single (1 : Fin 2) 1)) h
   have hw0 := W.genι_fgGenW_ne_zero (PowerSeries.HasSubst.of_constantCoeff_zero cX0) cX0 nX0
   have hw1 := W.genι_fgGenW_ne_zero (PowerSeries.HasSubst.of_constantCoeff_zero cX1) cX1 nX1
   set w1 : MvPowerSeries (Fin 2) k := W.fgGenW (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) k) with hw1def

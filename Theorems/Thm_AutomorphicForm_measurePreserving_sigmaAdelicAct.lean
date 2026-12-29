@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_measurePreserving_sigmaAdelicAct
+module
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_measurePreserving_sigmaAdelicAct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] FLT.HaarFiniteOrderGates.negContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.doublingContinuousAddEquiv_apply FLT.HaarFiniteOrderGates.invContinuousMulEquiv_apply
 
 set_option autoImplicit false

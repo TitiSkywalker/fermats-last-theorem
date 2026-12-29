@@ -1,9 +1,14 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_relIndex_adicCompletionIntegers_comap_sub_mulLeft_eq_absNorm_pow_min_of_ramificationIdx_eq_one
-import Theorems.Thm_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
-import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isAddLeftInvariant
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_Extension_relIndex_adicCompletionIntegers_comap_sub_mulLeft_eq_absNorm_pow_min_of_ramificationIdx_eq_one
+public import Theorems.Thm_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
+public import Theorems.Thm_MeasureTheory_Measure_measure_coe_eq_relIndex_mul_of_le_of_isAddLeftInvariant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_measureReal_norm_eq_and_norm_algEquiv_sub_mul_eq_of_prod_eq_of_ramificationIdx_eq_one
 
@@ -135,7 +140,7 @@ theorem theta_mem {y : w.1.adicCompletion L} (hy : y ∈ w.1.adicCompletionInteg
 theorem theta_pow_mem (i : ℕ) {y : w.1.adicCompletion L} (hy : y ∈ w.1.adicCompletionIntegers L) :
     (θ ^ i) y ∈ w.1.adicCompletionIntegers L := by
   induction i with
-  | zero => simpa using hy
+  | zero => exact hy
   | succ i ih => rw [pow_succ', AlgEquiv.mul_apply]; exact theta_mem K L v w θ ih
 
 theorem v_theta_eq_one {y : w.1.adicCompletion L} (hy : (Valued.v y : WithZero (Multiplicative ℤ)) = 1) (i : ℕ) :

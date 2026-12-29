@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_MvFormalGroup_PointsV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_eval_eq_zero_of_nthSeries_eq_mul_prod_X_sub_C_evalNSMul
 
 set_option autoImplicit false
@@ -178,7 +184,7 @@ theorem subst_assoc (F : FormalGroup R) (c₀ c₁ c₂ : PowerSeries R)
       exact h₀
     · simp only [Matrix.cons_val_one, Matrix.head_cons] at h₁ ⊢
       exact h₁
-    · simpa using h₂
+    · exact h₂
   have ha₁ : MvPowerSeries.HasSubst
       (![(F.toPowerSeries).subst ![MvPowerSeries.X 0, MvPowerSeries.X 1], MvPowerSeries.X 2] :
         Fin 2 → MvPowerSeries (Fin 3) R) :=

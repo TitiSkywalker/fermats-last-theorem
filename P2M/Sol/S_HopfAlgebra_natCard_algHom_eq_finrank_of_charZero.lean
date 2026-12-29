@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+public import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
 
 open TensorProduct

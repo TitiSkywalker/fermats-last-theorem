@@ -1,65 +1,33 @@
-import Definitions.Def_IharaMennickeCarrier
-import Definitions.Def_SchurMultiplierTrivial
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_odd_prime_pow
-import Theorems.Thm_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Algebra.Field.ZMod
-import Theorems.Thm_Ihara_mennickeLemma21
-import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
-import Theorems.Thm_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
-import Theorems.Thm_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ
-import Theorems.Thm_Ihara_mennickeCSP_of_coprime_of_stem
-import Theorems.Thm_Ihara_commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod
-import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
-import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
-import Mathlib.GroupTheory.IsPerfect
-import Theorems.Thm_Ihara_ihxw14_dio_lemma22_statement_unconditional
-import Mathlib.Data.Nat.Factors
-import Mathlib.Algebra.FreeAbelianGroup.Finsupp
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import Mathlib.Algebra.Group.PUnit
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.Algebra.IsPrimePow
-import Mathlib.Algebra.Module.Projective
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.ChineseRemainder
-import Mathlib.Data.Nat.Factorization.Induction
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.Abelianization.Finite
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.PresentedGroup
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.Sylow
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.LinearAlgebra.TensorProduct.Basic
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.NormNum.GCD
-import Mathlib.Tactic.NormNum.Prime
-import P2M.Util
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Definitions.Def_SchurMultiplierTrivial
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_odd_prime_pow
+public import Theorems.Thm_Ihara_card_ker_dvd_two_of_stemExtension_SL2_ZMod_two_pow
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Mathlib.Algebra.Field.ZMod
+public import Theorems.Thm_Ihara_mennickeLemma21
+public import Theorems.Thm_Ihara_normalClosure_mennickeA_eq_top
+public import Theorems.Thm_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
+public import Theorems.Thm_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ
+public import Theorems.Thm_Ihara_mennickeCSP_of_coprime_of_stem
+public import Theorems.Thm_Ihara_commutator_eq_top_and_hasTrivialSchurMultiplier_SL2_ZMod
+public import Theorems.Thm_Ihara_isPerfect_SL2_ZMod_prime_pow
+public import Theorems.Thm_Ihara_hasTrivialSchurMultiplier_SL2_ZMod_prime_pow
+public import Theorems.Thm_Ihara_ihxw14_dio_lemma22_statement_unconditional
+public import Mathlib.Data.Nat.Factors
+public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.LinearAlgebra.FreeModule.PID
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_mennickeCSP_of_prime
 
 set_option autoImplicit false
@@ -467,7 +435,7 @@ private theorem slAwayReduction_mennickeA_pow (m : ℕ) (hmq : Nat.Coprime m q) 
   rw [← map_pow, slAwayReduction_coe, coe_slToAway, mennickeA_pow_coe, Matrix.map_map, slZModL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.map_apply, Function.comp_apply]
+    simp [Function.comp_apply]
 
 private def slZModW {m : ℕ} : SL(2, ZMod m) :=
   ⟨!![0, 1; -1, 0], by rw [Matrix.det_fin_two_of]; ring⟩
@@ -1674,7 +1642,7 @@ private theorem slBaseChange_mennickeA_pow_mem_principalCongruenceAway (hrq : Na
   rw [hcoe, mennickeA_pow_coe, Matrix.map_map, Matrix.SpecialLinearGroup.coe_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.map_apply, Function.comp_apply]
+    simp [Matrix.map_apply]
 
 private theorem normalClosure_le_principalCongruenceAway (hrq : Nat.Coprime r q) :
     Subgroup.normalClosure ({(slBaseChange q mennickeA) ^ r} : Set SL(2, ZAwayQ q)) ≤
@@ -2070,7 +2038,7 @@ private theorem slBaseChange_mennickeB_coe :
       !![0, 1; -1, 0] := by
   rw [slBaseChange_coe, mennickeB_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem slBaseChange_mennickeB_inv_coe :
     (((slBaseChange q mennickeB)⁻¹ : SL(2, ZAwayQ q)) : Matrix (Fin 2) (Fin 2) (ZAwayQ q)) =
@@ -3344,7 +3312,7 @@ private theorem redSL_lowerE (h : m' ∣ m) (x : ZMod m) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [-ZMod.castHom_apply, redSL, lowerE, SpecialLinearGroup.map_apply_coe,
-      RingHom.mapMatrix_apply, Matrix.map_apply]
+      Matrix.map_apply]
 
 private theorem orderOf_alphaA_dvd_of_dvd (h : m' ∣ m) :
     orderOf (alphaA m') ∣ orderOf (alphaA m) := by
@@ -3881,7 +3849,7 @@ private theorem weylSL_mul_self :
   rw [Matrix.SpecialLinearGroup.coe_mul, weylSL_coe, negOneSL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
 private theorem negOneSL_mul_self :
     (negOneSL : Matrix.SpecialLinearGroup (Fin 2) R) * negOneSL = 1 := by
@@ -3927,7 +3895,7 @@ private theorem unipotent_weyl_cube :
   simp only [Matrix.SpecialLinearGroup.coe_mul, unipotentSL_coe, weylSL_coe, negOneSL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Fin.sum_univ_two]
 
 private theorem splitTorus_conj_unipotentSL (u : Rˣ) (x : R) :
     (splitTorusSL u : Matrix.SpecialLinearGroup (Fin 2) R)⁻¹ * unipotentSL x *
@@ -3937,7 +3905,7 @@ private theorem splitTorus_conj_unipotentSL (u : Rˣ) (x : R) :
   simp only [Matrix.SpecialLinearGroup.coe_mul, splitTorusSL_coe, unipotentSL_coe, inv_inv]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
   ·
     simp [Matrix.mul_apply, Fin.sum_univ_two, pow_two]
@@ -6159,8 +6127,7 @@ private theorem srlf1_rd117t1_parity_mul (m : ℕ) (hm0 : m ≠ 0) (hm2 : 2 ∣ 
   rw [srlf1_rd117t1_parity_def, srlf1_rd117t1_parity_def,
     srlf1_rd117t1_parity_def, Matrix.SpecialLinearGroup.coe_mul, hx1, hy1,
     Matrix.mul_fin_two]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.head_fin_const, Matrix.cons_val_fin_one, Matrix.empty_val',
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_fin_const, Matrix.cons_val_fin_one, Matrix.empty_val',
     Matrix.of_apply]
   linear_combination (srlf1_rd117t1_entry_mul m hm2 hu hu') +
     (srlf1_rd117t1_entry_mul m hm2 hv hw') +
@@ -6264,8 +6231,7 @@ private theorem srlf1_rd117t1_parity_conj (m : ℕ) (hm0 : m ≠ 0) (hm2 : 2 ∣
   rw [srlf1_rd117t1_parity_def, srlf1_rd117t1_parity_def,
     Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
     hg, hx1, hginv, Matrix.mul_fin_two, Matrix.mul_fin_two]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.head_fin_const, Matrix.cons_val_fin_one, Matrix.empty_val',
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_fin_const, Matrix.cons_val_fin_one, Matrix.empty_val',
     Matrix.of_apply]
   linear_combination (1 + u) * hdet + hv1 + hw1
 

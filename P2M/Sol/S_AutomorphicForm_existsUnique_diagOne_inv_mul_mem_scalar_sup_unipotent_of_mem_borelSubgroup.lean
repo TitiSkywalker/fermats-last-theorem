@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_NumberField_AdelicLevel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_existsUnique_diagOne_inv_mul_mem_scalar_sup_unipotent_of_mem_borelSubgroup
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem unipotent_le_equalDiagBorel :
   rw [ht]
   constructor
   · show ((unipotentGL2 t.toAdd : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 0 = 0
-    simp [unipotentGL2_coe]
+    simp
   · show ((unipotentGL2 t.toAdd : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 0 0 =
       ((unipotentGL2 t.toAdd : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 1
     simp [unipotentGL2_coe]
@@ -89,7 +95,7 @@ theorem solution
       rw [diagOne_inv_mul_apply, unipotentGL2Hom_apply, Units.val_mul, Units.coe_map, unipotentGL2_coe]
       simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.scalar_apply]
       fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Matrix.diagonal_apply, hb10, hd₁v, hd₂v, h00]
+        simp [Matrix.diagonal_apply, hb10, hd₁v, hd₂v, h00]
       · field_simp
     show (diagOne (d₁ * d₂⁻¹))⁻¹ * b ∈ _
     rw [key]

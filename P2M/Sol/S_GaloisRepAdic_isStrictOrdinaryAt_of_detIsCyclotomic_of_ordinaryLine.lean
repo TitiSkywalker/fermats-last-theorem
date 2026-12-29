@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_StrictOrdinary
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_StrictOrdinary
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isStrictOrdinaryAt_of_detIsCyclotomic_of_ordinaryLine
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -68,7 +72,7 @@ theorem sub_zc_smul_mem {f : V →ₗ[A] V} (hf : Pres b f) (v : V) :
   have h := b.sum_repr v
   rw [Fin.sum_univ_two] at h
   rw [← h]
-  simp only [map_add, map_sub, map_smul, smul_add, Finsupp.add_apply, Finsupp.sub_apply,
+  simp only [map_add, map_sub, map_smul, Finsupp.add_apply, Finsupp.sub_apply,
     Finsupp.smul_apply, smul_eq_mul, apply_b0 hf, apply_b1 f, repr_b0_one, repr_b1_one]
   ring
 
@@ -87,7 +91,7 @@ theorem zc_mul {f : V →ₗ[A] V} (hf : Pres b f) (g : V →ₗ[A] V) :
     repr_b1_one]
   unfold zc
   rw [apply_b1 f]
-  simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, repr_b0_one,
+  simp only [map_add, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, repr_b0_one,
     repr_b1_one]
   ring
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer
 
 open scoped TensorProduct Pointwise

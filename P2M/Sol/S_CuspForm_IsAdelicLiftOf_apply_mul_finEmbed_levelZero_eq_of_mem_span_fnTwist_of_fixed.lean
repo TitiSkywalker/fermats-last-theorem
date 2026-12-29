@@ -1,11 +1,15 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_AutomorphicForm_FnTwist
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsAdelicLiftOf_apply_mul_finEmbed_levelZero_eq_of_mem_span_fnTwist_of_fixed
 
 set_option autoImplicit false
@@ -204,7 +208,7 @@ private theorem map_algebraMap_scalar_eq_centralGL {q : ℕ} [Fact q.Prime] (d :
       = LocalNewvector.centralGL q (Units.map (algebraMap ℤ_[q] ℚ_[q]).toMonoidHom d) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Matrix.GeneralLinearGroup.map_apply]
-  simp only [LocalNewvector.centralGL, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe,
     MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
     apply_ite (algebraMap ℤ_[q] ℚ_[q]), map_zero]
   rfl
@@ -626,14 +630,14 @@ private theorem det_finEmbed_snd_apply (u : GL (Fin 2) (FiniteAdeleRing (𝓞 �
   have e1 : glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ u) = u := glFin_finEmbed (𝓞 ℚ) ℚ u
   have e2 := congrArg (fun g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) =>
     ((finComponent (𝓞 ℚ) ℚ w g).det : w.adicCompletion ℚ)) e1
-  simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det, Units.coe_map] at e2 ⊢
+  simp only [glFin, finComponent, Matrix.GeneralLinearGroup.map_det] at e2 ⊢
   exact e2
 
 private theorem det_finEmbed_fst (u : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     ((finEmbed (𝓞 ℚ) ℚ u).det : AdeleRing (𝓞 ℚ) ℚ).1 = 1 := by
   have e1 : glArch (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ u) = 1 := glArch_finEmbed (𝓞 ℚ) ℚ u
   have e2 := congrArg (fun g : GL (Fin 2) (InfiniteAdeleRing ℚ) => (g.det : InfiniteAdeleRing ℚ)) e1
-  simp only [glArch, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one, Units.val_one] at e2
+  simp only [glArch, Matrix.GeneralLinearGroup.map_det, Units.coe_map, map_one] at e2
   exact e2
 
 private theorem valued_det_finComponent_eq_one_of_mem_finiteLevelZero
@@ -828,10 +832,10 @@ private theorem centralGL_mem_padicK1_of_sub_one_mem {q : ℕ} [Fact q.Prime] {n
   rw [LocalNewvector.mem_congruenceK1_iff]
   refine ⟨Units.map (algebraMap ℤ_[q] (Matrix (Fin 2) (Fin 2) ℤ_[q])).toMonoidHom e,
     DescentSupportB.map_algebraMap_scalar_eq_centralGL e, ?_, ?_⟩
-  · simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
+  · simp only [Units.coe_map, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
       if_neg (show (1 : Fin 2) ≠ 0 by decide)]
     exact Ideal.zero_mem _
-  · simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
+  · simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.algebraMap_matrix_apply,
       if_pos rfl]
     exact he
 

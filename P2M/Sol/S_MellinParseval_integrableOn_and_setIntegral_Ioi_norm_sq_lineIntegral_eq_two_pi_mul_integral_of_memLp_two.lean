@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MellinParseval_integrableOn_and_setIntegral_Ioi_norm_sq_lineIntegral_eq_two_pi_mul_integral_of_memLp_two
 
 set_option autoImplicit false
@@ -42,12 +48,12 @@ theorem coeFn_fourier_toLp_ae_eq (f : V → F) (hf : Integrable f) (hf2 : MemLp 
   have h3 : ∫ x, (𝓕 (G : V → ℂ)) x • f x = ∫ x, (G : V → ℂ) x • 𝓕 f x := by
     have h := VectorFourier.integral_fourierIntegral_smul_eq_flip (L := innerₗ V)
       (μ := (volume : Measure V)) (ν := (volume : Measure V))
-      Real.continuous_fourierChar (by exact continuous_inner) G.integrable hf
+      Real.continuous_fourierChar (continuous_inner) G.integrable hf
     rw [flip_innerₗ] at h
     exact h
   have h4 : ∫ x, (G : V → ℂ) x • (U : V → F) x = ∫ x, (G : V → ℂ) x • 𝓕 f x := by
     rw [h1, h2, fourier_coe, h3]
-  simp only [hGcoe, Complex.coe_smul] at h4
+  simp only [hGcoe] at h4
   exact h4
 
 theorem memLp_two_fourier_and_integral_norm_sq_eq (f : V → F) (hf : Integrable f)

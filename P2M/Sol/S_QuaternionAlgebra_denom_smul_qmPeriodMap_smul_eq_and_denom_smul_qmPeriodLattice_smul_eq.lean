@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_denom_smul_qmPeriodMap_smul_eq_and_denom_smul_qmPeriodLattice_smul_eq
 
 set_option autoImplicit false
@@ -27,8 +33,8 @@ theorem smul_vec_smul (g : GL (Fin 2) ℝ) (τ : UpperHalfPlane) (hdet : 0 < g.d
   rw [coe_smul_of_det_pos hdet]
   ext i
   fin_cases i
-  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, num, mul_div_cancel₀ _ hd]
-  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, denom]
+  · simp [dotProduct, Fin.sum_univ_two, num, mul_div_cancel₀ _ hd]
+  · simp [dotProduct, Fin.sum_univ_two, denom]
 
 theorem T2_point (ι : ℍ[ℚ, a, b] →ₐ[ℚ] M2) (x : ℍ[ℚ, a, b]) (g : GL (Fin 2) ℝ) (hg : (g : M2) = ι x)
     (hdet : 0 < g.det.val) (τ : UpperHalfPlane) (y : ℍ[ℚ, a, b]) :

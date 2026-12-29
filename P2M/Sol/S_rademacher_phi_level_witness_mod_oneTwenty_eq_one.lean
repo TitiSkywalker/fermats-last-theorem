@@ -1,7 +1,12 @@
-import Definitions.Def_NumberTheory_DedekindSum
-import Theorems.Thm_dedekindSum_add_dedekindSum
-import Theorems.Thm_dedekindSum_one_left
-import P2M.Util
+module
+public import Definitions.Def_NumberTheory_DedekindSum
+public import Theorems.Thm_dedekindSum_add_dedekindSum
+public import Theorems.Thm_dedekindSum_one_left
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_rademacher_phi_level_witness_mod_oneTwenty_eq_one
 
 set_option autoImplicit false

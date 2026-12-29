@@ -1,8 +1,13 @@
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
-import Mathlib.Algebra.Group.TypeTags.Basic
-import P2M.Util
+module
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
+public import Theorems.Thm_GaloisRep_natCard_withConv_algHom_eq_finrank_of_finiteFlatHopf
+public import Mathlib.Algebra.Group.TypeTags.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_galoisSimple_factor_of_nonzero_equivariant_map
 
 set_option autoImplicit false
@@ -53,8 +58,7 @@ lemma galAct_mul (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
   | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b =>
-      simp only [Algebra.TensorProduct.lift_tmul, map_mul, AlgHom.coe_comp,
-        Function.comp_apply]
+      simp only [Algebra.TensorProduct.lift_tmul, map_mul, Function.comp_apply]
       rfl
 
 lemma galAct_one (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
@@ -66,7 +70,7 @@ lemma galAct_one (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
 
 lemma galAct_id (f : WithConv (H →ₐ[GaloisRep.ratLocalizedAt p] AlgebraicClosure ℚ)) :
     galAct 1 f = f :=
-  withConv_ext fun h => by simp [galAct_spec]
+  withConv_ext fun h => by simp
 
 lemma galAct_comp (σ τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (f : WithConv (H →ₐ[GaloisRep.ratLocalizedAt p] AlgebraicClosure ℚ)) :

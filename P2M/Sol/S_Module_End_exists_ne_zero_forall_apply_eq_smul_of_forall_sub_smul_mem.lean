@@ -1,7 +1,13 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.Artinian.Module
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.RingTheory.Artinian.Module
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_ne_zero_forall_apply_eq_smul_of_forall_sub_smul_mem
 set_option autoImplicit false
 
@@ -13,7 +19,7 @@ private theorem pow_apply_mem {P : Submodule K V} {f : Module.End K V} (hf : ∀
     ∀ (k : ℕ) (x : V), x ∈ P → (f ^ k) x ∈ P := by
   intro k
   induction k with
-  | zero => intro x hx; simpa using hx
+  | zero => intro x hx; exact hx
   | succ k ih =>
     intro x hx
     rw [pow_succ', Module.End.mul_apply]
@@ -44,7 +50,7 @@ private theorem exists_common_ker [FiniteDimensional K V] {ι : Type*} (S : ι �
     · obtain ⟨u, huU, hu0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hU0
       exact ⟨u, huU, hu0, fun i => hall i u huU⟩
     · obtain ⟨i₀, x₀, hx₀U, hx₀⟩ : ∃ (i : ι) (x : V), x ∈ U ∧ ¬ S i x = 0 := by
-        simpa only [not_forall, Classical.not_imp, exists_prop] using hall
+        simpa only [not_forall, exists_prop] using hall
       have hx₀0 : x₀ ≠ 0 := fun h0 => hx₀ (by rw [h0, map_zero])
       have hlt : U ⊓ LinearMap.ker (S i₀) < U := by
         refine lt_of_le_of_ne inf_le_left fun h => hx₀ ?_
@@ -58,7 +64,7 @@ private theorem exists_common_ker [FiniteDimensional K V] {ι : Type*} (S : ι �
         have key : ∀ m : ℕ, (S i₀ ^ m) x₀ ∈ U ∧ ¬ (S i₀ ^ m) x₀ = 0 := by
           intro m
           induction m with
-          | zero => exact ⟨by simpa using hx₀U, by simpa using hx₀0⟩
+          | zero => exact ⟨hx₀U, hx₀0⟩
           | succ m ihm =>
             refine ⟨?_, fun h0 => ihm.2 ?_⟩
             · rw [pow_succ', Module.End.mul_apply]

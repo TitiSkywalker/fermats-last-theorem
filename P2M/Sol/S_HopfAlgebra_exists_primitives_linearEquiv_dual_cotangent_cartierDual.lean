@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_HopfAlgebra_CartierDualInstances
-import Definitions.Def_Dieudonne_ModpRealization
-import Theorems.Thm_HopfAlgebra_finrank_primitives_cartierDual_eq_finrank_cotangentSpace
-import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_HopfAlgebra_CartierDualInstances
+public import Definitions.Def_Dieudonne_ModpRealization
+public import Theorems.Thm_HopfAlgebra_finrank_primitives_cartierDual_eq_finrank_cotangentSpace
+public import Theorems.Thm_CartierDual_exists_bialgEquiv_bidual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_primitives_linearEquiv_dual_cotangent_cartierDual
 
 set_option autoImplicit false

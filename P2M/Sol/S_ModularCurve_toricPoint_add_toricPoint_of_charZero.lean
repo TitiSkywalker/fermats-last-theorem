@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_XAdic
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Theorems.Thm_TateCurve_point_mul_eq_add_of_norm_eq_one
-import Theorems.Thm_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
-import Theorems.Thm_ModularCurve_tateCurve_pointY_C_eq_tateToricPoint_snd
-import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
-import Theorems.Thm_HahnSeries_isAlgClosed_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_XAdic
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_TateCurve_point_mul_eq_add_of_norm_eq_one
+public import Theorems.Thm_ModularCurve_tateCurve_pointX_C_eq_tateToricPoint_fst
+public import Theorems.Thm_ModularCurve_tateCurve_pointY_C_eq_tateToricPoint_snd
+public import Theorems.Thm_ModularCurve_tateCurve_curve_X_pow_eq_tateBase
+public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_toricPoint_add_toricPoint_of_charZero
 
 set_option linter.unusedSectionVars false
@@ -432,7 +437,7 @@ theorem norm_C_le_one (a : F) : ‖(HahnSeries.C a : LaurentSeries F)‖ ≤ 1 :
     rw [LaurentSeries.valuation_le_iff_coeff_lt_eq_zero]
     intro n hn
     rw [HahnSeries.C_apply, HahnSeries.coeff_single_of_ne hn.ne]
-  simpa using h
+  exact h
 
 theorem norm_C_eq_one {a : F} (ha : a ≠ 0) : ‖(HahnSeries.C a : LaurentSeries F)‖ = 1 := by
   have h1 := norm_C_le_one a

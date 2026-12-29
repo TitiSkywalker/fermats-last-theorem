@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallySmooth_exists_algHom_baseChange_eq_of_isAdicComplete
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem isAdicComplete_pi_of_fintype [IsAdicComplete I R] (ι : Type) [Fintype �
     have h1 : (of I R) 1 = 1 := by
       have := (AdicCompletion.algebraMap_apply (S := R) (I := I) (1 : R)).symm
       rw [map_one] at this
-      simpa using this
+      exact this
     rw [h1, one_smul]
   rw [this]
   exact he3.comp (e2.bijective.comp e1.bijective)
@@ -46,7 +52,7 @@ theorem isAdicComplete_of_linearEquiv {M N : Type*} [AddCommGroup M] [Module R M
   rw [← AdicCompletion.of_bijective_iff]
   have h : (of I N : N → _) = (AdicCompletion.congr I e) ∘ (of I M) ∘ e.symm := by
     funext x
-    simp [AdicCompletion.congr_apply, map_of]
+    simp [map_of]
   rw [h]
   exact (AdicCompletion.congr I e).bijective.comp
     ((AdicCompletion.of_bijective I M).comp e.symm.bijective)

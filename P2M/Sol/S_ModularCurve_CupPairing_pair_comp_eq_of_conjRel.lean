@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_CupPairing
-import Definitions.Def_ModularCurve_PeriodTransfer
-import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
-import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
-import Theorems.Thm_ModularCurve_CupPairing_cuspSum_comp_eq_of_conjRel
-import Theorems.Thm_ModularCurve_Period_existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_CupPairing
+public import Definitions.Def_ModularCurve_PeriodTransfer
+public import Theorems.Thm_ModularCurve_CupPairing_exists_isPrimitive
+public import Theorems.Thm_ModularCurve_CupPairing_pair_eq_cuspSum_div_of_isPrimitive
+public import Theorems.Thm_ModularCurve_CupPairing_mult_mul_pair_coresAdd_eq
+public import Theorems.Thm_ModularCurve_CupPairing_cuspSum_comp_eq_of_conjRel
+public import Theorems.Thm_ModularCurve_Period_existsUnique_isParabolicHom_sup_zpowers_neg_one_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_CupPairing_pair_comp_eq_of_conjRel
 
 set_option autoImplicit false
@@ -220,7 +225,7 @@ theorem conjRel_unique_left {γ₁' γ₂' γ : SL(2, ℤ)} (h₁ : conjRel g γ
   have hmat : ∀ a b : Fin 2, (γ₁' : Matrix (Fin 2) (Fin 2) ℤ) a b = (γ₂' : Matrix (Fin 2) (Fin 2) ℤ) a b := by
     intro a b
     have := congrArg (fun M : GL (Fin 2) ℝ => (M : Matrix (Fin 2) (Fin 2) ℝ) a b) hGL
-    simpa [Matrix.SpecialLinearGroup.mapGL, Int.cast_injective.eq_iff] using this
+    simpa [Int.cast_injective.eq_iff] using this
   ext a b
   exact hmat a b
 
@@ -317,7 +322,7 @@ theorem isPrimitive_conj (hh : IsPrimitive φ ψ h) (p δ : G) (hφ : φ (Additi
   have e2 := hh δ p
   have e3 := hh δ δ⁻¹
   rw [mul_inv_cancel, isPrimitive_one hh] at e3
-  simp only [omega, ofMul_mul, ofMul_inv, map_add, map_neg, hφ, hψ] at e1 e2 e3
+  simp only [omega, ofMul_mul, map_add, map_neg, hφ, hψ] at e1 e2 e3
   linear_combination e1 + e2 - e3
 
 end Trace

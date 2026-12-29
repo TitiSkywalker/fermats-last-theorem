@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_groupCohomology_finrank_euler_even_eq_odd_of_continuousH2MapHom_surjective
-import Theorems.Thm_Rep_exists_coind_res_linearEquiv_quotient_fun
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_ContinuousH2Map
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_groupCohomology_finrank_euler_even_eq_odd_of_continuousH2MapHom_surjective
+public import Theorems.Thm_Rep_exists_coind_res_linearEquiv_quotient_fun
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_euler_coind_res_index_eq_mul
 
 set_option autoImplicit false

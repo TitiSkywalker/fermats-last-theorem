@@ -1,6 +1,12 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_AutomorphicForm_TransversalMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_setIntegral_integral_semiLocalCharacter_mul_wordIndicator_twist_eq_of_mem_integralUnits
 
 set_option autoImplicit false
@@ -315,7 +321,7 @@ theorem unipotent_conj_matrix {A : Type*} [CommRing A] (a : Aˣ) (y : A) :
     Matrix.diagonal ![((a⁻¹ : Aˣ) : A), 1] * !![1, y; 0, 1] * Matrix.diagonal ![(a : A), 1] =
       !![1, y * ((a⁻¹ : Aˣ) : A); 0, 1] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, mul_comm]
 
 theorem semiLocalUnipotent_conj (a : (L ⊗[K] v.adicCompletion K)ˣ) (y : L ⊗[K] v.adicCompletion K) :
     TwistedUnipotentTerm.semiLocalUnipotent K L v (y * ((a⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) :

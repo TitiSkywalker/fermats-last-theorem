@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Theorems.Thm_Rep_dimShiftDown_shortExact
-import Theorems.Thm_Rep_indBotPi_indBotSigma
-import Theorems.Thm_Rep_shortExact_map_tensorLeft_of_splitting
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Theorems.Thm_Rep_dimShiftDown_shortExact
+public import Theorems.Thm_Rep_shortExact_map_tensorLeft_of_splitting
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_shortExact_dimShiftDown_map_tensorLeft
 
 set_option autoImplicit false

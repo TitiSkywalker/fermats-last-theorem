@@ -1,18 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Theorems.Thm_WittVector_exists_ringHom_padicInt_and_root_of_forall_sq_sub_mul_add_ne_zero
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_trd_eq_nrd_eq_forall_sq_sub_mul_add_ne_zero_of_isIndefiniteRamifiedExactlyAt
-import Theorems.Thm_QuaternionAlgebra_exists_sq_eq_natCast_and_setOf_norm_nrd_le_one_eq_of_forall_isUnit_padic
-import Theorems.Thm_PadicInt_exists_sq_add_mul_add_mul_sq_eq_of_isUnit_of_forall_ne_zero
-import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_coe_localBox_eq_setOf_norm_nrd_le_one_of_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Theorems.Thm_WittVector_exists_ringHom_padicInt_and_root_of_forall_sq_sub_mul_add_ne_zero
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_mem_trd_eq_nrd_eq_forall_sq_sub_mul_add_ne_zero_of_isIndefiniteRamifiedExactlyAt
+public import Theorems.Thm_QuaternionAlgebra_exists_sq_eq_natCast_and_setOf_norm_nrd_le_one_eq_of_forall_isUnit_padic
+public import Theorems.Thm_PadicInt_exists_sq_add_mul_add_mul_sq_eq_of_isUnit_of_forall_ne_zero
+public import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
+public import Theorems.Thm_QuaternionAlgebra_IsIndefiniteRamifiedExactlyAt_isUnit_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_isOrderCoord_of_isMaximalOrder
 attribute [-simp] QuaternionAlgebra.ClassSet.map_mk QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -150,7 +149,7 @@ theorem ell_mul_ell' (hsq : θ * θ = ((t : K) : ℍ[K, A, B]) * θ - ((n : K) :
   have hI := congrArg QuaternionAlgebra.imI hsq
   have hJ := congrArg QuaternionAlgebra.imJ hsq
   have hK' := congrArg QuaternionAlgebra.imK hsq
-  simp [coe_eq_mk] at hre hI hJ hK'
+  simp at hre hI hJ hK'
   ext <;> simp [ell, coe_eq_mk]
   · linear_combination (c₁ * c₃) * hre
   · linear_combination (c₁ * c₃) * hI
@@ -355,7 +354,7 @@ theorem main (hB : IsIndefiniteRamifiedExactlyAt a b (Rat.HeightOneSpectrum.natG
       apply combo_congr
       · simp only [hP₀, hpp, htt, hnn]; push_cast; ring
       · simp only [hP₁, hpp, htt, hnn]; push_cast; ring
-      · simp only [hP₂, hpp, htt, hnn]; push_cast; ring
+      · simp only [hP₂, htt, hnn]; push_cast; ring
       · simp only [hP₃, hpp, htt, hnn]; push_cast; ring
     have hk := hκuniq _ _ _ _ _ hP
     apply Prod.ext
@@ -367,7 +366,7 @@ theorem main (hB : IsIndefiniteRamifiedExactlyAt a b (Rat.HeightOneSpectrum.natG
     · dsimp only
       rw [hk, ← hc, ← hd]; dsimp only
       simp only [hP₂, hP₃, htt, hnn]
-      simp only [map_add, map_mul, map_sub, map_neg, map_natCast, map_intCast, hιfrob, hωfrob]
+      simp only [map_add, map_mul, map_sub, map_neg, map_intCast, hιfrob, hωfrob]
       linear_combination (ι c.2.2 * ι d.1.2 - ι c.1.2 * ι d.2.2) * hωsq
   ·
     intro m m' h

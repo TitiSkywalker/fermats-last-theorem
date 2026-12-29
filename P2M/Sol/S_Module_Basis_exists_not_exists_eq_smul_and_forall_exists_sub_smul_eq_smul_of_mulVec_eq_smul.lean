@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_exists_ne_zero_forall_mulVec_eq_zero_of_forall_map_mulVec_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_exists_ne_zero_forall_mulVec_eq_zero_of_forall_map_mulVec_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Basis_exists_not_exists_eq_smul_and_forall_exists_sub_smul_eq_smul_of_mulVec_eq_smul
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem main {Λ : Type*} [AddCommGroup Λ] {t : ℕ} (b : Module.Basis (Fin t) 
     funext j
     have h1 : c j = (p : ℤ) * b.equivFun u j := by
       have := congrArg (fun x => b.equivFun x j) hu
-      simpa [hvc, map_smul] using this
+      simpa [hvc] using this
     rw [Pi.zero_apply, ← hcw j, h1]
     simp
   ·

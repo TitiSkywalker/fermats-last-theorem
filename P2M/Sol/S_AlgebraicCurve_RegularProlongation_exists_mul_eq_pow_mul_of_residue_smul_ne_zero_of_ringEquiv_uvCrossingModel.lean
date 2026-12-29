@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_ringEquiv_adicCompletion_uvCrossingModel
-import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_ringEquiv_adicCompletion_uvCrossingModel
+public import Theorems.Thm_Localization_AtPrime_isDiscreteValuationRing_of_height_eq_one
+public import Theorems.Thm_MvPowerSeries_ringKrullDim_fin_eq_of_isDiscreteValuationRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_mul_eq_pow_mul_of_residue_smul_ne_zero_of_ringEquiv_uvCrossingModel
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -51,13 +54,12 @@ theorem ringKrullDim_uvCrossingModel_le_two (W : Type*) [CommRing W] [IsDomain W
       rw [this] at key
       exact absurd (WithBot.coe_le_coe.mp key) (by simp)
     | coe n =>
-      have key' : ((n + 1 : ℕ) : WithBot ℕ∞) ≤ ((2 + 1 : ℕ) : WithBot ℕ∞) := by
-        simpa using key
+      have key' : ((n + 1 : ℕ) : WithBot ℕ∞) ≤ ((2 + 1 : ℕ) : WithBot ℕ∞) := key
       have : n + 1 ≤ 2 + 1 := by exact_mod_cast key'
       have hn : n ≤ 2 := by omega
       have hn' : ((n : ℕ∞) : WithBot ℕ∞) ≤ ((2 : ℕ∞) : WithBot ℕ∞) :=
         WithBot.coe_le_coe.mpr (by exact_mod_cast hn)
-      simpa using hn'
+      exact hn'
 
 theorem height_maximalIdeal_le_two
     {B : Type*} [CommRing B] [IsNoetherianRing B] [IsLocalRing B]
@@ -361,7 +363,7 @@ theorem inv_mem_of_isUnit {F : Type*} [Field F] (O : ValuationSubring F) {x : F}
   obtain ⟨v, hv⟩ := isUnit_iff_exists_inv.mp hu
   have hv' : x * (v : F) = 1 := by
     have := congrArg Subtype.val hv
-    simpa using this
+    exact this
   have : x⁻¹ = (v : F) := (eq_inv_of_mul_eq_one_right hv').symm
   rw [this]; exact v.2
 

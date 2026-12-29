@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
-import Definitions.Def_ModularCurve_KwNo6HspecCartierDlogCampaignFrame
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KwCartierOperatorTCoordEngine
+public import Definitions.Def_ModularCurve_KwNo6HspecCartierDlogCampaignFrame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial AlgebraicCurve.KwPke AlgebraicCurve.KwCart
 

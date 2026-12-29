@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VeluPointMap2
-import Theorems.Thm_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VeluPointMap2
+public import Theorems.Thm_WeierstrassCurve_veluGx_ne_zero_of_two_torsion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_veluPointMap2_surjective_of_isAlgClosed
 
 set_option autoImplicit false

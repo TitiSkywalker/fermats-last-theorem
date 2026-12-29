@@ -1,19 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
 
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import Theorems.Thm_ModularCurve_XHDRModelAtP_residue_readA_chart_eq_and_restrict_comp_zero_chart_eq_coeffMap_of_coeffMap_eq_coeffEmb
-import Theorems.Thm_ModularCurve_XHDRModelAtP_restrict_comp_one_chart_eq_qExpand_coeffMap_of_coeffMap_eq_coeffEmb
-import Theorems.Thm_ModularCurve_qExpFrobeniusModL_eq_inv_qExpArithFrobC_smul_pow
-import P2M.Util
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_residue_readA_chart_eq_and_restrict_comp_zero_chart_eq_coeffMap_of_coeffMap_eq_coeffEmb
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_restrict_comp_one_chart_eq_qExpand_coeffMap_of_coeffMap_eq_coeffEmb
+public import Theorems.Thm_ModularCurve_qExpFrobeniusModL_eq_inv_qExpArithFrobC_smul_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_ne_xiZero_of_forall_isUnit_germ_iff_residue_ne_zero
 
 set_option autoImplicit false
@@ -196,7 +198,7 @@ theorem solution
     have ea : f₁.stalkMap η (XA.presheaf.germ Vfin _ h0 a) =
         (𝔛.Mfib A hA ρ hρ).ffEquiv w * f₁.stalkMap η (XA.presheaf.germ Vfin _ h0 m) := by
       rw [← ham', map_mul, hτ]
-    simp only [u, map_sub, map_mul, map_pow, e₁, ea, mul_pow]
+    simp only [u, map_sub, map_mul, map_pow, e₁, ea]
     ring
   have hnu : ¬ IsUnit (XA.presheaf.germ Vfin _ h0 u) := fun hu => by
     have := (hu.map (f₁.stalkMap η).hom).ne_zero

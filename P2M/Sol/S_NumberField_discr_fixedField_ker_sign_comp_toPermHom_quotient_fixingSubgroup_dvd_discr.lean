@@ -1,14 +1,19 @@
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.RingTheory.Ideal.Pointwise
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Galois.IsGaloisGroup
-import Mathlib.Data.Fintype.Units
-import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
-import Theorems.Thm_NumberField_card_mul_factorization_discr_fixedField_eq_inertiaDeg_mul_finsum_u0
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import Mathlib.RingTheory.Ideal.Pointwise
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.Data.Fintype.Units
+public import Definitions.Def_LanglandsTunnell_CubicInduction_HeckeDatum
+public import Theorems.Thm_NumberField_card_mul_factorization_discr_fixedField_eq_inertiaDeg_mul_finsum_u0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_discr_fixedField_ker_sign_comp_toPermHom_quotient_fixingSubgroup_dvd_discr
 attribute [-instance] ValuationSubring.lowerRamificationGroup_normal IsLocalRing.lowerRamificationGroup_normal FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom ExtCitation.LocalLevel.compactGw ExtCitation.LocalLevel.isInvariant_gal ExtCitation.LocalLevel.algRwOO ExtCitation.LocalLevel.finiteIndex_fixingSubgroup_s17 ExtCitation.LocalLevel.smulCommOO ExtCitation.LocalLevel.continuousSMulDiscrete_gal ExtCitation.LocalLevel.charP_kbar ExtCitation.LocalLevel.algZModKbar
 attribute [-instance] ExtCitation.LocalLevel.smulCommRw ExtCitation.LocalLevel.isInvariantOO ExtCitation.LocalLevel.csdRw ExtCitation.LocalLevel.compactSpace_gal ExtCitation.LocalLevel.isInvariantRw ExtCitation.LocalLevel.actOO ExtCitation.LocalLevel.algOO ExtCitation.LocalLevel.finiteIndex_op_s17 ExtCitation.LocalLevel.csdOO ExtCitation.LocalLevel.smulOO ExtCitation.instGroupExtArithLocalGroups ExtCitation.instFintypeExtArithIndex ExtCitation.instGroupPrimeLocalGaloisGroup groupCohomology.finiteDimensional_selmerAdm_of_adm instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv JacobiSumStickelberger.instModuleZModModP WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
@@ -54,10 +59,10 @@ theorem card_filter_conj_mem (x : G) :
       · intro h
         have := H.mul_mem (H.inv_mem hg) h
 
-        simpa [smul_eq_mul, mul_inv_rev, mul_assoc] using this
+        simpa [mul_inv_rev, mul_assoc] using this
       · intro h
         have := H.mul_mem hg h
-        simpa [smul_eq_mul, mul_inv_rev, mul_assoc] using this
+        simpa [smul_eq_mul, mul_assoc] using this
     rw [e]
     have e2 : (x * g)⁻¹ * g = (g⁻¹ * x * g)⁻¹ := by group
     rw [e2, Subgroup.inv_mem_iff]
@@ -80,7 +85,7 @@ theorem card_quotient_mul_sum_filter_mem (c : G → ℕ) (hc : ∀ g x : G, c (g
     · intro x hx
       simpa using hx
     · intro y hy
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hy ⊢
+      simp only [Finset.mem_filter, Finset.mem_univ] at hy ⊢
       simpa [mul_assoc] using hy
     · intro x _; group
     · intro y _; group
@@ -118,7 +123,7 @@ theorem fixCount_add_two_le (x : G) (hx : MulAction.toPerm x ≠ (1 : Equiv.Perm
   obtain ⟨q, hq⟩ : ∃ q : G ⧸ H, x • q ≠ q := by
     by_contra h
     push Not at h
-    exact hx (Equiv.ext fun q => by simpa using h q)
+    exact hx (Equiv.ext fun q => h q)
   have hq2 : x • (x • q) ≠ x • q := fun h => hq (smul_left_cancel x h)
   have hne : x • q ≠ q := hq
   unfold fixCount
@@ -380,7 +385,7 @@ theorem card_mul_finsum_le (H : Subgroup (L ≃ₐ[ℚ] L)) (p : ℕ) (hp : p.Pr
         exact hj rfl
       rw [finsum_eq_sum_of_support_subset _ hsupp]
       exact Finset.sum_congr rfl fun j _ => card_sub_card_inf_eq_sum _ H'
-    simp only [hinner, hcdef]
+    simp only [hinner]
     symm
     calc ∑ x ∈ Finset.univ.filter (fun x : L ≃ₐ[ℚ] L => x ∉ H'),
             ∑ 𝔔 : (Ideal.span {(p : ℤ)}).primesOver (𝓞 L), ∑ j ∈ Finset.range N, (if x ∈ I 𝔔 j then 1 else 0)

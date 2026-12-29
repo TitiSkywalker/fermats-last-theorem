@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_translateRight
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ private theorem AdInvariance.conj_single_eq {n : Type*} [Fintype n] [DecidableEq
     P * Matrix.single i j (1 : R) * Q =
       AdInvariance.vmv n R (AdInvariance.col P i) (Q j) := by
   ext a b
-  simp [AdInvariance.vmv, AdInvariance.col, Matrix.vecMulVec_apply, Matrix.mul_apply, Matrix.single_apply, ite_and]
+  simp [AdInvariance.col, Matrix.vecMulVec_apply, Matrix.mul_apply, Matrix.single_apply, ite_and]
 
 private theorem AdInvariance.single_eq_vmv {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R] (a b : n) :
     Matrix.single a b (1 : R) = AdInvariance.vmv n R (Pi.single a 1) (Pi.single b 1) := by
@@ -554,8 +560,7 @@ private theorem CentreConj.casimir1_translateRight_coe (φ : WhittakerBlock.smoo
   show ∑ i : Fin 3, WhittakerBlock.archDeriv i i (translateRight y (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) x =
     ∑ i : Fin 3, WhittakerBlock.archDeriv i i (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (x * y)
   simp only [CentreConj.archDeriv_translateRight_coe, translateRight_apply, CentreConj.comb, Submodule.coe_sum,
-    Submodule.coe_smul, WhittakerBlock.coe_archDerivₗ_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-    CentreConj.conjEntries_elemArr_apply]
+    Submodule.coe_smul, WhittakerBlock.coe_archDerivₗ_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   exact CentreConj.sum_form1 (fun c d => WhittakerBlock.archDeriv c d (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (x * y)) _ _
     (CentreConj.realMatrix_inv_mul y)
 
@@ -569,8 +574,7 @@ private theorem CentreConj.casimir2_translateRight_coe (φ : WhittakerBlock.smoo
       WhittakerBlock.archDeriv i j (WhittakerBlock.archDeriv j i (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) (x * y)
   simp only [CentreConj.archDeriv_translateRight_coe]
   simp only [translateRight_apply, CentreConj.comb, map_sum, map_smul, Submodule.coe_sum, Submodule.coe_smul,
-    WhittakerBlock.coe_archDerivₗ_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-    CentreConj.conjEntries_elemArr_apply]
+    WhittakerBlock.coe_archDerivₗ_apply, Finset.sum_apply, Pi.smul_apply, CentreConj.conjEntries_elemArr_apply]
   exact CentreConj.sum_form2
     (fun c d a b => WhittakerBlock.archDeriv c d (WhittakerBlock.archDeriv a b (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) (x * y))
     _ _
@@ -586,8 +590,7 @@ private theorem CentreConj.casimir3_translateRight_coe (φ : WhittakerBlock.smoo
         (WhittakerBlock.archDeriv k i (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ))) (x * y)
   simp only [CentreConj.archDeriv_translateRight_coe]
   simp only [translateRight_apply, CentreConj.comb, map_sum, map_smul, Submodule.coe_sum, Submodule.coe_smul,
-    WhittakerBlock.coe_archDerivₗ_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
-    CentreConj.conjEntries_elemArr_apply]
+    WhittakerBlock.coe_archDerivₗ_apply, Finset.sum_apply, Pi.smul_apply, CentreConj.conjEntries_elemArr_apply]
   exact CentreConj.sum_form3 (fun c d a b e f => WhittakerBlock.archDeriv c d (WhittakerBlock.archDeriv a b
     (WhittakerBlock.archDeriv e f (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ))) (x * y)) _ _ (CentreConj.realMatrix_inv_mul y)
 

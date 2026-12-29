@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0_div
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularForm_heckeU_slash_eq_self_of_mem_Gamma0_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

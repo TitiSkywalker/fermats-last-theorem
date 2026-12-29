@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_closure_eq_preimage_closure_and_ringKrullDim_stalk_eq_of_flat
 
 set_option autoImplicit false
@@ -134,7 +140,7 @@ theorem height_eq [Flat f] [LocallyOfFiniteType f] [LocallyOfFiniteType p] (w : 
     rw [Ideal.under_def]
     have := congrArg PrimeSpectrum.asIdeal hunder
     have h__af := this.symm
-    simp [PrimeSpectrum.comap_asIdeal] at h__af
+    simp at h__af
     exact h__af
 
   have hmin : ∀ Q' : PrimeSpectrum Γ(pullback f p, U), pw.asIdeal.map φ ≤ Q'.asIdeal → Q' ≤ Q → Q' = Q := by

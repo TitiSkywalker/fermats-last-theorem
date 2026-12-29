@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_schemeNsmul_of_isUnit
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension
-import Theorems.Thm_Algebra_FormallyUnramified_exists_isGalois_forall_algHom_apply_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_isFinite_and_flat_schemeNsmul_of_isUnit
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_etale_schemeNsmul_of_isUnit_of_smoothOfRelativeDimension
+public import Theorems.Thm_Algebra_FormallyUnramified_exists_isGalois_forall_algHom_apply_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isGalois_forall_isTorsionPoint_exists_specMap_comp_eq_and_forall_eq_one
 attribute [-instance] kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime instTopologicallyFGOfFiniteType
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
@@ -225,7 +230,7 @@ theorem kerAlgMap_comp_restrictHom (φ : Γ(G.schemeKer n, ⊤) ⟶ CommRingCat.
   apply Subtype.ext
   change φ.hom ((kerAlgMap G n).hom r) = ((algebraMap K (torsionField G n Ω) r : _) : Ω)
   have := congrArg (fun ψ : CommRingCat.of K ⟶ CommRingCat.of Ω => ψ.hom r) hφ
-  simpa using this
+  exact this
 
 theorem exists_descent (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) f)
     (hx : G.IsTorsionPoint (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) n x) :
@@ -240,7 +245,7 @@ theorem exists_descent (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraM
       CommRingCat.ofHom (algebraMap (torsionField G n Ω) Ω)) =
       CommRingCat.ofHom (algebraMap K Ω) := by rw [restrictHom_comp, hφ]
   rw [← homToPt_comp_coe G n _ (kerAlgMap_comp_restrictHom G n Ω φ hφ) _ hj]
-  simp only [homToPt_coe, restrictHom_comp]
+  simp only [restrictHom_comp]
 
 theorem eq_one_of_forall_comp_eq [Normal K Ω] (τ : torsionField G n Ω ≃ₐ[K] torsionField G n Ω)
     (hτ : ∀ z : SchemeHomOver

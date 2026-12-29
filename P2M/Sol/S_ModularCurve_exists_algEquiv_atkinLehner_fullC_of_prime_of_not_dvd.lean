@@ -1,17 +1,20 @@
-import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Mathlib.RingTheory.TensorProduct.Maps
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.Dimension.RankNullity
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.Algebra.CharP.Defs
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_exists_isAtkinLehnerAutFull_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi
+public import Mathlib.RingTheory.TensorProduct.Maps
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Dimension.RankNullity
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.Algebra.CharP.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algEquiv_atkinLehner_fullC_of_prime_of_not_dvd
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -282,7 +285,7 @@ private theorem redMap_τ_eq_zero
     redMap (ρₐ N p K) (τ N p σ hσ hp K x) = 0 := by
   obtain ⟨f, hf0, hfx⟩ := htors x hx
   have h1 := congrArg (fun y => redMap (ρₐ N p K) (τ N p σ hσ hp K y)) hfx
-  simp only [map_mul, map_zero] at h1
+  simp only [map_mul] at h1
   have h2 : redMap (ρₐ N p K) (τ N p σ hσ hp K (aeval ((1 : K) ⊗ₜ[ℤ] jR N p) f))
       = aeval (qExpand K (1 * p) (jqModC K)) f := by
     rw [← aeval_algHom_apply, ← aeval_algHom_apply, τ_tmul, redMap_one_tmul, ρₐ_apply, ρ_σR_jR]
@@ -681,7 +684,7 @@ private theorem exists_smul_eq_zero_of_mem_ker (π : A →ₗ[D] B) (hπ : Funct
     have h3 : ((n + 1 : ℕ) : Cardinal.{max v w}) ≤ ((n : ℕ) : Cardinal.{max v w}) := by exact_mod_cast h2
     exact absurd (Nat.cast_le.mp h3) (by omega)
   obtain ⟨a, ha, hax⟩ := rank_eq_zero_iff.mp hker ⟨x, hx⟩
-  exact ⟨a, ha, by simpa using congrArg Subtype.val hax⟩
+  exact ⟨a, ha, congrArg Subtype.val hax⟩
 
 end Squeeze
 
@@ -889,7 +892,7 @@ private theorem exists_int_relation_genRing (ℓ : ℕ) (hℓ : ℓ ≠ 1) (m : 
   obtain ⟨a, ha, hrel⟩ := exists_int_relation (N * p) ℓ hℓ (fun i => (m i : modularFunctionFieldFull (N * p)))
   refine ⟨a, ha, θ_injective N p ?_⟩
   have h1 := congrArg (fun y : modularFunctionFieldFullC ℚ (N * p) => (y : LaurentSeries ℚ)) hrel
-  simp only [ZeroMemClass.coe_zero, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul] at h1
+  simp only [ZeroMemClass.coe_zero, AddSubmonoidClass.coe_finsetSum] at h1
   rw [RingHom.map_zero, map_sum (θ N p), ← h1]
   have hj : (((jR N p : genRing N p) : modularFunctionFieldFull (N * p)) : LaurentSeries ℚ) = jqModC ℚ := by
     rw [← θ_apply]

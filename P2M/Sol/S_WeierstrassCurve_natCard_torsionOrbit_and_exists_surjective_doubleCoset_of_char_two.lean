@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_vcInvFun_pow_heq_and_forall_exists_ne_smul_of_char_two
-import Theorems.Thm_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
-import Theorems.Thm_CohCarrier_exists_surjective_doubleCoset_gammaH_zpowers_of_addOrderOf_eq
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_vcInvFun_pow_heq_and_forall_exists_ne_smul_of_char_two
+public import Theorems.Thm_AddCommGroup_exists_addEquiv_prod_torsionBy_apply_eq_of_forall_exists_ne_smul
+public import Theorems.Thm_CohCarrier_exists_surjective_doubleCoset_gammaH_zpowers_of_addOrderOf_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_natCard_torsionOrbit_and_exists_surjective_doubleCoset_of_char_two
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -158,7 +162,7 @@ theorem pt_neg (v : Fin 2 → ZMod M) : pt E (-v) = -pt E v := by
   simp [pt]
 
 theorem zsmul_eq_nsmul (c : ZMod M) (v : Fin 2 → ZMod M) : c • v = c.val • v := by
-  ext i; simp [nsmul_eq_mul]
+  ext i; simp
 
 theorem pt_smul (h : (ZMod M)ˣ) (v : Fin 2 → ZMod M) : pt E ((h : ZMod M) • v) = usmul h (pt E v) := by
   rw [zsmul_eq_nsmul, pt_nsmul, usmul_def]
@@ -202,12 +206,12 @@ theorem mv_one (v : Fin 2 → ZMod M) : mv 1 v = v := by
 
 theorem mv_apply (γ : SL(2, ℤ)) (v : Fin 2 → ZMod M) (i : Fin 2) :
     mv γ v i = ((γ.1 i 0 : ℤ) : ZMod M) * v 0 + ((γ.1 i 1 : ℤ) : ZMod M) * v 1 := by
-  simp [mv, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [mv, Matrix.mulVec, Fin.sum_univ_two]
 
 theorem mv_neg_one (v : Fin 2 → ZMod M) : mv (-1) v = -v := by
   ext i
   rw [mv_apply]
-  fin_cases i <;> simp [Matrix.SpecialLinearGroup.coe_neg]
+  fin_cases i <;> simp
 
 theorem mv_ST (v : Fin 2 → ZMod M) :
     mv (ModularGroup.S * ModularGroup.T) v = ![-v 1, v 0 + v 1] := by
@@ -221,21 +225,21 @@ theorem mv_ST (v : Fin 2 → ZMod M) :
 theorem mv_S (v : Fin 2 → ZMod M) : mv ModularGroup.S v = ![-v 1, v 0] := by
   ext i
   rw [mv_apply]
-  fin_cases i <;> simp [ModularGroup.coe_S]
+  fin_cases i <;> simp
 
 theorem ST_pow_three : (ModularGroup.S * ModularGroup.T : SL(2, ℤ)) ^ 3 = -1 := by
   ext i j
   rw [pow_succ, pow_two]
   simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T,
     Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem S_pow_two : (ModularGroup.S : SL(2, ℤ)) ^ 2 = -1 := by
   ext i j
   rw [pow_two]
   simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S,
     Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem ST_pow_six : (ModularGroup.S * ModularGroup.T : SL(2, ℤ)) ^ 6 = 1 := by
   rw [show 6 = 3 * 2 by norm_num, pow_mul, ST_pow_three]; simp
@@ -463,9 +467,8 @@ variable {L : Type*} [Field L] [DecidableEq L] [IsAlgClosed L] [CharP L 2]
 abbrev E₀ (L : Type*) [Field L] : WeierstrassCurve L := ⟨0, 0, 1, 0, 0⟩
 
 theorem E₀_Δ : (E₀ L).Δ = 1 := by
-  have h2 : (2 : L) = 0 := by simpa using CharP.cast_eq_zero L 2
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  have h2 : (2 : L) = 0 := CharP.cast_eq_zero L 2
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (-14 : L) * h2
 
 scoped instance E₀_isElliptic : (E₀ L).IsElliptic := ⟨by rw [E₀_Δ]; exact isUnit_one⟩

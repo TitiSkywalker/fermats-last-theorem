@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Theorems.Thm_DrinfeldCurve_LocalChart_branchPrimes_of_sub_drinfeldForm_mem_pow
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_coeffMap_mem_chartAlgFin_and_sub_mem_asIdeal_of_drinfeldChartWitness_anchor_of_mem_ssJSet_twoChartIntegralModel
 
 set_option autoImplicit false
@@ -169,10 +174,10 @@ theorem solution
     rw [RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, this, RingEquiv.symm_apply_apply]
   have hfin : ∀ a : ↥K, a ∈ AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j →
       τ a ∈ AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j :=
-    FIN σL.toRingHom σA (fun a => by simpa using hcompat a) τ.toRingHom (fun x => by simpa using hτ x)
+    FIN σL.toRingHom σA (fun a => hcompat a) τ.toRingHom (fun x => hτ x)
   have hfin' : ∀ a : ↥K, a ∈ AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j →
       τ.symm a ∈ AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K) j :=
-    FIN σL.symm.toRingHom σA.symm hcompat' τ.symm.toRingHom (fun x => by simpa using hτsymm x)
+    FIN σL.symm.toRingHom σA.symm hcompat' τ.symm.toRingHom (fun x => hτsymm x)
   refine ⟨hfin, hfin', ?_⟩
   intro hpres a
 
@@ -215,7 +220,7 @@ theorem solution
       have h3 : eSt.inv.hom (eSt.hom.hom (germY b)) = germY b := by
         have hcomp : eSt.inv.hom.comp eSt.hom.hom = RingHom.id _ := by
           rw [← CommRingCat.hom_comp, eSt.hom_inv_id, CommRingCat.hom_id]
-        simpa using RingHom.congr_fun hcomp (germY b)
+        exact RingHom.congr_fun hcomp (germY b)
       rw [← h3]; exact h2.map _
     have : IsUnit ((e : CMP →+* S) (toC (germY b))) := (hunit.map toC).map _
     rw [Ideal.mem_comap] at hb

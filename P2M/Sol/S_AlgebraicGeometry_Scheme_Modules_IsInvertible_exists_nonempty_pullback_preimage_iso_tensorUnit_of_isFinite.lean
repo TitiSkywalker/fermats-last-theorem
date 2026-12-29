@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_sectionsOf_isInvertible_projective_finite_finrank
-import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesLocallyFreeOfRank
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_TwoChartCechSectionsOf
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isLocalization_basicOpen_of_locallyTrivial
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_sectionsOf_isInvertible_projective_finite_finrank
+public import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_nonempty_pullback_preimage_iso_tensorUnit_of_isFinite
 
 set_option autoImplicit false
@@ -74,7 +79,7 @@ theorem exists_notMem_linearEquiv_localizedModule_away_of_module_finite
     have : ∃ s : S, (s : B) * 1 = (s : B) * 0 := by
       have := (IsLocalization.eq_iff_exists S (Localization S)).mp
         (show algebraMap B (Localization S) 1 = algebraMap B (Localization S) 0 from Subsingleton.elim _ _)
-      simpa using this
+      exact this
     obtain ⟨⟨s, hs⟩, hs0⟩ := this
     simp only [mul_one, mul_zero] at hs0
     obtain ⟨a, ha, rfl⟩ := hs
@@ -244,7 +249,7 @@ theorem isFrameOn_of_res_eq_smul {M : Y.Modules} {U₁ U₂ W : Y.Opens} {s : Γ
   have hmul : Function.Bijective (fun g : Γ(Y, W') => g * Y.presheaf.map (homOfLE hW'W).op h) := by
     have heq : (fun g : Γ(Y, W') => g * Y.presheaf.map (homOfLE hW'W).op h) = ⇑(Units.mulRight hunit'.unit) := by
       funext g
-      simp [IsUnit.unit_spec]
+      simp
     rw [heq]
     exact (Units.mulRight hunit'.unit).bijective
   exact hbij.comp hmul

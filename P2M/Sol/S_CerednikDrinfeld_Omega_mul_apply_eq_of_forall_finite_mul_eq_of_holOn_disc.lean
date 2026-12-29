@@ -1,8 +1,13 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
-import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_disc_of_mem_holOn
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Theorems.Thm_CerednikDrinfeld_Omega_restrict_mem_holOn_of_subset
+public import Theorems.Thm_CerednikDrinfeld_Omega_finite_setOf_apply_eq_zero_disc_of_mem_holOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_mul_apply_eq_of_forall_finite_mul_eq_of_holOn_disc
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem solution
     have h1 := hZ0 ⟨(w : K), hD'aff w.2⟩ hw
     have h2 := hab ⟨(w : K), hD'D w.2⟩
     show Hr w * ar w - br w * Φr w = 0
-    simp only [Hr, ar, br, Φr]
+    simp only [ar, br, Φr]
     rw [← h2, ← h1]
     ring
 

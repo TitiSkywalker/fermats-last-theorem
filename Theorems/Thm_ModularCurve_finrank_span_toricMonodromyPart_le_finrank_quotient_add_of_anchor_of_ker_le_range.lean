@@ -1,8 +1,14 @@
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ModularCurve_ToricMonodromyPart
-import Definitions.Def_ModularCurve_ComponentGroupHecke
-import P2M.Util
-import P2M.Sol.S_ModularCurve_finrank_span_toricMonodromyPart_le_finrank_quotient_add_of_anchor_of_ker_le_range
+module
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ModularCurve_ToricMonodromyPart
+public import Definitions.Def_ModularCurve_ComponentGroupHecke
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_finrank_span_toricMonodromyPart_le_finrank_quotient_add_of_anchor_of_ker_le_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open ModularCurve

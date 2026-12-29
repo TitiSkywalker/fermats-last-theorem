@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Theorems.Thm_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Theorems.Thm_UpperHalfPlane_exists_localModel_pair_integral_mul_dbarLogDeriv_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_invariant_localModel_dbarLogDeriv_eq_sum_finsum_translate_of_finiteIndex
 
 set_option autoImplicit false
@@ -109,7 +114,7 @@ theorem im_smul_le_max (σ : SL(2, ℤ)) (τ : ℍ) : (σ • τ).im ≤ max τ.
         simp
       have hre := mul_self_nonneg ((((σ 1 0 : ℤ) : ℂ) * τ + ((σ 1 1 : ℤ) : ℂ)).re)
       rw [him]
-      nlinarith [sq_nonneg τ.im, mul_nonneg (sub_nonneg.2 hc2) (sq_nonneg τ.im)]
+      linarith [sq_nonneg τ.im, mul_nonneg (sub_nonneg.2 hc2) (sq_nonneg τ.im)]
     calc τ.im / Complex.normSq (denom (σ : GL (Fin 2) ℝ) τ) ≤ τ.im / τ.im ^ 2 :=
           div_le_div_of_nonneg_left hy.le (pow_pos hy 2) hns
       _ = τ.im⁻¹ := by field_simp
@@ -240,10 +245,10 @@ def negG (δ : Γ) : Γ := ⟨-δ, by simpa using Γ.mul_mem hΓ δ.2⟩
 @[scoped simp] theorem coe_negG (δ : Γ) : ((negG hΓ δ : Γ) : SL(2, ℤ)) = -δ := rfl
 
 theorem negG_negG (δ : Γ) : negG hΓ (negG hΓ δ) = δ := by
-  apply Subtype.ext; simp [negG]
+  apply Subtype.ext; simp
 
 theorem negG_mul (δ γ : Γ) : negG hΓ (δ * γ) = negG hΓ δ * γ := by
-  apply Subtype.ext; simp [negG]
+  apply Subtype.ext; simp
 
 def Rset (Γ : Subgroup SL(2, ℤ)) : Set Γ := {δ | Pos (δ : SL(2, ℤ))}
 
@@ -462,7 +467,7 @@ theorem contDiffAt_zpow {Ψ : ℂ → ℂ} {τ : ℂ} (h : ContDiffAt ℝ 1 Ψ �
     ContDiffAt ℝ 1 (fun z => Ψ z ^ k) τ := by
   rcases Int.eq_nat_or_neg k with ⟨m, rfl | rfl⟩
   · simp only [zpow_natCast]; exact h.pow m
-  · simp only [zpow_neg, zpow_natCast]
+  · simp only [zpow_neg]
     exact (h.pow m).inv (pow_ne_zero _ h0)
 
 theorem model_mul {f g Ψ Θ : ℂ → ℂ} {τ : ℂ} {k l : ℤ}
@@ -534,7 +539,7 @@ theorem dbarL_add (T T' : ℂ →L[ℝ] ℂ) : dbarL (T + T') = dbarL T + dbarL 
   simp only [dbarL, ContinuousLinearMap.add_apply]; ring
 
 theorem dbarL_smul (c : ℂ) (T : ℂ →L[ℝ] ℂ) : dbarL (c • T) = c * dbarL T := by
-  simp only [dbarL, ContinuousLinearMap.smul_apply, smul_eq_mul]; ring
+  simp only [dbarL, ContinuousLinearMap.smul_apply]; ring
 
 theorem dbarL_comp_smul (T : ℂ →L[ℝ] ℂ) (d : ℂ) :
     dbarL (T.comp (d • (1 : ℂ →L[ℝ] ℂ))) = conj d * dbarL T := by
@@ -626,8 +631,7 @@ theorem finsum_eq_two_mul (u : Γ → ℂ) (hu : ∀ δ, u (negG hΓ δ) = u δ)
     exact not_pos_neg_of_pos δ'.2 hp
   have hsupp : Function.support u ⊆ ↑(A ∪ B) := by
     intro γ hγ
-    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, hA, hB, Finset.mem_map,
-      Function.Embedding.coeFn_mk]
+    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, hA, hB, Finset.mem_map]
     by_cases h : Pos ((γ : Γ) : SL(2, ℤ))
     · left; refine ⟨⟨γ, h⟩, ?_, rfl⟩
       rw [hT, Set.Finite.mem_toFinset]; exact hγ
@@ -689,13 +693,13 @@ theorem s_ne_b {s : ℍ} (hs : s ∈ D.S) : (s : ℂ) ≠ D.b := by
 theorem dip_s {s : ℍ} (hs : s ∈ D.S) : D.dip s s = 0 := by
   obtain ⟨Ψ, -, -, h⟩ := D.hloc s hs s s.im_pos
   have := h.self_of_nhds
-  simp only [sub_self, if_pos rfl, if_neg (D.s_ne_b hs)] at this
+  simp only [if_pos rfl, if_neg (D.s_ne_b hs)] at this
   simpa using this
 
 theorem dip_b {s : ℍ} (hs : s ∈ D.S) : D.dip s D.b = 0 := by
   obtain ⟨Ψ, -, -, h⟩ := D.hloc s hs D.b D.b.im_pos
   have := h.self_of_nhds
-  simp only [sub_self, if_neg (D.s_ne_b hs).symm] at this
+  simp only [if_neg (D.s_ne_b hs).symm] at this
   simpa using this
 
 theorem sK {s : ℍ} (hs : s ∈ D.S) : (s : ℂ) ∈ D.Kk s := by
@@ -785,7 +789,7 @@ theorem fac_model {s : ℍ} (hs : s ∈ D.S) (δ : Rset (Γ)) {τ : ℂ} (hτ : 
   obtain ⟨Θ, hΘ, hΘ0, hev⟩ := model_comp (e := D.ex s (sm σ τ)) hφ hφ' hΨ hΨ0 hd
   refine ⟨fun z => Θ z ^ D.mS s, contDiffAt_zpow hΘ hΘ0 _, zpow_ne_zero _ hΘ0, ?_⟩
   filter_upwards [hev] with z hz
-  simp only [fac, ← hσ]
+  simp only [fac]
   rw [hz, mul_zpow, zpow_mul]
 
 theorem local_structure {τ : ℂ} (hτ : 0 < τ.im) :
@@ -1204,5 +1208,4 @@ theorem solution
         (fderiv ℝ V z 1 + Complex.I * fderiv ℝ V z Complex.I) / 2 / V z =
           ∑ s ∈ S, (m s : ℂ) / 2 * ∑ᶠ γ : Γ,
             F s (((γ : SL(2, ℤ)) • ofComplex z : ℍ) : ℂ) *
-              conj (1 / denom ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) (ofComplex z) ^ 2) := by
-  exact ModularCurve.DivisorFunctionOf.main Γ hneg S n hn hcov hinj hdvd hdeg
+              conj (1 / denom ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) (ofComplex z) ^ 2) := ModularCurve.DivisorFunctionOf.main Γ hneg S n hn hcov hinj hdvd hdeg

@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.DedekindZeta
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import P2M.Util
-import P2M.Sol.S_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
+module
+public import Mathlib.NumberTheory.NumberField.DedekindZeta
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import P2M.Util
+public import P2M.Sol.S_NumberField_exists_isBigO_card_absNorm_le_mk_eq_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 namespace NumberField
 open scoped NumberField nonZeroDivisors

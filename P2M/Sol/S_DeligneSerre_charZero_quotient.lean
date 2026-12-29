@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Ideal.Quotient.Basic
-import Mathlib.Algebra.CharZero.Defs
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Quotient.Basic
+public import Mathlib.Algebra.CharZero.Defs
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_charZero_quotient
 
 theorem solution {T : Type*} [CommRing T] (𝔭 : Ideal T)

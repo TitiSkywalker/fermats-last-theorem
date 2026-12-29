@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_FiniteField_exists_subring_complex_isMaximal_span_natCast_ringHom
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_FiniteField_exists_subring_complex_isMaximal_span_natCast_ringHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

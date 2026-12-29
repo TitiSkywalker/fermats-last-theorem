@@ -1,9 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow_of_not_dvd
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -51,7 +58,7 @@ theorem vs_eq_one_of_pow_eq_one_of_sub_one_mem_nonunits {m : ℕ}
   have hres : residue A (⟨ω, hωA⟩ : A) = 1 := by
     have hmem : (⟨ω, hωA⟩ : A) - 1 ∈ IsLocalRing.maximalIdeal A := by
       rw [← A.coe_mem_nonunits_iff]
-      simpa using h1
+      exact h1
     have h0 := Ideal.Quotient.eq_zero_iff_mem.mpr hmem
     rwa [map_sub, map_one, sub_eq_zero] at h0
   have hgeom : (∑ i ∈ Finset.range m, (⟨ω, hωA⟩ : A) ^ i) = 0 := by

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_normOneTorus_nthPowerPair_of_generators
-import Theorems.Thm_HopfAlgebra_exists_cocomm_adjoin_nTorsion_quotient_of_powerPair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_normOneTorus_nthPowerPair_of_generators
+public import Theorems.Thm_HopfAlgebra_exists_cocomm_adjoin_nTorsion_quotient_of_powerPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_cocomm_adjoin_nTorsion_quotient_of_adjoin_normOneTorus
 
 open scoped TensorProduct

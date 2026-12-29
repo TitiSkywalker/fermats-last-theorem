@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_contDiffOn_norm_one_sub_exp_sq_mul_log_eq_mul_add
 
 set_option autoImplicit false
@@ -15,7 +21,7 @@ noncomputable def Φ : ℂ → ℂ := dslope Complex.exp 0
 
 lemma mul_Φ (z : ℂ) : z * Φ z = Complex.exp z - 1 := by
   have h := sub_smul_dslope Complex.exp 0 z
-  simpa [Φ, smul_eq_mul] using h
+  simpa [Φ] using h
 
 lemma one_sub_exp_eq (z : ℂ) : (1 : ℂ) - Complex.exp z = -(z * Φ z) := by
   rw [mul_Φ]; ring

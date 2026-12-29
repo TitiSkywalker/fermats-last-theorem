@@ -1,35 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_integrable_prod_and_integral_eq_mul_setIntegral_unipotent_diagUnits2_of_forall_lintegral_eq
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_isLocallyConstant_and_hasCompactSupport_slice_of_mem_principalSeries2
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_integrable_prod_and_integral_eq_mul_setIntegral_unipotent_diagUnits2_of_forall_lintegral_eq
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_isLocallyConstant_and_hasCompactSupport_slice_of_mem_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_and_godementZeta2_eq_mul_twoVarZeta_slice_of_mem_principalSeries2
 
 set_option autoImplicit false
@@ -158,14 +152,14 @@ theorem diagUnits2_eq_diagonal2 (a₁ a₂ : (F𝔽)ˣ) : (diagUnits2 a₁ a₂ 
   apply Units.ext
   rw [coe_diagUnits2, diagonal2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem coe_unipotent_mul_diagUnits2_mul (x : F𝔽) (a₁ a₂ : (F𝔽)ˣ) (k : G2) :
     ((unipotent x * diagUnits2 a₁ a₂ * k : G2) : Mat) = !![(a₁ : F𝔽), (a₂ : F𝔽) * x; 0, (a₂ : F𝔽)] * (k : Mat) := by
   rw [Units.val_mul, Units.val_mul, unipotent_coe, coe_diagUnits2]
   congr 1
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem det_unipotent (x : F𝔽) : Matrix.GeneralLinearGroup.det (unipotent x : G2) = 1 := by
   ext; rw [Matrix.GeneralLinearGroup.val_det_apply, unipotent_coe, Matrix.det_fin_two_of]; simp
@@ -184,7 +178,7 @@ theorem ps_chart {lam : Fin 2 → ((F𝔽)ˣ →* ℂˣ)} {f : G2 → ℂ} (hf :
         ((Real.sqrt (‖(a₁ : F𝔽)‖ / ‖(a₂ : F𝔽)‖) : ℝ) : ℂ) * f k := by
   obtain ⟨-, hN, hT⟩ := (mem_principalSeries2_iff).1 hf
   rw [mul_assoc, unipotent_eq_upperUnipotent2, hN, diagUnits2_eq_diagonal2, hT]
-  simp [torusChar2, halfModulus2, Fin.prod_univ_two]
+  simp [torusChar2, halfModulus2]
 
 theorem modulus_det_of_mem_localLevelOne {k : G2} (hk : k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤) :
     modulus ((Matrix.GeneralLinearGroup.det k : (F𝔽)ˣ) : F𝔽) = 1 := by
@@ -262,8 +256,7 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
       (fun x => ϖ ^ m * x) ⁻¹' (v.adicCompletionIntegers K : Set (v.adicCompletion K)) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ,
-      WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, v_uniformizer_zpow hϖ]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m :=
@@ -340,7 +333,7 @@ theorem isCompact_units_sphere : IsCompact {u : (F)ˣ | Valued.v (u : F) = 1} :=
     exact ⟨ho⟩
   have himage : (Units.val : (F)ˣ → F) '' {u : (F)ˣ | Valued.v (u : F) = 1} = {x : F | Valued.v x = 1} := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨u, hu, rfl⟩; exact hu
     · intro hx
@@ -703,7 +696,7 @@ theorem absConvPrimal
   set ball : Set (p.adicCompletion ℚ) := {y | ‖y‖ ≤ B} with hball
   have hballc : IsCompact ball := by
     have : ball = Metric.closedBall (0 : p.adicCompletion ℚ) B := by
-      ext y; simp [hball, Metric.mem_closedBall, dist_zero_right]
+      ext y; simp [hball, dist_zero_right]
     rw [this]; exact isCompact_closedBall 0 B
   have hballm : MeasurableSet ball := hballc.isClosed.measurableSet
   set V : ℝ≥0∞ := ENNReal.ofReal CΦ * σ ball with hV
@@ -977,7 +970,7 @@ theorem main
       rw [coe_modulus_eq_norm, Units.val_mul, norm_mul, Units.val_inv_eq_inv_val, norm_inv]
     have hb := bookkeeping ‖(a₁ : F𝔽)‖ ‖(a₂ : F𝔽)‖ hm₁ hm₂ s
     rw [hI, hmodC]
-    simp only [hJ, hc, MonoidHom.mul_apply, Units.val_mul, coe_modulus_eq_norm]
+    simp only [hc, MonoidHom.mul_apply, Units.val_mul, coe_modulus_eq_norm]
     linear_combination (((lam 0 a₁ : ℂˣ) : ℂ) * ((lam 1 a₂ : ℂˣ) : ℂ) * F k *
       (((χ a₁ : ℂˣ) : ℂ) * ((χ a₂ : ℂˣ) : ℂ) * ((χ (Matrix.GeneralLinearGroup.det k) : ℂˣ) : ℂ)) *
       ∫ y : F𝔽, Φ (!![(a₁ : F𝔽), y; 0, (a₂ : F𝔽)] * (k : Mat)) ∂σ) * hb
@@ -1003,7 +996,7 @@ theorem main
     intro a
     rw [integral_mul_const]
     show (∫ k in Kset, J k a ∂μ₂) * cfac a = _
-    simp only [hJ, hc]
+    simp only [hc]
     ring
 
   have hZ : Integrable (fun ad : (F𝔽)ˣ × (F𝔽)ˣ =>

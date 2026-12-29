@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealKTypeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_IsGL2RealKTypeModule_ne_bot_iff_parity_or_discreteSeries_of_irreducible
 
 set_option autoImplicit false
@@ -17,11 +23,9 @@ section Basic
 variable (hM : IsGL2RealKTypeModule wt E L ε)
 include hM
 
-theorem refl_raise (x : M) : ε (E x) = L (ε x) := by
-  simpa using LinearMap.congr_fun hM.refl_comp_raise x
+theorem refl_raise (x : M) : ε (E x) = L (ε x) := LinearMap.congr_fun hM.refl_comp_raise x
 
-theorem refl_lower (x : M) : ε (L x) = E (ε x) := by
-  simpa using LinearMap.congr_fun hM.refl_comp_lower x
+theorem refl_lower (x : M) : ε (L x) = E (ε x) := LinearMap.congr_fun hM.refl_comp_lower x
 
 theorem raise_refl (x : M) : E (ε x) = ε (L x) := (refl_lower hM x).symm
 
@@ -124,7 +128,7 @@ theorem pow_raise_eq_zero_of_le {a a' : ℕ} (h : (E ^ a) v = 0) (haa' : a ≤ a
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le haa'
   clear haa'
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih =>
     rw [← add_assoc, pow_succ', Module.End.mul_apply, ih, map_zero]
 
@@ -135,7 +139,7 @@ theorem pow_lower_eq_zero_of_le {b b' : ℕ} (h : (L ^ b) v = 0) (hbb' : b ≤ b
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hbb'
   clear hbb'
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih =>
     rw [← add_assoc, pow_succ', Module.End.mul_apply, ih, map_zero]
 
@@ -162,7 +166,7 @@ theorem refl_pow_lower_mem_chainSet (b : ℕ) : ε ((L ^ b) v) ∈ chainSet E L 
 omit hM in
 theorem self_mem_chainSet : v ∈ chainSet E L ε v := by
   have := pow_raise_mem_chainSet (E := E) (L := L) (ε := ε) (v := v) 0
-  simpa using this
+  exact this
 
 theorem isGL2RealKTypeSubmodule_span_chainSet (hv : v ∈ wt n₀) (hEL : E (L v) = μ • v) :
     IsGL2RealKTypeSubmodule wt E L ε (Submodule.span ℂ (chainSet E L ε v)) := by
@@ -469,7 +473,7 @@ theorem exists_eigenvector (hadm : ∀ n : ℤ, FiniteDimensional ℂ (wt n)) {n
   refine ⟨x, x.2, hx0, μ, ?_⟩
   have h1 := hx.apply_eq_smul
   have := congrArg Subtype.val h1
-  simpa [LinearMap.restrict_apply] using this
+  simpa using this
 
 end Support
 

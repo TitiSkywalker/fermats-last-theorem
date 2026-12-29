@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
-import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
+public import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Hom_ord_eq_of_ker_pow_ideal_eq_span
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -220,7 +225,7 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
 
   have hrange : Set.range P.base = {pt} := by
     ext z
-    simp only [Set.mem_range, Set.mem_singleton_iff]
+    simp only [Set.mem_singleton_iff]
     constructor
     · rintro ⟨w, rfl⟩
       rw [Subsingleton.elim w (IsLocalRing.closedPoint K)]
@@ -324,7 +329,7 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
       | zero =>
         intro a _
         rw [hJ]
-        simp only [Nat.cast_zero, neg_zero, WithZero.exp_zero]
+        simp only [Nat.cast_zero, neg_zero]
         exact adicValuation_alg_le_one' x U pt hyU v hv a
       | succ m ih =>
         rw [pow_succ]
@@ -358,7 +363,7 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
       intro h; rw [h, Valuation.map_zero] at hb1; exact zero_ne_one hb1
     have horda : v.ord (alg U a) = 1 := by
       rw [halga, Place.ord_mul _ hϖ0 hb0, Place.ord_coe_irreducible _ hϖ]
-      simp only [Place.ord, hb1, Valuation.map_one, WithZero.log_one, neg_zero, add_zero]
+      simp only [Place.ord, hb1, WithZero.log_one, neg_zero, add_zero]
     have haQ : a ∈ Q := by
       rw [hQmem]
       intro hu
@@ -413,7 +418,7 @@ theorem AlgebraicGeometry.Scheme.Hom.ord_eq_of_ker_pow_ideal_eq_span'
       rw [← SetLike.mem_coe, hsupp, Set.mem_singleton_iff]
       exact fun h => hyp h.symm
     rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hyU, Scheme.mem_zeroLocus_iff] at hy'
-    simp only [not_forall, not_not, exists_prop] at hy'
+    simp only [not_forall, not_not] at hy'
     obtain ⟨a, ha, hya⟩ := hy'
     have han : a ^ n ∈ (P.ker ^ n).ideal ⟨U, hU⟩ := by
       rw [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ProjectiveLineMatrixAction
-import Definitions.Def_HeckeEis_BinaryFormRep
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ProjectiveLineMatrixAction
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_binaryFormEval_binaryFormAlphaAdj
 
 set_option autoImplicit false
@@ -44,14 +50,13 @@ theorem evalRow_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (hM : IsUnit (redMa
           ZMod.castHom (dvd_refl p) K (ProjectiveLine.vecMulRow (redMat p M) hM v).1.2] := by
     funext j
     fin_cases j <;>
-      simp [Fin.sum_univ_two, ProjectiveLine.vecMulRow_fst, ProjectiveLine.vecMulRow_snd, map_add,
-        map_mul, map_intCast, Matrix.map_apply] <;> ring
+      simp [Fin.sum_univ_two, ProjectiveLine.vecMulRow_fst, ProjectiveLine.vecMulRow_snd, map_mul, map_intCast, Matrix.map_apply] <;> ring
   rw [hvec]
 
 theorem isUnit_det_redMat_diag (ℓ : ℕ) (h : p.Coprime ℓ) :
     IsUnit (redMat p !![(ℓ : ℤ), 0; 0, 1]).det := by
   have hdet : (redMat p !![(ℓ : ℤ), 0; 0, 1]).det = (ℓ : ZMod p) := by
-    simp [redMat, Matrix.det_fin_two, Matrix.map_apply]
+    simp [redMat, Matrix.det_fin_two]
   rw [hdet]
   exact (ZMod.isUnit_iff_coprime ℓ p).mpr h.symm
 

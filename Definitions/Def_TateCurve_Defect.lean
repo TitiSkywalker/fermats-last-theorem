@@ -1,6 +1,12 @@
-import Definitions.Def_TateCurve_PointSeries
-import Definitions.Def_TateCurve_Tails
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
+module
+public import Definitions.Def_TateCurve_PointSeries
+public import Definitions.Def_TateCurve_Tails
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -117,7 +123,7 @@ theorem norm_xCoeffFull_le (u : K) (N : ℕ) :
     ‖xCoeffFull u N‖ ≤ seriesBound u * growthBound u ^ N := by
   cases N with
   | zero =>
-      simp only [xCoeffFull_zero, pow_zero, mul_one]
+      simp only [pow_zero, mul_one]
       exact (le_max_left _ _).trans (le_max_left _ _)
   | succ n =>
       rw [xCoeffFull_succ]
@@ -131,7 +137,7 @@ theorem norm_yCoeffFull_le (u : K) (N : ℕ) :
     ‖yCoeffFull u N‖ ≤ seriesBound u * growthBound u ^ N := by
   cases N with
   | zero =>
-      simp only [yCoeffFull_zero, pow_zero, mul_one]
+      simp only [pow_zero, mul_one]
       exact (le_max_right _ _).trans (le_max_left _ _)
   | succ n =>
       rw [yCoeffFull_succ]

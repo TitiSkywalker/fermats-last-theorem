@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SchwartzMap_exists_euclideanSpace_apply_eq_exp_neg_pi_mul_norm_sq
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem gR_bound (n : ℕ) : ∃ (k : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ x,
   obtain ⟨k, C₀, hC₀, hq⟩ := (q_hasTemperateGrowth ι).norm_iteratedFDeriv_le_uniform n
   refine ⟨k * n, (Nat.factorial n : ℝ) * (1 + C₀) ^ n, by positivity, fun x => ?_⟩
   set D : ℝ := (1 + C₀) * (1 + ‖x‖) ^ k with hD
-  have h1x : 1 ≤ (1 + ‖x‖) ^ k := one_le_pow₀ (by simp [norm_nonneg])
+  have h1x : 1 ≤ (1 + ‖x‖) ^ k := one_le_pow₀ (by simp)
   have hD1 : 1 ≤ D := by
     rw [hD]
     nlinarith
@@ -52,7 +58,7 @@ theorem gR_bound (n : ℕ) : ∃ (k : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ x,
   have hgrowth : ∀ i, 1 ≤ i → i ≤ n → ‖iteratedFDeriv ℝ i (q ι) x‖ ≤ D ^ i := by
     intro i hi hin
     calc ‖iteratedFDeriv ℝ i (q ι) x‖ ≤ C₀ * (1 + ‖x‖) ^ k := hq i hin x
-      _ ≤ D := by rw [hD]; nlinarith
+      _ ≤ D := by rw [hD]; linarith
       _ ≤ D ^ i := le_self_pow₀ hD1 (by omega)
   have := norm_iteratedFDeriv_comp_le (g := Real.exp) (f := q ι) Real.contDiff_exp (q_contDiff ι)
     (mod_cast le_top) x hbound hgrowth
@@ -98,7 +104,7 @@ def gauss : 𝓢(EuclideanSpace ℝ ι, ℂ) where
 theorem gauss_apply (x : EuclideanSpace ℝ ι) :
     gauss ι x = ((Real.exp (-(Real.pi * ‖x‖ ^ 2)) : ℝ) : ℂ) := by
   show gC ι x = _
-  simp [gC, gR, q, neg_mul]
+  simp [gC, gR, q]
 
 theorem main : ∃ g : 𝓢(EuclideanSpace ℝ ι, ℂ), ∀ x : EuclideanSpace ℝ ι,
     g x = ((Real.exp (-(Real.pi * ‖x‖ ^ 2)) : ℝ) : ℂ) :=

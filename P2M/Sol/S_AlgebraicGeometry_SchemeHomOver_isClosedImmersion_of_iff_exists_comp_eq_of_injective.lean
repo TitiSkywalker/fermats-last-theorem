@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SchemeHomOver_isClosedImmersion_of_iff_exists_comp_eq_of_injective
 set_option autoImplicit false
 
@@ -41,7 +46,7 @@ theorem solution
       show (y.1 ≫ b ≫ σ.1) ≫ f.1 = y.1 ≫ f.1
       rw [Category.assoc, hef]))
     have := congrArg Subtype.val h01
-    simp only [y₀, y₁] at this
+    simp only [y₁] at this
     show y.1 ≫ b ≫ σ.1 = y.1 ≫ 𝟙 G
     rw [this, Category.comp_id]
   have e_id : b ≫ σ.1 = 𝟙 G := congrArg Subtype.val key

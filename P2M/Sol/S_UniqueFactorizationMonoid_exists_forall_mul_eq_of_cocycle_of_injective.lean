@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_UniqueFactorizationMonoid_exists_forall_mul_eq_of_cocycle_of_injective
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ lemma ν_mul (p : B) {x y : B} (hx : x ≠ 0) (hy : y ≠ 0) :
   simp [ν, normalizedFactors_mul hx hy, Multiset.count_add]
 
 lemma ν_pow (p : B) (x : B) (n : ℕ) : ν p (x ^ n) = n * ν p x := by
-  simp [ν, normalizedFactors_pow, Multiset.count_nsmul]
+  simp [ν, Multiset.count_nsmul]
 
 lemma ν_eq_zero_of_not_mem {p x : B} (h : p ∉ normalizedFactors x) : ν p x = 0 := by
   simp [ν, Multiset.count_eq_zero.mpr h]
@@ -156,7 +162,7 @@ theorem solution
     have hX0' := (hXdvd j' hj').1
     have key : w * X j' * (b j * b i₀) ^ N j = X j * (b j * b j') ^ m * (b j' * b i₀) ^ N j' := by
       apply hφ
-      simp only [map_pow, map_mul]
+      simp only [map_mul]
       rw [← hw, ← hNX j' hj', ← hNX j hj, ← hcocycle j j' i₀ hj hj' hs]
       simp only [map_pow, map_mul]
       ring

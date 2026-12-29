@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_finiteDimensional_adjoin_of_linearDisjoint_of_transcendental
 
 set_option autoImplicit false
@@ -94,7 +100,7 @@ theorem finiteDimensional_adjoin_of_linearIndependent
     have h3 := h2.comp e e.injective
     convert h3 using 1
     ext q
-    simp [Function.comp, Equiv.symm_apply_apply]
+    simp [Function.comp]
   rw [Fintype.linearIndependent_iff] at hLind
   have hrel : ∑ q : s × Fin d, (p q.1).coeff q.2 • algebraMap F₀ F (x ^ (q.2 : ℕ) * (q.1 : F₀)) = 0 := by
     rw [Fintype.sum_prod_type]

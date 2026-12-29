@@ -1,8 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_FramedPolarisedAbelianScheme
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_isPullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FramedPolarisedAbelianScheme_iso_trans
 
 set_option autoImplicit false

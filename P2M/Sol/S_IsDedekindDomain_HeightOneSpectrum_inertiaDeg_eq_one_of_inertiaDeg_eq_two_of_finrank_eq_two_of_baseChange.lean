@@ -1,5 +1,11 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_inertiaDeg_eq_one_of_inertiaDeg_eq_two_of_finrank_eq_two_of_baseChange
 
 set_option autoImplicit false
@@ -68,12 +74,12 @@ theorem mul_self_eq_one (K L K' M : Type) [Field K] [Field L] [Field K'] [Field 
     rw [← AlgEquiv.restrictNormal_commutes (σ * σ) K' k, hK1, AlgEquiv.one_apply]
   have htop := eq_top_of_forall_mem hcomp
     (AlgHom.equalizer ((σ * σ : M ≃ₐ[K] M) : M →ₐ[K] M) (AlgHom.id K M))
-    (fun k => by simpa [AlgHom.mem_equalizer] using hKfix k)
-    (fun y => by simpa [AlgHom.mem_equalizer] using hLfix y)
+    (fun k => by simpa using hKfix k)
+    (fun y => by simpa using hLfix y)
   ext x
   have hx : x ∈ AlgHom.equalizer ((σ * σ : M ≃ₐ[K] M) : M →ₐ[K] M) (AlgHom.id K M) := by
     rw [htop]; trivial
-  simpa [AlgHom.mem_equalizer] using hx
+  simpa using hx
 
 end UQAux
 

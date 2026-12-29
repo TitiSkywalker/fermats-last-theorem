@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_eq_algebraMap_of_hasValue_pair_of_generalPosition
 
 set_option autoImplicit false

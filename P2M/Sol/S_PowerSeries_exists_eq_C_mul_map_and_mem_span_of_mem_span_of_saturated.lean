@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_eq_C_mul_map_and_mem_span_of_mem_span_of_saturated
 
 set_option autoImplicit false
@@ -31,7 +37,7 @@ theorem linearIndependent_comp_ringHom {𝔽 k σ : Type*} [Field 𝔽] [Field k
     set α : Fin r → 𝔽 := fun i => v (Fin.castSucc i) m₀ / w m₀ with hα
     set v' : Fin r → σ → 𝔽 := fun i => v (Fin.castSucc i) - α i • w with hv'
     have hv'm₀ : ∀ i, v' i m₀ = 0 := fun i => by
-      simp only [hv', hα, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [hv', Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
       rw [div_mul_cancel₀ _ hm₀, sub_self]
     have hv'li : LinearIndependent 𝔽 v' := by
       rw [Fintype.linearIndependent_iff]
@@ -58,7 +64,7 @@ theorem linearIndependent_comp_ringHom {𝔽 k σ : Type*} [Field 𝔽] [Field k
         (φ ∘ v' i : σ → k) + φ (α i) • (φ ∘ w : σ → k) := by
       intro i
       funext m
-      simp [hv', map_mul]
+      simp [hv']
     set μ : k := c (Fin.last r) + ∑ i : Fin r, c (Fin.castSucc i) * φ (α i) with hμ
     have hsplit : ∑ i : Fin r, c (Fin.castSucc i) • (φ ∘ v' i : σ → k) + μ • (φ ∘ w : σ → k) = 0 := by
       have h1 : ∑ i, c i • (fun i => (φ ∘ v i : σ → k)) i =
@@ -188,7 +194,7 @@ theorem main
     exact OrderDual.toDual.injective this
   have hmemE : ∀ m (lam : Fin n → ℚ), lam ∈ E m ↔ ∀ j < m, ∑ i, lam i * ((coeff j (p i) : ℤ) : ℚ) = 0 := by
     intro m lam
-    simp only [E, Submodule.mem_iInf, LinearMap.mem_ker, Finset.mem_range]
+    simp only [E, Submodule.mem_iInf, Finset.mem_range]
     rfl
 
   have hwindow : ∀ q ∈ N₁, (∀ j < m₀, coeff j q = 0) → q = 0 := by
@@ -301,7 +307,7 @@ theorem main
       have := linearIndependent_comp_ringHom φ r _ hF
       convert this using 2 with i
       funext j
-      simp [cvec, φ]
+      simp [cvec]
     ·
       haveI : CharP kk 0 := hzero ▸ hℓ
       haveI : CharZero kk := CharP.charP_to_charZero kk
@@ -314,7 +320,7 @@ theorem main
           ext j
           rw [map_sum, map_zero]
           have := congrArg (fun f : ℕ → ℤ => f j) ha
-          simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, cvec,
+          simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, cvec,
             Int.cast_id] at this
           rw [← this]
           exact Finset.sum_congr rfl fun i _ => by rw [map_zsmul, smul_eq_mul]
@@ -338,7 +344,7 @@ theorem main
       have := linearIndependent_comp_ringHom φ r _ hQ
       convert this using 2 with i
       funext j
-      simp [cvec, φ]
+      simp [cvec]
 
   have hexp : ∀ i, (p i).map (Int.castRingHom L) =
       ∑ j, ((b.repr ⟨p i, hpN₁ i⟩ j : ℤ) : L) • (b j : PowerSeries ℤ).map (Int.castRingHom L) := by
@@ -346,7 +352,7 @@ theorem main
     have h1 : (⟨p i, hpN₁ i⟩ : N₁) = ∑ j, b.repr ⟨p i, hpN₁ i⟩ j • b j := (b.sum_repr _).symm
     have h2 : p i = ∑ j, b.repr ⟨p i, hpN₁ i⟩ j • (b j : PowerSeries ℤ) := by
       have := congrArg (fun x : N₁ => (x : PowerSeries ℤ)) h1
-      simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul] at this
+      simp only [AddSubmonoidClass.coe_finsetSum] at this
       exact this
     conv_lhs => rw [h2]
     rw [map_sum]
@@ -382,7 +388,7 @@ theorem main
     rw [inv_mul_le_one₀ (zero_lt_iff.mpr hcv)]
     exact hj₀ j (Finset.mem_univ _)
   set e' : Fin r → A := fun j => ⟨c⁻¹ * e j, he'A j⟩ with he'
-  have he'j₀ : e' j₀ = 1 := Subtype.ext (by simp only [he', hc, OneMemClass.coe_one]; exact inv_mul_cancel₀ hc0)
+  have he'j₀ : e' j₀ = 1 := Subtype.ext (by simp only [he', OneMemClass.coe_one]; exact inv_mul_cancel₀ hc0)
   set u : PowerSeries A := ∑ j, e' j • (b j : PowerSeries ℤ).map (Int.castRingHom A) with hu
   refine ⟨c, u, hc0, ?_, ?_, ?_⟩
   ·
@@ -398,7 +404,7 @@ theorem main
       funext m
       have := congrArg (fun f : PowerSeries kk => coeff m f) h0
       rw [coeff_sum_smul_map, map_zero] at this
-      simpa [Finset.sum_apply] using this
+      simpa using this
     have hall := (Fintype.linearIndependent_iff.mp hind) _ hrel j₀
     rw [he'j₀, map_one] at hall
     exact one_ne_zero hall

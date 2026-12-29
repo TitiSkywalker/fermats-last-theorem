@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDifferentialsModL
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0
-import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_prime
-import Theorems.Thm_ModularCurve_jqModC_mem_intFormRatiosC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDifferentialsModL
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqModC_qExpFunctionFieldC_eq_index_of_gamma1_le_of_le_gamma0
+public import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
+public import Theorems.Thm_ModularCurve_dedekindPsi_mul_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relfinrank_qExpFunctionFieldC_gammaH_gammaH_inf_gamma0_mul_eq_add_one
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
@@ -75,9 +78,9 @@ theorem gammaH_sup_zpowers_neg_one (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ
     CohCarrier.GammaH M H ⊔ Subgroup.zpowers (-1 : SL(2, ℤ)) =
       CohCarrier.GammaH M (H ⊔ Subgroup.zpowers (-1 : (ZMod M)ˣ)) := by
   have hm1 : (-1 : SL(2, ℤ)) ∈ Gamma0 M := by
-    rw [Gamma0_mem]; simp [Matrix.SpecialLinearGroup.coe_neg]
+    rw [Gamma0_mem]; simp
   have hu1 : CohCarrier.gamma0Units M ⟨-1, hm1⟩ = -1 := by
-    ext; simp [CohCarrier.gamma0Units, Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
+    ext; simp [Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
   apply le_antisymm
   · refine sup_le (ModularCurve.GammaH_mono le_sup_left) ?_
     rw [Subgroup.zpowers_le, CohCarrier.mem_GammaH_iff]
@@ -90,7 +93,7 @@ theorem gammaH_sup_zpowers_neg_one (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ
         have := Gamma0_mem.mp hγ0
         rw [Gamma0_mem]; simp [Matrix.SpecialLinearGroup.coe_neg, this]
       have hunits : CohCarrier.gamma0Units M ⟨-γ, hneg0⟩ = -CohCarrier.gamma0Units M ⟨γ, hγ0⟩ := by
-        ext; simp [CohCarrier.gamma0Units, Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
+        ext; simp [Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
       have hnegH : (-γ) ∈ CohCarrier.GammaH M H := CohCarrier.mem_GammaH_iff.mpr ⟨hneg0, by rw [hunits]; exact h⟩
       have e : γ = (-1) * (-γ) := by simp
       rw [e]
@@ -114,7 +117,7 @@ theorem gammaH_inf_gamma0_mul (N ℓ : ℕ) [NeZero N] [NeZero (N * ℓ)] (H' : 
     rw [Subgroup.mem_comap]
     convert hd using 1
     ext
-    simp [CohCarrier.gamma0Units, Gamma0Map, ZMod.unitsMap_def, hcast]
+    simp [Gamma0Map, ZMod.unitsMap_def, hcast]
   · intro h
     obtain ⟨hγ0, hd⟩ := CohCarrier.mem_GammaH_iff.mp h
     rw [Subgroup.mem_comap] at hd
@@ -125,7 +128,7 @@ theorem gammaH_inf_gamma0_mul (N ℓ : ℕ) [NeZero N] [NeZero (N * ℓ)] (H' : 
     refine ⟨CohCarrier.mem_GammaH_iff.mpr ⟨hγ0N, ?_⟩, hγ0⟩
     convert hd using 1
     ext
-    simp [CohCarrier.gamma0Units, Gamma0Map, ZMod.unitsMap_def, hcast]
+    simp [Gamma0Map, ZMod.unitsMap_def, hcast]
 
 theorem index_comap_sup_neg_one (N ℓ : ℕ) [NeZero N] [NeZero (N * ℓ)] (H' : Subgroup (ZMod N)ˣ) :
     (H'.comap (ZMod.unitsMap (dvd_mul_right N ℓ)) ⊔ Subgroup.zpowers (-1 : (ZMod (N * ℓ))ˣ)).index =

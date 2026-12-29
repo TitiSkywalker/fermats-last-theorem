@@ -1,12 +1,15 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_le_trdeg_residueField_comap_of_le_trdeg_residueField
-import Theorems.Thm_ValuationSubring_exists_algebraicIndependent_residue_of_le_trdeg
-import Theorems.Thm_ValuationSubring_eq_zero_of_valuation_eval2_lt_one
-import Theorems.Thm_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
-import Theorems.Thm_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
-import Theorems.Thm_AlgebraicGeometry_topologicalKrullDim_eq_ringKrullDim_of_isAffineOpen_of_isIntegral
-import Theorems.Thm_Algebra_ringKrullDim_eq_toENat_trdeg_of_finiteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_le_trdeg_residueField_comap_of_le_trdeg_residueField
+public import Theorems.Thm_ValuationSubring_exists_algebraicIndependent_residue_of_le_trdeg
+public import Theorems.Thm_ValuationSubring_eq_zero_of_valuation_eval2_lt_one
+public import Theorems.Thm_AlgebraicGeometry_toENat_trdeg_residueField_eq_topologicalKrullDim_closure
+public import Theorems.Thm_AlgebraicGeometry_ringKrullDim_stalk_add_topologicalKrullDim_closure_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_valuationSubring_functionField_of_ringKrullDim_stalk_eq_one
 
 set_option autoImplicit false
@@ -73,7 +76,7 @@ theorem ffHom_comp_algebraMap {V Y : Scheme.{u}} [IsIntegral V] [IsIntegral Y] (
     Y.presheaf.stalkSpecializes (genericPoint_specializes (α.base z)) ≫
       Y.presheaf.stalkSpecializes (specializes_genericPoint_of_denseRange α hdom) ≫ α.stalkMap (genericPoint V) =
       α.stalkMap z ≫ V.presheaf.stalkSpecializes hz from by rw [← Category.assoc, h1, h2])
-  simpa using this
+  exact this
 
 end VRwork
 
@@ -178,7 +181,7 @@ theorem trdeg_residueField_stalk_eq {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ S
     exact_mod_cast h1
   have h3 : Cardinal.toENat (Algebra.trdeg k (IsLocalRing.ResidueField (X.presheaf.stalk z))) = (n - 1 : ℕ) := by
     have hfin : Cardinal.toENat (Algebra.trdeg k (IsLocalRing.ResidueField (X.presheaf.stalk z))) ≠ ⊤ := by
-      intro ht; rw [ht] at h2; exact (ENat.coe_ne_top n) (by simpa using h2.symm)
+      intro ht; rw [ht] at h2; exact (ENat.coe_ne_top n) (h2.symm)
     obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp hfin
     rw [← hm] at h2 ⊢
     have : 1 + m = n := by exact_mod_cast h2
@@ -259,7 +262,7 @@ theorem core {V Y : Scheme.{u}} (k : Type u) [Field k] (fV : V ⟶ Spec (.of k))
       have h1 : IsUnit (φ (σ s)) := hu.map φ
       rw [hφσ] at h1
       have h2 : IsUnit s := (isUnit_map_iff (α.stalkMap z).hom s).mp h1
-      exact hsm (by simpa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] using h2) |> fun h => h
+      exact hsm (by simpa [IsLocalRing.mem_maximalIdeal] using h2) |> fun h => h
     have hs0' : ((σ s : O) : K) ≠ 0 := by
       show algebraMap S K s ≠ 0
       exact fun h => hs0 (IsFractionRing.injective S K (by rw [h, map_zero]))
@@ -404,7 +407,7 @@ theorem solution
       rw [VRglue.ffHom_c (U.ι ≫ fX) fY α hα hdom x]
       exact hkA x
     obtain ⟨g, hg, hgi⟩ := ValuationSubring.exists_algebraicIndependent_residue_of_le_trdeg cK
-      (A.comap (ffHom α hdom).hom) hc (d := nY - 1) (by exact hTR)
+      (A.comap (ffHom α hdom).hom) hc (d := nY - 1) (hTR)
     refine ⟨nY - 1, ?_, g, hg, fun Q hQ => ValuationSubring.eq_zero_of_valuation_eval2_lt_one cK _ hc g hg hgi Q hQ⟩
     rw [hdimY]; congr 1; exact_mod_cast Nat.sub_add_cancel hnY1
   refine ⟨O, hO, ℓ₀, hℓ₀, d, hd, g, hg, hind, φ ≫ e.inv, ?_, ?_⟩

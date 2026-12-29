@@ -1,12 +1,15 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.NumberTheory.RamificationInertia.Inertia
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.Data.Nat.Factorization.Basic
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_exists_prime_and_asIdeal_eq_span_ringOfIntegers_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_natCast_factorization_natAbs_discr_eq_finsum_inertiaDeg_mul_addCharLevel_psiLocal
 
 set_option autoImplicit false
@@ -109,7 +112,7 @@ theorem solution
     · exact Finset.prod_congr rfl fun w _ => rfl
     · intro w hw
       rw [Function.mem_mulSupport] at hw
-      simp only [hU, Finset.coe_union, Set.mem_union, Set.Finite.coe_toFinset, Set.mem_setOf_eq]
+      simp only [hU, Finset.coe_union, Set.Finite.coe_toFinset, Set.mem_setOf_eq]
       left
       intro h0
       apply hw

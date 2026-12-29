@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasHeight_hasKernelOfDegree_act_pow
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_hasKernelOfDegree_frobSeries
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_comp
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_eq_of_pow_of_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalFunctorG
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasHeight_hasKernelOfDegree_act_pow
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_HasKernelOfDegree_eq_of_pow_of_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_two_mul_eq_four_mul_sub_of_map_eq_pow_smul_inv_of_hasKernelOfDegree
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -83,7 +86,7 @@ theorem solution
     have hser : (Φ.act ((r : Zp2 r) ^ n)).comp (e : MvFormalGroup.End Φ.F).toPowerSeries =
         fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) B₀) := by
       have h1 := congrArg (fun z : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd}) => (z : MvFormalGroup.End Φ.F).toPowerSeries) he
-      simp only [Subring.coe_mul, Subring.coe_one, MvFormalGroup.End.toPowerSeries_mul, MvFormalGroup.End.toPowerSeries_one] at h1
+      simp only [Subring.coe_one, MvFormalGroup.End.toPowerSeries_mul, MvFormalGroup.End.toPowerSeries_one] at h1
       rw [← hnat n]
       exact h1
     have hcomp : FormalODModule.HasKernelOfDegree ((Φ.act ((r : Zp2 r) ^ n)).comp (e : MvFormalGroup.End Φ.F).toPowerSeries)

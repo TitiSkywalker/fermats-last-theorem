@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinSeries_ramanujan_system_qExpansion_int
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem PolyGrowth.summable_norm_mul {a : ℕ → ℂ} (ha : PolyGrowth a) {r : 
 
 theorem PolyGrowth.summable_norm {a : ℕ → ℂ} (ha : PolyGrowth a) (τ : ℍ) :
     Summable fun n => ‖a n * 𝕢₁ τ ^ n‖ := by
-  simpa [norm_mul, norm_pow] using
+  simpa [norm_pow] using
     ha.summable_norm_mul (norm_qParam_one_pos τ) (norm_qParam_one_lt_one τ)
 
 theorem PolyGrowth.summable {a : ℕ → ℂ} (ha : PolyGrowth a) (τ : ℍ) :
@@ -154,7 +160,7 @@ theorem IsQS.eq_zero {c : ℕ → ℂ} (h : ∀ τ : ℍ, HasSum (fun n => c n *
   rw [cuspFunction_one_zero] at H
   have hp := H.hasFPowerSeriesAt.eq_zero
   have := congrArg (fun p : FormalMultilinearSeries ℂ ℂ ℂ => p.coeff n) hp
-  simpa [FormalMultilinearSeries.coeff_ofScalars, FormalMultilinearSeries.coeff_eq_zero.mpr
+  simpa [FormalMultilinearSeries.coeff_eq_zero.mpr
     (FormalMultilinearSeries.zero_apply (𝕜 := ℂ) (E := ℂ) (F := ℂ) n)] using this
 
 theorem IsQS.unique {c : ℕ → ℂ} {f : ℍ → ℂ} (hf : IsQS c f) (h0 : ∀ τ, f τ = 0) (n : ℕ) :
@@ -229,7 +235,7 @@ open Derivative
 
 theorem det_coe_SL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
   have := Matrix.SpecialLinearGroup.det_coe (γ.map (Int.castRingHom ℝ))
-  simpa using this
+  exact this
 
 theorem denom_SL (γ : SL(2, ℤ)) (z : ℂ) :
     denom (γ : GL (Fin 2) ℝ) z = ((γ 1 0 : ℤ) : ℂ) * z + ((γ 1 1 : ℤ) : ℂ) := by
@@ -283,7 +289,7 @@ theorem D_apply_smul {F : ℍ → ℂ} (hF : MDiff F) (k : ℤ) (γ : SL(2, ℤ)
     rw [zpow_add₀ hden]; norm_cast
   have hk : denom (γ : GL (Fin 2) ℝ) τ ^ k ≠ 0 := zpow_ne_zero k hden
   rw [e1, e2, zpow_neg]
-  simp only [ofComplex_apply, Function.comp_def]
+  simp only [ofComplex_apply]
   field_simp
   ring
 
@@ -354,7 +360,7 @@ theorem D_E2_slash (γ : SL(2, ℤ)) (τ : ℍ) :
   have h3 := h1.sub ((hasDerivAt_D2 γ τ).const_mul (1 / (2 * riemannZeta 2)))
   have hfun : ((E2 - (1 / (2 * riemannZeta 2)) • D2 γ) ∘ ofComplex) =
       (E2 ∘ ofComplex) - fun z => (1 / (2 * riemannZeta 2)) * (D2 γ ∘ ofComplex) z := by
-    funext z; simp [smul_eq_mul]
+    funext z; simp
   simp only [normalizedDerivOfComplex]
   rw [hfun, h3.deriv]
   field_simp
@@ -380,11 +386,11 @@ def C8 : ℍ → ℂ :=
   (2 : ℂ) • D ⇑ModularForm.E₆ - E2 * ⇑ModularForm.E₆ + ⇑ModularForm.E₄ * ⇑ModularForm.E₄
 
 theorem A4_apply (τ : ℍ) : A4 τ = 12 * D E2 τ - E2 τ * E2 τ + ModularForm.E₄ τ := by
-  simp [A4, smul_eq_mul]
+  simp [A4]
 
 theorem B6_apply (τ : ℍ) :
     B6 τ = 3 * D ⇑ModularForm.E₄ τ - E2 τ * ModularForm.E₄ τ + ModularForm.E₆ τ := by
-  simp [B6, smul_eq_mul]
+  simp [B6]
 
 theorem C8_apply (τ : ℍ) : C8 τ =
     2 * D ⇑ModularForm.E₆ τ - E2 τ * ModularForm.E₆ τ + ModularForm.E₄ τ * ModularForm.E₄ τ := by
@@ -524,7 +530,7 @@ theorem coeff_eq_zero_of_covariant (k : ℕ) (hk : (k : ℤ) < 12) {a : ℕ → 
     rank_zero_iff_forall_zero.mp (CuspForm.rank_eq_zero_of_weight_lt_twelve hk) _
   have hf0 : ∀ τ, f τ = 0 := fun τ => by
     have := congrArg (fun G : CuspForm 𝒮ℒ (k : ℤ) => G τ) hG
-    simpa [ModularForm.toCuspForm_apply, hFdef, mkLevelOne_apply] using this
+    simpa [ModularForm.toCuspForm_apply, hFdef] using this
   exact hf.unique hf0 n
 
 def cauchy (a b : ℕ → ℂ) (n : ℕ) : ℂ := ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, a p.1 * b p.2

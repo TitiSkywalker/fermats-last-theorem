@@ -1,15 +1,18 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_ModularCurve_PeriodLattice
-import Theorems.Thm_ModularCurve_JZero_exists_tateModule_pairing_rep_eq_cyclotomicCharacter_mul
-import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
-import Theorems.Thm_ModularCurve_tateModule_eq_zero_of_forall_frobenius_smul_smul_eq
-import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
-import Theorems.Thm_ModularCurve_natCard_torsion_jZero_eq_pow_finrank_periodLattice
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_ModularCurve_PeriodLattice
+public import Theorems.Thm_ModularCurve_JZero_exists_tateModule_pairing_rep_eq_cyclotomicCharacter_mul
+public import Theorems.Thm_ValuationSubring_cycloChar_eq_unitOfCoprime_of_isFrobeniusAt
+public import Theorems.Thm_ModularCurve_tateModule_eq_zero_of_forall_frobenius_smul_smul_eq
+public import Theorems.Thm_TateModule_nonempty_basis_of_card_torsionBy
+public import Theorems.Thm_ModularCurve_natCard_torsion_jZero_eq_pow_finrank_periodLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_tateModule_eq_zero_of_forall_frobenius_smul_eq_mul_smul
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.CellDissection.fintypeV
 attribute [-instance] AlgebraicCurve.CellDissection.fintypeC AlgebraicCurve.CellDissection.fintypeE AlgebraicCurve.CellDissection.decEqV AlgebraicCurve.CellDissection.decEqC AlgebraicCurve.CellDissection.decEqE ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient
@@ -86,7 +89,7 @@ private theorem exists_ne_zero_forall_exists_apply_eq_smul_of_injective (f : T �
   let M := LinearMap.toMatrix b b f
   have hM : ∀ t : T, M.mulVec (b.equivFun t) = b.equivFun (f t) := by
     intro t
-    simp only [M, b.equivFun_apply]
+    simp only [M]
     exact LinearMap.toMatrix_mulVec_repr b b f t
   refine ⟨M.det, ?_, ?_⟩
   · intro hdet
@@ -234,7 +237,7 @@ theorem solution
     have hc : ((ε : ℤ_[q]) * p) = ((ε * p : ℤ) : ℤ_[q]) := by simp only [Int.cast_mul, Int.cast_natCast]
     rw [hc, Int.cast_smul_eq_zsmul ℤ_[q] (ε * p) x]
     refine Subtype.ext (funext fun n => ?_)
-    simp only [FrobeniusEigenvalueTateModule.rep_galois_apply, FrobeniusEigenvalueTateModule.coe_zsmul_apply]
+    simp only [FrobeniusEigenvalueTateModule.coe_zsmul_apply]
     exact hx n
   obtain ⟨y, hy0, hy⟩ :=
     FrobeniusEigenvalueTateModule.exists_ne_zero_apply_eq_smul_of_apply_eq_mul_smul B
@@ -245,7 +248,7 @@ theorem solution
   refine hy0 (FrobeniusEigenvalueTateModule.w_frobenius_sq N₀ hpN₀ A hA σ hσ hqp y fun n => ?_)
   have hn : σ • (y : ℕ → JZero N₀) n = ε • (y : ℕ → JZero N₀) n := by
     have h := congrArg (fun v : _root_.TateModule q (JZero N₀) => (v : ℕ → JZero N₀) n) hy
-    simp only [FrobeniusEigenvalueTateModule.rep_galois_apply, FrobeniusEigenvalueTateModule.coe_zsmul_apply] at h
+    simp only [FrobeniusEigenvalueTateModule.coe_zsmul_apply] at h
     exact h
   have hεε' : ε * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
   rw [hn, FrobeniusEigenvalueTateModule.smul_zsmul_comm N₀ σ ε, hn, ← mul_smul, hεε', one_smul]

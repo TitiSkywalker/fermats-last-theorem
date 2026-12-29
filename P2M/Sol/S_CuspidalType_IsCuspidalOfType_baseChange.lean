@@ -1,10 +1,15 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.LinearAlgebra.Charpoly.BaseChange
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_IsCuspidalOfType_baseChange
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ private theorem charpoly_ind_map {q : ℕ} [Fact q.Prime] (K : Type*) [Field K] 
     ← LinearMap.charpoly_toMatrix (ind q K g) Finsupp.basisSingleOne, ← Matrix.charpoly_map]
   congr 1
   ext i j
-  simp [LinearMap.toMatrix_apply, Representation.ofMulActionFinsupp_single, Finsupp.single_apply]
+  simp [LinearMap.toMatrix_apply, Finsupp.single_apply]
 
 private theorem eq_zero_of_forall_baseChange_eq_zero {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
     {ι : Type*} [Fintype ι] (f : ι → Module.End K V) (hf : ∀ v : V, (∀ t, f t v = 0) → v = 0) (K' : Type*) [Field K']
@@ -81,4 +86,4 @@ theorem solution
     rw [hρ', LinearMap.charpoly_baseChange, charpoly_ind_map K K', ← h.torus_charpoly α, Polynomial.map_mul,
       Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C,
       Polynomial.map_C]
-    simp [Units.coe_map, MonoidHom.coe_coe]
+    simp [MonoidHom.coe_coe]

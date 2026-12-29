@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_comp_of_avg_descent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
 
 open scoped TensorProduct
@@ -221,7 +226,7 @@ theorem exists_smul_eq_one_tmul_of_forall_fixing {G : Type} [AddCommGroup G]
     simp only [map_finsuppSum, Finsupp.sum_apply] at hrepr
 
     rw [Finsupp.sum_eq_single i (fun j c hji => by
-        simp [Module.Basis.repr_self, hji]) (by simp)] at hrepr
+        simp [hji]) (by simp)] at hrepr
     simpa [Module.Basis.repr_self] using hrepr
 
   have hfrac : ∀ i : ι, ∃ a r : ↥O, r ≠ 0 ∧
@@ -315,7 +320,7 @@ lemma rTensor_fixingLinearMap_lTrans (σ : Qb ≃ₐ[ℚ] Qb) (hσ : ∀ a ∈ O
   simp only [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
   set 𝓡 := Coalgebra.Repr.arbitrary (↥O) g
   rw [← 𝓡.eq]
-  simp only [map_sum, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, LinearMap.rTensor_tmul]
+  simp only [map_sum, AlgHom.id_apply, LinearMap.rTensor_tmul]
   rfl
 
 end Glue
@@ -476,7 +481,7 @@ theorem solution
         have hJ : ((e (toConv k) : ↥M) : J)
             + ((e (toConv (k.comp (antipodeAlgHom ↥O G))) : ↥M) : J) = 0 := by
           have := congrArg (fun m : ↥M => (m : J)) hsum
-          simp only [AddSubgroup.coe_add, AddSubgroup.coe_zero] at this
+          simp only [AddSubgroup.coe_zero] at this
           exact this.symm
         exact eq_neg_of_add_eq_zero_right hJ
       rw [heq]

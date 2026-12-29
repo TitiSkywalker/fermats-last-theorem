@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Theorems.Thm_NeronModelInfra_exists_opens_forall_range_subset_of_comp_translation_eq_of_etale
-import Theorems.Thm_NeronModelInfra_isOpenImmersion_lift_and_forall_comp_eq_of_homOfLE_comp_eq_of_forall_dense_preimage_fibre
-import Theorems.Thm_AlgebraicGeometry_Smooth_exists_finite_etale_dvr_specMap_comp_eq_apply_closedPoint_mem_of_henselianLocalRing
-import Theorems.Thm_HenselianLocalRing_of_moduleFinite_of_isLocalRing
-import Theorems.Thm_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Theorems.Thm_NeronModelInfra_exists_opens_forall_range_subset_of_comp_translation_eq_of_etale
+public import Theorems.Thm_NeronModelInfra_isOpenImmersion_lift_and_forall_comp_eq_of_homOfLE_comp_eq_of_forall_dense_preimage_fibre
+public import Theorems.Thm_AlgebraicGeometry_Smooth_exists_finite_etale_dvr_specMap_comp_eq_apply_closedPoint_mem_of_henselianLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_opens_forall_mem_of_mem_range_of_forall_exists_translation_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -403,7 +406,7 @@ theorem exists_datum (t : C.P)
   have hxK : xK ≫ C.y = cK := by simp only [xK, cK, c₁, Category.assoc, pullback.condition]
   have hv₁c : v₁ ≫ y1 C.y C.R' = c₁ := by simp only [v₁, c₁, x₁, Category.assoc]; rw [pullback.condition]
   have hvK : vK ≫ C.y = cK := by
-    simp only [vK, cK, Category.assoc, pullback.condition]; rw [reassoc_of% hv₁c]
+    simp only [vK, Category.assoc, pullback.condition]; rw [reassoc_of% hv₁c]
   have hxK' : xK = Spec.map ((fst' ≫ p1 C.y C.R').residueFieldMap t) ≫ C.Y.fromSpecResidueField ((fst' ≫ p1 C.y C.R') t) := by
     rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]; simp only [xK, x₁, pt, Category.assoc]
   have hvK' : vK = Spec.map ((snd' ≫ p1 C.y C.R').residueFieldMap t) ≫ C.Y.fromSpecResidueField ((snd' ≫ p1 C.y C.R') t) := by
@@ -559,17 +562,17 @@ theorem exists_datum (t : C.P)
           simp only [w₁, Category.assoc, hPhi₁]
       _ = zL ≫ pullback.fst C.y cK := by rw [reassoc_of% hβΦ, reassoc_of% ha₁']; simp only [lam, lamSnd_fst]
       _ = lR ≫ a := by
-          simp only [zL, lR, a, Category.assoc, ← hκ₁p]
+          simp only [zL, lR, Category.assoc, ← hκ₁p]
           rw [reassoc_of% hMcond]
   ·
     rw [reassoc_of% hw₂]
     simp only [μK, w₁, Category.assoc, lamv, lamSnd_fst, hν₁]
   ·
-    calc s ≫ fst' ≫ p1 C.y C.R' = lL ≫ xK := by simp only [s, lL, xK, x₁, Category.assoc]
+    calc s ≫ fst' ≫ p1 C.y C.R' = lL ≫ xK := by simp only [s, xK, x₁, Category.assoc]
       _ = zL ≫ lam ≫ pullback.snd C.y C.y := by simp only [lL, lam, lamSnd_snd, Category.assoc]
       _ = w₁ ≫ C.m.1 := by rw [← reassoc_of% ha₁', ← reassoc_of% hβΦ, hPhi₂]; simp only [w₁, Category.assoc]
   ·
-    calc s ≫ snd' ≫ p1 C.y C.R' = lL ≫ vK := by simp only [s, lL, vK, v₁, Category.assoc]
+    calc s ≫ snd' ≫ p1 C.y C.R' = lL ≫ vK := by simp only [s, vK, v₁, Category.assoc]
       _ = w₂ ≫ C.U.ι ≫ pullback.snd C.y C.y := by
           rw [reassoc_of% hw₂]
           simp only [μK, lL, Category.assoc, lamv, lamSnd_snd, reassoc_of% hν₂, reassoc_of% ha₁']

@@ -1,14 +1,17 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import P2M.Util
+public import P2M.Util
+import all Mathlib.NumberTheory.NumberField.Completion.LiesOverInstances
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sum_mult_mul_log_one_add_norm_archEval_archIdent_smul_inv_eq_and_sum_mult_eq_finrank_mul
 
 set_option autoImplicit false
@@ -88,8 +91,7 @@ theorem sum_mult_eq (w : InfinitePlace K) :
   have hset : Finset.univ.filter (fun w' : NumberField.InfinitePlace L => w'.comap (algebraMap K L) = w) =
       (NumberField.InfinitePlace.placesOver L w).toFinset := by
     ext w'
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_toFinset, NumberField.InfinitePlace.placesOver,
-      Set.mem_setOf_eq]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_toFinset, Set.mem_setOf_eq]
     exact ⟨fun h => M4aHerbrand.ArchSemilocal.liesOver_of_comap_eq h, fun h => @NumberField.InfinitePlace.LiesOver.comap_eq _ _ _ _ _ w' w h⟩
   rw [hset, ← sum_inertiaDeg_eq_finrank K L w, Finset.sum_mul]
   refine Finset.sum_congr rfl fun w' hw' => ?_

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PadicComplex_TateTrace
-import Definitions.Def_PadicAlgCl_CyclotomicTower
-import Theorems.Thm_PadicComplex_exists_isTateTrace_of_norm_sum_pow_apply_le
-import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
-import Theorems.Thm_PadicAlgCl_norm_sum_pow_apply_le_of_mem_cyclotomicTower
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicComplex_TateTrace
+public import Definitions.Def_PadicAlgCl_CyclotomicTower
+public import Theorems.Thm_PadicComplex_exists_isTateTrace_of_norm_sum_pow_apply_le
+public import Theorems.Thm_PadicAlgCl_finrank_cyclotomicTower_and_pow_mem_fixingSubgroup
+public import Theorems.Thm_PadicAlgCl_norm_sum_pow_apply_le_of_mem_cyclotomicTower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicComplex_exists_isTateTrace_cyclotomicTower
 
 set_option autoImplicit false

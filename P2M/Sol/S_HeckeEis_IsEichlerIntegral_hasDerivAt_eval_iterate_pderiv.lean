@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_IsEichlerIntegral_hasDerivAt_eval_iterate_pderiv
 
 set_option autoImplicit false
@@ -66,7 +72,7 @@ theorem coeff_iterate_pderiv_one (P : MvPolynomial (Fin 2) K) (j : ℕ) (d : Fin
 theorem isHomogeneous_iterate_pderiv {σ : Type*} {P : MvPolynomial σ K} {n : ℕ} (i : σ) (hP : P.IsHomogeneous n) (j : ℕ) :
     ((pderiv i)^[j] P).IsHomogeneous (n - j) := by
   induction j with
-  | zero => simpa using hP
+  | zero => exact hP
   | succ j ih =>
     rw [Function.iterate_succ_apply']
     simpa [Nat.sub_sub] using ih.pderiv
@@ -85,8 +91,8 @@ theorem iterate_pderiv_one_eq_zero_of_lt {n : ℕ} {P : MvPolynomial (Fin 2) K} 
 
 abbrev ex (n m : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 (n - m) + Finsupp.single 1 m
 
-@[scoped simp] theorem ex_zero (n m : ℕ) : ex n m 0 = n - m := by simp [ex, Finsupp.single_apply]
-@[scoped simp] theorem ex_one (n m : ℕ) : ex n m 1 = m := by simp [ex, Finsupp.single_apply]
+@[scoped simp] theorem ex_zero (n m : ℕ) : ex n m 0 = n - m := by simp [Finsupp.single_apply]
+@[scoped simp] theorem ex_one (n m : ℕ) : ex n m 1 = m := by simp [Finsupp.single_apply]
 
 theorem eq_ex_of_degree {m : ℕ} {d : Fin 2 →₀ ℕ} (hd : d.degree = m) : d = ex m (d 1) := by
   rw [Finsupp.degree_eq_sum, Fin.sum_univ_two] at hd
@@ -134,8 +140,8 @@ theorem eval_iterate_pderiv_eq_sum {n : ℕ} {P : MvPolynomial (Fin 2) K} (hP : 
     have hex : ex (n - i) k + Finsupp.single 1 i = ex n (k + i) := by
       ext t
       fin_cases t
-      · simp [ex, Finsupp.single_apply]; omega
-      · simp [ex, Finsupp.single_apply]
+      · simp [Finsupp.single_apply]; omega
+      · simp [Finsupp.single_apply]
     rw [hex]
   · rw [iterate_pderiv_one_eq_zero_of_lt hP hi, map_zero, show n + 1 - i = 0 by omega, Finset.range_zero,
       Finset.sum_empty]
@@ -158,12 +164,12 @@ theorem coeff_ex_linePow (n m : ℕ) (hm : m ≤ n) (t : K) :
     by_cases hk' : k = n - m
     · subst hk'
       rw [if_pos, if_pos rfl, Nat.choose_symm hm, mul_comm]
-      ext i; fin_cases i <;> simp [ex] <;> omega
+      ext i; fin_cases i <;> simp <;> omega
     · rw [if_neg, if_neg hk']
       intro h
       apply hk'
       have := congrArg (fun f => f 0) h
-      simp [ex, Finsupp.single_apply] at this
+      simp [Finsupp.single_apply] at this
       omega
   rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq' (Finset.range (n + 1)) (n - m),
     if_pos (Finset.mem_range.mpr (by omega))]

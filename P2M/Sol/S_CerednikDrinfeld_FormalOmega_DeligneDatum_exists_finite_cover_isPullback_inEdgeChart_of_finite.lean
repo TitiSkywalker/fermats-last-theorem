@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_isPullback_inEdgeChart_of_isLocalRing
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_isPullback_inEdgeChart_of_isLocalRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_finite_cover_isPullback_inEdgeChart_of_finite
 
 set_option autoImplicit false
@@ -67,10 +72,10 @@ theorem isOpen_setOf_not_mem_sup {V : Type} [AddCommGroup V] [Module B V] (N : S
       have := Submodule.mem_map_of_mem (f := φ) ht'
       rw [Submodule.map_smul''] at this
       have : φ (N.mkQ t) ∈ (𝔮.asIdeal • ⊤ : Submodule B B) := Submodule.smul_mono le_rfl le_top this
-      simpa [Ideal.mul_top] using this
+      simpa using this
   have : {𝔮 : PrimeSpectrum B | x ∉ N ⊔ (𝔮.asIdeal • ⊤ : Submodule B V)} =
       ⋃ φ : (V ⧸ N) →ₗ[B] B, (PrimeSpectrum.basicOpen (φ (N.mkQ x)) : Set (PrimeSpectrum B)) := by
-    ext 𝔮; simp only [Set.mem_setOf_eq, Set.mem_iUnion, key]; rfl
+    ext 𝔮; simp only [Set.mem_iUnion, key]; rfl
   rw [this]
   exact isOpen_iUnion fun φ => (PrimeSpectrum.basicOpen _).isOpen
 
@@ -131,7 +136,7 @@ theorem isOpen_setOf_forall_not_mem [Finite (𝒪 ⧸ Ideal.span {π})] (hB : Is
         {𝔮 : PrimeSpectrum B | ∀ hc : c ∈ ((Ideal.span {π} : Ideal 𝒪) • ⊤ : Submodule 𝒪 ↥L.1).mkQ '' T,
           (1 : B) ⊗ₜ[𝒪] (rep c hc) ∉ N ⊔ (𝔮.asIdeal • ⊤ : Submodule B (latticeBaseChange 𝒪 K B L))} := by
     ext 𝔮
-    simp only [Set.mem_setOf_eq, Set.mem_iInter]
+    simp only [Set.mem_iInter]
     constructor
     · intro h c hc hc'; exact h _ (hrepT c hc')
     · intro h v hv
@@ -157,13 +162,13 @@ theorem isOpen_setOf_edgeNondegAt [Finite (𝒪 ⧸ Ideal.span {π})] (hB : IsNi
         {𝔮 : PrimeSpectrum B | ∀ v' ∈ {v' : ↥M'.1 | ¬ ∃ w : ↥M.1, (v' : Fin 2 → K) = (algebraMap 𝒪 K π) • (w : Fin 2 → K)},
             (1 : B) ⊗ₜ[𝒪] v' ∉ D.line M' ⊔ (𝔮.asIdeal • ⊤ : Submodule B (latticeBaseChange 𝒪 K B M'))} := by
       ext 𝔮
-      simp only [Set.mem_setOf_eq, Set.mem_inter_iff, DeligneDatum.EdgeNondegAt]
+      simp only [Set.mem_inter_iff, DeligneDatum.EdgeNondegAt]
       exact ⟨fun h => ⟨h.2.2.1, h.2.2.2⟩, fun h => ⟨hc.1, hc.2, h.1, h.2⟩⟩
     rw [heq]
     exact (isOpen_setOf_forall_not_mem π hB M (D.line M) _).inter (isOpen_setOf_forall_not_mem π hB M' (D.line M') _)
   · have heq : {𝔮 : PrimeSpectrum B | D.EdgeNondegAt π 𝔮.asIdeal M' M} = ∅ := by
       ext 𝔮
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, DeligneDatum.EdgeNondegAt]
+      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
       exact fun h => hc ⟨h.1, h.2.1⟩
     rw [heq]; exact isOpen_empty
 

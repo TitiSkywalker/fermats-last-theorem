@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
 
 open AlgebraicCurve
@@ -81,7 +87,7 @@ theorem finite_residueField (w : Place K F') :
       fun i : s => (residue w.toValuationSubring (x i) : w.ResidueField) := by
     simpa only [hx] using hs
   have := linearIndependent_lift (F := F) w x hs'
-  simpa [Fintype.card_coe] using this.fintype_card_le_finrank
+  simpa using this.fintype_card_le_finrank
 
 end S09G2
 

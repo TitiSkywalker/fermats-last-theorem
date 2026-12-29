@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_X0MqResolvedTable
-import Definitions.Def_AlgebraicCurve_RelCartier
-import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_X0MqResolvedTable
+public import Definitions.Def_AlgebraicCurve_RelCartier
+public import Definitions.Def_ModularCurve_DRResolvedModelPackageLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000

@@ -1,18 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_FormalGroup_evalSeries_nthSeries
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_FormalGroup_evalSeries_map_algebraMap_eq_subst
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_FormalGroup_evalSeries_nthSeries
+public import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
+public import Theorems.Thm_FormalGroup_evalSeries_map_algebraMap_eq_subst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_linCombAdic_map_X_eq_nthSeries
 
 set_option autoImplicit false
@@ -120,8 +118,8 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hbX.symm
-    · simpa using hb0.symm
+    · exact hbX.symm
+    · exact hb0.symm
   · have ha : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R₀) :=
       MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => by
         fin_cases s
@@ -132,8 +130,8 @@ theorem eval₂_pair_zero (F : FormalGroup R₀) (x : A) (hx : x ∈ I) :
     refine Eq.trans ?_ key.symm
     congr 1
     funext s; fin_cases s
-    · simpa using hb0.symm
-    · simpa using hbX.symm
+    · exact hb0.symm
+    · exact hbX.symm
 
 end Values
 

@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHHeckeOperator
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Divisor_isPrincipal_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Divisor_exists_torsion_descent_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHHeckeOperator
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Divisor_isPrincipal_of_constantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Divisor_exists_torsion_descent_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_injective_heckeEquivariant_addMonoidHom_jH_pic0_complex
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd
@@ -52,7 +55,7 @@ theorem T_mem_inf (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ : ℕ) :
     ModularGroup.T ∈ CohCarrier.GammaH M H ⊓ CongruenceSubgroup.Gamma0 (M * ℓ) := by
   refine Subgroup.mem_inf.mpr ⟨translation_mem_GammaH M H, ?_⟩
   rw [CongruenceSubgroup.Gamma0_mem]
-  simp [ModularGroup.T]
+  simp
 
 scoped instance fact_hfg_xH (L : Type*) [Field L] [Algebra ℚ L] (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     Fact (HFG L (xHFunctionField M H)) :=
@@ -209,7 +212,7 @@ theorem exists_ord_eq_one : ∃ f : F, v.ord f = 1 := by
 
 theorem degree_eq_sum [IsAlgClosed K] [IsCurveOver K F] (D : Divisor K F) :
     Divisor.degree D = D.sum fun _ n => n := by
-  simp only [Divisor.degree, Finsupp.liftAddHom_apply, IsCurveOver.deg_eq_one_of_isAlgClosed, Nat.cast_one]
+  simp only [Divisor.degree, Finsupp.liftAddHom_apply, IsCurveOver.deg_eq_one_of_isAlgClosed]
   refine Finsupp.sum_congr fun v _ => ?_
   simp
 
@@ -423,7 +426,7 @@ theorem iota_smul (g : SemilinearAut Qb (FQ F₀)) (g' : SemilinearAut ℂ (FC F
   obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
   rw [SemilinearAut.pic0_smul_mk, iota_mk, iota_mk, SemilinearAut.pic0_smul_mk]
   refine congrArg Pic0.mk (Subtype.ext ?_)
-  simp only [coe_conormDegZero, SemilinearAut.coe_degZeroSMulHom]
+  simp only [coe_conormDegZero]
   exact conorm_smul F₀ g g' hc D
 
 theorem exists_algEquiv_extend_of_constantFieldExtension (K F K' F' : Type*)
@@ -455,7 +458,7 @@ theorem exists_algEquiv_extend_of_constantFieldExtension (K F K' F' : Type*)
     have hcomp : (μ.toLinearMap : K' ⊗[K] F → F') ∘ (B : _ → K' ⊗[K] F) =
         fun i => algebraMap F F' (bF i) := by
       funext i
-      simp [B, Algebra.TensorProduct.basis_apply, hμ_tmul]
+      simp [B, hμ_tmul]
     have hz' : Finsupp.linearCombination K' (fun i => algebraMap F F' (bF i)) (B.repr z) = 0 := by
       rw [← hcomp, ← Finsupp.apply_linearCombination, B.linearCombination_repr]
       exact hz
@@ -479,7 +482,7 @@ theorem exists_algEquiv_extend_of_constantFieldExtension (K F K' F' : Type*)
 
   let θ : K' ⊗[K] F ≃ₐ[K'] K' ⊗[K] F := Algebra.TensorProduct.congr (AlgEquiv.refl : K' ≃ₐ[K'] K') σ
   have hθ : ∀ (a : K') (y : F), θ (a ⊗ₜ y) = a ⊗ₜ σ y := fun a y => by
-    simp [θ, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+    simp [θ, Algebra.TensorProduct.congr_apply]
   let ΦS : S ≃+* S := (e.symm.toRingEquiv.trans θ.toRingEquiv).trans e.toRingEquiv
   have hΦS : ∀ z, ΦS (e z) = e (θ z) := fun z => by simp [ΦS]
   let Φ : F' ≃+* F' := IsFractionRing.ringEquivOfRingEquiv ΦS
@@ -607,7 +610,7 @@ theorem conorm_heckeDivHBar (h0 : HeckeBetaHDefined M H ℓ)
       Finset.sum_map, Function.Embedding.coeFn_mk,
       ramificationIndexAlong_liftPlace _ _ hβQ hβC (phi_heckeBetaHBar M H ℓ h0),
       restrictAlong_liftPlace _ _ hαQ hαC (phi_heckeAlphaHBar M H ℓ),
-      inertiaDegAlong_eq_one, Nat.cast_one, mul_one]
+      inertiaDegAlong_eq_one, mul_one]
 
 theorem iota_heckeOperatorHAlong (hQ : HeckeInputsHAlong Qb M H ℓ) (hC : HeckeInputsHAlong ℂ M H ℓ)
     (x : Pic0 Qb (FQ (xHFunctionField M H))) :
@@ -620,7 +623,7 @@ theorem iota_heckeOperatorHAlong (hQ : HeckeInputsHAlong Qb M H ℓ) (hC : Hecke
   change Pic0.mk (conormDegZero _ (Pic0.degZeroCorrespondence _ _ hβQ hαQ hFIQ D)) =
     Pic0.mk (Pic0.degZeroCorrespondence _ _ hβC hαC hFIC (conormDegZero _ D))
   refine congrArg Pic0.mk (Subtype.ext ?_)
-  simp only [coe_conormDegZero, Pic0.coe_degZeroCorrespondence]
+  simp only [coe_conormDegZero]
   exact conorm_heckeDivHBar M H ℓ h0 hαQ hβQ hαC hβC D
 
 end HeckeLevel

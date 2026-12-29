@@ -1,12 +1,15 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Mathlib.LinearAlgebra.Projectivization.Action
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_CohCarrier_gammaH_inf_gamma0_mul_eq_gammaH_comap_unitsMap
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
+public import Theorems.Thm_CohCarrier_gammaH_inf_gamma0_mul_eq_gammaH_comap_unitsMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_exists_shapiro_ind_ker_unitsMap_bijective_and_exists_smul_eq_self_and_forall_cocycles_apply_eq_apply
 
 set_option autoImplicit false
@@ -89,7 +92,7 @@ private theorem red_det (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     ((γ 0 0 : ℤ) : ZMod q) * ((γ 1 1 : ℤ) : ZMod q) - ((γ 0 1 : ℤ) : ZMod q) * ((γ 1 0 : ℤ) : ZMod q) = 1 := by
   have h := (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q)) γ).prop
   rw [Matrix.det_fin_two] at h
-  simpa using h
+  exact h
 
 private theorem red_smul_x0_of_lower_left (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (hc : ((γ 1 0 : ℤ) : ZMod q) = 0) :
     red q γ • x0 q = x0 q := by
@@ -400,7 +403,7 @@ private theorem exists_gammaH_map_eq (hqN : ¬ q ∣ N) (s : Matrix.SpecialLinea
     have hs := s.prop
     rw [Matrix.det_fin_two] at hs ⊢
     ext
-    · simp [P, Matrix.one_apply]
+    · simp [P]
     · simpa [P] using hs
   obtain ⟨g, hg⟩ := ModularCurve.surjective_specialLinearGroup_map_zmod (N * q)
     (Matrix.SpecialLinearGroup.map e.symm.toRingHom ⟨P, hP⟩)
@@ -429,7 +432,7 @@ private theorem exists_gammaH_map_eq (hqN : ¬ q ∣ N) (s : Matrix.SpecialLinea
     apply Units.ext
     exact hd
   · ext i j
-    simp only [Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply, eq_intCast]
+    simp only [Matrix.SpecialLinearGroup.map_apply_coe, Matrix.map_apply, eq_intCast]
     exact hq i j
 
 private theorem exists_smul_x0_eq (hqN : ¬ q ∣ N) (x : ProjLine q) : ∃ g : ↥(CohCarrier.GammaH N ⊥), g • x0 q = x := by

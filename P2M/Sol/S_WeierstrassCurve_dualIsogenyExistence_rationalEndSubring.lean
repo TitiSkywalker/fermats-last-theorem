@@ -1,16 +1,18 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_DualIsogenyAPI
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
-import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_comp
-import Theorems.Thm_WeierstrassCurve_Affine_Point_natDegree_parallelogram_law
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_isCoprime_Phi_PsiSq
-import Theorems.Thm_WeierstrassCurve_Psi2Sq_ne_zero_of_isElliptic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_DualIsogenyAPI
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_of_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_natDegree_lt_of_xCoord_rep
+public import Theorems.Thm_WeierstrassCurve_exists_xCoord_rep_comp
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_natDegree_parallelogram_law
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_dualIsogenyExistence_rationalEndSubring
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -38,7 +40,7 @@ theorem eq_quadratic_of_second_diff (f : ℤ → ℤ) (c : ℤ)
       f (m + 1) = f 0 + (m + 1) * (f 1 - f 0 - c) + (m + 1) ^ 2 * c from (H m).1
   intro m
   induction m using Int.induction_on with
-  | zero => refine ⟨by simp, ?_⟩; simp only [zero_add, one_pow, one_mul]; ring
+  | zero => refine ⟨by simp, ?_⟩; simp only [zero_add, one_pow]; ring
   | succ i ih =>
     obtain ⟨h1, h2⟩ := ih
     refine ⟨h2, ?_⟩
@@ -228,7 +230,7 @@ theorem xRep_two [DecidableEq k] [W'.IsElliptic] :
     Polynomial.finite_setOf_isRoot hΨ, fun x y h hx => ?_⟩
   · rw [natDegree_Φ]
     exact lt_of_le_of_lt (W'.natDegree_ΨSq_le 2) (by norm_num)
-  · simp only [Set.mem_setOf_eq, IsRoot.def] at hx
+  · simp only [Set.mem_setOf_eq] at hx
     have hψ : (W'.ψ 2).evalEval x y ≠ 0 := by
       intro h0
       have hsq := congr_arg (Polynomial.evalEval x y) W'.ψ₂_sq
@@ -285,7 +287,7 @@ theorem neg_mem_rationalHomSet {α : Pt k W →+ Pt k W} (hα : α ∈ rationalH
         ((Affine.nonsingular_neg ..).mpr h') := by
     rw [AddMonoidHom.neg_apply, hP]; rfl
   refine exists_some_of_eq k W hneg rfl ?_
-  simp only [Affine.negY, map_sub, map_neg, map_mul, bc_CC]
+  simp only [map_sub, map_neg, map_mul, bc_CC]
   change -(bc x y nY / bc x y dY) - algebraMap F k W.a₁ * (bc x y nX / bc x y dX)
       - algebraMap F k W.a₃ = _
   field_simp

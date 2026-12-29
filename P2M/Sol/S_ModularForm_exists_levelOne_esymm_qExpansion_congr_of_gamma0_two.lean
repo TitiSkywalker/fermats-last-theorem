@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularForm_heckeU_add_slash_fricke_eq_zero
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Theorems.Thm_ModularForm_heckeU_add_slash_fricke_eq_zero
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_levelOne_esymm_qExpansion_congr_of_gamma0_two
 
 set_option autoImplicit false
@@ -28,20 +33,19 @@ def psumF (ρ : σ → A) (k : ℕ) : A := ∑ i, ρ i ^ k
 
 theorem aeval_psum (ρ : σ → A) (k : ℕ) :
     MvPolynomial.aeval ρ (MvPolynomial.psum σ ℤ k) = psumF ρ k := by
-  simp [MvPolynomial.psum, psumF, map_sum]
+  simp [MvPolynomial.psum, psumF]
 
 @[scoped simp] theorem esymmF_zero (ρ : σ → A) : esymmF ρ 0 = 1 := by
-  simp [esymmF, MvPolynomial.esymm_zero]
+  simp [esymmF]
 
 theorem newton [DecidableEq σ] (ρ : σ → A) (k : ℕ) :
     (k : A) * esymmF ρ k = (-1) ^ (k + 1) *
       ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 < k, (-1) ^ a.1 * esymmF ρ a.1 * psumF ρ a.2 := by
   have := congrArg (MvPolynomial.aeval ρ) (MvPolynomial.mul_esymm_eq_sum σ ℤ k)
-  simpa [esymmF, aeval_psum, map_sum, map_mul, map_pow, map_neg] using this
+  simpa [esymmF, aeval_psum, map_mul, map_pow, map_neg] using this
 
 theorem map_esymmF (f : A →+* B) (ρ : σ → A) (k : ℕ) :
-    f (esymmF ρ k) = esymmF (fun i ↦ f (ρ i)) k := by
-  exact MvPolynomial.comp_aeval_apply f.toIntAlgHom (f := ρ) (MvPolynomial.esymm σ ℤ k)
+    f (esymmF ρ k) = esymmF (fun i ↦ f (ρ i)) k := MvPolynomial.comp_aeval_apply f.toIntAlgHom (f := ρ) (MvPolynomial.esymm σ ℤ k)
 
 theorem esymmF_eq_multiset_esymm (ρ : σ → A) (k : ℕ) :
     esymmF ρ k = ((Finset.univ : Finset σ).val.map ρ).esymm k :=
@@ -63,7 +67,7 @@ theorem newton_unique {A : Type*} [CommRing A] (x y s : ℕ → A)
       rw [hx, hy]
       congr 1
       refine Finset.sum_congr rfl fun a ha ↦ ?_
-      simp only [Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal] at ha
+      simp only [Finset.mem_filter] at ha
       rw [ih a.1 ha.2]
 
 end Newton
@@ -109,7 +113,7 @@ theorem esymmF_option_const (p : ℕ) (b : ℤ) {r : ℕ} (hr : 1 ≤ r) :
   rw [Multiset.map_const', Finset.card_val, Finset.card_univ, Fintype.card_fin,
     esymm_cons_replicate _ _ _ hr]
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' hr
-  simp only [Nat.add_sub_cancel, pow_succ]
+  simp only [Nat.add_sub_cancel]
   ring
 
 end Multiset
@@ -129,7 +133,7 @@ def Useries (p : ℕ) (D : PowerSeries R) : PowerSeries R :=
 
 theorem map_Useries (f : R →+* S) (p : ℕ) (D : PowerSeries R) :
     (Useries p D).map f = Useries p (D.map f) := by
-  ext n; simp [coeff_map]
+  ext n; simp
 
 theorem rescale_C_eq (a c : R) : rescale a (C c) = C c := by
   ext n
@@ -199,7 +203,7 @@ theorem fricke_mul_mapGL (p : ℕ) (W : GL (Fin 2) ℝ)
   rw [Units.val_mul, Units.val_mul, hW, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
     Matrix.SpecialLinearGroup.mapGL_coe_matrix]
   fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, frickeConj] <;> linarith [hc]
+    simp [Matrix.mul_apply, frickeConj] <;> linarith [hc]
 
 open ConjAct Pointwise in
 theorem le_conj (p : ℕ) (W : GL (Fin 2) ℝ)
@@ -330,14 +334,14 @@ theorem pow_slash_fricke (h : ModularForm (Γ p) 2) (b : ℕ) :
       (p : ℂ) ^ b • (⇑(kForm p h)) ^ (b + 1) := by
   induction b with
   | zero =>
-    simp only [zero_add, pow_one, Nat.cast_one, mul_one, pow_zero, one_smul]
+    simp only [zero_add, pow_one, mul_one, pow_zero, one_smul]
     rfl
   | succ b ih =>
     have hw : (2 : ℤ) * ((b + 1 + 1 : ℕ) : ℤ) = 2 * ((b + 1 : ℕ) : ℤ) + 2 := by push_cast; ring
     rw [pow_succ, hw, ModularForm.mul_slash, ih, abs_det_fricke, ← kForm_eq_slash,
       pow_succ _ (b + 1), pow_succ]
     ext τ
-    simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul, Complex.real_smul]
+    simp only [Pi.smul_apply, Pi.mul_apply, Complex.real_smul]
     push_cast
     ring
 
@@ -457,7 +461,7 @@ theorem hasSum_twist {D : PowerSeries ℂ} {g : ℍ → ℂ}
       exact hm ⟨c, mul_comm c p⟩)).2 h1
   convert h3 using 1
   funext n
-  simp only [Function.comp_apply, smul_eq_mul, hq]
+  simp only [Function.comp_apply, smul_eq_mul]
   rw [if_pos ⟨n, mul_comm n p⟩, pow_mul', qParam_p_pow]
   ring
 
@@ -473,7 +477,7 @@ theorem qExpansion_psumF (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
     intro τ
     have := (hasSum_of_isMF (h.pow b) hΓ τ).mul_left ((p : ℂ) ^ b)
     rw [ModularForm.qExpansion_pow one_pos hΓ, ← hB, ← map_pow] at this
-    simp only [PowerSeries.coeff_map, eq_intCast, ModularForm.coe_pow, Pi.pow_apply] at this
+    simp only [PowerSeries.coeff_map, eq_intCast, Pi.pow_apply] at this
     convert this using 1 <;> try rfl
     · funext m; simp only [smul_eq_mul]; ring
     · simp [mul_pow]
@@ -497,7 +501,7 @@ theorem qExpansion_psumF (h : ModularForm (Γ p) 2) {B : PowerSeries ℤ}
   convert this using 1
   funext n
   simp only [Sser, map_add, map_nsmul, coeff_Useries, PowerSeries.coeff_map, eq_intCast]
-  simp only [smul_eq_mul, nsmul_eq_mul]
+  simp only [smul_eq_mul]
   push_cast
   ring
 
@@ -641,7 +645,7 @@ theorem exists_int_of_isIntegral {q : ℚ} (hq : IsIntegral ℤ (algebraMap ℚ 
   have hint : IsIntegral ℤ q :=
     (isIntegral_algHom_iff (algebraMap ℚ ℂ).toIntAlgHom (algebraMap ℚ ℂ).injective).1 hq
   obtain ⟨w, hw⟩ := IsIntegrallyClosed.isIntegral_iff.1 hint
-  exact ⟨w, by simpa using hw⟩
+  exact ⟨w, hw⟩
 
 end FormalModel
 

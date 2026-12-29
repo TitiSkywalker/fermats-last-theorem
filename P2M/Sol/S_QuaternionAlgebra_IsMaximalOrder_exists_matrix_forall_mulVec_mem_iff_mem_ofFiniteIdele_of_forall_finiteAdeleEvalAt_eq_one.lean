@@ -1,12 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Matrix_exists_list_prod_elementary_eq_diagonal_of_det_map_mul_eq_one
-import Theorems.Thm_Submodule_exists_list_prod_elementary_tmul_one_mul_eq_of_mem_asIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_ringEquiv_mem_localBox_iff_of_notMem
+public import Theorems.Thm_Matrix_exists_list_prod_elementary_eq_diagonal_of_det_map_mul_eq_one
+public import Theorems.Thm_Submodule_exists_list_prod_elementary_tmul_one_mul_eq_of_mem_asIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mulVec_mem_iff_mem_ofFiniteIdele_of_forall_finiteAdeleEvalAt_eq_one
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -35,9 +37,9 @@ def W (l : List (Bool × A)) : Matrix (Fin 2) (Fin 2) A := (l.map E).prod
   simp [W]
 
 theorem W_append (l l' : List (Bool × A)) : W (l ++ l') = W l * W l' := by
-  simp [W, List.map_append, List.prod_append]
+  simp [W, List.prod_append]
 
-theorem W_singleton (e : Bool × A) : W [e] = E e := by simp [W]
+theorem W_singleton (e : Bool × A) : W [e] = E e := by simp
 
 theorem fin_two_eq {a b c d a' b' c' d' : A} (h₁ : a = a') (h₂ : b = b') (h₃ : c = c') (h₄ : d = d') :
     !![a, b; c, d] = !![a', b'; c', d'] := by
@@ -77,7 +79,7 @@ theorem W_inv_mul_W (l : List (Bool × A)) : W (inv l) * W l = 1 := by
 theorem map_W {B : Type*} [Ring B] (f : A →+* B) (l : List (Bool × A)) :
     f.mapMatrix (W l) = W (l.map fun e => (e.1, f e.2)) := by
   induction l with
-  | nil => simp [W]
+  | nil => simp
   | cons e l ih =>
     rw [W_cons, map_mul, ih, List.map_cons, W_cons]
     congr 1

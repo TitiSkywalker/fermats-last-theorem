@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Definitions.Def_ModularForm_HeckeOperatorForms
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Definitions.Def_ModularForm_HeckeOperatorForms
 
-import Theorems.Thm_HeckeEis_exists_coeffH1par_map_ringHom
-import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
-import Theorems.Thm_HeckeEis_existsEichlerShimuraMapLinear
-import Theorems.Thm_HeckeEis_eichlerShimuraMap_injective
-import Theorems.Thm_HeckeEis_eichlerShimuraMap_heckeTLin
-import Theorems.Thm_HeckeEis_coeffH1par_map_heckeT_comm
-import Theorems.Thm_HeckeEis_exists_coeffH1par_linearMap_coeffHeckeFun
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
-import P2M.Util
+public import Theorems.Thm_HeckeEis_exists_coeffH1par_map_ringHom
+public import Theorems.Thm_HeckeEis_exists_basis_coeffH1par_int_complex
+public import Theorems.Thm_HeckeEis_existsEichlerShimuraMapLinear
+public import Theorems.Thm_HeckeEis_eichlerShimuraMap_injective
+public import Theorems.Thm_HeckeEis_eichlerShimuraMap_heckeTLin
+public import Theorems.Thm_HeckeEis_coeffH1par_map_heckeT_comm
+public import Theorems.Thm_HeckeEis_exists_coeffH1par_linearMap_coeffHeckeFun
+public import Theorems.Thm_DeligneSerre_exists_modP_eigenvector_of_complex_eigenvector
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_coeffH1par_int_modp_eigenclass_of_eigenform
 
 set_option autoImplicit false
@@ -144,7 +148,7 @@ theorem solution (N : ℕ) [NeZero N] (n : ℕ) (S : Set ℕ) (p : ℕ) [Fact p.
   have hv0 : (⇑(c.repr (ES f)) : Fin t → ℂ) ≠ 0 := by
     intro h
     apply hx
-    have h2 : c.repr (ES f) = 0 := Finsupp.ext fun i => by simpa using congrFun h i
+    have h2 : c.repr (ES f) = 0 := Finsupp.ext fun i => congrFun h i
     exact c.repr.map_eq_zero_iff.mp h2
 
   have heig : ∀ i : I, ((A i).map (Int.cast : ℤ → ℂ)).mulVec ⇑(c.repr (ES f)) = ((α i.1 : ℂ) • ⇑(c.repr (ES f))) := by
@@ -167,7 +171,7 @@ theorem solution (N : ℕ) [NeZero N] (n : ℕ) (S : Set ℕ) (p : ℕ) [Fact p.
     funext j
     have h1 := congrArg (fun y => b.repr y j) hy'
     simp only [map_sum, map_zsmul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one,
-      Finset.sum_apply', Finsupp.single_apply, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+      Finset.sum_apply', Finsupp.single_apply, Finset.sum_ite_eq', Finset.mem_univ, if_true,
       Finsupp.smul_apply] at h1
     rw [← hmt j, h1, Pi.zero_apply, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul]
   · intro ℓ hℓ hℓS hℓN hQ T hT

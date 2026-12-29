@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LinearMap_exists_basis_apply_eq_smul_and_isUnit_and_card_le_of_finrank_ker_baseChange_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_index_range_eq_card_residueField_pow_of_associated_det_pow
 
 set_option autoImplicit false
@@ -154,7 +159,7 @@ theorem main (f : M →ₗ[R] M) (hf : Function.Injective f)
     omega
 
   set φ : M →+ (Fin n → R) := (b'.equivFun : M ≃ₗ[R] (Fin n → R)).toLinearMap.toAddMonoidHom with hφ
-  have hφ_apply : ∀ x i, φ x i = b'.repr x i := fun x i => by simp [hφ, Module.Basis.equivFun_apply]
+  have hφ_apply : ∀ x i, φ x i = b'.repr x i := fun x i => by simp [hφ]
   have hφ_surj : Function.Surjective φ := fun y => ⟨b'.equivFun.symm y, by
     change b'.equivFun (b'.equivFun.symm y) = y; exact LinearEquiv.apply_symm_apply _ _⟩
   set Kpi : AddSubgroup (Fin n → R) := AddSubgroup.pi Set.univ fun i => spanSub (a i) with hKpi

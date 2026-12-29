@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

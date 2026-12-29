@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_etale_algHom_equiv_isIdempotentElem_tensorProduct_of_projective
-import Theorems.Thm_Module_Finite_of_algHom_equiv_isIdempotentElem_tensorProduct_of_etale_of_rankAtStalk_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_etale_algHom_equiv_isIdempotentElem_tensorProduct_of_projective
+public import Theorems.Thm_Module_Finite_of_algHom_equiv_isIdempotentElem_tensorProduct_of_etale_of_rankAtStalk_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_isFinite_etale_represents_clopens_of_isFinite_of_etale
 
 set_option autoImplicit false
@@ -279,7 +284,7 @@ theorem solution
     have hM1 : Mr.comp (Algebra.TensorProduct.includeLeftRingHom) =
         (Algebra.TensorProduct.includeLeftRingHom).comp ψ := by
       ext t
-      simp [Mr, ψa, Algebra.TensorProduct.includeLeftRingHom]
+      simp [Mr, ψa]
     have hM2 : Mr.comp (Algebra.TensorProduct.includeRight : Q p →ₐ[S] T ⊗[S] Q p).toRingHom =
         (Algebra.TensorProduct.includeRight : Q p →ₐ[S] T' ⊗[S] Q p).toRingHom := by
       ext q
@@ -289,7 +294,7 @@ theorem solution
       simp only [tfst, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
       exact congrArg (fun f => Spec.map (CommRingCat.ofHom f)) hM1
     have hMsnd : Spec.map (CommRingCat.ofHom Mr) ≫ tsnd p φ = tsnd p (ψ.comp φ) := by
-      simp only [tsnd, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      simp only [tsnd, ← Spec.map_comp]
       exact congrArg (fun f => Spec.map (CommRingCat.ofHom f)) hM2
     have hk : k ≫ (ι p φ p' g h).hom =
         (ι p (ψ.comp φ) p'' g' h').hom ≫ Spec.map (CommRingCat.ofHom Mr) := by
@@ -333,7 +338,7 @@ theorem solution
         commutes' := fun s => by
           show θ'.hom (algebraMap S C s) = φ s
           have := congrArg (fun f => (CommRingCat.Hom.hom f) s) hθ'
-          simpa using this }
+          exact this }
     let e := η T θ
     let V : (Spec (CommRingCat.of (T ⊗[S] Q p))).Opens :=
       (PrimeSpectrum.basicOpen e.1 : TopologicalSpace.Opens (PrimeSpectrum (T ⊗[S] Q p)))

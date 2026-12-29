@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_eq_zero_of_forall_map_adZeroRep_eq_smul
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem exists_eq_smul_one_of_baseChange_eq {ι : Type} [Fintype ι] [DecidableE
         map_eq_zero] at hij ⊢
       exact hij
   · have hii := hent i₀ i₀
-    simpa [Matrix.smul_apply] using hii
+    simpa using hii
 
 theorem eq_zero_of_baseChange_eq_zero {ι : Type} [Fintype ι] [DecidableEq ι]
     [Nonempty ι] (b : Module.Basis ι k V) (Y : Module.End k V)
@@ -98,7 +104,7 @@ theorem exists_baseChange_eq_smul_one
     rw [hW, Module.End.mem_eigenspace_iff] at hx ⊢
     have h1 : Z ((ρbar.baseChange K).ρ σ x) = (ρbar.baseChange K).ρ σ (Z x) := by
       have := congrArg (fun f : Module.End K (ρbar.baseChange K).V => f x) (hZ σ hσ)
-      simpa using this
+      exact this
     rw [h1, hx, map_smul]
   rcases hirr W hstab with hbot | htop
   · exact absurd hbot (Module.End.hasEigenvalue_iff.mp hμ)
@@ -106,7 +112,7 @@ theorem exists_baseChange_eq_smul_one
     intro x
     have hx : x ∈ W := by rw [htop]; exact Submodule.mem_top
     rw [hW, Module.End.mem_eigenspace_iff] at hx
-    simpa using hx
+    exact hx
 
 theorem main (h2 : (2 : k) ≠ 0)
     (habs : ρbar.IsAbsolutelyIrreducible)
@@ -162,7 +168,7 @@ theorem main (h2 : (2 : k) ≠ 0)
         intro σ x hx
         rw [LinearMap.mem_ker] at hx ⊢
         have := congrArg (fun f : Module.End K (ρbar.baseChange K).V => f x) (hZ σ)
-        simp only [Module.End.mul_apply, LinearMap.smul_apply, hx, map_zero, smul_zero] at this
+        simp only [Module.End.mul_apply, LinearMap.smul_apply, hx, smul_zero] at this
         exact this
       rcases habs (LinearMap.ker Z) hstab with hbot | htop
       · exact absurd hbot hker
@@ -299,9 +305,9 @@ theorem tracePairing_injective (h2 : (2 : k) ≠ 0) (hV : Module.finrank k V = 2
     have := Y.2
     rw [LinearMap.mem_ker, LinearMap.trace_eq_matrix_trace k b, Matrix.trace_fin_two] at this
     exact this
-  have h01 := htest !![0, 1; 0, 0] (by simp [Matrix.trace_fin_two])
-  have h10 := htest !![0, 0; 1, 0] (by simp [Matrix.trace_fin_two])
-  have hdiag := htest !![1, 0; 0, -1] (by simp [Matrix.trace_fin_two])
+  have h01 := htest !![0, 1; 0, 0] (by simp)
+  have h10 := htest !![0, 0; 1, 0] (by simp)
+  have hdiag := htest !![1, 0; 0, -1] (by simp)
   rw [Matrix.trace_fin_two] at h01 h10 hdiag
   simp [Matrix.mul_apply, Fin.sum_univ_two] at h01 h10 hdiag
 

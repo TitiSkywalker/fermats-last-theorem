@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
-import P2M.Util
-import P2M.Sol.S_NumberField_Idele_exists_forall_measure_eq_mul_idelicHaar
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_M4aHerbrand_AdeleTopologyFacts
+public import P2M.Util
+public import P2M.Sol.S_NumberField_Idele_exists_forall_measure_eq_mul_idelicHaar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

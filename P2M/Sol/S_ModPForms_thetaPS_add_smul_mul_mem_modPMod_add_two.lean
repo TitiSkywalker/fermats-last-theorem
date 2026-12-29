@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Definitions.Def_SwdAlgebra
-import Theorems.Thm_ModPForms_smul_thetaPS_sub_smul_mem_modPMod_add_two
-import Theorems.Thm_ModPForms_natCast_smul_heckeV_qP_sub_qP_mem_modPMod
-import Theorems.Thm_ModPForms_heckeV_mem_modPMod_mul
-import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
-import Theorems.Thm_ModPForms_mul_mem_modPMod_add
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Definitions.Def_SwdAlgebra
+public import Theorems.Thm_ModPForms_smul_thetaPS_sub_smul_mem_modPMod_add_two
+public import Theorems.Thm_ModPForms_natCast_smul_heckeV_qP_sub_qP_mem_modPMod
+public import Theorems.Thm_ModPForms_heckeV_mem_modPMod_mul
+public import Theorems.Thm_ModPForms_modPMod_le_modPMod_of_dvd
+public import Theorems.Thm_ModPForms_mul_mem_modPMod_add
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_thetaPS_add_smul_mul_mem_modPMod_add_two
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat
 
@@ -104,7 +109,7 @@ theorem heckeV_heckeV {R : Type} [CommRing R] (a b : ℕ) (ha : a ≠ 0) (X : Po
 
 theorem heckeV_one' {R : Type} [CommRing R] (X : PowerSeries R) : PowerSeries.heckeV 1 X = X := by
   ext n
-  simp [coeff_heckeV]
+  simp
 
 noncomputable def eis (F : Type) [Field F] (d : ℕ) : PowerSeries F :=
   (d : F) • PowerSeries.heckeV d (SwdAlgebra.qP F) - SwdAlgebra.qP F
@@ -162,7 +167,7 @@ noncomputable def eul (X : PowerSeries R) : PowerSeries R := PowerSeries.mk fun 
 @[scoped simp] theorem coeff_eul (X : PowerSeries R) (n : ℕ) : coeff n (eul X) = (n : R) * coeff n X := coeff_mk _ _
 
 theorem map_eul (g : R →+* S) (X : PowerSeries R) : map g (eul X) = eul (map g X) := by
-  ext n; simp [coeff_map]
+  ext n; simp
 
 @[scoped simp] theorem eul_zero : eul (0 : PowerSeries R) = 0 := by
   ext n; simp
@@ -224,7 +229,7 @@ theorem target_add {F : Type} [Field F] (k : ℤ) (B φ ψ : PowerSeries F) :
 theorem target_smul {F : Type} [Field F] (k : ℤ) (B : PowerSeries F) (c : F) (φ : PowerSeries F) :
     thetaPS (c • φ) + (k : F) • (B * (c • φ)) = c • (thetaPS φ + (k : F) • (B * φ)) := by
   simp only [thetaPS_eq_eul]
-  have : eul (c • φ) = c • eul φ := by ext n; simp only [coeff_eul, map_smul, smul_eq_mul]; ring
+  have : eul (c • φ) = c • eul φ := by ext n; simp only [coeff_eul, map_smul]; ring
   rw [this, mul_smul_comm, smul_add, smul_comm c]
 
 theorem generator (N' : ℕ) [NeZero N'] (d : ℕ) (hd : d ∣ N') (hd3 : d % 3 = 2) (F : Type) [Field F]
@@ -256,7 +261,7 @@ theorem generator (N' : ℕ) [NeZero N'] (d : ℕ) (hd : d ∣ N') (hd3 : d % 3 
     simp only [map_sub, map_mul, map_C, map_heckeV] at this
     show heckeV d (SwdAlgebra.qP ℚ) - SwdAlgebra.qP ℚ = _
     rw [qP_eq_map, smul_eq_C_mul]
-    simpa using this
+    exact this
   have hcombo : (1 - (d : ℚ)) • ((12 : ℚ) • thetaPS φQ - (k : ℚ) • (P * φQ)) -
       (k : ℚ) • (((d : ℚ) • heckeV d P - P) * φQ) = (12 : ℚ) • ψQ := by
     have hV : heckeV d P = P + (24 : ℚ) • PowerSeries.map (Int.castRingHom ℚ) (Bz d) := by
@@ -264,7 +269,7 @@ theorem generator (N' : ℕ) [NeZero N'] (d : ℕ) (hd : d ∣ N') (hd3 : d % 3 
     have hθ : thetaPS φQ = PowerSeries.map (Int.castRingHom ℚ) (eul A) := by
       rw [thetaPS_eq_eul, map_eul]
     rw [hV, hθ]
-    simp only [ψQ, Ψ, φQ, map_sub, map_mul, map_C, Int.coe_castRingHom, smul_eq_C_mul]
+    simp only [ψQ, Ψ, map_sub, map_mul, map_C, Int.coe_castRingHom, smul_eq_C_mul]
     push_cast
     simp only [map_ofNat, map_one]
     ring
@@ -276,7 +281,7 @@ theorem generator (N' : ℕ) [NeZero N'] (d : ℕ) (hd : d ∣ N') (hd3 : d % 3 
 
   obtain ⟨g, hg⟩ := lift N' (k + 2) ψQ hψQ
   have hgZ : ∀ n, ModularFormClass.qCoeff g n = ((coeff n Ψ : ℤ) : ℂ) := by
-    intro n; rw [hg n]; simp [ψQ, coeff_map]
+    intro n; rw [hg n]; simp [ψQ]
 
   have hmemF : (PowerSeries.mk fun n => ((coeff n Ψ : ℤ) : F)) ∈ modPMod N' (k + 2) F :=
     Submodule.subset_span ⟨g, fun n => coeff n Ψ, hgZ, rfl⟩
@@ -287,7 +292,7 @@ theorem generator (N' : ℕ) [NeZero N'] (d : ℕ) (hd : d ∣ N') (hd3 : d % 3 
     have e1 : (PowerSeries.mk fun n => ((a n : ℤ) : F)) = PowerSeries.map (Int.castRingHom F) A := by
       ext n; simp [A, coeff_map]
     have e3 : (PowerSeries.mk fun n => ((coeff n Ψ : ℤ) : F)) = PowerSeries.map (Int.castRingHom F) Ψ := by
-      ext n; simp [coeff_map]
+      ext n; simp
     rw [e1, e3, thetaPS_eq_eul, ← map_eul]
     simp only [Ψ, map_sub, map_mul, map_C, Int.coe_castRingHom, smul_eq_C_mul]
     push_cast

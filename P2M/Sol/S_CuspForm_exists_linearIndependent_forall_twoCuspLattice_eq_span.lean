@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CuspForm_TwoCuspLattice
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import Theorems.Thm_CuspForm_span_setOf_forall_heckeRingH_qCoeff_intCast_eq_top
-import Theorems.Thm_CuspForm_exists_ratCast_qCoeff_alSlash_of_forall_qCoeff_ratCast_gammaH
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_TwoCuspLattice
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq
+public import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+public import Theorems.Thm_CuspForm_span_setOf_forall_heckeRingH_qCoeff_intCast_eq_top
+public import Theorems.Thm_CuspForm_exists_ratCast_qCoeff_alSlash_of_forall_qCoeff_ratCast_gammaH
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_linearIndependent_forall_twoCuspLattice_eq_span
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward
 attribute [-instance] AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.GammaHLower_finiteIndex Ihara.instGroupIharaAmalgam
@@ -93,7 +98,7 @@ theorem exists_det_smul_coord_eq {Φ : Set (Module.Dual ℂ V)} (hΦ : Separates
     intro w
     ext j
     conv_rhs => rw [← v.sum_equivFun w]
-    simp only [Matrix.mulVec, dotProduct, Pc, map_sum, map_smul, smul_eq_mul]
+    simp only [Matrix.mulVec, dotProduct, map_sum, map_smul, smul_eq_mul]
     refine Finset.sum_congr rfl fun k _ => ?_
     ring
 
@@ -124,16 +129,16 @@ theorem exists_det_smul_coord_eq {Φ : Set (Module.Dual ℂ V)} (hΦ : Separates
     rw [← hPc]
     have := RingHom.map_det (Int.castRingHom ℂ) (Matrix.of P)
     rw [h0, map_zero, RingHom.mapMatrix_apply] at this
-    simpa using this.symm
+    exact this.symm
   refine ⟨ψ, Matrix.of P, hψ, hdetP, fun w => ?_⟩
   have hadj : (Matrix.of P).adjugate.map (Int.castRingHom ℂ) = Pc.adjugate := by
     rw [← hPc]
     have := RingHom.map_adjugate (Int.castRingHom ℂ) (Matrix.of P)
-    simpa [RingHom.mapMatrix_apply] using this
+    simpa using this
   have hdetc : ((Matrix.of P).det : ℂ) = Pc.det := by
     rw [← hPc]
     have := RingHom.map_det (Int.castRingHom ℂ) (Matrix.of P)
-    simpa [RingHom.mapMatrix_apply] using this
+    simpa using this
   rw [hadj, hdetc, ← hmul w, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec,
     Matrix.one_mulVec]
 
@@ -184,7 +189,7 @@ theorem exists_smul_mem_span_int {Φ : Set (Module.Dual ℂ V)} (hΦ : Separates
     rw [← eq_intCast (Int.castRingHom ℂ) (P.adjugate.mulVec z k), RingHom.map_mulVec]
     congr 1
     ext j
-    simp only [Pi.smul_apply, smul_eq_mul, Function.comp_apply, hr j, eq_intCast]
+    simp only [Pi.smul_apply, smul_eq_mul, Function.comp_apply, hr j]
     have := congrArg (fun q : ℚ => (q : ℂ)) (hz j)
     push_cast at this
     exact this
@@ -227,7 +232,7 @@ theorem exists_basis_intSub {Φ : Set (Module.Dual ℂ V)} (hΦ : Separates Φ)
       refine ⟨β.equivFun ⟨w, hw⟩, ?_⟩
       have h := congrArg Subtype.val (β.sum_equivFun ⟨w, hw⟩)
       rw [Submodule.coe_sum] at h
-      simp only [Submodule.coe_smul] at h
+      simp only at h
       exact h.symm
     · rintro ⟨n, rfl⟩
       exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hbL i)
@@ -247,7 +252,7 @@ theorem character_apply_eq_coe_sum {g : ℕ} (χ : (Fin g → ℤ) →+ AddCircl
     χ m = (((∑ i, (m i : ℚ) * x i : ℚ)) : AddCircle (1 : ℚ)) := by
   have hm : m = ∑ i, m i • (Pi.single i (1 : ℤ) : Fin g → ℤ) := by
     ext j
-    simp [Finset.sum_apply, Pi.single_apply]
+    simp [Pi.single_apply]
   conv_lhs => rw [hm]
   rw [map_sum]
   simp only [map_zsmul, ← hx]
@@ -525,9 +530,9 @@ theorem exists_alGL_mul_eq {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) :
 
   have h11 := congrArg (fun A : GL (Fin 2) ℝ => (A : Matrix (Fin 2) (Fin 2) ℝ) 1 1) hW
   simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, ModularForm.AtkinLehnerDatum.alGL_coe,
-    mapGL_coe_eq, Matrix.map_apply, ModularForm.AtkinLehnerDatum.mat] at h11
+    mapGL_coe_eq, Matrix.map_apply] at h11
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, eq_intCast] at h11
+    eq_intCast] at h11
   have hZ : (p : ℤ) * (W.R : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + (p : ℤ) * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1
       = (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 * W.b + (δ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 * (p : ℤ) := by
     exact_mod_cast h11
@@ -602,8 +607,8 @@ theorem alGL_eq_T_zpow_mul (W' : ModularForm.AtkinLehnerDatum M p) :
     linear_combination -(p : ℤ) * hsR
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination -hsp
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
+  · simp [Matrix.mul_apply]
 
 omit [NeZero M] in
 
@@ -647,7 +652,7 @@ theorem separates_PhiZero : Separates (PhiZero M H) := fun f hf =>
 theorem separates_PhiOne : Separates (PhiOne M H) := fun f hf =>
   eq_zero_of_forall_coef_eq_zero f fun n => by
     have := hf _ (coef_comp_one_mem_PhiOne n)
-    simpa using this
+    exact this
 
 theorem separates_union (hH : KerHyp M H p) : Separates (PhiOne M H ∪ PhiTwo M H p hH) := fun f hf =>
   separates_PhiOne f fun φ hφ => hf φ (Or.inl hφ)
@@ -708,7 +713,7 @@ theorem span_intSub_union_eq_top [Fact p.Prime] (hpM : p ∣ M)
 
   have hcoefint : ∀ w ∈ intSub (PhiOne M H), ∀ n : ℕ, ∃ a : ℤ, coef n w = (a : ℂ) := fun w hw n => by
     obtain ⟨a, ha⟩ := hw _ (coef_comp_one_mem_PhiOne n)
-    exact ⟨a, by simpa using ha⟩
+    exact ⟨a, ha⟩
 
   obtain ⟨D', hD', hclaim⟩ : ∃ D' : ℤ, D' ≠ 0 ∧
       ∀ f ∈ intSub (PhiOne M H), D' • f ∈ intSub (PhiOne M H ∪ PhiTwo M H p hH) := by

@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -103,10 +109,10 @@ theorem norm_inv_entry_le_one_of_sub_entry_le {ε : ℝ} (hε : ε < 1) (g : GL 
   rw [hcoe, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv]
   rw [Matrix.smul_apply, smul_eq_mul, norm_mul, norm_inv, hdet, inv_one, one_mul]
   fin_cases i <;> fin_cases j
-  · simpa using hentry 1 1
+  · exact hentry 1 1
   · simpa using hentry 0 1
   · simpa using hentry 1 0
-  · simpa using hentry 0 0
+  · exact hentry 0 0
 
 theorem inv_sub_one_entry_le {ε : ℝ} (hε : ε < 1) (g : GL (Fin 2) ℚ_[p])
     (hg : ∀ i j, ‖((g : Matrix (Fin 2) (Fin 2) ℚ_[p]) - 1) i j‖ ≤ ε) (i j : Fin 2) :
@@ -374,7 +380,7 @@ theorem gl2UnipotentPadic_mem_gl2CongruenceSubgroup {x : ℚ_[p]} {n : ℕ}
     rw [hsub]
     fin_cases i <;> fin_cases j
     · simp
-    · simpa using hx
+    · exact hx
     · simp
     · simp
   · intro i j

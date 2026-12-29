@@ -1,9 +1,15 @@
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Algebra.Ring.Rat
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Factorization.Basic
-import P2M.Util
+module
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Algebra.Ring.Rat
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Nat.Factorization.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_eval_eq_coeff_zero_add_pow_mul
 
 private theorem natCast_dvd_pow_self_of_forall_prime_dvd {N : ℤ} (hN : N ≠ 0) {d : ℕ}

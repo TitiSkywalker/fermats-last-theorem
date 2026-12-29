@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_eq_of_isClosed_of_forall_rationalPoint_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_iso_hom_comp_eq_of_isClosedImmersion_of_isReduced_of_forall_rationalPoint
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem ker_eq_vanishingIdeal {T Y : Scheme.{0}} (g : T ⟶ Y) [IsReduced T] :
   rw [← Scheme.IdealSheafData.map_bot, ← Scheme.nilradical_eq_bot (X := T), ← Scheme.IdealSheafData.vanishingIdeal_top,
     Scheme.IdealSheafData.map_vanishingIdeal]
   congr 2
-  simp [Set.image_univ]
+  simp
 
 theorem exists_comp_eq_iff_range_subset {Z T Y : Scheme.{0}} (i : Z ⟶ Y) [IsClosedImmersion i] [IsReduced Z]
     (g : T ⟶ Y) [IsReduced T] :

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivSum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_basisDivisor_comap_pullback_lift_eq_of_nsmul_eq_one
 
 set_option autoImplicit false
@@ -98,7 +103,7 @@ theorem solution
   show (basisDivisor G q P Q).comap ψ.hom = basisDivisor G q P Q
   rcases Nat.eq_zero_or_pos q with hq0 | hqpos
   · subst hq0
-    simp [basisDivisor, prodKerGraph, Scheme.IdealSheafData.comap_top]
+    simp [basisDivisor, Scheme.IdealSheafData.comap_top]
 
   have hQ1 : schemeHomOverComp (𝟙 (base (T := T))) (Category.comp_id _) Q = Q := Subtype.ext (Category.id_comp _)
   have hshift : ∀ a b : ℕ, b < q →
@@ -131,7 +136,7 @@ theorem solution
     intro j
     have h := congrArg Prod.fst (finProdFinEquiv_symm_apply (σ j))
     rw [show finProdFinEquiv.symm (σ j) = (j.divNat, finRotate (q' + 1) j.modNat) from by
-      simp [σ, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.prodCongr_apply, finProdFinEquiv_symm_apply]] at h
+      simp [σ, Equiv.trans_apply, Equiv.symm_apply_apply, finProdFinEquiv_symm_apply]] at h
     have := congrArg Fin.val h
     rw [Fin.coe_divNat, Fin.coe_divNat] at this
     exact this.symm
@@ -139,7 +144,7 @@ theorem solution
     intro j
     have h := congrArg Prod.snd (finProdFinEquiv_symm_apply (σ j))
     rw [show finProdFinEquiv.symm (σ j) = (j.divNat, finRotate (q' + 1) j.modNat) from by
-      simp [σ, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.prodCongr_apply, finProdFinEquiv_symm_apply]] at h
+      simp [σ, Equiv.symm_apply_apply, Equiv.prodCongr_apply, finProdFinEquiv_symm_apply]] at h
     have := congrArg Fin.val h
     rw [Fin.coe_modNat, finRotate_succ_apply, Fin.val_add, Fin.val_one', Fin.coe_modNat, Nat.add_mod_mod] at this
     exact this.symm

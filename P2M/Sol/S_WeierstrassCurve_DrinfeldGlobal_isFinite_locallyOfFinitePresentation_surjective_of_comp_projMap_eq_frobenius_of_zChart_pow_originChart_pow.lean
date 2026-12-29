@@ -1,19 +1,22 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
-import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_eq
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_projMap_comp_projModelStrCR_of_isCoefficientHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Theorems.Thm_WeierstrassProjModel_exists_zChartAway_equiv_coordinateRing
+public import Theorems.Thm_WeierstrassProjModel_exists_yChartAway_equiv_coordinateRing
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_ringHom_originChartRing_eq
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_originChart_rel
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_projMap_comp_projModelStrCR_of_isCoefficientHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_isFinite_locallyOfFinitePresentation_surjective_of_comp_projMap_eq_frobenius_of_zChart_pow_originChart_pow
 
 set_option autoImplicit false
@@ -41,7 +44,7 @@ theorem surjective_comap_of_isIntegral_of_ker_le_nilradical {A B : Type u} [Comm
     obtain ⟨n, hn⟩ := hker a ha
     exact p.isPrime.mem_of_pow_mem n (by rw [hn]; exact p.asIdeal.zero_mem)
   obtain ⟨Q, -, hQ, hQp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p.asIdeal (⊥ : Ideal B)
-    (by intro a ha; exact hle (by simpa [RingHom.mem_ker, Ideal.mem_comap] using ha))
+    (by intro a ha; exact hle (by simpa [Ideal.mem_comap] using ha))
   exact ⟨⟨Q, hQ⟩, PrimeSpectrum.ext hQp⟩
 
 theorem surjective_specMap_base_of_isIntegral_of_ker_le_nilradical {A B : Type u} [CommRing A] [CommRing B]
@@ -71,7 +74,7 @@ theorem originChart_ringHom_ext {T : Type} [CommRing T] (V : WeierstrassCurve.Pr
     apply e.injective
     rw [RingEquiv.apply_symm_apply]
     have := hmk 1 (MvPolynomial.X 0)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 0))
+      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (MvPolynomial.isHomogeneous_X T 0))
     simp only [MvPolynomial.aeval_X, Matrix.cons_val_zero] at this
     exact this.symm
   have h1' : e.symm (Ideal.Quotient.mk _ (MvPolynomial.X 1)) = zOverY V := by
@@ -466,7 +469,7 @@ theorem isIntegral_psiZ : ψ.IsIntegral := by
   have hq0 : q ≠ 0 := (Fact.out : q.Prime).ne_zero
   intro b
   refine ⟨Polynomial.X ^ q - Polynomial.C (a b), Polynomial.monic_X_pow_sub_C _ hq0, ?_⟩
-  simp [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C, h1 b]
+  simp [Polynomial.eval₂_sub, Polynomial.eval₂_C, h1 b]
 
 include hΦ hx hy hcomp in
 

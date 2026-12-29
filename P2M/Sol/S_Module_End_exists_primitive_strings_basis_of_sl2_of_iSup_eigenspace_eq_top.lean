@@ -1,10 +1,16 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.LinearAlgebra.Dimension.Finite
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_primitive_strings_basis_of_sl2_of_iSup_eigenspace_eq_top
 
 set_option autoImplicit false
@@ -212,7 +218,7 @@ theorem exists_eigenbasis_ker [FiniteDimensional ℂ V] (hdiag : ⨆ μ : ℂ, M
     have hx' : x = ∑ i, (B'.repr ⟨x, hxP⟩ i) • (B' i : V) := by
       have := congrArg Subtype.val hrepr
       rw [Submodule.coe_sum] at this
-      simp only [Submodule.coe_smul] at this
+      simp only at this
       exact this.symm
     rw [hx']
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)

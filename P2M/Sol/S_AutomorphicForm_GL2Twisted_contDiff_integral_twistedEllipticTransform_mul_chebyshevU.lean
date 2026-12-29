@@ -1,16 +1,22 @@
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Instances.Matrix
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Twisted_contDiff_integral_twistedEllipticTransform_mul_chebyshevU
 
 set_option autoImplicit false
@@ -97,7 +103,7 @@ private theorem kInv_mul_kMat (ψ η ξ₁ ξ₂ : ℝ) : kInv ψ η ξ₁ ξ₂
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    Fin.zero_eta, Fin.mk_one]
   · linear_combination ((Real.cos η : ℂ) ^ 2 * (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I))) +
         (Real.sin η : ℂ) ^ 2 * (Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)))) * hψ +
       (Real.cos η : ℂ) ^ 2 * h₁ + (Real.sin η : ℂ) ^ 2 * h₂ + h₃
@@ -116,7 +122,7 @@ private theorem kMat_mul_kInv (ψ η ξ₁ ξ₂ : ℝ) : kMat ψ η ξ₁ ξ₂
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    Fin.zero_eta, Fin.mk_one]
   · linear_combination ((Real.cos η : ℂ) ^ 2 * (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I))) +
         (Real.sin η : ℂ) ^ 2 * (Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)))) * hψ +
       (Real.cos η : ℂ) ^ 2 * h₁ + (Real.sin η : ℂ) ^ 2 * h₂ + h₃
@@ -140,7 +146,7 @@ private theorem kMat_entry_norm_le (ψ η ξ₁ ξ₂ : ℝ) (i j : Fin 2) : ‖
   have hs : ‖(Real.sin η : ℂ)‖ ≤ 1 := by rw [Complex.norm_real, Real.norm_eq_abs]; exact Real.abs_sin_le_one η
   fin_cases i <;> fin_cases j <;>
     simp only [kMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta,
-      Fin.mk_one, Fin.isValue, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul, mul_one] <;>
+      Fin.mk_one, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul, mul_one] <;>
     assumption
 
 private theorem kInv_entry_norm_le (ψ η ξ₁ ξ₂ : ℝ) (i j : Fin 2) : ‖kInv ψ η ξ₁ ξ₂ i j‖ ≤ 1 := by
@@ -148,7 +154,7 @@ private theorem kInv_entry_norm_le (ψ η ξ₁ ξ₂ : ℝ) (i j : Fin 2) : ‖
   have hs : ‖(Real.sin η : ℂ)‖ ≤ 1 := by rw [Complex.norm_real, Real.norm_eq_abs]; exact Real.abs_sin_le_one η
   fin_cases i <;> fin_cases j <;>
     simp only [kInv, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta,
-      Fin.mk_one, Fin.isValue, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul, mul_one] <;>
+      Fin.mk_one, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul, mul_one] <;>
     assumption
 
 private theorem kBarInv_entry_norm_le (ψ η ξ₁ ξ₂ : ℝ) (i j : Fin 2) : ‖kBarInv ψ η ξ₁ ξ₂ i j‖ ≤ 1 := by
@@ -207,9 +213,9 @@ private theorem slab_facts (θ ρ : ℝ) (u : ℂ) (B' : ℝ) (hρ : 0 < ρ) (h 
   set y : ℝ := Complex.normSq u * ρ with hy
   have hxpos : 0 < x := by rw [hx]; exact inv_pos.mpr hρ
   have hre : ((x : ℂ) * Complex.exp (θ * Complex.I) - (y : ℂ)).re = x * Real.cos θ - y := by
-    simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    simp [Complex.exp_ofReal_mul_I_re]
   have him : ((x : ℂ) * Complex.exp (θ * Complex.I) - (y : ℂ)).im = x * Real.sin θ := by
-    simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    simp [Complex.exp_ofReal_mul_I_re]
   have hsq : (x * Real.cos θ - y) ^ 2 + (x * Real.sin θ) ^ 2 ≤ B' ^ 2 := by
     have h1 : ‖(x : ℂ) * Complex.exp (θ * Complex.I) - (y : ℂ)‖ ^ 2 =
         (x * Real.cos θ - y) ^ 2 + (x * Real.sin θ) ^ 2 := by
@@ -218,7 +224,7 @@ private theorem slab_facts (θ ρ : ℝ) (u : ℂ) (B' : ℝ) (hρ : 0 < ρ) (h 
     exact pow_le_pow_left₀ (norm_nonneg _) h01 2
   refine ⟨hρ', ?_, ?_⟩
   ·
-    have h2 : (x * Real.sin θ) ^ 2 ≤ B' ^ 2 := le_trans (by nlinarith [sq_nonneg (x * Real.cos θ - y)]) hsq
+    have h2 : (x * Real.sin θ) ^ 2 ≤ B' ^ 2 := le_trans (by linarith [sq_nonneg (x * Real.cos θ - y)]) hsq
     have h3 : |x * Real.sin θ| ≤ B' := abs_le_of_sq_le_sq h2 hB'
     rw [abs_mul, abs_of_pos hxpos] at h3
     have h4 : |Real.sin θ| = ρ * (x * |Real.sin θ|) := by
@@ -227,7 +233,7 @@ private theorem slab_facts (θ ρ : ℝ) (u : ℂ) (B' : ℝ) (hρ : 0 < ρ) (h 
     calc ρ * (x * |Real.sin θ|) ≤ ρ * B' := by gcongr
       _ = B' * ρ := mul_comm _ _
   ·
-    have h2 : (x * Real.cos θ - y) ^ 2 ≤ B' ^ 2 := le_trans (by nlinarith [sq_nonneg (x * Real.sin θ)]) hsq
+    have h2 : (x * Real.cos θ - y) ^ 2 ≤ B' ^ 2 := le_trans (by linarith [sq_nonneg (x * Real.sin θ)]) hsq
     have h3 : -B' ≤ x * Real.cos θ - y := (abs_le_of_sq_le_sq' h2 hB').1
     have h5 : x * Real.cos θ ≤ x := by
       calc x * Real.cos θ ≤ x * 1 := by gcongr; exact Real.cos_le_one θ
@@ -250,8 +256,7 @@ private theorem measurable_entAt (ε : ℝ) : Measurable (entAt ε) := by
   have hre : Measurable fun x : ℝ => (x : ℂ) := Complex.continuous_ofReal.measurable
   fin_cases i <;> fin_cases k <;>
     simp only [entAt, ent₁, kInv, nMat, kBar, kMat, Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one,
-      Fin.isValue] <;>
+      Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one] <;>
     fun_prop
 
 private theorem measurable_slabFn (j : ℕ) (ε B : ℝ) :
@@ -925,8 +930,7 @@ private theorem continuous_ent₁_angles (θ' ρ : ℝ) (u : ℂ) :
   have hconj : Continuous fun z : ℂ => (starRingEnd ℂ) z := Complex.continuous_conj
   have hre : Continuous fun x : ℝ => (x : ℂ) := Complex.continuous_ofReal
   fin_cases i <;> fin_cases k <;>
-    simp only [ent₁, kInv, nMat, kBar, kMat, Matrix.map_apply, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one,
+    simp only [ent₁, kInv, nMat, kBar, kMat, Matrix.map_apply, Matrix.mul_apply, Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta, Fin.mk_one,
       Fin.isValue] <;>
     fun_prop
 

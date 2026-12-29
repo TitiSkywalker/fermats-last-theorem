@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_maximalCompactAway_subset_of_mem_nhds_one
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem finEntry_eq {g h : AdelicGL2 (𝓞 F) F}
   funext w
   have := congrArg (fun m : GL (Fin 2) (w.adicCompletion F) =>
     (m : Matrix (Fin 2) (Fin 2) (w.adicCompletion F)) i j) (h₂ w)
-  simp [finComponent_apply, glFin_apply] at this
+  simp [finComponent_apply] at this
   exact this
 
 theorem adelicGL2_ext {g h : AdelicGL2 (𝓞 F) F}

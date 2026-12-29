@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isInftySide_of_isCuspidal_of_section_comp_zero
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isZeroSide_of_isCuspidal_of_section_comp_one
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_isCuspidal_of_isCuspidalPrime
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_barPt_eq_and_fibre_lift_and_comp_base_closedPoint_eq
-import Theorems.Thm_ModularCurve_JHPlaceSpecialization_not_isInftySide_of_isZeroSide
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isCuspidal_iff_not_isAffinePlace_placeOfPoint_of_section_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isInftySide_of_isCuspidal_of_section_comp_zero
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isZeroSide_of_isCuspidal_of_section_comp_one
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_isCuspidal_of_isCuspidalPrime
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_schemeHomOver_barPt_eq_and_fibre_lift_and_comp_base_closedPoint_eq
+public import Theorems.Thm_ModularCurve_JHPlaceSpecialization_not_isInftySide_of_isZeroSide
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isCuspidal_iff_not_isAffinePlace_placeOfPoint_of_section_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isZeroSide_iff_isInftySide_smul_prolongationDatum
 attribute [-instance] ModularCurve.TwoChart.isOpenImmersion_fInf ModularCurve.TwoChart.isOpenImmersion_ιFin ModularCurve.TwoChart.isOpenImmersion_ιInf ModularCurve.TwoChart.isOpenImmersion_fFin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ValuationSubring.instIsAlgClosedResidueField AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf
 attribute [-instance] AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul
@@ -41,16 +45,16 @@ theorem fibreMap_comp (φ ψ : SchemeHomOver (toBase p (ΓM M H) hj) (toBase p (
     XHDRLevel.fibreMap (Γ := ΓM M H) (hj := hj) φ toκ ≫ XHDRLevel.fibreMap ψ toκ =
       XHDRLevel.fibreMap (⟨φ.1 ≫ ψ.1, by rw [Category.assoc, ψ.2, φ.2]⟩ : SchemeHomOver (toBase p (ΓM M H) hj) (toBase p (ΓM M H) hj)) toκ := by
   apply pullback.hom_ext
-  · simp only [XHDRLevel.fibreMap, pullback.map, Category.assoc]
+  · simp only [pullback.map, Category.assoc]
     erw [pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_fst]
     rfl
-  · simp only [XHDRLevel.fibreMap, pullback.map, Category.assoc]
+  · simp only [pullback.map, Category.assoc]
     erw [pullback.lift_snd, pullback.lift_snd_assoc, pullback.lift_snd]
     simp
 
 theorem fibreMap_id {κ : Type} [CommRing κ] (toκ : R p →+* κ) :
     XHDRLevel.fibreMap (Γ := ΓM M H) (hj := hj) (⟨𝟙 _, by rw [Category.id_comp]⟩ : SchemeHomOver (toBase p (ΓM M H) hj) (toBase p (ΓM M H) hj)) toκ = 𝟙 _ := by
-  apply pullback.hom_ext <;> simp [XHDRLevel.fibreMap, pullback.map]
+  apply pullback.hom_ext <;> simp [XHDRLevel.fibreMap]
 
 theorem fibreMap_overOfIso_hom_inv (e : X p (ΓM M H) hj ≅ X p (ΓM M H) hj) (he : e.hom ≫ toBase p (ΓM M H) hj = toBase p (ΓM M H) hj)
     {κ : Type} [CommRing κ] (toκ : R p →+* κ) :
@@ -303,5 +307,4 @@ theorem solution
         if i = 0 then Psp.reduceFst α hα (𝔛.Meta.pointEquivPlace y)
         else Psp.reduceSnd (θ.toAlgHom.comp α) hβ δ (𝔛.Meta.pointEquivPlace y)))
     (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) :
-    (JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A)) W ↔ (JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A)) (SemilinearAut.ofAlgAut θ • W) := by
-  exact CuspSwapBlr.isZeroSide_iff_isInftySide_smul p M H hpM hpM2 hHp hj 𝔛 A hA ρ hρ θ hwgen W
+    (JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A)) W ↔ (JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A)) (SemilinearAut.ofAlgAut θ • W) := CuspSwapBlr.isZeroSide_iff_isInftySide_smul p M H hpM hpM2 hHp hj 𝔛 A hA ρ hρ θ hwgen W

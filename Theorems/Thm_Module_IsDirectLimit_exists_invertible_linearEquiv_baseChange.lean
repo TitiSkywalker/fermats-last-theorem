@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Module_IsDirectLimit_exists_invertible_linearEquiv_baseChange
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Module_IsDirectLimit_exists_invertible_linearEquiv_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 theorem Module.IsDirectLimit.exists_invertible_linearEquiv_baseChange

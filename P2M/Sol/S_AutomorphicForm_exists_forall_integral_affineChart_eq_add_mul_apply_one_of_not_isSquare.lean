@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import P2M.Util
+public import Definitions.Def_Compat_Mathlib430
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_integral_affineChart_eq_add_mul_apply_one_of_not_isSquare
 
 set_option autoImplicit false
@@ -39,10 +45,10 @@ def AB (a b : F) : Matrix (Fin 2) (Fin 2) F := !![a, b; 0, -a]
 @[scoped simp] theorem AB_apply_11 (a b : F) : AB a b 1 1 = -a := rfl
 
 theorem Y_eq_E10_add_AB (t a b : F) : Y t a b = E10 ((t - a ^ 2) / b) + AB a b := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Y, E10, AB]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Y, AB]
 
 theorem Y_sub_Y (t t' a b : F) : Y t a b - Y t' a b = E10 ((t - t') / b) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Y, E10] ; ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [E10] ; ring
 
 theorem one_add_Y_eq (t a b : F) : (1 : Matrix (Fin 2) (Fin 2) F) + Y t a b =
     (1 + E10 ((t - a ^ 2) / b)) + AB a b := by
@@ -76,12 +82,12 @@ theorem EntryLE.sub {M N : Matrix (Fin 2) (Fin 2) F} {δ : ℝ} (hM : EntryLE M 
 
 omit [IsUltrametricDist F] in
 theorem entryLE_E10 {x : F} {δ : ℝ} (hδ : 0 ≤ δ) (hx : ‖x‖ ≤ δ) : EntryLE (E10 x) δ := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [E10, hδ, hx]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [hδ, hx]
 
 omit [IsUltrametricDist F] in
 theorem entryLE_AB {a b : F} {δ : ℝ} (ha : ‖a‖ ≤ δ) (hb : ‖b‖ ≤ δ) : EntryLE (AB a b) δ := by
   have hδ : 0 ≤ δ := (norm_nonneg _).trans ha
-  intro i j; fin_cases i <;> fin_cases j <;> simp [AB, hδ, ha, hb]
+  intro i j; fin_cases i <;> fin_cases j <;> simp [hδ, ha, hb]
 
 theorem entryLE_of_entryLE_one_add {M : Matrix (Fin 2) (Fin 2) F} {B : ℝ} (hB : 1 ≤ B)
     (h : EntryLE (1 + M) B) : EntryLE M B := by
@@ -152,7 +158,7 @@ theorem isSquare_of_norm_sub_one_lt {s : F} (hs : ‖s - 1‖ < ‖(4 : F)‖) :
   obtain ⟨y, hy, -⟩ := hK.exists_fixedPoint (Classical.arbitrary D) (edist_ne_top _ _)
   have hfix : (y : F) = w - (y : F) ^ 2 := by
     have := congrArg (fun z : D => (z : F)) hy
-    simpa [hT] using this.symm
+    simpa using this.symm
   refine ⟨1 + 2 * (y : F), ?_⟩
   have : s = 1 + 4 * w := by rw [hw]; field_simp; ring
   clear_value w
@@ -206,7 +212,7 @@ theorem fibre_zero (D ε' : ℝ) : fibre D (0 : F) ε' = {a | ‖a‖ ≤ D ∧ 
 theorem fibre_eq_of_le {D ε' : ℝ} {t : F} (h : ‖t‖ ≤ ε') : fibre D t ε' = fibre D 0 ε' := by
   rw [fibre_zero]
   ext a
-  simp only [mem_fibre, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   refine and_congr_right fun _ => ⟨fun h2 => ?_, fun h2 => ?_⟩
   · by_contra hlt
     rw [not_le] at hlt
@@ -263,7 +269,7 @@ theorem fibre_eq_image_add {D ε' : ℝ} {t : F} (h4 : ‖(4 : F) * t‖ ≤ ε'
         exact (pow_le_pow_iff_left₀ (mul_nonneg (norm_nonneg _) (norm_nonneg _)) hε0 two_ne_zero).1 hsq
       · rw [max_eq_left hc, ← sq]; exact hh
   ext a
-  simp only [Set.mem_image, mem_fibre]
+  simp only [Set.mem_image]
   constructor
   · rintro ⟨haD, hat⟩
     refine ⟨a - a₀, ⟨?_, ?_⟩, by ring⟩
@@ -320,7 +326,7 @@ theorem isCompact_units_annulus [ProperSpace F] {r₁ : ℝ} (r₂ : ℝ) (hr₁
   have himg : ((↑) : Fˣ → F) '' {b : Fˣ | r₁ ≤ ‖(b : F)‖ ∧ ‖(b : F)‖ ≤ r₂} =
       {x : F | r₁ ≤ ‖x‖} ∩ Metric.closedBall (0 : F) r₂ := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Metric.mem_closedBall, dist_zero_right]
     constructor
     · rintro ⟨b, ⟨h1, h2⟩, rfl⟩; exact ⟨h1, h2⟩
     · rintro ⟨h1, h2⟩
@@ -348,7 +354,7 @@ theorem isClosed_Rset (D : ℝ) (t : F) : IsClosed (Rset D t) := by
 theorem preimage_mk_Rset (D : ℝ) (t : F) (b : Fˣ) :
     Prod.mk b ⁻¹' Rset D t = if ‖(b : F)‖ ≤ D then fibre D t (D * ‖(b : F)‖) else ∅ := by
   ext a
-  simp only [Set.mem_preimage, mem_Rset, mem_fibre]
+  simp only [Set.mem_preimage, mem_Rset]
   split_ifs with hb
   · simp only [mem_fibre]; tauto
   · simp only [Set.mem_empty_iff_false, iff_false]; tauto
@@ -567,8 +573,8 @@ theorem measure_Rset_zero_lt_top {D : ℝ} (hD : 0 < D) : (ν.prod μ) (Rset D (
       have hrn : 0 < r ^ n := pow_pos hr0 n
       rw [← div_eq_inv_mul, lt_div_iff₀ hrn, div_le_iff₀ hrn]
       constructor
-      · rintro ⟨h1, h2⟩; refine ⟨?_, ?_⟩ <;> [rw [pow_succ] at h1; skip] <;> nlinarith
-      · rintro ⟨h1, h2⟩; refine ⟨?_, ?_⟩ <;> [rw [pow_succ]; skip] <;> nlinarith
+      · rintro ⟨h1, h2⟩; refine ⟨?_, ?_⟩ <;> [rw [pow_succ] at h1; skip] <;> linarith
+      · rintro ⟨h1, h2⟩; refine ⟨?_, ?_⟩ <;> [rw [pow_succ]; skip] <;> linarith
     rw [this, measure_preimage_mul]
   have hAn : ∀ n, μ (A n) = c ^ n * μ (Metric.closedBall (0 : F) D') := by
     intro n; rw [hA]; simp only; rw [closedBall_mul_pow_eq_image hπne, measure_image_pow_mul μ hc]
@@ -727,8 +733,8 @@ theorem bounds_of_chartFn_ne_zero {Ψ : Matrix (Fin 2) (Fin 2) F → ℂ} {B : �
     (hsupp : ∀ M, Ψ M ≠ 0 → EntryLE M B) {s : F} {b : Fˣ} {a : F} (h : chartFn Ψ s (b, a) ≠ 0) :
     ‖a‖ ≤ B ∧ ‖(b : F)‖ ≤ B ∧ ‖s - a ^ 2‖ ≤ B * ‖(b : F)‖ := by
   have hE := entryLE_of_entryLE_one_add hB (hsupp _ h)
-  refine ⟨by simpa using hE 0 0, by simpa using hE 0 1, ?_⟩
-  have h10 : ‖(s - a ^ 2) / (b : F)‖ ≤ B := by simpa using hE 1 0
+  refine ⟨hE 0 0, hE 0 1, ?_⟩
+  have h10 : ‖(s - a ^ 2) / (b : F)‖ ≤ B := hE 1 0
   rwa [norm_div, div_le_iff₀ (norm_pos_iff.2 b.ne_zero)] at h10
 
 theorem integrable_of_bounded_of_support_subset {X : Type*} [MeasurableSpace X] {ρ : Measure X} {f : X → ℂ}
@@ -781,8 +787,7 @@ theorem measure_SII_lt_top {δ B : ℝ} (hδ : 0 < δ) (hB : 0 < B) (s : F) : (�
             rw [hu']; exact ⟨fun h => ⟨h.2.1, h.2.2⟩, fun h => ⟨ha, h.1, h.2⟩⟩
           have hmem2 : b ∈ (fun b => u⁻¹ * b) ⁻¹' Ann ↔
               δ * (‖(b : F)‖ / ‖(u : F)‖) < 1 ∧ 1 ≤ B * (‖(b : F)‖ / ‖(u : F)‖) := by
-            simp only [Set.mem_preimage, hAnn, Set.mem_setOf_eq, Units.val_mul, Units.val_inv_eq_inv_val, norm_mul,
-              norm_inv, inv_mul_eq_div, Units.val_div_eq_div_val, norm_div]
+            simp only [Set.mem_preimage, hAnn, Set.mem_setOf_eq, Units.val_mul, Units.val_inv_eq_inv_val, norm_inv, inv_mul_eq_div, Units.val_div_eq_div_val, norm_div]
           rw [hmem1, hmem2, mul_div_assoc', mul_div_assoc', div_lt_one hun, le_div_iff₀ hun, one_mul]
         rw [this, measure_preimage_mul]
     · rw [Set.indicator_of_notMem (by simpa using ha)]
@@ -813,7 +818,7 @@ theorem integrable_chartFn {Ψ : Matrix (Fin 2) (Fin 2) F → ℂ} {δ B C : ℝ
     have h1 : ‖t‖ ≤ ‖t‖ * B := le_mul_of_one_le_right (norm_nonneg _) hB
     have h2 : δ ^ 3 ≤ δ ^ 2 := pow_le_pow_of_le_one hδ.le hδ1 (by norm_num)
     exact h1.trans (htB.trans h2)
-  have hρδ : ρ ≤ δ := by rw [hρ, div_le_iff₀ hδ]; nlinarith [ht2]
+  have hρδ : ρ ≤ δ := by rw [hρ, div_le_iff₀ hδ]; linarith [ht2]
   refine integrable_of_bounded_of_support_subset ((hcont.comp (continuous_chart s)).measurable) (fun q => hbdd _)
     (S := ({b : Fˣ | ρ ≤ ‖(b : F)‖ ∧ ‖(b : F)‖ ≤ B} ×ˢ Metric.closedBall (0 : F) B) ∪ SII δ B s) ?_ ?_
   · exact (measure_union_lt_top
@@ -933,7 +938,7 @@ theorem integral_chartFn_eq_zero_param {Ψ : Matrix (Fin 2) (Fin 2) F → ℂ} {
     have h1 : ‖t‖ ≤ ‖t‖ * B := le_mul_of_one_le_right (norm_nonneg _) hB
     have h2 : δ ^ 3 ≤ δ ^ 2 := pow_le_pow_of_le_one hδ.le hδ1 (by norm_num)
     exact h1.trans (htB.trans h2)
-  have hρδ : ρ ≤ δ := by rw [hρdef, div_le_iff₀ hδ]; nlinarith [ht2]
+  have hρδ : ρ ≤ δ := by rw [hρdef, div_le_iff₀ hδ]; linarith [ht2]
   have h0t : ‖(0 : F)‖ ≤ ‖t‖ := by rw [norm_zero]; exact norm_nonneg _
   have hint : Integrable (chartFn Ψ t) (ν.prod μ) :=
     integrable_chartFn hδ hδ1 hB hinv hsupp hbdd hvan1 hcont ht0 htB le_rfl
@@ -945,7 +950,7 @@ theorem integral_chartFn_eq_zero_param {Ψ : Matrix (Fin 2) (Fin 2) F → ℂ} {
     continuous_norm.comp (Units.continuous_val.comp continuous_fst)
   have hR₁m : MeasurableSet R₁ := (isClosed_le continuous_const hcont1).measurableSet
   have hR₁c : R₁ᶜ = {b : Fˣ | ‖(b : F)‖ < ρ} ×ˢ (Set.univ : Set F) := by
-    ext q; simp [hR₁, not_le]
+    ext q; simp [hR₁]
   rw [← integral_add_compl hR₁m hint, ← integral_add_compl hR₁m hint0]
 
   set ψ : F → ℂ := fun x => Ψ (1 + E10 x) with hψdef
@@ -1025,7 +1030,7 @@ theorem integral_chartFn_eq_zero_param {Ψ : Matrix (Fin 2) (Fin 2) F → ℂ} {
         · exact h
         · exact absurd ⟨a, h⟩ hex
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 hbad] with a ha
-    simp only [Set.mem_setOf_eq, not_or] at ha
+    simp only [not_or] at ha
     obtain ⟨ha0, hta⟩ := ha
     rw [hG]; simp only
     by_cases haδ : a ∈ Metric.closedBall (0 : F) δ
@@ -1045,7 +1050,7 @@ theorem chi_of_mem {δ : ℝ} {M : Matrix (Fin 2) (Fin 2) F} (h : EntryLE (M - 1
   Set.indicator_of_mem (by exact h) _
 
 theorem chi_of_not_mem {δ : ℝ} {M : Matrix (Fin 2) (Fin 2) F} (h : ¬ EntryLE (M - 1) δ) : chi δ M = 0 :=
-  Set.indicator_of_notMem (by exact h) _
+  Set.indicator_of_notMem (h) _
 
 theorem norm_chi_le (δ : ℝ) (M : Matrix (Fin 2) (Fin 2) F) : ‖chi δ M‖ ≤ 1 := by
   by_cases h : EntryLE (M - 1) δ
@@ -1079,12 +1084,12 @@ omit [IsUltrametricDist F] in
 theorem entryLE_Y_iff (δ : ℝ) (t a : F) (b : F) :
     EntryLE (Y t a b) δ ↔ ‖a‖ ≤ δ ∧ ‖b‖ ≤ δ ∧ ‖(t - a ^ 2) / b‖ ≤ δ := by
   constructor
-  · intro h; exact ⟨by simpa using h 0 0, by simpa using h 0 1, by simpa using h 1 0⟩
+  · intro h; exact ⟨h 0 0, h 0 1, h 1 0⟩
   · rintro ⟨ha, hb, hc⟩ i j
     fin_cases i <;> fin_cases j
-    · simpa using ha
-    · simpa using hb
-    · simpa using hc
+    · exact ha
+    · exact hb
+    · exact hc
     · simpa using ha
 
 theorem chartFn_chi (δ : ℝ) (t : F) : chartFn (chi δ) t = (Rset δ t).indicator fun _ => (1 : ℂ) := by

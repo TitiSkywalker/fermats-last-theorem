@@ -1,7 +1,13 @@
-import Definitions.Def_LatticeTreeOrbital
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+module
+public import Definitions.Def_LatticeTreeOrbital
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -46,7 +52,7 @@ def vertPermHom : GL (Fin 2) K →* Equiv.Perm (Vertex R K) := MulAction.toPermH
 
 theorem scalar_eq_scalarGL (c : Kˣ) : Matrix.GeneralLinearGroup.scalar (Fin 2) c = scalarGL c := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.coe_scalar, scalarGL_coe, Matrix.one_apply, Matrix.diagonal_apply]
+  simp [Matrix.GeneralLinearGroup.coe_scalar, Matrix.one_apply, Matrix.diagonal_apply]
 
 theorem scalar_smul_vertex (c : Kˣ) (v : Vertex R K) : Matrix.GeneralLinearGroup.scalar (Fin 2) c • v = v := by
   rw [scalar_eq_scalarGL]

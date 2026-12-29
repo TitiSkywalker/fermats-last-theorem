@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
-import Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le
+public import Theorems.Thm_ProjSpaceCech_Twist_subsingleton_cohomology_of_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_Twist_subsingleton_cohomology_of_neg_le
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem Twist.img_face {i : ℕ} (s : Idx n (i + 1))
       = (Idx.img n s).erase (s.1 j) := by
   ext x
   simp only [Idx.img, Idx.face, mem_image, mem_univ, true_and,
-    mem_erase, Function.comp_apply]
+    mem_erase]
   constructor
   · rintro ⟨k, rfl⟩
     exact ⟨s.2.injective.ne (Fin.succAbove_ne j k), Fin.succAbove j k, rfl⟩
@@ -68,7 +73,7 @@ p2m_open_scoped "ProjSpaceCech.Twist" in
 theorem Twist.img_altOfFinset {i : ℕ} (T : Finset (Fin (n + 1)))
     (hT : T.card = i + 1) :
     Idx.img n (Twist.altOfFinset T hT) = T := by
-  simp only [Idx.img, Twist.altOfFinset]
+  simp only [Idx.img]
   exact Finset.image_orderEmbOfFin_univ T hT
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
@@ -465,7 +470,7 @@ theorem Twist.dh_hd_coeff (j₁ : Fin (n + 1)) (i : ℕ)
         rw [Twist.altPos_eq_card, Twist.img_altInsert,
           Finset.filter_insert, hQ_def]
         split_ifs with h
-        · rw [Finset.card_insert_of_notMem (by simp [mem_filter, hmem])]
+        · rw [Finset.card_insert_of_notMem (by simp [hmem])]
         · rfl
       have hinsval :
           (Twist.insPos (Idx.face n s j) j₁ hjface : ℕ)
@@ -474,7 +479,7 @@ theorem Twist.dh_hd_coeff (j₁ : Fin (n + 1)) (i : ℕ)
           Finset.filter_erase, hP_def]
         split_ifs with h
         · rw [Finset.card_erase_of_mem (Finset.mem_filter.mpr ⟨hms, h⟩)]
-        · rw [Finset.erase_eq_of_notMem (by simp [mem_filter, h])]; omega
+        · rw [Finset.erase_eq_of_notMem (by simp [h])]; omega
       have hPpos : (if m < j₁ then 1 else 0) ≤ P := by
         split_ifs with h
         · exact Nat.one_le_iff_ne_zero.mpr
@@ -509,7 +514,7 @@ def Twist.sfull : Idx (m + 1) (m + 1) := ⟨id, strictMono_id⟩
 p2m_open_scoped "ProjSpaceCech.Twist" in
 theorem Twist.img_sfull :
     Idx.img (m + 1) (Twist.sfull (m := m)) = Finset.univ := by
-  simp [Idx.img, Twist.sfull, Finset.image_id]
+  simp [Idx.img, Twist.sfull]
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
 theorem Twist.eq_sfull (s : Idx (m + 1) (m + 1)) :

@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_ComponentGroup
-import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
-import Theorems.Thm_ModularCurve_componentGroup_subsingleton
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroup
+public import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
+public import Theorems.Thm_ModularCurve_componentGroup_subsingleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finite_componentGroup_of_pos
 
 set_option autoImplicit false

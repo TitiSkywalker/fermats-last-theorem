@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import Theorems.Thm_CuspForm_heckeTLin_apply_eq_smul_iff
-import Theorems.Thm_CuspForm_heckeULin_apply_eq_smul_iff
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_qCoeff_zero
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
+public import Theorems.Thm_CuspForm_heckeTLin_apply_eq_smul_iff
+public import Theorems.Thm_CuspForm_heckeULin_apply_eq_smul_iff
+public import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeTLin
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isNormalizedEigenform_annihilator_le_of_isPrime
 
 set_option autoImplicit false
@@ -47,7 +50,7 @@ theorem exists_notMem_mul_eq_zero (𝔪 : Ideal A) (h𝔪 : 𝔪.IsMaximal) :
   obtain ⟨r, hr1, hr⟩ := Submodule.exists_sub_one_mem_and_smul_eq_zero_of_fg_of_le_smul
     𝔪 (𝔪 ^ n) (IsNoetherian.noetherian _)
     (le_of_eq (by rw [Ideal.smul_eq_mul, ← pow_succ', hn]))
-  refine ⟨r, n, hn0, fun hr𝔪 => h𝔪.ne_top ?_, fun x hx => by simpa using hr x hx⟩
+  refine ⟨r, n, hn0, fun hr𝔪 => h𝔪.ne_top ?_, fun x hx => hr x hx⟩
   exact (Ideal.eq_top_iff_one 𝔪).mpr (by simpa using 𝔪.sub_mem hr𝔪 hr1)
 
 variable (ρ : A →ₐ[K] Module.End K V)
@@ -334,5 +337,5 @@ theorem solution {N : ℕ} [NeZero N]
   have hxk : x ^ k = 0 := by
     apply Subtype.ext
     have := congrArg Subtype.val hk
-    simpa [x'] using this
+    simpa using this
   exact hx𝔭 (h𝔭.mem_of_pow_mem k (by rw [hxk]; exact 𝔭.zero_mem))

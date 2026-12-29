@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_HasNebentypus_sum_filter_eq_of_sum_eq
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem J_ne_zero (γ : SL(2, ℤ)) (τ : UpperHalfPlane) : J γ τ ≠ 0 := by
   intro h
   have him := congrArg Complex.im h
   simp only [J, Complex.add_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im, zero_mul,
-    add_zero, Complex.zero_im, UpperHalfPlane.coe_im] at him
+    add_zero, Complex.zero_im] at him
   have hc : (γ 1 0 : ℤ) = 0 := by
     have := mul_eq_zero.mp him
     rcases this with h1 | h1
@@ -150,7 +156,7 @@ theorem main [NeZero N] [DecidableEq (DirichletCharacter ℂ N)] {ι : Type*} (s
   have heig : ∀ ψ ∈ T, ∀ γ : P, D γ (v ψ) = β ψ γ • v ψ := by
     intro ψ _ γ
     rw [hv]
-    simp only [D, β, map_sub, smul_sub]
+    simp only [D, map_sub, smul_sub]
     congr 1
     · rw [coe_sum, map_sum, Finset.smul_sum]
       refine Finset.sum_congr rfl fun i hi => ?_

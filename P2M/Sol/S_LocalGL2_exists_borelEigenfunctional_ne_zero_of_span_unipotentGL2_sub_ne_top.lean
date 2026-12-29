@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LocalGL2_iwasawa_decomposition
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_exists_borelEigenfunctional_ne_zero_of_span_unipotentGL2_sub_ne_top
 
 set_option autoImplicit false
@@ -239,7 +244,7 @@ theorem diagOne_mul_nU (a : Fˣ) (t : F) :
 
 theorem scalar_mul_comm (a : Fˣ) (g : G) :
     (Matrix.GeneralLinearGroup.scalar (Fin 2) a : G) * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) a := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply] <;> ring
+  apply gl_eq_of_entries <;> simp <;> ring
 
 theorem borel_eq (g : G) (hg : (g : Mat) 1 0 = 0) (hp : (g : Mat) 0 0 ≠ 0) (hr : (g : Mat) 1 1 ≠ 0) :
     g = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 ((g : Mat) 1 1) hr) *
@@ -587,7 +592,7 @@ theorem main (hN : VN π ≠ ⊤) :
       rintro _ ⟨a, g, hg, rfl⟩
       rw [← hof_smul]
       refine Submodule.smul_mem _ _ (Submodule.subset_span ?_)
-      simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe]
+      simp only [Finset.coe_image, Set.mem_image]
       exact ⟨g, hg, rfl⟩
     exact Submodule.span_le.mpr hgens hq
   haveI : Nontrivial (V ⧸ VN π) := Submodule.Quotient.nontrivial_iff.mpr hN
@@ -605,7 +610,7 @@ theorem main (hN : VN π ≠ ⊤) :
     intro q
     obtain ⟨w, rfl⟩ := Submodule.Quotient.mk_surjective (VN π) q
     have := congrArg (fun f : V →ₗ[ℂ] ℂ => f w) h0
-    simpa using this
+    exact this
   ·
     intro x w
     show lam (Submodule.Quotient.mk (π (nU x) w)) = lam (Submodule.Quotient.mk w)

@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
-import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
-import Theorems.Thm_AlgebraicGeometry_ProjSpace_map_preimage_basicOpen_X
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCover
+public import Definitions.Def_AlgebraicGeometry_ProjTwistDatum
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearEquiv_baseChange_cochain_twist_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_ProjSpace_exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ProjSpace_ker_baseChange_le_range_and_finrank_ker_eq_of_point_of_isPullback
 
 set_option autoImplicit false
@@ -70,7 +73,7 @@ theorem restrictFun_app_pullAway (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n
     have := Proj.awayToSection_comp_appLE (ProjSpace.mvMapGraded A B n) (ProjSpace.irrelevant_le_map_mvMapGraded A B n)
       (ProjSpace.X_mem_one A n i)
     have h := congrArg (fun ψ => ψ.hom a) this
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h
     have h' : ((ProjSpace.map A B n).appLE (Proj.basicOpen 𝒜A (MvPolynomial.X i))
         ((ProjSpace.map A B n) ⁻¹ᵁ Proj.basicOpen 𝒜A (MvPolynomial.X i)) le_rfl).hom
         ((Proj.awayToSection 𝒜A (MvPolynomial.X i)).hom a)
@@ -82,7 +85,7 @@ theorem restrictFun_app_pullAway (hcomp : e ≫ ι = ι' ≫ ProjSpace.map A B n
 
   have s4 := congrArg (fun ψ => ψ.hom (Away.map (ProjSpace.mvMapGraded A B n) (MvPolynomial.X i) a))
     (Proj.awayMap_awayToSection 𝒜B (one_mem_zero (n := n) B) (X_eq_mvMapGraded_mul_one (A := A) B i))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at s4
+  simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at s4
 
   have s5 : (Proj.awayToSection 𝒜B (MvPolynomial.X i)).hom (toB (A := A) B i a)
       = ((Proj 𝒜B).presheaf.map (homOfLE (Proj.basicOpen_mono 𝒜B _ _
@@ -149,7 +152,7 @@ theorem toB_mk (i : Fin (n + 1)) (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (h
     apply HomogeneousLocalization.val_injective
     rw [Away.map, HomogeneousLocalization.map_mk, HomogeneousLocalization.val_mk, HomogeneousLocalization.val_mk,
       Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-    exact ⟨1, by simp [map_pow]⟩
+    exact ⟨1, by simp⟩
   apply HomogeneousLocalization.val_injective
   rw [toB, RingHom.comp_apply, step, val_awayMap_mk, HomogeneousLocalization.val_mk]
   simp only [one_pow, mul_one]
@@ -283,7 +286,7 @@ theorem solution
     show (ProjSpace.twist (ιK ≫ ProjSpace.π K n) ιK d).d (ProjSpace.stdCoverPullback ιK) 0 (cK p) = 0
     funext s
     rw [OModulePresheaf.d_apply, Fin.sum_univ_two]
-    simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_smul, hcK, OModulePresheaf.res_res]
+    simp only [Fin.val_zero, pow_zero, Fin.val_one, pow_one, neg_smul, hcK, OModulePresheaf.res_res]
     exact add_neg_cancel _
   have hrange_ge : (ProjSpace.twist (ιK ≫ ProjSpace.π K n) ιK d).H0 (ProjSpace.stdCoverPullback ιK) ≤ LinearMap.range cK := by
     intro c hc

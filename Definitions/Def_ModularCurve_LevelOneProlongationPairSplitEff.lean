@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPairSplit
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPairSplit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 

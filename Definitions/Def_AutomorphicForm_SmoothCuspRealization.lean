@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_HeckeEigensystemMap
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open IsDedekindDomain NumberField MeasureTheory Matrix
 open AutomorphicForm HeckeIntegralSeam

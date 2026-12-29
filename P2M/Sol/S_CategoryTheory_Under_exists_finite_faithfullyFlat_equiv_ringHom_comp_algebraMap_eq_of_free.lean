@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Under_exists_finite_faithfullyFlat_equiv_ringHom_comp_algebraMap_eq_of_free
 
 set_option autoImplicit false
@@ -90,7 +96,7 @@ theorem solution
     have h1 : (CommRingCat.pushoutCocone R₀ W H).inr ≫ hc.desc (coc R₀ H W B' b χ) = (coc R₀ H W B' b χ).inr :=
       hc.fac (coc R₀ H W B' b χ) WalkingSpan.right
     have h2 := congrArg CommRingCat.Hom.hom h1
-    simp only [CommRingCat.pushoutCocone_inr, PushoutCocone.mk_inr, CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h2
+    simp only [CommRingCat.pushoutCocone_inr, PushoutCocone.mk_inr, CommRingCat.hom_comp] at h2
     exact h2
   · intro g
     apply Subtype.ext
@@ -98,7 +104,7 @@ theorem solution
     rw [fwd_right]
     have hg : CommRingCat.ofHom (algebraMap W (W ⊗[R₀] H)) ≫ g.1.right = b.right := by
       have := congrArg CommaMorphism.right g.2
-      simp only [Under.comp_right, Under.homMk_right] at this
+      simp only [Under.comp_right] at this
       exact this
     apply PushoutCocone.IsColimit.hom_ext hc
     · erw [hc.fac (coc R₀ H W B' b _) WalkingSpan.left, hinl]

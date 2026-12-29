@@ -1,21 +1,22 @@
-import Definitions.Def_GaloisRep_Adic
-import Theorems.Thm_FrobeniusDensity_statement
-import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.RingTheory.Filtration
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
-import Theorems.Thm_GaloisRepAdic_det_baseChangeAlong
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Adic
+public import Theorems.Thm_FrobeniusDensity_statement
+public import Theorems.Thm_FrobeniusDensity_exists_frobenius_conj_pow_of_statement
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.RingTheory.Filtration
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_of_forall_quotient
+public import Theorems.Thm_GaloisRepAdic_det_baseChangeAlong
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_detIsCyclotomic_of_forall_frobenius_det_eq
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 
@@ -108,7 +109,7 @@ lemma det_map_quotient_eq_pow_of_fixes {A : Type} [CommRing A] [IsLocalRing A]
   have h0 : Ideal.Quotient.mk I ((LinearMap.charpoly (ρ.ρ σ)).coeff 0) =
       Ideal.Quotient.mk I ((LinearMap.charpoly ((ρ.ρ τ) ^ j)).coeff 0) := by
     have hc := congrArg (fun P => P.coeff 0) h
-    simpa [Polynomial.coeff_map] using hc
+    simpa using hc
   have hd1 : LinearMap.det (ρ.ρ σ) = (LinearMap.charpoly (ρ.ρ σ)).coeff 0 := by
     rw [LinearMap.det_eq_sign_charpoly_coeff, ρ.finrank_eq, neg_one_sq, one_mul]
   have hd2 : LinearMap.det ((ρ.ρ τ) ^ j) = (LinearMap.charpoly ((ρ.ρ τ) ^ j)).coeff 0 := by
@@ -165,7 +166,7 @@ theorem vs_eq_one_of_pow_eq_one_of_sub_one_mem_nonunits {m : ℕ}
   have hres : residue A (⟨ω, hωA⟩ : A) = 1 := by
     have hmem : (⟨ω, hωA⟩ : A) - 1 ∈ IsLocalRing.maximalIdeal A := by
       rw [← A.coe_mem_nonunits_iff]
-      simpa using h1
+      exact h1
     have h0 := Ideal.Quotient.eq_zero_iff_mem.mpr hmem
     rwa [map_sub, map_one, sub_eq_zero] at h0
   have hgeom : (∑ i ∈ Finset.range m, (⟨ω, hωA⟩ : A) ^ i) = 0 := by
@@ -177,7 +178,7 @@ theorem vs_eq_one_of_pow_eq_one_of_sub_one_mem_nonunits {m : ℕ}
   refine hm ?_
   have h0 := congrArg (residue A) hgeom
   rw [map_sum, map_zero] at h0
-  simp only [map_pow, hres, one_pow] at h0
+  simp only [map_pow, hres] at h0
   simpa using h0
 
 theorem vs_natCast_mem_maximalIdeal_of_liesOverPrime {q : ℕ} (h : A.LiesOverPrime q) :

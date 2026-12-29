@@ -1,20 +1,17 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_DedekindDomain_IntegralClosure
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_eq_psiLocal_trace
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_mul_of_hasConductorExponentAt_zero
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_stdRootNumberAt_comp_norm_of_inertiaDeg_eq_one
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -311,7 +308,7 @@ private theorem mem_maximalIdeal_pow_iff (a : ℕ) (x : v.adicCompletionIntegers
     induction a generalizing x with
     | zero =>
       have hx1 : Valued.v (x : v.adicCompletion K) ≤ 1 := x.2
-      simpa using hx1
+      exact hx1
     | succ a ih =>
       rw [pow_succ] at hx
       refine Submodule.mul_induction_on hx ?_ ?_
@@ -441,7 +438,7 @@ private theorem exists_mem_coset {a : ℕ} {u : v.adicCompletion K} (hu : Valued
     hxunit.map _
   refine ⟨hmk.unit, ?_⟩
   have := mem_coset_of_mk_eq K v a hmk.unit (x := x) hmk.unit_spec.symm
-  simpa [hxdef] using this
+  simpa using this
 
 private theorem setOf_valued_eq_one_eq_iUnion {a : ℕ} (ha : 1 ≤ a) :
     {u : v.adicCompletion K | Valued.v u = 1}
@@ -607,7 +604,7 @@ private theorem norm_apply_eq_one_of_valued_eq_one (χ : (v.adicCompletion K)ˣ 
   have hval : Valued.v (((x ^ m : v.adicCompletionIntegers K) : v.adicCompletion K) - 1)
       ≤ WithZero.exp (-(a : ℤ)) := by
     have h := (mk_eq_mk_iff K v a (x ^ m) 1).mp hmkpow
-    simpa using h
+    exact h
   have hmem : u ^ m ∈ higherUnitsAt K v a := by
     refine (mem_higherUnitsAt_iff K v).mpr ⟨?_, Or.inr ?_⟩
     · rw [Units.val_pow_eq_pow_val, map_pow, hu, one_pow]
@@ -973,7 +970,7 @@ variable {R : Type} [CommRing R] [Fintype R] [DecidableEq R]
 
 private theorem apply_mul_gaussSum_mulShift (Χ : Rˣ →* ℂˣ) (ψ : AddChar R ℂ) (t : Rˣ) :
     ((Χ t : ℂˣ) : ℂ) * gaussSum Χ (ψ.mulShift (t : R)) = gaussSum Χ ψ := by
-  simp only [gaussSum, AddChar.mulShift_apply, Finset.mul_sum]
+  simp only [gaussSum, Finset.mul_sum]
   simp_rw [← mul_assoc, ← Units.val_mul, ← map_mul]
   exact Fintype.sum_bijective _ (Group.mulLeft_bijective t) _ _ fun _ => rfl
 

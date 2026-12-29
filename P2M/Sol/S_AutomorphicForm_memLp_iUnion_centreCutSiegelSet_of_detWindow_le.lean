@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_memLp_iUnion_centreCutSiegelSet_of_detWindow_le
 
 set_option autoImplicit false
@@ -164,7 +170,7 @@ theorem archDetNorm_centralScalar_mul' (v : InfinitePlace F) (w : (AdeleRing (�
     · rw [centralScalar_apply_ne _ h, if_neg h]
       rfl
   rw [Matrix.det_fin_two, hs, hs, hs, hs]
-  simp [norm_mul]
+  simp
 
 theorem centralScalar_mul_mem_centreCutSiegelSet {c u d₁ d₂ e₁ e₂ : ℝ} {w : (AdeleRing (𝓞 F) F)ˣ}
     (hwf : (w : AdeleRing (𝓞 F) F).2 = 1) (hwa : ∀ v : InfinitePlace F, (w : AdeleRing (𝓞 F) F).1 v ≠ 0)
@@ -221,7 +227,7 @@ theorem measurableSet_iUnion_centreCutSiegelSet (c u d₁ d₂ : ℝ) (T : Finse
   haveI := borelSpace_glBorel (Fin 2) (𝓞 F) F
   refine MeasurableSet.biUnion T.countable_toSet fun x _ => ?_
   have himg : (· * x) '' centreCutSiegelSet F c u d₁ d₂ = (· * x⁻¹) ⁻¹' centreCutSiegelSet F c u d₁ d₂ := by
-    ext g; simp [Set.mem_preimage]
+    ext g; simp
   rw [himg]
   exact (measurableSet_centreCutSiegelSet c u d₁ d₂).preimage (measurable_mul_const x⁻¹)
 
@@ -275,7 +281,7 @@ theorem solution
   suffices hfin : ∫⁻ g in D, f g ∂μ < ⊤ by
     refine ⟨hφm.restrict, ?_⟩
     rw [eLpNorm_eq_lintegral_rpow_enorm_toReal two_ne_zero ENNReal.ofNat_ne_top]
-    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_ofNat, one_div]
+    simp only [ENNReal.toReal_ofNat, ENNReal.rpow_ofNat]
     exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hfin.ne
 
   set ρ : ℝ := dp / d₂ with hρ

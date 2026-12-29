@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_FnTwist
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_FnTwist
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasArchType0_fnTwist
 
 set_option autoImplicit false
@@ -45,11 +51,11 @@ theorem det_adelicArchGLInclAt_eq_one (w : InfinitePlace F) (k : GL (Fin 2) w.Co
     · subst hv
       have h5 : (Pi.evalRingHom (fun v : InfinitePlace F => v.Completion) v).mapMatrix
           (archMatrixUpdate F v (k : Matrix (Fin 2) (Fin 2) v.Completion)) = (k : Matrix (Fin 2) (Fin 2) v.Completion) := by
-        ext i j; simp [RingHom.mapMatrix_apply, Matrix.map_apply, archMatrixUpdate_apply_self]
+        ext i j; simp [RingHom.mapMatrix_apply, archMatrixUpdate_apply_self]
       rw [h4, h5, hk]
     · have h5 : (Pi.evalRingHom (fun v : InfinitePlace F => v.Completion) v).mapMatrix
           (archMatrixUpdate F w (k : Matrix (Fin 2) (Fin 2) w.Completion)) = 1 := by
-        ext i j; simp [RingHom.mapMatrix_apply, Matrix.map_apply, archMatrixUpdate_apply_of_ne F w _ i j hv]
+        ext i j; simp [Matrix.map_apply, archMatrixUpdate_apply_of_ne F w _ i j hv]
       rw [h4, h5, Matrix.det_one]
   ·
     have h1 : ((A : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)).det).2

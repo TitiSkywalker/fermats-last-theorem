@@ -1,14 +1,19 @@
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
-import Theorems.Thm_AlgebraicCurve_Place_smul_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_smul
-import Theorems.Thm_ModularCurve_inertiaDegAlong_heckeAlphaC_eq_one
-import Theorems.Thm_ModularCurve_exists_algEquiv_atkinLehner_fullC_of_prime_of_not_dvd
-import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
-import Theorems.Thm_ModularCurve_inertiaDegAlong_heckeBetaC_eq_one
-import Theorems.Thm_ModularCurve_placeWidthChar_restrictAlong_mul_ramificationIndexAlong_heckeAlphaC_heckeBetaC_cross_of_prime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
+public import Theorems.Thm_AlgebraicCurve_Place_smul_restrictAlong
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_smul
+public import Theorems.Thm_ModularCurve_inertiaDegAlong_heckeAlphaC_eq_one
+public import Theorems.Thm_ModularCurve_exists_algEquiv_atkinLehner_fullC_of_prime_of_not_dvd
+public import Theorems.Thm_ModularCurve_charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul
+public import Theorems.Thm_ModularCurve_inertiaDegAlong_heckeBetaC_eq_one
+public import Theorems.Thm_ModularCurve_placeWidthChar_restrictAlong_mul_ramificationIndexAlong_heckeAlphaC_heckeBetaC_cross_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular WeierstrassCurve.Affine.instIsDiscreteValuationRingSubtypeFunctionFieldMemValuationSubringValuationSubringWithZeroMultiplicativeIntValuationInfty WeierstrassCurve.Affine.valuationInfty_isNontrivial WeierstrassCurve.veluQuotient2_isShortNF WeierstrassCurve.instIsShortNFMk AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero WeierstrassCurve.veluQuotientOfSums_a₂ WeierstrassCurve.veluQuotientOfSums_a₁ WeierstrassCurve.veluQuotientOfSums_a₃ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec
@@ -132,7 +137,7 @@ private theorem exists_roofAut_swap (M s q' : ℕ) [NeZero M] [NeZero s] (hs : s
       (∀ x, σ (heckeAlphaC k M s x) = heckeBetaC k M s x) ∧
         (∀ x, σ (heckeBetaC k M s x) = heckeAlphaC k M s x) := by
   obtain ⟨σ, h₁, h₂⟩ := exists_algEquiv_roof_comp_swap M s q' hs hsq' hq'M hsM (k := k)
-  exact ⟨σ, fun x => by simpa using AlgHom.congr_fun h₁ x, fun x => by simpa using AlgHom.congr_fun h₂ x⟩
+  exact ⟨σ, fun x => AlgHom.congr_fun h₁ x, fun x => AlgHom.congr_fun h₂ x⟩
 
 private theorem inertiaDegAlong_heckeBetaC_eq_one' (M s : ℕ) [NeZero M] [NeZero s]
     {k : Type*} [Field k] [IsAlgClosed k] (hβ : HeckeBetaCIntegral k M s)
@@ -153,19 +158,19 @@ private theorem legswap_generic {K F F' : Type*} [Field K] [Field F] [Field F'] 
   have hrel₁' : ∀ x, ψ x = σ.symm (φ x) := fun x => by
     rw [← hσψ x, AlgEquiv.symm_apply_apply]
   have hres_φ : ∀ w : Place K F', (σ • w).restrictAlong φ hφ = w.restrictAlong ψ hψ := fun w => by
-    simpa using Place.smul_restrictAlong φ ψ hφ hψ σ 1 (fun x => by simpa using hrel₁ x) w
+    simpa using Place.smul_restrictAlong φ ψ hφ hψ σ 1 (fun x => hrel₁ x) w
   have hres_ψ : ∀ w : Place K F', (σ • w).restrictAlong ψ hψ = w.restrictAlong φ hφ := fun w => by
-    simpa using Place.smul_restrictAlong ψ φ hψ hφ σ 1 (fun x => by simpa using hrel₂ x) w
+    simpa using Place.smul_restrictAlong ψ φ hψ hφ σ 1 (fun x => hrel₂ x) w
   have hres_φ' : ∀ w : Place K F', (σ.symm • w).restrictAlong ψ hψ = w.restrictAlong φ hφ := fun w => by
-    simpa using Place.smul_restrictAlong ψ φ hψ hφ σ.symm 1 (fun x => by simpa using hrel₁' x) w
+    simpa using Place.smul_restrictAlong ψ φ hψ hφ σ.symm 1 (fun x => hrel₁' x) w
   have hram : ∀ w : Place K F', (σ • w).ramificationIndexAlong φ = w.ramificationIndexAlong ψ := fun w =>
-    Place.ramificationIndexAlong_smul φ ψ σ 1 (fun x => by simpa using hrel₁ x) w
+    Place.ramificationIndexAlong_smul φ ψ σ 1 (fun x => hrel₁ x) w
   have hinv₁ : ∀ w : Place K F', σ.symm • σ • w = w := fun w => by
     rw [← AlgEquiv.aut_inv, inv_smul_smul]
   have hinv₂ : ∀ w : Place K F', σ • σ.symm • w = w := fun w => by
     rw [← AlgEquiv.aut_inv, smul_inv_smul]
   rw [Divisor.correspondence_single, Divisor.correspondence_single]
-  simp only [Finsupp.coe_finsetSum, Finset.sum_apply, hfφ, hfψ, Nat.cast_one, mul_one, one_mul]
+  simp only [Finsupp.coe_finsetSum, Finset.sum_apply, hfφ, hfψ, Nat.cast_one, one_mul]
   refine Finset.sum_nbij' (fun w => σ • w) (fun w => σ.symm • w) ?_ ?_ ?_ ?_ ?_
   · intro w hw
     rw [Place.mem_fiberAlong] at hw ⊢

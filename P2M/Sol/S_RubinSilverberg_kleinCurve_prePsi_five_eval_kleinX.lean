@@ -1,7 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
-import Definitions.Def_EllipticCurve_RubinSilverbergFamily
-import Mathlib.Tactic.Ring
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+public import Definitions.Def_EllipticCurve_RubinSilverbergFamily
+public import Mathlib.Tactic.Ring
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RubinSilverberg_kleinCurve_prePsi_five_eval_kleinX
 
 open Polynomial WeierstrassCurve RubinSilverberg
@@ -15,7 +21,7 @@ variable {K : Type*} [Field K]
 theorem preΨ'_five {R : Type*} [CommRing R] (W : WeierstrassCurve R) :
     W.preΨ' 5 = W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 := by
   have h := W.preΨ'_odd 0
-  simpa [preΨ'_four, preΨ'_two, preΨ'_one, preΨ'_three] using h
+  simpa [preΨ'_four, preΨ'_one, preΨ'_three] using h
 
 theorem eval_preΨ'_five_of_short {R : Type*} [CommRing R] (W : WeierstrassCurve R) (h₁ : W.a₁ = 0)
     (h₂ : W.a₂ = 0) (h₃ : W.a₃ = 0) (x : R) :

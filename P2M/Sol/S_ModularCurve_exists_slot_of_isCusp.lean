@@ -1,35 +1,31 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_QAdicPlace
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_le_finrank
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
-import Theorems.Thm_ModularCurve_isCusp_iff_ord_neg
-import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
-import Theorems.Thm_ModularCurve_functionFieldGeneration
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin_pair
-import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_jqN
-import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
-import Theorems.Thm_ModularCurve_order_qExpand
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.FieldTheory.Relrank
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Data.Int.CardIntervalMod
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_QAdicPlace
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg_le_finrank
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_subsingleton_setOf_forall_ne_ofHeightOneSpectrum
+public import Theorems.Thm_ModularCurve_isCusp_iff_ord_neg
+public import Theorems.Thm_ModularCurve_minpoly_jqN_map_eq_prod_slots
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_modularFunctionField_eq_full
+public import Theorems.Thm_ModularCurve_functionFieldGeneration
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin_pair
+public import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
+public import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_laurentBaseChange_adjoin
+public import Theorems.Thm_ModularCurve_dedekindPsi_pos
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_hasRamBound
+public import Mathlib.Data.Int.CardIntervalMod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_slot_of_isCusp
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.aeval_heckeGen ModularCurve.coe_mTorsionGaloisRep_apply ModularCurve.eisensteinSystem_of_dvd ModularCurve.eisensteinSystem_of_not_dvd FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -210,7 +206,7 @@ theorem hasRamBound_puiseuxRamEmb {e : ℕ} (he : 0 < e) (x : LaurentSeries K) :
     HahnSeries.HasRamBound e (HahnSeries.puiseuxRamEmb he x) := by
   intro q hq
   have hq' : q ∈ ⇑(HahnSeries.ramScale e) '' x.support := by
-    simpa [HahnSeries.puiseuxRamEmb, HahnSeries.embDomainRingHom] using
+    simpa [HahnSeries.embDomainRingHom] using
       HahnSeries.support_embDomain_subset hq
   obtain ⟨k, -, rfl⟩ := hq'
   exact ⟨k, rfl⟩
@@ -237,7 +233,7 @@ theorem laurentAlgebraMap_eq_C (c : K) :
 theorem hahnQAlgebraMap_eq_C (c : K) :
     algebraMap K (HahnSeries ℚ K) c = HahnSeries.C c := by
   rw [HahnSeries.algebraMap_apply']
-  simp [HahnSeries.ofPowerSeries_C]
+  simp
 
 end Transport
 
@@ -731,7 +727,7 @@ theorem mem_slotFinset {N : ℕ} {s : (_ : ℕ) × ℕ} :
       s.1 ∈ N.divisors ∧ s.2 < N / s.1 ∧ Nat.gcd (Nat.gcd s.1 s.2) (N / s.1) = 1 := by
   cases s with
   | mk a b =>
-    simp [slotFinset, Finset.mem_sigma, Finset.mem_filter, Finset.mem_range, and_assoc]
+    simp [slotFinset, Finset.mem_sigma, Finset.mem_filter, and_assoc]
 
 theorem slot_cond_iff (a b d : ℕ) :
     Nat.gcd (Nat.gcd a b) d = 1 ↔ Nat.gcd (Nat.gcd a d) b = 1 := by
@@ -751,7 +747,7 @@ theorem card_range_filter_modEq {d g b : ℕ} (hg : 0 < g) (hgd : g ∣ d) :
   have h := Nat.count_modEq_card (b := g * c) (r := g) hg b
   rw [Nat.count_eq_card_filter_range] at h
   rw [Nat.mul_mod_right] at h
-  simpa using h
+  exact h
 
 section SlotsAux1
 open Polynomial IntermediateField
@@ -815,7 +811,7 @@ theorem card_slotFibre (N : ℕ) [NeZero N] {α : Type*} [DecidableEq α] (P : (
     exact congrArg Sigma.snd h
   ·
     intro s hs
-    simp only [Finset.coe_filter, Set.mem_setOf_eq] at hs
+    simp only [Finset.coe_filter] at hs
     obtain ⟨hsmem, hsP⟩ := hs
     obtain ⟨_, hsb, _⟩ := mem_slotFinset.mp hsmem
     obtain ⟨hfst, hsnd⟩ := (hP s hsmem s₀ hs₀).mp hsP
@@ -1139,7 +1135,7 @@ theorem main_exhaustion (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N)
       have f1 : (1 : ℤ) ≤ (w.inertiaDeg (RatFunc K) : ℤ) := by
         exact_mod_cast Place.inertiaDeg_pos (F := RatFunc K) w
       have := mul_le_mul e1 f1 zero_le_one (le_trans zero_le_one e1)
-      simpa using this
+      exact this
     rw [Finset.sum_insert hwPS] at hsum
     linarith
   obtain ⟨⟨a, b⟩, hs, rfl⟩ := hexists

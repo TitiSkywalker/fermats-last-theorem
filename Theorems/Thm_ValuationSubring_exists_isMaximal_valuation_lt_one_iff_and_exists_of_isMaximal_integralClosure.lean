@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
+module
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.exists_isMaximal_valuation_lt_one_iff_and_exists_of_isMaximal_integralClosure
     {E F : Type*} [Field E] [Field F] [Algebra E F]

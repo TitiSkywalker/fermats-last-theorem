@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_surjective_and_apply_eq_zero_iff_of_linearMap_matrix_zmod
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem single_mul_mul_single (X : Matrix (Fin 2) (Fin 2) (ZMod N)) (p i j q : F
   fin_cases p <;> fin_cases q <;> fin_cases r <;> fin_cases s <;> fin_cases i <;> fin_cases j <;> simp
 
 theorem E_sum : E 0 0 + E 1 1 = (1 : Matrix (Fin 2) (Fin 2) (ZMod N)) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [E, Matrix.single, Matrix.one_apply]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [E, Matrix.one_apply]
 
 theorem injective_of_ringHom (θ : Matrix (Fin 2) (Fin 2) (ZMod N) →+* Matrix (Fin 2) (Fin 2) (ZMod N)) :
     Function.Injective θ := by
@@ -62,7 +68,7 @@ theorem solution
   have hψN : ∀ y : ↥Λ, ψ ((N : ℤ) • y) = 0 := by
     intro y
     rw [map_zsmul, zsmul_eq_mul, Int.cast_natCast]
-    ext i j; simp [Matrix.mul_apply, ZMod.natCast_self]
+    ext i j; simp [ZMod.natCast_self]
   have hwd : ∀ m m' : ↥Λ, φ m = φ m' → ψ m = ψ m' := by
     intro m m' h
     have h0 : φ (m - m') = 0 := by rw [map_sub, h, sub_self]

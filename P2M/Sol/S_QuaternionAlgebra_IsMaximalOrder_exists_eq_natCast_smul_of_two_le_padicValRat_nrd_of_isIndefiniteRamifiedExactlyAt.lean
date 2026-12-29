@@ -1,18 +1,17 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_Submodule_LocalBox
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_coe_localBox_eq_setOf_norm_nrd_le_one_of_forall_isUnit
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_intCast_eq_nrd_and_exists_intCast_eq_trd
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_mem_dvd_nrd_forall_ne_smul
-import Theorems.Thm_QuaternionAlgebra_nrd_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_ringEquiv_coe_localBox_eq_setOf_norm_nrd_le_one_of_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_mem_dvd_nrd_forall_ne_smul
+public import Theorems.Thm_QuaternionAlgebra_nrd_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_eq_natCast_smul_of_two_le_padicValRat_nrd_of_isIndefiniteRamifiedExactlyAt
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -328,17 +327,17 @@ theorem eq_coe_re_of_tmul_one_eq (z : ℍ[ℚ, a, b]) (e : Kv)
     simpa using this
   set B := QuaternionAlgebra.basisOneIJK (R := ℚ) a 0 b with hB
   have hrep := congrArg (fun t => (Algebra.TensorProduct.basis Kv B).repr t) h'
-  simp only [Algebra.TensorProduct.basis_repr_tmul, one_smul] at hrep
+  simp only [Algebra.TensorProduct.basis_repr_tmul] at hrep
   have hcoord : ∀ i : Fin 4, algebraMap ℚ Kv (B.repr z i) = e * algebraMap ℚ Kv (B.repr 1 i) := by
     intro i
     have := DFunLike.congr_fun hrep i
-    simpa [Finsupp.mapRange_apply] using this
+    simpa using this
   have hinj : Function.Injective (algebraMap ℚ Kv) := (algebraMap ℚ Kv).injective
   have h1 := hcoord 1
   have h2 := hcoord 2
   have h3 := hcoord 3
   rw [hB, QuaternionAlgebra.coe_basisOneIJK_repr, QuaternionAlgebra.coe_basisOneIJK_repr] at h1 h2 h3
-  simp only [Matrix.cons_val_one, Matrix.cons_val, QuaternionAlgebra.imI_one,
+  simp only [Matrix.cons_val, QuaternionAlgebra.imI_one,
     QuaternionAlgebra.imJ_one, QuaternionAlgebra.imK_one, map_zero, mul_zero] at h1 h2 h3
   have e1 : z.imI = 0 := hinj (by rw [map_zero]; exact h1)
   have e2 : z.imJ = 0 := hinj (by rw [map_zero]; exact h2)

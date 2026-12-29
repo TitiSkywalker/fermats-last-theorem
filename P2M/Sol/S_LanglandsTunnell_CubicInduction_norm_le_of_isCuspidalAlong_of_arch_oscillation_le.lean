@@ -1,49 +1,40 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_IdeleBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Mathlib.Topology.Instances.Matrix
-import Definitions.Def_NumberField_AdelicHaar
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Definitions.Def_NumberField_AdelicVolume
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.Analysis.Normed.Ring.Units
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Probability.ConditionalProbability
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.Topology.Algebra.Constructions
+public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Probability.ConditionalProbability
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_norm_le_of_isCuspidalAlong_of_arch_oscillation_le
@@ -65,13 +56,13 @@ private theorem radicalP21_mul_upperUnipotent3 (v : Fin 2 → A) (x y z : A) :
     radicalP21 v * upperUnipotent3 x y z = upperUnipotent3 x y z * radicalP21 ![v 0 - x * v 1, v 1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP21, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [radicalP21, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem radicalP12_mul_upperUnipotent3 (v : Fin 2 → A) (x y z : A) :
     radicalP12 v * upperUnipotent3 x y z = upperUnipotent3 x y z * radicalP12 ![v 0, v 1 + y * v 0] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP12, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 private theorem inv_mul_radicalP21_mul_upperUnipotent3 (v : Fin 2 → A) (x y z : A) :
     (upperUnipotent3 x y z)⁻¹ * radicalP21 v * upperUnipotent3 x y z = radicalP21 ![v 0 - x * v 1, v 1] := by
@@ -98,7 +89,7 @@ private theorem radicalP21_mul_of_coe_eq_diagonal (v : Fin 2 → A) (t : GL (Fin
       t * radicalP21 ![((d 0)⁻¹ : Aˣ) * (v 0 * (d 2 : A)), ((d 1)⁻¹ : Aˣ) * (v 1 * (d 2 : A))] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, hdiag, Matrix.mul_diagonal, Matrix.diagonal_mul]
+    simp [hdiag, Matrix.mul_diagonal, Matrix.diagonal_mul]
 
 private theorem radicalP12_mul_of_coe_eq_diagonal (v : Fin 2 → A) (t : GL (Fin 3) A) (d : Fin 3 → Aˣ)
     (hdiag : (t : Matrix (Fin 3) (Fin 3) A) = Matrix.diagonal fun i => (d i : A)) :
@@ -139,7 +130,7 @@ private def conjDisplacement (s u : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L :=
 private theorem radicalP21_sub_one_mul_self (w : Fin 2 → L) :
     ((radicalP21 w : Matrix (Fin 3) (Fin 3) L) - 1) * ((radicalP21 w : Matrix (Fin 3) (Fin 3) L) - 1) = 0 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem sum_norm_radicalP21_sub_one_apply (w : Fin 2 → L) :
     (∑ m : Fin 3, ∑ l : Fin 3, ‖((radicalP21 w : Matrix (Fin 3) (Fin 3) L) - 1) l m‖) = ‖w 0‖ + ‖w 1‖ := by
@@ -257,11 +248,11 @@ variable {L : Type*} [NormedField L]
 private theorem radicalP12_sub_one_mul_self (w : Fin 2 → L) :
     ((radicalP12 w : Matrix (Fin 3) (Fin 3) L) - 1) * ((radicalP12 w : Matrix (Fin 3) (Fin 3) L) - 1) = 0 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.one_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem sum_norm_radicalP12_sub_one_apply (w : Fin 2 → L) :
     (∑ m : Fin 3, ∑ l : Fin 3, ‖((radicalP12 w : Matrix (Fin 3) (Fin 3) L) - 1) l m‖) = ‖w 0‖ + ‖w 1‖ := by
-  simp [Fin.sum_univ_three, Matrix.one_apply]
+  simp [Fin.sum_univ_three]
 
 private theorem exists_conjDisplacement_radicalP12_eq (x y z : L) {C : ℝ} (hy : ‖y‖ ≤ C) (t : GL (Fin 3) L)
     (d : Fin 3 → Lˣ) (ht : (t : Matrix (Fin 3) (Fin 3) L) = Matrix.diagonal fun i => (d i : L)) (k : GL (Fin 3) L)
@@ -852,7 +843,7 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 private theorem map_upperUnipotent3 (f : A →+* B) (x y z : A) :
     Matrix.GeneralLinearGroup.map f (upperUnipotent3 x y z) = upperUnipotent3 (f x) (f y) (f z) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp
 
 private theorem map_radicalP21 (f : A →+* B) (v : Fin 2 → A) :
     Matrix.GeneralLinearGroup.map f (radicalP21 v) = radicalP21 fun i => f (v i) := by
@@ -1337,7 +1328,7 @@ private theorem exists_algebraMap_eq_coe_principalSubgroup (q : AdeleRing.princi
 
 private theorem countable_principalSubgroup : Countable (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ) := by
   have h : (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ : Set (AdeleRing (𝓞 ℚ) ℚ)).Countable :=
-    Set.Countable.mono (fun x hx => by simpa [Subring.mem_toAddSubgroup, RingHom.mem_range] using hx)
+    Set.Countable.mono (fun x hx => by simpa [Subring.mem_toAddSubgroup] using hx)
       (Set.countable_range (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)))
   exact h.to_subtype
 
@@ -1345,13 +1336,13 @@ private theorem globalPointsGL_radicalP21 (v : Fin 2 → ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (radicalP21 v) = radicalP21 fun i => algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (v i) :=
   Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP21, upperUnipotent3]
+      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP21]
 
 private theorem globalPointsGL_radicalP12 (v : Fin 2 → ℚ) :
     globalPointsGL 3 (𝓞 ℚ) ℚ (radicalP12 v) = radicalP12 fun i => algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (v i) :=
   Matrix.GeneralLinearGroup.ext fun i j => by
     fin_cases i <;> fin_cases j <;>
-      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP12, upperUnipotent3]
+      simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, radicalP12]
 
 private theorem radicalP21_algebraMap_add_left (r : ℚ) (x y : AdeleRing (𝓞 ℚ) ℚ) :
     radicalP21 ![algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) r + x, y] =
@@ -1487,7 +1478,7 @@ private theorem isAddFundamentalDomain_principalSubgroup_of_existsUnique {S : Se
 
 private theorem countable_principalSubgroup' : Countable (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ) := by
   have h : (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ : Set (AdeleRing (𝓞 ℚ) ℚ)).Countable :=
-    Set.Countable.mono (fun x hx => by simpa [Subring.mem_toAddSubgroup, RingHom.mem_range] using hx)
+    Set.Countable.mono (fun x hx => by simpa [Subring.mem_toAddSubgroup] using hx)
       (Set.countable_range (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)))
   exact h.to_subtype
 
@@ -2089,7 +2080,7 @@ private theorem minorEucl_of_coe_eq_diagonal (k : GL (Fin 3) L) (d : Fin 3 → L
     (hk : (k : Matrix (Fin 3) (Fin 3) L) = Matrix.diagonal fun i => (d i : L)) :
     minorEucl k = ‖(d 1 : L)‖ * ‖(d 2 : L)‖ := by
   have h : minorEucl k = Real.sqrt ((‖(d 1 : L)‖ * ‖(d 2 : L)‖) ^ 2) := by
-    simp [minorEucl, bottomMinor, hk, norm_mul]
+    simp [minorEucl, bottomMinor, hk]
   rw [h, Real.sqrt_sq (mul_nonneg (norm_nonneg _) (norm_nonneg _))]
 
 private theorem detSize_of_coe_eq_diagonal (k : GL (Fin 3) L) (d : Fin 3 → Lˣ)
@@ -3451,7 +3442,7 @@ private theorem alongDeriv_apply (A : E →L[ℝ] E) (Φ : E → F) (y : E) :
 private theorem alongDeriv_add (A B : E →L[ℝ] E) (Φ : E → F) :
     alongDeriv (A + B) Φ = alongDeriv A Φ + alongDeriv B Φ := by
   funext y
-  simp [alongDeriv, map_add]
+  simp [alongDeriv]
 
 private theorem alongDeriv_smul (c : ℝ) (A : E →L[ℝ] E) (Φ : E → F) :
     alongDeriv (c • A) Φ = c • alongDeriv A Φ := by
@@ -3473,7 +3464,7 @@ private theorem apply_sub_smul_apply (A : E →L[ℝ] E) (hA : A.comp A = 0) (x 
   have hAA : A (A x) = 0 := by
     have := congrArg (fun T : E →L[ℝ] E => T x) hA
     simpa using this
-  simp [map_sub, map_smul, hAA]
+  simp [map_sub, hAA]
 
 private theorem sub_apply_sub_eq_integral [CompleteSpace F] (Φ : E → F) (hΦ : ContDiff ℝ 1 Φ) (A : E →L[ℝ] E)
     (hA : A.comp A = 0) (x : E) :
@@ -6843,7 +6834,7 @@ private theorem continuous_upperUnipotent3 : Continuous fun p : A × A × A => u
             Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val',
             Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
            fun_prop)
-        | (simp [upperUnipotent3]; fun_prop)
+        | (simp; fun_prop)
   · show Continuous fun p : A × A × A =>
       (!![1, -p.1, p.1 * p.2.1 - p.2.2; 0, 1, -p.2.1; 0, 0, 1] : Matrix (Fin 3) (Fin 3) A) i j
     fin_cases i <;> fin_cases j <;>
@@ -7002,7 +6993,7 @@ private theorem finEmbedN_mul_archToAdelic3 (k : GL (Fin 3) (FiniteAdeleRing (�
   rw [Units.val_mul, Units.val_mul, coe_finEmbedN3, coe_archToAdelic3]
   apply matrix_adele_ext_of_mapMatrix
   · simp only [map_mul, mapMatrix_arch_finMatN, mapMatrix_arch_archMat3, one_mul, mul_one]
-  · simp only [map_mul, mapMatrix_fin_finMatN, mapMatrix_fin_archMat3, one_mul, mul_one]
+  · simp only [map_mul, mapMatrix_fin_archMat3, one_mul, mul_one]
 
 end LanglandsTunnell.CubicInduction
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_norm_le_of_isCuspidalAlong_of_arch_oscillation_le.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_norm_le_of_isCuspidalAlong_of_arch_oscillation_le.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_norm_le_of_isCuspidalAlong_of_arch_oscillation_le.LanglandsTunnell.CubicInduction.AdelicCountability"

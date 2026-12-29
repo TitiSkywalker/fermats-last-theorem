@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_IsDirectLimit_exists_invertible_linearEquiv_baseChange
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem rTensor_algHom_smul (σ : S →ₐ[R] T) (Q : Type*) [AddCommGroup Q] [M
   induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul s q => simp [TensorProduct.smul_tmul', smul_eq_mul]
-  | add x y hx hy => simp [smul_add, hx, hy]
+  | add x y hx hy => simp [hx, hy]
 
 theorem ext_one_tmul {P N : Type*} [AddCommGroup P] [Module R P] [AddCommGroup N] [Module R N]
     [Module S N] [IsScalarTower R S N]
@@ -133,7 +139,7 @@ theorem exists_comp_eq_of_finite [DirectedSystem G (t · · ·)]
     exact ⟨j, hij, sub_eq_zero.mp (by rw [← LinearMap.comp_sub, h])⟩
   intro w hw
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := R) (M := M)
-  choose jf hjf hz using fun m : M => hzero i (w m) (by simpa using LinearMap.congr_fun hw m)
+  choose jf hjf hz using fun m : M => hzero i (w m) (LinearMap.congr_fun hw m)
   obtain ⟨j, hj⟩ := Finset.exists_le (insert i (s.image jf))
   have hij : i ≤ j := hj i (Finset.mem_insert_self ..)
   refine ⟨j, hij, ?_⟩
@@ -161,7 +167,7 @@ theorem exists_factor_of_finitePresentation [DirectedSystem G (t · · ·)]
     apply LinearMap.pi_ext'
     intro k
     apply LinearMap.ext_ring
-    simp [u₀, y, Fintype.linearCombination_apply_single, hψ, hx₀]
+    simp [u₀, y, hψ, hx₀]
   have : Module.Finite R K := Module.Finite.iff_fg.mpr hK
   obtain ⟨j, hij, hj⟩ := exists_comp_eq_of_finite t ψ hzero (u₀ ∘ₗ K.subtype) 0 (by
     rw [LinearMap.comp_zero, ← LinearMap.comp_assoc, hu₀]
@@ -216,13 +222,13 @@ omit [DirectedSystem B (fun i j h => τ i j h)] [IsDirectedOrder ι] [Nonempty �
 include hg in
 theorem glin_comp (k l : ι) (h : k ≤ l) :
     (g l).toLinearMap ∘ₗ (τ k l h).toLinearMap = (g k).toLinearMap :=
-  LinearMap.ext fun x => by simpa using DFunLike.congr_fun (hg k l h) x
+  LinearMap.ext fun x => DFunLike.congr_fun (hg k l h) x
 
 omit [DirectedSystem B (fun i j h => τ i j h)] [IsDirectedOrder ι] [Nonempty ι] in
 include hg in
 theorem glin_compat : ∀ k l (h : k ≤ l) (x : B k),
     (g l).toLinearMap ((τ k l h).toLinearMap x) = (g k).toLinearMap x :=
-  fun k l h x => by simpa using DFunLike.congr_fun (hg k l h) x
+  fun k l h x => DFunLike.congr_fun (hg k l h) x
 
 omit [DirectedSystem B (fun i j h => τ i j h)] [IsDirectedOrder ι] [Nonempty ι] in
 include hg in
@@ -366,7 +372,7 @@ theorem iso_desc [Module.FinitePresentation B₀ P] [Module.FinitePresentation B
     have := LinearMap.congr_fun E₁ (1 ⊗ₜ p)
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.id_apply] at this
     rw [this]
-    simp [LinearMap.rTensor_tmul]
+    simp
   have inv₂ : ψ k hik ∘ₗ ψ' k hik = LinearMap.id := by
     apply ext_one_tmul
     intro q
@@ -377,7 +383,7 @@ theorem iso_desc [Module.FinitePresentation B₀ P] [Module.FinitePresentation B
     have := LinearMap.congr_fun E₂ (1 ⊗ₜ q)
     simp only [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.id_apply] at this
     rw [this]
-    simp [LinearMap.rTensor_tmul]
+    simp
   refine ⟨k, LinearEquiv.ofLinear (ψ k hik) (ψ' k hik) inv₂ inv₁, ?_⟩
 
   apply TensorProduct.ext'

@@ -1,25 +1,29 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffParabolicCocycles
-import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
-import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
-import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
-import Theorems.Thm_HeckeEis_IsEichlerIntegral_exists_sub_eq_const
-import Theorems.Thm_HeckeEis_IsEquivariantPrimitiveWith_cocycle_sub_cocycle_mem_coeffCoboundaries
-import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
-import Theorems.Thm_HeckeEis_exists_modularForm_coeffCocycles_sub_cocycle_mem_coeffParabolicCocycles
-import Theorems.Thm_ModularForm_finiteDimensional_Gamma0
-import Theorems.Thm_ModularForm_heckeTLin_comm
-import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCocycles
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_coeffHeckeFun_mem_coeffParabolicCocycles
+public import Theorems.Thm_HeckeEis_binaryFormAlphaAdj_comp_binaryFormRepSL_heckeConj
+public import Theorems.Thm_HeckeEis_exists_isEichlerIntegral
+public import Theorems.Thm_HeckeEis_isEquivariantPrimitiveWith_of_isEichlerIntegral
+public import Theorems.Thm_HeckeEis_IsEquivariantPrimitiveWith_cocycle_sub_cocycle_mem_coeffCoboundaries
+public import Theorems.Thm_HeckeEis_coeffH1Mk_cocycle_heckeTLin_modularForm
+public import Theorems.Thm_HeckeEis_exists_modularForm_coeffCocycles_sub_cocycle_mem_coeffParabolicCocycles
+public import Theorems.Thm_ModularForm_finiteDimensional_Gamma0
+public import Theorems.Thm_ModularForm_heckeTLin_comm
+public import Theorems.Thm_Module_exists_ne_zero_forall_smul_eq_smul_of_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_modularForm_heckeTLin_eq_smul_of_notMem_range_coeffH1parToH1
 
 set_option autoImplicit false
@@ -145,7 +149,7 @@ theorem isEichlerIntegral_add {f g : UpperHalfPlane → ℂ} {F G : UpperHalfPla
     IsEichlerIntegral n (f + g) (fun τ => F τ + G τ) := by
   intro d τ
   have h := (hF d τ).add (hG d τ)
-  simp only [Submodule.coe_add, MvPolynomial.coeff_add, Pi.add_apply]
+  simp only [MvPolynomial.coeff_add, Pi.add_apply]
   convert h using 1
   · rfl
   · rfl
@@ -300,7 +304,7 @@ theorem Descends.one (Ψ : V →ₗ[ℂ] W) (xbar : W) : Descends Ψ xbar 1 :=
 
 theorem Descends.algebraMap (Ψ : V →ₗ[ℂ] W) (xbar : W) (r : ℂ) :
     Descends Ψ xbar (algebraMap ℂ (Module.End ℂ V) r) :=
-  ⟨r, r • LinearMap.id, by ext v; simp [Module.algebraMap_end_apply], by simp⟩
+  ⟨r, r • LinearMap.id, by ext v; simp, by simp⟩
 
 theorem Descends.add {Ψ : V →ₗ[ℂ] W} {xbar : W} {a b : Module.End ℂ V} (ha : Descends Ψ xbar a)
     (hb : Descends Ψ xbar b) : Descends Ψ xbar (a + b) := by

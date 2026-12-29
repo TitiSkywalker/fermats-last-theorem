@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_IdealSheafData_isReduced_subscheme_vanishingIdeal_and_le_ker
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem vanishingIdeal_le_ker {T : Scheme.{u}} [IsReduced T] (Z : Closeds X) (f 
   have hb : T.basicOpen ((f.app U).hom s) = ⊥ := by
     rw [← Scheme.preimage_basicOpen]
     ext t
-    simp only [Scheme.Hom.coe_preimage, Set.mem_preimage, SetLike.mem_coe, Opens.coe_bot,
+    simp only [Set.mem_preimage, SetLike.mem_coe, Opens.coe_bot,
       Set.mem_empty_iff_false, iff_false]
     intro ht
     have hmem : f t ∈ (X.basicOpen s : Set X) ∩ Z := ⟨ht, hf ⟨t, rfl⟩⟩

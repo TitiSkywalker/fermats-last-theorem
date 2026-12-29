@@ -1,7 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_fromSpecStalk_genericPoint_comp_eq_specMap_ffEquiv_degeneracyEmb_of_chartPin
 
 set_option autoImplicit false
@@ -112,7 +116,7 @@ theorem AlgebraicGeometry.Scheme.appIso_hom_res_app_appIso_inv_apply
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
   erw [← e6]
 
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [← Functor.map_comp]
   rfl
 
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme" in
@@ -127,8 +131,8 @@ theorem AlgebraicGeometry.Scheme.map_app_eq_of_eq_comp_comp {X Y Z T : Scheme.{u
   have nat := CategoryTheory.ConcreteCategory.congr_hom ((e ≫ g).naturality (homOfLE hV).op) ((f.app W).hom t)
   simp only [CategoryTheory.comp_apply] at nat
   rw [nat]
-  simp only [Scheme.Hom.comp_app, CategoryTheory.comp_apply]
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
+  simp only [CategoryTheory.comp_apply]
+  simp only [← CategoryTheory.comp_apply]
   rfl
 
 namespace AlgebraicCurve

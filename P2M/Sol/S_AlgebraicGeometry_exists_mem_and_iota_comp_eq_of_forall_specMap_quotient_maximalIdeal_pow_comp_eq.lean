@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_mem_and_iota_comp_eq_of_forall_specMap_quotient_maximalIdeal_pow_comp_eq
 
 set_option autoImplicit false
@@ -123,7 +129,7 @@ theorem exists_mem_and_ι_comp_eq {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f 
     apply ringHom_ext_of_forall_quotient_pow
     intro n
     have := congrArg (fun φ => CommRingCat.Hom.hom φ) (hring n)
-    simp only [CommRingCat.hom_comp, Category.assoc, CommRingCat.hom_ofHom,
+    simp only [Category.assoc, CommRingCat.hom_ofHom,
       RingHom.comp_assoc] at this
     exact this
 
@@ -138,7 +144,7 @@ theorem exists_mem_and_ι_comp_eq {X Y : Scheme.{u}} [IsLocallyNoetherian X] (f 
     refine Submodule.span_induction ?_ (by simp) ?_ ?_ hi
     · rintro _ ⟨b, rfl⟩
       have := congrArg (fun χ => χ b) hstalk
-      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+      simp only [CommRingCat.hom_comp] at this
       change (X.presheaf.germ U₀ x hxU₀).hom (φ b - ψ b) = 0
       rw [map_sub, sub_eq_zero]
       exact this

@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_diagonal_complex_eq_mul_integral_unitaryAverage
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isOrbitalIntegralOn_slice_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_GL2Twisted_unitaryAverage_translate
-import Theorems.Thm_AutomorphicForm_apply_scalar_eq_zero_of_conj_unitary_eq_of_forall_integral_upperTriangular_complex_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2TwistedOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_diagonal_complex_eq_mul_integral_unitaryAverage
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_isOrbitalIntegralOn_slice_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_GL2Twisted_unitaryAverage_translate
+public import Theorems.Thm_AutomorphicForm_apply_scalar_eq_zero_of_conj_unitary_eq_of_forall_integral_upperTriangular_complex_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_apply_scalar_eq_zero_of_nhds_forall_isRegularSemisimple_isOrbitalIntegralOn_complex_eq_zero
 
 set_option autoImplicit false
@@ -60,7 +65,7 @@ theorem kInv_mul_kMat (b : Box) : kInv b * kMat b = 1 := by
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    Fin.zero_eta, Fin.mk_one]
   · linear_combination ((Real.cos η : ℂ) ^ 2 * (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I))) +
         (Real.sin η : ℂ) ^ 2 * (Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)))) * hψ +
       (Real.cos η : ℂ) ^ 2 * h₁ + (Real.sin η : ℂ) ^ 2 * h₂ + h₃
@@ -80,7 +85,7 @@ theorem kMat_mul_kInv (b : Box) : kMat b * kInv b = 1 := by
   congr 1
   ext i j
   fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue]
+    Fin.zero_eta, Fin.mk_one]
   · linear_combination ((Real.cos η : ℂ) ^ 2 * (Complex.exp (ξ₁ * Complex.I) * Complex.exp (-(ξ₁ * Complex.I))) +
         (Real.sin η : ℂ) ^ 2 * (Complex.exp (ξ₂ * Complex.I) * Complex.exp (-(ξ₂ * Complex.I)))) * hψ +
       (Real.cos η : ℂ) ^ 2 * h₁ + (Real.sin η : ℂ) ^ 2 * h₂ + h₃
@@ -102,7 +107,7 @@ theorem kMat_entry_norm_le (b : Box) (i j : Fin 2) : ‖kMat b i j‖ ≤ 1 := b
   have hs : ‖(Real.sin η : ℂ)‖ ≤ 1 := by rw [Complex.norm_real, Real.norm_eq_abs]; exact Real.abs_sin_le_one η
   fin_cases i <;> fin_cases j <;>
     simp only [kMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta,
-      Fin.mk_one, Fin.isValue, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul,
+      Fin.mk_one, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul,
       mul_one] <;>
     assumption
 
@@ -112,7 +117,7 @@ theorem kInv_entry_norm_le (b : Box) (i j : Fin 2) : ‖kInv b i j‖ ≤ 1 := b
   have hs : ‖(Real.sin η : ℂ)‖ ≤ 1 := by rw [Complex.norm_real, Real.norm_eq_abs]; exact Real.abs_sin_le_one η
   fin_cases i <;> fin_cases j <;>
     simp only [kInv, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.zero_eta,
-      Fin.mk_one, Fin.isValue, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul,
+      Fin.mk_one, norm_mul, norm_neg, norm_exp_real_mul_I, norm_exp_neg_real_mul_I, one_mul,
       mul_one] <;>
     assumption
 
@@ -133,7 +138,7 @@ theorem continuous_chartData : Continuous chartData := by
     refine continuous_pi fun i => continuous_pi fun j => ?_ <;>
     fin_cases i <;> fin_cases j <;>
     simp only [kInv, kMat, Matrix.of_symm_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
+      Fin.zero_eta, Fin.mk_one] <;>
     fun_prop
 
 theorem chartData_mem (b : Box) : chartData b ∈ Metric.closedBall (0 : Ent × Ent) 1 := by
@@ -309,7 +314,7 @@ def fam (q : (Ent × Ent) × Ent) : ℂ := Φ (Matrix.of.symm (Matrix.of q.1.1 *
 theorem contDiff_conjMap :
     ContDiff ℝ ∞ (fun q : (Ent × Ent) × Ent => Matrix.of.symm (Matrix.of q.1.1 * Matrix.of q.2 * Matrix.of q.1.2)) := by
   refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
-  simp only [Matrix.of_symm_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply]
+  simp only [Matrix.of_symm_apply, Matrix.mul_apply, Matrix.of_apply]
   fun_prop
 
 variable {Φ}
@@ -438,7 +443,7 @@ theorem avgConj_conj_unitary (hΦ : Continuous Φ) (u : Matrix (Fin 2) (Fin 2) �
   rw [← key]
   congr 1
   funext k
-  simp only [hF₀, mul_one, mul_inv_rev, inv_inv, Units.val_mul]
+  simp only [mul_one, mul_inv_rev, inv_inv, Units.val_mul]
   congr 1
   show ((k⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) * (u * Matrix.of E * star u) * (k : Matrix (Fin 2) (Fin 2) ℂ) =
     ((k⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) * u * Matrix.of E * (star u * (k : Matrix (Fin 2) (Fin 2) ℂ))
@@ -507,12 +512,12 @@ theorem apply_eq_zero_of_notMem (hΦ : Continuous Φ) {E : Ent} (hE : E ∉ Kf f
   set tr : ℂ := E 0 0 + E 1 1 with htr
   have hdet0 : E 0 0 * E 1 1 - E 0 1 * E 1 0 = 0 := by
     rw [Matrix.det_fin_two] at hdet
-    simpa using hdet
+    exact hdet
   have hdetf : ∀ t : ℝ, Matrix.det (Matrix.of (Et t)) = (t : ℂ) * ((t : ℂ) + tr) := by
     intro t
     rw [Matrix.det_fin_two]
     simp only [Matrix.of_apply, hEt, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, mul_zero, add_zero, htr]
+      Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_one, add_zero, htr]
     linear_combination hdet0
   set δ : ℝ := if tr = 0 then 1 else ‖tr‖ with hδ
   have hδpos : 0 < δ := by
@@ -761,7 +766,7 @@ theorem main
       have hdet : Matrix.det !![a₁, v; 0, a₂] ≠ 0 := by
         rw [Matrix.det_fin_two_of]
         simpa using ⟨ha₁, ha₂⟩
-      simp only [hF_def, avgConj]
+      simp only [hF_def]
       congr 1
       funext k
       rw [dif_pos hdet, hfΦ]

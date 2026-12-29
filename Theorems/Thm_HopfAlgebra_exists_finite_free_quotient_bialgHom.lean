@@ -1,12 +1,18 @@
-import Mathlib.RingTheory.HopfAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.Hom
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_exists_finite_free_quotient_bialgHom
+module
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.Hom
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Finiteness.Basic
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_exists_finite_free_quotient_bialgHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v w
 theorem HopfAlgebra.exists_finite_free_quotient_bialgHom

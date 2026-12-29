@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_setIntegral_addChar_mul_eq_ite_of_isCompact
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem setIntegral_comp_add_left_eq [MeasurableAdd (FiniteAdeleRing (𝓞 F) F)
   have hpre : (fun z : FiniteAdeleRing (𝓞 F) F => c + z) ⁻¹' (K : Set (FiniteAdeleRing (𝓞 F) F))
       = (K : Set (FiniteAdeleRing (𝓞 F) F)) := by
     ext z
-    simp only [Set.mem_preimage, SetLike.mem_coe]
+    simp only [Set.mem_preimage]
     exact ⟨fun h => by simpa using K.add_mem (K.neg_mem hc) h, fun h => K.add_mem hc h⟩
   have h := (measurePreserving_add_left ν c).setIntegral_preimage_emb
     (measurableEmbedding_addLeft c) g (K : Set (FiniteAdeleRing (𝓞 F) F))
@@ -61,7 +67,7 @@ theorem setIntegral_addChar_mul_eq_ite (hK : IsCompact (K : Set (FiniteAdeleRing
   have hKm : MeasurableSet (K : Set (FiniteAdeleRing (𝓞 F) F)) := hK.isClosed.measurableSet
   split_ifs with h
   · rw [setIntegral_congr_fun hKm (fun z hz => h z hz), setIntegral_const]
-    simp [Measure.real, Complex.real_smul]
+    simp [Measure.real]
   · have h' : ∃ c ∈ K, ψf (ξ * c) ≠ 1 := by
       by_contra h'
       exact h (fun z hz => by_contra fun hz' => h' ⟨z, hz, hz'⟩)

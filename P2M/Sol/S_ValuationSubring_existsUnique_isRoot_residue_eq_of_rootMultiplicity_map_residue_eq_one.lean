@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one
 
 set_option autoImplicit false
@@ -20,7 +26,7 @@ theorem valuation_coeff_succ_lt_of_forall_not_mem (lc : K) (hlc : lc ≠ 0) (s :
   induction s using Multiset.induction_on with
   | empty =>
     refine ⟨by simpa using hlc, fun j => ?_⟩
-    simp only [Multiset.map_zero, Multiset.prod_zero, mul_one, coeff_C_succ, map_zero, coeff_C_zero]
+    simp only [Multiset.map_zero, Multiset.prod_zero, mul_one, coeff_C_succ, coeff_C_zero]
     exact (Valuation.pos_iff _).mpr hlc
   | cons r s ih =>
     have hr : r ∉ A := hs r (Multiset.mem_cons_self r s)
@@ -88,7 +94,7 @@ theorem isRoot_of_isRoot_map {g : Polynomial A} {a : A} (h : (g.map (algebraMap 
   rw [IsRoot, eval_map] at h
   change eval₂ (algebraMap A K) (algebraMap A K a) g = 0 at h
   rw [eval₂_hom] at h
-  exact (IsFractionRing.injective A K) (by simpa using h)
+  exact (IsFractionRing.injective A K) (h)
 
 open Classical in
 

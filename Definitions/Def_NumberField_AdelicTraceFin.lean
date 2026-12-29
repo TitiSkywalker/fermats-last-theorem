@@ -1,7 +1,11 @@
-import Definitions.Def_NumberField_AdelicTraceProducer
-import Definitions.Def_NumberField_IntegralAdelicTrace
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
+module
+public import Definitions.Def_NumberField_AdelicTraceProducer
+public import Definitions.Def_NumberField_IntegralAdelicTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option synthInstance.maxHeartbeats 100000
 

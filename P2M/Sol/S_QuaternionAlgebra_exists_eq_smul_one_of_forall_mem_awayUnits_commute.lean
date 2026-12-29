@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
-import Theorems.Thm_CerednikDrinfeld_CosetGraph_span_val_image_awayUnits_eq_top_of_isDefiniteRamifiedExactlyAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_CerednikDrinfeld_CosetGraphAtPrime
+public import Theorems.Thm_CerednikDrinfeld_CosetGraph_span_val_image_awayUnits_eq_top_of_isDefiniteRamifiedExactlyAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_eq_smul_one_of_forall_mem_awayUnits_commute
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
 
@@ -37,12 +42,12 @@ theorem exists_eq_smul_one_add_smul_of_commute (X Y : Matrix (Fin 2) (Fin 2) K)
         intro hd
         apply hX (X 0 0)
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply, Matrix.one_apply, hq, hs, hd]
+        fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply, hq, hs, hd]
       have hd' : X 0 0 - X 1 1 ≠ 0 := sub_ne_zero.2 hd
       refine ⟨Y 0 0 - (Y 0 0 - Y 1 1) / (X 0 0 - X 1 1) * X 0 0, (Y 0 0 - Y 1 1) / (X 0 0 - X 1 1), ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] <;> simp [hq, hs]
+        simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply] <;> simp [hq, hs]
       ·
         rw [hq] at e01
         have : Y 0 1 * (X 1 1 - X 0 0) = 0 := by linear_combination e01
@@ -62,7 +67,7 @@ theorem exists_eq_smul_one_add_smul_of_commute (X Y : Matrix (Fin 2) (Fin 2) K)
       refine ⟨Y 0 0 - Y 1 0 / X 1 0 * X 0 0, Y 1 0 / X 1 0, ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] <;> simp [hq]
+        simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply] <;> simp [hq]
       ·
         rw [hq] at e00
         have : Y 0 1 * X 1 0 = 0 := by linear_combination e00
@@ -77,7 +82,7 @@ theorem exists_eq_smul_one_add_smul_of_commute (X Y : Matrix (Fin 2) (Fin 2) K)
     refine ⟨Y 0 0 - Y 0 1 / X 0 1 * X 0 0, Y 0 1 / X 0 1, ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] <;> simp
+      simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply] <;> simp
     · field_simp
     ·
       field_simp
@@ -136,7 +141,7 @@ theorem main (R₁ : Submodule ℤ ℍ[ℚ, a₁, b₁]) (v : HeightOneSpectrum 
   obtain ⟨α', β', hJ⟩ := exists_eq_smul_one_add_smul_of_commute g (ι₀ qj) hne (hcomm qj).symm
   have hIJ : ι₀ qi * ι₀ qj = ι₀ qj * ι₀ qi := by
     rw [hI, hJ]
-    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
+    simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
     module
   apply qi_mul_qj_ne (a := a₁) (b := b₁)
   apply hι₀

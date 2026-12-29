@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_padicIntegers_localGaloisToGlobal_eq
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import Theorems.Thm_padicPlace_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_padicIntegers_localGaloisToGlobal_eq
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+public import Theorems.Thm_padicPlace_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_exists_unramified_unitKummer_surjection_of_multiplicative_by_unramified_of_unitKummer
 
 set_option autoImplicit false
@@ -199,7 +204,7 @@ lemma isOpen_levelSubgroup
     (stabilizer_isOpen_of_isIntegral (K := ℚ_[p]) ζ).mem_nhds (by simp)
   apply Filter.mem_of_superset (Filter.inter_mem (Filter.inter_mem h1 h2) h3)
   rintro σ ⟨⟨hσM, hσu⟩, hσζ⟩
-  simp only [Set.mem_iInter, SetLike.mem_coe, MulAction.mem_stabilizer_iff] at hσM hσu hσζ
+  simp only [Set.mem_iInter, MulAction.mem_stabilizer_iff] at hσM hσu hσζ
   refine ⟨fun y _ => ?_, fun x => by rw [hσM, sub_self]; exact M₁.zero_mem, hσu⟩
   rw [hσM, nsmul_eq_nsmul_of_modEq_pow N hpM (n_modEq_one_of_apply_eq N ζ hζ n hn σ hσζ), one_nsmul]
 

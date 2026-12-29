@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exact_dualMap_of_exact
 
 set_option autoImplicit false
@@ -12,7 +18,7 @@ theorem solution {K V₁ V₂ V₃ : Type*} [Field K]
   rw [LinearMap.exact_iff] at h ⊢
   rw [LinearMap.range_dualMap_eq_dualAnnihilator_ker, h]
   ext ψ
-  simp only [LinearMap.mem_ker, Submodule.mem_dualAnnihilator, LinearMap.mem_range]
+  simp only [LinearMap.mem_ker, Submodule.mem_dualAnnihilator]
   constructor
   · rintro hψ _ ⟨y, rfl⟩
     exact congrArg (fun χ : Module.Dual K V₁ => χ y) hψ

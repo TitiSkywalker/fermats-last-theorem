@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_GluedPic0Functoriality
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_levelData_pts_add_and_ptsSp_add_of_surjective_degPts
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import P2M.Sol.S_ModularCurve_JHNeronObjectAtP_levelData_pts_add_and_ptsSp_add_of_surjective_degPts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

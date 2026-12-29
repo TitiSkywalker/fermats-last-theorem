@@ -1,8 +1,14 @@
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.Polynomial.AlgebraMap
-import Mathlib.Data.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_Matrix_aeval_const_term_eq_zero_of_forall_pos
+module
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Data.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_Matrix_aeval_const_term_eq_zero_of_forall_pos
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem
 Matrix.aeval_const_term_eq_zero_of_forall_pos

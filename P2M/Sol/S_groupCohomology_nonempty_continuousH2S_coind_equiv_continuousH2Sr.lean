@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_nonempty_continuousH2S_coind_equiv_continuousH2Sr
 
 set_option autoImplicit false
@@ -66,8 +71,7 @@ private lemma gwcC_mul (x γ γ' : Γ) : gwcC π x (γ * γ') = gwcC π x γ * g
 
 variable {π}
 
-private lemma gwc_π_one (hπ₂ : ∀ h : ↥H, π (h : Γ) = h) : π 1 = 1 := by
-  simpa using hπ₂ 1
+private lemma gwc_π_one (hπ₂ : ∀ h : ↥H, π (h : Γ) = h) : π 1 = 1 := hπ₂ 1
 
 private lemma gwcC_coe_mul (hπ₁ : ∀ (h : ↥H) (x : Γ), π ((h : Γ) * x) = h * π x) (h : ↥H) (x γ : Γ) :
     gwcC π ((h : Γ) * x) γ = gwcC π x γ := by

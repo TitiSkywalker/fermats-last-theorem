@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_isAdicComplete_adicCompletionIntegers
 
 set_option autoImplicit false
@@ -89,7 +95,7 @@ theorem solution
       rw [Valued.mem_nhds]
       have hy0 : Valued.v (a - y) ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le' hy)
       refine ⟨Units.mk0 (Valued.v.restrict (a - y)) (fun h => hy0 ((Valuation.restrict_eq_zero_iff Valued.v).1 h)), fun z hz => ?_⟩
-      simp only [Set.mem_setOf_eq, Units.val_mk0, Valuation.restrict_lt_iff] at hz
+      simp only [Units.val_mk0, Valuation.restrict_lt_iff] at hz
       simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_le]
       have : Valued.v (a - z) = Valued.v (a - y) := by
         have h := Valuation.map_add_eq_of_lt_left Valued.v (x := a - y) (y := -(z - y)) (by rwa [Valuation.map_neg])

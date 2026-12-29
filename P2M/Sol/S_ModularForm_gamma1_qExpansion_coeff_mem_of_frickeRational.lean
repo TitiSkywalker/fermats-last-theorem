@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
-import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+public import Theorems.Thm_WLight_exists_qExpansion_coeff_mem_of_mdifferentiable_levelFraction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_gamma1_qExpansion_coeff_mem_of_frickeRational
 
 set_option autoImplicit false
@@ -111,7 +116,7 @@ theorem qExpansion_disc_rat_one (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (Δ : ℍ
   have hfun : (Δ : ℍ → ℂ) = ⇑((1728 : ℂ)⁻¹ • (A - B)) := by
     funext z
     rw [discriminant_eq_E₄_cube_sub_E₆_sq, IsGLPos.smul_apply, sub_apply]
-    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply, smul_eq_mul]
+    simp only [A, B, coe_mcast, coe_pow, Pi.pow_apply]
     ring
   obtain ⟨p4, hp4⟩ : ∃ p : PowerSeries ℚ, p.map (algebraMap ℚ ℂ) = qExpansion 1 (E₄ : ℍ → ℂ) := by
     choose r hr using qExpansion_E₄_rat
@@ -258,7 +263,7 @@ theorem step_up_le {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) G
       ∀ n : ℕ, (qExpansion N (G * Δ ^ M')).coeff n ∈ K := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hMM'
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact step_up K hG (ih (Nat.le_add_right M d))
 
 include hL hW hfricke hjf hK in
@@ -290,16 +295,16 @@ theorem main (k : ℤ) (a b m : ℕ)
       have h1 := UpperHalfPlane.mdifferentiable_iff.1 (mdifferentiable_disc.pow m)
       have h2 : DifferentiableOn ℂ (fun z : ℂ => ((((Δ : ℍ → ℂ) ^ m) ∘ ofComplex) z)⁻¹) {z | 0 < z.im} :=
         h1.inv fun z hz => by
-          simp only [comp_apply, Pi.pow_apply]
+          simp only [comp_apply]
           exact pow_ne_zero _ (discriminant_ne_zero _)
-      exact h2.congr fun z _ => by simp [comp_apply]
+      exact h2.congr fun z _ => by simp
     have : G = fun τ => (f τ * (E₄ τ ^ a * E₆ τ ^ b)) * (Δ τ ^ m)⁻¹ := by
       funext τ; simp only [G, div_eq_mul_inv]
     rw [this]
     exact hnum.mul hinv
   have hGQ : G * MvPolynomial.aeval gen Q = MvPolynomial.aeval gen P := by
     funext τ
-    simp only [Pi.mul_apply, G]
+    simp only [Pi.mul_apply]
     rw [div_mul_eq_mul_div, div_eq_iff (hΔm τ), hid τ, mul_comm]
 
   obtain ⟨P₀, hP₀⟩ := exists_mvPolynomial_map K P hPK
@@ -360,7 +365,7 @@ theorem main (k : ℤ) (a b m : ℕ)
     have h1 : qExpansion 1 ⇑Emf = qExpansion 1 (E₄ : ℍ → ℂ) ^ a * qExpansion 1 (E₆ : ℍ → ℂ) ^ b *
         qΔ ^ M₀ := by
       simp only [Emf, ModularForm.qExpansion_mul one_pos one_mem_strictPeriods_SL,
-        ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL, hqΔ]
+        ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
       rfl
     rw [h1, hqΔeq, mul_pow, hV]
     ring

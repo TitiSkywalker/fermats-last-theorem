@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_exists_ringEquiv_quotient_span_comp_map_eq_of_ringEquiv_of_linearPart_of_span_eq
 
 set_option autoImplicit false
@@ -30,8 +35,8 @@ theorem mem_pow_span_X_of_coeff_eq_zero (R : Type) [CommRing R] :
         split_ifs with hm0
         · have hm : m = 0 := by
             ext i; fin_cases i
-            · simpa using hm0
-            · simpa using hm1
+            · exact hm0
+            · exact hm1
           subst hm
           exact hF 0 (by simp)
         · rfl
@@ -72,7 +77,7 @@ theorem span_mk_X_le_jacobson (R : Type) [CommRing R] (I : Ideal (MvPowerSeries 
     Ideal.span {Ideal.Quotient.mk I (X 0), Ideal.Quotient.mk I (X 1)} ≤ Ideal.jacobson ⊥ := by
   rw [Ideal.span_le]
   intro x hx
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+  simp only [Set.mem_insert_iff] at hx
   rw [SetLike.mem_coe, Ideal.mem_jacobson_bot]
   intro y
   obtain ⟨G, rfl⟩ := Ideal.Quotient.mk_surjective y
@@ -102,7 +107,7 @@ theorem map_mem_pow_of_mem_pow {R A : Type} [CommRing R] [CommRing A]
   have hle : Ideal.map h (Ideal.span {(X 0 : MvPowerSeries (Fin 2) R), X 1}) ≤ J' := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨x, hx, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl
     · exact h0
     · exact h1
@@ -143,7 +148,7 @@ theorem constantCoeff_eq_zero_of_mem_span_X {R : Type} [CommRing R] (P : MvPower
   have hle : Ideal.span {(X 0 : MvPowerSeries (Fin 2) R), X 1} ≤ RingHom.ker (constantCoeff : MvPowerSeries (Fin 2) R →+* R) := by
     rw [Ideal.span_le]
     intro x hx
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rw [SetLike.mem_coe, RingHom.mem_ker]
     rcases hx with rfl | rfl <;> simp
   exact hle hP
@@ -183,7 +188,7 @@ theorem map_symm_le_of_map_le {A : Type} [CommRing A] [IsNoetherianRing A] (θ :
   have hmono : ∀ k : ℕ, T^[k] J ≤ T^[k + 1] J := by
     intro k
     induction k with
-    | zero => simpa using hJT
+    | zero => exact hJT
     | succ k ih =>
         rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
         exact Ideal.map_mono ih
@@ -194,7 +199,7 @@ theorem map_symm_le_of_map_le {A : Type} [CommRing A] [IsNoetherianRing A] (θ :
   have hcancel : ∀ (k : ℕ) (I I' : Ideal A), T^[k] I = T^[k] I' → I = I' := by
     intro k
     induction k with
-    | zero => intro I I' hh; simpa using hh
+    | zero => intro I I' hh; exact hh
     | succ k ih =>
         intro I I' hh
         rw [Function.iterate_succ_apply, Function.iterate_succ_apply] at hh
@@ -399,14 +404,14 @@ theorem solution
   have hθ'Jle : Ideal.map θ' (Ideal.span {mkS (X 0), mkS (X 1)}) ≤ Ideal.span {mkS (X 0), mkS (X 1)} := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨x, hx, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl
     · exact hθ'J 0
     · exact hθ'J 1
   have hθ''Jle : Ideal.map θ'' (Ideal.span {mkS (X 0), mkS (X 1)}) ≤ Ideal.span {mkS (X 0), mkS (X 1)} := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨x, hx, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl
     · exact hθ''J 0
     · exact hθ''J 1

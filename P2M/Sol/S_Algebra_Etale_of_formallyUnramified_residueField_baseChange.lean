@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_FormallyUnramified_of_residueField_baseChange_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_Etale_of_formallyUnramified_residueField_baseChange
 open scoped TensorProduct
 

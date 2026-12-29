@@ -1,55 +1,37 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
 
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_units_apply_diagUnitGL2_mul_weylJ_eq_mul_setIntegral_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_inv_mul_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagOne_eq_zero_of_lt_modulus
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_matFourier22_psiLocal_eq_comp_neg_of_isSchwartzBruhat
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isCompact_forall_setIntegral_translate_ne_zero_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_mul_right_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_congr_of_forall_det_ne_zero
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_map_bigCellWeyl_withDensity_eq_pi_selfDualHaarAt
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_forall_setIntegral_translate_eq_kirillov_pairing_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_psiLocal_selfDualHaarAt_rat
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_finset_eq_sum_smul_shell_character_kirillov_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_setIntegral_units_apply_diagUnitGL2_mul_weylJ_eq_mul_setIntegral_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_inv_mul_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isSchwartzBruhat_matFourier22
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_forall_diagOne_eq_zero_of_lt_modulus
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_matFourier22_psiLocal_eq_comp_neg_of_isSchwartzBruhat
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_isCompact_forall_setIntegral_translate_ne_zero_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_comp_mul_right_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_matFourier22_congr_of_forall_det_ne_zero
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_map_bigCellWeyl_withDensity_eq_pi_selfDualHaarAt
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_forall_setIntegral_translate_eq_kirillov_pairing_of_cuspidal
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_psiLocal_selfDualHaarAt_rat
 
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_LanglandsTunnell_TateLocal_integrable_unitsFourier_and_integral_mul_psiLocal_eq_inv_modulus_mul_of_shell_window
-import Theorems.Thm_AutomorphicForm_WhittakerModel_eq_zero_of_forall_apply_diagOne_eq_zero_of_mem_span_of_localLevelOne
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integrable_unitsFourier_and_integral_mul_psiLocal_eq_inv_modulus_mul_of_shell_window
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal
@@ -341,7 +323,7 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
   have hmul : (g : Mat) * B = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [B, Matrix.mul_apply] <;> field_simp <;> ring
   have hinv : ((g⁻¹ : G) : Mat) = B := by
     rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv hmul]
   have hvdiv : ∀ x : F, Valued.v (x / D) = Valued.v x := by
@@ -1530,7 +1512,7 @@ private theorem _root_.WBFKReg.A.IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g :
   have hmul : (g : Mat) * B = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [B, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [B, Matrix.mul_apply] <;> field_simp <;> ring
   have hinv : ((g⁻¹ : G) : Mat) = B := by
     rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv hmul]
   have hvdiv : ∀ x : F, Valued.v (x / D) = Valued.v x := by
@@ -2264,7 +2246,7 @@ theorem coe_chart (b a : (F)ˣ) (x y : F) :
       !![(b : F) * x, (b : F) * (x * y + (a : F)); -(b : F), -((b : F) * y)] := by
   rw [Units.val_mul, Units.val_mul, Units.val_mul, Units.val_mul, coe_scalar p, coe_unipotent, coe_unipotent,
     coe_diagOne, hwJ, Matrix.smul_mul, one_mul]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two] <;> ring
 
 omit hwJ in
 theorem chart_det (b a : (F)ˣ) (x y : F) :
@@ -2433,7 +2415,7 @@ theorem astep_point (b c : (F)ˣ) (x : F) :
   simp only [Units.val_mul, coe_wJ_inv p wJ hwJ, hwJ, coe_scalar p, coe_diagOne, coe_unipotent, Units.val_neg,
     Units.val_mul, Units.val_inv_eq_inv_val, Units.val_one, Matrix.smul_mul, Matrix.mul_smul, one_mul]
   have hc : (c : F) ≠ 0 := c.ne_zero
-  ext i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc] <;> field_simp
+  ext i j <;> fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hc] <;> field_simp
 
 omit N hN hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcusp in
 
@@ -2766,7 +2748,7 @@ omit θ₀ N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcentral hcus
 theorem mul_wJ_mul_transpose (X : M2) : X * (wJ : M2) * X.transpose = X.det • (wJ : M2) := by
   rw [hwJ, Matrix.det_fin_two]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.transpose_apply] <;> ring
 
 omit θ₀ N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcentral hcusp in
 theorem det_wJ : (wJ : M2).det = 1 := by rw [hwJ, Matrix.det_fin_two_of]; ring
@@ -3375,7 +3357,7 @@ theorem slotB
         rw [Matrix.det_mul, hTinv_det, modulus_mul, hmodinv _ h, hc]
         push_cast
         rw [mul_inv, inv_inv]
-      simp only [Phi, dif_pos h1, dif_pos hY, hmk, hmk0, map_mul, mul_inv_rev, inv_inv, hmod, hw₁', hw₂']
+      simp only [Phi, dif_pos h1, dif_pos hY, hmk, hmk0, map_mul, mul_inv_rev, inv_inv, hmod, hw₁']
       simp only [mul_assoc]
       ring
     · have h1 : ¬ ((((T⁻¹ : G2) : M2) * Y).det ≠ 0) := by

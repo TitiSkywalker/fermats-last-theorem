@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_integral_insertNth_mul_cexp_le_mul_prod
 
 set_option autoImplicit false
@@ -86,7 +92,7 @@ lemma dV_eq_zero {R : ℝ} {V : Q × X n → ℂ} (hV : IsWin R V) (p : Q) (x : 
   have hev : V =ᶠ[nhds (p, x)] (fun _ => (0 : ℂ)) := by
     filter_upwards [(isOpen_outx R).mem_nhds (not_mem_box hx)] with q' hq'
     exact hV.suppx q' hq'
-  simp only [dV, hev.fderiv_eq, fderiv_const]
+  simp only [dV, hev.fderiv_eq]
   simp
 
 lemma exists_local_bound {Y : Type*} [NormedAddCommGroup Y] {F : Q × X n → Y} (hF : Continuous F)
@@ -220,7 +226,7 @@ lemma norm_iteratedFDeriv_DDX_le {R : ℝ} : ∀ (ℓ : ℕ) (u : Fin ℓ → Q)
   | ℓ + 1, u, V, hV, j, q => by
     have ih := norm_iteratedFDeriv_DDX_le ℓ (Fin.init u) (hV.dir (u (Fin.last ℓ), (0 : X n))) j q
     have h2 := norm_iteratedFDeriv_dir_le hV.smooth (u (Fin.last ℓ), (0 : X n)) (j + ℓ) q
-    have hnorm : ‖(u (Fin.last ℓ), (0 : X n))‖ = ‖u (Fin.last ℓ)‖ := by simp [Prod.norm_def]
+    have hnorm : ‖(u (Fin.last ℓ), (0 : X n))‖ = ‖u (Fin.last ℓ)‖ := by simp
     rw [hnorm] at h2
     calc ‖iteratedFDeriv ℝ j (DDX (ℓ + 1) u V) q‖
         = ‖iteratedFDeriv ℝ j (DDX ℓ (Fin.init u) (dir (u (Fin.last ℓ), (0 : X n)) V)) q‖ := rfl
@@ -260,7 +266,7 @@ lemma ex_sub_smul (ξ : X n) (x : X n) (i : Fin n) (τ : ℝ) :
     ex ξ (x - τ • Pi.single i 1) = ex ξ x * Complex.exp (2 * Real.pi * Complex.I * (ξ i) * τ) := by
   unfold ex
   have : (∑ i', ξ i' * (x - τ • (Pi.single i 1 : X n)) i') = (∑ i', ξ i' * x i') - ξ i * τ := by
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, mul_sub, Finset.sum_sub_distrib]
+    simp only [Pi.sub_apply, Pi.smul_apply, mul_sub, Finset.sum_sub_distrib]
     congr 1
     rw [Finset.sum_eq_single i]
     · simp
@@ -352,7 +358,7 @@ lemma integral_fderiv_mul_ex (g : X n → ℂ) (hg : ContDiff ℝ (⊤ : ℕ∞)
     have h1 : HasDerivAt (fun τ : ℝ => 2 * Real.pi * Complex.I * (ξ i) * (τ : ℂ))
         (2 * Real.pi * Complex.I * (ξ i) * 1) 0 := by
       have : HasDerivAt (fun τ : ℝ => ((id τ : ℝ) : ℂ)) ((1 : ℝ) : ℂ) 0 := (hasDerivAt_id (0 : ℝ)).ofReal_comp
-      simpa using this.const_mul (2 * Real.pi * Complex.I * (ξ i))
+      exact this.const_mul (2 * Real.pi * Complex.I * (ξ i))
     have := h1.cexp
     simpa using this
   have := hD2.unique hD3
@@ -488,7 +494,7 @@ lemma norm_A_le : ‖(A k : Q × X n →L[ℝ] (Fin (n + 1) → ℝ) × ℝ)‖ 
   have h2 : ‖q.2‖ ≤ ‖q‖ := norm_snd_le q
   have h11 : ‖q.1.1‖ ≤ ‖q.1‖ := norm_fst_le q.1
   have h12 : ‖q.1.2‖ ≤ ‖q.1‖ := norm_snd_le q.1
-  refine max_le ?_ (by simpa using h12.trans h1)
+  refine max_le ?_ (h12.trans h1)
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun ℓ => ?_
   rcases Fin.eq_self_or_eq_succAbove k ℓ with rfl | ⟨i', rfl⟩
   · simp only [Fin.insertNth_apply_same]; exact h11.trans h1
@@ -533,7 +539,7 @@ theorem solution
         exact hgsupp _ ⟨k.succAbove i, by simpa [Fin.insertNth_apply_succAbove] using hi⟩
       supps := fun q hq => by
         simp only [hV, Function.comp_apply, PMDK6B.A_apply]
-        exact hgsupp _ ⟨k, by simpa [Fin.insertNth_apply_same] using hq⟩ }
+        exact hgsupp _ ⟨k, by simpa using hq⟩ }
   have hVb : ∀ i : ℕ, i ≤ N + 2 * n → ∀ q, ‖iteratedFDeriv ℝ i V q‖ ≤ M := fun i hi q =>
     PMDK6B.norm_iteratedFDeriv_comp_A_le k hg i (hM i hi) q
   have hΨ : (fun q : ℝ × ℝ => ∫ x' : Fin n → ℝ, g (Fin.insertNth k q.1 x', q.2) *

@@ -1,17 +1,21 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_LatticeTreeOrbital
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Mathlib.GroupTheory.Index
-import Mathlib.Algebra.Group.Subgroup.Actions
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.Group
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Algebra.Group.Subgroup.Pointwise
-import Mathlib.RingTheory.Ideal.Quotient.Index
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_LatticeTreeOrbital
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Mathlib.GroupTheory.Index
+public import Mathlib.Algebra.Group.Subgroup.Actions
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Mathlib.Algebra.Group.Subgroup.Pointwise
+public import Mathlib.RingTheory.Ideal.Quotient.Index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_relIndex_mul_sum_relIndex_of_det_eq_algebraMap
 
 set_option autoImplicit false
@@ -25,7 +29,7 @@ variable {G V : Type} [Group G] [MulAction G V]
 private theorem unitCount_stabilizer_eq_subgroupOf (T : Subgroup G) (v : V) :
     stabilizer T v = (stabilizer G v).subgroupOf T := by
   ext t
-  simp only [mem_stabilizer_iff, Subgroup.mem_subgroupOf]
+  simp only [Subgroup.mem_subgroupOf]
   exact Iff.rfl
 
 private theorem unitCount_ncard_orbit (T : Subgroup G) (v : V) :

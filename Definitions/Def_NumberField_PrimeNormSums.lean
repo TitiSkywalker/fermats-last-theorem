@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_FrobeniusDensity_PrimeSums
+module
+public import Mathlib
+public import Definitions.Def_FrobeniusDensity_PrimeSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -73,13 +79,13 @@ theorem summable_card_absNorm {s : ℂ} (hs : 1 < s.re) :
     refine h3.congr_right fun n ↦ ?_
     rw [Real.rpow_one, one_mul]
   have h4 := LSeriesSummable_of_sum_norm_bigO_and_nonneg hO (fun n ↦ Nat.cast_nonneg _)
-    zero_le_one (by simpa using hs)
+    zero_le_one (hs)
   refine (LSeriesSummable_congr s fun {n} _ ↦ ?_).1 h4
   simp [hd]
 
 theorem summable_dedekind_terms {s : ℝ} (hs : 1 < s) :
     Summable fun n : ℕ => (Nat.card {I : Ideal (𝓞 F) // Ideal.absNorm I = n} : ℝ) * (n : ℝ) ^ (-s) := by
-  have h4 := summable_card_absNorm (F := F) (s := (s : ℂ)) (by simpa using hs)
+  have h4 := summable_card_absNorm (F := F) (s := (s : ℂ)) (hs)
   have h5 := h4.norm
   refine (h5.congr fun n => ?_)
   rw [LSeries.norm_term_eq]

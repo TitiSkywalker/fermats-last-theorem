@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Theorems.Thm_ModularForm_exists_rankinCohen_one_qExpansion_eq
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_smul_mul_thetaPS_sub_smul_thetaPS_mul_mem_modPMod_add_add_two
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber
@@ -33,7 +38,7 @@ theorem eul_add (X Y : PowerSeries R) : eul (X + Y) = eul X + eul Y := by
   ext n; simp [mul_add]
 
 theorem eul_smul (c : R) (X : PowerSeries R) : eul (c • X) = c • eul X := by
-  ext n; simp only [coeff_eul, map_smul, smul_eq_mul]; ring
+  ext n; simp only [coeff_eul, map_smul]; ring
 
 @[scoped simp] theorem eul_zero : eul (0 : PowerSeries R) = 0 := by
   ext n; simp
@@ -93,7 +98,7 @@ theorem br_mem_of_generators (N' : ℕ) [NeZero N'] (k l : ℤ) (F : Type) [Fiel
     exact (hhb n).trans (by simp [Bz])
   have hBq : qExpansion 1 (⇑B) = map (Int.castRingHom ℂ) Cz := by
     rw [hB, hqf, hqh]
-    simp only [Cz, map_sub, map_mul, map_C, map_eul, Int.coe_castRingHom]
+    simp only [Cz, map_sub, map_mul, map_C, map_eul]
     rfl
   have hc : ∀ n, ModularFormClass.qCoeff B n = ((coeff n Cz : ℤ) : ℂ) := by
     intro n
@@ -103,11 +108,11 @@ theorem br_mem_of_generators (N' : ℕ) [NeZero N'] (k l : ℤ) (F : Type) [Fiel
   have hF : br k l (PowerSeries.mk fun n => ((a n : ℤ) : F)) (PowerSeries.mk fun n => ((b n : ℤ) : F)) =
       PowerSeries.mk fun n => ((coeff n Cz : ℤ) : F) := by
     have e1 : (PowerSeries.mk fun n => ((a n : ℤ) : F)) = map (Int.castRingHom F) A := by
-      ext n; simp [A, coeff_map]
+      ext n; simp [A]
     have e2 : (PowerSeries.mk fun n => ((b n : ℤ) : F)) = map (Int.castRingHom F) Bz := by
-      ext n; simp [Bz, coeff_map]
+      ext n; simp [Bz]
     have e3 : (PowerSeries.mk fun n => ((coeff n Cz : ℤ) : F)) = map (Int.castRingHom F) Cz := by
-      ext n; simp [coeff_map]
+      ext n; simp
     rw [e1, e2, e3, br, thetaPS_eq_eul, thetaPS_eq_eul, ← map_eul, ← map_eul]
     simp only [Cz, map_sub, map_mul, map_C, Int.coe_castRingHom, smul_eq_C_mul]
     ring

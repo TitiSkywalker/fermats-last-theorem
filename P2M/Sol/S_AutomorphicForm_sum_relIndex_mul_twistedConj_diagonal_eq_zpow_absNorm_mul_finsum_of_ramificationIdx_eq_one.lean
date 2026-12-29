@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
-import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+public import Theorems.Thm_LocalGL2_iwasawa_decomposition_diag
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_sum_relIndex_mul_twistedConj_diagonal_eq_zpow_absNorm_mul_finsum_of_ramificationIdx_eq_one
 
@@ -143,7 +148,7 @@ private theorem exists_pow_mul_mem_integers {π : v.adicCompletion K}
   refine ⟨j.toNat, ?_⟩
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_pow, hπ, hj, ← WithZero.coe_pow,
     ← WithZero.coe_mul, ← WithZero.coe_one, WithZero.coe_le_coe, ← ofAdd_nsmul, ← ofAdd_add, ← ofAdd_zero]
-  simp only [smul_neg, nsmul_eq_mul, mul_one, Multiplicative.ofAdd_le]
+  simp only [nsmul_eq_mul, mul_one, Multiplicative.ofAdd_le]
   omega
 
 private theorem exists_zpow_mul_unit {π : v.adicCompletion K} (hπ : Valued.v π = Multiplicative.ofAdd (-1 : ℤ))
@@ -327,7 +332,7 @@ private theorem det_toLinearMap_sub_mulLeft [FiniteDimensional F E] (θ : E ≃�
     LinearMap.det (θ.toLinearMap - LinearMap.mulLeft F c) = LinearMap.det θ.toLinearMap * (1 - μ) := by
   have hfactor : θ.toLinearMap - LinearMap.mulLeft F c = θ.toLinearMap ∘ₗ (1 - twistedShift θ c) := by
     ext x
-    simp [twistedShift, AlgEquiv.toLinearMap_apply]
+    simp [twistedShift]
   have hcharpoly := charpoly_twistedShift θ hord hc μ hμ
   have hev := LinearMap.eval_charpoly (twistedShift θ c) 1
   rw [hcharpoly, eval_sub, eval_pow, eval_X, eval_C, one_pow, map_one] at hev
@@ -386,7 +391,7 @@ private theorem finsum_prod_fst {A B : Type} [Finite B] (g : A → ℂ) (hg : (F
   rw [finsum_eq_sum_of_support_subset _ hsub, finsum_eq_sum_of_support_subset g hg.coe_toFinset.symm.subset,
     Finset.sum_product, Finset.mul_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
-  simp [Finset.sum_const, nsmul_eq_mul, Nat.card_eq_fintype_card]
+  simp [Finset.sum_const, nsmul_eq_mul]
 
 private theorem apply_out_symm_eq {O L : AddSubgroup E} (hLO : L ≤ O) (G : E → ℂ)
     (hG : ∀ x : E, ∀ o ∈ O, G (x + o) = G x) (p : (E ⧸ O) × (↥O ⧸ L.addSubgroupOf O)) :
@@ -458,7 +463,7 @@ private theorem finite_support_quotient_map (ψ : E ≃+ E) (L : AddSubgroup E) 
     (Function.support fun c : E ⧸ L => G (ψ (Quotient.out c))).Finite := by
   refine (hfin.preimage (QuotientAddGroup.congr L (L.map ψ.toAddMonoidHom) ψ rfl).injective.injOn).subset ?_
   intro c hc
-  simp only [Set.mem_preimage, Function.mem_support] at hc ⊢
+  simp only [Function.mem_support] at hc ⊢
   rwa [apply_map_out_eq ψ L G hG c] at hc
 
 private theorem finite_support_comp (O L : AddSubgroup E) (hLO : L ≤ O) (ψ : E ≃+ E)
@@ -578,8 +583,7 @@ private theorem natCard_quotient_span_pow {ϖ : R} (hϖ : Irreducible ϖ) (k : �
       rw [LinearMap.range_comp, LinearMap.range_toSpanSingleton, Ideal.submodule_span_eq]
     have hker : LinearMap.ker φ = Ideal.span ({ϖ} : Set R) := by
       ext r
-      simp only [φ, LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, smul_eq_mul,
-        Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, Ideal.mem_span_singleton]
+      simp only [φ, LinearMap.mem_ker, LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, Ideal.mem_span_singleton]
       rw [pow_succ, mul_comm (ϖ ^ k) ϖ]
       exact mul_dvd_mul_iff_right (pow_ne_zero k hϖ.ne_zero)
     have hmax : IsLocalRing.maximalIdeal R = Ideal.span ({ϖ} : Set R) :=
@@ -680,7 +684,7 @@ private theorem linearIndependent_subtype_comp {ι : Type} [Fintype ι] (b : Bas
   choose r hr using hk
   have hsum : ∑ i, r i • b i = 0 := by
     apply Subtype.val_injective
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Submodule.coe_zero]
+    simp only [Submodule.coe_sum, Submodule.coe_smul]
     have h2 : ∑ i, (ϖ ^ k • c i) • (b i : E) = 0 := by
       have h3 : ∑ i, (ϖ ^ k • c i) • (b i : E) = ϖ ^ k • ∑ i, c i • (b i : E) := by
         rw [Finset.smul_sum]
@@ -760,7 +764,7 @@ private theorem algebraMap_det_restrict [Module.Free R M] [Module.Finite R M] {�
   rw [hval, map_sum]
   simp only [map_smul, Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.finsetSum_apply,
     Finsupp.single_apply]
-  simp [Finset.sum_ite_eq']
+  simp
 
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 
@@ -783,7 +787,7 @@ omit [IsDomain R] [IsDiscreteValuationRing R] in
 private theorem map_subtype_range_restrict (ψ : E →ₗ[F] E) (hψ : ∀ x ∈ M, ψ x ∈ M) :
     (LinearMap.range ((ψ.restrictScalars R).restrict hψ)).map M.subtype = M.map (ψ.restrictScalars R) := by
   ext x
-  simp only [Submodule.mem_map, LinearMap.mem_range, Submodule.subtype_apply, LinearMap.restrictScalars_apply]
+  simp only [Submodule.mem_map, LinearMap.mem_range, LinearMap.restrictScalars_apply]
   constructor
   · rintro ⟨_, ⟨y, rfl⟩, rfl⟩
     exact ⟨y, y.2, rfl⟩
@@ -915,7 +919,7 @@ private theorem mul_unipOf_upper (α β : (v.adicCompletion K)ˣ) (γ : GL (Fin 
     ((γ * unipOf y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0 ∧
     ((γ * unipOf y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 = α ∧
     ((γ * unipOf y : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 = β := by
-  simp [Units.val_mul, hγ, coe_unipOf]
+  simp [hγ, coe_unipOf]
 
 end Unipotent
 
@@ -1017,7 +1021,7 @@ private theorem diagOf_mem_iff (a b : (v.adicCompletion K)ˣ) :
   rw [mem_integralSubgroup_iff, coe_diagOf, coe_diagOf_inv]
   constructor
   · rintro ⟨h, h'⟩
-    exact ⟨⟨by simpa using h 0 0, by simpa using h 1 1⟩, by simpa using h' 0 0, by simpa using h' 1 1⟩
+    exact ⟨⟨h 0 0, h 1 1⟩, h' 0 0, h' 1 1⟩
   · rintro ⟨⟨ha, hb⟩, ha', hb'⟩
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · fin_cases i <;> fin_cases j <;> simp [ha, hb]
@@ -1034,7 +1038,7 @@ private theorem diagOf_mul_unipOf_mem_iff (a b : (v.adicCompletion K)ˣ) (z : v.
     rw [coe_diagOf_mul_unipOf, coe_diagOf_mul_unipOf_inv] at h'
     have hd : diagOf a b ∈ LocalGL2.integralSubgroup (v.adicCompletionIntegers K) (v.adicCompletion K) := by
       rw [diagOf_mem_iff]
-      exact ⟨⟨by simpa using h'.1 0 0, by simpa using h'.1 1 1⟩, by simpa using h'.2 0 0, by simpa using h'.2 1 1⟩
+      exact ⟨⟨h'.1 0 0, by simpa using h'.1 1 1⟩, h'.2 0 0, h'.2 1 1⟩
     refine ⟨hd, mem_of_unipOf_mem ?_⟩
     have hu := mul_mem (inv_mem hd) h
     rwa [inv_mul_cancel_left] at hu
@@ -1298,9 +1302,9 @@ private theorem mem_map_conj_iff (s y : GL (Fin 2) (v.adicCompletion K)) :
   rw [Subgroup.mem_map]
   constructor
   · rintro ⟨u, hu, rfl⟩
-    simpa [MulAut.conj_apply, mul_assoc] using hu
+    simpa [mul_assoc] using hu
   · intro h
-    exact ⟨s⁻¹ * y * s, h, by simp [MulAut.conj_apply, mul_assoc]⟩
+    exact ⟨s⁻¹ * y * s, h, by simp [mul_assoc]⟩
 
 private theorem inf_map_conj_mul_mul (σ : v.adicCompletion K →+* v.adicCompletion K)
     (T : Subgroup (GL (Fin 2) (v.adicCompletion K)))
@@ -1473,7 +1477,7 @@ private theorem classSet_mul_mul (T : Subgroup (GL (Fin 2) (v.adicCompletion K))
     (hu : u ∈ LocalGL2.integralSubgroup (v.adicCompletionIntegers K) (v.adicCompletion K)) :
     classSet T (t * s * u) = classSet T s := by
   ext q
-  simp only [classSet, Set.mem_setOf_eq]
+  simp only [classSet]
   constructor
   · rintro ⟨t', ht', u', hu', h⟩
     refine ⟨t' * t, mul_mem ht' ht, u * u', mul_mem hu hu', ?_⟩
@@ -1534,7 +1538,7 @@ private theorem natCard_classSet_unipOf (σ : v.adicCompletion K →+* v.adicCom
       have hcomm : unipOf z * diagOf t₁ t₂ = diagOf t₁ t₂ * unipOf y₀ := unipOf_mul_diagOf t₁ t₂ z y₀ hz'
       refine ⟨QuotientAddGroup.mk z, ?_, ?_⟩
       · obtain ⟨o, ho, hout⟩ := exists_out_mk_eq_add z
-        simp only [classSet, Set.mem_setOf_eq]
+        simp only [classSet]
         refine ⟨diagOf t₁ t₂, ht, (diagOf t₁ t₂)⁻¹ * unipOf o, mul_mem (inv_mem htU) (unipOf_mem ho), ?_⟩
         rw [hout, ← unipOf_mul, ← hcomm]
         group
@@ -1969,7 +1973,7 @@ private theorem relIndex_scaledMap_thetaSub [FiniteDimensional K L]
   rw [h', Nat.cast_pow, ← zpow_natCast]
   congr 1
   rw [hkN]
-  simp only [smul_neg, nsmul_eq_mul, mul_one, neg_neg, neg_add_rev, Nat.cast_mul]
+  simp only [nsmul_eq_mul, mul_one, neg_neg, neg_add_rev, Nat.cast_mul]
   ring
 
 private theorem finite_and_finsum_twisted_eq [FiniteDimensional K L]

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_forall_integrable_and_setIntegral_longitudinal_compl_window_le_mul_integral
 
 set_option autoImplicit false
@@ -31,8 +36,8 @@ theorem exp_bump_le {lam : ℝ} (hlam : 0 < lam) (c σ : ℝ) :
     have : 0 ≤ lam * (σ - c / (2 * lam)) ^ 2 := by positivity
     have e : lam * (σ - c / (2 * lam)) ^ 2 = lam * σ ^ 2 - c * σ + c ^ 2 / (4 * lam) := by
       field_simp; ring
-    nlinarith
-  nlinarith [mul_le_mul_of_nonneg_left h hlam.le]
+    linarith
+  linarith [mul_le_mul_of_nonneg_left h hlam.le]
 
 theorem integrable_bump {lam : ℝ} (hlam : 0 < lam) (c : ℝ) :
     Integrable (fun σ : ℝ => Real.exp (c * σ - lam * (Real.cosh (2 * σ) - 1))) := by
@@ -154,9 +159,9 @@ theorem phi_le_of_le_nonpos {v w : ℝ} (hw : w ≤ 0) (hvw : v ≤ w) : phi v �
       have hx2 : x ^ 2 ≤ 1 := by nlinarith
       have hxy2 : x * y ^ 2 ≤ 1 := by nlinarith
       have hx2y : x ^ 2 * y ≤ 1 := by nlinarith
-      have h1 : x ^ 2 * y ^ 2 ≤ x := by nlinarith [mul_le_mul_of_nonneg_left hxy2 hx0.le]
-      have h2 : x ^ 2 * y ^ 2 ≤ y := by nlinarith [mul_le_mul_of_nonneg_left hx2y hy0.le]
-      nlinarith
+      have h1 : x ^ 2 * y ^ 2 ≤ x := by linarith [mul_le_mul_of_nonneg_left hxy2 hx0.le]
+      have h2 : x ^ 2 * y ^ 2 ≤ y := by linarith [mul_le_mul_of_nonneg_left hx2y hy0.le]
+      linarith
     nlinarith
   linarith
 
@@ -199,7 +204,7 @@ theorem phi_zero_sub_le {v : ℝ} (hv : |v| ≤ 1) :
       have hv1 : Real.exp v ≤ 1 := Real.exp_le_one_iff.2 h.le
       have : 1 - Real.exp v ≤ Real.exp (-v) - 1 := by
         have hprod : Real.exp v * Real.exp (-v) = 1 := by rw [← Real.exp_add]; simp
-        nlinarith [Real.exp_pos (-v), Real.add_one_le_exp v, Real.add_one_le_exp (-v)]
+        linarith [Real.exp_pos (-v), Real.add_one_le_exp v, Real.add_one_le_exp (-v)]
       nlinarith
   have h2 : (2 * Real.exp v + 1) / Real.exp v ^ 2 ≤ 3 * Real.exp 2 := by
     rw [div_le_iff₀ (by positivity)]
@@ -214,7 +219,7 @@ theorem phi_zero_sub_le {v : ℝ} (hv : |v| ≤ 1) :
     have h3 : 1 ≤ (e * x) ^ 2 := by nlinarith
     have h4 : 2 * x ≤ 2 * e * x ^ 2 := by nlinarith
     have h5 : 2 * e * x ^ 2 ≤ 2 * (e * e) * x ^ 2 := by nlinarith [sq_nonneg x]
-    nlinarith
+    linarith
   calc (Real.exp v - 1) ^ 2 * (2 * Real.exp v + 1) / Real.exp v ^ 2
       = (Real.exp v - 1) ^ 2 * ((2 * Real.exp v + 1) / Real.exp v ^ 2) := by ring
     _ ≤ (Real.exp |v| - 1) ^ 2 * (3 * Real.exp 2) :=
@@ -244,7 +249,7 @@ private lemma log_one_add_exp_sub_le (u v : ℝ) (huv : v ≤ u) :
     have h1 : (1 : ℝ) ≤ Real.exp (2 * (u - v)) := Real.one_le_exp (by linarith)
     have h2 : Real.exp (2 * (u - v)) * Real.exp (2 * v) = Real.exp (2 * u) := by
       rw [← Real.exp_add]; ring_nf
-    nlinarith [Real.exp_pos (2 * v), h1, h2]
+    linarith [Real.exp_pos (2 * v), h1, h2]
   calc Real.log ((1 + Real.exp (2 * u)) / (1 + Real.exp (2 * v)))
       ≤ Real.log (Real.exp (2 * (u - v))) := Real.log_le_log (by positivity) hkey
     _ = 2 * (u - v) := Real.log_exp _
@@ -287,7 +292,7 @@ theorem two_pi_abs_le_lam (a : ℝ) (ha : a ≠ 0) (u : ℝ) : 2 * Real.pi * |a|
   unfold lam
   rw [Real.sqrt_mul' _ (by positivity), Real.sqrt_sq_eq_abs]
   have h1 : 1 ≤ Real.sqrt (1 + Real.exp (2 * u)) := by
-    rw [Real.le_sqrt' one_pos]; nlinarith [Real.exp_pos (2 * u)]
+    rw [Real.le_sqrt' one_pos]; linarith [Real.exp_pos (2 * u)]
   have : 0 ≤ 2 * Real.pi * |a| := by positivity
   nlinarith
 
@@ -322,7 +327,7 @@ theorem Zfull_eq_add (a : ℝ) (ha : a ≠ 0) (α β δ₁ u : ℝ) : Zfull a α
   have hS : MeasurableSet {σ : ℝ | |σ| ≤ δ₁} := measurableSet_le continuous_abs.measurable measurable_const
   rw [← integral_add_compl hS hI]
   congr 1
-  rw [show {σ : ℝ | |σ| ≤ δ₁}ᶜ = {σ : ℝ | δ₁ < |σ|} by ext σ; simp [not_le]]
+  rw [show {σ : ℝ | |σ| ≤ δ₁}ᶜ = {σ : ℝ | δ₁ < |σ|} by ext σ; simp]
 
 theorem Zout_nonneg (a α β δ₁ u : ℝ) : 0 ≤ Zout a α β δ₁ u := by
   unfold Zout; exact integral_nonneg (fun σ => (Real.exp_nonneg _))
@@ -375,8 +380,7 @@ theorem le_Lam (a : ℝ) (ha : a ≠ 0) {M y : ℝ} (hM : 0 ≤ M) (hy : 0 < y) 
   rw [y_eq a ha hy, div_le_div_iff_of_pos_right (by positivity)] at h
   by_contra hlt
   push Not at hlt
-  have : Lam a y ^ 3 < M ^ 3 := by
-    exact pow_lt_pow_left₀ hlt hL.le (by norm_num)
+  have : Lam a y ^ 3 < M ^ 3 := pow_lt_pow_left₀ hlt hL.le (by norm_num)
   linarith
 
 theorem E_eq (a : ℝ) (ha : a ≠ 0) (α β y u : ℝ) :
@@ -440,7 +444,7 @@ theorem CZ_pos (a : ℝ) (ha : a ≠ 0) (α β : ℝ) : 0 < CZ a α β := by
   have hI := OcSigma.integrable_bump h0 (α - β)
   refine (integral_pos_iff_support_of_nonneg (fun σ => (Real.exp_nonneg _)) hI).2 ?_
   have : Function.support (fun σ : ℝ => Real.exp ((α - β) * σ - (2 * Real.pi * |a|) * (Real.cosh (2 * σ) - 1))) = univ := by
-    ext σ; simp [(Real.exp_pos _).ne']
+    ext σ; simp
   rw [this]; simp
 
 theorem Zfull_le (a : ℝ) (ha : a ≠ 0) (α β u : ℝ) : Zfull a α β u ≤ Real.exp (-lam a u) * CZ a α β := by
@@ -710,7 +714,7 @@ theorem trunc_exp_phi_le (κ v : ℝ) (hv : -2 ≤ v) :
     have h1 : OcLong.phi v ≤ -2 * Real.exp v := by
       simp only [OcLong.phi]; linarith [Real.exp_pos (-2 * v)]
     have h2 := Real.quadratic_le_exp_of_nonneg h
-    nlinarith [sq_nonneg (v - |κ|), abs_nonneg κ]
+    linarith [sq_nonneg (v - |κ|), abs_nonneg κ]
   ·
     rw [abs_of_neg h]
     have h1 : OcLong.phi v ≤ -3 := by rw [← OcLong.phi_zero]; exact OcLong.phi_le_phi_zero v
@@ -852,7 +856,7 @@ theorem laplace_step (a : ℝ) (ha : a ≠ 0) (α β : ℝ) {δ' : ℝ} (hδ'0 :
     field_simp
   rw [this]
   refine mul_le_mul_of_nonneg_right ?_ hexp0
-  nlinarith [hsq.le, hCH0, Real.exp_pos C₀, hρ0]
+  linarith [hsq.le, hCH0, Real.exp_pos C₀, hρ0]
 
 end LC
 
@@ -926,7 +930,7 @@ theorem G_farleft_le (a : ℝ) (ha : a ≠ 0) (α β : ℝ) {y : ℝ} (hy : 0 < 
       have : 0 ≤ κ₁ + |κ₁| := by have := neg_abs_le κ₁; linarith
       nlinarith
     rw [hlogq] at h3
-    nlinarith
+    linarith
   unfold G
   calc Real.exp (-y * Real.log (1 + Real.exp (-2 * (ustar a y + v))) + (β + 1 + (α - β) / 2) * v
           + (α - β) / 4 * Real.log (1 + Real.exp (-2 * (ustar a y + v)))) * Zfull a α β (ustar a y + v)
@@ -946,7 +950,7 @@ theorem exp_four_ge : (52:ℝ) ≤ Real.exp 4 := by
   rw [this]
   have h2 : (2.7:ℝ) ≤ Real.exp 1 := by linarith
   have h4 : (2.7:ℝ) ^ 4 ≤ Real.exp 1 ^ 4 := pow_le_pow_left₀ (by norm_num) h2 4
-  nlinarith
+  linarith
 
 theorem gap_le_four {δ' : ℝ} (hδ'0 : 0 < δ') (hδ'1 : δ' ≤ 1) :
     min (OcLong.phi 0 - OcLong.phi δ') (OcLong.phi 0 - OcLong.phi (-δ')) ≤ 4 := by

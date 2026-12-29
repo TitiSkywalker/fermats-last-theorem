@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_forall_factorsThrough_iff_exists_sectionAt_eq
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ def geomPtAt (X : Scheme.{0}) (x : X) : Spec (CommRingCat.of (AlgebraicClosure (
 
 theorem geomPtAt_apply (X : Scheme.{0}) (x : X) (p : Spec (CommRingCat.of (AlgebraicClosure (X.residueField x)))) :
     (geomPtAt X x).base p = x := by
-  simp only [geomPtAt, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply]
+  simp only [geomPtAt, Scheme.Hom.comp_base, TopCat.coe_comp]
   exact Scheme.fromSpecResidueField_apply x _
 
 end Geometric
@@ -136,7 +142,7 @@ theorem injective_levK_base : Function.Injective (levK W).base := by
 theorem isClosed_image_levK [Finite ι] (Z : Set (KW S ι)) (hZ : IsClosed Z) : IsClosed ((levK W).base '' Z) := by
   have hdec : (levK W).base '' Z = ⋃ i : ι, (W i).1.base '' ((Sigma.ι (fam S ι) i).base ⁻¹' Z) := by
     ext y
-    simp only [Set.mem_image, Set.mem_iUnion, Set.mem_preimage]
+    simp only [Set.mem_iUnion, Set.mem_preimage]
     constructor
     · rintro ⟨x, hx, rfl⟩
       obtain ⟨i, s, rfl⟩ := exists_ιK_eq x
@@ -269,7 +275,7 @@ theorem restrict_levK_eq {T : Scheme.{0}} (P₀ : T ⟶ KW S ι) (i : ι) (U : T
   have hrange : Set.range (U.ι ≫ P₀).base ⊆ Set.range (Sigma.ι (fam S ι) i).base := by
     rintro _ ⟨τ, rfl⟩
     have hτ := (mem_piece_iff P₀ i τ.1).mp (hU τ.2)
-    simpa [Scheme.Hom.comp_apply, Scheme.Opens.ι_apply] using hτ
+    simpa [Scheme.Opens.ι_apply] using hτ
   let g := IsOpenImmersion.lift (Sigma.ι (fam S ι) i) (U.ι ≫ P₀) hrange
   have hfac : g ≫ Sigma.ι (fam S ι) i = U.ι ≫ P₀ := IsOpenImmersion.lift_fac _ _ hrange
   calc U.ι ≫ P₀ ≫ levK W = (U.ι ≫ P₀) ≫ levK W := (Category.assoc _ _ _).symm
@@ -308,7 +314,7 @@ theorem constPt_nsmul {T : Scheme.{0}} (t : T ⟶ BS S) (n : ℕ) (w : Sec E) :
 theorem constPt_act {T : Scheme.{0}} (t : T ⟶ BS S) (x : ↥Λ) (w : Sec E) :
     pushPt (E.act x) (E.act_over x) (constPt t w) = constPt t (pushPt (E.act x) (E.act_over x) w) := by
   apply Subtype.ext
-  simp [constPt, schemeHomOverComp, pushPt, mapPt]
+  simp [schemeHomOverComp, pushPt, mapPt]
 
 theorem restrict_eq_constPt {T : Scheme.{0}} {t : T ⟶ BS S} (P : SchemeHomOver t E.f) (P₀ : T ⟶ KW S ι)
     (hP : P₀ ≫ levK W = P.1) (i : ι) (U : T.Opens) (hU : U ≤ piece P₀ i) :

@@ -1,9 +1,14 @@
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Topology.Instances.RealVectorSpace
-import Theorems.Thm_AddChar_exists_continuousLinearMap_fourierChar_eq
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Theorems.Thm_AddChar_exists_continuousLinearMap_fourierChar_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_InfinitePlace_Completion_exists_forall_apply_eq_cpow_of_extensionEmbedding_eq_of_continuous
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ theorem eq_mul_of_continuous_additive (m : ℝ → ℝ) (hm : ∀ a b, m (a + b)
     m t = t * m 1 := by
   let A : ℝ →+ ℝ := { toFun := m, map_zero' := by have := hm 0 0; simp at this; linarith, map_add' := hm }
   have hlin := (A.toRealLinearMap hc).map_smul t (1 : ℝ)
-  simp only [AddMonoidHom.coe_toRealLinearMap, smul_eq_mul, mul_one] at hlin
+  simp only [smul_eq_mul, mul_one] at hlin
   exact hlin
 
 variable {w}

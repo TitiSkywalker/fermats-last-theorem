@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_isCompact_setOf_sq_mem_of_isCompact
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem pi_isCompact_sq_preimage {ι : Type*} {X : ι → Type*} [∀ i, Monoid 
   have hcl : IsClosed {x : ∀ i, X i | x ^ 2 ∈ D} := hD.isClosed.preimage (continuous_pow 2)
   refine (isCompact_univ_pi fun i => h i _ (hD.image (continuous_apply i))).of_isClosed_subset hcl ?_
   intro x hx
-  simp only [mem_univ_pi, mem_setOf_eq, mem_image]
+  simp only [mem_univ_pi, mem_setOf_eq]
   exact fun i => ⟨x ^ 2, hx, rfl⟩
 
 theorem prod_isCompact_sq_preimage {X Y : Type*} [Monoid X] [Monoid Y] [TopologicalSpace X] [TopologicalSpace Y]
@@ -86,7 +92,7 @@ theorem restrictedProduct_isCompact_sq_preimage {ι : Type*} {R : ι → Type*} 
     rw [RestrictedProduct.isEmbedding_coe_of_principal.isCompact_iff]
     have : ((⇑) : Πʳ i, [R i, B i]_[𝓟 Sc] → ∀ i, R i) '' box' = Set.pi univ F := by
       ext z
-      simp only [mem_image, mem_univ_pi]
+      simp only [mem_univ_pi]
       constructor
       · rintro ⟨y, hy, rfl⟩
         exact hy
@@ -167,7 +173,7 @@ theorem solution
   have h3 := Units.isClosedEmbedding_embedProduct.isCompact_preimage (h1.prod (h2.image MulOpposite.continuous_op))
   refine h3.of_isClosed_subset hcl ?_
   intro u hu
-  simp only [Set.mem_preimage, Set.mem_prod, Units.embedProduct_apply, Set.mem_setOf_eq, Set.mem_image]
+  simp only [Set.mem_prod, Units.embedProduct_apply, Set.mem_setOf_eq, Set.mem_image]
   refine ⟨⟨u ^ 2, hu, ?_⟩, ⟨(↑u⁻¹ : AdeleRing (𝓞 K) K), ⟨u ^ 2, hu, ?_⟩, rfl⟩⟩
   · exact Units.val_pow_eq_pow_val u 2
   · rw [← inv_pow]; exact Units.val_pow_eq_pow_val u⁻¹ 2

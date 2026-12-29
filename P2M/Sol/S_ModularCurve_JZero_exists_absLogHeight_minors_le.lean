@@ -1,7 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroHeightForm
-import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
-import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroHeightForm
+public import Definitions.Def_ModularCurve_JZeroHeightFormPositivity
+public import Theorems.Thm_Height_inv_finrank_mul_logHeight_inclusion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZero_exists_absLogHeight_minors_le
 
 set_option autoImplicit false
@@ -47,9 +52,9 @@ theorem absLogHeight_mul_eq_add {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fin
     ← mul_add]
   congr 1
   have hx' : (fun i => (⟨x i, hxE i⟩ : E')) ≠ 0 := by
-    intro h; apply hx; funext i; simpa using congrArg Subtype.val (congrFun h i)
+    intro h; apply hx; funext i; exact congrArg Subtype.val (congrFun h i)
   have hy' : (fun j => (⟨y j, hyE j⟩ : E')) ≠ 0 := by
-    intro h; apply hy; funext j; simpa using congrArg Subtype.val (congrFun h j)
+    intro h; apply hy; funext j; exact congrArg Subtype.val (congrFun h j)
   have hfun : (fun m => (⟨x (e m).1 * y (e m).2, hpE m⟩ : E'))
       = (fun q : ι × κ => (⟨x q.1, hxE q.1⟩ : E') * (⟨y q.2, hyE q.2⟩ : E')) ∘ e := by
     funext m
@@ -119,8 +124,8 @@ theorem minors_eq_linear {r : ℕ} (x y : Fin r → AlgebraicClosure ℚ) :
       = fun p => ∑ q, swapMat r p q * (x q.1 * y q.2) := by
   funext p
   simp only [swapMat, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true]
-  simp [Prod.swap]
+    Finset.sum_ite_eq', Finset.mem_univ]
+  simp
 
 theorem main (r : ℕ) : ∃ C₀ : ℝ, ∀ x y : Fin r → AlgebraicClosure ℚ,
     absLogHeight (fun p : Fin r × Fin r => x p.1 * y p.2 - x p.2 * y p.1)
@@ -153,8 +158,7 @@ theorem main (r : ℕ) : ∃ C₀ : ℝ, ∀ x y : Fin r → AlgebraicClosure �
     exact hx (funext fun i => i.elim0)
   haveI : Nonempty (Fin r × Fin r) := ⟨(⟨0, hr⟩, ⟨0, hr⟩)⟩
   have h1 := absLogHeight_linear_le (swapMat r) (fun q : Fin r × Fin r => x q.1 * y q.2)
-  have h2 : absLogHeight (fun q : Fin r × Fin r => x q.1 * y q.2) = absLogHeight x + absLogHeight y := by
-    simpa using absLogHeight_mul_eq_add x y hx hy (Equiv.refl _)
+  have h2 : absLogHeight (fun q : Fin r × Fin r => x q.1 * y q.2) = absLogHeight x + absLogHeight y := absLogHeight_mul_eq_add x y hx hy (Equiv.refl _)
   rw [minors_eq_linear, ← h2]
   linarith
 

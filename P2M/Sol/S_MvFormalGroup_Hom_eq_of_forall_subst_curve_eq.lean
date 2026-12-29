@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_Hom_eq_of_forall_subst_curve_eq
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem wt_lt_pow {K : ℕ} {α : Fin d →₀ ℕ} (hK : deg α < K) : wt K α 
 
 theorem weight_eq (K : ℕ) (β : Fin d →₀ ℕ) :
     (∑ j : Fin d, (K ^ d + K ^ (j : ℕ)) * β j) = K ^ d * deg β + wt K β := by
-  simp only [add_mul, Finset.sum_add_distrib, deg, wt, Finset.mul_sum]
+  simp only [add_mul, Finset.sum_add_distrib, deg, Finset.mul_sum]
   congr 1
   exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 

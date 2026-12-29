@@ -1,23 +1,28 @@
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Integral.ExpDecay
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Analysis.Normed.Group.Indicator
-import Mathlib.Analysis.SpecialFunctions.PolynomialExp
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.MeasureTheory.Integral.ExpDecay
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.Analysis.Normed.Group.Indicator
+public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Theorems.Thm_LanglandsTunnell_exp_neg_pi_mul_sq_mul_integral_sub_I_mul_pow_mul_exp_eq_iteratedDeriv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_integrableOn_cpow_mul_zpow_mul_exp_mul_gaussMoment_hyperbolicRegion
 
 set_option autoImplicit false
@@ -60,7 +65,7 @@ lemma iteratedDeriv_G (n : ℕ) : iteratedDeriv n G = fun s : ℝ => ((QG (qseq 
   induction n with
   | zero =>
     funext s
-    simp [iteratedDeriv_zero, G, QG, qseq]
+    simp [G, QG, qseq]
   | succ n ih =>
     rw [iteratedDeriv_succ, ih]
     funext s
@@ -134,7 +139,7 @@ lemma tendsto_tail (b : ℝ) (hb : -1 < b) (q : ℝ[X]) (w v : ℝ) (hw : 0 < w)
 
     have key : -Real.pi * σ ^ 2 + L * σ ≤ L ^ 2 / (4 * Real.pi) := by
       rw [le_div_iff₀ (by positivity)]
-      nlinarith [sq_nonneg (2 * Real.pi * σ - L)]
+      linarith [sq_nonneg (2 * Real.pi * σ - L)]
     have s4 : (b + 1) * (σ * w - v) + σ + -(Real.pi * σ ^ 2) + σ ≤ K - σ := by
       have hid : K - σ - ((b + 1) * (σ * w - v) + σ + -(Real.pi * σ ^ 2) + σ)
           = L ^ 2 / (4 * Real.pi) - (-Real.pi * σ ^ 2 + L * σ) := by
@@ -455,7 +460,7 @@ lemma measurableSet_R (v : ℝ) : MeasurableSet (R v) :=
 
 lemma mem_R_iff {v w : ℝ} (hv : 0 < v) (hw : 0 < w) (σ : ℝ) :
     (σ, w) ∈ R v ↔ σ ∈ Ioi (v / w) := by
-  simp only [R, mem_setOf_eq, mem_Ioi]
+  simp only [mem_setOf_eq, mem_Ioi]
   constructor
   · rintro ⟨-, -, h⟩
     rw [div_lt_iff₀ hw]
@@ -564,13 +569,13 @@ theorem integrableOn_F' (a : ℂ) (ha : -1 < a.re) (k : ℤ) (n : ℕ) (v : ℝ)
     by_cases hw : 0 < w
     · have e : (fun σ : ℝ => S (w, σ)) = (Ioi (v / w)).indicator (fun σ : ℝ => F' a k n v (σ, w)) := by
         funext σ
-        simp only [hS, Prod.swap]
+        simp only [hS]
         exact indicator_section hv hw _ σ
       rw [e, integrable_indicator_iff measurableSet_Ioi]
       exact (integrableOn_cpx a ha (qseq n) w v hw).const_mul (cn n * W k w)
     · have e : (fun σ : ℝ => S (w, σ)) = fun _ => 0 := by
         funext σ
-        simp only [hS, Prod.swap]
+        simp only [hS]
         exact indicator_section_zero hw _ σ
       rw [e]
       exact integrable_zero _ _ _

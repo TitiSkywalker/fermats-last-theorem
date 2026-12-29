@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_free_of_pi_linearEquiv_pi
 
 set_option autoImplicit false
@@ -262,7 +268,7 @@ theorem free_of_splitsIdem (hR : SplitsIdem R) {m n : ℕ} (hn : 0 < n)
   let π : (Fin n → P) →ₗ[R] P := LinearMap.proj i0
   let s : P →ₗ[R] (Fin (m * n) → R) := f.toLinearMap ∘ₗ ι
   let p : (Fin (m * n) → R) →ₗ[R] P := π ∘ₗ f.symm.toLinearMap
-  have hps : ∀ x, p (s x) = x := fun x => by simp [p, s, π, ι, i0]
+  have hps : ∀ x, p (s x) = x := fun x => by simp [p, s, π, ι]
   let e : (Fin (m * n) → R) →ₗ[R] (Fin (m * n) → R) := s ∘ₗ p
   have he : ∀ y, e y = s (p y) := fun y => rfl
   let ε : Matrix (Fin (m * n)) (Fin (m * n)) R := LinearMap.toMatrix' e

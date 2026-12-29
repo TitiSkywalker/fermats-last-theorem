@@ -1,7 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Theorems.Thm_AutomorphicForm_exists_normString_eq_toTensorGL_of_mem_localIntegralSet_of_ramificationIdx_eq_one_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_normString_eq_toTensorGL_of_mem_localIntegralSet_of_ramificationIdx_eq_one_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_normString_scalar_eq_toTensorGL_centralScalar_of_forall_of_finrank_ne_two
 
 set_option autoImplicit false
@@ -195,17 +199,17 @@ theorem det_gam {R : Type*} [CommRing R] (a : Rˣ) (t : R) :
     Matrix.GeneralLinearGroup.det (gam a t) = a := by
   refine Units.ext ?_
   show Matrix.det !![0, -(a : R); 1, t] = a
-  simp [Matrix.det_fin_two]
+  simp
 
 theorem trace_gam {R : Type*} [CommRing R] (a : Rˣ) (t : R) :
     Matrix.trace (gam a t : Matrix (Fin 2) (Fin 2) R) = t := by
   show Matrix.trace !![0, -(a : R); 1, t] = t
-  simp [Matrix.trace_fin_two]
+  simp
 
 theorem val_det_gam {R : Type*} [CommRing R] (a : Rˣ) (t : R) :
     Matrix.det (gam a t : Matrix (Fin 2) (Fin 2) R) = a := by
   show Matrix.det !![0, -(a : R); 1, t] = a
-  simp [Matrix.det_fin_two]
+  simp
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
@@ -235,13 +239,13 @@ theorem gam_mem_localIntegralSet (v : HeightOneSpectrum (𝓞 K)) (a : (v.adicCo
     · simp
     · simpa using neg_mem ha
     · simp
-    · simpa using ht
+    · exact ht
   · change (!![t * ((a⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K), 1;
         -((a⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K), 0] : Matrix (Fin 2) (Fin 2) _) i j ∈ _
     fin_cases i <;> fin_cases j
-    · simpa using mul_mem ht ha'
+    · exact mul_mem ht ha'
     · simp
-    · simpa using neg_mem ha'
+    · exact neg_mem ha'
     · simp
 
 omit [NumberField L] in
@@ -384,7 +388,7 @@ theorem glmap_compFin_normString (v : HeightOneSpectrum (𝓞 K)) (δ : GL (Fin 
   congr 1
   apply List.map_congr_left
   intro i _
-  simp only [Function.comp_apply, sigmaGL]
+  simp only [sigmaGL]
   exact glmap_iterate_comm (fun x => compFin_sigmaTensor K L σ v x) i δ
 
 theorem glmap_compArch_normString (δ : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
@@ -395,7 +399,7 @@ theorem glmap_compArch_normString (δ : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) 
   congr 1
   apply List.map_congr_left
   intro i _
-  simp only [Function.comp_apply, sigmaGL]
+  simp only [sigmaGL]
   exact glmap_iterate_comm (fun x => compArch_sigmaTensor K L σ x) i δ
 
 end General
@@ -436,7 +440,7 @@ theorem coord_sum_tmul (c : Fin (Module.finrank K L) → M) :
   have : ∀ i, (c i) ⊗ₜ[K] (bL K L i) = (c i) • ((bL K L).baseChange M i) := fun i => by
     rw [Module.Basis.baseChange_apply, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   simp_rw [this]
-  simp [Finsupp.single_apply]
+  simp
 
 theorem coord_tmul (l : L) (m : M) (i : Fin (Module.finrank K L)) :
     coord K L M (l ⊗ₜ m) i = algebraMap K M ((bL K L).repr l i) * m := by
@@ -631,7 +635,7 @@ theorem eventually_forall_ramificationIdx_eq_one :
   rw [Filter.eventually_cofinite]
   refine (hram.image (HeightOneSpectrum.under (𝓞 K))).subset ?_
   intro v hv
-  simp only [Set.mem_setOf_eq, not_forall] at hv
+  simp only [not_forall] at hv
   obtain ⟨w, hwv, hw⟩ := hv
   exact ⟨w, hw, hwv⟩
 

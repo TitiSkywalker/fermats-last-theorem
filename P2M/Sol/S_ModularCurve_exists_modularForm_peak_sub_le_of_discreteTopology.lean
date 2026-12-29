@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_exists_modularForm_eq_tsum_of_discreteTopology
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_exists_modularForm_eq_tsum_of_discreteTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_modularForm_peak_sub_le_of_discreteTopology
 
 set_option autoImplicit false
@@ -211,7 +216,7 @@ theorem mdifferentiable_phi (τ₀ : ℍ) (n : ℕ) (k : ℤ) : MDifferentiable 
   intro z hz
   have hz' : (z : ℂ) - (starRingEnd ℂ) (τ₀ : ℂ) ≠ 0 := by
     have := sub_conj_ne_zero ⟨z, hz⟩ τ₀
-    simpa using this
+    exact this
   have h1 : DifferentiableAt ℂ (fun y : ℂ => y - (τ₀ : ℂ)) z := differentiableAt_id.sub_const _
   have h2 : DifferentiableAt ℂ (fun y : ℂ => y - (starRingEnd ℂ) (τ₀ : ℂ)) z := differentiableAt_id.sub_const _
   have hd : DifferentiableAt ℂ (fun y : ℂ =>
@@ -219,7 +224,7 @@ theorem mdifferentiable_phi (τ₀ : ℍ) (n : ℕ) (k : ℤ) : MDifferentiable 
     ((h1.div h2 hz').pow n).mul (h2.zpow (Or.inl hz'))
   refine (hd.congr_of_eventuallyEq ?_).differentiableWithinAt
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds hz] with x hx
-  simp only [Function.comp_apply, phi, ofComplex_apply_of_im_pos hx, UpperHalfPlane.coe_mk]
+  simp only [Function.comp_apply, phi, ofComplex_apply_of_im_pos hx]
 
 theorem phi_decay (τ₀ : ℍ) (n : ℕ) (k : ℤ) (hk : 0 ≤ k) :
     ∃ M : ℝ, ∀ w : ℍ, ‖phi τ₀ n k w‖ * ‖(w : ℂ) + Complex.I‖ ^ k ≤ M := by
@@ -265,7 +270,7 @@ theorem gauge_identity {γ : GL (Fin 2) ℝ} (hγ : Matrix.GeneralLinearGroup.de
   have hkey := normSq_sub_conj_sub_normSq_sub (γ • σ) τ₀
   rw [hJ, hσ, div_pow]
   field_simp
-  nlinarith [hkey, hJpos, hB]
+  linarith [hkey, hJpos, hB]
 
 theorem exists_nhds_norm_sub_ge {Γ : Subgroup (GL (Fin 2) ℝ)} [hΓ : DiscreteTopology ↥Γ]
     (hdet : ∀ γ ∈ Γ, Matrix.GeneralLinearGroup.det γ = 1) (τ₀ σ₀ : ℍ) :

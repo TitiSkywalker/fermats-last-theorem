@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_LevelRelabelling
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelRelabelling_RawDrinfeldPair_relabel_eq_self_of_map_eq_one_of_isTorsionPoint
 
 set_option autoImplicit false
@@ -95,13 +101,13 @@ theorem solution
     (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : g.map (Int.castRingHom (ZMod n)) = 1) :
     RawDrinfeldPair.relabel 𝒢 g x hΔ = x := by
   have h00 : ((g 0 0 : ℤ) : ZMod n) = 1 := by
-    have := congrFun (congrFun hg 0) 0; simpa using this
+    have := congrFun (congrFun hg 0) 0; exact this
   have h10 : ((g 1 0 : ℤ) : ZMod n) = 0 := by
-    have := congrFun (congrFun hg 1) 0; simpa using this
+    have := congrFun (congrFun hg 1) 0; exact this
   have h01 : ((g 0 1 : ℤ) : ZMod n) = 0 := by
-    have := congrFun (congrFun hg 0) 1; simpa using this
+    have := congrFun (congrFun hg 0) 1; exact this
   have h11 : ((g 1 1 : ℤ) : ZMod n) = 1 := by
-    have := congrFun (congrFun hg 1) 1; simpa using this
+    have := congrFun (congrFun hg 1) 1; exact this
   obtain ⟨c, P, Q⟩ := x
   show (⟨c, _, _⟩ : RawDrinfeldPair T) = ⟨c, P, Q⟩
   rw [RelabelTrivial.zlinComb_eq_left _ n P Q hP hQ _ _ h00 h10,

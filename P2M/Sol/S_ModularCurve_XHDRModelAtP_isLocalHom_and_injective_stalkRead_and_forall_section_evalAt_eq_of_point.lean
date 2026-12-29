@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_isLocalHom_and_injective_stalkRead_and_forall_section_evalAt_eq_of_point
 
 set_option autoImplicit false
@@ -42,8 +47,8 @@ private theorem flat_pullbackMap' {X S T T' : Scheme.{0}} (f : X ⟶ S) (g : T �
   have : pullback.map f g' f g (𝟙 X) i (𝟙 S) e₁ e₂ = e2.inv ≫ pullback.fst _ _ := by
     apply pullback.hom_ext
     · simp only [pullback.lift_fst, Category.comp_id, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
-        pullbackLeftPullbackSndIso_inv_fst, pullback.map]
-    · simp only [pullback.map, pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
+        pullbackLeftPullbackSndIso_inv_fst]
+    · simp only [pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullback.condition, pullbackLeftPullbackSndIso_inv_snd_snd_assoc, pullback.lift_snd_assoc, Category.comp_id]
   rw [this]; infer_instance
 
@@ -157,7 +162,7 @@ theorem solution
     rw [C1] at ha2
     have ha3 := ha2.map (stalkClosedPointIso (CommRingCat.of O')).hom.hom
     rw [← CommRingCat.comp_apply, germ_stalkClosedPointIso_hom, ← CommRingCat.comp_apply, Iso.inv_hom_id] at ha3
-    simpa using ha3
+    exact ha3
 
   have H2 : prJ'.base (𝔛.eeta.base (genericPoint (𝔛.Meta).C)) = genericPoint (XO (ΓM M H) hj ρO') := by
 
@@ -207,7 +212,7 @@ theorem solution
 
     have hstr : 𝔛.eeta ≫ prJ' ≫ XO.toBase (ΓM M H) hj ρO' =
         (𝔛.Meta).toBase ≫ Spec.map (CommRingCat.ofHom jO') := by
-      simp only [prJ', XO.toBase, pullback.map, pullback.lift_snd, ← Category.assoc, 𝔛.heeta]
+      simp only [prJ', XO.toBase, pullback.lift_snd, ← Category.assoc, 𝔛.heeta]
     show (𝔛.Meta).ffEquiv.symm ((𝔛.eeta.stalkMap (genericPoint (𝔛.Meta).C)).hom
         ((prJ'.stalkMap (𝔛.eeta.base (genericPoint (𝔛.Meta).C))).hom
           (((XO (ΓM M H) hj ρO').presheaf.stalkSpecializes hsp).hom
@@ -258,14 +263,14 @@ theorem solution
       ← CommRingCat.comp_apply _ (Scheme.stalkClosedPointTo s'), k2,
       ← CommRingCat.comp_apply ((XO.toBase (ΓM M H) hj ρO').appTop), ← Category.assoc, k3, hs'2]
 
-    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, eqToHom_op, Category.assoc,
+    simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom, Category.assoc,
       CommRingCat.comp_apply]
     erw [eqToHom_refl, CategoryTheory.Functor.map_id, Category.id_comp]
     have h3 : (Scheme.ΓSpecIso (CommRingCat.of O')).inv ≫ (Spec.map (CommRingCat.ofHom ιA')).appTop ≫
         (Scheme.ΓSpecIso (CommRingCat.of ↥A)).hom = CommRingCat.ofHom ιA' := by
       rw [← Scheme.ΓSpecIso_inv_naturality_assoc, Iso.inv_hom_id, Category.comp_id]
     have h4 := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom h3) a
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h4
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h4
     show ((Scheme.ΓSpecIso (CommRingCat.of ↥A)).hom).hom (((Spec.map (CommRingCat.ofHom ιA')).appTop).hom
       ((Scheme.ΓSpecIso (CommRingCat.of O')).inv.hom a)) = ιA' a
     exact h4

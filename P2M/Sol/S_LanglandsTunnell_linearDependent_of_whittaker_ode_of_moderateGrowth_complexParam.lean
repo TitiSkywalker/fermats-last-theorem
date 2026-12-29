@@ -1,14 +1,20 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Topology.Order.MonotoneConvergence
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Topology.Order.MonotoneConvergence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_linearDependent_of_whittaker_ode_of_moderateGrowth_complexParam
 
 set_option autoImplicit false
@@ -240,7 +246,7 @@ private theorem decay2 {u u' v v' p s : ℝ → ℝ} {y₀ c P S C : ℝ} {n : �
       rw [hsq]
       have h1 : 0 ≤ (p y - c) * (u y * u y + v y * v y) :=
         mul_nonneg (sub_nonneg.2 (hcp y hy')) (hsqnn y)
-      nlinarith [mul_self_nonneg (u' y), mul_self_nonneg (v' y), h1]
+      linarith [mul_self_nonneg (u' y), mul_self_nonneg (v' y), h1]
     · show 0 < 2 * (u y₁ * u' y₁ + v y₁ * v' y₁) + Real.sqrt (2 * c) * (u y₁ * u y₁ + v y₁ * v y₁)
       have : 0 ≤ Real.sqrt (2 * c) * (u y₁ * u y₁ + v y₁ * v y₁) := mul_nonneg ha.le (hsqnn y₁)
       linarith
@@ -310,15 +316,15 @@ private theorem decay2 {u u' v v' p s : ℝ → ℝ} {y₀ c P S C : ℝ} {n : �
   have habs_u : Tendsto (fun y => |u y|) atTop (𝓝 0) := by
     refine squeeze_zero (fun y => abs_nonneg _) (fun y => ?_) hroot
     refine Real.abs_le_sqrt ?_
-    nlinarith [mul_self_nonneg (v y)]
+    linarith [mul_self_nonneg (v y)]
   have habs_v : Tendsto (fun y => |v y|) atTop (𝓝 0) := by
     refine squeeze_zero (fun y => abs_nonneg _) (fun y => ?_) hroot
     refine Real.abs_le_sqrt ?_
-    nlinarith [mul_self_nonneg (u y)]
+    linarith [mul_self_nonneg (u y)]
   have hu0 : Tendsto u atTop (𝓝 0) :=
-    tendsto_zero_iff_norm_tendsto_zero.2 (by simpa [Real.norm_eq_abs] using habs_u)
+    tendsto_zero_iff_norm_tendsto_zero.2 (by simpa using habs_u)
   have hv0 : Tendsto v atTop (𝓝 0) :=
-    tendsto_zero_iff_norm_tendsto_zero.2 (by simpa [Real.norm_eq_abs] using habs_v)
+    tendsto_zero_iff_norm_tendsto_zero.2 (by simpa using habs_v)
 
   have hm : Tendsto (fun y => |u y| + |v y|) atTop (𝓝 0) := by
     simpa using habs_u.add habs_v
@@ -459,8 +465,7 @@ private theorem cdecay {ν : ℂ} {k : ℝ} {f : ℝ → ℂ}
     intro y hy
     have h := Complex.reCLM.hasFDerivAt.comp_hasDerivAt y (hd2 y (by linarith))
     rw [hP y (by linarith)] at h
-    simpa [Function.comp_def, add_mul, Complex.mul_re, Complex.add_re, Complex.mul_im,
-      sub_eq_add_neg] using h
+    simpa [Function.comp_def, add_mul, Complex.mul_re, Complex.add_re, sub_eq_add_neg] using h
   have him : ∀ y : ℝ, y₀ ≤ y → HasDerivAt (fun y => (f y).im) ((deriv f y).im) y := by
     intro y hy
     have h := Complex.imCLM.hasFDerivAt.comp_hasDerivAt y (hd1 y (by linarith))
@@ -470,8 +475,7 @@ private theorem cdecay {ν : ℂ} {k : ℝ} {f : ℝ → ℂ}
     intro y hy
     have h := Complex.imCLM.hasFDerivAt.comp_hasDerivAt y (hd2 y (by linarith))
     rw [hP y (by linarith)] at h
-    simpa [Function.comp_def, add_mul, Complex.mul_re, Complex.add_im, Complex.mul_im,
-      add_comm] using h
+    simpa [Function.comp_def, add_mul, Complex.mul_re, Complex.add_im, Complex.mul_im] using h
   have hc : (0 : ℝ) < 2 * π ^ 2 := by positivity
   obtain ⟨Tre, Tim, Tre', Tim'⟩ := decay2 (u := fun y => (f y).re) (u' := fun y => (deriv f y).re)
     (v := fun y => (f y).im) (v' := fun y => (deriv f y).im) (p := p) (s := s)
@@ -682,25 +686,25 @@ theorem solution (ν : ℂ)
     have hmain := ODE_solution_unique_of_mem_Ioo (t₀ := (1 : ℝ)) hvK
       (show (1 : ℝ) ∈ Set.Ioo a b from ⟨ha1, h1b⟩) hXd hX₀d heq (show y ∈ Set.Ioo a b from ⟨hay, hyb⟩)
     have := congrArg Prod.fst hmain
-    simpa [hX, hX₀] using this
+    simpa [hX₀] using this
 
   have hw1 : f 1 * deriv g 1 - deriv f 1 * g 1 = 0 := hw0 1 one_pos
   by_cases hgz : g 1 = 0 ∧ deriv g 1 = 0
-  · refine ⟨0, 1, by simp [Prod.ext_iff], ?_⟩
+  · refine ⟨0, 1, by simp, ?_⟩
     intro y hy
     have := huniq 0 1 (by rw [hgz.1]; ring) (by rw [hgz.2]; ring) y hy
-    simpa using this
+    exact this
   · by_cases hg1 : g 1 = 0
     · have hg1' : deriv g 1 ≠ 0 := fun h => hgz ⟨hg1, h⟩
       have hf1 : f 1 = 0 := by
         rw [hg1, mul_zero, sub_zero] at hw1
         exact (mul_eq_zero.1 hw1).resolve_right hg1'
-      refine ⟨1, -(deriv f 1 / deriv g 1), by simp [Prod.ext_iff], ?_⟩
+      refine ⟨1, -(deriv f 1 / deriv g 1), by simp, ?_⟩
       refine huniq 1 (-(deriv f 1 / deriv g 1)) ?_ ?_
       · rw [hf1, hg1]; ring
       · rw [neg_mul, div_mul_cancel₀ _ hg1']
         ring
-    · refine ⟨1, -(f 1 / g 1), by simp [Prod.ext_iff], ?_⟩
+    · refine ⟨1, -(f 1 / g 1), by simp, ?_⟩
       refine huniq 1 (-(f 1 / g 1)) ?_ ?_
       · rw [neg_mul, div_mul_cancel₀ _ hg1]
         ring

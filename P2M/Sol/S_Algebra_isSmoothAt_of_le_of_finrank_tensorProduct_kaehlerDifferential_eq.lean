@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_isSmoothAt_of_le_of_finrank_tensorProduct_kaehlerDifferential_eq
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ include hg in
 theorem map_primeCompl_comap_eq :
     Submonoid.map g (Ideal.comap g p).primeCompl = p.primeCompl := by
   ext a
-  simp only [Submonoid.mem_map, Ideal.mem_primeCompl_iff, Ideal.mem_comap]
+  simp only [Submonoid.mem_map, Ideal.mem_comap]
   constructor
   · rintro ⟨b, hb, rfl⟩; exact hb
   · intro ha; obtain ⟨b, rfl⟩ := hg a; exact ⟨b, ha, rfl⟩
@@ -97,7 +102,7 @@ theorem linearIndependent_one_tmul_of_map
   classical
   let σₗ : k₁ →ₗ[P] k₂ :=
     { toFun := σ, map_add' := σ.map_add, map_smul' := fun p c => by
-        simp only [Algebra.smul_def, map_mul, RingHom.id_apply]
+        simp only [Algebra.smul_def, map_mul]
         rw [← hσ]; rfl }
   let θ : k₁ ⊗[P] M →ₗ[P] k₂ ⊗[P] M := TensorProduct.map σₗ LinearMap.id
   have hθ : ∀ (c : k₁) (x : M), θ (c • ((1 : k₁) ⊗ₜ[P] x)) = σ c • ((1 : k₂) ⊗ₜ[P] x) := by
@@ -583,7 +588,7 @@ theorem solution
       ⊗ₜ[Localization.AtPrime 𝔓] D R (Localization.AtPrime 𝔓)
         (algebraMap (MvPolynomial (Fin n) R) (Localization.AtPrime 𝔓) (z i))) := by
     convert hli using 2 with i
-    simp only [Function.comp_apply, hv, hu, hzdef]
+    simp only [Function.comp_apply, hv, hzdef]
     rw [cotangentComplexBaseChange_tmul, one_smul, kerToTensor_apply]
     rfl
   refine isSmoothAt_of_relations g hg p q hqp z hz hli' ?_

@@ -1,25 +1,21 @@
-import Definitions.Def_JPSS_CubicLiftFactor
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn_of_apply_one_eq_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_upperUnipotent3_mul_diagonal_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_sphericalTorusValue_eq_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_measureReal_setOf_valued_le_exp
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_integers_mul_real_setOf_valued_le_exp_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_charExt_mul_setIntegral_inv_mul_pow_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import P2M.Util
+module
+public import Definitions.Def_JPSS_CubicLiftFactor
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_coe_eq_diagonal_of_valued_lt_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_eq_zero_of_isCosetEigenfunction_of_isGL3PsiWhittakerFn_of_apply_one_eq_zero
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_stdTestFunAt_eq_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_localZeta_tateFourier_stdTestFunAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_image_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_selfDualHaarAt_real_integers_mul_real_setOf_valued_le_exp_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_setIntegral_addChar_mul_charExt_mul_setIntegral_inv_mul_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_laurent_localZeta_eq_gl3LFactorPoly_of_sphericalData
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom
@@ -86,7 +82,7 @@ private theorem cubic_mul_sum_range_of_cubic_recursion (e₁ e₂ e₃ X : ℂ) 
     ring
   | succ N ih =>
     rw [Finset.sum_range_succ, mul_add, ih]
-    simp only [show N + 1 + 1 = N + 2 from rfl, show N + 1 + 2 = N + 3 from rfl]
+    simp only [show N + 1 + 1 = N + 2 from rfl]
     rw [hrec N]
     ring
 
@@ -361,8 +357,7 @@ private theorem absNorm_span_intCast_rat (z : ℤ) : Ideal.absNorm (Ideal.span {
   rw [Ideal.absNorm_span_singleton, ← eq_intCast (algebraMap ℤ (𝓞 ℚ)) z, Algebra.norm_algebraMap,
     RingOfIntegers.rank, Module.finrank_self, pow_one]
 
-private theorem absNorm_span_natCast_rat (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := by
-  simpa using absNorm_span_intCast_rat (n : ℤ)
+private theorem absNorm_span_natCast_rat (n : ℕ) : Ideal.absNorm (Ideal.span {(n : 𝓞 ℚ)}) = n := absNorm_span_intCast_rat (n : ℤ)
 
 private theorem intValuation_absNorm_rat (v : HeightOneSpectrum (𝓞 ℚ)) :
     v.intValuation (Ideal.absNorm v.asIdeal : 𝓞 ℚ) = WithZero.exp (-1 : ℤ) := by
@@ -1798,7 +1793,7 @@ private theorem measurableSet_adicBall (k : ℤ) :
 
 private theorem mul_mem_unitSet_iff {c : v.adicCompletion ℚ} (hc : Valued.v c = 1) (y : v.adicCompletion ℚ) :
     c * y ∈ unitSet v ↔ y ∈ unitSet v := by
-  simp only [unitSet, Set.mem_setOf_eq, map_mul, hc, one_mul]
+  simp only [Set.mem_setOf_eq, map_mul, hc, one_mul]
 
 private theorem add_mem_unitSet_iff {z : v.adicCompletion ℚ} (hz : Valued.v z < 1) (y : v.adicCompletion ℚ) :
     y + z ∈ unitSet v ↔ y ∈ unitSet v := by
@@ -1896,7 +1891,7 @@ private theorem real_integers_pos :
   haveI : (selfDualHaarAt ℚ v).IsAddHaarMeasure := isAddHaarMeasure_selfDualHaarAt_rat v
   rw [coe_integers_eq]
   have h1 : 0 < selfDualHaarAt ℚ v (adicBall v 0) :=
-    (isOpen_adicBall v 0).measure_pos (selfDualHaarAt ℚ v) ⟨0, by simp [adicBall]⟩
+    (isOpen_adicBall v 0).measure_pos (selfDualHaarAt ℚ v) ⟨0, by simp⟩
   exact ENNReal.toReal_pos h1.ne' (isCompact_adicBall_zero v).measure_lt_top.ne
 
 private theorem not_hasConductorExponentAt_zero_of_one_le {χ : (v.adicCompletion ℚ)ˣ →* ℂˣ} {a : ℕ} (ha : 1 ≤ a)
@@ -2067,7 +2062,7 @@ private theorem map_mul_left_mulMeasure (c : (v.adicCompletion ℚ)ˣ) :
   have h0c : MeasurableSet ({0}ᶜ : Set (v.adicCompletion ℚ)) := isClosed_singleton.measurableSet.compl
   have hpre : (fun x : v.adicCompletion ℚ => (c : v.adicCompletion ℚ) * x) ⁻¹' {0}ᶜ = {0}ᶜ := by
     ext x
-    simp [c.ne_zero]
+    simp
   have hmod0 : (modulus (c : v.adicCompletion ℚ) : ENNReal) ≠ 0 := by
     exact_mod_cast modulus_ne_zero c.ne_zero
   have hmodtop : (modulus (c : v.adicCompletion ℚ) : ENNReal) ≠ ⊤ := ENNReal.coe_ne_top
@@ -2672,7 +2667,7 @@ private theorem stdRootNumberAt_eq_gaussIntegral (χ : (v.adicCompletion ℚ)ˣ 
   rw [stdRootNumberAt, stdEpsilonAt,
     localEpsilonAt_of_not_hasConductorExponentAt_zero ℚ v _ _ _ (not_hasConductorExponentAt_zero_of_one_le v ha hχ),
     localGammaAt, hnum, hden, mul_assoc, mul_assoc, mul_div_cancel_left₀ _ hVc]
-  simp only [gaussIntegral, unitSet, hlev, zero_add, zpow_natCast]
+  simp only [gaussIntegral, unitSet, hlev, zero_add]
   norm_num [mul_assoc]
 
 end RootNumber
@@ -3082,7 +3077,7 @@ private theorem lowerUnipotent21_mul_iotaGL_diagUnitGL2 (x : A) (d : Aˣ) :
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, coe_iotaGL, coe_diagUnitGL2, lowerUnipotent21_coe, lowerUnipotent21_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem weylPrime3_mul_transposeInv3_upperUnipotent3 (y z : A) :
     (weylPrime3 : GL (Fin 3) A) * transposeInv3 (upperUnipotent3 0 y z) =
@@ -3098,14 +3093,14 @@ private theorem weylPrime3_mul_transposeInv3_upperUnipotent3 (y z : A) :
       lowerUnipotent21_coe,
     upperUnipotent3_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem lowerUnipotent21_mul_lowerUnipotent21 (x x' : A) :
     (lowerUnipotent21 x : GL (Fin 3) A) * lowerUnipotent21 x' = lowerUnipotent21 (x + x') := by
   refine Units.ext ?_
   rw [Units.val_mul, lowerUnipotent21_coe, lowerUnipotent21_coe, lowerUnipotent21_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 private theorem lowerUnipotent21_mul_upperUnipotent3 (x y : A) :
     (lowerUnipotent21 x : GL (Fin 3) A) * upperUnipotent3 0 y 0 = upperUnipotent3 0 y 0 * lowerUnipotent21 x :=
@@ -4148,7 +4143,7 @@ private theorem cubic_mul_tsum_eq_of_summable (e₁ e₂ e₃ : ℂ) (u : ℕ �
       e₁ * Y * (u (n + 2) * Y ^ (n + 2)) - e₂ * Y ^ 2 * (u (n + 1) * Y ^ (n + 1)) + e₃ * Y ^ 3 * (u n * Y ^ n) from
     funext hpt] at H3
   have key := H3.unique (((H2.mul_left (e₁ * Y)).sub (H1.mul_left (e₂ * Y ^ 2))).add (H0.mul_left (e₃ * Y ^ 3)))
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, mul_one, pow_one] at key
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, mul_one, pow_one] at key
   linear_combination key
 
 private theorem summable_of_norm_le_mul_geometric (f : ℕ → ℂ) (C r : ℝ) (hr0 : 0 ≤ r) (hr1 : r < 1)
@@ -4258,7 +4253,7 @@ variable {A : Type*} [CommRing A]
 private theorem upperUnipotent3_mul_eq (x y z x' y' z' : A) :
     upperUnipotent3 x y z * upperUnipotent3 x' y' z' = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem upperUnipotent3_inv (x y z : A) :
@@ -4514,7 +4509,7 @@ private theorem coe_torusUnipotentPoint (k : ℤ) (y : v.adicCompletion ℚ) :
   rw [Units.val_mul, coe_iotaGL, upperUnipotent3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, diagUnits2, Matrix.mul_apply, Fin.sum_univ_three, coe_ratPrimeUnit']
+    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, coe_ratPrimeUnit']
 
 private theorem coe_weylPrime3_mul_torusUnipotentPoint (k : ℤ) (y : v.adicCompletion ℚ) :
     ((weylPrime3 * torusUnipotentPoint v k y : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
@@ -4699,7 +4694,7 @@ private theorem apply_iotaGL_diagUnitGL2_mul_torusUnipotentPoint (k : ℤ) (y : 
       simp
   · rw [coe_iotaGL]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnits2, coe_ratPrimeUnit']
+    fin_cases i <;> fin_cases j <;> simp [embedMat2, coe_ratPrimeUnit']
 
 private theorem dualWhittakerFn3_apply_of_valued_le_of_valued_le (k : ℤ) (y : v.adicCompletion ℚ) (hy : Valued.v y ≤ 1)
     (n : ℤ) (β : (v.adicCompletion ℚ)ˣ) (hβ : Valued.v (β : v.adicCompletion ℚ) = WithZero.exp (-n))
@@ -4725,7 +4720,7 @@ private theorem dualWhittakerFn3_apply_of_valued_le_of_valued_le (k : ℤ) (y : 
     rw [coe_longWeyl3_mul_transposeInv3_dualPoint, Units.val_mul, coe_diagGL, coe_mkGL]
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Matrix.diagonal_apply, coe_ratPrimeUnit']
+      simp [Matrix.diagonal_apply, coe_ratPrimeUnit']
   rw [dualWhittakerFn3_apply, hfac, hW.1 _ _ hκK]
   refine apply_eq_sphericalValue_of_coe_eq_diagonal W e₁ e₂ e₃ hW hψ he₃ _ _ ?_ _ (coe_diagGL _)
   intro i
@@ -6378,7 +6373,7 @@ private theorem localZetaDual31_torusUnipotentPoint_of_hasConductorExponentAt (a
     have hD : ∀ p, dualIntegrand W χ w k y p = 0 := fun p => by
       rw [show p = (p.1, p.2) from rfl, dualIntegrand_apply, dualWhittakerFn3_apply, hW0, zero_mul, zero_mul]
     rw [localZetaDual31_torusUnipotentPoint_eq_integral_integral]
-    simp only [hD, integral_zero]
+    simp only [hD]
     split_ifs <;> simp [hW0 1]
   · have hf : Integrable (dualIntegrand W χ w k y)
         ((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))).prod (selfDualHaarAt ℚ v)) := hint
@@ -7653,7 +7648,7 @@ private theorem exists_forall_norm_dual_integrand_torusUnipotentPoint_le (he₃ 
         rw [WithZero.exp_le_exp]
         omega
       · refine norm_sphericalValue_le (v := v) (W 1) e₁ e₂ e₃ _ _ fun hdom => ?_
-        simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two,
+        simp only [Matrix.cons_val_zero, Matrix.head_cons, Matrix.cons_val_two,
           Matrix.tail_cons] at hdom ⊢
         omega
     ·

@@ -1,8 +1,13 @@
-import Definitions.Def_ModelTransfer_ClearedData
-import Theorems.Thm_FLT_ModelTransfer_exists_clearedData_not_dvd_odd
-import Theorems.Thm_FLT_ModelTransfer_reducedChange_smul_reductionMod
-import Theorems.Thm_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq
-import P2M.Util
+module
+public import Definitions.Def_ModelTransfer_ClearedData
+public import Theorems.Thm_FLT_ModelTransfer_exists_clearedData_not_dvd_odd
+public import Theorems.Thm_FLT_ModelTransfer_reducedChange_smul_reductionMod
+public import Theorems.Thm_FLT_ModelTransfer_card_eq_of_variableChange_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FLT_ModelTransfer_apOfModel_eq_of_isIntegralModelOf_odd
 attribute [-simp] WeierstrassCurve.Affine.vcY_vcYInv WeierstrassCurve.Affine.vcXInv_vcX WeierstrassCurve.Affine.Point.vcFun_zero WeierstrassCurve.Affine.vcX_vcXInv WeierstrassCurve.Affine.vcYInv_vcY WeierstrassCurve.Affine.Point.vcInvFun_zero
 

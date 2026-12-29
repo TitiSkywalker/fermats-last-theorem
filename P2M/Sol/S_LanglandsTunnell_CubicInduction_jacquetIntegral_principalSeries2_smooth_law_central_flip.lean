@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetIntegral_principalSeries2_smooth_law_central_flip
 
 set_option autoImplicit false
@@ -31,7 +36,7 @@ theorem isAddHaarMeasure_selfDualHaarAt :
 theorem upperUnipotent2_mul_unipotent (x a : p.adicCompletion ℚ) :
     upperUnipotent2 p x * (unipotent a : GL (Fin 2) (p.adicCompletion ℚ)) = upperUnipotent2 p (x + a) := by
   refine Units.ext ?_
-  simp only [Units.val_mul, upperUnipotent2_coe]
+  simp only [Units.val_mul]
   show !![1, x; 0, 1] * !![1, a; 0, 1] = !![1, x + a; 0, 1]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
@@ -62,10 +67,10 @@ theorem flip_identity (w₀p : GL (Fin 2) (p.adicCompletion ℚ))
   have hdinv : d⁻¹ = d := inv_eq_of_mul_eq_one_right hd2
   have hninv : (unipotent t : GL (Fin 2) (p.adicCompletion ℚ))⁻¹ = unipotent (-t) := by
     refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
-    simp only [Units.val_mul, Units.val_one]
+    simp only [Units.val_one]
     show !![(1 : p.adicCompletion ℚ), t; 0, 1] * !![1, -t; 0, 1] = 1
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hTd : ((transposeInvN (Fin 2) d : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) =
       !![1, 0; 0, -1] := by
     rw [coe_transposeInvN, hdinv, hd]
@@ -76,7 +81,7 @@ theorem flip_identity (w₀p : GL (Fin 2) (p.adicCompletion ℚ))
     rw [coe_transposeInvN, hninv]
     show Matrix.transpose !![(1 : p.adicCompletion ℚ), -t; 0, 1] = !![1, 0; -t, 1]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.transpose_apply]
+    fin_cases i <;> fin_cases j <;> simp
   have hn : ((unipotent t : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) =
       !![1, t; 0, 1] := rfl
   rw [transposeInvN_mul, transposeInvN_mul, transposeInvN_mul, ← mul_assoc, ← mul_assoc, ← mul_assoc (unipotent t),
@@ -92,7 +97,7 @@ theorem scalar_eq_diagonal2 (z : (p.adicCompletion ℚ)ˣ) :
   refine Units.ext ?_
   rw [diagonal2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
 
 theorem scalar_mul_comm (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) z = Matrix.GeneralLinearGroup.scalar (Fin 2) z * g := by
@@ -100,7 +105,7 @@ theorem scalar_mul_comm (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCo
   refine Units.ext ?_
   rw [Units.val_mul, Units.val_mul, diagonal2_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
 
 end F6JacquetSlot
 
@@ -188,7 +193,7 @@ theorem solution
     rw [← mul_assoc (antidiagonal2 p * upperUnipotent2 p x), scalar_mul_comm, scalar_eq_diagonal2, mul_assoc (diagonal2 p _), hT]
     have hz : ‖((zc : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)‖ ≠ 0 := norm_ne_zero_iff.mpr (Units.ne_zero _)
     have hc : torusChar2 p μ ![zc, zc] * halfModulus2 p ![zc, zc] = ((μ 0 zc : ℂˣ) : ℂ) * ((μ 1 zc : ℂˣ) : ℂ) := by
-      simp [torusChar2, halfModulus2, Fin.prod_univ_two]
+      simp [torusChar2, halfModulus2]
     rw [hc]
     ring
   ·

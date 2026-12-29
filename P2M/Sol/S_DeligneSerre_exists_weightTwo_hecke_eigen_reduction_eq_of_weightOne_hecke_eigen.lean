@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_CuspForm_slash_eq_dirichlet_smul_of_qCoeff_hecke_eigen
-import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
-import Theorems.Thm_DeligneSerre_exists_hecke_eigen_reduction_eq_of_qCoeff_hecke_congr
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_CuspForm_slash_eq_dirichlet_smul_of_qCoeff_hecke_eigen
+public import Theorems.Thm_ModularForm_exists_weightOne_eisenstein_qCoeff_eq_of_isPrimitive_of_odd
+public import Theorems.Thm_DeligneSerre_exists_hecke_eigen_reduction_eq_of_qCoeff_hecke_congr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DeligneSerre_exists_weightTwo_hecke_eigen_reduction_eq_of_weightOne_hecke_eigen
 attribute [-instance] Ihara.instGroupIharaAmalgam
 attribute [-simp] Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway CuspForm.Gamma1Hecke.redMatrix_apply_one_one CuspForm.Gamma1Hecke.redMatrix_apply_one_zero CuspForm.Gamma1Hecke.lift_infty CuspForm.Gamma1Hecke.heckeRep_infty CuspForm.Gamma1Hecke.heckeRep_coe CuspForm.Gamma1Hecke.wt_infty CuspForm.Gamma1Hecke.redMatrix_apply_zero_one CuspForm.coe_slashLinOfMemGamma0_apply CuspForm.Gamma1Hecke.wt_coe CuspForm.Gamma1Hecke.lift_coe CuspForm.Gamma1Hecke.redMatrix_apply_zero_zero CuspForm.coe_heckeTOne CuspForm.coe_heckeTLinOne_apply CuspForm.coe_slashOfMemGamma0
@@ -721,7 +726,7 @@ theorem map_sum_eq_neg_one :
       teichSum_mem φ₁ hζ hζR hμ⟩ : R₁) =
       ∑ a ∈ Finset.range ℓ, (a : R₁) * ⟨teich φ₁ hζ hζR hμ (a : ZMod ℓ), teich_mem φ₁ hζ hζR hμ _⟩ := by
     apply Subtype.ext
-    simp only [AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul]
+    simp only [AddSubmonoidClass.coe_finsetSum]
     rfl
   rw [hsum, map_sum]
 
@@ -743,7 +748,7 @@ theorem map_sum_eq_neg_one :
   have hcard : ((Finset.range ℓ).filter (fun a => ¬ a = 0)).card = ℓ - 1 := by
     have : (Finset.range ℓ).filter (fun a => ¬ a = 0) = (Finset.range ℓ).erase 0 := by
       ext a
-      simp [Finset.mem_filter, Finset.mem_erase, and_comm]
+      simp [Finset.mem_filter, and_comm]
     rw [this, Finset.card_erase_of_mem (Finset.mem_range.2 hℓp.pos), Finset.card_range]
   rw [hcard, Nat.cast_sub hℓp.one_lt.le, Nat.cast_one, CharP.cast_eq_zero κ ℓ, zero_sub]
 
@@ -826,7 +831,7 @@ theorem engine :
     have h1 := hfε γ hγN τ
     have h2 := hEχ γ hγL τ
     rw [hcoe]
-    simp only [Pi.mul_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Pi.mul_apply, Pi.smul_apply]
     rw [h1, h2, hη, MulChar.mul_apply, hεM, hχM, changeLevel_apply_entry hNM ε hγ,
       changeLevel_apply_entry hLM χ hγ, zpow_one, show (((2 : ℕ) : ℤ)) = 2 from rfl, zpow_two]
     ring
@@ -955,9 +960,9 @@ theorem engine :
         apply Subtype.ext
         have := hT p hp (hpN p hpM) n
         split_ifs with hpn
-        · simp only [Subalgebra.coe_add, Subalgebra.coe_mul]
+        · simp only [Subalgebra.coe_mul]
           rwa [if_pos hpn] at this
-        · simp only [Subalgebra.coe_add, Subalgebra.coe_mul, mul_zero, ZeroMemClass.coe_zero]
+        · simp only [Subalgebra.coe_add, Subalgebra.coe_mul, mul_zero]
           rw [if_neg hpn, mul_zero] at this
           exact this
       have := congrArg φ key

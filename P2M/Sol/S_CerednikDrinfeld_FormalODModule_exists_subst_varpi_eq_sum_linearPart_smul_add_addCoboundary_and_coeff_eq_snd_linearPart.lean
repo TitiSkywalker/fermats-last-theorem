@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_subst_varpi_eq_sum_linearPart_smul_add_addCoboundary_and_coeff_eq_snd_linearPart
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ theorem isComm_map (F : MvFormalGroup g R) [F.IsComm] (f : R →+* S) : (F.map f
   have hz : ∀ s : Fin g ⊕ Fin g, ((Sum.elim
       (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R))
       fun j => X (Sum.inl j)) s).constantCoeff = 0 := by
-    rintro (j | j) <;> simp [constantCoeff_X]
+    rintro (j | j) <;> simp
   have key := congrArg (MvPowerSeries.map f) (MvFormalGroup.IsComm.comm (F := F) i)
   rw [map_subst (hasSubst_of_constantCoeff_zero hz)] at key
   have hfam : (fun s => MvPowerSeries.map f ((Sum.elim
@@ -128,7 +134,7 @@ theorem eq_of_eps_smul_lift_eq {a b : MvPowerSeries τ k}
     (h : (ε : 𝔻) • MvPowerSeries.map ιk a = (ε : 𝔻) • MvPowerSeries.map ιk b) : a = b := by
   refine MvPowerSeries.ext fun d => ?_
   have h' := congrArg (fun Ψ => TrivSqZeroExt.snd (coeff d Ψ)) h
-  simpa [coeff_eps_smul, coeff_map] using h'
+  simpa [coeff_eps_smul] using h'
 
 theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha : HasSubst a)
     {a₀ : σ → MvPowerSeries τ k} (h : ∀ s, MvPowerSeries.map φk (a s) = a₀ s)
@@ -256,7 +262,7 @@ theorem subst_elim_eps_eps {u v : Fin n → MvPowerSeries τ k}
     rw [Fintype.sum_sum_type]
     simp only [lift_toPowerSeries, coeff_map, F₀.coeff_single_inl, F₀.coeff_single_inr]
     simp only [apply_ite, map_one, map_zero, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ]
     show coeff e (c (Sum.inl i)) + coeff e (c (Sum.inr i)) = _
     rw [hc]
     simp only [Sum.elim_inl, Sum.elim_inr, map_add, smul_add]
@@ -346,7 +352,7 @@ theorem subst_eps_smul_lift {m : ℕ} {u : Fin m → MvPowerSeries τ k}
     show _ = coeff e ((ε : 𝔻) • MvPowerSeries.map ιk (∑ j, coeff (Finsupp.single j 1) q • u j))
     rw [coeff_eps_smul, coeff_map]
     congr 1
-    simp only [map_sum, coeff_smul, smul_eq_mul, map_mul]
+    simp only [map_sum, coeff_smul, map_mul]
   · by_contra hmem
     apply hd
     rcases Nat.lt_trichotomy d.degree 1 with hlt | heq | hgt
@@ -868,5 +874,4 @@ theorem solution
       (∀ l, pull X₀.varpi (Γ l) =
         ∑ i, MvFormalGroup.linearPart X₀.varpi l i • Γ i + X₀.F.addCoboundary (g l)) ∧
       (∀ l m, MvPowerSeries.coeff (Finsupp.single m 1) (g l) =
-        TrivSqZeroExt.snd (MvFormalGroup.linearPart N.varpi l m)) := by
-  exact CerednikDrinfeld.FormalODModule.exists_subst_varpi_eq_sum_linearPart_smul_add_addCoboundary_and_coeff_eq_snd_linearPart X₀ N hN Γ hΓ hNΓ
+        TrivSqZeroExt.snd (MvFormalGroup.linearPart N.varpi l m)) := CerednikDrinfeld.FormalODModule.exists_subst_varpi_eq_sum_linearPart_smul_add_addCoboundary_and_coeff_eq_snd_linearPart X₀ N hN Γ hΓ hNΓ

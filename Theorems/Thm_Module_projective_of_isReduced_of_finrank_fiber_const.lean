@@ -1,11 +1,17 @@
-import Mathlib.Algebra.Module.FinitePresentation
-import Mathlib.Algebra.Module.Projective
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.RingTheory.Spectrum.Prime.Defs
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import P2M.Util
-import P2M.Sol.S_Module_projective_of_isReduced_of_finrank_fiber_const
+module
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Mathlib.RingTheory.Spectrum.Prime.Defs
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import P2M.Util
+public import P2M.Sol.S_Module_projective_of_isReduced_of_finrank_fiber_const
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u v
 

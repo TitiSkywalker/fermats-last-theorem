@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_measure_setOf_mem_localLevelOne_top_pos_and_lt_top
 
 set_option autoImplicit false
@@ -24,17 +29,17 @@ theorem mem_range_unipotentGL2Hom_iff (g : GL (Fin 2) R) :
         (g : Matrix (Fin 2) (Fin 2) R) 1 1 = 1 := by
   constructor
   · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom_apply, unipotentGL2_coe]
+    simp [unipotentGL2Hom_apply]
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) R) 0 1), ?_⟩
     refine Units.ext ?_
     rw [unipotentGL2Hom_apply, unipotentGL2_coe]
     ext i j
     fin_cases i <;> fin_cases j
-    · simpa using h00.symm
+    · exact h00.symm
     · simp
-    · simpa using h10.symm
-    · simpa using h11.symm
+    · exact h10.symm
+    · exact h11.symm
 
 theorem isClosed_range_unipotentGL2Hom [TopologicalSpace R] [T1Space R] :
     IsClosed ((unipotentGL2Hom (R := R)).range : Set (GL (Fin 2) R)) := by

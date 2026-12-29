@@ -1,9 +1,15 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.Ideal.Operations
-import P2M.Util
-import P2M.Sol.S_TW12_exists_groupAlgebra_basis_of_descent
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.Ideal.Operations
+public import P2M.Util
+public import P2M.Sol.S_TW12_exists_groupAlgebra_basis_of_descent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 theorem TW12.exists_groupAlgebra_basis_of_descent {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪]
     {p : ℕ} [Fact p.Prime] (hp : (p : 𝒪) ∈ IsLocalRing.maximalIdeal 𝒪)

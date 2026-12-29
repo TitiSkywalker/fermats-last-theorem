@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PeriodHomPair
-import Theorems.Thm_ModularCurve_periodHomPair_injective
-import Theorems.Thm_ModularCurve_range_periodHomPair_le_parabolicHoms
-import Theorems.Thm_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PeriodHomPair
+public import Theorems.Thm_ModularCurve_periodHomPair_injective
+public import Theorems.Thm_ModularCurve_range_periodHomPair_le_parabolicHoms
+public import Theorems.Thm_ModularCurve_Period_moduleFinite_addMonoidHom_gamma0_complex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_two_mul_finrank_cuspForm_le_finrank_parabolicHoms
 
 set_option autoImplicit false

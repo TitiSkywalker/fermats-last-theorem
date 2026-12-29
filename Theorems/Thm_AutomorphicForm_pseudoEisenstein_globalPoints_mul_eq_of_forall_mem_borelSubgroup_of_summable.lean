@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SlabProfile
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_pseudoEisenstein_globalPoints_mul_eq_of_forall_mem_borelSubgroup_of_summable
+module
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_pseudoEisenstein_globalPoints_mul_eq_of_forall_mem_borelSubgroup_of_summable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

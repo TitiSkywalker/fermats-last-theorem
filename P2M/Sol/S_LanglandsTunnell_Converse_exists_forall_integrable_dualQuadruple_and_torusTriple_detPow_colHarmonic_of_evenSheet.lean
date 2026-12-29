@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_detPow_colHarmonic_of_evenSheet
 
 set_option autoImplicit false
@@ -143,7 +148,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -179,7 +184,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -222,7 +227,7 @@ theorem ae_good : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.1 ≠ 0 ∧ q.2.1 ≠ 0
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have h2 : ∀ᵐ y : ℝ ∂((volume : Measure ℝ).restrict (Ioi 0)), 0 < y := ae_restrict_mem measurableSet_Ioi
   have hB : ∀ᵐ p : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Ioi 0))), p.1 ≠ 0 ∧ 0 < p.2 :=
     ((Measure.quasiMeasurePreserving_fst).ae h0).and ((Measure.quasiMeasurePreserving_snd).ae h2)
@@ -252,8 +257,8 @@ theorem measurable_quasiChar (u : ℂ) (e : ZMod 2) : Measurable (ArchR.quasiCha
   unfold ArchR.quasiChar
   refine ((Complex.measurable_ofReal.comp measurable_abs).pow_const _).mul ?_
   by_cases h : e = 0
-  · simp only [h, if_true]; exact measurable_const
-  · simp only [h, if_false]; exact measurable_sign_coe
+  · simp only [h]; exact measurable_const
+  · simp only [h]; exact measurable_sign_coe
 
 end K7RA5c
 
@@ -328,7 +333,7 @@ theorem ae_snd_ne_zero : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.2.1 ≠ 0 := by
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have hB : ∀ᵐ p : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Ioi 0))), p.1 ≠ 0 :=
     (Measure.quasiMeasurePreserving_fst).ae h0
   exact (Measure.quasiMeasurePreserving_snd).ae hB
@@ -498,7 +503,7 @@ theorem integrable_M'₁ (p q : ℂ) (b : ZMod 2) (W : ℝ → ℂ) (hWc : Conti
   have hL : M' W F a α β γ (t, y₁, y₂) =
       (X ^ α * ‖W (-t)‖ * (Y ^ β * rexp (-(π * a ^ 2 / y₁ ^ 2))) * (y₂ ^ γ * rexp (-(π * a ^ 2 / y₂ ^ 2)))) *
         rexp (-(π * t ^ 2 * y₂ ^ 2)) * ‖F (a * |t| * y₂ / y₁)‖ := by
-    simp only [M', hXd, hYd]; ring
+    simp only [M', hYd]; ring
   have hbase : 0 ≤ X ^ α * ‖W (-t)‖ * (Y ^ β * rexp (-(π * a ^ 2 / y₁ ^ 2))) * (y₂ ^ γ * rexp (-(π * a ^ 2 / y₂ ^ 2))) := by
     positivity
   rw [Real.norm_eq_abs, abs_of_nonneg (by rw [hL]; positivity), hL]
@@ -511,7 +516,7 @@ theorem integrable_M'₁ (p q : ℂ) (b : ZMod 2) (W : ℝ → ℂ) (hWc : Conti
   have eZ1 : y₂ ^ (γ - 2 * k) = y₂ ^ γ * y₂ ^ (-(2 * (k:ℝ))) := by rw [sub_eq_add_neg, Real.rpow_add hy₂]
   have eZ2 : y₂ ^ (γ - 2 * k - σF) = y₂ ^ γ * y₂ ^ (-(2 * (k:ℝ))) * y₂ ^ (-σF) := by
     rw [sub_eq_add_neg, sub_eq_add_neg, Real.rpow_add hy₂, Real.rpow_add hy₂]
-  simp only [hXd, hYd] at eX1 eX2 eY2 eZ1 eZ2 ⊢
+  simp only [hYd] at eX1 eX2 eY2 eZ1 eZ2 ⊢
   rw [eX1, eX2, eY2, eZ1, eZ2]
   ring
 
@@ -571,7 +576,7 @@ theorem solution
         (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
             ((r : ℂ) ^ p₀ * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
               ((((t) / r : ℝ) : ℂ) ^ q₀ * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)) := by
-    intro t ht; simpa only [hp₀, hq₀] using hW t ht
+    intro t ht; simpa only [hq₀] using hW t ht
   have hcond : ∀ A : ℝ, |ν₁.re| + |ν₂.re| - 2 < A → (-1 < A + 1 + p₀.re ∧ -1 < A + 1 + q₀.re) := by
     intro A hA
     have h1 := signShift_re_nonneg (b + b)
@@ -597,11 +602,11 @@ theorem solution
     (γ + 1 - (δ : ℝ)) k hβσδ hγkδ (hcond _ hA0)
 
   have eα : (s - 5 / 2 - cP - P₂.centralExponent).re = α := by
-    rw [hα, hc]; simp [Complex.sub_re]
+    rw [hα, hc]; simp
   have eβ : (u₀ + cP + P₂.centralExponent - 2 * s - 1).re = β := by
-    rw [hβ, hc]; simp [Complex.sub_re, Complex.add_re, Complex.mul_re]
+    rw [hβ, hc]; simp [Complex.add_re, Complex.mul_re]
   have eγ : (u₀ - P₂.centralExponent - 3).re = γ := by
-    rw [hγ, hc]; simp [Complex.sub_re]
+    rw [hγ, hc]; simp
   have eun : (u₀ + (n : ℂ)).re = u₀.re + n := by simp [Complex.add_re]
 
   have my1 : Measurable fun q : ℝ × ℝ × ℝ => q.2.1 := measurable_fst.comp measurable_snd
@@ -689,7 +694,7 @@ theorem solution
 
   have hz : -1 < (2 * s - cP - P₂.centralExponent + n).re := by
     show -1 < (2 * s - cP - c + n).re
-    simp [Complex.sub_re, Complex.add_re, Complex.mul_re]; linarith
+    simp [Complex.add_re, Complex.mul_re]; linarith
   have mR : Measurable fun q : ℝ × ℝ × ℝ =>
         ((ArchR.quasiChar 0 sP (-q.1) * ArchR.quasiChar 0 a₀ (-q.1) * ArchR.quasiChar 0 1 q.1 * ArchR.quasiChar 0 (n : ZMod 2) q.2.1 * ArchR.quasiChar 0 a₀ q.2.1) *
           (W (-q.1) * ((((q.2.2 : ℝ) : ℂ) * ArchR.quasiChar 0 1 q.1) * ((a : ℂ) ^ 2 * ArchR.quasiChar 0 1 q.1 * (((q.2.2 * q.2.1)⁻¹ : ℝ) : ℂ)) ^ δ) * D.W (ArchR.diagOne (a * |q.1| * q.2.2 / q.2.1))) *
@@ -742,14 +747,14 @@ theorem solution
       |y₁| ^ (-((2 * s - cP - P₂.centralExponent + n).re + 1)) * |y₁| ^ (u₀.re + n) * (|y₁| ^ δ)⁻¹ := by
     rw [← Real.rpow_natCast |y₁| δ, ← Real.rpow_neg hY.le, ← Real.rpow_add hY, ← Real.rpow_add hY]
     congr 1
-    rw [hβ, hc]; simp [Complex.sub_re, Complex.add_re, Complex.mul_re]; ring
+    rw [hβ, hc]; simp [Complex.sub_re, Complex.mul_re]; ring
   have eb₂ : y₂ ^ (γ + 1 - (δ : ℝ)) = y₂ ^ γ * y₂ * (y₂ ^ δ)⁻¹ := by
     rw [← Real.rpow_natCast y₂ δ, ← Real.rpow_neg hy₂.le, ← Real.rpow_add_one hy₂.ne', ← Real.rpow_add hy₂]
     congr 1
     try ring
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   simp only [M', norm_mul, Complex.norm_real, Real.norm_eq_abs, n1, n2, n3, n4, n5, ncp1, ncp2, ncp3, Real.abs_exp, nBR,
-    abs_of_pos hy₂, Fp, one_mul, mul_one, eb₁, eb₂]
+    abs_of_pos hy₂, Fp, one_mul, eb₁, eb₂]
   refine le_of_eq ?_
   have hyδ : y₂ ^ δ ≠ 0 := pow_ne_zero _ hy₂.ne'
   have hYδ : |y₁| ^ δ ≠ 0 := pow_ne_zero _ hY.ne'

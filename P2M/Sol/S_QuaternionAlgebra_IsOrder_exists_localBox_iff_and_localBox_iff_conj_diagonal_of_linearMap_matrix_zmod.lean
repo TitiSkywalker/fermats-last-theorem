@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
-import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
-import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_exists_basis_span_eq
+public import Theorems.Thm_Submodule_mem_localBox_iff_exists_eq_sum_basis_tmul
+public import Theorems.Thm_Matrix_exists_generalLinearGroup_forall_algHom_apply_eq_conj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_localBox_iff_and_localBox_iff_conj_diagonal_of_linearMap_matrix_zmod
 
@@ -112,7 +116,7 @@ theorem map_injective : Function.Injective
   intro M M' h
   ext i j : 1
   have := congrFun (congrFun h i) j
-  simpa [Matrix.map_apply] using this
+  simpa using this
 
 theorem IsInt.add {A B : Matrix (Fin 2) (Fin 2) ((Kv w))} (hA : IsInt w A) (hB : IsInt w B) : IsInt w (A + B) :=
   fun i j => by rw [Matrix.add_apply]; exact add_mem (hA i j) (hB i j)
@@ -257,10 +261,10 @@ theorem exists_units_redM_eq (u : GL (Fin 2) (ZMod (ℓ w))) :
   let G : GL (Fin 2) (Kv w) := Units.map ((algebraMap (Ov w) (Kv w)).mapMatrix : Matrix (Fin 2) (Fin 2) (Ov w) →+*
       Matrix (Fin 2) (Fin 2) (Kv w)).toMonoidHom MU
   have hGval : (G : Matrix (Fin 2) (Fin 2) (Kv w)) = MO.map (algebraMap (Ov w) (Kv w)) := by
-    simp only [G, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, hMU]; rfl
+    simp only [G, Units.coe_map, MonoidHom.coe_coe, hMU]; rfl
   have hGinv : ((G⁻¹ : GL (Fin 2) (Kv w)) : Matrix (Fin 2) (Fin 2) (Kv w)) =
       ((MU⁻¹ : (Matrix (Fin 2) (Fin 2) (Ov w))ˣ) : Matrix (Fin 2) (Fin 2) (Ov w)).map (algebraMap (Ov w) (Kv w)) := by
-    simp only [G, Units.coe_map_inv]; rfl
+    simp only [G]; rfl
   have hG : IsInt w (G : Matrix (Fin 2) (Fin 2) (Kv w)) := by rw [hGval]; exact isInt_map w _
   have hG' : IsInt w ((G⁻¹ : GL (Fin 2) (Kv w)) : Matrix (Fin 2) (Fin 2) (Kv w)) := by rw [hGinv]; exact isInt_map w _
   refine ⟨G, hG, hG', ?_, ?_⟩
@@ -511,7 +515,7 @@ theorem exists_eq_smul_of_tmul_inv_mem (z : ↥S.R)
       rw [key i, map_intCast, mul_left_comm, mul_inv_cancel₀ hL0, mul_one]
     apply dvd_of_intCast_eq_mul S.w (n i) ⟨c i, hc i⟩
     apply Subtype.ext
-    simpa using e
+    exact e
   choose k hk using hdvd
   refine ⟨⟨∑ i, k i • B i, Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hBR i)⟩, ?_⟩
   show (z : ℍ[ℚ, a, b]) = ((ℓ S.w : ℕ) : ℚ) • ∑ i, k i • B i
@@ -581,7 +585,7 @@ theorem exists_tmul_add_mul (u : ℍ[ℚ, a, b] ⊗[ℚ] (Kv S.w)) (hu : u ∈ S
     obtain ⟨n, t, hct⟩ := exists_int_add_mul S.w ⟨c, hc⟩
     have hc' : c = ((n : ℤ) : Kv S.w) + ((ℓ S.w : ℕ) : Kv S.w) * (t : Kv S.w) := by
       have := congrArg (fun z : Ov S.w => (z : Kv S.w)) hct
-      simpa using this
+      exact this
     refine ⟨n • ⟨z, hz⟩, z ⊗ₜ[ℚ] (t : Kv S.w), S.tmul_mem_localBox hz t.2, ?_⟩
     rw [hc', TensorProduct.tmul_add, coe_zsmul, show ((⟨z, hz⟩ : ↥S.R) : ℍ[ℚ, a, b]) = z from rfl, smul_tmul_one,
       map_intCast, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
@@ -786,9 +790,8 @@ theorem final : ∃ G₀ : GL (Fin 2) (Kv S.w), IsInt S.w (G₀ : Matrix (Fin 2)
     rw [← hE2 z, redM_apply] at h1
     obtain ⟨t, ht⟩ := (red_eq_zero_iff S.w _).1 h1
     have ht' := congrArg (fun z : Ov S.w => (z : Kv S.w)) ht
-    simp only [Subring.coe_mul, SubringClass.coe_natCast] at ht'
-    have : frame S.w S.φw (S.h * G₀) ((z : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (1 : Kv S.w)) 1 0 = ((ℓ S.w : ℕ) : Kv S.w) * (t : Kv S.w) := by
-      simpa using ht'
+    simp only [SubringClass.coe_natCast] at ht'
+    have : frame S.w S.φw (S.h * G₀) ((z : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (1 : Kv S.w)) 1 0 = ((ℓ S.w : ℕ) : Kv S.w) * (t : Kv S.w) := ht'
     rw [this, ← mul_assoc, inv_mul_cancel₀ hL0, one_mul]
     exact t.2
 
@@ -838,7 +841,7 @@ theorem final : ∃ G₀ : GL (Fin 2) (Kv S.w), IsInt S.w (G₀ : Matrix (Fin 2)
       (red_eq_zero_iff S.w _).2 ⟨⟨_, hz10⟩, Subtype.ext (by simp [mul_inv_cancel_left₀ hL0])⟩
     have h2 : S.φbar z 1 0 = 0 := by rw [← hE2 z, redM_apply]; exact hred0
     have hφz : ZMod.castHom S.hℓN (ZMod (ℓ S.w)) (S.φ z 1 0) = 0 := by
-      simpa [φbar, Matrix.map_apply] using h2
+      simpa [φbar] using h2
     obtain ⟨m, hm⟩ := exists_eq_mul_of_castHom_eq_zero S.w S.hℓN _ hφz
     obtain ⟨s, hs⟩ := S.hφsurj (Matrix.of fun i j => if i = 1 ∧ j = 0 then m else 0)
     have hz'R₀ : (((z - ((ℓ S.w : ℕ) : ℤ) • s : ↥S.R)) : ℍ[ℚ, a, b]) ∈ S.R₀ := by

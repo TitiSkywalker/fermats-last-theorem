@@ -1,7 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_gauge_whittakerLoc_of_isGaugeMajorised3_of_form_ne_zero
 
 set_option autoImplicit false
@@ -59,8 +65,8 @@ theorem finite_setOf_not_mem_localMaximalCompact3 (Y : AdelicGL 3 (𝓞 ℚ) ℚ
   refine (((Set.finite_iUnion fun i => Set.finite_iUnion fun j => hent Y i j)).union
     (Set.finite_iUnion fun i => Set.finite_iUnion fun j => hent Y⁻¹ i j)).subset ?_
   intro w hw
-  simp only [Set.mem_setOf_eq, mem_localMaximalCompact3_iff, not_and_or, not_forall] at hw
-  simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [mem_localMaximalCompact3_iff, not_and_or, not_forall] at hw
+  simp only [Set.mem_union, Set.mem_iUnion]
   rcases hw with ⟨i, j, h⟩ | ⟨i, j, h⟩
   · refine Or.inl ⟨i, j, fun hint => h ?_⟩
     rw [componentAt3_apply]

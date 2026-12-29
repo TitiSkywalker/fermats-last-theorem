@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularFormClass_isBoundedAt_heckeT
 
 namespace ModularForm
@@ -40,7 +46,7 @@ theorem exists_heckeMatrix_eq_map (p j : ℕ) :
   · refine ⟨ratUpperTriangularGL 1 j p (by rw [one_mul]; exact_mod_cast hp), ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [heckeMatrix, hp, ratUpperTriangularGL, upperTriangularGL, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      simp [heckeMatrix, hp, ratUpperTriangularGL, upperTriangularGL]
 
 theorem exists_heckeDiagMatrix_eq_map (p : ℕ) :
     ∃ g : GL (Fin 2) ℚ, heckeDiagMatrix p = Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) g := by
@@ -49,7 +55,7 @@ theorem exists_heckeDiagMatrix_eq_map (p : ℕ) :
   · refine ⟨ratUpperTriangularGL p 0 1 (by rw [mul_one]; exact_mod_cast hp), ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [heckeDiagMatrix, hp, ratUpperTriangularGL, upperTriangularGL, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      simp [heckeDiagMatrix, hp, ratUpperTriangularGL, upperTriangularGL]
 
 end HeckeMatrices
 

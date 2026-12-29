@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_apply_apply_sub_apply_add_smul_eq_zero_of_reduction
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_apply_apply_sub_apply_add_smul_eq_zero_of_reduction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

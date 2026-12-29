@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ArtinL_Abelian
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Abelian
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
 
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
-import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
-import P2M.Util
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_sub_algebraMap_mem_adicCompletionIntegers
+public import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_apply_idelicArtinMap_eq_one_of_isAdjuster_of_forall_valued_eq_one
 
 set_option autoImplicit false
@@ -307,7 +312,7 @@ theorem solution
     refine (Ideal.span_singleton_le_iff_mem _).1 (Ideal.dvd_iff_le.1 (ArtinL.T1lg.dvd_span_of_forall_pow_count_dvd h𝔤0 fun w => ?_))
     refine (HeightOneSpectrum.intValuation_le_pow_iff_dvd w (α - 1) (cnt 𝔤 w)).1 ?_
     by_cases hc0 : cnt 𝔤 w = 0
-    · rw [hc0]; simpa using w.intValuation_le_one (α - 1)
+    · rw [hc0]; exact w.intValuation_le_one (α - 1)
     have hwS : w ∈ S := hS𝔤 w (hcnt_dvd 𝔤 w h𝔤0 hc0)
     have e1 : w.intValuation (α - 1) = Valued.v (algebraMap K (w.adicCompletion K) (α : K) - 1) := by
       rw [← HeightOneSpectrum.valuation_of_algebraMap (K := K), ← ArtinL.T1lg.v_algebraMap K w,

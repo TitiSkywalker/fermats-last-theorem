@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Definitions.Def_ArtinL_Abelian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Definitions.Def_ArtinL_Abelian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_Abelian_isUnramifiedAt_ofSubgroup_iff_and_localValue_eq
 
 set_option autoImplicit false
@@ -30,12 +36,12 @@ theorem mem_inertia_smul_iff (I : Ideal R) (g σ : M) : σ ∈ (g • I).inertia
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, inv_smul_smul, ← mul_smul,
       ← mul_smul] at this
     rw [Submodule.mem_toAddSubgroup]
-    simpa [mul_assoc] using this
+    simpa using this
   · intro h x
     have := h (g⁻¹ • x)
     rw [Submodule.mem_toAddSubgroup] at this
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, ← mul_smul]
-    simpa [mul_smul, mul_assoc] using this
+    simpa [mul_smul] using this
 
 end inertia_smul
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ne_zero_forall_exists_mul_appLE_mem_range_algebraMap_of_isProper
 
 set_option autoImplicit false
@@ -196,7 +202,7 @@ theorem cls_ne_zero_iff {x : Π j, L j} : cls L 𝔘 x ≠ 0 ↔ ∀ᶠ j in �
 variable (L 𝔘) in
 theorem isField_uProd : IsField (UProd L 𝔘) where
   exists_pair_ne := ⟨0, 1, fun h => by
-    have h' : cls L 𝔘 0 = cls L 𝔘 1 := by simpa using h
+    have h' : cls L 𝔘 0 = cls L 𝔘 1 := h
     rw [cls_eq_cls_iff] at h'
     obtain ⟨j, hj⟩ := h'.exists
     exact zero_ne_one hj⟩

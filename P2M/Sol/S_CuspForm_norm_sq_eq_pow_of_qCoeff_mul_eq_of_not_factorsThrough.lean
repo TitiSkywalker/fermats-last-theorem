@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import Definitions.Def_CuspForm_PeterssonCoset
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+public import Definitions.Def_CuspForm_PeterssonCoset
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_norm_sq_eq_pow_of_qCoeff_mul_eq_of_not_factorsThrough
 
 set_option autoImplicit false
@@ -227,7 +233,7 @@ theorem tConj_mem (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (n : ℤ) (γ : Lam0 M 
     have : (γ : SL(2, ℤ)) 1 1 - n * ((γ : SL(2, ℤ)) 1 0 / ℓ) - 1 = ((γ : SL(2, ℤ)) 1 1 - 1) - n * ((γ : SL(2, ℤ)) 1 0 / ℓ) := by ring
     rw [this]; exact h2.sub (hC.mul_left _)
   · show ((M / ℓ : ℕ) : ℤ) ∣ tConjMat M ℓ n γ 0 1
-    simp only [tConjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [tConjMat, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.cons_val_zero]
     exact (h3.add (hE.mul_left _)).sub (hC₂.mul_left _)
   · show ((M * ℓ : ℕ) : ℤ) ∣ tConjMat M ℓ n γ 1 0
@@ -254,8 +260,7 @@ theorem tGL_mul_eq (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (n : ℤ) (γ : Lam0 M
     rw [← e3']; field_simp
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_tGL, val_mapGL_eq, val_mapGL_eq]
-  simp only [tConj, tConjMat, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [tConj, tConjMat, Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   rw [← hC, ← hE, ← hC₂]
   simp only [Matrix.mul_fin_two]
@@ -367,8 +372,7 @@ theorem heckeDiag_mul_eq (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (γ : Lam0 M ℓ
     simpa only [Int.cast_mul, Int.cast_natCast] using h
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hℓ, val_mapGL_eq, val_mapGL_eq]
-  simp only [dConj, Matrix.SpecialLinearGroup.coe_mk, dConjMat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [dConj, Matrix.SpecialLinearGroup.coe_mk, dConjMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   simp only [Matrix.mul_fin_two]
   ext i j
@@ -387,8 +391,7 @@ theorem heckeDiag_mul_eq' (hℓM : ℓ ∣ M) (hℓ : ℓ ≠ 0) (γ : Gamma M) 
   symm
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hℓ, val_mapGL_eq, val_mapGL_eq]
-  simp only [dConjInv, Matrix.SpecialLinearGroup.coe_mk, dConjInvMat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
+  simp only [dConjInv, Matrix.SpecialLinearGroup.coe_mk, dConjInvMat, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   push_cast
   simp only [Matrix.mul_fin_two]
   ext i j
@@ -439,7 +442,7 @@ theorem lowSL_mem_Gamma1 {c : ℤ} (hc : (M : ℤ) ∣ c) : lowSL c ∈ Gamma1 M
 
 theorem lowSL_inv (c : ℤ) : (lowSL c)⁻¹ = lowSL (-c) := by
   apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  simp only [Matrix.SpecialLinearGroup.coe_inv]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [lowSL]
 
@@ -448,7 +451,7 @@ theorem conj_lowSL_mem (hℓM : ℓ ∣ M) {c : ℤ} (hc : (M : ℤ) ∣ c) {γ 
   obtain ⟨h1, h2, h3, h4⟩ := hγ
   rw [lowSL_inv]
   have e00 : (lowSL c * γ * lowSL (-c)) 0 0 = γ 0 0 - γ 0 1 * c := by
-    simp [mul_apply', lowSL_apply]; ring
+    simp [mul_apply']; ring
   have e01 : (lowSL c * γ * lowSL (-c)) 0 1 = γ 0 1 := by
     simp [mul_apply', lowSL_apply]
   have e10 : (lowSL c * γ * lowSL (-c)) 1 0 = c * (γ 0 0 - 1) - c * (γ 1 1 - 1) - c * c * γ 0 1 + γ 1 0 := by
@@ -833,7 +836,7 @@ theorem norm_sq_eq (hε : ¬ ε.FactorsThrough (M / ℓ)) (hF0 : F ≠ 0) (a : �
     intro h0
     apply hF0
     have h := eq_zero_of_pair_self_eq_zero Λ₀ niceF0 h0
-    exact DFunLike.ext F 0 fun x => by simpa using congrFun h x
+    exact DFunLike.ext F 0 fun x => congrFun h x
 
   obtain ⟨x, hx1, hx2⟩ := exists_unit_of_not_factorsThrough hℓM hε
   set d₀ : ℤ := ((x : ZMod M).val : ℤ) with hd₀def
@@ -894,7 +897,7 @@ theorem norm_sq_eq (hε : ¬ ε.FactorsThrough (M / ℓ)) (hF0 : F ≠ 0) (a : �
       refine Finset.sum_congr rfl fun w _ => ?_
       rw [sum_range_eq_sum_zmod (fun u' => phi ℓ F ((w.val : ℕ) - u'))]
       refine Finset.sum_congr rfl fun w' _ => ?_
-      simp only [hΦ, phi]
+      simp only [phi]
       congr 1
       apply slash_tGL_eq_of_emod hℓ F
       rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]

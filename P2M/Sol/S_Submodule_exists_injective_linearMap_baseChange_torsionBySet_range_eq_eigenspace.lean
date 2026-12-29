@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_exists_injective_linearMap_baseChange_torsionBySet_range_eq_eigenspace
 
 set_option autoImplicit false
@@ -150,7 +156,7 @@ theorem proj_mem_eig (x : k ⊗[ℤ] V) : proj F k V x ∈ eig F k V := by
       | zero => rw [map_zero]
       | tmul a v => rw [smK_tmul, zero_smul, TensorProduct.tmul_zero]
       | add y z hy hz => rw [map_add, hy, hz, add_zero]
-    simp only [h0, map_zero, zero_smul, Finset.sum_const_zero]
+    simp only [h0, map_zero, zero_smul]
   · let cu : Fˣ := Units.mk0 c hc
     have hterm : ∀ u : Fˣ, smK F k V c (algebraMap F k ((u⁻¹ : Fˣ) : F) • smK F k V u x) =
         algebraMap F k c • (algebraMap F k (((cu * u)⁻¹ : Fˣ) : F) • smK F k V ((cu * u : Fˣ) : F) x) := by

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_isPullback_lift_fst_comp_fst_snd_comp_fst_prodStr
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import P2M.Sol.S_AlgebraicGeometry_isPullback_lift_fst_comp_fst_snd_comp_fst_prodStr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

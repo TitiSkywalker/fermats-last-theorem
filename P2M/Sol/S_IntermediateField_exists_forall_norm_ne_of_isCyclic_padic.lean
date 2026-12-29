@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
-import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_ExtCitation_LocalLevel_natCard_H2_units_eq_natCard_of_isCyclic
+public import Theorems.Thm_groupCohomology_exists_carry_H2pi_eq
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_forall_norm_ne_of_isCyclic_padic
 attribute [-simp] IsLocalRing.principalUnits_zero
 

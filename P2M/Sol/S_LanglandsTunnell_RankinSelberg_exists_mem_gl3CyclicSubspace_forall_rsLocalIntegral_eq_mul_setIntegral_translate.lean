@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump_of_isCompact_of_isOpen
-import Theorems.Thm_HaarQuotient_setLIntegral_withDensity_eq_inv_mul_setLIntegral_of_forall_lintegral_eq
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_gl3CyclicSubspace_iotaGL_bump_of_isCompact_of_isOpen
+public import Theorems.Thm_HaarQuotient_setLIntegral_withDensity_eq_inv_mul_setLIntegral_of_forall_lintegral_eq
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_forall_rsLocalIntegral_eq_mul_setIntegral_translate
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -34,7 +37,7 @@ theorem coe_unip_eq (v : HeightOneSpectrum (𝓞 ℚ)) :
           (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 0 = 0 ∧
             (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 1 = 1} := by
   ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
+  simp only [SetLike.mem_coe, Set.mem_setOf_eq]
   constructor
   · rintro ⟨x, rfl⟩
     simp [unipotentGL2Hom, unipotentGL2_coe]
@@ -213,7 +216,7 @@ theorem continuous_iotaGL (v : HeightOneSpectrum (𝓞 ℚ)) :
   constructor
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
+      simp only [coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
         Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hc _ _
   · have h : ∀ g : GL (Fin 2) (v.adicCompletion ℚ),
@@ -223,7 +226,7 @@ theorem continuous_iotaGL (v : HeightOneSpectrum (𝓞 ℚ)) :
     simp_rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
 theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
@@ -258,7 +261,7 @@ theorem isOpen_doubleCoset [ContinuousMul G] (H K : Subgroup G) (hK : IsOpen (K 
     IsOpen (doubleCoset H K t) := by
   have e : doubleCoset H K t = ⋃ x : H, (Homeomorph.mulLeft ((x : G) * t)) '' (K : Set G) := by
     ext g
-    simp only [doubleCoset, Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, Homeomorph.coe_mulLeft]
+    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, Homeomorph.coe_mulLeft]
     constructor
     · rintro ⟨x, hx, k, hk, rfl⟩
       exact ⟨⟨x, hx⟩, k, hk, rfl⟩
@@ -309,7 +312,7 @@ theorem integral_eq_of_preimage_eq (ν₁ ν₂ : Measure G) (φ : G → ℂ) (h
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero (fun z hz => ?_),
       integral_map hφ.aemeasurable aestronglyMeasurable_id]
     · rfl
-    · simp only [Set.mem_compl_iff, Set.mem_singleton_iff, not_not] at hz
+    · simp only [Set.mem_compl_iff, not_not] at hz
       exact hz
   have hrestr : (ν₁.map φ).restrict ({(0 : ℂ)}ᶜ : Set ℂ) = (ν₂.map φ).restrict ({(0 : ℂ)}ᶜ : Set ℂ) := by
     refine Measure.ext fun A hA => ?_
@@ -458,7 +461,7 @@ theorem main
         ((↑) : ↥(unip p) → GL (Fin 2) (p.adicCompletion ℚ)) ⁻¹'
           ((fun h : GL (Fin 2) (p.adicCompletion ℚ) => g₀ * h * g₀⁻¹) '' (U : Set (GL (Fin 2) (p.adicCompletion ℚ)))) := by
       ext y
-      simp only [Set.mem_setOf_eq, Set.mem_preimage, Set.mem_image, SetLike.mem_coe]
+      simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe]
       constructor
       · intro hy
         exact ⟨_, hy, by group⟩

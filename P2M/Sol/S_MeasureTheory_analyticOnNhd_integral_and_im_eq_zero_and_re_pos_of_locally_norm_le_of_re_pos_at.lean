@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_differentiableOn_integral_of_forall_differentiableOn_of_locally_norm_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_analyticOnNhd_integral_and_im_eq_zero_and_re_pos_of_locally_norm_le_of_re_pos_at
 
 set_option autoImplicit false
@@ -32,20 +37,20 @@ theorem solution
       (fun s _ => hmeas s) (fun y => (hhol y).differentiableOn) (fun s₀ hs₀ => hdom s₀ hs₀)
   refine ⟨hint, hdiff.analyticOnNhd hopenU, ?_⟩
   intro σ hσ
-  have hσ' : a < (σ : ℂ).re := by simpa using hσ
+  have hσ' : a < (σ : ℂ).re := hσ
   have hI : Integrable (F σ) μ := hint σ hσ'
   refine ⟨?_, ?_⟩
   ·
     have h1 : (∫ y, F σ y ∂μ).im = ∫ y, (F σ y).im ∂μ := by
       have h := integral_im hI
-      simpa using h.symm
+      exact h.symm
     rw [h1]
     have h2 : (fun y => (F (σ : ℂ) y).im) = fun _ => (0 : ℝ) := funext fun y => (hreal σ hσ y).1
     rw [h2, integral_zero]
   ·
     have h1 : (∫ y, F σ y ∂μ).re = ∫ y, (F σ y).re ∂μ := by
       have h := integral_re hI
-      simpa using h.symm
+      exact h.symm
     rw [h1]
     have hnn : 0 ≤ᵐ[μ] fun y => (F (σ : ℂ) y).re :=
       Filter.Eventually.of_forall fun y => (hreal σ hσ y).2

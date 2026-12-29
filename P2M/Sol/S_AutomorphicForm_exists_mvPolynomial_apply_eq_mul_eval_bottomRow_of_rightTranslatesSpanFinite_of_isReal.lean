@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Fourier.AddCircle
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
-import P2M.Util
+module
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_orthogonalGroup_of_isReal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isReal
 
 set_option autoImplicit false
@@ -325,12 +330,12 @@ theorem entries_of_orthogonal_det_one {A : Matrix (Fin 2) (Fin 2) ℝ} (hA : A �
   rw [Matrix.adjugate_fin_two] at hadj
   have e00 := congrFun (congrFun hadj 0) 0
   have e10 := congrFun (congrFun hadj 1) 0
-  simp only [Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one] at e00 e10
   have e11 := congrFun (congrFun h1' 1) 1
   simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.one_apply_eq] at e11
   refine ⟨e00, e10, ?_⟩
-  nlinarith [e11]
+  linarith [e11]
 
 theorem rotO_arg_eq {A : ↥(Matrix.orthogonalGroup (Fin 2) ℝ)}
     (hdet : (A : Matrix (Fin 2) (Fin 2) ℝ).det = 1) :
@@ -342,7 +347,7 @@ theorem rotO_arg_eq {A : ↥(Matrix.orthogonalGroup (Fin 2) ℝ)}
   have hnorm : ‖z‖ = 1 := by
     have h : ‖z‖ ^ 2 = 1 := by
       rw [Complex.sq_norm, Complex.normSq_mk]
-      nlinarith [hsq]
+      linarith [hsq]
     have h0 : 0 ≤ ‖z‖ := norm_nonneg _
     nlinarith [h, h0]
   have hz0 : z ≠ 0 := by
@@ -538,7 +543,7 @@ theorem det_diagGL_det_inv_mul (k : GL (Fin 2) L) :
       exact det_diagGL _
     rw [hd, inv_mul_cancel]
   have := congrArg Units.val h
-  simpa using this
+  exact this
 
 end Diag
 
@@ -621,12 +626,12 @@ theorem main (hw : w.IsReal)
   have hrot : rotO θ₀ = A₀ := rotO_arg_eq hA₀det
   have hcos : (Real.cos θ₀ : ℂ) = extensionEmbedding w ((k : Matrix (Fin 2) (Fin 2) L) 1 1) := by
     have h := congrArg (fun A : ↥(Matrix.orthogonalGroup (Fin 2) ℝ) => (A : Matrix (Fin 2) (Fin 2) ℝ) 1 1) hrot
-    simp only [rotO_coe, rotMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.empty_val',
+    simp only [rotO_coe, rotMat, Matrix.of_apply, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, Matrix.cons_val_zero] at h
     rw [h, hA₀ent, hrow, extensionEmbeddingOfIsReal_apply]
   have hsin : (Real.sin θ₀ : ℂ) = extensionEmbedding w ((k : Matrix (Fin 2) (Fin 2) L) 1 0) := by
     have h := congrArg (fun A : ↥(Matrix.orthogonalGroup (Fin 2) ℝ) => (A : Matrix (Fin 2) (Fin 2) ℝ) 1 0) hrot
-    simp only [rotO_coe, rotMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.empty_val',
+    simp only [rotO_coe, rotMat, Matrix.of_apply, Matrix.cons_val_one, Matrix.empty_val',
       Matrix.cons_val_fin_one, Matrix.cons_val_zero] at h
     rw [h, hA₀ent, hrow, extensionEmbeddingOfIsReal_apply]
 

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsEigenformWith_heckeU_degeneracy_of_dvd_level
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsEigenformWith_heckeU_degeneracy_of_dvd_level
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

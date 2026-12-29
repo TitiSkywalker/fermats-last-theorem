@@ -1,22 +1,22 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Theorems.Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
-import Theorems.Thm_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
-import Theorems.Thm_NumberField_SUnits_finrank_groupCohomology_zero_sUnitsRep_add_one
-import Theorems.Thm_NumberField_PlaceDecomp_card_over_fixedField_eq_card_orbitRel_quotient
-import Theorems.Thm_NumberField_InfPlaceDecomp_card_infinitePlace_fixedField_eq_card_orbitRel_quotient
-import Theorems.Thm_Rep_finrank_groupCohomology_zero_ofMulAction
-import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
-import Theorems.Thm_NumberField_LevelArith_nonempty_repTorsionP_iso_repModP
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_ArchimedeanIdeleModule
+public import Theorems.Thm_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq
+public import Theorems.Thm_Rep_finrank_invariants_tensor_eq_add_of_shortExact_of_trivial_of_coprime
+public import Theorems.Thm_NumberField_SUnits_finrank_groupCohomology_zero_sUnitsRep_add_one
+public import Theorems.Thm_NumberField_PlaceDecomp_card_over_fixedField_eq_card_orbitRel_quotient
+public import Theorems.Thm_NumberField_InfPlaceDecomp_card_infinitePlace_fixedField_eq_card_orbitRel_quotient
+public import Theorems.Thm_Rep_finrank_groupCohomology_zero_ofMulAction
+public import Theorems.Thm_NumberField_LevelArith_nonempty_repTorsionP_iso_repModP
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_finrank_invariants_repModP_sUnitsRep_tensor_add
 
 set_option autoImplicit false
@@ -153,7 +153,7 @@ noncomputable def toRed : V ⊗[ℤ] ZMod p →ₗ[ℤ] Red p V :=
         rw [Submodule.Quotient.mk_smul, smul_comm] }
 
 @[scoped simp] lemma toRed_tmul (v : V) (a : ZMod p) : toRed p V (v ⊗ₜ a) = a • (Submodule.Quotient.mk v : Red p V) := by
-  simp [toRed, LinearMap.toSpanSingleton_apply]
+  simp [toRed]
 
 noncomputable def ofRed : Red p V →ₗ[ℤ] V ⊗[ℤ] ZMod p :=
   (pSub p V).liftQ ((TensorProduct.mk ℤ V (ZMod p)).flip 1) (by
@@ -190,7 +190,7 @@ lemma toRed_natural (φ : V →ₗ[ℤ] W) (x : V ⊗[ℤ] ZMod p) :
     toRed p W (TensorProduct.map φ LinearMap.id x) = redMap p φ (toRed p V x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul v a => simp [map_smul]
+  | tmul v a => simp
   | add x y hx hy => simp only [map_add, hx, hy]
 
 variable (V)
@@ -275,7 +275,7 @@ abbrev VU : Type := ↥(NumberField.SUnits.sUnitsSubmodule E K S)
 theorem finite_placesAbove : (NumberField.SUnits.placesAbove E K S).Finite := by
   have : NumberField.SUnits.placesAbove E K S ⊆ ⋃ v ∈ S, {w : HeightOneSpectrum (𝓞 K) | w.under (𝓞 E) = v} := by
     intro w hw
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
     exact ⟨_, hw, rfl⟩
   refine Set.Finite.subset (Set.Finite.biUnion S.finite_toSet fun v _ => ?_) this
 
@@ -324,7 +324,7 @@ lemma shortExact_of {k : Type} [Field k] {A B C : Rep.{0} k G} (f : A ⟶ B) (g 
   have hfg : f ≫ g = 0 := by
     ext a
     have : f.hom a ∈ LinearMap.ker g.hom.toLinearMap := by rw [← hrk]; exact ⟨a, rfl⟩
-    simpa using this
+    exact this
   refine ⟨hfg, ?_⟩
   haveI : Mono f := (Rep.mono_iff_injective f).2 hinj
   haveI : Epi g := (Rep.epi_iff_surjective g).2 hsurj
@@ -591,7 +591,7 @@ theorem finrank_invariants_lam_eq (H : Subgroup G) :
     let φ : (Representation.invariants (ρ.comp H.subtype)) →ₗ[ℤ] (Representation.invariants ((ρL ρ).comp H.subtype)) :=
       LinearMap.codRestrict _ (πL ∘ₗ (Submodule.subtype _)) (fun v h => by
         have hv := v.2 h
-        simp only [MonoidHom.coe_comp, Subgroup.coe_subtype, Function.comp_apply] at hv ⊢
+        simp only [MonoidHom.coe_comp, Function.comp_apply] at hv ⊢
         rw [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype, ← πL_equivariant, hv])
     have hker : Module.IsTorsion ℤ (LinearMap.ker φ) := by
       rintro ⟨⟨v, hv⟩, hk⟩
@@ -758,7 +758,7 @@ theorem nonempty_iso_red_finsupp_ofMulAction :
   let B : (X →₀ ZMod p) →ₗ[ZMod p] Red p (X →₀ ℤ) :=
     Finsupp.lift (Red p (X →₀ ℤ)) (ZMod p) X fun x => Submodule.Quotient.mk (Finsupp.single x 1)
   have hB : ∀ x a, B (Finsupp.single x a) = a • (Submodule.Quotient.mk (Finsupp.single x 1) : Red p (X →₀ ℤ)) :=
-    fun x a => by simp [B, Finsupp.lift_apply]
+    fun x a => by simp [B]
   have hFB : F ∘ₗ B = LinearMap.id := by
     apply Finsupp.lhom_ext
     intro x a
@@ -953,8 +953,8 @@ theorem natCard_orbitRel_quotient_sum (H : Type) [Group H] (α β : Type) [MulAc
       · change h • (Sum.inl a' : α ⊕ β) = Sum.inl a at hh
         simp only [Sum.elim_inl, Sum.inl.injEq]
         exact Quotient.sound ⟨h, Sum.inl_injective hh⟩
-      · exact absurd hh (by simp [Sum.smul_def])
-      · exact absurd hh (by simp [Sum.smul_def])
+      · exact absurd hh (by simp)
+      · exact absurd hh (by simp)
       · change h • (Sum.inr b' : α ⊕ β) = Sum.inr b at hh
         simp only [Sum.elim_inr, Sum.inr.injEq]
         exact Quotient.sound ⟨h, Sum.inr_injective hh⟩)

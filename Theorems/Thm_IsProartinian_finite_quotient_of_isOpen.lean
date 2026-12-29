@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Deformations_IsProartinian
-import P2M.Util
-import P2M.Sol.S_IsProartinian_finite_quotient_of_isOpen
+module
+public import Mathlib
+public import Definitions.Def_Deformations_IsProartinian
+public import P2M.Util
+public import P2M.Sol.S_IsProartinian_finite_quotient_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem IsProartinian.finite_quotient_of_isOpen {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]

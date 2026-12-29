@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_hasSum_setIntegral_preimage_mul_zpow_of_integrable_mul_zpow
 
 set_option autoImplicit false
@@ -107,6 +113,6 @@ theorem solution
     refine h.congr_fun fun n => ?_
     have : ∫ ω in E ⁻¹' {n}, G ω * Y ^ E ω ∂ρ = ∫ ω in E ⁻¹' {n}, G ω * Y ^ n ∂ρ := by
       refine setIntegral_congr_fun (hms n) fun ω hω => ?_
-      have hn : E ω = n := by simpa using hω
+      have hn : E ω = n := hω
       simp only [hn]
     rw [this, integral_mul_const]

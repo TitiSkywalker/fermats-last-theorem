@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_HaarQuotient
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_spherical_mem_principalSeries2_of_unramified
 
 set_option autoImplicit false
@@ -108,7 +110,7 @@ theorem max_bottom_mul_le (g k : LocalGL2 v)
   have hrow : ∀ j : Fin 2, gl2Entry v (g * k) 1 j =
       gl2Entry v g 1 0 * (k : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 j +
       gl2Entry v g 1 1 * (k : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 1 j := fun j => by
-    simp [gl2Entry, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [gl2Entry, Matrix.mul_apply]
   have hbd : ∀ j : Fin 2, Valued.v (gl2Entry v (g * k) 1 j) ≤
       max (Valued.v (cornerEntry2 v g)) (Valued.v (gl2Entry v g 1 1)) := fun j => by
     rw [hrow j]

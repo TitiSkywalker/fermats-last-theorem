@@ -1,21 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Theorems.Thm_AlgebraicCurve_Place_hasValue_iff_mem_and_eq_or_ord_sub_pos
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_coeffEmb_jq
-import Theorems.Thm_ModularCurve_coeffEmb_qExpand
-import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
-import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
-import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_exists_place_of_modularPolynomial_eval_eq_zero
-import Theorems.Thm_ModularCurve_place_eq_of_modularPolynomial_rootMultiplicity_eq_one
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Definitions.Def_ModularCurve_CuspidalClass
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Theorems.Thm_AlgebraicCurve_Place_hasValue_iff_mem_and_eq_or_ord_sub_pos
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_coeffEmb_qExpand
+public import Theorems.Thm_ModularCurve_exists_kroneckerCongruence_of_prime
+public import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
+public import Theorems.Thm_ModularCurve_eval_kroneckerRemainder_ne_zero_of_mem_ssJSet
+public import Theorems.Thm_ModularCurve_exists_place_of_modularPolynomial_eval_eq_zero
+public import Theorems.Thm_ModularCurve_place_eq_of_modularPolynomial_rootMultiplicity_eq_one
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ValuationSubring_existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_existsUnique_place_centred_hasValue_nodeCoord
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.coe_jGeomGen ModularCurve.coe_jNGeomGen ModularCurve.coe_uniformizerMod ModularCurve.qSeriesBar_jModElt ModularCurve.qInftyPlaceMod_toValuationSubring AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply
@@ -67,7 +71,7 @@ theorem hasValue_aeval (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) (p :
   induction p using Polynomial.induction_on' with
   | add p q hp hq => simpa only [map_add] using HasValue.add v hp hq
   | monomial m z =>
-    simp only [aeval_monomial, algebraMap_int_eq, eq_intCast]
+    simp only [aeval_monomial, algebraMap_int_eq]
     exact (hasValue_intCast v z).mul (HasValue.pow v h m)
 
 theorem hasValue_eval₂ (v : Place K F) {g₁ g₂ : F} {a₁ a₂ : K} (h₁ : v.HasValue g₁ a₁)
@@ -76,7 +80,7 @@ theorem hasValue_eval₂ (v : Place K F) {g₁ g₂ : F} {a₁ a₂ : K} (h₁ :
   induction P using Polynomial.induction_on' with
   | add p q hp hq => simpa only [eval₂_add] using HasValue.add v hp hq
   | monomial n p =>
-    simp only [eval₂_monomial, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+    simp only [eval₂_monomial, RingHom.coe_coe]
     exact (hasValue_aeval v h₁ p).mul (HasValue.pow v h₂ n)
 
 theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
@@ -156,8 +160,7 @@ theorem map_eq_kroneckerForm {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
     Φ.map (mapRingHom (Int.castRingHom S)) = kroneckerForm q (R.map (mapRingHom (Int.castRingHom S))) := by
   rw [hR]
   simp only [kroneckerForm, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sub,
-    Polynomial.map_pow, Polynomial.map_natCast, map_C, map_X, coe_mapRingHom, eq_intCast, Int.cast_natCast,
-    map_natCast]
+    Polynomial.map_pow, Polynomial.map_natCast, map_C, map_X, coe_mapRingHom, eq_intCast, map_natCast]
 
 theorem twoVarEval_of_kronecker {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
     (hR : Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R) (S : Type*) [CommRing S] (u v : S) :
@@ -270,7 +273,7 @@ theorem ringHom_ext_twoVar {f g : Polynomial (Polynomial ℤ) →+* S} (hCX : f 
   refine Polynomial.ringHom_ext (fun p => ?_) hX
 
   have h : f.comp C = g.comp C := by
-    refine Polynomial.ringHom_ext (fun n => ?_) (by simpa using hCX)
+    refine Polynomial.ringHom_ext (fun n => ?_) (hCX)
     simp [eq_intCast]
   exact congrArg (fun φ : Polynomial ℤ →+* S => φ p) h
 
@@ -385,7 +388,7 @@ theorem eval_derivative_map_kronecker [Algebra ℤ S] {q : ℕ} {Φ R : Polynomi
   rw [hmap]
   simp only [derivative_add, derivative_mul, derivative_sub, derivative_C, derivative_X, derivative_X_pow,
     derivative_natCast, zero_sub, zero_mul, eval_zero, add_zero, eval_add, eval_mul, eval_sub, eval_neg, eval_C,
-    eval_X, eval_pow, eval_natCast, eval_one, derivative_map, eval_map_aeval_eq_twoVarEvalHom, map_natCast]
+    eval_X, eval_pow, eval_natCast, eval_one, derivative_map, eval_map_aeval_eq_twoVarEvalHom]
   ring
 
 end SimpleRoot
@@ -441,7 +444,7 @@ theorem exists_red_eq_of_pow_eq [IsAlgClosed (IsLocalRing.ResidueField A)] {q : 
     omega
   have hroots : p.roots.card = p.natDegree := splits_iff_card_roots.mp (IsAlgClosed.splits p)
   have hmap : p.map (redBar red hker) = X ^ (q ^ 2) - X := by
-    simp [hp, Polynomial.map_sub, Polynomial.map_pow]
+    simp [hp, Polynomial.map_sub]
   have hmapne : p.map (redBar red hker) ≠ 0 := (Polynomial.map_ne_zero_iff (redBar red hker).injective).mpr hpne
   have ha' : a ∈ (p.map (redBar red hker)).roots := by
     rw [mem_roots hmapne, hmap, IsRoot, eval_sub, eval_pow, eval_X, ha, sub_self]
@@ -580,7 +583,7 @@ theorem iib_core (red : A →+* k)
     apply Subtype.ext
     rw [show ((N1cE9.twoVarEval A u w data.Φ : A) : AlgebraicClosure ℚ) = A.subtype (N1cE9.twoVarEval A u w data.Φ)
       from rfl, N1cE9.map_twoVarEval]
-    simpa using h
+    exact h
   haveI : IsAlgClosed (IsLocalRing.ResidueField A) := ValuationSubring.isAlgClosed_residueField A
   haveI : CharP (IsLocalRing.ResidueField A) q := charP_residueField' red hker q
   have hq2 : 1 < q ^ 2 := Nat.one_lt_pow two_ne_zero (Fact.out : q.Prime).one_lt
@@ -652,7 +655,7 @@ theorem iib_core (red : A →+* k)
     rw [eval₂_hom, h2, map_zero]
   have hres' : IsLocalRing.residue A x' = IsLocalRing.residue A x₀ := by
     rw [residue_eq_residue_iff red hker, hx'a, hx₀]
-  have hxx : (x' : AlgebraicClosure ℚ) = r := huniq (x' : AlgebraicClosure ℚ) ⟨hroot', x'.2, by simpa using hres'⟩
+  have hxx : (x' : AlgebraicClosure ℚ) = r := huniq (x' : AlgebraicClosure ℚ) ⟨hroot', x'.2, hres'⟩
   have hxeq : x' = x := Subtype.ext hxx
   have hyeq : y' = y := by rw [hy', hy, hxeq]
   rw [hxeq] at hx'ord

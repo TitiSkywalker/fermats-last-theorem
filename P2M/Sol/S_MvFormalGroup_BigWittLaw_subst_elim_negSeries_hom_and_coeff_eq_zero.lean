@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Definitions.Def_MvFormalGroup_WittPointFamily
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Definitions.Def_MvFormalGroup_WittPointFamily
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_BigWittLaw_subst_elim_negSeries_hom_and_coeff_eq_zero
 
 set_option autoImplicit false
@@ -258,7 +264,7 @@ theorem hasSubst_omega : HasSubst (omega (R := R)) := by
   refine (Set.finite_le_nat (e ())).subset fun m hm => ?_
   by_contra hlt
   apply hm
-  simp only [Set.mem_setOf_eq, not_le] at hlt
+  simp only [Set.mem_setOf_eq] at hlt
   show MvPowerSeries.coeff e ((PowerSeries.X : PowerSeries R) ^ (m + 1)) = 0
   rw [Finsupp.unique_single e]
   change PowerSeries.coeff (e ()) ((PowerSeries.X : PowerSeries R) ^ (m + 1)) = 0

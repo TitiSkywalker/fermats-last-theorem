@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem sel_cons {M : Type*} [Monoid M] {n : ℕ} (a : Fin (n + 1) → M) (b₀ 
     sel a (Fin.cons b₀ c) b = (if b₀ = b then a 0 else 1) * sel (Fin.tail a) c b := by
   unfold sel
   rw [List.ofFn_succ, List.prod_cons]
-  simp only [Fin.cons_zero, Fin.cons_succ]
+  simp only [Fin.cons_zero]
   rfl
 
 theorem map_sel {M N : Type*} [Monoid M] [Monoid N] {F : Type*} [FunLike F M N] [MonoidHomClass F M N]
@@ -149,10 +155,10 @@ theorem expansion (p₁ p₂ : H →ₐ[k] H') {n : ℕ} (x : Fin n → H)
     have hii : p₂ (x 0) * (σ * (A * B)) = (-1) ^ cntT c * σ * (A * (p₂ (x 0) * B)) := by
       rw [← mul_assoc, ← (Int.cast_commute (sgn n c) (p₂ (x 0))).eq, mul_assoc, ← mul_assoc (p₂ (x 0)),
         hsw]
-      simp only [σ, mul_assoc]
+      simp only [mul_assoc]
       rw [← mul_assoc, ← ((Commute.neg_one_left _).pow_left _).eq, mul_assoc]
     rw [add_mul, hi, hii]
-    simp only [σ, ↓reduceIte, Bool.true_eq_false, Bool.false_eq_true, one_mul, mul_assoc, Int.cast_mul,
+    simp only [σ, ↓reduceIte, Bool.true_eq_false, Bool.false_eq_true, one_mul, Int.cast_mul,
       Int.cast_pow, Int.cast_neg, Int.cast_one]
 
 def δ {n : ℕ} (j : Fin n) : Fin n → Bool := fun i => decide (i ≠ j)
@@ -265,9 +271,8 @@ theorem eq_zero_of_sum_smul_tmul_eq_zero {ι : Type*} [Fintype ι] {V W : Type*}
       exact hij (hinj (Subtype.ext_iff.1 h'))
 
   have h2 := congrArg (fun t => TensorProduct.rid k W (LinearMap.lTensor W φ t)) h
-  simp only [map_sum, map_smul, LinearMap.lTensor_tmul, TensorProduct.rid_tmul, map_zero] at h2
-  simp only [hφ, ite_smul, one_smul, zero_smul, smul_ite, smul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true] at h2
+  simp only [map_sum, map_smul, LinearMap.lTensor_tmul, TensorProduct.rid_tmul] at h2
+  simp only [hφ, ite_smul, one_smul, zero_smul, smul_ite, smul_zero, Finset.sum_ite_eq', Finset.mem_univ] at h2
   exact (smul_eq_zero.1 h2).resolve_left (hε j)
 
 abbrev kunnethMap (𝒜 : ℕ → Submodule k H) (p₁ p₂ : H →ₐ[k] H') (p : ℕ × ℕ) :
@@ -310,7 +315,7 @@ theorem main (𝒜 : ℕ → Submodule k H) [SetLike.GradedMonoid 𝒜] [Nontriv
       rw [← h1]
       simp only [U, map_sum, DirectSum.toModule_lof]
       refine Finset.sum_congr rfl fun c _ => ?_
-      simp only [e, map_smul, kunnethMap, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.mul'_apply,
+      simp only [e, map_smul, LinearMap.comp_apply, TensorProduct.map_tmul, LinearMap.mul'_apply,
         AlgHom.toLinearMap_apply, Submodule.subtype_apply]
       rw [map_sel p₁, map_sel p₂, Algebra.smul_def, map_intCast]
     have hU0 : U = 0 := hK (by rw [hU, map_zero])
@@ -363,7 +368,7 @@ theorem main (𝒜 : ℕ → Submodule k H) [SetLike.GradedMonoid 𝒜] [Nontriv
     rw [hU0, DirectSum.zero_apply] at hcomp
 
     have hli' : LinearIndependent k (fun j : Fin (n + 1) => (⟨x j, hx j⟩ : ↥(𝒜 1))) :=
-      LinearIndependent.of_comp (𝒜 1).subtype (by exact hli)
+      LinearIndependent.of_comp (𝒜 1).subtype (hli)
     have hY := eq_zero_of_sum_smul_tmul_eq_zero (fun j : Fin (n + 1) => (⟨x j, hx j⟩ : ↥(𝒜 1))) hli'
       (fun j => (⟨sel x (δ j) true, sel_δ_true_mem 𝒜 x hx j⟩ : ↥(𝒜 n)))
       (fun j => ((sgn (n + 1) (δ j) : ℤ) : k)) (fun j => cast_sgn_ne_zero (δ j)) hcomp.symm 0

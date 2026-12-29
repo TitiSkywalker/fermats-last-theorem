@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -40,7 +46,7 @@ theorem exists_eq_p_mul_of_coeff_zero (x : WittVector p k) (hx : x.coeff 0 = 0) 
       have hi0 : i = 0 := by omega
       subst hi0
       exact hx)
-    simpa using this
+    exact this
   obtain ⟨y, hy⟩ := (WittVector.frobenius_bijective p k).2 (x.shift 1)
   refine ⟨y, ?_⟩
   rw [h1, ← hy, WittVector.verschiebung_frobenius, mul_comm]
@@ -63,7 +69,7 @@ section Family
 variable {τ : Type*}
 
 theorem constantCoeff_fvec (s : τ) : constantCoeff (fvec p k τ s) = 0 := by
-  simp only [fvec, map_add, map_mul, constantCoeff_C, constantCoeff_X, mul_zero, map_pow,
+  simp only [fvec, map_add, map_mul, constantCoeff_X, mul_zero, map_pow,
     zero_pow (card_ne_zero (k := k)), add_zero]
 
 theorem hasSubst_fvec [Finite τ] : HasSubst (fvec p k τ) :=
@@ -337,7 +343,7 @@ theorem coeff_defect_approx (c : τ → WittVector p k) (n : ℕ) {e : τ →₀
     have hexp : coeff e (defect p k (θ + corr θ n))
         = coeff e (defect p k θ) + ((p : WittVector p k) * coeff e (corr θ n)
             - coeff e (subst (fvec p k τ) (corr θ n))) := by
-      simp only [defect, map_sub, map_add, coeff_C_mul, mul_add, subst_add hf, hpow]
+      simp only [defect, map_sub, map_add, coeff_C_mul, subst_add hf, hpow]
       ring
     rw [approx_succ, hexp]
     rcases Nat.lt_or_ge e.degree (n + 2) with hlt | hge
@@ -534,7 +540,7 @@ theorem eq_of_comm [Finite τ] {φ ψ : MvPowerSeries τ 𝕆}
 
 theorem constantCoeff_fvec (s : τ) : constantCoeff (fvec p τ s) = 0 := by
   have h0 : 𝔮 ≠ 0 := by have := two_le_card (p := p); omega
-  simp only [fvec, map_add, map_mul, constantCoeff_C, constantCoeff_X, mul_zero, map_pow,
+  simp only [fvec, map_add, map_mul, constantCoeff_X, mul_zero, map_pow,
     zero_pow h0, add_zero]
 
 theorem hasSubst_fvec [Finite τ] : HasSubst (fvec p τ) :=
@@ -659,7 +665,7 @@ theorem coeff_single_subst_sigmaSeries {τ : Type*} [Fintype τ]
     coeff (Finsupp.single t 1) (subst a (sigmaSeries p))
       = coeff (Finsupp.single t 1) (a (Sum.inl 0)) + coeff (Finsupp.single t 1) (a (Sum.inr 0)) := by
   rw [sigmaSeries, coeff_single_subst_lt _ ha0, Fintype.sum_sum_type]
-  simp only [one_mul, Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, Finset.sum_singleton]
+  simp only [one_mul, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton]
 
 theorem constantCoeff_act₁ (a : 𝕆) : constantCoeff (act₁ p a) = 0 := constantCoeff_lt _
 
@@ -672,7 +678,7 @@ theorem coeff_single_subst_act₁ {τ : Type*} [Fintype τ] (a : 𝕆)
     {b : Fin 1 → MvPowerSeries τ 𝕆} (hb0 : ∀ s, constantCoeff (b s) = 0) (t : τ) :
     coeff (Finsupp.single t 1) (subst b (act₁ p a)) = a * coeff (Finsupp.single t 1) (b 0) := by
   rw [act₁, coeff_single_subst_lt _ hb0]
-  simp only [Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, Finset.sum_singleton]
+  simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton]
 
 theorem hasSubst_fin1 {τ : Type*} {x : MvPowerSeries τ 𝕆} (hx : constantCoeff x = 0) :
     HasSubst (fun _ : Fin 1 => x) :=
@@ -789,11 +795,10 @@ theorem subst_sigma_eq_of_comm {φ : MvPowerSeries (Fin 1) 𝕆} (h0 : constantC
   · intro t
     rw [coeff_single_subst_sigmaSeries hA, MvFormalGroup.coeff_single_subst hF]
     simp only [Sum.elim_inl, Sum.elim_inr, sigma_toPowerSeries, coeff_single_sigmaSeries,
-      Finset.univ_unique, Fin.default_eq_zero, Fin.isValue, Finset.sum_singleton]
+      Finset.univ_unique, Fin.isValue, Finset.sum_singleton]
     rw [MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _),
       MvFormalGroup.coeff_single_subst (fun l => constantCoeff_X _)]
-    simp only [coeff_index_single_X, Finset.univ_unique, Fin.default_eq_zero, Fin.isValue,
-      Finset.sum_singleton, mul_ite, mul_one, mul_zero]
+    simp only [coeff_index_single_X, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton, mul_ite, mul_one, mul_zero]
     rcases t with l | l <;> rw [Fin.fin_one_eq_zero l] <;> simp
 
 theorem subst_sigma_act₁ (a : 𝕆) :

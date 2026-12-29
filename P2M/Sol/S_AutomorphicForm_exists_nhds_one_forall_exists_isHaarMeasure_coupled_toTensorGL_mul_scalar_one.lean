@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_isNormConjugator
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_one_forall_exists_isHaarMeasure_coupled_toTensorGL_mul_scalar_one
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -21,12 +26,12 @@ theorem conjAe_generates : ∀ θ : ℂ ≃ₐ[ℝ] ℂ, θ ∈ Subgroup.zpowers
   rcases Complex.real_algHom_eq_id_or_conj (θ : ℂ →ₐ[ℝ] ℂ) with h | h
   · have hθ : θ = 1 := AlgEquiv.ext fun x => by
       have := AlgHom.congr_fun h x
-      simpa using this
+      exact this
     rw [hθ]
     exact one_mem _
   · have hθ : θ = Complex.conjAe := AlgEquiv.ext fun x => by
       have := AlgHom.congr_fun h x
-      simpa using this
+      exact this
     rw [hθ]
     exact Subgroup.mem_zpowers _
 
@@ -58,7 +63,7 @@ theorem isRegularSemisimple_mul_scalar_mul_self {t : GL (Fin 2) ℝ} (ht : IsReg
         (Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) ^ 2 - 4 * Matrix.det (t : Matrix (Fin 2) (Fin 2) ℝ)) := by
     rw [Units.val_mul, Units.val_mul, hS]
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
-      Matrix.scalar_apply, Matrix.diagonal]
+      Matrix.diagonal]
     ring
   rw [key]
   exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ s.ne_zero) (pow_ne_zero _ htr)) ht
@@ -73,7 +78,7 @@ theorem val_mul_scalar_mul_self (t : GL (Fin 2) ℝ) (s : ℝˣ) :
   rw [Units.val_mul, Units.val_mul, hS]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two,
+    simp [Matrix.mul_apply, Matrix.trace_fin_two, Matrix.det_fin_two,
       Matrix.scalar_apply, Matrix.diagonal] <;> ring
 
 theorem centralizer_mul_scalar_mul_self_eq {t : GL (Fin 2) ℝ}
@@ -212,7 +217,7 @@ theorem solution
         by_cases hij : i = j
         · subst hij
           simp [Matrix.scalar_apply]
-        · simp [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]
+        · simp [Matrix.diagonal_apply_ne _ hij]
       obtain ⟨e, he⟩ :=
         AutomorphicForm.exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar ℝ ℂ
           Complex.conjAe conjAe_generates ℝ (1 : GL (Fin 2) ℝ) ⟨1, (map_one _).symm⟩

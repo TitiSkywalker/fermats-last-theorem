@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JWidth
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JWidth
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_card_stabilizer_variableChange_eq_two_mul_jWidth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 theorem WeierstrassCurve.card_stabilizer_variableChange_eq_two_mul_jWidth

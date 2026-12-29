@@ -1,20 +1,25 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_PeterssonOn
-import Theorems.Thm_ModularForm_heckeU_add_smul_slash_heckeDiagMatrix_slash_of_mem_Gamma0
-import Theorems.Thm_CuspForm_peterssonOn_add_smul_conj
-import Theorems.Thm_CuspForm_peterssonOn_self_re_nonneg_im_eq_zero_eq_zero_iff
-import Theorems.Thm_CuspForm_peterssonOn_hecke_eq_conj_mul_of_hasNebentypus
-import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
-import Theorems.Thm_ModularForm_mdifferentiable_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
-import Theorems.Thm_CuspFormClass_isZeroAt_heckeT
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_PeterssonOn
+public import Theorems.Thm_ModularForm_heckeU_add_smul_slash_heckeDiagMatrix_slash_of_mem_Gamma0
+public import Theorems.Thm_CuspForm_peterssonOn_add_smul_conj
+public import Theorems.Thm_CuspForm_peterssonOn_self_re_nonneg_im_eq_zero_eq_zero_iff
+public import Theorems.Thm_CuspForm_peterssonOn_hecke_eq_conj_mul_of_hasNebentypus
+public import Theorems.Thm_CuspForm_finiteDimensional_of_isArithmetic
+public import Theorems.Thm_ModularForm_mdifferentiable_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeU
+public import Theorems.Thm_CuspFormClass_isZeroAt_heckeT
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_basis_hasNebentypus_qCoeff_hecke_eigen
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero
@@ -128,7 +133,7 @@ theorem det_eq (g : SL(2, ℤ)) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
 
 theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
     ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := Gamma0_mem.mp hγ
   have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
   push_cast at this
   rw [hc] at this
@@ -148,11 +153,11 @@ theorem mem_Gamma1_iff_dd {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
     γ ∈ Gamma1 N ↔ dd (N := N) γ = 1 := by
   rw [Gamma1_mem, dd]
   constructor
-  · rintro ⟨-, h, -⟩; simpa using h
+  · rintro ⟨-, h, -⟩; exact h
   · intro hd
     have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
       have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-    exact ⟨by simpa using ha, by simpa using hd, by simpa using Gamma0_mem.mp hγ⟩
+    exact ⟨ha, hd, Gamma0_mem.mp hγ⟩
 
 theorem dd_eq_one_of_mem_Gamma1 {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma1 N) : dd (N := N) γ = 1 :=
   (mem_Gamma1_iff_dd (Gamma1_in_Gamma0 N hγ)).mp hγ
@@ -394,7 +399,7 @@ section Periodicity
 variable {k : ℤ} {p : ℕ}
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem T_pow_mem_Gamma1 (N n : ℕ) : ModularGroup.T ^ n ∈ Gamma1 N :=
   pow_mem (T_mem_Gamma1 N) n
@@ -781,7 +786,7 @@ theorem mem_eigenSet_of_eigen (ε : DirichletCharacter ℂ N) (v : nebSpace N k 
     rw [this, hlam]
   have hfun : heckeFun k ε p ⇑(v : CuspForm Γ₁(N) k) = lam • ⇑(v : CuspForm Γ₁(N) k) := by
     have := congrArg (fun w : nebSpace N k ε => (⇑(w : CuspForm Γ₁(N) k) : ℍ → ℂ)) hL
-    simp only [Submodule.coe_smul, CuspForm.IsGLPos.coe_smul] at this
+    simp only [Submodule.coe_smul] at this
     exact this
   refine ⟨lam, fun m => ?_⟩
   have hq := congrArg (fun F : ℍ → ℂ => ModularFormClass.qCoeff F m) hfun

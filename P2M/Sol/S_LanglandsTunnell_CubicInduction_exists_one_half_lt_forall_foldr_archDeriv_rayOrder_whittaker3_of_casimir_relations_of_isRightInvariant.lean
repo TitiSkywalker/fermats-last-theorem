@@ -1,17 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
 
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_exponents_whittaker3_diag_expansion_of_casimir_relations
-import Theorems.Thm_LanglandsTunnell_CubicInduction_coeff_eq_zero_of_re_le_one_half_of_lintegral_torus_whittaker3_sq_le
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expCoeff_eq_zero_of_re_eq_one_half_of_mem_span_archDeriv_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_lintegral_torus_whittaker3_sq_le_div_sub_one_of_isCuspidalAlong_of_isRightInvariant
-import Theorems.Thm_LanglandsTunnell_CubicInduction_conditions_foldr_archDeriv
-import Theorems.Thm_LanglandsTunnell_CubicInduction_continuous_and_norm_iterate_archDeriv_sum_translate_le_of_isCentreFinite
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCuspidalAlong_foldr_archDeriv_sum_translate
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isRightInvariant_foldr_archDeriv_sum_translate
-import P2M.Util
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_exponents_whittaker3_diag_expansion_of_casimir_relations
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_coeff_eq_zero_of_re_le_one_half_of_lintegral_torus_whittaker3_sq_le
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expCoeff_eq_zero_of_re_eq_one_half_of_mem_span_archDeriv_translate
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_lintegral_torus_whittaker3_sq_le_div_sub_one_of_isCuspidalAlong_of_isRightInvariant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_conditions_foldr_archDeriv
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isRightInvariant_foldr_archDeriv_sum_translate
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_one_half_lt_forall_foldr_archDeriv_rayOrder_whittaker3_of_casimir_relations_of_isRightInvariant
 attribute [-instance] RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instCountableHeightOneSpectrumRingOfIntegers_definitions instCountableHeightOneSpectrumRingOfIntegersRat_definitions instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar
 attribute [-simp] LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply IsLocalization.map_moduleTensorEquiv_symm_tmul
@@ -86,8 +87,8 @@ theorem kfinite_sum_translate (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
   refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ?_
   have hk' : (fun g => f (g * ((t i)⁻¹ * k * t i))) ∈ Submodule.span ℂ (s : Set (AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) := by
     refine hs _ (fun p => ?_) ?_
-    · simp [map_mul, map_inv, hkf p]
-    · simpa [map_mul, map_inv, ht i] using hka
+    · simp [map_inv, hkf p]
+    · simpa [map_inv, ht i] using hka
   refine Submodule.span_mono ?_
     (Submodule.apply_mem_span_image_of_mem_span (LinearMap.funLeft ℂ ℂ fun g => g * t i) hk')
   rintro _ ⟨φ, hφ, rfl⟩
@@ -228,7 +229,7 @@ theorem solution
   obtain ⟨u_aut, u_cen, u_sa, u_Kf, -, -, u_gr, u_cw, u_tr₂, u_tr₃⟩ := hblk
   have u_rel₂ := u_tr₂ a₂ hrel₂
   have u_rel₃ := u_tr₃ a₃ hrel₃
-  have u_cont : Continuous u := by simpa using u_cw []
+  have u_cont : Continuous u := u_cw []
 
   obtain ⟨⟨cc, hcont, hexp⟩, -⟩ := H N u u_cw u_aut u_cen u_sa u_Kf u_rel₂ u_rel₃ u_gr
 
@@ -285,4 +286,4 @@ theorem solution
     refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
     rw [hall i j y₂ hy₂ h, zero_mul]
   rw [hzero, sub_zero] at key
-  simpa [hu_def] using key
+  simpa using key

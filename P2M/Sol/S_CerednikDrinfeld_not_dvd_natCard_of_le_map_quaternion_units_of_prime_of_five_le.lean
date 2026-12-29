@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_not_dvd_natCard_of_le_map_quaternion_units_of_prime_of_five_le
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem not_dvd_X_pow_sub_C {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) {a : ℚ} (h
           have h0 : aeval w q = 0 := by
             rw [hw_def]; exact (AdjoinRoot.aeval_eq (f := q) q).trans AdjoinRoot.mk_self
           rw [hw', aeval_algebraMap_apply, map_eq_zero_iff _ (algebraMap ℚ (AdjoinRoot q)).injective] at h0
-          simpa using h0
+          exact h0
         have hroots : q.roots = 0 :=
           (irreducible_iff_roots_eq_zero_of_degree_le_three (by omega) (by omega)).1 hirr
         have : d ∈ q.roots := (mem_roots hq0).2 hqd
@@ -186,7 +192,7 @@ theorem exists_eq_smul_one_of_pow_eq_smul_one
 theorem coe_scalar (K₀ : Type) [Field K₀] (u : K₀ˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) =
       (u : K₀) • (1 : Matrix (Fin 2) (Fin 2) K₀) := by
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.smul_one_eq_diagonal]
+  simp [Matrix.smul_one_eq_diagonal]
 
 end CerednikDrinfeld.TorsionOrderAux
 

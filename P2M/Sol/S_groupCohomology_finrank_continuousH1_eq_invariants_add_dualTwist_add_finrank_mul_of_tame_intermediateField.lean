@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GroupCohomology_ContinuousH1
-import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
-import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
-import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
-import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
-import Theorems.Thm_groupCohomology_finrank_continuousClasses_eq_finrank_of_isUnit_index_of_forall_apply_eq
-import Theorems.Thm_Representation_finrank_invariants_linHom_dual_twist_ofChar
-import Theorems.Thm_Representation_finrank_invariants_dual_of_isUnit_card
-import Theorems.Thm_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_of_isGalois_intermediateField
-import Theorems.Thm_groupCohomology_finrank_continuousEquivariantHom_eq_finrank_invariants_linHom_dualTwist
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_GroupCohomology_ContinuousH1
+public import Theorems.Thm_localGaloisToGlobal_mem_fixingSubgroup_iff
+public import Theorems.Thm_IntermediateField_exists_le_adjoin_padicEmbedding_image
+public import Theorems.Thm_exists_finiteDimensional_comap_localGaloisToGlobal_iff
+public import Theorems.Thm_ExtCitation_exists_isPrimitiveRoot_smul_eq_pow_cycloChar_localGaloisToGlobal
+public import Theorems.Thm_groupCohomology_finrank_continuousClasses_eq_finrank_of_isUnit_index_of_forall_apply_eq
+public import Theorems.Thm_Representation_finrank_invariants_linHom_dual_twist_ofChar
+public import Theorems.Thm_Representation_finrank_invariants_dual_of_isUnit_card
+public import Theorems.Thm_ExtCitation_LocalLevel_finrank_invariants_linHom_unitsModPow_of_isGalois_intermediateField
+public import Theorems.Thm_groupCohomology_finrank_continuousEquivariantHom_eq_finrank_invariants_linHom_dualTwist
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_finrank_continuousH1_eq_invariants_add_dualTwist_add_finrank_mul_of_tame_intermediateField
 attribute [-instance] groupCohomology.Kummer.instMulDistribMulActionRootsOfUnity
 attribute [-simp] groupCohomology.Kummer.coe_kummerCocycleRoots groupCohomology.Kummer.mem_powerSubgroup_iff groupCohomology.Kummer.val_smul_units groupCohomology.Kummer.kummerHom_apply groupCohomology.Kummer.coe_smul_rootsOfUnity
@@ -203,7 +207,7 @@ private theorem delta₀_eq (c : tor C p) (a : A) (ha : (QuotientAddGroup.mk a :
   have hdiff : -Quotient.out (c : C) + a ∈ B := by
     rw [← QuotientAddGroup.eq, QuotientAddGroup.out_eq', ha]
   refine ⟨⟨-Quotient.out (c : C) + a, hdiff⟩, Subtype.ext ?_⟩
-  simp [smul_add]
+  simp
 
 private noncomputable def delta : tor C p →ₗ[ZMod p] (B ⧸ pmul B p) :=
   AddMonoidHom.toZModLinearMap p
@@ -254,7 +258,7 @@ private theorem exact_Tq_delta : Function.Exact (Tq (p := p) B) (delta (p := p) 
 
     have hb' : p • ((b : B) : A) = p • Quotient.out (c : C) := by
       have := congrArg (fun z : B => (z : A)) hb
-      simpa using this
+      exact this
     refine ⟨⟨Quotient.out (c : C) - b, mem_tor.mpr ?_⟩, Subtype.ext ?_⟩
     · rw [smul_sub, ← hb', sub_self]
     · show (QuotientAddGroup.mk (Quotient.out (c : C) - (b : A)) : C) = c
@@ -381,7 +385,7 @@ private theorem exists_postComp_eq (f : VA →ₗ[k] VB) (hf : ∀ d, f ∘ₗ P
   refine ⟨⟨(N.linHom PA).averageMap χ, (N.linHom PA).averageMap_invariant χ⟩, Subtype.ext ?_⟩
   show f ∘ₗ (N.linHom PA).averageMap χ = (φ : VN →ₗ[k] VB)
   have hexp : (N.linHom PA).averageMap χ = ⅟(Fintype.card Δ : k) • ∑ d : Δ, (N.linHom PA) d χ := by
-    simp [Representation.averageMap, GroupAlgebra.average, map_sum, LinearMap.sum_apply]
+    simp [Representation.averageMap, GroupAlgebra.average, map_sum]
   have hterm : ∀ d : Δ, f ∘ₗ ((N.linHom PA) d χ) = (φ : VN →ₗ[k] VB) := by
     intro d
     apply LinearMap.ext
@@ -1031,7 +1035,7 @@ theorem solution
     · intro h x hx
       have := hresK g ⟨x, hx⟩
       rw [h] at this
-      simpa using this.symm
+      exact this.symm
     · intro h
       apply AlgEquiv.ext
       intro x
@@ -1136,7 +1140,7 @@ theorem solution
   have hζval : ∀ g : Γ, g (ζ : PadicAlgCl p) = ((ζ ^ (χΓ g : ZMod p).val : (PadicAlgCl p)ˣ) : PadicAlgCl p) := by
     intro g
     have h := congrArg (fun u : (PadicAlgCl p)ˣ => (u : PadicAlgCl p)) (hζ g)
-    first | simpa using h | exact h | (simp at h; exact h)
+    first | exact h | exact h | (simp at h; exact h)
   have hζK_act : ∀ g : Γ, Units.map (resK g : Kw →* Kw) ζK = ζK ^ (χΓ g : ZMod p).val := by
     intro g
     apply Units.ext

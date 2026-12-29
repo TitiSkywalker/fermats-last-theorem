@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_trace_restrict_invariants_eq_inv_card_mul_sum_trace
 set_option autoImplicit false
 
@@ -33,7 +39,7 @@ theorem solution
       exact hproj.map_id w w.2
     rw [hfac, LinearMap.trace_comp_comm', LinearMap.comp_assoc, hid, LinearMap.comp_id]
   rw [key, he, Representation.averageMap, GroupAlgebra.average, map_smul, map_sum]
-  simp only [Representation.asAlgebraHom_of, LinearMap.comp_smul, map_smul, smul_eq_mul, invOf_eq_inv]
+  simp only [Representation.asAlgebraHom_of, LinearMap.comp_smul, map_smul, invOf_eq_inv]
   congr 1
   change (LinearMap.trace K V) (ρ g * ∑ x : ↥I, (ρ.comp I.subtype) x) = _
   rw [Finset.mul_sum, map_sum]

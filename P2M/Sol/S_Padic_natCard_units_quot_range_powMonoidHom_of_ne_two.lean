@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Padic_index_range_powMonoidHom_units_of_ne_two
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Padic_index_range_powMonoidHom_units_of_ne_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Padic_natCard_units_quot_range_powMonoidHom_of_ne_two
 
 open Polynomial

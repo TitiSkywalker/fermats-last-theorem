@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_eq_algebraMap_counit_of_id_eq_convMul_of_pow_eq
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem surjective_of_id_eq_convMul_of_cpow_eq_unit
         refine ⟨Algebra.linearMap R D ∘ₗ counit, ?_⟩
         rw [Nat.sub_zero, hV]
         ext x
-        simp [AlgHom.commutes]
+        simp
     | succ j ih =>
         intro hj
         obtain ⟨W', hW'⟩ := ih (Nat.le_of_succ_le hj)
@@ -100,7 +106,7 @@ theorem solution
   have hV : (Ws50S5.cpow V m).toLinearMap = Algebra.linearMap k X ∘ₗ Coalgebra.counit := by
     rw [Ws50S5.toLinearMap_cpow]
     ext x
-    simpa using hVm x
+    exact hVm x
   have hsurj : Function.Surjective F :=
     Ws50S5.surjective_of_id_eq_convMul_of_cpow_eq_unit F (b : X →ₐ[k] X) (a : X →ₗ[k] X) V hFY m hV hid
 

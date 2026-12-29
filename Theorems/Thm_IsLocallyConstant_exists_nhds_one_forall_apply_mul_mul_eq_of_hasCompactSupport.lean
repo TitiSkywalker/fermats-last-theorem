@@ -1,7 +1,13 @@
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-import P2M.Util
-import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+module
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
+public import P2M.Util
+public import P2M.Sol.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IsLocallyConstant.exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Y : Type*} [Zero Y]

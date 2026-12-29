@@ -1,11 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_forall_mem_principalSeries2_invariant_mem_span
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_forall_mem_principalSeries2_invariant_mem_span
+public import Theorems.Thm_Module_End_exists_dual_ne_zero_forall_apply_eq_mul_of_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_ne_zero_forall_apply_principalSeries2Rep_eq_det_mul_of_ne_top_of_forall_sub_mem
 
 set_option autoImplicit false
@@ -322,7 +325,7 @@ theorem main (c : Fin 2 → ℕ)
   obtain ⟨μ, cτ, hμ0, hμ⟩ := Module.End.exists_dual_ne_zero_forall_apply_eq_mul_of_commute τ hτcomm
   obtain ⟨w₀, hw₀⟩ : ∃ w₀ : W, μ w₀ ≠ 0 := by
     by_contra hall; push Not at hall
-    exact hμ0 (LinearMap.ext fun w => by simpa using hall w)
+    exact hμ0 (LinearMap.ext fun w => hall w)
 
   have hc_eq : ∀ g h : G, τ g = τ h → cτ g = cτ h := by
     intro g h hgh
@@ -365,7 +368,7 @@ theorem main (c : Fin 2 → ℕ)
     obtain ⟨f, hf⟩ := Submodule.Quotient.mk_surjective V q
     apply hw₀
     have := congrArg (fun φ : PS →ₗ[ℂ] ℂ => φ f) h0
-    simp only [LinearMap.comp_apply, LinearMap.zero_apply] at this
+    simp only [LinearMap.zero_apply] at this
     rw [← hq, ← hf]; exact this
   · intro f hf
     show μ (πW (π f)) = 0

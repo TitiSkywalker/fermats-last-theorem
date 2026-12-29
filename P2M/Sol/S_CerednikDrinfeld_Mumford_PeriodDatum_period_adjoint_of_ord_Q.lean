@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_PeriodDatum_period_adjoint_of_ord_Q
 
 set_option autoImplicit false
@@ -18,7 +24,7 @@ theorem solution
     have huv' : Units.map (algebraMap K L).toMonoidHom (Additive.toMul u)
         = Units.map (algebraMap K L).toMonoidHom (Additive.toMul v) := huv
     have hval := congrArg (fun w : Lˣ => (w : L)) huv'
-    simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at hval
+    simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe] at hval
     exact Additive.toMul.injective (Units.ext ((algebraMap K L).injective hval))
   have hQ : P.Q y (heckeKernelMap H ℓ x) = P.Q y' x := by
     have hx := h x

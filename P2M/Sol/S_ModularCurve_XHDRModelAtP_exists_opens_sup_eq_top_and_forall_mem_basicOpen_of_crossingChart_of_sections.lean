@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_exists_opens_sup_eq_top_and_forall_mem_basicOpen_of_crossingChart_of_sections
 
 set_option autoImplicit false
@@ -322,7 +327,7 @@ theorem solution
       · exact key sU' sW' hsW'ι hsU'𝔪 w
   ·
     rintro z ⟨y, -, rfl⟩
-    simpa using y.2
+    exact y.2
   ·
     have h := hW₂mem ⟨y₀, hy₀W⟩ ⟨hyV, hyV'⟩
     rw [Scheme.Opens.ι_apply] at h

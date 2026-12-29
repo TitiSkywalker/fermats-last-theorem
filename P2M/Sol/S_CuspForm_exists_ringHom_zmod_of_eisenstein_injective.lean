@@ -1,10 +1,14 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeProj
-import Theorems.Thm_ModularCurve_heckeProj_surjective
-import Theorems.Thm_ModularCurve_exists_sub_C_mem_eisensteinIdeal
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Ideal.Quotient.Operations
-import P2M.Util
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Theorems.Thm_ModularCurve_heckeProj_surjective
+public import Theorems.Thm_ModularCurve_exists_sub_C_mem_eisensteinIdeal
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_ringHom_zmod_of_eisenstein_injective
 open ModularCurve
 
@@ -18,7 +22,7 @@ private theorem exists_ringHom_zmod (m : ℕ) {T : Type*} [CommRing T] (I : Idea
       Int.castRingHom (ZMod m) a = 0 := by
     intro a ha
     rw [RingHom.mem_ker, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem] at ha
-    simpa using (ZMod.intCast_zmod_eq_zero_iff_dvd a m).mpr (hdvd a ha)
+    exact (ZMod.intCast_zmod_eq_zero_iff_dvd a m).mpr (hdvd a ha)
   set χ : T →+* ZMod m :=
     ((Ideal.Quotient.lift _ (Int.castRingHom (ZMod m)) hker).comp
       (RingHom.quotientKerEquivOfSurjective hsurj).symm.toRingHom).comp

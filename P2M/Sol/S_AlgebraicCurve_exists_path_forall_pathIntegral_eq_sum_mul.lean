@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_forall_ordDifferential_nonneg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_path_forall_pathIntegral_eq_sum_mul
 
 open scoped Manifold ContDiff Topology
@@ -76,7 +81,7 @@ theorem isPrimitiveAlong_const_refl {θ : Ω[F⁄ℂ]} {P : Place ℂ F} {g : un
   obtain ⟨Φ, hΦ, -⟩ := hg t₀
   refine ⟨fun z => Φ z - Φ (extChartAt 𝓘(ℂ, ℂ) P P) + c, ?_, ?_⟩
   · filter_upwards [hΦ] with z hz
-    simpa using (hz.sub_const (Φ (extChartAt 𝓘(ℂ, ℂ) P P))).add_const c
+    exact (hz.sub_const (Φ (extChartAt 𝓘(ℂ, ℂ) P P))).add_const c
   · exact Filter.Eventually.of_forall fun t => by simp
 
 theorem pathIntegral_refl {θ : Ω[F⁄ℂ]} {P : Place ℂ F} (h : ∃ g, IsPrimitiveAlong θ (Path.refl P) g) :
@@ -225,7 +230,7 @@ theorem isPreconnected_ball_diff_center (c : ℂ) (r : ℝ) :
   have himage : (fun q : ℝ × ℂ => c + (q.1 : ℂ) * q.2) '' ((Ioo (0 : ℝ) r) ×ˢ Metric.sphere 0 1) =
       Metric.ball c r \ {c} := by
     ext z
-    simp only [mem_image, mem_prod, mem_Ioo, mem_sphere_iff_norm, sub_zero, mem_diff,
+    simp only [mem_image, mem_prod, mem_sphere_iff_norm, sub_zero, mem_diff,
       Metric.mem_ball, mem_singleton_iff, Prod.exists]
     constructor
     · rintro ⟨ρ, u, ⟨⟨hρ0, hρr⟩, hu⟩, rfl⟩
@@ -270,7 +275,7 @@ theorem exists_open_puncture_preconnected (t : X) {W : Set X} (hW : W ∈ 𝓝 t
     exact (hball hz).2.1
   · have heq : e.symm '' Metric.ball (e t) r \ {t} = e.symm '' (Metric.ball (e t) r \ {e t}) := by
       ext x
-      simp only [mem_diff, mem_image, mem_singleton_iff]
+      simp only [mem_diff, mem_singleton_iff]
       constructor
       · rintro ⟨⟨z, hz, rfl⟩, hx⟩
         refine ⟨z, ⟨hz, fun h => hx ?_⟩, rfl⟩
@@ -451,7 +456,7 @@ theorem pathIntegral_npowLoop {P : Place ℂ F} {Z : Path P P} (h : ∀ t, Z t �
     pathIntegral θ (npowLoop Z n) = n * pathIntegral θ Z := by
   induction n with
   | zero =>
-    simp only [npowLoop, Nat.cast_zero, zero_mul]
+    simp only [Nat.cast_zero, zero_mul]
     exact pathIntegral_refl (hP _ (avoid_npowLoop h 0))
   | succ n ih =>
     simp only [npowLoop]
@@ -462,7 +467,7 @@ theorem pathIntegral_npowLoop {P : Place ℂ F} {Z : Path P P} (h : ∀ t, Z t �
 theorem pathIntegral_zpowLoop {P : Place ℂ F} {Z : Path P P} (h : ∀ t, Z t ∉ T) (n : ℤ) :
     pathIntegral θ (zpowLoop Z n) = n * pathIntegral θ Z := by
   rcases n with (n | n)
-  · simp only [zpowLoop, Int.ofNat_eq_natCast, Int.cast_natCast]
+  · simp only [Int.ofNat_eq_natCast, Int.cast_natCast]
     exact pathIntegral_npowLoop hP h n
   · simp only [zpowLoop]
     rw [pathIntegral_symm (hP _ (avoid_npowLoop h (n + 1))), pathIntegral_npowLoop hP h (n + 1),
@@ -536,9 +541,9 @@ theorem solution
   intro s
   induction s using Finset.induction_on with
   | empty =>
-    refine ⟨Path.refl Q₀, fun t => by simpa using hTset.2 hQ₀, fun θ hθ => ?_⟩
+    refine ⟨Path.refl Q₀, fun t => hTset.2 hQ₀, fun θ hθ => ?_⟩
     rw [Finset.sum_empty]
-    exact pathIntegral_refl (hprim θ hθ _ fun t => by simpa using hTset.2 hQ₀)
+    exact pathIntegral_refl (hprim θ hθ _ fun t => hTset.2 hQ₀)
   | insert k s hk ih =>
     obtain ⟨α, hα, hαi⟩ := ih
     refine ⟨α.trans ((c k).trans ((zpowLoop (Z k) (m k)).trans (c k).symm)), ?_, fun θ hθ => ?_⟩

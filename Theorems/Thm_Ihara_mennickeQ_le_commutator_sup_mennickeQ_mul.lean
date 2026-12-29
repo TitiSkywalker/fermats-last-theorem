@@ -1,6 +1,12 @@
-import Definitions.Def_IharaMennickeCarrier
-import P2M.Util
-import P2M.Sol.S_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import P2M.Util
+public import P2M.Sol.S_Ihara_mennickeQ_le_commutator_sup_mennickeQ_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 theorem Ihara.mennickeQ_le_commutator_sup_mennickeQ_mul (q : ℕ) [NeZero q] (m' m'' : ℕ) [NeZero m']

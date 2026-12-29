@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem torLES_torMap_comp_torDelta_eq_zero (S : ShortComplex (ModuleCat.{u} R))
     (hS : S.ShortExact) (n : ℕ) :
     ((Tor (ModuleCat.{u} R) (n + 1)).map S.g).app Y ≫ torLES_torDelta P S hS n = 0 := by
   have hz := (torLES_resolutionTensorSES_shortExact S hS P).comp_δ (n + 1) n (by simp)
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
+  simp only [torLES_resolutionTensorSES_X₂,
     torLES_resolutionTensorSES_X₃] at hz
   dsimp only [torLES_torDelta]
   rw [torLES_torMap_app_eq P S.g (n + 1)]
@@ -84,8 +90,7 @@ theorem torLES_torDelta_comp_eq_zero (S : ShortComplex (ModuleCat.{u} R))
     (hS : S.ShortExact) (n : ℕ) :
     torLES_torDelta P S hS n ≫ ((Tor (ModuleCat.{u} R) n).map S.f).app Y = 0 := by
   have hz := (torLES_resolutionTensorSES_shortExact S hS P).δ_comp (n + 1) n (by simp)
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
-    torLES_resolutionTensorSES_X₃] at hz
+  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂] at hz
   dsimp only [torLES_torDelta]
   rw [torLES_torMap_app_eq P S.f n]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -242,7 +247,7 @@ theorem tor1_isZero_of_rTensor_injective
     (ModuleCat.ofHom (LinearMap.range e).mkQ)
     (by
       have hz : (LinearMap.range e).mkQ ∘ₗ e = 0 := LinearMap.ext fun a => by
-        simpa [Submodule.Quotient.mk_eq_zero] using LinearMap.mem_range_self e a
+        simpa using LinearMap.mem_range_self e a
       rw [← ModuleCat.ofHom_comp, hz]
       rfl) with hS₀def
   have hS : S₀.ShortExact := by

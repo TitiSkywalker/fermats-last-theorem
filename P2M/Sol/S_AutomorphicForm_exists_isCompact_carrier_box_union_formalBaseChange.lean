@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_AdelicLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isCompact_carrier_box_union_formalBaseChange
 
 set_option autoImplicit false
@@ -22,7 +27,7 @@ private theorem continuous_satakePow (n : ℕ) : Continuous fun p : ℂ × ℂ =
       Continuous (fun p : ℂ × ℂ => satakePow (n + 1) p.1 p.2) from (h n).1
   intro n
   induction n with
-  | zero => exact ⟨by simpa using continuous_const, by simpa using continuous_fst⟩
+  | zero => exact ⟨continuous_const, continuous_fst⟩
   | succ n ih =>
     refine ⟨ih.2, ?_⟩
     have : (fun p : ℂ × ℂ => satakePow (n + 1 + 1) p.1 p.2) =
@@ -84,19 +89,19 @@ private theorem isCompact_box (S : Finset ι) (c : ι → ℂ) (R : ι → ℝ) 
   have hT : ∀ w, IsCompact (T w) := by
     intro w
     by_cases hw : w ∈ S
-    · simp only [T, hw, if_true]; exact isCompact_singleton
-    · simp only [T, hw, if_false]
+    · simp only [T, hw]; exact isCompact_singleton
+    · simp only [T, hw]
       exact (isCompact_closedBall _ _).prod isCompact_singleton
   have hsub : box S c R ⊆ Set.pi Set.univ T := by
     intro x hx w _
     by_cases hw : w ∈ S
-    · simp only [T, hw, if_true, Set.mem_singleton_iff]; exact hx.1 w hw
-    · simp only [T, hw, if_false, Set.mem_prod, Metric.mem_closedBall, dist_zero_right, Set.mem_singleton_iff]
+    · simp only [T, hw, if_true]; exact hx.1 w hw
+    · simp only [T, hw, if_false, Set.mem_prod, Metric.mem_closedBall, dist_zero_right]
       exact ⟨(hx.2 w hw).2.1, (hx.2 w hw).1⟩
   have heq : box S c R = ({x | ∀ w ∈ S, x w = 0} ∩ {x | ∀ w ∉ S, (x w).2 = c w ∧ ‖(x w).1‖ ≤ R w}) ∩
       {x | ∀ w ∉ S, conj (x w).1 = conj (c w) / ((‖c w‖ : ℝ) : ℂ) * (x w).1} := by
     ext x
-    simp only [box, Set.mem_setOf_eq, Set.mem_inter_iff]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff]
     constructor
     · rintro ⟨h1, h2⟩
       refine ⟨⟨h1, fun w hw => ⟨(h2 w hw).1, (h2 w hw).2.1⟩⟩, fun w hw => ?_⟩
@@ -111,7 +116,7 @@ private theorem isCompact_box (S : Finset ι) (c : ι → ℂ) (R : ι → ℝ) 
   have hc2 : IsClosed {x : ι → ℂ × ℂ | ∀ w ∉ S, (x w).2 = c w ∧ ‖(x w).1‖ ≤ R w} := by
     have : {x : ι → ℂ × ℂ | ∀ w ∉ S, (x w).2 = c w ∧ ‖(x w).1‖ ≤ R w} =
         ⋂ w ∈ ((↑S : Set ι)ᶜ), ({x : ι → ℂ × ℂ | (x w).2 = c w} ∩ {x | ‖(x w).1‖ ≤ R w}) := by
-      ext x; simp [Set.mem_compl_iff]
+      ext x; simp
     rw [this]
     refine isClosed_biInter fun w _ => IsClosed.inter ?_ ?_
     · exact isClosed_eq (continuous_snd.comp (continuous_apply w)) continuous_const
@@ -119,7 +124,7 @@ private theorem isCompact_box (S : Finset ι) (c : ι → ℂ) (R : ι → ℝ) 
   have hc3 : IsClosed {x : ι → ℂ × ℂ | ∀ w ∉ S, conj (x w).1 = conj (c w) / ((‖c w‖ : ℝ) : ℂ) * (x w).1} := by
     have : {x : ι → ℂ × ℂ | ∀ w ∉ S, conj (x w).1 = conj (c w) / ((‖c w‖ : ℝ) : ℂ) * (x w).1} =
         ⋂ w ∈ ((↑S : Set ι)ᶜ), {x : ι → ℂ × ℂ | conj (x w).1 = conj (c w) / ((‖c w‖ : ℝ) : ℂ) * (x w).1} := by
-      ext x; simp [Set.mem_compl_iff]
+      ext x; simp
     rw [this]
     refine isClosed_biInter fun w _ => ?_
     exact isClosed_eq ((Complex.continuous_conj.comp (continuous_fst.comp (continuous_apply w))))

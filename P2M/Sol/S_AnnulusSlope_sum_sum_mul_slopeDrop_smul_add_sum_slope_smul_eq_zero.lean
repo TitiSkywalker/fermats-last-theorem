@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AnnulusSlope_sum_sum_mul_slopeDrop_smul_add_sum_slope_smul_eq_zero
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem sum_mul_drop_eq (g : ℕ → ℤ) (e : ℕ) (he : 1 ≤ e) :
   | base => simp [slope]
   | succ n hn ih =>
       rw [Finset.sum_Ico_succ_top hn, ih]
-      simp only [drop, slope, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
+      simp only [drop, slope, Nat.add_sub_cancel, Nat.cast_add]
       ring
 
 theorem lattice_identity {S : Type*} [Fintype S] {M : Type*} [AddCommGroup M]

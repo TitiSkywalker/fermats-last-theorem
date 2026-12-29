@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_surjective_appTop_and_forall_away_of_isPullback_of_forall_surjective_appTop_away
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem surj_appTop_of_isPullback_away
     have := hg
     rw [hSpec, ← hιε] at this
 
-    refine IsPullback.of_iso this (Iso.refl _) (Iso.refl _) ιε (Iso.refl _) (by simp) (by simp) (by simp) (by simp [hιε])
+    refine IsPullback.of_iso this (Iso.refl _) (Iso.refl _) ιε (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
   let P₀ := pullback f (Spec.map (CommRingCat.ofHom (algebraMap S L)))
   let θ : A' ≅ P₀ := hsq.isoPullback
   have hθ : θ.hom ≫ pullback.snd _ _ = f' ≫ ιε.hom := hsq.isoPullback_hom_snd

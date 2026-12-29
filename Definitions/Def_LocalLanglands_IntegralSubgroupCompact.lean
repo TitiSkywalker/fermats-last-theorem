@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_LocalLanglands_LocalHeckeInstance
+module
+public import Mathlib
+public import Definitions.Def_LocalLanglands_LocalHeckeInstance
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +33,7 @@ theorem isCompact_coe_integralSubgroup (R : Type*) [CommRing R] [TopologicalSpac
   have hr : IsCompact
       (Set.range ⇑(Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K))) :=
     isCompact_range hmapcont
-  simpa [LocalGL2.integralSubgroup, MonoidHom.coe_range] using hr
+  simpa [LocalGL2.integralSubgroup] using hr
 
 theorem isCompact_coe_integralSubgroup_padic (p : ℕ) [Fact p.Prime] :
     IsCompact ((LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] : Set (GL (Fin 2) ℚ_[p]))) :=

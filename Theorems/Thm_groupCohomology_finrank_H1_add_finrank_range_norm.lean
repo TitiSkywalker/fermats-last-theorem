@@ -1,11 +1,17 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
-import Mathlib.RepresentationTheory.Invariants
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
-import Mathlib.Data.ZMod.Basic
-import P2M.Util
-import P2M.Sol.S_groupCohomology_finrank_H1_add_finrank_range_norm
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Data.ZMod.Basic
+public import P2M.Util
+public import P2M.Sol.S_groupCohomology_finrank_H1_add_finrank_range_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 

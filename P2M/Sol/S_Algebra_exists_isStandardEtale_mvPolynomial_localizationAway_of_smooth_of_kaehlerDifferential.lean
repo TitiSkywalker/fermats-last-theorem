@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_isStandardEtale_mvPolynomial_localizationAway_of_smooth_of_kaehlerDifferential
 
 set_option autoImplicit false
@@ -34,7 +40,7 @@ theorem exists_smul_mem_of_mk_mem {M : Type} [AddCommGroup M] [Module S M] (𝔭
   obtain ⟨c, hc⟩ := hms
   have hcx : ((c : S) * (s : S)) • x = (c : S) • m := by
     have := hc
-    simp only [one_smul, Submonoid.smul_def, smul_smul] at this
+    simp only [one_smul, smul_smul] at this
     exact this
   exact ⟨(c : S) * (s : S), ‹𝔭.IsPrime›.mul_notMem c.2 s.2, by rw [hcx]; exact N.smul_mem _ hm⟩
 

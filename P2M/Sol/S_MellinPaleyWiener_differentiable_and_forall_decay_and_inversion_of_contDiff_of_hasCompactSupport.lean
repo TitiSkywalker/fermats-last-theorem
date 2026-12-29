@@ -1,6 +1,10 @@
-import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MellinPaleyWiener_differentiable_and_forall_decay_and_inversion_of_contDiff_of_hasCompactSupport
 
 set_option autoImplicit false

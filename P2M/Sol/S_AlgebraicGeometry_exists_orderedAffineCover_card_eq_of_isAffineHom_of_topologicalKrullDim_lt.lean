@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_orderedAffineCover_card_eq_of_isAffineHom_of_topologicalKrullDim_lt
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem eq_empty_of_topologicalKrullDim_lt_zero {B : Set V}
   have : Nonempty (IrreducibleCloseds B) :=
     ⟨⟨closure {⟨b, hb⟩}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
   have h0 : (0 : WithBot ℕ∞) ≤ topologicalKrullDim B := krullDim_nonneg
-  exact (lt_irrefl _) (h0.trans_lt (by simpa using h))
+  exact (lt_irrefl _) (h0.trans_lt (h))
 
 def liftIC {B : Set V} (t : Set V) (htB : t ⊆ B) (ht : IsIrreducible t) (htc : IsClosed t) :
     IrreducibleCloseds B where
@@ -78,7 +84,7 @@ theorem topologicalKrullDim_inter_lt {B Z : Set V} (S : Finset (Set V))
     rw [← heq] at hvT
     exact hcl hvT
   have hlen := LTSeries.length_le_krullDim (l'.snoc T hlast)
-  simp only [RelSeries.snoc_length, LTSeries.map_length, l'] at hlen
+  simp only [LTSeries.map_length, l'] at hlen
   have h := hlen.trans_lt hdim
   have h' : l.length + 1 < n + 1 := by exact_mod_cast h
   omega
@@ -177,8 +183,8 @@ theorem main [Infinite k] [NoetherianSpace X] (n : ℕ) :
     have havoid : ∀ t ∈ S, ¬ t ⊆ Z := fun t ht h =>
       (mem_hyp_iff φ cl _).mp (h (hpt ⟨t, ht⟩)) (hcl ⟨t, ht⟩)
     have hdim' : topologicalKrullDim ↥(B ∩ Z) < n :=
-      P2mCoverTop.topologicalKrullDim_inter_lt S hSc hSi (by simpa using hSB) hZ havoid n
-        (by simpa using hdim)
+      P2mCoverTop.topologicalKrullDim_inter_lt S hSc hSi (hSB) hZ havoid n
+        (hdim)
     obtain ⟨c', hc'⟩ := ih (B ∩ Z) (hB.inter hZ) hdim'
     refine ⟨Fin.snoc c' cl, ?_⟩
     rw [Set.eq_empty_iff_forall_notMem] at hc' ⊢

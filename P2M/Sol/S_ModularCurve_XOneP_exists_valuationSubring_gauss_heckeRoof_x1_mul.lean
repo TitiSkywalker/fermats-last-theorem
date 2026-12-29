@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X1HeckeOperator
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_X1HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_valuationSubring_gauss_heckeRoof_x1_mul
 
 set_option autoImplicit false
@@ -117,7 +123,7 @@ theorem exists_eq_C_pow_mul {ϖ : A} (hϖ : Irreducible ϖ) {z : PowerSeries A} 
     obtain ⟨k, hk⟩ : ∃ k, PowerSeries.coeff k z ≠ 0 := by
       by_contra hall
       push Not at hall
-      exact hz (PowerSeries.ext (by simpa using hall))
+      exact hz (PowerSeries.ext (hall))
     obtain ⟨m, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hk hϖ
     refine ⟨m, k, fun hd => ?_⟩
     rw [hu] at hd

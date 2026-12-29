@@ -1,36 +1,28 @@
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_psiLocal_selfDualHaarAt_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_comp_mul_left
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+module
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_psiLocal_selfDualHaarAt_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_comp_mul_left
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_isSchwartzBruhat_and_tateFourier_shellKernels_of_conductor_le
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 
@@ -54,7 +46,7 @@ theorem level_zero :
   have hk : ∃ k : ℤ, ∀ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp k → psiLocal ℚ p x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p (psiLocal ℚ p) hk
     (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -256,7 +248,7 @@ theorem isOpen_valued_sub_le (x a₀ : p.adicCompletion ℚ) (ha₀ : a₀ ≠ 0
     IsOpen {y : p.adicCompletion ℚ | Valued.v (y - x) ≤ Valued.v a₀} := by
   have h : {y : p.adicCompletion ℚ | Valued.v (y - x) ≤ Valued.v a₀} =
       (fun y => y - x) ⁻¹' {z : p.adicCompletion ℚ | Valued.v.restrict z ≤ Valued.v.restrict a₀} := by
-    ext y; simp [Valuation.restrict_le_iff]
+    ext y; simp
   rw [h]
   refine IsOpen.preimage (continuous_sub_right x) (Valued.isOpen_closedBall _ ?_)
   have hpos : 0 < Valued.v.restrict a₀ :=
@@ -321,7 +313,7 @@ variable {p}
 theorem modulus_eq_one_of_valued_eq_one (t : (p.adicCompletion ℚ)ˣ) (ht : Valued.v (t : p.adicCompletion ℚ) = 1) :
     modulus (t : p.adicCompletion ℚ) = 1 := by
   have h := (LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p).2.2.2.1
-    0 t (by simpa using ht)
+    0 t (ht)
   simp only [neg_zero, zpow_zero] at h
   exact_mod_cast h
 
@@ -426,7 +418,7 @@ theorem solution
     have h1 : θ₀ u = 1 := hcθ u (LanglandsTunnell.TateLocal.higherUnitsAt_antitone ℚ p hbkp hu)
     have h2 : χ u = 1 := hkp.1 u hu
     have h3 : ξ u = 1 := hξB.1 u (LanglandsTunnell.TateLocal.higherUnitsAt_antitone ℚ p hBk.le hu)
-    simp [MonoidHom.mul_apply, MonoidHom.pow_apply, MonoidHom.inv_apply, h1, h2, h3]
+    simp [MonoidHom.pow_apply, MonoidHom.inv_apply, h1, h2, h3]
 
   set m : ℕ := max f 1 with hmdef
   have hm1 : 1 ≤ m := le_max_right _ _
@@ -493,7 +485,7 @@ theorem solution
     have hy0 : y ≠ 0 := ne_zero_of_valued_eq_exp hvy
     have hvu : Valued.v u ≤ WithZero.exp (kp : ℤ) := by
       by_contra h
-      exact hu (tateFourier_shellFn_eq_zero _ 1 0 hkp1 hθ u (by simpa using h))
+      exact hu (tateFourier_shellFn_eq_zero _ 1 0 hkp1 hθ u (h))
     have hvyi : Valued.v y⁻¹ = WithZero.exp (-(((2 * kp : ℕ)) : ℤ)) := by rw [map_inv₀, hvy, WithZero.exp_neg]
     refine ⟨hy0, ?_, ?_⟩
     · rw [hvyi, WithZero.exp_le_exp]; push_cast; omega

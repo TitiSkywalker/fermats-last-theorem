@@ -1,9 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.RingTheory.LaurentSeries
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.RingTheory.LaurentSeries
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_qExpansion_eq_of_levelOne
 
 open UpperHalfPlane
@@ -13,7 +18,7 @@ namespace SolRESTRAux
 
 private theorem gamma0_one_eq_top : CongruenceSubgroup.Gamma0 1 = ⊤ := by
   ext A
-  simp [CongruenceSubgroup.Gamma0_mem, eq_iff_true_of_subsingleton]
+  simp [eq_iff_true_of_subsingleton]
 
 private theorem gamma0_one_coe :
     ((CongruenceSubgroup.Gamma0 1 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_span_map_ringEquiv_pi_iff_of_span_eq_setOf_mul_eq_mul_map_sigmaTensor
 
 set_option autoImplicit false
@@ -196,7 +202,7 @@ theorem lspan (δ : Matrix (Fin 2) (Fin 2) (EK K L))
         (Z.map (sigmaTensor K L (InfiniteAdeleRing K) σ)).map (φ w) = (Z.map (φ w)).map (sigmaTensor K L w.Completion σ) :=
       fun w Z => by
         ext i j
-        simp only [Matrix.map_apply, φ, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
+        simp only [Matrix.map_apply, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
           RingEquiv.coe_toRingHom, Pi.evalRingHom_apply]
         exact Ξ_sigmaTensor K L σ Ξ hΞt _ w
     have eL : ∀ w, (X.map Ξ.symm * δ).map (φ w) =
@@ -267,5 +273,4 @@ theorem solution
           ∀ w : InfinitePlace K,
             X.map (Pi.evalRingHom (fun w : InfinitePlace K => L ⊗[K] w.Completion) w) ∈
               Submodule.span ℝ {Y : Matrix (Fin 2) (Fin 2) (L ⊗[K] w.Completion) |
-                Y * δw w = δw w * Y.map (AutomorphicForm.sigmaTensor K L w.Completion σ)} := by
-  exact P2mXiSpan.lspan K L σ Ξ hΞt hΞr δ δw hδw e₂ hL
+                Y * δw w = δw w * Y.map (AutomorphicForm.sigmaTensor K L w.Completion σ)} := P2mXiSpan.lspan K L σ Ξ hΞt hΞr δ δw hδw e₂ hL

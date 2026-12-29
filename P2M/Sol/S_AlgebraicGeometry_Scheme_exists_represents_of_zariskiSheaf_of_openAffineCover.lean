@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover
 
 set_option autoImplicit false
@@ -48,7 +53,7 @@ noncomputable def ofPts (g : Pts G e A) : F A :=
     (by rw [e.overTotal_homEquiv_fst]; exact g.2))
 
 lemma ofPts_toPts (s : F A) : ofPts G e F ev A (toPts G e F ev A s) = s := by
-  simp only [ofPts, toPts, Equiv.symm_apply_eq]
+  simp only [ofPts, Equiv.symm_apply_eq]
   exact (Functor.OverTotal.toFibre_congr _ (e.homEquiv.apply_symm_apply _) _ rfl).trans
     (Functor.OverTotal.toFibre_ofFibre _ _)
 

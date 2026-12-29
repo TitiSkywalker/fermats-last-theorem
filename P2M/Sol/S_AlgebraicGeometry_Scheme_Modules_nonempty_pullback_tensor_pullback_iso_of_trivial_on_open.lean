@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_PresheafOfModules_PullbackMonoidal
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_PresheafOfModules_PullbackMonoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_tensor_pullback_iso_of_trivial_on_open
 
 universe u

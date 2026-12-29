@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_V_powerSeries
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
-import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
-import Theorems.Thm_Ideal_comap_map_adicCompletion_eq_of_isNoetherianRing
-import Theorems.Thm_Ideal_height_eq_one_of_ne_bot_of_not_isMaximal_of_ringKrullDim_le_two
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_quotient_span_V_powerSeries
+public import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_ringKrullDim_le_two
+public import Theorems.Thm_IsLocalRing_ringKrullDim_adicCompletion_maximalIdeal_eq
+public import Theorems.Thm_Ideal_comap_map_adicCompletion_eq_of_isNoetherianRing
+public import Theorems.Thm_Ideal_height_eq_one_of_ne_bot_of_not_isMaximal_of_ringKrullDim_le_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_mul_eq_pow_mul_and_isPrime_span_pair_and_height_eq_one_of_ringEquiv_adicCompletion_uvCrossingModel
 
 set_option autoImplicit false
@@ -106,7 +111,7 @@ end Model
 theorem three_le_ringKrullDim_of_chain {R : Type*} [CommRing R] (p₀ p₁ p₂ p₃ : PrimeSpectrum R)
     (h₀₁ : p₀ < p₁) (h₁₂ : p₁ < p₂) (h₂₃ : p₂ < p₃) : (3 : WithBot ℕ∞) ≤ ringKrullDim R := by
   let s : LTSeries (PrimeSpectrum R) :=
-    (((RelSeries.singleton _ p₀).snoc p₁ (by simpa using h₀₁)).snoc p₂ (by simpa using h₁₂)).snoc p₃
+    (((RelSeries.singleton _ p₀).snoc p₁ (h₀₁)).snoc p₂ (by simpa using h₁₂)).snoc p₃
       (by simpa using h₂₃)
   have hs : s.length = 3 := by simp [s]
   have := Order.LTSeries.length_le_krullDim s

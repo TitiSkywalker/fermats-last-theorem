@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_LogMahlerMeasure
-import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
-import Theorems.Thm_MvPolynomial_log_norm_coeff_le_logMahlerMeasure_add
-import Theorems.Thm_Pencil_norm_minor_le_two_mul_sup_minor_row
-import Theorems.Thm_MvPolynomial_ae_restrict_torusBox_eval_circleMap_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_LogMahlerMeasure
+public import Theorems.Thm_MvPolynomial_integrableOn_log_norm_eval_circleMap
+public import Theorems.Thm_MvPolynomial_log_norm_coeff_le_logMahlerMeasure_add
+public import Theorems.Thm_Pencil_norm_minor_le_two_mul_sup_minor_row
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Pencil_exists_rootOfUnity_torus_covector_ne_zero_sum_log_ge
 
 open MeasureTheory Real
@@ -24,9 +28,8 @@ theorem eval_linForm (c z : Fin r → ℂ) : MvPolynomial.eval z (linForm c) = �
 theorem coeff_linForm_single (c : Fin r → ℂ) (l : Fin r) :
     MvPolynomial.coeff (Finsupp.single l 1) (linForm c) = c l := by
   classical
-  simp only [linForm, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X',
-    Finsupp.single_left_inj (one_ne_zero : (1 : ℕ) ≠ 0), mul_ite, mul_one, mul_zero]
-  simp [Finset.sum_ite_eq']
+  simp only [linForm, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, Finsupp.single_left_inj (one_ne_zero : (1 : ℕ) ≠ 0), mul_ite, mul_one, mul_zero]
+  simp
 
 theorem degreeOf_linForm_le (c : Fin r → ℂ) (i : Fin r) :
     MvPolynomial.degreeOf i (linForm c) ≤ if c i = 0 then 0 else 1 := by
@@ -211,7 +214,7 @@ theorem solution {r : ℕ} (v : Fin r → ℂ) {i₀ : Fin r}
   ·
     intro t ht
     have hU' := Set.mem_iInter₂.mp hθS.1.1 t ht
-    simp only [g, P, Pencil.eval_linForm, c] at hU'
+    simp only [g, P, Pencil.eval_linForm] at hU'
     exact hU'
   · have hfθ : f (fun j ↦ 2 * π * (q j : ℝ)) = ∑ t ∈ T, (n t : ℝ) *
         Real.log ‖∑ j, circleMap 0 1 (2 * π * (q j : ℝ)) * (v i₀ * w t j - v j * w t i₀)‖ := by

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_twistedCentralizer_mul_rpow_abs_algebraNorm_det_lt_top_and_tendsto_nhdsGT_one_of_map_coe_eq_smul_withDensity_gram
 
 set_option autoImplicit false
@@ -379,7 +385,7 @@ theorem solution
       rw [Measure.map_apply hcoe_m hZm]
       convert measure_empty (μ := τa)
       ext t
-      simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, hw_def,
+      simp only [Set.mem_preimage, Set.mem_empty_iff_false, iff_false, hw_def,
         abs_eq_zero]
       have hu : IsUnit (Matrix.det ((t : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) :
           Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K))) :=

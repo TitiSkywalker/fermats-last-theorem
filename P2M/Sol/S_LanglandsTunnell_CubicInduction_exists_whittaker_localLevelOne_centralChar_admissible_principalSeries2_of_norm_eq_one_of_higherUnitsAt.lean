@@ -1,19 +1,17 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_span_range_translate_of_mem_principalSeries2_of_ne_zero_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_forall_mem_principalSeries2_invariant_mem_span
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_ne_zero_forall_localLevelOne_mul_eq_of_higherUnitsAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_apply_diagZ_mul_le_of_stabilised_jacquetIntegral_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_linearMap_stabilised_jacquetIntegral_principalSeries2
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_span_range_translate_of_mem_principalSeries2_of_ne_zero_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_principalSeries2_ne_zero_forall_localLevelOne_mul_eq_of_higherUnitsAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_norm_apply_diagZ_mul_le_of_stabilised_jacquetIntegral_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_linearMap_stabilised_jacquetIntegral_principalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_whittaker_localLevelOne_centralChar_admissible_principalSeries2_of_norm_eq_one_of_higherUnitsAt
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension
 attribute [-instance] NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension
@@ -40,21 +38,21 @@ theorem scalar_comm (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicComple
   simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    simp [Matrix.GeneralLinearGroup.scalar, Fin.sum_univ_two, mul_comm]
 
 theorem diagonal2_eq_scalar (z : (p.adicCompletion ℚ)ˣ) :
     diagonal2 p ![z, z] = Matrix.GeneralLinearGroup.scalar (Fin 2) z := by
   refine Units.ext ?_
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagonal2, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [diagonal2, Matrix.GeneralLinearGroup.scalar]
 
 theorem torusChar2_scalar (θ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (z : (p.adicCompletion ℚ)ˣ) :
     torusChar2 p θ ![z, z] = ((θ 0 z * θ 1 z : ℂˣ) : ℂ) := by
-  simp [torusChar2, Fin.prod_univ_two]
+  simp [torusChar2]
 
 theorem halfModulus2_scalar (z : (p.adicCompletion ℚ)ˣ) : halfModulus2 p ![z, z] = 1 := by
   have hz : ‖(z : p.adicCompletion ℚ)‖ ≠ 0 := norm_ne_zero_iff.2 z.ne_zero
-  simp [halfModulus2, div_self hz]
+  simp [halfModulus2]
 
 end WsE.LLW
 
@@ -100,7 +98,7 @@ theorem solution
   haveI : ν.IsAddHaarMeasure := Measure.isAddHaarMeasure_addHaarMeasure _
 
   let w₀ : GL (Fin 2) (p.adicCompletion ℚ) := Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : p.adicCompletion ℚ), 1; 1, 0]
-    (by simp [Matrix.det_fin_two_of])
+    (by simp)
   have hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; 1, 0] := rfl
   have hψ'k : ∃ k : ℤ, ∀ y : p.adicCompletion ℚ, Valued.v y ≤ WithZero.exp k →
       (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ y = 1 := by
@@ -108,7 +106,7 @@ theorem solution
     rw [AddChar.inv_apply]
     apply LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers
     rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_neg]
-    simpa using hy
+    exact hy
   have hψ'1 : (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ ≠ 1 := by
     rw [Ne, inv_eq_one]; exact LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p
   have hψinv : ∀ x : p.adicCompletion ℚ, ((NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x)⁻¹ =

@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_TWLevelHeckeModule
-import P2M.Util
-import P2M.Sol.S_CuspForm_TWLevel_exists_mem_HR_piQ_eq_and_card_Delta_and_relIndex_HQ_HR
+module
+public import Definitions.Def_CuspForm_TWLevelHeckeModule
+public import P2M.Sol.S_CuspForm_TWLevel_exists_mem_HR_piQ_eq_and_card_Delta_and_relIndex_HQ_HR
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

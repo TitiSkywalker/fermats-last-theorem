@@ -1,15 +1,21 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
-import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
-import Mathlib.NumberTheory.Modular
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.Normed.Group.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Data.Int.GCD
-import Mathlib.RingTheory.Int.Basic
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform
+public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+public import Mathlib.NumberTheory.Modular
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Data.Int.GCD
+public import Mathlib.RingTheory.Int.Basic
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_isBoundedAtImInfty_eisensteinTwoSlash_slash
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +31,7 @@ lemma summable_majorant :
       (by rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
           exact Real.exp_lt_one_iff.mpr (neg_neg_iff_pos.mpr (by positivity))))
   intro n
-  simp only [norm_mul, Real.norm_eq_abs, Nat.abs_cast, norm_pow]
+  simp only [norm_mul, Real.norm_eq_abs, Nat.abs_cast]
   gcongr
   exact_mod_cast (ArithmeticFunction.sigma_le_pow_succ 1 n).trans_eq (by norm_num)
 
@@ -44,7 +50,7 @@ lemma isBoundedAtImInfty_E2 : UpperHalfPlane.IsBoundedAtImInfty EisensteinSeries
       = Real.exp (-(2 * π) * z.im) := by
     rw [Complex.norm_exp]
     congr 1
-    simp [Complex.mul_re, Complex.mul_im]
+    simp [Complex.mul_im]
   have hq : ‖Complex.exp (2 * (π : ℂ) * Complex.I * (z : ℂ))‖ ≤ Real.exp (-(2 * π)) := by
     rw [hqnorm]
     apply Real.exp_le_exp.mpr
@@ -120,7 +126,7 @@ lemma exists_row_zero (p : ℕ) (hp : p ≠ 0) (γ : SL(2, ℤ)) :
     intro N
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two,
       ModularForm.val_heckeDiagMatrix hp, Matrix.SpecialLinearGroup.mapGL_coe_matrix,
-      Matrix.map_apply, algebraMap_int_eq, Int.coe_castRingHom, Matrix.vecMul, dotProduct]
+      Matrix.map_apply, algebraMap_int_eq, Matrix.vecMul, dotProduct]
   rcases eq_or_ne (γ 1 0) 0 with hc | hc
   · refine ⟨1, ?_⟩
     rw [hentry 1]
@@ -128,11 +134,10 @@ lemma exists_row_zero (p : ℕ) (hp : p ≠ 0) (γ : SL(2, ℤ)) :
   · have hpos : 0 < Int.gcd ((p : ℤ) * γ 0 0) (γ 1 0) :=
       Nat.pos_of_ne_zero fun h => hc (Int.gcd_eq_zero_iff.mp h).2
     obtain ⟨a', c', hcop, ha, hcc⟩ := Int.exists_gcd_one hpos
-    have hmem : (![-c', a'] : Fin 2 → ℤ) ∈ {cd : Fin 2 → ℤ | IsCoprime (cd 0) (cd 1)} := by
-      simpa using (Int.isCoprime_iff_gcd_eq_one.mpr hcop).symm.neg_left
+    have hmem : (![-c', a'] : Fin 2 → ℤ) ∈ {cd : Fin 2 → ℤ | IsCoprime (cd 0) (cd 1)} := (Int.isCoprime_iff_gcd_eq_one.mpr hcop).symm.neg_left
     obtain ⟨N, -, hN⟩ := ModularGroup.bottom_row_surj hmem
-    have hN0 : N 1 0 = -c' := by simpa using congrFun hN 0
-    have hN1 : N 1 1 = a' := by simpa using congrFun hN 1
+    have hN0 : N 1 0 = -c' := congrFun hN 0
+    have hN1 : N 1 1 = a' := congrFun hN 1
     have hz0 : -c' * ((p : ℤ) * γ 0 0) + a' * γ 1 0 = 0 := by
       set G : ℤ := (Int.gcd ((p : ℤ) * γ 0 0) (γ 1 0) : ℤ)
       rw [ha, hcc]

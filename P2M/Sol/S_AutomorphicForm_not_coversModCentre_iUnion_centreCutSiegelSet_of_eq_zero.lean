@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_not_coversModCentre_iUnion_centreCutSiegelSet_of_eq_zero
 
 set_option autoImplicit false
@@ -94,7 +100,7 @@ private theorem mul_unipL_mul_apply_00 (A B : GL (Fin 2) L) (t : L) :
           + (A : Matrix (Fin 2) (Fin 2) L) 0 1 * (B : Matrix (Fin 2) (Fin 2) L) 1 0)
         + t * ((A : Matrix (Fin 2) (Fin 2) L) 0 0 * (B : Matrix (Fin 2) (Fin 2) L) 1 0) := by
   rw [Units.val_mul, Units.val_mul, coe_unipL]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 private theorem mul_unipL_mul_apply_01 (A B : GL (Fin 2) L) (t : L) :
@@ -103,7 +109,7 @@ private theorem mul_unipL_mul_apply_01 (A B : GL (Fin 2) L) (t : L) :
           + (A : Matrix (Fin 2) (Fin 2) L) 0 1 * (B : Matrix (Fin 2) (Fin 2) L) 1 1)
         + t * ((A : Matrix (Fin 2) (Fin 2) L) 0 0 * (B : Matrix (Fin 2) (Fin 2) L) 1 1) := by
   rw [Units.val_mul, Units.val_mul, coe_unipL]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 private theorem mul_unipL_mul_apply_10 (A B : GL (Fin 2) L) (t : L) :
@@ -112,7 +118,7 @@ private theorem mul_unipL_mul_apply_10 (A B : GL (Fin 2) L) (t : L) :
           + (A : Matrix (Fin 2) (Fin 2) L) 1 1 * (B : Matrix (Fin 2) (Fin 2) L) 1 0)
         + t * ((A : Matrix (Fin 2) (Fin 2) L) 1 0 * (B : Matrix (Fin 2) (Fin 2) L) 1 0) := by
   rw [Units.val_mul, Units.val_mul, coe_unipL]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 private theorem mul_unipL_mul_apply_11 (A B : GL (Fin 2) L) (t : L) :
@@ -191,7 +197,7 @@ private theorem finite_bad_params {w : InfinitePlace K} (A B : GL (Fin 2) w.Comp
       have had : a * d ≠ 0 := by simpa [hc0] using hdetA
       left
       have : X₁ = a * (starRingEnd ℂ) d * (r * (starRingEnd ℂ) r + s * (starRingEnd ℂ) s) := by
-        simp only [hX₁, hc0, map_zero, zero_mul, mul_zero, zero_add, add_zero]
+        simp only [hX₁, hc0, map_zero, zero_mul, mul_zero, zero_add]
         ring
       rw [this, hrs]
       exact mul_ne_zero (mul_ne_zero (left_ne_zero_of_mul had)
@@ -204,7 +210,7 @@ private theorem finite_bad_params {w : InfinitePlace K} (A B : GL (Fin 2) w.Comp
           rw [ha0, zero_mul, zero_sub, hbc, neg_zero]
         left
         have : X₁ = b * (starRingEnd ℂ) c * (r * (starRingEnd ℂ) r + s * (starRingEnd ℂ) s) := by
-          simp only [hX₁, ha0, zero_mul, zero_add, add_zero]
+          simp only [hX₁, ha0, zero_mul, zero_add]
           ring
         rw [this, hrs]
         exact mul_ne_zero (mul_ne_zero (left_ne_zero_of_mul hbc)
@@ -224,8 +230,8 @@ private theorem finite_bad_params {w : InfinitePlace K} (A B : GL (Fin 2) w.Comp
   simp only [map_add, map_mul] at hX
   show X₀ + e t * X₁ + (e t) ^ 2 * X₂ = 0
   rw [← he] at hX
-  simp only [← ha, ← hb, ← hc, ← hd, ← hp, ← hq, ← hr, ← hs, hreal] at hX
-  simp only [hX₀, hX₁, hX₂]
+  simp only [← ha, ← hb, ← hc, ← hd, ← hp, ← hr, ← hs, hreal] at hX
+  simp only [hX₀, hX₂]
   linear_combination hX
 
 omit [NumberField K] in
@@ -278,7 +284,7 @@ private theorem aC_unipAdelic (w : InfinitePlace K) (t : w.Completion) :
     aC w (unipAdelic w t) = unipL t := by
   apply Units.ext
   ext i j
-  simp only [aC, archComponent_apply, glArch_apply, coe_unipL]
+  simp only [aC, archComponent_apply, glArch_apply]
   fin_cases i <;> fin_cases j <;> simp [unipAdelic, tAdele] <;> rfl
 
 private theorem aC_centralScalar_apply (w : InfinitePlace K) (z : (AdeleRing (𝓞 K) K)ˣ) (i j : Fin 2) :

@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_AutomorphicForm_ArchType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_finEmbed_globalPoints_diag_mul_heckeGenAt_inv_mem_levelOne_rat
 
 set_option autoImplicit false
@@ -494,7 +498,7 @@ private theorem finEmbed_global_diag_mul_heckeGenAt_inv_mem_U (p : ℕ) (hp : p.
         by_cases hw : w = ratPrime ⟨p, hp⟩
         · subst hw; rw [hcompv]
           fin_cases i <;> fin_cases j <;>
-            simp only [Units.val_one, Matrix.one_apply_eq, Matrix.one_apply] <;>
+            simp only [Units.val_one, Matrix.one_apply_eq] <;>
             first
             | exact one_mem _
             | exact zero_mem _

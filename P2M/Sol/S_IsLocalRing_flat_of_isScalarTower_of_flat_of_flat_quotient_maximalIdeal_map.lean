@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map
 
 set_option autoImplicit false
@@ -76,8 +81,7 @@ theorem torLES_torMap_comp_torDelta_eq_zero (S : ShortComplex (ModuleCat.{0} R))
     (hS : S.ShortExact) (n : ℕ) :
     ((Tor (ModuleCat.{0} R) (n + 1)).map S.g).app Y ≫ torLES_torDelta P S hS n = 0 := by
   have hz := (torLES_resolutionTensorSES_shortExact S hS P).comp_δ (n + 1) n (by simp)
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
-    torLES_resolutionTensorSES_X₃] at hz
+  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₃] at hz
   dsimp only [torLES_torDelta]
   rw [torLES_torMap_app_eq P S.g (n + 1)]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -88,8 +92,7 @@ theorem torLES_torDelta_comp_eq_zero (S : ShortComplex (ModuleCat.{0} R))
     (hS : S.ShortExact) (n : ℕ) :
     torLES_torDelta P S hS n ≫ ((Tor (ModuleCat.{0} R) n).map S.f).app Y = 0 := by
   have hz := (torLES_resolutionTensorSES_shortExact S hS P).δ_comp (n + 1) n (by simp)
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
-    torLES_resolutionTensorSES_X₃] at hz
+  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₃] at hz
   dsimp only [torLES_torDelta]
   rw [torLES_torMap_app_eq P S.f n]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -389,7 +392,7 @@ theorem kwFF11_idealTowerTensorFactor_proved : KwFF10IdealTowerTensorFactor := b
         ·
           rintro _ ⟨r, hr, rfl⟩ t
           exact ⟨(⟨r, hr⟩ : mR) ⊗ₜ[R] t, by
-            simp only [lift.tmul, γbil, LinearMap.coe_mk, AddHom.coe_mk]; rfl⟩
+            simp only [lift.tmul, LinearMap.coe_mk, AddHom.coe_mk]; rfl⟩
         ·
           intro t; exact ⟨0, (map_zero _).trans (TensorProduct.zero_tmul _ t).symm⟩
         ·
@@ -406,7 +409,7 @@ theorem kwFF11_idealTowerTensorFactor_proved : KwFF10IdealTowerTensorFactor := b
     | zero => simp
     | add z₁ z₂ h₁ h₂ => simp only [map_add, h₁, h₂]
     | tmul m s' =>
-        simp only [lift.tmul, γbil, LinearMap.coe_mk, AddHom.coe_mk,
+        simp only [lift.tmul, LinearMap.coe_mk, AddHom.coe_mk,
           LinearMap.rTensor_tmul, Submodule.coe_subtype, TensorProduct.lid_tmul]
         exact IsScalarTower.algebraMap_smul S (m : R) s'
 
@@ -492,7 +495,7 @@ theorem kwFF13_restrictScalars_subtype_rTensor_inj_of_flat
     | zero => simp only [map_zero]; exact map_zero _
     | tmul k ab =>
       induction ab using TensorProduct.induction_on with
-      | zero => simp only [TensorProduct.tmul_zero, map_zero]; exact map_zero _
+      | zero => simp only [TensorProduct.tmul_zero]; exact map_zero _
       | tmul a n => rfl
       | add x y hx hy =>
         simp only [TensorProduct.tmul_add, map_add]

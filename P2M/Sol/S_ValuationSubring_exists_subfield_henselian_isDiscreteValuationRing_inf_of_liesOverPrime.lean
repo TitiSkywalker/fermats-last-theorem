@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_henselianLocalRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_and_henselianLocalRing_comap_of_finiteDimensional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_subfield_henselian_isDiscreteValuationRing_inf_of_liesOverPrime
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -238,13 +243,13 @@ theorem exists_valuation_eq_pow_of_mem (q : ℕ)
     intro h
     apply ht0
     have := congrArg (fun z : ↥(OT A) => ((z : ↥(T A)) : AlgebraicClosure ℚ)) h
-    simpa using this
+    exact this
   obtain ⟨m, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible ht0' hirr
   refine ⟨m, ?_⟩
   have hcoe : (t : AlgebraicClosure ℚ) =
       (((u : ↥(OT A)) : ↥(T A)) : AlgebraicClosure ℚ) * (q : AlgebraicClosure ℚ) ^ m := by
     have := congrArg (fun z : ↥(OT A) => ((inclT A z : ↥A) : AlgebraicClosure ℚ)) hu
-    simpa using this
+    exact this
   rw [hcoe, map_mul, map_pow, valuation_unit_OT, one_mul]
 
 theorem exists_valuation_eq_zpow_T (q : ℕ)
@@ -465,7 +470,7 @@ theorem solution
         apply hx0
         apply Subtype.ext
         apply Subtype.ext
-        simpa using h
+        exact h
       obtain ⟨m, hm⟩ :=
         exists_valuation_eq_zpow_layer A q hA hdvrT hirrT π hπ ((x : ↥K) : AlgebraicClosure ℚ) (x : ↥K).2 hxQ0
 

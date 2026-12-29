@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_GaloisRep_det_eq_cycloChar_pow_of_det_frobenius_eq_pow
-import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_GaloisRep_det_eq_cycloChar_pow_of_det_frobenius_eq_pow
+public import Theorems.Thm_ValuationSubring_IsFrobeniusAt_apply_rootOfUnity_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_det_eq_natCast_of_isFrobeniusAt_of_charpoly_frobenius_eq
 attribute [-instance] AlgebraicClosure.Rat.isGalois FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -56,7 +61,7 @@ theorem solution
       rw [zero_pow hp.ne_zero] at hμ
       exact zero_ne_one hμ
     have hmem : Units.mk0 μ hμ0 ∈ rootsOfUnity p (AlgebraicClosure ℚ) := by
-      rw [mem_rootsOfUnity]; exact Units.ext (by simpa using hμ)
+      rw [mem_rootsOfUnity]; exact Units.ext (hμ)
     have := modularCyclotomicCharacter.spec (AlgebraicClosure ℚ) hcard σ.toRingEquiv hmem
     first | exact this | simpa using this
 

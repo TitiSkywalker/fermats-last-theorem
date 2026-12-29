@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_DivisorialWeilPairingData_pair_semilinearSmul
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_DivisorialWeilPairingData_pair_semilinearSmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem AlgebraicCurve.DivisorialWeilPairingData.pair_semilinearSmul {K F : Type*} [Field K] [Field F] [Algebra K F] {n : ℕ} [NeZero n]

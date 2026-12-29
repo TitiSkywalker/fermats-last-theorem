@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_NumberField_AdicCompletion_map_matrix_mulVec_pi_eq_smul_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integral_godementIntegrand_mul_unipotent_eq_mul_integral_frame
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -101,7 +105,7 @@ def rowAct (g : G) (q : F × F) : F × F :=
 
 theorem vec2_rowAct (g : G) (q : F × F) : vec2 p (rowAct p g q) = Matrix.vecMul (vec2 p q) (g : Mat) := by
   funext j
-  fin_cases j <;> simp [vec2, rowAct, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
+  fin_cases j <;> simp [rowAct, Matrix.vecMul, dotProduct, Fin.sum_univ_two]
 
 theorem continuous_rowAct (g : G) : Continuous (rowAct p g) := by
   refine Continuous.prodMk ?_ ?_
@@ -127,7 +131,7 @@ theorem rowAct_eq_comp (g : G) :
         (MeasurableEquiv.finTwoArrow : (Fin 2 → F) ≃ᵐ F × F).symm := by
   funext q
   simp only [Function.comp_apply, MeasurableEquiv.finTwoArrow_symm_apply, MeasurableEquiv.finTwoArrow_apply,
-    rowAct, rowActMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
+    rowAct, rowActMatrix, dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.isValue]
   refine Prod.ext ?_ ?_ <;> simp <;> ring
 
@@ -179,13 +183,13 @@ theorem integral_eq_norm_det_mul_integral_comp_rowAct (g : G) (K : F × F → �
     have h : vec2 p (rowAct p g⁻¹ (rowAct p g q)) = vec2 p q := by
       rw [vec2_rowAct, vec2_rowAct, Matrix.vecMul_vecMul, ← Units.val_mul, mul_inv_cancel, Units.val_one,
         Matrix.vecMul_one]
-    exact Prod.ext (by simpa using congr_fun h 0) (by simpa using congr_fun h 1)
+    exact Prod.ext (congr_fun h 0) (congr_fun h 1)
   have hinv2 : ∀ q, rowAct p g (rowAct p g⁻¹ q) = q := by
     intro q
     have h : vec2 p (rowAct p g (rowAct p g⁻¹ q)) = vec2 p q := by
       rw [vec2_rowAct, vec2_rowAct, Matrix.vecMul_vecMul, ← Units.val_mul, inv_mul_cancel, Units.val_one,
         Matrix.vecMul_one]
-    exact Prod.ext (by simpa using congr_fun h 0) (by simpa using congr_fun h 1)
+    exact Prod.ext (congr_fun h 0) (congr_fun h 1)
   let e : F × F ≃ₜ F × F :=
     { toFun := rowAct p g, invFun := rowAct p g⁻¹, left_inv := hinv1, right_inv := hinv2,
       continuous_toFun := continuous_rowAct p g, continuous_invFun := continuous_rowAct p g⁻¹ }
@@ -235,7 +239,7 @@ theorem coe_mul_unipotent_apply_zero (h : G) (a : F) (i : Fin 2) :
 theorem coe_mul_unipotent_apply_one (h : G) (a : F) (i : Fin 2) :
     ((h * unipotentGL2 a : G) : Mat) i 1 = a * (h : Mat) i 0 + (h : Mat) i 1 := by
   rw [Units.val_mul, unipotentGL2_coe]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
   ring
 
 theorem godementArg_e0 (k : G) (i : Fin 2) : godementArg p k i 0 = (k : Mat) i 0 :=
@@ -268,7 +272,7 @@ theorem setCol_godementArg_mul_unipotent_eq (h : G) (a : F) (v : F × F) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [setCol2_e0, setCol2_e1, setCol2_e02, setCol2_e12, godementArg_e0, godementArg_e1,
-      coe_mul_unipotent_apply_zero, coe_mul_unipotent_apply_one, rowAct, coe_transposeInvN_inv,
+      coe_mul_unipotent_apply_zero, rowAct, coe_transposeInvN_inv,
       Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem rowAct_dot_transposeInv_col (h : G) (v : F × F) :
@@ -438,4 +442,4 @@ theorem solution
     funext hpt
   rw [hLHS, integral_const_mul, ← integral_prod H hHint]
   show C * ∫ t, H t ∂(jacquetHaar3 v) = _
-  simp only [hC, hH, hhm, hMm]
+  simp only [hC, hhm, hMm]

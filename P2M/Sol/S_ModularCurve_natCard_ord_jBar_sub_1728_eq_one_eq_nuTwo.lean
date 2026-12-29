@@ -1,31 +1,31 @@
-import Definitions.Def_ModularCurve_MazurStepThreeInputs
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_exists_finset_ord_jBar_sub_pos
-import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_nonempty_equiv_place_pos_ord_algHom_integralClosure
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg
-import Definitions.Def_ModularCurve_JLinePlaces
-import Definitions.Def_ModularCurve_GenusNumerics
-import Definitions.Def_ModularCurve_ModuliPoint
-import Theorems.Thm_ModularCurve_finrank_jAdjoin_modularFunctionField_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_two_mul_natCard_moduliPoint_j_eq_1728_eq_dedekindPsi_add_nuTwo
-import Theorems.Thm_ModularCurve_three_mul_natCard_moduliPoint_j_eq_zero_eq_dedekindPsi_add_two_mul_nuThree
-import Theorems.Thm_ModularCurve_relfinrank_full_eq_dedekindPsi
-import Theorems.Thm_ModularCurve_relfinrank_laurentBaseChange_modularFunctionFieldFull
-import Theorems.Thm_ModularCurve_dedekindPsi_pos
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_deg_ne_zero
-import Theorems.Thm_ModularCurve_restrict_eq_jLinePlace1728_iff
-import Theorems.Thm_ModularCurve_restrict_eq_jLinePlaceZero_iff
-import Theorems.Thm_ModularCurve_restrict_eq_jLinePlaceInfty_iff
-import Theorems.Thm_ModularCurve_ramificationIndex_eq_ord_sub_of_restrict_eq_jLinePlace1728
-import Theorems.Thm_ModularCurve_ramificationIndex_eq_ord_of_restrict_eq_jLinePlaceZero
-import Theorems.Thm_ModularCurve_exists_irreducible_ramificationIndex_eq_ord_aeval_of_restrict_ne_jLinePlaces
-import Theorems.Thm_ModularCurve_deg_jLinePlace1728
-import Theorems.Thm_ModularCurve_deg_jLinePlaceZero
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_MazurStepThreeInputs
+public import Theorems.Thm_ModularCurve_sum_ord_jBar_sub_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_exists_finset_ord_jBar_sub_pos
+public import Theorems.Thm_ModularCurve_deg_eq_one_modularFunctionFieldBar
+public import Theorems.Thm_ModularCurve_nonempty_equiv_place_pos_ord_algHom_integralClosure
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndex_mul_inertiaDeg
+public import Definitions.Def_ModularCurve_JLinePlaces
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import Definitions.Def_ModularCurve_ModuliPoint
+public import Theorems.Thm_ModularCurve_finrank_jAdjoin_modularFunctionField_eq_dedekindPsi
+public import Theorems.Thm_ModularCurve_two_mul_natCard_moduliPoint_j_eq_1728_eq_dedekindPsi_add_nuTwo
+public import Theorems.Thm_ModularCurve_three_mul_natCard_moduliPoint_j_eq_zero_eq_dedekindPsi_add_two_mul_nuThree
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_deg_ne_zero
+public import Theorems.Thm_ModularCurve_restrict_eq_jLinePlace1728_iff
+public import Theorems.Thm_ModularCurve_restrict_eq_jLinePlaceZero_iff
+public import Theorems.Thm_ModularCurve_restrict_eq_jLinePlaceInfty_iff
+public import Theorems.Thm_ModularCurve_ramificationIndex_eq_ord_sub_of_restrict_eq_jLinePlace1728
+public import Theorems.Thm_ModularCurve_ramificationIndex_eq_ord_of_restrict_eq_jLinePlaceZero
+public import Theorems.Thm_ModularCurve_exists_irreducible_ramificationIndex_eq_ord_aeval_of_restrict_ne_jLinePlaces
+public import Theorems.Thm_ModularCurve_deg_jLinePlace1728
+public import Theorems.Thm_ModularCurve_deg_jLinePlaceZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_ord_jBar_sub_1728_eq_one_eq_nuTwo
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.jqNModC_one AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero
@@ -206,13 +206,13 @@ private theorem DOM_exists_ord_comp_eq_mul {K K' F F' : Type*} [Field K] [Field 
     (h : ∀ x : F, x ∈ w.toValuationSubring ↔ ι x ∈ v.toValuationSubring) :
     ∃ c : ℤ, 0 < c ∧ ∀ x : F, v.ord (ι x) = c * w.ord x := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
-  have hπ0 : (π : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  have hπ0 : (π : F) ≠ 0 := by simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
   have hιne : ∀ {x : F}, x ≠ 0 → ι x ≠ 0 := fun hx => (map_ne_zero ι).mpr hx
 
   have hunit : ∀ u : w.toValuationSubringˣ, v.ord (ι ((u : w.toValuationSubring) : F)) = 0 := by
     intro u
     have hu0 : ((u : w.toValuationSubring) : F) ≠ 0 := by
-      simp [ne_eq, ZeroMemClass.coe_eq_zero]
+      simp [ZeroMemClass.coe_eq_zero]
     have h1 : 0 ≤ v.ord (ι ((u : w.toValuationSubring) : F)) :=
       DOM_ord_nonneg_of_mem' v ((h _).mp (u : w.toValuationSubring).2)
     have h2 : 0 ≤ v.ord (ι ((u : w.toValuationSubring) : F)⁻¹) := by
@@ -318,7 +318,7 @@ private theorem DOM_exists_valuationSubring_dom (ι : F →+* F') (w : Place K F
     intro htop
     obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
     have hπ0 : (π : F) ≠ 0 := by
-      simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+      simpa [ZeroMemClass.coe_eq_zero] using hπ.ne_zero
     apply hnu π hπ.not_isUnit
     have hinvmem : (ι (π : F))⁻¹ ∈ A.toSubring := by
       show (ι (π : F))⁻¹ ∈ A
@@ -1455,8 +1455,7 @@ private theorem ModularCurve.exists_place_bar_ord_eq_of_ord_jq_sub_pos (N : ℕ)
     ∃ v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
       ∀ (x : modularFunctionField N) (y : modularFunctionFieldBar N),
         (y : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) (x : LaurentSeries ℚ) →
-          v.ord y = w.ord x := by
-  exact (CNTUnit.CNT_squeeze N c).1 w hw
+          v.ord y = w.ord x := (CNTUnit.CNT_squeeze N c).1 w hw
 
 p2m_open_scoped "ModularCurve" in
 private theorem ModularCurve.sum_deg_ord_jq_sub_eq_one_eq_natCard_ord_jBar_sub_eq_one (N : ℕ) [NeZero N]

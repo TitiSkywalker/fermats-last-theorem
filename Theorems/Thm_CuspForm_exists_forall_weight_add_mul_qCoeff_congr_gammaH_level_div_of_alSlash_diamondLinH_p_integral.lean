@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import P2M.Util
-import P2M.Sol.S_CuspForm_exists_forall_weight_add_mul_qCoeff_congr_gammaH_level_div_of_alSlash_diamondLinH_p_integral
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_exists_forall_weight_add_mul_qCoeff_congr_gammaH_level_div_of_alSlash_diamondLinH_p_integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply
 
 set_option autoImplicit false

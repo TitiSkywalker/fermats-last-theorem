@@ -1,7 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Theorems.Thm_HeckeEis_heckeOperatorHom_apply_of_conj_invariant
-import Theorems.Thm_ModularCurve_index_heckeUpper
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Theorems.Thm_HeckeEis_heckeOperatorHom_apply_of_conj_invariant
+public import Theorems.Thm_ModularCurve_index_heckeUpper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_heckeOperatorHom_apply_of_factorsThroughEntry
 
 theorem solution (N : ℕ) {ℓ : ℕ} [NeZero ℓ] (A : Type*) [AddCommGroup A]

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Theorems.Thm_groupCohomology_d_cochainCup_apply
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Theorems.Thm_groupCohomology_d_cochainCup_apply
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_IsGradedCupProduct_cup_delta
 
 set_option autoImplicit false
@@ -16,7 +21,7 @@ variable {k G : Type u} [CommRing k] [Group G]
 theorem d_iCocycles (A : Rep.{u} k G) (n : ℕ) (x : cocycles A n) :
     (inhomogeneousCochains.d A n).hom ((iCocycles A n).hom x) = 0 := by
   have := congrArg (fun φ => φ.hom x) ((inhomogeneousCochains A).iCycles_d n (n + 1))
-  simpa [ModuleCat.hom_comp] using this
+  simpa using this
 
 theorem d_cup_eq_zero (A B : Rep.{u} k G) (p q : ℕ) (x : cocycles A p) (y : cocycles B q) :
     (inhomogeneousCochains.d (A ⊗ B) (p + q)).hom

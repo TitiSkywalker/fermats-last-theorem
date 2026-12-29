@@ -1,15 +1,18 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_FreyPackage_ExchangeCase
-import Definitions.Def_GaloisRep_GlobalUnramifiedAt
-import Definitions.Def_FreyPackage_GaloisRep
-import Definitions.Def_FreyPackage_LevelRaising
-import Definitions.Def_RibetLevelLowering_CharacterGroupApparatusV2
-import Definitions.Def_WeierstrassCurve_PeuRamifiee
-import Definitions.Def_FreyPackage_AtPNewLowering
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_FreyPackage_ExchangeCase
+public import Definitions.Def_RibetLevelLowering_CharacterGroupApparatusV2
+public import Definitions.Def_WeierstrassCurve_PeuRamifiee
+public import Definitions.Def_FreyPackage_AtPNewLowering
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine.Point
 

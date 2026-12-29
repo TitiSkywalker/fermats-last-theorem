@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import P2M.Util
-import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
+module
+public import Mathlib
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import P2M.Util
+public import P2M.Sol.S_IsDedekindDomain_HeightOneSpectrum_adicCompletionSemialgHom_comp_of_tower
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

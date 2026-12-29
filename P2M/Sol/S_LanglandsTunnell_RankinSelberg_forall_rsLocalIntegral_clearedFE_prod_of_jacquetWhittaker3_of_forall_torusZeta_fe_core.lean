@@ -1,44 +1,29 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral_clearedFE_prod_of_jacquetWhittaker3_of_forall_torusZeta_fe_core_of_chamber
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_jacquetWhittaker3_twistFamily_eq_finsum_and_forall_le_jacquetTruncated3_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isOpen_forall_cellSectionOf_twistFamily_mul_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_of_forall_isGL3PsiWhittakerFn_finsum_cpow_mul
-import Theorems.Thm_LanglandsTunnell_eq_of_forall_finsum_cpow_neg_mul_eq
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isWhittakerFunctional3_psiLocal_and_inv_eq_jacquetValue_and_eq_sum
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_cleared_rsLocalIntegral_fe_of_forall_lt_cleared_fe_finsum_cpow_of_isGL3PsiWhittakerFn
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lt_rsLocalIntegral_jacquetWhittaker3_twistFamily_mul_centralTate_eq_cpow_mul_eval
-import Theorems.Thm_LanglandsTunnell_forall_cpow_mul_eval_eq_of_forall_lt_re
-import Theorems.Thm_LanglandsTunnell_clearedFE_of_clearedFE_of_forall_eval_mul_eval_mul_cpow_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_of_continuous
-import Theorems.Thm_LanglandsTunnell_TateLocal_exists_unitary_mul_modulus_cpow_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral_clearedFE_prod_of_jacquetWhittaker3_of_forall_torusZeta_fe_core_of_chamber
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_jacquetWhittaker3_twistFamily_eq_finsum_and_forall_le_jacquetTruncated3_eq
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_of_forall_isGL3PsiWhittakerFn_finsum_cpow_mul
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_cleared_rsLocalIntegral_fe_of_forall_lt_cleared_fe_finsum_cpow_of_isGL3PsiWhittakerFn
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_lt_rsLocalIntegral_jacquetWhittaker3_twistFamily_mul_centralTate_eq_cpow_mul_eval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral_clearedFE_prod_of_jacquetWhittaker3_of_forall_torusZeta_fe_core
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions IsDedekindDomain.HeightOneSpectrum.instAlgebraRatAdicCompletion IsDedekindDomain.HeightOneSpectrum.instModuleRatAdicCompletion
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.injEq LanglandsTunnell.CubicInduction.AutomorphyDatum31.mk.sizeOf_spec FLT.SmoothAdmissibleSchurCommutant.mem_repStabilizer FLT.SmoothAdmissibleSchurCommutant.mem_fixedVectors AutomorphicForm.ArchDir.E.sizeOf_spec AutomorphicForm.ArchDir.H.sizeOf_spec AutomorphicForm.ArchDir.Fm.sizeOf_spec Submodule.finiteAdeleEvalAt_tmul Submodule.val_finiteIdeleDiagonal_apply QuaternionAlgebra.ClassSet.map_mk QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star AutomorphicForm.IsStableLinearOn.coe_toEnd_apply AutomorphicForm.ArchRepAt.mk.sizeOf_spec AutomorphicForm.IsIsotypicCuspFormAt.toRealization_toFun AutomorphicForm.ArchTypeFamily.mk.sizeOf_spec AutomorphicForm.charRep_apply AutomorphicForm.ArchRepAt.mk.injEq AutomorphicForm.ArchTypeFamily.mk.injEq AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one
@@ -118,9 +103,9 @@ theorem exists_twistFamily (p : HeightOneSpectrum (𝓞 ℚ))
       have : ⇑(f * g) = ⇑f * ⇑g := rfl
       rw [this]; exact hf.mul hg
     fin_cases i
-    · simpa using hmul _ _ (hlam 0) (isLocallyConstant_normPow p u)
+    · exact hmul _ _ (hlam 0) (isLocallyConstant_normPow p u)
     · simpa using hlam 1
-    · simpa using hmul _ _ (hlam 2) (isLocallyConstant_normPow p (-u))
+    · exact hmul _ _ (hlam 2) (isLocallyConstant_normPow p (-u))
 
 theorem exists_forall_chamber_of_twistFamily (p : HeightOneSpectrum (𝓞 ℚ))
     (lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hlam : ∀ i, IsLocallyConstant (lam i))
@@ -312,8 +297,8 @@ theorem transfer (N : ℕ) (hN : 1 < N) (K : ℂ) (r : ℤ)
     (by
       intro s
       have h := hc s
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, one_mul, mul_one] at h
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, one_mul, mul_one, e1, e0]
+      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one] at h
+      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, e1, e0]
       linear_combination h)
 
   have stepB := LanglandsTunnell.clearedFE_of_clearedFE_of_forall_eval_mul_eval_mul_cpow_eq N hN
@@ -330,11 +315,11 @@ theorem transfer (N : ℕ) (hN : 1 < N) (K : ℂ) (r : ℤ)
     (by
       intro t
       have h := stepA (-t)
-      simp only [neg_neg, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, one_mul] at h
+      simp only [neg_neg, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one] at h
       have f1 : (N : ℂ) ^ (((-md₀ : ℤ) : ℂ) * t) = (N : ℂ) ^ ((md₀ : ℂ) * (-t)) := by congr 1; push_cast; ring
       have f3 : (N : ℂ) ^ (((m - r : ℤ) : ℂ) * t) = (N : ℂ) ^ (((r - m : ℤ) : ℂ) * (-t)) := by congr 1; push_cast; ring
       simp only [e0, mul_one, one_mul] at h
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, one_mul, f1, f3, e0]
+      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, f1, f3, e0]
       linear_combination h.symm)
 
   intro s
@@ -343,7 +328,7 @@ theorem transfer (N : ℕ) (hN : 1 < N) (K : ℂ) (r : ℤ)
   have f2 : (N : ℂ) ^ (((m - r : ℤ) : ℂ) * (-s)) = (N : ℂ) ^ ((r : ℂ) * s) * (N : ℂ) ^ ((m : ℂ) * (-s)) :=
     hsplit _ _ _ (by push_cast; ring)
   have f4 : (N : ℂ) ^ (((-md : ℤ) : ℂ) * (-s)) = (N : ℂ) ^ ((md : ℂ) * s) := by congr 1; push_cast; ring
-  simp only [f2, f4, e0, mul_one, one_mul] at h
+  simp only [f2, f4, e0, one_mul] at h
   simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, one_mul]
   linear_combination h.symm
 
@@ -420,7 +405,7 @@ theorem exists_open_translate (p : HeightOneSpectrum (𝓞 ℚ)) (E : ℤ → Lo
       (continuous_const.mul continuous_id).mul continuous_const
     exact hU.preimage hc
   · intro i k hk g
-    have hk' : b⁻¹ * k * b⁻¹⁻¹ ∈ U := by simpa [Subgroup.mem_comap, MulAut.conj_apply] using hk
+    have hk' : b⁻¹ * k * b⁻¹⁻¹ ∈ U := by simpa [MulAut.conj_apply] using hk
     rw [show a * (g * k) * b = (a * g * b) * (b⁻¹ * k * b⁻¹⁻¹) by group, hEU i _ hk']
 
 theorem exists_open_forall_coeff_mul (p : HeightOneSpectrum (𝓞 ℚ))
@@ -481,7 +466,7 @@ theorem span_smooth (p : HeightOneSpectrum (𝓞 ℚ)) (N : Ideal (𝓞 ℚ)) (h
       exact (AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN).2.preimage hc
     · intro k hk g
       have hk' : h⁻¹ * k * h⁻¹⁻¹ ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N := by
-        simpa [Subgroup.mem_comap, MulAut.conj_apply] using hk
+        simpa [Subgroup.mem_comap] using hk
       show w₂base (g * k * h) = w₂base (g * h)
       rw [show g * k * h = (g * h) * (h⁻¹ * k * h⁻¹⁻¹) by group, hw₂K _ hk']
   | zero => exact ⟨⊤, isOpen_univ, fun k _ g => by simp⟩
@@ -505,7 +490,7 @@ theorem pair_sum_eval (N : ℂ) (c : ℂ) (b : ℤ) (s u : ℂ) :
           N ^ (-(ab.1 : ℂ) * s) * N ^ (-(ab.2 : ℂ) * u)) =
       (Polynomial.C 1 + Polynomial.C (-c * N ^ (-(b : ℂ) * u)) * Polynomial.X ^ 2).eval (N ^ (-s)) := by
   rw [Finset.sum_pair (by simp)]
-  simp only [if_true, Prod.mk.injEq, if_false, Polynomial.eval_add, Polynomial.eval_C, Polynomial.eval_mul,
+  simp only [if_true, Prod.mk.injEq, Polynomial.eval_add, Polynomial.eval_C, Polynomial.eval_mul,
     Polynomial.eval_pow, Polynomial.eval_X, Int.cast_zero, Int.cast_ofNat, neg_zero, zero_mul, Complex.cpow_zero,
     mul_one]
   have h2 : N ^ (-(2 : ℂ) * s) = (N ^ (-s)) ^ 2 := by
@@ -765,7 +750,7 @@ theorem solution
           Polynomial.eval_one, one_mul] at hk
         rw [Polynomial.eval_C] at hk
         rw [hQ1 (-s) (u : ℂ), hQ2 s (u : ℂ), neg_neg, hk]
-        simp only [Polynomial.eval_C, mul_zero, Complex.cpow_zero, mul_one]
+        simp only [Polynomial.eval_C, mul_zero, Complex.cpow_zero]
         rw [hsplit ((e 0 : ℂ) * (u : ℂ)) ((e 2 : ℂ) * (-(u : ℂ))) ((((e 0 - e 2 : ℤ)) : ℂ) * (u : ℂ)) (by push_cast; ring)]
         ring)
       ⟨σ₂, int₁⟩ ⟨σ₃, int₂⟩

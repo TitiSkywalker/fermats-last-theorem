@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_generator_and_seq_mem_localCentralizer_tendsto_scalar_of_forall_not_diagonal
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ def lin (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) : Matrix (Fin 2) (Fin 2) F := 
 
 theorem lin_apply (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) (i j : Fin 2) :
     lin γ x y i j = x * (1 : Matrix (Fin 2) (Fin 2) F) i j + y * γ i j := by
-  simp [lin, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  simp [lin, Matrix.smul_apply, smul_eq_mul]
 
 theorem eta_fin_two (M : Matrix (Fin 2) (Fin 2) F) : M = !![M 0 0, M 0 1; M 1 0, M 1 1] := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
@@ -48,13 +54,13 @@ theorem disc_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) :
 theorem sq_eq_fin_two (γ : Matrix (Fin 2) (Fin 2) F) : γ * γ = γ.trace • γ - γ.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
   conv_lhs => rw [eta_fin_two γ]
   rw [Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply, Matrix.sub_apply] <;> ring
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply] <;> ring
 
 theorem lin_mul_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y x' y' : F) :
     lin γ x y * lin γ x' y' = lin γ (x * x' - γ.det * y * y') (x * y' + x' * y + γ.trace * y * y') := by
-  simp only [lin, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, sq_eq_fin_two, smul_sub]
+  simp only [lin, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, sq_eq_fin_two]
   ext i j
-  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply]
   ring
 
 theorem one_eq_lin (γ : Matrix (Fin 2) (Fin 2) F) : (1 : Matrix (Fin 2) (Fin 2) F) = lin γ 1 0 := by simp [lin]
@@ -204,7 +210,7 @@ theorem eq_lin_of_commute (hreg : IsRegularSemisimple γ₀) (M : Matrix (Fin 2)
   have hr' : r = q * c / b := by field_simp; linear_combination h00
   have hs' : s = p - q * (a - d) / b := by field_simp; linear_combination h01
   rw [hM, lin_eq, hγ]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   ext i j; fin_cases i <;> fin_cases j <;> simp [hr', hs'] <;> field_simp <;> ring
 
@@ -228,7 +234,7 @@ theorem mem_localCentralizer_iff_commute (g : GL (Fin 2) (v.adicCompletion K)) :
       (γ₀ : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) * g = g * (γ₀ : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) := by
   rw [localCentralizer, Subgroup.mem_centralizer_singleton_iff]
   constructor
-  · intro h; have := congrArg Units.val h; simpa [Units.val_mul] using this.symm
+  · intro h; have := congrArg Units.val h; simpa using this.symm
   · intro h; exact Units.ext (by simpa [Units.val_mul] using h.symm)
 
 include hreg hns in
@@ -432,7 +438,7 @@ theorem exists_saturated_generator (ϖ : v.adicCompletion K)
         rw [map_mul, map_pow, hjd, valued_pow_uniformizer K v ϖ hϖ, ← WithZero.coe_pow, ← WithZero.coe_mul,
           ← WithZero.coe_one, WithZero.coe_le_coe, ← ofAdd_nsmul, ← ofAdd_add, ← ofAdd_zero, Multiplicative.ofAdd_le]
         have := Int.self_le_toNat jd
-        simp only [smul_neg, nsmul_eq_mul, Nat.cast_ofNat]
+        simp only [nsmul_eq_mul, Nat.cast_ofNat]
         omega
       · obtain ⟨jt, hjt⟩ := exists_valued_eq_ofAdd K v ht
         refine ⟨(max jd jt).toNat, ?_, ?_⟩
@@ -440,7 +446,7 @@ theorem exists_saturated_generator (ϖ : v.adicCompletion K)
             ← WithZero.coe_one, WithZero.coe_le_coe, ← ofAdd_nsmul, ← ofAdd_add, ← ofAdd_zero, Multiplicative.ofAdd_le]
           have := Int.self_le_toNat (max jd jt)
           have := le_max_left jd jt
-          simp only [smul_neg, nsmul_eq_mul, Nat.cast_ofNat]
+          simp only [nsmul_eq_mul, Nat.cast_ofNat]
           omega
         · rw [map_mul, hjt, valued_pow_uniformizer K v ϖ hϖ, ← WithZero.coe_mul,
             ← WithZero.coe_one, WithZero.coe_le_coe, ← ofAdd_add, ← ofAdd_zero, Multiplicative.ofAdd_le]
@@ -545,7 +551,7 @@ theorem lin_mul_conj {F : Type*} [Field F] (γ : Matrix (Fin 2) (Fin 2) F) (a b 
 theorem scalar_val (a : Kvˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) a : GL (Fin 2) Kv) : M2) = (a : Kv) • (1 : M2) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.smul_apply, Matrix.one_apply]
+  simp [Matrix.smul_apply, Matrix.one_apply]
   rfl
 
 set_option maxHeartbeats 3200000 in

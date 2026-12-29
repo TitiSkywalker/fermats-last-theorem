@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_exists_lipschitzWith_divided_minor
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_exists_lipschitzWith_divided_minor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Metric
 theorem Complex.exists_lipschitzWith_divided_minor {r : ℕ} {φ : ℂ → Fin r → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)

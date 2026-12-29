@@ -1,7 +1,12 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.RingTheory.Adjoin.Basic
-import Theorems.Thm_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
-import P2M.Util
+module
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RingTheory.Adjoin.Basic
+public import Theorems.Thm_Representation_existsUnique_mem_centralizer_apply_eq_of_forall_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_centralizer_eq_adjoin_and_isField_of_isSimple_of_forall_commute
 
 set_option autoImplicit false
@@ -70,19 +75,19 @@ theorem main [Nontrivial V] (ρ : Representation k Γ V)
     have hWstab : ∀ (g : Γ) (x : V), x ∈ W → ρ g x ∈ W := by
       rintro g x ⟨r, hr, rfl⟩
       refine ⟨ρ g * r, R.mul_mem (Algebra.subset_adjoin ⟨g, rfl⟩) hr, ?_⟩
-      simp [LinearMap.applyₗ]
-    have hvW : v ∈ W := ⟨1, R.one_mem, by simp [LinearMap.applyₗ]⟩
+      simp
+    have hvW : v ∈ W := ⟨1, R.one_mem, by simp⟩
     rcases hsimple W hWstab with hW | hW
     · exact absurd (by simpa [hW] using hvW) hv
     · have hw : w ∈ W := by rw [hW]; trivial
       obtain ⟨r, hr, hrw⟩ := hw
-      exact ⟨r, hr, by simpa [LinearMap.applyₗ] using hrw⟩
+      exact ⟨r, hr, by simpa using hrw⟩
 
   obtain ⟨v₀, hv₀⟩ := exists_ne (0 : V)
   have hCR : C ≤ R := by
     intro φ hφ
     obtain ⟨r, hr, hrv⟩ := hcyc v₀ hv₀ (φ v₀)
-    have : (⟨φ, hφ⟩ : C) = ⟨r, hRC hr⟩ := (hbij v₀ hv₀).1 (by simpa using hrv.symm)
+    have : (⟨φ, hφ⟩ : C) = ⟨r, hRC hr⟩ := (hbij v₀ hv₀).1 (hrv.symm)
     rw [show φ = r from congrArg Subtype.val this]
     exact hr
   have hCeqR : C = R := le_antisymm hCR hRC
@@ -95,10 +100,10 @@ theorem main [Nontrivial V] (ρ : Representation k Γ V)
       have hav : (a : Module.End k V) v₀ ≠ 0 := by
         intro h0
         apply ha
-        exact (hbij v₀ hv₀).1 (by simpa using h0)
+        exact (hbij v₀ hv₀).1 (h0)
       obtain ⟨b, hb⟩ := (hbij _ hav).2 v₀
       refine ⟨b, ?_⟩
-      have hba : b * a = 1 := (hbij v₀ hv₀).1 (by simpa [Module.End.mul_apply] using hb)
+      have hba : b * a = 1 := (hbij v₀ hv₀).1 (by simpa using hb)
       rw [show a * b = b * a from Subtype.ext (hRcomm _ (hCR a.2) _ (hCR b.2))]
       exact hba
   exact ⟨hCeqR, hfield, hbij⟩

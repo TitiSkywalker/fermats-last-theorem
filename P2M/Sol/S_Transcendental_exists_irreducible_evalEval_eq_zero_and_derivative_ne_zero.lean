@@ -1,5 +1,27 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+import all Mathlib.Algebra.AddConstMap.Equiv
+import all Mathlib.Algebra.Algebra.Spectrum.Quasispectrum
+import all Mathlib.Algebra.Algebra.Unitization
+import all Mathlib.Algebra.DirectSum.Ring
+import all Mathlib.Algebra.Expr
+import all Mathlib.Algebra.FreeAlgebra
+import all Mathlib.Algebra.Group.End
+import all Mathlib.Algebra.Group.Hom.Defs
+import all Mathlib.Algebra.Group.WithOne.Defs
+import all Mathlib.Algebra.GroupWithZero.Associated
+import all Mathlib.Algebra.MonoidAlgebra.Defs
+import all Mathlib.Algebra.Notation.Pi.Defs
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Opposites
+import all Mathlib.Algebra.Order.Interval.Set.Instances
+import all Mathlib.Algebra.Polynomial.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Transcendental_exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero
 
 set_option autoImplicit false
@@ -84,7 +106,7 @@ theorem exists_irreducible_aevalAeval_eq_zero_derivative_ne_zero [CharZero K]
     · intro hu
       exact hpos (natDegree_eq_zero_of_isUnit hu)
     · intro a b hab
-      have ha0 : a ≠ 0 := by rintro rfl; exact hG0 (by simpa using hab)
+      have ha0 : a ≠ 0 := by rintro rfl; exact hG0 (hab)
       have hb0 : b ≠ 0 := by rintro rfl; exact hG0 (by simpa using hab)
       have hdegab : G.natDegree = a.natDegree + b.natDegree := by rw [hab, natDegree_mul ha0 hb0]
       have hzero : aevalAeval z y a = 0 ∨ aevalAeval z y b = 0 := by
@@ -117,7 +139,7 @@ theorem main [CharZero K] (htr : Cardinal.lift.{0} (Algebra.trdeg K F) ≤ 1)
     ∃ G : K[X][Y], Irreducible G ∧ aevalAeval z y G = 0 ∧ aevalAeval z y (derivative G) ≠ 0 := by
   have hind : AlgebraicIndependent K ![z] := algebraicIndependent_iff_transcendental.mpr hz
   have hb : IsTranscendenceBasis K ![z] :=
-    hind.isTranscendenceBasis_of_lift_trdeg_le_of_finite (by simpa using htr)
+    hind.isTranscendenceBasis_of_lift_trdeg_le_of_finite (htr)
   have halg : Algebra.IsAlgebraic (Algebra.adjoin K (Set.range ![z])) F := hb.isAlgebraic
   rw [Matrix.range_cons_empty] at halg
   exact exists_irreducible_aevalAeval_eq_zero_derivative_ne_zero hz y
@@ -148,7 +170,7 @@ theorem G1.exists_irreducible_evalEval_eq_zero_and_derivative_ne_zero_of_trdeg_l
       ((Polynomial.derivative G).map (Polynomial.mapRingHom (algebraMap K F))).evalEval z y ≠ 0 := by
   simp_rw [G1.evalEval_map_mapRingHom_eq_aevalAeval]
   refine G1.main ?_ hz y
-  simpa [Cardinal.lift_le_one_iff] using hF
+  simpa using hF
 
 theorem solution
     {K F : Type*} [Field K] [Field F] [Algebra K F] [CharZero K]

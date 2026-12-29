@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
-import P2M.Sol.S_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
+module
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicClosure_exists_apply_eq_pow_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgebraicClosure.exists_apply_eq_pow_of_pow_eq_one (n : ℕ) (hn : n ≠ 0)
     (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_sum_mul_eq_one_of_forall_mul_mem
-import Theorems.Thm_AddSubgroup_exists_forall_mem_iff_single_sub_mul_mem_of_sum_mul_eq_one
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mulVec_mem_iff_of_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_sum_mul_eq_one_of_forall_mul_mem
+public import Theorems.Thm_AddSubgroup_exists_forall_mem_iff_single_sub_mul_mem_of_sum_mul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_matrix_forall_mem_iff_forall_mulVec_mem
 attribute [-simp] QuaternionAlgebra.nrd_coe QuaternionAlgebra.nrd_one QuaternionAlgebra.trd_mk QuaternionAlgebra.nrd_mk QuaternionAlgebra.nrd_neg QuaternionAlgebra.nrd_zero QuaternionAlgebra.nrd_star QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul LocalGL2.swapUnit_val
 
@@ -104,9 +108,9 @@ theorem solution
   let I₁ : Submodule ℤ ℍ[ℚ, c, d] := M.comap (LinearMap.single ℤ (fun _ : Fin 2 => ℍ[ℚ, c, d]) 0)
   have hI₁ : ∀ a, a ∈ I₁ ↔ Pi.single (0 : Fin 2) a ∈ M := fun a => Iff.rfl
   have hI₂ : ∀ a, a ∈ I₂ ↔ ∃ m ∈ M, m 1 = a := fun a => by
-    simp only [I₂, Submodule.mem_map]; rfl
+    simp only [I₂]; rfl
   have hJ₀ : ∀ a, a ∈ J₀ ↔ ∃ m ∈ M, m 0 = a := fun a => by
-    simp only [J₀, Submodule.mem_map]; rfl
+    simp only [J₀]; rfl
 
   have hI₁mul : ∀ z ∈ I₁, ∀ o ∈ O, z * o ∈ I₁ := by
     intro z hz o ho
@@ -187,7 +191,7 @@ theorem solution
 
   let sc : ℍ[ℚ, c, d] →ₗ[ℤ] ℍ[ℚ, c, d] := (N : ℤ) • LinearMap.id
   have hsc : ∀ (S : Submodule ℤ ℍ[ℚ, c, d]) (a : ℍ[ℚ, c, d]), a ∈ S.map sc ↔ ∃ b ∈ S, ((N : ℤ) • b) = a := by
-    intro S a; simp [sc, Submodule.mem_map]
+    intro S a; simp [sc]
   have hNQ : (N : ℚ) ≠ 0 := by exact_mod_cast hN0
   have hNinj : ∀ a b : ℍ[ℚ, c, d], ((N : ℤ) • a) = ((N : ℤ) • b) → a = b := by
     intro a b h

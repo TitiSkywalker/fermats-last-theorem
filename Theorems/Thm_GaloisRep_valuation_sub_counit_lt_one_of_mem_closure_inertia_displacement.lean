@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_GaloisRep_valuation_sub_counit_lt_one_of_mem_closure_inertia_displacement
+module
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_GaloisRep_valuation_sub_counit_lt_one_of_mem_closure_inertia_displacement
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRep.valuation_sub_counit_lt_one_of_mem_closure_inertia_displacement
     (p : ℕ) [Fact p.Prime]

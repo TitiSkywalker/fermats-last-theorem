@@ -1,17 +1,19 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_Rep_QuotientRightTranslation
-import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
-import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
-import Theorems.Thm_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_apply_eq
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_Rep_QuotientRightTranslation
+public import Definitions.Def_GroupCohomology_CyclotomicQuotientH2Rep
+public import Theorems.Thm_IntermediateField_IsUnramifiedOutside_normalClosure
+public import Theorems.Thm_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_pin
 
 set_option autoImplicit false
@@ -92,7 +94,7 @@ def conjHom : G →* G := (MulAut.conj c⁻¹).toMonoidHom
 noncomputable abbrev conjStar : (G × G → A) →ₗ[k] (G × G → A) := cochainsPullPush₂ (conjHom c) (A.ρ c)
 
 lemma conjStar_apply (z : G × G → A) (x y : G) : conjStar A c z (x, y) = A.ρ c (z (c⁻¹ * x * c, c⁻¹ * y * c)) := by
-  simp [cochainsPullPush₂_apply]
+  simp
 
 def hb (z : G × G → A) : G → A := fun x => z (c, c⁻¹ * x * c) - z (x, c)
 

@@ -1,13 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
-import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Theorems.Thm_ModularCurve_exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC
+public import Theorems.Thm_GaloisRep_ratLocalizedAt_maximalIdeal_eq_span_natCast
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRLevel_map_ker_mem_minimalPrimes_and_le_ker_of_chartAlgInf
 
 set_option autoImplicit false
@@ -87,8 +89,7 @@ theorem eq_zero_of_sum_smul_coeffMap_eq_zero {ι : Type*} (f : ι → LaurentSer
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Algebra.smul_def, mul_comm]
     have := congrArg (fun x => E.repr x b) hn'
-    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finsupp.coe_smul, Finset.sum_apply, smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
     rw [← this]
     refine Finset.sum_congr rfl fun i _ => mul_comm _ _
 

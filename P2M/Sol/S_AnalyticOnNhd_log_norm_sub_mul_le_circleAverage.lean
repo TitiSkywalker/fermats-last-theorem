@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AnalyticOnNhd_log_norm_le_circleAverage_log_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AnalyticOnNhd_log_norm_sub_mul_le_circleAverage
 
 open Real MeasureTheory Metric
@@ -12,7 +17,7 @@ theorem solution {F : ℂ → ℂ} {c : ℂ} {R : ℝ}
   have hFi : CircleIntegrable (fun z ↦ Real.log ‖F z‖) c R :=
     MeromorphicOn.circleIntegrable_log_norm (hF.mono Metric.sphere_subset_closedBall).meromorphicOn
   have hgi : CircleIntegrable (fun z ↦ k * g z) c R := by
-    simpa [smul_eq_mul] using hg.const_fun_smul (a := k)
+    simpa using hg.const_fun_smul (a := k)
   rw [Real.circleAverage_fun_sub hFi hgi]
   have h1 := hF.log_norm_le_circleAverage_log_norm hc
   have h2 : Real.circleAverage (fun z ↦ k * g z) c R ≤ k * M := by

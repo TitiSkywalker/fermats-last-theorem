@@ -1,19 +1,16 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_maximalIdeal_eq_span_of_mul_eq_pow_mul_isUnit
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ModularCurve_NodeLocalized_isPrime_span_uniformizer_branches_modularLocalizedAtPoint
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_NodeLocalized_jqModC_mem_jIntegralClosure_and_jqNModC_mem
-import Theorems.Thm_ModularCurve_NodeLocalized_exists_mul_eq_of_mem_fieldOver
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_ModularCurve_JWidth
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_CuspidalClass
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_maximalIdeal_eq_span_of_mul_eq_pow_mul_isUnit
+public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
+public import Theorems.Thm_ModularCurve_NodeLocalized_jqModC_mem_jIntegralClosure_and_jqNModC_mem
+public import Theorems.Thm_ModularCurve_NodeLocalized_exists_mul_eq_of_mem_fieldOver
+public import Definitions.Def_ModularCurve_JWidth
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_NodeLocalized_exists_heightOnePrime_sectionOfCrossingParam_centred_ofNat1728
 attribute [-instance] ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularCurve.NodeLocalized.coe_modularEvalAt ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue
@@ -853,7 +850,7 @@ private theorem isLocalization_node [CharP k q] [DecidableEq k]
     · exact Subtype.ext hfs
   · intro f g hfg
     have h := congrArg Subtype.val hfg
-    have hfg' : f = g := Subtype.ext (by exact h)
+    have hfg' : f = g := Subtype.ext (h)
     exact ⟨1, by rw [hfg']⟩
 
 end NormalModel
@@ -919,7 +916,7 @@ private theorem exists_exponents [CharP k q] (hdvr : IsDiscreteValuationRing ↥
 
   have hcm' : (c : AlgebraicClosure ℚ) * (m : AlgebraicClosure ℚ) = ((q : ℕ) : AlgebraicClosure ℚ) ^ d := by
     have h := congrArg (fun z : ↥A => (z : AlgebraicClosure ℚ)) hcm
-    simpa using h
+    exact h
   have hc0 : (c : AlgebraicClosure ℚ) ≠ 0 := by
     intro h
     rw [h, zero_mul] at hcm'
@@ -944,7 +941,7 @@ private theorem exists_exponents [CharP k q] (hdvr : IsDiscreteValuationRing ↥
     intro h
     rw [h, zero_mul] at hd₀
     apply hq0
-    simpa using congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hd₀
+    exact congrArg (fun z : ↥(coeffSubring A K) => (z : AlgebraicClosure ℚ)) hd₀
   obtain ⟨e₁, η, hη⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible (inclCoeff_ne_zero hKK' hϖ0) hirr
   have he₁ : 1 ≤ e₁ := by
     rcases Nat.eq_zero_or_pos e₁ with h | h
@@ -1001,7 +998,7 @@ private theorem exists_exponents [CharP k q] (hdvr : IsDiscreteValuationRing ↥
     linear_combination h
   have key' : ((cu * mu : (↥(coeffSubring A K'))ˣ) : ↥(coeffSubring A K')) * ϖ' ^ (ae + be) =
       ((η ^ (eK * d) * hε'.unit ^ d : (↥(coeffSubring A K'))ˣ) : ↥(coeffSubring A K')) * ϖ' ^ (e₁ * eK * d) := by
-    simp only [Units.val_mul, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
+    simp only [Units.val_mul, IsUnit.unit_spec]
     exact key
   have hab : ae + be = e₁ * eK * d := IsDiscreteValuationRing.unit_mul_pow_congr_pow hirr hirr _ _ _ _ key'
   refine ⟨e₁, ae, η, cu, hη, he₁, hcu, hae, ?_⟩

@@ -1,5 +1,11 @@
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.GroupTheory.Index
+module
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.GroupTheory.Index
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,9 +35,9 @@ noncomputable def slip (q : Quotient (QuotientGroup.rightRel S₂)) (γ : Γ) : 
 
 theorem cls_rep_mul (x δ : Γ) : cls S₂ (rep S₂ (cls S₂ x) * δ) = cls S₂ (x * δ) := by
   apply Quotient.sound'
-  have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ x)) x := Quotient.exact' (by simp [rep, cls])
+  have h : QuotientGroup.rightRel S₂ (rep S₂ (cls S₂ x)) x := Quotient.exact' (by simp [rep])
   rw [QuotientGroup.rightRel_apply] at h ⊢
-  simpa [mul_assoc] using h
+  simpa using h
 
 theorem slip_mul (q : Quotient (QuotientGroup.rightRel S₂)) (γ δ : Γ) :
     slip S₂ q (γ * δ) = slip S₂ q γ * slip S₂ (cls S₂ (rep S₂ q * γ)) δ := by
@@ -50,7 +56,7 @@ noncomputable def mulRight (γ : Γ) :
 theorem mulRight_apply (γ : Γ) (q : Quotient (QuotientGroup.rightRel S₂)) :
     mulRight S₂ γ q = cls S₂ (rep S₂ q * γ) := by
   induction q using Quotient.inductionOn' with
-  | h x => simpa [mulRight, Quotient.map'_mk'', cls] using (cls_rep_mul S₂ x γ).symm
+  | h x => simpa [mulRight, Quotient.map'_mk''] using (cls_rep_mul S₂ x γ).symm
 
 theorem H1π_surjective : Function.Surjective (H1π A) :=
   (ModuleCat.epi_iff_surjective (H1π A)).mp inferInstance
@@ -118,7 +124,7 @@ theorem heckeZ1_descends (φ : A →ₗ[k] A) (hφ : IsTwist S₁ S₂ c A φ) (
           ∑ q : Quotient (QuotientGroup.rightRel S₂), A.ρ (rep S₂ q)⁻¹ (φ a) := rfl
     _ = corFun S₂ A (fun s => A.ρ (s : Γ) (φ a) - φ a) γ := (congrFun (corFun_coboundary S₂ A (φ a)) γ).symm
     _ = (⇑(heckeZ1 S₁ S₂ c A φ hφ f) - ⇑(heckeZ1 S₁ S₂ c A φ hφ f')) γ := by
-        simp only [Pi.sub_apply, heckeZ1_apply, corFun]
+        simp only [Pi.sub_apply, heckeZ1_apply]
         rw [← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun q _ => ?_
         rw [← map_sub, ← map_sub, hff', map_sub φ, hφ]

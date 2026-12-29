@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_forall_apply_eq_prod_zpow_neg_mul_apply_mul_of_polarCoord
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_contDiff_periodic_forall_apply_eq_prod_zpow_neg_mul_apply_mul_of_polarCoord
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_exists_kinkWindows_forall_add_sum_abs_one_sub_exp_mul_add_sum_norm_one_sub_cexp_sq_mul_log_mul_eq_prod_zpow_neg_mul_of_polarCoord
 
 set_option autoImplicit false
@@ -148,7 +153,7 @@ theorem solution
       intro w
       by_cases hs : s w = 1
       · simp only [hs, if_true]; exact contDiff_const
-      · simp only [hs, if_false]
+      · simp only [hs]
         exact (Complex.ofRealCLM.contDiff.comp (contDiff_const.add (KinkWindow.contDiff_exp_neg_apply _))).mul (hGCs w.1)
     have h2 : ∀ w : {w : InfinitePlace K // w.IsComplex}, ContDiff ℝ (⊤ : ℕ∞)
         (fun p : (Fin (Fintype.card (InfinitePlace K)) → ℝ) × (Fin d → ℝ) => ((-(p.1 (ιw w.1)) / 2 * fR (ιw w.1) p * nE w p : ℝ) : ℂ) * GE w.1 p) := by
@@ -209,7 +214,7 @@ theorem solution
       refine Finset.sum_congr rfl fun k' _ => ?_
       simp only [Cw, hkR]
       by_cases hs : s (wR k') = 1
-      · simp only [hs, if_true, eC]; push_cast; ring
+      · simp only [hs, eC]; push_cast; ring
       · simp only [hs, if_false, mul_zero]
 
     have hchoose : ∀ w : {w : InfinitePlace K // w.IsComplex},
@@ -252,8 +257,8 @@ theorem solution
       intro w
       rw [dif_pos w.2]
       by_cases hs : s w = 1
-      · simp only [hs, if_true, zero_add, fR]; push_cast; ring
-      · simp only [hs, if_false, add_zero, fR]; push_cast; ring
+      · simp only [hs, if_true, fR]; push_cast; ring
+      · simp only [hs, if_false, fR]; push_cast; ring
     have hCx : ∀ w : {w : InfinitePlace K // w.IsComplex},
         ((-((x₀ + x) (ιw w.1)) / 2 * fR (ιw w.1) (x₀ + x, Θ) * nE w (x₀ + x, Θ) : ℝ) : ℂ) * (T * WE w.1 y) +
           ((‖(1 : ℂ) - Complex.exp ((((x₀ + x) (ιw w.1) / 2 : ℝ) : ℂ) + 2 * Real.pi * Complex.I * ((Θ (cw w) : ℝ) : ℂ))‖ ^ 2 *

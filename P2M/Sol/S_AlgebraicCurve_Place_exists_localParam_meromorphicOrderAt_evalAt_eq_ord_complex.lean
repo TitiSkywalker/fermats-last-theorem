@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Theorems.Thm_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex
-import Theorems.Thm_AlgebraicCurve_Place_exists_algHom_laurentSeries_of_deg_eq_one
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Theorems.Thm_PowerSeries_exists_norm_coeff_le_mul_pow_of_isAlgebraic_complex
+public import Theorems.Thm_AlgebraicCurve_Place_exists_algHom_laurentSeries_of_deg_eq_one
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_adjoin_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom
@@ -64,7 +69,7 @@ theorem S_eq_ofScalarsSum (q : PowerSeries ℂ) :
 theorem S_apply (q : PowerSeries ℂ) (u : ℂ) :
     S q u = ∑' n, PowerSeries.coeff n q * u ^ n := by
   rw [S_eq_ofScalarsSum, ofScalarsSum_eq_tsum]
-  simp [smul_eq_mul]
+  simp
 
 theorem S_at_zero (q : PowerSeries ℂ) : S q 0 = PowerSeries.coeff 0 q := by
   rw [S_eq_ofScalarsSum, ofScalarsSum_zero]
@@ -86,7 +91,7 @@ theorem S_X_pow_mul (m : ℕ) (q : PowerSeries ℂ) (u : ℂ) :
   rw [← hinj.tsum_eq (f := fun n => PowerSeries.coeff n (PowerSeries.X ^ m * q) * u ^ n)]
   · congr 1
     funext j
-    simp only [PowerSeries.coeff_X_pow_mul, pow_add]
+    simp only [PowerSeries.coeff_X_pow_mul]
     ring
   · intro n hn
     rw [Function.mem_support, PowerSeries.coeff_X_pow_mul'] at hn
@@ -333,7 +338,7 @@ theorem eventuallyEq_of_nhdsNE_zero {g₁ g₂ : ℂ → ℂ} {ρ : ℝ} (h₁ :
     by_contra hne
     exact hd.meromorphicOrderAt_ne_top_of_isPreconnected (convex_ball _ _).isPreconnected hz
       (mem_ball_self hρ) hne h0'
-  exact (meromorphicOrderAt_eq_top_iff.mp hz').mono fun u hu => sub_eq_zero.mp (by simpa using hu)
+  exact (meromorphicOrderAt_eq_top_iff.mp hz').mono fun u hu => sub_eq_zero.mp (hu)
 
 section FunctionField
 
@@ -624,7 +629,7 @@ theorem adicValuation_le_one_of_mem (v : Place K F) {x : F} (hx : x ∈ v.toValu
     v.adicValuation x ≤ 1 := by
   have h := (v.adicValuation_coe ⟨x, hx⟩).trans_le
     (v.heightOneSpectrum.intValuation_le_one ⟨x, hx⟩)
-  simpa using h
+  exact h
 
 theorem adicValuation_eq_exp_neg_ord (v : Place K F) {f : F} (hf : f ≠ 0) :
     v.adicValuation f = WithZero.exp (-v.ord f) := by

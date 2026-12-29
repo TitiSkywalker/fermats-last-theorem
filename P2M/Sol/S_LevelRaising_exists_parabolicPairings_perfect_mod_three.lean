@@ -1,12 +1,17 @@
-import Definitions.Def_HeckeEis_DegeneracyTransfers
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PDPairing
-import Theorems.Thm_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three
-import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
-import Theorems.Thm_ModularCurve_PDPairing_pairZFun_heckeT0_comm
-import Theorems.Thm_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
-import Theorems.Thm_HeckeEis_coresHom_eq_transfer
-import P2M.Util
+module
+public import Definitions.Def_HeckeEis_DegeneracyTransfers
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PDPairing
+public import Theorems.Thm_ModularCurve_PDPairing_exists_forall_smul_eq_pairZ_and_perfect_mod_three
+public import Theorems.Thm_ModularCurve_PDPairing_isFreeGroup_Gamma_four
+public import Theorems.Thm_ModularCurve_PDPairing_pairZFun_heckeT0_comm
+public import Theorems.Thm_ModularCurve_PDPairing_pairZFun_jDeg0_iDeg0
+public import Theorems.Thm_HeckeEis_coresHom_eq_transfer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LevelRaising_exists_parabolicPairings_perfect_mod_three
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 400000
@@ -170,7 +175,7 @@ private theorem coresHom_congr {G : Type*} [Group G] {K₁ K₂ : Subgroup G} (h
   subst h
   have hext : f₁ = f₂ := AddMonoidHom.ext fun y => by
     have h := hf (Additive.toMul y : ↥K₁) (Additive.toMul y).2
-    simpa using h
+    exact h
   rw [hext]
 
 end Trans
@@ -500,7 +505,7 @@ variable {N q' : ℕ}
 
 private theorem q_dvd_mul_div (N q : ℕ) : q ∣ (N * q) / N := by
   rcases Nat.eq_zero_or_pos N with h | h
-  · simp [h]
+  · simp
   · rw [Nat.mul_div_cancel_left q h]
 
 private theorem iotaDeg0_one_eq_iota0 (N q : ℕ) (γ : Gamma0 (N * q)) :

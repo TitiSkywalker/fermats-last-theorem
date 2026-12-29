@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.Analysis.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_Module_End_exists_primitive_strings_basis_of_sl2_of_iSup_eigenspace_eq_top
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.Analysis.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_Module_End_exists_primitive_strings_basis_of_sl2_of_iSup_eigenspace_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

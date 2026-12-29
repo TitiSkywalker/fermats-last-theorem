@@ -1,13 +1,19 @@
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import P2M.Util
+module
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_length_quotient_torsionBySet_sup_eq_iff
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem length_quotient_span_singleton_ne_top {e₀ : 𝒪} (he₀ : e₀ ≠ 0)
     Module.length 𝒪 (𝒪 ⧸ Ideal.span ({e₀} : Set 𝒪)) ≠ ⊤ := by
   set J : Ideal 𝒪 := Ideal.span ({e₀} : Set 𝒪)
   have hJ : J ≠ ⊥ := by
-    simpa [J, Ideal.span_singleton_eq_bot] using he₀
+    simpa [J] using he₀
   have hdim : Ring.KrullDimLE 0 (𝒪 ⧸ J) := by
     refine Ring.KrullDimLE.mk₀ fun K hK => ?_
     have hK' : (K.comap (Ideal.Quotient.mk J)).IsPrime := Ideal.comap_isPrime _ K

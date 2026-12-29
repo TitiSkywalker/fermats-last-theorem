@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_eq_and_reduceHom_vcFun_eq
 
 set_option autoImplicit false
@@ -54,7 +60,7 @@ theorem inv_mem_maximalIdeal_of_notMem {x : L} (hx : x ∉ A) :
   have : (w : L) = x := by
     have h1 : (x⁻¹ * (w : L)) = 1 := by
       have := congrArg (fun a : A => (a : L)) hw
-      simpa using this
+      exact this
     calc (w : L) = x * (x⁻¹ * w) := by rw [← mul_assoc, mul_inv_cancel₀ hx0, one_mul]
       _ = x := by rw [h1, mul_one]
   rw [← this]; exact w.2
@@ -69,7 +75,7 @@ theorem natCast_mem_maximalIdeal_of_cubic {x : L} (hx : x ∉ A) (n : ℕ) {b₂
 
   have key : ((n : ℕ) : A) = -(⟨b₂, hb₂⟩ * ρ + ⟨b₄, hb₄⟩ * ρ ^ 2 + ⟨c, hc⟩ * ρ ^ 3) := by
     apply A.subtype_injective
-    simp only [map_natCast, map_neg, map_add, map_mul, map_pow]
+    simp only [map_natCast, map_add, map_mul, map_pow]
     show (n : L) = -(b₂ * x⁻¹ + b₄ * x⁻¹ ^ 2 + c * x⁻¹ ^ 3)
     have h3 : x ^ 3 ≠ 0 := pow_ne_zero 3 hx0
     field_simp
@@ -90,7 +96,7 @@ theorem natCast_mem_maximalIdeal_of_quartic {x : L} (hx : x ∉ A) (n : ℕ) {b�
   have key : ((n : ℕ) : A) =
       -(⟨b₂, hb₂⟩ * ρ + ⟨b₄, hb₄⟩ * ρ ^ 2 + ⟨b₆, hb₆⟩ * ρ ^ 3 + ⟨c, hc⟩ * ρ ^ 4) := by
     apply A.subtype_injective
-    simp only [map_natCast, map_neg, map_add, map_mul, map_pow]
+    simp only [map_natCast, map_add, map_mul, map_pow]
     show (n : L) = -(b₂ * x⁻¹ + b₄ * x⁻¹ ^ 2 + b₆ * x⁻¹ ^ 3 + c * x⁻¹ ^ 4)
     have h4 : x ^ 4 ≠ 0 := pow_ne_zero 4 hx0
     field_simp
@@ -110,7 +116,7 @@ theorem mem_of_quadratic {x b c : L} (hb : b ∈ A) (hc : c ∈ A)
   have hx0 : x ≠ 0 := fun h0 => hx (h0 ▸ A.zero_mem)
   have key : (1 : A) = -(⟨b, hb⟩ * ρ + ⟨c, hc⟩ * ρ ^ 2) := by
     apply A.subtype_injective
-    simp only [map_one, map_neg, map_add, map_mul, map_pow]
+    simp only [map_one, map_add, map_mul, map_pow]
     show (1 : L) = -(b * x⁻¹ + c * x⁻¹ ^ 2)
     have h2 : x ^ 2 ≠ 0 := pow_ne_zero 2 hx0
     field_simp
@@ -134,7 +140,7 @@ theorem false_of_three_four_mem (h3 : ((3 : ℕ) : A) ∈ maximalIdeal A)
 theorem mem_of_inv_pow_isUnit {x : L} (a : A) (ha : IsUnit a) (h : x⁻¹ ^ 12 = (a : L)) : x ∈ A := by
   by_contra hx
   obtain ⟨hmem, hmax⟩ := inv_mem_maximalIdeal_of_notMem hx
-  have : (⟨x⁻¹, hmem⟩ : A) ^ 12 = a := A.subtype_injective (by simpa using h)
+  have : (⟨x⁻¹, hmem⟩ : A) ^ 12 = a := A.subtype_injective (h)
   have hmax12 : a ∈ maximalIdeal A := this ▸ Ideal.pow_mem_of_mem _ hmax 12 (by norm_num)
   exact (IsLocalRing.mem_maximalIdeal _).mp hmax12 ha
 

@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Theorems.Thm_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import Theorems.Thm_Module_exists_smul_smul_eq_and_smul_eq_iff_mem_iSup_torsionBySet_pow_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_heckeAlg_tower_smul_smul_eq_and_smul_eq_iff_mem_eisensteinPrimaryTorsionBar
 set_option autoImplicit false
 open ModularCurve
@@ -48,7 +53,7 @@ theorem solution
     rw [AddSubgroup.mem_inf, AddSubgroup.mem_iSup_of_directed hdirA, AddMonoidHom.mem_ker]
     constructor
     · rintro ⟨k, hk⟩
-      exact ⟨by simpa using hx, k, hk⟩
+      exact ⟨hx, k, hk⟩
     · rintro ⟨-, k, hk⟩
       exact ⟨k, hk⟩
   have hfix : ∀ (m : ℕ) (x : JZero p), (q ^ m : ℤ) • x = 0 →

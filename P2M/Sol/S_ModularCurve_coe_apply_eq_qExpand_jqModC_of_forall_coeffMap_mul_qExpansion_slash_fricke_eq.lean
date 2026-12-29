@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHOperators
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_discriminant_slash_fricke_eq_discriminant_slash_heckeDiagMatrix
-import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
-import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHOperators
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_discriminant_slash_fricke_eq_discriminant_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularCurve_jqModC_eq_qExpansion_E4_cube_div_discriminant
+public import Theorems.Thm_ModularForm_exists_degeneracy_Gamma0
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_coe_apply_eq_qExpand_jqModC_of_forall_coeffMap_mul_qExpansion_slash_fricke_eq
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem fricke_eq_S_mul_heckeDiagMatrix (n : ℕ) [NeZero n] (W : GL (Fin 2) ℝ
   rw [hW, Units.val_mul, ModularForm.val_heckeDiagMatrix (NeZero.ne n)]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ModularGroup.S, Matrix.SpecialLinearGroup.mapGL, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [ModularGroup.S, Matrix.SpecialLinearGroup.coe_GL_coe_matrix, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem slash_fricke_eq_of_levelOne {k : ℤ} (F : ModularForm 𝒮ℒ k) (n : ℕ) [NeZero n] (W : GL (Fin 2) ℝ)
     (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (n : ℝ), 0]) :

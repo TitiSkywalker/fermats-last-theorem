@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_appLE_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
-import Theorems.Thm_P2mOS_defect_transport_cases
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_IsFibreReading_appLE_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_isFibreReading_zero_add_mul_neg_restrict_and_exists_isFibreReading
+public import Theorems.Thm_P2mOS_defect_transport_cases
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_exists_isPicObstructionCocycle_pullback_eq_unitPullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -83,7 +88,7 @@ theorem sort_pair_eq_swap {ι : Type u} [LinearOrder ι] (f : Fin 2 → ι) (h :
   · intro x y hxy
     fin_cases x <;> fin_cases y
     · exact le_rfl
-    · simp only [Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right]; exact h.le
+    · simp only [Equiv.swap_apply_left, Equiv.swap_apply_right]; exact h.le
     · exact absurd hxy (by decide)
     · exact le_rfl
   · intro x y hxy hfe
@@ -144,8 +149,8 @@ theorem eq_pairIdx (t : 𝒰.Idx 1) (p q : 𝒰.ι) (hpq : p < q) (h0 : t.1 0 = 
   apply Subtype.ext
   funext j
   fin_cases j
-  · simpa using h0
-  · simpa using h1
+  · exact h0
+  · exact h1
 
 theorem le_preimage_inter_pairIdx (p q : 𝒰.ι) (hpq : p < q) (W : X'.Opens)
     (hp : W ≤ h ⁻¹ᵁ 𝒰.U p) (hq : W ≤ h ⁻¹ᵁ 𝒰.U q) : W ≤ h ⁻¹ᵁ 𝒰.inter (pairIdx 𝒰 p q hpq) := by
@@ -431,7 +436,7 @@ theorem solution
         exact hread'
       · simp only [h1, Units.val_neg, Units.val_one, neg_smul, one_smul] at hread' ⊢
         have hn := READ.2.2.2.1 _ _ hread'
-        simpa only [neg_neg] using hn
+        simpa only using hn
     ·
       have hE : Tgen h 𝒰 u u' W (lam (r.1 0)) (lam (r.1 1)) * Tgen h 𝒰 u u' W (lam (r.1 1)) (lam (r.1 2)) *
             Tgen h 𝒰 u' u W (lam (r.1 0)) (lam (r.1 2)) - 1 = 0 := DEF.1 hinj

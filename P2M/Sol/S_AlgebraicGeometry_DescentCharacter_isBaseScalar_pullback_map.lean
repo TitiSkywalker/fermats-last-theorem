@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_isBaseScalar_pullback_map
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem app_baseSection {X' : Scheme.{u}} (g : X' ⟶ X) {R R' : Type u} [CommRi
     congr 1
     have h3 := congrArg (fun k => (ConcreteCategory.hom k) c)
       (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h3
+    simp only [RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h3
     exact h3.symm
   rw [h2]
   rfl

@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_CuspForm_IntegralStructure
-import Theorems.Thm_CuspForm_hasIntegralStructure_two
-import Theorems.Thm_CuspForm_finiteDimensional_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_IntegralStructure
+public import Theorems.Thm_CuspForm_hasIntegralStructure_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_basis_repr_heckeTLin_heckeULin_mem_range_ratCast
 attribute [-instance] CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree HeckeEis.instFiniteIndexHeckeUpper ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion
 attribute [-instance] AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar
@@ -42,7 +46,7 @@ lemma qParam_heckeMatrix_pow {p : ℕ} (hp : p ≠ 0) (j : ℕ) (τ : ℍ) (m : 
     𝕢 1 ((heckeMatrix p j • τ : ℍ) : ℂ) ^ m
       = cexp (2 * Real.pi * I * τ * m / p) * (cexp (2 * Real.pi * I / p) ^ m) ^ j := by
   rw [coe_heckeMatrix_smul hp j τ]
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one]
   rw [← Complex.exp_nat_mul, ← pow_mul, ← Complex.exp_nat_mul, ← Complex.exp_add]
   congr 1
   push_cast
@@ -50,7 +54,7 @@ lemma qParam_heckeMatrix_pow {p : ℕ} (hp : p ≠ 0) (j : ℕ) (τ : ℍ) (m : 
 
 lemma qParam_one_pow (τ : ℍ) (n : ℕ) :
     𝕢 1 (τ : ℂ) ^ n = cexp (2 * Real.pi * I * τ * n) := by
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one]
   rw [← Complex.exp_nat_mul]
   congr 1
   ring
@@ -107,11 +111,11 @@ theorem hasSum_heckeDiag {a : ℕ → ℂ} {F : ℍ → ℂ}
   refine (hinj.hasSum_iff hvan).mp ?_
   convert hF (heckeDiagMatrix p • τ) using 1
   funext m
-  simp only [Function.comp_apply, Dvd.intro_left m rfl, if_true, Nat.mul_div_cancel _
+  simp only [Function.comp_apply, Dvd.intro_left m rfl, Nat.mul_div_cancel _
     (Nat.pos_of_ne_zero hp)]
   congr 1
   rw [coe_heckeDiagMatrix_smul hp τ, qParam_one_pow]
-  simp only [Function.Periodic.qParam, Complex.ofReal_one, div_one]
+  simp only [Function.Periodic.qParam, Complex.ofReal_one]
   rw [← Complex.exp_nat_mul]
   congr 1
   push_cast
@@ -245,8 +249,7 @@ theorem repr_mem_range_ratCast {ι : Type*} [Fintype ι]
   obtain ⟨r, hr⟩ : ∃ r : ℂ →ₗ[ℚ] ℚ, r.comp (Algebra.linearMap ℚ ℂ) = LinearMap.id :=
     LinearMap.exists_leftInverse_of_injective _
       (LinearMap.ker_eq_bot.mpr (algebraMap ℚ ℂ).injective)
-  have hr' : ∀ q : ℚ, r (q : ℂ) = q := fun q => by
-    simpa using LinearMap.congr_fun hr q
+  have hr' : ∀ q : ℚ, r (q : ℂ) = q := fun q => LinearMap.congr_fun hr q
 
   choose β hβ using fun i n => hb i n
   choose γ hγ using hg
@@ -272,7 +275,7 @@ theorem repr_mem_range_ratCast {ι : Type*} [Fintype ι]
   have hg'g : g' = g := by
     refine QExp.eq_of_qCoeff_eq _ _ fun n => ?_
     have := map_sum (QExp.qCoeffLin N 2 n) (fun i => ((r (x i) : ℚ) : ℂ) • b i) Finset.univ
-    simp only [map_smul, smul_eq_mul, QExp.qCoeffLin_apply] at this
+    simp only [map_smul, QExp.qCoeffLin_apply] at this
     rw [hg', this, ← hγ, hrat n]
     push_cast
     exact Finset.sum_congr rfl fun i _ => by rw [← hβ]; ring
@@ -313,7 +316,7 @@ theorem main (N : ℕ) [NeZero N] :
     b₀.reindex e
   have hb : ∀ i, IsRat (b i) := fun i => by
     have : b i = ((e.symm i : B) : CuspForm (CongruenceSubgroup.Gamma0 N) 2) := by
-      simp [b, b₀, Module.Basis.reindex_apply, Module.Basis.mk_apply]
+      simp [b, b₀, Module.Basis.reindex_apply]
     rw [this]
     exact isRat_of_mem_intSet (hBsub (e.symm i).2)
   refine ⟨Fintype.card B, b, fun ℓ hℓ hℓN i j => ?_, fun q _ hqN i j => ?_⟩

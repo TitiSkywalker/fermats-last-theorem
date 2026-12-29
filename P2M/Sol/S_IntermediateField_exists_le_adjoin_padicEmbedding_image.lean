@@ -1,6 +1,11 @@
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_PadicAlgCl_exists_mem_adjoin_padicEmbedding
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_PadicAlgCl_exists_mem_adjoin_padicEmbedding
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_le_adjoin_padicEmbedding_image
 
 set_option autoImplicit false

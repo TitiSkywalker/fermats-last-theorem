@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_NodeDescent
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_eq_self_and_evalAt_smul_of_coe_mem_fieldOver
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_eq_self_and_evalAt_smul_of_coe_mem_fieldOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_arithFrobC_pow_smul_residueFst_eq_of_isFrobeniusAt_of_coe_mem_fieldOver
 attribute [-simp] AlgebraicCurve.mulAdele_apply AlgebraicCurve.residuePairing_apply_coe AlgebraicCurve.mem_adeleBdd AlgebraicCurve.weilSmul_one AlgebraicCurve.diagonalHom_apply AlgebraicCurve.weilSmul_apply AlgebraicCurve.adeleSpaceMul_coe AlgebraicCurve.mulAdele_one
 set_option synthInstance.maxHeartbeats 1600000
@@ -140,7 +144,7 @@ theorem solution
     intro x y hxy
     ext n
     have := congrArg (fun z : LaurentSeries k => z.coeff n) hxy
-    simp only [hFd, coeffMap_coeff] at this
+    simp only [hFd] at this
     exact ((frobenius k q) ^ d).injective this
   have hsne : CharPReduction.redRes A.toSubring red _ (CharPReduction.modularRing_le_integralCoeffs (N * q) A.toSubring) s ≠ 0 :=
     CharPReduction.redRes_ne_zero_of_notMem hs

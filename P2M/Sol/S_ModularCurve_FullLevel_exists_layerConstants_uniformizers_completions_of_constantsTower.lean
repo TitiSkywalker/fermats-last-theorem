@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
-import Theorems.Thm_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+public import Theorems.Thm_IsDiscreteValuationRing_exists_isAdicComplete_map_maximalIdeal_eq_forall_sub_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_layerConstants_uniformizers_completions_of_constantsTower
 
 set_option autoImplicit false
@@ -32,7 +34,7 @@ theorem isUnit_iff_inv_mem {F : Type*} [Field F] {S : Type*} [SetLike S F] [Subr
   · rintro ⟨u, hu⟩
     have h1 : a * ((↑(u⁻¹) : s) : F) = 1 := by
       have h := congrArg (fun z : s => (z : F)) u.mul_inv
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h
+      simp only [OneMemClass.coe_one] at h
       rwa [hu] at h
     have ha0 : a ≠ 0 := by
       intro h
@@ -116,7 +118,7 @@ theorem solution
     apply hπ0notunit
     have hmem' : (π₀⁻¹ : ↥k₀) ∈ A₀ := by
       rw [hA₀def, ValuationSubring.mem_comap]
-      simpa using hmem
+      exact hmem
     refine isUnit_iff_exists_inv.2 ⟨⟨π₀⁻¹, hmem'⟩, ?_⟩
     apply Subtype.ext
     simp [hπ0k]
@@ -160,10 +162,10 @@ theorem solution
       exact ⟨this, h⟩
 
   obtain ⟨v, hvA, hvinvA, hπE⟩ := hmod
-  have hvinvA' : ((v : AlgebraicClosure ℚ))⁻¹ ∈ A := by simpa using hvinvA
+  have hvinvA' : ((v : AlgebraicClosure ℚ))⁻¹ ∈ A := hvinvA
   have hπE' : (π₀ : AlgebraicClosure ℚ) ^ E₀ = (ϖt : AlgebraicClosure ℚ) ^ w₀ * (v : AlgebraicClosure ℚ) := by
     have := congrArg (fun z : ↥k₀ => (z : AlgebraicClosure ℚ)) hπE
-    simpa using this
+    exact this
   have hv0 : (v : AlgebraicClosure ℚ) ≠ 0 := by
     intro h
     rw [h, mul_zero] at hπE'
@@ -200,7 +202,7 @@ theorem solution
         rw [htop]; exact ValuationSubring.mem_top _
       have := (hAn l _).1 hmem
       rw [IntermediateField.coe_algebraMap_apply, IntermediateField.algebraMap_apply] at this
-      simpa using this
+      exact this
 
   let f : ∀ l, ↥(K l) →+* AlgebraicClosure ℚ := fun l => SubringClass.subtype (K l)
   have hfinj : ∀ l, Function.Injective (f l) := fun l => Subtype.val_injective
@@ -336,7 +338,7 @@ theorem solution
     refine ⟨((uL l : ↥(C' l)) : AlgebraicClosure ℚ), (uL l : ↥(C' l)).2, ?_, ?_⟩
     · exact ((isUnit_iff_inv_mem (C' l) _ (uL l : ↥(C' l)).2).1 (uL l).isUnit).2
     · have := congrArg Subtype.val (huL l)
-      simpa using this
+      exact this
 
   have hbase : ∃ w : ℕ, 1 ≤ w ∧ ∃ vv : (↥A)ˣ,
       (⟨((ϖ' n₀ : ↥(C' n₀)) : AlgebraicClosure ℚ), hC'A n₀ _ (ϖ' n₀).2⟩ : ↥A) ^ (eL n₀ * E₀) =
@@ -359,7 +361,7 @@ theorem solution
     refine ⟨w₀, hw₀, ua, ?_⟩
     apply Subtype.ext
     rw [hua]
-    simp only [SubmonoidClass.coe_pow, MulMemClass.coe_mul]
+    simp only [SubmonoidClass.coe_pow]
     have hϖ'eq : ((ϖ' n₀ : ↥(C' n₀)) : AlgebraicClosure ℚ) ^ eL n₀ = (π₀ : AlgebraicClosure ℚ) * v₁⁻¹ := by
       rw [hπ₀eq]; field_simp
     have hrw : r ^ w₀ * πt ^ w₀ = (ϖt : AlgebraicClosure ℚ) ^ w₀ := by

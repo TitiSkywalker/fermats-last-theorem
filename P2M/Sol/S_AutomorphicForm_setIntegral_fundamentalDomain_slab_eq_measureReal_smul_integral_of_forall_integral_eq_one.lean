@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_fundamentalDomain_slab_eq_measureReal_smul_integral_of_forall_integral_eq_one
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -79,7 +83,7 @@ theorem smulInvariantMeasure_map_restrict (μ : Measure G) [μ.IsMulLeftInvarian
   have hemb : MeasurableEmbedding (fun x : G => ι γ * x) := measurableEmbedding_mulLeft (ι γ)
   have := congrArg (fun ν : Measure G => ν A) hmap
   rw [hemb.map_apply] at this
-  simpa [Subgroup.smul_def, smul_eq_mul] using this
+  simpa [smul_eq_mul] using this
 
 theorem setLIntegral_eq_lintegral_mul_setLIntegral
     (μ : Measure G) [SFinite μ] [μ.IsMulLeftInvariant]
@@ -180,13 +184,12 @@ theorem isFundamentalDomain_image_mul_right (τ : Measure T) [τ.IsMulRightInvar
     (t₀ : T) (ht₀ : t₀ ∈ Subgroup.center T) :
     IsFundamentalDomain Γ.op ((fun t => t * t₀) '' D) τ := by
   have h := hD.image_of_equiv (ν := τ) (Equiv.mulRight t₀)
-    (by
-      simpa using (measurePreserving_mul_right τ t₀⁻¹).quasiMeasurePreserving)
+    ((measurePreserving_mul_right τ t₀⁻¹).quasiMeasurePreserving)
     (Equiv.refl _)
     (fun γ x => by
       simp only [Equiv.refl_apply, Equiv.coe_mulRight, op_smul_eq]
       rw [mul_assoc, mul_assoc, (Subgroup.mem_center_iff.mp ht₀ _)])
-  simpa using h
+  exact h
 
 theorem measure_inter_preimage_Icc_mul_eq (τ : Measure T) [τ.IsMulRightInvariant]
     (Γ : Subgroup T) [Countable Γ] {D : Set T} (hD : IsFundamentalDomain Γ.op D τ)
@@ -244,7 +247,7 @@ theorem measure_inter_preimage_Icc_mul_eq (τ : Measure T) [τ.IsMulRightInvaria
             rw [mul_one, h0, mul_zero] at this
             exact one_ne_zero (hs ▸ this)
           field_simp at this
-          nlinarith [this]
+          linarith [this]
         rw [inv_mul_cancel, hone, hNt₀] at h1'
         field_simp
         linarith [h1']
@@ -372,7 +375,7 @@ theorem setIntegral_eq_toReal_smul_integral
     have hset : {t : T | (ι t)⁻¹ * x ∈ S} =
         {t | N t ∈ Icc (NG x / (α * β) * α) (NG x / (α * β) * β)} := by
       ext t
-      simp only [mem_setOf_eq, hS_def, mem_Icc, hNGmul, hNι_inv]
+      simp only [mem_setOf_eq, hS_def, hNGmul, hNι_inv]
       have hNt : 0 < N t := hNGpos _
       have hx : 0 < NG x := hNGpos _
       have e1 : NG x / (α * β) * α = NG x / β := by field_simp

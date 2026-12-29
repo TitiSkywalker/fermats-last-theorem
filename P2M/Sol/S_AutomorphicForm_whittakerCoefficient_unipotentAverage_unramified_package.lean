@@ -1,26 +1,24 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_of_ideleNorm_det_mem_Icc
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_UnramifiedWhittaker_ZetaIntegrand
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_RightConvolution
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_and_contDiff_of_isFactorizableTestFn
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_AutomorphicForm_exists_forall_norm_rightConv_le_of_ideleNorm_det_mem_Icc
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_unipotentAverage_unramified_package
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] M4aHerbrand.IdeleGaloisDescent.mk.sizeOf_spec M4aHerbrand.IdeleGaloisDescent.mk.injEq ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -150,7 +148,7 @@ theorem scalarPi_mul_comm {K : Type*} [Field K] (π : K) (hπ : π ≠ 0) (N : G
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    simp [scalarPi, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
 
 theorem placeEmbed_scalarPi_mul_comm (v : HeightOneSpectrum (𝓞 F)) (π : v.adicCompletion F) (hπ : π ≠ 0)
     (Y : AdelicGL2 (𝓞 F) F) :
@@ -172,7 +170,7 @@ theorem diagOne_mul_unipotentGL2 {R : Type*} [CommRing R] (a : Rˣ) (x : R) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, diagOne_coe_apply, unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal]
+    simp [Units.val_mul, diagOne_coe_apply, unipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem diagOne_mem_levelOne_inf (w : (AdeleRing (𝓞 F) F)ˣ) (hw1 : (w : AdeleRing (𝓞 F) F).1 = 1)
     (hwu : finitePartUnits (𝓞 F) F w ∈ IsDedekindDomain.FiniteAdeleRing.unitIdeles (𝓞 F) F) (N : Ideal (𝓞 F)) :
@@ -190,7 +188,7 @@ theorem diagOne_mem_levelOne_inf (w : (AdeleRing (𝓞 F) F)ˣ) (hw1 : (w : Adel
     refine ⟨⟨fun i j v => ?_, fun v => ?_⟩, fun v => ?_⟩
     · rw [glFin_apply, diagOne_coe_apply]
       fin_cases i <;> fin_cases j
-      · simpa using hz v
+      · exact hz v
       · show ((0 : AdeleRing (𝓞 F) F).2) v ∈ _; exact zero_mem _
       · show ((0 : AdeleRing (𝓞 F) F).2) v ∈ _; exact zero_mem _
       · show ((1 : AdeleRing (𝓞 F) F).2) v ∈ _; exact one_mem _
@@ -343,7 +341,7 @@ theorem isHeckeCosetSystem_comp_equiv {G : Type*} [Group G] {U : Subgroup G} {gv
   refine ⟨fun k => h.mem_doubleCoset (e k), fun x hx => ?_, fun k k' hkk => ?_⟩
   · obtain ⟨i, hi⟩ := h.covers x hx
     exact ⟨e.symm i, by simpa using hi⟩
-  · have := h.mk_injective (a₁ := e k) (a₂ := e k') (by simpa using hkk)
+  · have := h.mk_injective (a₁ := e k) (a₂ := e k') (hkk)
     exact e.injective this
 
 theorem sum_option_eq_of_isHeckeCosetEigenfunctionAt
@@ -448,7 +446,7 @@ theorem placeEmbed_scalarPi_eq_centralScalar_det (v : HeightOneSpectrum (𝓞 F)
       rw [mapMatrix_localMat_self, RingHom.mapMatrix_apply, Matrix.diagonal_map (map_zero _), RingHom.map_det,
         mapMatrix_localMat_self, hsc, coe_diagPi, Matrix.det_fin_two_of]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
+      fin_cases i <;> fin_cases j <;> simp
     · rw [mapMatrix_localMat_of_ne (𝓞 F) F v _ hw, RingHom.mapMatrix_apply, Matrix.diagonal_map (map_zero _),
         RingHom.map_det, mapMatrix_localMat_of_ne (𝓞 F) F v _ hw, Matrix.det_one, Matrix.diagonal_one]
 
@@ -495,7 +493,7 @@ theorem scalarPi_mul_scalarPi {K : Type*} [Field K] (a b : K) (ha : a ≠ 0) (hb
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [scalarPi, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem scalarPi_congr {K : Type*} [Field K] {a b : K} (ha : a ≠ 0) (hb : b ≠ 0) (h : a = b) :
     scalarPi a ha = scalarPi b hb := by
@@ -512,11 +510,11 @@ theorem map_unitScalarGL {R K : Type*} [CommRing R] [Field K] [Algebra R K] (u u
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unitScalarGL, scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.GeneralLinearGroup.map_apply]
+    simp [unitScalarGL, scalarPi, Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
 theorem valued_det_repInf {K : Type*} [Field K] [Valued K (WithZero (Multiplicative ℤ))] (π : K) (hπ : π ≠ 0) :
     Valued.v ((repInf π hπ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).det = Valued.v π := by
-  simp [repInf, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two_of]
+  simp [repInf, Matrix.det_fin_two_of]
 
 end TransferW
 
@@ -633,7 +631,7 @@ theorem conjN
         = globalPoints (𝓞 F) F (unipotentGL2 β) := by
       refine Units.ext ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2, Matrix.GeneralLinearGroup.map_apply]
+      fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map_apply]
     rw [e, mul_assoc, mul_assoc, rightConv_globalPoints_mul hls.left_invariant, mul_assoc]
   intro v hv x g
   exact hNc v hv x g ΦB hleftN
@@ -750,7 +748,7 @@ theorem conjK
         = globalPoints (𝓞 F) F (unipotentGL2 β) := by
       refine Units.ext ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2, Matrix.GeneralLinearGroup.map_apply]
+      fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map_apply]
     rw [e, mul_assoc, mul_assoc, rightConv_globalPoints_mul hls.left_invariant, mul_assoc]
   intro v hv r g
   set k : AdelicGL2 (𝓞 F) F := placeEmbed F v (unipotent (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) r)) with hk
@@ -759,8 +757,7 @@ theorem conjK
     rw [hk]; congr 1
     refine Units.ext ?_
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [unipotent, LocalGL2.unipotentR, Matrix.GeneralLinearGroup.map_apply,
-      Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    fin_cases i <;> fin_cases j <;> simp [unipotent, LocalGL2.unipotentR, Matrix.GeneralLinearGroup.map_apply]
   have hΦk : ∀ h : AdelicGL2 (𝓞 F) F, ΦB (h * k) = ΦB h := by
     intro h
     rw [hΦG, hΦG]
@@ -892,7 +889,7 @@ theorem conjT
         = globalPoints (𝓞 F) F (unipotentGL2 β) := by
       refine Units.ext ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2, Matrix.GeneralLinearGroup.map_apply]
+      fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map_apply]
     rw [e, mul_assoc, mul_assoc, rightConv_globalPoints_mul hls.left_invariant, mul_assoc]
   intro v hv g
   haveI : SecondCountableTopology (AdeleRing (𝓞 F) F) := NumberField.AdeleRing.secondCountableTopology F
@@ -989,8 +986,7 @@ theorem conjT
       rw [hkx]; congr 1
       refine Units.ext ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [unipotent, LocalGL2.unipotentR, Matrix.GeneralLinearGroup.map_apply,
-        Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      fin_cases i <;> fin_cases j <;> simp [unipotent, LocalGL2.unipotentR, Matrix.GeneralLinearGroup.map_apply]
     have hnx : (unipotentGL2 x : AdelicGL2 (𝓞 F) F) = unipotentGL2 x' * kx := by
       conv_lhs => rw [hxeq]
       rw [unipotentGL2_add, unipotentGL2_singleAdele]
@@ -1161,7 +1157,7 @@ theorem conjZ
         = globalPoints (𝓞 F) F (unipotentGL2 β) := by
       refine Units.ext ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2, Matrix.GeneralLinearGroup.map_apply]
+      fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map_apply]
     rw [e, mul_assoc, mul_assoc, rightConv_globalPoints_mul hls.left_invariant, mul_assoc]
   intro v hv g
   set π : v.adicCompletion F := algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) (ϖ v) with hπdef
@@ -1352,7 +1348,7 @@ theorem conjU
         = globalPoints (𝓞 F) F (unipotentGL2 β) := by
       refine Units.ext ?_
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2, Matrix.GeneralLinearGroup.map_apply]
+      fin_cases i <;> fin_cases j <;> simp [globalPoints, Matrix.GeneralLinearGroup.map_apply]
     rw [e, mul_assoc, mul_assoc, rightConv_globalPoints_mul hls.left_invariant, mul_assoc]
   intro w hw1 hwS hwu g
   obtain ⟨Bi, Bf, hBst⟩ := hBstd

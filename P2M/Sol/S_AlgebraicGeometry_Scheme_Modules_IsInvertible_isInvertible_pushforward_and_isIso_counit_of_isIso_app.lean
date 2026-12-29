@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_forall_exists_isIso_pullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesBaseChangeHom
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionZeroScheme
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_baseChangeHom_of_isOpenImmersion
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_Hom_isIso_of_forall_exists_isIso_pullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isInvertible_pushforward_and_isIso_counit_of_isIso_app
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem bijective_sigma_app (U : W.Opens) (hg : IsIso (g.app U)) :
     have h1 : toUnitSection (g ⁻¹ᵁ U) (g.app U (ofUnitSection U a)) =
         toUnitSection (g ⁻¹ᵁ U) (g.app U (ofUnitSection U b)) := by rw [← key, ← key]; exact hab
     have h2 := congrArg (ofUnitSection (g ⁻¹ᵁ U)) h1
-    simp only [ofUnitSection_toUnitSection] at h2
+    simp only at h2
     exact ofUnitSection_injective U (hb.1 h2)
   · intro c
     obtain ⟨r, hr⟩ := hb.2 (ofUnitSection (g ⁻¹ᵁ U) c)

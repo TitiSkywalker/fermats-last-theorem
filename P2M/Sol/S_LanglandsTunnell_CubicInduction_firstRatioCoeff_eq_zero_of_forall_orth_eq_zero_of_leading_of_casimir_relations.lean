@@ -1,18 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.FDeriv.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Data.Nat.Choose.Sum
-import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
-import Theorems.Thm_Matrix_exists_upperTriangular_pos_diag_mul_orthogonal_eq_of_det_ne_zero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_whittaker3_upperUnipotent3_mul_and_norm_whittaker3_unipotentSubgroup3_mul
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Data.Nat.Choose.Sum
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_expLogSum_coeff_eq_zero_of_re_lt_of_norm_le_rpow
+public import Theorems.Thm_Matrix_exists_upperTriangular_pos_diag_mul_orthogonal_eq_of_det_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_firstRatioCoeff_eq_zero_of_forall_orth_eq_zero_of_leading_of_casimir_relations
 
 set_option autoImplicit false
@@ -163,10 +167,10 @@ theorem DS.mul_scal_comm {lam : ℝ} (hlam : lam ≠ 0) (x : GA) : x * DS.scal l
     rw [coe_archRealLift3 _ (DS.det_smul_idArr hlam)]
     ext i j
     rw [DS.archRealMat3_apply, Matrix.smul_apply, Matrix.one_apply]
-    simp only [Matrix.of_apply, Pi.smul_apply, DS.idArr, smul_eq_mul]
+    simp only [Matrix.of_apply, Pi.smul_apply, DS.idArr]
     by_cases hij : i = j
-    · subst hij; simp [Matrix.one_apply_eq, DS.cA]
-    · simp [Matrix.one_apply_ne hij, hij, DS.cA]; rfl
+    · subst hij; simp [DS.cA]
+    · simp [hij, DS.cA]; rfl
   rw [hc, Matrix.mul_smul, Matrix.smul_mul, mul_one, one_mul]
 
 noncomputable def DS.zA (lam : ℝ) (h : lam ≠ 0) : 𝔸ˣ where
@@ -193,10 +197,10 @@ theorem DS.scal_eq_centralScalarGL {lam : ℝ} (hlam : lam ≠ 0) :
     rw [coe_archRealLift3 _ (DS.det_smul_idArr hlam)]
     ext i j
     rw [DS.archRealMat3_apply, Matrix.smul_apply, Matrix.one_apply]
-    simp only [Matrix.of_apply, Pi.smul_apply, DS.idArr, smul_eq_mul]
+    simp only [Matrix.of_apply, Pi.smul_apply, DS.idArr]
     by_cases hij : i = j
     · subst hij; simp [Matrix.one_apply_eq, DS.cA]
-    · simp [Matrix.one_apply_ne hij, hij, DS.cA]; rfl
+    · simp [Matrix.one_apply_ne hij, hij]; rfl
   rw [hc]
   show DS.cA lam • (1 : Matrix (Fin 3) (Fin 3) 𝔸) = Matrix.scalar (Fin 3) ((DS.zA lam hlam : 𝔸ˣ) : 𝔸)
   rw [Matrix.scalar_apply, Matrix.smul_one_eq_diagonal]
@@ -246,7 +250,7 @@ theorem DS.archRealLift3_nArr (t : Fin 3 → Fin 3 → ℝ) (y₁ y₂ : ℝ) :
   ext i j
   rw [DS.archRealMat3_apply]
   fin_cases i <;> fin_cases j <;>
-    simp [DS.nArr, DS.ofR, upperUnipotent3] <;> rfl
+    simp [DS.nArr, upperUnipotent3] <;> rfl
 
 theorem DS.of_dArr_mul_of (t : Fin 3 → Fin 3 → ℝ) (ht : ∀ i j : Fin 3, j < i → t i j = 0)
     (hpos : ∀ i : Fin 3, 0 < t i i) {y₁ y₂ : ℝ} :
@@ -356,7 +360,7 @@ theorem DS.abs_log_pow_mul_rpow_half_le (j : ℕ) {w : ℝ} (hw : 0 < w) (hw1 : 
   have h2 : w ^ (1 / 2 : ℝ) ≤ w ^ ((j : ℝ) * (1 / (2 * ((j : ℝ) + 1)))) := by
     apply Real.rpow_le_rpow_of_exponent_ge hw hw1
     rw [mul_one_div, div_le_iff₀ (by positivity)]
-    nlinarith
+    linarith
   calc |Real.log w| ^ j * w ^ (1 / 2 : ℝ)
       ≤ |Real.log w| ^ j * w ^ ((j : ℝ) * (1 / (2 * ((j : ℝ) + 1)))) :=
         mul_le_mul_of_nonneg_left h2 (pow_nonneg (abs_nonneg _) _)
@@ -750,5 +754,4 @@ theorem solution
               ∀ y₂ : ℝ, 0 < y₂ → c i'' j'' y₂ k = 0) →
             (∀ (g₀ : AdelicGL 3 (𝓞 ℚ) ℚ), archComponent3 (𝓞 ℚ) ℚ g₀ ∈ orth3 →
               ∀ (j' : Fin J), j ≤ j' → ∀ (y₂ : ℝ), 0 < y₂ → c i j' y₂ g₀ = 0) →
-            ∀ (k : AdelicGL 3 (𝓞 ℚ) ℚ) (y₂ : ℝ), 0 < y₂ → c i j y₂ k = 0 := by
-  exact EXT.main ω N₂ a₂ ha₂ N₃ a₃ ha₃
+            ∀ (k : AdelicGL 3 (𝓞 ℚ) ℚ) (y₂ : ℝ), 0 < y₂ → c i j y₂ k = 0 := EXT.main ω N₂ a₂ ha₂ N₃ a₃ ha₃

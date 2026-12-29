@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_tensorProduct_exists_primitive_factor
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_ringHom_extend_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_linearIndependent_of_constantFieldExtension_of_isAlgClosed
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_tensorProduct_exists_primitive_factor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_regularProlongation_retraction_of_constantField_valuationSubring
 
 open IsLocalRing AlgebraicCurve
@@ -78,9 +83,9 @@ theorem solution
     rw [show z = eqv.symm c from hc_def ▸ (eqv.symm_apply_apply z).symm, hc0, map_zero]
   let R : Subring F' := Φ.range.toSubring
   have hFR : ∀ f : F, algebraMap F F' f ∈ R := fun f ↦
-    ⟨f ⊗ₜ[K] 1, by simp [Φ, Algebra.TensorProduct.lift_tmul]⟩
+    ⟨f ⊗ₜ[K] 1, by simp [Φ]⟩
   have hAR : ∀ a : A, algebraMap K' F' (a : K') ∈ R := fun a ↦
-    ⟨(1 : F) ⊗ₜ[K] a, by simp [Φ, Algebra.TensorProduct.lift_tmul, hAtoF']⟩
+    ⟨(1 : F) ⊗ₜ[K] a, by simp [Φ, hAtoF']⟩
   let eΦ : TensorProduct K F A ≃ₐ[K] Φ.range := AlgEquiv.ofInjective Φ hΦinj
   let φ : R →+* F := Ψ.toRingHom.comp eΦ.symm.toRingHom
   have heΦ : ∀ z, (eΦ z : F') = Φ z := fun z ↦ rfl
@@ -88,16 +93,16 @@ theorem solution
     intro f
     show Ψ (eΦ.symm ⟨_, hFR f⟩) = f
     have : (⟨_, hFR f⟩ : Φ.range) = eΦ (f ⊗ₜ[K] 1) :=
-      Subtype.ext (by simp [heΦ, Φ, Algebra.TensorProduct.lift_tmul])
+      Subtype.ext (by simp [heΦ, Φ])
     rw [this, AlgEquiv.symm_apply_apply]
-    simp [Ψ, Algebra.TensorProduct.lift_tmul, hσAlg]
+    simp [Ψ, Algebra.TensorProduct.lift_tmul]
   have hφA : ∀ a : A, φ ⟨_, hAR a⟩ = algebraMap K F (σ a) := by
     intro a
     show Ψ (eΦ.symm ⟨_, hAR a⟩) = _
     have : (⟨_, hAR a⟩ : Φ.range) = eΦ ((1 : F) ⊗ₜ[K] a) :=
       Subtype.ext (by simp [heΦ, Φ, Algebra.TensorProduct.lift_tmul, hAtoF'])
     rw [this, AlgEquiv.symm_apply_apply]
-    simp [Ψ, Algebra.TensorProduct.lift_tmul, hσAlg]
+    simp [Ψ, hσAlg]
 
   let Ω := AlgebraicClosure F
   let φΩ : R →+* Ω := (algebraMap F Ω).comp φ
@@ -145,7 +150,7 @@ theorem solution
   have hFO : ∀ f : F, algebraMap F F' f ∈ O := fun f ↦ hRO (hFR f)
 
   have hψR : ∀ r : R, ψ ⟨(r : F'), hRO r.2⟩ = algebraMap F Ω (φ r) := fun r ↦ by
-    have := RingHom.congr_fun hψφ r; (simp [φΩ] at this; exact this)
+    have := RingHom.congr_fun hψφ r; (simp at this; exact this)
 
   have hRscale : ∀ r : R, (r : F') ≠ 0 →
       ∃ c : K', c ≠ 0 ∧ ∃ hcr : c • (r : F') ∈ R, φ ⟨c • (r : F'), hcr⟩ ≠ 0 := by

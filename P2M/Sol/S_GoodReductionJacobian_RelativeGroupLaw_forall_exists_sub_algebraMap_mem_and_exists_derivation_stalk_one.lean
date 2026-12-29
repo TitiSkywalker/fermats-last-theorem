@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_forall_exists_sub_algebraMap_mem_and_exists_derivation_stalk_one
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem phi_mul (ρ : A →ₐ[k] k) (I : Ideal A) (hρ : ∀ a, a - algebraMap 
     simp only [Algebra.smul_def, map_mul]; ring
   rw [expand, map_add, map_sub, map_add, LinearMap.map_smul, LinearMap.map_smul,
     phi_algebraMap φ hφ1] at h
-  simp only [smul_eq_mul, add_zero] at h
+  simp only [add_zero] at h
   linear_combination h
 
 def tangentHom (ρ : A →ₐ[k] k) (I : Ideal A) (hρ : ∀ a, a - algebraMap k A (ρ a) ∈ I)
@@ -129,7 +135,7 @@ theorem ι_ρ₀ : ι k g L ≫ ρ₀ k g L = 𝟙 _ := by
 
 theorem ρ₀_ι (c : k) : (ρ₀ k g L).hom ((ι k g L).hom c) = c := by
   have := congrArg (fun f : CommRingCat.of k ⟶ CommRingCat.of k => f.hom c) (ι_ρ₀ k g L)
-  simpa [CommRingCat.hom_comp] using this
+  simpa using this
 
 theorem mem_maximalIdeal_of_map_eq_zero {A : Type} [CommRing A] [IsLocalRing A] {K : Type} [Field K]
     (f : A →+* K) [IsLocalHom f] (a : A) (h : f a = 0) : a ∈ maximalIdeal A := by
@@ -420,20 +426,20 @@ theorem main [Algebra k ↑(G.presheaf.stalk (ePt k g L))]
       algebraMap k (TrivSqZeroExt ↑(G.presheaf.stalk (ePt k g L)) ↑(G.presheaf.stalk (ePt k g L))) c := fun c => by
     rw [TrivSqZeroExt.algebraMap_eq_inl', halg]
     have := congrArg (fun f : CommRingCat.of k ⟶ Aε k g L => f.hom c) hι
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+    simp only [CommRingCat.hom_comp] at this
     exact this
   let q : ↑(G.presheaf.stalk (ePt k g L)) →ₐ[k]
       TrivSqZeroExt ↑(G.presheaf.stalk (ePt k g L)) ↑(G.presheaf.stalk (ePt k g L)) := ⟨ψ.hom, hqc⟩
   have hq : ∀ a, (q a).fst = a := fun a => by
     have := congrArg (fun f : G.presheaf.stalk (ePt k g L) ⟶ G.presheaf.stalk (ePt k g L) => f.hom a) hfst
-    simp [CommRingCat.hom_comp] at this
+    simp at this
     exact this
   refine ⟨derivationOfHom q hq, fun a => ?_⟩
   show (ψ.hom a).snd - algebraMap k _ (φ a) ∈ _
   rw [halg]
   apply mem_maximalIdeal_of_map_eq_zero (ρ₀ k g L).hom
   have := congrArg (fun f : G.presheaf.stalk (ePt k g L) ⟶ CommRingCat.of (DualNumber k) => (f.hom a).snd) hres
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
+  simp only [CommRingCat.hom_comp] at this
   change (tszeMap (ρ₀ k g L).hom (ψ.hom a)).snd = (τ a).snd at this
   rw [snd_tszeMap, snd_tangentHom] at this
   rw [map_sub, this, ρ₀_ι, sub_self]

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateDimensionShift
-import Definitions.Def_GroupCohomology_TateResCor
-import Theorems.Thm_Rep_tateH0Cores_comp_tateH0Res
-import Theorems.Thm_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
-import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
-import Theorems.Thm_Rep_nonempty_tateCohomology_res_dimShiftUpObj_iso_res
-import Theorems.Thm_Rep_nonempty_tateCohomology_res_iso_res_dimShiftDownObj
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateDimensionShift
+public import Definitions.Def_GroupCohomology_TateResCor
+public import Theorems.Thm_Rep_tateH0Cores_comp_tateH0Res
+public import Theorems.Thm_Rep_nonempty_tateCohomology_dimShiftUpObj_iso
+public import Theorems.Thm_Rep_nonempty_tateCohomology_iso_dimShiftDownObj
+public import Theorems.Thm_Rep_nonempty_tateCohomology_res_dimShiftUpObj_iso_res
+public import Theorems.Thm_Rep_nonempty_tateCohomology_res_iso_res_dimShiftDownObj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_isZero_tateCohomology_of_forall_sylow
 attribute [-simp] Rep.coe_tateδneg2_apply
 
@@ -19,7 +24,7 @@ namespace P2mS26R5
 
 lemma eq_zero_of_isZero {k : Type u} [CommRing k] {M : ModuleCat.{u} k} (h : CategoryTheory.Limits.IsZero M) (x : M) : x = 0 := by
   have := congrArg (fun φ : M ⟶ M => φ.hom x) (h.eq_of_src (𝟙 M) 0)
-  simpa using this
+  exact this
 
 lemma eq_zero_of_forall_sylow_index_smul_eq_zero {k : Type*} [CommRing k] {M : Type*} [AddCommGroup M] [Module k M]
     {G : Type*} [Group G] [Finite G] (x : M)

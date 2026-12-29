@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_liesOver_of_liesOver
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_liesOver_of_liesOver
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Divisor_pullbackAlong_liesOver_of_liesOver
+public import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_liesOver_of_liesOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_conorm_correspondence_eq_correspondence_conorm
 
 set_option autoImplicit false

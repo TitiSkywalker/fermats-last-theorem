@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Theorems.Thm_IsRegularLocalRing_exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Theorems.Thm_IsRegularLocalRing_exists_algEquiv_mvPowerSeries_quotient_span_C_sub_of_maximalIdeal_eq_span_pair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsRegularLocalRing_exists_ringEquiv_mvPowerSeries_quotient_drinfeldForm_of_eq_mul
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -19,7 +24,7 @@ lemma constantCoeff_eq_zero_of_mem_span_X {r : MvPowerSeries (Fin 2) W}
       RingHom.ker (constantCoeff : MvPowerSeries (Fin 2) W →+* W) := by
     rw [Ideal.span_le]
     rintro x hx
-    rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, constantCoeff_X]
+    rcases hx with rfl | rfl <;> simp [constantCoeff_X]
   exact hle hr
 
 lemma constantCoeff_eq_zero_of_mem_span_X_pow {n : ℕ} (hn : n ≠ 0) {r : MvPowerSeries (Fin 2) W}

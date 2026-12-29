@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_isNicePinned_twistedDatum_formalBaseChange_of_isNicePinned_rsDatum
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_isNicePinned_twistedDatum_formalBaseChange_of_isNicePinned_rsDatum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_equiv_of_span_singleton_eq
 
 set_option autoImplicit false
@@ -121,10 +127,10 @@ theorem vec_smulK (E : FrameIso 𝒪 K 𝒪' K') (c : K) (v : Fin 2 → K) : E.v
   ext i; simp
 
 @[scoped simp] theorem symm_vec_vec (E : FrameIso 𝒪 K 𝒪' K') (v : Fin 2 → K) : E.symm.vec (E.vec v) = v := by
-  ext i; simp [vec, symm]
+  ext i; simp [vec]
 
 @[scoped simp] theorem vec_symm_vec (E : FrameIso 𝒪 K 𝒪' K') (w : Fin 2 → K') : E.vec (E.symm.vec w) = w := by
-  ext i; simp [vec, symm]
+  ext i; simp [vec]
 
 def latticeSub (E : FrameIso 𝒪 K 𝒪' K') (L : Submodule 𝒪 (Fin 2 → K)) : Submodule 𝒪' (Fin 2 → K') where
   carrier := E.vec '' (L : Set (Fin 2 → K))

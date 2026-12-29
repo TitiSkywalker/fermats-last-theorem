@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
-import Theorems.Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
-import Theorems.Thm_AlgebraicGeometry_isClosed_singleton_base_of_isClosed_singleton_of_locallyOfFiniteType
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_SpecMap_comp_eq_of_isAlgClosed_of_isClosed_singleton
+public import Theorems.Thm_AlgebraicGeometry_jacobsonSpace_of_locallyOfFiniteType
+public import Theorems.Thm_AlgebraicGeometry_isClosed_singleton_base_of_isClosed_singleton_of_locallyOfFiniteType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_irreducibleSpace_of_bijective_sections_of_topologicalKrullDim_le_one
 
 set_option autoImplicit false
@@ -25,10 +30,10 @@ theorem hom_eq_of_retraction {Y : Scheme.{u}} (y : Y) (ι : CommRingCat.of k ⟶
     (hφ : ι ≫ φ = 𝟙 _) (hψ : ι ≫ ψ = 𝟙 _) : φ = ψ := by
   have hφ' : ∀ b, φ.hom (ι.hom b) = b := fun b => by
     have := congrArg (fun f : CommRingCat.of k ⟶ CommRingCat.of k => f.hom b) hφ
-    simpa using this
+    exact this
   have hψ' : ∀ b, ψ.hom (ι.hom b) = b := fun b => by
     have := congrArg (fun f : CommRingCat.of k ⟶ CommRingCat.of k => f.hom b) hψ
-    simpa using this
+    exact this
   have hinj : Function.Injective φ.hom := φ.hom.injective
   have hsurj : ∀ a, ι.hom (φ.hom a) = a := fun a => hinj (by rw [hφ'])
   ext a
@@ -175,7 +180,7 @@ theorem irreducibleSpace_of_bijOn_closedPoints [NoetherianSpace T] [JacobsonSpac
         isClosed_closure.isLocallyClosed
     have hut₂ : u t₂ ∈ closure ({u t} : Set Y) := by
       have := image_closure_subset_closure_image hu ⟨t₂, ht₂cl, rfl⟩
-      simpa [Set.image_singleton] using this
+      simpa using this
     rw [hut, (hmaps ht₁S.2).closure_eq, Set.mem_singleton_iff] at hut₂
     have heq : t₂ = t₁ := hinj ht₂c ht₁S.2 hut₂
     exact not_mem_of_mem_compOpen hC₂ (Ne.symm hne) ht₁S.1 (heq ▸ hcl_sub ht₂cl)
@@ -253,7 +258,7 @@ theorem finite_of_isClosed_ne_univ [IrreducibleSpace Y] [NoetherianSpace Y] [T0S
     have hAB : A < B := hlt₁
     have hBC : B < C := hlt₂
     let p : LTSeries (IrreducibleCloseds Y) :=
-      ((RelSeries.singleton _ A).snoc B (by simpa using hAB)).snoc C (by simpa using hBC)
+      ((RelSeries.singleton _ A).snoc B (hAB)).snoc C (by simpa using hBC)
     have hp : p.length = 2 := rfl
     have := Order.LTSeries.length_le_krullDim p
     rw [hp] at this
@@ -325,14 +330,14 @@ theorem solution
     obtain ⟨s, hs, rfl⟩ := exists_section_of_isClosed fT t ht
     have h : (s ≫ u) ≫ fY = 𝟙 _ := by rw [Category.assoc, hu, hs]
     have := isClosed_singleton_base_of_section fY (s ≫ u) h
-    simpa using this
+    exact this
   have hinj' : Set.InjOn u.base (closedPoints ↑T) := by
     intro t₁ h₁ t₂ h₂ heq
     obtain ⟨s₁, hs₁, rfl⟩ := exists_section_of_isClosed fT t₁ h₁
     obtain ⟨s₂, hs₂, rfl⟩ := exists_section_of_isClosed fT t₂ h₂
     have e : s₁ ≫ u = s₂ ≫ u :=
       section_eq_of_base_eq fY _ _ (by rw [Category.assoc, hu, hs₁]) (by rw [Category.assoc, hu, hs₂])
-        (by simpa using heq)
+        (heq)
     rw [hinj s₁ s₂ hs₁ hs₂ e]
   have hsurj' : Set.SurjOn u.base (closedPoints ↑T) (closedPoints ↑Y) := by
     intro y hy

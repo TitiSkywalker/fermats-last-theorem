@@ -1,9 +1,15 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
-import Mathlib.Analysis.Complex.IntegerCompl
-import Mathlib.Geometry.Manifold.Notation
-import P2M.Util
-import P2M.Sol.S_WLight_weierstrassP_qExpansion_package
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.IntegerCompl
+public import Mathlib.Geometry.Manifold.Notation
+public import P2M.Util
+public import P2M.Sol.S_WLight_weierstrassP_qExpansion_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Complex Real
 open scoped UpperHalfPlane Manifold

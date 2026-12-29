@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Theorems.Thm_AutomorphicForm_hasSum_whittakerCoefficient
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_one_ne_zero_of_isIsotypicCuspFormAt_of_ne_zero
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -32,7 +37,7 @@ theorem continuous_unipotentGL2_val :
     Continuous fun t : A => ((unipotentGL2 t : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) := by
   refine continuous_matrix fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp only [unipotentGL2_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [unipotentGL2_coe, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     fun_prop
 
@@ -69,18 +74,18 @@ theorem unipotentGL2_mul_globalPoints_diag (α : F) (hα : α ≠ 0) (x : AdeleR
   apply Units.ext
   have hαA : algebraMap F (AdeleRing (𝓞 F) F) α * algebraMap F (AdeleRing (𝓞 F) F) α⁻¹ = 1 := by
     rw [← map_mul, mul_inv_cancel₀ hα, map_one]
-  simp only [Units.val_mul, unipotentGL2_coe, globalPoints]
+  simp only [Units.val_mul, globalPoints]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, ← mul_assoc, hαA]
+    simp [Matrix.mul_apply, ← mul_assoc, hαA]
 
 theorem unipotentGL2_algebraMap (k : F) :
     (unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) k) : AdelicGL2 (𝓞 F) F)
       = globalPoints (𝓞 F) F (unipotentGL2 k) := by
   apply Units.ext
-  simp only [unipotentGL2_coe, globalPoints]
+  simp only [globalPoints]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 end Diagonal
 
@@ -129,7 +134,7 @@ theorem whittakerCoefficient_eq_one_diag
         * ψ (-(algebraMap F (AdeleRing (𝓞 F) F) 1 * x))
         ∂(ProbabilityTheory.cond (AdelicHaar.adelicAddHaar (𝓞 F) F) (adelicBox F))) = _
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [hf_def]
+    simp only
     rw [← mul_assoc, unipotentGL2_mul_globalPoints_diag, mul_assoc, hleft, map_one, one_mul]
   rw [hL, hR, hcov]
 

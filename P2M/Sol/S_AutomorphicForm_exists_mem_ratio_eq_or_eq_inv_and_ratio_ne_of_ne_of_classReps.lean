@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_TwistedNormClasses
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_TwistedNormClasses
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mem_ratio_eq_or_eq_inv_and_ratio_ne_of_ne_of_classReps
 
 set_option autoImplicit false
@@ -45,7 +51,7 @@ theorem map_one_eq (g : GL (Fin 2) K) :
     Matrix.GeneralLinearGroup.map ((1 : K ≃ₐ[K] K) : K →+* K) g = g := by
   apply Units.ext
   ext i j
-  simp [Matrix.GeneralLinearGroup.map]
+  simp
 
 theorem charpoly_diag2 (u : Kˣ) :
     ((diag2 u 1 : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).charpoly =
@@ -60,7 +66,7 @@ theorem map_algebraMap_self_eq (g : GL (Fin 2) K) :
     Matrix.GeneralLinearGroup.map (algebraMap K K) g = g := by
   apply Units.ext
   ext i j
-  simp [Matrix.GeneralLinearGroup.map]
+  simp
 
 theorem isNormRep_self (u : Kˣ) :
     LT.TwistedNorm.IsNormRep (1 : K ≃ₐ[K] K) (diag2 u 1) (diag2 u 1) := by

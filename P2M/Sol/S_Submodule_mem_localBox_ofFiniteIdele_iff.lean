@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Submodule_FiniteAdeleBox
+public import Definitions.Def_Submodule_LocalBox
+public import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
+public import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
+public import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_mem_localBox_ofFiniteIdele_iff
 
 set_option autoImplicit false
@@ -100,5 +105,4 @@ theorem solution
     (x : D ⊗[ℚ] v.adicCompletion ℚ) :
     x ∈ Submodule.localBox (Submodule.ofFiniteIdele Λ g) v ↔
       ∃ y ∈ Submodule.localBox Λ v,
-        x = Submodule.finiteAdeleEvalAt D v (g : D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) * y := by
-  exact LBOfIdele.main Λ hfg hsp g v x
+        x = Submodule.finiteAdeleEvalAt D v (g : D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) * y := LBOfIdele.main Λ hfg hsp g v x

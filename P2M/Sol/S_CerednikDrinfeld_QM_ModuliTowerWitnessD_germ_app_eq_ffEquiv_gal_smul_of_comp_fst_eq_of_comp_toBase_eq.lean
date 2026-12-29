@@ -1,8 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliTower
-import Definitions.Def_CerednikDrinfeld_QMModuliTowerD
-import Mathlib
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_eq_of_forall_smul_place_eq
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliTower
+public import Definitions.Def_CerednikDrinfeld_QMModuliTowerD
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_eq_of_forall_smul_place_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_ModuliTowerWitnessD_germ_app_eq_ffEquiv_gal_smul_of_comp_fst_eq_of_comp_toBase_eq
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -95,7 +99,7 @@ theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
       (algebraMap (X.presheaf.stalk x) X.functionField).range := by
   haveI : IsIso (e.hom.stalkMap x) := inferInstance
   ext b
-  simp only [Subring.mem_map, RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+  simp only [RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   constructor
   · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
     exact ⟨e.hom.stalkMap x a, (pull_algebraMap e.hom (specializes_of_iso e) x a).symm⟩
@@ -111,7 +115,7 @@ theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
       ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) := by
   have h := congrArg (fun S : Subring X.functionField => (S : Set X.functionField))
     (map_equivOfIso_range_stalk e x)
-  simpa [Subring.coe_map] using h
+  simpa using h
 
 end FunctionFieldPull
 
@@ -125,7 +129,7 @@ theorem pull_baseToFunctionField_map [IsIntegral X] [IsIntegral Y] {K K' : Type 
     (cX : X ⟶ Spec (CommRingCat.of K')) (cY : Y ⟶ Spec (CommRingCat.of K)) (τ : K →+* K')
     (hf : f ≫ cY = cX ≫ Spec.map (CommRingCat.ofHom τ)) (a : K) :
     pull f h (baseToFunctionField cY a) = baseToFunctionField cX (τ a) := by
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
+  simp only [RingHom.coe_comp, Function.comp_apply]
   change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) = X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
   have key : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
@@ -210,10 +214,10 @@ theorem solution
     Limits.pullback.lift_snd _ _ _
   have hSpec1 : Spec.map (CommRingCat.ofHom σr) ≫ Spec.map (CommRingCat.ofHom σr') = 𝟙 _ := by
     rw [← Spec.map_comp, ← Spec.map_id]; congr 1
-    exact CommRingCat.hom_ext (by simpa [CommRingCat.hom_comp] using hσσ')
+    exact CommRingCat.hom_ext (by simpa using hσσ')
   have hSpec2 : Spec.map (CommRingCat.ofHom σr') ≫ Spec.map (CommRingCat.ofHom σr) = 𝟙 _ := by
     rw [← Spec.map_comp, ← Spec.map_id]; congr 1
-    exact CommRingCat.hom_ext (by simpa [CommRingCat.hom_comp] using hσ'σ)
+    exact CommRingCat.hom_ext (by simpa using hσ'σ)
   have ht1 : tσ ≫ tσ' = 𝟙 _ := by
     apply Limits.pullback.hom_ext
     · rw [Category.assoc, tσ'_fst, tσ_fst, Category.id_comp]
@@ -301,7 +305,7 @@ theorem solution
             𝔐.C.functionField)).range := by
       rw [h]; rfl
     rw [hz]
-    simp only [RingHom.mem_range, RingHom.coe_comp, Function.comp_apply, Set.mem_image, SetLike.mem_coe,
+    simp only [RingHom.coe_comp, Function.comp_apply, Set.mem_image, SetLike.mem_coe,
       RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
     constructor
     · rintro ⟨w, rfl⟩; exact ⟨_, ⟨w, rfl⟩, rfl⟩

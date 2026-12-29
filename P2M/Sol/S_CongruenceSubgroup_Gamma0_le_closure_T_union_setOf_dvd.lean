@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.Data.ZMod.Units
-import Mathlib.RingTheory.Int.Basic
-import Mathlib.Tactic.Group
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.RingTheory.Int.Basic
+public import Mathlib.Tactic.Group
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_Gamma0_le_closure_T_union_setOf_dvd
 
 set_option autoImplicit false
@@ -60,7 +66,7 @@ theorem T_zpow_mul_mul_T_zpow_apply (j j' : ℤ) (γ : Matrix.SpecialLinearGroup
           + ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 + j * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1) := by
   constructor <;>
   · simp [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow, Matrix.mul_apply,
-      Matrix.vecMul, dotProduct, Fin.sum_univ_succ]
+      Matrix.vecMul, dotProduct]
     try ring
 
 end AlliAux1Gen

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_Measure_gram_smul_map_volume_eq_of_span_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_mixedEmbedding_gram_trace_smul_map_volume_eq_two_pow_nrComplexPlaces_smul_volume
 
 set_option autoImplicit false
@@ -126,7 +131,7 @@ theorem det_gram_std :
       (-4 : ℝ) ^ nrComplexPlaces K := by
   rw [gram_std_eq_diagonal, Matrix.det_diagonal, Fintype.prod_sum_type, Fintype.prod_prod_type]
   simp only [dg, Sum.elim_inl, Sum.elim_inr, Finset.prod_const_one, one_mul, Fin.prod_univ_two,
-    Fin.isValue, if_true, one_ne_zero, if_false]
+    if_true, one_ne_zero, if_false]
   rw [Finset.prod_const, Finset.card_univ]
   norm_num
 
@@ -163,7 +168,7 @@ theorem map_sum_smul_sB_volume :
     rw [Module.Basis.map_apply, Pi.basisFun_apply]
     change (sB K).equivFun.symm (Pi.single i 1) = sB K i
     rw [Module.Basis.equivFun_symm_apply]
-    simp [Pi.single_apply]
+    simp
   rw [hfun, hvol, Module.Basis.map_addHaar, hmap, sB, Module.Basis.addHaar_reindex, addHaar_stdBasis]
 
 theorem sqrt_abs_det_gram_sB :

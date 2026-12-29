@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Theorems.Thm_CerednikDrinfeld_Omega_vertexTube_eq_and_edgeTube_eq_of_coe_eq_affine
-import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_residueSystem_of_finite_quotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Theorems.Thm_CerednikDrinfeld_Omega_vertexTube_eq_and_edgeTube_eq_of_coe_eq_affine
+public import Theorems.Thm_CerednikDrinfeld_Omega_exists_finset_residueSystem_of_finite_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_finset_edgeRegion_eq_tube_and_pmoebius_inv_eq_of_coe_eq_affine
 
 set_option autoImplicit false
@@ -194,7 +199,7 @@ theorem solution
     have hmul : (g : Matrix (Fin 2) (Fin 2) K₀) * gi = 1 := by
       rw [hg, hgi]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ hpm] <;> (try field_simp) <;> (try ring)
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_inv_cancel₀ hpm] <;> (try field_simp) <;> (try ring)
     have hginv : ((g⁻¹ : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) = gi := by
       rw [Matrix.coe_units_inv]; exact Matrix.inv_eq_right_inv hmul
     have e10 : (g⁻¹ : GL (Fin 2) K₀) 1 0 = 0 := by

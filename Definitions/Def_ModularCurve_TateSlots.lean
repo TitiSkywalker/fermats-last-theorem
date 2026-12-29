@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_TateFormal
-import Mathlib.RingTheory.MvPowerSeries.Substitution
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

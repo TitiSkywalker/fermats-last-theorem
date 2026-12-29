@@ -1,21 +1,24 @@
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_FreyPackage_freyCurveInt_discr_ne_zero
-import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
-import Theorems.Thm_FreyPackage_not_dvd_freyCurveInt_c4
-import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
-import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
-import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_torsion_of_not_inZeroComponentAt
-import Theorems.Thm_WeierstrassCurve_valuation_discriminant_eq_of_criticalCentre
-import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
-import Theorems.Thm_ValuationSubring_residue_ne_zero_iff_valuation_eq_one
-import Theorems.Thm_ValuationSubring_residue_eq_residue_iff_valuation_sub_lt_one
-import Theorems.Thm_WeierstrassCurve_inZeroComponentAt_add_of_level_eq_of_branch_ne
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_FreyPackage
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Theorems.Thm_FreyPackage_freyCurveInt_discr_ne_zero
+public import Theorems.Thm_FreyPackage_dvd_freyCurveInt_discr_iff
+public import Theorems.Thm_FreyPackage_not_dvd_freyCurveInt_c4
+public import Theorems.Thm_WeierstrassCurve_exists_criticalCentre_of_multiplicativeReduction
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_valuation_map_eq_of_mem_decompositionSubgroup
+public import Theorems.Thm_WeierstrassCurve_slope_mem_of_shallow
+public import Theorems.Thm_WeierstrassCurve_valuation_pow_eq_of_torsion_of_not_inZeroComponentAt
+public import Theorems.Thm_WeierstrassCurve_not_inZeroComponentAt_some_iff_of_criticalCentre
+public import Theorems.Thm_ValuationSubring_residue_ne_zero_iff_valuation_eq_one
+public import Theorems.Thm_ValuationSubring_residue_eq_residue_iff_valuation_sub_lt_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FreyPackage_frey_exists_decomposition_branch_swap_of_a_mod_eight
 attribute [-instance] WeierstrassCurve.Affine.Point.instFinite
 
@@ -266,7 +269,7 @@ theorem solution
     push_cast
     ring
   rw [hzeq] at hresz
-  simp only [map_sub, map_add, map_mul, map_pow, hresa₂, hresx₀, mul_zero, add_zero] at hresz
+  simp only [map_sub, map_add, map_mul, map_pow, hresa₂, hresx₀, add_zero] at hresz
 
   have hΛσA : σ lam ∈ A :=
     ValuationSubring.mem_of_valuation_le_one A _ (by rw [hvmap]; exact hvle hΛA)

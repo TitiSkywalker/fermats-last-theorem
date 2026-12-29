@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower
-import Theorems.Thm_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat
-import Theorems.Thm_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_TensorProduct_nonempty_algEquiv_tensor_quotient_of_isScalarTower
+public import Theorems.Thm_ringKrullDim_localization_eq_one_of_isPrincipalIdealRing_of_flat
+public import Theorems.Thm_IsIntegrallyClosed_mem_span_singleton_of_mul_mem_of_isIntegral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_ringKrullDim_localization_tensor_eq_one_of_irreducible
 
 open scoped TensorProduct Polynomial
@@ -137,7 +142,7 @@ theorem ringKrullDim_localization_eq_of_ringEquiv {C T : Type*} [CommRing C] [Co
           intro hx
           apply hy
           show e.symm.toRingHom y ∈ m
-          simpa using hx)
+          exact hx)
   rw [ringKrullDim_eq_of_ringEquiv eL]
   exact hT _
 

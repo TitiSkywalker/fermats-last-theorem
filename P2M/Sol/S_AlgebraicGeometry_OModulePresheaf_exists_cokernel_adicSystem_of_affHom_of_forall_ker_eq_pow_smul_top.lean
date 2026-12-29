@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_AffHom_exists_isQuasicoherent_surjective_ker_eq_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_cokernel_adicSystem_of_affHom_of_forall_ker_eq_pow_smul_top
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem descend_apply (f : M →ₗ[R] Q) (hf : Function.Surjective f) (g : M �
   simp only [descend, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
   have : (f.quotKerEquivOfSurjective hf).symm (f m) = Submodule.Quotient.mk m := by
     apply (f.quotKerEquivOfSurjective hf).injective
-    simp [LinearMap.quotKerEquivOfSurjective]
+    simp
   rw [this, Submodule.liftQ_apply]
 
 theorem descend_comp (f : M →ₗ[R] Q) (hf : Function.Surjective f) (g : M →ₗ[R] N)
@@ -55,8 +60,7 @@ theorem ker_le (k : ℕ) (U : P.affineOpens) :
   intro x hx
   rw [hθk] at hx
   obtain ⟨y, rfl⟩ := hx
-  have hy : (π k).app U ((u (k + 1)).app U y) = (u k).app U ((φ k).app U y) := by
-    simpa using LinearMap.congr_fun (huc k U) y
+  have hy : (π k).app U ((u (k + 1)).app U y) = (u k).app U ((φ k).app U y) := LinearMap.congr_fun (huc k U) y
   rw [LinearMap.mem_ker, LinearMap.comp_apply, hy, ← LinearMap.mem_ker, hθk]
   exact ⟨_, rfl⟩
 
@@ -126,11 +130,11 @@ theorem ker_gamma (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective
     · intro hc
       obtain ⟨p, rfl⟩ := hθs (k + 1) U c
       refine ⟨p, ?_, rfl⟩
-      simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.comp_apply]
+      simp only [SetLike.mem_coe, LinearMap.mem_ker]
       rw [LinearMap.mem_ker, gamma_app_theta huc hθs hθk] at hc
       exact hc
     · rintro ⟨p, hp, rfl⟩
-      simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.comp_apply] at hp
+      simp only [SetLike.mem_coe, LinearMap.comp_apply] at hp
       rw [LinearMap.mem_ker, gamma_app_theta huc hθs hθk]
       exact hp
   rw [h1, ker_comp_eq huc hθk hφs k U, Submodule.map_sup, hπk, Submodule.map_smul'',

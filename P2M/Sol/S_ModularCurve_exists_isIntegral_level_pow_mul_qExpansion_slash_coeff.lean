@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_fricke_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_coeff
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex WeierstrassCurve.Affine.Point.instFinite TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units ModularCurve.JH.torsionGaloisRep_apply TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply
@@ -27,11 +32,9 @@ section IntAway
 
 variable {M : ℕ}
 
-theorem isIntegral_intCast (z : ℤ) : IsIntegral ℤ (z : ℂ) := by
-  simpa using isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z)
+theorem isIntegral_intCast (z : ℤ) : IsIntegral ℤ (z : ℂ) := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := z)
 
-theorem isIntegral_natCast (n : ℕ) : IsIntegral ℤ (n : ℂ) := by
-  simpa using isIntegral_intCast (n : ℤ)
+theorem isIntegral_natCast (n : ℕ) : IsIntegral ℤ (n : ℂ) := isIntegral_intCast (n : ℤ)
 
 def IntAt (M : ℕ) (a : ℕ) (x : ℂ) : Prop := IsIntegral ℤ ((M : ℂ) ^ a * x)
 
@@ -77,7 +80,7 @@ section Group
 variable {M : ℕ}
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
@@ -116,12 +119,12 @@ theorem det_conjMat (δ : SL(2, ℤ)) (h : (M : ℤ) ∣ δ 1 0) : (conjMat M δ
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (M : ℤ) 0 with h0 | h0
-  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (M : ℤ) * c / M = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -147,7 +150,7 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (M : ℤ) ∣ δ 1 0) (hM :
     rw [hc]; exact Int.mul_ediv_cancel_left _ hM'
   simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hM]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
+    simp [Matrix.mul_apply, h10, hc] <;> ring
 
 theorem dvd_of_mem_Gamma1_sq {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma1 (M ^ 2)) : (M : ℤ) ∣ δ 1 0 := by
   rw [Gamma1_mem] at hδ
@@ -190,7 +193,7 @@ theorem le_conj_translate (β : SL(2, ℤ)) :
   refine ⟨β * conjSL δ (dvd_of_mem_Gamma1_sq hδ) * β⁻¹,
     Gamma_le_Gamma1 M (conj_mem_Gamma β (conjSL_mem_Gamma hδ hM)), ?_⟩
   rw [map_mul, map_mul, map_inv, ← heckeDiag_mul_mul_inv (dvd_of_mem_Gamma1_sq hδ) hM]
-  simp only [_root_.mul_inv_rev, mul_assoc]
+  simp only [mul_assoc]
   rfl
 
 def frickeGL (N : ℕ) [NeZero N] : GL (Fin 2) ℝ :=
@@ -210,7 +213,7 @@ theorem det_frickeConjMat {N : ℕ} (δ : SL(2, ℤ)) (h : (N : ℤ) ∣ δ 1 0)
   have hdet := Matrix.SpecialLinearGroup.det_coe δ
   rw [Matrix.det_fin_two] at hdet ⊢
   have h1 : (N : ℤ) * c / N = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c hN
-  simp only [frickeConjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  simp only [frickeConjMat, Matrix.of_apply, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
   linear_combination hdet
 
@@ -233,7 +236,7 @@ theorem frickeGL_mul_mul_inv {N : ℕ} [NeZero N] (δ : SL(2, ℤ)) (h : (N : �
   have e11 : (frickeConjSL δ ⟨c, hc⟩ hN' : SL(2, ℤ)) 1 1 = δ 0 0 := rfl
   simp only [Matrix.GeneralLinearGroup.coe_mul, val_frickeGL]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e10, e11, hc', hc] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e10, e11, hc] <;> ring
 
 theorem le_conj_frickeGL (N : ℕ) [NeZero N] :
     Γ₁(N) ≤ ConjAct.toConjAct (frickeGL N)⁻¹ • Γ₁(N) := by
@@ -272,11 +275,11 @@ theorem scalarGL_smul (τ : ℍ) : scalarGL M • τ = τ := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos det_scalarGL_pos]
   have hM : (M : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne M
-  simp [UpperHalfPlane.num, UpperHalfPlane.denom, val_scalarGL]
+  simp [UpperHalfPlane.num, UpperHalfPlane.denom]
   field_simp
 
 theorem denom_scalarGL (τ : ℍ) : UpperHalfPlane.denom (scalarGL M) τ = M := by
-  simp [UpperHalfPlane.denom, val_scalarGL]
+  simp [UpperHalfPlane.denom]
 
 theorem σ_scalarGL : UpperHalfPlane.σ (scalarGL M) = .refl ℝ ℂ := by
   rw [UpperHalfPlane.σ, if_pos det_scalarGL_pos]
@@ -307,7 +310,7 @@ theorem heckeDiag_mul_frickeGL :
       from rfl, ModularGroup.S]
     fin_cases i <;> fin_cases j <;> simp
   rw [hS]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> push_cast <;> ring
 
 end Group
 
@@ -337,7 +340,7 @@ theorem natCast_mem_strictPeriods_conj (β : SL(2, ℤ)) :
     ext i j
     rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
       ModularGroup.coe_T_zpow]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply]
+    fin_cases i <;> fin_cases j <;> simp
   rw [map_mul, map_mul, map_inv, hT]
 
 theorem periodic_slash (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) :
@@ -368,7 +371,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 theorem coeff_slash_eq_of_hasSum (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) {c : ℕ → ℂ}
@@ -409,7 +412,7 @@ theorem coeff_qExpansion_Fform (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) (n
     rw [qParam_heckeDiag_smul, ← Fform_apply] at this
     convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
     funext m
-    simp only [hc, smul_eq_mul]; ring
+    simp only [smul_eq_mul]; ring
   exact (ModularFormClass.qExpansion_coeff_unique one_pos (one_mem_strictPeriods (M ^ 2)) hsum n).symm
 
 def FWform (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) : ModularForm Γ₁(M ^ 2) k :=
@@ -456,7 +459,7 @@ theorem coeff_qExpansion_FWform (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) (
     rw [qParam_heckeDiag_smul, ← FWform_apply] at this
     convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
     funext m
-    simp only [hc, smul_eq_mul]; ring
+    simp only [smul_eq_mul]; ring
   exact (ModularFormClass.qExpansion_coeff_unique one_pos (one_mem_strictPeriods (M ^ 2)) hsum n).symm
 
 end Forms
@@ -582,7 +585,7 @@ theorem intAway_mul_S (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ))
 
     have hnat : (0 : ℤ) ≤ 2 * (a' : ℤ) + (k - 1) - a := by
       have : (1 - k : ℤ) ≤ ((1 - k).toNat : ℤ) := Int.self_le_toNat _
-      simp only [ha', Nat.cast_add]; omega
+      simp only [ha']; omega
     set u : ℕ := (2 * (a' : ℤ) + (k - 1) - a).toNat with hu
     have hu' : (u : ℤ) = 2 * (a' : ℤ) + (k - 1) - a := Int.toNat_of_nonneg hnat
     have key : (((M ^ 2 : ℕ) : ℂ)) ^ a' * ((M : ℂ) ^ (k - 1) * (qM f β).coeff n) =

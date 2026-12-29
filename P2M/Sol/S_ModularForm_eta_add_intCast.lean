@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_eta_add_intCast
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodMap
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Mathlib.LinearAlgebra.Prod
+module
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Mathlib.LinearAlgebra.Prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -36,13 +42,13 @@ theorem jConjMat_mul (A B : Matrix (Fin 2) (Fin 2) ℤ) :
     jConjMat (A * B) = jConjMat A * jConjMat B := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [jConjMat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem jConjMat_jConjMat (A : Matrix (Fin 2) (Fin 2) ℤ) : jConjMat (jConjMat A) = A := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jConjMat]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem jConjMat_one : jConjMat (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [jConjMat]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 def jConjSL : SL(2, ℤ) →* SL(2, ℤ) where
   toFun A := ⟨jConjMat ((A : Matrix (Fin 2) (Fin 2) ℤ)), by rw [jConjMat_det]; exact A.2⟩

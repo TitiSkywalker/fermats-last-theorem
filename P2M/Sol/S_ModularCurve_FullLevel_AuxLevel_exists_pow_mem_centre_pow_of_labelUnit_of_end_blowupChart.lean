@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_igusaType_valuationSubring_not_le_end_of_end_blowupChart
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_mem_weightedCentre_pow_of_eq_pow_mul_mem_blowupChart_of_drinfeldChartWitness_linked
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_igusaType_valuationSubring_not_le_end_of_end_blowupChart
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_mem_weightedCentre_pow_of_eq_pow_mul_mem_blowupChart_of_drinfeldChartWitness_linked
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_pow_mem_centre_pow_of_labelUnit_of_end_blowupChart
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt instTopologicallyFGOfFiniteType AdicCompletion.instIsLocalRingMaximalIdeal
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven
@@ -459,7 +464,7 @@ theorem solution
     rcases Nat.eq_zero_or_pos e with h0 | hpos
     · exfalso
       rw [h0, pow_zero] at hcu
-      have humax : uW ∈ maximalIdeal ↥W := by simpa [huWdef] using hum
+      have humax : uW ∈ maximalIdeal ↥W := by simpa using hum
       exact ((IsLocalRing.mem_maximalIdeal _).mp humax) (IsUnit.of_mul_eq_one _ hcu)
     · exact hpos
 
@@ -524,7 +529,7 @@ theorem solution
       have hdK : (d : ↥K) = ((u : ↥(chartAlgFin A (↥K) j)) : ↥K) ^ m * (algebraMap A ↥K ϖ ^ (k + 1))⁻¹ := by
         have h1 : (xk : ↥K) = algebraMap A ↥K ϖ * (d : ↥K) := by
           have := congrArg (fun b : ↥B => (b : ↥K)) hd
-          simpa [Subalgebra.coe_algebraMap] using this
+          simpa using this
         have h2 : (xk : ↥K) = ((u : ↥(chartAlgFin A (↥K) j)) : ↥K) ^ m * (algebraMap A ↥K ϖ ^ k)⁻¹ := by rw [hxkdef]
         rw [pow_succ, mul_inv, ← mul_assoc, ← h2, h1]
         rw [mul_comm (algebraMap A ↥K ϖ) (d : ↥K), mul_assoc, mul_inv_cancel₀ hϖK0, mul_one]
@@ -573,7 +578,7 @@ theorem solution
     rw [hum_eq]
     have hprod : (inv : ↥K) * (algebraMap A ↥K w ^ e * dK) = 1 := by
       have := congrArg Subtype.val hinv'
-      simpa using this
+      exact this
     have hne : algebraMap A ↥K w ^ e * dK ≠ 0 := fun h => by rw [h, mul_zero] at hprod; exact zero_ne_one hprod
     have hte : algebraMap A ↥K ϖt ^ e ≠ 0 := pow_ne_zero _ hϖtK0
     rw [mul_inv, ← mul_assoc, mul_inv_cancel₀ hte, one_mul]

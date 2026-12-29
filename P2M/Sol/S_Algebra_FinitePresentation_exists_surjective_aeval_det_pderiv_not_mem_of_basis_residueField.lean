@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FinitePresentation_exists_surjective_aeval_det_pderiv_not_mem_of_basis_residueField
 
 set_option autoImplicit false
@@ -91,7 +97,7 @@ theorem main [Algebra.FinitePresentation R S]
     simp only [Xgrad, Derivation.leibniz, smul_eq_mul, map_add, map_mul, Pi.add_apply, Pi.smul_apply]
   have Xgrad_X_inl : ∀ i, Xgrad (X (Sum.inl i)) = 0 := by
     intro i; funext b
-    simp only [Xgrad, pderiv_X, Pi.single_apply, Pi.zero_apply]
+    simp only [Xgrad, pderiv_X, Pi.single_apply]
     rw [if_neg (by simp)]; simp
   have Xgrad_X_inr : ∀ b, Xgrad (X (Sum.inr b)) = Pi.single b 1 := by
     intro b; funext b'

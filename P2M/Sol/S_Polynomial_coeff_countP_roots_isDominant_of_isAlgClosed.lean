@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_coeff_countP_roots_isDominant_of_isAlgClosed
 
 set_option autoImplicit false
@@ -229,7 +235,7 @@ theorem isDom_C_mul_prod {a : K} (ha : a ≠ 0) (s : Multiset K) :
       IsMinDom (C a * (s.map fun α => X - C α).prod) (s.countP fun α => v α < 1) := by
   induction s using Multiset.induction with
   | empty =>
-    simp only [Multiset.map_zero, Multiset.prod_zero, mul_one, Multiset.countP_zero]
+    simp only [Multiset.map_zero, Multiset.prod_zero, mul_one]
     exact ⟨isMaxDom_C ha, isMinDom_C ha⟩
   | cons α s ih =>
     have hne : C a * (s.map fun α => X - C α).prod ≠ 0 := C_mul_prod_ne_zero ha s

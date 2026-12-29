@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_SemistableModel_isReduced_stalk_quotient_maximalIdeal_of_base_eq_closedPoint
 
 set_option autoImplicit false
@@ -209,7 +214,7 @@ theorem solution
       rw [← map_mul]
       have : c⁻¹ * ((v : ↥A) : L) = 1 := by
         have := congrArg (fun z : ↥A => (z : L)) hv
-        simpa using this
+        exact this
       rw [this, map_one]
     refine ⟨⟨c⁻¹, hcinvA⟩, hcinvm, c • ρ s, ?_, ?_⟩
     · rw [hR]; exact hcf

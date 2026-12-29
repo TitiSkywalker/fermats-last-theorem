@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_NumberField_finrank_eq_one_of_forall_isUnramifiedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_FormallyUnramified_nonempty_ringHom_int
 
 set_option autoImplicit false

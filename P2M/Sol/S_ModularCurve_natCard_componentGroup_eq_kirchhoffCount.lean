@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det_diffChar
-import Theorems.Thm_ModularCurve_gramMatrixOf_diffChar_marked_apply
-import Theorems.Thm_Matrix_det_diagonal_add_const_int
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det_diffChar
+public import Theorems.Thm_ModularCurve_gramMatrixOf_diffChar_marked_apply
+public import Theorems.Thm_Matrix_det_diagonal_add_const_int
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_kirchhoffCount
 
 open ModularCurve Module Finset
@@ -12,11 +17,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {R : Type*} [CommSemiring R]
 
 theorem prod_subtype_ne (f : ι → R) (x₀ : ι) :
     ∏ i : {y : ι // y ≠ x₀}, f i.1 = ∏ y ∈ Finset.univ.erase x₀, f y :=
-  (Finset.prod_subtype (Finset.univ.erase x₀) (fun x => by simp [Finset.mem_erase]) f).symm
+  (Finset.prod_subtype (Finset.univ.erase x₀) (fun x => by simp) f).symm
 
 theorem sum_subtype_ne (f : ι → R) (x₀ : ι) :
     ∑ i : {y : ι // y ≠ x₀}, f i.1 = ∑ y ∈ Finset.univ.erase x₀, f y :=
-  (Finset.sum_subtype (Finset.univ.erase x₀) (fun x => by simp [Finset.mem_erase]) f).symm
+  (Finset.sum_subtype (Finset.univ.erase x₀) (fun x => by simp) f).symm
 
 theorem prod_erase_subtype_ne (f : ι → R) (x₀ : ι) (i : {y : ι // y ≠ x₀}) :
     ∏ j ∈ (Finset.univ : Finset {y : ι // y ≠ x₀}).erase i, f j.1 =

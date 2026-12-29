@@ -1,7 +1,12 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Theorems.Thm_LinearMap_relIndex_pow_smul_top_comap_eq_card_pow_min_of_finrank_ker_baseChange_le_one
-import Theorems.Thm_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_LinearMap_relIndex_pow_smul_top_comap_eq_card_pow_min_of_finrank_ker_baseChange_le_one
+public import Theorems.Thm_AlgEquiv_algebraMap_det_toLinearMap_sub_smul_id_eq_of_orderOf_eq_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_Extension_relIndex_adicCompletionIntegers_comap_sub_mulLeft_eq_absNorm_pow_min_of_ramificationIdx_eq_one_of_forall_lt_finrank
 
 set_option autoImplicit false
@@ -134,7 +139,7 @@ theorem theta_mem {y : w.1.adicCompletion L} (hy : y ∈ w.1.adicCompletionInteg
 theorem theta_pow_mem (i : ℕ) {y : w.1.adicCompletion L} (hy : y ∈ w.1.adicCompletionIntegers L) :
     (θ ^ i) y ∈ w.1.adicCompletionIntegers L := by
   induction i with
-  | zero => simpa using hy
+  | zero => exact hy
   | succ i ih => rw [pow_succ', AlgEquiv.mul_apply]; exact theta_mem K L v w θ ih
 
 theorem v_theta_eq_one {y : w.1.adicCompletion L} (hy : (Valued.v y : WithZero (Multiplicative ℤ)) = 1) (i : ℕ) :
@@ -471,7 +476,7 @@ def sigmaV : (kv K v ⊗[v.adicCompletionIntegers K] w.1.adicCompletionIntegers 
 
 theorem sigmaV_tmul (a : kv K v) (y : w.1.adicCompletionIntegers L) :
     sigmaV K L v w θ (a ⊗ₜ y) = a ⊗ₜ thetaO K L v w θ y := by
-  simp [sigmaV, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]
+  simp [sigmaV, Algebra.TensorProduct.map_tmul]
 
 theorem sigmaV_pow_tmul (i : ℕ) (a : kv K v) (y : w.1.adicCompletionIntegers L) :
     (sigmaV K L v w θ ^ i) (a ⊗ₜ y) = a ⊗ₜ (thetaO K L v w θ ^ i) y := by

@@ -1,12 +1,15 @@
-import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iota0_comap
-import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iotaInf_comap
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iota0_comap
+public import Theorems.Thm_AlgebraicCurve_CurveModel_placeOfPoint_ofGenerator_iotaInf_comap
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ofGenerator_baseChangeIso_chartPin_and_placeCompat
 set_option autoImplicit false
 
@@ -182,11 +185,11 @@ private abbrev uInf : CurveModel.XInf Qb jb ⟶ CurveModel.XInf ℚ (jFull N) :=
 private abbrev uMid : XOverlap Qb jb ⟶ XOverlap ℚ (jFull N) := Spec.map (CommRingCat.ofHom (ρMid N))
 
 private theorem f₀_uFin : f₀ Qb jb ≫ uFin N = uMid N ≫ f₀ ℚ (jFull N) := by
-  simp only [f₀, uFin, uMid, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [f₀, uFin, uMid, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (square_fin N)
 
 private theorem fInf_uInf : CurveModel.fInf Qb jb ≫ uInf N = uMid N ≫ CurveModel.fInf ℚ (jFull N) := by
-  simp only [CurveModel.fInf, uInf, uMid, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [CurveModel.fInf, uInf, uMid, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (square_inf N)
 
 private theorem glue_compat :
@@ -211,13 +214,13 @@ private abbrev baseMap : Spec (CommRingCat.of Qb) ⟶ Spec (CommRingCat.of ℚ) 
 private theorem uFin_base :
     uFin N ≫ Spec.map (CommRingCat.ofHom (algebraMap ℚ ↥(chartRing ℚ ({jFull N} : Set ↥(modularFunctionFieldFull N))))) =
       Spec.map (CommRingCat.ofHom (algebraMap Qb ↥(chartRing Qb ({jb} : Set (modularFunctionFieldBar N))))) ≫ baseMap := by
-  simp only [uFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρ_comp_algebraMap N _ _ (fin_sub N))
 
 private theorem uInf_base :
     uInf N ≫ Spec.map (CommRingCat.ofHom (algebraMap ℚ ↥(chartRing ℚ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N))))) =
       Spec.map (CommRingCat.ofHom (algebraMap Qb ↥(chartRing Qb ({jb⁻¹} : Set (modularFunctionFieldBar N))))) ≫ baseMap := by
-  simp only [uInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρ_comp_algebraMap N _ _ (inf_sub N))
 
 private theorem u_toBase : u N ≫ gluedToBase ℚ (jFull N) = gluedToBase Qb jb ≫ baseMap := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_hasProd_inv_eval_eulerFactor_of_lSeriesSummable
 
 set_option autoImplicit false

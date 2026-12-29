@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_TateCurve_TateParameter
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_tateCurve_algebraicClosure_galois_signBehavior
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_TateParameter
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_tateCurve_algebraicClosure_galois_signBehavior
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped NNReal
 open scoped WeierstrassCurve.Affine in

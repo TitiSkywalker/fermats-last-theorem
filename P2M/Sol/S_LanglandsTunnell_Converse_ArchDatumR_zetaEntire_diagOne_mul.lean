@@ -1,10 +1,16 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Data.Sign.Basic
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Data.Sign.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_zetaEntire_diagOne_mul
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ namespace ArchDiagScalingReal
 p2m_open "Complex MeasureTheory Filter Topology LanglandsTunnell LanglandsTunnell.Converse LanglandsTunnell.Converse.ArchR"
 
 private theorem diagOne_mul_diagOne (y A : ℝ) : diagOne y * diagOne A = diagOne (y * A) := by
-  simp [diagOne, Matrix.mul_fin_two]
+  simp [diagOne]
 
 private theorem det_diagOne_mul (A : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ) : (diagOne A * g).det = A * g.det := by
   rw [Matrix.det_mul]

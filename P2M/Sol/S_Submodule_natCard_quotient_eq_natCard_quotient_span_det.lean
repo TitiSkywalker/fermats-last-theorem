@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Submodule_natCard_quotient_eq_natCard_quotient_span_det
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ theorem natCard_quotient_span_mul (a : R) {b : R} (hb : b ≠ 0) :
     rw [hT, hS, Ideal.span_singleton_le_span_singleton]
     exact Dvd.intro_left a rfl
   have key := Submodule.card_quotient_mul_card_quotient (S.restrictScalars R) (T.restrictScalars R)
-    (by simpa using hTS)
+    (hTS)
 
   let φ : R →ₗ[R] (R ⧸ T.restrictScalars R) :=
     LinearMap.toSpanSingleton R (R ⧸ T.restrictScalars R) (Submodule.Quotient.mk b)
@@ -121,7 +127,7 @@ theorem natCard_quotient_eq_natCard_quotient_span_det
     rw [this, Matrix.det_diagonal]
   have hdet1 : b.det ((↑) ∘ bN) = LinearMap.det (N.subtype ∘ₗ (e : M →ₗ[R] N)) := by
     have := Basis.det_comp_basis bN b N.subtype
-    simpa [e] using this
+    simpa using this
   have hassoc : Associated (b.det ((↑) ∘ bN)) (∏ i, a i) := by
     rw [hdet1, ← hdetf]
     exact LinearMap.associated_det_comp_equiv N.subtype e e'

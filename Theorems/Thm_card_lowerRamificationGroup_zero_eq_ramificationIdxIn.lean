@@ -1,7 +1,13 @@
-import Definitions.Def_DifferentFiltrationFormula
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import P2M.Util
-import P2M.Sol.S_card_lowerRamificationGroup_zero_eq_ramificationIdxIn
+module
+public import Definitions.Def_DifferentFiltrationFormula
+public import Mathlib.NumberTheory.RamificationInertia.Galois
+public import P2M.Util
+public import P2M.Sol.S_card_lowerRamificationGroup_zero_eq_ramificationIdxIn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem card_lowerRamificationGroup_zero_eq_ramificationIdxIn
     {A : Type*} [CommRing A] [IsLocalRing A]

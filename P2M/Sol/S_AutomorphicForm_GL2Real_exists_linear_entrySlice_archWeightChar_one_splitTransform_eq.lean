@@ -1,12 +1,11 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
-import Theorems.Thm_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.Topology.UniformSpace.Uniformizable
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Theorems.Thm_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_zero_splitTransform_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_linear_entrySlice_archWeightChar_one_splitTransform_eq
 
 set_option autoImplicit false
@@ -23,22 +22,21 @@ private def rotMat (c s : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![c, s; -s, c]
 
 private theorem weightOne_rotMat_mul (c s : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     weightOne (rotMat c s * M) = (⟨c, s⟩ : ℂ) * weightOne M := by
-  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply] <;> ring
 
 private theorem weightOne_mul_rotMat (c s : ℝ) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     weightOne (M * rotMat c s) = (⟨c, s⟩ : ℂ) * weightOne M := by
-  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  apply Complex.ext <;> simp [weightOne, rotMat, Matrix.mul_apply] <;> ring
 
 private theorem entryNormSq_rotMat_mul (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     entryNormSq (rotMat c s * M) = entryNormSq M := by
-  simp only [entryNormSq, rotMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+  simp only [entryNormSq, rotMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
   linear_combination (M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2) * h
 
 private theorem entryNormSq_mul_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (M : Matrix (Fin 2) (Fin 2) ℝ) :
     entryNormSq (M * rotMat c s) = entryNormSq M := by
   simp only [entryNormSq, rotMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   linear_combination (M 0 0 ^ 2 + M 0 1 ^ 2 + M 1 0 ^ 2 + M 1 1 ^ 2) * h
 
 private theorem det_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : det (rotMat c s) = 1 := by
@@ -46,7 +44,7 @@ private theorem det_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : det (rotMat c s
 
 private theorem rotMat_mul_rotMat_neg (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) : rotMat c s * rotMat c (-s) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [rotMat, Matrix.mul_apply, Fin.sum_univ_two] <;> first | ring1 | linear_combination h
+    simp [rotMat, Matrix.mul_apply] <;> first | ring1 | linear_combination h
 
 private theorem weightOne_triangular (a₁ a₂ u : ℝ) : weightOne !![a₁, u; 0, a₂] = ⟨a₁ + a₂, u⟩ := by
   simp [weightOne]
@@ -55,7 +53,7 @@ private theorem entryNormSq_triangular (a₁ a₂ u : ℝ) : entryNormSq !![a₁
   simp [entryNormSq]; ring
 
 private theorem det_triangular (a₁ a₂ u : ℝ) : det !![a₁, u; 0, a₂] = a₁ * a₂ := by
-  simp [Matrix.det_fin_two_of]
+  simp
 
 private theorem two_mul_abs_det_le_entryNormSq (M : Matrix (Fin 2) (Fin 2) ℝ) : 2 * |det M| ≤ entryNormSq M := by
   rw [Matrix.det_fin_two, entryNormSq]
@@ -78,10 +76,10 @@ private theorem hasCompactSupport_comp_add_sq (χ : ℝ → ℂ) (R : ℝ) (hR :
     HasCompactSupport fun u : ℝ => χ (σ₀ + u ^ 2) := by
   apply HasCompactSupport.of_support_subset_isCompact (isCompact_Icc (a := -(|R - σ₀| + 1)) (b := |R - σ₀| + 1))
   intro u hu
-  simp only [Function.mem_support, ne_eq] at hu
+  simp only [Function.mem_support] at hu
   by_contra h
   apply hu; apply hR
-  simp only [mem_Icc, not_and_or, not_le] at h
+  simp only [mem_Icc, not_and_or] at h
   have h' : |R - σ₀| + 1 < |u| := by
     rcases h with h | h
     · rw [abs_of_neg (show u < 0 by linarith [abs_nonneg (R - σ₀)])]; linarith
@@ -220,7 +218,7 @@ private theorem isRowIsometry_of_coe_eq_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 
   · rw [hk, det_rotMat c s h, norm_one]
   · rw [hk]
     simp only [rotMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
+      Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * h
 
 private theorem mem_of_coe_eq_rotMat (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) (k : GL (Fin 2) ℝ)
@@ -255,7 +253,7 @@ private theorem refl_mul_upperTriangular_mul_refl (a₁ a₂ u : ℝ) (h : a₁ 
     refl * upperTriangular a₁ a₂ u h * refl = upperTriangular a₁ a₂ (-u) h := by
   ext1
   rw [Units.val_mul, Units.val_mul, coe_refl, coe_upperTriangular, coe_upperTriangular]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private def dsign : Fin 2 → ℝ := ![1, -1]
 
@@ -297,7 +295,7 @@ private theorem archWeightChar_one_eq (k : rowIsometrySubgroup₀ ℝ) (c s : �
     ((archWeightCharℝ 1 k : ℂˣ) : ℂ) = ⟨c, s⟩ := by
   simp only [archWeightCharℝ, MonoidHom.comp_apply, zpowGroupHom_apply, zpow_one, archWeightOneℝ,
     MonoidHom.coe_mk, OneHom.coe_mk, Units.val_mk0, firstRowℂ, hk, rotMat, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val']
 
 private def weightOneE (M : Fin 2 → Fin 2 → ℝ) : ℂ := ((M 0 0 + M 1 1 : ℝ) : ℂ) + ((M 0 1 - M 1 0 : ℝ) : ℂ) * Complex.I
 
@@ -334,7 +332,7 @@ private theorem weightOneE_conj (k : rowIsometrySubgroup₀ ℝ) (g : GL (Fin 2)
   rw [weightOneE_of_symm, weightOneE_of_symm, Units.val_mul, Units.val_mul, e, coe_inv_of_coe_eq_rotMat c s h _ e,
     weightOne_mul_rotMat, weightOne_rotMat_mul]
   have hcs : ((⟨c, -s⟩ : ℂ) * ⟨c, s⟩) = 1 := by
-    apply Complex.ext <;> simp <;> nlinarith [h]
+    apply Complex.ext <;> simp <;> linarith [h]
   rw [← mul_assoc, hcs, one_mul]
 
 private theorem weightOneE_upperTriangular (a₁ a₂ u : ℝ) (h : a₁ * a₂ ≠ 0) :
@@ -421,7 +419,7 @@ variable {E}
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 private theorem combo_eq_on (f g : E → ℂ) (a b : ℂ) : (fun x => a * f x + b * g x) = a • f + b • g := by
-  funext x; simp [smul_eq_mul]
+  funext x; simp
 
 private theorem exists_linearisation_on {Y : Type} (O : (E → ℂ) → (Y → ℂ))
     (hO : ∀ f g : E → ℂ, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f → ContDiff ℝ (⊤ : ℕ∞) g →
@@ -441,7 +439,7 @@ private theorem exists_linearisation_on {Y : Type} (O : (E → ℂ) → (Y → �
         fun x => a * (π f : E → ℂ) x + b * (π g : E → ℂ) x := by
       rw [combo_eq_on, map_add, map_smul, map_smul]
       funext x
-      simp [smul_eq_mul]
+      simp
     rw [hπ]
     exact hO _ _ (π f).2.1 (π f).2.2 (π g).2.1 (π g).2.2 a b
 
@@ -675,7 +673,7 @@ private noncomputable def realiseOne (I' : (ℝ × ℝ → ℂ) → ((Fin 2 → 
 private theorem refl_mul_refl : (refl : GL (Fin 2) ℝ) * refl = 1 := by
   ext1
   rw [Units.val_mul, coe_refl, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 private theorem refl_refl_cancel (y : GL (Fin 2) ℝ) : refl * (refl * y) = y := by
   rw [← mul_assoc, refl_mul_refl, one_mul]
@@ -744,7 +742,7 @@ private theorem biinvariant_of_law (F₀ : (Fin 2 → Fin 2 → ℝ) × P → �
         Matrix (Fin 2) (Fin 2) ℝ), p) =
       F₀ (Matrix.of.symm (g : Matrix (Fin 2) (Fin 2) ℝ), p) := by
   have h := hlaw p k₁ k₂ g
-  simp only [entrySlice, archWeightChar_zero_apply, one_mul] at h
+  simp only [archWeightChar_zero_apply, one_mul] at h
   exact h
 
 omit [NormedAddCommGroup P] [NormedSpace ℝ P] in

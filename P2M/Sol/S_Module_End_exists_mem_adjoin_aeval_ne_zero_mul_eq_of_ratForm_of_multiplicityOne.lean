@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_mem_adjoin_aeval_ne_zero_mul_eq_of_ratForm_of_multiplicityOne
 
 set_option autoImplicit false
@@ -158,7 +164,7 @@ theorem evV_map (q : MvPolynomial G ℤ) :
       = ρ.comp (MvPolynomial.rename ((↑) : G → σ)).toRingHom := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun g => ?_)
     · simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_C, eq_intCast, map_intCast,
-        AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
+        RingHom.coe_coe]
     · simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_X, AlgHom.toRingHom_eq_coe,
         RingHom.coe_coe, MvPolynomial.rename_X]
       exact evV_X ρ G g
@@ -737,7 +743,7 @@ theorem engine [FiniteDimensional L V]
       rw [MvPolynomial.rename_eq_aeval]; rfl
     rw [h1, show (MvPolynomial.X '' G : Set (MvPolynomial σ ℤ))
         = Set.range (fun g : G => (MvPolynomial.X (g : σ) : MvPolynomial σ ℤ)) by
-      ext x; simp [Set.mem_image, Set.mem_range], Algebra.adjoin_range_eq_range_aeval]
+      ext x; simp [Set.mem_image], Algebra.adjoin_range_eq_range_aeval]
     exact ⟨q, rfl⟩
   refine ⟨MvPolynomial.C N₂ * MvPolynomial.rename ((↑) : G → σ) sZ, ?_,
     MvPolynomial.rename ((↑) : G → σ) sZ * MvPolynomial.rename ((↑) : G → σ) uZ, ?_, ?_, ?_⟩
@@ -748,7 +754,7 @@ theorem engine [FiniteDimensional L V]
       rw [← chi_map, hsZ, map_mul, chi_C, map_intCast]
     have h2 : χ s₀ = 1 := by rw [← hχe, ← hs₀]; exact (hχ' s₀).symm
     rw [map_mul, MvPolynomial.algHom_C, h1, h2, mul_one]
-    simp only [algebraMap_int_eq, eq_intCast, ne_eq, mul_eq_zero, Int.cast_eq_zero, not_or]
+    simp only [eq_intCast, ne_eq, mul_eq_zero, Int.cast_eq_zero, not_or]
     exact ⟨hN₂, hN₁⟩
   ·
     have hQ : ρQ (MvPolynomial.C N₂ * MvPolynomial.rename ((↑) : G → σ) sZ) * ρQ t

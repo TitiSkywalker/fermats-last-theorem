@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import P2M.Util
-import P2M.Sol.S_ModularCurve_isModuliPlaceOf_map_frobenius_smul
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import P2M.Sol.S_ModularCurve_isModuliPlaceOf_map_frobenius_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

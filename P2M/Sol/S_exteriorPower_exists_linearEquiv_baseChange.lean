@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exteriorPower_exists_linearEquiv_baseChange
 
 open scoped TensorProduct
@@ -32,7 +38,7 @@ noncomputable def toBC : A ⊗[R] (⋀[R]^n M) →ₗ[A] (⋀[A]^n (A ⊗[R] M))
 lemma toBC_tmul_ιMulti (a : A) (m : Fin n → M) :
     toBC R A M n (a ⊗ₜ exteriorPower.ιMulti R n m) =
       a • exteriorPower.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] m i) := by
-  simp [toBC, LinearMap.liftBaseChange_tmul]
+  simp [toBC]
 
 noncomputable def fBC : A ⊗[R] M →ₗ[A] A ⊗[R] ExteriorAlgebra R M :=
   (ExteriorAlgebra.ι R (M := M)).baseChange A
@@ -68,7 +74,7 @@ lemma fBC_mul_fBC_add_swap (x y : A ⊗[R] M) :
 lemma fBC_mul_self (x : A ⊗[R] M) : fBC R A M x * fBC R A M x = 0 := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul a m => simp [fBC_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+  | tmul a m => simp [fBC_tmul]
   | add x y hx hy =>
     rw [map_add, add_mul, mul_add, mul_add, hx, hy, zero_add, add_zero, fBC_mul_fBC_add_swap]
 

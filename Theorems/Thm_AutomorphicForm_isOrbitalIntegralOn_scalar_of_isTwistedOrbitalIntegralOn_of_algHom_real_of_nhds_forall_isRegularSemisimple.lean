@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SplitFibreIntegral
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isOrbitalIntegralOn_scalar_of_isTwistedOrbitalIntegralOn_of_algHom_real_of_nhds_forall_isRegularSemisimple
+module
+public import Definitions.Def_AutomorphicForm_SplitFibreIntegral
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isOrbitalIntegralOn_scalar_of_isTwistedOrbitalIntegralOn_of_algHom_real_of_nhds_forall_isRegularSemisimple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

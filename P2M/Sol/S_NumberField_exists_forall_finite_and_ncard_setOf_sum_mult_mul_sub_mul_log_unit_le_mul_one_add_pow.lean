@@ -1,8 +1,12 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Theorems.Thm_ZLattice_exists_forall_ncard_add_mem_closedBall_le
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_ZLattice_exists_forall_ncard_add_mem_closedBall_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_forall_finite_and_ncard_setOf_sum_mult_mul_sub_mul_log_unit_le_mul_one_add_pow
 
 set_option autoImplicit false
@@ -39,7 +43,7 @@ theorem abs_pair_le (y ℓ : logSpace K) : |pair K y ℓ| ≤ ‖y‖ * ∑ w, |
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun w _ => ?_
   rw [abs_mul]
-  exact mul_le_mul_of_nonneg_right (by simpa using norm_le_pi_norm y w) (abs_nonneg _)
+  exact mul_le_mul_of_nonneg_right (norm_le_pi_norm y w) (abs_nonneg _)
 
 theorem eq_zero_of_pair_self (y : logSpace K) (h : pair K y y = 0) : y = 0 := by
   unfold pair at h

@@ -1,24 +1,26 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
 
-import Definitions.Def_NumberField_PlaceTransport
-import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
-import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
-import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import Theorems.Thm_NumberField_LevelArith_isGalois_levelField
-import Theorems.Thm_NumberField_PlaceTransport_exists_pow_dvd_natCard_inf_decomp_smul_of_isPGroup_of_not_dvd_index
-import Theorems.Thm_NumberField_LevelArith_exists_ringEquiv_monoidHom_equiv_heightOneSpectrum_levelField_of_le_le
-import P2M.Util
+public import Definitions.Def_NumberField_PlaceTransport
+public import Theorems.Thm_NumberField_PlaceTransport_orbit_eq_setOf_under_eq
+public import Theorems.Thm_NumberField_PlaceTransport_stabilizer_eq_decomp
+public import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
+public import Theorems.Thm_NumberField_LevelArith_isGalois_levelField
+public import Theorems.Thm_NumberField_PlaceTransport_exists_pow_dvd_natCard_inf_decomp_smul_of_isPGroup_of_not_dvd_index
+public import Theorems.Thm_NumberField_LevelArith_exists_ringEquiv_monoidHom_equiv_heightOneSpectrum_levelField_of_le_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_exists_mem_placesOverPrimesFinset_pow_dvd_natCard_decomp_above_of_isPGroup_of_not_dvd
 
 set_option autoImplicit false
@@ -35,7 +37,7 @@ theorem NumberField.LevelArith.mem_placesOverPrimes_iff_under
     (w : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) :
     w ∈ NumberField.LevelArith.placesOverPrimes K S ↔ w.under (𝓞 E) ∈ NumberField.LevelArith.placesOverPrimes E S := by
   simp only [NumberField.LevelArith.mem_placesOverPrimes_iff, IsDedekindDomain.HeightOneSpectrum.under_asIdeal,
-    Ideal.under_def, Ideal.mem_comap, map_natCast]
+    Ideal.mem_comap, map_natCast]
 
 theorem solution
     (p : ℕ) [Fact p.Prime] (S : Finset Nat.Primes) (hpS : pPrime p ∈ S)
@@ -79,7 +81,7 @@ theorem solution
     have hpQ : ((p : ℕ) : 𝓞 ↥(levelField L F hLF)) ∈ Q := by
       have : (p : ℤ) ∈ Q.comap (algebraMap ℤ (𝓞 ↥(levelField L F hLF))) := by
         rw [hQ]; exact Ideal.mem_span_singleton_self _
-      simpa using this
+      exact this
     have hQ0 : Q ≠ ⊥ := by
       rintro rfl
       exact hp.ne_zero (by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow_of_pow_prime_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_inertia_fixed_radicand_of_kummer_class_invariant
 
 set_option autoImplicit false
@@ -237,7 +242,7 @@ theorem exists_isFix_sum_ne_zero (I : Subgroup 𝓖) (m : ℕ) (σ₀ : 𝓖)
     rw [Finset.sum_apply, Pi.zero_apply]
     have h := hall c ((isFix_iff_mem_fixedField (c : 𝓠)).mpr c.2)
     rw [Finset.sum_range] at h
-    simp only [Pi.smul_apply, smul_eq_mul] at h ⊢
+    simp only [Pi.smul_apply] at h ⊢
     exact h
   have h0 := Fintype.linearIndependent_iff.mp hli (fun i => b i) hzero ⟨0, hd⟩
   exact one_ne_zero (hb0 ▸ h0)

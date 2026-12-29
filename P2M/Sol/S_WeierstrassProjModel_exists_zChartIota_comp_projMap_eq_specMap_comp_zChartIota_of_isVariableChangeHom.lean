@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_exists_zChartIota_comp_projMap_eq_specMap_comp_zChartIota_of_isVariableChangeHom
 
 set_option autoImplicit false
@@ -110,7 +116,7 @@ theorem solution
         (∀ b : T, a (fromZeroRingHom (projModelGradingCR W) _ (algebraMap T ((projModelGradingCR W) 0) b)) =
           fromZeroRingHom (projModelGradingCR (C • W)) _ (algebraMap T ((projModelGradingCR (C • W)) 0) b)) ∧
         a (xOverZ W) = Away.mk (projModelGradingCR (C • W)) hs 1 (φ (coord W 0))
-          (by simpa using φ.map_mem (coord_mem W 0)) ∧
+          (φ.map_mem (coord_mem W 0)) ∧
         a (yOverZ W) = Away.mk (projModelGradingCR (C • W)) hs 1 (φ (coord W 1))
           (by simpa using φ.map_mem (coord_mem W 1)) := by
     intro s hs e

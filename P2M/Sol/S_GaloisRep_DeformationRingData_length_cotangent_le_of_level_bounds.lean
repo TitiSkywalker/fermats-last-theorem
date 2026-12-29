@@ -1,22 +1,25 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Algebra.Module.Injective
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.Span.Basic
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.LinearAlgebra.BilinearMap
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.Data.Nat.Lattice
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.Algebra.Module.Injective
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.LinearAlgebra.Span.Basic
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.LinearAlgebra.BilinearMap
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.Data.Nat.Lattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_length_cotangent_le_of_level_bounds
 
 set_option autoImplicit false
@@ -61,7 +64,7 @@ theorem mapCotangent_surjective_along (hθ : Function.Surjective θ) :
   obtain ⟨z, rfl⟩ := hθ y'
   have hz : z ∈ RingHom.ker (x₀.comp θ : R' →ₐ[𝒪] 𝒪) := by
     simpa only [RingHom.mem_ker, AlgHom.coe_comp, Function.comp_apply] using hy'
-  exact ⟨Ideal.toCotangent _ ⟨z, hz⟩, by simp [Ideal.mapCotangent_toCotangent]⟩
+  exact ⟨Ideal.toCotangent _ ⟨z, hz⟩, by simp⟩
 
 omit [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪] in
 
@@ -236,8 +239,7 @@ theorem injective_divCoeff : Module.Injective 𝒪 (DivCoeff 𝒪) := by
         = d • g ⟨c, Submodule.mem_span_singleton_self c⟩ := by
       rw [hsub, map_smul]
     rw [hgoal, ← hh]
-    simp only [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, Submodule.mkQ_apply,
-      ← Submodule.Quotient.mk_smul]
+    simp only [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, Submodule.mkQ_apply]
     congr 1
     rw [smul_eq_mul, mul_smul]
     congr 1
@@ -302,7 +304,7 @@ theorem exists_linearMap_apply_ne_zero [Module.Injective R E]
     change (a.liftQ (LinearMap.toSpanSingleton R M y) le_rfl) (Submodule.Quotient.mk 1) = y
     rw [Submodule.liftQ_apply, LinearMap.toSpanSingleton_apply, one_smul]
   rw [← h1, hψ]
-  simpa [g, Submodule.mapQ_apply] using hf
+  simpa [g] using hf
 
 theorem length_le_length_linearMap [Module.Injective R E]
     (hE : ∀ m : Ideal R, m.IsMaximal → ∃ f : (R ⧸ m) →ₗ[R] E, f (Submodule.Quotient.mk 1) ≠ 0)
@@ -314,25 +316,25 @@ theorem length_le_length_linearMap [Module.Injective R E]
     intro N N' hlt
     refine lt_of_le_of_ne ?_ ?_
     · intro φ hφ
-      simp only [ann, LinearMap.mem_ker] at hφ ⊢
+      simp only [ann] at hφ ⊢
       ext x
       have := LinearMap.congr_fun hφ ⟨x, hlt.le x.2⟩
-      simpa using this
+      exact this
     · intro heq
       obtain ⟨x, hxN', hxN⟩ := SetLike.exists_of_lt hlt
       have hy : N.mkQ x ≠ 0 := by
-        simpa [Submodule.Quotient.mk_eq_zero] using hxN
+        simpa using hxN
       obtain ⟨ψ, hψ⟩ := exists_linearMap_apply_ne_zero hE (N.mkQ x) hy
       have hmem : ψ.comp N.mkQ ∈ ann N := by
         simp only [ann, LinearMap.mem_ker]
         ext z
         simp [(Submodule.Quotient.mk_eq_zero N).mpr z.2]
       have hnot : ψ.comp N.mkQ ∉ ann N' := by
-        simp only [ann, LinearMap.mem_ker]
+        simp only [ann]
         intro h
         apply hψ
         have := LinearMap.congr_fun h ⟨x, hxN'⟩
-        simpa using this
+        exact this
       exact hnot (heq ▸ hmem)
   have hdim : Order.krullDim (Submodule R K) ≤ Order.krullDim (Submodule R (K →ₗ[R] E))ᵒᵈ :=
     Order.krullDim_le_of_strictMono (fun N => OrderDual.toDual (ann N)) fun _ _ h => hanti h
@@ -365,7 +367,7 @@ theorem eq_of_le_of_length_le {R M : Type} [Ring R] [AddCommGroup M] [Module R M
   have hN'top : N' = ⊤ := Submodule.Quotient.subsingleton_iff.mp hsub
   refine le_antisymm hNP fun x hx => ?_
   have hmem : (⟨x, hx⟩ : ↥P) ∈ N' := hN'top ▸ Submodule.mem_top
-  simpa [hN'def, Submodule.mem_comap] using hmem
+  simpa [hN'def] using hmem
 
 theorem length_le_of_monotone_exhaustive {R M : Type} [Ring R] [AddCommGroup M] [Module R M]
     (A : ℕ → Submodule R M) (hmono : Monotone A)
@@ -610,5 +612,4 @@ theorem solution
         (LinearMap.ker (Ideal.mapCotangent (RingHom.ker (x₀.comp θ : D'.R →ₐ[𝒪] 𝒪))
             (RingHom.ker x₀) θ (fun _ hr => hr))).subtype)) ≤ B) :
     Module.length 𝒪 (RingHom.ker (x₀.comp θ : D'.R →ₐ[𝒪] 𝒪)).Cotangent ≤
-      Module.length 𝒪 (RingHom.ker x₀).Cotangent + B := by
-  exact WCOTLadderG.length_cotangent_le_of_levelwise_bounds D₀ D' θ x₀ hθsurj B hB
+      Module.length 𝒪 (RingHom.ker x₀).Cotangent + B := WCOTLadderG.length_cotangent_le_of_levelwise_bounds D₀ D' θ x₀ hθsurj B hB

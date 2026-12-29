@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isZero_of_sectionsEquiv_algHom_of_subsingleton
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem zg_core
         left_inv := fun g => by
           apply Algebra.TensorProduct.ext'
           intro r k
-          simp only [Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+          simp only [Algebra.TensorProduct.lift_tmul]
           change algebraMap R Ω r * g (1 ⊗ₜ[ℤ] k) = g (r ⊗ₜ[ℤ] k)
           rw [← g.commutes r, ← map_mul]
           congr 1
@@ -57,7 +62,7 @@ theorem zg_core
           show (Algebra.TensorProduct.lift (Algebra.ofId R Ω) f (fun _ _ => Commute.all _ _))
               ((1 : R) ⊗ₜ[ℤ] k) = f k
           rw [Algebra.TensorProduct.lift_tmul]
-          simp [Algebra.ofId_apply] }
+          simp }
     rw [Nat.card_congr e]
     haveI : Nonempty (K →ₐ[ℤ] Ω) :=
       ⟨(Algebra.ofId ℤ (Ω)).comp (Bialgebra.counitAlgHom ℤ K)⟩
@@ -83,7 +88,7 @@ theorem zg_core
   have hincl : Function.Injective (fun k : K => (1 : R) ⊗ₜ[ℤ] k) := by
     have h1 : Function.Injective ((Algebra.linearMap ℤ R).rTensor K) :=
       Module.Flat.rTensor_preserves_injective_linearMap _ (by
-        intro a b h; exact Int.cast_injective (α := R) (by simpa using h))
+        intro a b h; exact Int.cast_injective (α := R) (h))
     have h2 : Function.Injective (((Algebra.linearMap ℤ R).rTensor K) ∘ (TensorProduct.lid ℤ K).symm) :=
       h1.comp (TensorProduct.lid ℤ K).symm.injective
     convert h2 using 1
@@ -99,7 +104,7 @@ theorem zg_core
     have : Coalgebra.counit (R := ℤ) k = 0 := hk
     simp [this]
   have h0 : Coalgebra.counit (R := R) ((1 : R) ⊗ₜ[ℤ] (0 : K)) = 0 := by simp
-  simpa using hεH_inj (hH.trans h0.symm)
+  exact hεH_inj (hH.trans h0.symm)
 
 theorem zg_points (K : Type) [CommRing K] [HopfAlgebra ℤ K]
     (hε : Function.Bijective (Bialgebra.counitAlgHom ℤ K))
@@ -123,7 +128,7 @@ theorem zg_sheaf {C : Type*} [Category C] (J : GrothendieckTopology C)
       ⟨fun a b => by
         have : WithConv.ofConv a = WithConv.ofConv b :=
           AlgHom.coe_ringHom_injective ((hK (ΓU U)).elim _ _)
-        simpa using congrArg WithConv.toConv this⟩
+        exact congrArg WithConv.toConv this⟩
     exact (e U).toEquiv.subsingleton
   have hval : Limits.IsZero L.1 := by
     rw [Functor.isZero_iff]
@@ -160,6 +165,6 @@ theorem solution
     have h := hgen.elim
       ({ f with commutes' := fun n => by simp } : K →ₐ[ℤ] AlgebraicClosure ℚ)
       ({ g with commutes' := fun n => by simp } : K →ₐ[ℤ] AlgebraicClosure ℚ)
-    exact RingHom.ext fun k => by simpa using AlgHom.congr_fun h k⟩
+    exact RingHom.ext fun k => AlgHom.congr_fun h k⟩
   have hε := zg_core (GaloisRep.ratLocalizedAt ℓ) (AlgebraicClosure ℚ) K _ ‹_› (hff ℓ hℓ hℓp) hgenR
   exact zg_sheaf (smallFppfTopology specInt) L K (zg_points K hε) (fun U : specInt.Fppf => Γ(U.left, ⊤)) e

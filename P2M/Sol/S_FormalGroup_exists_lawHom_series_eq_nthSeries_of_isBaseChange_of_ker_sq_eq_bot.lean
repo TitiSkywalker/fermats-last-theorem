@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
 
-import Definitions.Def_MvFormalGroup_OfFormalGroupV2
-import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
-import P2M.Util
+public import Definitions.Def_MvFormalGroup_OfFormalGroupV2
+public import Theorems.Thm_MvFormalGroup_subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_lawHom_series_eq_nthSeries_of_isBaseChange_of_ker_sq_eq_bot
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem solution
   classical
 
   haveI : (MvFormalGroup.ofFormalGroup G).IsComm := MvFormalGroup.instIsCommOfFormalGroup G
-  have hI : RingHom.ker π ^ (1 + 1) = ⊥ := by simpa using hπ
+  have hI : RingHom.ker π ^ (1 + 1) = ⊥ := hπ
   have hp : (q : T) ^ 1 = 0 := by rw [pow_one]; exact hq
   obtain ⟨-, hrig⟩ := MvFormalGroup.subst_nthSeries_eq_of_map_eq_and_exists_hom_of_ker_pow_eq_bot
     π 1 hI q 1 hp (MvFormalGroup.ofFormalGroup G)

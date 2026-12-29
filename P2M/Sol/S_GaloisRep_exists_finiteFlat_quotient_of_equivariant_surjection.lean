@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
 
 open scoped TensorProduct
@@ -409,7 +415,7 @@ theorem algHom_toSelf_ext_ker {A : Type*} [CommRing A] [Algebra L A]
   ext a
   have ha : g (a - algebraMap L A (f a)) = 0 := by
     have : a - algebraMap L A (f a) ∈ RingHom.ker (g : A →+* L) := by
-      rw [← h]; simp [RingHom.mem_ker, AlgHom.commutes]
+      rw [← h]; simp [RingHom.mem_ker]
     exact this
   rw [map_sub, sub_eq_zero, g.commutes] at ha
   exact ha.symm

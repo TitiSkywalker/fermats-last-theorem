@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Module_Flat_ker_of_surjective_of_flat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_Flat_ker_of_surjective_of_flat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_projective_complex_quasiIso_of_flat_complex
 
 set_option autoImplicit false
@@ -234,7 +239,7 @@ theorem Stage.nonempty_step
           rw [map_sum]
           simp only [map_smul, Submodule.mkQ_apply, hycyc]
         rw [hsum, Submodule.mkQ_apply, Submodule.Quotient.eq, Submodule.mem_comap, map_sub] at ha
-        simpa only [Submodule.coe_subtype, Submodule.coe_sum, Submodule.coe_smul, Submodule.coe_mk] using ha
+        simpa only [Submodule.coe_subtype, Submodule.coe_sum, Submodule.coe_smul] using ha
     · rw [Function.update_of_ne (by omega), Function.update_of_ne (by omega),
         Function.update_of_ne (by omega)]
       exact S.surj j (by omega) y hy
@@ -339,7 +344,7 @@ theorem flat_prod (M N : Type u) [AddCommGroup M] [Module R M] [AddCommGroup N] 
     intro z
     induction z using TensorProduct.induction_on with
     | zero => simp only [map_zero]
-    | tmul p mn => simp [LinearMap.rTensor_tmul]
+    | tmul p mn => simp
     | add x y hx hy => simp only [map_add, hx, hy]
   intro z w h
   apply (TensorProduct.prodRight R R P M N).injective

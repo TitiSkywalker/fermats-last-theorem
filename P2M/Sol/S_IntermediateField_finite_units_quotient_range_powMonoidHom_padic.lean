@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_isAdicComplete_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
-import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
-import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_isAdicComplete_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
+public import Theorems.Thm_ExtCitation_LocalLevel_index_principalUnits_Rw
+public import Theorems.Thm_IsDiscreteValuationRing_exists_mem_principalUnits_pow_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_finite_units_quotient_range_powMonoidHom_padic
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem solution
     intro h
     have h' : ((n : K) : K) = 0 := by
       have := congrArg (fun x : Rw q K => (x : K)) h
-      simpa using this
+      exact this
     haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[q] K).injective
     exact (Nat.cast_ne_zero.2 hn.ne') h'
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (Rw q K)

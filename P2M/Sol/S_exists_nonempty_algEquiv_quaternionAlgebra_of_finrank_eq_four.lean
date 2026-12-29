@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_nonempty_algEquiv_quaternionAlgebra_of_finrank_eq_four
 
 set_option autoImplicit false
@@ -135,14 +141,14 @@ theorem exists_nonempty_algEquiv_quaternionAlgebra_of_finrank_eq_four'
   let i : D := (2 : ℚ) • i₀ - β • (1 : D)
   let a : ℚ := 4 * γ + β ^ 2
   have hii : i * i = a • (1 : D) := by
-    simp only [i, a, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, hq, smul_add, smul_smul]
+    simp only [i, a, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, mul_one, one_mul, hq, smul_smul]
     module
   have hi : i ∉ Set.range (algebraMap ℚ D) := by
     rintro ⟨c, hc⟩
     apply hi₀
     refine ⟨(c + β) / 2, ?_⟩
     rw [Algebra.algebraMap_eq_smul_one] at hc ⊢
-    have h2 : (2 : ℚ) • i₀ = c • (1 : D) + β • 1 := sub_eq_iff_eq_add.mp (by simpa [i] using hc.symm)
+    have h2 : (2 : ℚ) • i₀ = c • (1 : D) + β • 1 := sub_eq_iff_eq_add.mp (by simpa using hc.symm)
     calc ((c + β) / 2) • (1 : D) = (2 : ℚ)⁻¹ • (c • (1 : D) + β • 1) := by module
       _ = (2 : ℚ)⁻¹ • ((2 : ℚ) • i₀) := by rw [h2]
       _ = i₀ := by rw [smul_smul]; norm_num
@@ -170,9 +176,9 @@ theorem exists_nonempty_algEquiv_quaternionAlgebra_of_finrank_eq_four'
     intro α β' γ' δ hR
 
     have hL : i * (α • (1 : D) + β' • i + γ' • j + δ • (i * j)) = α • i + (β' * a) • (1 : D) + γ' • (i * j) + (δ * a) • j := by
-      simp only [mul_add, mul_smul_comm, mul_one, hii, ← mul_assoc, smul_mul_assoc, one_mul, smul_smul, mul_comm β' a, mul_comm δ a]
+      simp only [mul_add, mul_smul_comm, mul_one, hii, ← mul_assoc, smul_mul_assoc, one_mul, smul_smul, mul_comm δ a]
     have hRt : (α • (1 : D) + β' • i + γ' • j + δ • (i * j)) * i = α • i + (β' * a) • (1 : D) - γ' • (i * j) - (δ * a) • j := by
-      simp only [add_mul, smul_mul_assoc, one_mul, hii, hji, hij_i, smul_neg, smul_smul, mul_comm β' a, mul_comm δ a]
+      simp only [add_mul, smul_mul_assoc, one_mul, hii, hji, hij_i, smul_neg, smul_smul, mul_comm β' a]
       abel
     have hdiff : ((2 * γ') • i + (2 * δ * a) • (1 : D)) * j = 0 := by
       have e1 := congrArg (i * ·) hR

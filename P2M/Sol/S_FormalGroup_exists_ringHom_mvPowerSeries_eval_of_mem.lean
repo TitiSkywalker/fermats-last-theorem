@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_ringHom_mvPowerSeries_eval_of_mem
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem eval₂_map {σ : Type*} (g : R₀ →+* S) (f : A →+* R₀) (a : σ �
   have hgf : Continuous (g.comp f) := continuous_of_discreteTopology
   have h1 := MvPowerSeries.hasSum_eval₂ hg ha (MvPowerSeries.map f F)
   have h2 := MvPowerSeries.hasSum_eval₂ hgf ha F
-  simp only [MvPowerSeries.coeff_map, RingHom.comp_apply] at h1 h2
+  simp only [RingHom.comp_apply] at h1 h2
   exact h1.unique h2
 
 theorem eval₂_map₁ (g : R₀ →+* S) (f : A →+* R₀) (b : S) (hb : PowerSeries.HasEval b) (p : PowerSeries A) :
@@ -37,7 +43,7 @@ theorem eval₂_map₁ (g : R₀ →+* S) (f : A →+* R₀) (b : S) (hb : Power
   have hgf : Continuous (g.comp f) := continuous_of_discreteTopology
   have h1 := PowerSeries.hasSum_eval₂ hg hb (PowerSeries.map f p)
   have h2 := PowerSeries.hasSum_eval₂ hgf hb p
-  simp only [PowerSeries.coeff_map, RingHom.comp_apply] at h1 h2
+  simp only [PowerSeries.coeff_map] at h1 h2
   exact h1.unique h2
 
 theorem eval₂_subst_X {σ : Type*} [Algebra A S] (a : σ → S) (ha : MvPowerSeries.HasEval a) (p : PowerSeries A) (i : σ) :

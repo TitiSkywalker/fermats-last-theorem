@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eq_zero_of_gamma0_one_weight_two
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ open CongruenceSubgroup
 
 theorem Gamma0_one_eq_top : Gamma0 1 = ⊤ := by
   ext A
-  simp only [Gamma0_mem, Subgroup.mem_top, iff_true]
+  simp only [Subgroup.mem_top, iff_true]
   exact Subsingleton.elim _ _
 
 theorem Gamma0_one_coe_eq_SL : (↑(Gamma0 1) : Subgroup (GL (Fin 2) ℝ)) = 𝒮ℒ := by

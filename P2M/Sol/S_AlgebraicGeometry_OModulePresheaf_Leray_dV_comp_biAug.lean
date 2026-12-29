@@ -1,6 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayDoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_Leray_dV_comp_biAug
 
 set_option autoImplicit false

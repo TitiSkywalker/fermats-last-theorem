@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.AdeleRing
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
 
 set_option autoImplicit false

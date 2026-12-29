@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Mathlib.Algebra.Group.Submonoid.Membership
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Mathlib.Algebra.Group.Submonoid.Membership
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_ExplicitLift_exists_mem_closure_map_red_eq_of_det_ne_zero
 
 set_option autoImplicit false
@@ -155,10 +161,10 @@ def redc (z : ℤ√(-2)) : ZMod 3 := ((z.re - z.im : ℤ) : ZMod 3)
 
 theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
   rw [show z = ⟨z.re, z.im⟩ from rfl]
-  simp [red, redc, Zsqrtd.lift, sub_eq_add_neg]
+  simp [red, redc, sub_eq_add_neg]
 
 theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
-  ext i j; simp [Matrix.map_apply, red_eq_redc]
+  ext i j; simp [red_eq_redc]
 
 theorem mem_map_redc_K48_of_det_ne_zero :
     ∀ m : Matrix (Fin 2) (Fin 2) (ZMod 3), m.det ≠ 0 → m ∈ K48.map (·.map redc) := by decide

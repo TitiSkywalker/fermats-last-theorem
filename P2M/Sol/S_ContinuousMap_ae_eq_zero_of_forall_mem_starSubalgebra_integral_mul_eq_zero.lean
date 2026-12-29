@@ -1,8 +1,14 @@
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.RCLike.Lemmas
-import P2M.Util
+module
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.RCLike.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ContinuousMap_ae_eq_zero_of_forall_mem_starSubalgebra_integral_mul_eq_zero
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
   have hL : ∀ f g : C(X, ℂ), ‖Φ f - Φ g‖ ≤ ‖f - g‖ * ‖β‖ * (μ Set.univ).toReal := by
     intro f g
     have hfg : Φ f - Φ g = ∫ x, (f - g) x * β x ∂μ := by
-      simp only [hΦ, ContinuousMap.sub_apply, sub_mul]
+      simp only [ContinuousMap.sub_apply, sub_mul]
       rw [integral_sub]
       · exact (hInt (f * β))
       · exact (hInt (g * β))
@@ -65,4 +71,4 @@ theorem solution
     (β.continuous.norm.pow 2).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hae := (integral_eq_zero_iff_of_nonneg (fun x => sq_nonneg _) hint2).1 hsq
   filter_upwards [hae] with x hx
-  simpa [sq_eq_zero_iff, norm_eq_zero] using hx
+  simpa [norm_eq_zero] using hx

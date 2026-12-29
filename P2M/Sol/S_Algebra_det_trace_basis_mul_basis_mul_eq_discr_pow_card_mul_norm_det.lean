@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_det_trace_basis_mul_basis_mul_eq_discr_pow_card_mul_norm_det
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ theorem toMatrix_compRight_apply (b : Basis ι R S) (G : Matrix κ κ S) (p q : 
   congr 1
   have hG : ∀ k, (G *ᵥ (Pi.single q.2 (b q.1) : κ → S)) k = G k q.2 * b q.1 := by
     intro k
-    simp [Matrix.mulVec, dotProduct, Pi.single_apply]
+    simp [dotProduct, Pi.single_apply]
   simp_rw [hG]
   have : ∀ k, (Pi.single p.2 (b p.1) : κ → S) k * (G k q.2 * b q.1) =
       if k = p.2 then b p.1 * b q.1 * G p.2 q.2 else 0 := by

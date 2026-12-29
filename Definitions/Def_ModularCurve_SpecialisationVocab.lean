@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_ModularCurve_TatePoint
+module
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_ModularCurve_TatePoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,7 +58,7 @@ theorem coeff_zero_mul_of_integral {x y : H} (hx : 0 ≤ x.orderTop) (hy : 0 ≤
 theorem orderTop_pow_nonneg {x : H} (hx : 0 ≤ x.orderTop) (k : ℕ) :
     0 ≤ (x ^ k : H).orderTop := by
   induction k with
-  | zero => simp [HahnSeries.orderTop_one]
+  | zero => simp
   | succ k ih =>
     rw [pow_succ, HahnSeries.orderTop_mul]
     exact add_nonneg ih hx
@@ -60,7 +66,7 @@ theorem orderTop_pow_nonneg {x : H} (hx : 0 ≤ x.orderTop) (k : ℕ) :
 theorem coeff_zero_pow_of_integral {x : H} (hx : 0 ≤ x.orderTop) (k : ℕ) :
     (x ^ k : H).coeff 0 = x.coeff 0 ^ k := by
   induction k with
-  | zero => simp [HahnSeries.coeff_one]
+  | zero => simp
   | succ k ih =>
     rw [pow_succ, pow_succ, coeff_zero_mul_of_integral (orderTop_pow_nonneg hx k) hx, ih]
 
@@ -80,7 +86,7 @@ def integralO : Subring H where
   neg_mem' := fun {a} ha => by
     simpa only [Set.mem_setOf_eq, HahnSeries.orderTop_neg] using ha
 
-theorem mem_integralO {x : H} : x ∈ integralO ↔ 0 ≤ x.orderTop := by exact Iff.rfl
+theorem mem_integralO {x : H} : x ∈ integralO ↔ 0 ≤ x.orderTop := Iff.rfl
 
 def resO : integralO →+* Qbar where
   toFun x := (x : H).coeff 0

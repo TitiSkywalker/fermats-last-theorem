@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_WindowedSiegel_isCompact_centreCutSiegelSet_inter_heightCap
+module
+public import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_WindowedSiegel_isCompact_centreCutSiegelSet_inter_heightCap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AutomorphicForm.WindowedSiegel.isCompact_centreCutSiegelSet_inter_heightCap (F : Type) [Field F]
     [NumberField F] {c u d₁ d₂ C : ℝ} (hc : 0 < c) (hd₁ : 0 < d₁) :

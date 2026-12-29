@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
-import Theorems.Thm_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
-import Theorems.Thm_AdjoinRoot_exists_monoidHom_algEquiv_bijective_tensorProduct_cyclotomic_of_isUnit
-import Theorems.Thm_Algebra_exists_span_eq_top_forall_exists_algebraMap_comp_eq_comp_of_bijective_tensorProduct
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
+public import Theorems.Thm_AdjoinRoot_finite_free_faithfullyFlat_etale_cyclotomic_of_isUnit
+public import Theorems.Thm_AdjoinRoot_exists_monoidHom_algEquiv_bijective_tensorProduct_cyclotomic_of_isUnit
+public import Theorems.Thm_Algebra_exists_span_eq_top_forall_exists_algebraMap_comp_eq_comp_of_bijective_tensorProduct
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_cyclotomic_galois_cover_of_isUnit
 
 set_option autoImplicit false
@@ -57,7 +62,7 @@ theorem solution
     rw [← hs₁, ← hs₂, ← Spec.map_comp, ← Spec.map_comp] at hs
     have := Spec.map_injective hs
     have := congrArg CommRingCat.Hom.hom this
-    simpa [CommRingCat.hom_comp, CommRingCat.hom_ofHom] using this
+    simpa [CommRingCat.hom_comp] using this
   obtain ⟨k, r, hr, hloc⟩ :=
     Algebra.exists_span_eq_top_forall_exists_algebraMap_comp_eq_comp_of_bijective_tensorProduct
       𝒪 (AdjoinRoot (cyclotomic m 𝒪)) (ZMod m)ˣ τ hbij S p₁.hom p₂.hom hagree
@@ -67,5 +72,5 @@ theorem solution
   rw [← hs₁, ← hs₂, ← Spec.map_comp, ← Spec.map_comp, ← Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_assoc]
+  simp only [CommRingCat.hom_comp, RingHom.comp_assoc]
   exact hσ

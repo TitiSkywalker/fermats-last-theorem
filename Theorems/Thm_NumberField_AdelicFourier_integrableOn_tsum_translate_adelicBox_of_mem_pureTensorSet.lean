@@ -1,7 +1,13 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+public import P2M.Sol.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] instCountableOfNumberField_definitions
 
 open NumberField NumberField.AdelicFourier NumberField.AdelicBox NumberField.AdelicHaar

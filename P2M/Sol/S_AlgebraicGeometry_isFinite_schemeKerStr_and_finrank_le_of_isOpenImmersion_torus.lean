@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_dense_setOf_exists_section_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_isFinite_schemeKerStr_and_finrank_le_of_isOpenImmersion_torus
 
 set_option autoImplicit false
@@ -88,12 +93,12 @@ abbrev liftZ (w : Fin t → ZMod m) : Fin t → ℤ := fun i => ((w i).val : ℤ
 
 theorem redHom_liftZ (w : Fin t → ZMod m) : redHom t m (liftZ t m w) = w := by
   funext i
-  simp [redHom, liftZ]
+  simp [liftZ]
 
 theorem liftZ_add (w w' : Fin t → ZMod m) :
     ∃ q : Fin t → ℤ, liftZ t m (w + w') = liftZ t m w + liftZ t m w' + (m : ℤ) • q := by
   refine ⟨fun i => -(((w i).val + (w' i).val) / m : ℕ), funext fun i => ?_⟩
-  simp only [liftZ, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [liftZ, Pi.add_apply, Pi.smul_apply]
   rw [ZMod.val_add]
   have h := Nat.mod_add_div ((w i).val + (w' i).val) m
   have h' : (((w i).val + (w' i).val) % m : ℕ) = ((w i).val + (w' i).val : ℤ) - (m : ℤ) * (((w i).val + (w' i).val) / m : ℕ) := by
@@ -137,7 +142,7 @@ theorem I_le_ker : I k t m ≤ RingHom.ker (red k t m).toRingHom := by
   rw [hred, AddMonoidAlgebra.one_def]
   congr 1
   funext j
-  simp [redHom, Pi.single_apply]
+  simp [Pi.single_apply]
 
 def fwd : (R k t ⧸ I k t m) →ₐ[k] Rm k t m :=
   Ideal.Quotient.liftₐ (I k t m) (red k t m) fun a ha => by
@@ -164,7 +169,7 @@ theorem inv_fwd : (inv k t m).comp (fwd k t m) = AlgHom.id k _ := by
 
   have : ∃ q : Fin t → ℤ, liftZ t m (redHom t m v) = v + (m : ℤ) • q := by
     refine ⟨fun i => -(v i / m), funext fun i => ?_⟩
-    simp only [liftZ, redHom, Pi.smul_apply, smul_eq_mul, Pi.add_apply]
+    simp only [liftZ, Pi.smul_apply, smul_eq_mul, Pi.add_apply]
     simp only [AddMonoidHom.pi_apply, AddMonoidHom.coe_comp, Function.comp_apply, Pi.evalAddMonoidHom_apply,
       Int.coe_castAddHom, ZMod.val_intCast]
     have := Int.emod_add_mul_ediv (v i) m
@@ -413,7 +418,7 @@ theorem inl_apply_eq_zero (c : Fin t → kˣ)
         simp
       rw [this]
     have hsingle : (m : ℤ) • (Pi.single i (1 : ℤ) : Fin t → ℤ) = Pi.single i (m : ℤ) := by
-      ext j; by_cases hj : j = i <;> simp [hj, Pi.single_apply]
+      ext j; by_cases hj : j = i <;> simp [hj]
     have h1 : sq.inl.hom (single (Pi.single i (m : ℤ) : Fin t → ℤ) (1 : k)) = sq.inr.hom (c i : k) := by
       have := CategoryTheory.congr_fun sq.condition (single (Pi.single i (1 : ℤ) : Fin t → ℤ) (1 : k))
       change sq.inl.hom (pow k t m (single _ 1)) = sq.inr.hom (ev k t c (single _ 1)) at this
@@ -721,7 +726,7 @@ theorem iSup_opensRange_trι [IsAlgClosed k] [LocallyOfFiniteType f] [IsOpenImme
   apply Opens.ext
   rw [Opens.coe_iSup, Opens.coe_top, ← huniv]
   ext x
-  simp only [Set.mem_iUnion, Scheme.Hom.coe_opensRange, Finset.mem_coe, Subtype.exists, exists_prop]
+  simp only [Set.mem_iUnion, Scheme.Hom.coe_opensRange, Finset.mem_coe, Subtype.exists]
 
 section Piece
 
@@ -834,7 +839,7 @@ theorem piece (hc : L.IsCommutative) [IsOpenImmersion ι] [NeZero m] (s : Pt f) 
     rintro _ ⟨y, rfl⟩
     have hy : y = ((Wp L t ι m s).ι ≫ L.schemeKerStr m) x := Subsingleton.elim _ _
     have hw := congrArg (fun φ : ((Wp L t ι m s : Scheme.{u}) ⟶ X) => φ x) big.w
-    simp only [Scheme.Hom.comp_apply] at hw
+    simp only at hw
     rw [hy]
     exact ⟨_, hw⟩
 

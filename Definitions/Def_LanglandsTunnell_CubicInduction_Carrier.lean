@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_AdelicLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -46,7 +52,7 @@ def upperUnipotent3 (x y z : A) : GL (Fin 3) A where
 
 @[simp] theorem upperUnipotent3_zero : upperUnipotent3 (0 : A) 0 0 = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp
 
 def radicalP21 (v : Fin 2 → A) : GL (Fin 3) A :=
   upperUnipotent3 0 (v 1) (v 0)
@@ -69,12 +75,12 @@ def radicalP12 (v : Fin 2 → A) : GL (Fin 3) A :=
 theorem radicalP21_add (v w : Fin 2 → A) : radicalP21 (v + w) = radicalP21 v * radicalP21 w := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP21, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+    simp [radicalP21, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 theorem radicalP12_add (v w : Fin 2 → A) : radicalP12 (v + w) = radicalP12 v * radicalP12 w := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [radicalP12, upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
+    simp [radicalP12, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three, add_comm]
 
 end Unipotent
 
@@ -93,7 +99,7 @@ theorem embedMat2_mul (M N : Matrix (Fin 2) (Fin 2) A) :
     embedMat2 (M * N) = embedMat2 M * embedMat2 N := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_three]
+    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 def iotaGL : GL (Fin 2) A →* GL (Fin 3) A where
   toFun h :=
@@ -110,7 +116,7 @@ def iotaGL : GL (Fin 2) A →* GL (Fin 3) A where
 theorem iotaGL_unipotentGL2 (x : A) :
     iotaGL (AutomorphicForm.unipotentGL2 x) = upperUnipotent3 x 0 0 := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, upperUnipotent3]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 

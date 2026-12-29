@@ -1,17 +1,18 @@
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
-import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.Localization.Away.Basic
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_exists_ringEquiv_zChartAwayDegreeZero
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_bc_awayIsPushout_Z
 
 set_option Elab.async false
+set_option Elab.async true
 
 section MEGA_prelude_z_lean
 
@@ -43,7 +44,7 @@ theorem dehomogenizeZ_X_two : dehomogenizeZ R (X 2) = 1 := by
 
 theorem dehomogenizeZ_C (r : R) :
     dehomogenizeZ R (C r) = Polynomial.C (Polynomial.C r) := by
-  simp [dehomogenizeZ]
+  simp
 
 end Maps
 
@@ -520,7 +521,7 @@ theorem kw_no3a_wdp_mprt_aqcCR_q_comp_ambientFromR (V : WeierstrassCurve.Project
       = kw_no3a_wdp_mprt_zcdCR_fromR V i := by
   refine RingHom.ext fun r => ?_
   rw [HomogeneousLocalization.ext_iff_val, kw_no3a_wdp_mprt_aqcCR_fromR_val, RingHom.comp_apply]
-  simp only [kw_no3a_wdp_mprt_aqcCR_q, kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
+  simp only [kw_no3a_wdp_mprt_aqcCR_ambientFromR, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk, kw_no3a_wdp_mprt_aqcCR_ambientFromRElem,
     HomogeneousLocalization.Away.map]
   rfl
@@ -769,7 +770,7 @@ theorem kw_pmbc_isPushout_of_algEquiv {A B A' B' : Type} [CommRing A] [CommRing 
   refine IsBaseChange.of_equiv (f := (IsScalarTower.toAlgHom R A' B').toLinearMap)
     ((eA.symm.toLinearEquiv.baseChange (A := K)) ≪≫ₗ h.out.equiv ≪≫ₗ eB.toLinearEquiv) ?_
   intro a'
-  simp only [LinearEquiv.trans_apply, AlgEquiv.toLinearEquiv_apply]
+  simp only [LinearEquiv.trans_apply]
   show eB (h.out.equiv ((eA.symm.toLinearEquiv.baseChange (A := K)) (1 ⊗ₜ[R] a'))) = _
   rw [show (eA.symm.toLinearEquiv.baseChange (A := K)) (1 ⊗ₜ[R] a')
       = (1 : K) ⊗ₜ[R] eA.symm a' from rfl,
@@ -1023,8 +1024,7 @@ def kw_pmbc_zBridgeK :
 
 theorem kw_pmbc_map_W_aff :
     (W.toProjective.toAffine.polynomial).map (Polynomial.mapRingHom φ)
-      = (W_K).toAffine.polynomial := by
-  exact (WeierstrassCurve.Affine.map_polynomial (W := W) (f := φ)).symm
+      = (W_K).toAffine.polynomial := (WeierstrassCurve.Affine.map_polynomial (W := W) (f := φ)).symm
 
 attribute [local instance] algebraMvPolynomial
 
@@ -1252,5 +1252,5 @@ theorem solution {R : Type} [CommRing R]
       ((WeierstrassProjModel.kw_pmbc_gradedRingHom W K)
         (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
           (X 2 : MvPolynomial (Fin 3) R))))).op.map Scheme.Spec
-  simp only [Scheme.Spec_map, Quiver.Hom.unop_op] at hpb₀
+  simp only [Scheme.Spec_map] at hpb₀
   exact hpb₀

@@ -1,5 +1,11 @@
-import Mathlib.GroupTheory.Transfer
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Transfer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_transfer_restrict_eq_pow_index
 
 open Subgroup Subgroup.leftTransversals

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal
 
 set_option autoImplicit false
@@ -109,7 +115,7 @@ theorem ext_along_sequence (N : ModuleCat.{u} R) :
         have hj : j < t.length := by lia
         have := IH1 j hj
         exact (dL_surjective N M x hx hxN j).subsingleton
-    refine ⟨by simpa using van, ⟨?_⟩⟩
+    refine ⟨van, ⟨?_⟩⟩
     have hb := dL_bijective N M x hx hxN t.length (van t.length (by lia))
     have q' : (N →ₗ[R] (QuotSMulTop x M ⧸ (Ideal.ofList t • ⊤ : Submodule R (QuotSMulTop x M)))) ≃ₗ[R]
         (N →ₗ[R] (M ⧸ (Ideal.ofList (x :: t) • ⊤ : Submodule R M))) :=

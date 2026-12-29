@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_su2Strings_of_finiteDimensional_of_isArchSmoothAtComplex
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_su2Strings_of_finiteDimensional_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

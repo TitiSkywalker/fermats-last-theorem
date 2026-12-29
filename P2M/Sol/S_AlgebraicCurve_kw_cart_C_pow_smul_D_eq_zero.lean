@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_KwCartierDlogFixednessEngine
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_KwCartierDlogFixednessEngine
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_kw_cart_C_pow_smul_D_eq_zero
 
 set_option autoImplicit false

@@ -1,8 +1,14 @@
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import P2M.Util
+module
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ private def lr (g : GL (Fin 2) ℚ_[q]) : ℚ_[q] := (g : Matrix (Fin 2) (Fin 2)
 private theorem lo_mul (g h : GL (Fin 2) ℚ_[q]) :
     lo q (g * h) = lo q g * (h : Matrix (Fin 2) (Fin 2) ℚ_[q]) 0 0
       + lr q g * (h : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 0 := by
-  simp [lo, lr, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [lo, lr, Matrix.mul_apply]
 
 private theorem lr_mul (g h : GL (Fin 2) ℚ_[q]) :
     lr q (g * h) = lo q g * (h : Matrix (Fin 2) (Fin 2) ℚ_[q]) 0 1
@@ -218,14 +224,14 @@ private theorem lowerU_mem_KM {c : ℚ_[q]} {M : ℕ} (hM : 1 ≤ M) (hc : ‖c�
   have hpos : (0 : ℝ) ≤ (q : ℝ) ^ (-(M : ℤ)) := by positivity
   generalize (q : ℝ) ^ (-(M : ℤ)) = r at hc hpos ⊢
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply, hc, hpos]
+  fin_cases i <;> fin_cases j <;> simp [hc, hpos]
 
 private theorem exists_upper_mul_lowerU (g : GL (Fin 2) ℚ_[q]) (h : lr q g ≠ 0) :
     ∃ b : GL (Fin 2) ℚ_[q], IsUpper q b ∧ g = b * lowerU q (lo q g / lr q g) := by
   refine ⟨g * (lowerU q (lo q g / lr q g))⁻¹, ?_, by rw [inv_mul_cancel_right]⟩
   unfold IsUpper
   rw [lo_mul, coe_lowerU_inv]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, Matrix.empty_val']
   unfold lo lr at *
   field_simp
@@ -273,11 +279,11 @@ private def rt (h : GL (Fin 2) ℚ_[q]) (F : GL (Fin 2) ℚ_[q] → ℂ) : GL (F
 private theorem rt_mul (h h' : GL (Fin 2) ℚ_[q]) (F : GL (Fin 2) ℚ_[q] → ℂ) :
     rt q (h * h') F = rt q h (rt q h' F) := by
   funext g
-  simp [rt, mul_assoc]
+  simp [mul_assoc]
 
 @[scoped simp] private theorem rt_one (F : GL (Fin 2) ℚ_[q] → ℂ) : rt q 1 F = F := by
   funext g
-  simp [rt]
+  simp
 
 private theorem rt_add (h : GL (Fin 2) ℚ_[q]) (F F' : GL (Fin 2) ℚ_[q] → ℂ) :
     rt q h (F + F') = rt q h F + rt q h F' := rfl
@@ -291,7 +297,7 @@ private theorem rt_sub (h : GL (Fin 2) ℚ_[q]) (F F' : GL (Fin 2) ℚ_[q] → �
 private theorem rt_sum {ι : Type*} (s : Finset ι) (h : GL (Fin 2) ℚ_[q]) (F : ι → GL (Fin 2) ℚ_[q] → ℂ) :
     rt q h (∑ i ∈ s, F i) = ∑ i ∈ s, rt q h (F i) := by
   funext g
-  simp [rt, Finset.sum_apply]
+  simp [Finset.sum_apply]
 
 end SteinbergCell
 p2m_reactivate "P2MW.S_LocalNewvector_indicator_borelCell_mem_of_integralBorelInvariant_of_rightTranslate_stable.SteinbergCell"
@@ -363,10 +369,10 @@ private theorem lr_mul_dq (g : GL (Fin 2) ℚ_[q]) : lr q (g * dq q) = lr q g * 
   rw [dq, lr_mul_borelElem]; simp
 
 private theorem lo_mul_w0 (g : GL (Fin 2) ℚ_[q]) : lo q (g * w0 q) = lr q g := by
-  rw [lo_mul, coe_w0]; simp [lo, lr]
+  rw [lo_mul, coe_w0]; simp [lr]
 
 private theorem lr_mul_w0 (g : GL (Fin 2) ℚ_[q]) : lr q (g * w0 q) = lo q g := by
-  rw [lr_mul, coe_w0]; simp [lo, lr]
+  rw [lr_mul, coe_w0]; simp [lo]
 
 private theorem lo_mul_diagE (g : GL (Fin 2) ℚ_[q]) (a : ℚ_[q]) (h : a ≠ 0) : lo q (g * diagE q a) = lo q g * a := by
   rw [diagE_of_ne_zero q h, lo_mul_borelElem]; simp
@@ -567,7 +573,7 @@ private theorem rt_w0_IB {c : ℚ_[q]} {r : ℝ} (hr : 0 ≤ r) (hc : r < ‖c�
 
 private theorem norm_natCast_le_one (n : ℕ) : ‖(n : ℚ_[q])‖ ≤ 1 := by
   have := Padic.norm_int_le_one (p := q) (n : ℤ)
-  simpa using this
+  exact this
 
 private theorem sum_IB_tiles {τ : ℚ_[q]} {e : ℤ} (hτ : ‖τ‖ = (q : ℝ) ^ (e + 1)) :
     ∑ a ∈ Finset.range q, IB q ((a : ℚ_[q]) * τ) ((q : ℝ) ^ e) = IB q 0 ((q : ℝ) ^ (e + 1)) := by
@@ -609,7 +615,7 @@ private theorem sum_IB_tiles {τ : ℚ_[q]} {e : ℤ} (hτ : ‖τ‖ = (q : ℝ
       rw [← ha₀, pow_one] at h1
       have h2 : ‖(z - (a₀ : ℤ_[q]) : ℤ_[q])‖ ≤ (q : ℝ) ^ (-(1 : ℕ) : ℤ) := by
         rw [PadicInt.norm_le_pow_iff_mem_span_pow]; simpa using h1
-      simp [hz, zpow_neg, zpow_one] at h2
+      simp [zpow_neg, zpow_one] at h2
       exact h2
     have hin : ‖s - (a₀ : ℚ_[q]) * τ‖ ≤ (q : ℝ) ^ e := by
       rw [show s - (a₀ : ℚ_[q]) * τ = (s / τ - a₀) * τ by field_simp, norm_mul, hτ]
@@ -704,7 +710,7 @@ private theorem diagE_mem_Kq {a : ℚ_[q]} (ha : ‖a‖ = 1) : diagE q a ∈ Kq
   · rw [FLT.SmoothVectors.norm_sub_one_entry_le_one_iff, coe_borelElem]
     fin_cases i <;> fin_cases j <;> simp [ha.le]
   · rw [FLT.SmoothVectors.norm_sub_one_entry_le_one_iff, coe_borelElem_inv]
-    fin_cases i <;> fin_cases j <;> simp [hinv, Units.val_inv_eq_inv_val]
+    fin_cases i <;> fin_cases j <;> simp [hinv]
 
 private theorem diagE_mem_KM {L : ℕ} (hL : 1 ≤ L) {a : ℚ_[q]} (h : ‖a - 1‖ ≤ (q : ℝ) ^ (-(L : ℤ))) :
     diagE q a ∈ KM q L := by
@@ -714,7 +720,7 @@ private theorem diagE_mem_KM {L : ℕ} (hL : 1 ≤ L) {a : ℚ_[q]} (h : ‖a - 
   have hpos : (0 : ℝ) ≤ (q : ℝ) ^ (-(L : ℤ)) := by positivity
   generalize (q : ℝ) ^ (-(L : ℤ)) = r at h hpos ⊢
   intro i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply, h, hpos]
+  fin_cases i <;> fin_cases j <;> simp [h, hpos]
 
 private theorem upperN_mul (x y : ℚ_[q]) : upperN q x * upperN q y = upperN q (x + y) := by
   rw [borelElem_mul]
@@ -731,17 +737,17 @@ private theorem upperN_mul_diagE (x : ℚ_[q]) {a : ℚ_[q]} (ha : a ≠ 0) :
     upperN q x * diagE q a = diagE q a * upperN q (x / a) := by
   rw [diagE_of_ne_zero q ha]
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_borelElem]
+  simp only [Units.val_mul]
   ext i j
-  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply, Fin.sum_univ_two]; try (field_simp))
+  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply]; try (field_simp))
 
 private theorem diagE_mul_lowerU {α c : ℚ_[q]} {k : ℕ} (hα : α ≠ 0) (hc : c = (q : ℚ_[q]) ^ k * α) :
     diagE q α * lowerU q c = lowerU q ((q : ℚ_[q]) ^ k) * diagE q α := by
   rw [diagE_of_ne_zero q hα]
   refine Units.ext ?_
-  simp only [Units.val_mul, coe_borelElem, coe_lowerU]
+  simp only [Units.val_mul, coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc]
 
 private theorem w0_mul_w0 : w0 q * w0 q = 1 := by
   refine Units.ext ?_
@@ -808,7 +814,7 @@ private theorem EZ_ref {L i j : ℕ} (hi : 1 ≤ i) (hiL : i ≤ L) (hj : j ≤ 
   · rw [if_neg hj0]
     by_cases hjL : j < L
     · rw [if_pos hjL, EZ_apply]
-      simp only [lo, lr, coe_lowerU, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [lo, lr, coe_lowerU, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.empty_val', norm_one, mul_one, norm_pow, Padic.norm_p]
       rw [inv_pow, ← zpow_natCast, ← zpow_neg]
       by_cases hij : i ≤ j
@@ -819,7 +825,7 @@ private theorem EZ_ref {L i j : ℕ} (hi : 1 ≤ i) (hiL : i ≤ L) (hj : j ≤ 
         exact zpow_lt_zpow_right₀ (one_lt_qR q) (by omega)
     · have hjL' : j = L := by omega
       rw [if_neg hjL, EZ_apply, if_pos (by omega : i ≤ j), if_pos]
-      simp [lo]
+      simp
 
 private theorem exists_ref {L : ℕ} (hL : 1 ≤ L) (g : GL (Fin 2) ℚ_[q]) :
     ∃ j, j ≤ L ∧ ∀ Φ, IsRadial q L Φ → Φ g = Φ (ref q L j) := by

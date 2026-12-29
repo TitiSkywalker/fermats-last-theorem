@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RestrictedProduct_measurable_iff_forall_measurable_apply
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem piece_eq_range (T : Finset ι) :
     piece (R := R) (A := A) T = Set.range (inclusion R A (le_principal_compl T)) := by
   rw [range_inclusion]
   ext y
-  simp only [piece, Set.mem_setOf_eq, eventually_principal, Set.mem_compl_iff, Finset.mem_coe]
+  simp only [piece, eventually_principal, Set.mem_compl_iff, Finset.mem_coe]
 
 theorem iUnion_piece : (⋃ T : Finset ι, piece (R := R) (A := A) T) = Set.univ := by
   refine Set.eq_univ_of_forall fun y => ?_

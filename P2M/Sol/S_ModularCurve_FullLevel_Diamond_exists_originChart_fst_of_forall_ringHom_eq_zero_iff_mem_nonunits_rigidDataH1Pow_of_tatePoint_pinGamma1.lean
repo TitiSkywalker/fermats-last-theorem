@@ -1,60 +1,50 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_ModularCurve_WeierstrassLevelModuliDatum
-import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Definitions.Def_EllipticCurve_WeilPairingFun
-import Definitions.Def_ModularCurve_LevelModuliPackage
-import Definitions.Def_ModularCurve_LevelModuliPackageAbs
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_ModuliPlace
-import Definitions.Def_ModularCurve_ModuliPointMap
-import Definitions.Def_WeierstrassCurve_PointChart
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
-import Definitions.Def_ModularCurve_WeierstrassH1Pow
-import Definitions.Def_WeierstrassCurve_DrinfeldTransportPin
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
-import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
-import Theorems.Thm_WeierstrassProjModel_kwZeroSect_comp_projMap_of_isVariableChangeHom
-import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
-import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_or_exists_reducesToOrigin
-import Theorems.Thm_ModularCurve_exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_exists_tateBase_eq_map_and_tateToricPoint_mem_nonunits
-import Theorems.Thm_ModularCurve_RigidWeierstrassData_exists_eq_act_of_mk_eq_mk
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_eq_and_reduceHom_vcFun_eq
-import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
-import Theorems.Thm_ModularCurve_coe_mem_valuationSubring_of_forall_aeval_mem_chartAlgFin
-import Theorems.Thm_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isSectionThrough_act_of_isSectionTransport
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isSectionThrough_map_of_comp_projMap_eq_of_isCoefficientHom
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Theorems.Thm_ModularCurve_coeff_tateToricPoint_mem_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_ModularCurve_WeierstrassGamma0Pow
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Definitions.Def_EllipticCurve_WeilPairingFun
+public import Definitions.Def_ModularCurve_LevelModuliPackageAbs
+public import Definitions.Def_ModularCurve_ModuliPlace
+public import Definitions.Def_WeierstrassCurve_PointChart
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_WeierstrassGamma1Pow
+public import Definitions.Def_ModularCurve_WeierstrassH1Pow
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_ringHom_originChartRing_ext
+public import Theorems.Thm_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_comp_projMap_eq_of_isOriginChartSection
+public import Theorems.Thm_WeierstrassProjModel_kwZeroSect_comp_projMap_of_isVariableChangeHom
+public import Theorems.Thm_WeierstrassProjModel_exists_isVariableChangeHom_isIso_projMap
+public import Theorems.Thm_WeierstrassProjModel_exists_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_isSectionThrough_or_exists_reducesToOrigin
+public import Theorems.Thm_ModularCurve_exists_subfield_valuationSubring_laurentSeries_gauss_of_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_exists_tateBase_eq_map_and_tateToricPoint_mem_nonunits
+public import Theorems.Thm_ModularCurve_RigidWeierstrassData_exists_eq_act_of_mk_eq_mk
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_eq_and_reduceHom_vcFun_eq
+public import Theorems.Thm_ModularCurve_exists_gaussValuationSubring_laurentBaseChange_qExpFunctionFieldC
+public import Theorems.Thm_ModularCurve_coe_mem_valuationSubring_of_forall_aeval_mem_chartAlgFin
+public import Theorems.Thm_ValuationSubring_mem_nonunits_iff_map_mem_nonunits_of_forall_mem_iff
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isSectionThrough_act_of_isSectionTransport
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_isSectionThrough_map_of_comp_projMap_eq_of_isCoefficientHom
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_Diamond_exists_originChart_fst_of_forall_ringHom_eq_zero_iff_mem_nonunits_rigidDataH1Pow_of_tatePoint_pinGamma1
 
 set_option autoImplicit false
@@ -223,9 +213,9 @@ theorem exists_originChartι_comp_projMap
         Proj.awayι (projModelGradingCR (W.map f)) s hs one_pos ≫ Proj.map φ hφ =
           Spec.map (CommRingCat.ofHom a) ≫ originChartι W ∧
         a (xOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 0)
-          (by simpa using coord_mem (W.map f) 0) ∧
+          (coord_mem (W.map f) 0) ∧
         a (zOverY W) = Away.mk (projModelGradingCR (W.map f)) hs 1 (coord (W.map f) 2)
-          (by simpa using coord_mem (W.map f) 2) := by
+          (coord_mem (W.map f) 2) := by
     intro s hs e
     subst e
     refine ⟨Away.map φ (coord W 1), ?_, ?_, ?_⟩
@@ -259,7 +249,7 @@ theorem zero_not_mem_basicOpen {T Ω : Type} [CommRing T] [Field Ω] (W : Weiers
   rw [PrimeSpectrum.mem_basicOpen, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap] at hmem
   have he : Away.isLocalizationElem (coord_mem W.toProjective 1) (coord_mem W.toProjective 2) = zOverY W.toProjective := by
     apply HomogeneousLocalization.val_injective
-    simp only [Away.isLocalizationElem, zOverY, Away.val_mk, pow_one]
+    simp only [Away.isLocalizationElem, zOverY, pow_one]
   apply hmem
   rw [he, RingHom.comp_apply, hOz, map_zero]
   exact Ideal.zero_mem _
@@ -363,7 +353,7 @@ theorem natCast_mem_maximalIdeal_comap (A : ValuationSubring (AlgebraicClosure �
       map_add' := fun a b => by ext; simp }
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
   intro hu
-  have hu' : IsUnit ((q : ℕ) : ↥A) := by simpa using hu.map φ
+  have hu' : IsUnit ((q : ℕ) : ↥A) := hu.map φ
   have hmem : ((q : ℕ) : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
     apply ValuationSubring.coe_mem_nonunits_iff.mp
     push_cast; exact hA
@@ -1078,7 +1068,7 @@ theorem solution
     have hunits : (Units.map (↑(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))).subtype) hcu.unit : (↥k₀)ˣ) =
         (hξ.isUnit (Nat.mul_ne_zero (Fact.out : q.Prime).ne_zero hℓg.ne_zero)).unit ^ ℓg := by
       ext
-      simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
+      simp only [MonoidHom.coe_coe, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
       rfl
 
     obtain ⟨Cv, r, hr, h_i, hcurve, -, -, Px, Py, Qx, Qy, hPx, hPy, hQx, hQy, hP, hQ⟩ := hμ

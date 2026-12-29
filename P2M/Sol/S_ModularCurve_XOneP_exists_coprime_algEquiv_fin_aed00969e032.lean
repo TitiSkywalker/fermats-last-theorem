@@ -1,43 +1,49 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AtkinLehnerPartial
-import Definitions.Def_ModularCurve_X1Diamond
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JOnePGeom
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_JOnePOpsV2
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XOneP_exists_coprime_algEquiv_finset_addMonoidHom_proj_snd_heckeGenOne_eq_symm_frob_smul_and_proj_snd_diamondGen_eq_smul_of_pic0Mk_single_sub_single_snd_specialFibre_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AtkinLehnerPartial
+public import Definitions.Def_ModularCurve_X1Diamond
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_JOnePGeom
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_JOnePOpsV2
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Theorems.Thm_ModularCurve_XOneP_exists_coprime_algEquiv_finset_red_diamondAutBar_smul_eq_smul_and_red_eq_smul_frob_smul_red_of_reducesSnd_of_gaussReading_snd_algEquiv_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
+public import Theorems.Thm_ModularCurve_XOneP_exists_finset_heckeDivOneBar_single_eq_single_add_sum_of_red_notMem_of_reducesSnd_of_gaussReading_snd_algEquiv_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_place_schemeHomOver_valuationSubring_pts_reduction_proj_snd_eq_pic0Mk_proj_fst_eq_zero_of_notMem_range_crossings_snd_of_mem_range_iotaFin_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_addEquiv_proj_snd_eq_pic0Mk_mapDomain_of_points_eq_reduction_of_surjective_residue_of_forall_mem_support_exists_section_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_addMonoidHom_pts_comp_eq_comp_and_eq_of_pts_reduction_specialFibre_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_red_place_eq_pointEquivPlace_of_generic_eq_of_reduction_eq_components_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_proj_snd_eq_zero_of_points_eq_reduction_of_surjective_residue_of_forall_mem_support_exists_section_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_exists_pts_reduction_and_exists_schemeHomOver_valuationSubring_of_pts_specialFibre_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_gpts_diamondAutBar_smul_eq_comp_heckeHom_diamondGen_twoChartModel_x1_mul
+public import Theorems.Thm_ModularCurve_XOneP_proj_snd_addMonoidHom_eq_symm_frob_mul_ofAlgAut_smul_proj_snd_of_pts_reduction_of_diamondRead_of_frobRead_of_sort_specialFibre_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
+public import Theorems.Thm_ModularCurve_XOneP_exists_place_schemeHomOver_valuationSubring_pts_reduction_proj_snd_eq_pic0Mk_proj_fst_eq_zero_and_reduction_eq_of_generic_eq_of_notMem_range_crossings_snd_of_mem_range_iotaFin_twoChartModel_x1_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
+namespace P2MW.S_ModularCurve_XOneP_exists_coprime_algEquiv_finset_addMonoidHom_proj_snd_heckeGenOne_eq_symm_frob_smul_and_proj_snd_diamondGen_eq_smul_of_pic0Mk_single_sub_single_snd_specialFibre_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.Gamma0Pair.isElliptic AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion CohCarrier.HeckeData.V_isScalarTower
 attribute [-instance] CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing
 attribute [-instance] AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀
@@ -71,11 +77,13 @@ attribute [-simp] AlgebraicGeometry.RelEffCartierDiv.resProdMap_fst AlgebraicGeo
 
 set_option autoImplicit false
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra GoodReductionJacobian
-  AlgebraicGeometry.SmoothProperCurve AlgebraicCurve
-set_option maxHeartbeats 400000 in
+attribute [-instance] IsScalarTower.of_algHom SetLike.GradeZero.instCommSemiring
+attribute [scoped instance 10000] SubalgebraClass.toAlgebra HahnModule.instIsScalarTowerHahnSeries
 
-theorem ModularCurve.XOneP.exists_coprime_algEquiv_finset_addMonoidHom_proj_snd_heckeGenOne_eq_symm_frob_smul_and_proj_snd_diamondGen_eq_smul_of_pic0Mk_single_sub_single_snd_specialFibre_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
+p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry AlgebraicGeometry.RelPicard NeronModelInfra GoodReductionJacobian AlgebraicGeometry.SmoothProperCurve AlgebraicCurve"
+
+set_option maxHeartbeats 6400000 in
+theorem solution
     (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M] (hM : 5 ≤ M) (hpM : ¬ p ∣ M)
     (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
     (ζ : L) (hζ : IsPrimitiveRoot ζ p)
@@ -329,4 +337,158 @@ theorem ModularCurve.XOneP.exists_coprime_algEquiv_finset_addMonoidHom_proj_snd_
           θ₂ (G.proj t).2 = Pic0.mk ⟨_, h⟩ ∧
           (G.proj (Us t)).2 = θ₂.symm ((frobIg * SemilinearAut.ofAlgAut δ) • θ₂ (G.proj t).2) ∧
 
-          θ₂ (G.proj (Ud t)).2 = SemilinearAut.ofAlgAut δ • θ₂ (G.proj t).2 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_XOneP_exists_coprime_algEquiv_finset_addMonoidHom_proj_snd_heckeGenOne_eq_symm_frob_smul_and_proj_snd_diamondGen_eq_smul_of_pic0Mk_single_sub_single_snd_specialFibre_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj.solution
+          θ₂ (G.proj (Ud t)).2 = SemilinearAut.ofAlgAut δ • θ₂ (G.proj t).2 := by
+  classical
+
+  haveI hcoI : IsCurveOver k ↥(ModularCurve.igusaFunctionFieldX1C k M w) :=
+    AlgebraicCurve.isCurveOver_of_ringEquiv_functionField_of_isIntegral_of_smoothOfRelativeDimension_one Mdl₂.toBase Mdl₂.ffEquiv Mdl₂.ffEquiv_algebraMap
+  haveI hcoQ : IsCurveOver (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)) := ModularCurve.isCurveOver_x1FunctionFieldBar (M * p)
+  have hdeg1 : ∀ v : AlgebraicCurve.Place k ↥(ModularCurve.igusaFunctionFieldX1C k M w), v.deg = 1 := AlgebraicCurve.IsCurveOver.deg_eq_one_of_isAlgClosed
+  have hdeg1Q : ∀ v : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)), v.deg = 1 := AlgebraicCurve.IsCurveOver.deg_eq_one_of_isAlgClosed
+  have hpair : ∀ (u v : AlgebraicCurve.Place (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p))), u ≠ v →
+      u ∈ ((Finsupp.single u (1 : ℤ) - Finsupp.single v 1 : AlgebraicCurve.Divisor (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)))).support ∧
+      v ∈ ((Finsupp.single u (1 : ℤ) - Finsupp.single v 1 : AlgebraicCurve.Divisor (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)))).support := by
+    intro u v huv
+    refine ⟨?_, ?_⟩
+    · rw [Finsupp.mem_support_iff, Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_pos rfl, if_neg (Ne.symm huv)]; decide
+    · rw [Finsupp.mem_support_iff, Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_neg huv, if_pos rfl]; decide
+
+  obtain ⟨hβdef, hα, hβ, hPD, hfin, hFI, hN⟩ := hin.1 ⟨p, Fact.out⟩
+  haveI := hPD
+  have hdeg : AlgebraicCurve.finrankAlong (AlgebraicClosure ℚ) (ModularCurve.heckeBetaOneBar (AlgebraicClosure ℚ) (M * p) p) = p := by
+    rw [ModularCurve.finrankAlong_heckeBetaOneBar _ (M * p) p hβdef, if_pos (dvd_mul_left p M)]
+
+  obtain ⟨d, hd, δ, S₀, hSharp⟩ :=
+    ModularCurve.XOneP.exists_coprime_algEquiv_finset_red_diamondAutBar_smul_eq_smul_and_red_eq_smul_frob_smul_red_of_reducesSnd_of_gaussReading_snd_algEquiv_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 Mη eη heη hMηpin hgal w Mdl₁ e₁ he₁ hgauss₁ σ hσj hσfin hσW hσAL hdiamConj σbar hσbar Mdl₂ e₂ he₂ hgauss₂ frobIg hfrobIg hβdef hα hβ hdeg
+
+  obtain ⟨Ud, hUdA, -, hUdPl⟩ :=
+    ModularCurve.XOneP.exists_addMonoidHom_pts_comp_eq_comp_and_eq_of_pts_reduction_specialFibre_twoChartModel_x1_mul
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 ε ε₁ ε₂ hε₁ D hrep hsm hsep hreps hPk D₁ hrep₁ D₂ hrep₂ ν₂ hν₂ Mη eη heη hMηpin hgal G pts ptsI ptsE hadd haddI haddE hproj gpts hgadd φ hφmul hφpts hDL ajL kL ajbar εbar hPL hajLε hajL hkL₁ hkL₂ hajbar hajbar_over hεbar hεbar_aj hpts_aj Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk (ModularCurve.diamondGen d)
+
+  let O : Subring (AlgebraicClosure ℚ) := Pl.toSubring
+  have hO : O ≤ Pl.toSubring := le_rfl
+  let ρO : A →+* ↥O := ρ
+  have hρO : O.subtype.comp ρO = algebraMap A (AlgebraicClosure ℚ) := hρ
+  have hOPl : Pl.toSubring ≤ O := le_rfl
+  have hincl : πk.comp (Subring.inclusion hO) = πk := RingHom.ext fun x => rfl
+
+  obtain ⟨red₁, red₂, hred₁, hred₂⟩ :=
+    ModularCurve.XOneP.exists_red_place_eq_pointEquivPlace_of_generic_eq_of_reduction_eq_components_twoChartModel_x1_mul
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 ε ε₁ ε₂ hε₁ D hrep hsm hsep hreps hPk D₁ hrep₁ D₂ hrep₂ ν₂ hν₂ Mη eη heη hMηpin hgal G pts ptsI ptsE hadd haddI haddE hproj gpts hgadd φ hφmul hφpts hDL ajL kL ajbar εbar hPL hajLε hajL hkL₁ hkL₂ hajbar hajbar_over hεbar hεbar_aj hpts_aj w Mdl₁ e₁ he₁ hgauss₁ θ₁ hθpin₁ frobIg hfrobIg Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk Mdl₂ e₂ he₂
+  obtain ⟨hDIA, hREAD⟩ := hSharp Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk hOPl red₁ hred₁ red₂ hred₂
+
+  obtain ⟨Sb, hSort⟩ :=
+    ModularCurve.XOneP.exists_finset_heckeDivOneBar_single_eq_single_add_sum_of_red_notMem_of_reducesSnd_of_gaussReading_snd_algEquiv_twoChartModel_x1_mul
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 Mη eη heη hMηpin hgal w Mdl₁ e₁ he₁ hgauss₁ σ hσj hσfin hσW σbar hσbar Mdl₂ e₂ he₂ hgauss₂ frobIg hfrobIg Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk red₁ hred₁ red₂ hred₂ hOPl hβdef hα hβ hdeg
+
+  refine ⟨d, hd, δ, S₀ ∪ Sb, Ud, hUdA, ?_⟩
+  intro c c' hc hcχ hc' hcχ' hS hS' h
+
+  obtain ⟨P, P', zz, t, hDv, hdz, hSUPP, hgen, hredt, hθ, hproj₁, ⟨ξP, hξPgen, hξPred⟩, ⟨ξP', hξP'gen, hξP'red⟩⟩ :=
+    ModularCurve.XOneP.exists_place_schemeHomOver_valuationSubring_pts_reduction_proj_snd_eq_pic0Mk_proj_fst_eq_zero_and_reduction_eq_of_generic_eq_of_notMem_range_crossings_snd_of_mem_range_iotaFin_twoChartModel_x1_mul
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 ε ε₁ ε₂ hε₁ D hrep hsm hsep hreps hPk D₁ hrep₁ D₂ hrep₂ ν₂ hν₂ Mη eη heη hMηpin hgal G pts ptsI ptsE hadd haddI haddE hproj gpts hgadd φ hφmul hφpts hDL ajL kL ajbar εbar hPL hajLε hajL hkL₁ hkL₂ hajbar hajbar_over hεbar hεbar_aj hpts_aj w Mdl₁ e₁ he₁ hgauss₁ θ₁ hθpin₁ frobIg hfrobIg 𝒜 a ι h𝒜cl h𝒜pr h𝒜sm h𝒜conn h𝒜grp h𝒜gen h𝒜hecke Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk σ hσj hσfin hσW Mdl₂ e₂ he₂ hgauss₂ θ₂ hθpin₂ c c' hc hcχ hc' hcχ'
+  refine ⟨t, hθ, ?_, ?_⟩
+  ·
+
+    have hrP : red₂ P = Mdl₂.pointEquivPlace ⟨c.1 ≫ e₂.inv, by rw [← he₂, Category.assoc, e₂.inv_hom_id_assoc]; exact c.2⟩ :=
+      hred₂ P ξP c hξPgen (by rw [hincl]; exact hξPred)
+    have hrP' : red₂ P' = Mdl₂.pointEquivPlace ⟨c'.1 ≫ e₂.inv, by rw [← he₂, Category.assoc, e₂.inv_hom_id_assoc]; exact c'.2⟩ :=
+      hred₂ P' ξP' c' hξP'gen (by rw [hincl]; exact hξP'red)
+    rw [← hrP, Finset.mem_union, not_or] at hS
+    rw [← hrP', Finset.mem_union, not_or] at hS'
+
+    simp only [hincl] at hred₂ hDIA hREAD hSort
+    exact ModularCurve.XOneP.proj_snd_addMonoidHom_eq_symm_frob_mul_ofAlgAut_smul_proj_snd_of_pts_reduction_of_diamondRead_of_frobRead_of_sort_specialFibre_twoChartModel_x1_mul_of_atkinLehner_of_diamondConj
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 ε ε₁ ε₂ hε₁ D hrep hsm hsep hreps hPk D₁ hrep₁ D₂ hrep₂ ν₂ hν₂ Mη eη heη hMηpin hgal G pts ptsI ptsE hadd haddI haddE hproj gpts hgadd φ hφmul hφpts hDL ajL kL ajbar εbar hPL hajLε hajL hkL₁ hkL₂ hajbar hajbar_over hεbar hεbar_aj hpts_aj w Mdl₁ e₁ he₁ hgauss₁ θ₁ hθpin₁ frobIg hfrobIg 𝒜 a ι h𝒜cl h𝒜pr h𝒜sm h𝒜conn h𝒜grp h𝒜gen h𝒜hecke Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk σ hσj hσfin hσW hσAL hdiamConj σbar hσbar Mdl₂ e₂ he₂ hgauss₂ θ₂ hθpin₂ hin Us hUsA
+      d hd δ S₀ red₂ hred₂ hβdef hα hβ hDIA hREAD Sb hSort P P' zz t hDv hSUPP hgen hredt hS.1 hS.2 hS'.1 hS'.2
+  ·
+
+    let zd : SchemeHomOver (Spec.map (CommRingCat.ofHom ρ)) D.toBase :=
+      ⟨zz.1 ≫ (φ (ModularCurve.diamondGen d)).1, by rw [Category.assoc, (φ _).2]; exact zz.2⟩
+    have hredUd : (pts (Ud t)).1 ≫ pullback.fst D.toBase (specMap A k) = Spec.map (CommRingCat.ofHom πk) ≫ zd.1 := by
+      rw [hUdA, hredt, Category.assoc]
+
+    have hGS := (ModularCurve.XOneP.gpts_diamondAutBar_smul_eq_comp_heckeHom_diamondGen_twoChartModel_x1_mul p M hM hpM L ζ hζ K hK A hAp hζA j hj D gpts φ hφpts).2 d P P'
+
+    have hRED : ∀ Q ∈ ((Finsupp.single P (1 : ℤ) - Finsupp.single P' 1 : AlgebraicCurve.Divisor (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)))).support,
+        ∃ (ξ : SchemeHomOver (Spec.map (CommRingCat.ofHom ρO)) (ModularCurve.TwoChart.modelTo A (↥K) j))
+          (c₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c₂),
+          Spec.map (CommRingCat.ofHom O.subtype) ≫ ξ.1 =
+            (Mη.pointEquivPlace.symm Q).1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ)) ∧
+          c₀.1 ≫ i₂.1 ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k) =
+            Spec.map (CommRingCat.ofHom (πk.comp (Subring.inclusion hO))) ≫ ξ.1 ∧
+          (∀ t, c₀.1.base t ∉ Set.range (pullback.snd i₁.1 i₂.1).base) ∧
+          ∀ t, (c₀.1 ≫ i₂.1 ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k)).base t ∈
+            Set.range (ModularCurve.TwoChart.ιFin A (↥K) j).base := by
+      intro Q hQ
+      obtain ⟨ξ, c₀, hξgen, hξred, hoff₀, hchart₀⟩ := hSUPP Q hQ
+      refine ⟨ξ, c₀, hξgen, ?_, hoff₀, hchart₀⟩
+      rw [hincl]; exact hξred
+
+    have hmapDv : (Finsupp.mapDomain red₂ (Finsupp.single P (1 : ℤ) - Finsupp.single P' 1) : AlgebraicCurve.Divisor k ↥(ModularCurve.igusaFunctionFieldX1C k M w)) =
+        Finsupp.single (red₂ P) 1 - Finsupp.single (red₂ P') 1 := by
+      rw [Finsupp.mapDomain_sub, Finsupp.mapDomain_single, Finsupp.mapDomain_single]
+    have hdeg0 : ∀ (u v : AlgebraicCurve.Place k ↥(ModularCurve.igusaFunctionFieldX1C k M w)), Finsupp.single u (1 : ℤ) - Finsupp.single v 1 ∈
+        Divisor.degZero (K := k) (F := ↥(ModularCurve.igusaFunctionFieldX1C k M w)) := by
+      intro u v
+      rw [Divisor.mem_degZero, map_sub, Divisor.degree_single, Divisor.degree_single, hdeg1 u, hdeg1 v, sub_self]
+    have hAJ := ModularCurve.XOneP.addEquiv_proj_snd_eq_pic0Mk_mapDomain_of_points_eq_reduction_of_surjective_residue_of_forall_mem_support_exists_section_twoChartModel_x1_mul
+      p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 ε ε₁ ε₂ hε₁ D hrep hsm hsep hreps hPk D₁ hrep₁ D₂ hrep₂ ν₂ hν₂ Mη eη heη G pts ptsI ptsE hadd haddI haddE hproj gpts hgadd hDL ajL kL ajbar εbar hPL hajLε hajL hkL₁ hkL₂ hajbar hajbar_over hεbar hεbar_aj hpts_aj w Mdl₂ e₂ he₂ θ₂ hθpin₂ Pl hPl ρ hρ O hO ρO hρO πk hAlgk hπk red₂ hred₂
+    have hθ₂ : θ₂ (G.proj t).2 = Pic0.mk ⟨Finsupp.single (red₂ P) 1 - Finsupp.single (red₂ P') 1, hdeg0 _ _⟩ :=
+      hAJ ⟨_, hDv⟩ (fun Q hQ => by obtain ⟨ξ, c₀, h1, h2, h3, -⟩ := hRED Q hQ; exact ⟨ξ, c₀, h1, h2, h3⟩) zz hgen t
+        (by rw [hincl]; exact hredt) ⟨_, hdeg0 _ _⟩ hmapDv.symm
+
+    have hdeg0' : Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P) (1 : ℤ) - Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P') 1 ∈
+        Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(ModularCurve.x1FunctionFieldBar (M * p))) := by
+      rw [Divisor.mem_degZero, map_sub, Divisor.degree_single, Divisor.degree_single, hdeg1Q, hdeg1Q, sub_self]
+    have hgen' : (gpts (Pic0.mk ⟨_, hdeg0'⟩)).1 = Spec.map (CommRingCat.ofHom O.subtype) ≫ zd.1 := by
+      rw [hGS ⟨_, hDv⟩ ⟨_, hdeg0'⟩ rfl rfl, hgen, Category.assoc]
+      rfl
+    have hRED' : ∀ Q ∈ ((Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P) (1 : ℤ) - Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P') 1 : AlgebraicCurve.Divisor (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar (M * p)))).support,
+        ∃ (ξ : SchemeHomOver (Spec.map (CommRingCat.ofHom ρO)) (ModularCurve.TwoChart.modelTo A (↥K) j))
+          (c₀ : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) c₂),
+          Spec.map (CommRingCat.ofHom O.subtype) ≫ ξ.1 =
+            (Mη.pointEquivPlace.symm Q).1 ≫ eη ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A (AlgebraicClosure ℚ)) ∧
+          c₀.1 ≫ i₂.1 ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k) =
+            Spec.map (CommRingCat.ofHom (πk.comp (Subring.inclusion hO))) ≫ ξ.1 ∧
+          ∀ t, c₀.1.base t ∉ Set.range (pullback.snd i₁.1 i₂.1).base := by
+      intro Q hQ
+
+      have hPP' : P ≠ P' := by
+        rintro rfl
+        rw [sub_self, Finsupp.support_zero] at hQ
+        exact (Finset.notMem_empty _ hQ)
+      have hsub : Q ∈ ({SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P, SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P'} : Finset _) := by
+        have := Finsupp.support_sub (f := Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P) (1 : ℤ)) (g := Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P') 1) hQ
+        rcases Finset.mem_union.mp this with h | h
+        · exact Finset.mem_insert.mpr (Or.inl (Finsupp.mem_support_single _ _ _ |>.mp h).1)
+        · exact Finset.mem_insert_of_mem (Finset.mem_singleton.mpr (Finsupp.mem_support_single _ _ _ |>.mp h).1)
+      obtain ⟨hPmem, hP'mem⟩ := hpair P P' hPP'
+      rcases Finset.mem_insert.mp hsub with rfl | hQ'
+      · obtain ⟨hR, -⟩ := hDIA P _ rfl (hRED P hPmem)
+        obtain ⟨ξ, c₀, h1, h2, h3, -⟩ := hR
+        exact ⟨ξ, c₀, h1, h2, h3⟩
+      · obtain rfl := Finset.mem_singleton.mp hQ'
+        obtain ⟨hR, -⟩ := hDIA P' _ rfl (hRED P' hP'mem)
+        obtain ⟨ξ, c₀, h1, h2, h3, -⟩ := hR
+        exact ⟨ξ, c₀, h1, h2, h3⟩
+    have hmapDv' : (Finsupp.mapDomain red₂ (Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P) (1 : ℤ) - Finsupp.single (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P') 1) : AlgebraicCurve.Divisor k ↥(ModularCurve.igusaFunctionFieldX1C k M w)) =
+        Finsupp.single (red₂ (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P)) 1 - Finsupp.single (red₂ (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P')) 1 := by
+      rw [Finsupp.mapDomain_sub, Finsupp.mapDomain_single, Finsupp.mapDomain_single]
+    have hθ₂' : θ₂ (G.proj (Ud t)).2 = Pic0.mk ⟨Finsupp.single (red₂ (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P)) 1 - Finsupp.single (red₂ (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P')) 1, hdeg0 _ _⟩ :=
+      hAJ ⟨_, hdeg0'⟩ hRED' zd hgen' (Ud t) (by rw [hincl]; exact hredUd) ⟨_, hdeg0 _ _⟩ hmapDv'.symm
+
+    rw [hθ₂', hθ₂, AlgebraicCurve.SemilinearAut.pic0_smul_mk]
+    by_cases hPP' : P = P'
+    · subst hPP'
+      simp only [sub_self]
+      rfl
+    · obtain ⟨hPmem, hP'mem⟩ := hpair P P' hPP'
+      have e1 := (hDIA P _ rfl (hRED P hPmem)).2
+      have e2 := (hDIA P' _ rfl (hRED P' hP'mem)).2
+      congr 1
+      apply Subtype.ext
+      show Finsupp.single (red₂ (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P)) (1 : ℤ) - Finsupp.single (red₂ (SemilinearAut.ofAlgAut (ModularCurve.diamondAutBar (M * p) d) • P')) 1 =
+        SemilinearAut.ofAlgAut δ • (Finsupp.single (red₂ P) (1 : ℤ) - Finsupp.single (red₂ P') 1)
+      rw [e1, e2, smul_sub, AlgebraicCurve.SemilinearAut.smul_single, AlgebraicCurve.SemilinearAut.smul_single]

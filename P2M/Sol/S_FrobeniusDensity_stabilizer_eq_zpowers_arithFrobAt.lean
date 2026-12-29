@@ -1,8 +1,13 @@
-import Definitions.Def_FrobeniusDensity_BadPrimes
-import Mathlib.NumberTheory.RamificationInertia.Galois
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.GroupTheory.GroupAction.Basic
-import P2M.Util
+module
+public import Definitions.Def_FrobeniusDensity_BadPrimes
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_stabilizer_eq_zpowers_arithFrobAt
 
 set_option autoImplicit false

@@ -1,22 +1,26 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
+public import Theorems.Thm_NumberField_Idele_secondCountableTopology_and_semiLocalUnits_and_archUnits_and_integralUnits_and_surjective_and_isCompact_box
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_pos_forall_lintegral_sigmaCentraliser_eq_mul_lintegral_lintegral_centralScalar_mul_diagOne
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec
@@ -60,7 +64,7 @@ theorem Ψ_val (z : (AdeleRing (𝓞 L) L)ˣ) (a : (AdeleRing (𝓞 K) K)ˣ) :
   rw [Ψ_apply, Matrix.GeneralLinearGroup.coe_mul, NumberField.AdelicVolume.centralScalar_val]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, Matrix.diagonal]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply]
 
 theorem Ψ_injective (hθi : Function.Injective θ) : Function.Injective (Ψ K L θ) := by
   intro p q hpq
@@ -69,15 +73,15 @@ theorem Ψ_injective (hθi : Function.Injective θ) : Function.Injective (Ψ K L
   have h := congrArg (fun g : (AdelicGL2 (𝓞 L) L) => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))) hpq
   simp only [Ψ_val] at h
   have h11 : (z : (AdeleRing (𝓞 L) L)) = z' := by
-    have := congrFun (congrFun h 1) 1; simpa using this
+    have := congrFun (congrFun h 1) 1; exact this
   have h00 : (z : (AdeleRing (𝓞 L) L)) * (θ a : (AdeleRing (𝓞 L) L)) = z' * (θ a' : (AdeleRing (𝓞 L) L)) := by
-    have := congrFun (congrFun h 0) 0; simpa using this
+    have := congrFun (congrFun h 0) 0; exact this
   have hz : z = z' := Units.ext h11
   subst hz
   have hθ : θ a = θ a' := by
     apply Units.ext
     have := congrArg (fun x : (AdeleRing (𝓞 L) L) => ((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : (AdeleRing (𝓞 L) L)) * x) h00
-    simpa [← mul_assoc] using this
+    simpa using this
   exact Prod.ext rfl (hθi hθ)
 
 theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
@@ -161,7 +165,7 @@ theorem exists_Ψ_eq (H : Subgroup (AdelicGL2 (𝓞 L) L))
     rw [key i, Fin.sum_univ_two, NumberField.AdelicVolume.centralScalar_val]
     have hM10 : M 1 0 = 0 := h10
     have hM01 : M 0 1 = 0 := h01
-    fin_cases i <;> simp [Matrix.diagonal, hM10, hM01]
+    fin_cases i <;> simp [hM10, hM01]
   have hσu : D.unitsAct σ u = w * u := by
     apply Units.ext
     show (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (u : AdeleRing (𝓞 L) L) = (w : AdeleRing (𝓞 L) L) * u
@@ -228,11 +232,11 @@ theorem continuous_diagOne' : Continuous (diagOne : (AdeleRing (𝓞 L) L)ˣ →
   apply continuous_toGL
   · intro i j
     simp only [diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact Units.continuous_val | exact continuous_const
   · intro i j
     simp only [← map_inv, diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;> first
+    fin_cases i <;> fin_cases j <;> simp <;> first
       | exact Units.continuous_coe_inv | exact continuous_const
 
 theorem continuous_Ψ (hθ : Continuous θ) : Continuous (Ψ K L θ) := by

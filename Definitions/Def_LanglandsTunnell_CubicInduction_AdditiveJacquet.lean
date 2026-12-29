@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Algebra.Valued.LocallyCompact
+module
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

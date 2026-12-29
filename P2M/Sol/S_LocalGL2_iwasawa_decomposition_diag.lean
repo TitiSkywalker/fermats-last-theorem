@@ -1,5 +1,11 @@
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import P2M.Util
+module
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_iwasawa_decomposition_diag
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ lemma lowerUnipotentInt_mem (r : R) : lowerUnipotentInt K r ∈ integralSubgroup
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentR, lowerUnipotentInt, Matrix.GeneralLinearGroup.map]
+    simp [lowerUnipotentR, lowerUnipotentInt]
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 
@@ -103,7 +109,7 @@ theorem exists_iwasawa (g : GL (Fin 2) K) :
           = g.val * !![0, 1; 1, 0] := by
         rw [Units.val_mul, coe_weylInt]
       rw [hcoe]
-      simpa [Matrix.mul_apply, Fin.sum_univ_two] using hr
+      simpa [Matrix.mul_apply] using hr
     obtain ⟨b, k, hk, hb, hbk⟩ := exists_iwasawa_of_ratio (g * weylInt R K) r hswap
     refine ⟨b, k * (weylInt R K)⁻¹, mul_mem hk (inv_mem (weylInt_mem)), hb, ?_⟩
     rw [← mul_assoc, ← hbk, mul_inv_cancel_right]
@@ -126,7 +132,7 @@ theorem exists_iwasawa_diag (g : GL (Fin 2) K) :
         * !![(b : Matrix (Fin 2) (Fin 2) K) 0 0, 0; 0, (b : Matrix (Fin 2) (Fin 2) K) 1 1] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hb, div_mul_cancel₀ _ h11]
+      simp [Matrix.mul_apply, hb, div_mul_cancel₀ _ h11]
   refine ⟨(b : Matrix (Fin 2) (Fin 2) K) 0 1 / (b : Matrix (Fin 2) (Fin 2) K) 1 1,
     Units.mk0 _ h00, Units.mk0 _ h11, k, hk, ?_⟩
   rw [Units.val_mul]

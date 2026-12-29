@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_dvr_subring_mem_inertiaSubgroupIn_iff_forall_apply_eq
-import Theorems.Thm_ValuationSubring_exists_eval_eq_zero_and_residue_eq
-import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
-import Theorems.Thm_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedField_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_eval_eq_zero_and_residue_eq
+public import Theorems.Thm_ValuationSubring_apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_ValuationSubring_exists_pow_pow_eq_self_residueField_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_inertiaField_comap_isDVR_and_residue_surjective_and_place_fixed
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 set_option autoImplicit false
@@ -80,7 +84,7 @@ theorem exists_residue_eq (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p)
     exact sub_eq_zero.mp this
   have hαm' : (α : AlgebraicClosure ℚ) ^ (p ^ n - 1) = 1 := by
     have := congrArg (fun z : A => (z : AlgebraicClosure ℚ)) hαm
-    simpa using this
+    exact this
 
   have hαT : (α : AlgebraicClosure ℚ) ∈ T A := by
     rw [IntermediateField.mem_fixedField_iff]
@@ -88,7 +92,7 @@ theorem exists_residue_eq (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p)
     exact ValuationSubring.apply_eq_self_of_pow_eq_one_of_mem_inertiaSubgroupIn hp A hA hσ hndvd hαm'
   refine ⟨⟨⟨α, hαT⟩, ?_⟩, α.2, ?_⟩
   · rw [ValuationSubring.mem_comap]; exact α.2
-  · simpa using hαa
+  · exact hαa
 
 def ιO : Oinf A →+* A :=
   ((algebraMap (T A) (AlgebraicClosure ℚ)).comp (Oinf A).subtype).codRestrict A (fun x => x.2)

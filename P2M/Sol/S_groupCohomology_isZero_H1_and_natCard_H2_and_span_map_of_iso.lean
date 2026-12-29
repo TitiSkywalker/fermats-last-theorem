@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_isZero_H1_and_natCard_H2_and_span_map_of_iso
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem solution
         ((groupCohomology.map (MonoidHom.id G) e.hom 2).hom u) =
         ((cohIso S 2).hom).hom ((groupCohomology.map S.subtype (𝟙 (Rep.res S.subtype A)) 2).hom u) := by
       have := congrArg (fun φ => (ModuleCat.Hom.hom φ) u) nat
-      simp [cohIso, resIso, LinearMap.comp_apply] at this
+      simp [cohIso, resIso] at this
       exact this
     rw [key]
     have hspan := congrArg (Submodule.map (cohIso S 2).hom.hom) (h3 S)

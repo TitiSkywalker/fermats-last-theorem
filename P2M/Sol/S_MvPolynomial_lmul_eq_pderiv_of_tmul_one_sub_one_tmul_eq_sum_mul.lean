@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_lmul_eq_pderiv_of_tmul_one_sub_one_tmul_eq_sum_mul
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem contract_mul_X_sub (j k : Fin m) (w : MvPolynomial (Fin m) R ⊗[R] MvPo
       ring
     · have : (Pi.single j (1 : MvPolynomial (Fin m) R) : Fin m → MvPolynomial (Fin m) R) k = 0 :=
         Pi.single_eq_of_ne hkj _
-      simp only [this, if_neg hkj, mul_zero, add_zero, neg_zero]
+      simp only [this, if_neg hkj, mul_zero, add_zero]
       ring
   | add x y hx hy =>
     rw [add_mul, map_add, hx, hy, map_add]

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
-import Theorems.Thm_ModularCurve_MultCovering_hasseExp_zero
-import Theorems.Thm_ModularCurve_MultCovering_one_le_hasseExp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
+public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_zero
+public import Theorems.Thm_ModularCurve_MultCovering_one_le_hasseExp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_exists_famCtx_toFamData_eq_of_bifiltered
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure
 attribute [-simp] ModularCurve.MultCovering.AnnCtx.mk.sizeOf_spec ModularCurve.MultCovering.AnnCtx.mk.injEq AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal compl₂EDSAux_neg_two compl₂EDSAux_zero
@@ -128,7 +133,7 @@ theorem solution (p : ℕ) [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)
         rw [Finset.sum_comm]
       have hcoef : ∀ j, ∑ i, g i * Ubar i j = 0 := (Fintype.linearIndependent_iff.1 Φ.t_basis.1) _ hsum
       have hvec : Matrix.vecMul g Ubar = 0 := by
-        ext j; simp only [Matrix.vecMul, dotProduct, Pi.zero_apply]; exact hcoef j
+        ext j; simp only [Matrix.vecMul, dotProduct]; exact hcoef j
       have := Matrix.eq_zero_of_vecMul_eq_zero hUbar_det.ne_zero hvec
       exact fun i => congrFun this i
     · apply le_antisymm
@@ -307,7 +312,7 @@ theorem solution (p : ℕ) [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)
         rw [Finset.sum_comm]
       have hcoef : ∀ j : S, ∑ i : S, g i * MS i j = 0 := (Fintype.linearIndependent_iff.1 hPind) _ hsum
       have hvec : Matrix.vecMul g MS = 0 := by
-        ext j; simp only [Matrix.vecMul, dotProduct, Pi.zero_apply]; exact hcoef j
+        ext j; simp only [Matrix.vecMul, Pi.zero_apply]; exact hcoef j
       have := Matrix.eq_zero_of_vecMul_eq_zero hMSdet.ne_zero hvec
       exact fun i => congrFun this i
     ·
@@ -488,7 +493,7 @@ theorem solution (p : ℕ) [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)
         rw [Finset.sum_comm]
       have hcoef : ∀ j, ∑ i, g i * N i j = 0 := (Fintype.linearIndependent_iff.1 hLI0) _ hsum
       have hvec : Matrix.vecMul g N = 0 := by
-        ext j; simp only [Matrix.vecMul, dotProduct, Pi.zero_apply]; exact hcoef j
+        ext j; simp only [Matrix.vecMul, dotProduct]; exact hcoef j
       have := Matrix.eq_zero_of_vecMul_eq_zero hNdet.ne_zero hvec
       exact fun i => congrFun this i
     · intro Q hQ

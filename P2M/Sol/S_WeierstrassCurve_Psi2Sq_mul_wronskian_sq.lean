@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_smul_some_eq_zero_iff
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -100,7 +105,7 @@ theorem fst_comp_Φ₀ :
 
 theorem fst_Φ₀ (g : K[X][Y]) : (Φ₀ W g).fst = algebraMap (A W) (L W) (AdjoinRoot.mk _ g) := by
   have := congrArg (fun f => f g) (fst_comp_Φ₀ W)
-  simpa using this
+  exact this
 
 theorem Φ₀_polynomial : Φ₀ W W.toAffine.polynomial = 0 := by
   refine TrivSqZeroExt.ext ?_ ?_
@@ -111,7 +116,7 @@ theorem Φ₀_polynomial : Φ₀ W W.toAffine.polynomial = 0 := by
       TrivSqZeroExt.snd_add, TrivSqZeroExt.fst_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.fst_sub,
       fst_tX, snd_tX, fst_tY, snd_tY, i₀_apply, TrivSqZeroExt.fst_inl, TrivSqZeroExt.snd_inl,
       TrivSqZeroExt.fst_one, TrivSqZeroExt.snd_one, smul_eq_mul, MulOpposite.smul_eq_mul_unop,
-      MulOpposite.unop_op, op_smul_eq_smul, smul_zero, zero_add, add_zero, mul_zero, zero_mul]
+      MulOpposite.unop_op, op_smul_eq_smul, zero_add, add_zero, mul_zero, zero_mul]
     simp only [fY, negfX]
     ring
 
@@ -141,7 +146,7 @@ theorem fst_ΦL (z : L W) : (ΦL W z).fst = z := by
   have h : (fstRingHom W).comp (ΦL W) = RingHom.id _ := by
     refine IsLocalization.ringHom_ext (nonZeroDivisors (A W)) (RingHom.ext fun a => ?_)
     simp [ΦL_algebraMap_A, fst_φA]
-  simpa using congrArg (fun f => f z) h
+  exact congrArg (fun f => f z) h
 
 theorem ΦL_algebraMap (k : K) :
     ΦL W (algebraMap K (L W) k) = TrivSqZeroExt.inl (algebraMap K (L W) k) := by
@@ -195,7 +200,7 @@ theorem evalEval_map_map (g : K[X][Y]) :
       · simp [evalHom_C_C]
       · simp [evalHom_C_X]
     · simp [evalHom_Y]
-  simpa using congrArg (fun f => f g) this
+  exact congrArg (fun f => f g) this
 
 theorem algebraMap_A_L_injective : Function.Injective (algebraMap (A W) (L W)) :=
   IsFractionRing.injective (A W) (L W)
@@ -221,7 +226,7 @@ noncomputable abbrev EL : WeierstrassCurve (L W) := W.baseChange (L W)
 
 theorem EL_polynomial :
     (EL W).toAffine.polynomial = W.toAffine.polynomial.map (mapRingHom (algebraMap K (L W))) := by
-  simp [EL, baseChange, WeierstrassCurve.Affine.map_polynomial]
+  simp [baseChange, WeierstrassCurve.Affine.map_polynomial]
 
 theorem equation_taut : (EL W).toAffine.Equation (x₀ W) (y₀ W) := by
   rw [WeierstrassCurve.Affine.Equation, EL_polynomial, evalEval_map_map, evalHom, RingHom.comp_apply,
@@ -543,7 +548,7 @@ theorem apply_addX_of_X_ne {x₁ y₁ x₂ y₂ c₁ c₂ : L}
       = -(ℓ * (W'.toAffine.addX x₁ x₂ ℓ - x₁) + y₁) - W'.a₁ * W'.toAffine.addX x₁ x₂ ℓ - W'.a₃ := rfl
   have eDx : D (W'.toAffine.addX x₁ x₂ ℓ) = (2 * ℓ + W'.a₁) * D ℓ - D x₁ - D x₂ := by
     rw [hx₃]
-    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, smul_eq_mul, ha₁, ha₂]
+    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, ha₁, ha₂]
     ring
   have h₁' := (W'.toAffine.equation_iff x₁ y₁).mp h₁
   have h₂' := (W'.toAffine.equation_iff x₂ y₂).mp h₂
@@ -577,7 +582,7 @@ theorem apply_addY_of_X_ne {x₁ y₁ x₂ y₂ c₁ c₂ : L}
   have hL : ℓ * (x₁ - x₂) = y₁ - y₂ := by
     rw [hℓ, slope_of_X_ne hx, div_mul_cancel₀ _ hu]
   have e := congrArg D hL
-  simp only [Derivation.leibniz, map_sub, smul_eq_mul] at e
+  simp only [Derivation.leibniz, map_sub] at e
   have hdL : D ℓ * (x₁ - x₂)
       = (c₁ * (3 * x₁ ^ 2 + 2 * W'.a₂ * x₁ + W'.a₄ - W'.a₁ * y₁)
           - c₂ * (3 * x₂ ^ 2 + 2 * W'.a₂ * x₂ + W'.a₄ - W'.a₁ * y₂))
@@ -589,13 +594,13 @@ theorem apply_addY_of_X_ne {x₁ y₁ x₂ y₂ c₁ c₂ : L}
       = -(ℓ * (W'.toAffine.addX x₁ x₂ ℓ - x₁) + y₁) - W'.a₁ * W'.toAffine.addX x₁ x₂ ℓ - W'.a₃ := rfl
   have eDx : D (W'.toAffine.addX x₁ x₂ ℓ) = (2 * ℓ + W'.a₁) * D ℓ - D x₁ - D x₂ := by
     rw [hx₃]
-    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, smul_eq_mul, ha₁, ha₂]
+    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, ha₁, ha₂]
     ring
   have eDy : D (W'.toAffine.addY x₁ x₂ y₁ ℓ)
       = -(D ℓ * (W'.toAffine.addX x₁ x₂ ℓ - x₁) + ℓ * (D (W'.toAffine.addX x₁ x₂ ℓ) - D x₁) + D y₁)
         - W'.a₁ * D (W'.toAffine.addX x₁ x₂ ℓ) := by
     conv_lhs => rw [hy₃]
-    simp only [Derivation.leibniz, map_sub, map_add, map_neg, smul_eq_mul, ha₁, ha₃]
+    simp only [Derivation.leibniz, map_sub, map_add, map_neg, ha₁, ha₃]
     ring
   have h₁' := (W'.toAffine.equation_iff x₁ y₁).mp h₁
   have h₂' := (W'.toAffine.equation_iff x₂ y₂).mp h₂
@@ -629,7 +634,7 @@ theorem apply_addX_self {x₁ y₁ c₁ : L}
   have h3 : D (3 : L) = 0 := by
     rw [show (3 : L) = algebraMap K L 3 from (map_ofNat (algebraMap K L) 3).symm]; exact D.map_algebraMap _
   have e := congrArg D hL
-  simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, smul_eq_mul, ha₁, ha₂, ha₃,
+  simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, ha₁, ha₂, ha₃,
     ha₄, h2, h3] at e
   have hdL : D ℓ * (2 * y₁ + W'.a₁ * x₁ + W'.a₃)
       = (6 * x₁ + 2 * W'.a₂) * (c₁ * (2 * y₁ + W'.a₁ * x₁ + W'.a₃))
@@ -643,7 +648,7 @@ theorem apply_addX_self {x₁ y₁ c₁ : L}
       = -(ℓ * (W'.toAffine.addX x₁ x₁ ℓ - x₁) + y₁) - W'.a₁ * W'.toAffine.addX x₁ x₁ ℓ - W'.a₃ := rfl
   have eDx : D (W'.toAffine.addX x₁ x₁ ℓ) = (2 * ℓ + W'.a₁) * D ℓ - D x₁ - D x₁ := by
     rw [hx₃]
-    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, smul_eq_mul, ha₁, ha₂]
+    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, ha₁, ha₂]
     ring
   have h₁' := (W'.toAffine.equation_iff x₁ y₁).mp h₁
   have cert := WeierstrassCurve.S1Additivity.tangent_dx W'.a₁ W'.a₂ W'.a₃ W'.a₄ W'.a₆ x₁ y₁ c₁
@@ -692,13 +697,13 @@ theorem apply_addY_self {x₁ y₁ c₁ : L}
       = -(ℓ * (W'.toAffine.addX x₁ x₁ ℓ - x₁) + y₁) - W'.a₁ * W'.toAffine.addX x₁ x₁ ℓ - W'.a₃ := rfl
   have eDx : D (W'.toAffine.addX x₁ x₁ ℓ) = (2 * ℓ + W'.a₁) * D ℓ - D x₁ - D x₁ := by
     rw [hx₃]
-    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, smul_eq_mul, ha₁, ha₂]
+    simp only [Derivation.leibniz, Derivation.leibniz_pow, map_sub, map_add, ha₁, ha₂]
     ring
   have eDy : D (W'.toAffine.addY x₁ x₁ y₁ ℓ)
       = -(D ℓ * (W'.toAffine.addX x₁ x₁ ℓ - x₁) + ℓ * (D (W'.toAffine.addX x₁ x₁ ℓ) - D x₁) + D y₁)
         - W'.a₁ * D (W'.toAffine.addX x₁ x₁ ℓ) := by
     conv_lhs => rw [hy₃]
-    simp only [Derivation.leibniz, map_sub, map_add, map_neg, smul_eq_mul, ha₁, ha₃]
+    simp only [Derivation.leibniz, map_sub, map_add, map_neg, ha₁, ha₃]
     ring
   have h₁' := (W'.toAffine.equation_iff x₁ y₁).mp h₁
   have cert := WeierstrassCurve.S1Additivity.tangent_dy W'.a₁ W'.a₂ W'.a₃ W'.a₄ W'.a₆ x₁ y₁ c₁
@@ -866,7 +871,7 @@ theorem Ψ₂Sq_eval_div (φ s : L W) (hs : s ≠ 0) :
       4 * φ ^ 3 + algebraMap K (L W) W.b₂ * φ ^ 2 * s
         + 2 * algebraMap K (L W) W.b₄ * φ * s ^ 2 + algebraMap K (L W) W.b₆ * s ^ 3 := by
   simp only [EL, baseChange, Ψ₂Sq, map_b₂, map_b₄, map_b₆, eval_add, eval_mul, eval_C, eval_pow, eval_X,
-    eval_ofNat, map_mul, map_ofNat]
+    eval_ofNat, map_ofNat]
   field_simp
   all_goals ring
 
@@ -950,7 +955,7 @@ theorem Ψ₂Sq_mul_wronskian_sq_of_charZero (n : ℤ) (hn : 1 ≤ n) :
     linear_combination this
 
   apply aeval_x₀_injective W
-  simp only [map_mul, map_pow, map_add, map_sub, aeval_C, map_intCast, Int.cast_natCast, map_natCast,
+  simp only [map_mul, map_pow, map_add, map_sub, aeval_C, Int.cast_natCast, map_natCast,
     map_ofNat]
   simp only [map_sub, map_mul] at k2
   rw [← hs_def, ← hφ_def] at k2 ⊢
@@ -1098,7 +1103,7 @@ theorem Psi2Sq_mul_wronskian_sq' {R : Type*} [CommRing R] (W : WeierstrassCurve 
     rw [Φ_neg, ΨSq_neg, Int.cast_neg, neg_sq] at h
     exact h
   · simp only [ΨSq_zero, Φ_zero, mul_zero, sub_zero, zero_mul, ne_eq, OfNat.ofNat_ne_zero,
-      not_false_eq_true, zero_pow, map_zero, Int.cast_zero]
+      not_false_eq_true, zero_pow, map_zero]
   · exact Psi2Sq_mul_wronskian_sq_of_one_le W n (by omega)
 
 end WeierstrassCurve

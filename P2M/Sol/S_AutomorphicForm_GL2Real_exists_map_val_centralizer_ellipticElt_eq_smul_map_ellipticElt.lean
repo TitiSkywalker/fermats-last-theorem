@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_exists_map_val_centralizer_ellipticElt_eq_smul_map_ellipticElt
 set_option autoImplicit false
 open MeasureTheory
@@ -27,7 +33,7 @@ private theorem mem_centralizer_ellipticElt_iff (r θ : ℝ) (hr : 0 < r) (hθ :
   · intro hg
     have h00 := hg 0 0
     have h01 := hg 0 1
-    simp [Units.val_mul, hγ, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+    simp [Units.val_mul, hγ, Matrix.mul_apply] at h00 h01
     constructor
     · have h1 : (r * Real.sin θ) *
           ((g : Matrix (Fin 2) (Fin 2) ℝ) 1 1 - (g : Matrix (Fin 2) (Fin 2) ℝ) 0 0) = 0 := by linarith
@@ -38,7 +44,7 @@ private theorem mem_centralizer_ellipticElt_iff (r θ : ℝ) (hr : 0 < r) (hθ :
       have h2 := (mul_eq_zero.1 h1).resolve_left hrs
       linarith
   · rintro ⟨h11, h10⟩ i j
-    fin_cases i <;> fin_cases j <;> simp [Units.val_mul, hγ, Matrix.mul_apply, Fin.sum_univ_two, h11, h10] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Units.val_mul, hγ, Matrix.mul_apply, h11, h10] <;> ring
 
 private noncomputable def planeMap (a b c d : ℝ) : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ where
   toFun z := (a * z.1 + b * z.2, c * z.1 + d * z.2)
@@ -168,8 +174,8 @@ private theorem measurable_of_continuousOn_of_eq_one {P : ℝ × ℝ → GL (Fin
   have h : P = D.piecewise P (fun _ => 1) := by
     funext α
     by_cases hα : α ∈ D
-    · simp [Set.piecewise, hα]
-    · simp [Set.piecewise, hα, hP1 α hα]
+    · simp [hα]
+    · simp [Set.piecewise, hP1 α hα]
   rw [h]
   exact hPD.measurable_piecewise continuousOn_const hD.measurableSet
 
@@ -179,8 +185,8 @@ private theorem measurable_of_continuousOn_of_eq_zero {w : ℝ × ℝ → ℝ} {
   have h : w = D.piecewise w (fun _ => 0) := by
     funext α
     by_cases hα : α ∈ D
-    · simp [Set.piecewise, hα]
-    · simp [Set.piecewise, hα, hw0 α hα]
+    · simp [hα]
+    · simp [Set.piecewise, hw0 α hα]
   rw [h]
   exact hwD.measurable_piecewise continuousOn_const hD.measurableSet
 
@@ -415,7 +421,7 @@ private theorem exists_map_val_centralizer_ellipticElt_eq_smul_map_pqParam (r θ
       exact Subgroup.one_mem _
   ·
     intro z hz
-    exact pqParam_of_eq z (by simpa using hz)
+    exact pqParam_of_eq z (hz)
   ·
     intro z (hz : z.1 ^ 2 + z.2 ^ 2 ≠ 0)
     simp only [pqParam_of_ne z hz, coe_pqElt]
@@ -465,7 +471,7 @@ private theorem exists_map_val_centralizer_ellipticElt_eq_smul_map_pqParam (r θ
         ((t : Matrix (Fin 2) (Fin 2) ℝ) 0 1) ((t : Matrix (Fin 2) (Fin 2) ℝ) 0 0) z) hLz]
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [Units.val_mul, coe_pqElt, coe_pqElt, planeMap_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h11, h10] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h11, h10] <;> ring
 
 private theorem map_neg_pqModel :
     Measure.map (fun z : ℝ × ℝ => -z) (volume.withDensity (fun z : ℝ × ℝ => ENNReal.ofReal (z.1 ^ 2 + z.2 ^ 2)⁻¹)) =
@@ -493,7 +499,7 @@ private theorem preimage_add_pi_polarBox :
     (fun p : ℝ × ℝ => p + ((0 : ℝ), Real.pi)) ⁻¹' (Set.Ioi (0 : ℝ) ×ˢ Set.Ioo (0 : ℝ) (2 * Real.pi)) =
       Set.Ioi (0 : ℝ) ×ˢ Set.Ioo (-Real.pi) Real.pi := by
   ext p
-  simp only [Set.mem_preimage, Set.mem_prod, Set.mem_Ioi, Set.mem_Ioo, Prod.fst_add, Prod.snd_add, add_zero]
+  simp only [Set.mem_preimage, Set.mem_prod, Set.mem_Ioo, Prod.fst_add, Prod.snd_add, add_zero]
   constructor
   · rintro ⟨h1, h2, h3⟩
     exact ⟨h1, by linarith, by linarith⟩
@@ -529,7 +535,7 @@ private theorem polarParam_add_pi_eq (p : ℝ × ℝ) (hp : 0 < p.1) :
   rw [dif_pos hpos, pqParam_of_ne (-(polarCoord.symm p)) hz]
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [coe_ellipticElt, coe_pqElt, polarCoord_symm_eq]
-  simp only [h1, h2, Real.cos_add_pi, Real.sin_add_pi, Prod.fst_neg, Prod.snd_neg]
+  simp only [h1, h2, Real.cos_add_pi, Prod.fst_neg, Prod.snd_neg]
   fin_cases i <;> fin_cases j <;> simp
 
 private theorem ofReal_mul_pqDensity (p : ℝ × ℝ) (hp : 0 < p.1) :
@@ -561,11 +567,11 @@ private theorem measurable_polarParam :
     refine (continuous_matrix fun i j => ?_).continuousOn
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · intro q hq
-    exact dif_neg (by simpa using hq)
+    exact dif_neg (hq)
 
 private theorem measurable_pqParam : @Measurable (ℝ × ℝ) (GL (Fin 2) ℝ) _ (glBorelOf ℝ) pqParam :=
   measurable_of_continuousOn_of_eq_one isOpen_pqDomain continuousOn_pqParam
-    fun z hz => pqParam_of_eq z (by simpa using hz)
+    fun z hz => pqParam_of_eq z (hz)
 
 private theorem measurable_pqDensity : Measurable fun z : ℝ × ℝ => ENNReal.ofReal (z.1 ^ 2 + z.2 ^ 2)⁻¹ :=
   (((measurable_fst.pow_const 2).add (measurable_snd.pow_const 2)).inv).ennreal_ofReal

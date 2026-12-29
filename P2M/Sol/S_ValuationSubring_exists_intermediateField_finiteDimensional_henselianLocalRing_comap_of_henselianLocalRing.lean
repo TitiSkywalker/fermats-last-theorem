@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing
-import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
-import Theorems.Thm_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_of_isIntegral_of_isLocalRing
+public import Theorems.Thm_HenselianLocalRing_isLocalRing_of_isDomain_of_moduleFinite
+public import Theorems.Thm_Subalgebra_isNoetherianRing_and_dimensionLEOne_of_isFractionRing_of_finite
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_intermediateField_finiteDimensional_henselianLocalRing_comap_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -109,7 +114,7 @@ theorem isIntegral_of_mem_valuationSubring
     have hsinv : ((s : ↥B) : K₁)⁻¹ = (c : K₁) * (((t : ↥B) : K₁)⁻¹) ^ n := by
       have hc' : (c : K₁) * (s : K₁) = ((t : ↥B) : K₁) ^ n := by
         have := congrArg (fun z : ↥B => (z : K₁)) hc
-        simpa using this
+        exact this
       have hc0 : (c : K₁) ≠ 0 := by
         intro h
         rw [h, zero_mul] at hc'
@@ -134,7 +139,7 @@ theorem isIntegral_of_mem_valuationSubring
     have : (algebraMap ↥B K₁ b) / (algebraMap ↥B K₁ s) = ((b * s' : ↥B) : K₁) := by
       have h1 : (s : K₁) * (s' : K₁) = 1 := by
         have := congrArg (fun z : ↥B => (z : K₁)) hs'
-        simpa using this
+        exact this
       have hs0' : ((s : ↥B) : K₁) ≠ 0 := fun h => hs0 (Subtype.ext h)
       change (b : K₁) / (s : K₁) = ((b * s' : ↥B) : K₁)
       rw [div_eq_iff hs0']
@@ -158,7 +163,7 @@ theorem isIntegral_of_mem_valuationSubring
     have ht0 : t ≠ 0 := by
       intro h
       rw [h] at ht'
-      exact inv_ne_zero hx0 (by simpa using ht'.symm)
+      exact inv_ne_zero hx0 (ht'.symm)
     have htm : t ∈ maximalIdeal ↥B := by
       rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
       intro hu
@@ -168,7 +173,7 @@ theorem isIntegral_of_mem_valuationSubring
       have : x = (t' : K₁) := by
         have h1 : (t : K₁) * (t' : K₁) = 1 := by
           have := congrArg (fun z : ↥B => (z : K₁)) htt'
-          simpa using this
+          exact this
         rw [ht'] at h1
         calc x = x * (x⁻¹ * (t' : K₁)) := by rw [h1, mul_one]
           _ = (t' : K₁) := by rw [← mul_assoc, mul_inv_cancel₀ hx0, one_mul]

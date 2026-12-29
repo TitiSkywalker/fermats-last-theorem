@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_OrderedAffineCover_preimage_opens_local_lift_eq_of_iso_comp_eq
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem solution
       obtain ⟨n, hn⟩ := hker
       have hxn : x ^ n ∈ (RingHom.ker π) ^ n := Ideal.pow_mem_pow hx n
       rw [hn] at hxn
-      have hx0 : x ^ n = 0 := by simpa using hxn
+      have hx0 : x ^ n = 0 := hxn
       exact p.isPrime.mem_of_pow_mem n (by rw [hx0]; exact Ideal.zero_mem _)
     obtain ⟨q', hq'⟩ := hp
     exact ⟨q', hq'⟩

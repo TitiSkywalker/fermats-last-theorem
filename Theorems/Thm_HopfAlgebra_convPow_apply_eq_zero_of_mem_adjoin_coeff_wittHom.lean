@@ -1,6 +1,12 @@
-import Definitions.Def_Dieudonne_WittVectorHom
-import P2M.Util
-import P2M.Sol.S_HopfAlgebra_convPow_apply_eq_zero_of_mem_adjoin_coeff_wittHom
+module
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import P2M.Util
+public import P2M.Sol.S_HopfAlgebra_convPow_apply_eq_zero_of_mem_adjoin_coeff_wittHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

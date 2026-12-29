@@ -1,64 +1,44 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import Definitions.Def_ModularCurve_MultCoveringAnnuli
-import Theorems.Thm_AlgebraicCurve_Annulus_abv_mul_abv_modulus_zpow_ord_residue_le_one_of_isAttached_both_ends
-import Theorems.Thm_ModularCurve_MultCovering_cuspZeroBar_not_mem_infChart_dom
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_AlgebraicCurve_ComponentChart_ord_residue_nonneg_of_not_mem_nodes_of_forall_mem_dom_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Annulus_abv_modulus_zpow_ord_residue_le_abv_of_isAttached_both_ends
-import Theorems.Thm_ValuationSubring_exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime
-import Theorems.Thm_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member
-import Theorems.Thm_ModularCurve_MultCovering_infChart_goodFamily_residue_ne_zero
-import Theorems.Thm_ModularCurve_coeffEmb_smul_coeff_mem_and_not_mem_nonunits_of_le_padicValRat
-import Theorems.Thm_ModularCurve_exists_isLeast_padicValRat_coeff_of_mul_coeffEmb_coeff_mem
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_ModularCurve_NodeLocalized
-import Definitions.Def_ModularCurve_SupersingularNodes
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_hasValue_iff_mem_and_eq_or_ord_sub_pos
-import Theorems.Thm_ModularCurve_ssJSet_nonempty
-import Theorems.Thm_ModularCurve_ComponentChart_residue_frickeInvolutionBar_eq_zero_of_hasValue_zero_of_forall_pole_eq_cuspInftyBar
-import Theorems.Thm_ModularCurve_exists_mul_coeff_frickeInvolutionBar_mem_of_mem_riemannRochSpace_cuspInftyBar
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_mem_integersFst_iff_coe_mem_modularLocalized
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_chartFst_mem_integers_residue_ne_zero_of_qCoeff
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ModularCurve_ComponentChart_exists_residue_frickeInvolutionBar_eq_algebraMap_of_forall_pole_eq_cuspInftyBar
-import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
-import Theorems.Thm_ValuationSubring_ratCast_mem_iff_padicValRat_nonneg
-import Theorems.Thm_ValuationSubring_valuation_ratCast_eq_one_iff_padicValRat_eq_zero
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap
-import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldC_one
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Definitions.Def_ModularCurve_SpecializeModuli
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
-import Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty
-import Theorems.Thm_AlgebraicCurve_Place_isRational_iff_deg_eq_one
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_pow_mem_ssJSet_iff_of_perfectField
-import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
-import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSet_iff
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
-import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_jqModC
-import Theorems.Thm_ModularCurve_pow_q_sq_eq_self_of_mem_ssJSet
-import Theorems.Thm_ModularCurve_MultCovering_hasseExp_le_two_of_thirteen_le
-import Theorems.Thm_ModularCurve_MultCovering_exists_combination_hasseExp_two_eq_prod_widthOne
-import Theorems.Thm_ModularCurve_MultCovering_mem_infChart_integers_of_forall_coeff_mem
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_MultCovering_coeffMap_frobenius_zeroChart_residue_goodFamilyZero
-import Theorems.Thm_ModularCurve_MultCovering_mem_span_zeroChart_residue_hasseExp_le_one_of_forall_ord_nodeSrc_ge
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import Definitions.Def_ModularCurve_MultCoveringAnnuli
+public import Theorems.Thm_AlgebraicCurve_Annulus_abv_mul_abv_modulus_zpow_ord_residue_le_one_of_isAttached_both_ends
+public import Theorems.Thm_ModularCurve_MultCovering_cuspZeroBar_not_mem_infChart_dom
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+public import Theorems.Thm_AlgebraicCurve_ComponentChart_ord_residue_nonneg_of_not_mem_nodes_of_forall_mem_dom_ord_nonneg
+public import Theorems.Thm_AlgebraicCurve_Annulus_abv_modulus_zpow_ord_residue_le_abv_of_isAttached_both_ends
+public import Theorems.Thm_ValuationSubring_exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime
+public import Theorems.Thm_ModularCurve_MultCovering_infChart_nodeData_exists_node_of_member
+public import Theorems.Thm_ModularCurve_MultCovering_infChart_goodFamily_residue_ne_zero
+public import Theorems.Thm_ModularCurve_coeffEmb_smul_coeff_mem_and_not_mem_nonunits_of_le_padicValRat
+public import Theorems.Thm_ModularCurve_exists_isLeast_padicValRat_coeff_of_mul_coeffEmb_coeff_mem
+public import Definitions.Def_ModularCurve_NodeLocalized
+public import Theorems.Thm_AlgebraicCurve_Place_hasValue_iff_mem_and_eq_or_ord_sub_pos
+public import Theorems.Thm_ModularCurve_ssJSet_nonempty
+public import Theorems.Thm_ModularCurve_ComponentChart_residue_frickeInvolutionBar_eq_zero_of_hasValue_zero_of_forall_pole_eq_cuspInftyBar
+public import Theorems.Thm_ModularCurve_exists_mul_coeff_frickeInvolutionBar_mem_of_mem_riemannRochSpace_cuspInftyBar
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_mem_integersFst_iff_coe_mem_modularLocalized
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_chartFst_mem_integers_residue_ne_zero_of_qCoeff
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+public import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
+public import Theorems.Thm_ModularCurve_ComponentChart_exists_residue_frickeInvolutionBar_eq_algebraMap_of_forall_pole_eq_cuspInftyBar
+public import Theorems.Thm_ModularCurve_CharPReduction_modularRedLocHom_eq_coeffRed
+public import Theorems.Thm_ModularCurve_isRational_place_modularFunctionFieldC_one
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
+public import Theorems.Thm_ModularCurve_zero_mem_ssJSet_iff
+public import Theorems.Thm_ModularCurve_ofNat1728_mem_ssJSet_iff
+public import Theorems.Thm_ModularCurve_MultCovering_mem_zeroChart_nodes_iff
+public import Theorems.Thm_ModularCurve_ord_charLGeomPlaceEquiv_placeInfty_jqModC
+public import Theorems.Thm_ModularCurve_MultCovering_hasseExp_le_two_of_thirteen_le
+public import Theorems.Thm_ModularCurve_MultCovering_exists_combination_hasseExp_two_eq_prod_widthOne
+public import Theorems.Thm_ModularCurve_MultCovering_mem_infChart_integers_of_forall_coeff_mem
+public import Theorems.Thm_ModularCurve_MultCovering_coeffMap_frobenius_zeroChart_residue_goodFamilyZero
+public import Theorems.Thm_ModularCurve_MultCovering_mem_span_zeroChart_residue_hasseExp_le_one_of_forall_ord_nodeSrc_ge
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_exists_unimodular_famData_twoMembers_certificate_of_ssValue_eq_zero
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.GaussReduction.isLocalHom_constToGauss ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.NodeLocalized.isScalarTower_K_fieldOver_bar ModularCurve.NodeLocalized.algebraFieldOverBar ModularCurve.NodeLocalized.algebra_isIntegral_fieldOver_bar ModularCurve.NodeLocalized.isScalarTower_fieldOver_bar_laurent ModularCurve.NodeLocalized.charZero_fieldOver ModularCurve.NodeLocalized.algebraFieldOver ModularCurve.NodeLocalized.charZero_laurentSeries_algClosure AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel
@@ -216,6 +196,7 @@ end JLine
 end P2MF2J
 
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "AlgebraicCurve ModularCurve~jBar P2MW.S_ModularCurve_MultCovering_exists_unimodular_famData_twoMembers_certificate_of_ssValue_eq_zero.ModularCurve IsLocalRing"
 
@@ -941,7 +922,7 @@ theorem ord_infty_gfun [DecidableEq (RatFunc (IsLocalRing.ResidueField ↥A))] :
     rw [_root_.map_prod]
     simp only [_root_.map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
     rw [ord_finset_prod _ _ _ (fun b _ => ?_)]
-    · simp only [ord_placeInfty_jBar_sub, Finset.sum_const, smul_eq_mul, nsmul_eq_mul, mul_neg, mul_one]
+    · simp only [ord_placeInfty_jBar_sub, Finset.sum_const, nsmul_eq_mul, mul_neg, mul_one]
     · have := ord_pt_jBar_sub (A := A) b b
       intro h0
       rw [h0, Place.ord_zero, if_pos rfl] at this
@@ -1184,7 +1165,7 @@ theorem matU_mul_matV (huT : u₀ ≠ T) (huz : u₀ ≠ z) (hTz : T ≠ z) (hau
       simp only [matU_apply_T (Ne.symm huT)]
       rw [Fintype.sum_eq_add i z hTz (fun k hk => by
         simp only [rowB, if_neg hk.1, if_neg hk.2, zero_mul])]
-      simp only [rowB, if_pos rfl, if_neg hTz.symm, matV_apply_T (Ne.symm huT), matV_apply_other huz.symm hTz.symm]
+      simp only [rowB, if_pos rfl, matV_apply_T (Ne.symm huT), matV_apply_other huz.symm hTz.symm]
       by_cases hjT : j = i
       · subst hjT; norm_num [hTz, hTz.symm] <;> ring
       · by_cases hjz : j = z
@@ -1251,7 +1232,7 @@ theorem coe_sum_smul_coeff (c : Fin r → ℚ) (X : Fin r → ↥(modularFunctio
   | rw [IntermediateField.coe_smul, Algebra.smul_def, algebraMap_laurentSeries_eq_single, HahnSeries.single_zero_mul_eq_smul,
       HahnSeries.coeff_smul, smul_eq_mul]
   | rw [IntermediateField.coe_smul, HahnSeries.coeff_smul, smul_eq_mul]
-  | (simp [Algebra.smul_def, algebraMap_laurentSeries_eq_single, HahnSeries.single_zero_mul_eq_smul, HahnSeries.coeff_smul]; done)
+  | (simp [Algebra.smul_def, algebraMap_laurentSeries_eq_single, HahnSeries.single_zero_mul_eq_smul]; done)
   | (simp [Algebra.smul_def];
      rw [← eq_ratCast (algebraMap ℚ (LaurentSeries ℚ)) (c i), algebraMap_laurentSeries_eq_single,
        HahnSeries.single_zero_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul])
@@ -1491,9 +1472,9 @@ theorem matV_bifiltered (p : ℕ) [Fact p.Prime] (n : Fin r → ℕ)
 
       have h1 : VS p 1 (a j) := by have := ha' j; rwa [hnu, hnz] at this
       have h2 : VS p 1 (a T * b) := by
-        have hT0 : VS p 0 (a T) := by have := ha' T; rw [hnu, hnT] at this; simpa using this
+        have hT0 : VS p 0 (a T) := by have := ha' T; rw [hnu, hnT] at this; exact this
         exact vs_mono (by norm_num) (vs_mul hT0 hb')
-      simpa using vs_add (vs_sub (vs_zero 1) h1) h2
+      exact vs_add (vs_sub (vs_zero 1) h1) h2
     · rw [if_neg hjz, add_zero]
       have h1 : VS p (max 0 ((n i : ℤ) - (n j : ℤ))) (a j) := ha' j
       exact vs_sub (vs_zero _) h1
@@ -1510,7 +1491,7 @@ theorem matV_bifiltered (p : ℕ) [Fact p.Prime] (n : Fin r → ℕ)
     by_cases hjz : j = z
     · subst hjz
       rw [if_pos rfl, hnT, hnz]
-      simpa using vs_sub (vs_zero 2) hb'
+      exact vs_sub (vs_zero 2) hb'
     · rw [if_neg hjz, sub_zero]
       exact vs_zero _
   · rw [matV_apply_other hiu hiT]
@@ -1699,7 +1680,7 @@ theorem twoMembers_certificate (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p) (A : V
       (0 - ssValue Γ e') := by
     have h := congrArg (Polynomial.eval 0) hcTsum
     rw [Polynomial.eval_finset_sum, Polynomial.eval_prod] at h
-    simp only [Polynomial.eval_smul, smul_eq_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C] at h
+    simp only [Polynomial.eval_smul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C] at h
     exact h
   have hev_ne : ∑ l, cT l * (P l).eval 0 ≠ 0 := by
     rw [hev, Finset.prod_ne_zero_iff]
@@ -1844,7 +1825,7 @@ theorem twoMembers_certificate (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p) (A : V
   have hbEnt_val : bEnt = 0 ∨ (2 : ℤ) ≤ padicValRat p bEnt := by
     rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hcN1 with h | h
     · left; simp [bEnt, h]
-    · right; simp only [bEnt, h, Nat.cast_one, mul_one, hvpow]; norm_num
+    · right; simp only [bEnt, h, Nat.cast_one, hvpow]; norm_num
 
   have hlow_u : ∀ m : ℤ, (zeroSeries D' u₀.1).coeff m = 0 ∨ (1 : ℤ) ≤ padicValRat p ((zeroSeries D' u₀.1).coeff m) := by
     intro m
@@ -1939,7 +1920,7 @@ theorem twoMembers_certificate (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p) (A : V
         simp only [y₁, if_neg hjT, if_pos hj]
         rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hj with h | h
         · rw [h]; simp only [Nat.sub_zero, pow_one, pow_zero, inv_one, mul_one]; exact inv_mul_cancel_left₀ hpq _
-        · rw [h]; simp only [Nat.sub_self, pow_zero, one_mul, pow_one]; ring
+        · rw [h]; simp only [Nat.sub_self, pow_zero, pow_one]; ring
       · rw [haRow_out j hjT hj]
         simp only [y₁, if_neg hjT, if_neg hj]
         simp
@@ -2001,10 +1982,10 @@ theorem twoMembers_certificate (p : ℕ) [Fact p.Prime] (hp13 : 13 ≤ p) (A : V
     have hq : ((p : ℚ) ^ 2)⁻¹ * rowB T z bEnt j = y₂ j * ((p : ℚ) ^ hasseExp Φ.toFamData j)⁻¹ := by
       simp only [rowB, y₂]
       by_cases hjT : j = T
-      · subst hjT; simp only [if_pos rfl, if_true, hnT, mul_one, one_mul]
+      · subst hjT; simp only [if_true, hnT, mul_one, one_mul]
       rw [if_neg hjT, if_neg hjT]
       by_cases hjz : j = z
-      · subst hjz; simp only [if_pos rfl, if_true, hnz, bEnt, pow_zero, inv_one, mul_one]; exact inv_mul_cancel_left₀ (pow_ne_zero _ hpq) _
+      · subst hjz; simp only [if_pos rfl, if_true, hnz, pow_zero, inv_one, mul_one]; exact inv_mul_cancel_left₀ (pow_ne_zero _ hpq) _
       · rw [if_neg hjz, if_neg hjz]; simp
     have hq' := congrArg (fun x : ℚ => algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (algebraMap ℚ (AlgebraicClosure ℚ) x)) hq
     simp only [map_mul, map_inv₀, map_pow (algebraMap ℚ (AlgebraicClosure ℚ))] at hq'

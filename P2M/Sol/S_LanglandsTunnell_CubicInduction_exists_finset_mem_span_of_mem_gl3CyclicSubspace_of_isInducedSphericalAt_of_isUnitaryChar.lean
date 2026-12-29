@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_coefficientFn_principalSeries3_of_isCosetEigenfunction_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_eq_coefficientFn_principalSeries3_of_isCosetEigenfunction_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_finset_coefficientFn_mem_span_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_finset_mem_span_of_mem_gl3CyclicSubspace_of_isInducedSphericalAt_of_isUnitaryChar
 attribute [-simp] LanglandsTunnell.CubicInduction.translateRepStep_apply_coe LanglandsTunnell.CubicInduction.translateFn_apply
 
@@ -188,7 +193,7 @@ private theorem exists_unitRoots_of_cubic (P : Polynomial ℂ) (h0 : P.coeff 0 =
     ring
   rw [hQ] at h
   have hc0 : -(c * (x * y * z)) = 1 := by
-    simpa [Polynomial.coeff_X, Polynomial.coeff_C, h0] using congrArg (fun q : Polynomial ℂ => q.coeff 0) h
+    simpa [Polynomial.coeff_C, h0] using congrArg (fun q : Polynomial ℂ => q.coeff 0) h
   have hc1 : c * (x * y + x * z + y * z) = P.coeff 1 := by
     simpa [Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_mul_X_pow'] using
       congrArg (fun q : Polynomial ℂ => q.coeff 1) h

@@ -1,34 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_eq_mul_lintegral_prod_lintegral_unipotent_diagUnits2
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_pos_forall_lintegral_eq_mul_lintegral_prod_lintegral_unipotent_diagUnits2
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_lintegral_indicator_norm_le_mul_norm_det_rpow_lt_top
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
@@ -105,10 +97,10 @@ theorem coords_of_mem_ball {B : ℝ} {x : F} {a₁ a₂ : Fˣ} {k : G₂} (hk : 
   have hmat : ((unipotent x * diagUnits2 a₁ a₂ : G₂) : Matrix (Fin 2) (Fin 2) F) = !![(a₁ : F), x * (a₂ : F); 0, (a₂ : F)] := by
     rw [Units.val_mul, coe_diagUnits2]
     rw [show ((unipotent x : G₂) : Matrix (Fin 2) (Fin 2) F) = !![1, x; 0, 1] from rfl]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have k00 := key 0 0; have k01 := key 0 1; have k11 := key 1 1
   rw [hmat] at k00 k01 k11
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at k00 k01 k11
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at k00 k01 k11
   exact ⟨k00, k11, by rwa [norm_mul] at k01⟩
 
 theorem norm_det_coords {x : F} {a₁ a₂ : Fˣ} {k : G₂} (hk : k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤) :
@@ -116,10 +108,10 @@ theorem norm_det_coords {x : F} {a₁ a₂ : Fˣ} {k : G₂} (hk : k ∈ AdelicD
   rw [map_mul, map_mul, Units.val_mul, Units.val_mul, norm_mul, norm_mul, norm_det_eq_one_of_mem hk, mul_one]
   have h1 : ((Matrix.GeneralLinearGroup.det (unipotent x : G₂) : Fˣ) : F) = 1 := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, show ((unipotent x : G₂) : Matrix (Fin 2) (Fin 2) F) = !![1, x; 0, 1] from rfl]
-    simp [Matrix.det_fin_two_of]
+    simp
   have h2 : ((Matrix.GeneralLinearGroup.det (diagUnits2 a₁ a₂ : G₂) : Fˣ) : F) = (a₁ : F) * (a₂ : F) := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, coe_diagUnits2]
-    simp [Matrix.det_fin_two_of]
+    simp
   rw [h1, h2, norm_one, one_mul, norm_mul]
 
 end Ws48DetInt
@@ -261,7 +253,7 @@ theorem lintegral_comp_mul_left_selfDualHaarAt (u : Fˣ) (H : F → ℝ≥0∞) 
     ∫⁻ x, H ((u : F) * x) ∂(selfDualHaarAt ℚ p) = ((modulus (u : F))⁻¹ : ℝ≥0) * ∫⁻ x, H x ∂(selfDualHaarAt ℚ p) := by
   set e : F ≃ᵐ F := MeasurableEquiv.mulLeft₀ (u : F) u.ne_zero with he
   have hcoe : (fun x : F => (u : F) * x) = e := by
-    funext x; simp [he, MeasurableEquiv.coe_mulLeft₀]
+    funext x; simp [he]
   calc ∫⁻ x, H ((u : F) * x) ∂(selfDualHaarAt ℚ p) = ∫⁻ x, H (e x) ∂(selfDualHaarAt ℚ p) := by
         simp_rw [← hcoe]
     _ = ∫⁻ y, H y ∂(Measure.map e (selfDualHaarAt ℚ p)) := (lintegral_map_equiv H e).symm

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
-import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
-import Theorems.Thm_ModularCurve_exists_mvPolynomial_mul_aeval_fricke_eq_of_qExpansion_coeff_mem
-import Theorems.Thm_ModularCurve_exists_ne_zero_forall_mul_qExpansion_coeff_fricke_mem_adjoin
-import Theorems.Thm_PowerSeries_mem_range_map_of_monic_of_mul_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_WLight_frickeFunction_modularity_package
+public import Theorems.Thm_WLight_linearIndependent_complex_of_qExpansion_rational
+public import Theorems.Thm_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
+public import Theorems.Thm_ModularCurve_exists_mvPolynomial_mul_aeval_fricke_eq_of_qExpansion_coeff_mem
+public import Theorems.Thm_ModularCurve_exists_ne_zero_forall_mul_qExpansion_coeff_fricke_mem_adjoin
+public import Theorems.Thm_PowerSeries_mem_range_map_of_monic_of_mul_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ne_zero_forall_intCast_mul_qExpansion_coeff_of_gamma_invariant
 
 set_option autoImplicit false
@@ -339,7 +344,7 @@ theorem IsRat.pow {φ : PowerSeries ℂ} (h : IsRat φ) (n : ℕ) : IsRat (φ ^ 
   obtain ⟨p, rfl⟩ := h; exact ⟨p ^ n, by rw [map_pow]⟩
 
 theorem isRat_of_int (P : PowerSeries ℤ) : IsRat (P.map (Int.castRingHom ℂ)) :=
-  ⟨P.map (Int.castRingHom ℚ), by ext n; simp [PowerSeries.coeff_map]⟩
+  ⟨P.map (Int.castRingHom ℚ), by ext n; simp⟩
 
 theorem BddA.mul {φ ψ : PowerSeries ℂ} (h : BddA N φ) (h' : BddA N ψ) : BddA N (φ * ψ) := by
   obtain ⟨D, hD, hφ⟩ := h
@@ -369,11 +374,11 @@ theorem BddA.add {φ ψ : PowerSeries ℂ} (h : BddA N φ) (h' : BddA N ψ) : Bd
 theorem bddA_one : BddA N (1 : PowerSeries ℂ) := by
   refine ⟨1, one_ne_zero, fun n => ?_⟩
   rw [PowerSeries.coeff_one]
-  split_ifs <;> simp [one_mem, zero_mem]
+  split_ifs <;> simp [zero_mem]
 
 theorem BddA.pow {φ : PowerSeries ℂ} (h : BddA N φ) (n : ℕ) : BddA N (φ ^ n) := by
   induction n with
-  | zero => simpa using bddA_one
+  | zero => exact bddA_one
   | succ n ih => rw [pow_succ]; exact ih.mul h
 
 theorem bddA_of_int (P : PowerSeries ℤ) : BddA N (P.map (Int.castRingHom ℂ)) := by
@@ -387,7 +392,7 @@ theorem bddA_C {κ : ℂ} (hκ : κ ∈ kN N) : BddA N (PowerSeries.C κ) := by
   rw [PowerSeries.coeff_C]
   split_ifs
   · exact hDκ
-  · simp [zero_mem]
+  · simp
 
 theorem BddA.coeff_mem {φ : PowerSeries ℂ} (h : BddA N φ) (n : ℕ) : φ.coeff n ∈ kN N := by
   obtain ⟨D, hD, hφ⟩ := h
@@ -435,7 +440,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 variable (N) in
@@ -621,7 +626,7 @@ theorem GoodAt.succ {e : ℕ} {g : ℍ → ℂ} (h : GoodAt (N := N) e g) : Good
 theorem GoodAt.of_le {e e' : ℕ} (hle : e ≤ e') {g : ℍ → ℂ} (h : GoodAt (N := N) e g) : GoodAt (N := N) e' g := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hle
   induction d with
-  | zero => simpa using h
+  | zero => exact h
   | succ d ih => exact (ih (Nat.le_add_right e d)).succ
 
 theorem goodAt_const {κ : ℂ} (hκ : κ ∈ kN N) : GoodAt (N := N) 0 (fun _ : ℍ => κ) := by
@@ -649,14 +654,14 @@ theorem exists_goodAt_ev (R : MvPolynomial (Idx N) (kN N)) : ∃ e : ℕ, GoodAt
       obtain ⟨e, he⟩ := hp
       obtain ⟨e', he'⟩ := hq
       refine ⟨e + e', ?_⟩
-      have : ev N (p + q) = ev N p + ev N q := by simp [ev, map_add]
+      have : ev N (p + q) = ev N p + ev N q := by simp [ev]
       rw [this]
       exact (he.of_le (Nat.le_add_right e e')).add (he'.of_le (Nat.le_add_left e' e))
   | mul_X p o hp =>
       obtain ⟨e, he⟩ := hp
       refine ⟨e + 1, ?_⟩
       have : ev N (p * MvPolynomial.X o) = ev N p * gen N o := by
-        simp [ev, map_mul, MvPolynomial.map_X, MvPolynomial.aeval_X]
+        simp [ev, map_mul, MvPolynomial.aeval_X]
       rw [this]
       exact he.mul (goodAt_gen o)
 
@@ -781,7 +786,7 @@ theorem exists_rat_monic (m : ℕ) {G : ℍ → ℂ} (hG : MDifferentiable 𝓘(
       have h2 : ∀ i : Fin d, (p i).eval (jf τ) = ∑ l : Fin (L + 1), (p i).coeff l * jf τ ^ (l : ℕ) := by
         intro i
         rw [Polynomial.eval_eq_sum_range' (hLi i), Finset.sum_range]
-      simp only [Finset.sum_apply, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul, hGi]
+      simp only [Finset.sum_apply, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, hGi]
       have h3 : G τ ^ d = -∑ i : Fin d, (p i).eval (jf τ) * G τ ^ (i : ℕ) := eq_neg_of_add_eq_zero_left h1
       rw [h3, ← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -819,18 +824,18 @@ theorem map_rat_injective : Function.Injective (PowerSeries.map (algebraMap ℚ 
   intro a b h
   ext n
   have := congrArg (PowerSeries.coeff n) h
-  simpa [PowerSeries.coeff_map] using this
+  simpa using this
 
 theorem map_int_rat (P : PowerSeries ℤ) :
     (P.map (Int.castRingHom ℚ)).map (algebraMap ℚ ℂ) = P.map (Int.castRingHom ℂ) := by
-  ext n; simp [PowerSeries.coeff_map]
+  ext n; simp
 
 theorem bddQ_of_bddA_isRat {ψ : PowerSeries ℚ} (hB : BddA N (ψ.map (algebraMap ℚ ℂ))) : BddQ ψ := by
   obtain ⟨D, P, hD, hP⟩ := exists_int_of_bddA_of_isRat hB ⟨ψ, rfl⟩
   refine ⟨D, P, hD, map_rat_injective ?_⟩
   rw [map_int_rat, hP]
   ext n
-  simp [PowerSeries.coeff_map]
+  simp
 
 theorem bddQ_ratCast_smul_int (r : ℚ) (P : PowerSeries ℤ) : BddQ (r • P.map (Int.castRingHom ℚ)) := by
   refine ⟨r.den, PowerSeries.C r.num * P, r.den_nz, ?_⟩
@@ -849,7 +854,7 @@ theorem BddQ.add {ψ ψ' : PowerSeries ℚ} (h : BddQ ψ) (h' : BddQ ψ') : BddQ
   ext n
   have h1 := congrArg (PowerSeries.coeff n) hΨ
   have h2 := congrArg (PowerSeries.coeff n) hΨ'
-  simp only [PowerSeries.coeff_map, PowerSeries.coeff_smul, smul_eq_mul, eq_intCast] at h1 h2
+  simp only [PowerSeries.coeff_map, PowerSeries.coeff_smul, eq_intCast] at h1 h2
   have h3 : PowerSeries.coeff n (PowerSeries.C (D' : ℤ) * Ψ + PowerSeries.C (D : ℤ) * Ψ')
       = D' * PowerSeries.coeff n Ψ + D * PowerSeries.coeff n Ψ' := by
     rw [map_add, PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul]
@@ -868,7 +873,7 @@ theorem bddQ_sum {ι : Type*} (s : Finset ι) (f : ι → PowerSeries ℚ) (h : 
     BddQ (∑ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using bddQ_zero
+  | empty => exact bddQ_zero
   | insert a s ha ih =>
       rw [Finset.sum_insert ha]
       exact (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -886,7 +891,7 @@ theorem periodic_of_gamma_invariant {G : ℍ → ℂ}
     convert this using 2
     ext
     rw [UpperHalfPlane.modular_T_zpow_smul]
-    simp [add_comm, UpperHalfPlane.coe_vadd]
+    simp [add_comm]
   · push Not at hw
     have : im (w + N) ≤ 0 := by simpa using hw
     simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
@@ -1030,7 +1035,7 @@ theorem exists_series_data (m : ℕ) (G : ℍ → ℂ) (hG : MDifferentiable �
     apply hQ0
     funext τ
     have := congrFun h0 τ
-    simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply, mul_eq_zero] at this
+    simp only [Pi.mul_apply, Pi.zero_apply, mul_eq_zero] at this
     rcases this with h1 | h1
     · exact h1
     · exact absurd h1 (pow_ne_zero _ (discriminant_ne_zero τ))
@@ -1064,7 +1069,7 @@ theorem map_K_injective : Function.Injective (PowerSeries.map (algebraMap (kN N)
 
 theorem map_map' {R S T : Type*} [Semiring R] [Semiring S] [Semiring T] (f : R →+* S) (g : S →+* T)
     (φ : PowerSeries R) : (φ.map f).map g = φ.map (g.comp f) := by
-  ext n; simp [PowerSeries.coeff_map]
+  ext n; simp
 
 theorem map_rat_K (y : PowerSeries ℚ) :
     (y.map (algebraMap ℚ (kN N))).map (algebraMap (kN N) ℂ) = y.map (algebraMap ℚ ℂ) := by
@@ -1104,7 +1109,7 @@ theorem bddK_prod {ι : Type*} (s : Finset ι) (f : ι → PowerSeries (kN N)) (
     BddK (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using bddK_one
+  | empty => exact bddK_one
   | insert a s ha ih =>
       rw [Finset.prod_insert ha]
       exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -1245,7 +1250,7 @@ theorem exists_int_multiple {d : ℕ} (y₀ : PowerSeries ℚ) (c₀ : Fin d →
       intro i
       have hnum : (z i : ℚ) * D i * (c : ℚ) ^ (i : ℕ) = (c : ℚ) ^ d := by exact_mod_cast hzid i
       rw [hg, mul_pow, ← map_pow, ← hnum]
-      simp only [map_mul, map_pow]
+      simp only [map_mul]
       ring
     have hlead : g ^ d = PowerSeries.C ((c : ℚ) ^ d) * y₀ ^ d := by rw [hg, mul_pow, map_pow]
     rw [Finset.sum_congr rfl fun i _ => hterm i, ← Finset.mul_sum, hlead, ← mul_add, hrel, mul_zero]
@@ -1267,7 +1272,7 @@ theorem exists_int_multiple {d : ℕ} (y₀ : PowerSeries ℚ) (c₀ : Fin d →
   have hmul : ι h * g ∈ ι.range := by
     refine ⟨PowerSeries.C ((c * Dh : ℕ) : ℤ) * U, ?_⟩
     rw [hh, map_mul, map_mul, hU, hH, hg, ← hhy]
-    simp only [hι, PowerSeries.map_C, PowerSeries.smul_eq_C_mul, eq_intCast, Int.cast_natCast, Nat.cast_mul,
+    simp only [hι, PowerSeries.map_C, PowerSeries.smul_eq_C_mul, Int.cast_natCast, Nat.cast_mul,
       map_natCast, map_mul]
     ring
 

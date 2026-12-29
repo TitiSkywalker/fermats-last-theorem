@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_idempotent
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_bialgHom_of_schemeHomOver_of_forall_mul
-import Theorems.Thm_AlgebraicGeometry_IsSeparated_eq_of_spec_map_subtype_comp_eq
-import Theorems.Thm_AlgebraicGeometry_moduleFinite_globalSections_of_isProper_of_isAffineHom
-import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_globalSections_pullback_spec_tensorProduct
-import Theorems.Thm_HopfAlgebra_exists_sheaf_smallFppfTopology_specInt_sectionsEquiv_algHom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronIdentityComponent
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_schemeKer_forall_mem_torsionSubset_iff
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_idempotent
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_hopfAlgebra_algEquiv_globalSections_of_isAffineHom
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_bialgHom_of_schemeHomOver_of_forall_mul
+public import Theorems.Thm_AlgebraicGeometry_IsSeparated_eq_of_spec_map_subtype_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_moduleFinite_globalSections_of_isProper_of_isAffineHom
+public import Theorems.Thm_AlgebraicGeometry_exists_algEquiv_globalSections_pullback_spec_tensorProduct
+public import Theorems.Thm_HopfAlgebra_exists_sheaf_smallFppfTopology_specInt_sectionsEquiv_algHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronIdentityComponent_exists_hopfAlgebra_tower_pointsSheaf_levelMap_of_idempotent
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left
 set_option autoImplicit false
@@ -456,7 +460,7 @@ theorem gp_surjOn (y : JZero p) (hy : y ∈ eisensteinPrimaryTorsionBar p q m) :
   have hyq : (q ^ m : ℤ) • y = 0 := by
     have := hy.1
     change ((q ^ m : ℤ) • AddMonoidHom.id (JZero p)) y = 0 at this
-    simpa using this
+    exact this
   have hty : t • y = y := (ht y hyq).mpr hy
 
   have htors : N.pts y ∈ N.L.torsionSubset tQ (q ^ m) := by

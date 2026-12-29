@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
-import P2M.Sol.S_NumberField_PlaceDecomp_exists_conj_subgroupOf_and_transport_repHom_of_smul_eq
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+public import P2M.Sol.S_NumberField_PlaceDecomp_exists_conj_subgroupOf_and_transport_repHom_of_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000
 set_option maxSynthPendingDepth 3

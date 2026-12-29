@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ lemma algebraMap_stalk_eq {Y : Scheme.{u}} (g : Y ⟶ Spec (CommRingCat.of R)) (
 
   have h2 := congrArg (fun φ : Γ(Spec (CommRingCat.of R), ⊤) ⟶ Y.presheaf.stalk y =>
     φ.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv r)) h1
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h2
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
   erw [Iso.inv_hom_id_apply] at h2
   exact h2
 
@@ -167,7 +172,7 @@ scoped instance : IsOpenImmersion (jmap z f U hU hφU) := by unfold jmap; infer_
 scoped instance : IsOpenImmersion (j z f U hU hφU) := by unfold j; infer_instance
 
 lemma j_fst : j z f U hU hφU ≫ pullback.fst z f = pullback.snd f (φ (R := R) U) ≫ hU.isoSpec.inv ≫ U.ι := by
-  simp only [j, jmap, pullback.map, Category.assoc, pullback.lift_fst]
+  simp only [j, jmap, Category.assoc, pullback.lift_fst]
   rw [← Category.assoc, pullbackSymmetry_hom_comp_fst]
 
 lemma j_snd : j z f U hU hφU ≫ pullback.snd z f = pullback.fst f (φ (R := R) U) := by
@@ -336,7 +341,7 @@ theorem main
         Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q))),
       ∀ l t, ψ (l ⊗ₜ t) = c.hom t ⊗ₜ l :=
     ⟨(Algebra.TensorProduct.congr AlgEquiv.refl cA).trans (Algebra.TensorProduct.comm R _ _), fun l t => by
-      simp [cA, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.comm_tmul]
+      simp [Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.comm_tmul]
       rfl⟩
   obtain ⟨ψ, hψ⟩ := hψx
   let 𝔔 : Ideal ((Z.presheaf.stalk ((pullback.fst z f).base ((j z f U hU hφU).base q)) ⊗[R]

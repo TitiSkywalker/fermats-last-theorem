@@ -1,8 +1,13 @@
-import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_mul_eq_of_mem_semiLocalIntegralSet_of_isHeckeCosetSystem
-import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_semiLocalCentral_mul_semiLocalUnipotent_eq_walkCount
-import P2M.Util
+module
+public import Definitions.Def_TwistedUnipotentTerm_SemiLocalOrbitalVocab
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_mul_eq_of_mem_semiLocalIntegralSet_of_isHeckeCosetSystem
+public import Theorems.Thm_TwistedUnipotentTerm_wordIndicator_semiLocalCentral_mul_semiLocalUnipotent_eq_walkCount
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwistedUnipotentTerm_isLocallyConstant_and_hasCompactSupport_unipotentOrbitalFn
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem semiLocalUnipotent_add (x y : L ⊗[K] v.adicCompletion K) :
   apply Units.ext
   show !![(1 : L ⊗[K] v.adicCompletion K), x + y; 0, 1] = !![1, x; 0, 1] * !![1, y; 0, 1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem semiLocalUnipotent_zero : semiLocalUnipotent K L v 0 = 1 := by
   apply Units.ext
@@ -71,10 +76,10 @@ theorem semiLocalUnipotent_mem {y : L ⊗[K] v.adicCompletion K} (hy : y ∈ sem
     intro t ht i j
     show (!![(1 : L ⊗[K] v.adicCompletion K), t; 0, 1]) i j ∈ semiLocalIntegers K L v
     fin_cases i <;> fin_cases j
-    · simpa using h1
-    · simpa using ht
-    · simpa using h0
-    · simpa using h1
+    · exact h1
+    · exact ht
+    · exact h0
+    · exact h1
   refine (mem_integralUnitsSet).2 ⟨hent y hy, ?_⟩
   rw [semiLocalUnipotent_inv]
   exact hent (-y) (neg_mem_semiLocalIntegers K L v hy)

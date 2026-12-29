@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_unitaryGroup_of_isComplex
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_Matrix_UnitaryGroup_exists_polynomial_eq_of_continuous_of_rightFinite
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_rowIsometrySubgroup_unitaryGroup_of_isComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_mvPolynomial_apply_eq_mul_eval_bottomRow_of_rightTranslatesSpanFinite_of_isComplex
 
 set_option autoImplicit false
@@ -111,7 +116,7 @@ theorem entries_of_unitary_det_one {A : Matrix (Fin 2) (Fin 2) ℂ} (hA : A ∈ 
   rw [Matrix.adjugate_fin_two] at hadj
   have e00 := congrFun (congrFun hadj 0) 0
   have e10 := congrFun (congrFun hadj 1) 0
-  simp only [Matrix.star_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.star_apply, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one] at e00 e10
   have hstar : ∀ z : ℂ, star z = conj z := fun _ => rfl
   rw [hstar] at e00 e10
@@ -126,7 +131,7 @@ theorem eq_Mcd_of_unitary_det_one {A : Matrix (Fin 2) (Fin 2) ℂ} (hA : A ∈ M
   obtain ⟨h00, h01⟩ := entries_of_unitary_det_one hA hdet
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Mcd, h00, h01, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one]
+    simp [Mcd, h00, h01, Matrix.cons_val', Matrix.cons_val_fin_one]
 
 section Diag
 
@@ -186,7 +191,7 @@ theorem det_diagGL_det_inv_mul (k : GL (Fin 2) L) :
       exact det_diagGL _
     rw [hd, inv_mul_cancel]
   have := congrArg Units.val h
-  simpa using this
+  exact this
 
 end Diag
 

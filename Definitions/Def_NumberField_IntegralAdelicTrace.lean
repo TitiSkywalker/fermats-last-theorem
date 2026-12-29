@@ -1,12 +1,18 @@
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Trace.Basic
-import Mathlib.Topology.Algebra.RestrictedProduct.Basic
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import Mathlib.Topology.DenseEmbedding
+module
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.Topology.DenseEmbedding
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -105,7 +111,7 @@ theorem valBox_mem_nhds_zero {N : ℕ} (hN : N ≠ 0) :
     have h2 : (fun x : v.adicCompletionIntegers F => (x : v.adicCompletion F)) ⁻¹'
         {z | Valued.v z < Valued.v (algebraMap (𝓞 F) (v.adicCompletion F) (N : 𝓞 F))} ∈
         𝓝 (0 : v.adicCompletionIntegers F) :=
-      continuous_subtype_val.continuousAt.preimage_mem_nhds (by simpa using h1)
+      continuous_subtype_val.continuousAt.preimage_mem_nhds (h1)
     exact h2
   refine mem_of_superset (set_pi_mem_nhds hSfin fun v _ => hB v) fun z hz v => ?_
   by_cases hv : v ∈ S
@@ -224,7 +230,7 @@ theorem diag_injective : Function.Injective (diag K) := by
     have h := congrFun hab v
     simp only [diag_apply] at h
     have := congrArg (fun x : v.adicCompletionIntegers K => (x : v.adicCompletion K)) h
-    simpa [coe_algebraMap_adicCompletionIntegers] using this)
+    simpa using this)
 
 theorem diag_mem_valBox_of_dvd {N : ℕ} {a : 𝓞 K} (h : (N : 𝓞 K) ∣ a) : diag K a ∈ valBox K N := by
   obtain ⟨c, rfl⟩ := h
@@ -309,7 +315,7 @@ private theorem continuous_f₀ : Continuous (f₀ F) := by
   intro U hU
   obtain ⟨N, hN, hsub⟩ := exists_valBox_subset hU
   have hV : (Subtype.val ⁻¹' valBox F N : Set (S F)) ∈ 𝓝 (0 : S F) :=
-    continuous_subtype_val.continuousAt.preimage_mem_nhds (by simpa using valBox_mem_nhds_zero (F := F) hN)
+    continuous_subtype_val.continuousAt.preimage_mem_nhds (valBox_mem_nhds_zero (F := F) hN)
   refine Filter.mem_map.mpr (Filter.mem_of_superset hV fun s hs => hsub ?_)
   obtain ⟨a, rfl⟩ := (eS F).surjective s
   show f₀ F (eS F a) ∈ valBox ℚ N

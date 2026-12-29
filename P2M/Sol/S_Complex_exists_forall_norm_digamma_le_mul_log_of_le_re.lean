@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_hasSum_one_div_add_one_sub_one_div_add_eq_digamma_add_eulerMascheroniConstant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_exists_forall_norm_digamma_le_mul_log_of_le_re
 
 set_option autoImplicit false
@@ -18,7 +23,7 @@ theorem le_norm_natCast_add (s : ℂ) (k : ℕ) : (k : ℝ) + s.re ≤ ‖(k : �
 
 theorem le_norm_natCast_add_one (k : ℕ) : (k : ℝ) + 1 ≤ ‖(k : ℂ) + 1‖ := by
   have := le_norm_natCast_add 1 k
-  simpa using this
+  exact this
 
 theorem norm_term_le_head {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {s : ℂ} (hs : δ ≤ s.re) (k : ℕ) :
     ‖term s k‖ ≤ (1 + δ⁻¹) / ((k : ℝ) + 1) := by
@@ -35,7 +40,7 @@ theorem norm_term_le_head {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {s : ℂ} 
     calc 1 / ‖(k : ℂ) + s‖ ≤ 1 / ((k : ℝ) + δ) := one_div_le_one_div_of_le hkδ hns
       _ ≤ δ⁻¹ / ((k : ℝ) + 1) := by
         rw [div_le_div_iff₀ hkδ hk, inv_mul_eq_div, le_div_iff₀ hδ]
-        nlinarith [mul_le_of_le_one_right hk0 hδ1]
+        linarith [mul_le_of_le_one_right hk0 hδ1]
   calc ‖term s k‖ ≤ ‖(1 : ℂ) / ((k : ℂ) + 1)‖ + ‖(1 : ℂ) / ((k : ℂ) + s)‖ := norm_sub_le _ _
     _ ≤ 1 / ((k : ℝ) + 1) + δ⁻¹ / ((k : ℝ) + 1) := add_le_add h1 h2
     _ = (1 + δ⁻¹) / ((k : ℝ) + 1) := by ring

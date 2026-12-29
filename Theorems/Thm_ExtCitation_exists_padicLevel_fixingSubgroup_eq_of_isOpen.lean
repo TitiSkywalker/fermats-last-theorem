@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import P2M.Util
-import P2M.Sol.S_ExtCitation_exists_padicLevel_fixingSubgroup_eq_of_isOpen
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_exists_padicLevel_fixingSubgroup_eq_of_isOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

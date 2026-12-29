@@ -1,17 +1,22 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_jacquetVector3_iota_upperUnit_eq_integral_godementInner3_mulShift
 
 set_option autoImplicit false
@@ -180,7 +185,7 @@ theorem inner_matrix (a₁ a₂ : ℝ) (w : Fin 2 → ℝ) :
         Matrix.of ![fun b => (1 : Matrix (Fin 3) (Fin 3) ℝ) 0 b + w 0 * (1 : Matrix (Fin 3) (Fin 3) ℝ) 2 b,
                     fun b => (1 : Matrix (Fin 3) (Fin 3) ℝ) 1 b + w 1 * (1 : Matrix (Fin 3) (Fin 3) ℝ) 2 b] := by
   ext i b
-  fin_cases i <;> fin_cases b <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  fin_cases i <;> fin_cases b <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem inner_eq (ψ : AddChar (InfiniteAdeleRing ℚ) ℂ) (S : Matrix (Fin 2) (Fin 3) ℝ → ℂ)
     (E : Matrix (Fin 2) (Fin 2) ℝ) (a₁ a₂ : ℝ) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) :
@@ -235,7 +240,7 @@ theorem solution
   rw [jacquetVector3_eq]
   simp only [jacquetIntegrand3, realMat_iota_archRealGLAt, hqmat, embedMat2_diag_det, inner_eq ψ S _ a₁ a₂ ha₁ ha₂]
   set Qm : Matrix (Fin 2) (Fin 2) ℝ := !![a₁, 0; 0, a₂] with hQm
-  have hQdet : Qm.det = a₁ * a₂ := by simp [hQm, Matrix.det_fin_two_of]
+  have hQdet : Qm.det = a₁ * a₂ := by simp [hQm]
   have hQ : Qm.det ≠ 0 := by rw [hQdet]; exact mul_ne_zero ha₁ ha₂
   have hQu : IsUnit Qm.det := isUnit_iff_ne_zero.mpr hQ
   set f : (Fin 2 → Fin 2 → ℝ) → ℂ := fun e =>

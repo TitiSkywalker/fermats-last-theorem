@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_exists_isQuadraticDatum_of_sq_lt_four_mul_of_not_isSquare_padic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_exists_isQuadraticDatum_of_sq_lt_four_mul_of_not_isSquare_padic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_algHom_matrix_injective_apply_eq_of_isDefiniteRamifiedExactlyAt_of_forall_isUnit_of_pos
 
 set_option autoImplicit false
@@ -131,7 +136,7 @@ theorem exists_sq_eq_algebraMap_of_neg {c d : ℚ} (q : ℕ) [Fact q.Prime]
   set n₀ : ℤ := -(t.num * t.den) with hn₀
   have hn₀pos : 0 < n₀ := by
     rw [hn₀, neg_pos]; exact mul_neg_of_neg_of_pos hnum hden
-  have hneg : (0 : ℤ) ^ 2 < 4 * n₀ := by nlinarith
+  have hneg : (0 : ℤ) ^ 2 < 4 * n₀ := by linarith
 
   have hcast : ((((0 : ℤ) ^ 2 - 4 * n₀ : ℤ)) : ℚ_[q]) = ((4 * t.num * t.den : ℚ) : ℚ_[q]) := by
     rw [hn₀]; push_cast; ring
@@ -206,7 +211,7 @@ theorem cmat_mul_dmat (s : ℚ) (y : H) :
     cmat s * dmat y = -(dmat y * cmat s) := by
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [cmat, dmat, Matrix.mul_apply, Fin.sum_univ_two, QuaternionAlgebra.coe_commutes]
+    simp [cmat, dmat, Matrix.mul_apply, QuaternionAlgebra.coe_commutes]
 
 def emat (a' : ℚ) (y : H) : Matrix (Fin 2) (Fin 2) H := !![0, -y; a'⁻¹ • y, 0]
 
@@ -237,7 +242,7 @@ theorem cmat_mul_emat (a' : ℚ) (ha' : a' ≠ 0) (y : ℍ[ℚ, c, d]) :
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp [cmat, dmat, emat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.algebraMap_matrix_apply,
-      Algebra.algebraMap_eq_smul_one, smul_smul, mul_inv_cancel₀ ha', inv_mul_cancel₀ ha']
+      Algebra.algebraMap_eq_smul_one, smul_smul, inv_mul_cancel₀ ha']
 
 theorem dmat_eq (y : ℍ[ℚ, c, d]) : dmat y = !![y, 0; 0, -y] := rfl
 theorem cmat_eq (s : ℚ) : cmat (c := c) (d := d) s = !![0, algebraMap ℚ ℍ[ℚ, c, d] s; 1, 0] := rfl

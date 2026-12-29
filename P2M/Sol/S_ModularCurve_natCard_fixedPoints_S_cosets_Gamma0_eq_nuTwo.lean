@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_fixedPoints_S_cosets_Gamma0_eq_nuTwo
 
 namespace W7SF
@@ -24,14 +30,14 @@ theorem V_zero : V 0 = S := by decide
 
 theorem inv_mul_lower (g h : SL(2, ℤ)) :
     (g⁻¹ * h) 1 0 = g 0 0 * h 1 0 - g 1 0 * h 0 0 := by
-  simp [coe_mul, coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [coe_mul, coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply]
   ring
 
 theorem V_mul_00 (s : ℤ) (g : SL(2, ℤ)) : (V s * g) 0 0 = -g 1 0 := by
-  simp [coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [coe_mul, Matrix.mul_apply]
 
 theorem V_mul_10 (s : ℤ) (g : SL(2, ℤ)) : (V s * g) 1 0 = g 0 0 + s * g 1 0 := by
-  simp [coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 variable (N : ℕ)
 
@@ -100,7 +106,7 @@ theorem toFixed_surjective (s : ℤ) : Function.Surjective (toFixed N s) := by
     · apply Subtype.ext
       simp only [toFixed]
       rw [mk_eq_mk_iff]
-      simp only [gl_00, gl_10, cast_val, Int.cast_one, one_mul]
+      simp only [gl_00, gl_10, cast_val, Int.cast_one]
       linear_combination a * hcw
 
 theorem card_fixed_eq (s : ℤ) : Nat.card (Fixed N s) = Nat.card (Roots N s) :=

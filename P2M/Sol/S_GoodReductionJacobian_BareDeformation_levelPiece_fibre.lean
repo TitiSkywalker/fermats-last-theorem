@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_BareDeformation_levelPiece_fibre
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem exists_comp_eq_of_isNilpotent_ker {B B₀ k : Type} [CommRing B] [CommRi
     obtain ⟨n, hn⟩ := hker
     have hxn : x ^ n ∈ (RingHom.ker π) ^ n := Ideal.pow_mem_pow hx n
     rw [hn] at hxn
-    have hx0 : x ^ n = 0 := by simpa using hxn
+    have hx0 : x ^ n = 0 := hxn
     have : IsNilpotent (sk x) := ⟨n, by rw [← map_pow, hx0, map_zero]⟩
     exact this.eq_zero
   refine ⟨(Ideal.Quotient.lift (RingHom.ker π) sk hle).comp

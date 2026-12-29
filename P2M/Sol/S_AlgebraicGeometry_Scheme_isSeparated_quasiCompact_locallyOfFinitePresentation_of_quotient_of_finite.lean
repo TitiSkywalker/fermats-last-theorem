@@ -1,9 +1,14 @@
-import Mathlib
+module
+public import Mathlib
 
-import Theorems.Thm_AlgebraicGeometry_Scheme_isSeparated_and_quasiCompact_of_isIntegralHom_of_surjective
-import Theorems.Thm_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_Scheme_isSeparated_and_quasiCompact_of_isIntegralHom_of_surjective
+public import Theorems.Thm_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_isFinite_of_flat_of_surjective
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_isSeparated_quasiCompact_locallyOfFinitePresentation_of_quotient_of_finite
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem solution
     intro s z
     induction s using Finset.induction_on with
     | empty => simp
-    | insert a s ha ih => simp [Finset.inf_insert, TopologicalSpace.Opens.mem_inf, ih]
+    | insert a s ha ih => simp [Finset.inf_insert, ih]
 
   have hpre : ∀ (γ : Γ) (s : Finset Γ), (ρ γ).hom ⁻¹ᵁ (s.inf f) = (s.image fun γ' => γ' * γ).inf f := by
     intro γ s

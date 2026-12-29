@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringLink
-import Theorems.Thm_ModularCurve_MultCovering_exists_linkBudget
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringLink
+public import Theorems.Thm_ModularCurve_MultCovering_exists_linkBudget
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_MultCovering_linkBudget_spec
 set_option autoImplicit false
 

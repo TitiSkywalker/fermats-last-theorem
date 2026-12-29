@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_StructureConstants_assoc_and_unit_and_comm_intCast_of_linearIndependent
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_StructureConstants_assoc_and_unit_and_comm_intCast_of_linearIndependent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem StructureConstants.assoc_and_unit_and_comm_intCast_of_linearIndependent
     {A : Type} [Ring A] {K : ℕ} (u : Fin K → A) (hu : LinearIndependent ℤ u)

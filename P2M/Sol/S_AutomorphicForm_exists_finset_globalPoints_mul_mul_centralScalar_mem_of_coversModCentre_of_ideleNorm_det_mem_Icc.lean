@@ -1,10 +1,13 @@
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Definitions.Def_NumberField_TateGlobalZeta
-import Mathlib
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Definitions.Def_AutomorphicForm_SiegelCovering
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_globalPoints_mul_mul_centralScalar_mem_of_coversModCentre_of_ideleNorm_det_mem_Icc
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 
@@ -189,7 +192,7 @@ theorem isOpen_goodAdele (δ : ℝ) : IsOpen (goodAdele (F := F) δ) := by
     (isOpen_integralFiniteAdeles (𝓞 F) F).preimage continuous_snd
   have h2 : IsOpen {a : 𝔸 | ∀ w : InfinitePlace F, ‖a.1 w‖ < δ} := by
     have : {a : 𝔸 | ∀ w : InfinitePlace F, ‖a.1 w‖ < δ} = ⋂ w : InfinitePlace F, {a : 𝔸 | ‖a.1 w‖ < δ} := by
-      ext a; simp [Set.mem_iInter]
+      ext a; simp
     rw [this]
     exact isOpen_iInter_of_finite fun w =>
       isOpen_lt (continuous_norm.comp ((continuous_apply w).comp continuous_fst)) continuous_const

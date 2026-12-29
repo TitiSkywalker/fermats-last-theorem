@@ -1,7 +1,13 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import P2M.Util
-import P2M.Sol.S_CuspidalType_IsCuspidalOfType_exists_charpoly_eq_map_and_charpoly_ind_eq_X_sub_one_sq_mul_map
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import P2M.Util
+public import P2M.Sol.S_CuspidalType_IsCuspidalOfType_exists_charpoly_eq_map_and_charpoly_ind_eq_X_sub_one_sq_mul_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open Polynomial

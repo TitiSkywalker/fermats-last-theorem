@@ -1,14 +1,16 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_foldr_archDeriv_comm_of_ne_place
-import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_foldr_archDeriv_comm_of_ne_place
+public import Theorems.Thm_AutomorphicForm_isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_archCasimirAtComplex_and_archCasimirBarAtComplex_foldr_archDeriv_eq_foldr_archDeriv
 
 set_option autoImplicit false
@@ -104,7 +106,7 @@ variable (A : ArchDir → (AdelicGL2 (𝓞 K) K → ℂ) → (AdelicGL2 (𝓞 K)
 theorem casA_lin3 (ψ : AdelicGL2 (𝓞 K) K → ℂ) :
     CasA A ψ = (-(1 / 4 : ℂ)) • A .H (A .H ψ) + (1 / 2 : ℂ) • A .H ψ + (-1 : ℂ) • A .E (A .Fm ψ) := by
   funext g
-  simp only [CasA, Pi.add_apply, Pi.neg_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [CasA, Pi.add_apply, Pi.neg_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem A_sub'
@@ -165,7 +167,7 @@ theorem gcomm_H {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : S ψ) :
     A_cas A hAadd hAs hSs hSadd .H ((hSA .H sH)) sH ((hSA .E sF))
   rw [hD, casA_lin3 A, k1, k3]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem gcomm_E {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : S ψ) :
@@ -192,7 +194,7 @@ theorem gcomm_E {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : S ψ) :
     A_cas A hAadd hAs hSs hSadd .E ((hSA .H sH)) sH ((hSA .E sF))
   rw [hD, casA_lin3 A, e2, e3, e1, e5]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem gcomm_Fm {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : S ψ) :
@@ -216,7 +218,7 @@ theorem gcomm_Fm {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : S ψ) :
     A_cas A hAadd hAs hSs hSadd .Fm ((hSA .H sH)) sH ((hSA .E sF))
   rw [hD, casA_lin3 A, f2, f3, f4, f1]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem gcomm (x : ArchDir) {ψ : AdelicGL2 (𝓞 K) K → ℂ} (hψ : S ψ) :
@@ -246,14 +248,14 @@ theorem casA_add {u v : AdelicGL2 (𝓞 K) K → ℂ} (hu : S u) (hv : S v) :
     CasA A (u + v) = CasA A u + CasA A v := by
   rw [casA_lin3, casA_lin3, casA_lin3, hAadd hu hv, hAadd (hSA _ hu) (hSA _ hv), hAadd hu hv, hAadd (hSA _ hu) (hSA _ hv)]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 omit hAadd hSs hSadd hSA hrel in
 theorem casA_smul (c : ℂ) (u : AdelicGL2 (𝓞 K) K → ℂ) : CasA A (c • u) = c • CasA A u := by
   rw [casA_lin3, casA_lin3, hAs, hAs, hAs, hAs]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 end Generic
@@ -290,41 +292,41 @@ theorem del_eq_lin2 (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelAt hw e v = (1 / 2 : ℂ) • archDerivAtComplex hw e.toComplex v +
       (-(Complex.I / 2)) • archDerivAtComplex hw e.toComplexI v := by
   funext g
-  simp only [archDelAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archDelAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem delbar_eq_lin2 (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelBarAt hw e v = (1 / 2 : ℂ) • archDerivAtComplex hw e.toComplex v +
       (Complex.I / 2) • archDerivAtComplex hw e.toComplexI v := by
   funext g
-  simp only [archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archDelBarAt, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
 theorem del_add {u v : AdelicGL2 (𝓞 K) K → ℂ} (hu : IsArchSmoothAtComplex hw u) (hv : IsArchSmoothAtComplex hw v)
     (x : ArchDir) : archDelAt hw x (u + v) = archDelAt hw x u + archDelAt hw x v := by
   simp only [del_eq_lin2, archDerivAtComplex_add hu hv]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem del_smul (x : ArchDir) (c : ℂ) (u : AdelicGL2 (𝓞 K) K → ℂ) : archDelAt hw x (c • u) = c • archDelAt hw x u := by
   simp only [del_eq_lin2, AutomorphicForm.archDerivAtComplex_smul]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem delbar_add {u v : AdelicGL2 (𝓞 K) K → ℂ} (hu : IsArchSmoothAtComplex hw u) (hv : IsArchSmoothAtComplex hw v)
     (x : ArchDir) : archDelBarAt hw x (u + v) = archDelBarAt hw x u + archDelBarAt hw x v := by
   simp only [delbar_eq_lin2, archDerivAtComplex_add hu hv]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem delbar_smul (x : ArchDir) (c : ℂ) (u : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelBarAt hw x (c • u) = c • archDelBarAt hw x u := by
   simp only [delbar_eq_lin2, AutomorphicForm.archDerivAtComplex_smul]
   funext g
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.smul_apply]
   ring
 
 theorem D_del {u : AdelicGL2 (𝓞 K) K → ℂ} (hu : IsArchSmoothAtComplex hw u) (X : ArchDirComplex) (e : ArchDir) :
@@ -374,21 +376,21 @@ theorem reorder {u : AdelicGL2 (𝓞 K) K → ℂ} (hu : IsArchSmoothAtComplex h
     (AutomorphicForm.isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm K w hw).2.2.2 u hu
   refine ⟨fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_,
     fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_, fun g => ?_⟩
-  · have h := congrFun t1 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t2 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t3 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t4 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t5 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t6 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t7 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t8 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t9 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t10 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t11 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t12 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t13 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t14 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
-  · have h := congrFun t15 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t1 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t2 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t3 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t4 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t5 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t6 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t7 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t8 g; simp only [Pi.sub_apply, Pi.neg_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t9 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t10 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t11 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t12 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t13 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
+  · have h := congrFun t14 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul] at h; linear_combination -h
+  · have h := congrFun t15 g; simp only [Pi.sub_apply, Pi.smul_apply, Pi.neg_apply, Pi.zero_apply] at h; linear_combination -h
 
 theorem del_rel (u : AdelicGL2 (𝓞 K) K → ℂ) (hu : IsArchSmoothAtComplex hw u) :
     (archDelAt hw .H (archDelAt hw .E u) - archDelAt hw .E (archDelAt hw .H u) = (2 : ℂ) • archDelAt hw .E u) ∧
@@ -399,7 +401,7 @@ theorem del_rel (u : AdelicGL2 (𝓞 K) K → ℂ) (hu : IsArchSmoothAtComplex h
   · rw [del_eq_lin2 hw _ (archDelAt hw _ u), del_eq_lin2 hw _ (archDelAt hw _ u), D_del hw hu, D_del hw hu, D_del hw hu, D_del hw hu]
     funext g
     simp only [ArchDir.toComplex, ArchDir.toComplexI, del_eq_lin2, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.neg_apply,
-      smul_eq_mul, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
+      r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
     ring_nf
     try simp only [Complex.I_sq]
     try ring
@@ -414,7 +416,7 @@ theorem delbar_rel (u : AdelicGL2 (𝓞 K) K → ℂ) (hu : IsArchSmoothAtComple
       D_delbar hw hu, D_delbar hw hu]
     funext g
     simp only [ArchDir.toComplex, ArchDir.toComplexI, delbar_eq_lin2, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.neg_apply,
-      smul_eq_mul, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
+      r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
     ring_nf
     try simp only [Complex.I_sq]
     try ring
@@ -427,7 +429,7 @@ theorem cross_rel {u : AdelicGL2 (𝓞 K) K → ℂ} (hu : IsArchSmoothAtComplex
   funext g
   cases x <;> cases y <;>
   · simp only [ArchDir.toComplex, ArchDir.toComplexI, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.neg_apply,
-      smul_eq_mul, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
+      r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15]
     ring_nf
     try simp only [Complex.I_sq]
     try ring
@@ -437,12 +439,12 @@ theorem casBarC_eq (u : AdelicGL2 (𝓞 K) K → ℂ) : archCasimirBarAtComplex 
 
 theorem D_toComplex_eq (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDerivAtComplex hw e.toComplex v = archDelAt hw e v + archDelBarAt hw e v := by
-  funext g; simp only [archDelAt, archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]; ring
+  funext g; simp only [archDelAt, archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]; ring
 
 theorem D_toComplexI_eq (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDerivAtComplex hw e.toComplexI v = Complex.I • archDelAt hw e v + (-Complex.I) • archDelBarAt hw e v := by
   funext g
-  simp only [archDelAt, archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [archDelAt, archDelBarAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring_nf
   simp only [Complex.I_sq]
   ring

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_exists_basis_toMatrix_mem_subfield_of_trace_det_mem_of_hasEigenvalue
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem A_mul_apply (b : Basis (Fin 2) Ω V) (g h : G) (i j : Fin 2) :
 
 theorem apply_basis (b : Basis (Fin 2) Ω V) (g : G) (j : Fin 2) :
     ρ g (b j) = A ρ b g 0 j • b 0 + A ρ b g 1 j • b 1 := by
-  simp only [A, LinearMap.toMatrix_apply, LinearEquiv.coe_coe]
+  simp only [A, LinearMap.toMatrix_apply]
   have := b.sum_repr (ρ g (b j))
   rw [Fin.sum_univ_two] at this
   exact this.symm
@@ -144,7 +150,7 @@ theorem main (F : Subfield Ω) (ρ : G →* (V ≃ₗ[Ω] V)) (hV : finrank Ω V
       have h' : u₀ = 0 := by simpa using h
       exact hu₀ (by rw [h']; exact zero_mem _)
     · intro c hc'
-      have hc : c • u₀ = v := by simpa using hc'
+      have hc : c • u₀ = v := hc'
       have hc0 : c ≠ 0 := by rintro rfl; rw [zero_smul] at hc; exact hv0 hc.symm
       exact hu₀ (Submodule.mem_span_singleton.mpr
         ⟨c⁻¹, by rw [← hc, smul_smul, inv_mul_cancel₀ hc0, one_smul]⟩)

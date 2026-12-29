@@ -1,23 +1,15 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_DefectLines
-import Definitions.Def_NumberTheory_DivisorConvolution
-import Definitions.Def_TateCurve_KeystoneVocab
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
 
-import Theorems.Thm_TateCurve_ks17_A_exports
-import Theorems.Thm_TateCurve_ks17_B_exports
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import Theorems.Thm_TateCurve_pointX_zpow_mul
-import Theorems.Thm_TateCurve_defectCoeff_one
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Theorems.Thm_TateCurve_pointY_q_mul
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
-import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
-import P2M.Util
+public import Theorems.Thm_TateCurve_ks17_A_exports
+public import Theorems.Thm_TateCurve_ks17_B_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_ks17_C1_exports
 
 open scoped NNReal
@@ -549,7 +541,7 @@ theorem master_of_hasSum_qshift_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) 
     have hqw_lt1 : ‖q * w‖ < 1 := by rw [hqw_norm]; exact hqw
     have hqw_gt : ‖q‖ < ‖q * w‖ := by
       rw [hqw_norm]
-      nlinarith [mul_pos hqpos (sub_pos.mpr hw)]
+      linarith [mul_pos hqpos (sub_pos.mpr hw)]
     have hq_qw : ‖q‖ * ‖q * w‖ < 1 := by
       rw [hqw_norm]
       have h := mul_lt_mul_of_pos_left hqw hqpos
@@ -1419,7 +1411,7 @@ theorem master_of_hasSum_qshift_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B) (c :
     have hqw_lt1 : ‖q * w‖ < 1 := by rw [hqw_norm]; exact hqw
     have hqw_gt : ‖q‖ < ‖q * w‖ := by
       rw [hqw_norm]
-      nlinarith [mul_pos hqpos (sub_pos.mpr hw)]
+      linarith [mul_pos hqpos (sub_pos.mpr hw)]
     have hq_qw : ‖q‖ * ‖q * w‖ < 1 := by
       rw [hqw_norm]
       have h := mul_lt_mul_of_pos_left hqw hqpos
@@ -1857,7 +1849,7 @@ theorem Gz_one_mul_telescope_eq_sum (w : K) (hw0 : w ≠ 0) (d : ℕ) :
       have htent := Gz_one_mul_tent_eq_sum w hw0 (m + 1)
       rcases Nat.eq_zero_or_pos m with rfl | hm
       ·
-        simp only [Nat.zero_div, Finset.range_zero, Finset.sum_empty, mul_zero, zero_add]
+        simp only [Nat.zero_div, Finset.range_zero, Finset.sum_empty, mul_zero]
         rw [show Finset.Ico 1 2 = {1} by decide, Finset.sum_singleton, tent_one hw0, mul_one]
         push_cast
         ring

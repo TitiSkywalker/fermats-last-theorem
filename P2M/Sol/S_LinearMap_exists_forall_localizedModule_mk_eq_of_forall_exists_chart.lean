@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalizedModule_existsUnique_forall_comp_eq_of_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalizedModule_existsUnique_forall_comp_eq_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_exists_forall_localizedModule_mk_eq_of_forall_exists_chart
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_exists_ternary_isotropic_of_forall_adicCompletion_of_pos
 
 open IsDedekindDomain NumberField
@@ -71,7 +77,7 @@ theorem ternIso_map {K Φ : Type*} [Field K] [FunLike Φ F K] [RingHomClass Φ F
   · rintro ⟨hz, hx, hy⟩
     exact hnt ⟨hφ (by rw [hz, map_zero]), hφ (by rw [hx, map_zero]), hφ (by rw [hy, map_zero])⟩
   · have := congrArg φ heq
-    simpa [map_sub, map_mul, map_pow, map_zero] using this
+    simpa [map_sub, map_mul, map_zero] using this
 
 end FieldGeneric
 
@@ -389,7 +395,7 @@ theorem int_sq_mul_squarefree {n : ℤ} (hn : n ≠ 0) :
   have hm0 : m ≠ 0 := fun h ↦ hn (by rw [← hmul, h, zero_mul])
   have habs : m.natAbs * u₀ ^ 2 = n.natAbs := by
     have h := congrArg Int.natAbs hmul
-    simpa [Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast] using h
+    simpa [Int.natAbs_mul, Int.natAbs_natCast] using h
   have hu2 : 0 < u₀ ^ 2 := by positivity
   have hmabs : m.natAbs = m₀ :=
     Nat.eq_of_mul_eq_mul_right hu2 (habs.trans (by linarith [heq]))
@@ -460,7 +466,7 @@ theorem legendre_descent :
       rintro ⟨haneg, hb₂neg⟩
       have hbpos : 0 < b := (lt_or_gt_of_ne hb).resolve_left (fun h ↦ hsgn ⟨haneg, h⟩)
       have hb₁pos : 0 < b₁ := by
-        have hprod : 0 < b * b₁ := by rw [hbb₁]; nlinarith [sq_nonneg t]
+        have hprod : 0 < b * b₁ := by rw [hbb₁]; linarith [sq_nonneg t]
         exact (mul_pos_iff_of_pos_left hbpos).mp hprod
       exact absurd (hb₂pos hb₁pos) (not_lt_of_gt hb₂neg)
 

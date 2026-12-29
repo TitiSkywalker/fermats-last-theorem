@@ -1,6 +1,12 @@
-import Definitions.Def_NumberField_AdelicTraceFin
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
+module
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_exists_ne_zero_forall_eq_stdAddChar_mul_of_isGlobalAddChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open NumberField
 

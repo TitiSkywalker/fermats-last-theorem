@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Projective_nonempty_linearEquiv_of_baseChange_quotient_of_squareZero
 
 universe u
@@ -20,7 +26,7 @@ theorem solution
   have hIjac : I ≤ (⊥ : Ideal R).jacobson := by
     rw [Ideal.jacobson_bot]
     refine le_trans (fun a ha => ?_) (nilradical_le_jacobson R)
-    exact ⟨2, by have := Ideal.pow_mem_pow ha 2; rw [hI] at this; simpa using this⟩
+    exact ⟨2, by have := Ideal.pow_mem_pow ha 2; rw [hI] at this; exact this⟩
 
   have hB : ∀ {P : Type u} [AddCommGroup P] [Module R P] (p : P),
       (1 : R⧸I) ⊗ₜ[R] p = 0 → p ∈ I • (⊤ : Submodule R P) := by
@@ -52,15 +58,15 @@ theorem solution
     Module.projective_lifting_property q₁ ((e.symm.toLinearMap.restrictScalars R).comp q₂) hqsurj
   have hff' : ∀ p, q₁ (f' (f p)) = q₁ p := fun p => by
     have h1 : q₂ (f p) = e (q₁ p) := by
-      have := congrFun (congrArg DFunLike.coe hf) p; simpa [q₁, q₂] using this
+      have := congrFun (congrArg DFunLike.coe hf) p; simpa [q₂] using this
     have h2 : q₁ (f' (f p)) = e.symm (q₂ (f p)) := by
-      have := congrFun (congrArg DFunLike.coe hf') (f p); simpa [q₁, q₂] using this
+      have := congrFun (congrArg DFunLike.coe hf') (f p); simpa [q₁] using this
     rw [h2, h1, LinearEquiv.symm_apply_apply]
   have hf'f : ∀ p, q₂ (f (f' p)) = q₂ p := fun p => by
     have h1 : q₁ (f' p) = e.symm (q₂ p) := by
-      have := congrFun (congrArg DFunLike.coe hf') p; simpa [q₁, q₂] using this
+      have := congrFun (congrArg DFunLike.coe hf') p; simpa [q₁] using this
     have h2 : q₂ (f (f' p)) = e (q₁ (f' p)) := by
-      have := congrFun (congrArg DFunLike.coe hf) (f' p); simpa [q₁, q₂] using this
+      have := congrFun (congrArg DFunLike.coe hf) (f' p); simpa [q₂] using this
     rw [h2, h1, LinearEquiv.apply_symm_apply]
   have hA : ∀ {P : Type u} [AddCommGroup P] [Module R P] [Module.Finite R P]
       (N : Submodule R P), N ⊔ I • ⊤ = ⊤ → N = ⊤ := by

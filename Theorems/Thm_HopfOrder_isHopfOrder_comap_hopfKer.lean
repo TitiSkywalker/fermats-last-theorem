@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import P2M.Util
-import P2M.Sol.S_HopfOrder_isHopfOrder_comap_hopfKer
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import P2M.Util
+public import P2M.Sol.S_HopfOrder_isHopfOrder_comap_hopfKer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 theorem HopfOrder.isHopfOrder_comap_hopfKer

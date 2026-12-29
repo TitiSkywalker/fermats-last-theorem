@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_integral_mul_eq_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
 
 set_option autoImplicit false
@@ -195,7 +199,7 @@ theorem toRes_surjective {A : ValuationSubring ℚbar} {p : ℕ} (hp : p.Prime) 
   obtain ⟨x, s, hs, hax⟩ :=
     ValuationSubring.exists_integral_mul_eq_of_liesOverPrime A hp hA (a : ℚbar) a.2
 
-  have haxA : a * incl A s = incl A x := Subtype.ext (by simpa using hax)
+  have haxA : a * incl A s = incl A x := Subtype.ext (hax)
   have hsunit : incl A s ∉ maximalIdeal A := by
     rw [← ValuationSubring.coe_mem_nonunits_iff, coe_incl]
     exact hs

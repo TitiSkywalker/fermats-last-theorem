@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Representation_exists_conj_eq_of_charpoly_eq_of_finite_range
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Representation_exists_conj_eq_of_charpoly_eq_of_finite_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] BrauerNesbitt.actionEndoHom_apply BrauerNesbitt.actionTrace_apply BrauerNesbitt.actionEndo_apply
 
 set_option autoImplicit false

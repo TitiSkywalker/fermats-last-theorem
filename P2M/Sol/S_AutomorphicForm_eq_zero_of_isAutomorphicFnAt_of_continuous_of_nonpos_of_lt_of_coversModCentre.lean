@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_zero_of_isAutomorphicFnAt_of_continuous_of_nonpos_of_lt_of_coversModCentre
 
 set_option autoImplicit false
@@ -112,8 +118,8 @@ private theorem coe_mapGL_lowerUnip {w : InfinitePlace K} (n : ℤ) :
     ((Matrix.SpecialLinearGroup.mapGL w.Completion (lowerUnip n) : GL (Fin 2) w.Completion) :
         Matrix (Fin 2) (Fin 2) w.Completion) = !![1, 0; (n : w.Completion), 1] := by
   ext i j
-  simp only [Matrix.SpecialLinearGroup.mapGL, lowerUnip]
-  fin_cases i <;> fin_cases j <;> simp [eq_intCast]
+  simp only [lowerUnip]
+  fin_cases i <;> fin_cases j <;> simp
 
 omit [NumberField K] in
 private theorem lowerUnip_mul_apply_zero {w : InfinitePlace K} (n : ℤ) (s : GL (Fin 2) w.Completion)
@@ -216,7 +222,7 @@ private theorem xWindowSq_lowerUnip_mul_le {w : InfinitePlace K} (s : GL (Fin 2)
     push Not at hneg
     have hnt : 0 ≤ (n : ℝ) * τ := mul_nonneg (Nat.cast_nonneg n) hτ.le
     have hprod : 0 ≤ (β - (n : ℝ) * τ) * |u| := mul_nonneg (by linarith) (abs_nonneg u)
-    nlinarith [hprod, hn, hβ, hnt]
+    linarith [hprod, hn, hβ, hnt]
   have hrow : ((n : ℝ) * τ - β) ^ 2 ≤ rowNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion) :=
     (pow_le_pow_left₀ hnτ hbot 2).trans (sq_le_rowNormSq _ j)
   have hrowpos : 0 < rowNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion) := rowNormSq_pos A
@@ -225,7 +231,7 @@ private theorem xWindowSq_lowerUnip_mul_le {w : InfinitePlace K} (s : GL (Fin 2)
       pow_le_pow_left₀ (by linarith) hn 2
     have h2 : (((n : ℝ) * τ - β) * |u|) ^ 2 = u ^ 2 * ((n : ℝ) * τ - β) ^ 2 := by
       rw [mul_pow, sq_abs]; ring
-    nlinarith [h1, h2, sq_nonneg β]
+    linarith [h1, h2, sq_nonneg β]
   calc xWindowSq A
       ≤ topNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion)
           / rowNormSq (A : Matrix (Fin 2) (Fin 2) w.Completion) := xWindowSq_le_div A
@@ -458,7 +464,7 @@ private theorem finite_roots_quadratic {X₀ X₁ X₂ : ℂ} (h : X₁ ≠ 0 �
     + Polynomial.C X₂ * Polynomial.X ^ 2 with hp
   have hp0 : p ≠ 0 := by
     intro h0
-    have h1 : p.coeff 1 = X₁ := by simp [hp, Polynomial.coeff_C]
+    have h1 : p.coeff 1 = X₁ := by simp [hp]
     have h2 : p.coeff 2 = X₂ := by simp [hp]
     rw [h0, Polynomial.coeff_zero] at h1 h2
     rcases h with h | h
@@ -606,7 +612,7 @@ private theorem aC_unipAdelic (w : InfinitePlace K) (t : w.Completion) :
     aC w (unipAdelic w t) = unipL t := by
   apply Units.ext
   ext i j
-  simp only [aC, archComponent_apply, glArch_apply, coe_unipL]
+  simp only [aC, archComponent_apply, glArch_apply]
   fin_cases i <;> fin_cases j <;> simp [unipAdelic, tAdele] <;> rfl
 
 private theorem aC_centralScalar_apply (w : InfinitePlace K) (z : (AdeleRing (𝓞 K) K)ˣ) (i j : Fin 2) :
@@ -833,7 +839,7 @@ private theorem no_function_of_ne_zero {c u d₁ d₂ : ℝ} {T : Finset (Automo
       congr 1
       have hh'' : γ l * h' = γ k * h := hh'
       have : γ l * h' * x₀⁻¹ = γ k * h * x₀⁻¹ := by rw [hh'']
-      simpa only [hγ, mul_assoc] using this
+      simpa only [mul_assoc] using this
     rw [aC_unipT_mul, aC_unipT_mul] at heq
     have hsep := abs_sub_mul_le_of_eq heq (jc w₀) (hτh' w₀) (hβh' w₀ 1 (jc w₀)) (hβh w₀ 1 (jc w₀))
     have hlk : (1 : ℝ) ≤ |((l : ℝ) - k)| := by

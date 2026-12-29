@@ -1,22 +1,26 @@
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
-import Mathlib.Analysis.SpecificLimits.Basic
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_NumberField_TateGlobalZeta
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_CarrierPins
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_zero_of_isInducedSection_of_isArchKFinite_of_forall_mem_span_range_of_principalLevel_bot
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -73,7 +77,7 @@ theorem lowerU_mul_dg (a : kˣ) (y : k) :
     lowerU y * dg a 1 = dg a 1 * lowerU ((a : k) * y) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, dg_val, lowerU_val, lowerU_val]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 def bU (M : GL (Fin 2) k) (h : (M : Matrix (Fin 2) (Fin 2) k) 1 1 ≠ 0) : GL (Fin 2) k :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero
@@ -120,7 +124,7 @@ theorem eq_bW_mul_weyl_mul_unipotent (M : GL (Fin 2) k) (h : (M : Matrix (Fin 2)
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, bW_val, gl2Weyl_val,
     unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two]
+    simp [Matrix.mul_apply, Matrix.det_fin_two]
   · field_simp
     ring
   · field_simp
@@ -353,7 +357,7 @@ theorem continuous_unipotentGL2_adele :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;>
-      simp [unipotentGL2] <;> first | exact continuous_const | exact continuous_id
+      simp <;> first | exact continuous_const | exact continuous_id
   · have h : ∀ x : AdeleRing (𝓞 F) F,
         (((unipotentGL2 x)⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) =
           !![1, -x; 0, 1] :=
@@ -522,10 +526,10 @@ theorem eq_one_of_mem_principalLevel_bot {u : AdelicGL2 (𝓞 F) F}
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
     rw [Units.val_one]
     fin_cases i <;> fin_cases j
-    · simpa using h00
-    · simpa using h01
-    · simpa using h10
-    · simpa using h11
+    · exact h00
+    · exact h01
+    · exact h10
+    · exact h11
   refine AutomorphicForm.eq_of_glArch_eq_of_glFin_eq ?_ ?_
   · rw [harch, map_one]
   · rw [hfin, map_one]
@@ -591,7 +595,7 @@ theorem eq_zero_of_finite (tysF : ArchTypeFamily F) (χ₁ χ₂ : (AdeleRing (�
   have hTφ : ∀ x, φ (x * d) = c * φ x := by
     intro x
     have := congrArg (fun u : W => (u : AdelicGL2 (𝓞 F) F → ℂ) x) hφev.apply_eq_smul
-    simp [T, LinearMap.restrict_apply] at this
+    simp [LinearMap.restrict_apply] at this
     exact this
   have hind : IsInducedSection (𝓞 F) F χ₁ χ₂ φ := hWind φ hφW
   have hcont : Continuous φ := hWcont φ hφW

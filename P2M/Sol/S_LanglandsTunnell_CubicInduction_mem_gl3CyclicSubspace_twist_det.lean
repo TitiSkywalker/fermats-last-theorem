@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ theorem translate_twistLin (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (h : Loca
     gl3AmbientRightTranslate (R := ℂ) h (twistLin χv W) =
       ((χv (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) • twistLin χv (gl3AmbientRightTranslate (R := ℂ) h W) := by
   funext x
-  simp only [gl3AmbientRightTranslate_apply, twistLin_apply, Pi.smul_apply, smul_eq_mul, coe_det_mul]
+  simp only [gl3AmbientRightTranslate_apply, twistLin_apply, Pi.smul_apply, coe_det_mul]
   ring
 
 theorem twistLin_translate (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (h : LocalGL3 v) (W : LocalGL3 v → ℂ) :

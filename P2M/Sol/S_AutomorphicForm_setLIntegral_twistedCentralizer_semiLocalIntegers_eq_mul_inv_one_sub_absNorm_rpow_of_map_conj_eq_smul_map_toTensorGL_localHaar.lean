@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LatticeTreeOrbital
-import Theorems.Thm_AutomorphicForm_setLIntegral_nnnorm_det_rpow_setOf_integral_eq_measure_localIntegralSet_mul
-import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LatticeTreeOrbital
+public import Theorems.Thm_AutomorphicForm_setLIntegral_nnnorm_det_rpow_setOf_integral_eq_measure_localIntegralSet_mul
+public import Theorems.Thm_Matrix_GeneralLinearGroup_isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setLIntegral_twistedCentralizer_semiLocalIntegers_eq_mul_inv_one_sub_absNorm_rpow_of_map_conj_eq_smul_map_toTensorGL_localHaar
 
 set_option autoImplicit false
@@ -526,7 +531,7 @@ theorem incl_mem_semiLocalIntegers {a : F} (ha : a ∈ 𝓸) : incl K L v a ∈ 
 
 theorem conj_smul_apply {R : Type*} [CommRing R] (P X Q : Matrix (Fin 2) (Fin 2) R) (e : R) (i j : Fin 2) :
     (P * (e • X) * Q) i j = e * (P * X * Q) i j := by
-  simp only [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_two]
+  simp only [Matrix.mul_apply, Matrix.smul_apply, Fin.sum_univ_two]
   ring
 
 variable (σ : L ≃ₐ[K] L)

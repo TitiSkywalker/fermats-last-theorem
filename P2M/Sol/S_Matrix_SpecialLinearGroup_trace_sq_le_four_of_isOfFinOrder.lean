@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_trace_sq_le_four_of_isOfFinOrder
 
 set_option autoImplicit false
@@ -50,8 +56,8 @@ theorem mul_self_eq (A : Matrix (Fin 2) (Fin 2) ℤ) (hdet : A.det = 1) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul,
-      Matrix.trace_fin_two, Matrix.one_apply, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
-    simp <;> nlinarith [hdet]
+      Matrix.trace_fin_two, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
+    simp <;> linarith [hdet]
 
 theorem trace_pow_eq_a (A : Matrix (Fin 2) (Fin 2) ℤ) (hdet : A.det = 1) :
     ∀ k : ℕ, (A ^ k).trace = a A.trace k := by

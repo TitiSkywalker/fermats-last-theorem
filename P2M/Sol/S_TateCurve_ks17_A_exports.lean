@@ -1,21 +1,20 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_DefectLines
-import Definitions.Def_NumberTheory_DivisorConvolution
-import Definitions.Def_TateCurve_KeystoneVocab
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
 
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_q_mul
-import Theorems.Thm_TateCurve_pointX_zpow_mul
-import Theorems.Thm_TateCurve_defectCoeff_one
-import Theorems.Thm_TateCurve_pointX_qExpansion
-import Theorems.Thm_TateCurve_pointY_qExpansion
-import Theorems.Thm_TateCurve_pointY_q_mul
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
-import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
-import P2M.Util
+public import Theorems.Thm_TateCurve_pointX_qExpansion
+public import Theorems.Thm_TateCurve_pointY_qExpansion
+public import Theorems.Thm_TateCurve_pointY_q_mul
+public import Theorems.Thm_TateCurve_pointY_inv
+public import Theorems.Thm_TateCurve_pointY_zpow_mul
+public import Theorems.Thm_TateCurve_exists_zpow_mul_mem_annulus
+public import Theorems.Thm_TateCurve_equation_pointX_pointY_of_defectCoeff_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_ks17_A_exports
 
 universe u_1
@@ -219,7 +218,7 @@ theorem pointX_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
   have hsum : Summable fun N => xCoeffFull u N * q ^ N :=
     (summable_norm_xSeries hq hqu hqu').of_norm
   rw [hsum.tsum_eq_zero_add]
-  simp only [xCoeffFull_zero, xCoeffFull_succ, pow_zero, mul_one]
+  simp only [xCoeffFull_succ, pow_zero, mul_one]
   exact pointX_qExpansion hq0 hq hu0 hu hqu hqu'
 
 theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
@@ -228,7 +227,7 @@ theorem pointY_eq_tsum (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
   have hsum : Summable fun N => yCoeffFull u N * q ^ N :=
     (summable_norm_ySeries hq hqu hqu').of_norm
   rw [hsum.tsum_eq_zero_add]
-  simp only [yCoeffFull_zero, yCoeffFull_succ, pow_zero, mul_one]
+  simp only [yCoeffFull_succ, pow_zero, mul_one]
   exact pointY_qExpansion hq0 hq hu0 hu hqu hqu'
 
 theorem a₄_eq_tsum (hq : ‖q‖₊ < 1) : a₄ q = ∑' N : ℕ, a₄Coeff (K := K) N * q ^ N := by
@@ -868,7 +867,7 @@ private lemma summable_of_shift_bound_ES {f : ℕ × ℕ → K} {C s ρ : ℝ}
   have hsupport : ∀ x ∉ Set.range shiftPair_ES, f x = 0 := by
     intro x hx
     refine hvanish x fun hle => hx (mem_range_shiftPair_ES hle)
-  have hcomp' : Summable (f ∘ shiftPair_ES) := by exact hcomp
+  have hcomp' : Summable (f ∘ shiftPair_ES) := hcomp
   exact (shiftPair_injective_ES.summable_iff hsupport).mp hcomp'
 
 variable {B : ℝ}
@@ -2084,13 +2083,13 @@ lemma exists_expansionRegion_latticeRep (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hp :
       have e2 : ‖q‖ * ‖q‖ ≤ (‖v'‖ * ‖v'‖) * ‖q‖ := mul_le_mul_of_nonneg_right hv'sq ht0.le
       have e3 : (‖v'‖ * ‖v'‖) * ‖q‖ < (‖v'‖ * ‖v'‖) * (‖u'‖ * ‖u'‖) :=
         mul_lt_mul_of_pos_left hu'strict (by positivity)
-      nlinarith [e1, e2, e3]
+      linarith [e1, e2, e3]
     · have hv'strict : ‖q‖ < ‖v'‖ * ‖v'‖ :=
         lt_of_le_of_ne hv'sq (fun heq => h (hv'det heq.symm))
       have e2 : ‖q‖ * ‖q‖ ≤ (‖u'‖ * ‖u'‖) * ‖q‖ := mul_le_mul_of_nonneg_right hu'sq ht0.le
       have e3 : (‖u'‖ * ‖u'‖) * ‖q‖ < (‖u'‖ * ‖u'‖) * (‖v'‖ * ‖v'‖) :=
         mul_lt_mul_of_pos_left hv'strict (by positivity)
-      nlinarith [e1, e2, e3]
+      linarith [e1, e2, e3]
   have hqu1 : ‖q‖ * ‖u'‖ ≤ ‖q‖ := by
     have := mul_le_mul_of_nonneg_left hu'le ht0.le
     rwa [mul_one] at this

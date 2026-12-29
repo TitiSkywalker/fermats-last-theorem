@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Projective_exists_linearEquiv_of_baseChange_quotient_of_squareZero_of_compat
 
 universe u
@@ -22,7 +28,7 @@ private lemma Module.Projective.le_jacobson_bot_of_sq_eq_bot_aux
       rw [pow_two]
       exact Ideal.mul_mem_mul hx hx
     rw [hI] at hmem
-    simpa using hmem
+    exact hmem
   have hxy : IsNilpotent (x * y) := ⟨2, by
     calc (x * y) ^ 2 = (x * x) * (y * y) := by ring
       _ = 0 := by rw [hxx, zero_mul]⟩

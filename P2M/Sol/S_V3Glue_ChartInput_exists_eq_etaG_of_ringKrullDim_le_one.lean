@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ResolvedModelGlueComponents
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_V3Glue_ChartInput_exists_eq_etaG_of_ringKrullDim_le_one
 
 set_option autoImplicit false
@@ -59,7 +65,7 @@ theorem solution {X : Scheme.{0}} {N : Type} (C : V3Glue.ChartInput X N)
     ·
       obtain ⟨w, hw⟩ := hq n yn hX
       have hg := congrArg (fun φ => φ.base w) (C.toGlueInput.homOfLE_ιX0 n)
-      simp only [Scheme.Hom.comp_base, TopCat.comp_app] at hg
+      simp only [TopCat.comp_app] at hg
       refine caseX0 ((X.homOfLE inf_le_right).base w) ?_
       have this : (C.toGlueInput.ιY n).base ((C.toGlueInput.j n).base w) = (C.toGlueInput.ιY n).base yn :=
         congrArg (fun t => (C.toGlueInput.ιY n).base t) hw

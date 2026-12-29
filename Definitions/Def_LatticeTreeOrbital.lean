@@ -1,11 +1,17 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.RingTheory.Ideal.Quotient.Defs
-import Mathlib.Data.Complex.Basic
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.Data.Complex.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,12 +26,12 @@ variable {α : Type*} [CommRing α]
 theorem mulVec_single_one (M : Matrix (Fin 2) (Fin 2) α) (j : Fin 2) :
     M *ᵥ (Pi.single j 1) = fun i => M i j := by
   funext i
-  simp [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, Finset.sum_ite_eq']
+  simp [Matrix.mulVec, Pi.single_apply, mul_ite, Finset.sum_ite_eq']
 
 theorem diagonal_mulVec (d v : Fin 2 → α) :
     Matrix.diagonal d *ᵥ v = fun i => d i * v i := by
   funext i
-  simp [Matrix.mulVec, dotProduct, Matrix.diagonal_apply, ite_mul, Finset.sum_ite_eq]
+  simp [Matrix.mulVec, dotProduct, Matrix.diagonal_apply, ite_mul]
 
 end Helpers
 
@@ -215,7 +221,7 @@ theorem latticeMap_le_stdLattice_of_isInteger {g : Matrix.GeneralLinearGroup (Fi
   have hcoord : ((g : Matrix (Fin 2) (Fin 2) K) *ᵥ w) i =
       (g : Matrix (Fin 2) (Fin 2) K) i 0 * w 0 +
         (g : Matrix (Fin 2) (Fin 2) K) i 1 * w 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   rw [hcoord]
   exact IsLocalization.isInteger_add
     (IsLocalization.isInteger_mul (hg i 0) (hw 0))
@@ -292,13 +298,13 @@ theorem mem_latticeMap_diagSnd_stdLattice {x : Kˣ} {v : Fin 2 → K} :
   constructor
   · rintro ⟨w, hw, rfl⟩
     rw [diagSnd_mulVec]
-    exact ⟨by simpa using hw 0, w 1, hw 1, by simp⟩
+    exact ⟨hw 0, w 1, hw 1, by simp⟩
   · rintro ⟨h0, w1, hw1, hw1'⟩
     refine ⟨![v 0, w1], ?_, ?_⟩
     · intro i
       fin_cases i
-      · simpa using h0
-      · simpa using hw1
+      · exact h0
+      · exact hw1
     · rw [diagSnd_mulVec]
       funext i
       fin_cases i <;> simp [hw1']
@@ -424,7 +430,7 @@ theorem latticeMap_stdLattice_eq_iff_mem_range (g : Matrix.GeneralLinearGroup (F
       ext i j
       apply hinj
       have := congrArg (fun X => X i j) h
-      simpa [RingHom.mapMatrix_apply, Matrix.map_apply] using this
+      simpa [Matrix.map_apply] using this
   constructor
   · intro hfix
 
@@ -969,11 +975,11 @@ def galVec (σ : IntegralAut R K) (v : Fin 2 → K) : Fin 2 → K :=
 theorem galVec_add (σ : IntegralAut R K) (v w : Fin 2 → K) :
     galVec σ (v + w) = galVec σ v + galVec σ w := by
   funext i
-  simp [galVec, map_add]
+  simp [galVec]
 
 theorem galVec_zero (σ : IntegralAut R K) : galVec σ (0 : Fin 2 → K) = 0 := by
   funext i
-  simp [galVec]
+  simp
 
 theorem galVec_smul (σ : IntegralAut R K) (r : R) (v : Fin 2 → K) :
     galVec σ (r • v) = σ.toBase r • galVec σ v := by
@@ -992,13 +998,13 @@ theorem galVec_smul_field (σ : IntegralAut R K) (c : K) (v : Fin 2 → K) :
 theorem galVec_symm_galVec (σ : IntegralAut R K) (v : Fin 2 → K) :
     galVec σ.symm (galVec σ v) = v := by
   funext i
-  simp [galVec]
+  simp
 
 attribute [local simp] galVec_symm_galVec
 theorem galVec_galVec_symm (σ : IntegralAut R K) (v : Fin 2 → K) :
     galVec σ (galVec σ.symm v) = v := by
   funext i
-  simp [galVec]
+  simp
 
 attribute [local simp] galVec_galVec_symm
 theorem galVec_mulVec (σ : IntegralAut R K) (M : Matrix (Fin 2) (Fin 2) K)
@@ -1305,11 +1311,11 @@ def mulVecPair (M : Matrix (Fin 2) (Fin 2) R) (c d : R) : Fin 2 → R :=
 
 @[simp] theorem mulVecPair_zero (M : Matrix (Fin 2) (Fin 2) R) (c d : R) :
     mulVecPair M c d 0 = M 0 0 * c + M 0 1 * d := by
-  simp [mulVecPair, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [mulVecPair, Matrix.mulVec, dotProduct]
 
 @[simp] theorem mulVecPair_one (M : Matrix (Fin 2) (Fin 2) R) (c d : R) :
     mulVecPair M c d 1 = M 1 0 * c + M 1 1 * d := by
-  simp [mulVecPair, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [mulVecPair, Matrix.mulVec, dotProduct]
 
 theorem mulVecPair_mul (M N : Matrix (Fin 2) (Fin 2) R) (c d : R) (i : Fin 2) :
     mulVecPair (M * N) c d i =

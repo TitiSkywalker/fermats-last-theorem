@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
-import Definitions.Def_WeierstrassCurve_KernelPolynomial
-import Definitions.Def_WeierstrassCurve_KohelQuotient
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
+public import Definitions.Def_WeierstrassCurve_KernelPolynomial
+public import Definitions.Def_WeierstrassCurve_KohelQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_kohelQuotient_kernelPolynomial_eq_veluQuotient
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem rootESymm_X_sub_C_mul_succ [Nontrivial R] {h : R[X]} (hh : h.Monic) (x :
     rw [rootESymm_of_le (by omega : h.natDegree + 1 ≤ ((X - C x) * h).natDegree),
       rootESymm_of_lt (Nat.lt_succ_self _), rootESymm_of_le le_rfl, hnd, Nat.sub_self, Nat.sub_self]
     have : ((X - C x) * h).coeff 0 = -(x * h.coeff 0) := by
-      simp [sub_mul]
+      simp
     rw [this]
     ring
   ·

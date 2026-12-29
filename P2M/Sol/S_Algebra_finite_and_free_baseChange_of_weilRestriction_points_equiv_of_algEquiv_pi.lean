@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_finite_free_algHom_tensorProduct_equiv_pi_of_algEquiv_pi
-import Theorems.Thm_Algebra_exists_algHom_equiv_pi
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_finite_free_algHom_tensorProduct_equiv_pi_of_algEquiv_pi
+public import Theorems.Thm_Algebra_exists_algHom_equiv_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_finite_and_free_baseChange_of_weilRestriction_points_equiv_of_algEquiv_pi
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem exists_algEquiv_of_points_equiv
   have key : ∀ (T : Type u) [CommRing T] [Algebra R T] (f : P →ₐ[R] T), η T f = f.comp ψ₀ := by
     intro T _ _ f
     have := hη P T f (AlgHom.id R P)
-    simpa [AlgHom.comp_id] using this
+    simpa using this
   have h₂ : θ.comp ψ₀ = AlgHom.id R Q := by
     have h : η Q θ = AlgHom.id R Q := by simp [hθ]
     rw [key] at h

@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_Lower
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
-import Theorems.Thm_CohCarrier_index_GammaHUpper_of_dvd
-import Theorems.Thm_CohCarrier_iotaDeg_comp
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Lower
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_prime
+public import Theorems.Thm_CohCarrier_index_GammaHUpper_of_dvd
+public import Theorems.Thm_CohCarrier_iotaDeg_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_index_range_iotaDeg_of_prime_sq
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ theorem range_iotaDeg_eq_GammaHUpper {M M' ℓ : ℕ} [NeZero ℓ] [NeZero M'] (
       apply Subtype.ext
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [iotaDeg, conjLowerMat, Matrix.of_apply, Fin.isValue, hdiv01, hdiv10]
+        simp [iotaDeg, conjLowerMat, Matrix.of_apply, hdiv01, hdiv10]
 
 theorem range_iotaDeg_one_eq_GammaHLower {M M' ℓ : ℕ} [NeZero M'] (hM' : M' = M * ℓ)
     (h : LevelLE M M' (⊤ : Subgroup (ZMod M)ˣ) (⊤ : Subgroup (ZMod M')ˣ) 1) :

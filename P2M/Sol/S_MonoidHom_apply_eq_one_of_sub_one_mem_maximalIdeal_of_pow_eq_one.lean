@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_eq_one_of_pow_eq_one_of_sub_one_mem_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_eq_one_of_pow_eq_one_of_sub_one_mem_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidHom_apply_eq_one_of_sub_one_mem_maximalIdeal_of_pow_eq_one
 
 set_option autoImplicit false
@@ -15,4 +20,4 @@ theorem solution {G : Type u} {A : Type w} [Group G] [CommRing A] [IsLocalRing A
   ext
   refine IsLocalRing.eq_one_of_pow_eq_one_of_sub_one_mem_maximalIdeal hprin hn ?_
   have h := congrArg (Units.val) (map_pow χ g n ▸ (congrArg χ hgn).trans (map_one χ))
-  simpa using h
+  exact h

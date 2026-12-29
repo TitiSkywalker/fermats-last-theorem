@@ -1,12 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.IntervalCases
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdditiveJacquet
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_gl3AmbientRightTranslate_eq_of_mem_principalSeries3
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Tactic.IntervalCases
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_eq_smul_of_isWhittakerFunctional3
 
 set_option autoImplicit false
@@ -62,7 +66,7 @@ private theorem mem_comap_iInf_ker_proj_iff (v : HeightOneSpectrum (𝓞 ℚ))
     f ∈ Submodule.comap (principalSeries3 v χ).subtype
         (⨅ g ∈ S, LinearMap.ker (LinearMap.proj g : (LocalGL3 v → ℂ) →ₗ[ℂ] ℂ)) ↔
       ∀ g ∈ S, (f : LocalGL3 v → ℂ) g = 0 := by
-  simp [Submodule.mem_comap, Submodule.mem_iInf]
+  simp [Submodule.mem_iInf]
 
 private theorem gl3Entry_mul_upperUnipotent3_zero (v : HeightOneSpectrum (𝓞 ℚ)) (g : LocalGL3 v)
     (x y z : v.adicCompletion ℚ) (i : Fin 3) :
@@ -83,7 +87,7 @@ private theorem gl3Entry_mul_upperUnipotent3_two (v : HeightOneSpectrum (𝓞 �
 private theorem gl3Entry_mul_diagonal3 (v : HeightOneSpectrum (𝓞 ℚ)) (g : LocalGL3 v)
     (a : Fin 3 → (v.adicCompletion ℚ)ˣ) (i j : Fin 3) :
     gl3Entry v (g * diagonal3 v a) i j = gl3Entry v g i j * (a j : v.adicCompletion ℚ) := by
-  simp [gl3Entry, diagonal3_coe, Matrix.mul_diagonal]
+  simp [gl3Entry, diagonal3_coe]
 
 private theorem cornerEntry_mul_upperUnipotent3 (v : HeightOneSpectrum (𝓞 ℚ)) (g : LocalGL3 v)
     (x y z : v.adicCompletion ℚ) : cornerEntry v (g * upperUnipotent3 x y z) = cornerEntry v g :=
@@ -233,7 +237,7 @@ private theorem exists_eq_upperUnipotent3_mul_diagonal3 (v : HeightOneSpectrum (
   refine ⟨gl3Entry v g 0 1 / gl3Entry v g 1 1, gl3Entry v g 1 2 / gl3Entry v g 2 2,
     gl3Entry v g 0 2 / gl3Entry v g 2 2, ![Units.mk0 _ h₀, Units.mk0 _ h₁, Units.mk0 _ h₂], ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [gl3Entry, Matrix.mul_diagonal, e₁₀, e₂₀, e₂₁, e₁, e₂]
+  fin_cases i <;> fin_cases j <;> simp [gl3Entry, e₁₀, e₂₀, e₂₁, e₁, e₂]
 
 private theorem exists_eq_upperUnipotent3_mul_diagonal3_of_mem_cornerChain_one (v : HeightOneSpectrum (𝓞 ℚ))
     {g : LocalGL3 v} (hg : g ∈ cornerChain v 1) :
@@ -377,7 +381,7 @@ private theorem unipotent_mul (x y z x' y' z' : v.adicCompletion ℚ) :
     (upperUnipotent3 x y z : LocalGL3 v) * upperUnipotent3 x' y' z'
       = upperUnipotent3 (x + x') (y + y') (z + z' + x * y') := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [upperUnipotent3, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
+  fin_cases i <;> fin_cases j <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three]
   all_goals ring
 
 private theorem unipotent_inv (x y z : v.adicCompletion ℚ) :
@@ -449,7 +453,7 @@ private theorem continuous_upperUnipotent3 :
   rw [Units.continuous_iff]
   constructor
   · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [upperUnipotent3] <;> fun_prop
 
@@ -486,15 +490,15 @@ private theorem isPrincipalCongruence_of_mem_smallBox {t : ℕ} {h : LocalGL3 v}
   intro i j
   rw [gl3Entry_upperUnipotent3]
   fin_cases i <;> fin_cases j <;> simp <;>
-    first | simpa using hx | simpa using hy | simpa using hz
+    first | exact hx | exact hy | exact hz
 
 private theorem mem_smallBox_of_isPrincipalCongruence {t : ℕ} {x y z : v.adicCompletion ℚ}
     (hk : IsPrincipalCongruence v t (upperUnipotent3 x y z)) :
     (upperUnipotent3 x y z : LocalGL3 v) ∈ smallBox v t := by
   refine upperUnipotent3_mem_box v ?_ ?_ ?_
-  · simpa [gl3Entry_upperUnipotent3, Matrix.one_apply] using hk 0 1
-  · simpa [gl3Entry_upperUnipotent3, Matrix.one_apply] using hk 1 2
-  · simpa [gl3Entry_upperUnipotent3, Matrix.one_apply] using hk 0 2
+  · simpa [gl3Entry_upperUnipotent3] using hk 0 1
+  · simpa [gl3Entry_upperUnipotent3] using hk 1 2
+  · simpa [gl3Entry_upperUnipotent3] using hk 0 2
 
 private theorem isOpen_setOf_isPrincipalCongruence (t : ℕ) :
     IsOpen {k : LocalGL3 v | IsPrincipalCongruence v t k} := by
@@ -541,7 +545,7 @@ private theorem exists_finset_sum_mul_mul_eq_sum_mul (M H : Subgroup G) (hM : Is
     have hUo : IsOpen ((fun m : M => (m : G)) ⁻¹' U) := hU.preimage continuous_subtype_val
     refine Filter.mem_of_superset (hUo.mem_nhds ?_) ?_
     · show ((1 : M) : G) ∈ U
-      simpa using h1
+      exact h1
     · intro m hm
       exact Subgroup.mem_subgroupOf.mpr (hUH (m : G) hm m.2)
   haveI : Finite (M ⧸ H') := H'.quotient_finite_of_isOpen hopen
@@ -581,7 +585,7 @@ private theorem le_one_of_forall_mem_exists_mul_eq_mul (W : Submodule ℂ E) (n 
   have h2 : 2 ≤ n := by omega
   let i₀ : Fin n := ⟨0, by omega⟩
   let i₁ : Fin n := ⟨1, by omega⟩
-  have hne : i₀ ≠ i₁ := by simp [i₀, i₁, Fin.ext_iff]
+  have hne : i₀ ≠ i₁ := by simp [i₁, Fin.ext_iff]
   by_cases hzero : ∀ f ∈ W, Λ i₁ f = 0
   · apply hli.ne_zero i₁
     ext ⟨f, hf⟩
@@ -664,7 +668,7 @@ private theorem apply_mul_eq_of_level {F : ↥(principalSeries3 v χ)} {t₀ t :
     {k : LocalGL3 v} (hk : IsPrincipalCongruence v t k) (g : LocalGL3 v) :
     (F : LocalGL3 v → ℂ) (g * k) = (F : LocalGL3 v → ℂ) g := by
   have h := congrFun (hF k (isPrincipalCongruence_of_le v ht hk)) g
-  simpa using h
+  exact h
 
 private theorem apply_mul_eq_zero_of_not_exists {Zi : Set (LocalGL3 v)} {p : LocalGL3 v}
     {M : Subgroup (LocalGL3 v)} {t : ℕ}
@@ -1199,7 +1203,7 @@ private theorem gl3Entry_permPoint201_mul_upperUnipotent3 (v : HeightOneSpectrum
           gl3Entry v (permPoint201 v * upperUnipotent3 0 y z) 2 0 = 0 ∧
             gl3Entry v (permPoint201 v * upperUnipotent3 0 y z) 2 1 = 1 ∧
               gl3Entry v (permPoint201 v * upperUnipotent3 0 y z) 2 2 = y := by
-  simp [gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, permPoint201_coe]
+  simp [gl3Entry, Fin.sum_univ_three, permPoint201_coe]
 
 private theorem exists_eq_mul_permPoint201_mul_upperUnipotent3 (v : HeightOneSpectrum (𝓞 ℚ)) {g : LocalGL3 v}
     (hg : g ∈ cornerChain v 4) (hg' : g ∉ cornerChain v 3) :
@@ -1277,7 +1281,7 @@ private theorem gl3Entry_permPoint120_mul_upperUnipotent3 (v : HeightOneSpectrum
     gl3Entry v (permPoint120 v * upperUnipotent3 x 0 z) 2 0 = 1 ∧
       gl3Entry v (permPoint120 v * upperUnipotent3 x 0 z) 2 1 = x ∧
         gl3Entry v (permPoint120 v * upperUnipotent3 x 0 z) 2 2 = z := by
-  simp [gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, permPoint120_coe]
+  simp [gl3Entry, Fin.sum_univ_three, permPoint120_coe]
 
 private theorem exists_eq_mul_permPoint120_mul_upperUnipotent3 (v : HeightOneSpectrum (𝓞 ℚ)) {g : LocalGL3 v}
     (hg : g ∈ cornerChain v 5) (hg' : g ∉ cornerChain v 4) :
@@ -1404,7 +1408,7 @@ private theorem permPoint102_mul_diagonal3 (v : HeightOneSpectrum (𝓞 ℚ)) (a
     permPoint102 v * diagonal3 v a = diagonal3 v (a ∘ ⇑(Equiv.swap (0 : Fin 3) 1)) * permPoint102 v := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [permPoint102_coe, Matrix.mul_apply, Fin.sum_univ_three, Equiv.swap_apply_of_ne_of_ne]
+    simp [permPoint102_coe, Fin.sum_univ_three, Equiv.swap_apply_of_ne_of_ne]
 
 private theorem gl3Entry_mul_permPoint021_zero (v : HeightOneSpectrum (𝓞 ℚ)) (g : LocalGL3 v) (i : Fin 3) :
     gl3Entry v (g * permPoint021 v) i 0 = gl3Entry v g i 0 := by
@@ -1462,7 +1466,7 @@ private theorem permPoint021_mul_diagonal3 (v : HeightOneSpectrum (𝓞 ℚ)) (a
     permPoint021 v * diagonal3 v a = diagonal3 v (a ∘ ⇑(Equiv.swap (1 : Fin 3) 2)) * permPoint021 v := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [permPoint021_coe, Matrix.mul_apply, Fin.sum_univ_three, Equiv.swap_apply_of_ne_of_ne]
+    simp [permPoint021_coe, Fin.sum_univ_three, Equiv.swap_apply_of_ne_of_ne]
 end
 
 section
@@ -1543,13 +1547,13 @@ private theorem exists_antidiagonal3_mul_mul_mem_cornerChain_five (v : HeightOne
     refine ⟨lowerUnipotent3 (-x⁻¹) 0 0,
       valued_gl3Entry_lowerUnipotent3_sub_one_le v t (valued_neg_inv_le_exp_neg v hx.le) h0 h0, ?_⟩
     show cornerEntry v _ * lowerMinor v _ = 0
-    simp [cornerEntry, lowerMinor, gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, antidiagonal3_coe, hx0]
+    simp [cornerEntry, gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, antidiagonal3_coe, hx0]
   by_cases hy : WithZero.exp (t : ℤ) < Valued.v y
   · have hy0 : y ≠ 0 := ne_zero_of_exp_lt_valued v hy
     refine ⟨lowerUnipotent3 0 0 (-y⁻¹),
       valued_gl3Entry_lowerUnipotent3_sub_one_le v t h0 h0 (valued_neg_inv_le_exp_neg v hy.le), ?_⟩
     show cornerEntry v _ * lowerMinor v _ = 0
-    simp [cornerEntry, lowerMinor, gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, antidiagonal3_coe, hy0]
+    simp [lowerMinor, gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, antidiagonal3_coe, hy0]
   have hz : WithZero.exp (2 * (t : ℤ)) < Valued.v z :=
     lt_of_not_ge fun hz => hfar ⟨not_lt.mp hx, not_lt.mp hy, hz⟩
   have hz0 : z ≠ 0 := ne_zero_of_exp_lt_valued v hz
@@ -1560,13 +1564,13 @@ private theorem exists_antidiagonal3_mul_mul_mem_cornerChain_five (v : HeightOne
   refine ⟨lowerUnipotent3 0 (-z⁻¹) 0,
     valued_gl3Entry_lowerUnipotent3_sub_one_le v t h0 (valued_neg_inv_le_exp_neg v hz') h0, ?_⟩
   show cornerEntry v _ * lowerMinor v _ = 0
-  simp [cornerEntry, lowerMinor, gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, antidiagonal3_coe, hz0]
+  simp [cornerEntry, gl3Entry, Matrix.mul_apply, Fin.sum_univ_three, antidiagonal3_coe, hz0]
 
 private theorem antidiagonal3_mul_diagonal3 (v : HeightOneSpectrum (𝓞 ℚ)) (a : Fin 3 → (v.adicCompletion ℚ)ˣ) :
     antidiagonal3 v * diagonal3 v a = diagonal3 v (a ∘ ⇑(Equiv.swap (0 : Fin 3) 2)) * antidiagonal3 v := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [antidiagonal3_coe, diagonal3, Matrix.mul_apply, Matrix.diagonal, Equiv.swap_apply_def]
+    simp [antidiagonal3_coe, Matrix.mul_apply, Matrix.diagonal, Equiv.swap_apply_def]
 end
 
 section
@@ -2147,7 +2151,7 @@ private theorem card_le_sum_of_linearIndependent_of_chain (G : Submodule K (V �
     induction i with
     | zero =>
       intro _
-      simp [h0, Submodule.dualAnnihilator_top]
+      simp [h0]
     | succ i ih =>
       intro hi
       have hi' : i < r := hi
@@ -2300,7 +2304,7 @@ private theorem card_le_one_of_isWhittakerFunctional3_of_linearIndependent (ψ :
     · have hdk : d k = 0 := if_neg hk5
       rw [hdk, Nat.le_zero]
       by_contra hn
-      have hi : (⟨k, hk⟩ : Fin 6) ≠ 5 := fun h => hk5 (by simpa using congrArg Fin.val h)
+      have hi : (⟨k, hk⟩ : Fin 6) ≠ 5 := fun h => hk5 (congrArg Fin.val h)
       have hvan := apply_eq_zero_of_isWhittakerFunctional3_of_ne_five v χ ψ hψ ⟨k, hk⟩ hi (Λ ⟨0, by omega⟩)
         (hΛψ _) (fun F hF => hkill _ F ((hWmem _ F).mpr hF))
       refine hli.ne_zero ⟨0, by omega⟩ (LinearMap.ext fun F => ?_)

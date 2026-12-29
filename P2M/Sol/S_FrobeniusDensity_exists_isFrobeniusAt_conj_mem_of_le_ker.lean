@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Theorems.Thm_NumberField_exists_prime_isArithFrobAt_of_isGalois
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Theorems.Thm_NumberField_exists_prime_isArithFrobAt_of_isGalois
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FrobeniusDensity_exists_isFrobeniusAt_conj_mem_of_le_ker
 attribute [-instance] FrobeniusDensity.liesOver_ratBelow FrobeniusDensity.isMaximal_ratPrimeIdeal Deep.NTSupply.instNormalRayClassSubgroup NumberField.NormResidueChar.fintype_G NumberField.NormResidueChar.finite_G
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -52,10 +57,10 @@ theorem exists_liesOverPrime (L : Type*) [Field L] [CharZero L] {q : ℕ} (hq : 
     have hab : (a : R) * b = 1 := by rw [ha, hb, Units.mul_inv]
     have hab' : (a : L) * b = 1 := by
       have := congrArg (Subtype.val) hab
-      simpa using this
+      exact this
     have haq : (a : L) = q := by
       have := congrArg (Subtype.val) (ha.trans hu)
-      simpa using this
+      exact this
     have hint : (a * b : ℤ) = 1 := by exact_mod_cast hab'
     have ha1 : a = 1 ∨ a = -1 := Int.eq_one_or_neg_one_of_mul_eq_one hint
     have hq2 := hq.two_le
@@ -82,7 +87,7 @@ theorem algebraMap_ringOfIntegers_mem (x : 𝓞 F) :
   have hint : IsIntegral ℤ (algebraMap F L (algebraMap (𝓞 F) F x)) :=
     (RingOfIntegers.isIntegral_coe x).map ((algebraMap F L).toIntAlgHom)
   haveI : IsScalarTower ℤ A L := IsScalarTower.of_algebraMap_eq fun n => by
-    simp only [algebraMap_int_eq, eq_intCast, map_intCast]
+    simp only [eq_intCast, map_intCast]
   have hintA : IsIntegral A (algebraMap F L (algebraMap (𝓞 F) F x)) := hint.tower_top
   obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.mp hintA
   exact ha ▸ a.2
@@ -241,7 +246,7 @@ theorem finite_setOf_inertia_ne_bot :
     rintro Q ⟨hQp, -, hQi⟩
     obtain ⟨ι, hιQ, hι1⟩ := (Q.inertia (F ≃ₐ[ℚ] F)).bot_or_exists_ne_one.resolve_left hQi
     refine Set.mem_biUnion (show (ι : F ≃ₐ[ℚ] F) ∈ {ι : F ≃ₐ[ℚ] F | ι ≠ 1} from ?_) ?_
-    · simpa using hι1
+    · exact hι1
     · exact ⟨hQp, displacementIdeal_le_iff F |>.mpr hιQ⟩
   refine Set.Finite.subset (Set.Finite.biUnion (Set.toFinite _) ?_) hsub
   intro ι hι
@@ -263,7 +268,7 @@ theorem subsingleton_setOf_prime_natCast_mem {Q : Ideal (𝓞 F)} (hQ : Q ≠ �
       (ℓ' : 𝓞 F) * (algebraMap ℤ (𝓞 F) (Nat.gcdB ℓ ℓ')) := by
     have := congrArg (algebraMap ℤ (𝓞 F)) hbezout
     push_cast at this ⊢
-    simpa using this
+    exact this
   rw [this]
   exact Q.add_mem (Q.mul_mem_right _ hℓQ) (Q.mul_mem_right _ hℓ'Q)
 

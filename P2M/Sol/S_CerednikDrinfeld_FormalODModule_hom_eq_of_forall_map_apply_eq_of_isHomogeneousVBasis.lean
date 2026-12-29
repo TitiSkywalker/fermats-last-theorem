@@ -1,16 +1,15 @@
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebungInt_iterate_homothety_add_of_charP
-import Theorems.Thm_MvFormalGroup_CartierModule_eq_of_map_eq
-import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import P2M.Util
+module
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_eq_sum_verschiebungInt_iterate_homothety_add_of_charP
+public import Theorems.Thm_MvFormalGroup_CartierModule_eq_of_map_eq
+public import Theorems.Thm_MvFormalGroup_CartierModule_existsUnique_forall_eq_sum_range_verschiebungInt_iterate_add
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_hom_eq_of_forall_map_apply_eq_of_isHomogeneousVBasis
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -98,5 +97,4 @@ theorem solution
     (γ : Fin 2 → MvFormalGroup.CartierModule p X.F) (hγ : X.IsHomogeneousVBasis j γ)
     (φ ψ : MvFormalGroup.Hom X.F G)
     (h : ∀ i : Fin 2, MvFormalGroup.CartierModule.map φ (γ i) = MvFormalGroup.CartierModule.map ψ (γ i)) :
-    φ = ψ := by
-  exact HomExtVBasis.hom_eq_of_forall_map_eq_of_isUnit_det X.F G γ hγ.2 φ ψ h
+    φ = ψ := HomExtVBasis.hom_eq_of_forall_map_eq_of_isUnit_det X.F G γ hγ.2 φ ψ h

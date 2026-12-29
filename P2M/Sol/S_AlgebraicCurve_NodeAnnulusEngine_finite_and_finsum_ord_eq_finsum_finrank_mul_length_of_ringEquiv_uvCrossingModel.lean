@@ -1,15 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_finite_and_ncard_eq_finsum_finrank_of_forall_iff_evalAt_eq_zero
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_toNat_ord_eq_length_localizedModule_of_forall_iff_evalAt_eq_zero
-import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
-import Theorems.Thm_IsLocalRing_faithfullyFlat_adicCompletion_maximalIdeal
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_finite_and_ncard_eq_finsum_finrank_of_forall_iff_evalAt_eq_zero
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_toNat_ord_eq_length_localizedModule_of_forall_iff_evalAt_eq_zero
+public import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_NodeAnnulusEngine_finite_and_finsum_ord_eq_finsum_finrank_mul_length_of_ringEquiv_uvCrossingModel
 attribute [-instance] AlgebraicCurve.GaussReduction.isLocalHom_constToGauss AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicCurve.GaussReduction.constToGauss_coe AlgebraicCurve.ComponentChart.ofConstantReductionNodes_dom AlgebraicCurve.ComponentChart.ofConstantReductionNodes_placeMap AlgebraicCurve.ComponentChart.ofConstantReductionNodes_nodes AlgebraicCurve.ComponentChart.ofConstantReductionNodes_residue AlgebraicCurve.ComponentChart.ofConstantReductionNodes_integers AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.Pic.baseChange_mk AlgebraicCurve.Place.forgetConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_symm_apply AlgebraicCurve.Place.ord_forgetConstants AlgebraicCurve.Place.extendConstants_toValuationSubring AlgebraicCurve.Place.constantFieldEquiv_apply_toValuationSubring AlgebraicCurve.Place.mem_fiberConstants AlgebraicCurve.Place.restrictConstants_toValuationSubring AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk
@@ -168,11 +172,11 @@ include H
 local notation "R" => UVCrossingModel W (π ^ E)
 
 theorem φ_ϖN : φ 𝒩₀ ι (ϖN H) = const (π ^ E) π := by
-  simp only [φ, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
+  simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply]
   rw [← H.hσπ, H.hconst]
 
 theorem φ_injective : Function.Injective (φ 𝒩₀ ι) := by
-  simp only [φ, RingHom.coe_comp, RingHom.coe_coe]
+  simp only [RingHom.coe_comp, RingHom.coe_coe]
   refine ι.injective.comp ?_
   haveI : IsHausdorff (maximalIdeal ↥𝒩₀) ↥𝒩₀ := inferInstance
   exact AdicCompletion.of_injective (maximalIdeal ↥𝒩₀) ↥𝒩₀
@@ -182,11 +186,10 @@ theorem exists_comap_eq (𝔭 : Ideal ↥𝒩₀) [𝔭.IsPrime] : ∃ Q : Prime
   obtain ⟨Q', hQ'⟩ := PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := ↥𝒩₀)
     (B := AdicCompletion (maximalIdeal ↥𝒩₀) ↥𝒩₀) ⟨𝔭, inferInstance⟩
   refine ⟨PrimeSpectrum.comap (ι.symm : R →+* AdicCompletion (maximalIdeal ↥𝒩₀) ↥𝒩₀) Q', ?_⟩
-  have h1 : Ideal.comap (algebraMap ↥𝒩₀ (AdicCompletion (maximalIdeal ↥𝒩₀) ↥𝒩₀)) Q'.asIdeal = 𝔭 := by
-    simpa using congrArg PrimeSpectrum.asIdeal hQ'
+  have h1 : Ideal.comap (algebraMap ↥𝒩₀ (AdicCompletion (maximalIdeal ↥𝒩₀) ↥𝒩₀)) Q'.asIdeal = 𝔭 := congrArg PrimeSpectrum.asIdeal hQ'
   rw [← h1]
   ext g
-  simp only [φ, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.coe_comp, RingHom.coe_coe,
+  simp only [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.coe_comp, RingHom.coe_coe,
     Function.comp_apply, RingEquiv.symm_apply_apply]
 
 theorem comap_horizontal {Q : PrimeSpectrum R} (hQ : Q.asIdeal ≠ ⊥ ∧ const (π ^ E) π ∉ Q.asIdeal)
@@ -195,7 +198,7 @@ theorem comap_horizontal {Q : PrimeSpectrum R} (hQ : Q.asIdeal ≠ ⊥ ∧ const
   refine ⟨fun hb => hf0 ?_, ?_, Ideal.mem_comap.mpr hfQ⟩
   · have : f ∈ Ideal.comap (φ 𝒩₀ ι) Q.asIdeal := Ideal.mem_comap.mpr hfQ
     rw [hb] at this
-    simpa using this
+    exact this
   · rw [Ideal.mem_comap, φ_ϖN H]
     exact hQ.2
 
@@ -409,7 +412,7 @@ theorem main (f : ↥𝒩₀) (hf0 : f ≠ 0) :
   have hLHS : (∑ᶠ P ∈ S, t P) = ∑ P ∈ hUfin.toFinset, t P := by
     refine finsum_mem_eq_sum_of_inter_support_eq t ?_
     ext P
-    simp only [Set.mem_inter_iff, Function.mem_support, Set.Finite.coe_toFinset]
+    simp only [Set.mem_inter_iff, Set.Finite.coe_toFinset]
     constructor
     · rintro ⟨hP, hne⟩
       refine ⟨hTU ⟨hP, ?_⟩, hne⟩

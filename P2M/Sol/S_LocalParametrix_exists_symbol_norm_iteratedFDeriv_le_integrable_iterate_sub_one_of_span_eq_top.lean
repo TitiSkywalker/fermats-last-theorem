@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalParametrix_exists_symbol_norm_iteratedFDeriv_le_integrable_iterate_sub_one_of_span_eq_top
 
 set_option autoImplicit false
@@ -205,7 +211,7 @@ theorem InH.finset_sum {d : ℤ} {κ : Type*} (s : Finset κ) {F : κ → V → 
     InH d (fun ξ => ∑ i ∈ s, F i ξ) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using InH.zero d
+  | empty => exact InH.zero d
   | insert a s ha ih =>
     have h1 : InH d (F a) := hF a (Finset.mem_insert_self a s)
     have h2 : InH d (fun ξ => ∑ i ∈ s, F i ξ) := ih fun i hi => hF i (Finset.mem_insert_of_mem hi)
@@ -481,7 +487,7 @@ theorem symP_sub {g₁ g₂ : V → ℂ} (hg₁ : ContDiffOn ℝ (⊤ : ℕ∞) 
   simp only [symP]
   rw [h2, h1, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [ContinuousMultilinearMap.sub_apply, ContinuousLinearMap.sub_apply]
+  simp only [ContinuousLinearMap.sub_apply]
   ring
 
 theorem symP_iterate_sub {d : ℤ} {g₁ g₂ : V → ℂ} (h₁ : InH d g₁) (h₂ : InH d g₂) (m : ℕ) :
@@ -516,14 +522,14 @@ theorem sum_sq_inner_pos {η : V} (hη : η ≠ 0) : 0 < ∑ i, ⟪η, v i⟫_�
     have hnn : ∀ j ∈ Finset.univ, 0 ≤ ⟪η, v j⟫_ℝ ^ 2 := fun j _ => sq_nonneg _
     have hs : ∑ i, ⟪η, v i⟫_ℝ ^ 2 = 0 := le_antisymm hle' (Finset.sum_nonneg hnn)
     have := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hs i (Finset.mem_univ i)
-    exact eq_zero_of_pow_eq_zero this |> fun h => by simpa using h
+    exact eq_zero_of_pow_eq_zero this |> fun h => h
   have hlin : (innerSL ℝ η : V →L[ℝ] ℝ).toLinearMap = 0 := by
     refine LinearMap.ext_on hv ?_
     rintro _ ⟨i, rfl⟩
     simp [hzero i]
   have : ⟪η, η⟫_ℝ = 0 := by
     have := congrArg (fun L : V →ₗ[ℝ] ℝ => L η) hlin
-    simpa using this
+    exact this
   exact hη (inner_self_eq_zero.mp this)
 
 include hv in
@@ -764,7 +770,7 @@ theorem exists_symbol [MeasurableSpace V] [BorelSpace V] :
       have h2 : K ≤ K * 3 ^ e * (1 + ‖ξ‖) ^ (-e) := le_three_rpow_mul (norm_nonneg ξ) hξ he0 hK0
       have h3 : 0 ≤ C₁ * 2 ^ e * (1 + ‖ξ‖) ^ (-e) := by positivity
       calc ‖iteratedFDeriv ℝ n r ξ‖ ≤ K * 3 ^ e * (1 + ‖ξ‖) ^ (-e) := h1.trans h2
-        _ ≤ (C₁ * 2 ^ e + K * 3 ^ e) * (1 + ‖ξ‖) ^ (-e) := by nlinarith
+        _ ≤ (C₁ * 2 ^ e + K * 3 ^ e) * (1 + ‖ξ‖) ^ (-e) := by linarith
     · have hξ2 : 2 < ‖ξ‖ := not_le.mp hξ
       have hξ1 : 1 ≤ ‖ξ‖ := by linarith
       have heq : iteratedFDeriv ℝ n r ξ = iteratedFDeriv ℝ n R ξ := ((hr_evR ξ hξ2).iteratedFDeriv ℝ n).eq_of_nhds
@@ -780,7 +786,7 @@ theorem exists_symbol [MeasurableSpace V] [BorelSpace V] :
       have h4 : 0 ≤ K * 3 ^ e * (1 + ‖ξ‖) ^ (-e) := by positivity
       calc ‖iteratedFDeriv ℝ n R ξ‖ ≤ C₁ * ‖ξ‖ ^ (-e) := h1
         _ ≤ C₁ * (2 ^ e * (1 + ‖ξ‖) ^ (-e)) := mul_le_mul_of_nonneg_left h3 hC₁0
-        _ ≤ (C₁ * 2 ^ e + K * 3 ^ e) * (1 + ‖ξ‖) ^ (-e) := by nlinarith
+        _ ≤ (C₁ * 2 ^ e + K * 3 ^ e) * (1 + ‖ξ‖) ^ (-e) := by linarith
   ·
     have hPm_r : ContDiff ℝ (⊤ : ℕ∞) ((symP B v)^[m] r) := contDiff_symP_iterate B v hr_smooth m
     have hPm_R : ContDiffOn ℝ (⊤ : ℕ∞) ((symP B v)^[m] R) {0}ᶜ := (inH_symP_iterate B v hR m).2.contDiffOn

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_IsIntegral_ringKrullDim_le_of_injective
-import Theorems.Thm_IsLocalRing_maximalIdeal_eq_of_le_sup_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_IsIntegral_ringKrullDim_le_of_injective
+public import Theorems.Thm_IsLocalRing_maximalIdeal_eq_of_le_sup_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isRegularLocalRing_and_ringKrullDim_eq_two_of_finite_of_maximalIdeal_le_span_pair_sup_sq
 
 set_option autoImplicit false

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_equalizerLocus_isClosedImmersion_of_isSeparated
 
 set_option autoImplicit false
@@ -20,8 +26,7 @@ theorem single {B X Y : Scheme.{u}} (πX : X ⟶ B) (πY : Y ⟶ B) [IsSeparated
       pullback.fst (pullback.lift a b hab) (pullback.diagonal πY) ≫ b := by
     have h1 := congrArg (· ≫ pullback.fst πY πY) (pullback.condition (f := pullback.lift a b hab) (g := pullback.diagonal πY))
     have h2 := congrArg (· ≫ pullback.snd πY πY) (pullback.condition (f := pullback.lift a b hab) (g := pullback.diagonal πY))
-    simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.diagonal_fst, pullback.diagonal_snd,
-      Category.comp_id] at h1 h2
+    simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.diagonal_fst, pullback.diagonal_snd] at h1 h2
     rw [h1, h2]
   refine ⟨pullback (pullback.lift a b hab) (pullback.diagonal πY), pullback.fst _ _, inferInstance, key, ?_, ?_⟩
   · intro T g hg

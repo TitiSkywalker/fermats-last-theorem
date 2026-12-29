@@ -1,12 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_OmegaModuliPackage
-import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_ModuliPackageDeformation
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_OmegaModuliPackage
+public import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+import all Mathlib.RingTheory.Grassmannian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_omegaPackage_padic_existsUnique_map_pullbackFst_eq_and_map_pullbackSnd_eq_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -246,7 +252,7 @@ theorem ker_rTensor_eq_ker_smul_top (hf : Function.Surjective f) :
 
   have hex : Function.Exact ((RingHom.ker f.toRingHom).restrictScalars 𝒪).subtype f.toLinearMap := by
     intro x
-    simp only [LinearMap.mem_range, Submodule.subtype_apply, AlgHom.toLinearMap_apply]
+    simp only [Submodule.subtype_apply, AlgHom.toLinearMap_apply]
     constructor
     · intro hx; exact ⟨⟨x, hx⟩, rfl⟩
     · rintro ⟨y, rfl⟩; exact y.2
@@ -282,7 +288,7 @@ theorem ker_rTensor_eq_ker_smul_top (hf : Function.Surjective f) :
 theorem mem_ker_rTensor_iff (hf : Function.Surjective f) (z : X ⊗[𝒪] F) :
     LinearMap.rTensor F f.toLinearMap z = 0 ↔ z ∈ RingHom.ker f.toRingHom • (⊤ : Submodule X (X ⊗[𝒪] F)) := by
   have h := congrArg (fun S : Submodule 𝒪 (X ⊗[𝒪] F) => z ∈ S) (ker_rTensor_eq_ker_smul_top F f hf)
-  simp only [Submodule.restrictScalars_mem, LinearMap.mem_ker] at h
+  simp only [Submodule.restrictScalars_mem] at h
   exact Iff.of_eq h
 
 end KerTensor
@@ -311,7 +317,7 @@ theorem isNilpotent_of_range_le (J : Ideal R) (hJ : IsNilpotent J) (n : L →ₗ
   apply LinearMap.ext; intro x
   have := range_pow_le J n hn k ⟨x, rfl⟩
   rw [hk, Ideal.zero_eq_bot, Submodule.bot_smul] at this
-  simpa using this
+  exact this
 
 theorem isUnit_of_range_sub_le (J : Ideal R) (hJ : IsNilpotent J) (u : L →ₗ[R] L)
     (hu : LinearMap.range (LinearMap.id - u) ≤ J • ⊤) : IsUnit u := by
@@ -402,7 +408,7 @@ theorem exists_idempotent_lift (hf : Function.Surjective f) (hJ : IsNilpotent (R
   have huw : ∀ l, u ((↑w⁻¹ : (X ⊗[𝒪] F ⧸ NX) →ₗ[X] (X ⊗[𝒪] F ⧸ NX)) l) = l := by
     intro l
     have e1 := congrArg (fun φ : Module.End X (X ⊗[𝒪] F ⧸ NX) => φ l) (Units.mul_inv w)
-    simp only [Module.End.mul_apply, Module.End.one_apply] at e1
+    simp only [Module.End.one_apply] at e1
     rwa [hw] at e1
   have hwinv : ∀ l, NX.mkQ (t ((↑w⁻¹ : (X ⊗[𝒪] F ⧸ NX) →ₗ[X] (X ⊗[𝒪] F ⧸ NX)) l)) = l := fun l => huw l
 

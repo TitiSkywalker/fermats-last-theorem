@@ -1,5 +1,11 @@
-import Definitions.Def_LanglandsTunnell_JLConverse
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_ArchDatumR_exists_lincomb
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ private theorem isOpen_negSet : IsOpen negSet := isOpen_lt (contDiff_detCoord (n
 
 private theorem glSet_eq : glSet = posSet ∪ negSet := by
   ext m
-  simp only [glSet, posSet, negSet, Set.mem_setOf_eq, Set.mem_union]
+  simp only [posSet, negSet, Set.mem_setOf_eq, Set.mem_union]
   constructor
   · intro h
     rcases lt_or_gt_of_ne h with h | h

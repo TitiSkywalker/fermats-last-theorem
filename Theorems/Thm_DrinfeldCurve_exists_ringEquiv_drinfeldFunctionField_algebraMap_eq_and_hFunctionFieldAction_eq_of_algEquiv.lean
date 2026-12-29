@@ -1,6 +1,12 @@
-import Definitions.Def_DrinfeldCurve_FunctionField
-import P2M.Util
-import P2M.Sol.S_DrinfeldCurve_exists_ringEquiv_drinfeldFunctionField_algebraMap_eq_and_hFunctionFieldAction_eq_of_algEquiv
+module
+public import Definitions.Def_DrinfeldCurve_FunctionField
+public import P2M.Util
+public import P2M.Sol.S_DrinfeldCurve_exists_ringEquiv_drinfeldFunctionField_algebraMap_eq_and_hFunctionFieldAction_eq_of_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

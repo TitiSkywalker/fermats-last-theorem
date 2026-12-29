@@ -1,29 +1,25 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_AutomorphicForm_AdelicKernel
-import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
-import Definitions.Def_AutomorphicForm_GeometricRemainder
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Theorems.Thm_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AutomorphicForm_AdelicKernel
+public import Definitions.Def_AutomorphicForm_CanonicalTruncationDomain
+public import Definitions.Def_AutomorphicForm_GeometricRemainder
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Theorems.Thm_NumberField_AdelicLevel_exists_finset_forall_mem_of_valued_sub_le_of_mem_nhds_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nat_principalLevel_inf_finiteAdelicGL2Subgroup_subset_of_mem_nhds_one
 
 set_option autoImplicit false
@@ -107,16 +103,16 @@ theorem entries_of_mem_principalLevel {N : Ideal (𝓞 K)} {g : AdelicGL2 (𝓞 
   · have := hLgi.integral i j; rwa [egi] at this
   · fin_cases i <;> fin_cases j
     ·
-      have := hRg.lowerRight; rw [eR, hwg] at this; simpa using this
+      have := hRg.lowerRight; rw [eR, hwg] at this; exact this
     ·
       have := hRg.lowerLeft; rw [eR, hwg] at this; simpa using this
     · have := hLg.lowerLeft; rw [eg] at this; simpa using this
-    · have := hLg.lowerRight; rw [eg] at this; simpa using this
+    · have := hLg.lowerRight; rw [eg] at this; exact this
   · fin_cases i <;> fin_cases j
-    · have := hRgi.lowerRight; rw [eRi, hwgi] at this; simpa using this
+    · have := hRgi.lowerRight; rw [eRi, hwgi] at this; exact this
     · have := hRgi.lowerLeft; rw [eRi, hwgi] at this; simpa using this
     · have := hLgi.lowerLeft; rw [egi] at this; simpa using this
-    · have := hLgi.lowerRight; rw [egi] at this; simpa using this
+    · have := hLgi.lowerRight; rw [egi] at this; exact this
 
 theorem main
     (K : Type) [Field K] [NumberField K]

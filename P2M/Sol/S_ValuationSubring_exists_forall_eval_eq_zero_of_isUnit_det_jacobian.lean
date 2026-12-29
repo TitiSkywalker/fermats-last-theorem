@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_forall_eval_eq_zero_of_isUnit_det_jacobian
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
@@ -84,7 +90,7 @@ theorem chi_mem {B : Type*} [CommRing B] [Algebra A B] (n : Ideal B) (hn : n ≠
       have h1 : (((u⁻¹ : Aˣ) : A) : K) * (χ b)⁻¹ = 1 := by
         have := congrArg (fun a : A => (a : K)) (u.inv_mul)
         rw [hu] at this
-        simpa using this
+        exact this
       rw [← (mul_inv_eq_one₀ hb0).mp h1]
       exact SetLike.coe_mem _
     apply hone (b * algebraMap A B ⟨(χ b)⁻¹, hinv⟩) (n.mul_mem_left b (hmn _ hinv𝔪))

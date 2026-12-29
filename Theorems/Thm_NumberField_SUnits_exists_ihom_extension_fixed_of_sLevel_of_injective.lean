@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import P2M.Util
-import P2M.Sol.S_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
+module
+public import Mathlib
+public import Definitions.Def_ExtEndgame_ProductionDatum
+public import Definitions.Def_NumberField_SUnitsModule
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import P2M.Util
+public import P2M.Sol.S_NumberField_SUnits_exists_ihom_extension_fixed_of_sLevel_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open CategoryTheory NumberField IsDedekindDomain ExtCitation
 

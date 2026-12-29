@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
-import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
-import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Theorems.Thm_ModularForm_periodic_heckeU_comp_ofComplex
+public import Theorems.Thm_UpperHalfPlane_qCoeff_heckeU
+public import Theorems.Thm_UpperHalfPlane_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_UpperHalfPlane_eq_of_forall_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_hasNebentypus_inv_and_qCoeff_hecke_eigen_of_fricke
 
 set_option autoImplicit false
@@ -85,8 +90,7 @@ theorem frickeGL_mul_coe (γ : SL(2, ℤ)) (hγ : (M : ℤ) ∣ γ 1 0) :
   obtain ⟨c', hc'⟩ := hγ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
-      coe_frickeConj γ c' hc', hc'] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, coe_frickeConj γ c' hc', hc'] <;> ring
 
 end Fricke
 
@@ -183,7 +187,7 @@ theorem periodic_smul {G : ℍ → ℂ} (hG : Periodic (G ∘ ofComplex) 1) (c :
     Periodic ((c • G) ∘ ofComplex) 1 := by
   intro w
   have h2 := hG w
-  simp only [comp_apply, Pi.smul_apply, smul_eq_mul] at h2 ⊢
+  simp only [comp_apply, Pi.smul_apply] at h2 ⊢
   rw [h2]
 
 end Toolkit
@@ -202,7 +206,7 @@ theorem fricke_apply {g h : CuspForm (Γ₁ℝ M) k}
 omit [NeZero M] in
 theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) :
     ((γ 0 0 : ℤ) : ZMod M) * ((γ 1 1 : ℤ) : ZMod M) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := by simpa using Gamma0_mem.mp hγ
+  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hγ
   have hdet := γ.det_coe
   rw [Matrix.det_fin_two] at hdet
   have := congrArg (Int.cast : ℤ → ZMod M) hdet
@@ -251,7 +255,7 @@ theorem hasNebentypus_inv (ε : DirichletCharacter ℂ M) {g h : CuspForm (Γ₁
     have hne := UpperHalfPlane.ne_zero (γ • τ)
     rw [ModularGroup.sl_moeb, UpperHalfPlane.coe_smul_of_det_pos (by simp)] at hne
     apply hne
-    simp only [UpperHalfPlane.num, UpperHalfPlane.denom, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
+    simp only [UpperHalfPlane.num, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
       Matrix.SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Int.coe_castRingHom,
       Matrix.map_apply, Complex.ofReal_intCast]
     rw [h0, zero_div]
@@ -390,13 +394,13 @@ theorem heckeDiagMatrix_mul_frickeGL (hp : p ≠ 0) :
     heckeDiagMatrix p * frickeGL M = frickeGL M * heckeMatrix p 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, val_heckeMatrix hp, val_heckeDiagMatrix hp, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, val_heckeMatrix hp, val_heckeDiagMatrix hp]
 
 theorem heckeMatrix_zero_mul_frickeGL (hp : p ≠ 0) :
     heckeMatrix p 0 * frickeGL M = frickeGL M * heckeDiagMatrix p := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, val_heckeMatrix hp, val_heckeDiagMatrix hp, mul_comm]
+    simp [Matrix.mul_apply, val_heckeMatrix hp, val_heckeDiagMatrix hp, mul_comm]
 
 end Matrices
 
@@ -485,8 +489,8 @@ theorem heckeMatrix_mul_frickeGL (hp : p ≠ 0) (j j' q : ℕ) (h : M * j * j' +
   have hreal : (M : ℝ) * j * j' + 1 = p * q := by exact_mod_cast h
   ext i i'
   fin_cases i <;> fin_cases i' <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, val_heckeMatrix hp, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
-      gam] <;> nlinarith [hreal]
+    simp [Matrix.mul_apply, val_heckeMatrix hp, Matrix.SpecialLinearGroup.coe_GL_coe_matrix,
+      gam] <;> linarith [hreal]
 
 end Gam
 

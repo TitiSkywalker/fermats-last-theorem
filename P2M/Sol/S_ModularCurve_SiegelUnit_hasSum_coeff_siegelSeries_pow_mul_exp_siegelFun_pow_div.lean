@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import Definitions.Def_ModularCurve_LevelFunctionField
-import Theorems.Thm_ModularCurve_hasSum_qParam_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import Definitions.Def_ModularCurve_LevelFunctionField
+public import Theorems.Thm_ModularCurve_hasSum_qParam_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div
 
 set_option autoImplicit false
@@ -607,8 +612,7 @@ theorem siegel_streams (N r : ℕ) (hrN : r < N) (ζ ζ' w : ℂ) (hw : ‖w‖ 
     · rw [if_neg hr0.ne', tprod_ite_natCast_eq N r hr0 hrN (fun m => 1 - ζ * w ^ m)]
 
       have hA' : Multipliable fun n : ℕ => 1 - ζ * w ^ ((n + 1) * N + r) := hA
-      have := tprod_eq_zero_mul' (f := fun n : ℕ => 1 - ζ * w ^ (n * N + r)) (by
-        simpa using hA')
+      have := tprod_eq_zero_mul' (f := fun n : ℕ => 1 - ζ * w ^ (n * N + r)) (hA')
       simpa using this
   rw [hAeq, hBeq, mul_assoc]
 
@@ -626,7 +630,7 @@ theorem tprod_Pc_eval (N : ℕ) (hN : 0 < N) (r : ℕ) (hr : r < N) (u v : ℂ) 
         (((summable_geometric_of_lt_one (norm_nonneg _) hx).mul_left ‖u‖).comp_injective
           (add_left_injective 1))
       split_ifs
-      · simp [norm_mul, norm_pow]
+      · simp [norm_mul]
       · rw [sub_self, norm_zero]; exact mul_nonneg (norm_nonneg _) (pow_nonneg (norm_nonneg _) _)
     simpa using multipliable_one_add_of_summable hs
   have hB : Multipliable fun k : ℕ =>
@@ -637,12 +641,12 @@ theorem tprod_Pc_eval (N : ℕ) (hN : 0 < N) (r : ℕ) (hr : r < N) (u v : ℂ) 
         (((summable_geometric_of_lt_one (norm_nonneg _) hx).mul_left ‖v‖).comp_injective
           (add_left_injective 1))
       split_ifs
-      · simp [norm_mul, norm_pow]
+      · simp [norm_mul]
       · rw [sub_self, norm_zero]; exact mul_nonneg (norm_nonneg _) (pow_nonneg (norm_nonneg _) _)
     simpa using multipliable_one_add_of_summable hs
   rw [hA.tprod_mul hB, ← siegel_streams N r hr u v x hx]
   split_ifs with h
-  · subst h; simp only [pow_zero, mul_one]; ring
+  · subst h; simp only [pow_zero]; ring
   · ring
 
 end ArchSkel
@@ -674,11 +678,11 @@ def M2 : ℂ[X] := (1 + X) ^ 2
 
 theorem coeff_one_sub_C_mul_X (u : ℂ) (j : ℕ) :
     ((1 : ℂ[X]) - C u * X).coeff j = if j = 0 then 1 else if j = 1 then -u else 0 := by
-  rcases j with _ | _ | j <;> simp [Polynomial.coeff_one, Polynomial.coeff_X]
+  rcases j with _ | _ | j <;> simp [Polynomial.coeff_one]
 
 theorem Pc_coeff_zero (N r : ℕ) (u v : ℂ) (k : ℕ) : (Pc N r u v k).coeff 0 = 1 := by
   unfold Pc
-  split_ifs <;> simp [Polynomial.coeff_one, Polynomial.mul_coeff_zero]
+  split_ifs <;> simp [Polynomial.mul_coeff_zero]
 
 theorem M2_coeff_zero : M2.coeff 0 = 1 := by
   simp [M2, Polynomial.coeff_one_add_X_pow]
@@ -853,10 +857,10 @@ def Pv (N r : ℕ) (v : ℂ) (k : ℕ) : ℂ[X] := if ((k + 1 : ℕ) : ZMod N) =
 theorem Pc_eq_Pu_mul_Pv (N r : ℕ) (u v : ℂ) (k : ℕ) : Pc N r u v k = Pu N r u k * Pv N r v k := rfl
 
 theorem Pu_coeff_zero (N r : ℕ) (u : ℂ) (k : ℕ) : (Pu N r u k).coeff 0 = 1 := by
-  unfold Pu; split_ifs <;> simp [Polynomial.coeff_one]
+  unfold Pu; split_ifs <;> simp
 
 theorem Pv_coeff_zero (N r : ℕ) (v : ℂ) (k : ℕ) : (Pv N r v k).coeff 0 = 1 := by
-  unfold Pv; split_ifs <;> simp [Polynomial.coeff_one]
+  unfold Pv; split_ifs <;> simp
 
 theorem fac_one_sub_C_mul_X (u : ℂ) (k : ℕ) :
     fac (fun _ : ℕ => (1 - Polynomial.C u * Polynomial.X : ℂ[X])) k = (1 - PowerSeries.C u * PowerSeries.X ^ (k + 1) : PowerSeries ℂ) := by
@@ -908,8 +912,7 @@ theorem W_Pu_eq (N r : ℕ) (hrN : r < N) (u : ℂ) :
   · rw [if_neg hr0.ne', tprod_ite_natCast_eq_gen N r hr0 hrN (fun m => (1 - PowerSeries.C u * PowerSeries.X ^ m : PowerSeries ℂ))]
     have hA' : Multipliable fun n : ℕ => (1 - PowerSeries.C u * PowerSeries.X ^ ((n + 1) * N + r) : PowerSeries ℂ) :=
       multipliable_one_sub_C_mul_X_pow u _ fun n => by nlinarith
-    have hsplit := tprod_eq_zero_mul' (f := fun n : ℕ => (1 - PowerSeries.C u * PowerSeries.X ^ (n * N + r) : PowerSeries ℂ)) (by
-      simpa using hA')
+    have hsplit := tprod_eq_zero_mul' (f := fun n : ℕ => (1 - PowerSeries.C u * PowerSeries.X ^ (n * N + r) : PowerSeries ℂ)) (hA')
     simp only [zero_mul, zero_add] at hsplit
     rw [hsplit]
     congr 1

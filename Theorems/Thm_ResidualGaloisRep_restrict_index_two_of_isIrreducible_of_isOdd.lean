@@ -1,7 +1,13 @@
-import Mathlib.FieldTheory.KrullTopology
-import Definitions.Def_GaloisRep_Residual
-import P2M.Util
-import P2M.Sol.S_ResidualGaloisRep_restrict_index_two_of_isIrreducible_of_isOdd
+module
+public import Mathlib.FieldTheory.KrullTopology
+public import Definitions.Def_GaloisRep_Residual
+public import P2M.Util
+public import P2M.Sol.S_ResidualGaloisRep_restrict_index_two_of_isIrreducible_of_isOdd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ResidualGaloisRep.restrict_index_two_of_isIrreducible_of_isOdd {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) (ρ : ResidualGaloisRep (ZMod p))
     (hirr : ρ.IsIrreducible) (hodd : ρ.IsOdd)

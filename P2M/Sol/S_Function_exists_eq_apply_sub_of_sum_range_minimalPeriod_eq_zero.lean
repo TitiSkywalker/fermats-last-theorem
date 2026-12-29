@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Function_exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ theorem idx_apply (x : X) :
       rw [hstep, ← hb, iterate_idx]
     exact (iterate_eq_iterate_iff_of_lt_minimalPeriod hlt' h).mp heq
   · right
-    have heq : idx f hf x + 1 = minimalPeriod f (base f hf x) := le_antisymm hlt (by exact h)
+    have heq : idx f hf x + 1 = minimalPeriod f (base f hf x) := le_antisymm hlt (h)
     refine ⟨?_, heq⟩
     have : f x = base f hf x := by
       rw [← hstep, heq]

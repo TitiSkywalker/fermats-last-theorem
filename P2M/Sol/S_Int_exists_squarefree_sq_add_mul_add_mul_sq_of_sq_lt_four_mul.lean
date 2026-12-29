@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Nat_exists_squarefree_sq_add
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Nat_exists_squarefree_sq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Int_exists_squarefree_sq_add_mul_add_mul_sq_of_sq_lt_four_mul
 
 set_option autoImplicit false

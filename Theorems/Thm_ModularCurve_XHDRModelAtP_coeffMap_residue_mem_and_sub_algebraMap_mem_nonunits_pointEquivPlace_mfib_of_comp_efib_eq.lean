@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import P2M.Util
-import P2M.Sol.S_ModularCurve_XHDRModelAtP_coeffMap_residue_mem_and_sub_algebraMap_mem_nonunits_pointEquivPlace_mfib_of_comp_efib_eq
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import P2M.Sol.S_ModularCurve_XHDRModelAtP_coeffMap_residue_mem_and_sub_algebraMap_mem_nonunits_pointEquivPlace_mfib_of_comp_efib_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

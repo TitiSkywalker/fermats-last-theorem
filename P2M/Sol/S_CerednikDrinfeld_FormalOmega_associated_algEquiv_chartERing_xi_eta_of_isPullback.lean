@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlanePoints
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneChartRings
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_eq_of_inEdgeChart_of_line_eq
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_associated_algEquiv_chartERing_xi_eta_of_isPullback
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀
 
@@ -70,7 +75,7 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
     coord B i (b ⊗ₜ[𝒪] w) = b * algebraMap 𝒪 B (coordEquiv w i) := by
   show (Algebra.TensorProduct.basis B stdBasis).repr (b ⊗ₜ[𝒪] w) i = _
   rw [Algebra.TensorProduct.basis_repr_tmul]
-  simp [stdBasis, Module.Basis.ofEquivFun_repr_apply]
+  simp [Module.Basis.ofEquivFun_repr_apply]
   rfl
 
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
@@ -103,7 +108,7 @@ theorem eq_of_span_one_tmul_add_tmul_eq (b b' : B)
   obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp hmem
   have h1 := congrArg (coord B 1) ht
   have h0 := congrArg (coord B 0) ht
-  simp only [map_smul, map_add, coord_tmul_stdBasisVec, smul_eq_mul] at h0 h1
+  simp only [map_smul, map_add, coord_tmul_stdBasisVec] at h0 h1
   simp at h0 h1
   rw [h0, one_mul] at h1
   exact h1.symm
@@ -286,7 +291,7 @@ theorem det_not_mem (M : GL (Fin 2) 𝒪) (I : Ideal 𝒪) (hI : I ≠ ⊤) (h01
   have key : (M : Matrix (Fin 2) (Fin 2) 𝒪) 0 0 * (M : Matrix (Fin 2) (Fin 2) 𝒪) 1 1 ∉ I := by
     intro hmem
     apply hI
-    exact Ideal.eq_top_of_isUnit_mem _ (by simpa using I.sub_mem hmem h01) hdet
+    exact Ideal.eq_top_of_isUnit_mem _ (I.sub_mem hmem h01) hdet
   exact ⟨fun h => key (I.mul_mem_right _ h), fun h => key (I.mul_mem_left _ h)⟩
 
 omit [Fact r.Prime] [IsDomain 𝒪] in
@@ -300,7 +305,7 @@ theorem det_not_mem' (M : GL (Fin 2) 𝒪) (I : Ideal 𝒪) (hI : I ≠ ⊤) (h0
   have key : (M : Matrix (Fin 2) (Fin 2) 𝒪) 0 1 * (M : Matrix (Fin 2) (Fin 2) 𝒪) 1 0 ∉ I := by
     intro hmem
     apply hI
-    exact Ideal.eq_top_of_isUnit_mem _ (by simpa using I.sub_mem h00 hmem) hdet
+    exact Ideal.eq_top_of_isUnit_mem _ (I.sub_mem h00 hmem) hdet
   exact ⟨fun h => key (I.mul_mem_right _ h), fun h => key (I.mul_mem_left _ h)⟩
 
 end Units
@@ -332,7 +337,7 @@ theorem col_identity (γ δ δ' : GL (Fin 2) K) (s : Kˣ) (m : Matrix (Fin 2) (F
   rw [e, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, mulVec_single_one,
     show (fun i => m.map (algebraMap 𝒪 K) i j) =
       algebraMap 𝒪 K (m 0 j) • (Pi.single 0 1 : Fin 2 → K) + algebraMap 𝒪 K (m 1 j) • (Pi.single 1 1 : Fin 2 → K) from by
-        ext i; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply, Algebra.smul_def],
+        ext i; fin_cases i <;> fin_cases j <;> simp [Algebra.smul_def],
     Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul,
     algebraMap_smul, algebraMap_smul]
 
@@ -396,14 +401,14 @@ theorem mem_act_g₁_iff (v : Fin 2 → K) :
     obtain ⟨w, hw, rfl⟩ := mem_latticeMap.mp hv
     obtain ⟨a, ha⟩ := hw 0
     refine ⟨⟨a, ?_⟩, ?_⟩
-    · rw [g₁_mulVec π g₁ hg₁]; simp [← ha, map_mul]
-    · rw [g₁_mulVec π g₁ hg₁]; simpa using hw 1
+    · rw [g₁_mulVec π g₁ hg₁]; simp [← ha]
+    · rw [g₁_mulVec π g₁ hg₁]; exact hw 1
   · rintro ⟨⟨a, ha⟩, ⟨c, hc⟩⟩
     refine mem_latticeMap.mpr ⟨![algebraMap 𝒪 K a, algebraMap 𝒪 K c], ?_, ?_⟩
     · intro i; fin_cases i; exacts [⟨a, rfl⟩, ⟨c, rfl⟩]
     · rw [g₁_mulVec π g₁ hg₁]
       ext i; fin_cases i
-      · simp [ha, map_mul]
+      · simp [ha]
       · simp [hc]
 
 include hg₁ in
@@ -512,14 +517,14 @@ theorem latticeMap_act_g₁_eq_of_homothetic' (h : GL (Fin 2) K)
   rw [Pi.smul_apply, Pi.single_eq_same, smul_eq_mul, mul_one] at ha
 
   have he1 : (Pi.single 1 1 : Fin 2 → K) ∈ M₁ :=
-    (mem_act_g₁_iff π g₁ hg₁ _).mpr ⟨⟨0, by simp⟩, by simpa using IsLocalization.isInteger_one (R := 𝒪)⟩
+    (mem_act_g₁_iff π g₁ hg₁ _).mpr ⟨⟨0, by simp⟩, IsLocalization.isInteger_one (R := 𝒪)⟩
   have hπe1 : ((unitK K π hπ0 : Kˣ) : K) • (Pi.single 1 1 : Fin 2 → K) ∈ latticeMap (scalarGL μ⁻¹) (stdLattice 𝒪 K) :=
     h2 (mem_latticeMap_scalarGL.mpr ⟨_, he1, rfl⟩)
   obtain ⟨w, hw, hw'⟩ := mem_latticeMap_scalarGL.mp hπe1
   obtain ⟨b, hb⟩ := hw 1
   have hab : a * b = 1 := by
     have e := congrFun hw' 1
-    simp only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one, unitK_coe] at e
+    simp only [Pi.smul_apply, smul_eq_mul, Pi.single_eq_same, mul_one] at e
     rw [ha, ← hb, ← map_mul] at e
     have e2 : π * a * b = π := IsFractionRing.injective 𝒪 K e
     have e3 : π * (a * b) = π * 1 := by rw [mul_one]; linear_combination e2
@@ -561,7 +566,7 @@ theorem entries_of_conj (m m' : Matrix (Fin 2) (Fin 2) 𝒪)
   rw [hg₁] at h
   have e := fun i j => congrFun (congrFun h i) j
   have e00 := e 0 0; have e01 := e 0 1; have e10 := e 1 0; have e11 := e 1 1
-  simp only [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.map_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, one_mul, mul_one] at e00 e01 e10 e11
   refine ⟨hinj (mul_left_cancel₀ hπK (e00.trans (mul_comm _ _))), hinj ?_, hinj ?_, hinj e11⟩
   · rw [map_mul]; exact e01
@@ -579,7 +584,7 @@ theorem entries_of_conj' (m m' : Matrix (Fin 2) (Fin 2) 𝒪)
   have e := fun i j => congrFun (congrFun h i) j
   have e00 := e 0 0; have e01 := e 0 1; have e10 := e 1 0; have e11 := e 1 1
   simp only [Matrix.smul_apply, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.map_apply, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons, one_mul, mul_one, smul_eq_mul] at e00 e01 e10 e11
+    Matrix.cons_val_one, one_mul, mul_one, smul_eq_mul] at e00 e01 e10 e11
   refine ⟨hinj (mul_left_cancel₀ hπK ?_), hinj (mul_left_cancel₀ hπK e01), hinj (mul_left_cancel₀ hπK ?_), hinj ?_⟩
   · rw [e00, map_mul]; ring
   · rw [e10, mul_comm]
@@ -700,7 +705,7 @@ theorem caseB (g : GL (Fin 2) K)
         g₁ * Matrix.GeneralLinearGroup.map (algebraMap 𝒪 K) m' * g₁ := by
       rw [hm, hm']; group
     have e' := congrArg (fun u : GL (Fin 2) K => (u : Matrix (Fin 2) (Fin 2) K)) e
-    simp only [Units.val_mul, coe_map, scalarGL_coe, Matrix.smul_mul, Matrix.one_mul] at e'
+    simp only [Units.val_mul, scalarGL_coe, Matrix.smul_mul, Matrix.one_mul] at e'
     rw [← unitK_coe (K := K) π hπ0]
     exact e'
 
@@ -890,7 +895,7 @@ theorem transportPoint_A (g : GL (Fin 2) K)
   have r'00 : aA ((m' : Matrix (Fin 2) (Fin 2) 𝒪) 0 0) = aA ((m : Matrix (Fin 2) (Fin 2) 𝒪) 0 0) := by rw [e00]
   have r'11 : aA ((m' : Matrix (Fin 2) (Fin 2) 𝒪) 1 1) = aA ((m : Matrix (Fin 2) (Fin 2) 𝒪) 1 1) := by rw [e11]
   have rel : N * D' = ξ * η * (D * N') := by
-    simp only [hN, hD, hN', hD', r01, r'10, r'00, r'11]; ring
+    simp only [hN, hN', hD', r01, r'10, r'00, r'11]; ring
   refine ⟨ξ', η', ?_, ?_, ?_, ?_, ?_, ?_⟩
   ·
     rw [← hξη]
@@ -1000,7 +1005,7 @@ theorem transportPoint_B (g : GL (Fin 2) K)
   have r01 : aA ((m : Matrix (Fin 2) (Fin 2) 𝒪) 0 1) = aA ((m' : Matrix (Fin 2) (Fin 2) 𝒪) 0 1) := by rw [e01]
   have r10 : aA ((m : Matrix (Fin 2) (Fin 2) 𝒪) 1 0) = aA ((m' : Matrix (Fin 2) (Fin 2) 𝒪) 1 0) := by rw [e10]
   have rel : N * D' = ξ * η * (D * N') := by
-    simp only [hN, hD, hN', hD', r00, r'11, r01, r10]; ring
+    simp only [hN, hD, hD', r00, r'11, r01, r10]; ring
   refine ⟨ξ', η', ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [← hξη]
     have e : ξ' * η' * (D * N') = ξ * η * (D * N') := by

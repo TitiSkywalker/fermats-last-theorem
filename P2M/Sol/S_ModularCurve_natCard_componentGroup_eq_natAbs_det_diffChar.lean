@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
-import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ComponentGroupKirchhoff
+public import Theorems.Thm_ModularCurve_natCard_componentGroup_eq_natAbs_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_natCard_componentGroup_eq_natAbs_det_diffChar
 
 open ModularCurve Module

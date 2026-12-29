@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_mem_preimage_basicOpen_iff
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesProjPresentation
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_ProjPresentation_mem_preimage_basicOpen_iff
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_tensorSections
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_tensorPow
 
 set_option autoImplicit false
@@ -112,7 +117,7 @@ theorem isFrameOn_of_eq_unit_smul (hs : IsFrameOn s V) {W : X.Opens} (hWU : W �
       = X.presheaf.map (homOfLE hW'W).op u • M.presheaf.map (homOfLE hW'U).op s := by
     have := congrArg (M.presheaf.map (homOfLE hW'W).op) ht
     rw [Modules.map_smul] at this
-    simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp] at this
+    simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp] at this
     exact this
   set v := X.presheaf.map (homOfLE hW'W).op u with hv
   have hv' : IsUnit v := hu.map _
@@ -204,7 +209,7 @@ include hb
 theorem Uw_const (i : Fin (N + 1)) : Uw 𝔓 b (fun _ => i) = chart 𝔓 i := by
   show 𝔓.toProj ⁻¹ᵁ _ = 𝔓.toProj ⁻¹ᵁ _
   congr 1
-  rw [show wordMonomial b (fun _ : Fin b => i) = MvPolynomial.X i ^ b by simp [wordMonomial, Finset.prod_const]]
+  rw [show wordMonomial b (fun _ : Fin b => i) = MvPolynomial.X i ^ b by simp [Finset.prod_const]]
   exact Proj.basicOpen_pow (𝒜 N) _ b hb
 
 theorem iSup_Uw : ⨆ w : Fin b → Fin (N + 1), Uw 𝔓 b w = ⊤ := by

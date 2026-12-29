@@ -1,16 +1,21 @@
-import Definitions.Def_TaylorWiles_Primes
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Mathlib.RingTheory.Invariant.Profinite
-import Mathlib.FieldTheory.Galois.Profinite
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.FieldTheory.Normal.Closure
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Algebra.Rat
-import P2M.Util
+module
+public import Definitions.Def_TaylorWiles_Primes
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Mathlib.RingTheory.Invariant.Profinite
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.FieldTheory.Normal.Closure
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Lie.OfAssociative
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_isFrobenius_lift_arithFrobAt
 
 open scoped NumberField Pointwise
@@ -151,13 +156,13 @@ theorem solution
   have hℓQ : ((ℓ : ℤ) : 𝓞 E) ∈ Q := by
     have := (Ideal.mem_of_liesOver Q (FrobeniusDensity.ratPrimeIdeal ℓ) (ℓ : ℤ)).mp
       (Ideal.mem_span_singleton_self _)
-    simpa using this
+    exact this
   have hℓQt : ((ℓ : ℕ) : 𝓞 ℚ̄) ∈ Qt := by
     have h2 := (Ideal.mem_of_liesOver Qt Q ((ℓ : ℤ) : 𝓞 E)).mp hℓQ
-    simpa using h2
+    exact h2
   haveI : Fact ℓ.Prime := ⟨hℓ⟩
   haveI hchar : CharP (𝓞 ℚ̄ ⧸ Qt) ℓ :=
-    (CharP.charP_iff_prime_eq_zero hℓ).mpr ((Ideal.Quotient.eq_zero_iff_mem).mpr (by simpa using hℓQt))
+    (CharP.charP_iff_prime_eq_zero hℓ).mpr ((Ideal.Quotient.eq_zero_iff_mem).mpr (hℓQt))
   let F : 𝓞 ℚ̄ ⧸ Qt →+* 𝓞 ℚ̄ ⧸ Qt := frobenius (𝓞 ℚ̄ ⧸ Qt) ℓ
   have hFbij : Function.Bijective F := by
     refine ⟨frobenius_inj _ _, fun y => ?_⟩

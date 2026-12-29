@@ -1,48 +1,38 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_GroupCohomology_Corestriction2
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_GroupCohomology_RepPi
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Definitions.Def_NumberField_FiniteSIdeleModule
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_SIdeleClassModule
-import Definitions.Def_NumberField_SUnitsModule
-import Definitions.Def_ExtEndgame_ProductionDatum
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_ContinuousH2Map
-import Theorems.Thm_groupCohomology_exists_continuousH2SrInflation_eq
-import Theorems.Thm_groupCohomology_continuousH2SrInflation_H2pi_eq_of_le
-import Theorems.Thm_groupCohomology_Cores_cores_map_res_eq_index_smul
-import Theorems.Thm_NumberField_LevelArith_exists_addEquiv_quotientToInvariants_sUnitsMaxRep_sUnitsRep
-import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
-import Theorems.Thm_NumberField_LevelArith_sUnitsMaxRep_smooth_and_divisible
-import Theorems.Thm_NumberField_LevelArith_exists_level_coboundary_of_isPGroup_of_map_diag_H2pi_eq_zero_sUnitsMaxRep
-import Theorems.Thm_NumberField_PlaceDecomp_exists_fundamentalClass_units_adicCompletion
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
-import Theorems.Thm_NumberField_ramificationIdx_under_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup
-import Theorems.Thm_groupCohomology_H2inf_injective_of_subsingleton_H1_res
-import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
-import Theorems.Thm_NumberField_SIdele_bijective_groupCohomology_localCoordinates_of_ramificationIdx_eq_one
-import Theorems.Thm_NumberField_LevelArith_sUnitsMaxStable_eq_sUnitsMax
-import Theorems.Thm_NumberField_existsUnique_heightOneSpectrum_forall_map_mem_iff_valuation_le_one
-import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
-import Theorems.Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_NumberField_SIdeleModule
+public import Definitions.Def_GroupCohomology_Corestriction2
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Theorems.Thm_groupCohomology_exists_continuousH2SrInflation_eq
+public import Theorems.Thm_groupCohomology_continuousH2SrInflation_H2pi_eq_of_le
+public import Theorems.Thm_groupCohomology_Cores_cores_map_res_eq_index_smul
+public import Theorems.Thm_NumberField_LevelArith_exists_addEquiv_quotientToInvariants_sUnitsMaxRep_sUnitsRep
+public import Theorems.Thm_IntermediateField_exists_normal_isUnramifiedOutside_of_le
+public import Theorems.Thm_NumberField_LevelArith_sUnitsMaxRep_smooth_and_divisible
+public import Theorems.Thm_NumberField_LevelArith_exists_level_coboundary_of_isPGroup_of_map_diag_H2pi_eq_zero_sUnitsMaxRep
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_fundamentalClass_units_adicCompletion
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+public import Theorems.Thm_NumberField_PlaceDecomp_forall_smul_eq_iff_mem_range_adicCompletionSemialgHom
+public import Theorems.Thm_NumberField_ramificationIdx_under_eq_one_of_forall_liesOverPrime_inertiaSubgroupIn_le_fixingSubgroup
+public import Theorems.Thm_groupCohomology_H2inf_injective_of_subsingleton_H1_res
+public import Theorems.Thm_groupCohomology_coindIso_hom_eq_map_subtype_comp_map_eval_one
+public import Theorems.Thm_NumberField_SIdele_bijective_groupCohomology_localCoordinates_of_ramificationIdx_eq_one
+public import Theorems.Thm_ValuationSubring_decompositionSubgroup_padicPlace_le_closure_range_localGaloisToGlobal
+public import Theorems.Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_eq_zero_of_forall_continuousH2Map_primeLocal_eq_zero_pPrimary_continuousH2Sr_sUnitsMax
 attribute [-instance] FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion NumberField.AdelicHaar.locallyCompactSpace_adeleRing NumberField.AdelicHaar.finite_residueField_adicCompletionIntegers NumberField.AdelicHaar.locallyCompactSpace_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_finiteAdeleRing NumberField.AdelicHaar.compactSpace_adicCompletionIntegers NumberField.AdelicHaar.t2Space_finiteAdeleRing NumberField.AdelicHaar.t2Space_matrix_adeleRing NumberField.AdelicHaar.t2Space_adeleRing NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers NumberField.AdelicHaar.t2Space_gl_adeleRing NumberField.AdelicHaar.locallyCompactSpace_matrix_adeleRing NumberField.AdelicHaar.t2Space_infiniteAdeleRing NumberField.AdelicHaar.properSpace_adicCompletion M4aHerbrand.Bridge.instT2SpaceAdeleRing M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup LanglandsTunnell.P2.Artin.ArtinPairCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTENΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instFE LanglandsTunnell.P2.Artin.ArtinPairCore.instAKE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKN LanglandsTunnell.P2.Artin.ArtinPairCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEΘ
 attribute [-instance] LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instAjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instCΘ LanglandsTunnell.P2.Artin.ArtinFieldCore.instFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNZq LanglandsTunnell.P2.Artin.ArtinPairCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKjE LanglandsTunnell.P2.Artin.ArtinFieldCore.instCN LanglandsTunnell.P2.Artin.ArtinFieldCore.instANΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKLN LanglandsTunnell.P2.Artin.ArtinPairCore.instGEN LanglandsTunnell.P2.Artin.ArtinPairCore.instAiE LanglandsTunnell.P2.Artin.instCommGroupIp LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instAEN LanglandsTunnell.P2.Artin.ArtinPairCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instALN LanglandsTunnell.P2.Artin.ArtinFieldCore.instFN LanglandsTunnell.P2.Artin.ArtinPairCore.instAKN LanglandsTunnell.P2.Artin.ArtinFieldCore.instSTKEN LanglandsTunnell.P2.Artin.ArtinFieldCore.instGEΘ LanglandsTunnell.P2.Artin.ArtinPairCore.instSTKiE LanglandsTunnell.P2.Artin.ArtinFieldCore.instNFN LanglandsTunnell.P2.Artin.ArtinFieldCore.instAKE LanglandsTunnell.P2.Artin.ArtinPairCore.instNFE LanglandsTunnell.P2.Artin.ArtinFieldCore.instALN LanglandsTunnell.P2.Artin.primeAbove_liesOver LanglandsTunnell.P2.Artin.isGaloisGroup_ringOfIntegers LanglandsTunnell.P2.Artin.primeAbove_isMaximal LanglandsTunnell.P2.Artin.primeAbove_finite Deep.NTSupply.instNormalRayClassSubgroup instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace
@@ -235,7 +225,7 @@ private theorem subsingleton_stabilizer_of_sq_eq_neg_one {E K : Type} [Field E] 
     obtain ⟨i, hi⟩ := hi
     have hsq : (hφ.embedding i) ^ 2 = -1 := by
       rw [← map_pow, hi, map_neg, map_one]
-    nlinarith [sq_nonneg (hφ.embedding i)]
+    linarith [sq_nonneg (hφ.embedding i)]
   rw [hunr.stabilizer_eq_bot]
   infer_instance
 
@@ -259,7 +249,7 @@ private theorem eq_zero_of_stabilizer {E K : Type} [Field E] [Field K] [Algebra 
 private theorem exists_sq_eq_neg_one_of_le {L L' : IntermediateField ℚ (AlgebraicClosure ℚ)}
     (hLL' : L ≤ L') (h4 : ∃ i ∈ L, i ^ 2 = -1) : ∃ i : ↥L', i ^ 2 = -1 := by
   obtain ⟨i, hi, hsq⟩ := h4
-  exact ⟨⟨i, hLL' hi⟩, Subtype.ext (by simpa using hsq)⟩
+  exact ⟨⟨i, hLL' hi⟩, Subtype.ext (hsq)⟩
 
 private theorem eq_zero_of_localUnits (E K : Type) [Field E] [NumberField E] [Field K]
     [NumberField K] [Algebra E K] (p : ℕ) (hp : p.Prime)
@@ -406,7 +396,7 @@ private theorem H2π_eq_zero_of_surjective_of_forall_eq_sub_add
   apply hj
   have hu' := congrFun hu ((g₁ : G ⧸ N), (g₂ : G ⧸ N))
   have hu'' := congrArg (fun s : A.quotientToInvariants N => (s : A)) hu'
-  simp only [d₁₂_hom_apply, Submodule.coe_add, Submodule.coe_sub, hFρ] at hu''
+  simp only [d₁₂_hom_apply, Submodule.coe_add, hFρ] at hu''
   simp only [d₁₂_hom_apply, map_add, map_sub, hjρ, hv, hs₁, hs₂, hs₁₂]
   exact hu''
 
@@ -465,7 +455,7 @@ private theorem H2π_eq_zero_of_exists_coboundary_above (p : HeightOneSpectrum (
   · intro σ b
     apply Additive.toMul.injective
     apply Units.ext
-    simp only [j, Rep.ofMulDistribMulAction_ρ_apply_apply, RingHom.toMonoidHom_eq_coe]
+    simp only [Rep.ofMulDistribMulAction_ρ_apply_apply, RingHom.toMonoidHom_eq_coe]
     exact hsemi σ _
   · intro a ha
     obtain ⟨z, hz⟩ := (forall_smul_eq_iff_mem_range_adicCompletionSemialgHom K K'' w''
@@ -473,7 +463,7 @@ private theorem H2π_eq_zero_of_exists_coboundary_above (p : HeightOneSpectrum (
       obtain ⟨σ, hσ, hσ1⟩ := hlift τ
       have h1 := ha σ hσ1
       have h2 := congrArg (fun t => ((Additive.toMul t : (w''.adicCompletion K'')ˣ) : w''.adicCompletion K'')) h1
-      simp only [Rep.ofMulDistribMulAction_ρ_apply_apply, toMul_ofMul, coe_smul_units] at h2
+      simp only [Rep.ofMulDistribMulAction_ρ_apply_apply, toMul_ofMul] at h2
       rw [smul_eq_smul_of_coe_eq E K K'' w'' τ σ hσ]
       exact h2)
     have hz0 : z ≠ 0 := by
@@ -531,7 +521,7 @@ private theorem NumberField.SIdele.localCoordinate_map_diag_H2π_eq_zero_of_exis
       ((groupCohomology.map (MonoidHom.id (K ≃ₐ[E] K)) (NumberField.SIdele.diag E K S) 2).hom
         (H2π (SUnits.sUnitsRep E K S) f)) = H2π _ F := by
     rw [coindIso_hom_eq_map_subtype_comp_map_eval_one _ 2 ev hev]
-    simp only [F, ModuleCat.hom_comp, LinearMap.comp_apply, H2π_comp_map_apply]
+    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, H2π_comp_map_apply]
     rfl
   rw [hcoord]
 
@@ -547,7 +537,7 @@ private theorem NumberField.SIdele.localCoordinate_map_diag_H2π_eq_zero_of_exis
   rw [← hy g h, hF, ha, hb, toMul_ofMul]
   congr 1
   ext1
-  simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, SUnits.loc]
+  simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, SUnits.loc]
   exact (HeightOneSpectrum.Extension.adicCompletionSemialgHom_coe K K'' _ _)
 end
 
@@ -882,7 +872,7 @@ private theorem exists_res_hom_of_addEquiv {G H : Type} [Group G] [Group H] (ι 
   letI := B.hV2
   exact ⟨Rep.homEquiv.symm
     { toFun := e, map_add' := e.map_add,
-      map_smul' := fun n x => by simpa using map_intCast_smul e ℤ ℤ n x,
+      map_smul' := fun n x => map_intCast_smul e ℤ ℤ n x,
       isIntertwining' := fun h => LinearMap.ext fun x => he h x },
     e.bijective, fun _ => rfl⟩
 
@@ -1759,7 +1749,7 @@ private theorem mk_mul_eq_of_mem (g s : ↥L'.fixingSubgroup)
     ((g * s : ↥L'.fixingSubgroup) : ↥L'.fixingSubgroup ⧸ F'.fixingSubgroup.comap L'.fixingSubgroup.subtype) =
       (g : ↥L'.fixingSubgroup ⧸ F'.fixingSubgroup.comap L'.fixingSubgroup.subtype) := by
   rw [QuotientGroup.eq]
-  simp only [mul_inv_rev, inv_mul_cancel_right, Subgroup.mem_comap]
+  simp only [mul_inv_rev, inv_mul_cancel_right]
   first | exact (Subgroup.inv_mem_iff _).2 hs | simpa only [Subgroup.coe_subtype, Subgroup.coe_inv] using (Subgroup.inv_mem_iff _).2 hs
 
 private theorem val_ρ_sub_add (g : ↥L'.fixingSubgroup) (u v w : sUnitsMaxRep S L') :
@@ -1935,13 +1925,11 @@ private theorem local_block (S : Finset Nat.Primes) (L L' F : IntermediateField 
   have hwex := PlaceConjugate.exists_forall_mem_iff_of_fixed' q ↥(levelField L' Kbig hL'K) σ
   obtain ⟨w'', hσ''⟩ := hwex
   have hunder : HeightOneSpectrum.under (𝓞 ↥(levelField L' F hL'F)) w'' =
-      PlaceAbove.above ↥L' ↥(levelField L' F hL'F) v.1 := by
-    exact PlaceConjugate.under_eq_of_forall_mem_iff _ _ _ _ hσK w'' hσ''
+      PlaceAbove.above ↥L' ↥(levelField L' F hL'F) v.1 := PlaceConjugate.under_eq_of_forall_mem_iff _ _ _ _ hσK w'' hσ''
 
   have hrange : ((AlgEquiv.restrictNormalHom ↥(levelField L' Kbig hL'K)).comp
         ((MulAut.conj σ).toMonoidHom.comp (primeLocalToGlobal q))).range =
-      PlaceDecomp.decomp ℚ ↥(levelField L' Kbig hL'K) w'' := by
-    exact PlaceConjugate.range_eq_decomp_of_forall_mem_iff' q ↥(levelField L' Kbig hL'K) w'' σ hσ''
+      PlaceDecomp.decomp ℚ ↥(levelField L' Kbig hL'K) w'' := PlaceConjugate.range_eq_decomp_of_forall_mem_iff' q ↥(levelField L' Kbig hL'K) w'' σ hσ''
   have hE : L' ≤ (IsScalarTower.toAlgHom ℚ ↥(levelField L' Kbig hL'K) (AlgebraicClosure ℚ)).fieldRange := by
     intro x hx
     exact ⟨levelFieldEquiv L' Kbig hL'K ⟨x, hL'K hx⟩, rfl⟩
@@ -1949,10 +1937,8 @@ private theorem local_block (S : Finset Nat.Primes) (L L' F : IntermediateField 
         ((AlgEquiv.restrictNormalHom ↥(levelField L' Kbig hL'K)).comp
           ((MulAut.conj σ).toMonoidHom.comp (primeLocalToGlobal q))) =
       PlaceDecomp.decomp ℚ ↥(levelField L' Kbig hL'K) w'' ⊓
-        (L'.comap (IsScalarTower.toAlgHom ℚ ↥(levelField L' Kbig hL'K) (AlgebraicClosure ℚ))).fixingSubgroup := by
-    exact PlaceConjugate.map_comap_fixingSubgroup_eq_of_forall_mem_iff' q ↥(levelField L' Kbig hL'K) w'' σ hσ'' L' hE
-  have hsurj : Function.Surjective (HasseLevelFurniture.resHom L' Kbig hL'K q σ w'' hrange) := by
-    exact HasseLevelFurniture.resHom_surjective L' Kbig hL'K q σ w'' hrange hmap
+        (L'.comap (IsScalarTower.toAlgHom ℚ ↥(levelField L' Kbig hL'K) (AlgebraicClosure ℚ))).fixingSubgroup := PlaceConjugate.map_comap_fixingSubgroup_eq_of_forall_mem_iff' q ↥(levelField L' Kbig hL'K) w'' σ hσ'' L' hE
+  have hsurj : Function.Surjective (HasseLevelFurniture.resHom L' Kbig hL'K q σ w'' hrange) := HasseLevelFurniture.resHom_surjective L' Kbig hL'K q σ w'' hrange hmap
 
   let jD : ↥(L'.fixingSubgroup.comap ((MulAut.conj σ).toMonoidHom.comp (primeLocalToGlobal q))) →*
       ↥(L.fixingSubgroup.comap ((MulAut.conj σ).toMonoidHom.comp (primeLocalToGlobal q))) :=
@@ -1963,7 +1949,7 @@ private theorem local_block (S : Finset Nat.Primes) (L L' F : IntermediateField 
       intro h0
       apply (sUnitsMaxRep.val S L (c (jD d))).ne_zero
       have h1 := congrArg (fun z : ↥(levelField L' Kbig hL'K) => (z : AlgebraicClosure ℚ)) h0
-      simp only [coe_levelFieldEquiv, ZeroMemClass.coe_zero] at h1
+      simp only [coe_levelFieldEquiv] at h1
       exact h1)
 
   have hc₁ : ∀ g s, HasseLevelFurniture.resHom L' Kbig hL'K q σ w'' hrange s = 1 → c₁ (g * s) = c₁ g := by
@@ -1971,7 +1957,7 @@ private theorem local_block (S : Finset Nat.Primes) (L L' F : IntermediateField 
     have hfix := HasseLevelFurniture.mem_fixingSubgroup_of_resHom_eq_one L' Kbig hL'K q σ w'' hrange s hs
     apply Units.ext
     apply Subtype.ext
-    simp only [c₁, Units.val_mk0, coe_levelFieldEquiv, map_mul]
+    simp only [c₁, coe_levelFieldEquiv, map_mul]
     exact hcconst (jD g) (jD s) hfix
 
   have hF : ∀ g h, Units.map (algebraMap ↥(levelField L' F hL'F) ↥(levelField L' Kbig hL'K)).toMonoidHom
@@ -2001,11 +1987,11 @@ private theorem local_block (S : Finset Nat.Primes) (L L' F : IntermediateField 
       fun _ _ => rfl
     apply Units.ext
     apply Subtype.ext
-    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_mul, Units.val_inv_eq_inv_val, c₁, Units.val_mk0,
+    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_mk0,
       HasseLevelFurniture.coe_resHom, HasseLevelFurniture.restrictNormalHom_levelGal, map_mul]
     rw [h5, hιg, hιg]
     push_cast
-    simp only [levelGal_apply_coe, coe_levelFieldEquiv]
+    simp only [levelGal_apply_coe]
     exact (hφval ((LevelRestriction.resLevel S L L' hΓ F f)
       ((HasseLevelFurniture.lamE L' q σ g : ↥L'.fixingSubgroup ⧸ F.fixingSubgroup.comap L'.fixingSubgroup.subtype),
         (HasseLevelFurniture.lamE L' q σ h :

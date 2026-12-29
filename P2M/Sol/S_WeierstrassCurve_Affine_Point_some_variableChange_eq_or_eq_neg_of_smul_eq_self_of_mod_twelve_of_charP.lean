@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_mul_heq
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_mul_heq
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_one_heq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_Affine_Point_some_variableChange_eq_or_eq_neg_of_smul_eq_self_of_mod_twelve_of_charP
 
 set_option autoImplicit false
@@ -205,7 +210,7 @@ theorem int_modEq_one_or_neg_one (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓ12 : ℓ % 
     exact h
   · right
     have h := (ZMod.intCast_eq_intCast_iff_dvd_sub (-1) n ℓ).mp (by push_cast; exact h1.symm)
-    simpa [sub_neg_eq_add] using h
+    simpa using h
 
 end K2BGuardAut
 

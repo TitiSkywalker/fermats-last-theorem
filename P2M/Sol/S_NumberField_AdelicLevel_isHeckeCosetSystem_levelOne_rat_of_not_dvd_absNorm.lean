@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LanglandsTunnell_RealizationDictionary
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_AutomorphicForm_ArchType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsCompact
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_LocalLanglands_HeckeCosetSystem
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LanglandsTunnell_RealizationDictionary
+public import Definitions.Def_AutomorphicForm_ArchType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicLevel_isHeckeCosetSystem_levelOne_rat_of_not_dvd_absNorm
 
 set_option autoImplicit false
@@ -203,8 +207,8 @@ private theorem finEmbed_scalar_eq_centralScalar (e : (FiniteAdeleRing (𝓞 ℚ
             FiniteAdeleRing (𝓞 ℚ) ℚ) from rfl]
     by_cases h : i = j
     · subst h
-      simp [Matrix.scalar_apply, Matrix.diagonal_apply_eq]
-    · simp [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ h, h]
+      simp [Matrix.scalar_apply]
+    · simp [Matrix.scalar_apply, h]
 
 end PeelSupply
 end AdelicDescentHE
@@ -394,7 +398,7 @@ private theorem valued_ball_one_mem_nhds {R : Type*} {Γ₀ : Type*} [Ring R]
     { y : R | Valued.v (y - b) < (1 : Γ₀) } ∈ nhds b := by
   rw [Valued.mem_nhds]
   refine ⟨1, fun y hy => ?_⟩
-  simp only [Set.mem_setOf_eq, Units.val_one] at hy
+  simp only [Set.mem_setOf_eq] at hy
   have h1 : Valued.v.restrict (y - b) < Valued.v.restrict 1 := by rwa [map_one]
   rw [Valuation.restrict_lt_iff] at h1
   simpa using h1
@@ -434,7 +438,7 @@ private theorem exists_intRing_valued_sub_lt_one (v : IsDedekindDomain.HeightOne
     calc Valued.v (algebraMap ℚ (v.adicCompletion ℚ) (algebraMap (𝓞 ℚ) ℚ a - q))
         = v.valuation ℚ (algebraMap (𝓞 ℚ) ℚ a - q) :=
           IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v _
-      _ < 1 := by simpa using ha
+      _ < 1 := ha
   have hfinal : (b : v.adicCompletion ℚ)
       - algebraMap ℚ (v.adicCompletion ℚ) (algebraMap (𝓞 ℚ) ℚ a)
       = ((b : v.adicCompletion ℚ) - algebraMap ℚ (v.adicCompletion ℚ) q)
@@ -810,7 +814,7 @@ private theorem weylGen_sq (p : Nat.Primes) :
     weylGen_entry_LD p,
     show Matrix.scalar (Fin 2) (piAdele p) = !![piAdele p, 0; 0, piAdele p] from by
       rw [Matrix.eta_fin_two (Matrix.scalar (Fin 2) (piAdele p))]
-      simp [Matrix.scalar_apply, Matrix.diagonal_apply_eq, Matrix.diagonal_apply_ne]]
+      simp [Matrix.scalar_apply, Matrix.diagonal_apply_ne]]
 
 private theorem central_mul_heckeGenAt_inv_eq_weyl_sandwich (p : Nat.Primes) :
     centralScalar (𝓞 ℚ) ℚ (Units.map (finIncl (𝓞 ℚ) ℚ)
@@ -911,7 +915,7 @@ private theorem upperTriQ_uni_mul (b c : ℚ) :
   ext i j
   fin_cases i <;> fin_cases j
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [Matrix.mul_apply]
     ring
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
   · simp [Matrix.mul_apply, Fin.sum_univ_two]
@@ -1425,7 +1429,7 @@ theorem isHeckeCosetSystem_comp_equiv {G : Type*} [Group G] {U : Subgroup G} {g 
   refine ⟨fun k => h.mem_doubleCoset (e k), fun x hx => ?_, fun k k' hkk' => ?_⟩
   · obtain ⟨i, hi⟩ := h.covers x hx
     exact ⟨e.symm i, by simpa using hi⟩
-  · exact e.injective (h.mk_injective (by simpa using hkk'))
+  · exact e.injective (h.mk_injective (hkk'))
 
 theorem pUnit_eq_of_val_eq (p : Nat.Primes) (ϖ : ((ratPrime p).adicCompletion ℚ)ˣ)
     (hϖ : (ϖ : (ratPrime p).adicCompletion ℚ) = algebraMap ℚ _ ((p : ℕ) : ℚ)) :

@@ -1,21 +1,18 @@
-import Theorems.Thm_CerednikDrinfeld_Mumford_apply_conj_eq_actZ_apply_of_apply_eq_pathCycle
-import Theorems.Thm_CerednikDrinfeld_Omega_theta_isometricAut
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import Definitions.Def_CerednikDrinfeld_MumfordVertexType
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ThetaMer
-import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_ValuationSubring_CompletionDecompositionAction
-import Mathlib.GroupTheory.Abelianization.Defs
-import P2M.Util
+module
+public import Theorems.Thm_CerednikDrinfeld_Mumford_apply_conj_eq_actZ_apply_of_apply_eq_pathCycle
+public import Theorems.Thm_CerednikDrinfeld_Omega_theta_isometricAut
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
+public import Definitions.Def_CerednikDrinfeld_MumfordQuotientNormalizer
+public import Definitions.Def_CerednikDrinfeld_ThetaMer
+public import Definitions.Def_CerednikDrinfeld_EquivariantUniformization
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_exists_monoidHom_theta_coeffMap_precomp_apply_eq_of_apply_eq
 
 set_option autoImplicit false
@@ -228,5 +225,5 @@ theorem solution
     congr 1
     group
   ·
-    simp only [PeriodDatum.coeffMap_apply, PeriodDatum.precomp_apply, LinearEquiv.coe_coe, hinv, hu, toMul_ofMul]
+    simp only [PeriodDatum.coeffMap_apply, PeriodDatum.precomp_apply, LinearEquiv.coe_coe, hinv, hu]
     rfl

@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_ModularCurve_LevelN_exists_monoidHom_algEquiv_fixedField_eq_adjoin
-import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
-import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_neg_forall_smul_eq
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_AlgebraicCurve_sum_ord_sub_one_le_two_mul_genusFF_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_ModularCurve_LevelN_exists_monoidHom_algEquiv_fixedField_eq_adjoin
+public import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_sub_pos_forall_smul_eq
+public import Theorems.Thm_ModularCurve_LevelN_exists_place_ord_neg_forall_smul_eq
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_AlgebraicCurve_sum_ord_sub_one_le_two_mul_genusFF_of_isSeparable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_twelve_mul_add_mul_index_le_genusFF
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom
 attribute [-instance] AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -63,7 +66,7 @@ theorem ST_smul_rho : (ModularGroup.S * ModularGroup.T) • rho = rho := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.specialLinearGroup_apply]
   simp only [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T]
-  simp only [Matrix.cons_mul, Matrix.vecMul_cons, Matrix.head_cons, Matrix.tail_cons,
+  simp only [Matrix.cons_mul, Matrix.vecMul_cons, Matrix.tail_cons,
     Matrix.empty_vecMul, Matrix.empty_mul]
   simp
   field_simp
@@ -78,7 +81,7 @@ theorem E₄_rho : ModularForm.E₄ rho = 0 := by
   rw [← ModularGroup.sl_moeb, hγ, ST_smul_rho] at h4
   have hden : denom ((ModularGroup.S * ModularGroup.T : SL(2, ℤ)) : GL (Fin 2) ℝ) rho =
       (rho : ℂ) + 1 := by
-    simp [denom, ModularGroup.coe_S, ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [denom, ModularGroup.coe_T, Matrix.mul_apply, Fin.sum_univ_two]
   rw [hden] at h4
 
   have hω : ((rho : ℂ) + 1) ^ 2 = ((rho : ℂ) + 1) - 1 := by linear_combination rho_sq
@@ -115,7 +118,7 @@ theorem E₆_I : ModularForm.E₆ UpperHalfPlane.I = 0 := by
     SlashInvariantForm.slash_action_eqn'' _ hmem UpperHalfPlane.I
   rw [← ModularGroup.sl_moeb, S_smul_I] at h6
   have hden : denom ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ) UpperHalfPlane.I = Complex.I := by
-    simp [denom, ModularGroup.coe_S]
+    simp [denom]
   rw [hden, show (Complex.I) ^ (6 : ℤ) = -1 by
     rw [show (6 : ℤ) = ((6 : ℕ) : ℤ) from rfl, zpow_natCast]
     rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, Complex.I_sq]; norm_num] at h6
@@ -170,7 +173,7 @@ theorem entry_01_eq_zero_of_mem_Gpm (N : ℕ) {g : SL(2, ℤ)} (hg : g ∈ Gpm N
 theorem dvd_of_T_pow_mem (N : ℕ) {n : ℕ} (h : ModularGroup.T ^ n ∈ Gpm N) : N ∣ n := by
   have h01 := entry_01_eq_zero_of_mem_Gpm N h
   rw [← zpow_natCast, ModularGroup.coe_T_zpow] at h01
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.cons_val_zero, Int.cast_natCast] at h01
   exact (ZMod.natCast_eq_zero_iff n N).mp h01
 
@@ -185,18 +188,18 @@ theorem dvd_of_S_pow_mem {N : ℕ} (hN : 2 ≤ N) {n : ℕ} (h : ModularGroup.S 
   have hS2 : (ModularGroup.S : SL(2, ℤ)) ^ 2 = -1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [pow_two, ModularGroup.coe_S, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [pow_two, Matrix.mul_apply, Fin.sum_univ_two]
   have hpow : (ModularGroup.S : SL(2, ℤ)) ^ (2 * k + 1) = (-1) ^ k * ModularGroup.S := by
     rw [pow_succ, pow_mul, hS2]
   rw [hpow] at h
   have h10 := entry_10_eq_zero_of_mem_Gpm N h
   rcases neg_one_pow_eq_or SL(2, ℤ) k with hk | hk
   · rw [hk, one_mul, ModularGroup.coe_S] at h10
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Int.cast_one] at h10
     exact one_ne_zero_zmod hN h10
   · rw [hk, neg_one_mul, Matrix.SpecialLinearGroup.coe_neg, ModularGroup.coe_S] at h10
-    simp only [Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Int.cast_neg, Int.cast_one, neg_eq_zero] at h10
     exact one_ne_zero_zmod hN h10
 
@@ -206,17 +209,17 @@ theorem dvd_of_ST_pow_mem {N : ℕ} (hN : 2 ≤ N) {n : ℕ}
       !![0, -1; 1, 1] := by
     rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_S, ModularGroup.coe_T]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   have hST2 : (((ModularGroup.S * ModularGroup.T) ^ 2 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
       !![-1, -1; 1, 0] := by
     rw [Matrix.SpecialLinearGroup.coe_pow, hST]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [pow_two, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [pow_two, Matrix.mul_apply]
   have hST3 : (ModularGroup.S * ModularGroup.T : SL(2, ℤ)) ^ 3 = -1 := by
     ext i j
     rw [Matrix.SpecialLinearGroup.coe_pow, hST]
     fin_cases i <;> fin_cases j <;>
-      simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+      simp [pow_succ, Matrix.mul_apply]
 
   obtain ⟨q, r, hr, rfl⟩ : ∃ q r : ℕ, r < 3 ∧ n = 3 * q + r :=
     ⟨n / 3, n % 3, Nat.mod_lt _ (by norm_num), (Nat.div_add_mod n 3).symm⟩
@@ -231,7 +234,7 @@ theorem dvd_of_ST_pow_mem {N : ℕ} (hN : 2 ≤ N) {n : ℕ}
   · exfalso
     rcases neg_one_pow_eq_or SL(2, ℤ) q with hk | hk
     · rw [hk, one_mul, pow_one, hST] at h10
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Int.cast_one] at h10
       exact one_ne_zero_zmod hN h10
     · rw [hk, neg_one_mul, Matrix.SpecialLinearGroup.coe_neg, pow_one, hST] at h10
@@ -242,11 +245,11 @@ theorem dvd_of_ST_pow_mem {N : ℕ} (hN : 2 ≤ N) {n : ℕ}
   · exfalso
     rcases neg_one_pow_eq_or SL(2, ℤ) q with hk | hk
     · rw [hk, one_mul, hST2] at h10
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Int.cast_one] at h10
       exact one_ne_zero_zmod hN h10
     · rw [hk, neg_one_mul, Matrix.SpecialLinearGroup.coe_neg, hST2] at h10
-      simp only [Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      simp only [Matrix.neg_apply, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_fin_one, Int.cast_neg, Int.cast_one,
         neg_eq_zero] at h10
       exact one_ne_zero_zmod hN h10
@@ -323,11 +326,11 @@ theorem apply_eq_self_of_mem_adjoin (ψ : L →ₐ[ℂ] L) (t : L) (hψ : ψ t =
     rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
     change t ∈ AlgHom.equalizer ψ (AlgHom.id ℂ L)
     rw [AlgHom.mem_equalizer]
-    simpa using hψ
+    exact hψ
   have := hle hx
   change x ∈ AlgHom.equalizer ψ (AlgHom.id ℂ L) at this
   rw [AlgHom.mem_equalizer] at this
-  simpa using this
+  exact this
 
 theorem isIntegral_of_apply_eq (t : L) [FiniteDimensional ℂ⟮t⟯ L] (ψ : L →ₐ[ℂ] L)
     (hψ : ψ t = t) : ψ.toRingHom.IsIntegral := by

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Complex_tsum_int_one_div_add_sq_eq_pi_sq_div_sin_sq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Complex_tsum_int_one_div_add_sq_eq_pi_sq_div_sin_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZMod_exists_sum_units_pi_sq_div_sin_sq_mul_eq
 
 set_option autoImplicit false

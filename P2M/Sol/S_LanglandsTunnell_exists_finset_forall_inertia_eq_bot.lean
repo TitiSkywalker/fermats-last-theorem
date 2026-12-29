@@ -1,7 +1,13 @@
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.Data.ZMod.QuotientRing
-import P2M.Util
+module
+public import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.Data.ZMod.QuotientRing
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_finset_forall_inertia_eq_bot
 
 set_option autoImplicit false
@@ -81,5 +87,4 @@ theorem solution
     (L : Type*) [Field L] [NumberField L] :
     ∃ B : Finset ℕ, ∀ ⦃ℓ : ℕ⦄, ℓ.Prime → ℓ ∉ B →
       ∀ (Q : Ideal (𝓞 L)) (_ : Q.IsPrime) (_ : Q.LiesOver (ratPrimeIdeal ℓ)),
-        Q.inertia (L ≃ₐ[ℚ] L) = ⊥ := by
-  exact P0RowsBadPrimes.exists_finset_forall_inertia_eq_bot_impl L
+        Q.inertia (L ≃ₐ[ℚ] L) = ⊥ := P0RowsBadPrimes.exists_finset_forall_inertia_eq_bot_impl L

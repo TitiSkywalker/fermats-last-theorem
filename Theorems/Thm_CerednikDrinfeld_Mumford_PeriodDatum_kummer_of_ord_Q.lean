@@ -1,8 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_MumfordPeriod
-import Definitions.Def_CerednikDrinfeld_ToricUniformization
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodDatum_kummer_of_ord_Q
+module
+public import Definitions.Def_CerednikDrinfeld_MumfordPeriod
+public import Definitions.Def_CerednikDrinfeld_ToricUniformization
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_Mumford_PeriodDatum_kummer_of_ord_Q
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

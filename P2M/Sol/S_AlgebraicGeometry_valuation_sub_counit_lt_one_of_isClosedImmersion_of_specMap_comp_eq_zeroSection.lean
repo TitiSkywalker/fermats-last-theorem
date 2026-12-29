@@ -1,12 +1,19 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_valuation_sub_counit_lt_one_of_isClosedImmersion_of_specMap_comp_eq_zeroSection
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra
 
@@ -45,7 +52,7 @@ theorem solution
       rw [RingHom.ker_eq_bot_iff_eq_zero]
       intro x hx
       rw [heq] at hx
-      simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at hx
+      simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hx
       have h1 := congrArg (Scheme.ΓSpecIso (CommRingCat.of (AlgebraicClosure ℚ))).hom.hom hx
       rw [map_zero, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply] at h1
       have h2 : (Scheme.ΓSpecIso (CommRingCat.of ↥Pl)).hom.hom x = 0 := Subtype.ext h1
@@ -78,11 +85,11 @@ theorem solution
 
   have hsub : ((gt.hom b : ↥Pl) : AlgebraicClosure ℚ) = g b := by
     have := congrArg (fun φ : CommRingCat.of B ⟶ CommRingCat.of (AlgebraicClosure ℚ) => φ.hom b) h1
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at this
+    simp only [CommRingCat.hom_ofHom, RingHom.comp_apply] at this
     exact this
   have hπ : πk (gt.hom b) = algebraMap A k (Coalgebra.counit (R := A) b) := by
     have := congrArg (fun φ : CommRingCat.of B ⟶ CommRingCat.of k => φ.hom b) h2
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at this
+    simp only [CommRingCat.hom_ofHom, RingHom.comp_apply] at this
     exact this
   have hmem : gt.hom b - ρ (Coalgebra.counit (R := A) b) ∈ IsLocalRing.maximalIdeal ↥Pl := by
     rw [← hπk, RingHom.mem_ker, map_sub, hπ, hAlgk, RingHom.comp_apply, sub_self]

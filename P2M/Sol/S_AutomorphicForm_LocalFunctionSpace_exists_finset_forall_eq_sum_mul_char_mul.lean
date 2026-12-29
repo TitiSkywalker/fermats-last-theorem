@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_exists_finset_forall_eq_sum_mul_char_mul
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ private theorem isOpen_unit_ball : IsOpen {x : F | Valued.v x < (1 : WithZero (M
   have h := Valued.isOpen_ball (R := F) 1
   convert h using 1
   ext x
-  simp [Valuation.restrict_lt_iff_lt_embedding]
+  simp
 
 private theorem isOpen_radiusBall (r : Γ) : IsOpen {x : F | Valued.v x < (r : WithZero (Multiplicative ℤ))} := by
   obtain ⟨c, hc⟩ := exists_valuation_eq p r

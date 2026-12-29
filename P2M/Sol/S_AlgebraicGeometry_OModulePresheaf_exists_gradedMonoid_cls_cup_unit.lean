@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_cup
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cup_cup
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_one_cup_and_cup_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_cup
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_cup_cup
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_one_cup_and_cup_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_gradedMonoid_cls_cup_unit
 
 set_option autoImplicit false
@@ -108,7 +112,7 @@ private theorem _root_.AlgebraicGeometry.OModulePresheaf.cup_smul_right (r : R) 
     F.cup K a b n h α (r • β) = r • F.cup K a b n h α β := by
   funext s
   letI := Scheme.TwoAffineOpenCover.algebraOfHom π (K.inter s)
-  simp only [Pi.smul_apply, cup_apply_rest, rest_smul]
+  simp only [cup_apply_rest, rest_smul]
   exact smul_algebra_smul_comm r _ _
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "cup_smul_right"
@@ -255,7 +259,7 @@ theorem mulC_assoc (a b c n : ℕ) (h₁ : a + b + c = n) (h₂ : a + (b + c) = 
   obtain ⟨α, rfl⟩ := Submodule.mkQ_surjective (B π K a) x
   obtain ⟨β, rfl⟩ := Submodule.mkQ_surjective (B π K b) y
   obtain ⟨γ, rfl⟩ := Submodule.mkQ_surjective (B π K c) z
-  simp only [Submodule.mkQ_apply, mulC_mk]
+  simp only [Submodule.mkQ_apply]
   exact congrArg _ (Subtype.ext ((unit π).cup_cup K a b c (a + b) n rfl h₁ α.1 β.1 γ.1))
 
 def oneZ : Z π K 0 := ⟨fun s => (1 : Γ(V, K.inter s)), LinearMap.mem_ker.2 (d_unitOne K)⟩
@@ -388,7 +392,7 @@ theorem cls_mul (a b : ℕ) (α : Z π K a) (β : Z π K b) :
     ∃ hγ : (unit π).cup K a b (a + b) rfl α.1 β.1 ∈ Z π K (a + b),
       cls π K (a + b) ⟨_, hγ⟩ = cls π K a α * cls π K b β := by
   refine ⟨cup_mem_Z π K a b (a + b) rfl α β, ?_⟩
-  simp only [cls, LinearMap.comp_apply, DirectSum.lof_eq_of, Submodule.mkQ_apply]
+  simp only [cls, LinearMap.comp_apply, DirectSum.lof_eq_of]
   rw [DirectSum.of_mul_of]
   rfl
 

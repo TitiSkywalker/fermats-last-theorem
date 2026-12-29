@@ -1,6 +1,11 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_theta_scalarUnit_eq_one_of_isCuspidalOfType
 
 set_option autoImplicit false
@@ -24,10 +29,10 @@ private theorem torus_sUnit (c : (ZMod q)ˣ) : torus q (sUnit q c) = scalarElem 
   have hl : Algebra.lmul (ZMod q) (GaloisField q 2) (algebraMap (ZMod q) (GaloisField q 2) (c : ZMod q)) =
       (c : ZMod q) • LinearMap.id := by
     ext x
-    simp [Algebra.smul_def]
+    simp
   rw [hl, map_smul, LinearMap.toMatrix_id]
   ext i j
-  simp [Matrix.scalar_apply, Matrix.one_apply, Matrix.diagonal_apply]
+  simp [Matrix.one_apply, Matrix.diagonal_apply]
 
 private theorem scalarElem_smul' (c : (ZMod q)ˣ) (x : ProjLine q) : scalarElem q c • x = x := by
   induction x using Projectivization.ind with
@@ -38,7 +43,7 @@ private theorem scalarElem_smul' (c : (ZMod q)ˣ) (x : ProjLine q) : scalarElem 
     change (c : ZMod q) • v = Matrix.toLin' (Matrix.scalar (Fin 2) (c : ZMod q)) v
     rw [Matrix.toLin'_apply]
     ext i
-    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Matrix.scalar_apply, Matrix.diagonal_apply]
+    fin_cases i <;> simp [dotProduct, Matrix.scalar_apply, Matrix.diagonal_apply]
 
 private theorem ind_scalarElem' (c : (ZMod q)ˣ) : ind q K (scalarElem q c) = LinearMap.id := by
   apply Finsupp.lhom_ext
@@ -63,9 +68,9 @@ theorem solution {q : ℕ} [Fact q.Prime] {K : Type*} [Field K]
     have := (Fact.out : q.Prime).one_lt
     omega
   rw [hq, pow_add] at hfield
-  have hquad := mul_left_cancel₀ (pow_ne_zero (q - 1) (X_sub_C_ne_zero (1 : K))) (by simpa using hfield)
+  have hquad := mul_left_cancel₀ (pow_ne_zero (q - 1) (X_sub_C_ne_zero (1 : K))) (hfield)
   have hev := congrArg (Polynomial.eval (1 : K)) hquad
-  simp only [eval_mul, eval_sub, eval_X, eval_C, eval_pow, eval_one, sub_self] at hev
+  simp only [eval_mul, eval_sub, eval_X, eval_C, eval_pow, eval_one] at hev
   have hor : (1 : K) - ((θ (sUnit q c) : Kˣ) : K) = 0 ∨ (1 : K) - (((θ (sUnit q c) : Kˣ) : K))⁻¹ = 0 := by
     simpa using hev
   have hval : ((θ (sUnit q c) : Kˣ) : K) = 1 := by

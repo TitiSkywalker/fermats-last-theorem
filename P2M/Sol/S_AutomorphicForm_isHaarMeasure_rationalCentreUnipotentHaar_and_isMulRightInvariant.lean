@@ -1,6 +1,11 @@
-import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RationalCentreUnipotentQuotient
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isHaarMeasure_rationalCentreUnipotentHaar_and_isMulRightInvariant
 
 set_option autoImplicit false
@@ -79,7 +84,7 @@ theorem continuous_unipotentGL2 :
     Continuous (fun y : AdeleRing (𝓞 K) K => (unipotentGL2 y : AdelicGL2 (𝓞 K) K)) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    simp only [Function.comp_apply, unipotentGL2_coe]
+    simp only [Function.comp_apply]
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · have : ∀ y : AdeleRing (𝓞 K) K, (↑((unipotentGL2 y : AdelicGL2 (𝓞 K) K)⁻¹) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) = !![1, -y; 0, 1] := fun y => rfl
@@ -111,7 +116,7 @@ theorem map_mul_left_ratCentral (a₀ : Kˣ) :
       (fun a : Kˣ => (unipotentHaar K).map (sheet K a)) ∘ (Equiv.mulLeft a₀) := by
     funext a
     rw [Measure.map_map (measurable_const_mul _) (measurable_sheet K a)]
-    simp only [Function.comp_apply, Equiv.coe_mulLeft]
+    simp only [Equiv.coe_mulLeft]
     congr 1
     funext n
     refine Subtype.ext ?_

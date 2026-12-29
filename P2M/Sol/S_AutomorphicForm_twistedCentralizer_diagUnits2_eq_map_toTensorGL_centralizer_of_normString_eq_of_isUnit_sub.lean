@@ -1,8 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_mem_twistedCentralizer_iff_of_diagonal_of_isUnit_norm_sub_norm
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_mem_twistedCentralizer_iff_of_diagonal_of_isUnit_norm_sub_norm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_twistedCentralizer_diagUnits2_eq_map_toTensorGL_centralizer_of_normString_eq_of_isUnit_sub
 
 set_option autoImplicit false
@@ -121,7 +125,7 @@ theorem sigmaGL_diagUnits2 (x y : (L ⊗[K] A)ˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.sigmaGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [AutomorphicForm.sigmaGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 omit σ in
 theorem diagUnits2_mul (x y x' y' : (L ⊗[K] A)ˣ) :
@@ -165,7 +169,7 @@ theorem toTensorGL_diagUnits2 (a b : Aˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2,
+    simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2,
       TensorProduct.RightActions.algebraMap_eval, Algebra.TensorProduct.includeRight_apply]
 
 omit σ in
@@ -199,7 +203,7 @@ theorem norm_eq_of_normString_diagUnits2 (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ 
   simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2] at hv
   have h00 := congrFun (congrFun hv 0) 0
   have h11 := congrFun (congrFun hv 1) 1
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const] at h00 h11
   rw [val_list_prod_iterate_map, Units.coe_map] at h00 h11
   have h00' : ((List.range (Module.finrank K L)).map fun i =>
@@ -230,11 +234,11 @@ theorem solution
   obtain ⟨hNx, hNy⟩ := TwCE.norm_eq_of_normString_diagUnits2 K L σ A hgen x y d₁ d₂ hN
   have hunit : IsUnit (Algebra.norm A ((diagUnits2 d₁ d₂ : GL (Fin 2) (L ⊗[K] A)) 0 0 : L ⊗[K] A) -
       Algebra.norm A ((diagUnits2 d₁ d₂ : GL (Fin 2) (L ⊗[K] A)) 1 1 : L ⊗[K] A)) := by
-    simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.head_fin_const]
     rw [hNx, hNy]; exact hxy
   have key := fun t => AutomorphicForm.mem_twistedCentralizer_iff_of_diagonal_of_isUnit_norm_sub_norm K L σ hgen A
-    (diagUnits2 d₁ d₂) (by simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]) (by simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]) hunit t
+    (diagUnits2 d₁ d₂) (by simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]) (by simp) hunit t
 
   have hcent : ∀ t₀ : GL (Fin 2) A, t₀ ∈ Subgroup.centralizer ({diagUnits2 x y} : Set (GL (Fin 2) A)) ↔
       (t₀ : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧ (t₀ : Matrix (Fin 2) (Fin 2) A) 0 1 = 0 := by
@@ -259,7 +263,7 @@ theorem solution
         exact (Units.mul_right_eq_zero u).mp this
     · rintro ⟨h10, h01⟩
       apply Units.ext
-      simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+      simp only [Units.val_mul]
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h01, mul_comm]
 
@@ -299,7 +303,7 @@ theorem solution
     rw [htt]
     fin_cases i <;> fin_cases j <;>
       simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one,
         Matrix.head_fin_const, map_zero, IsUnit.unit_spec] <;>
       first | exact ha | exact hb | exact h01.symm | exact h10.symm
   · rintro ⟨t₀, ht₀, rfl⟩

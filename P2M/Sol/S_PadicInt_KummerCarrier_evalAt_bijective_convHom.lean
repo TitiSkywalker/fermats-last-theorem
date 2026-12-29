@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_PadicInt_KummerCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PadicInt_KummerCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PadicInt_KummerCarrier_evalAt_bijective_convHom
 
 open scoped TensorProduct
@@ -66,7 +72,7 @@ theorem solution
     intro a b y
     induction y using TensorProduct.induction_on with
     | zero => simp
-    | tmul f g => simp [Algebra.TensorProduct.map_tmul, piPiEquiv_tmul]
+    | tmul f g => simp [piPiEquiv_tmul]
     | add x y hx hy => simp only [map_add, hx, hy, Pi.add_apply]
   have hlift_root : ∀ (j : ZMod p) (w : AlgebraicClosure ℚ_[p]) (hwj),
       AdjoinRoot.liftAlgHom (kpoly p u j) (Algebra.ofId ℤ_[p] (AlgebraicClosure ℚ_[p])) w hwj
@@ -77,7 +83,7 @@ theorem solution
   have hevalAt_apply : ∀ (j : ZMod p) (w : AlgebraicClosure ℚ_[p]) (hwj) (h : Carrier p u),
       evalAt p u j w hwj h
         = AdjoinRoot.liftAlgHom (kpoly p u j) (Algebra.ofId ℤ_[p] _) w
-            (by simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
+            (by simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
                 exact hwj.trans rfl) (h j) := fun _ _ _ _ => rfl
   refine ⟨fun ⟨i, j⟩ => evalAt p u j (ζ ^ i.val * η ^ j.val) (hw i j), ?_, ?_, ?_⟩
 
@@ -100,7 +106,7 @@ theorem solution
 
     · intro φ
       have h1dec : (1 : Carrier p u) = ∑ k : ZMod p, (Pi.single k 1 : Carrier p u) := by
-        funext l; simp [Finset.sum_apply, Finset.sum_pi_single]
+        funext l; simp [Finset.sum_pi_single]
       obtain ⟨j, hjne⟩ : ∃ j : ZMod p, φ (Pi.single j 1) ≠ 0 := by
         by_contra hall; push_neg at hall
         have h10 : (1 : AlgebraicClosure ℚ_[p]) = 0 := by
@@ -126,7 +132,7 @@ theorem solution
       have hfactor : ∀ h : Carrier p u, φ h = φ (Pi.single j (h j)) := by
         intro h
         have hdec : h = ∑ k : ZMod p, Pi.single k (h k) := by
-          funext l; simp [Finset.sum_apply, Finset.sum_pi_single]
+          funext l; simp [Finset.sum_pi_single]
         conv_lhs => rw [hdec, map_sum]
         refine Finset.sum_eq_single j (fun k _ hk => ?_) (fun h => absurd (Finset.mem_univ j) h)
         have : (Pi.single k (h k) : Carrier p u) = Pi.single k 1 * Pi.mulSingle k (h k) := by
@@ -145,7 +151,7 @@ theorem solution
         rw [heq, map_add, map_sub, map_one, hj1]; ring
       let φ₀ : A p u j →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p] := AlgHom.ofLinearMap
         (φ.toLinearMap ∘ₗ LinearMap.single ℤ_[p] (fun k => A p u k) j)
-        (by simp only [LinearMap.comp_apply, LinearMap.coe_single, AlgHom.toLinearMap_apply];
+        (by simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply];
             exact hj1)
         (fun x y => by
           simp only [LinearMap.comp_apply, LinearMap.coe_single, AlgHom.toLinearMap_apply]
@@ -153,7 +159,7 @@ theorem solution
             funext l
             rcases eq_or_ne l j with rfl | hl
             · simp
-            · simp [Pi.single_eq_of_ne hl, Pi.mulSingle_eq_of_ne hl]
+            · simp [Pi.single_eq_of_ne hl]
           rw [this, map_mul, hmulSingle_eq])
       have hφ₀_apply : ∀ x, φ₀ x = φ (Pi.single j x) := fun _ => rfl
       set w := φ₀ (z p u j) with hw_def
@@ -187,17 +193,17 @@ theorem solution
   · rintro ⟨i₁, j₁⟩ ⟨i₂, j₂⟩
     let lift₁ : A p u j₁ →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p] :=
       AdjoinRoot.liftAlgHom (kpoly p u j₁) (Algebra.ofId ℤ_[p] _) (ζ^i₁.val * η^j₁.val)
-        (by simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
+        (by simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
             exact (hw i₁ j₁).trans rfl)
     let lift₂ : A p u j₂ →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p] :=
       AdjoinRoot.liftAlgHom (kpoly p u j₂) (Algebra.ofId ℤ_[p] _) (ζ^i₂.val * η^j₂.val)
-        (by simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
+        (by simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
             exact (hw i₂ j₂).trans rfl)
     let μlift : A p u (j₁+j₂) →ₐ[ℤ_[p]] A p u j₁ ⊗[ℤ_[p]] A p u j₂ :=
       AdjoinRoot.liftAlgHom (kpoly p u (j₁+j₂)) (Algebra.ofId _ _)
         (cfac p u j₁ j₂ • (z p u j₁ ⊗ₜ z p u j₂))
         (by
-          simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
+          simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero,
             _root_.smul_pow, Algebra.TensorProduct.tmul_pow, z_pow_p]
           rw [Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u j₁),
             Algebra.algebraMap_eq_smul_one (R := ℤ_[p]) (A := A p u j₂),
@@ -207,7 +213,7 @@ theorem solution
     let rlift : A p u (j₁+j₂) →ₐ[ℤ_[p]] AlgebraicClosure ℚ_[p] :=
       AdjoinRoot.liftAlgHom (kpoly p u (j₁+j₂)) (Algebra.ofId ℤ_[p] _)
         (ζ^(i₁+i₂).val * η^(j₁+j₂).val)
-        (by simp only [kpoly, eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
+        (by simp only [eval₂_sub, eval₂_pow, eval₂_X, eval₂_C, sub_eq_zero];
             exact (hw (i₁+i₂) (j₁+j₂)).trans rfl)
     have hlift₁_root : lift₁ (z p u j₁) = ζ^i₁.val * η^j₁.val := hlift_root _ _ _
     have hlift₂_root : lift₂ (z p u j₂) = ζ^i₂.val * η^j₂.val := hlift_root _ _ _
@@ -233,7 +239,7 @@ theorem solution
     have he12 : evalAt p u (j₁+j₂) (ζ^(i₁+i₂).val * η^(j₁+j₂).val) (hw (i₁+i₂) (j₁+j₂))
         = rlift.comp (Pi.evalAlgHom ℤ_[p] (A p u) (j₁+j₂)) := rfl
     ext h
-    simp only [AlgHom.comp_apply, Prod.fst_add, Prod.snd_add]
+    simp only [AlgHom.comp_apply, Prod.snd_add]
     have hΔh : piPiEquiv p u (Δ p u h) j₁ j₂ = μ p u j₁ j₂ h := by
       have hrfl : Δ p u h = (piPiEquiv p u).symm
           ((Pi.algHom _ _ fun a => Pi.algHom _ _ fun b => μ p u a b) h) := rfl

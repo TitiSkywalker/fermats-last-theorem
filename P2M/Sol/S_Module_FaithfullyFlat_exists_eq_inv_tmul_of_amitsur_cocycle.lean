@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
-import Theorems.Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Module_FaithfullyFlat_isBaseChange_eqLocus_of_descentDatum
+public import Theorems.Thm_Module_Invertible_of_invertible_tensorProduct_of_faithfullyFlat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_exists_eq_inv_tmul_of_amitsur_cocycle
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
@@ -91,7 +96,7 @@ theorem lTensor_comm_eq_swap23 (z : A ⊗[R] (A ⊗[R] A)) :
       | zero => simp
       | tmul a b =>
           rw [LinearMap.lTensor_tmul]
-          simp [swap23, Algebra.TensorProduct.congr_apply, TensorProduct.comm_tmul]
+          simp [swap23, Algebra.TensorProduct.congr_apply]
       | add a b ha hb => rw [TensorProduct.tmul_add, map_add, map_add, ha, hb]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
@@ -159,7 +164,7 @@ theorem main [Subsingleton (CommRing.Pic R)] [Module.FaithfullyFlat R A]
       lTensor_comm_eq_swap23, map_mul, swap23_map_includeLeft, Algebra.TensorProduct.assoc_tmul,
       Algebra.TensorProduct.assoc_tmul]
     have hsw : swap23 (R := R) (A := A) (x ⊗ₜ[R] (z ⊗ₜ[R] y)) = x ⊗ₜ[R] (y ⊗ₜ[R] z) := by
-      simp [swap23, Algebra.TensorProduct.congr_apply]
+      simp [swap23]
     rw [hsw, ← mul_assoc, hd0]
     congr 1
     exact (mul_comm _ _).trans hu

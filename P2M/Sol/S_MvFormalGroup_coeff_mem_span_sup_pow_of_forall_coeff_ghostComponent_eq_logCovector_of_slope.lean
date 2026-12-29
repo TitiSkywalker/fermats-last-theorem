@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Theorems.Thm_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_of_forall_natCast_mul_coeff_mem
-import Theorems.Thm_MvPowerSeries_le_mul_degree_of_coeff_coeff_ne_zero_of_forall_coeff_ghostComponent_eq
-import Theorems.Thm_WittVector_coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow
-import Theorems.Thm_WittVector_add_coeff_eq_of_forall_coeff_eq_zero
-import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Theorems.Thm_MvPowerSeries_exists_wittVector_forall_coeff_ghostComponent_eq_of_forall_natCast_mul_coeff_mem
+public import Theorems.Thm_MvPowerSeries_le_mul_degree_of_coeff_coeff_ne_zero_of_forall_coeff_ghostComponent_eq
+public import Theorems.Thm_WittVector_coeff_mem_span_pow_sub_of_forall_ghostComponent_mem_span_pow
+public import Theorems.Thm_WittVector_add_coeff_eq_of_forall_coeff_eq_zero
+public import Theorems.Thm_WittVector_coeff_eq_coeff_of_forall_ghostComponent_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_mem_span_sup_pow_of_forall_coeff_ghostComponent_eq_logCovector_of_slope
 
 set_option autoImplicit false
@@ -45,7 +50,7 @@ theorem natCast_mem_nonZeroDivisors (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) :
   ext μ
   have := congrArg (coeff μ) hf
   rw [coeff_mul_C, coeff_zero] at this
-  simpa using (mem_nonZeroDivisors_iff_right.1 hp) _ this
+  exact (mem_nonZeroDivisors_iff_right.1 hp) _ this
 
 theorem exists_le_degree_eq [DecidableEq σ] : ∀ (E : ℕ) (μ : σ →₀ ℕ), E ≤ μ.degree → ∃ ν : σ →₀ ℕ, ν ≤ μ ∧ ν.degree = E
   | 0, μ, _ => ⟨0, by simp, by simp⟩
@@ -326,7 +331,7 @@ theorem solution
     · subst hν0
       have h0 := (hc 0).1 (by simp)
       rw [h0]
-      simp only [map_zero, tsub_zero]
+      simp only [map_zero]
       refine hspan_mono (show s ≤ M from
         (Nat.sub_le _ C).trans ((Nat.sub_le _ qK).trans (Nat.sub_le M 1))) ?_
       exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)

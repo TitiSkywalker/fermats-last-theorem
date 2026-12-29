@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_add_mem_rationalHomSet
 
 open Polynomial
@@ -129,16 +135,16 @@ theorem zero_or_zero_of_cofinite [Infinite G] (φ ψ : G →+ G') (S : Set G) (h
     have htop := eq_top_of_finite_compl ψ.ker hk
     ext P
     have hP : P ∈ ψ.ker := htop ▸ AddSubgroup.mem_top P
-    simpa using hP
+    exact hP
   by_cases hfin : (φ.ker : Set G).Finite
   · refine (hS.union hfin).subset ?_
     intro P hP
     by_contra hP'
-    simp only [Set.mem_union, Set.mem_compl_iff, SetLike.mem_coe, AddMonoidHom.mem_ker,
+    simp only [Set.mem_union, Set.mem_compl_iff, AddMonoidHom.mem_ker,
       not_or, not_not] at hP'
     rcases h P hP'.1 with h1 | h2
     · exact hP'.2 h1
-    · exact hP (by simpa using h2)
+    · exact hP (h2)
   · obtain ⟨g, hg⟩ : ∃ g, φ g ≠ 0 := by
       by_contra hall
       push Not at hall
@@ -156,11 +162,11 @@ theorem zero_or_zero_of_cofinite [Infinite G] (φ ψ : G →+ G') (S : Set G) (h
       have ht' : φ t = 0 := ht
       have h1 : ψ (g + t) = 0 := by
         rcases h _ htbad.1 with h1 | h1
-        · exact absurd (by simpa [map_add, ht'] using h1) hg
+        · exact absurd (by simpa [ht'] using h1) hg
         · exact h1
       have h2 : ψ (g + t - h₀) = 0 := by
         rcases h _ htbad.2 with h2 | h2
-        · exact absurd (by simpa [map_add, map_sub, ht', hh₀] using h2) hg
+        · exact absurd (by simpa [map_add, ht', hh₀] using h2) hg
         · exact h2
       have : ψ h₀ = ψ (g + t) - ψ (g + t - h₀) := by
         rw [← map_sub]; congr 1; abel
@@ -201,7 +207,7 @@ theorem finite_setOf_equation (x : k) :
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -215,11 +221,11 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in
@@ -411,11 +417,11 @@ theorem isRationallyRepresented_add_of_X_ne {α β : Pt k W₁ →+ Pt k W₂}
   have hX₃r : IsRat W₁ X₃ := by
     refine ((((hLr.pow 2).add ((IsRat.const W₂.a₁).mul hLr)).sub (IsRat.const W₂.a₂)).sub
       hfX).sub hgX |>.of_eq fun x y => ?_
-    simp [X₃, Affine.addX]
+    simp [X₃]
   have hY₃r : IsRat W₁ Y₃ := by
     refine ((((hLr.mul (hX₃r.sub hfX)).add hfY).neg.sub ((IsRat.const W₂.a₁).mul hX₃r)).sub
       (IsRat.const W₂.a₃)).of_eq fun x y => ?_
-    simp [Y₃, X₃, Affine.addY, Affine.negAddY, Affine.negY]
+    simp [Y₃, X₃, Affine.addY, Affine.negY]
   refine isRationallyRepresented_of_isRat (α + β) hX₃r hY₃r hB fun x y h hx => ?_
   obtain ⟨h₁, hαP⟩ := hα x y h hx
   obtain ⟨h₂, hβP⟩ := hβ x y h hx
@@ -436,7 +442,7 @@ theorem add_self_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] {α : Pt k
   have hNr : IsRat W₁ (fun x y => (W₂.baseChange k).toAffine.negY (fX x y) (fY x y)) := by
     refine ((hfY.neg.sub ((IsRat.const W₂.a₁).mul hfX)).sub (IsRat.const W₂.a₃)).of_eq
       fun x y => ?_
-    simp [Affine.negY]
+    simp
   have hDr : IsRat W₁ (fun x y => fY x y - (W₂.baseChange k).toAffine.negY (fX x y) (fY x y)) :=
     hfY.sub hNr
   rcases isRat_dichotomy hfY hNr with ⟨B', hB', hall⟩ | ⟨B', hB', hne⟩
@@ -472,11 +478,11 @@ theorem add_self_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] {α : Pt k
     have hX₃r : IsRat W₁ X₃ := by
       refine ((((hLr.pow 2).add ((IsRat.const W₂.a₁).mul hLr)).sub (IsRat.const W₂.a₂)).sub
         hfX).sub hfX |>.of_eq fun x y => ?_
-      simp [X₃, Affine.addX]
+      simp [X₃]
     have hY₃r : IsRat W₁ Y₃ := by
       refine ((((hLr.mul (hX₃r.sub hfX)).add hfY).neg.sub ((IsRat.const W₂.a₁).mul hX₃r)).sub
         (IsRat.const W₂.a₃)).of_eq fun x y => ?_
-      simp [Y₃, X₃, Affine.addY, Affine.negAddY, Affine.negY]
+      simp [Y₃, X₃, Affine.addY, Affine.negAddY]
     refine isRationallyRepresented_of_isRat (α + α) hX₃r hY₃r (hB.union hB') fun x y h hx => ?_
     simp only [Set.mem_union, not_or] at hx
     obtain ⟨h₁, hP⟩ := hαP x y h hx.1
@@ -494,7 +500,7 @@ theorem add_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsEllipti
     {α β : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂)
     (hβ : β ∈ rationalHomSet k W₁ W₂) : α + β ∈ rationalHomSet k W₁ W₂ := by
   rcases hα with rfl | hα
-  · simpa using hβ
+  · exact hβ
   rcases hβ with rfl | hβ
   · have h__af := (Or.inr hα : α ∈ rationalHomSet k W₁ W₂)
     simp at h__af ⊢

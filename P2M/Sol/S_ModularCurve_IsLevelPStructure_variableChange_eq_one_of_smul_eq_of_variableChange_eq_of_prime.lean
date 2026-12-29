@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_KatzLevelP
-import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_nsmul_some_eq_zero_iff_eval_prePsi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsLevelPStructure_variableChange_eq_one_of_smul_eq_of_variableChange_eq_of_prime
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -24,7 +29,7 @@ theorem isUnit_sub_of_isUnit_indepElt (W : WeierstrassCurve T) {ℓ : ℕ} (hℓ
   have h1 : 1 ∈ Finset.Icc 1 ((ℓ - 1) / 2) := Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
   rw [← Finset.mul_prod_erase _ _ h1] at h
   have h' := isUnit_of_mul_isUnit_left h
-  simpa [WeierstrassCurve.ΨSq_one, WeierstrassCurve.Φ_one] using h'
+  simpa [WeierstrassCurve.ΨSq_one] using h'
 
 theorem variableChange_eq_one_of_isUnit_psi2 (ℓ : ℕ) (hℓ3 : 3 ≤ ℓ)
     (W : WeierstrassCurve T) (D : LevelPData T) (hD : IsLevelPStructure W ℓ D)
@@ -39,7 +44,7 @@ theorem variableChange_eq_one_of_isUnit_psi2 (ℓ : ℕ) (hℓ3 : 3 ≤ ℓ)
     simpa [LevelPData.variableChange_xP] using this
   have hxQ : v ^ 2 * (D.xQ - r) = D.xQ := by
     have := congrArg LevelPData.xQ hCD
-    simpa [LevelPData.variableChange_xQ] using this
+    simpa using this
   have hyP : v ^ 3 * (D.yP - s * (D.xP - r) - t) = D.yP := by
     have := congrArg LevelPData.yP hCD
     simpa [LevelPData.variableChange_yP] using this
@@ -142,7 +147,7 @@ theorem isUnit_psi2 {ℓ : ℕ} (hℓ : Odd ℓ) (W : WeierstrassCurve T) (hΔ :
   have h := psi2_ne_zero_field (W.map π) hℓ heq' hψ'
   apply h
   have : π (2 * y + W.a₁ * x + W.a₃) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hmem
-  simp [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₃] at this
+  simp [WeierstrassCurve.map_a₃] at this
   exact this
 
 end ModularCurve.RigidLevel

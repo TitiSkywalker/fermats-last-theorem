@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_residue_trace_eq_trace_residue_of_finrank_eq
-import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_exists_isIntegral_adjoin_and_ord_eq_one_and_forall_ord_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_derivative_evalEval_evalAt_ne_zero_of_ord_sub_eq_one_of_forall_evalAt_ne_of_isSeparable
-import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_eq_one
-import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
-import Theorems.Thm_Algebra_integralClosure_le_of_isUnit_discr_of_span_eq_top
-import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span
-import Theorems.Thm_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_isIntegral_adjoin_of_forall_mem_toValuationSubring
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_residue_trace_eq_trace_residue_of_finrank_eq
+public import Theorems.Thm_AlgebraicCurve_isCurveOver_of_isAlgClosed_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_exists_isIntegral_adjoin_and_ord_eq_one_and_forall_ord_eq_zero
+public import Theorems.Thm_AlgebraicCurve_Place_derivative_evalEval_evalAt_ne_zero_of_ord_sub_eq_one_of_forall_evalAt_ne_of_isSeparable
+public import Theorems.Thm_AlgebraicCurve_Place_isSeparable_adjoin_of_ord_eq_one
+public import Theorems.Thm_AlgebraicCurve_Place_ord_add_eq_of_lt
+public import Theorems.Thm_Algebra_integralClosure_le_of_isUnit_discr_of_span_eq_top
+public import Theorems.Thm_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_exists_mem_integers_residue_uniqueRepr_and_span
+public import Theorems.Thm_Subalgebra_mem_of_isIntegral_of_fg_of_forall_isPrincipal_maximalIdeal_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_finset_forall_valuation_eq_one_forall_eq_sum_aeval_residue_mul_residue_of_forall_ord_nonneg
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def
@@ -68,7 +72,7 @@ private theorem redint_linearIndependent {f : F} (hf : Transcendental L f) {ι :
   have hcli := hcl i
   rw [hr0, map_zero] at hcli
   rcases mul_eq_zero.mp hcli with h | h
-  · exact Subtype.ext (by simpa using h)
+  · exact Subtype.ext (h)
   · exact absurd h (redint_aeval_ne_zero hf (hs0 i))
 
 private theorem redint_isPrincipalIdealRing_adjoin (f : F) :
@@ -144,8 +148,7 @@ private theorem redint_exists_discr_factorization
       RingHom.map_det]
     congr 1
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Algebra.traceMatrix_apply,
-      Algebra.traceForm_apply]
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Algebra.traceForm_apply]
     exact (htp i j).symm
   have hd0 : d ≠ 0 := by
     intro h0
@@ -236,7 +239,7 @@ private theorem redint_isPrincipal_of_plane_data
     (Ideal.span_le).mpr (Set.singleton_subset_iff.mpr hzmax)
   have hxmax : ψ x - θ c ∈ IsLocalRing.maximalIdeal Bm := by
     have := (IsLocalization.AtPrime.to_map_mem_maximal_iff Bm 𝔪 (x - ι c)).mpr hx
-    simpa [θ, map_sub] using this
+    simpa [θ] using this
 
   have hunit : ∀ k : κ, k ≠ 0 → IsUnit (θ k) := fun k hk => (isUnit_iff_ne_zero.mpr hk).map θ
 
@@ -260,7 +263,7 @@ private theorem redint_isPrincipal_of_plane_data
     have h1 := Polynomial.map_mapRingHom_evalEval ψ (P.map (Polynomial.mapRingHom ι)) (ι 0) (ι c)
     have h2 := Polynomial.map_mapRingHom_evalEval ι P 0 c
     rw [h2] at h1
-    simpa [θ, map_zero] using h1
+    simpa [θ] using h1
 
   have hX : ∀ (P₁ : Polynomial (Polynomial Bm)) (w : Bm),
       P₁.evalEval (ψ z) w - P₁.evalEval 0 w ∈ I := by
@@ -293,7 +296,7 @@ private theorem redint_isPrincipal_of_plane_data
         g₁ - Polynomial.C δ = (Polynomial.X - Polynomial.C c) * g₂ := by
       have := Polynomial.mul_divByMonic_eq_iff_isRoot (p := g₁ - Polynomial.C δ) (a := c)
       refine ⟨_, (this.mpr ?_).symm⟩
-      simp [Polynomial.IsRoot, hg₁c]
+      simp [hg₁c]
 
     set P₁ := (G.map (Polynomial.mapRingHom ι)).map (Polynomial.mapRingHom ψ) with hP₁
     have hrel0 : P₁.evalEval (ψ z) (ψ x) = 0 := by
@@ -494,14 +497,12 @@ private theorem redint_residue_evalEval_const
     {L : Type u} [Field L] (A : ValuationSubring L) (GA : Polynomial (Polynomial A)) (a b : A) :
     (GA.map (Polynomial.mapRingHom (IsLocalRing.residue A))).evalEval
         (IsLocalRing.residue A a) (IsLocalRing.residue A b)
-      = IsLocalRing.residue A (GA.evalEval a b) := by
-  exact Polynomial.map_mapRingHom_evalEval (IsLocalRing.residue A) GA a b
+      = IsLocalRing.residue A (GA.evalEval a b) := Polynomial.map_mapRingHom_evalEval (IsLocalRing.residue A) GA a b
 
 private theorem redint_coe_evalEval
     {L : Type u} [Field L] (A : ValuationSubring L) (GA : Polynomial (Polynomial A)) (a b : A) :
     ((GA.evalEval a b : A) : L)
-      = (GA.map (Polynomial.mapRingHom (algebraMap A L))).evalEval (a : L) (b : L) := by
-  exact (Polynomial.map_mapRingHom_evalEval (algebraMap A L) GA a b).symm
+      = (GA.map (Polynomial.mapRingHom (algebraMap A L))).evalEval (a : L) (b : L) := (Polynomial.map_mapRingHom_evalEval (algebraMap A L) GA a b).symm
 
 private theorem redint_isSeparable_of_discr_ne_zero
     {K : Type*} [Field K] {E : Type*} [Field E] [Algebra K E] [FiniteDimensional K E]
@@ -513,7 +514,7 @@ private theorem redint_isSeparable_of_discr_ne_zero
   rw [Algebra.discr_def]
   have hM : Algebra.traceMatrix K b = 0 := by
     ext i j
-    simp [Algebra.traceMatrix_apply, Algebra.traceForm_apply, htr]
+    simp [Algebra.traceForm_apply, htr]
   rw [hM]
   exact Matrix.det_zero
 
@@ -881,7 +882,7 @@ private theorem redint_bad_value_principal
   have hGA0 : GA.evalEval 0 ⟨c, hcA⟩ = 0 := by
     apply Subtype.ext
     rw [redint_coe_evalEval, hGA']
-    simpa using hG0
+    exact hG0
   have hGAδ : (Polynomial.derivative GA).evalEval 0 ⟨c, hcA⟩ = ⟨_, hδA⟩ := by
     apply Subtype.ext
     rw [redint_coe_evalEval, ← Polynomial.derivative_map, hGA']
@@ -1003,7 +1004,7 @@ private theorem redint_exists_aeval_eq_discr (f : F)
     RingHom.map_det]
   congr 1
   ext i j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, Algebra.traceMatrix_apply,
+  simp only [RingHom.mapMatrix_apply, Matrix.of_apply, Algebra.traceMatrix_apply,
     Algebra.traceForm_apply]
   exact (htp i j).symm
 
@@ -1406,7 +1407,7 @@ private theorem plane_ord_algebraMap (v : AlgebraicCurve.Place L F) (a : L) :
       · ext; simp [ha]
       · ext; simp [ha]
     have := v.ord_coe_unit hu.unit
-    simpa using this
+    exact this
 
 private theorem plane_mem_maximalIdeal_of_ord_pos (v : AlgebraicCurve.Place L F) {g : F}
     (hg : g ∈ v.toValuationSubring) (h : 0 < v.ord g) :

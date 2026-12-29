@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_pureTensor_eq
 
 set_option autoImplicit false
@@ -103,7 +109,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -304,7 +310,7 @@ theorem fourierIntegral_pureTensor_eq_impl
       rw [hψf, AddChar.compAddMonoidHom_apply]
       rfl
     rw [hsplit, h1, h2]
-    simp only [split_apply, hG₁, hG₂]
+    simp only [split_apply, hG₂]
     ring
 
   calc fourierIntegral ψ μ (fun x ↦ g (e x.1) * h x.2) w

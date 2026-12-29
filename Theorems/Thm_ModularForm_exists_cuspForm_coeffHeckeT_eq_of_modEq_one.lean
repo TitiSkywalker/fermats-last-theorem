@@ -1,7 +1,13 @@
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_ModularForm_exists_cuspForm_coeffHeckeT_eq_of_modEq_one
+module
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_exists_cuspForm_coeffHeckeT_eq_of_modEq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply
 set_option autoImplicit false
 

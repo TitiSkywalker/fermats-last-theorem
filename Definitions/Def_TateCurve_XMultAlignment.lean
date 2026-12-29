@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultStructure
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_WeierstrassCurve_AddFormula
-import Definitions.Def_NetPairing_Basic
-import Theorems.Thm_TateCurve_equation_pointX_pointY
-import Theorems.Thm_TateCurve_pointX_inv
-import Theorems.Thm_TateCurve_pointX_zpow_mul
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultStructure
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_WeierstrassCurve_AddFormula
+public import Definitions.Def_NetPairing_Basic
+public import Theorems.Thm_TateCurve_equation_pointX_pointY
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

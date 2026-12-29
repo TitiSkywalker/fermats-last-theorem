@@ -1,5 +1,11 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_apply_mem_map_of_forall_exists_pmoebius_eq_pmoebius
 
 set_option autoImplicit false
@@ -57,7 +63,7 @@ theorem eq_one_of_pmoebius_eq_self_three (K₀ : Type) [Field K₀] {K : Type} [
   have hM : M = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 (M 0 0) m00) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.GeneralLinearGroup.scalar, m10, m01, m11]
+      simp [m10, m01, m11]
   rw [hM]
   exact Matrix.ProjGenLinGroup.mk_scalar _
 

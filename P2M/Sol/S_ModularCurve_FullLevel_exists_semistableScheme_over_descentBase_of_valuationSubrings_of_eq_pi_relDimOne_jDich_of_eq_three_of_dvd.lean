@@ -1,23 +1,22 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Theorems.Thm_AlgebraicGeometry_exists_normalProperModel_of_valuationSubrings_of_form_of_isAlgebraic_relDimOne_genComplete_henselian
-import Theorems.Thm_AlgebraicGeometry_existsUnique_localRing_eq_localization_of_normal_affineModel_of_relDimOne_of_val_of_gen
-import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_FullLevel_exists_nodeChart_point_specializes_iff_adicCompletion_stalk_of_normalModel_gen_j_local_of_eq_three_of_dvd
-import Theorems.Thm_AlgebraicGeometry_mem_smoothLocus_iff_formallySmooth_of_ringEquiv_stalk
-import Theorems.Thm_ModularCurve_FullLevel_exists_igusaChart_localRing_eq_localization_formallySmooth_and_crossing_unique_of_normalModel_gen_j_of_eq_three_of_dvd
-import Theorems.Thm_ModularCurve_FullLevel_exists_drinfeldChart_localRing_eq_localization_formallySmooth_of_normalModel_gen_j_of_eq_three_of_dvd
-import Theorems.Thm_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat
-import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_of_isAlgClosed
-import Theorems.Thm_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated
-import Theorems.Thm_ModularCurve_ssPlaces_nonempty
-import Theorems.Thm_ModularCurve_FullLevel_inclusion_mem_igusaRing_and_inv_mem_of_residue_ne_zero
-import Theorems.Thm_ValuationSubring_exists_forall_isUnit_polynomialEval2_comap_of_residuallyNonconstant
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Theorems.Thm_AlgebraicGeometry_exists_normalProperModel_of_valuationSubrings_of_form_of_isAlgebraic_relDimOne_genComplete_henselian
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_localRing_eq_localization_of_normal_affineModel_of_relDimOne_of_val_of_gen
+public import Theorems.Thm_ModularCurve_isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_FullLevel_exists_nodeChart_point_specializes_iff_adicCompletion_stalk_of_normalModel_gen_j_local_of_eq_three_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_exists_igusaChart_localRing_eq_localization_formallySmooth_and_crossing_unique_of_normalModel_gen_j_of_eq_three_of_dvd
+public import Theorems.Thm_ModularCurve_FullLevel_exists_drinfeldChart_localRing_eq_localization_formallySmooth_of_normalModel_gen_j_of_eq_three_of_dvd
+public import Theorems.Thm_AlgebraicGeometry_exists_specializes_of_closed_of_specialFibre_of_flat
+public import Theorems.Thm_AlgebraicCurve_SemistableModel_localRing_le_and_exists_mem_localRing_mul_eq_of_specializes
+public import Theorems.Thm_AlgebraicGeometry_eq_of_range_algebraMap_stalk_eq_of_isSeparated
+public import Theorems.Thm_ValuationSubring_exists_forall_isUnit_polynomialEval2_comap_of_residuallyNonconstant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_semistableScheme_over_descentBase_of_valuationSubrings_of_eq_pi_relDimOne_jDich_of_eq_three_of_dvd
 attribute [-instance] AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fInf AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_ιFin AlgebraicCurve.TwoChartIntegralModel.isOpenImmersion_fFin TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free AlgebraicCurve.CurveModel.chartRing_finitePresentation AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing
 attribute [-instance] AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois CuspForm.GammaH_finiteIndex ValuationSubring.instIsAlgClosedResidueField CuspForm.instModuleZModIntTwoCuspForms CuspForm.instAddCommGroupIntTwoCuspForms ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent CuspForm.instModuleTwoCuspForms CuspForm.instIsScalarTowerTwoCuspForms CuspForm.instAddCommGroupTwoCuspForms CuspForm.instIsScalarTowerSelfTwoCuspForms
@@ -117,7 +116,7 @@ theorem forall_coeff_mem_of_mem_coeffSubfield
   rw [mem_coeffSubfield_iff] at hf
   refine hfix _ (fun σ hσ => ?_)
   have h := congrArg (fun x : LaurentSeries L => x.coeff n) (hf σ hσ)
-  simpa [coeffMap_coeff] using h
+  simpa using h
 
 theorem mem_coeffSubfield_iff_forall_coeff_mem
     (hfix : ∀ x : L, (∀ σ : L ≃ₐ[ℚ] L, (∀ c ∈ K₀, σ c = c) → σ x = x) → x ∈ K₀)
@@ -571,8 +570,7 @@ theorem igusa_typeII
     intro a h0
     have := congrArg (fun x : LaurentSeries (AlgebraicClosure ℚ) => x.coeff (-1)) h0
     simp only [HahnSeries.coeff_sub', Pi.sub_apply, coeffEmb_coeff, coeff_jq_neg_one, map_one,
-      algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_of_ne (show (-1 : ℤ) ≠ 0 by norm_num), sub_zero,
-      HahnSeries.coeff_zero'] at this
+      algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_of_ne (show (-1 : ℤ) ≠ 0 by norm_num), sub_zero] at this
     exact one_ne_zero this
 
   refine ⟨IntermediateField.inclusion hle ⟨coeffEmb (AlgebraicClosure ℚ) jq, hJmem⟩, ?_, ?_⟩
@@ -596,7 +594,7 @@ theorem igusa_typeII
       intro h0
       apply hval_ne a
       have := congrArg (fun x : ↥(fieldBar q M') => (x : LaurentSeries (AlgebraicClosure ℚ))) h0
-      simpa using this
+      exact this
     refine ⟨hm.1, ⟨⟨⟨_, hm.1⟩, ⟨_, hm.2⟩, Subtype.ext (mul_inv_cancel₀ hne), Subtype.ext (inv_mul_cancel₀ hne)⟩, rfl⟩⟩
 end M10R
 
@@ -687,7 +685,7 @@ end M10LO
 theorem M10R_mem_range_iff {F : Type} [Field F] (X : Scheme.{0}) [IsIntegral X] (φ : F ≃+* X.functionField)
     (x : X) (z : X.functionField) :
     z ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range ↔ φ.symm z ∈ SemistableModel.localRing X φ x := by
-  simp only [SemistableModel.localRing, RingHom.mem_range, RingHom.coe_comp, Function.comp_apply,
+  simp only [SemistableModel.localRing, RingHom.coe_comp, Function.comp_apply,
     RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
   constructor
   · rintro ⟨w, rfl⟩; exact ⟨w, rfl⟩
@@ -929,7 +927,7 @@ theorem solution
         intro hinv
         have h2 : ((j₀ ϖ₀ : ↥F₀) : ↥(fieldBar q M'))⁻¹ ∈ OIg ℓ := by
           have := ValuationSubring.mem_comap.mp hinv
-          simpa using this
+          exact this
         rw [hj₀, ← map_inv₀] at h2
         exact hπinv ((hcIg ℓ _).mp (by simpa [ι₀, hϖ₀π] using h2))
     · refine ⟨fun a₀ => ?_, ?_⟩
@@ -941,7 +939,7 @@ theorem solution
         intro hinv
         have h2 : ((j₀ ϖ₀ : ↥F₀) : ↥(fieldBar q M'))⁻¹ ∈ OSS s := by
           have := ValuationSubring.mem_comap.mp hinv
-          simpa using this
+          exact this
         rw [hj₀, ← map_inv₀] at h2
         exact hπinv ((hSS_A s _).mp (by simpa [ι₀, hϖ₀π] using h2))
   have hgeo : ∀ O ∈ V, ∃ f : ↥F₀, f ∈ O ∧ ∀ p : Polynomial A₀, (∃ i, IsUnit (p.coeff i)) →

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_exists_list_forall_eq_T_zpow_or_conj_and_mul_prod_inv_mem_Gamma_mul_of_mem_Gamma_of_mem_Gamma0
 
 set_option autoImplicit false
@@ -50,7 +55,7 @@ theorem solution
   have hT0 : ∀ s : ℤ, ModularGroup.T ^ s ∈ CongruenceSubgroup.Gamma0 M' := by
     intro s; rw [CongruenceSubgroup.Gamma0_mem]; rw [(hT s).2.2.1]; simp
   have hTq : ∀ s : ℤ, (q : ℤ) ∣ s → ModularGroup.T ^ s ∈ CongruenceSubgroup.Gamma q := by
-    intro s hs; simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (q : ℤ) s hs
+    intro s hs; exact CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (q : ℤ) s hs
 
   have hlift : ∀ t : ℤ, ∃ s : ℤ, (q : ℤ) ∣ s ∧ (s : ZMod ℓ) = (t : ZMod ℓ) := by
     intro t
@@ -117,8 +122,7 @@ theorem solution
       rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at hst
       have := hst
       rwa [← neg_sub, dvd_neg] at this
-    have hmem : ModularGroup.T ^ (s - t) ∈ CongruenceSubgroup.Gamma ℓ := by
-      simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (ℓ : ℤ) (s - t) hdvd
+    have hmem : ModularGroup.T ^ (s - t) ∈ CongruenceSubgroup.Gamma ℓ := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (ℓ : ℤ) (s - t) hdvd
     have h1 : red' (ModularGroup.T ^ (s - t)) = 1 := (hker _).mp hmem
     have : ModularGroup.T ^ s = ModularGroup.T ^ (s - t) * ModularGroup.T ^ t := by
       rw [← zpow_add, sub_add_cancel]
@@ -166,7 +170,7 @@ theorem solution
             rw [zpow_neg, zpow_one]
             ext i j
             fin_cases i <;> fin_cases j <;> rfl
-          have hTs : red' (ModularGroup.T ^ s) = red' (ModularGroup.T ^ (-1 : ℤ)) := hTmod s (-1) (by simpa using hs)
+          have hTs : red' (ModularGroup.T ^ s) = red' (ModularGroup.T ^ (-1 : ℤ)) := hTmod s (-1) (hs)
           simp only [List.prod_cons, List.prod_nil, mul_one, map_mul, map_inv, hw'S, hTs]
           conv_rhs => rw [hrel]
           simp only [map_mul, map_inv, mul_assoc]
@@ -178,7 +182,7 @@ theorem solution
           subst he
           exact ⟨s, hsq, Or.inl rfl⟩
         · simp only [List.prod_cons, List.prod_nil, mul_one]
-          rw [hTmod s 1 (by simpa using hs), zpow_one]
+          rw [hTmod s 1 (hs), zpow_one]
     · exact ⟨[], fun e he => by simp at he, by simp⟩
     · intro x y _ _ ⟨l₁, hl₁, h₁⟩ ⟨l₂, hl₂, h₂⟩
       refine ⟨l₁ ++ l₂, ?_, ?_⟩

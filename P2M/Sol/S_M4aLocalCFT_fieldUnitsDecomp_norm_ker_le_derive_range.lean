@@ -1,9 +1,16 @@
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 namespace M4aLocalCFT
@@ -23,7 +30,7 @@ theorem pow_apply_units_injOn (σ : L ≃+* L) {n : ℕ} (hord : orderOf σ = n)
     rcases eq_or_ne y 0 with rfl | hy
     · rw [map_zero, map_zero]
     · have := DFunLike.congr_fun hij (Units.mk0 y hy)
-      simpa using this
+      exact this
   have hpow : (σ ^ i : L ≃+* L) = (σ ^ j : L ≃+* L) := RingEquiv.ext hall
   exact pow_injOn_Iio_orderOf (Set.mem_Iio.mpr (by rw [hord]; exact hi))
     (Set.mem_Iio.mpr (by rw [hord]; exact hj)) hpow
@@ -158,12 +165,12 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L] (A : ValuationS
       refine (Finset.prod_bij (fun i _ => g ^ i) (fun i hi => Finset.mem_univ _) ?_ ?_
         (fun i hi => rfl)).symm
       · intro i hi j hj hij
-        exact pow_injOn_Iio_orderOf (by simpa using Finset.mem_range.mp hi)
-          (by simpa using Finset.mem_range.mp hj) hij
+        exact pow_injOn_Iio_orderOf (Finset.mem_range.mp hi)
+          (Finset.mem_range.mp hj) hij
       · intro s _
         obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp
           ((mem_zpowers_iff_mem_range_orderOf (x := g) (y := s)).mp (hg s))
-        exact ⟨i, by simpa using hi, rfl⟩
+        exact ⟨i, hi, rfl⟩
     rw [hreidx] at hx2
     calc ∏ i ∈ Finset.range (orderOf g), (σ ^ i : L ≃+* L) (x : L)
         = ((∏ i ∈ Finset.range (orderOf g), fieldUnitsAct A (g ^ i) x : Lˣ) : L) := by
@@ -184,7 +191,7 @@ theorem solution {K L : Type*} [Field K] [Field L] [Algebra K L] (A : ValuationS
   have hg1act : ((fieldUnitsAct A g (Units.mk0 b hbne)⁻¹ : Lˣ) : L) = σ b⁻¹ := by
     have h := hact 1 (Units.mk0 b hbne)⁻¹
     rw [pow_one] at h
-    simpa using h
+    exact h
   rw [hg1act, Units.val_inv_eq_inv_val, Units.val_mk0, map_inv₀]
   have hσbne : σ b ≠ 0 := (map_ne_zero σ).mpr hbne
   rw [inv_div_inv, div_eq_iff hσbne]

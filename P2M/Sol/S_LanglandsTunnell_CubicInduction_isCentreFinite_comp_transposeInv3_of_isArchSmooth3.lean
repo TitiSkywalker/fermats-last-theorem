@@ -1,10 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archDeriv_comp_transposeInv3_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_commute_archDeriv_and_sum_reversed_cubic_eq
-import Definitions.Def_LanglandsTunnell_CubicInduction_EnvelopingAction3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archDeriv_comp_transposeInv3_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_WhittakerBlock_casimir_commute_archDeriv_and_sum_reversed_cubic_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isCentreFinite_comp_transposeInv3_of_isArchSmooth3
 
 set_option autoImplicit false
@@ -35,7 +37,7 @@ theorem exists_monic_of_stable (V : Submodule ℂ M) [FiniteDimensional ℂ V] (
       intro n
       rw [Module.End.pow_restrict n hT]
       rfl
-    simp only [Polynomial.aeval_eq_sum_range, LinearMap.zero_apply, Submodule.coe_zero, LinearMap.sum_apply,
+    simp only [Polynomial.aeval_eq_sum_range, Submodule.coe_zero, LinearMap.sum_apply,
       LinearMap.smul_apply, Submodule.coe_sum, Submodule.coe_smul, hpow] at h
     rw [Finset.sum_range (fun i => p.coeff i • (T ^ i) v)] at h
     exact h
@@ -90,7 +92,7 @@ theorem pow_apply_mem_span_of_rel (S : Module.End ℂ M) (w : M) (N : ℕ) (a : 
     rw [Fin.sum_univ_castSucc, ha, one_smul] at hsplit
     have : (S ^ N) w = -∑ m : Fin N, a (Fin.castSucc m) • (S ^ (m : ℕ)) w := by
       rw [eq_neg_iff_add_eq_zero, add_comm]
-      simpa using hsplit
+      exact hsplit
     rw [this]
     exact U.neg_mem (U.sum_mem fun m _ => U.smul_mem _ (Submodule.subset_span ⟨m, rfl⟩))
   have hstab : ∀ x ∈ U, S x ∈ U := by
@@ -111,7 +113,7 @@ theorem pow_apply_mem_span_of_rel (S : Module.End ℂ M) (w : M) (N : ℕ) (a : 
     · exact Submodule.subset_span ⟨⟨0, hN⟩, rfl⟩
     · have hN0 : N = 0 := by omega
       subst hN0
-      rw [pow_zero]; simpa using hSN
+      rw [pow_zero]; exact hSN
   | succ n ih =>
     rw [pow_succ', Module.End.mul_apply]
     exact hstab _ ih
@@ -197,7 +199,7 @@ theorem exists_monic_rel_of_isCentreFinite_ops
   haveI := finiteDimensional_orbitSpan K hcomm v hrel
   refine exists_monic_of_stable (orbitSpan K v) T hT v ?_
   have := mem_orbitSpan K v 0 0 0
-  simpa using this
+  exact this
 
 end LA
 
@@ -301,7 +303,7 @@ theorem ci_neg (θ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) : ci (-θ) = -ci θ := r
 
 theorem archDeriv_neg (i j : Fin 3) (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) : archDeriv i j (-ψ) = -archDeriv i j ψ := by
   funext g
-  simp only [WhittakerBlock.archDeriv, Pi.neg_apply]
+  simp only [Pi.neg_apply]
   exact deriv.neg
 
 theorem archDeriv_ci (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hψ : WhittakerBlock.IsArchSmooth3 ψ) (i j : Fin 3) :
@@ -324,7 +326,7 @@ theorem casimir1_ci (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hψ : WhittakerBlo
 theorem casimir2_ci (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hψ : WhittakerBlock.IsArchSmooth3 ψ) :
     casimir2 (ci ψ) = ci (casimir2 ψ) := by
   funext g
-  simp only [casimir2, archDeriv₂_ci ψ hψ, ci_apply]
+  simp only [casimir2, archDeriv₂_ci ψ hψ]
   exact Finset.sum_comm
 
 theorem casimir3_ci (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hψ : WhittakerBlock.IsArchSmooth3 ψ) :
@@ -371,10 +373,10 @@ theorem sum_smul_ci (N : ℕ) (b : Fin (N + 1) → ℂ) (F : Fin (N + 1) → smo
     (h : ∑ m, b m • F m = 0) :
     ∑ m, b m • ci ((F m : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) = 0 := by
   have hc := congrArg (fun χ : smoothFunctions3 => ci (χ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) h
-  simp only [Submodule.coe_sum, Submodule.coe_smul, Submodule.coe_zero] at hc
+  simp only [Submodule.coe_sum, Submodule.coe_zero] at hc
   funext g
   have hcg := congrFun hc g
-  simp only [ci_apply, Finset.sum_apply, Pi.smul_apply, Pi.zero_apply] at hcg ⊢
+  simp only [ci_apply, Finset.sum_apply, Pi.zero_apply] at hcg ⊢
   exact hcg
 
 end Transport

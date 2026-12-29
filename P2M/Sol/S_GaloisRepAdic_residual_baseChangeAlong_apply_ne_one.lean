@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_residual_baseChangeAlong_apply_ne_one
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem solution
 
   ext i j
   have hij := congrFun (congrFun hmat i) j
-  simp only [Matrix.map_apply, Function.comp_apply, Matrix.one_apply] at hij ⊢
+  simp only [Matrix.map_apply, Matrix.one_apply] at hij ⊢
   split_ifs at hij ⊢ with hdiag
   · apply GaloisRepAdic.K6Aux.residue_eq_of_residue_map_eq φ (c := 1)
     rw [map_one, map_one]

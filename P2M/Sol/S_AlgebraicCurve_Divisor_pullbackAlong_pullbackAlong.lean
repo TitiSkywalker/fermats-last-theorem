@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
+public import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_pullbackAlong_pullbackAlong
 
 set_option autoImplicit false

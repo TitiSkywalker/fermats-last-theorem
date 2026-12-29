@@ -1,5 +1,11 @@
-import Mathlib.RingTheory.MvPowerSeries.Equiv
-import Mathlib.RingTheory.Localization.AtPrime.Basic
+module
+public import Mathlib.RingTheory.MvPowerSeries.Equiv
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +20,7 @@ theorem factorPow_evalₐ {m n : ℕ} (h : m ≤ n) (x : AdicCompletion I R) :
   induction x using AdicCompletion.induction_on with
   | _ a =>
     rw [evalₐ_mk, evalₐ_mk]
-    simp only [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+    simp only [Ideal.Quotient.factorPow]
     exact Ideal.mk_eq_mk I h a
 
 variable (e : ∀ n, R ⧸ I ^ n ≃+* S ⧸ J ^ n)

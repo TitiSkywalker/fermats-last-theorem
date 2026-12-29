@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_isReduced_of_finiteType_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_convPow_natCard_algHom_algebraicClosure_eq_one
 
 set_option autoImplicit false
@@ -124,7 +129,7 @@ theorem eq_zero_of_forall_algHom_eq_zero {L B : Type*} [Field L] [IsAlgClosed L]
     exact hmax J hJ
   rw [← Ideal.radical_eq_jacobson] at hjac
   obtain ⟨n, hn⟩ := hjac
-  exact IsReduced.eq_zero x ⟨n, by simpa using hn⟩
+  exact IsReduced.eq_zero x ⟨n, hn⟩
 
 theorem eq_of_forall_algHom_apply_eq {R K : Type*} [CommRing R] [CommRing K] [HopfAlgebra R K]
     [Algebra.FiniteType R K] [Module.Flat R K] (L : Type*) [Field L] [IsAlgClosed L] [CharZero L] [Algebra R L]
@@ -151,7 +156,7 @@ theorem comp_convPow {R A B C : Type*} [CommRing R] [CommRing A] [CommRing B] [C
       congr 1
       apply AlgHom.ext
       intro r
-      simp [Algebra.ofId_apply]
+      simp
   | succ n ih =>
       rw [pow_succ, pow_succ, AlgHom.comp_convMul_distrib, ih, WithConv.toConv_ofConv]
 

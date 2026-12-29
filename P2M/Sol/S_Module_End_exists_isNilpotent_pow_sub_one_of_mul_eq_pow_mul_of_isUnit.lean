@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_End_exists_isNilpotent_pow_sub_one_of_mul_eq_pow_mul_of_isUnit
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem isNilpotent_of_spectrum_subset_zero (B : Module.End K W)
     intro r hr
     have hr' : B.charpoly.IsRoot r := (mem_roots hmonic.ne_zero).1 hr
     have : r ∈ spectrum K B := (Module.End.mem_spectrum_iff_isRoot_charpoly B r).2 hr'
-    simpa using hB this
+    exact hB this
   have hcard : B.charpoly.roots.card = finrank K W := by
     rw [← hsplit.natDegree_eq_card_roots, LinearMap.charpoly_natDegree]
   have hrep : B.charpoly.roots = Multiset.replicate (finrank K W) 0 := by
@@ -74,7 +80,7 @@ theorem exists_isNilpotent_pow_sub_one_of_forall_pow_mem (A : Module.End K W) (h
 
   apply isNilpotent_of_spectrum_subset_zero
   have hp : A ^ e - 1 = aeval A (X ^ e - 1 : K[X]) := by
-    simp [map_sub, aeval_X_pow]
+    simp [aeval_X_pow]
   have hdeg : 0 < degree (X ^ e - 1 : K[X]) := by
     rw [← C_1, degree_X_pow_sub_C hepos]
     exact_mod_cast hepos

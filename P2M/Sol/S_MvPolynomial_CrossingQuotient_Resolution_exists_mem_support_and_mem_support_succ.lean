@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_CrossingQuotient_Resolution_exists_mem_support_and_mem_support_succ
 set_option autoImplicit false
 open CategoryTheory AlgebraicGeometry TopologicalSpace
@@ -49,10 +55,10 @@ theorem exists_mem_support_and_mem_support_succ (ht : ¬ IsUnit t)
   let i : Fin e := ⟨k, hke⟩
   refine ⟨(ι t e i).base y, ?_, ?_⟩
   · apply mem_support_of_le_asIdeal t e _ i _ (hF i ⟨k, by omega⟩) y
-    simp only [Fin.val_mk, i, if_true]
+    simp only [i, if_true]
     exact (Ideal.span_singleton_le_iff_mem _).mpr hV
   · apply mem_support_of_le_asIdeal t e _ i _ (hF i ⟨k + 1, by omega⟩) y
-    simp only [Fin.val_mk, i, Nat.succ_ne_self, if_false, if_true]
+    simp only [i, Nat.succ_ne_self, if_false, if_true]
     exact (Ideal.span_singleton_le_iff_mem _).mpr hU
 
 end MvPolynomial.CrossingQuotient.Resolution

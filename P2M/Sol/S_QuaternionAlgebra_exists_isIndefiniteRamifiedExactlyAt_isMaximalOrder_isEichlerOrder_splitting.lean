@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_exists_indefinite_forall_isUnit_adicCompletion_iff_mem_or_mem
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_le_isEichlerOrder_of_forall_not_forall_isUnit
-import Theorems.Thm_QuaternionAlgebra_exists_isMaximalOrder
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_ShimuraCurve
+public import Theorems.Thm_QuaternionAlgebra_exists_indefinite_forall_isUnit_adicCompletion_iff_mem_or_mem
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_exists_le_isEichlerOrder_of_forall_not_forall_isUnit
+public import Theorems.Thm_QuaternionAlgebra_exists_isMaximalOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_isIndefiniteRamifiedExactlyAt_isMaximalOrder_isEichlerOrder_splitting
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
 attribute [-simp] QuaternionAlgebra.baseChangeRight_tmul QuaternionAlgebra.mapOfAlgebraMapEq_apply QuaternionAlgebra.baseChange_tmul
@@ -100,7 +103,7 @@ theorem injective_liftHom_left {a b : ℚ} (ha : 0 < a) (hb : b ≠ 0) :
   have h11 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 1 1) hx
   have h10 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 1 0) hx
   have h01 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ => M 0 1) hx
-  simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.algebraMap_matrix_apply, Rat.smul_def] at h00 h11 h10 h01
+  simp [Fin.sum_univ_two, Matrix.algebraMap_matrix_apply, Rat.smul_def] at h00 h11 h10 h01
 
   have hre : (x.re : ℝ) = 0 := by linarith
   have hI : (x.imI : ℝ) * Real.sqrt a = 0 := by linarith

@@ -1,7 +1,11 @@
-import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
-import Definitions.Def_AlgebraicGeometry_OModulePresheafHom
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverOf
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
+module
+public import Definitions.Def_AlgebraicGeometry_OModulePresheafLerayBicomplex
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +23,7 @@ theorem succAbove_comp_succAbove {n : ℕ} {i j : Fin (n + 2)} (H : i ≤ j) :
   simp only [Function.comp_apply, Fin.succAbove]
   rcases i with ⟨i, hi⟩; rcases j with ⟨j, hj⟩; rcases k with ⟨k, hk⟩
   simp only [Fin.le_def] at H
-  simp only [Fin.lt_def, Fin.castSucc_mk, Fin.succ_mk, Fin.val_castSucc]
+  simp only [Fin.lt_def, Fin.castSucc_mk, Fin.val_castSucc]
   split_ifs <;> simp_all only [Fin.val_succ, Fin.val_castSucc] <;> omega
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
@@ -62,7 +66,7 @@ theorem d_d (i : ℕ) : F.d K (i + 1) ∘ₗ F.d K i = 0 := by
   case hsurj =>
     rintro ⟨a', b'⟩ hab'
     have hlt : (b' : ℕ) < (a' : ℕ) := by
-      simpa [S, Finset.compl_filter, Finset.mem_filter, not_le] using hab'
+      simpa [S, Finset.compl_filter, not_le] using hab'
     have ha'0 : a' ≠ 0 := fun h => by simp [h] at hlt
     refine ⟨(Fin.castSucc b', a'.pred ha'0), ?_, ?_⟩
     · simp only [S, Finset.mem_filter, Finset.mem_univ, true_and, Fin.val_castSucc,

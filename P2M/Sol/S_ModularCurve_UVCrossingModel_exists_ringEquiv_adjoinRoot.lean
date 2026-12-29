@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingChart
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_X
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_quadratic
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mem_fixedSubring_eq_add_mul_U
-import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring
-import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_injective
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_uvSwapEquiv_eq_and_mk_eq_of_mem_fixedSubring
-import Theorems.Thm_MvPowerSeries_exists_rename_swap_eq_add_mul_X
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingChart
+public import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_X
+public import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_C
+public import Theorems.Thm_ModularCurve_UVCrossingModel_U_quadratic
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mem_fixedSubring_eq_add_mul_U
+public import Theorems.Thm_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring
+public import Theorems.Thm_ModularCurve_UVCrossingModel_chartHom_injective
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_uvSwapEquiv_eq_and_mk_eq_of_mem_fixedSubring
+public import Theorems.Thm_MvPowerSeries_exists_rename_swap_eq_add_mul_X
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_adjoinRoot
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem ij_eq (d : Fin 2 →₀ ℕ) : ij (d 0) (d 1) = d := by
 theorem exists_eq_ij (d : Fin 2 →₀ ℕ) : ∃ i j : ℕ, d = ij i j := ⟨d 0, d 1, (ij_eq d).symm⟩
 
 theorem ij_sub_ij (i j a b : ℕ) : ij i j - ij a b = ij (i - a) (j - b) := by
-  ext k; fin_cases k <;> simp [ij]
+  ext k; fin_cases k <;> simp
 
 theorem ij_le_ij_iff (a b i j : ℕ) : ij a b ≤ ij i j ↔ a ≤ i ∧ b ≤ j := by
   constructor
@@ -257,7 +262,7 @@ private theorem coeff_mul_X_zero_sub_X_one (h : MvPowerSeries (Fin 2) W) (i j : 
   · rw [hX0, coeff_mul_monomial, mul_one]
     by_cases hi : 1 ≤ i
     · have heq : ij' i j - single 0 1 = ij' (i - 1) j := by
-        ext k; fin_cases k <;> simp [ij']
+        ext k; fin_cases k <;> simp
       rw [if_pos, if_pos hi, heq]
       intro k; fin_cases k <;> simp [ij', hi]
     · rw [if_neg, if_neg hi]
@@ -265,7 +270,7 @@ private theorem coeff_mul_X_zero_sub_X_one (h : MvPowerSeries (Fin 2) W) (i j : 
   · rw [hX1, coeff_mul_monomial, mul_one]
     by_cases hj : 1 ≤ j
     · have heq : ij' i j - single 1 1 = ij' i (j - 1) := by
-        ext k; fin_cases k <;> simp [ij']
+        ext k; fin_cases k <;> simp
       rw [if_pos, if_pos hj, heq]
       intro k; fin_cases k <;> simp [ij', hj]
     · rw [if_neg, if_neg hj]

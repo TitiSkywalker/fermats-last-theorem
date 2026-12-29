@@ -1,15 +1,20 @@
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FreyPackage_MazurAttachmentApparatus
-import Theorems.Thm_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
-import Theorems.Thm_ModularCurve_mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense
-import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_galoisTrace_det_frobenius
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
-import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
-import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
-import Theorems.Thm_Matrix_span_image_map_eq_top_of_span_eq_top
-import Theorems.Thm_FreyPackage_frobeniusPowerDense_inf_of_restrictionKer_le
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_FreyPackage_MazurAttachmentApparatus
+public import Theorems.Thm_Representation_exists_blrDecomposition_of_spanTop_of_quadraticAnnihilation
+public import Theorems.Thm_ModularCurve_mTorsionGaloisRep_quadratic_of_frobeniusQuadratic_of_frobeniusPowerDense
+public import Theorems.Thm_WeierstrassCurve_IsIntegralModelOf_galoisTrace_det_frobenius
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isIrreducible_iff
+public import Theorems.Thm_WeierstrassCurve_residualGaloisRepOf_isOdd
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_of_isIrreducible_of_isOdd
+public import Theorems.Thm_ResidualGaloisRep_isAbsolutelyIrreducible_iff_span_eq_top
+public import Theorems.Thm_Matrix_span_image_map_eq_top_of_span_eq_top
+public import Theorems.Thm_FreyPackage_frobeniusPowerDense_inf_of_restrictionKer_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_modRep_blrDecomposition_heckeTorsion_of_frobeniusQuadratic
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] FrobeniusEndo.linePencil_apply compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four
@@ -201,7 +206,7 @@ private theorem dense_aux (E : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
     rw [mem_fixingSubgroup_iff]
     intro y hy
     have h := congrArg (fun f => ((f ⟨y, hy⟩ : heckeTorsion J 𝔪) : J)) hσ1
-    simpa using h
+    exact h
 
 private theorem main (E : WeierstrassCurve ℚ) [E.IsElliptic]
     (W : WeierstrassCurve ℤ) (hW : W.IsIntegralModelOf E)

@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal
-import Theorems.Thm_RingHom_surjective_of_isAdicComplete_of_le_map_sup_sq
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_exists_algHom_powerSeries_map_X_eq_of_mem_maximalIdeal
+public import Theorems.Thm_RingHom_surjective_of_isAdicComplete_of_le_map_sup_sq
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_powerSeries_algEquiv_apply_X_eq_of_maximalIdeal_eq_span_pair_of_ringKrullDim_eq_two
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem solution
         (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
     · rw [Ideal.span_le]
       rintro f hf
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hf
+      simp only [Set.mem_insert_iff] at hf
       rw [SetLike.mem_coe, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, PowerSeries.isUnit_iff_constantCoeff]
       rcases hf with rfl | rfl
       · rw [PowerSeries.constantCoeff_C]

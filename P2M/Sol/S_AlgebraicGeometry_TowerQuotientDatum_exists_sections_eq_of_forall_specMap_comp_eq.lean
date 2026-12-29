@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TowerQuotientDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_TowerQuotientDatum_exists_sections_eq_of_forall_specMap_comp_eq
 
 set_option autoImplicit false
@@ -28,11 +34,11 @@ noncomputable def secOf {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w 
 theorem secOf_resLE {Z Z' : Scheme.{0}} (q : Z ⟶ Z') (V : Z.Opens) (V' : Z'.Opens) (e : V ≤ q ⁻¹ᵁ V')
     (B : CommRingCat.{0}) (w : (↑V' : Scheme.{0}) ⟶ Spec B) (b : B) :
     secOf V B (q.resLE V' V e ≫ w) b = q.appLE V' V e (secOf V' B w b) := by
-  simp only [secOf, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+  simp only [secOf, Scheme.Hom.comp_appTop, RingHom.comp_apply]
   have key := Scheme.Hom.resLE_app_top q e
   rw [← Scheme.Hom.appTop] at key
   rw [key]
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply]
+  simp only [CommRingCat.hom_comp]
   exact Iso.inv_hom_id_apply V.topIso _
 
 theorem eq_of_secOf_eq {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w w' : (↑V : Scheme.{0}) ⟶ Spec B)

@@ -1,16 +1,14 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_IotaTorus
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_coupledIntegrand
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_TateLocal_integral_comp_inv_eq_integral_modulus_inv_sq_mul_adicCompletion
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_coupledIntegrand
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_integrable_and_integral_weight_mul_jacquetWindow_eq_integral_unfolded
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -114,7 +112,7 @@ private theorem map_mul_left_mulMeasure (u : (v.adicCompletion K)ˣ) :
         intro h
         refine hx ⟨h.1, ?_⟩
         intro h0
-        exact h.2 (by simp [mul_eq_zero, u.ne_zero] at h0; simp [h0])
+        exact h.2 (by simp [u.ne_zero] at h0; simp [h0])
       rw [Set.indicator_of_notMem hx', Set.indicator_of_notMem hx, mul_zero]
   simp only [hpt]
   rw [lintegral_const_mul' _ _ ENNReal.coe_ne_top, lintegral_mul_left_selfDualHaarAt,
@@ -224,11 +222,9 @@ private theorem modulus_eq_of_mem_shell {j : ℤ} {x : v.adicCompletion ℚ} (hx
 
 private def unitShell : Set (v.adicCompletion ℚ) := {x | Valued.v x = 1}
 
-private theorem isAddHaarMeasure_selfDualHaarAt' : (selfDualHaarAt ℚ v).IsAddHaarMeasure := by
-  exact LanglandsTunnell.TateLocal.isAddHaarMeasure_selfDualHaarAt ℚ v
+private theorem isAddHaarMeasure_selfDualHaarAt' : (selfDualHaarAt ℚ v).IsAddHaarMeasure := LanglandsTunnell.TateLocal.isAddHaarMeasure_selfDualHaarAt ℚ v
 
-private theorem sFinite_mulMeasure_selfDualHaarAt' : SFinite (mulMeasure (selfDualHaarAt ℚ v)) := by
-  exact LanglandsTunnell.TateLocal.sFinite_mulMeasure_selfDualHaarAt ℚ v
+private theorem sFinite_mulMeasure_selfDualHaarAt' : SFinite (mulMeasure (selfDualHaarAt ℚ v)) := LanglandsTunnell.TateLocal.sFinite_mulMeasure_selfDualHaarAt ℚ v
 
 attribute [local instance] sFinite_mulMeasure_selfDualHaarAt'
 
@@ -262,7 +258,7 @@ private theorem isClopen_shell (j : ℤ) : IsClopen (shell v j) := by
   obtain ⟨x₀, hx₀⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective ℚ v (WithZero.exp (-j))
   have hset : shell v j = {x | Valued.v.restrict x = Valued.v.restrict x₀} := by
     ext x
-    simp only [shell, Set.mem_setOf_eq, Valuation.restrict_inj, hx₀]
+    simp only [shell, Valuation.restrict_inj, hx₀]
   have hne : Valued.v.restrict x₀ ≠ 0 := by
     intro h0
     have h1 : Valued.v x₀ = Valued.v (0 : v.adicCompletion ℚ) :=
@@ -422,7 +418,7 @@ private theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
   change ((((iotaGL (diagUnitGL2 a))⁻¹ : GL (Fin 3) A)) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
   rw [← map_inv, coe_iotaGL, coe_iotaGL, coe_inv_diagUnitGL2, coe_diagUnitGL2]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 private theorem coe_longWeyl3_mul_transposeInv3_mul_longWeyl3 (a : Aˣ) (x : A) :
     ((longWeyl3 * transposeInv3 (iotaGL (diagUnitGL2 a) * lowerUnipotent21 x * (weylPrime3 * transposeInv3 1)) *
@@ -430,7 +426,7 @@ private theorem coe_longWeyl3_mul_transposeInv3_mul_longWeyl3 (a : Aˣ) (x : A) 
       !![0, 1, 0; 1, 0, 0; -(((a⁻¹ : Aˣ) : A) * x), 0, ((a⁻¹ : Aˣ) : A)] := by
   rw [transposeInv3_one, mul_one, transposeInv3_mul, transposeInv3_mul, transposeInv3_iotaGL_diagUnitGL2,
     transposeInv3_lowerUnipotent21, transposeInv3_weylPrime3]
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, longWeyl3_coe, weylPrime3_coe, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, longWeyl3_coe, weylPrime3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -669,7 +665,7 @@ private theorem integral_comp_inv_mulMeasure_selfDualHaarAt (F : v.adicCompletio
   congr 1
   funext u
   by_cases hu : u = 0
-  · simp [f, hu]
+  · simp [hu]
   · rw [hf, Set.indicator_of_mem (show u ∈ ({0}ᶜ : Set (v.adicCompletion ℚ)) from hu),
       Set.indicator_of_mem (show u ∈ ({0}ᶜ : Set (v.adicCompletion ℚ)) from hu), modulus_coe_eq_norm, smul_smul]
     congr 1
@@ -697,7 +693,7 @@ private theorem disjoint_shell {i j : ℤ} (h : i ≠ j) :
 
 private theorem iUnion_shell_eq : (⋃ j : ℤ, LaurentZetaSlot.shell v j) = ({0}ᶜ : Set (v.adicCompletion ℚ)) := by
   ext x
-  simp only [Set.mem_iUnion, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_iUnion, Set.mem_compl_iff]
   constructor
   · rintro ⟨j, hj⟩ h0
     exact LaurentZetaSlot.shell_subset_compl_zero v j hj (Set.mem_singleton_iff.mpr h0)
@@ -907,7 +903,7 @@ private theorem gaussShell_ball_inter_compl_zero_eq (r : ℤ) :
     {t : v.adicCompletion ℚ | Valued.v t ≤ WithZero.exp r} ∩ ({0}ᶜ : Set (v.adicCompletion ℚ)) =
       ⋃ n : ℕ, {t : v.adicCompletion ℚ | Valued.v t = WithZero.exp (r - n)} := by
   ext t
-  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_iUnion]
+  simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_singleton_iff, Set.mem_iUnion]
   constructor
   · rintro ⟨ht, ht0⟩
     obtain ⟨k, hk⟩ := LaurentZetaSlot.exists_mem_shell v ht0
@@ -957,7 +953,7 @@ private theorem gaussShell_mulMeasure_eq (j : ℤ) :
     simp only [Set.mem_setOf_eq, LaurentZetaSlot.shell, neg_neg]
   have hU : {t : v.adicCompletion ℚ | Valued.v t = WithZero.exp (0 : ℤ)} = LaurentZetaSlot.unitShell v := by
     ext t
-    simp only [Set.mem_setOf_eq, LaurentZetaSlot.unitShell, WithZero.exp_zero]
+    simp only [LaurentZetaSlot.unitShell, WithZero.exp_zero]
   rw [hS, hU]
   set u : (v.adicCompletion ℚ)ˣ := NumberField.AdelicLevel.uniformizerUnit ℚ v ^ (-j) with hu
   have hmap : Measure.map (fun x : v.adicCompletion ℚ => (u : v.adicCompletion ℚ) * x)
@@ -980,7 +976,7 @@ private theorem gaussShell_mulMeasure_lt_top :
   haveI : (selfDualHaarAt ℚ v).IsAddHaarMeasure := isAddHaarMeasure_selfDualHaarAt ℚ v
   have hU : {t : v.adicCompletion ℚ | Valued.v t = WithZero.exp (0 : ℤ)} = LaurentZetaSlot.unitShell v := by
     ext t
-    simp only [Set.mem_setOf_eq, LaurentZetaSlot.unitShell, WithZero.exp_zero]
+    simp only [LaurentZetaSlot.unitShell, WithZero.exp_zero]
   have hmeasU : MeasurableSet (LaurentZetaSlot.unitShell v) := LaurentZetaSlot.measurableSet_unitShell v
   have hfin : selfDualHaarAt ℚ v (LaurentZetaSlot.unitShell v) < ⊤ :=
     (LaurentZetaSlot.isCompact_unitShell v).measure_lt_top
@@ -1126,8 +1122,7 @@ private theorem integrable_truncChar_mul_charExt_mul_cpow
     (hη1 : ‖((η (NumberField.AdelicLevel.uniformizerUnit ℚ v) : ℂˣ) : ℂ)‖ = 1)
     (z : ℂ) (hz : 0 < z.re) (c : ℤ) :
     Integrable (fun t : v.adicCompletion ℚ => truncChar v c (-t) * charExt η t * ((modulus t : ℝ) : ℂ) ^ z)
-      (mulMeasure (selfDualHaarAt ℚ v)) := by
-  exact truncChar_integrable v η hη hη1 z hz c
+      (mulMeasure (selfDualHaarAt ℚ v)) := truncChar_integrable v η hη hη1 z hz c
 
 end LanglandsTunnell.CubicInduction
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_integrable_and_integral_weight_mul_jacquetWindow_eq_integral_unfolded.LaurentZetaSlot"

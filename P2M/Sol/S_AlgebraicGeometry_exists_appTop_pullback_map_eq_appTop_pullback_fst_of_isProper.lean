@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_of_isProper
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_d_eq_d_of_forall_d_mem_pow_of_isProper
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_appTop_pullback_map_eq_appTop_pullback_fst_of_isProper
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero
 attribute [-instance] ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule
@@ -48,7 +53,7 @@ lemma ker_eq_map_and_surjective_of_isPushout {R A B P : CommRingCat} {f : R ⟶ 
       exact Ideal.Quotient.eq_zero_iff_mem.mp this.symm
     · rw [Ideal.map_le_iff_le_comap]
       intro r hr
-      simp only [Ideal.mem_comap, RingHom.mem_ker]
+      simp only [Ideal.mem_comap]
       change (f ≫ inl) r = 0
       rw [H.w]
       change inr (g r) = 0
@@ -193,7 +198,7 @@ lemma LiftsAt.restrict {I : Ideal A} {U V : X.Opens} (i : V ≤ U) {t : Γ(XI p 
   unfold LiftsAt at *
   have := (ι p I).naturality (homOfLE i).op
   have h2 := congrArg (fun φ => φ.hom c) this
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2
+  simp only [RingHom.coe_comp, Function.comp_apply] at h2
   change (ι p I).app V (X.presheaf.map (homOfLE i).op c) = _
   rw [← CommRingCat.comp_apply, this, CommRingCat.comp_apply, h, ← CommRingCat.comp_apply,
     ← Functor.map_comp]
@@ -221,7 +226,7 @@ lemma LiftsAt.alg (I : Ideal A) (U : X.Opens) (a : A) :
     rw [← h3]
     change _ = ((pI p I).appLE ⊤ ((ι p I) ⁻¹ᵁ U) le_top)
       ((Scheme.ΓSpecIso (.of (A ⧸ I))).inv (Ideal.Quotient.mk I a))
-    simp only [Scheme.Hom.appLE, CommRingCat.comp_apply]
+    simp only [CommRingCat.comp_apply]
     rfl
   rw [e1, e2, appLE_congr_hom (f := ι p I ≫ p) (g := pI p I ≫ Spec.map (quot I)) pullback.condition]
 
@@ -315,14 +320,14 @@ lemma face_edge_zero {i j : K.ι} (h : i < j) : K.face (edge K h) 0 = vtx K j :=
   apply Subtype.ext; funext k
   have hk : k = 0 := Fin.eq_zero k
   subst hk
-  simp [Scheme.OrderedAffineCover.face_val, edge, vtx, Fin.succAbove_zero]
+  simp [Scheme.OrderedAffineCover.face_val, edge, vtx]
 
 lemma face_edge_one {i j : K.ι} (h : i < j) : K.face (edge K h) 1 = vtx K i := by
   apply Subtype.ext; funext k
   have hk : k = 0 := Fin.eq_zero k
   subst hk
   have : (1 : Fin 2) = Fin.last 1 := rfl
-  simp [Scheme.OrderedAffineCover.face_val, edge, vtx, this]
+  simp [Scheme.OrderedAffineCover.face_val, edge, vtx]
 
 lemma inter_edge_le_left {i j : K.ι} (h : i < j) : K.inter (edge K h) ≤ K.inter (vtx K i) :=
   le_iInf fun _ => (K.inter_le (edge K h) 0).trans (le_of_eq rfl)
@@ -455,7 +460,7 @@ theorem main (n : ℕ) :
           P.presheaf.map (homOfLE (K.inter_le_inter_face e 1)).op (w (K.face e 1)) := by
       rw [OModulePresheaf.d_apply, Fin.sum_univ_two]
       simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_one, pow_one, neg_one_smul,
-        OModulePresheaf.unit_res_apply, sub_eq_add_neg]
+        sub_eq_add_neg]
       rfl
     rw [hd]
     exact hmem

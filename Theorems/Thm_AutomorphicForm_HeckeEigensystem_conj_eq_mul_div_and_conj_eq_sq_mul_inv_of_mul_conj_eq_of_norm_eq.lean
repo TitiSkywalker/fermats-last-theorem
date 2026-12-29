@@ -1,6 +1,12 @@
-import Mathlib.Analysis.Complex.Norm
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_HeckeEigensystem_conj_eq_mul_div_and_conj_eq_sq_mul_inv_of_mul_conj_eq_of_norm_eq
+module
+public import Mathlib.Analysis.Complex.Norm
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_HeckeEigensystem_conj_eq_mul_div_and_conj_eq_sq_mul_inv_of_mul_conj_eq_of_norm_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

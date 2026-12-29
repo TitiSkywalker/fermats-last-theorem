@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_involutive_of_mul_self_eq_neg_smul_of_forall_mul_eq_star_mul
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem re_eq_zero_of_mul_self {a b : R} (t : ℍ[R, a, b]) {c : R} (hc : 0 < c)
     have : 2 * t.re * t.imK = 0 := by linear_combination h4
     simpa [hre] using this
   rw [hI, hJ, hK] at h1
-  nlinarith [mul_self_nonneg t.re]
+  linarith [mul_self_nonneg t.re]
 
 theorem star_eq_neg_of_mul_self {a b : R} (t : ℍ[R, a, b]) {c : R} (hc : 0 < c)
     (ht2 : t * t = (-c) • (1 : ℍ[R, a, b])) : star t = -t :=

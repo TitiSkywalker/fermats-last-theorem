@@ -1,13 +1,18 @@
-import Mathlib.RingTheory.Artinian.Ring
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.LocalRing.Quotient
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Definitions.Def_GaloisRep_Flat
-import Theorems.Thm_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
-import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
-import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
-import P2M.Util
+module
+public import Mathlib.RingTheory.Artinian.Ring
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.LocalRing.Quotient
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Definitions.Def_GaloisRep_Flat
+public import Theorems.Thm_HopfAlgebra_exists_withConv_tensorProduct_equiv_prod
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
+public import Theorems.Thm_GaloisRep_exists_finiteFlat_quotient_of_equivariant_surjection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isFlatAt_of_jointly_injective
 
 open scoped TensorProduct
@@ -66,7 +71,7 @@ theorem eq_zero_of_one_tmul_eq_zero {P A B V : Type} [CommRing P] [CommRing A] [
       ∀ i, algebraMap P C (b.repr v i) = 0 := by
     intro C _ _ h i
     have h' := congrArg (fun x => (Algebra.TensorProduct.basis C b).repr x i) h
-    simpa [Algebra.TensorProduct.basis_repr_tmul] using h'
+    simpa using h'
   have hrepr : b.repr v = 0 := Finsupp.ext fun i => hinj _ (key A hA i) (key B hB i)
   exact (LinearEquiv.map_eq_zero_iff b.repr).mp hrepr
 

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModularEquationQ
-import Definitions.Def_ModularCurve_PrimCosetReps
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Theorems.Thm_ModularCurve_ModularPolynomialData_map_adjoin_jqNModC_eq_cosetTwoVarPoly
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModularEquationQ
+public import Definitions.Def_ModularCurve_PrimCosetReps
+public import Definitions.Def_ModularCurve_QAdicPlaceMod
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_map_adjoin_jqNModC_eq_cosetTwoVarPoly
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_qExpand_jqModC_of_isRoot_map_modularPolynomial
 attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -119,5 +123,4 @@ theorem solution
     (r : LaurentSeries K)
     (hroot : (data.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries K)) (ModularCurve.jqModC K))).IsRoot r) :
     haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-    r = ModularCurve.qExpand K p (ModularCurve.jqModC K) := by
-  exact RootUniq.eq_qExpand_jqModC_of_isRoot K data r hroot
+    r = ModularCurve.qExpand K p (ModularCurve.jqModC K) := RootUniq.eq_qExpand_jqModC_of_isRoot K data r hroot

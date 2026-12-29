@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import Definitions.Def_Deformations_TaylorWilesLocal
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import Definitions.Def_Deformations_TaylorWilesLocal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +19,7 @@ theorem ker_trace_eq_comap_traceZero (ρbar : ResidualGaloisRep k) (b : Module.B
       = (TaylorWiles.traceZero k).comap (LinearMap.toMatrix b b : Module.End k ρbar.V ≃ₗ[k] Matrix (Fin 2) (Fin 2) k).toLinearMap := by
   ext f
   simp only [LinearMap.mem_ker, Submodule.mem_comap, TaylorWiles.mem_traceZero_iff, LinearEquiv.coe_coe,
-    LinearMap.trace_eq_matrix_trace k b f, Matrix.trace, Matrix.traceLinearMap_apply, Matrix.diag]
+    LinearMap.trace_eq_matrix_trace k b f, Matrix.traceLinearMap_apply, Matrix.diag]
 
 noncomputable def adZeroEquivTraceZero (ρbar : ResidualGaloisRep k) (b : Module.Basis (Fin 2) k ρbar.V) :
     LinearMap.ker (LinearMap.trace k ρbar.V) ≃ₗ[k] TaylorWiles.traceZero k :=

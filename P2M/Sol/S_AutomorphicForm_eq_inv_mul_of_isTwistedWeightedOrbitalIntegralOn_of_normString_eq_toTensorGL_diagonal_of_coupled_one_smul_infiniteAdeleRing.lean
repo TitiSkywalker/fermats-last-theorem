@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Theorems.Thm_AutomorphicForm_IsTwistedWeightedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString_of_forall_twistedCentralizer_mul_eq
-import Theorems.Thm_AutomorphicForm_exists_units_eq_sigmaTensor_mul_inv_of_prod_iterate_sigmaTensor_eq_one_infiniteAdeleRing
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Theorems.Thm_AutomorphicForm_IsTwistedWeightedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString_of_forall_twistedCentralizer_mul_eq
+public import Theorems.Thm_AutomorphicForm_exists_units_eq_sigmaTensor_mul_inv_of_prod_iterate_sigmaTensor_eq_one_infiniteAdeleRing
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_eq_inv_mul_of_isTwistedWeightedOrbitalIntegralOn_of_normString_eq_toTensorGL_diagonal_of_coupled_one_smul_infiniteAdeleRing
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -89,10 +91,10 @@ theorem diag_mul_comm (s t : GL (Fin 2) R)
   ext i j
   rw [val_mul_apply, val_mul_apply]
   fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue, hs01, ht10, hs10, ht01, mul_zero, add_zero]; ring
-  · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hs01, ht01, mul_zero, zero_mul, add_zero]
-  · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hs10, ht10, mul_zero, zero_mul, add_zero]
-  · simp only [Fin.mk_one, Fin.isValue, hs01, ht10, hs10, ht01, zero_mul, zero_add]; ring
+  · simp only [Fin.zero_eta, Fin.isValue, hs01, hs10, ht01, mul_zero, add_zero]; ring
+  · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hs01, ht01, mul_zero, zero_mul]
+  · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hs10, ht10, mul_zero, zero_mul]
+  · simp only [Fin.mk_one, Fin.isValue, hs01, hs10, ht01, zero_mul, zero_add]; ring
 
 theorem isUnit_diag_entries (g : GL (Fin 2) R)
     (h01 : (g : Matrix (Fin 2) (Fin 2) R) 0 1 = 0) (h10 : (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0) :
@@ -362,7 +364,7 @@ theorem core
   ·
     have h1 : HasCompactSupport (w₂ ∘ Homeomorph.mulLeft s⁻¹) := hwc.comp_homeomorph _
     have h2 : w₁ = fun y => c * (w₂ ∘ Homeomorph.mulLeft s⁻¹) y := by
-      funext y; simp [hw₁, Homeomorph.mulLeft]
+      funext y; simp [hw₁]
     rw [h2]
     exact h1.mul_left
   ·
@@ -582,17 +584,17 @@ theorem solution
     ext i j
     simp only [val_mul_apply, sigmaGL_apply]
     fin_cases i <;> fin_cases j
-    · simp only [Fin.zero_eta, Fin.isValue, hsi01, hsi00, h1_01, h1_10, hs01, hs10, hs00, map_zero,
+    · simp only [Fin.zero_eta, Fin.isValue, hsi01, hsi00, h1_01, h1_10, hs01, hs00, map_zero,
         mul_zero, zero_mul, add_zero]
       exact he0
-    · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hsi01, hsi00, h1_01, h1_10, hs01, hs11, map_zero,
+    · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hsi01, h1_01, h1_10, hs01, hs11, map_zero,
         mul_zero, zero_mul, add_zero, zero_add]
       exact h2_01
     · simp only [Fin.zero_eta, Fin.mk_one, Fin.isValue, hsi10, hsi11, h1_01, h1_10, hs10, hs00, map_zero,
-        mul_zero, zero_mul, add_zero, zero_add]
+        mul_zero, zero_mul, add_zero]
       exact h2_10
     · simp only [Fin.mk_one, Fin.isValue, hsi10, hsi11, h1_01, h1_10, hs01, hs10, hs11, map_zero,
-        mul_zero, zero_mul, add_zero, zero_add]
+        mul_zero, add_zero, zero_add]
       exact he1
 
   letI : MeasurableSpace (GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) := AutomorphicForm.glBorelOf (L ⊗[K] InfiniteAdeleRing K)

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
 
 set_option autoImplicit false
@@ -541,10 +547,10 @@ theorem kw_hjoint_quatSplit_of_sq {a b : F} (hb : b ≠ 0) {c : F} (hc : c ≠ 0
     intro z hz
     obtain ⟨z0, z1, z2, z3⟩ := z
     rw [kw_hjoint_sqBasis_liftHom_apply] at hz
-    have h00 : z0 + c * z1 = 0 := by simpa using congrFun (congrFun hz 0) 0
-    have h01 : z2 + c * z3 = 0 := by simpa using congrFun (congrFun hz 0) 1
-    have h10 : b * z2 - b * c * z3 = 0 := by simpa using congrFun (congrFun hz 1) 0
-    have h11 : z0 - c * z1 = 0 := by simpa using congrFun (congrFun hz 1) 1
+    have h00 : z0 + c * z1 = 0 := congrFun (congrFun hz 0) 0
+    have h01 : z2 + c * z3 = 0 := congrFun (congrFun hz 0) 1
+    have h10 : b * z2 - b * c * z3 = 0 := congrFun (congrFun hz 1) 0
+    have h11 : z0 - c * z1 = 0 := congrFun (congrFun hz 1) 1
     have h2 : (2 : F) ≠ 0 := two_ne_zero
     have e0 : z0 = 0 := by
       have : (2 : F) * z0 = 0 := by linear_combination h00 + h11
@@ -576,11 +582,10 @@ theorem kw_hjoint_quatSplit_of_norm {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     intro z hz
     obtain ⟨z0, z1, z2, z3⟩ := z
     rw [kw_hjoint_normBasis_liftHom_apply] at hz
-    have h00 : z0 + u * z2 + a * v * z3 = 0 := by simpa using congrFun (congrFun hz 0) 0
-    have h01 : a * z1 - a * v * z2 - a * u * z3 = 0 := by
-      simpa using congrFun (congrFun hz 0) 1
-    have h10 : z1 + v * z2 + u * z3 = 0 := by simpa using congrFun (congrFun hz 1) 0
-    have h11 : z0 - u * z2 - a * v * z3 = 0 := by simpa using congrFun (congrFun hz 1) 1
+    have h00 : z0 + u * z2 + a * v * z3 = 0 := congrFun (congrFun hz 0) 0
+    have h01 : a * z1 - a * v * z2 - a * u * z3 = 0 := congrFun (congrFun hz 0) 1
+    have h10 : z1 + v * z2 + u * z3 = 0 := congrFun (congrFun hz 1) 0
+    have h11 : z0 - u * z2 - a * v * z3 = 0 := congrFun (congrFun hz 1) 1
     have h2 : (2 : F) ≠ 0 := two_ne_zero
     have e0 : z0 = 0 := by
       have : (2 : F) * z0 = 0 := by linear_combination h00 + h11
@@ -687,13 +692,13 @@ theorem kw_hjoint_ternaryIsotropic_of_quatSplit {a b : F} (ha : a ≠ 0) (hb : b
 
   have h_a : t * t + s * u = a := by
     have := congrFun (congrFun hI2 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
   have h_b : p * p + q * r = b := by
     have := congrFun (congrFun hJ2 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
   have h_anti : p * t + q * u = -(t * p + s * r) := by
     have := congrFun (congrFun hanti 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mul_apply] using this
 
   have hu : u ≠ 0 := fun hu0 ↦ hsq ⟨t, by rw [← h_a, hu0, mul_zero, add_zero]⟩
 
@@ -824,7 +829,7 @@ theorem gmk6_hil_pair_symm (e : ℤˣ) (x y : gmk6_hil_SquareClass) :
   have _pin := Classical.em True
   unfold gmk6_hil_pair
   rw [mul_comm x.valParity y.valParity]
-  simp [mul_comm, mul_left_comm, mul_assoc]
+  simp [mul_comm, mul_left_comm]
 
 def gmk6_hil_epsSign (p : ℕ) : ℤˣ :=
   if p % 4 = 1 then 1 else -1
@@ -2015,7 +2020,7 @@ theorem kw_hpSolvAt_ringEquiv {K : Type*} [Field K]
         φ.symm.injective (by rw [hx, _root_.map_zero]),
         φ.symm.injective (by rw [hy, _root_.map_zero])⟩, ?_⟩
     have h := congrArg φ.symm heq
-    simp only [halg, map_sub, map_mul, map_pow, map_ratCast, _root_.map_zero] at h ⊢
+    simp only [map_sub, map_mul, map_pow, map_ratCast, _root_.map_zero] at h ⊢
     exact h
 
 section PadicEquivSection
@@ -2486,7 +2491,7 @@ namespace CampGenuineMk
 theorem gmk12_wsv_norm_two : ‖(2 : ℤ_[2])‖ = 2⁻¹ := by
   have _pin := Classical.em True
   have h := PadicInt.norm_p (p := 2)
-  simpa using h
+  exact h
 
 theorem gmk12_wsv_norm_eight : ‖(8 : ℤ_[2])‖ = 8⁻¹ := by
   have _pin := Classical.em True
@@ -2529,7 +2534,7 @@ theorem gmk12_wsv_isSquare_of_one_mod_eight {u : ℤ_[2]}
   rw [hc, norm_mul, gmk12_wsv_norm_eight, gmk12_wsv_norm_two]
   have hcle : ‖c‖ ≤ 1 := PadicInt.norm_le_one c
   have hcnn : (0 : ℝ) ≤ ‖c‖ := norm_nonneg c
-  nlinarith
+  linarith
 
 theorem gmk12_wsv_dominant_ne_zero_of_nontrivial {x y z : ℚ_[2]}
     (hnt : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) (h1 : ‖x‖ ≤ ‖z‖) (h2 : ‖y‖ ≤ ‖z‖) :

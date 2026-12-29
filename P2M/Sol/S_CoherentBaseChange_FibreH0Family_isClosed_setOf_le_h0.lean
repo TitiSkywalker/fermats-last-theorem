@@ -1,15 +1,21 @@
-import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Finiteness.Prod
-import Mathlib.RingTheory.Spectrum.Prime.Topology
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.TensorProduct.Free
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_CoherentBaseChangeFamily
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.TensorProduct.Free
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CoherentBaseChange_FibreH0Family_isClosed_setOf_le_h0
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem exists_det_submatrix_ne_zero_of_le_rank
   have htli : LinearIndependent K (M.col ∘ t) := hcli.comp ec ec.injective
   set N : Matrix m (Fin (r + 1)) K := M.submatrix id t with hN
   have hNcol : LinearIndependent K N.col := by
-    have : N.col = M.col ∘ t := by ext j i; simp [hN, Matrix.col]
+    have : N.col = M.col ∘ t := by ext j i; simp [hN]
     exact this ▸ htli
   have hNinj : Function.Injective (Matrix.mulVecLin N) := by
     rw [show (Matrix.mulVecLin N : (Fin (r + 1) → K) → (m → K)) = N.mulVec from rfl,

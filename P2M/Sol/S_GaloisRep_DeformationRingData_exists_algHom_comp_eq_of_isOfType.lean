@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_DeformationRingData
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_DeformationRingData
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_DeformationRingData_exists_algHom_comp_eq_of_isOfType
 
 set_option autoImplicit false
@@ -221,5 +227,4 @@ theorem solution
     (xφ : D'.R →ₐ[𝒪] A) (hxφ : IsLocalHom (xφ : D'.R →+* A))
     (h𝒟' : 𝒟' (D'.ρ.baseChangeAlong (xφ : D'.R →+* A) hxφ))
     (h𝒟₀ : 𝒟₀ (D'.ρ.baseChangeAlong (xφ : D'.R →+* A) hxφ)) :
-    ∃ ψ : D₀.R →ₐ[𝒪] A, IsLocalHom (ψ : D₀.R →+* A) ∧ ψ.comp θ = xφ := by
-  exact WCOTUniv.exists_algHom_comp_eq D₀ D' θ hθ hθρ A hres xφ hxφ h𝒟' h𝒟₀
+    ∃ ψ : D₀.R →ₐ[𝒪] A, IsLocalHom (ψ : D₀.R →+* A) ∧ ψ.comp θ = xφ := WCOTUniv.exists_algHom_comp_eq D₀ D' θ hθ hθρ A hres xφ hxφ h𝒟' h𝒟₀

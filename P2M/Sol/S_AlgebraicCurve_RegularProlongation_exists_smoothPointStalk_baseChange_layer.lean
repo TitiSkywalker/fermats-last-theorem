@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_HenselianLocalRing_existsUnique_section_and_ker_eq_span_of_formallySmooth_of_formallyUnramified
-import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
-import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_HenselianLocalRing_existsUnique_section_and_ker_eq_span_of_formallySmooth_of_formallyUnramified
+public import Theorems.Thm_IsRegularLocalRing_uniqueFactorizationMonoid_of_ringKrullDim_le_two
+public import Theorems.Thm_ValuationSubring_toSubring_eq_integralClosure_and_finite_and_isDiscreteValuationRing_of_henselian
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_smoothPointStalk_baseChange_layer
 
 set_option autoImplicit false
@@ -305,7 +310,7 @@ theorem exists_eisenstein {k₀ L : Type} [Field k₀] [Field L] [Algebra k₀ L
     let dj : Fin e → ↥K₁ := fun j => if g j ∈ A₁ then 1 else (g j)⁻¹
     have hdjA : ∀ j, dj j ∈ A₁ := by
       intro j; by_cases h : g j ∈ A₁
-      · simp only [dj, h, if_true]; exact one_mem _
+      · simp only [dj, h]; exact one_mem _
       · simp only [dj, h, if_false]; exact (A₁.mem_or_inv_mem _).resolve_left h
     have hdj0 : ∀ j, dj j ≠ 0 := by
       intro j; by_cases h : g j ∈ A₁
@@ -528,11 +533,11 @@ theorem mem_iff_exists_not_dvd_of_layer {F : Type*} [Field F] (S₁ S₂ : Subri
     · refine ⟨0, 1, fun hd => hπ.not_unit (isUnit_of_dvd_one hd), ?_⟩
       have : f = 0 := by
         have := hfh; rw [hg0] at this
-        exact (mul_eq_zero.mp (by simpa using this)).resolve_right hh₀
+        exact (mul_eq_zero.mp (this)).resolve_right hh₀
       simp [this]
     obtain ⟨b, h', hph', hh'⟩ := WfDvdMonoid.max_power_factor hh₀' hπ.irreducible
     obtain ⟨a, g', hpg', hg'⟩ := WfDvdMonoid.max_power_factor hg0 hπ.irreducible
-    have hp0F : ((π : ↥S₂) : F) ≠ 0 := fun h0 => hπ.ne_zero (Subtype.ext (by simpa using h0))
+    have hp0F : ((π : ↥S₂) : F) ≠ 0 := fun h0 => hπ.ne_zero (Subtype.ext (h0))
     have keyF : f * ((π : ↥S₂) : F) ^ b * (h' : F) = ((π : ↥S₂) : F) ^ a * (g' : F) := by
       have := hfh
       rw [hh', hg'] at this
@@ -691,7 +696,7 @@ theorem X_ne_C_of_linearDisjoint
     simp at h0
   obtain ⟨g, hg, i, hi⟩ := Fintype.not_linearIndependent_iff.mp hdep
   rw [Fin.sum_univ_two] at hg
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hg
+  simp only [Matrix.cons_val_one, Matrix.head_cons] at hg
   set s := g 0 with hs
   set t := g 1 with htg
   have ht0 : t ≠ 0 := by
@@ -707,7 +712,7 @@ theorem X_ne_C_of_linearDisjoint
     have : (s : L) * 1 + (t : L) * ((c : ↥K₂) : L) = 0 := by
       simp only [Algebra.smul_def] at hg
       exact hg
-    have htL : (t : L) ≠ 0 := fun h => ht0 (Subtype.ext (by simpa using h))
+    have htL : (t : L) ≠ 0 := fun h => ht0 (Subtype.ext (h))
     rw [show (((-s / t : ↥K₁)) : L) = -(s : L) / (t : L) by push_cast; ring, eq_div_iff htL]
     linear_combination this
   set c₁ : ↥K₁ := -s / t with hc₁
@@ -745,7 +750,7 @@ theorem sections_and_ker
     obtain ⟨y, hy⟩ := hx.exists_left_inv
     have hyx : (y : L) * (x : L) = 1 := by
       have := congrArg Subtype.val hy
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_left hyx]; exact y.2
   haveI : IsLocalHom ι := by
     refine ⟨fun a ha => ?_⟩
@@ -1055,7 +1060,7 @@ theorem isLocalRing_layer
       rw [this] at hu; exact not_isUnit_zero hu
     obtain ⟨w, hw⟩ := hu.exists_left_inv
     have hwL : (w : L) * ((a : ↥K₂) : L) = 1 := by
-      have := congrArg Subtype.val hw; simpa using this
+      have := congrArg Subtype.val hw; exact this
     have hinvA : ((a : ↥K₂) : L)⁻¹ ∈ A := by rw [← eq_inv_of_mul_eq_one_left hwL]; exact w.2
     have hinvA₂ : (a : ↥K₂)⁻¹ ∈ A₂ := by
       rw [hA₂]
@@ -1326,7 +1331,7 @@ theorem formallySmooth_formallyUnramified_layer
     have hL : ∑ i, ((c i : ↥A₁) : ↥K₁) • ((((ϖ₂ ^ (i : ℕ) : ↥A₂) : ↥K₂) : L)) = 0 := by
       rw [← hcoeA, hc]; rfl
     have := (Fintype.linearIndependent_iff.mp hEis₂) (fun i => ((c i : ↥A₁) : ↥K₁)) hL i
-    exact Subtype.ext (by simpa using this)
+    exact Subtype.ext (this)
   · intro x
     obtain ⟨c, hc⟩ := (hcoord (x : F)).mp x.2
     exact ⟨c, Subtype.ext (by rw [hcoeS]; exact hc)⟩
@@ -1509,7 +1514,7 @@ theorem forall_mem_disc_iff_of_closure
             show P.evalAt (y - algebraMap L F (a : L)) = _
             rw [evalAt_sub_of_mem P hrat hyP (P.algebraMap_mem' _), evalAt_algebraMap_const P hrat]
           have hmem : (⟨P.evalAt (g : F), hgA⟩ : ↥A) ∈ maximalIdeal ↥A := (A.valuation_lt_one_iff _).mpr hvg
-          have hsub : (⟨P.evalAt (g : F), hgA⟩ : ↥A) = ⟨P.evalAt y, hyA⟩ - a := Subtype.ext (by simpa using hgval)
+          have hsub : (⟨P.evalAt (g : F), hgA⟩ : ↥A) = ⟨P.evalAt y, hyA⟩ - a := Subtype.ext (hgval)
           rw [hsub, ← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero] at hmem
           rw [hmem, hres, ← hχ₂S ⟨y, hy⟩]
         · obtain ⟨a, rfl, hχ⟩ := hcst y hy
@@ -2014,7 +2019,7 @@ theorem solution
 
       have hsplit := ha
       rw [← Finset.sum_erase_add _ _ (Finset.mem_univ (⟨0, he⟩ : Fin e))] at hsplit
-      simp only [pow_zero, mul_one] at hsplit
+      simp only [mul_one] at hsplit
       have hmemA₂ : ι₁₂ (a ⟨0, he⟩) ∈ maximalIdeal ↥A₂ := by
         rw [hϖ₂]
         have : ι₁₂ (a ⟨0, he⟩) = ϖ₂ ^ e - ∑ j ∈ (Finset.univ : Finset (Fin e)).erase ⟨0, he⟩, ι₁₂ (a j) * ϖ₂ ^ (j : ℕ) := by

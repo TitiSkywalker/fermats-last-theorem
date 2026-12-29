@@ -1,6 +1,11 @@
-import Definitions.Def_IharaMennickeCarrier
-import Theorems.Thm_Ihara_mennickeCSP_of_prime
-import P2M.Util
+module
+public import Definitions.Def_IharaMennickeCarrier
+public import Theorems.Thm_Ihara_mennickeCSP_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_exists_principalCongruenceAway_le_of_finiteIndex
 
 set_option autoImplicit false

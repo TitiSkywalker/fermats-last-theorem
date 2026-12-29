@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_HeckeTate_exists_archRootNumber_induced_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -298,7 +304,7 @@ theorem solution
       have hne' : (⟨w₁, h₁⟩ : {w' : InfinitePlace M // w'.IsComplex}) ≠ ⟨w₂, h₂⟩ :=
         fun h => hne (congrArg Subtype.val h)
       rw [hRM, hCM, Finset.prod_empty, one_mul, Finset.prod_pair hne']
-      simp only [Φ, dif_neg hw, hB, hCc]
+      simp only [Φ, dif_neg hw, hB]
       have hnr₁ : ¬ (w₁.comap (algebraMap E M)).IsReal := by rw [hc₁]; exact hw
       have hnr₂ : ¬ (w₂.comap (algebraMap E M)).IsReal := by rw [hc₂]; exact hw
       have ek₁ : (kC' w₁ h₁).natAbs = (kC w hwc).natAbs := by
@@ -329,7 +335,7 @@ theorem solution
       · rintro rfl
         exact hc₁
     rw [hRM, hCM, Finset.prod_empty, one_mul, Finset.prod_singleton, hρ]
-    simp only [Φ, dif_pos hw, hB, hR]
+    simp only [Φ, dif_pos hw, hB]
     have hcr : (w₁.comap (algebraMap E M)).IsReal := by rw [hc₁]; exact hw
     have ek : (kC' w₁ h₁).natAbs = 0 := by rw [hkC', dif_pos hcr]
     rw [ek, pow_zero, neg_mul, I_mul_I, neg_neg]

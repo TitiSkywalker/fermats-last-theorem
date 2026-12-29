@@ -1,13 +1,16 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
-import Theorems.Thm_AutomorphicForm_areMatchingLocal_splitFactor_heckeAlgebra_of_prime
-import Theorems.Thm_AutomorphicForm_exists_heckeAlgHom_areMatchingLocal_of_inert_of_prime
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import Theorems.Thm_AlgEquiv_isGalois_and_orderOf_eq_finrank_of_finrank_prime_of_ne_one
+public import Theorems.Thm_AutomorphicForm_areMatchingLocal_splitFactor_heckeAlgebra_of_prime
+public import Theorems.Thm_AutomorphicForm_exists_heckeAlgHom_areMatchingLocal_of_inert_of_prime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_areMatchingLocal_heckeWord_sum_coeff_univWord_mul_heckeWord_of_ramificationIdx_eq_one_of_prime
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions
 attribute [-simp] HeckePair.IsGelfandInvolution.reindex_mk HeckePair.IsGelfandInvolution.reindexInv_mk LT.LatticeTree.IntegralAut.refl_toField LT.LatticeTree.vecPair_one LT.LatticeTree.IntegralAut.mk.sizeOf_spec LT.LatticeTree.galVec_refl LT.LatticeTree.mulVecPair_zero LT.LatticeTree.galVec_apply LT.LatticeTree.vecPair_zero LT.LatticeTree.IntegralAut.refl_toBase LT.LatticeTree.scalarGL_coe LT.LatticeTree.IntegralAut.mk.injEq LT.LatticeTree.IntegralAut.comp_toBase_apply LT.LatticeTree.IntegralAut.unitMap_coe LT.LatticeTree.latticeGal_refl LT.LatticeTree.gammaZero_coe LT.LatticeTree.Vertex.act_mk LT.LatticeTree.Vertex.galAct_mk LT.LatticeTree.transvectionGate_coe LT.LatticeTree.mulVecPair_one LT.LatticeTree.diagSnd_coe LT.LatticeTree.unitOfNeZero_coe LT.LatticeTree.IntegralAut.comp_toField_apply LT.LatticeTree.mulVecLinR_apply LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11 LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
@@ -58,7 +61,7 @@ theorem heckeIndicator_mul_apply {g : G} {n : ℕ} {reps : Fin n → G}
       by_contra hyD
       exact hy (heckeIndicator_apply_of_notMem hfin hyD)
     obtain ⟨i, hi⟩ := h.covers y hyD
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
     exact ⟨i, hi.symm⟩
   rw [show (∑ᶠ c : G ⧸ U, convTerm (heckeIndicator R₀ g hfin) F x c) =
       conv (heckeIndicator R₀ g hfin) F x from rfl, conv_eq_sum _ _ x hT,
@@ -245,7 +248,7 @@ theorem exists_powerSum {A : Type*} [Ring A] [Algebra ℂ A] (T E : A) (hc : T *
   set s : Set A := {T, E} with hs
   have hcomm : ∀ x ∈ s, ∀ y ∈ s, x * y = y * x := by
     intro x hx y hy
-    simp only [hs, Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
+    simp only [hs, Set.mem_singleton_iff] at hx hy
     rcases hx with rfl | rfl <;> rcases hy with rfl | rfl
     · rfl
     · exact hc
@@ -503,7 +506,7 @@ open scoped TensorProduct.RightActions in
 theorem mem_semiLocalIntegralSet_iff_coordGL (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     g ∈ semiLocalIntegralSet K L v ↔
       ∀ w : v.Extension (𝓞 L), coordGL K L v w g ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, mem_integralUnitsSet, mem_localIntegralSet, ← map_inv, coordGL_apply,
+  simp only [semiLocalIntegralSet, mem_integralUnitsSet, ← map_inv, coordGL_apply,
     mem_semiLocalIntegers_iff]
   constructor
   · rintro ⟨ha, hb⟩ w

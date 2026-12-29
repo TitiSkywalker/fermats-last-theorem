@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_FrobeniusEndo
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_FrobeniusEndo
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_IsFrobeniusEndo_restrictAlong_injective
 
 open AlgebraicCurve

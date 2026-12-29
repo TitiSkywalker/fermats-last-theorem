@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_Polynomial_DeuringPolynomial
-import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
+public import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_five_le_of_j_eq_zero
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -205,7 +210,7 @@ theorem exists_shortModel_of_j_eq_zero {k : Type} [Field k] (q : ℕ) [Fact q.Pr
   haveI hS : (C₀ • E₀).IsShortNF := E₀.toShortNF_spec
   have hu : C₀.u = 1 := by
     rw [hC₀, WeierstrassCurve.toShortNF, VariableChange.mul_def]
-    simp [WeierstrassCurve.toCharNeTwoNF]
+    simp
 
   have hH : (C₀ • E₀).hasseInvariant q = 0 := by
     rw [WeierstrassCurve.hasseInvariant_variableChange, hasseInvariant_eq_zero_of_isDrinfeldBasisAdic q (by omega) E₀ hE₀,
@@ -251,8 +256,7 @@ theorem c₄_short {R : Type} [CommRing R] (A B : R) :
 
 theorem Δ_short {R : Type} [CommRing R] (A B : R) :
     (⟨0, 0, 0, A, B⟩ : WeierstrassCurve R).Δ = -64 * A ^ 3 - 432 * B ^ 2 := by
-  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]; ring
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]; ring
 
 theorem jOfUnit_eq {R : Type} [CommRing R] (V : WeierstrassCurve R) (hΔ : IsUnit V.Δ) :
     V.jOfUnit hΔ = ((hΔ.unit⁻¹ : Rˣ) : R) * V.c₄ ^ 3 := rfl
@@ -327,7 +331,7 @@ theorem solution
     ext <;> simp [hBt]
   have hmapπ : (⟨0, 0, 0, PowerSeries.X, PowerSeries.C Bt⟩ : WeierstrassCurve (PowerSeries W₀)).map
       (PowerSeries.map res₀) = ⟨0, 0, 0, PowerSeries.X, PowerSeries.C B⟩ := by
-    ext <;> simp [PowerSeries.map_X, PowerSeries.map_C, hBt]
+    ext <;> simp [PowerSeries.map_X, hBt]
   obtain ⟨hH0, hH1⟩ := HasseExpandA4.coeff_hasseInvariant_family4_zero q hq5 B hB hH
   rw [← hmapπ] at hH0 hH1
   exact WeierstrassCurve.exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange

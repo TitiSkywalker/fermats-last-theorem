@@ -1,17 +1,18 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
-import Theorems.Thm_ExtCitation_LocalLevel_exists_addEquiv_H2_quotientToInvariants_units_zmod_forall_carryFun
-import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
-import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_finite_H2_units_and_natCard_le_of_isSolvable
-import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
-import Theorems.Thm_ExtCitation_LocalLevel_map_eq_natCard_smul_of_isLocalFundamentalClass
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Theorems.Thm_ExtCitation_LocalLevel_exists_valuation_units_Kw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Theorems.Thm_groupCohomology_carryFun_mem_cocycles2
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_addEquiv_H2_quotientToInvariants_units_zmod_forall_carryFun
+public import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
+public import Theorems.Thm_groupCohomology_carry_H2pi_eq_zero_iff
+public import Theorems.Thm_ExtCitation_LocalLevel_isZero_H1_and_natCard_H2_and_span_res_of_isLocalFundamentalClass
+public import Theorems.Thm_ExtCitation_LocalLevel_existsUnique_isLocalFundamentalClass
+public import Theorems.Thm_ExtCitation_LocalLevel_map_eq_natCard_smul_of_isLocalFundamentalClass
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_infNatTrans_carryFun_eq_mul_natCard_smul_of_forall_norm_mem
 attribute [-simp] IsLocalRing.principalUnits_zero groupCohomology.Cores.Transversal.mk.sizeOf_spec groupCohomology.Cores.Transversal.mk.injEq
 set_option autoImplicit false
@@ -94,7 +95,7 @@ theorem chiVal_add_chiVal (χ : G →* Multiplicative (ZMod N)) (g h : G) :
 
 theorem chiVal_mul_hom (χ χ' : G →* Multiplicative (ZMod N)) (g : G) :
     chiVal χ g + chiVal χ' g = chiVal (χ * χ') g + N * chiCorr χ χ' g := by
-  simp only [chiVal, chiCorr, MonoidHom.mul_apply, toAdd_mul, ZMod.val_add]
+  simp only [chiVal, MonoidHom.mul_apply, toAdd_mul, ZMod.val_add]
   exact (Nat.mod_add_div _ _).symm
 
 theorem chiCarry_eq_ite (χ : G →* Multiplicative (ZMod N)) (g h : G) :
@@ -115,7 +116,7 @@ theorem chiCocycle_apply (χ : G →* Multiplicative (ZMod N)) {A : Rep ℤ G} (
 theorem chiCocycle_one {A : Rep ℤ G} (a : A) : chiCocycle (1 : G →* Multiplicative (ZMod N)) a = 0 := by
   funext p
   have hN : 0 < N := Nat.pos_of_neZero N
-  simp only [chiCocycle, chiVal_one_hom, add_zero, Pi.zero_apply]
+  simp only [chiCocycle, chiVal_one_hom, Pi.zero_apply]
   rw [if_neg (by omega)]
 
 theorem chiCocycle_mem_cocycles₂ (χ : G →* Multiplicative (ZMod N)) {A : Rep ℤ G} (a : A)
@@ -206,7 +207,7 @@ theorem cyclicLog_spec {Q : Type} [Group Q] (t : Q) (ht : ∀ g : Q, g ∈ Subgr
     (g : Q) : t ^ cyclicLog t ht htfin g = g := by
   unfold cyclicLog
   have := pow_finEquivZPowers_symm_apply htfin ⟨g, ht g⟩
-  simpa using this
+  exact this
 
 theorem cyclicLog_lt {Q : Type} [Group Q] (t : Q) (ht : ∀ g : Q, g ∈ Subgroup.zpowers t) (htfin : IsOfFinOrder t)
     (g : Q) : cyclicLog t ht htfin g < orderOf t :=
@@ -809,7 +810,7 @@ theorem exists_norm_eq_norm_zpow (K : IntermediateField ℚ_[q] (PadicAlgCl q)) 
   set nr : (↥K)ˣ → ℝ := fun x => ‖((x : K) : PadicAlgCl q)‖ with hnr
   have nr_pos : ∀ x, 0 < nr x := fun x => norm_pos_iff.mpr (by simp)
   have nr_mul : ∀ x y, nr (x * y) = nr x * nr y := fun x y => by
-    simp only [hnr, Units.val_mul]; exact norm_mul _ _
+    simp only [hnr]; exact norm_mul _ _
   have nr_zpow : ∀ x (k : ℤ), nr (x ^ k) = nr x ^ k := by
     intro x k
     have : (((x ^ k : (↥K)ˣ) : K) : PadicAlgCl q) = (((x : K) : PadicAlgCl q)) ^ k := by

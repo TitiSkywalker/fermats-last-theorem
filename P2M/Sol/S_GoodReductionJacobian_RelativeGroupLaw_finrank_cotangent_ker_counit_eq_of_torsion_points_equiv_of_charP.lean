@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_sqZero_of_natCast_eq_zero
-import Theorems.Thm_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_tangentPoints_equiv_linearMap_cotangentSpace
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_nsmul_eq_one_of_sqZero_of_natCast_eq_zero
+public import Theorems.Thm_AlgebraicGeometry_finrank_cotangentSpace_eq_of_smoothOfRelativeDimension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_finrank_cotangent_ker_counit_eq_of_torsion_points_equiv_of_charP
 
 set_option autoImplicit false
@@ -424,7 +428,7 @@ theorem surjective_evaluation_top_Spec_field (K : Type u) [Field K] (y : Spec (C
   have h1 : Function.Surjective ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫
       (Spec (CommRingCat.of K)).presheaf.germ ⊤ y trivial ≫ (Spec (CommRingCat.of K)).residue y) := by
     rw [← key]
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp]
+    simp only [RingHom.coe_comp]
     exact (Scheme.Spec.residueFieldIso (CommRingCat.of K) y).symm.commRingCatIsoToRingEquiv.surjective.comp hs
   intro c
   obtain ⟨a, ha⟩ := h1 c
@@ -449,7 +453,7 @@ theorem bijective_algebraMap_residueField {X : Scheme.{u}} (x : X ⟶ Spec (Comm
   constructor
   · exact RingHom.injective _
   · rw [hcomp]
-    simp only [CommRingCat.hom_comp]
+    simp only
     exact ((surjective_residueFieldMap_of_section x pt hpt _).comp
       (surjective_evaluation_top_Spec_field K (x.base p))).comp
       (Scheme.ΓSpecIso (CommRingCat.of K)).symm.commRingCatIsoToRingEquiv.surjective

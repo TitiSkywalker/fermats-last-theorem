@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_ne_zero_forall_baseChange_eq_smul_of_algHom
 
 set_option autoImplicit false
@@ -139,11 +145,11 @@ theorem exists_common_eigenvector {M : Type*} [AddCommGroup M] [Module F M] [Fin
     · exact (Commute.one_left _).smul_left _
     · exact ((Commute.refl (1 : M →ₗ[F] M)).smul_right _).smul_left _
   have hTP' : ∀ i x, T' i x ∈ P := fun i x => by
-    simpa [T', LinearMap.sub_apply, LinearMap.smul_apply] using hTP i x
+    simpa [T', LinearMap.smul_apply] using hTP i x
   obtain ⟨v, hv, hTv⟩ := exists_common_ker_of_range_le _ T' hT' P hP hTP' rfl
   refine ⟨v, hv, fun i => ?_⟩
   have := hTv i
-  simp only [T', LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at this
+  simp only [T', LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at this
   exact this
 
 end LinAlg

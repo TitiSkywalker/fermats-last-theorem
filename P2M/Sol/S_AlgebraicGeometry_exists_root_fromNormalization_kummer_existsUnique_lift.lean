@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_existsUnique_lift_fromNormalization_kummer_of_isAffineOpen
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_existsUnique_lift_fromNormalization_kummer_of_isAffineOpen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_root_fromNormalization_kummer_existsUnique_lift
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem secIso_hom (V : X.Opens) [Nonempty V] :
     (secIso k g V).hom = (Spec (CommRingCat.of (KA k g))).presheaf.map
         (homOfLE (le_of_eq (preimage_eq_top (φK k g) V).symm) : ⊤ ⟶ (fK k g) ⁻¹ᵁ V).op ≫
       (Scheme.ΓSpecIso (CommRingCat.of (KA k g))).hom := by
-  simp only [secIso, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom]
+  simp only [secIso, Functor.mapIso_hom, Iso.op_hom]
   congr 2
 
 theorem secIso_hom_app (V : X.Opens) [Nonempty V] (r : Γ(X, V)) :

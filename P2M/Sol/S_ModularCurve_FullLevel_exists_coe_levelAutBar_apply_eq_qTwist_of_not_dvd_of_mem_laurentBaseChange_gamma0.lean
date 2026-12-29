@@ -1,9 +1,14 @@
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_dvd_of_coe_mem_laurentBaseChange_gamma0
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularCurve_FullLevel_coe_levelAutBar_apply_eq_qTwist_of_redQ_eq_unipotent
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_apply_eq_self_of_dvd_of_coe_mem_laurentBaseChange_gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_coe_levelAutBar_apply_eq_qTwist_of_not_dvd_of_mem_laurentBaseChange_gamma0
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -26,7 +31,7 @@ private theorem redQ_unip (q : ℕ) [Fact q.Prime] (t : ℤ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [redQ, unip, CuspidalType.unipotent, Matrix.SpecialLinearGroup.toGL]
+    simp [redQ, unip, CuspidalType.unipotent]
 
 private def split (γ : SL(2, ℤ)) (t : ℤ) : SL(2, ℤ) :=
   ⟨!![γ 0 0, γ 0 1 - γ 0 0 * t; γ 1 0, γ 1 1 - γ 1 0 * t], by
@@ -39,7 +44,7 @@ private theorem split_mul_unip (γ : SL(2, ℤ)) (t : ℤ) : split γ t * unip t
   apply Subtype.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [split, unip, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [split, unip, Matrix.mul_apply]
 
 private theorem split_mem_gamma0 (M' : ℕ) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (t : ℤ) :
     split γ t ∈ Gamma0 M' := by

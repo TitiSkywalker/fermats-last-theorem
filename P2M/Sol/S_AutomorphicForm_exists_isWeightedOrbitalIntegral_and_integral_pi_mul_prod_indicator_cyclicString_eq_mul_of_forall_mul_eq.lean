@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
-import Theorems.Thm_MeasureTheory_exists_measurableEquiv_measurePreserving_pi_apply_succ_eq_inv_mul_mul
-import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
-import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_LocalWeightedOrbital
+public import Theorems.Thm_MeasureTheory_exists_measurableEquiv_measurePreserving_pi_apply_succ_eq_inv_mul_mul
+public import Theorems.Thm_MeasureTheory_integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isWeightedOrbitalIntegral_and_integral_pi_mul_prod_indicator_cyclicString_eq_mul_of_forall_mul_eq
 
 set_option autoImplicit false
@@ -121,7 +126,7 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
   constructor
   · intro h
     have h' := congrArg (fun g : GL (Fin 2) Kv => (g : Matrix (Fin 2) (Fin 2) Kv)) h
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2] at h'
+    simp only [Units.val_mul] at h'
     have e01 := congrFun (congrFun h' 0) 1
     have e10 := congrFun (congrFun h' 1) 0
     simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
@@ -134,7 +139,7 @@ theorem mem_centralizer_iff {a b : Kvˣ} (hab : a ≠ b) (t : GL (Fin 2) Kv) :
       exact (mul_eq_zero.1 this).resolve_right hba
   · rintro ⟨h01, h10⟩
     apply Units.ext
-    simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp only [Units.val_mul]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
 
@@ -161,7 +166,7 @@ theorem centralizer_comm {a b : Kvˣ} (hab : a ≠ b) (s t : localCentralizer K 
   change ((s : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv) * ((t : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv) =
     ((t : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv) * ((s : GL (Fin 2) Kv) : Matrix (Fin 2) (Fin 2) Kv)
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, s01, s10, t01, t10, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, s01, s10, t01, t10, mul_comm]
 
 theorem centralizer_eq_diagUnits2 {a b : Kvˣ} (hab : a ≠ b) (t : localCentralizer K v (diagUnits2 a b)) :
     (t : GL (Fin 2) Kv) =
@@ -176,8 +181,8 @@ theorem centralizer_eq_diagUnits2 {a b : Kvˣ} (hab : a ≠ b) (t : localCentral
 theorem diagUnits2_mul_diagUnits2 (s₁ s₂ t₁ t₂ : Kvˣ) :
     diagUnits2 s₁ s₂ * diagUnits2 t₁ t₂ = (diagUnits2 (s₁ * t₁) (s₂ * t₂) : GL (Fin 2) Kv) := by
   apply Units.ext
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp only [Units.val_mul]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem diagUnits2_comm (s₁ s₂ t₁ t₂ : Kvˣ) :
     diagUnits2 s₁ s₂ * diagUnits2 t₁ t₂ = (diagUnits2 t₁ t₂ * diagUnits2 s₁ s₂ : GL (Fin 2) Kv) := by
@@ -261,7 +266,7 @@ theorem weight_diagUnits2_mul (t₁ t₂ : Fˣ) (x : GL (Fin 2) F) :
       (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 1 * ((t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 0) =
       (t₁ : F) * (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F).det := by
     rw [Matrix.det_fin_two]; ring
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, norm_mul]
   rw [hdet, norm_mul, norm_mul, ← mul_max_of_nonneg _ _ h1.le, ← mul_max_of_nonneg _ _ h2.le]
   field_simp
@@ -480,10 +485,10 @@ theorem diagUnits2_injective {a₁ b₁ a₂ b₂ : Aˣ} (h : diagUnits2 a₁ b�
   constructor
   · apply Units.ext
     have := congrFun (congrFun h' 0) 0
-    simpa using this
+    exact this
   · apply Units.ext
     have := congrFun (congrFun h' 1) 1
-    simpa using this
+    exact this
 
 end Diagonal
 
@@ -580,7 +585,7 @@ theorem sum_coef_mul_part (f : GL (Fin 2) Kv → ℂ) (y : GL (Fin 2) Kv) :
   have him : ((max (f y).im 0 : ℝ) : ℂ) - ((max (-(f y).im) 0 : ℝ) : ℂ) = (((f y).im : ℝ) : ℂ) := by
     rw [← Complex.ofReal_sub, max_zero_sub_max_neg_zero_eq_self]
   rw [Fin.sum_univ_four]
-  simp only [coef, part]
+  simp only [coef]
   calc (1 : ℂ) * ((max (f y).re 0 : ℝ) : ℂ) + -1 * ((max (-(f y).re) 0 : ℝ) : ℂ) +
         Complex.I * ((max (f y).im 0 : ℝ) : ℂ) + -Complex.I * ((max (-(f y).im) 0 : ℝ) : ℂ)
       = (((max (f y).re 0 : ℝ) : ℂ) - ((max (-(f y).re) 0 : ℝ) : ℂ)) +
@@ -733,7 +738,7 @@ theorem core (n : ℕ) (a b : Kvˣ) (hab : a ≠ b)
   set P : (Fin (n + 1) → (GL (Fin 2) Kv)) → Prop := fun z => ∀ k : Fin n, z k.succ ∈ K₀ with hP
   have hEP : ∀ x, E x ↔ P (Θ x) := by
     intro x
-    simp only [hE, hP]
+    simp only [hE]
     constructor
     · intro h k
       rw [hΘs]
@@ -946,7 +951,7 @@ theorem core (n : ℕ) (a b : Kvˣ) (hab : a ≠ b)
 
     have hPg : ∀ z0, P (Fin.cons z0 g) := by
       intro z0
-      simp only [hP, Fin.cons_succ]
+      simp only [hP]
       exact hg
     have hFz : ∀ z0, F (Fin.cons z0 g) = ((n + 1 : ℕ) : ℝ) * φ z0 := by
       intro z0
@@ -974,7 +979,7 @@ theorem core (n : ℕ) (a b : Kvˣ) (hab : a ≠ b)
       rw [hH, hF]
       simp only []
       have hnP : ¬ P (Fin.cons z0 g) := by
-        simp only [hP, Fin.cons_succ]
+        simp only [hP]
         exact hg
       rw [if_neg hnP]
       simp

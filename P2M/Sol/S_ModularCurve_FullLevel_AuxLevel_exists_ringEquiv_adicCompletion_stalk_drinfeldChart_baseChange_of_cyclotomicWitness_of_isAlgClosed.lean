@@ -1,31 +1,36 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_AdicCompletionLocalRing
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_AdicCompletionLocalRing
 
-import Theorems.Thm_IsLocalRing_exists_ringHom_adicCompletion_of_isDiscreteValuationRing_of_maximalIdeal_eq_map_of_residueField
-import Theorems.Thm_Algebra_TensorProduct_exists_ringHom_residueField_eq_ker_lift_of_isPrime_of_isAlgClosed
-import Theorems.Thm_MvPowerSeries_exists_ringEquiv_quotient_span_comp_map_eq_of_ringEquiv_of_linearPart_of_span_eq
-import Theorems.Thm_DrinfeldCurve_LocalChart_exists_mem_sq_map_add_mem_of_linearPart_mem_of_isPrime
-import Theorems.Thm_AdicCompletion_exists_ringEquiv_mvPowerSeries_quotient_map_of_tensorProduct_of_flat
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_adicCompletion_stalk_adicCompletion_comap_of_dominates
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_restrict_coeffMap_of_isLevelAutAt
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isMaximal_asIdeal_and_algebraMap_mem_of_mem_ssJSet
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_transcendental_and_finiteDimensional_and_isSeparable_adjoin_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_IsLocalRing_perfectField_residueField_of_isAlgebraic_rat
-import Theorems.Thm_ModularCurve_laurentBaseChange_eq_adjoin_image_coeffMap_and_exists_ringHom
-import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_forall_mem_comap_drinfeldChart_iff_forall_coeff_mem_maximalIdeal_baseChange_of_cyclotomic
-import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
+public import Theorems.Thm_IsLocalRing_exists_ringHom_adicCompletion_of_isDiscreteValuationRing_of_maximalIdeal_eq_map_of_residueField
+public import Theorems.Thm_Algebra_TensorProduct_exists_ringHom_residueField_eq_ker_lift_of_isPrime_of_isAlgClosed
+public import Theorems.Thm_MvPowerSeries_exists_ringEquiv_quotient_span_comp_map_eq_of_ringEquiv_of_linearPart_of_span_eq
+public import Theorems.Thm_DrinfeldCurve_LocalChart_exists_mem_sq_map_add_mem_of_linearPart_mem_of_isPrime
+public import Theorems.Thm_AdicCompletion_exists_ringEquiv_mvPowerSeries_quotient_map_of_tensorProduct_of_flat
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_ringEquiv_adicCompletion_stalk_adicCompletion_comap_of_dominates
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_atPrime_of_iotaFin_apply_eq
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_exists_isLevelAutAt_restrict_coeffMap_of_isLevelAutAt
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_isMaximal_asIdeal_and_algebraMap_mem_of_mem_ssJSet
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_transcendental_and_finiteDimensional_and_isSeparable_adjoin_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_IsLocalRing_perfectField_residueField_of_isAlgebraic_rat
+public import Theorems.Thm_ModularCurve_laurentBaseChange_eq_adjoin_image_coeffMap_and_exists_ringHom
+public import Theorems.Thm_ModularCurve_FullLevel_AuxLevel_forall_mem_comap_drinfeldChart_iff_forall_coeff_mem_maximalIdeal_baseChange_of_cyclotomic
+public import Theorems.Thm_AdicCompletion_exists_isLocalRing_and_existsUnique_lift_of_isArtinianRing
 
-import Theorems.Thm_AdicCompletion_exists_ringHom_residueField_surjective_of_ringEquiv_mvPowerSeries_quotient
-import P2M.Util
+public import Theorems.Thm_AdicCompletion_exists_ringHom_residueField_surjective_of_ringEquiv_mvPowerSeries_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_exists_ringEquiv_adicCompletion_stalk_drinfeldChart_baseChange_of_cyclotomicWitness_of_isAlgClosed
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div
@@ -77,7 +82,7 @@ theorem exists_comp_eq_of_surjective {B₀ F Ω : Type*} [CommRing B₀] [CommRi
     ∃ χbar : F →+* Ω, ∀ b : B₀, χbar (ρ b) = χ b := by
   refine ⟨(Ideal.Quotient.lift (RingHom.ker ρ) χ fun b hb => hker b hb).comp
     (RingHom.quotientKerEquivOfSurjective hρ).symm.toRingHom, fun b => ?_⟩
-  simp [RingHom.quotientKerEquivOfSurjective_symm_apply]
+  simp
 
 theorem constantCoeff_eq_zero_of_mem_pow {W : Type*} [CommRing W] (n : ℕ) (hn : n ≠ 0)
     (h : MvPowerSeries (Fin 2) W)
@@ -88,7 +93,7 @@ theorem constantCoeff_eq_zero_of_mem_pow {W : Type*} [CommRing W] (n : ℕ) (hn 
     refine (Ideal.pow_le_self hn).trans ?_
     rw [Ideal.span_le]
     rintro x hx
-    rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, MvPowerSeries.constantCoeff_X]
+    rcases hx with rfl | rfl <;> simp [MvPowerSeries.constantCoeff_X]
   exact hle hh
 
 theorem eq_of_comap_eq_of_iso_localization {B : Type*} [CommRing B] (y : Ideal B) [y.IsPrime]
@@ -334,7 +339,7 @@ theorem algEquiv_eq_id_of_adjoin {L E : Type} [Field L] [Field E] [Algebra L E]
     (AlgHom.equalizer (τ : ↥K →ₐ[L] ↥K) (AlgHom.id L ↥K)).toIntermediateField (by
       intro x hx
       rw [AlgHom.mem_equalizer] at hx ⊢
-      simp only [AlgHom.coe_id, id_eq, AlgEquiv.coe_algHom, map_inv₀] at hx ⊢
+      simp only [AlgHom.coe_id, AlgEquiv.coe_algHom, map_inv₀] at hx ⊢
       rw [hx])
   have hmem : ∀ k : ↥K, k ∈ Fix ↔ τ k = k := by
     intro k
@@ -1119,9 +1124,9 @@ theorem solution
 
   have h5bd₀ := AlgebraicCurve.TwoChartIntegralModel.exists_ringEquiv_adicCompletion_stalk_adicCompletion_comap_of_dominates
       A₀ (↥K₀) j₀ y₀ ⟨y₀, trivial, rfl⟩ ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A₀ (↥K₀) j₀) (RingHom.id _) (fun _ _ h => h)
-      (fun x => ⟨x, 1, by simpa using (Ideal.ne_top_iff_one _).mp hy₀max.ne_top, by simp⟩)
+      (fun x => ⟨x, 1, (Ideal.ne_top_iff_one _).mp hy₀max.ne_top, by simp⟩)
       (by simpa only [Ideal.comap_id] using hy₀max)
-  simp only [Ideal.comap_id, RingHom.id_apply] at h5bd₀
+  simp only [RingHom.id_apply] at h5bd₀
   obtain ⟨ez₀, hez₀⟩ := h5bd₀
 
   let e₀' : AdicCompletion y₀.asIdeal ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A₀ (↥K₀) j₀) ≃+* MvPowerSeries (Fin 2) W₀ ⧸ Ideal.span {MvPowerSeries.C (σ₀ ϖ₀) * v₀ - f₀ * u₀} :=
@@ -1141,7 +1146,7 @@ theorem solution
     have h2 : MvPowerSeries.constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W₀) = 0 := by
       have hq0 : q ≠ 0 := (Fact.out : q.Prime).ne_zero
       unfold DrinfeldCurve.LocalChart.drinfeldForm
-      simp [MvPowerSeries.constantCoeff_X, hq0]
+      simp [hq0]
     rw [map_sub, h2, sub_zero] at h1
     simp only [map_sub, map_mul, MvPowerSeries.constantCoeff_C, h1, zero_mul, sub_zero]
     refine Ideal.mul_mem_right _ _ ?_
@@ -1252,7 +1257,7 @@ theorem solution
   have hψσ' : ∀ a : A₀, ψ (σ₀ a) = algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) (algebraMap A₀ A a) := fun a => hψσ a
   have hrel : MvPowerSeries.map ψ (MvPowerSeries.C (σ₀ ϖ₀) * v₀ - f₀ * u₀) =
       MvPowerSeries.C (algebraMap A (AdicCompletion (IsLocalRing.maximalIdeal A) A) t) * v - f * u := by
-    simp only [map_sub, map_mul, MvPowerSeries.map_C, f, u, v, hψσ', hw₀, map_mul]
+    simp only [map_sub, map_mul, MvPowerSeries.map_C, f, u, v, hψσ', hw₀]
     ring
 
   have hspan : Ideal.span {MvPowerSeries.map ψ (MvPowerSeries.C (σ₀ ϖ₀) * v₀ - f₀ * u₀)} =

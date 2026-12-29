@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_xAffineGaussian_psi_mul_torusPair_of_mulConvGaussian_sheet
 
 set_option autoImplicit false
@@ -176,7 +182,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -212,13 +218,13 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
   rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
+  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re]
   rw [this, Real.exp_zero]
 
 theorem continuous_psi : Continuous ArchR.psi := by
@@ -285,7 +291,7 @@ theorem solution
     simp only [Complex.add_re, Complex.one_re]
     constructor <;> linarith [abs_nonneg ν₁.re, abs_nonneg ν₂.re]
   obtain ⟨iW0, iW0n⟩ := integrableOn_cpow_mul_W ν₁ ν₂ b W hWc hW hWpar (α : ℂ) (hcond _ (by simp only [Complex.ofReal_re, hα]; linarith))
-  obtain ⟨iW1, iW1n⟩ := integrableOn_cpow_mul_W ν₁ ν₂ b W hWc hW hWpar ((α - σF : ℝ) : ℂ) (hcond _ (by simp only [Complex.ofReal_re, hα]; linarith))
+  obtain ⟨iW1, iW1n⟩ := integrableOn_cpow_mul_W ν₁ ν₂ b W hWc hW hWpar ((α - σF : ℝ) : ℂ) (hcond _ (by simp only [Complex.ofReal_re]; linarith))
 
   set T : ℝ → ℂ := fun t => W t * D.W (ArchR.diagOne (a * t * y₁ / y₂)) * (((|t| : ℝ) : ℂ) ^ (s - 1 / 2)) * (((t ^ 2)⁻¹ : ℝ) : ℂ) with hT
   have hmW : Measurable W := measurable_of_continuousOn_ne_zero hWc
@@ -313,8 +319,7 @@ theorem solution
     calc ‖Wv‖ * ‖D.W (ArchR.diagOne u)‖ * t ^ (s.re - 1 / 2) * (t ^ 2)⁻¹
         = ‖Wv‖ * ‖D.W (ArchR.diagOne u)‖ * (t ^ (s.re - 1 / 2) * (t ^ 2)⁻¹) := by ring
       _ = ‖Wv‖ * ‖D.W (ArchR.diagOne u)‖ * t ^ α := by rw [e1]
-      _ ≤ ‖Wv‖ * (CF * (1 + |lam| ^ (-σF) * t ^ (-σF))) * t ^ α := by
-          exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hWn) hta
+      _ ≤ ‖Wv‖ * (CF * (1 + |lam| ^ (-σF) * t ^ (-σF))) * t ^ α := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hb hWn) hta
       _ = CF * (t ^ α * ‖Wv‖) + CF * |lam| ^ (-σF) * (t ^ α * t ^ (-σF) * ‖Wv‖) := by ring
       _ = CF * (t ^ α * ‖Wv‖) + CF * |lam| ^ (-σF) * (t ^ (α - σF) * ‖Wv‖) := by rw [e2]
 

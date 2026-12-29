@@ -1,11 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_exists_lambdaKroneckerCongruence
-import Theorems.Thm_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Theorems.Thm_ModularCurve_NodeLocalized_isNoetherianRing_isLocalRing_modularLocalizedAtPoint_coeffSubring
+public import Theorems.Thm_ModularCurve_exists_lambdaKroneckerCongruence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_forall_lambdaEval_mem_of_isMaximal
 attribute [-instance] ModularCurve.NodeLocalized.isLocalization_nodeDenominators ModularCurve.NodeLocalized.algebraEvalRange ModularCurve.NodeLocalized.isLocalRing_modularLocalizedAtPoint ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy ModularCurve.Gamma0Pair.isElliptic ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid
@@ -293,8 +295,8 @@ theorem ev2_eq_reduce {S : Type*} [CommRing S] (q : ℕ) [CharP S q] (u v : S) :
     ev2 S u v = (Polynomial.eval₂RingHom (Polynomial.eval₂RingHom (ZMod.castHom (dvd_refl q) S) u) v).comp
       (reduceModBivar q) := by
   refine Polynomial.ringHom_ext' (Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_) ?_
-  · simp [ev2, reduceModBivar, Polynomial.coe_mapRingHom]
-  · simp [ev2, reduceModBivar, Polynomial.coe_mapRingHom]
+  · simp [ev2, Polynomial.coe_mapRingHom]
+  · simp [ev2, Polynomial.coe_mapRingHom]
 
 theorem ev2_Psi_LQ (q : ℕ) [Fact q.Prime] (data : LambdaModularPolynomialData q) :
     ev2 LQ (lambdaModC Qb) (lambdaNModC Qb q) data.Ψ = 0 := by
@@ -473,7 +475,7 @@ theorem main (hq : 5 ≤ q) (red : A →+* k) (a : k)
   have hK_F : (π bμ ^ q - π bμq) * (π bμ - π bμq ^ q) = 0 := by
     have h := congrArg π hK_B
     rw [ev2_apply_map, map_zero, ev2_eq_reduce q, RingHom.comp_apply, hred] at h
-    simpa [Polynomial.eval₂_mul, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_C,
+    simpa [Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_C,
       Polynomial.eval₂_X] using h
   have hkr : π bμq = π bμ ^ q ∨ π bμ = π bμq ^ q := by
     rcases mul_eq_zero.mp hK_F with h | h
@@ -529,7 +531,7 @@ theorem main (hq : 5 ≤ q) (red : A →+* k) (a : k)
     have hπL : π.comp LB = MvPolynomial.eval₂Hom ψ ![π bμ, π bμq] := by
       refine MvPolynomial.ringHom_ext (fun c => ?_) (fun i => ?_)
       · rw [MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; rfl
-      · fin_cases i <;> simp only [RingHom.comp_apply, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X] <;> rfl
+      · fin_cases i <;> simp only [MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X] <;> rfl
     have hψev : MvPolynomial.eval₂Hom ψ ![ψ y, ψ y ^ q] =
         ψ.comp (MvPolynomial.eval₂Hom (RingHom.id _) ![y, y ^ q]) := by
       refine MvPolynomial.ringHom_ext (fun c => ?_) (fun i => ?_)

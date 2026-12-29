@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_WeilOfKaehler
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_WeilOfKaehler
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_weilOfKaehler_ne_zero_and_maximal
 
 set_option autoImplicit false
@@ -133,7 +139,7 @@ private theorem _root_.AlgebraicCurve.Place.exists_trace_residue_ne_zero [HasSep
   rw [ne_eq, LinearMap.ext_iff, not_forall] at htr
   obtain ⟨x, hx⟩ := htr
   obtain ⟨c, rfl⟩ := IsLocalRing.residue_surjective x
-  exact ⟨c, by simpa using hx⟩
+  exact ⟨c, hx⟩
 
 end Place
 p2m_export "AlgebraicCurve" "Place.exists_trace_residue_ne_zero"

@@ -1,10 +1,14 @@
-import Mathlib
-import Theorems.Thm_MvPowerSeries_exists_bijective_compr2_mul_of_finite
-import Theorems.Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
-import Theorems.Thm_MvPolynomial_exists_algEquiv_localization_atPrime_mvPowerSeries_quotient_apply_mk
-import Theorems.Thm_IsArtinianRing_nonempty_quotient_pow_algEquiv_localization_atPrime
-import Theorems.Thm_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPowerSeries_exists_bijective_compr2_mul_of_finite
+public import Theorems.Thm_MvPolynomial_exists_algEquiv_localization_atPrime_mvPowerSeries_quotient_apply_mk
+public import Theorems.Thm_IsArtinianRing_nonempty_quotient_pow_algEquiv_localization_atPrime
+public import Theorems.Thm_Algebra_tmul_one_mul_bezoutian_eq_one_tmul_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_bijective_rTensor_dual_bezoutian_of_isAlgClosed
 
 set_option autoImplicit false
@@ -37,7 +41,7 @@ theorem Ws47.DLB.lid_rTensor_comp_mulLeft
     intro w
     induction w using TensorProduct.induction_on with
     | zero => simp
-    | tmul r x => simp [Algebra.TensorProduct.lid_tmul]
+    | tmul r x => simp
     | add x y hx hy => simp only [map_add, mul_add, hx, hy]
 
   have h5 : LinearMap.rTensor A φ (LinearMap.lTensor A (LinearMap.mulLeft R s) Δ) =
@@ -96,7 +100,7 @@ theorem injective_thetaₗ_of_forall_factor
     apply hcrt.1
     rw [map_sum, map_one]
     funext j
-    simp only [Finset.sum_apply, Pi.one_apply, hπ, RingHom.pi_apply, hπe]
+    simp only [Finset.sum_apply, hπ, RingHom.pi_apply, hπe]
     rw [Finset.sum_eq_single j (fun i _ hij => by simp [hij]) (by simp)]
     simp
 
@@ -406,7 +410,7 @@ theorem exists_frobenius_form_factor (ξ : Fin m → K) (𝔫 : Ideal A) [𝔫.I
       have := LinearMap.congr_fun hc (Φ.symm y)
       simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply,
         map_mul, AlgEquiv.apply_symm_apply, LinearMap.zero_apply] at this
-      simpa [LinearMap.compr₂_apply, LinearMap.mul_apply'] using this
+      simpa [LinearMap.compr₂_apply] using this
     simpa using hl.1 h0
   · simpa [hΦ] using hls
 

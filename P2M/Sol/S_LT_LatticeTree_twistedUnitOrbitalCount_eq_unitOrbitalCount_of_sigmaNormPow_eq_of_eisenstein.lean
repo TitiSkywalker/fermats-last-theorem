@@ -1,43 +1,36 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Definitions.Def_TwistedNormClasses
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.FinCases
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-import Mathlib.RingTheory.Norm.Transitivity
-import Mathlib.Data.Complex.Basic
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.GroupTheory.Index
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.AdicCompletion.Completeness
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Ideal.Quotient.Defs
-import Mathlib.Algebra.Polynomial.RingDivision
-import Mathlib.RingTheory.Nakayama
-import Mathlib.Algebra.EuclideanDomain.Int
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.RingTheory.Filtration
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.Localization.Module
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.Data.ZMod.QuotientGroup
-import Definitions.Def_LatticeTreeOrbital
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Definitions.Def_TwistedNormClasses
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.GroupTheory.Index
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Algebra.Polynomial.RingDivision
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.RingTheory.Localization.Module
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.Data.ZMod.QuotientGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_twistedUnitOrbitalCount_eq_unitOrbitalCount_of_sigmaNormPow_eq_of_eisenstein
 
 set_option autoImplicit false
@@ -79,7 +72,7 @@ private theorem IsSigmaConj.trans {σ : L →+* L} {δ₁ δ₂ δ₃ : GL₂ L}
   obtain ⟨g, rfl⟩ := h₁
   obtain ⟨h, rfl⟩ := h₂
   refine ⟨h * g, ?_⟩
-  simp only [sigmaConj, map_mul, _root_.mul_inv_rev]
+  simp only [sigmaConj, map_mul]
   group
 
 private def twistedNormThree (σ : L →+* L) (δ : GL₂ L) : GL₂ L :=
@@ -90,7 +83,7 @@ private def twistedNormThree (σ : L →+* L) (δ : GL₂ L) : GL₂ L :=
 
 @[scoped simp] private theorem mapGL_id (g : GL₂ L) : mapGL (RingHom.id L) g = g := by
   ext i j
-  simp [mapGL]
+  simp
 
 private def centralNormThree (σ : L →+* L) (z : Lˣ) : Lˣ :=
   z * Units.map (σ : L →* L) z * Units.map (σ : L →* L) (Units.map (σ : L →* L) z)
@@ -1685,7 +1678,7 @@ private theorem _root_.LT.LatticeTree.Vertex.IsWithin.of_baseChange [IsDomain R'
   have hU : a * b⁻¹ = Units.map (ι.toField : K' →* K) c' * Units.map (algebraMap R K : R →* K) u :=
     Units.ext (by
       have e := hcu
-      simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe] at e ⊢
+      simp only [Units.val_mul, MonoidHom.coe_coe] at e ⊢
       exact e)
   have hu' : latticeMap (scalarGL (Units.map (algebraMap R K : R →* K) u)) (latticeBaseChange ι Mw.1)
       = latticeBaseChange ι Mw.1 :=
@@ -1729,7 +1722,7 @@ private theorem mulVec_mem_stdLattice_of_isInteger {X : Matrix (Fin 2) (Fin 2) K
     X *ᵥ w ∈ stdLattice R K := by
   intro i
   have hcoord : (X *ᵥ w) i = X i 0 * w 0 + X i 1 * w 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    simp [Matrix.mulVec, Fin.sum_univ_two]
   rw [hcoord]
   exact IsLocalization.isInteger_add (IsLocalization.isInteger_mul (hX i 0) (hw 0))
     (IsLocalization.isInteger_mul (hX i 1) (hw 1))
@@ -1753,7 +1746,7 @@ private theorem congr_inv_of_congr (δ : Matrix.GeneralLinearGroup (Fin 2) R) (l
     abel
   intro i j
   have hij := congrArg (fun M : Matrix (Fin 2) (Fin 2) R => M i j) h2
-  simp only [Matrix.sub_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul] at hij
+  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at hij
   rw [Matrix.smul_apply, smul_eq_mul, hij]
   refine (Dvd.dvd.mul_left ?_ _).neg_right
   rw [Matrix.mul_apply]
@@ -3401,7 +3394,7 @@ private theorem foExpand (σ : S →+* S) (L P : S) (W : Matrix (Fin 2) (Fin 2) 
   | succ r ih =>
     refine Fin.forall_fin_two.mpr ⟨Fin.forall_fin_two.mpr ⟨?_, ?_⟩, Fin.forall_fin_two.mpr ⟨?_, ?_⟩⟩ <;>
       rw [rPN_succ, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      simp only [Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, ih, map_add, map_mul, map_pow, hσP,
+      simp only [Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply, ih, map_add, map_mul, map_pow, hσP,
         foM_succ, foE_succ, sPN_succ, Matrix.mul_apply, Fin.sum_univ_two, o00, o01, o10, o11,
         mul_one, mul_zero, zero_add] <;>
       ring
@@ -3703,8 +3696,7 @@ private theorem
     QExt.toMat Z (x * y) = QExt.toMat Z x * QExt.toMat Z y := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [QExt.toMat_apply, Matrix.mul_apply, Fin.sum_univ_two, QExt.mul_a, QExt.mul_b, Fin.zero_eta, Fin.mk_one, Fin.isValue,
-      one_fin_two_apply_00, one_fin_two_apply_01, one_fin_two_apply_10, one_fin_two_apply_11] <;> ring
+    simp only [QExt.toMat_apply, Matrix.mul_apply, Fin.sum_univ_two, QExt.mul_a, QExt.mul_b, Fin.zero_eta, Fin.mk_one, one_fin_two_apply_00, one_fin_two_apply_01, one_fin_two_apply_10, one_fin_two_apply_11] <;> ring
 
 private theorem QExt.toMat_one (Z : Matrix (Fin 2) (Fin 2) S) : QExt.toMat Z 1 = 1 := by
   ext i j
@@ -3742,7 +3734,7 @@ private theorem mul_self_eq_fin_two (Y : Matrix (Fin 2) (Fin 2) R) :
     Y * Y = (Y 0 0 + Y 1 1) • Y - (Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0) • (1 : Matrix (Fin 2) (Fin 2) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one,
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply, Fin.zero_eta, Fin.mk_one,
       Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
       Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)] <;> ring
 
@@ -3789,7 +3781,7 @@ private theorem
     det_companion_of_eisenstein (hdet : Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0 = ϖ * w) (htr : Y 0 0 + Y 1 1 = ϖ * t') :
     (t' • Y - (w : R) • (1 : Matrix (Fin 2) (Fin 2) R)).det = (w : R) ^ 2 := by
   rw [Matrix.det_fin_two]
-  simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
+  simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
     Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), mul_zero, sub_zero, mul_one]
   linear_combination (t' ^ 2) * hdet - t' * (w : R) * htr
 
@@ -3980,7 +3972,7 @@ private theorem map_mulVec_map_mulVec (v : Fin 2 → K) :
       = algebraMap R K (Y 0 0 + Y 1 1) • (Y.map (algebraMap R K) *ᵥ v) - algebraMap R K (Y 0 0 * Y 1 1 - Y 0 1 * Y 1 0) • v := by
   ext i
   fin_cases i <;>
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_add, map_sub,
+    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, Pi.sub_apply, Pi.smul_apply, map_add, map_sub,
       map_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> ring
 
 omit [IsFractionRing R K] [IsDomain R] in
@@ -3991,7 +3983,7 @@ private theorem
   ext i
   fin_cases i <;>
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, hδ, Pi.add_apply, Pi.smul_apply, smul_eq_mul, map_add,
-      map_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
+      map_mul, Fin.zero_eta, Fin.mk_one, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
       Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), map_one, map_zero] <;> ring
 
 omit [IsDomain R] in
@@ -4025,7 +4017,7 @@ private theorem inv_entry_eq {d : ℕ} (γ : Matrix.GeneralLinearGroup (Fin 2) R
     rw [Matrix.adjugate_fin_two, Matrix.adjugate_fin_two]
     ext a b
     fin_cases a <;> fin_cases b <;>
-      simp only [hY, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      simp only [hY, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Matrix.empty_val', Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue,
         Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)] <;> ring
   rw [Matrix.coe_units_inv, Matrix.inv_def, ← Matrix.GeneralLinearGroup.val_det_apply, Ring.inverse_unit, hadj, Matrix.smul_apply,
@@ -4040,7 +4032,7 @@ private theorem
     rw [Matrix.adjugate_fin_two]
     ext a b
     fin_cases a <;> fin_cases b <;>
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
         Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.mk_one, Fin.isValue, Matrix.one_apply_eq,
         Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)] <;> ring
   have hδ : ∀ i j, Y.adjugate i j = (Y 0 0 + Y 1 1) * (1 : Matrix (Fin 2) (Fin 2) R) i j + (-1 : R) * Y i j := by
@@ -4138,7 +4130,7 @@ private theorem
   have hvec : ∀ {L : Submodule R (Fin 2 → K)}, latticeMap g L ≤ L → ∀ v ∈ L, Y.map (algebraMap R K) *ᵥ v ∈ L :=
     fun hL v hv => hL (mulVec_mem_latticeMap hv)
   ext v
-  simp only [mem_fixedVertexSet, Set.mem_setOf_eq]
+  simp only [Set.mem_setOf_eq]
   constructor
   · intro hfix
     change IsFixedVertex γK v at hfix
@@ -4203,7 +4195,7 @@ private theorem descSet_zero (hϖ : Irreducible ϖ) (hmax : (Ideal.span {ϖ}).Is
     descSet (K := K) hϖ.ne_zero hdet 0 = {latticeMap (toGLK (K := K) Y (det_ne_zero_of_eisenstein hϖ.ne_zero hdet)) (stdLattice R K)} := by
   have hL1 := latticeMap_toGLK_stdLattice_mem_strictInterval (K := K) hϖ hdet htr
   ext M
-  simp only [descSet, Set.mem_setOf_eq, Set.mem_singleton_iff, sphereSet_zero, mem_strictInterval_iff]
+  simp only [descSet, Set.mem_setOf_eq, Set.mem_singleton_iff, sphereSet_zero]
   constructor
   · rintro ⟨⟨h1, h2⟩, hle⟩
     rcases eq_or_eq_of_mem_strictInterval_stdLattice hϖ hmax (show M ∈ strictInterval (K := K) hϖ.ne_zero (stdLattice R K) from ⟨h1, h2⟩)
@@ -4524,7 +4516,7 @@ private theorem
     refine ⟨⟨X 0 0 - X 0 1 * ↑u⁻¹ * Z 0 0, X 0 1 * ↑u⁻¹⟩, Matrix.ext fun i j => ?_⟩
     fin_cases i <;> fin_cases j <;>
       simp only [QExt.toMat_apply, one_fin_two_apply_00, one_fin_two_apply_01, one_fin_two_apply_10, one_fin_two_apply_11,
-        Fin.zero_eta, Fin.mk_one, Fin.isValue]
+        Fin.zero_eta, Fin.mk_one]
     · ring
     · linear_combination (-(X 0 1)) * hv
     · linear_combination (-(↑u⁻¹ : S)) * e00 - (X 1 0) * hv
@@ -5193,7 +5185,7 @@ private theorem baseChange_act_toGLK_stdVertex_of_map (ι : IntegralHom R K RE E
   rw [Vertex.baseChange_act, Vertex.baseChange_stdVertex]
   congr 1
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [IntegralHom.mapGL_coe, Matrix.map_apply, coe_toGLK]
+  simp only [Matrix.map_apply, coe_toGLK]
   exact ι.commutes (Y i j)
 
 private theorem twistedFixedVertexSet_eq_image_baseChange_of_eisenstein_of_descent (ι : IntegralHom R K RE E) {ϖ : R}
@@ -5421,10 +5413,10 @@ private theorem
   have hainv : δk.a * ↑au⁻¹ = 1 := by rw [← hau, Units.mul_inv]
   have hfac : δk = QExt.inl δk.a * (1 + QExt.inl (π ^ k) * (QExt.inl (b' * ↑au⁻¹) * QExt.X)) := by
     refine QExt.ext' ?_ ?_
-    · simp only [QExt.mul_a, QExt.mul_b, QExt.add_a, QExt.add_b, QExt.one_a, QExt.one_b, QExt.inl_a, QExt.inl_b,
+    · simp only [QExt.mul_a, QExt.add_a, QExt.add_b, QExt.one_a, QExt.one_b, QExt.inl_a, QExt.inl_b,
         QExt.X_a, QExt.X_b]
       ring
-    · simp only [QExt.mul_a, QExt.mul_b, QExt.add_a, QExt.add_b, QExt.one_a, QExt.one_b, QExt.inl_a, QExt.inl_b,
+    · simp only [QExt.mul_b, QExt.add_a, QExt.add_b, QExt.one_a, QExt.one_b, QExt.inl_a, QExt.inl_b,
         QExt.X_a, QExt.X_b]
       linear_combination hb' - (π ^ k * b') * hainv
 
@@ -5506,7 +5498,7 @@ private theorem
   ·
     have hA : κ ((δk * QExt.mapQ σS hτ hν ⟨1, π ^ k * y⟩
         * ⟨1 + π ^ k * y * τ, -(π ^ k * y)⟩ : QExt S τ ν).a) = κ δk.a := by
-      simp only [QExt.mul_a, QExt.mul_b, QExt.mapQ_a, QExt.mapQ_b, map_one, map_add, map_sub, map_mul, map_neg, hκτ,
+      simp only [QExt.mul_a, QExt.mul_b, QExt.mapQ_a, map_one, map_add, map_sub, map_mul, map_neg, hκτ,
         hκν,
         mul_one, one_mul, mul_zero, zero_mul, sub_zero, add_zero]
     apply hunit
@@ -5793,7 +5785,7 @@ private theorem isInteger_of_isInteger_toField (hϖ : Irreducible ϖ) (hϖE : Ir
   obtain ⟨k, us, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hs0 hϖE
   have heq : ((us * Units.map (ι.toBase : R →* RE) ub : REˣ) : RE) * ι.toBase ϖ ^ (k + m)
       = ((Units.map (ι.toBase : R →* RE) ua : REˣ) : RE) * ι.toBase ϖ ^ kk := by
-    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe, pow_add]
+    simp only [Units.val_mul, Units.coe_map, MonoidHom.coe_coe]
     linear_combination hsab
   have hmn : m ≤ kk := by
     have := IsDiscreteValuationRing.unit_mul_pow_congr_pow hϖE hϖE _ _ _ _ heq; omega
@@ -6023,8 +6015,7 @@ include hϖE in
 private theorem exists_eq_pow_mul_unitsMap (c : Eˣ) :
     ∃ (k : ℕ) (w : REˣ),
       c = unitOfNeZero (K := E) hϖE.ne_zero ^ k * Units.map (algebraMap RE E : RE →* E) w ∨
-      c = (unitOfNeZero (K := E) hϖE.ne_zero ^ k)⁻¹ * Units.map (algebraMap RE E : RE →* E) w := by
-  exact exists_eq_unitOfNeZero_pow_mul_unitsMap hϖE c
+      c = (unitOfNeZero (K := E) hϖE.ne_zero ^ k)⁻¹ * Units.map (algebraMap RE E : RE →* E) w := exists_eq_unitOfNeZero_pow_mul_unitsMap hϖE c
 
 include hϖ hϖE in
 
@@ -6052,8 +6043,7 @@ include hϖ in
 private theorem exists_eq_pow_mul_unitsMap_down (c : Kˣ) :
     ∃ (k : ℕ) (w : Rˣ),
       c = unitOfNeZero (K := K) hϖ.ne_zero ^ k * Units.map (algebraMap R K : R →* K) w ∨
-      c = (unitOfNeZero (K := K) hϖ.ne_zero ^ k)⁻¹ * Units.map (algebraMap R K : R →* K) w := by
-  exact exists_eq_unitOfNeZero_pow_mul_unitsMap hϖ c
+      c = (unitOfNeZero (K := K) hϖ.ne_zero ^ k)⁻¹ * Units.map (algebraMap R K : R →* K) w := exists_eq_unitOfNeZero_pow_mul_unitsMap hϖ c
 
 include hσ in
 
@@ -6289,7 +6279,7 @@ private theorem mul_mapGL_comm_of_sigmaNormPow_eq :
         (ι.mapGL (Matrix.GeneralLinearGroup.map (algebraMap R K : R →+* K) γ))
       = ι.mapGL (Matrix.GeneralLinearGroup.map (algebraMap R K : R →+* K) γ) := by
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-    simp only [Matrix.GeneralLinearGroup.map_apply, IntegralHom.mapGL_coe, Matrix.map_apply]
+    simp only [Matrix.GeneralLinearGroup.map_apply, IntegralHom.mapGL_coe]
     exact sigma_toField_toField (ι := ι) (σ := σ) (hσ := hσ) (x := _)
   rw [hfixγ] at hrot
   calc δ * ι.mapGL (Matrix.GeneralLinearGroup.map (algebraMap R K : R →+* K) γ)
@@ -6382,7 +6372,7 @@ private theorem exists_det_eq_unitsMap :
       = Units.map (algebraMap RE E : RE →* E) (Units.map ((σ.toBase : RE →+* RE) : RE →* RE) w) := by
     intro w
     refine Units.ext ?_
-    simp only [Units.coe_map, MonoidHom.coe_coe, RingEquiv.coe_toRingHom]
+    simp only [Units.coe_map, RingEquiv.coe_toRingHom]
     exact σ.commutes _
   have hit : ∀ (r : ℕ) (w : REˣ), ∃ w' : REˣ,
       (⇑(Units.map ((σ.toField : E →+* E) : E →* E)))^[r] (Units.map (algebraMap RE E : RE →* E) w)
@@ -6417,7 +6407,7 @@ private theorem exists_det_eq_unitsMap :
     apply hϖE.not_isUnit
     rw [← isUnit_pow_iff hkn]
     have h1 := congrArg Units.val hV
-    simp only [Units.val_pow_eq_pow_val, unitOfNeZero_coe, Units.coe_map, MonoidHom.coe_coe] at h1
+    simp only [Units.val_pow_eq_pow_val, unitOfNeZero_coe, Units.coe_map] at h1
     rw [← map_pow] at h1
     rw [(IsFractionRing.injective RE E) h1]
     exact V.isUnit
@@ -6431,7 +6421,7 @@ private theorem exists_det_eq_unitsMap :
     dsimp only [IntegralHom.mapGL]
     rw [Matrix.GeneralLinearGroup.map_det, Matrix.GeneralLinearGroup.map_det]
     refine Units.ext ?_
-    simp only [Units.coe_map, MonoidHom.coe_coe]
+    simp only [Units.coe_map]
     exact ι.commutes _
   rw [hR] at hdetN
   obtain ⟨k, w, hkw⟩ := exists_eq_pow_mul_unitsMap R K ϖ RE E ι hϖE (Matrix.GeneralLinearGroup.det δ)
@@ -6579,10 +6569,10 @@ private theorem exists_map_eq_and_sigmaNormPow_eq_of_eisenstein (w : Rˣ)
       (Matrix.GeneralLinearGroup.map (σ.toField : E →+* E)) (Matrix.GeneralLinearGroup.map (algebraMap RE E)) ?_ n δ₀,
     hδ, show Matrix.GeneralLinearGroup.map (σ.toField : E →+* E) = σ.mapGL from rfl, hnorm]
   · refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-    simp only [IntegralHom.mapGL_coe, coe_generalLinearGroup_map', Matrix.map_apply, ι.commutes]
+    simp only [coe_generalLinearGroup_map', Matrix.map_apply, ι.commutes]
   · intro g
     refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-    simp only [coe_generalLinearGroup_map', Matrix.map_apply]
+    simp only [coe_generalLinearGroup_map']
     exact (σ.commutes _).symm
 
 end EisensteinIntegrality

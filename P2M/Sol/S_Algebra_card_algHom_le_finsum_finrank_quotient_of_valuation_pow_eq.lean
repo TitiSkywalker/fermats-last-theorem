@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_card_algHom_le_finsum_finrank_quotient_of_valuation_pow_eq
 
 set_option maxHeartbeats 800000
@@ -51,7 +57,7 @@ theorem apply_multiset_sum_le_of_isNonarchimedean {α : Type*} [AddCommMonoid α
     (hg : IsNonarchimedean g) {C : ℝ} (h0 : g 0 ≤ C) (s : Multiset α) (hs : ∀ x ∈ s, g x ≤ C) :
     g s.sum ≤ C := by
   induction s using Multiset.induction_on with
-  | empty => simpa using h0
+  | empty => exact h0
   | cons a s ih =>
     rw [Multiset.sum_cons]
     exact (hg _ _).trans (max_le (hs a (Multiset.mem_cons_self a s))
@@ -374,7 +380,7 @@ theorem aeval_self_charpoly_mulLeft {R : Type*} [CommRing R] {S : Type*} [CommRi
   rw [← hχ] at h
   have h1 : LinearMap.mulLeft R x = Algebra.lmul R S x := LinearMap.ext fun _ => rfl
   rw [h1, aeval_algHom_apply] at h
-  simpa [Algebra.coe_lmul_eq_mul, LinearMap.mul_apply'] using LinearMap.congr_fun h 1
+  simpa [LinearMap.mul_apply'] using LinearMap.congr_fun h 1
 
 include hv in
 
@@ -389,7 +395,7 @@ theorem v_algHom_pow_finrank_eq [IsAdicComplete (IsLocalRing.maximalIdeal Ô) Ô
 
   by_cases hx : x = 0
   · subst hx
-    simp [Algebra.norm_zero, zero_pow hdpos.ne']
+    simp [zero_pow hdpos.ne']
   have hN : Algebra.norm Ô x ≠ 0 := Algebra.norm_ne_zero_iff.mpr hx
   obtain ⟨hmon, hdeg, hineq, -⟩ := P1Arch.charpoly_mulLeft_isPureSlope_of_isDomain (W := Ô) T x
   rw [← hd] at hdeg hineq

@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Pencil_exists_rootOfUnity_torus_covector_sum_log_ge
-import Theorems.Thm_RingHom_mem_range_of_pow_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Pencil_exists_rootOfUnity_torus_covector_sum_log_ge
+public import Theorems.Thm_RingHom_mem_range_of_pow_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Pencil_exists_covector_sum_log_ge_of_ringHom
 attribute [-simp] MvPolynomial.logMahlerMeasure_C MvPolynomial.logMahlerMeasure_X MvPolynomial.logMahlerMeasure_zero MvPolynomial.volume_torusBox MvPolynomial.logMahlerMeasure_monomial MvPolynomial.logMahlerMeasure_one MvPolynomial.norm_circleMap_zero_one MvPolynomial.volume_real_torusBox
 
@@ -60,7 +65,7 @@ theorem solution {F : Type*} [Field F] [IsAlgClosed F] [CharZero F]
         _ = (r - 1 : ℝ) * ‖σ (v i)‖ := by
             rw [Finset.sum_const, nsmul_eq_mul, Finset.card_erase_of_mem (Finset.mem_univ _),
               Finset.card_univ, Fintype.card_fin, Nat.cast_sub (Fin.pos i), Nat.cast_one]
-        _ ≤ r * ‖σ (v i)‖ := by nlinarith [norm_nonneg (σ (v i))]
+        _ ≤ r * ‖σ (v i)‖ := by linarith [norm_nonneg (σ (v i))]
     · rw [sub_zero, norm_mul, hz1, mul_one]
       have : (1 : ℝ) ≤ r := by exact_mod_cast Fin.pos i
       nlinarith [norm_nonneg (σ (v i₀))]

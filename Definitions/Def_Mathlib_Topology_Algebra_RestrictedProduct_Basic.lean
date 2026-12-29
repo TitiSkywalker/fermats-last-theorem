@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -108,7 +114,7 @@ lemma mulSupport_mul_subset {u v : Πʳ i, [G i, A i]} {J : Set ι} (hu : mulSup
     (hv : mulSupport v ⊆ J) : mulSupport (u * v) ⊆ J := by
   intro i hi
   contrapose! hi
-  simp [not_mem_mulSupport, (not_mem_mulSupport i).1 (fun a ↦ hi (hu a)),
+  simp [(not_mem_mulSupport i).1 (fun a ↦ hi (hu a)),
     (not_mem_mulSupport i).1 (fun a ↦ hi (hv a))]
 
 variable [(i : ι) → Group (G i)] [∀ i, SubgroupClass (S i) (G i)] in
@@ -229,7 +235,7 @@ theorem mem_structureSubring_iff {ι : Type*} {R : ι → Type*} {S : ι → Typ
   rw [RestrictedProduct.structureSubring]
   change x ∈ Set.range (RestrictedProduct.structureMap _ _ _) ↔ _
   rw [RestrictedProduct.range_structureMap]
-  aesop
+  tauto
 
 end structure_map
 

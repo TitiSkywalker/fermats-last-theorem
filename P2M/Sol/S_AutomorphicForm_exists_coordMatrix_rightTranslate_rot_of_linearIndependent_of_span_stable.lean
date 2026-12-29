@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_coordMatrix_rightTranslate_rot_of_linearIndependent_of_span_stable
 
 set_option autoImplicit false
@@ -35,7 +40,7 @@ theorem exists_finsupp_dual (x : ι → G → ℂ) (hli : LinearIndependent ℂ 
       simpa only [smul_eq_mul] using hmem
     have hzero : ∑ i', d i' • x i' = 0 := by
       funext g
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+      simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply]
       rw [← hg g]
       exact Finset.sum_congr rfl fun i' _ => mul_comm _ _
     have hd0 := Fintype.linearIndependent_iff.1 hli d hzero
@@ -66,7 +71,7 @@ theorem engine [Monoid G] (x : ι → G → ℂ) (hli : LinearIndependent ℂ x)
   have hexpand : ∀ (w : W) (g : G), (w : G → ℂ) g = ∑ i, b.repr w i * x i g := by
     intro w g
     have h := congrArg (fun v : W => (v : G → ℂ) g) (b.sum_repr w)
-    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hb] at h
+    simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, smul_eq_mul, hb] at h
     exact h.symm
 
   have hmemc : ∀ c : ι → ℂ, (∑ i, c i • x i) ∈ W :=

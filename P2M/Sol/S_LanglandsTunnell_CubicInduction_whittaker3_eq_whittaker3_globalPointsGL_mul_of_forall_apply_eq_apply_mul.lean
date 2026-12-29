@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Theorems.Thm_NumberField_AdelicBox_integral_cond_adelicBox_comp_mul_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_whittaker3_eq_whittaker3_globalPointsGL_mul_of_forall_apply_eq_apply_mul
 
 set_option autoImplicit false
@@ -29,7 +34,7 @@ private theorem upperUnipotent3_mul (a b c x y z : A) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Units.val_mul, upperUnipotent3_coe, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
+    simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 end Unipotent
 
@@ -126,7 +131,7 @@ private theorem globalPointsGL_upperUnipotent3 (x y z : ℚ) :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, upperUnipotent3_coe]
+    simp [globalPointsGL, upperUnipotent3_coe]
 
 private theorem upperUnipotent3_mul_globalPointsGL {a : ℚ} (ha : a ≠ 0) (t : GL (Fin 3) ℚ)
     (ht : (t : Matrix (Fin 3) (Fin 3) ℚ) = Matrix.diagonal ![a ^ 2, a, 1]) (x y z : AdeleRing (𝓞 ℚ) ℚ) :
@@ -148,7 +153,7 @@ private theorem upperUnipotent3_mul_globalPointsGL {a : ℚ} (ha : a ≠ 0) (t :
   refine Units.ext ?_
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map_apply, upperUnipotent3_coe, Matrix.mul_apply,
+    simp [globalPointsGL, upperUnipotent3_coe, Matrix.mul_apply,
       Fin.sum_univ_three, h00, h11, h22, h01, h02, h10, h12, h20, h21]
   · linear_combination (-(algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) a * x)) * hu
   · linear_combination (-(z * (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) a * algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) a⁻¹ + 1))) * hu

@@ -1,8 +1,14 @@
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Complex.Basic
-import Mathlib.Tactic.Linarith
-import Definitions.Def_ModularForm_HeckeOperator
-import P2M.Util
+module
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Tactic.Linarith
+public import Definitions.Def_ModularForm_HeckeOperator
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one
 
 namespace ModularForm

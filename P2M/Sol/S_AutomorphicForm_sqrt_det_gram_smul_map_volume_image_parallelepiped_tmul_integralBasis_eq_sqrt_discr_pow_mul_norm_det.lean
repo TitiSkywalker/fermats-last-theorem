@@ -1,9 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedCommutant
-import Theorems.Thm_AutomorphicForm_linearIndependent_and_coe_span_map_tmul_integralBasis_eq_setOf_mul_eq_mul_map_sigmaTensor
-import Theorems.Thm_MeasureTheory_Measure_sqrt_abs_det_gram_smul_map_volume_image_pi_Ico_eq_of_span_eq
-import Theorems.Thm_AutomorphicForm_det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det
-import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedCommutant
+public import Theorems.Thm_AutomorphicForm_linearIndependent_and_coe_span_map_tmul_integralBasis_eq_setOf_mul_eq_mul_map_sigmaTensor
+public import Theorems.Thm_MeasureTheory_Measure_sqrt_abs_det_gram_smul_map_volume_image_pi_Ico_eq_of_span_eq
+public import Theorems.Thm_AutomorphicForm_det_trace_real_matrix_trace_map_tmul_mul_eq_discr_pow_mul_norm_det
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_sqrt_det_gram_smul_map_volume_image_parallelepiped_tmul_integralBasis_eq_sqrt_discr_pow_mul_norm_det
 
 set_option autoImplicit false
@@ -73,9 +77,9 @@ theorem solution
       Matrix (Fin 2) (Fin 2) (L ⊗[K] InfiniteAdeleRing K) →ₗ[ℝ] ℝ :=
     LinearMap.mk₂ ℝ (fun X Y => Algebra.trace ℝ (L ⊗[K] InfiniteAdeleRing K) (Matrix.trace (X * Y)))
       (fun X X' Y => by simp only [add_mul, Matrix.trace_add, map_add])
-      (fun r X Y => by simp only [Matrix.smul_mul, Matrix.trace_smul, map_smul, smul_eq_mul])
+      (fun r X Y => by simp only [Matrix.smul_mul, Matrix.trace_smul, map_smul])
       (fun X Y Y' => by simp only [mul_add, Matrix.trace_add, map_add])
-      (fun r X Y => by simp only [Matrix.mul_smul, Matrix.trace_smul, map_smul, smul_eq_mul])
+      (fun r X Y => by simp only [Matrix.mul_smul, Matrix.trace_smul, map_smul])
   have hB : ∀ X Y, B X Y = Algebra.trace ℝ (L ⊗[K] InfiniteAdeleRing K) (Matrix.trace (X * Y)) := fun _ _ => rfl
 
   set N := Fintype.card (Module.Free.ChooseBasisIndex ℤ (𝓞 K) × κ) with hN
@@ -91,7 +95,7 @@ theorem solution
       (fun t : Module.Free.ChooseBasisIndex ℤ (𝓞 K) × κ → ℝ => ∑ p, t p • f p) ''
         Set.pi Set.univ (fun _ => Set.Ico (0 : ℝ) 1) := by
     ext X
-    simp only [Set.mem_image, Set.mem_pi, Set.mem_univ, true_implies, Function.comp_apply]
+    simp only [Set.mem_image, Set.mem_univ, true_implies, Function.comp_apply]
     constructor
     · rintro ⟨a, ha, rfl⟩
       refine ⟨a ∘ eσ.symm, fun p => ha _, ?_⟩

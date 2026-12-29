@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import P2M.Util
-import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFFModels_exists_natCard_withConv_hffBarQ_algHom_eq_pow
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_JZeroNeronPrimaryTorsionFFModels_exists_natCard_withConv_hffBarQ_algHom_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod
 open ModularCurve AlgebraicGeometry AlgebraicGeometry.Scheme ValuationSubring
 theorem ModularCurve.JZeroNeronPrimaryTorsionFFModels.exists_natCard_withConv_hffBarQ_algHom_eq_pow

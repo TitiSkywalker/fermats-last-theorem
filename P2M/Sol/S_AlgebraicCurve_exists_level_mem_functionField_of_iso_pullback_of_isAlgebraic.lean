@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_of_algebraMap_mem_of_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_level_mem_functionField_of_iso_pullback_of_isAlgebraic
 
 set_option autoImplicit false
@@ -263,7 +267,7 @@ theorem flat_and_surjective_specMap [IsLocalHom ι₁] (hι₁ : Function.Inject
     (range_ι₁ : Set.range (fun a : A₁ => ((ι₁ a : A) : L)) = (A : Set L) ∩ (K₁ : Set L)) :
     Flat (Spec.map (CommRingCat.ofHom ι₁)) ∧ Surjective (Spec.map (CommRingCat.ofHom ι₁)) :=
   (flat_and_surjective_SpecMap_iff (CommRingCat.ofHom ι₁)).mpr
-    (by simpa using faithfullyFlat_of_range_eq_inter A ι₁ hι₁ K₁ range_ι₁)
+    (faithfullyFlat_of_range_eq_inter A ι₁ hι₁ K₁ range_ι₁)
 
 end Ring
 

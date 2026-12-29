@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_ModularCurve_JZeroNeronAtPData
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_isTorsionPoint_of_comp_residue_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_ModularCurve_JZeroNeronAtPData
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Theorems.Thm_AlgebraicGeometry_SchemeHomOver_ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_eq_one_of_isTorsionPoint_of_comp_residue_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronObjectAtP_finPts_le_inertiaInvariantTorsion
 
 set_option autoImplicit false
@@ -163,7 +168,7 @@ theorem hom_ext_barPt {R : CommRingCat.{0}} (u v : Spec (CommRingCat.of ↥A) �
   apply congrArg Spec.map
   ext x
   have hx := RingHom.congr_fun (congrArg CommRingCat.Hom.hom h'') x
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at hx
+  simp only [CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at hx
   exact hx
 
 section inertia
@@ -207,7 +212,7 @@ theorem residue_comp_actA (hτ : τ ∈ A.inertiaSubgroup ℚ) : (residue ↥A).
   have h1 : residue ↥A (τ • a) = τ • residue ↥A a := rfl
   have h2 : τ • residue ↥A a = residue ↥A a := by
     have h := RingEquiv.congr_fun (MonoidHom.mem_ker.mp hτ) (residue ↥A a)
-    simpa using h
+    exact h
   rw [h1, h2]
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in

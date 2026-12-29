@@ -1,36 +1,28 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_mem_span_exists_rational_torusZeta_twist_and_dual_of_irreducible_admissible
-import Theorems.Thm_RatFunc_X_zpow_mul_div_eq_of_forall_lt_re_mul_eval_cpow_neg_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_AutomorphicForm_WhittakerModel_apply_mul_apply_eq_apply_mul_apply_of_forall_diagOne_eq_smul_of_transcendental
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_forall_torusZeta_twist_eq_const_and_dual_of_irreducible_admissible
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetWhittaker
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_mem_span_exists_rational_torusZeta_twist_and_dual_of_irreducible_admissible
+public import Theorems.Thm_RatFunc_X_zpow_mul_div_eq_of_forall_lt_re_mul_eval_cpow_neg_eq
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_apply_mul_apply_eq_apply_mul_apply_of_forall_diagOne_eq_smul_of_transcendental
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_mem_span_forall_torusZeta_twist_eq_const_and_dual_of_irreducible_admissible
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_rational_forall_torusZeta_fe_twist_of_irreducible_admissible
 
@@ -244,7 +236,7 @@ theorem X_zpow_mul_div_eq_of_forall_re_lt
   have hQr : algebraMap (Polynomial ℂ) (RatFunc ℂ) Q ≠ 0 := RatFunc.algebraMap_ne_zero hQ
   have hQr' : algebraMap (Polynomial ℂ) (RatFunc ℂ) Q' ≠ 0 := RatFunc.algebraMap_ne_zero hQ'
   have hBr := congrArg (algebraMap (Polynomial ℂ) (RatFunc ℂ)) hB
-  simp only [map_mul, map_pow, RatFunc.algebraMap_X] at hBr
+  simp only [map_mul, map_pow] at hBr
   rw [mul_div_assoc', mul_div_assoc', div_eq_div_iff hQr hQr']
   apply mul_left_cancel₀ (zpow_ne_zero M hXne)
   calc (RatFunc.X : RatFunc ℂ) ^ M * ((RatFunc.X : RatFunc ℂ) ^ (-m) * algebraMap (Polynomial ℂ) (RatFunc ℂ) P * algebraMap (Polynomial ℂ) (RatFunc ℂ) Q')
@@ -404,7 +396,7 @@ theorem exists_linearMap_of_rep (hN : 1 < N) (V : Submodule ℂ M) (Zf : M → �
   obtain ⟨Λ, hΛ⟩ := LinearMap.exists_extend A
   refine ⟨Λ, fun w hw r hr => ?_⟩
   have : Λ w = A ⟨w, hw⟩ := by
-    have := LinearMap.congr_fun hΛ ⟨w, hw⟩; simpa using this
+    have := LinearMap.congr_fun hΛ ⟨w, hw⟩; exact this
   rw [this]
   exact hwd ⟨w, hw⟩ r hr
 
@@ -497,7 +489,7 @@ theorem exists_linearMap_of_repL (hN : 1 < N) (V : Submodule ℂ M) (Zf : M → 
   obtain ⟨Λ, hΛ⟩ := LinearMap.exists_extend A
   refine ⟨Λ, fun w hw r hr => ?_⟩
   have : Λ w = A ⟨w, hw⟩ := by
-    have := LinearMap.congr_fun hΛ ⟨w, hw⟩; simpa using this
+    have := LinearMap.congr_fun hΛ ⟨w, hw⟩; exact this
   rw [this]
   exact hwd ⟨w, hw⟩ r hr
 
@@ -700,7 +692,7 @@ theorem diagOne_mul_wJ_mul_diagOne (wJ : G2) (hwJ : (wJ : Matrix (Fin 2) (Fin 2)
   have ha : (a : F) ≠ 0 := a.ne_zero
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.diagonal, ha] <;> field_simp
+    simp [Matrix.mul_apply, ha] <;> field_simp
 
 theorem central_of_mem_span (θ₀ : Fˣ →* ℂˣ) (w₂base : G2 → ℂ)
     (hcentral : ∀ (z : Fˣ) (g : G2),
@@ -738,7 +730,7 @@ theorem integral_dilate_dual (η θ₀ : Fˣ →* ℂˣ) (w₂base : G2 → ℂ)
   rw [h1, integral_comp_mul_right p Φ a⁻¹, ← integral_const_mul]
   congr 1
   funext z
-  simp only [hΦ, map_mul, Units.val_mul, mul_inv]
+  simp only [hΦ, map_mul, Units.val_mul]
   rw [cpow_modulus_mul]
   have hθ : ((θ₀ a : ℂˣ) : ℂ) ≠ 0 := Units.ne_zero _
   field_simp
@@ -847,11 +839,11 @@ theorem solution
   have hrep : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∃ r : RatFunc ℂ, Rep (Ideal.absNorm p.asIdeal) (Zf w) r := by
     intro w hw
     obtain ⟨P, Q, Pd, Qd, m, md, σ₀, σ₁, hQ, hQd, h1, h2, h3, h4⟩ := hC1 w hw
-    exact ⟨_, σ₀, P, Q, m, hQ, rfl, fun s hs => by simpa only [hZf] using h2 s hs⟩
+    exact ⟨_, σ₀, P, Q, m, hQ, rfl, fun s hs => by simpa only using h2 s hs⟩
   have hrepd : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∃ r : RatFunc ℂ, RepL (Ideal.absNorm p.asIdeal) (Zdf w) r := by
     intro w hw
     obtain ⟨P, Q, Pd, Qd, m, md, σ₀, σ₁, hQ, hQd, h1, h2, h3, h4⟩ := hC1 w hw
-    exact ⟨_, σ₁, Pd, Qd, md, hQd, rfl, fun s hs => by simpa only [hZdf] using h4 s hs⟩
+    exact ⟨_, σ₁, Pd, Qd, md, hQd, rfl, fun s hs => by simpa only using h4 s hs⟩
   have hadd : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ w' ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
       Zf (w + w') s = Zf w s + Zf w' s := by
     intro w hw w' hw'
@@ -938,7 +930,7 @@ theorem solution
   have hcc : Transcendental ℂ (cc (NumberField.AdelicLevel.uniformizerUnit ℚ p)) := by
     have hκ0 : κ (NumberField.AdelicLevel.uniformizerUnit ℚ p) ≠ 0 := by
       rw [hκ]; exact mul_ne_zero (inv_ne_zero (Units.ne_zero _)) (Complex.cpow_ne_zero_iff.2 (Or.inl hN0))
-    simp only [hcc, hmϖ, neg_neg]
+    simp only [hcc, hmϖ]
     exact transcendental_C_mul_X_inv _ hκ0
 
   have hX := AutomorphicForm.WhittakerModel.apply_mul_apply_eq_apply_mul_apply_of_forall_diagOne_eq_smul_of_transcendental p N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm
@@ -960,10 +952,10 @@ theorem solution
   obtain ⟨P₁, Q₁, Pd₁, Qd₁, m₁, md₁, τ₀, τ₁, hQ₁, hQd₁, h11, h12, h13, h14⟩ := hC1 w₁ hw₁V
   have eΛ1 : Λ w₁ = (RatFunc.X : RatFunc ℂ) ^ (-m₁) *
       (algebraMap (Polynomial ℂ) (RatFunc ℂ) P₁ / algebraMap (Polynomial ℂ) (RatFunc ℂ) Q₁) :=
-    hΛ w₁ hw₁V _ ⟨τ₀, P₁, Q₁, m₁, hQ₁, rfl, fun s hs => by simpa only [hZf] using h12 s hs⟩
+    hΛ w₁ hw₁V _ ⟨τ₀, P₁, Q₁, m₁, hQ₁, rfl, fun s hs => by simpa only using h12 s hs⟩
   have eΛd1 : Λd w₁ = (RatFunc.X : RatFunc ℂ) ^ (-md₁) *
       (algebraMap (Polynomial ℂ) (RatFunc ℂ) Pd₁ / algebraMap (Polynomial ℂ) (RatFunc ℂ) Qd₁) :=
-    hΛd w₁ hw₁V _ ⟨τ₁, Pd₁, Qd₁, md₁, hQd₁, rfl, fun s hs => by simpa only [hZdf] using h14 s hs⟩
+    hΛd w₁ hw₁V _ ⟨τ₁, Pd₁, Qd₁, md₁, hQd₁, rfl, fun s hs => by simpa only using h14 s hs⟩
   have hXne : (RatFunc.X : RatFunc ℂ) ≠ 0 := RatFunc.X_ne_zero
   have hP₁ : P₁ ≠ 0 := by
     intro h0; apply hne1; rw [eΛ1, h0]; simp
@@ -974,10 +966,10 @@ theorem solution
   refine ⟨P, Q, Pd, Qd, m, md, σ₀, σ₁, hQ, hQd, h1, h2, h3, h4, fun s => ?_⟩
   have eΛ : Λ w = (RatFunc.X : RatFunc ℂ) ^ (-m) *
       (algebraMap (Polynomial ℂ) (RatFunc ℂ) P / algebraMap (Polynomial ℂ) (RatFunc ℂ) Q) :=
-    hΛ w hw _ ⟨σ₀, P, Q, m, hQ, rfl, fun s hs => by simpa only [hZf] using h2 s hs⟩
+    hΛ w hw _ ⟨σ₀, P, Q, m, hQ, rfl, fun s hs => by simpa only using h2 s hs⟩
   have eΛd : Λd w = (RatFunc.X : RatFunc ℂ) ^ (-md) *
       (algebraMap (Polynomial ℂ) (RatFunc ℂ) Pd / algebraMap (Polynomial ℂ) (RatFunc ℂ) Qd) :=
-    hΛd w hw _ ⟨σ₁, Pd, Qd, md, hQd, rfl, fun s hs => by simpa only [hZdf] using h4 s hs⟩
+    hΛd w hw _ ⟨σ₁, Pd, Qd, md, hQd, rfl, fun s hs => by simpa only using h4 s hs⟩
   have hx := hX w hw w₁ hw₁V
   rw [eΛ, eΛd1, eΛ1, eΛd] at hx
 

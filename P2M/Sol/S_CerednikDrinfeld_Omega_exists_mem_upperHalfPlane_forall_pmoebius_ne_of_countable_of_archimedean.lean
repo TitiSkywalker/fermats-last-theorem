@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_exists_mem_upperHalfPlane_forall_pmoebius_ne_of_countable_of_archimedean
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ noncomputable def u (ϖ : PseudoUniformizer K₀ K) (ε : ℕ → Bool) (n : ℕ
 theorem v_term_le (ϖ : PseudoUniformizer K₀ K) (ε ε' : ℕ → Bool) (k : ℕ) :
     Valued.v ((if ε k then algebraMap K₀ K ϖ.ϖ ^ k else 0) - (if ε' k then algebraMap K₀ K ϖ.ϖ ^ k else 0)) ≤
       Valued.v (algebraMap K₀ K ϖ.ϖ) ^ k := by
-  split_ifs <;> simp [map_pow]
+  split_ifs <;> simp
 
 theorem v_u_sub_u_self_le (ϖ : PseudoUniformizer K₀ K) (ε : ℕ → Bool) {m n : ℕ} (hmn : m ≤ n) :
     Valued.v (u ϖ ε n - u ϖ ε m) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m := by

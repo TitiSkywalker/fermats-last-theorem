@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Theorems.Thm_ModularForm_add_heckeU_alSlash_slash_eq_self_of_mem_Gamma0
-import Theorems.Thm_ModularForm_mdifferentiable_add_heckeU_alSlash
-import Theorems.Thm_ModularForm_isZeroAt_add_heckeU_alSlash
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Theorems.Thm_ModularForm_add_heckeU_alSlash_slash_eq_self_of_mem_Gamma0
+public import Theorems.Thm_ModularForm_mdifferentiable_add_heckeU_alSlash
+public import Theorems.Thm_ModularForm_isZeroAt_add_heckeU_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ModularityProps
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ModularityProps
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_isModular_map_of_isModularModel
 
 theorem solution {W : WeierstrassCurve ℤ} (h : W.IsModularModel) :

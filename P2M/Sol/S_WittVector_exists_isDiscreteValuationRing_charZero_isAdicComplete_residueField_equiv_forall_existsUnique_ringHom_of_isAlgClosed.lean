@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_WittVector_existsUnique_ringHom_comp_eq_constantCoeff_of_isNilpotent_ker
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_WittVector_existsUnique_ringHom_comp_eq_constantCoeff_of_isNilpotent_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_isDiscreteValuationRing_charZero_isAdicComplete_residueField_equiv_forall_existsUnique_ringHom_of_isAlgClosed
 
 set_option autoImplicit false

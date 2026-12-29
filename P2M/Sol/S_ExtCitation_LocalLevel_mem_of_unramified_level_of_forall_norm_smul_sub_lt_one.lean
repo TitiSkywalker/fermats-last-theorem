@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_GroupCohomology_CyclicCarry
-import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_GroupCohomology_CyclicCarry
+public import Theorems.Thm_ExtCitation_LocalLevel_exists_relative_ramification_inertia_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_mem_of_unramified_level_of_forall_norm_smul_sub_lt_one
 
 set_option autoImplicit false

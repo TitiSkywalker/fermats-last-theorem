@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
 
-import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
-import Theorems.Thm_MvPolynomial_CrossingQuotient_surjective_residueFieldMap_specMap_algebraMap_of_U_mem_of_V_mem
-import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import P2M.Util
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_isIntegral_xO_of_mem_maximalIdeal
+public import Theorems.Thm_MvPolynomial_CrossingQuotient_surjective_residueFieldMap_specMap_algebraMap_of_U_mem_of_V_mem
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Pullback_eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_injective_stalkRead_and_stalkRead_germ_eq_read_chart_and_forall_section_evalAt_stalkRead_eq_of_chart
 
 set_option autoImplicit false
@@ -41,7 +44,7 @@ private theorem flat_pullbackMap' {X S T T' : Scheme.{0}} (f : X ⟶ S) (g : T �
     apply pullback.hom_ext
     · simp only [pullback.lift_fst, Category.comp_id, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullbackLeftPullbackSndIso_inv_fst, pullback.map]
-    · simp only [pullback.map, pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
+    · simp only [pullback.lift_snd, e2, Iso.trans_inv, Category.assoc, pullback.congrHom_inv,
         pullback.condition, pullbackLeftPullbackSndIso_inv_snd_snd_assoc, pullback.lift_snd_assoc, Category.comp_id]
   rw [this]; infer_instance
 
@@ -235,7 +238,7 @@ theorem solution
     rw [C1] at ha2
     have ha3 := ha2.map (stalkClosedPointIso (CommRingCat.of O')).hom.hom
     rw [← CommRingCat.comp_apply, germ_stalkClosedPointIso_hom, ← CommRingCat.comp_apply, Iso.inv_hom_id] at ha3
-    simpa using ha3
+    exact ha3
 
   have H2 : prJ'.base (𝔛.eeta.base (genericPoint (𝔛.Meta).C)) = genericPoint (XO (ΓM M H) hj (σ.comp ρO)) := by
 
@@ -285,7 +288,7 @@ theorem solution
 
     have hstr : 𝔛.eeta ≫ prJ' ≫ XO.toBase (ΓM M H) hj (σ.comp ρO) =
         (𝔛.Meta).toBase ≫ Spec.map (CommRingCat.ofHom jO') := by
-      simp only [prJ', XO.toBase, pullback.map, pullback.lift_snd, ← Category.assoc, 𝔛.heeta]
+      simp only [prJ', pullback.map, pullback.lift_snd, ← Category.assoc, 𝔛.heeta]
     show (𝔛.Meta).ffEquiv.symm ((𝔛.eeta.stalkMap (genericPoint (𝔛.Meta).C)).hom
         ((prJ'.stalkMap (𝔛.eeta.base (genericPoint (𝔛.Meta).C))).hom
           (((XO (ΓM M H) hj (σ.comp ρO)).presheaf.stalkSpecializes hsp).hom
@@ -330,9 +333,9 @@ theorem solution
   have H6J : prJ' ≫ prσ = prJ := by
     have hj' : jO'.comp σ = jO := by rw [← hιA'j, RingHom.comp_assoc, hσ, hιA]
     apply pullback.hom_ext
-    · simp only [prJ', prσ, prJ, Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_fst_assoc,
+    · simp only [prJ', prσ, prJ, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc,
         Category.comp_id]
-    · simp only [prJ', prσ, prJ, Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_snd_assoc]
+    · simp only [prJ', prσ, prJ, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
       rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hj']
   have H6 : ∀ t : Γ(XO (ΓM M H) hj ρO, U.ι ''ᵁ ⊤),
       emb (((XO (ΓM M H) hj (σ.comp ρO)).presheaf.germ (prσ ⁻¹ᵁ (U.ι ''ᵁ ⊤)) xn' hmem).hom ((prσ.app (U.ι ''ᵁ ⊤)).hom t)) = read t := by
@@ -404,7 +407,7 @@ theorem solution
         (Spec.map (CommRingCat.ofHom σ)) ≪≫ pullback.congrHom rfl hcompσ
     have he3fst : e3.hom ≫ prσ = pullback.fst _ _ := by
       apply pullback.hom_ext
-      · simp only [e3, prσ, Iso.trans_hom, Category.assoc, pullback.map, pullback.lift_fst, Category.comp_id,
+      · simp only [e3, prσ, Iso.trans_hom, Category.assoc, pullback.lift_fst, Category.comp_id,
           pullback.congrHom_hom, pullbackLeftPullbackSndIso_hom_fst]
       · simp only [e3, prσ, Iso.trans_hom, Category.assoc, pullback.map, pullback.lift_snd, pullback.congrHom_hom,
           pullback.lift_snd_assoc, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd_assoc, pullback.condition]
@@ -496,7 +499,7 @@ theorem solution
         (Scheme.ΓSpecIso (CommRingCat.of ↥A)).hom = CommRingCat.ofHom ιA' := by
       rw [← Scheme.ΓSpecIso_inv_naturality_assoc, Iso.inv_hom_id, Category.comp_id]
     have h4 := DFunLike.congr_fun (congrArg CommRingCat.Hom.hom h3) a
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h4
+    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at h4
     show ((Scheme.ΓSpecIso (CommRingCat.of ↥A)).hom).hom (((Spec.map (CommRingCat.ofHom ιA')).appTop).hom
       ((Scheme.ΓSpecIso (CommRingCat.of O')).inv.hom a)) = ιA' a
     exact h4

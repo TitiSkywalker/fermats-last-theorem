@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_HeckeEigensystem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_HeckeEigensystem
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_satakePow_add_pow
 
 open IsDedekindDomain NumberField AutomorphicForm

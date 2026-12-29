@@ -1,16 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
-import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_restrict_smul
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeAlphaBar
+public import Theorems.Thm_ModularCurve_arithmeticGalois_smul_heckeBetaBar
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_restrict_smul
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_reduceFst_and_reduceSnd_arithmeticGalois_smul_of_isFrobeniusAt_pow
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization
@@ -68,7 +74,7 @@ theorem exists_pow_mul_of_isFrobeniusAt_pow {q : ℕ} {A : ValuationSubring (Alg
   refine ⟨(T : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), ⟨T, hTker, rfl⟩, ?_⟩
   have : Sg = Φ ^ n * T := by rw [hT, mul_inv_cancel_left]
   have h := congrArg (fun z : ↥(A.decompositionSubgroup ℚ) => (z : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) this
-  simpa [hSg, hΦ] using h
+  simpa [hSg] using h
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {N : ℕ} [NeZero N] {k : Type*} [Field k] [CharP k q] {red : A →+* k}

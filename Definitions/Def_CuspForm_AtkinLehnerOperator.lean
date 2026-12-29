@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_AtkinLehnerDatum
-import Theorems.Thm_ModularForm_alSlash_slash_eq_self_of_mem_Gamma0
-import Theorems.Thm_ModularForm_mdifferentiable_alSlash
-import Theorems.Thm_ModularForm_isBoundedAt_alSlash
-import Theorems.Thm_ModularForm_isZeroAt_alSlash
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_AtkinLehnerDatum
+public import Theorems.Thm_ModularForm_alSlash_slash_eq_self_of_mem_Gamma0
+public import Theorems.Thm_ModularForm_mdifferentiable_alSlash
+public import Theorems.Thm_ModularForm_isBoundedAt_alSlash
+public import Theorems.Thm_ModularForm_isZeroAt_alSlash
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

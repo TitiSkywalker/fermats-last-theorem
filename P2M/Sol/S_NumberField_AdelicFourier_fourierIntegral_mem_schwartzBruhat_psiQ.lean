@@ -1,10 +1,15 @@
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_psiQ
 
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "NumberField P2MW.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_psiQ.NumberField NumberField.AdelicFourier P2MW.S_NumberField_AdelicFourier_fourierIntegral_mem_schwartzBruhat_psiQ.NumberField.AdelicFourier"
 

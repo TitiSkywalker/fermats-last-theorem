@@ -1,32 +1,28 @@
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_AutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Definitions.Def_AutomorphicForm_ResidualSpan
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Mathlib.Analysis.Meromorphic.NormalForm
-import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_RowIsometryInvariance
+public import Definitions.Def_AutomorphicForm_AutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Definitions.Def_AutomorphicForm_ResidualSpan
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Definitions.Def_AutomorphicForm_RationalTorusUnipotentQuotient
+public import Mathlib.Analysis.Meromorphic.NormalForm
+public import Theorems.Thm_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_sum_character_mul_smooth_mul_kFinite_norm_sub_le_of_continuous_invariant_bandSupported
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.TateLocal.charExt_coe_units LanglandsTunnell.TateLocal.modulus_one LanglandsTunnell.TateLocal.modulus_zero LanglandsTunnell.TateLocal.modulus_coe_units LanglandsTunnell.TateLocal.charExt_zero
@@ -175,8 +171,7 @@ theorem continuous_evalFin (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) : C
   (RestrictedProduct.continuous_eval v).comp continuous_snd
 
 theorem isClopen_setOf_valued_le (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) (t : v.adicCompletion F)
-    (ht : t ≠ 0) : IsClopen {y : v.adicCompletion F | Valued.v y ≤ Valued.v t} := by
-  exact ⟨NumberField.AdelicLevel.isClosed_setOf_valued_le v t ht, NumberField.AdelicLevel.isOpen_setOf_valued_le v t ht⟩
+    (ht : t ≠ 0) : IsClopen {y : v.adicCompletion F | Valued.v y ≤ Valued.v t} := ⟨NumberField.AdelicLevel.isClosed_setOf_valued_le v t ht, NumberField.AdelicLevel.isOpen_setOf_valued_le v t ht⟩
 
 theorem exists_isKFin_apply_ne_of_fin_ne (k k' : KK F) (i j : Fin 2) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F))
     (h : (((k : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).2 v ≠
@@ -251,7 +246,7 @@ theorem exists_isKFin_apply_ne_of_fin_ne (k k' : KK F) (i j : Fin 2) (v : IsDede
       constructor
       · intro hx
         have := H.isNormal'.conj_mem _ hx k₀
-        simpa [mul_assoc, mul_inv_rev] using this
+        simpa [mul_assoc] using this
       · intro hx
         have := H.isNormal'.conj_mem _ hx k₀⁻¹
         simpa [mul_assoc, mul_inv_rev] using this
@@ -283,7 +278,7 @@ theorem exists_isKFin_apply_ne_of_fin_ne (k k' : KK F) (i j : Fin 2) (v : IsDede
 
       have : u ∈ (H : Set (KK F)) := by
         have := H.toSubgroup.inv_mem heq
-        simp [hu, mul_inv_rev] at this
+        simp [hu] at this
         exact this
       exact huW (hHW this)
     rw [hk, hk']
@@ -313,7 +308,7 @@ theorem exists_isKFin_apply_ne_of_arch_ne (k k' : KK F) (i j : Fin 2) (w : Infin
   refine ⟨ent i j, hent_c i j, ?_, ?_, ?_⟩
   · refine ⟨Submodule.span ℂ (Set.range fun l : Fin 2 => ent i l), FiniteDimensional.span_of_finite ℂ (Set.finite_range _), fun k₀ => ?_⟩
     have e1 : (fun x => ent i j (x * k₀)) = ∑ l, ent l j k₀ • ent i l := by
-      funext x; simp only [hent_mul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul];
+      funext x; simp only [hent_mul, Finset.sum_apply, smul_eq_mul];
       exact Finset.sum_congr rfl fun l _ => mul_comm _ _
     rw [e1]
     exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨l, rfl⟩)
@@ -394,7 +389,7 @@ theorem separatesPoints : (StarAlgebra.adjoin ℂ (elemSet (F := F) (A := A) (B 
           Complex.continuous_ofReal.comp (continuous_subtype_val.comp (continuous_fst.comp continuous_snd))⟩,
         ⟨1, fun u => (u : ℂ), fun _ => 1, continuous_const, Complex.ofRealCLM.contDiff, continuous_const,
           isKFin_one, isKfSm_one, fun r => by simp⟩, ?_⟩
-      simpa using h2'
+      exact h2'
   · obtain ⟨χ, hχ, hne⟩ := exists_char_apply_ne p.1 q.1 h1
     refine ⟨⟨fun r => ((χ r.1 : ℂˣ) : ℂ), Units.continuous_val.comp (hχ.comp continuous_fst)⟩,
       ⟨χ, fun _ => 1, fun _ => 1, hχ, contDiff_const, continuous_const, isKFin_one, isKfSm_one, fun r => by simp⟩, ?_⟩
@@ -479,8 +474,8 @@ theorem exists_smooth_cutoff (A B A' B' : ℝ) (hA : A' < A) (hB : B < B') :
       have hη2 : η ≤ (B' - B) / 2 := by
         rw [hη]; exact div_le_div_of_nonneg_right (min_le_right _ _) two_pos.le
       constructor
-      · simp only [hc, hr] at hmem; linarith [hmem.1]
-      · simp only [hc, hr] at hmem; linarith [hmem.2]
+      · simp only [hr] at hmem; linarith [hmem.1]
+      · simp only [hc] at hmem; linarith [hmem.2]
   ·
     refine ⟨0, contDiff_const, ?_, fun u hu => ?_, fun u hu => absurd rfl hu, fun _ => le_rfl, fun _ => zero_le_one⟩
     · exact HasCompactSupport.zero

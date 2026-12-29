@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_RelationModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_RelationModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_exists_relationModuleInt_iota_comp_eq_of_forall_hom_eq_sum_rho
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ private noncomputable def tot : MonoidAlgebra ℤ G →+ ℤ :=
 
 omit [Group G] in
 private theorem tot_single (h : G) (n : ℤ) : tot (G := G) (MonoidAlgebra.single h n) = n := by
-  simp [tot, MonoidAlgebra.coeff_single]
+  simp [tot]
 
 private noncomputable def coord : (B₀ →₀ MonoidAlgebra ℤ G) →+ (ι →₀ ℤ) :=
   (Finsupp.liftAddHom fun b => zmultiplesHom (ι →₀ ℤ) (v b)).comp (Finsupp.mapRange.addMonoidHom tot)
@@ -175,7 +181,7 @@ private theorem exists_extension_of_coords (C : Rep.{0} ℤ G) (p : ℕ)
     rw [map_sub, cov_sec B₀ a htriv, cov_eq_lin_coord B₀ a v hv htriv, sub_self]
   let sR : (B₀ →₀ MonoidAlgebra ℤ G) →+ Rep.relationCarrier B₀ :=
     AddMonoidHom.mk' (fun x => toRel B₀ _ (hsR x)) fun x y => val_injective B₀ (by
-      simp only [map_add, val_toRel, map_add]; abel)
+      simp only [map_add, val_toRel]; abel)
   have val_sR : ∀ x, val B₀ (sR x) = x - sec B₀ a (coord B₀ v x) := fun x => rfl
 
   have hsecR : ∀ y : ι →₀ ℤ, cov B₀ (sec B₀ a (p • y)) = 0 := fun y => by
@@ -254,7 +260,7 @@ private theorem exists_coords {G : Type} [Group G] (B₀ : Rep.{0} ℤ G) [Finty
       rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
       exact DFunLike.congr_fun hz' i
     refine ⟨z.mapRange (fun n => n / p) (by simp), Finsupp.ext fun i => ?_⟩
-    simp only [Finsupp.smul_apply, Finsupp.mapRange_apply, nsmul_eq_mul]
+    simp only [Finsupp.smul_apply, Finsupp.mapRange_apply]
     exact (Int.mul_ediv_cancel' (hdvd i)).symm
 
 end Pen5BaseH

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_polynomial_isUnit_aeval_imp_etale_levelSet
 
 universe u
@@ -119,7 +125,7 @@ theorem isSeparable_of_natCast_finrank_ne_zero (F E : Type u) [Field F] [Field E
     rcases hq with _ | ⟨hprime⟩
     · simpa using hn
     · cases n with
-      | zero => simpa using hn
+      | zero => exact hn
       | succ n =>
         exfalso
         apply h
@@ -188,7 +194,7 @@ theorem subsingleton_tensor_of_smul_eq_zero {P : Type u} [CommRing P] {T : Type 
         TensorProduct.tmul_zero]
     | add x y hx hy => rw [smul_add, hx, hy, add_zero]
   have := congrArg (fun w => (algebraMap P T q)⁻¹ • w) key
-  simp only [smul_zero, ← mul_smul, inv_mul_cancel₀ hq, one_smul] at this
+  simp only [← mul_smul, inv_mul_cancel₀ hq, one_smul] at this
   exact this
 
 theorem subsingleton_tensor_kaehler_of_isDomain (P : Type u) [CommRing P] (A : Type u) [CommRing A]

@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap
 
 set_option autoImplicit false
@@ -56,7 +62,7 @@ p2m_export "AlgebraicCurve.Place" "mem_iff_ord_nonneg'"
 private theorem exists_ord_pos_mem' : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f ∧ f ∈ v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
   refine ⟨(π : F), ?_, ?_, π.2⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+  · simpa [ne_eq] using hπ.ne_zero
   · rw [v.ord_coe_irreducible hπ]
     exact one_pos
 
@@ -206,7 +212,7 @@ private theorem irreducible_mk_comap' {g : F} (hg0 : g ≠ 0)
   · rw [isUnit_mk_comap_iff' hg0 hmem, hge]
     omega
   · rintro ⟨a, ha⟩ ⟨b, hb⟩ hab
-    have hab' : g = a * b := by simpa [Subtype.ext_iff] using hab
+    have hab' : g = a * b := by simpa using hab
     have ha0 : a ≠ 0 := by
       rintro rfl
       exact hg0 (by simpa using hab')

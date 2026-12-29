@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_Algebra_PointDerivations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_Algebra_PointDerivations
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_snd_appLE_mul_tangentPoints_eq_add
 
 set_option autoImplicit false
@@ -75,8 +81,8 @@ theorem specMap_zero {W' : Type u} [AddCommGroup W'] [Module K W'] [Module Kᵐ�
   refine CommRingCat.hom_ext (RingHom.ext fun z => ?_)
   change TrivSqZeroExt.map (0 : W' →ₗ[K] V) z = algebraMap K (TrivSqZeroExt K V) (TrivSqZeroExt.fstHom K K W' z)
   ext
-  · simp [TrivSqZeroExt.fst_map, TrivSqZeroExt.algebraMap_eq_inl]
-  · simp [TrivSqZeroExt.snd_map, TrivSqZeroExt.algebraMap_eq_inl]
+  · simp [TrivSqZeroExt.algebraMap_eq_inl]
+  · simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 end N3B
 
@@ -119,7 +125,7 @@ theorem solution
   have hid : ∀ v : TangentPoints f (L.one (𝟙 _)).1 V,
       (⟨(v.map (LinearMap.id : V →ₗ[K] V)).1, (v.map LinearMap.id).2.1⟩ : SchemeHomOver (SquareZero.toBase K V) f) =
         ⟨v.1, v.2.1⟩ := by
-    intro v; apply Subtype.ext; simp [TangentPoints.map_coe, SquareZero.specMap_id]
+    intro v; apply Subtype.ext; simp [SquareZero.specMap_id]
   have hzero : ∀ v : TangentPoints f (L.one (𝟙 _)).1 V,
       (⟨(v.map (0 : V →ₗ[K] V)).1, (v.map 0).2.1⟩ : SchemeHomOver (SquareZero.toBase K V) f) =
         L.one (SquareZero.toBase K V) := by

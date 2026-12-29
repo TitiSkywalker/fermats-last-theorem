@@ -1,21 +1,22 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
-import Theorems.Thm_WeierstrassCurve_exists_map_fstHom_eq_and_snd_hasseInvariant_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_forall_coeff_nthSeries_sub_eq_sum_of_mul_maximalIdeal_eq_bot
-import Theorems.Thm_FormalGroup_coeff_nthSeries_eq_of_lawIso_of_mul_maximalIdeal_eq_bot
-import Theorems.Thm_WeierstrassCurve_eq_zero_of_firstOrderVariableChange_eq_zero
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import Theorems.Thm_WeierstrassCurve_formalW_map_and_formalGroupLawFixed_map
-import Theorems.Thm_FormalGroup_IsBaseChange_nthSeries_eq_map
-import Theorems.Thm_FormalGroup_isDrinfeldBasisAdic_zero_zero_iff
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_mk_eq_one_and_smul_eq_of_lawIso_of_mul_maximalIdeal_eq_bot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_coeff_nthSeries_eq_mul_hasseInvariant
+public import Theorems.Thm_WeierstrassCurve_exists_map_fstHom_eq_and_snd_hasseInvariant_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_forall_coeff_nthSeries_sub_eq_sum_of_mul_maximalIdeal_eq_bot
+public import Theorems.Thm_FormalGroup_coeff_nthSeries_eq_of_lawIso_of_mul_maximalIdeal_eq_bot
+public import Theorems.Thm_WeierstrassCurve_eq_zero_of_firstOrderVariableChange_eq_zero
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_mk_eq_one_and_smul_eq_of_lawIso_of_mul_maximalIdeal_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_map_mk_eq_one_and_smul_eq_of_lawIso_of_mul_maximalIdeal_eq_bot_of_prime
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -73,7 +74,7 @@ theorem inl_add_inr_pow (a μ : k) (n : ℕ) :
         MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, Nat.cast_succ, Nat.succ_sub_one]
       rcases n with _ | n
       · simp
-      · simp only [Nat.succ_sub_one, Nat.cast_succ, pow_succ]; ring
+      · simp only [Nat.succ_sub_one, pow_succ]; ring
 
 theorem Cinf_smul (E₀ : WeierstrassCurve k) (μ ρ ς τ : k) :
     Cinf μ ρ ς τ • (E₀.map (algebraMap k (TrivSqZeroExt k k))) =
@@ -100,11 +101,11 @@ theorem Cinf_smul (E₀ : WeierstrassCurve k) (μ ρ ς τ : k) :
       WeierstrassCurve.variableChange_a₄, WeierstrassCurve.variableChange_a₆, WeierstrassCurve.map, hinl, hU, hr, hs, ht, h2, h3]
     try rw [hU1]
     apply TrivSqZeroExt.ext
-    · simp only [pow_two, pow_three, fst_mul, fst_add, fst_sub, fst_neg, fst_inl, fst_inr, smul_eq_mul,
+    · simp only [pow_two, pow_three, fst_mul, fst_add, fst_sub, fst_inl, fst_inr, smul_eq_mul,
         MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
       ring
     · simp only [pow_two, pow_three, snd_mul, snd_add, snd_sub, snd_neg, snd_inl, snd_inr, fst_mul, fst_add, fst_sub,
-        fst_neg, fst_inl, fst_inr, smul_eq_mul, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
+        fst_neg, fst_inl, fst_inr, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
       ring
 
 noncomputable def tangentMap (E₀ : WeierstrassCurve k) : (Fin 4 → k) →ₗ[k] (Fin 5 → k) where
@@ -125,7 +126,7 @@ theorem tangentMap_injective (E₀ : WeierstrassCurve k) [E₀.IsElliptic] : Fun
   rw [LinearMap.mem_ker, tangentMap_apply] at hm
   have h0 := congrFun hm 0; have h1 := congrFun hm 1; have h2 := congrFun hm 2; have h3 := congrFun hm 3
   have h4 := congrFun hm 4
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Pi.zero_apply] at h0 h1 h2 h3 h4
+  simp only [Matrix.cons_val_zero, Matrix.cons_val, Pi.zero_apply] at h0 h1 h2 h3 h4
   obtain ⟨e0, e1, e2, e3⟩ := WeierstrassCurve.eq_zero_of_firstOrderVariableChange_eq_zero k E₀ (m 0) (m 1) (m 2) (m 3)
     (by linear_combination h0) (by linear_combination h1) (by linear_combination h2) (by linear_combination h3)
     (by linear_combination h4)
@@ -163,7 +164,7 @@ theorem inl_add_inr_pow {M : Type} [AddCommGroup M] [Module R M] [Module Rᵐᵒ
     (a : R) (m : M) (n : ℕ) :
     (inl a + inr m : TrivSqZeroExt R M) ^ n = inl (a ^ n) + inr (((n : R) * a ^ (n - 1)) • m) := by
   induction n with
-  | zero => simp [← inl_one]
+  | zero => simp
   | succ n ih =>
     rw [pow_succ, ih]
     apply TrivSqZeroExt.ext
@@ -173,7 +174,7 @@ theorem inl_add_inr_pow {M : Type} [AddCommGroup M] [Module R M] [Module Rᵐᵒ
       congr 1
       rcases n with _ | n
       · simp
-      · simp only [Nat.succ_sub_one, Nat.cast_succ, pow_succ]; ring
+      · simp only [Nat.succ_sub_one, pow_succ]; ring
 
 noncomputable def Cu : WeierstrassCurve.VariableChange (TrivSqZeroExt R (Fin 4 → R)) where
   u := Units.mkOfMulEqOne (1 - inr (Pi.single 0 1)) (1 + inr (Pi.single 0 1)) (by
@@ -230,7 +231,7 @@ theorem Cu_smul_fst_snd (W : WeierstrassCurve R) :
     funext j
     simp only [pow_two, pow_three, snd_mul, snd_add, snd_sub, snd_neg, snd_inl, snd_inr, fst_mul, fst_add,
       fst_sub, fst_neg, fst_inl, fst_inr, op_smul_eq_smul, Pi.add_apply, Pi.sub_apply, Pi.neg_apply, Pi.smul_apply,
-      Pi.zero_apply, smul_eq_mul, smul_zero, _root_.zero_add, _root_.add_zero, mul_one, one_mul, mul_zero, zero_mul]
+      Pi.zero_apply, smul_eq_mul, _root_.zero_add, _root_.add_zero, mul_one, one_mul, mul_zero, zero_mul]
     fin_cases j <;> simp <;> ring
 
 end L2Aux
@@ -297,15 +298,15 @@ theorem exists_variableChange_smul_eq {T : Type} [CommRing T] (E : WeierstrassCu
     rw [show Cu (R := T) • E.map (algebraMap T U) = CuW E from rfl]
     refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
     · show Θ (CuW E).a₁ = _
-      rw [hΘ, f1, s1]; unfold LEmat; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]; try ring
+      rw [hΘ, f1, s1]; unfold LEmat; simp [Matrix.mulVec, dotProduct]; try ring
     · show Θ (CuW E).a₂ = _
-      rw [hΘ, f2, s2]; unfold LEmat; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]; try ring
+      rw [hΘ, f2, s2]; unfold LEmat; simp [Matrix.mulVec, dotProduct]; try ring
     · show Θ (CuW E).a₃ = _
-      rw [hΘ, f3, s3]; unfold LEmat; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]; try ring
+      rw [hΘ, f3, s3]; unfold LEmat; simp [Matrix.mulVec, dotProduct]; try ring
     · show Θ (CuW E).a₄ = _
-      rw [hΘ, f4, s4]; unfold LEmat; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]; try ring
+      rw [hΘ, f4, s4]; unfold LEmat; simp [Matrix.mulVec, dotProduct]; try ring
     · show Θ (CuW E).a₆ = _
-      rw [hΘ, f6, s6]; unfold LEmat; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]; try ring
+      rw [hΘ, f6, s6]; unfold LEmat; simp [Matrix.mulVec, dotProduct]; try ring
 
 end L2Aux
 
@@ -424,12 +425,12 @@ variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 noncomputable abbrev d11 : Fin 2 →₀ ℕ := Finsupp.single 0 1 + Finsupp.single 1 1
 
 theorem degree_d11 : Finsupp.degree (d11) = 2 := by
-  rw [WeierstrassCurve.degree_fin2]; simp [d11, Finsupp.add_apply]
+  rw [WeierstrassCurve.degree_fin2]; simp [Finsupp.add_apply]
 
 theorem d11_ne_single_two (i : Fin 2) : (d11 : Fin 2 →₀ ℕ) ≠ Finsupp.single i 2 := by
   intro h
   have hc := congrFun (congrArg DFunLike.coe h) i
-  fin_cases i <;> simp [d11, Finsupp.add_apply] at hc
+  fin_cases i <;> simp [Finsupp.add_apply] at hc
 
 theorem coeff_d11_of_three_le_order (P : MvPowerSeries (Fin 2) R) (hP : (3 : ℕ∞) ≤ P.order) :
     MvPowerSeries.coeff d11 P = 0 := by
@@ -491,7 +492,7 @@ theorem coeff_d11_fgZ3Fixed : MvPowerSeries.coeff d11 W.fgZ3Fixed = - W.a₁ := 
     rw [map_sub, map_neg, MvPowerSeries.coeff_X, MvPowerSeries.coeff_X, if_neg, if_neg]
     · simp
     · intro h; have hc := congrFun (congrArg DFunLike.coe h) 0; simp [d11, Finsupp.add_apply] at hc
-    · intro h; have hc := congrFun (congrArg DFunLike.coe h) 1; simp [d11, Finsupp.add_apply] at hc
+    · intro h; have hc := congrFun (congrArg DFunLike.coe h) 1; simp [Finsupp.add_apply] at hc
   unfold fgZ3Fixed
   rw [map_add, hlin, _root_.zero_add, coeff_d11_mul_invD W W.two_le_order_fgZ3NumFixed, coeff_d11_fgZ3NumFixed]
 
@@ -502,7 +503,7 @@ theorem coeff_d11_pow2 {H : MvPowerSeries (Fin 2) R} (hH : (2 : ℕ∞) ≤ H.or
     apply MvPowerSeries.le_order
     intro e he
     rw [WeierstrassCurve.eq_zero_of_degree_lt_one e he, MvPowerSeries.coeff_zero_eq_constantCoeff]
-    simp [map_sub, map_neg, MvPowerSeries.constantCoeff_X]
+    simp [map_neg, MvPowerSeries.constantCoeff_X]
   have expand : (- MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2) + H) ^ 2
       = (MvPowerSeries.X (0 : Fin 2) + MvPowerSeries.X 1) ^ 2
         + ((- MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2)) * H * 2 + H * H) := by ring
@@ -693,18 +694,18 @@ theorem coeff_remainder_eq_zero {R : Type*} [CommRing R] (W : WeierstrassCurve R
   ·
     rw [show (Finsupp.single (0:Fin 2) 0 + Finsupp.single (1:Fin 2) 2 : Fin 2 →₀ ℕ) = Finsupp.single 1 2 by simp,
       W.coeff_sq_formalGroupLawFixed 1]
-    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
+    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_eq_single_iff]
   ·
     rw [show (Finsupp.single (0:Fin 2) 1 + Finsupp.single (1:Fin 2) 0 : Fin 2 →₀ ℕ) = Finsupp.single 0 1 by simp,
       W.coeff_zero_formalGroupLawFixed]
-    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
+    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_eq_single_iff]
   ·
     rw [show (Finsupp.single (0:Fin 2) 1 + Finsupp.single (1:Fin 2) 1 : Fin 2 →₀ ℕ) = d11 from rfl, coeff_d11_formalGroupLawFixed]
-    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
+    simp [single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
   ·
     rw [show (Finsupp.single (0:Fin 2) 2 + Finsupp.single (1:Fin 2) 0 : Fin 2 →₀ ℕ) = Finsupp.single 0 2 by simp,
       W.coeff_sq_formalGroupLawFixed 0]
-    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_ne_d11, zero_eq_single_iff]
+    simp [Finsupp.single_eq_single_iff, single_ne_d11, d11_ne_single, zero_eq_single_iff]
 
 end M5HD2
 end WeierstrassCurve
@@ -736,7 +737,7 @@ theorem coeff_two_nthSeries_two {R : Type*} [CommRing R] (W : WeierstrassCurve R
   have ha1 : ∀ s, MvPowerSeries.constantCoeff ((![0, PowerSeries.X] : Fin 2 → PowerSeries R) s) = 0 := by
     intro s; fin_cases s
     · simp
-    · simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+    · simp only [Matrix.cons_val_one, Matrix.head_cons]
       exact PowerSeries.constantCoeff_X
   have hs1 : MvPowerSeries.HasSubst (![0, PowerSeries.X] : Fin 2 → PowerSeries R) :=
     MvPowerSeries.hasSubst_of_constantCoeff_zero ha1
@@ -753,14 +754,14 @@ theorem coeff_two_nthSeries_two {R : Type*} [CommRing R] (W : WeierstrassCurve R
 
   have ha2 : ∀ s, MvPowerSeries.constantCoeff ((![G.nthSeries 1, PowerSeries.X] : Fin 2 → PowerSeries R) s) = 0 := by
     intro s; fin_cases s
-    · first | simpa using hu0 | exact hu0
-    · simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+    · first | exact hu0 | exact hu0
+    · simp only [Matrix.cons_val_one, Matrix.cons_val_fin_one]
       exact PowerSeries.constantCoeff_X
   have hs2 : MvPowerSeries.HasSubst (![G.nthSeries 1, PowerSeries.X] : Fin 2 → PowerSeries R) :=
     MvPowerSeries.hasSubst_of_constantCoeff_zero ha2
   rw [show G.nthSeries 2 = MvPowerSeries.subst ![G.nthSeries 1, PowerSeries.X] G.toPowerSeries from
     FormalGroup.nthSeries_succ G 1, hF, MvPowerSeries.subst_add hs2, subst_quad W _ hs2]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [map_add, map_add, map_add, map_smul, hu2, PowerSeries.coeff_X, if_neg (by norm_num),
     show (2 : ℕ) = 1 + 1 from rfl, PowerSeries.coeff_succ_mul_X, hu1, psCoeff_eq (1 + 1),
     coeff_subst_eq_zero_of_lowdeg _ ha2 Rm 2 hRm0 _ (by rw [Finsupp.degree_single])]
@@ -865,7 +866,7 @@ theorem solution
     rw [e']
     obtain ⟨f1, f2, f3, f4, f6⟩ := hEεa
     simp only [TrivSqZeroExt.snd_add, hsnd_c, TrivSqZeroExt.snd_sub, f1, f2, f3, f4, f6, TrivSqZeroExt.snd_inl, sub_zero,
-      Fin.sum_univ_five, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      Fin.sum_univ_five, Matrix.cons_val_zero, Matrix.cons_val]
     try rfl
 
   have hcomp : LinearMap.range (H2Aux.tangentMap E₀) ≤ LinearMap.ker (H2Aux.functional c) := by
@@ -894,7 +895,7 @@ theorem solution
   set E₂ : WeierstrassCurve (DualNumber k) := ⟨TrivSqZeroExt.inl E₀.a₁ + DualNumber.eps, TrivSqZeroExt.inl E₀.a₂,
     TrivSqZeroExt.inl E₀.a₃, TrivSqZeroExt.inl E₀.a₄, TrivSqZeroExt.inl E₀.a₆⟩ with hE₂def
   have hE₂ : E₂.map π = E₀ := by
-    rw [hE₂def, hπ]; ext <;> simp [WeierstrassCurve.map]
+    rw [hE₂def, hπ]; ext <;> simp
   have hΔ₂ : IsUnit E₂.Δ := by
     rw [TrivSqZeroExt.isUnit_iff_isUnit_fst, ← hπapp, ← WeierstrassCurve.map_Δ, hE₂]; exact E₀.isUnit_Δ
   obtain ⟨G₂, hG₂⟩ := L2Aux.exists_law _ E₂ hΔ₂
@@ -941,7 +942,7 @@ theorem solution
   rw [hstar, sub_self] at hFO
   have hsum : ∑ i, t i * δ i = 0 := by
     rw [hδ, Fin.sum_univ_five]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val]
     exact hFO.symm
 
   have r1' : resT E.a₁ = E₀.a₁ := r1

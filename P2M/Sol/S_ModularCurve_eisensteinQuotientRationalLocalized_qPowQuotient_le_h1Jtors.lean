@@ -1,6 +1,11 @@
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
-import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionSheaf
+public import Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisensteinQuotientRationalLocalized_qPowQuotient_le_h1Jtors
 
 set_option autoImplicit false
@@ -62,7 +67,7 @@ private theorem finite_torsion_of_fg (A : Type*) [AddCommGroup A] [AddGroup.FG A
     exact IsNoetherian.noetherian _
   refine AddCommGroup.finite_of_fg_torsion _ fun ⟨x, hx⟩ => ?_
   obtain ⟨n, npos, hn⟩ := isOfFinAddOrder_iff_nsmul_eq_zero.mp hx
-  exact isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n, npos, Subtype.ext (by simpa using hn)⟩
+  exact isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n, npos, Subtype.ext (hn)⟩
 
 private theorem relIndex_map_range_eq_index {A B : Type*} [AddCommGroup A] [AddCommGroup B]
     (i : B →+ A) (hi : Function.Injective i) (f : A →+ A) (g : B →+ B)

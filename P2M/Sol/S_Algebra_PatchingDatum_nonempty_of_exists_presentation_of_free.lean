@@ -1,12 +1,17 @@
-import Definitions.Def_Algebra_PatchingDatum
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import Mathlib.Algebra.Ring.GeomSum
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
-import Theorems.Thm_MvPowerSeries_exists_coords_of_quotient_span_finite_free
-import P2M.Util
+module
+public import Definitions.Def_Algebra_PatchingDatum
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_isAdicComplete_maximalIdeal
+public import Theorems.Thm_MvPowerSeries_exists_coords_of_quotient_span_finite_free
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_PatchingDatum_nonempty_of_exists_presentation_of_free
 
 universe u
@@ -325,7 +330,7 @@ omit [IsAdicComplete (maximalIdeal 𝒪) 𝒪] in
 theorem mem_maximalIdeal_of_nontrivial_quotient {r : ℕ} (f : Fin r → (MvPowerSeries (Fin r) 𝒪)) [Nontrivial (MvPowerSeries (Fin r) 𝒪 ⧸ Ideal.span (Set.range f))]
     (i : Fin r) : f i ∈ maximalIdeal (MvPowerSeries (Fin r) 𝒪) := by
   by_contra h
-  have hu : IsUnit (f i) := by simpa [mem_nonunits_iff] using h
+  have hu : IsUnit (f i) := by simpa using h
   have htop : Ideal.span (Set.range f) = ⊤ := Ideal.eq_top_of_isUnit_mem _ (Ideal.subset_span ⟨i, rfl⟩) hu
   exact not_subsingleton (MvPowerSeries (Fin r) 𝒪 ⧸ Ideal.span (Set.range f)) (Ideal.Quotient.subsingleton_iff.mpr htop)
 

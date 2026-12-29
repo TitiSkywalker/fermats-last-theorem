@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Theorems.Thm_AlgebraicGeometry_Scheme_section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Theorems.Thm_AlgebraicGeometry_Scheme_section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AlgFunctor_exists_pt_eq_of_forall_isLocalization_atPrime
 
 set_option autoImplicit false
@@ -132,7 +137,7 @@ theorem solution
       PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hxU U.isOpen
     have hg : g ∉ 𝔭 := by
       have hxg' := hxg
-      simp only [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen] at hxg'
+      simp only [PrimeSpectrum.mem_basicOpen] at hxg'
       exact hxg'
 
     let ιg : Spec (CommRingCat.of (Localization.Away g)) ⟶ Spec (CommRingCat.of S) :=

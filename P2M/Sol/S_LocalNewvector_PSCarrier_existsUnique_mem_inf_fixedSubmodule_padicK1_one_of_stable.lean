@@ -1,18 +1,23 @@
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
-import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
-import P2M.Util
+module
+public import Definitions.Def_RepTheory_SmoothVectors
+public import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Theorems.Thm_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
+public import Theorems.Thm_LocalNewvector_PSCarrier_finrank_fixedSubmodule_padicK1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable
 
 set_option Elab.async false
+set_option Elab.async true
 
 section P62Prefix
 
@@ -58,7 +63,7 @@ lemma lowerUnipotentInt_mem (r : R) : lowerUnipotentInt K r ∈ integralSubgroup
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentR, lowerUnipotentInt, Matrix.GeneralLinearGroup.map]
+    simp [lowerUnipotentR, lowerUnipotentInt]
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 
@@ -117,7 +122,7 @@ theorem exists_iwasawa (g : GL (Fin 2) K) :
           = g.val * !![0, 1; 1, 0] := by
         rw [Units.val_mul, coe_weylInt]
       rw [hcoe]
-      simpa [Matrix.mul_apply, Fin.sum_univ_two] using hr
+      simpa [Matrix.mul_apply] using hr
     obtain ⟨b, k, hk, hb, hbk⟩ := exists_iwasawa_of_ratio (g * weylInt R K) r hswap
     refine ⟨b, k * (weylInt R K)⁻¹, mul_mem hk (inv_mem (weylInt_mem)), hb, ?_⟩
     rw [← mul_assoc, ← hbk, mul_inv_cancel_right]
@@ -561,7 +566,7 @@ theorem integralBorelLaw_restrict_of_mem_principalSeries {μ₁ μ₂ : ℚ_[p]�
       fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => f (k : GL (Fin 2) ℚ_[p]) := by
   intro u₁ u₂ x hu k
   have h := apply_borelElem_mul_of_mem_integral p hf hu (k : GL (Fin 2) ℚ_[p])
-  simpa using h
+  exact h
 
 def extendIntegral (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
     (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ) (g : GL (Fin 2) ℚ_[p]) : ℂ :=
@@ -1318,7 +1323,7 @@ theorem weyl_mul_borelElem_one_one_mul_weyl (x : ℚ_[p]) :
       * (weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) = (lowerUnip p x : Matrix (Fin 2) (Fin 2) ℚ_[p])
   rw [coe_weyl, coe_borelElem, coe_lowerUnip]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem weyl_mul_borelElem_zero_mul_weyl (a₁ a₂ : ℚ_[p]ˣ) :
     weyl p * borelElem p a₁ a₂ 0 * weyl p = borelElem p a₂ a₁ 0 := by
@@ -1327,7 +1332,7 @@ theorem weyl_mul_borelElem_zero_mul_weyl (a₁ a₂ : ℚ_[p]ˣ) :
       * (weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) = (borelElem p a₂ a₁ 0 : Matrix (Fin 2) (Fin 2) ℚ_[p])
   rw [coe_weyl, coe_borelElem, coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem lowerUnip_mul_borelElem_zero (y : ℚ_[p]) (a₁ a₂ : ℚ_[p]ˣ) :
     lowerUnip p y * borelElem p a₁ a₂ 0
@@ -1339,7 +1344,7 @@ theorem lowerUnip_mul_borelElem_zero (y : ℚ_[p]) (a₁ a₂ : ℚ_[p]ˣ) :
   have h2 : (a₂ : ℚ_[p]) ≠ 0 := a₂.ne_zero
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   all_goals (try field_simp)
 
 theorem entry_det_ne_zero (g : GL (Fin 2) ℚ_[p]) :
@@ -1401,7 +1406,7 @@ theorem lowerUnip_eq_borelElem_mul_weyl_mul (y : ℚ_[p]) (hy : y ≠ 0) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_borelElem, coe_weyl, coe_borelElem, coe_lowerUnip]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hy]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hy]
 
 theorem weyl_mul_borelElem_one_one_mem_integralSubgroup {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) :
     weyl p * borelElem p 1 1 x ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] :=
@@ -1763,9 +1768,9 @@ theorem exists_right_unipotent_level (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) (f : P
   have hmem : borelElem p 1 1 z ∈ FLT.SmoothVectors.gl2CongruenceSubgroup p m := by
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · rw [hval]
-      (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply]); exact hz'
+      (fin_cases i <;> fin_cases j <;> simp); exact hz'
     · rw [hinv]
-      (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply, norm_neg]); exact hz'
+      (fin_cases i <;> fin_cases j <;> simp [norm_neg]); exact hz'
   have hstab' := hm hmem
   rw [SetLike.mem_coe, MulAction.mem_stabilizer_iff] at hstab'
   calc PSCarrier.toFn p μ₁ μ₂ f (x * borelElem p 1 1 z)
@@ -1866,7 +1871,7 @@ theorem weyl_mul_borelElem_one_one_eq (y : ℚ_[p]) (hy : y ≠ 0) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_weyl, coe_borelElem, coe_borelElem, coe_lowerUnip]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hy]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hy]
 
 theorem lowerUnip_mul_weyl (y : ℚ_[p]) : lowerUnip p y * weyl p = weyl p * borelElem p 1 1 y := by
   rw [← weyl_mul_borelElem_one_one_mul_weyl, mul_assoc, weyl_mul_weyl, mul_one]
@@ -2542,9 +2547,9 @@ theorem exists_right_lower_unipotent_level (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) 
   have hmem : lowerUnip p z ∈ FLT.SmoothVectors.gl2CongruenceSubgroup p m := by
     refine ⟨fun i j => ?_, fun i j => ?_⟩
     · rw [hval]
-      (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply]); exact hz'
+      (fin_cases i <;> fin_cases j <;> simp); exact hz'
     · rw [hinv]
-      (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply, norm_neg]); exact hz'
+      (fin_cases i <;> fin_cases j <;> simp [norm_neg]); exact hz'
   have hstab' := hm hmem
   rw [SetLike.mem_coe, MulAction.mem_stabilizer_iff] at hstab'
   calc PSCarrier.toFn p μ₁ μ₂ f (x * lowerUnip p z)
@@ -3040,7 +3045,7 @@ theorem p_mul_eq_gamma_mul_of_extraction {A B : ℂ}
 
 theorem tailChar_mul (y y' : ℚ_[p]ˣ) :
     tailChar p μ₁ μ₂ (y * y') = tailChar p μ₁ μ₂ y * tailChar p μ₁ μ₂ y' := by
-  simp only [tailChar, map_mul, Units.val_mul, norm_mul, Complex.ofReal_mul, mul_inv]
+  simp only [tailChar, map_mul, Units.val_mul, norm_mul, Complex.ofReal_mul]
   ring
 
 def tailAt (n : ℤ) : ℂ := tailChar p μ₁ μ₂ (pUnit p ^ n)
@@ -3200,8 +3205,7 @@ theorem partition_of_toFn_weyl_eq_zero (h₁ : IsUnramified p μ₁) (h₂ : IsU
         = ∑ q : ↥(lowerUnipSubgroup p (-M)) ⧸
             (lowerUnipSubgroup p M).subgroupOf (lowerUnipSubgroup p (-M)),
             toFn p μ₁ μ₂ (toFn p μ₁ μ₂ f (lowerUnip p (repCoord p q)) •
-            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ h₁ h₂ M)) (lowerUnip p y) := by
-      exact map_sum (evalLin p μ₁ μ₂ (lowerUnip p y)) _ Finset.univ
+            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ h₁ h₂ M)) (lowerUnip p y) := map_sum (evalLin p μ₁ μ₂ (lowerUnip p y)) _ Finset.univ
     rw [hsum]
     by_cases hy : ‖y‖ ≤ (p : ℝ) ^ M
     ·
@@ -3300,8 +3304,7 @@ theorem partition_of_toFn_weyl_eq_zero (h₁ : IsUnramified p μ₁) (h₂ : IsU
         = ∑ q : ↥(lowerUnipSubgroup p (-M)) ⧸
             (lowerUnipSubgroup p M).subgroupOf (lowerUnipSubgroup p (-M)),
             toFn p μ₁ μ₂ (toFn p μ₁ μ₂ f (lowerUnip p (repCoord p q)) •
-            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ h₁ h₂ M)) (weyl p) := by
-      exact map_sum (evalLin p μ₁ μ₂ (weyl p)) _ Finset.univ
+            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ h₁ h₂ M)) (weyl p) := map_sum (evalLin p μ₁ μ₂ (weyl p)) _ Finset.univ
     rw [hsum, hfw]
     symm
     refine Finset.sum_eq_zero fun q _ => ?_
@@ -4413,7 +4416,7 @@ theorem diagU_mul (u v : ℚ_[p]ˣ) : diagU p u * diagU p v = diagU p (u * v) :=
   show ((((diagU p u : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])
       * ((diagU p v : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])) i j) = _
   fin_cases i <;> fin_cases j <;>
-    simp [diagU, borelElem, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [diagU, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem diagU_one : diagU p 1 = 1 := by
   rw [diagU, borelElem_one]
@@ -5980,7 +5983,7 @@ theorem borelElem_mul_borelElem (a₁ a₂ b₁ b₂ : ℚ_[p]ˣ) (x y : ℚ_[p]
   show ((((borelElem p a₁ a₂ x : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])
       * ((borelElem p b₁ b₂ y : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])) i j) = _
   fin_cases i <;> fin_cases j <;>
-    simp [borelElem, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
 
 def diagUHom : ℚ_[p]ˣ →* GL (Fin 2) ℚ_[p] where
   toFun := diagU p
@@ -6975,14 +6978,14 @@ theorem upperLevel_spherical (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified 
   refine toFn_spherical_mul_of_mem p μ₁ μ₂ h₁ h₂ x ?_
   rw [borelElem_mem_integralSubgroup_iff]
   refine ⟨by simp, by simp, ?_⟩
-  simpa using hz
+  exact hz
 
 theorem toFn_avgOp_zero_spherical (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
     toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ 0 (spherical p μ₁ μ₂ h₁ h₂)) 1 = 1 := by
   refine toFn_avgOp_eq_of_const p μ₁ μ₂ 0 _
     (forall_finite_quotient_stabilizer_lowerUnipSubgroup p 0 _) fun k => ?_
   obtain ⟨_, ⟨y, hy, rfl⟩⟩ := k
-  have hy' : ‖y‖ ≤ 1 := by simpa using hy
+  have hy' : ‖y‖ ≤ 1 := hy
   exact toFn_spherical_of_mem p μ₁ μ₂ h₁ h₂ (mul_mem (one_mem _) (lowerUnip_mem_integralSubgroup p hy'))
 
 theorem sharpL_spherical (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
@@ -7513,7 +7516,7 @@ theorem eq_stNew_of_values (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
     refine LinearIndependent.pair_iff.mpr fun s t hst => ?_
     have hval : s • spherical p μ₁ μ₂ h₁ h₂ + t • stNew p μ₁ μ₂ h₁ h₂ = 0 := by
       have := congrArg Subtype.val hst
-      simpa using this
+      exact this
 
     have hL := congrArg (sharpL p μ₁ μ₂) hval
     rw [sharpL_add p μ₁ μ₂ hγ h₁ h₂, sharpL_csmul p μ₁ μ₂ hγ h₁ h₂, sharpL_csmul p μ₁ μ₂ hγ h₁ h₂,

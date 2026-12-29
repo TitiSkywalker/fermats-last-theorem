@@ -1,26 +1,22 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_QuaternionAlgebra_ClassSetHecke
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_Submodule_FiniteAdeleBox
-import Definitions.Def_Submodule_LocalBox
-import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
-import Theorems.Thm_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
-import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
-import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
-import Theorems.Thm_Submodule_mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox
-import Theorems.Thm_Submodule_exists_forall_finiteAdeleEvalAt_eq
-import Theorems.Thm_Submodule_finiteAdeleBox_conjByFiniteIdele
-import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
-import Theorems.Thm_Submodule_ofFiniteIdele_one
-import Theorems.Thm_Submodule_localBox_inf
-import Theorems.Thm_Submodule_mem_localBox_conjByFiniteIdele_iff
-import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-import Theorems.Thm_QuaternionAlgebra_IsOrder_conjByFiniteIdele
-import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_eq_inf_relIndex_eq_of_squarefree
-import Theorems.Thm_QuaternionAlgebra_exists_conjByFiniteIdele_eq_mem_finiteAdeleBox_smul_inv_mem_of_relIndex_eq
-import Theorems.Thm_CerednikDrinfeld_mul_mem_levelHeckeUSet_and_mul_mem_levelHeckeUSet_of_mem_finiteIdeleStabilizer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_QuaternionAlgebra_ClassSetHecke
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Theorems.Thm_QuaternionAlgebra_IsMaximalOrder_localBoxUnits_and_exists_eq_mul_diagonal_mul_of_relIndex_inf_conjByFiniteIdele_eq
+public import Theorems.Thm_Matrix_exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers
+public import Theorems.Thm_Submodule_exists_mem_add_one_tmul_pow_mul_of_mem_localBox
+public import Theorems.Thm_Submodule_exists_units_finiteAdeleEvalAt_eq_of_forall_ne
+public import Theorems.Thm_Submodule_finiteAdeleBox_ofFiniteIdele
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
+public import Theorems.Thm_QuaternionAlgebra_IsEichlerOrder_exists_isMaximalOrder_eq_inf_relIndex_eq_of_squarefree
+public import Theorems.Thm_QuaternionAlgebra_exists_conjByFiniteIdele_eq_mem_finiteAdeleBox_smul_inv_mem_of_relIndex_eq
+public import Theorems.Thm_CerednikDrinfeld_mul_mem_levelHeckeUSet_and_mul_mem_levelHeckeUSet_of_mem_finiteIdeleStabilizer
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_levelHeckeUSet_eq_doubleCoset_finiteIdeleStabilizer_of_dvd_of_squarefree
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions
@@ -261,10 +257,10 @@ theorem adjugate_mem_intMat {M : M₂} (hM : M ∈ intMat v) : M.adjugate ∈ in
   rw [Matrix.adjugate_fin_two]
   intro i j
   fin_cases i <;> fin_cases j
-  · simpa using hM 1 1
+  · exact hM 1 1
   · simpa using neg_mem (hM 0 1)
   · simpa using neg_mem (hM 1 0)
-  · simpa using hM 0 0
+  · exact hM 0 0
 
 theorem eq_smul_adjugate {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
     Mi = M.det⁻¹ • M.adjugate := by
@@ -322,13 +318,13 @@ theorem tMi_mul_mul_tM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
     tMi v * Y * tM v ∈ intMat v ↔ Valued.v (Y 1 0) < 1 := by
   rw [← pr_inv_mul_mem_integers_iff v (hY 1 0), tMi_mul_mul_tM, mem_intMat_iff]
   constructor
-  · intro h; simpa using h 1 0
+  · intro h; exact h 1 0
   · intro h i j
     fin_cases i <;> fin_cases j
-    · simpa using hY 0 0
+    · exact hY 0 0
     · simpa using mul_mem (pr_mem_integers v) (hY 0 1)
-    · simpa using h
-    · simpa using hY 1 1
+    · exact h
+    · exact hY 1 1
 
 theorem exists_exp_valued_det {Y : M₂} (hY : Y ∈ intMat v) (hdet : Y.det ≠ 0) :
     ∃ m : ℤ, m ≤ 0 ∧ Valued.v Y.det = WithZero.exp m := by
@@ -354,7 +350,7 @@ theorem valued_det_bounds {Y Yi : M₂} (h1 : Y * Yi = 1) (hY : Y ∈ intMat v) 
     exact eq_inv_of_mul_eq_one_right h'
   rw [hYi, hm, ← WithZero.exp_nsmul, ← WithZero.exp_neg, ← WithZero.exp_add, ← WithZero.exp_zero,
     WithZero.exp_le_exp] at h2
-  simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat] at h2
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at h2
   omega
 
 end LocalMatrix
@@ -518,12 +514,12 @@ theorem exists_iwahori_mul_tbM_mul {Y : M₂} (hY : Y ∈ intMat v) (h00 : ϖ⁻
   have hy : -(β * α'⁻¹ * δ⁻¹) ∈ 𝓞v := neg_mem (mul_mem (mul_mem hβO hα'i) hδi)
   refine ⟨!![α', β; 0, δ], !![α'⁻¹, -(β * α'⁻¹ * δ⁻¹); 0, δ⁻¹], !![1, 0; ϖ * γ * δ⁻¹, 1], !![1, 0; -(ϖ * γ * δ⁻¹), 1],
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'O, hβO, zero_mem, hδO]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'i, hδi, zero_mem, hy]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem, hx]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem, hnx]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'O, hβO, hδO]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [hα'i, hδi, hy]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, hx]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, hnx]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> (try field_simp) <;> ring
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> (try field_simp) <;> ring
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   · simp [zero_mem]
@@ -569,13 +565,13 @@ theorem exists_iwahori_mul_tM_mul {Y : M₂} (hY : Y ∈ intMat v) (h10 : ϖ⁻�
   refine ⟨!![1, 0; ϖ * c * a⁻¹, 1], !![1, 0; -(ϖ * c * a⁻¹), 1], !![a, b; 0, d'], !![a⁻¹, -(b * a⁻¹ * d'⁻¹); 0, d'⁻¹],
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem, hx]
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [one_mem, zero_mem, hnx]
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [zero_mem, hnx]
   · intro i j; fin_cases i <;> fin_cases j <;> simp [hd'O, hbO, zero_mem, haO]
   · intro i j; fin_cases i <;> fin_cases j <;> simp [hai, hd'i, zero_mem, hy]
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> ring
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> (try field_simp) <;> ring
   · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [show ϖ⁻¹ * (ϖ * c * a⁻¹) = c * a⁻¹ by field_simp]
     exact mul_mem h10 hai
@@ -668,7 +664,7 @@ theorem swap_mem_iwahori {X : M₂} (hX : X ∈ intMat v) (hX' : tMi v * X * tM 
   have hmem : (!![X 1 1, ϖ⁻¹ * X 1 0; ϖ * X 0 1, X 0 0] : M₂) ∈ intMat v := by
     intro i j; fin_cases i <;> fin_cases j <;> simp [hX 1 1, hX10, hX 0 0, mul_mem (pr_mem_integers v) (hX 0 1)]
   refine ⟨hmem, (iwahori_iff v hmem).2 ?_⟩
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
   rw [inv_mul_cancel_left₀ hp0]; exact hX 0 1
 
 theorem conj_mem_iwahori_of_normaliser_type {η ηi : M₂} (h1 : η * ηi = 1) (h2 : ηi * η = 1) (hη : η ∈ intMat v)
@@ -763,7 +759,7 @@ theorem tbMi_mul_tbM : tbMi v * tbM v = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, tbM, tbMi, inv_mul_cancel₀ hp0]
 
 theorem diagonal_eq_tM : Matrix.diagonal ![(1 : 𝕂), ϖ ^ 1] = tM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, Matrix.diagonal]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [tM]
 
 theorem one_mem_iwahori : (1 : M₂) ∈ intMat v ∧ tMi v * 1 * tM v ∈ intMat v := by
   refine ⟨(intMat v).one_mem, ?_⟩
@@ -1114,7 +1110,7 @@ theorem exists_mem_finiteIdeleStabilizer_eq_mul_mul_of_mem_levelHeckeUSet
         ((pr v : ℕ) : HeightOneSpectrum.adicCompletion ℚ v)⁻¹ * ι' 1 0 ∈ HeightOneSpectrum.adicCompletionIntegers ℚ v ∧
         ki * φ (ev v (x : 𝔹)) * k = ι * tbM v * ι' := by
     intro x hx
-    simp only [CerednikDrinfeld.levelHeckeUSet, Set.mem_setOf_eq, QuaternionAlgebra.mem_primeHeckeSet_iff] at hx
+    simp only [CerednikDrinfeld.levelHeckeUSet, Set.mem_setOf_eq] at hx
     obtain ⟨⟨hx1, hx2, hx3, hx4⟩, hx5, hx6⟩ := hx
     have hoff : ∀ w, w ≠ v → ev w (x : 𝔹) ∈ Submodule.localBox R w ∧ ev w ((x⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox R w := by
       intro w hw
@@ -1193,7 +1189,7 @@ theorem exists_mem_finiteIdeleStabilizer_eq_mul_mul_of_mem_levelHeckeUSet
   have hφyv : ki * φ yv * k = ι * μi := by rw [hyv, RingEquiv.apply_symm_apply, conjφ_sandwich v k ki _ hkik]
   have hφyvi : ki * φ yvi * k = μ * ιi := by rw [hyvi, RingEquiv.apply_symm_apply, conjφ_sandwich v k ki _ hkik]
   obtain ⟨u, huv, huiv, huw⟩ := exists_unit_patch hRo v yv yvi hyy hyy' 1
-    (fun w _ => ⟨by exact ev_one_mem_localBox hRo w, by rw [inv_one]; exact ev_one_mem_localBox hRo w⟩)
+    (fun w _ => ⟨ev_one_mem_localBox hRo w, by rw [inv_one]; exact ev_one_mem_localBox hRo w⟩)
 
   have hu : u ∈ Submodule.finiteIdeleStabilizer R := by
     rw [mem_stab_iff hRo]

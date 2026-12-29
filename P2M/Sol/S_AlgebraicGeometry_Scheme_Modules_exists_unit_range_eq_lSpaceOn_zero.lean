@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_PlacesOf
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_PlacesOf
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Theorems.Thm_AlgebraicCurve_range_algebraMap_functionField_eq_iInf_of_isAffineOpen
+public import Theorems.Thm_AlgebraicCurve_Place_mem_iff_adicValuation_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_unit_range_eq_lSpaceOn_zero
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -78,14 +83,14 @@ theorem range_φ [SmoothOfRelativeDimension 1 x] (U : X.Opens) (hU : IsAffineOpe
   have hsec := range_algebraMap_functionField_eq_iInf_of_isAffineOpen x U hU
   ext f
   have h1 : f ∈ Set.range (φ (X := X) U) ↔ f ∈ (algebraMap Γ(X, U) X.functionField).range := by
-    simp only [Set.mem_range, RingHom.mem_range]
+    simp only [Set.mem_range]
     constructor
     · rintro ⟨m, rfl⟩
       exact ⟨show Γ(X, U) from m, by rw [φ_apply]; rfl⟩
     · rintro ⟨a, rfl⟩
       exact ⟨show Γ(OU X, U) from a, by rw [φ_apply]; rfl⟩
   rw [h1, hsec, SetLike.mem_coe, mem_lSpaceOn_iff]
-  simp only [Subring.mem_iInf, Finsupp.coe_zero, Pi.zero_apply, WithZero.exp_zero]
+  simp only [Subring.mem_iInf, Finsupp.coe_zero, Pi.zero_apply]
   constructor
   · intro hf v hv
     exact (Place.mem_iff_adicValuation_le_one v).mp (hf v hv)

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

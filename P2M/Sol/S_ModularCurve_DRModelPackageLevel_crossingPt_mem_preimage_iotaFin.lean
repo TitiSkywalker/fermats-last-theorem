@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
-import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_spec_map_comp_iotaFin_of_comp_base_eq
-import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevelCrossingFrame
+public import Theorems.Thm_ModularCurve_DRModelPackageLevel_exists_eq_spec_map_comp_iotaFin_of_comp_base_eq
+public import Theorems.Thm_AlgebraicGeometry_exists_over_hom_base_closedPoint_eq_of_isClosed_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_crossingPt_mem_preimage_iotaFin
 
 set_option autoImplicit false
@@ -56,8 +61,8 @@ theorem solution
 
   have hbc : DRLevel.bcMap (N₀ := N₀) ρO toκ ≫ pullback.fst (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO)) =
       pullback.fst (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom (toκ.comp ρO))) := by
-    simp only [DRLevel.bcMap, pullback.map, pullback.lift_fst, Category.comp_id]
+    simp only [DRLevel.bcMap, pullback.lift_fst, Category.comp_id]
   show (pullback.fst (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).base _ ∈ (IgusaScheme.ιFin (N₀ * q) q) ''ᵁ ⊤
   rw [← Scheme.Hom.comp_apply, Category.assoc, Category.assoc, hbc]
-  simp only [Scheme.Hom.comp_apply] at h1 ⊢
+  simp only at h1 ⊢
   exact h1

@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_CharPReduction
-import Mathlib.FieldTheory.Relrank
-import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_socket
-import Theorems.Thm_ModularCurve_StarBank_starBank
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharPReduction
+public import Mathlib.FieldTheory.Relrank
+public import Theorems.Thm_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_socket
+public import Theorems.Thm_ModularCurve_StarBank_starBank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_relfinrank_adjoin_jqModC_modularFunctionFieldC_eq_dedekindPsi
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -36,8 +41,7 @@ theorem solution
           exact IntermediateField.subset_adjoin E _ rfl
       have hres : modularFunctionFieldC k N ≤
           (IntermediateField.adjoin E
-              ({jqNModC k N} : Set (LaurentSeries k))).restrictScalars k := by
-        exact adjoin_le_iff.mpr hsub
+              ({jqNModC k N} : Set (LaurentSeries k))).restrictScalars k := adjoin_le_iff.mpr hsub
       exact hres hx'
     ·
       exact adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr (jqNModC_mem k N))

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_norm_trd_le_one_of_forall_isUnit_of_norm_nrd_le_one
 
 set_option autoImplicit false
@@ -29,8 +35,7 @@ theorem exists_root_of_norm_lt_one (ε : ℤ_[p]) (hε : ‖ε‖ < 1) : ∃ y :
   have hF' : ∀ y : ℤ_[p], F.derivative.aeval y = 2 * y - 1 := by
     intro y
     have hd : F.derivative = C (2 : ℤ_[p]) * X - 1 := by
-      simp only [F, derivative_sub, derivative_add, derivative_X_pow, derivative_X, derivative_C, add_zero, Nat.cast_ofNat,
-        pow_one]
+      simp only [F, derivative_sub, derivative_add, derivative_X_pow, derivative_X, derivative_C, add_zero, pow_one]
       norm_num
     rw [hd]; simp
   have hnorm : ‖F.aeval (0 : ℤ_[p])‖ < ‖F.derivative.aeval (0 : ℤ_[p])‖ ^ 2 := by
@@ -80,7 +85,7 @@ theorem main (hdiv : ∀ x : ℍ[ℚ_[p], a, b], x ≠ 0 → IsUnit x)
     · obtain ⟨u, hu⟩ := hdiv _ h1
       have : z - (((t - r : ℚ_[p])) : ℍ[ℚ_[p], a, b]) = 0 := by
         have := congrArg (fun w => (↑u⁻¹ : ℍ[ℚ_[p], a, b]) * w) hfac
-        simpa [← hu, ← mul_assoc] using this
+        simpa [← hu] using this
       exact ⟨t - r, sub_eq_zero.mp this⟩
   obtain ⟨s, hs⟩ := hscalar
 

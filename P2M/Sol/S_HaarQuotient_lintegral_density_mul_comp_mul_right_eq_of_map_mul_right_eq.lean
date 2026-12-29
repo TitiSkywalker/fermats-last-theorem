@@ -1,8 +1,12 @@
-import Definitions.Def_HaarQuotient
-import Mathlib.MeasureTheory.Integral.Prod
-import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
-import Theorems.Thm_HaarQuotient_lintegral_density_mul_eq_one
-import P2M.Util
+module
+public import Definitions.Def_HaarQuotient
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Theorems.Thm_HaarQuotient_map_mk_withDensity_eq_smul_measure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_lintegral_density_mul_comp_mul_right_eq_of_map_mul_right_eq
 
 set_option autoImplicit false

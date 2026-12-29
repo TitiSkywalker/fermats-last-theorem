@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isReduced_of_forall_exists_derivation_of_charZero
 
 set_option autoImplicit false
@@ -44,7 +50,7 @@ theorem derivation_aeval {n : ℕ} (D : Derivation k A A) (x : Fin n → A) (F :
     D (aeval x F) = ∑ j, aeval x (pderiv j F) * D (x j) := by
   induction F using MvPolynomial.induction_on with
   | C c =>
-    simp [pderiv_C]
+    simp
   | add p q hp hq =>
     simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p j hp =>
@@ -55,7 +61,7 @@ theorem derivation_aeval {n : ℕ} (D : Derivation k A A) (x : Fin n → A) (F :
     · rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring
     · rw [Finset.sum_eq_single j]
-      · simp [pderiv_X_self]
+      · simp
       · intro i _ hij
         simp [pderiv_X_of_ne (Ne.symm hij)]
       · simp
@@ -134,7 +140,7 @@ theorem exists_coords [IsLocalRing A] [IsNoetherianRing A]
   have hD : ∀ i, ∃ D : Derivation k A A, ∀ b, D b - algebraMap k A (φ i b) ∈ 𝔪 :=
     fun i => hder (φ i) (hφ0 i) (hφc i)
   choose D hD using hD
-  refine ⟨n, x, D, hx𝔪, ?_, fun i j => by simpa [hφx, apply_ite] using hD i (x j)⟩
+  refine ⟨n, x, D, hx𝔪, ?_, fun i j => by simpa [hφx] using hD i (x j)⟩
   apply le_antisymm (Ideal.span_le.2 (Set.range_subset_iff.2 hx𝔪))
   have hfg : (𝔪 : Submodule A A).FG := IsNoetherian.noetherian _
   refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg (maximalIdeal_le_jacobson ⊥) ?_
@@ -251,7 +257,7 @@ theorem exists_linear_form [IsLocalRing A] {n : ℕ} (x : Fin n → A) (hx : ∀
   | smul r y _ hy =>
     obtain ⟨G, hG, h⟩ := hy
     obtain ⟨r₀, hr₀⟩ := hk r
-    refine ⟨C r₀ * G, by simpa using hG.C_mul r₀, ?_⟩
+    refine ⟨C r₀ * G, hG.C_mul r₀, ?_⟩
     have e : r • y - aeval x (C r₀ * G) = r * (y - aeval x G) + (r - algebraMap k A r₀) * aeval x G := by
       rw [map_mul, aeval_C, smul_eq_mul]; ring
     rw [e, pow_two]
@@ -271,7 +277,7 @@ theorem exists_form [IsLocalRing A] {n : ℕ} (x : Fin n → A) (hx : ∀ j, x j
   | zero =>
     intro a _
     obtain ⟨c, hc⟩ := hk a
-    exact ⟨C c, isHomogeneous_C _ _, by simpa [aeval_C] using hc⟩
+    exact ⟨C c, isHomogeneous_C _ _, by simpa using hc⟩
   | succ d ih =>
     intro a ha
     rw [pow_succ] at ha
@@ -338,7 +344,7 @@ theorem solution
     | zero => simp
     | succ r ihr =>
       have e : a ^ (r + 1) - aeval x (F ^ (r + 1)) = a * (a ^ r - aeval x (F ^ r)) + (a - aeval x F) * aeval x (F ^ r) := by
-        simp only [map_pow, map_mul, pow_succ]; ring
+        simp only [map_mul, pow_succ]; ring
       rw [e]
       refine Ideal.add_mem _ ?_ ?_
       · have := Ideal.mul_mem_mul hd0 ihr

@@ -1,10 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection_monoidalV2
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Modules.pushforward morphismRestrict_ι Scheme.Modules.pullback Scheme.Hom Scheme.Modules.restrictAdjunction_unit_app_app Scheme.Modules.Hom.comp_app Scheme.Modules.pushforwardComp_hom_app_app Scheme.Modules.Hom Scheme.Modules.pushforward_map_app Scheme.Hom.image_top_eq_opensRange Scheme Scheme.Modules.Hom.id_app Scheme.Modules.Hom.app Scheme.Modules.restrictFunctorIsoPullback Scheme.Modules.restrictAdjunction IsOpenImmersion Scheme.Modules.pullbackPushforwardAdjunction Scheme.Modules Scheme.Opens Scheme.Modules.conjugateEquiv_pullbackComp_inv Scheme.Opens.ι_preimage_self Scheme.Opens.opensRange_ι Scheme.Modules.pullbackComp Scheme.Modules.unitSection Scheme.Modules.IsFrameOn Scheme.Modules.IsFrameOn.of_inf Scheme.Modules.isFrameOn_unitSection Scheme.Modules.pullbackLocalSection Scheme.Modules.pullbackLocalSection_def Scheme.Modules.map_homOfLE_pullbackLocalSection Scheme.Modules.pullbackLocalSection_app Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 Scheme.Modules.pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2 Scheme.Modules.pullbackTensorUnitObjIso" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback Hom.id_app Hom Modules.restrictAdjunction_unit_app_app Γ Modules.Hom.comp_app Hom.app Modules.pushforwardComp_hom_app_app Modules.Hom Modules.pushforward_map_app Hom.image_top_eq_opensRange Modules.Hom.id_app Modules.Hom.app Modules.restrictFunctorIsoPullback Modules.restrictAdjunction Hom.comp_app Modules.pullbackPushforwardAdjunction Modules Opens Modules.conjugateEquiv_pullbackComp_inv Opens.ι_preimage_self Opens.opensRange_ι restrict PresheafOfModules Modules.pullbackComp Modules.unitSection Modules.IsFrameOn Modules.IsFrameOn.of_inf Modules.isFrameOn_unitSection Modules.pullbackLocalSection Modules.pullbackLocalSection_def Modules.map_homOfLE_pullbackLocalSection Modules.pullbackLocalSection_app Modules.isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 Modules.pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2 Modules.pullbackTensorUnitObjIso" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback presheaf restrictAdjunction_unit_app_app Hom.comp_app pushforwardComp_hom_app_app Hom pushforward_map_app Hom.id_app Hom.app restrictFunctorIsoPullback restrictAdjunction pullbackPushforwardAdjunction restrict conjugateEquiv_pullbackComp_inv pullbackComp unitSection IsFrameOn IsFrameOn.of_inf isFrameOn_unitSection pullbackLocalSection pullbackLocalSection_def map_homOfLE_pullbackLocalSection pullbackLocalSection_app isIso_of_isFrameOn_of_iSup_eq_top_monoidalV2 pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection_monoidalV2 pullbackTensorUnitObjIso" end AlgebraicGeometry.Scheme.Modules
@@ -50,7 +54,7 @@ theorem pullbackComp_hom_app_app_pullbackLocalSection (f : X ⟶ Y) (g : Y ⟶ Z
   rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv] at h
 
   have h' := congrArg (fun k => Scheme.Modules.Hom.app k U s) h
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Adjunction.comp_unit_app,
+  simp only [CategoryTheory.comp_apply, Adjunction.comp_unit_app,
     Scheme.Modules.pushforward_map_app, Functor.comp_obj,
     Scheme.Modules.pushforwardComp_hom_app_app, Scheme.Modules.Hom.id_app, CategoryTheory.id_apply] at h'
   have key : Scheme.Modules.pullbackLocalSection f (Scheme.Modules.pullbackLocalSection g s) =
@@ -61,7 +65,7 @@ theorem pullbackComp_hom_app_app_pullbackLocalSection (f : X ⟶ Y) (g : Y ⟶ Z
   rw [key]
   have h2 := congrArg (fun k => Scheme.Modules.Hom.app k ((f ≫ g) ⁻¹ᵁ U) (Scheme.Modules.pullbackLocalSection (f ≫ g) s))
     ((Scheme.Modules.pullbackComp f g).inv_hom_id_app L)
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
+  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app,
     CategoryTheory.id_apply] at h2
   exact h2
 

@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceTransport
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceAbove
-import P2M.Util
-import P2M.Sol.S_NumberField_PlaceTransport_exists_bijective_doubleCoset_decomp_of_under_eq
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceTransport
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import Definitions.Def_NumberField_PlaceAbove
+public import P2M.Util
+public import P2M.Sol.S_NumberField_PlaceTransport_exists_bijective_doubleCoset_decomp_of_under_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

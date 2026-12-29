@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_HahnSeries_RamificationBound
-import Theorems.Thm_HahnSeries_mem_puiseuxRamSubfield_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HahnSeries_RamificationBound
+public import Theorems.Thm_HahnSeries_mem_puiseuxRamSubfield_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HahnSeries_HasRamBound_add
 
 set_option autoImplicit false
@@ -97,7 +102,7 @@ p2m_export "HahnSeries" "HasRamBound.mul"
 private theorem HasRamBound.pow {x : HahnSeries ℚ K} (hx : HasRamBound e x) (n : ℕ) :
     HasRamBound e (x ^ n) := by
   induction n with
-  | zero => simpa using hasRamBound_one
+  | zero => exact hasRamBound_one
   | succ n ih => rw [pow_succ]; exact ih.mul hx
 
 private theorem HasRamBound.mono {d d' : ℕ} (hdd' : d ∣ d') (hd' : 0 < d')

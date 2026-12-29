@@ -1,15 +1,21 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
-import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix
+public import Theorems.Thm_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qCoeff_discriminant_prime_sq_eq_sq_sub_pow_eleven
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 open scoped ModularForm MatrixGroups
 
 namespace S09CH
@@ -89,7 +95,7 @@ private lemma S_mapGL_coe :
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
     RingHom.mapMatrix_apply, ModularGroup.coe_S]
   ext i l
-  fin_cases i <;> fin_cases l <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases l <;> simp
 
 private lemma heckeDiagMatrix_mul_WF (p : ℕ) [Fact p.Prime] (hpu : (p : ℝ) ≠ 0) :
     ModularForm.heckeDiagMatrix p * WF p
@@ -103,7 +109,7 @@ private lemma heckeDiagMatrix_mul_WF (p : ℕ) [Fact p.Prime] (hpu : (p : ℝ) �
   rw [S_mapGL_coe, Matrix.scalar_apply, ← Matrix.smul_eq_diagonal_mul]
   ext i l
   fin_cases i <;> fin_cases l <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
 
 private lemma slash_scalar {p : ℕ} {k : ℤ} (hpu : (p : ℝ) ≠ 0) (g : UpperHalfPlane → ℂ) :
     g ∣[k] (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 (p : ℝ) hpu))

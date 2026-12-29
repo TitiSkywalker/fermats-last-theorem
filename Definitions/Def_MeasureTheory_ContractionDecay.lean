@@ -1,4 +1,10 @@
-import Mathlib.MeasureTheory.Group.Measure
+module
+public import Mathlib.MeasureTheory.Group.Measure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal

@@ -1,26 +1,30 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import Theorems.Thm_AutomorphicForm_integrableOn_mul_finsum_sub_indicator_highSet_constantTerm_finsum_of_hasCompactSupport
-import Theorems.Thm_LT_TwistedNorm_exists_mem_hyperbolicCell_and_normClassMap_eq_iff_norm_div_ne_one
-import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_subset_and_exists_and_eq_iff_of_diagonal
-import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_AutomorphicForm_adelicKernelLocalFiniteness
+public import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
+public import Theorems.Thm_AutomorphicForm_integrableOn_mul_finsum_sub_indicator_highSet_constantTerm_finsum_of_hasCompactSupport
+public import Theorems.Thm_LT_TwistedNorm_exists_mem_hyperbolicCell_and_normClassMap_eq_iff_norm_div_ne_one
+public import Theorems.Thm_LT_TwistedNorm_setOf_exists_mem_center_subset_and_exists_and_eq_iff_of_diagonal
+public import Theorems.Thm_M4aHerbrand_IdeleGaloisDescent_bijective_act_sub_algebraMap_mul_of_norm_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_mul_finsum_hyperbolicCell_sub_indicator_constantTerm_eq_sum_of_hasCompactSupport
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -60,7 +64,7 @@ theorem finsum_mem_eq_sum_finsum_mem_inter {α ι M : Type*} [AddCommMonoid M]
         exact ha.2 (hvan t ht h a ⟨ha.1, hat⟩)
       exact Set.mem_biUnion (Finset.mem_coe.mpr htφ) ⟨ha, hat⟩
     · intro ha
-      simp only [Set.mem_iUnion, exists_prop] at ha
+      simp only [Set.mem_iUnion] at ha
       obtain ⟨t, -, hat⟩ := ha
       exact hat.1
   have hpd : (↑Δφ : Set ι).PairwiseDisjoint fun t => s ∩ I t := by
@@ -71,7 +75,7 @@ theorem finsum_mem_eq_sum_finsum_mem_inter {α ι M : Type*} [AddCommMonoid M]
   refine Finset.sum_congr rfl fun t _ => ?_
   apply finsum_mem_inter_support_eq
   ext a
-  simp only [hs, Set.mem_inter_iff, Function.mem_support]
+  simp only [hs, Set.mem_inter_iff]
   tauto
 
 section AdelicAlgebra
@@ -212,7 +216,7 @@ theorem borel_transport [NumberField K] [IsGalois K L] (hgen : ∀ τ : L ≃ₐ
     rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul]
     simp only [Matrix.mul_apply, Fin.sum_univ_two]
     fin_cases i <;> fin_cases j <;>
-      (simp [unipotentGL2_coe, h10', e00, e01, e11, ← ha, ← hb, ← he]; try linear_combination hu')
+      (simp [h10', e00, e01, e11, ← ha, ← hb, ← he]; try linear_combination hu')
   calc x⁻¹ * globalPoints (𝓞 L) L γ * sigmaAdelicAct K L D σ (unipotentGL2 q * (centralScalar (𝓞 L) L z * x))
       = x⁻¹ * (globalPoints (𝓞 L) L γ * sigmaAdelicAct K L D σ (unipotentGL2 q)) *
           sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z * x) := by
@@ -255,7 +259,7 @@ theorem continuous_finsum_translate {Y : Type*} [TopologicalSpace Y]
     intro y hy δ hδ
     have hmem : g * globalPoints (𝓞 L) L δ * h y ∈ tsupport φ :=
       subset_tsupport _ (Function.mem_support.mpr hδ)
-    simp only [hT, Set.Finite.mem_toFinset, Set.mem_setOf_eq, inv_inv, mul_one]
+    simp only [hT, Set.Finite.mem_toFinset, Set.mem_setOf_eq, inv_inv]
     refine Set.mem_mul.mpr ⟨g * globalPoints (𝓞 L) L δ * h y, hmem, (h y)⁻¹, Set.inv_mem_inv.mpr hy, ?_⟩
     group
   have hloc : ∀ y, h y ∈ W → (∑ᶠ δ ∈ S, φ (g * globalPoints (𝓞 L) L δ * h y)) =
@@ -296,7 +300,7 @@ theorem exists_card_le (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφs : HasCompactSup
   rcases s.eq_empty_or_nonempty with rfl | ⟨δ₀, hδ₀⟩
   · simp
   refine Finset.card_le_card_of_injOn (fun δ => δ * δ₀⁻¹) (fun δ hδ => ?_) ?_
-  · simp only [Set.Finite.coe_toFinset, Set.mem_setOf_eq]
+  · simp only [Set.Finite.coe_toFinset]
     refine Set.mem_mul.mpr ⟨x⁻¹ * globalPoints (𝓞 L) L δ * y, hs δ hδ,
       (x⁻¹ * globalPoints (𝓞 L) L δ₀ * y)⁻¹, Set.inv_mem_inv.mpr (hs δ₀ hδ₀), ?_⟩
     simp only [map_mul, map_inv]

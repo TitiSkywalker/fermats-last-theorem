@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_nonempty_splitting_of_isZero_H1_ihom
 
 set_option autoImplicit false
@@ -15,8 +21,7 @@ theorem solution {k G : Type u} [CommRing k] [Group G]
     (h : CategoryTheory.Limits.IsZero (groupCohomology ((ihom X.X₃).obj X.X₁) 1)) :
     Nonempty X.Splitting := by
   classical
-  have zelt : ∀ {M : ModuleCat.{u} k}, CategoryTheory.Limits.IsZero M → ∀ x : M, x = 0 := fun hM x => by
-    simpa using congrArg (fun ψ => ψ.hom x) (hM.eq_of_src (𝟙 _) 0)
+  have zelt : ∀ {M : ModuleCat.{u} k}, CategoryTheory.Limits.IsZero M → ∀ x : M, x = 0 := fun hM x => congrArg (fun ψ => ψ.hom x) (hM.eq_of_src (𝟙 _) 0)
   have hfinj := Rep.seam_f_injective hX
   have hgsurj := Rep.seam_g_surjective hX
   have hfρ : ∀ (g : G) (x : X.X₁), X.f.hom (X.X₁.ρ g x) = X.X₂.ρ g (X.f.hom x) := fun g x => Rep.hom_comm_apply X.f g x

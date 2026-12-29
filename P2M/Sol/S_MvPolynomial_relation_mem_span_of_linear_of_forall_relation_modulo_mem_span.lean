@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_relation_mem_span_of_linear_of_forall_relation_modulo_mem_span
 
 set_option autoImplicit false
@@ -200,7 +206,7 @@ theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     have hset : {l : Fin g → MvPolynomial (Fin (n + 1)) K |
         (∃ d' ≤ 1, ∀ i, (l i).IsHomogeneous d') ∧ ∑ i, l i * F i ∈ Ideal.span {ℓ}} =
         {l : Fin g → MvPolynomial (Fin (n + 1)) K | (∃ d' ≤ 1, ∀ i, (l i).IsHomogeneous d') ∧ ∑ i, l i * F i = 0} := by
-      ext l; simp only [Set.mem_setOf_eq, hbot, Ideal.mem_bot]
+      ext l; simp only [hbot, Ideal.mem_bot]
     have := hrel (e + 2) c hc (by rw [hcF]; exact Ideal.zero_mem _)
     rwa [hset] at this
 

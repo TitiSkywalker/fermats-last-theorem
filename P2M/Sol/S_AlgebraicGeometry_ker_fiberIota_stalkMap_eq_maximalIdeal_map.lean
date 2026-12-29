@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Mathlib_RingTheory_KmfloorsGlueFiberLocalizationQuotientEngine
-import Definitions.Def_AlgebraicGeometry_Kmf2FiberSpecTensorStalkLeg1AffineDatum
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_RingTheory_KmfloorsGlueFiberLocalizationQuotientEngine
+public import Definitions.Def_AlgebraicGeometry_Kmf2FiberSpecTensorStalkLeg1AffineDatum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_ker_fiberIota_stalkMap_eq_maximalIdeal_map
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem kwFF14_map_stalkMap_congr_point {S X : Scheme.{0}} (f : X ⟶ S) (y y' :
         (X.presheaf.stalkCongr (.of_eq hyy')).hom.hom =
       (IsLocalRing.maximalIdeal (S.presheaf.stalk (f.base y'))).map (f.stalkMap y').hom := by
   subst hyy'
-  simp [TopCat.Presheaf.stalkCongr, TopCat.Presheaf.stalkSpecializes_refl, Ideal.map_id]
+  simp [TopCat.Presheaf.stalkSpecializes_refl, Ideal.map_id]
 
 abbrev KwFF15FiberιStalkMapKerAffine : Prop :=
   ∀ (R : Type) (S : Type) [CommRing R] [CommRing S] [Algebra R S]
@@ -106,7 +112,7 @@ theorem kwFF15_kerEq_of_openImmersion {S X Z : Scheme.{0}} (f : X ⟶ S) (m : Z 
       m (((m ≫ f).fiberι s)
         ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s) m).hom w')) := by
     have h1 := congrArg (· w') hcomm
-    simp only [Scheme.Hom.comp_apply] at h1; exact h1
+    simp only at h1; exact h1
 
   have hker := congrArg (fun φ => RingHom.ker (CommRingCat.Hom.hom φ))
     (Scheme.Hom.stalkMap_congr_hom _ _ hcomm w')
@@ -330,5 +336,4 @@ theorem solution
     RingHom.ker ((f.fiberι s).stalkMap q).hom =
       (IsLocalRing.maximalIdeal
         ((Spec (CommRingCat.of R)).presheaf.stalk (f.base ((f.fiberι s).base q)))).map
-        (f.stalkMap ((f.fiberι s).base q)).hom := by
-  exact (KERPort.kwFF15_ker_of_affine KERPort.kwFF16_affineKer_discharge) R f s q
+        (f.stalkMap ((f.fiberι s).base q)).hom := (KERPort.kwFF15_ker_of_affine KERPort.kwFF16_affineKer_discharge) R f s q

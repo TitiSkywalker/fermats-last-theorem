@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_PlacesOverDVR
-import Mathlib.RingTheory.Algebraic.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_PlacesOverDVR
+public import Mathlib.RingTheory.Algebraic.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_ord_eq_zero_of_isAlgebraic
 
 noncomputable section

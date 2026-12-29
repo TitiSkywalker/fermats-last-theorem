@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_Repartitions
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_Repartitions
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ell_le_ell_sub_single_add_deg
 
 set_option autoImplicit false
@@ -110,7 +116,7 @@ theorem ell_le_ell_sub_single_add_deg_port [IsCurveOver K F] (D : Divisor K F) (
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible P.toValuationSubring
   set t : F := (π : F) with ht
   have ht0 : t ≠ 0 := by
-    simpa [ht, ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    simpa [ht, ne_eq] using hπ.ne_zero
   have ht1 : P.ord t = 1 := P.ord_coe_irreducible hπ
   have htn0 : t ^ (D P) ≠ 0 := zpow_ne_zero _ ht0
 

@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+module
+public import Definitions.Def_NumberField_AdelicLevel
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

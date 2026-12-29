@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
-import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import Theorems.Thm_EisensteinWeightOne_e1Chi3IsModular
+public import Theorems.Thm_ModularCurve_exists_ratCast_qExpansion_comp_smul_of_mem_Gamma0
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ratCast_qExpansion_slash_of_mem_Gamma0
 
 set_option autoImplicit false
@@ -72,7 +77,7 @@ section Level
 variable {M : ℕ} {k : ℤ}
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
+  simp [ModularGroup.T]
 
 theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
@@ -327,7 +332,7 @@ theorem exists_weights (hk : Even k) : ∃ (m a b : ℕ), k + (a * 4 + b * 6 : �
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 3 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 0, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
   ·
     set q : ℤ := j / 2 with hq
@@ -335,7 +340,7 @@ theorem exists_weights (hk : Even k) : ∃ (m a b : ℕ), k + (a * 4 + b * 6 : �
     have h0 : 0 ≤ 3 * (j.natAbs : ℤ) + 1 - q := by omega
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le h0
     refine ⟨j.natAbs + 1, a, 1, ?_⟩
-    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one, ← ha]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_one, ← ha]
     omega
 
 theorem isRat_slash_of_even (hk : Even k) (f : ModularForm Γ₁(M) k) (hf : IsRat (qExpansion 1 f))

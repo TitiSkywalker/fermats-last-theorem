@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_contDiff_iteratedDeriv_slice_and_norm_iteratedFDeriv_le_norm_iteratedFDeriv_add
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem solution
       iteratedFDeriv_comp_add_right]
     show (iteratedFDeriv ℝ j Φ (inl x + ((0 : ℝ), y'))) (fun _ => inl 1) = ev (iteratedFDeriv ℝ j Φ (x, y'))
     rw [ContinuousMultilinearMap.apply_apply]
-    congr 2 <;> (try funext i) <;> simp [m₀, inl]
+    congr 2 <;> (try funext i) <;> simp [inl]
   have hA : ContDiff ℝ (⊤ : ℕ∞) (fun y' : Fin n → ℝ => ((x, y') : ℝ × (Fin n → ℝ))) :=
     contDiff_const.prodMk contDiff_id
   refine ⟨?_, ?_⟩

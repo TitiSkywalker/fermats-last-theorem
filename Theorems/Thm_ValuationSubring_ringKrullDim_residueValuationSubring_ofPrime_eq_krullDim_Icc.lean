@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ValuationSubring_ResidueValuationSubring
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_ringKrullDim_residueValuationSubring_ofPrime_eq_krullDim_Icc
+module
+public import Mathlib
+public import Definitions.Def_ValuationSubring_ResidueValuationSubring
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_ringKrullDim_residueValuationSubring_ofPrime_eq_krullDim_Icc
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.ringKrullDim_residueValuationSubring_ofPrime_eq_krullDim_Icc
     {L : Type*} [Field L] (A : ValuationSubring L) (Q P : Ideal A) [Q.IsPrime] [P.IsPrime]

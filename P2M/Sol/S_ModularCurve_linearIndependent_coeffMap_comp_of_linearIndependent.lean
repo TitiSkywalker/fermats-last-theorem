@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_linearIndependent_coeffMap_comp_of_linearIndependent
 
 set_option autoImplicit false
@@ -32,9 +38,9 @@ theorem solution
 
     have hj := congrArg (fun x : k => B.repr x j) hm
     simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finsupp.coe_smul, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at hj
+      map_zero, Finsupp.coe_zero, Pi.zero_apply] at hj
     rw [HahnSeries.coeff_sum, HahnSeries.coeff_zero]
-    simp only [HahnSeries.coeff_smul, smul_eq_mul]
+    simp only [HahnSeries.coeff_smul]
     rw [← hj]
     refine Finset.sum_congr rfl fun i _ => ?_
     ring

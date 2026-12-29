@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_eta_modular_S_smul
 
 set_option autoImplicit false
@@ -63,17 +69,17 @@ lemma sqrt_I_inv_mul_sqrt (z : ℍ) : (Complex.sqrt I)⁻¹ * Complex.sqrt (z : 
       have h1 : (z : ℂ).re < ‖(z : ℂ)‖ := by
         refine lt_of_le_of_ne (re_le_norm _) fun h => ?_
         have h0 : (z : ℂ).im = 0 := ((Complex.re_eq_norm).1 h).2.symm
-        exact z.2.ne' (by simpa using h0)
+        exact z.2.ne' (h0)
       linarith
     have : ((1 - I) * Complex.sqrt (z : ℂ)).re
         = √((‖(z : ℂ)‖ + (z : ℂ).re) / 2) + √((‖(z : ℂ)‖ - (z : ℂ).re) / 2) := by
-      rw [hz]; simp [mul_re, sub_re, sub_im]
+      rw [hz]; simp [mul_re, sub_im]
     rw [this]
     exact mul_pos (Real.sqrt_pos_of_pos (by norm_num)) (by linarith)
   · exact sqrt_re_pos (by rw [neg_I_mul_re]; exact z.2)
 
 lemma coe_S_smul (z : ℍ) : ((ModularGroup.S • z : ℍ) : ℂ) = -(z : ℂ)⁻¹ := by
-  rw [modular_S_smul]; simp [inv_neg]
+  rw [modular_S_smul]; simp
 
 lemma eta_S_smul (z : ℍ) : η (((ModularGroup.S • z : ℍ) : ℂ)) = Complex.sqrt (-I * z) * η z := by
   have he : η (-(z : ℂ)⁻¹) = (Complex.sqrt I)⁻¹ * (Complex.sqrt z * η z) := by

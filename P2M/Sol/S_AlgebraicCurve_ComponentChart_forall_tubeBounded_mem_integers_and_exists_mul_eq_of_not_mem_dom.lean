@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableChartsComap
-import Definitions.Def_AlgebraicCurve_AffinoidCentre
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_exists_mem_riemannRochSpace_smul_single_ord_pos_and_ord_eq_zero
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_mul
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableChartsComap
+public import Definitions.Def_AlgebraicCurve_AffinoidCentre
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_exists_mem_riemannRochSpace_smul_single_ord_pos_and_ord_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_ComponentChart_forall_tubeBounded_mem_integers_and_exists_mul_eq_of_not_mem_dom
 attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue
 attribute [-instance] AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion
@@ -119,7 +122,7 @@ theorem solution {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Fie
     intro hfin
     apply hfib
     have : {Q : Place (ResidueField A) Fbar | ∃ P ∈ C.dom, C.placeMap P = Q} = C.placeMap '' C.dom := by
-      ext Q; simp [Set.mem_image]
+      ext Q; simp
     rw [this]
     exact hfin.image _
 
@@ -155,7 +158,7 @@ theorem solution {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Fie
       change a = ⟨c, hcA⟩ at hau
       rw [hau] at hab
       have hinv : c⁻¹ ∈ A := by
-        have h1 : c * (b : L) = 1 := by simpa using congrArg Subtype.val hab
+        have h1 : c * (b : L) = 1 := congrArg Subtype.val hab
         rw [inv_eq_of_mul_eq_one_right h1]; exact b.2
       have : f = c⁻¹ • (c • f) := by rw [smul_smul, inv_mul_cancel₀ hc0, one_smul]
       rw [this, Algebra.smul_def]
@@ -178,7 +181,7 @@ theorem solution {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Fie
           AlgebraicCurve.Place.evalAt_algebraMap]
       have hmax : (⟨P.evalAt g, h⟩ : ↥A) ∈ maximalIdeal ↥A := by
         have : (⟨P.evalAt g, h⟩ : ↥A) = ⟨c, hcA⟩ * ⟨P.evalAt f, (hf P hP).2⟩ :=
-          Subtype.ext (by simpa using hval)
+          Subtype.ext (hval)
         rw [this]
         exact Ideal.mul_mem_right _ _ hcmax
       have hres0 : residue ↥(C.placeMap P).toValuationSubring ⟨C.residue ⟨g, hc⟩, hm⟩ = 0 := by
@@ -223,7 +226,7 @@ theorem solution {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Fie
         intro v hv
         rcases (mem_riemannRochSpace_iff.mp hmem) v with h0 | hle
         · exact absurd h0 hgP0
-        · simpa [Finsupp.smul_apply, Finsupp.single_apply, hv.symm, Ne.symm hv] using hle
+        · simpa [Finsupp.smul_apply, Finsupp.single_apply, Ne.symm hv] using hle
       · exact ⟨1, one_ne_zero, fun v _ => by simp, fun h => absurd h hP⟩
     choose G hG0 hGreg hGpos using hG
 

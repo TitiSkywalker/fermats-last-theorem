@@ -1,19 +1,20 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
-import Definitions.Def_GroupCohomology_ContinuousH2Inflation
-import Definitions.Def_NumberField_SUnitsMax
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
-import Definitions.Def_NumberField_SIdeleModule
-import Definitions.Def_NumberField_ArchimedeanIdeleModule
-import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelInflation
+public import Definitions.Def_NumberField_SUnitsMax
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_ExtCitation_LocalLevel_FundamentalClass
+public import Definitions.Def_NumberField_SIdeleModule
+public import Theorems.Thm_NumberField_LevelArith_levelGal_surjective_and_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_eq_one_of_mem_infPlaceDecomp_of_isPGroup
 
 set_option autoImplicit false
@@ -47,11 +48,11 @@ theorem solution
       have hreal : ComplexEmbedding.IsReal w.embedding := InfinitePlace.isReal_iff.1 hvR
       have hconj : ComplexEmbedding.conjugate w.embedding = w.embedding := ComplexEmbedding.isReal_iff.1 hreal
       have h2 : starRingEnd ℂ (w.embedding iL) = w.embedding iL := by
-        simpa [ComplexEmbedding.conjugate_coe_eq] using RingHom.congr_fun hconj iL
+        simpa using RingHom.congr_fun hconj iL
       have h1 : (w.embedding iL) ^ 2 = -1 := by rw [← map_pow, hi2, map_neg, map_one]
       have hre : ((w.embedding iL).re : ℂ) = w.embedding iL := Complex.conj_eq_iff_re.1 h2
       rw [← hre, ← Complex.ofReal_pow, ← Complex.ofReal_one, ← Complex.ofReal_neg, Complex.ofReal_inj] at h1
-      nlinarith [sq_nonneg (w.embedding iL).re]
+      linarith [sq_nonneg (w.embedding iL).re]
     ·
       obtain ⟨hsurj, hker⟩ := NumberField.LevelArith.levelGal_surjective_and_ker L F hLF
       have hP : IsPGroup p (LevelGal L F hLF) :=

@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.PowerSeries.Basic
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
+module
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinWeightOne_coeff_e1Chi3
 
 open EisensteinWeightOne

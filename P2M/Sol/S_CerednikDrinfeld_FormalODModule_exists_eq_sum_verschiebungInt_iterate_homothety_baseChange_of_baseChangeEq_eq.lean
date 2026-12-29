@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_map_and_eq_span_image
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_existsUnique_eq_sum_verschiebung_iterate_homothety_add_of_mem_gradedPiece
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_map_and_eq_span_image
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_eq_sum_verschiebungInt_iterate_homothety_baseChange_of_baseChangeEq_eq
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply
 
@@ -68,13 +73,13 @@ theorem triv_expansion {B : Type u} [CommRing B] [CharP B q] {X : FormalODModule
   rw [iterate_map_zero, add_zero, Fin.sum_univ_succ]
   have hi : (⟨((i : ℕ) + ((0 : Fin (n + 1)) : ℕ)) % 2, Nat.mod_lt _ two_pos⟩ : Fin 2) = i := by
     ext
-    simp only [Fin.val_zero, add_zero]
+    simp only [add_zero]
     exact Nat.mod_eq_of_lt i.isLt
   rw [hi]
   simp only [Fin.val_zero, if_true, Function.iterate_zero, id_eq, homothety_one]
   rw [Finset.sum_eq_zero, add_zero]
   intro m _
-  rw [if_neg (by simp [Fin.val_succ]), homothety_zero_left, iterate_map_zero]
+  rw [if_neg (by simp), homothety_zero_left, iterate_map_zero]
 
 end P2mOSW2
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalODModule_exists_eq_sum_verschiebungInt_iterate_homothety_baseChange_of_baseChangeEq_eq.P2mOSW2"

@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_existsUnique_section_and_ker_eq_span_of_formallySmooth_of_formallyUnramified
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible
-import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_existsUnique_section_and_ker_eq_span_of_formallySmooth_of_formallyUnramified
+public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_map_of_leftInverse_of_irreducible
+public import Theorems.Thm_IsRegularLocalRing_isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_isRegularLocalRing_of_formallySmooth_of_formallyUnramified_polynomial_of_henselianLocalRing
 
 set_option autoImplicit false
@@ -107,7 +112,7 @@ theorem solution
   have hirr : Irreducible ϖ := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mpr hϖ
   obtain ⟨hregQ, hsfQ, hdimQ⟩ :=
     IsRegularLocalRing.quotient_span_singleton_map_of_leftInverse_of_irreducible
-      (R := S) (A := A) (φ.comp Polynomial.C) χ hχsurj (RingHom.ext (fun a => by simpa using hχC a)) hirr
+      (R := S) (A := A) (φ.comp Polynomial.C) χ hχsurj (RingHom.ext (fun a => hχC a)) hirr
   haveI := hregQ
   have hdimQ1 : ringKrullDim (S ⧸ Ideal.span {(φ.comp Polynomial.C) ϖ}) ≤ 1 := by
     rw [← hregQ.spanFinrank_maximalIdeal]
@@ -116,6 +121,6 @@ theorem solution
   obtain ⟨hdomQ, -⟩ := IsRegularLocalRing.isDomain_and_isIntegrallyClosed_of_ringKrullDim_le_one _ hdimQ1
   have hprimeI : (Ideal.span {φ (Polynomial.C ϖ)}).IsPrime := by
     have : (Ideal.span {(φ.comp Polynomial.C) ϖ}).IsPrime := (Ideal.Quotient.isDomain_iff_prime _).mp hdomQ
-    simpa using this
+    exact this
   have hprime : Prime (φ (Polynomial.C ϖ)) := (Ideal.span_singleton_prime hCϖ0).mp hprimeI
   exact ⟨hreg, hdimle, hm2, hprime⟩

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Complex_differentiableOn_integral_of_continuousOn_of_forall_differentiableOn
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
   have hOopen : IsOpen O := isOpen_nonzero F hF
   have hOS : O ⊆ S := by
     intro a ha
-    simp only [hO, mem_iUnion, mem_setOf_eq] at ha
+    simp only [hO, mem_iUnion] at ha
     obtain ⟨z, hz, hne⟩ := ha
     by_contra h
     exact hne (hFS z hz a h)

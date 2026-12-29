@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_isHomogeneousVBasis_map_of_baseChange
 
 set_option autoImplicit false
@@ -21,28 +27,28 @@ theorem fin2_add_two (i : Fin 2) : i + 1 + 1 = i := by
 
 theorem sum_two (i : Fin 2) (t : Fin 2 → E.M) : (∑ k : Fin 2, t k) = t i + t (i + 1) := by
   fin_cases i
-  · simp [Fin.sum_univ_two]
-  · simp [Fin.sum_univ_two, add_comm]
+  · simp
+  · simp [add_comm]
 
 theorem sum_single (i : Fin 2) (a : R) (δ : Fin 2 → E.M) :
     (∑ k : Fin 2, WittVector.teichmuller p ((Pi.single i a : Fin 2 → R) k) • δ k) =
       WittVector.teichmuller p a • δ i := by
-  fin_cases i <;> simp [Fin.sum_univ_two]
+  fin_cases i <;> simp
 
 theorem mem_other_eq_zero (i : Fin 2) {x : E.M} (h1 : x ∈ E.piece i) (h2 : x ∈ E.piece (i + 1)) :
     x = 0 := by
   have d := Submodule.disjoint_def.1 E.isCompl_piece.disjoint
   fin_cases i
   · exact d x h1 h2
-  · exact d x (by simpa using h2) h1
+  · exact d x (h2) h1
 
 theorem exists_piece_decomp (i : Fin 2) (y : E.M) :
     ∃ u u' : E.M, u ∈ E.piece i ∧ u' ∈ E.piece (i + 1) ∧ u + u' = y := by
   have c := Submodule.codisjoint_iff_exists_add_eq.1 E.isCompl_piece.codisjoint y
   fin_cases i
-  · simpa using c
+  · exact c
   · obtain ⟨u, u', hu, hu', e⟩ := c
-    exact ⟨u', u, hu', by simpa using hu, by rw [add_comm]; exact e⟩
+    exact ⟨u', u, hu', hu, by rw [add_comm]; exact e⟩
 
 theorem diag (γ δ : Fin 2 → E.M) (hγ : ∀ i, γ i ∈ E.piece i) (hδ : E.IsHomogeneousVBasis δ)
     (i : Fin 2) :

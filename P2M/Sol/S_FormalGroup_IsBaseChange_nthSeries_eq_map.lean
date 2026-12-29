@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_IsBaseChange_nthSeries_eq_map
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem solution
     (h : F.IsBaseChange f G) (n : ℕ) :
     G.nthSeries n = PowerSeries.map f (F.nthSeries n) := by
   induction n with
-  | zero => simp [FormalGroup.nthSeries_zero]
+  | zero => simp
   | succ n ih =>
     rw [FormalGroup.nthSeries_succ, FormalGroup.nthSeries_succ, ih]
     unfold FormalGroup.IsBaseChange at h

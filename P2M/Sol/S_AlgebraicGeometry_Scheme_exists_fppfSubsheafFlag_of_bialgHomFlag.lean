@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_FppfSiteCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_fppfSubsheafFlag_of_bialgHomFlag
 
 namespace FppfSubsheafFlagSol
@@ -113,8 +119,7 @@ theorem sections_ext_of_mem_fppfTopology {X : Scheme.{u}} {R : Sieve X}
     (hR : R ∈ Scheme.fppfTopology X) {x y : Γ(X, ⊤)}
     (h : ∀ ⦃Y : Scheme.{u}⦄ (g : Y ⟶ X), R g → Scheme.Γ.map g.op x = Scheme.Γ.map g.op y) :
     x = y :=
-  (presieve_isSheaf_fppf_gammaForget.{u} R hR).isSeparatedFor.ext fun Y g hg => by
-    exact h g hg
+  (presieve_isSheaf_fppf_gammaForget.{u} R hR).isSeparatedFor.ext fun Y g hg => h g hg
 
 theorem sections_ext_of_mem_smallFppfTopology {S : Scheme.{u}} {U : S.Fppf} {R : Sieve U}
     (hR : R ∈ smallFppfTopology S U) {x y : Γ(U.left, ⊤)}
@@ -129,7 +134,7 @@ theorem sections_ext_of_mem_smallFppfTopology {S : Scheme.{u}} {U : S.Fppf} {R :
   have e : ∀ z, Scheme.Γ.map g.op z =
       Scheme.Γ.map k.left.op (Scheme.Γ.map ((Fppf.forget S).map f).left.op z) := fun z => by
     have hg' := congrArg (fun t => Scheme.Γ.map (CommaMorphism.left t).op z) hfac
-    simp only [Over.homMk_left, Over.comp_left, Over.mk_left, op_comp, Functor.map_comp] at hg'
+    simp only [Over.homMk_left, Over.mk_left, op_comp, Functor.map_comp] at hg'
     exact hg'
   rw [e, e]
   exact congrArg (Scheme.Γ.map k.left.op) (h f hf)

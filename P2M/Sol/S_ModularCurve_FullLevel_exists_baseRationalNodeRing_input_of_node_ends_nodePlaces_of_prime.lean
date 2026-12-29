@@ -1,16 +1,18 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ModularCurve_FullLevel_exists_place_mem_toValuationSubring_and_evalAt_mem_maximalIdeal_of_ringEquiv_uvCrossingModel
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_exists_place_mem_toValuationSubring_and_evalAt_mem_maximalIdeal_of_ringEquiv_uvCrossingModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_exists_baseRationalNodeRing_input_of_node_ends_nodePlaces_of_prime
 attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal instTopologicallyFGOfFiniteType AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord
@@ -202,7 +204,7 @@ theorem solution
         exact h1 ⟨f, hfF⟩ hfO
       · obtain ⟨hfF, hfO⟩ := (h𝒩₀ (f : ↥(fieldBar q M'))).1 f.2
         have hnu : ¬ IsUnit (⟨⟨(f : ↥(fieldBar q M')), hfF⟩, hfO⟩ : ↥O) := by
-          rw [← hnu_iff _ hfF hfO f.2]; simpa using hf
+          rw [← hnu_iff _ hfF hfO f.2]; exact hf
         exact h2 ⟨(f : ↥(fieldBar q M')), hfF⟩ hfO hnu
     · rintro ⟨h1, h2⟩
       refine ⟨fun f hfO => h1 _ (hmem𝒩₀ ⟨f, hfO⟩), fun f hfO hnu => ?_⟩
@@ -321,7 +323,7 @@ theorem solution
     have hm : Rx.residue ⟨f, h₁⟩ ∈ bx.toValuationSubring := hORxc ⟨f, hfF⟩ hfO h₁
     refine ⟨ord_nonneg_of_mem bx hm, fun hnu hne => ?_⟩
     have hnuO : ¬ IsUnit (⟨⟨(f : ↥(fieldBar q M')), hfF⟩, hfO⟩ : ↥O) := by
-      rw [← hnu_iff _ hfF hfO f.2]; simpa using hnu
+      rw [← hnu_iff _ hfF hfO f.2]; exact hnu
     obtain ⟨hm', hmax⟩ := hORxm ⟨f, hfF⟩ hfO h₁ hnuO
     exact ord_pos_of_mem_maximalIdeal bx hm' hne hmax
   have hregR : ∀ (f : ↥𝒩₀) (h₂ : (f : ↥(fieldBar q M')) ∈ R.integers), 0 ≤ nd.ord (R.residue ⟨f, h₂⟩) ∧
@@ -331,7 +333,7 @@ theorem solution
     have hm : R.residue ⟨f, h₂⟩ ∈ nd.toValuationSubring := hORc ⟨f, hfF⟩ hfO h₂
     refine ⟨ord_nonneg_of_mem nd hm, fun hnu hne => ?_⟩
     have hnuO : ¬ IsUnit (⟨⟨(f : ↥(fieldBar q M')), hfF⟩, hfO⟩ : ↥O) := by
-      rw [← hnu_iff _ hfF hfO f.2]; simpa using hnu
+      rw [← hnu_iff _ hfF hfO f.2]; exact hnu
     obtain ⟨hm', hmax⟩ := hORm ⟨f, hfF⟩ hfO h₂ hnuO
     exact ord_pos_of_mem_maximalIdeal nd hm' hne hmax
 

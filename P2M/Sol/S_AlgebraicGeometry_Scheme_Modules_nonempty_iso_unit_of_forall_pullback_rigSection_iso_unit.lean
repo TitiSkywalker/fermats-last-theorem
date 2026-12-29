@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_exists_isFrameOn_of_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_of_iSup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_iso_unit_of_forall_pullback_rigSection_iso_unit
 set_option autoImplicit false
 
@@ -77,7 +82,7 @@ theorem isOpenImmersion_of_rationalPoint
     rw [Subsingleton.elim p (IsLocalRing.closedPoint k)]
   have hpre : ζ.1 ⁻¹ᵁ W = ⊤ := by
     ext p
-    simp only [TopologicalSpace.Opens.map_coe, Set.mem_preimage, TopologicalSpace.Opens.coe_top, Set.mem_univ,
+    simp only [Set.mem_preimage, TopologicalSpace.Opens.coe_top, Set.mem_univ,
       iff_true]
     exact hfw p
 
@@ -126,7 +131,7 @@ theorem solution
   let V : ↥Z → (pullback z t).Opens := fun w => Scheme.Hom.opensRange (np w)
   have hVmem : ∀ w p, p ∈ V w ↔ (pullback.fst z t).base p = w := fun w p => by
     show p ∈ Set.range (np w).base ↔ _
-    simp only [np]
+    simp only
     rw [Scheme.Pullback.range_fst, Set.mem_preimage, hrange, hjw, Set.mem_singleton_iff]
   have hVcov : ⨆ w, V w = ⊤ := by
     rw [eq_top_iff]

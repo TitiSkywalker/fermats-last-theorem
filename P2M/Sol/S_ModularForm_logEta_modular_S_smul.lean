@@ -1,15 +1,20 @@
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.RCLike.Sqrt
-import Theorems.Thm_ModularForm_eta_modular_S_smul
-import Theorems.Thm_ModularForm_exp_logEta
-import Theorems.Thm_ModularForm_continuous_logEta
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.RCLike.Sqrt
+public import Theorems.Thm_ModularForm_eta_modular_S_smul
+public import Theorems.Thm_ModularForm_exp_logEta
+public import Theorems.Thm_ModularForm_continuous_logEta
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_logEta_modular_S_smul
 
 set_option autoImplicit false

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex_of_le_inf
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Subgroup_sum_fibre_doubleCoset_relIndex_inf_map_conj_eq_relIndex_of_le_inf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

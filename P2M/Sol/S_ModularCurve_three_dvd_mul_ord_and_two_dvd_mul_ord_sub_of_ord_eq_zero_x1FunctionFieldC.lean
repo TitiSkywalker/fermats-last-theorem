@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_three_dvd_mul_ord_and_two_dvd_mul_ord_sub_of_ord_eq_zero_x1FunctionFieldC
 
 set_option autoImplicit false
@@ -65,12 +68,12 @@ theorem eisenstein4_cube_sub_eisenstein6_sq :
 theorem intSeriesC_pow (K : Type) [Field K] (q : PowerSeries ℤ) (n : ℕ) :
     intSeriesC K (q ^ n) = intSeriesC K q ^ n := by
   induction n with
-  | zero => simp [intSeriesC]
+  | zero => simp
   | succ n ih => rw [pow_succ, intSeriesC_mul, ih, pow_succ]
 
 theorem intSeriesC_sub (K : Type) [Field K] (q r : PowerSeries ℤ) :
     intSeriesC K (q - r) = intSeriesC K q - intSeriesC K r := by
-  simp [intSeriesC, map_sub]
+  simp [intSeriesC]
 
 theorem intSeriesC_X (K : Type) [Field K] : intSeriesC K PowerSeries.X = HahnSeries.single 1 1 := by
   rw [intSeriesC, PowerSeries.map_X, HahnSeries.ofPowerSeries_X]
@@ -116,12 +119,12 @@ theorem solution
   classical
   have hΓ : ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒮ℒ := Subgroup.map_le_range _ _
   have hT : ModularGroup.T ∈ Gamma1 M := by
-    rw [Gamma1_mem]; simp [ModularGroup.T]
+    rw [Gamma1_mem]; simp
   have h1per : (1 : ℝ) ∈ ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
     rw [Subgroup.mem_strictPeriods_iff]
     refine ⟨ModularGroup.T, hT, ?_⟩
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+    fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
   have hIpow : ∀ {w : ℤ} (f : ModularForm ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) w)
       (pf : PowerSeries ℤ), IsIntegralQExp f pf → ∀ n : ℕ, IsIntegralQExp (f.pow n) (pf ^ n) := by

@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_of_forall_exists_forall_sum_char_mul_eq_zero
-import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_mul_unipotent_eq
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_of_forall_exists_forall_sum_char_mul_eq_zero
+public import Theorems.Thm_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_mul_unipotent_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalFunctionSpace_eq_zero_of_forall_diagonal_mul_mem_span_sub
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ private noncomputable def diagGL2 (a : F) (ha : a ≠ 0) : G where
 private theorem inv_diagGL2_mul_unipotent_mul_diagGL2 (a : F) (ha : a ≠ 0) (x : F) :
     (diagGL2 p a ha)⁻¹ * unipotentGL2 x * diagGL2 p a ha = unipotentGL2 (a⁻¹ * x) := by
   apply Units.ext
-  simp only [Units.val_mul, diagGL2_inv_coe, unipotentGL2_coe, diagGL2_coe]
+  simp only [Units.val_mul, diagGL2_inv_coe, unipotentGL2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, ha]
 
@@ -148,13 +153,13 @@ private theorem exists_psiV_eq_one :
       NumberField.StandardAddChar.psiV p x = 1 := by
   refine ⟨1, fun x hx => NumberField.StandardAddChar.psiV_eq_one_of_mem_integers p ?_⟩
   rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-  simpa using hx.le
+  exact hx.le
 
 private theorem continuous_unipotentGL2 : Continuous (fun x : F => (unipotentGL2 x : G)) := by
   rw [Units.continuous_iff]
   constructor
   · refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
+    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
   · refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp [unipotentGL2] <;> fun_prop
 
@@ -173,7 +178,7 @@ private theorem exists_unipotent_mem_of_isOpen (K : Subgroup G) (hK : IsOpen (K 
   apply hγ
   show Valued.v.restrict z < γ.val
   rw [Valuation.restrict_lt_iff_lt_embedding]
-  simpa using hz
+  exact hz
 
 private theorem smooth_zero : RightSmooth p (0 : G → ℂ) :=
   ⟨⊤, by simp, fun _ _ => by ext g; rfl⟩
@@ -223,7 +228,7 @@ private theorem RightSmooth.rightTranslate {φ : G → ℂ} (h : RightSmooth p �
     exact hK.preimage hcont
   · have hmem : c⁻¹ * k * c ∈ K := by
       have := Subgroup.mem_comap.mp hk
-      simpa [MulAut.conj_apply] using this
+      simpa using this
     funext g'
     show φ (g' * k * c) = φ (g' * c)
     have hfix := congrFun (hf _ hmem) (g' * c)
@@ -287,7 +292,7 @@ private theorem windowSumsVanish_of_mem_span {S : Submodule ℂ (G → ℂ)} (hs
         (((fun g => U (g * unipotentGL2 y)) - NumberField.StandardAddChar.psiV p y • U) (h * unipotentGL2 t))
         = NumberField.StandardAddChar.psiV p y * (Φ (t + y) - Φ t) := by
       intro t
-      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, hΦ, mul_assoc, unipotentGL2_add]
+      simp only [Pi.sub_apply, Pi.smul_apply, hΦ, mul_assoc, unipotentGL2_add]
       have h2 : NumberField.StandardAddChar.psiV p (-t)
           = NumberField.StandardAddChar.psiV p y * NumberField.StandardAddChar.psiV p (-(t + y)) := by
         rw [← AddChar.map_add_eq_mul]; congr 1; ring
@@ -364,7 +369,7 @@ theorem solution
       intro x
       rw [mul_assoc, mul_assoc, ← mul_assoc (diagGL2 p a ha)⁻¹, inv_diagGL2_mul_unipotent_mul_diagGL2]
     have hws := windowSumsVanish_of_mem_span p hsm' hFa (g * (diagGL2 p a ha)⁻¹)
-    simp only [WindowSumsVanish, hφ] at hws
+    simp only [hφ] at hws
     obtain ⟨β₀', hβ₀'⟩ := hws
     set ua : (WithZero (Multiplicative ℤ))ˣ := Units.mk0 (Valued.v a) ((Valuation.ne_zero_iff _).mpr ha) with hua
     refine ⟨ua⁻¹ * β₀', fun β hβ => ?_⟩

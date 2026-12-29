@@ -1,28 +1,34 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.Analytic.ChangeOrigin
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.Inversion
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Analysis.Fourier.FourierTransformDeriv
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.Normed.Operator.Prod
-import P2M.Util
+module
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.Analytic.ChangeOrigin
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+public import Mathlib.Analysis.Fourier.Inversion
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_exists_linear_contDiff_hasCompactSupport_apply_sq_eq_of_even_of_odd
 
 set_option autoImplicit false
@@ -333,7 +339,7 @@ private theorem whit_bounded_on_Ici_one (j : ℕ) :
       rw [e1]
       have hjT1 := mul_le_mul_of_nonneg_left hT2 hj0
       have hjT2 := mul_le_mul_of_nonneg_left hT1 hj0
-      exact abs_le.2 ⟨by nlinarith, by nlinarith⟩
+      exact abs_le.2 ⟨by linarith, by linarith⟩
     rw [abs_mul, abs_of_pos hw0] at hprod
     calc |iteratedDeriv (j + 1) (deriv whitS) w|
         ≤ w * |iteratedDeriv (j + 1) (deriv whitS) w| := le_mul_of_one_le_left (abs_nonneg _) hw
@@ -419,7 +425,7 @@ private theorem whit_product_iteratedDeriv_bounded (F : ℝ → ℝ) (hF : ContD
     intro m w hw
     rw [iteratedDeriv_comp_const_mul (whit_contDiff_nat hF m), abs_mul, abs_of_nonneg (by positivity)]
     have h4 : -(8 * Real.pi ^ 2) ≤ 4 * Real.pi ^ 2 * w := by
-      nlinarith [mul_nonneg (by positivity : (0 : ℝ) ≤ 4 * Real.pi ^ 2) (by linarith : (0 : ℝ) ≤ w + 2)]
+      linarith [mul_nonneg (by positivity : (0 : ℝ) ≤ 4 * Real.pi ^ 2) (by linarith : (0 : ℝ) ≤ w + 2)]
     exact mul_le_mul_of_nonneg_left (hMF m _ h4) (by positivity)
   refine ⟨∑ i ∈ Finset.range (j + 1), (j.choose i : ℝ) * Bχ i * ((4 * Real.pi ^ 2) ^ (j - i) * MF (j - i)),
     fun w => ?_⟩
@@ -497,7 +503,7 @@ private theorem whit_inversion {f : ℝ → ℂ} (hf : ContDiff ℝ (⊤ : ℕ�
   rw [Real.fourierInv_eq_fourier_neg, Real.fourier_real_eq_integral_exp_smul] at h
   rw [← h]
   refine integral_congr_ae (Filter.Eventually.of_forall fun τ => ?_)
-  simp only [smul_eq_mul]
+  simp only
   congr 2
   push_cast
   ring
@@ -1008,7 +1014,7 @@ private theorem one_add_abs_pow_le (τ y : ℝ) (N : ℕ) : (1 + |τ ^ 2 * y|) ^
   calc (1 + |τ ^ 2 * y|) ^ N = (1 + τ ^ 2 * |y|) ^ N := by rw [abs_mul, abs_of_nonneg (sq_nonneg τ)]
     _ ≤ ((1 + |y|) * (1 + τ ^ 2)) ^ N :=
         pow_le_pow_left₀ (by positivity)
-          (by nlinarith [sq_nonneg τ, abs_nonneg y, mul_nonneg (sq_nonneg τ) (abs_nonneg y)]) N
+          (by linarith [sq_nonneg τ, abs_nonneg y, mul_nonneg (sq_nonneg τ) (abs_nonneg y)]) N
     _ = (1 + |y|) ^ N * (1 + τ ^ 2) ^ N := mul_pow _ _ _
 
 private theorem kernel_est {k : ℝ → ℝ} {B : ℝ} {N : ℕ} (hB : 0 ≤ B) (hk : ∀ w, |k w| ≤ B * (1 + |w|) ^ N) {Y y : ℝ}
@@ -1182,7 +1188,7 @@ private theorem
           mul_le_mul hc (hC₁ z.2 τ) (norm_nonneg _) (by positivity)
       _ ≤ ((1 + τ ^ 2) * (B₁ * (1 + Y) ^ N₁ * (1 + τ ^ 2) ^ N₁)) * (C₁ * ((1 + τ ^ 2) ^ (N₁ + 2))⁻¹) := by
           refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-          exact mul_le_mul (by nlinarith [sq_nonneg τ]) (kernel_est hB₁ hk₁ hz1 τ) (abs_nonneg _) (by positivity)
+          exact mul_le_mul (by linarith [sq_nonneg τ]) (kernel_est hB₁ hk₁ hz1 τ) (abs_nonneg _) (by positivity)
       _ = B₁ * (1 + Y) ^ N₁ * C₁ * (1 + τ ^ 2)⁻¹ := by
           rw [pow_succ, pow_succ]
           field_simp
@@ -1213,8 +1219,7 @@ private theorem
     intro τ
     rw [hL₁v, cK]
     refine ContinuousLinearMap.ext fun w => ?_
-    simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_fst',
-      smul_smul, smul_eq_mul]
+    simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, smul_smul, smul_eq_mul]
     rw [mul_comm]
   have eqB : ∫ τ, (τ ^ 2 * _root_.deriv k (τ ^ 2 * z.1)) • 𝓕 (fun x => G (x, z.2)) τ =
       Phi (_root_.deriv k) (G₂ G) z := by

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_isOfFinOrder_units_residueField_of_liesOverPrime
 set_option autoImplicit false
 
@@ -13,7 +19,7 @@ def wt (g : ℤ[X]) : ℕ := g.support.sum fun i => (g.coeff i).natAbs
 lemma wt_C_mul_lt {p : ℕ} (hp : 1 < p) {g : ℤ[X]} (hg : g ≠ 0) : wt g < wt (C (p : ℤ) * g) := by
   have hsupp : (C (p : ℤ) * g).support = g.support := by
     ext i
-    simp only [mem_support_iff, coeff_C_mul, ne_eq, mul_eq_zero, Int.natCast_eq_zero, not_or]
+    simp only [mem_support_iff, coeff_C_mul, ne_eq, mul_eq_zero, not_or]
     constructor
     · rintro ⟨-, h⟩; exact h
     · intro h; exact ⟨by omega, h⟩

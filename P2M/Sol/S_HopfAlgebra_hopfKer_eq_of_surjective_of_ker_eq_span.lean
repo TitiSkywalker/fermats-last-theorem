@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_subalgebraTensor_tensorQuotient_of_comul_mem_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_hopfKer_eq_of_surjective_of_ker_eq_span
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul
@@ -78,7 +82,7 @@ theorem solution
     have hJ : RingHom.ker (q : H →ₐ[k] B) = J := by
       rw [← hker]
       ext x
-      simp [RingHom.mem_ker]
+      simp
     have hq' : Function.Surjective (q : H →ₐ[k] B) := hq
     let e : (H ⧸ J) ≃ₐ[k] B :=
       (Ideal.quotientEquivAlgOfEq k hJ.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hq')
@@ -97,7 +101,7 @@ theorem solution
       | tmul x y =>
         rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.congr_apply,
           Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, Ideal.Quotient.mkₐ_eq_mk]
-        simp only [AlgHom.coe_id, id_eq, AlgEquiv.coe_algHom, he, BialgHom.coe_toAlgHom]
+        simp only [AlgHom.coe_id, id_eq, AlgEquiv.coe_algHom, he]
         rfl
       | add x y hx hy => simp only [map_add, hx, hy]
     rw [hcomp, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]

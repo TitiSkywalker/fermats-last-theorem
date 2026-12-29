@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ringHom_modularFunctionFieldC_x1FunctionFieldC_coe_eq_coeffMap_of_forall_exists_pow_eq
 
 set_option autoImplicit false
@@ -147,7 +151,7 @@ theorem adjoin_range_eq_top (E : IntermediateField k X) (S : Set X) (hE : E ≤ 
   refine eq_top_iff.mpr fun x _ => ?_
   have hx : (x : X) ∈ T := hET x.2
   obtain ⟨r, hr, hrx⟩ := Subalgebra.mem_map.mp (show (x : X) ∈ (Algebra.adjoin k (Set.range L)).map E.val from hx)
-  have : r = x := Subtype.ext (by simpa using hrx)
+  have : r = x := Subtype.ext (hrx)
   exact this ▸ hr
 
 theorem exists_monic_eval₂_eq_zero_of_pow_eq (p : ℕ) [Fact p.Prime]

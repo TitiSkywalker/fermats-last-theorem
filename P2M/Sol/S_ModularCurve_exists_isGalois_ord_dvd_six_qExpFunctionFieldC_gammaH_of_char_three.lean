@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_ModularCurve_exists_natural_algHom_qExpFunctionFieldC_gamma1_of_transcendental_j
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_ModularCurve_exists_natural_algHom_qExpFunctionFieldC_gamma1_of_transcendental_j
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isGalois_ord_dvd_six_qExpFunctionFieldC_gammaH_of_char_three
 attribute [-instance] ModularCurve.instIsElliptic_tateBase ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.KatzGamma0Form.instModule ModularCurve.KatzGamma0Form.instZero ModularCurve.KatzLevelPForm.instSMul ModularCurve.KatzGamma0Form.instAdd ModularCurve.KatzLevelPForm.instAddCommGroup ModularCurve.KatzGamma0Form.instNeg ModularCurve.KatzGamma0Form.instAddCommGroup ModularCurve.KatzLevelPForm.instAdd ModularCurve.KatzLevelPForm.instSub ModularCurve.KatzLevelPForm.instNeg ModularCurve.KatzGamma0Form.instSMul ModularCurve.KatzGamma0Form.instSub ModularCurve.KatzLevelPForm.instZero ModularCurve.KatzLevelPForm.instModule KatzModularForm.instAddCommGroup KatzModularForm.instSub KatzModularForm.instZero KatzModularForm.instModule KatzModularForm.instAdd KatzModularForm.instNeg KatzModularForm.instSMul WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors
 attribute [-instance] AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
@@ -65,12 +69,12 @@ variable (K : Type*) [Field K] [CharP K 3]
 
 def E₀ : WeierstrassCurve K := ⟨0, 0, 0, -1, 0⟩
 
-theorem three_eq_zero : (3 : K) = 0 := by simpa using CharP.cast_eq_zero K 3
+theorem three_eq_zero : (3 : K) = 0 := CharP.cast_eq_zero K 3
 
 theorem two_ne_zero' : (2 : K) ≠ 0 := by
   have h : ((2 : ℕ) : K) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff K 3]; decide
-  simpa using h
+  exact h
 
 theorem one_ne_neg_one : (1 : K) ≠ -1 := by
   intro h
@@ -83,8 +87,7 @@ theorem E₀_b₂ : (E₀ K).b₂ = 0 := by simp [E₀, WeierstrassCurve.b₂]
 
 theorem E₀_Δ : (E₀ K).Δ = 1 := by
   have h3 := three_eq_zero K
-  simp only [E₀, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [E₀, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (21 : K) * h3
 
 scoped instance E₀_isElliptic : (E₀ K).IsElliptic := ⟨by rw [E₀_Δ]; exact isUnit_one⟩
@@ -101,8 +104,7 @@ theorem stab_E₀ {γ : VariableChange K} (h : γ • E₀ K = E₀ K) :
   have ha₃ : (γ • E₀ K).a₃ = (E₀ K).a₃ := by rw [h]
   have ha₄ : (γ • E₀ K).a₄ = (E₀ K).a₄ := by rw [h]
   have ha₆ : (γ • E₀ K).a₆ = (E₀ K).a₆ := by rw [h]
-  simp only [variableChange_a₁, variableChange_a₃, variableChange_a₄, variableChange_a₆, E₀,
-    ← hv_def] at ha₁ ha₃ ha₄ ha₆
+  simp only [variableChange_a₁, variableChange_a₃, variableChange_a₄, variableChange_a₆, E₀] at ha₁ ha₃ ha₄ ha₆
   have hs : γ.s = 0 := by
     have h' : v * (2 * γ.s) = 0 := by linear_combination ha₁
     rcases mul_eq_zero.mp h' with h' | h'
@@ -268,7 +270,7 @@ theorem eq_one_or_eq_negOne_of_autPermHom_eq_one
     have hu' : γ.1.u = 1 := Units.ext hu
     ext <;> simp [VariableChange.one_def, hu', hr0, hs, ht]
   · right
-    have hu' : γ.1.u = -1 := Units.ext (by simpa using hu)
+    have hu' : γ.1.u = -1 := Units.ext (hu)
     ext <;> simp [negOne, hu', hr0, hs, ht]
 
 end AutHom
@@ -496,7 +498,7 @@ theorem solution
   have hEtr : Transcendental K E.j := by
     rw [hEj]
     intro halg
-    exact ht (by simpa using halg.algebraMap (A := 𝕄))
+    exact ht (halg.algebraMap (A := 𝕄))
   have hMk : (M : K⟮t⟯) ≠ 0 := by
     rw [Ne, ← map_natCast (algebraMap K K⟮t⟯) M, map_eq_zero_iff _ (algebraMap K K⟮t⟯).injective]
     exact hMK

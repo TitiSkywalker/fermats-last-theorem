@@ -1,28 +1,24 @@
-import Definitions.Def_CuspForm_AdelicLift
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_LocalNewvector_AdelicSpanCarrier
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import Theorems.Thm_CuspForm_IsAdelicLiftOf_isUnramified_mul_of_linearMap_psCarrier_ne_zero
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_CuspForm_IsNewform_exists_galoisRepAdic_not_isUnipotentOnInertiaAt_of_factorization_eq_two_of_absIrred_odd_of_ne_two
-import Theorems.Thm_GaloisRepAdic_charpoly_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_isUnipotentOnInertiaAt_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_localType_congr_of_charpoly_frobenius_eq
-import Theorems.Thm_LinearMap_charpoly_eq_iff_of_finrank_eq_two
-import Theorems.Thm_LinearMap_charpoly_of_finrank_eq_two
-import Theorems.Thm_MonoidHom_charpoly_apply_mul_mul_inv
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_ValuationSubring_exists_liesOverPrime_algebraicClosure_rat
-import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
-import Theorems.Thm_CuspForm_IsNewform_exists_charpoly_inertia_eq_and_pow_eq_one_iff_of_linearMap_psCarrier_ne_zero_of_factorization_eq_two
-import Theorems.Thm_CuspForm_IsNewform_exists_charpoly_inertia_eq_and_pow_sub_one_ne_one_of_forall_linearMap_psCarrier_eq_zero_of_factorization_eq_two_of_irreducible_odd_of_ne_two
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Definitions.Def_LocalNewvector_AdelicSpanCarrier
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import Theorems.Thm_CuspForm_IsAdelicLiftOf_isUnramified_mul_of_linearMap_psCarrier_ne_zero
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_CuspForm_IsNewform_exists_galoisRepAdic_not_isUnipotentOnInertiaAt_of_factorization_eq_two_of_absIrred_odd_of_ne_two
+public import Theorems.Thm_GaloisRepAdic_isUnipotentOnInertiaAt_baseChangeAlong
+public import Theorems.Thm_LinearMap_charpoly_eq_iff_of_finrank_eq_two
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Theorems.Thm_ValuationSubring_exists_mem_inertiaSubgroupIn_pow_eq_frobConj
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_IsNewform_psCarrier_lam_dvd_sub_one_or_no_psCarrier_lam_dvd_add_one_of_factorization_eq_two_of_residual_isUnipotent_of_irreducible_odd_of_absIrred_odd
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion TateModule.instModule TateModule.instSMul AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instIsDomainTensorProduct
 attribute [-instance] AlgebraicClosure.Rat.isGalois ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions
@@ -199,7 +195,7 @@ private theorem lt_eigenvalue_sub_one_mem_maximalIdeal
       Polynomial.map_mul, Polynomial.map_C] using e1
   have h5 := congrArg (Polynomial.eval 1) h3
   simp only [Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_one,
-    sub_self, Polynomial.eval_mul, Polynomial.eval_C] at h5
+    Polynomial.eval_mul, Polynomial.eval_C] at h5
   have hzero : (0 : IsLocalRing.ResidueField O'') = (1 - IsLocalRing.residue O'' ((a σ : O''ˣ) : O'')) *
       (1 - IsLocalRing.residue O'' (((a σ)⁻¹ : O''ˣ) : O'')) := by
     simpa using h5
@@ -375,7 +371,7 @@ private theorem C_conj_eq_pow {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] [
   have hmul : φ * σ * φ⁻¹ * (σ ^ q)⁻¹ * σ ^ q = φ * σ * φ⁻¹ := inv_mul_cancel_right _ _
   have := congrArg ρ.ρ hmul
   simp only [map_mul, map_pow, hg1, one_mul] at this
-  simpa only [map_mul] using this.symm
+  simpa only using this.symm
 
 private theorem C_map_trace_pow {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] (ρ : GaloisRepAdic 𝒪)
     (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hdet : LinearMap.det (ρ.ρ σ) = 1)
@@ -610,7 +606,7 @@ private theorem P_exists_pow_eq (q : ℕ) [Fact q.Prime] {N : ℕ} (hN0 : N ≠ 
     exact zero_ne_one hzn
   refine ⟨Units.mk0 (z : ℚ_[q]) hz0, ?_, ?_⟩
   · rw [LocalNewvector.mem_higherUnits_zero_iff]
-    simpa using hzn
+    exact hzn
   · apply Units.ext
     rw [Units.val_pow_eq_pow_val, Units.val_mk0, ← hu', ← hzN, PadicInt.coe_pow]
 
@@ -697,7 +693,7 @@ private theorem lt_not_unipotent
       (∀ q : ℕ, q.Prime → q ∣ M → q ∈ S') ∧
       ∀ ℓ : ℕ, ℓ ≠ lam → ¬ ℓ ∣ M → ℓ ∉ (↑S : Set ℕ) → ℓ ∉ (↑S' : Set ℕ) :=
     ⟨S ∪ ({lam} ∪ M.primeFactors), Finset.coe_subset.mpr Finset.subset_union_left, by simp,
-      fun q hq hqM => by simp [Nat.mem_primeFactors, hq, hqM, NeZero.ne M],
+      fun q hq hqM => by simp [hq, hqM, NeZero.ne M],
       fun ℓ hℓlam hℓM hℓS => by simpa [Nat.mem_primeFactors, hℓlam, hℓM] using hℓS⟩
   obtain ⟨chig', iota', hchig', hcompat⟩ := lt_heckeRestrict_datum (g := g) S S' hSS' O' chig hchig iota
   have hres' : ∀ (O'' : Type) [CommRing O''] [IsDomain O''] [IsDiscreteValuationRing O'']
@@ -891,7 +887,7 @@ private theorem D_pow_sub_one_mem_higherUnits_one (q : ℕ) [Fact q.Prime] {u : 
     have h1 : ‖((u ^ (q - 1) : ℚ_[q]ˣ) : ℚ_[q]) - 1‖ < 1 := by
       rw [← hcoe]
       exact hlt
-    simpa using h1
+    exact h1
 
 private theorem lt_principalSeries_pow_order_and_dvd_sub_one
     {M : ℕ} [NeZero M] {g : CuspForm (CongruenceSubgroup.Gamma0 M) 2} (hg : g.IsNewform)

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Inst
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
-import Theorems.Thm_CohCarrier_opFamily_apply_mem_parabolicHoms_gammaH
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Inst
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
+public import Theorems.Thm_CohCarrier_opFamily_apply_mem_parabolicHoms_gammaH
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_intMatrix_opFamily_basis_parabolicHoms
 attribute [-instance] ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper
 attribute [-simp] HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -36,8 +41,7 @@ theorem linearIndependent_map_intCast_of_basis {κ : Type*} [Fintype κ] {n : �
   have hB : ∀ i, B i = uncurryEquiv n R ((b i).map (Int.castRingHom R)) := by
     intro i
     ext p
-    simp [B, b', uncurryEquiv, Algebra.TensorProduct.basis_apply,
-      TensorProduct.piScalarRightHom_tmul]
+    simp [B, b', uncurryEquiv, TensorProduct.piScalarRightHom_tmul]
   have hli := B.linearIndependent
   have hfun : (⇑B) = (uncurryEquiv n R) ∘ (fun i => (b i).map (Int.castRingHom R)) :=
     funext hB
@@ -248,7 +252,7 @@ theorem exists_intMatrix_basis (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (S
     have h := b.sum_repr ⟨_, hmem g j⟩
     have h' := congrArg (fun x : ↥(ModularCurve.Period.parabolicHoms ℤ (CohCarrier.GammaH M H) ℤ) =>
       (x : CohCarrier.H1 M H ℤ)) h
-    simp only [Submodule.coe_sum, Submodule.coe_smul] at h'
+    simp only [Submodule.coe_sum] at h'
     exact h'.symm
 
   have hj : ((bR j : ↥(ModularCurve.Period.parabolicHoms R (CohCarrier.GammaH M H) R)) : CohCarrier.H1 M H R) =
@@ -259,7 +263,7 @@ theorem exists_intMatrix_basis (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (S
   refine DFunLike.ext _ _ fun γ => ?_
   rw [AddMonoidHom.comp_apply, AddMonoidHom.finset_sum_apply, AddMonoidHom.finset_sum_apply, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  dsimp only [Matrix.of_apply]
+  dsimp only
   rw [AddMonoidHom.smul_apply, AddMonoidHom.smul_apply, hbR i, AddMonoidHom.comp_apply,
     zsmul_eq_mul, smul_eq_mul]
   exact Int.cast_mul _ _

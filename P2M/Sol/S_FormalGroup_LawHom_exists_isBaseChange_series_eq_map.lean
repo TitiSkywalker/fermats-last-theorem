@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_LawHom_exists_isBaseChange_series_eq_map
 
 set_option autoImplicit false
@@ -36,4 +42,4 @@ theorem solution
     congr 1
     funext i
     fin_cases i <;>
-      simp [FormalGroup.LawHom.substX, PowerSeries.map_subst (PowerSeries.HasSubst.X _), MvPowerSeries.map_X]
+      simp [FormalGroup.LawHom.substX, PowerSeries.map_subst (PowerSeries.HasSubst.X _)]

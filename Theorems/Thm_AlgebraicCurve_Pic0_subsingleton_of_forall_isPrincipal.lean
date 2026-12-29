@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Pic0_subsingleton_of_forall_isPrincipal
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Pic0_subsingleton_of_forall_isPrincipal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open AlgebraicCurve
 theorem AlgebraicCurve.Pic0.subsingleton_of_forall_isPrincipal (K F : Type*) [Field K] [Field F] [Algebra K F]

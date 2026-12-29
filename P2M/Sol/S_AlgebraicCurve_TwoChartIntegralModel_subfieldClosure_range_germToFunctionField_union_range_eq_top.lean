@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_TwoChartIntegralModel_subfieldClosure_range_germToFunctionField_union_range_eq_top
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
@@ -196,7 +202,7 @@ theorem subfieldClosure_eq_top [IsIntegral (XS R F j S)] (x : XS R F j S)
     have h := CommRingCat.hom_ext_iff.mp hmor
     have h' := RingHom.congr_fun h s
     rw [RingHom.algebraMap_toAlgebra]
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h'
+    simp only [RingHom.coe_comp, Function.comp_apply] at h'
     exact h'
 
   set M := Subfield.closure

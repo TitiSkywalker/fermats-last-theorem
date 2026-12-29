@@ -1,7 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.Basic
-import Mathlib.Analysis.Meromorphic.Order
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_meromorphicOrderAt_le_and_finrank_modularForm_le_of_isCompact
+module
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.Analysis.Meromorphic.Order
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_meromorphicOrderAt_le_and_finrank_modularForm_le_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

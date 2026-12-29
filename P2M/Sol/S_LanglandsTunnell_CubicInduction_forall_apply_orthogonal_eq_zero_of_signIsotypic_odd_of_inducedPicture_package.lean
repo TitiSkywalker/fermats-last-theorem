@@ -1,14 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_transitionStable_family_of_signIsotypic_submodule
-import Theorems.Thm_LanglandsTunnell_CubicInduction_transitionStable_family_one_ne_bot_of_odd_signClass
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_ne_and_le_span_X_of_signType_one_of_odd
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_linearMap_doubleSlotCoeff_of_smoothingSubmodule
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_stable_submodule_separating_signProjection_of_doubleSlotCoeffMap
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomialModel_positive_actSkew_form_of_separating_stable_submodule
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_eval_orthogonal_eq_zero_of_odd_signClass_of_positive_actSkew_form
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_transitionStable_family_of_signIsotypic_submodule
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_transitionStable_family_one_ne_bot_of_odd_signClass
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_ne_and_le_span_X_of_signType_one_of_odd
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_linearMap_doubleSlotCoeff_of_smoothingSubmodule
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_stable_submodule_separating_signProjection_of_doubleSlotCoeffMap
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_polynomialModel_positive_actSkew_form_of_separating_stable_submodule
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_eval_orthogonal_eq_zero_of_odd_signClass_of_positive_actSkew_form
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_forall_apply_orthogonal_eq_zero_of_signIsotypic_odd_of_inducedPicture_package
 attribute [-instance] WhittakerBlock.sigmaCompactSpace_adelicGL3 M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete instCountableOfNumberField_definitions
 attribute [-simp] LanglandsTunnell.CubicInduction.WhittakerBlock.coe_archDerivₗ_apply AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level
@@ -25,7 +29,7 @@ theorem perm_orth (τ : Equiv.Perm (Fin 3)) :
     ∀ i j : Fin 3, ∑ a : Fin 3, (fun a b : Fin 3 => if τ a = b then (1 : ℝ) else 0) a i *
       (fun a b : Fin 3 => if τ a = b then (1 : ℝ) else 0) a j = if i = j then 1 else 0 := by
   intro i j
-  simp only [mul_ite, mul_one, mul_zero]
+  simp only [mul_ite, mul_one]
   rw [Finset.sum_eq_single_of_mem (τ.symm i) (Finset.mem_univ _)]
   · by_cases h : i = j
     · subst h; simp
@@ -39,14 +43,13 @@ theorem perm_det_ne_zero (τ : Equiv.Perm (Fin 3)) :
   have : (Matrix.of fun i j : Fin 3 => (((fun a b : Fin 3 => if τ a = b then (1 : ℝ) else 0) i j : ℝ) : ℂ)) =
       (τ.toPEquiv.toMatrix : Matrix (Fin 3) (Fin 3) ℂ) := by
     ext i j
-    simp only [Matrix.of_apply, PEquiv.toMatrix_apply, Equiv.toPEquiv_apply, Option.mem_def,
-      Option.some.injEq]
+    simp only [Matrix.of_apply, PEquiv.toMatrix_apply, Equiv.toPEquiv_apply, Option.some.injEq]
     by_cases h : τ i = j
     · simp [h]
     · have h' : ¬ j = τ i := fun e => h e.symm
-      simp [h, h']
+      simp [h]
   rw [this, Matrix.det_permutation]
-  rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with h | h <;> simp [h]
+  rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with h | h <;> simp
 
 end OddCls
 

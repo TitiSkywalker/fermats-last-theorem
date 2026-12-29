@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_mul_comm_of_forall_map_mulVec_mem_span_of_forall_exists_mulVec_not_mem_span
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem mul_comm_of_stableLine_impl
     · exact (h' r).2
   have hrow : e (N r 0) * u 0 + e (N r 1) * u 1 = 0 := by
     have h1 := congr_fun hNu r
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h1
+    simpa [Matrix.mulVec, Fin.sum_univ_two] using h1
   have hab : e (N r 0) ≠ 0 ∨ e (N r 1) ≠ 0 := by
     rcases hr with h0 | h1
     · exact Or.inl ((map_ne_zero e).mpr h0)

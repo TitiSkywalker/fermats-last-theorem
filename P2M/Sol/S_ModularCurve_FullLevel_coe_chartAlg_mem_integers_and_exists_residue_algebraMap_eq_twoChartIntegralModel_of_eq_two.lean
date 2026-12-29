@@ -1,14 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_coe_chartAlg_mem_integers_and_exists_residue_algebraMap_eq_twoChartIntegralModel_of_eq_two
 
 set_option autoImplicit false
@@ -113,7 +115,7 @@ theorem j_mem_and_inv_mem (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
     intro h0
     apply coeffMap_residue_laurentMap_jqInt_ne_zero A
     have h1 := congrArg (fun s : LaurentSeries (AlgebraicClosure ℚ) => s.coeff (-1)) h0
-    simp only [coeffMap_coeff, laurentMap_coeff, coeff_jqInt_neg_one, map_one] at h1
+    simp only [coeffMap_coeff, laurentMap_coeff, coeff_jqInt_neg_one] at h1
     exact absurd (h1.trans (by simp)) one_ne_zero
   refine ⟨(hO _).mpr ⟨laurentMap (Int.castRingHom ↥A) jqInt, 1, by rw [map_one]; exact one_ne_zero,
       by rw [map_one, mul_one, hjA, hjcoe]⟩,

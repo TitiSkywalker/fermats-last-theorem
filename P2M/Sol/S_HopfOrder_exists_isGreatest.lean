@@ -1,12 +1,17 @@
-import Mathlib
-import Theorems.Thm_HopfOrder_comul_mem_range_sup
-import Theorems.Thm_HopfOrder_antipode_mem_sup
-import Theorems.Thm_HopfOrder_counit_mem_range_sup
-import Theorems.Thm_HopfOrder_finite_sup_and_span_sup_eq_top
-import Theorems.Thm_HopfOrder_le_integralClosure_of_finite
-import Theorems.Thm_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
-import Theorems.Thm_HopfOrder_integralClosure_finite_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfOrder_comul_mem_range_sup
+public import Theorems.Thm_HopfOrder_antipode_mem_sup
+public import Theorems.Thm_HopfOrder_counit_mem_range_sup
+public import Theorems.Thm_HopfOrder_finite_sup_and_span_sup_eq_top
+public import Theorems.Thm_HopfOrder_le_integralClosure_of_finite
+public import Theorems.Thm_HopfOrder_exists_greatest_of_sup_closed_of_le_noetherian
+public import Theorems.Thm_HopfOrder_integralClosure_finite_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_exists_isGreatest
 
 set_option autoImplicit false

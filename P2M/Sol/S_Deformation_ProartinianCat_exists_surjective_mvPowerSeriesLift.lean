@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Deformations_TangentSubmodule
-import Definitions.Def_Deformations_MvPowerSeriesObj
-import Definitions.Def_Deformations_ProartinianCompact
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Deformations_TangentSubmodule
+public import Definitions.Def_Deformations_MvPowerSeriesObj
+public import Definitions.Def_Deformations_ProartinianCompact
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_ProartinianCat_exists_surjective_mvPowerSeriesLift
 
 set_option linter.unusedSectionVars false
@@ -322,7 +328,7 @@ lemma exists_sub_mem_pow_succ_sup_of_mem_pow_succ {J : Ideal R} (hJ : IsOpen (J 
       have ha : a = y - (y - a) := by ring
       rw [ha]
       exact sub_mem hy' (hsuple hya)
-    exact ⟨a, haA, by simpa using ham, by simpa using hya⟩
+    exact ⟨a, haA, by simpa using ham, hya⟩
   | succ n ih =>
     intro y hy
     rw [pow_succ] at hy
@@ -514,7 +520,7 @@ lemma exists_eval_eq_sum (hD : ∀ i, IsTangentVector R (Dfam i)) :
     have h1 := b.sum_repr ⟨fun i => Dfam i y, hyV⟩
     have h2 := congrArg ((evalSubmodule Dfam hD).subtype) h1
     rw [map_sum] at h2
-    simpa using h2
+    exact h2
   have hi := congrFun hsum i
   rw [Finset.sum_apply] at hi
   rw [← hi]

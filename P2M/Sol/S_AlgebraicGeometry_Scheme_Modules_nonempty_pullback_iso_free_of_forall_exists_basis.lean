@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_nonempty_pullback_iso_free_of_forall_exists_basis
 
 set_option autoImplicit false
@@ -207,7 +213,7 @@ def restrictFunctor' : X.Modules ⥤ (W : Scheme.{u}).Modules :=
   SheafOfModules.pushforward (restrictRingCatSheafHom W)
 
 lemma restrictFunctor'_eq : restrictFunctor' W = Modules.restrictFunctor W.ι := by
-  dsimp only [restrictFunctor', Modules.restrictFunctor, restrictRingCatSheafHom]
+  dsimp only [restrictFunctor', restrictRingCatSheafHom]
   congr 2
   ext V : 2
   change 𝟙 _ = (forget₂ CommRingCat RingCat).map (W.ι.appIso V.unop).inv

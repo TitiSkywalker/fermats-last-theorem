@@ -1,6 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import P2M.Util
-import P2M.Sol.S_ModularForm_eisenstein_qCoeff_p_integral_dvd
+module
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_eisenstein_qCoeff_p_integral_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 
 theorem ModularForm.eisenstein_qCoeff_p_integral_dvd (p : ℕ) [Fact p.Prime] {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k)

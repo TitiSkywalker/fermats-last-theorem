@@ -1,8 +1,12 @@
-import Mathlib
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Definitions.Def_HaarQuotient
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HaarQuotient_measure_image_mk_lt_top_and_withDensity_density_coe_mul_lt_top_of_isCompact
 
 set_option autoImplicit false
@@ -25,7 +29,7 @@ theorem solution
 
   have hsat : π ⁻¹' (π '' K) = (H : Set G) * K := by
     ext g
-    simp only [Set.mem_preimage, Set.mem_image, Set.mem_mul]
+    simp only [Set.mem_preimage, Set.mem_image]
     constructor
     · rintro ⟨k, hk, hkg⟩
       have hrel : MulAction.orbitRel H G g k := Quotient.eq''.mp hkg.symm

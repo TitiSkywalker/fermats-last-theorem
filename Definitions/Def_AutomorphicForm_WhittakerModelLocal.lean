@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_SiegelVolume
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_SiegelVolume
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

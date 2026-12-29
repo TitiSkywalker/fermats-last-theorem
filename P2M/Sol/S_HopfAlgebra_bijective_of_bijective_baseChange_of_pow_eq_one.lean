@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_surjective_of_bijective_of_bijOn_hopfKer
-import Theorems.Thm_HopfAlgebra_surjective_of_injective_of_surjective_baseChange_of_pow_eq_one_of_simple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_surjective_of_bijective_of_bijOn_hopfKer
+public import Theorems.Thm_HopfAlgebra_surjective_of_injective_of_surjective_baseChange_of_pow_eq_one_of_simple
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bijective_of_bijective_baseChange_of_pow_eq_one
 attribute [-instance] CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange MonoidAlgebra.instModuleFiniteOfCartier CartierDual.instCoalgebra CartierDual.instModuleFinite CartierDual.instBialgebra CartierDual.instFunLike CartierDual.instRing CartierDual.instLinearMapClass CartierDual.instCommRing CartierDual.instIsCocomm MonoidAlgebra.instModuleFreeOfCartier CartierDual.instModuleFree CartierDual.instHopfAlgebra CartierDual.instAlgebra instIsScalarTowerTensorProduct_definitions
 attribute [-simp] HopfAlgebra.FVectStructure.addChar_apply HopfAlgebra.FVectStructure.mk.sizeOf_spec HopfAlgebra.FVectStructure.mk.injEq HopfAlgebra.FVectStructure.unitsAct_apply HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul CartierDual.toDual_ofDual CartierDual.algebraMap_apply CartierDual.antipode_apply CartierDual.one_apply CartierDual.toDual_apply CartierDual.ofDual_toDual CartierDual.ofDual_apply CartierDual.counit_apply mem_flatClosure_iff HopfOrder.doubleCmp_tmul HopfOrder.tensorSqHom_tmul HopfOrder.baseChangeHom_tmul
@@ -39,16 +44,16 @@ theorem lift_comp_antipodeAlgHom'_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
       φ (LinearMap.mul' R H ((antipode R).lTensor H z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul x y => simp
+  | add x y hx hy => simp [hx, hy]
 
 theorem lift_antipodeAlgHom'_comp_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
     Algebra.TensorProduct.lift (φ.comp (antipodeAlgHom' R H)) φ (fun _ _ => .all _ _) z =
       φ (LinearMap.mul' R H ((antipode R).rTensor H z)) := by
   induction z with
   | zero => simp
-  | tmul x y => simp [LinearMap.rTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
+  | tmul x y => simp
+  | add x y hx hy => simp [hx, hy]
 
 end AntipodeAlgHom
 
@@ -120,7 +125,7 @@ private theorem _root_.HopfAlgebra.RaynaudConservative.HopfIdealQuotient.rTensor
   rw [AlgHom.comp_assoc, comul_comp_mkₐ, ← AlgHom.comp_assoc, ← Algebra.TensorProduct.map_comp,
     counit_comp_mkₐ, AlgHom.id_comp]
   refine AlgHom.ext fun x => ?_
-  simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, Algebra.TensorProduct.lid_symm_apply,
+  simp only [AlgHom.comp_apply, Algebra.TensorProduct.lid_symm_apply,
     map_apply_eq_linearMap, Bialgebra.comulAlgHom_apply]
   rw [show TensorProduct.map (counitAlgHom R H).toLinearMap (Ideal.Quotient.mkₐ R I).toLinearMap
       = ((Ideal.Quotient.mkₐ R I).toLinearMap.lTensor R) ∘ₗ
@@ -178,7 +183,7 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hR : ∀ z : H ⊗[R] H,
       Algebra.TensorProduct.map (.id R (H ⧸ I)) (comul R I) (Algebra.TensorProduct.map π π z) =
@@ -187,10 +192,10 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hx : comul R I (π x) = Algebra.TensorProduct.map π π (comulAlgHom R H x) := by
-    simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    simp [π]
   simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, hx, hL, hR, assoc_map_map_apply]
   congr 1
   have hassoc : ∀ z : (H ⊗[R] H) ⊗[R] H,
@@ -226,8 +231,8 @@ private theorem lift_antipode_id_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (antipodeAlgHom' R H) (.id R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp
+  · simp
 
 private theorem lift_id_antipode_comp_map :
     (Algebra.TensorProduct.lift (.id R (H ⧸ I)) (antipode R I) fun _ _ => .all _ _).comp
@@ -235,8 +240,8 @@ private theorem lift_id_antipode_comp_map :
       (Ideal.Quotient.mkₐ R I).comp
         (Algebra.TensorProduct.lift (.id R H) (antipodeAlgHom' R H) fun _ _ => .all _ _) := by
   ext x
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
-  · simp [Ideal.Quotient.mkₐ_eq_mk]
+  · simp
+  · simp
 
 private theorem lift_antipodeAlgHom'_id_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (antipodeAlgHom' R H) (.id R H) fun _ _ => .all _ _).comp
@@ -245,7 +250,7 @@ private theorem lift_antipodeAlgHom'_id_comp_comulAlgHom :
   have h := lift_antipodeAlgHom'_comp_apply (AlgHom.id R H) (Coalgebra.comul (R := R) x)
   simp only [AlgHom.id_comp] at h
   rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, h, mul_antipode_rTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 private theorem lift_id_antipodeAlgHom'_comp_comulAlgHom :
     (Algebra.TensorProduct.lift (.id R H) (antipodeAlgHom' R H) fun _ _ => .all _ _).comp
@@ -254,7 +259,7 @@ private theorem lift_id_antipodeAlgHom'_comp_comulAlgHom :
   have h := lift_comp_antipodeAlgHom'_apply (AlgHom.id R H) (Coalgebra.comul (R := R) x)
   simp only [AlgHom.id_comp] at h
   rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply, h, mul_antipode_lTensor_comul_apply]
-  simp [Algebra.ofId_apply]
+  simp
 
 theorem mul_antipode_rTensor_comul :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
@@ -397,7 +402,7 @@ theorem injective_of_baseChange_injective {M N : Type*} [AddCommGroup M] [Module
     (hf : Function.Injective (f.baseChange K)) : Function.Injective f := by
   intro x y hxy
   have h1 : f.baseChange K ((1 : K) ⊗ₜ[R] x) = f.baseChange K ((1 : K) ⊗ₜ[R] y) := by
-    simp [LinearMap.baseChange_tmul, hxy]
+    simp [hxy]
   have h2 := hf h1
   rw [← sub_eq_zero, ← TensorProduct.tmul_sub] at h2
   exact sub_eq_zero.1 (eq_zero_of_one_tmul_eq_zero K h2)
@@ -466,8 +471,7 @@ theorem finrank_baseChange_lt_of_injective {M N : Type*} [AddCommGroup M] [Modul
     have hc0 : c ≠ 0 := hc.ne_zero
     rw [← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     apply hsat c _ hc0
-    have : (LinearMap.range f).mkQ (c • a) = (LinearMap.range f).mkQ (c • b) := by
-      simpa using hab
+    have : (LinearMap.range f).mkQ (c • a) = (LinearMap.range f).mkQ (c • b) := hab
     rw [← sub_eq_zero, ← map_sub, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero,
       ← smul_sub] at this
     exact this
@@ -715,7 +719,7 @@ theorem coaction_apply_φ (x : H) :
         ((quotBialgHom φ I' : H ⧸ comapIdeal φ I' →ₐc[R] H' ⧸ I') :
           H ⧸ comapIdeal φ I' →ₐ[R] H' ⧸ I') (coaction (πQ φ I') x) := by
   have := congrArg (fun g : H →ₐ[R] H' ⊗[R] (H' ⧸ I') => g x) (coaction_comp φ I')
-  simpa using this
+  exact this
 
 theorem map_mem_hopfKer {x : H} (hx : x ∈ hopfKer (πQ φ I')) : φ x ∈ hopfKer (πQ' R I') := by
   rw [mem_hopfKer_iff] at hx ⊢
@@ -759,7 +763,7 @@ theorem kerMap_injective (hφ : Function.Injective φ) : Function.Injective (ker
   apply Subtype.ext
   apply hφ
   have := congrArg Subtype.val hab
-  simpa using this
+  exact this
 
 variable [Coalgebra.IsCocomm R H] [Coalgebra.IsCocomm R H']
 variable [Module.Flat R (H ⧸ comapIdeal φ I')] [Module.Flat R (H' ⧸ I')]
@@ -848,7 +852,7 @@ theorem surjective_of_injective_of_genSurj (d : ℕ) :
       · exact HopfAlgebra.surjective_of_injective_of_surjective_baseChange_of_pow_eq_one_of_simple K p hp2
           hunif n hH hH' hs φ hφ hφK
 
-      simp only [IsSimple, not_forall, not_or, exists_prop] at hs
+      simp only [IsSimple, not_forall, not_or] at hs
       obtain ⟨I', hsat, hcou, hant, hcom, hbot, htop⟩ := hs
       haveI hI' : IsHopfIdeal' R I' := ⟨hcom, hcou, hant⟩
       haveI hI : IsHopfIdeal' R (comapIdeal φ I') := isHopfIdeal_comapIdeal φ I' hsat
@@ -921,7 +925,7 @@ theorem surjective_of_injective_of_genSurj (d : ℕ) :
           exact Subalgebra.smul_mem _ y.2 c
         refine ⟨c, hc, ⟨x, hxK⟩, Subtype.ext ?_⟩
         rw [coe_kerBialgHom]
-        simpa using hx
+        exact hx
       have hdS : Module.finrank K (K ⊗[R] ↥(hopfKer (πQ' R I'))) ≤ d := by
         have hlt := finrank_baseChange_lt_of_injective K (hopfKer (πQ' R I')).val.toLinearMap
           Subtype.val_injective
@@ -972,7 +976,7 @@ theorem surjective_of_injective_of_genSurj (d : ℕ) :
                   induction w with
                   | zero => simp
                   | tmul a b =>
-                      simp [Algebra.ofId_apply, Algebra.smul_def, Ideal.Quotient.mk_algebraMap]
+                      simp [Algebra.ofId_apply, Algebra.smul_def]
                   | add x y hx hy => simp only [map_add, hx, hy]
                 rw [e1, Coalgebra.rTensor_counit_comul]
                 simp

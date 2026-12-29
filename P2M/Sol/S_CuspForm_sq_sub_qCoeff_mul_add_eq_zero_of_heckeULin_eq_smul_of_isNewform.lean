@@ -1,10 +1,12 @@
-import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
-import Theorems.Thm_CuspForm_heckeTLin_rescaleLin
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_heckeTLin_apply_eq_qCoeff_smul
-import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
-import Theorems.Thm_CuspForm_IsNormalizedEigenform_eq_of_forall_prime_qCoeff_eq
-import Theorems.Thm_CuspForm_heckeTLin_comm
-import P2M.Util
+module
+public import Theorems.Thm_CuspForm_span_rescaleLin_isNewform_eq_top
+public import Theorems.Thm_CuspForm_IsNewform_level_eq_and_qCoeff_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_CuspForm_IsNormalizedEigenform_eq_of_forall_prime_qCoeff_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_sq_sub_qCoeff_mul_add_eq_zero_of_heckeULin_eq_smul_of_isNewform
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2
 attribute [-simp] FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero CuspForm.coe_traceLin_apply ModularForm.coe_atkinLehnerLin_apply CuspForm.coe_atkinLehnerLin_apply FreyPackage.ModMCarrier.coe_levelInclusionLin FreyPackage.ModMCarrier.atkinLehnerDatumOfPrimeNotDvd_R FreyPackage.ModMCarrier.latticeRed.mk_eq_tmul CuspForm.coe_heckeULowerLin_apply
@@ -32,7 +34,7 @@ theorem heckeDiagMatrix_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
   rw [Units.val_mul, val_heckeDiagMatrix ha, val_heckeDiagMatrix hb,
     val_heckeDiagMatrix (mul_ne_zero ha hb)]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem vadd_nat_apply {L : ℕ} {k : ℤ} (G : CuspForm (CongruenceSubgroup.Gamma0 L) k) (j : ℕ)
     (τ : UpperHalfPlane) : G ((j : ℝ) +ᵥ τ) = G τ := by
@@ -91,7 +93,7 @@ theorem Ur_ι₁ [NeZero r] (G : CuspForm (CongruenceSubgroup.Gamma0 N) 2) :
   apply DFunLike.coe_injective
   beta_reduce
   rw [CuspForm.coe_sub]
-  simp only [Ur, ι₁, ιr, CuspForm.coe_heckeULin_apply, coe_rescaleLin_apply,
+  simp only [Ur, ιr, CuspForm.coe_heckeULin_apply, coe_rescaleLin_apply,
     CuspForm.coe_heckeTLin_apply, heckeDiagMatrix_one, SlashAction.slash_one]
   rw [heckeT_eq_heckeU_add, add_sub_cancel_right]
 
@@ -100,7 +102,7 @@ theorem Ur_ιr [NeZero r] (G : CuspForm (CongruenceSubgroup.Gamma0 N) 2) :
   apply DFunLike.coe_injective
   beta_reduce
   rw [CuspForm.IsGLPos.coe_smul]
-  simp only [Ur, ι₁, ιr, CuspForm.coe_heckeULin_apply, coe_rescaleLin_apply, heckeDiagMatrix_one,
+  simp only [Ur, ι₁, CuspForm.coe_heckeULin_apply, coe_rescaleLin_apply, heckeDiagMatrix_one,
     SlashAction.slash_one]
   exact heckeU_slash_heckeDiagMatrix G (NeZero.ne r)
 
@@ -274,7 +276,7 @@ theorem rescale_mem_W {d : ℕ} (hd : d * M₀ ∣ N * r) : rescaleLin hd 2 g₀
     have heq : rescaleLin hd 2 g₀ = ι₁ r (rescaleLin hdN 2 g₀) := by
       apply DFunLike.coe_injective
       beta_reduce
-      simp only [ι₁, coe_rescaleLin_apply, heckeDiagMatrix_one, SlashAction.slash_one]
+      simp only [coe_rescaleLin_apply, heckeDiagMatrix_one, SlashAction.slash_one]
     rw [heq]
     exact Submodule.mem_sup_left (Submodule.mem_map_of_mem (rescale_mem_E hr hrN S hM₀N g₀ hg₀ hdN))
 
@@ -408,7 +410,7 @@ theorem solution
   have hu' : Ur r f = u • f := hu
   have hQ' : Q r (qCoeff g₀ r) f = (u ^ 2 - qCoeff g₀ r * u + r) • f := by
     simp only [Q, LinearMap.add_apply, LinearMap.sub_apply, Module.End.mul_apply,
-      LinearMap.smul_apply, Module.End.one_apply, hu', map_smul]
+      LinearMap.smul_apply, hu', map_smul]
     module
   rw [hQ'] at hQ
   exact (smul_eq_zero.mp hQ).resolve_right hf

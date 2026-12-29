@@ -1,17 +1,22 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_PrincipalLevel
-import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_principal_eq_bot_of_dvd
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Algebra.GCDMonoid.Nat
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.Data.Nat.Prime.Int
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Theorems.Thm_AutomorphicForm_isotypicCuspSubmodule_productionPinsOf_principal_eq_bot_of_dvd
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.Algebra.GCDMonoid.Nat
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.Data.Nat.Prime.Int
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Normed.Ring.Units
+public import Mathlib.Topology.Instances.Matrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isUnitFactorizableAt_rightConv_ne_zero
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val
 
@@ -165,7 +170,7 @@ private theorem adelicGL_ext {x y : GL (Fin 2) (AdeleRing R K)}
     (z : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j) harch
   have h₂ := congrArg (fun z : GL (Fin 2) (FiniteAdeleRing R K) =>
     (z : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) i j) hfin
-  simp only [AdelicLevel.glArch_apply, AdelicLevel.glFin_apply] at h₁ h₂
+  simp only [AdelicLevel.glFin_apply] at h₁ h₂
   exact Prod.ext h₁ h₂
 
 variable (v : HeightOneSpectrum R)
@@ -364,7 +369,7 @@ private theorem wc_mem {N : Ideal (𝓞 F)} {w : HeightOneSpectrum (𝓞 F)} (hw
 private theorem comp_conj (w : HeightOneSpectrum (𝓞 F)) (h : GL (Fin 2) (AdeleRing (𝓞 F) F)) :
     finComponent (𝓞 F) F w (glFin (𝓞 F) F ((weyl (𝓞 F) F)⁻¹ * h * weyl (𝓞 F) F))
       = (wc F w)⁻¹ * finComponent (𝓞 F) F w (glFin (𝓞 F) F h) * wc F w := by
-  simp only [wc, map_mul, map_inv]
+  simp only [map_mul, map_inv]
 
 private theorem mem_P_of_components {N : Ideal (𝓞 F)} {h : GL (Fin 2) (AdeleRing (𝓞 F) F)}
     (hU : h ∈ levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F)
@@ -440,8 +445,7 @@ private theorem levelMatrixSet_eq (w : HeightOneSpectrum (𝓞 F)) (N : Ideal (�
         ∩ (fun m : Matrix (Fin 2) (Fin 2) (w.adicCompletion F) => m 1 1 - 1) ⁻¹'
             {y | Valued.v y ≤ idealBound (𝓞 F) N w} := by
   ext m
-  simp only [levelMatrixSet, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
-    SetLike.mem_coe]
+  simp only [levelMatrixSet, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
   exact ⟨fun h => ⟨⟨h.integral, h.lowerLeft⟩, h.lowerRight⟩, fun h => ⟨h.1.1, h.1.2, h.2⟩⟩
 
 private theorem continuous_entry (w : HeightOneSpectrum (𝓞 F)) (i j : Fin 2) :
@@ -586,8 +590,7 @@ private theorem finSet_eq {N₁ N₂ : Ideal (𝓞 F)} {S : Finset (HeightOneSpe
     finSet N₁ N₂
       = (⋂ w ∈ S, finComponent (𝓞 F) F w ⁻¹' localGroup N₁ N₂ w) ∩ unitFinSet F := by
   ext h
-  simp only [finSet, Set.mem_setOf_eq, finEmbed_mem_iff, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
-    unitFinSet]
+  simp only [finSet, Set.mem_setOf_eq, finEmbed_mem_iff, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
   constructor
   · intro hw
     exact ⟨fun w _ => hw w, fun w => localGroup_subset N₁ N₂ w (hw w)⟩
@@ -642,7 +645,7 @@ private theorem isUnitFactorizableAt_tensor {fa : GL (Fin 2) (InfiniteAdeleRing 
     intro h hint
     have hmem : h ∈ finSet N₁ N₂ ↔ ∀ w ∈ S, finComponent (𝓞 F) F w h ∈ localGroup N₁ N₂ w := by
       rw [finSet_eq hS₁ hS₂]
-      simp only [Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage, unitFinSet, Set.mem_setOf_eq]
+      simp only [Set.mem_inter_iff, Set.mem_iInter, unitFinSet, Set.mem_setOf_eq]
       constructor
       · exact fun hh => hh.1
       · intro hh
@@ -732,7 +735,7 @@ private theorem entrySq_mul_of_isRowIsometry (m : Matrix (Fin 2) (Fin 2) K) {k :
 private theorem entrySq_adjugate (m : Matrix (Fin 2) (Fin 2) K) : entrySq m.adjugate = entrySq m := by
   rw [Matrix.adjugate_fin_two]
   simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one, norm_neg]
+    Matrix.cons_val_fin_one, norm_neg]
   ring
 
 private theorem adjugate_eq_inv_of_mem {k : GL (Fin 2) K} (hk : k ∈ rowIsometrySubgroup₀ K) :
@@ -803,7 +806,7 @@ variable {L : Type*} [NormedField L]
 private theorem localBump_map (β₁ β₂ : ℝ → ℝ) (f : K →+* L) (hf : Isometry f) (m : Matrix (Fin 2) (Fin 2) K) :
     localBump β₁ β₂ (m.map f) = localBump β₁ β₂ m := by
   have hn : ∀ x : K, ‖f x‖ = ‖x‖ := fun x => by
-    simpa [dist_eq_norm] using hf.dist_eq x 0
+    simpa using hf.dist_eq x 0
   have hdet : (m.map f).det = f m.det := by
     rw [RingHom.map_det, RingHom.mapMatrix_apply]
   simp only [localBump, entrySq, Matrix.map_apply, hn, hdet]
@@ -873,7 +876,7 @@ private theorem contDiff_localBump_of {E 𝕂 : Type*} [NormedAddCommGroup E] [N
     ContDiff ℝ (⊤ : ℕ∞) fun x => localBump β₁ β₂ (Matrix.of ![![a x, b x], ![c x, d x]]) := by
   have hsq : ContDiff ℝ (⊤ : ℕ∞) fun x => entrySq (Matrix.of ![![a x, b x], ![c x, d x]]) := by
     simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one]
+      Matrix.empty_val']
     exact ((ha.norm_sq (𝕜 := 𝕂)).add (hb.norm_sq (𝕜 := 𝕂))).add
       ((hc.norm_sq (𝕜 := 𝕂)).add (hd.norm_sq (𝕜 := 𝕂)))
   have hdet : ContDiff ℝ (⊤ : ℕ∞) fun x => ‖(Matrix.of ![![a x, b x], ![c x, d x]]).det‖ ^ 2 :=
@@ -936,7 +939,7 @@ private theorem sq_norm_entry_le (m : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) : 
   have h01 := sq_nonneg ‖m 0 1‖
   have h10 := sq_nonneg ‖m 1 0‖
   have h11 := sq_nonneg ‖m 1 1‖
-  fin_cases i <;> fin_cases j <;> simp only [entrySq, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;> linarith
+  fin_cases i <;> fin_cases j <;> simp only [entrySq, Fin.zero_eta, Fin.mk_one] <;> linarith
 
 private theorem norm_entry_le_sqrt {m : Matrix (Fin 2) (Fin 2) K} {A : ℝ} (hm : entrySq m ≤ A) (i j : Fin 2) :
     ‖m i j‖ ≤ Real.sqrt A :=
@@ -1002,7 +1005,7 @@ omit [NumberField F] in
 private theorem mem_entryBall {r : ℝ} {m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)}
     (h : ∀ (i j : Fin 2) (w : InfinitePlace F), ‖m i j w‖ ≤ r) : m ∈ entryBall F r :=
   Set.mem_univ_pi.mpr fun i => Set.mem_univ_pi.mpr fun j => Set.mem_univ_pi.mpr fun w => by
-    simpa [Metric.mem_closedBall, dist_zero_right] using h i j w
+    simpa [Metric.mem_closedBall] using h i j w
 
 omit [NumberField F] in
 private theorem isCompact_entryBall (r : ℝ) : IsCompact (entryBall F r) := by
@@ -1029,13 +1032,13 @@ private theorem isCompact_boundedSet {A a : ℝ} (ha : 0 < a) : IsCompact (bound
     constructor
     · rintro ⟨g, hg, rfl⟩
       refine ⟨?_, ?_, fun w => ?_⟩
-      · simp [Units.embedProduct_apply]
-      · simp [Units.embedProduct_apply]
-      · simpa [Units.embedProduct_apply, compMat_coe] using hg w
+      · simp
+      · simp
+      · simpa [compMat_coe] using hg w
     · rintro ⟨h₁, h₂, hw⟩
       refine ⟨⟨p.1, MulOpposite.unop p.2, h₁, h₂⟩, fun w => ?_, ?_⟩
       · simpa [← compMat_coe] using hw w
-      · simp [Units.embedProduct_apply]
+      · simp
   rw [himage]
   have hclosed : IsClosed C := by
     have h1 : IsClosed {p : M × Mᵐᵒᵖ | p.1 * MulOpposite.unop p.2 = 1} :=
@@ -1060,7 +1063,7 @@ private theorem isCompact_boundedSet {A a : ℝ} (ha : 0 < a) : IsCompact (bound
     refine ⟨mem_entryBall F fun i j w => ?_, MulOpposite.unop y, mem_entryBall F fun i j w => ?_,
       MulOpposite.op_unop y⟩
     · have := norm_entry_le_sqrt (hw w).1 i j
-      simpa [compMat, Matrix.map_apply] using this
+      simpa [compMat] using this
     · have hinv : compMat F w (MulOpposite.unop y) = (compMat F w x)⁻¹ := by
         have hmul : compMat F w x * compMat F w (MulOpposite.unop y) = 1 := by
           calc compMat F w x * compMat F w (MulOpposite.unop y)
@@ -1173,10 +1176,10 @@ private theorem shift_ne_zero_of_localA_ne_zero {β₁ β₂ β₃ : ℝ → ℝ
 private theorem shiftBump_map {L : Type*} [NormedField L] (β : ℝ → ℝ) (f : K →+* L) (hf : Isometry f)
     (m : Matrix (Fin 2) (Fin 2) K) : shiftBump β (m.map f) = shiftBump β m := by
   have hn : ∀ x : K, ‖f x‖ = ‖x‖ := fun x => by
-    simpa [dist_eq_norm] using hf.dist_eq x 0
+    simpa using hf.dist_eq x 0
   have h1 : m.map f - 1 = (m - 1).map f := by
     ext i j
-    simp only [Matrix.map_apply, Matrix.sub_apply, map_sub, Matrix.one_apply]
+    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.one_apply]
     split_ifs <;> simp
   unfold shiftBump
   rw [h1]
@@ -1190,10 +1193,10 @@ private theorem contDiff_shiftBump_of {E 𝕂 : Type*} [NormedAddCommGroup E] [N
       = Matrix.of ![![a x - 1, b x], ![c x, d x - 1]] := by
     intro x
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply]
+    fin_cases i <;> fin_cases j <;> simp
   have hsq : ContDiff ℝ (⊤ : ℕ∞) fun x => entrySq (Matrix.of ![![a x - 1, b x], ![c x, d x - 1]]) := by
     simp only [entrySq, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one]
+      Matrix.empty_val']
     exact (((ha.sub contDiff_const).norm_sq (𝕜 := 𝕂)).add (hb.norm_sq (𝕜 := 𝕂))).add
       ((hc.norm_sq (𝕜 := 𝕂)).add ((hd.sub contDiff_const).norm_sq (𝕜 := 𝕂)))
   unfold shiftBump
@@ -1597,7 +1600,7 @@ private theorem exists_testFn_rightConv_ne_zero
   have hfr_int : Integrable fr μ := hfrc.integrable_of_hasCompactSupport hfrs
   have hI : 0 < ∫ x, fr x ∂μ := by
     rw [integral_pos_iff_support_of_nonneg hfr_nonneg hfr_int]
-    exact (hfrc.isOpen_support).measure_pos μ ⟨1, by simp [Function.mem_support, hfr_one]⟩
+    exact (hfrc.isOpen_support).measure_pos μ ⟨1, by simp [hfr_one]⟩
   have hf_int : Integrable f μ := hfc.integrable_of_hasCompactSupport hfs
   have h1_int : Integrable (fun x => φ (g₀ * x) * f x) μ :=
     ((hφc.comp (continuous_const.mul continuous_id)).mul hfc).integrable_of_hasCompactSupport hfs.mul_left

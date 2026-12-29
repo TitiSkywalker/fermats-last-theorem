@@ -1,12 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaSeries
-import Definitions.Def_ModularCurve_LambdaModularPolynomialData
-import Definitions.Def_ModularCurve_KroneckerTransport
-import Definitions.Def_Polynomial_DeuringPolynomial
-import Theorems.Thm_ModularCurve_lambdaKroneckerRemainder_frobeniusGraph_ode
-import Theorems.Thm_Polynomial_eval_zero_deuringPolynomial_map
-import Theorems.Thm_Polynomial_eval_one_deuringPolynomial_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaSeries
+public import Definitions.Def_ModularCurve_LambdaModularPolynomialData
+public import Definitions.Def_Polynomial_DeuringPolynomial
+public import Theorems.Thm_ModularCurve_lambdaKroneckerRemainder_frobeniusGraph_ode
+public import Theorems.Thm_Polynomial_eval_one_deuringPolynomial_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eval_lambdaKroneckerRemainder_ne_zero_of_deuringPolynomial
 attribute [-instance] ModularCurve.instIsElliptic_tateLaurent ModularCurve.instIsElliptic_tateBase ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange
 attribute [-simp] ModularCurve.eisensteinNumerator_nineteen ModularCurve.eisensteinNumerator_seventeen ModularCurve.eisensteinNumerator_eleven ModularCurve.eisensteinNumerator_five ModularCurve.eisensteinNumerator_seven ModularCurve.eisensteinNumerator_twentythree ModularCurve.eisensteinNumerator_thirteen ModularCurve.constantCoeff_dedekindEtaUnitQ ModularCurve.jqNModC_one ModularCurve.tateLaurent_a₆ ModularCurve.tatePowerSeries_a₄ ModularCurve.tatePowerSeries_a₆ ModularCurve.tateLaurent_a₄ ModularCurve.tatePowerSeries_a₁ ModularCurve.tatePowerSeries_a₂ ModularCurve.tatePowerSeries_a₃ ModularCurve.tateUnivCurve_a₂ ModularCurve.tateUnivCurve_a₃ ModularCurve.tateUnivCurve_a₆ ModularCurve.nonToricPoint_fst ModularCurve.toricPoint_snd ModularCurve.tateUnivCurve_a₁ ModularCurve.nonToricPoint_snd ModularCurve.tateUnivCurve_a₄ ModularCurve.toricPoint_fst TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero
@@ -49,7 +52,7 @@ theorem sq_dvd_wronskian {k : Type*} [Field k] {P Q : Polynomial k} {a : k}
   obtain ⟨P₁, rfl⟩ := dvd_iff_isRoot.mpr hP
   obtain ⟨Q₁, rfl⟩ := dvd_iff_isRoot.mpr hQ
   refine ⟨derivative P₁ * Q₁ - P₁ * derivative Q₁, ?_⟩
-  simp only [derivative_mul, derivative_sub, derivative_X, derivative_C, sub_zero, one_mul]
+  simp only [derivative_mul, derivative_X, derivative_C, sub_zero, one_mul]
   ring
 
 theorem main_deuring {q : ℕ} [Fact q.Prime] (hq : 5 ≤ q) (data : LambdaModularPolynomialData q)
@@ -86,7 +89,7 @@ theorem main_deuring {q : ℕ} [Fact q.Prime] (hq : 5 ≤ q) (data : LambdaModul
   have hFl : F.IsRoot l := by
     have h := congrArg (fun P : Polynomial k => P.eval l) hODE
     have hH0 : H.eval l = 0 := hHl
-    simp only [eval_mul, eval_sub, eval_pow, eval_X, hH0, eval_one, eval_ofNat, zero_pow two_ne_zero, mul_zero,
+    simp only [eval_mul, eval_sub, eval_pow, eval_X, hH0, eval_one, eval_ofNat, mul_zero,
       zero_sub] at h
 
     have h2 : (l * (1 - 16 * l)) ^ (q - 1) * (F.eval l) ^ 2 = 0 := by linear_combination h

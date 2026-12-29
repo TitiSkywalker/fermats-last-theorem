@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_ModularCurve_PhiGen
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_PhiGen
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,7 +25,7 @@ theorem mem_primCosetReps {N a b d : ℕ} (hN : N ≠ 0) :
   · rintro ⟨had, hbd, hgcd⟩
     have hd0 : d ≠ 0 := by
       rintro rfl
-      exact hN (by simpa using had.symm)
+      exact hN (had.symm)
     have ha0 : a ≠ 0 := by
       rintro rfl
       exact hN (by simpa using had.symm)

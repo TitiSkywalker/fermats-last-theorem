@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import P2M.Util
-import P2M.Sol.S_AlgebraicGeometry_RiemannForm_eq_zero_of_comp_translation_eq_of_nonempty
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicGeometry_RiemannForm_eq_zero_of_comp_translation_eq_of_nonempty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

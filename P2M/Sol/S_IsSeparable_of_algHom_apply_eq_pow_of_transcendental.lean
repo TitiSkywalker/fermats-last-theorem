@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsSeparable_of_algHom_apply_eq_pow_of_transcendental
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ theorem apply_coeff_minpoly_eq {L : IntermediateField K F} (σ₁ σ₂ : F →+
     intro h
     apply hne
     have h' := congrArg (fun P : F[X] => P.coeff i) (sub_eq_zero.mp h)
-    simp only [hM₁, hM₂, coeff_map, RingHom.coe_comp, Function.comp_apply] at h'
+    simp only [hM₁, hM₂, coeff_map, Function.comp_apply] at h'
     exact h'
   have hDdeg : (M₁ - M₂).degree < m.degree := by
     have h := degree_sub_lt (hdeg₁.trans hdeg₂.symm) hM₁m.ne_zero
@@ -87,7 +93,7 @@ theorem exists_mem_adjoin_apply_eq_iterateFrobenius {p : ℕ} [Fact p.Prime] [Ch
       subst hz
       refine Subfield.mem_comap.mpr (Subfield.mem_map.mpr ⟨z, Subfield.subset_closure (Or.inr rfl), ?_⟩)
       rw [iterateFrobenius_def]
-      simpa using hφt.symm
+      exact hφt.symm
   obtain ⟨y, hy, hyeq⟩ := Subfield.mem_map.mp (Subfield.mem_comap.mp (key hx))
   exact ⟨y, hy, hyeq.symm⟩
 

@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Definitions.Def_QuaternionAlgebra_Order
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_act_prod_of_algHom_matrix_of_isOrder
 
 set_option autoImplicit false
@@ -80,7 +85,7 @@ theorem E_add
     (u v : ℍ[ℚ, c, d]) (hu : u ∈ O) (hv : v ∈ O) (h : u + v ∈ O) :
     (E ε hε hε_hom (u + v) h : Pt L t →+ Pt L t) = E ε hε hε_hom u hu + E ε hε hε_hom v hv := by
   refine AddMonoidHom.ext fun P => Pt.ext ?_
-  simp only [val_E, AddMonoidHom.add_apply, Pt.val_add]
+  simp only [val_E, Pt.val_add]
   have key := hε_add ⟨u, hu⟩ ⟨v, hv⟩ t P.val
   have hsub : ((⟨u, hu⟩ : ↥O) + ⟨v, hv⟩) = ⟨u + v, h⟩ := Subtype.ext rfl
   rw [hsub] at key

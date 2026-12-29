@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_ringEquiv_adicCompletion_maximalIdeal_comp_algebraMap_of_ringEquiv
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem factorPow_evalₐ (I : Ideal R) {m n : ℕ} (hle : m ≤ n) (x : AdicCom
     Ideal.Quotient.factorPow I hle (AdicCompletion.evalₐ I n x) = AdicCompletion.evalₐ I m x := by
   obtain ⟨y, rfl⟩ := AdicCompletion.mk_surjective I R x
   rw [AdicCompletion.evalₐ_mk, AdicCompletion.evalₐ_mk]
-  simp only [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk]
+  simp only [Ideal.Quotient.factorPow]
   exact AdicCompletion.Ideal.mk_eq_mk I hle y
 
 noncomputable def fam (e : R ≃+* S) (n : ℕ) : AdicCompletion (maximalIdeal R) R →+* S ⧸ maximalIdeal S ^ n :=
@@ -41,12 +47,11 @@ theorem fam_compat (e : R ≃+* S) : ∀ {m n : ℕ} (hle : m ≤ n),
       simp only [fam]
       apply RingHom.ext
       intro x
-      simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-        RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
+      simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       rw [← factorPow_evalₐ (maximalIdeal R) hle x]
       obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ (maximalIdeal R) n x)
       rw [← hy]
-      simp only [Ideal.Quotient.factorPow, Ideal.Quotient.factor_mk, quotEquiv_mk]
+      simp only [Ideal.Quotient.factor_mk, quotEquiv_mk]
 
 noncomputable def complMap (e : R ≃+* S) :
     AdicCompletion (maximalIdeal R) R →+* AdicCompletion (maximalIdeal S) S :=

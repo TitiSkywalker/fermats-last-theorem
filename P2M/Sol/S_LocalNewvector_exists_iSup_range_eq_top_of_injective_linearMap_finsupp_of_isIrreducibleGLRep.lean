@@ -1,7 +1,13 @@
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Mathlib.RepresentationTheory.Irreducible
-import Mathlib.RingTheory.SimpleModule.Isotypic
-import P2M.Util
+module
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Mathlib.RepresentationTheory.Irreducible
+public import Mathlib.RingTheory.SimpleModule.Isotypic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_exists_iSup_range_eq_top_of_injective_linearMap_finsupp_of_isIrreducibleGLRep
 
 set_option autoImplicit false

@@ -1,15 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
-import Theorems.Thm_ModularCurve_Gamma0_index
-import Theorems.Thm_ModularCurve_dedekindPsi_mul_of_coprime
-import Theorems.Thm_ModularCurve_dedekindPsi_prime_pow
-import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
-import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
-import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
-import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_eq_dedekindPsi
-import P2M.Util
-import Definitions.Def_Compat_Mathlib430
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_CohCarrier_index_gammaH_eq_index_gamma0_mul_index
+public import Theorems.Thm_ModularCurve_Gamma0_index
+public import Theorems.Thm_Matrix_SpecialLinearGroup_mem_sup_zpowers_neg_one_iff
+public import Theorems.Thm_CohCarrier_exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff
+public import Theorems.Thm_Matrix_SpecialLinearGroup_exists_map_eq_and_map_eq_of_coprime
+public import Theorems.Thm_ZMod_natCard_isAddCyclic_addSubgroup_prod_eq_dedekindPsi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_two_mul_index_gammaH_levelH_sup_zpowers_neg_one_le_ncard_orbit
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.ProjectiveLine.map_mk ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -33,7 +35,7 @@ section LeftSide
 theorem dedekindPsi_sq (n : ℕ) (hn : n ≠ 0) : dedekindPsi (n ^ 2) = n * dedekindPsi n := by
   induction n using Nat.recOnPosPrimePosCoprime with
   | zero => exact absurd rfl hn
-  | one => simp [ModularCurve.dedekindPsi_one]
+  | one => simp
   | prime_pow p k hp hk =>
     have hk0 : k ≠ 0 := Nat.pos_iff_ne_zero.mp hk
     rw [← pow_mul, ModularCurve.dedekindPsi_prime_pow p (k * 2) hp (by omega),
@@ -122,7 +124,7 @@ theorem mem_G1_iff (γ : SL(2, ℤ)) :
     refine ⟨CongruenceSubgroup.Gamma0_mem.mp h0, ?_⟩
     rw [Subgroup.mem_bot] at h1
     have := congrArg (fun u : (ZMod n)ˣ => (u : ZMod n)) h1
-    simp only [CohCarrier.val_gamma0Units, Units.val_one] at this
+    simp only [Units.val_one] at this
     exact this
   · rintro ⟨hc, hd⟩
     refine ⟨CongruenceSubgroup.Gamma0_mem.mpr hc, ?_⟩
@@ -166,7 +168,7 @@ theorem ker_beta : (beta n).ker = (CongruenceSubgroup.Gamma n).subgroupOf (G1 n)
 theorem beta_surjective : Function.Surjective (beta n) := by
   intro t
   obtain ⟨k, hk⟩ := ZMod.intCast_surjective (Multiplicative.toAdd t)
-  let A : SL(2, ℤ) := ⟨!![1, k; 0, 1], by simp [Matrix.det_fin_two]⟩
+  let A : SL(2, ℤ) := ⟨!![1, k; 0, 1], by simp⟩
   have hA : A ∈ G1 n := (mem_G1_iff n A).mpr ⟨by simp [A], by simp [A]⟩
   refine ⟨⟨A, hA⟩, ?_⟩
   apply Multiplicative.toAdd.injective
@@ -401,7 +403,7 @@ theorem exists_act_eq_of_addOrderOf_eq (w : ZMod m × ZMod m) (hw : addOrderOf w
   obtain ⟨hL1, -, -⟩ := CohCarrier.exists_bottomRow_eq_and_torsionOrbit_bottomRow_eq_iff m ⊤
   obtain ⟨a, ha1, ha2⟩ := hL1 w hw
   refine ⟨Matrix.SpecialLinearGroup.transpose a, ?_⟩
-  simp only [act, ent, Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply, mul_zero,
+  simp only [act, Matrix.SpecialLinearGroup.coe_transpose, Matrix.transpose_apply, mul_zero,
     mul_one, zero_add]
   exact Prod.ext ha1 ha2
 

@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -126,7 +132,7 @@ theorem restrictConstants_fiber_finite [HasPrincipalDivisors K' F'] (v : Place K
   obtain ⟨f, hf0, hford⟩ : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
     obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
     refine ⟨(π : F), ?_, ?_⟩
-    · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
+    · simpa [ne_eq] using hπ.ne_zero
     · rw [v.ord_coe_irreducible hπ]
       exact one_pos
   have hf0' : algebraMap F F' f ≠ 0 := fun h =>

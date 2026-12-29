@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_AutomorphicForm_SatakeCombinationCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SatakeCombination_sum_slotCoeff_mul_unipotentEdgeMoment_eq_mul_sum_laurentCoeff_edge
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem one_le_slotDeg : 1 ≤ SatakeCombination.slotDeg K L ws v := by
   unfold SatakeCombination.slotDeg
   have h' : ((ws v).1.asIdeal).under (𝓞 K) = v.asIdeal := by
     have := congrArg HeightOneSpectrum.asIdeal (ws v).2
-    simpa using this
+    exact this
   haveI : (ws v).1.asIdeal.LiesOver v.asIdeal := ⟨h'.symm⟩
   haveI : v.asIdeal.IsMaximal := v.isMaximal
   exact Ideal.inertiaDeg'_pos v.asIdeal (ws v).1.asIdeal

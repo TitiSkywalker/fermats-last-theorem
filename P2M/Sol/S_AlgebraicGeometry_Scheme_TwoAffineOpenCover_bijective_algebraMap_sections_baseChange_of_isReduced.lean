@@ -1,19 +1,21 @@
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_toH0_bijective
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
-import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
-import Theorems.Thm_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
-import Mathlib.RingTheory.LocalProperties.Exactness
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.OrzechProperty
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_toH0_bijective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_baseChangeIsos_structureSheaf
+public import Theorems.Thm_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
+public import Theorems.Thm_TwoChartCech_projective_ker_of_isReduced_of_kerMapBaseChange_bijective
+public import Mathlib.RingTheory.LocalProperties.Exactness
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RingTheory.OrzechProperty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_bijective_algebraMap_sections_baseChange_of_isReduced
 
 set_option autoImplicit false
@@ -127,7 +129,7 @@ theorem bijective_algebraMap_of_forall_finrank_eq_one {B : Type u} [CommRing B] 
       (IsLocalizedModule.map_units (TensorProduct.mk R (Localization.AtPrime P) B 1))
     rw [IsLocalizedModule.map_comp]
     ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    simp
     rw [Algebra.linearMap_apply, map_one, Algebra.TensorProduct.one_def]
   rw [hmap]
   exact hloc

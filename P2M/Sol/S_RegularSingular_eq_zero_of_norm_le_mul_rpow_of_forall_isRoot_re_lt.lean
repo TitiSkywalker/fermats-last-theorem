@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_mul_lt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RegularSingular_eq_zero_of_norm_le_mul_rpow_of_forall_isRoot_re_lt
 
 set_option autoImplicit false
@@ -26,7 +31,7 @@ theorem exists_lt_of_forall_root_lt (q : ℂ[X]) (hq : q ≠ 0) (μ : ℝ) (h : 
 theorem le_exp_div {κ : ℝ} (hκ : 0 < κ) {t : ℝ} (_ht : 0 ≤ t) : t ≤ Real.exp (κ * t) / κ := by
   rw [le_div_iff₀ hκ]
   have := Real.add_one_le_exp (κ * t)
-  nlinarith
+  linarith
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℂ 𝔸] [CompleteSpace 𝔸]
 
@@ -107,7 +112,7 @@ theorem norm_exp_mul_le_aux (N : 𝔸) : ∀ (n : ℕ) (q : ℂ[X]), q.natDegree
           (Complex.exp (-z₀ * s) * -z₀) • (NormedSpace.exp ((s : ℂ) • N) * a)
       rw [hb, ← mul_assoc, ← (hEcomm s).eq, sub_mul, sub_mul, mul_smul, smul_sub, hΛ, Algebra.algebraMap_eq_smul_one,
         smul_one_mul, smul_mul_assoc]
-      simp only [neg_mul, neg_smul, smul_neg, sub_eq_add_neg]
+      simp only [neg_smul, smul_neg, sub_eq_add_neg]
 
     have hε : ∀ s ∈ Set.Ico 0 t, ‖w' s‖ ≤ 0 * ‖w s‖ + C₁ * Real.exp ((μ₁ - z₀.re) * t) * ‖b‖ := by
       intro s hs
@@ -115,7 +120,7 @@ theorem norm_exp_mul_le_aux (N : 𝔸) : ∀ (n : ℕ) (q : ℂ[X]), q.natDegree
       show ‖Complex.exp (-z₀ * s) • (NormedSpace.exp ((s : ℂ) • N) * b)‖ ≤ _
       rw [norm_smul, Complex.norm_exp]
       have h1 := IH b hb0 s hs.1
-      have hre : (-z₀ * (s : ℂ)).re = -z₀.re * s := by simp [Complex.mul_re]
+      have hre : (-z₀ * (s : ℂ)).re = -z₀.re * s := by simp
       rw [hre]
       calc Real.exp (-z₀.re * s) * ‖NormedSpace.exp ((s : ℂ) • N) * b‖
           ≤ Real.exp (-z₀.re * s) * (C₁ * Real.exp (μ₁ * s) * ‖b‖) :=
@@ -138,7 +143,7 @@ theorem norm_exp_mul_le_aux (N : 𝔸) : ∀ (n : ℕ) (q : ℂ[X]), q.natDegree
     have hexp_eq : NormedSpace.exp ((t : ℂ) • N) * a = Complex.exp (z₀ * t) • w t := by
       show _ = Complex.exp (z₀ * t) • (Complex.exp (-z₀ * t) • (NormedSpace.exp ((t : ℂ) • N) * a))
       rw [smul_smul, ← Complex.exp_add, neg_mul, add_neg_cancel, Complex.exp_zero, one_smul]
-    have hre2 : (z₀ * (t : ℂ)).re = z₀.re * t := by simp [Complex.mul_re]
+    have hre2 : (z₀ * (t : ℂ)).re = z₀.re * t := by simp
     rw [hexp_eq, norm_smul, Complex.norm_exp, hre2]
 
     have hE1 : Real.exp (z₀.re * t) ≤ Real.exp (μ * t) :=
@@ -264,7 +269,7 @@ theorem bootstrap (Mop : X →L[ℂ] X) (A : Fin d → X →L[ℂ] X) (L : ℝ) 
     ⟨hyf_pos t, le_trans (mul_le_of_le_one_right hy₀.1.le (Real.exp_le_one_iff.2 (neg_nonpos.2 ht))) hy₀.2⟩
   have hyf_deriv : ∀ t, HasDerivAt yf (-yf t) t := fun t => by
     have := ((Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)).const_mul y₀
-    simpa [yf, mul_comm] using this
+    simpa [mul_comm] using this
 
   let T₁ : ℝ → X → X := fun y x => ∑ k : Fin d, ((y : ℂ) ^ ((k : ℕ) + 1)) • A k x
   let G : ℝ → X := fun t => F (yf t)

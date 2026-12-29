@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_TopFormOrder
-import P2M.Util
-import P2M.Sol.S_NeronModelInfra_TopFormOrder_topFormMap_iotaMulti_ne_zero_and_forall_exists_smul_eq
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_TopFormOrder
+public import P2M.Util
+public import P2M.Sol.S_NeronModelInfra_TopFormOrder_topFormMap_iotaMulti_ne_zero_and_forall_exists_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

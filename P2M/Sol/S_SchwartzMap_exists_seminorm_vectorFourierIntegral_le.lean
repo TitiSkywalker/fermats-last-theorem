@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SchwartzMap_exists_seminorm_vectorFourierIntegral_le
 
 set_option autoImplicit false
@@ -46,7 +52,7 @@ def piFourierSchwartz : SchwartzMap (d → ℝ) ℂ →L[ℝ] SchwartzMap (d →
 theorem piFourierSchwartz_apply (h : SchwartzMap (d → ℝ) ℂ) (ξ : d → ℝ) :
     piFourierSchwartz h ξ = piFourierIntegral (⇑h) ξ := by
   rw [piFourierIntegral_eq_fourier_euclidean]
-  simp only [piFourierSchwartz, ContinuousLinearMap.comp_apply,
+  simp only [ContinuousLinearMap.comp_apply,
     SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply,
     SchwartzMap.fourierTransformCLM_apply]
   rfl
@@ -86,9 +92,9 @@ theorem vectorFourierIntegral_eq_smul_piFourierIntegral
         ZSpan.map_fundamentalDomain]
       congr 1
       ext i j
-      simp [Module.Basis.map_apply, Pi.basisFun_apply, Pi.single_apply, eq_comm]
+      simp [Pi.basisFun_apply, Pi.single_apply, eq_comm]
     rw [this, ZSpan.fundamentalDomain_pi_basisFun]
-    simp [volume_pi, Measure.pi_pi, Real.volume_Ico]
+    simp [volume_pi, Real.volume_Ico]
   have hμF : μ.real (ZSpan.fundamentalDomain b) = c := by
     rw [Measure.real, hμν, Measure.smul_apply, hνF, ENNReal.smul_def, smul_eq_mul, mul_one,
       ENNReal.coe_toReal]
@@ -144,11 +150,11 @@ theorem solution
     have e1 : (fun v => f (b.equivFun.symm v)) =
         ⇑(SchwartzMap.compCLMOfContinuousLinearEquiv ℝ A f) := by
       funext v
-      simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
+      simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply]
       rfl
     have e2 : (fun i => B (b i) y) = T y := funext fun i => (hT y i).symm
     rw [vectorFourierIntegral_eq_smul_piFourierIntegral μ B hB b (⇑f) y, e1, e2]
-    simp only [L, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, SchwartzMap.smul_apply,
+    simp only [L, ContinuousLinearMap.comp_apply, SchwartzMap.smul_apply,
       SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply, piFourierSchwartz_apply,
       Complex.real_smul, c]
 
@@ -160,7 +166,7 @@ theorem solution
   obtain ⟨s, C, -, hle⟩ := Seminorm.bound_of_continuous hp q hq
   refine ⟨s, C, C.coe_nonneg, fun f => ⟨L f, hL f, ?_⟩⟩
   have := Seminorm.le_def.1 hle f
-  simpa [q, Seminorm.comp_apply, Seminorm.smul_apply, NNReal.smul_def, schwartzSeminormFamily] using this
+  simpa [q, Seminorm.comp_apply, Seminorm.smul_apply, NNReal.smul_def] using this
 
 end BFourier
 

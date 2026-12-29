@@ -1,19 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ModPFormFn
-import Definitions.Def_ModularCurve_QAdicPlaceMod
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
-import Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_modularFunctionFieldFullC
-import Theorems.Thm_WeierstrassCurve_natCard_fibre_dvd_jWidth_of_variableChange_orbitMap
-import Theorems.Thm_ModularCurve_ord_jqModC_census_of_char_three
-import Theorems.Thm_ModularCurve_thetaL_jqModC_pow_mul_prod_sq_eq
-import Theorems.Thm_ModularCurve_ssJSet_finite
-import Theorems.Thm_ModularCurve_thetaL_jq_mul_eisenstein4_eq_neg_jq_mul_eisenstein6
-import Theorems.Thm_ModularCurve_theta_coeff
-import Theorems.Thm_ModularCurve_thetaL_coeffMap_eq_coeffMap_single_mul_derivative
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
+public import Theorems.Thm_ModularCurve_modularFunctionFieldC_eq_modularFunctionFieldFullC
+public import Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_modularFunctionFieldFullC
+public import Theorems.Thm_WeierstrassCurve_natCard_fibre_dvd_jWidth_of_variableChange_orbitMap
+public import Theorems.Thm_ModularCurve_ord_jqModC_census_of_char_three
+public import Theorems.Thm_ModularCurve_thetaL_jqModC_pow_mul_prod_sq_eq
+public import Theorems.Thm_ModularCurve_ssJSet_finite
+public import Theorems.Thm_ModularCurve_thetaL_coeffMap_eq_coeffMap_single_mul_derivative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_zero_of_isModPFormFn_one_of_qexpOfWeight_eq_pow
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsElliptic_tateBase
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.coe_towerInclBar ModularCurve.coe_towerSubstBar ModularCurve.coe_heckeBetaBarRingHom ModularCurve.coe_heckeBetaBar ModularCurve.coe_heckeAlphaBar ModularCurve.baseAut_arithmeticGalois ModularCurve.JZero.torsionGaloisRep_apply ModularCurve.coe_arithmeticRingAut_apply ModularCurve.toRingAut_arithmeticGalois ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some
@@ -578,7 +579,7 @@ theorem intLemma_zero (p m e₄ e₆ e g g₂ : ℤ) (hp5 : 5 ≤ p) (hm : 12 * 
     (h1 : 0 ≤ 6 * g + 4 * e) (hdag : g = p * g₂ + (8 * m + 2 * e₄ + 4 * e₆) * e) :
     0 ≤ 12 * g + (8 - 4 * e₄) * e := by
   rcases (show e₄ = 0 ∨ e₄ = 1 by omega) with rfl | rfl
-  · nlinarith
+  · linarith
   · have hle : e ≤ 3 := Int.le_of_dvd (by norm_num) hdvd
     have hcases : e = 1 ∨ e = 3 := by
       interval_cases e
@@ -588,7 +589,7 @@ theorem intLemma_zero (p m e₄ e₆ e g g₂ : ℤ) (hp5 : 5 ≤ p) (hm : 12 * 
     rcases hcases with rfl | rfl
     · omega
     ·
-      have hg : g = p * (g₂ + 2) - 4 := by rw [hdag]; nlinarith
+      have hg : g = p * (g₂ + 2) - 4 := by rw [hdag]; linarith
       have hk : 1 ≤ g₂ + 2 := by
         by_contra hk
         have hk' : g₂ + 2 ≤ 0 := by omega
@@ -600,7 +601,7 @@ theorem intLemma_1728 (p m e₄ e₆ e g g₂ : ℤ) (hp5 : 5 ≤ p) (hm : 12 * 
     (h1 : 0 ≤ 6 * g + 3 * e) (hdag : g = p * g₂ + (6 * m + 2 * e₄ + 2 * e₆) * e) :
     0 ≤ 12 * g + (6 - 6 * e₆) * e := by
   rcases (show e₆ = 0 ∨ e₆ = 1 by omega) with rfl | rfl
-  · nlinarith
+  · linarith
   · have hle : e ≤ 2 := Int.le_of_dvd (by norm_num) hdvd
     have hcases : e = 1 ∨ e = 2 := by
       interval_cases e
@@ -608,7 +609,7 @@ theorem intLemma_1728 (p m e₄ e₆ e g g₂ : ℤ) (hp5 : 5 ≤ p) (hm : 12 * 
       · exact Or.inr rfl
     rcases hcases with rfl | rfl
     · omega
-    · have hg : g = p * (g₂ + 1) - 3 := by rw [hdag]; nlinarith
+    · have hg : g = p * (g₂ + 1) - 3 := by rw [hdag]; linarith
       have hk : 1 ≤ g₂ + 1 := by
         by_contra hk
         have hk' : g₂ + 1 ≤ 0 := by omega
@@ -627,9 +628,9 @@ theorem intLemma_cusp (p m e₄ e₆ e g : ℤ) (hp5 : 5 ≤ p) (hm : 12 * m + 4
     0 < 12 * g + (8 - 4 * e₄) * (-e) + (6 - 6 * e₆) * (-e) - 12 * (m * (-e)) := by
   have h1 : (8 - 4 * e₄) * (-e) + (6 - 6 * e₆) * (-e) - 12 * (m * (-e)) = (p - 15) * e := by
     have : (12 * m + 4 * e₄ + 6 * e₆) * e = (p - 1) * e := by rw [hm]
-    nlinarith
+    linarith
   have h2 : 0 ≤ (p - 5) * e := mul_nonneg (by omega) he.le
-  nlinarith
+  linarith
 
 theorem intLemma_three (e g t : ℤ) (he : 0 < e) (he6 : e ≤ 6) (h1 : 0 ≤ 6 * g + 7 * e)
     (ht : g + e = 3 * t) : 0 ≤ g + e := by

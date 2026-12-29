@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Theorems.Thm_FormalGroup_subst_nthSeries_invDiff_mul_derivative
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Theorems.Thm_FormalGroup_subst_nthSeries_invDiff_mul_derivative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_FormalGroup_exists_nthSeries_eq_qfold_of_isUnit
 
 set_option autoImplicit false
@@ -31,8 +36,8 @@ private theorem fin_two_finsupp_cases (d : Fin 2 →₀ ℕ) (hd : d 0 + d 1 ≤
   rcases Nat.eq_zero_or_pos (d 0) with h0 | h0
   · rcases Nat.eq_zero_or_pos (d 1) with h1 | h1
     · refine Or.inl (hext 0 ?_ ?_)
-      · simpa using h0
-      · simpa using h1
+      · exact h0
+      · exact h1
     · have h1' : d 1 = 1 := le_antisymm (by omega) h1
       refine Or.inr (Or.inr (hext _ ?_ ?_))
       · rw [Finsupp.single_eq_of_ne (by decide : (0 : Fin 2) ≠ 1)]

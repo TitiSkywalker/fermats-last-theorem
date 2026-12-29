@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_twistedConj_prod_mul_eq_mul_integral_integral_of_sigmaCentralizer
 
 set_option autoImplicit false
@@ -387,7 +392,7 @@ theorem solution
     (fun x => W₁ x.1 * W₂ x.2) hw0 (fun x => mul_nonneg (hW₁0 _) (hW₂0 _)) hwm hWm hw1
     (fun x hx => by
       have := hsec x hx
-      simpa only [Prod.fst_mul, Prod.snd_mul] using this)
+      simpa only [Prod.fst_mul] using this)
   rw [hswap]
   have hWc : Continuous fun x : G₁ × G₂ => ((W₁ x.1 * W₂ x.2 : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp ((hW₁c.comp continuous_fst).mul (hW₂c.comp continuous_snd))

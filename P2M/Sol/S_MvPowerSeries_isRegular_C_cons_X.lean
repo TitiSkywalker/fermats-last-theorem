@@ -1,6 +1,12 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.Regular.RegularSequence
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_isRegular_C_cons_X
 
 set_option autoImplicit false
@@ -218,8 +224,7 @@ theorem isRegular_C_cons_X (n : ℕ) {ϖ : R} (hϖ : ϖ ∈ nonZeroDivisors R) (
     intro φ hφ
     cases i with
     | zero =>
-      simp only [List.take_zero, Ideal.ofList_nil, Submodule.bot_smul, Submodule.mem_bot,
-        List.getElem_cons_zero] at hφ ⊢
+      simp only [List.take_zero, Ideal.ofList_nil, Submodule.bot_smul, List.getElem_cons_zero] at hφ ⊢
       rw [smul_eq_mul] at hφ
 
       ext m

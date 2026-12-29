@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_forall_sub_algebraMap_mem_adicCompletionIntegers
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_mem_range_algebraMap_of_forall_apply_mul_eq_one
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -43,7 +48,7 @@ lemma eq_one_of_forall_pow_norm_sub_one_le {u : ℂ} (h : ∀ n : ℕ, ‖u ^ n 
         _ = ‖u ^ (2 ^ (j + 1)) - 1‖ := by rw [← norm_mul, ← h2]
   by_contra hne
   have hd : 0 < ‖u - 1‖ := by
-    simpa [norm_pos_iff, sub_eq_zero] using hne
+    simpa [sub_eq_zero] using hne
   obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt ((2 : ℝ)⁻¹ / ‖u - 1‖) (by norm_num : (1 : ℝ) < 3 / 2)
   have h1 : (3 / 2 : ℝ) ^ j * ‖u - 1‖ ≤ 2⁻¹ := (key j).trans (h _)
   have h2 : (2 : ℝ)⁻¹ < (3 / 2 : ℝ) ^ j * ‖u - 1‖ := by
@@ -311,7 +316,7 @@ theorem exists_mem_sub_normAtPlace_lt_off (J : (FractionalIdeal (RingOfIntegers 
   have hC : 0 < latticeC F + 1 := by linarith [latticeC_nonneg F]
   obtain ⟨η, hηJ, hη0, hsmall⟩ := exists_ne_zero_small_off J w₀ (div_pos hε hC)
   obtain ⟨a, haJ, hclose⟩ := exists_mem_sub_normAtPlace_lt J hηJ hη0 {w₀}
-    (fun w hw => hsmall w (by simpa using hw)) z
+    (fun w hw => hsmall w (hw)) z
   refine ⟨a, haJ, fun w hw => ?_⟩
   have h := hclose w (by simpa using hw)
   rwa [div_mul_cancel₀ _ hC.ne'] at h
@@ -377,7 +382,7 @@ private lemma exists_pow_subset_of_mem_nhds
     (γ.isUnit.map MonoidWithZeroHom.ValueGroup₀.embedding).ne_zero
   obtain ⟨k, hk⟩ := exists_exp_neg_natCast_lt hγ0
   refine ⟨k, fun y hy hle => hut (hγ ?_)⟩
-  simp only [Set.mem_setOf_eq]
+  simp only
   show Valued.v.restrict y < γ.1
   rw [Valuation.restrict_lt_iff_lt_embedding]
   exact lt_of_le_of_lt hle hk
@@ -424,7 +429,7 @@ theorem exists_level_smul_integral_subset {U : Set 𝔸f} (hU : U ∈ nhds (0 : 
       rw [map_pow, ← exp_neg_one_pow]
       refine pow_le_pow_left' ?_ _
       have := (v.intValuation_le_pow_iff_mem (π v) 1).mpr (by simpa using hπmem v)
-      simpa using this
+      exact this
     have h2 : (∏ w ∈ hIfin.toFinset.erase v, v.intValuation (π w ^ k w)) ≤ 1 :=
       Finset.prod_le_one (fun _ _ => zero_le') (fun w _ => v.intValuation_le_one _)
     calc (∏ w ∈ hIfin.toFinset.erase v, v.intValuation (π w ^ k w))
@@ -715,7 +720,7 @@ theorem valuation_le_one_of_mem_inv_pow {v₀ v : HeightOneSpectrum (RingOfInteg
         FractionalIdeal (RingOfIntegers F)⁰ F) := by
     rw [← map_pow, FractionalIdeal.coe_mk0]
     refine (FractionalIdeal.mem_coeIdeal _).mpr ⟨y, ?_, rfl⟩
-    simpa [primeNZD, SubmonoidClass.coe_pow] using hy
+    simpa [primeNZD] using hy
   have hmem1 : b * algebraMap (RingOfIntegers F) F y
       ∈ (1 : FractionalIdeal (RingOfIntegers F)⁰ F) := by
     have h := FractionalIdeal.mul_mem_mul hb hyc
@@ -818,7 +823,7 @@ theorem exists_minkowskiBound_mul_inv_pow_lt (v₀ : HeightOneSpectrum (RingOfIn
     have hlt : A₀ * q ^ m < (T / B₁).toReal := by
       have h1 : A₀ * q ^ m ≤ (A₀ + 1) * q ^ m := by
         have := pow_nonneg hq0 m
-        nlinarith
+        linarith
       have h2 : (A₀ + 1) * q ^ m < (T / B₁).toReal := by
         have h3 := mul_lt_mul_of_pos_left hm (by linarith : (0 : ℝ) < A₀ + 1)
         rwa [mul_div_cancel₀ _ (by linarith : (A₀ + 1) ≠ 0)] at h3
@@ -1055,7 +1060,7 @@ theorem exists_nhds_forall_perp_imp_global {ψ : AddChar 𝔸 ℂ} (hψ : IsGlob
   have hsub : Set.singleton (0 : 𝔸) ×ˢ C ⊆ {p : 𝔸 × 𝔸 | ‖ψ (p.1 * p.2) - 1‖ < 2⁻¹} := by
     rintro ⟨y, b⟩ ⟨hy, -⟩
     rcases hy with rfl
-    simp [AddChar.map_zero_eq_one]
+    simp
   obtain ⟨U, V, hUopen, -, hU0, hCV, hUV⟩ :=
     generalized_tube_lemma isCompact_singleton hCcomp hopen hsub
   refine ⟨U, hUopen.mem_nhds (hU0 rfl), fun y hyU hyperp x => ?_⟩

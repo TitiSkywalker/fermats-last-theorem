@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_FunctionFieldPullback
-import Definitions.Def_FLTPrelim_GaloisRep
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_Affine_valuation_placeOf_smul_of_algEquiv
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_FunctionFieldPullback
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_Affine_valuation_placeOf_smul_of_algEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine
 open scoped Polynomial.Bivariate

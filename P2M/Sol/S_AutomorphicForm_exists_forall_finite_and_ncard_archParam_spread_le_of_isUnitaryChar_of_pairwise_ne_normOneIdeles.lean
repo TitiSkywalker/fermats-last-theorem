@@ -1,11 +1,15 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Theorems.Thm_AutomorphicForm_isUnramifiedCharAt_and_archLocalChar_mul_inv_eq_cpow_of_archLocalChar_eq_of_localChar_eq
-import Theorems.Thm_NumberField_TateGlobal_exists_int_sum_mult_mul_mul_log_eq_two_pi_mul_of_isIdeleClassChar_of_archLocalChar_eq_cpow
-import Theorems.Thm_NumberField_exists_forall_finite_and_ncard_setOf_sum_mult_mul_sub_mul_log_unit_le_mul_one_add_pow
-import Theorems.Thm_NumberField_TateGlobal_exists_forall_finite_and_card_le_of_archLocalChar_eq_cpow_const_of_pairwise_ne_normOneIdeles
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_AutomorphicForm_isUnramifiedCharAt_and_archLocalChar_mul_inv_eq_cpow_of_archLocalChar_eq_of_localChar_eq
+public import Theorems.Thm_NumberField_TateGlobal_exists_int_sum_mult_mul_mul_log_eq_two_pi_mul_of_isIdeleClassChar_of_archLocalChar_eq_cpow
+public import Theorems.Thm_NumberField_exists_forall_finite_and_ncard_setOf_sum_mult_mul_sub_mul_log_unit_le_mul_one_add_pow
+public import Theorems.Thm_NumberField_TateGlobal_exists_forall_finite_and_card_le_of_archLocalChar_eq_cpow_const_of_pairwise_ne_normOneIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_forall_finite_and_ncard_archParam_spread_le_of_isUnitaryChar_of_pairwise_ne_normOneIdeles
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_b
@@ -123,7 +127,7 @@ theorem solution
           (τμ e w₀ - τμ e' w₀) * ((v.mult : ℝ) * Real.log (v ((algebraMap (𝓞 K) K) ε))) := by
       intro v
       have : (((ε : 𝓞 K)) : K) = (algebraMap (𝓞 K) K) ε := rfl
-      simp only [hσ, this]; ring
+      simp only [hσ]; ring
     rw [Finset.sum_congr rfl fun v _ => e1 v, Finset.sum_sub_distrib, hn, ← Finset.mul_sum, h0, mul_zero, sub_zero]
 
   have F2 : ∀ q s, (Fib q s).Finite ∧ (Fib q s).ncard ≤ N := by
@@ -140,7 +144,7 @@ theorem solution
         (fun i v x => by
           rw [(key _ _ (hall i).1 he₁c (hall i).2.1).2.2.2 v x]
           have hsv : τμ (i : ιE) v - τμ (i : ιE) w₀ = τμ e₁ v - τμ e₁ w₀ := by
-            have := congrFun (hall i).2.2 v; simpa [hσ] using this
+            have := congrFun (hall i).2.2 v; simpa using this
           have : τμ (i : ιE) v - τμ e₁ v = τμ (i : ιE) w₀ - τμ e₁ w₀ := by linarith
           rw [this])
         (fun i j hij => by
@@ -150,7 +154,7 @@ theorem solution
           intro h
           apply hne
           have : μ (i : ιE) z * (μ e₁ z)⁻¹ = μ (j : ιE) z * (μ e₁ z)⁻¹ := by
-            simpa [MonoidHom.mul_apply, MonoidHom.inv_apply] using h
+            simpa [MonoidHom.mul_apply] using h
           exact mul_right_cancel this)
       haveI := H.1
       refine ⟨Set.toFinite _, ?_⟩
@@ -163,7 +167,7 @@ theorem solution
       ⋃ q ∈ Pfin, ⋃ s ∈ (hSfin q).1.toFinset, Fib q s := by
     intro e he
     obtain ⟨hec, hsp⟩ := he
-    simp only [Set.mem_iUnion, Finset.mem_coe, Set.Finite.mem_toFinset, exists_prop]
+    simp only [Set.mem_iUnion, Set.Finite.mem_toFinset, exists_prop]
     refine ⟨pat e, ?_, σ e, F1 e hec hsp, hec, rfl, rfl⟩
     simp only [hpat, hPfin, Finset.mem_product, Fintype.mem_piFinset, Finset.mem_Icc, Finset.mem_range]
     refine ⟨fun v => abs_le.1 (hM₀ e hec v), ?_⟩

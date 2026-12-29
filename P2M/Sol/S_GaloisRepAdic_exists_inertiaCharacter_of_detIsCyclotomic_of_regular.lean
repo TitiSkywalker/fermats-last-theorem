@@ -1,23 +1,26 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Adic
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Theorems.Thm_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_wild
-import Theorems.Thm_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Theorems.Thm_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq
-import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import Theorems.Thm_GaloisRepAdic_charpoly_residual
-import Theorems.Thm_TWLoc_frobenius_conj_mul_pow_inv_wild
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
-import Theorems.Thm_ValuationSubring_exists_inertiaCharacter_eq_comp_of_forall_cyclotomic_eq_one
-import Theorems.Thm_GaloisRepAdic_toMatrix_sub_one_apply_mem_maximalIdeal_of_residual_isUnramifiedAt
-import Theorems.Thm_GaloisRepAdic_det_eq_one_of_detIsCyclotomic_of_mem_inertiaSubgroupIn
-import Theorems.Thm_LinearMap_exists_apply_basis_eq_smul_of_mul_eq_pow_mul_of_toMatrix_sub_one_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Adic
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Theorems.Thm_GaloisRepAdic_apply_eq_one_of_mem_inertiaSubgroupIn_of_wild
+public import Theorems.Thm_ValuationSubring_inertiaCharacter_eq_one_of_cyclotomic_eq_one
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Theorems.Thm_LinearMap_exists_basis_apply_eq_smul_of_charpoly_map_residue_eq
+public import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+public import Theorems.Thm_GaloisRepAdic_charpoly_residual
+public import Theorems.Thm_TWLoc_frobenius_conj_mul_pow_inv_wild
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+public import Theorems.Thm_ValuationSubring_conj_mem_inertiaSubgroupIn_of_mem_inertiaSubgroupIn_smul
+public import Theorems.Thm_ValuationSubring_exists_inertiaCharacter_eq_comp_of_forall_cyclotomic_eq_one
+public import Theorems.Thm_GaloisRepAdic_toMatrix_sub_one_apply_mem_maximalIdeal_of_residual_isUnramifiedAt
+public import Theorems.Thm_GaloisRepAdic_det_eq_one_of_detIsCyclotomic_of_mem_inertiaSubgroupIn
+public import Theorems.Thm_LinearMap_exists_apply_basis_eq_smul_of_mul_eq_pow_mul_of_toMatrix_sub_one_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_exists_inertiaCharacter_of_detIsCyclotomic_of_regular
 
 set_option autoImplicit false
@@ -114,7 +117,7 @@ theorem solution
     have hrel : ρ.ρ φ₀ * ρ.ρ σ = ρ.ρ σ ^ q * ρ.ρ φ₀ := by
       have h := htame σ hσ
       have h2 := congrArg (· * ρ.ρ φ₀) h
-      simp only [mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one] at h2
+      simp only [← map_mul, inv_mul_cancel, map_one, mul_one] at h2
       rw [← map_pow]
       simpa [mul_assoc] using h2
     exact LinearMap.exists_apply_basis_eq_smul_of_mul_eq_pow_mul_of_toMatrix_sub_one_mem hH b (ρ.ρ φ₀) (ρ.ρ σ)
@@ -148,7 +151,7 @@ theorem solution
     have hm : LinearMap.toMatrix b b (ρ.ρ σ) = Matrix.diagonal ![x, y] := by
       ext i j
       rw [LinearMap.toMatrix_apply]
-      fin_cases j <;> fin_cases i <;> simp [hx0, hy1, Matrix.diagonal]
+      fin_cases j <;> fin_cases i <;> simp [hx0, hy1]
     rw [← LinearMap.det_toMatrix b, hm, Matrix.det_diagonal]
     simp [Fin.prod_univ_two]
   have hξ_inv_apply : ∀ σ (hσ : σ ∈ P₀.inertiaSubgroupIn ℚ), ρ.ρ σ (b 1) = (((ξ σ)⁻¹ : Rˣ) : R) • b 1 := by
@@ -181,7 +184,7 @@ theorem solution
     have h := htame σ hσ
     have hrel : ρ.ρ φ₀ * ρ.ρ σ = ρ.ρ σ ^ q * ρ.ρ φ₀ := by
       have h2 := congrArg (· * ρ.ρ φ₀) h
-      simp only [mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one] at h2
+      simp only [mul_assoc, ← map_mul, inv_mul_cancel, mul_one] at h2
       rw [← map_pow]
       simpa [mul_assoc] using h2
     have hpow : ∀ n : ℕ, (ρ.ρ σ ^ n) (b 0) = (((ξ σ : Rˣ) : R) ^ n) • b 0 := by
@@ -204,7 +207,7 @@ theorem solution
       have h1 : (ρ.ρ φ₀⁻¹ * ρ.ρ φ₀) (b 0) = b 0 := by rw [hinv, Module.End.one_apply]
       rw [Module.End.mul_apply, hb0, map_smul] at h1
       have h2 := congrArg (fun v => b.repr v 0) h1
-      simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Module.Basis.repr_self, Finsupp.single_eq_same] at h2
+      simp only [map_smul, Finsupp.smul_apply, Module.Basis.repr_self, Finsupp.single_eq_same] at h2
       exact IsUnit.of_mul_eq_one _ h2
     have heq' : ((ξ σ : Rˣ) : R) ^ q = ((ξ σ : Rˣ) : R) := (ha_unit.mul_left_cancel heq).symm
     apply Units.ext

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
-import Theorems.Thm_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
-import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
+public import Theorems.Thm_Rat_forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg
+public import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_isDefiniteRamifiedExactlyAt_neg_one_neg_one_two
 
 set_option autoImplicit false
@@ -35,14 +40,14 @@ theorem main : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt (-1 : ℚ) (-1) 2 :
     have : (1 : 𝓞 ℚ) ∈ w.asIdeal := by
       have := w.asIdeal.neg_mem_iff.mpr h
       push_cast at this
-      simpa using this
+      exact this
     exact w.isPrime.ne_top ((Ideal.eq_top_iff_one _).mpr this)
   have hiso : ∀ w : HeightOneSpectrum (𝓞 ℚ), ((2 : ℕ) : 𝓞 ℚ) ∉ w.asIdeal →
       ∃ z x y : w.adicCompletion ℚ, ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
         z ^ 2 - (algebraMap ℚ (w.adicCompletion ℚ) (-1)) * x ^ 2 - (algebraMap ℚ (w.adicCompletion ℚ) (-1)) * y ^ 2 = 0 := by
     intro w hw
-    have h := Rat.exists_ternary_isotropic_adicCompletion_of_intCast_notMem (-1) (-1) w (by simpa using hw) (hunit w) (hunit w)
-    simpa using h
+    have h := Rat.exists_ternary_isotropic_adicCompletion_of_intCast_notMem (-1) (-1) w (hw) (hunit w) (hunit w)
+    exact h
   have hpar := Rat.forall_not_ternary_isotropic_iff_mem_of_forall_isotropic_of_neg (-1) (-1) (by norm_num) (by norm_num)
     2 Nat.prime_two hiso v
 

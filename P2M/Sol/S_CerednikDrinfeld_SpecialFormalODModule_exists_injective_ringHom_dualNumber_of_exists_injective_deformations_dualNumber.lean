@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isSpecial_and_hasHeight_four_of_isIso_of_isArtinianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_injective_ringHom_dualNumber_of_exists_injective_deformations_dualNumber
 attribute [-instance] instTopologicallyFGOfFiniteType
 
@@ -25,7 +30,7 @@ theorem isIso_id (X : FormalODModule q B) : (FormalODModule.Hom.id X).IsIso :=
   ⟨FormalODModule.Hom.id X, FormalODModule.Hom.ext (Series.comp_id _), FormalODModule.Hom.ext (Series.comp_id _)⟩
 
 theorem Series.map_id' {B' : Type} [CommRing B'] (f : B →+* B') : (Series.id B).map f = Series.id B' := by
-  funext i; simp [Series.map, Series.id, MvPowerSeries.map_X]
+  funext i; simp [Series.id, MvPowerSeries.map_X]
 
 end TTR
 p2m_reactivate "P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_injective_ringHom_dualNumber_of_exists_injective_deformations_dualNumber.TTR"

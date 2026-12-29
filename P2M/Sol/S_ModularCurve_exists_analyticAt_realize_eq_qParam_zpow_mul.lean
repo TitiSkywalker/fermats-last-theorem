@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionary
-import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
-import Theorems.Thm_ModularCurve_realize_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionary
+public import Theorems.Thm_ModularCurve_exists_modularForm_mul_qExpansion_eq_of_mem_laurentBaseChange
+public import Theorems.Thm_ModularCurve_realize_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_analyticAt_realize_eq_qParam_zpow_mul
 attribute [-simp] ModularCurve.jqNModC_one ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -68,7 +73,7 @@ theorem C2Aux.order_coe_eq {φ : PowerSeries ℂ} {n : ℕ} (hn : PowerSeries.co
   · exact HahnSeries.order_le_of_coeff_ne_zero (by rwa [HahnSeries.ofPowerSeries_apply_coeff])
   · have hφ : (φ : LaurentSeries ℂ) ≠ 0 := fun h0 => hn (by
       have := congrArg (fun y : LaurentSeries ℂ => y.coeff (n : ℤ)) h0
-      simpa [HahnSeries.ofPowerSeries_apply_coeff] using this)
+      simpa using this)
     have hc : (φ : LaurentSeries ℂ).coeff (φ : LaurentSeries ℂ).order ≠ 0 := by
       rw [← HahnSeries.leadingCoeff_eq]; exact HahnSeries.leadingCoeff_ne_zero.mpr hφ
     by_contra hle

@@ -1,11 +1,17 @@
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Valuation.LocalSubring
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_exists_toValuationSubring_eq_comap_ringHom
 
 set_option autoImplicit false
@@ -89,7 +95,7 @@ private theorem inv_mem_of_notMem_maximalIdeal {b : integralClosure (Kx) F}
   obtain ⟨u, hu⟩ := hbU
   have hcoe : (((u⁻¹ : Aˣ) : A) : F) * (b : F) = 1 := by
     have h1 : ((u⁻¹ : Aˣ) : A) * ⟨(b : F), hbA⟩ = 1 := by rw [← hu]; exact u.inv_mul
-    have := congrArg (Subtype.val : A → F) h1; simpa using this
+    have := congrArg (Subtype.val : A → F) h1; exact this
   exact (eq_inv_of_mul_eq_one_left hcoe) ▸ ((u⁻¹ : Aˣ) : A).2
 
 omit [CharZero K] in

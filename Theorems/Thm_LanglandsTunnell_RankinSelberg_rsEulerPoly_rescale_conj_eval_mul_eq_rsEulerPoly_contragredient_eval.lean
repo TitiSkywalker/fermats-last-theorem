@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_rsEulerPoly_rescale_conj_eval_mul_eq_rsEulerPoly_contragredient_eval
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_rsEulerPoly_rescale_conj_eval_mul_eq_rsEulerPoly_contragredient_eval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

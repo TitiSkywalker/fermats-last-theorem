@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_TameCharacter
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_exists_admissible_smallConstants_tameFixed
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_GaloisRep_TameCharacter
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_exists_admissible_smallConstants_tameFixed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicClosure.Rat.isGalois
 attribute [-simp] WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply
 

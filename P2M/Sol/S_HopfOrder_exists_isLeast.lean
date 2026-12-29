@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_CartierDual
-import Theorems.Thm_HopfOrder_exists_isGreatest
-import Theorems.Thm_HopfOrder_exists_dual_hopfOrder
-import Theorems.Thm_HopfOrder_exists_predual_hopfOrder
-import Theorems.Thm_HopfOrder_mem_of_forall_mem_dual_apply_mem_range
-import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Theorems.Thm_HopfOrder_exists_isGreatest
+public import Theorems.Thm_HopfOrder_exists_dual_hopfOrder
+public import Theorems.Thm_HopfOrder_exists_predual_hopfOrder
+public import Theorems.Thm_HopfOrder_mem_of_forall_mem_dual_apply_mem_range
+public import Theorems.Thm_HopfAlgebra_algebra_etale_of_module_finite_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfOrder_exists_isLeast
 
 set_option autoImplicit false

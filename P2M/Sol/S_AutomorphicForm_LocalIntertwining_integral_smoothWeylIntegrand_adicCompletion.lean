@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Definitions.Def_NumberField_Completion_Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_LocalIntertwining_integral_smoothWeylIntegrand_adicCompletion
 
 set_option autoImplicit false
@@ -151,7 +157,7 @@ private theorem ord_ofMul_of_mem {x : Lˣ} (hx : (x : L) ∈ A) {n : ℕ}
   have h := ord_spec A (coe_mk_ne_zero A x hx rfl) one_ne_zero
     (b := 1) (by push_cast; exact mul_one _) hspan
     (by rw [span_singleton_eq_top.mpr isUnit_one, pow_zero, one_eq_top])
-  simpa using h
+  exact h
 
 private theorem ord_ofMul_mk0_of_irreducible {ϖ : A} (hϖ : Irreducible ϖ)
     (h0 : ((ϖ : A) : L) ≠ 0) :
@@ -202,7 +208,7 @@ private theorem ord_eq_zero_iff (x : Lˣ) :
         from Subtype.ext rfl]
       rw [span_singleton_eq_top.mpr u.isUnit, pow_zero, one_eq_top]
     have := ord_ofMul_of_mem A hmem hspan
-    simpa using this
+    exact this
 
 end ValuationOrd
 end M4aP2DGK.FinGK
@@ -338,8 +344,7 @@ private theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion 
       = (Nat.card (ResidueField (v.adicCompletionIntegers F)) : ℝ≥0∞)
         * μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
-  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have hϖ0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   have hTopen : IsOpen (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
       (v.adicCompletionIntegers F : Set (v.adicCompletion F))) :=
     (NumberField.isOpenAdicCompletionIntegers F v).smul₀ hϖ0
@@ -364,8 +369,7 @@ private theorem measure_integers_eq_card_mul [MeasurableSpace (v.adicCompletion 
     _ = ∑' k : ResidueField (v.adicCompletionIntegers F),
           μ (((Quotient.out k : v.adicCompletionIntegers F) : v.adicCompletion F) +ᵥ
             (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
-              (v.adicCompletionIntegers F : Set (v.adicCompletion F)))) := by
-        exact tsum_congr fun k => by rw [hbridge k]
+              (v.adicCompletionIntegers F : Set (v.adicCompletion F)))) := tsum_congr fun k => by rw [hbridge k]
     _ = ∑' _ : ResidueField (v.adicCompletionIntegers F),
           μ (((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) •
             (v.adicCompletionIntegers F : Set (v.adicCompletion F))) := by
@@ -457,8 +461,7 @@ private theorem distribHaarChar_adicCompletion (x : (v.adicCompletion F)ˣ) :
       = ((Ideal.absNorm v.asIdeal : ℝ≥0))
           ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x))) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (v.adicCompletionIntegers F)
-  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    simpa using (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
+  have h0 : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := (Subtype.coe_injective.ne_iff.mpr hϖ.ne_zero)
   set w : (v.adicCompletion F)ˣ := Units.mk0 _ h0 with hw
   set k : ℤ := ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul x) with hk
   set y : (v.adicCompletion F)ˣ := x * w ^ (-k) with hy
@@ -749,7 +752,7 @@ private theorem isOpenEmbedding_val :
   have hr : Set.range (Units.val : (v.adicCompletion F)ˣ → v.adicCompletion F)
       = {(0 : v.adicCompletion F)}ᶜ := by
     ext x
-    simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
+    simp only [Set.mem_range, Set.mem_singleton_iff]
     exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
   rw [hr]
   exact isClosed_singleton.isOpen_compl
@@ -765,16 +768,16 @@ private theorem smul_set_eq_preimage {c : v.adicCompletion F} (hc : c ≠ 0)
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
-    simpa [smul_eq_mul, inv_mul_cancel_left₀ hc] using hy
+    simpa [inv_mul_cancel_left₀ hc] using hy
   · intro hx
-    exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
+    exact ⟨c⁻¹ * x, hx, by simp [mul_inv_cancel_left₀ hc]⟩
 
 private theorem isOpen_smul_set {c : v.adicCompletion F} (hc : c ≠ 0)
     {S : Set (v.adicCompletion F)} (hS : IsOpen S) :
     IsOpen (c • S) := by
   have h : c • S = (Homeomorph.mulLeft₀ c hc) '' S := by
     ext x
-    simp [Homeomorph.coe_mulLeft₀, Set.mem_smul_set, smul_eq_mul, Set.mem_image]
+    simp [Homeomorph.coe_mulLeft₀, Set.mem_smul_set, Set.mem_image]
   rw [h]
   exact (Homeomorph.mulLeft₀ c hc).isOpenMap _ hS
 
@@ -783,9 +786,9 @@ private theorem image_val_smul (g : (v.adicCompletion F)ˣ) (A : Set (v.adicComp
   ext x
   constructor
   · rintro ⟨u, ⟨a, ha, rfl⟩, rfl⟩
-    exact ⟨(a : v.adicCompletion F), ⟨a, ha, rfl⟩, by simp [smul_eq_mul]⟩
+    exact ⟨(a : v.adicCompletion F), ⟨a, ha, rfl⟩, by simp⟩
   · rintro ⟨y, ⟨a, ha, rfl⟩, rfl⟩
-    exact ⟨g * a, ⟨a, ha, rfl⟩, by simp [smul_eq_mul]⟩
+    exact ⟨g * a, ⟨a, ha, rfl⟩, by simp⟩
 
 variable {ϖ : v.adicCompletionIntegers F}
 
@@ -826,7 +829,7 @@ private theorem mem_genShell_iff (hϖ : Irreducible ϖ) {k : ℤ} {x : v.adicCom
   · rintro ⟨y, hy, rfl⟩
     have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
     have hu : Units.mk0 _ hx = piUnit hϖ ^ k * Units.mk0 y hy0 :=
-      Units.ext (by simp [smul_eq_mul])
+      Units.ext (by simp)
     rw [hu, ord_ofMul_mul, ord_ofMul_zpow_piUnit hϖ,
       (mem_shellSet_iff_ord_eq hϖ 0 hy0).mp hy]
     simp
@@ -852,14 +855,14 @@ private theorem genShell_disjoint (hϖ : Irreducible ϖ) :
   have hx : x ≠ 0 := by
     rcases hxk with ⟨y, hy, rfl⟩
     have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
-    simp only [smul_eq_mul]
+    simp only
     exact mul_ne_zero (Units.ne_zero _) hy0
   exact hkl (((mem_genShell_iff hϖ hx).mp hxk).symm.trans ((mem_genShell_iff hϖ hx).mp hxl))
 
 private theorem iUnion_genShell (hϖ : Irreducible ϖ) :
     (⋃ k : ℤ, genShell hϖ k) = {(0 : v.adicCompletion F)}ᶜ := by
   ext x
-  simp only [Set.mem_iUnion, Set.mem_compl_iff, Set.mem_singleton_iff]
+  simp only [Set.mem_iUnion, Set.mem_singleton_iff]
   constructor
   · rintro ⟨k, y, hy, rfl⟩
     have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
@@ -895,7 +898,7 @@ private theorem mulMeasure_eq_of_subset_smul_shell (hϖ : Irreducible ϖ)
     show modulus ((w : v.adicCompletion F) • y) = modulus (w : v.adicCompletion F)
     have hval : (w : v.adicCompletion F) • y
         = ((w * Units.mk0 y hy0 : (v.adicCompletion F)ˣ) : v.adicCompletion F) := by
-      simp [smul_eq_mul]
+      simp
     rw [hval, modulus_coe_units, map_mul]
     have h1 : distribHaarChar (v.adicCompletion F) (Units.mk0 y hy0) = 1 := by
       rw [LocalHaarModulus.distribHaarChar_adicCompletion,
@@ -906,7 +909,7 @@ private theorem mulMeasure_eq_of_subset_smul_shell (hϖ : Irreducible ϖ)
     intro x hx
     rcases hsub hx with ⟨y, hy, rfl⟩
     have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff, smul_eq_mul]
+    simp only [Set.mem_singleton_iff, smul_eq_mul]
     exact mul_ne_zero w.ne_zero hy0
   rw [mulMeasure, withDensity_apply _ hS, Measure.restrict_restrict hS,
     Set.inter_eq_left.mpr hS0,
@@ -951,7 +954,7 @@ private theorem mulMeasure_units_smul (hϖ : Irreducible ϖ) (u : (v.adicComplet
         ⊆ ((u * w : (v.adicCompletion F)ˣ) : v.adicCompletion F) • shellSet hϖ 0 := by
       rintro x ⟨y, hy, rfl⟩
       rcases hsub₁ hy with ⟨z, hz, rfl⟩
-      exact ⟨z, hz, by simp [smul_eq_mul, mul_assoc]⟩
+      exact ⟨z, hz, by simp [mul_assoc]⟩
     rw [mulMeasure_eq_of_subset_smul_shell μ hϖ (u * w) (hmeasU k) hsub₂,
       mulMeasure_eq_of_subset_smul_shell μ hϖ w (hmeasT k) hsub₁,
       measure_units_smul μ u]
@@ -994,7 +997,7 @@ private theorem isMulLeftInvariant_mulHaar (hϖ : Irreducible ϖ) :
   intro g A hA
   have hpre : (fun h => g * h) ⁻¹' A = g⁻¹ • A := by
     ext a
-    simp [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul]
+    simp [Set.mem_smul_set_iff_inv_smul_mem]
   have hApre : MeasurableSet ((fun h => g * h) ⁻¹' A) :=
     hA.preimage (measurable_const_mul g)
   rw [hpre] at hApre ⊢
@@ -1016,7 +1019,7 @@ private theorem isFiniteMeasureOnCompacts_mulHaar (hϖ : Irreducible ϖ) :
         : v.adicCompletion F) • shellSet hϖ 0 := by
     intro x hx
     refine Set.mem_iUnion.mpr ⟨⟨x, hx⟩, 1, one_mem_shellSet_zero hϖ, ?_⟩
-    simp [smul_eq_mul]
+    simp
   have hopen : ∀ x : Units.val '' C, IsOpen
       (((Units.mk0 (x : v.adicCompletion F) (hC'0 x.2) : (v.adicCompletion F)ˣ)
         : v.adicCompletion F) • shellSet hϖ 0) :=
@@ -1064,7 +1067,7 @@ private theorem isOpenPosMeasure_mulHaar (hϖ : Irreducible ϖ) :
   have hWne : ((Units.val '' U)
       ∩ ((u₀ : v.adicCompletion F) • shellSet hϖ 0)).Nonempty := by
     refine ⟨(u₀ : v.adicCompletion F), ⟨u₀, hu₀, rfl⟩, 1, one_mem_shellSet_zero hϖ, ?_⟩
-    simp [smul_eq_mul]
+    simp
   have hWpos : 0 < mulMeasure μ ((Units.val '' U)
       ∩ ((u₀ : v.adicCompletion F) • shellSet hϖ 0)) := by
     rw [mulMeasure_eq_of_subset_smul_shell μ hϖ u₀ hWopen.measurableSet inter_subset_right]
@@ -1145,23 +1148,19 @@ private theorem exists_irreducible_valued :
     have hane : (a : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, zero_mul]
     have hbne : (b : v.adicCompletion F) ≠ 0 := by
       intro h0
       apply hy0
-      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := by
-        simpa using congrArg Subtype.val hab
+      have : y = (a : v.adicCompletion F) * (b : v.adicCompletion F) := congrArg Subtype.val hab
       rw [this, h0, mul_zero]
     have hmul : Valued.v ((a : v.adicCompletion F)) * Valued.v ((b : v.adicCompletion F))
         = WithZero.exp (-1 : ℤ) := by
       rw [← map_mul]
-      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := by
-        simpa using (congrArg Subtype.val hab).symm
+      have : (a : v.adicCompletion F) * (b : v.adicCompletion F) = y := (congrArg Subtype.val hab).symm
       rw [this, hy]
-    have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := by
-      exact valued_ne_zero_of_ne_zero hane
+    have hva0 : Valued.v ((a : v.adicCompletion F)) ≠ 0 := valued_ne_zero_of_ne_zero hane
     have hvb0 : Valued.v ((b : v.adicCompletion F)) ≠ 0 := by
       exact valued_ne_zero_of_ne_zero hbne
     set s : ℤ := WithZero.log (Valued.v ((a : v.adicCompletion F))) with hs
@@ -1201,8 +1200,7 @@ private theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
 
   have hϖK : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 :=
     coe_ne_zero_of_irreducible hϖ
-  have hϖv0 : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := by
-    exact valued_ne_zero_of_ne_zero hϖK
+  have hϖv0 : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 0 := valued_ne_zero_of_ne_zero hϖK
   have hle : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≤ 1 :=
     valued_le_one_of_mem ϖ.2
   have hne1 : Valued.v ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F) ≠ 1 := by
@@ -1236,8 +1234,7 @@ private theorem valued_coe_of_irreducible (hϖ : Irreducible ϖ) :
         = (c : v.adicCompletion F) from rfl] at this
     have hcoe : ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
         = ((π₀ : v.adicCompletionIntegers F) : v.adicCompletion F)
-          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := by
-      simpa using congrArg Subtype.val hc
+          * ((c : v.adicCompletionIntegers F) : v.adicCompletion F) := congrArg Subtype.val hc
     rw [hcoe, map_mul, hv₀, h1, mul_one]
 
 private theorem valued_coe_units_eq_exp_neg_ord (x : (v.adicCompletion F)ˣ) :
@@ -1345,7 +1342,7 @@ private theorem ord_of_mem_negShell (hπ : Irreducible π) {m : ℕ} {x : v.adic
 private theorem compl_integers_eq_iUnion_negShell (hπ : Irreducible π) :
     (v.adicCompletionIntegers F : Set (v.adicCompletion F))ᶜ = ⋃ m : ℕ, negShell hπ m := by
   ext x
-  simp only [Set.mem_compl_iff, Set.mem_iUnion, SetLike.mem_coe]
+  simp only [Set.mem_compl_iff, Set.mem_iUnion]
   constructor
   · intro hxO
     have hx0 : x ≠ 0 := by
@@ -1480,7 +1477,7 @@ private theorem setOf_valued_eq_one_eq_genShell (hπ : Irreducible π) :
   rw [neg_zero] at h
   rw [← h]
   ext u
-  simp only [Set.mem_setOf_eq, ofAdd_zero, WithZero.coe_one]
+  simp only [ofAdd_zero, WithZero.coe_one]
 
 private theorem genShell_zero_eq (hπ : Irreducible π) : genShell hπ 0 = shellSet hπ 0 := by
   rw [genShell, zpow_zero, Units.val_one, one_smul]
@@ -1499,7 +1496,7 @@ private theorem smul_shellSet_zero_of_ord_eq_zero (hπ : Irreducible π) (w : (v
       exact mul_ne_zero (Units.ne_zero _) hy0
     refine (mem_shellSet_iff_ord_eq hπ 0 hx0).mpr ?_
     have hmk : Units.mk0 ((w : v.adicCompletion F) • y) hx0 = w * Units.mk0 y hy0 :=
-      Units.ext (by simp [smul_eq_mul])
+      Units.ext (by simp)
     rw [hmk, ord_ofMul_mul, hw, (mem_shellSet_iff_ord_eq hπ 0 hy0).mp hy]
     simp
   refine Set.Subset.antisymm (key w hw) ?_
@@ -1595,12 +1592,12 @@ private theorem setIntegral_units_smul (u : (v.adicCompletion F)ˣ) {S : Set (v.
       T ⁻¹' A = ((u⁻¹ : (v.adicCompletion F)ˣ) : v.adicCompletion F) • A := by
     intro A
     ext y
-    simp only [Set.mem_preimage, hTapply]
+    simp only [hTapply]
     constructor
     · intro hy
       exact ⟨(u : v.adicCompletion F) * y, hy, by simp [smul_eq_mul]⟩
     · rintro ⟨z, hz, rfl⟩
-      simpa [smul_eq_mul] using hz
+      simpa using hz
   have hmap : Measure.map T μ = ((Δ : ℝ≥0∞))⁻¹ • μ := by
     refine Measure.ext fun A hA => ?_
     rw [Measure.map_apply T.measurable hA, Measure.smul_apply, smul_eq_mul, hpre A,
@@ -1799,7 +1796,7 @@ private theorem integrand_inv_pow_mul (hπ : Irreducible π) (ϖ : (v.adicComple
   have hchar : charExt χ⁻¹ ((c : v.adicCompletion F) * u) = ((χ ϖ : ℂˣ) : ℂ) ^ n * charExt χ⁻¹ u := by
     have hmk : Units.mk0 _ hx0 = c * Units.mk0 u hu0 := Units.ext (by simp)
     rw [charExt_of_ne_zero _ hx0, charExt_of_ne_zero _ hu0, hmk, map_mul, hc]
-    simp [map_pow]
+    simp
 
   have hmod : (((modulus ((c : v.adicCompletion F) * u) : ℝ)) : ℂ) ^ w
       = ((((normQ v : ℝ≥0) : ℝ) : ℂ) ^ w) ^ n := by
@@ -1865,7 +1862,7 @@ private theorem setIntegral_norm_tailShell (hπ : Irreducible π) (ϖ : (v.adicC
   have hnormQ : ‖((((normQ v : ℝ≥0) : ℝ) : ℂ))‖ = (((normQ v : ℝ≥0) : ℝ)) := by
     rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hNpos.le]
   rw [hpow, NNReal.coe_pow]
-  simp only [norm_mul, norm_pow, mul_pow, norm_inv, hnormQ]
+  simp only [norm_mul, norm_pow, norm_inv, hnormQ]
   have hw : (((normQ v : ℝ≥0) : ℝ)) ^ n * ((((normQ v : ℝ≥0) : ℝ))⁻¹) ^ n = 1 := by
     rw [← mul_pow, mul_inv_cancel₀ hNpos.ne', one_pow]
   linear_combination (‖((χ ϖ : ℂˣ) : ℂ)‖ ^ n * ‖((((normQ v : ℝ≥0) : ℝ) : ℂ) ^ (-(2 * s)))‖ ^ n * ‖B 0‖

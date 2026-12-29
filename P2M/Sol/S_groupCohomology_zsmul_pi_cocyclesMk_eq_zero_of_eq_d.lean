@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_zsmul_pi_cocyclesMk_eq_zero_of_eq_d
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem solution
     rw [h1, h2, h]
   have hπ : (groupCohomology.π A (n + 1)).hom (groupCohomology.toCocycles A n (n + 1) y) = 0 := by
     have := congrArg (fun T => (ModuleCat.Hom.hom T) y) ((inhomogeneousCochains A).toCycles_comp_homologyπ n (n + 1))
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
+    simp only [LinearMap.comp_apply, ModuleCat.hom_zero, LinearMap.zero_apply] at this
     exact this
   show m • (groupCohomology.π A (n + 1)).hom (groupCohomology.cocyclesMk x hx) = 0
   rw [← map_zsmul, hsm, hπ]

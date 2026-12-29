@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_finrank_eq_pow_finrank_cotangent_of_forall_pow_prime_eq_zero
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_mem_ker_counit_sq_of_map_mem_sq_of_injective_of_forall_pow_prime_eq_zero
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra
 attribute [-simp] HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul
@@ -154,7 +159,7 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hR : ∀ z : H ⊗[R] H,
       Algebra.TensorProduct.map (.id R (H ⧸ I)) (comul R I) (Algebra.TensorProduct.map π π z) =
@@ -163,7 +168,7 @@ theorem coassoc :
     intro z
     induction z with
     | zero => simp
-    | tmul a b => simp [π, Ideal.Quotient.mkₐ_eq_mk]
+    | tmul a b => simp [π]
     | add z w hz hw => simp only [map_add, hz, hw]
   have hx : comul R I (π x) = Algebra.TensorProduct.map π π (comulAlgHom R H x) := by
     simp [π, Ideal.Quotient.mkₐ_eq_mk]
@@ -259,7 +264,7 @@ theorem vv_mul_uu : vv ι * uu ι = 1 := by
   have h := HopfAlgebra.sum_antipode_mul_eq_algebraMap_counit (reprMap ι 𝓡)
   show (vv ι * uu ι) c = (1 : E) c
   rw [Coalgebra.Repr.convMul_apply 𝓡, LinearMap.convOne_apply]
-  simp only [uu_apply, vv_apply]
+  simp only [uu_apply]
   rw [← CoalgHomClass.counit_comp_apply ι c]
   exact h
 

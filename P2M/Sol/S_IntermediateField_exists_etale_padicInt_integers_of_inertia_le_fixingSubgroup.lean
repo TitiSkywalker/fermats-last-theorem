@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_CompletionBridge
-import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
-import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Theorems.Thm_PadicAlgCl_fixingSubgroup_adjoin_rootsOfUnity_coprime
+public import Theorems.Thm_PadicAlgCl_isIntegral_padicInt_iff_norm_le_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IntermediateField_exists_etale_padicInt_integers_of_inertia_le_fixingSubgroup
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem isUnit_natCast_padicInt {m : ℕ} (hm : ¬ p ∣ m) : IsUnit (m : ℤ_[p
     rw [PadicInt.norm_int_lt_one_iff_dvd]
     exact_mod_cast hm
   have : ‖((m : ℤ) : ℤ_[p])‖ = 1 := le_antisymm h1 (not_lt.mp h2)
-  simpa using this
+  exact this
 
 end generic
 
@@ -200,7 +205,7 @@ theorem isStandardEtale_adjoin_singleton {R S : Type} [CommRing R] [CommRing S] 
     apply Subtype.ext
     show ((minpoly.equivAdjoin hx : AdjoinRoot (minpoly R x) →ₐ[R] ↥B) (AdjoinRoot.root _) : S) = x
     rw [minpoly.equivAdjoin_toAlgHom]
-    simp [AdjoinRoot.Minpoly.toAdjoin]
+    simp
   have hψφ : ψ.comp φ = AlgHom.id R P.Ring := by
     apply StandardEtalePair.hom_ext
     rw [AlgHom.comp_apply, AlgHom.id_apply, StandardEtalePair.lift_X]

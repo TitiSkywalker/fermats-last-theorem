@@ -1,9 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
-import Theorems.Thm_TwoChartCech_Sections_finite_H0_of_chartFinite
-import Mathlib.RingTheory.Noetherian.Basic
-import Mathlib.RingTheory.Adjoin.Polynomial.Basic
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
+public import Theorems.Thm_TwoChartCech_Sections_finite_H0_of_chartFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_finite_H0_H1_lineBundle
 
 set_option autoImplicit false
@@ -37,7 +40,7 @@ theorem exists_pow_mul_eq_res {U W : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, U
   refine ⟨x, n, ?_⟩
 
   rw [mul_comm]
-  simp [map_pow] at h
+  simp at h
   exact h
 
 theorem exists_pow_mul_eq_zero {U W : X.Opens} (hU : IsAffineOpen U) (f : Γ(X, U)) (hW : W = X.basicOpen f)
@@ -106,7 +109,7 @@ private theorem _root_.AlgebraicGeometry.SmoothProperCurve.FiniteMapData.ρ0_g_m
     (𝔉.twoAffineOpenCover.cover c).ρ0 (𝔉.gA0 c) * (𝔉.twoAffineOpenCover.cover c).ρ1 (𝔉.fA1 c) = 1 := by
   rw [cover_ρ0_apply, cover_ρ1_apply, mul_comm]
   have h := congrArg (res (X := C) (inf_comm 𝔉.V 𝔉.U).le) 𝔉.res_f_mul_res_g
-  simp only [res, map_mul, map_one] at h
+  simp only [map_mul, map_one] at h
   rw [← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp,
     ← CategoryTheory.ConcreteCategory.comp_apply, ← Functor.map_comp] at h
   exact h

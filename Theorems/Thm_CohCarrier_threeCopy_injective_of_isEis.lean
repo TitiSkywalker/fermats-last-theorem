@@ -1,7 +1,13 @@
-import Definitions.Def_CohCarrier_Tower
-import Mathlib.Algebra.Module.LocalizedModule.Basic
-import P2M.Util
-import P2M.Sol.S_CohCarrier_threeCopy_injective_of_isEis
+module
+public import Definitions.Def_CohCarrier_Tower
+public import Mathlib.Algebra.Module.LocalizedModule.Basic
+public import P2M.Util
+public import P2M.Sol.S_CohCarrier_threeCopy_injective_of_isEis
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

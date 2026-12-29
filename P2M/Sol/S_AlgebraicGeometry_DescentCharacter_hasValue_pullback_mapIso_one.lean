@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_hasValue_pullback_mapIso_one
 
 set_option autoImplicit false
@@ -22,7 +28,7 @@ theorem translateIso_mapIso {T : X ⟶ X} {q : X ⟶ Y} (h : T ≫ q = q) {N M :
   ext : 1
   have nat := (transportNatIso h).hom.naturality ι.hom
 
-  simp only [translateIso, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, ← transportNatIso_app]
+  simp only [translateIso, Iso.trans_hom, Iso.symm_hom, ← transportNatIso_app]
   have nat' : (Scheme.Modules.pullback T).map ((Scheme.Modules.pullback q).map ι.hom) ≫
       (transportNatIso h).hom.app M = (transportNatIso h).hom.app N ≫ (Scheme.Modules.pullback q).map ι.hom := nat
   rw [Iso.inv_comp_eq, Iso.app_hom, Iso.app_hom]

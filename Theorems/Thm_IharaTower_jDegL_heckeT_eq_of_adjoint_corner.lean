@@ -1,7 +1,13 @@
-import Definitions.Def_CohCarrier_LevelPairing
-import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
-import P2M.Util
-import P2M.Sol.S_IharaTower_jDegL_heckeT_eq_of_adjoint_corner
+module
+public import Definitions.Def_CohCarrier_LevelPairing
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_jDegL_heckeT_eq_of_adjoint_corner
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

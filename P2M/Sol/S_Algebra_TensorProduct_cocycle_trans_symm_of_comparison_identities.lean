@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_cocycle_trans_symm_of_comparison_identities
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ lemma outL_map_assoc (D : (S' ⊗[S] R') →ₐ[S] R''') (ψ : (R' ⊗[S] S') �
       (D.comp (ψ.comp (includeRight : S' →ₐ[S] R' ⊗[S] S')))
       (fun _ _ => Commute.all _ _) := by
   refine AlgHom.toLinearMap_injective (TensorProduct.ext_threefold fun s r u => ?_)
-  simp [Algebra.TensorProduct.assoc_tmul, outL_tmul, Algebra.TensorProduct.lift_tmul]
+  simp [outL_tmul, Algebra.TensorProduct.lift_tmul]
   rw [mul_assoc, ← map_mul, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
 lemma sig_beta1 (σ : R'' →ₐ[S] R''') (ϑ₁ : R' →ₐ[S] R'') (ρ : R' →ₐ[S] R''')
@@ -79,7 +85,7 @@ lemma sig_beta1 (σ : R'' →ₐ[S] R''') (ϑ₁ : R' →ₐ[S] R'') (ρ : R' �
     rw [hβ₁, map_mul, hρ, bT_tmul]
     congr 1
     have h := AlgHom.congr_fun hσ ((1:S') ⊗ₜ t)
-    simpa using h
+    exact h
   | add a b ha hb => simp only [map_add, ha, hb]
 
 lemma sig_beta2 (σ : R'' →ₐ[S] R''') (ϑ₂ : R' →ₐ[S] R'') (ρ : R' →ₐ[S] R''')
@@ -96,7 +102,7 @@ lemma sig_beta2 (σ : R'' →ₐ[S] R''') (ϑ₂ : R' →ₐ[S] R'') (ρ : R' �
     rw [hβ₂, map_mul, hρ, bS_tmul]
     congr 1
     have h := AlgHom.congr_fun hσ (s ⊗ₜ (1:S'))
-    simpa using h
+    exact h
   | add a b ha hb => simp only [map_add, ha, hb]
 
 end K6
@@ -218,7 +224,7 @@ theorem solution
       simp only [AlgHom.comp_apply, Algebra.TensorProduct.includeRight_apply]
       simp only [AlgEquiv.coe_algHom, Algebra.TensorProduct.comm_tmul, K6.bS_tmul, AlgHom.coe_comp,
         Function.comp_apply, Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply,
-        IsScalarTower.coe_toAlgHom', map_one, mul_one]
+        map_one, mul_one]
     have hg2 : ∀ z : S' ⊗[S] R', K6.outL S' ((K6.bS S' ((Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S')).comp (Algebra.TensorProduct.includeLeft : S' →ₐ[S] S' ⊗[S] S')) (σ₁₃.comp ϑ₂)).comp ((Algebra.TensorProduct.comm S R' S').toAlgHom.comp
         (Algebra.TensorProduct.includeLeft : R' →ₐ[S] R' ⊗[S] S'))) z
         = K6.bS S' ((Algebra.TensorProduct.map (AlgHom.id S S')
@@ -248,10 +254,10 @@ theorem solution
     rw [h]
     simp [Algebra.TensorProduct.assoc_tmul, Algebra.TensorProduct.lift_tmul]
   have hbijGA : Function.Bijective ⇑((Algebra.TensorProduct.lift (σ₁₂.comp ϑ₁) ((IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''').comp (Algebra.TensorProduct.includeRight (R := S) (A := S') (B := S' ⊗[S] S'))) (fun _ _ => Commute.all _ _)).comp (Algebra.TensorProduct.assoc S S S R' S' S').toAlgHom) := by
-    simp only [AlgHom.coe_comp, AlgEquiv.coe_algHom]
+    simp only [AlgHom.coe_comp]
     exact hbij.comp (Algebra.TensorProduct.assoc S S S R' S' S').bijective
   have hsurjR : Function.Surjective ⇑((Algebra.TensorProduct.map (AlgHom.id S S') (Algebra.TensorProduct.comm S R' S').toAlgHom).comp ((Algebra.TensorProduct.assoc S S S S' R' S').toAlgHom.comp ((Algebra.TensorProduct.map φ.toAlgHom (AlgHom.id S S')).comp ((Algebra.TensorProduct.assoc S S S R' S' S').symm.toAlgHom.comp ((Algebra.TensorProduct.map (AlgHom.id S R') (Algebra.TensorProduct.comm S S' S').toAlgHom).comp (Algebra.TensorProduct.assoc S S S R' S' S').toAlgHom))))) := by
-    simp only [AlgHom.coe_comp, AlgEquiv.coe_algHom]
+    simp only [AlgHom.coe_comp]
     refine Function.Surjective.comp ?_ (Function.Surjective.comp ?_
       (Function.Surjective.comp ?_ (Function.Surjective.comp ?_
         (Function.Surjective.comp ?_ ?_))))

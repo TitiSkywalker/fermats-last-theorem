@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
-import Definitions.Def_NormIndex_AdmissibleExpOfDegree
-import Theorems.Thm_M4aHerbrand_unitIdele_mem_idelicNorm_range
-import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
-import Theorems.Thm_LanglandsTunnell_Artin_artinSymbol_surjective_and_ker_eq_normRaySubgroup_of_pow_eq_one_of_isAdmissibleModulusOfDegree
-import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_LanglandsTunnell_ArtinCoreCTM
+public import Definitions.Def_NormIndex_AdmissibleExpOfDegree
+public import Theorems.Thm_M4aHerbrand_unitIdele_mem_idelicNorm_range
+public import Theorems.Thm_M4aHerbrand_exists_idelicNorm_uniformizerIdele_eq_pow_inertiaDeg_mul_localUnit
+public import Theorems.Thm_LanglandsTunnell_Artin_artinSymbol_surjective_and_ker_eq_normRaySubgroup_of_pow_eq_one_of_isAdmissibleModulusOfDegree
+public import Theorems.Thm_NumberField_exists_ne_zero_and_sub_one_mem_and_lt_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_ideleClass_normCoset_index_dvd_finrank
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1 FrobeniusDensity.isMaximal_ratPrimeIdeal LanglandsTunnell.P2.primeOver_finite LanglandsTunnell.P2.primeOver_isMaximal
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec NumberField.FiniteSIdele.fibre_inr NumberField.FiniteSIdele.fibre_inl GroupCohomology.RepPi.proj_hom_apply GroupCohomology.RepPi.map_hom_apply GroupCohomology.RepPi.piRepresentation_apply GroupCohomology.RepPi.lift_hom_apply Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHneg1Map_apply Representation.coe_normToInvariants_apply Representation.normBar_mk NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent IsLocalRing.principalUnits_zero
@@ -42,7 +47,7 @@ theorem diffNorm_mem_of_inertia_ne_bot (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : Q 
   have hp0 : p ≠ ⊥ := by
     intro h
     apply hQ
-    exact Ideal.eq_bot_of_comap_eq_bot (by simpa [hp, Ideal.under_def] using h)
+    exact Ideal.eq_bot_of_comap_eq_bot (by simpa [hp] using h)
   haveI : p.IsMaximal := Ideal.IsPrime.isMaximal inferInstance hp0
   haveI : Finite (𝓞 K ⧸ p) := Ideal.finiteQuotientOfFreeOfNeBot p hp0
   haveI : PerfectField (𝓞 K ⧸ p) := PerfectField.ofFinite
@@ -237,7 +242,7 @@ theorem contentIdele_snd (I : FractionalIdeal ((𝓞 K)⁰) K) (w : HeightOneSpe
 
 theorem contentIdele_fst (I : FractionalIdeal ((𝓞 K)⁰) K) : ((contentIdele K I : 𝕀K) : 𝔸K).1 = 1 := by
   have := congrArg (fun u : (InfiniteAdeleRing K)ˣ => (u : InfiniteAdeleRing K)) (infPart_contentIdele K I)
-  simpa using this
+  exact this
 
 theorem valued_contentIdele (I : FractionalIdeal ((𝓞 K)⁰) K) (w : HeightOneSpectrum (𝓞 K)) :
     Valued.v (((contentIdele K I : 𝕀K) : 𝔸K).2 w) = exp (-FractionalIdeal.count K w I) := by
@@ -726,7 +731,7 @@ theorem exists_psi'_eq (x : 𝕀K) :
     · refine finprod_congr fun v => ?_
       rw [map_zpow, Units.coeHom_apply, primeUnit_val]
     · refine (finite_support_placeOrd K (projFin K y)).subset fun v hv => ?_
-      simp only [Function.mem_mulSupport, ne_eq] at hv
+      simp only [Function.mem_mulSupport] at hv
       rw [Function.mem_support]
       intro h; exact hv (by rw [h, zpow_zero])
   have hcount : ∀ v : HeightOneSpectrum (𝓞 K),

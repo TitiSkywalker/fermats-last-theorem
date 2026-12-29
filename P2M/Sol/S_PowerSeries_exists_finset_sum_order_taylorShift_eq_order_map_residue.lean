@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_exists_finset_sum_order_taylorShift_eq_order_map_residue
 
 set_option linter.unusedSectionVars false
@@ -62,16 +68,15 @@ theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧)
     rw [hasseDeriv_coeff, Polynomial.coeff_coe, Nat.add_comm k n]
     ring
   · intro k hk
-    simp only [Finset.mem_range, not_lt] at hk
+    simp only [Finset.mem_range] at hk
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
     simp
 
 theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   have := T_coe (r := r) (Polynomial.C a : L[X])
-  simpa [taylor_C] using this
+  simpa using this
 
-@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := by
-  simpa using T_C (r := r) (1 : L)
+@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := T_C (r := r) (1 : L)
 
 theorem constantCoeff_T (P : L⟦X⟧) : constantCoeff (T r P) = ∑' k : ℕ, coeff k P * r ^ k := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_T, tcoeff]
@@ -251,7 +256,7 @@ theorem constantCoeff_T_ne_zero {u : L⟦X⟧} (hu : Bdd 1 u) (hu0 : ‖constant
     exact mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hu k)
   have hsplit := hsum.tsum_eq_zero_add
   rw [h0] at hsplit
-  simp only [pow_zero, mul_one, coeff_zero_eq_constantCoeff] at hsplit
+  simp only [mul_one, coeff_zero_eq_constantCoeff] at hsplit
   have htail : ‖∑' k : ℕ, coeff (k + 1) u * r ^ (k + 1)‖ ≤ ‖r‖ := by
     refine IsUltrametricDist.norm_tsum_le_of_forall_le fun k => ?_
     rw [norm_mul, norm_pow]

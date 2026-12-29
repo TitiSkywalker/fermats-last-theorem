@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_ModularCurve_exists_equiv_algHom_modularFunctionFieldFullC_of_transcendental_j
-import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
-import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
-import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Theorems.Thm_ModularCurve_exists_equiv_algHom_modularFunctionFieldFullC_of_transcendental_j
+public import Theorems.Thm_AlgebraicCurve_Place_ord_restrictAlong_eq_natCard_algHom_of_isGalois
+public import Theorems.Thm_ModularCurve_exists_equivariant_torsion_reduction_ofJ
+public import Theorems.Thm_WeierstrassCurve_nonempty_torsionBy_addEquiv_zmod_prod_of_natCard_torsion_eq_sq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_isGalois_ord_jqModC_dvd_six_of_char_three
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL WeierstrassCurve.twoVeluCurve_a₁ WeierstrassCurve.twoVeluCurve_a₂ WeierstrassCurve.twoVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₃ WeierstrassCurve.xVeluCurve_a₂ WeierstrassCurve.xVeluCurve_a₁ WeierstrassCurve.veluWSum_empty WeierstrassCurve.veluQuotient_a₁ WeierstrassCurve.veluQuotient_a₃ WeierstrassCurve.veluQuotient_empty WeierstrassCurve.veluTSum_empty WeierstrassCurve.veluQuotient_a₂ WeierstrassCurve.veluQuotient2_a₂ WeierstrassCurve.veluQuotient2_a₃ WeierstrassCurve.veluQuotient2_a₁ WeierstrassCurve.veluPointMap2_zero WeierstrassCurve.Affine.Point.coordsOrZero_some WeierstrassCurve.Affine.Point.coordsOrZero_zero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff
@@ -60,12 +64,12 @@ variable (K : Type*) [Field K] [CharP K 3]
 
 def E₀ : WeierstrassCurve K := ⟨0, 0, 0, -1, 0⟩
 
-theorem three_eq_zero : (3 : K) = 0 := by simpa using CharP.cast_eq_zero K 3
+theorem three_eq_zero : (3 : K) = 0 := CharP.cast_eq_zero K 3
 
 theorem two_ne_zero' : (2 : K) ≠ 0 := by
   have h : ((2 : ℕ) : K) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff K 3]; decide
-  simpa using h
+  exact h
 
 theorem one_ne_neg_one : (1 : K) ≠ -1 := by
   intro h
@@ -78,8 +82,7 @@ theorem E₀_b₂ : (E₀ K).b₂ = 0 := by simp [E₀, WeierstrassCurve.b₂]
 
 theorem E₀_Δ : (E₀ K).Δ = 1 := by
   have h3 := three_eq_zero K
-  simp only [E₀, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp only [E₀, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
   linear_combination (21 : K) * h3
 
 scoped instance E₀_isElliptic : (E₀ K).IsElliptic := ⟨by rw [E₀_Δ]; exact isUnit_one⟩
@@ -96,8 +99,7 @@ theorem stab_E₀ {γ : VariableChange K} (h : γ • E₀ K = E₀ K) :
   have ha₃ : (γ • E₀ K).a₃ = (E₀ K).a₃ := by rw [h]
   have ha₄ : (γ • E₀ K).a₄ = (E₀ K).a₄ := by rw [h]
   have ha₆ : (γ • E₀ K).a₆ = (E₀ K).a₆ := by rw [h]
-  simp only [variableChange_a₁, variableChange_a₃, variableChange_a₄, variableChange_a₆, E₀,
-    ← hv_def] at ha₁ ha₃ ha₄ ha₆
+  simp only [variableChange_a₁, variableChange_a₃, variableChange_a₄, variableChange_a₆, E₀] at ha₁ ha₃ ha₄ ha₆
   have hs : γ.s = 0 := by
     have h' : v * (2 * γ.s) = 0 := by linear_combination ha₁
     rcases mul_eq_zero.mp h' with h' | h'
@@ -260,7 +262,7 @@ theorem eq_one_or_eq_negOne_of_autPermHom_eq_one
     have hu' : γ.1.u = 1 := Units.ext hu
     ext <;> simp [VariableChange.one_def, hu', hr0, hs, ht]
   · right
-    have hu' : γ.1.u = -1 := Units.ext (by simpa using hu)
+    have hu' : γ.1.u = -1 := Units.ext (hu)
     ext <;> simp [negOne, hu', hr0, hs, ht]
 
 end AutHom
@@ -481,7 +483,7 @@ theorem solution
   have hEtr : Transcendental K E.j := by
     rw [hEj]
     intro halg
-    exact ht (by simpa using halg.algebraMap (A := M))
+    exact ht (halg.algebraMap (A := M))
   have hNk : (N : K⟮t⟯) ≠ 0 := by
     rw [Ne, ← map_natCast (algebraMap K K⟮t⟯) N, map_eq_zero_iff _ (algebraMap K K⟮t⟯).injective]
     exact hN

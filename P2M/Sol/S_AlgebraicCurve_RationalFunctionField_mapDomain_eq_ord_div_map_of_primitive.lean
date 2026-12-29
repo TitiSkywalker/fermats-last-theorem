@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_ofHeightOneSpectrum_or_eq_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_placeInfty_ne_ofHeightOneSpectrum
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_placeOfPoint_ne_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaces
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_ofHeightOneSpectrum_or_eq_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_placeOfPoint_ne_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RationalFunctionField_mapDomain_eq_ord_div_map_of_primitive
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
@@ -132,7 +136,7 @@ theorem exists_eq_C_mul_monic_mul_of_valuationSubring
     rw [hPoutdef, Polynomial.map_multiset_prod, Multiset.map_map, hsout, Multiset.map_map]
     conv_rhs => rw [← Multiset.attach_map_val' Rout]
     refine congrArg _ (Multiset.map_congr rfl fun r _ => ?_)
-    simp [Polynomial.map_sub, Polynomial.map_mul, ValuationSubring.algebraMap_apply]
+    simp [Polynomial.map_sub, Polynomial.map_mul]
   have hPout_res : Pout.map (IsLocalRing.residue A) = 1 := by
     rw [hPoutdef, Polynomial.map_multiset_prod, Multiset.map_map]
     refine Multiset.prod_eq_one fun q hq => ?_
@@ -265,7 +269,7 @@ theorem ord_ofHeightOneSpectrum_of_span (w : HeightOneSpectrum K[X]) {p : K[X]}
   have hval : w.valuation (RatFunc K) (algebraMap K[X] (RatFunc K) p) = exp (-1 : ℤ) := by
     have h := w.intValuation_singleton hp hw
     rw [← h]
-    simpa using w.valuation_of_algebraMap (K := RatFunc K) p
+    exact w.valuation_of_algebraMap (K := RatFunc K) p
   rw [ord_eq_neg_log_of_valuationSubring_eq (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w)
       (w.valuation (RatFunc K)) rfl hval (RatFunc.algebraMap_ne_zero hp), hval]
   simp [log_exp]

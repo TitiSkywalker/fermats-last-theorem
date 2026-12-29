@@ -1,17 +1,18 @@
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
+module
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
+public import Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_CerednikDrinfeld_QMCanonicalPol
 
-import Theorems.Thm_AlgebraicGeometry_Polarisation_exists_isInvertible_locIsoOnBase_pullback_of_locIsoOnBase_of_faithfullyFlat_of_section
-import Theorems.Thm_AlgebraicGeometry_bijective_algebraMap_sections_pullback_of_isPullback_of_forall_bijective
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_locIsoOnBase_of_isCanonicalPolData_pullback_of_isUnit_two
-import Theorems.Thm_CerednikDrinfeld_QM_IsCanonicalPolData_pullback_of_isPullback
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_law_baseChange_comp_eq_of_comp_eq
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_compatible_baseChange
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_bijective_algebraMap_sections_pullback
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_exists_isInvertible_locIsoOnBase_pullback_of_locIsoOnBase_of_faithfullyFlat_of_section
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_locIsoOnBase_of_isCanonicalPolData_pullback_of_isUnit_two
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_law_baseChange_comp_eq_of_comp_eq
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_mul_eq_mul_of_compatible_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isInvertible_localizationAtPrime_locIsoOnBase_of_isCanonicalPolData_of_faithfullyFlat_of_isUnit_two
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty AlgebraicGeometry.SubalgebraStages.compactSpace_pullback AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_pullback AlgebraicGeometry.SubalgebraStages.compactSpace_obj AlgebraicGeometry.SubalgebraStages.quasiSeparatedSpace_obj AlgebraicGeometry.SubalgebraStages.quasiCompact_snd AlgebraicGeometry.SubalgebraStages.isAffineHom_leg AlgebraicGeometry.SubalgebraStages.isAffineHom_trans AlgebraicGeometry.SubalgebraStages.isAffineHom_diagram_map AlgebraicGeometry.SubalgebraStages.quasiSeparated_snd AlgebraicGeometry.SubalgebraStages.isCofiltered_op AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.OModulePresheaf.Leray.relAltC_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_modΓ AlgebraicGeometry.OModulePresheaf.Leray.relAltC_modΓ
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.Leray.biC_abGrp AlgebraicGeometry.OModulePresheaf.Leray.relAltH_modΓ AlgebraicGeometry.OModulePresheaf.Leray.ker_relAltd_smul AlgebraicGeometry.OModulePresheaf.Leray.relAltH_scalarTower AlgebraicGeometry.OModulePresheaf.Leray.relAltH_smul AlgebraicGeometry.OModulePresheaf.Leray.biC_module AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instDecidableEqIdx AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintype AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instLinearOrder AlgebraicGeometry.Scheme.OrderedAffineCoverOf.instFintypeIdx DoubleComplex.instModuleE₂I DoubleComplex.Bounded.modR DoubleComplex.instModuleE₂II DoubleComplex.instAddCommGroupE₂II DoubleComplex.Bounded.abGrp DoubleComplex.instAddCommGroupE₂I ProjSpaceCech.GradedModule.H.module ProjSpaceCech.GradedModule.H.addCommGroup ProjSpaceCech.GradedModule.sec.instAdd ProjSpaceCech.GradedModule.sec.instNeg ProjSpaceCech.GradedModule.acg ProjSpaceCech.GradedModule.Frac.setoid ProjSpaceCech.GradedModule.modR ProjSpaceCech.GradedModule.sec.instModule ProjSpaceCech.GradedModule.sec.instAddCommGroup ProjSpaceCech.GradedModule.sec.instZero ProjSpaceCech.GradedModule.Presentation.fJ ProjSpaceCech.GradedModule.sec.instSMul ProjSpaceCech.Twist.H.module ProjSpaceCech.Idx.instFintype ProjSpaceCech.Twist.H.addCommGroup ProjSpaceCech.Idx.instDecidableEq ProjSpaceCech.Twist.Mon.instDecidableEq ProjSpaceCech.Twist.cochain.instAddCommGroup ProjSpaceCech.Twist.cochain.instModule MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
@@ -172,12 +173,11 @@ theorem solution
     rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 2
     ext r
-    simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one,
-      TensorProduct.smul_tmul', TensorProduct.tmul_smul]
+    simp [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.algebraMap_apply, TensorProduct.smul_tmul', TensorProduct.tmul_smul]
   have hga : a₁ ≫ ρ₀ = a₂ ≫ ρ₀ := by
     apply pullback.hom_ext
     · simp only [Category.assoc, pullback.lift_fst, a₁, a₂, ρ₀]
-    · simp only [Category.assoc, pullback.lift_snd, a₁, a₂, ρ₀]
+    · simp only [Category.assoc, a₁, a₂, ρ₀]
       simp only [← Category.assoc, pullback.lift_snd]
       simp only [Category.assoc, hincl]
 
@@ -185,7 +185,7 @@ theorem solution
       (S := S) (S' := W) (S'' := W ⊗[R] W) E.L LW hLW₂
   have hφ₁ : (Algebra.TensorProduct.includeLeft : W →ₐ[R] W ⊗[R] W).toRingHom = algebraMap W (W ⊗[R] W) := by
     ext w
-    simp [Algebra.TensorProduct.algebraMap_apply]
+    simp
   have key₁ : ∀ (φ : W →+* W ⊗[R] W), φ = algebraMap W (W ⊗[R] W) →
       ∀ (hc : pullback.fst E.f (Spec.map (CommRingCat.ofHom (algebraMap S (W ⊗[R] W)))) ≫ E.f =
           (f2 ≫ Spec.map (CommRingCat.ofHom φ)) ≫ Spec.map (CommRingCat.ofHom (algebraMap S W)))
@@ -241,7 +241,7 @@ theorem solution
           (by rw [Category.assoc, E.act_over]; exact pullback.condition) := by
     intro x
     apply pullback.hom_ext
-    · simp only [Category.assoc, pullback.lift_fst, a₁]
+    · simp only [Category.assoc, a₁]
       simp only [← Category.assoc, pullback.lift_fst]
     · simp only [Category.assoc, pullback.lift_snd, a₁, f2]
       simp only [← Category.assoc, pullback.lift_snd]
@@ -254,9 +254,9 @@ theorem solution
           (by rw [Category.assoc, E.act_over]; exact pullback.condition) := by
     intro x
     apply pullback.hom_ext
-    · simp only [Category.assoc, pullback.lift_fst, a₂]
+    · simp only [Category.assoc, a₂]
       simp only [← Category.assoc, pullback.lift_fst]
-    · simp only [Category.assoc, pullback.lift_snd, a₂, f2]
+    · simp only [Category.assoc, a₂, f2]
       simp only [← Category.assoc, pullback.lift_snd]
   have hcan₁ := CerednikDrinfeld.QM.IsCanonicalPolData.pullback_of_isPullback
     (Algebra.TensorProduct.includeLeft : W →ₐ[R] W ⊗[R] W).toRingHom LW L2 _ _ _

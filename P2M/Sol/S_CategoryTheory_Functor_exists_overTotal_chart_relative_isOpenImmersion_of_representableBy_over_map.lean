@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CategoryTheory_OverTotalPresheaf
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CategoryTheory_OverTotalPresheaf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CategoryTheory_Functor_exists_overTotal_chart_relative_isOpenImmersion_of_representableBy_over_map
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ theorem chart_apply_over {X : Over U} (k : X ⟶ Over.mk p) :
   · show k.left ≫ p ≫ j = X.hom ≫ j
     rw [← Category.assoc]
     congr 1
-    simpa using Over.w k
+    exact Over.w k
   ·
     refine (Functor.map_op_map_op_apply _ _ _).trans ?_
     refine Eq.trans ?_ (Functor.map_op_map_op_apply _ _ _).symm
@@ -105,7 +111,7 @@ theorem exists_fac {T : Scheme.{u}} (x : uliftYoneda.{u + 1}.obj T ⟶ G.overTot
   let t' : T ⟶ U := IsOpenImmersion.lift j t hx
   have ht' : t' ≫ j = t := IsOpenImmersion.lift_fac j t hx
   let ξ' : G.obj (op ((Over.map j).obj (Over.mk t'))) :=
-    Functor.OverTotal.toFibre ((Over.map j).obj (Over.mk t')) (uliftYonedaEquiv x) (by exact ht'.symm)
+    Functor.OverTotal.toFibre ((Over.map j).obj (Over.mk t')) (uliftYonedaEquiv x) (ht'.symm)
   let ψbar : Over.mk t' ⟶ Over.mk p := e.homEquiv.symm ξ'
   refine ⟨ψbar.left, ?_⟩
   apply uliftYonedaEquiv.injective
@@ -188,7 +194,7 @@ theorem isPullback {T : Scheme.{u}} (g : uliftYoneda.{u + 1}.obj T ⟶ G.overTot
     apply ULift.ext
     apply IsOpenImmersion.lift_uniq
     have := congrFun (congrArg (fun τ => τ.app Z) hm2) q
-    simp only [FunctorToTypes.comp] at this
+    simp only at this
     rw [← this]
     rfl
 
@@ -220,5 +226,4 @@ theorem solution
       MorphismProperty.relative uliftYoneda.{u + 1} @IsOpenImmersion φ ∧
       ∀ {T : Scheme.{u}} (x : uliftYoneda.{u + 1}.obj T ⟶ G.overTotal),
         Set.range ((uliftYonedaEquiv x).1).base ⊆ Set.range j.base →
-        ∃ ψ : T ⟶ Y, uliftYoneda.{u + 1}.map ψ ≫ φ = x := by
-  exact TotRestrict.main j G p e
+        ∃ ψ : T ⟶ Y, uliftYoneda.{u + 1}.map ψ ≫ φ = x := TotRestrict.main j G p e

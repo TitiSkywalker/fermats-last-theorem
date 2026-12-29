@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeTreeWalk_two_mul_sub_eq_sub_mul_pow_sub_mul_centralBinom_mul_pow
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem bal_succ (k j : ℕ) : (bal k (j + 1) : R) = (k.choose (j + 1) : R) - (k
 
 theorem bal_succ_succ (k j : ℕ) : (bal (k + 1) (j + 1) : R) = bal k (j + 1) + bal k j := by
   rcases j with _ | j
-  · simp [bal_succ, bal_zero, Nat.choose_succ_succ]
+  · simp [bal_succ, bal_zero]
   · rw [bal_succ, bal_succ, bal_succ, Nat.choose_succ_succ k (j + 1), Nat.choose_succ_succ k j]
     push_cast
     ring
@@ -103,7 +109,7 @@ theorem W_pos_eq : ∀ k d i : ℕ, k = d + 1 + 2 * i → W q k (d + 1) = P q k 
       rcases i with _ | i
       · have hk0 : k = 0 := by omega
         subst hk0
-        simp [P_zero, W_eq_zero_of_lt]
+        simp [P_zero]
       · have hk' : k = 2 * i + 2 := by omega
         subst hk'
         rw [show 2 * i + 2 = (2 * i + 1) + 1 from rfl, W_succ_zero]
@@ -128,7 +134,7 @@ theorem delta_eq (n m : ℕ) (hm : m ≤ n) :
     q ^ m * (W q (2 * n) (2 * m) - W q (2 * n) (2 * m + 2)) = bal (2 * n) (n - m) * q ^ n := by
   rcases m with _ | m
   · rcases n with _ | n
-    · simp [W_eq_zero_of_lt]
+    · simp
     · rw [show 2 * (n + 1) = 2 * n + 2 by ring, W_base_eq,
         show 2 * 0 + 2 = 1 + 1 from rfl, W_pos_eq q (2 * n + 2) 1 n (by ring), P_succ]
       simp
@@ -150,7 +156,7 @@ def weightedMoment (k n : ℕ) : R :=
 
 theorem moment_eq (n : ℕ) : moment q (2 * n) n = ((2 * n).choose n : R) * q ^ n := by
   unfold moment
-  rw [sum_congr rfl fun m hm => delta_eq q n m (by simpa [Nat.lt_succ_iff] using hm), ← sum_mul,
+  rw [sum_congr rfl fun m hm => delta_eq q n m (by simpa using hm), ← sum_mul,
     ← sum_bal (2 * n) n]
   congr 1
   rw [← sum_range_reflect]
@@ -162,7 +168,7 @@ theorem moment_eq (n : ℕ) : moment q (2 * n) n = ((2 * n).choose n : R) * q ^ 
 theorem weightedMoment_eq (n : ℕ) :
     weightedMoment q (2 * n) n = (∑ J ∈ range n, ((2 * n).choose J : R)) * q ^ n := by
   unfold weightedMoment
-  rw [sum_congr rfl fun m hm => by rw [delta_eq q n m (by simpa [Nat.lt_succ_iff] using hm)]]
+  rw [sum_congr rfl fun m hm => by rw [delta_eq q n m (by simpa using hm)]]
   simp_rw [← mul_assoc]
   rw [← sum_mul, ← sum_sub_mul_bal (2 * n) n, ← sum_range_reflect]
   congr 1
@@ -256,7 +262,7 @@ theorem shell_weighted_eq (n : ℕ) :
   rw [abel_shell q f n, htop, mul_zero, sub_zero] at hE
   rw [abel_shell_weighted q f n, htop, mul_zero, sub_zero] at hD
   have hS := shell_sub_eq_mul q f n
-  simp only [hfr, hf0]
+  simp only [hf0]
   rw [mul_pow]
   linear_combination (-2) * hE + (q - 1) * hD + 2 * hS
 

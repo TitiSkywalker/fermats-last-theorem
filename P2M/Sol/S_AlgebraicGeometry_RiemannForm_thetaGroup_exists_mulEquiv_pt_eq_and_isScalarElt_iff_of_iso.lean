@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_AlgebraicGeometry_ThetaGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_AlgebraicGeometry_ThetaGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_mulEquiv_pt_eq_and_isScalarElt_iff_of_iso
 
 set_option autoImplicit false
@@ -19,13 +25,13 @@ variable {A : Scheme.{0}}
 theorem fib_mapComp_inv_app (a b : A ⟶ A) (N : A.Modules) :
     (Scheme.Modules.fibration.mapComp b.op.toLoc a.op.toLoc).inv.toNatTrans.app N =
       (Scheme.Modules.pullbackComp a b).hom.app N := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
 theorem fib_mapId_inv_app (N : A.Modules) :
     (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app N = (Scheme.Modules.pullbackId A).inv.app N := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
+  simp [Scheme.Modules.fibration, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
 
 variable {M M' : A.Modules} (ι : M ≅ M')
@@ -40,7 +46,7 @@ theorem trFiber_comp (b b' : A ⟶ A) (φ : M ⟶ (Scheme.Modules.pullback b).ob
       trFiber ι b φ ≫ (Scheme.Modules.pullback b).map (trFiber ι b' ψ) ≫
         (Scheme.Modules.pullbackComp b b').hom.app M' := by
   have hn := (Scheme.Modules.pullbackComp b b').hom.naturality ι.hom
-  simp only [Functor.comp_obj, Functor.comp_map] at hn
+  simp only [Functor.comp_map] at hn
   simp only [trFiber, Functor.map_comp, Category.assoc, Iso.map_hom_inv_id_assoc]
   rw [hn]
 
@@ -63,7 +69,7 @@ theorem tr_comp (u v : modulePair (A := A) M ⟶ modulePair (A := A) M) :
   obtain ⟨b', ψ⟩ := v
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl) ?_
   simp only [eqToHom_refl, Category.comp_id, tr_fiber, Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber,
-    Pseudofunctor.CoGrothendieck.categoryStruct_comp_base, tr_base, modulePair_fiber,
+    tr_base, modulePair_fiber,
     Scheme.Modules.fibration_map_toFunctor, fib_mapComp_inv_app]
   exact trFiber_comp ι b b' φ ψ
 
@@ -71,19 +77,19 @@ theorem tr_symm_tr (u : modulePair (A := A) M ⟶ modulePair (A := A) M) : tr ι
   obtain ⟨b, φ⟩ := u
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl) ?_
   simp only [eqToHom_refl, Category.comp_id, tr_fiber, tr_base, trFiber, Iso.symm_inv, Iso.symm_hom, Category.assoc,
-    Iso.hom_inv_id_assoc, Iso.map_hom_inv_id, Category.comp_id]
+    Iso.hom_inv_id_assoc, Iso.map_hom_inv_id]
 
 theorem id_fiber_eq (N : A.Modules) :
     (𝟙 (modulePair (A := A) N) : modulePair (A := A) N ⟶ modulePair (A := A) N).fiber =
       (Scheme.Modules.pullbackId A).inv.app N := by
-  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_base, modulePair_fiber, fib_mapId_inv_app]
+  simp only [Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_fiber, fib_mapId_inv_app]
 
 theorem tr_id : tr ι (𝟙 (modulePair (A := A) M)) = 𝟙 _ := by
   refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl) ?_
   simp only [eqToHom_refl, Category.comp_id, tr_fiber, tr_base]
   rw [id_fiber_eq, id_fiber_eq]
   have hn := (Scheme.Modules.pullbackId A).inv.naturality ι.hom
-  simp only [Functor.id_obj, Functor.id_map] at hn
+  simp only [Functor.id_map] at hn
   change ι.inv ≫ (Scheme.Modules.pullbackId A).inv.app M ≫ (Scheme.Modules.pullback (𝟙 A)).map ι.hom =
     (Scheme.Modules.pullbackId A).inv.app M'
   rw [← hn, Iso.inv_hom_id_assoc]
@@ -111,9 +117,8 @@ theorem rd_tr (u : modulePair (A := A) M ⟶ modulePair (A := A) M) (h : u.base 
   change b = 𝟙 A at h
   subst h
   have hn := (Scheme.Modules.pullbackId A).hom.naturality ι.hom
-  simp only [Functor.id_obj, Functor.id_map] at hn
-  simp only [rd, tr_fiber, trFiber, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, NatTrans.id_app,
-    Category.assoc]
+  simp only [Functor.id_map] at hn
+  simp only [rd, tr_fiber, trFiber, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom, Category.assoc]
   erw [Category.id_comp, Category.id_comp]
   rw [hn]
 

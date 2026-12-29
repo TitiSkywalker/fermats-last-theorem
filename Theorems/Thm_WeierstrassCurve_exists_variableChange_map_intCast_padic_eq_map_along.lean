@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_variableChange_map_intCast_padic_eq_map_along
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_variableChange_map_intCast_padic_eq_map_along
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped WeierstrassCurve.Affine in
 theorem WeierstrassCurve.exists_variableChange_map_intCast_padic_eq_map_along

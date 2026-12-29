@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_mem_iff_ringEquiv_adicCompletion_mem_span_or_swap_of_ne
 
 set_option autoImplicit false
@@ -276,7 +282,7 @@ theorem eq_span_triple_of_lt {𝔓 : Ideal (UVCrossingModel W (π ^ w))} [𝔓.I
   have hle3 : Ideal.span {const (π ^ w) π, U (π ^ w), V (π ^ w)} ≤ 𝔓 := by
     rw [Ideal.span_le]
     intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
+    simp only [Set.mem_insert_iff] at hz
     rcases hz with rfl | rfl | rfl
     · exact hle (Ideal.subset_span (by simp))
     · exact hle (Ideal.subset_span (by simp))

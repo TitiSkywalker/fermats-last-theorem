@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_X0
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_X0
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_ModularCurve_qExpansion_E4_eq_map_eisenstein4
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eisenstein4_cube_sub_mk_sq
 
 set_option autoImplicit false
@@ -40,8 +45,7 @@ theorem qExpansion_E4_cube_sub_E6_sq :
         ⇑(ModularForm.mcast (b := 12) (Γ' := 𝒮ℒ) (by decide) (ModularForm.E₆.pow 2)) := by
     funext z
     simp only [Pi.smul_apply, Pi.sub_apply, ModularForm.coe_mcast, ModularForm.coe_pow,
-      Pi.pow_apply, CuspForm.coe_discriminant, ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq,
-      smul_eq_mul]
+      Pi.pow_apply, CuspForm.coe_discriminant, ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq]
     ring
   have hq := congrArg (UpperHalfPlane.qExpansion 1) hfun
   rw [ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,

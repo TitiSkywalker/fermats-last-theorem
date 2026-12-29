@@ -1,26 +1,19 @@
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_Completion_HenselianLocalRing
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
-import Theorems.Thm_AutomorphicForm_exists_isOpen_one_mem_forall_exists_isLocalTestFn_of_forall_mul_sigmaTensor_ne
-import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
-import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Topology.Metrizable.Urysohn
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_NumberField_Completion_HenselianLocalRing
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
+public import Theorems.Thm_AutomorphicForm_exists_isOpen_one_mem_forall_exists_isLocalTestFn_of_forall_mul_sigmaTensor_ne
+public import Mathlib.MeasureTheory.Group.ModularCharacter
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_exists_areMatchingLocal_and_central_of_not_isRegularSemisimple_normString_of_prime
 
 set_option autoImplicit false
@@ -5083,7 +5076,7 @@ private theorem conj_mem_range_toTensorGL_of_coupled [IsTopologicalGroup (GL (Fi
           ((twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) : Set (GL (Fin 2) (L ⊗[K] A))))ᶜ =
         ∅ := by
       ext t
-      simp only [Set.mem_preimage, Set.mem_compl_iff, SetLike.mem_coe, Set.mem_empty_iff_false, iff_false, not_not]
+      simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_empty_iff_false, iff_false, not_not]
       have h1 : y * (y⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * y) * y⁻¹ = t := by group
       rw [h1]
       exact t.2
@@ -8716,7 +8709,7 @@ private theorem isTwistedOrbitalIntegralOn_mul_toTensorGL
         GL (Fin 2) (L ⊗[K] v.adicCompletion K)) := by
     intro y
     rw [sigmaGL_eq_of_mem_twistedCentralizer K L (v.adicCompletion K) σ hβ y.2]
-    simp only [δ₀, id_eq, Subgroup.coe_mul, InvMemClass.coe_inv]
+    simp only [id_eq, Subgroup.coe_mul, InvMemClass.coe_inv]
     rw [← mul_assoc, Subgroup.mem_center_iff.mp hβ]
     simp only [mul_assoc]
   have key := TwistedConj.isTwistedOrbitalIntegralOn_of_fibre (σ := σ)
@@ -8724,7 +8717,7 @@ private theorem isTwistedOrbitalIntegralOn_mul_toTensorGL
     hscs hs₂ T hT τ hw₀ hwc hwcs hw τ' hτ'
 
   rw [integral_rationalHaar K L σ v hdeg hσ hβ] at key
-  simp only [δ₀, id_eq, Subgroup.coe_mul, InvMemClass.coe_inv, coe_rationalHom_apply] at key
+  simp only [id_eq, Subgroup.coe_mul, InvMemClass.coe_inv, coe_rationalHom_apply] at key
   exact key
 private theorem isTwistedOrbitalIntegralOn_mul_toTensorGL_of_centralizer
     [SecondCountableTopology (GL (Fin 2) (L ⊗[K] v.adicCompletion K))]

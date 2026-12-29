@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCharacter_exists_ne_bot_forall_admitsModulus_of_isUnramifiedCharAt_of_localChar_eq
 
 set_option autoImplicit false
@@ -23,7 +28,7 @@ theorem half_lt_re_of_norm_sub_one_lt {w : ℂ} (hw : ‖w‖ = 1) (h : ‖w - 1
   have h2 : ‖w - 1‖ ^ 2 = 2 - 2 * w.re := by
     rw [Complex.sq_norm, Complex.normSq_apply]
     simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im, sub_zero]
-    nlinarith
+    linarith
   have h3 : ‖w - 1‖ ^ 2 < 1 := by
     have h0 : 0 ≤ ‖w - 1‖ := norm_nonneg _
     nlinarith
@@ -64,7 +69,7 @@ theorem eq_one_of_norm_eq_one_of_forall_norm_pow_sub_one_lt {z : ℂ} (hz : ‖z
       have hpow : z ^ (2 ^ (k + 1)) = w ^ 2 := by
         rw [hwdef, ← pow_mul, pow_succ]
       have hre2 : (w ^ 2).re = 2 * (w.re * w.re) - 1 := by
-        rw [sq, Complex.mul_re]; nlinarith
+        rw [sq, Complex.mul_re]; linarith
       rw [hpow, hre2]
       have h3 : 3 * (1 - w.re) ≤ 1 - (2 * (w.re * w.re) - 1) := by nlinarith
       calc (3 : ℝ) ^ (k + 1) * d₀ = 3 * (3 ^ k * d₀) := by ring

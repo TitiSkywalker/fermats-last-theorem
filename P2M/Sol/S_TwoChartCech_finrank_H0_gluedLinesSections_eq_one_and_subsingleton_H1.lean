@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_TwoChartCech_GluedLines
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TwoChartCech_GluedLines
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_finrank_H0_gluedLinesSections_eq_one_and_subsingleton_H1
 
 set_option autoImplicit false
@@ -96,7 +102,7 @@ theorem eval_toLaurent (u : kˣ) (p : Polynomial k) : levalUnit k u (Polynomial.
   rw [levalUnit, LaurentPolynomial.eval₂_toLaurent, Polynomial.eval₂_id]
 
 theorem eval_C (u : kˣ) (c : k) : levalUnit k u (LaurentPolynomial.C c) = c := by
-  simp [LaurentPolynomial.eval₂_C]
+  simp
 
 theorem C_mem_polyPart (c : k) : (LaurentPolynomial.C c : k[T;T⁻¹]) ∈ polyPart k := by
   intro n hn
@@ -251,7 +257,7 @@ theorem cechDiff_surjective (ha : Function.Injective a) :
       change Q + -lpos Q = Q - lpos Q
       abel
     rw [hsplit, neg_zero]
-    simpa using lneg_mul_T_mem_invPolyPart Q (show (0 : ℤ) ≤ 1 by omega)
+    exact lneg_mul_T_mem_invPolyPart Q (show (0 : ℤ) ≤ 1 by omega)
   refine ⟨(⟨u, hucond, hu0⟩, ⟨v, hvcond, hv1, hv2⟩), ?_⟩
   rw [Sections.cechDiff_apply]
   apply Subtype.ext

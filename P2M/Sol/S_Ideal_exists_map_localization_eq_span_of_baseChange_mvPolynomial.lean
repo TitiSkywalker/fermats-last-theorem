@@ -1,11 +1,18 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_map_localization_eq_span_of_baseChange_mvPolynomial
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 open scoped TensorProduct
 
@@ -351,7 +358,7 @@ theorem solution
   · rw [Ideal.span_le]
     rintro _ ⟨t, rfl⟩
     by_cases h : (t : ℕ) < μ
-    · simp only [gfin, dif_pos h, SetLike.mem_coe]
+    · simp only [gfin, dif_pos h]
       exact Ideal.mem_map_of_mem _ (hjJ _)
-    · simp only [gfin, dif_neg h, SetLike.mem_coe]
+    · simp only [gfin, dif_neg h]
       exact Ideal.zero_mem _

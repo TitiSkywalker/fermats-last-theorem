@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Theorems.Thm_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Theorems.Thm_ModularForm_exists_gamma1_weight_four_isIntegralQExp_partialDivisorSum_slash_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IsDiamondPullbackModL_apply_eq_one_iff_gamma0Units_mem
 
 set_option autoImplicit false
@@ -157,7 +162,7 @@ theorem faith_exact
       ((∑ c ∈ s, φ c) ∣[(4 : ℤ)] B) = ∑ c ∈ s, (φ c ∣[(4 : ℤ)] B) := by
     intro s φ B
     induction s using Finset.induction_on with
-    | empty => simp [SlashAction.zero_slash]
+    | empty => simp
     | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
   have hcoe_sum : ∀ (s : Finset (ZMod M)ˣ)
       (Φ : (ZMod M)ˣ → ModularForm (CongruenceSubgroup.Gamma1 M : Subgroup (GL (Fin 2) ℝ)) 4),
@@ -250,8 +255,7 @@ theorem faith_exact
     have hterm : ∀ c : (ZMod M)ˣ,
         (PowerSeries.coeff n) (qExpansion 1 (⇑(R (c * v)))) = ((faithCoeff M (c * v) n : ℤ) : ℂ) :=
       fun c => by rw [hRq' (c * v), PowerSeries.coeff_map, PowerSeries.coeff_mk, eq_intCast]
-    simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, map_smul, map_sum, smul_eq_mul,
-      eq_intCast, hterm]
+    simp only [PowerSeries.coeff_map, PowerSeries.coeff_mk, map_smul, map_sum, eq_intCast, hterm]
     rw [← Int.cast_sum,
       faith_sum_even hM3 s hs (fun c => faithCoeff M (c * v) n)
         (fun c => by simp only [neg_mul, faithCoeff_neg]),
@@ -383,8 +387,7 @@ theorem solution
   ·
     intro h1
     by_contra hd
-    have hd' : CohCarrier.gamma0Units M ⟨(γ : SL(2, ℤ)), γ.2⟩ ∉ H ⊔ Subgroup.zpowers (-1 : (ZMod M)ˣ) := by
-      simpa using hd
+    have hd' : CohCarrier.gamma0Units M ⟨(γ : SL(2, ℤ)), γ.2⟩ ∉ H ⊔ Subgroup.zpowers (-1 : (ZMod M)ˣ) := hd
     obtain ⟨k, f, g, f₁, g₁, pf, pg, pf₁, pg₁, hf, hg, hf₁, hg₁, ef, eg, hg0, hg₁0, hne⟩ :=
       ModularCurve.KerDiamond.faith_exact K M H (γ : SL(2, ℤ)) γ.2 hd'
     have key := hρ γ k f g f₁ g₁ pf pg pf₁ pg₁ hf hg hf₁ hg₁ ef eg hg0
@@ -416,7 +419,7 @@ theorem solution
           simp [Matrix.SpecialLinearGroup.coe_neg, this]
         have hunits : CohCarrier.gamma0Units M ⟨-(γ : SL(2, ℤ)), hneg0⟩ = -CohCarrier.gamma0Units M γ := by
           ext
-          simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
+          simp [CongruenceSubgroup.Gamma0Map, Matrix.SpecialLinearGroup.coe_neg]
         have hnegH : (-(γ : SL(2, ℤ))) ∈ CohCarrier.GammaH M H :=
           CohCarrier.mem_GammaH_iff.mpr ⟨hneg0, by rw [hunits]; exact h⟩
         have e1 : ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ) = (((-(-(γ : SL(2, ℤ)))) : SL(2, ℤ)) : GL (Fin 2) ℝ) := by
@@ -482,4 +485,4 @@ theorem solution
     have hx : x ∈ IntermediateField.fixedField (Subgroup.zpowers (ρ γ)) :=
       (IntermediateField.mem_lift x).mp (hle x.2)
     rw [IntermediateField.mem_fixedField_iff] at hx
-    simpa using hx (ρ γ) (Subgroup.mem_zpowers _)
+    exact hx (ρ γ) (Subgroup.mem_zpowers _)

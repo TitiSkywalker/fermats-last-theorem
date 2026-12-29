@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_sub_sum_monomial_mem_of_maximalIdeal_eq_span_pair
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem solution
   let mono : ℕ × ℕ → R := fun p => y₀ ^ p.1 * y₁ ^ p.2
   let box : ℕ → Finset (ℕ × ℕ) := fun m => range m ×ˢ range m
   have hbox : ∀ m (p : ℕ × ℕ), p ∈ box m ↔ p.1 < m ∧ p.2 < m := by
-    intro m p; simp [box, mem_product, mem_range]
+    intro m p; simp [box, mem_range]
 
   have hstep : ∀ r : R, ∃ (w : W) (r₀ r₁ : R), r = algebraMap W R w + y₀ * r₀ + y₁ * r₁ := by
     intro r
@@ -31,7 +37,7 @@ theorem solution
   have hexp : ∀ (m : ℕ) (r : R), ∃ c : ℕ × ℕ → W, r - ∑ p ∈ box m, algebraMap W R (c p) * mono p ∈ maximalIdeal R ^ m := by
     intro m
     induction m with
-    | zero => intro r; exact ⟨fun _ => 0, by simp [box]⟩
+    | zero => intro r; exact ⟨fun _ => 0, by simp⟩
     | succ m ih =>
       intro r
       obtain ⟨w, r₀, r₁, hr⟩ := hstep r
@@ -65,7 +71,7 @@ theorem solution
         rw [hlast, add_zero]
         refine Finset.sum_congr rfl fun b hb => ?_
         have hb' : b < m := mem_range.mp hb
-        simp only [Nat.le_add_left, hb', and_self, if_true, Nat.add_sub_cancel, mono]
+        simp only [Nat.le_add_left, hb', and_self, if_true, Nat.add_sub_cancel]
         ring
       have hsum1 : ∑ p ∈ box (m + 1), algebraMap W R (if 1 ≤ p.2 ∧ p.1 < m then c₁ (p.1, p.2 - 1) else 0) * mono p =
           y₁ * ∑ p ∈ box m, algebraMap W R (c₁ p) * mono p := by
@@ -81,7 +87,7 @@ theorem solution
         have h0 : algebraMap W R (if 1 ≤ (a, 0).2 ∧ (a, 0).1 < m then c₁ ((a, 0).1, (a, 0).2 - 1) else 0) * mono (a, 0) = 0 := by simp
         rw [h0, add_zero]
         refine Finset.sum_congr rfl fun b _ => ?_
-        simp only [Nat.le_add_left, ha', and_self, if_true, Nat.add_sub_cancel, mono]
+        simp only [Nat.le_add_left, ha', and_self, if_true, Nat.add_sub_cancel]
         ring
       have hsum : ∑ p ∈ box (m + 1), algebraMap W R (c p) * mono p =
           algebraMap W R w + y₀ * ∑ p ∈ box m, algebraMap W R (c₀ p) * mono p + y₁ * ∑ p ∈ box m, algebraMap W R (c₁ p) * mono p := by

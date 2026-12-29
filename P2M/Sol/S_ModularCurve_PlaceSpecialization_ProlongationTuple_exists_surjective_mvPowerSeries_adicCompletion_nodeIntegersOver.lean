@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_PowerSeries_quotient_span_X_sub_C_pow_of_irreducible
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_IsLocalRing_exists_surjective_mvPowerSeries_adicCompletion_of_maximalIdeal_eq_span
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_surjective_mvPowerSeries_adicCompletion_nodeIntegersOver
 
 set_option synthInstance.maxHeartbeats 1600000
@@ -60,7 +65,7 @@ theorem maximalIdeal_eq_span (q : ℕ) [Fact q.Prime] {A : ValuationSubring (Alg
     rw [← mem_span_iff red K ϖ hϖ, h0, Ideal.mem_bot] at hq
     have : ((q : ℕ) : AlgebraicClosure ℚ) = 0 := by
       have := congrArg Subtype.val hq
-      simpa using this
+      exact this
     exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
   exact (IsLocalRing.eq_maximalIdeal (hprime.isMaximal hne)).symm
 

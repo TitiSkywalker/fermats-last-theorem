@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
-import Theorems.Thm_iteratedFDeriv_smul_comp_apply_append_inl_inr
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_iteratedFDerivWithin_comp_equivPerm_of_contDiffOn_of_convex
+public import Theorems.Thm_iteratedFDeriv_smul_comp_apply_append_inl_inr
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_contDiff_forall_iteratedFDeriv_sub_sum_pow_smul_eq_zero
 
 set_option autoImplicit false
@@ -179,7 +184,7 @@ theorem T_hasCompactSupport (k : ℕ) {a : E → F} {C : Set E} (hC : IsCompact 
       have : p.2 ∉ Function.support (chi : ℝ → ℝ) := by
         rw [ContDiffBump.support_eq]
         exact fun h => h2 (Metric.ball_subset_closedBall h)
-      simpa [Function.mem_support] using this
+      simpa using this
     rw [hχ, zero_mul, zero_smul]
 
 noncomputable def S (ε : ℝ) : E × ℝ →L[ℝ] E × ℝ :=

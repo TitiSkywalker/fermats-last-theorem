@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchLowestWeight
-import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isArchLowestWeightAt_iff_isArchLoweringAnnihilatedAt_of_hasArchCharacterAt
+module
+public import Definitions.Def_AutomorphicForm_ArchLowestWeight
+public import Definitions.Def_AutomorphicForm_ArchLoweringAnnihilated
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isArchLowestWeightAt_iff_isArchLoweringAnnihilatedAt_of_hasArchCharacterAt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

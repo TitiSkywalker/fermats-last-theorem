@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ValuationSubring_exists_smul_mem_of_transcendental_residue
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Theorems.Thm_ValuationSubring_exists_smul_mem_of_transcendental_residue
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_of_forall_mem_adjoin_iff_of_isAlgebraic
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem inv_mem_of_isUnit {V : ValuationSubring F} {x : F} {hx : x ∈ V}
   obtain ⟨y, hy⟩ := hu.exists_right_inv
   have hxy : x * (y : F) = 1 := by
     have := congrArg (fun z : V => (z : F)) hy
-    simpa using this
+    exact this
   have : (y : F) = x⁻¹ := eq_inv_of_mul_eq_one_right hxy
   rw [← this]
   exact y.2
@@ -62,7 +67,7 @@ theorem isLocalHom_toV : IsLocalHom (toV A V hV) := by
     rw [← map_inv₀] at hinvF
     have hinvA : (a : L)⁻¹ ∈ A := (hV _).mp hinvF
     have : IsUnit (⟨(a : L), a.2⟩ : A) := isUnit_of_inv_mem a.2 ha0 hinvA
-    simpa using this
+    exact this
 
 theorem coe_eval_map_toV (P : A[X]) (x : V) :
     (((P.map (toV A V hV)).eval x : V) : F) =
@@ -166,7 +171,7 @@ theorem transcendental_residue_W [Algebra (ResidueField A) (ResidueField W)]
     apply hres_O
     have : yO = 0 := Subtype.ext h0
     rw [this, map_zero]
-  have hinvO : (yO : F)⁻¹ ∈ R.integers := inv_mem_of_isUnit (hx := yO.2) (by simpa using hunitO)
+  have hinvO : (yO : F)⁻¹ ∈ R.integers := inv_mem_of_isUnit (hx := yO.2) (hunitO)
   have hyK : (yO : F) ∈ IntermediateField.adjoin L ({f} : Set F) := by
     rw [hyO]
     exact eval₂_mem_adjoin A P f

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HenselianLocalRing_exists_algHom_lift_of_etale
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HenselianLocalRing_exists_isIdempotentElem_map_eq_of_module_finite
 
 set_option autoImplicit false
@@ -82,7 +87,7 @@ theorem solution
         exact (IsLocalRing.residue_eq_zero_iff r).mpr hr)
       (by
         intro r hr
-        simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff]
+        simp only [Submonoid.mem_comap]
         exact (IsLocalRing.notMem_maximalIdeal.mp hr).map _)
   let φ : R' →ₐ[R] k := θ.comp ((ι.symm : Q.ResidueField →ₐ[R] κ).comp
     (IsScalarTower.toAlgHom R R' Q.ResidueField))
@@ -101,7 +106,7 @@ theorem solution
     have : (φ : R' →+* k) = ((θ : κ →+* k).comp (ι.symm : Q.ResidueField →+* κ)).comp
         (algebraMap R' Q.ResidueField) := rfl
     rw [this, ← Polynomial.map_map, ← hf'red, Polynomial.map_map]
-    simp [Polynomial.map_pow, Polynomial.map_sub]
+    simp [Polynomial.map_pow]
   have hf0 : IsUnit (f.coeff 0) := by
     refine IsLocalRing.notMem_maximalIdeal.mp (fun hmem => ?_)
     have hc := congrArg (fun q => Polynomial.coeff q 0) hfred

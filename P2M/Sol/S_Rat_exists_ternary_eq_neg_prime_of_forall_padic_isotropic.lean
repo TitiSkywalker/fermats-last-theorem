@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
-import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
-import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_QuadraticForm_exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real
+public import Theorems.Thm_QuadraticForm_exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split
+public import Theorems.Thm_QuadraticForm_forall_exists_ternary_pureNrd_eq_of_exists_ne_zero_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rat_exists_ternary_eq_neg_prime_of_forall_padic_isotropic
 
 open scoped Quaternion
@@ -23,7 +28,7 @@ theorem exists_pure_isotropic_of_algEquiv_matrix {K : Type*} [Field K] [CharZero
     simp [hE] at this
   have hEE : E * E = 0 := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [hE, Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [hE, Matrix.mul_apply]
   set N : ℍ[K,a,b] := φ.symm E with hN
   have hN0 : N ≠ 0 := by
     intro h
@@ -181,5 +186,5 @@ theorem solution (p : ℕ) [Fact p.Prime] (u v : ℚ) (hu : u ≠ 0) (hv : v ≠
   obtain ⟨x, y, z, hxyz⟩ :=
     QuadraticForm.exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real u v hu hv (p : ℚ) hp0
       (exists_pureNrd_eq_prime_adicCompletion p u v hu hv h)
-      (by simpa using exists_pureNrd_eq_real u v hu hv (p : ℝ) (by exact_mod_cast hp.out.pos))
+      (exists_pureNrd_eq_real u v hu hv (p : ℝ) (by exact_mod_cast hp.out.pos))
   exact ⟨x, y, z, by linear_combination -hxyz⟩

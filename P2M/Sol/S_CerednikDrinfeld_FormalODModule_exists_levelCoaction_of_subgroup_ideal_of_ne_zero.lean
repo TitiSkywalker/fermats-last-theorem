@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
 
 set_option autoImplicit false
@@ -251,7 +257,7 @@ theorem levelCoaction_aux
     congr 1
     funext t
     rcases t with j | j
-    · simp only [Sum.elim_inl, AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, map_one]
+    · simp only [Sum.elim_inl, AlgHom.comp_apply, Algebra.TensorProduct.map_tmul]
       rw [hδmk, hδ₀, MvFormalGroup.adicEval_X]
       show ((Algebra.TensorProduct.assoc B B B S L L).toAlgHom.comp (Algebra.TensorProduct.includeLeft (R := B) (S := B) (A := (S ⊗[B] L)) (B := L))) (MvFormalGroup.adicEval (⊥ : Ideal (S ⊗[B] L)) (Sum.elim (fun j => θ (MvPowerSeries.X j) ⊗ₜ[B] (1 : L)) (fun j => (1 : S) ⊗ₜ[B] π (MvPowerSeries.X j))) (X.F.toPowerSeries j)) = _
       rw [algHom_adicEval_bot _ _ hw]
@@ -264,7 +270,7 @@ theorem levelCoaction_aux
       · show (Algebra.TensorProduct.assoc B B B S L L) (((1 : S) ⊗ₜ[B] π (MvPowerSeries.X l)) ⊗ₜ[B] (1 : L)) = _
         rw [Algebra.TensorProduct.assoc_tmul]
         rfl
-    · simp only [Sum.elim_inr, AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, map_one, AlgHom.id_apply]
+    · simp only [Sum.elim_inr, AlgHom.comp_apply, Algebra.TensorProduct.map_tmul, map_one]
       show (Algebra.TensorProduct.assoc B B B S L L) ((1 : (S ⊗[B] L)) ⊗ₜ[B] π (MvPowerSeries.X j)) = _
       rw [Algebra.TensorProduct.one_def, Algebra.TensorProduct.assoc_tmul]
 

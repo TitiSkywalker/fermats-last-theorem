@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_exists_binaryForm_eq_mul_of_forall_eval_eq_zero
-import Theorems.Thm_HeckeEis_exists_dividedDeriv_binaryFormRep_eq_det_pow_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_exists_binaryForm_eq_mul_of_forall_eval_eq_zero
+public import Theorems.Thm_HeckeEis_exists_dividedDeriv_binaryFormRep_eq_det_pow_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_filtration_binaryForm_subquotient_le_sub_one
 
 set_option autoImplicit false
@@ -130,13 +135,13 @@ theorem ev_mul (F G : MvPolynomial (Fin 2) K) (v : Fin 2 → ZMod p) :
 
 theorem ev_smul (c : K) (F : MvPolynomial (Fin 2) K) (v : Fin 2 → ZMod p) :
     ev p K (c • F) v = c * ev p K F v := by
-  simp [ev, smul_eval]
+  simp [ev]
 
 theorem ev_zero (v : Fin 2 → ZMod p) : ev p K 0 v = 0 := by simp [ev]
 
 theorem ev_sum {ι : Type*} (s : Finset ι) (F : ι → MvPolynomial (Fin 2) K) (v : Fin 2 → ZMod p) :
     ev p K (∑ i ∈ s, F i) v = ∑ i ∈ s, ev p K (F i) v := by
-  simp [ev, map_sum]
+  simp [ev]
 
 theorem ev_monomial (i j : ℕ) (c : K) (v : Fin 2 → ZMod p) :
     ev p K (monomial (e i j) c) v =
@@ -155,7 +160,7 @@ theorem ev_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (F : MvPolynomial (Fin 2
       (∑ i : Fin 2, C ((M i j : ℤ) : K) * X i))
       = fun j => ZMod.castHom (dvd_refl p) K (∑ i : Fin 2, v i * ((M i j : ℤ) : ZMod p)) := by
     funext j
-    simp [Fin.sum_univ_two, map_add, map_mul, mul_comm]
+    simp [Fin.sum_univ_two, map_mul, mul_comm]
   rw [hfun]
 
 theorem castHom_pow_card (x : ZMod p) :
@@ -344,7 +349,7 @@ theorem eq_sum_bm {n : ℕ} (F : ↥(BinaryForm K n)) :
   rw [Submodule.coe_sum]
   conv_lhs => rw [eq_sum_monomial K (isHomogeneous_coe K F)]
   refine Finset.sum_congr rfl fun i hi => ?_
-  have hin : i ≤ n := by simpa [Nat.lt_succ_iff] using hi
+  have hin : i ≤ n := by simpa using hi
   rw [Submodule.coe_smul, coe_bm K hin, smul_monomial, smul_eq_mul, mul_one]
 
 end Remap
@@ -481,7 +486,7 @@ theorem ev_R {n : ℕ} (hn : 1 ≤ n) (F : ↥(BinaryForm K n)) (v : Fin 2 → Z
   have hy := castHom_pow_card p K (v 1)
   rw [R, coe_remapB, ev_remap, ev_coe_eq_sum]
   refine sum_congr rfl fun i hi => ?_
-  have hin : i ≤ n := by simpa [Nat.lt_succ_iff] using hi
+  have hin : i ≤ n := by simpa using hi
   rw [mul_one]
   unfold gR
   split_ifs with h0 hn'
@@ -545,7 +550,7 @@ theorem sum_fiber_eq_zero_of_T_eq_zero {n : ℕ} (F : ↥(BinaryForm K n)) (hT :
     rw [← h']
     refine sum_congr ?_ fun i _ => (mul_one _).symm
     refine Finset.filter_congr fun i _ => ⟨fun h => ⟨h, by rw [h]⟩, fun h => h.1⟩
-  · simp [mem_filter, mem_Ico, haj, hjp]
+  · simp [mem_filter, haj, hjp]
   · intro i hi hij
     exfalso
     simp only [mem_filter, mem_Ico] at hi
@@ -567,12 +572,12 @@ theorem ev_L {n : ℕ} (hn : p ≤ n) (F : ↥(BinaryForm K n)) (hT : T p K n F 
     have h1 : ∑ i ∈ range (n + 1) with ¬ good p n i, c i * x ^ i * y ^ (n - i)
         = ∑ i ∈ range (n + 1) with ¬ good p n i, c i * (x ^ rd p i * y ^ (rd p n + (p - 1) - rd p i)) := by
       refine sum_congr rfl fun i hi => ?_
-      simp only [mem_filter, mem_range, good, not_or, not_lt] at hi
+      simp only [mem_filter, mem_range, good, not_lt] at hi
       rw [mul_assoc, ← pow_rd p K hx (i := i) (by omega),
         ← pow_sub_eq_pow p K hy (n := n) (i := i) (by omega) (by omega)]
     have hmaps : ∀ i ∈ (range (n + 1)).filter (fun i => ¬ good p n i), rd p i ∈ Ico (rd p n) p := by
       intro i hi
-      simp only [mem_filter, mem_range, good, not_or, not_lt] at hi
+      simp only [mem_filter, good, not_or, not_lt] at hi
       simp only [mem_Ico]
       have := rd_le p i
       omega
@@ -607,11 +612,11 @@ theorem ev_L {n : ℕ} (hn : p ≤ n) (F : ↥(BinaryForm K n)) (hT : T p K n F 
   rw [mul_one]
   by_cases h0 : i = 0
   · subst h0
-    simp only [gL, if_true, pow_zero, Nat.sub_zero, mul_one]
+    simp only [gL, if_true, Nat.sub_zero, mul_one]
     rw [← pow_rd p K hy hn1]
   by_cases hn' : i = n
   · subst hn'
-    simp only [gL, h0, if_false, if_true, Nat.sub_self, pow_zero]
+    simp only [gL, h0, if_false, if_true, Nat.sub_self]
     rw [← pow_rd p K hx hn1]
   · have hlt : rd p i < rd p n := by
       rcases hg with h | h | h
@@ -734,7 +739,7 @@ theorem mid_step {n : ℕ} (hn : p ≤ n) : StepOK p K n (vanSub p K n) (LinearM
           simp only [gL, h0, show t ≠ n by omega, if_false, hrd]
     rw [eq_sum_bm K G]
     refine Submodule.sum_mem _ fun t ht => Submodule.smul_mem _ _ ?_
-    have ht' : t ≤ rd p n := by simpa [Nat.lt_succ_iff] using ht
+    have ht' : t ≤ rd p n := by simpa using ht
     rw [← hL t ht']
     exact Submodule.mem_map_of_mem (hker t ht')
   ·
@@ -783,7 +788,7 @@ theorem top_step {n : ℕ} (hn : p ≤ n) : StepOK p K n (LinearMap.ker (T p K n
     refine Subtype.ext ?_
     rw [coe_bm K ht, Submodule.coe_smul, coe_T_bm p K (by omega)]
     have hg : gR p n (t + rd p n) = t + rd p n := by
-      simp only [gR, show t + rd p n ≠ 0 by omega, show t + rd p n ≠ n by omega, if_false]
+      simp only [gR, show t + rd p n ≠ 0 by omega, show t + rd p n ≠ n by omega]
       exact rd_eq_self_of_lt p (by omega) (by omega)
     rw [hg, if_pos ⟨by omega, by omega⟩, smul_monomial, smul_eq_mul, inv_mul_cancel₀ hne,
       show t + rd p n - rd p n = t by omega, show p - 1 - (t + rd p n) = p - 1 - rd p n - t by omega]
@@ -854,7 +859,7 @@ theorem stepOK_push {m : ℕ} {U U' : Submodule K ↥(BinaryForm K m)} (h : Step
     (LinearMap.ker_eq_bot.mpr (thetaMul_injective p K m))
   have hl : ∀ v, lam (thetaMul p K m v) = v := fun v => by
     have := LinearMap.congr_fun hlam v
-    simpa using this
+    exact this
   refine ⟨a, b + 1, π.comp lam, ha, ?_, ?_, ?_⟩
   · rw [Submodule.map_comp, ← Submodule.map_comp (thetaMul p K m) lam, hlam, Submodule.map_id, hsurj]
   · ext x

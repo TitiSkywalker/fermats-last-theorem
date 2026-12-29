@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
 
-import Theorems.Thm_AutomorphicForm_exists_nhds_forall_not_exists_isNormOf_diagonal_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
-import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_exists_nhds_forall_not_exists_isNormOf_diagonal_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
+public import Theorems.Thm_AutomorphicForm_exists_isOrbitalIntegral_of_isRegularSemisimple_of_isLocalTestFn
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_germ_unipotent_eq_zero_of_areMatchingLocal_of_forall_germ_of_not_isSigmaConjugate_scalar_of_finrank_eq_two
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ theorem mem_localCentralizer_diagU_iff {p q : (v.adicCompletion K)ˣ} (h : (p : 
   constructor
   · intro hc
     have hc' := congrArg (fun x : GL (Fin 2) (v.adicCompletion K) => (x : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) hc
-    simp only [Units.val_mul, coe_diagU] at hc'
+    simp only [Units.val_mul] at hc'
     exact offdiag_eq_zero_of_commute K v h _ hc'
   · rintro ⟨h01, h10⟩
     apply Units.ext
@@ -104,7 +109,7 @@ theorem exists_mem_nhds_one_sq_ne_one (N : Set (v.adicCompletion K)ˣ) (hN : N �
     simpa using this
   have hu : Tendsto u atTop (nhds 1) := by
     rw [Units.isEmbedding_embedProduct.tendsto_nhds_iff]
-    simp only [Function.comp_def, Units.embedProduct_apply, Units.val_one, inv_one]
+    simp only [Function.comp_def, Units.val_one, inv_one]
     refine Tendsto.prodMk_nhds ?_ ?_
     · simpa [hval] using ht1
     · have hi : Tendsto (fun n : ℕ => ((1 : v.adicCompletion K) + x ^ (n + 1))⁻¹) atTop (nhds 1) := by
@@ -160,7 +165,7 @@ theorem diagU_self_eq_scalar (c : (v.adicCompletion K)ˣ) :
   apply Units.ext
   rw [coe_diagU]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.one_apply, Matrix.smul_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply, Matrix.smul_apply]
 
 theorem exists_unit_diagU_mem (c : (v.adicCompletion K)ˣ)
     (W : Set (GL (Fin 2) (v.adicCompletion K)))
@@ -172,7 +177,7 @@ theorem exists_unit_diagU_mem (c : (v.adicCompletion K)ˣ)
     refine (continuous_diagU_family K v c).continuousAt.preimage_mem_nhds ?_
     rw [diagU_self_eq_scalar]; exact hW
   have h2 : (fun a : (v.adicCompletion K)ˣ => (a : v.adicCompletion K)) ⁻¹' U ∈ nhds (1 : (v.adicCompletion K)ˣ) :=
-    Units.continuous_val.continuousAt.preimage_mem_nhds (by simpa using hU)
+    Units.continuous_val.continuousAt.preimage_mem_nhds (hU)
   obtain ⟨a, ha, ha2⟩ := exists_mem_nhds_one_sq_ne_one K v _ (Filter.inter_mem h1 h2)
   exact ⟨a, ha.2, ha2, ha.1⟩
 
@@ -277,7 +282,7 @@ theorem solution
     apply ha2
     have h' : (a : (v.adicCompletion K)) = ((a⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K)) := by
       have := congrArg (fun x : (v.adicCompletion K) => ((c⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K)) * x) h
-      simpa [Units.val_mul, ← mul_assoc] using this
+      simpa [Units.val_mul] using this
     calc (a : (v.adicCompletion K)) ^ 2 = (a : (v.adicCompletion K)) * ((a⁻¹ : (v.adicCompletion K)ˣ) : (v.adicCompletion K)) := by rw [pow_two, ← h']
       _ = 1 := by rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
   have hγ'reg := SplitVanishAux.isRegularSemisimple_diagU K v hca

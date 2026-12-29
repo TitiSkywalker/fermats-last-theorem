@@ -1,35 +1,26 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Theorems.Thm_LanglandsTunnell_CubicInduction_localZeta_tateFourier_mul_localLFactorAt_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_eq_one_of_hasConductorExponentAt_zero
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_localZeta_tateFourier_mul_localLFactorAt_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_gamma_forall_localZeta_tateFourier_mul_eq_of_strip
 
 set_option autoImplicit false
@@ -222,10 +213,10 @@ theorem measurableEmbedding_unitsVal : MeasurableEmbedding (Units.val : Fˣ → 
     obtain ⟨t, ht, rfl⟩ := (id hs : ∃ t : Set F, MeasurableSet t ∧ Units.val ⁻¹' t = s)
     have : Units.val '' (Units.val ⁻¹' t : Set Fˣ) = t ∩ {x : F | x ≠ 0} := by
       ext x
-      simp only [Set.mem_image, Set.mem_preimage, Set.mem_inter_iff, Set.mem_setOf_eq]
+      simp only [Set.mem_image, Set.mem_inter_iff, Set.mem_setOf_eq]
       constructor
       · rintro ⟨u, hu, rfl⟩; exact ⟨hu, u.ne_zero⟩
-      · rintro ⟨hx, hx0⟩; exact ⟨Units.mk0 x hx0, by simpa using hx, by simp⟩
+      · rintro ⟨hx, hx0⟩; exact ⟨Units.mk0 x hx0, hx, by simp⟩
     rw [this]
     exact ht.inter (isClosed_singleton.measurableSet.compl)
 
@@ -241,7 +232,7 @@ theorem integral_comap_unitsVal (μF : Measure F) (G : F → ℂ) :
   rw [ae_iff, ← nonpos_iff_eq_zero, ← h0]
   refine le_of_eq (congrArg _ ?_)
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_range, not_exists, Set.mem_singleton_iff]
+  simp only [Set.mem_setOf_eq, Set.mem_range, not_exists]
   constructor
   · intro h; by_contra hx; exact h (Units.mk0 x hx) (by simp)
   · rintro rfl u hu; exact u.ne_zero hu
@@ -264,7 +255,7 @@ theorem exists_hasConductorExponentAt_of_isLocallyConstant (χ : Fˣ →* ℂˣ)
   obtain ⟨V, hV, hVeq⟩ := (Units.isEmbedding_val₀ (G₀ := F)).isInducing.isOpen_iff.1 hopen
   have h1V : (1 : F) ∈ V := by
     have : (1 : Fˣ) ∈ Units.val ⁻¹' V := by rw [hVeq]; simp
-    simpa using this
+    exact this
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hV 1 h1V
   have hq1 : (1 : ℝ) < (Ideal.absNorm p.asIdeal : ℝ) := ALLTWIST.TSE.one_lt_absNorm p
   obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt ε⁻¹ hq1
@@ -416,7 +407,7 @@ theorem solution
       mul_ne_zero (Polynomial.C_ne_zero.2 hE0) (Polynomial.X_sub_C_ne_zero c), ?_, fun φ hφ s hs1 hs2 => ?_⟩
     · intro h
       have := congrArg (fun P : Polynomial ℂ => P.coeff 1) h
-      simp [Polynomial.coeff_X, Polynomial.coeff_C_mul] at this
+      simp [Polynomial.coeff_C_mul] at this
     · obtain ⟨ht0, ht1⟩ := hstrip s hs1 hs2
       have FE := LanglandsTunnell.CubicInduction.localZeta_tateFourier_mul_localLFactorAt_eq p η hηlc hη1 a ha φ hφ
         (-s - (t₀ : ℂ)) ht0 ht1

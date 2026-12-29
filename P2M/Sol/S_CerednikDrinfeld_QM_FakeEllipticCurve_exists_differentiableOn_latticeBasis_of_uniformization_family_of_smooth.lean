@@ -1,13 +1,17 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_CerednikDrinfeld_ShimuraCurve
-import Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_CerednikDrinfeld_ClassSetGraph
+public import Definitions.Def_QuaternionAlgebra_QMPeriodLattice
+public import Definitions.Def_CerednikDrinfeld_QMFineModuli
 
-import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
-import P2M.Util
+public import Theorems.Thm_Complex_contDiffOn_one_of_differentiableOn_pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_differentiableOn_latticeBasis_of_uniformization_family_of_smooth
 
 set_option autoImplicit false
@@ -170,7 +174,7 @@ theorem basis_persists {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [F
       _ ≤ (∑ _i : ι, ε₁) * ‖θ‖ := by
           gcongr with i
           exact (hρ₂sub z hz i).le
-      _ = (Fintype.card ι : ℝ) * ε₁ * ‖θ‖ := by simp [Finset.sum_const, Finset.card_univ]
+      _ = (Fintype.card ι : ℝ) * ε₁ * ‖θ‖ := by simp [Finset.sum_const]
       _ ≤ (4 * A)⁻¹ * ‖θ‖ := by gcongr
       _ = ‖θ‖ / (4 * A) := by rw [div_eq_inv_mul]
 
@@ -185,7 +189,7 @@ theorem basis_persists {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [F
       calc ‖θ‖ ≤ A * ‖T z₀ θ‖ := hAθ θ
         _ ≤ A * (‖T z θ‖ + ‖θ‖ / (4 * A)) := by gcongr
         _ = A * ‖T z θ‖ + ‖θ‖ / 4 := by field_simp
-    nlinarith [norm_nonneg (T z θ), hApos.le, norm_nonneg θ]
+    linarith [norm_nonneg (T z θ), hApos.le, norm_nonneg θ]
   have hinj : ∀ z ∈ ball z₀ ρ₂, Function.Injective (T z) := by
     intro z hz θ θ' h
     have := hanti z hz (θ - θ')
@@ -333,13 +337,13 @@ theorem differentiableOn_vec2 {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     (hF : DifferentiableOn ℂ F s) (hG : DifferentiableOn ℂ G s) :
     DifferentiableOn ℂ (fun p => (![F p, G p] : Fin 2 → ℂ)) s := by
   refine differentiableOn_pi.mpr (Fin.forall_fin_two.mpr ⟨?_, ?_⟩)
-  · simpa using hF
-  · simpa using hG
+  · exact hF
+  · exact hG
 
 theorem vec2_eq_iff (a b c d : ℂ) : (![a, b] : Fin 2 → ℂ) = ![c, d] ↔ a = c ∧ b = d := by
   constructor
   · intro h
-    exact ⟨by simpa using congrFun h 0, by simpa using congrFun h 1⟩
+    exact ⟨congrFun h 0, congrFun h 1⟩
   · rintro ⟨rfl, rfl⟩; rfl
 
 theorem ker_eq_span (L : Submodule ℤ (Fin 2 → ℂ)) (b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ))

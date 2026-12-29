@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_groupCohomology_map_two_injective_and_range_eq_ker_of_isZero_H1
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_exists_natCard_H2_eq_and_span_eq_top_of_map_res_inf_smul_eq_zero
 
 set_option autoImplicit false

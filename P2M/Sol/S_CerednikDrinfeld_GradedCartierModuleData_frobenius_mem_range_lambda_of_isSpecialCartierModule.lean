@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_frobenius_mem_range_lambda_of_isSpecialCartierModule
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem zInt_coeff_one : (zInt p).coeff 1 = 1 - (p : ℤ) ^ (p - 1) := by
     rw [zInt, map_sub, map_natCast, ghostComponent_teichmuller, pow_one]
   have h2 : ghostComponent 1 (zInt p) = (zInt p).coeff 0 ^ p + (p : ℤ) * (zInt p).coeff 1 := by
     rw [ghostComponent_apply, wittPolynomial_one]
-    simp [map_add, map_mul, map_pow, MvPolynomial.aeval_X, MvPolynomial.algebraMap_eq]
+    simp [map_add, map_mul, map_pow, MvPolynomial.algebraMap_eq]
     ring
   rw [zInt_coeff_zero, zero_pow hp.out.ne_zero, zero_add] at h2
   have h3 : (p : ℤ) * (zInt p).coeff 1 = (p : ℤ) * (1 - (p : ℤ) ^ (p - 1)) := by
@@ -42,7 +48,7 @@ theorem natCast_eq_teichmuller_add_verschiebung (B : Type) [CommRing B] :
     ∃ η : 𝕎 B, (p : 𝕎 B) = teichmuller p (p : B) + verschiebung η ∧ η.coeff 0 = 1 - (p : B) ^ (p - 1) := by
   let z : 𝕎 B := map (Int.castRingHom B) (zInt p)
   have hz : z = (p : 𝕎 B) - teichmuller p (p : B) := by
-    simp only [z, zInt, map_sub, map_natCast, map_teichmuller, map_natCast]
+    simp only [z, zInt, map_sub, map_natCast, map_teichmuller]
   have hz0 : z.coeff 0 = 0 := by rw [map_coeff, zInt_coeff_zero, map_zero]
   refine ⟨z.shift 1, ?_, ?_⟩
   · rw [verschiebung_shift z 0 (fun i hi => by interval_cases i; exact hz0)]
@@ -115,7 +121,7 @@ theorem main (hD : D.IsSpecialCartierModule) (x : D.M) : D.frobenius x ∈ Linea
     intro c c' y y' h
     have := (hγ (T c + D.verschiebung y)).unique (y₁ := (c, y)) (y₂ := (c', y')) rfl h
     exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
-  have hT0 : T 0 = 0 := by simp [T, teichmuller_zero]
+  have hT0 : T 0 = 0 := by simp [T]
   have Vinj : ∀ y y' : D.M, D.verschiebung y = D.verschiebung y' → y = y' := by
     intro y y' h
     exact (uniq 0 0 y y' (by rw [h])).2
@@ -129,7 +135,7 @@ theorem main (hD : D.IsSpecialCartierModule) (x : D.M) : D.frobenius x ∈ Linea
     (Submodule.disjoint_def.1 D.isCompl_piece.disjoint) z h0 h1
 
   have hTsingle : ∀ (k : Fin 2) (b : B), T (Pi.single k b) = teichmuller p b • γ k := by
-    intro k b; fin_cases k <;> simp [hT, teichmuller_zero]
+    intro k b; fin_cases k <;> simp [hT]
 
   have graded : ∀ (k : Fin 2) (c : Fin 2 → B) (y : D.M), T c + D.verschiebung y ∈ D.piece k →
       c (k + 1) = 0 ∧ y ∈ D.piece (k + 1) := by
@@ -139,7 +145,7 @@ theorem main (hD : D.IsSpecialCartierModule) (x : D.M) : D.frobenius x ∈ Linea
     fin_cases k
     ·
       have hA : teichmuller p (c 0) • γ 0 + D.verschiebung y₁ ∈ D.piece 0 :=
-        Submodule.add_mem _ (Submodule.smul_mem _ _ (hγmem 0)) (by simpa using D.verschiebung_mem 1 y₁ hy₁)
+        Submodule.add_mem _ (Submodule.smul_mem _ _ (hγmem 0)) (D.verschiebung_mem 1 y₁ hy₁)
       have hA' : teichmuller p (c 1) • γ 1 + D.verschiebung y₀ ∈ D.piece 1 :=
         Submodule.add_mem _ (Submodule.smul_mem _ _ (hγmem 1)) (D.verschiebung_mem 0 y₀ hy₀)
       have hsum : T c + D.verschiebung (y₀ + y₁) =
@@ -151,12 +157,12 @@ theorem main (hD : D.IsSpecialCartierModule) (x : D.M) : D.frobenius x ∈ Linea
           rw [hsum]; abel
         rw [this]; exact Submodule.sub_mem _ hx hA
       have := uniq (Pi.single 1 (c 1)) 0 y₀ 0 (by rw [hTsingle, hT0, map_zero, zero_add]; exact hzero)
-      refine ⟨by simpa using congrFun this.1 1, ?_⟩
+      refine ⟨congrFun this.1 1, ?_⟩
       rw [this.2, zero_add]; exact hy₁
     · have hA : teichmuller p (c 1) • γ 1 + D.verschiebung y₀ ∈ D.piece 1 :=
         Submodule.add_mem _ (Submodule.smul_mem _ _ (hγmem 1)) (D.verschiebung_mem 0 y₀ hy₀)
       have hA' : teichmuller p (c 0) • γ 0 + D.verschiebung y₁ ∈ D.piece 0 :=
-        Submodule.add_mem _ (Submodule.smul_mem _ _ (hγmem 0)) (by simpa using D.verschiebung_mem 1 y₁ hy₁)
+        Submodule.add_mem _ (Submodule.smul_mem _ _ (hγmem 0)) (D.verschiebung_mem 1 y₁ hy₁)
       have hsum : T c + D.verschiebung (y₀ + y₁) =
           (teichmuller p (c 1) • γ 1 + D.verschiebung y₀) + (teichmuller p (c 0) • γ 0 + D.verschiebung y₁) := by
         rw [hT, map_add]; abel
@@ -166,8 +172,8 @@ theorem main (hD : D.IsSpecialCartierModule) (x : D.M) : D.frobenius x ∈ Linea
           rw [hsum]; abel
         rw [this]; exact Submodule.sub_mem _ hx hA
       have := uniq (Pi.single 0 (c 0)) 0 y₁ 0 (by rw [hTsingle, hT0, map_zero, zero_add]; exact hzero)
-      refine ⟨by simpa using congrFun this.1 0, ?_⟩
-      rw [this.2, add_zero]; simpa using hy₀
+      refine ⟨congrFun this.1 0, ?_⟩
+      rw [this.2, add_zero]; exact hy₀
 
   have vgraded : ∀ (k : Fin 2) (h : D.M), D.verschiebung h ∈ D.piece k → h ∈ D.piece (k + 1) := by
     intro k h hh

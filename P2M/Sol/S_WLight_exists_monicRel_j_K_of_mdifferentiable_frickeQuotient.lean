@@ -1,23 +1,27 @@
-import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.MvPolynomial.Tower
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
-import Theorems.Thm_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
+public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Theorems.Thm_WLight_exists_monicRel_j_of_mdifferentiable_levelFraction
+public import Theorems.Thm_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
+public import Theorems.Thm_WLight_frickeFunction_orbit_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_exists_monicRel_j_K_of_mdifferentiable_frickeQuotient
 
 set_option autoImplicit false
@@ -89,7 +93,7 @@ private lemma exists_K_point_of_C_point (K : IntermediateField ℚ ℂ) {n q : �
   obtain ⟨y, hy⟩ := (Submodule.mem_span_range_iff_exists_fun ↥K).mp hmem
   refine ⟨y, fun j => ?_⟩
   have := congrFun hy j
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hcols] at this
+  simp only [Finset.sum_apply, smul_eq_mul, hcols] at this
   rw [← this]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
@@ -200,8 +204,7 @@ def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
-    CuspForm.toModularFormₗ_apply]
+  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow]
 
 lemma periodic_one_fn (c : ℝ) : Function.Periodic ((1 : ℍ → ℂ) ∘ ofComplex) c := fun _ => rfl
 
@@ -216,7 +219,7 @@ lemma periodic_discPow_comp_ofComplex (k : ℕ) (N : ℕ) :
     | succ k ih =>
       intro x
       have hx := (ih.mul h1) x
-      simp only [Function.comp_apply, Pi.mul_apply, Pi.pow_apply] at hx ⊢
+      simp only [Function.comp_apply, Pi.pow_apply] at hx ⊢
       rw [pow_succ, pow_succ]
       exact hx
   simpa using hk.nat_mul N
@@ -246,13 +249,13 @@ lemma eq_zero_of_forall_im_ge {f : ℍ → ℂ} (hf : MDifferentiable 𝓘(ℂ) 
       exact lt_add_one _
     filter_upwards [hopen.mem_nhds hmem] with z hz
     have hz' : 0 < z.im := lt_of_le_of_lt (le_max_right A 0) hz
-    simp only [Function.comp_apply, Pi.zero_apply, ofComplex_apply_of_im_pos hz']
+    simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz']
     exact h ⟨z, hz'⟩ ((le_max_left A 0).trans (le_of_lt hz))
   have key := han.eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_halfSpace_im_gt 0).isPreconnected hz₀ hev
   funext τ
   have := key τ.im_pos
-  simpa [ofComplex_apply] using this
+  simpa using this
 
 lemma exists_qParam_pow_le [NeZero N] {Q : ℍ → ℂ} (hhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) Q)
     (hper : Function.Periodic (Q ∘ ofComplex) N) (hbd : IsBoundedAtImInfty Q) (hQ0 : Q ≠ 0) :
@@ -444,7 +447,7 @@ theorem exists_isBoundedAtImInfty_of_mul_eq (hg : GenData jf fricke) {h q p : �
   have hX : ‖(h * ⇑CuspForm.discriminant ^ (mp + r)) τ‖ * ‖(q * ⇑CuspForm.discriminant ^ mq) τ‖
       = ‖(p * ⇑CuspForm.discriminant ^ mp) τ‖ * d ^ r * d ^ mq := by
     rw [← hhq]
-    simp only [Pi.mul_apply, Pi.pow_apply, norm_mul, norm_pow, hd, pow_add]
+    simp only [Pi.mul_apply, Pi.pow_apply, norm_mul, norm_pow, hd]
     ring
   have hnum0 : 0 ≤ ‖(p * ⇑CuspForm.discriminant ^ mp) τ‖ * d ^ r * d ^ mq := by positivity
   calc ‖(h * ⇑CuspForm.discriminant ^ (mp + r)) τ‖
@@ -558,8 +561,7 @@ private def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
 
 private lemma discPowForm_coe (m : ℕ) : ⇑(discPowForm m) = ⇑CuspForm.discriminant ^ m := by
   funext z
-  simp [discPowForm, ModularForm.coe_mcast, ModularForm.coe_pow,
-    CuspForm.toModularFormₗ_apply]
+  simp [discPowForm, ModularForm.coe_mcast, CuspForm.toModularFormₗ_apply]
 
 private lemma periodic_one_fn (c : ℝ) : Function.Periodic ((1 : ℍ → ℂ) ∘ ofComplex) c := fun _ => rfl
 
@@ -574,7 +576,7 @@ private lemma periodic_discPow_comp_ofComplex (k : ℕ) (N : ℕ) :
     | succ k ih =>
       intro x
       have hx := (ih.mul h1) x
-      simp only [Function.comp_apply, Pi.mul_apply, Pi.pow_apply] at hx ⊢
+      simp only [Function.comp_apply, Pi.pow_apply] at hx ⊢
       rw [pow_succ, pow_succ]
       exact hx
   simpa using hk.nat_mul N
@@ -691,8 +693,8 @@ private lemma ratCoeff_pow {p : PowerSeries ℂ}
     intro n
     rw [pow_zero]
     by_cases hn : n = 0
-    · exact ⟨1, by simp [hn, PowerSeries.coeff_one]⟩
-    · exact ⟨0, by simp [PowerSeries.coeff_one, hn]⟩
+    · exact ⟨1, by simp [hn]⟩
+    · exact ⟨0, by simp [hn]⟩
   | succ k ih =>
     rw [pow_succ]
     exact ratCoeff_mul ih hp
@@ -713,7 +715,7 @@ private lemma discriminant_eq_smul_eCubeSubESq :
   ext z
   have h := discriminant_eq_E₄_cube_sub_E₆_sq z
   simp only [Pi.smul_apply, eCubeSubESq, ModularForm.coe_sub, Pi.sub_apply,
-    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply, smul_eq_mul]
+    ModularForm.coe_mcast, ModularForm.coe_pow, Pi.pow_apply]
   rw [h]
   ring
 
@@ -792,8 +794,7 @@ private lemma kPole_algebraMap {K : IntermediateField ℚ ℂ} [NeZero N] (c : �
   have hshape : ((algebraMap ↥K (ℍ → ℂ) c) * ⇑CuspForm.discriminant ^ 0 : ℍ → ℂ) =
       (c : ℂ) • (1 : ℍ → ℂ) := by
     funext τ
-    simp only [Pi.mul_apply, pow_zero, mul_one, Pi.smul_apply, Pi.one_apply,
-      smul_eq_mul]
+    simp only [Pi.mul_apply, pow_zero, mul_one, Pi.smul_apply, smul_eq_mul]
     rfl
   have hone_bd : IsBoundedAtImInfty (1 : ℍ → ℂ) := by
     have h1 : (1 : ℍ → ℂ) = fun _ : ℍ => (1 : ℂ) := rfl
@@ -850,7 +851,7 @@ private lemma KPole.mul {K : IntermediateField ℚ ℂ} [NeZero N] {f g : ℍ �
   have hshape : ((f * g) * ⇑CuspForm.discriminant ^ (m1 + m2) : ℍ → ℂ) =
       (f * ⇑CuspForm.discriminant ^ m1) * (g * ⇑CuspForm.discriminant ^ m2) := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_add]
+    simp only [Pi.mul_apply, pow_add]
     ring
   refine ⟨hf1.mul hg1, m1 + m2, ?_, ?_, ?_⟩
   · rw [hshape]
@@ -917,9 +918,9 @@ private theorem mdifferentiable_eq_zero_or_eq_zero_of_mul_eq_zero {f g : ℍ →
   have key := AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero (hf.analyticOnNhd hU)
     (hg.analyticOnNhd hU) (fun z hz ↦ by
       have := congrFun hfg (ofComplex z)
-      simpa using this) (convex_halfSpace_im_gt 0).isPreconnected
+      exact this) (convex_halfSpace_im_gt 0).isPreconnected
   rcases key with k | k
-  · left; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
+  · left; funext τ; simpa using k (τ : ℂ) τ.im_pos
   · right; funext τ; simpa [ofComplex_apply] using k (τ : ℂ) τ.im_pos
 
 end QKitB
@@ -1097,7 +1098,7 @@ theorem solution
 
   have hGQτ : ∀ τ : ℍ, G τ * Qt τ = Pt τ := fun τ => by
     have := congrFun hGQ τ
-    simpa using this
+    exact this
   have hpow : ∀ (τ : ℍ) (k : ℕ), G τ ^ k * Qt τ ^ k = Pt τ ^ k := fun τ k => by
     rw [← mul_pow, hGQτ τ]
   set D : ℕ := (Finset.univ.sup fun i : Fin d => (p i).natDegree) + 1 with hD
@@ -1344,7 +1345,7 @@ theorem solution
             (fun τ => ∑ k ∈ s, ((y (i, k) : ↥K) : ℂ) * jf τ ^ (k : ℕ)) := by
           intro s
           induction s using Finset.induction_on with
-          | empty => simpa using mdifferentiable_const
+          | empty => exact mdifferentiable_const
           | insert a t ha ih =>
             have hsh2 : (fun τ => ∑ k ∈ insert a t,
                 ((y (i, k) : ↥K) : ℂ) * jf τ ^ (k : ℕ)) =
@@ -1360,7 +1361,7 @@ theorem solution
         (fun τ => ∑ i ∈ s, (p' i).eval (jf τ) * G τ ^ (i : ℕ)) := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simpa using mdifferentiable_const
+      | empty => exact mdifferentiable_const
       | insert a t ha ih =>
         have hsh2 : (fun τ => ∑ i ∈ insert a t, (p' i).eval (jf τ) * G τ ^ (i : ℕ)) =
             (fun τ => (p' a).eval (jf τ) * G τ ^ (a : ℕ)) +
@@ -1373,7 +1374,7 @@ theorem solution
   have hmul0 : ((fun τ => G τ ^ d + ∑ i : Fin d, (p' i).eval (jf τ) * G τ ^ (i : ℕ)) *
       Qt ^ d : ℍ → ℂ) = 0 := by
     funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply, Pi.zero_apply]
+    simp only [Pi.pow_apply, Pi.zero_apply]
     exact hback τ
   rcases mdifferentiable_eq_zero_or_eq_zero_of_mul_eq_zero hhmd (hQtmd.pow d) hmul0 with
     hzero | hzero
@@ -1383,6 +1384,6 @@ theorem solution
     apply hQ0
     funext τ
     have h1 := congrFun hzero τ
-    simp only [Pi.pow_apply, Pi.zero_apply] at h1
+    simp only [Pi.zero_apply] at h1
     have h2 := pow_eq_zero_iff hdpos.ne' |>.mp h1
-    simpa using h2
+    exact h2

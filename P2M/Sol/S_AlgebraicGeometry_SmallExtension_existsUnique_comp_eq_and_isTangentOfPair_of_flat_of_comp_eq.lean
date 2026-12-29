@@ -1,11 +1,16 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
-import Theorems.Thm_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
+public import Theorems.Thm_IsLocalRing_exists_ringEquiv_eqLocus_tensor_trivSqZeroExt_of_flat_of_mul_maximalIdeal_eq_bot
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_existsUnique_comp_eq_and_isTangentOfPair_of_flat_of_comp_eq
 
 set_option autoImplicit false
@@ -149,9 +154,9 @@ theorem solution
         (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') ((ResidueField T') ⊗[T'] C)) (TrivSqZeroExt.fstHom (ResidueField T') (ResidueField T') V)) := by
     apply Algebra.TensorProduct.ext
     · ext a
-      simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul]
+      simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul]
     · ext t
-      simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul, Algebra.algebraMap_eq_smul_one]
+      simp [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.rid_tmul]
   have haug_nil : ∀ z ∈ RingHom.ker (CommRingCat.ofHom (R := (thickening T' V C)) (S := (ResidueField T') ⊗[T'] C) aug).hom,
       IsNilpotent z := by
     intro z hz

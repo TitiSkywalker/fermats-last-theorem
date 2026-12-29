@@ -1,6 +1,12 @@
-import Definitions.Def_CuspForm_AdelicLift
-import P2M.Util
-import P2M.Sol.S_CuspForm_IsAdelicLiftOf_levelZero_inv
+module
+public import Definitions.Def_CuspForm_AdelicLift
+public import P2M.Util
+public import P2M.Sol.S_CuspForm_IsAdelicLiftOf_levelZero_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

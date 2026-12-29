@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspidalType_natCard_not_mem_center_and_charpoly_eq_X_sub_C_sq
 
 set_option autoImplicit false
@@ -47,7 +53,7 @@ theorem nilOf_mul_self (s t : F) : nilOf s t * nilOf s t = 0 := by
   unfold nilOf
   split_ifs with hs
   · ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   · rw [Matrix.mul_fin_two]
     ext i j
     fin_cases i <;> fin_cases j <;> (simp; field_simp; ring)
@@ -143,7 +149,7 @@ theorem smul_one_add_not_mem_range_scalar (z : F) (hz : z ≠ 0) (N : Matrix (Fi
   have h := fun i j => congrFun (congrFun ha i) j
   have h01 := h 0 1
   have h10 := h 1 0
-  simp [Matrix.scalar_apply, hz] at h01 h10
+  simp [hz] at h01 h10
 
   have ha0 : N 0 0 = 0 := by
     rw [h01, zero_mul, add_zero] at hadbc
@@ -195,7 +201,7 @@ theorem phi_surjective : Function.Surjective (phi (F := F)) := by
   have hCH : ((g : Matrix (Fin 2) (Fin 2) F) - z • 1) * ((g : Matrix (Fin 2) (Fin 2) F) - z • 1) = 0 := by
     have := Matrix.aeval_self_charpoly (g : Matrix (Fin 2) (Fin 2) F)
     rw [hchar] at this
-    simpa [map_pow, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one, sq] using this
+    simpa [map_pow, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one, sq] using this
   have hz : z ≠ 0 := by
     rintro rfl
     simp only [zero_smul, sub_zero] at hCH

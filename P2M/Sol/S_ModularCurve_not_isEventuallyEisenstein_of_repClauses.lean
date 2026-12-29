@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MazurPrincipleCore
-import Definitions.Def_GaloisRep_FrobeniusPowerDense
-import Theorems.Thm_Representation_exists_trace_ne_one_add_det_of_irreducible
-import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MazurPrincipleCore
+public import Definitions.Def_GaloisRep_FrobeniusPowerDense
+public import Theorems.Thm_Representation_exists_trace_ne_one_add_det_of_irreducible
+public import Theorems.Thm_FrobeniusDensity_frobeniusPowerDense_of_le_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_not_isEventuallyEisenstein_of_repClauses
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal FrobeniusDensity.liesOver_ratBelow AlgebraicClosure.Rat.isGalois
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
@@ -26,7 +31,7 @@ theorem mul_self_eq_trace_smul_sub_det_smul (M : Matrix (Fin 2) (Fin 2) R) :
   ext i j
   rw [Matrix.trace_fin_two, Matrix.det_fin_two]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.sub_apply, Matrix.smul_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.smul_apply] <;> ring
 
 theorem pow_add_two_eq (M : Matrix (Fin 2) (Fin 2) R) (n : ℕ) :
     M ^ (n + 2) = M.trace • M ^ (n + 1) - M.det • M ^ n := by

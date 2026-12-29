@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_QExpReductionModL
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_QExpReductionModL
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Theorems.Thm_PowerSeries_exists_eq_C_mul_map_of_mem_span_of_saturated
+public import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_JOneES_exists_transcendental_finiteDimensional_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_constantReduction_pic0Map_eq_reductionQExpModL
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint
@@ -47,11 +52,11 @@ theorem ϖ_eq_zero_iff (y : LaurentSeries A) :
   constructor
   · intro h n
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
+    simp only [coeffMap_coeff] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
   · intro h
     ext n
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero]
+    simp only [HahnSeries.coeff_zero]
     exact (IsLocalRing.residue_eq_zero_iff _).mpr (h n)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
@@ -76,7 +81,7 @@ def intSeriesA (p : PowerSeries ℤ) : LaurentSeries A :=
 
 theorem map_map_intCast {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (p : PowerSeries ℤ) :
     (p.map (Int.castRingHom R)).map φ = p.map (Int.castRingHom S) := by
-  ext n; simp [PowerSeries.coeff_map]
+  ext n; simp
 
 theorem ι_intSeriesA (p : PowerSeries ℤ) : ι A (intSeriesA A p) = intSeriesC L p := by
   rw [intSeriesA, coeffMap_ofPowerSeries, map_map_intCast]; rfl
@@ -134,7 +139,7 @@ theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) :
   rw [Subgroup.mem_strictPeriods_iff]
   refine ⟨ModularGroup.T, hT, ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]
+  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T]
 
 def Lam (κ : ℤ) : Set (PowerSeries ℤ) :=
   {p | ∃ f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) κ, IsIntegralQExp f p}

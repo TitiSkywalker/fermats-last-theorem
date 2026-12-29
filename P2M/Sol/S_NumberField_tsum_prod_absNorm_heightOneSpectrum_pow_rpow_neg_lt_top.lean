@@ -1,9 +1,16 @@
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
-import Mathlib
-import P2M.Util
+module
+public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_tsum_prod_absNorm_heightOneSpectrum_pow_rpow_neg_lt_top
 
 set_option Elab.async false
+set_option Elab.async true
 
 noncomputable section
 
@@ -95,7 +102,7 @@ theorem summable_zetaTerm {t : ℝ} (ht : 1 < t) : Summable (zetaTerm F t) := by
     · refine hC.congr fun n => ?_
       simp only [Pi.div_apply, Real.rpow_one]
   have hL := LSeriesSummable_of_sum_norm_bigO_and_nonneg (s := (t : ℂ)) hO (idealCount_nonneg F) zero_le_one
-    (by simpa using ht)
+    (ht)
   have hn := hL.norm
   refine hn.congr fun n => ?_
   rw [LSeries.norm_term_eq]

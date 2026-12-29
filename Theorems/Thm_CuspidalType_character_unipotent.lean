@@ -1,7 +1,13 @@
-import Definitions.Def_CuspidalType_IsCuspidalOfType
-import Mathlib.RepresentationTheory.Character
-import P2M.Util
-import P2M.Sol.S_CuspidalType_character_unipotent
+module
+public import Definitions.Def_CuspidalType_IsCuspidalOfType
+public import Mathlib.RepresentationTheory.Character
+public import P2M.Util
+public import P2M.Sol.S_CuspidalType_character_unipotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

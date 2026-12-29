@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_IdealSheafData_eq_bot_of_forall_le_ker_pullback_fst_truncation_of_isProper_of_isAdicComplete
 
 set_option autoImplicit false
@@ -134,7 +140,7 @@ theorem exists_basicOpen_ideal_eq_bot [IsNoetherianRing R] (I : Ideal R)
         have := mem_map_pow_of_le_ker f I n (sR n) (hsR n) J (hJ n) U s hs
         rwa [Ideal.map_pow] at this
     obtain ⟨r, hr⟩ := (Ideal.mem_iInf_smul_pow_eq_bot_iff IB s).mp hmem
-    exact ⟨r, r.2, by simpa [smul_eq_mul] using hr⟩
+    exact ⟨r, r.2, by simpa using hr⟩
 
   obtain ⟨S, hS⟩ := IsNoetherian.noetherian (J.ideal U)
   have hSmem : ∀ s ∈ S, s ∈ J.ideal U := fun s hs => hS ▸ Ideal.subset_span hs

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_ringHom_apply_eq_zero_of_mem_maximalIdeal
 set_option autoImplicit false
 
@@ -13,7 +19,7 @@ variable {K : Type*} [Field K]
 
 private theorem _root_.ValuationSubring.valuation_intCast_le_one (A : ValuationSubring K) (a : ℤ) : A.valuation (a : K) ≤ 1 := by
   have h := A.valuation_le_one (a : A)
-  simpa using h
+  exact h
 
 p2m_export "ValuationSubring" "valuation_intCast_le_one"
 
@@ -63,7 +69,7 @@ private theorem _root_.ValuationSubring.exists_valuation_ratCast_mul_pow_eq (A :
       · conv_lhs => rw [h]
         simp
       · conv_lhs => rw [h]
-        simp [Valuation.map_neg]
+        simp
     rw [habs, hns]; push_cast; rw [map_mul, map_pow, hvn', mul_one]
   have hvden : A.valuation (c.den : K) = A.valuation (p : K) ^ t := by
     rw [hdt]; push_cast; rw [map_mul, map_pow, hvd', mul_one]
@@ -128,7 +134,7 @@ private theorem _root_.ValuationSubring.exists_valuation_pow_eq_pow (A : Valuati
   have hsum : ∑ i ∈ Finset.range (N + 1), t i = 0 := by
     have := hPx
     rw [Polynomial.aeval_eq_sum_range] at this
-    simpa [t, Algebra.smul_def, eq_ratCast] using this
+    simpa [Algebra.smul_def, eq_ratCast] using this
   have htN : t N ≠ 0 := by
     simp only [t, ne_eq, mul_eq_zero, not_or]
     exact ⟨by exact_mod_cast (Polynomial.leadingCoeff_ne_zero.mpr hP0), pow_ne_zero _ hx0⟩
@@ -172,7 +178,7 @@ private theorem _root_.ValuationSubring.ringHom_apply_eq_zero_of_mem_maximalIdea
   have hPle : RingHom.ker f ≤ maximalIdeal A := le_maximalIdeal hPprime.ne_top
   have hvp : v ((p : ℕ) : K) < 1 := by
     have := (A.valuation_lt_one_iff ((p : ℕ) : A)).mp (hPle hpP)
-    simpa using this
+    exact this
   have hvx : v (x : K) < 1 := (A.valuation_lt_one_iff x).mp hx
   have hxK : (x : K) ≠ 0 := by exact_mod_cast hx0
   have halg : IsAlgebraic ℚ (x : K) := Algebra.IsAlgebraic.isAlgebraic _

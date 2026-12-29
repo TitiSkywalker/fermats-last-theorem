@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped TensorProduct
 open Polynomial
@@ -48,7 +54,7 @@ noncomputable def piPiEquiv :
 
 lemma piPiEquiv_tmul (f g : Carrier p u) (a b : ZMod p) :
     piPiEquiv p u (f ⊗ₜ g) a b = f a ⊗ₜ g b := by
-  simp [piPiEquiv, Algebra.TensorProduct.piRight_tmul, Algebra.TensorProduct.comm_tmul]
+  simp [piPiEquiv, Algebra.TensorProduct.comm_tmul]
 
 noncomputable def cfac (a b : ZMod p) : ℤ_[p] := ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) ^ ((a.val + b.val) / p)
 

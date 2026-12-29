@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_GenusNumerics
-import P2M.Util
-import P2M.Sol.S_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_add_self_add_id_eq_zero_eq_nuThree
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_GenusNumerics
+public import P2M.Util
+public import P2M.Sol.S_AddCommGroup_natCard_isAddCyclic_addSubgroup_map_eq_of_sq_add_self_add_id_eq_zero_eq_nuThree
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open ModularCurve
 theorem AddCommGroup.natCard_isAddCyclic_addSubgroup_map_eq_of_sq_add_self_add_id_eq_zero_eq_nuThree

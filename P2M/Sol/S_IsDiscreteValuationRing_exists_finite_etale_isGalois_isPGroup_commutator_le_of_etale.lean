@@ -1,10 +1,15 @@
-import Mathlib
-import Theorems.Thm_IsDiscreteValuationRing_exists_finite_etale_isAdicComplete_units_monoidHom_residue_eq
-import Theorems.Thm_IsDiscreteValuationRing_exists_finite_etale_isAdicComplete_residueField_algHom
-import Theorems.Thm_ValuationSubring_exists_normal_isPGroup_commutator_le_inertiaSubgroup
-import Theorems.Thm_IntermediateField_finiteDimensional_and_isGalois_adjoin_of_forall_algEquiv_apply_mem
-import Theorems.Thm_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finite_etale_isAdicComplete_units_monoidHom_residue_eq
+public import Theorems.Thm_IsDiscreteValuationRing_exists_finite_etale_isAdicComplete_residueField_algHom
+public import Theorems.Thm_ValuationSubring_exists_normal_isPGroup_commutator_le_inertiaSubgroup
+public import Theorems.Thm_IntermediateField_finiteDimensional_and_isGalois_adjoin_of_forall_algEquiv_apply_mem
+public import Theorems.Thm_integralClosure_exists_valuationSubring_toSubring_eq_decompositionSubgroup_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finite_etale_isGalois_isPGroup_commutator_le_of_etale
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem teich_restrict {R : Type*} [CommRing R] [IsLocalRing R] (p : ℕ) [Fact 
   let e₂ : GaloisField p s →ₐ[ZMod p] GaloisField p (s * t) := Polynomial.SplittingField.lift _ hsplit
   let emb : F →+* GaloisField p (s * t) := (e₂.toRingHom).comp e₁.toAlgHom.toRingHom
   refine ⟨χM.comp (Units.map (emb : F →* GaloisField p (s * t))), ιM.comp emb, fun l => ?_⟩
-  simp only [MonoidHom.coe_comp, Function.comp_apply, RingHom.coe_comp]
+  simp only [MonoidHom.coe_comp, Function.comp_apply]
   rw [hχM]
   rfl
 
@@ -326,7 +331,7 @@ theorem IntermediateField.algEquiv_adjoin_eq_one_of_forall_apply_eq {K Ω : Type
   have hy : y ∈ (IntermediateField.fixedField (Subgroup.zpowers σ) :
       IntermediateField K ↥(IntermediateField.adjoin K S)) := by rw [hT]; trivial
   have := (IntermediateField.mem_fixedField_iff _ _).mp hy σ (Subgroup.mem_zpowers σ)
-  simpa using this
+  exact this
 
 def vals (K : Type u) [Field K] (B : Type v) [CommRing B] [Algebra K B] [Module.Finite K B]
     (Ω : Type u) [Field Ω] [Algebra K Ω] : Set Ω :=
@@ -390,14 +395,14 @@ theorem solution
   have hpR₁ : (p : R₁) ∈ IsLocalRing.maximalIdeal R₁ :=
     (IsLocalRing.mem_maximalIdeal _).mpr hunif.not_isUnit
   have hp𝒜₁ : ((p : ℕ) : ↥𝒜₁) ∈ IsLocalRing.maximalIdeal ↥𝒜₁ := by
-    have h := hmax₁ (p : R₁) hpR₁ (by simpa using hR₁𝒜₁ (p : R₁))
+    have h := hmax₁ (p : R₁) hpR₁ (hR₁𝒜₁ (p : R₁))
     convert h using 1
     apply Subtype.ext
     simp
   have hp0 : ((p : ℕ) : ↥𝒜₁) ≠ 0 := by
     intro h
     have h' : (((p : ℕ) : ↥𝒜₁) : ↥L₁) = 0 := by rw [h]; rfl
-    have h'' : ((p : ℕ) : ↥L₁) = 0 := by simpa using h'
+    have h'' : ((p : ℕ) : ↥L₁) = 0 := h'
     exact (Fact.out : p.Prime).ne_zero (by exact_mod_cast h'')
   obtain ⟨Pw, -, hPwN, hPwP, hPwcomm⟩ :=
     ValuationSubring.exists_normal_isPGroup_commutator_le_inertiaSubgroup K₁ 𝒜₁ p hp𝒜₁
@@ -502,7 +507,7 @@ theorem solution
   have hmem𝒜L : ∀ y : ↥L, y ∈ 𝒜L ↔ IsIntegral R₂ y := fun y => by
     rw [← ValuationSubring.mem_toSubring, h𝒜Leq, Subalgebra.mem_toSubring, mem_integralClosure_iff]
   have hp𝒜L : ((p : ℕ) : ↥𝒜L) ∈ IsLocalRing.maximalIdeal ↥𝒜L := by
-    have h := hmaxL (p : R₂) hpR₂ (by simpa using hR₂𝒜L (p : R₂))
+    have h := hmaxL (p : R₂) hpR₂ (hR₂𝒜L (p : R₂))
     convert h using 1
     apply Subtype.ext
     simp

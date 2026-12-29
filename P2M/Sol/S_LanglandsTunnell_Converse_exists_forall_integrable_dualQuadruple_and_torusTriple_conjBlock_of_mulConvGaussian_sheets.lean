@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Mathlib.Analysis.MellinTransform
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_forall_integrable_dualQuadruple_and_torusTriple_conjBlock_of_mulConvGaussian_sheets
 
 set_option autoImplicit false
@@ -170,7 +175,7 @@ theorem integrableOn_cpow_mul_W (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (h
   refine ⟨?_, ?_⟩
   · refine Integrable.congr ((i0.add i1).div_const 2) ?_
     exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => by
-      simp only [Pi.add_apply]; exact ((hpt t ht).1).symm)
+      simp only; exact ((hpt t ht).1).symm)
   · refine Integrable.congr ((i0.sub i1).div_const 2) ?_
     exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t (ht : 0 < t) => by
       simp only [Pi.sub_apply]; exact ((hpt t ht).2).symm)
@@ -197,7 +202,7 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
   have hmap : MapsTo (fun τ : ℝ => Matrix.of.symm (ArchR.diagOne τ)) {τ : ℝ | τ ≠ 0} ArchR.glSet := by
     intro τ hτ
     show (Matrix.of (Matrix.of.symm (ArchR.diagOne τ))).det ≠ 0
-    simpa [ArchR.diagOne, Matrix.det_fin_two] using hτ
+    simpa [ArchR.diagOne] using hτ
   have h := hW.comp (continuous_diagOneCoords).continuousOn hmap
   refine h.congr (fun τ _ => ?_)
   simp [Fp, ArchR.asPi]
@@ -233,7 +238,7 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
           refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
           exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
+      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by linarith
 
 end Profile
 
@@ -489,7 +494,7 @@ theorem ae_snd_ne_zero : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.2.1 ≠ 0 := by
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
     have : ({0}ᶜ : Set ℝ) ∈ ae (volume : Measure ℝ) := compl_mem_ae_iff.2 (measure_singleton 0)
     filter_upwards [this] with x hx
-    simpa using hx
+    exact hx
   have hB : ∀ᵐ p : ℝ × ℝ ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Ioi 0))), p.1 ≠ 0 :=
     (Measure.quasiMeasurePreserving_fst).ae h0
   exact (Measure.quasiMeasurePreserving_snd).ae hB
@@ -631,7 +636,7 @@ theorem solution
   have eα : (s - 5 / 2 - cP - P₂.centralExponent).re = α := by
     rw [hα, hc]; simp [Complex.sub_re]
   have eβ : (u₀ + cP + P₂.centralExponent - 2 * s - 1).re = β := by
-    rw [hβ, hc]; simp [Complex.sub_re, Complex.add_re, Complex.mul_re]
+    rw [hβ, hc]; simp [Complex.sub_re, Complex.add_re]
   have eγ : (u₀ - P₂.centralExponent - 3).re = γ := by
     rw [hγ, hc]; simp [Complex.sub_re]
 

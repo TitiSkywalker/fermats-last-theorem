@@ -1,15 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevel_mem_maximalIdeal_iff_mem_span_image_of_blowupChart_exceptionalValuation_of_isPrime
 
 set_option autoImplicit false
@@ -61,7 +67,7 @@ theorem mem_of_mem_maximalIdeal_of_isPrime_of_le
 
   have hB : b ^ n * h = p * g := by
     apply Subtype.ext
-    simp only [Subalgebra.coe_mul, Subalgebra.coe_pow]
+    simp only [Subalgebra.coe_mul]
     exact hK
   have hmem : b ^ n * h ∈ P := by rw [hB]; exact P.mul_mem_right _ hpP
   have hhP : h ∉ P := fun hhP => hh (hPle h hhP)
@@ -153,7 +159,7 @@ theorem solution
     rw [hyB]
     refine Ideal.subset_span ⟨algebraMap A ↥(chartAlgFin A (↥K) j) ϖ, hϖy, ?_⟩
     apply Subtype.ext
-    simp [hϖB, Subalgebra.coe_algebraMap]
+    simp [hϖB]
   have hϖ0 : ϖ ≠ 0 := by
     intro h
     apply IsDiscreteValuationRing.not_a_field A

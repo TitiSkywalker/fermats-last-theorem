@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsAdicComplete_exists_isIdempotentElem_apply_eq_zero_isLocalRing_quotient
 
 set_option autoImplicit false

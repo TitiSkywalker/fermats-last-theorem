@@ -1,5 +1,11 @@
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+module
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -152,7 +158,7 @@ theorem gluingMap_mem_gluedPrincipal (hstab : IsNodeStable S g) {x : GluingData 
   · rw [show (gluingMap S g hstab x).2.2
         = fun t => baseAutUnitsHom g (x.2.2 ((nodePerm S g hstab).symm t)) from rfl, hw]
     funext t
-    simp [div_eq_mul_inv]
+    simp
 
 def admissibleMap (hstab : IsNodeStable S g) :
     ↥(GluingData.admissible S) →+ ↥(GluingData.admissible S) :=

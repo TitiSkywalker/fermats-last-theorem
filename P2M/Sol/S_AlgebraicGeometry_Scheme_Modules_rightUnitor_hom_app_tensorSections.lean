@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_InternalHom
-import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_InternalHom
+public import Theorems.Thm_PresheafOfModules_isMonoidal_inverseImage_W_toPresheaf
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_ModulesTensorPow
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections
 
 universe u
@@ -54,8 +59,7 @@ def tensorUnitIso : (Modules.sheafify X).obj ((ι X).obj N ⊗ 𝟙_ X.PresheafO
 lemma tensorUnitIso_hom_comp_rightUnitor_hom :
     (tensorUnitIso N).hom ≫ (ρ_ N).hom =
       (Modules.sheafify X).map (ρ_ ((ι X).obj N)).hom ≫ (adj X).counit.app N := by
-  dsimp only [tensorUnitIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, asIso_hom,
-    MonoidalCategory.tensorIso_hom, Iso.symm_inv]
+  dsimp only [tensorUnitIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, MonoidalCategory.tensorIso_hom, Iso.symm_inv]
   rw [MonoidalCategory.tensorIso_hom, Iso.app_hom, asIso_hom, Iso.symm_hom]
   rw [Functor.Monoidal.μIso_inv, Functor.Monoidal.εIso_inv, Functor.Monoidal.map_rightUnitor,
     MonoidalCategory.tensorHom_def']

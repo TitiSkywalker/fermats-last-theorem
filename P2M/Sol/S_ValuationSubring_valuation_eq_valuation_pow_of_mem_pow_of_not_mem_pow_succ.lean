@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ theorem main
   set v : 𝓞 M → P.ValueGroup := fun a => P.valuation (algebraMap M (AlgebraicClosure ℚ) a) with hv
   have hvmul : ∀ a b : 𝓞 M, v (a * b) = v a * v b := by
     intro a b
-    simp only [hv, RingOfIntegers.coe_eq_algebraMap, map_mul]
+    simp only [hv, map_mul]
   have hv1 : ∀ a : 𝓞 M, a ∉ Q → v a = 1 := by
     intro a ha
     exact le_antisymm (hQle a) (not_lt.mp (mt (hQlt a).mpr ha))

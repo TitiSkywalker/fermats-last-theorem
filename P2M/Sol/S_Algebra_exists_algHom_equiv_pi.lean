@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_algHom_equiv_pi
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem bijective_comp_includeLeft_includeRight
       simp only [AlgHom.coe_comp, Function.comp_apply, includeLeft_apply, includeRight_apply] at h1 h2
       rw [show a ⊗ₜ[A] b = (a ⊗ₜ[A] (1 : H₂)) * ((1 : H₁) ⊗ₜ[A] b) by simp, map_mul, map_mul, h1, h2]
   · rintro ⟨f₁, f₂⟩
-    exact ⟨Algebra.TensorProduct.lift f₁ f₂ fun _ _ => .all _ _, by simp [lift_comp_includeLeft, lift_comp_includeRight']⟩
+    exact ⟨Algebra.TensorProduct.lift f₁ f₂ fun _ _ => .all _ _, by simp [lift_comp_includeLeft]⟩
 
 end TensorAlg
 
@@ -71,6 +77,6 @@ theorem solution
     cases o with
     | none => rfl
     | some a =>
-      simp only [Equiv.trans_apply, Equiv.ofBijective_apply, Equiv.prodCongr_apply, Prod.map,
+      simp only [Equiv.ofBijective_apply, Equiv.prodCongr_apply, Prod.map,
         Equiv.refl_apply, Equiv.prodComm_apply, Prod.swap, Equiv.piOptionEquivProd, Equiv.coe_fn_symm_mk]
       exact congrFun (hnat₀ T T' u (f.comp includeLeft)) a

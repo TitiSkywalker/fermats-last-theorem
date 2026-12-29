@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,19 +28,19 @@ theorem scalar_smul_eq [DecidableEq K] (u : K₀ˣ) (x : OnePoint K) :
   have h10 : (Matrix.GeneralLinearGroup.map (algebraMap K₀ K)
       (Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) K₀)) 1 0 = 0 := by
     rw [Matrix.GeneralLinearGroup.map_apply]
-    simp [Matrix.GeneralLinearGroup.scalar]
+    simp
   have h00 : (Matrix.GeneralLinearGroup.map (algebraMap K₀ K)
       (Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) K₀)) 0 0 = algebraMap K₀ K (u : K₀) := by
     rw [Matrix.GeneralLinearGroup.map_apply]
-    simp [Matrix.GeneralLinearGroup.scalar]
+    simp
   have h11 : (Matrix.GeneralLinearGroup.map (algebraMap K₀ K)
       (Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) K₀)) 1 1 = algebraMap K₀ K (u : K₀) := by
     rw [Matrix.GeneralLinearGroup.map_apply]
-    simp [Matrix.GeneralLinearGroup.scalar]
+    simp
   have h01 : (Matrix.GeneralLinearGroup.map (algebraMap K₀ K)
       (Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) K₀)) 0 1 = 0 := by
     rw [Matrix.GeneralLinearGroup.map_apply]
-    simp [Matrix.GeneralLinearGroup.scalar]
+    simp
   have hu : algebraMap K₀ K (u : K₀) ≠ 0 := by
     simp
   induction x using OnePoint.rec with
@@ -70,7 +76,7 @@ theorem pmoebius_mk [DecidableEq K] (g : GL (Fin 2) K₀) (z : K)
     pmoebius K₀ (Matrix.ProjGenLinGroup.mk g) z = moebius K₀ K g z := by
   rw [pmoebius, mk_smul_eq, gl_smul_def, OnePoint.smul_some_eq_ite]
   simp only [Matrix.GeneralLinearGroup.map_apply] at *
-  rw [if_neg (by simpa using hz)]
+  rw [if_neg (hz)]
   rfl
 
 end Moebius

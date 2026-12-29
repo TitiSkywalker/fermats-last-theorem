@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
 
 namespace HeckeEis
@@ -53,7 +59,7 @@ theorem posInv_X_mul (a : Fin 2) {P : Matrix (Fin 2) (Fin 2) ℤ} (hP : PosInv P
   obtain ⟨⟨h00, h01⟩, ⟨h10, h11⟩, hoff⟩ := hP
   fin_cases a <;>
     simp only [PosInv, X, Fin.isValue, Fin.zero_eta, Fin.mk_one, ↓reduceIte, one_ne_zero,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', one_mul, zero_mul,
       add_zero, zero_add] <;> omega
 
@@ -123,7 +129,7 @@ theorem ups_cube (hy : y + ρ U y + ρ U (ρ U y) = 0) :
     ups ρ y * ups ρ y * ups ρ y = cc ρ := by
   refine SemidirectProduct.ext ?_ ?_
   · rw [SemidirectProduct.mul_left, SemidirectProduct.mul_left]
-    simp only [ups, cc, SemidirectProduct.left_inr, SemidirectProduct.mul_right, map_mul,
+    simp only [cc, SemidirectProduct.left_inr, SemidirectProduct.mul_right, map_mul,
       MulAut.mul_apply, rhoAut_apply_ofAdd]
     change Multiplicative.ofAdd (y + ρ U y + ρ U (ρ U y)) = 1
     rw [hy, ofAdd_zero]
@@ -211,7 +217,7 @@ theorem IsNF.mul_sig (hx : x + ρ S x = 0) (hy : y + ρ U y + ρ U (ρ U y) = 0)
 theorem sig_ups_pow_ups (hx : x + ρ S x = 0) (hy : y + ρ U y + ρ U (ρ U y) = 0) {a : Fin 2}
     (ha : (a : ℕ) = 1) : sig ρ x * (ups ρ y ^ ((a : ℕ) + 1) * ups ρ y) = cc ρ * sig ρ x := by
   calc sig ρ x * (ups ρ y ^ ((a : ℕ) + 1) * ups ρ y) = sig ρ x * (ups ρ y * ups ρ y * ups ρ y) := by
-        rw [ha]; simp only [pow_succ, pow_zero, one_mul, mul_assoc]
+        rw [ha]; simp only [pow_succ, pow_zero, one_mul]
     _ = cc ρ * sig ρ x := by rw [ups_cube hy]; exact (commute_cc_sig hx).eq.symm
 
 theorem IsNF.mul_ups (hx : x + ρ S x = 0) (hy : y + ρ U y + ρ U (ρ U y) = 0) {m : Ext ρ}
@@ -261,7 +267,7 @@ theorem isNF_of_mem_closure (hx : x + ρ S x = 0) (hy : y + ρ U y + ρ U (ρ U 
     · exact ih.mul_sig hx hy
     · exact ih.mul_ups hx hy
   | mul_inv_cancel m hm g hg ih =>
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+    simp only [Set.mem_insert_iff] at hg
     rcases hg with rfl | rfl
     ·
       have hinv : (sig ρ x)⁻¹ = sig ρ x * sig ρ x * sig ρ x := by
@@ -292,7 +298,7 @@ theorem IsNF.eq_one {m : Ext ρ} (hm : IsNF ρ x y m) (h1 : SemidirectProduct.ri
        have h01 := congrFun (congrFun hmat 0) 1
        have h10 := congrFun (congrFun hmat 1) 0
        have h11 := congrFun (congrFun hmat 1) 1
-       simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at h00 h01 h10 h11)
+       simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01 h10 h11)
   · exfalso
     have hP := posInv_xProd hl
     obtain ⟨p00, p01, p10, p11, hPe⟩ : ∃ a b c d : ℤ, xProd l = !![a, b; c, d] :=
@@ -309,7 +315,7 @@ theorem IsNF.eq_one {m : Ext ρ} (hm : IsNF ρ x y m) (h1 : SemidirectProduct.ri
         have h01 := congrFun (congrFun hmat 0) 1
         have h10 := congrFun (congrFun hmat 1) 0
         have h11 := congrFun (congrFun hmat 1) 1
-        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at h00 h01 h10 h11
+        simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01 h10 h11
         all_goals omega))
 
 variable (ρ x y) in
@@ -335,7 +341,7 @@ theorem rightHom_restrict_bijective (hx : x + ρ S x = 0) (hy : y + ρ U y + ρ 
           (HSub ρ x y).map (SemidirectProduct.rightHom : Ext ρ →* SL(2, ℤ)) := by
         rw [← SpecialLinearGroup.SL2Z_generators, Subgroup.closure_le]
         rintro g' hg'
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg'
+        simp only [Set.mem_insert_iff] at hg'
         rcases hg' with rfl | rfl
         · exact ⟨sig ρ x, sig_mem_HSub, rfl⟩
         · refine ⟨(sig ρ x)⁻¹ * ups ρ y, mul_mem (inv_mem sig_mem_HSub) ups_mem_HSub, ?_⟩
@@ -411,7 +417,7 @@ theorem coeffCocycles_ext_S_ST {z₁ z₂ : ↥(HeckeEis.coeffCocycles ρ)}
   have htop : (⊤ : Subgroup SL(2, ℤ)) ≤ D := by
     rw [← SpecialLinearGroup.SL2Z_generators, Subgroup.closure_le]
     rintro g hg
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+    simp only [Set.mem_insert_iff] at hg
     rcases hg with rfl | rfl
     exacts [hS', hT]
   refine Subtype.ext (funext fun g => ?_)

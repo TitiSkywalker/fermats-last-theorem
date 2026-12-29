@@ -1,23 +1,27 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_HaarQuotient
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_HaarQuotient
 
-import Theorems.Thm_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
-import Theorems.Thm_LT_TwistedNorm_exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal
-import P2M.Util
+public import Theorems.Thm_LT_TwistedNorm_exists_subgroup_and_mul_mul_map_inv_mem_center_iff_of_diagonal_of_norm_div_ne_one
+public import Theorems.Thm_LT_TwistedNorm_exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_mem_twistedStabilizer_iff_diagonal_or_antidiagonal
 
 set_option autoImplicit false
@@ -100,14 +104,14 @@ theorem solution
     intro hN
     have hc2 : c₀ ^ 2 ≠ 0 := pow_ne_zero 2 hc₀0
     set t' : GL (Fin 2) L := Matrix.GeneralLinearGroup.mkOfDetNeZero !![c₀ ^ 2, 0; 0, 1]
-      (by simp [Matrix.det_fin_two, hc2]) with ht'
+      (by simp [hc2]) with ht'
     have ht'v : (t' : Matrix (Fin 2) (Fin 2) L) = !![c₀ ^ 2, 0; 0, 1] := rfl
     have h82 := (LT.TwistedNorm.exists_eq_inv_mul_mul_map_iff_norm_eq_of_diagonal (K := K) (L := L) hgen 1 t'
       ⟨by simp, by simp⟩ ⟨by rw [ht'v]; simp, by rw [ht'v]; simp⟩).2.1
     have hrhs : Algebra.norm K ((t' : Matrix (Fin 2) (Fin 2) L) 0 0) = Algebra.norm K ((((1 : GL (Fin 2) L) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0) ∧
         Algebra.norm K ((t' : Matrix (Fin 2) (Fin 2) L) 1 1) = Algebra.norm K ((((1 : GL (Fin 2) L) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1) := by
       rw [ht'v]
-      simp only [Units.val_one, Matrix.one_apply_eq, map_one, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      simp only [Units.val_one, Matrix.one_apply_eq, map_one, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
       refine ⟨?_, trivial⟩
       rw [map_pow, hN]; norm_num
@@ -124,7 +128,7 @@ theorem solution
       have h := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 0 0) hta
       rw [ht'v, hval_mul, hval_mul] at h
       simp only [Units.val_one, Matrix.one_apply_eq, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), mul_one,
-        mul_zero, add_zero, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
+        mul_zero, add_zero, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_fin_one,
         Matrix.empty_val', hinv00] at h
       have hmap : ∀ (g : GL (Fin 2) L) (i j : Fin 2),
           ((Matrix.GeneralLinearGroup.map (σ : L →+* L) g : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i j =
@@ -135,11 +139,11 @@ theorem solution
     set q : L := e⁻¹ with hq
     have hq0 : q ≠ 0 := inv_ne_zero he0
     set γ : GL (Fin 2) L := Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, q; 1, 0]
-      (by simp [Matrix.det_fin_two, hq0]) with hγ
+      (by simp [hq0]) with hγ
     have hγv : (γ : Matrix (Fin 2) (Fin 2) L) = !![0, q; 1, 0] := rfl
     refine ⟨γ, (hmem γ).mpr (Or.inr ⟨by rw [hγv]; simp, by rw [hγv]; simp, ?_⟩), by rw [hγv]; simp, by rw [hγv]; simp⟩
     rw [hγv]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
       Matrix.empty_val', div_one]
     rw [hc2e, hq, map_inv₀]
     have hσe : σ e ≠ 0 := (map_ne_zero σ).mpr he0

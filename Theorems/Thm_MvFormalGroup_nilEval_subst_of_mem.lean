@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import P2M.Util
-import P2M.Sol.S_MvFormalGroup_nilEval_subst_of_mem
+module
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import P2M.Util
+public import P2M.Sol.S_MvFormalGroup_nilEval_subst_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

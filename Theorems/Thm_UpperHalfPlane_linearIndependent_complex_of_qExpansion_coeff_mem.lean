@@ -1,8 +1,14 @@
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.FieldTheory.IntermediateField.Basic
-import P2M.Util
-import P2M.Sol.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
+module
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import P2M.Util
+public import P2M.Sol.S_UpperHalfPlane_linearIndependent_complex_of_qExpansion_coeff_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped Manifold
 

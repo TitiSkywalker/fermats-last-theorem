@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MvPolynomial_exists_skew_eq_sum_mul_X_of_sum_mul_X_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPolynomial_relation_mem_span_of_forall_isHomogeneous_mem_span
 
 set_option autoImplicit false
@@ -95,7 +100,7 @@ theorem sum_sum_eq_zero_of_alternating {M : Type} [AddCommGroup M] {N : ℕ} (f 
   · rw [Prod.fst_swap, Prod.snd_swap, hskew a.1 a.2, neg_add_cancel]
   · intro h
     apply ha
-    have : a.1 = a.2 := by have := congrArg Prod.fst h; simpa using this.symm
+    have : a.1 = a.2 := by have := congrArg Prod.fst h; exact this.symm
     rw [this]; exact hdiag _
 
 theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) L) (hF : ∀ i, (F i).IsHomogeneous m)
@@ -181,7 +186,7 @@ theorem main (m g : ℕ) (F : Fin g → MvPolynomial (Fin (n + 1)) L) (hF : ∀ 
   have hb'rel : ∀ ν, ∑ i, b' i ν * F i = 0 := by
     intro ν
     calc ∑ i, b' i ν * F i = P ν - ∑ μ, (∑ i, a ν μ i * F i) * X μ := by
-          rw [hPdef]; simp only [hb'def]
+          rw [hPdef]; simp only
           have hswap : ∑ μ, (∑ i, a ν μ i * F i) * X μ = ∑ i, (∑ μ, a ν μ i * X μ) * F i := by
             calc ∑ μ, (∑ i, a ν μ i * F i) * X μ = ∑ μ, ∑ i, a ν μ i * X μ * F i :=
                   Finset.sum_congr rfl fun μ _ => by rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ => by ring

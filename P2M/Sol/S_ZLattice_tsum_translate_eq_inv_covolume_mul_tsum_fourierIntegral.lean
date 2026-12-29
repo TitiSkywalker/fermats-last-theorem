@@ -1,13 +1,14 @@
-import Theorems.Thm_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
-import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-import Mathlib.Analysis.Fourier.FourierTransform
-import Mathlib.Algebra.Module.ZLattice.Covolume
-import Mathlib.LinearAlgebra.BilinearForm.DualLattice
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Theorems.Thm_SchwartzMap_tsum_eq_tsum_fourier_euclideanSpace
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Algebra.Module.ZLattice.Covolume
+public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ZLattice_tsum_translate_eq_inv_covolume_mul_tsum_fourierIntegral
 
 set_option autoImplicit false
@@ -60,7 +61,7 @@ theorem SchwartzMap.tsum_add_intVec_eq_tsum_piFourierIntegral (h : SchwartzMap (
   have key := _root_.SchwartzMap.tsum_eq_tsum_fourier_euclideanSpace f (toLp 2 x)
   have hL : ∀ n : d → ℤ, f (toLp 2 x + WithLp.toLp 2 (fun i ↦ (n i : ℝ))) = h (x + intVec n) :=
     fun n => by
-    simp only [hf, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply,
+    simp only [SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply,
       ← WithLp.toLp_add]
     rfl
   have hR : ∀ m : d → ℤ, 𝓕 f (WithLp.toLp 2 (fun i ↦ (m i : ℝ))) = piFourierIntegral h (intVec m) :=
@@ -143,9 +144,9 @@ theorem solution
         ZSpan.map_fundamentalDomain]
       congr 1
       ext i j
-      simp [Module.Basis.map_apply, Pi.basisFun_apply, Pi.single_apply, eq_comm]
+      simp [Pi.basisFun_apply, Pi.single_apply, eq_comm]
     rw [this, ZSpan.fundamentalDomain_pi_basisFun]
-    simp [volume_pi, Measure.pi_pi, Real.volume_Ico]
+    simp [volume_pi, Real.volume_Ico]
   have hμF : μ (ZSpan.fundamentalDomain b) = c := by
     rw [hμν, Measure.smul_apply, hνF, ENNReal.smul_def, smul_eq_mul, mul_one]
   have hcov : ZLattice.covolume L μ = μ.real (ZSpan.fundamentalDomain b) :=
@@ -157,7 +158,7 @@ theorem solution
   let bd : Module.Basis ι ℝ V := B.flip.dualBasis hB.flip b
   have hbd : ∀ i j, B (b j) (bd i) = if j = i then 1 else 0 := fun i j => by
     have := LinearMap.BilinForm.apply_dualBasis_left hB.flip b i j
-    simpa only [bd, LinearMap.BilinForm.flip_apply] using this
+    simpa only [LinearMap.BilinForm.flip_apply] using this
   have hLd : LinearMap.BilinForm.dualSubmodule B.flip L = span ℤ (Set.range bd) := by
     rw [← bZ.ofZLatticeBasis_span ℝ L]
     exact LinearMap.BilinForm.dualSubmodule_span_of_basis B.flip hB.flip b
@@ -174,7 +175,7 @@ theorem solution
       B (A v) (∑ i, (k i : ℝ) • bd i) = ∑ i, v i * (k i : ℝ) := fun v k => by
     rw [hA]
     simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, hbd, smul_eq_mul,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
   have hterm : ∀ k : ι → ℤ, piFourierIntegral h (intVec k)

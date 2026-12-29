@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_PlaceWidth
-import Definitions.Def_CerednikDrinfeld_Ribbon
+module
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_PlaceWidth
+public import Definitions.Def_CerednikDrinfeld_Ribbon
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,7 +38,7 @@ theorem map_qExpandAlgC_le_of_mem (hS : jqNModC K s ∈ modularFunctionFieldC K 
   rw [IntermediateField.adjoin_map]
   refine IntermediateField.adjoin_le_iff.mpr ?_
   rintro x hx
-  simp only [Set.image_insert_eq, Set.image_singleton, qExpandAlgC_apply] at hx
+  simp only [Set.image_insert_eq, Set.image_singleton] at hx
   rcases hx with h | h
   · subst h
     exact hS

@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isClosed_adelicUnipotent
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ private theorem coe_adelicUnipotent_eq :
     change ((unipotentGL2 y.toAdd : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 = 1 ∧
       ((unipotentGL2 y.toAdd : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 0 = 0 ∧
       ((unipotentGL2 y.toAdd : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1 = 1
-    simp [unipotentGL2_coe]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 1), ?_⟩
     change (unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 1) :

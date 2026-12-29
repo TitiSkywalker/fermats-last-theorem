@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_levelOne_qExpansion_eq_map_int_constantCoeff_one
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem bernoulli_four : bernoulli 4 = -1 / 30 := by
 theorem bernoulli'_six : bernoulli' 6 = 1 / 42 := by
   rw [bernoulli'_def]
   have h5 : bernoulli' 5 = 0 := bernoulli'_eq_zero_of_odd (by decide) (by norm_num)
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, bernoulli'_zero, bernoulli'_one, bernoulli'_two,
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, bernoulli'_one, bernoulli'_two,
     bernoulli'_three, bernoulli'_four, h5]
   norm_num [Nat.choose]
 

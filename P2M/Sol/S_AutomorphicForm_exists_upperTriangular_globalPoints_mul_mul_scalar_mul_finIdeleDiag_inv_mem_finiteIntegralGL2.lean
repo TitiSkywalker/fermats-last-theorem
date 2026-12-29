@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_upperTriangular_globalPoints_mul_mul_scalar_mul_finIdeleDiag_inv_mem_finiteIntegralGL2
 
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField NumberField.AdelicLevel AutomorphicForm
@@ -229,18 +235,18 @@ private theorem mem_finiteIntegralGL2_of_coe_eq (n : GL (Fin 2) (FiniteAdeleRing
   · intro i j
     rw [hn]
     fin_cases i <;> fin_cases j
-    · simpa using hp
-    · simpa using hq
-    · simpa using hr
-    · simpa using ht
+    · exact hp
+    · exact hq
+    · exact hr
+    · exact ht
   · intro i j
     rw [Matrix.GeneralLinearGroup.coe_inv, hn, Matrix.inv_def, Matrix.det_fin_two_of, hdet,
       Ring.inverse_unit, Matrix.adjugate_fin_two]
     fin_cases i <;> fin_cases j
-    · simpa using mul_mem_integralFiniteAdeles hui ht
-    · simpa using mul_mem_integralFiniteAdeles hui (neg_mem_integral hq)
-    · simpa using mul_mem_integralFiniteAdeles hui (neg_mem_integral hr)
-    · simpa using mul_mem_integralFiniteAdeles hui hp
+    · exact mul_mem_integralFiniteAdeles hui ht
+    · exact mul_mem_integralFiniteAdeles hui (neg_mem_integral hq)
+    · exact mul_mem_integralFiniteAdeles hui (neg_mem_integral hr)
+    · exact mul_mem_integralFiniteAdeles hui hp
 
 omit [NumberField F] in
 private theorem coe_mkB (α μ δ : F) (h : Matrix.det !![α, μ; 0, δ] ≠ 0) :
@@ -299,7 +305,7 @@ private theorem coe_assembled (α μ δ : F) (h : Matrix.det !![α, μ; 0, δ] �
     Matrix.GeneralLinearGroup.coe_mul, coe_glFin_globalPoints_mkB, coe_scalar, coe_diagOne_inv]
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.scalar_apply] <;> ring
+    simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.scalar_apply] <;> ring
 
 private theorem crit (g : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))
     (a d : (FiniteAdeleRing (𝓞 F) F)ˣ)
@@ -329,7 +335,7 @@ private theorem crit (g : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))
 
   have E1 : (s : FiniteAdeleRing (𝓞 F) F) * d = algebraMap F (FiniteAdeleRing (𝓞 F) F) k₂ * u₂ := by
     have := congrArg Units.val hsd
-    simpa using this
+    exact this
   have E2 : (s : FiniteAdeleRing (𝓞 F) F) * s *
       ((g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 0 *
           (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1 -

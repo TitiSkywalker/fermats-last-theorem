@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_NumberField_AdicCompletion_lintegral_comp_torusAffineChart_mul_eq_lintegral
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions instCountableOfNumberField_definitions
@@ -41,7 +46,7 @@ theorem lintegral_comp_affine (μ : Measure F) [μ.IsAddHaarMeasure] (H : F → 
     ∫⁻ y, H (a * y + c) ∂μ = (‖a‖₊ : ℝ≥0∞)⁻¹ * ∫⁻ y, H y ∂μ := by
   set e : F ≃ᵐ F := (MeasurableEquiv.mulLeft₀ a ha).trans (MeasurableEquiv.addRight c) with he
   have hfun : (e : F → F) = (fun y => y + c) ∘ fun y => a * y := by
-    funext y; simp [he, MeasurableEquiv.coe_mulLeft₀, MeasurableEquiv.coe_addRight]
+    funext y; simp [he, MeasurableEquiv.coe_mulLeft₀]
   have hmap : Measure.map e μ = (‖a‖₊ : ℝ≥0∞)⁻¹ • μ := by
     rw [hfun, ← Measure.map_map (measurable_add_const c) (measurable_const_mul a),
       map_mul_left μ a ha, Measure.map_smul, map_add_right_eq_self]

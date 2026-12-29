@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_nonempty_algEquiv_of_forall_mem_iff_forall_apply_eq
 
 set_option autoImplicit false
@@ -205,7 +211,7 @@ theorem exists_sum_subst_mul_X_pow (u : W⟦X⟧) (hu0 : constantCoeff u = 0) (m
     apply coeff_of_lt_order
     calc (n : ℕ∞) < d := by exact_mod_cast hnd
       _ = d • (1 : ℕ∞) := by simp
-      _ ≤ d • u.order := by exact nsmul_le_nsmul_right hu_ord d
+      _ ≤ d • u.order := nsmul_le_nsmul_right hu_ord d
       _ ≤ (u ^ d).order := le_order_pow u d
 
   let q : ℕ → W⟦X⟧ := fun k => (fun g => g /ʷ u)^[k] f

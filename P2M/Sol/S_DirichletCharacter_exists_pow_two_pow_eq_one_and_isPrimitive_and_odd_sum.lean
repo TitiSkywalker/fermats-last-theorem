@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DirichletCharacter_exists_pow_two_pow_eq_one_and_isPrimitive_and_odd_sum
 
 set_option autoImplicit false
@@ -155,7 +161,7 @@ theorem solution
       by_cases h1 : χ (a : ZMod ℓ) = 1
       · simp only [E, D, h1, if_true, true_or, sub_self, dvd_zero]
       · by_cases h2 : χ (a : ZMod ℓ) = -1
-        · simp only [E, D, h2, h1, if_false, if_true, or_true]
+        · simp only [E, D, h2, h1, if_true, or_true]
           norm_num
         · simp only [E, D, h1, h2, if_false, or_self, sub_self, dvd_zero]
     have hdiff : 2 ∣ ∑ a ∈ Finset.range ℓ, (a : ℤ) * E a - ∑ a ∈ Finset.range ℓ, (a : ℤ) * D a := by
@@ -166,7 +172,7 @@ theorem solution
       intro G
       rw [Finset.sum_range (fun a => G (a : ZMod ℓ))]
       refine Fintype.sum_bijective (fun i : Fin ℓ => ((i : ℕ) : ZMod ℓ)) ?_ _ _ fun i => rfl
-      refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨fun i j hij => ?_, by simp [ZMod.card]⟩
+      refine (Fintype.bijective_iff_injective_and_card _).mpr ⟨fun i j hij => ?_, by simp⟩
       have := congrArg ZMod.val hij
       simp only [ZMod.val_cast_of_lt i.isLt, ZMod.val_cast_of_lt j.isLt] at this
       exact Fin.ext this
@@ -186,7 +192,7 @@ theorem solution
           simp [h0]
         · rw [if_neg hx, Nat.cast_sub (ZMod.val_lt x).le, ← neg_one_mul x, map_mul, hev, one_mul]
       rw [Fintype.sum_congr _ _ h2] at h1
-      simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hs0, mul_zero, zero_sub] at h1
+      simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, hs0, mul_zero] at h1
       have h3 : (2 : ℂ) * ∑ x : ZMod ℓ, (x.val : ℂ) * ψ x = 0 := by linear_combination h1
       exact (mul_eq_zero.mp h3).resolve_left two_ne_zero
 
@@ -209,7 +215,7 @@ theorem solution
       rw [hsum]
       by_cases h1 : w = 1
       · rw [h1]
-        simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+        simp only [one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
         have : χ (a : ZMod ℓ) = 1 ∨ χ (a : ZMod ℓ) = -1 := sq_eq_one_iff.mp (by rw [← hw]; exact h1)
         simp [D, this]
       · rw [geom_sum_eq h1, hwn, sub_self, zero_div]

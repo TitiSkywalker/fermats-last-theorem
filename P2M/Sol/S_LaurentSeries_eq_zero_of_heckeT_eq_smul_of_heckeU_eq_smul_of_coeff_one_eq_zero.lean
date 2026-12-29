@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LaurentSeries_HeckeU
-import Definitions.Def_LaurentSeries_HeckeV
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LaurentSeries_HeckeU
+public import Definitions.Def_LaurentSeries_HeckeV
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LaurentSeries_eq_zero_of_heckeT_eq_smul_of_heckeU_eq_smul_of_coeff_one_eq_zero
 
 set_option autoImplicit false
@@ -56,6 +62,6 @@ theorem solution
           exact_mod_cast this
   ext n
   rcases le_or_gt n 0 with hn | hn
-  · simpa using hneg n hn
+  · exact hneg n hn
   · lift n to ℕ using hn.le
-    simpa using key n
+    exact key n

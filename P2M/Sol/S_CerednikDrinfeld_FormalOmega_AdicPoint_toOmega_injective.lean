@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFrame
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective
 
 set_option autoImplicit false
@@ -252,7 +258,7 @@ theorem coordEquiv_tmul (b : B) (i : Fin 2) :
   · subst hij
     rw [Finsupp.single_eq_same, Pi.single_eq_same, one_smul]
   · have hij' : i ≠ j := fun h => hij h.symm
-    simp [Finsupp.single_apply, Pi.single_apply, hij, hij']
+    simp [Finsupp.single_apply, Pi.single_apply, hij]
 
 theorem coordEquiv_symm_apply (w : Fin 2 → B) :
     (coordEquiv K B).symm w = ∑ i : Fin 2, w i ⊗ₜ[𝒪] stdBasisVec K i := by
@@ -374,13 +380,13 @@ variable {B : Type} [CommRing B] {B' : Type} [CommRing B']
 theorem mem_span_vec_one_iff (c : B) (w : Fin 2 → B) : w ∈ Submodule.span B {vec 1 c} ↔ w 1 = c * w 0 := by
   rw [Submodule.mem_span_singleton]
   constructor
-  · rintro ⟨r, rfl⟩; simp [smul_vec, mul_comm]
+  · rintro ⟨r, rfl⟩; simp [mul_comm]
   · intro h; refine ⟨w 0, ?_⟩; rw [smul_vec, mul_one]; conv_rhs => rw [eq_vec w]; rw [h, mul_comm]
 
 theorem mem_span_vec_one_iff' (c : B) (w : Fin 2 → B) : w ∈ Submodule.span B {vec c 1} ↔ w 0 = c * w 1 := by
   rw [Submodule.mem_span_singleton]
   constructor
-  · rintro ⟨r, rfl⟩; simp [smul_vec, mul_comm]
+  · rintro ⟨r, rfl⟩; simp [mul_comm]
   · intro h; refine ⟨w 1, ?_⟩; rw [smul_vec, mul_one]; conv_rhs => rw [eq_vec w]; rw [h, mul_comm]
 
 theorem eq_of_span_vec_one_eq {c c' : B} (h : Submodule.span B {vec 1 c} = Submodule.span B {vec 1 c'}) : c = c' := by
@@ -817,7 +823,7 @@ theorem smul_mem_of_mem_stdLattice (M : FullLattice 𝒪 K) (c : K)
   obtain ⟨r1, hr1⟩ := hv 1
   have : v = r0 • (Pi.single 0 1 : Fin 2 → K) + r1 • (Pi.single 1 1 : Fin 2 → K) := by
     funext j
-    fin_cases j <;> simp [Pi.single_apply, ← hr0, ← hr1, Algebra.smul_def]
+    fin_cases j <;> simp [← hr0, ← hr1, Algebra.smul_def]
   rw [this, smul_add, smul_comm c r0, smul_comm c r1]
   exact add_mem (Submodule.smul_mem _ _ h0) (Submodule.smul_mem _ _ h1)
 
@@ -1008,7 +1014,7 @@ theorem lineC_eq_of_stdLine_eq (x : AdicPoint K π R) (v : Fin 2 → R) (hv : x.
     obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hw
     show (fun i => algebraMap R C ((r • v) i)) ∈ _
     have : (fun i => algebraMap R C ((r • v) i)) = algebraMap R C r • fun i => algebraMap R C (v i) := by
-      funext i; simp [Algebra.smul_def]
+      funext i; simp
     rw [this]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
   · rw [Submodule.span_le, Set.singleton_subset_iff]
@@ -1117,7 +1123,7 @@ theorem col_eq (i : Fin 2) :
       algebraMap 𝒪 K (π ^ A) • Matrix.mulVec (g : Matrix (Fin 2) (Fin 2) K) (Pi.single i 1) := by
   rw [Matrix.mulVec_single_one]
   funext k
-  fin_cases k <;> simp [Pi.single_apply, algebraMap_intMat]
+  fin_cases k <;> simp [algebraMap_intMat]
 
 theorem pow_smul_single_eq (i : Fin 2) :
     algebraMap 𝒪 K (π ^ A) • (Pi.single i 1 : Fin 2 → K) =
@@ -1194,10 +1200,10 @@ theorem mulVec_mem_lineCoord_act (hπ : Irreducible π) (x : AdicPoint K π R) (
     ← algebraMap_smul (modPow π R n) (intMat g A hA 1 1), smul_tmul', smul_tmul', smul_tmul', smul_tmul'] at h
   have e0 : (Matrix.mulVec ((intMat g A hA).map (algebraMap 𝒪 (modPow π R n))) v) 0 =
       algebraMap 𝒪 (modPow π R n) (intMat g A hA 0 0) • v 0 + algebraMap 𝒪 (modPow π R n) (intMat g A hA 0 1) • v 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mulVec, dotProduct, Matrix.map_apply]
   have e1 : (Matrix.mulVec ((intMat g A hA).map (algebraMap 𝒪 (modPow π R n))) v) 1 =
       algebraMap 𝒪 (modPow π R n) (intMat g A hA 1 0) • v 0 + algebraMap 𝒪 (modPow π R n) (intMat g A hA 1 1) • v 1 := by
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mulVec, dotProduct, Matrix.map_apply]
   rw [e0, e1, add_tmul, add_tmul]
   erw [add_add_add_comm] at h
   exact h
@@ -1370,7 +1376,7 @@ theorem CerednikDrinfeld.FormalOmega.T3Aux.toOmega_act'
     rw [Pi.smul_apply, smul_eq_mul, map_mul, hvCi' j] at h1
     rw [← h1, hu]
     simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, map_add, map_mul, hαC, hvCi,
-      vec_apply_zero, vec_apply_one, hP]
+      vec_apply_zero, vec_apply_one]
     ring
   have hq0 := hcoord 1
   have hp0 := hcoord 0
@@ -1393,11 +1399,11 @@ theorem CerednikDrinfeld.FormalOmega.T3Aux.toOmega_act'
       funext j
       fin_cases j
       · show Matrix.mulVec gC (vec z 1) 0 = 0
-        simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, hgC, Matrix.map_apply, vec_apply_zero, vec_apply_one,
+        simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply, vec_apply_zero, vec_apply_one,
           mul_one]
         exact hp0'
       · show Matrix.mulVec gC (vec z 1) 1 = 0
-        simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, hgC, Matrix.map_apply, vec_apply_zero, vec_apply_one,
+        simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, hgC, vec_apply_zero, vec_apply_one,
           mul_one]
         exact hq0'
     have hinv : giC * gC = 1 := by
@@ -1500,7 +1506,7 @@ theorem exists_act_eq (hπ : Irreducible π) (M : FullLattice 𝒪 K) :
   refine ⟨hunit.unit, ?_⟩
   have hmulVec : ∀ w : Fin 2 → K, Matrix.mulVec A w = w 0 • ((b 0 : ↥M.1) : Fin 2 → K) + w 1 • ((b 1 : ↥M.1) : Fin 2 → K) := by
     intro w; funext i
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, hAdef, Matrix.of_apply, mul_comm]
+    simp [Matrix.mulVec, dotProduct, hAdef, Matrix.of_apply, mul_comm]
   apply Subtype.ext
   show latticeMap hunit.unit (stdLattice 𝒪 K) = M.1
   apply le_antisymm

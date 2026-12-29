@@ -1,11 +1,17 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.NumberTheory.ModularForms.Bounds
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Analysis.Fourier.AddCircle
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.NumberTheory.ModularForms.Bounds
+public import Mathlib.Analysis.Fourier.AddCircle
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RibetIrr_card_primes_apLarge_isBigO
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -40,7 +46,7 @@ lemma norm_horiz_le (y : ℝ) (hy : 0 < y) {C : ℝ}
     (hbd : ∀ τ : UpperHalfPlane, ‖g τ‖ ≤ C / τ.im) (x : ℝ) :
     ‖horiz g y hy x‖ ≤ C / y := by
   have him : (⟨(x : ℂ) + y * Complex.I, by simpa using hy⟩ : ℍ).im = y := by
-    simp [UpperHalfPlane.im, Complex.add_im, Complex.mul_im]
+    simp [Complex.add_im, Complex.mul_im]
   have := hbd ⟨(x : ℂ) + y * Complex.I, by simpa using hy⟩
   rw [him] at this
   exact this
@@ -94,7 +100,7 @@ lemma fourierCoeffOn_horiz (y : ℝ) (hy : 0 < y) (n : ℕ) :
         Complex.exp (2 * π * n * y) *
           (fourier (-(n : ℤ)) (u : AddCircle ((1:ℝ) - 0)) • horiz g y hy u) := by
     intro u
-    simp only [horiz, smul_eq_mul, fourier_coe_apply, Periodic.qParam]
+    simp only [smul_eq_mul, fourier_coe_apply, Periodic.qParam]
     rw [← mul_assoc]
     congr 1
     rw [one_div, ← Complex.exp_nat_mul, ← Complex.exp_neg, ← Complex.exp_add]

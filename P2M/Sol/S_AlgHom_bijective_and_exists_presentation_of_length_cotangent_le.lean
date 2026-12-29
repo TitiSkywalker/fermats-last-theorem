@@ -1,33 +1,37 @@
-import Mathlib.RingTheory.MvPowerSeries.Inverse
-import Mathlib.RingTheory.AdicCompletion.Noetherian
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.FiniteLength
-import Mathlib.RingTheory.Nakayama
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Ideal.Over
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Defs
-import Mathlib.RingTheory.Finiteness.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Theorems.Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
-import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
-import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
-import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
-import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
-import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
-import Theorems.Thm_Algebra_exists_presentation_of_residueField
-import Theorems.Thm_AlgHom_injective_of_surjective_of_ker_le_map_maximalIdeal
-import P2M.Util
+module
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.Length
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Quotient.Pi
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Ideal.Over
+public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Theorems.Thm_MvPowerSeries_quotient_mk_det_mem_of_ne_bot
+public import Theorems.Thm_MvPowerSeries_isNoetherianRing_of_finite
+public import Theorems.Thm_MvPowerSeries_mem_pow_span_X_of_coeff_eq_zero
+public import Theorems.Thm_MvPowerSeries_exists_algHom_apply_X_eq
+public import Theorems.Thm_MvPowerSeries_algHom_surjective_of_apply_X_eq
+public import Theorems.Thm_IsLocalRing_isAdicComplete_map_maximalIdeal_quotient
+public import Theorems.Thm_Algebra_exists_presentation_of_residueField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le
 
 universe u v w x
@@ -171,7 +175,7 @@ theorem X_mul_mem_S (i : Fin n) {s : MvPowerSeries (Fin n) k ⧸ 𝔞} (hs : s �
   have H : S 𝔞 ≤ (S 𝔞).comap (LinearMap.mulLeft k (Ideal.Quotient.mk 𝔞 (X i))) := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨β, hβ, rfl⟩
-    simp only [SetLike.mem_coe, Submodule.mem_comap, LinearMap.mulLeft_apply]
+    simp only [SetLike.mem_coe, LinearMap.mulLeft_apply]
     exact Sdeg_le_S 𝔞 _ (X_mul_mem_Sdeg 𝔞 hr hcube _ i _ (xmon_mem_Sdeg 𝔞 hβ le_rfl))
   exact H hs
 
@@ -225,7 +229,7 @@ theorem nn_ne_top (𝔞 : Ideal (MvPowerSeries (Fin n) k)) (h𝔞 : 𝔞 ≠ ⊤
         RingHom.ker (constantCoeff : MvPowerSeries (Fin n) k →+* k) := by
       rw [Ideal.span_le]
       rintro _ ⟨i, rfl⟩
-      simp [RingHom.mem_ker]
+      simp
     exact hle hp
   apply h𝔞
   have hp1' : p - 1 ∈ 𝔞 := Ideal.Quotient.eq.mp (by rw [hp1, map_one])
@@ -308,7 +312,7 @@ theorem sub_C_constantCoeff_mem_span_X (p : P) :
     (fun m hm => by
       have hm0 : m = 0 := (Finsupp.degree_eq_zero_iff m).mp (by omega)
       subst hm0
-      simp [MvPowerSeries.coeff_zero_eq_constantCoeff_apply])
+      simp)
   rwa [pow_one] at h
 
 theorem X_mem_maximalIdeal (i : Fin n) : (MvPowerSeries.X i : P) ∈ maximalIdeal P := by
@@ -586,7 +590,7 @@ theorem final (φ : R →ₐ[k] T) (hφ : Function.Surjective φ) (πR : R →�
     rw [h1, h2, hV, Matrix.zero_mulVec, add_zero, Matrix.one_mulVec, Matrix.neg_mulVec]
     have h3 : CS.mulVec a = w := by
       funext l
-      simp only [Matrix.mulVec, dotProduct, CS, Matrix.of_apply]
+      simp only [Matrix.mulVec, CS, Matrix.of_apply]
       rw [← hc l]
       exact Finset.sum_congr rfl fun j _ => by rw [smul_eq_mul]
     rw [h3, neg_add_cancel]
@@ -766,7 +770,7 @@ theorem smul_cotangent_eq (r : R) (m : (RingHom.ker π).Cotangent) : r • m = (
   rw [← IsScalarTower.algebraMap_smul R (π r), ← sub_eq_zero, ← sub_smul, ← map_smul,
     Ideal.toCotangent_eq_zero, sq]
   refine Ideal.mul_mem_mul ?_ x.2
-  simp [RingHom.mem_ker]
+  simp
 
 variable {n : ℕ} (a : Fin n → R) (hI : Ideal.span (Set.range a) = RingHom.ker π)
 
@@ -812,9 +816,9 @@ theorem exists_syzygy_of_psi_eq_zero (w : Fin n → 𝒪) (hw : psi π a hI w = 
   obtain ⟨cf, hcf, hsum⟩ := (Submodule.mem_ideal_smul_span_iff_exists_sum _ _ _).mp hw'
   refine ⟨fun i => cf i, hcf, ?_⟩
   rw [Finsupp.sum_fintype _ _ (by simp)] at hsum
-  simp only [sub_mul, Finset.sum_sub_distrib, sub_eq_zero]
+  simp only [sub_mul, Finset.sum_sub_distrib]
   rw [← hsum]
-  simp [smul_eq_mul]
+  simp
 
 end Cotangent
 
@@ -881,14 +885,14 @@ theorem exists_syzygy_matrix (π : R →ₐ[𝒪] 𝒪) {n : ℕ} (a : Fin n →
   let V : Matrix (Fin n) (Fin n) R := Matrix.of fun j i => algebraMap 𝒪 R (v j i) - C j i
   have hVa : V.mulVec a = 0 := by
     ext j
-    simp only [V, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply]
+    simp only [V, Matrix.mulVec, Matrix.of_apply, Pi.zero_apply]
     exact hCsum j
   have hdet : ∀ i, V.det * a i = 0 := by
     intro i
     have h := congrArg (fun u => (V.adjugate.mulVec u) i) hVa
-    simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.mulVec_zero, Pi.zero_apply] at h
+    simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.mulVec_zero] at h
     rw [Matrix.smul_mulVec, Matrix.one_mulVec] at h
-    simpa using h
+    exact h
   have hann : V.det ∈ (RingHom.ker π).annihilator := by
     rw [← hI, show Ideal.span (Set.range a) = Submodule.span R (Set.range a) from rfl,
       Submodule.mem_annihilator_span]
@@ -899,7 +903,7 @@ theorem exists_syzygy_matrix (π : R →ₐ[𝒪] 𝒪) {n : ℕ} (a : Fin n →
     congr 1
     ext i j
     have : π (C j i) = 0 := hC j i
-    simp [V, Matrix.transpose_apply, AlgHom.mapMatrix_apply, this]
+    simp [V, Matrix.transpose_apply, this]
 
   obtain ⟨u, hu⟩ := e.isUnit_det (Submodule.smithNormalFormTopBasis e h)
   have hπdet : π V.det = (∏ i, c i) * ↑u := by
@@ -1058,11 +1062,11 @@ theorem main (φ : R →ₐ[𝒪] T) (hφ : Function.Surjective φ) (πR : R →
   have hπRm : (𝔪R) ≤ (maximalIdeal 𝒪).comap πR := by
     rw [Ideal.map_le_iff_le_comap]
     intro o ho
-    simpa [Ideal.mem_comap] using ho
+    simpa using ho
   have hπTm : (𝔪T) ≤ (maximalIdeal 𝒪).comap πT := by
     rw [Ideal.map_le_iff_le_comap]
     intro o ho
-    simpa [Ideal.mem_comap] using ho
+    simpa using ho
   have hks : Function.Surjective (algebraMap 𝒪 k) := Ideal.Quotient.mk_surjective
   let φq : (R ⧸ 𝔪R) →ₐ[k] (T ⧸ 𝔪T) := (Ideal.quotientMapₐ (𝔪T) φ hφm).extendScalarsOfSurjective hks
   let πRq : (R ⧸ 𝔪R) →ₐ[k] k :=

@@ -1,9 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
-import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
-import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
-import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_MeasureTheory_exists_isLocallyConstant_integral_subgroup_mul_eq_one
+public import Theorems.Thm_AutomorphicForm_exists_isCompact_forall_sigmaConj_mem_exists_twistedCentralizer_mul
+public import Theorems.Thm_AutomorphicForm_IsOrbitalIntegralOn_unique_of_isRegularSemisimple
+public import Theorems.Thm_AutomorphicForm_IsTwistedOrbitalIntegralOn_unique_of_isRegularSemisimple_normString
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_nhds_forall_exists_isLocalTestFn_areMatchingLocal_of_isRegularSemisimple_normString
 attribute [-simp] LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11
 
@@ -265,7 +270,7 @@ private theorem exists_mul_eq_mul_companion {z : GL (Fin 2) F} (hz : IsRegularSe
       refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hne, ?_⟩
       show Z * !![(1 : F), Z 0 0; 1, Z 1 1] = !![(1 : F), Z 0 0; 1, Z 1 1] * _
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h10, h01] <;> ring
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, h10, h01] <;> ring
     · have hne : Matrix.det !![(0 : F), Z 0 1; 1, Z 1 1] ≠ 0 := by
         rw [Matrix.det_fin_two_of]
         intro h
@@ -283,7 +288,7 @@ private theorem exists_mul_eq_mul_companion {z : GL (Fin 2) F} (hz : IsRegularSe
     refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ hne, ?_⟩
     show Z * !![(1 : F), Z 0 0; 0, Z 1 0] = !![(1 : F), Z 0 0; 0, Z 1 0] * _
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> ring
 
 private theorem exists_conj_eq_of_trace_eq_of_det_eq {x y : GL (Fin 2) F} (hx : IsRegularSemisimple x)
     (htr : Matrix.trace (x : Matrix (Fin 2) (Fin 2) F) = Matrix.trace (y : Matrix (Fin 2) (Fin 2) F))
@@ -317,7 +322,7 @@ variable {G : Type} [Group G] (f : G →* G)
 private def twist (δ : G) : G →* G := (MulAut.conj δ).toMonoidHom.comp f
 
 private theorem twist_apply (δ x : G) : twist f δ x = δ * f x * δ⁻¹ := by
-  simp [twist, MulAut.conj_apply]
+  simp [twist]
 
 private theorem mul_map_prod_map_range_iterate (δ : G) (k : ℕ) :
     δ * f ((List.range k).map fun i => (⇑f)^[i] δ).prod = ((List.range (k + 1)).map fun i => (⇑f)^[i] δ).prod := by
@@ -403,7 +408,7 @@ private theorem coe_sigmaGL (x : GL (Fin 2) (L ⊗[K] A)) :
     ((sigmaGL K L A σ x : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
       (sigmaTensor K L A σ).mapMatrix (x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
   ext i j
-  simp [sigmaGL, Matrix.GeneralLinearGroup.map_apply]
+  simp [sigmaGL]
 
 private theorem sigmaAd_coe (δ x : GL (Fin 2) (L ⊗[K] A)) :
     sigmaAd K L A σ δ (x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
@@ -415,7 +420,7 @@ private theorem sigmaAd_smul (δ : GL (Fin 2) (L ⊗[K] A)) (a : L ⊗[K] A) (Y 
   rw [sigmaAd_apply, sigmaAd_apply]
   have : (sigmaTensor K L A σ).mapMatrix (a • Y) = sigmaTensor K L A σ a • (sigmaTensor K L A σ).mapMatrix Y := by
     ext i j
-    simp [Matrix.smul_apply, map_mul]
+    simp [map_mul]
   rw [this, Matrix.mul_smul, Matrix.smul_mul]
 
 private theorem sigmaAd_mul_apply (t δ : GL (Fin 2) (L ⊗[K] A)) (Y : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :
@@ -434,7 +439,7 @@ private theorem sigmaTensor_mul_apply (σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) :
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -442,7 +447,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -734,7 +739,7 @@ private theorem exists_eq_one_tmul_of_sigmaTensor_apply_eq
     refine TensorProduct.induction_on w ?_ ?_ ?_
     · simp
     · intro l a
-      simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+      simp [sigmaTensor]
     · intro x y hx hy
       simp only [map_add, hx, hy]
   have hgz : g.rTensor A z = 0 := by
@@ -869,7 +874,7 @@ omit [CharZero K] [FiniteDimensional K L] in
 private theorem sigmaTensor_iterate_tmul_one (k : ℕ) (x : L) :
     (⇑(sigmaTensor K L F σ))^[k] (x ⊗ₜ[K] (1 : F)) = ((σ ^ k) x) ⊗ₜ[K] (1 : F) := by
   rw [sigmaTensor_iterate]
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 private theorem exists_mul_sigmaAd_eq (hdeg : Module.finrank K L = 2 ∨ Module.finrank K L = 3) (hσ : σ ≠ 1)
     {δ : GL (Fin 2) (L ⊗[K] F)} (hδ : IsRegularSemisimple (normString K L F σ δ)) {c : GL (Fin 2) (L ⊗[K] F)}
@@ -1094,7 +1099,7 @@ private theorem exists_mul_sigmaAd_eq (hdeg : Module.finrank K L = 2 ∨ Module.
     have hsum : ∑ f ∈ (Finset.range n).image χ, g f • (f : CommutantRing hδ → CommutantRing hδ ⧸ I) = 0 := by
       rw [Finset.sum_image (fun j hj k hk h => hχ_inj hj hk h)]
       funext θ
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
+      simp only [Finset.sum_apply, smul_eq_mul, Pi.zero_apply]
       rw [Finset.sum_congr rfl (fun k hk => by rw [hg k hk])]
       exact hzero θ
     have hn0 : 0 ∈ Finset.range n := Finset.mem_range.mpr Module.finrank_pos
@@ -1206,12 +1211,12 @@ omit [CharZero K] [FiniteDimensional K L] in
 private theorem sigmaGL_toTensorGL (g : GL (Fin 2) A) :
     sigmaGL K L A σ (toTensorGL K L A g) = toTensorGL K L A g := by
   ext i j
-  simp [sigmaGL, toTensorGL, sigmaTensor, Matrix.GeneralLinearGroup.map]
+  simp [sigmaGL, toTensorGL, sigmaTensor]
 
 omit [CharZero K] [FiniteDimensional K L] in
 private theorem toTensorGL_apply (g : GL (Fin 2) A) (i j : Fin 2) :
     (toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) i j = (1 : L) ⊗ₜ[K] (g : Matrix (Fin 2) (Fin 2) A) i j := by
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, Algebra.TensorProduct.includeRight_apply]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 omit [CharZero K] [FiniteDimensional K L] in
 private theorem one_tmul_injective : Function.Injective fun a : A => (1 : L) ⊗ₜ[K] a := by
@@ -1313,11 +1318,11 @@ private theorem exists_isRegularSemisimple_and_isNormConjugator
       (normString K L A σ δ₀).isUnit.map Matrix.detMonoidHom
     rw [hd, h0, TensorProduct.tmul_zero] at hunit
     exact not_isUnit_zero hunit
-  let γ₀ : GL (Fin 2) A := Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, -d; 1, τ] (by simp [Matrix.det_fin_two, hd0])
+  let γ₀ : GL (Fin 2) A := Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, -d; 1, τ] (by simp [hd0])
   have hγ₀tr : Matrix.trace (γ₀ : Matrix (Fin 2) (Fin 2) A) = τ := by
-    simp [γ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.trace_fin_two]
+    simp [γ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero]
   have hγ₀det : Matrix.det (γ₀ : Matrix (Fin 2) (Fin 2) A) = d := by
-    simp [γ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.det_fin_two]
+    simp [γ₀, Matrix.GeneralLinearGroup.mkOfDetNeZero]
   have hγ₀ : IsRegularSemisimple γ₀ := by
     unfold IsRegularSemisimple
     rw [hγ₀tr, hγ₀det, isUnit_iff_ne_zero]
@@ -1450,7 +1455,7 @@ private theorem conj_toTensorGL_mem_twistedCentralizer {γ₀ : GL (Fin 2) A} {�
     have hcoe : ((toTensorGL K L A γ₀ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
         (γ₀ : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
       ext i j
-      simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+      simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
     have hdisc : Matrix.trace ((γ₀ : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A))) ^ 2 -
           4 * Matrix.det ((γ₀ : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A))) =
         algebraMap A (L ⊗[K] A)
@@ -1822,7 +1827,7 @@ private def etaRaw (u X : Matrix (Fin 2) (Fin 2) R) : R :=
 
 private theorem etaRaw_smul_one_add_smul (u : Matrix (Fin 2) (Fin 2) R) (ξ η : R) :
     etaRaw u (ξ • (1 : Matrix (Fin 2) (Fin 2) R) + η • u) = η * (Matrix.trace u ^ 2 - 4 * Matrix.det u) := by
-  simp [etaRaw, invol, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+  simp [etaRaw, invol, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
   ring
 
 private theorem etaRaw_coe_self (u : GL (Fin 2) R) :
@@ -1856,7 +1861,7 @@ private theorem coe_mem_commutantAlg_of_mem_centralizer {u : GL (Fin 2) R}
     (s : Matrix (Fin 2) (Fin 2) R) ∈ commutantAlg (u : Matrix (Fin 2) (Fin 2) R) := by
   rw [Subgroup.mem_centralizer_singleton_iff] at hs
   rw [mem_commutantAlg_iff]
-  simpa using congrArg Units.val hs.symm
+  exact congrArg Units.val hs.symm
 
 private theorem coe_pow_mul_mem_commutantAlg {u : GL (Fin 2) R}
     {s : GL (Fin 2) R} (hs : s ∈ Subgroup.centralizer ({u} : Set (GL (Fin 2) R))) (n : ℕ) :
@@ -2310,7 +2315,7 @@ private theorem map_pow_nhds_one_of_ring [CharZero 𝕜] [CompleteSpace B] (n : 
     Filter.map (fun b : B => b ^ n) (𝓝 (1 : B)) = 𝓝 1 := by
   have hn' : (n : 𝕜) ≠ 0 := Nat.cast_ne_zero.mpr hn
   have hsurj : ((n : 𝕜) • ContinuousLinearMap.id 𝕜 B).range = ⊤ :=
-    LinearMap.range_eq_top.mpr fun y => ⟨(n : 𝕜)⁻¹ • y, by simp [smul_smul, hn']⟩
+    LinearMap.range_eq_top.mpr fun y => ⟨(n : 𝕜)⁻¹ • y, by simp [hn']⟩
   have h := (hasStrictFDerivAt_pow_one 𝕜 B n).map_nhds_eq_of_surj hsurj
   simpa using h
 
@@ -2553,7 +2558,7 @@ private theorem exists_smul_one_add_smul_add_commutator (t m : Matrix (Fin 2) (F
         (-(t 0 1) * (m 1 0) + (t 1 0) * (m 0 1)) / D], ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply, Fin.sum_univ_two,
+    (simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two,
        smul_eq_mul]
      simp
      field_simp
@@ -2718,7 +2723,7 @@ private theorem map_chart_nhds_one (γ : GL (Fin 2) F) (t : Subgroup.centralizer
       Ring.inverse p.1 * (p.2 : Matrix (Fin 2) (Fin 2) F) * p.1)
     (hval.prodMap (isOpenEmbedding_toCommutant γ)) hval ?_ ?_ (1, t) ?_
   · rintro ⟨y, s⟩
-    simp [toCommutant, Units.val_mul]
+    simp [toCommutant]
   · fun_prop
   · exact (map_chartCoordinates_nhds γ _ (coe_mem_commutantAlgebra t) hdisc).trans (by simp [toCommutant])
 
@@ -2776,7 +2781,7 @@ private theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, TensorProduct.RightActions.algebraMap_eval]
 
 private theorem _root_.CyclicBaseChange.continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -3541,8 +3546,7 @@ private theorem isInducing_toTensorGL : IsInducing (toTensorGL K L (v.adicComple
     exact Matrix.map_injective (algebraMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K)).injective h
   obtain ⟨G, hG⟩ := F.exists_leftInverse_of_injective hFinj
   have hGc : Continuous G := IsModuleTopology.continuous_of_linearMap G
-  have hGF : (G : _ → _) ∘ (F : _ → _) = id := funext fun M => by
-    simpa using LinearMap.congr_fun hG M
+  have hGF : (G : _ → _) ∘ (F : _ → _) = id := funext fun M => LinearMap.congr_fun hG M
   have hFind : IsInducing F := IsInducing.of_comp hFc hGc (by rw [hGF]; exact IsInducing.id)
 
   have hFop : IsInducing (MulOpposite.op ∘ (F : _ → _) ∘ MulOpposite.unop :
@@ -3815,7 +3819,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -3884,7 +3888,7 @@ private theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 private theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -4297,7 +4301,7 @@ private theorem isNormOf_sigmaConj_iff (γ : GL (Fin 2) A) (δ h : GL (Fin 2) (L
     have e : h⁻¹ * (h * δ * (sigmaGL K L A σ h)⁻¹) * (sigmaGL K L A σ h⁻¹)⁻¹ = δ := by
       rw [map_inv, inv_inv]; group
     rw [e] at h1
-    simp only [map_one, inv_one, mul_one, one_mul] at h1
+    simp only [inv_one, mul_one, one_mul] at h1
     exact ⟨_, h1⟩
   · rintro ⟨y, hy⟩
     have h1 := isNormConjugator_conj_sigmaConj K L A σ hy 1 h
@@ -4495,7 +4499,7 @@ private theorem sigmaGL_normString (δ : GL (Fin 2) (L ⊗[K] A))
 private theorem sigmaGL_toTensorGL (g : GL (Fin 2) A) :
     sigmaGL K L A σ (toTensorGL K L A g) = toTensorGL K L A g := by
   ext i j
-  simp [sigmaGL, toTensorGL, sigmaTensor, Matrix.GeneralLinearGroup.map]
+  simp [sigmaGL, toTensorGL, sigmaTensor]
 
 section Inclusions
 
@@ -4764,7 +4768,7 @@ private theorem apply_sum_pow_apply (φ : Module.End 𝕜 V) {n : ℕ} {a : V} (
     rw [pow_succ', Module.End.mul_apply]
   have h2 := sum_range_succ' (fun k => (φ ^ k) a) n
   have h3 := sum_range_succ (fun k => (φ ^ k) a) n
-  simp only [pow_zero, Module.End.one_apply, ha] at h2 h3
+  simp only [pow_zero, ha] at h2 h3
   rw [h1]
   exact add_right_cancel (h2.symm.trans h3)
 
@@ -4817,7 +4821,7 @@ private theorem exists_smul_one_add_smul_add_commutator_of_isUnit (u m : Matrix 
         dv * (-(u 0 1) * (m 1 0) + (u 1 0) * (m 0 1))], ?_⟩
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply, Fin.sum_univ_two,
+    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two,
       smul_eq_mul] <;>
     simp
   · linear_combination (-(m 0 0)) * hdv
@@ -4991,7 +4995,7 @@ private theorem map_chart_nhds (ψ : R →ₐ[𝕜] R) (hψc : Continuous ψ) (�
   · exact ((continuous_fst.inv).mul (continuous_subtype_val.comp continuous_snd |>.mul continuous_const)).mul
       (hσc.comp continuous_fst)
   · refine (map_chartCoordinates_nhds ψ hψc δ hsurj).trans ?_
-    simp [toFixedAlgebra]
+    simp
   · simp [hσ1]
 
 end Chart
@@ -5045,7 +5049,7 @@ private theorem sigmaTensor_mul_apply (σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) :
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -5053,7 +5057,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -5099,7 +5103,7 @@ private theorem coe_sigmaGL (x : GL (Fin 2) (L ⊗[K] A)) :
     ((sigmaGL K L A σ x : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
       (sigmaTensor K L A σ).mapMatrix (x : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := by
   ext i j
-  simp [sigmaGL, Matrix.GeneralLinearGroup.map_apply]
+  simp [sigmaGL]
 
 private def sigmaAd (δ : GL (Fin 2) (L ⊗[K] A)) :
     Matrix (Fin 2) (Fin 2) (L ⊗[K] A) →+* Matrix (Fin 2) (Fin 2) (L ⊗[K] A) where
@@ -5127,7 +5131,7 @@ private theorem sigmaAd_smul (δ : GL (Fin 2) (L ⊗[K] A)) (a : L ⊗[K] A) (Y 
   rw [sigmaAd_apply, sigmaAd_apply]
   have : (sigmaTensor K L A σ).mapMatrix (a • Y) = sigmaTensor K L A σ a • (sigmaTensor K L A σ).mapMatrix Y := by
     ext i j
-    simp [Matrix.smul_apply, map_mul]
+    simp [Matrix.smul_apply]
   rw [this, Matrix.mul_smul, Matrix.smul_mul]
 
 private def sigmaAdAlgHom (δ : GL (Fin 2) (L ⊗[K] A)) :

@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_mulSemiringAction_integralClosure_inf_fixedPoints_of_isDiscreteValuationRing
-import Theorems.Thm_ValuationSubring_smul_eq_and_forall_smul_sub_mem_nonunits_iff_mem_inertia_and_card_eq_ramificationIdxIn
-import Theorems.Thm_Ideal_map_valuationSubring_eq_maximalIdeal_pow_ramificationIdx
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_mulSemiringAction_integralClosure_inf_fixedPoints_of_isDiscreteValuationRing
+public import Theorems.Thm_ValuationSubring_smul_eq_and_forall_smul_sub_mem_nonunits_iff_mem_inertia_and_card_eq_ramificationIdxIn
+public import Theorems.Thm_Ideal_map_valuationSubring_eq_maximalIdeal_pow_ramificationIdx
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_map_maximalIdeal_comap_fixedPoints_eq_maximalIdeal_pow_card_inertia
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ theorem perfectField_of_ringEquiv {K K' : Type*} [Field K] [Field K'] (e : K ≃
   refine ⟨fun {f} hf => ?_⟩
   have hirr : Irreducible (f.map (e.symm : K' →+* K)) := by
     have : Irreducible ((Polynomial.mapEquiv e.symm) f) := (MulEquiv.irreducible_iff (Polynomial.mapEquiv e.symm)).mpr hf
-    simpa using this
+    exact this
   have hsep := PerfectField.separable_of_irreducible hirr
   have := hsep.map (f := (e : K →+* K'))
   rwa [Polynomial.map_map, show (e : K →+* K').comp (e.symm : K' →+* K) = RingHom.id K' from by
@@ -87,7 +92,7 @@ theorem solution
   have hmap_e : Ideal.map (e : ↥(P.comap (FixedPoints.subfield G F).subtype) →+* ↥(P.toSubring ⊓ (FixedPoints.subfield G F).toSubring)) (maximalIdeal ↥(P.comap (FixedPoints.subfield G F).subtype)) = maximalIdeal (↥(P.toSubring ⊓ (FixedPoints.subfield G F).toSubring)) := by
     rw [Ideal.map_comap_of_equiv]
     ext x
-    simp only [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
+    simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     exact (MulEquiv.isUnit_map e.symm).not
   have hhom : (show ↥(P.comap (FixedPoints.subfield G F).subtype) →+* ↥P from
         { toFun := fun r => ⟨(FixedPoints.subfield G F).subtype r, r.2⟩

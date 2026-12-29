@@ -1,8 +1,13 @@
-import Definitions.Def_LanglandsTunnell_ArchBessel
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
+module
+public import Definitions.Def_LanglandsTunnell_ArchBessel
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

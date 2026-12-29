@@ -1,8 +1,14 @@
-import Definitions.Def_HeckeModule_IharaDataAt
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import P2M.Util
-import P2M.Sol.S_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
+module
+public import Definitions.Def_HeckeModule_IharaDataAt
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_iharaClauseAt_and_isIharaDataAt_cornerRung
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IharaLemma IharaTower.RungAssembly in

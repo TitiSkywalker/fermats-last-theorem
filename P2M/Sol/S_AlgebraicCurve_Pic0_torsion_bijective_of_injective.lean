@@ -1,11 +1,18 @@
-import Definitions.Def_AlgebraicCurve_JacobianH1Autoduality
-import Mathlib.GroupTheory.FiniteAbelian.Duality
-import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
-import Mathlib.SetTheory.Cardinal.Finite
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_JacobianH1Autoduality
+public import Mathlib.GroupTheory.FiniteAbelian.Duality
+public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
+public import Mathlib.SetTheory.Cardinal.Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Pic0_torsion_bijective_of_injective
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 

@@ -1,10 +1,15 @@
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_StarBank_press
 
 set_option autoImplicit false
@@ -58,7 +63,7 @@ theorem coeff_jqNModC_of_lt {m : ℤ} (hm : m < -(p : ℤ)) : (jqNModC K p).coef
     have hn : n < -1 := by
       have hp0 : (0 : ℤ) < (p : ℤ) := by exact_mod_cast hp.out.pos
       nlinarith
-    have h := ModularCurve.coeff_jqModC_pow_of_lt K (b := 1) (m := n) (by simpa using hn)
+    have h := ModularCurve.coeff_jqModC_pow_of_lt K (b := 1) (m := n) (hn)
     simpa using h
   · exact qExpand_coeff_of_not_dvd (R := K) (N := p) _ hd
 

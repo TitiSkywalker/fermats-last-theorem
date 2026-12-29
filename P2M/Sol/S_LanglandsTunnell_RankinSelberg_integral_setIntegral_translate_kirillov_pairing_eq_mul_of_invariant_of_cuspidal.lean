@@ -1,15 +1,16 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Theorems.Thm_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_central
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_mem_localLevelOne_pow_mul_eq_of_forall_mem_localLevelOne_mul_eq
-import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_norm_diagUnits2_mul_le_and_eq_zero_of_admissible_of_centralChar
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_kirillov_pairing_translate_eq_centralChar_det_mul_of_cuspidal
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_GodementSection
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_span_translates_stable_and_law_and_smooth_and_central
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_mem_localLevelOne_pow_mul_eq_of_forall_mem_localLevelOne_mul_eq
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_exists_norm_diagUnits2_mul_le_and_eq_zero_of_admissible_of_centralChar
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integral_kirillov_pairing_translate_eq_centralChar_det_mul_of_cuspidal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_integral_setIntegral_translate_kirillov_pairing_eq_mul_of_invariant_of_cuspidal
 
 set_option autoImplicit false
@@ -165,7 +166,7 @@ theorem isCompact_annulus (N₀ M : ℤ) :
   have himage : (Units.val : Fˣ → F) '' {t : Fˣ | WithZero.exp N₀ < Valued.v (t : F) ∧ Valued.v (t : F) ≤ WithZero.exp M} =
       {x : F | Valued.v x ≤ WithZero.exp M} ∩ {x : F | Valued.v x ≤ WithZero.exp N₀}ᶜ := by
     ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff, not_le]
+    simp only [Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_compl_iff, not_le]
     constructor
     · rintro ⟨t, ⟨h1, h2⟩, rfl⟩; exact ⟨h2, h1⟩
     · rintro ⟨h2, h1⟩
@@ -179,18 +180,18 @@ theorem continuous_diagOne : Continuous (diagOne : Fˣ → G₂) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![(t : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · change Continuous (fun t : Fˣ => Matrix.diagonal ![((t⁻¹ : Fˣ) : F), 1])
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first
         | exact continuous_const
         | exact (Units.continuous_val.inv₀ fun a => a.ne_zero)
 
 theorem coe_scal (z : Fˣ) : ((scal z : G₂) : M2) = Matrix.diagonal fun _ => (z : F) := by
   ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.scalar]
+  simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
 
 theorem continuous_scal : Continuous fun z : Fˣ => (scal z : G₂) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -199,7 +200,7 @@ theorem continuous_scal : Continuous fun z : Fˣ => (scal z : G₂) := by
     show Continuous fun z : Fˣ => ((scal z : G₂) : M2)
     rw [h]
     refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal] <;>
+    fin_cases i <;> fin_cases j <;> simp <;>
       first | exact continuous_const | exact Units.continuous_val
   · have h : (fun z : Fˣ => (((scal z : G₂)⁻¹ : G₂) : M2)) = fun z : Fˣ => Matrix.diagonal fun _ : Fin 2 => ((z⁻¹ : Fˣ) : F) :=
       funext fun z => by rw [← map_inv, coe_scal]

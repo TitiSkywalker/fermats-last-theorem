@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_HopfAlgebra_TorsorGrading
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_HopfAlgebra_TorsorGrading
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_blockPieces_torsor_core
 
 set_option autoImplicit false
@@ -148,9 +153,9 @@ theorem gradingCoaction_coassoc :
       rw [← LinearMap.rTensor_comp H, hcoalg, LinearMap.rTensor_comp H]
     unfold gradingCoaction
     ext t
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.coe_comp, Function.comp_apply]
     congr 1
-    simpa using DFunLike.congr_fun hfuse ((Coalgebra.comul (R := R)) t)
+    exact DFunLike.congr_fun hfuse ((Coalgebra.comul (R := R)) t)
   rw [hA, hB]
   calc (TensorProduct.map π.toLinearMap (LinearMap.rTensor H π.toLinearMap)) ∘ₗ
         (LinearMap.lTensor H (Coalgebra.comul (R := R))) ∘ₗ Coalgebra.comul
@@ -1163,7 +1168,7 @@ theorem exists_blockPiece_eq_span (hOdvr : IsDiscreteValuationRing O)
     intro x hx
     have hy : (⟨x, hx⟩ : blockPiece Λ p₀ e j) = 0 :=
       bN.repr.injective (Finsupp.ext fun i => Fin.elim0 i)
-    exact (Submodule.mem_bot O).mpr (by simpa using congrArg Subtype.val hy)
+    exact (Submodule.mem_bot O).mpr (congrArg Subtype.val hy)
   · refine ⟨(bN 0 : HO), le_antisymm ?_ ?_⟩
     · intro x hx
       have h := bN.sum_repr ⟨x, hx⟩

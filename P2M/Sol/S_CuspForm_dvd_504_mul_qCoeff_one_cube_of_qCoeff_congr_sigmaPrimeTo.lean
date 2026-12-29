@@ -1,16 +1,21 @@
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
-import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+public import Theorems.Thm_ModularForm_levelOne_weight_six_qCoeff_one
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_dvd_504_mul_qCoeff_one_cube_of_qCoeff_congr_sigmaPrimeTo
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 open ModularCurve
 open scoped ModularForm MatrixGroups
 
@@ -34,7 +39,7 @@ private theorem fricke_coe (p : ℕ) [NeZero p] :
     ModularForm.AtkinLehnerDatum.alGL_coe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [gamma0Elt, datum, ModularForm.AtkinLehnerDatum.mat, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [gamma0Elt, datum, ModularForm.AtkinLehnerDatum.mat, Matrix.mul_apply]
 
 private theorem abs_det_fricke (p : ℕ) [NeZero p] : |(((fricke p).det : ℝˣ) : ℝ)| = (p : ℝ) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, fricke_coe, Matrix.det_fin_two_of]
@@ -137,14 +142,14 @@ private theorem fricke_mul_fricke (p : ℕ) [NeZero p] :
         Matrix.GeneralLinearGroup (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = Matrix.scalar (Fin 2) (-(p : ℝ)) from rfl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.scalar_apply]
 
 private theorem slash_scalar_two (c : ℝˣ) (g : UpperHalfPlane → ℂ) :
     g ∣[(2 : ℤ)] (Matrix.GeneralLinearGroup.scalar (Fin 2) c) = g := by
   ext τ
   have hdet : ((Matrix.GeneralLinearGroup.scalar (Fin 2) c).det.val : ℝ) = (c : ℝ) ^ 2 := by
     rw [Matrix.GeneralLinearGroup.det_scalar]
-    simp [Fintype.card_fin]
+    simp
   have hpos : 0 < ((Matrix.GeneralLinearGroup.scalar (Fin 2) c).det.val : ℝ) := by
     rw [hdet]
     exact pow_two_pos_of_ne_zero c.ne_zero

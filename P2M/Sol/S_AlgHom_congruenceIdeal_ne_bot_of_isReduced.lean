@@ -1,11 +1,17 @@
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.RingTheory.Nilpotent.Defs
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.RingTheory.Nilpotent.Lemmas
-import P2M.Util
+module
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Mathlib.RingTheory.Noetherian.Defs
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.RingTheory.Nilpotent.Lemmas
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_congruenceIdeal_ne_bot_of_isReduced
 
 set_option autoImplicit false
@@ -62,7 +68,7 @@ theorem solution
       rw [h0] at h
       exact h
     rw [hnil, Ideal.mem_bot] at hmem
-    simpa [smul_eq_mul] using hmem
+    simpa using hmem
 
   have hI_not_le : ¬ I ≤ 𝔭 := by
     intro hle

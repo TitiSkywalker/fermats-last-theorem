@@ -1,26 +1,31 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_CuspForm_finiteDimensional_cuspForm
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_CuspForm_heckeTLin_comm
-import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
-import Theorems.Thm_DeligneSerre_exists_charZero_eigenvector_of_residual_character
-import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.DedekindDomain.Dvr
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Localization.Integral
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_CuspForm_finiteDimensional_cuspForm
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Theorems.Thm_CuspForm_heckeTLin_comm
+public import Theorems.Thm_CuspForm_heckeTLin_heckeULin_comm
+public import Theorems.Thm_DeligneSerre_exists_charZero_eigenvector_of_residual_character
+public import Theorems.Thm_CongruenceSubgroup_one_mem_strictPeriods_Gamma0
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.DedekindDomain.Dvr
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.LinearMap
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Localization.Integral
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_eigenform_qCoeff_congr_of_heckeT_sub_mem
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ private lemma isTorsionFree_submodule {Φ : Type} [AddCommGroup Φ] [Module ℂ 
   apply Subtype.ext
   have hΦ : r • (x : Φ) = r • (y : Φ) := by
     have := congrArg (Subtype.val) hxy
-    simpa using this
+    exact this
   have hc : ((r : ℂ)) • (x : Φ) = ((r : ℂ)) • (y : Φ) := by
     rw [Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul]
     exact hΦ
@@ -215,7 +220,7 @@ private lemma exists_finset_sep_of_sep {V : Type} [AddCommGroup V] [Module ℂ V
   refine ⟨A₀, fun v hv => ?_⟩
   have hvK : v ∈ K A₀ := by
     rw [hKdef]
-    simp only [Submodule.mem_iInf, LinearMap.mem_ker]
+    simp only [Submodule.mem_iInf]
     exact fun n hn => hv n hn
   by_contra hv0
   obtain ⟨m, hm⟩ : ∃ m : ℕ, φ m v ≠ 0 := by
@@ -575,7 +580,7 @@ private theorem exists_common_eigenvector_of_isAlgClosed
         have hco := congrArg Subtype.val hν
         simp only [g, dif_pos his] at hco
         rw [show ((f i).restrict (hstab i his) v : V) = f i (v : V) from rfl] at hco
-        simpa using hco
+        exact hco
 
 open Polynomial in
 
@@ -709,7 +714,7 @@ private theorem construct_output {p : ℕ} [Fact p.Prime] {M : ℕ} [NeZero M] (
     have htG : t ∈ Submodule.span ℤ (GT : Set T) := hGT ▸ Submodule.mem_top
     induction htG using Submodule.span_induction with
     | mem g hg => exact Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hg))
-    | zero => simp [VQbar]
+    | zero => simp
     | add a b _ _ ha hb =>
         rw [add_smul, Submodule.coe_add]; exact Submodule.add_mem _ ha hb
     | smul n a _ ha =>
@@ -722,7 +727,7 @@ private theorem construct_output {p : ℕ} [Fact p.Prime] {M : ℕ} [NeZero M] (
     | mem y hy =>
         obtain ⟨g, _, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hy)
         exact Submodule.subset_span (g • x).2
-    | zero => simp [spL]
+    | zero => simp
     | add a b _ _ ha hb => exact Submodule.add_mem _ ha hb
     | smul c a _ ha => exact Submodule.smul_mem _ (c : ℂ) ha
   haveI hVQbar_fd : FiniteDimensional ↥Qbar ↥VQbar :=
@@ -740,7 +745,7 @@ private theorem construct_output {p : ℕ} [Fact p.Prime] {M : ℕ} [NeZero M] (
         exact Submodule.smul_mem _ c ha
   let τV : T → Module.End ↥Qbar ↥VQbar := fun t =>
     { toFun := fun v => ⟨τ t ↑v, hτ_VQbar_stab t ↑v v.2⟩
-      map_add' := fun v₁ v₂ => Subtype.ext (by simp [Submodule.coe_add, map_add])
+      map_add' := fun v₁ v₂ => Subtype.ext (by simp [map_add])
       map_smul' := fun c v => Subtype.ext ((τ t).map_smul (c : ℂ) ↑v) }
   have hτV_coe : ∀ t (v : ↥VQbar), ((τV t v : ↥VQbar) : Φ) = τ t ↑v := fun _ _ => rfl
   have hτV_comm : ∀ t₁ t₂, Commute (τV t₁) (τV t₂) := by
@@ -891,7 +896,7 @@ private theorem construct_output {p : ℕ} [Fact p.Prime] {M : ℕ} [NeZero M] (
     refine IsPrime.to_maximal_ideal (fun hbot => ?_)
     have hpmem : (p : ℤ) ∈ 𝔪'.comap (algebraMap ℤ (integralClosure ℤ ℂ)) := by
       rw [Ideal.mem_comap]
-      simpa using hp𝔪'
+      exact hp𝔪'
     rw [hbot, Ideal.mem_bot] at hpmem
     exact (Fact.out : p.Prime).ne_zero (by exact_mod_cast hpmem)
   have hcong : ∀ (t : T) (c : ℤ), χ t = χ c → ev t - (c : integralClosure ℤ ℂ) ∈ 𝔪' := by

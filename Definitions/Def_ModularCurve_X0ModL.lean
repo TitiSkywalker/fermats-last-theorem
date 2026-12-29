@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Theorems.Thm_ModularCurve_coeffMap_qExpand
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
-import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
-import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Theorems.Thm_ModularCurve_coeffMap_qExpand
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_self
+public import Theorems.Thm_ModularCurve_coeff_jqModC_pow_of_lt
+public import Theorems.Thm_ModularCurve_coeff_jqModC_neg_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,7 +69,7 @@ theorem jqModC_pow (n : ℕ) :
   rw [jqModC, mul_pow, HahnSeries.single_pow, one_pow, h, ← map_pow]
 
 theorem coeff_jqModC_of_lt {k : ℤ} (hk : k < -1) : (jqModC R).coeff k = 0 := by
-  simpa using coeff_jqModC_pow_of_lt R (b := 1) (m := k) (by simpa using hk)
+  simpa using coeff_jqModC_pow_of_lt R (b := 1) (m := k) (hk)
 
 theorem jqModC_ne_zero_of_nontrivial [Nontrivial R] : jqModC R ≠ 0 := fun h => by
   simpa [h] using coeff_jqModC_neg_one R

@@ -1,17 +1,21 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_ProjModel
-import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
-import Definitions.Def_WeierstrassCurve_SectionAtOrigin
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_mul_originParam_eq_eval
-import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
-import Theorems.Thm_FormalGroup_ker_evalSeries_eq_span
-import Theorems.Thm_FormalGroup_evalSeries_nthSeries
-import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_section_eq_of_reducesToOrigin_of_originParam_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_ProjModel
+public import Definitions.Def_WeierstrassCurve_DrinfeldBasisGlobal
+public import Definitions.Def_WeierstrassCurve_SectionAtOrigin
+public import Theorems.Thm_WeierstrassCurve_DrinfeldGlobal_exists_reducesToOrigin_mul_originParam_eq_eval
+public import Theorems.Thm_FormalGroup_exists_ringHom_evalSeries_eq
+public import Theorems.Thm_FormalGroup_ker_evalSeries_eq_span
+public import Theorems.Thm_FormalGroup_evalSeries_nthSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_nsmul_eq_one_iff_X_sub_C_originParam_dvd_nthSeries
 attribute [-instance] WeierstrassProjModel.quotGradingSubmoduleDegreeZeroFiniteType WeierstrassProjModel.kw_lrChart_tensorCommRing WeierstrassProjModel.kw_lrChart_biGrading_gradedAlgebra WeierstrassProjModel.projModel_isIso_spec_mapCR WeierstrassProjModel.kw_lrSymOC_isDomain_ℬ₀ WeierstrassProjModel.isProper_projModelStrCR WeierstrassProjModel.homogeneousSubmoduleDegreeZeroFiniteType
 attribute [-simp] FormalGroup.LawIso.mk.sizeOf_spec FormalGroup.LawHom.mk.sizeOf_spec FormalGroup.LawHom.mk.injEq FormalGroup.LawIso.mk.injEq WeierstrassProjModel.kw_lrAdd_substHom_X WeierstrassProjModel.kw_lrSym_substHom_X WeierstrassProjModel.kw_lrThird_substHom_X WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.injEq WeierstrassCurve.DrinfeldGlobal.LevelTransport.mk.sizeOf_spec
@@ -28,8 +32,7 @@ theorem chart_unique {T : Type} [CommRing T] {W : WeierstrassCurve T} (P : Secti
     (χ χ' : OriginChartRing W →+* T) (h : IsOriginChartSection P χ) (h' : IsOriginChartSection P χ') : χ = χ' := by
   have e : Spec.map (CommRingCat.ofHom χ) ≫ originChartι W = Spec.map (CommRingCat.ofHom χ') ≫ originChartι W := by
     rw [← h, ← h']
-  have e2 : Spec.map (CommRingCat.ofHom χ) = Spec.map (CommRingCat.ofHom χ') := by
-    exact (cancel_mono (originChartι W)).mp e
+  have e2 : Spec.map (CommRingCat.ofHom χ) = Spec.map (CommRingCat.ofHom χ') := (cancel_mono (originChartι W)).mp e
   have e3 : CommRingCat.ofHom χ = CommRingCat.ofHom χ' := Spec.map_injective e2
   exact congrArg (fun f => f.hom) e3
 
@@ -65,7 +68,7 @@ theorem solution
       obtain ⟨χn, hχn, hpn⟩ := ih
       obtain ⟨χ, hχ, hp⟩ := WeierstrassCurve.DrinfeldGlobal.exists_reducesToOrigin_mul_originParam_eq_eval
         W F hFW G hGpts ⟨χ₀, hχ₀, hx₀, hz₀⟩ (G.nsmul (𝟙 _) n P) P χn χP hχn hP
-      refine ⟨χ, by simpa [RelativeGroupLaw.nsmul_succ] using hχ, ?_⟩
+      refine ⟨χ, by simpa using hχ, ?_⟩
       rw [hp, hpn]
       rfl
   obtain ⟨χq, hχq, hpq⟩ := step q

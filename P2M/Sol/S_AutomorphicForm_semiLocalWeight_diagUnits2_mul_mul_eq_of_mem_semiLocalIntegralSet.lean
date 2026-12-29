@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_semiLocalWeight_diagUnits2_mul_mul_eq_of_mem_semiLocalIntegralSet
 set_option autoImplicit false
 
@@ -23,7 +29,7 @@ theorem weight_diagUnits2_mul {F : Type*} [NormedField F] (t₁ t₂ : Fˣ) (x :
       ((diagUnits2 t₁ t₂ * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 j = (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 j ∧
       ((diagUnits2 t₁ t₂ * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 j = (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 j := by
     intro j
-    simp [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.mul_apply, Fin.sum_univ_two]
   have hdet : ((diagUnits2 t₁ t₂ * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).det =
       (t₁ : F) * (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F).det := by
     rw [Units.val_mul, Matrix.det_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.det_fin_two_of]
@@ -126,8 +132,7 @@ theorem solution
     apply Units.ext
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hcomp, AutomorphicForm.semiLocalPlaceComponent, Matrix.GeneralLinearGroup.map,
-        LanglandsTunnell.CubicInduction.coe_diagUnits2]
+      simp [hcomp, AutomorphicForm.semiLocalPlaceComponent, Matrix.GeneralLinearGroup.map]
   unfold AutomorphicForm.semiLocalWeight
   refine finsum_congr fun w => ?_
   rw [map_mul, map_mul]

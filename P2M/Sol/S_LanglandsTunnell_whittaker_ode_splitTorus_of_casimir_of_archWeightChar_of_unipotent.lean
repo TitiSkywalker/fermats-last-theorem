@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_whittaker_ode_splitTorus_of_casimir_of_archWeightChar_of_unipotent
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ private theorem splitTorusGL2_log_half_mul_unipotentGL2 {y : ℝ} (hy : 0 < y) (
   have h0 : Real.exp (Real.log y / 2) ≠ 0 := (Real.exp_pos _).ne'
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, splitTorusGL2_coe, unipotentGL2_coe, Real.exp_neg]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, splitTorusGL2_coe, Real.exp_neg]
   field_simp
   linear_combination x * h2
 
@@ -73,12 +79,12 @@ private theorem rotK_mem (s : ℝ) : rotK s ∈ rowIsometrySubgroup₀ ℝ := by
   have hdet : (rotK s : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
     rw [rotK_coe, Matrix.det_fin_two_of]
     field_simp
-    nlinarith [hr]
+    linarith [hr]
   rw [mem_rowIsometrySubgroup₀_iff]
   refine ⟨hdet, ?_, ?_⟩
   · rw [hdet, norm_one]
   · intro x y
-    simp only [rotK_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [rotK_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     field_simp
     nlinarith [hr]
@@ -100,7 +106,7 @@ private theorem unipotentGL2_mul_lowerUnipotentGL2 (t s : ℝ) :
     rw [splitTorusGL2_coe, neg_neg, Real.exp_neg, he]
   ext i j
   simp only [Units.val_mul, ha, unipotentGL2_coe, lowerUnipotentGL2_coe, rotK_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hr0]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hr0]
   all_goals (field_simp <;> (rw [hr]; ring1))
 
 private theorem splitTorusGL2_mul_unipotentGL2_mul_lowerUnipotentGL2 {y : ℝ} (hy : 0 < y) (t s : ℝ) :
@@ -117,7 +123,7 @@ private theorem J_mul_unipotentGL2 (x : ℝ) :
     UpperHalfPlane.J * unipotentGL2 x = unipotentGL2 (-x) * UpperHalfPlane.J := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe, UpperHalfPlane.val_J]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
 
 private theorem archFlowMatrix_H (t : ℝ) : archFlowMatrix ArchDir.H t = splitTorusGL2 t := rfl
 private theorem archFlowMatrix_E (t : ℝ) : archFlowMatrix ArchDir.E t = unipotentGL2 t := rfl
@@ -248,7 +254,7 @@ private theorem deriv_E_Fm (F : GL (Fin 2) ℝ → ℂ) (k₀ : ℤ) (c : ℝ)
   have hE := ((h1.ofReal_comp).const_mul (2 * π * Complex.I)).cexp
   have h := (hE.mul_const (Complex.I * (2 * π * c * y - k₀))).mul_const (F (splitTorusGL2 (Real.log y / 2)))
   rw [h.deriv]
-  simp only [mul_zero, mul_one, Complex.ofReal_zero, Complex.exp_zero, one_mul]
+  simp only [mul_zero, Complex.ofReal_zero, Complex.exp_zero, one_mul]
   push_cast
   linear_combination (2 * π * c * y * (2 * π * c * y - k₀) * F (splitTorusGL2 (Real.log y / 2))) * Complex.I_mul_I
 
@@ -351,7 +357,7 @@ private theorem contDiffOn_torusFn {n : WithTop ℕ∞} (F : GL (Fin 2) ℝ → 
     fin_cases j <;>
       simp only [Units.val_mul, splitTorusGL2_coe, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
         Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
-        Fin.zero_eta, Fin.mk_one, Fin.isValue, mul_zero, zero_add, add_zero]
+        Fin.zero_eta, Fin.mk_one, mul_zero, zero_add, add_zero]
     · exact contDiffOn_const.mul hexp
     · exact contDiffOn_const.mul hexp'
   have hmaps : Set.MapsTo

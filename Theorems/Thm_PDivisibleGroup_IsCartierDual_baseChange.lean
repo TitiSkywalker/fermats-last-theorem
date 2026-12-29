@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_PDivisibleGroup_BaseChange
-import Definitions.Def_PDivisibleGroup_CartierDuality
-import P2M.Util
-import P2M.Sol.S_PDivisibleGroup_IsCartierDual_baseChange
+module
+public import Mathlib
+public import Definitions.Def_PDivisibleGroup_BaseChange
+public import Definitions.Def_PDivisibleGroup_CartierDuality
+public import P2M.Util
+public import P2M.Sol.S_PDivisibleGroup_IsCartierDual_baseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CartierDual.instAlgebraBaseChangeDual CartierDual.instRingBaseChangeDual CartierDual.instModuleRestrictBaseChange CartierDual.instIsScalarTowerRestrictBaseChange instIsScalarTowerTensorProduct_definitions
 attribute [-simp] HopfAlgebra.mem_vanishingIdealOfPoints_iff HopfAlgebra.liftPoint_mk HopfAlgebra.mem_ptSet_iff CartierDual.dualBaseChangeLin_tmul CartierDual.dualBaseChange_tmul mem_flatClosure_iff
 

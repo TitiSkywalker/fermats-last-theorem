@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringFamily
-import P2M.Util
-import P2M.Sol.S_ModularCurve_MultCovering_FamData_linearIndependent_zeroChart_residue_goodFamilyZero
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringFamily
+public import P2M.Sol.S_ModularCurve_MultCovering_FamData_linearIndependent_zeroChart_residue_goodFamilyZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 400000

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Mathlib.Algebra.Ring.Action.Submonoid
-import Mathlib.FieldTheory.KrullTopology
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ArithmeticGalois
+public import Mathlib.Algebra.Ring.Action.Submonoid
+public import Mathlib.FieldTheory.KrullTopology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MWFL_exists_finiteDimensional_fixingSubgroup_smul_eq_fun
 
 open ModularCurve AlgebraicCurve

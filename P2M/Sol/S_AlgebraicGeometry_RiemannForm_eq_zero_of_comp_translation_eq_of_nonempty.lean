@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RiemannForm
-import Definitions.Def_JacJ1Iface
-import Theorems.Thm_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RiemannForm
+public import Definitions.Def_JacJ1Iface
+public import Theorems.Thm_AlgebraicGeometry_eq_of_specMap_comp_eq_of_field
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RiemannForm_eq_zero_of_comp_translation_eq_of_nonempty
 
 set_option autoImplicit false
@@ -40,7 +45,7 @@ theorem comp_toPoint_eq_of_comp_translation_eq {V : Scheme.{0}} (h : V ⟶ A) (R
         (L.one (Spec.map (CommRingCat.ofHom (algebraMap k k)))) :=
     (L.one_natural _ _ _ _).symm
   have hv := congrArg Subtype.val (hone.trans hone')
-  simp only [RV, GoodReductionJacobian.schemeHomOverComp_coe, constPt, RelativeGroupLaw.AlgPoints.toPoint_zero, Category.assoc] at hv
+  simp only [RV, constPt, RelativeGroupLaw.AlgPoints.toPoint_zero, Category.assoc] at hv
   exact hv
 
 theorem eq_zero_of_comp_translation_eq {V : Scheme.{0}} [Nonempty V] (h : V ⟶ A) (R : L.AlgPoints hc k)

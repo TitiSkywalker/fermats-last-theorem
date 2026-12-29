@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_discreteTopology_range_globalPointsGL_three_rat
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_discreteTopology_range_globalPointsGL_three_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

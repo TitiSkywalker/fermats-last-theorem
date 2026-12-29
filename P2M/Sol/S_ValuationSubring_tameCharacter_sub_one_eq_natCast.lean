@@ -1,15 +1,21 @@
-import Definitions.Def_GaloisRep_TameCharacter
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Mathlib.FieldTheory.Minpoly.Basic
-import Mathlib.RingTheory.Algebraic.Integral
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Algebra.Group.Submonoid.BigOperators
-import Mathlib.Algebra.GroupWithZero.Units.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_TameCharacter
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Mathlib.FieldTheory.Minpoly.Basic
+public import Mathlib.RingTheory.Algebraic.Integral
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Algebra.Group.Submonoid.BigOperators
+public import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_tameCharacter_sub_one_eq_natCast
 
 namespace DichTameRows
@@ -38,7 +44,7 @@ private theorem tameCharacter_sub_one_eq_natCast {ζ : AlgebraicClosure ℚ} (h�
   have hsum : (⟨σ (ζ - 1) / (ζ - 1), hmem⟩ : P) = ∑ i ∈ Finset.range a, (⟨ζ, hζP⟩ : P) ^ i :=
     Subtype.ext (by
       rw [AddSubmonoidClass.coe_finsetSum]
-      simp only [SubmonoidClass.coe_pow]
+      simp only
       exact hq)
   rw [hsum, map_sum]
   simp only [map_pow, hres, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]

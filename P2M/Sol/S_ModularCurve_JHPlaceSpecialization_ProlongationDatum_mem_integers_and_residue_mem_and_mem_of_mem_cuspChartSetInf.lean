@@ -1,11 +1,14 @@
-import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
-import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_monic_eval2_inv_div_pow_eq_zero_and_map_eq_X_pow_mul_X_sub_one
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_JHCuspChartSet
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_isCurveOver_qExpFunctionFieldC_of_isAlgClosed
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_exists_monic_eval2_inv_div_pow_eq_zero_and_map_eq_X_pow_mul_X_sub_one
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_ModularCurve_JHCuspChartSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JHPlaceSpecialization_ProlongationDatum_mem_integers_and_residue_mem_and_mem_of_mem_cuspChartSetInf
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -86,7 +89,7 @@ theorem inv_mem_of_ord_le_zero {K F : Type*} [Field K] [Field F] [Algebra K F] (
     obtain ⟨b, hb⟩ := hu.exists_right_inv
     have hb' : x * (b : F) = 1 := by
       have := congrArg (fun t : W.toValuationSubring => (t : F)) hb
-      simpa using this
+      exact this
     rw [← eq_inv_of_mul_eq_one_right hb']
     exact b.2
   · exact hx
@@ -192,7 +195,7 @@ theorem solution
     obtain ⟨w, hw⟩ := hu.exists_right_inv
     have hw' : (α x' : ↥(xHFunctionFieldBar M H)) * (w : ↥(xHFunctionFieldBar M H)) = 1 := by
       have := congrArg (fun z : ↥Rpd.R₁.integers => (z : ↥(xHFunctionFieldBar M H))) hw
-      simpa using this
+      exact this
     have hwinv : (w : ↥(xHFunctionFieldBar M H)) = (α x')⁻¹ := eq_inv_of_mul_eq_one_right hw'
     have hinv₁ : (α x')⁻¹ ∈ Rpd.R₁.integers := hwinv ▸ w.2
     refine ⟨hinv₁, fun h => ?_, fun W hW => ?_⟩
@@ -271,7 +274,7 @@ theorem solution
       rw [Polynomial.hom_eval₂, map_zero]
       have hcomp : (algebraMap ↥(xHFunctionFieldBar M H) (LaurentSeries (AlgebraicClosure ℚ))).comp gt = Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries (AlgebraicClosure ℚ))) (jqModC (AlgebraicClosure ℚ))⁻¹ := by
         refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-        simp only [gt, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, map_inv₀]
+        simp only [gt, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
         show ((α x' : ↥(xHFunctionFieldBar M H)) : (LaurentSeries (AlgebraicClosure ℚ)))⁻¹ = _
         rw [hjMcoe]
       rw [hcomp]

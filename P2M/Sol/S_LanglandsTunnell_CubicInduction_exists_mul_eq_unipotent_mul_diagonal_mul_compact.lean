@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_componentAt3_mul_mem_localMaximalCompact3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_orthogonal_real
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_forall_componentAt3_mul_mem_localMaximalCompact3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_orthogonal_real
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_compact
@@ -79,7 +83,7 @@ private theorem matrix_eq_of_arch_fin {M N : Matrix (Fin 3) (Fin 3) (AdeleRing (
   ext i j
   have hw₁ := congrFun (congrFun h₁ i) j
   have hw₂ := congrFun (congrFun h₂ i) j
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
+  simp only [RingHom.mapMatrix_apply, adeleArch_apply, adeleFin_apply] at hw₁ hw₂
   exact Prod.ext hw₁ hw₂
 
 private theorem adeleArch_mapMatrix_infMat3 (M : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing F)) :
@@ -393,8 +397,7 @@ private theorem minorEucl_of_coe_eq_diagonal (t : GL (Fin 3) L) (d : Fin 3 → L
     (ht : (t : Matrix (Fin 3) (Fin 3) L) = Matrix.diagonal d) :
     minorEucl t = ‖d 1 * d 2‖ := by
   simp only [minorEucl, bottomMinor, ht, Matrix.diagonal_apply]
-  simp only [show ((1 : Fin 3) = 0) = False by decide, show ((1 : Fin 3) = 2) = False by decide,
-    show ((2 : Fin 3) = 0) = False by decide, show ((2 : Fin 3) = 1) = False by decide, if_false, if_true,
+  simp only [show ((1 : Fin 3) = 0) = False by decide, show ((2 : Fin 3) = 0) = False by decide, show ((2 : Fin 3) = 1) = False by decide, if_false, if_true,
     mul_zero, zero_mul, sub_zero, norm_zero]
   rw [show (0 : ℝ) ^ 2 + 0 ^ 2 + ‖d 1 * d 2‖ ^ 2 = ‖d 1 * d 2‖ ^ 2 by ring]
   exact Real.sqrt_sq (norm_nonneg _)

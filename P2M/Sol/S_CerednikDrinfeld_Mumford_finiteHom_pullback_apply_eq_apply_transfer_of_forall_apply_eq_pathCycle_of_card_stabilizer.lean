@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_AlgebraicCurve_TotallyDegenerateCovering_Hom
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_finiteHom_pullback_apply_eq_apply_transfer_of_forall_apply_eq_pathCycle_of_card_stabilizer
 
 set_option autoImplicit false
@@ -120,7 +126,7 @@ theorem walkCycle_map_smulHom_apply [DecidableEq (QuotEdge ↥Γ' 𝒯)] {E : Ty
     (g : G) {u v : W} (p : 𝒯.Walk u v) (e : E) :
     walkCycle 𝒯 orb (p.map (smulHom (𝒯 := 𝒯) g)) e = (p.darts.map fun d => dartIndex 𝒯 (orb e) (g • d)).sum := by
   induction p with
-  | nil => simp [walkCycle]
+  | nil => simp
   | cons h p ih =>
     rw [SimpleGraph.Walk.map_cons, walkCycle_cons, ih, SimpleGraph.Walk.darts_cons, List.map_cons, List.sum_cons]
     rfl

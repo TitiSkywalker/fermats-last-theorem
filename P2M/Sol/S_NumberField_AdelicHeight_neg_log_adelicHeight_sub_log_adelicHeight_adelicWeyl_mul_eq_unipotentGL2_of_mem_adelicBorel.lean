@@ -1,12 +1,14 @@
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_mul_of_mem_adelicMaximalCompact
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_mul_of_mem_adelicMaximalCompact
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_diagOne_mul
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_unipotentGL2_mul_and_centralScalar_mul
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHeight_neg_log_adelicHeight_sub_log_adelicHeight_adelicWeyl_mul_eq_unipotentGL2_of_mem_adelicBorel
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -42,7 +44,7 @@ theorem factor (b : GL (Fin 2) A) (f s : Aˣ) (x : A)
   ext i j
   fin_cases i <;> fin_cases j <;>
     (simp [h10, h00, h11, h01, Matrix.mul_apply, Fin.sum_univ_two, scalar_val, mul_assoc, h2, h2',
-      NumberField.AdelicLevel.diagOne_coe_apply, Matrix.diagonal, AutomorphicForm.unipotentGL2_coe]; try ring)
+      NumberField.AdelicLevel.diagOne_coe_apply, Matrix.diagonal]; try ring)
 
 set_option linter.unusedSimpArgs false in
 
@@ -60,7 +62,7 @@ theorem weyl_comm (w : GL (Fin 2) A)
   ext i j
   fin_cases i <;> fin_cases j <;>
     (simp [hw00, hw11, Matrix.mul_apply, Fin.sum_univ_two, scalar_val, mul_assoc, h1, h2,
-      NumberField.AdelicLevel.diagOne_coe_apply, Matrix.diagonal]; try ring)
+      NumberField.AdelicLevel.diagOne_coe_apply]; try ring)
 
 end K42WNRED
 
@@ -113,8 +115,7 @@ theorem solution
         = (adelicWeyl (𝓞 F) F * (centralScalar (𝓞 F) F s * diagOne (s⁻¹ * f))) * unipotentGL2 x := by
           simp only [mul_assoc]
       _ = (centralScalar (𝓞 F) F (s * (s⁻¹ * f)) * (diagOne (s⁻¹ * f)⁻¹ * adelicWeyl (𝓞 F) F)) *
-            unipotentGL2 x := by
-          exact congrArg (· * unipotentGL2 x) key
+            unipotentGL2 x := congrArg (· * unipotentGL2 x) key
       _ = _ := by simp only [mul_assoc]
   rw [hfac, hw, (adelicHeight_unipotentGL2_mul_and_centralScalar_mul F).2,
     (adelicHeight_unipotentGL2_mul_and_centralScalar_mul F).2, adelicHeight_diagOne_mul]

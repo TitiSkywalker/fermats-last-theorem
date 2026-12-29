@@ -1,19 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_MultCoveringCharts
-import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_congr
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_evalAt_placeOfPoint_algebraMap
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_evalAt_placeInfty_eq
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_algebraMap_polynomial_mem_of_ne_placeInfty
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_eq_placeInfty_iff_forall_ne_ofHeightOneSpectrum
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_placeOfPoint_ne_placeInfty
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_MultCoveringCharts
+public import Definitions.Def_AlgebraicCurve_RatFuncPlaceInfty
+public import Theorems.Thm_AlgebraicCurve_Place_isRational_of_isAlgClosed
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeOfPoint_algebraMap
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_ord_placeInfty_algebraMap
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_evalAt_placeOfPoint_algebraMap
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_evalAt_placeInfty_eq
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_algebraMap_polynomial_mem_of_ne_placeInfty
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_placeOfPoint_ne_placeInfty
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_chartData_of_lineResidues
 attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInfty AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_placeOfPoint AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal
@@ -654,7 +654,7 @@ theorem abv_eq_one_of_isUnit (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (h�
     have h1 : (((u⁻¹ : (↥A)ˣ) : ↥A) : AlgebraicClosure ℚ) * a = 1 := by
       have := congrArg (fun x : ↥A => (x : AlgebraicClosure ℚ)) u.inv_mul
       rw [hu'] at this
-      simpa using this
+      exact this
     have : (((u⁻¹ : (↥A)ˣ) : ↥A) : AlgebraicClosure ℚ) = a⁻¹ := eq_inv_of_mul_eq_one_left h1
     rw [← this]; exact ((u⁻¹ : (↥A)ˣ) : ↥A).2
   have h1 : μ a ≤ 1 := (hμ a).mp ha
@@ -851,5 +851,4 @@ theorem solution
         ∃ i' j', (C.placeMap P).evalAt (C.residue ⟨_, hmP i'⟩) * (C.placeMap Q).evalAt (C.residue ⟨_, hmQ j'⟩)
           ≠ (C.placeMap P).evalAt (C.residue ⟨_, hmP j'⟩) * (C.placeMap Q).evalAt (C.residue ⟨_, hmQ i'⟩)) ∧
       (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ P ∈ C.dom, ∃ l ∈ H, μ (P.evalAt (s l * (s (cQ (C.placeMap P)))⁻¹)) = 1) := by
-  exact LineResidues.assembly (hFrat := hFrat) (C := C) (s := s) (hint := hint) (hunit := hunit) (D := D) (R := R) (hD := hD) (hR := hR) (c₀ := c₀) (hc₀ := hc₀) (hc₀inf := hc₀inf) (hreg₀ := hreg₀) (hdom := hdom) (hcusp := hcusp) (c := c) (i := i) (H := H) (hcx := hcx) (hix := hix) (hsepx := hsepx) (hHx := hHx) (cInf := cInf) (iInf := iInf) (hcInf := hcInf) (hcInfD := hcInfD) (hcInfH := hcInfH) (hpole := hpole) (hiInf := hiInf) (hiInf0 := hiInf0) (hsepInf := hsepInf)
+        ∀ P ∈ C.dom, ∃ l ∈ H, μ (P.evalAt (s l * (s (cQ (C.placeMap P)))⁻¹)) = 1) := LineResidues.assembly (hFrat := hFrat) (C := C) (s := s) (hint := hint) (hunit := hunit) (D := D) (R := R) (hD := hD) (hR := hR) (c₀ := c₀) (hc₀ := hc₀) (hc₀inf := hc₀inf) (hreg₀ := hreg₀) (hdom := hdom) (hcusp := hcusp) (c := c) (i := i) (H := H) (hcx := hcx) (hix := hix) (hsepx := hsepx) (hHx := hHx) (cInf := cInf) (iInf := iInf) (hcInf := hcInf) (hcInfD := hcInfD) (hcInfH := hcInfH) (hpole := hpole) (hiInf := hiInf) (hiInf0 := hiInf0) (hsepInf := hsepInf)

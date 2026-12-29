@@ -1,16 +1,19 @@
-import Definitions.Def_ModularCurve_EMD
-import Definitions.Def_HahnSeries_Monodromy
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
-import Theorems.Thm_HahnSeries_isAlgClosed_rat
-import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
-import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
-import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
-import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
-import Definitions.Def_ModularCurve_SpecialisationVocab
-import Definitions.Def_ModularCurve_TatePoint
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EMD
+public import Definitions.Def_HahnSeries_Monodromy
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_WeierstrassCurve_card_torsionBy_eq_sq_of_isAlgClosed
+public import Theorems.Thm_HahnSeries_isAlgClosed_rat
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_zsmul_some_eq_some_div
+public import Theorems.Thm_WeierstrassCurve_Affine_evalEval_psi_sq
+public import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a4_eq_zero
+public import Theorems.Thm_WeierstrassCurve_mem_stabilizer_variableChange_iff_of_isShortNF_of_a6_eq_zero
+public import Definitions.Def_ModularCurve_SpecialisationVocab
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_B3_isElliptic_specialFibre
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -317,7 +320,7 @@ theorem goodModel_1728_eq : goodModel 1728 =
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
   · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
     linear_combination h1
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, val_inv_sU]
     ring
   · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
     ring
@@ -340,11 +343,11 @@ theorem goodModel_zero_eq : goodModel 0 =
     congr 1 <;> norm_num
   rw [goodModel, scaleVC_zero, nearCurve_eq_ofJNe0Or1728, variableChange_def]
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, val_inv_sU]
     ring
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, hA]
     ring
-  · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU]
+  · simp only [WeierstrassCurve.ofJNe0Or1728, hA]
     ring
   · simp only [WeierstrassCurve.ofJNe0Or1728, hA, val_inv_sU, map_mul, map_pow, map_sub, map_neg,
       map_div₀, map_one, map_ofNat, HahnSeries.ofPowerSeries_C, HahnSeries.ofPowerSeries_X]
@@ -355,14 +358,14 @@ theorem goodModel_zero_eq : goodModel 0 =
 
 theorem specialFibre_goodModel_1728 : specialFibre (goodModel 1728) = ⟨0, 0, 0, -36, 0⟩ := by
   rw [goodModel_1728_eq]
-  simp only [specialFibre, HahnSeries.coeff_zero, HahnSeries.coeff_neg, HahnSeries.C_apply,
+  simp only [specialFibre, HahnSeries.coeff_neg, HahnSeries.C_apply,
     HahnSeries.coeff_single]
   norm_num
 
 theorem specialFibre_goodModel_zero :
     specialFibre (goodModel 0) = ⟨0, 0, 0, 0, -(2 * 1728 ^ 4)⟩ := by
   rw [goodModel_zero_eq]
-  simp only [specialFibre, HahnSeries.coeff_zero, coeff_zero_ofPowerSeries,
+  simp only [specialFibre, coeff_zero_ofPowerSeries,
     coeff_zero_single_mul_ofPowerSeries (by norm_num : (0 : ℚ) < 1 / 3)]
   simp only [map_mul, map_pow, map_sub, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X]
   norm_num
@@ -562,7 +565,7 @@ theorem coeff_zero_div_of_unit {u v : H} (hu : 0 ≤ u.orderTop) (hv : 0 ≤ v.o
     0 ≤ (u / v).orderTop ∧ (u / v).coeff 0 = u.coeff 0 / v.coeff 0 := by
   obtain ⟨hvord, hvne⟩ := order_eq_zero_of_coeff_zero_ne_zero hv hv0
   rcases eq_or_ne u 0 with rfl | hu0
-  · simp [zero_div, HahnSeries.orderTop_zero, HahnSeries.coeff_zero]
+  · simp [zero_div, HahnSeries.orderTop_zero]
   · have hdiv0 : u / v ≠ 0 := div_ne_zero hu0 hvne
     have hordu : 0 ≤ u.order := by
       rw [← HahnSeries.order_eq_orderTop_of_ne_zero hu0] at hu
@@ -619,7 +622,7 @@ theorem equation_specialFibre (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {
     push_cast
     exact h
   have e := congrArg resO h₀
-  simp only [map_add, map_mul, map_pow, resO_apply] at e
+  simp only [map_add, map_mul, map_pow] at e
   exact e
 
 theorem nonsingular_specialFibre (W : WeierstrassCurve H) (hW : IntegralCoeffs W)

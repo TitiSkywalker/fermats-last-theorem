@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_ModularCurve_exists_frobeniusAt_pow_mul_inertia_fixing_of_mem_decompositionSubgroup
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_stableLine_of_conj_map
 attribute [-instance] AlgebraicClosure.Rat.isGalois
 
@@ -64,7 +68,7 @@ theorem exists_rational_generator {F F' : Type*} [Field F] [Field F'] (e : F →
   · intro h0
     apply hij
     have := congr_fun h0 i
-    simpa [Matrix.mulVec, dotProduct, Pi.single_apply, Fin.sum_univ_two] using this
+    simpa [Matrix.mulVec, Pi.single_apply, Fin.sum_univ_two] using this
   · have hev : e ∘ N.mulVec (Pi.single j 1) = (N.map e).mulVec (e ∘ Pi.single j 1) := by
       funext t
       exact RingHom.map_mulVec e N _ t
@@ -76,7 +80,7 @@ theorem exists_rational_generator {F F' : Type*} [Field F] [Field F'] (e : F →
       have h1 : (e ∘ N.mulVec (Pi.single j 1)) i = 0 := by
         rw [hev, ← hc, zero_smul, Pi.zero_apply]
       have h2 : N.mulVec (Pi.single j 1) i = 0 := (map_eq_zero e).mp h1
-      simpa [Matrix.mulVec, dotProduct, Pi.single_apply, Fin.sum_univ_two] using h2
+      simpa [Matrix.mulVec, Pi.single_apply, Fin.sum_univ_two] using h2
     refine Submodule.mem_span_singleton.mpr ⟨c⁻¹, ?_⟩
     rw [hev, ← hc, smul_smul, inv_mul_cancel₀ hc0, one_smul]
 

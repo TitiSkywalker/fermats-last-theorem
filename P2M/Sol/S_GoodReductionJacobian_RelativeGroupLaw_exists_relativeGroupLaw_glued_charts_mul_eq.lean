@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_glued_charts_mul_eq
 
 set_option autoImplicit false
@@ -360,7 +365,7 @@ theorem overlap_compat (hL : L.IsCommutative) [Flat f] [IsSeparated gN]
       rw [Category.assoc, ← pullback.condition]; simpa only [Category.assoc] using hp⟩
   let a' : SchemeHomOver (σ ≫ Spec.map (CommRingCat.ofHom (algebraMap R K))) f :=
     ⟨(p ≫ pullback.snd _ _) ≫ pullback.fst f f, by
-      rw [Category.assoc, Category.assoc, hW]; simpa only [Category.assoc] using hp⟩
+      rw [Category.assoc, Category.assoc, hW]; simpa only using hp⟩
   let b' : SchemeHomOver (σ ≫ Spec.map (CommRingCat.ofHom (algebraMap R K))) f :=
     ⟨(p ≫ pullback.snd _ _) ≫ pullback.snd f f, by
       rw [Category.assoc, Category.assoc, ← pullback.condition, hW]; simpa only [Category.assoc] using hp⟩
@@ -418,7 +423,7 @@ theorem mulPt_chart (m : pullback gN gN ⟶ N) (hmg : m ≫ gN = pullback.fst gN
         (NeronModelInfra.schemeHomOverComp b ⟨e ψ, hef ψ⟩) =
       NeronModelInfra.schemeHomOverComp (L.mul s (L.mul s a b) (ptR s (c φ ψ))) ⟨e (φ + ψ), hef (φ + ψ)⟩ := by
   apply Subtype.ext
-  simp only [mulPt_coe, NeronModelInfra.schemeHomOverComp_coe]
+  simp only [NeronModelInfra.schemeHomOverComp_coe]
   exact lift_comp_eq_of_chart_sq L c e gN hef m hm s φ ψ a b
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [AddCommGroup Φ] in
@@ -503,7 +508,7 @@ theorem overlap_compat_inv (hL : L.IsCommutative) [Flat f] [IsSeparated gN]
       L.mul _ u v = u * v := fun _ _ => rfl
   have hinv : ∀ u : SchemeHomOver (σ ≫ Spec.map (CommRingCat.ofHom (algebraMap R K))) f,
       L.inv _ u = u⁻¹ := fun _ => rfl
-  simp only [hmul, hinv, neg_add_cancel, add_neg_cancel]
+  simp only [hmul, hinv, add_neg_cancel]
   apply Additive.ofMul.injective
   simp only [ofMul_mul, ofMul_inv]
   abel

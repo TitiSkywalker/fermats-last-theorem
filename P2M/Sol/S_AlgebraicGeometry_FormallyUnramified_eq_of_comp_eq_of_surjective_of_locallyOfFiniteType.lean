@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_FormallyUnramified_eq_of_comp_eq_of_surjective_of_locallyOfFiniteType
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem eq_of_comp_eq {T T₀ : Scheme.{u}} [FormallyUnramified f] [LocallyOfFin
     refine ⟨u.base (j.base t₀), ?_⟩
     have h := comp_lift_eq_comp_diagonal u u' hf j hj
     have h' := congrArg (fun φ : T₀ ⟶ pullback f f => φ.base t₀) h
-    simp only [Scheme.Hom.comp_base, TopCat.hom_comp, ContinuousMap.comp_apply] at h'
+    simp only [TopCat.hom_comp, ContinuousMap.comp_apply] at h'
     exact h'.symm
   set l : T ⟶ X := IsOpenImmersion.lift (pullback.diagonal f) v hrange with hl
   have hlv : l ≫ pullback.diagonal f = v := IsOpenImmersion.lift_fac _ _ hrange

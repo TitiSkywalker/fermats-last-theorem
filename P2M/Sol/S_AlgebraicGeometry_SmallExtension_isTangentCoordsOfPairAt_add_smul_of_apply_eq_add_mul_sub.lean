@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
-import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
-import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
-import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
-import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
-import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_SquareZeroDeformation
+public import Definitions.Def_AlgebraicGeometry_SquareZeroRelTangent
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionPairTangent
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPair
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import Definitions.Def_AlgebraicGeometry_TangentCoordsOfPairAt
+public import Theorems.Thm_AlgebraicGeometry_SmallExtension_existsUnique_isTangentOfPair_of_flat
+public import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_existsUnique_comp_openInclusion_eq
+public import Theorems.Thm_AlgebraicGeometry_RelTangentPoints_comp_translate_eq_translate_comp
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add_smul_of_apply_eq_add_mul_sub
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem ringHom_pairRing_ext (hιI : LinearMap.range ι = Submodule.restrictScal
       have hc : (c, c) ∈ pairRing I C := by rw [mem_pairRing]
       have e : (⟨((0 : C), c • x), (mem_pairRing_zero_iff I C _).mpr (Submodule.smul_mem _ c hx)⟩ : pairRing I C) =
           ⟨(c, c), hc⟩ * ⟨((0 : C), x), (mem_pairRing_zero_iff I C _).mpr hx⟩ :=
-        Subtype.ext (by simp [smul_eq_mul])
+        Subtype.ext (by simp)
       rw [e, f.map_mul, g.map_mul, hdiag c hc, ihx]
   apply RingHom.ext
   rintro ⟨⟨a, b⟩, hab⟩
@@ -312,8 +317,8 @@ theorem jmap_add_smul_eq (r : ResidueField T') (e : thickening T' (V × V) C) :
       ← TensorProduct.tmul_sub, ← TensorProduct.tmul_smul, ← TensorProduct.tmul_add]
     congr 1
     apply TrivSqZeroExt.ext
-    · simp [TrivSqZeroExt.fst_map]
-    · simp [TrivSqZeroExt.snd_map]
+    · simp
+    · simp
   | add x y hx hy =>
     simp only [map_add, hx, hy, smul_add, smul_sub]
     abel
@@ -354,7 +359,7 @@ theorem jSpec_thickeningFst (f : (V × V) →ₗ[ResidueField T'] V) :
     apply RingHom.ext
     intro c
     change jmap T' V C f (Algebra.TensorProduct.includeLeftRingHom c) = Algebra.TensorProduct.includeLeftRingHom c
-    simp [Algebra.TensorProduct.includeLeftRingHom_apply, jmap, Algebra.TensorProduct.map_tmul]
+    simp [Algebra.TensorProduct.includeLeftRingHom_apply, Algebra.TensorProduct.map_tmul]
 
 theorem jSpec_thickeningSnd (f : (V × V) →ₗ[ResidueField T'] V) :
     jSpec T' V C f ≫ thickeningSnd T' (V × V) C = thickeningSnd T' V C ≫ SquareZero.specMap (ResidueField T') f := by
@@ -380,9 +385,9 @@ theorem zeroSection_jSpec (f : (V × V) →ₗ[ResidueField T'] V) :
 theorem chartRingHom_jSpec_comp {Ak : Scheme.{u}} (Ue : Ak.Opens) (f : (V × V) →ₗ[ResidueField T'] V)
     (w : Spec (CommRingCat.of (thickening T' (V × V) C)) ⟶ (Ue : Scheme.{u})) :
     chartRingHom V C Ue (jSpec T' V C f ≫ w) = (jmap T' V C f).toRingHom.comp (chartRingHom (V × V) C Ue w) := by
-  simp only [chartRingHom, jSpec, Scheme.Hom.comp_appTop, Category.assoc]
+  simp only [chartRingHom, Scheme.Hom.comp_appTop, Category.assoc]
   rw [Scheme.ΓSpecIso_naturality]
-  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom]
+  simp only [CommRingCat.hom_comp]
   rfl
 
 end AlgebraicGeometry.SmallExtension.CoordsAlphaAux
@@ -532,7 +537,7 @@ theorem solution
     have em : m (algebraMap T' C t) = ⟨(algebraMap T' C t, algebraMap T' C t), htt⟩ :=
       Subtype.ext (by rw [hm_apply]; ext <;> simp [ψ.commutes])
     have em' : m' (algebraMap T' C t) = ⟨(algebraMap T' C t, algebraMap T' C t), htt⟩ :=
-      Subtype.ext (by rw [hm'_apply]; ext <;> simp [ψ'.commutes])
+      Subtype.ext (by rw [hm'_apply]; ext <;> simp)
     have hredt : toReduction T' C (algebraMap T' C t) = algebraMap (ResidueField T') (ResidueField T' ⊗[T'] C) (residue T' t) := by
       change (1 : ResidueField T') ⊗ₜ[T'] algebraMap T' C t = algebraMap (ResidueField T') (ResidueField T' ⊗[T'] C) (residue T' t)
       rw [Algebra.algebraMap_eq_smul_one (A := C) t, TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, mul_one,
@@ -622,7 +627,7 @@ theorem solution
         = tensorToDualHom _ _ (V × V) (TensorProduct.map LinearMap.id (TrivSqZeroExt.sndHom (ResidueField T') (V × V)) (c ⊗ₜ t)) (ξ ∘ₗ g)
       rw [AlgebraicGeometry.SmallExtension.CoordsAlphaAux.jmap, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, TensorProduct.map_tmul,
         TensorProduct.map_tmul]
-      simp only [LinearMap.id_coe, id_eq, tensorToDualHom_tmul, LinearMap.comp_apply]
+      simp only [id_eq, tensorToDualHom_tmul, LinearMap.comp_apply]
       change ξ (TrivSqZeroExt.map g t).snd • c = ξ (g t.snd) • c
       rw [TrivSqZeroExt.snd_map]
     | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]

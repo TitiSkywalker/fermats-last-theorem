@@ -1,10 +1,13 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_casimir_apply_eq_sum_deriv_archRealLift3_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_deriv_archRealLift3_mul_and_linear_and_bracket
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archRealLift3_mul_eq_mul_archRealLift3_conj
-import Theorems.Thm_LanglandsTunnell_CubicInduction_gl3_casimir_normalForm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_casimir_apply_eq_sum_deriv_archRealLift3_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_gl3_casimir_normalForm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_casimir_eq_smul_of_deriv_archRealLift3_mul_eq
 
 set_option autoImplicit false
@@ -133,23 +136,23 @@ theorem e_comm (i j k l : Fin 3) :
       Matrix (Fin 3) (Fin 3) ℝ) a b) = fun a b => (if j = k then (1 : ℝ) else 0) * ind l i a b + (if l = i then (-1 : ℝ) else 0) * ind j k a b := by
     funext a b
     by_cases hjk : j = k <;> by_cases hli : l = i
-    · subst hjk; subst hli; simp [Matrix.sub_apply]; ring
-    · subst hjk; have hil : ¬ i = l := fun h => hli h.symm; simp [Matrix.sub_apply, hil, hli]
-    · subst hli; have hkj : ¬ k = j := fun h => hjk h.symm; simp [Matrix.sub_apply, hkj, hjk]
+    · subst hjk; subst hli; simp; ring
+    · subst hjk; have hil : ¬ i = l := fun h => hli h.symm; simp [hil, hli]
+    · subst hli; have hkj : ¬ k = j := fun h => hjk h.symm; simp [hkj, hjk]
     · have hil : ¬ i = l := fun h => hli h.symm; have hkj : ¬ k = j := fun h => hjk h.symm
       simp [Matrix.sub_apply, hkj, hil, hjk, hli]
   rw [key, Lop_lin]
   by_cases hjk : j = k <;> by_cases hli : l = i
   · subst hjk; subst hli
-    simp only [if_true, Complex.ofReal_one, Complex.ofReal_neg, one_smul]
-    ext1 ψ; simp [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply, sub_eq_add_neg]
+    simp only [if_true, Complex.ofReal_one, Complex.ofReal_neg]
+    ext1 ψ; simp [LinearMap.add_apply, LinearMap.smul_apply, sub_eq_add_neg]
   · subst hjk
-    simp only [if_true, if_neg hli, Complex.ofReal_one, Complex.ofReal_zero, one_smul, zero_smul, add_zero]
-    ext1 ψ; simp [LinearMap.sub_apply]
+    simp only [if_true, if_neg hli, Complex.ofReal_one, Complex.ofReal_zero, one_smul, zero_smul]
+    ext1 ψ; simp
   · subst hli
-    simp only [if_true, if_neg hjk, Complex.ofReal_one, Complex.ofReal_zero, Complex.ofReal_neg, zero_smul, zero_add]
+    simp only [if_true, if_neg hjk, Complex.ofReal_one, Complex.ofReal_zero, Complex.ofReal_neg, zero_smul]
     ext1 ψ; simp [LinearMap.sub_apply, LinearMap.smul_apply]
-  · simp only [if_neg hjk, if_neg hli, Complex.ofReal_zero, zero_smul, add_zero]
+  · simp only [if_neg hjk, if_neg hli, Complex.ofReal_zero, zero_smul]
     ext1 ψ; simp [LinearMap.sub_apply]
 
 end LanglandsTunnell.CubicInduction.InfCharAsm
@@ -218,7 +221,7 @@ theorem solution
     rw [hsum, nf2]
     have hΦc : ((Φ : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) = φ := rfl
     simp only [LinearMap.add_apply, LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, he_diag, h10, h20, h21,
-      map_smul, map_zero, smul_zero, add_zero, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
+      map_smul, map_zero, smul_zero, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
       Submodule.coe_smul_of_tower, Submodule.coe_zero, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply,
       smul_eq_mul, nsmul_eq_mul, Module.End.natCast_apply, Module.End.ofNat_apply, hΦc, Pi.mul_apply,
       Pi.ofNat_apply, Pi.natCast_apply]
@@ -245,8 +248,7 @@ theorem solution
     rw [hsum, nf3]
     have hΦc : ((Φ : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) = φ := rfl
     simp only [LinearMap.add_apply, LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply, he_diag, h10, h20, h21,
-      map_smul, map_zero, smul_zero, add_zero, zero_add, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
-      Submodule.coe_smul_of_tower, Submodule.coe_zero, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply,
+      map_smul, map_zero, smul_zero, add_zero, zero_add, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul_of_tower, Submodule.coe_zero, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.zero_apply,
       smul_eq_mul, nsmul_eq_mul, Module.End.natCast_apply, Module.End.ofNat_apply, hΦc, Pi.mul_apply,
       Pi.ofNat_apply, Pi.natCast_apply]
     push_cast

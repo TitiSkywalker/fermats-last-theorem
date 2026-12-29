@@ -1,8 +1,14 @@
-import Mathlib.RingTheory.DedekindDomain.SInteger
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import P2M.Util
+module
+public import Mathlib.RingTheory.DedekindDomain.SInteger
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_finrank_sUnit_eq_univ
 
 set_option autoImplicit false
@@ -215,7 +221,7 @@ theorem finrank_eq_zero_of_finite (G : Type*) [AddCommGroup G] [Finite G] :
   apply finrank_eq_zero_of_rank_eq_zero
   rw [rank_eq_zero_iff]
   exact fun x => ⟨Nat.card G, Nat.cast_ne_zero.mpr Nat.card_pos.ne',
-    by simp [card_nsmul_eq_zero']⟩
+    by simp⟩
 
 variable (K : Type*) [Field K] [NumberField K]
 
@@ -257,7 +263,7 @@ theorem finrank_unit_le (T : Set (HeightOneSpectrum (RingOfIntegers K))) [Finite
 theorem isPrincipal_asIdeal_pow_classNumber (v : HeightOneSpectrum (RingOfIntegers K)) :
     (v.asIdeal ^ classNumber K : Ideal (RingOfIntegers K)).IsPrincipal := by
   have hv : v.asIdeal ∈ (Ideal (RingOfIntegers K))⁰ :=
-    mem_nonZeroDivisors_of_ne_zero (by simpa using v.ne_bot)
+    mem_nonZeroDivisors_of_ne_zero (v.ne_bot)
   have hpow : v.asIdeal ^ classNumber K ∈ (Ideal (RingOfIntegers K))⁰ := pow_mem hv _
   have h1 : ClassGroup.mk0 (⟨v.asIdeal ^ classNumber K, hpow⟩ : (Ideal (RingOfIntegers K))⁰)
       = 1 := by
@@ -279,7 +285,7 @@ theorem exists_sUnitCountHom_eq_classNumber_smul_single
   have hg0 : g ≠ 0 := by
     rintro rfl
     have hpow0 : (v : HeightOneSpectrum (RingOfIntegers K)).asIdeal ^ classNumber K ≠ 0 :=
-      pow_ne_zero _ (by simpa using (v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
+      pow_ne_zero _ ((v : HeightOneSpectrum (RingOfIntegers K)).ne_bot)
     rw [hg] at hpow0
     simp at hpow0
   have hK0 : algebraMap (RingOfIntegers K) K g ≠ 0 := by
@@ -329,9 +335,9 @@ theorem classNumber_smul_mem_range_sUnitCountHom
       = ∑ v : ↥T, y v • ((classNumber K : ℤ) • Pi.single v 1) := by
     funext w
     simp only [Pi.smul_apply, smul_eq_mul, Finset.sum_apply, Pi.single_apply, mul_ite,
-      mul_one, mul_zero]
+      mul_zero]
     rw [Finset.sum_ite_eq]
-    simp [Finset.mem_univ, mul_comm]
+    simp [mul_comm]
   rw [hsum]
   refine Submodule.sum_mem _ fun v _ => Submodule.smul_mem _ _ ?_
   obtain ⟨x, hx⟩ := exists_sUnitCountHom_eq_classNumber_smul_single K T v
@@ -357,7 +363,7 @@ theorem finrank_unit_eq (T : Set (HeightOneSpectrum (RingOfIntegers K))) [Finite
       ext w
       have hw : a w = b w ∨ (classNumber K : ℤ) = 0 := by
         have h' := congrFun h w
-        simp only [Pi.smul_apply, smul_eq_mul] at h'
+        simp only [Pi.smul_apply] at h'
         rcases mul_eq_mul_left_iff.mp h' with h'' | h''
         · exact Or.inl h''
         · exact Or.inr h''

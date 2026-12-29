@@ -1,23 +1,24 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.MeasureTheory.Group.ModularCharacter
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Data.NNReal.Defs
-import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Mathlib.MeasureTheory.Group.ModularCharacter
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar_finThree_rat
 
 set_option autoImplicit false
@@ -450,12 +451,12 @@ private def archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) : Matr
 private theorem mapMatrix_arch_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = g := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
+  simp [archMat3, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 private theorem mapMatrix_fin_archMat3 (g : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMat3 g) = 1 := by
   ext i j
-  simp [archMat3, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleFin_apply]
+  simp [archMat3, RingHom.mapMatrix_apply, AdelicLevel.adeleFin_apply]
 
 private theorem archMat3_one : archMat3 1 = 1 :=
   matrixAdele_ext (Fin 3) (𝓞 ℚ) ℚ (by rw [mapMatrix_arch_archMat3, map_one])
@@ -828,7 +829,7 @@ private theorem swapUnit₀₁_mul_coordinateUnit_mul_inv (x : Fˣ) :
   rw [Units.val_mul, Units.val_mul, swapUnit₀₁_val, coordinateUnit, coordinateUnit, diagonalUnit_val,
     diagonalUnit_val]
   fin_cases i <;> fin_cases j <;>
-    simp [swapMatrix₀₁, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal, Function.update_apply]
+    simp [swapMatrix₀₁, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal]
 
 private theorem swapUnit₀₂_mul_coordinateUnit_mul_inv (x : Fˣ) :
     swapUnit₀₂ * coordinateUnit 0 x * swapUnit₀₂⁻¹ = coordinateUnit 2 x := by
@@ -838,7 +839,7 @@ private theorem swapUnit₀₂_mul_coordinateUnit_mul_inv (x : Fˣ) :
   rw [Units.val_mul, Units.val_mul, swapUnit₀₂_val, coordinateUnit, coordinateUnit, diagonalUnit_val,
     diagonalUnit_val]
   fin_cases i <;> fin_cases j <;>
-    simp [swapMatrix₀₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal, Function.update_apply]
+    simp [swapMatrix₀₂, Matrix.mul_apply, Fin.sum_univ_three, Matrix.vecMul_diagonal]
 
 variable {N : Type*} [CommMonoid N]
 
@@ -899,7 +900,7 @@ private theorem coordinateUnit_mul_transvectionUnit_mul_inv (i j : Fin 3) (hij :
   intro a a'
   rw [Units.val_mul, Units.val_mul, diagonalUnit_val, diagonalUnit_val, transvectionUnit_val,
     transvectionUnit_val, mul_diagonal, diagonal_mul]
-  simp only [transvection, Matrix.add_apply, Matrix.one_apply, Matrix.single, of_apply, Function.update_apply]
+  simp only [transvection, Matrix.add_apply, Matrix.single, of_apply, Function.update_apply]
   by_cases ha : a = i
   · subst ha
     by_cases ha' : a' = a

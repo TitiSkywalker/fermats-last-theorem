@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FiniteFlat_ClosureHopf
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_FiniteFlat_ClosureHopf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection
 
 noncomputable section
@@ -170,7 +176,7 @@ lemma image_orbitFinset {ι : Type} (b : Module.Basis ι k W) (σ : K ≃ₐ[k] 
     (finite_orbit b x).toFinset.image (gactA σ) = (finite_orbit b x).toFinset := by
   classical
   ext y
-  simp only [Finset.mem_image, Set.Finite.mem_toFinset, Set.mem_range]
+  simp only [Finset.mem_image, Set.Finite.mem_toFinset]
   constructor
   · rintro ⟨z, ⟨τ, rfl⟩, rfl⟩
     exact ⟨σ * τ, (gactA_comp σ τ x).symm⟩
@@ -1383,7 +1389,7 @@ theorem ptEquivW_convMul (φ ψ : WithConv (G →ₐ[R] K)) :
           Ξ (q • x) = q • Ξ x := by
         intro Ξ x
         have h := map_smul (Ξ.toLinearMap.restrictScalars k) q x
-        simp only [LinearMap.coe_restrictScalars, AlgHom.toLinearMap_apply] at h
+        simp only [LinearMap.coe_restrictScalars] at h
         exact h
       rw [hq, hsm, hsm, hcore g]
   | add v₁ v₂ h₁ h₂ =>

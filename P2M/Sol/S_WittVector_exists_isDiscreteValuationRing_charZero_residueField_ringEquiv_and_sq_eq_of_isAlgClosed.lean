@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WittVector_exists_isDiscreteValuationRing_charZero_residueField_ringEquiv_and_sq_eq_of_isAlgClosed
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ theorem isAdicComplete_pi (ι : Type*) [Fintype ι] [DecidableEq ι] [h : IsAdic
   have key : ∀ x, e (AdicCompletion.of I (ι → R) x) = F x := by
     intro x
     funext j
-    simp [e, F, AdicCompletion.piEquivOfFintype_apply, AdicCompletion.pi, LinearMap.pi_apply,
+    simp [e, F, AdicCompletion.pi, LinearMap.pi_apply,
       AdicCompletion.map_of]
   have key' : (AdicCompletion.of I (ι → R) : (ι → R) → _) = e.symm ∘ F := by
     funext x
@@ -102,7 +108,7 @@ noncomputable def residueEquiv : IsLocalRing.ResidueField 𝕎 ≃+* k :=
 
 theorem residueEquiv_residue (w : 𝕎) :
     residueEquiv p k (IsLocalRing.residue 𝕎 w) = WittVector.constantCoeff w := by
-  simp only [residueEquiv, IsLocalRing.residue_def]
+  simp only [IsLocalRing.residue_def]
   rfl
 
 end Witt
@@ -121,10 +127,10 @@ theorem poly_natDegree : (poly p k).natDegree = 2 := by
   rw [poly, natDegree_X_pow_sub_C]
 
 theorem poly_coeff_zero : (poly p k).coeff 0 = -(p : 𝕎) := by
-  simp [poly, coeff_sub, coeff_X_pow]
+  simp [poly, coeff_sub]
 
 theorem poly_coeff_one : (poly p k).coeff 1 = 0 := by
-  simp [poly, coeff_sub, coeff_X_pow]
+  simp [poly, coeff_X_pow]
 
 theorem poly_isEisensteinAt : (poly p k).IsEisensteinAt (Ideal.span {(p : 𝕎)}) where
   leading := by

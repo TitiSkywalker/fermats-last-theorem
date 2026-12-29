@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CongruenceSubgroup_natCard_doubleCoset_gamma1_map_T_of_prime
 
 set_option autoImplicit false
@@ -10,7 +16,7 @@ namespace CuspKit
 
 theorem map_apply (N : ℕ) (γ : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N)) γ) i j = ((γ i j : ℤ) : ZMod N) := by
-  simp [Matrix.SpecialLinearGroup.map_apply_coe]
+  simp
 
 theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
     g ∈ (CongruenceSubgroup.Gamma1 N).map (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) ↔
@@ -45,7 +51,7 @@ theorem mem_map_zpowers_T_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
       exact ⟨_, rfl⟩
     · ext i j
       rw [map_apply]
-      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
+      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11]
 
 section Unipotent
 
@@ -53,19 +59,19 @@ variable {R : Type*} [CommRing R]
 
 theorem mul_apply_10_of_left (a M : SL(2, R)) (ha : a 1 0 = 0) (ha1 : a 1 1 = 1) : (a * M) 1 0 = M 1 0 := by
   show ((a : Matrix (Fin 2) (Fin 2) R) * M) 1 0 = M 1 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha, ha1]
+  simp [Matrix.mul_apply, ha, ha1]
 
 theorem mul_apply_11_of_left (a M : SL(2, R)) (ha : a 1 0 = 0) (ha1 : a 1 1 = 1) : (a * M) 1 1 = M 1 1 := by
   show ((a : Matrix (Fin 2) (Fin 2) R) * M) 1 1 = M 1 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha, ha1]
+  simp [Matrix.mul_apply, ha, ha1]
 
 theorem mul_apply_00_of_left (a M : SL(2, R)) (ha0 : a 0 0 = 1) : (a * M) 0 0 = M 0 0 + a 0 1 * M 1 0 := by
   show ((a : Matrix (Fin 2) (Fin 2) R) * M) 0 0 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha0]
+  simp [Matrix.mul_apply, ha0]
 
 theorem mul_apply_01_of_left (a M : SL(2, R)) (ha0 : a 0 0 = 1) : (a * M) 0 1 = M 0 1 + a 0 1 * M 1 1 := by
   show ((a : Matrix (Fin 2) (Fin 2) R) * M) 0 1 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha0]
+  simp [Matrix.mul_apply, ha0]
 
 theorem mul_apply_10_of_right (M b : SL(2, R)) (hb0 : b 0 0 = 1) (hb : b 1 0 = 0) : (M * b) 1 0 = M 1 0 := by
   show ((M : Matrix (Fin 2) (Fin 2) R) * b) 1 0 = M 1 0
@@ -73,7 +79,7 @@ theorem mul_apply_10_of_right (M b : SL(2, R)) (hb0 : b 0 0 = 1) (hb : b 1 0 = 0
 
 theorem mul_apply_00_of_right (M b : SL(2, R)) (hb0 : b 0 0 = 1) (hb : b 1 0 = 0) : (M * b) 0 0 = M 0 0 := by
   show ((M : Matrix (Fin 2) (Fin 2) R) * b) 0 0 = M 0 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hb0, hb]
+  simp [Matrix.mul_apply, hb0, hb]
 
 theorem mul_apply_11_of_right (M b : SL(2, R)) (hb1 : b 1 1 = 1) : (M * b) 1 1 = M 1 0 * b 0 1 + M 1 1 := by
   show ((M : Matrix (Fin 2) (Fin 2) R) * b) 1 1 = _

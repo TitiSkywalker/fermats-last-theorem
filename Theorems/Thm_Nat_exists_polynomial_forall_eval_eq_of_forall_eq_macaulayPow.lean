@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Nat_MacaulayPow
-import P2M.Util
-import P2M.Sol.S_Nat_exists_polynomial_forall_eval_eq_of_forall_eq_macaulayPow
+module
+public import Mathlib
+public import Definitions.Def_Nat_MacaulayPow
+public import P2M.Util
+public import P2M.Sol.S_Nat_exists_polynomial_forall_eval_eq_of_forall_eq_macaulayPow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

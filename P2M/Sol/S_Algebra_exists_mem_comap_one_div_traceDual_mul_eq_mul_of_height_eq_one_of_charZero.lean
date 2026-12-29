@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_ramificationIdx_pow_not_dvd_differentIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_mem_comap_one_div_traceDual_mul_eq_mul_of_height_eq_one_of_charZero
 
 set_option autoImplicit false
@@ -75,7 +80,7 @@ theorem exists_mem_comap_one_div_traceDual_of_forall_exists_mul_mem
   have hspan : (1 : Submodule B L).restrictScalars A = Submodule.span A (Set.range bL) := by
     rw [Module.Basis.localizationLocalization_span]
     ext x
-    simp only [Submodule.restrictScalars_mem, Submodule.mem_one, LinearMap.mem_range]
+    simp only [Submodule.restrictScalars_mem, Submodule.mem_one]
     rfl
   have hC : C.restrictScalars A = Submodule.span A (Set.range bL.traceDual) :=
     Submodule.traceDual_span_of_basis A (1 : Submodule B L) bL hspan
@@ -110,7 +115,7 @@ theorem exists_mem_comap_one_div_traceDual_of_forall_exists_mul_mem
     obtain ⟨r, hr⟩ : m i ∣ ∏ j, m j := Finset.dvd_prod_of_mem m (Finset.mem_univ i)
     refine Submodule.mem_one.mpr ⟨algebraMap A B (m₀ * r) * bi, ?_⟩
     show algebraMap B L (algebraMap A B (m₀ * r) * bi) = algebraMap B L (algebraMap A B (∏ j, m j) * s) * (bL.traceDual i)
-    simp only [map_mul, hbi, hs, ← IsScalarTower.algebraMap_apply A B L, hr, mul_one]
+    simp only [map_mul, hbi, hs, ← IsScalarTower.algebraMap_apply A B L, hr]
     ring
   · rw [map_mul, hs, ← IsScalarTower.algebraMap_apply A B L, map_mul, map_prod]
     simp only [mul_one]

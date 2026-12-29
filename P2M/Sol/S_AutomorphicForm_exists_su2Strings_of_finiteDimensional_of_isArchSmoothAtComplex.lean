@@ -1,19 +1,17 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
-import Theorems.Thm_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
-import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
-import Theorems.Thm_Module_End_exists_primitive_strings_basis_of_sl2_of_iSup_eigenspace_eq_top
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.NoncommRing
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplexAPI
+public import Theorems.Thm_AutomorphicForm_su2Derivs_stable_and_hasDerivAt_and_exists_sum_hasCircleWeightAt_of_finiteDimensional
+public import Theorems.Thm_AutomorphicForm_archDerivAtComplex_commutator_of_isArchSmoothAtComplex
+public import Theorems.Thm_Module_End_exists_primitive_strings_basis_of_sl2_of_iSup_eigenspace_eq_top
+public import Mathlib.Tactic.Module
+public import Mathlib.Tactic.NoncommRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_su2Strings_of_finiteDimensional_of_isArchSmoothAtComplex
 
 set_option autoImplicit false
@@ -131,7 +129,7 @@ theorem hasDerivAt_flow {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothA
   have h0 : HasDerivAt (fun s : ℝ => φ ((g * archFlowAtComplex hw d t) * archFlowAtComplex hw d s))
       (archDerivAtComplex hw d φ (g * archFlowAtComplex hw d t)) 0 :=
     (hφ.differentiableAt_flow d (g * archFlowAtComplex hw d t)).hasDerivAt
-  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := by simpa using (hasDerivAt_id t).sub_const t
+  have hsub : HasDerivAt (fun s : ℝ => s - t) 1 t := (hasDerivAt_id t).sub_const t
   have h0' : HasDerivAt (fun s : ℝ => φ ((g * archFlowAtComplex hw d t) * archFlowAtComplex hw d s))
       (archDerivAtComplex hw d φ (g * archFlowAtComplex hw d t)) ((fun s : ℝ => s - t) t) := by
     simp only [sub_self]; exact h0
@@ -324,7 +322,7 @@ theorem main (F : Type) [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.
   have hhe : hH ∘ₗ eE - eE ∘ₗ hH = (2 : ℂ) • eE := by
     have key : hH * eE = (2 : ℂ) • eE + eE * hH := by
       rw [hHdef, eEdef]
-      simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_add, smul_smul, R01, R02]
+      simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_smul, R01, R02]
       match_scalars <;> norm_num [Complex.ext_iff]
     apply LinearMap.ext; intro v; apply Subtype.ext
     have kv := congrArg (fun T : Module.End ℂ Y => ((T v : Y) : AdelicGL2 (𝓞 F) F → ℂ)) key
@@ -335,7 +333,7 @@ theorem main (F : Type) [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.
   have hhf : hH ∘ₗ fF - fF ∘ₗ hH = -((2 : ℂ) • fF) := by
     have key : hH * fF = (-2 : ℂ) • fF + fF * hH := by
       rw [hHdef, fFdef]
-      simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_add, smul_smul, R01, R02]
+      simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_smul, R01, R02]
       match_scalars <;> norm_num [Complex.ext_iff]
     apply LinearMap.ext; intro v; apply Subtype.ext
     have kv := congrArg (fun T : Module.End ℂ Y => ((T v : Y) : AdelicGL2 (𝓞 F) F → ℂ)) key
@@ -347,7 +345,7 @@ theorem main (F : Type) [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.
   have hef : eE ∘ₗ fF - fF ∘ₗ eE = hH := by
     have key : eE * fF = hH + fF * eE := by
       rw [hHdef, eEdef, fFdef]
-      simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_add, smul_smul, R12]
+      simp only [smul_mul_assoc, mul_smul_comm, mul_add, add_mul, smul_smul, R12]
       match_scalars <;> norm_num [Complex.ext_iff]
     apply LinearMap.ext; intro v; apply Subtype.ext
     have kv := congrArg (fun T : Module.End ℂ Y => ((T v : Y) : AdelicGL2 (𝓞 F) F → ℂ)) key
@@ -382,11 +380,11 @@ theorem main (F : Type) [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.
 
   have er1 : r1 + eE = fF := by
     rw [eEdef, fFdef]
-    simp only [smul_add, smul_smul]
+    simp only [smul_add]
     match_scalars <;> norm_num [Complex.ext_iff]
   have er2 : r2 = Complex.I • (fF + eE) := by
     rw [eEdef, fFdef]
-    simp only [smul_add, smul_smul]
+    simp only [smul_add]
     match_scalars <;> norm_num [Complex.ext_iff]
   have er0 : ∀ v : Y, r0 v = Complex.I • hH v := by
     intro v
@@ -445,11 +443,11 @@ theorem main (F : Type) [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.
     exact h
   · intro s p
     have h := congrArg (Subtype.val : Y → (AdelicGL2 (𝓞 F) F → ℂ)) (hY1 s p)
-    simp only [Submodule.coe_smul, Submodule.coe_sub] at h
+    simp only [Submodule.coe_sub] at h
     exact h
   · intro s p
     have h := congrArg (Subtype.val : Y → (AdelicGL2 (𝓞 F) F → ℂ)) (hY2 s p)
-    simp only [Submodule.coe_smul, Submodule.coe_add] at h
+    simp only [Submodule.coe_smul] at h
     exact h
   · intro s p hp
     refine hasCircleWeightAt_of_eigen hw hYs ((fF ^ p) (t s)).2 ?_

@@ -1,18 +1,23 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_NormClass
-import Definitions.Def_NumberField_CompletedRayL
-import Definitions.Def_NumberField_RayCharacterData
-import Definitions.Def_FrobeniusDensity_PrimeSums
-import Definitions.Def_NumberField_PrimeNormSums
-import Definitions.Def_NumberField_NormResidueCharacter
-import Theorems.Thm_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
-import Theorems.Thm_NumberField_exists_differentiable_eq_rayClassLSeries_of_ne_one
-import Theorems.Thm_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
-import Theorems.Thm_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
-import Theorems.Thm_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
-import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
-import Theorems.Thm_FrobeniusDensity_tailSum_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_NormClass
+public import Definitions.Def_NumberField_CompletedRayL
+public import Definitions.Def_NumberField_RayCharacterData
+public import Definitions.Def_FrobeniusDensity_PrimeSums
+public import Definitions.Def_NumberField_PrimeNormSums
+public import Definitions.Def_NumberField_NormResidueCharacter
+public import Theorems.Thm_NumberField_exists_continuousOn_exp_eq_rayClassLSeries
+public import Theorems.Thm_NumberField_exists_differentiable_eq_rayClassLSeries_of_ne_one
+public import Theorems.Thm_NumberField_ncard_primesOver_eq_finrank_of_isCyclotomicExtension_of_absNorm_modEq_one
+public import Theorems.Thm_NumberField_InfinitePlace_sign_norm_eq_prod_sign_embedding_of_isReal
+public import Theorems.Thm_Complex_exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto
+public import Theorems.Thm_FrobeniusDensity_primeSum_toReal_add_log_isBigO
+public import Theorems.Thm_FrobeniusDensity_tailSum_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_exists_forall_le_tsum_absNorm_rpow_neg_of_isCyclotomicExtension
 
 set_option autoImplicit false
@@ -99,7 +104,7 @@ theorem exists_logpole (F : Type) [Field F] [NumberField F] :
   obtain ⟨u, hu, hsub⟩ := hc
   refine ⟨c, u - 1, by linarith [Set.mem_Ioi.mp hu], fun s hs hsu => ?_⟩
   have hmem := hsub ⟨hs, by linarith⟩
-  simp only [Set.mem_setOf_eq, Real.norm_eq_abs, norm_one, mul_one] at hmem
+  simp only [Set.mem_setOf_eq, norm_one, mul_one] at hmem
   rwa [primeSum_toReal] at hmem
 
 end PrimeSums
@@ -602,7 +607,7 @@ theorem main {ζ : L} (hζ : IsPrimitiveRoot ζ m) (τ : L ≃ₐ[K] L) (C : ℝ
       have h1 := hlip ψ₀ hψ₀ (3/2) (by norm_num) (by norm_num)
       rw [h0, sub_zero] at h1
       have h2 := hLpos ψ₀ hψ₀ (3/2) (by norm_num)
-      nlinarith
+      linarith
 
     set mψ : DirichletCharacter ℂ m → ℝ := fun ψ => ‖g₁ ψ‖ + C₁ ψ + |C₀ ψ| + |Real.log (C₁ ψ₀)| with hmψ
     have hbad : ∀ ψ ∈ B, ∀ s : ℝ, 1 < s → s ≤ 2 → (Pc K m ψ s).re ≤ Real.log (s - 1) + mψ ψ := by
@@ -670,8 +675,8 @@ theorem main {ζ : L} (hζ : IsPrimitiveRoot ζ m) (τ : L ≃ₐ[K] L) (C : ℝ
       mul_le_mul_of_nonneg_left h3 hApos.le
     have h6 : φ * T K m 1 s ≤ A.card * CK + Mall := by
       rw [← hAdef, ← hφdef] at h1
-      nlinarith
-    nlinarith
+      linarith
+    linarith
 
   set δψ : DirichletCharacter ℂ m → ℝ :=
     fun ψ => if ψ ∈ A then 1 else min 1 (‖g₁ ψ‖ / (2 * (C₁ ψ + 1))) with hδψ
@@ -703,7 +708,7 @@ theorem main {ζ : L} (hζ : IsPrimitiveRoot ζ m) (τ : L ≃ₐ[K] L) (C : ℝ
     have h1 := hlip ψ hψ s hs hs2
     have hne : C₁ ψ + 1 ≠ 0 := by linarith [hC₁ ψ hψ]
     have h2 : C₁ ψ * (s - 1) ≤ ‖g₁ ψ‖ / 2 := by
-      calc C₁ ψ * (s - 1) ≤ (C₁ ψ + 1) * (s - 1) := by nlinarith
+      calc C₁ ψ * (s - 1) ≤ (C₁ ψ + 1) * (s - 1) := by linarith
         _ ≤ (C₁ ψ + 1) * (‖g₁ ψ‖ / (2 * (C₁ ψ + 1))) :=
             mul_le_mul_of_nonneg_left hδ (by linarith [hC₁ ψ hψ])
         _ = ‖g₁ ψ‖ / 2 := by field_simp
@@ -742,7 +747,7 @@ theorem main {ζ : L} (hζ : IsPrimitiveRoot ζ m) (τ : L ≃ₐ[K] L) (C : ℝ
     have h5 : (A.card : ℝ) * (-Real.log (s - 1) - CK - nbad K m) ≤ A.card * P0 K m s :=
       mul_le_mul_of_nonneg_left h3 hApos.le
     rw [← hAdef, ← hφdef] at h1
-    nlinarith
+    linarith
   have hU : (nu K m).range = U0 K m hζ := by
     apply Subgroup.eq_of_le_of_card_ge (range_nu_le_U0 K m hζ)
     rw [card_U0]
@@ -775,7 +780,7 @@ theorem main {ζ : L} (hζ : IsPrimitiveRoot ζ m) (τ : L ≃ₐ[K] L) (C : ℝ
         rw [dist_eq_norm]
         have hne : C₁ ψ + 1 ≠ 0 := by linarith [hC₁ ψ hψ]
         calc ‖Lr (K := K) ψ s - g₁ ψ‖ ≤ C₁ ψ * (s - 1) := hlip ψ hψ s hs hs2
-          _ ≤ (C₁ ψ + 1) * (s - 1) := by nlinarith
+          _ ≤ (C₁ ψ + 1) * (s - 1) := by linarith
           _ < (C₁ ψ + 1) * (ε / (C₁ ψ + 1)) := mul_lt_mul_of_pos_left hsd' (by linarith [hC₁ ψ hψ])
           _ = ε := by field_simp
       obtain ⟨Cb, δb, hδb, hb⟩ := Complex.exists_norm_le_of_continuousOn_of_exp_eq_of_tendsto

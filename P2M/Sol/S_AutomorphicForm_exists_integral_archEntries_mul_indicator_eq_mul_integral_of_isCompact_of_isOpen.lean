@@ -1,14 +1,19 @@
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_NumberField_AdelicLevel
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Analysis.Normed.Ring.Units
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import Definitions.Def_NumberField_AdelicBox
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.Analysis.Normed.Ring.Units
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_integral_archEntries_mul_indicator_eq_mul_integral_of_isCompact_of_isOpen
 
 set_option autoImplicit false
@@ -51,11 +56,11 @@ private theorem pairMat_mul (g g' : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)
     (h h' : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
     pairMat K (g * g') (h * h') = pairMat K g h * pairMat K g' h' := by
   ext i j : 2
-  refine Prod.ext ?_ ?_ <;> simp only [pairMat, Matrix.of_apply, Matrix.mul_apply, Fin.sum_univ_two] <;> rfl
+  refine Prod.ext ?_ ?_ <;> simp only [pairMat, Matrix.of_apply, Fin.sum_univ_two] <;> rfl
 
 private theorem pairMat_one : pairMat K 1 1 = (1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) := by
   ext i j : 2
-  by_cases hij : i = j <;> simp only [pairMat, Matrix.of_apply, Matrix.one_apply, hij, if_true, if_false] <;> rfl
+  by_cases hij : i = j <;> simp only [pairMat, Matrix.of_apply, Matrix.one_apply, hij, if_false] <;> rfl
 
 private noncomputable def pair (g : GL (Fin 2) (InfiniteAdeleRing K)) (h : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
     GL (Fin 2) (AdeleRing (𝓞 K) K) where
@@ -278,7 +283,7 @@ private theorem det_mulLeftLin (A : Matrix (Fin 2) (Fin 2) (mixedEmbedding.mixed
       (LinearMap.pi fun j : Fin 2 => (Matrix.toLin' A).comp (LinearMap.proj j)) ∘ₗ
         ((swapIdx K).symm.symm : EntrySpace K →ₗ[mixedEmbedding.mixedSpace K] EntrySpace K) := by
     refine LinearMap.ext fun E => funext fun i => funext fun j => ?_
-    simp [mulLeftLin_apply, swapIdx, Matrix.mulVec, dotProduct]
+    simp [mulLeftLin_apply, swapIdx, Matrix.mulVec]
   rw [e, LinearMap.det_conj, LinearMap.det_pi, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
     LinearMap.det_toLin']
 
@@ -605,7 +610,7 @@ theorem solution
     rw [ν, integral_map measurable_glArch.aemeasurable hfm, ← integral_indicator (isOpen_levelSet hU'o).measurableSet]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
     by_cases hx : AdelicLevel.glFin (𝓞 K) K x ∈ U'
-    · simp [Set.indicator, levelSet, hx]
+    · simp [levelSet, hx]
     · simp [Set.indicator, levelSet, hx]
   rw [step1, hν, integral_smul_measure, integral_lam K Φ hΦ hsupp]
   simp only [ENNReal.coe_toReal, NNReal.coe_inv, Complex.real_smul, coe_wtN]

@@ -1,20 +1,23 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_RigKerDualNumber
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
-import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
-import Definitions.Def_SheafOfModules_Monoidal
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_pullbackMap_of_comp_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_basicOpen_refinement_basis_pushforward
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_isFrameOn_and_map_eq_oneAddEpsMul_smul_of_nonempty_pullback_iso_unit
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_forall_basis_pushforward_dualNumberThickening_of_forall_basis
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_isFrameOn_normModule_and_map_eq_oneAddEpsMul_trace_smul
-import Theorems.Thm_AlgebraicGeometry_trace_eq_zero_of_finrank_eq_char_of_forall_isClosed_eq
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_iso_tensorUnit_of_map_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Definitions.Def_AlgebraicGeometry_RigKerDualNumber
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCoverH1BaseChange
+public import Definitions.Def_AlgebraicGeometry_PicDualNumberDeformationClassSpec
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_finrank_pullbackMap_of_comp_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_basicOpen_refinement_basis_pushforward
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_isFrameOn_and_map_eq_oneAddEpsMul_smul_of_nonempty_pullback_iso_unit
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_forall_basis_pushforward_dualNumberThickening_of_forall_basis
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_isFrameOn_normModule_and_map_eq_oneAddEpsMul_trace_smul
+public import Theorems.Thm_AlgebraicGeometry_trace_eq_zero_of_finrank_eq_char_of_forall_isClosed_eq
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_iso_tensorUnit_of_map_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_RelPicard_nonempty_normModule_curveChange_dualNumber_iso_unit_of_finrank_eq_char_of_forall_isClosed_eq
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_hom_app_coe AlgebraicGeometry.RelPicard.BaseChange.relSubPicPresheafRestrictIso_inv_app_coe AlgebraicGeometry.RelPicard.BaseChange.restrict_P AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_snd AlgebraicGeometry.SmoothProperCurve.sectionBaseChange_coe_fst PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
@@ -221,16 +224,16 @@ theorem isPullback_thickening [IsAffineHom f] (𝒱 : C.TwoAffineOpenCover) :
   ·
     have h1 : (dualNumberThickening A (preimageCover f 𝒱) c').hom ≫ pullback.fst c' (specMap κ A) =
         pullback.fst c' (specMap κ (DualNumber A)) := by
-      dsimp only [dualNumberThickening, HomOver.stage]
+      dsimp only [dualNumberThickening]
       exact (pullback.lift_fst _ _ _).trans (Category.comp_id _)
     have h2 : (dualNumberThickening A 𝒱 c).hom ≫ pullback.fst c (specMap κ A) =
         pullback.fst c (specMap κ (DualNumber A)) := by
-      dsimp only [dualNumberThickening, HomOver.stage]
+      dsimp only [dualNumberThickening]
       exact (pullback.lift_fst _ _ _).trans (Category.comp_id _)
     rw [h1, h2]
     exact outer
   ·
-    dsimp only [dualNumberThickening, HomOver.stage, homOver]
+    dsimp only [dualNumberThickening, homOver]
     exact curveChange_baseChangeSnd f hf _
 
 theorem free_finite_trace_of_basis {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens) (V : X.Opens) (hV : V = g ⁻¹ᵁ U)
@@ -336,8 +339,7 @@ theorem solution
   obtain ⟨Ω₀, Ω₁, hΩ₀, hΩ₁, hΩ⟩ := key
 
   have htrg : Algebra.trace ((𝒱'.pullback c κ).cover (pullback.snd c (specMap κ κ))).A01
-      ((𝒲'.pullback c' κ).cover (pullback.snd c' (specMap κ κ))).A01 g = 0 := by
-    exact LinearMap.congr_fun htr g
+      ((𝒲'.pullback c' κ).cover (pullback.snd c' (specMap κ κ))).A01 g = 0 := LinearMap.congr_fun htr g
 
   have hone : oneAddEpsMul κ 𝒱' c
       (Algebra.trace ((𝒱'.pullback c κ).cover (pullback.snd c (specMap κ κ))).A01

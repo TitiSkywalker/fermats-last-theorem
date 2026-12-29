@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
-import Theorems.Thm_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_AutomorphicForm_moduleFinite_and_continuousSMul_real_tensor_infiniteAdeleRing_and_continuous_algebraNorm_det
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_distribHaarChar_eq_prod_norm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_prod_norm_archIdent_pow_mult_eq_abs_algebraNorm_real
 
 set_option autoImplicit false
@@ -102,11 +107,11 @@ theorem distribHaarChar_units_map_eq {E F : Type*} [CommRing E] [CommRing F]
   have key : ν (u' • (e '' (K₀ : Set E))) = (distribHaarChar E u) * ν (e '' (K₀ : Set E)) := by
     have hset : u' • (e '' (K₀ : Set E)) = e '' ((u : Eˣ) • (K₀ : Set E)) := by
       ext y
-      simp only [Set.mem_smul_set, Set.mem_image, hu', Units.smul_def, Units.coe_map,
+      simp only [Set.mem_smul_set, hu', Units.smul_def, Units.coe_map,
         RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
       constructor
       · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-        exact ⟨(u : E) * x, ⟨x, hx, rfl⟩, by simp [smul_eq_mul]⟩
+        exact ⟨(u : E) * x, ⟨x, hx, rfl⟩, by simp⟩
       · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
         exact ⟨e x, ⟨x, hx, rfl⟩, by simp [smul_eq_mul]⟩
     rw [hset, hν_apply, hν_apply, distribHaarChar_mul]

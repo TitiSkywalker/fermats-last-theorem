@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
-import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField
+public import Theorems.Thm_ValuationSubring_residueField_charP_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_monoidHom_decompositionSubgroup_zmod_two_eq_one_of_mem_inertiaSubgroupIn_ne_one_of_isFrobeniusAt
 
 set_option autoImplicit false
@@ -157,7 +162,7 @@ theorem solution
       MonoidHom.mem_ker.mp hτ'
     have hfixω : τ' • ω = ω := by
       have h := congrArg (fun e : RingAut (ResidueField ↥A) => e ω) hk
-      simpa [MulSemiringAction.toRingAut_apply] using h
+      simpa using h
     rw [hχ, if_pos hfixω]
   ·
     intro φ hφ

@@ -1,22 +1,26 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
-import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
-import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archDatumR_W_diagOne_neg_eq_of_weightZero
-import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_continuousOn_and_exists_ne_zero_W_diagOne_of_weightZero
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_laws_and_torus_ode_of_archWeightChar_of_isCasimirEigen
+public import Theorems.Thm_LanglandsTunnell_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightZero
+public import Theorems.Thm_LanglandsTunnell_add_pow_mul_apply_neg_eq_mul_mulConvGaussian_of_mellin_eq_archFactor
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archDatumR_W_diagOne_neg_eq_of_weightZero
+public import Theorems.Thm_LanglandsTunnell_Converse_ArchDatumR_continuousOn_and_exists_ne_zero_W_diagOne_of_weightZero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_archDatumR_W_diagOne_eq_mul_mulConvGaussian_of_weightZero
 
 set_option autoImplicit false
@@ -154,7 +158,7 @@ theorem solution
     have hmat : ArchR.diagOne t = Real.sqrt t • !![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] := by
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [ArchR.diagOne, Matrix.smul_apply, Real.mul_self_sqrt ht.le, hs.ne']
+        simp [ArchR.diagOne, Real.mul_self_sqrt ht.le, hs.ne']
     have hdet : (!![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 := by
       rw [Matrix.det_fin_two_of]; simp [hs.ne']
     have hf₀t : f₀ t = D.W !![1 * Real.sqrt t, 0; 0, (Real.sqrt t)⁻¹] := by
@@ -197,7 +201,7 @@ theorem solution
         (-(1 / (4 * (Real.pi : ℂ))) * ((-1 : ℂ) ^ c₁.val *
           (2 * ((-z.re : ℝ) : ℂ) * deriv f₀ (-z.re) + 4 * (Real.pi : ℂ) * ((-z.re : ℝ) : ℂ) * f₀ (-z.re)))) with hW₂
   have hW0p : ∀ t : ℝ, 0 < t → W₀ t = ((Real.sqrt t : ℝ) : ℂ) ^ (u₁ + u₂ + 1) * f₀ t := by
-    intro t ht; simp only [hW₀, Complex.ofReal_re]; exact hWf t ht
+    intro t ht; simp only [hW₀]; exact hWf t ht
   have hW0m : ∀ t : ℝ, 0 < t →
       W₀ (-t) = ((Real.sqrt t : ℝ) : ℂ) ^ (u₁ + u₂ + 1) * ((-1 : ℂ) ^ c₁.val * f₀ t) := by
     intro t ht

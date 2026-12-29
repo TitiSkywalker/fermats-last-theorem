@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_lintegral_mul_comp_eq_tsum_zpow_mul_setLIntegral_of_measure_image_eq_mul
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem solution
 
   have hAsucc : ∀ n, A (n + 1) = T.symm ⁻¹' (A n) := by
     intro n; ext q
-    simp only [hA_def, Set.mem_setOf_eq, Set.mem_preimage]
+    simp only [hA_def, Set.mem_setOf_eq]
     have := hmT (T.symm q)
     rw [MeasurableEquiv.apply_symm_apply] at this
     rw [this]; exact add_left_inj 1
@@ -80,5 +86,5 @@ theorem solution
   rw [hsplit, ← ENNReal.tsum_mul_right]
   refine tsum_congr fun n => ?_
   rw [hI n]
-  simp only [hI_def, hA_def]
+  simp only [hI_def]
   ring

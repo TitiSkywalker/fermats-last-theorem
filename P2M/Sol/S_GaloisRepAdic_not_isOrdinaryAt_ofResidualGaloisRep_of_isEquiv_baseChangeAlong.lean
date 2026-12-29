@@ -1,9 +1,13 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Definitions.Def_GaloisRep_ResidualEquiv
-import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_ValuationSubring_exists_isFrobeniusAt_rat
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_not_isOrdinaryAt_ofResidualGaloisRep_of_isEquiv_baseChangeAlong
 
 open scoped TensorProduct

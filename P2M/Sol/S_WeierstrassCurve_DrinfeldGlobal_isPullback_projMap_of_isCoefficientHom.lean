@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
-import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Y_univ
+public import Theorems.Thm_WeierstrassProjModel_kw_bc_awayIsPushout_Z_univ
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_DrinfeldGlobal_isPullback_projMap_of_isCoefficientHom
 
 set_option autoImplicit false
@@ -331,6 +336,6 @@ theorem solution
   obtain rfl : φ = WeierstrassProjModel.ProjBaseChange.gradedRingHom W T' :=
     WeierstrassProjModel.ProjBaseChange.eq_gradedRingHom_of_isCoefficientHom W T' φ hcoef
   exact WeierstrassProjModel.ProjBaseChange.isPullback W T' (fun i ↦ by
-    fin_cases i <;> simp only [Fin.isValue]
+    fin_cases i <;> simp only
     · exact WeierstrassProjModel.kw_bc_awayIsPushout_Y_univ W T'
     · exact WeierstrassProjModel.kw_bc_awayIsPushout_Z_univ W T')

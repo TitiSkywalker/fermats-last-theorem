@@ -1,7 +1,13 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import P2M.Util
-import P2M.Sol.S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import P2M.Util
+public import P2M.Sol.S_ModularForm_levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open scoped MatrixGroups
 

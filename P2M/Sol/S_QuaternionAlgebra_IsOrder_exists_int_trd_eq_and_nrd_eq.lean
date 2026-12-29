@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_QuaternionAlgebra_sq_sub_trd_mul_add_nrd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import Theorems.Thm_QuaternionAlgebra_sq_sub_trd_mul_add_nrd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_int_trd_eq_and_nrd_eq
 
 set_option autoImplicit false
@@ -66,7 +71,7 @@ theorem aeval_charpoly (x : ℍ[ℚ, a, b]) :
 
 theorem monic_charpoly (t n : ℚ) : (X ^ 2 - C t * X + C n : ℚ[X]).Monic := by
   have h : (X ^ 2 - C t * X + C n : ℚ[X]) = X ^ 2 + (C (-t) * X + C n) := by
-    simp only [map_neg, neg_mul]; ring
+    simp only [map_neg]; ring
   rw [h]
   refine (monic_X_pow 2).add_of_left ?_
   refine (degree_add_le _ _).trans_lt ?_
@@ -116,7 +121,7 @@ theorem exists_int_trd_nrd {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ
     refine ⟨-g.coeff 1, g.coeff 0, ?_, ?_⟩
     · have := congrArg (fun q : ℚ[X] => q.coeff 1) hg
       simp only [coeff_map, hm, coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one,
-        coeff_C, if_neg (one_ne_zero)] at this
+        coeff_C] at this
       norm_num at this
       push_cast; linarith
     · have := congrArg (fun q : ℚ[X] => q.coeff 0) hg

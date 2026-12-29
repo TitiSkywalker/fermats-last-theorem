@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_PresheafOfModules_ExteriorPower
-import Definitions.Def_AlgebraicGeometry_ModulesDet
-import Definitions.Def_SheafOfModules_Monoidal
+module
+public import Mathlib
+public import Definitions.Def_PresheafOfModules_ExteriorPower
+public import Definitions.Def_AlgebraicGeometry_ModulesDet
+public import Definitions.Def_SheafOfModules_Monoidal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -35,7 +41,7 @@ lemma comp_append {N : Type*} (f : M → N) (v : Fin a → M) (w : Fin b → M) 
   funext i
   refine Fin.addCases (fun j => ?_) (fun j => ?_) i
   · simp [Fin.append_left]
-  · simp [Fin.append_right]
+  · simp
 
 variable {R M} in
 
@@ -109,7 +115,7 @@ lemma mapₗ_mulVec {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : ⋀[R.obj X]^n (P.obj X))
     congr 1
     funext i
     refine Fin.addCases (fun j => ?_) (fun j => ?_) i
-    · simp [Fin.append_left]
+    · simp
     · simp [Fin.append_right]
   | zero => simp only [map_zero, LinearMap.zero_apply]
   | add x y _ _ hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
@@ -200,7 +206,7 @@ lemma wedgeVec_naturality {M N : X.Modules} (φ : M ⟶ N) :
   have h2 : ((presheafExteriorPower X n).map φ.val ⊗ₘ φ.val) ≫ PresheafOfModules.wedgeVec n N.val =
       PresheafOfModules.wedgeVec n M.val ≫ (presheafExteriorPower X (n + 1)).map φ.val :=
     PresheafOfModules.wedgeVec_naturality n φ.val
-  simp only [wedgeVec, Category.assoc]
+  simp only [wedgeVec]
   rw [reassoc_of% h1, Functor.LaxMonoidal.μ_natural_assoc, ← Functor.map_comp, h2, Functor.map_comp,
     exteriorPower_map_eq]
   rfl

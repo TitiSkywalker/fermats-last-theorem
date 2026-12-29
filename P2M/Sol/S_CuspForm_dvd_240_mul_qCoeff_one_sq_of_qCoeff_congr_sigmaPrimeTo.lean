@@ -1,14 +1,20 @@
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
-import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
-import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo
+public import Theorems.Thm_ModularForm_exists_levelOne_coe_eq_zpow_smul_add_heckeU_slash_fricke
+public import Theorems.Thm_ModularForm_levelOne_weight_four_qCoeff_one
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_dvd_240_mul_qCoeff_one_sq_of_qCoeff_congr_sigmaPrimeTo
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 open scoped ModularForm MatrixGroups
 
 namespace S09WFP1
@@ -71,14 +77,14 @@ private lemma WF_mul_WF (p : ℕ) [Fact p.Prime] :
         Matrix.GeneralLinearGroup (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = Matrix.scalar (Fin 2) (-(p : ℝ)) from rfl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.scalar_apply]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 private lemma slash_scalar_two (c : ℝˣ) (g : UpperHalfPlane → ℂ) :
     g ∣[(2 : ℤ)] (Matrix.GeneralLinearGroup.scalar (Fin 2) c) = g := by
   ext τ
   have hdet : ((Matrix.GeneralLinearGroup.scalar (Fin 2) c).det.val : ℝ) = (c : ℝ) ^ 2 := by
     rw [Matrix.GeneralLinearGroup.det_scalar]
-    simp [Fintype.card_fin]
+    simp
   have hpos : 0 < ((Matrix.GeneralLinearGroup.scalar (Fin 2) c).det.val : ℝ) := by
     rw [hdet]
     exact pow_two_pos_of_ne_zero c.ne_zero
@@ -101,7 +107,7 @@ private lemma alp_alGL_coe (p : ℕ) [Fact p.Prime] :
       = !![0, -1; (p : ℝ), (p : ℝ)] := by
   rw [ModularForm.AtkinLehnerDatum.alGL_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [alp, ModularForm.AtkinLehnerDatum.mat, Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp [alp, ModularForm.AtkinLehnerDatum.mat]
 
 private def Tinv : SL(2, ℤ) := ⟨!![1, -1; 0, 1], by simp [Matrix.det_fin_two_of]⟩
 
@@ -117,14 +123,14 @@ private lemma Tinv_mapGL_coe :
   rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
     RingHom.mapMatrix_apply, Tinv_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
+  fin_cases i <;> fin_cases j <;> simp
 
 private lemma alGL_mul_Tinv (p : ℕ) [Fact p.Prime] :
     (alp p).alGL * Matrix.SpecialLinearGroup.mapGL ℝ Tinv = WF p := by
   apply Units.ext
   rw [Units.val_mul, alp_alGL_coe, Tinv_mapGL_coe, WF_coe]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -186,7 +192,7 @@ private lemma coe_mul_fricke_slash (X : ModularForm (CongruenceSubgroup.Gamma0 p
   refine (ModularForm.mul_slash 2 2 (WF p) ⇑X ⇑(fricke X)).trans ?_
   rw [← coe_fricke X, fricke_slash X, det_WF, Nat.abs_cast]
   funext τ
-  simp only [Pi.smul_apply, Pi.mul_apply, Complex.real_smul, smul_eq_mul, Complex.ofReal_natCast]
+  simp only [Pi.smul_apply, Pi.mul_apply, Complex.real_smul, Complex.ofReal_natCast]
   ring
 
 private lemma trace4_coeff (H : ModularForm (CongruenceSubgroup.Gamma0 p) 4)

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_extension_algEquiv_adicCompletion_of_isField_tensor
 
 set_option autoImplicit false
@@ -20,9 +26,9 @@ theorem repr_map_sigma {ι : Type*} (b : Module.Basis ι K A) (a : L ⊗[K] A) (
   induction a using TensorProduct.induction_on with
   | zero => simp
   | tmul x m =>
-      simp [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.basis_repr_tmul, AlgEquiv.commutes]
+      simp [Algebra.TensorProduct.map_tmul, AlgEquiv.commutes]
   | add x y hx hy =>
-      simp [map_add, hx, hy]
+      simp [hx, hy]
 
 theorem map_sigma_eq_self_iff (hfix : ∀ x : L, σ x = x → x ∈ (algebraMap K L).range) (a : L ⊗[K] A) :
     Algebra.TensorProduct.map σ.toAlgHom (AlgHom.id K A) a = a ↔

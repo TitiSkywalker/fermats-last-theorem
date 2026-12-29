@@ -1,6 +1,12 @@
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isCompact_levelOne_inf_finiteAdelicGL2Subgroup
 
 set_option autoImplicit false
@@ -39,7 +45,7 @@ theorem coe_levelOne_inf_finiteAdelicGL2Subgroup (N : Ideal (𝓞 F)) :
     ((levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F : Subgroup (AdelicGL2 (𝓞 F) F)) : Set (AdelicGL2 (𝓞 F) F)) =
       AdelicDock.finEmbed (𝓞 F) F '' (finiteLevelOne (𝓞 F) F N : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))) := by
   ext g
-  simp only [Subgroup.coe_inf, Set.mem_inter_iff, SetLike.mem_coe, Set.mem_image]
+  simp only [Subgroup.coe_inf, Set.mem_inter_iff, SetLike.mem_coe]
   constructor
   · rintro ⟨hl, hf⟩
     refine ⟨glFin (𝓞 F) F g, mem_levelOne_iff.mp hl, ?_⟩

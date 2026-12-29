@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverComap
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
+public import Definitions.Def_AlgebraicGeometry_CechPicardObstruction
 
-import Theorems.Thm_CerednikDrinfeld_SpecialModule_exists_matrix_linearEquiv_forall_mulVec_of_finrank_eq_two_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_finrank_eq_two_and_trace_restrict_eq_of_charP_of_isIndefiniteRamifiedExactlyAt_of_isUnit
-import Theorems.Thm_CerednikDrinfeld_SpecialModule_exists_forall_apply_eq_mul_dotProduct_mulVec_of_forall_apply_mulVec_eq_apply_inv_mul_adjugate_mul_mulVec
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_SpecialModule_exists_matrix_linearEquiv_forall_mulVec_of_finrank_eq_two_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_finrank_eq_two_and_trace_restrict_eq_of_charP_of_isIndefiniteRamifiedExactlyAt_of_isUnit
+public import Theorems.Thm_CerednikDrinfeld_SpecialModule_exists_forall_apply_eq_mul_dotProduct_mulVec_of_forall_apply_mulVec_eq_apply_inv_mul_adjugate_mul_mulVec
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_eq_zero_of_eq_smul_tmul_sub_tmul_of_forall_map_eq_map_star_of_isSplit_of_charP
 attribute [-instance] PDivisibleGroup.instHopfAlgebra PDivisibleGroup.instModuleFinite PDivisibleGroup.instCommRing PDivisibleGroup.instIsCocomm PDivisibleGroup.instModuleFree PDivisibleGroup.instModuleFlat GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallyInjectiveFunUliftYonedaGluedToSheaf AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsLocallySurjectiveFunUliftYonedaGluedToSheafOfIsLocallySurjectiveZariskiTopologyDescFunctorOppositeType AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsOpenImmersionToGlued AlgebraicGeometry.Scheme.LocalRepresentabilityULift.instIsIsoSheafZariskiTopologyTypeUliftYonedaGluedToSheaf AlgebraicGeometry.RelPicard.instIsOpenImmersionToGlued AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions PresheafOfModules.ExteriorPower.instModulePresheafAb AlgebraicGeometry.RelEffCartierDiv.subsingleton_of_degree_zero AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver AlgebraicGeometry.FGSubalgebra.instIsDirectedLe AlgebraicGeometry.FGSubalgebra.instQuasiSeparatedSpaceCarrierCarrierCommRingCatObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsCofilteredOpposite AlgebraicGeometry.FGSubalgebra.instIsAffineObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instNonempty AlgebraicGeometry.FGSubalgebra.instNonemptySubtypeLeSubalgebraValFG AlgebraicGeometry.FGSubalgebra.instCompactSpaceCarrierCarrierCommRingCatObjOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsDirectedSubtypeLeSubalgebraValFG AlgebraicGeometry.FGSubalgebra.instIsAffineHomMapOppositeSchemeSpecDiagram AlgebraicGeometry.FGSubalgebra.instIsFiltered AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instNeg AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulInt AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAddCommGroup AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instAdd AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSub AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTop AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instSMulNat AlgebraicGeometry.Scheme.IdealSheafData.IdealHom.instZero AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion
@@ -81,7 +86,7 @@ theorem solution
   have hΨ_add : ∀ x y : ↥Λ, Ψ (x + y) = Ψ x + Ψ y := by
     intro x y; apply LinearMap.ext; intro φ; apply LinearMap.ext; intro h
     rw [LinearMap.add_apply, LinearMap.add_apply, hΨ_apply, hΨ_apply, hΨ_apply, ← map_add]
-    congr 1; apply Subtype.ext; simp only [Submodule.coe_add]; exact hΦ_add x y h h.2
+    congr 1; apply Subtype.ext; simp only; exact hΦ_add x y h h.2
   have hΨ_one : ∀ h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ, Ψ ⟨1, h1⟩ = LinearMap.id := by
     intro h1; apply LinearMap.ext; intro φ; apply LinearMap.ext; intro h
     rw [hΨ_apply, LinearMap.id_apply]; congr 1; apply Subtype.ext; exact hΦ_one h1 h h.2
@@ -103,7 +108,7 @@ theorem solution
       (fun _ _ _ => by simp only [LinearMap.add_apply]; ring)
       (fun _ _ _ => by simp only [LinearMap.smul_apply, smul_eq_mul]; ring)
       (fun _ _ _ => by simp only [LinearMap.add_apply]; ring)
-      (fun _ _ _ => by simp only [LinearMap.smul_apply, smul_eq_mul]; ring), fun _ _ => rfl⟩
+      (fun _ _ _ => by simp only [LinearMap.smul_apply]; ring), fun _ _ => rfl⟩
 
   have hBbal : ∀ (y : ↥Λ) (φ ψ : Module.Dual k ↥A₁), B (Ψ (star y) φ) ψ = B φ (Ψ y ψ) := by
     intro y φ ψ
@@ -159,7 +164,7 @@ theorem solution
     · exfalso
       have hmv : ∀ (A : Matrix (Fin 2) (Fin 2) k) (z : Fin 2 → k) (i : Fin 2),
           A.mulVec z i = A i 0 * z 0 + A i 1 * z 1 := by
-        intro A z i; simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+        intro A z i; simp [Matrix.mulVec, Fin.sum_univ_two]
       have hq : ∀ v : Fin 2 → k, dotProduct v ((!![0, 1; -1, 0] * θ μ).mulVec v) = 0 :=
         fun v => (mul_eq_zero.1 (hquad v)).resolve_left hc0
       have hJ : ∀ w : Fin 2 → k, (!![(0 : k), 1; -1, 0] * θ μ).mulVec w = ![((θ μ).mulVec w) 1, -((θ μ).mulVec w) 0] := by
@@ -177,7 +182,7 @@ theorem solution
         intro φ
         apply e.injective
         rw [he, map_smul]
-        ext i; fin_cases i <;> simp [hmv, hM10, hM01, hM11, mul_comm]
+        ext i; fin_cases i <;> simp [hmv, hM10, hM01, hM11]
       apply hμns
       refine ⟨θ μ 0 0, fun h hh => ?_⟩
       have hz : (⟨Φ μ h, hΦA μ h hh⟩ : ↥A₁) - (θ μ 0 0) • ⟨h, hh⟩ = 0 := by
@@ -195,7 +200,7 @@ theorem solution
     rw [hBap] at h
     exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left hc)
   by_cases h1 : (⟨a₁, ha₁⟩ : ↥A₁) = 0
-  · have h1' : a₁ = 0 := by simpa using congrArg Subtype.val h1
+  · have h1' : a₁ = 0 := congrArg Subtype.val h1
     simp [h1']
   obtain ⟨φ₀, hφ₀⟩ : ∃ φ₀ : Module.Dual k ↥A₁, φ₀ ⟨a₁, ha₁⟩ ≠ 0 := by
     by_contra hcon
@@ -210,5 +215,5 @@ theorem solution
     linear_combination h
   have hdep' : a₂ = (φ₀ ⟨a₂, ha₂⟩ / φ₀ ⟨a₁, ha₁⟩) • a₁ := by
     have h := congrArg Subtype.val hdep
-    simpa using h
+    exact h
   rw [hdep', TensorProduct.tmul_smul, TensorProduct.smul_tmul, TensorProduct.tmul_smul, sub_self, smul_zero]

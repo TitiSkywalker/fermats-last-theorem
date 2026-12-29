@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
-import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldUpperHalfPlane
+public import Theorems.Thm_CerednikDrinfeld_Omega_crossRatio_pmoebius
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_theta_pmoebius_eq_theta_of_mulEquiv_of_apply_eq_conj
 
 set_option autoImplicit false
@@ -24,7 +29,7 @@ theorem solution
   rw [← Equiv.tprod_eq e.toEquiv]
   congr 1
   funext δ
-  simp only [MulEquiv.toEquiv_eq_coe, EquivLike.coe_coe, thetaFactor]
+  simp only [MulEquiv.toEquiv_eq_coe, EquivLike.coe_coe]
   change crossRatio _ _ (pmoebius K₀ (ρ₂ (e δ)) _) (pmoebius K₀ (ρ₂ (e δ)) _) = _
   have hδa : pmoebius K₀ (ρ₁ δ) a ∈ upperHalfPlane K₀ K := pmoebius_mem_upperHalfPlane K₀ ha _
   have hδb : pmoebius K₀ (ρ₁ δ) b ∈ upperHalfPlane K₀ K := pmoebius_mem_upperHalfPlane K₀ hb _

@@ -1,6 +1,12 @@
-import Definitions.Def_WeierstrassCurve_VariableChangeSeries
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_coeff_one_variableChangeSeries
+module
+public import Definitions.Def_WeierstrassCurve_VariableChangeSeries
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_coeff_one_variableChangeSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

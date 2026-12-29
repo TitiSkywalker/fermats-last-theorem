@@ -1,6 +1,12 @@
-import Definitions.Def_HaarQuotient
-import P2M.Util
-import P2M.Sol.S_HaarQuotient_setLIntegral_withDensity_eq_inv_mul_setLIntegral_of_forall_lintegral_eq
+module
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+public import P2M.Sol.S_HaarQuotient_setLIntegral_withDensity_eq_inv_mul_setLIntegral_of_forall_lintegral_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory
 

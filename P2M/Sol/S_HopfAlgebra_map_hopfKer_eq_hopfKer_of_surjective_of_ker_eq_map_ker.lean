@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Definitions.Def_HopfAlgebra_HopfTower
-import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
-import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Definitions.Def_HopfAlgebra_HopfTower
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
+public import Theorems.Thm_HopfAlgebra_isHopfGalois_of_surjective
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_map_hopfKer_eq_hopfKer_of_surjective_of_ker_eq_map_ker
 
 set_option autoImplicit false
@@ -262,7 +267,7 @@ theorem KplusH_eq :
   change Ideal.span _ = Ideal.span _
   congr 1
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_image, SetLike.mem_coe, HopfAlgebra.mem_augIdeal]
+  simp only [Set.mem_setOf_eq, Set.mem_image, HopfAlgebra.mem_augIdeal]
   constructor
   · rintro ⟨hx, hε⟩
     exact ⟨⟨x, hx⟩, hε, rfl⟩

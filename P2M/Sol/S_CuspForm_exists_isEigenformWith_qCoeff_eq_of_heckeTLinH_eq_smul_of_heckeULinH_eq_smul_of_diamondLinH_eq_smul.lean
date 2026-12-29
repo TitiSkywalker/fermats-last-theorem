@@ -1,21 +1,18 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
-import Theorems.Thm_CuspForm_heckeULinH_comm
-import Theorems.Thm_CuspForm_stableU
-import Theorems.Thm_CuspForm_stableT
-import Theorems.Thm_CuspForm_stableD
-import Theorems.Thm_CuspForm_exists_gamma1_coe_eq_of_gammaH
-import Theorems.Thm_CuspForm_coe_diamondLinH_and_coe_heckeTLinH_and_coe_heckeULinH_of_hasNebentypus
-import Theorems.Thm_CuspForm_qCoeff_one_ne_zero_and_isEigenformWith_smul_of_hasNebentypus_of_qCoeff_hecke_eigen_forall
-import Theorems.Thm_CuspForm_exists_isPrimitiveForm_basis_gammaH_and_heckeTLinH_and_diamondLinH_and_heckeULinH_apply
-import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
-import Theorems.Thm_CuspForm_HasNebentypus_diamondLinOne_apply_eq_smul
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_Module_End_exists_common_eigenvector_of_commute
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeOperatorFormsGammaH
+public import Definitions.Def_CuspForm_PrimitiveFormGamma1
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Theorems.Thm_CuspForm_heckeTLinH_heckeULinH_diamondLinH_comm
+public import Theorems.Thm_CuspForm_heckeULinH_comm
+public import Theorems.Thm_CuspForm_qCoeff_one_ne_zero_and_isEigenformWith_smul_of_hasNebentypus_of_qCoeff_hecke_eigen_forall
+public import Theorems.Thm_CuspForm_qCoeff_heckeTLinOne
+public import Theorems.Thm_Module_End_exists_common_eigenvector_of_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_exists_isEigenformWith_qCoeff_eq_of_heckeTLinH_eq_smul_of_heckeULinH_eq_smul_of_diamondLinH_eq_smul
 attribute [-instance] FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 Ihara.instGroupIharaAmalgam
 attribute [-simp] FreyPackage.ModMCarrier.coe_rescaleLin_apply ModularForm.AtkinLehnerDatum.mk.injEq ModularForm.AtkinLehnerDatum.alGL_coe ModularForm.AtkinLehnerDatum.mk.sizeOf_spec ModularForm.AtkinLehnerDatum.sqUnitSL_coe ModularForm.AtkinLehnerDatum.det_sqUnit ModularForm.AtkinLehnerDatum.det_mat FLT.TruncatedDomainPartition.unipotentDiagonalSum_zero Ihara.wConj_coe Ihara.wConj_symm_coe Ihara.coe_iota1 Ihara.coe_iota1SL Ihara.iota1Mat_apply_one_zero Ihara.iota1Mat_apply_zero_zero Ihara.iota1Mat_apply_zero_one Ihara.iota1Mat_apply_one_one Ihara.coe_iota0 Ihara.iharaEdge_one Ihara.pairFamily_zero Ihara.iharaEdge_zero Ihara.pairFamily_one Ihara.coe_amalgamToGamma0Away Ihara.coe_vertexZero Ihara.coe_slToAway CuspForm.PeterssonCoset.mapGL_apply
@@ -34,7 +31,7 @@ theorem finset_sum_slash {ι : Type*} (s : Finset ι) (k : ℤ) (g : GL (Fin 2) 
     (∑ i ∈ s, F i) ∣[k] g = ∑ i ∈ s, (F i) ∣[k] g := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 theorem heckeMatrix_one_zero : ModularForm.heckeMatrix 1 0 = 1 := by
@@ -51,7 +48,7 @@ theorem heckeMatrix_mul_heckeMatrix {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) (i
   ext r c : 2
   rw [Units.val_mul, ModularForm.val_heckeMatrix hb, ModularForm.val_heckeMatrix ha,
     ModularForm.val_heckeMatrix (mul_ne_zero ha hb)]
-  fin_cases r <;> fin_cases c <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  fin_cases r <;> fin_cases c <;> simp [Matrix.mul_apply] <;> ring
 
 theorem sum_range_mul_eq {A : Type*} [AddCommMonoid A] {a : ℕ} (ha : a ≠ 0) (b : ℕ) (F : ℕ → A) :
     ∑ m ∈ Finset.range (a * b), F m = ∑ i ∈ Finset.range a, ∑ j ∈ Finset.range b, F (i + a * j) := by
@@ -82,7 +79,7 @@ theorem heckeU_mul (k : ℤ) (a b : ℕ) (f : ℍ → ℂ) :
   rcases Nat.eq_zero_or_pos a with rfl | ha
   · simp [ModularForm.heckeU_zero_left]
   rcases Nat.eq_zero_or_pos b with rfl | hb
-  · simp [ModularForm.heckeU_zero_left, ModularForm.heckeU_zero]
+  · simp [ModularForm.heckeU_zero]
   rw [ModularForm.heckeU_def, ModularForm.heckeU_def, sum_range_mul_eq ha.ne' b]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [ModularForm.heckeU_def, finset_sum_slash]
@@ -286,7 +283,7 @@ theorem qrel_T (g : CuspForm (Gamma1 M) k) (ε : DirichletCharacter ℂ M) (hε 
     apply DFunLike.coe_fn_eq.mp
     rw [CuspForm.coe_heckeTLinOne_apply_of_isDiamondLift k hp hpM hσ g, hslashσ,
       ModularForm.smul_slash, ModularForm.σ_heckeDiagMatrix]
-    simpa using hTp
+    exact hTp
   have hq := CuspForm.qCoeff_heckeTLinOne k hp hpM g n
   rw [hT1, hdiam, qCoeff_smul] at hq
   have hq' : c * qCoeff (⇑g) n = qCoeff (⇑g) (p * n) +

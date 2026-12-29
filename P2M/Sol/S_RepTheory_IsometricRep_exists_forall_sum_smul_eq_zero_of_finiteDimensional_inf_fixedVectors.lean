@@ -1,12 +1,18 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.GroupTheory.GroupAction.Quotient
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import P2M.Util
+module
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.GroupTheory.GroupAction.Quotient
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RepTheory_IsometricRep_exists_forall_sum_smul_eq_zero_of_finiteDimensional_inf_fixedVectors
 
 set_option autoImplicit false
@@ -96,7 +102,7 @@ private theorem isCompact_isOpen_map_conj {K : Subgroup G} (hK : IsCompact (K : 
       IsOpen ((K.map (MulAut.conj g).toMonoidHom : Subgroup G) : Set G) := by
   have hfun : (⇑(MulAut.conj g).toMonoidHom : G → G) = fun x : G => g * x * g⁻¹ := by
     funext x
-    simp [MulAut.conj_apply]
+    simp
   rw [Subgroup.coe_map, hfun]
   constructor
   · exact hK.image (by fun_prop)
@@ -680,7 +686,7 @@ private theorem exists_package_of_forall_isClosed [CompleteSpace H] (hρ : IsIso
   refine exists_package hρ (B := (fun s : H →L[ℂ] H => (s : H →ₗ[ℂ] H)) '' S) ?_ ?_ E hEρ hEsm hE0 hmin hEfd
   · rintro _ ⟨s, hs, rfl⟩ g
     ext x
-    simp only [Module.End.mul_apply, ContinuousLinearMap.coe_coe]
+    simp only [ContinuousLinearMap.coe_coe]
     exact hS s hs g x
   · intro W hW0 hWρ hWB
     exact dense_of_forall_isClosed hρ hirr W hW0 hWρ fun s hs x hx => hWB _ ⟨s, hs, rfl⟩ x hx

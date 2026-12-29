@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_ringKrullDim_quotient_span_singleton_add_one_of_forall_minimalPrimes_notMem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_height_map_quotientMk_span_singleton_add_one
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem solution
     let q : Ideal R := Q.comap (algebraMap R Rp)
     have hqp : q ≤ p := by
       have : Q ≤ maximalIdeal Rp := IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top hQp)
-      simpa [q, IsLocalization.AtPrime.comap_maximalIdeal Rp p] using Ideal.comap_mono (f := algebraMap R Rp) this
+      simpa [IsLocalization.AtPrime.comap_maximalIdeal Rp p] using Ideal.comap_mono (f := algebraMap R Rp) this
     have hqmin : q ∈ minimalPrimes R := by
       rw [minimalPrimes_eq_minimals]
       refine ⟨Ideal.comap_isPrime _ Q, fun q' hq' hq'q => ?_⟩

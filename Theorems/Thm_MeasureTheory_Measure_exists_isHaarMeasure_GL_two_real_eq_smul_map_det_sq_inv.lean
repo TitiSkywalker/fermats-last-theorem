@@ -1,12 +1,18 @@
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import P2M.Util
-import P2M.Sol.S_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_det_sq_inv
+module
+public import Mathlib.MeasureTheory.Group.Measure
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Algebra.Constructions
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import P2M.Util
+public import P2M.Sol.S_MeasureTheory_Measure_exists_isHaarMeasure_GL_two_real_eq_smul_map_det_sq_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 set_option autoImplicit false
 open MeasureTheory
 

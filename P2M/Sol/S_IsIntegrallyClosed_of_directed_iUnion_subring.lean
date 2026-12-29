@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsIntegrallyClosed_of_directed_iUnion_subring
 
 universe u v
@@ -37,7 +43,7 @@ theorem solution
     exact (IsFractionRing.injective B K).comp hinjTB
   let φ : FractionRing T →ₐ[T] K :=
     { IsFractionRing.lift hinjTK with
-      commutes' := fun t => by simp [IsFractionRing.lift_algebraMap] }
+      commutes' := fun t => by simp }
   have hφ : ∀ y, φ y = IsFractionRing.lift hinjTK y := fun _ => rfl
   have hφinj : Function.Injective φ := (IsFractionRing.lift hinjTK : FractionRing T →+* K).injective
 

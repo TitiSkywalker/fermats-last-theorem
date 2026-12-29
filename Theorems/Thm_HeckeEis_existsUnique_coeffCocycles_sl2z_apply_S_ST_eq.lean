@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomology
-import P2M.Util
-import P2M.Sol.S_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomology
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem HeckeEis.existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
     (K : Type*) [CommRing K] (V : Type*) [AddCommGroup V] [Module K V]

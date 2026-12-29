@@ -1,8 +1,13 @@
-import Definitions.Def_CuspForm_Petersson
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
-import P2M.Util
+module
+public import Definitions.Def_CuspForm_Petersson
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_AutomorphicForm_ModularFundamentalDomain
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_petersson_heckeTLin
 
 set_option autoImplicit false
@@ -85,7 +90,7 @@ theorem lowerLeft_γ₂_T_mul (t : ℤ) (γ : SL(2, ℤ)) :
       = N * ((γ : Matrix (Fin 2) (Fin 2) ℤ) 0 0 + t * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0)
         + p * (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   rw [mul_apply_10, Matrix.SpecialLinearGroup.coe_mul, γ₂_coe, T_zpow_coe, Matrix.mul_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   ring
 
@@ -93,7 +98,7 @@ theorem lowerLeft_γ₂_T_γ₂_inv (t : ℤ) :
     ((Z.γ₂ * ModularGroup.T ^ t * Z.γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0
       = -((N : ℤ) * N * t) := by
   rw [lowerLeft_γ₂_T_mul, Matrix.SpecialLinearGroup.coe_inv, γ₂_coe, Matrix.adjugate_fin_two]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   ring
 
@@ -210,7 +215,7 @@ theorem eMap_bijective : Function.Bijective (eMap (Γ := Γ) (Λ := Λ) r) := by
   · rintro ⟨q, i⟩ ⟨q', i'⟩ h
     have hmem : r i * q.out⁻¹ * q'.out * (r i')⁻¹ ∈ Λ := by
       have := QuotientGroup.eq.mp h
-      simpa [mul_assoc, mul_inv_rev] using this
+      simpa [mul_assoc] using this
     have hqq : q = q' := by
       have hΓ : q.out⁻¹ * q'.out ∈ Γ := by
         have h1 : (r i)⁻¹ * (r i * q.out⁻¹ * q'.out * (r i')⁻¹) * r i' ∈ Γ :=
@@ -232,7 +237,7 @@ theorem eMap_bijective : Function.Bijective (eMap (Γ := Γ) (Λ := Λ) r) := by
     rw [← QuotientGroup.out_eq' y]
     show QuotientGroup.mk (q.out * (r i)⁻¹) = QuotientGroup.mk σ
     rw [QuotientGroup.eq]
-    simpa [mul_assoc, mul_inv_rev] using hi
+    simpa [mul_assoc] using hi
 
 variable [Fintype (SL(2, ℤ) ⧸ Γ)] [Fintype (SL(2, ℤ) ⧸ Λ)] [Fintype ι]
 
@@ -265,7 +270,7 @@ theorem slash_Sc (k : ℤ) {p : ℕ} (hp : p ≠ 0) (f : ℍ → ℂ) :
   have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp
   have hdet : ((Sc p hp).det : ℝ) = ((p * p : ℕ) : ℝ) := by
     push_cast
-    simp [Sc, Matrix.det_fin_two_of]
+    simp [Sc]
   have hdetpos : 0 < ((Sc p hp).det : ℝ) := by rw [hdet]; positivity
   have hσ : UpperHalfPlane.σ (Sc p hp) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos hdetpos]
@@ -291,7 +296,7 @@ theorem heckeDiagMatrix_mul_γ₂ (hp : p ≠ 0) :
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hp, val_heckeMatrix hp, mapGL_coe_eq,
     mapGL_coe_eq, Bez.γ₂_coe, Bez.γ₁_coe]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem heckeMatrix_eq (hp : p ≠ 0) (j : ℕ) :
     heckeMatrix p j
@@ -300,7 +305,7 @@ theorem heckeMatrix_eq (hp : p ≠ 0) (j : ℕ) :
   apply Units.ext
   rw [Units.val_mul, val_heckeMatrix hp, val_heckeMatrix hp, mapGL_coe_eq, Bez.T_zpow_coe]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mul_apply, Matrix.map_apply]
 
 theorem heckeMatrix_zero_mul_heckeDiagMatrix (hp : p ≠ 0) :
     heckeMatrix p 0 * heckeDiagMatrix p = Sc p hp := by
@@ -308,7 +313,7 @@ theorem heckeMatrix_zero_mul_heckeDiagMatrix (hp : p ≠ 0) :
   rw [Units.val_mul, val_heckeMatrix hp, val_heckeDiagMatrix hp]
   show _ = ((upperTriangularGL (p : ℝ) 0 p _ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
   rw [val_upperTriangularGL]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 variable {k : ℤ}
 
@@ -346,7 +351,7 @@ variable {N p : ℕ} {k : ℤ}
 
 theorem petersson_smul_right (k : ℤ) (f g : ℍ → ℂ) (c : ℂ) (τ : ℍ) :
     UpperHalfPlane.petersson k f (c • g) τ = c * UpperHalfPlane.petersson k f g τ := by
-  simp only [UpperHalfPlane.petersson, Pi.smul_apply, smul_eq_mul]; ring
+  simp only [UpperHalfPlane.petersson, Pi.smul_apply]; ring
 
 theorem petersson_sum_right {ι : Type*} (s : Finset ι) (k : ℤ) (f : ℍ → ℂ) (g : ι → ℍ → ℂ)
     (τ : ℍ) : UpperHalfPlane.petersson k f (∑ i ∈ s, g i) τ
@@ -842,7 +847,7 @@ theorem K_mul_Kadj : Z.K * Z.Kadj = !![(p : ℤ), 0; 0, p] := by
   rw [K, Kadj, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · linear_combination (p : ℤ) * Z.huv
   · ring
@@ -853,7 +858,7 @@ theorem Kadj_mul_K : Z.Kadj * Z.K = !![(p : ℤ), 0; 0, p] := by
   rw [K, Kadj, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · linear_combination (p : ℤ) * Z.huv
   · ring
@@ -875,7 +880,7 @@ theorem smul_cancel {p : ℕ} (hp : p ≠ 0) {A B : Matrix (Fin 2) (Fin 2) ℤ}
   have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp
   ext i j
   have := congrFun (congrFun h i) j
-  simp only [Matrix.smul_apply, smul_eq_mul] at this
+  simp only [Matrix.smul_apply] at this
   exact mul_left_cancel₀ hp0 this
 
 section entries
@@ -916,7 +921,7 @@ theorem smul_Xmat (h : CongruenceSubgroup.Gamma0 (N * p)) :
   rw [eta, K, Kadj, Xmat, Matrix.mul_fin_two, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.smul_apply, smul_eq_mul, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · ring
   · linear_combination (-(Z.v ^ 2) : ℤ) * ht
@@ -930,7 +935,7 @@ theorem smul_Ymat (h : CongruenceSubgroup.Gamma0 (N * p)) :
   rw [eta, K, Kadj, Ymat, Matrix.mul_fin_two, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.smul_apply, smul_eq_mul, Fin.isValue, Fin.mk_one, Fin.zero_eta]
   · ring
   · linear_combination (-(Z.v ^ 2) : ℤ) * ht
@@ -974,8 +979,7 @@ theorem Xmat_mem (h : CongruenceSubgroup.Gamma0 (N * p)) :
   have ht := et_spec h
   push_cast at ht
   refine ⟨ea h - N * eb h - ed h + p * et h, ?_⟩
-  simp only [Xmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
+  simp only [Xmat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
   push_cast
   linear_combination (-(p : ℤ)) * ht
 
@@ -985,8 +989,7 @@ theorem Ymat_mem (h : CongruenceSubgroup.Gamma0 (N * p)) :
   have ht := et_spec h
   push_cast at ht
   refine ⟨-(ea h * Z.u) - N * eb h + Z.u * ed h + Z.u ^ 2 * p * et h, ?_⟩
-  simp only [Ymat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
+  simp only [Ymat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
   push_cast
   linear_combination (-(p * Z.u ^ 2 : ℤ)) * ht
 
@@ -1034,7 +1037,7 @@ theorem κ_val (hp0 : p ≠ 0) :
   rw [κ_def, Units.val_mul, mapGL_coe_eq, γ₂_coe, val_heckeDiagMatrix hp0, K]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
+    simp [Matrix.mul_apply, Matrix.map_apply]
   all_goals ring
 
 theorem κ_mul (h : CongruenceSubgroup.Gamma0 (N * p)) :

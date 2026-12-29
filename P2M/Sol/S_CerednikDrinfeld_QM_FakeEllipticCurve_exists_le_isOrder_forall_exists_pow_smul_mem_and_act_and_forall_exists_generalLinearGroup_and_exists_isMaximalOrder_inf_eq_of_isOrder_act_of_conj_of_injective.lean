@@ -1,17 +1,20 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_CerednikDrinfeld_QMIsogeny
-import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_generalLinearGroup_forall_exists_centralizer_isFormalCompletionAlong_and_apply_eq_zpow_smul_conj
-import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_CerednikDrinfeld_QMIsogeny
+public import Definitions.Def_AlgebraicGeometry_FormalGroupAlongSection
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_CerednikDrinfeld_QMFormalCompletionAlong
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_generalLinearGroup_forall_exists_centralizer_isFormalCompletionAlong_and_apply_eq_zpow_smul_conj
+public import Theorems.Thm_QuaternionAlgebra_IsOrder_star_mem_and_exists_int_trd_nrd
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_le_isOrder_forall_exists_pow_smul_mem_and_act_and_forall_exists_generalLinearGroup_and_exists_isMaximalOrder_inf_eq_of_isOrder_act_of_conj_of_injective
 attribute [-instance] MvFormalGroup.Points.instNeg MvFormalGroup.Points.instZero MvFormalGroup.Points.instAdd MvFormalGroup.Points.instAddCommGroup MvFormalGroup.Points.instAddGroup
 attribute [-simp] MvFormalGroup.Points.mk.injEq MvFormalGroup.Points.mk.sizeOf_spec
@@ -109,7 +112,7 @@ def tautPt (f : A ⟶ Spec (CommRingCat.of B)) : SchemeHomOver f f := ⟨𝟙 A,
 theorem hom_eq_of_pushPt_tautPt_eq (φ ψ : A ⟶ A) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f)
     (h : pushPt φ hφ (tautPt f) = pushPt ψ hψ (tautPt f)) : φ = ψ := by
   have := congrArg Subtype.val h
-  simpa [mapPt, tautPt] using this
+  simpa [tautPt] using this
 
 variable (L : RelativeGroupLaw B f) {M : Type} [AddGroup M] (F : M → (A ⟶ A)) (hF : ∀ x, F x ≫ f = f)
   (hadd : ∀ (x y : M) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B)) (P : SchemeHomOver t f),
@@ -145,9 +148,9 @@ theorem intCast_mem (hR : IsOrder R) (m : ℤ) : (((m : ℚ) : ℍ[ℚ, a₁, b�
 
 theorem natCast_mem (hR : IsOrder R) (n : ℕ) : (((n : ℚ) : ℍ[ℚ, a₁, b₁])) ∈ R := by
   have := intCast_mem hR n
-  simpa using this
+  exact this
 
-theorem one_mem_Λ (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) : (1 : ℍ[ℚ, a, b]) ∈ Λ := by simpa using hΛℤ 1
+theorem one_mem_Λ (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) : (1 : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ 1
 
 theorem pushPt_eps_natCast (hR : IsOrder R)
     (hε_one : ∀ h : (1 : ℍ[ℚ, a₁, b₁]) ∈ R, ε ⟨1, h⟩ = 𝟙 A₀.A)
@@ -179,7 +182,7 @@ theorem eps_intCast (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) 
   refine hom_eq_of_pushPt_tautPt_eq (f := A₀.f) _ _ (hε _) (A₀.act_over _) ?_
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg m
   · have hn : (((n : ℚ) : ℍ[ℚ, a₁, b₁])) ∈ R := natCast_mem hR n
-    have hnΛ : (((n : ℚ) : ℍ[ℚ, a, b])) ∈ Λ := by simpa using hΛℤ n
+    have hnΛ : (((n : ℚ) : ℍ[ℚ, a, b])) ∈ Λ := hΛℤ n
     have e1 : (⟨((((n : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a₁, b₁]), h⟩ : ↥R) = ⟨((n : ℚ) : ℍ[ℚ, a₁, b₁]), hn⟩ :=
       Subtype.ext (by simp)
     have e2 : (⟨((((n : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]), hΛℤ n⟩ : ↥Λ) = ⟨((n : ℚ) : ℍ[ℚ, a, b]), hnΛ⟩ :=
@@ -188,7 +191,7 @@ theorem eps_intCast (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) 
       pushPt_eps_natCast hR hε_one hε_add n hn,
       pushPt_act_natCast_eq_nsmulPt A₀ h1Λ n hnΛ]
   · have hn : (((n : ℚ) : ℍ[ℚ, a₁, b₁])) ∈ R := natCast_mem hR n
-    have hnΛ : (((n : ℚ) : ℍ[ℚ, a, b])) ∈ Λ := by simpa using hΛℤ n
+    have hnΛ : (((n : ℚ) : ℍ[ℚ, a, b])) ∈ Λ := hΛℤ n
     have e1 : (⟨(((-(n : ℤ) : ℤ) : ℚ) : ℍ[ℚ, a₁, b₁]), h⟩ : ↥R) = -⟨((n : ℚ) : ℍ[ℚ, a₁, b₁]), hn⟩ :=
       Subtype.ext (by simp)
     have e2 : (⟨(((-(n : ℤ) : ℤ) : ℚ) : ℍ[ℚ, a, b]), hΛℤ _⟩ : ↥Λ) = -⟨((n : ℚ) : ℍ[ℚ, a, b]), hnΛ⟩ :=

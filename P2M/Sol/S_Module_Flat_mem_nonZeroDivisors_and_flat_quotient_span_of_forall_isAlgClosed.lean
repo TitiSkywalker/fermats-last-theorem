@@ -1,22 +1,28 @@
-import Mathlib.RingTheory.LocalRing.Module
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
-import Mathlib.RingTheory.Filtration
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.Localization.Ideal
-import Mathlib.RingTheory.LocalProperties.Basic
-import Mathlib.RingTheory.TensorProduct.Quotient
-import Mathlib.LinearAlgebra.TensorProduct.Quotient
-import Mathlib.LinearAlgebra.TensorProduct.Tower
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.Algebra.Bilinear
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import P2M.Util
+module
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
+public import Mathlib.RingTheory.Filtration
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Ideal.Maps
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import Mathlib.LinearAlgebra.TensorProduct.Quotient
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Algebra.Algebra.Bilinear
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_mem_nonZeroDivisors_and_flat_quotient_span_of_forall_isAlgClosed
 
 set_option autoImplicit false
@@ -255,7 +261,7 @@ theorem stacks00MF
     exact hinj (by rw [LinearMap.mulLeft_apply, LinearMap.mulLeft_apply, hx, mul_zero])
   · have hrange : LinearMap.range u = (Ideal.span {f}).restrictScalars R := by
       ext x
-      simp only [LinearMap.mem_range, Submodule.restrictScalars_mem, Ideal.mem_span_singleton']
+      simp only [Submodule.restrictScalars_mem, Ideal.mem_span_singleton']
       constructor
       · rintro ⟨y, rfl⟩; exact ⟨y, mul_comm y f⟩
       · rintro ⟨y, rfl⟩; exact ⟨y, mul_comm f y⟩
@@ -428,5 +434,4 @@ theorem solution
     [Module.Flat A B] (g : B)
     (hg : ∀ (K : Type u) [Field K] [IsAlgClosed K] [Algebra A K],
       (g ⊗ₜ[A] (1 : K)) ∈ nonZeroDivisors (B ⊗[A] K)) :
-    g ∈ nonZeroDivisors B ∧ Module.Flat A (B ⧸ Ideal.span {g}) := by
-  exact ZDFlatCA.mem_nonZeroDivisors_and_flat_quotient g hg
+    g ∈ nonZeroDivisors B ∧ Module.Flat A (B ⧸ Ideal.span {g}) := ZDFlatCA.mem_nonZeroDivisors_and_flat_quotient g hg

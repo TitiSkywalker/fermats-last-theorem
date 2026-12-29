@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidalV2
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensorV2
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_app_tensorObj
 
 set_option autoImplicit false
@@ -59,7 +64,7 @@ lemma cmpIso_hom_comp_tensorHom {L L' M M' : Y.Modules} (φ : L ⟶ L') (ψ : M 
       (Modules.sheafify Y).map ((ι Y).map φ ⊗ₘ (ι Y).map ψ) ≫ (cmpIso L' M').hom := by
   have hφ := (adj Y).counit.naturality φ
   have hψ := (adj Y).counit.naturality ψ
-  simp only [Functor.comp_map, Functor.id_map] at hφ hψ
+  simp only [Functor.id_map] at hφ hψ
   have hε : ((adj Y).counit.app L ⊗ₘ (adj Y).counit.app M) ≫ (φ ⊗ₘ ψ) =
       ((Modules.sheafify Y).map ((ι Y).map φ) ⊗ₘ (Modules.sheafify Y).map ((ι Y).map ψ)) ≫
         ((adj Y).counit.app L' ⊗ₘ (adj Y).counit.app M') := by
@@ -128,14 +133,14 @@ theorem pullbackComp_hom_app_pullbackLocalSection {X Z : Scheme.{u}} (f : X ⟶ 
     (pullbackPushforwardAdjunction (f ≫ g)) (pullbackComp f g).inv M
   rw [conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at h
   have h' := congr(Scheme.Modules.Hom.app $(h) U s)
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, pushforward_map_app,
+  simp only [Scheme.Modules.Hom.comp_app, pushforward_map_app,
     pushforwardComp_hom_app_app] at h'
 
   rw [pullbackLocalSection_def f, pullbackLocalSection_def g, pullbackLocalSection_def (f ≫ g)]
   erw [h']
   have hid := congr(Scheme.Modules.Hom.app $((pullbackComp f g).inv_hom_id_app M) ((f ≫ g) ⁻¹ᵁ U)
     (((pullbackPushforwardAdjunction (f ≫ g)).unit.app M).app U s))
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
+  simp only [CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
     CategoryTheory.id_apply] at hid
   exact hid
 
@@ -148,8 +153,7 @@ theorem pullbackComp_app_tensorObj {X Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
   apply Iso.ext
   apply pullback_pullback_tensor_hom_ext f g
   intro U s t
-  simp only [Iso.app_hom, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, tensorIso_hom,
-    Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply]
+  simp only [Iso.app_hom, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_hom, Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply]
   erw [pullbackComp_hom_app_pullbackLocalSection f g (M ⊗ N) U (Modules.tensorSections s t)]
 
   have e1 : Scheme.Modules.Hom.app ((Modules.pullback f).map (pullbackTensorObjIso g M N).hom) (f ⁻¹ᵁ (g ⁻¹ᵁ U))
@@ -170,8 +174,7 @@ theorem pullbackComp_app_tensorObj {X Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z
 
   have e4 := congr(Scheme.Modules.Hom.app $((pullbackTensorObjIso (f ≫ g) M N).hom_inv_id) ((f ≫ g) ⁻¹ᵁ U)
     (pullbackLocalSection (f ≫ g) (Modules.tensorSections s t)))
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app,
-    CategoryTheory.id_apply] at e4
+  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply, Scheme.Modules.Hom.id_app] at e4
   rw [pullbackTensorObjIso_hom_app_pullbackLocalSection_monoidalV2 (f ≫ g) s t] at e4
   exact e4.symm.trans (congrArg
     (fun y => Scheme.Modules.Hom.app (pullbackTensorObjIso (f ≫ g) M N).inv (f ⁻¹ᵁ (g ⁻¹ᵁ U)) y) e3.symm)

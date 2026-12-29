@@ -1,4 +1,10 @@
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+module
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -65,7 +71,7 @@ private theorem evalAt_zpow (hv : v.IsRational) {f : F} (hf : f ≠ 0) (h : v.or
   have hpow : ∀ m : ℕ, v.evalAt (f ^ m) = v.evalAt f ^ m := by
     intro m
     induction m with
-    | zero => simp [v.evalAt_one]
+    | zero => simp
     | succ m ih =>
       have hm : v.ord (f ^ (m : ℤ)) = 0 := by rw [v.ord_zpow, h, mul_zero]
       rw [pow_succ, v.evalAt_mul_of_mem hv ?_ (v.mem_toValuationSubring_of_ord_nonneg_alt hf h.ge), ih, pow_succ]

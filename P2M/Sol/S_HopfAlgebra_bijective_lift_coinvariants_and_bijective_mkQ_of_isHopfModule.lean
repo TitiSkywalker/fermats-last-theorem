@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_bijective_lift_coinvariants_and_bijective_mkQ_of_isHopfModule
 
 set_option autoImplicit false
@@ -218,8 +224,7 @@ theorem sum_tmul_tmul_eq' {m : M} (𝓡 : CoRepr ρ m) (a₁ : (i : 𝓡.ι) →
       ∑ i ∈ 𝓡.index, ∑ k ∈ (a₂ i).index,
         𝓡.left i ⊗ₜ[R] ((a₂ i).left k ⊗ₜ[R] (a₂ i).right k) := by
   have h := congrArg (fun f : M →ₗ[R] M ⊗[R] (L ⊗[R] L) => f m) hcoassoc
-  simp only [LinearMap.comp_apply, ← 𝓡.eq, map_sum, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul,
-    LinearEquiv.coe_coe] at h
+  simp only [LinearMap.comp_apply, ← 𝓡.eq, map_sum, LinearMap.rTensor_tmul, LinearMap.lTensor_tmul] at h
   simp only [← (a₁ _).eq, ← (a₂ _).eq, TensorProduct.sum_tmul, TensorProduct.tmul_sum, map_sum,
     TensorProduct.assoc_tmul] at h
   exact h
@@ -301,7 +306,7 @@ theorem ρ_P (m : M) : ρ (P ρ m) = P ρ m ⊗ₜ[R] (1 : L) := by
     rw [P_eq_sum ρ 𝓡, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hmod, comul_antipode, ← (ℛ R (𝓡.right i)).eq, ← (CoRepr.arb ρ (𝓡.left i)).eq]
-    simp only [map_sum, TensorProduct.comm_tmul, TensorProduct.map_tmul, TensorProduct.sum_tmul,
+    simp only [map_sum, TensorProduct.comm_tmul, TensorProduct.sum_tmul,
       TensorProduct.tmul_sum, hΘ]
     refine Finset.sum_congr rfl fun j _ => ?_
     refine Finset.sum_congr rfl fun k _ => ?_

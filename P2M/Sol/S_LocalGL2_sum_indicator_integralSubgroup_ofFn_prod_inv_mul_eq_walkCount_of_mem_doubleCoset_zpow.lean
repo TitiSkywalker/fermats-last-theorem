@@ -1,9 +1,13 @@
-import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_localRepInf_pow
-import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_self
-import Theorems.Thm_LocalGL2_existsUnique_mem_doubleCoset_zpow
-import Theorems.Thm_LocalGL2_finite_image_integralSubgroup_mul_singleton
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import P2M.Util
+module
+public import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_localRepInf_pow
+public import Theorems.Thm_LocalGL2_heckeIndicator_diagPi_mul_self
+public import Theorems.Thm_LocalGL2_existsUnique_mem_doubleCoset_zpow
+public import Theorems.Thm_LocalGL2_finite_image_integralSubgroup_mul_singleton
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalGL2_sum_indicator_integralSubgroup_ofFn_prod_inv_mul_eq_walkCount_of_mem_doubleCoset_zpow
 
 set_option autoImplicit false
@@ -73,7 +77,7 @@ theorem indicator_mul_apply {R₀ : Type*} [CommRing R₀] {g : G} {ι : Type*} 
       by_contra hy
       exact hc (by rw [heckeIndicator_apply_of_notMem _ hy, zero_mul])
     obtain ⟨i, hi⟩ := hr.covers y hy
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range]
+    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
     exact ⟨i, hi.symm⟩
   rw [finsum_eq_sum_of_support_subset _ hsupp,
     Finset.sum_image (fun i _ j _ h => hr.mk_injective h)]
@@ -122,7 +126,7 @@ theorem commute_diagPi_localRepInf : Commute (diagPi ϖ hϖ0) (localRepInf ϖ h�
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   simp only [Units.val_mul, coe_diagPi, coe_localRepInf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem zpow_z_mul_pow_localRepInf (m : ℤ) (e : ℕ) :
     (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ m * localRepInf ϖ hϖ0 ^ e =

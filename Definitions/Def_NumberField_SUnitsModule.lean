@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceAbove
-import Definitions.Def_NumberField_PlaceDecompositionAction
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceAbove
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +34,7 @@ noncomputable def sUnits (S : Finset (HeightOneSpectrum (𝓞 E))) : Subgroup K�
 omit [NumberField E] in
 theorem mem_sUnits_iff (S : Finset (HeightOneSpectrum (𝓞 E))) (x : Kˣ) :
     x ∈ sUnits E K S ↔ ∀ σ : K ≃ₐ[E] K, ∀ w : HeightOneSpectrum (𝓞 K), w.under (𝓞 E) ∉ S → w.valuation K (σ (x : K)) = 1 := by
-  simp only [sUnits, Subgroup.mem_iInf, Subgroup.mem_comap]
+  simp only [sUnits, Subgroup.mem_iInf]
   exact forall_congr' fun σ => Iff.rfl
 
 omit [NumberField E] in
@@ -66,7 +72,7 @@ theorem smul_loc (v : HeightOneSpectrum (𝓞 E)) (σ : NumberField.PlaceDecomp.
     σ • loc E K v x = loc E K v ((σ : K ≃ₐ[E] K) x) := by
   rw [NumberField.PlaceDecomp.smul_def, show loc E K v = algebraMap K _ from rfl,
     IsDedekindDomain.HeightOneSpectrum.algebraMap_adicCompletion]
-  simp only [Function.comp_apply, Algebra.algebraMap_self, RingHom.id_apply, WithVal.equiv_symm_apply]
+  simp only [Function.comp_apply, RingHom.id_apply, WithVal.equiv_symm_apply]
   rw [NumberField.PlaceDecomp.actRingEquiv_coe, WithVal.congr_apply]
   rfl
 

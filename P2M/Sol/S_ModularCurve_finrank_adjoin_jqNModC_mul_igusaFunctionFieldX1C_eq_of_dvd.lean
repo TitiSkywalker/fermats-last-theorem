@@ -1,18 +1,21 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import Theorems.Thm_ModularCurve_exists_algHom_igusaFunctionFieldX1C_apply_eq_jqNModC_and_apply_eq_jqModC
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_mul_eq_zero
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
+public import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
+public import Theorems.Thm_ModularCurve_exists_algHom_igusaFunctionFieldX1C_apply_eq_jqNModC_and_apply_eq_jqModC
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_jqNModC_mul_igusaFunctionFieldX1C_eq_of_dvd
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex TateModule.instModule TateModule.instSMul GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instFinite CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] ModularCurve.JH.torsionGaloisRep_apply CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units TateModule.smul_apply TateModule.coe_mulP TateModule.proj_apply TateModule.coe_add TateModule.coe_sub WeierstrassCurve.tateModuleRepOfBasis_V TateModule.coe_zero TateModule.rep_apply WeierstrassCurve.tateModuleRep_V WeierstrassCurve.tateModuleRepOfBasis_ρ_apply GaloisRep.padicIntToRingLevel_apply TateModule.coe_neg WeierstrassCurve.tateModuleRep_ρ_apply GaloisRepAdic.mk.injEq GaloisRepAdic.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.sizeOf_spec GaloisRepAdic.Equiv.mk.injEq ResidualGaloisRep.mk.sizeOf_spec ResidualGaloisRep.mk.injEq WeierstrassCurve.Affine.Point.galoisRepModuleEnd_apply FreyPackage.mk.sizeOf_spec FreyPackage.mk.injEq ResidualGaloisRep.Equiv.mk.sizeOf_spec ResidualGaloisRep.Equiv.mk.injEq CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply
@@ -149,7 +152,7 @@ theorem le_conj_SL (hΓ : Γ ≤ Gamma0 d) :
   have hγ0 : γ ∈ Gamma0 d := hΓ hγ
   rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, inv_inv, ConjAct.toConjAct_smul]
   have hγ' : ((γ 1 0 : ℤ) : ZMod d) = 0 := by
-    simpa [CongruenceSubgroup.Gamma0_mem] using hγ0
+    simpa using hγ0
   obtain ⟨c, hc⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 hγ'
   have hdet := Matrix.SpecialLinearGroup.det_coe γ
   rw [Matrix.det_fin_two] at hdet
@@ -162,7 +165,7 @@ theorem le_conj_SL (hΓ : Γ ≤ Gamma0 d) :
   rw [coe_slMk_GL, ModularForm.val_heckeDiagMatrix hN]
   have hc' : ((γ 1 0 : ℤ) : ℝ) = d * c := by exact_mod_cast hc
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc'] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hc'] <;> ring
 
 variable {Γ d} in
 
@@ -176,7 +179,7 @@ theorem coe_raise (hΓ : Γ ≤ Gamma0 d) {k : ℤ} (F : ModularForm 𝒮ℒ k) 
       ((d : ℂ) ^ (k - 1))⁻¹ • ((F : ℍ → ℂ) ∣[k] ModularForm.heckeDiagMatrix d) := by
   rw [raise, ModularForm.coe_smul, coe_restrictForm, ModularForm.coe_translate]
   funext τ
-  simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
+  simp only [Pi.smul_apply, Complex.real_smul]
   push_cast
   ring
 
@@ -325,7 +328,7 @@ theorem ev_swapBivar (x y : R) (Φ : Polynomial (Polynomial ℤ)) :
       ((Polynomial.eval₂RingHom (Polynomial.aeval (R := ℤ) x).toRingHom y).comp swapBivar) Φ from rfl]
   congr 1
   refine Polynomial.ringHom_ext' (Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_) ?_ <;>
-    simp [swapBivar, swapInner]
+    simp [swapInner]
 
 variable {ℓ : ℕ} [Fact ℓ.Prime]
 
@@ -707,7 +710,7 @@ theorem le_natDegree_minpoly : ℓ ≤ (minpoly F (J (κ := κ) d (ℓ := ℓ)))
   have hall : ∀ k : ℕ, R.IsRoot (rho ζ (b₀ + k)) := by
     intro k
     induction k with
-    | zero => simpa using (Polynomial.mem_roots hR0).1 hr
+    | zero => exact (Polynomial.mem_roots hR0).1 hr
     | succ k ih =>
       have := hstep _ ih
       rwa [qTwist_rho, add_assoc] at this
@@ -752,7 +755,7 @@ theorem exists_isPrimitiveRoot_units (K : Type*) [Field K] [IsAlgClosed K] (p : 
       rw [Set.mem_singleton_iff] at ha; subst ha; exact ⟨hℓ0⟩
   obtain ⟨r, hr⟩ := hcyc.exists_isPrimitiveRoot (Set.mem_singleton ℓ) (Fact.out : ℓ.Prime).ne_zero
   have hu : IsUnit r := hr.isUnit (Fact.out : ℓ.Prime).ne_zero
-  exact ⟨hu.unit, IsPrimitiveRoot.coe_units_iff.1 (by simpa using hr)⟩
+  exact ⟨hu.unit, IsPrimitiveRoot.coe_units_iff.1 (hr)⟩
 
 end Assembly
 

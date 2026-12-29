@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SiegelFunction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SiegelFunction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_SiegelUnit_siegelFun_add_level
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ theorem qa_ne_zero (N : ℕ) (r s : ℤ) (τ : ℂ) : qa N r s τ ≠ 0 := Compl
 theorem multipliable_one_sub_pow_mul {q : ℂ} (hq : ‖q‖ < 1) (c : ℂ) (k : ℕ) :
     Multipliable fun n : ℕ => 1 - q ^ (n + k) * c := by
   have hs : Summable fun n : ℕ => ‖-(q ^ (n + k) * c)‖ := by
-    simp only [norm_neg, norm_mul, norm_pow, pow_add]
+    simp only [norm_neg, norm_mul, norm_pow]
     have := (summable_geometric_of_lt_one (norm_nonneg _) hq).mul_right (‖q‖ ^ k * ‖c‖)
     refine this.congr fun n => ?_
     ring
@@ -110,7 +116,7 @@ theorem sprod_add_level_left (N : ℕ) (hN : N ≠ 0) (r s : ℤ) {τ : ℂ} (h�
   have hq0 : q ≠ 0 := qq_ne_zero τ
   have hw0 : w ≠ 0 := qa_ne_zero N r s τ
   unfold sprod
-  simp only [qa_add_level_left N hN, ← hqdef, ← hwdef]
+  simp only [qa_add_level_left N hN, ← hwdef]
 
   have ht : ∀ n : ℕ, (1 - q ^ (n + 1) * (q * w)) * (1 - q ^ (n + 1) * (q * w)⁻¹)
       = (1 - q ^ (n + 1 + 1) * w) * (1 - q ^ n * w⁻¹) := by
@@ -120,16 +126,15 @@ theorem sprod_add_level_left (N : ℕ) (hN : N ≠ 0) (r s : ℤ) {τ : ℂ} (h�
   rw [tprod_congr ht]
 
   have hA2 : Multipliable fun n : ℕ => 1 - q ^ (n + 1 + 1) * w := by
-    simpa [add_assoc] using multipliable_one_sub_pow_mul hq w 2
+    simpa using multipliable_one_sub_pow_mul hq w 2
   have hA1 : Multipliable fun n : ℕ => 1 - q ^ (n + 1) * w := multipliable_one_sub_pow_mul hq w 1
   have hB1 : Multipliable fun n : ℕ => 1 - q ^ (n + 1) * w⁻¹ := multipliable_one_sub_pow_mul hq w⁻¹ 1
-  have hB0 : Multipliable fun n : ℕ => 1 - q ^ n * w⁻¹ := by
-    simpa using multipliable_one_sub_pow_mul hq w⁻¹ 0
+  have hB0 : Multipliable fun n : ℕ => 1 - q ^ n * w⁻¹ := multipliable_one_sub_pow_mul hq w⁻¹ 0
 
   rw [hA2.tprod_mul hB0, hA1.tprod_mul hB1,
     tprod_eq_zero_mul' (f := fun n : ℕ => 1 - q ^ (n + 1) * w) hA2,
     tprod_eq_zero_mul' (f := fun n : ℕ => 1 - q ^ n * w⁻¹) hB1]
-  simp only [zero_add, pow_one, pow_zero, one_mul]
+  simp only [pow_one, pow_zero, one_mul]
   field_simp
   ring
 

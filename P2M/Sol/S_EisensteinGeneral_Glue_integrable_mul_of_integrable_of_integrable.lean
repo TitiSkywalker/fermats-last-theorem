@@ -1,23 +1,24 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Theorems.Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Theorems.Thm_NumberField_AdelicFourier_exists_smul_eq_of_isAddHaarMeasure_adeleRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_EisensteinGeneral_Glue_integrable_mul_of_integrable_of_integrable
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -94,7 +95,7 @@ private theorem ch3_ringEquiv_mixedSpace_symm_apply_of_isReal (F : Type) [Field 
   rw [IsometryEquiv.apply_symm_apply]
   have h := congrArg (fun z : mixedEmbedding.mixedSpace F => z.1 ⟨v, hv⟩)
     ((InfiniteAdeleRing.ringEquiv_mixedSpace F).apply_symm_apply y)
-  simp [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] at h
+  simp at h
   exact h
 
 private theorem ch3_ringEquiv_mixedSpace_symm_apply_of_isComplex (F : Type) [Field F]
@@ -105,7 +106,7 @@ private theorem ch3_ringEquiv_mixedSpace_symm_apply_of_isComplex (F : Type) [Fie
   rw [IsometryEquiv.apply_symm_apply]
   have h := congrArg (fun z : mixedEmbedding.mixedSpace F => z.2 ⟨v, hv⟩)
     ((InfiniteAdeleRing.ringEquiv_mixedSpace F).apply_symm_apply y)
-  simp [InfiniteAdeleRing.ringEquiv_mixedSpace_apply] at h
+  simp at h
   exact h
 
 private theorem ch3_continuous_ringEquiv_mixedSpace_symm (F : Type) [Field F] :

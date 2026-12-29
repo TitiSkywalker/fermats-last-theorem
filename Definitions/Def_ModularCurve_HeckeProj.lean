@@ -1,5 +1,11 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_CuspForm_HeckeAlgebra
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_CuspForm_HeckeAlgebra
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 noncomputable section
 
@@ -18,14 +24,14 @@ variable {N}
 
 theorem heckeProj_heckeGen_of_not_dvd (ℓ : Nat.Primes) (h : ¬ (ℓ : ℕ) ∣ N) :
     heckeProj N (heckeGen ℓ) = CuspForm.heckeAlgebra.T ℓ.2 h (Set.notMem_empty _) := by
-  simp [heckeProj, heckeGen, heckeProjGen, h]
+  simp [heckeProj, heckeProjGen, h]
 
 theorem heckeProj_heckeGen_of_dvd (ℓ : Nat.Primes) (h : (ℓ : ℕ) ∣ N) :
     heckeProj N (heckeGen ℓ) = CuspForm.heckeAlgebra.U ℓ.2 h (Set.notMem_empty _) := by
-  simp [heckeProj, heckeGen, heckeProjGen, h]
+  simp [heckeProj, heckeProjGen, h]
 
 theorem heckeProj_C (c : ℤ) : heckeProj N (MvPolynomial.C c) = algebraMap ℤ (CuspForm.heckeAlgebra N 2 ∅) c := by
-  simp [heckeProj]
+  simp
 
 end ModularCurve
 

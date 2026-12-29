@@ -1,10 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelNFunctionField
-import Definitions.Def_ModularCurve_JqCoeff
-import Theorems.Thm_WLight_levelN_structure_package
-import Theorems.Thm_WLight_frickeFunction_modularity_package
-import Theorems.Thm_WLight_frickeFunction_orbit_package
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelNFunctionField
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Theorems.Thm_WLight_levelN_structure_package
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LevelN_valuation_apply_smul_le_one_of_tendsto_div_smul
 
 set_option autoImplicit false
@@ -121,7 +124,7 @@ theorem good_discriminant (N : ℕ) : Good N Δ where
   periodic := by
     have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant
       (natCast_mem_strictPeriods N)
-    simpa using this
+    exact this
   mdiff := CuspForm.discriminant.holo'
   bdd := ModularForm.discriminant_isZeroAtImInfty.isBoundedAtImInfty
 
@@ -177,7 +180,7 @@ theorem jAnalytic_smul (γ : SL(2, ℤ)) (τ : ℍ) : jAnalytic (γ • τ) = jA
   have h12 : ModularForm.discriminant ((γ : GL (Fin 2) ℝ) • τ) =
       denom (γ : GL (Fin 2) ℝ) τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
     have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
-    simpa using this
+    exact this
   have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
   have hΔ : ModularForm.discriminant τ ≠ 0 := ModularForm.discriminant_ne_zero τ
   rw [jAnalytic, jAnalytic, ModularGroup.sl_moeb, h4, h12]
@@ -406,7 +409,7 @@ theorem exists_chart {N : ℕ} [NeZero N] {F : ℍ → ℂ} (hF : Good N F)
     · exact (continuous_const.mul (continuous_pow j)).continuousOn
     · rw [norm_mul, norm_pow]
       gcongr
-      exact le_of_lt (by simpa [Metric.mem_ball, dist_zero_right] using hz)
+      exact le_of_lt (by simpa [dist_zero_right] using hz)
   have huCA : ContinuousAt u 0 :=
     hucont.continuousAt (Metric.ball_mem_nhds _ (by norm_num))
   have hu0 : u 0 = P.coeff (P.order.toNat) := by
@@ -643,7 +646,7 @@ theorem solution
 
   suffices key : ∀ n : ℤ, n < 0 → (E (σ γ z)).coeff n = 0 by
     have := (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero ℂ (D := 0)).mpr key
-    simpa using this
+    exact this
 
   obtain ⟨a, b, hbnz, hzab⟩ := IsFractionRing.div_surjective (A := ModularCurve.LevelN.ring M) z
   have hb0 : ((b : ModularCurve.LevelN.ring M) : UpperHalfPlane → ℂ) ≠ 0 := by
@@ -729,7 +732,7 @@ theorem solution
   have hrel : ∀ τ : UpperHalfPlane, af τ * (h : UpperHalfPlane → ℂ) τ = bf τ * (g : UpperHalfPlane → ℂ) τ := by
     intro τ
     have := congrFun hfun τ
-    simp only [Pi.mul_apply, Pi.pow_apply] at this
+    simp only [Pi.mul_apply] at this
     have hΔ : (ModularForm.discriminant : UpperHalfPlane → ℂ) τ ^ n ≠ 0 := pow_ne_zero _ (ModularForm.discriminant_ne_zero τ)
     have := mul_right_cancel₀ hΔ (by
       calc af τ * (h : UpperHalfPlane → ℂ) τ * (ModularForm.discriminant : UpperHalfPlane → ℂ) τ ^ n

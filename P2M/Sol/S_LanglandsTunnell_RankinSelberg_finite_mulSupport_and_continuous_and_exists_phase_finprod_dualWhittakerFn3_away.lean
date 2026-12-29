@@ -1,44 +1,39 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_LanglandsTunnell_ArchBaseChange
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_LanglandsTunnell_HeckeTate
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_SiegelCoordinates
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_RSCarrierSplit
-import Definitions.Def_AutomorphicForm_UnipotentQuotient
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_DeltaLift
-import Definitions.Def_AutomorphicForm_WhittakerModelLocal
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_StandardGlobalAddCharRat
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_ArchBaseChange
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_LanglandsTunnell_HeckeTate
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_RSCarrierSplit
+public import Definitions.Def_AutomorphicForm_UnipotentQuotient
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_WhittakerModelLocal
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_finite_mulSupport_and_continuous_and_exists_phase_finprod_dualWhittakerFn3_away
 
 set_option autoImplicit false
@@ -318,8 +313,8 @@ theorem finite_setOf_not_mem_localIntegralSet (Y : AdelicGL2 (𝓞 ℚ) ℚ) :
   refine (((Set.finite_iUnion fun i => Set.finite_iUnion fun j => hent Y i j)).union
     (Set.finite_iUnion fun i => Set.finite_iUnion fun j => hent Y⁻¹ i j)).subset ?_
   intro v hv
-  simp only [Set.mem_setOf_eq, mem_localIntegralSet, not_and_or, not_forall] at hv
-  simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [mem_localIntegralSet, not_and_or, not_forall] at hv
+  simp only [Set.mem_union, Set.mem_iUnion]
   rcases hv with ⟨i, j, h⟩ | ⟨i, j, h⟩
   · exact Or.inl ⟨i, j, h⟩
   · refine Or.inr ⟨i, j, ?_⟩
@@ -338,7 +333,7 @@ theorem isOpen_setOf_forall_mem_localIntegralSet :
       ⋂ i, ⋂ j, (fun Y : AdelicGL2 (𝓞 ℚ) ℚ => (((Y⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2) ⁻¹'
         {y | ∀ v : HeightOneSpectrum (𝓞 ℚ), y v ∈ v.adicCompletionIntegers ℚ} := by
     ext Y
-    simp only [Set.mem_setOf_eq, mem_localIntegralSet, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage]
+    simp only [Set.mem_setOf_eq, mem_localIntegralSet, Set.mem_inter_iff, Set.mem_iInter]
     constructor
     · intro h
       exact ⟨fun i j v => (h v).1 i j, fun i j v => (h v).2 i j⟩
@@ -383,7 +378,7 @@ theorem mulSupport_eFam_subset (Y : AdelicGL2 (𝓞 ℚ) ℚ) :
     Function.mulSupport (eFam F SQ Y) ⊆ (S' : Set (HeightOneSpectrum (𝓞 ℚ))) ∪ {v | localAt ℚ v Y ∉ localIntegralSet ℚ v} := by
   intro v hv
   by_contra h
-  simp only [Set.mem_union, Finset.mem_coe, Set.mem_setOf_eq, not_or, not_not] at h
+  simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at h
   apply hv
   by_cases hvS : v ∈ SQ
   · exact eFam_of_mem Y hvS
@@ -480,7 +475,7 @@ theorem continuous_Efun_coe : Continuous fun g : finiteAdelicGL2Subgroup ℚ => 
   by_cases hvS : v ∈ S'
   · have hmem : transposeInv3 (iotaGL (localAt ℚ v (κ g))) ∈ U v := by
       have := hg.2
-      simp only [Set.mem_iInter, Set.mem_preimage] at this
+      simp only [Set.mem_iInter] at this
       exact this v hvS
     exact hU v _ hmem _
   · have hint : localAt ℚ v (κ g) ∈ localIntegralSet ℚ v := hg.1 v

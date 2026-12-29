@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_algHom_forall_apply_mem_iff_of_isAlgebraic
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_algHom_forall_apply_mem_iff_of_isAlgebraic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_ringHom_comp_eq_and_subtype_comp_eq_and_isLocalHom_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -14,7 +19,7 @@ theorem isUnit_iff_inv_mem {K : Type*} [Field K] (W : ValuationSubring K) (y : K
     have hmul : y * (((u⁻¹ : Wˣ) : W) : K) = 1 := by
       have h := congrArg (fun z : W => (z : K)) (u.mul_inv)
       rw [hu] at h
-      simpa using h
+      exact h
     have hy0 : y ≠ 0 := left_ne_zero_of_mul_eq_one hmul
     refine ⟨hy0, ?_⟩
     rw [inv_eq_of_mul_eq_one_right hmul]
@@ -69,7 +74,7 @@ theorem solution
     intro k
     have h1 : (e₀.comp (algebraMap K L)).comp (algebraMap O' K) = (algebraMap K (AlgebraicClosure ℚ)).comp (algebraMap O' K) := by
       ext x
-      simp only [RingHom.comp_apply, hKL, hKQ, hj_def]
+      simp only [RingHom.comp_apply, hKL, hKQ]
       exact congrArg (fun f : O' →+* AlgebraicClosure ℚ => f x) he₀
     have h2 : e₀.comp (algebraMap K L) = algebraMap K (AlgebraicClosure ℚ) :=
       IsLocalization.ringHom_ext (nonZeroDivisors O') h1

@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_TwoChartCech
-import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
-import Theorems.Thm_TwoChartCech_kerMap_injective_of_H0_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_TwoChartCech
+public import Theorems.Thm_TwoChartCech_Sections_finite_H1_of_chartFinite
+public import Theorems.Thm_TwoChartCech_kerMap_injective_of_H0_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TwoChartCech_Sections_finite_H0_of_chartFinite
 
 set_option autoImplicit false
@@ -190,7 +195,7 @@ theorem evalUnit_invert_toLaurent {w : A} (hw : u * w = 1) (p : R[X]) :
     apply Polynomial.algHom_ext
     simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom,
       Polynomial.toLaurentAlg_apply, Polynomial.toLaurent_X, LaurentPolynomial.invert_T,
-      Polynomial.aeval_X, evalUnitAlg_apply]
+      Polynomial.aeval_X]
 
     have h1 := evalUnit_T_neg_one_mul (R := R) u hu
     calc evalUnit u hu (T (-1) : R[T;T⁻¹]) = evalUnit u hu (T (-1) : R[T;T⁻¹]) * (u * w) := by rw [hw, mul_one]

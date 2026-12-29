@@ -1,20 +1,22 @@
-import Mathlib
-import Definitions.Def_ArtinL_Conductor
-import Definitions.Def_ArtinL_Abelian
-import Theorems.Thm_ArtinL_trace_restrict_invariants_eq_inv_card_mul_sum_trace
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
-import Theorems.Thm_ValuationSubring_exists_heightOneSpectrum_asIdeal_eq_and_eq_valuationSubring_of_forall_mem_iff_valuation_lt_one
-import Theorems.Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_stabilizer_asIdeal_eq_decompositionSubgroup_valuationSubring
-import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_inertia_asIdeal_pow_succ_eq_map_subtype_lowerRamificationGroup
-import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
-import Theorems.Thm_NumberField_PlaceDecomp_finsum_card_lowerRamificationGroup_mul_apply_map_eq_of_restrict
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_Conductor
+public import Definitions.Def_ArtinL_Abelian
+public import Theorems.Thm_ArtinL_trace_restrict_invariants_eq_inv_card_mul_sum_trace
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom
+public import Theorems.Thm_ValuationSubring_exists_heightOneSpectrum_asIdeal_eq_and_eq_valuationSubring_of_forall_mem_iff_valuation_lt_one
+public import Theorems.Thm_ValuationSubring_map_restrictNormalHom_decompositionSubgroup_eq
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_stabilizer_asIdeal_eq_decompositionSubgroup_valuationSubring
+public import Theorems.Thm_Ideal_inertia_pow_succ_eq_map_lowerRamificationGroup_of_dense
+public import Theorems.Thm_IsDedekindDomain_HeightOneSpectrum_inertia_asIdeal_pow_succ_eq_map_subtype_lowerRamificationGroup
+public import Theorems.Thm_NumberField_PlaceDecomp_exists_restrict_decomp_surjective_of_tower
+public import Theorems.Thm_NumberField_PlaceDecomp_finsum_card_lowerRamificationGroup_mul_apply_map_eq_of_restrict
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_codimInvariants_add_swanConductor_eq_finsum_card_mul_sub_sum_trace_of_comp_restrictNormalHom
 attribute [-instance] FixedPoints.isLocalRing_subring FixedPoints.isLocalHom_subring_subtype
 attribute [-simp] IsLocalRing.lowerRamificationGroup_subgroupOf IsLocalRing.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_map_subtype ValuationSubring.lowerRamificationGroup_subgroupOf
@@ -105,7 +107,7 @@ theorem finrank_invariants_eq_inv_card_mul_sum_trace (θ : G →* GL (Fin n) ℂ
   have key := ArtinL.trace_restrict_invariants_eq_inv_card_mul_sum_trace π S 1 h1
   have hid : (π 1).restrict h1 = LinearMap.id := by
     ext v
-    simp only [LinearMap.restrict_coe_apply, map_one, LinearMap.id_coe, id_eq]
+    simp only [map_one, LinearMap.id_coe, id_eq]
     rfl
   rw [hid, LinearMap.trace_id] at key
   rw [key]
@@ -177,7 +179,7 @@ theorem mem_ker_of_forall_smul_eq (hρ : GaloisFactorsThroughFiniteLevel ρ) {σ
     rw [IntermediateField.mem_fixingSubgroup_iff]
     intro x hx
     have := congrArg (fun y : ArtinL.splittingField ρ => (y : ℚbar)) (h ⟨x, hx⟩)
-    simpa using this
+    exact this
   have key := InfiniteGalois.fixingSubgroup_fixedField (⟨ρ.ker, isClosed_ker ρ hρ⟩ : ClosedSubgroup Γℚ)
   change (IntermediateField.fixedField ρ.ker).fixingSubgroup = ρ.ker at key
   rwa [key] at hfix
@@ -736,7 +738,7 @@ lemma finsum_nat_eq_zero_add {M : Type*} [AddCommMonoid M] (a : ℕ → M) (h : 
   rw [finsum_eq_sum_of_support_subset a (s := Finset.range (J + 1)) fun j hj => by
       by_contra h'; simp only [Finset.coe_range, Set.mem_Iio, not_lt] at h'; exact hj (hJ j (by omega)),
     finsum_eq_sum_of_support_subset (fun i => a (i + 1)) (s := Finset.range J) fun i hi => by
-      by_contra h'; simp only [Finset.coe_range, Set.mem_Iio, not_lt] at h'; exact hi (hJ (i + 1) (by omega)),
+      by_contra h'; simp only [Finset.coe_range, Set.mem_Iio] at h'; exact hi (hJ (i + 1) (by omega)),
     Finset.sum_range_succ']
   ac_rfl
 
@@ -810,7 +812,7 @@ lemma exists_forall_inertia_pow_eq_bot (L : Type) [Field L] [NumberField L] (Q :
       exact hmem
     have ha : g (a : L) = a := congrArg ((↑) : 𝓞 L → L) (hfix a)
     have hb' : g (b : L) = b := congrArg ((↑) : 𝓞 L → L) (hfix b)
-    simp [map_div₀, ha, hb']
+    simp [ha, hb']
   choose! m hm using hg
   refine ⟨Finset.univ.sup m, fun j hj => le_bot_iff.mp fun g hgm => ?_⟩
   by_contra hg1
@@ -965,7 +967,7 @@ theorem mem_inertia_smul_pow_iff' (x g : G) (I : Ideal B) (k : ℕ) :
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, ← mul_smul, ← mul_smul,
       inv_smul_smul] at this
     rw [Submodule.mem_toAddSubgroup]
-    simpa [mul_assoc] using this
+    simpa using this
   · intro hg y
     have := hg (x⁻¹ • y)
     rw [Submodule.mem_toAddSubgroup] at this ⊢

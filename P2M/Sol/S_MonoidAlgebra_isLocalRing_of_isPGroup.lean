@@ -1,13 +1,19 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-import Mathlib.RingTheory.Nakayama
-import Mathlib.RingTheory.Finiteness.Ideal
-import Mathlib.RingTheory.Finiteness.Finsupp
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.Algebra.Ring.GeomSum
-import P2M.Util
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.RingTheory.Finiteness.Ideal
+public import Mathlib.RingTheory.Finiteness.Finsupp
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.Algebra.Ring.GeomSum
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidAlgebra_isLocalRing_of_isPGroup
 
 set_option autoImplicit false

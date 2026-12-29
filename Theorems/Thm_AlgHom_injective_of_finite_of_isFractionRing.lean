@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_AlgHom_injective_of_finite_of_isFractionRing
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_injective_of_finite_of_isFractionRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 universe u
 theorem AlgHom.injective_of_finite_of_isFractionRing {k A B K : Type u} [Field k]

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_ModularCurve_UVCrossingGaussOrder
-import Definitions.Def_ModularCurve_UVCrossingDominantIndices
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_ModularCurve_UVCrossingGaussOrder
+public import Definitions.Def_ModularCurve_UVCrossingDominantIndices
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_gaussOrder_scaled_eq_repGaussOrder_normalForm
 
 set_option maxHeartbeats 800000
@@ -88,8 +94,8 @@ variable {W : Type*} [CommRing W]
 
 noncomputable abbrev ij (i j : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 i + Finsupp.single 1 j
 
-theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp [ij]
-theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp [ij]
+theorem ij_apply_zero (i j : ℕ) : ij i j 0 = i := by simp
+theorem ij_apply_one (i j : ℕ) : ij i j 1 = j := by simp
 
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext k
@@ -122,7 +128,7 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
   · rw [if_pos (hle.2 h), if_pos h, one_mul]
     congr 1
     rw [eq_ij (d - ij 1 1)]
-    simp [ij]
+    simp
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
@@ -154,7 +160,7 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       (fun k => by
         have := hoff (i + k) (j + k)
         simpa [Nat.add_assoc] using this) 0
-    simpa using this
+    exact this
   have hGzero : G = 0 := by
     ext d; rw [eq_ij d, hG0, map_zero]
   rw [hGzero, mul_zero] at hG
@@ -284,13 +290,13 @@ theorem annulusWeight_diag_U (e t : ℕ) (ht : t ≤ e) (i k : ℕ) :
     annulusWeight e t (ij (i + k) k) = i * t + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem annulusWeight_diag_V (e t : ℕ) (ht : t ≤ e) (j k : ℕ) :
     annulusWeight e t (ij k (j + k)) = j * (e - t) + k * e := by
   simp only [annulusWeight, ij_apply_zero, ij_apply_one]
   have : k * (e - t) + k * t = k * e := by rw [← mul_add, Nat.sub_add_cancel ht]
-  nlinarith [this]
+  linarith [this]
 
 theorem min_le_v_H_U (v : AddValuation W ℕ∞) (π : W) (e t : ℕ) (ht : t ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v π)
     (F : MvPowerSeries (Fin 2) W) {H : ℕ → ℕ → W}

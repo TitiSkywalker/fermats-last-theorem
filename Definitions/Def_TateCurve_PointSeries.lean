@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_TateCurve_QSeries
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_QSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -125,7 +131,7 @@ theorem summable_comp_zpow_mul [CompleteSpace K] {F : K → K} (hq0 : q ≠ 0) (
     refine squeeze_zero_norm' ?_ hlim
     filter_upwards [hpow.eventually_lt_const hu'] with n hn
 
-    have hqpos : (0 : ℝ≥0) < ‖q‖₊ := by simpa [pos_iff_ne_zero] using hq0
+    have hqpos : (0 : ℝ≥0) < ‖q‖₊ := by simpa using hq0
     have hqn : (0 : ℝ≥0) < ‖q‖₊ ^ (n + 1) := pow_pos hqpos _
     have hnlt : ‖q‖₊ ^ (n + 1) < ‖u‖₊ := by
       have h1 : ‖q‖₊ ^ (n + 1) ≤ ‖q‖₊ ^ n :=

@@ -1,14 +1,18 @@
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_FLTPrelim_Ramification
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.HopfAlgebra.TensorProduct
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.RingTheory.Flat.Stability
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.PrimitiveElement
-import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_Flat
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Flat.Stability
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.PrimitiveElement
+public import Theorems.Thm_HopfAlgebra_exists_finiteFlat_quotient_of_forall_fixing_smul_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRep_exists_finset_forall_dvr_finiteFlat_inertia_displacement_quotient_of_finiteFlatHopf
 attribute [-instance] instIsScalarTowerTensorProduct_definitions AlgebraicClosure.Rat.isGalois
 attribute [-simp] closureCounit_apply genericFibreAlgHom_tmul tensorInclusion_closureComul coe_closureAntipode_apply tensorToGenericFibre_tmul tensorInclusion_tmul mem_flatClosure_iff
@@ -365,7 +369,7 @@ theorem mem_of_isIntegral_int {K : Type*} [Field K] (A : ValuationSubring K)
   have hle : ∀ n : ℤ, A.valuation ((n : K)) ≤ 1 := fun n =>
     (A.valuation_le_one_iff _).mpr (intCast_mem A.toSubring n)
   have halg : ∀ n : ℤ, algebraMap ℤ K n = (n : K) := fun n => by
-    simp [eq_intCast]
+    simp
   by_cases hn : f.natDegree = 0
   · rw [Polynomial.natDegree_eq_zero] at hn
     obtain ⟨c, rfl⟩ := hn

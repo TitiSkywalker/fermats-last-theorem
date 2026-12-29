@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_eq_sum_hasArchCharacterAt_archWeightCharAt_of_isCuspConstituent
 
@@ -408,7 +414,7 @@ def rotMat (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
 
 theorem det_rotMat (θ : ℝ) : (rotMat θ).det = 1 := by
   rw [Matrix.det_fin_two, rotMat_apply_00, rotMat_apply_01, rotMat_apply_10, rotMat_apply_11]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 theorem continuous_rotMat_apply (i j : Fin 2) : Continuous fun θ : ℝ => rotMat θ i j := by
   fin_cases i <;> fin_cases j
@@ -480,7 +486,7 @@ theorem rotSO_surjective : Function.Surjective rotSO := by
   have hnorm : ‖z‖ = 1 := by
     have : Complex.normSq z = 1 := by
       rw [hz, Complex.normSq_mk]
-      nlinarith [hab]
+      linarith [hab]
     have h2 : ‖z‖ ^ 2 = 1 := by rw [← Complex.normSq_eq_norm_sq]; exact this
     have h3 : 0 ≤ ‖z‖ := norm_nonneg z
     nlinarith [h2, h3]
@@ -591,7 +597,7 @@ theorem continuous_adelicRot {w : InfinitePlace F} (hw : w.IsReal)
     intro v
     by_cases hv : v = w
     · subst hv
-      simp only [Function.update_self, rotAt_coe_apply]
+      simp only [Function.update_self]
       exact (isometryEquivRealOfIsReal hw).symm.continuous.comp (continuous_rotMat_apply i j)
     · simp only [Function.update_of_ne hv]
       exact continuous_const

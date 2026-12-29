@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_CubicInduction_inducedE3_eq_pow_three_mul_of_fibre_eq_pow_inertiaDeg_mul
+module
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_CubicInduction_inducedE3_eq_pow_three_mul_of_fibre_eq_pow_inertiaDeg_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

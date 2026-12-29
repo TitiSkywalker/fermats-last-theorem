@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Theorems.Thm_ModularCurve_transcendental_jq
-import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
-import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_Polynomial_squarefree_of_squarefree_map
-import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_not_dvd
-import Theorems.Thm_IsIntegrallyClosed_isReduced_quotient_span_singleton_of_squarefree_minpoly
-import Theorems.Thm_ModularCurve_IgusaScheme_exists_mul_mem_adjoin_jFull_jqN
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgFin
-import Theorems.Thm_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgInf
-import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_Subalgebra_isReduced_tensor_of_separable
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Theorems.Thm_ModularCurve_transcendental_jq
+public import Theorems.Thm_GaloisRep_isPrincipalIdealRing_ratLocalizedAt
+public import Theorems.Thm_GaloisRep_irreducible_natCast_ratLocalizedAt
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Theorems.Thm_IsIntegrallyClosed_isDiscreteValuationRing_localization_of_mem_associatedPrimes
+public import Theorems.Thm_Polynomial_squarefree_of_squarefree_map
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_separable_map_ratFunc_of_not_dvd
+public import Theorems.Thm_IsIntegrallyClosed_isReduced_quotient_span_singleton_of_squarefree_minpoly
+public import Theorems.Thm_ModularCurve_IgusaScheme_exists_mul_mem_adjoin_jFull_jqN
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgFin
+public import Theorems.Thm_ModularCurve_IgusaScheme_isIntegrallyClosed_chartAlgInf
+public import Theorems.Thm_ModularCurve_IgusaScheme_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_Subalgebra_isReduced_tensor_of_separable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
 attribute [-simp] ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.jqNModC_one ModularCurve.qExpandAlgHomC_apply AlgebraicCurve.Place.mk.injEq AlgebraicCurve.Divisor.degree_single AlgebraicCurve.Divisor.smul_single AlgebraicCurve.Place.smul_toValuationSubring AlgebraicCurve.Place.heightOneSpectrum_asIdeal AlgebraicCurve.Place.coe_algebraMap AlgebraicCurve.Place.ord_one AlgebraicCurve.Place.coe_smulRingEquiv_apply AlgebraicCurve.Pic0.coe_degZeroSMulHom AlgebraicCurve.Place.deg_smul AlgebraicCurve.Pic0.mk_zero AlgebraicCurve.Place.mk.sizeOf_spec AlgebraicCurve.Divisor.degree_smul AlgebraicCurve.Pic0.mk_add
@@ -151,7 +155,7 @@ theorem isIntegral_jNFull : IsIntegral (jRing N ℓ) (jNFull N) := by
   change algebraMap FN (LaurentSeries ℚ) (Polynomial.eval₂ (algebraMap (jRing N ℓ) FN) (jNFull N)
     (data.Φ.map (intPolyToJRing N ℓ))) = ((0 : FN) : LaurentSeries ℚ)
   rw [Polynomial.eval₂_map, Polynomial.hom_eval₂, laurent_algebraMap_intPolyToJRing]
-  simpa using data.eval_eq_zero
+  exact data.eval_eq_zero
 
 theorem aeval_jNFull_map_intPolyToJRing (data : ModularPolynomialData N) :
     Polynomial.aeval (jNFull N) (data.Φ.map (intPolyToJRing N ℓ)) = 0 := by
@@ -159,7 +163,7 @@ theorem aeval_jNFull_map_intPolyToJRing (data : ModularPolynomialData N) :
   change algebraMap FN (LaurentSeries ℚ) (Polynomial.eval₂ (algebraMap (jRing N ℓ) FN) (jNFull N)
     (data.Φ.map (intPolyToJRing N ℓ))) = ((0 : FN) : LaurentSeries ℚ)
   rw [Polynomial.eval₂_map, Polynomial.hom_eval₂, laurent_algebraMap_intPolyToJRing]
-  simpa using data.eval_eq_zero
+  exact data.eval_eq_zero
 
 end IgusaScheme
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
@@ -194,7 +198,7 @@ theorem natCast_ell_ne_zero_jRing : (ℓ : jRing N ℓ) ≠ 0 := by
   intro h
   apply natCast_ell_ne_zero_FN N ℓ
   have h' := congrArg (fun x : jRing N ℓ => (x : FN)) h
-  simpa using h'
+  exact h'
 
 abbrev GaussRing : Type := Localization.AtPrime (gaussPrime N ℓ)
 
@@ -219,7 +223,7 @@ theorem isUnit_algebraMap_primeCompl (s : (gaussPrime N ℓ).primeCompl) :
   apply isUnit_iff_ne_zero.mpr
   intro h
   apply s.2
-  have : (s : jRing N ℓ) = 0 := Subtype.val_injective (by simpa [algebraMap_jRing_apply] using h)
+  have : (s : jRing N ℓ) = 0 := Subtype.val_injective (by simpa using h)
   rw [this]
   exact Ideal.zero_mem _
 
@@ -358,7 +362,7 @@ theorem psiR_ne_zero_of_not_mem {s : jRing N ℓ} (hs : s ∉ gaussPrime N ℓ) 
     dsimp only at hat
     rw [← hat] at hn ⊢
     rw [psiZL, IsLocalization.lift_mk'] at hn
-    simp only [Units.mul_left_eq_zero, eq_intCast] at hn
+    simp only [Units.mul_left_eq_zero] at hn
     have ha : (ℓ : ℤ) ∣ a := (CharP.intCast_eq_zero_iff 𝔽 ℓ a).mp hn
     obtain ⟨b, rfl⟩ := ha
     rw [IsLocalization.mk'_eq_mul_mk'_one, map_mul, map_natCast]
@@ -397,7 +401,7 @@ theorem psi_comp_intPolyToJRing :
         (Polynomial.mapRingHom (Int.castRingHom 𝔽)) := by
   apply Polynomial.ringHom_ext
   · intro a
-    simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C, eq_intCast, map_intCast]
+    simp only [RingHom.comp_apply, Polynomial.coe_mapRingHom, eq_intCast, map_intCast]
   · rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply, Polynomial.coe_mapRingHom,
       Polynomial.map_X]
     have hX : intPolyToJRing N ℓ Polynomial.X = jElt N ℓ := by simp [intPolyToJRing]
@@ -632,7 +636,7 @@ def jInvElt : jInvRing N ℓ := ⟨jInv N, Algebra.self_mem_adjoin_singleton _ _
 
 theorem jInvRingEquiv_X : jInvRingEquiv N ℓ Polynomial.X = jInvElt N ℓ := by
   apply Subtype.ext
-  simp [jInvElt]
+  simp
 
 theorem psiR_natCast_ell : psiR N ℓ (ℓ : jRing N ℓ) = 0 := by
   rw [map_natCast]
@@ -797,7 +801,7 @@ theorem intPolyToFN_eq_aeval_map (c : ℤ[X]) :
   have h : intPolyToFN N ℓ = (aeval (jFull N)).toRingHom.comp (mapRingHom (algebraMap ℤ ℤℓ)) := by
     apply Polynomial.ringHom_ext
     · intro a
-      simp [intPolyToFN, intPolyToJRing]
+      simp [intPolyToJRing]
     · simp only [intPolyToFN, intPolyToJRing, RingHom.comp_apply, AlgHom.toRingHom_eq_coe,
         AlgHom.coe_toRingHom, aeval_X, coe_mapRingHom, Polynomial.map_X]
       rfl
@@ -824,7 +828,7 @@ theorem natDegree_coeff_le (data : ModularPolynomialData N) (b : ℕ) :
     (data.Φ.coeff b).natDegree ≤ coeffDegBound N data := by
   by_cases hb : b ∈ data.Φ.support
   · exact Finset.le_sup (f := fun b => (data.Φ.coeff b).natDegree) hb
-  · have : data.Φ.coeff b = 0 := by simpa [Polynomial.mem_support_iff] using hb
+  · have : data.Φ.coeff b = 0 := by simpa using hb
     rw [this, natDegree_zero]
     exact Nat.zero_le _
 
@@ -836,7 +840,7 @@ theorem isIntegral_jInvRing_jInv_pow_mul_jNFull (data : ModularPolynomialData N)
       (jInv N ^ coeffDegBound N data * jNFull N) = 0 := by
     have := scaleRoots_eval₂_eq_zero (RingHom.id FN) (s := jInv N ^ coeffDegBound N data)
       (p := PhiF N ℓ data) (r := jNFull N) (eval_jNFull_PhiF N ℓ data)
-    simpa using this
+    exact this
   have hn : (PhiF N ℓ data).natDegree = data.Φ.natDegree := (data.monic).natDegree_map _
   have hlifts : (PhiF N ℓ data).scaleRoots (jInv N ^ coeffDegBound N data) ∈
       Polynomial.lifts (algebraMap (jInvRing N ℓ) FN) := by
@@ -925,7 +929,7 @@ theorem ker_zlToZMod : RingHom.ker (zlToZMod ℓ) = Ideal.span {(ℓ : ℤℓ)} 
     dsimp only at hat
     rw [← hat] at hx ⊢
     rw [zlToZMod, IsLocalization.lift_mk'] at hx
-    simp only [Units.mul_left_eq_zero, eq_intCast] at hx
+    simp only [Units.mul_left_eq_zero] at hx
     have ha : (ℓ : ℤ) ∣ a := (ZMod.intCast_zmod_eq_zero_iff_dvd a ℓ).mp hx
     obtain ⟨b, rfl⟩ := ha
     rw [IsLocalization.mk'_eq_mul_mk'_one, map_mul, map_natCast]
@@ -967,7 +971,7 @@ theorem isReduced_chartAlgInf_tensor (hℓN : ¬ ℓ ∣ N)
   have hαA : ∃ s ∉ Ideal.span {algebraMap ℤℓ (jInvRing N ℓ) ℓ}, (s : FN) * jNFull N ∈ chartAlgInf N ℓ := by
     rw [e2]
     refine ⟨jInvElt N ℓ ^ coeffDegBound N data, jInvElt_pow_notMem N ℓ _, ?_⟩
-    simpa [jInvElt] using jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data
+    simpa using jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data
   have hmax : (Ideal.span {algebraMap (jInvRing N ℓ) (GaussRing N ℓ)
       (algebraMap ℤℓ (jInvRing N ℓ) ℓ)}).IsMaximal := by
     rw [e]

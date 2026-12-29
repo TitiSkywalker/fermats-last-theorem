@@ -1,14 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_HaarQuotient
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_HaarQuotient_lintegral_eq_lintegral_lintegral_mul_out
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_hasSum_cell_terms_rsLocalIntegral
 
 set_option autoImplicit false
@@ -162,7 +162,7 @@ private theorem map_scaled_eq_span (ϖ : v.adicCompletionIntegers ℚ) :
         (integersAdd v)).map (integersAddEquiv (v := v)).toAddMonoidHom =
       (Ideal.span {ϖ} : Ideal (v.adicCompletionIntegers ℚ)).toAddSubgroup := by
   ext y
-  simp only [AddSubgroup.mem_map, AddSubgroup.mem_addSubgroupOf, Submodule.mem_toAddSubgroup,
+  simp only [AddSubgroup.mem_addSubgroupOf, Submodule.mem_toAddSubgroup,
     Ideal.mem_span_singleton]
   constructor
   · rintro ⟨x, hx, rfl⟩
@@ -220,13 +220,13 @@ private theorem diagZ_mul_unipotentGL2 (π : K) (hπ : π ≠ 0) (m : ℤ) (x : 
     UnramifiedWhittaker.diagZ π hπ m * AutomorphicForm.unipotentGL2 x =
       AutomorphicForm.unipotentGL2 (π ^ m * x) * UnramifiedWhittaker.diagZ π hπ m := by
   apply Units.ext
-  simp only [Units.val_mul, diagZ_coe, AutomorphicForm.unipotentGL2_coe]
+  simp only [Units.val_mul, diagZ_coe]
   simp
 
 private theorem scalarPi_commute_unipotentGL2 (π : K) (hπ : π ≠ 0) (x : K) :
     Commute (UnramifiedWhittaker.scalarPi π hπ) (AutomorphicForm.unipotentGL2 x) := by
   apply Units.ext
-  simp only [Units.val_mul, scalarPi_coe, AutomorphicForm.unipotentGL2_coe]
+  simp only [Units.val_mul, scalarPi_coe]
   simp [mul_comm]
 
 private theorem torus_mul_unipotentGL2 (π : K) (hπ : π ≠ 0) (p : ℤ × ℤ) (x : K) :
@@ -271,7 +271,7 @@ private theorem scalarPi_zpow_coe (π : K) (hπ : π ≠ 0) (m : ℤ) :
   | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast, scalarPi_pow_coe]; simp
   | negSucc n =>
     rw [zpow_negSucc, ← inv_pow, scalarPi_inv, scalarPi_pow_coe]
-    simp [zpow_negSucc, inv_pow]
+    simp [zpow_negSucc]
 
 private theorem torus_coe (π : K) (hπ : π ≠ 0) (m₁ m₂ : ℤ) :
     ((UnramifiedWhittaker.diagZ π hπ (m₁ - m₂) * UnramifiedWhittaker.scalarPi π hπ ^ m₂ :
@@ -335,7 +335,7 @@ private theorem cell_bottom_row (p : ℤ × ℤ) (x : F) (k : GL (Fin 2) F) (j :
         GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 j =
       π ^ p.2 * (k : Matrix (Fin 2) (Fin 2) F) 1 j := by
   rw [Units.val_mul, Units.val_mul, AutomorphicForm.unipotentGL2_coe, torus_coe_pair]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 private theorem valued_det_cell (hπ1 : Valued.v π = WithZero.exp (-1 : ℤ)) (p : ℤ × ℤ) (x : F) (k : GL (Fin 2) F)
     (hdet : Valued.v (k : Matrix (Fin 2) (Fin 2) F).det = 1) :
@@ -557,7 +557,7 @@ private theorem measure_eq_card_quotient_mul (μ : Measure A) [μ.IsAddLeftInvar
         QuotientAddGroup.eq.mp (by rw [QuotientAddGroup.mk, Quotient.out_eq'])
       rw [AddSubgroup.mem_addSubgroupOf] at hmem
       refine ⟨-(r q) + a, hmem, ?_⟩
-      simp [r, vadd_eq_add]
+      simp [vadd_eq_add]
     · intro ha
       obtain ⟨q, hq⟩ := Set.mem_iUnion.mp ha
       obtain ⟨c, hc, rfl⟩ := hq
@@ -570,13 +570,13 @@ private theorem measure_eq_card_quotient_mul (μ : Measure A) [μ.IsAddLeftInvar
     have hmem : -(Quotient.out q : B) + (Quotient.out q' : B) ∈ C.addSubgroupOf B := by
       rw [AddSubgroup.mem_addSubgroupOf]
       have : -(r q) + r q' = c + -c' := by
-        simp only [vadd_eq_add] at he
+        simp only at he
         have h2 : r q' = r q + c - c' := by
           rw [eq_sub_iff_add_eq]
           exact he
         rw [h2]
         abel
-      simpa [r] using this ▸ C.add_mem hc (C.neg_mem hc')
+      simpa using this ▸ C.add_mem hc (C.neg_mem hc')
     have := QuotientAddGroup.eq.mpr hmem
     rwa [QuotientAddGroup.out_eq', QuotientAddGroup.out_eq'] at this
   rw [hcover, measure_iUnion hdisj fun q => hC.const_vadd (r q)]
@@ -925,7 +925,7 @@ private theorem exists_triangular (K : Subgroup (GL (Fin 2) F)) (hK : ∀ k, k �
     rw [Units.val_mul, hg, hd0]
     simp only [swap, mkUnit_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
   · by_cases hcd : c / d ∈ O
     ·
       refine ⟨shear (-(c / d)), (hK _).mpr (shear_isIntegralUnit (neg_mem hcd)), a - b * (c / d), b, d, ?_, hd0, ?_⟩
@@ -938,7 +938,7 @@ private theorem exists_triangular (K : Subgroup (GL (Fin 2) F)) (hK : ∀ k, k �
       · rw [Units.val_mul, hg]
         simp only [shear, mkUnit_coe]
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
     ·
       have hdc : (c / d)⁻¹ ∈ O := (O.mem_or_inv_mem (c / d)).resolve_left hcd
       have hc0 : c ≠ 0 := by
@@ -959,7 +959,7 @@ private theorem exists_triangular (K : Subgroup (GL (Fin 2) F)) (hK : ∀ k, k �
       · rw [← mul_assoc, Units.val_mul, Units.val_mul, hg]
         simp only [swap, shear, mkUnit_coe]
         ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
 
 private theorem exists_cover (K : Subgroup (GL (Fin 2) F)) (hK : ∀ k, k ∈ K ↔ IsIntegralUnit O k) {ϖ : F}
     (hfac : ∀ x : F, x ≠ 0 → ∃ (m : ℤ) (u : Oˣ), x = ϖ ^ m * ((u : O) : F)) (g : GL (Fin 2) F) :
@@ -978,7 +978,7 @@ private theorem exists_cover (K : Subgroup (GL (Fin 2) F)) (hK : ∀ k, k ∈ K 
     have hϖ₂ : ϖ ^ m₂ ≠ 0 := left_ne_zero_of_mul (hu₂ ▸ hδ)
     simp only [diagUnits, mkUnit_coe]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hu₁, hu₂]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hu₁, hu₂]
     field_simp
   have hg : (g : Matrix (Fin 2) (Fin 2) F) =
       ((g * k₁ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) * ((k₁⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
@@ -1093,7 +1093,7 @@ private theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
   have hsub : U ⊆ (fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by
     intro x hx
     refine ⟨(x : G) * g, interior_subset hx, ((x₀ : G) * g)⁻¹, Set.inv_mem_inv.mpr (interior_subset hx₀), ?_⟩
-    simp [mul_assoc]
+    simp
   calc coeff H μH n * μH U ≤ coeff H μH n * μH ((fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹))) :=
         mul_le_mul_right (measure_mono hsub) _
     _ = coeff H μH n * μH (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by rw [measure_preimage_mul_right]
@@ -1270,7 +1270,7 @@ variable {H K : Subgroup G}
 private theorem setBuilder_eq_mul (H K : Subgroup G) :
     {g : G | ∃ n ∈ H, ∃ k ∈ K, g = n * k} = (H : Set G) * (K : Set G) := by
   ext g
-  simp only [Set.mem_setOf_eq, Set.mem_mul, SetLike.mem_coe]
+  simp only [Set.mem_setOf_eq, Set.mem_mul]
   constructor
   · rintro ⟨n, hn, k, hk, rfl⟩
     exact ⟨n, hn, k, hk, rfl⟩
@@ -1279,7 +1279,7 @@ private theorem setBuilder_eq_mul (H K : Subgroup G) :
 
 private theorem mem_mul_singleton_mul {t g : G} :
     g ∈ ((H : Set G) * {t}) * (K : Set G) ↔ ∃ n ∈ H, ∃ k ∈ K, g = n * t * k := by
-  simp only [Set.mem_mul, Set.mem_singleton_iff, SetLike.mem_coe]
+  simp only [Set.mem_mul, SetLike.mem_coe]
   constructor
   · rintro ⟨_, ⟨n, hn, _, rfl, rfl⟩, k, hk, rfl⟩
     exact ⟨n, hn, k, hk, rfl⟩
@@ -1460,7 +1460,7 @@ private theorem coe_range_unipotentGL2Hom :
   · rintro ⟨y, rfl⟩
     change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
       Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
+    simp
   · rintro ⟨h00, h10, h11⟩
     refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
     change unipotentGL2 (Units.val g 0 1) = g

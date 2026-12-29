@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_SmallExtensionTangentCoords
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_trivSqZeroExt_map_apply
 
 set_option autoImplicit false
@@ -26,8 +32,8 @@ theorem solution
   | zero => simp only [map_zero, LinearMap.zero_apply]
   | tmul m t =>
       simp only [vPart, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, TensorProduct.map_tmul, LinearMap.id_coe,
-        tensorToDualHom_tmul, LinearMap.comp_apply]
+        tensorToDualHom_tmul]
       congr 1
       show ξ ((TrivSqZeroExt.sndHom (ResidueField T') V) (TrivSqZeroExt.map φV t)) = ξ (φV ((TrivSqZeroExt.sndHom (ResidueField T') V) t))
-      simp [TrivSqZeroExt.sndHom, TrivSqZeroExt.snd_map]
+      simp [TrivSqZeroExt.snd_map]
   | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]

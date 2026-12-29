@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_ProjSpace
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_ProjSpace
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_Point_flat_comp_of_ideal_basicOpen_eq_span
 
 set_option autoImplicit false
@@ -137,7 +142,7 @@ theorem solution
             (algebraMap A (MvPolynomial (Fin (n + 1)) A))))) := by
     rw [← algebraMap_away_eq]
     refine RingHom.ext fun r => ?_
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
+    simp only [CommRingCat.hom_ofHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
       RingHom.coe_coe]
     rw [Ideal.quotientEquiv_mk]
     rfl

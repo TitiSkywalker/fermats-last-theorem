@@ -1,12 +1,16 @@
-import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
-import Definitions.Def_CerednikDrinfeld_MumfordQuotient
-import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
-import Definitions.Def_AlgebraicCurve_Correspondence
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_Place_eq_of_toValuationSubring_le
-import Theorems.Thm_CerednikDrinfeld_Omega_restrictAlong_place_eq_smul_inv_and_inertiaDegAlong_eq_one_of_forall_mem_iff
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_DrinfeldHolomorphic
+public import Definitions.Def_CerednikDrinfeld_OmegaOrdAt
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_Place_eq_of_toValuationSubring_le
+public import Theorems.Thm_CerednikDrinfeld_Omega_restrictAlong_place_eq_smul_inv_and_inertiaDegAlong_eq_one_of_forall_mem_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Omega_pullbackAlong_single_place_eq_sum_of_forall_ord_mul_card_stabilizer_eq_of_algEquiv
 
 set_option autoImplicit false
@@ -54,7 +58,7 @@ theorem deg_eq_one
       have hcoe : ι₁ (((a - algebraMap K _ (gz / hz) : ↥(pt₁ z).toValuationSubring) : F₁)) =
           Localization.mk (↑(⟨(1 : Omega.HolRingOf ϖ ρ), hmem1⟩ : ↥(nonZeroDivisors (Omega.HolRingOf ϖ ρ))) * g' - ↑(⟨h', hh⟩ : ↥(nonZeroDivisors (Omega.HolRingOf ϖ ρ))) * c') (⟨h', hh⟩ * ⟨1, hmem1⟩) := by
         rw [← Localization.sub_mk, ← hxe]
-        simp only [AddSubgroupClass.coe_sub, map_sub, c']
+        simp only [AddSubgroupClass.coe_sub, map_sub]
         congr 1
         rw [hι₁]
         show ((e₁ (algebraMap K F₁ (gz / hz)) : ↥(Mumford.invariantFieldOf K G (Omega.HolRingOf ϖ ρ) L)) : FractionRing (Omega.HolRingOf ϖ ρ)) = Localization.mk _ 1
@@ -77,7 +81,7 @@ theorem deg_eq_one
         field_simp
         ring
       · change ((show ↥(Omega.holRing ϖ) from h' : ↥(Omega.upperHalfPlane K₀ K) → K) * (1 : ↥(Omega.upperHalfPlane K₀ K) → K)) z ≠ 0
-        simpa only [Pi.mul_apply, Pi.one_apply, mul_one] using hhz
+        simpa only [Pi.one_apply, mul_one] using hhz
     rw [IsScalarTower.algebraMap_apply K ↥(pt₁ z).toValuationSubring (pt₁ z).ResidueField]
     exact ((Ideal.Quotient.eq).mpr hsub).symm
   have hdeg1 : (pt₁ z).deg = 1 := by

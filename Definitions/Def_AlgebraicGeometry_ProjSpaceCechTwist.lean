@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -80,7 +86,7 @@ theorem Idx.img_face_subset {i : ℕ} (s : Idx n (i + 1))
     (j : Fin (i + 2)) :
     Idx.img n (Idx.face n s j) ⊆ Idx.img n s := by
   intro x hx
-  simp only [Idx.img, Idx.face, mem_image, mem_univ, true_and] at *
+  simp only [Idx.img, mem_image, mem_univ, true_and] at *
   obtain ⟨k, hk⟩ := hx
   exact ⟨Fin.succAbove j k, hk⟩
 

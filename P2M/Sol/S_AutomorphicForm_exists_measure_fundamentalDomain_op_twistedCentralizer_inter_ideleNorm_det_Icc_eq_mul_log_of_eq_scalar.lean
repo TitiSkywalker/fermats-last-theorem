@@ -1,14 +1,13 @@
-import Theorems.Thm_AutomorphicForm_exists_measure_fundamentalDomain_op_centralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_mem_center
-import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar
-import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_idelesBaseChange
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_AutomorphicForm_TransversalMeasure
-import P2M.Util
+module
+public import Theorems.Thm_AutomorphicForm_exists_measure_fundamentalDomain_op_centralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_mem_center
+public import Theorems.Thm_AutomorphicForm_exists_continuousMulEquiv_centralizer_twistedCentralizer_of_eq_scalar
+public import Theorems.Thm_AutomorphicForm_map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_idelesBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_measure_fundamentalDomain_op_twistedCentralizer_inter_ideleNorm_det_Icc_eq_mul_log_of_eq_scalar
 attribute [-instance] instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply LT.TwistedNorm.sigmaPartialNorm_zero LT.TwistedNorm.GL2.traceDetCompanion_apply_10 LT.TwistedNorm.GL2.traceDetCompanion_apply_00 LT.TwistedNorm.GL2.traceDetCompanion_apply_01 LT.TwistedNorm.GL2.traceDetCompanion_apply_11 ContinuousAddEquiv.preimage_mulLeft_smul
@@ -31,7 +30,7 @@ local notation "incl" => (Algebra.TensorProduct.includeLeftRingHom : L →+* L �
 
 theorem sigmaTensor_includeLeft (σ : L ≃ₐ[K] L) (l : L) :
     sigmaTensor K L B σ (l ⊗ₜ[K] (1 : B)) = σ l ⊗ₜ[K] (1 : B) := by
-  simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+  simp [sigmaTensor]
 
 theorem sigmaGL_map_includeLeft (σ : L ≃ₐ[K] L) (g : GL (Fin 2) L) :
     sigmaGL K L B σ (Matrix.GeneralLinearGroup.map incl g) =
@@ -170,7 +169,7 @@ theorem det_map_baseChange (s : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
         (Matrix.GeneralLinearGroup.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β s) =
       AutomorphicForm.TransversalMeasure.idelesBaseChange K L (Matrix.GeneralLinearGroup.det s) := by
   apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, AutomorphicForm.TransversalMeasure.idelesBaseChange,
+  simp [AutomorphicForm.TransversalMeasure.idelesBaseChange,
     M4aHerbrand.GenuineDescent.genuineBaseChange_β, RingHom.map_det]
 
 theorem ideleNorm_det_conj_toTensorGL (y : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K))
@@ -313,7 +312,7 @@ theorem main
     constructor
     · intro g₁ g₂ hg
       have hg' := congrArg (fun x : (ΓK1 K).op => MulOpposite.unop (x : (Z1 K)ᵐᵒᵖ)) hg
-      simp only [heΓ, MulOpposite.unop_op] at hg'
+      simp only [heΓ] at hg'
       exact Subtype.ext (MulOpposite.unop_injective (e₀.symm.injective hg'))
     · intro q
       refine ⟨⟨MulOpposite.op (e₀ (MulOpposite.unop (q : (Z1 K)ᵐᵒᵖ))),

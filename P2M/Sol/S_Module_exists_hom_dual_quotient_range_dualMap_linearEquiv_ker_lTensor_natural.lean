@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ noncomputable def Φ (B : Type u) [AddCommGroup B] [Module R B] :
 
 theorem Φ_tmul (B : Type u) [AddCommGroup B] [Module R B] (b : B) (x : K) (φ : Module.Dual R K) :
     Φ B (b ⊗ₜ[R] x) φ = φ x • b := by
-  simp [Φ, dualTensorHomEquivOfBasis_apply, dualTensorHom_apply]
+  simp [Φ, dualTensorHomEquivOfBasis_apply]
 
 theorem Φ_apply_eq_rid_lTensor (B : Type u) [AddCommGroup B] [Module R B] (s : B ⊗[R] K) (φ : Module.Dual R K) :
     Φ B s φ = TensorProduct.rid R B (φ.lTensor B s) := by
@@ -101,7 +107,7 @@ theorem solution
         apply LinearMap.ext
         intro q
         obtain ⟨φ, rfl⟩ := Submodule.Quotient.mk_surjective _ q
-        simp [Submodule.liftQ_apply]
+        simp
       right_inv := fun t => by
         apply Subtype.ext
         show (Φ B).symm ((LinearMap.range d.dualMap).liftQ (Φ B (t : B ⊗[R] K₀)) (hle B t) ∘ₗ

@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchottkyTreeAction
+public import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_Mumford_isSchottky_of_relIndex_ne_zero_of_forall_isOfFinOrder_imp_eq_one
 
 set_option autoImplicit false
@@ -50,7 +56,7 @@ theorem coe_eq_one_of_pow_mem_finite {H : Type} [Group H] (A : Subgroup H) (F : 
   obtain ⟨m, hm, hm1⟩ := isOfFinOrder_iff_pow_eq_one.mp h1
   have h2 : ((x : H) ^ n) ^ m = 1 := by
     have := congrArg (fun y : ↥F => ((y : ↥A) : H)) hm1
-    simpa using this
+    exact this
   have h3 : IsOfFinOrder ((x : H) ^ n) := isOfFinOrder_iff_pow_eq_one.mpr ⟨m, hm, h2⟩
   exact hT _ hxT (IsOfFinOrder.of_pow h3 hn)
 

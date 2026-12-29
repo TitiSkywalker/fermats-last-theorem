@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_AbelFibreSum
-import Theorems.Thm_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
-import Theorems.Thm_ModularCurve_exists_hasEquivariantPrimitive
-import Theorems.Thm_ModularCurve_finite_image_orbitRel_meromorphicOrderAt_sub_ne_zero
-import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
-import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
-import Theorems.Thm_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
-import Theorems.Thm_UpperHalfPlane_eventually_forall_exists_smul_mem_of_meromorphicOrderAt_pos
-import Theorems.Thm_UpperHalfPlane_exists_residue_cuspForm_div_sub
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_AbelFibreSum
+public import Theorems.Thm_ModularCurve_periodAlong_smul_sub_periodAlong_eq_period
+public import Theorems.Thm_ModularCurve_finite_image_orbitRel_meromorphicOrderAt_sub_ne_zero
+public import Theorems.Thm_UpperHalfPlane_natCard_stabilizer_dvd_two_mul_of_meromorphicOrderAt_eq
+public import Theorems.Thm_Complex_circleIntegral_eq_sum_residue_of_simplePole
+public import Theorems.Thm_Complex_hasDerivAt_circleIntegral_mul_deriv_div_sub
+public import Theorems.Thm_UpperHalfPlane_eventually_forall_exists_smul_mem_of_meromorphicOrderAt_pos
+public import Theorems.Thm_UpperHalfPlane_exists_residue_cuspForm_div_sub
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eventually_abelFibreSum_sub_mem_periodLattice
 
 noncomputable section
@@ -1305,10 +1309,9 @@ theorem sum_periodAlong_eq (hR : GoodRadius N F t₀ ι ρ) {ε : ℝ} (hε : 0 
     ring
   rw [Finset.sum_congr rfl hL, Finset.sum_congr rfl hR', ← Finset.mul_sum, ← Finset.mul_sum]
     at hT
-  have h2pi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
+  have h2pi : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp
   have hT' := mul_left_cancel₀ h2pi hT
-  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul,
-    periodAlong_eq_sub f hE1]
+  simp only [LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, periodAlong_eq_sub f hE1]
   exact hT'
 
 theorem abelFibreSum_eq₀ (hR : GoodRadius N F t₀ ι ρ) :

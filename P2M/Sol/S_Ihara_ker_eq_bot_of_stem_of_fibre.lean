@@ -1,13 +1,20 @@
-import Mathlib.GroupTheory.Transfer
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.Tactic.Group
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Data.Int.GCD
-import P2M.Util
+module
+public import Mathlib.GroupTheory.Transfer
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.Tactic.Group
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Data.Int.GCD
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_ker_eq_bot_of_stem_of_fibre
 
 set_option Elab.async false
+set_option Elab.async true
 
 section Inl_P2B_TransferSubgroup
 

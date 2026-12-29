@@ -1,16 +1,17 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_NumberField_AdelicHaar
-import Theorems.Thm_AutomorphicForm_lintegral_lintegral_adelicWeyl_mul_unipotentGL2_mul_eq_of_forall_centralScalar_mul_diagOne_mul_eq
-import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
-import Theorems.Thm_AutomorphicForm_isInducedSection_and_continuous_weylIntertwiningIntegral_of_re_gt_half
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology_generalLinearGroup_finTwo
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_AutomorphicForm_continuous_unipotentGL2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_lintegral_lintegral_adelicWeyl_mul_unipotentGL2_mul_eq_of_forall_centralScalar_mul_diagOne_mul_eq
+public import Theorems.Thm_AutomorphicForm_weylIntertwiningIntegrand_integrable_of_re_gt_half
+public import Theorems.Thm_AutomorphicForm_isInducedSection_and_continuous_weylIntertwiningIntegral_of_re_gt_half
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_integral_mul_conj_weylIntertwiningIntegral_eq_integral_weylIntertwiningIntegral_mul_conj_of_re_gt_half
 attribute [-instance] NumberField.AdelicCentre.locallyCompactSpace_adelicPGL2 NumberField.AdelicCentre.isTopologicalGroup_adelicPGL2 NumberField.AdelicCentre.t2Space_adelicPGL2 NumberField.AdelicCentre.isClosed_center FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete
 attribute [-simp] UnramifiedWhittaker.ProductMeasureData.mk.injEq UnramifiedWhittaker.ProductMeasureData.mk.sizeOf_spec AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed AutomorphicForm.rightTranslationEmbed_smul_apply AutomorphicForm.CuspidalityNotion.mk.injEq AutomorphicForm.HeckeEigensystem.twist_b AutomorphicForm.satakePow_zero AutomorphicForm.HeckeEigensystem.twist_a AutomorphicForm.HeckeEigensystem.mk.injEq AutomorphicForm.HeckeEigensystem.mk.sizeOf_spec AutomorphicForm.DescentPackage.mk.injEq AutomorphicForm.DescentPackage.mk.sizeOf_spec AutomorphicForm.CuspidalityNotion.mk.sizeOf_spec AutomorphicForm.satakePow_one FixedPoints.coe_zero FixedPoints.coe_smul FixedPoints.coe_add NumberField.AdeleRing.val_finiteUnitsComponent IsDedekindDomain.FiniteAdeleRing.val_unitsComponent NumberField.AdeleRing.val_finitePartUnits NumberField.AdeleRing.val_infiniteUnitsComponent ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply
@@ -74,7 +75,7 @@ theorem weylInv_mul_diagGL2 (a d : I) :
   simp only [Units.val_mul, globalPoints, diagGL2]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [Matrix.mul_apply]
 
 theorem centralScalar_mul_diagOne (u t : I) :
     centralScalar (𝓞 F) F u * diagOne t = diagGL2 F (u * t) u := by
@@ -84,7 +85,7 @@ theorem centralScalar_mul_diagOne (u t : I) :
       Matrix.scalar (Fin 2) (u : 𝔸) := rfl
   rw [h1]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe_apply, diagGL2]
+  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two, diagOne_coe_apply, diagGL2]
 
 theorem adelicWeyl_inv : (adelicWeyl (𝓞 F) F)⁻¹ = adelicWeyl (𝓞 F) F := by
   rw [adelicWeyl, ← map_inv, gl2Weyl_inv]
@@ -229,7 +230,7 @@ theorem lintegral_lt_top (φ ψ : G → ℂ) (hφc : Continuous φ) (hψc : Cont
     refine ENNReal.ofReal_le_ofReal ?_
     have hM : Mabs (k : G) =
         ((∫ x, ‖φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x * (k : G))‖ ∂dx : ℝ) : ℂ) := by
-      simp only [hMabs, weylIntertwiningIntegral]
+      simp only [hMabs]
       exact integral_ofReal
     have := hCM k (Set.mem_univ _)
     rw [hM, Complex.norm_real, Real.norm_of_nonneg (integral_nonneg fun _ => norm_nonneg _)] at this
@@ -341,15 +342,15 @@ theorem main :
   have hΦinv : ∀ (u t : I) (g : G), Φ (centralScalar (𝓞 F) F u * diagOne t * g) = Φ g :=
     fun u t g => torus_invariance F α hα μ ν hμ hν s φ ψ hφ hψ u t g
 
-  have hsre : 1 / 2 < (conj s).re := by simpa using hs
+  have hsre : 1 / 2 < (conj s).re := hs
   have hintφ : ∀ g : G, Integrable (fun x : 𝔸 => φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x * g)) dx :=
     fun g => AutomorphicForm.weylIntertwiningIntegrand_integrable_of_re_gt_half F hα μ ν hμ hν s hs φ hφ hφc g
   have hintψ : ∀ g : G, Integrable (fun x : 𝔸 => ψ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x * g)) dx :=
     fun g => AutomorphicForm.weylIntertwiningIntegrand_integrable_of_re_gt_half F hα ν μ hν hμ (conj s) hsre
       ψ hψ hψc g
   have h1u : IsUnitaryChar (𝓞 F) F (1 : I →* ℂˣ) := fun x => by simp
-  have hσ : 1 / 2 < ((s.re : ℂ)).re := by simpa using hs
-  have hσ' : 1 / 2 < (((conj s).re : ℂ)).re := by simpa using hs
+  have hσ : 1 / 2 < ((s.re : ℂ)).re := hs
+  have hσ' : 1 / 2 < (((conj s).re : ℂ)).re := hs
   have hφabs_c : Continuous fun g : G => ((‖φ g‖ : ℝ) : ℂ) :=
     Complex.continuous_ofReal.comp (continuous_norm.comp hφc)
   have hψabs_c : Continuous fun g : G => ((‖ψ g‖ : ℝ) : ℂ) :=
@@ -366,14 +367,14 @@ theorem main :
   have hnorm0 : ∀ q : KK × 𝔸, ‖Φ (P0 F q)‖ₑ =
       ‖φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 q.2 * (q.1 : G))‖ₑ * ‖ψ (q.1 : G)‖ₑ := by
     intro q
-    simp only [hΦdef, P0]
+    simp only [P0]
     rw [enorm_mul, ← mul_assoc, isInducedSection_unipotent_mul hψ]
     congr 1
     rw [← ofReal_norm, ← ofReal_norm, Complex.norm_conj]
   have hnorm1 : ∀ q : KK × 𝔸, ‖Φ (P1 F q)‖ₑ =
       ‖ψ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 q.2 * (q.1 : G))‖ₑ * ‖φ (q.1 : G)‖ₑ := by
     intro q
-    simp only [hΦdef, P1]
+    simp only [P1]
     rw [enorm_mul, ← mul_assoc, ← mul_assoc, inv_mul_cancel, one_mul, isInducedSection_unipotent_mul hφ,
       mul_comm, adelicWeyl_inv]
     congr 1

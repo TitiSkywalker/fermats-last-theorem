@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
-import Theorems.Thm_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_X_pow_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_exists_hopfAlgebra_bialgHom_surjective_ker_eq_map_ker_counit
+public import Theorems.Thm_HopfAlgebra_exists_algEquiv_mvPolynomial_quotient_X_pow_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_finrank_quotient_span_pow_prime_ker_counit_eq_pow_finrank_cotangent
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra HopfAlgebra.IsHopfTower.refl
 attribute [-simp] HopfAlgebra.canAlgHom_tmul HopfAlgebra.canMap_tmul HopfAlgebra.HopfKerHopf.ι₂_comulK HopfAlgebra.HopfKerHopf.ι₃_tmul HopfAlgebra.HopfKerHopf.counitK_apply HopfAlgebra.HopfKerHopf.coe_antipodeK HopfAlgebra.HopfKerHopf.ι₂_tmul HopfAlgebra.HopfKerHopf.coe_antipode HopfAlgebra.HopfKerHopf.hopfKerVal_apply HopfAlgebra.HopfKerHopf.valL_apply HopfAlgebra.HopfKerHopf.ι₂_comul HopfAlgebra.HopfTower.quotientMap_mk HopfAlgebra.IsHopfSubalgebra.ι₂_comulK HopfAlgebra.IsHopfTower.toBialgHom_apply HopfAlgebra.IsHopfTower.reprMap_right HopfAlgebra.IsHopfSubalgebra.counitK_apply HopfAlgebra.IsHopfSubalgebra.coe_antipodeK HopfAlgebra.HopfTower.galoisInv_tmul HopfAlgebra.HopfTower.galoisFwd_tmul HopfAlgebra.mem_augIdeal HopfAlgebra.IsHopfTower.reprMap_index HopfAlgebra.HopfTower.antipodeAlgHom_apply HopfAlgebra.IsHopfTower.reprMap_left HopfAlgebra.IsHopfSubalgebra.ι₂_tmul HopfAlgebra.HopfTower.θ₁_tmul HopfAlgebra.HopfTower.fwdB_apply HopfAlgebra.HopfTower.invQuot_mk HopfAlgebra.HopfTower.translateEquiv_apply HopfAlgebra.HopfTower.θ₂_tmul HopfAlgebra.IsHopfSubalgebra.ι₃_tmul
@@ -64,7 +69,7 @@ private theorem isCompl_restrictSupport :
     have hx' : AddMonoidAlgebra.coeff x ∈
         Finsupp.supported k k (bigSet d m) ⊓ Finsupp.supported k k (bigSet d m)ᶜ := ⟨hx.1, hx.2⟩
     rw [(Finsupp.disjoint_supported_supported disjoint_compl_right).eq_bot, Submodule.mem_bot] at hx'
-    exact (Submodule.mem_bot k).2 (AddMonoidAlgebra.coeff_injective (by simpa using hx'))
+    exact (Submodule.mem_bot k).2 (AddMonoidAlgebra.coeff_injective (hx'))
   · refine eq_top_iff.2 fun x _ => ?_
     have hx : AddMonoidAlgebra.coeff x ∈
         Finsupp.supported k k (bigSet d m) ⊔ Finsupp.supported k k (bigSet d m)ᶜ := by
@@ -181,7 +186,7 @@ private theorem range_X_mul_range_X :
       (fun s => monomial s (1 : k)) ''
         {u | ∃ i j : Fin d, u = Finsupp.single i 1 + Finsupp.single j 1} := by
   ext f
-  simp only [Set.mem_mul, Set.mem_range, Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_mul, Set.mem_image, Set.mem_setOf_eq]
   constructor
   · rintro ⟨_, ⟨i, rfl⟩, _, ⟨j, rfl⟩, rfl⟩
     exact ⟨_, ⟨i, j, rfl⟩, by rw [X, X, monomial_mul, one_mul]⟩

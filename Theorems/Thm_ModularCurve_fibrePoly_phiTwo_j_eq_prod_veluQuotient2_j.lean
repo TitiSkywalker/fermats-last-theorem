@@ -1,10 +1,16 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FibrePoly
-import Definitions.Def_ModularCurve_ClassicalModularPolynomials
-import Definitions.Def_WeierstrassCurve_Velu
-import Definitions.Def_WeierstrassCurve_VeluOrderTwo
-import P2M.Util
-import P2M.Sol.S_ModularCurve_fibrePoly_phiTwo_j_eq_prod_veluQuotient2_j
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FibrePoly
+public import Definitions.Def_ModularCurve_ClassicalModularPolynomials
+public import Definitions.Def_WeierstrassCurve_Velu
+public import Definitions.Def_WeierstrassCurve_VeluOrderTwo
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_fibrePoly_phiTwo_j_eq_prod_veluQuotient2_j
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
 attribute [-simp] WeierstrassCurve.veluX_empty
 

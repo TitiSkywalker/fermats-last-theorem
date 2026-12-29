@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_exists_prime_forall_evalAt_eq_zero_iff_dvd_of_mem_disc
 
 set_option autoImplicit false
@@ -72,7 +78,7 @@ theorem isAlgebraic_of_sup_eq_top {k₀ L F : Type*} [Field k₀] [Field L] [Fie
     exact hle (show x ∈ (⊤ : IntermediateField k₀ F).toSubfield from trivial)
   refine ⟨fun x => ?_⟩
   have := halgE.isAlgebraic ⟨x, hEtop x⟩
-  simpa using this.algebraMap (A := F)
+  exact this.algebraMap (A := F)
 
 end SPPAlpha
 
@@ -135,7 +141,7 @@ theorem solution
 
   let ψ : ↥S₁ →+* L :=
     { toFun := fun f => P.evalAt (f : F)
-      map_one' := by simp [Place.evalAt_one]
+      map_one' := by simp
       map_mul' := fun a b => by
         simp only [Subring.coe_mul]
         exact evalAt_mul_of_mem P hPrat (hSO a) (hSO b)
@@ -232,7 +238,7 @@ theorem solution
 
   have hunit : ∀ h : ↥S₁, ¬ p ∣ h → P.evalAt (h : F) ≠ 0 := fun h hph he =>
     hph (Ideal.mem_span_singleton.mp (h𝔮eq ▸ (hmem𝔮 h).mpr he))
-  have hp0F : ((p : ↥S₁) : F) ≠ 0 := fun h0 => hp.ne_zero (Subtype.ext (by simpa using h0))
+  have hp0F : ((p : ↥S₁) : F) ≠ 0 := fun h0 => hp.ne_zero (Subtype.ext (h0))
   have hevalp : P.evalAt ((p : ↥S₁) : F) = 0 := (hmem𝔮 p).mp hpmem
   refine ⟨p, hp, hpϖ, fun f => ?_, fun f hf => ⟨fun hfO => ?_, fun ⟨g, h, hph, hfh⟩ => ?_⟩⟩
   · rw [← hmem𝔮, h𝔮eq, Ideal.mem_span_singleton]
@@ -242,7 +248,7 @@ theorem solution
     · refine ⟨0, 1, fun hd => hp.not_unit (isUnit_of_dvd_one hd), ?_⟩
       have : f = 0 := by
         have := hfh; rw [hg0] at this
-        exact (mul_eq_zero.mp (by simpa using this)).resolve_right hh₀
+        exact (mul_eq_zero.mp (this)).resolve_right hh₀
       simp [this]
     obtain ⟨b, h', hph', hh'⟩ := WfDvdMonoid.max_power_factor hh₀' hp.irreducible
     obtain ⟨a, g', hpg', hg'⟩ := WfDvdMonoid.max_power_factor hg0 hp.irreducible

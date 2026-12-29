@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_Selmer
-import Definitions.Def_ModularCurve_SL2Elementary
-import Theorems.Thm_Matrix_GeneralLinearGroup_exists_subfield_specialLinearGroup_conj_le_of_dvd_card
-import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
-import Theorems.Thm_groupCohomology_subsingleton_H1_of_subsingleton_H1_res_of_isUnit_index
-import Theorems.Thm_groupCohomology_subsingleton_H1_dual_traceZero_twist_of_injective_of_not_nine_dvd_card
-import Theorems.Thm_groupCohomology_subsingleton_H1_dual_traceZero_of_toMatrix_eq_conj_specialLinearGroup_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_Selmer
+public import Definitions.Def_ModularCurve_SL2Elementary
+public import Theorems.Thm_Matrix_GeneralLinearGroup_exists_subfield_specialLinearGroup_conj_le_of_dvd_card
+public import Theorems.Thm_groupCohomology_subsingleton_H1_of_isUnit_card
+public import Theorems.Thm_groupCohomology_subsingleton_H1_of_subsingleton_H1_res_of_isUnit_index
+public import Theorems.Thm_groupCohomology_subsingleton_H1_dual_traceZero_twist_of_injective_of_not_nine_dvd_card
+public import Theorems.Thm_groupCohomology_subsingleton_H1_dual_traceZero_of_toMatrix_eq_conj_specialLinearGroup_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_H1pi_dualTwist_adjointTraceZero_eq_zero_of_finite_range
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ lemma sl2_eq_of_ne_zero (a b c d : F) (hdet : a * d - b * c = 1) (hc : c ≠ 0) 
     (⟨!![a, b; c, d], by rwa [Matrix.det_fin_two_of]⟩ : SL(2, F)) =
       upperElem ((a - 1) / c) * lowerElem c * upperElem ((d - 1) / c) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;>
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;>
     first | ring1 | linear_combination (-1 : F) * hdet
 
 lemma hom_sl2_eq_one (φ : SL(2, F) →* (ZMod p)ˣ) (M : SL(2, F)) : φ M = 1 := by
@@ -73,7 +78,7 @@ lemma hom_sl2_eq_one (φ : SL(2, F) →* (ZMod p)ˣ) (M : SL(2, F)) : φ M = 1 :
     intro M hM
     induction M using Matrix.SpecialLinearGroup.fin_two_induction with
     | h a b c d hdet =>
-      have hc : c ≠ 0 := by simpa using hM
+      have hc : c ≠ 0 := hM
       rw [sl2_eq_of_ne_zero a b c d hdet hc, map_mul, map_mul, hom_upperElem, hom_lowerElem,
         hom_upperElem, one_mul, one_mul]
   by_cases hM : M 1 0 ≠ 0
@@ -82,7 +87,7 @@ lemma hom_sl2_eq_one (φ : SL(2, F) →* (ZMod p)ˣ) (M : SL(2, F)) : φ M = 1 :
     have h1 : (lowerElem (1 : F) * M) 1 0 ≠ 0 := by
       induction M using Matrix.SpecialLinearGroup.fin_two_induction with
       | h a b c d hdet =>
-        have hc : c = 0 := by simpa using hM
+        have hc : c = 0 := hM
         subst hc
         have ha : a ≠ 0 := by
           rintro rfl; simp at hdet

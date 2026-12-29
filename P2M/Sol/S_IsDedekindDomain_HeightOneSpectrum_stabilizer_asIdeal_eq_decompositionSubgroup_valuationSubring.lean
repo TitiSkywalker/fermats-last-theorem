@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_NumberField_PlaceDecompositionAction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_PlaceDecompositionAction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDedekindDomain_HeightOneSpectrum_stabilizer_asIdeal_eq_decompositionSubgroup_valuationSubring
 
 set_option autoImplicit false
@@ -94,7 +100,7 @@ theorem stabilizer_eq_decompositionSubgroup :
           · exact not_le.1 h2
     intro x
     rw [key, key, hA', ← map_inv₀, hA', map_inv₀]
-    simp [EmbeddingLike.map_eq_zero_iff]
+    simp
   rw [MulAction.mem_stabilizer_iff]
   apply le_antisymm
   · intro r hr
@@ -119,5 +125,4 @@ end XC0D
 theorem solution
     (E F : Type*) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
     (w : HeightOneSpectrum (𝓞 F)) :
-    MulAction.stabilizer (F ≃ₐ[E] F) w.asIdeal = ((w.valuation F).valuationSubring).decompositionSubgroup E := by
-  exact XC0D.stabilizer_eq_decompositionSubgroup E F w
+    MulAction.stabilizer (F ≃ₐ[E] F) w.asIdeal = ((w.valuation F).valuationSubring).decompositionSubgroup E := XC0D.stabilizer_eq_decompositionSubgroup E F w

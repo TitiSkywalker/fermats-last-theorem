@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelP
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_LevelRelabelling
-import Theorems.Thm_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_tateBase_cuspData_eq_cuspData_zsmul_add_zsmul
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_smul_variableChange
-import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_map_eq_map_relabel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelP
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Definitions.Def_ModularCurve_LevelRelabelling
+public import Theorems.Thm_ModularCurve_tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq
+public import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_tateBase_cuspData_eq_cuspData_zsmul_add_zsmul
+public import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_smul_variableChange
+public import Theorems.Thm_ModularCurve_LevelRelabelling_relabel_map_eq_map_relabel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_eq_variableChange_tateToricPoint_pow_add_of_toPoint_add_toPoint_eq_some
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] TateCurve.tateTorsionPoint_zero_zero TateCurve.cauchyMulInt_zero TateCurve.cauchyMulInt3_zero TateCurve.tent_one TateCurve.Gz_zero TateCurve.cauchyMulInt_one TateCurve.tent_zero TateCurve.Fz_zero TateCurve.xCoeffFull_succ TateCurve.a₆Coeff_zero TateCurve.a₄Coeff_succ TateCurve.a₄Coeff_zero TateCurve.cauchyMul_zero TateCurve.a₆Coeff_succ TateCurve.yCoeffFull_succ TateCurve.xCoeffFull_zero TateCurve.yCoeffFull_zero TateCurve.yfun_zero TateCurve.xfun_zero TateCurve.yTerm_zero TateCurve.xTerm_zero TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃ FLT.DivisorConvolution.sigma_zero_right FLT.DivisorConvolution.sigma_one_right FLT.DivisorConvolution.sigmaConv_one FLT.DivisorConvolution.sigmaConv_zero WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.netPairing_zero_right WeierstrassCurve.Affine.Point.netW20_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.netPairing_zero_left WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.netW20_zero
@@ -45,7 +50,7 @@ theorem map_injective {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (hf
   have h2 := congrArg ModularCurve.LevelPData.yP h
   have h3 := congrArg ModularCurve.LevelPData.xQ h
   have h4 := congrArg ModularCurve.LevelPData.yQ h
-  simp only [ModularCurve.LevelPData.map_xP, ModularCurve.LevelPData.map_yP, ModularCurve.LevelPData.map_xQ,
+  simp only [ModularCurve.LevelPData.map_xP, ModularCurve.LevelPData.map_xQ,
     ModularCurve.LevelPData.map_yQ] at h1 h2 h3 h4
   ext <;> first | exact hf h1 | exact hf h2 | exact hf h3 | exact hf h4
 
@@ -139,7 +144,7 @@ theorem read_first
 theorem vec_ne_zero_of_lt {n : ℕ} [NeZero n] (a : ℕ) (ha : 0 < a) (han : a < n) :
     (![(a : ZMod n), 0] : Fin 2 → ZMod n) ≠ 0 := by
   intro h0
-  have h1 : (a : ZMod n) = 0 := by simpa using congrFun h0 0
+  have h1 : (a : ZMod n) = 0 := congrFun h0 0
   rw [ZMod.natCast_eq_zero_iff] at h1
   have := Nat.le_of_dvd ha h1
   omega
@@ -168,8 +173,8 @@ theorem solution
         (ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2⟩ :
           ModularCurve.LevelPData (LaurentSeries L)).variableChange Cy).yP := by
   haveI : NeZero (ℓ * q) := ⟨Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne q)⟩
-  have hq : q < ℓ * q := by nlinarith
-  have hℓ : ℓ < ℓ * q := by nlinarith
+  have hq : q < ℓ * q := by linarith
+  have hℓ : ℓ < ℓ * q := by linarith
   subst hE₂
   set D : ModularCurve.LevelPData (LaurentSeries L) := ⟨(ModularCurve.tateToricPoint L q (U ^ q)).1,
     (ModularCurve.tateToricPoint L q (U ^ q)).2, (ModularCurve.tateToricPoint L q (U ^ ℓ)).1,
@@ -203,7 +208,7 @@ theorem solution
     unfold ModularCurve.cuspData
     rw [h1, h2]
     rfl
-  · simpa using h
-  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  · exact h
+  · simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one,
       zero_smul, one_smul, zero_add]
     rw [toPoint_of_nonsingular W₂ _ _ hQ]; exact WeierstrassCurve.Affine.Point.some_ne_zero _

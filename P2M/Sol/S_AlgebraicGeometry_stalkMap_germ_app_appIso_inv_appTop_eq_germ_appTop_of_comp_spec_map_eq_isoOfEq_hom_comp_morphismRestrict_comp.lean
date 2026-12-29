@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_stalkMap_germ_app_appIso_inv_appTop_eq_germ_appTop_of_comp_spec_map_eq_isoOfEq_hom_comp_morphismRestrict_comp
 
 set_option autoImplicit false
@@ -29,7 +35,7 @@ theorem solution
     rw [hnat, ← hfac]; rfl
   have hL : (pr.app (U.ι ''ᵁ ⊤)).hom ((U.ι.appIso ⊤).inv (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of Q)).inv.hom t))) =
       (pr.app (U.ι ''ᵁ ⊤)).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of Q)).inv.hom t)) := by
-    simp only [Scheme.Opens.ι_appIso, Iso.refl_inv]; rfl
+    simp only [Scheme.Opens.ι_appIso]; rfl
   rw [hR, hL]
   erw [Scheme.Hom.germ_stalkMap_apply]
   refine TopCat.Presheaf.germ_ext _ ((pr ⁻¹ᵁ (U.ι ''ᵁ ⊤)).ι ⁻¹ᵁ (pr ⁻¹ᵁ (U.ι ''ᵁ ⊤))) hx' (𝟙 _) (homOfLE le_top) ?_
@@ -37,9 +43,9 @@ theorem solution
   set a := (pr.app (U.ι ''ᵁ ⊤)).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of Q)).inv.hom t)) with ha
   have hRHS : ((X'.isoOfEq hWU).hom ≫ (pr ∣_ U) ≫ f).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of Q)).inv.hom t) =
       ((X'.isoOfEq hWU).hom.appTop).hom ((X'.presheaf.map (eqToHom (image_morphismRestrict_preimage pr U ⊤)).op).hom a) := by
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, morphismRestrict_appTop, ha]; rfl
+    simp only [Scheme.Hom.comp_appTop, morphismRestrict_appTop, ha]; rfl
   rw [hRHS]
-  simp only [Scheme.isoOfEq_hom, Scheme.homOfLE_appTop, Scheme.Opens.ι_app, Scheme.Opens.toScheme_presheaf_map]
+  simp only [Scheme.isoOfEq_hom, Scheme.homOfLE_appTop, Scheme.Opens.ι_app]
   rw [ha]
 
   have key : ∀ (b : Γ(X', pr ⁻¹ᵁ (U.ι ''ᵁ ⊤))) {B C D : (TopologicalSpace.Opens ↥X')ᵒᵖ}

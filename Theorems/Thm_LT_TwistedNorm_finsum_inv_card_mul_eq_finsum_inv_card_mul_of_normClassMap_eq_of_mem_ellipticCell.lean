@@ -1,10 +1,16 @@
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Mathlib.RingTheory.Norm.Basic
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Data.Complex.Basic
-import P2M.Util
-import P2M.Sol.S_LT_TwistedNorm_finsum_inv_card_mul_eq_finsum_inv_card_mul_of_normClassMap_eq_of_mem_ellipticCell
+module
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Mathlib.RingTheory.Norm.Basic
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Data.Complex.Basic
+public import P2M.Util
+public import P2M.Sol.S_LT_TwistedNorm_finsum_inv_card_mul_eq_finsum_inv_card_mul_of_normClassMap_eq_of_mem_ellipticCell
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

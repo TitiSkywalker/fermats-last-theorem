@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_hasProd_inv_one_sub_absNorm_cpow_neg_lSeries_card_ideal_of_forall_dvd
 
 set_option autoImplicit false
@@ -75,7 +81,7 @@ theorem summable_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
   · exact Summable.of_finite
   · simp_rw [hfib, tsum_fiber_const, nsmul_eq_mul]
     have hL : Summable fun n => ‖LSeries.term (fun n => (idealCount K n : ℂ)) σ n‖ :=
-      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (by simpa using hσ))
+      summable_norm_iff.mpr (LSeriesSummable_idealCount K (z := σ) (hσ))
     refine hL.congr fun n => ?_
     rw [LSeries.norm_term_eq]
     split_ifs with h0
@@ -102,7 +108,7 @@ def primeSet (T : Finset (Primes K)) : Set (Ideal (𝓞 K)) :=
 
 theorem primeSet_empty : primeSet K ∅ = {⊤} := by
   ext I
-  simp only [primeSet, Set.mem_setOf_eq, Set.mem_singleton_iff]
+  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
   constructor
   · rintro ⟨hI0, hprime⟩
     by_contra hne
@@ -305,7 +311,7 @@ theorem forall_primes_iff (p : HeightOneSpectrum (𝓞 K) → Prop) (I : Ideal (
     (∀ Q : Primes K, Q.1 ∣ I → toPrimesPred K p Q) ↔ ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I → p v := by
   constructor
   · intro h v hv
-    simpa [toPrimesPred, primesEquiv] using h (primesEquiv K v) hv
+    simpa [toPrimesPred] using h (primesEquiv K v) hv
   · intro h Q hQ
     exact h ((primesEquiv K).symm Q) hQ
 

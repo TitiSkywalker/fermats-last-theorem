@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine
-import Definitions.Def_ModularCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_IsCurveOver
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_KwPthPowerKerDExpansionEngine
+public import Definitions.Def_ModularCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open Polynomial IntermediateField AlgebraicCurve.KwPke
 
@@ -60,7 +66,7 @@ theorem kw_cart_minpoly_natDegree_eq {t : F}
         (⟨t ^ ℓ, (kw_pke_mem_pthPowers_iff F ℓ).mpr ⟨t, rfl⟩⟩ : kw_pke_pthPowers F ℓ) = t ^ ℓ := rfl
     have hdvd : minpoly (kw_pke_pthPowers F ℓ) t ∣ X ^ ℓ - C (⟨t ^ ℓ, (kw_pke_mem_pthPowers_iff F ℓ).mpr
         ⟨t, rfl⟩⟩ : kw_pke_pthPowers F ℓ) :=
-      minpoly.dvd _ t (by simp [Polynomial.aeval_def, Polynomial.eval₂_sub, hcoe])
+      minpoly.dvd _ t (by simp [Polynomial.eval₂_sub, hcoe])
     have h2 : (X - C t : Polynomial F) ^ ℓ = X ^ ℓ - C (t ^ ℓ) := by
       have h := sub_pow_char (X : Polynomial F) (C t)
       rwa [← map_pow] at h

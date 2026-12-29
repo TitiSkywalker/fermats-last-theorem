@@ -1,53 +1,45 @@
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Theorems.Thm_LanglandsTunnell_fnTwist_gaussSumFn_level_invariant
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_CarrierPins
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_NormPowChar
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Theorems.Thm_LanglandsTunnell_Converse_eq_zero_or_exists_agreesAwayFromFinite_eisensteinTableOf_of_unipotent_invariant
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Probability.ConditionalProbability
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Mathlib.Analysis.Normed.Group.FunctionSeries
-import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
-import Theorems.Thm_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le
-import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
-import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
-import Theorems.Thm_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
-import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_laplace_eq
-import Theorems.Thm_UnramifiedWhittaker_exists_hasProd_eulerFactors_and_integral_zetaIntegrand_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_eq_count_differentIdeal
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Theorems.Thm_HeckeIntegralSeam_exists_isHeckeCosetSystem_localRep_heckeGen
-import Theorems.Thm_LanglandsTunnell_Converse_exists_archParams_of_continuous
-import Theorems.Thm_LanglandsTunnell_Converse_exists_isJLTwist
-import Definitions.Def_AutomorphicForm_ArchType
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
-import Definitions.Def_LanglandsTunnell_JLSynthesis
-import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_jlSeries_globalPoints_mul_eq_of_isJLNice
-import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_memLp_translateSum
-import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_isArchHolomorphicAt_translateSum_halfDet
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Theorems.Thm_LanglandsTunnell_fnTwist_gaussSumFn_level_invariant
+public import Definitions.Def_NumberField_NormPowChar
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_LanglandsTunnell_Converse_eq_zero_or_exists_agreesAwayFromFinite_eisensteinTableOf_of_unipotent_invariant
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_mem_borelSubgroup
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+public import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_eq_whittakerCoefficient_one_globalPoints_diagOne_mul
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Theorems.Thm_NumberField_mixedEmbedding_exists_forall_tsum_fractionalIdeal_weight_le_rpow_neg
+public import Theorems.Thm_LanglandsTunnell_Converse_FinWhittakerDatum_exists_norm_Wf_globalPoints_diagOne_mul_le
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_ne_zero_valuation_eq_exp_neg
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_TateGlobal_exists_isFundamentalDomain_principalIdeles_forall_exists_integrableOn_min_ideleNorm_pow
+public import Theorems.Thm_NumberField_Idele_idelicHaar_inter_setOf_ideleNorm_mem_Icc_pos_and_lt_top
+public import Theorems.Thm_NumberField_TateGlobal_forall_ne_one_exists_continuous_monoidHom_normOneIdeleClass_apply_ne_one
+public import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_laplace_eq
+public import Theorems.Thm_UnramifiedWhittaker_exists_hasProd_eulerFactors_and_integral_zetaIntegrand_eq
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_archParams_of_continuous
+public import Theorems.Thm_LanglandsTunnell_Converse_exists_isJLTwist
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_ArchWeightChar
+public import Definitions.Def_AutomorphicForm_ViaCompactCuspNotion
+public import Definitions.Def_LanglandsTunnell_JLSynthesis
+public import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_jlSeries_globalPoints_mul_eq_of_isJLNice
+public import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_memLp_translateSum
+public import Theorems.Thm_LanglandsTunnell_Converse_CuspSynthesis_isArchHolomorphicAt_translateSum_halfDet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_Converse_exists_isArithGenuineCuspRealizable_of_isJLNice
@@ -57,6 +49,7 @@ attribute [-simp] MeasureTheory.L2.kernelIntegralLM_apply SemialgHom.baseChange_
 attribute [-simp] RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply AutomorphicForm.CuspidalSpectrum.fdPins_μ AutomorphicForm.CuspidalSpectrum.fdPins_nS AutomorphicForm.CuspidalSpectrum.fdPins_ν
 attribute [-simp] AutomorphicForm.CuspidalSpectrum.fdPins_gen AutomorphicForm.CuspidalSpectrum.fdPins_U AutomorphicForm.CuspidalSpectrum.fdPins_D AutomorphicForm.CuspidalSpectrum.fdPins_Z AutomorphicForm.CuspidalSpectrum.mem_detNormSlab AutomorphicForm.CuspidalSpectrum.fdPins_eq AutomorphicForm.CuspidalSpectrum.fdPins_mS AutomorphicForm.CuspidalConstituent.rightRegular_apply AutomorphicForm.IsStableLinearOn.coe_toEnd_apply AutomorphicForm.ArchRepAt.mk.sizeOf_spec AutomorphicForm.IsIsotypicCuspFormAt.toRealization_toFun AutomorphicForm.ArchTypeFamily.mk.sizeOf_spec AutomorphicForm.charRep_apply AutomorphicForm.ArchRepAt.mk.injEq AutomorphicForm.ArchTypeFamily.mk.injEq
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -4565,7 +4558,7 @@ private theorem exists_high_const {m₁ m₂ σ : ℝ} (hm₁ : 0 < m₁) (hm₂
   have hrm : m₂⁻¹ ≤ r := by
     rw [← one_div]
     exact (div_le_iff₀ hm₂).mpr hrm₂
-  have h1r : 1 + r ≤ (1 + m₂) * r := by nlinarith [hrm₂]
+  have h1r : 1 + r ≤ (1 + m₂) * r := by linarith [hrm₂]
   have h1 : (r * ρ) ^ (-((M : ℝ) + ⌈σ⌉₊)) ≤ r ^ (-((M : ℝ) + ⌈σ⌉₊)) * m₁ ^ (-((M : ℝ) + ⌈σ⌉₊)) :=
     (Real.rpow_le_rpow_of_nonpos (by positivity) (mul_le_mul_of_nonneg_left hρ₁ hr.le) hn).trans_eq
       (Real.mul_rpow hr.le hm₁.le)
@@ -13654,7 +13647,7 @@ private theorem exists_iwasawa (v : Valuation F ℤᵐ⁰) (π : F) (hπ0 : π �
         exact hdet2 (by rw [h0, hcd]; ring)
       set t : F := A 1 1 / A 1 0 with ht
       have htI : t ∈ v.integer := by
-        rw [Valuation.mem_integer_iff, ht, map_div₀, div_le_one₀ (by simpa using (Valuation.pos_iff v).mpr hc)]
+        rw [Valuation.mem_integer_iff, ht, map_div₀, div_le_one₀ ((Valuation.pos_iff v).mpr hc)]
         exact hcd
       obtain ⟨k₀, hk₀⟩ : ∃ k₀ : GL (Fin 2) v.integer,
           (k₀ : Matrix (Fin 2) (Fin 2) v.integer) = !![-⟨t, htI⟩, 1; 1, 0] :=
@@ -13665,7 +13658,7 @@ private theorem exists_iwasawa (v : Valuation F ℤᵐ⁰) (π : F) (hπ0 : π �
         exact div_ne_zero (neg_ne_zero.mpr hdet2) hc, hc, ?_⟩
       ext i j
       fin_cases i <;> fin_cases j <;>
-        simp [GeneralLinearGroup.map, Units.coe_map, RingHom.mapMatrix_apply, hk₀, Units.val_mul, Matrix.mul_apply,
+        simp [GeneralLinearGroup.map, Units.coe_map, hk₀, Units.val_mul, Matrix.mul_apply,
           Fin.sum_univ_two, ht] <;>
         (try field_simp) <;> (try ring)
     ·

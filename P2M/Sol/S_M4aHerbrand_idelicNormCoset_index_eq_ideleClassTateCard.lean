@@ -1,6 +1,12 @@
-import Mathlib.FieldTheory.Galois.Basic
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import P2M.Util
+module
+public import Mathlib.FieldTheory.Galois.Basic
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aHerbrand_idelicNormCoset_index_eq_ideleClassTateCard
 
 section Fold_NormCosetIndex
@@ -246,5 +252,4 @@ theorem solution
       ∏ τ : L ≃ₐ[K] L, D.unitsAct τ u = Units.map β.toMonoidHom (Nrm u)) :
     (principalIdeles (𝓞 K) K ⊔ Nrm.range).index
       = Nat.card ((ideleClassDerive D σ).ker
-          ⧸ ((ideleClassNorm D).range.subgroupOf (ideleClassDerive D σ).ker)) := by
-  exact M4aHerbrand.NormCoset.normCoset_index_eq_tateCard D β Nrm σ hσ hβ hβinj hfix h90 hnorm
+          ⧸ ((ideleClassNorm D).range.subgroupOf (ideleClassDerive D σ).ker)) := M4aHerbrand.NormCoset.normCoset_index_eq_tateCard D β Nrm σ hσ hβ hβinj hfix h90 hnorm

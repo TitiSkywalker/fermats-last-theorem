@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg
 
 set_option maxHeartbeats 1600000
@@ -267,7 +273,7 @@ theorem MonoidAlgebra.counit_normElem :
   classical
   unfold MonoidAlgebra.normElem
   rw [map_sum]
-  simp [MonoidAlgebra.of_apply, MonoidAlgebra.counit_single]
+  simp [MonoidAlgebra.of_apply]
 
 p2m_open_scoped "MonoidAlgebra" in
 theorem MonoidAlgebra.normElem_mul_normElem :
@@ -305,8 +311,8 @@ theorem pow_val_bijective [NeZero q] (c : (ZMod q)ˣ) :
 
 theorem exists_unit_pow_val_eq [Fact q.Prime] {g h : Multiplicative (ZMod q)} (hg : g ≠ 1) (hh : h ≠ 1) :
     ∃ c : (ZMod q)ˣ, g ^ (c : ZMod q).val = h := by
-  have hg' : Multiplicative.toAdd g ≠ 0 := fun e => hg (by simpa using congrArg Multiplicative.ofAdd e)
-  have hh' : Multiplicative.toAdd h ≠ 0 := fun e => hh (by simpa using congrArg Multiplicative.ofAdd e)
+  have hg' : Multiplicative.toAdd g ≠ 0 := fun e => hg (congrArg Multiplicative.ofAdd e)
+  have hh' : Multiplicative.toAdd h ≠ 0 := fun e => hh (congrArg Multiplicative.ofAdd e)
   refine ⟨Units.mk0 (Multiplicative.toAdd h * (Multiplicative.toAdd g)⁻¹) (mul_ne_zero hh' (inv_ne_zero hg')), ?_⟩
   rw [pow_eq_ofAdd_mul_toAdd, ZMod.natCast_zmod_val, Units.val_mk0, inv_mul_cancel_right₀ hg', ofAdd_toAdd]
 
@@ -324,7 +330,7 @@ theorem normElem_apply [NeZero q] (g : Multiplicative (ZMod q)) :
   unfold MonoidAlgebra.normElem
   rw [MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
   simp_rw [MonoidAlgebra.of_apply]
-  simp [Finsupp.single_apply, MonoidAlgebra.coeff_single]
+  simp [MonoidAlgebra.coeff_single]
 
 theorem exists_eq_algebraMap_add_smul_normElem_of_forall_adamsOp_eq [hq : Fact q.Prime]
     (v : MonoidAlgebra ℚ (Multiplicative (ZMod q)))
@@ -335,13 +341,13 @@ theorem exists_eq_algebraMap_add_smul_normElem_of_forall_adamsOp_eq [hq : Fact q
   have hq1 : (Multiplicative.ofAdd (1 : ZMod q)) ≠ (1 : Multiplicative (ZMod q)) := by
     intro e
     have := congrArg Multiplicative.toAdd e
-    simp only [toAdd_ofAdd, toAdd_one] at this
+    simp only [toAdd_one] at this
     exact one_ne_zero this
   refine ⟨v.coeff 1 - v.coeff (Multiplicative.ofAdd 1), v.coeff (Multiplicative.ofAdd 1), ?_⟩
   apply MonoidAlgebra.coeff_injective
   apply Finsupp.ext
   intro g
-  simp only [Algebra.algebraMap_eq_smul_one, MonoidAlgebra.one_def, MonoidAlgebra.smul_single', smul_eq_mul, mul_one]
+  simp only [Algebra.algebraMap_eq_smul_one, MonoidAlgebra.one_def, MonoidAlgebra.smul_single', mul_one]
   rw [MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_single, Finsupp.add_apply,
     Finsupp.smul_apply, Finsupp.single_apply]
   rw [normElem_apply, smul_eq_mul, mul_one]

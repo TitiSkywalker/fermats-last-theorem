@@ -1,6 +1,12 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
 
 set_option autoImplicit false

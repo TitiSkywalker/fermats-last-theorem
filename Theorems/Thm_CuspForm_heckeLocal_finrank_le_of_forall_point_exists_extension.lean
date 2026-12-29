@@ -1,6 +1,11 @@
-import Definitions.Def_CuspForm_HeckeLocal
-import P2M.Util
-import P2M.Sol.S_CuspForm_heckeLocal_finrank_le_of_forall_point_exists_extension
+module
+public import Definitions.Def_CuspForm_HeckeLocal
+public import P2M.Sol.S_CuspForm_heckeLocal_finrank_le_of_forall_point_exists_extension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

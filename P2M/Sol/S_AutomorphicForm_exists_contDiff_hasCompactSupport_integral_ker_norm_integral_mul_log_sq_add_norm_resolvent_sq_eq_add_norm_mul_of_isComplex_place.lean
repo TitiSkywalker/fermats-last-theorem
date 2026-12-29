@@ -1,21 +1,18 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_WeightedOrbitalRelation
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
 
-import Definitions.Def_M4aHerbrand_ArchSemilocal
-import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_norm_archEval_resolvent_eq_norm_conj_add_conj_mul_of_isComplex_of_isReal_comap
-import Theorems.Thm_MeasureTheory_exists_contDiff_integral_integral_mul_log_sq_one_sub_normSq_add_normSq_conj_add_conj_mul_eq_add_abs_mul_of_hasCompactSupport
-import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
-import Theorems.Thm_MeasureTheory_contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport
-import Theorems.Thm_Algebra_TensorProduct_algebraMap_norm_eq_prod_map_algEquiv
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isHomeomorph_ringEquiv_mixedSpace
-import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_exists_continuousLinearEquiv_norm_archEval_resolvent_eq_norm_conj_add_conj_mul_of_isComplex_of_isReal_comap
+public import Theorems.Thm_MeasureTheory_exists_contDiff_integral_integral_mul_log_sq_one_sub_normSq_add_normSq_conj_add_conj_mul_eq_add_abs_mul_of_hasCompactSupport
+public import Theorems.Thm_AutomorphicForm_exists_contDiff_hasCompactSupport_forall_apply_norm_eq_integral_ker_norm_prod_of_contDiff
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_isEmbedding_units_val
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_contDiff_hasCompactSupport_integral_ker_norm_integral_mul_log_sq_add_norm_resolvent_sq_eq_add_norm_mul_of_isComplex_place
 
 set_option autoImplicit false
@@ -444,7 +441,7 @@ theorem sigmaGL_diagUnits2 (x y : (L ⊗[K] A)ˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.sigmaGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
+    simp [AutomorphicForm.sigmaGL, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 omit σ in
 theorem diagUnits2_mul (x y x' y' : (L ⊗[K] A)ˣ) :
@@ -488,7 +485,7 @@ theorem toTensorGL_diagUnits2 (a b : Aˣ) :
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2,
+    simp [AutomorphicForm.toTensorGL, LanglandsTunnell.CubicInduction.coe_diagUnits2,
       TensorProduct.RightActions.algebraMap_eval, Algebra.TensorProduct.includeRight_apply]
 
 omit σ in
@@ -522,7 +519,7 @@ theorem norm_eq_of_normString_diagUnits2 (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ 
   simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2] at hv
   have h00 := congrFun (congrFun hv 0) 0
   have h11 := congrFun (congrFun hv 1) 1
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const] at h00 h11
   rw [val_list_prod_iterate_map, Units.coe_map] at h00 h11
   have h00' : ((List.range (Module.finrank K L)).map fun i =>
@@ -634,7 +631,7 @@ theorem solution
       (∀ s, δ ^ 2 ≤ s → η₁ s = 1) ∧ (∀ s, s ≤ δ ^ 2 / 4 → η₁ s = 0) ∧
       (∀ s, (2 * δ) ^ 2 ≤ s → η₂ s = 1) ∧ (∀ s, s ≤ δ ^ 2 → η₂ s = 0) := by
     have hd1 : 0 < δ ^ 2 - δ ^ 2 / 4 := by nlinarith
-    have hd2 : 0 < (2 * δ) ^ 2 - δ ^ 2 := by nlinarith
+    have hd2 : 0 < (2 * δ) ^ 2 - δ ^ 2 := by linarith
     refine ⟨fun s => Real.smoothTransition ((s - δ ^ 2 / 4) / (δ ^ 2 - δ ^ 2 / 4)),
       fun s => Real.smoothTransition ((s - δ ^ 2) / ((2 * δ) ^ 2 - δ ^ 2)), ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact Real.smoothTransition.contDiff.comp ((contDiff_id.sub contDiff_const).div_const _)
@@ -689,8 +686,7 @@ theorem solution
             Matrix.tail_cons, ContinuousLinearEquiv.apply_symm_apply, Prod.mk.injEq, and_true]
           funext i; fin_cases i <;> rfl
         right_inv := fun p => by
-          simp only [Afun, Ainv, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-            ContinuousLinearEquiv.symm_apply_apply]
+          simp only [Afun, Ainv, Matrix.cons_val_zero, Matrix.cons_val_one, ContinuousLinearEquiv.symm_apply_apply]
           funext i; fin_cases i <;> rfl
         continuous_toFun := hAc, continuous_invFun := hAic }
     have hgA : g = Φ ∘ AH := rfl

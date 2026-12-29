@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_SemistableCharts
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
 
-import Theorems.Thm_ModularCurve_exists_sum_smul_coeffEmb_mul_eq_of_mem_laurentBaseChange
-import Theorems.Thm_IsDiscreteValuationRing_exists_isDiscreteValuationRing_ringHom_valuationSubring_of_finiteDimensional
-import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_coeffEmb_mul_stalkRead_eq_stalkRead
-import P2M.Util
+public import Theorems.Thm_ModularCurve_exists_sum_smul_coeffEmb_mul_eq_of_mem_laurentBaseChange
+public import Theorems.Thm_IsDiscreteValuationRing_exists_isDiscreteValuationRing_ringHom_valuationSubring_of_finiteDimensional
+public import Theorems.Thm_ModularCurve_XHDRModelAtP_exists_coeffEmb_mul_stalkRead_eq_stalkRead
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_forall_exists_isDiscreteValuationRing_specializes_and_mul_stalkRead_eq_stalkRead
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ
@@ -90,7 +93,7 @@ theorem solution
     obtain ⟨y, rfl⟩ := hxm
     have hpA : ((p : ℕ) : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
       rw [← ValuationSubring.coe_mem_nonunits_iff]
-      simpa using (show ((p : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits from hA)
+      exact (show ((p : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits from hA)
     have : ιA (((p : ℕ) : O) * y) ∈ IsLocalRing.maximalIdeal ↥A := by
       rw [map_mul, map_natCast]; exact Ideal.mul_mem_right _ _ hpA
     exact (IsLocalRing.mem_maximalIdeal _).mp this hx
@@ -217,7 +220,7 @@ theorem solution
     have key : ∀ t : Finset α, P (∑ a ∈ t, f a) := by
       intro t
       induction t using Finset.induction_on with
-      | empty => simpa using hP0
+      | empty => exact hP0
       | insert a t ha ih => rw [Finset.sum_insert ha]; exact hPadd _ _ (hf a) ih
     exact key _
   have hPconst : ∀ cc : AlgebraicClosure ℚ, cc ∈ Ks → P (algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) cc) := by
@@ -244,9 +247,9 @@ theorem solution
   let Nf : ↥(xHFunctionFieldBar M H) := ∑ i, algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) (c i) * q (gg i)
   have hval : ∀ x : ↥(xHFunctionFieldBar M H), (x : LaurentSeries (AlgebraicClosure ℚ)) = (xHFunctionFieldBar M H).val x := fun x => rfl
   have hDf : (Df : LaurentSeries (AlgebraicClosure ℚ)) = ∑ j, algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (d j) * ModularCurve.coeffEmb (AlgebraicClosure ℚ) ((hh j : ↥(xHFunctionField M H)) : LaurentSeries ℚ) := by
-    rw [hval]; simp only [Df, q, map_sum, map_mul, AlgHom.commutes]; rfl
+    rw [hval]; simp only [Df, q, map_sum, AlgHom.commutes]; rfl
   have hNf : (Nf : LaurentSeries (AlgebraicClosure ℚ)) = ∑ i, algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (c i) * ModularCurve.coeffEmb (AlgebraicClosure ℚ) ((gg i : ↥(xHFunctionField M H)) : LaurentSeries ℚ) := by
-    rw [hval]; simp only [Nf, q, map_sum, map_mul, AlgHom.commutes]; rfl
+    rw [hval]; simp only [Nf, q, map_sum, AlgHom.commutes]; rfl
   have hDne : Df ≠ 0 := fun h => hD (by rw [← hDf, h]; rfl)
   have hgDf : g * Df = Nf := by
     apply Subtype.ext

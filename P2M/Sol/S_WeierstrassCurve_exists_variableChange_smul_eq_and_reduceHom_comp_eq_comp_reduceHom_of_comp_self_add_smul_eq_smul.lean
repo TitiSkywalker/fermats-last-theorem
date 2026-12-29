@@ -1,22 +1,21 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
-import Theorems.Thm_Int_exists_not_dvd_and_le_and_not_isSquare_and_forall_prime_of_sq_sub_four_mul_ne_zero
-import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_residueField_equiv_and_reduceHom_comp_eq_of_isAlgClosed_of_comp_self_add_smul_eq_smul
-import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_variableChange_smul_eq_and_ratPointHom_reduceHom_comp_eq_of_isAlgebraic_j
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_reduceHom_apply_eq_zero
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_and_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_two_smul_of_charP_two
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+public import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
+public import Theorems.Thm_Int_exists_not_dvd_and_le_and_not_isSquare_and_forall_prime_of_sq_sub_four_mul_ne_zero
+public import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_residueField_equiv_and_reduceHom_comp_eq_of_isAlgClosed_of_comp_self_add_smul_eq_smul
+public import Theorems.Thm_WeierstrassCurve_exists_valuationSubring_variableChange_smul_eq_and_ratPointHom_reduceHom_comp_eq_of_isAlgebraic_j
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_and_residue_eq_of_ringEquiv_residueField
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_eq_smul_of_forall_reduceHom_apply_eq_zero
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_smul_eq_and_reduceHom_comp_eq_of_exists_reduceHom_comp_eq_two_smul_of_charP_two
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_variableChange_smul_eq_and_reduceHom_comp_eq_comp_reduceHom_of_comp_self_add_smul_eq_smul
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4
@@ -341,7 +340,7 @@ variable {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [DecidableEq 
 theorem isRationallyRepresented_neg_id (W : WeierstrassCurve F) :
     IsRationallyRepresented k W W (-(AddMonoidHom.id _)) := by
   refine ⟨C X, 1, -X - C (C W.a₁ * X + C W.a₃), 1, ∅, Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
+  have e0 : evalEvalBC k (1 : F[X][Y]) x y = 1 := by simp [evalEvalBC]
   have e1 : evalEvalBC k (C X : F[X][Y]) x y = x := by simp [evalEvalBC, Polynomial.evalEval]
   have e2 : evalEvalBC k (-X - C (C W.a₁ * X + C W.a₃) : F[X][Y]) x y =
       (W.baseChange k).toAffine.negY x y := by
@@ -511,7 +510,7 @@ theorem Liftable.of_two_smul {W : WeierstrassCurve (ResidueField A)} [W.IsEllipt
     have hR3 : ((3 : ℕ) : ℤ) • R = 0 := (Submodule.mem_torsionBy_iff _ _).mp hR
     have hR2 : (2 : ℤ) • R = 0 := by
       have := congrArg (fun f => f R) h0
-      simpa using this
+      exact this
     have hR0 : R = 0 := by
       have e : R = ((3 : ℕ) : ℤ) • R - (2 : ℤ) • R := by simp only [Nat.cast_ofNat]; module
       rw [e, hR3, hR2, sub_zero]
@@ -532,7 +531,7 @@ theorem disc_ne_zero {t q : ℤ} (hirr : ∀ m : ℤ, m ^ 2 - t * m + q ≠ 0) :
   have ht2 : Even (t ^ 2) := ⟨2 * q, by linarith⟩
   have ht : Even t := (Int.even_pow' two_ne_zero).mp ht2
   obtain ⟨u, rfl⟩ := ht
-  have hq : q = u ^ 2 := by nlinarith
+  have hq : q = u ^ 2 := by linarith
   exact hirr u (by rw [hq]; ring)
 
 theorem exists_not_dvd_of_ne_two {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (T Q : ℤ) :
@@ -636,7 +635,7 @@ section Core
 theorem charPoly_apply {G : Type*} [AddCommGroup G] {β : G →+ G} {t q : ℤ}
     (h : β.comp β + q • AddMonoidHom.id _ = t • β) (P : G) : β (β P) + q • P = t • β P := by
   have := congrArg (fun f => f P) h
-  simpa using this
+  exact this
 
 theorem charPoly_affine {G : Type*} [AddCommGroup G] {α₀ : G →+ G} {t q : ℤ}
     (h : α₀.comp α₀ + q • AddMonoidHom.id _ = t • α₀) (a b : ℤ) :
@@ -736,8 +735,7 @@ theorem Liftable.smul_of_comb {W : WeierstrassCurve (ResidueField A)}
     (h : Liftable A W (a • AddMonoidHom.id _ + b • α₀)) : Liftable A W (b • α₀) := by
   refine (h.affine (-a) 1).congr ?_
   ext P
-  simp only [AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply, AddMonoidHom.id_apply, one_zsmul,
-    neg_zsmul]
+  simp only [AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply, AddMonoidHom.id_apply, neg_zsmul]
   abel
 
 variable (A)
@@ -754,7 +752,7 @@ theorem main (W : WeierstrassCurve (ResidueField A)) [W.IsElliptic]
   have hp := (Fact.out : p.Prime)
 
   have hD2 : (((2 : ℕ) : ℤ) * t) ^ 2 - 4 * (((2 : ℕ) : ℤ) ^ 2 * q) ≠ 0 := by
-    push_cast; intro h; apply hD; nlinarith
+    push_cast; intro h; apply hD; linarith
   by_cases hp2 : p = 2
   · subst hp2
     by_cases hV : Odd t ∧ Even q
@@ -791,7 +789,7 @@ theorem main (W : WeierstrassCurve (ResidueField A)) [W.IsElliptic]
       rcases (Nat.dvd_prime Nat.prime_two).mp h1 with h | h
       · exact hp.one_lt.ne' h
       · exact hp2 h
-    exact Liftable.of_two_smul h2 (by simpa using hL.smul_of_comb)
+    exact Liftable.of_two_smul h2 (hL.smul_of_comb)
 
 end Core
 

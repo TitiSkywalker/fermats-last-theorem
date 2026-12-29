@@ -1,7 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_PowerSeries_FormalHeckeOperators
-import Theorems.Thm_CuspForm_qCoeff_zero
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_PowerSeries_FormalHeckeOperators
+public import Theorems.Thm_CuspForm_qCoeff_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_coeff_heckeT_pow_sub_mem_span
 
 set_option autoImplicit false
@@ -53,7 +58,7 @@ theorem solution (p : ℕ) [Fact p.Prime] {N : ℕ}
       apply Subtype.coe_injective
       show ((a 0 : integralClosure ℤ ℂ) : ℂ) = ((0 : integralClosure ℤ ℂ) : ℂ)
       rw [ha 0]
-      simpa using CuspForm.qCoeff_zero f
+      exact CuspForm.qCoeff_zero f
     simp [ha0, zero_pow hP0, Nat.zero_div, mul_zero]
   by_cases hdvd : ℓ ∣ n
   ·
@@ -126,7 +131,7 @@ theorem solution (p : ℕ) [Fact p.Prime] {N : ℕ}
             rw [Nat.cast_sub (Nat.one_le_pow j p hp'.pos), Nat.cast_one, Nat.cast_pow]
           exact Int.natCast_dvd_natCast.mp (by rw [e1, e2]; exact hZ)
         have h2 := pow_congr_of_dvd_sub p hpℓ 1 (p ^ j)
-          (by simpa using hnatdvd) (Nat.one_le_pow _ _ hp'.pos)
+          (hnatdvd) (Nat.one_le_pow _ _ hp'.pos)
         have := Ideal.sub_mem _ h1 h2
         simpa using this
 

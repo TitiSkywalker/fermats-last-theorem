@@ -1,10 +1,14 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeTLin_rescaleLin
 
 set_option autoImplicit false
@@ -26,7 +30,7 @@ private lemma qCoeff_rescaleLin {R M d : ℕ} [NeZero M] (hdRM : d * R ∣ M)
   have hdc : (d : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hd0
   have hcoe : ⇑(rescaleLin hdRM 2 f) = (d : ℂ) • g := by
     funext τ
-    simp only [hg_def, Pi.smul_apply, smul_eq_mul, coe_rescaleLin_apply]
+    simp only [Pi.smul_apply, smul_eq_mul, coe_rescaleLin_apply]
     rw [slash_heckeDiagMatrix_apply 2 hd0]
     congr 1
     norm_num

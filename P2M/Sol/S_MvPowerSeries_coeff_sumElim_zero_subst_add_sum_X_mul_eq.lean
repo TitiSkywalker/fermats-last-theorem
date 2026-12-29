@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvPowerSeries_coeff_sumElim_zero_subst_add_sum_X_mul_eq
 
 set_option autoImplicit false
@@ -54,10 +60,10 @@ theorem hasSubst_a0 : HasSubst (a0 (R := R) (τ := τ) (κ := κ)) := by
   refine ⟨?_, fun d => ?_⟩
   · rintro (t | k')
     · simp only [a0, Sum.elim_inl, constantCoeff_X]; exact IsNilpotent.zero
-    · simp only [a0, Sum.elim_inr, map_zero]; exact IsNilpotent.zero
+    · simp only [a0, Sum.elim_inr]; exact IsNilpotent.zero
   · apply Set.Subsingleton.finite
     rintro (t₁ | k₁) h₁ (t₂ | k₂) h₂ <;>
-      simp only [Set.mem_setOf_eq, a0, Sum.elim_inl, Sum.elim_inr, coeff_X, map_zero, ne_eq,
+      simp only [Set.mem_setOf_eq, a0, Sum.elim_inl, coeff_X, map_zero, ne_eq,
         not_true_eq_false] at h₁ h₂
     split_ifs at h₁ h₂ with e₁ e₂
     · rw [e₁] at e₂

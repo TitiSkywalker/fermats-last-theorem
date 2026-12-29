@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_FormalGroup_PointTransport
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
-import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map
-import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_FormalGroup_PointTransport
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_ModularCurve_WeierstrassLevelCarrier
+public import Theorems.Thm_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map
+public import Theorems.Thm_WeierstrassCurve_hasseInvariant_variableChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_powerSeries_lift_coeff_nthSeries_sub_mul_X_mem_span_and_jOfUnit_sub_eq_mul_X_pow_of_coeff_hasseInvariant_map_variableChange
 attribute [-simp] ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ
 
@@ -53,10 +58,10 @@ theorem solution
   have hCw_res : Cw.map res₀ = C₀ := by
     rw [hCw]
     refine WeierstrassCurve.VariableChange.ext ?_ ?_ ?_ ?_
-    · exact Units.ext (by simp [WeierstrassCurve.VariableChange.map, hut])
-    · simp [WeierstrassCurve.VariableChange.map, hrt]
-    · simp [WeierstrassCurve.VariableChange.map, hst]
-    · simp [WeierstrassCurve.VariableChange.map, htt]
+    · exact Units.ext (by simp [hut])
+    · simp [hrt]
+    · simp [hst]
+    · simp [htt]
 
   obtain ⟨Ct, hCt⟩ : ∃ Ct : WeierstrassCurve.VariableChange (PowerSeries W₀),
       Ct = Cw.map (PowerSeries.C : W₀ →+* PowerSeries W₀) := ⟨_, rfl⟩
@@ -91,7 +96,7 @@ theorem solution
   have hu : (((Ct⁻¹.map (PowerSeries.map res₀)).u⁻¹ : (PowerSeries k)ˣ) : PowerSeries k) =
       PowerSeries.C ((C₀.u : kˣ) : k) := by
     rw [hCt, hCw]
-    simp [WeierstrassCurve.VariableChange.map, WeierstrassCurve.VariableChange.inv_def, PowerSeries.map_C, hut]
+    simp [WeierstrassCurve.VariableChange.inv_def, PowerSeries.map_C, hut]
   have hH : (E'.map (PowerSeries.map res₀)).hasseInvariant q =
       PowerSeries.C (((C₀.u : kˣ) : k) ^ (q - 1)) * (𝓔.map (PowerSeries.map res₀)).hasseInvariant q := by
     rw [hmapE, WeierstrassCurve.hasseInvariant_variableChange, hu, map_pow]

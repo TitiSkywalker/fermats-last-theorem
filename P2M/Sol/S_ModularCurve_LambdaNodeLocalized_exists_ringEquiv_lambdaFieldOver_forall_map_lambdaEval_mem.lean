@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LambdaNodeDescent
-import Theorems.Thm_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
-import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_sixteenth_sub
-import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_inv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LambdaNodeDescent
+public import Theorems.Thm_ModularCurve_qExpand_two_jq_mul_lambdaModC_sq
+public import Theorems.Thm_ValuationSubring_map_eq_zero_of_valuation_lt_one_of_charP
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_sixteenth_sub
+public import Theorems.Thm_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_map_eq_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFieldOver_forall_map_lambdaEval_mem
 attribute [-instance] ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsScalarTowerSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Divisor.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instSMulAlgEquiv AlgebraicCurve.Place.instIsPrincipalIdealRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instIsDiscreteValuationRingSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Pic0.instDistribMulActionAlgEquiv AlgebraicCurve.Place.instAlgebraSubtypeMemValuationSubringToValuationSubring AlgebraicCurve.Place.instMulActionAlgEquiv AlgebraicCurve.Pic0.instSMulAlgEquiv ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation
 attribute [-instance] AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
@@ -395,7 +400,7 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
     have hmul : (((u⁻¹ : Aˣ) : A) : Qb) * (c : Qb) = 1 := by
       have h := congrArg (fun z : A => (z : Qb)) u.inv_mul
       rw [hu] at h
-      simpa using h
+      exact h
     have hinv : (c : Qb)⁻¹ = (((u⁻¹ : Aˣ) : A) : Qb) := inv_eq_of_mul_eq_one_left hmul
     have hinvmem : (c : Qb)⁻¹ ∈ coeffSubring A K :=
       (mem_coeffSubring_iff' (A := A) K).mpr ⟨hinv ▸ ((u⁻¹ : Aˣ) : A).2, K.inv_mem hcK⟩
@@ -573,9 +578,8 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       exact hI (MvPolynomial.C c) (by rw [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; exact hc)
     · have key := hI (MvPolynomial.C (c16 - y₂) - MvPolynomial.X 0) (by
         simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_add,
-          MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
-          Matrix.head_cons]
-        simp only [map_sub, map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
+          MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.head_cons]
+        simp only [map_sub, map_add, map_mul, map_one, map_pow, hc16]
         linear_combination (-(16 : k)⁻¹) * h + (redRestrict red K y₁ + redRestrict red K y₂) * inv_mul_cancel₀ hk16)
       convert key using 1
       apply Subtype.ext
@@ -585,13 +589,13 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       rw [hX0, hμ₁']
       simp only [map_sub, lambdaEval_C, lambdaEval_X0]
       push_cast
-      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat, hc16Q]
+      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, hc16Q]
       ring
     · have key := hI (MvPolynomial.C (c16 - y₂ ^ q) - MvPolynomial.X 1) (by
         simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_add,
-          MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
+          MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons]
-        simp only [map_sub, map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
+        simp only [map_sub, map_add, map_mul, map_one, map_pow, hc16]
         linear_combination (-(16 : k)⁻¹) * (hF2 h) + (redRestrict red K y₁ ^ q + redRestrict red K y₂ ^ q) * inv_mul_cancel₀ hk16)
       convert key using 1
       apply Subtype.ext
@@ -601,7 +605,7 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       rw [hX1, hμq₁']
       simp only [map_sub, lambdaEval_C, lambdaEval_X1]
       push_cast
-      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat, hc16Q]
+      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, hc16Q]
       ring
   ·
     refine ⟨σ₂, hfix₂, ?_⟩
@@ -610,8 +614,7 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
     · intro c hc
       exact hI (MvPolynomial.C c) (by rw [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; exact hc)
     · have key := hI (MvPolynomial.C 1 - MvPolynomial.C (256 * y₂) * MvPolynomial.X 0) (by
-        simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_add,
-          MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
+        simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons]
         simp only [map_sub, map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
         linear_combination (-1 : k) * h)
@@ -625,16 +628,15 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       rw [hX0, hμ₂']
       simp only [map_sub, map_mul, lambdaEval_C, lambdaEval_X0]
       push_cast
-      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat]
+      simp only [hn256, hn16, hn1, map_mul, map_sub, map_one, map_ofNat]
       have hden : -1 + lambdaModC Qb * 16 ≠ 0 := fun h0 => hμ16 (by linear_combination h0)
       have hdenq : -1 + lambdaNModC Qb q * 16 ≠ 0 := fun h0 => hμq16 (by linear_combination h0)
       field_simp
       try ring
     · have key := hI (MvPolynomial.C 1 - MvPolynomial.C (256 * y₂ ^ q) * MvPolynomial.X 1) (by
         simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_add,
-          MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
-          Matrix.head_cons]
-        simp only [map_sub, map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
+          MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one]
+        simp only [map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
         linear_combination (-1 : k) * (hF3 h))
       have key2 := I.mul_mem_left ⟨_, hσB _ (hTB (MvPolynomial.X 1))⟩ key
       convert key2 using 1
@@ -646,7 +648,7 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       rw [hX1, hμq₂']
       simp only [map_sub, map_mul, lambdaEval_C, lambdaEval_X1]
       push_cast
-      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat]
+      simp only [hn256, hn16, hn1, map_sub, map_add, map_one, map_ofNat]
       have hden : -1 + lambdaModC Qb * 16 ≠ 0 := fun h0 => hμ16 (by linear_combination h0)
       have hdenq : -1 + lambdaNModC Qb q * 16 ≠ 0 := fun h0 => hμq16 (by linear_combination h0)
       field_simp
@@ -684,10 +686,10 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
     · intro c hc
       exact hI (MvPolynomial.C c) (by rw [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; exact hc)
     · have key := hI (MvPolynomial.C (1 - 16 * y₂) * MvPolynomial.X 0 + MvPolynomial.C y₂) (by
-        simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_add,
+        simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_add,
           MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons]
-        simp only [map_sub, map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
+        simp only [map_sub, map_add, map_mul, map_one, map_ofNat, hc16]
         linear_combination (-1 : k) * h)
       have key2 := I.mul_mem_left
         (⟨16 * _ - 1, sub_mem (mul_mem h16B (hσB _ (hTB (MvPolynomial.X 0)))) (one_mem B)⟩ : ↥B) key
@@ -700,13 +702,13 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       rw [hX0, e₃']
       simp only [map_add, map_mul, lambdaEval_C, lambdaEval_X0]
       push_cast
-      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat]
+      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_ofNat]
       linear_combination key_identity (lambdaModC Qb) (algebraMap Qb LQ (y₂ : Qb)) hμ16
     · have key := hI (MvPolynomial.C (1 - 16 * y₂ ^ q) * MvPolynomial.X 1 + MvPolynomial.C (y₂ ^ q)) (by
-        simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_sub, MvPolynomial.eval₂_add,
+        simp only [pointEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_add,
           MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.head_cons]
-        simp only [map_sub, map_add, map_mul, map_one, map_pow, map_ofNat, hc16]
+        simp only [map_sub, map_mul, map_one, map_pow, map_ofNat, hc16]
         linear_combination (-1 : k) * (hF4 h))
       have key2 := I.mul_mem_left
         (⟨16 * _ - 1, sub_mem (mul_mem h16B (hσB _ (hTB (MvPolynomial.X 1)))) (one_mem B)⟩ : ↥B) key
@@ -719,7 +721,7 @@ theorem _root_.P2MW.S_ModularCurve_LambdaNodeLocalized_exists_ringEquiv_lambdaFi
       rw [hX1, eq₃']
       simp only [map_add, map_mul, lambdaEval_C, lambdaEval_X1]
       push_cast
-      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat, map_pow]
+      simp only [hn256, hn16, hn1, map_mul, map_sub, map_add, map_one, map_ofNat]
       linear_combination key_identity (lambdaNModC Qb q) (algebraMap Qb LQ (y₂ : Qb) ^ q) hμq16
 
 end Main

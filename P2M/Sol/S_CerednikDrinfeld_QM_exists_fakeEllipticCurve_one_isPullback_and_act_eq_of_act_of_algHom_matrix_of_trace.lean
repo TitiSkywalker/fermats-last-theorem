@@ -1,11 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
-import Definitions.Def_QuaternionAlgebra_Order
-import Theorems.Thm_CerednikDrinfeld_QM_trace_eq_intCast_of_isTangentVector_prod_of_smoothOfRelativeDimension_one
-import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawProd
+public import Theorems.Thm_CerednikDrinfeld_QM_trace_eq_intCast_of_isTangentVector_prod_of_smoothOfRelativeDimension_one
+public import Theorems.Thm_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_le_topologicalKrullDim
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_topologicalKrullDim_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_exists_fakeEllipticCurve_one_isPullback_and_act_eq_of_act_of_algHom_matrix_of_trace
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
@@ -91,7 +95,7 @@ theorem E_add
     (u v : ℍ[ℚ, c, d]) (hu : u ∈ O) (hv : v ∈ O) (h : u + v ∈ O) :
     (E ε hε hε_hom (u + v) h : Pt L t →+ Pt L t) = E ε hε hε_hom u hu + E ε hε hε_hom v hv := by
   refine AddMonoidHom.ext fun P => Pt.ext ?_
-  simp only [val_E, AddMonoidHom.add_apply, Pt.val_add]
+  simp only [val_E, Pt.val_add]
   have key := hε_add ⟨u, hu⟩ ⟨v, hv⟩ t P.val
   have hsub : ((⟨u, hu⟩ : ↥O) + ⟨v, hv⟩) = ⟨u + v, h⟩ := Subtype.ext rfl
   rw [hsub] at key
@@ -282,9 +286,9 @@ include hε_one hε_add in
 theorem ΦM_one (h1 : ∀ i l, (1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) i l ∈ O) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) :
     ΦM ε hε hε_hom 1 h1 t = AddMonoidHom.id (Pt L t × Pt L t) := by
   have e00 : (E ε hε hε_hom ((1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) 0 0) (h1 0 0) : Pt L t →+ Pt L t) = AddMonoidHom.id _ := by
-    rw [E_congr ε hε hε_hom (Matrix.one_apply_eq 0) _ (by simpa using h1 0 0), E_one ε hε hε_hom hε_one]
+    rw [E_congr ε hε hε_hom (Matrix.one_apply_eq 0) _ (h1 0 0), E_one ε hε hε_hom hε_one]
   have e11 : (E ε hε hε_hom ((1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) 1 1) (h1 1 1) : Pt L t →+ Pt L t) = AddMonoidHom.id _ := by
-    rw [E_congr ε hε hε_hom (Matrix.one_apply_eq 1) _ (by simpa using h1 1 1), E_one ε hε hε_hom hε_one]
+    rw [E_congr ε hε hε_hom (Matrix.one_apply_eq 1) _ (h1 1 1), E_one ε hε hε_hom hε_one]
   have e01 : (E ε hε hε_hom ((1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) 0 1) (h1 0 1) : Pt L t →+ Pt L t) = 0 := by
     rw [E_congr ε hε hε_hom (Matrix.one_apply_ne (by decide)) _ O.zero_mem, E_zero ε hε hε_hom hε_add]
   have e10 : (E ε hε hε_hom ((1 : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) 1 0) (h1 1 0) : Pt L t →+ Pt L t) = 0 := by
@@ -464,7 +468,7 @@ theorem topologicalKrullDim_fibre_eq {K : Type} [Field K] {X : Scheme.{0}} (g : 
   haveI : Subsingleton ↥(Spec (CommRingCat.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
   have huniv : g.base ⁻¹' {s} = Set.univ := by
     ext x
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    simp only [Set.mem_singleton_iff, Set.mem_univ, iff_true]
     exact Subsingleton.elim _ _
   rw [huniv, IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph]
   haveI : Nonempty X := ⟨e.base (IsLocalRing.closedPoint K)⟩

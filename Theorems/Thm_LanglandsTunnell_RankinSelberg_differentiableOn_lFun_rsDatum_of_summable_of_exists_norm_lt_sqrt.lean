@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_RankinSelberg_differentiableOn_lFun_rsDatum_of_summable_of_exists_norm_lt_sqrt
+module
+public import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_RankinSelberg_differentiableOn_lFun_rsDatum_of_summable_of_exists_norm_lt_sqrt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AutomorphicForm.JPSSCubicLiftPackage.mk.sizeOf_spec AutomorphicForm.formalBaseChange_a AutomorphicForm.JPSSCubicLiftPackage.mk.injEq AutomorphicForm.formalBaseChange_b
 
 set_option autoImplicit false

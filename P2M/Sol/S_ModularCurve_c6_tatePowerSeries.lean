@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_TateFormal
-import Definitions.Def_ModularCurve_LaurentCoeff
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_TateFormal
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_c6_tatePowerSeries
 
 set_option autoImplicit false
@@ -28,8 +34,7 @@ theorem Δ_tatePowerSeries_eq :
 theorem constantCoeff_Δ_tatePowerSeries :
     PowerSeries.constantCoeff tatePowerSeries.Δ = 0 := by
   rw [Δ_tatePowerSeries_eq]
-  simp only [map_add, map_sub, map_neg, map_mul, map_pow, PowerSeries.constantCoeff_C,
-    constantCoeff_tateA4, constantCoeff_tateA6]
+  simp only [map_add, map_sub, map_neg, map_mul, map_pow, constantCoeff_tateA4, constantCoeff_tateA6]
   ring
 
 theorem coeff_one_Δ_tatePowerSeries : PowerSeries.coeff 1 tatePowerSeries.Δ = 1 := by
@@ -98,7 +103,7 @@ theorem c₆_tatePowerSeries : tatePowerSeries.c₆ = -eisenstein6 := by
     coeff_tateA6]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp
-  · simp only [if_neg hn.ne', mul_neg, neg_zero, zero_add, sub_neg_eq_add, Finset.mul_sum]
+  · simp only [if_neg hn.ne', mul_neg, zero_add, sub_neg_eq_add, Finset.mul_sum]
     have hSb : (∑ d ∈ n.divisors, (864 : ℤ) * tateB d)
         = (∑ d ∈ n.divisors, 72 * (5 * (d : ℤ) ^ 3)) + ∑ d ∈ n.divisors, 504 * (d : ℤ) ^ 5 := by
       rw [← Finset.sum_add_distrib]

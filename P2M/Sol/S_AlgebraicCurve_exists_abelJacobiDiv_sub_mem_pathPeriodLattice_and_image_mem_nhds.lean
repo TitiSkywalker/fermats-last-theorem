@@ -1,15 +1,20 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
-import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
-import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_mem_regularDifferentials
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluation
+public import Definitions.Def_AlgebraicCurve_RegularDifferentials
+public import Definitions.Def_AlgebraicCurve_ComplexLineIntegral
+public import Theorems.Thm_AlgebraicCurve_Place_analyticAt_evalAt_extChartAt_symm_of_mem
+public import Theorems.Thm_AlgebraicCurve_dCoordGenerates_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_exists_isPrimitiveAlong_of_mem_regularDifferentials
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_abelJacobiDiv_sub_mem_pathPeriodLattice_and_image_mem_nhds
 
 set_option autoImplicit false
@@ -57,12 +62,12 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
         have := congrArg (fun a : v.toValuationSubring => (a : F)) (u.inv_mul)
         simpa [hu] using this
       have := congrArg (· * f) h1
-      simpa [inv_mul_cancel_right₀ hf0, mul_assoc, inv_mul_cancel₀ hf0] using this
+      simpa [inv_mul_cancel_right₀ hf0, mul_assoc] using this
     rw [← this]
     exact SetLike.coe_mem _
   have ha : (⟨f⁻¹, hinv⟩ : v.toValuationSubring) ≠ 0 := by
     intro h
-    exact inv_ne_zero hf0 (by simpa using congrArg Subtype.val h)
+    exact inv_ne_zero hf0 (congrArg Subtype.val h)
   have := ord_pos_of_not_isUnit v ha hu
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
@@ -81,7 +86,7 @@ theorem finite_setOf_not_mem [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) 
   refine (D.support.finite_toSet).subset fun w hw => ?_
   have h := ord_neg_of_not_mem w hw
   rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h.ne
+  simpa using h.ne
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
@@ -184,7 +189,7 @@ theorem eventually_mem_punctured (f : F) (w : Place ℂ F) :
     have h := hfin.isClosed.isOpen_compl
     convert h using 1
     ext u
-    simp only [mem_union, mem_setOf_eq, mem_singleton_iff, mem_compl_iff, mem_diff]
+    simp only [mem_union, mem_singleton_iff, mem_compl_iff, mem_diff]
     tauto
   have hmem : (φ w).symm (ctr w) ∈ ({u : Place ℂ F | f ∈ u.toValuationSubring} ∪ {w}) := by
     rw [extChartAt_to_inv]
@@ -940,7 +945,7 @@ theorem solution
       simp only [hL, ContinuousLinearMap.pi_apply, ContinuousLinearMap.sum_apply,
         ContinuousLinearMap.comp_apply, ContinuousLinearMap.proj_apply,
         ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, smul_eq_mul,
-        Matrix.mulVec, dotProduct]
+        dotProduct]
       exact Finset.sum_congr rfl fun j _ => mul_comm _ _
     have hLinj : Function.Injective L := by
       intro h₁ h₂ h12
@@ -1013,10 +1018,10 @@ theorem solution
       fun j => hP j (Set.mem_univ j)
     have hAJ : abelJacobiDiv b P₀ ((∑ j, Finsupp.single (P j) 1) - ∑ j, Finsupp.single (v j) 1) =
         ∑ j, (abelJacobiVec b P₀ (P j) - abelJacobiVec b P₀ (v j)) := by
-      simp [Finset.sum_sub_distrib]
+      simp
     have hΦ : (Φ₀ ∘ χ) P = ∑ j, fun i => (d j).G i (φ (v j) (P j)) - (d j).G i (c j) := by
       funext i
-      simp [hΦ₀, hχ, Finset.sum_sub_distrib]
+      simp [hΦ₀, hχ]
     rw [hAJ, hΦ, ← Finset.sum_sub_distrib]
     refine Submodule.sum_mem _ fun j _ => ?_
     have key := abelJacobiVec_sub_sub_mem hfg hF' hgen hb (d j) (hPj j).2 P₀

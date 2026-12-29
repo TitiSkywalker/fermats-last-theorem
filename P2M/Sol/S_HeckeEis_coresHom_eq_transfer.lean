@@ -1,6 +1,12 @@
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Mathlib.GroupTheory.Transfer
-import P2M.Util
+module
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Mathlib.GroupTheory.Transfer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_coresHom_eq_transfer
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem solution_aux (φ : Additive ↥H →+ A) :
   rw [MonoidHom.transfer_def (AddMonoidHom.toMultiplicativeRight φ) (g'⁻¹ • default),
     smul_inv_smul]
   unfold Subgroup.leftTransversals.diff
-  simp only [toAdd_prod, AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd]
+  simp only [toAdd_prod, toAdd_ofAdd]
   refine Finset.sum_congr rfl (fun q _ => congr_arg φ (congr_arg Additive.ofMul (Subtype.ext ?_)))
   simp only [HeckeEis.coe_transferAux, default_leftQuotientEquiv_apply,
     smul_default_leftQuotientEquiv_apply, inv_inv, mul_inv_rev, mul_assoc]

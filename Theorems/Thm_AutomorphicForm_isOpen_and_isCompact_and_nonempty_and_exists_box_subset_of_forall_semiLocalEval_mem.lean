@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Definitions.Def_NumberField_AdelicBox
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_isOpen_and_isCompact_and_nonempty_and_exists_box_subset_of_forall_semiLocalEval_mem
+module
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_isOpen_and_isCompact_and_nonempty_and_exists_box_subset_of_forall_semiLocalEval_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

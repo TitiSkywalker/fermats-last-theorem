@@ -1,8 +1,13 @@
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_GroupCohomology_DClassCoeff
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-import Theorems.Thm_HeckeCohomology_heckeH1_eq_of_section
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_GroupCohomology_DClassCoeff
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import Theorems.Thm_HeckeCohomology_heckeH1_eq_of_section
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeCohomology_commute_heckeH1_conjHom_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid
 
 set_option autoImplicit false

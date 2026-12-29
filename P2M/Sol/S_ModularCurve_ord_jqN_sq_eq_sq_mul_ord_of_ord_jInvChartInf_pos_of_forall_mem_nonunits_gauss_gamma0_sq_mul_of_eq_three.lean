@@ -1,16 +1,19 @@
-import Mathlib
-import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_level_mul_dedekindPsi_sub
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Definitions.Def_AlgebraicCurve_CechH1PushPull
-import Theorems.Thm_IsLocalRing_charP_residueField_of_natCast_mem_maximalIdeal
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_ModularCurve_SupersingularModuli
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ModularCurve_frobenius_identity_geom_unconditional
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le_level_mul_dedekindPsi_sub
+public import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
+public import Definitions.Def_AlgebraicCurve_CechH1PushPull
+public import Theorems.Thm_IsLocalRing_charP_residueField_of_natCast_mem_maximalIdeal
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_ModularCurve_SupersingularModuli
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_ord_jqN_sq_eq_sq_mul_ord_of_ord_jInvChartInf_pos_of_forall_mem_nonunits_gauss_gamma0_sq_mul_of_eq_three
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -208,7 +211,7 @@ theorem inv_mem_of_isUnit {F : Type} [Field F] (W : ValuationSubring F) (x : F) 
   have hval : (((u⁻¹ : (↥W)ˣ) : ↥W) : F) * x = 1 := by
     have := congrArg (fun z : ↥W => (z : F)) u.inv_mul
     rw [hu] at this
-    simpa using this
+    exact this
   have hx0 : x ≠ 0 := fun h => by rw [h, mul_zero] at hval; exact zero_ne_one hval
   refine ⟨hx0, ?_⟩
   have : x⁻¹ = (((u⁻¹ : (↥W)ˣ) : ↥W) : F) := (eq_inv_of_mul_eq_one_left hval).symm
@@ -361,7 +364,7 @@ theorem solution
       rw [map_mul, map_mul, map_mul, map_mul, ← hgm1L]
       set G : LaurentSeries L := (((g - 1 : ↥K)) : LaurentSeries L) with hG
       have hne' : G ≠ 0 := by
-        intro h; apply hne; exact Subtype.ext (by rw [hG] at h; simpa using h)
+        intro h; apply hne; exact Subtype.ext (by rw [hG] at h; exact h)
       have hEq' : G⁻¹ * HahnSeries.ofPowerSeries ℤ L (y'.map (algebraMap A L)) =
           HahnSeries.ofPowerSeries ℤ L (x'.map (algebraMap A L)) := by
         rw [hG, ← hEq]; push_cast; rfl

@@ -1,11 +1,16 @@
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
-import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_herbrandQuotient_eq_card
+public import Theorems.Thm_M4aLocalCFT_fieldUnitsDecomp_norm_ker_le_derive_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_M4aLocalCFT_fieldUnitsDecomp_card_tateH0_eq_card
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 open M4aLocalCFT in

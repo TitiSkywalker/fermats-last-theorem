@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocalRing_exists_le_maximalIdeal_pow_of_iInf_eq_bot_of_isAdicComplete
 
 set_option autoImplicit false
@@ -163,7 +169,7 @@ theorem solution
     exact Submodule.add_mem_sup h1 h2
   have hL0 : L = 0 := hJinf L hLJ
   have hxL : x - L ∈ m ^ N := by
-    have h1 : (s 0 : A) - s N ∈ m ^ N := by simpa using hs_tel 0 N (Nat.zero_le N)
+    have h1 : (s 0 : A) - s N ∈ m ^ N := hs_tel 0 N (Nat.zero_le N)
     have h2 : (s N : A) - L ∈ m ^ N := hL' N
     have : x - L = ((s 0 : A) - s N) + ((s N : A) - L) := by rw [hs0]; ring
     rw [this]

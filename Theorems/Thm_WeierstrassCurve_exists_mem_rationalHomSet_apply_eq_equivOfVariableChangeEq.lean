@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_exists_mem_rationalHomSet_apply_eq_equivOfVariableChangeEq
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_exists_mem_rationalHomSet_apply_eq_equivOfVariableChangeEq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

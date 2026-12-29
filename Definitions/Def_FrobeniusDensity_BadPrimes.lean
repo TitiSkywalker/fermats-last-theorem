@@ -1,7 +1,13 @@
-import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
-import Mathlib.Data.ZMod.QuotientRing
+module
+public import Definitions.Def_FrobeniusDensity_DegOneAsymptotic
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
+public import Mathlib.Data.ZMod.QuotientRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +35,7 @@ lemma finite_setOf_dvd {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) :
   refine Set.Finite.of_finite_image ?_ hinj
   refine (normalizedFactors I).toFinset.finite_toSet.subset ?_
   rintro J ⟨v, hv, rfl⟩
-  simpa [Multiset.mem_toFinset] using
+  simpa using
     (UniqueFactorizationMonoid.mem_normalizedFactors_iff hI).mpr ⟨v.prime, hv⟩
 
 variable (L : Type*) [Field L] [NumberField L]

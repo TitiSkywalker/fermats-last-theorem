@@ -1,26 +1,24 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
-import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
-import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.RingTheory.TensorProduct.Pi
-import Mathlib.Topology.Algebra.ContinuousMonoidHom
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Data.ZMod.QuotientGroup
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Theorems.Thm_AutomorphicForm_exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn
+public import Theorems.Thm_AutomorphicForm_integral_twistedConj_mul_eq_integral_conj_fibreIntegral_mul
+public import Theorems.Thm_AutomorphicForm_integral_mul_eq_integral_mul_of_forall_integral_subgroup_mul_eq_one
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.LinearIndependent.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.RingTheory.TensorProduct.Pi
+public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Data.ZMod.QuotientGroup
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isLocalTestFn_areMatchingLocal_of_algHom
 
 set_option autoImplicit false
@@ -867,7 +865,7 @@ private theorem sigmaTensor_mul_apply (σ σ' : L ≃ₐ[K] L) (z : L ⊗[K] A) 
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.mul_apply]
+    simp [sigmaTensor, AlgEquiv.mul_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -875,7 +873,7 @@ private theorem sigmaTensor_one_apply (z : L ⊗[K] A) : sigmaTensor K L A 1 z =
   refine TensorProduct.induction_on z ?_ ?_ ?_
   · simp
   · intro l a
-    simp [sigmaTensor, Algebra.TensorProduct.map_tmul, AlgEquiv.one_apply]
+    simp [sigmaTensor, AlgEquiv.one_apply]
   · intro x y hx hy
     simp only [map_add, hx, hy]
 
@@ -1297,7 +1295,7 @@ private theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A))
       = (g : Matrix (Fin 2) (Fin 2) A).map (algebraMap A (L ⊗[K] A)) := by
   ext i j
-  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply, TensorProduct.RightActions.algebraMap_eval]
+  simp [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
 
 private theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
   rw [Units.continuous_iff]
@@ -1560,13 +1558,13 @@ private theorem fib_norm_ne_zero_of_continuous [SecondCountableTopology G] [Open
     have hopen : IsOpen (Function.support g) := by
       have : Function.support g = g ⁻¹' {0}ᶜ := by
         ext c
-        simp [Function.mem_support]
+        simp
       rw [this]
       exact isOpen_compl_singleton.preimage hgcont
     have hc₀ : g c₀ ≠ 0 := norm_ne_zero_iff.2 hne
     exact hopen.measure_pos _ ⟨c₀, Function.mem_support.2 hc₀⟩
   have hcast : fib μ (fun y => (‖Φ y‖ : ℂ)) h = ((∫ c, g c ∂(Measure.pi fun _ : Fin n => μ) : ℝ) : ℂ) := by
-    simp only [fib, hg]
+    simp only [hg]
     exact integral_complex_ofReal
   rw [hcast]
   exact_mod_cast hpos.ne'
@@ -1915,7 +1913,7 @@ private theorem exists_isLocalTestFn_areMatchingLocal_of_algHom
         y⁻¹ * normString K L (v.adicCompletion K) σ δ * y := hy
     have hγ' : γ = (M.Θ y 0)⁻¹ * nrm (M.Θ δ) * M.Θ y 0 := by
       have h1 := congrArg (fun g => M.Θ g 0) hy'
-      simp only [M.Θ_toTensorGL, map_mul, map_inv, Pi.mul_apply, Pi.inv_apply, M.Θ_normString,
+      simp only [M.Θ_toTensorGL, map_mul, map_inv, Pi.mul_apply, M.Θ_normString,
         zero_add] at h1
       exact h1
     have hTw : ∀ s, s ∈ twistedCentralizer K L (v.adicCompletion K) σ δ ↔

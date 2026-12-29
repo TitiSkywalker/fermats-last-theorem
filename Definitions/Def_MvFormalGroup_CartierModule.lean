@@ -1,5 +1,11 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -383,7 +389,7 @@ theorem hasSubst_pairFam {u : ℕ → MvPowerSeries ℕ R} (hu : HasSubst u)
       exact hne
     · convert Set.finite_empty
       ext m
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_not]
+      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
       by_contra hm
       obtain ⟨y, hy, -⟩ := exists_coeff_ne_zero_of_coeff_subst_blk_ne_zero i (u m) hm
       exact hx ⟨y, hy⟩
@@ -507,7 +513,7 @@ theorem isEndo_verFam : IsEndo p (verFam R) := by
     | succ m =>
       show subst (blk i) (X m : MvPowerSeries ℕ R) = _
       rw [subst_X (hasSubst_blk i)]
-      simp [blk]
+      simp
   rw [hpair, subst_coe_addFam (fun im : Fin 2 × ℕ =>
     (Nat.casesOn im.2 0 fun m => MvPolynomial.X (im.1, m) : MvPolynomial (Fin 2 × ℕ) ℤ)) n,
     aeval_verschiebung_wittAdd]

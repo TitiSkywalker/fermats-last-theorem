@@ -1,7 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Data.Real.Sign
-import P2M.Util
-import P2M.Sol.S_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
+module
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.Data.Real.Sign
+public import P2M.Util
+public import P2M.Sol.S_exists_entire_tateIntegral_polyGaussLinear_eq_GammaR_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

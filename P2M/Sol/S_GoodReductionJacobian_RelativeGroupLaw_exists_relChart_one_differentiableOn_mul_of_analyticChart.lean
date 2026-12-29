@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_relChart_differentiableOn_appLE_of_analyticChart
-import Theorems.Thm_AlgebraicGeometry_differentiableOn_appLE_pullback_pair_of_relChart
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_differentiableOn_appLE_one_of_analyticChart
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Theorems.Thm_AlgebraicGeometry_SmoothOfRelativeDimension_exists_relChart_differentiableOn_appLE_of_analyticChart
+public import Theorems.Thm_AlgebraicGeometry_differentiableOn_appLE_pullback_pair_of_relChart
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_differentiableOn_appLE_one_of_analyticChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relChart_one_differentiableOn_mul_of_analyticChart
 attribute [-instance] PresheafOfModules.ExteriorPower.instModulePresheafAb TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite CoherentBaseChange.TwoTermComplex.C0_finite CoherentBaseChange.TwoTermComplex.C1_free
 attribute [-simp] AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj RegularLocalRingQuotientAscent.dualNumberFst_apply AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.injEq AlgebraicGeometry.Scheme.TwoAffineOpenCover.mk.sizeOf_spec AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U1 AlgebraicGeometry.Scheme.TwoAffineOpenCover.pullback_U0 TwoChartCech.Sections.mk.injEq TwoChartCech.Cover.mk.injEq TwoChartCech.GrothendieckComplex.mk.injEq TwoChartCech.Sections.mk.sizeOf_spec TwoChartCech.Cover.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r0_apply TwoChartCech.GrothendieckComplex.mk.sizeOf_spec TwoChartCech.Cover.lineBundle_r1_apply CoherentBaseChange.TwoTermComplex.mk.sizeOf_spec CoherentBaseChange.TwoTermComplex.mk.injEq
@@ -32,7 +37,7 @@ theorem exists_ball_prod {E : Type*} [PseudoMetricSpace E] {z : ℂ} {v w : E} {
   obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhds_iff.1 hS
   refine ⟨δ, hδ, fun p hp => hsub ?_⟩
   rcases p with ⟨a, b, c⟩
-  simp only [mem_prod, Metric.mem_ball] at hp
+  simp only [mem_prod] at hp
   rw [Metric.mem_ball, Prod.dist_eq, Prod.dist_eq]
   exact max_lt hp.1 (max_lt hp.2.1 hp.2.2)
 
@@ -266,7 +271,7 @@ theorem solution
         {p : ℂ × (Fin g → ℂ) | p.1 ∈ Metric.ball (σ₁ t) ε₀ ∧ p.2 ∈ Metric.ball v₀ ρ₀ ∧
           ∃ σ ∈ 𝒰, σ t = p.1 ∧ ⊤ ≤ (ψ σ p.2) ⁻¹ᵁ V} ∩ {p | p.1 ∈ Metric.ball (σ₁ t) ε} := by
       ext p
-      simp only [mem_setOf_eq, mem_inter_iff]
+      simp only [mem_setOf_eq]
       constructor
       · rintro ⟨h1, h2, σ, hσ, hσt, hV⟩
         refine ⟨⟨hεε₀ h1, h2, σ, hσ, hσt, ?_⟩, h1⟩

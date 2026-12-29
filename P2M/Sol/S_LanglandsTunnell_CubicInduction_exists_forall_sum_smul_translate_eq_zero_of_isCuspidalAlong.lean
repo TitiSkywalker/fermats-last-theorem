@@ -1,83 +1,24 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
-import Definitions.Def_LanglandsTunnell_CubicInduction_Carrier
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_Growth
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2
-import Definitions.Def_NumberField_Completion_Finite
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Definitions.Def_NumberField_AdelicLevel
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_compact
-import Theorems.Thm_RepTheory_IsometricRep_exists_forall_sum_smul_eq_zero_of_finiteDimensional_inf_fixedVectors
-import Theorems.Thm_RepTheory_IsometricRep_exists_finiteDimensional_inf_fixedVectors_of_isCompactOperator
-import Theorems.Thm_LanglandsTunnell_CubicInduction_smoothingOperator_mem_cuspFunctions_of_isCuspidalAlong
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isCompactOperator_cuspidalSubspace_smoothingOperator
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_inner_toL2_translateRight_ne_zero_of_isCosetEigenfunction
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_LanglandsTunnell_CubicInduction_measurePreserving_mul_left_globalPointsGL_restrict_setOf_ideleNorm_det_mem_Icc
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mem_cuspFunctions_toL2_eq_and_norm_le_of_mem_cuspidalSubspace
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isRightInvariant_and_isCosetEigenfunction_translateRight_smoothingOperator
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar_finThree_rat
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.Algebra.Group.Quotient
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Compactness.SigmaCompact
-import Mathlib.Topology.Algebra.Constructions
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Data.Matrix.Basis
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Group.Units.Equiv
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Normed.Ring.Units
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.GroupTheory.Complement
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Topology.Separation.Hausdorff
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_SlabL2Cusp
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_RepTheory_SmoothAdmissibleSchurCommutant
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_Completion_Finite
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_compact
+public import Theorems.Thm_RepTheory_IsometricRep_exists_forall_sum_smul_eq_zero_of_finiteDimensional_inf_fixedVectors
+public import Theorems.Thm_RepTheory_IsometricRep_exists_finiteDimensional_inf_fixedVectors_of_isCompactOperator
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_smoothingOperator_mem_cuspFunctions_of_isCuspidalAlong
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_isCompactOperator_cuspidalSubspace_smoothingOperator
+public import Theorems.Thm_NumberField_TateGlobal_compactSpace_normOneIdeleClass
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_translateRight_mem_cuspFunctions_norm_toL2_eq_and_continuous
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_inner_toL2_translateRight_ne_zero_of_isCosetEigenfunction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong
@@ -958,7 +899,7 @@ private theorem
     IsCuspidalAlongP21 pins fun g => ((ideleNorm ℚ (GeneralLinearGroup.det g) ^ t : ℝ) : ℂ) * f g := by
   intro g
   have hg := hf g
-  simp only [twist_mul, twist_radicalP21, one_mul, MeasureTheory.integral_const_mul]
+  simp only [twist_mul, twist_radicalP21, MeasureTheory.integral_const_mul]
   rw [hg, mul_zero]
 
 private theorem
@@ -1650,7 +1591,7 @@ private theorem U_U_inv (h : IsDenseIsometricAction T D a) (g : G) (x : D) : h.U
   simpa using h.U_inv_U g⁻¹ x
 
 private theorem norm_U_le (h : IsDenseIsometricAction T D a) (g : G) (x : D) : ‖h.U g x‖ ≤ ‖x‖ := by
-  first | simpa using LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x | (have h_1 := LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x; simp at h_1; exact h_1) | (have h_1 := LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x; simp at h_1 ⊢; exact h_1) | exact (LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x)
+  first | exact LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x | (have h_1 := LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x; simp at h_1; exact h_1) | (have h_1 := LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x; simp at h_1 ⊢; exact h_1) | exact (LinearMap.norm_extendOfNorm_apply_le h.denseRange_gen 1 (h.norm_bound g) x)
 
 private theorem norm_U (h : IsDenseIsometricAction T D a) (g : G) (x : D) : ‖h.U g x‖ = ‖x‖ :=
   le_antisymm (h.norm_U_le g x) (by simpa [U_inv_U] using h.norm_U_le g⁻¹ (h.U g x))
@@ -2107,7 +2048,7 @@ private theorem inner_apply_eq_integral (hR : RightTranslationLaw ω a b Φ₀) 
       (continuous_weakFunctional hR hφ h) ?_
     funext f
     obtain ⟨hRF, hTF⟩ := hT (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) f.2
-    simp only [Function.comp_apply, weakFunctional_apply]
+    simp only [Function.comp_apply]
     rw [show (isDenseIsometricAction hR).gen f =
         ⟨toL2 ω a b Φ₀ ⟨(f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ), f.2.1⟩,
           toL2_mem_cuspidalSubspace_of_mem_cuspFunctions ω a b Φ₀ f.2⟩ from rfl, hTF,
@@ -2204,7 +2145,7 @@ private theorem exists_isSmoothingKernel_forall_apply_ne_zero (hR : RightTransla
     exact integral_nonneg fun g => hpt g
   have hre := congrArg Complex.re key
   rw [hsplit, Complex.add_re, Complex.re_ofReal_mul, Complex.zero_re] at hre
-  nlinarith [hnonneg, mul_pos hk0 hφpos]
+  linarith [hnonneg, mul_pos hk0 hφpos]
 
 end NonVanishing
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.AdelicSigmaCompact P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.DenseUnitaryExtension.IsDenseIsometricAction P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.DenseUnitaryExtension P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.LanglandsTunnell.CubicInduction"
@@ -2395,7 +2336,7 @@ private theorem exists_isSmoothingKernel_smoothingOperator_apply_ne_zero (hS : H
   have h3 : (∫ g, φ g ∂μGL).re * k = (∫ g, φ g ∂μGL).re * ‖f g₀‖ / 2 := by
     rw [hk]
     ring
-  nlinarith [h1, h2, h3, mul_pos hm hn]
+  linarith [h1, h2, h3, mul_pos hm hn]
 
 end EntryNonVanishing
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.AdelicSigmaCompact P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.DenseUnitaryExtension.IsDenseIsometricAction P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.DenseUnitaryExtension P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_sum_smul_translate_eq_zero_of_isCuspidalAlong.LanglandsTunnell.CubicInduction"
@@ -2606,7 +2547,7 @@ private theorem exists_isIrreducible_le (hR : IsAdjointClosed R) (A : H →L[ℂ
   haveI hEfin : FiniteDimensional ℂ E := finite_dimensional_eigenspace hTc μ hμ0
   have hwE : (w : H) ∈ E := by
     rw [hEdef, mem_eigenspace_iff]
-    simpa using hTw
+    exact hTw
   have hWE : W ⊓ E ≠ ⊥ := (Submodule.ne_bot_iff _).2 ⟨w, mem_inf.2 ⟨w.2, hwE⟩, hw0⟩
 
   have hP : ∃ n, ∃ W' : Submodule ℂ H, IsClosed (W' : Set H) ∧ IsInvariant R W' ∧ W' ≤ W ∧ W' ⊓ E ≠ ⊥ ∧
@@ -3867,7 +3808,7 @@ private theorem eq_of_forall_dist_le_stageRadius {x y : Fin 3 → Fin 3 → ℝ}
   have h1 := (div_lt_iff₀ hd).mp hn
   have h2 := h n
   rw [stageRadius, le_div_iff₀ (by positivity)] at h2
-  nlinarith
+  linarith
 
 private theorem archEntries_eq_archEntries3 (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     archEntries g = archEntries3 (archComponent3 (𝓞 ℚ) ℚ g) :=
@@ -4036,7 +3977,7 @@ private theorem exists_isSmoothArchFactor_support_subset {r : ℝ} (hr : 0 < r) 
     have hm' : m ∈ tsupport (f : (Fin 3 → Fin 3 → ℝ) → ℝ) := subset_tsupport _ hm
     rw [f.tsupport_eq] at hm'
     exact closedBall_subset_ball (by show 3 * ρ / 4 < ρ; linarith) hm'
-  refine ⟨fun m => ((f m : ℝ) : ℂ), ?_, fun m => ⟨by simp, by simpa using f.nonneg⟩, fun m hm => ?_, ?_⟩
+  refine ⟨fun m => ((f m : ℝ) : ℂ), ?_, fun m => ⟨by simp, f.nonneg⟩, fun m hm => ?_, ?_⟩
   · refine ⟨Complex.ofRealCLM.contDiff.comp f.contDiff, f.hasCompactSupport.comp_left Complex.ofReal_zero, ?_⟩
     intro m hm
     have hm' : m ∈ tsupport f := tsupport_comp_subset Complex.ofReal_zero (f : _ → ℝ) hm
@@ -4818,13 +4759,13 @@ private theorem Subgroup.exists_finset_forall_existsUnique_mul_inv_mem
       exact ⟨(t : K), t.2, rfl⟩
     · have ht' : (⟨k, hk⟩ : K) * ((t : K))⁻¹ ∈ H := ht
       rw [Subgroup.mem_subgroupOf] at ht'
-      simpa using ht'
+      exact ht'
     · rintro s ⟨hs, hs'⟩
       rw [Set.Finite.mem_toFinset] at hs
       obtain ⟨t', ht'T, rfl⟩ := hs
       have hmem : (⟨k, hk⟩ : K) * ((⟨t', ht'T⟩ : T) : K)⁻¹ ∈ (H : Set K) := by
         rw [SetLike.mem_coe, Subgroup.mem_subgroupOf]
-        simpa using hs'
+        exact hs'
       rw [← htu ⟨t', ht'T⟩ hmem]
 
 private theorem integral_finset_sum_comp_mul_inv
@@ -5112,7 +5053,7 @@ private theorem smoothVectors_eq_iUnion {Hc : Type} [NormedAddCommGroup Hc] [Inn
     (R : AdelicGL 3 (𝓞 ℚ) ℚ →* (Hc →L[ℂ] Hc)) (v : HeightOneSpectrum (𝓞 ℚ)) (V : Submodule ℂ Hc) :
     smoothVectors R v V = ⋃ i : CompactOpenLevel v, ((fixedIn R v V i.1 : Submodule ℂ Hc) : Set Hc) := by
   ext y
-  simp only [smoothVectors, Set.mem_setOf_eq, Set.mem_iUnion, SetLike.mem_coe, mem_fixedIn_iff]
+  simp only [smoothVectors, Set.mem_setOf_eq, Set.mem_iUnion, mem_fixedIn_iff]
   constructor
   · rintro ⟨hyV, K, hKc, hKo, hfix⟩
     exact ⟨⟨K, hKc, hKo⟩, hyV, hfix⟩
@@ -6274,7 +6215,7 @@ private theorem sum_mul_apply_mul_localToAdelic3_eq_zero {f : AdelicGL 3 (𝓞 �
   have h := hbound (‖∑ h ∈ μ.support, μ h * f (x * localToAdelic3 v h)‖ / (2 * (∑ h ∈ μ.support, ‖μ h‖ + 1)))
     (div_pos hpos (by positivity))
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)] at h
-  nlinarith [mul_nonneg hpos.le hC]
+  linarith [mul_nonneg hpos.le hC]
 
 section ClassIdentities
 

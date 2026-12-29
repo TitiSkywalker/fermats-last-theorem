@@ -1,14 +1,17 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import Definitions.Def_ModularCurve_HeckeProj
-import Definitions.Def_ModularCurve_EisensteinTwoCoeff
-import Definitions.Def_CuspForm_IntegralLattice
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Cusps
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.NumberTheory.Divisors
-import P2M.Util
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import Definitions.Def_ModularCurve_HeckeProj
+public import Definitions.Def_ModularCurve_EisensteinTwoCoeff
+public import Definitions.Def_CuspForm_IntegralLattice
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+public import Mathlib.NumberTheory.ModularForms.Cusps
+public import Mathlib.RingTheory.Coprime.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_eisenstein_injective_of_qCoeff_congr_sigmaPrimeTo
 set_option autoImplicit false
 noncomputable section
@@ -44,7 +47,7 @@ private theorem pdiv_mul (hp : p.Prime) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓp : 
     (hn : n ≠ 0) :
     pdiv p (n * ℓ) = pdiv p n ∪ (pdiv p n).image (fun d => ℓ * d) := by
   ext d
-  simp only [pdiv, mem_union, mem_image, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hn,
+  simp only [mem_union, mem_image, mem_filter, Nat.mem_divisors, ne_eq, mul_eq_zero, hn,
     hℓ.ne_zero, or_self, not_false_eq_true, and_true]
   constructor
   · rintro ⟨hd, hpd⟩
@@ -82,7 +85,7 @@ private theorem pdiv_inter_image (hp : p.Prime) {ℓ : ℕ} (hℓ : ℓ.Prime) (
       refine ⟨⟨Nat.mul_dvd_mul_left ℓ he, ?_⟩, e, ⟨Dvd.dvd.mul_left he ℓ, hpe⟩, rfl⟩
       intro h
       exact hpe (Nat.Coprime.dvd_of_dvd_mul_left ((Nat.coprime_primes hp hℓ).mpr (Ne.symm hℓp)) h)
-  · simp only [pdiv, mem_inter, mem_image, mem_filter, Nat.mem_divisors, ne_eq, hn,
+  · simp only [mem_inter, mem_image, mem_filter, Nat.mem_divisors, ne_eq, hn,
       not_false_eq_true, and_true, notMem_empty, iff_false, not_and, not_exists]
     rintro ⟨hd, -⟩ e ⟨-, -⟩ rfl
     exact hℓn (dvd_trans (Dvd.intro e rfl) hd)
@@ -381,7 +384,7 @@ private theorem CuspForm.eisenstein_injective_of_qCoeff_congr_sigmaPrimeTo (p m 
       refine ⟨z, hz, ?_⟩
       rwa [hx0, zero_mul, zero_mul, sub_zero] at hv
     · rw [Ideal.span_le]
-      simp only [Set.singleton_subset_iff, SetLike.mem_coe]
+      simp only [Set.singleton_subset_iff]
       exact hm_mem
   intro c hc
   have hmem := hsub hc

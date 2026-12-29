@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.LSeries.Convergence
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib
-import Theorems.Thm_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
-import P2M.Util
+module
+public import Mathlib.NumberTheory.LSeries.Convergence
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib
+public import Theorems.Thm_LSeries_abscissaOfAbsConv_lt_of_differentiableOn_ball
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LSeries_abscissaOfAbsConv_le_of_forall_analyticAt_ofReal_of_exp_lseries_eq
 
 set_option autoImplicit false
@@ -65,7 +70,7 @@ theorem ray (Λ L : ℂ → ℂ) (y σ₁ : ℝ)
     rintro σ ⟨hyσ, hnot⟩
     have h1 : AnalyticAt ℂ Λ (σ : ℂ) := hΛ σ hyσ
     have h2 : AnalyticAt ℂ (fun s => Complex.exp (L s)) (σ : ℂ) :=
-      (hL σ (by simpa using hyσ)).cexp
+      (hL σ (hyσ)).cexp
     rcases h1.eventually_eq_or_eventually_ne h2 with h | h
     · exact absurd h hnot
     obtain ⟨ε, hε, hne⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 h)
@@ -78,8 +83,7 @@ theorem ray (Λ L : ℂ → ℂ) (y σ₁ : ℝ)
       · have heqpt : Λ (σ' : ℂ) = Complex.exp (L (σ' : ℂ)) := hP'.eq_of_nhds
         have hd : dist (σ' : ℂ) (σ : ℂ) < ε := by
           rw [dist_ofReal]; exact lt_of_lt_of_le (mem_ball.1 hσ') (min_le_left _ _)
-        have hmem : (σ' : ℂ) ∈ ({(σ : ℂ)}ᶜ : Set ℂ) := by
-          simpa using (fun h => hσσ (by exact_mod_cast h) : (σ' : ℂ) ≠ (σ : ℂ))
+        have hmem : (σ' : ℂ) ∈ ({(σ : ℂ)}ᶜ : Set ℂ) := (fun h => hσσ (by exact_mod_cast h) : (σ' : ℂ) ≠ (σ : ℂ))
         exact hne hd hmem heqpt
 
   set σ₂ : ℝ := max σ₁ y + 1 with hσ₂
@@ -98,7 +102,7 @@ theorem ray (Λ L : ℂ → ℂ) (y σ₁ : ℝ)
     rw [← isOpen_compl_iff]
     have : {p : Ioi y | P p.1}ᶜ = ((↑) : Ioi y → ℝ) ⁻¹' {σ | y < σ ∧ ¬ P σ} := by
       ext p
-      simp only [mem_compl_iff, mem_setOf_eq, mem_preimage]
+      simp only [mem_compl_iff, mem_setOf_eq]
       exact ⟨fun h => ⟨p.2, h⟩, fun h => h.2⟩
     rw [this]
     exact hclosed.preimage continuous_subtype_val
@@ -131,7 +135,7 @@ theorem solution
 
   have hxtop : LSeries.abscissaOfAbsConv f ≤ ((σ₀ + 1 : ℝ) : EReal) := by
     have h := (heq ((σ₀ + 1 : ℝ) : ℂ) (by simp)).1.abscissaOfAbsConv_le
-    simpa using h
+    exact h
 
   have hmain : LSeries.abscissaOfAbsConv f ≤ (x : EReal) := by
     by_contra hcon

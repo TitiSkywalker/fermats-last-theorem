@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_forall_smoothnessDefect_le_of_smooth_pullback_snd
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem smul_eq_zero_of_mem_torsion_of_comp_comp_eq_smul [Module.IsTorsionFree S
   have key : s • (r • x - N (H x)) = 0 := by
     have h1 : N (H (N y)) = r • N y := by
       have := congrArg (fun φ => φ y) hH
-      simpa using this
+      exact this
     rw [smul_sub, smul_comm s r x, ← hy, ← h1, hy, LinearMap.map_smul, LinearMap.map_smul]
     exact sub_self _
   have hs0 : (s : S) ≠ 0 := nonZeroDivisors.ne_zero hs
@@ -116,8 +122,8 @@ theorem length_torsion_le (ϖ : S) (hϖ : Irreducible ϖ) (c n : ℕ)
   have hψv : ∀ v : Fin n → S, ψ (fun i => Submodule.Quotient.mk (v i)) = Submodule.Quotient.mk (g v) := by
     intro v
     have hv : v = ∑ i, v i • Pi.single i (1 : S) := by
-      ext j; simp [Pi.single_apply, Finset.sum_apply]
-    simp only [ψ, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.proj_apply, hφ, m]
+      ext j; simp [Pi.single_apply]
+    simp only [ψ, LinearMap.coe_sum, Finset.sum_apply, LinearMap.comp_apply, LinearMap.proj_apply, hφ]
     conv_rhs => rw [hv, map_sum]
     rw [← Submodule.mkQ_apply, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -219,7 +225,7 @@ theorem exists_pow_smul_eq_zero_of_baseChange_eq_zero {n m : ℕ}
     intro i j
     have h := LinearMap.toMatrix_baseChange (A := B) D (Pi.basisFun A (Fin m)) (Pi.basisFun A (Fin n))
     have := congrArg (fun M => M i j) h
-    simp only [hD, map_zero, Matrix.zero_apply, Matrix.map_apply] at this
+    simp only [hD, Matrix.zero_apply, Matrix.map_apply] at this
     exact this.symm
   have hk : ∀ ij : Fin n × Fin m, ∃ k : ℕ, π ^ k *
       LinearMap.toMatrix (Pi.basisFun A (Fin m)) (Pi.basisFun A (Fin n)) D ij.1 ij.2 = 0 := by
@@ -271,7 +277,7 @@ theorem exists_comp_comp_eq_pow_smul {n m : ℕ}
     rw [LinearMap.baseChange_sub, LinearMap.baseChange_comp, LinearMap.baseChange_comp, hH₀,
       LinearMap.baseChange_smul, LinearMap.smul_comp, LinearMap.comp_smul, hHB, algebraMap_smul]
     refine LinearMap.ext fun x => ?_
-    simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.zero_apply]
+    simp only [LinearMap.sub_apply, LinearMap.zero_apply]
     exact sub_self _
   obtain ⟨k, hk⟩ := exists_pow_smul_eq_zero_of_baseChange_eq_zero π B _ hz
   refine ⟨k + c, (π ^ k) • H₀, ?_⟩
@@ -289,7 +295,7 @@ theorem length_torsion_eq_of_equiv {S : Type u} [CommRing S] {M : Type v} {M' : 
     Module.length S (Submodule.torsion S M) = Module.length S (Submodule.torsion S M') := by
   have : (Submodule.torsion S M).map (e : M →ₗ[S] M') = Submodule.torsion S M' := by
     ext y
-    simp only [Submodule.mem_map, Submodule.mem_torsion_iff]
+    simp only [Submodule.mem_torsion_iff]
     constructor
     · rintro ⟨x, ⟨a, ha⟩, rfl⟩
       refine ⟨a, ?_⟩
@@ -401,7 +407,7 @@ where
       Module.length S (Submodule.torsion S M) = Module.length S (Submodule.torsion S M') := by
     have : (Submodule.torsion S M).map (e : M →ₗ[S] M') = Submodule.torsion S M' := by
       ext y
-      simp only [Submodule.mem_map, Submodule.mem_torsion_iff]
+      simp only [Submodule.mem_torsion_iff]
       constructor
       · rintro ⟨x, ⟨a, ha⟩, rfl⟩
         refine ⟨a, ?_⟩
@@ -443,7 +449,7 @@ theorem algebraMap_globalPointAlgebra_globalAlgebra [Algebra R R']
     have h3 := Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom (algebraMap R R'))
     have := congrArg (fun φ : (Spec (CommRingCat.of R)).presheaf.obj (Opposite.op ⊤) ⟶ CommRingCat.of R' =>
       φ.hom s) h3
-    simp only [CommRingCat.comp_apply, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_ofHom] at this
     exact this
   refine (key (a ≫ f) ha _).trans ?_
   rw [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]

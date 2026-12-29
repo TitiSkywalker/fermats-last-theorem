@@ -1,5 +1,11 @@
-import Mathlib.AlgebraicGeometry.Modules.Sheaf
-import P2M.Util
+module
+public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_Modules_bijective_unit_app_of_le_opensRange
 
 universe u
@@ -18,7 +24,7 @@ theorem solution
   have h2 : (homOfLE (j.image_preimage_le V)).op = eqToHom (congrArg op heq.symm) := Subsingleton.elim _ _
   have hiso1 : IsIso (N.presheaf.map (homOfLE (j.image_preimage_le V)).op) := by
     rw [h2]
-    exact ⟨N.presheaf.map (eqToHom (congrArg op heq)), by simp [eqToHom_map], by simp [eqToHom_map]⟩
+    exact ⟨N.presheaf.map (eqToHom (congrArg op heq)), by simp, by simp⟩
   have hiso2 : IsIso ((((restrictAdjunction j).leftAdjointUniq (pullbackPushforwardAdjunction j)).hom.app N).app
       (j ⁻¹ᵁ V)) := inferInstance
   have hiso := @IsIso.comp_isIso _ _ _ _ _ _ _ hiso1 hiso2

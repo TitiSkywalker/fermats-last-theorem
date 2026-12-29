@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_GL2Real_tendsto_sin_mul_integral_fderiv_entrySlice_one_div_nhdsWithin_Ioi_zero
 
 set_option autoImplicit false
@@ -82,7 +88,7 @@ lemma constraints_of_entries {r θ u v R : ℝ} (hr : 0 < r) (hu : 0 < u)
       rw [le_div_iff₀ hr]
       linarith
     rw [div_le_iff₀ hu] at h1
-    nlinarith [sq_nonneg (Real.sin θ)]
+    linarith [sq_nonneg (Real.sin θ)]
 
 section Pointwise
 

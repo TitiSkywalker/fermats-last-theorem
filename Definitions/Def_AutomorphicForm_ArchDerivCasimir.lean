@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Definitions.Def_AutomorphicForm_ConstantTerm
+module
+public import Definitions.Def_AutomorphicForm_ArchType
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -85,7 +91,7 @@ theorem lowerUnipotentGL2_zero {R : Type*} [CommRing R] : lowerUnipotentGL2 (0 :
 theorem lowerUnipotentGL2_add {R : Type*} [CommRing R] (x y : R) :
     lowerUnipotentGL2 (x + y) = lowerUnipotentGL2 x * lowerUnipotentGL2 y := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentGL2, Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+    simp [lowerUnipotentGL2, Matrix.mul_apply, Fin.sum_univ_two]
 
 def splitTorusGL2 (t : ℝ) : GL (Fin 2) ℝ where
   val := !![Real.exp t, 0; 0, Real.exp (-t)]
@@ -106,7 +112,7 @@ theorem splitTorusGL2_zero : splitTorusGL2 0 = 1 := by
 
 theorem splitTorusGL2_add (s t : ℝ) : splitTorusGL2 (s + t) = splitTorusGL2 s * splitTorusGL2 t := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [splitTorusGL2, Matrix.mul_apply, Fin.sum_univ_two, Real.exp_add]; ring
+    simp [splitTorusGL2, Matrix.mul_apply, Real.exp_add]; ring
 
 def archFlowMatrix : ArchDir → ℝ → GL (Fin 2) ℝ
   | .H, t => splitTorusGL2 t
@@ -163,7 +169,7 @@ theorem hasDerivAt_archFlowMatrix_apply (d : ArchDir) (i j : Fin 2) :
     HasDerivAt (fun t : ℝ => (archFlowMatrix d t : Matrix (Fin 2) (Fin 2) ℝ) i j) (archDirMatrix d i j) 0 := by
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrix, archDirMatrix, splitTorusGL2_coe, unipotentGL2_coe, lowerUnipotentGL2_coe,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
     first
       | exact hasDerivAt_const _ _
@@ -183,12 +189,12 @@ theorem archRealLiftAt_mul_archRealGLAt {w : InfinitePlace F} (hw : w.IsReal) {e
   rw [archRealLiftAt_of_det_ne_zero hw h, archRealLiftAt_of_det_ne_zero hw h', ← map_mul]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem contDiff_of_symm_mul_const (A : Matrix (Fin 2) (Fin 2) ℝ) :
     ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 2 → Fin 2 → ℝ => (Matrix.of.symm (Matrix.of e * A) : Fin 2 → Fin 2 → ℝ) := by
   refine contDiff_pi.2 fun i => contDiff_pi.2 fun j => ?_
-  simp only [Matrix.of_symm_apply, Matrix.mul_apply, Matrix.of_apply]
+  simp only [Matrix.of_symm_apply, Matrix.mul_apply]
   exact ContDiff.sum fun k _ =>
     ((contDiff_apply ℝ ℝ k).comp (contDiff_apply ℝ (Fin 2 → ℝ) i)).mul contDiff_const
 
@@ -201,7 +207,7 @@ theorem hasDerivAt_of_symm_mul_archFlowMatrix (e : Fin 2 → Fin 2 → ℝ) (d :
   intro i
   rw [hasDerivAt_pi]
   intro j
-  simp only [Matrix.of_symm_apply, Matrix.mul_apply, Matrix.of_apply]
+  simp only [Matrix.of_symm_apply, Matrix.mul_apply]
   exact HasDerivAt.fun_sum fun k _ => (hasDerivAt_archFlowMatrix_apply d k j).const_mul (e i k)
 
 theorem of_symm_mul_archFlowMatrix_zero (e : Fin 2 → Fin 2 → ℝ) (d : ArchDir) :
@@ -240,7 +246,7 @@ theorem archRealLiftAt_of_symm_one {w : InfinitePlace F} (hw : w.IsReal) :
   rw [archRealLiftAt_of_det_ne_zero hw hdet, ← map_one (archRealGLAt hw)]
   congr 1
   ext i j
-  simp [GeneralLinearGroup.mkOfDetNeZero]
+  simp
 
 theorem IsArchSmoothAt.differentiableAt_flow {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
     (hφ : IsArchSmoothAt hw φ) (d : ArchDir) (g : AdelicGL2 (𝓞 F) F) :
@@ -277,7 +283,7 @@ theorem archDerivAt_smul {w : InfinitePlace F} (hw : w.IsReal) (d : ArchDir) (c 
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : archDerivAt hw d (c • φ) = c • archDerivAt hw d φ := by
   funext g
   show deriv (fun t : ℝ => (c • φ) (g * archFlowAt hw d t)) 0 = c • deriv (fun t : ℝ => φ (g * archFlowAt hw d t)) 0
-  simp only [Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply]
   exact deriv_const_mul_field c
 
 theorem archCasimirAt_add {w : InfinitePlace F} {hw : w.IsReal} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -286,14 +292,14 @@ theorem archCasimirAt_add {w : InfinitePlace F} {hw : w.IsReal} {φ ψ : AdelicG
   simp only [archCasimirAt, archDerivAt_add hφ hψ, archDerivAt_add (hφ.archDerivAt .H) (hψ.archDerivAt .H),
     archDerivAt_add (hφ.archDerivAt .Fm) (hψ.archDerivAt .Fm)]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem archCasimirAt_smul {w : InfinitePlace F} (hw : w.IsReal) (c : ℂ) (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     archCasimirAt hw (c • φ) = c • archCasimirAt hw φ := by
   simp only [archCasimirAt, archDerivAt_smul]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 theorem IsArchSmoothAt.add {w : InfinitePlace F} {hw : w.IsReal} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}

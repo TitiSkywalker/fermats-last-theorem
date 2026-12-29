@@ -1,7 +1,13 @@
-import Definitions.Def_ClassGroup_GaloisAction
-import Definitions.Def_Stickelberger_Basic
-import P2M.Util
-import P2M.Sol.S_ExtCitation_Cyclotomic_thaine_relation_plusField
+module
+public import Definitions.Def_ClassGroup_GaloisAction
+public import Definitions.Def_Stickelberger_Basic
+public import P2M.Util
+public import P2M.Sol.S_ExtCitation_Cyclotomic_thaine_relation_plusField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] ExtCitation.Cyclotomic.instIsCycExt
 attribute [-simp] ExtCitation.Cyclotomic.unitsEnd_proj
 set_option autoImplicit false

@@ -1,7 +1,12 @@
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_AdelicDock_exists_eq_unipotent_mul_diagZ_mul_of_mem_localLevelOne_pow_of_valued_bottomRow_le
 
@@ -84,21 +89,21 @@ theorem structure_lemma (ϖ : v.adicCompletionIntegers F) (hπ : (ϖ : Kv) ≠ 0
         Matrix.GeneralLinearGroup.mkOfDetNeZero _ hinvdet := by
       apply inv_eq_of_mul_eq_one_right
       apply Units.ext
-      simp only [Units.val_mul, Units.val_one, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      simp only [Units.val_mul, Units.val_one]
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp <;> ring
     constructor
     · refine ⟨fun i j => ?_, ?_, ?_⟩
       · fin_cases i <;> fin_cases j <;>
-          simp only [Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.of_apply, Matrix.cons_val',
+          simp only [Matrix.of_apply, Matrix.cons_val',
             Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one,
             mem_integers_iff]
         · exact hvu.le
         · simp
         · exact hc'.trans hB1
         · exact hd1.le
-      · simpa [Matrix.GeneralLinearGroup.mkOfDetNeZero] using hc'
-      · simpa [Matrix.GeneralLinearGroup.mkOfDetNeZero] using hd'
+      · simpa using hc'
+      · simpa using hd'
     · rw [hinv]
       refine ⟨fun i j => ?_, ?_, ?_⟩
       · fin_cases i <;> fin_cases j <;> rw [mem_integers_iff]
@@ -117,17 +122,17 @@ theorem structure_lemma (ϖ : v.adicCompletionIntegers F) (hπ : (ϖ : Kv) ≠ 0
         rw [this, Valuation.map_neg, map_div₀, hd1, div_one]; exact hd'
   ·
     apply Units.ext
-    simp only [Units.val_mul, coe_unipotent, coe_diagZ, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp only [Units.val_mul, coe_unipotent, coe_diagZ]
     ext i j
     fin_cases i <;> fin_cases j
     · show a = _
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
       rw [hu, hy, hD]; field_simp; ring
     · show b = _
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
       field_simp
     · show c = _
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
+      simp [Matrix.mul_apply]
     · show d = _
       simp [Matrix.mul_apply, Fin.sum_univ_two]
   ·

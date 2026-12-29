@@ -1,6 +1,11 @@
-import Mathlib
-import Definitions.Def_CuspForm_HeckeModuleCornerRealization
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_HeckeModuleCornerRealization
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_heckeLocal_finrank_iInf_eigenspace_baseChange_eq_finrank_range_inf_iInf_eigenspace_heckeTL_of_linearEquiv_cornerSubmodule_level_self
 
 set_option autoImplicit false
@@ -357,5 +362,4 @@ theorem solution
           (AlgebraicClosure (FractionRing 𝒪))) ⊓
         ⨅ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ (↑S : Set ℕ)) (hℓN : ¬ ℓ ∣ N), Module.End.eigenspace
           ((haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩; CohCarrier.heckeTL N ⊤ 𝒪 ℓ).baseChange (AlgebraicClosure (FractionRing 𝒪)))
-          (χ (CuspForm.heckeLocal.π N (↑S : Set ℕ) 𝒪 θ (CuspForm.heckeAlgebra.T hℓ hℓN hℓS)))) := by
-  exact CuspForm.TransportAAux.mainAux S N hNS θ M hcomm θbar Sp i₀ e hequiv χ
+          (χ (CuspForm.heckeLocal.π N (↑S : Set ℕ) 𝒪 θ (CuspForm.heckeAlgebra.T hℓ hℓN hℓS)))) := CuspForm.TransportAAux.mainAux S N hNS θ M hcomm θbar Sp i₀ e hequiv χ

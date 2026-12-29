@@ -1,10 +1,15 @@
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_AutomorphicForm_ArithCuspRealization
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicBox
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SmoothCuspRealization
+public import Definitions.Def_AutomorphicForm_ArithCuspRealization
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_NumberField_AdelicBox
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_uniformizerIdele
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_exists_forall_norm_a_le_rpow_and_norm_b_le_rpow_of_moderateGrowth
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -177,7 +182,7 @@ theorem solution
   have ha : ‖Φ.a v‖ ≤ K * (Nv : ℝ) ^ (2 * M + 1) := by
     obtain ⟨reps, hsys, hsum⟩ := R.hecke_eigen v hv
     have hsum₀ := hsum g₀
-    simp only [SmoothCusp.heckeCosetSum, HeckeEigensystem.toRawCentral_a] at hsum₀
+    simp only [HeckeEigensystem.toRawCentral_a] at hsum₀
 
     have hdet : ∀ i, ideleNorm F (Matrix.GeneralLinearGroup.det (reps i)) = (Nv : ℝ)⁻¹ := by
       intro i

@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_Complex_volume_ball_inter_exists_sum_mul_eq_zero_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open MeasureTheory Metric
 theorem Complex.volume_ball_inter_exists_sum_mul_eq_zero_le {n : ℕ} (c : ℂ → Fin n → ℂ) (z₀ : ℂ) (K : Set ℂ)

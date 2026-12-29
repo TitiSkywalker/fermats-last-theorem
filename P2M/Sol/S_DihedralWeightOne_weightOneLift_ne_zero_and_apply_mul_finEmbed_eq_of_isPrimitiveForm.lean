@@ -1,25 +1,20 @@
-import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
-import Theorems.Thm_LanglandsTunnell_isCuspidalFn_weightOneLift
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.Bounds
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_ProductionPinsCompact
-import Definitions.Def_AutomorphicForm_ArchType
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_mul
-import Theorems.Thm_LanglandsTunnell_isKfSmooth_weightOneLift
-import Theorems.Thm_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
-import Theorems.Thm_LanglandsTunnell_isHeckeCosetEigenfunctionAt_weightOneLift
-import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_det_gen_mul
-import Theorems.Thm_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
-import Theorems.Thm_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
-import Definitions.Def_CuspForm_PrimitiveFormGamma1
-import Definitions.Def_ModularForm_HeckeOperator
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_DihedralWeightOneLift
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat
+public import Theorems.Thm_LanglandsTunnell_isCuspidalFn_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_mul
+public import Theorems.Thm_LanglandsTunnell_isKfSmooth_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_isBoundedOnSiegelWindows_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_isHeckeCosetEigenfunctionAt_weightOneLift
+public import Theorems.Thm_LanglandsTunnell_weightOneLift_centralScalar_det_gen_mul
+public import Theorems.Thm_LanglandsTunnell_dirichletIdeleChar_mul_modulus_det_gen
+public import Theorems.Thm_CuspForm_IsEigenformWith_heckeU_add_smul_slash_heckeDiagMatrix_degeneracy_eq_qCoeff_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DihedralWeightOne_weightOneLift_ne_zero_and_apply_mul_finEmbed_eq_of_isPrimitiveForm
 attribute [-instance] instCountableOfNumberField_definitions HeckeIntegralSeam.finite_padicInt_quotient_span_p Deep.NTSupply.instNormalRayClassSubgroup
 attribute [-simp] AutomorphicForm.mem_borelSubgroup_iff AutomorphicForm.borelDiagFst_apply_val AutomorphicForm.borelDiagSnd_apply_val LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv
@@ -330,26 +325,25 @@ private theorem weightOneArchLift_iwasawa (z : ℍ) (h : GL (Fin 2) ℝ)
     (hh : (h : Matrix (Fin 2) (Fin 2) ℝ) = !![z.im, z.re; 0, 1]) :
     weightOneArchLift f h = (z.im : ℂ) * f z := by
   have h00 : h 0 0 = z.im := by
-    have := congr_fun (congr_fun hh 0) 0; simpa using this
+    have := congr_fun (congr_fun hh 0) 0; exact this
   have h01 : h 0 1 = z.re := by
-    have := congr_fun (congr_fun hh 0) 1; simpa using this
+    have := congr_fun (congr_fun hh 0) 1; exact this
   have h10 : h 1 0 = 0 := by
-    have := congr_fun (congr_fun hh 1) 0; simpa using this
+    have := congr_fun (congr_fun hh 1) 0; exact this
   have h11 : h 1 1 = 1 := by
-    have := congr_fun (congr_fun hh 1) 1; simpa using this
+    have := congr_fun (congr_fun hh 1) 1; exact this
   have hdet : h.det.val = z.im := by
     rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, h00, h01, h10, h11]; ring
   have hdetpos : 0 < h.det.val := by rw [hdet]; exact z.im_pos
   have hsmul : h • UpperHalfPlane.I = z := by
     apply UpperHalfPlane.ext
     rw [coe_smul_of_det_pos hdetpos, num, denom, h00, h01, h10, h11]
-    simp only [UpperHalfPlane.coe_I, Complex.ofReal_zero, Complex.ofReal_one, zero_mul, zero_add,
+    simp only [Complex.ofReal_zero, Complex.ofReal_one, zero_mul, zero_add,
       div_one]
     apply Complex.ext <;> simp
   unfold weightOneArchLift
   rw [ModularForm.slash_apply, σ, if_pos hdetpos, hsmul, denom, h10, h11, hdet]
-  simp only [ContinuousAlgEquiv.refl_apply, Complex.ofReal_zero, Complex.ofReal_one, zero_mul,
-    zero_add, sub_self, zpow_zero, mul_one, _root_.zpow_neg, inv_one, zpow_one]
+  simp only [ContinuousAlgEquiv.refl_apply, Complex.ofReal_zero, Complex.ofReal_one, zero_add, sub_self, zpow_zero, mul_one, _root_.zpow_neg, inv_one, zpow_one]
   ring
 
 private theorem norm_weightOneArchLift_le (C : ℝ)

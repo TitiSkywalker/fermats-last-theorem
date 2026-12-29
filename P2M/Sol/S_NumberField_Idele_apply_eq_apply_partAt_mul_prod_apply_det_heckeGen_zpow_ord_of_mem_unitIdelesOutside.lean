@@ -1,6 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_TateGlobal_apply_eq_one_of_forall_isUnramifiedCharAt_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_apply_eq_apply_partAt_mul_prod_apply_det_heckeGen_zpow_ord_of_mem_unitIdelesOutside
 
 set_option autoImplicit false
@@ -64,7 +69,7 @@ theorem solution
     have hset : (↑S ∪ {v | v ∈ T.toList} : Set (HeightOneSpectrum (𝓞 K))) =
         (↑(S ∪ T) : Set (HeightOneSpectrum (𝓞 K))) := by
       ext w
-      simp [Finset.mem_toList]
+      simp
     rw [hset]
     exact hz
   have hdec := NumberField.Idele.eq_partAt_mul_prod_mul_unitPart K S T.toList hLS hL z hz'

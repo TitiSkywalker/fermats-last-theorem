@@ -1,15 +1,20 @@
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero
-import Theorems.Thm_AlgebraicCurve_exists_riemannGenusReachedAt_of_bounded
-import Theorems.Thm_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_indexOfSpecialtyFinite_of_ratFunc_tower
-import Theorems.Thm_AlgebraicCurve_riemannGenusBounded_of_indexFinite
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Theorems.Thm_AlgebraicCurve_IsCurveOver_exists_separating_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace_zero
+public import Theorems.Thm_AlgebraicCurve_exists_riemannGenusReachedAt_of_bounded
+public import Theorems.Thm_AlgebraicCurve_exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_eq_one
+public import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_indexOfSpecialtyFinite_of_ratFunc_tower
+public import Theorems.Thm_AlgebraicCurve_riemannGenusBounded_of_indexFinite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_place_notMem_ord_neg_and_forall_ord_eq_one
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.RationalFunctionField.placeInfty_toValuationSubring AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one
@@ -428,17 +433,14 @@ theorem solution
       (∀ v : AlgebraicCurve.Place K F, v ≠ u₀ → 0 ≤ v.ord x) ∧
       ∀ v ∈ T, v.ord x = 1 := by
 
-  have hplace : ∃ u₀ : AlgebraicCurve.Place K F, u₀ ∉ T := by
-    exact PoleZeroPrescription.exists_place_notMem T
+  have hplace : ∃ u₀ : AlgebraicCurve.Place K F, u₀ ∉ T := PoleZeroPrescription.exists_place_notMem T
   obtain ⟨u₀, hu₀⟩ := hplace
 
   have hpole : ∀ x : F, (∀ v : AlgebraicCurve.Place K F, v ≠ u₀ → 0 ≤ v.ord x) →
-      (∃ v : AlgebraicCurve.Place K F, v ≠ u₀ ∧ 1 ≤ v.ord x) → u₀.ord x < 0 := by
-    exact fun x hreg hzero => PoleZeroPrescription.ord_neg_of_zero u₀ x hreg hzero
+      (∃ v : AlgebraicCurve.Place K F, v ≠ u₀ ∧ 1 ≤ v.ord x) → u₀.ord x < 0 := fun x hreg hzero => PoleZeroPrescription.ord_neg_of_zero u₀ x hreg hzero
 
   have hSA : ∃ x : F, (∀ v : AlgebraicCurve.Place K F, v ≠ u₀ → 0 ≤ v.ord x) ∧ (∀ v ∈ T, v.ord x = 1) ∧
-      ∃ v : AlgebraicCurve.Place K F, v ≠ u₀ ∧ 1 ≤ v.ord x := by
-    exact PoleZeroPrescription.exists_simple_zeros T u₀ hu₀
+      ∃ v : AlgebraicCurve.Place K F, v ≠ u₀ ∧ 1 ≤ v.ord x := PoleZeroPrescription.exists_simple_zeros T u₀ hu₀
 
   obtain ⟨x, hreg, hT, hzero⟩ := hSA
   exact ⟨u₀, x, hu₀, hpole x hreg hzero, hreg, hT⟩

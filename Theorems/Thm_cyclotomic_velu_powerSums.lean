@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_cyclotomic_velu_powerSums
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_cyclotomic_velu_powerSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 open WeierstrassCurve
 theorem cyclotomic_velu_powerSums {F : Type*} [Field F] [CharZero F]
     {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) {ζ : F} (hζ : IsPrimitiveRoot ζ p) :

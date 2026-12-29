@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Matrix_span_image_map_eq_top_of_span_eq_top
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Matrix_span_image_map_eq_top_of_span_eq_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_span_range_map_eq_top_of_exists_odd_of_forall_exists_mulVec_ne_smul
 
 set_option autoImplicit false

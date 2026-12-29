@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
-import Theorems.Thm_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_exists_mem_decompositionSubgroup_restrictNormal_eq
+public import Theorems.Thm_ValuationSubring_irreducible_natCast_comap_of_forall_smul_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_dvr_subring_of_forall_mem_decompositionSubgroup
 
 open scoped Pointwise
@@ -89,7 +94,7 @@ theorem mem_of_isIntegral_int (A : ValuationSubring Qb) {r : Qb} (hr : IsIntegra
     calc A.valuation (algebraMap ℤ Qb (p.coeff i)) * A.valuation r⁻¹ ^ (n - i)
         ≤ 1 * A.valuation r⁻¹ ^ (n - i) := by
           gcongr
-          exact (A.valuation_le_one_iff _).mpr (by simpa using intCast_mem A.toSubring (p.coeff i))
+          exact (A.valuation_le_one_iff _).mpr (intCast_mem A.toSubring (p.coeff i))
       _ < 1 := by rw [one_mul]; exact pow_lt_one₀ zero_le' hy (by omega)
   have : A.valuation (1 : Qb) < 1 := by rw [key, Valuation.map_neg]; exact hlt
   simp at this
@@ -226,7 +231,7 @@ theorem isDiscreteValuationRing_comap (ℓ : ℕ) [Fact ℓ.Prime] (A : Valuatio
     apply hℓW'
     have : ((ℓ : ℕ) : F)⁻¹ = (y : F) := by
       have hy' := congrArg Subtype.val hy
-      simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at hy'
+      simp only [OneMemClass.coe_one] at hy'
       exact inv_eq_of_mul_eq_one_right hy'
     rw [this]; exact y.2
   exact ((IsDiscreteValuationRing.TFAE W hnf).out 0 2).mpr (inferInstance : IsDedekindDomain W)
@@ -239,8 +244,7 @@ theorem B3_abstract (N : Type*) [Field N] [NumberField N] [IsGalois ℚ N]
     (V : ValuationSubring N) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : ((ℓ : ℕ) : N) ∈ V.nonunits)
     (E : IntermediateField ℚ N)
     (hE : ∀ τ : N ≃ₐ[ℚ] N, τ • V = V → ∀ x ∈ E, τ x = x) :
-    Irreducible ((ℓ : ℕ) : V.comap (algebraMap E N)) := by
-  exact ValuationSubring.irreducible_natCast_comap_of_forall_smul_eq N V ℓ hℓ E hE
+    Irreducible ((ℓ : ℕ) : V.comap (algebraMap E N)) := ValuationSubring.irreducible_natCast_comap_of_forall_smul_eq N V ℓ hℓ E hE
 
 scoped instance qbAlgClosure : IsAlgClosure ℚ (AlgebraicClosure ℚ) := by
   refine ⟨inferInstance, ?_⟩
@@ -271,8 +275,7 @@ theorem CTap_served
     (M : IntermediateField K L) [Normal K M]
     (A : ValuationSubring L) (τ : M ≃ₐ[K] M)
     (hτ : τ • (A.comap (algebraMap M L)) = A.comap (algebraMap M L)) :
-    ∃ σ : L ≃ₐ[K] L, σ ∈ A.decompositionSubgroup K ∧ σ.restrictNormal M = τ := by
-  exact ValuationSubring.exists_mem_decompositionSubgroup_restrictNormal_eq M A τ hτ
+    ∃ σ : L ≃ₐ[K] L, σ ∈ A.decompositionSubgroup K ∧ σ.restrictNormal M = τ := ValuationSubring.exists_mem_decompositionSubgroup_restrictNormal_eq M A τ hτ
 
 variable (F : IntermediateField ℚ Qb) [FiniteDimensional ℚ F]
 
@@ -332,7 +335,7 @@ theorem irreducible_natCast_comap (ℓ : ℕ) [Fact ℓ.Prime] (A : ValuationSub
     have hτ' : τ' • (A.comap (algebraMap N Qb)) = A.comap (algebraMap N Qb) := by
       have : τ' • (A.comap (algebraMap N Qb)) = τ • V := by
         ext y
-        simp only [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def]
+        simp only [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]
         rfl
       rw [this, hτ]
     obtain ⟨σ, hσD, hσres⟩ :=

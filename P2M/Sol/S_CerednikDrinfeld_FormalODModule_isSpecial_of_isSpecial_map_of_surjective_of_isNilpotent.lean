@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_WittVector_ringHom_apply_eq_algebraMap_of_frobenius_eq_of_isNilpotent
-import Theorems.Thm_Module_Invertible_of_invertible_baseChange_of_surjective_of_isNilpotent_ker
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_WittVector_ringHom_apply_eq_algebraMap_of_frobenius_eq_of_isNilpotent
+public import Theorems.Thm_Module_Invertible_of_invertible_baseChange_of_surjective_of_isNilpotent_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_isSpecial_of_isSpecial_map_of_surjective_of_isNilpotent
 
 set_option autoImplicit false
@@ -169,7 +174,7 @@ theorem linearPart_map_act {B B' : Type} [CommRing B] [CommRing B'] (π : B →+
     (X : FormalODModule p B) (a : Zp2 p) :
     linearPart ((X.map π).act a) = (linearPart (X.act a)).map π := by
   ext i k
-  simp only [FormalODModule.map_act, linearPart, Matrix.of_apply, Matrix.map_apply]
+  simp only [linearPart, Matrix.of_apply, Matrix.map_apply]
   exact MvPowerSeries.coeff_map _ _ _
 
 theorem invertible_ker {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
@@ -240,7 +245,7 @@ theorem invertible_ker {R S : Type} [CommRing R] [CommRing S] [Algebra R S]
     conv_rhs => rw [← hw0]
     ext i
     rw [Finset.sum_apply]
-    simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Algebra.smul_def, Fin.sum_univ_two, mul_comm]
+    simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Algebra.smul_def, Fin.sum_univ_two]
   let Θ' : S ⊗[R] L →ₗ[S] Lb := LinearMap.codRestrict Lb Θ hΘmem
   have hbij : Function.Bijective Θ' := by
     refine ⟨fun x y h => hΘinj (congrArg Subtype.val h : (Θ' x).1 = (Θ' y).1), fun w => ?_⟩
@@ -303,8 +308,8 @@ theorem solution
   set e₀ : Matrix (Fin 2) (Fin 2) R := ui • (Z - β • (1 : Matrix (Fin 2) (Fin 2) R)) with he₀
   have hmap1 : ∀ x : R, (x • (1 : Matrix (Fin 2) (Fin 2) R)).map π = π x • (1 : Matrix (Fin 2) (Fin 2) S) := by
     intro x; ext i k
-    simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
-    split_ifs <;> simp [hZ]
+    simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_one, mul_zero]
+    split_ifs <;> simp
   have he1map : π ui • ((π.comp j) T • (1 : Matrix (Fin 2) (Fin 2) S) - ρ' T) = e₁.map π := by
     rw [hρmap, he₁]
     ext i k
@@ -315,7 +320,7 @@ theorem solution
     rw [hρmap, he₀]
     ext i k
     simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.map_apply, Matrix.one_apply, RingHom.comp_apply,
-      smul_eq_mul, map_mul, map_sub, hβ]
+      smul_eq_mul, map_mul, hβ]
     split_ifs <;> simp [hZ]
   rw [he1map] at hK0'
   rw [he0map] at hK1'
@@ -348,7 +353,7 @@ theorem solution
     abel
   have hrel' : (Z - β • (1 : Matrix (Fin 2) (Fin 2) R)) * (Z - α • 1) = 0 := by
     rw [← hrel0]
-    simp only [sub_mul, mul_sub, smul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, add_smul, mul_comm β α]
+    simp only [sub_mul, mul_sub, smul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, add_smul]
     abel
   have hsum : e₀ + e₁ = 1 := by
     rw [he₀, he₁, ← smul_add,

@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.NumberTheory.Padics.PadicIntegers
-import Mathlib.Tactic.LinearCombination
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.Tactic.LinearCombination
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -125,7 +131,7 @@ theorem congruenceK1_zero (ϖ : R) :
     congruenceK1 (K := K) ϖ 0
       = (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range := by
   ext x
-  simp [mem_congruenceK1_iff, MonoidHom.mem_range, pow_zero, Ideal.span_singleton_one]
+  simp [mem_congruenceK1_iff, pow_zero, Ideal.span_singleton_one]
 
 theorem congruenceK1_antitone {ϖ : R} {m n : ℕ} (hmn : m ≤ n) :
     congruenceK1 (K := K) ϖ n ≤ congruenceK1 (K := K) ϖ m := by

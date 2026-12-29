@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_AtkinLehner
-import Definitions.Def_AlgebraicCurve_ChordalProximity
-import Theorems.Thm_AlgebraicCurve_Annulus_sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Annulus_abv_evalAt_le_max_of_isAttached_both_ends
-import Theorems.Thm_AlgebraicCurve_Annulus_abv_evalAt_sub_eq_abv_param_sub_of_ord_residue_eq_one_of_abv_le
-import Theorems.Thm_AlgebraicCurve_Annulus_exists_abv_evalAt_sub_mul_eq_of_ord_residue_eq_one_of_abv_lt
-import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
-import Theorems.Thm_AlgebraicCurve_exists_evalVec_eq_smul_mulVec_of_eq_sum_smul
-import Theorems.Thm_AlgebraicCurve_prox_smul_smul
-import Theorems.Thm_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import Definitions.Def_AlgebraicCurve_ChordalProximity
+public import Theorems.Thm_AlgebraicCurve_Annulus_sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends
+public import Theorems.Thm_AlgebraicCurve_Annulus_abv_evalAt_le_max_of_isAttached_both_ends
+public import Theorems.Thm_AlgebraicCurve_Annulus_abv_evalAt_sub_eq_abv_param_sub_of_ord_residue_eq_one_of_abv_le
+public import Theorems.Thm_AlgebraicCurve_Annulus_exists_abv_evalAt_sub_mul_eq_of_ord_residue_eq_one_of_abv_lt
+public import Theorems.Thm_AlgebraicCurve_prox_eq_neg_log_iSup_sub_of_chart
+public import Theorems.Thm_AlgebraicCurve_exists_evalVec_eq_smul_mulVec_of_eq_sum_smul
+public import Theorems.Thm_AlgebraicCurve_prox_smul_smul
+public import Theorems.Thm_AlgebraicCurve_abs_prox_mulVec_mulVec_sub_prox_le_of_abv_le
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_annulusComparison_of_attached_at_both_ends_of_certifiedFamily
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.mapRestrict_single AlgebraicCurve.Divisor.pushforward_single AlgebraicCurve.Place.coe_restrictInclusion AlgebraicCurve.Place.mem_fiber AlgebraicCurve.Place.restrict_toValuationSubring AlgebraicCurve.Divisor.degree_pushforward AlgebraicCurve.Place.restrictResidueMap_residue AlgebraicCurve.Pic0.coe_pushforwardDegZeroHom AlgebraicCurve.Pic0.coe_pullbackDegZeroHom AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single
@@ -31,7 +36,7 @@ private theorem abv_sub_le_max {L : Type*} [Field L] {A : ValuationSubring L}
     rcases eq_or_ne a 0 with rfl | ha0
     · rw [map_zero] at hab
       have hb : b = 0 := μ.eq_zero.1 (le_antisymm hab (μ.nonneg b))
-      simp [hb]
+      simp
     have hq : b * a⁻¹ ∈ A := (hμA _).2 (by
       rw [map_mul, map_inv₀]
       exact (mul_inv_le_iff₀ (μ.pos ha0)).2 (by simpa using hab))
@@ -45,7 +50,7 @@ private theorem abv_sub_le_max {L : Type*} [Field L] {A : ValuationSubring L}
   · rcases eq_or_ne b 0 with rfl | hb0
     · rw [map_zero] at hab
       have ha : a = 0 := μ.eq_zero.1 (le_antisymm hab (μ.nonneg a))
-      simp [ha]
+      simp
     have hq : a * b⁻¹ ∈ A := (hμA _).2 (by
       rw [map_mul, map_inv₀]
       exact (mul_inv_le_iff₀ (μ.pos hb0)).2 (by simpa using hab))
@@ -63,7 +68,7 @@ private theorem abv_eq_one_of_isUnit_vs {L : Type*} [Field L] {A : ValuationSubr
   obtain ⟨b, hb⟩ := hu.exists_right_inv
   have hb' : a * (b : L) = 1 := by
     have := congrArg (fun t : A => (t : L)) hb
-    simpa using this
+    exact this
   have h1 : μ a * μ (b : L) = 1 := by rw [← map_mul, hb', map_one]
   have ha1 : μ a ≤ 1 := (hμA a).1 ha
   have hb1 : μ (b : L) ≤ 1 := (hμA (b : L)).1 b.2
@@ -260,7 +265,7 @@ private theorem inv_mem_of_isUnit' {F : Type*} [Field F] {O : ValuationSubring F
     exact u.ne_zero this
   have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
     have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [MulMemClass.coe_mul] at h1
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
@@ -484,7 +489,7 @@ theorem inv_mem_of_isUnit_G {F : Type*} [Field F] {O : ValuationSubring F} {x : 
     exact u.ne_zero this
   have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
     have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [OneMemClass.coe_one] at h1
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
@@ -525,7 +530,7 @@ theorem mem_maximalIdeal_of_abv_lt_one_G {L : Type*} [Field L] {A : ValuationSub
     exact u.ne_zero this
   have hinv : ((u⁻¹ : (↥A)ˣ) : ↥A).1 = x⁻¹ := by
     have h1 := congrArg (fun t : ↥A => (t : L)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
+    simp only [OneMemClass.coe_one] at h1
     rw [hu] at h1
     exact eq_inv_of_mul_eq_one_right h1
   have hxinv : μ x⁻¹ ≤ 1 := (hμA _).1 (hinv ▸ ((u⁻¹ : (↥A)ˣ) : ↥A).2)
@@ -908,7 +913,7 @@ theorem solution (N : ℕ) [NeZero N]
     intro R hR
     obtain ⟨-, -, -, hz0, mR, hmR, hπR⟩ := An'.mem_dom R hR
     rw [← hmod, hπR, map_mul]
-    have hμm : μ (mR : (AlgebraicClosure ℚ)) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA mR.2 (by simpa using hmR)
+    have hμm : μ (mR : (AlgebraicClosure ℚ)) < 1 := abv_lt_one_of_mem_maximalIdeal_vs μ hμA mR.2 (hmR)
     calc μ (R.evalAt An'.param) * μ (mR : (AlgebraicClosure ℚ)) < μ (R.evalAt An'.param) * 1 := mul_lt_mul_of_pos_left hμm (μ.pos hz0)
       _ = _ := mul_one _
   have hz'lt1 : ∀ R ∈ An'.dom, μ (R.evalAt An'.param) < 1 := by
@@ -1274,7 +1279,7 @@ theorem solution (N : ℕ) [NeZero N]
     rw [hlogΔ, abs_le]
     have hLm : Real.log (μ ((An.modulus : (AlgebraicClosure ℚ)))) = -L := by rw [hL_def, neg_neg]
     rw [hLm]
-    constructor <;> nlinarith [hpf_up, hpf_lo, hlogz'P.1, hlogz'P.2, hlogz'Q.1, hlogz'Q.2]
+    constructor <;> linarith [hpf_up, hpf_lo, hlogz'P.1, hlogz'P.2, hlogz'Q.1, hlogz'Q.2]
 
   set M2 : Matrix (Fin r) (Fin r) (AlgebraicClosure ℚ) := M * Uinv with hM2_def
   set M2inv : Matrix (Fin r) (Fin r) (AlgebraicClosure ℚ) := U * Minv with hM2inv_def
@@ -1320,7 +1325,7 @@ theorem solution (N : ℕ) [NeZero N]
   obtain ⟨i', j', hij⟩ := hnonprop
   have hminor : ∀ i j, evalVec s P i * evalVec s Q j - evalVec s P j * evalVec s Q i
       = dP * dQ * (M2.mulVec xr i * M2.mulVec yr j - M2.mulVec xr j * M2.mulVec yr i) := by
-    intro i j; rw [hdP, hdQ]; simp only [Pi.smul_apply, smul_eq_mul]; ring
+    intro i j; rw [hdP, hdQ]; simp only [Pi.smul_apply]; ring
   have hMm : M2.mulVec xr i' * M2.mulVec yr j' - M2.mulVec xr j' * M2.mulVec yr i' ≠ 0 := by
     intro h0; apply hij; exact sub_eq_zero.1 (by rw [hminor, h0, mul_zero])
   have hsupM : (⨆ q : Fin r × Fin r, μ (M2.mulVec xr q.1 * M2.mulVec yr q.2 - M2.mulVec xr q.2 * M2.mulVec yr q.1)) ≠ 0 :=

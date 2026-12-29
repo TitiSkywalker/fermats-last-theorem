@@ -1,8 +1,14 @@
-import Definitions.Def_LanglandsTunnell_LiftTraceSeed
-import Definitions.Def_LanglandsTunnell_DetDictionaryRow
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import P2M.Util
-import P2M.Sol.S_LanglandsTunnell_liftTraceSeed_b_eq_chiNegThree_of_detDictionaryRow
+module
+public import Definitions.Def_LanglandsTunnell_LiftTraceSeed
+public import Definitions.Def_LanglandsTunnell_DetDictionaryRow
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+public import P2M.Sol.S_LanglandsTunnell_liftTraceSeed_b_eq_chiNegThree_of_detDictionaryRow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] LanglandsTunnell.Lift48.instDecidablePredMatIsProjOrder LanglandsTunnell.Lift48.instDecidablePredMatIsPM1
 
 set_option autoImplicit false

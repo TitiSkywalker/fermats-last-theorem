@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
-import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
-import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
-import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
-import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_isSquare_zmod_of_odd
-import Theorems.Thm_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
-import Theorems.Thm_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Theorems.Thm_QuaternionAlgebra_forall_tensorProduct_adicCompletion_isUnit_iff_forall_normForm_eq_zero
+public import Theorems.Thm_QuadraticForm_forall_quaternary_normForm_eq_zero_iff_forall_ternary_eq_zero
+public import Theorems.Thm_Rat_exists_ternary_isotropic_adicCompletion_of_intCast_notMem
+public import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_eight_dvd_sub_one
+public import Theorems.Thm_Rat_exists_sq_eq_adicCompletion_of_isSquare_zmod_of_odd
+public import Theorems.Thm_Padic_exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
+public import Theorems.Thm_Padic_exists_ternary_isotropic_two_mul_iff_of_norm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_exists_indefinite_forall_isUnit_adicCompletion_iff_mem_or_mem
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem iso_map_of_injective {F L φ : Type*} [Field F] [Field L] [FunLike φ F 
     [RingHomClass φ F L] (f : φ) (hf : Function.Injective f) {A B : F} (h : Iso A B) :
     Iso (f A) (f B) := by
   obtain ⟨z, x, y, hnt, heq⟩ := h
-  refine ⟨f z, f x, f y, ?_, by simpa [map_sub, map_mul, map_pow] using congrArg f heq⟩
+  refine ⟨f z, f x, f y, ?_, by simpa [map_mul, map_pow] using congrArg f heq⟩
   rintro ⟨hz, hx, hy⟩
   exact hnt ⟨(map_eq_zero_iff f hf).mp hz, (map_eq_zero_iff f hf).mp hx,
     (map_eq_zero_iff f hf).mp hy⟩
@@ -90,7 +95,7 @@ theorem exists_prime_aux (q q' : ℕ) (hq : q.Prime) (hq' : q'.Prime) (hq2 : q �
   have h8cop : Nat.Coprime 8 (q * q') := by
     have h2q : Nat.Coprime 2 q := (Nat.coprime_primes Nat.prime_two hq).mpr (Ne.symm hq2)
     have h2q' : Nat.Coprime 2 q' := (Nat.coprime_primes Nat.prime_two hq').mpr (Ne.symm hq'2)
-    simpa using (Nat.Coprime.mul_right h2q h2q').pow_left 3
+    exact (Nat.Coprime.mul_right h2q h2q').pow_left 3
   let e₁ := ZMod.chineseRemainder h8cop
   let e₂ := ZMod.chineseRemainder hqq'cop
   let a₀ : ZMod (8 * (q * q')) := e₁.symm (1, e₂.symm (c, c'))
@@ -104,15 +109,15 @@ theorem exists_prime_aux (q q' : ℕ) (hq : q.Prime) (hq' : q'.Prime) (hq2 : q �
   have h₁ : e₁ (ℓ : ZMod (8 * (q * q'))) = ((1 : ZMod 8), e₂.symm (c, c')) := by
     rw [hℓa]; exact e₁.apply_symm_apply _
   rw [map_natCast] at h₁
-  have h8 : (ℓ : ZMod 8) = 1 := by simpa using congrArg Prod.fst h₁
-  have hℓqq : (ℓ : ZMod (q * q')) = e₂.symm (c, c') := by simpa using congrArg Prod.snd h₁
+  have h8 : (ℓ : ZMod 8) = 1 := congrArg Prod.fst h₁
+  have hℓqq : (ℓ : ZMod (q * q')) = e₂.symm (c, c') := congrArg Prod.snd h₁
   have h₂ : e₂ (ℓ : ZMod (q * q')) = (c, c') := by rw [hℓqq]; exact e₂.apply_symm_apply _
   rw [map_natCast] at h₂
-  have hcq : (ℓ : ZMod q) = c := by simpa using congrArg Prod.fst h₂
-  have hcq' : (ℓ : ZMod q') = c' := by simpa using congrArg Prod.snd h₂
+  have hcq : (ℓ : ZMod q) = c := congrArg Prod.fst h₂
+  have hcq' : (ℓ : ZMod q') = c' := congrArg Prod.snd h₂
   refine ⟨ℓ, hℓ, by omega, by omega, ?_, ?_, ?_⟩
-  · have := (ZMod.natCast_eq_natCast_iff' ℓ 1 8).mp (by simpa using h8)
-    simpa using this
+  · have := (ZMod.natCast_eq_natCast_iff' ℓ 1 8).mp (h8)
+    exact this
   · rw [Int.cast_natCast, hcq]; exact hc
   · rw [Int.cast_natCast, hcq']; exact hc'
 
@@ -269,7 +274,7 @@ theorem exists_prime_aux₂ (q' : ℕ) (hq' : q'.Prime) (hq'2 : q' ≠ 2) :
   have hc0 : c ≠ 0 := fun h => hc (h ▸ IsSquare.zero)
   have hcop : Nat.Coprime 8 q' := by
     have h2q : Nat.Coprime 2 q' := (Nat.coprime_primes Nat.prime_two hq').mpr (Ne.symm hq'2)
-    simpa using h2q.pow_left 3
+    exact h2q.pow_left 3
   let e := ZMod.chineseRemainder hcop
   let a₀ : ZMod (8 * q') := e.symm (5, c)
   have ha₀ : IsUnit a₀ := by
@@ -281,11 +286,11 @@ theorem exists_prime_aux₂ (q' : ℕ) (hq' : q'.Prime) (hq'2 : q' ≠ 2) :
   have her : e (ℓ : ZMod (8 * q')) = ((5 : ZMod 8), c) := by
     rw [hℓa]; exact e.apply_symm_apply _
   rw [map_natCast] at her
-  have h8 : (ℓ : ZMod 8) = 5 := by simpa using congrArg Prod.fst her
-  have hqc : (ℓ : ZMod q') = c := by simpa using congrArg Prod.snd her
+  have h8 : (ℓ : ZMod 8) = 5 := congrArg Prod.fst her
+  have hqc : (ℓ : ZMod q') = c := congrArg Prod.snd her
   refine ⟨ℓ, hℓ, hq'ℓ, ?_, ?_⟩
-  · have := (ZMod.natCast_eq_natCast_iff' ℓ 5 8).mp (by simpa using h8)
-    simpa using this
+  · have := (ZMod.natCast_eq_natCast_iff' ℓ 5 8).mp (h8)
+    exact this
   · rw [Int.cast_natCast, hqc]; exact hc
 
 theorem iso_at_ell₂ (ℓ q' : ℕ) (hℓ : ℓ.Prime) (hq' : q'.Prime) (hq'2 : q' ≠ 2) (hq'ℓ : q' < ℓ) (hℓ8 : ℓ % 8 = 5)
@@ -409,7 +414,7 @@ theorem solution
           ((q : 𝓞 ℚ) ∈ v.asIdeal ∨ (q' : 𝓞 ℚ) ∈ v.asIdeal) := by
   rcases eq_or_ne q 2 with rfl | hq2
   · have hq'2 : q' ≠ 2 := hqq'
-    simpa using IModelTwo.main₂ q' hq' hq'2
+    exact IModelTwo.main₂ q' hq' hq'2
   · rcases eq_or_ne q' 2 with rfl | hq'2
     · obtain ⟨a, b, hab, h⟩ := IModelTwo.main₂ q hq hq2
       refine ⟨a, b, hab, fun v => ?_⟩

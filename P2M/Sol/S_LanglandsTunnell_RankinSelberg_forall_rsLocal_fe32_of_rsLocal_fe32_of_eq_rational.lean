@@ -1,12 +1,18 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocal_fe32_of_rsLocal_fe32_of_eq_rational
 
 set_option autoImplicit false
@@ -43,7 +49,7 @@ theorem cross_eq (N : ℕ) (hN : 1 < N) (Z : ℂ → ℂ) (p₀ q₀ p q : Polyn
     rw [hre, hc]; have := le_max_right σ₀ σ; have : (0 : ℝ) ≤ n := n.cast_nonneg; linarith
   have e₀ := h₀ _ hσ₀
   have e := h _ hσ
-  simp only [IsRoot, eval_sub, eval_mul, f]
+  simp only [IsRoot, eval_sub, eval_mul]
   linear_combination q₀.eval ((N : ℂ) ^ (-(((c + n : ℝ)) : ℂ))) * e -
     q.eval ((N : ℂ) ^ (-(((c + n : ℝ)) : ℂ))) * e₀
 
@@ -75,7 +81,7 @@ theorem countable_eval_cpow_eq_zero (N : ℕ) (hN : 1 < N) (q : Polynomial ℂ) 
   refine Set.Countable.preimage ?_ ?_
   · rw [Complex.countable_preimage_exp]
     exact (q.roots.toFinset.finite_toSet).countable.mono fun z hz => by
-      simpa [Multiset.mem_toFinset, Polynomial.mem_roots hq] using hz
+      simpa [Polynomial.mem_roots hq] using hz
   · intro a b hab
     exact hℓ (mul_left_cancel₀ hlog hab)
 
@@ -130,7 +136,7 @@ theorem solution
         pd.eval ((N : ℂ) ^ (-(1 - s))) * qd₀.eval ((N : ℂ) ^ (-(1 - s))) := by
       simpa only [eval_mul] using congrArg (Polynomial.eval ((N : ℂ) ^ (-(1 - s)))) hPd
     have e₃ := hFE₀ s
-    simp only [L, R]
+    simp only [L]
     linear_combination
       (q.eval ((N : ℂ) ^ (-s)) * qd.eval ((N : ℂ) ^ (-(1 - s)))) * e₃
       - (q₀.eval ((N : ℂ) ^ (-s)) * q.eval ((N : ℂ) ^ (-s)) *
@@ -156,7 +162,7 @@ theorem solution
   have hcpow : ∀ (g : ℂ → ℂ), Continuous g → Continuous fun s => (N : ℂ) ^ (g s) := fun g hg =>
     hg.const_cpow (Or.inl hN0)
   have hcont : Continuous fun s => L s - R s := by
-    simp only [L, R]
+    simp only [L]
     have c1 : Continuous fun s : ℂ => (N : ℂ) ^ (-s) := hcpow _ continuous_neg
     have c2 : Continuous fun s : ℂ => (N : ℂ) ^ (-(1 - s)) :=
       hcpow _ ((continuous_const.sub continuous_id).neg)

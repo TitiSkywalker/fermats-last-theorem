@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Theorems.Thm_NeronModelInfra_genericFibreRestrict_injective_of_flat_of_isSeparated
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_opens_extension_of_forall_nhds_extension
 
 set_option autoImplicit false
@@ -153,7 +158,7 @@ theorem solution
     apply NeronModelInfra.genericFibreRestrict_injective_of_flat_of_isSeparated R K f p
     apply Subtype.ext
     apply pullback.hom_ext
-    · simp only [Category.assoc, genericFibreRestrict_coe_comp_fst]
+    · simp only [genericFibreRestrict_coe_comp_fst]
       have key : ∀ (k : ι) (q : pullback (𝒰.f i) (𝒰.f j) ⟶ (U k).toScheme) (hq : q ≫ (U k).ι ≫ t = p),
           pullback.fst p (specGenericFibreInclusion R K) ≫ q ≫ (g k).1 =
             pullback.lift (pullback.fst p (specGenericFibreInclusion R K) ≫ q ≫ (U k).ι) (pullback.snd p (specGenericFibreInclusion R K))
@@ -162,13 +167,13 @@ theorem solution
         have hm : pullback.fst p (specGenericFibreInclusion R K) ≫ q = pullback.map p (specGenericFibreInclusion R K) ((U k).ι ≫ t) (specGenericFibreInclusion R K) q (𝟙 _) (𝟙 _)
             (by rw [Category.comp_id, hq]) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫
               pullback.fst ((U k).ι ≫ t) (specGenericFibreInclusion R K) := by
-          simp only [pullback.map, pullback.lift_fst]
+          simp only [pullback.lift_fst]
         rw [← Category.assoc (pullback.fst p (specGenericFibreInclusion R K)), hm, Category.assoc, hgU k]
         simp only [← Category.assoc]
         congr 2
         apply pullback.hom_ext
-        · simp only [Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_fst_assoc]
-        · simp only [Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_snd_assoc,
+        · simp only [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
+        · simp only [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc,
             Category.comp_id]
       change pullback.fst p (specGenericFibreInclusion R K) ≫ pullback.fst (𝒰.f i) (𝒰.f j) ≫ (g i).1 =
         pullback.fst p (specGenericFibreInclusion R K) ≫ pullback.snd (𝒰.f i) (𝒰.f j) ≫ (g j).1
@@ -231,7 +236,7 @@ theorem solution
           pullback.map (V.ι ≫ t) (specGenericFibreInclusion R K) t (specGenericFibreInclusion R K) V.ι (𝟙 _) (𝟙 _) (Category.comp_id _)
             ((Category.comp_id _).trans (Category.id_comp _).symm) := by
         rw [← cancel_mono (pullback.fst t (specGenericFibreInclusion R K))]
-        simp only [Category.assoc, pullback.map, pullback.lift_fst]
+        simp only [Category.assoc, pullback.lift_fst]
         rw [← hl, Category.assoc]
         congr 1
         simp only [𝒰, Scheme.Opens.iSupOpenCover, V, Scheme.homOfLE_ι]
@@ -239,5 +244,5 @@ theorem solution
       rw [← hl, Category.assoc, hv none]
       change l ≫ ((Scheme.Hom.isoOpensRange (pullback.fst t (specGenericFibreInclusion R K))).inv ≫ uK.1 ≫ pullback.fst f (specGenericFibreInclusion R K)) = _
       rw [reassoc_of% hkey]
-    · simp only [Category.assoc, genericFibreRestrict_coe_comp_snd, pullback.map]
+    · simp only [Category.assoc, genericFibreRestrict_coe_comp_snd]
       rw [uK.2, pullback.lift_snd, Category.comp_id]

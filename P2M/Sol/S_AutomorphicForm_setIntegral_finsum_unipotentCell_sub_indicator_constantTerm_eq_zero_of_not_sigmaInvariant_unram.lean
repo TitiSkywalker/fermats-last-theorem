@@ -1,25 +1,29 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_AutomorphicForm_FormalBaseChange
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_TwistedNormClasses
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_TruncationOperator
-import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
-import Definitions.Def_NumberField_AdelicHeight
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_CentreCutSiegelSet
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
-import Theorems.Thm_AutomorphicForm_exists_pos_forall_le_adelicHeight_mul_of_mem_centreCutSiegelSet_of_isCompact
-import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_AutomorphicForm_FormalBaseChange
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_TwistedNormClasses
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_TruncationOperator
+public import Definitions.Def_AutomorphicForm_TwistedAdelicKernel
+public import Definitions.Def_NumberField_AdelicHeight
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_exists_ideleNorm_eq_and_snd_eq_one
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm_det
+public import Theorems.Thm_AutomorphicForm_exists_pos_forall_le_adelicHeight_mul_of_mem_centreCutSiegelSet_of_isCompact
+public import Theorems.Thm_NumberField_AdelicHeight_adelicHeight_globalPoints_mul_of_mem_borelSubgroup
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_finsum_unipotentCell_sub_indicator_constantTerm_eq_zero_of_not_sigmaInvariant_unram
 attribute [-instance] instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
 
@@ -282,8 +286,7 @@ theorem trace_det_of_charpoly_eq {M : Matrix (Fin 2) (Fin 2) K} {a : K} (h : M.c
   rw [Matrix.charpoly_fin_two, X_sub_C_sq] at h
   have h1 := congrArg (fun p : K[X] => p.coeff 1) h
   have h0 := congrArg (fun p : K[X] => p.coeff 0) h
-  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C, if_true,
-    mul_one] at h1 h0
+  simp only [coeff_add, coeff_sub, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C, if_true] at h1 h0
   norm_num at h1 h0
   exact ⟨h1, h0⟩
 
@@ -549,7 +552,7 @@ theorem scalar_mem_B1 (s : Lˣ) : Matrix.GeneralLinearGroup.scalar (Fin 2) s ∈
   · show Matrix.scalar (Fin 2) (s : L) 1 0 = 0
     simp [Matrix.scalar_apply]
   · show Algebra.norm K (Matrix.scalar (Fin 2) (s : L) 0 0 / Matrix.scalar (Fin 2) (s : L) 1 1) = 1
-    simp [Matrix.scalar_apply]
+    simp
 
 theorem unipotentGL2_mem_B1 (l : L) : unipotentGL2 l ∈ B1 K := by
   refine ⟨by simp, ?_⟩
@@ -679,7 +682,7 @@ theorem unipotentGL2_mul_globalPoints {h : GL (Fin 2) L} (hh : (h : Matrix (Fin 
       algebraMap L (AdeleRing (𝓞 L) L) ((h : Matrix (Fin 2) (Fin 2) L) 1 1) := by
     rw [← map_mul, mul_div_cancel₀ _ h00]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hg, hh, unipotentGL2_coe]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, hg, hh]
   · rw [← mul_assoc, e]
     ring
 
@@ -727,7 +730,7 @@ theorem Afun_centralScalar_mul (φ : AdelicGL2 (𝓞 L) L → ℂ) (a : (AdeleRi
   unfold Afun
   refine finsum_mem_congr rfl fun δ _ => ?_
   rw [inv_cs_mul_conj]
-  simp only [map_mul, map_inv, mul_assoc]
+  simp only [map_mul, mul_assoc]
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem sigmaAdelicAct_centralScalar_principal (q : Lˣ) :
@@ -924,7 +927,7 @@ theorem CTB_centralScalar_mul (φ : AdelicGL2 (𝓞 L) L → ℂ) (a : (AdeleRin
   show Bfun K L D σ φ (centralScalar (𝓞 L) L a * x) (unipotentGL2 q * (centralScalar (𝓞 L) L z * (centralScalar (𝓞 L) L a * x))) =
     Bfun K L D σ φ x (unipotentGL2 q * (centralScalar (𝓞 L) L (z * (a * (D.unitsAct σ⁻¹ a)⁻¹)) * x))
   rw [← mul_assoc (unipotentGL2 q), Bfun_centralScalar_mul_arg]
-  simp only [map_mul, map_inv, mul_assoc]
+  simp only [map_mul, mul_assoc]
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem CTB_principal_mul (φ : AdelicGL2 (𝓞 L) L → ℂ) (q : Lˣ) (x : AdelicGL2 (𝓞 L) L) (z : (AdeleRing (𝓞 L) L)ˣ) :
@@ -1089,7 +1092,7 @@ theorem det_centralScalar (w : (AdeleRing (𝓞 L) L)ˣ) :
   refine Units.ext ?_
   show Matrix.det (Matrix.scalar (Fin 2) (w : AdeleRing (𝓞 L) L)) = (w : AdeleRing (𝓞 L) L) * w
   rw [Matrix.det_fin_two]
-  simp [Matrix.scalar_apply]
+  simp
 
 theorem ideleNorm_det_centralScalar_mul {w : (AdeleRing (𝓞 L) L)ˣ} (hw : ideleNorm L w = 1) (g : AdelicGL2 (𝓞 L) L) :
     ideleNorm L (Matrix.GeneralLinearGroup.det (centralScalar (𝓞 L) L w * g)) =
@@ -1265,7 +1268,7 @@ theorem solution
   have hY : ∀ x ∈ Φ₀, h₀ ≤ adelicHeight L x := by
     intro x hx
     have hx' := hΦ₀S hx
-    simp only [Set.mem_iUnion, Set.mem_image] at hx'
+    simp only [Set.mem_iUnion] at hx'
     obtain ⟨y, hy, g, hg, rfl⟩ := hx'
     exact hfloor g hg y hy
   refine ⟨Real.log h₀⁻¹, fun R hR => ?_⟩

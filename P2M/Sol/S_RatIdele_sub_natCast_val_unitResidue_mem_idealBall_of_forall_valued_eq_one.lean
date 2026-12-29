@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Definitions.Def_AdelicDock_LocalEmbedding
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+public import Definitions.Def_AdelicDock_LocalEmbedding
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RatIdele_sub_natCast_val_unitResidue_mem_idealBall_of_forall_valued_eq_one
 
 set_option autoImplicit false

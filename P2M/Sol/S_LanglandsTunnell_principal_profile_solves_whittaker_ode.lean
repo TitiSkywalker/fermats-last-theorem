@@ -1,11 +1,17 @@
-import Definitions.Def_LanglandsTunnell_ArchParam
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Complex.RealDeriv
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ArchParam
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Complex.RealDeriv
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_principal_profile_solves_whittaker_ode
 
 set_option autoImplicit false
@@ -302,7 +308,7 @@ private theorem tendsto_term_atTop (g q : ℂ) (y : ℝ) (hy : 0 < y) :
   rw [norm_term g q y t hy ht]
   have h1 : Real.exp (-(π * t ^ 2)) ≤ Real.exp (-π * t) := by
     apply Real.exp_le_exp.2
-    nlinarith [Real.pi_pos, mul_nonneg (mul_nonneg Real.pi_pos.le ht.le) (sub_nonneg.2 ht1)]
+    linarith [Real.pi_pos, mul_nonneg (mul_nonneg Real.pi_pos.le ht.le) (sub_nonneg.2 ht1)]
   have h2 : Real.exp (-(π * (y / t) ^ 2)) ≤ 1 := by
     rw [Real.exp_le_one_iff]; nlinarith [Real.pi_pos, sq_nonneg (y / t)]
   have hA : 0 ≤ t ^ g.re := Real.rpow_nonneg ht.le _
@@ -451,7 +457,7 @@ theorem solution (u₁ : ℂ) (a₁ : ZMod 2) (u₂ : ℂ)
   have e2 : I (γ₀ - 2) (m - 1 + 1) y = I (γ₀ - 2) m y := by congr 1; ring
   have e3 : I (γ₀ - 2) (m + 1 - 1) y = I (γ₀ - 2) m y := by congr 1; ring
   have e4 : I (γ₀ - 2 - 2) (m + 1 + 1) y = I (γ₀ - 4) (m + 2) y := by congr 1 <;> ring
-  simp only [hF₂, hF, e1, e2, e3, e4]
+  simp only [hF₂, e1, e2, e3, e4]
 
   have s1 : (y : ℂ) ^ 2 * I γ₀ (m - 2) y = I γ₀ m y := by
     rw [I_sq γ₀ (m - 2) y hy]; congr 1; ring

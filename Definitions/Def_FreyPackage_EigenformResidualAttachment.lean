@@ -1,9 +1,14 @@
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.FieldTheory.Galois.Basic
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_FLTPrelim_FreyPackage
-import Definitions.Def_EllipticCurve_FrobeniusTrace
+module
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.FieldTheory.Galois.Basic
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

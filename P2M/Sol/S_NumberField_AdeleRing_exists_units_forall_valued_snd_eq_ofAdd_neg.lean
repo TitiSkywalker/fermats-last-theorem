@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
-import Definitions.Def_M4aHerbrand_IdeleClassVocab
-import Definitions.Def_NumberField_PlaceTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdelesOutside
+public import Definitions.Def_M4aHerbrand_IdeleClassVocab
+public import Definitions.Def_NumberField_PlaceTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_exists_units_forall_valued_snd_eq_ofAdd_neg
 
 set_option autoImplicit false
@@ -30,7 +36,7 @@ theorem solution
   let f : ∀ w : HeightOneSpectrum (𝓞 K), w.adicCompletion K := fun w => (algebraMap K (w.adicCompletion K) (π w)) ^ (m w : ℤ)
   let g : ∀ w : HeightOneSpectrum (𝓞 K), w.adicCompletion K := fun w => (algebraMap K (w.adicCompletion K) (π w)) ^ (-(m w) : ℤ)
   have hfg : ∀ w, f w * g w = 1 := fun w => by
-    simp only [f, g, zpow_neg]
+    simp only [g, zpow_neg]
     exact mul_inv_cancel₀ (zpow_ne_zero _ (hπ0 w))
   have hpowv : ∀ (w : HeightOneSpectrum (𝓞 K)) (n : ℤ), Valued.v ((algebraMap K (w.adicCompletion K) (π w)) ^ n) =
       ((Multiplicative.ofAdd (-n) : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := fun w n => by

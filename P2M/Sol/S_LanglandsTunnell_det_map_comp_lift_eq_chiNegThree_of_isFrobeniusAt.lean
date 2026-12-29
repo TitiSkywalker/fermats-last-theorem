@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Residual
-import Definitions.Def_GaloisRep_ComplexConjugation
-import Definitions.Def_Deformations_MatrixRepresentation
-import Definitions.Def_LanglandsTunnell_ExplicitLift
-import Definitions.Def_GaloisRep_ModThreeCyclotomic
-import Definitions.Def_ModularForm_EisensteinChiNegThree
-import Definitions.Def_FLTPrelim_Ramification
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Residual
+public import Definitions.Def_GaloisRep_ComplexConjugation
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Definitions.Def_LanglandsTunnell_ExplicitLift
+public import Definitions.Def_GaloisRep_ModThreeCyclotomic
+public import Definitions.Def_ModularForm_EisensteinChiNegThree
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_det_map_comp_lift_eq_chiNegThree_of_isFrobeniusAt
 
 set_option autoImplicit false
@@ -22,8 +27,8 @@ theorem eq_one_or_eq_neg_one_of_isUnit (u : ℤ√(-2)) (hu : IsUnit u) : u = 1 
   rw [Zsqrtd.norm_def] at hn
   have hre := mul_self_nonneg u.re
   have him := mul_self_nonneg u.im
-  have him0 : u.im * u.im = 0 := by nlinarith
-  have hre1 : u.re * u.re = 1 := by nlinarith
+  have him0 : u.im * u.im = 0 := by linarith
+  have hre1 : u.re * u.re = 1 := by linarith
   rcases mul_self_eq_one_iff.mp hre1 with h | h
   · left; ext <;> simp [mul_self_eq_zero.mp him0, h]
   · right; ext <;> simp [mul_self_eq_zero.mp him0, h]
@@ -33,7 +38,7 @@ theorem red_mapMatrix (Ψ : GL (Fin 2) (ZMod 3) →* GL (Fin 2) (ℤ√(-2)))
     red.mapMatrix ((Ψ g : GL (Fin 2) (ℤ√(-2))) : Matrix (Fin 2) (Fin 2) (ℤ√(-2))) =
       (g : Matrix (Fin 2) (Fin 2) (ZMod 3)) := by
   have := congrArg (fun x : GL (Fin 2) (ZMod 3) => (x : Matrix (Fin 2) (Fin 2) (ZMod 3))) (hΨ g)
-  simpa using this
+  exact this
 
 section Val
 

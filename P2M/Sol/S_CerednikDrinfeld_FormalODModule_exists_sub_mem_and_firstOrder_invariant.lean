@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
-import Theorems.Thm_HopfAlgebra_le_span_coinvariant_and_exists_coinvariant_sub_mem
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_MvPowerSeries_span_range_X_eq_ker_constantCoeff
+public import Theorems.Thm_HopfAlgebra_le_span_coinvariant_and_exists_coinvariant_sub_mem
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_levelCoaction_of_subgroup_ideal_of_ne_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_sub_mem_and_firstOrder_invariant
 
 set_option autoImplicit false
@@ -95,7 +100,7 @@ theorem solution
       refine (Ideal.span_le.mpr ?_) h1
       rintro _ ⟨s, hs, rfl⟩
       refine Ideal.subset_span ⟨s, hs, ?_⟩
-      simp [Algebra.TensorProduct.algebraMap_apply])
+      simp)
   obtain ⟨m₀, hm₀M, hm₀inv, hdiff⟩ := hH3 (Ideal.Quotient.mk (I ^ 2) f) (Ideal.mem_map_of_mem _ hf)
   obtain ⟨f₀, hf₀I, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hm₀M
   refine ⟨f₀, hf₀I, ?_, hm₀inv⟩

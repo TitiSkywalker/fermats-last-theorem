@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_QExpCoeffSemilinearAut
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_mem_intFormRatiosC_of_coe_eq_intSeriesC_div
 
 set_option autoImplicit false
@@ -148,7 +154,7 @@ theorem eq_zero_of_sum_smul_eq_zero {ι : Type*} (s : Finset ι) (e : ι → K)
   intro i hi
   ext n
   have hn := congrArg (fun f : LaurentSeries K => f.coeff n) h
-  simp only [HahnSeries.coeff_sum, HahnSeries.coeff_smul, HahnSeries.coeff_zero, smul_eq_mul] at hn
+  simp only [HahnSeries.coeff_sum, HahnSeries.coeff_zero, smul_eq_mul] at hn
   have hn' : ∑ j ∈ s, ((g j).coeff n) • e j = 0 := by
     rw [← hn]
     refine Finset.sum_congr rfl fun j _ => ?_

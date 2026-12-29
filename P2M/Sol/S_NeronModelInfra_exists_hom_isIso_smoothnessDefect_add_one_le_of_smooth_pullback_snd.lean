@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_NeronModelInfra_WeakNeronModel
-import Definitions.Def_NeronModelInfra_SmoothnessDefect
-import Theorems.Thm_NeronModelInfra_smoothnessDefect_affineDilatation_add_one_le_of_isSmoothAt_of_mem_freeLocus
-import Theorems.Thm_NeronModelInfra_exists_hom_isIso_morphismRestrict_compl_iso_affineDilatation_of_antitone_isClosed
-import Theorems.Thm_NeronModelInfra_exists_antitone_isClosed_forall_indexOne_chart_of_smooth_pullback_snd
-import Theorems.Thm_NeronModelInfra_smoothnessDefect_eq_zero_iff_apply_closedPoint_mem_smoothLocus
-import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_smoothLocus_le_preimage_of_isPullback
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NeronModelInfra_WeakNeronModel
+public import Definitions.Def_NeronModelInfra_SmoothnessDefect
+public import Theorems.Thm_NeronModelInfra_smoothnessDefect_affineDilatation_add_one_le_of_isSmoothAt_of_mem_freeLocus
+public import Theorems.Thm_NeronModelInfra_exists_hom_isIso_morphismRestrict_compl_iso_affineDilatation_of_antitone_isClosed
+public import Theorems.Thm_NeronModelInfra_exists_antitone_isClosed_forall_indexOne_chart_of_smooth_pullback_snd
+public import Theorems.Thm_NeronModelInfra_smoothnessDefect_eq_zero_iff_apply_closedPoint_mem_smoothLocus
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Hom_smoothLocus_le_preimage_of_isPullback
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NeronModelInfra_exists_hom_isIso_smoothnessDefect_add_one_le_of_smooth_pullback_snd
 
 set_option autoImplicit false
@@ -28,7 +33,7 @@ theorem length_torsion_eq_of_equiv {S : Type u} [CommRing S] {M : Type v} {M' : 
     Module.length S (Submodule.torsion S M) = Module.length S (Submodule.torsion S M') := by
   have : (Submodule.torsion S M).map (e : M →ₗ[S] M') = Submodule.torsion S M' := by
     ext y
-    simp only [Submodule.mem_map, Submodule.mem_torsion_iff]
+    simp only [Submodule.mem_map]
     constructor
     · rintro ⟨x, ⟨a, ha⟩, rfl⟩
       refine ⟨a, ?_⟩
@@ -341,7 +346,7 @@ theorem solution
       let φ' : A' →ₐ[R] R' := AlgHom.mk φ'r.hom fun r => by
         have h1 := congrArg (fun ψ => ψ.hom (algebraMap R Γ(X, U) r)) hcompat'
         have h2 := congrArg (fun ψ => ψ.hom r) hcompat
-        simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at h1 h2
+        simp only [CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at h1 h2
         change φ'r.hom (algebraMap R A' r) = algebraMap R R' r
         rw [IsScalarTower.algebraMap_apply R Γ(X, U) A' r]
         exact h1.trans h2

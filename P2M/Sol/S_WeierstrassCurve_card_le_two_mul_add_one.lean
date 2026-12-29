@@ -1,6 +1,12 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_card_le_two_mul_add_one
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_card_le_two_mul_add_one.WeierstrassCurve"
@@ -55,12 +61,12 @@ theorem solution {F : Type*} [Field F] [Finite F]
             by_cases hc : y₁ = y₀
             · simp only [hc, decide_true] at h
               exact Subtype.ext <| hc.trans <| (of_decide_eq_true h.symm).symm
-            · simp only [hc, decide_false] at h
+            · simp only [hc] at h
               have hc₂ : ¬y₂ = y₀ := of_decide_eq_false h.symm
               exact Subtype.ext <|
                 ((Affine.Y_eq_of_X_eq hy₁ hy₀ rfl).resolve_left hc).trans
                   ((Affine.Y_eq_of_X_eq hy₂ hy₀ rfl).resolve_left hc₂).symm
-        _ = 2 := by simp [Nat.card_eq_fintype_card]
+        _ = 2 := by simp
   calc W.card ≤ Nat.card {xy : F × F // W.toAffine.Equation xy.1 xy.2} + 1 := h₁
     _ = (∑ x : F, Nat.card {y : F // W.toAffine.Equation x y}) + 1 := by rw [h₂]
     _ ≤ (∑ _x : F, 2) + 1 := by gcongr with x _; exact h₃ x

@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_map_and_eq_span_image
-import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
-import Theorems.Thm_Matrix_finrank_ker_eq_one_and_iff_det_eq_zero_and_of_mul_eq_zero
-import Theorems.Thm_Submodule_finrank_baseChange_eq_finrank_of_isCompl_of_eq_span_image
-import Theorems.Thm_WittVector_exists_ringHom_padicInt_and_root_of_forall_sq_sub_mul_add_ne_zero
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_and_eq_ker_of_isNilpotent
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_map_and_eq_span_image
+public import Theorems.Thm_Module_Invertible_of_projective_of_forall_finrank_eq_one
+public import Theorems.Thm_Matrix_finrank_ker_eq_one_and_iff_det_eq_zero_and_of_mul_eq_zero
+public import Theorems.Thm_Submodule_finrank_baseChange_eq_finrank_of_isCompl_of_eq_span_image
+public import Theorems.Thm_WittVector_exists_ringHom_padicInt_and_root_of_forall_sq_sub_mul_add_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_isCompl_lieZero_lieOne_and_eq_ker_of_isNilpotent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalODModule_exists_idempotent_isSpecial_map_iff
 
 set_option autoImplicit false
@@ -55,7 +60,7 @@ theorem map_sub_smul_one {S S' : Type} [CommRing S] [CommRing S'] (f : S →+* S
     [DecidableEq m] (T : Matrix m m S) (a : S) :
     (T - a • (1 : Matrix m m S)).map f = T.map f - f a • (1 : Matrix m m S') := by
   ext i k
-  simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, map_sub, smul_eq_mul,
+  simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
     map_mul]
   split_ifs <;> simp
 

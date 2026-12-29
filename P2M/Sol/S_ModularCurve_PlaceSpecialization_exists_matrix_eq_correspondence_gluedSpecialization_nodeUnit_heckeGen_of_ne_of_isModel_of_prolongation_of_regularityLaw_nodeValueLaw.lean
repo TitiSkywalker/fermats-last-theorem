@@ -1,50 +1,34 @@
-import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_HeckeOperator
-import Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
-import Definitions.Def_ModularCurve_DegeneracyTower
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Theorems.Thm_ModularCurve_heckeExchangeAt_of_primes_of_ne
-import Theorems.Thm_ModularCurve_mapDomain_heckeDivBar_eq_of_forall_single
-import Theorems.Thm_AlgebraicCurve_Place_restrictAlong_restrictAlong
-import Theorems.Thm_AlgebraicCurve_Place_ramificationIndexAlong_comp
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
-import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
-import Theorems.Thm_ModularCurve_heckeInputsFibre_of_natCast_ne_zero
-import Theorems.Thm_ModularCurve_finiteAlong_heckeAlphaC
-import Theorems.Thm_ModularCurve_isSeparable_adjoin_jqModC_of_isAlgebraic
-import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
-import Theorems.Thm_ModularCurve_mem_ssJSet_of_mem_roots_fibrePoly
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_restrict
-import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_good_admissible_rep_heckeDivBar_good_admissible_kindResp_of_isModel
-import Theorems.Thm_ModularCurve_heckeAlphaBarIntegral_of_prime
-import Theorems.Thm_ModularCurve_heckeBetaBarIntegral_of_prime
-import Theorems.Thm_ModularCurve_hasPrincipalDivisors_modularFunctionFieldBar_unconditional
-import Theorems.Thm_ModularCurve_heckeInputsAlong_of_prime
-import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
-import Theorems.Thm_AlgebraicCurve_normFormulaAlong_of_separableAlong
-import Theorems.Thm_AlgebraicCurve_Place_evalAt_norm_eq_prod_fiber
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardAlong_pushforwardAlong
-import Theorems.Thm_ModularCurve_towerInclBar_isIntegral
-import Theorems.Thm_ModularCurve_towerSubstBar_isIntegral
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldBar
-import Theorems.Thm_ModularCurve_isCurveOver_modularFunctionFieldC_of_perfectField
-import Theorems.Thm_AlgebraicCurve_Divisor_correspondence_single
-import Theorems.Thm_ModularCurve_mapDomain_heckeDivBar_single_eq_heckeDivFibre_of_regularProlongation
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_JZeroSemistableSpecialization
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_DegeneracyTower
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_ModularCurve_heckeExchangeAt_of_primes_of_ne
+public import Theorems.Thm_ModularCurve_mapDomain_heckeDivBar_eq_of_forall_single
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_eq_one_of_isRational
+public import Theorems.Thm_AlgebraicCurve_Place_inertiaDeg_pos_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_Place_sum_ramificationIndexAlong_mul_inertiaDegAlong
+public import Theorems.Thm_ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof
+public import Theorems.Thm_ModularCurve_heckeInputsFibre_of_natCast_ne_zero
+public import Theorems.Thm_ModularCurve_isSeparable_adjoin_jqModC_of_isAlgebraic
+public import Theorems.Thm_ModularCurve_mem_ssJSet_of_mem_roots_fibrePoly
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_algebraMap_eq_evalAt_restrict
+public import Theorems.Thm_AlgebraicCurve_Place_one_le_ramificationIndexAlong
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_exists_good_admissible_rep_heckeDivBar_good_admissible_kindResp_of_isModel
+public import Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
+public import Theorems.Thm_AlgebraicCurve_Place_evalAt_norm_eq_prod_fiber
+public import Theorems.Thm_ModularCurve_mapDomain_heckeDivBar_single_eq_heckeDivFibre_of_regularProlongation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_exists_matrix_eq_correspondence_gluedSpecialization_nodeUnit_heckeGen_of_ne_of_isModel_of_prolongation_of_regularityLaw_nodeValueLaw
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent ModularCurve.B3.instIsElliptic_goodModel AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK
 attribute [-instance] AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin ModularCurve.numberField_of_finiteDimensional GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
@@ -61,6 +45,7 @@ set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
 set_option Elab.async false
+set_option Elab.async true
 
 p2m_open "AlgebraicCurve IsLocalRing ModularCurve P2MW.S_ModularCurve_PlaceSpecialization_exists_matrix_eq_correspondence_gluedSpecialization_nodeUnit_heckeGen_of_ne_of_isModel_of_prolongation_of_regularityLaw_nodeValueLaw.ModularCurve"
 
@@ -108,7 +93,7 @@ private theorem sum_sum_filter_eq {ι P P' : Type*} [Fintype ι] [DecidableEq P]
   refine Finset.sum_congr rfl fun W hW => ?_
   obtain ⟨t₀, ht₀⟩ := hcl W hW
   rw [← ht₀]
-  simp [hinj.eq_iff, Finset.sum_ite_eq']
+  simp [hinj.eq_iff]
 
 private theorem prod_zpow_filter_eq {ι P P' G : Type*} [Fintype ι] [DecidableEq P] [CommGroup G]
     (fst : ι → P) (hinj : Function.Injective fst) (fib : Finset P') (ρ : P' → P) (e : P' → ℤ)
@@ -122,7 +107,7 @@ private theorem prod_zpow_filter_eq {ι P P' G : Type*} [Fintype ι] [DecidableE
   refine Finset.prod_congr rfl fun W hW => ?_
   obtain ⟨t₀, ht₀⟩ := hcl W hW
   rw [hval W hW t₀ ht₀, ← ht₀]
-  simp [hinj.eq_iff, Finset.prod_ite_eq']
+  simp [hinj.eq_iff]
 
 private theorem sum_sum_filter_eq' {ι P P' : Type*} [Fintype ι] [DecidableEq P]
     (fst : ι → P) (hinj : Function.Injective fst) (fib : Finset P') (ρ : P' → P) (e : P' → ℤ)
@@ -134,7 +119,7 @@ private theorem sum_sum_filter_eq' {ι P P' : Type*} [Fintype ι] [DecidableEq P
   refine Finset.sum_congr rfl fun W hW => ?_
   obtain ⟨t₀, ht₀⟩ := hcl W hW
   rw [ht₀]
-  simp [hinj.eq_iff, Finset.sum_ite_eq]
+  simp [hinj.eq_iff]
 
 end NodeMatrixColumnSum
 
@@ -261,7 +246,7 @@ private theorem mk_eq_nodeUnit_of_transport
   · simpa using hG₁' v
   · simpa using hG₂' v
   · funext t
-    simp only [Prod.snd_add, Prod.snd_neg, Pi.add_apply, Pi.neg_apply, Pi.zero_apply, add_zero]
+    simp only [Prod.snd_add, Prod.snd_neg, Pi.neg_apply, Pi.zero_apply, add_zero]
     rw [hw']
     simp only [sum_zsmul_ofMul]
     rw [← ofMul_inv, ← Finset.prod_inv_distrib]
@@ -290,7 +275,7 @@ private theorem prod_pow_filter_eq {ι P P' M : Type*} [Fintype ι] [DecidableEq
   refine Finset.prod_congr rfl fun W hW => ?_
   obtain ⟨t₀, ht₀⟩ := hcl W hW
   rw [hval W hW t₀ ht₀, ht₀]
-  simp [hinj.eq_iff, Finset.prod_ite_eq]
+  simp [hinj.eq_iff]
 
 section Generic
 
@@ -562,7 +547,7 @@ private theorem roofFrob_map_le :
   unfold charLDegeneracyRoof
   rw [IntermediateField.adjoin_map, IntermediateField.adjoin_le_iff]
   rintro x ⟨y, hy, rfl⟩
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+  simp only [Set.mem_insert_iff] at hy
   have hmem : ∀ z ∈ ({jqModC k, jqNModC k N, jqNModC k ℓ, jqNModC k (N * ℓ)} : Set (LaurentSeries k)),
       z ^ p ∈ (IntermediateField.adjoin k
         ({jqModC k, jqNModC k N, jqNModC k ℓ, jqNModC k (N * ℓ)} : Set (LaurentSeries k))) :=
@@ -598,7 +583,7 @@ private theorem key_pow_mem (z : LaurentSeries k) (hz : z ∈ charLDegeneracyRoo
   induction hz using IntermediateField.adjoin_induction with
   | mem y hy =>
     refine ⟨y, IntermediateField.subset_adjoin k _ hy, ?_⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_insert_iff] at hy
     rcases hy with rfl | rfl | rfl | rfl
     · exact qExpand_jqModC_eq_pow k data hKr
     · exact qExpand_gen_eq_pow k data hKr N
@@ -637,7 +622,7 @@ private theorem key_mem_pow (hperf : ∀ c : k, ∃ d : k, d ^ p = c) (z : Laure
   induction hz using IntermediateField.adjoin_induction with
   | mem y hy =>
     refine ⟨y, IntermediateField.subset_adjoin k _ hy, ?_⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [Set.mem_insert_iff] at hy
     rcases hy with rfl | rfl | rfl | rfl
     · exact qExpand_jqModC_eq_pow k data hKr
     · exact qExpand_gen_eq_pow k data hKr N
@@ -1164,12 +1149,12 @@ private theorem restrictAlong_heckeBetaC_mem_ssPlaces_of_mem_fiberAlong_heckeAlp
     intro h
     apply jqModC_ne_zero_def κ
     have := congrArg (fun z : modularFunctionFieldC κ N => (z : LaurentSeries κ)) h
-    simpa using this
+    exact this
   have hjN0 : jNGeomGen κ N ≠ 0 := by
     intro h
     apply jqNModC_ne_zero κ N
     have := congrArg (fun z : modularFunctionFieldC κ N => (z : LaurentSeries κ)) h
-    simpa using this
+    exact this
 
   have hWrat : W.IsRational :=
     PlaceRationality.isRational_of_mem_fiberAlong (heckeAlphaC κ N ℓ) hαc (finiteAlong_heckeAlphaC κ N ℓ)
@@ -1460,7 +1445,7 @@ private theorem isAlgebraic_roof_over_kj :
 
   have hint : ∀ x ∈ gens (κ := κ) N ℓ, IsIntegral (Kj (κ := κ) N ℓ) x := by
     intro x hx
-    simp only [gens, Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+    simp only [gens, Set.mem_insert_iff] at hx
     rcases hx with rfl | rfl | rfl | rfl
     · exact isIntegral_algebraMap (R := Kj (κ := κ) N ℓ)
         (x := (⟨⟨jqModC κ, jqModC_mem_roof N ℓ⟩, IntermediateField.mem_adjoin_simple_self κ _⟩ :

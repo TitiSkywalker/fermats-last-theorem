@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_isClosed_setOf_range_le_smul_top
 
 set_option autoImplicit false
@@ -14,7 +20,7 @@ theorem solution
     rw [h]; exact PrimeSpectrum.isClosed_zeroLocus s
   obtain ⟨sec, hsec⟩ := (inferInstance : Module.Projective R Q).out
   ext x
-  simp only [Set.mem_setOf_eq, PrimeSpectrum.mem_zeroLocus]
+  simp only [Set.mem_setOf_eq]
   constructor
   · intro hx
     rintro r ⟨φ, p, rfl⟩

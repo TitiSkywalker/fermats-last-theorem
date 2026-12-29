@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -94,7 +99,7 @@ theorem exists_eq_of_eval_eq (d : ℕ) {u v : K[X]} (hu : u.natDegree ≤ d) (hv
     rw [hvb, ofCoeffs_eq_zero_iff]
     funext j
     have := congrFun h0 (Sum.inr j)
-    simpa using this
+    exact this
   have hMw : ((interpMatrix d x r).map ι).mulVec (Sum.elim a b) = 0 := by
     funext i
     rw [interpMatrix_map, interpMatrix_mulVec, Pi.zero_apply, Function.comp_apply, Function.comp_apply,
@@ -207,8 +212,7 @@ noncomputable def nrm (p q : K[X]) : K[X] :=
 theorem nrm_eval (p q : K[X]) {x y : K} (hxy : V.toAffine.Equation x y) :
     (p.eval x + q.eval x * y) * (p.eval x + q.eval x * V.toAffine.negY x y) = (nrm V p q).eval x := by
   rw [WeierstrassCurve.Affine.equation_iff] at hxy
-  simp only [nrm, WeierstrassCurve.Affine.negY, eval_sub, eval_mul, eval_pow, eval_add, eval_C, eval_X,
-    WeierstrassCurve.toAffine]
+  simp only [nrm, WeierstrassCurve.Affine.negY, eval_sub, eval_mul, eval_pow, eval_add, eval_C, eval_X]
   linear_combination -(q.eval x) ^ 2 * hxy
 
 theorem eq_zero_of_nrm_eq_zero {p q : K[X]} (hN : nrm V p q = 0) : p = 0 ∧ q = 0 := by
@@ -230,7 +234,7 @@ noncomputable def conjPoly (p q : K[X]) : K[X][Y] :=
 theorem evalEval_conjPoly (p q : K[X]) (x y : K) :
     (conjPoly V p q).evalEval x y = p.eval x + q.eval x * V.toAffine.negY x y := by
   simp only [conjPoly, WeierstrassCurve.Affine.negY, evalEval_add, evalEval_mul, evalEval_C, evalEval_neg,
-    evalEval_sub, evalEval_X, eval_add, eval_mul, eval_C, eval_X, WeierstrassCurve.toAffine]
+    evalEval_sub, evalEval_X, eval_add, eval_mul, eval_C, eval_X]
   ring
 
 theorem exists_normalForm (n d : K[X][Y])
@@ -277,7 +281,7 @@ theorem finite_setOf_equation (x : k) : {y : k | (W.baseChange k).toAffine.Equat
     (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
   refine (Polynomial.finite_setOf_isRoot hne).subset ?_
   intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
+  simp only [IsRoot.def, map_evalRingHom_eval]
   exact hy
 
 omit [DecidableEq k] in
@@ -292,18 +296,18 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     rfl
   refine hfin.subset ?_
   intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
+  simp only [Good, not_exists, not_and, not_not] at hP
   rcases P with _ | ⟨x, y, h⟩
   · exact Set.mem_insert _ _
   · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+    simp only [Set.mem_iUnion]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 theorem finite_setOf_X_mem {S : Set k} (hS : S.Finite) :
     {P : Pt k W | ∃ (x y : k) (h : (W.baseChange k).toAffine.Nonsingular x y), P = .some x y h ∧ x ∈ S}.Finite := by
   refine (finite_not_good (k := k) W (B := Sᶜᶜ) (by simpa using hS)).subset ?_
   rintro P ⟨x, y, h, rfl, hx⟩
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and]
+  simp only [Good, not_exists, not_and]
   intro x' y' h' he hx'
   obtain ⟨rfl, rfl⟩ := WeierstrassCurve.Affine.Point.some.inj he
   exact hx' (by simpa using hx)
@@ -329,7 +333,7 @@ theorem infinite_oddTors [IsAlgClosed k] [CharZero k] [W.IsElliptic] : {P : Pt k
     fun T => ⟨T.1, ℓ, hℓodd, by
       have := T.2
       rw [Submodule.mem_torsionBy_iff] at this
-      simpa using this⟩
+      exact this⟩
   have hf : Function.Injective f := fun T T' h => Subtype.ext (congrArg Subtype.val h :)
   have hle := Nat.card_le_card_of_injective f hf
   rw [hcard, ← hN] at hle
@@ -369,7 +373,7 @@ theorem exists_map_eq_of_nsmul_eq_zero [IsAlgClosed k] [IsAlgClosed K] [CharZero
     fun T => ⟨WeierstrassCurve.Affine.Point.map ι T.1, by
       have := T.2
       rw [Submodule.mem_torsionBy_iff] at this ⊢
-      simp only [Int.cast_natCast, natCast_zsmul] at this ⊢
+      simp only [natCast_zsmul] at this ⊢
       rw [← map_nsmul, this, map_zero]⟩
   have hf : Function.Injective f := by
     intro T T' h
@@ -381,13 +385,13 @@ theorem exists_map_eq_of_nsmul_eq_zero [IsAlgClosed k] [IsAlgClosed K] [CharZero
     apply Nat.finite_of_card_ne_zero; rw [hcK]; positivity
   have hbij : Function.Bijective f := hf.bijective_of_nat_card_le (by rw [hck, hcK])
   have hmem : Q' ∈ Submodule.torsionBy ℤ (Pt K W) (n : ℕ) := by
-    rw [Submodule.mem_torsionBy_iff]; simpa using hQ'
+    rw [Submodule.mem_torsionBy_iff]; exact hQ'
   obtain ⟨T, hT⟩ := hbij.2 ⟨Q', hmem⟩
   refine ⟨T.1, ?_, ?_⟩
   · exact congrArg Subtype.val hT
   · have := T.2
     rw [Submodule.mem_torsionBy_iff] at this
-    simpa using this
+    exact this
 
 end Transfer
 
@@ -532,7 +536,7 @@ theorem map_some' {W : WeierstrassCurve k} {x y : k} (h : (W.baseChange k).toAff
 theorem algebraMap_negY {W : WeierstrassCurve k} (x y : k) :
     algebraMap k K ((W.baseChange k).toAffine.negY x y) =
       (W.baseChange K).toAffine.negY (algebraMap k K x) (algebraMap k K y) := by
-  simp [WeierstrassCurve.Affine.negY]
+  simp
 
 theorem finite_setOf_eval_algebraMap_eq_zero {N : K[X]} (hN : N ≠ 0) :
     {x : k | N.eval (algebraMap k K x) = 0}.Finite := by
@@ -589,7 +593,7 @@ theorem descent {β : Pt K W₁ →+ Pt K W₂} {nX dX nY dY : K[X][Y]} {B : Set
         (S.eval (algebraMap k K x) + T.eval (algebraMap k K x) * algebraMap k K ((W₁.baseChange k).toAffine.negY x y)) /
             N'.eval (algebraMap k K x) = algebraMap k K ((W₂.baseChange k).toAffine.negY x₂ y₂) := by
     intro x y h hx hodd
-    simp only [hSbad, Set.mem_union, Set.mem_setOf_eq, not_or] at hx
+    simp only [hSbad, Set.mem_union, not_or] at hx
     obtain ⟨⟨hxB, hxN⟩, hxN'⟩ := hx
 
     have hK : V₁.toAffine.Nonsingular (algebraMap k K x) (algebraMap k K y) :=
@@ -659,7 +663,7 @@ theorem descent {β : Pt K W₁ →+ Pt K W₂} {nX dX nY dY : K[X][Y]} {B : Set
   have hSbad_of : ∀ x ∈ XS, algebraMap k K x ∉ B ∧ N.eval (algebraMap k K x) ≠ 0 ∧
       N'.eval (algebraMap k K x) ≠ 0 := by
     rintro x ⟨hxS, -⟩
-    simp only [hSbad, Set.mem_union, Set.mem_setOf_eq, not_or] at hxS
+    simp only [hSbad, Set.mem_union, not_or] at hxS
     exact ⟨hxS.1.1, hxS.1.2, hxS.2⟩
   have hιinj : Function.Injective (algebraMap k K) := (algebraMap k K).injective
 
@@ -696,7 +700,7 @@ theorem descent {β : Pt K W₁ →+ Pt K W₂} {nX dX nY dY : K[X][Y]} {B : Set
     rw [div_eq_iff hN'] at e2 e4
     have hT : T.eval (algebraMap k K x) * (algebraMap k K (fy x) - algebraMap k K (ny x)) =
         (algebraMap k K (fy₂ x) - algebraMap k K (ny₂ x)) * N'.eval (algebraMap k K x) := by
-      simp only [hny, hny₂]
+      simp only [hny₂]
       linear_combination e2 - e4
     simp only [hv₂, map_div₀, map_sub]
     rw [div_mul_eq_mul_div, eq_div_iff (by rw [← map_sub]; exact (map_ne_zero_iff _ hιinj).mpr hy'), hT]

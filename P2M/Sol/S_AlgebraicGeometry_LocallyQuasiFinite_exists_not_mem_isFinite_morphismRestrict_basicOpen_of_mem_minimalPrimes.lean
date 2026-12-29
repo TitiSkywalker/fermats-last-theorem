@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes
 
 set_option autoImplicit false
@@ -180,7 +185,7 @@ theorem main {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRin
     refine TopologicalSpace.Opens.mem_iSup.mpr ⟨j, ⟨⟨_, hyV⟩, ?_⟩⟩
     apply (f ⁻¹ᵁ V).ι.injective
     rw [← Scheme.Hom.comp_apply, morphismRestrict_ι]
-    simpa using hy'
+    exact hy'
   have hUfin : ∀ i, IsFinite ((U i).ι ≫ f ∣_ V) := by
     intro i
     rw [← Scheme.Hom.isoOpensRange_inv_comp (h i), Category.assoc]

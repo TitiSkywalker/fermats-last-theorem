@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import P2M.Util
-import P2M.Sol.S_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import P2M.Util
+public import P2M.Sol.S_IntermediateField_finrank_adjoin_rootsOfUnity_padic_eq_orderOf
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open IntermediateField ExtCitation.LocalLevel

@@ -1,24 +1,25 @@
-import Definitions.Def_CerednikDrinfeld_QMRigidification
-import Definitions.Def_CerednikDrinfeld_QMFineModuli
-import Definitions.Def_CerednikDrinfeld_QMFineModuliT
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneCharts
-import Definitions.Def_CerednikDrinfeld_QMIsogenyPairRep
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_locallyOfFinitePresentation_forall_representsOn_hom_isPullback_of_forall_withFullLevel
-import Definitions.Def_CerednikDrinfeld_RigidifiedPairClassModel
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_representsOn_isogenyPair_of_withFullLevel_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_formallyUnramified_of_forall_representsOn_hom_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_ptR_eq_of_isoVia_of_corr
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_map_ptR_eq_ptR_of_isPullbackVia
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_exists_stratumPoint_of_forall_representsOn_of_isPullback
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_mapCompat_of_ptX_natural
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_exists_ptR_eq
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_exists_isoVia_corr_of_ptR_eq_of_forall_isIdempotentElem
-import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_PR_existsUnique_map_eq_of_span_eq_top
-import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_existsUnique_lift_of_sheaf_of_represents_rigidifiedCurve
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_AlgFunctor_existsUnique_lift_quotient_of_forall_existsUnique_lift_of_ker_sq_eq_bot
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_eq_refl_of_mapPt_eq_of_three_le
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isPullback_levelIff
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMRigidification
+public import Definitions.Def_CerednikDrinfeld_QMFineModuliT
+public import Definitions.Def_CerednikDrinfeld_QMIsogenyPairRep
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_locallyOfFinitePresentation_forall_representsOn_hom_isPullback_of_forall_withFullLevel
+public import Definitions.Def_CerednikDrinfeld_RigidifiedPairClassModel
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_exists_representsOn_isogenyPair_of_withFullLevel_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_formallyUnramified_of_forall_representsOn_hom_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_ptR_eq_of_isoVia_of_corr
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_map_ptR_eq_ptR_of_isPullbackVia
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_exists_stratumPoint_of_forall_representsOn_of_isPullback
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_mapCompat_of_ptX_natural
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_exists_ptR_eq
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_exists_isoVia_corr_of_ptR_eq_of_forall_isIdempotentElem
+public import Theorems.Thm_CerednikDrinfeld_QM_RigidifiedPairClass_PR_existsUnique_map_eq_of_span_eq_top
+public import Theorems.Thm_CerednikDrinfeld_QM_IsFineModuli_existsUnique_lift_of_sheaf_of_represents_rigidifiedCurve
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_AlgFunctor_existsUnique_lift_quotient_of_forall_existsUnique_lift_of_ker_sq_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_algFunctor_represents_rigidifiedCurve_strata_unramified
 attribute [-instance] AlgebraicGeometry.Scheme.Hom.opensMapFinal AlgebraicGeometry.RelPicard.RigidifiedLineBundle.setoid AlgebraicGeometry.RelPicard.RigidifiedLineBundle.instInhabited AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial PresheafOfModules.instMonoidalClosed PresheafOfModules.InternalHom.instModuleCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies PresheafOfModules.InternalHom.instModuleCarrierObjOppositeRingCatCompCommRingCatForget₂RingHomCarrierCarrierAbPresheaf PresheafOfModules.InternalHom.instSMulCarrierObjOppositeCommRingCatSubtypePiFamilyMemAddSubgroupNaturalFamilies AlgebraicGeometry.Scheme.PresheafOfModules.symmetricCategory SheafOfModules.instFaithfulRingSheafPModToPMod SheafOfModules.symmetricCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.PresheafOfModules.monoidalClosed SheafOfModules.instFullRingSheafPModToPMod SheafOfModules.monoidalCategory AlgebraicGeometry.Scheme.Modules.symmetricCategory SheafOfModules.monoidalClosed SheafOfModules.instIsLocalizationPModRingSheafSheafifyFunctorPresheafW SheafOfModules.sheafifyFunctor_monoidal AlgebraicGeometry.Scheme.Modules.monoidalClosed AlgebraicGeometry.instMonoidalPresheafOfModulesModulesSheafify AlgebraicGeometry.Scheme.Modules.monoidalCategory PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_δ_gS PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb
 attribute [-instance] PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback AlgebraicGeometry.OModulePresheaf.isScalarTower AlgebraicGeometry.Scheme.OrderedAffineCover.instLinearOrder AlgebraicGeometry.OModulePresheaf.module AlgebraicGeometry.Scheme.OrderedAffineCover.instFintype AlgebraicGeometry.Scheme.OrderedAffineCover.instFintypeIdx AlgebraicGeometry.OModulePresheaf.addCommGroup AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableEqIdx AlgebraicGeometry.OModulePresheaf.moduleSections TwoChartCech.Sections.M0_moduleA TwoChartCech.Sections.M1_module TwoChartCech.Cover.A01_algebra TwoChartCech.Cover.A0_algebra TwoChartCech.Cover.A1_commRing TwoChartCech.Cover.A1_algebra TwoChartCech.Sections.M01_module TwoChartCech.Sections.M0_addCommGroup TwoChartCech.Sections.M0_tower TwoChartCech.Sections.M01_addCommGroup TwoChartCech.Cover.A0_commRing TwoChartCech.Sections.M1_tower TwoChartCech.Sections.M01_moduleA TwoChartCech.Sections.M0_module TwoChartCech.Sections.M1_moduleA TwoChartCech.Sections.M1_addCommGroup TwoChartCech.Cover.A01_commRing TwoChartCech.Sections.M01_tower CoherentBaseChange.TwoTermComplex.C0_module CoherentBaseChange.TwoTermComplex.C0_addCommGroup CoherentBaseChange.TwoTermComplex.C1_module CoherentBaseChange.TwoTermComplex.C1_addCommGroup CoherentBaseChange.TwoTermComplex.C0_free CoherentBaseChange.TwoTermComplex.C1_finite
@@ -424,7 +425,7 @@ theorem slot_s0
     Spec.map_injective h2
   have h4 : φb.hom (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 C π}) (algebraMap 𝒪 C π)) = algebraMap C T (algebraMap 𝒪 C π) := by
     have := congrArg (fun f => (CommRingCat.Hom.hom f) (algebraMap 𝒪 C π)) h3
-    simpa using this
+    exact this
   have hz : Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 C π}) (algebraMap 𝒪 C π) = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span rfl)
   rw [← h4, hz, map_zero]
@@ -447,7 +448,7 @@ theorem mk_comp_quotTrivial {T : Type} [CommRing T] {I : Ideal T} (h : I = ⊥) 
     (Ideal.Quotient.mk I).comp ((Ideal.quotEquivOfEq h).trans (RingEquiv.quotientBot T)).toRingHom = RingHom.id _ := by
   apply Ideal.Quotient.ringHom_ext
   ext t
-  simp [Ideal.quotEquivOfEq_mk, RingEquiv.quotientBot_mk]
+  simp [Ideal.quotEquivOfEq_mk]
 
 theorem spec_mk_comp_quotTrivial {T : Type} [CommRing T] {I : Ideal T} (h : I = ⊥) :
     Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫
@@ -459,7 +460,7 @@ theorem spec_quotTrivial_comp_mk {T : Type} [CommRing T] {I : Ideal T} (h : I = 
       Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = 𝟙 _ := by
   rw [← specMap_comp]
   have : ((Ideal.quotEquivOfEq h).trans (RingEquiv.quotientBot T)).toRingHom.comp (Ideal.Quotient.mk I) = RingHom.id T := by
-    ext t; simp [Ideal.quotEquivOfEq_mk, RingEquiv.quotientBot_mk]
+    ext t; simp [Ideal.quotEquivOfEq_mk]
   rw [this, specMap_id]
 
 end RelRepS14r
@@ -650,15 +651,13 @@ theorem solution
       (∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t u.1.f),
         mapPt e.hom he (u.1.L.mul t P Q) = u.1.L.mul t (mapPt e.hom he P) (mapPt e.hom he Q)) →
       (∀ x : ↥Λ, u.1.act x ≫ e.hom = e.hom ≫ u.1.act x) →
-      mapPt e.hom he u.2.P = u.2.P → e = Iso.refl u.1.A := by
-    exact RelRepInd.S4Block.hrig_of_isUnit hrr hBq Λ hΛ hn (C ⧸ IC) (RelRepInd.S4Block.isUnit_natCast_quotient 𝒪 π n hrn hunr C)
+      mapPt e.hom he u.2.P = u.2.P → e = Iso.refl u.1.A := RelRepInd.S4Block.hrig_of_isUnit hrr hBq Λ hΛ hn (C ⧸ IC) (RelRepInd.S4Block.isUnit_natCast_quotient 𝒪 π n hrn hunr C)
   have hloc_slot : ∀ (d : ℕ), ∀ (S : Type) [CommRing S] [Algebra (C ⧸ IC) S] [Algebra 𝒪 S] [IsScalarTower 𝒪 (C ⧸ IC) S]
       (u : FakeEllipticCurve.WithFullLevel Λ N n S)
       (A : FakeEllipticCurve Λ N S) (gA : A.A ⟶ 𝔄.A) (_ : FakeEllipticCurve.IsPullbackVia (algebraMap (C ⧸ IC) S) 𝔄 A gA),
       ∃ (X : Scheme.{0}) (ξ : X ⟶ Spec (CommRingCat.of S)) (_ : LocallyOfFinitePresentation ξ)
         (pt : FakeEllipticCurve.IsogenyPair.PtFamily r d u.1 A ξ),
-        FakeEllipticCurve.IsogenyPair.RepresentsOn r d u.1 A ξ pt := by
-    exact CerednikDrinfeld.QM.IsFineModuli.exists_representsOn_isogenyPair_of_withFullLevel_of_isPullbackVia hrN hrr 𝒪 π hunr Onr hBq Λ hΛ hΛℤ μΛ hμΛ starΛ hstarΛ h2 coord hcoord A₀ n hn hrn M fM ptF hM C hC ψ 𝔄 g𝔄 ⟨hsq𝔄, 𝔄mul, 𝔄act, 𝔄lev⟩
+        FakeEllipticCurve.IsogenyPair.RepresentsOn r d u.1 A ξ pt := CerednikDrinfeld.QM.IsFineModuli.exists_representsOn_isogenyPair_of_withFullLevel_of_isPullbackVia hrN hrr 𝒪 π hunr Onr hBq Λ hΛ hΛℤ μΛ hμΛ starΛ hstarΛ h2 coord hcoord A₀ n hn hrn M fM ptF hM C hC ψ 𝔄 g𝔄 ⟨hsq𝔄, 𝔄mul, 𝔄act, 𝔄lev⟩
   have GB := fun d : ℕ =>
     CerednikDrinfeld.QM.IsFineModuli.exists_locallyOfFinitePresentation_forall_representsOn_hom_isPullback_of_forall_withFullLevel (Λ := Λ) (N := N)
       r d 𝒪 n M fM ptF hM (C ⧸ IC) 𝔄 hrig_slot (hloc_slot d)
@@ -764,8 +763,7 @@ theorem solution
               (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (_ : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ρ.Ab ρ'.Ab uA) (_ : uA ≫ ρ.gA = ρ'.gA)
               (i₁ j₁ : ℕ),
               ib ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ j₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩) →
-            ptR S ψS hψS u ρ = ptR S ψS hψS u' ρ') := by
-    exact CerednikDrinfeld.QM.RigidifiedPairClass.ptR_eq_of_isoVia_of_corr 𝒪 π Onr Λ hΛℤ A₀ n C ψ (pullback.snd fM sC) Xbar ξ tM xOf hmap hTiso hxOf
+            ptR S ψS hψS u ρ = ptR S ψS hψS u' ρ') := CerednikDrinfeld.QM.RigidifiedPairClass.ptR_eq_of_isoVia_of_corr 𝒪 π Onr Λ hΛℤ A₀ n C ψ (pullback.snd fM sC) Xbar ξ tM xOf hmap hTiso hxOf
   have slot_R2 :
       (∀ (S S' : Type) [CommRing S] [Algebra C S] [Algebra 𝒪 S] [IsScalarTower 𝒪 C S]
           [CommRing S'] [Algebra C S'] [Algebra 𝒪 S'] [IsScalarTower 𝒪 C S'] (φ : S →ₐ[C] S')
@@ -777,8 +775,7 @@ theorem solution
           (g : u'.1.A ⟶ u.1.A) (hg : FakeEllipticCurve.IsPullbackVia (φ : S →+* S') u.1 u'.1 g),
           (u'.2.P).1 ≫ g = Spec.map (CommRingCat.ofHom (φ : S →+* S')) ≫ (u.2.P).1 →
           FakeEllipticCurve.Rigidification.IsPullbackVia (φ.restrictScalars 𝒪) g hg ρ ρ' →
-            PR.map φ (ptR S ψS hψS u ρ) = ptR S' ((φ.restrictScalars 𝒪).comp ψS) hψS' u' ρ') := by
-    exact CerednikDrinfeld.QM.RigidifiedPairClass.map_ptR_eq_ptR_of_isPullbackVia 𝒪 π Onr Λ hΛℤ A₀ n C ψ (pullback.snd fM sC) Xbar ξ tM xOf hmap hTnat hxOf
+            PR.map φ (ptR S ψS hψS u ρ) = ptR S' ((φ.restrictScalars 𝒪).comp ψS) hψS' u' ρ') := CerednikDrinfeld.QM.RigidifiedPairClass.map_ptR_eq_ptR_of_isPullbackVia 𝒪 π Onr Λ hΛℤ A₀ n C ψ (pullback.snd fM sC) Xbar ξ tM xOf hmap hTnat hxOf
   have slot_R3s :
       (∀ (S : Type) [CommRing S] [Algebra C S] [Algebra 𝒪 S] [IsScalarTower 𝒪 C S]
           (ψS : Onr →ₐ[𝒪] S) (hψS : ψS = (IsScalarTower.toAlgHom 𝒪 C S).comp ψ) (z : PR.obj S),
@@ -825,8 +822,7 @@ theorem solution
           Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {algebraMap C T (algebraMap 𝒪 C π)}))) ≫ t.1 =
             (toM _ xb).1 →
           ∃! x : PR.obj T,
-            PR.map (Ideal.Quotient.mkₐ C (Ideal.span {algebraMap C T (algebraMap 𝒪 C π)})) x = xb ∧ toM T x = t) := by
-    exact CerednikDrinfeld.FormalOmega.AlgFunctor.existsUnique_lift_quotient_of_forall_existsUnique_lift_of_ker_sq_eq_bot 𝒪 π M fM C hC PR toM slot_R0 slot_et
+            PR.map (Ideal.Quotient.mkₐ C (Ideal.span {algebraMap C T (algebraMap 𝒪 C π)})) x = xb ∧ toM T x = t) := CerednikDrinfeld.FormalOmega.AlgFunctor.existsUnique_lift_quotient_of_forall_existsUnique_lift_of_ker_sq_eq_bot 𝒪 π M fM C hC PR toM slot_R0 slot_et
   have slot_s0 :
       (∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T]
               (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))),
@@ -875,8 +871,7 @@ theorem solution
               (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1),
               algebraMap C T (algebraMap 𝒪 C π) = 0 →
               ((∃ x, pt d T x = ptR T ψT hψT u ρ) ↔
-                ∃ (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψT u.1), ρ'.d = d ∧ ptR T ψT hψT u ρ' = ptR T ψT hψT u ρ)) := by
-    exact RelRepInd.S4Block.slot_s4_of_slots 𝒪 π Onr Λ hΛℤ A₀ n M fM ptF hM C ψ PR ptR toM Xbar ξ pt ptX slot_x1 slot_x3 slot_R1 slot_R4
+                ∃ (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψT u.1), ρ'.d = d ∧ ptR T ψT hψT u ρ' = ptR T ψT hψT u ρ)) := RelRepInd.S4Block.slot_s4_of_slots 𝒪 π Onr Λ hΛℤ A₀ n M fM ptF hM C ψ PR ptR toM Xbar ξ pt ptX slot_x1 slot_x3 slot_R1 slot_R4
   have slot_lu : ∀ d, LocallyOfFinitePresentation (ξ d) ∧ FormallyUnramified (ξ d) := by
     intro d
     haveI : LocallyOfFinitePresentation (qbar d) := hqlfp d

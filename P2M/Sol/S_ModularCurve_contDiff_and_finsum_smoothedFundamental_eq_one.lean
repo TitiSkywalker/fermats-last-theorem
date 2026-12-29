@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_SmoothedFundamental
-import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_SmoothedFundamental
+public import Definitions.Def_AutomorphicForm_Gamma0FundamentalSet
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_contDiff_and_finsum_smoothedFundamental_eq_one
 
 noncomputable section
@@ -263,7 +269,7 @@ theorem cover_eventuallyEq_sum (T : ℝ) {z₀ : ℂ} (hz₀ : 0 < z₀.im) :
   filter_upwards [Metric.closedBall_mem_nhds z₀ (by positivity : 0 < z₀.im / 2)] with z hz
   apply finsum_eq_sum_of_support_subset
   intro γ hγ
-  simp only [Set.Finite.coe_toFinset, mem_setOf_eq]
+  simp only [Set.Finite.coe_toFinset]
   refine ⟨γ • ⟨z, hN hz⟩, ⟨⟨z, hN hz⟩, hz, rfl⟩, ?_⟩
   show ((γ • (⟨z, hN hz⟩ : ℍ) : ℍ) : ℂ) ∈ box T
   rw [coe_smul]

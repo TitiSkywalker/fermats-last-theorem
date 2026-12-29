@@ -1,21 +1,26 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_SupersingularModuli
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Definitions.Def_DrinfeldCurve_CoordRing
-import Definitions.Def_DrinfeldCurve_LocalChart
-import Definitions.Def_ModularCurve_FullLevelLevelAutAt
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_ModularCurve_JqCoeff
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_TwoChartIntegralModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_SupersingularModuli
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Definitions.Def_DrinfeldCurve_CoordRing
+public import Definitions.Def_DrinfeldCurve_LocalChart
+public import Definitions.Def_ModularCurve_FullLevelLevelAutAt
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_ConstantReduction
+public import Definitions.Def_ModularCurve_JqCoeff
 
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
-import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
-import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
-import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
-import P2M.Util
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_exists_stalk_iso_localization_chartAlgFin
+public import Theorems.Thm_ModularCurve_transcendental_of_coe_eq_coeffEmb_jq
+public import Theorems.Thm_ModularCurve_finiteDimensional_adjoin_of_coe_eq_coeffEmb_jq_of_eq_laurentBaseChange
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_finiteType_chartAlgFin_and_chartAlgInf
+public import Theorems.Thm_AlgebraicCurve_TwoChartIntegralModel_isNoetherianRing_stalk_and_essFiniteType_and_isDomain_and_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_AuxLevelOne_comap_eq_and_dense_and_flat_drinfeldChartWitness_chartAlgFin_of_dvd
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg
 
@@ -176,7 +181,7 @@ theorem solution
     have hle : P ≤ IsLocalRing.maximalIdeal (MvPowerSeries (Fin 2) W₁) := by
       apply Ideal.span_le.mpr
       intro x hx
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      simp only [Set.mem_insert_iff] at hx
       rw [SetLike.mem_coe, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff]
       rcases hx with rfl | rfl | rfl
       · rw [MvPowerSeries.constantCoeff_C]
@@ -199,11 +204,11 @@ theorem solution
         apply Ideal.span_le.mpr
         intro x hx
         simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
-        rcases hx with rfl | rfl <;> simp [RingHom.mem_ker, MvPowerSeries.constantCoeff_X]
+        rcases hx with rfl | rfl <;> simp [MvPowerSeries.constantCoeff_X]
       have h2 := hker h1
       rw [RingHom.mem_ker, map_sub] at h2
       have hF : MvPowerSeries.constantCoeff (DrinfeldCurve.LocalChart.drinfeldForm q W₁) = 0 := by
-        simp [DrinfeldCurve.LocalChart.drinfeldForm, MvPowerSeries.constantCoeff_X]
+        simp [DrinfeldCurve.LocalChart.drinfeldForm]
       rwa [hF, sub_zero] at h2
     rw [hf0, zero_mul, sub_zero]
     intro hu
@@ -221,7 +226,7 @@ theorem solution
     rw [Ideal.map_span]
     congr 1
     ext x
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_image]
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
     constructor
     · rintro (rfl | rfl | rfl)
       · exact ⟨_, Or.inl rfl, rfl⟩
@@ -402,7 +407,7 @@ theorem solution
         algebraMap (↥(chartAlgFin A (↥K) j)) (Localization.AtPrime y'.asIdeal) a := hest_chart a
     have := h1.map est.inv.hom
     rw [← heq] at this
-    simpa [← CommRingCat.comp_apply] using this
+    simpa using this
   have hgermY_mem : ∀ a : ↥(chartAlgFin A (↥K) j), a ∈ y'.asIdeal → germY a ∈ IsLocalRing.maximalIdeal STK := by
     intro a ha
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]

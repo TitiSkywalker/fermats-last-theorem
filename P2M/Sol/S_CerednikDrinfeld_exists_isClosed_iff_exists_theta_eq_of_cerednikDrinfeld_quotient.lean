@@ -1,10 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Definitions.Def_CerednikDrinfeld_BruhatTitsTree
+module
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
 
-import Theorems.Thm_CerednikDrinfeld_nonempty_formalQuotientDatum
-import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_surjective_of_locallyOfFiniteType_of_isAlgClosed
-import P2M.Util
+public import Theorems.Thm_CerednikDrinfeld_nonempty_formalQuotientDatum
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_eq_of_surjective_of_locallyOfFiniteType_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_exists_isClosed_iff_exists_theta_eq_of_cerednikDrinfeld_quotient
 attribute [-instance] CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.invertible₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₀ CerednikDrinfeld.FormalOmega.DrinfeldDatum.module₁ CerednikDrinfeld.FormalOmega.DrinfeldDatum.addCommGroup₀ AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth
 attribute [-simp] CerednikDrinfeld.Mumford.smulHom_apply CerednikDrinfeld.Mumford.smulHom_mapDart CerednikDrinfeld.Mumford.walkCycle_nil LT.LatticeTree.IntegralHom.mk.sizeOf_spec LT.LatticeTree.Vertex.baseChange_mk LT.LatticeTree.vecMap_apply LT.LatticeTree.vecMap_refl LT.LatticeTree.IntegralHom.mk.injEq LocalGL2.swapUnit_val AlgebraicCurve.CurveModel.mk.injEq AlgebraicCurve.CurveModel.mk.sizeOf_spec
@@ -61,7 +65,7 @@ theorem solution
   let g₁M : Matrix (Fin 2) (Fin 2) K₀ := Matrix.diagonal ![algebraMap 𝒪 K₀ π, 1]
   have hdet : g₁M.det ≠ 0 := by
     rw [Matrix.det_diagonal]
-    simp [Fin.prod_univ_two, hπK]
+    simp [hπK]
   let g₁ : Matrix.GeneralLinearGroup (Fin 2) K₀ := Matrix.GeneralLinearGroup.mkOfDetNeZero g₁M hdet
   have hg₁ : (g₁ : Matrix (Fin 2) (Fin 2) K₀) = Matrix.diagonal ![algebraMap 𝒪 K₀ π, 1] := rfl
 
@@ -118,4 +122,4 @@ theorem solution
     obtain ⟨P, hP⟩ := (D.q_fib 0 k hk ψ).1 η hηover
     refine ⟨P, Subtype.ext ?_⟩
     rw [← hu_q 0 k hk (ψ, P), hP, ← hy₀, ← hη]
-    simp only [hηdef, Category.assoc, hw₀fst]
+    simp only [Category.assoc, hw₀fst]

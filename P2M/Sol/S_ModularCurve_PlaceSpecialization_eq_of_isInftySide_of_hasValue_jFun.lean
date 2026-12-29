@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Theorems.Thm_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
-import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
-import Theorems.Thm_ModularCurve_natDegree_kroneckerRemainder_le
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Theorems.Thm_Polynomial_roots_filter_valuation_eq_singleton_of_kroneckerShape
+public import Theorems.Thm_ModularCurve_existsUnique_kroneckerRemainder
+public import Theorems.Thm_ModularCurve_natDegree_kroneckerRemainder_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_eq_of_isInftySide_of_hasValue_jFun
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -32,11 +37,11 @@ theorem mem_span_X_sub_C_of_eval_eq_zero {R σ : Type*} [CommRing R] (a : σ →
     apply MvPolynomial.ringHom_ext
     · intro r; simp
     · intro i
-      simp only [RingHom.comp_apply, RingHom.id_apply, MvPolynomial.eval_X]
+      simp only [RingHom.comp_apply, MvPolynomial.eval_X]
       rw [Ideal.Quotient.eq]
       exact Ideal.subset_span ⟨i, rfl⟩
   have := congrArg (fun f => f p) key
-  simp only [RingHom.comp_apply, RingHom.id_apply, hp, map_zero] at this
+  simp only [RingHom.comp_apply, hp, map_zero] at this
   exact Ideal.Quotient.eq_zero_iff_mem.mp this
 
 open MvPolynomial in
@@ -89,7 +94,7 @@ theorem HasValue.eval₂_int' {g : F} {a : K} (h : v.HasValue g a) (c : Polynomi
   | monomial n z =>
     rw [eval₂_monomial, eval₂_monomial]
     have hz : v.HasValue ((z : ℤ) : F) ((z : ℤ) : K) := by simpa using v.hasValue_algebraMap (z : K)
-    simpa using hz.mul (HasValue.pow' h n)
+    exact hz.mul (HasValue.pow' h n)
 
 theorem HasValue.eval₂_bivariate' {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a')
     (Φ : Polynomial (Polynomial ℤ)) :
@@ -138,7 +143,7 @@ theorem coe_algebraMap_FF (c : ℚbar) :
 theorem jFun_ne_algebraMap (c : ℚbar) : (jFun (q := q) : FF) ≠ algebraMap ℚbar FF c := by
   intro h
   have h1 := congrArg (fun f : FF => (f : LaurentSeries ℚbar).coeff (-1)) h
-  simp only [coe_jFun, coeffEmb_coeff, coeff_jq_neg_one, map_one, coe_algebraMap_FF] at h1
+  simp only [coe_jFun, coeffEmb_coeff, coeff_jq_neg_one, coe_algebraMap_FF] at h1
   rw [HahnSeries.coeff_single_of_ne (by norm_num)] at h1
   exact one_ne_zero h1
 
@@ -208,7 +213,7 @@ theorem psiAt_shape (hKr : KroneckerCongruence q data) (x₀ : ℚbar) (hvx : 1 
   refine ⟨H, ?_, (natDegree_map_le).trans hRdeg, ?_, ?_⟩
   · rw [PsiAt, hR]
     simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sub, Polynomial.map_pow, map_X, map_C,
-      coe_eval₂RingHom, eval₂_X, eval₂_C, eq_intCast, Int.cast_natCast, hH]
+      coe_eval₂RingHom, eval₂_X, eval₂_C, eq_intCast, hH]
     simp
   · intro b _
     rw [hH, coeff_map, coe_eval₂RingHom]
@@ -585,8 +590,7 @@ theorem ord_aeval_proportional (p : MvPolynomial (Fin 4) ℚbar) (hp : MvPolynom
           MvPolynomial.aeval (gen q) (c 0) * kk - MvPolynomial.aeval (gen q) (c 1) * dd -
           MvPolynomial.aeval (gen q) (c 2) * (kk * J⁻¹ * X0⁻¹) + MvPolynomial.aeval (gen q) (c 3) * (dd * Jq⁻¹ * Y0⁻¹) := by
         rw [hp']
-        simp only [map_add, map_mul, map_sub, MvPolynomial.aeval_X, MvPolynomial.aeval_C, gen_two, gen_three,
-          map_inv₀]
+        simp only [map_add, map_mul, map_sub, MvPolynomial.aeval_X, MvPolynomial.aeval_C, gen_two, map_inv₀]
         rfl
       rw [hexp, hexp']
       linear_combination (MvPolynomial.aeval (gen q) (c 0)) * h0 + (MvPolynomial.aeval (gen q) (c 1)) * h1 +
@@ -684,7 +688,7 @@ theorem exists_eq_div (f : FF) :
       (x : LaurentSeries ℚbar) = ((gen q (ι x) : FF) : LaurentSeries ℚbar) := by
     rintro ⟨x, hxm⟩
     rcases hxm with rfl | hxm
-    · simp only [ι, if_pos rfl, gen_zero]; rfl
+    · simp only [ι, gen_zero]; rfl
     · rw [Set.mem_singleton_iff] at hxm
       subst hxm
       have hne := coeffEmb_jq_ne_coeffEmb_qExpand (q := q)
@@ -729,14 +733,14 @@ theorem eq_of_isInftySide_of_hasValue (P : PlaceSpecialization A q 1 data hKr k 
   apply Place.ext
   ext f
   rcases eq_or_ne f 0 with rfl | hf
-  · simp [zero_mem]
+  · simp
   rw [show f ∈ W.toValuationSubring ↔ 0 ≤ W.ord f from ⟨W.ord_nonneg_of_mem, W.mem_of_ord_nonneg hf⟩,
     show f ∈ W'.toValuationSubring ↔ 0 ≤ W'.ord f from ⟨W'.ord_nonneg_of_mem, W'.mem_of_ord_nonneg hf⟩]
   have h := hprop f hf
   constructor
   · intro h0
     have : 0 ≤ e * W'.ord f := by rw [← h]; positivity
-    exact nonneg_of_mul_nonneg_right (by linarith [this]) he0 |> fun h => by nlinarith [this, he0]
+    exact nonneg_of_mul_nonneg_right (by linarith [this]) he0 |> fun h => by linarith [this, he0]
   · intro h0
     have : 0 ≤ e' * W.ord f := by rw [h]; positivity
     nlinarith [this, he0']

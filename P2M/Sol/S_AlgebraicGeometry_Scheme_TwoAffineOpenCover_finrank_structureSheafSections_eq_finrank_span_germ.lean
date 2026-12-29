@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CechSectionsOfDivisor
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_structureSheafSections_eq_finrank_span_germ
 
 set_option autoImplicit false
@@ -126,7 +132,7 @@ theorem solution
     refine (Submodule.Quotient.equiv (LinearMap.range S.cechDiff)
       ((LinearMap.range γ0 ⊔ LinearMap.range γ1).comap (LinearMap.range γ01).subtype) e01 ?_).finrank_eq
     ext ⟨f, hf⟩
-    simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_range, Submodule.mem_sup]
+    simp only [Submodule.mem_map, Submodule.mem_comap, Submodule.subtype_apply, Submodule.mem_sup]
     constructor
     · rintro ⟨m, ⟨s, rfl⟩, hm⟩
       have hm' : γ01 (S.cechDiff s) = f := by rw [← he01]; exact congrArg Subtype.val hm

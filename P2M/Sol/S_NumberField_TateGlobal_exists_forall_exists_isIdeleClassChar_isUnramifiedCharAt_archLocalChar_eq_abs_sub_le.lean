@@ -1,7 +1,12 @@
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import P2M.Util
+module
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_IsDedekindDomain_FiniteUnitIdeles
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_TateGlobal_exists_forall_exists_isIdeleClassChar_isUnramifiedCharAt_archLocalChar_eq_abs_sub_le
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -36,11 +41,11 @@ theorem exists_monoidHom_extend {G : Type*} [CommGroup G] (S : Subgroup G) (f : 
   obtain ⟨h, hh⟩ := (Module.Baer.of_divisible (Additive Circle)).extension_property_addMonoidHom
     (MonoidHom.toAdditive S.subtype) (fun a b hab => by
       have : (a.toMul : G) = (b.toMul : G) := by
-        simpa [MonoidHom.toAdditive] using hab
+        simpa using hab
       exact Additive.toMul.injective (Subtype.ext this)) (MonoidHom.toAdditive f)
   refine ⟨MonoidHom.toAdditive.symm h, fun s => ?_⟩
   have := congrArg (fun φ : Additive S →+ Additive Circle => (φ (Additive.ofMul s)).toMul) hh
-  simpa [MonoidHom.toAdditive] using this
+  simpa using this
 
 theorem exists_monoidHom_extend_trivial {G : Type*} [CommGroup G] (P U : Subgroup G) (f : U →* Circle)
     (hf : ∀ u : U, (u : G) ∈ P → f u = 1) :
@@ -148,7 +153,7 @@ noncomputable def sgnC (w : InfinitePlace F) (x : mixedSpace F) : ℂ :=
 
 theorem sgnC_mul (w : InfinitePlace F) {x y : mixedSpace F} :
     sgnC F w (x * y) = sgnC F w x * sgnC F w y := by
-  simp only [sgnC, map_mul, norm_mul, Complex.ofReal_mul, mul_inv]
+  simp only [sgnC, map_mul, norm_mul, Complex.ofReal_mul]
   ring
 
 theorem sgnC_one (w : InfinitePlace F) : sgnC F w 1 = 1 := by
@@ -401,12 +406,12 @@ theorem archV_mixedEmbedding_of_mem_torsion (τ : InfinitePlace F → ℝ) (b : 
       rw [torsionOrder]; exact pow_card_eq_one'
     have h2 : ζ ^ (torsionOrder F) = 1 := by
       have := congrArg (fun x : torsion F => (x : (𝓞 F)ˣ)) h1
-      simpa using this
+      exact this
     have h3 : (((ζ : 𝓞 F) : F)) ^ (torsionOrder F) = 1 := by
       have h4 : ((ζ ^ torsionOrder F : (𝓞 F)ˣ) : 𝓞 F) = 1 := by rw [h2]; rfl
       rw [Units.val_pow_eq_pow_val] at h4
       have h5 := congrArg (algebraMap (𝓞 F) F) h4
-      simpa using h5
+      exact h5
     rw [← map_pow, h3, map_one]
   have hsgn : ∀ w : InfinitePlace F, sgnC F w (mixedEmbedding F ((ζ : 𝓞 F) : F)) ^ (weightOf F b w) = 1 := by
     intro w

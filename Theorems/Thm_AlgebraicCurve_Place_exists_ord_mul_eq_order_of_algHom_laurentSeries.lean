@@ -1,6 +1,12 @@
-import Definitions.Def_ModularCurve_AtkinLehner
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
+module
+public import Definitions.Def_ModularCurve_AtkinLehner
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_Place_exists_ord_mul_eq_order_of_algHom_laurentSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] HahnSeries.ramScale_apply
 
 open AlgebraicCurve

@@ -1,18 +1,24 @@
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Algebra.Order.Round
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Abel
-import P2M.Util
+module
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Algebra.Order.Round
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Abel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mul_eq_unipotent_mul_diagonal_mul_orthogonal_real
 
 set_option autoImplicit false
@@ -37,9 +43,9 @@ private theorem nsq_nonneg (v : Fin 3 → ℝ) : 0 ≤ nsq v := by
 private theorem sq_le_nsq (v : Fin 3 → ℝ) (i : Fin 3) : v i ^ 2 ≤ nsq v := by
   rw [nsq_eq]
   fin_cases i
-  · show v 0 ^ 2 ≤ _; nlinarith [sq_nonneg (v 1), sq_nonneg (v 2)]
-  · show v 1 ^ 2 ≤ _; nlinarith [sq_nonneg (v 0), sq_nonneg (v 2)]
-  · show v 2 ^ 2 ≤ _; nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
+  · show v 0 ^ 2 ≤ _; linarith [sq_nonneg (v 1), sq_nonneg (v 2)]
+  · show v 1 ^ 2 ≤ _; linarith [sq_nonneg (v 0), sq_nonneg (v 2)]
+  · show v 2 ^ 2 ≤ _; linarith [sq_nonneg (v 0), sq_nonneg (v 1)]
 
 private theorem abs_le_sqrt_nsq (v : Fin 3 → ℝ) (i : Fin 3) : |v i| ≤ Real.sqrt (nsq v) :=
   Real.abs_le_sqrt (sq_le_nsq v i)
@@ -296,7 +302,7 @@ private theorem q1_pos (hN : N.det ≠ 0) : 0 < q1 N := by
   have hrow : N 1 + -c12 N • N 2 = u1 N := by rw [u1, neg_smul, sub_eq_add_neg]
   rw [hrow, h] at hdet
   rw [← hdet]
-  exact Matrix.det_eq_zero_of_row_eq_zero 1 fun j => by simp [Matrix.updateRow_self]
+  exact Matrix.det_eq_zero_of_row_eq_zero 1 fun j => by simp
 
 private theorem row1_dot_u1 (hN : N.det ≠ 0) : N 1 ⬝ᵥ u1 N = q1 N := by
   conv_lhs => rw [row1_eq (N := N)]
@@ -336,7 +342,7 @@ private theorem q0_pos (hN : N.det ≠ 0) : 0 < q0 N := by
   have hN''0 : N'' 0 = u0 N := by
     rw [hN'', Matrix.updateRow_self, hN'0, hN'2, u0, u1]
     funext j
-    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, neg_mul]
+    simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, neg_mul]
     ring
   rw [← hdet', ← hdet'']
   exact Matrix.det_eq_zero_of_row_eq_zero 0 fun j => by rw [hN''0, h]; rfl
@@ -351,10 +357,10 @@ private theorem tD_mul_kO (hN : N.det ≠ 0) : tD N * kO N = uM N := by
 private theorem nU_mul_uM : nU N * uM N = N := by
   have e0 : ∀ j, N 0 j = u0 N j + c01 N * u1 N j + c02 N * N 2 j := fun j => by
     have := congrFun (row0_eq (N := N)) j
-    simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using this
+    simpa [Pi.smul_apply, smul_eq_mul] using this
   have e1 : ∀ j, N 1 j = u1 N j + c12 N * N 2 j := fun j => by
     have := congrFun (row1_eq (N := N)) j
-    simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using this
+    simpa [Pi.smul_apply, smul_eq_mul] using this
   ext i j
   fin_cases i <;> fin_cases j <;> simp [nU, uM, Matrix.mul_apply, Fin.sum_univ_three] <;>
     linarith [e0 0, e0 1, e0 2, e1 0, e1 1, e1 2]
@@ -436,7 +442,7 @@ private theorem abs_c12_le (hN : N.det ≠ 0) (hp : nsq (N 1) ≤ nsq (N 1 + N 2
   rw [nsq_add, e2] at hp
   rw [nsq_sub, e2] at hm
   rw [c12, abs_div, abs_of_pos hq, div_le_iff₀ hq, abs_le]
-  constructor <;> nlinarith [hp, hm]
+  constructor <;> linarith [hp, hm]
 
 private theorem ratio_bounds (hN : N.det ≠ 0) (h32 : nsq (N 2) ≤ nsq (N 1)) (h21 : nsq (N 1) ≤ nsq (N 0))
     (h12 : |c12 N| ≤ 1 / 2) (h01 : |c01 N| ≤ 1 / 2) (h02 : |c02 N| ≤ 1 / 2) :
@@ -623,7 +629,7 @@ private theorem exists_reduced (Mg : GL (Fin 3) ℝ) :
     fin_cases i <;> fin_cases j <;> simp [tD] at hij ⊢
   · show ∀ i : Fin 3, 0 < tD N i i
     intro i
-    fin_cases i <;> simp [tD, Real.sqrt_pos, hq0, hq1, hq2]
+    fin_cases i <;> simp [tD, hq0, hq1, hq2]
   · show 1 / 2 ≤ Real.sqrt (q0 N) / Real.sqrt (q1 N)
     rw [le_div_iff₀ (Real.sqrt_pos.mpr hq1)]
     refine (Real.le_sqrt ?_ hq0.le).mpr ?_

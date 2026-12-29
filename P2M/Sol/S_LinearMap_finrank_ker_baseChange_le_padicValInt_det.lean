@@ -1,11 +1,17 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.Algebra.CharP.Basic
-import Mathlib.RingTheory.TensorProduct.Finite
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LinearMap_finrank_ker_baseChange_le_padicValInt_det
 set_option autoImplicit false
 
@@ -56,7 +62,7 @@ private theorem finrank_ker_subtype_baseChange {L : Type} [AddCommGroup L] {ι :
       (N.subtype.baseChange F) = Matrix.diagonal fun i => (a i : F) := by
     rw [LinearMap.toMatrix_baseChange, hmat, Matrix.diagonal_map (map_zero _)]
     ext i j
-    simp [Matrix.diagonal_apply]
+    simp
   have hrank : Module.finrank F ↥(LinearMap.range (N.subtype.baseChange F)) = Fintype.card {i // (a i : F) ≠ 0} := by
     rw [← Matrix.rank_diagonal, ← hmatF, Matrix.rank_eq_finrank_range_toLin _
       (Algebra.TensorProduct.basis F b') (Algebra.TensorProduct.basis F ab'), Matrix.toLin_toMatrix]

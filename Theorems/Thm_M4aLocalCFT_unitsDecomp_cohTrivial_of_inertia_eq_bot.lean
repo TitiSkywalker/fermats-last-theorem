@@ -1,7 +1,13 @@
-import Definitions.Def_M4aLocalCFT_VocabDefs
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import P2M.Util
-import P2M.Sol.S_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
+module
+public import Definitions.Def_M4aLocalCFT_VocabDefs
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import P2M.Util
+public import P2M.Sol.S_M4aLocalCFT_unitsDecomp_cohTrivial_of_inertia_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 namespace M4aLocalCFT

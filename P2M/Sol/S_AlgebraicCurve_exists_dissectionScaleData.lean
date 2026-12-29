@@ -1,21 +1,21 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_CellDissection
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_CanonicalDivisor
-import Definitions.Def_AlgebraicCurve_RegularDifferentials
-import Definitions.Def_AlgebraicCurve_PlaceEvaluation
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_DivisorPushPull
-import Theorems.Thm_AlgebraicCurve_isCoveringMapOn_evalAt
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_AlgebraicCurve_exists_localCoordinate_evalAt_eq_pow
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mem_of_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_sum_fiber_ord_eq_finrank
-import Theorems.Thm_Homeomorph_exists_sheet_decomposition
-import Theorems.Thm_Complex_exists_trivialization_add_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_CellDissection
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_CanonicalDivisor
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_AlgebraicCurve_DivisorPushPull
+public import Theorems.Thm_AlgebraicCurve_isCoveringMapOn_evalAt
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_AlgebraicCurve_exists_localCoordinate_evalAt_eq_pow
+public import Theorems.Thm_AlgebraicCurve_Place_sum_fiber_ord_eq_finrank
+public import Theorems.Thm_Homeomorph_exists_sheet_decomposition
+public import Theorems.Thm_Complex_exists_trivialization_add_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_dissectionScaleData
 attribute [-instance] AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instDistribMulActionSubtypeProdRingAutMemSubgroupDivisor AlgebraicCurve.Pic0.instModuleZModTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instDistribMulActionTorsion AlgebraicCurve.SemilinearAut.instSMulSubtypeProdRingAutMemSubgroupPic0 AlgebraicCurve.SemilinearAut.instSMulTorsion AlgebraicCurve.SemilinearAut.instMulActionSubtypeProdRingAutMemSubgroupPlace AlgebraicCurve.SemilinearAut.instSMulCommClassZModTorsion AlgebraicCurve.SemilinearAut.instMulSemiringActionSubtypeProdRingAutMemSubgroup instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy
 attribute [-simp] AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.SemilinearAut.toRingAut_inv AlgebraicCurve.SemilinearAut.smul_def AlgebraicCurve.SemilinearAut.smul_single AlgebraicCurve.SemilinearAut.smul_toValuationSubring AlgebraicCurve.SemilinearAut.baseAut_inv AlgebraicCurve.SemilinearAut.baseAut_ofAlgAut AlgebraicCurve.SemilinearAut.toRingAut_ofAlgAut AlgebraicCurve.SemilinearAut.torsionRep_apply AlgebraicCurve.SemilinearAut.toRingAut_one AlgebraicCurve.SemilinearAut.deg_smul AlgebraicCurve.SemilinearAut.degree_smul AlgebraicCurve.SemilinearAut.coe_degZeroSMulHom AlgebraicCurve.SemilinearAut.baseAut_mul AlgebraicCurve.SemilinearAut.coe_smulValuationSubringEquiv_apply AlgebraicCurve.SemilinearAut.baseAut_one AlgebraicCurve.SemilinearAut.ofAlgAut_smul
@@ -48,7 +48,7 @@ theorem exists_lebesgue_collar {R : ℝ} (Branch : Finset ℂ) (s : ℂ → ℝ)
   have hKclosed : IsClosed K := by
     have h1 : K = {t : ℂ | ‖t‖ ≤ R + 1} ∩ ⋂ b ∈ Branch, {t : ℂ | s b ≤ dist t b} := by
       ext t
-      simp [hK_def, Set.mem_iInter]
+      simp [hK_def]
     rw [h1]
     refine IsClosed.inter ?_ (isClosed_biInter fun b _ => ?_)
     · exact isClosed_le continuous_norm continuous_const
@@ -87,8 +87,7 @@ theorem abs_sub_lt_of_floor_div_eq {x y h : ℝ} (hh : 0 < h)
     rw [← abs_of_pos hh, ← abs_div]
     simpa [sub_div] using this
   calc |x - y| = |x - y| / h * h := by field_simp
-  _ < 1 * h := by
-      exact mul_lt_mul_of_pos_right h2 hh
+  _ < 1 * h := mul_lt_mul_of_pos_right h2 hh
   _ = h := one_mul h
 
 theorem exists_offset (C : Finset ℝ) {h : ℝ} (hh : 0 < h) :
@@ -179,7 +178,7 @@ private theorem floor_gap {x y o h : ℝ} (hh : 0 < h) (hgap : 3 * h ≤ x - y) 
     have h4 : (x - o) / h - (y - o) / h = (x - y) / h := by
       field_simp
       ring
-    nlinarith [h3, h4]
+    linarith [h3, h4]
   have : (2 : ℤ) < ⌊(x - o) / h⌋ - ⌊(y - o) / h⌋ := by exact_mod_cast hd
   omega
 
@@ -1125,9 +1124,9 @@ theorem corner_mem {o h : ℝ} (hh : 0 < h) (j k : ℤ) :
     (⟨o + j * h, o + k * h⟩ : ℂ) ∈ gridSquare o h j k := by
   refine ⟨⟨le_rfl, ?_⟩, ⟨le_rfl, ?_⟩⟩
   · show o + j * h ≤ o + (j + 1) * h
-    nlinarith
+    linarith
   · show o + k * h ≤ o + (k + 1) * h
-    nlinarith
+    linarith
 
 theorem dist_mid_le {o h : ℝ} {j k : ℤ} {z : ℂ} (hz : z ∈ gridSquare o h j k) :
     dist z ⟨o + (j + 1 / 2) * h, o + (k + 1 / 2) * h⟩ ≤ h := by
@@ -1152,8 +1151,7 @@ theorem exists_ray_of_notMem {o h : ℝ} {j k : ℤ} {b : ℂ} (hb : b ∉ gridS
     refine ⟨Real.pi, fun z hz t ht hcon => ?_⟩
     have hre : (b + t * Complex.exp ((Real.pi : ℝ) * I)).re = b.re - t := by
       rw [Complex.exp_pi_mul_I]
-      simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-        Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im]
+      simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.neg_re, Complex.one_re, Complex.neg_im, Complex.one_im]
       ring
     rw [hcon] at hre
     obtain ⟨⟨hz1, -⟩, -⟩ := hz
@@ -1174,7 +1172,7 @@ theorem exists_ray_of_notMem {o h : ℝ} {j k : ℤ} {b : ℂ} (hb : b ∉ gridS
       rw [show ((-(Real.pi / 2) : ℝ) : ℂ) * I = -((Real.pi : ℂ) / 2 * I) by push_cast; ring,
         Complex.exp_neg, Complex.exp_pi_div_two_mul_I, Complex.inv_I]
       simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-        Complex.neg_im, Complex.neg_re, Complex.I_re, Complex.I_im]
+        Complex.neg_im, Complex.I_re, Complex.I_im]
       ring
     rw [hcon] at him
     obtain ⟨-, hz1, -⟩ := hz
@@ -1185,8 +1183,7 @@ theorem exists_ray_of_notMem {o h : ℝ} {j k : ℤ} {b : ℂ} (hb : b ∉ gridS
     have him : (b + t * Complex.exp (((Real.pi / 2) : ℝ) * I)).im = b.im + t := by
       rw [show (((Real.pi / 2) : ℝ) : ℂ) * I = (Real.pi : ℂ) / 2 * I by push_cast; ring,
         Complex.exp_pi_div_two_mul_I]
-      simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-        Complex.I_re, Complex.I_im]
+      simp only [Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re, Complex.I_im]
       ring
     rw [hcon] at him
     obtain ⟨-, -, hz2⟩ := hz
@@ -1237,17 +1234,17 @@ theorem exists_window {o h R : ℝ} (hh : 0 < h) (hR : 0 < R) :
     exact_mod_cast h2
   refine ⟨⌊(-R - o) / h⌋ - 1, ⌊(R - o) / h⌋ + 1, by omega, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · push_cast
-    nlinarith
+    linarith
   · push_cast
-    nlinarith
+    linarith
   · push_cast
-    nlinarith
+    linarith
   · push_cast
-    nlinarith
+    linarith
   · push_cast
-    nlinarith
+    linarith
   · push_cast
-    nlinarith
+    linarith
 
 theorem window_contains {o h R : ℝ} {lo hi : ℤ} (h2 : o + lo * h < -R) (h3 : R < o + (hi + 1) * h) :
     ∀ z : ℂ, ‖z‖ ≤ R →
@@ -1277,10 +1274,10 @@ theorem floor_mem_inner {o h R : ℝ} {lo hi : ℤ} (hh : 0 < h) (hlo : o + (lo 
         rw [Int.le_floor]
         push_cast
         rw [le_div_iff₀ hh]
-        nlinarith
+        linarith
       omega
     · rw [Int.floor_lt, div_lt_iff₀ hh]
-      nlinarith
+      linarith
   exact ⟨(k z.re hre.1 hre.2).1, (k z.re hre.1 hre.2).2, (k z.im him.1 him.2).1, (k z.im him.1 him.2).2⟩
 
 theorem mid_norm_le {o h R : ℝ} {lo hi : ℤ} (hh : 0 < h) (hh1 : h ≤ 1)
@@ -1295,8 +1292,8 @@ theorem mid_norm_le {o h R : ℝ} {lo hi : ℤ} (hh : 0 < h) (hh1 : h ≤ 1)
     have hq2' : (q : ℝ) * h ≤ hi * h := mul_le_mul_of_nonneg_right (by exact_mod_cast hq2) hh.le
     rw [abs_le]
     constructor
-    · nlinarith
-    · nlinarith
+    · linarith
+    · linarith
   refine le_trans (Complex.norm_le_abs_re_add_abs_im _) ?_
   have e1 := k p.1 hp1 hp2
   have e2 := k p.2 hp3 hp4
@@ -1369,9 +1366,9 @@ theorem exists_centre (M : Finset ℂ) {o h : ℝ} (hh : 0 < h) (jhi : ℤ)
       · refine ⟨⟨o + (p.1 + 1 / 2) * h, 0⟩, ?_, ?_, ?_⟩
         · refine ⟨⟨?_, ?_⟩, hs.1, hs.2⟩
           · show o + p.1 * h < o + (p.1 + 1 / 2) * h
-            nlinarith
+            linarith
           · show o + (p.1 + 1 / 2) * h < o + (p.1 + 1) * h
-            nlinarith
+            linarith
         · intro m hmM hm1 hm2
           exact (hex ⟨m, hmM, hm1, hm2⟩).elim
         · intro _ _ _
@@ -1379,13 +1376,13 @@ theorem exists_centre (M : Finset ℂ) {o h : ℝ} (hh : 0 < h) (jhi : ℤ)
       · refine ⟨⟨o + (p.1 + 1 / 2) * h, o + (p.2 + 1 / 2) * h⟩, ?_, ?_, ?_⟩
         · refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
           · show o + p.1 * h < o + (p.1 + 1 / 2) * h
-            nlinarith
+            linarith
           · show o + (p.1 + 1 / 2) * h < o + (p.1 + 1) * h
-            nlinarith
+            linarith
           · show o + p.2 * h < o + (p.2 + 1 / 2) * h
-            nlinarith
+            linarith
           · show o + (p.2 + 1 / 2) * h < o + (p.2 + 1) * h
-            nlinarith
+            linarith
         · intro m hmM hm1 hm2
           exact (hex ⟨m, hmM, hm1, hm2⟩).elim
         · intro _ hs1 hs2
@@ -1462,7 +1459,7 @@ theorem floor_gap {x y o h : ℝ} (hh : 0 < h) (hgap : 3 * h ≤ x - y) :
     have h4 : (x - o) / h - (y - o) / h = (x - y) / h := by
       field_simp
       ring
-    nlinarith [h3, h4]
+    linarith [h3, h4]
   have : (2 : ℤ) < ⌊(x - o) / h⌋ - ⌊(y - o) / h⌋ := by exact_mod_cast hd
   omega
 
@@ -1724,7 +1721,7 @@ theorem exists_good_nhd {x : F} {n : ℕ} (hn : 0 < n) (Bad : Finset ℂ)
   haveI : Nonempty {P : Place ℂ F // x ∈ P.toValuationSubring} := ⟨⟨P₁, hP₁x⟩⟩
   obtain ⟨V, hVU, hVopen, htV, hVbad⟩ : ∃ V : Set ℂ, V ⊆ U ∧ IsOpen V ∧ t ∈ V ∧ ∀ b ∈ Bad, b ∉ V :=
     ⟨U ∩ (↑Bad : Set ℂ)ᶜ, Set.inter_subset_left, hU.inter Bad.finite_toSet.isClosed.isOpen_compl,
-      ⟨htU, by simpa using ht⟩, fun b hb hbV => hbV.2 (Finset.mem_coe.mpr hb)⟩
+      ⟨htU, ht⟩, fun b hb hbV => hbV.2 (Finset.mem_coe.mpr hb)⟩
   haveI := hdisc
   haveI : Nonempty
       ((fun P : {P : Place ℂ F // x ∈ P.toValuationSubring} => Place.evalAt P.1 x) ⁻¹' U) :=
@@ -2375,5 +2372,4 @@ theorem solution
         Place.evalAt v x ∉ Bad → Place.evalAt v' x ∉ Bad → Place.evalAt v x ≠ Place.evalAt v' x →
         (⌊((Place.evalAt v x).re - o) / hm⌋, ⌊((Place.evalAt v x).im - o) / hm⌋) ≠
           (⌊((Place.evalAt v' x).re - o) / hm⌋, ⌊((Place.evalAt v' x).im - o) / hm⌋)) ∧
-      (∀ v ∈ insert P₀ (S : Set (Place ℂ F)), x ∈ v.toValuationSubring → ‖Place.evalAt v x‖ < Rw - 1) := by
-  exact ScaleData.exists_dissectionScaleData_of_charts (F := F) (hfg := hfg) (hF := hF) (P₀ := P₀) (S := S)
+      (∀ v ∈ insert P₀ (S : Set (Place ℂ F)), x ∈ v.toValuationSubring → ‖Place.evalAt v x‖ < Rw - 1) := ScaleData.exists_dissectionScaleData_of_charts (F := F) (hfg := hfg) (hF := hF) (P₀ := P₀) (S := S)

@@ -1,11 +1,13 @@
-import Theorems.Thm_LanglandsTunnell_CubicInduction_archDeriv_comp_transposeInv3_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isCentreFinite_comp_transposeInv3_of_isArchSmooth3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchSmoothSpace3
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import P2M.Util
+module
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_archDeriv_comp_transposeInv3_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isCentreFinite_comp_transposeInv3_of_isArchSmooth3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isArchSmooth3_mul_right
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archPackage_comp_transposeInv3_of_isCentreFinite
 
 set_option autoImplicit false
@@ -407,7 +409,7 @@ section Span
 theorem archDeriv_const_smul (i j : Fin 3) (a : ℂ) (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
     archDeriv i j (a • ψ) = a • archDeriv i j ψ := by
   funext g
-  simp only [WhittakerBlock.archDeriv, Pi.smul_apply, smul_eq_mul]
+  simp only [WhittakerBlock.archDeriv, smul_eq_mul]
   exact deriv_const_mul_field (𝕜 := ℝ) a
 
 theorem isArchSmooth3_foldr (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hF : WhittakerBlock.IsArchSmooth3 F)

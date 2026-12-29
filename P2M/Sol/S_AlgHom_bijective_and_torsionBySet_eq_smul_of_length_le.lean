@@ -1,17 +1,13 @@
-import Theorems.Thm_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le
-import Theorems.Thm_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
-import Theorems.Thm_Module_length_quotient_torsionBySet_sup_le
-import Theorems.Thm_Module_length_quotient_torsionBySet_sup_eq_iff
-import Mathlib.RingTheory.Length
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.LinearAlgebra.Quotient.Pi
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.RingTheory.Ideal.Maps
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.RingTheory.Ideal.Quotient.Noetherian
-import P2M.Util
+module
+public import Theorems.Thm_AlgHom_bijective_and_exists_presentation_of_length_cotangent_le
+public import Theorems.Thm_AlgHom_length_quotient_congruenceIdeal_le_length_cotangent
+public import Theorems.Thm_Module_length_quotient_torsionBySet_sup_le
+public import Theorems.Thm_Module_length_quotient_torsionBySet_sup_eq_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgHom_bijective_and_torsionBySet_eq_smul_of_length_le
 
 set_option autoImplicit false

@@ -1,16 +1,19 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingInitialForm
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_normalForm
-import Theorems.Thm_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup
-import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
-import Theorems.Thm_ModularCurve_UVCrossingModel_U_mul_V
-import Theorems.Thm_ModularCurve_UVCrossingModel_isNoetherianRing
-import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_mul_and_sSup_dominantIndices_mul
-import Theorems.Thm_ModularCurve_UVCrossingModel_leadingResidue_nfCoeff_sSup_mul_finprod_residue_unitPart_norm_pow_eq_of_isUnit_coeff
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_prime_V_sub_const_pow_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingInitialForm
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_normalForm
+public import Theorems.Thm_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup
+public import Theorems.Thm_ModularCurve_UVCrossingModel_setOf_horizontal_mem_finite
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_mul_length_eq_mul_finrank_of_ne_bot_of_const_notMem
+public import Theorems.Thm_ModularCurve_UVCrossingModel_sInf_dominantIndices_mul_and_sSup_dominantIndices_mul
+public import Theorems.Thm_ModularCurve_UVCrossingModel_leadingResidue_nfCoeff_sSup_mul_finprod_residue_unitPart_norm_pow_eq_of_isUnit_coeff
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_prime_V_sub_const_pow_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_leadingResidue_nfCoeff_sSup_mul_finprod_residue_unitPart_norm_pow_eq
 
 set_option autoImplicit false
@@ -231,12 +234,12 @@ theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 
     rw [termOrder] at this
     exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
   have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
+    ext i; exact hcoef (i : ℤ)
   have hb' : ab.2 = 0 := by
     ext j
     cases j with
     | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
+    | succ j => exact hcoef (Int.negSucc j)
   have h0 : inU ab.1 + inV ab.2 = 0 := by
     ext d; rw [coeff_inU_add_inV, ha, hb']; simp
   rw [h0, map_zero]
@@ -549,13 +552,13 @@ theorem inU_C (w : W) : inU (PowerSeries.C w) = (MvPowerSeries.C w : MvPowerSeri
   classical
   ext d
   rw [coeff_inU, MvPowerSeries.coeff_C, PowerSeries.coeff_C]
-  by_cases h1 : d 1 = 0 <;> by_cases h0 : d 0 = 0 <;> simp [h0, h1, finTwo_eq_zero_iff]
+  by_cases h1 : d 1 = 0 <;> by_cases h0 : d 0 = 0 <;> simp [h0, finTwo_eq_zero_iff]
 
 theorem inV_C (w : W) : inV (PowerSeries.C w) = (MvPowerSeries.C w : MvPowerSeries (Fin 2) W) := by
   classical
   ext d
   rw [coeff_inV, MvPowerSeries.coeff_C, PowerSeries.coeff_C]
-  by_cases h1 : d 1 = 0 <;> by_cases h0 : d 0 = 0 <;> simp [h0, h1, finTwo_eq_zero_iff]
+  by_cases h1 : d 1 = 0 <;> by_cases h0 : d 0 = 0 <;> simp [h0, finTwo_eq_zero_iff]
 
 theorem X_zero_mul_inU (a : PowerSeries W) :
     (MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * inU a = inU (PowerSeries.X * a) := by
@@ -838,7 +841,7 @@ theorem nfCoeff_nfU (π : W) (ab : PowerSeries W × PowerSeries W) (n : ℤ) :
       show ((i + 1 : ℕ) : ℤ) - 1 = ((i : ℕ) : ℤ) by push_cast; ring, nfCoeff_natCast', one_mul]
     simp [nfU, PowerSeries.coeff_succ_X_mul]
   ·
-    rw [nfCoeff_negSucc', if_neg (by simp [Int.negSucc_eq]; omega), negSucc_sub_one', nfCoeff_negSucc']
+    rw [nfCoeff_negSucc', if_neg (by simp; omega), negSucc_sub_one', nfCoeff_negSucc']
     simp only [nfU]
     rw [mul_assoc, PowerSeries.coeff_C_mul, PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_mk]
 
@@ -918,7 +921,7 @@ theorem termOrder_nfU (t : ℕ) (ht : t ≤ e) (ab : PowerSeries W × PowerSerie
       annulusWeight_nfExponent_natCast']
     push_cast
     ring
-  · rw [if_neg (by simp [Int.negSucc_eq]; omega), addVal_uniformizer_pow' ϖ hϖ, negSucc_sub_one',
+  · rw [if_neg (by simp; omega), addVal_uniformizer_pow' ϖ hϖ, negSucc_sub_one',
       annulusWeight_nfExponent_negSucc', annulusWeight_nfExponent_negSucc', Nat.add_sub_cancel_left]
     push_cast
     ring
@@ -1315,7 +1318,7 @@ theorem horizResProd_V_sub_const_pow (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (
   have hset : {Q : PrimeSpectrum (UVCrossingModel W (ϖ ^ e)) | Q.asIdeal ≠ ⊥ ∧ const (ϖ ^ e) ϖ ∉ Q.asIdeal ∧
       V (ϖ ^ e) - const (ϖ ^ e) (ϖ ^ d) ∈ Q.asIdeal} = {Qd} := by
     ext Q
-    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨-, h2, h3⟩; exact huniq Q h2 h3
     · rintro rfl; exact ⟨hQ0, hQϖ, hVQ⟩

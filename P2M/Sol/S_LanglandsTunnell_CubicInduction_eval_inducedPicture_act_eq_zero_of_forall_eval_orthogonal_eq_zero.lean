@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_eval_inducedPicture_act_eq_zero_of_forall_eval_orthogonal_eq_zero
 
 set_option autoImplicit false
@@ -169,8 +175,7 @@ theorem main
   have D20 := tangential P hP o ho 2 0 (by decide)
   have D21 := tangential P hP o ho 2 1 (by decide)
   simp only [Fin.sum_univ_three] at D10 D20 D21
-  simp only [act, Fin.sum_univ_three, map_add, map_mul, map_sum, map_neg, map_zero, eval_X, eval_C,
-    lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false, h0, mul_zero, zero_add,
+  simp only [act, Fin.sum_univ_three, map_add, map_mul, map_sum, map_neg, map_zero, eval_X, lt01, lt02, lt12, nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false, h0, mul_zero, zero_add,
     zero_mul, add_zero]
   simp only [pt] at D10 D20 D21 ⊢
   linear_combination (((o 1 c : ℝ) : ℂ) * ((o 0 d : ℝ) : ℂ)) * D10 + (((o 2 c : ℝ) : ℂ) * ((o 0 d : ℝ) : ℂ)) * D20 +

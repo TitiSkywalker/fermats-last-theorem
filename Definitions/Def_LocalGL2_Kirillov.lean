@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_Completion_Finite
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ConstantTerm
+public import Definitions.Def_NumberField_Completion_Finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -53,13 +59,13 @@ def dg (a : Fx) : G where
 
 theorem dg_mul (a b : Fx) : dg v (a * b) = dg v a * dg v b := by
   apply Units.ext
-  simp only [Units.val_mul, dg_coe]
+  simp only [Units.val_mul]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem dg_one : dg v 1 = 1 := by
   apply Units.ext
-  simp only [dg_coe, Units.val_one]
+  simp only [Units.val_one]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -90,7 +96,7 @@ theorem exists_ball_subset_of_mem_nhds {s : Set F} (hs : s ∈ nhds (0 : F)) :
   apply hγ
   show Valued.v.restrict y < γ.val
   rw [Valuation.restrict_lt_iff_lt_embedding]
-  simpa using hy
+  exact hy
 
 theorem exists_forall_mem_of_continuous (K₀ : Subgroup G) (hK : IsOpen (K₀ : Set G)) (f : Fx → G)
     (hf : Continuous f) (hf1 : f 1 ∈ K₀) :
@@ -128,7 +134,7 @@ theorem isOpen_unit_ball : IsOpen {x : F | Valued.v x < (1 : WithZero (Multiplic
   have h := Valued.isOpen_ball (R := F) 1
   convert h using 1
   ext x
-  simp [Valuation.restrict_lt_iff_lt_embedding]
+  simp
 
 theorem isCompact_valuation_eq_one : IsCompact {x : F | Valued.v x = 1} := by
   have hclosed : IsClosed {x : F | Valued.v x = 1} := by

@@ -1,7 +1,12 @@
-import Definitions.Def_CuspForm_HeckeGaloisRepDatum
-import Definitions.Def_GaloisRep_LocalConditions
-import P2M.Util
-import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_false_of_isOrdinaryAt_of_forall_decompositionStable_eq_bot_or_top
+module
+public import Definitions.Def_CuspForm_HeckeGaloisRepDatum
+public import Definitions.Def_GaloisRep_LocalConditions
+public import P2M.Sol.S_CuspForm_HeckeGaloisRepDatum_false_of_isOrdinaryAt_of_forall_decompositionStable_eq_bot_or_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FrobeniusDensity.isMaximal_ratPrimeIdeal AlgebraicClosure.Rat.isGalois FrobeniusDensity.liesOver_ratBelow
 attribute [-simp] TaylorWiles.Seed.mk.injEq TaylorWiles.Seed.mk.sizeOf_spec
 

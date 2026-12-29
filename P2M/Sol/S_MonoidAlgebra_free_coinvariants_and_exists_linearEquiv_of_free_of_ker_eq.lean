@@ -1,17 +1,23 @@
-import Mathlib.Algebra.MonoidAlgebra.Basic
-import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
-import Mathlib.RingTheory.Ideal.Operations
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.Dimension.Basic
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Finiteness.Basic
-import P2M.Util
+module
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
+public import Mathlib.RingTheory.Ideal.Operations
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.Dimension.Basic
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.RingTheory.Finiteness.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidAlgebra_free_coinvariants_and_exists_linearEquiv_of_free_of_ker_eq
 
 set_option autoImplicit false
@@ -36,7 +42,7 @@ abbrev augSmul (𝒪 : Type*) [CommRing 𝒪] (Δ : Type*) [CommMonoid Δ] (M : 
   aug 𝒪 Δ • (⊤ : Submodule (MonoidAlgebra 𝒪 Δ) M)
 
 theorem mem_aug_iff (a : MonoidAlgebra 𝒪 Δ) : a ∈ aug 𝒪 Δ ↔ Coalgebra.counit (R := 𝒪) a = 0 := by
-  simp [aug, RingHom.mem_ker]
+  simp [aug]
 
 variable {κ : Type*}
 
@@ -51,7 +57,7 @@ theorem reduce_apply (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) (m : M) (k : κ) :
 theorem reduce_smul (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) (a : MonoidAlgebra 𝒪 Δ) (m : M) :
     reduce b (a • m) = Coalgebra.counit (R := 𝒪) a • reduce b m := by
   ext k
-  simp [reduce_apply, Finsupp.smul_apply, smul_eq_mul, Bialgebra.counit_mul]
+  simp [reduce_apply, Finsupp.smul_apply, smul_eq_mul]
 
 theorem reduce_basis (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) (k : κ) :
     reduce b (b k) = Finsupp.single k 1 := by
@@ -72,7 +78,7 @@ theorem reduce_surjective (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) :
     Function.Surjective (reduce b) := fun f =>
   ⟨unreduce b f, by
     have := congrArg (fun g => g f) (reduce_comp_unreduce b)
-    simpa using this⟩
+    exact this⟩
 
 theorem reduce_eq_zero_of_mem (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) {m : M}
     (hm : m ∈ augSmul 𝒪 Δ M) : reduce b m = 0 := by

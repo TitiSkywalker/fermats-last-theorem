@@ -1,20 +1,19 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Theorems.Thm_AdelicDock_isCompact_localLevelOne
-import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_admissible_gl3CyclicSubspace_dualWhittakerFn3_rightTranslate
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.Instances.Matrix
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Theorems.Thm_AdelicDock_isCompact_localLevelOne
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_isGL3PsiWhittakerFn_dualWhittakerFn3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_admissible_gl3CyclicSubspace_dualWhittakerFn3_rightTranslate
+public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_torusShellAverage_and_dual_eq_zero_of_lt_of_isGL3PsiWhittakerFn
 
 set_option autoImplicit false
@@ -117,7 +116,7 @@ variable {K : Type*} [Field K]
 theorem iotaGL_diagUnitGL2_mul_upper12 (w : Kˣ) (x : K) :
     iotaGL (diagUnitGL2 w) * upperUnipotent3 x 0 0 = upperUnipotent3 ((w : K) * x) 0 0 * iotaGL (diagUnitGL2 w) := by
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -125,7 +124,7 @@ theorem commute_iotaGL_scalarPi_upper12 (π : K) (hπ : π ≠ 0) (x : K) :
     Commute (iotaGL (UnramifiedWhittaker.scalarPi π hπ)) (upperUnipotent3 x 0 0 : GL (Fin 3) K) := by
   unfold Commute SemiconjBy
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, upperUnipotent3_coe, UnramifiedWhittaker.scalarPi,
+  simp only [Units.val_mul, coe_iotaGL, UnramifiedWhittaker.scalarPi,
     Matrix.GeneralLinearGroup.mkOfDetNeZero]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
@@ -134,7 +133,7 @@ theorem commute_iotaGL_diagUnitGL2_upper23 (w : Kˣ) (x : K) :
     Commute (iotaGL (diagUnitGL2 w)) (upperUnipotent3 0 x 0 : GL (Fin 3) K) := by
   unfold Commute SemiconjBy
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, upperUnipotent3_coe]
+  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -142,10 +141,10 @@ theorem iotaGL_scalarPi_mul_upper23 (π : K) (hπ : π ≠ 0) (x : K) :
     iotaGL (UnramifiedWhittaker.scalarPi π hπ) * upperUnipotent3 0 x 0 =
       upperUnipotent3 0 (π * x) 0 * iotaGL (UnramifiedWhittaker.scalarPi π hπ) := by
   apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, upperUnipotent3_coe, UnramifiedWhittaker.scalarPi,
+  simp only [Units.val_mul, coe_iotaGL, UnramifiedWhittaker.scalarPi,
     Matrix.GeneralLinearGroup.mkOfDetNeZero]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem semiconj_pow_aux {G : Type*} [Group G] (s : G) (n : K → G) (π : K)
     (h : ∀ x, s * n x = n (π * x) * s) : ∀ (k : ℕ) (x : K), s ^ k * n x = n (π ^ k * x) * s ^ k := by

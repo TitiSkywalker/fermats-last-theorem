@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Representation_span_range_eq_top_of_span_range_eq_top_of_trace_eq
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem eq_zero_of_forall_trace_mul_eq_zero (a : Module.End k V)
   obtain ⟨f, hf⟩ := Module.Projective.exists_dual_eq_one k hv
   have hy : (LinearMap.smulRight f v) * a = LinearMap.smulRight (f.comp a) v := by
     ext w
-    simp [LinearMap.smulRight_apply]
+    simp
   have := h (LinearMap.smulRight f v)
   rw [hy, LinearMap.trace_smulRight, LinearMap.comp_apply, hf] at this
   exact one_ne_zero this
@@ -48,7 +54,7 @@ theorem mul_mem_jointSpan (ρ₁ : G →* Module.End k V₁) (ρ₂ : G →* Mod
   have hsub : (Set.range fun g => (ρ₁ g, ρ₂ g)) * (Set.range fun g => (ρ₁ g, ρ₂ g)) ⊆
       Set.range fun g => (ρ₁ g, ρ₂ g) := by
     rintro _ ⟨_, ⟨g, rfl⟩, _, ⟨h, rfl⟩, rfl⟩
-    exact ⟨g * h, by simp [Prod.mk_mul_mk]⟩
+    exact ⟨g * h, by simp⟩
   have := Submodule.mul_mem_mul hx hy
   rw [Submodule.span_mul_span] at this
   exact Submodule.span_mono hsub this

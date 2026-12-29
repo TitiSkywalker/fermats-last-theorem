@@ -1,27 +1,33 @@
-import Mathlib
-import Definitions.Def_Dieudonne_DatumAndHonda
-import Definitions.Def_Dieudonne_WittVectorHom
-import Definitions.Def_Dieudonne_WittHomColimit
-import Definitions.Def_Dieudonne_FontaineHodge
-import Definitions.Def_Dieudonne_UnipotentWittCovector
-import Definitions.Def_Dieudonne_FontaineFunctor
-import Definitions.Def_HopfAlgebra_CartierDual
-import Definitions.Def_PDivisibleGroup_Basic
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_PointsV2
-import Definitions.Def_Deformation_SplitCoordinates
-import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
-import Theorems.Thm_Deformation_PLoc_isPadicLimit_wPartialSum_wSeries_of_eventually_mem_span
-import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Dieudonne_DatumAndHonda
+public import Definitions.Def_Dieudonne_WittVectorHom
+public import Definitions.Def_Dieudonne_WittHomColimit
+public import Definitions.Def_Dieudonne_FontaineHodge
+public import Definitions.Def_Dieudonne_UnipotentWittCovector
+public import Definitions.Def_Dieudonne_FontaineFunctor
+public import Definitions.Def_HopfAlgebra_CartierDual
+public import Definitions.Def_PDivisibleGroup_Basic
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_PointsV2
+public import Definitions.Def_Deformation_SplitCoordinates
+public import Theorems.Thm_Deformation_FontaineLift_isPadicLimit_wPartialSum_adicEval
+public import Theorems.Thm_Deformation_PLoc_isPadicLimit_wPartialSum_wSeries_of_eventually_mem_span
+public import Theorems.Thm_IsAdicComplete_of_module_finite_free_span_natCast
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_HondaSystem_map_apply_basis_mem_fontaineHodge_of_cocycle
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 80000
 set_option Elab.async false
+set_option Elab.async true
 
 universe u v w
 
@@ -182,7 +188,7 @@ theorem natCast_mem_nonZeroDivisors {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) (h
   have hrepr : b.repr x = 0 := by
     ext i
     have hi := congrArg (fun y => b.repr y i) hpx
-    simp only [map_smul, map_zero, Finsupp.smul_apply, Finsupp.zero_apply, smul_eq_mul] at hi
+    simp only [map_smul, map_zero, Finsupp.smul_apply, Finsupp.zero_apply] at hi
     exact (mem_nonZeroDivisors_iff_right.1 hp) _ (by rw [mul_comm]; exact hi)
   exact b.repr.map_eq_zero_iff.1 hrepr
 

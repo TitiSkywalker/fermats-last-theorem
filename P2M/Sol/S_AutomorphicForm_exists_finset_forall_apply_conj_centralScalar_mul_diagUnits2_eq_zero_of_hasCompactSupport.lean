@@ -1,8 +1,13 @@
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Mathlib.Topology.Algebra.Support
-import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Mathlib.Topology.Algebra.Support
+public import Theorems.Thm_NumberField_AdeleRing_finite_setOf_algebraMap_mem_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
 
 set_option autoImplicit false
@@ -67,13 +72,13 @@ theorem solution
           Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j := by
       intro i j
       rw [hγd, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-      simp only [hz, hd]
+      simp only [hz]
       fin_cases i <;> fin_cases j <;> simp
 
     have hdetγ : Matrix.GeneralLinearGroup.det γ = z * z * a := by
       apply Units.ext
       rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, hγ, hγ, hγ, hγ]
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+      simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Matrix.head_cons, Units.val_mul]
       ring
     have hdetinv : Matrix.det ((γ⁻¹ : GL (Fin 2) (AdeleRing (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) =
@@ -122,13 +127,13 @@ theorem solution
     have hu0 : (u : K) ≠ 0 := u.ne_zero
     have hk : ((u : K) + 1) ^ 2 = k * (u : K) := by
       have := congrArg (fun t => t * (u : K)) hu
-      simpa [kf, mul_assoc, Units.inv_mul, hu0] using this
+      simpa [kf, Units.inv_mul, hu0] using this
     linear_combination hk
   set SU : Set Kˣ := {u | kf u ∈ {k : K | algebraMap K (AdeleRing (𝓞 K) K) k ∈ C}} with hSU
   have hSUfin : SU.Finite := by
     refine (hfin.biUnion fun k _ => hfib k).subset ?_
     intro u hu
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, exists_prop]
     exact ⟨kf u, hu, rfl⟩
   refine ⟨hSUfin.toFinset, fun u _ huU z x => ?_⟩
   by_contra hne

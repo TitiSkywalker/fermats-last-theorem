@@ -1,6 +1,12 @@
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.LocallyConstant.Basic
-import P2M.Util
+module
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsLocallyConstant_exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport
 
 open Filter Topology Set
@@ -30,7 +36,7 @@ theorem exists_nhds_fourfold {f : G → Y} (hf : IsLocallyConstant f) (g : G) :
   have : (u, v, v', u') ∈ (fun p : G × G × G × G => p.1 * p.2.1 * g * p.2.2.1 * p.2.2.2) ⁻¹'
       {x | f x = f g} :=
     hAB ⟨hu.1.1.1, hAB₂ ⟨hv.1.1.2, hAB₃ ⟨hv'.1.2, hu'.2⟩⟩⟩
-  simpa using this
+  exact this
 
 theorem exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport_impl
     {f : G → Y} (hf : IsLocallyConstant f) (hsupp : HasCompactSupport f) :

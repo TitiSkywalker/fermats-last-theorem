@@ -1,8 +1,13 @@
-import Definitions.Def_FLTPrelim_GaloisRep
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_GaloisRep
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Theorems.Thm_IsAddCyclic_of_card_torsion_le_of_exponent_dvd_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddSubgroup_mem_of_torsion_inZeroComponentAt_of_forall_not_inZeroComponentAt_sub
 
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point ValuationSubring
@@ -66,7 +71,7 @@ private theorem gtp_finite_tor {M : Type*} [AddCommGroup M] (p : ℕ)
         ⋃ y : {w : M // p • w = 0},
           {z : {x : M // p ^ (k + 1) • x = 0} | p ^ k • (z : M) = (y : M)} := by
       ext z
-      simp only [Set.mem_univ, Set.mem_iUnion, Set.mem_setOf_eq, true_iff]
+      simp only [Set.mem_univ, Set.mem_iUnion, true_iff]
       exact ⟨⟨p ^ k • (z : M), by rw [← mul_nsmul, ← pow_succ]; exact z.2⟩, rfl⟩
     have hU : (Set.univ : Set {x : M // p ^ (k + 1) • x = 0}).Finite := by
       rw [huniv]; exact Set.finite_iUnion hfib
@@ -109,7 +114,7 @@ private theorem gtp_socle_le {M : Type*} [AddCommGroup M] {p : ℕ} (hp : p.Prim
       right_inv := fun _ => rfl }
   rw [Nat.card_congr e2, hjcard]
   interval_cases j
-  · simpa using hp.one_lt.le
+  · exact hp.one_lt.le
   · simp
 
 private theorem gtp_main {M : Type*} [AddCommGroup M] {p : ℕ} (hp : p.Prime) (m : ℕ)

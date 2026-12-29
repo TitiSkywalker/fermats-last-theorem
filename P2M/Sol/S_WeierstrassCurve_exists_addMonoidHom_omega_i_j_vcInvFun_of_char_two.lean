@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_addMonoidHom_omega_i_j_vcInvFun_of_char_two
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -155,7 +161,7 @@ private theorem heq_pos {u : Kˣ} {s t : K} {m : (E K).toAffine.Point →+ (E K)
   rw [hm T]
   rcases T with _ | ⟨x, y, h⟩
   · rfl
-  · simp [xy, vcXInv, vcYInv]
+  · simp [vcXInv, vcYInv]
 
 private theorem normalForm_id : NormalForm (1 : Kˣ) (0 : K) 0 (AddMonoidHom.id _) := by
   intro P
@@ -173,7 +179,7 @@ end NormalForms
 section CharTwoCurve
 variable [CharP K 2]
 
-private theorem two_eq_zero : (2 : K) = 0 := by simpa using CharP.cast_eq_zero K 2
+private theorem two_eq_zero : (2 : K) = 0 := CharP.cast_eq_zero K 2
 
 private theorem stab_iff (γ : VariableChange K) :
     γ • E K = E K ↔

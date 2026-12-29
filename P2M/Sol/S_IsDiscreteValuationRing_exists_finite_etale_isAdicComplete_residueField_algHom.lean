@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+public import Theorems.Thm_HenselianLocalRing_of_isAdicComplete_maximalIdeal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_exists_finite_etale_isAdicComplete_residueField_algHom
 
 set_option autoImplicit false

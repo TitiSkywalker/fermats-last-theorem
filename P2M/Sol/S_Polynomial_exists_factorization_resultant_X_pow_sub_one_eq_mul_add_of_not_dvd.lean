@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_exists_factorization_resultant_X_pow_sub_one_eq_mul_add_of_not_dvd
 
 set_option autoImplicit false
@@ -111,8 +117,7 @@ theorem det_aeval_eq (M : Matrix (Fin r) (Fin r) ℤ) (G : ℤ[X]) (hG : G.Monic
   rw [← resultant_map_map G M.charpoly G.natDegree M.charpoly.natDegree ι]
   rw [(Matrix.charpoly_monic M).natDegree_map]
 
-theorem monic_X_pow_sub_one {n : ℕ} (hn : 0 < n) : (X ^ n - 1 : ℤ[X]).Monic := by
-  simpa using Polynomial.monic_X_pow_sub_C (1 : ℤ) hn.ne'
+theorem monic_X_pow_sub_one {n : ℕ} (hn : 0 < n) : (X ^ n - 1 : ℤ[X]).Monic := Polynomial.monic_X_pow_sub_C (1 : ℤ) hn.ne'
 
 theorem det_B_pow_sub_one {n : ℕ} (hn : 0 < n) :
     ((B P hP) ^ n - 1).det =
@@ -268,7 +273,7 @@ theorem exists_pow_congOne (M : Matrix (Fin d) (Fin d) ℤ) (hM : ¬ (ℓ : ℤ)
     intro i j
     have hij : (((M ^ orderOf u - 1) i j : ℤ) : ZMod (ℓ ^ 2)) = 0 := by
       have := congrFun (congrFun hmap i) j
-      simpa [hf] using this
+      simpa using this
     have := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (ℓ ^ 2)).mp hij
     exact_mod_cast this
   refine ⟨Matrix.of fun i j => (M ^ orderOf u - 1) i j / (ℓ : ℤ) ^ 2, ?_⟩

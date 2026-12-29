@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_AlgebraicCurve_CurveModelConstruction
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_AlgebraicCurve_CurveModelConstruction
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_exists_genericFibreIso_rat_chartPin
 set_option autoImplicit false
 
@@ -126,13 +132,12 @@ private abbrev uMid : XOverlap ℚ (jFull N) ⟶ ModularCurve.IgusaScheme.XMid N
 
 private theorem f₀_uFin :
     f₀ ℚ (jFull N) ≫ uFin N ℓ = uMid N ℓ ≫ ModularCurve.IgusaScheme.fFin N ℓ := by
-  simp only [f₀, uFin, uMid, ModularCurve.IgusaScheme.fFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [f₀, uFin, uMid, ModularCurve.IgusaScheme.fFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (square_fin N ℓ)
 
 private theorem fInf_uInf :
     CurveModel.fInf ℚ (jFull N) ≫ uInf N ℓ = uMid N ℓ ≫ ModularCurve.IgusaScheme.fInf N ℓ := by
-  simp only [CurveModel.fInf, uInf, uMid, ModularCurve.IgusaScheme.fInf, ← Spec.map_comp,
-    ← CommRingCat.ofHom_comp]
+  simp only [CurveModel.fInf, uInf, uMid, ModularCurve.IgusaScheme.fInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (square_inf N ℓ)
 
 private theorem glue_compat :
@@ -162,7 +167,7 @@ private theorem uFin_base :
     uFin N ℓ ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ↥(chartAlgFin N ℓ))) =
       Spec.map (CommRingCat.ofHom (algebraMap ℚ
         ↥(chartRing ℚ ({jFull N} : Set ↥(modularFunctionFieldFull N))))) ≫ baseMap ℓ := by
-  simp only [uFin, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uFin, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρ_comp_algebraMap N ℓ _)
 
 omit [Fact ℓ.Prime] in
@@ -170,7 +175,7 @@ private theorem uInf_base :
     uInf N ℓ ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ↥(chartAlgInf N ℓ))) =
       Spec.map (CommRingCat.ofHom (algebraMap ℚ
         ↥(chartRing ℚ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N))))) ≫ baseMap ℓ := by
-  simp only [uInf, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [uInf, ← Spec.map_comp]
   exact congrArg (fun h => Spec.map (CommRingCat.ofHom h)) (ρ_comp_algebraMap N ℓ _)
 
 private theorem u_igusaTo : u N ℓ ≫ igusaTo N ℓ = gluedToBase ℚ (jFull N) ≫ baseMap ℓ := by
@@ -501,7 +506,7 @@ set_option synthInstance.maxHeartbeats 1600000 in
 private theorem isIso_φFin (hfin : Function.Bijective (θFin N ℓ)) : IsIso (φFin N ℓ) := by
   haveI : IsIso (CommRingCat.ofHom (R := ↥(chartAlg N ℓ ({jFull N} : Set ↥(modularFunctionFieldFull N))) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] ℚ)
       (S := ↥(chartRing ℚ ({jFull N} : Set ↥(modularFunctionFieldFull N)))) (θFin N ℓ)) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (by simpa using hfin)
+    (ConcreteCategory.isIso_iff_bijective _).mpr (hfin)
   haveI : IsIso (Spec.map (CommRingCat.ofHom (R := ↥(chartAlg N ℓ ({jFull N} : Set ↥(modularFunctionFieldFull N))) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] ℚ)
       (S := ↥(chartRing ℚ ({jFull N} : Set ↥(modularFunctionFieldFull N)))) (θFin N ℓ))) := inferInstance
   haveI : IsIso (φFin N ℓ ≫
@@ -517,7 +522,7 @@ set_option synthInstance.maxHeartbeats 1600000 in
 private theorem isIso_φInf (hinf : Function.Bijective (θInf N ℓ)) : IsIso (φInf N ℓ) := by
   haveI : IsIso (CommRingCat.ofHom (R := ↥(chartAlg N ℓ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N))) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] ℚ)
       (S := ↥(chartRing ℚ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N)))) (θInf N ℓ)) :=
-    (ConcreteCategory.isIso_iff_bijective _).mpr (by simpa using hinf)
+    (ConcreteCategory.isIso_iff_bijective _).mpr (hinf)
   haveI : IsIso (Spec.map (CommRingCat.ofHom (R := ↥(chartAlg N ℓ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N))) ⊗[↥(GaloisRep.ratLocalizedAt ℓ)] ℚ)
       (S := ↥(chartRing ℚ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N)))) (θInf N ℓ))) := inferInstance
   haveI : IsIso (φInf N ℓ ≫

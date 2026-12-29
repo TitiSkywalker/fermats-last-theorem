@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultIdentities
-import Definitions.Def_TateCurve_KeystoneVocab
-import Theorems.Thm_TateCurve_ks17_C2_exports
-import Theorems.Thm_TateCurve_ks17_C3_exports
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultIdentities
+public import Definitions.Def_TateCurve_KeystoneVocab
+public import Theorems.Thm_TateCurve_ks17_C2_exports
+public import Theorems.Thm_TateCurve_ks17_C3_exports
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_ks17_D3_exports
 
 open scoped NNReal

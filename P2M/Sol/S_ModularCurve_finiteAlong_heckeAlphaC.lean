@@ -1,13 +1,17 @@
-import Definitions.Def_ModularCurve_CharLDegeneracyHecke
-import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
-import Theorems.Thm_ModularCurve_isIntegral_jqNModC_of_mul
-import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
-import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
-import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardNormFormula_of_isSeparable
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_ModularPolynomialData_eval_jqNModC_of_mul_eq_zero
-import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_modularPolynomialData
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_CharLDegeneracyHecke
+public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_all
+public import Theorems.Thm_ModularCurve_isIntegral_jqNModC_of_mul
+public import Theorems.Thm_ModularCurve_exists_modularPolynomialData_evalSymm
+public import Theorems.Thm_AlgebraicCurve_fundamentalIdentityAlong
+public import Theorems.Thm_AlgebraicCurve_Divisor_pushforwardNormFormula_of_isSeparable
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_isSeparable_jqNModC_of_modularPolynomialData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finiteAlong_heckeAlphaC
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 
@@ -303,7 +307,7 @@ private theorem isSeparable_jqModC_of_separable_phi_map (data : ModularPolynomia
       = (Polynomial.aeval (R := ℤ) (jqNModC k q)).toRingHom := by
     refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
     simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-      Polynomial.aeval_X, IntermediateField.algebraMap_apply]
+      Polynomial.aeval_X]
     rfl
 
   have hsepLS : (data.Φ.map (Polynomial.aeval (R := ℤ) (jqNModC k q)).toRingHom).Separable := by

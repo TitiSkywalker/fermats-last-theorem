@@ -1,20 +1,24 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_iso_tensorUnit_of_map_eq_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Definitions.Def_FLTPrelim_Ramification
+public import Definitions.Def_AlgebraicGeometry_ModulesSectionsTensor
+public import Definitions.Def_AlgebraicGeometry_ModulesPullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_pullbackLocalSection
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsFrameOn_nonempty_iso_tensorUnit_of_map_eq_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_nonempty_pullback_comp_iso_unit_of_isFrameOn_of_map_eq_smul_twoChartModel_x1_mul
 attribute [-instance] SheafOfModules.isIso_ihomModelToIhom
 attribute [-simp] PresheafOfModules.InternalHom.IsSheafAux.appAt_toPresheafHom SheafOfModules.ihomSectionsEquivFamily_unit AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_apply SheafOfModules.ihomEval_unit_app AlgebraicGeometry.Scheme.Modules.ihomEval_zero_right AlgebraicGeometry.Scheme.Modules.ihomEval_zero_left AlgebraicGeometry.Scheme.Modules.homOfFamily_app_apply SheafOfModules.unit_ihomSectionsEquivFamily AlgebraicGeometry.Scheme.Modules.familyOfHom_app AlgebraicGeometry.Scheme.Modules.restrictUnitIso_hom_app_apply AlgebraicGeometry.Scheme.Modules.restrictUnitIso_inv_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomOfFamily_app_apply AlgebraicGeometry.Scheme.Modules.restrictHomEquivFamily_symm_apply
@@ -281,12 +285,12 @@ theorem comp_main {Pl k : Type} [CommRing Pl] [IsLocalRing Pl] [Field k]
         · exact hya
         · exfalso
           apply hDb _ hyb
-          have hV : CrossingQuotient.V tt ∈ (f.base y).asIdeal := by simpa using hor y ⟨z, hyz.symm⟩
+          have hV : CrossingQuotient.V tt ∈ (f.base y).asIdeal := hor y ⟨z, hyz.symm⟩
           have hy'mem := hmax z y hyz y' hy'
           exact Ideal.sub_mem _ hy'mem hV
       rw [hG]
       refine (hGa _ ((gi.preimage_mono hle).trans hsub)).trans ?_
-      simp only [κi, Fin.zero_eta, Fin.isValue, ↓reduceIte, map_one]
+      simp only [κi, Fin.zero_eta, ↓reduceIte, map_one]
     ·
       have hsub : gi ⁻¹ᵁ (U.ι ''ᵁ (f ⁻¹ᵁ O)) ≤ gi ⁻¹ᵁ (U.ι ''ᵁ (f ⁻¹ᵁ Mdl.basicOpen b)) := by
         rintro z ⟨y, hyO, hyz⟩
@@ -294,13 +298,13 @@ theorem comp_main {Pl k : Type} [CommRing Pl] [IsLocalRing Pl] [Field k]
         rcases hyO.1 with hya | hyb
         · exfalso
           apply hDa _ hya
-          have hU : CrossingQuotient.U tt ∈ (f.base y).asIdeal := by simpa using hor y ⟨z, hyz.symm⟩
+          have hU : CrossingQuotient.U tt ∈ (f.base y).asIdeal := hor y ⟨z, hyz.symm⟩
           have hx'mem := hmax z y hyz x' hx'
           exact Ideal.sub_mem _ hU hx'mem
         · exact hyb
       rw [hG]
       refine (hGb _ ((gi.preimage_mono hle).trans hsub)).trans ?_
-      simp only [κi, Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, RingHom.coe_comp, Function.comp_apply]
+      simp only [κi, Fin.mk_one, one_ne_zero, ↓reduceIte, RingHom.coe_comp, Function.comp_apply]
 
   let sU := Scheme.Modules.pullbackLocalSection gi aL
   let sV := Scheme.Modules.pullbackLocalSection gi bL
@@ -411,6 +415,6 @@ theorem solution
     rw [Category.assoc, hbc₂, ← Category.assoc, i₂.2]
   refine ⟨?_, ?_⟩
   · exact comp_main πk hπk (pullback.snd (ModularCurve.TwoChart.modelTo A (↥K) j) (Spec.map (CommRingCat.ofHom ρ))) (i₁.1 ≫ bc) c₁ hg₁ 0 ((ρ ϖ) ^ e)
-      U f hf (fun y hy => by simpa using hor₃ y hy) x' y' hx' hy' w gM hga hgb W₂ W₃ hcov hW₂U hle Lm aL bL haL hbL htr
+      U f hf (fun y hy => hor₃ y hy) x' y' hx' hy' w gM hga hgb W₂ W₃ hcov hW₂U hle Lm aL bL haL hbL htr
   · exact comp_main πk hπk (pullback.snd (ModularCurve.TwoChart.modelTo A (↥K) j) (Spec.map (CommRingCat.ofHom ρ))) (i₂.1 ≫ bc) c₂ hg₂ 1 ((ρ ϖ) ^ e)
-      U f hf (fun y hy => by simpa using hor₄ y hy) x' y' hx' hy' w gM hga hgb W₂ W₃ hcov hW₂U hle Lm aL bL haL hbL htr
+      U f hf (fun y hy => hor₄ y hy) x' y' hx' hy' w gM hga hgb W₂ W₃ hcov hW₂U hle Lm aL bL haL hbL htr

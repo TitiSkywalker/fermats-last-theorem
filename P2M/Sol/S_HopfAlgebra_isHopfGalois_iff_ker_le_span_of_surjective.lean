@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_isHopfGalois_iff_ker_le_span_of_surjective
 
 set_option autoImplicit false
@@ -343,7 +349,7 @@ theorem isHopfGalois_of_ker_le_span_augSet [Module.Flat R A] (hπ : Function.Sur
       induction y with
       | zero => simp
       | add x y hx hy => simp only [map_add, hx, hy]
-      | tmul x y => simp [Algebra.TensorProduct.map_tmul]; rfl
+      | tmul x y => simp; rfl
     rw [this, ← canMap_eq, hz]
 
   have hex := lTensor_exact A (LinearMap.exact_subtype_ker_map (π : A →ₐc[R] B).toLinearMap) hπ

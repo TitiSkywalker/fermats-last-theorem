@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_ValuationSubring_isDiscreteValuationRing_comap_fixedPoints_and_exists_uniformizer_and_residue_descent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_maximalIdeal_comap_fixedPoints_eq_span_and_mem_iff_exists_invariant_of_isLocalization
 
 set_option autoImplicit false

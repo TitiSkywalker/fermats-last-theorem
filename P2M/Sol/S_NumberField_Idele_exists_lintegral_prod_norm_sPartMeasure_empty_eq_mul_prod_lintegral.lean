@@ -1,5 +1,11 @@
-import Definitions.Def_NumberField_IdeleProductMeasure
-import P2M.Util
+module
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_Idele_exists_lintegral_prod_norm_sPartMeasure_empty_eq_mul_prod_lintegral
 
 set_option autoImplicit false
@@ -19,7 +25,7 @@ theorem lmarginal_prod_eq_prod {ι : Type*} [DecidableEq ι] {X : ι → Type*} 
     (s : Finset ι) (x : ∀ i, X i) :
     (∫⋯∫⁻_s, (fun y => ∏ i ∈ s, f i (y i)) ∂μ) x = ∏ i ∈ s, ∫⁻ y, f i y ∂μ i := by
   induction s using Finset.induction_on generalizing x with
-  | empty => simp [lmarginal_empty]
+  | empty => simp
   | @insert i s hi ih =>
     have hmeas : ∀ t : Finset ι, Measurable fun y : ∀ j, X j => ∏ j ∈ t, f j (y j) := fun t =>
       Finset.measurable_prod _ fun j _ => (hf j).comp (measurable_pi_apply j)
@@ -229,7 +235,7 @@ theorem isCompact_idBox (r R : ℝ) : IsCompact (idBox F r R) := by
     Units.isClosedEmbedding_embedProduct.isCompact_preimage (hC.prod (hC.image MulOpposite.continuous_op))
   have heq : idBox F r R = (Units.embedProduct (AdeleRing (𝓞 F) F)) ⁻¹' (C ×ˢ (MulOpposite.op '' C)) := by
     ext a
-    simp only [idBox, hCdef, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
+    simp only [hCdef, Set.mem_setOf_eq, Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod,
       Set.mem_image]
     constructor
     · rintro ⟨h1, h2, h3, h4⟩

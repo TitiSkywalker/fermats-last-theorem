@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
-import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_ProjModel_GroupLawVocabulary
+public import Definitions.Def_WeierstrassCurve_DrinfeldLevelFunctor
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_isOriginChartSection_kwZeroSect_kwYChartEval
 
 set_option autoImplicit false
@@ -26,12 +32,12 @@ theorem solution
     rw [RingHom.comp_apply]
     have hv : (algebraMap (Away (projModelGradingCR W) (coord W 1))
         (Localization.Away (coord W 1)))
-        (Away.mk (projModelGradingCR W) (coord_mem W 1) 1 (coord W i) (by simpa using coord_mem W i)) =
+        (Away.mk (projModelGradingCR W) (coord_mem W 1) 1 (coord W i) (coord_mem W i)) =
         IsLocalization.mk' (Localization.Away (coord W 1)) (coord W i)
           (⟨coord W 1 ^ 1, 1, rfl⟩ : Submonoid.powers (coord W 1)) := by
       rw [HomogeneousLocalization.algebraMap_apply, Away.val_mk, Localization.mk_eq_mk']
     rw [hv, IsLocalization.Away.lift, IsLocalization.lift_mk']
-    simp only [pow_one, map_one]
+    simp only [pow_one]
     rw [Units.mul_inv_eq_iff_eq_mul]
     change kwYEvalRingHom T W.toAffine (Ideal.Quotient.mk _ (MvPolynomial.X i)) =
       _ * kwYEvalRingHom T W.toAffine (Ideal.Quotient.mk _ (MvPolynomial.X 1))

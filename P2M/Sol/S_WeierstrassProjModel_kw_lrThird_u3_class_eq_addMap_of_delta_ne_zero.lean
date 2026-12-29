@@ -1,10 +1,17 @@
-import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-import P2M.Util
+module
+public import Definitions.Def_WeierstrassCurve_ProjModel_ThirdLawCharts
+public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassProjModel_kw_lrThird_u3_class_eq_addMap_of_delta_ne_zero
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 set_option maxHeartbeats 12800000
@@ -542,7 +549,7 @@ theorem kw_lrNineCov_aeval_dblX {P : Fin 3 → F} (hP : (W_F).Equation P) :
     aeval P (kw_lrSym_dblX W) = (W_F).dblX P := by
   have heq := (Projective.equation_iff P).mp hP
   simp only [kw_lrNineCov_WF_a₁, kw_lrNineCov_WF_a₂, kw_lrNineCov_WF_a₃,
-    kw_lrNineCov_WF_a₄, kw_lrNineCov_WF_a₆] at heq
+    kw_lrNineCov_WF_a₄] at heq
   linear_combination (norm := (simp_N3; ring1))
     ((P 0 * (algebraMap R F W.a₁)^3 + (4:F) * P 0 * (algebraMap R F W.a₁) * (algebraMap R F W.a₂)
       + (9:F) * P 0 * (algebraMap R F W.a₃) + (2:F) * P 1 * (algebraMap R F W.a₁)^2
@@ -889,7 +896,7 @@ theorem kw_lrApt_third_class_eq_addMap (i j : Fin 3)
     have hQ' : Q = (u : F) • P := huP ▸ (Units.smul_def u P)
     have hscal : TPQ = (u : F) ^ 2 • (fun m => aeval (Sum.elim P P) (kw_lrThird_vec W m)) := by
       funext m
-      simp only [hTdef, Pi.smul_apply, smul_eq_mul]
+      simp only [hTdef, Pi.smul_apply]
       rw [hQ']
       exact kw_lrNineCov_aeval_lrThird_scaleR W F P (u : F) m
     rw [hscal, Projective.smul_eq _ (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 u.ne_zero))]

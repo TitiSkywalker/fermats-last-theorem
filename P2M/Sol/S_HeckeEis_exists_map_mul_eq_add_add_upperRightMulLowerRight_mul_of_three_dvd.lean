@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Gamma0HeckeOperatorHom
-import Definitions.Def_Gamma0CoeffCohomology
-import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Theorems.Thm_HeckeEis_existsUnique_coeffCocycles_sl2z_apply_S_ST_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_map_mul_eq_add_add_upperRightMulLowerRight_mul_of_three_dvd
 
 set_option autoImplicit false
@@ -36,7 +41,7 @@ theorem a3_mul_d3 (γ : Gamma0 M) : a3 M γ * d3 M γ = 1 := by
   have hdet := Matrix.det_fin_two ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)
   rw [(γ : SL(2, ℤ)).2] at hdet
   have h := congrArg (fun x : ℤ => (x : ZMod 3)) hdet
-  simp only [Int.cast_one, Int.cast_sub, Int.cast_mul, c3_eq_zero M h3M γ, mul_zero, sub_zero] at h
+  simp only [Int.cast_sub, Int.cast_mul, c3_eq_zero M h3M γ, mul_zero, sub_zero] at h
   exact h.symm
 
 theorem d3_mul_d3 (γ : Gamma0 M) : d3 M γ * d3 M γ = 1 := by
@@ -113,7 +118,7 @@ theorem neg_one_mem : (-1 : SL(2, ℤ)) ∈ Gamma0 M := by
   rw [Gamma0_mem]; simp
 
 theorem neg_inv (g : SL(2, ℤ)) : (-g)⁻¹ = -g⁻¹ := by
-  ext i j; simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
+  ext i j; simp [Matrix.SpecialLinearGroup.coe_inv]
 
 theorem neg_one_smul_Q (q : Q M) : (-1 : SL(2, ℤ)) • q = q := by
   induction q using QuotientGroup.induction_on with
@@ -229,7 +234,7 @@ def R : SL(2, ℤ) := ModularGroup.S * ModularGroup.T
 theorem S_def : S = ModularGroup.S := rfl
 theorem S_mul_S : S * S = (-1 : SL(2, ℤ)) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [S, Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_S]
+  fin_cases i <;> fin_cases j <;> simp [S, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem S_pow_four : S * S * S * S = (1 : SL(2, ℤ)) := by
   rw [S_mul_S, show (-1 : SL(2, ℤ)) * S * S = -1 * (S * S) by group, S_mul_S]
@@ -239,12 +244,12 @@ theorem S_pow_four : S * S * S * S = (1 : SL(2, ℤ)) := by
 theorem R_pow_three : R * R * R = (-1 : SL(2, ℤ)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [R, Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_S, ModularGroup.coe_T]
+    simp [R, Matrix.mul_apply, ModularGroup.coe_S, ModularGroup.coe_T]
 
 theorem three_eq_zero : (3 : Q M → κ) = 0 := by
   funext y
   change (3 : κ) = 0
-  simpa using (CharP.cast_eq_zero κ 3)
+  exact (CharP.cast_eq_zero κ 3)
 
 theorem zY_S_eq_coboundary :
     permRep M κ S (-(zY M κ x S + zY M κ x (S * S) + zY M κ x (S * S * S)))
@@ -415,7 +420,7 @@ theorem DD_smul (y : Q M) : DD M κ u'' (R⁻¹ • y) = DD M κ u'' y := by
 
 theorem DD_fixed (y : Q M) (hy : R⁻¹ • y = y) : DD M κ u'' y = 0 := by
   simp only [DD, hy]
-  have h3 : (3 : κ) = 0 := by simpa using (CharP.cast_eq_zero κ 3)
+  have h3 : (3 : κ) = 0 := (CharP.cast_eq_zero κ 3)
   linear_combination (cR M κ y * u'' y) * h3
 
 noncomputable def kk (y : Q M) : κ := -(DD M κ u'' y * ee M κ y)
@@ -573,7 +578,7 @@ theorem main : ∃ H : Gamma0 M → κ, ∀ γ γ' : Gamma0 M,
   have h1 : z ((γ * γ' : Gamma0 M) : SL(2, ℤ)) = z (γ : SL(2, ℤ)) + rhoX M h3M κ (γ : SL(2, ℤ)) (z (γ' : SL(2, ℤ))) :=
     hz _ _
   simp only [h1, Pi.add_apply, rhoX_apply, inv_smul_y0, cc_y0 M h3M, zero_add, hK, zY'_y0, map_neg, map_zero,
-    zero_mul, ← cst_phi M]
+    ← cst_phi M]
   ring
 
 end Main

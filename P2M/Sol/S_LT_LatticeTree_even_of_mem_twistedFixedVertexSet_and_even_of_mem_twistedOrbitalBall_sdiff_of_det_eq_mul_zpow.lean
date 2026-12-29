@@ -1,6 +1,11 @@
-import Definitions.Def_LatticeTreeBaseChange
-import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
-import P2M.Util
+module
+public import Definitions.Def_LatticeTreeBaseChange
+public import Theorems.Thm_LT_LatticeTree_exists_act_stdVertex_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LT_LatticeTree_even_of_mem_twistedFixedVertexSet_and_even_of_mem_twistedOrbitalBall_sdiff_of_det_eq_mul_zpow
 
 set_option autoImplicit false
@@ -94,7 +99,7 @@ private theorem add_le_of_forall_exists_pow_smul_single_eq [IsDomain R] [IsDiscr
     obtain ⟨t, ht⟩ := h i
     have h1 := congrArg (fun x => (A₀.adjugate *ᵥ x) r) ht
     simp only [Matrix.mulVec_smul, Matrix.mulVec_mulVec, Matrix.adjugate_mul, hdet, Matrix.smul_mulVec,
-      Matrix.one_mulVec, Matrix.mulVec_single_one, Pi.smul_apply, smul_eq_mul] at h1
+      Matrix.one_mulVec, Matrix.mulVec_single_one, Pi.smul_apply] at h1
     change ϖ ^ j * A₀.adjugate r i = _ at h1
     have hpow : ϖ ^ a * ϖ ^ d = ϖ ^ j * (ϖ * ϖ ^ (a + d - j - 1)) := by
       rw [← pow_succ', ← pow_add, ← pow_add]
@@ -108,7 +113,7 @@ private theorem add_le_of_forall_exists_pow_smul_single_eq [IsDomain R] [IsDiscr
   have h01 := hadj 0 1
   have h10 := hadj 1 0
   have h11 := hadj 0 0
-  simp only [Matrix.adjugate_fin_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [Matrix.adjugate_fin_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.empty_val', Matrix.cons_val_fin_one, dvd_neg] at h00 h01 h10 h11
   fin_cases i₀ <;> fin_cases j₀ <;> assumption
 
@@ -158,7 +163,7 @@ private theorem comp_mem (t : Fin 2 → R) : (fun i => algebraMap R K (t i)) ∈
 private theorem map_mulVec_comp (A : Matrix (Fin 2) (Fin 2) R) (t : Fin 2 → R) :
     A.map (algebraMap R K) *ᵥ (fun i => algebraMap R K (t i)) = fun i => algebraMap R K ((A *ᵥ t) i) := by
   funext i
-  simp [Matrix.mulVec, dotProduct, Matrix.map_apply, map_mul]
+  simp [Matrix.mulVec, Matrix.map_apply, map_mul]
 
 private theorem exists_gl_coe_eq [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
     {ϖ : R} (hϖ : ϖ ≠ 0) (A₀ : Matrix (Fin 2) (Fin 2) R) {d : ℕ} {w : Rˣ}
@@ -204,7 +209,7 @@ private theorem latticeWithin_of_le [IsDomain R] [IsDiscreteValuationRing R] [Is
     refine mem_latticeMap.mpr ⟨fun i => algebraMap R K (t i), comp_mem t, ?_⟩
     rw [hγ₀, map_mulVec_comp, ht, Units.val_pow_eq_pow_val, unitOfNeZero_coe]
     funext r
-    simp [map_pow]
+    simp
   · refine latticeMap_le_stdLattice_of_isInteger fun i j => ?_
     rw [hγ₀]
     exact ⟨A₀ i j, by simp⟩
@@ -264,7 +269,7 @@ private theorem exists_det_inv_mul_det_eq (h h' : Matrix.GeneralLinearGroup (Fin
   have hγ'coe : (γ' : Matrix (Fin 2) (Fin 2) K) = algebraMap R K ϖ ^ a • A₀.map (algebraMap R K) := by
     rw [← hA, hAsplit]
     ext i j
-    simp [Matrix.map_apply, map_mul, map_pow]
+    simp [Matrix.map_apply, map_pow]
   have hγ'γ₀ : (γ' : Matrix (Fin 2) (Fin 2) K) = algebraMap R K ϖ ^ a • (γ₀ : Matrix (Fin 2) (Fin 2) K) := by
     rw [hγ'coe, hγ₀]
 

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_Measure_exists_eq_prod_of_forall_map_add_left
 
 set_option autoImplicit false
@@ -68,7 +74,7 @@ theorem slice_eq_smul (μ : Measure G) [μ.IsAddHaarMeasure] (ρ : Measure (G ×
   set c := (slice ρ B).addHaarScalarFactor μ with hc
   have huniq' : slice ρ B = (c : ℝ≥0∞) • μ := by
     rw [huniq]
-    exact Measure.ext fun s _ => by simp only [Measure.smul_apply, smul_eq_mul, ENNReal.smul_def]
+    exact Measure.ext fun s _ => by simp only [smul_eq_mul, ENNReal.smul_def]
   have hval : ρ (K₀ ×ˢ B) = c * μ K₀ := by
     have := congrArg (fun ν : Measure G => ν K₀) huniq'
     simp only [Measure.smul_apply, smul_eq_mul] at this

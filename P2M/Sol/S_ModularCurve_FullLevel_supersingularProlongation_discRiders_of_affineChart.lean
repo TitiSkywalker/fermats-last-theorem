@@ -1,14 +1,17 @@
-import Definitions.Def_ModularCurve_FullLevelSemistableCovering
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_AlgebraicCurve_ConstantReduction
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_ResidueDiscs
-import Definitions.Def_ModularCurve_PlaceWidthChar
-import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
-import Theorems.Thm_ModularCurve_FullLevel_exists_finite_subgroup_forall_levelAutBar_mem
-import Theorems.Thm_IsLocalRing_isDiscreteValuationRing_of_surjective_of_ker_eq_span_of_formallyUnramified_polynomial
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_FullLevelSemistableCovering
+public import Definitions.Def_ModularCurve_SupersingularNodePlaces
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_ResidueDiscs
+public import Definitions.Def_ModularCurve_PlaceWidthChar
+public import Definitions.Def_ModularCurve_FullLevelSemistableCoveringW2
+public import Theorems.Thm_ModularCurve_FullLevel_exists_finite_subgroup_forall_levelAutBar_mem
+public import Theorems.Thm_IsLocalRing_isDiscreteValuationRing_of_surjective_of_ker_eq_span_of_formallyUnramified_polynomial
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_supersingularProlongation_discRiders_of_affineChart
 
 set_option autoImplicit false
@@ -235,11 +238,11 @@ theorem symm_mem_of_finite (B : Subring F) (G : Subgroup (F ≃ₐ[L] F)) (hG : 
   obtain ⟨n, hn, hsn⟩ := hfin.exists_pow_eq_one
   have hsn' : s ^ n = 1 := by
     have := congrArg Subtype.val hsn
-    simpa using this
+    exact this
   have hpow : ∀ k : ℕ, ∀ f, f ∈ B → (s ^ k) f ∈ B := by
     intro k
     induction k with
-    | zero => intro f hf; simpa using hf
+    | zero => intro f hf; exact hf
     | succ k ih => intro f hf; rw [pow_succ, AlgEquiv.mul_apply]; exact ih _ (h f hf)
   have hsymm : s.symm = s ^ (n - 1) := by
     have hmul : s * s ^ (n - 1) = 1 := by

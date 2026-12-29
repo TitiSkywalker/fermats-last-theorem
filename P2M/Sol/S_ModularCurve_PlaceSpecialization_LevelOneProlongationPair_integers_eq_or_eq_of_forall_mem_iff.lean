@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LevelOneProlongationPair
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_transcendental
-import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_residue_jFun_jqFun
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LevelOneProlongationPair
+public import Theorems.Thm_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_integers_eq_or_eq_of_forall_mem_iff
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
 attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL ModularCurve.reductionDivAlong_apply ModularCurve.coe_reductionDegZeroAlong
@@ -194,7 +198,7 @@ theorem solution
       have : toO a = 0 := Subtype.ext (by rw [htoO, h0, map_zero]; rfl)
       rw [this] at ha; exact not_isUnit_zero ha
     have hinv : (algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) a)⁻¹ ∈ O :=
-      inv_mem_of_isUnit O (by rw [← htoO]; exact (toO a).2) (by exact ha)
+      inv_mem_of_isUnit O (by rw [← htoO]; exact (toO a).2) (ha)
     rw [← map_inv₀, hconst] at hinv
     exact isUnit_iff_exists_inv.mpr ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩
   letI : Algebra (ResidueField A) (ResidueField O) := (IsLocalRing.ResidueField.map toO).toAlgebra

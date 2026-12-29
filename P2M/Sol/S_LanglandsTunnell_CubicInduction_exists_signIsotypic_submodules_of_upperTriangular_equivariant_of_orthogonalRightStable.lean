@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_signIsotypic_submodules_of_upperTriangular_equivariant_of_orthogonalRightStable
 
 set_option autoImplicit false
@@ -175,7 +181,7 @@ theorem sum_chi (σ : Fin 3 → Fin 2) : ∑ ε : Fin 3 → Fin 2, chi ε σ = i
   split_ifs with hσ
   · subst hσ
     simp only [Pi.zero_apply, Fin.val_zero, mul_zero, pow_zero, Finset.sum_const, Finset.card_univ,
-      Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat, mul_one, Finset.prod_const]
+      Fintype.card_fin, nsmul_eq_mul, mul_one, Finset.prod_const]
     norm_num
   · obtain ⟨a, ha⟩ : ∃ a, σ a ≠ 0 := by
       by_contra h'

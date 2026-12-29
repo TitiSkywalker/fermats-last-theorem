@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneFunctor
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_or_of_vertexNondegAt_of_edgeNondegAt
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_latticeMap_scalarGL_eq_self_of_hasDetIndex
-import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
-import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_vertexNondegAt_act_scalarGL_iff
-import Theorems.Thm_CerednikDrinfeld_FormalOmega_HasDetIndex_even_sub_of_latticeMap_scalarGL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_latticeMap_scalarGL_eq_of_edgeNondegAt_of_edgeNondegAt
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_latticeMap_scalarGL_eq_self_of_hasDetIndex
+public import Theorems.Thm_Module_Invertible_bijective_localizedModule_map_of_not_range_le
+public import Theorems.Thm_Module_Invertible_range_le_smul_top_or_of_comp_eq_smul
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_DeligneDatum_vertexNondegAt_act_scalarGL_iff
+public import Theorems.Thm_CerednikDrinfeld_FormalOmega_HasDetIndex_even_sub_of_latticeMap_scalarGL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_DrinfeldDatum_isQuadrupleOf_iff_of_line_eq_span_node
 
 set_option autoImplicit false
@@ -571,12 +574,12 @@ theorem mem_Lg_iff (v : Fin 2 → ℚ_[p]) :
     obtain ⟨s, rfl⟩ := (mem_act_g_iff p g hg w).mp hw
     refine ⟨s, ?_⟩
     funext i; fin_cases i
-    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc, inv_mul_cancel₀ (pu p).ne_zero]
+    · simp [← coe_pu, ← mul_assoc, inv_mul_cancel₀ (pu p).ne_zero]
     · simp
   · rintro ⟨s, rfl⟩
     refine ⟨_, (mem_act_g_iff p g hg _).mpr ⟨s, rfl⟩, ?_⟩
     funext i; fin_cases i
-    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc, inv_mul_cancel₀ (pu p).ne_zero]
+    · simp [← coe_pu, Units.val_inv_eq_inv_val, ← mul_assoc]
     · simp
 
 end Node
@@ -628,16 +631,16 @@ theorem std_le_Lg : (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1 ≤ (Lg p g).1 
   conv_lhs => rw [show v = ((⟨v, hv⟩ : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) : Fin 2 → ℚ_[p]) from rfl, coe_eq_intCoord]
   funext i; fin_cases i
   · simp
-  · simp [map_mul, ← coe_pu, ← mul_assoc, Units.val_inv_eq_inv_val, inv_mul_cancel₀ (pu p).ne_zero]
+  · simp [← coe_pu, ← mul_assoc, Units.val_inv_eq_inv_val, inv_mul_cancel₀ (pu p).ne_zero]
 
 include hg in
 theorem smul_mem_std_of_mem_Lg (v : Fin 2 → ℚ_[p]) (hv : v ∈ (Lg p g).1) :
     algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p]) • v ∈ (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1 := by
   obtain ⟨s, rfl⟩ := (mem_Lg_iff p g hg v).mp hv
   intro i; fin_cases i
-  · simpa using IsLocalization.isInteger_mul ⟨(p : ℤ_[p]), rfl⟩ ((mem_stdLattice ℤ_[p] ℚ_[p]).mp s.2 0)
+  · exact IsLocalization.isInteger_mul ⟨(p : ℤ_[p]), rfl⟩ ((mem_stdLattice ℤ_[p] ℚ_[p]).mp s.2 0)
   · simp only [Pi.smul_apply, Matrix.cons_val_one, Matrix.cons_val_zero, smul_eq_mul, ← coe_pu, ← mul_assoc,
-      Units.val_inv_eq_inv_val, mul_inv_cancel₀ (pu p).ne_zero, one_mul, Fin.isValue, Fin.mk_one]
+      Units.val_inv_eq_inv_val, mul_inv_cancel₀ (pu p).ne_zero, one_mul, Fin.mk_one]
     exact (mem_stdLattice ℤ_[p] ℚ_[p]).mp s.2 1
 
 end Node2
@@ -695,7 +698,7 @@ theorem one_tmul_not_mem_line_Lg (v : ↥(Lg p g).1) (hv : (v : Fin 2 → ℚ_[p
   have hp0 : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have : (v : Fin 2 → ℚ_[p]) = fun i => algebraMap ℤ_[p] ℚ_[p] (![intCoord p s 0, c] i) := by
     rw [hvw, hws, scalarGL_mulVec, g_mulVec p g hg, coe_eq_intCoord p s]
-    funext i; fin_cases i <;> simp [Units.val_inv_eq_inv_val, coe_pu, hc, map_mul, inv_mul_cancel_left₀ hp0]
+    funext i; fin_cases i <;> simp [Units.val_inv_eq_inv_val, coe_pu, hc, inv_mul_cancel_left₀ hp0]
   rw [this]; exact vec_mem_std p _
 
 include hg hd0 in
@@ -712,7 +715,7 @@ theorem one_tmul_not_mem_line_std (v' : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ
   · funext i; fin_cases i <;> simp
   · have hp0 : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
     rw [coe_eq_intCoord p v']
-    funext i; fin_cases i <;> simp [hc, map_mul, Units.val_inv_eq_inv_val, coe_pu, mul_inv_cancel_left₀ hp0]
+    funext i; fin_cases i <;> simp [hc, Units.val_inv_eq_inv_val, coe_pu, mul_inv_cancel_left₀ hp0]
 
 include hg hd0 hd1 in
 
@@ -803,7 +806,7 @@ theorem hasDetIndex_Lg : HasDetIndex (p : ℤ_[p]) (Lg p g).1 (-1) := by
   rw [map_mul, Units.val_mul, Matrix.GeneralLinearGroup.val_det_apply, Matrix.GeneralLinearGroup.val_det_apply,
     scalarGL_coe, hg, Matrix.det_smul, Matrix.det_one, Matrix.det_diagonal, Units.val_one, map_one, one_mul,
     zpow_neg_one, ← coe_pu, Units.val_inv_eq_inv_val, Fintype.card_fin]
-  simp [Fin.prod_univ_two]
+  simp
   field_simp
 
 include hd0 in
@@ -814,7 +817,7 @@ theorem not_vertexNondegAt_std (x : PrimeSpectrum κ) : ¬ d.VertexNondegAt (p :
     have hw' : stdBasisVec ℚ_[p] 1 = (p : ℤ_[p]) • w :=
       Subtype.ext (by rw [hw, Submodule.coe_smul, algebraMap_smul])
     have := congrArg (fun v => intCoord p v 1) hw'
-    simp only [intCoord_stdBasisVec, intCoord_smul, if_true] at this
+    simp only [intCoord_stdBasisVec, intCoord_smul] at this
     exact hp_unit_false p this.symm
   · rw [asIdeal_eq_bot, Submodule.bot_smul, sup_bot_eq, hd0, TensorProduct.zero_tmul, zero_add]
     exact Submodule.mem_span_singleton_self _
@@ -832,7 +835,7 @@ theorem not_vertexNondegAt_Lg (x : PrimeSpectrum κ) : ¬ d.VertexNondegAt (p : 
     have h0 := congrFun hw 0
     rw [hs, coe_eq_intCoord p s] at h0
     change (Pi.single (0 : Fin 2) (1 : ℚ_[p]) : Fin 2 → ℚ_[p]) 0 = _ at h0
-    simp only [Pi.single_eq_same, Pi.smul_apply, Matrix.cons_val_zero, smul_eq_mul, ← map_mul] at h0
+    simp only [Pi.single_eq_same, Matrix.cons_val_zero, smul_eq_mul, ← map_mul] at h0
     exact hp_unit_false p (IsFractionRing.injective ℤ_[p] ℚ_[p] (by rw [map_one]; exact h0.symm))
   · rw [asIdeal_eq_bot, Submodule.bot_smul, sup_bot_eq, d.homothety, hd1, Submodule.map_span, Submodule.map_span,
       Set.image_singleton, Set.image_singleton, TensorProduct.zero_tmul, add_zero]
@@ -847,7 +850,7 @@ theorem not_vertexNondegAt_Lg (x : PrimeSpectrum κ) : ¬ d.VertexNondegAt (p : 
       have hb : ((stdBasisVec ℚ_[p] 0 : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) : Fin 2 → ℚ_[p]) = Pi.single 0 1 := rfl
       show _ = (Pi.single (0 : Fin 2) (1 : ℚ_[p]) : Fin 2 → ℚ_[p])
       rw [hb]
-      funext i; fin_cases i <;> simp [Units.val_inv_eq_inv_val, coe_pu, inv_mul_cancel_left₀ hp0]
+      funext i; fin_cases i <;> simp [Units.val_inv_eq_inv_val, coe_pu]
     rw [this]
     exact Submodule.mem_span_singleton_self _
 
@@ -870,7 +873,7 @@ theorem mem_Lg_of_tmul_smul_mem (w : Fin 2 → ℚ_[p])
     apply smul_right_injective (Fin 2 → ℚ_[p]) hp0'
     beta_reduce
     rw [key]
-    funext i; fin_cases i <;> simp [hc, map_mul, Units.val_inv_eq_inv_val, coe_pu, mul_inv_cancel_left₀ hp0]
+    funext i; fin_cases i <;> simp [hc, Units.val_inv_eq_inv_val, coe_pu, mul_inv_cancel_left₀ hp0]
   · exact (one_tmul_not_mem_span_of_coordRed_eq_zero p 0 _ (coordRed_gen0 p) _ hdiv h).elim
 
 theorem line_map_Lg (c' : κ) (L : FullLattice ℤ_[p] ℚ_[p]) (x : PrimeSpectrum κ) (h₁ : L.1 = (Lg p g).1)

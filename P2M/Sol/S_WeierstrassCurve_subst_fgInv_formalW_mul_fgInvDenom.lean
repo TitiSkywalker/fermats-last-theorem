@@ -1,11 +1,17 @@
-import Mathlib
-import Definitions.Def_FormalGroup_NSeries
-import Definitions.Def_FormalGroup_DrinfeldBasis
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import Definitions.Def_WeierstrassCurve_HasseInvariant
-import Definitions.Def_FormalGroup_PointTransport
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FormalGroup_NSeries
+public import Definitions.Def_FormalGroup_DrinfeldBasis
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import Definitions.Def_WeierstrassCurve_HasseInvariant
+public import Definitions.Def_FormalGroup_PointTransport
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_subst_fgInv_formalW_mul_fgInvDenom
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ theorem eq_subst_formalW_of_constantCoeff_eq_zero {c : R⟦X⟧} (hc : constantC
     linear_combination heq - hveq
   have hMconst : constantCoeff (1 - M) = 1 := by
     rw [hM]
-    simp [map_sub, map_add, map_mul, map_pow, hc, hu, hvc]
+    simp [map_sub, map_add, map_pow, hc, hu, hvc]
   have hunit : IsUnit (1 - M) := by
     rw [PowerSeries.isUnit_iff_constantCoeff, hMconst]
     exact isUnit_one
@@ -60,8 +66,7 @@ theorem eq_subst_formalW_of_constantCoeff_eq_zero {c : R⟦X⟧} (hc : constantC
   exact sub_eq_zero.mp hδ
 
 theorem constantCoeff_fgInvDenom : constantCoeff W.fgInvDenom = 1 := by
-  simp only [fgInvDenom, map_sub, map_mul, map_one, PowerSeries.constantCoeff_C,
-    PowerSeries.constantCoeff_X, W.constantCoeff_formalW, mul_zero, sub_zero]
+  simp only [fgInvDenom, map_sub, map_mul, map_one, PowerSeries.constantCoeff_X, W.constantCoeff_formalW, mul_zero, sub_zero]
 
 theorem fgInvDenom_mul_invOfUnit :
     W.fgInvDenom * PowerSeries.invOfUnit W.fgInvDenom 1 = 1 :=
@@ -89,7 +94,7 @@ theorem neg_formalW_mul_invOfUnit_eq_chart :
 theorem subst_fgInv_formalW_mul_fgInvDenom' :
     PowerSeries.subst W.fgInv W.formalW * W.fgInvDenom = -W.formalW := by
   have hu : constantCoeff (-W.formalW * PowerSeries.invOfUnit W.fgInvDenom 1) = 0 := by
-    simp [map_mul, map_neg, W.constantCoeff_formalW]
+    simp [map_neg, W.constantCoeff_formalW]
   have hfix := eq_subst_formalW_of_constantCoeff_eq_zero W W.constantCoeff_fgInv hu
     (neg_formalW_mul_invOfUnit_eq_chart W)
   rw [← hfix, mul_assoc, mul_comm (PowerSeries.invOfUnit W.fgInvDenom 1) W.fgInvDenom,

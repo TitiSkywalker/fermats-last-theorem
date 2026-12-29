@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_coe_eq_slash_of_mem_gamma0_gammaH
 
 set_option autoImplicit false
@@ -35,7 +41,7 @@ theorem solution
     · intro h
       have hγ' : γ⁻¹ ∈ CongruenceSubgroup.Gamma0 N := inv_mem hγ
       have := hnorm γ⁻¹ hγ' _ h
-      simpa [hg] using this
+      simpa using this
   refine ⟨{ toFun := ((⇑f : UpperHalfPlane → ℂ) ∣[k] g)
             slash_action_eq' := ?_
             holo' := f.holo'.slash k g

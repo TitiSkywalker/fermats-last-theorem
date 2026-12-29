@@ -1,16 +1,18 @@
-import Definitions.Def_FreyPackage_ModMCarrier_Rescale
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_CuspForm_exists_coe_eq_heckeU_of_mul_eq_of_dvd
-import Theorems.Thm_CuspForm_eq_zero_of_prime_not_dvd_of_qCoeff_eq_zero
-import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
-import Theorems.Thm_ModularForm_alSlash_alSlash
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import Theorems.Thm_ModularFormClass_qCoeff_heckeU
-import Theorems.Thm_ModularFormClass_eq_of_forall_qCoeff_eq
-import P2M.Util
+module
+public import Definitions.Def_FreyPackage_ModMCarrier_Rescale
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_CuspForm_exists_coe_eq_heckeU_of_mul_eq_of_dvd
+public import Theorems.Thm_CuspForm_eq_zero_of_prime_not_dvd_of_qCoeff_eq_zero
+public import Theorems.Thm_ModularForm_AtkinLehnerDatum_nonempty_of_prime_of_dvd_of_not_sq_dvd
+public import Theorems.Thm_ModularForm_alSlash_alSlash
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeU
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_mem_span_rescaleLin_prime_of_forall_coprime_qCoeff_eq_zero
 
 set_option autoImplicit false
@@ -26,7 +28,7 @@ theorem sum_slash {ι : Type*} (s : Finset ι) (f : ι → ℍ → ℂ) (k : ℤ
     (∑ i ∈ s, f i) ∣[k] g = ∑ i ∈ s, (f i ∣[k] g) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [SlashAction.zero_slash]
+  | empty => simp
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, SlashAction.add_slash, ih]
 
 section perm
@@ -324,7 +326,7 @@ theorem diag_mul_β {q R M : ℕ} (hq : q ≠ 0) (h : q * R = M) (j : ℕ) :
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hq, β_val, β_val]
   have hM : (M : ℝ) = (q : ℝ) * R := by exact_mod_cast h.symm
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hM] <;> ring
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, hM] <;> ring
 
 theorem heckeDiagMatrix_one : heckeDiagMatrix 1 = 1 := by
   apply Units.ext
@@ -338,7 +340,7 @@ theorem slash_Sc {p : ℕ} (hp : p ≠ 0) (f : ℍ → ℂ) : f ∣[(2 : ℤ)] S
   have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp
   have hdet : ((Sc p hp).det : ℝ) = ((p * p : ℕ) : ℝ) := by
     push_cast
-    simp [Sc, Matrix.det_fin_two_of]
+    simp [Sc]
   have hdetpos : 0 < ((Sc p hp).det : ℝ) := by rw [hdet]; positivity
   have hσ : UpperHalfPlane.σ (Sc p hp) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos hdetpos]
@@ -390,7 +392,7 @@ theorem alGL_mul_heckeMatrix [NeZero m] (hp : p ≠ 0) (j : ℕ) :
   unfold Sc
   rw [val_upperTriangularGL]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> push_cast <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;> ring
 
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedTactic false in
@@ -400,7 +402,7 @@ theorem δSL_zero_mul_heckeDiagMatrix [NeZero m] (hp : p ≠ 0) :
   apply Units.ext
   rw [Units.val_mul, W.alGL_coe, val_heckeDiagMatrix hp, mapGL_coe_eq, δSL_coe, mat_eq]
   ext i k; fin_cases i <;> fin_cases k <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply] <;> push_cast <;> ring
+    simp [Matrix.mul_apply, Matrix.map_apply] <;> push_cast <;> ring
 
 theorem not_dvd_R (hp : p.Prime) : ¬ p ∣ W.R := by
   rintro ⟨t, ht⟩
@@ -456,7 +458,7 @@ theorem lowSL_mul_lowSL_neg (c : ℤ) : lowSL c * lowSL (-c) = 1 := by
   apply Subtype.ext
   show (lowSL c : Matrix (Fin 2) (Fin 2) ℤ) * (lowSL (-c) : Matrix (Fin 2) (Fin 2) ℤ) = 1
   rw [lowSL_coe, lowSL_coe]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply]
 
 theorem lowSL_inv (c : ℤ) : (lowSL c)⁻¹ = lowSL (-c) :=
   inv_eq_of_mul_eq_one_right (lowSL_mul_lowSL_neg c)
@@ -474,7 +476,7 @@ theorem exists_ε (hp : p.Prime) {j : ℕ} (hj : j ∈ Finset.Ico 1 p) :
     show ((δSL W j' : Matrix (Fin 2) (Fin 2) ℤ) * (lowSL (-((W.R : ℤ) * j)) : Matrix (Fin 2) (Fin 2) ℤ)) 1 0
       = _
     rw [δSL_coe, lowSL_coe, Matrix.mul_fin_two]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, Matrix.empty_val']
     ring
   rw [hentry, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -731,7 +733,7 @@ theorem sq_ne (p : ℕ) (hp : p.Prime) : (p : ℂ) - (p : ℂ)⁻¹ ≠ 0 := by
   have h2 : ((p * p : ℕ) : ℂ) = ((1 : ℕ) : ℂ) := by
     push_cast
     have := congrArg (fun z => z * (p : ℂ)) h
-    simp only [sub_mul, inv_mul_cancel₀ hpC, zero_mul] at this
+    simp only [sub_mul, inv_mul_cancel₀ hpC] at this
     linear_combination this
   have h3 : p * p = 1 := by exact_mod_cast h2
   exact hp.one_lt.ne' (Nat.eq_one_of_mul_eq_one_right h3)

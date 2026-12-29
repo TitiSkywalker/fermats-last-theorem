@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_CubicInductionForm_whittakerLoc_scalar_mul_eq_localChar_centralChar_mul
 
 set_option autoImplicit false
@@ -15,7 +20,7 @@ namespace Ws23W2
 theorem centralScalarGL_mul_comm (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     centralScalarGL 3 (𝓞 ℚ) ℚ z * g = g * centralScalarGL 3 (𝓞 ℚ) ℚ z := by
   refine Units.ext ?_
-  simp only [Units.val_mul, centralScalarGL]
+  simp only [Units.val_mul]
   exact (Matrix.scalar_commute (n := Fin 3) (z : AdeleRing (𝓞 ℚ) ℚ) (fun r' => Commute.all _ r') _).eq
 
 theorem whittaker3_centralScalarGL_mul (pins : CarrierPins ℚ) (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ)

@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Bialgebra_bijective_convMul_comp_includeRight_baseChange
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem AlgHom.convMul_apply_of_repr {R : Type*} [CommRing R] {C : Type*} [Ring 
     (f g : WithConv (C →ₐ[R] S)) :
     (f * g) a = ∑ i ∈ 𝓡.index, f (𝓡.left i) * g (𝓡.right i) := by
   rw [AlgHom.convMul_apply, ← 𝓡.eq, map_sum]
-  simp [Algebra.TensorProduct.lift_tmul]
+  simp
 
 theorem solution
     (A : Type*) [CommRing A] (B : Type*) [CommRing B] [Algebra A B]
@@ -52,7 +58,7 @@ theorem solution
         right := fun i => (1 : B) ⊗ₜ[A] 𝓡.right i
         eq := by
           rw [TensorProduct.comul_tmul, CommSemiring.comul_apply, ← 𝓡.eq]
-          simp [TensorProduct.tmul_sum, map_sum] }
+          simp [TensorProduct.tmul_sum] }
     have lhs := AlgHom.convMul_apply_of_repr 𝓡' f g
     have rhs := AlgHom.convMul_apply_of_repr 𝓡 (WithConv.toConv ((f.ofConv.restrictScalars A).comp includeRight))
       (WithConv.toConv ((g.ofConv.restrictScalars A).comp includeRight))
@@ -63,6 +69,6 @@ theorem solution
   · apply WithConv.ext
     apply AlgHom.ext
     intro c
-    simp [AlgHom.convOne_apply, Algebra.algebraMap_eq_smul_one]
+    simp [Algebra.algebraMap_eq_smul_one]
   · intro T' _ _ _ _ u f
     rfl

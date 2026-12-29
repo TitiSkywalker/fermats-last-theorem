@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_PadicInt_exists_forall_exists_apply_eq_pow_smul_of_injective
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_PadicInt_exists_forall_exists_apply_eq_pow_smul_of_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

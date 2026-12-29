@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
-import Theorems.Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
-import Theorems.Thm_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
-import Theorems.Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_bijective_translate_and_map_mem_and_exists_comp_translate_eq
+public import Theorems.Thm_PrimeSpectrum_eq_univ_of_isOpen_of_nonempty_of_forall_isMaximal
+public import Theorems.Thm_HopfAlgebra_faithfullyFlat_of_flat_of_injective_of_isAlgClosed
+public import Theorems.Thm_Module_Flat_isOpen_setOf_flat_localization_atPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed
 
 set_option autoImplicit false
@@ -71,7 +76,7 @@ theorem map_ι₂_ι_rTensor {f : ↥K →ₗ[k] ↥K ⊗[k] ↥K} {F : H →ₗ
     TensorProduct.map (ι₂ K) (ι K) (LinearMap.rTensor (↥K) f z) = LinearMap.rTensor H F (ι₂ K z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | tmul a b => simp only [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, TensorProduct.map_tmul, hfF]; rfl
+  | tmul a b => simp only [LinearMap.rTensor_tmul, TensorProduct.map_tmul, hfF]; rfl
   | add a b ha hb => simp only [map_add, ha, hb]
 
 theorem map_ι_ι₂_lTensor {f : ↥K →ₗ[k] ↥K ⊗[k] ↥K} {F : H →ₗ[k] H ⊗[k] H}
@@ -103,7 +108,7 @@ theorem lTensor_ι_rTensor_counit (z : ↥K ⊗[k] ↥K) :
       LinearMap.rTensor H Coalgebra.counit (ι₂ K z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
-  | tmul a b => simp only [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, TensorProduct.map_tmul, counitLin_apply]; rfl
+  | tmul a b => simp only [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, TensorProduct.map_tmul]; rfl
   | add a b ha hb => simp only [map_add, ha, hb]
 
 theorem rTensor_ι_lTensor_counit (z : ↥K ⊗[k] ↥K) :
@@ -207,7 +212,7 @@ theorem ι_mul'_rTensor (z : ↥K ⊗[k] ↥K) :
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul a b =>
-    simp only [LinearMap.rTensor_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply]
+    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply]
     rfl
   | add a b ha hb => simp only [map_add, ha, hb]
 
@@ -217,7 +222,7 @@ theorem ι_mul'_lTensor (z : ↥K ⊗[k] ↥K) :
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul a b =>
-    simp only [LinearMap.lTensor_tmul, TensorProduct.map_tmul, LinearMap.mul'_apply]
+    simp only [TensorProduct.map_tmul, LinearMap.mul'_apply]
     rfl
   | add a b ha hb => simp only [map_add, ha, hb]
 
@@ -397,7 +402,7 @@ theorem solution
     | zero => simp only [map_zero]; rfl
     | tmul a b =>
       simp only [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lid_tmul, TensorProduct.map_tmul,
-        AlgHom.toLinearMap_apply, AlgHom.comp_apply, AlgHom.coe_id, id_eq, IsScalarTower.coe_toAlgHom',
+        AlgHom.comp_apply, AlgHom.coe_id, id_eq, IsScalarTower.coe_toAlgHom',
         Subalgebra.coe_smul]
       rfl
     | add a b ha hb =>

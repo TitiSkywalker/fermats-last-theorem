@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_val_neg_natCast_pos_and_min_ne_of_isCoprime
 
 set_option autoImplicit false
@@ -28,7 +34,7 @@ theorem solution
   have hq0 : 0 < q := hqP.pos
   have hℓ2 : 2 ≤ ℓ := hℓP.two_le
   have h3 : 3 * q ≤ q * ℓ := by nlinarith
-  have hqn : q < q * ℓ := by nlinarith
+  have hqn : q < q * ℓ := by linarith
   haveI : NeZero (q * ℓ) := ⟨Nat.mul_ne_zero hqP.ne_zero hℓP.ne_zero⟩
 
   have hodd : (q * ℓ) % 2 = 1 :=

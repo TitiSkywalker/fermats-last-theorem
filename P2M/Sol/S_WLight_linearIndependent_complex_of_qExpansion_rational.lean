@@ -1,13 +1,19 @@
-import Mathlib.FieldTheory.IntermediateField.Basic
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
-import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
-import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
-import Mathlib.Geometry.Manifold.Notation
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IntermediateField.Basic
+public import Mathlib.LinearAlgebra.Dimension.DivisionRing
+public import Mathlib.LinearAlgebra.LinearIndependent.BaseChange
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.CuspFormSubmodule
+public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
+public import Mathlib.Geometry.Manifold.Notation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WLight_linearIndependent_complex_of_qExpansion_rational
 
 set_option autoImplicit false
@@ -52,7 +58,7 @@ private lemma periodic_finsetSum {ι : Type*} (t : Finset ι) (g : ι → ℂ) (
     {c : ℝ} (h : ∀ j ∈ t, Function.Periodic (F j ∘ ofComplex) c) :
     Function.Periodic ((∑ j ∈ t, g j • F j) ∘ ofComplex) c := by
   intro x
-  simp only [Function.comp_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Function.comp_apply, Finset.sum_apply, Pi.smul_apply]
   refine Finset.sum_congr rfl fun j hj => ?_
   have h2 := h j hj x
   simp only [Function.comp_apply] at h2
@@ -73,7 +79,7 @@ private lemma bounded_finsetSum {ι : Type*} (t : Finset ι) (g : ι → ℂ) (F
     have h1 : IsBoundedAtImInfty (g a • F a) := by
       have h2 := (h a (Finset.mem_insert_self a u)).const_mul_left (g a)
       have heq : (fun τ => g a * F a τ) = g a • F a := by
-        funext τ; simp [Pi.smul_apply]
+        funext τ; simp
       rwa [heq] at h2
     exact h1.add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
 
@@ -117,11 +123,11 @@ private lemma qExpansion_finsetSum [NeZero N] {ι : Type*} (t : Finset ι) (g : 
       · intro x
         have h2 := hper a (Finset.mem_insert_self a u) x
         simp only [Function.comp_apply] at h2
-        simp only [Function.comp_apply, Pi.smul_apply, smul_eq_mul]
+        simp only [Function.comp_apply, Pi.smul_apply]
         exact congrArg (fun z => g a * z) h2
       · have h2 := (hbd a (Finset.mem_insert_self a u)).const_mul_left (g a)
         have heq : (fun τ => g a * F a τ) = g a • F a := by
-          funext τ; simp [Pi.smul_apply]
+          funext τ; simp
         rwa [heq] at h2
     have hsum : AnalyticAt ℂ (cuspFunction N (∑ j ∈ u, g j • F j)) 0 :=
       analyticAt_cuspFunction_zero hN' (periodic_finsetSum u g F hperu)
@@ -155,7 +161,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun w _ => ?_
     funext τ
-    simp only [hP_def, Pi.smul_apply, Pi.mul_apply, Pi.pow_apply, smul_eq_mul]
+    simp only [hP_def, Pi.smul_apply, Pi.mul_apply, smul_eq_mul]
     ring
 
   have hkill : ∀ (g : ↥(↑s : Set (ℍ → ℂ)) → ℂ),
@@ -168,7 +174,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     rw [qExpansion_finsetSum Finset.univ g (fun w => P (w : ℍ → ℂ))
       (fun w _ => hPhol _ w.2) (fun w _ => hPper _ w.2) (fun w _ => hPbd _ w.2)] at hq0
     have h2 := congrArg (fun S => PowerSeries.coeff n S) hq0
-    simpa [PowerSeries.coeff_smul, smul_eq_mul] using h2
+    simpa [PowerSeries.coeff_smul] using h2
 
   have hlift : ∀ (a : ↥(↑s : Set (ℍ → ℂ)) → ↥K),
       (∀ n : ℕ, (∑ w, a w * vec w n) = 0) → (∑ w, a w • (w : ℍ → ℂ)) = 0 := by
@@ -177,7 +183,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
       rw [qExpansion_finsetSum Finset.univ (fun w => ((a w : ℂ))) (fun w => P (w : ℍ → ℂ))
         (fun w _ => hPhol _ w.2) (fun w _ => hPper _ w.2) (fun w _ => hPbd _ w.2)]
       ext n
-      simp only [map_sum, PowerSeries.coeff_smul, smul_eq_mul, map_zero]
+      simp only [map_sum, smul_eq_mul, map_zero]
       have h1 := congrArg (fun x : ↥K => (x : ℂ)) (ha n)
       push_cast at h1
       rw [← h1]
@@ -195,7 +201,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     have h2 : (∑ w : ↥(↑s : Set (ℍ → ℂ)), ((a w : ℂ)) • (w : ℍ → ℂ)) = 0 := by
       funext τ
       have h3 := congrFun hfun0 τ
-      simp only [Pi.mul_apply, Pi.zero_apply] at h3 ⊢
+      simp only [Pi.zero_apply] at h3 ⊢
       exact (mul_eq_zero.mp h3).resolve_right (hΔne τ)
     calc (∑ w : ↥(↑s : Set (ℍ → ℂ)), a w • (w : ℍ → ℂ))
         = ∑ w : ↥(↑s : Set (ℍ → ℂ)), ((a w : ℂ)) • (w : ℍ → ℂ) :=
@@ -226,7 +232,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
       intro t ht
       have ht' : t ∈ T := ht
       refine ⟨idx t ht', ?_, hidx t ht'⟩
-      simp only [Finset.coe_image, Set.mem_image]
+      simp only [Finset.coe_image]
       exact ⟨⟨t, ht'⟩, by simp, rfl⟩
     choose Dfn hDfn using hchoice
     refine ⟨F.attach.biUnion fun x => Dfn x.1 x.2, fun n => ?_⟩
@@ -247,8 +253,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     intro hLI
     refine hj₀ (Fintype.linearIndependent_iff.mp hLI g ?_ j₀)
     funext d
-    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul,
-      Pi.zero_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, Function.comp_apply, Pi.zero_apply]
     exact hkill g hg0 (d : ℕ)
 
   have hKdep : ¬ LinearIndependent ↥K
@@ -265,7 +270,7 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
   have haD : ∀ d : ℕ, d ∈ D → (∑ w, a w * vec w d) = 0 := by
     intro d hd
     have h1 := congrFun ha0 ⟨d, hd⟩
-    simpa [Finset.sum_apply, smul_eq_mul] using h1
+    simpa [smul_eq_mul] using h1
   have haAll : ∀ n : ℕ, (∑ w, a w * vec w n) = 0 := by
     intro n
     have h1 := hD n
@@ -274,14 +279,14 @@ theorem linearIndependent_complex_of_qExpansion_rational (N : ℕ) [NeZero N]
     have hTD : ∀ t ∈ T, ∃ d ∈ D, row d = t := by
       intro t ht
       obtain ⟨d, hd, hdt⟩ := hTsub ht
-      exact ⟨d, by simpa using hd, hdt⟩
+      exact ⟨d, hd, hdt⟩
     calc (∑ w, a w * vec w n)
         = ∑ w, a w * (row n w) := by rfl
       _ = ∑ w, a w * ((∑ t ∈ T, cf t • t) w) := by rw [← hcf.2]
       _ = ∑ w, a w * (∑ t ∈ T, cf t * t w) := by
           refine Finset.sum_congr rfl fun w _ => ?_
           congr 1
-          simp [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+          simp [Finset.sum_apply, Pi.smul_apply]
       _ = ∑ t ∈ T, cf t * ∑ w, a w * t w := by
           rw [Finset.sum_congr rfl fun w _ =>
             Finset.mul_sum T (fun t => cf t * t w) (a w)]

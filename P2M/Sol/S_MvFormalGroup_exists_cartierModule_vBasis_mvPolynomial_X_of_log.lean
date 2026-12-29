@@ -1,16 +1,21 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
-import Theorems.Thm_MvFormalGroup_WittLaw_coeff_subst_verFam_frobPolyFam_teichFam_of_coeff_eq_ghost
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_tangent_eq_and_coeff_subst_eq_ghost_of_log
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_baseChange_eq_of_coeff_subst_eq_ghost_of_functionalEquation
-import Theorems.Thm_MvFormalGroup_smul_logCoeff_eq_sum_mul_map_iterate_of_smul_logCoeff_eq_sum_map_iterate_mul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Theorems.Thm_MvFormalGroup_exists_subst_eq_X_of_linearPart_eq_one
+public import Theorems.Thm_MvFormalGroup_WittLaw_coeff_subst_verFam_frobPolyFam_teichFam_of_coeff_eq_ghost
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_tangent_eq_and_coeff_subst_eq_ghost_of_log
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_baseChange_eq_of_coeff_subst_eq_ghost_of_functionalEquation
+public import Theorems.Thm_MvFormalGroup_smul_logCoeff_eq_sum_mul_map_iterate_of_smul_logCoeff_eq_sum_map_iterate_mul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_exists_cartierModule_vBasis_mvPolynomial_X_of_log
 
 set_option autoImplicit false
@@ -149,7 +154,7 @@ theorem IsGh.sum {ι : Type*} (s : Finset ι) (c : ι → ℕ → R) (G : ι →
     IsGh p (fun N => ∑ i ∈ s, c i N) (∑ i ∈ s, G i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using (IsGh.zero (p := p) (R := R))
+  | empty => exact (IsGh.zero (p := p) (R := R))
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
     have := (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -173,7 +178,7 @@ theorem IsGh.frobPolyFam_iterate {c : ℕ → R} {G : MvPowerSeries ℕ R} (h : 
     IsGh p (fun N => if N < m then 0 else c (N - m))
       ((subst (MvFormalGroup.WittLaw.frobPolyFam p R))^[m] G) := by
   induction m with
-  | zero => simpa using h
+  | zero => exact h
   | succ m ih =>
     rw [Function.iterate_succ_apply']
     refine ih.frobPolyFam.congr fun N => ?_
@@ -262,7 +267,7 @@ theorem h2_entry (k : ℕ) (i j : Fin d) :
           MvPolynomial.X (m, i, l) * (⇑(sigK p d))^[m + 1] (a (k - m) l j) := by
   have h := congrArg (fun M => M i j) (h2 k)
   simp only [Matrix.smul_apply, smul_eq_mul, Matrix.sum_apply,
-    Matrix.mul_apply, Matrix.of_apply, Matrix.map_apply, coe_sigK] at h
+    Matrix.of_apply, Matrix.map_apply, coe_sigK] at h
   exact h
 
 include h1 h2 in
@@ -562,7 +567,7 @@ theorem main
       have := congrArg (fun e : Fin d →₀ ℕ => e j) hjk
       simp at this
       exact absurd this (pow_pos hp.out.pos k).ne)
-    simpa using h
+    exact h
   have hlin : MvFormalGroup.linearPart f = 1 := by
     ext i j
     simp only [MvFormalGroup.linearPart, Matrix.of_apply]

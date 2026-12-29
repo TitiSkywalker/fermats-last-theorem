@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_generalLinearGroup_forall_conj_algHom_apply_eq_kroneckerMap_one_of_forall_apply_mem_valuationSubring
 
 set_option autoImplicit false
@@ -92,7 +98,7 @@ theorem projective : Module.Projective 𝒪 (M₁ 𝒪 ρ hρ) := by
     (LinearMap.codRestrict (M₁ 𝒪 ρ hρ) (f 𝒪 ρ hρ 0 0) (fun v => LinearMap.mem_range_self _ v)) ?_
   refine LinearMap.ext fun x => Subtype.ext ?_
   obtain ⟨x, hx⟩ := x
-  simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.codRestrict_apply, LinearMap.id_apply]
+  simp only [Submodule.subtype_apply, LinearMap.codRestrict_apply, LinearMap.id_apply]
   exact f00_of_mem 𝒪 ρ hρ hx
 
 scoped instance : Module.Free 𝒪 (M₁ 𝒪 ρ hρ) := by
@@ -186,7 +192,7 @@ theorem unit_conj (a b' : Fin 2) :
       if b' = j then b 𝒪 ρ hρ (a, t) i else 0 := by
     simp only [Matrix.mul_apply, Fintype.sum_prod_type, kroneckerMap_apply, single_apply, Matrix.one_apply, Q,
       mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, if_true, ite_and,
-      Finset.sum_const_zero, Finset.sum_ite_irrel]
+      Finset.sum_ite_irrel]
   rw [hL, hR, f_b]
   split_ifs <;> rfl
 
@@ -268,5 +274,4 @@ theorem solution
       ∀ m : Matrix (Fin 2) (Fin 2) K,
         (P : Matrix (Fin 2 × n) (Fin 2 × n) K) * ρ m *
             ((P⁻¹ : Matrix.GeneralLinearGroup (Fin 2 × n) K) : Matrix (Fin 2 × n) (Fin 2 × n) K) =
-          Matrix.kroneckerMap (· * ·) m (1 : Matrix n n K) := by
-  exact MatrixUnitsRebase.main 𝒪 ρ hρ
+          Matrix.kroneckerMap (· * ·) m (1 : Matrix n n K) := MatrixUnitsRebase.main 𝒪 ρ hρ

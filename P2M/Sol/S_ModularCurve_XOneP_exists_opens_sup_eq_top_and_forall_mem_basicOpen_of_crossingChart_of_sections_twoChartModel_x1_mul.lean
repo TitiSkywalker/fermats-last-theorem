@@ -1,38 +1,37 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TwoChartModel
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_JOnePGeom
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_SheafOfModules_Monoidal
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_ModularCurve_JOnePOpsV2
-import Definitions.Def_ModularCurve_X1HeckeModule
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDiv
-import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
-import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
-import Definitions.Def_AlgebraicCurve_GluedPic0
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_WeilDatum
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_MvPolynomial_CrossingResolutionScheme
-import Theorems.Thm_ModularCurve_isProper_toBase_twoChartIntegralModel_of_eq_laurentBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TwoChartModel
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JOnePGeom
+public import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_SheafOfModules_Monoidal
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelSubPicBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_ModularCurve_JOnePOpsV2
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+public import Definitions.Def_AlgebraicGeometry_RelEffCartierDivOfPoint
+public import Definitions.Def_ModularCurve_IgusaFunctionFieldX1
+public import Definitions.Def_AlgebraicCurve_GluedPic0
+public import Definitions.Def_AlgebraicCurve_WeilDatum
+public import Definitions.Def_MvPolynomial_CrossingResolutionScheme
+public import Theorems.Thm_ModularCurve_isProper_toBase_twoChartIntegralModel_of_eq_laurentBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XOneP_exists_opens_sup_eq_top_and_forall_mem_basicOpen_of_crossingChart_of_sections_twoChartModel_x1_mul
 attribute [-simp] ModularCurve.qInftyPlaceBar_toValuationSubring ModularCurve.qSeriesBar_zero ModularCurve.qSeriesBar_add ModularCurve.cuspInftyFull_toValuationSubring ModularCurve.qInftyPlaceRat_toValuationSubring ModularCurve.qSeriesBar_mul ModularCurve.qSeriesBar_div ModularCurve.qSeriesBar_eq_zero_iff ModularCurve.coe_uniformizerBar ModularCurve.qSeriesBar_pow ModularCurve.cuspInfty_toValuationSubring ModularCurve.qSeriesBar_one ModularCurve.qSeriesBar_inv ModularCurve.qSeriesBar_sub ModularCurve.qSeriesBar_neg ModularCurve.jqNModC_one
 
@@ -84,7 +83,7 @@ theorem isIso_residueFieldMap_section {E T : Scheme.{u}} (q : E ⟶ T) (τ : T �
   have hcomp : (τ ≫ q).residueFieldMap c = q.residueFieldMap (τ.base c) ≫ τ.residueFieldMap c := Scheme.residueFieldMap_comp _ _ _
   have hid : ∀ (r : T ⟶ T) (hr : r = 𝟙 T), (T.residueFieldCongr (show c = r.base c by rw [hr]; rfl)).hom ≫ r.residueFieldMap c = 𝟙 _ := by
     rintro _ rfl
-    simp [Scheme.residueFieldMap_id]
+    simp
   set φ := (T.residueFieldCongr hc).hom ≫ q.residueFieldMap (τ.base c) with hφ
   set ψ := τ.residueFieldMap c with hψ
   have h1 : φ ≫ ψ = 𝟙 _ := by
@@ -267,7 +266,7 @@ theorem solution
   set σ' := Spec.map (CommRingCat.ofHom (CrossingQuotient.lift (t := (ρ ϖ) ^ e) x'' y'' hxy').toRingHom) with hσ'
   haveI : IsProper (ModularCurve.TwoChart.modelTo A (↥K) j) :=
     ModularCurve.isProper_toBase_twoChartIntegralModel_of_eq_laurentBaseChange (CongruenceSubgroup.Gamma1 (M * p))
-      (by rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T]) L K (by rw [hK]; rfl) A j hj
+      (by rw [CongruenceSubgroup.Gamma1_mem]; simp) L K (by rw [hK]; rfl) A j hj
 
   obtain ⟨y₀, hy₀, hy₀W⟩ := hWet
   have hsU𝔪 : sU.base (IsLocalRing.closedPoint ↥Pl) = y₀ := U.ι.isOpenEmbedding.injective (hsx.trans hy₀.symm)
@@ -375,7 +374,7 @@ theorem solution
       · exact key sU' sW' hsW'ι hsU'𝔪 w
   ·
     rintro z ⟨y, -, rfl⟩
-    simpa using y.2
+    exact y.2
   ·
     have h := hW₂mem ⟨y₀, hy₀W⟩ ⟨hyV, hyV'⟩
     rw [Scheme.Opens.ι_apply] at h

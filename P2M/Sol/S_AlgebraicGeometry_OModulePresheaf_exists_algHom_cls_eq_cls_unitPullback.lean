@@ -1,13 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_linearMap_apply_eq_unitPullback
-import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_cup_sub_cup_unitPullback_mem_of_mem_ker
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCochainPullback
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_d_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_exists_linearMap_apply_eq_unitPullback
+public import Theorems.Thm_AlgebraicGeometry_OModulePresheaf_unitPullback_cup_sub_cup_unitPullback_mem_of_mem_ker
+public import Definitions.Def_JacJ1Iface
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_exists_algHom_cls_eq_cls_unitPullback
 attribute [-instance] AlgebraicGeometry.Scheme.OrderedAffineCover.instDecidableOSub
 
@@ -142,7 +143,7 @@ theorem solution
       have h0 : (LZ 0 ⟨_, hγ⟩ - ⟨_, hγ'⟩ : ↥(LinearMap.ker ((OModulePresheaf.unit πX).d 𝒲 0))) = 0 := by
         apply Subtype.ext
         rw [hdiff]
-        simpa using key
+        exact key
       rw [h0, map_zero]
     | succ m =>
       rw [cls'_succ, hdiff]
@@ -172,7 +173,7 @@ theorem solution
       Fin.ext (by have h1 := i.isLt; have h2 := j.isLt; omega)
     rw [AlgebraicGeometry.OModulePresheaf.unitPullback_apply_of_injective (πX := πX) (πY := πY) h 𝒲 𝒦 lam hlam 0 _ s hinj]
     have hσ : Tuple.sort (lam ∘ s.1) = 1 := Equiv.ext fun i =>
-      Fin.ext (by have h1 := (Tuple.sort (lam ∘ s.1) i).isLt; have h2 := i.isLt; simp only [Equiv.Perm.coe_one, id_eq]; omega)
+      Fin.ext (by have h1 := (Tuple.sort (lam ∘ s.1) i).isLt; have h2 := i.isLt; simp only [Equiv.Perm.coe_one]; omega)
     rw [hσ, Equiv.Perm.sign_one, Units.val_one, one_smul, map_one, map_one]
   have hone : pL 1 = 1 := by
     obtain ⟨h1, hcls1⟩ := cls_one

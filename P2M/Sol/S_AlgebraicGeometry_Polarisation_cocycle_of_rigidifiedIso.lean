@@ -1,13 +1,16 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_PolarisationRosati
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_AlgebraicGeometry_Polarisation_nonempty_and_subsingleton_rigidifiedIso_of_locIsoOnBase_of_forall_bijective
-import Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullbackComp_app_trans_eq
-import Theorems.Thm_AlgebraicGeometry_bijective_algebraMap_sections_pullback_of_isPullback_of_forall_bijective
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_PolarisationRosati
+public import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
+public import Theorems.Thm_AlgebraicGeometry_Polarisation_nonempty_and_subsingleton_rigidifiedIso_of_locIsoOnBase_of_forall_bijective
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullbackComp_hom_app_comp_pullbackUnitIso_hom
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_pullback_mapIso_pullbackComp_app_trans_eq
+public import Theorems.Thm_AlgebraicGeometry_bijective_algebraMap_sections_pullback_of_isPullback_of_forall_bijective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Polarisation_cocycle_of_rigidifiedIso
 
 set_option autoImplicit false
@@ -115,7 +118,7 @@ theorem framed_congr {T₃ T₁ X₃ A' : Scheme.{u}} (e₃ : T₃ ⟶ X₃) (e'
   subst h
   unfold Framed
   apply Iso.ext
-  simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
+  simp only [Iso.trans_hom, Functor.mapIso_hom, Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_hom,
     NatTrans.id_app]
   erw [CategoryTheory.Functor.map_id, Category.id_comp]
 

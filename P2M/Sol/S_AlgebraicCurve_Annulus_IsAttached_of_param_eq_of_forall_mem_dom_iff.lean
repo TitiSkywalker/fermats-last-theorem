@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_IsAttached_of_param_eq_of_forall_mem_dom_iff
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem ord_prod {ι : Type*} (P : Place L F) (s : Finset ι) (f : ι → F) (hf
     P.ord (∏ i ∈ s, f i) = ∑ i ∈ s, P.ord (f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Place.ord_one]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha,
       Place.ord_mul _ (hf a (Finset.mem_insert_self a s))
@@ -36,7 +42,7 @@ theorem evalAt_prod {ι : Type*} (P : Place L F) (hP : P.IsRational) (s : Finset
     P.evalAt (∏ i ∈ s, f i) = ∏ i ∈ s, P.evalAt (f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [Place.evalAt_one]
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha,
       evalAt_mul_of_mem P hP (hf a (Finset.mem_insert_self a s))
@@ -49,7 +55,7 @@ theorem evalAt_zpow_of_ord_eq_zero (P : Place L F) (hP : P.IsRational) {f : F} (
   have hpow : ∀ k : ℕ, P.evalAt (f ^ k) = P.evalAt f ^ k := by
     intro k
     induction k with
-    | zero => simp [Place.evalAt_one]
+    | zero => simp
     | succ k ih => rw [pow_succ, pow_succ, evalAt_mul_of_mem P hP (pow_mem hmem k) hmem, ih]
   rcases Int.eq_nat_or_neg n with ⟨k, rfl | rfl⟩
   · rw [zpow_natCast, zpow_natCast, hpow]
@@ -58,7 +64,7 @@ theorem evalAt_zpow_of_ord_eq_zero (P : Place L F) (hP : P.IsRational) {f : F} (
     have hmem' : f⁻¹ ∈ P.toValuationSubring :=
       mem_of_ord_nonneg_gen P (inv_ne_zero hf0) (by rw [Place.ord_inv]; omega)
     induction k with
-    | zero => simp [Place.evalAt_one]
+    | zero => simp
     | succ k ih => rw [pow_succ, pow_succ, evalAt_mul_of_mem P hP (pow_mem hmem' k) hmem', ih]
 
 theorem zpow_mem_of_ord_eq_zero (P : Place L F) {f : F} (hf0 : f ≠ 0) (h : P.ord f = 0) (n : ℤ) :
@@ -164,7 +170,7 @@ theorem inv_mem_integers_of_residue_ne_zero {y : F} (hy : y ∈ C.integers) (h :
   have hinv : ((u⁻¹ : (C.integers)ˣ) : C.integers) * ⟨y, hy⟩ = 1 := by rw [← hu, Units.inv_mul]
   have hval : (((u⁻¹ : (C.integers)ˣ) : C.integers) : F) = y⁻¹ := by
     have h2 := congrArg (fun w : C.integers => (w : F)) hinv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h2
+    simp only [OneMemClass.coe_one] at h2
     exact (eq_inv_of_mul_eq_one_left h2)
   rw [← hval]
   exact ((u⁻¹ : (C.integers)ˣ) : C.integers).2

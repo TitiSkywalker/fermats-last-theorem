@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_HilbertFunctor
-import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_HilbertFunctor
+public import Theorems.Thm_AlgebraicGeometry_HilbertFunctor_exists_linearEquiv_baseChange_piece_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_HilbertFunctor_Point_I_eq_span_of_forall_finrank_piece_succ_le
 
 set_option autoImplicit false
@@ -21,7 +26,7 @@ theorem exists_equiv_prod_ker {Q₁ Q₂ : Type} [AddCommGroup Q₁] [Module A Q
     [Module.Projective A Q₂] (π : Q₁ →ₗ[A] Q₂) (hπ : Function.Surjective π) :
     ∃ e : Q₁ ≃ₗ[A] Q₂ × LinearMap.ker π, ∀ x, (e x).1 = π x := by
   obtain ⟨s, hs⟩ := Module.projective_lifting_property π LinearMap.id hπ
-  have hs' : ∀ y, π (s y) = y := fun y => by simpa using LinearMap.congr_fun hs y
+  have hs' : ∀ y, π (s y) = y := fun y => LinearMap.congr_fun hs y
   refine ⟨{ toFun := fun x => (π x, ⟨x - s (π x), by simp [hs']⟩)
             invFun := fun yk => s yk.1 + yk.2
             map_add' := fun x y => by ext <;> simp [map_add]; abel
@@ -112,7 +117,7 @@ theorem natCard_degree_eq (d : ℕ) : Nat.card {s : Fin (n + 1) →₀ ℕ // s.
         rw [Multiset.toFinsupp_toMultiset] at h1
         rw [Finsupp.degree_apply]
         have h2 : (t : Multiset (Fin (n + 1))).card = d := t.2
-        simpa [Finsupp.sum, h2] using h1.symm⟩
+        simpa [Finsupp.sum] using h1.symm⟩
       left_inv := fun s => by
         apply Subtype.ext
         simp
@@ -152,7 +157,7 @@ theorem comap_J'_eq :
     Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A e).subtype ((J' h P e).restrictScalars A) =
       Submodule.comap (homogeneousSubmodule (Fin (n + 1)) A e).subtype (P.I.restrictScalars A) := by
   ext q
-  simp only [Submodule.mem_comap, Submodule.coe_subtype, Submodule.restrictScalars_mem]
+  simp only [Submodule.mem_comap, Submodule.restrictScalars_mem]
   exact ⟨fun hq => J'_le h P e hq, fun hq => Ideal.subset_span ⟨hq, q.2⟩⟩
 
 noncomputable def pieceJ'Equiv : piece (J' h P e) e ≃ₗ[A] piece P.I e :=
@@ -238,10 +243,10 @@ theorem mem_J'_of_mem (q : MvPolynomial (Fin (n + 1)) A) (hqI : q ∈ P.I) (hq :
   have hker := ker_π_eq_bot h P e hm
   have hzero : π h P e (Submodule.Quotient.mk ⟨q, hq⟩) = 0 := by
     rw [π_mk, Submodule.Quotient.mk_eq_zero]
-    simpa using hqI
+    exact hqI
   have hmem : (Submodule.Quotient.mk ⟨q, hq⟩ : piece (J' h P e) (e + 1)) ∈ LinearMap.ker (π h P e) := hzero
   rw [hker, Submodule.mem_bot, Submodule.Quotient.mk_eq_zero] at hmem
-  simpa using hmem
+  exact hmem
 
 end Step
 
@@ -283,7 +288,7 @@ theorem eq_zero_of_mem_of_lt (q : MvPolynomial (Fin (n + 1)) A) (hqI : q ∈ P.I
     simpa [Kd] using hqI
   have := congrArg (fun x : LinearMap.ker Kd.mkQ => ((x : ↥(homogeneousSubmodule (Fin (n + 1)) A d)) :
     MvPolynomial (Fin (n + 1)) A)) (Subsingleton.elim (⟨_, hmem⟩ : LinearMap.ker Kd.mkQ) 0)
-  simpa using this
+  exact this
 
 end Low
 

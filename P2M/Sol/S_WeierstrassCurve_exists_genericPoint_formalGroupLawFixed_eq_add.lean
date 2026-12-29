@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_FormalGroupLaw
-import Definitions.Def_WeierstrassCurve_FormalGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_FormalGroupLaw
+public import Definitions.Def_WeierstrassCurve_FormalGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_genericPoint_formalGroupLawFixed_eq_add
 
 set_option autoImplicit false
@@ -26,9 +32,9 @@ theorem solution
   have cF01 := kwB_constantCoeff_subst_pair cX0 cX1 W.constantCoeff_formalGroupLawFixed
   have cZ01 := kwB_constantCoeff_subst_pair cX0 cX1 W.constantCoeff_fgZ3Fixed
   have nX0 : (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R) ≠ 0 := fun h => by
-    simpa [MvPowerSeries.coeff_X] using congrArg (MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1)) h
+    simpa using congrArg (MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1)) h
   have nX1 : (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) R) ≠ 0 := fun h => by
-    simpa [MvPowerSeries.coeff_X] using congrArg (MvPowerSeries.coeff (Finsupp.single (1 : Fin 2) 1)) h
+    simpa using congrArg (MvPowerSeries.coeff (Finsupp.single (1 : Fin 2) 1)) h
   have hF01 : MvPowerSeries.subst ![(MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R), MvPowerSeries.X 1]
       W.formalGroupLawFixed = W.formalGroupLawFixed := MvPowerSeries.subst_X_pair_eq_self W.formalGroupLawFixed
   have hZ01 : MvPowerSeries.subst ![(MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R), MvPowerSeries.X 1]
@@ -51,7 +57,7 @@ theorem solution
   have hN01 : (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R) * W.fgGenW (MvPowerSeries.X 1)
       - (MvPowerSeries.X 1) * W.fgGenW (MvPowerSeries.X 0) ≠ 0 :=
     W.hN_aXj (i := (0 : Fin 2)) (j := (1 : Fin 2)) (by decide) (noVar_X (by decide)) cX0
-      (by simp [MvPowerSeries.coeff_X])
+      (by simp)
   have hne01 : (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R) ≠ MvPowerSeries.X 1 :=
     fun h => hN01 (by rw [h]; ring)
   have hx01 := W.xGen_ne gwX0 gwX1 hN01

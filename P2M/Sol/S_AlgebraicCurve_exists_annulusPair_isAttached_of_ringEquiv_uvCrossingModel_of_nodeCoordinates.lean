@@ -1,13 +1,18 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_mem_and_evalAt_eq
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_eq_of_mem_of_evalAt_eq
-import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_sub_evalAt_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_PlaceEvaluationAlgebra
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_exists_mem_and_evalAt_eq
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_eq_of_mem_of_evalAt_eq
+public import Theorems.Thm_AlgebraicCurve_NodeAnnulusEngine_ord_sub_evalAt_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_exists_annulusPair_isAttached_of_ringEquiv_uvCrossingModel_of_nodeCoordinates
 
 set_option autoImplicit false
@@ -148,7 +153,7 @@ private theorem evalAt_sub_of_mem (hv : v.IsRational) {f g : F} (hf : f ∈ v.to
 private theorem evalAt_pow_of_mem (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (n : ℕ) :
     v.evalAt (f ^ n) = v.evalAt f ^ n := by
   induction n with
-  | zero => simp [Place.evalAt_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, v.evalAt_mul_of_mem hv (pow_mem hf n) hf, ih, pow_succ]
 
 private theorem evalAt_inv_of_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
@@ -282,7 +287,7 @@ private theorem chart_residue_zpow {f : F} (hf : f ∈ Cc.integers) (hu : IsUnit
       have : (⟨f ^ (m + 1), pow_mem hf (m + 1)⟩ : Cc.integers) = ⟨f, hf⟩ ^ (m + 1) := Subtype.ext (by simp)
       rw [this]; exact hu.pow _
     have : (⟨f ^ (Int.negSucc m), chart_zpow_mem Cc hf hu _⟩ : Cc.integers) =
-        ⟨(f ^ (m + 1))⁻¹, chart_inv_mem Cc _ hpu⟩ := Subtype.ext (by simp [zpow_negSucc])
+        ⟨(f ^ (m + 1))⁻¹, chart_inv_mem Cc _ hpu⟩ := Subtype.ext (by simp)
     rw [this, chart_residue_inv Cc (pow_mem hf _) hpu, chart_residue_pow, zpow_negSucc]
 
 end ChartHelpers
@@ -380,11 +385,11 @@ private theorem no_unit_value {G : F} (hG : G ∈ 𝒩) (hG' : O'.residue ⟨G, 
   obtain ⟨he'A, he'm, he'0⟩ := smul_const_inv_mem O' (memO' EH EH.hz) EH.hz' he'z he'res
   have hb0 : (⟨e'⁻¹, he'A⟩ : ↥A) ≠ 0 := fun h => inv_ne_zero he'0 (by
     have h' := congrArg Subtype.val h
-    simpa using h')
+    exact h')
   obtain ⟨t, r, hr⟩ := EH.hrk ⟨e⁻¹, heA⟩ ⟨e'⁻¹, he'A⟩ hem hb0
   have hrL : (e⁻¹) ^ t = e'⁻¹ * (r : L) := by
     have h' := congrArg Subtype.val hr
-    simpa using h'
+    exact h'
 
   set Zf := G ^ t * z⁻¹ with hZf
   have hZ_O' : Zf ∈ O'.integers := by
@@ -422,7 +427,7 @@ private theorem no_unit_value {G : F} (hG : G ∈ 𝒩) (hG' : O'.residue ⟨G, 
   obtain ⟨hzA, hzm⟩ := EH.hzm P₀ hP₀
   have hmem : (⟨P₀.evalAt G, EH.hval G hG P₀ hP₀⟩ : ↥A) ^ t ∈ maximalIdeal ↥A := by
     have : (⟨P₀.evalAt G, EH.hval G hG P₀ hP₀⟩ : ↥A) ^ t = ⟨P₀.evalAt Zf, hZA⟩ * ⟨P₀.evalAt z, hzA⟩ :=
-      Subtype.ext (by simpa using hGt)
+      Subtype.ext (hGt)
     rw [this]
     exact Ideal.mul_mem_left _ _ hzm
   exact (IsLocalRing.mem_maximalIdeal _).mp hmem (hunit.pow t)
@@ -502,8 +507,7 @@ private theorem branch_cross {G : F} (hG : G ∈ 𝒩) (hG' : O'.residue ⟨G, m
         P₀.evalAt_mul_of_mem hr0 (P₀.algebraMap_mem' _) (memPl EH EH.hz hP₀), Place.evalAt_algebraMap_eq] at hzero
       linear_combination hzero
     apply no_unit_value EH hG hG' hGo hP₀
-    have : (⟨P₀.evalAt G, EH.hval G hG P₀ hP₀⟩ : ↥A) = -(a * (1 + ⟨P₀.evalAt z, hzA⟩)) := Subtype.ext (by
-      simpa using hval)
+    have : (⟨P₀.evalAt G, EH.hval G hG P₀ hP₀⟩ : ↥A) = -(a * (1 + ⟨P₀.evalAt z, hzA⟩)) := Subtype.ext (hval)
     rw [this]
     exact (haU.mul (isUnit_one_add_of_mem_maximalIdeal' _ hzm)).neg
   ·
@@ -523,7 +527,7 @@ private theorem branch_cross {G : F} (hG : G ∈ 𝒩) (hG' : O'.residue ⟨G, m
       rw [hvalG₁ P₀ hP₀] at hzero
       linear_combination hzero
     apply no_unit_value EH hG hG' hGo hP₀
-    have : (⟨P₀.evalAt G, EH.hval G hG P₀ hP₀⟩ : ↥A) = -a := Subtype.ext (by simpa using hval)
+    have : (⟨P₀.evalAt G, EH.hval G hG P₀ hP₀⟩ : ↥A) = -a := Subtype.ext (hval)
     rw [this]
     exact haU.neg
 
@@ -723,20 +727,20 @@ private theorem isUnit_R₁_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : IsUnit 
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
   exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memR₁ H w⟩, Subtype.ext (by
     have h' := congrArg Subtype.val hw
-    simpa using h')⟩
+    exact h')⟩
 
 private theorem isUnit_R₂_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : IsUnit (⟨(g : F), memR₂ H g⟩ : R₂.integers) := by
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
   exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memR₂ H w⟩, Subtype.ext (by
     have h' := congrArg Subtype.val hw
-    simpa using h')⟩
+    exact h')⟩
 
 private theorem isUnit_P_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) {P : Place L F} (hP : P ∈ S) :
     IsUnit (⟨(g : F), memP H g hP⟩ : P.toValuationSubring) := by
   obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
   exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memP H w hP⟩, Subtype.ext (by
     have h' := congrArg Subtype.val hw
-    simpa using h')⟩
+    exact h')⟩
 
 private theorem ϖA_mem : ϖA ∈ maximalIdeal ↥A := by
   rw [← IsLocalRing.residue_eq_zero_iff]
@@ -744,7 +748,7 @@ private theorem ϖA_mem : ϖA ∈ maximalIdeal ↥A := by
 
 private theorem ϖA_ne_zero : ϖA ≠ 0 := fun h => H.hϖ0 (by
   have h' := congrArg Subtype.val h
-  simpa using h')
+  exact h')
 
 private theorem not_isUnit_ϖN : ¬ IsUnit ϖN := fun h =>
   vsub_not_isUnit_algebraMap A R₁.integers R₁.algebraMap_mem_iff ϖA (ϖA_mem H) (isUnit_R₁_of_isUnit H h)
@@ -772,7 +776,7 @@ private theorem isUnit_evalAt_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) {P : Pl
   refine ⟨hgA, isUnit_iff_exists_inv.mpr ⟨⟨_, hwA⟩, Subtype.ext ?_⟩⟩
   show P.evalAt (g : F) * P.evalAt (w : F) = 1
   rw [← P.evalAt_mul_of_mem (H.hrat P hP) (memP H g hP) (memP H w hP), ← Subring.coe_mul, hw]
-  simp [Place.evalAt_one]
+  simp
 
 private theorem evalAt_mem_maximalIdeal_of_not_isUnit {g : ↥𝒩₀} (hg : ¬ IsUnit g) {P : Place L F} (hP : P ∈ S) :
     ∃ h : P.evalAt (g : F) ∈ A, (⟨_, h⟩ : ↥A) ∈ maximalIdeal ↥A :=
@@ -812,7 +816,7 @@ private theorem y_ne_zero : (y : F) ≠ 0 := fun h => by
   rcases mul_eq_zero.mp h1 with h2 | h2
   · exact H.hϖ0 (by
       have h3 := congrArg (fun t : ↥𝒩₀ => (t : F)) h2
-      simp only [SubmonoidClass.coe_pow, ZeroMemClass.coe_zero, map_pow] at h3
+      simp only [SubmonoidClass.coe_pow, ZeroMemClass.coe_zero] at h3
       rw [← map_pow, map_eq_zero] at h3
       exact (pow_eq_zero_iff (Nat.one_le_iff_ne_zero.mp (one_le_E₀ H))).mp h3)
   · exact not_isUnit_zero (h2 ▸ H.hu)
@@ -823,7 +827,7 @@ private theorem x_ne_zero : (x : F) ≠ 0 := fun h => by
   rcases mul_eq_zero.mp h1 with h2 | h2
   · exact H.hϖ0 (by
       have h3 := congrArg (fun t : ↥𝒩₀ => (t : F)) h2
-      simp only [SubmonoidClass.coe_pow, ZeroMemClass.coe_zero, map_pow] at h3
+      simp only [SubmonoidClass.coe_pow, ZeroMemClass.coe_zero] at h3
       rw [← map_pow, map_eq_zero] at h3
       exact (pow_eq_zero_iff (Nat.one_le_iff_ne_zero.mp (one_le_E₀ H))).mp h3)
   · exact not_isUnit_zero (h2 ▸ H.hu)
@@ -848,7 +852,7 @@ private theorem mem_dom_clause {P : Place L F} (hP : P ∈ S) :
   have hwv : ((w⁻¹ : (↥A)ˣ) : ↥A) * (⟨P.evalAt (u : F), huA⟩ : ↥A) = 1 := by rw [← hw, Units.inv_mul]
   have hwv' : (((w⁻¹ : (↥A)ˣ) : ↥A) : L) * P.evalAt (u : F) = 1 := by
     have := congrArg Subtype.val hwv
-    simpa using this
+    exact this
   rw [MulMemClass.coe_mul]
   calc (ϖL ^ E₀ : L) = ϖL ^ E₀ * ((((w⁻¹ : (↥A)ˣ) : ↥A) : L) * P.evalAt (u : F)) := by rw [hwv', mul_one]
     _ = (P.evalAt (x : F) * P.evalAt (y : F)) * (((w⁻¹ : (↥A)ˣ) : ↥A) : L) := by rw [h]; ring
@@ -886,7 +890,7 @@ private theorem ord_residue₂_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : x₂
     congr 1
     exact Subtype.ext (by
       have h' := congrArg Subtype.val hw
-      simpa using h')
+      exact h')
   have hg0 : R₂.residue ⟨(g : F), memR₂ H g⟩ ≠ 0 := left_ne_zero_of_mul_eq_one h1
   have hw0 : R₂.residue ⟨(w : F), memR₂ H w⟩ ≠ 0 := right_ne_zero_of_mul_eq_one h1
   have hsum : x₂.ord (R₂.residue ⟨(g : F), memR₂ H g⟩) + x₂.ord (R₂.residue ⟨(w : F), memR₂ H w⟩) = 0 := by

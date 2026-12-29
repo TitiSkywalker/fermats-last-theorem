@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_ProjSpaceCechTwist
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ProjSpaceCech_Twist_finite_cohomology
 
 set_option autoImplicit false
@@ -65,7 +71,7 @@ theorem Twist.img_face {i : ℕ} (s : Idx n (i + 1))
       = (Idx.img n s).erase (s.1 j) := by
   ext x
   simp only [Idx.img, Idx.face, mem_image, mem_univ, true_and,
-    mem_erase, Function.comp_apply]
+    mem_erase]
   constructor
   · rintro ⟨k, rfl⟩
     exact ⟨s.2.injective.ne (Fin.succAbove_ne j k), Fin.succAbove j k, rfl⟩
@@ -83,7 +89,7 @@ p2m_open_scoped "ProjSpaceCech.Twist" in
 theorem Twist.img_altOfFinset {i : ℕ} (T : Finset (Fin (n + 1)))
     (hT : T.card = i + 1) :
     Idx.img n (Twist.altOfFinset T hT) = T := by
-  simp only [Idx.img, Twist.altOfFinset]
+  simp only [Twist.altOfFinset]
   exact Finset.image_orderEmbOfFin_univ T hT
 
 p2m_open_scoped "ProjSpaceCech.Twist" in

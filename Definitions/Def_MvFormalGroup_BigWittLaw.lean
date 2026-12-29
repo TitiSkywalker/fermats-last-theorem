@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +23,7 @@ def addPoly (n : ℕ) : MvPolynomial (Fin 2 × ℕ) ℤ :=
 
 theorem aeval_addPoly {A : Type*} [CommRing A] (g : Fin 2 × ℕ → A) (n : ℕ) :
     aeval g (addPoly n) = g (0, n) + g (1, n) + ∑ i ∈ Finset.range n, g (0, i) * g (1, n - 1 - i) := by
-  simp [addPoly, map_add, map_sum, map_mul]
+  simp [addPoly, map_add, map_mul]
 
 theorem coeff_succ_mul {A : Type*} [CommRing A] {F G : PowerSeries A}
     (hF : PowerSeries.constantCoeff F = 1) (hG : PowerSeries.constantCoeff G = 1) (n : ℕ) :
@@ -48,7 +54,7 @@ theorem coeff_succ_mul_eq_aeval {A : Type*} [CommRing A] {F G : PowerSeries A}
   simp
 
 theorem constantCoeff_addPoly (n : ℕ) : constantCoeff (addPoly n) = 0 := by
-  simp [addPoly, constantCoeff_X]
+  simp [addPoly]
 
 theorem isWeightedHomogeneous_addPoly (n : ℕ) :
     IsWeightedHomogeneous (fun im : Fin 2 × ℕ => im.2 + 1) (addPoly n) (n + 1) := by
@@ -73,7 +79,7 @@ theorem addFam_eq (n : ℕ) :
   have hc : ∀ P : MvPolynomial (Fin 2 × ℕ) R,
       (P : MvPowerSeries (Fin 2 × ℕ) R) = MvPolynomial.coeToMvPowerSeries.ringHom P := fun _ => rfl
   rw [addFam, hc]
-  simp [addPoly, map_add, map_sum, map_mul]
+  simp [addPoly, map_add, map_sum]
 
 theorem constantCoeff_addFam (n : ℕ) : MvPowerSeries.constantCoeff (addFam R n) = 0 := by
   rw [addFam, ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPolynomial.coeff_coe,

@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_ModPForms_modPMod_eq_bot_of_neg
-import Theorems.Thm_ModPForms_modPCusp_eq_bot_of_neg
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_ModPForms_modPMod_eq_bot_of_neg
+public import Theorems.Thm_ModPForms_modPCusp_eq_bot_of_neg
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_heckePS_mem_modPMod
 
 set_option autoImplicit false
@@ -17,7 +22,7 @@ namespace HeckeStab
 open UpperHalfPlane
 
 theorem T_mem_Gamma0 (N : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma0 N := by
-  simp [CongruenceSubgroup.Gamma0_mem, ModularGroup.coe_T]
+  simp [ModularGroup.coe_T]
 
 theorem one_mem_strictPeriods_Gamma0 (N : ℕ) :
     (1 : ℝ) ∈ ((CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) :
@@ -48,7 +53,7 @@ theorem heckePS_add (k : ℤ) (ℓ : ℕ) (φ ψ : PowerSeries F) :
 theorem heckePS_smul (k : ℤ) (ℓ : ℕ) (a : F) (φ : PowerSeries F) :
     ModPForms.heckePS k ℓ (a • φ) = a • ModPForms.heckePS k ℓ φ := by
   ext n
-  simp only [coeff_heckePS, map_smul, smul_eq_mul]
+  simp only [coeff_heckePS, map_smul]
   split_ifs <;> ring
 
 theorem heckePS_zero_weight_of_support (ℓ : ℕ) (hℓ : ℓ.Prime) (c : ℕ → ℤ) (hc : ∀ n, 1 ≤ n → c n = 0) :

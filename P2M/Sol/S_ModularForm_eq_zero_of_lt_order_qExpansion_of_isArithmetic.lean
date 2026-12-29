@@ -1,8 +1,13 @@
-import Mathlib.NumberTheory.ModularForms.NormTrace
-import Mathlib.RingTheory.PowerSeries.Order
-import Theorems.Thm_UpperHalfPlane_qExpansion_prod
-import Theorems.Thm_ModularForm_levelOne_eq_zero_of_lt_order_qExpansion
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.NormTrace
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Theorems.Thm_UpperHalfPlane_qExpansion_prod
+public import Theorems.Thm_ModularForm_levelOne_eq_zero_of_lt_order_qExpansion
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic
 
 p2m_open "UpperHalfPlane ModularForm P2MW.S_ModularForm_eq_zero_of_lt_order_qExpansion_of_isArithmetic.ModularForm SlashInvariantForm Matrix.SpecialLinearGroup ConjAct"

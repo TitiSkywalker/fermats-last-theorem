@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_KaehlerDifferential_D_ne_zero_of_forall_pow_ne
 
 set_option autoImplicit false
@@ -70,7 +76,7 @@ theorem solution
     intro b hb
     apply hy
     have hb' : ((b : F) : k) ^ p = y ^ p := by
-      have := congrArg (fun z : F => (z : k)) hb; simpa using this
+      have := congrArg (fun z : F => (z : k)) hb; exact this
     rw [← frobenius_def, ← frobenius_def] at hb'
     rw [← frobenius_inj k p hb']
     exact b.2

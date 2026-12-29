@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Ramification
-import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
-import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Ramification
+public import Theorems.Thm_WeierstrassCurve_apply_eq_pow_det_galoisRep_of_pow_eq_one
+public import Theorems.Thm_WeierstrassCurve_det_galoisRep_surjOn_inertia
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mem_inertiaSubgroup_cycloLift_ne_one
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y
@@ -44,7 +49,7 @@ theorem det_eq_cycloPinned (W : WeierstrassCurve ℚ) [W.IsElliptic] (p : ℕ) (
     have hu : IsPrimitiveRoot (hζ.isUnit hp.ne_zero).unit p := hζ.isUnit_unit hp.ne_zero
     have h1' : (hζ.isUnit hp.ne_zero).unit ^ d.val = (hζ.isUnit hp.ne_zero).unit ^ (n σ) := by
       ext
-      simpa [Units.val_pow_eq_pow_val] using h1
+      simpa using h1
     have h := pow_eq_pow_iff_modEq.1 h1'
     rwa [← hu.eq_orderOf] at h
   have h2 : ((d.val : ℕ) : ZMod p) = (n σ : ZMod p) := (ZMod.natCast_eq_natCast_iff _ _ _).2 hmod
@@ -54,8 +59,7 @@ theorem det_eq_cycloPinned (W : WeierstrassCurve ℚ) [W.IsElliptic] (p : ℕ) (
 def auxCurve : WeierstrassCurve ℤ := ⟨0, 0, 0, -1, 0⟩
 
 theorem auxCurve_Δ : auxCurve.Δ = 64 := by
-  simp [auxCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-    WeierstrassCurve.b₈]
+  simp [auxCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]
 
 theorem auxCurve_Δ_ne_zero : auxCurve.Δ ≠ 0 := by
   rw [auxCurve_Δ]; norm_num

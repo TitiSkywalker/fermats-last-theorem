@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_integralClosure_uvCrossingModel_pow_of_pow_eq_unit_mul_U
-import Theorems.Thm_ModularCurve_UVCrossingModel_isIntegrallyClosed_of_uniformizer_pow_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_exists_pow_eq_unit_mul_U_of_isCyclic_of_isUnramifiedAt_of_residue_thicknessOne
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_ringEquiv_integralClosure_uvCrossingModel_pow_of_pow_eq_unit_mul_U
+public import Theorems.Thm_ModularCurve_UVCrossingModel_exists_pow_eq_unit_mul_U_of_isCyclic_of_isUnramifiedAt_of_residue_thicknessOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_exists_ringEquiv_uvCrossingModel_of_isGalois_of_isCyclic_of_isUnramifiedAt_of_residue
 
 set_option autoImplicit false
@@ -65,8 +69,7 @@ theorem solution
       (Q.comap (algebraMap (UVCrossingModel W (π ^ (1 * n))) ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F))).height = 1 → Algebra.IsUnramifiedAt (UVCrossingModel W (π ^ (1 * n))) Q := by
     intro Q _ hQ
 
-    have hιalg : (algebraMap (UVCrossingModel W (π ^ (1 * n))) ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)) = (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)).comp (algebraMap (UVCrossingModel W (π ^ (1 * n))) B) := by
-      exact RingHom.ext fun r => (ιₐ.commutes r).symm
+    have hιalg : (algebraMap (UVCrossingModel W (π ^ (1 * n))) ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)) = (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)).comp (algebraMap (UVCrossingModel W (π ^ (1 * n))) B) := RingHom.ext fun r => (ιₐ.commutes r).symm
     have h𝔭 : (Q.comap (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F))).comap (algebraMap (UVCrossingModel W (π ^ (1 * n))) B) =
         Q.comap (algebraMap (UVCrossingModel W (π ^ (1 * n))) ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)) := by
       rw [hιalg, ← Ideal.comap_comap]
@@ -76,7 +79,7 @@ theorem solution
     have hIJ : Q.comap (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)) = Q.comap (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)) := rfl
     let f := Localization.localRingHom (Q.comap (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F))) Q (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F)) rfl
     have hQ' : Q = (Q.comap (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F))).comap (ιₐ.symm : ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F) →+* B) := by
-      ext x; simp [Ideal.mem_comap]
+      ext x; simp
     let g := Localization.localRingHom Q (Q.comap (ιₐ : B →+* ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F))) (ιₐ.symm : ↥(integralClosure (UVCrossingModel W (π ^ (1 * n))) F) →+* B) hQ'
     have hf : ∀ x : B, f (algebraMap B _ x) = algebraMap _ _ (ιₐ x) := fun x =>
       Localization.localRingHom_to_map _ _ _ rfl x

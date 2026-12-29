@@ -1,7 +1,13 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchTestFactor_isArchFactorBiFinite_tendsto_integral_of_mem_archCutSubmodule
 
 set_option autoImplicit false
@@ -179,7 +185,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
   have hrow : ∀ x y : K,
       ‖x * m 0 0 + y * m 1 0‖ ^ 2 + ‖x * m 0 1 + y * m 1 1‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
     have h := hm.2.2
-    simp only [Set.mem_iInter, Set.mem_setOf_eq] at h
+    simp only [Set.mem_iInter] at h
     exact h
   have hr0 : ‖m 0 0‖ ^ 2 + ‖m 0 1‖ ^ 2 = 1 := by
     have h := hrow 1 0
@@ -189,7 +195,7 @@ private theorem norm_entry_le_one {m : Matrix (Fin 2) (Fin 2) K} (hm : m ∈ row
     simpa using h
   have key : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a ^ 2 + b ^ 2 = 1 → a ≤ 1 := by
     intro a b ha hb h
-    nlinarith [sq_nonneg b, sq_nonneg (a - 1)]
+    linarith [sq_nonneg b, sq_nonneg (a - 1)]
   fin_cases i <;> fin_cases j
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) hr0
   · exact key _ _ (norm_nonneg _) (norm_nonneg _) (by rw [add_comm]; exact hr0)
@@ -983,7 +989,7 @@ private theorem mem_typeSubmodule_of_isRightEquivariantOn {ι : H →* G} (hι :
     { toFun := fun w x => ℓ' (QuotientGroup.mk x) (ρ (cosetCoord ι x) w)
       map_add' := fun w₁ w₂ => funext fun x => by simp only [map_add, Pi.add_apply]
       map_smul' := fun a w => funext fun x => by
-        simp only [map_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply] }
+        simp only [map_smul, Pi.smul_apply, RingHom.id_apply] }
   have hT : AutomorphicForm.IsRightEquivariant ι ρ T := by
     intro k w x
     show ℓ' (QuotientGroup.mk x) (ρ (cosetCoord ι x) (ρ k w)) =
@@ -1363,7 +1369,7 @@ private theorem dualCoeffFun_transRep_mem_iSup {J : Type*} {W : J → Type*} [�
   have hS'mem : ∀ ν : ∀ a : t, Module.Dual ℂ (W (i a)),
       ν ∈ S' ↔ ∃ l : Module.Dual ℂ E, ∀ w : Q, glue ν (w : ∀ a : t, W (i a)) = l (q w) := by
     intro ν
-    simp only [S', Submodule.mem_comap, LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [S', LinearMap.mem_range, LinearMap.comp_apply, LinearEquiv.coe_coe]
     constructor
     · rintro ⟨l, hl⟩
       refine ⟨l, fun w => ?_⟩
@@ -1823,7 +1829,7 @@ private theorem dotProduct_Mint_mulVec (x y : m → ℂ) {Φ : Kc → Matrix m m
     x ⬝ᵥ (Mint μ Φ *ᵥ y) = ∫ κ, x ⬝ᵥ (Φ κ *ᵥ y) ∂μ := by
   have hI : ∀ i j, Integrable (fun κ => Φ κ i j) μ := fun i j =>
     integrable_of_continuous μ (continuous_apply_apply_of_continuous hΦ i j)
-  simp only [dotProduct, Matrix.mulVec, Mint_apply, Finset.mul_sum]
+  simp only [dotProduct, Matrix.mulVec, Finset.mul_sum]
   rw [integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ =>
     ((hI i j).mul_const _).const_mul _]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -2119,8 +2125,7 @@ private theorem exists_reproducer :
       _ = v x := by
           have h2 : (⟨v, hv⟩ : E) = ∑ j, r j • b j := (b.sum_repr _).symm
           have h3 := congrArg (fun w : E => (w : G → ℂ) x) h2
-          simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply,
-            smul_eq_mul] at h3
+          simp only [Submodule.coe_sum, Finset.sum_apply, Submodule.coe_smul, Pi.smul_apply] at h3
           exact h3.symm
   simp_rw [he] at key
   exact key
@@ -2288,7 +2293,7 @@ private theorem dconvWith_smul_left (c : ℂ) (y : H) : dconvWith μ a (c • u)
   unfold dconvWith
   rw [show (fun p : Kc × Kc => (c • u) p.1 * e₂ p.2 * ψ ((a p.1)⁻¹ * y * (a p.2)⁻¹)) =
       fun p => c * (u p.1 * e₂ p.2 * ψ ((a p.1)⁻¹ * y * (a p.2)⁻¹)) from
-    funext fun p => by simp only [Pi.smul_apply, smul_eq_mul]; ring]
+    funext fun p => by simp only [Pi.smul_apply]; ring]
   exact integral_const_mul c _
 
 end Linear

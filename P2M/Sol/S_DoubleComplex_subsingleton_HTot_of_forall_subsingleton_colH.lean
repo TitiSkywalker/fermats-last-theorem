@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DoubleComplex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DoubleComplex
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_DoubleComplex_subsingleton_HTot_of_forall_subsingleton_colH
 
 set_option autoImplicit false
@@ -63,7 +69,7 @@ theorem dTot_single_eq_zero {n k q' : ℕ} (hk : k + q' = n) (w : D.C k q') (j :
     have e : (Pi.single (⟨(k, q'), hk⟩ : Diag n) w : Tot D n) ⟨(p', 0), by omega⟩ = 0 :=
       Pi.single_eq_of_ne (fun e => by
         have := congrArg Subtype.val e
-        simp only [Prod.mk.injEq] at this
+        simp only at this
         omega) _
     rw [e, map_zero]
   · rw [dTot_apply_succ_succ]
@@ -95,7 +101,7 @@ theorem stair (n : ℕ)
     obtain ⟨q, hq⟩ : ∃ q, k + q = n + 1 := ⟨n + 1 - k, by omega⟩
     have hcyc : dTot D (n + 1) (c - dTot D n b) = 0 := by
       rw [map_sub, hc, zero_sub, neg_eq_zero]
-      simpa using LinearMap.congr_fun (dTot_comp_dTot D n) b
+      exact LinearMap.congr_fun (dTot_comp_dTot D n) b
     have KV : D.dV k q ((c - dTot D n b) ⟨(k, q), hq⟩) = 0 := by
       cases k with
       | zero =>
@@ -175,5 +181,4 @@ end DoubleComplex
 theorem solution
     {R : Type u} [CommRing R] (D : DoubleComplex.Bounded R)
     (h : ∀ p q : ℕ, Subsingleton (DoubleComplex.colH D p q)) (n : ℕ) :
-    Subsingleton (DoubleComplex.HTot D n) := by
-  exact DoubleComplex.Ws48ColAcyclic.subsingleton_HTot D h n
+    Subsingleton (DoubleComplex.HTot D n) := DoubleComplex.Ws48ColAcyclic.subsingleton_HTot D h n

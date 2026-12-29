@@ -1,22 +1,29 @@
-import Mathlib.NumberTheory.GaussSum
-import Mathlib.RingTheory.Norm.Defs
-import Mathlib.RingTheory.Trace.Defs
-import Mathlib.LinearAlgebra.Charpoly.Basic
-import Mathlib.LinearAlgebra.Charpoly.ToMatrix
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.FieldTheory.Minpoly.Field
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Div
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic
-import P2M.Util
+module
+public import Mathlib.NumberTheory.GaussSum
+public import Mathlib.RingTheory.Norm.Defs
+public import Mathlib.RingTheory.Trace.Defs
+public import Mathlib.LinearAlgebra.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Charpoly.ToMatrix
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+public import Mathlib.FieldTheory.Minpoly.Field
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Div
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_sum_mulChar_norm_mul_addChar_trace_eq_gaussSum_pow_three_of_finrank_eq_three
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 open Finset
 
@@ -315,19 +322,19 @@ private theorem card_multiple_roots_sigma3 (α β γ : F) :
     · have hγα : ¬γ = α := fun h => hαγ h.symm
       rw [if_pos (by simp [Finset.card_pair hαγ])]
       rw [Finset.card_eq_one]
-      exact ⟨α, by ext x; simp only [mem_filter, mem_insert, mem_singleton]; first | tauto | aesop⟩
+      exact ⟨α, by ext x; simp only [mem_insert, mem_singleton]; first | tauto | aesop⟩
   · have hβα : ¬β = α := fun h => hαβ h.symm
     by_cases hαγ : α = γ
     · subst hαγ
       rw [if_pos (by simp [Finset.card_pair hαβ, Finset.card_pair (Ne.symm hαβ)])]
       rw [Finset.card_eq_one]
-      exact ⟨α, by ext x; simp only [mem_filter, mem_insert, mem_singleton]; first | tauto | aesop⟩
+      exact ⟨α, by ext x; simp only [mem_insert, mem_singleton]; first | tauto | aesop⟩
     · have hγα : ¬γ = α := fun h => hαγ h.symm
       by_cases hβγ : β = γ
       · subst hβγ
         rw [if_pos (by simp [Finset.card_pair hαβ])]
         rw [Finset.card_eq_one]
-        exact ⟨β, by ext x; simp only [mem_filter, mem_insert, mem_singleton]; first | tauto | aesop⟩
+        exact ⟨β, by ext x; simp only [mem_insert, mem_singleton]; first | tauto | aesop⟩
       · have hγβ : ¬γ = β := fun h => hβγ h.symm
         have h3 : ({α, β, γ} : Finset F).card = 3 := Finset.card_eq_three.mpr ⟨α, β, γ, hαβ, hαγ, hβγ, rfl⟩
         rw [if_neg (by omega)]
@@ -539,7 +546,7 @@ private theorem eval_eq_of_natDegree_eq_three {p : Polynomial F} (hp : p.Monic) 
     have h := hp.leadingCoeff
     rwa [Polynomial.leadingCoeff, hdeg] at h
   rw [Polynomial.eval_eq_sum_range, hdeg]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, hlead]
+  simp only [Finset.sum_range_succ, hlead]
   ring
 
 private theorem rootCount_elemTriple_eq_zero (h3 : Module.finrank F F' = 3) {y : F'}
@@ -574,16 +581,16 @@ private noncomputable def cubicPoly (e : F × F × F) : Polynomial F :=
   Polynomial.X ^ 3 - Polynomial.C e.1 * Polynomial.X ^ 2 + Polynomial.C e.2.1 * Polynomial.X - Polynomial.C e.2.2
 
 private theorem cubicPoly_coeff_three (e : F × F × F) : (cubicPoly e).coeff 3 = 1 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_C]
 
 private theorem cubicPoly_coeff_two (e : F × F × F) : (cubicPoly e).coeff 2 = -e.1 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_C]
 
 private theorem cubicPoly_coeff_one (e : F × F × F) : (cubicPoly e).coeff 1 = e.2.1 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_C]
 
 private theorem cubicPoly_coeff_zero (e : F × F × F) : (cubicPoly e).coeff 0 = -e.2.2 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_C]
 
 private theorem cubicPoly_ne_zero (e : F × F × F) : cubicPoly e ≠ 0 := by
   intro h

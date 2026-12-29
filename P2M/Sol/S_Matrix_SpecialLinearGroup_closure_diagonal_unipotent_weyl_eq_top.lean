@@ -1,6 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Algebra.Group.Subgroup.Lattice
-import P2M.Util
+module
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Algebra.Group.Subgroup.Lattice
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_SpecialLinearGroup_closure_diagonal_unipotent_weyl_eq_top
 
 open scoped MatrixGroups
@@ -56,7 +62,7 @@ private theorem closure_eq_top :
       convert hmem using 2
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [nk, dk, Matrix.SpecialLinearGroup.coe_mul, hc, hd, mul_assoc]
+        simp [nk, dk, hc, hd, mul_assoc]
       try field_simp
     · have hc' : c ≠ 0 := hc
       have hcinv : (-c⁻¹ : K) ≠ 0 := neg_ne_zero.mpr (inv_ne_zero hc)
@@ -71,7 +77,7 @@ private theorem closure_eq_top :
       convert hmem using 2
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j <;>
-        simp [nk, dk, wk, Matrix.SpecialLinearGroup.coe_mul, inv_neg, inv_inv, mul_assoc] <;>
+        simp [nk, dk, wk, Matrix.SpecialLinearGroup.coe_mul, inv_neg, mul_assoc] <;>
         (try field_simp)
       try rw [sub_eq_iff_eq_add.mp hdet, neg_add_cancel_left]
 

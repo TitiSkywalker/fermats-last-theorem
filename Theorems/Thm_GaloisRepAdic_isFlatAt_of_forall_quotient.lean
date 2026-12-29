@@ -1,6 +1,12 @@
-import Definitions.Def_GaloisRep_Flat
-import P2M.Util
-import P2M.Sol.S_GaloisRepAdic_isFlatAt_of_forall_quotient
+module
+public import Definitions.Def_GaloisRep_Flat
+public import P2M.Util
+public import P2M.Sol.S_GaloisRepAdic_isFlatAt_of_forall_quotient
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem GaloisRepAdic.isFlatAt_of_forall_quotient {A : Type} [CommRing A]
     [IsLocalRing A] (ρ : GaloisRepAdic A) {p : ℕ}

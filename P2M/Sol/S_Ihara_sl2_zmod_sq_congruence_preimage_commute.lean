@@ -1,16 +1,22 @@
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.Module
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Definitions.Def_SchurMultiplierTrivial
-import Mathlib.Tactic.Group
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Tactic.Module
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Definitions.Def_SchurMultiplierTrivial
+public import Mathlib.Tactic.Group
+public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
+public import Mathlib.Tactic.LinearCombination
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ihara_sl2_zmod_sq_congruence_preimage_commute
 
 section Inl_W3_Remint
@@ -37,7 +43,7 @@ theorem one_add_smul_pow {R : Type*} [CommRing R] (m : ℕ) (x : R)
     refine ⟨(l : R) • (A * A) + B + x • (B * A), ?_⟩
     rw [_root_.pow_succ, hB]
     simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_assoc, mul_smul_comm,
-      smul_add, smul_smul]
+      smul_smul]
     module
 
 section Elementary
@@ -60,11 +66,11 @@ def hElt (t : Rˣ) : SL(2, R) :=
 
 theorem uElt_add (b b' : R) : uElt (b + b') = uElt b * uElt b' := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, add_comm]
 
 theorem hElt_mul (s t : Rˣ) : hElt (s * t) = hElt s * hElt t := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, mul_comm]
 
 theorem hElt_one : hElt (1 : Rˣ) = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp
@@ -80,7 +86,7 @@ theorem hElt_inv_mul_uElt_mul_hElt (t : Rˣ) (b : R) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [sl2coe_mul_rm, uElt_coe, hElt_coe, inv_inv,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Fin.isValue, Fin.zero_eta,
       Fin.mk_one]
   · linear_combination h1
@@ -169,6 +175,7 @@ section Inl_P2B_Filtration
 
 set_option autoImplicit false
 set_option Elab.async false
+set_option Elab.async true
 
 namespace Ihara
 p2m_open "Ihara"
@@ -328,7 +335,7 @@ theorem det_one_add_smul_fin_two {R : Type*} [CommRing R] (c : R)
     (1 + c • X).det = 1 + c * Matrix.trace X + c ^ 2 * X.det := by
   rw [Matrix.one_fin_two, Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   ring
 
@@ -396,19 +403,19 @@ omit [NeZero q] in
 theorem kE_mem : kE q ∈ congFilt q 2 1 :=
   (mem_congFilt_iff q 2).mpr ⟨!![0, 1; 0, 0], by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [kE, uElt, pow_one, Matrix.one_fin_two]⟩
+      simp [kE, uElt, Matrix.one_fin_two]⟩
 
 omit [NeZero q] in
 theorem kF_mem : kF q ∈ congFilt q 2 1 :=
   (mem_congFilt_iff q 2).mpr ⟨!![0, 0; 1, 0], by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [kF, vElt, pow_one, Matrix.one_fin_two]⟩
+      simp [kF, pow_one, Matrix.one_fin_two]⟩
 
 omit [NeZero q] in
 theorem kH_mem : kH q ∈ congFilt q 2 1 :=
   (mem_congFilt_iff q 2).mpr ⟨!![1, 0; 0, -1], by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [kH_coe, pow_one, Matrix.one_fin_two, sub_eq_add_neg]⟩
+      simp [kH_coe, Matrix.one_fin_two, sub_eq_add_neg]⟩
 
 omit [NeZero q] in
 
@@ -438,7 +445,7 @@ theorem uElt_pow {R : Type*} [CommRing R] (b : R) (n : ℕ) :
   induction n with
   | zero =>
     apply Matrix.SpecialLinearGroup.ext; intro i j
-    simp [uElt, Matrix.one_fin_two]
+    simp [Matrix.one_fin_two]
   | succ k ih =>
     rw [_root_.pow_succ, ih, ← uElt_add, Nat.cast_succ, add_mul, one_mul]
 
@@ -646,7 +653,7 @@ theorem comap_congFilt_one_commute (π : E →* SL(2, ZMod (q ^ 2)))
   set K := congFilt q 2 1 with hKdef
   set W := K.comap π with hW
   have hKW : ∀ a ∈ K, ∃ x ∈ W, π x = a := fun a ha => by
-    obtain ⟨x, hx⟩ := hsurj a; exact ⟨x, by simp [hW, Subgroup.mem_comap, hx, ha], hx⟩
+    obtain ⟨x, hx⟩ := hsurj a; exact ⟨x, by simp [hW, hx, ha], hx⟩
   have hβcen : ∀ x ∈ W, ∀ y ∈ W, ⁅x, y⁆ ∈ Subgroup.center E := fun x hx y hy => by
     apply hcen
     rw [MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_commute]

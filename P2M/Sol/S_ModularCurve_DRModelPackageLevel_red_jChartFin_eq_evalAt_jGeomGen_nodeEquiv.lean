@@ -1,18 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_ValuationSubring_ReduceAt
-import Definitions.Def_WeierstrassCurve_ReductionMap
-import Definitions.Def_ModularCurve_SupersingularNodePlaces
-import Definitions.Def_ModularCurve_CoeffSemilinearAut
-import Definitions.Def_ModularCurve_PlaceSpecialization
-import Definitions.Def_ModularCurve_GlueData
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_ModularCurve_CharPReduction
-import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
-import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_JZeroNeronObjectAtP
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_ValuationSubring_ReduceAt
+public import Definitions.Def_ModularCurve_CoeffSemilinearAut
+public import Definitions.Def_ModularCurve_PlaceSpecialization
+public import Definitions.Def_ModularCurve_GlueData
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_ModularCurve_DRModelPackageLevelAPI
+public import Theorems.Thm_AlgebraicCurve_CurveModel_ffEquiv_symm_mem_and_evalAt_pointEquivPlace_eq_stalkClosedPointTo
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_red_jChartFin_eq_evalAt_jGeomGen_nodeEquiv
 
 set_option autoImplicit false
@@ -124,7 +126,7 @@ theorem section_eq_comp_efib_comp0 (𝔓 : DRModelPackageLevel N₀ p hpN₀)
   have hinv : (𝔓.efib κ toκ).base ((inv (𝔓.efib κ toκ)).base y0) = y0 := by
     have := Scheme.Hom.comp_apply (inv (𝔓.efib κ toκ)) (𝔓.efib κ toκ) y0
     rw [IsIso.inv_hom_id] at this
-    simpa using this.symm
+    exact this.symm
   refine ext_of_apply_closedPoint_eq (pullback.snd (toBase N₀ p) (Spec.map (CommRingCat.ofHom toκ))) h₂ ?_ ?_
   · rw [Category.assoc, Category.assoc, 𝔓.comp_over κ toκ 0, 𝔓.hefib κ toκ]
     exact pt.2

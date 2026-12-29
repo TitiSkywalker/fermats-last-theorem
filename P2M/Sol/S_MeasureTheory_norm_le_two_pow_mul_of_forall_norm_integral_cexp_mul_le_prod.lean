@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_norm_le_two_pow_mul_of_forall_norm_integral_cexp_mul_le_prod
 
 set_option autoImplicit false
@@ -40,7 +46,7 @@ lemma integral_w : ∫ t : ℝ, (1 + |t|)⁻¹ ^ 2 = 2 := by
 lemma w_le (η : ℝ) : (1 + |η|)⁻¹ ^ 2 ≤ (1 + η ^ 2)⁻¹ := by
   rw [inv_pow]
   apply inv_anti₀ (by positivity)
-  nlinarith [abs_nonneg η, sq_abs η]
+  linarith [abs_nonneg η, sq_abs η]
 
 lemma integrable_w : Integrable (fun η : ℝ => (1 + |η|)⁻¹ ^ 2) := by
   refine (integrable_inv_one_add_sq).mono' continuous_w.aestronglyMeasurable (ae_of_all _ fun η => ?_)
@@ -83,7 +89,7 @@ lemma fourier_transport (f : (Fin r → ℝ) → ℂ) (w : EuclideanSpace ℝ (F
       ∫ y : Fin r → ℝ, Complex.exp (-(2 * Real.pi * Complex.I * ((∑ k, (WithLp.ofLp w) k * y k : ℝ) : ℂ))) * f y := by
   rw [Real.fourier_eq', ← mp_toLp.integral_comp me_toLp]
   refine integral_congr_ae (ae_of_all _ fun y => ?_)
-  simp only [WithLp.ofLp_toLp, PiLp.inner_apply, smul_eq_mul]
+  simp only [WithLp.ofLp_toLp, PiLp.inner_apply]
   congr 1
   congr 1
   push_cast

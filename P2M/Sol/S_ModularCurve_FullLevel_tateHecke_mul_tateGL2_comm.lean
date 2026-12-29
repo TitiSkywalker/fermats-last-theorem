@@ -1,13 +1,17 @@
-import Mathlib
-import Definitions.Def_ModularCurve_FullLevelJacobian
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
-import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
-import Theorems.Thm_ModularCurve_surjective_specialLinearGroup_map_zmod
-import Theorems.Thm_ModularCurve_FullLevel_eval_gl2Jac_scalarElem_eq_diamondHBar_inv_eval_pow
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_pushforwardAlong_smul
-import Theorems.Thm_ModularCurve_FullLevel_exists_algEquiv_intertwinesAlong_heckeAlphaHBar_heckeBetaHBar_levelAutBar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_FullLevelJacobian
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_mul
+public import Theorems.Thm_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj
+public import Theorems.Thm_ModularCurve_FullLevel_eval_gl2Jac_scalarElem_eq_diamondHBar_inv_eval_pow
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pullbackAlong_smul
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_pushforwardAlong_smul
+public import Theorems.Thm_ModularCurve_FullLevel_exists_algEquiv_intertwinesAlong_heckeAlphaHBar_heckeBetaHBar_levelAutBar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_FullLevel_tateHecke_mul_tateGL2_comm
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff
@@ -99,13 +103,13 @@ theorem exists_crt {P M₁ : ℕ} [NeZero P] [NeZero M₁] (hcop : Nat.Coprime P
   obtain ⟨g₁, hg₁⟩ := ModularCurve.surjective_specialLinearGroup_map_zmod n Y
   have hent : ∀ i j : Fin 2, (SLq n g₁) i j = Y i j := fun i j => by rw [← hg₁]
   have h00 : (n : ℤ) ∣ (e * g 0 0 + f) - g₁ 0 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 0 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 0 0)
   have h01 : (n : ℤ) ∣ (e * g 0 1) - g₁ 0 1 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 0 1)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 0 1)
   have h10 : (n : ℤ) ∣ (e * g 1 0) - g₁ 1 0 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 1 0)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 1 0)
   have h11 : (n : ℤ) ∣ (e * g 1 1 + f) - g₁ 1 1 :=
-    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [SLq_apply, Y] using hent 1 1)
+    (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ _).mp (by simpa [Y] using hent 1 1)
   have hPn : (P : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_right _ _
   have hMn : (M₁ : ℤ) ∣ n := by rw [hn]; push_cast; exact dvd_mul_left _ _
   have hPe : (P : ℤ) ∣ e - 1 := ⟨-x, by rw [he]; linear_combination hxy⟩
@@ -286,9 +290,9 @@ theorem scalarElem_eq (u : (ZMod q)ˣ) :
   change Matrix.scalar (Fin 2) (u : ZMod q) =
     !![(u : ZMod q), 0; 0, ((u⁻¹ : (ZMod q)ˣ) : ZMod q)] * !![1, 0; 0, ((u ^ 2 : (ZMod q)ˣ) : ZMod q)]
   rw [Matrix.mul_fin_two]
-  simp only [mul_one, mul_zero, add_zero, zero_add, zero_mul, h11]
+  simp only [mul_zero, add_zero, zero_add, zero_mul, h11]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply]
 
 abbrev slE (γ : SL(2, ℤ)) : AddMonoid.End (Jac q M') := slJac q M' γ
 
@@ -481,7 +485,7 @@ theorem heckeGenJac_mul_slJac (ℓ : ℕ) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0
     have e10 : x₀ 1 0 / ℓ * ℓ = x₀ 1 0 := Int.ediv_mul_cancel hℓ10
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hx₀'_def, upL, Matrix.mul_apply, Fin.sum_univ_two, e10, mul_comm]
+      simp [hx₀'_def, upL, Matrix.mul_apply, e10, mul_comm]
 
   have hT : ∀ z : jacComp q M',
       heckeOperatorHAlong (AlgebraicClosure ℚ) (q ^ 2 * M') (levelH q M') ℓ (levelOp q M' ζ x₀' z) =
@@ -514,14 +518,13 @@ theorem heckeGenJac_mul_slJac (ℓ : ℕ) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0
       rw [hxe 0 0]; rfl
     · show ((((ℓ : ℤ) * x₀ 0 1 : ℤ)) : ZMod q) = (SLq q g) 0 1 * V
       rw [Int.cast_mul, hℓU, hxe 0 1]
-      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one]
+      simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one]
       linear_combination ((SLq q g) 0 1 * V) * hUV
     · show (((x₀ 1 0 / ℓ : ℤ)) : ZMod q) = U * (SLq q g) 1 0
       have hmul : (ℓ : ℤ) * (x₀ 1 0 / ℓ) = x₀ 1 0 := Int.mul_ediv_cancel' hℓ10
       have hcast : ((ℓ : ℤ) : ZMod q) * (((x₀ 1 0 / ℓ : ℤ)) : ZMod q) = U * (SLq q g) 1 0 * U := by
         rw [← Int.cast_mul, hmul, hxe 1 0]
-        simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+        simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
           Matrix.cons_val_fin_one]
       rw [hℓU] at hcast
       linear_combination V * hcast - ((((x₀ 1 0 / ℓ : ℤ)) : ZMod q) - (SLq q g) 1 0 * U) * hVU

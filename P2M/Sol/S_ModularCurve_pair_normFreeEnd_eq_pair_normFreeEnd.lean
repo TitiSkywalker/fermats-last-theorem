@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
-import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
-import Theorems.Thm_ModularCurve_diamondOneBar_mul_of_coprime
-import Theorems.Thm_ModularCurve_heckeDiamondInputsAll
-import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_pair_semilinearSmul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1PrimitiveSpecializationAtP
+public import Definitions.Def_AlgebraicCurve_FunctionFieldWeilPairingDivisorial
+public import Theorems.Thm_ModularCurve_diamondOneBar_mul_of_coprime
+public import Theorems.Thm_ModularCurve_heckeDiamondInputsAll
+public import Theorems.Thm_AlgebraicCurve_DivisorialWeilPairingData_pair_semilinearSmul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_pair_normFreeEnd_eq_pair_normFreeEnd
 attribute [-instance] AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Place.congrEquiv_symm_apply AlgebraicCurve.RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal AlgebraicCurve.Place.congrRingEquiv_toValuationSubring AlgebraicCurve.Place.congrEquiv_apply AlgebraicCurve.Place.coe_comapSymmRingEquiv_apply AlgebraicCurve.RationalFunctionField.deg_placeOfPoint AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single ModularCurve.evalAtJInt_X ModularCurve.evalAtJMod_X ModularCurve.jqNMod_one AlgebraicCurve.Place.placeOfPrime_toValuationSubring
@@ -89,7 +94,7 @@ theorem key (pr : Pic0.torsion K F n → Pic0.torsion K F n → K) (hne : ∀ a 
   have h : prL pr hne haddL b (m • a - ∑ i ∈ S, G i • a) = prR pr hne haddR a (m • b - ∑ i ∈ S, G i • b) := by
     rw [map_sub, map_sub, map_nsmul, map_nsmul, map_sum, map_sum, h1, h2]
   have h' := congrArg (fun u : Additive Kˣ => ((Additive.toMul u : Kˣ) : K)) h
-  simp only [prL_apply, prR_apply, toMul_ofMul, val_prU] at h'
+  simp only [prL_apply, toMul_ofMul, val_prU] at h'
   exact h'
 
 end Abstract

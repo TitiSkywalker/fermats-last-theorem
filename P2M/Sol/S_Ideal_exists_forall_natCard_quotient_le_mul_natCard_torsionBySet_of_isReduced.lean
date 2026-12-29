@@ -1,8 +1,13 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_linearMap_apply_mul_eq_zero_imp_of_isReduced
-import Theorems.Thm_CharacterModule_natCard_eq_of_finite
-import Theorems.Thm_Submodule_natCard_torsionBy_quotient_eq_pow_finrank
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_linearMap_apply_mul_eq_zero_imp_of_isReduced
+public import Theorems.Thm_CharacterModule_natCard_eq_of_finite
+public import Theorems.Thm_Submodule_natCard_torsionBy_quotient_eq_pow_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_exists_forall_natCard_quotient_le_mul_natCard_torsionBySet_of_isReduced
 
 open scoped TensorProduct
@@ -74,7 +79,7 @@ theorem exists_intForm [IsReduced B] :
   have hl₀ : ∀ x, (l₀ x : ℚ) = (D : ℚ) * l x := fun x => by
     have := LinearMap.congr_fun hcomp x
     simp only [LinearMap.coe_comp, Function.comp_apply, AddMonoidHom.coe_toIntLinearMap,
-      Int.coe_castAddHom, LinearMap.smul_apply, zsmul_eq_mul, Int.cast_natCast] at this
+      Int.coe_castAddHom, LinearMap.smul_apply, Int.cast_natCast] at this
     exact this
   refine ⟨l₀, fun x hx => hl x fun y => ?_⟩
   have h := hl₀ (x * y)
@@ -97,7 +102,7 @@ theorem l₀_mul_basis (x : B) (j : Fin r) :
     l₀ (x * b j) = Matrix.vecMul (⇑(b.repr x)) (gram b l₀) j := by
   conv_lhs => rw [← b.sum_repr x]
   rw [Finset.sum_mul, map_sum]
-  simp only [Matrix.vecMul, dotProduct, gram_apply]
+  simp only [Matrix.vecMul, gram_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_mul_assoc, map_zsmul, smul_eq_mul]
 
@@ -144,7 +149,7 @@ theorem natAbs_det_mul_mem (n : ℕ) (z : B) (hz : ∀ y : B, (n : ℤ) ∣ l₀
     have := congrFun h2 i
     simp only [Pi.smul_apply, smul_eq_mul] at this
     rw [← this]
-    simp only [Matrix.vecMul, dotProduct]
+    simp only [Matrix.vecMul]
     exact Finset.dvd_sum fun j _ => (h1 j).mul_right _
   have h4 : ((gram b l₀).det : B) * z = ∑ i, ((gram b l₀).det * c i) • b i := by
     conv_lhs => rw [← b.sum_repr z]

@@ -1,20 +1,20 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_SigmaAdelicAction
-import Definitions.Def_AutomorphicForm_SigmaCentralizer
-import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_TwistedNormClasses
-import Theorems.Thm_AutomorphicForm_hasSum_setIntegral_setIntegral_twistedOrbital_of_normClass_elliptic_or_central
-import Theorems.Thm_AutomorphicForm_hasSum_setIntegral_sigmaCentralizer_of_lintegral_tsum_enorm_lt_top
-import Theorems.Thm_AutomorphicForm_lintegral_lintegral_tsum_enorm_twistedKernel_normClass_elliptic_or_central_lt_top
-import Theorems.Thm_AutomorphicForm_finite_sep_exists_twistedKernelSummand_ne_zero_of_hasCompactSupport
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
-import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_NumberField_AdelicHaar
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_SigmaAdelicAction
+public import Definitions.Def_AutomorphicForm_SigmaCentralizer
+public import Definitions.Def_AutomorphicForm_GL2ConjugacyCells
+public import Definitions.Def_AutomorphicForm_AdelicLsXi
+public import Definitions.Def_TwistedNormClasses
+public import Theorems.Thm_AutomorphicForm_hasSum_setIntegral_setIntegral_twistedOrbital_of_normClass_elliptic_or_central
+public import Theorems.Thm_AutomorphicForm_lintegral_lintegral_tsum_enorm_twistedKernel_normClass_elliptic_or_central_lt_top
+public import Theorems.Thm_AutomorphicForm_finite_sep_exists_twistedKernelSummand_ne_zero_of_hasCompactSupport
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_iUnion_inv_smul_of_leftCosetRepresentatives
+public import Theorems.Thm_MeasureTheory_IsFundamentalDomain_setLIntegral_iUnion_inv_smul_eq_and_setIntegral_eq_of_leftCosetRepresentatives
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_setIntegral_twistedCentralEllipticFold_eq_finsum_inv_card_mul_setIntegral_sigmaCentralizerDomain
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty RestrictedProduct.instIsDirectLimit' RestrictedProduct.instIsDirectLimit RestrictedProduct.instNonemptyOrderDualElemSetSets_definitions RestrictedProduct.instDirectedSystem RestrictedProduct.instDirectedSystemCoeSubmoduleCoeLinearMapIdInclusionLinearMap RestrictedProduct.directed RestrictedProduct.instDirectedSystemOrderDualElemSetSetsCoeSubmodulePrincipalValMemCoeLinearMapIdInclusionLinearMap M4aHerbrand.Bridge.sigmaCompactSpace_finiteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_adeleRing M4aHerbrand.Bridge.sigmaCompactSpace_infiniteAdeleRing M4aHerbrand.Bridge.sigmaCompactSpace_completion M4aHerbrand.Bridge.instT2SpaceAdeleRing instMeasurableSpaceRestrictedProduct_definitions instBorelSpaceRestrictedProduct_definitions MeasureTheory.instMeasurableNegSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableMulSubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemSubgroup_definitions MeasureTheory.instMeasurableMul₂SubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableAddSubtypeMemAddSubgroup_definitions MeasureTheory.instMeasurableInvSubtypeMemSubgroup_definitions M4aHerbrand.isMulCommutative_ideleClassGroup M4aHerbrand.isMulCommutative_sIdeleClassGroup
@@ -94,7 +94,7 @@ abbrev gammaHom (σ : L ≃ₐ[F] L) : Lˣ →* Lˣ := Units.map ((σ : L →+* 
 
 theorem gammaHom_apply (σ : L ≃ₐ[F] L) (w : Lˣ) :
     gammaHom σ w = Units.map ((σ : L →+* L) : L →* L) w * w⁻¹ := by
-  simp [gammaHom, div_eq_mul_inv]
+  simp [div_eq_mul_inv]
 
 theorem gammaHom_mem_stabU (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (w : Lˣ) :
     gammaHom σ w ∈ stabU σ δ₀ := by
@@ -111,14 +111,14 @@ theorem mk_sc_mul_eq_mk_sc_mul_iff (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (
     calc sc (u⁻¹ * u') * δ₀ = sc u⁻¹ * (sc u' * δ₀) := by rw [map_mul, mul_assoc]
       _ = sc u⁻¹ * (h⁻¹ * (sc u * δ₀) * σG σ h) := by rw [hh]
       _ = sc u⁻¹ * (sc u * (h⁻¹ * δ₀ * σG σ h)) := by
-          congr 1; simp only [mul_assoc, mul_sc_left, mul_sc, one_mul]
+          congr 1; simp only [mul_assoc, mul_sc_left, one_mul]
       _ = h⁻¹ * δ₀ * σG σ h := by rw [← mul_assoc, ← map_mul, inv_mul_cancel, map_one, one_mul]
   · rintro ⟨h, hh⟩
     refine ⟨h, ?_⟩
     calc sc u' * δ₀ = sc u * (sc (u⁻¹ * u') * δ₀) := by
           rw [← mul_assoc, ← map_mul, mul_inv_cancel_left]
       _ = sc u * (h⁻¹ * δ₀ * σG σ h) := by rw [hh]
-      _ = h⁻¹ * (sc u * δ₀) * σG σ h := by simp only [mul_assoc, mul_sc_left, mul_sc, one_mul]
+      _ = h⁻¹ * (sc u * δ₀) * σG σ h := by simp only [mul_assoc, mul_sc_left, one_mul]
 
 theorem mk_σG (σ : L ≃ₐ[F] L) (δ : GL (Fin 2) L) :
     SigmaConjClasses.mk σ (σG σ δ) = SigmaConjClasses.mk σ δ := by
@@ -131,14 +131,14 @@ theorem mk_sc_map_mul (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (u : Lˣ) :
   rw [← mk_σG σ (sc u * δ₀), map_mul, σG_sc]
 
   refine SigmaConjClasses.mk_eq_mk_iff_exists_eq_inv_mul_mul_map.mpr ⟨δ₀, ?_⟩
-  simp only [mul_assoc, mul_sc_left, mul_sc, one_mul]
+  simp only [mul_assoc, mul_sc_left, mul_sc]
   rw [inv_mul_cancel_left]
 
 theorem map_mem_stabU_iff (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (u : Lˣ) :
     Units.map ((σ : L →+* L) : L →* L) u ∈ stabU σ δ₀ ↔ u ∈ stabU σ δ₀ := by
   have h1 := mk_sc_mul_eq_mk_sc_mul_iff σ δ₀ 1 u
   have h2 := mk_sc_mul_eq_mk_sc_mul_iff σ δ₀ 1 (Units.map ((σ : L →+* L) : L →* L) u)
-  simp only [inv_one, one_mul, map_one] at h1 h2
+  simp only [inv_one, one_mul] at h1 h2
   rw [← h1, ← h2, mk_sc_map_mul]
 
 theorem symm_map_mem_stabU_iff (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (u : Lˣ) :
@@ -153,7 +153,7 @@ theorem sigmaCentralizer_sc_mul (σ : L ≃ₐ[F] L) (u : Lˣ) (δ : GL (Fin 2) 
   ext t
   rw [AutomorphicForm.mem_sigmaCentralizer_iff, AutomorphicForm.mem_sigmaCentralizer_iff]
   have : t * (sc u * δ) * (σG σ t)⁻¹ = sc u * (t * δ * (σG σ t)⁻¹) := by
-    simp only [mul_assoc, mul_sc_left, mul_sc, one_mul]
+    simp only [mul_assoc, mul_sc_left, one_mul]
   rw [this]
   constructor
   · intro h; exact mul_left_cancel h
@@ -167,7 +167,7 @@ theorem sq_eq_of_mem_stabU (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) {u : Lˣ}
   rw [map_mul, map_mul, map_mul, map_inv, Matrix.GeneralLinearGroup.map_det] at this
   have hsc : Matrix.GeneralLinearGroup.det (sc u : GL (Fin 2) L) = u ^ 2 := by
     apply Units.ext
-    simp [pow_two]
+    simp
   rw [hsc] at this
   have hcomm : (Matrix.GeneralLinearGroup.det h)⁻¹ * Matrix.GeneralLinearGroup.det δ₀ *
       Units.map ((σ : L →+* L) : L →* L) (Matrix.GeneralLinearGroup.det h) =
@@ -223,7 +223,7 @@ theorem isNormRep_sc_mul {σ : L ≃ₐ[F] L} (hgen : ∀ τ : L ≃ₐ[F] L, τ
       sigmaNormPow (σG σ) (Module.finrank F L) δ) * P =
       sc (sigmaNormPow (Units.map ((σ : L →+* L) : L →* L)) (Module.finrank F L) u) *
         (P⁻¹ * sigmaNormPow (σG σ) (Module.finrank F L) δ * P) := by
-    simp only [mul_assoc, mul_sc_left, mul_sc, one_mul]
+    simp only [mul_assoc, mul_sc_left, mul_sc]
   rw [hnorm]
   erw [hP]
   congr 1
@@ -252,7 +252,7 @@ theorem scalar_mul_mem_cells {γ : GL (Fin 2) F} (a : Fˣ)
     intro b hb
     apply hγ (b / a)
     rw [Polynomial.IsRoot, Matrix.charpoly_fin_two] at hb ⊢
-    simp only [Matrix.smul_apply, smul_eq_mul, Matrix.trace_fin_two, Matrix.det_fin_two,
+    simp only [Matrix.smul_apply, Matrix.trace_fin_two, Matrix.det_fin_two,
       Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X,
       Polynomial.eval_mul, Polynomial.eval_C] at hb ⊢
     have ha : (a : F) ≠ 0 := a.ne_zero
@@ -312,7 +312,7 @@ theorem mem_range_gammaHom_of_norm_eq_one {σ : L ≃ₐ[F] L} (hgen : ∀ τ : 
   rw [gammaHom_apply, Units.val_mul, coe_units_map]
   push_cast
   rw [← hy]
-  simp [div_eq_mul_inv, AlgEquiv.smul_units_def, mul_comm]
+  simp [div_eq_mul_inv, mul_comm]
 
 theorem finite_stabQuot {σ : L ≃ₐ[F] L} (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
     (δ₀ : GL (Fin 2) L) :
@@ -467,7 +467,7 @@ theorem centralScalar_comm (w : (AdeleRing (𝓞 L) L)ˣ) (y : AutomorphicForm.A
 theorem globalPoints_sc (u : Lˣ) :
     AutomorphicForm.globalPoints (𝓞 L) L (sc u) = AutomorphicForm.centralScalar (𝓞 L) L (princ L u) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.globalPoints, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change algebraMap L (AdeleRing (𝓞 L) L) (Matrix.scalar (Fin 2) (u : L) i j) =
     Matrix.scalar (Fin 2) (algebraMap L (AdeleRing (𝓞 L) L) (u : L)) i j
@@ -491,7 +491,7 @@ theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
       AutomorphicForm.centralScalar (𝓞 L) L
         (Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* _) z) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
+  simp only [AutomorphicForm.centralScalar,
     Matrix.GeneralLinearGroup.map_apply]
   change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
       (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
@@ -541,7 +541,7 @@ theorem kfun_sigmaConj (φ : AutomorphicForm.AdelicGL2 (𝓞 L) L → ℂ) (h δ
   rw [map_mul, map_mul, map_inv, mul_inv_rev, map_mul (AutomorphicForm.sigmaAdelicAct K L D σ),
     map_mul (AutomorphicForm.sigmaAdelicAct K L D σ), map_mul (AutomorphicForm.sigmaAdelicAct K L D σ),
     h3, sigmaAdelicAct_centralScalar]
-  simp only [mul_assoc, mul_cs, mul_cs_left]
+  simp only [mul_assoc, mul_cs_left]
 
 theorem kfun_centralizer (φ : AutomorphicForm.AdelicGL2 (𝓞 L) L → ℂ) (δ₀ : GL (Fin 2) L)
     {t : GL (Fin 2) L} (ht : t ∈ AutomorphicForm.sigmaCentralizer (σG σ) δ₀)
@@ -572,8 +572,8 @@ theorem continuous_centralScalar :
   have hsc : Continuous (Matrix.scalar (Fin 2) : AdeleRing (𝓞 L) L → Matrix (Fin 2) (Fin 2) _) := by
     refine continuous_matrix fun i j => ?_
     by_cases hij : i = j
-    · subst hij; (simp [Matrix.scalar_apply]; exact continuous_id)
-    · simpa [Matrix.scalar_apply, hij] using continuous_const
+    · subst hij; (simp; exact continuous_id)
+    · simpa [hij] using continuous_const
   exact Continuous.units_map _ hsc
 
 theorem continuous_kfun {φ : AutomorphicForm.AdelicGL2 (𝓞 L) L → ℂ} (hφ : Continuous φ) (δ : GL (Fin 2) L) :
@@ -671,14 +671,14 @@ theorem family_hasSum
   have hclass : ∀ (c : ιc) (x : AutomorphicForm.AdelicGL2 (𝓞 L) L) (z : (AdeleRing (𝓞 L) L)ˣ),
       ξf z * k (sc (u c) * δ₀) x z = F (x, p c * z) := by
     intro c x z
-    simp only [hF, hk, hp]
+    simp only [hF, hk]
     rw [kfun_sc_mul, hξp]
 
   have hprinc_inj : Function.Injective (princ L) :=
     Units.map_injective (NumberField.AdeleRing.algebraMap_injective (R := 𝓞 L) (K := L))
   have hmemUI : ∀ v : Lˣ, princ L v ∈ UI ↔ v ∈ U := by
     intro v
-    simp only [hUI, Subgroup.mem_map]
+    simp only [hUI]
     constructor
     · rintro ⟨w, hw, hwv⟩; rwa [← hprinc_inj hwv]
     · intro hv; exact ⟨v, hv, rfl⟩
@@ -1118,7 +1118,7 @@ theorem main
     symm
     refine LT.TwistedNorm.SigmaConjClasses.mk_eq_mk_iff_exists_eq_inv_mul_mul_map.mpr ⟨hc c, ?_⟩
     rw [hdecomp c]
-    simp only [mul_assoc, mul_sc_left, mul_sc]
+    simp only [mul_assoc, mul_sc_left]
 
   have hPredC_sc : ∀ (r : R) (w : Lˣ), PredC (LT.TwistedNorm.SigmaConjClasses.mk σ (sc w * r)) :=
     fun r w => sc_mul_mem_I hgen (hRsub r.2) w

@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_TateCurve_XMultAlignment
-import Theorems.Thm_TateCurve_pointY_inv
-import Theorems.Thm_TateCurve_pointY_zpow_mul
-import Theorems.Thm_TateCurve_pointX_qExpansion
+module
+public import Mathlib
+public import Definitions.Def_TateCurve_XMultAlignment
+public import Theorems.Thm_TateCurve_pointY_inv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -829,10 +833,10 @@ private lemma offLattice_of_nnnorm_eq_one (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) 
   intro k hk
   have hnorm : ‖q‖₊ ^ k * ‖w‖₊ = 1 := by
     have := congrArg (‖·‖₊) hk
-    simpa [nnnorm_mul, nnnorm_zpow] using this
+    simpa [nnnorm_mul] using this
   have hk0 : k = 0 := by
     have hq_pos : (0 : ℝ≥0) < ‖q‖₊ := by
-      simpa [pos_iff_ne_zero, nnnorm_eq_zero] using hq0
+      simpa [pos_iff_ne_zero] using hq0
     have : ‖q‖₊ ^ k = ‖q‖₊ ^ (0 : ℤ) := by
       rw [zpow_zero]
       rw [hw, mul_one] at hnorm
@@ -886,14 +890,14 @@ private lemma lattice_mul_unique (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u 
   have hcn := nnnorm_one_add_pow (q := q) hq hn
   have hcm := nnnorm_one_add_pow (q := q) hq hm
   have hq_pos : (0 : ℝ≥0) < ‖q‖₊ := by
-    simpa [pos_iff_ne_zero, nnnorm_eq_zero] using hq0
-  have hu_ne : ‖u‖₊ ≠ 0 := by simpa [nnnorm_eq_zero] using hu0
+    simpa [pos_iff_ne_zero] using hq0
+  have hu_ne : ‖u‖₊ ≠ 0 := by simpa using hu0
   have hnk : ‖q‖₊ ^ k * ‖u‖₊ = 1 := by
     have := congrArg (‖·‖₊) hk
-    simpa [nnnorm_mul, nnnorm_zpow, hcn, mul_assoc] using this
+    simpa [nnnorm_mul, nnnorm_zpow, hcn] using this
   have hnj : ‖q‖₊ ^ j * ‖u‖₊ = 1 := by
     have := congrArg (‖·‖₊) hj
-    simpa [nnnorm_mul, nnnorm_zpow, hcm, mul_assoc] using this
+    simpa [nnnorm_mul, nnnorm_zpow, hcm] using this
   have hkj : k = j := by
     have : ‖q‖₊ ^ k = ‖q‖₊ ^ j := by
       have := hnk.trans hnj.symm
@@ -925,10 +929,10 @@ private lemma lattice_div_unique (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u 
   have hu_ne : ‖u‖₊ ≠ 0 := by simpa [nnnorm_eq_zero] using hu0
   have hnk : ‖q‖₊ ^ k * ‖u‖₊ = 1 := by
     have := congrArg (‖·‖₊) hk
-    simpa [nnnorm_mul, nnnorm_zpow, nnnorm_inv, hcn, mul_assoc] using this
+    simpa [nnnorm_zpow, nnnorm_inv, hcn, mul_assoc] using this
   have hnj : ‖q‖₊ ^ j * ‖u‖₊ = 1 := by
     have := congrArg (‖·‖₊) hj
-    simpa [nnnorm_mul, nnnorm_zpow, nnnorm_inv, hcm, mul_assoc] using this
+    simpa [nnnorm_mul, nnnorm_zpow, hcm, mul_assoc] using this
   have hkj : k = j := by
     have : ‖q‖₊ ^ k = ‖q‖₊ ^ j := by
       have := hnk.trans hnj.symm
@@ -944,7 +948,7 @@ private lemma lattice_div_unique (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u 
       _ = q ^ j * u * (1 + q ^ m)⁻¹ := by ring
   exact one_add_pow_injective hq0 hq (by
     have := congrArg (·⁻¹) hcancel
-    simpa [inv_inv] using this)
+    simpa using this)
 
 private lemma pair_bad_unique (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {a m m' : ℕ}
     (ha : 1 ≤ a) (hm : 1 ≤ m) (hm' : 1 ≤ m')
@@ -1255,7 +1259,7 @@ theorem dbl_of_symAdd_sum_prod (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
         rw [nnnorm_mul, nnnorm_pow, nnnorm_pow, haux₁.nnnorm_eq, haux₂.nnnorm_eq]
         simp
       have h2 : ‖w₁ ^ 2 * w₂ ^ 2‖ = 1 := by
-        simpa [← coe_nnnorm] using congrArg (NNReal.toReal) h1
+        simpa using congrArg (NNReal.toReal) h1
       rw [h2]
       exact_mod_cast hq
     rcases eq_or_mul_eq_one_of_pointX_eq hq0 hq hw₁sq0 hw₂sq0

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_BasicV2
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_MvFormalGroup_NegV2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_BasicV2
+public import Definitions.Def_MvFormalGroup_EndRingV2
+public import Definitions.Def_MvFormalGroup_NegV2
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_coeff_iterate_sum_single_sub_coeff_nthSeries_single_mem_span
 
 set_option autoImplicit false
@@ -333,13 +339,13 @@ private theorem G_succ_succ (m : ℕ) (k : Fin d) :
   congr 1
   funext s
   rcases s with j | j
-  · (try simp only [Sum.elim_inl, Sum.elim_inr])
+  · (try simp only [Sum.elim_inl])
     rw [subst_X_emb_eq_rename, hGsucc (m + 1) j, rename_subst (emb (m + 1 + 1)) (hasSubst_fam F G hG1 hGsucc m)]
     congr 1
     funext s'
     rcases s' with j' | j'
-    · (try simp only [Sum.elim_inl, Sum.elim_inr]); rw [subst_X_emb_eq_rename]
-    · (try simp only [Sum.elim_inl, Sum.elim_inr]); rw [rename_X]; rfl
+    · (try simp only [Sum.elim_inl]); rw [subst_X_emb_eq_rename]
+    · (try simp only [Sum.elim_inr]); rw [rename_X]; rfl
   · rfl
 
 include hG1 hGsucc in
@@ -371,19 +377,19 @@ private theorem rename_pm_G : ∀ (m : ℕ) (τ : Equiv.Perm (Fin (m + 1))) (k :
         have hcomm : pm (d := d) (Equiv.swap i'.castSucc.castSucc i'.castSucc.succ) ∘ emb (m + 1) =
             emb (m + 1) ∘ pm (Equiv.swap i'.castSucc i'.succ) := by
           funext ⟨s, j⟩
-          simp only [Function.comp_apply, pm, emb, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
+          simp only [Function.comp_apply, emb, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
           rw [show i'.castSucc.succ = i'.succ.castSucc from rfl]
           exact (Fin.castSucc_injective _).map_swap _ _ _ ▸ rfl
         rw [hGsucc (m + 1) k, rename_subst _ (hasSubst_fam F G hG1 hGsucc m)]
         congr 1
         funext s
         rcases s with j | j
-        · (try simp only [Sum.elim_inl, Sum.elim_inr])
+        · (try simp only [Sum.elim_inl])
           rw [subst_X_emb_eq_rename, rename_rename, rename_congr hcomm, ← rename_rename, rename_pm_G m _ j]
-        · (try simp only [Sum.elim_inl, Sum.elim_inr])
+        · (try simp only [Sum.elim_inr])
           rw [rename_X]
           congr 1
-          simp only [pm, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
+          simp only [Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
           rw [show i'.castSucc.succ = i'.succ.castSucc from rfl]
           exact Equiv.swap_apply_of_ne_of_ne (Fin.castSucc_lt_last _).ne' (Fin.castSucc_lt_last _).ne'
       ·
@@ -397,15 +403,15 @@ private theorem rename_pm_G : ∀ (m : ℕ) (τ : Equiv.Perm (Fin (m + 1))) (k :
             congr 1
             funext s
             rcases s with j | j
-            · (try simp only [Sum.elim_inl, Sum.elim_inr]); rw [hG1, subst_X_emb_eq_rename, rename_X]; rfl
+            · (try simp only [Sum.elim_inl]); rw [hG1, subst_X_emb_eq_rename, rename_X]; rfl
             · rfl
           rw [hG2, rename_subst _ (MvFormalGroup.hasSubst_elim (fun j => constantCoeff_X _) (fun j => constantCoeff_X _)),
             MvFormalGroup.subst_elim_comm F (fun j => constantCoeff_X _) (fun j => constantCoeff_X _) k]
           congr 1
           funext s
           rcases s with j | j
-          · (try simp only [Sum.elim_inl, Sum.elim_inr]); rw [rename_X]; rfl
-          · (try simp only [Sum.elim_inl, Sum.elim_inr]); rw [rename_X]; rfl
+          · (try simp only [Sum.elim_inl]); rw [rename_X]; rfl
+          · (try simp only [Sum.elim_inr]); rw [rename_X]; rfl
         | succ m =>
           set A : Fin d → MvPowerSeries (Fin (m + 1 + 1 + 1) × Fin d) 𝓞 :=
             fun j' => rename (emb (m + 1 + 1)) (rename (emb (m + 1)) (G (m + 1) j')) with hA
@@ -423,7 +429,7 @@ private theorem rename_pm_G : ∀ (m : ℕ) (τ : Equiv.Perm (Fin (m + 1))) (k :
             rw [hA]; dsimp only
             rw [rename_rename, rename_rename, rename_rename]
             refine rename_congr (funext fun ⟨s, j'⟩ => ?_) _
-            simp only [Function.comp_apply, pm, emb, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
+            simp only [Function.comp_apply, emb, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
             exact Equiv.swap_apply_of_ne_of_ne (Fin.castSucc_lt_castSucc_iff.2 (Fin.castSucc_lt_last s)).ne
               (by rw [Fin.succ_last]; exact (Fin.castSucc_lt_last _).ne)
           have hσB : ∀ j, rename (pm σ) (B j) = C j := by
@@ -431,14 +437,14 @@ private theorem rename_pm_G : ∀ (m : ℕ) (τ : Equiv.Perm (Fin (m + 1))) (k :
             rw [hB, hC]; dsimp only
             rw [rename_X]
             congr 1
-            simp only [pm, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
+            simp only [Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
             rw [Equiv.swap_apply_left, Fin.succ_last]
           have hσC : ∀ j, rename (pm σ) (C j) = B j := by
             intro j
             rw [hB, hC]; dsimp only
             rw [rename_X]
             congr 1
-            simp only [pm, Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
+            simp only [Prod.map_apply, id_eq, Prod.mk.injEq, and_true]
             rw [← Fin.succ_last, Equiv.swap_apply_right]
           have hAB : HasSubst (Sum.elim A B) := MvFormalGroup.hasSubst_elim hA0 hB0
           have hFAB0 : ∀ j, constantCoeff (subst (Sum.elim A B) (F.toPowerSeries j)) = 0 := fun j =>
@@ -453,14 +459,14 @@ private theorem rename_pm_G : ∀ (m : ℕ) (τ : Equiv.Perm (Fin (m + 1))) (k :
               Sum.elim (fun j => subst (Sum.elim A C) (F.toPowerSeries j)) B := by
             funext t
             rcases t with j | j
-            · (try simp only [Sum.elim_inl, Sum.elim_inr])
+            · (try simp only [Sum.elim_inl])
               rw [rename_subst _ hAB]
               congr 1
               funext t'
               rcases t' with j' | j'
-              · (try simp only [Sum.elim_inl, Sum.elim_inr]); exact hσA j'
-              · (try simp only [Sum.elim_inl, Sum.elim_inr]); exact hσB j'
-            · (try simp only [Sum.elim_inl, Sum.elim_inr]); exact hσC j
+              · (try simp only [Sum.elim_inl]); exact hσA j'
+              · (try simp only [Sum.elim_inr]); exact hσB j'
+            · (try simp only [Sum.elim_inr]); exact hσC j
           have hR : (Sum.elim (fun j => subst (Sum.elim A B) (F.toPowerSeries j)) C) =
               Sum.elim (fun j => subst (Sum.elim A B) (F.toPowerSeries j)) C := rfl
           rw [hG3, rename_subst _ hT, hL, MvFormalGroup.subst_elim_assoc F hA0 hC0 hB0,
@@ -518,7 +524,7 @@ private theorem expo_comp_perm {N : ℕ} (a : Fin n → Fin N) (σ : Equiv.Perm 
   simp_rw [Finsupp.mapDomain_single]
   conv_rhs => rw [← Equiv.sum_comp σ]
   refine Finset.sum_congr rfl fun s _ => ?_
-  simp only [Function.comp_apply, pm, Prod.map_apply, id_eq, Equiv.symm_apply_apply]
+  simp only [Function.comp_apply, Prod.map_apply, id_eq, Equiv.symm_apply_apply]
 
 end Colsum
 p2m_reactivate "P2MW.S_MvFormalGroup_coeff_iterate_sum_single_sub_coeff_nthSeries_single_mem_span.HNAOrbit.Tup P2MW.S_MvFormalGroup_coeff_iterate_sum_single_sub_coeff_nthSeries_single_mem_span.HNAOrbit"

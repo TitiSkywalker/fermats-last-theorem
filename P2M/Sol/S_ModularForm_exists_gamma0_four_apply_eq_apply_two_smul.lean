@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_gamma0_four_apply_eq_apply_two_smul
 set_option autoImplicit false
 
@@ -29,7 +35,7 @@ def gTwo : GL (Fin 2) ℝ :=
 @[scoped simp] theorem val_gTwo : (gTwo : Matrix (Fin 2) (Fin 2) ℝ) = !![(2 : ℝ), 0; 0, 1] := rfl
 
 theorem det_gTwo : (Matrix.GeneralLinearGroup.det gTwo : ℝ) = 2 := by
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
+  simp [Matrix.det_fin_two_of]
 
 theorem Gamma0_four_le :
     ((CongruenceSubgroup.Gamma0 4 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤
@@ -54,7 +60,7 @@ theorem Gamma0_four_le :
   simp only [Units.val_mul, Matrix.SpecialLinearGroup.mapGL_coe_matrix, val_gTwo]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, B, hc', mul_comm]
+    simp [Matrix.mul_apply, B, hc', mul_comm]
 
 theorem gTwo_smul (z : ℍ) : gTwo • z = (⟨2, two_pos⟩ : {x : ℝ // 0 < x}) • z := by
   apply UpperHalfPlane.ext

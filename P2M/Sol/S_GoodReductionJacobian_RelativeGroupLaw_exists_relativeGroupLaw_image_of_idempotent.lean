@@ -1,7 +1,12 @@
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_image_of_idempotent
 
 set_option autoImplicit false
@@ -83,7 +88,7 @@ theorem solution
     intro T t x hx
     rw [Category.comp_id]
     apply Over.OverMorphism.ext
-    simp only [Over.comp_left, schemeHomOverToOverHom_left, eO]
+    simp only [Over.comp_left, schemeHomOverToOverHom_left]
     exact congrArg Subtype.val hx
   let liftPt : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t g),
       NeronModelInfra.schemeHomOverComp x e = x → SchemeHomOver t (i ≫ g) :=

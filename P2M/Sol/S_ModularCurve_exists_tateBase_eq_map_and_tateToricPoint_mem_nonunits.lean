@@ -1,9 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_TateSlots
-import Definitions.Def_ModularCurve_KatzLevelPCusps
-import Definitions.Def_ModularCurve_TateFormal
-import Theorems.Thm_ModularCurve_coeff_tateToricPoint_mem_of_mem
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_TateSlots
+public import Definitions.Def_ModularCurve_KatzLevelPCusps
+public import Theorems.Thm_ModularCurve_coeff_tateToricPoint_mem_of_mem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_tateBase_eq_map_and_tateToricPoint_mem_nonunits
 
 namespace TateWAux
@@ -55,8 +59,7 @@ theorem coeff_tateΔ : PowerSeries.constantCoeff tatePowerSeries.Δ = 0 ∧ Powe
     ring
   have hc0 : PowerSeries.constantCoeff tatePowerSeries.Δ = 0 := by
     rw [hΔeq]
-    simp only [map_add, map_sub, map_neg, map_mul, map_pow, PowerSeries.constantCoeff_C,
-      constantCoeff_tateA4, constantCoeff_tateA6]
+    simp only [map_add, map_sub, map_neg, map_mul, map_pow, constantCoeff_tateA4, constantCoeff_tateA6]
     ring
   have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
       PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +
@@ -145,9 +148,9 @@ theorem solution
   obtain ⟨δ, hδ, hδc⟩ := hcoef tatePowerSeries.Δ
   have hB4 : (tateBase L p).a₄ = S a4 := by rw [← ha4]; rfl
   have hB6 : (tateBase L p).a₆ = S a6 := by rw [← ha6]; rfl
-  have hB1 : (tateBase L p).a₁ = 1 := by simp [tateBase, tateLaurent, tatePowerSeries, WeierstrassCurve.map]
-  have hB2 : (tateBase L p).a₂ = 0 := by simp [tateBase, tateLaurent, tatePowerSeries, WeierstrassCurve.map]
-  have hB3 : (tateBase L p).a₃ = 0 := by simp [tateBase, tateLaurent, tatePowerSeries, WeierstrassCurve.map]
+  have hB1 : (tateBase L p).a₁ = 1 := by simp [tateBase, tateLaurent, tatePowerSeries]
+  have hB2 : (tateBase L p).a₂ = 0 := by simp [tateBase, tateLaurent, tatePowerSeries]
+  have hB3 : (tateBase L p).a₃ = 0 := by simp [tateBase, tateLaurent, tatePowerSeries]
   have hBΔ : (tateBase L p).Δ = S δ := by
     rw [← hδ, tateBase, WeierstrassCurve.map_Δ, tateLaurent, WeierstrassCurve.map_Δ]
   have memL : ∀ x : PowerSeries ↥A₀, S x ∈ L₂ := fun x =>
@@ -157,11 +160,11 @@ theorem solution
       show S x * _ = _; rw [map_one, map_one, mul_one, ← hS]⟩
   refine ⟨⟨⟨1, 0, 0, ⟨⟨S a4, memL a4⟩, memW a4⟩, ⟨⟨S a6, memL a6⟩, memW a6⟩⟩, ?_, ?_⟩, ?_⟩
   · ext
-    · simp [WeierstrassCurve.map, hB1]
-    · simp [WeierstrassCurve.map, hB2]
-    · simp [WeierstrassCurve.map, hB3]
-    · simp [WeierstrassCurve.map, hB4]
-    · simp [WeierstrassCurve.map, hB6]
+    · simp [hB1]
+    · simp [hB2]
+    · simp [hB3]
+    · simp [hB4]
+    · simp [hB6]
   ·
     intro hzero
     rw [WeierstrassCurve.map_Δ, IsLocalRing.residue_eq_zero_iff] at hzero
@@ -174,11 +177,11 @@ theorem solution
       have e2 := WeierstrassCurve.map_Δ ((⟨1, 0, 0, ⟨⟨S a4, memL a4⟩, memW a4⟩, ⟨⟨S a6, memL a6⟩, memW a6⟩⟩ : WeierstrassCurve ↥W₂).map W₂.subtype) L₂.subtype
       have e3 : ((⟨1, 0, 0, ⟨⟨S a4, memL a4⟩, memW a4⟩, ⟨⟨S a6, memL a6⟩, memW a6⟩⟩ : WeierstrassCurve ↥W₂).map W₂.subtype).map L₂.subtype = tateBase L p := by
         ext
-        · simp [WeierstrassCurve.map, hB1]
-        · simp [WeierstrassCurve.map, hB2]
-        · simp [WeierstrassCurve.map, hB3]
-        · simp [WeierstrassCurve.map, hB4]
-        · simp [WeierstrassCurve.map, hB6]
+        · simp [hB1]
+        · simp [hB2]
+        · simp [hB3]
+        · simp [hB4]
+        · simp [hB6]
       rw [← e3, e2, e1]; rfl
     rw [hΔcoe, ← hS y, ← hS x, ← map_mul] at hxy
     have hxy' := hSinj hxy

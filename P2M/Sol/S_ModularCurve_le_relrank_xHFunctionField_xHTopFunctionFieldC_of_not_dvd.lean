@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_ModularCurve_PhiGen
-import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_ModularCurve_PhiGen
+public import Theorems.Thm_ModularFormClass_qCoeff_comp_heckeDiagMatrix_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_le_relrank_xHFunctionField_xHTopFunctionFieldC_of_not_dvd
 
 set_option linter.unusedSectionVars false
@@ -156,7 +161,7 @@ theorem Gam'_le : Gam' M H ℓ ≤ Gam M H := inf_le_left
 theorem T_mem_Gam' : ModularGroup.T ∈ Gam' M H ℓ := by
   refine Subgroup.mem_inf.mpr ⟨translation_mem_GammaH M H, ?_⟩
   rw [Gamma0_mem]
-  simp [ModularGroup.T]
+  simp
 
 theorem one_mem_strictPeriods {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) :
     (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
@@ -179,12 +184,12 @@ theorem det_conjMat (γ : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ γ 1 0) : (conjMat �
   have hdet := Matrix.SpecialLinearGroup.det_coe γ
   rw [Matrix.det_fin_two] at hdet ⊢
   rcases eq_or_ne (ℓ : ℤ) 0 with h0 | h0
-  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+  · simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h0, zero_mul, Int.zero_ediv,
       mul_zero, sub_zero] at hdet ⊢
     linear_combination hdet
   · have h1 : (ℓ : ℤ) * c / ℓ = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c h0
-    simp only [conjMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+    simp only [conjMat, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one, Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
     linear_combination hdet
 
@@ -434,7 +439,7 @@ theorem gammaB_mem (hℓM : ¬ ℓ ∣ M) (b : ℕ) : gammaB hℓM b ∈ Gam M H
   refine ⟨h0, ?_⟩
   have : CohCarrier.gamma0Units M ⟨gammaB hℓM b, h0⟩ = 1 := by
     ext
-    simp only [CohCarrier.gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     show (((sVal hℓM b : ℤ)) : ZMod M) = 1
     rw [Int.cast_natCast, ← Nat.cast_one]
     exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr (sVal_modM hℓM b)
@@ -449,7 +454,7 @@ theorem heckeDiag_mul_gammaB (hℓM : ¬ ℓ ∣ M) (b : ℕ) :
   ext i j
   simp only [Matrix.GeneralLinearGroup.coe_mul, val_heckeDiagMatrix hℓ, val_heckeMatrix hℓ]
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, gammaB, deltaB]
+    simp [Matrix.mul_apply, gammaB, deltaB]
   · ring
   · linear_combination -h2
 
@@ -508,7 +513,7 @@ theorem twistFn_eq_translate {k : ℤ} (F : ModularForm SLtop k) (b : ℕ) :
   funext τ
   rw [ModularForm.coe_translate, ModularForm.slash_apply, twistFn]
   have hdet : ((Ub ℓ b).det : ℝˣ).val = 1 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply]; simp [Matrix.det_fin_two_of]
+    rw [Matrix.GeneralLinearGroup.val_det_apply]; simp
   have hσ : UpperHalfPlane.σ (Ub ℓ b) = .refl ℝ ℂ := by
     rw [UpperHalfPlane.σ, if_pos (by rw [hdet]; exact one_pos)]
   have hden : UpperHalfPlane.denom (Ub ℓ b) τ = 1 := by
@@ -810,7 +815,7 @@ theorem rel_qTwist {k : ℤ} (f : Fin (ℓ + 1) → ModularForm (GamGL M H) k)
     twistFn (ℓ := ℓ) AF b ^ (ℓ - (i : ℕ))) with hψ
   have hψ0 : ψ = 0 := by
     funext τ
-    simp only [hψ, Finset.sum_apply, Pi.mul_apply, Pi.pow_apply, Pi.zero_apply]
+    simp only [hψ, Finset.sum_apply, Pi.pow_apply, Pi.zero_apply]
     exact rel_twisted hℓM f hΦ b τ
   have hLR : ∀ i, An1 (⇑(levelRaise (ℓ := ℓ) (f i))) := fun i =>
     ModularFormClass.analyticAt_cuspFunction_zero _ one_pos (hΓ'1 M H ℓ)
@@ -847,7 +852,7 @@ theorem qTwist_ne_zero {u : ℂˣ} {x : LaurentSeries ℂ} (hx : x ≠ 0) : qTwi
   apply hx
   ext k
   have := congrArg (fun z : LaurentSeries ℂ => z.coeff k) h
-  simp only [qTwist_coeff, HahnSeries.coeff_zero] at this
+  simp only [HahnSeries.coeff_zero] at this
   rcases mul_eq_zero.mp this with h1 | h1
   · exact absurd h1 (Units.ne_zero _)
   · rw [h1, HahnSeries.coeff_zero]
@@ -889,7 +894,7 @@ theorem natDegree_sum_le {R : Type*} [Semiring R] {n : ℕ} (a : Fin (n + 1) →
 
 theorem not_dvd_one : ¬ ((ℓ : ℤ) ∣ 1) := by
   intro h
-  have : ℓ ∣ 1 := Int.natCast_dvd_natCast.mp (by simpa using h)
+  have : ℓ ∣ 1 := Int.natCast_dvd_natCast.mp (h)
   exact (Fact.out : ℓ.Prime).one_lt.ne' (Nat.dvd_one.mp this)
 
 include hℓM in

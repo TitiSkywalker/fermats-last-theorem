@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_ExtCitation_LocalLevelResidues
-import Definitions.Def_LocalRing_PrincipalUnits
-import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
-import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
-import Theorems.Thm_IsLocalRing_index_principalUnits_one
-import Theorems.Thm_IsDiscreteValuationRing_relIndex_principalUnits_add
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ExtCitation_LocalLevelResidues
+public import Definitions.Def_LocalRing_PrincipalUnits
+public import Theorems.Thm_ExtCitation_LocalLevel_isDiscreteValuationRing_Rw
+public import Theorems.Thm_ExtCitation_LocalLevel_finite_residueField_Rw
+public import Theorems.Thm_IsLocalRing_index_principalUnits_one
+public import Theorems.Thm_IsDiscreteValuationRing_relIndex_principalUnits_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_LocalLevel_index_principalUnits_Rw
 
 set_option autoImplicit false

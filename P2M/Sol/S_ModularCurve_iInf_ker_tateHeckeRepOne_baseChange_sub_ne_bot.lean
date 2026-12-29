@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1HeckeModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1HeckeModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_iInf_ker_tateHeckeRepOne_baseChange_sub_ne_bot
 
 set_option autoImplicit false
@@ -53,7 +59,7 @@ theorem pow_apply_eq_zero_of_mem_ker_pow {V : Type*} [AddCommGroup V] [Module K 
     (a b : B) (ha : ∀ v, ρ b v = 0 → ρ a v = 0) (j : ℕ) (v : V) (hv : ((ρ b) ^ j) v = 0) : ρ (a ^ j) v = 0 := by
   induction j generalizing v with
   | zero =>
-    simp only [pow_zero, Module.End.one_apply] at hv
+    simp only [pow_zero] at hv
     subst hv; simp
   | succ j ih =>
 
@@ -241,7 +247,7 @@ theorem sum_mul_Λ_eq_zero {α : Type} (s : Finset α) (k : α → K) (t : α �
 
   have hK : ∑ a ∈ s, k a • (N a).map (algebraMap ℤ_[p] K) = 0 := by
     have := congrArg (LinearMap.toMatrix bK bK) h
-    simp only [map_sum, map_smul, map_zero, bK, LinearMap.toMatrix_baseChange] at this
+    simp only [map_sum, map_smul, bK, LinearMap.toMatrix_baseChange] at this
     exact this
 
   let φ : Module.End ℚ_[p] (RationalTateModule p J) ≃ₗ[ℚ_[p]] Matrix ι ι ℚ_[p] := LinearMap.toMatrix bQ bQ
@@ -271,7 +277,7 @@ theorem sum_mul_Λ_eq_zero {α : Type} (s : Finset α) (k : α → K) (t : α �
     simp only [Matrix.map_apply]
     exact (padicLift_coe p K (M i j)).symm
   have hsmulmap : ∀ (q : ℚ_[p]) (M : Matrix ι ι ℚ_[p]), (q • M).map f = f q • M.map f := by
-    intro q M; ext i j; simp [Matrix.map_apply]
+    intro q M; ext i j; simp
   have hsummap : ∀ (g : γs → Matrix ι ι ℚ_[p]), (∑ γ, g γ).map f = ∑ γ, (g γ).map f := by
     intro g; exact map_sum f.mapMatrix g Finset.univ
   let wK : γs → Matrix ι ι K := fun γ => ((w γ : W) : Matrix ι ι ℚ_[p]).map f
@@ -407,7 +413,7 @@ theorem rhoB_map (t : HeckeAlgOne) : rhoB p J K (MvPolynomial.map (Int.castRingH
   have : (rhoB p J K).toRingHom.comp (MvPolynomial.map (Int.castRingHom K)) = hatHom p J K := by
     apply MvPolynomial.ringHom_ext
     · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_C, eq_intCast, AlgHom.toRingHom_eq_coe,
+      simp only [RingHom.coe_comp, Function.comp_apply, eq_intCast, AlgHom.toRingHom_eq_coe,
         RingHom.coe_coe, map_intCast]
     · intro i
       simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_X, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
@@ -419,8 +425,7 @@ theorem muB_map (t : HeckeAlgOne) : muB p J K Λ (MvPolynomial.map (Int.castRing
   have : (muB p J K Λ).toRingHom.comp (MvPolynomial.map (Int.castRingHom K)) = lamHom p J K Λ := by
     apply MvPolynomial.ringHom_ext
     · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_C, eq_intCast, AlgHom.toRingHom_eq_coe,
-        RingHom.coe_coe, map_intCast]
+      simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_C, eq_intCast, RingHom.coe_coe, map_intCast]
     · intro i
       simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_X, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
       rw [muB, MvPolynomial.aeval_X]
@@ -459,7 +464,7 @@ theorem solution
     have h2 := sum_mul_Λ_eq_zero p J K Λ hΛ x.support (fun m => MvPolynomial.coeff m x)
       (fun m => MvPolynomial.monomial m (1 : ℤ)) h1
     rw [hxsum, map_sum]
-    simp only [map_smul, muB_map, lamHom_apply, smul_eq_mul]
+    simp only [map_smul, muB_map, lamHom_apply]
     exact h2
   obtain ⟨v, hv0, hv⟩ := exists_common_eigenvector (muB p J K Λ) (Module.finrank K (K ⊗[ℤ_[p]] TateModule p J))
     (K ⊗[ℤ_[p]] TateModule p J) rfl (rhoB p J K) hann

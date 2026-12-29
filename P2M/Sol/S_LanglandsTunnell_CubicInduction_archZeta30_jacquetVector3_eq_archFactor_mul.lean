@@ -1,10 +1,15 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
-import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
-import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_jacquetIntegrand3_dilate_mul_quasiChar
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_LanglandsTunnell_CubicInduction_JacquetVector3
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_jacquetVector3_iotaGL_diagUnitGL2_mul
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_integrable_jacquetIntegrand3_dilate_mul_quasiChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_archZeta30_jacquetVector3_eq_archFactor_mul
 attribute [-simp] LanglandsTunnell.CubicLambda.ResolventDatum.s3.injEq LanglandsTunnell.CubicLambda.ResolventDatum.s3.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.sizeOf_spec LanglandsTunnell.CubicLambda.ResolventDatum.cyclic.injEq
 
@@ -97,7 +102,7 @@ private theorem volume_setOf_det_eq_zero :
   have hpre : {x : Fin 2 → Fin 2 → ℝ | (Matrix.of x).det = 0} =
       MeasurableEquiv.piFinTwo (fun _ => Fin 2 → ℝ) ⁻¹' S := by
     ext x
-    simp only [Set.mem_setOf_eq, Set.mem_preimage, hdet, hS]
+    simp only [Set.mem_setOf_eq, hdet, hS]
     rfl
   rw [hpre, ← (MeasurableEquiv.piFinTwo (fun _ : Fin 2 => Fin 2 → ℝ)).measurableEmbedding.map_apply,
     (volume_preserving_piFinTwo (fun _ : Fin 2 => Fin 2 → ℝ)).map_eq]
@@ -142,7 +147,7 @@ private theorem ideleChar_section_eq_quasiChar_realCoord
   obtain ⟨h1, h2⟩ := hE z
   have h1' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).1 = (z : InfiniteAdeleRing ℚ) := by
     have h := congrArg Units.val h1
-    simp [M4aHerbrand.infPart] at h
+    simp at h
     exact h
   have h2' : ((E z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) : AdeleRing (𝓞 ℚ) ℚ).2 = 1 := by
     have h := congrArg Units.val h2
@@ -219,7 +224,7 @@ p2m_open "LanglandsTunnell.CubicInduction LanglandsTunnell"
 open MeasureTheory Set
 
 private theorem diagOne_mul_diagOne (x y : ℝ) : ArchR.diagOne x * ArchR.diagOne y = ArchR.diagOne (x * y) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [ArchR.diagOne, Matrix.mul_apply]
 
 private theorem unfold_core {G X : Type*} [MeasurableSpace G] [MeasurableSpace X] (μ : Measure G) (ν : Measure X)
     [SFinite ν] (T : G → ℝ) (κ : ℝ)
@@ -287,7 +292,7 @@ private theorem unfold_core {G X : Type*} [MeasurableSpace G] [MeasurableSpace X
     intro x
     have e : ∫ y, K y x = ∫ y, H x * ArchR.zetaIntegrand W (ArchR.diagOne a * inv x) t ē s y := by
       congr 1; funext y
-      simp only [hK, ArchR.zetaIntegrand, ← Matrix.mul_assoc, diagOne_mul_diagOne, mul_comm y a]
+      simp only [ArchR.zetaIntegrand, ← Matrix.mul_assoc, diagOne_mul_diagOne, mul_comm y a]
       ring
     rw [e]
     exact integral_const_mul _ _
@@ -376,12 +381,12 @@ theorem solution
   have hdet : ∀ᵐ x : Fin 2 → Fin 2 → ℝ ∂MeasureTheory.volume, (ArchR.diagOne (a : ℝ) * (Matrix.of x)⁻¹).det ≠ 0 := by
     have h0 : ∀ᵐ x : Fin 2 → Fin 2 → ℝ ∂MeasureTheory.volume, (Matrix.of x).det ≠ 0 := by
       rw [MeasureTheory.ae_iff]
-      simpa only [ne_eq, not_not] using SingularArrays.volume_setOf_det_eq_zero
+      simpa only [not_not] using SingularArrays.volume_setOf_det_eq_zero
     filter_upwards [h0] with x hx
     have hinv : ((Matrix.of x)⁻¹).det ≠ 0 :=
       (Matrix.isUnit_nonsing_inv_det_iff.mpr (isUnit_iff_ne_zero.mpr hx)).ne_zero
     have hdiag : (ArchR.diagOne (a : ℝ)).det = (a : ℝ) := by
-      simp [ArchR.diagOne, Matrix.det_fin_two_of]
+      simp [ArchR.diagOne]
     rw [Matrix.det_mul, hdiag]
     exact mul_ne_zero ha' hinv
   unfold archZeta30

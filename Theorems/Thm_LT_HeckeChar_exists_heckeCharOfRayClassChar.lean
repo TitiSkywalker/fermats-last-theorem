@@ -1,9 +1,14 @@
-import Definitions.Def_NarrowRayClassGroup
-import Definitions.Def_HeckeCharacter_FiniteOrder
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_HeckeEigenfunction
-import P2M.Util
-import P2M.Sol.S_LT_HeckeChar_exists_heckeCharOfRayClassChar
+module
+public import Definitions.Def_NarrowRayClassGroup
+public import Definitions.Def_HeckeCharacter_FiniteOrder
+public import Definitions.Def_AutomorphicForm_HeckeEigenfunction
+public import P2M.Util
+public import P2M.Sol.S_LT_HeckeChar_exists_heckeCharOfRayClassChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem LT.HeckeChar.exists_heckeCharOfRayClassChar
     (K : Type) [Field K] [NumberField K]

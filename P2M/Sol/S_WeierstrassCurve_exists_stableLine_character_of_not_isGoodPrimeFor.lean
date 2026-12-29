@@ -1,16 +1,19 @@
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_EllipticCurve_FrobeniusTrace
-import Definitions.Def_FLTPrelim_ModularRep
-import Definitions.Def_EllipticCurve_ZeroComponentAt
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Residual
-import Theorems.Thm_WeierstrassCurve_exists_sign_smul_sub_inZeroComponentAt_of_not_isGoodPrimeFor
-import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
-import Theorems.Thm_WeierstrassCurve_exists_atP_filtration_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_exists_torsion_zeroComponent_submodule_of_multiplicativeReduction
-import Theorems.Thm_WeierstrassCurve_card_torsion_of_isAlgClosed
-import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_detIsCyclotomic
-import P2M.Util
+module
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_EllipticCurve_FrobeniusTrace
+public import Definitions.Def_FLTPrelim_ModularRep
+public import Definitions.Def_EllipticCurve_ZeroComponentAt
+public import Definitions.Def_GaloisRep_Residual
+public import Theorems.Thm_WeierstrassCurve_exists_sign_smul_sub_inZeroComponentAt_of_not_isGoodPrimeFor
+public import Theorems.Thm_WeierstrassCurve_galoisRepModuleEnd_factorsThroughFiniteLevel
+public import Theorems.Thm_WeierstrassCurve_exists_atP_filtration_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_exists_torsion_zeroComponent_submodule_of_multiplicativeReduction
+public import Theorems.Thm_WeierstrassCurve_ofResidualGaloisRep_residualGaloisRepOf_detIsCyclotomic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_stableLine_character_of_not_isGoodPrimeFor
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two WeierstrassCurve.Affine.mem_fibSet WeierstrassCurve.Affine.pointHom_mk_C_C WeierstrassCurve.Affine.Point.yc_some WeierstrassCurve.Affine.Point.xc_some WeierstrassCurve.Affine.pointPull_algebraMap WeierstrassCurve.Affine.pointHom_mk_C_X WeierstrassCurve.Affine.pointHom_mk_Y
@@ -124,14 +127,14 @@ private theorem exists_eq_smul_and_det_eq_mul {K V : Type*} [Field K] [AddCommGr
   obtain ⟨c, hc⟩ := hgen ⟨φ v₀, hstab _ v₀.2⟩
   have hc' : φ (v₀ : V) = c • (v₀ : V) := by
     have h := congrArg Subtype.val hc
-    simp only [SetLike.val_smul] at h
+    simp only at h
     exact h.symm
   refine ⟨c, ?_, ?_⟩
   · intro v hv
     obtain ⟨a, ha⟩ := hgen ⟨v, hv⟩
     have hav : v = a • (v₀ : V) := by
       have h := congrArg Subtype.val ha
-      simp only [SetLike.val_smul] at h
+      simp only at h
       exact h.symm
     rw [hav, map_smul, hc']
     exact smul_comm a c _
@@ -151,7 +154,7 @@ private theorem exists_eq_smul_and_det_eq_mul {K V : Type*} [Field K] [AddCommGr
     obtain ⟨e, he⟩ := hgen ⟨φ w - d • w, hquot w⟩
     have he' : φ w = e • (v₀ : V) + d • w := by
       have h := congrArg Subtype.val he
-      simp only [SetLike.val_smul] at h
+      simp only at h
       rw [eq_sub_iff_add_eq] at h
       exact h.symm
     have hφ0 : φ (b 0) = c • b 0 := by rw [hb0]; exact hc'

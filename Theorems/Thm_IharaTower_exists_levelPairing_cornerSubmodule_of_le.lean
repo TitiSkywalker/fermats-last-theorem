@@ -1,7 +1,13 @@
-import Definitions.Def_HeckeModule_IharaRungDatum
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import P2M.Util
-import P2M.Sol.S_IharaTower_exists_levelPairing_cornerSubmodule_of_le
+module
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_exists_levelPairing_cornerSubmodule_of_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem IharaTower.exists_levelPairing_cornerSubmodule_of_le
     {𝒪 : Type} [CommRing 𝒪] {𝕋 : Type} [CommRing 𝕋] [Algebra 𝒪 𝕋]

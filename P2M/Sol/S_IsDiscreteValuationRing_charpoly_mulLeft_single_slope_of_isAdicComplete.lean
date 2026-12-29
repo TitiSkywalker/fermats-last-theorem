@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_IsDiscreteValuationRing_charpoly_mulLeft_single_slope_of_isAdicComplete
 
 set_option maxHeartbeats 800000
@@ -51,7 +57,7 @@ theorem apply_multiset_sum_le_of_isNonarchimedean {α : Type*} [AddCommMonoid α
     (hg : IsNonarchimedean g) {C : ℝ} (h0 : g 0 ≤ C) (s : Multiset α) (hs : ∀ x ∈ s, g x ≤ C) :
     g s.sum ≤ C := by
   induction s using Multiset.induction_on with
-  | empty => simpa using h0
+  | empty => exact h0
   | cons a s ih =>
     rw [Multiset.sum_cons]
     exact (hg _ _).trans (max_le (hs a (Multiset.mem_cons_self a s))

@@ -1,6 +1,12 @@
-import Mathlib.Algebra.FreeAlgebra
-import Definitions.Def_CuspForm_HeckeAlgebra
-import Definitions.Def_Gamma0HeckeOperatorHom
+module
+public import Mathlib.Algebra.FreeAlgebra
+public import Definitions.Def_CuspForm_HeckeAlgebra
+public import Definitions.Def_Gamma0HeckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 open CongruenceSubgroup
 

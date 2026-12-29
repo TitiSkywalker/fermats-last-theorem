@@ -1,17 +1,22 @@
-import Mathlib
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Definitions.Def_WeierstrassCurve_ReduceHom
-import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
-import Definitions.Def_WeierstrassCurve_RatPointHom
-import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
-import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_subtype_eq_and_smul_eq_of_isUnit_discriminant
-import Theorems.Thm_ValuationSubring_exists_pow_prime_pow_eq_self_of_isAlgebraic
-import Theorems.Thm_WeierstrassCurve_exists_map_residue_eq_and_map_subtype_j_eq
-import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
-import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Definitions.Def_WeierstrassCurve_ReduceHom
+public import Definitions.Def_WeierstrassCurve_VariableChangePointEquiv
+public import Definitions.Def_WeierstrassCurve_RatPointHom
+public import Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
+public import Theorems.Thm_WeierstrassCurve_exists_variableChange_map_subtype_eq_and_smul_eq_of_isUnit_discriminant
+public import Theorems.Thm_ValuationSubring_exists_pow_prime_pow_eq_self_of_isAlgebraic
+public import Theorems.Thm_WeierstrassCurve_exists_map_residue_eq_and_map_subtype_j_eq
+public import Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_apply_map_eq_map_apply_of_mem_rationalHomSet_baseChange
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_Affine_Point_vcInvFun_add
+public import Theorems.Thm_ValuationSubring_isAlgClosed_residueField_algebraicClosure_rat
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_exists_valuationSubring_variableChange_smul_eq_and_ratPointHom_reduceHom_comp_eq_of_isAlgebraic_j
 attribute [-instance] WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly
 attribute [-simp] compl₂EDSAux_neg_two compl₂EDSAux_zero WeierstrassCurve.ωe_zero WeierstrassCurve.Univ.pointedCurve_a₁ WeierstrassCurve.Univ.polyToField_polynomial WeierstrassCurve.Coeff.A₁.sizeOf_spec compl₂EDS_zero compl₂EDS_one WeierstrassCurve.Univ.Affine.smulY_zero Param.C.sizeOf_spec EllSequence.redInvarDenom_zero compl₂EDSAux_two compl₂EDSAux_neg_one compl₂EDSAux_one WeierstrassCurve.Coeff.A₆.sizeOf_spec WeierstrassCurve.ψc_neg WeierstrassCurve.Univ.Affine.smulY_one WeierstrassCurve.Univ.Affine.smulX_one WeierstrassCurve.Coeff.A₂.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₄ compl₂EDS_neg WeierstrassCurve.Univ.pointedCurve_a₃ EllSequence.redInvarDenom_two WeierstrassCurve.Univ.pointedCurve_a₆ Param.D.sizeOf_spec WeierstrassCurve.ωe_one WeierstrassCurve.Univ.Affine.smulX_zero WeierstrassCurve.Coeff.A₃.sizeOf_spec EllSequence.redInvarDenom_one WeierstrassCurve.Coeff.A₄.sizeOf_spec WeierstrassCurve.Univ.pointedCurve_a₂ Param.B.sizeOf_spec compl₂EDS_two
@@ -96,12 +101,12 @@ theorem vcYInv_mul (C C' : VariableChange K) (x y : K) :
 
 theorem map_vcXInv {K' : Type*} [Field K'] (f : K ≃+* K') (C : VariableChange K) (x : K) :
     f (vcXInv C x) = vcXInv (C.map f.toRingHom) (f x) := by
-  simp only [vcXInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcXInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 theorem map_vcYInv {K' : Type*} [Field K'] (f : K ≃+* K') (C : VariableChange K) (x y : K) :
     f (vcYInv C x y) = vcYInv (C.map f.toRingHom) (f x) (f y) := by
-  simp only [vcYInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
+  simp only [vcYInv, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
 end VC
@@ -113,7 +118,7 @@ variable {K : Type*} [Field K] [DecidableEq K]
 omit [DecidableEq K] in
 theorem evalEvalBC_self (p : K[X][Y]) (x y : K) :
     WeierstrassCurve.evalEvalBC K p x y = p.evalEval x y := by
-  simp [WeierstrassCurve.evalEvalBC, Polynomial.map_id]
+  simp [WeierstrassCurve.evalEvalBC]
 
 variable (C : VariableChange K) (X : WeierstrassCurve K)
 
@@ -139,7 +144,7 @@ theorem isRationallyRepresented_vcInvHom :
         WeierstrassCurve.evalEvalBC K (1 : K[X][Y]) x y = vcYInv C x y := by
     rw [e0, div_one, evalEvalBC_self]
     simp only [evalEval_mul, evalEval_C, evalEval_sub, evalEval_X, eval_C,
-      eval_add, eval_mul, eval_sub, eval_X]
+      eval_add, eval_mul, eval_X]
     simp [vcYInv, hc]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
@@ -168,8 +173,8 @@ theorem isRationallyRepresented_vcHom :
         WeierstrassCurve.evalEvalBC K (1 : K[X][Y]) x y = vcY C x y := by
     rw [e0, div_one, evalEvalBC_self]
     simp only [evalEval_mul, evalEval_C, evalEval_X, eval_C, evalEval_add,
-      eval_add, eval_mul, eval_X]
-    simp [vcY, hu]
+      eval_add, eval_mul]
+    simp [vcY]
     ring
   refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
   suffices H : ∀ a b : K, a = vcX C x → b = vcY C x y →
@@ -208,7 +213,7 @@ theorem theta'_mem {X₂ : WeierstrassCurve K} (h : C • X = X₂) :
 theorem theta_theta' {X₂ : WeierstrassCurve K} (h : C • X = X₂) (Q : X₂.toAffine.Point) :
     theta C h (theta' C h Q) = Q := by
   subst h
-  simp [theta, theta']
+  simp [theta']
   exact vcFun_leftInverse (C := C) (W := X) Q
 
 theorem theta_some {X₂ : WeierstrassCurve K} (h : C • X = X₂) {x y : K}
@@ -383,7 +388,7 @@ theorem surjective_resMap (p : ℕ) [Fact p.Prime]
   have hq : (Polynomial.X ^ (p ^ n) - Polynomial.X : (ResidueField (placeOf ι B))[X]) ≠ 0 :=
     FiniteField.X_pow_card_sub_X_ne_zero _ hp
   obtain ⟨y, hy⟩ := mem_range_of_eval₂_eq_zero (resMap ι B) hq (z := z)
-    (by simp [eval₂_sub, eval₂_X_pow, eval₂_X, hz])
+    (by simp [eval₂_sub, eval₂_X_pow, hz])
   exact ⟨y, hy⟩
 
 def resEquiv (h : Function.Surjective (resMap ι B)) :

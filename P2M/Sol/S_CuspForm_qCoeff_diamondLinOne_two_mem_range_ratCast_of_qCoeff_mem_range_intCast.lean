@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_CuspForm_Gamma1HeckeOperators
-import Definitions.Def_ModularCurve_X1Diamond
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_CuspForm_Gamma1HeckeOperators
+public import Definitions.Def_ModularCurve_X1Diamond
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_qCoeff_diamondLinOne_two_mem_range_ratCast_of_qCoeff_mem_range_intCast
 
 set_option autoImplicit false
@@ -193,7 +199,7 @@ theorem main (M : ℕ) [NeZero M]
     rw [map_div₀, map_mul, ← hc4, ← hc6, eq_div_iff (by rwa [hc4]), ← h2, ← key, h1]
 
   have h3 := congrArg (fun x : LaurentSeries ℂ => x.coeff (n : ℤ)) hQ
-  simp only [ofPowerSeries_apply_coeff, coeffMap_coeff] at h3
+  simp only [ofPowerSeries_apply_coeff] at h3
   exact ⟨(R * intSeriesC ℚ P6 / intSeriesC ℚ P4).coeff (n : ℤ), h3.symm⟩
 
 end DiaRat

@@ -1,51 +1,45 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelSubPicGroup
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
-import Definitions.Def_GaloisRep_RatLocalizedAtResidue
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_GaloisRep_CompletionBridge
-import Definitions.Def_CuspForm_HeckeLocal
-import Definitions.Def_CuspForm_IntegralStructure
-import Definitions.Def_CuspForm_LatticeHeckeFamily
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_exists_dualNumber_kernel_equiv_addMonoidHom_intLattice_baseChange_of_surjective_of_ker_eq_span
-import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
-import Theorems.Thm_padicPlace_liesOverPrime
-import Theorems.Thm_ModularCurve_isFinite_and_flat_schemeNsmul_pow_of_jZeroC_points
-import Theorems.Thm_ModularCurve_exists_smoothProperModel_jZero_relCurve_finiteMapData_ratCurveModel
-import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_representsRelSubPic_algEquivZeroCut_of_finiteMapData_of_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_exists_hopfAlgebra_torsion_model_jZero_points_hecke_of_relativeGroupLaw
-import Theorems.Thm_ModularCurve_exists_algEquiv_finiteFlat_model_jZero_torsion_hecke_of_ne_two_of_neZero
-import Theorems.Thm_ModularCurve_exists_pts_relJacobian_jZero_level_dualNumber_kernel_equiv_addMonoidHom_intLattice_latticeHeckeFamily_integral_of_representsRelSubPic_of_ratCurveModel_of_not_dvd
-import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_algHom_dualNumber_over_counit_schemeHomOver_one_coe_eq_of_torsionSubset_points
-import Definitions.Def_AlgebraicGeometry_RelPicardStageHom
-import Definitions.Def_AlgebraicGeometry_RigKerDualNumber
-import Definitions.Def_AlgebraicGeometry_TwoAffineOpenCover
-import Theorems.Thm_Bialgebra_exists_linearEquiv_baseChange_cotangent_ker_counit_comp_baseChange_mapCotangent_eq
-import Theorems.Thm_Bialgebra_exists_equiv_algHom_dualNumber_over_counit_linearMap_cotangent_ker_counitAlgHom
-import Theorems.Thm_LinearEquiv_exists_equiv_forall_dual_eq_comp_symm_and_comp_eq_of_dual_equiv_forall_comp_eq
-import Theorems.Thm_Bialgebra_exists_equiv_withConv_algHom_dualNumber_over_counit_baseChange_apply_one_tmul
-import Theorems.Thm_Bialgebra_fst_mul_withConv_algHom_dualNumber_eq_counit
-import Theorems.Thm_Bialgebra_snd_mul_withConv_algHom_dualNumber_eq_add
-import Theorems.Thm_CuspForm_intLattice_free_and_finite
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveFiniteMapData
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawKernel
+public import Definitions.Def_GaloisRep_RatLocalizedAtResidue
+public import Definitions.Def_GaloisRep_CompletionBridge
+public import Definitions.Def_CuspForm_HeckeLocal
+public import Definitions.Def_CuspForm_LatticeHeckeFamily
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_exists_dualNumber_kernel_equiv_addMonoidHom_intLattice_baseChange_of_surjective_of_ker_eq_span
+public import Theorems.Thm_GaloisRep_isDiscreteValuationRing_ratLocalizedAt
+public import Theorems.Thm_padicPlace_liesOverPrime
+public import Theorems.Thm_ModularCurve_isFinite_and_flat_schemeNsmul_pow_of_jZeroC_points
+public import Theorems.Thm_ModularCurve_exists_smoothProperModel_jZero_relCurve_finiteMapData_ratCurveModel
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_exists_representsRelSubPic_algEquivZeroCut_of_finiteMapData_of_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_exists_hopfAlgebra_torsion_model_jZero_points_hecke_of_relativeGroupLaw
+public import Theorems.Thm_ModularCurve_exists_algEquiv_finiteFlat_model_jZero_torsion_hecke_of_ne_two_of_neZero
+public import Theorems.Thm_ModularCurve_exists_pts_relJacobian_jZero_level_dualNumber_kernel_equiv_addMonoidHom_intLattice_latticeHeckeFamily_integral_of_representsRelSubPic_of_ratCurveModel_of_not_dvd
+public import Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_equiv_algHom_dualNumber_over_counit_schemeHomOver_one_coe_eq_of_torsionSubset_points
+public import Theorems.Thm_Bialgebra_exists_linearEquiv_baseChange_cotangent_ker_counit_comp_baseChange_mapCotangent_eq
+public import Theorems.Thm_Bialgebra_exists_equiv_algHom_dualNumber_over_counit_linearMap_cotangent_ker_counitAlgHom
+public import Theorems.Thm_LinearEquiv_exists_equiv_forall_dual_eq_comp_symm_and_comp_eq_of_dual_equiv_forall_comp_eq
+public import Theorems.Thm_Bialgebra_exists_equiv_withConv_algHom_dualNumber_over_counit_baseChange_apply_one_tmul
+public import Theorems.Thm_Bialgebra_fst_mul_withConv_algHom_dualNumber_eq_counit
+public import Theorems.Thm_Bialgebra_snd_mul_withConv_algHom_dualNumber_eq_add
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_linearEquiv_baseChange_cotangent_model_jZero_torsion_tensor_intLattice_comp_mapCotangent_eq
 attribute [-instance] AlgebraicGeometry.SmoothOfRelativeDimension.fiberToSpecResidueField AlgebraicGeometry.SmoothOfRelativeDimension.pullback_snd AlgebraicGeometry.SmoothOfRelativeDimension.pullback_fst AlgebraicGeometry.SmoothOfRelativeDimension.smooth_one AlgebraicGeometry.SmoothProperCurve.isIntegral_pullback_Spec_field AlgebraicGeometry.IsProper.fiberToSpecResidueField SheafOfModules.isIso_ihomModelToIhom kmfloorsGlue_int_three_isPrime kmfloorsGlue_int_bot_isPrime instTopologicallyFGOfFiniteType AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt
 attribute [-instance] AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation instIsScalarTowerIntegralClosure instNeZeroIdealUnderOfNontrivialOfIsDomainOfIsIntegral_definitions instAlgebraIntegralClosure_1 isInvariant_integralClosure instAlgebraIntegralClosure
@@ -397,7 +391,7 @@ theorem cotangentTransport
       LDDEngine.cotangentEquiv_apply, Ideal.mapCotangent_toCotangent]
     congr 1
     apply Subtype.ext
-    simpa using AlgHom.congr_fun (hιφ t) (z : A)
+    exact AlgHom.congr_fun (hιφ t) (z : A)
   refine ⟨LinearEquiv.baseChange R k _ _ (LDDEngine.cotangentEquiv ι (augIdeal R A) (augIdeal R H) hIJ hJI), ?_, ?_⟩
   · intro x y hxy
     simp [LinearEquiv.baseChange_tmul, hΘ₀val x y hxy]
@@ -437,8 +431,7 @@ theorem fst_convMul (k : Type) [CommRing k] (B : Type) [CommRing B] [Bialgebra k
     (h₁ : ∀ b : B, TrivSqZeroExt.fst (D₁ b) = Bialgebra.counitAlgHom k B b)
     (h₂ : ∀ b : B, TrivSqZeroExt.fst (D₂ b) = Bialgebra.counitAlgHom k B b) (b : B) :
     TrivSqZeroExt.fst (WithConv.ofConv (WithConv.toConv D₁ * WithConv.toConv D₂) b) =
-      Bialgebra.counitAlgHom k B b := by
-  exact Bialgebra.fst_mul_withConv_algHom_dualNumber_eq_counit k B D₁ D₂ h₁ h₂ b
+      Bialgebra.counitAlgHom k B b := Bialgebra.fst_mul_withConv_algHom_dualNumber_eq_counit k B D₁ D₂ h₁ h₂ b
 
 theorem derivOf_convMul (k : Type) [CommRing k] (B : Type) [CommRing B] [Bialgebra k B]
     (D₁ D₂ : B →ₐ[k] DualNumber k)
@@ -473,7 +466,7 @@ theorem cotangentDualAsTangent
   have hεφ : ∀ (t : T) (h : H), Bialgebra.counitAlgHom R H (φ t h) = Bialgebra.counitAlgHom R H h := by
     intro t h
     have hmem : h - algebraMap R H (Bialgebra.counitAlgHom R H h) ∈ (augIdeal R H) := by
-      simp [augIdeal, RingHom.mem_ker]
+      simp [augIdeal]
     have := hφ t hmem
     simp only [augIdeal, Ideal.mem_comap, RingHom.mem_ker, map_sub, AlgHom.commutes] at this
     exact sub_eq_zero.mp this
@@ -496,7 +489,7 @@ theorem cotangentDualAsTangent
     intro x
     have hx : Bialgebra.counitAlgHom R H (x : H) = 0 := x.2
     simp at hx
-    simp [RingHom.mem_ker, hx]
+    simp [hx]
 
   let Γ : (k ⊗[R] (augIdeal R H).Cotangent →ₗ[k] k) ≃ TangentAtUnit k (k ⊗[R] H) :=
     { toFun := fun ℓ => γ.symm (ℓ ∘ₗ (Λ.symm : _ →ₗ[k] k ⊗[R] (augIdeal R H).Cotangent))
@@ -860,7 +853,7 @@ theorem finish_v2
     refine ⟨(addMonoidHomLequivInt (A := ↥(CuspForm.intLattice N 2)) (B := ZMod p) ℤ).toEquiv.trans
         (LinearMap.liftBaseChangeEquiv (ZMod p)).toEquiv, ?_⟩
     intro μ c g
-    simp [LinearMap.liftBaseChangeEquiv, TensorProduct.AlgebraTensorModule.lift.equiv]
+    simp [TensorProduct.AlgebraTensorModule.lift.equiv]
   obtain ⟨θ, hθ⟩ := hTH
   let Tdict : TangentAtUnit (ZMod p) ((ZMod p) ⊗[↥(GaloisRep.ratLocalizedAt p)] H) ≃ Module.Dual (ZMod p) ((ZMod p) ⊗[ℤ] ↥(CuspForm.intLattice N 2)) :=
     β.symm.trans (Φ.trans θ)

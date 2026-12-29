@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Definitions.Def_WeierstrassCurve_RationalEnd
-import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
-import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_EichlerOrder
+public import Definitions.Def_WeierstrassCurve_RationalEnd
+public import Theorems.Thm_WeierstrassCurve_add_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_comp_mem_rationalHomSet
+public import Theorems.Thm_WeierstrassCurve_surjective_of_mem_rationalHomSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_WeierstrassCurve_isDomain_rationalEndSubring
 
 set_option autoImplicit false
@@ -37,7 +42,7 @@ theorem isRationallyRepresented_neg (W₁ W₂ : WeierstrassCurve F)
   intro x y hxy hxB
   obtain ⟨hdX, hdY, h', heq⟩ := h x y hxy hxB
   refine ⟨hdX, ?_, ?_⟩
-  · simpa [evalEvalBC, Polynomial.map_mul, evalEval_mul] using mul_ne_zero hdY hdX
+  · simpa [evalEvalBC, Polynomial.map_mul] using mul_ne_zero hdY hdX
   · rw [AddMonoidHom.neg_apply, heq, Affine.Point.neg_some]
     apply some_congr_y
     simp only [Affine.negY, evalEvalBC, Polynomial.map_sub, Polynomial.map_neg,
@@ -77,7 +82,7 @@ private lemma exists_point_ne_zero {k : Type*} [Field k] [IsAlgClosed k] [Decida
         compute_degree!
       rw [this]; decide
     obtain ⟨y, hy⟩ := IsAlgClosed.exists_root _ hdeg
-    exact ⟨y, by simpa [Polynomial.IsRoot, sub_eq_add_neg] using hy⟩
+    exact ⟨y, by simpa [Polynomial.IsRoot] using hy⟩
   have heq : W.toAffine.Equation 0 y := by
     rw [WeierstrassCurve.Affine.equation_iff]
     linear_combination hy
@@ -94,7 +99,7 @@ theorem solution
     dsimp only [WeierstrassCurve.baseChange]; infer_instance
   obtain ⟨P, hP⟩ := exists_point_ne_zero (X.baseChange k)
   haveI : Nontrivial (AddMonoid.End (X.baseChange k).toAffine.Point) :=
-    ⟨⟨1, 0, fun h => hP (by simpa using DFunLike.congr_fun h P)⟩⟩
+    ⟨⟨1, 0, fun h => hP (DFunLike.congr_fun h P)⟩⟩
   haveI : Nontrivial ↥(WeierstrassCurve.rationalEndSubring k X) := inferInstance
 
   haveI : NoZeroDivisors ↥(WeierstrassCurve.rationalEndSubring k X) := by

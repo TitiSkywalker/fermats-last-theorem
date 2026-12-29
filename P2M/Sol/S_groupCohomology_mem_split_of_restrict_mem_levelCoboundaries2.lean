@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_GaloisUnitsInflation
-import Theorems.Thm_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
-import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_GaloisUnitsInflation
+public import Theorems.Thm_groupCohomology_exists_eq_smul_div_of_isMulCocycle1_fixingSubgroup
+public import Theorems.Thm_groupCohomology_unitsInflate2_mem_levelCocycles2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_mem_split_of_restrict_mem_levelCoboundaries2
 
 set_option autoImplicit false
@@ -222,7 +227,7 @@ theorem solution
   have hr_mul : ∀ (g t : Ω ≃ₐ[K] Ω), t ∈ L.fixingSubgroup → rr (g * t) = rr g := fun g t ht => by
     have e : ((g * t : Ω ≃ₐ[K] Ω) : (Ω ≃ₐ[K] Ω) ⧸ L.fixingSubgroup) = (g : (Ω ≃ₐ[K] Ω) ⧸ L.fixingSubgroup) := by
       rw [QuotientGroup.eq]
-      simpa [mul_inv_rev, mul_assoc] using L.fixingSubgroup.inv_mem ht
+      simpa [mul_inv_rev] using L.fixingSubgroup.inv_mem ht
     rw [hrr, hrr, e]
   obtain ⟨c₂, hc₂⟩ : ∃ c₂ : (Ω ≃ₐ[K] Ω) → Rep.ofAlgebraAutOnUnits K Ω, ∀ g, c₂ g = -F₁ (rr g, (rr g)⁻¹ * g) :=
     ⟨_, fun _ => rfl⟩

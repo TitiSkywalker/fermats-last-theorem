@@ -1,18 +1,22 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
-import Definitions.Def_MDivRepresents
-import Definitions.Def_ModularCurve_NodeDescent
-import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_isPrincipalIdealRing_quotient
-import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_isIntegral_pow_mul
-import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
-import Theorems.Thm_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
-import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jGeomGen_sub_eq_one
-import Theorems.Thm_ModularCurve_derivative_swapBivar_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jNGeomGen_sub_eq_one
-import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne
-import Theorems.Thm_ModularCurve_nonempty_modularPolynomialData
-import Theorems.Thm_ModularCurve_modularRing_eq_range_modularEval
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
+public import Definitions.Def_MDivRepresents
+public import Definitions.Def_ModularCurve_NodeDescent
+public import Theorems.Thm_IsLocalRing_isIntegrallyClosed_of_isPrincipalIdealRing_quotient
+public import Theorems.Thm_IsIntegrallyClosed_exists_algebraMap_eq_of_isIntegral_pow_mul
+public import Theorems.Thm_ModularCurve_NodeLocalized_coeffSubring_eq_or_isDiscreteValuationRing
+public import Theorems.Thm_ModularCurve_evalModularPair_jFun_jNFun_jQFun_jNQFun_eq_zero
+public import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jGeomGen_sub_eq_one
+public import Theorems.Thm_ModularCurve_derivative_swapBivar_evalEval_ne_zero_of_isCentreOf_unique_of_ord_jNGeomGen_sub_eq_one
+public import Theorems.Thm_ModularCurve_derivative_evalEval_ne_zero_of_kroneckerCongruence_of_pow_sq_ne
+public import Theorems.Thm_ModularCurve_modularRing_eq_range_modularEval
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_evalBar_eq_mul_evalBar_of_mem_integers_of_isIntegral
 attribute [-instance] AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.placeOfPrime_toValuationSubring AlgebraicCurve.Place.mem_fiberOver AlgebraicCurve.Place.fiberEquiv_symm_apply AlgebraicCurve.Place.fiberEquiv_apply AlgebraicCurve.Place.centerHeightOneSpectrum_asIdeal ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
@@ -129,8 +133,8 @@ theorem IsLocalRing.exists_algebraMap_eq_of_maximalIdeal_eq_span_pair
   let x : K := algebraMap R K r / algebraMap R K s
   have hsF : algebraMap R F s ≠ 0 := (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective R F)).mpr hs0
   have hφx : φ x = f := by
-    rw [map_div₀, div_eq_iff (by simpa [φ] using hsF)]
-    simp only [φ, AlgHom.commutes]
+    rw [map_div₀, div_eq_iff (by simpa using hsF)]
+    simp only [AlgHom.commutes]
     exact hfs.symm
   have hvK : ∃ r s : R, s ∉ Ideal.span {t} ∧ x * algebraMap R K s = algebraMap R K r := by
     refine ⟨r, s, hs, ?_⟩
@@ -141,7 +145,7 @@ theorem IsLocalRing.exists_algebraMap_eq_of_maximalIdeal_eq_span_pair
     obtain ⟨n, hn⟩ := hint
     refine ⟨n, ?_⟩
     rw [← isIntegral_algHom_iff φ hφinj]
-    simpa [map_mul, map_pow, hφx, φ] using hn
+    simpa [map_mul, hφx, φ] using hn
   obtain ⟨r', hr'⟩ := IsIntegrallyClosed.exists_algebraMap_eq_of_isIntegral_pow_mul K t ht0 hprime x hvK hintK
   refine ⟨r', ?_⟩
   rw [← hφx, ← hr']
@@ -230,13 +234,13 @@ theorem isLocalization_atPrime : IsLocalization.AtPrime (LocalAt φ c hc hφ χ)
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨⟨_, p, rfl⟩, hp⟩
     have hp' : ptEval φ c hc hφ χ p ≠ 0 := by
-      simpa [Ideal.primeCompl, pt, RingHom.mem_ker, χT_ev] using hp
+      simpa [Ideal.primeCompl, pt, χT_ev] using hp
     have hne := ev_ne_zero_of_ptEval_ne_zero φ c hc hφ χ hp'
     refine IsUnit.of_mul_eq_one (b := ⟨(ev φ c p)⁻¹, 1, p, hp', by rw [map_one, inv_mul_cancel₀ hne]⟩) ?_
     exact Subtype.ext (mul_inv_cancel₀ hne)
   · rintro ⟨f, r, s, hs, hf⟩
     refine ⟨⟨⟨ev φ c r, r, rfl⟩, ⟨⟨ev φ c s, s, rfl⟩, ?_⟩⟩, Subtype.ext hf⟩
-    simpa [Ideal.primeCompl, pt, RingHom.mem_ker, χT_ev] using hs
+    simpa [pt, RingHom.mem_ker, χT_ev] using hs
   · intro x y hxy
     refine ⟨1, ?_⟩
     have : (x : F) = y := by
@@ -287,7 +291,7 @@ theorem exists_pointHom :
   haveI := isLocalization_atPrime φ c hc hφ χ
   have hinv : ∀ y : (pt φ c hc hφ χ).primeCompl, IsUnit (χT φ c hc hφ χ y) := by
     rintro ⟨y, hy⟩
-    exact isUnit_iff_ne_zero.mpr (by simpa [Ideal.primeCompl, RingHom.mem_ker] using hy)
+    exact isUnit_iff_ne_zero.mpr (by simpa [Ideal.primeCompl] using hy)
   let θ : LocalAt φ c hc hφ χ →+* κ :=
     IsLocalization.lift (M := (pt φ c hc hφ χ).primeCompl) (S := LocalAt φ c hc hφ χ) hinv
   have hθeq : ∀ y : T φ c, θ (algebraMap (T φ c) (LocalAt φ c hc hφ χ) y) = χT φ c hc hφ χ y :=
@@ -300,7 +304,7 @@ theorem exists_pointHom :
     have hr : χT φ c hc hφ χ r ≠ 0 := by
       intro h0; rw [h0] at hθ; exact mul_ne_zero hf (hinv s).ne_zero hθ
     have hru : IsUnit (algebraMap (T φ c) (LocalAt φ c hc hφ χ) r) :=
-      IsLocalization.map_units _ (⟨r, by simpa [Ideal.primeCompl, RingHom.mem_ker] using hr⟩ : (pt φ c hc hφ χ).primeCompl)
+      IsLocalization.map_units _ (⟨r, by simpa [RingHom.mem_ker] using hr⟩ : (pt φ c hc hφ χ).primeCompl)
     rw [← hrs] at hru
     exact isUnit_of_mul_isUnit_left hru
 
@@ -343,7 +347,7 @@ theorem ker_comp_eval_eq_span {κ : Type*} [CommRing κ] (red₀ : A₀ →+* κ
     rintro p (rfl | ⟨i, rfl⟩)
     · rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.comp_apply, eval_C, ← RingHom.mem_ker, hϖ]
       exact Ideal.mem_span_singleton_self _
-    · simp [RingHom.mem_ker]
+    · simp
 
 end HartogsKer
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_evalBar_eq_mul_evalBar_of_mem_integers_of_isIntegral.HartogsPres"
@@ -361,7 +365,7 @@ theorem exists_taylor {R : Type*} [CommRing R] (p : R[X]) (q : R) :
   refine ⟨Ψ, by rw [← hΨ]; ring, ?_⟩
   have hd : derivative p = derivative (C (p.eval q) + (X - C q) * Ψ) := by rw [← hΨ]; ring_nf
   rw [hd]
-  simp [derivative_mul, derivative_sub, derivative_X, derivative_C]
+  simp [derivative_mul, derivative_X, derivative_C]
 
 theorem map_mapRingHom_intCast {T : Type*} [CommRing T] (g : A₀ →+* T) (Φ : Polynomial (Polynomial ℤ)) :
     Φ.map (mapRingHom (Int.castRingHom T)) = (Φ.map (mapRingHom (Int.castRingHom A₀))).map (mapRingHom g) := by
@@ -653,7 +657,7 @@ theorem mem_maximalIdeal_coeffSubring_iff (K : IntermediateField ℚ ℚ̄)
   rw [IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff, not_iff_not,
     Subring.isUnit_iff_inv_mem, show IsUnit (⟨x, x.2.1⟩ : A) ↔ IsUnit (⟨(x : ℚ̄), x.2.1⟩ : A.toSubring) from Iff.rfl,
     Subring.isUnit_iff_inv_mem]
-  simp only [coeffSubring, Subring.mem_inf]
+  simp only [coeffSubring]
   constructor
   · rintro ⟨h0, hA, -⟩; exact ⟨h0, hA⟩
   · rintro ⟨h0, hA⟩; exact ⟨h0, hA, K.inv_mem x.2.2⟩
@@ -680,7 +684,7 @@ theorem exists_pow_mul_mem_coeffSubring (K : IntermediateField ℚ ℚ̄) [IsDis
     have hux : (ϖ : ℚ̄) ^ m * x = ((u⁻¹ : (↥(coeffSubring A K))ˣ) : ↥(coeffSubring A K)) := by
       have h1 : ((u : ↥(coeffSubring A K)) : ℚ̄) * (ϖ : ℚ̄) ^ m = x⁻¹ := by
         have := congrArg (fun z : ↥(coeffSubring A K) => (z : ℚ̄)) hmu
-        simpa [hy] using this.symm
+        simpa using this.symm
       have h2 : ((u : ↥(coeffSubring A K)) : ℚ̄) * ((u⁻¹ : (↥(coeffSubring A K))ˣ) : ↥(coeffSubring A K)) = 1 := by
         rw [← Subring.coe_mul, Units.mul_inv, Subring.coe_one]
       have hu0 : ((u : ↥(coeffSubring A K)) : ℚ̄) ≠ 0 := left_ne_zero_of_mul_eq_one h2
@@ -793,12 +797,12 @@ theorem core (R : ProlongationTuple P) (v : Place k ↥(modularFunctionFieldC k 
 
   have hev : ∀ p, HartogsPres.ev φ₀ c p = evA A N q c (MvPolynomial.map inclA p) := by
     intro p
-    simp only [HartogsPres.ev, evA, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_map]
+    simp only [evA, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_map]
     rfl
   have hT₀T : HartogsPres.T φ₀ c ≤ (evA A N q c).range := by
     rintro _ ⟨p, rfl⟩; exact ⟨_, (hev p).symm⟩
   have hcT : ∀ i, c i ∈ HartogsPres.T φ₀ c := fun i => ⟨MvPolynomial.X i, by simp [HartogsPres.ev]⟩
-  have hφT : ∀ a, φ₀ a ∈ HartogsPres.T φ₀ c := fun a => ⟨MvPolynomial.C a, by simp [HartogsPres.ev]⟩
+  have hφT : ∀ a, φ₀ a ∈ HartogsPres.T φ₀ c := fun a => ⟨MvPolynomial.C a, by simp⟩
   let χ₀ : ↥(HartogsPres.T φ₀ c) →+* v.ResidueField := (χT R c e hcO v hce).comp (Subring.inclusion hT₀T)
 
   have hpt : ∀ p, HartogsPres.ptEval φ₀ c hcT hφT χ₀ p
@@ -897,16 +901,16 @@ theorem core (R : ProlongationTuple P) (v : Place k ↥(modularFunctionFieldC k 
       rcases hp with rfl | ⟨i, rfl⟩
       · exact Ideal.subset_span (Or.inl rfl)
       · have : (⟨HartogsPres.ev φ₀ c (MvPolynomial.X i - MvPolynomial.C (e₀ i)), HartogsPres.ev_mem_localAt φ₀ c hcT hφT χ₀ _⟩ : ↥R₀)
-            = cL i - ψ (e₀ i) := Subtype.ext (by simp [cL, ψ, hevL, map_sub])
+            = cL i - ψ (e₀ i) := Subtype.ext (by simp [cL, ψ, hevL])
         show (⟨HartogsPres.ev φ₀ c (MvPolynomial.X i - MvPolynomial.C (e₀ i)), _⟩ : ↥R₀) ∈ J
         rw [this]; exact hgenJ i
     · rw [hJ, Ideal.span_le]
       rintro x hx
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
+      simp only [Set.mem_insert_iff] at hx
       rcases hx with rfl | rfl
       · rw [hmaxgen]; exact Ideal.subset_span ⟨_, Set.mem_insert _ _, rfl⟩
       · have : τ = ⟨HartogsPres.ev φ₀ c (MvPolynomial.X none - MvPolynomial.C (e₀ none)), HartogsPres.ev_mem_localAt φ₀ c hcT hφT χ₀ _⟩ :=
-          Subtype.ext (by simp [τ, cL, ψ, hevL, map_sub])
+          Subtype.ext (by simp [τ, cL, ψ, hevL])
         rw [hmaxgen, this]; exact Ideal.subset_span ⟨_, Set.mem_insert_of_mem _ ⟨none, rfl⟩, rfl⟩
   have ht0 : t ≠ 0 := by
     intro h
@@ -1493,7 +1497,7 @@ theorem solution
       red (MvPolynomial.eval (fun o => Option.elim o u w) s) ≠ 0 := by
   have hw0 := hw 0
   have hw1 := hw 1
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hw0 hw1
+  simp only [Matrix.cons_val_zero] at hw0 hw1
   set v := P.reduceFst Q with hv
   obtain ⟨c₀, hc₀, huniq⟩ := hsm
   obtain dataN : ModularPolynomialData N := (nonempty_modularPolynomialData N).some

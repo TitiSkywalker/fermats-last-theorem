@@ -1,8 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
-import Definitions.Def_NumberField_AdelicBox
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_WhittakerBlock
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Theorems.Thm_NumberField_AdeleRing_secondCountableTopology
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_isFundamentalDomain_boxSheet_rationalUnipotent3
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply RingEquiv.restrictedProductCongr_symm_apply RingEquiv.restrictedProductCongrRight_apply MulEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductProd_symm_apply_coe Equiv.restrictedProductCongrRight_apply AddEquiv.restrictedProductCongr_apply Equiv.restrictedProductCongrLeft'_symm_apply_apply Equiv.restrictedProductCongr_apply_apply Equiv.restrictedProductCongrLeft_apply_apply RestrictedProduct.flatten_equiv'_apply AddEquiv.restrictedProductCongrRight_apply Equiv.restrictedProductCongr_symm_apply Equiv.restrictedProductCongrRight_symm_apply RestrictedProduct.flatten_equiv'_symm_apply AddEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductCongrLeft'_apply RestrictedProduct.flatten_apply RingEquiv.restrictedProductCongr_apply_apply RingEquiv.restrictedProductCongrLeft'_apply Equiv.restrictedProductProd_apply RestrictedProduct.flatten_equiv_apply RestrictedProduct.flatten_equiv_symm_apply LinearEquiv.restrictedProductCongrLeft'_apply RestrictedProduct.not_mem_support RestrictedProduct.mem_structureSubring_iff RestrictedProduct.not_mem_mulSupport RestrictedProduct.support_neg RestrictedProduct.mem_indexSupport_iff RestrictedProduct.mulSupport_inv RestrictedProduct.mapAlongLinearMap_apply
@@ -56,7 +60,7 @@ private theorem upperUnipotent3_inj {x y z x' y' z' : AdeleRing (𝓞 ℚ) ℚ}
   have h01 := congrArg (fun g : AdelicGL 3 (𝓞 ℚ) ℚ => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 0 1) h
   have h12 := congrArg (fun g : AdelicGL 3 (𝓞 ℚ) ℚ => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 1 2) h
   have h02 := congrArg (fun g : AdelicGL 3 (𝓞 ℚ) ℚ => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 0 2) h
-  simp only [upperUnipotent3_coe, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+  simp only [upperUnipotent3_coe, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.tail_cons] at h01 h12 h02
   exact ⟨h01, h12, h02⟩
 
@@ -81,18 +85,18 @@ private theorem exists_eq_upperUnipotent3_algebraMap_of_mem {g : AdelicGL 3 (�
   have hent : ∀ i j : Fin 3, ((globalPointsGL 3 (𝓞 ℚ) ℚ g0 : AdelicGL 3 (𝓞 ℚ) ℚ) :
       Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j =
         algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) ((g0 : Matrix (Fin 3) (Fin 3) ℚ) i j) := fun i j => by
-    simp [globalPointsGL, Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
+    simp [globalPointsGL, RingHom.mapMatrix_apply, Matrix.map_apply]
   obtain ⟨hx, hy, hz⟩ : x = algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) ((g0 : Matrix (Fin 3) (Fin 3) ℚ) 0 1) ∧
       y = algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) ((g0 : Matrix (Fin 3) (Fin 3) ℚ) 1 2) ∧
       z = algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) ((g0 : Matrix (Fin 3) (Fin 3) ℚ) 0 2) := by
     refine ⟨?_, ?_, ?_⟩
-    · simpa [upperUnipotent3_coe] using
+    · simpa using
         (congrArg (fun g : AdelicGL 3 (𝓞 ℚ) ℚ => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 0 1) hg).symm.trans
           (hent 0 1)
-    · simpa [upperUnipotent3_coe] using
+    · simpa using
         (congrArg (fun g : AdelicGL 3 (𝓞 ℚ) ℚ => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 1 2) hg).symm.trans
           (hent 1 2)
-    · simpa [upperUnipotent3_coe] using
+    · simpa using
         (congrArg (fun g : AdelicGL 3 (𝓞 ℚ) ℚ => (g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) 0 2) hg).symm.trans
           (hent 0 2)
   rw [hg, hx, hy, hz]
@@ -138,8 +142,7 @@ theorem solution :
     obtain ⟨x, y, z, hn⟩ := (mem_unipotentSubgroup3_iff' _).1 n.2
     show (∃ x ∈ adelicBox ℚ, ∃ y ∈ adelicBox ℚ, ∃ z ∈ adelicBox ℚ,
         (n : AdelicGL 3 (𝓞 ℚ) ℚ) = upperUnipotent3 x y z) ↔ _
-    simp only [Set.mem_inter_iff, Set.mem_preimage, hn, upperUnipotent3_coe, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one,
+    simp only [Set.mem_inter_iff, Set.mem_preimage, hn, upperUnipotent3_coe, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one,
       Matrix.head_cons, Matrix.tail_cons]
     constructor
     · rintro ⟨x', hx', y', hy', z', hz', h⟩
@@ -172,7 +175,7 @@ theorem solution :
     ext t
     simp only [Set.mem_preimage, hTeq, hφ, Set.mem_inter_iff, Set.mem_prod, upperUnipotent3_coe,
       Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val',
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val',
       Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.tail_cons]
 
   have hI : ∀ F : ↥unipotentSubgroup3 → ℝ≥0∞, Measurable F →
@@ -239,7 +242,7 @@ theorem solution :
       intro α β γ hm
       rw [hTeq]
       simp only [Set.mem_inter_iff, Set.mem_preimage, hn, upperUnipotent3_mul_upperUnipotent3, upperUnipotent3_coe,
-        Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+        Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
         Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons, Matrix.tail_cons,
         add_assoc]
     refine ⟨⟨⟨γv, hγN⟩, hγΓ⟩, ?_, ?_⟩

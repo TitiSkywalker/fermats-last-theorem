@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_ModularCurve_LaurentCoeff
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_LaurentCoeff
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_ringHom_laurentSeries_residueField_of_gaussValuationSubring
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ theorem emb_injective : Function.Injective (emb A) := by
   intro x y h
   ext k
   have := congrArg (fun z : LaurentSeries L => z.coeff k) h
-  simp only [emb, coeffMap_coeff] at this
+  simp only [emb] at this
   exact congrArg Subtype.val (A.subtype_injective this)
 
 variable {A}

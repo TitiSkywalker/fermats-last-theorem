@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_QuaternionAlgebra_Order
-import Definitions.Def_QuaternionAlgebra_ReducedNorm
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_QuaternionAlgebra_Order
+public import Definitions.Def_QuaternionAlgebra_ReducedNorm
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_QuaternionAlgebra_IsOrder_exists_forall_exists_units_smul_conj_mem_of_int_trd_nrd_of_forall_isUnit
 
 set_option autoImplicit false
@@ -23,7 +29,7 @@ variable {a b : ℚ}
 theorem sq_eq_trd_smul_sub_nrd (α : ℍ[ℚ, a, b]) :
     α * α = (QuaternionAlgebra.trd α) • α - (QuaternionAlgebra.nrd α) • (1 : ℍ[ℚ, a, b]) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := α
-  ext <;> simp [QuaternionAlgebra.trd, QuaternionAlgebra.nrd] <;> ring
+  ext <;> simp [QuaternionAlgebra.nrd] <;> ring
 
 end Division
 
@@ -144,7 +150,7 @@ theorem exists_reduction_constant (hD : ∀ x : D, x ≠ 0 → IsUnit x) [Nontri
       refine ⟨⟨(m : ℤ), mem_nonZeroDivisors_of_ne_zero (by exact_mod_cast hm)⟩, ?_⟩
       rw [Submonoid.mk_smul, ← Submodule.mkQ_apply, ← map_zsmul, Submodule.mkQ_apply,
         Submodule.Quotient.mk_eq_zero]
-      exact (hT _).mp (by simpa using hmI z z.2)
+      exact (hT _).mp (hmI z z.2)
   letI : Fintype (Λ ⧸ T) := Fintype.ofFinite _
   set N := Fintype.card (Λ ⧸ T) with hN_def
   have hN : 0 < N := Fintype.card_pos

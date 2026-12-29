@@ -1,12 +1,14 @@
-import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
-import Definitions.Def_AutomorphicForm_SmoothCuspRealization
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_HeckeCosetSystem
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_BoundedGenuineCuspRealization
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Theorems.Thm_HeckeIntegralSeam_heckeCosetSum_eq_of_isHeckeCosetSystem
+public import Definitions.Def_NumberField_PrincipalLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_SmoothCuspRealizationAt_sum_whittakerCoefficient_mul_placeEmbed_repSome_add_eq_a_mul_whittakerCoefficient_principal
 
 set_option autoImplicit false
@@ -59,7 +61,7 @@ theorem solution
         (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) ϖ) hϖ0
         (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) (b c)) = localRepSome ϖ hϖ0 (b c) := by
       apply Units.ext
-      simp [UnramifiedWhittaker.repSome, localRepSome, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul,
+      simp [UnramifiedWhittaker.repSome, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul,
         coe_unipotentInt, coe_diagPi, Matrix.mul_fin_two]
     unfold UnramifiedWhittaker.placeEmbed
     rw [MonoidHom.comp_apply, hloc]
@@ -69,7 +71,7 @@ theorem solution
     have hloc : UnramifiedWhittaker.repInf
         (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) ϖ) hϖ0 = localRepInf ϖ hϖ0 := by
       apply Units.ext
-      simp [UnramifiedWhittaker.repInf, localRepInf, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul,
+      simp [UnramifiedWhittaker.repInf, Matrix.GeneralLinearGroup.mkOfDetNeZero, Units.val_mul,
         coe_weylInt, coe_diagPi, Matrix.mul_fin_two]
     unfold UnramifiedWhittaker.placeEmbed
     rw [MonoidHom.comp_apply, hloc]

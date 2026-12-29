@@ -1,10 +1,17 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.Perfect
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.FieldTheory.Relrank
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Algebra.CharP.Algebra
-import P2M.Util
+module
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.Perfect
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.FieldTheory.Relrank
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Algebra.CharP.Algebra
+public import P2M.Util
+import all Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_existsUnique_pDigits_of_transcendental
 
 set_option autoImplicit false
@@ -181,7 +188,7 @@ private theorem genT_not_pow (t : M) (htr : Transcendental K t) (a : ↥K⟮t⟯
 
   have ha' : t = (↑a : M) ^ p := by
     have := congrArg (fun z : ↥K⟮t⟯ ↦ (z : M)) ha
-    push_cast at this; simpa using this.symm
+    push_cast at this; exact this.symm
   obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff K _).mp a.2
 
   have hkey : aeval t (X * s ^ p - r ^ p) = 0 := by
@@ -240,7 +247,7 @@ private theorem adjoin_genT_over_frobeniusSubfield [PerfectField K] (t : M) :
     intro c
     obtain ⟨c', hc'⟩ := (frobeniusEquiv K p).surjective c
     exact ⟨algebraMap K _ c', by
-      rw [← hc']; simp only [frobenius_def, map_pow, frobeniusEquiv_apply, frobenius_def]⟩
+      rw [← hc']; simp only [map_pow, frobeniusEquiv_apply, frobenius_def]⟩
   have haeval : ∀ q : K[X], aeval (genT t) q ∈
       (IntermediateField.adjoin (↥(frobeniusSubfield (↥K⟮t⟯) p)) {genT t} :
         IntermediateField _ (↥K⟮t⟯)) := by

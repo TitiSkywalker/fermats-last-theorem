@@ -1,9 +1,14 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Theorems.Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
-import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Theorems.Thm_AlgebraicGeometry_exists_comp_fromSpecResidueField_eq_of_range_subset_singleton
+public import Theorems.Thm_AlgHom_natCard_eq_finrank_of_isReduced_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_of_isClosedImmersion_of_equiv_points
 
 set_option autoImplicit false
@@ -209,7 +214,7 @@ theorem natCard_sections_eq_natCard_algHom {C : Scheme.{u}} (z : C ⟶ Spec (Com
       have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
       have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
         ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
+      simpa using h2
     apply Subtype.ext
     have hx := Scheme.isoSpec_hom_naturality x.1
     have hy := Scheme.isoSpec_hom_naturality y.1
@@ -397,7 +402,7 @@ theorem C1b_core (ℓ : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [IsAlgClosed 
         have := congrArg Subtype.val (hdisj _ hQ hQlev)
         refine ⟨𝟙 _, ?_⟩
         rw [Category.id_comp, he₀, ← this]
-        simp only [mapPt_coe, Category.assoc]
+        simp only [mapPt_coe]
         rfl)
     have hg : g₁ = pullback.fst i.1 E.lev ≫ g := by
       rw [← Category.comp_id g₁, ← he₀f, ← Category.assoc, hg₁, Category.assoc, hi]
@@ -441,7 +446,7 @@ theorem C1b_core (ℓ : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [IsAlgClosed 
     intro m T t P hP
     obtain ⟨zP, rfl⟩ := (hFT t P).1 hP
     obtain ⟨am, ham⟩ := hact m
-    exact ⟨zP.1 ≫ am, by simp only [mapPt_coe, Category.assoc, ham]; rfl⟩
+    exact ⟨zP.1 ≫ am, by simp only [Category.assoc, ham]; rfl⟩
   ·
     intro T t P hP hC
     obtain ⟨zP, rfl⟩ := (hFT t P).1 hP

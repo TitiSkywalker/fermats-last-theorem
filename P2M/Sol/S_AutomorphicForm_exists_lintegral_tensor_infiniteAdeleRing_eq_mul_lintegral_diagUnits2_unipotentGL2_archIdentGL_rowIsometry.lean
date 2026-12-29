@@ -1,14 +1,14 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Definitions.Def_AutomorphicForm_BaseChangePlaces
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_lintegral_generalLinearGroup_eq_mul_lintegral_scalar_diagUnits2_unipotentGL2_rowIsometry
-import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Definitions.Def_AutomorphicForm_BaseChangePlaces
+public import Theorems.Thm_NumberField_InfiniteAdeleRing_exists_lintegral_generalLinearGroup_eq_mul_lintegral_scalar_diagUnits2_unipotentGL2_rowIsometry
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_lintegral_tensor_infiniteAdeleRing_eq_mul_lintegral_diagUnits2_unipotentGL2_archIdentGL_rowIsometry
 attribute [-instance] instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -63,7 +63,7 @@ theorem scalar_mul_diagUnits2 (u t : Aˣ) :
   change (Matrix.scalar (Fin 2) (u : A) * (diagUnits2 t 1 : GL (Fin 2) A)) i j =
     (diagUnits2 (u * t) u : GL (Fin 2) A) i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply,
+    simp [Matrix.scalar_apply, Matrix.diagonal_apply,
       LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
 end GLmaps
@@ -77,15 +77,15 @@ theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
     · first
-        | simpa using Units.continuous_val.comp continuous_fst
+        | exact Units.continuous_val.comp continuous_fst
         | (have h' := Units.continuous_val.comp continuous_fst; simp at h' ⊢; exact h')
         | (have h' := Units.continuous_val.comp continuous_fst; simp at h'; exact h')
         | exact Units.continuous_val.comp continuous_fst
         | (simpa [Function.comp_def] using Units.continuous_val.comp continuous_fst)
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
     · first
-        | simpa using Units.continuous_val.comp continuous_snd
+        | exact Units.continuous_val.comp continuous_snd
         | (have h' := Units.continuous_val.comp continuous_snd; simp at h' ⊢; exact h')
         | (have h' := Units.continuous_val.comp continuous_snd; simp at h'; exact h')
         | exact Units.continuous_val.comp continuous_snd
@@ -111,25 +111,25 @@ theorem continuous_unipotentGL2 : Continuous (AutomorphicForm.unipotentGL2 : A �
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using continuous_const
+    · exact continuous_const
     · first
-        | simpa using continuous_id
+        | exact continuous_id
         | (have h' := continuous_id; simp at h' ⊢; exact h')
         | (have h' := continuous_id; simp at h'; exact h')
         | exact continuous_id
         | (simpa [Function.comp_def] using continuous_id)
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_const
   · have h : (fun x : A => (((AutomorphicForm.unipotentGL2 x)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)) =
         fun x => !![(1 : A), -x; 0, 1] := by
       funext x; rfl
     rw [h]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j
-    · simpa using continuous_const
-    · simpa using continuous_neg
-    · simpa using continuous_const
-    · simpa using continuous_const
+    · exact continuous_const
+    · exact continuous_neg
+    · exact continuous_const
+    · exact continuous_const
 
 end Cont
 

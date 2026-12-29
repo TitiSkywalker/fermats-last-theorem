@@ -1,12 +1,17 @@
-import Mathlib
-import Definitions.Def_CuspForm_ModPForms
-import Definitions.Def_ModularCurve_ModPFormFn
-import Theorems.Thm_ModPForms_modPCusp_le_modPMod
-import Theorems.Thm_ModPForms_heckePS_mem_modPMod
-import Theorems.Thm_ModPForms_exists_isModPFormFn_qexpOfWeight_eq_of_mem_modPMod
-import Theorems.Thm_CuspForm_qCoeff_zero
-import Theorems.Thm_ModularCurve_eq_zero_of_isModPFormFn_one_of_qexpOfWeight_eq_pow
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_ModPForms
+public import Definitions.Def_ModularCurve_ModPFormFn
+public import Theorems.Thm_ModPForms_modPCusp_le_modPMod
+public import Theorems.Thm_ModPForms_heckePS_mem_modPMod
+public import Theorems.Thm_ModPForms_exists_isModPFormFn_qexpOfWeight_eq_of_mem_modPMod
+public import Theorems.Thm_CuspForm_qCoeff_zero
+public import Theorems.Thm_ModularCurve_eq_zero_of_isModPFormFn_one_of_qexpOfWeight_eq_pow
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModPForms_eq_zero_of_thetaPS_eq_zero_of_mem_modPCusp_two
 attribute [-instance] ModularCurve.instSMulAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange ModularCurve.instDistribMulActionAlgEquivRatPic0SubtypeLaurentSeriesMemIntermediateFieldLaurentBaseChange GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup ModularCurve.instIsElliptic_tateLaurent ModularCurve.PhiGen.instNeZeroPhiGenCosetA ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid ModularCurve.instIsDomainTensorProduct AlgebraicClosure.Rat.isGalois AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK
 attribute [-instance] AlgebraicCurve.Place.instAlgebra_restrictResidueField AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instIsScalarTowerJAdjoin WeierstrassCurve.VeluQuotientJGates.instIsElliptic27a4 ModularCurve.ElevenA1.instDecidableEquation ModularCurve.ElevenA1.instDecidableNonsingular ModularCurve.instIsElliptic_tateBase
@@ -92,7 +97,7 @@ theorem coeff_pow_char (ψ : PowerSeries K) (n : ℕ) :
 
   have h1 : coeff n (ψ ^ p) = coeff n (((trunc (n + 1) ψ : Polynomial K) : PowerSeries K) ^ p) := by
     have := congrArg (fun g : Polynomial K => g.coeff n) (trunc_trunc_pow ψ (n + 1) p)
-    simp only [coeff_trunc, Nat.lt_succ_self, if_true] at this
+    simp only [coeff_trunc, Nat.lt_succ_self] at this
     exact this.symm
   rw [h1, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_frobenius_expand p,
     Polynomial.coeff_map, Polynomial.coeff_expand hp]
@@ -125,7 +130,7 @@ theorem main (φ : PowerSeries F) (hφ : φ ∈ ModPForms.modPCusp N 2 F)
   have hcoef : ∀ n : ℕ, ¬ p ∣ n → coeff n φ' = 0 := by
     intro n hn
     have h := congrArg (fun g : PowerSeries K => coeff n g) hθ'
-    simp only [ModPForms.thetaPS, coeff_mk, map_zero] at h
+    simp only [ModPForms.thetaPS, coeff_mk] at h
     have hn' : (n : K) ≠ 0 := by
       rw [Ne, CharP.cast_eq_zero_iff K p n]
       exact hn
@@ -153,8 +158,8 @@ theorem main (φ : PowerSeries F) (hφ : φ ∈ ModPForms.modPCusp N 2 F)
         frobenius_apply_frobeniusEquiv_symm, mul_comm]
     · exact (hcoef n hdvd).symm
 
-  have hφ'M' : φ' ∈ ModPForms.modPMod N (2 * ((1 : ℕ) : ℤ)) K := by simpa using hφ'M
-  have hψM' : ψ ∈ ModPForms.modPMod N (2 * ((1 : ℕ) : ℤ)) K := by simpa using hψM
+  have hφ'M' : φ' ∈ ModPForms.modPMod N (2 * ((1 : ℕ) : ℤ)) K := hφ'M
+  have hψM' : ψ ∈ ModPForms.modPMod N (2 * ((1 : ℕ) : ℤ)) K := hψM
   obtain ⟨G, hG, hGq⟩ :=
     ModPForms.exists_isModPFormFn_qexpOfWeight_eq_of_mem_modPMod p N hpN K 1 φ' hφ'M'
   obtain ⟨G₂, -, hG₂q⟩ :=
@@ -176,7 +181,7 @@ theorem main (φ : PowerSeries F) (hφ : φ ∈ ModPForms.modPCusp N 2 F)
 
   ext n
   have h := congrArg (fun g : PowerSeries K => coeff n g) hφ'0
-  simp only [hφ'def, coeff_map, map_zero] at h
+  simp only [hφ'def, coeff_map] at h
   rw [map_zero]
   exact (map_eq_zero_iff ι (algebraMap F K).injective).mp h
 

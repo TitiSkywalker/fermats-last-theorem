@@ -1,8 +1,14 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_ArchSpherical
-import Definitions.Def_NumberField_PrincipalLevel
-import P2M.Util
-import P2M.Sol.S_AutomorphicForm_cosetSum_rightConv_of_isLevelSphericalOfType_principal
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_ArchSpherical
+public import Definitions.Def_NumberField_PrincipalLevel
+public import P2M.Util
+public import P2M.Sol.S_AutomorphicForm_cosetSum_rightConv_of_isLevelSphericalOfType_principal
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-simp] AdelicDock.coe_finEmbed AdelicDock.splice_apply_self AdelicDock.coe_localEmbed
 
 set_option autoImplicit false

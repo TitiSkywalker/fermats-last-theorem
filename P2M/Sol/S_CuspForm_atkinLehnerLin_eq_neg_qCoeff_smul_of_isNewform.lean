@@ -1,11 +1,14 @@
-import Mathlib
-import Definitions.Def_CuspForm_Newforms
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Theorems.Thm_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
-import Theorems.Thm_ModularForm_alSlash_add_heckeU_alSlash_alSlash
-import Theorems.Thm_CuspForm_isNormalizedEigenform_iff_heckeT
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CuspForm_Newforms
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Theorems.Thm_CuspForm_traceLin_atkinLehnerLin_eq_zero_of_isNewform
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_atkinLehnerLin_eq_neg_qCoeff_smul_of_isNewform
 attribute [-simp] ModularForm.coe_heckeTLin_apply CuspForm.coe_heckeULin_apply CuspForm.coe_heckeTLin_apply ModularForm.coe_heckeULin_apply
 

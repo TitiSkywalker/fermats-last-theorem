@@ -1,8 +1,12 @@
-import Definitions.Def_ModularCurve_PeriodTransfer
-import Definitions.Def_CuspForm_AtkinLehnerOperator
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodTransfer
+public import Definitions.Def_CuspForm_AtkinLehnerOperator
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodMap_atkinLehnerLin_apply
 
 set_option autoImplicit false

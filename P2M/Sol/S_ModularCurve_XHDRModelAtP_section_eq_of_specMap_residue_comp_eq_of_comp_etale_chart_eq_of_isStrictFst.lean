@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XHDRModelAtP
-import Definitions.Def_ModularCurve_JHNeronObjectAtP
-import Definitions.Def_ModularCurve_JHPlaceSpecialization
-import Definitions.Def_ModularCurve_ComponentGroup
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XHDRModelAtP
+public import Definitions.Def_ModularCurve_JHNeronObjectAtP
+public import Definitions.Def_ModularCurve_JHPlaceSpecialization
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_ModularCurve_XHDRModelAtPCrossingFrame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_XHDRModelAtP_section_eq_of_specMap_residue_comp_eq_of_comp_etale_chart_eq_of_isStrictFst
 
 set_option autoImplicit false
@@ -70,7 +74,7 @@ theorem affine_core {A : Type u} [CommRing A] [IsLocalRing A] {V W : Scheme.{u}}
   have toA_inj : Function.Injective toA := by
     intro x y hxy
     have := congrArg (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom hxy
-    simpa [toA, ← CommRingCat.comp_apply] using this
+    simpa [toA] using this
   letI algA : Algebra Γ(W, ⊤) A := (toA.comp (t ≫ g).appTop.hom).toAlgebra
   let φ : Γ(V, ⊤) →ₐ[Γ(W, ⊤)] A :=
     { toRingHom := toA.comp t.appTop.hom
@@ -89,7 +93,7 @@ theorem affine_core {A : Type u} [CommRing A] [IsLocalRing A] {V W : Scheme.{u}}
     intro y
     have nat := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (IsLocalRing.residue A))
     have h := congrArg (fun k => k.hom y) nat
-    simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
+    simp only [RingHom.comp_apply, CommRingCat.hom_ofHom] at h
     exact h
   have hφψ : ∀ x, φ x - ψ x ∈ IsLocalRing.maximalIdeal A := by
     intro x

@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X1
-import Definitions.Def_ModularCurve_X0
-import Definitions.Def_ModularCurve_JqCoeff
-import Definitions.Def_CohCarrier_Level
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X1
+public import Definitions.Def_ModularCurve_JqCoeff
+public import Definitions.Def_CohCarrier_Level
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_qExpFunctionFieldC_eq_adjoin_image_coeffMap_qExpFunctionFieldC
 
 set_option autoImplicit false
@@ -27,18 +32,18 @@ theorem solution
     intro x y hxy
     ext n
     have := congrArg (fun z : LaurentSeries K => z.coeff n) hxy
-    simpa [hf, ModularCurve.coeffMap_coeff] using this
+    simpa [hf] using this
 
   have hS : ∀ p : PowerSeries ℤ, ModularCurve.intSeriesC K p = f (ModularCurve.intSeriesC k p) := by
     intro p
     ext n
-    simp only [hf, ModularCurve.intSeriesC, ModularCurve.coeffMap_coeff]
+    simp only [ModularCurve.intSeriesC, ModularCurve.coeffMap_coeff]
     change ((PowerSeries.map (Int.castRingHom K) p : PowerSeries K) : LaurentSeries K).coeff n =
       algebraMap k K ((((PowerSeries.map (Int.castRingHom k) p : PowerSeries k)) : LaurentSeries k).coeff n)
     rw [PowerSeries.coeff_coe, PowerSeries.coeff_coe]
     split_ifs with h
     · simp
-    · simp [PowerSeries.coeff_map, map_intCast]
+    · simp [map_intCast]
 
   have hR : ModularCurve.intFormRatiosC K Γ = f '' ModularCurve.intFormRatiosC k Γ := by
     ext x

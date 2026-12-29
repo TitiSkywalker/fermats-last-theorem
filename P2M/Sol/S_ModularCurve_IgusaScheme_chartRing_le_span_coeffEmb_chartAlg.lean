@@ -1,21 +1,22 @@
-import Mathlib
-import Definitions.Def_JacJ1Iface
-import Definitions.Def_AlgebraicGeometry_RelativeGroupLaw
-import Definitions.Def_ModularCurve_ReductionModL
-import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
-import Definitions.Def_ModularCurve_ArithmeticGalois
-import Definitions.Def_ModularCurve_HeckeModule
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
-import Definitions.Def_FLTPrelim_Ramification
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_ModularCurve_FibreModel
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_IgusaScheme
-import Definitions.Def_JacJ1_ChartAlgebra
-import Definitions.Def_ModularCurve_GeometricBaseChange
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_JacJ1Iface
+public import Definitions.Def_ModularCurve_ReductionModL
+public import Definitions.Def_ModularCurve_ReductionOfPointsAgreesModL
+public import Definitions.Def_ModularCurve_HeckeModule
+public import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_ModularCurve_FibreModel
+public import Definitions.Def_ModularCurve_IgusaScheme
+public import Definitions.Def_JacJ1_ChartAlgebra
+public import Definitions.Def_ModularCurve_GeometricBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_IgusaScheme_chartRing_le_span_coeffEmb_chartAlg
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian ModularCurve AlgebraicCurve IsLocalRing ModularCurve.IgusaScheme
@@ -38,7 +39,7 @@ private theorem exists_algHom_extends [IsAlgClosed kb] [Algebra.IsAlgebraic k kb
     ⟨(Algebra.IsAlgebraic.isAlgebraic x).isIntegral, IsAlgClosed.splits _⟩
   refine ⟨σ.liftNormal kb, fun x => ?_⟩
   have h := AlgHom.liftNormal_commutes σ kb x
-  simpa using h
+  exact h
 
 omit [Algebra k F] in
 
@@ -72,8 +73,7 @@ private theorem closure_mem_adjoin (S : Set F) {x : F} (hx : x ∈ Submonoid.clo
   | mul a b _ _ ha hb => exact mul_mem ha hb
 
 private theorem isIntegral_of_mem {R B : Type} [CommRing R] [CommRing B] [Algebra R B]
-    (A : Subalgebra R B) {x : B} (hx : x ∈ A) : IsIntegral A x := by
-  simpa using isIntegral_algebraMap (A := B) (x := (⟨x, hx⟩ : A))
+    (A : Subalgebra R B) {x : B} (hx : x ∈ A) : IsIntegral A x := isIntegral_algebraMap (A := B) (x := (⟨x, hx⟩ : A))
 
 private theorem sum_embeddings_smul [CharZero k] [IsAlgClosed kb]
     (K' : IntermediateField k kb) [FiniteDimensional k K'] (w : K') (x : Fb) :

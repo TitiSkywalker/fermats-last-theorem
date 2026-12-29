@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CuspForm_finiteDimensional_cuspForm
 
 set_option autoImplicit false
@@ -239,8 +245,7 @@ lemma normCofactor_vadd_one (τ : ℍ) :
   letI : DecidableEq 𝒬 := Classical.decEq _
   set T₁ : ↥𝒮ℒ := ⟨GeneralLinearGroup.upperRightHom (1 : ℝ), upperRight_one_mem_SL⟩ with hT₁
   have hT₁mem : (T₁ : GL (Fin 2) ℝ) ∈ 𝒢 := Subgroup.mem_strictPeriods_iff.mp hT
-  have hT₁inv_mem : ((T₁⁻¹ : ↥𝒮ℒ) : GL (Fin 2) ℝ) ∈ 𝒢 := by
-    simpa using Subgroup.inv_mem 𝒢 hT₁mem
+  have hT₁inv_mem : ((T₁⁻¹ : ↥𝒮ℒ) : GL (Fin 2) ℝ) ∈ 𝒢 := Subgroup.inv_mem 𝒢 hT₁mem
 
   have hfactor : ∀ q : 𝒬, quotientFunc f q ((1 : ℝ) +ᵥ τ)
       = quotientFunc f (T₁⁻¹ • q) τ := by
@@ -281,7 +286,7 @@ lemma periodic_normCofactor :
     have hkey := normCofactor_vadd_one f hT ⟨w, hw⟩
     have harg : ((1 : ℝ) +ᵥ (⟨w, hw⟩ : ℍ)) = (⟨w + 1, hw1⟩ : ℍ) := by
       ext
-      simp [coe_vadd, Complex.ofReal_one, add_comm]
+      simp [Complex.ofReal_one, add_comm]
     rw [harg] at hkey
     exact hkey
   · have hw0 : w.im ≤ 0 := not_lt.mp hw

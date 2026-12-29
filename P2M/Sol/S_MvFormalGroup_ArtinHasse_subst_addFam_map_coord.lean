@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_ArtinHasse_map_series_eq_map_exp_subst
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
 
 set_option autoImplicit false
@@ -438,7 +443,7 @@ theorem coeff_prodSeries_SO_eq (n : ℕ) {k : ℕ} (hk : k < p ^ (n + 1)) :
   change ((incl p : MvPolynomial (Fin 2 × ℕ) ℤ_[p] →+* MvPolynomial (Fin 2 × ℕ) ℚ_[p]) (coeff k _)) =
     ((incl p : MvPolynomial (Fin 2 × ℕ) ℤ_[p] →+* MvPolynomial (Fin 2 × ℕ) ℚ_[p]) (coeff k _))
   rw [← coeff_map, ← coeff_map, map_mul, map_prodSeries, map_prodSeries, map_prodSeries]
-  simp only [RingHom.coe_coe, incl_SO, incl_X]
+  simp only [incl_SO, incl_X]
   exact coeff_prodSeries_SQ_eq p n hk
 
 theorem trunc_scaled_eq_one {A : Type*} [CommRing A] [Algebra ℤ_[p] A] (z : A) {k m : ℕ}

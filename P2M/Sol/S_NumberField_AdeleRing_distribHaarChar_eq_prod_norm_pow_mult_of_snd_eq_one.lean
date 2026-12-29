@@ -1,12 +1,18 @@
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicHaar
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 
@@ -102,7 +108,7 @@ theorem secondCountableTopology_restrictedProduct {ι : Type*} [Countable ι]
     rw [Filter.eventually_principal]
     intro i hi
     by_contra hmem
-    exact hi (by simpa using hfin.mem_toFinset.mpr hmem)
+    exact hi (hfin.mem_toFinset.mpr hmem)
   exact TopologicalSpace.secondCountableTopology_of_countable_cover hUopen hcover
 
 open IsDedekindDomain in
@@ -158,7 +164,7 @@ theorem det_restrictScalars_mulLeft_complex (c : ℂ) :
       = !![c.re, -c.im; c.im, c.re] := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [LinearMap.toMatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
+      simp [LinearMap.toMatrix_apply, Matrix.cons_val_one]
   rw [hM, Matrix.det_fin_two_of]
   simp [normSq_apply]
 
@@ -168,7 +174,7 @@ theorem map_mul_left_volume_complex {c : ℂ} (hc : c ≠ 0) :
     rw [det_restrictScalars_mulLeft_complex]
     exact (normSq_pos.mpr hc).ne'
   have hfun : (fun x => c * x) = ⇑((LinearMap.mulLeft ℂ c).restrictScalars ℝ) := by
-    ext x; simp [LinearMap.mulLeft_apply]
+    ext x; simp
   have habs : |LinearMap.det ((LinearMap.mulLeft ℂ c).restrictScalars ℝ)| = ‖c‖ ^ 2 := by
     rw [det_restrictScalars_mulLeft_complex, abs_of_nonneg (normSq_nonneg c), normSq_eq_norm_sq]
   calc (volume : Measure ℂ).map (fun x => c * x)
@@ -190,7 +196,7 @@ theorem volume_image_mul_left_real {c : ℝ} (hc : c ≠ 0) {S : Set ℝ} (hS : 
       exact ⟨c⁻¹ * y, hy, by field_simp⟩
   rw [himg, ← Measure.map_apply (measurable_const_mul _) hS,
     map_mul_left_volume_real (inv_ne_zero hc)]
-  simp [Measure.smul_apply, smul_eq_mul, enorm_inv, hc]
+  simp [Measure.smul_apply, smul_eq_mul, hc]
 
 theorem volume_image_mul_left_complex {c : ℂ} (hc : c ≠ 0) {S : Set ℂ} (hS : MeasurableSet S) :
     volume ((fun x => c * x) '' S) = ‖c‖ₑ ^ 2 * volume S := by
@@ -270,7 +276,7 @@ theorem placeMeasureReal_image_mul {w : InfinitePlace F} (hw : w.IsReal)
     · rintro ⟨s, hs, hsr⟩
       refine ⟨e s, by simpa using hs, ?_⟩
       have := congrArg e hsr
-      simpa [map_mul] using this
+      simpa using this
     · rintro ⟨t, ht, rfl⟩
       exact ⟨e.symm t, ht, by simp [map_mul]⟩
   have hnorm : ‖e a‖ = ‖a‖ := by
@@ -303,7 +309,7 @@ theorem placeMeasureComplex_image_mul {w : InfinitePlace F} (hw : w.IsComplex)
     · rintro ⟨s, hs, hsr⟩
       refine ⟨e s, by simpa using hs, ?_⟩
       have := congrArg e hsr
-      simpa [map_mul] using this
+      simpa using this
     · rintro ⟨t, ht, rfl⟩
       exact ⟨e.symm t, ht, by simp [map_mul]⟩
   have hnorm : ‖e a‖ = ‖a‖ := by

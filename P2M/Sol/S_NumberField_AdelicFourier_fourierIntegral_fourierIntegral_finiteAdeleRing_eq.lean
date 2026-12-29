@@ -1,14 +1,19 @@
-import Mathlib
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
-import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_indicator_principalCoset_finiteAdeleRing_apply
-import Theorems.Thm_NumberField_AdelicFourier_setIntegral_addChar_mul_eq_ite_of_isCompact
-import Theorems.Thm_NumberField_AdelicFourier_measure_setOf_forall_addChar_finitePart_mul_eq_one
-import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_of_forall_iff_mem_integralFiniteAdeles
-import Theorems.Thm_NumberField_AdelicFourier_isCompact_and_isOpen_setOf_forall_addChar_finitePart_mul_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_AdelicFourier
+public import Definitions.Def_NumberField_AdelicBox
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Theorems.Thm_NumberField_AdelicBox_exists_eq_sum_indicator_image_integralFiniteAdeles
+public import Theorems.Thm_NumberField_AdelicFourier_fourierIntegral_indicator_principalCoset_finiteAdeleRing_apply
+public import Theorems.Thm_NumberField_AdelicFourier_setIntegral_addChar_mul_eq_ite_of_isCompact
+public import Theorems.Thm_NumberField_AdelicFourier_measure_setOf_forall_addChar_finitePart_mul_eq_one
+public import Theorems.Thm_NumberField_AdelicFourier_forall_addChar_finitePart_mul_eq_one_of_forall_iff_mem_integralFiniteAdeles
+public import Theorems.Thm_NumberField_AdelicFourier_isCompact_and_isOpen_setOf_forall_addChar_finitePart_mul_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_fourierIntegral_fourierIntegral_finiteAdeleRing_eq
 
 set_option autoImplicit false
@@ -103,7 +108,7 @@ theorem fourierIntegral_finset_sum_smul (s : Finset F) (c : F → ℂ) (g : F �
   have hpt : (fun v => ψf (-(v * w)) * (∑ k ∈ s, c k • g k) v)
       = fun v => ∑ k ∈ s, c k * (ψf (-(v * w)) * g k v) := by
     funext v
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+    simp only [Finset.sum_apply, Pi.smul_apply, Finset.mul_sum]
     exact Finset.sum_congr rfl (fun k _ => by ring)
   rw [hpt, integral_finsetSum s (fun k hk => (hint k hk).const_mul (c k))]
   exact Finset.sum_congr rfl (fun k _ => integral_const_mul _ _)
@@ -338,7 +343,7 @@ theorem fourierIntegral_fourierIntegral_eq (hcont : Continuous ψf)
     exact integrable_kernel_mul_indicator ν ψf hcont hKc
       (continuous_const.mul (hcont.comp ((continuous_const.mul continuous_id).neg))) y
   rw [hinner, fourierIntegral_finset_sum_smul ν ψf s c _ y hint]
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  simp only [Finset.sum_apply, Pi.smul_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   rw [fourierIntegral_fourierIntegral_indicator_coset ν ψf hcont hAc hbi d hd k y]
   ring

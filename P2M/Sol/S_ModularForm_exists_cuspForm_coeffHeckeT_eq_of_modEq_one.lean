@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularForm_HeckeOperator
-import Definitions.Def_FLTPrelim_Modularity
-import Definitions.Def_ModularForm_HeckeOperatorForms
-import Theorems.Thm_ModularFormClass_qCoeff_heckeT
-import Theorems.Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Definitions.Def_FLTPrelim_Modularity
+public import Definitions.Def_ModularForm_HeckeOperatorForms
+public import Theorems.Thm_ModularFormClass_qCoeff_heckeT
+public import Theorems.Thm_Matrix_exists_specialLinearGroup_mul_upperTriangular
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularForm_exists_cuspForm_coeffHeckeT_eq_of_modEq_one
 
 set_option autoImplicit false
@@ -84,7 +89,7 @@ theorem mem_Gamma_of_map_eq_one {δ : SL(2, ℤ)}
   have h01 := congrFun (congrFun h 0) 1
   have h10 := congrFun (congrFun h 1) 0
   have h11 := congrFun (congrFun h 1) 1
-  simp only [Matrix.map_apply, eq_intCast, Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq,
+  simp only [Matrix.map_apply, eq_intCast, Matrix.one_apply_eq, ne_eq,
     zero_ne_one, one_ne_zero, not_false_eq_true] at h00 h01 h10 h11
   exact ⟨h00, h01, h10, h11⟩
 
@@ -134,7 +139,7 @@ theorem exists_conj_eq (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (γ : SL(2, ℤ
     rw [hMB, Matrix.SpecialLinearGroup.coe_mul, ModularGroup.coe_T_zpow,
       betaZ_of_lt (by exact hj'lt), Matrix.mul_assoc]
     congr 1
-    ext x y; fin_cases x <;> fin_cases y <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ext x y; fin_cases x <;> fin_cases y <;> simp [Matrix.mul_apply]
     linear_combination -hm
   ·
     have haℓ' : a = ℓ := by rw [← abs_of_pos ha, ← Int.natCast_natAbs, haℓ]
@@ -160,7 +165,7 @@ theorem eq_of_coe_mul_betaGL_eq (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) {i i' 
   · rw [betaZ_of_lt hi, betaZ_of_lt hi'] at hZ
     have h00 := congrFun (congrFun hZ 0) 0
     have h01 := congrFun (congrFun hZ 0) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
+    simp [Matrix.mul_apply] at h00 h01
     rw [h00, one_mul] at h01
 
     have hdvd : (ℓ : ℤ) ∣ (N : ℤ) * ((i' : ℕ) - (i : ℕ)) := ⟨ε 0 1, by linear_combination -h01⟩
@@ -171,13 +176,13 @@ theorem eq_of_coe_mul_betaGL_eq (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) {i i' 
   · rw [betaZ_of_lt hi, betaZ_of_not_lt hi'] at hZ
     have h10 := congrFun (congrFun hZ 1) 0
     have h11 := congrFun (congrFun hZ 1) 1
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h10 h11
+    simp [Matrix.mul_apply] at h10 h11
     rw [h10, zero_mul, zero_add] at h11
     have : (ℓ : ℤ) = 1 := Int.eq_one_of_mul_eq_one_left (by exact_mod_cast hℓ.pos.le) h11
     exact absurd (by exact_mod_cast this) hℓ.one_lt.ne'
   · rw [betaZ_of_not_lt hi, betaZ_of_lt hi'] at hZ
     have h00 := congrFun (congrFun hZ 0) 0
-    simp [Matrix.mul_apply, Fin.sum_univ_two] at h00
+    simp [Matrix.mul_apply] at h00
     have : (ℓ : ℤ) = 1 := Int.eq_one_of_mul_eq_one_left (by exact_mod_cast hℓ.pos.le) h00
     exact absurd (by exact_mod_cast this) hℓ.one_lt.ne'
   · rw [eq_last_of_not_lt hi, eq_last_of_not_lt hi']
@@ -206,7 +211,7 @@ theorem conj_eq_GL' (i : Fin (ℓ + 1)) :
     (conj_eq hℓ hℓN γ i)
   simp only [Matrix.map_mul] at h
   ext1
-  simp only [Units.val_mul, val_coeGL, val_betaGL hℓ.ne_zero]
+  simp only [Units.val_mul, val_betaGL hℓ.ne_zero]
   exact h
 
 theorem conj_eq_GL (i : Fin (ℓ + 1)) :
@@ -253,7 +258,7 @@ theorem heckeMatrix_eq_T_pow_mul (hℓ : ℓ ≠ 0) (n : ℕ) :
       * heckeMatrix ℓ (n % ℓ) := by
   ext1
   rw [Units.val_mul, val_coeGL, ModularGroup.coe_T_zpow, val_heckeMatrix hℓ, val_heckeMatrix hℓ]
-  ext a b; fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  ext a b; fin_cases a <;> fin_cases b <;> simp [Matrix.mul_apply]
   rw [← Int.natCast_div, Int.cast_natCast]
   exact_mod_cast (Nat.mod_add_div' n ℓ).symm
 

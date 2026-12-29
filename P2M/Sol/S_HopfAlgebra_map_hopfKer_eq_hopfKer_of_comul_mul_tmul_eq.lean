@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_HopfAlgebra_HopfKer
-import Definitions.Def_HopfAlgebra_HopfKerHopf
-import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
-import Theorems.Thm_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed
-import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
-import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
-import Theorems.Thm_IsReduced_of_finrank_le_natCard_algHom
-import Theorems.Thm_Algebra_Etale_of_isReduced_of_perfectField
-import Theorems.Thm_Algebra_Etale_natCard_algHom_eq_finrank_of_isAlgClosed
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HopfAlgebra_HopfKer
+public import Definitions.Def_HopfAlgebra_HopfKerHopf
+public import Theorems.Thm_HopfAlgebra_toConv_comp_hopfKer_val_mul_and_eq_iff_existsUnique
+public import Theorems.Thm_HopfAlgebra_exists_algHom_comp_hopfKer_val_eq_of_surjective_of_isAlgClosed
+public import Theorems.Thm_Subalgebra_exists_algHom_comp_val_eq_of_isAlgClosed
+public import Theorems.Thm_HopfAlgebra_natCard_algHom_eq_finrank_of_charZero
+public import Theorems.Thm_IsReduced_of_finrank_le_natCard_algHom
+public import Theorems.Thm_Algebra_Etale_of_isReduced_of_perfectField
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_map_hopfKer_eq_hopfKer_of_comul_mul_tmul_eq
 
 set_option autoImplicit false
@@ -316,7 +320,7 @@ theorem exists_left_inv_point
       ν.toLinearMap ∘ₗ LinearMap.mul' K A ∘ₗ (HopfAlgebraStruct.antipode (R := K)).rTensor A := by
     apply TensorProduct.ext'
     intro x y
-    simp [Algebra.TensorProduct.lift_tmul, LinearMap.rTensor_tmul, antipodeAlgHom'_apply]
+    simp [LinearMap.rTensor_tmul, antipodeAlgHom'_apply]
   have h := LinearMap.congr_fun key (Coalgebra.comul (R := K) a)
   simp only [AlgHom.toLinearMap_apply, LinearMap.comp_apply] at h
   change Algebra.TensorProduct.lift (ν.comp (antipodeAlgHom' K A)) ν _ (Coalgebra.comul (R := K) a) = _
@@ -328,7 +332,7 @@ theorem mul_right_injective_point
     Function.Injective (fun μ : WithConv (A →ₐ[K] L) => ν * μ) := by
   intro μ₁ μ₂ h
   obtain ⟨ν', hl⟩ := exists_left_inv_point (K := K) ν.ofConv
-  have hl' : WithConv.toConv ν' * ν = 1 := by simpa using hl
+  have hl' : WithConv.toConv ν' * ν = 1 := hl
   simp only at h
   calc μ₁ = (WithConv.toConv ν' * ν) * μ₁ := by rw [hl', one_mul]
     _ = WithConv.toConv ν' * (ν * μ₁) := by rw [mul_assoc]
@@ -390,7 +394,7 @@ theorem natCard_hopfKer_mul_natCard_eq
         exact comp_injective_of_surjective (πff : Af →ₐ[K] Āf) hπff (WithConv.toConv_injective hcancel)
   · intro ψ χ₁ χ₂ h
     have h' := congrArg WithConv.toConv h
-    simp only [WithConv.toConv_ofConv] at h'
+    simp only at h'
     have hcancel := mul_right_injective_point (K := K) (WithConv.toConv ψ) h'
     exact comp_injective_of_surjective (πff : Af →ₐ[K] Āf) hπff (WithConv.toConv_injective hcancel)
 
@@ -444,9 +448,9 @@ theorem natCard_le_natCard_map_hopfKer_mul
     intro ψ ψ' h
     have hspec := (hχex ψ ψ' h).choose_spec.1
     have h3 := (hD3 (WithConv.toConv (ψ.comp (πf : A →ₐ[K] Af)))
-      (WithConv.toConv (((hχex ψ ψ' h).choose).comp (π : A →ₐ[K] Ā))) (by simpa using hD1e ψ)).mp
-    have := h3 (by rw [← hspec]; simpa using hD1e ψ')
-    simpa using this
+      (WithConv.toConv (((hχex ψ ψ' h).choose).comp (π : A →ₐ[K] Ā))) (hD1e ψ)).mp
+    have := h3 (by rw [← hspec]; exact hD1e ψ')
+    exact this
   refine natCard_le_mul_of_fibre res
     (fun ψ ψ' => (hD1' ((hχex ψ ψ'.1 ψ'.2).choose) (hχe ψ ψ'.1 ψ'.2)).choose) ?_
   intro ψ ψ'₁ ψ'₂ h12

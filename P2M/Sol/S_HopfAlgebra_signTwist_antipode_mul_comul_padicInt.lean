@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_HopfAlgebra_antipode_antipode
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_HopfAlgebra_antipode_antipode
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HopfAlgebra_signTwist_antipode_mul_comul_padicInt
 
 open scoped TensorProduct

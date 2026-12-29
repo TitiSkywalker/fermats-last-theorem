@@ -1,5 +1,11 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_ringEquiv_tensor_completion_complex_of_isRamified
 
 set_option autoImplicit false
@@ -145,7 +151,7 @@ theorem top_le_span {ι : Type} [Fintype ι] (b : Module.Basis ι K L) (w : Infi
     · simp [Complex.real_smul]
       field_simp
       ring
-    · simp [Complex.real_smul]
+    · simp
       field_simp
   rw [hz]
   exact Submodule.add_mem _ (Submodule.smul_mem _ _ h1) (Submodule.smul_mem _ _ (hmem x₀))
@@ -193,7 +199,7 @@ theorem main_coords (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L) (hσ : σ
     let m₁ : L ⊗[K] (w.comap (algebraMap K L)).Completion →ₐ[K] ℂ :=
       Algebra.TensorProduct.lift W G (fun _ _ => Commute.all _ _)
     have hm₁ : ∀ x a, m₁ (x ⊗ₜ a) = w.embedding x * (e a : ℂ) := fun x a => by
-      simp only [m₁, Algebra.TensorProduct.lift_tmul]; rfl
+      simp only [m₁]; rfl
     exact ⟨(Algebra.TensorProduct.includeLeftRingHom (R := ℝ) (A := ℂ) (B := ℝ)).comp m₁.toRingHom,
       fun x a => by
         show Algebra.TensorProduct.includeLeftRingHom (R := ℝ) (A := ℂ) (B := ℝ) (m₁ (x ⊗ₜ a)) = _
@@ -300,7 +306,7 @@ theorem main (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L) (hσ : σ ≠ 1)
     | zero => rw [(sigmaTensor K L _ σ).map_zero, E.map_zero, (sigmaTensor ℝ ℂ ℝ Complex.conjAe).map_zero]
     | tmul x a =>
         have hl : sigmaTensor K L (w.comap (algebraMap K L)).Completion σ (x ⊗ₜ a) = σ x ⊗ₜ a := by
-          simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
+          simp [sigmaTensor]
         have hr : sigmaTensor ℝ ℂ ℝ Complex.conjAe ((w.embedding x * (e a : ℂ)) ⊗ₜ (1 : ℝ)) =
             (Complex.conjAe (w.embedding x * (e a : ℂ))) ⊗ₜ (1 : ℝ) := by
           simp [sigmaTensor, Algebra.TensorProduct.map_tmul]
@@ -314,14 +320,14 @@ theorem main (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L) (hσ : σ ≠ 1)
   ·
     intro g
     ext i j
-    simp only [toTensorGL, Matrix.GeneralLinearGroup.map_apply]
+    simp only [toTensorGL]
     show E (Algebra.TensorProduct.includeRight ((g : Matrix (Fin 2) (Fin 2) _) i j)) =
       Algebra.TensorProduct.includeRight (e ((g : Matrix (Fin 2) (Fin 2) _) i j))
     rw [Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.includeRight_apply, hEapply, hE₀,
       map_one, one_mul]
     have key2 : ∀ r : ℝ, (r : ℂ) ⊗ₜ[ℝ] (1 : ℝ) = (1 : ℂ) ⊗ₜ[ℝ] r := fun r => by
       have := Algebra.TensorProduct.tmul_one_eq_one_tmul (A := ℂ) (B := ℝ) (R := ℝ) r
-      simpa using this
+      exact this
     exact key2 _
   ·
     intro x a

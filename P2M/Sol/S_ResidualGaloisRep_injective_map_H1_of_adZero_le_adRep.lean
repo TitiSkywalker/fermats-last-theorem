@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GaloisRep_AdZero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_AdZero
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ResidualGaloisRep_injective_map_H1_of_adZero_le_adRep
 
 set_option autoImplicit false

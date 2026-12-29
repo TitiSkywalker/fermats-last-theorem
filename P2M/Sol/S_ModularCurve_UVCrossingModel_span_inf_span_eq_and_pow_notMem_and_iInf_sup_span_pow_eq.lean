@@ -1,5 +1,11 @@
-import Definitions.Def_ModularCurve_UVCrossingModel
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_UVCrossingModel_span_inf_span_eq_and_pow_notMem_and_iInf_sup_span_pow_eq
 set_option autoImplicit false
 open IsLocalRing ModularCurve ModularCurve.UVCrossingModel

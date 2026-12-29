@@ -1,12 +1,16 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_TwoCocycle
-import Definitions.Def_MvFormalGroup_EndRingV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_mem_span_varpi_of_subst_varpi_mem_and_exists_subst_varpi_of_mem_span_varpi
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_add_typed_of_primitive_mod_nthSeries
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_TwoCocycle
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_mem_span_varpi_of_subst_varpi_mem_and_exists_subst_varpi_of_mem_span_varpi
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_smul_add_smul_mem_span_varpi_of_addCoboundary_mem
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_add_typed_of_primitive_mod_nthSeries
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_primitives_mod_nthSeries_typed_lines_of_finrank_eq_two
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.kw_coeff_pderiv FormalGroup.nthSeries_zero FormalGroup.evalNSMul_zero
@@ -33,7 +37,7 @@ theorem exists_natCast_of_pow_eq {K : Type*} [Field K] [CharP K q] (a : K) (ha :
   have hq1 : 1 < q := hq.out.one_lt
   have hPdeg : P.natDegree = q := by
     rw [hP, Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;>
-      simp [Polynomial.natDegree_X_pow, Polynomial.natDegree_X, hq1]
+      simp [Polynomial.natDegree_X, hq1]
   have hP0 : P ≠ 0 := by
     intro h; rw [h, Polynomial.natDegree_zero] at hPdeg; exact hq.out.ne_zero hPdeg.symm
   have hroot : ∀ b : K, b ^ q = b → b ∈ P.roots := by
@@ -264,12 +268,12 @@ theorem indep_of_types {g₀ g₁ : MvPowerSeries (Fin 2) k} (h₀ : HasType X�
   have h2 : (c₀ * d) • g₀ ∈ I X₀ := by
     have e : (c₀ * d) • g₀ = (c₀ • (j₀ z • g₀) + c₁ • (j₀ (WittVector.frobenius z) • g₁)) -
         j₀ (WittVector.frobenius z) • (c₀ • g₀ + c₁ • g₁) := by
-      rw [hd]; simp only [smul_add, smul_smul, sub_smul, mul_sub]; module
+      rw [hd]; simp only [smul_add, smul_smul, mul_sub]; module
     rw [e]; exact Ideal.sub_mem _ h1 (smul_mem_I X₀ _ hc)
   have h3 : (c₁ * d) • g₁ ∈ I X₀ := by
     have e : (c₁ * d) • g₁ = j₀ z • (c₀ • g₀ + c₁ • g₁) -
         (c₀ • (j₀ z • g₀) + c₁ • (j₀ (WittVector.frobenius z) • g₁)) := by
-      rw [hd]; simp only [smul_add, smul_smul, mul_sub]; module
+      rw [hd]; simp only [smul_smul, mul_sub]; module
     rw [e]; exact Ideal.sub_mem _ (smul_mem_I X₀ _ hc) h1
   constructor
   · by_contra hc0
@@ -570,12 +574,12 @@ theorem span_of_indep {e e' g₀ g₁ : MvPowerSeries (Fin 2) k}
 
     have m1 : δ • g₀ + (-β) • g₁ ∈ I X₀ := by
       have eq : δ • g₀ + (-β) • g₁ = δ • (g₀ - (α • e + β • e')) + (-β) • (g₁ - (γ • e + δ • e')) + D • e := by
-        rw [hD]; simp only [smul_sub, smul_add, smul_smul, sub_smul]; module
+        rw [hD]; simp only [smul_sub, smul_smul, sub_smul]; module
       rw [eq, hD0, zero_smul, add_zero]
       exact Ideal.add_mem _ (smul_mem_I X₀ _ r₀) (smul_mem_I X₀ _ r₁)
     have m2 : (-γ) • g₀ + α • g₁ ∈ I X₀ := by
       have eq : (-γ) • g₀ + α • g₁ = (-γ) • (g₀ - (α • e + β • e')) + α • (g₁ - (γ • e + δ • e')) + D • e' := by
-        rw [hD]; simp only [smul_sub, smul_add, smul_smul, sub_smul]; module
+        rw [hD]; simp only [smul_sub, smul_smul, sub_smul]; module
       rw [eq, hD0, zero_smul, add_zero]
       exact Ideal.add_mem _ (smul_mem_I X₀ _ r₀) (smul_mem_I X₀ _ r₁)
     obtain ⟨hδ, hβ⟩ := hind _ _ m1
@@ -592,7 +596,7 @@ theorem span_of_indep {e e' g₀ g₁ : MvPowerSeries (Fin 2) k}
   have key : D • g - ((a * δ - b * γ) • g₀ + (b * α - a * β) • g₁) =
       D • (g - (a • e + b • e')) - (a * δ) • (g₀ - (α • e + β • e')) + (a * β) • (g₁ - (γ • e + δ • e'))
         + (b * γ) • (g₀ - (α • e + β • e')) - (b * α) • (g₁ - (γ • e + δ • e')) := by
-    rw [hD]; simp only [smul_sub, smul_add, smul_smul, sub_smul]; module
+    rw [hD]; simp only [smul_sub, smul_smul, sub_smul]; module
   have hmem : D • g - ((a * δ - b * γ) • g₀ + (b * α - a * β) • g₁) ∈ I X₀ := by
     rw [key]
     refine Ideal.sub_mem _ (Ideal.add_mem _ (Ideal.add_mem _ (Ideal.sub_mem _ (smul_mem_I X₀ _ rg) (smul_mem_I X₀ _ r₀))
@@ -683,7 +687,7 @@ theorem main
         rw [this]; exact (I X₀).neg_mem hcc
       have hyI := mem_I_of_two_types X₀ (hasType_smul X₀ c hT0) hy
       have : h - c' • (![g₀, g₁] : Fin 2 → _) 1 = (h - (c • g₀ + c' • g₁)) + c • g₀ := by
-        simp only [Matrix.cons_val_one, Matrix.head_cons]; abel
+        simp only [Matrix.cons_val_one]; abel
       rw [this]; exact Ideal.add_mem _ hcc hyI
 
 end Final

@@ -1,7 +1,13 @@
-import Definitions.Def_ModularCurve_AutomorphicField
-import Mathlib.Analysis.Meromorphic.Order
-import P2M.Util
-import P2M.Sol.S_ModularCurve_exists_realize_eventuallyEq_of_isCompact
+module
+public import Definitions.Def_ModularCurve_AutomorphicField
+public import Mathlib.Analysis.Meromorphic.Order
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_exists_realize_eventuallyEq_of_isCompact
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

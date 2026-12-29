@@ -1,24 +1,27 @@
-import Mathlib
-import Definitions.Def_ModularCurve_DRModelPackageLevel
-import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
-import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
-import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
-import Definitions.Def_AlgebraicGeometry_RelPicardPullback
-import Definitions.Def_AlgebraicGeometry_ModulesRigidify
-import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
-import Definitions.Def_AlgebraicGeometry_ModulesNormModule
-import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
-import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
-import Definitions.Def_AlgebraicGeometry_NeronModelEndomorphismExtension
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_DRModelPackageLevel
+public import Definitions.Def_AlgebraicGeometry_RelativePicardFunctor
+public import Definitions.Def_AlgebraicGeometry_RepresentsRelSubPic
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardAlgEquivZeroGroupCut
+public import Definitions.Def_AlgebraicGeometry_RelPicardPullback
+public import Definitions.Def_AlgebraicGeometry_ModulesRigidify
+public import Definitions.Def_AlgebraicGeometry_RigidifiedLineBundleOfInvertible
+public import Definitions.Def_AlgebraicGeometry_ModulesNormModule
+public import Definitions.Def_AlgebraicGeometry_SmoothProperCurveBase
+public import Definitions.Def_AlgebraicGeometry_RelativePic0DesignationBaseChange
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawBaseChange
 
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_pullback_rigidify_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_rigidify_pullback_tensor_iso
-import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_rigidify
-import Definitions.Def_AlgebraicGeometry_ModulesPullbackMonoidal
-import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_flat_mul_fst_snd
-import P2M.Util
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_pullback_rigidify_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_nonempty_rigidify_pullback_tensor_iso
+public import Theorems.Thm_AlgebraicGeometry_Scheme_Modules_IsInvertible_rigidify
+public import Theorems.Thm_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_flat_mul_fst_snd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_DRModelPackageLevel_nonempty_pullbackAlong_mul_iso_tensor_ofInvertible_norm_pullback_poincare
 
 set_option autoImplicit false
@@ -61,7 +64,7 @@ theorem isPullback_curveChange_baseChangeSnd (π : C' ⟶ C) (hπ : π ≫ c = c
     exact IsPullback.of_right big hcomm (IsPullback.of_hasPullback c s).flip
 
   have h1 : baseChangeSnd c' ψ ≫ pullback.fst c' t = pullback.fst c' t' := by
-    simp only [baseChangeSnd, pullback.map]; rw [pullback.lift_fst, Category.comp_id]
+    simp only [baseChangeSnd]; rw [pullback.lift_fst, Category.comp_id]
   have h2 : baseChangeSnd c ψ ≫ pullback.fst c t = pullback.fst c t' := by
     simp only [baseChangeSnd, pullback.map]; rw [pullback.lift_fst, Category.comp_id]
   have big : IsPullback (baseChangeSnd c' ψ ≫ pullback.fst c' t) (curveChange π hπ t') π
@@ -71,7 +74,7 @@ theorem isPullback_curveChange_baseChangeSnd (π : C' ⟶ C) (hπ : π ≫ c = c
 
 theorem flat_baseChangeSnd {T T' : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)}
     {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t) [Flat ψ.1] : Flat (baseChangeSnd c ψ) :=
-  MorphismProperty.pullbackMap (P := @Flat) (inferInstance : Flat (𝟙 C)) ‹Flat ψ.1› (by simp) (by simpa using ψ.2.symm)
+  MorphismProperty.pullbackMap (P := @Flat) (inferInstance : Flat (𝟙 C)) ‹Flat ψ.1› (by simp) (ψ.2.symm)
 
 def shuffle {V : Type 1} [Category.{0} V] [MonoidalCategory V] [SymmetricCategory V] (A B X Y : V) :
     (A ⊗ B) ⊗ (X ⊗ Y) ≅ (A ⊗ X) ⊗ (B ⊗ Y) :=

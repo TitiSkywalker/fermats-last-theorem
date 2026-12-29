@@ -1,10 +1,16 @@
-import Mathlib.RingTheory.Etale.Field
-import Mathlib.RingTheory.Etale.Pi
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Galois.Infinite
-import Mathlib.FieldTheory.AbsoluteGaloisGroup
-import P2M.Util
-import P2M.Sol.S_AlgHom_exists_algEquiv_comp_eq_of_isAlgClosed
+module
+public import Mathlib.RingTheory.Etale.Field
+public import Mathlib.RingTheory.Etale.Pi
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Galois.Infinite
+public import Mathlib.FieldTheory.AbsoluteGaloisGroup
+public import P2M.Util
+public import P2M.Sol.S_AlgHom_exists_algEquiv_comp_eq_of_isAlgClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem AlgHom.exists_algEquiv_comp_eq_of_isAlgClosed
     {K : Type*} [Field K] {Ω : Type*} [Field Ω] [Algebra K Ω]

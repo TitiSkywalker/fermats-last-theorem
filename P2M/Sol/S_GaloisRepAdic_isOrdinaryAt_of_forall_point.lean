@@ -1,8 +1,13 @@
-import Definitions.Def_GaloisRep_LocalConditions
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
-import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
-import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_isEquiv
-import P2M.Util
+module
+public import Definitions.Def_GaloisRep_LocalConditions
+public import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_jointly_injective
+public import Theorems.Thm_GaloisRepAdic_detIsCyclotomic_baseChangeAlong
+public import Theorems.Thm_GaloisRepAdic_isOrdinaryAt_of_isEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GaloisRepAdic_isOrdinaryAt_of_forall_point
 
 open scoped TensorProduct
@@ -57,7 +62,7 @@ theorem _root_.P2MW.S_GaloisRepAdic_isOrdinaryAt_of_forall_point.solution
       set J : Ideal P := ⨅ i : Fin n, RingHom.ker (χ i.succ) with hJdef
       have hmemJ : ∀ x : P, x ∈ J ↔ ∀ i : Fin n, χ i.succ x = 0 := fun x => by
         rw [hJdef]
-        simp [RingHom.mem_ker]
+        simp
       have hJne : J ≠ ⊤ := by
         intro htop
         have h1 : (1 : P) ∈ J := by rw [htop]; exact Submodule.mem_top

@@ -1,6 +1,11 @@
-import Mathlib
-import Theorems.Thm_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Ideal_existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Polynomial_abv_coeff_mul_pow_le_of_evalEval_C_add_X_eq_zero
 
 set_option autoImplicit false
@@ -27,7 +32,7 @@ theorem hensel_rychlik {W : Type*} [CommRing W] (I : Ideal W) [IsAdicComplete I 
   set H' : Polynomial W := C a + X + k * X ^ 2 with hH'
   have hH0 : H'.eval 0 = a := by simp [hH']
   have hH1 : (Polynomial.derivative H').eval 0 = 1 := by
-    simp [hH', Polynomial.derivative_mul]
+    simp [hH']
   obtain ⟨t, ⟨ht1, ht2⟩, -⟩ :=
     Ideal.existsUnique_sub_mem_and_eval_eq_zero_of_isUnit_derivative I H' 0 (by rw [hH0]; exact haI)
       (by rw [hH1]; exact isUnit_one)

@@ -1,5 +1,11 @@
-import Definitions.Def_ExtCitation_CyclotomicUnits
-import P2M.Util
+module
+public import Definitions.Def_ExtCitation_CyclotomicUnits
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ExtCitation_Cyclotomic_finrank_unitsOmegaEigenspace_two
 
 set_option autoImplicit false
@@ -49,7 +55,7 @@ private theorem isOmegaEigenvector_omegaIdemp (i : ℕ) (a : M) :
   congr 1
   rw [map_sum, smul_sum]
   refine Fintype.sum_bijective (d' * ·) (Group.mulLeft_bijective d') _ _ fun d => ?_
-  simp only [map_mul, Module.End.mul_apply, map_smul, smul_smul]
+  simp only [map_mul, map_smul, smul_smul]
   congr 1
   push_cast
   rw [mul_pow, mul_inv, ← mul_assoc,
@@ -204,7 +210,7 @@ private lemma logFull_eq_zero_iff {u : (𝓞 K)ˣ} :
   · intro h
     funext w
     have hw : w ((u : 𝓞 K) : K) = 1 := (mem_torsion K).mp h w
-    simp [logFull_apply, hw]
+    simp [hw]
 
 private def logQuot : Additive ((𝓞 K)ˣ ⧸ torsion K) →+ (InfinitePlace K → ℝ) :=
   MonoidHom.toAdditiveLeft <|
@@ -277,7 +283,7 @@ private lemma span_restr_vFam :
         unitLattice K) : logSpace K) := by
       rw [(basisUnitLattice K).sum_repr z]
     rw [hz]
-    simp only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul]
+    simp only [AddSubmonoidClass.coe_finsetSum]
     refine Submodule.sum_mem _ fun i _ => ?_
     refine zsmul_mem (Submodule.subset_span ?_) _
     refine Set.mem_range.mpr ⟨i, ?_⟩
@@ -321,7 +327,7 @@ private lemma isCompl_Wv_Lone : IsCompl (Wv K) (Lone K) := by
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hxL
     have h0 := sFun_vanish_Wv K hxW
     rw [map_smul, sFun_apply] at h0
-    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, smul_eq_mul] at h0
+    simp only [Finset.sum_const, nsmul_eq_mul, mul_one, smul_eq_mul] at h0
     rcases mul_eq_zero.mp h0 with hc | hc
     · rw [hc, zero_smul]
     · exact absurd hc (Nat.cast_ne_zero.mpr hcard.ne')
@@ -467,7 +473,7 @@ private lemma trace_restrict_Wv (σ : K ≃ₐ[ℚ] K) :
     apply Matrix.ext
     intro i j
     rw [LinearMap.toMatrix_apply, Matrix.map_apply, hW j, map_sum]
-    simp [Basis.repr_self, Finsupp.single_apply]
+    simp [Finsupp.single_apply]
   rw [LinearMap.trace_eq_matrix_trace ℝ bW, hmat, Matrix.trace, Matrix.trace]
   push_cast
   rfl
@@ -691,7 +697,7 @@ private theorem exists_basis (hdiv : p ∣ torsionOrder K) (t : torsion K)
         ∏ i, fundSystem K i ^ (((g (some i)).val : ℕ) : ℤ) := by
       have := congrArg Additive.toMul hb
       rw [toMul_nsmul, toMul_sum, Fintype.prod_option] at this
-      simp only [toMul_nsmul, ha_none, ha_some, zpow_natCast] at this ⊢
+      simp only [toMul_nsmul, ha_none, ha_some] at this ⊢
       exact this
 
     obtain ⟨⟨ζu, eu⟩, hu, -⟩ := exist_unique_eq_mul_prod K u
@@ -703,7 +709,7 @@ private theorem exists_basis (hdiv : p ∣ torsionOrder K) (t : torsion K)
     have h2 : u ^ p = ((⟨ζu ^ p, fun i => (p : ℤ) * eu i⟩ :
         torsion K × (Fin (rank K) → ℤ))).1 * ∏ i, fundSystem K i ^
           ((⟨ζu ^ p, fun i => (p : ℤ) * eu i⟩ : torsion K × (Fin (rank K) → ℤ))).2 i := by
-      simp only [Subgroup.coe_pow]
+      simp only
       conv_lhs => rw [hu]
       rw [mul_pow, ← Finset.prod_pow]
       congr 1
@@ -930,7 +936,7 @@ private lemma sum_inv_sq_mul_indicator (hp5 : 5 ≤ p) (m : ZMod p) :
   have hne : (-1 : (ZMod p)ˣ) ≠ 1 := by
     intro h
     have := congrArg (fun u : (ZMod p)ˣ => (u : ZMod p)) h
-    simp only [Units.val_neg, Units.val_one] at this
+    simp only [Units.val_neg] at this
     exact ZMod.neg_one_ne_one this
   have hsplit : ∀ d : (ZMod p)ˣ, ((d : ZMod p) ^ 2)⁻¹ * (if d = 1 ∨ d = -1 then m else 0) =
       (if d = 1 then m else 0) + (if d = -1 then m else 0) := by

@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentCharacter
-import Theorems.Thm_AlgebraicGeometry_DescentCharacter_isBaseScalar_pullback_map
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentCharacter
+public import Theorems.Thm_AlgebraicGeometry_DescentCharacter_isBaseScalar_pullback_map
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_DescentCharacter_hasValue_map_pullback_of_comm_sq
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_neg AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
@@ -37,7 +42,7 @@ theorem comp_assoc_app (a : X ⟶ Y) (b : Y ⟶ Z) (r : Z ⟶ W) (M : W.Modules)
             (Scheme.Modules.pullback ((a ≫ b) ≫ r)).obj M by rw [Category.assoc]) := by
   have assoc := congrArg (fun α => NatTrans.app α M) (Scheme.Modules.pseudofunctor_associativity a b r)
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.associator_hom_app, Functor.whiskerLeft_app,
-    eqToHom_app, Functor.comp_obj, Category.id_comp] at assoc
+    eqToHom_app, Functor.comp_obj] at assoc
   rw [← Iso.app_inv, ← Iso.app_inv, ← Functor.mapIso_inv, Iso.inv_comp_eq, Iso.inv_comp_eq] at assoc
   refine assoc.trans ?_
   simp only [Functor.mapIso_hom, Iso.app_hom]
@@ -121,9 +126,9 @@ theorem EL (h : T ≫ q = q) (h' : T' ≫ q' = q') (hq : gX ≫ q = q' ≫ gY) (
   have e6 := reassoc_of% (Iso.map_inv_hom_id ((Scheme.Modules.pullbackComp gX q).app N) (Scheme.Modules.pullback T'))
   have e7 := reassoc_of% (map_congr_comp (a := T') hq.symm N)
   have e8 := reassoc_of% (comp_assoc_app' T' q' gY N)
-  try dsimp only [Functor.comp_obj, Iso.app_hom, Iso.app_inv] at *
+  try dsimp only [Iso.app_hom, Iso.app_inv] at *
   rw [e1, e2, e3, e4, e5, e6, e7, e8]
-  simp only [congr_hom_app, eqToHom_trans, eqToHom_trans_assoc]
+  simp only [congr_hom_app, eqToHom_trans]
 
 theorem ER (h' : T' ≫ q' = q') (hq : gX ≫ q = q' ≫ gY) (N : Y.Modules) :
     (((Scheme.Modules.pullbackComp T' q').hom.app ((Scheme.Modules.pullback gY).obj N) ≫
@@ -139,7 +144,7 @@ theorem ER (h' : T' ≫ q' = q') (hq : gX ≫ q = q' ≫ gY) (N : Y.Modules) :
   erw [Iso.inv_hom_id_app, Category.comp_id]
   erw [congr_comp_assoc h' gY N]
   try dsimp only [Functor.comp_obj]
-  simp only [congr_hom_app, eqToHom_trans, eqToHom_trans_assoc]
+  simp only [congr_hom_app, eqToHom_trans]
 
 theorem coh (h : T ≫ q = q) (h' : T' ≫ q' = q') (hq : gX ≫ q = q' ≫ gY) (hT : T' ≫ gX = gX ≫ T) (N : Y.Modules) :
     (Scheme.Modules.pullback T').map (Phi hq N).hom ≫ (Psi hT).hom.app ((Scheme.Modules.pullback q).obj N) ≫
@@ -230,7 +235,7 @@ theorem solution
         ((Scheme.Modules.pullbackComp q' gY).app M).symm) =
       HVBC.Phi hq N ≪≫ (Scheme.Modules.pullback gX).mapIso β ≪≫ (HVBC.Phi hq M).symm := by
     apply Iso.ext
-    simp only [HVBC.Phi, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Iso.trans_inv, Iso.symm_inv,
+    simp only [HVBC.Phi, Iso.symm_hom, Iso.app_hom, Iso.app_inv, Iso.trans_inv, Iso.symm_inv,
       Functor.mapIso_hom, HVBC.congr_hom_app, HVBC.congr_inv_app, Category.assoc]
     try rfl
   exact e ▸ main

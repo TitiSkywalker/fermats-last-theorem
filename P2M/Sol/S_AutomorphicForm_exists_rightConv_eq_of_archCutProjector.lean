@@ -1,16 +1,19 @@
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Theorems.Thm_AutomorphicForm_continuous_rightConv_of_continuous_of_hasCompactSupport
-import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
-import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
-import Theorems.Thm_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
-import Theorems.Thm_AutomorphicForm_exists_mem_span_rightTranslate_mem_archDualCutSubmodule_and_rightConv_eq
-import Theorems.Thm_AutomorphicForm_le_iSup_typeSubmodule_of_surjective_of_le_iSup_typeSubmodule
-import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_sum_mul_comp_mul_mul
-import Theorems.Thm_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archDualCutSubmodule
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_AutomorphicForm_continuous_rightConv_of_continuous_of_hasCompactSupport
+public import Theorems.Thm_NumberField_AdelicHaar_isMulRightInvariant_adelicGLHaar
+public import Theorems.Thm_AutomorphicForm_continuous_and_hasCompactSupport_of_isFactorizableTestFn
+public import Theorems.Thm_Representation_exists_isCompl_forall_mem_of_compactSpace_of_continuous
+public import Theorems.Thm_AutomorphicForm_exists_mem_span_rightTranslate_mem_archDualCutSubmodule_and_rightConv_eq
+public import Theorems.Thm_AutomorphicForm_isFactorizableTestFn_sum_mul_comp_mul_mul
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_finiteDimensional_span_rightTranslate_of_mem_archDualCutSubmodule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_exists_rightConv_eq_of_archCutProjector
@@ -58,7 +61,7 @@ theorem isCompact_rowIsometrySubgroup₀ (K : Type*) [Field K] [NumberField K] (
   have hki : IsRowIsometry k⁻¹ := by
     have : k⁻¹ ∈ (rowIsometrySubgroup₀ w.Completion : Set _) := (rowIsometrySubgroup₀ w.Completion).inv_mem hk
     rw [hset] at this; exact this.2
-  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod, Set.mem_image]
+  simp only [Set.mem_preimage, Units.embedProduct_apply, Set.mem_image]
   exact ⟨fun i j => hk'.norm_apply_le_one i j, ⟨_, fun i j => hki.norm_apply_le_one i j, rfl⟩⟩
 
 scoped instance compactSpace_rowIsometrySubgroup₀ (K : Type*) [Field K] [NumberField K] (w : InfinitePlace K) :
@@ -174,9 +177,9 @@ theorem continuous_dual_apply_of_separating {H : Type*} [Group H] [TopologicalSp
     ∀ (ℓ : Module.Dual ℂ E) (v : E), Continuous fun k => ℓ (π k v) := by
   let D : Submodule ℂ (Module.Dual ℂ E) :=
     { carrier := {ℓ | ∀ v : E, Continuous fun k => ℓ (π k v)}
-      zero_mem' := fun v => by simpa using continuous_const
-      add_mem' := fun {a b} ha hb v => by simpa using (ha v).fun_add (hb v)
-      smul_mem' := fun c {a} ha v => by simpa using (ha v).fun_const_smul c }
+      zero_mem' := fun v => continuous_const
+      add_mem' := fun {a b} ha hb v => (ha v).fun_add (hb v)
+      smul_mem' := fun c {a} ha v => (ha v).fun_const_smul c }
   have hD : D = ⊤ := by
     have hco : D.dualCoannihilator = ⊥ := by
       rw [eq_bot_iff]
@@ -468,7 +471,7 @@ theorem reflL_reflL (X : AdelicGL2 (𝓞 F) F → ℂ) : reflL F (reflL F X) = X
 
 theorem reflL_rightTranslate (h : AdelicGL2 (𝓞 F) F) (X : AdelicGL2 (𝓞 F) F → ℂ) :
     reflL F (rightTranslate F h X) = fun z => reflL F X (h⁻¹ * z) := by
-  funext z; simp [reflL_apply, rightTranslate, mul_inv_rev]
+  funext z; simp [reflL_apply, rightTranslate]
 
 theorem continuous_reflL {X : AdelicGL2 (𝓞 F) F → ℂ} (hX : Continuous X) : Continuous (reflL F X) :=
   hX.comp continuous_inv
@@ -806,7 +809,7 @@ theorem eq_zero_of_injective_equivariant (tys : ArchTypeFamily F)
       rintro _ ⟨k, rfl⟩
       exact ⟨ρc F k v, hrangeinv k v ⟨c₀, rfl⟩, rfl⟩
     obtain ⟨r, hr, rfl⟩ := hs'
-    exact ⟨r.2, by simpa using hr⟩
+    exact ⟨r.2, hr⟩
   let S : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) := orbitSpan F (v : AdelicGL2 (𝓞 F) F → ℂ)
   haveI : FiniteDimensional ℂ S := v.2.2
 
@@ -1033,7 +1036,7 @@ theorem exists_rightConv_eq_of_projector (tys : ArchTypeFamily F)
 
   set q := Q (reflL F f) with hq
   obtain ⟨n, c, κ, hqsum⟩ := exists_eq_sum_of_mem_span_translates (archProdIncl F) (f := reflL F f) (h := q)
-    (by exact hqO)
+    (hqO)
   have hf2 : reflL F q = fun x => ∑ j, c j * f ((archProdIncl F (κ j))⁻¹ * x * 1) := by
     funext x
     rw [reflL_apply, hqsum]
@@ -1044,7 +1047,7 @@ theorem exists_rightConv_eq_of_projector (tys : ArchTypeFamily F)
       (fun j => Subgroup.inv_mem _ (archProdIncl_mem_iSup F (κ j))) (fun _ => Subgroup.one_mem _)
   have hf2D : reflL F q ∈ archDualCutSubmodule F tys' := by
     have : reflL F q = ∑ j, c j • fun x => f ((archProdIncl F (κ j))⁻¹ * x) := by
-      rw [hf2]; funext x; simp [Finset.sum_apply]
+      rw [hf2]; funext x; simp
     rw [this]
     exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (comp_mul_left_mem_archDualCutSubmodule F tys' hbf.2 _)
   have hf2c : Continuous (reflL F q) := continuous_reflL F hqc
@@ -1059,7 +1062,7 @@ theorem exists_rightConv_eq_of_projector (tys : ArchTypeFamily F)
     AutomorphicForm.exists_mem_span_rightTranslate_mem_archDualCutSubmodule_and_rightConv_eq F tys hyc hy hf2c hf2s hf2K
   rw [← orbitSpan_eq_span] at hf3S
   obtain ⟨m, c', κ', hf3sum⟩ := exists_eq_sum_of_mem_span_translates (archProdIncl F) (f := reflL F q) (h := f3)
-    (by exact hf3S)
+    (hf3S)
   refine ⟨f3, ?_, ⟨?_, hf3D⟩, ?_⟩
   · have : f3 = fun x => ∑ j, c' j * reflL F q (1 * x * archProdIncl F (κ' j)) := by
       rw [hf3sum]; funext x; simp only [one_mul]

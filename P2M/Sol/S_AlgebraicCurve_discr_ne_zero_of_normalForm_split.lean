@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_discr_ne_zero_of_normalForm_split
 
 set_option autoImplicit false
@@ -162,7 +168,7 @@ theorem main (b : Module.Basis (Fin (n + 1)) K[X] B) (d : Fin (n + 1) → ℕ)
   have hMtop' : ∀ i k, (Algebra.traceMatrix K[X] b i k).coeff (d i + d k) = (Tᵀ * T) i k := by
     intro i k
     rw [hMtop, Matrix.mul_apply]
-    simp only [Matrix.transpose_apply, hTdef, Matrix.of_apply]
+    simp only [Matrix.transpose_apply, Matrix.of_apply]
     calc ∑ m, ∑ l, c i k l * c l m m = ∑ l, c i k l * ∑ m, c l m m := by
           rw [Finset.sum_comm]
           exact Finset.sum_congr rfl fun l _ => by rw [Finset.mul_sum]

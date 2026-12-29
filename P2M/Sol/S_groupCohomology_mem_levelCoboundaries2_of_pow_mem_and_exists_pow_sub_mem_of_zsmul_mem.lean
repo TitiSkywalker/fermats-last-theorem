@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousH2
-import Definitions.Def_GroupCohomology_LevelSubgroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousH2
+public import Definitions.Def_GroupCohomology_LevelSubgroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_groupCohomology_mem_levelCoboundaries2_of_pow_mem_and_exists_pow_sub_mem_of_zsmul_mem
 
 set_option autoImplicit false
@@ -105,7 +111,7 @@ lemma d₁₂_expo₁ (w : ↥D → ZMod p) : (d₁₂ (Un D)).hom (expo₁ p D 
   have e1 := map_sub (chi p ζ hζ) (w h) (w (g * h))
   have e2 := map_add (chi p ζ hζ) (w h - w (g * h)) (w g)
   rw [e1] at e2
-  simp only [d₁₂_hom_apply, expo₁, expo, Function.comp_apply, Rep.trivial_ρ_apply, Representation.trivial_apply,
+  simp only [d₁₂_hom_apply, expo₁, Function.comp_apply, Rep.trivial_ρ_apply, Representation.trivial_apply,
     Rep.res_obj_ρ, MonoidHom.coe_comp, Subgroup.coe_subtype, ρ_chi' p D ζ hζ hD]
   exact e2.symm
 

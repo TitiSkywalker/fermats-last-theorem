@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_RepPi
-import Theorems.Thm_GroupCohomology_RepPi_nonempty_tateH0_obj_linearEquiv
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_RepPi
+public import Theorems.Thm_GroupCohomology_RepPi_nonempty_tateH0_obj_linearEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_GroupCohomology_RepPi_natCard_tateH0_obj_eq_prod_of_subsingleton
 
 set_option autoImplicit false

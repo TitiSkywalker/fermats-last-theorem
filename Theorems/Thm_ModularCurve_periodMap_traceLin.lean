@@ -1,8 +1,13 @@
-import Definitions.Def_ModularCurve_PeriodMapBundled
-import Definitions.Def_CuspForm_LevelLoweringTrace
-import Definitions.Def_Gamma0HeckeOperatorHom
-import P2M.Util
-import P2M.Sol.S_ModularCurve_periodMap_traceLin
+module
+public import Definitions.Def_ModularCurve_PeriodMapBundled
+public import Definitions.Def_CuspForm_LevelLoweringTrace
+public import Definitions.Def_Gamma0HeckeOperatorHom
+public import P2M.Sol.S_ModularCurve_periodMap_traceLin
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CongruenceSubgroup

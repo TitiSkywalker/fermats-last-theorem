@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
-import Theorems.Thm_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_Algebra_exists_ne_zero_algebraicIndependent_forall_isIntegral_pow_smul_of_finiteType
+public import Theorems.Thm_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable
 
 set_option autoImplicit false
@@ -236,8 +241,7 @@ theorem main
   haveI hqM : ExpChar (FractionRing (MvPolynomial (Fin d) K)) q :=
     expChar_of_injective_algebraMap (algebraMap K _).injective q
   haveI hqL : ExpChar L q := expChar_of_injective_algebraMap (algebraMap K L).injective q
-  haveI hqC : ExpChar C q := by
-    exact (algebraMap C L).expChar hCL q
+  haveI hqC : ExpChar C q := (algebraMap C L).expChar hCL q
   obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := C)
   have hex : ∀ c : C, ∃ n : ℕ, IsSeparable (FractionRing (MvPolynomial (Fin d) K)) (algebraMap C L c ^ q ^ n) :=
     fun c => exists_isSeparable_pow q (hintM c)

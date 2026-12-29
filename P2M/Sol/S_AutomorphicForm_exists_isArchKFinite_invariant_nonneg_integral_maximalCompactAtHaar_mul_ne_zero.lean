@@ -1,11 +1,16 @@
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_AutomorphicForm_BorelSubgroup
-import Theorems.Thm_AutomorphicForm_eq_zero_of_continuous_of_forall_isArchKFinite_integral_maximalCompactAtHaar_mul_eq_zero
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_AutomorphicForm_BorelSubgroup
+public import Theorems.Thm_AutomorphicForm_eq_zero_of_continuous_of_forall_isArchKFinite_integral_maximalCompactAtHaar_mul_eq_zero
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_isArchKFinite_invariant_nonneg_integral_maximalCompactAtHaar_mul_ne_zero
 
 set_option autoImplicit false
@@ -63,7 +68,7 @@ theorem X_ext {x y : X K}
   apply Prod.ext
   · funext w
     have := congrArg (fun m : GL (Fin 2) w.Completion => (m : Matrix (Fin 2) (Fin 2) w.Completion) i j) (h w)
-    simp only [archComponent_apply, glArch_apply] at this
+    simp only [archComponent_apply] at this
     exact this
   · apply Subtype.ext
     funext v
@@ -71,7 +76,7 @@ theorem X_ext {x y : X K}
     have hyv := hy.2 v (Finset.notMem_empty v)
     have ex := congrArg (fun m : GL (Fin 2) (v.adicCompletion K) => (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) hxv
     have ey := congrArg (fun m : GL (Fin 2) (v.adicCompletion K) => (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) hyv
-    simp only [finComponent_apply, glFin_apply] at ex ey
+    simp only [finComponent_apply] at ex ey
     have h__af := ex.trans ey.symm
     simp at h__af ⊢
     exact h__af
@@ -328,7 +333,7 @@ theorem solution
   haveI := isProbabilityMeasure_μM K
   set ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ := 1 with hν
   have _hνc : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z : ℂˣ) : ℂ) := by
-    simp only [hν, MonoidHom.one_apply, Units.val_one]; exact continuous_const
+    simp only [hν, MonoidHom.one_apply]; exact continuous_const
   have _hβν : ∀ (m : AdelicGL2 (𝓞 K) K) (hm : m ∈ adelicBorel (𝓞 K) K) (hmK : m ∈ maximalCompactAt K ∅)
       (k : ↥(maximalCompactAt K ∅)),
         ((ν (borelDiagSnd (⟨m, hm⟩ : ↥(adelicBorel (𝓞 K) K))) : ℂˣ) : ℂ) * β (⟨m, hmK⟩ * k) = β k := by

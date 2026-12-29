@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import P2M.Util
-import P2M.Sol.S_AlgebraicCurve_ComponentChart_fibreParam_laws_of_ord_residue_sub_eq_one
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import P2M.Util
+public import P2M.Sol.S_AlgebraicCurve_ComponentChart_fibreParam_laws_of_ord_residue_sub_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

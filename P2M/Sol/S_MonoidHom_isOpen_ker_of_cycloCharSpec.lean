@@ -1,7 +1,13 @@
-import Mathlib.FieldTheory.KrullTopology
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import Definitions.Def_FieldTheory_RatAlgClosureGalois
-import P2M.Util
+module
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Definitions.Def_FieldTheory_RatAlgClosureGalois
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MonoidHom_isOpen_ker_of_cycloCharSpec
 
 set_option autoImplicit false

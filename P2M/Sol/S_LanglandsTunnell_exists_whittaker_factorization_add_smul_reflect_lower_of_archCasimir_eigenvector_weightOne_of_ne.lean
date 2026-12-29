@@ -1,22 +1,21 @@
-import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
-import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
-import Definitions.Def_AutomorphicForm_FactorizableTestFn
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_RightConvolution
-import Definitions.Def_AutomorphicForm_AdelicLsXi
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_SiegelCovering
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Tactic.Module
-import Theorems.Thm_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
-import Theorems.Thm_AutomorphicForm_exists_rightConv_eq_self_and_isIsotypicCuspFormAt_add_smul_archDerivAt_and_whittakerCoefficient_bounds_of_mem_archCutSubmodule
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_torus_peel_ode_growth_and_separation_of_isIsotypicCuspFormAt_of_archCasimirAt_eq_smul
-import Theorems.Thm_LanglandsTunnell_isArchSmoothAt_whittakerCoefficient_and_archDerivAt_comm
-import Theorems.Thm_AutomorphicForm_isKfSmooth_rightConv
-import Theorems.Thm_LanglandsTunnell_exists_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightOne
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_IsotypicCuspSpace
+public import Definitions.Def_AutomorphicForm_ArchWeightCharTransport
+public import Definitions.Def_AutomorphicForm_FactorizableTestFn
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Tactic.Module
+public import Theorems.Thm_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
+public import Theorems.Thm_AutomorphicForm_exists_rightConv_eq_self_and_isIsotypicCuspFormAt_add_smul_archDerivAt_and_whittakerCoefficient_bounds_of_mem_archCutSubmodule
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_torus_peel_ode_growth_and_separation_of_isIsotypicCuspFormAt_of_archCasimirAt_eq_smul
+public import Theorems.Thm_LanglandsTunnell_exists_mellin_whittakerProfile_eq_archFactor_of_whittaker_ode_weightOne
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_exists_whittaker_factorization_add_smul_reflect_lower_of_archCasimir_eigenvector_weightOne_of_ne
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom FLT.InfiniteAdeleBaseChange.uniqueSelfExtension NumberField.InfinitePlace.RamifiedExtension.instCoeExtension NumberField.InfinitePlace.UnramifiedExtension.instCoeExtension instCountableOfNumberField_definitions RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions AutomorphicForm.compactSpace_maximalCompactAway AutomorphicForm.compactSpace_adelicMaximalCompact AutomorphicForm.isProbabilityMeasure_maximalCompactHaar AutomorphicForm.isHaarMeasure_maximalCompactHaar AutomorphicForm.compactSpace_maximalCompactAt AutomorphicForm.isProbabilityMeasure_maximalCompactAwayHaar
 attribute [-instance] AutomorphicForm.isHaarMeasure_maximalCompactAwayHaar AutomorphicForm.isProbabilityMeasure_maximalCompactAtHaar AutomorphicForm.isHaarMeasure_maximalCompactAtHaar instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions
@@ -251,7 +250,7 @@ private theorem archLowerAt_eq_of_archRotDerivAt_eq {φ : AdelicGL2 (𝓞 F) F �
     rw [← hW, archRotDerivAt, sub_sub_cancel]
   rw [archLowerAt, hF]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (φ g) * Complex.I_mul_I
 
 private theorem archDerivAt_H_apply_eq_of_forall_flow {Wc : AdelicGL2 (𝓞 F) F → ℂ} {h : AdelicGL2 (𝓞 F) F} {u :
@@ -273,7 +272,7 @@ private theorem archDerivAt_H_apply_eq_of_forall_flow {Wc : AdelicGL2 (𝓞 F) F
   rw [show (fun t : ℝ => Complex.exp (-(t : ℂ) * u) * P (s * Real.exp (2 * t)))
       = (fun t : ℝ => Complex.exp (-(t : ℂ) * u)) * (fun t : ℝ => P (s * Real.exp (2 * t))) from rfl,
     (h1.mul h2).deriv]
-  simp only [Complex.ofReal_zero, neg_zero, zero_mul, Complex.exp_zero, Complex.ofReal_one, mul_zero, Real.exp_zero,
+  simp only [Complex.ofReal_zero, neg_zero, zero_mul, Complex.exp_zero, mul_zero, Real.exp_zero,
     mul_one, one_mul, Complex.real_smul]
   push_cast
   ring
@@ -343,7 +342,7 @@ private theorem archRotDerivAt_and_archLowerAt_whittakerCoefficient
     rw [← h1, hT, reflAt_smul]
   funext g
   rw [archLowerAt_eq_of_archRotDerivAt_eq hWrot]
-  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.smul_apply, smul_eq_mul]
   rw [hcomm .H, hcomm .E]
   have hvalue := congrArg (fun f => whittakerCoefficient ℚ (productionPinsOf ℚ D U gen (adelicBox ℚ)) ψ f 1 g) hlow
   beta_reduce at hvalue
@@ -369,7 +368,7 @@ private theorem splitTorusGL2_mul_splitTorusGL2 (a t : ℝ) :
   show (!![Real.exp a, 0; 0, Real.exp (-a)] : Matrix (Fin 2) (Fin 2) ℝ) * !![Real.exp t, 0; 0, Real.exp (-t)]
     = !![Real.exp (a + t), 0; 0, Real.exp (-(a + t))]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Real.exp_add, Real.exp_neg, mul_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Real.exp_add, mul_comm]
 
 private theorem splitTorusGL2_mul_unipotentGL2 (a x : ℝ) :
     splitTorusGL2 a * unipotentGL2 x = unipotentGL2 (Real.exp (2 * a) * x) * splitTorusGL2 a := by
@@ -377,7 +376,7 @@ private theorem splitTorusGL2_mul_unipotentGL2 (a x : ℝ) :
   show (!![Real.exp a, 0; 0, Real.exp (-a)] : Matrix (Fin 2) (Fin 2) ℝ) * !![1, x; 0, 1]
     = !![1, Real.exp (2 * a) * x; 0, 1] * !![Real.exp a, 0; 0, Real.exp (-a)]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Real.exp_neg, two_mul, Real.exp_add]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Real.exp_neg, two_mul, Real.exp_add]
   field_simp
 
 private theorem splitTorusGL2_mul_reflJ (a : ℝ) : splitTorusGL2 a * reflJ = UpperHalfPlane.J * splitTorusGL2 a := by
@@ -617,7 +616,7 @@ theorem solution
     have hbr : (fun g => ((1 : ℂ) • archDerivAt hw₀ .H φ₁ + (-Complex.I) • archDerivAt hw₀ .E φ₁
         + (-Complex.I) • archDerivAt hw₀ .Fm φ₁) (g * archRealGLAt hw₀ reflJ)) = archT hw₀ φ₁ := by
       funext g
-      simp only [archT, reflAt, archLowerAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [archT, reflAt, archLowerAt, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
       ring
     rwa [hbr] at h
 
@@ -722,7 +721,7 @@ theorem solution
           * (if hs' : (s : ℂ).re ≠ 0 then Wc (archRealGLAt hw₀ (diagOne (Units.mk0 (s : ℂ).re hs')) * t₀)
             else 0) := by
     intro h hh s hs
-    have hre : (s : ℂ).re ≠ 0 := by simpa using hs
+    have hre : (s : ℂ).re ≠ 0 := hs
     rw [dif_pos hre]
     simp only [Complex.ofReal_re]
     obtain ⟨κ, hκ⟩ : ∃ κ : ℂ, κ = Wc (archRealGLAt hw₀ (diagOne (Units.mk0 y₀ hy₀.ne')) * h)
@@ -783,7 +782,7 @@ theorem solution
       ψ φ 1 (archRealGLAt hw₀ (splitTorusGL2 (Real.log y / 2)) * t₀))
     μ hc hf₀ hf₀' hode₀ hgr₀ ⟨y₀, hy₀, hfy₀⟩
     (fun t ht => by
-      have hre : (t : ℂ).re ≠ 0 := by simpa using ht.ne'
+      have hre : (t : ℂ).re ≠ 0 := ht.ne'
       simp only [dif_pos hre]
       exact hpeel t₀ t ht)
     (fun t ht => by

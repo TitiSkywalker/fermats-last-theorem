@@ -1,13 +1,18 @@
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_NumberField_Completion_Finite
-import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_indicator_setOf_valued_sub_le
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Definitions.Def_NumberField_AdelicLevel
+public import Definitions.Def_NumberField_Completion_Finite
+public import Mathlib.Topology.Algebra.Valued.WithZeroMulInt
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_indicator_setOf_valued_sub_le
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_indicator_setOf_valued_sub_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_tateFourier_tateFourier_of_isSchwartzBruhat
 attribute [-simp] LanglandsTunnell.TateLocal.conductorExponentAt_one NumberField.StandardAddChar.ratArchLine_apply NumberField.StandardAddChar.AdelicTraceData.mk.sizeOf_spec NumberField.StandardAddChar.AdelicTraceData.mk.injEq AutomorphicForm.whittakerCoefficient_zero AutomorphicForm.CarrierPins.mk.injEq AutomorphicForm.CarrierPins.mk.sizeOf_spec AutomorphicForm.unipotentGL2_zero AutomorphicForm.constantTerm_const AutomorphicForm.constantTerm_zero AutomorphicForm.unipotentGL2_coe NumberField.AdelicTrace.traceDiag_apply NumberField.AdelicTrace.diag_apply
 
@@ -280,8 +285,8 @@ theorem solution (K : Type) [Field K]
       refine this.congr (Filter.Eventually.of_forall fun y => ?_)
       rw [← h0ball]
       by_cases hy : y ∈ {y'  : v.adicCompletion K | Valued.v y' ≤ WithZero.exp (n + M)}
-      · simp only [Set.indicator_of_mem hy]; ring
-      · simp only [Set.indicator_of_notMem hy]; ring
+      · simp only; ring
+      · simp only; ring
   rw [houter]
 
   have hF2 : ∀ q : (v.adicCompletion K) ⧸ LanglandsTunnell.TateLocal.FourierSB.ballSubgroup v M, tateFourier ψ μ (tateFourier ψ μ (ind q)) x

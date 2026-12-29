@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_HaarQuotient
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HaarQuotient
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_RSCarrier_integrable_and_rsLocalIntegral_mul_left_eq_of_forall_lintegral_conj_eq
 
 set_option autoImplicit false
@@ -313,8 +319,7 @@ private theorem lintegral_mul_orb {φ β : G → ℝ≥0∞} (hφ : Measurable �
     exact (lintegral_mul_const (β g) (hmφ g)).symm
   simp_rw [hL, hR]
 
-  have hm1 : Measurable (Function.uncurry fun (g : G) (x : H) => φ g * β ((x : G) * g)) := by
-    exact (hφ.comp measurable_fst).mul (measurable_comp_mul H hβ)
+  have hm1 : Measurable (Function.uncurry fun (g : G) (x : H) => φ g * β ((x : G) * g)) := (hφ.comp measurable_fst).mul (measurable_comp_mul H hβ)
   have hm2 : Measurable (Function.uncurry fun (g : G) (x : H) => φ ((x : G) * g) * β g) := by
     exact (measurable_comp_mul H hφ).mul (hβ.comp measurable_fst)
   rw [lintegral_lintegral_swap hm1.aemeasurable, lintegral_lintegral_swap hm2.aemeasurable]
@@ -324,11 +329,11 @@ private theorem lintegral_mul_orb {φ β : G → ℝ≥0∞} (hφ : Measurable �
     have := lintegral_mul_left_eq_self (μ := μ) (fun g => φ g * β ((x : G) * g)) ((x⁻¹ : H) : G)
     rw [← this]
     refine lintegral_congr fun g => ?_
-    simp [← mul_assoc]
+    simp
   simp_rw [hsub]
 
   have := lintegral_inv_eq_self (μ := μH) (fun x : H => ∫⁻ g, φ ((x : G) * g) * β g ∂μ)
-  simpa using this
+  exact this
 
 end Symmetry
 
@@ -396,7 +401,7 @@ private theorem lintegral_withDensity_comp_mul_left {Θ : G → ℝ≥0∞} (hΘ
     have := lintegral_mul_left_eq_self (μ := μ) (fun g => density H μH (a⁻¹ * g) * Θ g) a
     rw [← this]
     refine lintegral_congr fun g => ?_
-    simp [← mul_assoc]
+    simp
   rw [h1]
 
   have h2 : ∫⁻ g, density H μH (a⁻¹ * g) * Θ g ∂μ =
@@ -460,10 +465,8 @@ private theorem integrable_and_integral_withDensity_comp_mul_left {Θ : G → �
       lintegral_withDensity_comp_mul_left μ H hH μH a ha haμ (Θ := fun g => ENNReal.ofReal (-u (Θ g)))
         (ENNReal.measurable_ofReal.comp ((hu.comp hΘ).neg)) (fun x g => by simp only [hinv x g])
     rw [hp, hn]
-  have hre := key Complex.re Complex.measurable_re (fun z w => by
-    simpa using Complex.abs_re_le_norm (z - w)) Complex.zero_re
-  have him := key Complex.im Complex.measurable_im (fun z w => by
-    simpa using Complex.abs_im_le_norm (z - w)) Complex.zero_im
+  have hre := key Complex.re Complex.measurable_re (fun z w => Complex.abs_re_le_norm (z - w)) Complex.zero_re
+  have him := key Complex.im Complex.measurable_im (fun z w => Complex.abs_im_le_norm (z - w)) Complex.zero_im
   rw [← integral_re_add_im hinta, ← integral_re_add_im hint]
   simp only [RCLike.re_to_complex, RCLike.im_to_complex] at *
   rw [hre, him]

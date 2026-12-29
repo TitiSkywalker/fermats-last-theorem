@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Matrix_exists_list_prod_elementary_eq_diagonal_of_det_map_mul_eq_one
 
 set_option autoImplicit false
@@ -55,7 +61,7 @@ theorem W_commutator (P Q : A) (h : Q * P = 0) :
     W [(false, P), (true, Q), (false, -P), (true, -Q)] = !![(1 : A), 0; 0, 1 + P * Q] := by
   have hx : ∀ x : A, Q * (P * x) = 0 := fun x => by rw [← mul_assoc, h, zero_mul]
   simp only [W_cons, W_nil, E_true, E_false, one_eq, upper_mul, lower_mul]
-  refine fin_two_eq ?_ ?_ ?_ ?_ <;> simp [mul_add, add_mul, mul_assoc, h, hx]
+  refine fin_two_eq ?_ ?_ ?_ ?_ <;> simp [mul_add, add_mul, h, hx]
   abel
 
 theorem W_weyl : W [(true, (1 : A)), (false, -1), (true, 1)] = !![(0 : A), 1; -1, 0] := by
@@ -80,26 +86,26 @@ theorem W_whitehead (u : Aˣ) :
     W [(true, ((u⁻¹ : Aˣ) : A)), (false, -(u : A)), (true, ((u⁻¹ : Aˣ) : A)),
       (true, (-1 : A)), (false, 1), (true, -1)] = !![((u⁻¹ : Aˣ) : A), 0; 0, (u : A)] := by
   simp only [W_cons, W_nil, E_true, E_false, one_eq, upper_mul, lower_mul]
-  refine fin_two_eq ?_ ?_ ?_ ?_ <;> simp [mul_add, add_mul, mul_assoc]
+  refine fin_two_eq ?_ ?_ ?_ ?_ <;> simp [add_mul, mul_assoc]
 
 theorem diag_units_eq (g₁ g₂ : Aˣ) :
     (!![(g₁ : A), 0; 0, (g₂ : A)] : Matrix (Fin 2) (Fin 2) A) =
       !![(g₁ : A) * g₂, 0; 0, 1] * !![((g₂⁻¹ : Aˣ) : A), 0; 0, (g₂ : A)] := by
   rw [Matrix.mul_fin_two]
-  refine fin_two_eq ?_ ?_ ?_ ?_ <;> simp [mul_assoc]
+  refine fin_two_eq ?_ ?_ ?_ ?_ <;> simp
 
 theorem map_W {B : Type*} [Ring B] (f : A →+* B) (l : List (Bool × A)) :
     f.mapMatrix (W l) = W (l.map fun p => (p.1, f p.2)) := by
   induction l with
-  | nil => simp [W]
+  | nil => simp
   | cons p l ih =>
     rw [W_cons, map_mul, ih, List.map_cons, W_cons]
     congr 1
     rcases p with ⟨b, t⟩
     cases b
-    · simp only [E_false]
+    · simp only
       ext i j; fin_cases i <;> fin_cases j <;> simp
-    · simp only [E_true]
+    · simp only
       ext i j; fin_cases i <;> fin_cases j <;> simp
 
 end Ring

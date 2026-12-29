@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_PowerSeries_dvd_of_forall_taylorShift_order_le
 
 set_option linter.unusedSectionVars false
@@ -62,7 +68,7 @@ theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧)
     rw [hasseDeriv_coeff, Polynomial.coeff_coe, Nat.add_comm k n]
     ring
   · intro k hk
-    simp only [Finset.mem_range, not_lt] at hk
+    simp only [Finset.mem_range] at hk
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
     simp
 
@@ -70,8 +76,7 @@ theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   have := T_coe (r := r) (Polynomial.C a : L[X])
   simpa [taylor_C] using this
 
-@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := by
-  simpa using T_C (r := r) (1 : L)
+@[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := T_C (r := r) (1 : L)
 
 end Defs
 

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AddCommGroup_natCard_addMonoidHom_eq_of_isAddCyclic
 
 set_option autoImplicit false
@@ -12,7 +18,7 @@ theorem mem_zmultiples_of_smul_eq_zero {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) 
     (y : ZMod m) (hy : q • y = 0) : y ∈ AddSubgroup.zmultiples (((m / q : ℕ) : ZMod m)) := by
   haveI : NeZero m := ⟨hm⟩
   obtain ⟨d, hd⟩ := hqm
-  have hd0 : d ≠ 0 := by rintro rfl; exact hm (by simpa using hd)
+  have hd0 : d ≠ 0 := by rintro rfl; exact hm (hd)
   have hdq : m / q = d := by rw [hd, Nat.mul_div_cancel_left _ hq]
   have h1 : ((q * y.val : ℕ) : ZMod m) = 0 := by
     rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul, hy]
@@ -37,7 +43,7 @@ theorem natCard_torsion_eq {q m : ℕ} (hq : 0 < q) (hqm : q ∣ m) (hm : m ≠ 
   rw [Nat.card_congr (Equiv.subtypeEquivRight hset)]
   show Nat.card (AddSubgroup.zmultiples (((m / q : ℕ) : ZMod m))) = q
   obtain ⟨d, hd⟩ := hqm
-  have hd0 : d ≠ 0 := by rintro rfl; exact hm (by simpa using hd)
+  have hd0 : d ≠ 0 := by rintro rfl; exact hm (hd)
   have hdq : m / q = d := by rw [hd, Nat.mul_div_cancel_left _ hq]
   rw [Nat.card_zmultiples, hdq, ZMod.addOrderOf_coe' m hd0, hd, Nat.gcd_mul_left_left,
     Nat.mul_div_cancel _ (Nat.pos_of_ne_zero hd0)]

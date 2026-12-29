@@ -1,10 +1,16 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
-import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Tactic.Module
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_AutomorphicForm_GL2RealOrbitalTransforms
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Tactic.Module
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isArchSmoothAt_reflectedLowering_and_archCasimirAt_eq_and_reflectedLowering_reflectedLowering_eq_smul
 
 set_option autoImplicit false
@@ -83,7 +89,7 @@ private theorem isArchSmoothAt_archDerivAt_archDerivAt_apply {w : InfinitePlace 
   have hopen := isOpen_setOf_det_ne_zero
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
       {e : Fin 2 → Fin 2 → ℝ | (Matrix.of e).det ≠ 0} :=
-    (hφ g).fderiv_of_isOpen hopen (by exact WithTop.coe_le_coe.mpr (le_top : ((1 + 1 : ℕ) : ℕ∞) ≤ ⊤))
+    (hφ g).fderiv_of_isOpen hopen (WithTop.coe_le_coe.mpr (le_top : ((1 + 1 : ℕ) : ℕ∞) ≤ ⊤))
   have hΦ' : HasFDerivAt (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
       (fderiv ℝ (fderiv ℝ (fun e'' => φ (g * archRealLiftAt hw e'')))
         (Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ)))
@@ -212,7 +218,7 @@ private theorem isArchSmoothAt_archRaiseAt_archLowerAt {w : InfinitePlace F} {hw
     abel
   rw [archRaiseAt, hexp, hexp, hexp, AutomorphicForm.archCasimirAt, archRotDerivAt,
     archRotDerivAt, archDerivAt_sub hE hF, archDerivAt_sub hE hF, hR1, hR2, hR3]
-  simp only [smul_sub, smul_add, smul_smul, Complex.I_mul_I, neg_one_smul]
+  simp only [smul_sub, smul_add, smul_smul, Complex.I_mul_I]
   module
 
 private def rotationArray (θ : ℝ) : Fin 2 → Fin 2 → ℝ :=
@@ -223,7 +229,7 @@ private theorem of_rotationArray (θ : ℝ) :
 
 private theorem det_of_rotationArray (θ : ℝ) : (Matrix.of (rotationArray θ)).det ≠ 0 := by
   rw [of_rotationArray, Matrix.det_fin_two_of]
-  nlinarith [Real.cos_sq_add_sin_sq θ]
+  linarith [Real.cos_sq_add_sin_sq θ]
 
 private theorem rotationArray_zero : rotationArray 0 = Matrix.of.symm (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
@@ -250,7 +256,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   rw [mem_rowIsometrySubgroup₀_iff]
   have hc : ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-    simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+    simp [GL2Real.rotation]
   have h1 : Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ = 1 := by
     linear_combination Real.cos_sq_add_sin_sq θ
   refine ⟨?_, ?_, ?_⟩
@@ -259,7 +265,7 @@ private theorem rotation_mem_rowIsometrySubgroup₀ (θ : ℝ) : GL2Real.rotatio
   · rw [hc, Matrix.det_fin_two_of, h1, norm_one]
   · intro x y
     rw [hc]
-    simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs]
     linear_combination (x ^ 2 + y ^ 2) * Real.cos_sq_add_sin_sq θ
 
@@ -410,7 +416,7 @@ private theorem archLowerAt_reflAt {w : InfinitePlace F} (hw : w.IsReal) (φ : A
   simp only [archLowerAt, archRaiseAt, archDerivAt_reflAt, reflSign, one_smul,
     neg_one_smul]
   funext g
-  simp only [reflAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [reflAt, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 private theorem isArchSmoothAt_reflAt {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -464,7 +470,7 @@ private theorem isArchSmoothAt_archCasimirAt_archDerivAt_H {w : InfinitePlace F}
     archDerivAt_sub (hHH.smul (1 / 4 : ℂ)) (hH.smul (1 / 2 : ℂ)) .H, (isArchSmoothAt_archDerivAt_Fm_H hφ),
     archDerivAt_add (hF.archDerivAt .H) (hF.add hF) .E, archDerivAt_add hF hF .E, (isArchSmoothAt_archDerivAt_E_H hF)]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, smul_eq_mul]
   ring
 
 private theorem isArchSmoothAt_archCasimirAt_archDerivAt_E {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2
@@ -483,7 +489,7 @@ private theorem isArchSmoothAt_archCasimirAt_archDerivAt_E {w : InfinitePlace F}
     archDerivAt_sub (hE.archDerivAt .H) (hE.add hE) .H, archDerivAt_add hE hE .H, (isArchSmoothAt_archDerivAt_Fm_E hφ),
     archDerivAt_sub hEF hH .E]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 private theorem isArchSmoothAt_archCasimirAt_archDerivAt_Fm {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2
@@ -500,7 +506,7 @@ private theorem isArchSmoothAt_archCasimirAt_archDerivAt_Fm {w : InfinitePlace F
         (isArchSmoothAt_archDerivAt_Fm_H hφ),
     archDerivAt_add (hF.archDerivAt .H) (hF.add hF) .H, archDerivAt_add hF hF .H, (isArchSmoothAt_archDerivAt_Fm_E hF)]
   funext g
-  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   ring
 
 private theorem archCasimirAt_sub {w : InfinitePlace F} {hw : w.IsReal} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -550,7 +556,7 @@ private theorem isArchSmoothAt_archRotDerivAt_archLowerAt {w : InfinitePlace F} 
     archDerivAt_sub hE hF .Fm, (isArchSmoothAt_archDerivAt_E_H hφ), (isArchSmoothAt_archDerivAt_Fm_H hφ),
         (isArchSmoothAt_archDerivAt_Fm_E hφ)]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (-2 * (archDerivAt hw .E φ g + archDerivAt hw .Fm φ g)) * Complex.I_sq
 
 private theorem isArchSmoothAt_archRotDerivAt_archLowerAt_of_eq {w : InfinitePlace F} {hw : w.IsReal}
@@ -574,8 +580,8 @@ private theorem hasDerivAt_rotationArray' (θ : ℝ) :
   intro j
   fin_cases i <;> fin_cases j <;> simp only [rotationArray] <;>
     first
-      | simpa using Real.hasDerivAt_cos θ
-      | simpa using Real.hasDerivAt_sin θ
+      | exact Real.hasDerivAt_cos θ
+      | exact Real.hasDerivAt_sin θ
       | (have h__af := (Real.hasDerivAt_sin θ).neg; simp at h__af ⊢; exact h__af)
 
 private theorem mulRightArrayCLM_E_sub_Fm_rotationArray (θ : ℝ) :
@@ -615,7 +621,7 @@ private theorem isArchSmoothAt_apply_mul_archRealLiftAt_rotationArray {w : Infin
         ← (isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ) .E g (det_of_rotationArray θ),
         ← (isArchSmoothAt_archDerivAt_apply_mul_archRealLiftAt hφ) .Fm g (det_of_rotationArray θ)]
       have h := congrFun hW (g * archRealLiftAt hw (rotationArray θ))
-      simp only [archRotDerivAt, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
+      simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] at h
       exact h
     rw [hkey] at hchain
     exact hchain
@@ -642,7 +648,7 @@ private theorem isArchSmoothAt_apply_mul_archRealLiftAt_rotationArray {w : Infin
 private theorem rotation_coe (θ : ℝ) :
     ((GL2Real.rotation θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := by
-  simp [GL2Real.rotation, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+  simp [GL2Real.rotation]
 
 private theorem exists_rotation_eq_of_mem {m : GL (Fin 2) ℝ} (hm : m ∈ rowIsometrySubgroup₀ ℝ) :
     ∃ θ : ℝ, GL2Real.rotation θ = m := by
@@ -655,7 +661,7 @@ private theorem exists_rotation_eq_of_mem {m : GL (Fin 2) ℝ} (hm : m ∈ rowIs
   have hnorm : ‖z‖ = 1 := by
     have h2 : ‖z‖ ^ 2 = 1 := by
       rw [← Complex.normSq_eq_norm_sq, hz, Complex.normSq_mk]
-      nlinarith [hab]
+      linarith [hab]
     nlinarith [norm_nonneg z, h2]
   have hz0 : z ≠ 0 := by
     intro h
@@ -745,7 +751,7 @@ private theorem isArchSmoothAt_archT_archT {w : InfinitePlace F} {hw : w.IsReal}
   rw [archLowerAt_reflAt, reflAt_reflAt, (isArchSmoothAt_archRaiseAt_archLowerAt hφ), hlam, hW,
       archRotDerivAt_smul, hW]
   funext g
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   linear_combination (-(φ g)) * Complex.I_mul_I
 
 end

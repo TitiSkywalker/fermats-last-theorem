@@ -1,22 +1,27 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_BigWittLaw
-import Definitions.Def_MvFormalGroup_BigWittFrobenius
-import Definitions.Def_MvFormalGroup_ArtinHasse
-import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_pow_eq
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_addFam_frobFam
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_pow_subst_frobFam
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_elim_negSeries_hom_and_coeff_eq_zero
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_artinHasse_projFam_frobFam
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_artinHasse_frobFam
-import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_pow_subst_projFam
-import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_coeff_sub_sum_eq_zero
-import Theorems.Thm_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
-import Theorems.Thm_MvFormalGroup_BigWittLaw_coeff_eq_zero_of_coeff_subst_pow_eq_zero
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_BigWittLaw
+public import Definitions.Def_MvFormalGroup_BigWittFrobenius
+public import Definitions.Def_MvFormalGroup_ArtinHasse
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_exists_hom_subst_pow_eq
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_addFam_frobFam
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_pow_subst_frobFam
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_elim_negSeries_hom_and_coeff_eq_zero
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_artinHasse_projFam_frobFam
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_artinHasse_frobFam
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_subst_pow_subst_projFam
+public import Theorems.Thm_MvFormalGroup_CartierModule_exists_forall_coeff_sub_sum_eq_zero
+public import Theorems.Thm_MvFormalGroup_ArtinHasse_subst_addFam_map_coord
+public import Theorems.Thm_MvFormalGroup_BigWittLaw_coeff_eq_zero_of_coeff_subst_pow_eq_zero
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MvFormalGroup_CartierModule_exists_verschiebungInt_eq_of_tangent_eq_zero_of_algebra_padicInt
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec
@@ -69,8 +74,7 @@ theorem WV.mul {M M' : ℕ} {g h : MvPowerSeries σ R} (hg : WV w M g) (hh : WV 
     rw [hh _ h2, mul_zero]
 
 theorem WV.mul_right {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (h : MvPowerSeries σ R) :
-    WV w N (g * h) := by
-  simpa using hg.mul (WV.zero_wt (w := w) h)
+    WV w N (g * h) := hg.mul (WV.zero_wt (w := w) h)
 
 theorem WV.mul_left {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (h : MvPowerSeries σ R) :
     WV w N (h * g) := by
@@ -92,7 +96,7 @@ theorem WV.finsuppProd {σ' : Type*} {c : σ' → MvPowerSeries σ R} {v : σ' �
     WV w (Finsupp.weight v D) (D.prod fun j l => c j ^ l) := by
   classical
   induction D using Finsupp.induction with
-  | zero => simpa using WV.zero_wt (w := w) (1 : MvPowerSeries σ R)
+  | zero => exact WV.zero_wt (w := w) (1 : MvPowerSeries σ R)
   | single_add j l D hjD hl ih =>
     rw [Finsupp.prod_add_index (fun _ _ => pow_zero _) (fun _ _ _ _ => pow_add _ _ _),
       Finsupp.prod_single_index (h := fun j' l' => c j' ^ l') (pow_zero _), map_add,

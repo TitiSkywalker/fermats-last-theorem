@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
-import Theorems.Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback
+public import Theorems.Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_preimage_eq_of_invariant
 
 set_option autoImplicit false
@@ -41,7 +46,7 @@ def imageOpen [UniversallyClosed p] (W : X.Opens) : Y.Opens :=
 theorem mem_imageOpen_iff [UniversallyClosed p] (W : X.Opens) (y : Y) :
     y ∈ imageOpen p W ↔ ∀ x : X, p x = y → x ∈ W := by
   change y ∈ (p.base '' _)ᶜ ↔ _
-  simp only [Set.mem_compl_iff, Set.mem_image, not_exists, not_and, SetLike.mem_coe]
+  simp only [Set.mem_compl_iff, Set.mem_image, not_exists, not_and]
   constructor
   · intro h x hx
     by_contra hc

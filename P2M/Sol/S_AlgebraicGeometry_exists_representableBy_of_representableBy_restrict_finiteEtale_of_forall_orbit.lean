@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_DescentAction
-import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_finiteEtale_of_forall_orbit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_DescentAction
+public import Theorems.Thm_AlgebraicGeometry_DescentAction_effective_of_finiteEtale_of_forall_orbit
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_representableBy_of_representableBy_restrict_finiteEtale_of_forall_orbit
 
 set_option autoImplicit false

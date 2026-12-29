@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ValuationSubring_exists_mulSemiringAction_integralClosure_inf_fixedPoints_of_isDiscreteValuationRing
 
 set_option autoImplicit false
@@ -97,7 +103,7 @@ theorem exists_eq_span_singleton [IsDiscreteValuationRing ↥P] (I : Ideal ↥(R
       intro h0
       apply hx₁0
       apply Subtype.ext
-      simpa using congrArg (fun p : ↥P => (p : F)) h0
+      exact congrArg (fun p : ↥P => (p : F)) h0
     obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hne
     exact ⟨n, x₁, hx₁I, hx₁0, hn.symm⟩
   obtain ⟨x₀, hx₀I, hx₀0, hx₀n⟩ := Nat.find_spec hex
@@ -112,7 +118,7 @@ theorem exists_eq_span_singleton [IsDiscreteValuationRing ↥P] (I : Ideal ↥(R
     intro h0
     apply hy0
     apply Subtype.ext
-    simpa using congrArg (fun p : ↥P => (p : F)) h0
+    exact congrArg (fun p : ↥P => (p : F)) h0
   obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp hyne
   have hnm : Nat.find hex ≤ m := Nat.find_min' hex ⟨y, hyI, hy0, hm.symm⟩
   have hle : IsDiscreteValuationRing.addVal ↥P (toP P x₀) ≤ IsDiscreteValuationRing.addVal ↥P (toP P y) := by
@@ -120,9 +126,8 @@ theorem exists_eq_span_singleton [IsDiscreteValuationRing ↥P] (I : Ideal ↥(R
     exact_mod_cast hnm
   obtain ⟨c, hc⟩ := IsDiscreteValuationRing.addVal_le_iff_dvd.mp hle
 
-  have hcF : (y : F) = (x₀ : F) * (c : F) := by
-    simpa using congrArg (fun p : ↥P => (p : F)) hc
-  have hx₀F : (x₀ : F) ≠ 0 := fun h0 => hx₀0 (Subtype.ext (by simpa using h0))
+  have hcF : (y : F) = (x₀ : F) * (c : F) := congrArg (fun p : ↥P => (p : F)) hc
+  have hx₀F : (x₀ : F) ≠ 0 := fun h0 => hx₀0 (Subtype.ext (h0))
   have hcK : (c : F) ∈ FixedPoints.subfield G F := by
     have : (c : F) = (y : F) * (x₀ : F)⁻¹ := by
       rw [hcF, mul_comm ((x₀ : F)) (c : F), mul_assoc, mul_inv_cancel₀ hx₀F, mul_one]
@@ -174,7 +179,7 @@ theorem maximalIdeal_ne_bot [IsDiscreteValuationRing ↥P] : maximalIdeal ↥(Rs
   have hr : (⟨x⁻¹, (mem_Rsub_iff P _).mpr ⟨hxinv, inv_mem hxK⟩⟩ : ↥(Rsub G P)) ∈ maximalIdeal ↥(Rsub G P) :=
     (mem_maximalIdeal_iff P _).mpr hnu
   rw [hbot, Ideal.mem_bot] at hr
-  exact inv_ne_zero hx0 (by simpa using congrArg (fun r : ↥(Rsub G P) => (r : F)) hr)
+  exact inv_ne_zero hx0 (congrArg (fun r : ↥(Rsub G P) => (r : F)) hr)
 
 scoped instance isDiscreteValuationRing [IsDiscreteValuationRing ↥P] : IsDiscreteValuationRing ↥(Rsub G P) :=
   { (inferInstance : IsPrincipalIdealRing ↥(Rsub G P)), (inferInstance : IsLocalRing ↥(Rsub G P)) with
@@ -272,7 +277,7 @@ theorem isFractionRing_K [IsDiscreteValuationRing ↥P] [Finite G] :
   · intro z
     obtain ⟨a, b, hb0, hab⟩ := (mem_fixed_iff_exists_frac (G := G) P (z : F)).mp z.2
     refine ⟨⟨a, ⟨b, mem_nonZeroDivisors_of_ne_zero (fun h => hb0 ?_)⟩⟩, Subtype.ext hab⟩
-    simpa using congrArg (fun r : ↥(Rsub G P) => (r : F)) h
+    exact congrArg (fun r : ↥(Rsub G P) => (r : F)) h
   · intro x y hxy
     have hxyF : (x : F) = (y : F) := congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) hxy
     have hxy' : x = y := Subtype.ext hxyF
@@ -287,7 +292,7 @@ theorem isFractionRing_S : IsFractionRing ↥(Ssub G P) F := by
   haveI : FaithfulSMul ↥(Rsub G P) ↥(FixedPoints.subfield G F) := ⟨fun {r₁ r₂} h => by
     have h1 := h 1
     rw [Algebra.smul_def, Algebra.smul_def, mul_one, mul_one] at h1
-    exact Subtype.ext (by simpa using congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) h1)⟩
+    exact Subtype.ext (congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) h1)⟩
   exact IsIntegralClosure.isFractionRing_of_finite_extension ↥(Rsub G P) ↥(FixedPoints.subfield G F) F ↥(Ssub G P)
 
 theorem isDedekindDomain_S : IsDedekindDomain ↥(Ssub G P) := by
@@ -297,7 +302,7 @@ theorem isDedekindDomain_S : IsDedekindDomain ↥(Ssub G P) := by
   haveI : FaithfulSMul ↥(Rsub G P) ↥(FixedPoints.subfield G F) := ⟨fun {r₁ r₂} h => by
     have h1 := h 1
     rw [Algebra.smul_def, Algebra.smul_def, mul_one, mul_one] at h1
-    exact Subtype.ext (by simpa using congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) h1)⟩
+    exact Subtype.ext (congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) h1)⟩
   exact IsIntegralClosure.isDedekindDomain ↥(Rsub G P) ↥(FixedPoints.subfield G F) F ↥(Ssub G P)
 
 theorem moduleFinite_S : Module.Finite ↥(Rsub G P) ↥(Ssub G P) := by
@@ -307,7 +312,7 @@ theorem moduleFinite_S : Module.Finite ↥(Rsub G P) ↥(Ssub G P) := by
   haveI : FaithfulSMul ↥(Rsub G P) ↥(FixedPoints.subfield G F) := ⟨fun {r₁ r₂} h => by
     have h1 := h 1
     rw [Algebra.smul_def, Algebra.smul_def, mul_one, mul_one] at h1
-    exact Subtype.ext (by simpa using congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) h1)⟩
+    exact Subtype.ext (congrArg (fun k : ↥(FixedPoints.subfield G F) => (k : F)) h1)⟩
   exact IsIntegralClosure.finite ↥(Rsub G P) ↥(FixedPoints.subfield G F) F ↥(Ssub G P)
 
 omit [IsDiscreteValuationRing ↥P] [Finite G] in

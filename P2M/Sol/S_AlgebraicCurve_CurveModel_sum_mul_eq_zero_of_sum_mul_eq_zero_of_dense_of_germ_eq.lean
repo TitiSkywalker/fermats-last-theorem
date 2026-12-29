@@ -1,6 +1,12 @@
-import Definitions.Def_AlgebraicCurve_CurveModel
-import Definitions.Def_AlgebraicCurve_Correspondence
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_CurveModel
+public import Definitions.Def_AlgebraicCurve_Correspondence
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_CurveModel_sum_mul_eq_zero_of_sum_mul_eq_zero_of_dense_of_germ_eq
 
 set_option autoImplicit false
@@ -33,7 +39,7 @@ theorem ΓSpecIso_appLE_specMap_comp {Z : Scheme.{u}} {k Ω : Type u} [CommRing 
       p.appLE U ⊤ e ≫ (Spec.map (CommRingCat.ofHom ι)).appTop :=
     (Scheme.Hom.appLE_comp_appLE (Spec.map (CommRingCat.ofHom ι)) p U ⊤ ⊤ e le_top).symm
   have hn := congrArg (fun φ => φ.hom ((p.appLE U ⊤ e).hom a)) (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom ι))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hn
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom] at hn
   rw [hc, CommRingCat.hom_comp, RingHom.comp_apply]
   exact hn
 
@@ -44,15 +50,15 @@ theorem ΓSpecIso_appLE_const {C : Scheme.{u}} {k : Type u} [CommRing k]
       ((C.presheaf.map (homOfLE (le_top (a := U))).op).hom (toBase.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)))) = c := by
   have h1 : C.presheaf.map (homOfLE (le_top (a := U))).op ≫ p.appLE U ⊤ e = p.appTop := by
     rw [Scheme.Hom.map_appLE]
-    simp [Scheme.Hom.appTop, Scheme.Hom.appLE]
+    simp [Scheme.Hom.appLE]
   have h2 : toBase.appTop ≫ p.appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, hp, Scheme.Hom.id_appTop]
   have h1' := congrArg (fun φ => φ.hom (toBase.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c))) h1
   have h2' := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c)) h2
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at h1' h2'
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply, RingHom.id_apply] at h1' h2'
   rw [h1', h2']
   have h3 := congrArg (fun φ => φ.hom c) (Scheme.ΓSpecIso (CommRingCat.of k)).inv_hom_id
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at h3
+  simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.id_apply] at h3
   exact h3
 
 theorem sum_mul_eq_zero_of_place {k F' : Type u} [Field k] [Field F'] [Algebra k F'] (P : Place k F')
@@ -74,7 +80,7 @@ theorem sum_mul_eq_zero_of_place {k F' : Type u} [Field k] [Field F'] [Algebra k
       rw [hua i, hvb i, Place.coe_algebraMap, Place.coe_algebraMap]
     rw [this, h]; rfl
   have hres := congrArg (Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥P.toValuationSubring)) hsum
-  simp only [map_sum, map_mul, map_add, map_zero] at hres
+  simp only [map_sum, map_mul, map_add] at hres
   have ha0 : ∀ i, Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥P.toValuationSubring) (a i) = 0 := fun i =>
     Ideal.Quotient.eq_zero_iff_mem.mpr (ha i)
   have hb0 : ∀ i, Ideal.Quotient.mk (IsLocalRing.maximalIdeal ↥P.toValuationSubring) (b i) = 0 := fun i =>
@@ -94,7 +100,7 @@ theorem inv_mem_of_isUnit {F' : Type u} [Field F'] (S : ValuationSubring F') (x 
   have h1 : ((w⁻¹ : (↥S)ˣ) : ↥S) * x = 1 := by rw [← hw, Units.inv_mul]
   have h2 : (((w⁻¹ : (↥S)ˣ) : ↥S) : F') * (x : F') = 1 := by
     have := congrArg (Subtype.val) h1
-    simpa using this
+    exact this
   rw [← (eq_inv_of_mul_eq_one_left h2)]
   exact Subtype.mem _
 
@@ -126,7 +132,7 @@ theorem ΓSpecIso_hom_injective (R : CommRingCat.{u}) : Function.Injective (Sche
   have := congrArg ((Scheme.ΓSpecIso R).inv.hom) h
   have e1 := congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso R).hom_inv_id
   have e2 := congrArg (fun φ => φ.hom b) (Scheme.ΓSpecIso R).hom_inv_id
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_id, RingHom.id_apply] at e1 e2
+  simp only [CommRingCat.hom_comp, RingHom.comp_apply, RingHom.id_apply] at e1 e2
   rw [e1, e2] at this; exact this
 
 theorem exists_mem_maximalIdeal_of_germ_eq {k : Type u} [Field k] [IsAlgClosed k] {F : Type u} [Field F] [Algebra k F]

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Place_existsUnique_sub_algebraMap_mem_nonunits_of_eval_pderiv_ne_zero
 
 set_option autoImplicit false
@@ -42,7 +48,7 @@ theorem eval_subY (a b : K) (G : MvPolynomial (Fin 2) K) :
       (eval ![a, b] : MvPolynomial (Fin 2) K →+* K) := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      simp [subY]
+      simp
     · intro i
       fin_cases i <;> simp [subY]
   exact RingHom.congr_fun key G
@@ -50,14 +56,14 @@ theorem eval_subY (a b : K) (G : MvPolynomial (Fin 2) K) :
 theorem derivative_subY (a : K) (G : MvPolynomial (Fin 2) K) :
     Polynomial.derivative (subY a G) = subY a (pderiv 1 G) := by
   induction G using MvPolynomial.induction_on with
-  | C c => simp [subY]
+  | C c => simp
   | add G H hG hH => simp only [map_add, hG, hH]
   | mul_X G i hG =>
     rw [map_mul, Polynomial.derivative_mul, hG, (pderiv 1).leibniz, map_add, smul_eq_mul, smul_eq_mul,
       map_mul, map_mul]
     fin_cases i
-    · simp [subY, pderiv_X]; ring
-    · simp [subY, pderiv_X]; ring
+    · simp [subY]; ring
+    · simp [subY]; ring
 
 noncomputable def ιY : Polynomial K →ₐ[K] MvPolynomial (Fin 2) K := Polynomial.aeval (X 1)
 
@@ -196,7 +202,7 @@ theorem isFractionRing_A : IsFractionRing (A K x y) F := by
   have hcl : Subring.closure (Set.range (algebraMap K F) ∪ {x, y}) = (A K x y).toSubring := by
     rw [A, ← Algebra.adjoin_range_eq_range_aeval, Algebra.adjoin_eq_ring_closure]
     congr 2
-    ext t; simp [eq_comm, or_comm]
+    ext t; simp [or_comm]
   rw [hcl] at hp hr
   exact ⟨⟨p, hp⟩, ⟨r, hr⟩, rfl⟩
 
@@ -288,10 +294,10 @@ theorem x_ne_algebraMap : x ≠ algebraMap K F a := by
   have hd0 : pderiv 0 (r * f) = 1 := by
     rw [hr, map_sub, pderiv_C, pderiv_X_self, sub_zero]
   have h2 := congrArg (eval ![a, b]) hd0
-  simp [Derivation.leibniz, hab, hr0] at h2
+  simp [hab, hr0] at h2
 
 include hf in
-theorem θ_f : θ K x y f = 0 := Subtype.ext (by simpa using hf)
+theorem θ_f : θ K x y f = 0 := Subtype.ext (hf)
 
 theorem tO_mem : tO hker hab hF ∈ IsLocalRing.maximalIdeal (O hker hab hF) := by
   rw [maximalIdeal_eq_span_pair]; exact Ideal.subset_span (Set.mem_insert _ _)
@@ -338,7 +344,7 @@ theorem sO_mem_span_tO : sO hker hab hF ∈ Ideal.span {tO hker hab hF} := by
       Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C,
       sub_self, zero_mul, add_zero] at this
     exact this
-  have hh2root : (h - Polynomial.C (h.eval b)).IsRoot b := by simp [Polynomial.IsRoot]
+  have hh2root : (h - Polynomial.C (h.eval b)).IsRoot b := by simp
   set h₂ : Polynomial K := (h - Polynomial.C (h.eval b)) /ₘ (Polynomial.X - Polynomial.C b) with hh₂
   have hhh₂ : (Polynomial.X - Polynomial.C b) * h₂ = h - Polynomial.C (h.eval b) :=
     Polynomial.mul_divByMonic_eq_iff_isRoot.mpr hh2root
@@ -565,7 +571,7 @@ theorem O_le_W : ∀ z : F, z ∈ O hker hab hF → z ∈ W.toValuationSubring :
   rw [hpr] at hspec
   have hzr : z * (r : A K x y) = (p : A K x y) := by
     have := congrArg (fun o : O hker hab hF => (o : F)) hspec
-    simpa using this
+    exact this
   have hr0 : ((r : A K x y) : F) ≠ 0 := by
     intro h
     apply r.2
@@ -603,7 +609,7 @@ theorem eq_P : W = P hf hker hF hab hsmooth := by
       obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hu
       have hw' : z⁻¹ * (w : F) = 1 := by
         have := congrArg (fun o : O hker hab hF => (o : F)) hw
-        simpa using this
+        exact this
       have : (w : F) = z := by
         rw [← mul_right_inj' (inv_ne_zero hz0), hw', inv_mul_cancel₀ hz0]
       exact hzO (this ▸ w.2)

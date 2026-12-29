@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
+public import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCechCup
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_OModulePresheaf_one_cup_and_cup_one
 
 set_option autoImplicit false
@@ -35,8 +41,8 @@ theorem face_apply {i : ℕ} (s : K.Idx (i + 1)) (j : Fin (i + 2)) (m : Fin (i +
 private theorem _root_.Fin.val_succAbove_ite {n : ℕ} (p : Fin (n + 1)) (i : Fin n) :
     ((p.succAbove i : Fin (n + 1)) : ℕ) = if (i : ℕ) < p then (i : ℕ) else (i : ℕ) + 1 := by
   by_cases hlt : (i : ℕ) < p
-  · rw [Fin.succAbove_of_castSucc_lt _ _ (Fin.lt_def.2 (by simpa using hlt)), if_pos hlt, Fin.val_castSucc]
-  · rw [Fin.succAbove_of_le_castSucc _ _ (Fin.le_def.2 (by simpa using not_lt.1 hlt)), if_neg hlt,
+  · rw [Fin.succAbove_of_castSucc_lt _ _ (Fin.lt_def.2 (hlt)), if_pos hlt, Fin.val_castSucc]
+  · rw [Fin.succAbove_of_le_castSucc _ _ (Fin.le_def.2 (not_lt.1 hlt)), if_neg hlt,
       Fin.val_succ]
 
 p2m_alias "P2MW.S_AlgebraicGeometry_OModulePresheaf_one_cup_and_cup_one.Fin.val_succAbove_ite" "Fin.val_succAbove_ite"
@@ -45,13 +51,13 @@ private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.backFace_back
     K.backFace b c bc hbc (K.backFace a bc n h₂ s) = K.backFace ab c n h₁ s := by
   apply Idx.ext'; intro m
   simp only [backFace_apply]
-  refine congrArg s.1 (Fin.ext ?_); simp only [Fin.val_mk]; omega
+  refine congrArg s.1 (Fin.ext ?_); simp only; omega
 
 p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCover" "backFace_backFace"
 private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.backFace_self (b : ℕ) (h : 0 + b = b) (s : K.Idx b) : K.backFace 0 b b h s = s := by
   apply Idx.ext'; intro m
   simp only [backFace_apply]
-  refine congrArg s.1 (Fin.ext ?_); simp only [Fin.val_mk]; omega
+  refine congrArg s.1 (Fin.ext ?_); simp only; omega
 
 p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCover" "backFace_self"
 section Leibniz
@@ -62,7 +68,7 @@ private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.frontFace_fac
     K.frontFace a b n h (K.face s ⟨j, hj⟩)
       = K.face (K.frontFace (a + 1) b (n + 1) (by omega) s) (Fin.castSucc j) := by
   apply Idx.ext'; intro m
-  simp only [frontFace_apply, face_apply]
+  simp only [frontFace_apply]
   refine congrArg s.1 (Fin.ext ?_)
   simp only [Fin.val_succAbove_ite, Fin.val_castSucc]
 
@@ -70,7 +76,7 @@ p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCover" "frontFace_face_low"
 private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.backFace_face_low (j : Fin (a + 1)) (hj : (j : ℕ) < n + 2) :
     K.backFace a b n h (K.face s ⟨j, hj⟩) = K.backFace (a + 1) b (n + 1) (by omega) s := by
   apply Idx.ext'; intro m
-  simp only [backFace_apply, face_apply]
+  simp only [backFace_apply]
   refine congrArg s.1 (Fin.ext ?_)
   simp only [Fin.val_succAbove_ite]
   split_ifs <;> omega
@@ -79,7 +85,7 @@ p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCover" "backFace_face_low"
 private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.frontFace_face_high (k : Fin (b + 1)) (hk : a + 1 + (k : ℕ) < n + 2) :
     K.frontFace a b n h (K.face s ⟨a + 1 + k, hk⟩) = K.frontFace a (b + 1) (n + 1) (by omega) s := by
   apply Idx.ext'; intro m
-  simp only [frontFace_apply, face_apply]
+  simp only [frontFace_apply]
   refine congrArg s.1 (Fin.ext ?_)
   simp only [Fin.val_succAbove_ite]
   split_ifs <;> omega
@@ -89,7 +95,7 @@ private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.backFace_face
     K.backFace a b n h (K.face s ⟨a + 1 + k, hk⟩)
       = K.face (K.backFace a (b + 1) (n + 1) (by omega) s) (Fin.succ k) := by
   apply Idx.ext'; intro m
-  simp only [backFace_apply, face_apply]
+  simp only [face_apply]
   refine congrArg s.1 (Fin.ext ?_)
   simp only [Fin.val_succAbove_ite, Fin.val_succ]
   split_ifs <;> omega
@@ -99,7 +105,7 @@ private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.frontFace_eq_
     K.frontFace a (b + 1) (n + 1) (by omega) s
       = K.face (K.frontFace (a + 1) b (n + 1) (by omega) s) (Fin.last (a + 1)) := by
   apply Idx.ext'; intro m
-  simp only [frontFace_apply, face_apply, Fin.succAbove_last]
+  simp only [face_apply, Fin.succAbove_last]
   rfl
 
 p2m_export "AlgebraicGeometry.Scheme.OrderedAffineCover" "frontFace_eq_face_last"
@@ -107,7 +113,7 @@ private theorem _root_.AlgebraicGeometry.Scheme.OrderedAffineCover.backFace_eq_f
     K.backFace (a + 1) b (n + 1) (by omega) s
       = K.face (K.backFace a (b + 1) (n + 1) (by omega) s) 0 := by
   apply Idx.ext'; intro m
-  simp only [backFace_apply, face_apply, Fin.succAbove_zero]
+  simp only [face_apply, Fin.succAbove_zero]
   refine congrArg s.1 (Fin.ext ?_)
   simp only [Fin.val_succ]
   omega
@@ -236,7 +242,7 @@ private theorem _root_.AlgebraicGeometry.OModulePresheaf.cup_smul_right (r : R) 
     F.cup K a b n h α (r • β) = r • F.cup K a b n h α β := by
   funext s
   letI := Scheme.TwoAffineOpenCover.algebraOfHom π (K.inter s)
-  simp only [Pi.smul_apply, cup_apply_rest, rest_smul]
+  simp only [cup_apply_rest, rest_smul]
   exact smul_algebra_smul_comm r _ _
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "cup_smul_right"
@@ -306,5 +312,4 @@ theorem solution
     (∀ (b : ℕ) (β : F.cochain 𝒦 b),
         F.cup 𝒦 0 b b (Nat.zero_add b) (fun s => (1 : Γ(V, 𝒦.inter s))) β = β) ∧
       (∀ (a : ℕ) (α : (OModulePresheaf.unit π).cochain 𝒦 a),
-        (OModulePresheaf.unit π).cup 𝒦 a 0 a (Nat.add_zero a) α (fun s => (1 : Γ(V, 𝒦.inter s))) = α) := by
-  exact F.one_cup_and_cup_one' 𝒦
+        (OModulePresheaf.unit π).cup 𝒦 a 0 a (Nat.add_zero a) α (fun s => (1 : Γ(V, 𝒦.inter s))) = α) := F.one_cup_and_cup_one' 𝒦

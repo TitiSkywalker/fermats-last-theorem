@@ -1,5 +1,11 @@
-import Definitions.Def_HeckeGalois_EichlerShimura
-import P2M.Util
-import P2M.Sol.S_ModularCurve_UnramifiedOutside_of_specializationExists
+module
+public import Definitions.Def_HeckeGalois_EichlerShimura
+public import P2M.Util
+public import P2M.Sol.S_ModularCurve_UnramifiedOutside_of_specializationExists
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ModularCurve.UnramifiedOutside.of_specializationExists {K L : Type*} [Field K] [Field L] [Algebra K L] (N p : ℕ) (J : Type*) [AddCommGroup J] [Module ModularCurve.HeckeAlg J] [DistribMulAction (L ≃ₐ[K] L) J] [SMulCommClass (L ≃ₐ[K] L) ModularCurve.HeckeAlg J] (h : ModularCurve.SpecializationExists (K := K) (L := L) N p J) : ModularCurve.UnramifiedOutside (K := K) (L := L) N p J := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_UnramifiedOutside_of_specializationExists.solution

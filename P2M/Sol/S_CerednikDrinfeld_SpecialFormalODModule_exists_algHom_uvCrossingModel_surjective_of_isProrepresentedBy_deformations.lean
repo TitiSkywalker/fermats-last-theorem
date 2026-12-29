@@ -1,29 +1,34 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_MvFormalGroup_CartierModule
-import Definitions.Def_MvFormalGroup_CartierModuleHomothety
-import Definitions.Def_MvFormalGroup_CartierModuleWittAction
-import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
-import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
-import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
-import Definitions.Def_ModularCurve_UVCrossingModel
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_of_free
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hasStructureConstants_mul_eq_of_isHomogeneousVBasis
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_hasStructureConstants_and_isIso_map_of_forall_apply_eq
-import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_algHom_apply_U_eq_apply_V_eq_of_isAdicComplete
-import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
-import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_span_pair
-import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
-import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
-import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
-import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_algHom_forall_exists_isIso_of_isAdicComplete_of_isProrepresentedBy_deformations
-import Theorems.Thm_CerednikDrinfeld_FormalODModule_linearPart_varpi_mulVec_tangent_eq_smul_of_hasStructureConstants
-import Theorems.Thm_IsLocalRing_surjective_of_isAdicComplete_of_maximalIdeal_le_map_sup_sq
-import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_lieCoordinates_mul_eq_of_isProrepresentedBy_deformations
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_MvFormalGroup_CartierModule
+public import Definitions.Def_MvFormalGroup_CartierModuleHomothety
+public import Definitions.Def_MvFormalGroup_CartierModuleWittAction
+public import Definitions.Def_MvFormalGroup_CartierModuleIntVerschiebung
+public import Definitions.Def_MvFormalGroup_CartierModuleBaseChange
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_CartierGradedPiece
+public import Definitions.Def_CerednikDrinfeld_CartierStructureConstants
+public import Definitions.Def_ModularCurve_UVCrossingModel
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_of_isSpecial_of_free
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_hasStructureConstants_mul_eq_of_isHomogeneousVBasis
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_exists_isHomogeneousVBasis_hasStructureConstants_and_isIso_map_of_forall_apply_eq
+public import Theorems.Thm_ModularCurve_UVCrossingModel_existsUnique_algHom_apply_U_eq_apply_V_eq_of_isAdicComplete
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isLocalRing_of_not_isUnit
+public import Theorems.Thm_ModularCurve_UVCrossingModel_maximalIdeal_eq_span_pair
+public import Theorems.Thm_ModularCurve_UVCrossingModel_isAdicComplete_maximalIdeal
+public import Theorems.Thm_IsRegularLocalRing_mvPowerSeries_fin
+public import Theorems.Thm_IsRegularLocalRing_quotient_span_singleton_of_notMem_sq_of_forall_minimalPrimes_notMem
+public import Theorems.Thm_ModularCurve_UVCrossingModel_const_mem_nonZeroDivisors
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_algHom_forall_exists_isIso_of_isAdicComplete_of_isProrepresentedBy_deformations
+public import Theorems.Thm_CerednikDrinfeld_FormalODModule_linearPart_varpi_mulVec_tangent_eq_smul_of_hasStructureConstants
+public import Theorems.Thm_IsLocalRing_surjective_of_isAdicComplete_of_maximalIdeal_le_map_sup_sq
+public import Theorems.Thm_CerednikDrinfeld_SpecialFormalODModule_exists_lieCoordinates_mul_eq_of_isProrepresentedBy_deformations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_SpecialFormalODModule_exists_algHom_uvCrossingModel_surjective_of_isProrepresentedBy_deformations
 attribute [-instance] MvFormalGroup.SeriesPoint.instAddCommGroup MvFormalGroup.SeriesPoint.instNeg MvFormalGroup.SeriesPoint.instAdd MvFormalGroup.SeriesPoint.instZero MvFormalGroup.WittLaw.charP_mvPowerSeries MvFormalGroup.SeriesPoint.instAddGroup instTopologicallyFGOfFiniteType
 attribute [-simp] MvPowerSeries.blockPermEmbed_apply MvFormalGroup.BigWittLaw.projPoly_zero MvFormalGroup.BigWittLaw.constantCoeff_frobFactor MvFormalGroup.BigWittLaw.constantCoeff_geomSeries MvFormalGroup.BigWittLaw.wittCoordFam_apply MvFormalGroup.BigWittLaw.wittCoord_zero MvFormalGroup.BigWittLaw.constantCoeff_killProd MvFormalGroup.BigWittLaw.constantCoeff_genSeries MvFormalGroup.BigWittLaw.coeff_genSeries_zero MvFormalGroup.BigWittLaw.frobFam_apply MvFormalGroup.BigWittLaw.coeff_genSeries_succ MvFormalGroup.BigWittLaw.projFam_apply MvFormalGroup.WittLaw.pairSeries_one MvFormalGroup.SeriesPoint.val_neg MvFormalGroup.WittLaw.coe_verPt MvFormalGroup.WittLaw.coeff_curveTautPt MvFormalGroup.WittLaw.coe_wittSMulPt MvFormalGroup.WittLaw.coe_frobPt MvFormalGroup.WittLaw.coeff_tautPt MvFormalGroup.WittLaw.coe_add_coeff MvFormalGroup.SeriesPoint.val_substPt MvFormalGroup.WittLaw.coeff_frobPt MvFormalGroup.WittLaw.pairSeries_zero MvFormalGroup.WittLaw.coeff_teichPt MvFormalGroup.SeriesPoint.val_mapPt MvFormalGroup.CartierModule.val_evalPtFun MvFormalGroup.CartierModule.presPiHom_apply MvFormalGroup.SeriesPoint.val_zero MvFormalGroup.SeriesPoint.val_add MvFormalGroup.CartierModule.val_evalPt MvFormalGroup.WittLaw.coeff_substPt MvFormalGroup.SeriesPoint.mk.injEq MvFormalGroup.SeriesPoint.mk.sizeOf_spec MvFormalGroup.WittLaw.coe_frobIntPt
@@ -103,7 +108,7 @@ theorem existsUnique_coords (e₀ e₁ : Fin 2 → R) (δinv : R)
   · rintro ⟨c₁, c₂⟩ hc
     have h0 := congrFun hc 0
     have h1 := congrFun hc 1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h0 h1
+    simp only [Pi.add_apply, Pi.smul_apply] at h0 h1
     ext
     · simp only
       linear_combination (-c₁) * hδ - δinv * e₁ 1 * h0 + δinv * e₁ 0 * h1
@@ -241,7 +246,7 @@ theorem eigen_coords (t₀ t₁ : Fin 2 → A) (δinv : A) (hδ : δinv * (t₀ 
       have := sub_eq_zero.mpr hT
       calc (α * (lam - μ)) • t₀ + (0 : A) • t₁
           = (α * lam) • t₀ + (β * μ) • t₁ - ((μ * α) • t₀ + (μ * β) • t₁) := by
-            simp only [mul_sub, sub_smul, zero_smul, add_zero, mul_comm μ α, mul_comm μ β]; abel
+            simp only [mul_sub, sub_smul, zero_smul, mul_comm μ α, mul_comm μ β]; abel
         _ = 0 := this
     have hα : α * (lam - μ) = 0 := (hcoord _ _ h0).1
     have hα0 : α = 0 := by
@@ -369,7 +374,7 @@ theorem isUnit_det_of_existsUnique (e₀ e₁ : Fin 2 → R')
   obtain ⟨⟨d₁, d₂⟩, hd, -⟩ := hbasis (Pi.single 1 1)
   have h1 := congrFun hc 0; have h2 := congrFun hc 1; have h3 := congrFun hd 0; have h4 := congrFun hd 1
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.single_eq_same,
-    Pi.single_eq_of_ne (show (1 : Fin 2) ≠ 0 by decide), Pi.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide)] at h1 h2 h3 h4
+    Pi.single_eq_of_ne (show (1 : Fin 2) ≠ 0 by decide)] at h1 h2 h3 h4
   refine isUnit_iff_exists_inv.mpr ⟨c₁ * d₂ - d₁ * c₂, ?_⟩
   have key : (e₀ 0 * e₁ 1 - e₀ 1 * e₁ 0) * (c₁ * d₂ - d₁ * c₂) =
       (c₁ * e₀ 0 + c₂ * e₁ 0) * (d₁ * e₀ 1 + d₂ * e₁ 1) - (c₁ * e₀ 1 + c₂ * e₁ 1) * (d₁ * e₀ 0 + d₂ * e₁ 0) := by

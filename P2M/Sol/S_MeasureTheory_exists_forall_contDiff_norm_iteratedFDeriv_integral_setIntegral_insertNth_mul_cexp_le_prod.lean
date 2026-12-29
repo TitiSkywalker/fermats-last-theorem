@@ -1,7 +1,12 @@
-import Mathlib
-import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_setIntegral_insertNth_mul_cexp_le_prod
-import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_integral_insertNth_mul_cexp_le_mul_prod
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_setIntegral_insertNth_mul_cexp_le_prod
+public import Theorems.Thm_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_integral_insertNth_mul_cexp_le_mul_prod
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_MeasureTheory_exists_forall_contDiff_norm_iteratedFDeriv_integral_setIntegral_insertNth_mul_cexp_le_prod
 
 set_option autoImplicit false
@@ -46,7 +51,7 @@ theorem solution
         Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, ξ' i * x' i : ℝ) : ℂ))) := by
     funext q
     refine integral_congr_ae (ae_of_all _ fun x' => ?_)
-    simp only [hgdef]
+    simp only
     rw [← integral_mul_const]
     refine integral_congr_ae (ae_of_all _ fun θ' => ?_)
     ring

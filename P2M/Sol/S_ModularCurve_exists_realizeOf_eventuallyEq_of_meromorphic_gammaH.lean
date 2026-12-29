@@ -1,10 +1,15 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
-import Definitions.Def_ModularCurve_XH
-import Theorems.Thm_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic_of_finiteIndex
-import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
-import Theorems.Thm_ModularCurve_realizeOf_eq_div
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ComplexPlaceDictionaryOf
+public import Definitions.Def_ModularCurve_XH
+public import Theorems.Thm_ModularCurve_exists_modularForm_eventuallyEq_div_of_meromorphic_of_finiteIndex
+public import Theorems.Thm_ModularCurve_qExpansion_div_mem_laurentBaseChange_xHFunctionField
+public import Theorems.Thm_ModularCurve_realizeOf_eq_div
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_realizeOf_eventuallyEq_of_meromorphic_gammaH
 
 set_option autoImplicit false
@@ -33,7 +38,7 @@ theorem qL_ne_zero {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) {k : 
   apply hf
   rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods hT)]
   apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
+  simpa using h
 
 theorem map_coe_nhdsNE (τ : ℍ) :
     Filter.map ((↑) : ℍ → ℂ) (𝓝[≠] τ) = 𝓝[≠] (τ : ℂ) := by
@@ -52,9 +57,9 @@ theorem eventually_ne_zero {Γ : Subgroup SL(2, ℤ)} {k : ℤ} (f : ModularForm
     (hf : f ≠ 0) (τ : ℍ) : ∀ᶠ w in 𝓝[≠] τ, (f : ℍ → ℂ) w ≠ 0 := by
   by_contra hcon
   have hfr : ∃ᶠ w in 𝓝[≠] τ, (f : ℍ → ℂ) w = 0 := by
-    simpa [Filter.not_eventually] using hcon
+    simpa using hcon
   have h0 : (f : ℍ → ℂ) = 0 := eq_zero_of_frequently (ModularFormClass.holo f) hfr
-  exact hf (DFunLike.coe_injective (by simpa using h0))
+  exact hf (DFunLike.coe_injective (h0))
 
 end ModularCurve.GAGARealizeH
 

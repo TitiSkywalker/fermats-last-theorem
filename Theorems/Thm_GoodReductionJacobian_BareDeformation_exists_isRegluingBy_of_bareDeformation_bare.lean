@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Definitions.Def_GoodReductionJacobian_IsRegluingBy
-import Definitions.Def_AlgebraicGeometry_OrderedAffineCoverCech
-import P2M.Util
-import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isRegluingBy_of_bareDeformation_bare
+module
+public import Mathlib
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Definitions.Def_GoodReductionJacobian_IsRegluingBy
+public import P2M.Util
+public import P2M.Sol.S_GoodReductionJacobian_BareDeformation_exists_isRegluingBy_of_bareDeformation_bare
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

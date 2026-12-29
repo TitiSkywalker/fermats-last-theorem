@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_Representation_AbsolutelyIrreducible
-import Definitions.Def_Deformations_MatrixRepresentation
-import Theorems.Thm_Deformation_exists_eq_smul_one_of_commute
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Representation_AbsolutelyIrreducible
+public import Definitions.Def_Deformations_MatrixRepresentation
+public import Theorems.Thm_Deformation_exists_eq_smul_one_of_commute
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Deformation_exists_residuallyTrivial_conj_of_conj
 
 set_option autoImplicit false

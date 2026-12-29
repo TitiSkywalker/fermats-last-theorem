@@ -1,7 +1,12 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
-import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_mul_eval_sphere_eq_of_isHomogeneous
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchCentre3
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AutomorphyDatum31
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_sum_mul_eval_sphere_eq_of_isHomogeneous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_mem_forall_det_pow_mul_eval_sum_quadric_mul_columnRealisation_eq
 
 set_option autoImplicit false
@@ -123,7 +128,7 @@ theorem colOrth_iff (o : Matrix (Fin 3) (Fin 3) ℝ) : ColOrth o ↔ o.transpose
     simpa [Matrix.transpose_apply] using h i j
   · intro h i j
     have := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M i j) h
-    simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
+    simpa [Matrix.mul_apply, Matrix.one_apply] using this
 
 theorem det_ne_zero_of_colOrth (o : Matrix (Fin 3) (Fin 3) ℝ) (h : ColOrth o) : o.det ≠ 0 := by
   have h1 := congrArg Matrix.det ((colOrth_iff o).mp h)
@@ -236,7 +241,7 @@ theorem pderiv_Lsub (o : Fin 3 → Fin 3 → ℝ) (b i : Fin 3) : pderiv b (Lsub
 theorem pderiv_qo (o : Fin 3 → Fin 3 → ℝ) (b : Fin 3) (q : R3) :
     pderiv b (aeval (Lsub o) q) = ∑ i : Fin 3, C ((o i b : ℝ) : ℂ) * aeval (Lsub o) (pderiv i q) := by
   induction q using MvPolynomial.induction_on with
-  | C r => simp [pderiv_C]
+  | C r => simp
   | add p q hp hq => simp only [map_add, hp, hq, mul_add, Finset.sum_add_distrib]
   | mul_X p i hp =>
     rw [map_mul, aeval_X, pderiv_mul, hp, pderiv_Lsub]
@@ -252,7 +257,7 @@ theorem pderiv_qo (o : Fin 3 → Fin 3 → ℝ) (b : Fin 3) (q : R3) :
         C ((o x b : ℝ) : ℂ) * (aeval (Lsub o) (pderiv x p) * Lsub o i) := fun x => mul_assoc _ _ _
     have key2 : ∀ x : Fin 3, Lsub o i * (C ((o x b : ℝ) : ℂ) * aeval (Lsub o) (pderiv x p)) =
         C ((o x b : ℝ) : ℂ) * (aeval (Lsub o) (pderiv x p) * Lsub o i) := fun x => by ring
-    simp only [key, key2]
+    simp only [key]
     ring
 
 theorem Lsub_isHomogeneous (o : Fin 3 → Fin 3 → ℝ) (i : Fin 3) : (Lsub o i).IsHomogeneous 1 := by
@@ -269,7 +274,7 @@ theorem eval_aeval_Lsub (o : Fin 3 → Fin 3 → ℝ) (x : Fin 3 → ℂ) (q : R
   have h := congrArg (fun φ : R3 →ₐ[ℂ] ℂ => φ q) (comp_aeval (Lsub o) (aeval (R := ℂ) x))
   have h' : eval x (aeval (Lsub o) q) = eval (fun i => aeval x (Lsub o i)) q := h
   rw [h']
-  exact congrArg (fun f : Fin 3 → ℂ => eval f q) (funext fun i => by simp [Lsub, map_sum, map_mul, eval_C, eval_X])
+  exact congrArg (fun f : Fin 3 → ℂ => eval f q) (funext fun i => by simp [Lsub, map_sum, map_mul, eval_C])
 
 def Λ (a b j : Fin 3) : R3 →ₗ[ℂ] ℂ :=
   (aeval (R := ℂ) (fun t : Fin 3 => if t = j then (1 : ℂ) else 0)).toLinearMap.comp
@@ -277,7 +282,7 @@ def Λ (a b j : Fin 3) : R3 →ₗ[ℂ] ℂ :=
 
 theorem Λ_apply (a b j : Fin 3) (q : R3) :
     Λ a b j q = eval (fun t : Fin 3 => if t = j then (1 : ℂ) else 0) (pderiv b (pderiv a q)) := by
-  simp [Λ, coe_aeval_eq_eval]
+  simp [Λ]
 
 theorem pderiv_comm (i j : Fin 3) (p : R3) :
     pderiv i (pderiv j p) = pderiv j (pderiv i p) := by
@@ -289,7 +294,7 @@ theorem pderiv_comm (i j : Fin 3) (p : R3) :
     split_ifs <;> simp
   have h2 := congrArg (fun D : Derivation ℂ R3 R3 => D p) h
   simp only [Derivation.commutator_apply] at h2
-  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
+  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := h2
   exact sub_eq_zero.mp h3
 
 theorem target_eq_Λ (o : Fin 3 → Fin 3 → ℝ) (p : R3) (a b j : Fin 3) :
@@ -388,7 +393,7 @@ theorem realise_functional (Λ : R3 →ₗ[ℂ] ℂ)
         ((colOrth_iff _).mp (HH_colOrth j (u n) (hu n)))
   · intro o ho
     rw [hΛ _ (qo_isHomogeneous o hp), Finset.mul_sum]
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Finset.sum_apply, Pi.smul_apply]
     refine Finset.sum_congr rfl (fun n _ => ?_)
     have hHo : ColOrth (HH j (u n)) := HH_colOrth j (u n) (hu n)
     have hoH : ColOrth (Matrix.of o * HH j (u n)) := colOrth_mul _ _ ho hHo
@@ -404,7 +409,7 @@ theorem realise_functional (Λ : R3 →ₗ[ℂ] ℂ)
         eval (fun i : Fin 3 => (((Matrix.of o * HH j (u n)) i j : ℝ) : ℂ)) p := by
       rw [eval_aeval_Lsub]
       exact congrArg (fun f : Fin 3 → ℂ => eval f p) (funext fun i => by
-        simp [Matrix.mul_apply, HH_col j (u n) (hu n), Complex.ofReal_sum, Complex.ofReal_mul])
+        simp [Matrix.mul_apply, HH_col j (u n) (hu n), Complex.ofReal_mul])
     have hdet : detC o ^ α = detC (HH j (u n)) ^ α * detC (Matrix.of o * HH j (u n)) ^ α := by
       rw [detC_mul, mul_pow, mul_comm (detC (Matrix.of o) ^ α), ← mul_assoc,
         detC_pow_mul_self _ hHo, one_mul]
@@ -503,9 +508,9 @@ theorem target3 (o : Fin 3 → Fin 3 → ℝ) (ho : ColOrth o) (p : R3) (a b j :
   simp only [map_sum, map_mul, pderiv_C_mul, eval_C, eval_ej_pderiv_qo]
   rw [← hδ b j, ← hδ a j]
 
-  simp only [map_sum, map_mul, map_add, map_sub, map_pow, eval_C, eval_X, aeval_X, eval_realise_col]
+  simp only [map_sum, map_mul, map_add, map_sub, map_pow, eval_C, eval_X, eval_realise_col]
   rw [hnorm]
-  simp only [Fin.sum_univ_three, Finset.mul_sum, Finset.sum_mul]
+  simp only [Fin.sum_univ_three, Finset.sum_mul]
   have hc : ∀ i i' : Fin 3, eval (fun i : Fin 3 => ((o i j : ℝ) : ℂ)) (pderiv i (pderiv i' p)) =
       eval (fun i : Fin 3 => ((o i j : ℝ) : ℂ)) (pderiv i' (pderiv i p)) := fun i i' => by rw [pderiv_comm]
   rw [hc 0 1, hc 0 2, hc 1 2]

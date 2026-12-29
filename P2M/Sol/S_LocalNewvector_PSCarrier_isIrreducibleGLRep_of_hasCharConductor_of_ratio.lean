@@ -1,16 +1,22 @@
-import Definitions.Def_RepTheory_SmoothVectors
-import Definitions.Def_RepTheory_GL2CongruenceSubgroup
-import Definitions.Def_LocalLanglands_HeckeCosetLocal
-import Definitions.Def_LocalLanglands_IntegralSubgroupOpen
-import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
-import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
-import Definitions.Def_LocalNewvector_ConductorDatum
-import Definitions.Def_LocalNewvector_CharConductor
-import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
-import P2M.Util
+module
+public import Definitions.Def_RepTheory_SmoothVectors
+public import Definitions.Def_RepTheory_GL2CongruenceSubgroup
+public import Definitions.Def_LocalLanglands_HeckeCosetLocal
+public import Definitions.Def_LocalLanglands_IntegralSubgroupCompact
+public import Definitions.Def_LocalNewvector_CongruenceSubgroupK1
+public import Definitions.Def_LocalNewvector_ConductorDatum
+public import Definitions.Def_LocalNewvector_CharConductor
+public import Definitions.Def_LocalNewvector_PrincipalSeriesCarrier
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LocalNewvector_PSCarrier_isIrreducibleGLRep_of_hasCharConductor_of_ratio
 
 set_option Elab.async false
+set_option Elab.async true
 
 section P62Prefix
 
@@ -56,7 +62,7 @@ lemma lowerUnipotentInt_mem (r : R) : lowerUnipotentInt K r ∈ integralSubgroup
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [lowerUnipotentR, lowerUnipotentInt, Matrix.GeneralLinearGroup.map]
+    simp [lowerUnipotentR, lowerUnipotentInt]
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 
@@ -420,7 +426,7 @@ theorem integralBorelLaw_restrict_of_mem_principalSeries {μ₁ μ₂ : ℚ_[p]�
       fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => f (k : GL (Fin 2) ℚ_[p]) := by
   intro u₁ u₂ x hu k
   have h := apply_borelElem_mul_of_mem_integral p hf hu (k : GL (Fin 2) ℚ_[p])
-  simpa using h
+  exact h
 
 def extendIntegral (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
     (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ) (g : GL (Fin 2) ℚ_[p]) : ℂ :=
@@ -625,7 +631,7 @@ theorem restrictIntegralLinear_injective (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
   apply Subtype.ext
   refine eq_of_forall_integral_eq p f₁.2 f₂.2 fun k hk => ?_
   have h' := congrFun (congrArg (Subtype.val) h) ⟨k, hk⟩
-  simpa using h'
+  exact h'
 
 theorem restrictIntegralLinear_surjective (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
     Function.Surjective (restrictIntegralLinear p μ₁ μ₂) := by
@@ -1154,7 +1160,7 @@ theorem lowerUnip_add (y z : ℚ_[p]) : lowerUnip p (y + z) = lowerUnip p y * lo
   show (lowerUnip p (y + z) : Matrix (Fin 2) (Fin 2) ℚ_[p])
       = (lowerUnip p y : Matrix (Fin 2) (Fin 2) ℚ_[p]) * (lowerUnip p z : Matrix (Fin 2) (Fin 2) ℚ_[p])
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, add_comm]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem lowerUnip_inv (y : ℚ_[p]) : (lowerUnip p y)⁻¹ = lowerUnip p (-y) :=
   Units.ext rfl
@@ -1169,7 +1175,7 @@ theorem weyl_mul_weyl : weyl p * weyl p = 1 := by
   show (weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) * (weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) = 1
   rw [coe_weyl]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem weyl_mul_borelElem_one_one_mul_weyl (x : ℚ_[p]) :
     weyl p * borelElem p 1 1 x * weyl p = lowerUnip p x := by
@@ -1178,7 +1184,7 @@ theorem weyl_mul_borelElem_one_one_mul_weyl (x : ℚ_[p]) :
       * (weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) = (lowerUnip p x : Matrix (Fin 2) (Fin 2) ℚ_[p])
   rw [coe_weyl, coe_borelElem, coe_lowerUnip]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem weyl_mul_borelElem_zero_mul_weyl (a₁ a₂ : ℚ_[p]ˣ) :
     weyl p * borelElem p a₁ a₂ 0 * weyl p = borelElem p a₂ a₁ 0 := by
@@ -1187,7 +1193,7 @@ theorem weyl_mul_borelElem_zero_mul_weyl (a₁ a₂ : ℚ_[p]ˣ) :
       * (weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) = (borelElem p a₂ a₁ 0 : Matrix (Fin 2) (Fin 2) ℚ_[p])
   rw [coe_weyl, coe_borelElem, coe_borelElem]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem lowerUnip_mul_borelElem_zero (y : ℚ_[p]) (a₁ a₂ : ℚ_[p]ˣ) :
     lowerUnip p y * borelElem p a₁ a₂ 0
@@ -1199,7 +1205,7 @@ theorem lowerUnip_mul_borelElem_zero (y : ℚ_[p]) (a₁ a₂ : ℚ_[p]ˣ) :
   have h2 : (a₂ : ℚ_[p]) ≠ 0 := a₂.ne_zero
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val]
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
   all_goals (try field_simp)
 
 theorem entry_det_ne_zero (g : GL (Fin 2) ℚ_[p]) :
@@ -1333,13 +1339,12 @@ theorem coe_borelElem_mul_lowerUnip (a₁ a₂ : ℚ_[p]ˣ) (x y : ℚ_[p]) :
       = !![(a₁ : ℚ_[p]) + x * y, x; (a₂ : ℚ_[p]) * y, (a₂ : ℚ_[p])] := by
   rw [Units.val_mul, coe_borelElem, coe_lowerUnip]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem inBall_borelElem_mul_lowerUnip_iff (k : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x y : ℚ_[p]) :
     InBall p k (borelElem p a₁ a₂ x * lowerUnip p y) ↔ ‖y‖ ≤ (p : ℝ) ^ (-k) := by
   have h2 : (a₂ : ℚ_[p]) ≠ 0 := a₂.ne_zero
-  simp only [InBall, coe_borelElem_mul_lowerUnip, Matrix.of_apply, Matrix.cons_val',
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
+  simp only [InBall, coe_borelElem_mul_lowerUnip, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
   rw [mul_div_cancel_left₀ y h2]
   exact ⟨fun h => h.2, fun h => ⟨h2, h⟩⟩
 
@@ -1355,8 +1360,7 @@ theorem bumpFn_borelElem_mul_lowerUnip (k : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x y : 
     have h2 : (a₂ : ℚ_[p]) ≠ 0 := a₂.ne_zero
     congr 1
     · apply Units.ext
-      simp only [Units.val_mk0, coe_borelElem_mul_lowerUnip, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
+      simp only [Units.val_mk0, coe_borelElem_mul_lowerUnip, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
       field_simp
       ring
     · apply Units.ext
@@ -1412,7 +1416,7 @@ theorem coe_lowerUnip_mul (r : ℚ_[p]) (κ : GL (Fin 2) ℚ_[p]) :
            r * (κ : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1 + (κ : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 1] := by
   rw [Units.val_mul, coe_lowerUnip]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem one_lt_p_real : (1 : ℝ) < p := Nat.one_lt_cast.mpr (Nat.Prime.one_lt (Fact.out (p := p.Prime)))
 
@@ -1615,7 +1619,7 @@ theorem exists_right_unipotent_level (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) (f : P
     · rw [hval]
       (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply]); exact hz'
     · rw [hinv]
-      (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply, norm_neg]); exact hz'
+      (fin_cases i <;> fin_cases j <;> simp [Matrix.sub_apply]); exact hz'
   have hstab' := hm hmem
   rw [SetLike.mem_coe, MulAction.mem_stabilizer_iff] at hstab'
   calc PSCarrier.toFn p μ₁ μ₂ f (x * borelElem p 1 1 z)
@@ -2329,7 +2333,7 @@ theorem avgOp_eq_smul_psiM_add_smul_phiM (h₁ : IsUnramified p μ₁) (h₂ : I
       · ring
       · have := zpow_succ_le_norm_of_lt p hy0 hball
         calc (p : ℝ) ^ (-(j - 1)) = (p : ℝ) ^ (-j + 1) := by ring_nf
-          _ ≤ ‖y₀‖ := by simpa using this
+          _ ≤ ‖y₀‖ := this
   have hcoreWeyl :
       PSCarrier.toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ j f) (weyl p)
         = I * bumpFn p μ₁ μ₂ j (weyl p) + fW * phiFn p μ₁ μ₂ (j - 1) (weyl p) := by
@@ -3124,8 +3128,7 @@ theorem partition_of_toFn_weyl_eq_zero (h₁ : IsUnramified p μ₁) (h₂ : IsU
         = ∑ q : ↥(lowerUnipSubgroup p (-M)) ⧸
             (lowerUnipSubgroup p M).subgroupOf (lowerUnipSubgroup p (-M)),
             toFn p μ₁ μ₂ (toFn p μ₁ μ₂ f (lowerUnip p (repCoord p q)) •
-            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ h₁ h₂ M)) (lowerUnip p y) := by
-      exact map_sum (evalLin p μ₁ μ₂ (lowerUnip p y)) _ Finset.univ
+            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ h₁ h₂ M)) (lowerUnip p y) := map_sum (evalLin p μ₁ μ₂ (lowerUnip p y)) _ Finset.univ
     rw [hsum]
     by_cases hy : ‖y‖ ≤ (p : ℝ) ^ M
     ·
@@ -4162,8 +4165,7 @@ theorem partition_of_toFn_weyl_eq_zero (hΨ : ∀ k : ℤ, bumpFn p μ₁ μ₂ 
         = ∑ q : ↥(lowerUnipSubgroup p (-M)) ⧸
             (lowerUnipSubgroup p M).subgroupOf (lowerUnipSubgroup p (-M)),
             toFn p μ₁ μ₂ (toFn p μ₁ μ₂ f (lowerUnip p (repCoord p q)) •
-            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ hΨ M)) (lowerUnip p y) := by
-      exact map_sum (evalLin p μ₁ μ₂ (lowerUnip p y)) _ Finset.univ
+            (lowerUnip p (-(repCoord p q)) • bumpV p μ₁ μ₂ hΨ M)) (lowerUnip p y) := map_sum (evalLin p μ₁ μ₂ (lowerUnip p y)) _ Finset.univ
     rw [hsum]
     by_cases hy : ‖y‖ ≤ (p : ℝ) ^ M
     ·
@@ -5323,7 +5325,7 @@ theorem hasCharConductor_inv {χ : ℚ_[p]ˣ →* ℂˣ} {cχ : ℕ}
   refine ⟨fun u hu => ?_, fun m hm => ?_⟩
   · simp only [MonoidHom.inv_apply, hcχ.1 u hu, inv_one]
   · obtain ⟨u, hu, hne⟩ := hcχ.2 m hm
-    exact ⟨u, hu, fun h => hne (by simpa using congrArg (·⁻¹) h)⟩
+    exact ⟨u, hu, fun h => hne (congrArg (·⁻¹) h)⟩
 
 variable {χ : ℚ_[p]ˣ →* ℂˣ} {cχ : ℕ} (hcχ : HasCharConductor p χ cχ)
 
@@ -5361,7 +5363,7 @@ theorem smul_twistEquiv (g : GL (Fin 2) ℚ_[p]) (f : PSCarrier p μ₁ μ₂) :
       = (detChar p χ g : ℂ) • (twistEquiv p μ₁ μ₂ hcχ (g • f)) := by
   refine ext p (χ * μ₁) (χ * μ₂) fun y => ?_
   rw [toFn_smul, toFn_csmul, toFn_twistEquiv, toFn_twistEquiv, toFn_smul]
-  simp only [detChar_apply, map_mul, Units.val_mul]
+  simp only [map_mul, Units.val_mul]
   ring
 
 end PSCarrier

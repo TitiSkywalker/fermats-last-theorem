@@ -1,7 +1,11 @@
-import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_RSGlobalIntegral
+public import Theorems.Thm_AutomorphicForm_ideleNorm_det_globalPoints
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_rsGlobalIntegral_eq_rsGlobalIntegral_one_sub_transposeInvN_dualForm
 
 set_option autoImplicit false
@@ -112,7 +116,7 @@ theorem iotaGL_map {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (g : 
   refine Units.ext ?_
   change embedMat2 (f.mapMatrix (g : Matrix (Fin 2) (Fin 2) A)) = f.mapMatrix (embedMat2 (g : Matrix (Fin 2) (Fin 2) A))
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, RingHom.mapMatrix_apply]
+  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 theorem iota_globalPoints (γ : GL (Fin 2) ℚ) :
     iota (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ) = globalPointsGL 3 (𝓞 ℚ) ℚ (iotaGL γ) :=

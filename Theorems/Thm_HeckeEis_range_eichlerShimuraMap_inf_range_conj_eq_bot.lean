@@ -1,9 +1,15 @@
-import Mathlib
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_HeckeEis_EichlerIntegral
-import P2M.Util
-import P2M.Sol.S_HeckeEis_range_eichlerShimuraMap_inf_range_conj_eq_bot
+module
+public import Mathlib
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import P2M.Util
+public import P2M.Sol.S_HeckeEis_range_eichlerShimuraMap_inf_range_conj_eq_bot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions
 
 set_option autoImplicit false

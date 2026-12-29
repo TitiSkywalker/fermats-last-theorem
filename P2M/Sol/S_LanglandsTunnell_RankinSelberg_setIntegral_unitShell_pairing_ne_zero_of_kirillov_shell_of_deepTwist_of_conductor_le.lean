@@ -1,43 +1,31 @@
-import Theorems.Thm_AutomorphicForm_WhittakerModel_setIntegral_unitShell_diagOne_weyl_eq_stdRootNumberAt_mul_setIntegral_shell_of_admissible_of_le_of_norm_eq_one
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_mem_localLevelOne_pow_mul_eq_of_forall_mem_localLevelOne_mul_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_stdRootNumberAt_ne_zero_of_hasConductorExponentAt
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_psiLocal_selfDualHaarAt_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
-import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_comp_mul_left
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_eq_one_of_mem_integers
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import Theorems.Thm_LanglandsTunnell_TateLocal_addCharLevel_psiLocal_rat
-import Theorems.Thm_LanglandsTunnell_TateLocal_forall_eq_one_and_exists_ne_one_of_addCharLevel
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Definitions.Def_NumberField_AdelicLevel
+module
+public import Theorems.Thm_AutomorphicForm_WhittakerModel_setIntegral_unitShell_diagOne_weyl_eq_stdRootNumberAt_mul_setIntegral_shell_of_admissible_of_le_of_norm_eq_one
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_mem_localLevelOne_pow_mul_eq_of_forall_mem_localLevelOne_mul_eq
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_tateFourier_psiLocal_selfDualHaarAt_rat
+public import Theorems.Thm_LanglandsTunnell_TateLocal_isSchwartzBruhat_tateFourier
+public import Theorems.Thm_LanglandsTunnell_TateLocal_tateFourier_comp_mul_left
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+public import Theorems.Thm_MeasureTheory_Measure_isInvInvariant_of_isMulRightInvariant
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
-import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_LanglandsTunnell_LambdaSquared
-import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
-import Definitions.Def_M4aHerbrand_SIdeleClassGroup
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_LanglandsTunnell_CubicInduction_Structure
-import Definitions.Def_LanglandsTunnell_CubicInduction_GlobalZeta31
-import Definitions.Def_AdelicDock_LocalEmbedding
-import Definitions.Def_NumberField_StandardGlobalAddCharRat
-import Definitions.Def_LanglandsTunnell_RankinSelbergEuler
+public import Definitions.Def_LanglandsTunnell_CubicInduction_CellBumps
+public import Definitions.Def_LanglandsTunnell_CubicInduction_MirabolicMajorant
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_LanglandsTunnell_LambdaSquared
+public import Definitions.Def_LanglandsTunnell_CubicInduction_ArchZeta31
+public import Definitions.Def_M4aHerbrand_SIdeleClassGroup
+public import Definitions.Def_RatIdele_Normalizer
 
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_CubicInduction_Congruence
-import P2M.Util
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_setIntegral_unitShell_pairing_ne_zero_of_kirillov_shell_of_deepTwist_of_conductor_le
 
 set_option autoImplicit false
@@ -60,7 +48,7 @@ theorem level_zero :
   have hk : ∃ k : ℤ, ∀ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp k → psiLocal ℚ p x = 1 := by
     refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
     rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
+    exact hx
   have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p (psiLocal ℚ p) hk
     (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
@@ -189,7 +177,7 @@ theorem isOpen_valued_sub_le (x a₀ : p.adicCompletion ℚ) (ha₀ : a₀ ≠ 0
     IsOpen {y : p.adicCompletion ℚ | Valued.v (y - x) ≤ Valued.v a₀} := by
   have h : {y : p.adicCompletion ℚ | Valued.v (y - x) ≤ Valued.v a₀} =
       (fun y => y - x) ⁻¹' {z : p.adicCompletion ℚ | Valued.v.restrict z ≤ Valued.v.restrict a₀} := by
-    ext y; simp [Valuation.restrict_le_iff]
+    ext y; simp
   rw [h]
   refine IsOpen.preimage (continuous_sub_right x) (Valued.isOpen_closedBall _ ?_)
   have hpos : 0 < Valued.v.restrict a₀ :=
@@ -308,7 +296,7 @@ theorem shell_eq_preimage_mul (n : ℤ) :
 theorem shellK_zero_eq_sphere :
     {x : p.adicCompletion ℚ | Valued.v x = WithZero.exp (-((0 : ℤ)))} = Metric.sphere (0 : p.adicCompletion ℚ) 1 := by
   ext x
-  simp only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right, neg_zero, WithZero.exp_zero]
+  simp only [Set.mem_setOf_eq, Metric.mem_sphere, dist_zero_right, WithZero.exp_zero]
   constructor
   · intro h
     exact le_antisymm (Valued.toNormedField.norm_le_one_iff.mpr h.le) (Valued.toNormedField.one_le_norm_iff.mpr h.ge)
@@ -494,7 +482,7 @@ theorem scalar2_coe (u : (p.adicCompletion ℚ)ˣ) :
       !![(u : p.adicCompletion ℚ), 0; 0, (u : p.adicCompletion ℚ)] := by
   show Matrix.scalar (Fin 2) (u : p.adicCompletion ℚ) = _
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar]
+  fin_cases i <;> fin_cases j <;> simp
 
 theorem cell_identity (w₀p : GL (Fin 2) (p.adicCompletion ℚ))
     (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; 1, 0])
@@ -507,7 +495,7 @@ theorem cell_identity (w₀p : GL (Fin 2) (p.adicCompletion ℚ))
     Units.val_inv_eq_inv_val, Units.val_neg, Units.val_one]
   have ht : (t : p.adicCompletion ℚ) ≠ 0 := t.ne_zero
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply] <;> field_simp
 
 theorem det_diagUnitGL2 (t : (p.adicCompletion ℚ)ˣ) : Matrix.GeneralLinearGroup.det (diagUnitGL2 t) = t := by
   apply Units.ext
@@ -581,7 +569,7 @@ theorem unipotent_inv' (x : p.adicCompletion ℚ) : (unipotent x : GL (Fin 2) (p
   apply Units.ext
   rw [Units.val_mul, unipotent_coe', unipotent_coe', Units.val_one]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem continuous_unipotent : Continuous (fun x : p.adicCompletion ℚ => (unipotent x : GL (Fin 2) (p.adicCompletion ℚ))) := by
   rw [Units.continuous_iff]
@@ -591,7 +579,7 @@ theorem continuous_unipotent : Continuous (fun x : p.adicCompletion ℚ => (unip
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> first | exact continuous_const | exact continuous_id
   · show Continuous fun x : p.adicCompletion ℚ => (((unipotent x : GL (Fin 2) (p.adicCompletion ℚ))⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
-    simp only [unipotent_inv', unipotent_coe']
+    simp only [unipotent_inv']
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> first | exact continuous_const | exact continuous_neg
 
@@ -630,7 +618,7 @@ theorem isOpen_ball' (m : ℤ) : IsOpen {x : p.adicCompletion ℚ | Valued.v x �
       (fun x => ϖ ^ m * x) ⁻¹' (p.adicCompletionIntegers ℚ : Set (p.adicCompletion ℚ)) := by
     ext x
     simp only [Set.mem_setOf_eq, Set.mem_preimage, SetLike.mem_coe,
-      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, hzpow, WithZero.exp_neg]
+      HeightOneSpectrum.mem_adicCompletionIntegers, Valuation.map_mul, hzpow]
     constructor
     · intro h
       calc (WithZero.exp m)⁻¹ * Valued.v x ≤ (WithZero.exp m)⁻¹ * WithZero.exp m :=
@@ -745,7 +733,7 @@ theorem isOpenEmbedding_units_val (p : HeightOneSpectrum (𝓞 ℚ)) :
   refine ⟨Units.isEmbedding_val₀, ?_⟩
   have : Set.range (Units.val : (p.adicCompletion ℚ)ˣ → p.adicCompletion ℚ) = {x | x ≠ 0} := by
     ext x
-    simp only [Set.mem_range, Set.mem_setOf_eq]
+    simp only [Set.mem_setOf_eq]
     constructor
     · rintro ⟨u, rfl⟩; exact u.ne_zero
     · intro hx; exact ⟨Units.mk0 x hx, rfl⟩
@@ -1008,7 +996,7 @@ theorem integrand_eq (χ ξ ω θ₀ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (w' 
   have e1 : (-t⁻¹ : (p.adicCompletion ℚ)ˣ) = -1 * t⁻¹ := by rw [neg_one_mul]
   rw [e1]
   simp only [map_mul, map_inv, MonoidHom.mul_apply, MonoidHom.pow_apply, MonoidHom.inv_apply, Units.val_mul,
-    Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, mul_inv, inv_inv]
+    Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_inv]
   field_simp
 
 theorem shell_integrand_eq (χ ξ ω : (p.adicCompletion ℚ)ˣ →* ℂˣ) (w' : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (kp : ℕ) (c₀ : ℂ)
@@ -1035,7 +1023,7 @@ theorem shell_integrand_eq (χ ξ ω : (p.adicCompletion ℚ)ˣ →* ℂˣ) (w' 
   show w' (NumberField.AdelicLevel.diagOne y * (diagUnitGL2 (-1) * unipotent x)) * _ = _
   rw [diagOne_eq_diagUnitGL2, diagUnitGL2_mul_negOne_mul_unipotent, law_of_twisted_law χ ξ w' hlaw, hw]
   have e1 : (-y : (p.adicCompletion ℚ)ˣ) = -1 * y := by rw [neg_one_mul]
-  simp only [e1, map_mul, MonoidHom.mul_apply, MonoidHom.inv_apply, Units.val_mul, Units.val_inv_eq_inv_val, mul_inv, inv_inv]
+  simp only [e1, map_mul, MonoidHom.mul_apply, MonoidHom.inv_apply, Units.val_mul, Units.val_inv_eq_inv_val, mul_inv]
   field_simp
 
 end PSPairing
@@ -1080,7 +1068,7 @@ theorem hasConductorExponentAt_mul_of_trivial (χ₁ ν₁ : (p.adicCompletion �
   constructor
   · intro u hu
     have huB := LanglandsTunnell.TateLocal.higherUnitsAt_antitone ℚ p hb.le hu
-    simp [MonoidHom.mul_apply, h₁.1 u hu, hν u huB]
+    simp [h₁.1 u hu, hν u huB]
   · intro m hm
     obtain ⟨u, hu, hne⟩ := h₁.2 (max m b) (max_lt hm hb)
     have huB := LanglandsTunnell.TateLocal.higherUnitsAt_antitone ℚ p (le_max_right m b) hu
@@ -1280,7 +1268,7 @@ theorem solution
     have hpt : ∀ t : (p.adicCompletion ℚ)ˣ, ((ω t : ℂˣ) : ℂ) * Wsh (w₀p * diagUnitGL2 t * unipotent x) =
         (((χ * ξ⁻¹) (-1) : ℂˣ) : ℂ) * ((fun u : (p.adicCompletion ℚ)ˣ => wx x (diagUnitGL2 u * wJ p) *
           ((((ω * (χ * ξ⁻¹)) u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹) t⁻¹) := by
-      intro t; simp only [hWsh, hwx]; exact integrand_eq χ ξ ω θ₀ w' hcen w₀p hw₀p t x
+      intro t; simp only [hwx]; exact integrand_eq χ ξ ω θ₀ w' hcen w₀p hw₀p t x
     simp_rw [hpt]
     have hinvU := setIntegral_unitShell_comp_inv (p := p) (fun u : (p.adicCompletion ℚ)ˣ => wx x (diagUnitGL2 u * wJ p) *
           ((((ω * (χ * ξ⁻¹)) u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹)
@@ -1296,7 +1284,7 @@ theorem solution
       intro y hy
       have := shell_integrand_eq χ ξ ω w' kp c₀ hlaw hK x y hy
       rw [diagOne_eq_diagUnitGL2] at this
-      simpa only [hwx] using this
+      simpa only using this
     rw [setIntegral_congr_fun hSmeas hshell, integral_const_mul]
     set I := ∫ y in {t : (p.adicCompletion ℚ)ˣ | Valued.v (t : p.adicCompletion ℚ) = WithZero.exp (((2 * kp : ℕ)) : ℤ)},
             ((psiLocal ℚ p (-((y : p.adicCompletion ℚ) * x)) : ℂ) * ((ω y : ℂˣ) : ℂ))
@@ -1321,7 +1309,7 @@ theorem solution
       C * ∫ y in {t : (p.adicCompletion ℚ)ˣ | Valued.v (t : p.adicCompletion ℚ) = WithZero.exp (((2 * kp : ℕ)) : ℤ)}, F₂ y x
         ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
     intro x
-    simp only [hF₁, hF₂]
+    simp only [hF₁]
     rw [integral_mul_const, hinner x, hC, mul_assoc (_ * _ * c₀), ← integral_mul_const]
     congr 1
     exact integral_congr_ae (Filter.Eventually.of_forall fun y => by ring)

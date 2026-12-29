@@ -1,13 +1,19 @@
-import Mathlib
-import Definitions.Def_MvFormalGroup_NegV2
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
-import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import Definitions.Def_CerednikDrinfeld_CartierModuleModel
-import Definitions.Def_CerednikDrinfeld_CartierQuadruple
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_MvFormalGroup_NegV2
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_FormalUpperHalfPlaneDatum
+public import Definitions.Def_CerednikDrinfeld_DrinfeldQuadruple
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import Definitions.Def_CerednikDrinfeld_CartierModuleModel
+public import Definitions.Def_CerednikDrinfeld_CartierQuadruple
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_FormalOmega_hasDetIndex_of_forall_mem_iff_exists_mulVec_eq_pow_smul
 
 set_option autoImplicit false
@@ -25,7 +31,7 @@ variable {p : ℕ} [Fact p.Prime]
 noncomputable def up (w : Fin 2 → ℤ_[p]) : Fin 2 → ℚ_[p] := fun i => ((w i : ℤ_[p]) : ℚ_[p])
 
 theorem up_eq_comp (w : Fin 2 → ℤ_[p]) : up w = (algebraMap ℤ_[p] ℚ_[p]) ∘ w := by
-  funext i; simp [up, PadicInt.algebraMap_apply]
+  funext i; simp [up]
 
 theorem up_smul (a : ℤ_[p]) (w : Fin 2 → ℤ_[p]) : up (a • w) = (a : ℚ_[p]) • up w := by
   funext i; simp [up]
@@ -39,7 +45,7 @@ theorem mem_stdLattice_iff (v : Fin 2 → ℚ_[p]) :
     refine ⟨w, ?_⟩
     funext i; simp [up, ← hw i, PadicInt.algebraMap_apply]
   · rintro ⟨w, rfl⟩ i
-    exact ⟨w i, by simp [up, PadicInt.algebraMap_apply]⟩
+    exact ⟨w i, by simp [up]⟩
 
 theorem up_mem_stdLattice (w : Fin 2 → ℤ_[p]) : up w ∈ stdLattice ℤ_[p] ℚ_[p] :=
   (mem_stdLattice_iff _).2 ⟨w, rfl⟩
@@ -60,7 +66,7 @@ theorem upM_det (γ : Matrix (Fin 2) (Fin 2) ℤ_[p]) : (upM γ).det = (γ.det :
 
 theorem upM_adjugate (γ : Matrix (Fin 2) (Fin 2) ℤ_[p]) : (upM γ).adjugate = upM γ.adjugate := by
   have := RingHom.map_adjugate (algebraMap ℤ_[p] ℚ_[p]) γ
-  simpa [upM, RingHom.mapMatrix_apply] using this.symm
+  simpa [upM] using this.symm
 
 theorem p_ne_zero : (p : ℚ_[p]) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
 

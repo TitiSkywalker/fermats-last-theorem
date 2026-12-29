@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_FaithfullyFlat_exists_algebraMap_eq_of_tmul_one_eq_one_tmul
 
 set_option autoImplicit false
@@ -21,7 +27,7 @@ noncomputable def amitsurDelta (A : Type u) (B : Type v) [CommRing A] [CommRing 
 
 theorem amitsurDelta_comp_linearMap : amitsurDelta A B ∘ₗ Algebra.linearMap A B = 0 := by
   ext
-  simp [Algebra.algebraMap_eq_smul_one]
+  simp
 
 noncomputable def amitsurContraction (A : Type u) (B : Type v) [CommRing A] [CommRing B]
     [Algebra A B] : B ⊗[A] (B ⊗[A] B) →ₗ[A] B ⊗[A] B :=
@@ -34,7 +40,7 @@ theorem amitsurContraction_lTensor_amitsurDelta (x : B ⊗[A] B) :
   | zero => simp
   | tmul b c =>
       simp [amitsurContraction, LinearMap.lTensor_tmul, TensorProduct.tmul_sub,
-        TensorProduct.assoc_symm_tmul, LinearMap.rTensor_tmul, LinearMap.mul'_apply]
+        LinearMap.rTensor_tmul, LinearMap.mul'_apply]
   | add x y hx hy =>
       simp only [map_add, hx, hy, TensorProduct.add_tmul]
       abel

@@ -1,23 +1,25 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_TateCohomology
-import Definitions.Def_GroupCohomology_TateSeam
-import Definitions.Def_GroupCohomology_TateShiftMaps
-import Definitions.Def_GroupCohomology_CochainCup
-import Definitions.Def_GroupCohomology_IsGradedCupProduct
-import Definitions.Def_GroupCohomology_IsTateCupProduct
-import Theorems.Thm_Rep_shortExact_map_tensorRight_of_splitting
-import Theorems.Thm_Rep_shortExact_map_tensorLeft_of_splitting
-import Theorems.Thm_Rep_dimShiftDown_shortExact
-import Theorems.Thm_Rep_dimShiftUp_shortExact
-import Theorems.Thm_Rep_bijective_tateDelta_dimShiftDown
-import Theorems.Thm_Rep_bijective_tateDelta_dimShiftUp
-import Theorems.Thm_Rep_bijective_tateDelta_of_isZero
-import Theorems.Thm_Rep_isZero_tateCohomology_ihom_indBot
-import Theorems.Thm_Rep_indBotPi_indBotSigma
-import Theorems.Thm_Rep_indBotr_indBotIota
-import Theorems.Thm_Rep_tateMap_tateDelta_add_tateMap_tateDelta_eq_zero
-import Theorems.Thm_Rep_IsTateCupProduct_injective_cupEv_negOne_characterDual
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_TateCohomology
+public import Definitions.Def_GroupCohomology_TateSeam
+public import Definitions.Def_GroupCohomology_TateShiftMaps
+public import Definitions.Def_GroupCohomology_CochainCup
+public import Definitions.Def_GroupCohomology_IsGradedCupProduct
+public import Definitions.Def_GroupCohomology_IsTateCupProduct
+public import Theorems.Thm_Rep_shortExact_map_tensorRight_of_splitting
+public import Theorems.Thm_Rep_shortExact_map_tensorLeft_of_splitting
+public import Theorems.Thm_Rep_dimShiftDown_shortExact
+public import Theorems.Thm_Rep_dimShiftUp_shortExact
+public import Theorems.Thm_Rep_bijective_tateDelta_dimShiftDown
+public import Theorems.Thm_Rep_bijective_tateDelta_dimShiftUp
+public import Theorems.Thm_Rep_isZero_tateCohomology_ihom_indBot
+public import Theorems.Thm_Rep_tateMap_tateDelta_add_tateMap_tateDelta_eq_zero
+public import Theorems.Thm_Rep_IsTateCupProduct_injective_cupEv_negOne_characterDual
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Rep_IsTateCupProduct_injective_cupEv_characterDual
 
 set_option autoImplicit false
@@ -263,7 +265,7 @@ theorem base (hcup : Rep.IsTateCupProduct cup) : KerP cup (-1) := by
           ((ihom M).obj (Rep.trivial ℤ G (AddCircle (1 : ℚ)))).tateCohomology 0 →ₗ[ℤ]
             (Rep.trivial ℤ G (AddCircle (1 : ℚ))).tateCohomology (-1))) 0 := by
     refine LinearMap.ext fun a => ?_
-    simp only [LinearMap.comp_apply, map_zero, LinearMap.zero_apply]
+    simp only [map_zero, LinearMap.zero_apply]
     exact hx a
   exact Rep.IsTateCupProduct.injective_cupEv_negOne_characterDual hcup M h0
 
@@ -315,7 +317,7 @@ theorem solution {G : Type} [Group G] [Fintype G]
   rw [← sub_eq_zero]
   refine all hcup p M q h (x₁ - x₂) fun a => ?_
   have h1 := LinearMap.congr_fun hx12 a
-  simp only [LinearMap.coe_comp, Function.comp_apply] at h1
+  simp only [Function.comp_apply] at h1
   change (Rep.tateMap _ (-1)).hom (cup M _ p q (-1) h (x₁ - x₂) a) = 0
   rw [map_sub, LinearMap.sub_apply, map_sub]
   exact sub_eq_zero.2 h1

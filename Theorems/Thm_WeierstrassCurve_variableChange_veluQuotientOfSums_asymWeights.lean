@@ -1,7 +1,13 @@
-import Definitions.Def_WeierstrassCurve_VeluVariableChange
-import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
+module
+public import Definitions.Def_WeierstrassCurve_VeluVariableChange
+public import Definitions.Def_WeierstrassCurve_VeluQuotientOfSums
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_variableChange_veluQuotientOfSums_asymWeights
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.variableChange_veluQuotientOfSums_asymWeights {K : Type*} [Field K] (C : VariableChange K) (W : WeierstrassCurve K) (S : Finset (K × K))
     (hneg : ∀ P ∈ S, (P.1, W.toAffine.negY P.1 P.2) ∈ S) :

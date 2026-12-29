@@ -1,10 +1,16 @@
-import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
-import Mathlib.RingTheory.Spectrum.Prime.Noetherian
-import Mathlib.RingTheory.IsTensorProduct
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Pi
-import Mathlib.RingTheory.Artinian.Module
-import P2M.Util
+module
+public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
+public import Mathlib.RingTheory.IsTensorProduct
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import Mathlib.RingTheory.Artinian.Module
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_rankAtStalk_eq_of_forall_localizedModule_equiv
 
 set_option autoImplicit false
@@ -26,7 +32,7 @@ theorem isLocalizedModule_id_of_forall_isUnit (hT : ∀ s : S, IsUnit (algebraMa
     rw [Module.End.isUnit_iff]
     have : ⇑(algebraMap A (Module.End A (T ⊗[A] X)) s) = fun y => algebraMap A T s • y := by
       funext y
-      simp [Module.algebraMap_end_apply]
+      simp
     rw [this]
     exact (hT s).smul_bijective
   surj y := ⟨(y, 1), one_smul _ _⟩

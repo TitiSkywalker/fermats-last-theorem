@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_RegularProlongation
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_RegularProlongation
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_RegularProlongation_finiteDimensional_and_finrank_adjoin_residue_le
 
 set_option autoImplicit false
@@ -213,7 +219,7 @@ theorem linearIndependent_residue_frame :
   have hfun : (fun p : ℕ × Fin n => R.residue (frame R x y p)) =
       fun p : ℕ × Fin n => xb ^ p.1 * R.residue (y p.2) := by
     funext p
-    simp [frame, map_mul, map_pow, xb]
+    simp [frame, map_pow, xb]
   rw [hfun]
   convert h using 1
   rfl

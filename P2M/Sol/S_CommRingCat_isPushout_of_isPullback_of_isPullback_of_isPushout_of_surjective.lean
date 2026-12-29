@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CommRingCat_isPushout_of_isPullback_of_isPullback_of_isPushout_of_surjective
 
 set_option autoImplicit false
@@ -18,10 +24,10 @@ theorem pb_exists {P X Y Z : CommRingCat.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f
   let v : RingHom.eqLocus (f.hom.comp (RingHom.fst X Y)) (g.hom.comp (RingHom.snd X Y)) := ⟨(x, y), hxy⟩
   refine ⟨e.inv v, ?_, ?_⟩
   · have := congrArg (fun k : _ ⟶ X => k v) h1
-    simp [CommRingCat.pullbackCone] at this
+    simp at this
     exact this
   · have := congrArg (fun k : _ ⟶ Y => k v) h2
-    simp [CommRingCat.pullbackCone] at this
+    simp at this
     exact this
 
 theorem pb_ext {P X Y Z : CommRingCat.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
@@ -35,7 +41,7 @@ theorem pb_ext {P X Y Z : CommRingCat.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : 
   have k1q := congrArg (fun k : P ⟶ X => k q) k1
   have k2p := congrArg (fun k : P ⟶ Y => k p) k2
   have k2q := congrArg (fun k : P ⟶ Y => k q) k2
-  simp only [CommRingCat.pullbackCone, PullbackCone.mk_π_app_left, PullbackCone.mk_π_app_right, CommRingCat.hom_comp,
+  simp only [PullbackCone.mk_π_app_left, PullbackCone.mk_π_app_right, CommRingCat.hom_comp,
     CommRingCat.hom_ofHom, RingHom.coe_comp, Function.comp_apply] at k1p k1q k2p k2q
   apply Subtype.ext
   apply Prod.ext
@@ -50,7 +56,7 @@ theorem po_surj {C C₀ A A₀ : CommRingCat.{u}} {φ : C ⟶ C₀} {u : C ⟶ A
     · obtain ⟨c, rfl⟩ := hφ c₀
       refine ⟨u c, ?_⟩
       have := congrArg (fun k : C ⟶ A₀ => k c) h.w
-      simpa using this.symm
+      exact this.symm
     · exact ⟨a, rfl⟩
   have hle : Subring.closure (Set.range u₀ ∪ Set.range q) ≤ q.hom.range := Subring.closure_le.mpr hsub
   rw [htop, top_le_iff] at hle
@@ -78,7 +84,7 @@ theorem po_ker {C C₀ A A₀ : CommRingCat.{u}} {φ : C ⟶ C₀} {u : C ⟶ A}
     intro x hx
     rw [RingHom.mem_ker] at hx
     have := congrArg (fun k : A ⟶ CommRingCat.of (A ⧸ I) => k x) hd
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hx, map_zero, CommRingCat.hom_ofHom] at this
+    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, hx, map_zero] at this
     exact Ideal.Quotient.eq_zero_iff_mem.mp this.symm
   · rw [Ideal.map_le_iff_le_comap]
     intro c hc

@@ -1,5 +1,11 @@
-import Definitions.Def_IharaIota
-import Definitions.Def_Gamma0HeckeOperatorHom
+module
+public import Definitions.Def_IharaIota
+public import Definitions.Def_Gamma0HeckeOperatorHom
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 open CongruenceSubgroup
@@ -91,10 +97,10 @@ theorem heckeConj_iotaUpperHom (N q : ℕ) [NeZero q] (γ : Gamma0 (N * q)) :
   rw [hi0]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [heckeConjMat, Ihara.iota1Mat]
-  · simp [heckeConjMat, Ihara.iota1Mat, Int.mul_ediv_cancel _ hq]
-  · simp [heckeConjMat, Ihara.iota1Mat, Int.ediv_mul_cancel (Ihara.q_dvd_entry N q γ)]
-  · simp [heckeConjMat, Ihara.iota1Mat]
+  · simp [Ihara.iota1Mat]
+  · simp [Ihara.iota1Mat, Int.mul_ediv_cancel _ hq]
+  · simp [Ihara.iota1Mat, Int.ediv_mul_cancel (Ihara.q_dvd_entry N q γ)]
+  · simp [Ihara.iota1Mat]
 
 noncomputable def degeneracyTransfer₁ (N q : ℕ) [NeZero q] (A : Type*) [AddCommGroup A] :
     (Additive (Gamma0 (N * q)) →+ A) →+ (Additive (Gamma0 N) →+ A) :=
@@ -337,13 +343,13 @@ theorem coe_alConjHom_bezout (N q : ℕ) [NeZero q] (a b : ℤ)
       * (!![1, -b; -(N : ℤ), (q : ℤ) * a] : Matrix (Fin 2) (Fin 2) ℤ)) 0 1
       = (q : ℤ) * (-(a * b * dM 0 0) - b ^ 2 * c₀ + (q : ℤ) * a ^ 2 * dM 0 1
           + a * b * dM 1 1) := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail]
+    simp [Matrix.mul_apply, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail]
     rw [hc₀]
     ring
   rw [hcu]
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail,
+  · simp [Matrix.mul_apply, Matrix.vecMul, Matrix.vecHead, Matrix.vecTail,
       hc₀]
     ring
   · show ((!![(q : ℤ) * a, b; (N : ℤ), 1] : Matrix (Fin 2) (Fin 2) ℤ) * dM
@@ -438,7 +444,7 @@ theorem alConjHom_bezout_sq (N q : ℕ) [NeZero q] (a b : ℤ)
   rw [hι₁δ, hι₁c, hinvu, hinvc, hucoe]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail]
+    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.vecHead]
   · linear_combination (0 : ℤ) * hab
   · linear_combination (0 : ℤ) * hab
   · linear_combination (0 : ℤ) * hab

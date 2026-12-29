@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_NumberField_SUnitsModule
-import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_NumberField_SUnitsModule
+public import Theorems.Thm_NumberField_SUnits_sUnits_eq_unit
+public import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_SUnits_finrank_groupCohomology_zero_sUnitsRep_add_one
 
 set_option autoImplicit false

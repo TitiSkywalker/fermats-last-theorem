@@ -1,4 +1,10 @@
-import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+module
+public import Definitions.Def_AlgebraicGeometry_IdealSheafModule
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +26,7 @@ abbrev comapSubschemeHom : (I.comap f).subscheme ⟶ I.subscheme :=
 @[reassoc]
 lemma comapSubschemeHom_comp :
     I.comapSubschemeHom f ≫ I.subschemeι = (I.comap f).subschemeι ≫ f := by
-  simp [comapSubschemeHom]
+  simp
 
 lemma kernelι_unitToPushforwardUnit_map_eq_zero :
     (kernel.ι I.subschemeι.unitToPushforwardUnit ≫ f.unitToPushforwardUnit) ≫

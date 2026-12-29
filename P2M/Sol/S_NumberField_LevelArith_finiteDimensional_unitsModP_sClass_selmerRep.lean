@@ -1,14 +1,17 @@
-import Mathlib
-import Definitions.Def_GroupCohomology_ContinuousUnramified
-import Definitions.Def_DualSelmer_ExtConditions
-import Definitions.Def_ExtCitation_KummerBridge
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
-import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
-import Definitions.Def_NumberField_LevelArithmeticModP
-import Definitions.Def_NumberField_SelmerRepModP
-import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
-import Theorems.Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GroupCohomology_ContinuousUnramified
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevel
+public import Definitions.Def_GroupCohomology_ContinuousUnramifiedLevelMap
+public import Definitions.Def_NumberField_LevelArithmeticModP
+public import Definitions.Def_NumberField_SelmerRepModP
+public import Theorems.Thm_M4aHerbrand_finrank_sUnit_eq
+public import Theorems.Thm_IsDedekindDomain_selmerGroup_finite_of_finite_classGroup_of_fg_units
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_LevelArith_finiteDimensional_unitsModP_sClass_selmerRep
 
 set_option autoImplicit false
@@ -54,7 +57,7 @@ theorem fd_unitsModP : FiniteDimensional (ZMod p) (repModP p (SUnits.sUnitsRep E
   let ι : SUnits.sUnitsRep E F (placesOverPrimesFinset E S) →+ Additive ↥((SUnits.placesAbove E F (placesOverPrimesFinset E S)).unit F) :=
     { toFun := fun x => Additive.ofMul ⟨SUnits.val E F _ x, fun w hw => by
         have := (SUnits.mem_sUnits_iff E F _ (SUnits.val E F _ x)).1 (SUnits.val_mem E F _ x) 1 w (by rwa [SUnits.mem_placesAbove] at hw)
-        simpa using this⟩
+        exact this⟩
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
   have hι : Function.Injective ι := fun x y h => by

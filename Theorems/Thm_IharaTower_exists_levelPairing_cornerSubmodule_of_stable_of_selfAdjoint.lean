@@ -1,7 +1,13 @@
-import Definitions.Def_IharaLemma_IdempotentSplitting
-import Definitions.Def_HeckeModule_IharaRungDatum
-import P2M.Util
-import P2M.Sol.S_IharaTower_exists_levelPairing_cornerSubmodule_of_stable_of_selfAdjoint
+module
+public import Definitions.Def_IharaLemma_IdempotentSplitting
+public import Definitions.Def_HeckeModule_IharaRungDatum
+public import P2M.Util
+public import P2M.Sol.S_IharaTower_exists_levelPairing_cornerSubmodule_of_stable_of_selfAdjoint
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-instance] CohCarrier.iotaDeg_range_finiteIndex CohCarrier.Gamma0Upper_finiteIndex CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.conjUpperMat_apply_11 CohCarrier.conjUpperMat_apply_10 CohCarrier.mem_Gamma0Upper CohCarrier.val_gamma0Units CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq ModularCurve.Period.IsEquivariantPrimitive.periodHom_apply ModularCurve.Period.IsEquivariantPrimitive.period_one
 

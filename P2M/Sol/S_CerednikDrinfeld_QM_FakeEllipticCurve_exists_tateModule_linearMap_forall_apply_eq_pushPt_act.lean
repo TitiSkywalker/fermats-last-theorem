@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_QMModuli
-import Definitions.Def_EllipticCurve_TateModule
-import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
-import Theorems.Thm_TateModule_exists_linearMap_forall_apply_eq
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_QMModuli
+public import Definitions.Def_EllipticCurve_TateModule
+public import Definitions.Def_GoodReductionJacobian_RelativeGroupLawAlgPointsV2
+public import Theorems.Thm_TateModule_exists_linearMap_forall_apply_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_tateModule_linearMap_forall_apply_eq_pushPt_act
 
 set_option autoImplicit false

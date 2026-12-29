@@ -1,10 +1,14 @@
-import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
-import Definitions.Def_NumberField_PrincipalLevel
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_NumberField_AdelicHaar
+module
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimirComplex
+public import Definitions.Def_NumberField_PrincipalLevel
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
 
-import Theorems.Thm_AutomorphicForm_fderiv_apply_mul_archComplexLiftAt_eq_of_isArchSmoothAtComplex
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_fderiv_apply_mul_archComplexLiftAt_eq_of_isArchSmoothAtComplex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_hasDerivAt_apply_mul_archComplexGLAt_inv_mul_archFlowMatrixComplex_mul
 
 set_option autoImplicit false
@@ -50,7 +54,7 @@ theorem trace_conj (A B X : Matrix (Fin 2) (Fin 2) ℂ) (hBA : B * A = 1) :
 
 theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2) :
     HasDerivAt (fun t : ℝ => (archFlowMatrixComplex d t : Matrix (Fin 2) (Fin 2) ℂ) i j) (XC d i j) 0 := by
-  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := by simpa using (hasDerivAt_id ((0 : ℝ) : ℂ)).comp_ofReal
+  have h1 : HasDerivAt (fun t : ℝ => (t : ℂ)) 1 0 := (hasDerivAt_id ((0 : ℝ) : ℂ)).comp_ofReal
   have h2 : HasDerivAt (fun t : ℝ => (t : ℂ) * Complex.I) Complex.I 0 := by simpa using h1.mul_const Complex.I
   have h3 : HasDerivAt (fun t : ℝ => Complex.exp (t : ℂ)) 1 0 := by simpa using h1.cexp
   have h4 : HasDerivAt (fun t : ℝ => Complex.exp (-(t : ℂ))) (-1) 0 := by simpa using h1.neg.cexp
@@ -58,7 +62,7 @@ theorem hasDerivAt_archFlowMatrixComplex_apply (d : ArchDirComplex) (i j : Fin 2
   have h6 : HasDerivAt (fun t : ℝ => Complex.exp (-((t : ℂ) * Complex.I))) (-Complex.I) 0 := by simpa using h2.neg.cexp
   cases d <;> fin_cases i <;> fin_cases j <;>
     simp only [archFlowMatrixComplex, splitTorusGL2Complex, unipotentGL2_coe, lowerUnipotentGL2_coe, XC,
-      Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.empty_val', Matrix.cons_val_fin_one] <;>
     first
       | exact hasDerivAt_const _ _

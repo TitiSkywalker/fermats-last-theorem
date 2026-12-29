@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_Mathlib_Algebra_IsDirectLimit
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_Algebra_IsDirectLimit
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_TensorProduct_isDirectLimit_map_of_isDirectLimit
 
 set_option autoImplicit false
@@ -16,7 +22,7 @@ theorem map_id_eq_rTensor {R₀ : Type v} [CommRing R₀] {A A' : Type w} [CommR
     Algebra.TensorProduct.map φ (AlgHom.id R₀ B) x = LinearMap.rTensor B φ.toLinearMap x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul, LinearMap.rTensor_tmul]
+  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
 end TensorDL17
@@ -92,7 +98,7 @@ theorem solution
     | zero => exact ⟨Classical.arbitrary ι, 0, by simp⟩
     | tmul r b =>
       obtain ⟨i, a, ha⟩ := hR.surj r
-      exact ⟨i, a ⊗ₜ b, by simp [Algebra.TensorProduct.map_tmul, ha]⟩
+      exact ⟨i, a ⊗ₜ b, by simp [ha]⟩
     | add x y hx hy =>
       obtain ⟨i, xi, hxi⟩ := hx
       obtain ⟨j, yj, hyj⟩ := hy

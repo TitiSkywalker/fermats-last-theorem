@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ArtinL_EulerFactor
-import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ArtinL_EulerFactor
+public import Theorems.Thm_ValuationSubring_exists_algEquiv_smul_eq_of_liesOverPrime
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ArtinL_eulerFactorAt_eq_eulerFactor
 
 set_option autoImplicit false
@@ -36,12 +41,12 @@ theorem isFrobeniusAt_iff (A : ValuationSubring L) (σ : L ≃ₐ[K] L) (q : ℕ
     refine ⟨(mem_decompositionSubgroup_iff A σ).1 hσ, fun a ha => ?_⟩
     have h1 := h (IsLocalRing.residue A ⟨a, ha⟩)
     rw [← IsLocalRing.ResidueField.residue_smul, ← map_pow, residue_eq_iff] at h1
-    simpa using h1
+    exact h1
   · rintro ⟨hσ, h⟩
     refine ⟨(mem_decompositionSubgroup_iff A σ).2 hσ, fun x => ?_⟩
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     rw [← IsLocalRing.ResidueField.residue_smul, ← map_pow, residue_eq_iff]
-    simpa using h a a.2
+    exact h a a.2
 
 theorem mem_inertiaSubgroupIn_iff (A : ValuationSubring L) (τ : L ≃ₐ[K] L) :
     τ ∈ A.inertiaSubgroupIn K ↔ τ • A = A ∧ ∀ a ∈ A, τ a - a ∈ A.nonunits := by
@@ -50,19 +55,19 @@ theorem mem_inertiaSubgroupIn_iff (A : ValuationSubring L) (τ : L ≃ₐ[K] L) 
     refine ⟨(mem_decompositionSubgroup_iff A _).1 d.2, fun a ha => ?_⟩
     have hker : ∀ x : IsLocalRing.ResidueField A, d • x = x := fun x => by
       have := RingEquiv.congr_fun (MonoidHom.mem_ker.1 hd) x
-      simpa using this
+      exact this
     have h1 := hker (IsLocalRing.residue A ⟨a, ha⟩)
     rw [← IsLocalRing.ResidueField.residue_smul, residue_eq_iff] at h1
-    simpa using h1
+    exact h1
   · rintro ⟨hτ, h⟩
     have hτ' : τ ∈ A.decompositionSubgroup K := (mem_decompositionSubgroup_iff A τ).2 hτ
     refine ⟨⟨τ, hτ'⟩, ?_, rfl⟩
-    simp only [ValuationSubring.inertiaSubgroup, SetLike.mem_coe, MonoidHom.mem_ker]
+    simp only [SetLike.mem_coe, MonoidHom.mem_ker]
     ext x
     obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
     change (⟨τ, hτ'⟩ : A.decompositionSubgroup K) • IsLocalRing.residue A a = IsLocalRing.residue A a
     rw [← IsLocalRing.ResidueField.residue_smul, residue_eq_iff]
-    simpa using h a a.2
+    exact h a a.2
 
 theorem mem_smul_iff (g : L ≃ₐ[K] L) (A : ValuationSubring L) (x : L) :
     x ∈ g • A ↔ g⁻¹ x ∈ A :=
@@ -77,7 +82,7 @@ theorem apply_mem_nonunits (A : ValuationSubring L) {σ : L ≃ₐ[K] L} (hσ : 
     (hx : x ∈ A.nonunits) : σ x ∈ A.nonunits := by
   have : σ x ∈ (σ • A).nonunits := by
     rw [mem_nonunits_smul_iff]
-    simpa [AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply] using hx
+    simpa [AlgEquiv.aut_inv] using hx
   rwa [hσ] at this
 
 theorem sub_mem_nonunits (A : ValuationSubring L) {x y : L} (hx : x ∈ A.nonunits)
@@ -90,7 +95,7 @@ theorem sub_mem_nonunits (A : ValuationSubring L) {x y : L} (hx : x ∈ A.nonuni
     ValuationSubring.coe_mem_nonunits_iff.1 hy
   have := Ideal.sub_mem _ h1 h2
   rw [← ValuationSubring.coe_mem_nonunits_iff] at this
-  simpa using this
+  exact this
 
 theorem isFrobeniusAt_conj {A : ValuationSubring L} {σ : L ≃ₐ[K] L} {q : ℕ}
     (h : A.IsFrobeniusAt σ q) (g : L ≃ₐ[K] L) :
@@ -101,7 +106,7 @@ theorem isFrobeniusAt_conj {A : ValuationSubring L} {σ : L ≃ₐ[K] L} {q : �
   rw [mem_nonunits_smul_iff, map_sub, map_pow]
   have hx' : g⁻¹ x ∈ A := (mem_smul_iff g A x).1 hx
   have := h _ hx'
-  simpa [AlgEquiv.aut_mul, AlgEquiv.aut_inv, AlgEquiv.mul_apply] using this
+  simpa [AlgEquiv.aut_mul, AlgEquiv.aut_inv] using this
 
 theorem conj_mem_inertiaSubgroupIn {A : ValuationSubring L} {τ : L ≃ₐ[K] L}
     (h : τ ∈ A.inertiaSubgroupIn K) (g : L ≃ₐ[K] L) :
@@ -112,7 +117,7 @@ theorem conj_mem_inertiaSubgroupIn {A : ValuationSubring L} {τ : L ≃ₐ[K] L}
   rw [mem_nonunits_smul_iff, map_sub]
   have hx' : g⁻¹ x ∈ A := (mem_smul_iff g A x).1 hx
   have := h _ hx'
-  simpa [AlgEquiv.aut_mul, AlgEquiv.aut_inv, AlgEquiv.mul_apply] using this
+  simpa [AlgEquiv.aut_mul, AlgEquiv.aut_inv] using this
 
 theorem inv_conj_mem_inertiaSubgroupIn {A : ValuationSubring L} {τ : L ≃ₐ[K] L} (g : L ≃ₐ[K] L)
     (h : τ ∈ (g • A).inertiaSubgroupIn K) : g⁻¹ * τ * g ∈ A.inertiaSubgroupIn K := by
@@ -132,7 +137,7 @@ theorem inv_mul_mem_inertiaSubgroupIn {A : ValuationSubring L} {σ₀ σ₁ : L 
     have := sub_mem_nonunits A (h₁.2 a ha) (h₀.2 a ha)
     simpa using this
   have := apply_mem_nonunits A hσ₀' hdiff
-  simpa [map_sub, AlgEquiv.mul_apply, AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply] using this
+  simpa [map_sub, AlgEquiv.mul_apply, AlgEquiv.aut_inv] using this
 
 end Places
 

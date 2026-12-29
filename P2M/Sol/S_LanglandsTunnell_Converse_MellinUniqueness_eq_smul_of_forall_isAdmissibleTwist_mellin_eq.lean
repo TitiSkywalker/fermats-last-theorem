@@ -1,13 +1,16 @@
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Definitions.Def_NumberField_IdeleProductMeasure
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_of_snd_eq_one
-import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_laplace_eq
-import Definitions.Def_RatIdele_Normalizer
-import Definitions.Def_DirichletCharacter_DirichletIdeleChar
-import Definitions.Def_LanglandsTunnell_HonestLDatum
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Definitions.Def_NumberField_IdeleProductMeasure
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_one_of_fst_eq_one_of_finitePartUnits_mem_unitIdeles
+public import Theorems.Thm_LanglandsTunnell_Converse_MellinUniqueness_eq_of_forall_continuous_char_laplace_eq
+public import Definitions.Def_RatIdele_Normalizer
+public import Definitions.Def_DirichletCharacter_DirichletIdeleChar
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq
 attribute [-instance] instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_zero AutomorphicForm.SiegelCoordinates.upperUnit_apply_one_one AutomorphicForm.SiegelCoordinates.upperUnit_apply_zero_one
@@ -285,7 +288,7 @@ private theorem slabHom_injective : Function.Injective slabHom := by
   rintro ⟨u, t⟩ ⟨u', t'⟩ h
   have h' : slab (u, Multiplicative.toAdd t) = slab (u', Multiplicative.toAdd t') := by
     rw [slab_eq_slabHom, slab_eq_slabHom]
-    simpa using h
+    exact h
   have := slab_injective h'
   simp only [Prod.mk.injEq] at this
   rw [this.1, ← ofAdd_toAdd t, ← ofAdd_toAdd t', this.2]
@@ -1333,7 +1336,7 @@ private theorem norm_arch_fst_pow_mult (t : ℝ) (w : InfinitePlace ℚ) :
   have h1 : InfinitePlace.Completion.extensionEmbeddingOfIsReal Rat.isReal_infinitePlace
       (((arch (Multiplicative.ofAdd t) : 𝕀) : 𝔸).1 Rat.infinitePlace) = Real.exp t := archCoord_arch t
   have hmult : (Rat.infinitePlace).mult = 1 := by
-    simp [InfinitePlace.mult, Rat.isReal_infinitePlace]
+    simp [Rat.isReal_infinitePlace]
   rw [hmult, pow_one,
     ← (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal Rat.isReal_infinitePlace).norm_map_of_map_zero
       (map_zero _), h1, Real.norm_eq_abs, abs_of_pos (Real.exp_pos t)]
@@ -1547,7 +1550,7 @@ private theorem eq_smul_of_transport
   have h1 : G₁ x = G₁ (slab p) := by rw [hx, hGp₁]
   have h2 : G₂ x = G₂ (slab p) := by rw [hx, hGp₂]
   have := congrFun key p
-  simp only [Pi.smul_apply, smul_eq_mul, h1, h2]
+  simp only [Pi.smul_apply, h1, h2]
   exact this
 end
 p2m_reactivate "P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq.LanglandsTunnell P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq.LanglandsTunnell.Converse P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq.LanglandsTunnell.Converse.MellinUniqueness P2MW.S_LanglandsTunnell_Converse_MellinUniqueness_eq_smul_of_forall_isAdmissibleTwist_mellin_eq.LanglandsTunnell.Converse.MellinUniqueness.Transport"

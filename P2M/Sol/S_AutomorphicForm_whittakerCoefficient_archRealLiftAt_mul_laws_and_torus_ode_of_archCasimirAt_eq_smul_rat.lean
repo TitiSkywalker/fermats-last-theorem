@@ -1,17 +1,17 @@
-import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
-import Definitions.Def_AutomorphicForm_ArchDerivCasimir
-import Definitions.Def_LanglandsTunnell_JLConverse
-import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
-import Definitions.Def_AutomorphicForm_ArchWeightChar
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt
-import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
-import Mathlib
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TranslateSpanOccurrence
+public import Definitions.Def_AutomorphicForm_ArchDerivCasimir
+public import Definitions.Def_LanglandsTunnell_JLConverse
+public import Definitions.Def_LanglandsTunnell_ArchCasimirCompanion
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_unipotentGL2_mul
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt
+public import Theorems.Thm_NumberField_StandardAddChar_isGlobalAddChar_stdAddChar
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_det_eq_prod_archDetNorm_pow_mult
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 attribute [-ext] NumberField.InfinitePlace.Completion.ext
 namespace P2MW.S_AutomorphicForm_whittakerCoefficient_archRealLiftAt_mul_laws_and_torus_ode_of_archCasimirAt_eq_smul_rat
@@ -67,7 +67,7 @@ theorem unipotent_ratArchLine_eq (t : ℝ) :
         GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) Rat.infinitePlace =
       eR.symm (((unipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j)
     rw [adeleArch_apply]
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
   · rw [glFin_archRealGLAt]
     apply Units.ext
     apply Matrix.ext
@@ -76,7 +76,7 @@ theorem unipotent_ratArchLine_eq (t : ℝ) :
         GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) =
       ((1 : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) _) i j
     rw [adeleFin_apply]
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> rfl
+    fin_cases i <;> fin_cases j <;> simp <;> rfl
 
 theorem archRealGLAt_scalar_mul_comm (t : ℝˣ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     archRealGLAt hw (Matrix.GeneralLinearGroup.scalar (Fin 2) t) * g =
@@ -92,7 +92,7 @@ theorem archRealGLAt_scalar_mul_comm (t : ℝˣ) (g : AdelicGL2 (𝓞 ℚ) ℚ) 
         (eR.symm (t : ℝ)) • (1 : Matrix (Fin 2) (Fin 2) (Rat.infinitePlace).Completion) := by
       ext i j
       rw [glEquivOfRingEquiv_apply_entry]
-      fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply]
+      fin_cases i <;> fin_cases j <;> simp
     rw [hsc, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
   · rw [map_mul, map_mul, glFin_archRealGLAt, one_mul, mul_one]
 
@@ -352,7 +352,7 @@ theorem solution
       apply Units.ext
       ext i j
       show algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) (((unipotentGL2 β : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) i j) = _
-      fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
+      fin_cases i <;> fin_cases j <;> simp
     rw [← this]
     exact hleft _ g
   have hper : ∀ (g : AdelicGL2 (𝓞 ℚ) ℚ) (β : ℚ) (u : AdeleRing (𝓞 ℚ) ℚ),

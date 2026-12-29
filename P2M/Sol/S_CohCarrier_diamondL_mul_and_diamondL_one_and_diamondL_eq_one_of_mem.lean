@@ -1,5 +1,11 @@
-import Definitions.Def_CohCarrier_Inst
-import P2M.Util
+module
+public import Definitions.Def_CohCarrier_Inst
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_diamondL_mul_and_diamondL_one_and_diamondL_eq_one_of_mem
 
 set_option autoImplicit false
@@ -24,7 +30,7 @@ theorem diamondRaw_mul (σ τ : Gamma0 M) (φ : CohCarrier.H1 M H A) :
   simp only [diamondRaw_apply, toMul_ofMul]
   congr 2
   apply Subtype.ext
-  simp only [CohCarrier.conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul, mul_inv_rev]
+  simp only [CohCarrier.conjHom, MonoidHom.coe_mk, OneHom.coe_mk, Subgroup.coe_mul]
   group
 
 theorem diamondRaw_one (φ : CohCarrier.H1 M H A) : CohCarrier.diamondRaw M H A 1 φ = φ := by

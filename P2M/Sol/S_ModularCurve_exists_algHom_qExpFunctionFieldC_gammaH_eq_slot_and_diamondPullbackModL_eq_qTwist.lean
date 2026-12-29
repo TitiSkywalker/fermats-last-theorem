@@ -1,16 +1,20 @@
-import Mathlib
-import Definitions.Def_ModularCurve_XH
-import Definitions.Def_ModularCurve_X0ModL
-import Definitions.Def_ModularCurve_XHDiamondModL
-import Definitions.Def_ModularCurve_PhiGen
-import Definitions.Def_ModularForm_HeckeOperator
-import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_coeff
-import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
-import Theorems.Thm_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
-import Theorems.Thm_ModularCurve_qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit
-import Theorems.Thm_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_coe_eq_div_of_map_eq_smul_qExpansion_slash
-import Theorems.Thm_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_XH
+public import Definitions.Def_ModularCurve_X0ModL
+public import Definitions.Def_ModularCurve_XHDiamondModL
+public import Definitions.Def_ModularCurve_PhiGen
+public import Definitions.Def_ModularForm_HeckeOperator
+public import Theorems.Thm_ModularCurve_exists_isIntegral_level_pow_mul_qExpansion_slash_coeff
+public import Theorems.Thm_ModularCurve_exists_isIntegralQExp_level_pow_smul_slash_of_mem_Gamma0
+public import Theorems.Thm_ModularCurve_qExpansion_cosetTranslate_eq_cosetSubst
+public import Theorems.Thm_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_coe_eq_div_of_map_eq_smul_qExpansion_slash
+public import Theorems.Thm_Complex_exists_ringHom_integralClosure_int_apply_eq_of_isPrimitiveRoot
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_exists_algHom_qExpFunctionFieldC_gammaH_eq_slot_and_diamondPullbackModL_eq_qTwist
 attribute [-instance] CohCarrier.HeckeData.V_isScalarTower CohCarrier.HeckeData.opSubalgebra_isMulCommutative CohCarrier.HeckeData.mTheta_isPrime
 attribute [-simp] CohCarrier.Gen.dia.sizeOf_spec CohCarrier.Gen.U.injEq CohCarrier.Gen.T.sizeOf_spec CohCarrier.Gen.U.sizeOf_spec CohCarrier.Gen.T.injEq CohCarrier.Gen.dia.injEq CohCarrier.HeckeData.mk.sizeOf_spec CohCarrier.HeckeData.opAlgHom_X CohCarrier.HeckeData.toMLₒ_apply CohCarrier.HeckeData.mk.injEq CohCarrier.frickeH1L_apply CohCarrier.frickeMat_apply_10 CohCarrier.frickeEquiv_symm_apply CohCarrier.frickeMat_apply_01 CohCarrier.coe_frickeHom CohCarrier.frickeMat_apply_00 CohCarrier.frickeMat_apply_11 CohCarrier.frickeEquiv_apply CohCarrier.frickeH1_apply WeierstrassCurve.reducePoint_zero WeierstrassCurve.Affine.Point.galoisRep_apply
@@ -99,7 +103,7 @@ theorem natCast_mem_strictPeriods_conj (β : SL(2, ℤ)) :
     ext i j
     rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe,
       ModularGroup.coe_T_zpow]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.upperRightHom_apply]
+    fin_cases i <;> fin_cases j <;> simp
   rw [map_mul, map_mul, map_inv, hT]
 
 theorem periodic_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) :
@@ -128,7 +132,7 @@ theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : �
   have h2 : HasFPowerSeriesAt (cuspFunction h g)
       (FormalMultilinearSeries.ofScalars ℂ fun m => (qExpansion h g).coeff m) 0 := by
     simpa [qExpansion_coeff, div_eq_mul_inv, mul_comm] using hg.hasFPowerSeriesAt
-  simpa [FormalMultilinearSeries.coeff_ofScalars] using
+  simpa using
     congr_arg (FormalMultilinearSeries.coeff · m) (h1.eq_formalMultilinearSeries h2)
 
 def qg (β : SL(2, ℤ)) (f : ModularForm Γᴳ(M, H) k) : PowerSeries ℂ :=
@@ -171,7 +175,7 @@ theorem coeff_qg_of_coe_eq_smul {k' : ℤ} (f' : ModularForm Γᴳ(M, H) k') (f 
   have := (hasSum_slash f (δ * β) τ).mul_left c
   convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
   funext m
-  simp only [qg, smul_eq_mul]; ring
+  simp only [qg]; ring
 
 theorem coeff_qg_mul_T_zpow (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) (j : ℤ) (n : ℕ) :
     (qg (β * ModularGroup.T ^ j) f).coeff n =
@@ -217,7 +221,7 @@ theorem coeff_qg_mul_neg_one (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) (
   have := (hasSum_slash f β τ).mul_left ((-1 : ℂ) ^ (-k))
   convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
   funext m
-  simp only [qg, smul_eq_mul]; ring
+  simp only [qg]; ring
 
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam (M : ℝ) τ ^ M := by
   simp only [Periodic.qParam]
@@ -319,7 +323,7 @@ theorem coeff_intSeriesC_of_neg (p : PowerSeries ℤ) {m : ℤ} (hm : m < 0) :
 theorem intSeriesC_pD_ne_zero : intSeriesC K pD ≠ 0 := by
   intro h
   have h1 := congrArg (fun z : LaurentSeries K => z.coeff ((1 : ℕ) : ℤ)) h
-  simp only [HahnSeries.coeff_zero, coeff_intSeriesC_natCast] at h1
+  simp only [coeff_intSeriesC_natCast] at h1
   rw [pD, show (1 : ℕ) = 0 + 1 from rfl, PowerSeries.coeff_succ_X_mul,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_dedekindEtaUnit] at h1
   simp at h1
@@ -351,7 +355,7 @@ theorem GammaH_le_conj_SL :
   have hγ0 : γ ∈ Gamma0 M := CohCarrier.GammaH_le_Gamma0 H hγ
   rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, inv_inv, ConjAct.toConjAct_smul]
   have hγ' : ((γ 1 0 : ℤ) : ZMod M) = 0 := by
-    simpa [CongruenceSubgroup.Gamma0_mem] using hγ0
+    simpa using hγ0
   obtain ⟨c, hc⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 hγ'
   have hdet := Matrix.SpecialLinearGroup.det_coe γ
   rw [Matrix.det_fin_two] at hdet
@@ -364,7 +368,7 @@ theorem GammaH_le_conj_SL :
   rw [coe_slMk_GL, ModularForm.val_heckeDiagMatrix hN]
   have hc' : ((γ 1 0 : ℤ) : ℝ) = M * c := by exact_mod_cast hc
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc'] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, hc'] <;> ring
 
 variable {M H} in
 
@@ -377,7 +381,7 @@ theorem coe_raise {k : ℤ} (F : ModularForm 𝒮ℒ k) :
       ((M : ℂ) ^ (k - 1))⁻¹ • ((F : ℍ → ℂ) ∣[k] ModularForm.heckeDiagMatrix M) := by
   rw [raise, ModularForm.coe_smul, coe_restrictForm, ModularForm.coe_translate]
   funext τ
-  simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
+  simp only [Pi.smul_apply, Complex.real_smul]
   push_cast
   ring
 
@@ -482,7 +486,7 @@ theorem val_beta : ((beta s ha hd : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ
   rfl
 
 theorem det_beta : (beta s ha hd).det.val = (a : ℝ) * d := by
-  simp [Matrix.GeneralLinearGroup.val_det_apply, val_beta, Matrix.det_fin_two_of]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, val_beta]
 
 theorem det_beta_pos : 0 < (beta s ha hd).det.val := by
   rw [det_beta]; exact_mod_cast Nat.pos_of_ne_zero (Nat.mul_ne_zero ha hd)
@@ -803,7 +807,7 @@ theorem coe_dSlashM (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (n : ℕ) (f : Mod
     (⇑(dSlashM γ hγ n f) : ℍ → ℂ) = ((M : ℂ) ^ n) • ((⇑f : ℍ → ℂ) ∣[k] γ) := by
   rw [dSlashM, ModularForm.coe_smul, coe_dSlash]
   funext τ
-  simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
+  simp only [Pi.smul_apply, Complex.real_smul]
   push_cast
   ring
 
@@ -1068,7 +1072,7 @@ theorem main (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) {ℓ : ℕ} [Fact �
           qExpFunctionFieldC K (CohCarrier.GammaH M H)) = (qTwistAlg K (ζ ^ m)).comp Θ by
       intro x
       have := AlgHom.congr_fun hgen x
-      simpa using this
+      exact this
     refine IntermediateField.algHom_ext_of_eq_adjoin (F := K)
       (S := qExpFunctionFieldC K (CohCarrier.GammaH M H)) (s := intFormRatiosC K (CohCarrier.GammaH M H))
       rfl (fun y hy => ?_)
@@ -1090,8 +1094,7 @@ theorem main (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) {ℓ : ℕ} [Fact �
     obtain ⟨aB, hBint⟩ := ModularCurve.exists_isIntegral_level_pow_mul_qExpansion_slash_coeff M
       (restrictForm (Gamma1_le M H) B) hpB g
     set e : ℕ := aA + aB with he
-    have hMint : IsIntegral ℤ (M : ℂ) := by
-      simpa using isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (M : ℤ))
+    have hMint : IsIntegral ℤ (M : ℂ) := isIntegral_algebraMap (R := ℤ) (A := ℂ) (x := (M : ℤ))
     have hIA : ∀ n, IsIntegral ℤ (((M : ℂ) ^ e • qg g A).coeff n) := fun n => by
       rw [PowerSeries.coeff_smul, smul_eq_mul, he, _root_.pow_add, mul_comm ((M : ℂ) ^ aA), mul_assoc]
       exact (hMint.pow aB).mul (hAint n)

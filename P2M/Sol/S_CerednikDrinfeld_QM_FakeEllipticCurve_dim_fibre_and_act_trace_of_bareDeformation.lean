@@ -1,7 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
-import Definitions.Def_GoodReductionJacobian_BareDeformation
-import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMFormalModuleOf
+public import Definitions.Def_GoodReductionJacobian_BareDeformation
+public import Theorems.Thm_AlgebraicGeometry_isHomeomorph_of_isPullback_of_surjective_of_isNilpotent_ker
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_dim_fibre_and_act_trace_of_bareDeformation
 
 set_option autoImplicit false
@@ -32,7 +37,7 @@ theorem preimage_singleton_eq_image {T' T : Type u} [CommRing T'] [CommRing T]
   have hw : ∀ x₀ : A₀, f.base (g.base x₀) = (Spec.map (CommRingCat.ofHom π)).base (f₀.base x₀) := by
     intro x₀
     have := congrArg (fun k => k.base x₀) hg.w
-    simpa using this
+    exact this
   ext x
   constructor
   · intro hx
@@ -40,10 +45,10 @@ theorem preimage_singleton_eq_image {T' T : Type u} [CommRing T'] [CommRing T]
     refine ⟨x₀, ?_, rfl⟩
     have h1 : (Spec.map (CommRingCat.ofHom π)).base (f₀.base x₀) =
         (Spec.map (CommRingCat.ofHom π)).base s := by
-      rw [← hw]; simpa using hx
+      rw [← hw]; exact hx
     exact hbhomeo.injective h1
   · rintro ⟨x₀, hx₀, rfl⟩
-    have hx₀' : f₀.base x₀ = s := by simpa using hx₀
+    have hx₀' : f₀.base x₀ = s := hx₀
     rw [Set.mem_preimage, Set.mem_singleton_iff, hw, hx₀']
 
 theorem topologicalKrullDim_fibre_eq {T' T : Type u} [CommRing T'] [CommRing T]
@@ -161,20 +166,20 @@ theorem tangentZero_tangentBase {S : Type} [CommRing S] (k : Type) [Field k] (sk
     tangentZero k ≫ tangentBase k sk = geomPoint k sk := by
   have h : (TrivSqZeroExt.fstHom k k k).toRingHom.comp ((algebraMap k (DualNumber k)).comp sk) = sk := by
     ext x
-    simp [TrivSqZeroExt.algebraMap_eq_inl']
+    simp
   simp only [tangentZero, tangentBase, geomPoint, ← Spec.map_comp, ← CommRingCat.ofHom_comp, h]
 
 theorem tangentScale_tangentBase {S : Type} [CommRing S] (k : Type) [Field k] (sk : S →+* k) (c : k) :
     tangentScale k c ≫ tangentBase k sk = tangentBase k sk := by
   have h : (TrivSqZeroExt.map (R' := k) (c • (LinearMap.id : k →ₗ[k] k))).toRingHom.comp
       ((algebraMap k (DualNumber k)).comp sk) = (algebraMap k (DualNumber k)).comp sk := by
-    ext x <;> simp [TrivSqZeroExt.algebraMap_eq_inl']
+    ext x <;> simp
   simp only [tangentScale, tangentBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp, h]
 
 theorem tangentBase_comp {B B₀ : Type} [CommRing B] [CommRing B₀] (π : B →+* B₀)
     (k : Type) [Field k] (sk₀ : B₀ →+* k) :
     tangentBase k (sk₀.comp π) = tangentBase k sk₀ ≫ Spec.map (CommRingCat.ofHom π) := by
-  simp only [tangentBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp, RingHom.comp_assoc]
+  simp only [tangentBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
 theorem geomPoint_comp {B B₀ : Type} [CommRing B] [CommRing B₀] (π : B →+* B₀)
     (k : Type) [Field k] (sk₀ : B₀ →+* k) :
@@ -217,7 +222,7 @@ theorem solution
     obtain ⟨N, hN⟩ := hker
     have hxN : x ^ N ∈ RingHom.ker (algebraMap B B₀) ^ N := Ideal.pow_mem_pow hx N
     rw [hN] at hxN
-    have hx0 : x ^ N = 0 := by simpa using hxN
+    have hx0 : x ^ N = 0 := hxN
     have : IsNilpotent (sk x) := ⟨N, by rw [← map_pow, hx0, map_zero]⟩
     exact (RingHom.mem_ker).mpr this.eq_zero
   obtain ⟨sk₀, hsk⟩ : ∃ sk₀ : B₀ →+* k, sk₀.comp (algebraMap B B₀) = sk :=

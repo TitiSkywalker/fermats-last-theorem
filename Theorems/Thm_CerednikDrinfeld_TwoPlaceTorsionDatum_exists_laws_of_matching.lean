@@ -1,6 +1,12 @@
-import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
-import P2M.Util
-import P2M.Sol.S_CerednikDrinfeld_TwoPlaceTorsionDatum_exists_laws_of_matching
+module
+public import Definitions.Def_CerednikDrinfeld_TwoPlaceTorsionDatum
+public import P2M.Util
+public import P2M.Sol.S_CerednikDrinfeld_TwoPlaceTorsionDatum_exists_laws_of_matching
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

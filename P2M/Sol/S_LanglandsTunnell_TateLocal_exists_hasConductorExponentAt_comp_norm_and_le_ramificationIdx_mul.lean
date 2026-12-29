@@ -1,6 +1,12 @@
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import P2M.Util
+module
+public import Definitions.Def_DedekindDomain_Completion_BaseChange
+public import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_TateLocal_exists_hasConductorExponentAt_comp_norm_and_le_ramificationIdx_mul
 
 set_option autoImplicit false
@@ -41,7 +47,7 @@ private theorem isIntegral_of_valued_le_one (x : w.1.adicCompletion M) (hx : Val
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   have h := hint.map (IsScalarTower.toAlgHom (v.adicCompletionIntegers E) (w.1.adicCompletionIntegers M)
     (w.1.adicCompletion M))
-  simpa using h
+  exact h
 
 private theorem valued_norm_le_one_of_valued_le_one (x : w.1.adicCompletion M) (hx : Valued.v x ≤ 1) :
     Valued.v (Algebra.norm (v.adicCompletion E) x) ≤ 1 := by
@@ -216,5 +222,4 @@ theorem solution
     ∃ b' : ℕ,
       LanglandsTunnell.TateLocal.HasConductorExponentAt M w.1
         (μ.comp (Units.map (Algebra.norm (v.adicCompletion E)))) b' ∧
-      b' ≤ v.asIdeal.ramificationIdx' w.1.asIdeal * a := by
-  exact LanglandsTunnell.TateLocal.NormBound.exists_hasConductorExponentAt_comp_norm_le E M v w μ a ha
+      b' ≤ v.asIdeal.ramificationIdx' w.1.asIdeal * a := LanglandsTunnell.TateLocal.NormBound.exists_hasConductorExponentAt_comp_norm_le E M v w μ a ha

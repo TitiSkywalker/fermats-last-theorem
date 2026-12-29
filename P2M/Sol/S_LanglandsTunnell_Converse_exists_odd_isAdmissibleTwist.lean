@@ -1,8 +1,13 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_ConverseData
-import Theorems.Thm_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
-import Theorems.Thm_HeckeCharacter_apply_eq_one_of_isOfFinOrder_of_archSign
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_ConverseData
+public import Theorems.Thm_HeckeCharacter_exists_isFiniteOrderHeckeChar_rat_apply_uniformizerIdele_eq_apply_localUnit_eq_inv
+public import Theorems.Thm_HeckeCharacter_apply_eq_one_of_isOfFinOrder_of_archSign
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_Converse_exists_odd_isAdmissibleTwist
 
 set_option autoImplicit false

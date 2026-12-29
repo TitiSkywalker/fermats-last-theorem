@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_Gamma0CoeffCohomologyEigen
-import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_Gamma0CoeffCohomologyEigen
+public import Theorems.Thm_HeckeEis_exists_coeffH1_map_ringHom_binaryFormRepSL
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_injective_baseChange_coeffH1_binaryFormRepSL
 
 set_option autoImplicit false
@@ -86,7 +91,7 @@ theorem mapA_binarySubst (c : R →+ R') (M : Matrix (Fin 2) (Fin 2) ℤ) (P : M
     rw [coeff_mapA, mul_comm (coeff e P), ← zsmul_eq_mul, map_zsmul, zsmul_eq_mul, mul_comm]
   · intro e _ he
     have h0 : coeff e (mapA c P) = 0 := by
-      simpa [MvPolynomial.mem_support_iff] using he
+      simpa using he
     rw [mul_comm (coeff e P), ← zsmul_eq_mul, map_zsmul, ← coeff_mapA, h0, smul_zero]
 
 end MapA

@@ -1,5 +1,11 @@
-import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
-import Mathlib.RingTheory.DedekindDomain.Different
+module
+public import Definitions.Def_Mathlib_RingTheory_Valuation_LowerRamificationGroup
+public import Mathlib.RingTheory.DedekindDomain.Different
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -59,7 +65,7 @@ theorem sum_lowerRamificationDepthCount_erase_one [Fintype G] [DecidableEq G] (N
     (∑ σ ∈ Finset.univ.erase (1 : G), lowerRamificationDepthCount B G N σ)
       = lowerRamificationFiltrationSum B G N := by
   classical
-  simp only [lowerRamificationDepthCount, lowerRamificationFiltrationSum, Finset.card_filter]
+  simp only [lowerRamificationDepthCount, Finset.card_filter]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ =>
     sum_erase_one_ite_mem (IsLocalRing.lowerRamificationGroup B G i)

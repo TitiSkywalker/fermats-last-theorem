@@ -1,7 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Definitions.Def_HaarQuotient
-import P2M.Util
-import P2M.Sol.S_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
+module
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Definitions.Def_HaarQuotient
+public import P2M.Util
+public import P2M.Sol.S_HaarQuotient_integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,14 @@
-import Mathlib
-import Theorems.Thm_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
-import Theorems.Thm_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
-import Theorems.Thm_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
-import Theorems.Thm_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_AlgebraicGeometry_universallyClosed_of_forall_finite_isClosedMap_pullback_snd_mvPolynomial
+public import Theorems.Thm_IsConstructible_isClosed_of_forall_specializes_mem_of_jacobsonSpace
+public import Theorems.Thm_IsLocalRing_exists_isPrime_not_mem_ringKrullDim_quotient_eq_one
+public import Theorems.Thm_AlgebraicGeometry_exists_valuativeCommSq_isDiscreteValuationRing_finite_residueField_of_specializes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_universallyClosed_of_forall_isDiscreteValuationRing_finite_residueField_hasLift
 
 set_option autoImplicit false
@@ -103,9 +108,9 @@ theorem hasLift_baseChange {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y
   haveI : IsDiscreteValuationRing S'.R := ‹IsDiscreteValuationRing S.R›
   haveI : Finite (ResidueField S'.R) := ‹Finite (ResidueField S.R)›
   obtain ⟨l₀, hl₁, hl₂⟩ := (H S').exists_lift
-  refine ⟨⟨⟨hP.lift l₀ S.i₂ (by simpa [S'] using hl₂), ?_, hP.lift_snd _ _ _⟩⟩⟩
+  refine ⟨⟨⟨hP.lift l₀ S.i₂ (by simpa using hl₂), ?_, hP.lift_snd _ _ _⟩⟩⟩
   apply hP.hom_ext
-  · simpa [S'] using hl₁
+  · simpa using hl₁
   · simp only [Category.assoc]
     rw [hP.lift_snd, S.commSq.w]
 

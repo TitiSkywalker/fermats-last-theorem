@@ -1,7 +1,13 @@
-import Mathlib
-import Definitions.Def_EllipticCurve_PointReduction
-import P2M.Util
-import P2M.Sol.S_WeierstrassCurve_reducePoint_some_eq_zero_iff
+module
+public import Mathlib
+public import Definitions.Def_EllipticCurve_PointReduction
+public import P2M.Util
+public import P2M.Sol.S_WeierstrassCurve_reducePoint_some_eq_zero_iff
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem WeierstrassCurve.reducePoint_some_eq_zero_iff
     (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]

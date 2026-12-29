@@ -1,14 +1,15 @@
-import Mathlib
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_HaarQuotient
-import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_TateLocal_isHaarMeasure_comap_val_mulMeasure
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries2
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Definitions.Def_HaarQuotient
+public import Theorems.Thm_LanglandsTunnell_TateLocal_hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_godementDatum_primitive_of_mem_principalSeries2
 
@@ -203,12 +204,12 @@ def secS' (v : Fin 2 → F) : G2 := if h : v 0 ≠ 0 then secS p (Units.mk0 (v 0
 
 theorem secL'_row {v : Fin 2 → F} (h : v 1 ≠ 0) (j : Fin 2) :
     ((secL' p v : G2) : Matrix (Fin 2) (Fin 2) F) 1 j = v j := by
-  simp only [secL', dif_pos h, secL_coe]
+  simp only [secL', dif_pos h]
   fin_cases j <;> simp
 
 theorem secS'_row {v : Fin 2 → F} (h : v 0 ≠ 0) (j : Fin 2) :
     ((secS' p v : G2) : Matrix (Fin 2) (Fin 2) F) 1 j = v j := by
-  simp only [secS', dif_pos h, secS_coe]
+  simp only [secS', dif_pos h]
   fin_cases j <;> simp
 
 theorem det_secL' {v : Fin 2 → F} (h : v 1 ≠ 0) : Matrix.GeneralLinearGroup.det (secL' p v) = 1 := by
@@ -370,15 +371,15 @@ theorem ps_apply_eq_of_row_eq {φ : G2 → ℂ} (hφ : φ ∈ principalSeries2 p
     rw [hα, hm, map_mul, map_inv]
   have hfac : m = upperUnipotent2 p (((m : G2) : Matrix (Fin 2) (Fin 2) F) 0 1) * diagonal2 p ![α, 1] := by
     apply Units.ext
-    simp only [Units.val_mul, upperUnipotent2_coe, diagonal2_coe', Matrix.cons_val_zero, Matrix.cons_val_one, Units.val_one]
+    simp only [Units.val_mul, diagonal2_coe', Matrix.cons_val_zero, Matrix.cons_val_one, Units.val_one]
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hm10, hm11, ← hdet, hα]
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hm10, hm11, ← hdet]
   have hg' : g' = m * g := by rw [hm, inv_mul_cancel_right]
   conv_lhs => rw [hg', hfac, mul_assoc, hφ.2.1, hφ.2.2]
   congr 1
   rw [hαeq]
   simp only [torusChar2, halfModulus2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, map_one,
-    Units.val_one, mul_one, norm_one, div_one, Units.val_mul, Units.val_inv_eq_inv_val,
+    Units.val_one, mul_one, norm_one, Units.val_mul, Units.val_inv_eq_inv_val,
     norm_mul, norm_inv, div_eq_mul_inv, inv_one, mul_one]
 
 theorem ps_diag_one_left {φ : G2 → ℂ} (hφ : φ ∈ principalSeries2 p μ) (y : (F)ˣ) (g : G2) :
@@ -412,7 +413,7 @@ theorem key_value {φ : G2 → ℂ} (hφ : φ ∈ principalSeries2 p μ) (g s : 
   rw [h1, coe_modulus_eq_norm]
   have ht : 0 < ‖(t : F)‖ := norm_pos_iff.2 t.ne_zero
   have hd : 0 < ‖((Matrix.GeneralLinearGroup.det g : (F)ˣ) : F)‖ := norm_pos_iff.2 (Units.ne_zero _)
-  simp only [one_mul, map_mul, map_inv, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_one, norm_one, norm_mul, one_div, mul_inv]
+  simp only [one_mul, map_mul, map_inv, Units.val_mul, Units.val_one, norm_one, norm_mul, one_div, mul_inv]
   rw [Real.sqrt_mul (inv_nonneg.2 ht.le), Real.sqrt_inv, Real.sqrt_inv]
   have hst : (Real.sqrt ‖(t : F)‖ : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 ht).ne'
   have hsd : (Real.sqrt ‖((Matrix.GeneralLinearGroup.det g : (F)ˣ) : F)‖ : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hd).ne'
@@ -514,7 +515,7 @@ theorem main {φ : G2 → ℂ} (hφ : φ ∈ principalSeries2 p μ) :
     rw [Set.mem_univ_pi] at hv
     push Not at hv
     obtain ⟨j, hj⟩ := hv
-    have hj' : ¬ Valued.v (v j) ≤ 1 := by simpa [WithZero.exp_zero] using hj
+    have hj' : ¬ Valued.v (v j) ≤ 1 := by simpa using hj
     refine hΦ₁0 v ?_ ?_
     · intro h; fin_cases j; exacts [hj' h.2, hj' h.1.le]
     · intro h; fin_cases j

@@ -1,9 +1,12 @@
-import Definitions.Def_AutomorphicForm_TwistedOrbital
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_TwistedOrbital
+public import Definitions.Def_LanglandsTunnell_CubicInduction_TorusValues
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_isRegularSemisimple_finComponent_glFin_centralScalar_mul_diagUnits2_of_ne_one
 
 set_option autoImplicit false
@@ -40,24 +43,24 @@ theorem solution (K : Type) [Field K] [NumberField K]
       (!![zv * uv, 0; 0, zv] : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j := by
     intro i j
     rw [hg, AdelicLevel.finComponent_apply, AdelicLevel.glFin_apply, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-    simp only [hz, hd]
+    simp only [hz]
     fin_cases i <;> fin_cases j
-    · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
+    · simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
       show ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * (algebraMap K (AdeleRing (𝓞 K) K) (u : K)).2 v +
         (0 : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v = zv * uv
       rw [h0, zero_mul, add_zero]
       rfl
-    · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    · simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.head_cons]
       show ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v +
         (0 : AdeleRing (𝓞 K) K).2 v * (1 : AdeleRing (𝓞 K) K).2 v = 0
       rw [h0, mul_zero, zero_mul, add_zero]
-    · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+    · simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_fin_one, Matrix.head_cons]
       show (0 : AdeleRing (𝓞 K) K).2 v * (algebraMap K (AdeleRing (𝓞 K) K) (u : K)).2 v +
         ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v = 0
       rw [h0, mul_zero, zero_mul, add_zero]
-    · simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
+    · simp only [Fin.isValue, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one,
         Matrix.head_cons]
       show (0 : AdeleRing (𝓞 K) K).2 v * (0 : AdeleRing (𝓞 K) K).2 v +
         ((z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v * (1 : AdeleRing (𝓞 K) K).2 v = zv
@@ -75,7 +78,7 @@ theorem solution (K : Type) [Field K] [NumberField K]
     rw [sub_ne_zero, huv, ne_eq, ← (algebraMap K (v.adicCompletion K)).map_one]
     exact fun h => hu ((algebraMap K (v.adicCompletion K)).injective h)
   rw [Matrix.trace_fin_two, Matrix.det_fin_two, hent, hent, hent, hent]
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
+  simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.head_cons]
   have : (zv * uv + zv) ^ 2 - 4 * (zv * uv * zv - 0 * 0) = (zv * (uv - 1)) ^ 2 := by ring
   rw [this]

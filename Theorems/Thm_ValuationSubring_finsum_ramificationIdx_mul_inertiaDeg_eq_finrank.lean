@@ -1,6 +1,12 @@
-import Mathlib
-import P2M.Util
-import P2M.Sol.S_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
+module
+public import Mathlib
+public import P2M.Util
+public import P2M.Sol.S_ValuationSubring_finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 theorem ValuationSubring.finsum_ramificationIdx_mul_inertiaDeg_eq_finrank
     {K F : Type*} [Field K] [Field F] [Algebra K F] [FiniteDimensional K F]

@@ -1,11 +1,15 @@
-import Mathlib
-import Definitions.Def_GaloisRep_Flat
-import Definitions.Def_TateCurve_TateParameter
-import Definitions.Def_TateCurve_TorsionParametrization
-import Definitions.Def_FLTPrelim_GaloisRep
-import Theorems.Thm_TateCurve_exists_primitiveRoot_equiv_torsion_algebraicClosure_padic_of_five_le
-import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_GaloisRep_Flat
+public import Definitions.Def_TateCurve_TateParameter
+public import Definitions.Def_TateCurve_TorsionParametrization
+public import Theorems.Thm_TateCurve_exists_primitiveRoot_equiv_torsion_algebraicClosure_padic_of_five_le
+public import Theorems.Thm_PadicInt_exists_finiteFlat_kummerHopf_withConv_equiv_of_nnnorm_eq_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_TateCurve_exists_finiteFlat_prolongation_torsion_padicInt_of_dvd_valuation_of_five_le
 attribute [-instance] PadicInt.KummerCarrier.instFreeA PadicInt.KummerCarrier.instFiniteA
 attribute [-simp] WeierstrassCurve.Universal.halveX_zero WeierstrassCurve.Universal.specialize_X_one WeierstrassCurve.Universal.coeff_halve WeierstrassCurve.Universal.specialize_X_two WeierstrassCurve.Universal.halveCoeff_zero WeierstrassCurve.Universal.specialize_X_four WeierstrassCurve.Universal.coeff_halveX WeierstrassCurve.Universal.specialize_X_three WeierstrassCurve.Universal.specialize_X_zero
@@ -49,7 +53,7 @@ theorem solution
       exact Padic.norm_eq_zpow_neg_valuation hqT0
     have hp_nn : ‖(p : ℚ_[p])‖₊ = (p : ℝ≥0)⁻¹ := by
       rw [← NNReal.coe_inj]; push_cast
-      simpa using Padic.norm_p (p := p)
+      exact Padic.norm_p (p := p)
     rw [hu_def, nnnorm_mul, nnnorm_zpow, hqT_nn, hp_nn, inv_zpow, ← zpow_neg,
         ← zpow_add₀ hpnn, neg_neg, neg_add_cancel, zpow_zero]
   set η : AlgebraicClosure ℚ_[p] := t * algebraMap ℚ_[p] _ ((p : ℚ_[p]) ^ (-k)) with hη_def
@@ -84,7 +88,7 @@ theorem solution
       have key : g.ofConv = (ψ (e • (ψ.symm f).1 + c • (ψ.symm f).2, (ψ.symm f).2)).ofConv := by
         ext h
         rw [hgσ h, hψG σ e c hσζ.symm hση (ψ.symm f).1 (ψ.symm f).2 h]
-        simp only [Prod.mk.eta, ψ.apply_symm_apply]
+        simp only [ψ.apply_symm_apply]
       first
         | exact WithConv.ofConv_injective key
         | exact congrArg WithConv.toConv key

@@ -1,6 +1,12 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_SemistableModel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_SemistableModel
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_exists_ringEquiv_functionField_pullback_of_span
 
 set_option autoImplicit false
@@ -134,8 +140,8 @@ theorem solution
     refine hP1.of_iso hV.isoSpec hU.isoSpec (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
     · rw [IsAffineOpen.isoSpec_hom, IsAffineOpen.isoSpec_hom]
       exact (Scheme.Opens.toSpecΓ_naturality pr U).symm
-    · simp [IsAffineOpen.isoSpec_hom]
-    · simp [IsAffineOpen.isoSpec_hom]
+    · simp
+    · simp
     · simp
   have hPO := isPushout_appTop_of_isPullback hP2
 
@@ -190,7 +196,7 @@ theorem solution
     change SemistableModel.baseToFunctionField toBase t =
       X.germToFunctionField (pr ⁻¹ᵁ U)
         ((X.presheaf.map (homOfLE le_top).op) (toBase.appTop ((Scheme.ΓSpecIso (.of ↥A)).inv t)))
-    dsimp only [SemistableModel.baseToFunctionField, Scheme.germToFunctionField, RingHom.coe_comp,
+    dsimp only [SemistableModel.baseToFunctionField, RingHom.coe_comp,
       Function.comp_apply]
     rw [TopCat.Presheaf.germ_res_apply]
   have hφA : ∀ a : Γ(X₀, U), φ₀ (algebraMap Γ(X₀, U) X₀.functionField a) =

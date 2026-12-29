@@ -1,44 +1,42 @@
-import Definitions.Def_AutomorphicForm_InducedSection
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_AutomorphicForm_ProductionPins
-import Definitions.Def_AutomorphicForm_EtaFamily
-import Definitions.Def_AutomorphicForm_WeylIntertwining
-import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
-import Definitions.Def_AutomorphicForm_ArchKFinite
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_ConstantTerm
-import Definitions.Def_NumberField_AdelicHaar
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_NumberField_AdelicFourier
-import Definitions.Def_NumberField_AdelicLevel
-import Definitions.Def_LanglandsTunnell_TateLocalZeta
-import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
-import Mathlib.NumberTheory.NumberField.Discriminant.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.MeasureTheory.Integral.Pi
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.Analysis.Meromorphic.Order
-import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
-import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
-import Mathlib.NumberTheory.NumberField.AdeleRing
-import Mathlib.RingTheory.DedekindDomain.Factorization
-import Mathlib.Topology.Algebra.Valued.ValuationTopology
-import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
-import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
-import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
-import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
-import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
-import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
-import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
+module
+public import Definitions.Def_AutomorphicForm_InducedSection
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_AutomorphicForm_ProductionPins
+public import Definitions.Def_AutomorphicForm_EtaFamily
+public import Definitions.Def_AutomorphicForm_WeylIntertwining
+public import Definitions.Def_AutomorphicForm_SmoothAutomorphicFnAt
+public import Definitions.Def_AutomorphicForm_ArchKFinite
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalZeta
+public import Definitions.Def_LanglandsTunnell_TateLocalConstantsAt
+public import Mathlib.NumberTheory.NumberField.Discriminant.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.MeasureTheory.Integral.Pi
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
+public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.Topology.Algebra.Valued.ValuationTopology
+public import Theorems.Thm_NumberField_AdelicFourier_norm_apply_eq_one_of_isGlobalAddChar
+public import Theorems.Thm_AutomorphicForm_exists_localComponents_of_isGlobalAddChar
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_algebraMap
+public import Theorems.Thm_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mult_mul_finprod_norm
+public import Theorems.Thm_NumberField_TateGlobal_continuous_ideleNorm
+public import Theorems.Thm_IsDedekindDomain_FiniteAdeleRing_exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact
+public import Theorems.Thm_AutomorphicForm_RealIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+public import Theorems.Thm_AutomorphicForm_ComplexIwasawa_continuousOn_differentiableOn_norm_le_polyDecay_weightFourierIntegral
+public import Theorems.Thm_NumberField_multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one
 
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_bruhatEisenstein_diagOne_eq_cpowChar_mul_sum_eulerProduct_of_flat_family
-import P2M.Util
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_bruhatEisenstein_diagOne_eq_cpowChar_mul_sum_eulerProduct_of_flat_family
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_exists_whittakerCoefficient_diagOne_continuation_of_flat_family
 attribute [-instance] IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_1 IsDedekindDomain.HeightOneSpectrum.instMulActionHomClassAlgHomTensorProductAdicCompletionForallValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.Extension.instAlgebraAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteForallValEqUnderOfFiniteDimensional_definitions IsDedekindDomain.HeightOneSpectrum.instIsBiscalarSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersTensorProductCoeAlgHomTensorAdicCompletionIntegersTo IsDedekindDomain.HeightOneSpectrum.Extension.instContinuousSMulAdicCompletionValEqUnder IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopology IsDedekindDomain.HeightOneSpectrum.Extension.instFiniteSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnderOfFiniteDimensional IsDedekindDomain.HeightOneSpectrum.adicCompletion.instFiniteValEqUnderOfFiniteDimensional_definitions instIsBiscalarTensorProductCoeAlgHomBaseChange_of_algebraMap IsDedekindDomain.HeightOneSpectrum.instIsScalarTowerSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersValEqUnder_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsModuleTopologyPi IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions Submodule.instIsTopologicalModuleSubtypeMem Pi.instTopologicalModule IsTopologicalModule.toContinuousSMul IsTopologicalModule.toContinuousAdd instFunLike SemialgHomClass.toSemilinearMapClass instCoeTCSemialgHom SemialgHomClass.toRingHomClass SemialgHomClass.instSemialgHom instCountableOfNumberField_definitions instFiniteResidueFieldAdicCompletionRingOfIntegersWithZeroMultiplicativeInt_definitions NumberField.instCompactSpaceAdicCompletionIntegers Rat.adicCompletion.locallyCompactSpace NumberField.instFiniteResidueFieldAdicCompletionIntegers instWeaklyLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions instLocallyCompactSpaceAdicCompletionRingOfIntegers_definitions HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra
 attribute [-instance] HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions
@@ -280,7 +278,7 @@ private theorem exists_finite_support_valuation_bounds_of_isCompact (U : Set (Ad
       (Ideal.finite_factors (I := Ideal.span {s'}) (by simpa using hs'0))
     refine hfin.subset ?_
     intro v hv
-    simp only [Function.mem_support, ne_eq] at hv
+    simp only [Function.mem_support] at hv
     by_cases h1 : n v = 0
     · right
       exact hvan s' hs'0 n' hns' v (by omega)
@@ -763,7 +761,7 @@ private theorem T1F2_setOf_valued_eq_one_and_valued_sub_le_mem_nhds (F : Type) [
   have hA : {y : (AdeleRing (𝓞 F) F)ˣ | ∀ v : HeightOneSpectrum (𝓞 F),
       Valued.v ((((y * y₀⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2) v) = 1} ∈ 𝓝 y₀ := by
     refine Filter.mem_of_superset ((hW.preimage hm).mem_nhds ?_) ?_
-    · simp only [Set.mem_preimage, mul_inv_cancel, Set.mem_setOf_eq, inv_one, Units.val_one]
+    · simp only [Set.mem_preimage, mul_inv_cancel, inv_one, Units.val_one]
       exact ⟨fun v => (v.adicCompletionIntegers F).one_mem, fun v => (v.adicCompletionIntegers F).one_mem⟩
     · rintro y ⟨h1, h2⟩ v
       refine T1F2_valued_eq_one_of_mul_eq_one F v _ ((((y * y₀⁻¹)⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v)
@@ -837,7 +835,7 @@ private theorem T1F4_continuous_finprod (F : Type) [Field F] [NumberField F] (S 
   have hw₀v : ∀ v, w₀ v = (x₀ : AdeleRing (𝓞 F) F).2 v * (y₀ : AdeleRing (𝓞 F) F).2 v
       * ((a⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v := by
     intro v
-    simp only [hw₀, hU₀, Units.val_mul]
+    simp only [hw₀, Units.val_mul]
     rfl
   have hw₀ne : ∀ v, w₀ v ≠ 0 := fun v => T1F4_snd_apply_ne_zero F U₀ v
 
@@ -1071,7 +1069,7 @@ private theorem T1F3_finBound (F : Type) [Field F] [NumberField F] (S : Finset (
   have hNfin : (Function.support Nf).Finite := by
     refine (S.finite_toSet.union hLfin).subset fun v hv => ?_
     by_contra hv'
-    simp only [Set.mem_union, Finset.mem_coe, Function.mem_support, not_or, not_not] at hv'
+    simp only [Set.mem_union, Function.mem_support, not_or, not_not] at hv'
     exact hv (by simp only [hNf, hthr v hv'.1, hv'.2, add_zero])
   obtain ⟨I, -, hI⟩ := T1F3_exists_fractionalIdeal_ne_zero_mem_of_forall_valued_le F Nf hNfin
   obtain ⟨c₀, hc₀, hc₀I⟩ := T1F3_exists_pos_finprod_absNorm_pow_toNat_neg_le_mul_abs_norm F I
@@ -1111,7 +1109,7 @@ private theorem T1F3_finBound (F : Type) [Field F] [NumberField F] (S : Finset (
       (Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom (Units.mk0 (ξ : F) ξ.2) * uf)
     have hx' : (((Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom (Units.mk0 (ξ : F) ξ.2) * uf :
         (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)).2 = x := by
-      simp [hx, Units.val_mul, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0]
+      simp [hx, Units.val_mul, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0]
     rwa [hx'] at h
   set T : Finset (HeightOneSpectrum (𝓞 F)) := S ∪ hfinx.toFinset with hT
   have hsupp : (Function.mulSupport fun v : HeightOneSpectrum (𝓞 F) => Φ j v (x v) s) ⊆ (T : Set _) := by
@@ -1178,7 +1176,7 @@ private theorem T1F3_finBound (F : Type) [Field F] [NumberField F] (S : Finset (
     apply hv
     have h1' : v.valuation F (ξ : F) = 1 := by
       rw [← HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v (ξ : F)]
-      simpa [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0] using h1
+      simpa [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Units.val_mk0] using h1
     show ((Ideal.absNorm v.asIdeal : ℕ) : ℝ) ^ (-(eξ v)).toNat = 1
     rw [heξ]
     simp only [h1', WithZero.log_one, neg_zero, Int.toNat_zero, pow_zero]
@@ -1537,7 +1535,7 @@ private theorem T1J_continuousOn (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα
     exact Complex.ofReal_mem_slitPlane.mpr (hα p.2)
 
   have hKc : Continuous fun p : ℂ × (AdeleRing (𝓞 F) F)ˣ => T1Kc F ψ a u (T1frq F ξ p.2) := by
-    simp only [T1Kc, T1frq]
+    simp only [T1frq]
     exact continuous_const.mul (continuous_const.mul (hψ.continuous.comp
       ((continuous_const.mul (Units.continuous_val.comp continuous_snd)).mul continuous_const)))
 
@@ -1800,7 +1798,7 @@ private theorem T1J_bound (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ 
       = ∏ᶠ v : HeightOneSpectrum (𝓞 F),
           Φ j v ((algebraMap F (AdeleRing (𝓞 F) F) (ξ : F) * (uf : AdeleRing (𝓞 F) F)).2 v) s := by
     intro j
-    simp only [T1Fi, T1frq]
+    simp only [T1frq]
     refine finprod_congr fun v => ?_
     rw [T1Helpers.snd_mul_dilation_mul_apply F z uu hz2, huf, Units.val_mul, mul_assoc]
   have hFj := fun j => hF j s hsR uf hufv ξ
@@ -1970,7 +1968,7 @@ theorem solution
   ·
     intro ξ s y hs
     rw [hform s hs ξ.1 ξ.2 y]
-    simp only [T1J, T1Kc, T1AR, T1AC, T1Eu, T1Fi, T1frq, T1jR, T1jC]
+    simp only [T1J, T1Kc, T1AR, T1AC, T1Eu, T1Fi, T1frq, T1jR]
     rfl
   ·
     intro ξ

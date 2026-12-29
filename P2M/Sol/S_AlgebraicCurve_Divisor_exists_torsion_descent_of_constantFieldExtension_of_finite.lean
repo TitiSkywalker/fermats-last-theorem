@@ -1,28 +1,30 @@
-import Mathlib
-import Definitions.Def_AlgebraicCurve_DivisorClassGroup
-import Definitions.Def_AlgebraicCurve_IsCurveOver
-import Definitions.Def_AlgebraicCurve_AdelicIndex
-import Definitions.Def_AlgebraicCurve_BaseChangeGalois
-import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Divisor_isPrincipal_of_constantFieldExtension
-import Theorems.Thm_AlgebraicCurve_Place_exists_of_valuationSubring
-import Theorems.Thm_AlgebraicCurve_Place_mem_range_algebraMap_of_forall_ord_eq_zero_of_isAlgClosed
-import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
-import Theorems.Thm_AlgebraicCurve_exists_genus_riemannIndex_of_isCurveOver
-import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
-import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
-import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finiteDimensional_lSpace_zero_of_constantsAreBase
-import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
-import Theorems.Thm_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
-import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
-import Theorems.Thm_AlgebraicCurve_Place_ord_smul_of_ne_zero
-import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
-import Theorems.Thm_AlgebraicCurve_Place_mem_iff_ord_nonneg
-import Theorems.Thm_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
-import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
-import Theorems.Thm_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
-import Theorems.Thm_AlgebraicCurve_SemilinearAut_exists_baseAut_eq_of_constantFieldExtension
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AlgebraicCurve_DivisorClassGroup
+public import Definitions.Def_AlgebraicCurve_IsCurveOver
+public import Definitions.Def_AlgebraicCurve_AdelicIndex
+public import Definitions.Def_AlgebraicCurve_BaseChangeGalois
+public import Theorems.Thm_AlgebraicCurve_Place_exists_comap_algebraMap_eq_of_constantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Divisor_isPrincipal_of_constantFieldExtension
+public import Theorems.Thm_AlgebraicCurve_Place_deg_eq_one_iff_surjective_algebraMap_residueField
+public import Theorems.Thm_AlgebraicCurve_exists_genus_riemannIndex_of_isCurveOver
+public import Theorems.Thm_AlgebraicCurve_ell_le_ell_sub_single_add_deg
+public import Theorems.Thm_AlgebraicCurve_finiteDimensional_lSpace
+public import Theorems.Thm_AlgebraicCurve_RationalFunctionField_finiteDimensional_lSpace_zero_of_constantsAreBase
+public import Theorems.Thm_AlgebraicCurve_lSpace_eq_bot_of_degree_neg
+public import Theorems.Thm_AlgebraicCurve_Place_exists_ord_neg_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_Place_ord_algebraMap
+public import Theorems.Thm_AlgebraicCurve_Place_ord_smul_of_ne_zero
+public import Theorems.Thm_AlgebraicCurve_Place_min_ord_le_ord_add
+public import Theorems.Thm_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
+public import Theorems.Thm_AlgebraicCurve_essFiniteType_of_transcendental_of_finiteDimensional
+public import Theorems.Thm_IsAlgClosed_exists_algEquiv_apply_eq_add_algebraMap_of_transcendental
+public import Theorems.Thm_AlgebraicCurve_SemilinearAut_exists_baseAut_eq_of_constantFieldExtension
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Divisor_exists_torsion_descent_of_constantFieldExtension_of_finite
 attribute [-instance] instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt
 attribute [-simp] AlgebraicCurve.Place.differentialCoeff_zero AlgebraicCurve.Place.differentialCoeff_dCoord AlgebraicCurve.IsFrobeniusEndo.frobNormRingHom_apply ModularCurve.frobeniusPushforwardGeomLevelPic0_mk ModularCurve.coe_frobeniusGeomLevelEquiv_apply ModularCurve.coe_frobeniusPushforwardGeomLevelDegZero ModularCurve.heckeFibreGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusGeomLevel_apply_coe ModularCurve.frobeniusPullbackGeomLevelPic0OfIsCurveOver_mk ModularCurve.coe_heckeFibreGeomLevelDegZero ModularCurve.coe_frobeniusPullbackGeomLevelDegZero ModularCurve.frobeniusPullbackGeomLevelPic0_mk ModularCurve.frobeniusPullbackGeomLevel_single ModularCurve.heckeFibreGeomLevelPic0_mk ModularCurve.frobeniusPushforwardGeomLevelPic0OfIsCurveOver_mk ModularCurve.frobeniusPushforwardGeomLevel_single ModularCurve.qExpandAlgC_apply AlgebraicCurve.Divisor.degree_pushforwardAlong AlgebraicCurve.Pic0.coe_degZeroCorrespondence AlgebraicCurve.Place.mem_fiberAlong AlgebraicCurve.coe_frobeniusPushforwardDegZero AlgebraicCurve.IsFrobeniusEndo.coe_frobeniusPullbackDegZero ModularCurve.jqNModC_one ModularCurve.qExpand_coeff_mul ModularCurve.qExpandₐ_apply ModularCurve.jqN_one ModularCurve.qExpand_single ModularCurve.dedekindPsi_one ModularCurve.ModularPolynomialData.mk.sizeOf_spec ModularCurve.evalAtJ_X ModularCurve.ModularPolynomialData.mk.injEq ModularCurve.constantCoeff_jNum ModularCurve.constantCoeff_eisenstein4 ModularCurve.qExpand_C ModularCurve.coeff_jq_neg_one ModularCurve.constantCoeff_jNumQ ModularCurve.reduceModBivar_C_X ModularCurve.laurentMap_coeff ModularCurve.reduceModBivar_X ModularCurve.laurentMap_single
@@ -177,7 +179,7 @@ theorem constantsAreBase_of_isAlgClosed [IsAlgClosed K] [IsCurveOver K F]
     have hord : ∀ v : Place K F, 0 ≤ v.ord f := by
       intro v
       have := ((mem_lSpace_iff_ord.mp hf).resolve_left hf0) v
-      simpa using this
+      exact this
     have hzero : ∀ v : Place K F, v.ord f = 0 := by
       have hdeg := degree_divOf (K := K) f
       rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum] at hdeg
@@ -263,14 +265,14 @@ theorem exists_reduced [IsAlgClosed K] [IsCurveOver K F]
   have hfne : (⟨f, hfmem⟩ : LSpace (Dk r)) ≠ 0 := by
     intro h
     apply hf0
-    simpa using congrArg Subtype.val h
+    exact congrArg Subtype.val h
   have hone : Module.finrank K (LSpace (Dk r)) = 1 := by
     refine le_antisymm hle ?_
     exact Module.finrank_pos_iff_exists_ne_zero.mpr ⟨⟨f, hfmem⟩, hfne⟩
   intro h hh
   obtain ⟨a, ha⟩ := (finrank_eq_one_iff_of_nonzero' (⟨f, hfmem⟩ : LSpace (Dk r)) hfne).mp hone
     ⟨h, hh⟩
-  exact ⟨a, by simpa using congrArg Subtype.val ha⟩
+  exact ⟨a, congrArg Subtype.val ha⟩
 
 theorem smul_reduced_eq [HasPrincipalDivisors K F] (g : SemilinearAut K F)
     {c : Divisor K F} {r : ℤ} {P : Place K F} {f : F} (hf0 : f ≠ 0)
@@ -453,7 +455,7 @@ theorem IsGeneric.exists_inMax_sub [CharZero K] [IsAlgClosed K'] [IsCurveOver K'
   have hsub : (⟨algebraMap F F' x - algebraMap K' F' t, sub_mem hxmem htmem⟩ :
       w'.toValuationSubring) =
       ⟨algebraMap F F' x, hxmem⟩ - algebraMap K' w'.toValuationSubring t := by
-    ext; simp [Place.coe_algebraMap]
+    ext; simp
   rw [hsub, map_sub, ← ht, sub_eq_zero, IsScalarTower.algebraMap_apply K' w'.toValuationSubring
     w'.ResidueField]
   rfl
@@ -507,7 +509,7 @@ theorem pow_mul_smul_sub_mem_principal (g : SemilinearAut K F) (D : Divisor K F)
     (h : g ^ m • D - D ∈ Divisor.principal) (q : ℕ) :
     g ^ (m * q) • D - D ∈ Divisor.principal := by
   induction q with
-  | zero => simp [zero_mem]
+  | zero => simp
   | succ q ih =>
     have heq : g ^ (m * (q + 1)) • D - D = g ^ m • (g ^ (m * q) • D - D) + (g ^ m • D - D) := by
       rw [Nat.mul_succ, pow_add, pow_mul_comm, mul_smul, smul_sub]
@@ -624,7 +626,7 @@ theorem main [IsAlgClosed K] [CharZero K] [IsAlgClosed K']
   set c₀ : Divisor K' F' := D' - d • Finsupp.single P₀ 1 with hc₀
   have hc₀deg : Divisor.degree c₀ = 0 := by
     simp only [hc₀, map_sub, map_zsmul, Divisor.degree_single, hdegP₀, Nat.cast_one, mul_one,
-      smul_eq_mul, hd]
+      hd]
     ring
   obtain ⟨r, fr, hfr0, hfrmem, hfruniq⟩ := exists_reduced (K := K') (F := F') x' hx' c₀ hc₀deg P₀
   set A : Divisor K' F' := c₀ + (r : ℤ) • Finsupp.single P₀ 1 + divOf fr with hA
@@ -715,7 +717,7 @@ theorem main [IsAlgClosed K] [CharZero K] [IsAlgClosed K']
       ((n : ℤ) • R₀) ((n : ℤ) • B)
     · intro w' v hw'v
       have hw : w' = lift v := hU v w' (lift v) hw'v (hliftOver v)
-      simp only [Finsupp.smul_apply, smul_eq_mul]
+      simp only [Finsupp.smul_apply]
       rw [hR₀v v, hw]
     · intro w' hw'
       simp only [Finsupp.smul_apply, smul_eq_mul, hB0 w' hw', mul_zero]

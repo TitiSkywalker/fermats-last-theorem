@@ -1,11 +1,15 @@
-import Definitions.Def_CerednikDrinfeld_QMModuliProps
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_eq_act_comp_of_quotients
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isReduced_pullback_one_of_natCast_ne_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_isReduced_K_of_natCast_ne_zero
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_of_equiv_points
-import Theorems.Thm_CerednikDrinfeld_QM_exists_comp_eq_of_forall_factorsThrough_of_isReduced
-import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
-import P2M.Util
+module
+public import Definitions.Def_CerednikDrinfeld_QMModuliProps
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_comp_eq_act_comp_of_quotients
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_isReduced_pullback_one_of_natCast_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_isReduced_K_of_natCast_ne_zero
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_of_equiv_points
+public import Theorems.Thm_CerednikDrinfeld_QM_FakeEllipticCurve_pushPt_act_natCast_eq_nsmulPt
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_extraLevel_isLevelIsogeny_of_quotients_of_card_eq_mul_sq
 attribute [-instance] GoodReductionJacobian.RelativeGroupLaw.isIso_endKerStr_schemeHomOverId
 attribute [-simp] GoodReductionJacobian.relativeGroupLawOfGrpObj_inv GoodReductionJacobian.relativeGroupLawOfGrpObj_mul GoodReductionJacobian.overHomEquivSchemeHomOver_apply_coe GoodReductionJacobian.relativeGroupLawOfGrpObj_one GoodReductionJacobian.overHomEquivSchemeHomOver_symm_apply_left GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronModelInfra.schemeHomOverNpow_succ NeronModelInfra.schemeHomOverNpow_zero NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_symm_restrict NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.NeronModelPropertyBundle.restrict_endExtensionEquiv_symm NeronModelInfra.schemeHomOverComp_coe
@@ -100,7 +104,7 @@ theorem mapPt_comp {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {h : (φ ≫ ψ) ≫ f'' = f} {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
+  apply Subtype.ext; simp [mapPt]
 
 theorem map_one_of_hom {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     (LX : RelativeGroupLaw R gX) (LY : RelativeGroupLaw R gY) (α : X ⟶ Y) (hα : α ≫ gY = gX)
@@ -251,13 +255,13 @@ theorem solution
     intro T t P
     rw [← STEPU.mapPt_comp φs hφs ψs hψs (h := by rw [Category.assoc, hψs, hφs]),
       ← CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt C hO.one_mem ℓ hℓΛ t P]
-    apply Subtype.ext; simp only [mapPt, pushPt, hφψ_m]
+    apply Subtype.ext; simp only [pushPt, hφψ_m]
   have hφψs : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of (AlgebraicClosure ℚ))) (Q : SchemeHomOver t C'.f),
       mapPt φs hφs (mapPt ψs hψs Q) = nsmulPt C'.L t ℓ Q := by
     intro T t Q
     rw [← STEPU.mapPt_comp ψs hψs φs hφs (h := by rw [Category.assoc, hφs, hψs]),
       ← CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt C' hO.one_mem ℓ hℓΛ t Q]
-    apply Subtype.ext; simp only [mapPt, pushPt, hψφ_m]
+    apply Subtype.ext; simp only [pushPt, hψφ_m]
 
   let pA : Pt E →+ Pt C :=
     { toFun := fun P => mapPt p hp P
@@ -281,7 +285,7 @@ theorem solution
   have hcardT₁ : Nat.card ↥T₁ = ℓ ^ 2 := by
     let r : ↥SA' →+ Pt C := pA.comp SA'.subtype
     have hrange : r.range = T₁ := by
-      ext R; simp only [AddMonoidHom.mem_range, memT₁]
+      ext R; simp only [memT₁]
       constructor
       · rintro ⟨⟨P, hP⟩, rfl⟩; exact ⟨P, hP, rfl⟩
       · rintro ⟨P, hP, rfl⟩; exact ⟨⟨P, hP⟩, rfl⟩
@@ -350,7 +354,7 @@ theorem solution
       obtain ⟨P, hP, hPR⟩ := (memT₁ R).1 hR
       have h0 : mapPt φs hφs R = 0 := by
         rw [← hPR, pA_apply, ← STEPU.mapPt_comp p hp φs hφs (h := by rw [Category.assoc, hφs, hp])]
-        rw [show mapPt (p ≫ φs) _ P = mapPt p' hp' P from by apply Subtype.ext; simp only [mapPt, hpφs]]
+        rw [show mapPt (p ≫ φs) _ P = mapPt p' hp' P from by apply Subtype.ext; simp only [hpφs]]
         exact (hkerp' _ P).2 ((hκ'pts P).2 hP)
       refine ⟨𝟙 _, ?_⟩
       rw [Category.id_comp]

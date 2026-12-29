@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Theorems.Thm_ModularCurve_exists_valuationSubring_pair_modularFunctionFieldFull_mul_of_not_dvd
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_eq_comap_integers_or_of_forall_exists_eq_pow_mul
 attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA GaloisRepAdic.instAddCommGroup GaloisRepAdic.instFree GaloisRepAdic.instFinite GaloisRepAdic.instModule ResidualGaloisRep.instModule ResidualGaloisRep.instModuleFinite ResidualGaloisRep.instAddCommGroup WeierstrassCurve.Affine.Point.instFinite AlgebraicCurve.CurveModel.isProper AlgebraicCurve.CurveModel.isIntegral AlgebraicCurve.CurveModel.smooth ModularCurve.IgusaScheme.isOpenImmersion_fInf ModularCurve.IgusaScheme.isOpenImmersion_ιInf ModularCurve.IgusaScheme.fact_jFull_ne_zero ModularCurve.IgusaScheme.isOpenImmersion_ιFin ModularCurve.IgusaScheme.isOpenImmersion_fFin AlgebraicCurve.CurveModel.locallyOfFiniteType_gluedToBase AlgebraicCurve.CurveModel.isFractionRing_overlap AlgebraicCurve.CurveModel.isLocallyNoetherian_glued AlgebraicCurve.CurveModel.jacobsonSpace_glued AlgebraicCurve.CurveModel.isOpenImmersion_ι₀ AlgebraicCurve.CurveModel.isIntegral_glued AlgebraicCurve.CurveModel.quasiSeparated_gluedToBase AlgebraicCurve.CurveModel.compactSpace_glued AlgebraicCurve.CurveModel.isIntegral_adjoin_chartRing AlgebraicCurve.CurveModel.isFractionRing_overlap_functionField AlgebraicCurve.CurveModel.isProper_gluedToBase AlgebraicCurve.CurveModel.isOpenImmersion_ιU AlgebraicCurve.CurveModel.isOpenImmersion_f₀ AlgebraicCurve.CurveModel.isOpenImmersion_fInf AlgebraicCurve.CurveModel.isOpenImmersion_ιInf AlgebraicCurve.CurveModel.algebra_overlap_functionField AlgebraicCurve.CurveModel.quasiCompact_gluedToBase AlgebraicCurve.CurveModel.algebraAdjoin AlgebraicCurve.CurveModel.isDedekindDomain_chartRing AlgebraicCurve.CurveModel.isIntegralClosure AlgebraicCurve.CurveModel.finite_chartRing AlgebraicCurve.CurveModel.centre_isPrime AlgebraicCurve.CurveModel.isFractionRing_chartRing
 attribute [-instance] AlgebraicCurve.CurveModel.finiteType_chartRing AlgebraicCurve.CurveModel.isNoetherianRing_chartRing AlgebraicCurve.CurveModel.isScalarTower_base_adjoin AlgebraicCurve.CurveModel.isScalarTower_adjoin AlgebraicCurve.CurveModel.chartRing_finitePresentation
@@ -53,7 +58,7 @@ theorem eq_zero_of_isAlgebraic_of_orderTop_pos {y : LaurentSeries κ} (halg : Is
   have hc0 : (Polynomial.aeval y (minpoly κ y).divX * y).coeff 0 = 0 :=
     HahnSeries.coeff_eq_zero_of_lt_orderTop hpos
   have := congrArg (fun w : LaurentSeries κ => w.coeff 0) heval
-  simp only [HahnSeries.coeff_add, hc0, zero_add, HahnSeries.coeff_zero] at this
+  simp only [HahnSeries.coeff_add, hc0, zero_add] at this
   rw [ModularCurve.algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_same] at this
   exact h0 this
 
@@ -152,7 +157,7 @@ theorem inv_one_add_mem {W : ValuationSubring L} {x : L} (hx : x ∈ W.nonunits)
   obtain ⟨z, hz⟩ := hunit.exists_right_inv
   have hzL : (1 + x) * (z : L) = 1 := by
     have := congrArg (fun w : W => (w : L)) hz
-    simpa using this
+    exact this
   have hne : (1 + x) ≠ 0 := fun h => by simp [h] at hzL
   refine ⟨?_, hne⟩
   have : (1 + x)⁻¹ = (z : L) := (eq_inv_of_mul_eq_one_right hzL).symm
@@ -260,7 +265,7 @@ theorem exists_map_ne_zero_and_aeval_eq_zero {O : Type*} [CommRing O] [IsDomain 
       rw [Polynomial.C_dvd_iff_dvd_coeff]
       intro i
       have := congrArg (fun q : Polynomial (ZMod p) => q.coeff i) hmap
-      simp only [Polynomial.coeff_map, eq_intCast, Polynomial.coeff_zero] at this
+      simp only [Polynomial.coeff_map, eq_intCast] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp this
     have hunit := Q₀.isPrimitive_primPart _ hdvd
     rw [Int.isUnit_iff_natAbs_eq, Int.natAbs_natCast] at hunit
@@ -400,7 +405,7 @@ theorem coeffMap_int_ne_zero_iff (y : LaurentSeries ℤ) :
     ext n
     rw [coeffMap_coeff, HahnSeries.coeff_zero]
     have := congrArg (fun z : LaurentSeries k => z.coeff n) h
-    simp only [coeffMap_coeff, HahnSeries.coeff_zero] at this
+    simp only [coeffMap_coeff] at this
     exact (ZMod.castHom (dvd_refl p) k).injective (this.trans (map_zero _).symm)
   · intro h; rw [h, map_zero]
 

@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
-import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
-import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SpecialFormalModule
+public import Definitions.Def_CerednikDrinfeld_GradedCartierModuleData
+public import Definitions.Def_CerednikDrinfeld_GradedCartierNModule
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CerednikDrinfeld_GradedCartierModuleData_exists_hasStructureConstants_mul_eq_of_isHomogeneousVBasis
 
 set_option autoImplicit false
@@ -37,7 +43,7 @@ include hγ in
 theorem expd_zero_of_eq (c : Fin 2 → B) (y : D.M)
     (h : (0 : D.M) = (∑ i : Fin 2, teichmuller p (c i) • γ i) + D.verschiebung y) : c = 0 ∧ y = 0 := by
   have h0 : (0 : D.M) = (∑ i : Fin 2, teichmuller p ((0 : Fin 2 → B) i) • γ i) + D.verschiebung 0 := by
-    simp [teichmuller_zero]
+    simp
   have h1 := expd_unique D hγ 0 c y h
   have h2 := expd_unique D hγ 0 0 0 h0
   have := h1.trans h2.symm
@@ -47,9 +53,9 @@ theorem sum_two_of_eq_zero (π : Fin 2) (c : Fin 2 → B) (h : c (π + 1) = 0) :
     (∑ i : Fin 2, teichmuller p (c i) • γ i) = teichmuller p (c π) • γ π := by
   fin_cases π
   · have h' : c 1 = 0 := h
-    simp [Fin.sum_univ_two, h', teichmuller_zero]
+    simp [Fin.sum_univ_two, h']
   · have h' : c 0 = 0 := h
-    simp [Fin.sum_univ_two, h', teichmuller_zero]
+    simp [Fin.sum_univ_two, h']
 
 theorem add_one_add_one (k : Fin 2) : k + 1 + 1 = k := by
   fin_cases k <;> rfl
@@ -83,7 +89,7 @@ theorem expd_graded (k : Fin 2) (x : D.M) (hx : x ∈ D.piece k) :
     rw [sum_two_of_eq_zero D (k + 1) c' hc'k, hc', Pi.single_eq_same]
   have hsum : (∑ i : Fin 2, teichmuller p (c i) • γ i) =
       teichmuller p (c k) • γ k + teichmuller p (c (k + 1)) • γ (k + 1) := by
-    fin_cases k <;> simp [Fin.sum_univ_two, add_comm]
+    fin_cases k <;> simp [add_comm]
 
   have hv'1 : teichmuller p (c (k + 1)) • γ (k + 1) + D.verschiebung u ∈ D.piece (k + 1) :=
     Submodule.add_mem _ (Submodule.smul_mem _ _ (hγ.1 (k + 1))) (D.verschiebung_mem k u hu)
@@ -188,7 +194,7 @@ theorem prod_eq : cst D hγ 0 0 * cst D hγ 0 1 = (p : B) := by
   have e2 := expd_unique D hγ _ _ _ rhs
   have := congrArg Prod.fst (e1.trans e2.symm)
   have := congrFun this 0
-  simpa using this
+  exact this
 
 end B29AC
 

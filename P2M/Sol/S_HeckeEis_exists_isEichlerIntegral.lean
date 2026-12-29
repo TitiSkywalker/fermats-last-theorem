@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_HeckeEis_BinaryFormRep
-import Definitions.Def_Gamma0CoeffCohomology
-import Definitions.Def_HeckeEis_EichlerIntegral
-import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_HeckeEis_BinaryFormRep
+public import Definitions.Def_Gamma0CoeffCohomology
+public import Definitions.Def_HeckeEis_EichlerIntegral
+public import Theorems.Thm_Complex_exists_hasDerivAt_of_starConvex
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_HeckeEis_exists_isEichlerIntegral
 
 set_option autoImplicit false
@@ -49,7 +54,7 @@ theorem coeff_linePow_eq_eval (d : Fin 2 →₀ ℕ) (z : ℂ) :
       = Polynomial.eval z (MvPolynomial.coeff d (linePowPoly n)) := by
   have h : ((C z * X 0 + X 1 : MvPolynomial (Fin 2) ℂ) ^ n)
       = MvPolynomial.map (Polynomial.evalRingHom z) (linePowPoly n) := by
-    simp [linePowPoly, MvPolynomial.map_X, MvPolynomial.map_C]
+    simp [linePowPoly, MvPolynomial.map_C]
   rw [h, MvPolynomial.coeff_map]
   rfl
 

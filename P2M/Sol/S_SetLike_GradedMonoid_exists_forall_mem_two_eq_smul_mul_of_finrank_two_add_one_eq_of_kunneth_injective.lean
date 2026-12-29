@@ -1,7 +1,11 @@
-import Mathlib
-import Theorems.Thm_SetLike_GradedMonoid_rank_le_of_eq_bot_of_kunneth_injective
-import Theorems.Thm_SetLike_GradedMonoid_listProd_ne_zero_of_linearIndependent_of_kunneth_injective
-import P2M.Util
+module
+public import Mathlib
+public import Theorems.Thm_SetLike_GradedMonoid_rank_le_of_eq_bot_of_kunneth_injective
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_SetLike_GradedMonoid_exists_forall_mem_two_eq_smul_mul_of_finrank_two_add_one_eq_of_kunneth_injective
 
 set_option autoImplicit false
@@ -40,13 +44,13 @@ theorem solution
     have hprod := SetLike.GradedMonoid.listProd_ne_zero_of_linearIndependent_of_kunneth_injective 𝒜 p₁ p₂ m hK
       hanti hm (fun i : Fin 2 => ((bs i : ↥(𝒜 1)) : H)) (fun i => (bs i).2) hli
     have hab0 : ((bs 0 : ↥(𝒜 1)) : H) * ((bs 1 : ↥(𝒜 1)) : H) ≠ 0 := by
-      simpa [List.ofFn_succ] using hprod
+      simpa using hprod
     have hab2 : ((bs 0 : ↥(𝒜 1)) : H) * ((bs 1 : ↥(𝒜 1)) : H) ∈ 𝒜 2 :=
       SetLike.mul_mem_graded (bs 0).2 (bs 1).2
     refine ⟨_, (bs 0).2, _, (bs 1).2, fun x hx => ?_⟩
     have hv : (⟨_, hab2⟩ : ↥(𝒜 2)) ≠ 0 := fun h => hab0 (congrArg Subtype.val h)
     obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (⟨_, hab2⟩ : ↥(𝒜 2)) hv).1 hA2 ⟨x, hx⟩
-    exact ⟨c, by simpa using (congrArg Subtype.val hc).symm⟩
+    exact ⟨c, (congrArg Subtype.val hc).symm⟩
   ·
     have hA2 : Module.finrank k ↥(𝒜 2) = 0 := by omega
     haveI : Subsingleton ↥(𝒜 2) := Module.finrank_zero_iff.1 hA2

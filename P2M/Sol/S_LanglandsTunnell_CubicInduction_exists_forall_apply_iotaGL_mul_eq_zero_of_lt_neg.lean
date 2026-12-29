@@ -1,15 +1,18 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
-import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
-import Definitions.Def_AutomorphicForm_LocalOrbitalBase
-import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
-import Definitions.Def_LanglandsTunnell_RSCarrier
-import Definitions.Def_LanglandsTunnell_StandardLocalConstantsAt
-import Definitions.Def_LanglandsTunnell_CubicLambda
-import Definitions.Def_M4aHerbrand_GenuineDescent
-import Definitions.Def_DedekindDomain_Completion_BaseChange
-import Definitions.Def_AutomorphicForm_SmoothingKernel
-import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_PrincipalSeries3
+public import Definitions.Def_UnramifiedWhittaker_HeckeRecursion
+public import Definitions.Def_AutomorphicForm_LocalOrbitalBase
+public import Definitions.Def_LanglandsTunnell_CubicInduction_LocalZeta31
+public import Definitions.Def_LanglandsTunnell_RSCarrier
+public import Definitions.Def_LanglandsTunnell_CubicLambda
+public import Definitions.Def_M4aHerbrand_GenuineDescent
+public import Definitions.Def_AutomorphicForm_SmoothingKernel
+public import Theorems.Thm_LanglandsTunnell_TateLocal_psiLocal_ne_one
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_apply_iotaGL_mul_eq_zero_of_lt_neg
 
 set_option autoImplicit false
@@ -69,7 +72,7 @@ theorem scalarPi_eq_scalar (π : F) (hπ : π ≠ 0) :
   refine Units.ext ?_
   rw [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.scalarPi, Matrix.diagonal]
+  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.scalarPi]
 
 theorem iotaGL_scalarPi_zpow_mul_diagUnitGL2 (π : F) (hπ : π ≠ 0) (m : ℤ) (w : Fˣ) :
     iotaGL (UnramifiedWhittaker.scalarPi π hπ ^ m * diagUnitGL2 w) =
@@ -79,7 +82,7 @@ theorem iotaGL_scalarPi_zpow_mul_diagUnitGL2 (π : F) (hπ : π ≠ 0) (m : ℤ)
     Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, coe_diagUnitGL2, coe_diag3]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Matrix.diagonal]
+    simp [embedMat2, Matrix.mul_apply]
 
 end Algebra
 

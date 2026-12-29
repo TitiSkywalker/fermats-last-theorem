@@ -1,9 +1,14 @@
-import Mathlib
-import Definitions.Def_ModularCurve_X0ModL
-import Theorems.Thm_ModularCurve_transcendental_jqModC
-import Theorems.Thm_ModularCurve_adjoin_jqModC_eq_top
-import Theorems.Thm_IntermediateField_finrank_adjoin_aeval_of_transcendental
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_X0ModL
+public import Theorems.Thm_ModularCurve_transcendental_jqModC
+public import Theorems.Thm_ModularCurve_adjoin_jqModC_eq_top
+public import Theorems.Thm_IntermediateField_finrank_adjoin_aeval_of_transcendental
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_finrank_adjoin_aeval_jqModC
 
 set_option autoImplicit false

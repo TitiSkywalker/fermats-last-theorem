@@ -1,8 +1,14 @@
-import Mathlib
-import Definitions.Def_Mathlib_IsModuleTopology
-import Definitions.Def_Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
-import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
-import Definitions.Def_HaarMeasure_HaarChar_AddEquiv
+module
+public import Mathlib
+public import Definitions.Def_Mathlib_IsModuleTopology
+public import Definitions.Def_Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
+public import Definitions.Def_Mathlib_Topology_Algebra_RestrictedProduct_Equiv
+public import Definitions.Def_HaarMeasure_HaarChar_AddEquiv
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 section
 
@@ -51,7 +57,7 @@ lemma ringHaarChar_continuous :
   obtain ⟨K, hK, hu₀⟩ := exists_compact_mem_nhds (↑u₀⁻¹ : R)
   let s := (fun (u : Rˣ) ↦ (↑u⁻¹ : R)) ⁻¹' K
   refine ContinuousOn.continuousAt ?_
-    (ContinuousAt.preimage_mem_nhds (by fun_prop) (by exact hu₀) : s ∈ nhds u₀)
+    (ContinuousAt.preimage_mem_nhds (by fun_prop) (hu₀) : s ∈ nhds u₀)
   apply continuousOn_integral_of_compact_support (hK.mul f_comp) (by fun_prop)
   intro p x hps hx
   unfold g
@@ -76,7 +82,7 @@ lemma ringHaarChar_eq_ringHaarChar_of_continuousAlgEquiv {S : Type*} [Ring S] [T
     (f : R ≃A[ℤ] S) (r : Rˣ) :
     ringHaarChar r = ringHaarChar (Units.map f.toMonoidHom r) :=
   addEquivAddHaarChar_eq_addEquivAddHaarChar_of_continuousAddEquiv {__ := f} _ _
-    (by simp [map_mul])
+    (by simp)
 
 open Pointwise in
 lemma ringHaarChar_mul_volume (μ : Measure R) [IsAddHaarMeasure μ] [μ.Regular]

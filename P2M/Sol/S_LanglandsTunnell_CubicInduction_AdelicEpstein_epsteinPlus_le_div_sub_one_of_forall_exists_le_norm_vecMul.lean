@@ -1,6 +1,11 @@
-import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
-import Definitions.Def_NumberField_TateGlobalZeta
-import P2M.Util
+module
+public import Definitions.Def_LanglandsTunnell_CubicInduction_AdelicEpstein
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_CubicInduction_AdelicEpstein_epsteinPlus_le_div_sub_one_of_forall_exists_le_norm_vecMul
 
 set_option autoImplicit false
@@ -135,7 +140,7 @@ theorem tsum_indicator_le_of_separated {ι : Type*} [Countable ι] (y : ι → F
   have hSvol : ∀ ξ, volume (S ξ) = C.indicator (fun _ => (1 : ℝ≥0∞)) ξ * ENNReal.ofReal s ^ 3 := by
     intro ξ
     by_cases hξ : ξ ∈ C
-    · simp only [S, if_pos hξ, box, Set.indicator_of_mem hξ, one_mul]
+    · simp only [S, if_pos hξ, Set.indicator_of_mem hξ, one_mul]
       rw [Real.volume_pi_Ico]
       simp only [add_sub_cancel_left, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     · simp only [S, if_neg hξ, Set.indicator_of_notMem hξ, measure_empty, zero_mul]

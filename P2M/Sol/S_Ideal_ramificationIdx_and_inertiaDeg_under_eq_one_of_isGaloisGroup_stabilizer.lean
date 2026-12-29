@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Ideal_ramificationIdx_and_inertiaDeg_under_eq_one_of_isGaloisGroup_stabilizer
 
 set_option autoImplicit false
@@ -27,7 +33,7 @@ theorem solution
   have hqbot : q ≠ ⊥ := by
     intro h
     apply hPbot
-    exact Ideal.eq_bot_of_comap_eq_bot (by simpa [hq, Ideal.under_def] using h)
+    exact Ideal.eq_bot_of_comap_eq_bot (by simpa [hq] using h)
   have hCB : Function.Injective (algebraMap C B) := FaithfulSMul.algebraMap_injective C B
   have hAB : Function.Injective (algebraMap A B) := FaithfulSMul.algebraMap_injective A B
   have hmapq : Ideal.map (algebraMap C B) q ≠ ⊥ := by

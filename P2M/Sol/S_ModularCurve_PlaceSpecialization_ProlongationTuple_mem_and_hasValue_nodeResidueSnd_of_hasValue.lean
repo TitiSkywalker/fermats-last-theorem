@@ -1,8 +1,12 @@
-import Mathlib
-import Definitions.Def_ModularCurve_NodeLocalizedPlaces
-import Definitions.Def_AlgebraicCurve_RatFuncPlaces
-import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_ModularCurve_NodeLocalizedPlaces
+public import Theorems.Thm_ModularCurve_arithFrobC_smul_eq_frobOnPlacesGeomLevel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_mem_and_hasValue_nodeResidueSnd_of_hasValue
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -25,7 +29,7 @@ theorem hasValue_sub_algebraMap (W : Place K F) (f : F) (b c : K) (hb : W.HasVal
   refine ⟨sub_mem hmem (W.algebraMap_mem' c), ?_⟩
   have : (⟨f - algebraMap K F c, sub_mem hmem (W.algebraMap_mem' c)⟩ : W.toValuationSubring)
       = ⟨f, hmem⟩ - algebraMap K W.toValuationSubring c := by
-    apply Subtype.ext; simp [AlgebraicCurve.Place.coe_algebraMap]
+    apply Subtype.ext; simp
   rw [this, map_sub, hres, AlgebraicCurve.Place.residue_algebraMap, map_sub]
 
 theorem hasValue_add_algebraMap (W : Place K F) (f : F) (b c : K) (hb : W.HasValue f b) :

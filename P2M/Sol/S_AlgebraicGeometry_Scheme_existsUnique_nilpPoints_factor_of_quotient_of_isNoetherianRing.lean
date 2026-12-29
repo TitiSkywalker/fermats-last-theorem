@@ -1,7 +1,12 @@
-import Mathlib
-import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
-import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isAffine_of_isAffine_of_isNoetherianRing
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CerednikDrinfeld_SchemeNilpPoints
+public import Theorems.Thm_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isAffine_of_isAffine_of_isNoetherianRing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicGeometry_Scheme_existsUnique_nilpPoints_factor_of_quotient_of_isNoetherianRing
 
 set_option autoImplicit false
@@ -114,7 +119,7 @@ theorem hinv_res (V : (↑U : Scheme.{0}).Opens) :
     exact appLE_map_eqToHom _ e1 _ _ s₀
   ext s
   obtain ⟨s₀, rfl⟩ := surjective_map_eqToHom e1 s
-  simp only [Set.mem_setOf_eq, key, Set.mem_range]
+  simp only [Set.mem_setOf_eq, key]
   rw [morphismRestrict_app]
   constructor
   · rintro ⟨r, hr⟩ g
@@ -323,7 +328,7 @@ theorem isNilAt_iff (y : Y) : IsNilAt fY π y ↔ π ∈ (fY.base y).asIdeal := 
 theorem isClosed_setOf_isNilAt : IsClosed {y : Y | IsNilAt fY π y} := by
   have : {y : Y | IsNilAt fY π y} = fY.base ⁻¹' (PrimeSpectrum.zeroLocus {π}) := by
     ext y
-    simp only [Set.mem_setOf_eq, isNilAt_iff, Set.mem_preimage]
+    simp only [isNilAt_iff, Set.mem_preimage]
     change _ ↔ ({π} : Set 𝒪) ⊆ ((fY.base y).asIdeal : Set 𝒪)
     rw [Set.singleton_subset_iff]; rfl
   rw [this]
@@ -359,7 +364,7 @@ theorem base_apply_eq_τ_field (v : FamMap π fY t) (hv : IsNatural v) {K : Type
   refine ⟨hy, ?_⟩
   have hk : k = (Scheme.nilpPoints fY).map r' (κPt fY _) := by
     apply Subtype.ext
-    simp only [Scheme.nilpPoints_map_val]
+    simp only
     show k.1 = Spec.map (CommRingCat.ofHom r.hom) ≫ Y.fromSpecResidueField _
     rw [CommRingCat.ofHom_hom, hr]
   have hnat := hv _ K hy hK r' (κPt fY _)
@@ -469,7 +474,7 @@ theorem mem_range_iff (U : P.X.Opens) (a : Γ(P.M, P.p ⁻¹ᵁ U)) :
     letI := P.act U; a ∈ Set.range (P.p.app U) ↔ ∀ g : G, g • a = a := by
   letI := P.act U
   rw [P.hinv U]
-  simp only [Set.mem_setOf_eq]
+  simp only
   constructor
   · intro h g; exact h g⁻¹
   · intro h g; have := h g⁻¹; rwa [act_smul_def, inv_inv] at this

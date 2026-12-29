@@ -1,11 +1,16 @@
-import Mathlib
-import Definitions.Def_CohCarrier_Level
-import Definitions.Def_ModularCurve_PeriodMap
-import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
-import Theorems.Thm_CohCarrier_exists_linearMap_baseChange_parabolicHoms_gammaH_bot_range_eq_parabolicHoms_of_four_le
-import Theorems.Thm_CohCarrier_heckeT_comp_coeff
-import Theorems.Thm_Module_Basis_exists_not_exists_eq_smul_and_forall_exists_sub_smul_eq_smul_of_mulVec_eq_smul
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_CohCarrier_Level
+public import Definitions.Def_ModularCurve_PeriodMap
+public import Theorems.Thm_ModularCurve_Period_exists_basis_parabolicHoms_of_isAddTorsionFree
+public import Theorems.Thm_CohCarrier_exists_linearMap_baseChange_parabolicHoms_gammaH_bot_range_eq_parabolicHoms_of_four_le
+public import Theorems.Thm_CohCarrier_heckeT_comp_coeff
+public import Theorems.Thm_Module_Basis_exists_not_exists_eq_smul_and_forall_exists_sub_smul_eq_smul_of_mulVec_eq_smul
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_CohCarrier_exists_H1_int_mem_parabolicHoms_not_exists_eq_smul_of_mem_parabolicHoms_of_diamondRaw_eq_of_heckeT_eq_smul
 attribute [-instance] ModularCurve.Period.parabolicHoms_int_moduleFinite ModularCurve.Period.instGroupFG_SL2Z ModularCurve.Period.instIsNoetherian_addHom_int ModularCurve.Period.instGroupFG_Gamma0 HeckeEis.instFiniteIndexHeckeUpper
 attribute [-simp] HeckeEis.heckeConjMat_apply_one_one HeckeEis.coe_heckeConjSL HeckeEis.mem_heckeUpperSL HeckeEis.resHom_apply HeckeEis.heckeConjMat_apply_zero_one HeckeEis.coe_transferAux HeckeEis.coe_heckeConj HeckeEis.alphaMat_apply_one_one HeckeEis.heckeConjMat_apply_one_zero HeckeEis.alphaMat_apply_zero_one HeckeEis.pullbackHom_apply HeckeEis.alphaMat_apply_one_zero HeckeEis.alphaMat_apply_zero_zero HeckeEis.heckeConjMat_apply_zero_zero
@@ -32,7 +37,7 @@ theorem gamma_le_gammaH (N : ℕ) (H : Subgroup (ZMod N)ˣ) :
   refine ⟨hA0, ?_⟩
   have h1 : gamma0Units N ⟨A, hA0⟩ = 1 := by
     ext
-    simp only [gamma0Units, MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
+    simp only [MonoidHom.coe_mk, OneHom.coe_mk, Units.val_one, Gamma0Map]
     exact h11
   rw [h1]
   exact one_mem H
@@ -139,7 +144,7 @@ theorem heckeT_mem_parabolicHoms (N : ℕ) (H : Subgroup (ZMod N)ˣ) (ℓ : ℕ)
       (↥(GammaH N H) ⧸ GammaHUpper N H ℓ))) := Fintype.ofFinite _
   rw [MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot, toAdd_prod]
   refine Finset.sum_eq_zero fun q _ => ?_
-  simp only [MonoidHom.comp_apply, AddMonoidHom.coe_toMultiplicativeRight, Function.comp_apply,
+  simp only [MonoidHom.comp_apply, Function.comp_apply,
     toAdd_ofAdd]
   apply hφ
   rw [trace_conjL]
@@ -325,7 +330,7 @@ theorem main (p : ℕ) [Fact p.Prime] (N : ℕ) [NeZero N] (hN : 4 ≤ N)
       apply bκ.repr.injective
       ext i
       have := congrFun h i
-      simpa [hm] using this
+      simpa using this
     exact congrArg Subtype.val this
   have heigM : ∀ i, ((LinearMap.toMatrix b b ((Tz i).toIntLinearMap.restrict (hTz i))).map (Int.cast : ℤ → κ)).mulVec m =
       (nI i : κ) • m := by
@@ -352,11 +357,11 @@ theorem main (p : ℕ) [Fact p.Prime] (N : ℕ) [NeZero N] (hN : 4 ≤ N)
   · obtain ⟨w, hw⟩ := hv₀ (Sum.inr σ)
     refine ⟨(w : CohCarrier.H1 N ⊥ ℤ), ?_⟩
     have := congrArg Subtype.val hw
-    simpa [Tz, nI] using this
+    simpa [nI] using this
   · obtain ⟨w, hw⟩ := hv₀ (Sum.inl ⟨ℓ, hℓ, hℓE⟩)
     refine ⟨(w : CohCarrier.H1 N ⊥ ℤ), ?_⟩
     have := congrArg Subtype.val hw
-    simpa [Tz, nI] using this
+    simpa [Tz] using this
 
 end Ws23.K4b
 

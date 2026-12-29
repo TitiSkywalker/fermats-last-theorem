@@ -1,7 +1,12 @@
-import Definitions.Def_AutomorphicForm_SlabProfile
-import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
-import Theorems.Thm_AutomorphicForm_exists_flatEisenstein_mul_le_mul_archHeight_rpow_of_mem_centreCutSiegelSet
-import P2M.Util
+module
+public import Definitions.Def_AutomorphicForm_SlabProfile
+public import Theorems.Thm_AutomorphicForm_SiegelCovering_exists_finset_coversModCentre_iUnion_mul_centreCutSiegelSet
+public import Theorems.Thm_AutomorphicForm_exists_flatEisenstein_mul_le_mul_archHeight_rpow_of_mem_centreCutSiegelSet
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_finite_support_pseudoEisenstein_summand
 attribute [-instance] FLT.SmoothVectors.RightTranslationFn.instAddCommMonoid FLT.SmoothVectors.RightTranslationFn.instMulAction FLT.SmoothVectors.RightTranslationFn.instDistribMulAction instContinuousSMulOfDiscreteTopologyOfContinuousSMulDiscrete HeckePair.instSMulCommClassSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instAlgebraSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instOneSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instIsScalarTowerSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instRingSubtypeForallMemSubmoduleHeckeAlgebra HeckePair.instMulSubtypeForallMemSubmoduleHeckeAlgebra FixedPoints.instMulActionElemFixedPointsOfSMulCommClass_definitions FixedPoints.module FixedPoints.instSMulElemFixedPointsOfSMulCommClass_definitions FixedPoints.instAddCommMonoidElemFixedPoints_definitions instCountableOfNumberField_definitions
 attribute [-simp] AutomorphicForm.classSq_apply AutomorphicForm.classRepEmbedding_one AutomorphicForm.finIdeleExponentAt_one AutomorphicForm.classRepFinIdele_one AutomorphicForm.productionPinsGeneralOf_D AutomorphicForm.productionPinsGeneral_D AutomorphicForm.productionPinsGeneralOf_μ AutomorphicForm.productionPinsGeneralOf_U AutomorphicForm.productionPinsCompact_ν AutomorphicForm.productionPinsCompact_U AutomorphicForm.productionPinsCompact_D AutomorphicForm.productionPinsCompact_nS AutomorphicForm.productionPinsCompact_gen AutomorphicForm.productionPinsCompact_Z AutomorphicForm.productionPinsCompact_mS AutomorphicForm.productionPinsCompact_μ AutomorphicForm.productionPins_nS AutomorphicForm.productionPins_mS AutomorphicForm.productionPins_ν AutomorphicForm.productionPins_Z AutomorphicForm.productionPins_U AutomorphicForm.productionPins_μ AutomorphicForm.productionPins_gen AutomorphicForm.productionPins_D FLT.SmoothVectors.RightTranslationFn.toFun_smul FLT.SmoothVectors.RightTranslationFn.mk_toFun FLT.SmoothVectors.RightTranslationFn.toFun_mk FLT.SmoothVectors.mem_smoothVectors_iff AutomorphicForm.HeckeEigensystem.ofRawCentral_toRawCentral AutomorphicForm.HeckeEigensystem.toRawCentral_ofRawCentral AutomorphicForm.HeckeEigensystem.ofRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_b AutomorphicForm.HeckeEigensystem.toRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_a AutomorphicForm.HeckeEigensystem.ofRawCentral_level AutomorphicForm.HeckeEigensystem.toRawCentral_b AutomorphicForm.SmoothCuspRealizationAt.mk.injEq AutomorphicForm.degenerateEigensystem_a AutomorphicForm.SmoothCuspRealizationAt.mk.sizeOf_spec AutomorphicForm.degenerateEigensystem_b
@@ -83,7 +88,7 @@ variable (F : Type) [Field F] [NumberField F]
 private theorem globalPoints_unipotentGL2 (β : F) :
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2]
+  fin_cases i <;> fin_cases j <;> simp [globalPoints]
 
 private theorem adelicWeyl_mul_unipotentGL2_mem_range (β : F) :
     adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) ∈ (globalPoints (𝓞 F) F).range :=
@@ -103,7 +108,7 @@ private theorem bruhatRep_inv (i : Option F) : (bruhatRep F i)⁻¹ = bruhatSumm
 private theorem bruhatRep_some_inv_smul (β : F) (g : AdelicGL2 (𝓞 F) F) :
     ((bruhatRep F (some β) : AdelicGL2 (𝓞 F) F)⁻¹) • g
       = adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) * g := by
-  simp [bruhatRep, bruhatSummand, smul_eq_mul]
+  simp [bruhatRep, bruhatSummand]
 
 omit [NumberField F] in
 
@@ -112,13 +117,13 @@ private theorem summand_mul_entry (γ₀ : GL (Fin 2) F) :
     ∀ β : F, ((gl2Weyl * unipotentGL2 β * γ₀ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 0
       = (γ₀ : Matrix (Fin 2) (Fin 2) F) 0 0 + β * (γ₀ : Matrix (Fin 2) (Fin 2) F) 1 0 := by
   refine ⟨by simp, fun β => ?_⟩
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  simp [Matrix.mul_apply]
 
 private theorem bruhatSummand_eq_globalPoints :
     ((bruhatSummand F none : AdelicGL2 (𝓞 F) F) = globalPoints (𝓞 F) F 1) ∧
     ∀ β : F, (bruhatSummand F (some β) : AdelicGL2 (𝓞 F) F) = globalPoints (𝓞 F) F (gl2Weyl * unipotentGL2 β) := by
   refine ⟨by simp [bruhatSummand], fun β => ?_⟩
-  simp only [bruhatSummand, map_mul, globalPoints_unipotentGL2]
+  simp only [map_mul, globalPoints_unipotentGL2]
   rfl
 
 private theorem globalPoints_mem_borel_map_iff (x₀ : GL (Fin 2) F) :
@@ -128,8 +133,8 @@ private theorem globalPoints_mem_borel_map_iff (x₀ : GL (Fin 2) F) :
   · rintro ⟨b, hb, hbx⟩
     have hb' : (b : Matrix (Fin 2) (Fin 2) F) 1 0 = 0 := hb
     have hentry := congrArg (fun y : AdelicGL2 (𝓞 F) F => (y : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0) hbx
-    simp only [globalPoints_apply, hb', map_zero] at hentry
-    exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F (by simpa using hentry.symm)
+    simp only [globalPoints_apply, hb'] at hentry
+    exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F (hentry.symm)
   · intro h
     exact ⟨x₀, h, rfl⟩
 
@@ -188,12 +193,12 @@ private theorem finite_support_bruhatRep (φ : AdelicGL2 (𝓞 F) F → ℂ) (x 
   | none => exact Or.inr rfl
   | some β =>
     refine Or.inl ⟨β, ?_, rfl⟩
-    simp [Function.mem_support, bruhatRep_some_inv_smul] at hi
+    simp [bruhatRep_some_inv_smul] at hi
     exact hi
 
 private theorem existsUnique_bruhatSummand_mul_mem (γ' : (globalPoints (𝓞 F) F).range) :
     ∃! j : Option F, (bruhatSummand F j : AdelicGL2 (𝓞 F) F) * γ' ∈ (borelSubgroup F).map (globalPoints (𝓞 F) F) := by
-  simpa [bruhatRep] using bruhatRep_spec F γ'
+  simpa using bruhatRep_spec F γ'
 
 private theorem bruhatSummand_mul_inv_mem_iff (i i' : Option F) :
     (bruhatSummand F i' : AdelicGL2 (𝓞 F) F) * ((bruhatSummand F i : AdelicGL2 (𝓞 F) F))⁻¹
@@ -201,7 +206,7 @@ private theorem bruhatSummand_mul_inv_mem_iff (i i' : Option F) :
   obtain ⟨j, -, hj⟩ := existsUnique_bruhatSummand_mul_mem F (bruhatSummand F i)⁻¹
   constructor
   · intro h
-    have h₁ : i' = j := hj i' (by simpa using h)
+    have h₁ : i' = j := hj i' (h)
     have h₂ : i = j := hj i (by simp)
     rw [h₁, h₂]
   · rintro rfl
@@ -229,7 +234,7 @@ private theorem exists_injective_reindex (γ : (globalPoints (𝓞 F) F).range) 
   have h₄ : (bruhatSummand F i' : AdelicGL2 (𝓞 F) F) * γ * ((bruhatSummand F (σ i') : AdelicGL2 (𝓞 F) F))⁻¹
       * ((bruhatSummand F i : AdelicGL2 (𝓞 F) F) * γ * ((bruhatSummand F (σ i') : AdelicGL2 (𝓞 F) F))⁻¹)⁻¹
       = (bruhatSummand F i' : AdelicGL2 (𝓞 F) F) * ((bruhatSummand F i : AdelicGL2 (𝓞 F) F))⁻¹ := by
-    simp [mul_assoc]
+    simp
   rw [h₄] at h₃
   exact ((bruhatSummand_mul_inv_mem_iff F i i').1 h₃).symm
 
@@ -244,13 +249,13 @@ private theorem finite_support_bruhatRep_mul_of_finite (φ : AdelicGL2 (𝓞 F) 
   have hre : ∀ i : Option F, φ ((bruhatRep F i : AdelicGL2 (𝓞 F) F)⁻¹ • ((γ : AdelicGL2 (𝓞 F) F) * x))
       = φ ((bruhatRep F (σ i) : AdelicGL2 (𝓞 F) F)⁻¹ • x) := fun i => by
     have hb := hφB _ (hσ i) ((bruhatSummand F (σ i) : AdelicGL2 (𝓞 F) F) * x)
-    simp only [bruhatRep, Subgroup.coe_inv, inv_inv, smul_eq_mul] at hb ⊢
+    simp only [bruhatRep, Subgroup.coe_inv, inv_inv] at hb ⊢
     simpa [mul_assoc] using hb
   have : (Function.support fun i : Option F =>
         φ ((bruhatRep F i : AdelicGL2 (𝓞 F) F)⁻¹ • ((γ : AdelicGL2 (𝓞 F) F) * x)))
       = σ ⁻¹' (Function.support fun i : Option F => φ ((bruhatRep F i : AdelicGL2 (𝓞 F) F)⁻¹ • x)) := by
     simp only [smul_eq_mul] at hre
-    ext i; simp [Function.mem_support, hre]
+    ext i; simp [hre]
   rw [this]
   exact hx.preimage hσinj.injOn
 
@@ -260,7 +265,7 @@ private theorem finite_support_of_bruhatRep (φ : AdelicGL2 (𝓞 F) F → ℂ) 
       φ (adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) * x)).Finite := by
   refine (h.preimage (Option.some_injective F).injOn).subset ?_
   intro β hβ
-  simp [Function.mem_support, bruhatRep_some_inv_smul] at hβ
+  simp [bruhatRep_some_inv_smul] at hβ
   exact hβ
 
 end AutomorphicForm.LsXiOrthogonalSplit

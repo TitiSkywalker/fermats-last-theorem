@@ -1,17 +1,21 @@
-import Definitions.Def_ModularCurve_PeriodHomPair
-import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
-import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
-import Theorems.Thm_ModularCurve_existsPeriodMapLinear
-import Mathlib.NumberTheory.Modular
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.NumberTheory.ModularForms.QExpansion
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.LinearCombination
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_PeriodHomPair
+public import Theorems.Thm_ModularCurve_Period_CuspForm_exists_equivariantPrimitive_gamma0
+public import Theorems.Thm_ModularCurve_periodMap_eq_periodHom
+public import Theorems.Thm_ModularCurve_existsPeriodMapLinear
+public import Mathlib.NumberTheory.Modular
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Tactic.Module
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_periodHomPair_injective
 
 set_option Elab.async false
+set_option Elab.async true
 set_option autoImplicit false
 
 noncomputable section
@@ -134,7 +138,7 @@ theorem deriv_eq_zero_of_re_eq_zero {B : ℂ → ℂ} {b : ℂ}
   have hzero : ∀ w ∈ {w : ℂ | 0 < w.im}, (Complex.reCLM ∘ B) w = (fun _ : ℂ => (0:ℝ)) w := by
     intro w hw
     have : (B ↑(⟨w, hw⟩ : ℍ)).re = 0 := hre ⟨w, hw⟩
-    simpa using this
+    exact this
   have hev : (Complex.reCLM ∘ B) =ᶠ[𝓝 (τ : ℂ)] (fun _ : ℂ => (0:ℝ)) :=
     Filter.eventuallyEq_of_mem (hUopen.mem_nhds hτU) hzero
 
@@ -177,7 +181,7 @@ theorem continuous_horizontal (hΦ : ∀ τ : ℍ, HasDerivAt Φ (Φ' τ) ↑τ)
   have hmem : (0:ℝ) < ((↑x₀ + ↑y * Complex.I : ℂ)).im := by rw [hpt]; exact hy
   have hΦc : ContinuousAt Φ (↑x₀ + ↑y * Complex.I) := by
     have := (hΦ ⟨_, hmem⟩).differentiableAt.continuousAt
-    simpa using this
+    exact this
   have hcomp : ContinuousAt (Φ ∘ fun x : ℝ => (↑x + ↑y * Complex.I : ℂ)) x₀ :=
     ContinuousAt.comp (f := fun x : ℝ => (↑x + ↑y * Complex.I : ℂ)) hΦc hmap.continuousAt
   exact hcomp
@@ -194,7 +198,7 @@ theorem continuousOn_vertical (hΦ : ∀ τ : ℍ, HasDerivAt Φ (Φ' τ) ↑τ)
   have hmem : (0:ℝ) < ((↑c + ↑s * Complex.I : ℂ)).im := by rw [hpt]; exact hspos
   have hΦc : ContinuousAt Φ (↑c + ↑s * Complex.I) := by
     have := (hΦ ⟨_, hmem⟩).differentiableAt.continuousAt
-    simpa using this
+    exact this
   have hcomp : ContinuousAt (Φ ∘ fun s : ℝ => (↑c + ↑s * Complex.I : ℂ)) s :=
     ContinuousAt.comp (f := fun s : ℝ => (↑c + ↑s * Complex.I : ℂ)) hΦc hmap.continuousAt
   exact hcomp.continuousWithinAt
@@ -219,8 +223,7 @@ theorem horizontal_integral_eq_of_re_periodic_of_tendsto
       have := hΦ ((p : ℝ) +ᵥ τ)
       rwa [hcoe] at this
     have h2 : HasDerivAt (fun w : ℂ => Φ (w + ↑p)) (Φ' ((p : ℝ) +ᵥ τ)) ↑τ := by
-      have hshift : HasDerivAt (fun w : ℂ => w + ↑p) 1 ↑τ := by
-        simpa using (hasDerivAt_id (τ : ℂ)).add_const (↑p : ℂ)
+      have hshift : HasDerivAt (fun w : ℂ => w + ↑p) 1 ↑τ := (hasDerivAt_id (τ : ℂ)).add_const (↑p : ℂ)
       have := h1.comp (τ : ℂ) hshift
       simp at this
       exact this
@@ -273,7 +276,7 @@ theorem horizontal_integral_eq_of_re_periodic_of_tendsto
         ring
       have := hc ⟨↑(0:ℝ) + ↑s * Complex.I, hmem⟩
       rw [hBdef] at this
-      simpa [hpoint, add_comm] using this
+      simpa [add_comm] using this
     have hsub : (∫ s in y..t, Φ (↑p + ↑s * Complex.I))
         - (∫ s in y..t, Φ (↑(0:ℝ) + ↑s * Complex.I)) = ((t : ℂ) - (y : ℂ)) * c := by
       rw [← intervalIntegral.integral_sub (hright.intervalIntegrable)
@@ -307,7 +310,7 @@ theorem horizontal_integral_eq_of_re_periodic_of_tendsto
       apply hY
       simpa using htY
     have := intervalIntegral.norm_integral_le_of_norm_le_const hbound
-    simpa [abs_of_pos hp, mul_comm] using this
+    simpa [abs_of_pos hp] using this
 
   have hczero : c = 0 := by
     by_contra hcne
@@ -387,12 +390,12 @@ theorem re_eq_const_of_isMaxOn {φ : ℍ → ℂ} {φ' : ℍ → ℂ}
     intro w hw
     have : DifferentiableAt ℂ (φ ∘ ofComplex) w := by
       have := (hφ ⟨w, hw⟩).differentiableAt
-      simpa using this
+      exact this
     exact (Complex.differentiable_exp.differentiableAt.comp w this).differentiableWithinAt
   have hnorm : ∀ w : ℂ, ‖E w‖ = Real.exp ((φ (ofComplex w)).re) := by
     intro w
     rw [hEdef]
-    simpa using Complex.norm_exp ((φ ∘ ofComplex) w)
+    exact Complex.norm_exp ((φ ∘ ofComplex) w)
   have hz₀U : (z₀ : ℂ) ∈ U := z₀.im_pos
   have hzU : (z : ℂ) ∈ U := z.im_pos
   have hmaxOn : IsMaxOn (norm ∘ E) U ↑z₀ := by
@@ -409,7 +412,7 @@ theorem re_eq_const_of_isMaxOn {φ : ℍ → ℂ} {φ' : ℍ → ℂ}
   have h2 : ‖E ↑z₀‖ = Real.exp ((φ z₀).re) := by rw [hnorm ↑z₀, ofComplex_apply]
   have : Real.exp ((φ z).re) = Real.exp ((φ z₀).re) := by
     rw [← h1, ← h2]
-    simpa using hzeq
+    exact hzeq
   exact Real.exp_injective this
 
 end InteriorMax
@@ -425,7 +428,7 @@ theorem conj_T_pow_mem_Gamma0 (δ : SL(2, ℤ)) :
     δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ Gamma0 N := by
   have hTN : ModularGroup.T ^ (N : ℤ) ∈ Gamma N := by
     have := CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (N : ℤ) (N : ℤ) dvd_rfl
-    simpa using this
+    exact this
   have hconj : δ * ModularGroup.T ^ (N : ℤ) * δ⁻¹ ∈ Gamma N :=
     (CongruenceSubgroup.Gamma_normal N).conj_mem _ hTN δ
 
@@ -466,7 +469,7 @@ theorem continuous_smul_upperHalfPlane (g : SL(2, ℤ)) :
     exact ((Period.hasDerivAt_smul_ofComplex g z).differentiableAt.continuousAt).comp
       continuous_coe.continuousAt
   refine hF.congr (fun z => ?_)
-  simp [Function.comp_apply, ofComplex_apply]
+  simp [Function.comp_apply]
 
 set_option maxHeartbeats 3200000 in
 
@@ -508,7 +511,7 @@ theorem re_eq_const_of_invariant_of_tendsto {φ φ' : ℍ → ℂ}
       have h2 : ContinuousAt (φ ∘ ofComplex) (z : ℂ) := (hφ z).differentiableAt.continuousAt
       have heq : (fun z : ℍ => φ z) = (φ ∘ ofComplex) ∘ (fun z : ℍ => (z : ℂ)) := by
         funext w
-        simp [ofComplex_apply]
+        simp
       rw [heq]
       exact h2.comp continuous_coe.continuousAt
     exact Complex.continuous_re.comp h1
@@ -675,7 +678,7 @@ theorem re_eq_const_of_invariant_of_tendsto {φ φ' : ℍ → ℂ}
         simp only [Complex.reCLM_apply] at hswap
         rw [hswap]
         rw [hRdef, hrdef]
-        simp [hδdef, Complex.mul_re]
+        simp [hδdef]
       have hNR : (N:ℝ) * (Φ (↑xm + ↑(1:ℝ) * Complex.I)).re < (N:ℝ) * R :=
         mul_lt_mul_of_pos_left hm_lt hNpos
       rw [hre_int] at hint_le
@@ -693,7 +696,7 @@ noncomputable def reflectCLM : ℂ →L[ℝ] ℂ :=
   simp [reflectCLM]
 
 theorem coe_reflect_eq_reflectCLM (z : ℍ) : ((reflect z : ℍ) : ℂ) = reflectCLM (z : ℂ) := by
-  simp [coe_reflect]
+  simp
 
 theorem ofComplex_neg_conj (z : ℍ) :
     ofComplex (-(starRingEnd ℂ) (z : ℂ)) = reflect z := by
@@ -812,10 +815,10 @@ theorem eq_zero_of_hasDerivAt_of_mixed_eq_const {f g F G : ℍ → ℂ}
   have hDeq := huF.unique huF'
   have h1 : f τ = -(g (reflect τ)) := by
     have := DFunLike.congr_fun hDeq (1 : ℂ)
-    simpa [reflectCLM] using this
+    simpa using this
   have h2 : Complex.I * f τ = Complex.I * g (reflect τ) := by
     have := DFunLike.congr_fun hDeq Complex.I
-    simpa [reflectCLM, mul_comm] using this
+    simpa [mul_comm] using this
   have h2' : f τ = g (reflect τ) := mul_left_cancel₀ Complex.I_ne_zero h2
   linear_combination (1/2 : ℂ) * h1 + (1/2 : ℂ) * h2'
 
@@ -826,7 +829,7 @@ theorem CuspForm.eq_zero_of_primitive_mixed_eq_const {N : ℕ}
     {c : ℂ} (hconst : ∀ z : ℍ, F z - G (reflect z) = c) : f = 0 := by
   ext τ
   have := eq_zero_of_hasDerivAt_of_mixed_eq_const hFf hGg hconst τ
-  simpa using this
+  exact this
 
 end Extraction
 p2m_reactivate "P2MW.S_ModularCurve_periodHomPair_injective.ModularCurve P2MW.S_ModularCurve_periodHomPair_injective.ModularCurve.SolESINJ"
@@ -908,7 +911,7 @@ theorem tendsto_reflect_atImInfty :
   have h : Tendsto (UpperHalfPlane.im ∘ fun w : ℍ => reflect w) atImInfty atTop := by
     have heq : (UpperHalfPlane.im ∘ fun w : ℍ => reflect w) = UpperHalfPlane.im := by
       funext w
-      simp [Function.comp_apply, reflect_im]
+      simp [Function.comp_apply]
     rw [heq]
     exact Filter.tendsto_comap
   exact Filter.tendsto_comap_iff.mpr h
@@ -940,25 +943,25 @@ theorem mixedPrimitiveConstancy_holds : MixedPrimitiveConstancy N := by
       (f τ + (starRingEnd ℂ) (g (reflect τ))) ↑τ := by
     intro τ
     have := (hFf τ).sub (hKderiv τ)
-    simp [hφdef, Function.comp, sub_neg_eq_add] at this
+    simp [hφdef, sub_neg_eq_add] at this
     exact this
   have hχderiv : ∀ τ : ℍ, HasDerivAt (χ ∘ ofComplex)
       (-Complex.I * (f τ + -(starRingEnd ℂ) (g (reflect τ)))) ↑τ := by
     intro τ
     have h1 := (hFf τ).add (hKderiv τ)
     have h2 := h1.const_mul (-Complex.I)
-    simp [hχdef, Function.comp] at h2 ⊢
+    simp [hχdef] at h2 ⊢
     exact h2
 
   have hφre : ∀ z : ℍ, (φ z).re = (F z - G (reflect z)).re := by
     intro z
     rw [hφdef, hKdef]
-    simp [Complex.sub_re, Complex.conj_re]
+    simp [Complex.conj_re]
   have hχre : ∀ z : ℍ, (χ z).re = (F z - G (reflect z)).im := by
     intro z
     rw [hχdef, hKdef]
     simp only [Complex.neg_re, Complex.mul_re, Complex.neg_im, Complex.I_re, Complex.I_im,
-      Complex.add_re, Complex.add_im, Complex.conj_re, Complex.conj_im, Complex.sub_im]
+      Complex.add_im, Complex.conj_re, Complex.conj_im, Complex.sub_im]
     ring
 
   have hφinv : ∀ γ ∈ Gamma0 N, ∀ z : ℍ, (φ (γ • z)).re = (φ z).re := by
@@ -977,7 +980,7 @@ theorem mixedPrimitiveConstancy_holds : MixedPrimitiveConstancy N := by
     intro δ
     obtain ⟨L₁, hL₁⟩ := hFlim δ
     obtain ⟨L₂, hL₂⟩ := hKlim δ
-    exact ⟨L₁ - L₂, by simpa [hφdef] using hL₁.sub hL₂⟩
+    exact ⟨L₁ - L₂, by simpa using hL₁.sub hL₂⟩
   have hχlim : ∀ δ : SL(2, ℤ), ∃ L : ℂ,
       Tendsto (fun w : ℍ => χ (δ • w)) atImInfty (𝓝 L) := by
     intro δ
@@ -1101,7 +1104,7 @@ theorem periodHomPair_injective_of_twins {N : ℕ} (hex : ExistsPeriodMapLinear 
   set q := periodMap N g with hq
   have h0' : p + ι p + (q - ι q) = 0 := by
     simpa [LinearMap.coprod_apply, LinearMap.comp_apply, LinearMap.add_apply, LinearMap.sub_apply,
-      LinearMap.id_apply, hpml] using h0
+      hpml] using h0
   have hιι : ∀ ψ : Additive (Gamma0 N) →+ ℂ, ι (ι ψ) = ψ := charInvolution_charInvolution N ℂ ℂ
   have h1 : ι p + p + (ι q - q) = 0 := by
     have := congrArg ι h0'

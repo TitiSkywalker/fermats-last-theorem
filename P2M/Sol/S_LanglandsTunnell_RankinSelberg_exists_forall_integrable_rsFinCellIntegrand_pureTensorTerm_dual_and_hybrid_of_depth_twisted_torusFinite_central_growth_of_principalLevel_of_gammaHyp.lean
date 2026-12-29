@@ -1,19 +1,22 @@
-import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
-import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
-import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
-import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
-import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedLevelAt_twist_eq_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
-import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_finite_mulSupport_and_continuous_and_exists_phase_finprod_dualWhittakerFn3_away
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral_integrable_and_eq_laurent_of_torusFinite_of_centralChar_of_shellGrowth
-import Theorems.Thm_Representation_exists_const_apply_central_mul_eq_of_countable_translates_of_irreducible
-import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_gauge_whittakerLoc_of_isGaugeMajorised3_of_form_ne_zero
-import Theorems.Thm_LanglandsTunnell_CubicInduction_forall_mem_gl3CyclicSubspace_exists_gauge_and_exists_gauge_dualWhittakerFn3
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_cutoff_remainder_mul_finprod_away
-import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_pureTensorTerm_dual_and_hybrid_of_integrable_cutoff_of_forall_lintegral_lt_top
-import Definitions.Def_NumberField_Completion_Finite
-import P2M.Util
+module
+public import Theorems.Thm_NumberField_StandardAddChar_psiLocal_rat_eq_psiV
+public import Theorems.Thm_AdelicDock_isCompact_and_isOpen_localLevelOne
+public import Theorems.Thm_HaarQuotient_lintegral_indicator_coe_mul_coe_withDensity_density_eq_div_and_lt_top
+public import Theorems.Thm_LanglandsTunnell_TateLocal_modulus_adicCompletion_eq_nnnorm
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_inducedLevelAt_twist_eq_of_isUnramifiedCharAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_mem_gl3CyclicSubspace_twist_det
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_finite_mulSupport_and_continuous_and_exists_phase_finprod_dualWhittakerFn3_away
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral_integrable_and_eq_laurent_of_torusFinite_of_centralChar_of_shellGrowth
+public import Theorems.Thm_Representation_exists_const_apply_central_mul_eq_of_countable_translates_of_irreducible
+public import Theorems.Thm_LanglandsTunnell_CubicInduction_exists_gauge_whittakerLoc_of_isGaugeMajorised3_of_form_ne_zero
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_exists_forall_integrable_cutoff_remainder_mul_finprod_away
+public import Theorems.Thm_LanglandsTunnell_RankinSelberg_integrable_pureTensorTerm_dual_and_hybrid_of_integrable_cutoff_of_forall_lintegral_lt_top
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_integrable_rsFinCellIntegrand_pureTensorTerm_dual_and_hybrid_of_depth_twisted_torusFinite_central_growth_of_principalLevel_of_gammaHyp
 attribute [-instance] instHenselianLocalRingOfCompactSpaceOfIsNoetherianRing NumberField.instHenselianLocalRingAdicCompletionIntegers instIsAdicCompleteMaximalIdealOfCompactSpace NumberField.instIsAdicCompleteMaximalIdealAdicCompletionIntegers RestrictedProduct.SecondCountableTopology_of_principal instCountableElemSetSetsCofinite_definitions
 attribute [-simp] LocalGL2.coe_localRepSome LocalGL2.coe_diagPi LocalGL2.coe_localRepInf LocalGL2.coe_localRepSome_inv LocalGL2.coe_unipotentInt LocalGL2.coe_weylInt LocalGL2.coe_diagPi_inv LocalGL2.transposeGL_val LocalGL2.transposeGL_one LocalGL2.swapUnit_val LanglandsTunnell.CubicInduction.diagonal3_coe LanglandsTunnell.CubicInduction.halfModulus3_one LanglandsTunnell.CubicInduction.torusChar3_one ContinuousAddEquiv.restrictedProductPi_apply RestrictedProduct.flatten_homeomorph_apply RestrictedProduct.flatten_homeomorph'_symm_apply ContinuousMulEquiv.restrictedProductPi_symm_apply RestrictedProduct.flatten_homeomorph'_apply RestrictedProduct.flatten_homeomorph_symm_apply ContinuousMulEquiv.restrictedProductPi_apply ContinuousAddEquiv.restrictedProductPi_symm_apply
@@ -39,7 +42,7 @@ variable {A : Type*} [CommRing A]
 theorem unipotent_eq_unipotentGL2 {F : Type*} [Field F] (x : F) : unipotent x = unipotentGL2 x :=
   Units.ext rfl
 theorem det_unipotentGL2 (x : A) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 :=
-  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of])
+  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply])
 end MatrixFurniture
 
 section AddChars
@@ -198,7 +201,7 @@ theorem det_mem_integers_of_mem_localLevelOne {N : Ideal (𝓞 ℚ)} {k : GL (Fi
     rw [Matrix.det_fin_two]
     exact sub_mem (mul_mem (hm 0 0) (hm 1 1)) (mul_mem (hm 0 1) (hm 1 0))
   refine ⟨?_, ?_⟩
-  · simpa [Matrix.GeneralLinearGroup.val_det_apply] using hint _ h1.integral
+  · simpa using hint _ h1.integral
   · rw [← map_inv]
     simpa [Matrix.GeneralLinearGroup.val_det_apply] using hint _ h2.integral
 theorem norm_det_eq_one_of_mem_localLevelOne {N : Ideal (𝓞 ℚ)} {k : GL (Fin 2) (p.adicCompletion ℚ)}
@@ -291,7 +294,7 @@ theorem det_diagZ_mul (π : p.adicCompletion ℚ) (hπ : π ≠ 0) (n : ℕ) (k 
   rw [map_mul, Units.val_mul]
   congr 1
   rw [Matrix.GeneralLinearGroup.val_det_apply]
-  simp [UnramifiedWhittaker.diagZ, Matrix.det_fin_two_of]
+  simp [UnramifiedWhittaker.diagZ]
 
 theorem growth_of_twisted_growth {ϖ : p.adicCompletionIntegers ℚ}
     (hπ : algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ ≠ 0)
@@ -471,7 +474,7 @@ theorem gl3CyclicSubspace_le_of_mem {W f : GL (Fin 3) F → ℂ} (hf : f ∈ gl3
   rintro _ ⟨h, rfl⟩
   exact gl3AmbientRightTranslate_mem_gl3CyclicSubspace W h hf
 theorem det_upperUnipotent3 (x y z : F) : Matrix.GeneralLinearGroup.det (upperUnipotent3 x y z) = 1 :=
-  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent3, Matrix.det_fin_three])
+  Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three])
 theorem isGL3PsiWhittakerFn_twistBy_det {ψ : AddChar F ℂ} (χ : Fˣ →* ℂˣ) {W : GL (Fin 3) F → ℂ}
     (hW : IsGL3PsiWhittakerFn ψ W) :
     IsGL3PsiWhittakerFn ψ (twistBy (χ.comp Matrix.GeneralLinearGroup.det) W) := by
@@ -516,7 +519,7 @@ theorem exists_open_stabiliser_of_mem_gl3CyclicSubspace {W : GL (Fin 3) F → �
     · have hk' : h⁻¹ * k * h ∈ U := by
         have := Subgroup.mem_comap.1 hk
         simpa only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] using this
-      simp only [gl3AmbientRightTranslate_apply]
+      simp only
       calc W (g * k * h) = W (g * h * (h⁻¹ * k * h)) := by group
         _ = W (g * h) := hU _ hk' _
   exact hle hf
@@ -556,14 +559,14 @@ theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (�
   refine Units.ext (Matrix.ext fun i j => ?_)
   show ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ)) (embedMat2 (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) =
     embedMat2 (localAt ℚ v g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, localAt_apply] <;> rfl
+  fin_cases i <;> fin_cases j <;> simp [localAt_apply] <;> rfl
 theorem det_longWeyl3 : Matrix.GeneralLinearGroup.det (longWeyl3 : GL (Fin 3) A) = -1 := by
   refine Units.ext ?_
-  simp [Matrix.GeneralLinearGroup.val_det_apply, longWeyl3, Matrix.det_fin_three]
+  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_three]
 theorem det_eq_one_of_mem_range_unipotentGL2Hom {n : GL (Fin 2) A} (hn : n ∈ (unipotentGL2Hom (R := A)).range) :
     Matrix.GeneralLinearGroup.det n = 1 := by
   obtain ⟨a, rfl⟩ := hn
-  exact Units.ext (by simp [unipotentGL2Hom, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of])
+  exact Units.ext (by simp [unipotentGL2Hom, Matrix.GeneralLinearGroup.val_det_apply])
 end Dets
 
 section LocalChar
@@ -584,7 +587,7 @@ theorem localChar_det_eq_one_of_mem_localLevelOne {χA : (AdeleRing (𝓞 ℚ) �
 theorem localChar_neg_one_of_isUnramifiedCharAt {χA : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ} (h : IsUnramifiedCharAt χA p) :
     localChar χA p (-1) = 1 :=
   localChar_eq_one_of_isUnramifiedCharAt p h (by simpa using neg_mem (one_mem (p.adicCompletionIntegers ℚ)))
-    (by simpa using neg_mem (one_mem (p.adicCompletionIntegers ℚ)))
+    (neg_mem (one_mem (p.adicCompletionIntegers ℚ)))
 theorem isOpen_higherUnitsAt (b : ℕ) : IsOpen (higherUnitsAt ℚ p b) := by
   have hsph : IsOpen {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} := by
     have : {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} =
@@ -609,7 +612,7 @@ theorem isOpen_higherUnitsAt (b : ℕ) : IsOpen (higherUnitsAt ℚ p b) := by
     have hset : higherUnitsAt ℚ p b = {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} ∩
         Units.val ⁻¹' Metric.closedBall (1 : p.adicCompletion ℚ) r := by
       ext u
-      simp only [mem_higherUnitsAt_iff, Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_preimage,
+      simp only [mem_higherUnitsAt_iff, Set.mem_inter_iff, Set.mem_preimage,
         Metric.mem_closedBall, dist_eq_norm]
       have hb0 : b ≠ 0 := by omega
       simp only [hb0, false_or]
@@ -708,7 +711,7 @@ theorem finprod_eq_prod_mul_finprod (fam away : HeightOneSpectrum (𝓞 ℚ) →
   rw [hfam, finprod_mul_distrib (SQ.finite_toSet.subset hsuppS) hfin,
     finprod_eq_prod_of_mulSupport_subset _ hsuppS, ← Finset.prod_coe_sort SQ]
   congr 1
-  exact Finset.prod_congr rfl fun p _ => by simp [famS, p.2]
+  exact Finset.prod_congr rfl fun p _ => by simp [famS]
 variable (hψQ : ψ⁻¹ = psiQ)
   (hF0 : ∀ v, ¬ IsRamifiedIn K v → addCharLevel (psiLoc ψ v) = 0 → F.whittakerLoc v 1 = 1)
   (hlev : ∀ v : HeightOneSpectrum (𝓞 ℚ), addCharLevel (psiLoc ψ v) = 0)
@@ -1438,7 +1441,7 @@ theorem solution
     · have hI := (hB s hs).hasFiniteIntegral
       rw [hasFiniteIntegral_iff_enorm] at hI
       refine lt_of_le_of_lt (le_of_eq (lintegral_congr fun y => ?_)) hI
-      simp only [twistSlot_apply, dualWhittakerFn3_apply, untwistBump_apply]
+      simp only [dualWhittakerFn3_apply, untwistBump_apply]
       exact enorm_twist_dual _ _ _ _ _ _ (hc _) (hd _)
     · refine lt_of_le_of_lt (le_of_eq (lintegral_congr fun y => ?_))
         (lintegral_hybrid_lt_top (p : HeightOneSpectrum (𝓞 ℚ)) Φ.level Φ.level_ne_bot (w p α) (hwun p α) (_hwlev p α) (Wb p)

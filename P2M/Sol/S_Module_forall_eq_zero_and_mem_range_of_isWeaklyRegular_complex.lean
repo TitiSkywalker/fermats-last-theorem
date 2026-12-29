@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_forall_eq_zero_and_mem_range_of_isWeaklyRegular_complex
 
 set_option autoImplicit false
@@ -178,5 +184,5 @@ theorem solution
       ∀ i : ℕ, i + 1 < rs.length → ∀ z : K (i + 1), δ (i + 1) z = 0 → z ∈ LinearMap.range (δ i) :=
   AcyclicHelpers.core rs K δ (fun i m => by
       have h := congrArg (fun f => f m) (hdd i)
-      simpa using h)
+      exact h)
     hreg (fun _ => htors0) (fun j _ => htors j)

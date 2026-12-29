@@ -1,8 +1,13 @@
-import Definitions.Def_AlgebraicCurve_SemistableCharts
-import Definitions.Def_AlgebraicCurve_StandardAnnulus
-import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
-import Theorems.Thm_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
-import P2M.Util
+module
+public import Definitions.Def_AlgebraicCurve_SemistableCharts
+public import Definitions.Def_AlgebraicCurve_StandardAnnulus
+public import Theorems.Thm_AlgebraicCurve_Annulus_exists_eq_mul_prod_param_sub_zpow
+public import Theorems.Thm_AlgebraicCurve_Annulus_valuation_evalAt_param_sub_algebraMap
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AlgebraicCurve_Annulus_residue_evalAt_eq_of_forall_isUnit_evalAt
 
 set_option autoImplicit false
@@ -42,7 +47,7 @@ theorem evalAt_prod_of_mem (P : Place L F) (hP : P.IsRational) {ι : Type*} (t :
 theorem evalAt_pow_of_mem (P : Place L F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toValuationSubring) (n : ℕ) :
     P.evalAt (f ^ n) = P.evalAt f ^ n := by
   induction n with
-  | zero => simp [P.evalAt_one]
+  | zero => simp
   | succ n ih => rw [pow_succ, pow_succ, evalAt_mul_of_mem P hP (pow_mem hf n) hf, ih]
 
 theorem evalAt_zpow_of_ord_eq_zero (P : Place L F) (hP : P.IsRational) {f : F} (hf0 : f ≠ 0)

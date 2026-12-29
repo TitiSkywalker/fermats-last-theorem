@@ -1,13 +1,14 @@
-import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_hopfAlgebra_range_eq_hopfKer_sectionsEquiv
-import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_natCard_algHom_succ_eq_mul_natCard_algHom_hopfKer
-import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_natCard_algHom_succ_eq_pow_mul_natCard_algHom_castSucc_two
-import Theorems.Thm_ModularCurve_exists_natCard_fppfCohomology_of_sectionsEquiv_algHom_two
-import Theorems.Thm_GaloisRep_isLocalization_ratLocalizedAt
-import Theorems.Thm_ModularCurve_jZeroTorsionFinite
-import Theorems.Thm_HopfAlgebra_exists_constant_and_rootsOfUnity_models_of_rank
-import Definitions.Def_ModularCurve_JZeroNeronPrimaryTorsionFlag
-import Definitions.Def_HopfAlgebra_HopfKer
-import P2M.Util
+module
+public import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_hopfAlgebra_range_eq_hopfKer_sectionsEquiv
+public import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_natCard_algHom_succ_eq_mul_natCard_algHom_hopfKer
+public import Theorems.Thm_ModularCurve_JZeroNeronPrimaryTorsionFlag_exists_natCard_algHom_succ_eq_pow_mul_natCard_algHom_castSucc_two
+public import Theorems.Thm_ModularCurve_exists_natCard_fppfCohomology_of_sectionsEquiv_algHom_two
+public import Theorems.Thm_HopfAlgebra_exists_constant_and_rootsOfUnity_models_of_rank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_JZeroNeronPrimaryTorsionFlag_finite_fppfCohomology_one_layer_two
 attribute [-instance] HopfAlgebra.HopfKerHopf.instHopfAlgebra HopfAlgebra.HopfKerHopf.instCoalgebra HopfAlgebra.HopfKerHopf.instIsCocomm HopfAlgebra.HopfKerHopf.instBialgebra GaloisRep.ratLocalizedAt.span_isPrime GaloisRep.instAlgebraRatLocalizedAtZMod CuspForm.heckeAlgebra.instCommRing CuspForm.heckeAlgebra.instIsMulCommutative CuspForm.heckeAlgebra.instIsAddTorsionFree ModularCurve.PhiGen.instNeZeroPhiGenCosetA AlgebraicCurve.IsCurveOver.instNontrivialKaehler AlgebraicCurve.IsCurveOver.instFreeKaehler AlgebraicCurve.IsCurveOver.toHasPrincipalDivisors AlgebraicCurve.IsCurveOver.instFiniteResidue AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions ModularCurve.instFiniteProjectiveLine ModularCurve.unimodularRowSetoid AlgebraicCurve.instHasLocalResidue_of_hasCanonicalLocalResidueK AlgebraicCurve.instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar AlgebraicCurve.Place.kw_ffgc_finiteDimensional_adicCompletion instAlgebraSubtypeMemValuationSubring_definitions AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersIntegersCompletion ModularCurve.KwF4gRRTate.instAlgebraKAdicCompletionIntegers AlgebraicCurve.Place.kw_ffgc_continuousSMul_adicCompletionComap AlgebraicCurve.Place.kw_ffgc_isScalarTower_integersCompletionCompletion IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instDimensionLEOneSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.instLiesOverSubtypeAdicCompletionMemValuationSubringAdicCompletionIntegersCompletionIdealAsIdeal IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsPrincipalIdealRingSubtypeMemValuationSubringAdicCompletionIntegers_definitions IsDedekindDomain.HeightOneSpectrum.adicCompletion.instIsDiscreteValuationRingSubtypeMemSubringIntegerWithZeroMultiplicativeInt_definitions IsDedekindDomain.HeightOneSpectrum.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicCompletionV_definitions AlgebraicCurve.instHasCanonicalLocalResidueK AlgebraicCurve.Place.instAlgebra_restrictResidueField
 attribute [-instance] AlgebraicCurve.Place.instIsScalarTower_restrictResidueField AlgebraicCurve.instHasLocalResidue AlgebraicCurve.HasSeparableResidue.of_perfectField_of_isCurveOver AlgebraicCurve.HasSeparableResidue.of_perfectField AlgebraicCurve.Place.instIsLocalHom_restrictSubringHom AlgebraicCurve.instHasCanonicalLocalResidueKStar ModularCurve.KwNo6Pin.isLocalRing_completion ModularCurve.CuspSpace.instNonempty ModularCurve.CuspSpace.instSubsingletonOfOne ModularCurve.CuspSpace.instFinite ModularCurve.instAlgebraIntermediateFieldLaurent ModularCurve.instIsScalarTowerKaehlerIntermediateFieldLaurent ModularCurve.instIsScalarTowerIntermediateFieldLaurent ModularCurve.instModuleKaehlerIntermediateFieldLaurent ModularCurve.Gamma0Pair.isElliptic ModularCurve.TatePoint.instIsElliptic_nearCurve ModularCurve.instIsElliptic_tateLaurent WeierstrassCurve.Affine.instIsScalarTowerPolynomialRatFuncFunctionField_definitions WeierstrassCurve.Affine.instAlgebraRatFuncFunctionField_definitions WeierstrassCurve.Affine.instIsScalarTowerRatFuncFunctionField_definitions WeierstrassCurve.Affine.CoordinateRing.moduleFinite WeierstrassCurve.Affine.instDecidableEqFunctionField WeierstrassCurve.Affine.CoordinateRing.isIntegral WeierstrassCurve.instIsEllipticBaseChange WeierstrassCurve.Univ.Affine.instAddGroupPointFieldBaseChangeMvPolynomialCoeffIntCurve WeierstrassCurve.Univ.instIsEllipticFieldPointedCurve WeierstrassCurve.Univ.instCommRingPoly ModularCurve.B3.instIsElliptic_goodModel ModularCurve.instAlgebraJLineBar ModularCurve.instModuleJLineBar ModularCurve.instIsScalarTowerJAdjoin FLT.Gamma0FundamentalSet.instContinuousConstSMulSpecialLinearGroupFinOfNatNatIntUpperHalfPlane_definitions FLT.HyperbolicMeasure.instSMulInvariantMeasureSpecialLinearGroupFinOfNatNatIntUpperHalfPlaneVolume_definitions FLT.HyperbolicMeasure.instIsOpenPosMeasureUpperHalfPlaneVolume_definitions FLT.L2ProductionInstance.isFiniteMeasure_gamma0 FLT.L2ProductionInstance.countable_SL2Z FLT.L2ProductionInstance.countable_quotient FLT.L2ProductionInstance.nontrivial_gamma0L2 HeckeEis.instModuleCoeffH1par HeckeEis.instAddCommGroupCoeffH1par
@@ -113,7 +114,7 @@ theorem Phi_mul (g₁ g₂ : WithConv (flag.G i →ₐ[ℤ] Γ(U.left, ⊤))) :
         * Additive.toMul (C.sectionsEquiv m U (((flag.ι i).1.app (Opposite.op U)) s₂)) := by
     rw [hadd]; rfl
   rw [e12, e1, e2] at this
-  simpa using this
+  exact this
 
 theorem Phi_one :
     Phi p q A hA C m flag i U (1 : WithConv (flag.G i →ₐ[ℤ] Γ(U.left, ⊤))) = 1 := by
@@ -127,7 +128,7 @@ theorem Phi_one :
       = (1 : WithConv (C.H m →ₐ[ℤ] Γ(U.left, ⊤))) := by
     rw [hz]; rfl
   rw [e0] at this
-  simpa using this
+  exact this
 
 end PhiMonoid
 
@@ -706,8 +707,7 @@ theorem natCard_algHom_algebraicClosure_G :
       (flag.genericStep_pin j' _).mpr ⟨g, rfl⟩⟩) ⟨?_, ?_⟩)
   · intro g₁ g₂ h
     have h1 : ((C.genericPoints m (WithConv.toConv (g₁.comp (flag.π j')))) : JZero p)
-        = ((C.genericPoints m (WithConv.toConv (g₂.comp (flag.π j')))) : JZero p) := by
-      simpa using congrArg (fun z : ↥(flag.genericStep j') => (z : JZero p)) h
+        = ((C.genericPoints m (WithConv.toConv (g₂.comp (flag.π j')))) : JZero p) := congrArg (fun z : ↥(flag.genericStep j') => (z : JZero p)) h
     have h2 := WithConv.toConv_injective ((C.genericPoints m).injective (Subtype.ext h1))
     ext z
     obtain ⟨y, rfl⟩ := flag.π_surj j' z
@@ -782,7 +782,7 @@ theorem solution
       ext ⟨x, hxT, hxM⟩
       simp only [φ, AddMonoidHom.mem_ker, AddMonoidHom.coe_comp, Function.comp_apply,
         QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf,
-        AddSubgroup.coe_inclusion, AddSubgroup.mem_inf]
+        AddSubgroup.mem_inf]
       tauto
     have hdiv : Nat.card ↥φ.range ∣ 2 := by
       rw [← natCard_layerQuot p 2 A hA C m flag i]

@@ -1,14 +1,18 @@
-import Mathlib
-import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
-import Definitions.Def_AutomorphicForm_CuspidalConstituent
-import Definitions.Def_AutomorphicForm_RowIsometryInvariance
-import Definitions.Def_AutomorphicForm_WhittakerCoefficient
-import Definitions.Def_NumberField_AdelicTraceFin
-import Definitions.Def_NumberField_TateGlobalZeta
-import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
-import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
-import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
-import P2M.Util
+module
+public import Mathlib
+public import Definitions.Def_AutomorphicForm_ProductionPinsGeneral
+public import Definitions.Def_AutomorphicForm_CuspidalConstituent
+public import Definitions.Def_AutomorphicForm_WhittakerCoefficient
+public import Definitions.Def_NumberField_AdelicTraceFin
+public import Definitions.Def_NumberField_TateGlobalZeta
+public import Definitions.Def_AutomorphicForm_AdelicMaximalCompact
+public import Theorems.Thm_NumberField_TateGlobal_ideleNorm_eq_prod_norm_infinitePlace_pow_mult_of_snd_eq_one
+public import Theorems.Thm_AutomorphicForm_whittakerCoefficient_sum_smul_of_continuous
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_AutomorphicForm_CuspidalConstituent_exists_forall_whittakerCoefficient_mul_eq_sum_mul_whittakerCoefficient_mul_diagOne_of_isCuspConstituent
 attribute [-instance] instCountableOfNumberField_definitions
 
@@ -92,7 +96,7 @@ theorem exists_eval_coords (E : Submodule ℂ (X → ℂ)) [FiniteDimensional �
   · have h1 : (⟨e, he⟩ : E) = g (res ⟨e, he⟩) := (LinearMap.congr_fun hg ⟨e, he⟩).symm
     have h2 : res ⟨e, he⟩ = ∑ x : s, e x • (Pi.single x (1 : ℂ) : s → ℂ) := by
       ext y
-      simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+      simp only [Finset.sum_apply, smul_eq_mul]
       rw [Finset.sum_eq_single y]
       · simp [res]
       · intro z _ hzy; simp [Ne.symm hzy]
@@ -694,7 +698,7 @@ theorem solution
         simpa only [rightTranslate, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using h
       rw [e1, e2, Finset.mul_sum, ← Finset.sum_coe_sort S, ← eS.symm.sum_comp]
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [cs, ys, pt]
+      simp only [cs, ys]
       ring
 
     have hψ : Continuous (NumberField.StandardAddChar.stdAddChar K) :=

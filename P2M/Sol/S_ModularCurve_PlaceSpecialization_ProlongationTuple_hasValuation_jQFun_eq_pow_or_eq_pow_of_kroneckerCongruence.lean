@@ -1,11 +1,12 @@
-import Definitions.Def_ModularCurve_ProlongationTuple
-import Definitions.Def_AlgebraicCurve_PlaceDepth
-import Definitions.Def_ModularCurve_CharLSpecialFibreLevelNDictionary
-import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
-import Theorems.Thm_ModularCurve_ModularPolynomialData_evalSymm_of_prime
-import Theorems.Thm_ModularCurve_swapBivar_eq_of_evalSymm
-import Theorems.Thm_ModularCurve_dedekindPsi_prime
-import P2M.Util
+module
+public import Definitions.Def_ModularCurve_ProlongationTuple
+public import Definitions.Def_AlgebraicCurve_PlaceDepth
+public import Theorems.Thm_ModularCurve_ModularPolynomialData_natDegree_coeff_le
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_hasValuation_jQFun_eq_pow_or_eq_pow_of_kroneckerCongruence
 attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
 set_option autoImplicit false
@@ -115,8 +116,7 @@ private theorem dvd_coeff_sub_principal {q : ℕ} [hq : Fact q.Prime] (data : Mo
     rw [map_sub, reduceModBivar_principal, sub_eq_zero]
     exact hKr
   have h1 := congrArg (fun P => Polynomial.coeff (Polynomial.coeff P i) k) h
-  simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map, Polynomial.coeff_zero,
-    eq_intCast] at h1
+  simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map, Polynomial.coeff_zero] at h1
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp h1
 
 private theorem valuation_eval₂_le_of_dvd (A : ValuationSubring (AlgebraicClosure ℚ)) (q : ℕ) (p : Polynomial ℤ)
@@ -128,7 +128,7 @@ private theorem valuation_eval₂_le_of_dvd (A : ValuationSubring (AlgebraicClos
   refine Valuation.map_sum_le _ fun k hk => ?_
   obtain ⟨m, hm⟩ := hp k
   have hm1 : A.valuation (m : AlgebraicClosure ℚ) ≤ 1 := A.valuation_le_one ⟨(m : AlgebraicClosure ℚ), by simp⟩
-  have hk' : k ≤ d := by simpa [Nat.lt_succ_iff] using hk
+  have hk' : k ≤ d := by simpa using hk
   simp only [hm, map_mul, map_pow, eq_intCast, Int.cast_natCast]
   refine le_trans (mul_le_mul' (mul_le_mul' le_rfl hm1) (pow_le_pow_right₀ hJ hk')) ?_
   rw [mul_one]

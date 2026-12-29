@@ -1,11 +1,16 @@
-import Definitions.Def_NumberField_AdelicFourier
-import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
-import Definitions.Def_NumberField_AdelicBox
-import Definitions.Def_Mathlib_LinearAlgebra_Countable
-import P2M.Util
+module
+public import Definitions.Def_NumberField_AdelicFourier
+public import Theorems.Thm_NumberField_AdelicFourier_integrable_of_mem_schwartzBruhat
+public import Definitions.Def_Mathlib_LinearAlgebra_Countable
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_NumberField_AdelicFourier_integrableOn_tsum_translate_adelicBox_of_mem_pureTensorSet
 
 set_option Elab.async false
+set_option Elab.async true
 
 set_option autoImplicit false
 

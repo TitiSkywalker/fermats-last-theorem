@@ -1,5 +1,11 @@
-import Mathlib
-import P2M.Util
+module
+public import Mathlib
+public import P2M.Util
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Module_Flat_finite_free_finrank_quotient_tensorProduct_of_map_maximalIdeal_eq
 
 set_option autoImplicit false
@@ -38,7 +44,7 @@ theorem solution
     have hρsurj : Function.Surjective ρ := fun y => by obtain ⟨d, rfl⟩ := IsLocalRing.residue_surjective y; exact ⟨d, rfl⟩
     have hρker : LinearMap.ker ρ = (I • ⊤ : Submodule V D) := by
       rw [hID]; ext d
-      simp only [LinearMap.mem_ker, Submodule.restrictScalars_mem]
+      simp only [LinearMap.mem_ker]
       exact IsLocalRing.residue_eq_zero_iff d
     obtain ⟨S₀, hS₀fg, hS₀⟩ : ∃ S₀ : Submodule V D, S₀.FG ∧ S₀ ⊔ (I • ⊤ : Submodule V D) = ⊤ := by
       obtain ⟨t, ht⟩ := Module.finite_def.mp (inferInstance : Module.Finite V (ResidueField D))
@@ -50,7 +56,7 @@ theorem solution
       intro d _
       have hd : ρ d ∈ Submodule.span V (t : Set (ResidueField D)) := by rw [ht]; exact Submodule.mem_top
       have : Submodule.span V (t : Set (ResidueField D)) = Submodule.map ρ (Submodule.span V (Finset.image ℓ t : Set D)) := by
-        rw [Submodule.map_span]; congr 1; ext y; simp only [Finset.coe_image, Set.mem_image, Finset.mem_coe]
+        rw [Submodule.map_span]; congr 1; ext y; simp only [Finset.coe_image, Finset.mem_coe]
         constructor
         · intro hy; exact ⟨ℓ y, ⟨y, hy, rfl⟩, hℓ y⟩
         · rintro ⟨d', ⟨y', hy', rfl⟩, rfl⟩; rw [hℓ]; exact hy'

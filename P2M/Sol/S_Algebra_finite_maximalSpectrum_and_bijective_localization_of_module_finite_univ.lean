@@ -1,17 +1,22 @@
-import Mathlib.RingTheory.Spectrum.Maximal.Basic
-import Mathlib.RingTheory.Noetherian.Defs
-import Mathlib.RingTheory.Idempotents
-import Mathlib.RingTheory.Spectrum.Prime.Topology
-import Mathlib.RingTheory.Artinian.Module
-import Mathlib.RingTheory.Artinian.Instances
-import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-import Mathlib.RingTheory.Ideal.GoingUp
-import Mathlib.Tactic.LinearCombination
-import Theorems.Thm_IsAdicComplete_of_module_finite
-import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
-import P2M.Util
+module
+public import Mathlib.RingTheory.Spectrum.Maximal.Basic
+public import Mathlib.RingTheory.Noetherian.Defs
+public import Mathlib.RingTheory.Idempotents
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Artinian.Instances
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
+public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.Tactic.LinearCombination
+public import Theorems.Thm_IsAdicComplete_of_module_finite
+public import Theorems.Thm_IsLocalRing_isAdicComplete_of_module_finite
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 namespace P2MW.S_Algebra_finite_maximalSpectrum_and_bijective_localization_of_module_finite_univ
 
 set_option autoImplicit false
